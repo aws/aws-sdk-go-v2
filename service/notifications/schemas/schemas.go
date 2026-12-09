@@ -7,2837 +7,2449 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateChannel                                                                            smithy.SchemaExtensions
-	eAssociateManagedNotificationAccountContact                                                  smithy.SchemaExtensions
-	eAssociateManagedNotificationAdditionalChannel                                               smithy.SchemaExtensions
-	eAssociateOrganizationalUnit                                                                 smithy.SchemaExtensions
-	eCreateEventRule                                                                             smithy.SchemaExtensions
-	eCreateNotificationConfiguration                                                             smithy.SchemaExtensions
-	eDeleteEventRule                                                                             smithy.SchemaExtensions
-	eDeleteNotificationConfiguration                                                             smithy.SchemaExtensions
-	eDeregisterNotificationHub                                                                   smithy.SchemaExtensions
-	eDisableNotificationsAccessForOrganization                                                   smithy.SchemaExtensions
-	eDisassociateChannel                                                                         smithy.SchemaExtensions
-	eDisassociateManagedNotificationAccountContact                                               smithy.SchemaExtensions
-	eDisassociateManagedNotificationAdditionalChannel                                            smithy.SchemaExtensions
-	eDisassociateOrganizationalUnit                                                              smithy.SchemaExtensions
-	eEnableNotificationsAccessForOrganization                                                    smithy.SchemaExtensions
-	eGetEventRule                                                                                smithy.SchemaExtensions
-	eGetManagedNotificationChildEvent                                                            smithy.SchemaExtensions
-	eGetManagedNotificationConfiguration                                                         smithy.SchemaExtensions
-	eGetManagedNotificationEvent                                                                 smithy.SchemaExtensions
-	eGetNotificationConfiguration                                                                smithy.SchemaExtensions
-	eGetNotificationEvent                                                                        smithy.SchemaExtensions
-	eGetNotificationsAccessForOrganization                                                       smithy.SchemaExtensions
-	eListChannels                                                                                smithy.SchemaExtensions
-	eListEventRules                                                                              smithy.SchemaExtensions
-	eListManagedNotificationChannelAssociations                                                  smithy.SchemaExtensions
-	eListManagedNotificationChildEvents                                                          smithy.SchemaExtensions
-	eListManagedNotificationConfigurations                                                       smithy.SchemaExtensions
-	eListManagedNotificationEvents                                                               smithy.SchemaExtensions
-	eListMemberAccounts                                                                          smithy.SchemaExtensions
-	eListNotificationConfigurations                                                              smithy.SchemaExtensions
-	eListNotificationEvents                                                                      smithy.SchemaExtensions
-	eListNotificationHubs                                                                        smithy.SchemaExtensions
-	eListOrganizationalUnits                                                                     smithy.SchemaExtensions
-	eListTagsForResource                                                                         smithy.SchemaExtensions
-	eRegisterNotificationHub                                                                     smithy.SchemaExtensions
-	eTagResource                                                                                 smithy.SchemaExtensions
-	eUntagResource                                                                               smithy.SchemaExtensions
-	eUpdateEventRule                                                                             smithy.SchemaExtensions
-	eUpdateManagedNotificationChannelAssociation                                                 smithy.SchemaExtensions
-	eUpdateNotificationConfiguration                                                             smithy.SchemaExtensions
-	e_Notifications                                                                              smithy.SchemaExtensions
-	eAccessDeniedException                                                                       smithy.SchemaExtensions
-	eAccessDeniedException_message                                                               smithy.SchemaExtensions
-	eAccessStatus                                                                                smithy.SchemaExtensions
-	eAccessStatus_ENABLED                                                                        smithy.SchemaExtensions
-	eAccessStatus_DISABLED                                                                       smithy.SchemaExtensions
-	eAccessStatus_PENDING                                                                        smithy.SchemaExtensions
-	eAccessStatus_FAILED                                                                         smithy.SchemaExtensions
-	e_AccountContactType                                                                         smithy.SchemaExtensions
-	e_AccountId                                                                                  smithy.SchemaExtensions
-	e_AggregatedNotificationRegions                                                              smithy.SchemaExtensions
-	e_AggregatedNotificationRegions_member                                                       smithy.SchemaExtensions
-	eAggregationDetail                                                                           smithy.SchemaExtensions
-	eAggregationDetail_summarizationDimensions                                                   smithy.SchemaExtensions
-	e_AggregationDuration                                                                        smithy.SchemaExtensions
-	e_AggregationEventType                                                                       smithy.SchemaExtensions
-	eAggregationKey                                                                              smithy.SchemaExtensions
-	eAggregationKey_name                                                                         smithy.SchemaExtensions
-	eAggregationKey_value                                                                        smithy.SchemaExtensions
-	e_AggregationKeys                                                                            smithy.SchemaExtensions
-	e_AggregationKeys_member                                                                     smithy.SchemaExtensions
-	eAggregationSummary                                                                          smithy.SchemaExtensions
-	eAggregationSummary_eventCount                                                               smithy.SchemaExtensions
-	eAggregationSummary_aggregatedBy                                                             smithy.SchemaExtensions
-	eAggregationSummary_aggregatedAccounts                                                       smithy.SchemaExtensions
-	eAggregationSummary_aggregatedRegions                                                        smithy.SchemaExtensions
-	eAggregationSummary_aggregatedOrganizationalUnits                                            smithy.SchemaExtensions
-	eAggregationSummary_additionalSummarizationDimensions                                        smithy.SchemaExtensions
-	e_Arn                                                                                        smithy.SchemaExtensions
-	e_AttachmentContentType                                                                      smithy.SchemaExtensions
-	e_AttachmentDisplayName                                                                      smithy.SchemaExtensions
-	e_ChannelArn                                                                                 smithy.SchemaExtensions
-	e_ChannelAssociationOverrideOption                                                           smithy.SchemaExtensions
-	e_ChannelIdentifier                                                                          smithy.SchemaExtensions
-	e_Channels                                                                                   smithy.SchemaExtensions
-	e_Channels_member                                                                            smithy.SchemaExtensions
-	eChannelType                                                                                 smithy.SchemaExtensions
-	eChannelType_MOBILE                                                                          smithy.SchemaExtensions
-	eChannelType_CHATBOT                                                                         smithy.SchemaExtensions
-	eChannelType_EMAIL                                                                           smithy.SchemaExtensions
-	eChannelType_ACCOUNT_CONTACT                                                                 smithy.SchemaExtensions
-	eConflictException                                                                           smithy.SchemaExtensions
-	eConflictException_message                                                                   smithy.SchemaExtensions
-	eConflictException_resourceId                                                                smithy.SchemaExtensions
-	e_CreationTime                                                                               smithy.SchemaExtensions
-	eDimension                                                                                   smithy.SchemaExtensions
-	eDimension_name                                                                              smithy.SchemaExtensions
-	eDimension_value                                                                             smithy.SchemaExtensions
-	e_Dimensions                                                                                 smithy.SchemaExtensions
-	e_Dimensions_member                                                                          smithy.SchemaExtensions
-	e_ErrorMessage                                                                               smithy.SchemaExtensions
-	e_EventRuleArn                                                                               smithy.SchemaExtensions
-	e_EventRuleEventPattern                                                                      smithy.SchemaExtensions
-	e_EventRules                                                                                 smithy.SchemaExtensions
-	e_EventRules_member                                                                          smithy.SchemaExtensions
-	e_EventRuleStatus                                                                            smithy.SchemaExtensions
-	e_EventRuleStatusReason                                                                      smithy.SchemaExtensions
-	eEventRuleStatusSummary                                                                      smithy.SchemaExtensions
-	eEventRuleStatusSummary_status                                                               smithy.SchemaExtensions
-	eEventRuleStatusSummary_reason                                                               smithy.SchemaExtensions
-	eEventRuleStructure                                                                          smithy.SchemaExtensions
-	eEventRuleStructure_arn                                                                      smithy.SchemaExtensions
-	eEventRuleStructure_notificationConfigurationArn                                             smithy.SchemaExtensions
-	eEventRuleStructure_creationTime                                                             smithy.SchemaExtensions
-	eEventRuleStructure_source                                                                   smithy.SchemaExtensions
-	eEventRuleStructure_eventType                                                                smithy.SchemaExtensions
-	eEventRuleStructure_eventPattern                                                             smithy.SchemaExtensions
-	eEventRuleStructure_regions                                                                  smithy.SchemaExtensions
-	eEventRuleStructure_managedRules                                                             smithy.SchemaExtensions
-	eEventRuleStructure_statusSummaryByRegion                                                    smithy.SchemaExtensions
-	e_EventStatus                                                                                smithy.SchemaExtensions
-	e_EventType                                                                                  smithy.SchemaExtensions
-	eInternalServerException                                                                     smithy.SchemaExtensions
-	eInternalServerException_message                                                             smithy.SchemaExtensions
-	e_LastActivationTime                                                                         smithy.SchemaExtensions
-	e_LocaleCode                                                                                 smithy.SchemaExtensions
-	e_ManagedNotificationChannelAssociations                                                     smithy.SchemaExtensions
-	e_ManagedNotificationChannelAssociations_member                                              smithy.SchemaExtensions
-	eManagedNotificationChannelAssociationSummary                                                smithy.SchemaExtensions
-	eManagedNotificationChannelAssociationSummary_channelIdentifier                              smithy.SchemaExtensions
-	eManagedNotificationChannelAssociationSummary_channelType                                    smithy.SchemaExtensions
-	eManagedNotificationChannelAssociationSummary_overrideOption                                 smithy.SchemaExtensions
-	eManagedNotificationChannelAssociationSummary_isSensitiveEventsSubscribed                    smithy.SchemaExtensions
-	e_ManagedNotificationChannelIdentifier                                                       smithy.SchemaExtensions
-	eManagedNotificationChildEvent                                                               smithy.SchemaExtensions
-	eManagedNotificationChildEvent_schemaVersion                                                 smithy.SchemaExtensions
-	eManagedNotificationChildEvent_id                                                            smithy.SchemaExtensions
-	eManagedNotificationChildEvent_messageComponents                                             smithy.SchemaExtensions
-	eManagedNotificationChildEvent_sourceEventDetailUrl                                          smithy.SchemaExtensions
-	eManagedNotificationChildEvent_sourceEventDetailUrlDisplayText                               smithy.SchemaExtensions
-	eManagedNotificationChildEvent_notificationType                                              smithy.SchemaExtensions
-	eManagedNotificationChildEvent_eventStatus                                                   smithy.SchemaExtensions
-	eManagedNotificationChildEvent_aggregateManagedNotificationEventArn                          smithy.SchemaExtensions
-	eManagedNotificationChildEvent_startTime                                                     smithy.SchemaExtensions
-	eManagedNotificationChildEvent_endTime                                                       smithy.SchemaExtensions
-	eManagedNotificationChildEvent_textParts                                                     smithy.SchemaExtensions
-	eManagedNotificationChildEvent_organizationalUnitId                                          smithy.SchemaExtensions
-	eManagedNotificationChildEvent_aggregationDetail                                             smithy.SchemaExtensions
-	e_ManagedNotificationChildEventArn                                                           smithy.SchemaExtensions
-	eManagedNotificationChildEventOverview                                                       smithy.SchemaExtensions
-	eManagedNotificationChildEventOverview_arn                                                   smithy.SchemaExtensions
-	eManagedNotificationChildEventOverview_managedNotificationConfigurationArn                   smithy.SchemaExtensions
-	eManagedNotificationChildEventOverview_relatedAccount                                        smithy.SchemaExtensions
-	eManagedNotificationChildEventOverview_creationTime                                          smithy.SchemaExtensions
-	eManagedNotificationChildEventOverview_childEvent                                            smithy.SchemaExtensions
-	eManagedNotificationChildEventOverview_aggregateManagedNotificationEventArn                  smithy.SchemaExtensions
-	eManagedNotificationChildEventOverview_organizationalUnitId                                  smithy.SchemaExtensions
-	e_ManagedNotificationChildEvents                                                             smithy.SchemaExtensions
-	e_ManagedNotificationChildEvents_member                                                      smithy.SchemaExtensions
-	eManagedNotificationChildEventSummary                                                        smithy.SchemaExtensions
-	eManagedNotificationChildEventSummary_schemaVersion                                          smithy.SchemaExtensions
-	eManagedNotificationChildEventSummary_sourceEventMetadata                                    smithy.SchemaExtensions
-	eManagedNotificationChildEventSummary_messageComponents                                      smithy.SchemaExtensions
-	eManagedNotificationChildEventSummary_aggregationDetail                                      smithy.SchemaExtensions
-	eManagedNotificationChildEventSummary_eventStatus                                            smithy.SchemaExtensions
-	eManagedNotificationChildEventSummary_notificationType                                       smithy.SchemaExtensions
-	e_ManagedNotificationConfigurationDescription                                                smithy.SchemaExtensions
-	e_ManagedNotificationConfigurationName                                                       smithy.SchemaExtensions
-	e_ManagedNotificationConfigurationOsArn                                                      smithy.SchemaExtensions
-	e_ManagedNotificationConfigurations                                                          smithy.SchemaExtensions
-	e_ManagedNotificationConfigurations_member                                                   smithy.SchemaExtensions
-	eManagedNotificationConfigurationStructure                                                   smithy.SchemaExtensions
-	eManagedNotificationConfigurationStructure_arn                                               smithy.SchemaExtensions
-	eManagedNotificationConfigurationStructure_name                                              smithy.SchemaExtensions
-	eManagedNotificationConfigurationStructure_description                                       smithy.SchemaExtensions
-	eManagedNotificationEvent                                                                    smithy.SchemaExtensions
-	eManagedNotificationEvent_schemaVersion                                                      smithy.SchemaExtensions
-	eManagedNotificationEvent_id                                                                 smithy.SchemaExtensions
-	eManagedNotificationEvent_messageComponents                                                  smithy.SchemaExtensions
-	eManagedNotificationEvent_sourceEventDetailUrl                                               smithy.SchemaExtensions
-	eManagedNotificationEvent_sourceEventDetailUrlDisplayText                                    smithy.SchemaExtensions
-	eManagedNotificationEvent_notificationType                                                   smithy.SchemaExtensions
-	eManagedNotificationEvent_eventStatus                                                        smithy.SchemaExtensions
-	eManagedNotificationEvent_aggregationEventType                                               smithy.SchemaExtensions
-	eManagedNotificationEvent_aggregationSummary                                                 smithy.SchemaExtensions
-	eManagedNotificationEvent_startTime                                                          smithy.SchemaExtensions
-	eManagedNotificationEvent_endTime                                                            smithy.SchemaExtensions
-	eManagedNotificationEvent_textParts                                                          smithy.SchemaExtensions
-	eManagedNotificationEvent_organizationalUnitId                                               smithy.SchemaExtensions
-	eManagedNotificationEvent_attachments                                                        smithy.SchemaExtensions
-	e_ManagedNotificationEventArn                                                                smithy.SchemaExtensions
-	eManagedNotificationEventOverview                                                            smithy.SchemaExtensions
-	eManagedNotificationEventOverview_arn                                                        smithy.SchemaExtensions
-	eManagedNotificationEventOverview_managedNotificationConfigurationArn                        smithy.SchemaExtensions
-	eManagedNotificationEventOverview_relatedAccount                                             smithy.SchemaExtensions
-	eManagedNotificationEventOverview_creationTime                                               smithy.SchemaExtensions
-	eManagedNotificationEventOverview_notificationEvent                                          smithy.SchemaExtensions
-	eManagedNotificationEventOverview_aggregationEventType                                       smithy.SchemaExtensions
-	eManagedNotificationEventOverview_organizationalUnitId                                       smithy.SchemaExtensions
-	eManagedNotificationEventOverview_aggregationSummary                                         smithy.SchemaExtensions
-	eManagedNotificationEventOverview_aggregatedNotificationRegions                              smithy.SchemaExtensions
-	e_ManagedNotificationEvents                                                                  smithy.SchemaExtensions
-	e_ManagedNotificationEvents_member                                                           smithy.SchemaExtensions
-	eManagedNotificationEventSummary                                                             smithy.SchemaExtensions
-	eManagedNotificationEventSummary_schemaVersion                                               smithy.SchemaExtensions
-	eManagedNotificationEventSummary_sourceEventMetadata                                         smithy.SchemaExtensions
-	eManagedNotificationEventSummary_messageComponents                                           smithy.SchemaExtensions
-	eManagedNotificationEventSummary_eventStatus                                                 smithy.SchemaExtensions
-	eManagedNotificationEventSummary_notificationType                                            smithy.SchemaExtensions
-	e_ManagedRuleArn                                                                             smithy.SchemaExtensions
-	e_ManagedRuleArns                                                                            smithy.SchemaExtensions
-	e_ManagedRuleArns_member                                                                     smithy.SchemaExtensions
-	eManagedSourceEventMetadataSummary                                                           smithy.SchemaExtensions
-	eManagedSourceEventMetadataSummary_eventOriginRegion                                         smithy.SchemaExtensions
-	eManagedSourceEventMetadataSummary_source                                                    smithy.SchemaExtensions
-	eManagedSourceEventMetadataSummary_eventType                                                 smithy.SchemaExtensions
-	e_Media                                                                                      smithy.SchemaExtensions
-	e_Media_member                                                                               smithy.SchemaExtensions
-	eMediaElement                                                                                smithy.SchemaExtensions
-	eMediaElement_mediaId                                                                        smithy.SchemaExtensions
-	eMediaElement_type                                                                           smithy.SchemaExtensions
-	eMediaElement_url                                                                            smithy.SchemaExtensions
-	eMediaElement_caption                                                                        smithy.SchemaExtensions
-	e_MediaElementType                                                                           smithy.SchemaExtensions
-	e_MediaId                                                                                    smithy.SchemaExtensions
-	eMemberAccount                                                                               smithy.SchemaExtensions
-	eMemberAccount_notificationConfigurationArn                                                  smithy.SchemaExtensions
-	eMemberAccount_accountId                                                                     smithy.SchemaExtensions
-	eMemberAccount_status                                                                        smithy.SchemaExtensions
-	eMemberAccount_statusReason                                                                  smithy.SchemaExtensions
-	eMemberAccount_organizationalUnitId                                                          smithy.SchemaExtensions
-	e_MemberAccountNotificationConfigurationStatus                                               smithy.SchemaExtensions
-	e_MemberAccounts                                                                             smithy.SchemaExtensions
-	e_MemberAccounts_member                                                                      smithy.SchemaExtensions
-	eMessageComponents                                                                           smithy.SchemaExtensions
-	eMessageComponents_headline                                                                  smithy.SchemaExtensions
-	eMessageComponents_paragraphSummary                                                          smithy.SchemaExtensions
-	eMessageComponents_completeDescription                                                       smithy.SchemaExtensions
-	eMessageComponents_markupDescription                                                         smithy.SchemaExtensions
-	eMessageComponents_dimensions                                                                smithy.SchemaExtensions
-	eMessageComponentsSummary                                                                    smithy.SchemaExtensions
-	eMessageComponentsSummary_headline                                                           smithy.SchemaExtensions
-	e_NextToken                                                                                  smithy.SchemaExtensions
-	e_NotificationConfigurationArn                                                               smithy.SchemaExtensions
-	e_NotificationConfigurationDescription                                                       smithy.SchemaExtensions
-	e_NotificationConfigurationName                                                              smithy.SchemaExtensions
-	e_NotificationConfigurations                                                                 smithy.SchemaExtensions
-	e_NotificationConfigurations_member                                                          smithy.SchemaExtensions
-	e_NotificationConfigurationStatus                                                            smithy.SchemaExtensions
-	eNotificationConfigurationStructure                                                          smithy.SchemaExtensions
-	eNotificationConfigurationStructure_arn                                                      smithy.SchemaExtensions
-	eNotificationConfigurationStructure_name                                                     smithy.SchemaExtensions
-	eNotificationConfigurationStructure_description                                              smithy.SchemaExtensions
-	eNotificationConfigurationStructure_status                                                   smithy.SchemaExtensions
-	eNotificationConfigurationStructure_creationTime                                             smithy.SchemaExtensions
-	eNotificationConfigurationStructure_aggregationDuration                                      smithy.SchemaExtensions
-	eNotificationConfigurationStructure_subtype                                                  smithy.SchemaExtensions
-	e_NotificationConfigurationSubtype                                                           smithy.SchemaExtensions
-	e_NotificationEventArn                                                                       smithy.SchemaExtensions
-	eNotificationEventAttachment                                                                 smithy.SchemaExtensions
-	eNotificationEventAttachment_displayName                                                     smithy.SchemaExtensions
-	eNotificationEventAttachment_attachmentDownloadUrl                                           smithy.SchemaExtensions
-	eNotificationEventAttachment_contentType                                                     smithy.SchemaExtensions
-	e_NotificationEventAttachmentList                                                            smithy.SchemaExtensions
-	e_NotificationEventAttachmentList_member                                                     smithy.SchemaExtensions
-	e_NotificationEventId                                                                        smithy.SchemaExtensions
-	eNotificationEventOverview                                                                   smithy.SchemaExtensions
-	eNotificationEventOverview_arn                                                               smithy.SchemaExtensions
-	eNotificationEventOverview_notificationConfigurationArn                                      smithy.SchemaExtensions
-	eNotificationEventOverview_relatedAccount                                                    smithy.SchemaExtensions
-	eNotificationEventOverview_creationTime                                                      smithy.SchemaExtensions
-	eNotificationEventOverview_notificationEvent                                                 smithy.SchemaExtensions
-	eNotificationEventOverview_aggregationEventType                                              smithy.SchemaExtensions
-	eNotificationEventOverview_aggregateNotificationEventArn                                     smithy.SchemaExtensions
-	eNotificationEventOverview_aggregationSummary                                                smithy.SchemaExtensions
-	eNotificationEventOverview_organizationalUnitId                                              smithy.SchemaExtensions
-	e_NotificationEvents                                                                         smithy.SchemaExtensions
-	e_NotificationEvents_member                                                                  smithy.SchemaExtensions
-	eNotificationEventSchema                                                                     smithy.SchemaExtensions
-	eNotificationEventSchema_schemaVersion                                                       smithy.SchemaExtensions
-	eNotificationEventSchema_id                                                                  smithy.SchemaExtensions
-	eNotificationEventSchema_sourceEventMetadata                                                 smithy.SchemaExtensions
-	eNotificationEventSchema_messageComponents                                                   smithy.SchemaExtensions
-	eNotificationEventSchema_sourceEventDetailUrl                                                smithy.SchemaExtensions
-	eNotificationEventSchema_sourceEventDetailUrlDisplayText                                     smithy.SchemaExtensions
-	eNotificationEventSchema_notificationType                                                    smithy.SchemaExtensions
-	eNotificationEventSchema_eventStatus                                                         smithy.SchemaExtensions
-	eNotificationEventSchema_aggregationEventType                                                smithy.SchemaExtensions
-	eNotificationEventSchema_aggregateNotificationEventArn                                       smithy.SchemaExtensions
-	eNotificationEventSchema_aggregationSummary                                                  smithy.SchemaExtensions
-	eNotificationEventSchema_startTime                                                           smithy.SchemaExtensions
-	eNotificationEventSchema_endTime                                                             smithy.SchemaExtensions
-	eNotificationEventSchema_textParts                                                           smithy.SchemaExtensions
-	eNotificationEventSchema_media                                                               smithy.SchemaExtensions
-	eNotificationEventSchema_organizationalUnitId                                                smithy.SchemaExtensions
-	eNotificationEventSummary                                                                    smithy.SchemaExtensions
-	eNotificationEventSummary_schemaVersion                                                      smithy.SchemaExtensions
-	eNotificationEventSummary_sourceEventMetadata                                                smithy.SchemaExtensions
-	eNotificationEventSummary_messageComponents                                                  smithy.SchemaExtensions
-	eNotificationEventSummary_eventStatus                                                        smithy.SchemaExtensions
-	eNotificationEventSummary_notificationType                                                   smithy.SchemaExtensions
-	eNotificationHubOverview                                                                     smithy.SchemaExtensions
-	eNotificationHubOverview_notificationHubRegion                                               smithy.SchemaExtensions
-	eNotificationHubOverview_statusSummary                                                       smithy.SchemaExtensions
-	eNotificationHubOverview_creationTime                                                        smithy.SchemaExtensions
-	eNotificationHubOverview_lastActivationTime                                                  smithy.SchemaExtensions
-	e_NotificationHubs                                                                           smithy.SchemaExtensions
-	e_NotificationHubs_member                                                                    smithy.SchemaExtensions
-	e_NotificationHubStatus                                                                      smithy.SchemaExtensions
-	e_NotificationHubStatusReason                                                                smithy.SchemaExtensions
-	eNotificationHubStatusSummary                                                                smithy.SchemaExtensions
-	eNotificationHubStatusSummary_status                                                         smithy.SchemaExtensions
-	eNotificationHubStatusSummary_reason                                                         smithy.SchemaExtensions
-	eNotificationsAccessForOrganization                                                          smithy.SchemaExtensions
-	eNotificationsAccessForOrganization_accessStatus                                             smithy.SchemaExtensions
-	e_NotificationType                                                                           smithy.SchemaExtensions
-	e_OrganizationalUnitId                                                                       smithy.SchemaExtensions
-	e_OrganizationalUnits                                                                        smithy.SchemaExtensions
-	e_OrganizationalUnits_member                                                                 smithy.SchemaExtensions
-	e_QuotaCode                                                                                  smithy.SchemaExtensions
-	e_Region                                                                                     smithy.SchemaExtensions
-	e_Regions                                                                                    smithy.SchemaExtensions
-	e_Regions_member                                                                             smithy.SchemaExtensions
-	eResource                                                                                    smithy.SchemaExtensions
-	eResource_id                                                                                 smithy.SchemaExtensions
-	eResource_arn                                                                                smithy.SchemaExtensions
-	eResource_detailUrl                                                                          smithy.SchemaExtensions
-	eResource_tags                                                                               smithy.SchemaExtensions
-	e_ResourceId                                                                                 smithy.SchemaExtensions
-	eResourceNotFoundException                                                                   smithy.SchemaExtensions
-	eResourceNotFoundException_message                                                           smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                                        smithy.SchemaExtensions
-	e_Resources                                                                                  smithy.SchemaExtensions
-	e_Resources_member                                                                           smithy.SchemaExtensions
-	e_ResourceType                                                                               smithy.SchemaExtensions
-	e_SampleAggregationDimensionValues                                                           smithy.SchemaExtensions
-	e_SampleAggregationDimensionValues_member                                                    smithy.SchemaExtensions
-	e_SchemaVersion                                                                              smithy.SchemaExtensions
-	e_SensitiveUrl                                                                               smithy.SchemaExtensions
-	e_ServiceCode                                                                                smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                               smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                                       smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                                                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                                                    smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                                                     smithy.SchemaExtensions
-	e_Source                                                                                     smithy.SchemaExtensions
-	eSourceEventMetadata                                                                         smithy.SchemaExtensions
-	eSourceEventMetadata_eventTypeVersion                                                        smithy.SchemaExtensions
-	eSourceEventMetadata_sourceEventId                                                           smithy.SchemaExtensions
-	eSourceEventMetadata_eventOriginRegion                                                       smithy.SchemaExtensions
-	eSourceEventMetadata_relatedAccount                                                          smithy.SchemaExtensions
-	eSourceEventMetadata_source                                                                  smithy.SchemaExtensions
-	eSourceEventMetadata_eventOccurrenceTime                                                     smithy.SchemaExtensions
-	eSourceEventMetadata_eventType                                                               smithy.SchemaExtensions
-	eSourceEventMetadata_relatedResources                                                        smithy.SchemaExtensions
-	eSourceEventMetadataSummary                                                                  smithy.SchemaExtensions
-	eSourceEventMetadataSummary_eventOriginRegion                                                smithy.SchemaExtensions
-	eSourceEventMetadataSummary_source                                                           smithy.SchemaExtensions
-	eSourceEventMetadataSummary_eventType                                                        smithy.SchemaExtensions
-	e_StatusSummaryByRegion                                                                      smithy.SchemaExtensions
-	e_StatusSummaryByRegion_key                                                                  smithy.SchemaExtensions
-	e_StatusSummaryByRegion_value                                                                smithy.SchemaExtensions
-	eSummarizationDimensionDetail                                                                smithy.SchemaExtensions
-	eSummarizationDimensionDetail_name                                                           smithy.SchemaExtensions
-	eSummarizationDimensionDetail_value                                                          smithy.SchemaExtensions
-	e_SummarizationDimensionDetails                                                              smithy.SchemaExtensions
-	e_SummarizationDimensionDetails_member                                                       smithy.SchemaExtensions
-	eSummarizationDimensionOverview                                                              smithy.SchemaExtensions
-	eSummarizationDimensionOverview_name                                                         smithy.SchemaExtensions
-	eSummarizationDimensionOverview_count                                                        smithy.SchemaExtensions
-	eSummarizationDimensionOverview_sampleValues                                                 smithy.SchemaExtensions
-	e_SummarizationDimensionOverviews                                                            smithy.SchemaExtensions
-	e_SummarizationDimensionOverviews_member                                                     smithy.SchemaExtensions
-	e_TagKey                                                                                     smithy.SchemaExtensions
-	e_TagKeys                                                                                    smithy.SchemaExtensions
-	e_TagKeys_member                                                                             smithy.SchemaExtensions
-	e_TagMap                                                                                     smithy.SchemaExtensions
-	e_TagMap_key                                                                                 smithy.SchemaExtensions
-	e_TagMap_value                                                                               smithy.SchemaExtensions
-	e_Tags                                                                                       smithy.SchemaExtensions
-	e_Tags_member                                                                                smithy.SchemaExtensions
-	e_TagValue                                                                                   smithy.SchemaExtensions
-	e_TextByLocale                                                                               smithy.SchemaExtensions
-	e_TextByLocale_key                                                                           smithy.SchemaExtensions
-	e_TextByLocale_value                                                                         smithy.SchemaExtensions
-	e_TextPartId                                                                                 smithy.SchemaExtensions
-	e_TextPartReference                                                                          smithy.SchemaExtensions
-	e_TextParts                                                                                  smithy.SchemaExtensions
-	e_TextParts_key                                                                              smithy.SchemaExtensions
-	e_TextParts_value                                                                            smithy.SchemaExtensions
-	e_TextPartType                                                                               smithy.SchemaExtensions
-	eTextPartValue                                                                               smithy.SchemaExtensions
-	eTextPartValue_type                                                                          smithy.SchemaExtensions
-	eTextPartValue_displayText                                                                   smithy.SchemaExtensions
-	eTextPartValue_textByLocale                                                                  smithy.SchemaExtensions
-	eTextPartValue_url                                                                           smithy.SchemaExtensions
-	eThrottlingException                                                                         smithy.SchemaExtensions
-	eThrottlingException_message                                                                 smithy.SchemaExtensions
-	eThrottlingException_serviceCode                                                             smithy.SchemaExtensions
-	eThrottlingException_quotaCode                                                               smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                                                       smithy.SchemaExtensions
-	e_Url                                                                                        smithy.SchemaExtensions
-	eValidationException                                                                         smithy.SchemaExtensions
-	eValidationException_message                                                                 smithy.SchemaExtensions
-	eValidationException_reason                                                                  smithy.SchemaExtensions
-	eValidationException_fieldList                                                               smithy.SchemaExtensions
-	eValidationExceptionField                                                                    smithy.SchemaExtensions
-	eValidationExceptionField_name                                                               smithy.SchemaExtensions
-	eValidationExceptionField_message                                                            smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                                               smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                                        smithy.SchemaExtensions
-	e_ValidationExceptionReason                                                                  smithy.SchemaExtensions
-	eAssociateChannelRequest                                                                     smithy.SchemaExtensions
-	eAssociateChannelRequest_arn                                                                 smithy.SchemaExtensions
-	eAssociateChannelRequest_notificationConfigurationArn                                        smithy.SchemaExtensions
-	eAssociateChannelResponse                                                                    smithy.SchemaExtensions
-	eAssociateManagedNotificationAccountContactRequest                                           smithy.SchemaExtensions
-	eAssociateManagedNotificationAccountContactRequest_contactIdentifier                         smithy.SchemaExtensions
-	eAssociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn       smithy.SchemaExtensions
-	eAssociateManagedNotificationAccountContactRequest_isSensitiveEventsSubscribed               smithy.SchemaExtensions
-	eAssociateManagedNotificationAccountContactResponse                                          smithy.SchemaExtensions
-	eAssociateManagedNotificationAdditionalChannelRequest                                        smithy.SchemaExtensions
-	eAssociateManagedNotificationAdditionalChannelRequest_channelArn                             smithy.SchemaExtensions
-	eAssociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn    smithy.SchemaExtensions
-	eAssociateManagedNotificationAdditionalChannelRequest_isSensitiveEventsSubscribed            smithy.SchemaExtensions
-	eAssociateManagedNotificationAdditionalChannelResponse                                       smithy.SchemaExtensions
-	eAssociateOrganizationalUnitRequest                                                          smithy.SchemaExtensions
-	eAssociateOrganizationalUnitRequest_organizationalUnitId                                     smithy.SchemaExtensions
-	eAssociateOrganizationalUnitRequest_notificationConfigurationArn                             smithy.SchemaExtensions
-	eAssociateOrganizationalUnitResponse                                                         smithy.SchemaExtensions
-	eCreateEventRuleRequest                                                                      smithy.SchemaExtensions
-	eCreateEventRuleRequest_notificationConfigurationArn                                         smithy.SchemaExtensions
-	eCreateEventRuleRequest_source                                                               smithy.SchemaExtensions
-	eCreateEventRuleRequest_eventType                                                            smithy.SchemaExtensions
-	eCreateEventRuleRequest_eventPattern                                                         smithy.SchemaExtensions
-	eCreateEventRuleRequest_regions                                                              smithy.SchemaExtensions
-	eCreateEventRuleResponse                                                                     smithy.SchemaExtensions
-	eCreateEventRuleResponse_arn                                                                 smithy.SchemaExtensions
-	eCreateEventRuleResponse_notificationConfigurationArn                                        smithy.SchemaExtensions
-	eCreateEventRuleResponse_statusSummaryByRegion                                               smithy.SchemaExtensions
-	eCreateNotificationConfigurationRequest                                                      smithy.SchemaExtensions
-	eCreateNotificationConfigurationRequest_name                                                 smithy.SchemaExtensions
-	eCreateNotificationConfigurationRequest_description                                          smithy.SchemaExtensions
-	eCreateNotificationConfigurationRequest_aggregationDuration                                  smithy.SchemaExtensions
-	eCreateNotificationConfigurationRequest_tags                                                 smithy.SchemaExtensions
-	eCreateNotificationConfigurationResponse                                                     smithy.SchemaExtensions
-	eCreateNotificationConfigurationResponse_arn                                                 smithy.SchemaExtensions
-	eCreateNotificationConfigurationResponse_status                                              smithy.SchemaExtensions
-	eDeleteEventRuleRequest                                                                      smithy.SchemaExtensions
-	eDeleteEventRuleRequest_arn                                                                  smithy.SchemaExtensions
-	eDeleteEventRuleResponse                                                                     smithy.SchemaExtensions
-	eDeleteNotificationConfigurationRequest                                                      smithy.SchemaExtensions
-	eDeleteNotificationConfigurationRequest_arn                                                  smithy.SchemaExtensions
-	eDeleteNotificationConfigurationResponse                                                     smithy.SchemaExtensions
-	eDeregisterNotificationHubRequest                                                            smithy.SchemaExtensions
-	eDeregisterNotificationHubRequest_notificationHubRegion                                      smithy.SchemaExtensions
-	eDeregisterNotificationHubResponse                                                           smithy.SchemaExtensions
-	eDeregisterNotificationHubResponse_notificationHubRegion                                     smithy.SchemaExtensions
-	eDeregisterNotificationHubResponse_statusSummary                                             smithy.SchemaExtensions
-	eDisableNotificationsAccessForOrganizationRequest                                            smithy.SchemaExtensions
-	eDisableNotificationsAccessForOrganizationResponse                                           smithy.SchemaExtensions
-	eDisassociateChannelRequest                                                                  smithy.SchemaExtensions
-	eDisassociateChannelRequest_arn                                                              smithy.SchemaExtensions
-	eDisassociateChannelRequest_notificationConfigurationArn                                     smithy.SchemaExtensions
-	eDisassociateChannelResponse                                                                 smithy.SchemaExtensions
-	eDisassociateManagedNotificationAccountContactRequest                                        smithy.SchemaExtensions
-	eDisassociateManagedNotificationAccountContactRequest_contactIdentifier                      smithy.SchemaExtensions
-	eDisassociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn    smithy.SchemaExtensions
-	eDisassociateManagedNotificationAccountContactResponse                                       smithy.SchemaExtensions
-	eDisassociateManagedNotificationAdditionalChannelRequest                                     smithy.SchemaExtensions
-	eDisassociateManagedNotificationAdditionalChannelRequest_channelArn                          smithy.SchemaExtensions
-	eDisassociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn smithy.SchemaExtensions
-	eDisassociateManagedNotificationAdditionalChannelResponse                                    smithy.SchemaExtensions
-	eDisassociateOrganizationalUnitRequest                                                       smithy.SchemaExtensions
-	eDisassociateOrganizationalUnitRequest_organizationalUnitId                                  smithy.SchemaExtensions
-	eDisassociateOrganizationalUnitRequest_notificationConfigurationArn                          smithy.SchemaExtensions
-	eDisassociateOrganizationalUnitResponse                                                      smithy.SchemaExtensions
-	eEnableNotificationsAccessForOrganizationRequest                                             smithy.SchemaExtensions
-	eEnableNotificationsAccessForOrganizationResponse                                            smithy.SchemaExtensions
-	eGetEventRuleRequest                                                                         smithy.SchemaExtensions
-	eGetEventRuleRequest_arn                                                                     smithy.SchemaExtensions
-	eGetEventRuleResponse                                                                        smithy.SchemaExtensions
-	eGetEventRuleResponse_arn                                                                    smithy.SchemaExtensions
-	eGetEventRuleResponse_notificationConfigurationArn                                           smithy.SchemaExtensions
-	eGetEventRuleResponse_creationTime                                                           smithy.SchemaExtensions
-	eGetEventRuleResponse_source                                                                 smithy.SchemaExtensions
-	eGetEventRuleResponse_eventType                                                              smithy.SchemaExtensions
-	eGetEventRuleResponse_eventPattern                                                           smithy.SchemaExtensions
-	eGetEventRuleResponse_regions                                                                smithy.SchemaExtensions
-	eGetEventRuleResponse_managedRules                                                           smithy.SchemaExtensions
-	eGetEventRuleResponse_statusSummaryByRegion                                                  smithy.SchemaExtensions
-	eGetManagedNotificationChildEventRequest                                                     smithy.SchemaExtensions
-	eGetManagedNotificationChildEventRequest_arn                                                 smithy.SchemaExtensions
-	eGetManagedNotificationChildEventRequest_locale                                              smithy.SchemaExtensions
-	eGetManagedNotificationChildEventResponse                                                    smithy.SchemaExtensions
-	eGetManagedNotificationChildEventResponse_arn                                                smithy.SchemaExtensions
-	eGetManagedNotificationChildEventResponse_managedNotificationConfigurationArn                smithy.SchemaExtensions
-	eGetManagedNotificationChildEventResponse_creationTime                                       smithy.SchemaExtensions
-	eGetManagedNotificationChildEventResponse_content                                            smithy.SchemaExtensions
-	eGetManagedNotificationConfigurationRequest                                                  smithy.SchemaExtensions
-	eGetManagedNotificationConfigurationRequest_arn                                              smithy.SchemaExtensions
-	eGetManagedNotificationConfigurationResponse                                                 smithy.SchemaExtensions
-	eGetManagedNotificationConfigurationResponse_arn                                             smithy.SchemaExtensions
-	eGetManagedNotificationConfigurationResponse_name                                            smithy.SchemaExtensions
-	eGetManagedNotificationConfigurationResponse_description                                     smithy.SchemaExtensions
-	eGetManagedNotificationConfigurationResponse_category                                        smithy.SchemaExtensions
-	eGetManagedNotificationConfigurationResponse_subCategory                                     smithy.SchemaExtensions
-	eGetManagedNotificationEventRequest                                                          smithy.SchemaExtensions
-	eGetManagedNotificationEventRequest_arn                                                      smithy.SchemaExtensions
-	eGetManagedNotificationEventRequest_locale                                                   smithy.SchemaExtensions
-	eGetManagedNotificationEventResponse                                                         smithy.SchemaExtensions
-	eGetManagedNotificationEventResponse_arn                                                     smithy.SchemaExtensions
-	eGetManagedNotificationEventResponse_managedNotificationConfigurationArn                     smithy.SchemaExtensions
-	eGetManagedNotificationEventResponse_creationTime                                            smithy.SchemaExtensions
-	eGetManagedNotificationEventResponse_content                                                 smithy.SchemaExtensions
-	eGetNotificationConfigurationRequest                                                         smithy.SchemaExtensions
-	eGetNotificationConfigurationRequest_arn                                                     smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse                                                        smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse_arn                                                    smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse_name                                                   smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse_description                                            smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse_status                                                 smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse_creationTime                                           smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse_aggregationDuration                                    smithy.SchemaExtensions
-	eGetNotificationConfigurationResponse_subtype                                                smithy.SchemaExtensions
-	eGetNotificationEventRequest                                                                 smithy.SchemaExtensions
-	eGetNotificationEventRequest_arn                                                             smithy.SchemaExtensions
-	eGetNotificationEventRequest_locale                                                          smithy.SchemaExtensions
-	eGetNotificationEventResponse                                                                smithy.SchemaExtensions
-	eGetNotificationEventResponse_arn                                                            smithy.SchemaExtensions
-	eGetNotificationEventResponse_notificationConfigurationArn                                   smithy.SchemaExtensions
-	eGetNotificationEventResponse_creationTime                                                   smithy.SchemaExtensions
-	eGetNotificationEventResponse_content                                                        smithy.SchemaExtensions
-	eGetNotificationsAccessForOrganizationRequest                                                smithy.SchemaExtensions
-	eGetNotificationsAccessForOrganizationResponse                                               smithy.SchemaExtensions
-	eGetNotificationsAccessForOrganizationResponse_notificationsAccessForOrganization            smithy.SchemaExtensions
-	eListChannelsRequest                                                                         smithy.SchemaExtensions
-	eListChannelsRequest_notificationConfigurationArn                                            smithy.SchemaExtensions
-	eListChannelsRequest_maxResults                                                              smithy.SchemaExtensions
-	eListChannelsRequest_nextToken                                                               smithy.SchemaExtensions
-	eListChannelsResponse                                                                        smithy.SchemaExtensions
-	eListChannelsResponse_nextToken                                                              smithy.SchemaExtensions
-	eListChannelsResponse_channels                                                               smithy.SchemaExtensions
-	eListEventRulesRequest                                                                       smithy.SchemaExtensions
-	eListEventRulesRequest_notificationConfigurationArn                                          smithy.SchemaExtensions
-	eListEventRulesRequest_maxResults                                                            smithy.SchemaExtensions
-	eListEventRulesRequest_nextToken                                                             smithy.SchemaExtensions
-	eListEventRulesResponse                                                                      smithy.SchemaExtensions
-	eListEventRulesResponse_nextToken                                                            smithy.SchemaExtensions
-	eListEventRulesResponse_eventRules                                                           smithy.SchemaExtensions
-	eListManagedNotificationChannelAssociationsRequest                                           smithy.SchemaExtensions
-	eListManagedNotificationChannelAssociationsRequest_managedNotificationConfigurationArn       smithy.SchemaExtensions
-	eListManagedNotificationChannelAssociationsRequest_maxResults                                smithy.SchemaExtensions
-	eListManagedNotificationChannelAssociationsRequest_nextToken                                 smithy.SchemaExtensions
-	eListManagedNotificationChannelAssociationsResponse                                          smithy.SchemaExtensions
-	eListManagedNotificationChannelAssociationsResponse_nextToken                                smithy.SchemaExtensions
-	eListManagedNotificationChannelAssociationsResponse_channelAssociations                      smithy.SchemaExtensions
-	eListManagedNotificationChildEventsRequest                                                   smithy.SchemaExtensions
-	eListManagedNotificationChildEventsRequest_aggregateManagedNotificationEventArn              smithy.SchemaExtensions
-	eListManagedNotificationChildEventsRequest_startTime                                         smithy.SchemaExtensions
-	eListManagedNotificationChildEventsRequest_endTime                                           smithy.SchemaExtensions
-	eListManagedNotificationChildEventsRequest_locale                                            smithy.SchemaExtensions
-	eListManagedNotificationChildEventsRequest_maxResults                                        smithy.SchemaExtensions
-	eListManagedNotificationChildEventsRequest_relatedAccount                                    smithy.SchemaExtensions
-	eListManagedNotificationChildEventsRequest_organizationalUnitId                              smithy.SchemaExtensions
-	eListManagedNotificationChildEventsRequest_nextToken                                         smithy.SchemaExtensions
-	eListManagedNotificationChildEventsResponse                                                  smithy.SchemaExtensions
-	eListManagedNotificationChildEventsResponse_nextToken                                        smithy.SchemaExtensions
-	eListManagedNotificationChildEventsResponse_managedNotificationChildEvents                   smithy.SchemaExtensions
-	eListManagedNotificationConfigurationsRequest                                                smithy.SchemaExtensions
-	eListManagedNotificationConfigurationsRequest_channelIdentifier                              smithy.SchemaExtensions
-	eListManagedNotificationConfigurationsRequest_maxResults                                     smithy.SchemaExtensions
-	eListManagedNotificationConfigurationsRequest_nextToken                                      smithy.SchemaExtensions
-	eListManagedNotificationConfigurationsResponse                                               smithy.SchemaExtensions
-	eListManagedNotificationConfigurationsResponse_nextToken                                     smithy.SchemaExtensions
-	eListManagedNotificationConfigurationsResponse_managedNotificationConfigurations             smithy.SchemaExtensions
-	eListManagedNotificationEventsRequest                                                        smithy.SchemaExtensions
-	eListManagedNotificationEventsRequest_startTime                                              smithy.SchemaExtensions
-	eListManagedNotificationEventsRequest_endTime                                                smithy.SchemaExtensions
-	eListManagedNotificationEventsRequest_locale                                                 smithy.SchemaExtensions
-	eListManagedNotificationEventsRequest_source                                                 smithy.SchemaExtensions
-	eListManagedNotificationEventsRequest_maxResults                                             smithy.SchemaExtensions
-	eListManagedNotificationEventsRequest_nextToken                                              smithy.SchemaExtensions
-	eListManagedNotificationEventsRequest_organizationalUnitId                                   smithy.SchemaExtensions
-	eListManagedNotificationEventsRequest_relatedAccount                                         smithy.SchemaExtensions
-	eListManagedNotificationEventsRequest_includeSensitiveEvents                                 smithy.SchemaExtensions
-	eListManagedNotificationEventsResponse                                                       smithy.SchemaExtensions
-	eListManagedNotificationEventsResponse_nextToken                                             smithy.SchemaExtensions
-	eListManagedNotificationEventsResponse_managedNotificationEvents                             smithy.SchemaExtensions
-	eListMemberAccountsRequest                                                                   smithy.SchemaExtensions
-	eListMemberAccountsRequest_notificationConfigurationArn                                      smithy.SchemaExtensions
-	eListMemberAccountsRequest_maxResults                                                        smithy.SchemaExtensions
-	eListMemberAccountsRequest_nextToken                                                         smithy.SchemaExtensions
-	eListMemberAccountsRequest_memberAccount                                                     smithy.SchemaExtensions
-	eListMemberAccountsRequest_status                                                            smithy.SchemaExtensions
-	eListMemberAccountsRequest_organizationalUnitId                                              smithy.SchemaExtensions
-	eListMemberAccountsResponse                                                                  smithy.SchemaExtensions
-	eListMemberAccountsResponse_memberAccounts                                                   smithy.SchemaExtensions
-	eListMemberAccountsResponse_nextToken                                                        smithy.SchemaExtensions
-	eListNotificationConfigurationsRequest                                                       smithy.SchemaExtensions
-	eListNotificationConfigurationsRequest_eventRuleSource                                       smithy.SchemaExtensions
-	eListNotificationConfigurationsRequest_channelArn                                            smithy.SchemaExtensions
-	eListNotificationConfigurationsRequest_status                                                smithy.SchemaExtensions
-	eListNotificationConfigurationsRequest_subtype                                               smithy.SchemaExtensions
-	eListNotificationConfigurationsRequest_maxResults                                            smithy.SchemaExtensions
-	eListNotificationConfigurationsRequest_nextToken                                             smithy.SchemaExtensions
-	eListNotificationConfigurationsResponse                                                      smithy.SchemaExtensions
-	eListNotificationConfigurationsResponse_nextToken                                            smithy.SchemaExtensions
-	eListNotificationConfigurationsResponse_notificationConfigurations                           smithy.SchemaExtensions
-	eListNotificationEventsRequest                                                               smithy.SchemaExtensions
-	eListNotificationEventsRequest_startTime                                                     smithy.SchemaExtensions
-	eListNotificationEventsRequest_endTime                                                       smithy.SchemaExtensions
-	eListNotificationEventsRequest_locale                                                        smithy.SchemaExtensions
-	eListNotificationEventsRequest_source                                                        smithy.SchemaExtensions
-	eListNotificationEventsRequest_includeChildEvents                                            smithy.SchemaExtensions
-	eListNotificationEventsRequest_aggregateNotificationEventArn                                 smithy.SchemaExtensions
-	eListNotificationEventsRequest_maxResults                                                    smithy.SchemaExtensions
-	eListNotificationEventsRequest_nextToken                                                     smithy.SchemaExtensions
-	eListNotificationEventsRequest_organizationalUnitId                                          smithy.SchemaExtensions
-	eListNotificationEventsResponse                                                              smithy.SchemaExtensions
-	eListNotificationEventsResponse_nextToken                                                    smithy.SchemaExtensions
-	eListNotificationEventsResponse_notificationEvents                                           smithy.SchemaExtensions
-	eListNotificationHubsRequest                                                                 smithy.SchemaExtensions
-	eListNotificationHubsRequest_maxResults                                                      smithy.SchemaExtensions
-	eListNotificationHubsRequest_nextToken                                                       smithy.SchemaExtensions
-	eListNotificationHubsResponse                                                                smithy.SchemaExtensions
-	eListNotificationHubsResponse_notificationHubs                                               smithy.SchemaExtensions
-	eListNotificationHubsResponse_nextToken                                                      smithy.SchemaExtensions
-	eListOrganizationalUnitsRequest                                                              smithy.SchemaExtensions
-	eListOrganizationalUnitsRequest_notificationConfigurationArn                                 smithy.SchemaExtensions
-	eListOrganizationalUnitsRequest_maxResults                                                   smithy.SchemaExtensions
-	eListOrganizationalUnitsRequest_nextToken                                                    smithy.SchemaExtensions
-	eListOrganizationalUnitsResponse                                                             smithy.SchemaExtensions
-	eListOrganizationalUnitsResponse_organizationalUnits                                         smithy.SchemaExtensions
-	eListOrganizationalUnitsResponse_nextToken                                                   smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_arn                                                              smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                                 smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                                            smithy.SchemaExtensions
-	eRegisterNotificationHubRequest                                                              smithy.SchemaExtensions
-	eRegisterNotificationHubRequest_notificationHubRegion                                        smithy.SchemaExtensions
-	eRegisterNotificationHubResponse                                                             smithy.SchemaExtensions
-	eRegisterNotificationHubResponse_notificationHubRegion                                       smithy.SchemaExtensions
-	eRegisterNotificationHubResponse_statusSummary                                               smithy.SchemaExtensions
-	eRegisterNotificationHubResponse_creationTime                                                smithy.SchemaExtensions
-	eRegisterNotificationHubResponse_lastActivationTime                                          smithy.SchemaExtensions
-	eTagResourceRequest                                                                          smithy.SchemaExtensions
-	eTagResourceRequest_arn                                                                      smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                                     smithy.SchemaExtensions
-	eTagResourceResponse                                                                         smithy.SchemaExtensions
-	eUntagResourceRequest                                                                        smithy.SchemaExtensions
-	eUntagResourceRequest_arn                                                                    smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                                                smithy.SchemaExtensions
-	eUntagResourceResponse                                                                       smithy.SchemaExtensions
-	eUpdateEventRuleRequest                                                                      smithy.SchemaExtensions
-	eUpdateEventRuleRequest_arn                                                                  smithy.SchemaExtensions
-	eUpdateEventRuleRequest_eventPattern                                                         smithy.SchemaExtensions
-	eUpdateEventRuleRequest_regions                                                              smithy.SchemaExtensions
-	eUpdateEventRuleResponse                                                                     smithy.SchemaExtensions
-	eUpdateEventRuleResponse_arn                                                                 smithy.SchemaExtensions
-	eUpdateEventRuleResponse_notificationConfigurationArn                                        smithy.SchemaExtensions
-	eUpdateEventRuleResponse_statusSummaryByRegion                                               smithy.SchemaExtensions
-	eUpdateManagedNotificationChannelAssociationRequest                                          smithy.SchemaExtensions
-	eUpdateManagedNotificationChannelAssociationRequest_managedNotificationConfigurationArn      smithy.SchemaExtensions
-	eUpdateManagedNotificationChannelAssociationRequest_channelIdentifier                        smithy.SchemaExtensions
-	eUpdateManagedNotificationChannelAssociationRequest_isSensitiveEventsSubscribed              smithy.SchemaExtensions
-	eUpdateManagedNotificationChannelAssociationResponse                                         smithy.SchemaExtensions
-	eUpdateNotificationConfigurationRequest                                                      smithy.SchemaExtensions
-	eUpdateNotificationConfigurationRequest_arn                                                  smithy.SchemaExtensions
-	eUpdateNotificationConfigurationRequest_name                                                 smithy.SchemaExtensions
-	eUpdateNotificationConfigurationRequest_description                                          smithy.SchemaExtensions
-	eUpdateNotificationConfigurationRequest_aggregationDuration                                  smithy.SchemaExtensions
-	eUpdateNotificationConfigurationResponse                                                     smithy.SchemaExtensions
-	eUpdateNotificationConfigurationResponse_arn                                                 smithy.SchemaExtensions
+const ns = "com.amazonaws.notifications"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociateChannel                                         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AssociateChannel"}
-	iAssociateManagedNotificationAccountContact               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AssociateManagedNotificationAccountContact"}
-	iAssociateManagedNotificationAdditionalChannel            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AssociateManagedNotificationAdditionalChannel"}
-	iAssociateOrganizationalUnit                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AssociateOrganizationalUnit"}
-	iCreateEventRule                                          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "CreateEventRule"}
-	iCreateNotificationConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "CreateNotificationConfiguration"}
-	iDeleteEventRule                                          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DeleteEventRule"}
-	iDeleteNotificationConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DeleteNotificationConfiguration"}
-	iDeregisterNotificationHub                                = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DeregisterNotificationHub"}
-	iDisableNotificationsAccessForOrganization                = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisableNotificationsAccessForOrganization"}
-	iDisassociateChannel                                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisassociateChannel"}
-	iDisassociateManagedNotificationAccountContact            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisassociateManagedNotificationAccountContact"}
-	iDisassociateManagedNotificationAdditionalChannel         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisassociateManagedNotificationAdditionalChannel"}
-	iDisassociateOrganizationalUnit                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisassociateOrganizationalUnit"}
-	iEnableNotificationsAccessForOrganization                 = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "EnableNotificationsAccessForOrganization"}
-	iGetEventRule                                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetEventRule"}
-	iGetManagedNotificationChildEvent                         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetManagedNotificationChildEvent"}
-	iGetManagedNotificationConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetManagedNotificationConfiguration"}
-	iGetManagedNotificationEvent                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetManagedNotificationEvent"}
-	iGetNotificationConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetNotificationConfiguration"}
-	iGetNotificationEvent                                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetNotificationEvent"}
-	iGetNotificationsAccessForOrganization                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetNotificationsAccessForOrganization"}
-	iListChannels                                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListChannels"}
-	iListEventRules                                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListEventRules"}
-	iListManagedNotificationChannelAssociations               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListManagedNotificationChannelAssociations"}
-	iListManagedNotificationChildEvents                       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListManagedNotificationChildEvents"}
-	iListManagedNotificationConfigurations                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListManagedNotificationConfigurations"}
-	iListManagedNotificationEvents                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListManagedNotificationEvents"}
-	iListMemberAccounts                                       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListMemberAccounts"}
-	iListNotificationConfigurations                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListNotificationConfigurations"}
-	iListNotificationEvents                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListNotificationEvents"}
-	iListNotificationHubs                                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListNotificationHubs"}
-	iListOrganizationalUnits                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListOrganizationalUnits"}
-	iListTagsForResource                                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListTagsForResource"}
-	iRegisterNotificationHub                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "RegisterNotificationHub"}
-	iTagResource                                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TagResource"}
-	iUntagResource                                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "UntagResource"}
-	iUpdateEventRule                                          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "UpdateEventRule"}
-	iUpdateManagedNotificationChannelAssociation              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "UpdateManagedNotificationChannelAssociation"}
-	iUpdateNotificationConfiguration                          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "UpdateNotificationConfiguration"}
-	i_Notifications                                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Notifications"}
-	iAccessDeniedException                                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AccessDeniedException"}
-	iAccessStatus                                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AccessStatus"}
-	i_AccountContactType                                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AccountContactType"}
-	i_AccountId                                               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AccountId"}
-	i_AggregatedNotificationRegions                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AggregatedNotificationRegions"}
-	iAggregationDetail                                        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AggregationDetail"}
-	i_AggregationDuration                                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AggregationDuration"}
-	i_AggregationEventType                                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AggregationEventType"}
-	iAggregationKey                                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AggregationKey"}
-	i_AggregationKeys                                         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AggregationKeys"}
-	iAggregationSummary                                       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AggregationSummary"}
-	i_Arn                                                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Arn"}
-	i_AttachmentContentType                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AttachmentContentType"}
-	i_AttachmentDisplayName                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AttachmentDisplayName"}
-	i_ChannelArn                                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ChannelArn"}
-	i_ChannelAssociationOverrideOption                        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ChannelAssociationOverrideOption"}
-	i_ChannelIdentifier                                       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ChannelIdentifier"}
-	i_Channels                                                = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Channels"}
-	iChannelType                                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ChannelType"}
-	iConflictException                                        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ConflictException"}
-	i_CreationTime                                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "CreationTime"}
-	iDimension                                                = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Dimension"}
-	i_Dimensions                                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Dimensions"}
-	i_ErrorMessage                                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ErrorMessage"}
-	i_EventRuleArn                                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "EventRuleArn"}
-	i_EventRuleEventPattern                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "EventRuleEventPattern"}
-	i_EventRules                                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "EventRules"}
-	i_EventRuleStatus                                         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "EventRuleStatus"}
-	i_EventRuleStatusReason                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "EventRuleStatusReason"}
-	iEventRuleStatusSummary                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "EventRuleStatusSummary"}
-	iEventRuleStructure                                       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "EventRuleStructure"}
-	i_EventStatus                                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "EventStatus"}
-	i_EventType                                               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "EventType"}
-	iInternalServerException                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "InternalServerException"}
-	i_LastActivationTime                                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "LastActivationTime"}
-	i_LocaleCode                                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "LocaleCode"}
-	i_ManagedNotificationChannelAssociations                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationChannelAssociations"}
-	iManagedNotificationChannelAssociationSummary             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationChannelAssociationSummary"}
-	i_ManagedNotificationChannelIdentifier                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationChannelIdentifier"}
-	iManagedNotificationChildEvent                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationChildEvent"}
-	i_ManagedNotificationChildEventArn                        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationChildEventArn"}
-	iManagedNotificationChildEventOverview                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationChildEventOverview"}
-	i_ManagedNotificationChildEvents                          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationChildEvents"}
-	iManagedNotificationChildEventSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationChildEventSummary"}
-	i_ManagedNotificationConfigurationDescription             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationConfigurationDescription"}
-	i_ManagedNotificationConfigurationName                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationConfigurationName"}
-	i_ManagedNotificationConfigurationOsArn                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationConfigurationOsArn"}
-	i_ManagedNotificationConfigurations                       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationConfigurations"}
-	iManagedNotificationConfigurationStructure                = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationConfigurationStructure"}
-	iManagedNotificationEvent                                 = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationEvent"}
-	i_ManagedNotificationEventArn                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationEventArn"}
-	iManagedNotificationEventOverview                         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationEventOverview"}
-	i_ManagedNotificationEvents                               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationEvents"}
-	iManagedNotificationEventSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedNotificationEventSummary"}
-	i_ManagedRuleArn                                          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedRuleArn"}
-	i_ManagedRuleArns                                         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedRuleArns"}
-	iManagedSourceEventMetadataSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ManagedSourceEventMetadataSummary"}
-	i_Media                                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Media"}
-	iMediaElement                                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "MediaElement"}
-	i_MediaElementType                                        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "MediaElementType"}
-	i_MediaId                                                 = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "MediaId"}
-	iMemberAccount                                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "MemberAccount"}
-	i_MemberAccountNotificationConfigurationStatus            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "MemberAccountNotificationConfigurationStatus"}
-	i_MemberAccounts                                          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "MemberAccounts"}
-	iMessageComponents                                        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "MessageComponents"}
-	iMessageComponentsSummary                                 = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "MessageComponentsSummary"}
-	i_NextToken                                               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NextToken"}
-	i_NotificationConfigurationArn                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationConfigurationArn"}
-	i_NotificationConfigurationDescription                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationConfigurationDescription"}
-	i_NotificationConfigurationName                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationConfigurationName"}
-	i_NotificationConfigurations                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationConfigurations"}
-	i_NotificationConfigurationStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationConfigurationStatus"}
-	iNotificationConfigurationStructure                       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationConfigurationStructure"}
-	i_NotificationConfigurationSubtype                        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationConfigurationSubtype"}
-	i_NotificationEventArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationEventArn"}
-	iNotificationEventAttachment                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationEventAttachment"}
-	i_NotificationEventAttachmentList                         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationEventAttachmentList"}
-	i_NotificationEventId                                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationEventId"}
-	iNotificationEventOverview                                = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationEventOverview"}
-	i_NotificationEvents                                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationEvents"}
-	iNotificationEventSchema                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationEventSchema"}
-	iNotificationEventSummary                                 = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationEventSummary"}
-	iNotificationHubOverview                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationHubOverview"}
-	i_NotificationHubs                                        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationHubs"}
-	i_NotificationHubStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationHubStatus"}
-	i_NotificationHubStatusReason                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationHubStatusReason"}
-	iNotificationHubStatusSummary                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationHubStatusSummary"}
-	iNotificationsAccessForOrganization                       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationsAccessForOrganization"}
-	i_NotificationType                                        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "NotificationType"}
-	i_OrganizationalUnitId                                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "OrganizationalUnitId"}
-	i_OrganizationalUnits                                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "OrganizationalUnits"}
-	i_QuotaCode                                               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "QuotaCode"}
-	i_Region                                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Region"}
-	i_Regions                                                 = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Regions"}
-	iResource                                                 = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Resource"}
-	i_ResourceId                                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ResourceId"}
-	iResourceNotFoundException                                = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ResourceNotFoundException"}
-	i_Resources                                               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Resources"}
-	i_ResourceType                                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ResourceType"}
-	i_SampleAggregationDimensionValues                        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "SampleAggregationDimensionValues"}
-	i_SchemaVersion                                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "SchemaVersion"}
-	i_SensitiveUrl                                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "SensitiveUrl"}
-	i_ServiceCode                                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ServiceCode"}
-	iServiceQuotaExceededException                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ServiceQuotaExceededException"}
-	i_Source                                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Source"}
-	iSourceEventMetadata                                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "SourceEventMetadata"}
-	iSourceEventMetadataSummary                               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "SourceEventMetadataSummary"}
-	i_StatusSummaryByRegion                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "StatusSummaryByRegion"}
-	iSummarizationDimensionDetail                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "SummarizationDimensionDetail"}
-	i_SummarizationDimensionDetails                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "SummarizationDimensionDetails"}
-	iSummarizationDimensionOverview                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "SummarizationDimensionOverview"}
-	i_SummarizationDimensionOverviews                         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "SummarizationDimensionOverviews"}
-	i_TagKey                                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TagKey"}
-	i_TagKeys                                                 = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TagKeys"}
-	i_TagMap                                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TagMap"}
-	i_Tags                                                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Tags"}
-	i_TagValue                                                = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TagValue"}
-	i_TextByLocale                                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TextByLocale"}
-	i_TextPartId                                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TextPartId"}
-	i_TextPartReference                                       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TextPartReference"}
-	i_TextParts                                               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TextParts"}
-	i_TextPartType                                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TextPartType"}
-	iTextPartValue                                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TextPartValue"}
-	iThrottlingException                                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ThrottlingException"}
-	i_Url                                                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "Url"}
-	iValidationException                                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ValidationException"}
-	iValidationExceptionField                                 = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ValidationExceptionFieldList"}
-	i_ValidationExceptionReason                               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ValidationExceptionReason"}
-	iAssociateChannelRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AssociateChannelRequest"}
-	iAssociateChannelResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AssociateChannelResponse"}
-	iAssociateManagedNotificationAccountContactRequest        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AssociateManagedNotificationAccountContactRequest"}
-	iAssociateManagedNotificationAccountContactResponse       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AssociateManagedNotificationAccountContactResponse"}
-	iAssociateManagedNotificationAdditionalChannelRequest     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AssociateManagedNotificationAdditionalChannelRequest"}
-	iAssociateManagedNotificationAdditionalChannelResponse    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AssociateManagedNotificationAdditionalChannelResponse"}
-	iAssociateOrganizationalUnitRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AssociateOrganizationalUnitRequest"}
-	iAssociateOrganizationalUnitResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "AssociateOrganizationalUnitResponse"}
-	iCreateEventRuleRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "CreateEventRuleRequest"}
-	iCreateEventRuleResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "CreateEventRuleResponse"}
-	iCreateNotificationConfigurationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "CreateNotificationConfigurationRequest"}
-	iCreateNotificationConfigurationResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "CreateNotificationConfigurationResponse"}
-	iDeleteEventRuleRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DeleteEventRuleRequest"}
-	iDeleteEventRuleResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DeleteEventRuleResponse"}
-	iDeleteNotificationConfigurationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DeleteNotificationConfigurationRequest"}
-	iDeleteNotificationConfigurationResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DeleteNotificationConfigurationResponse"}
-	iDeregisterNotificationHubRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DeregisterNotificationHubRequest"}
-	iDeregisterNotificationHubResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DeregisterNotificationHubResponse"}
-	iDisableNotificationsAccessForOrganizationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisableNotificationsAccessForOrganizationRequest"}
-	iDisableNotificationsAccessForOrganizationResponse        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisableNotificationsAccessForOrganizationResponse"}
-	iDisassociateChannelRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisassociateChannelRequest"}
-	iDisassociateChannelResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisassociateChannelResponse"}
-	iDisassociateManagedNotificationAccountContactRequest     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisassociateManagedNotificationAccountContactRequest"}
-	iDisassociateManagedNotificationAccountContactResponse    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisassociateManagedNotificationAccountContactResponse"}
-	iDisassociateManagedNotificationAdditionalChannelRequest  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisassociateManagedNotificationAdditionalChannelRequest"}
-	iDisassociateManagedNotificationAdditionalChannelResponse = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisassociateManagedNotificationAdditionalChannelResponse"}
-	iDisassociateOrganizationalUnitRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisassociateOrganizationalUnitRequest"}
-	iDisassociateOrganizationalUnitResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "DisassociateOrganizationalUnitResponse"}
-	iEnableNotificationsAccessForOrganizationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "EnableNotificationsAccessForOrganizationRequest"}
-	iEnableNotificationsAccessForOrganizationResponse         = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "EnableNotificationsAccessForOrganizationResponse"}
-	iGetEventRuleRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetEventRuleRequest"}
-	iGetEventRuleResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetEventRuleResponse"}
-	iGetManagedNotificationChildEventRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetManagedNotificationChildEventRequest"}
-	iGetManagedNotificationChildEventResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetManagedNotificationChildEventResponse"}
-	iGetManagedNotificationConfigurationRequest               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetManagedNotificationConfigurationRequest"}
-	iGetManagedNotificationConfigurationResponse              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetManagedNotificationConfigurationResponse"}
-	iGetManagedNotificationEventRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetManagedNotificationEventRequest"}
-	iGetManagedNotificationEventResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetManagedNotificationEventResponse"}
-	iGetNotificationConfigurationRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetNotificationConfigurationRequest"}
-	iGetNotificationConfigurationResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetNotificationConfigurationResponse"}
-	iGetNotificationEventRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetNotificationEventRequest"}
-	iGetNotificationEventResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetNotificationEventResponse"}
-	iGetNotificationsAccessForOrganizationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetNotificationsAccessForOrganizationRequest"}
-	iGetNotificationsAccessForOrganizationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "GetNotificationsAccessForOrganizationResponse"}
-	iListChannelsRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListChannelsRequest"}
-	iListChannelsResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListChannelsResponse"}
-	iListEventRulesRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListEventRulesRequest"}
-	iListEventRulesResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListEventRulesResponse"}
-	iListManagedNotificationChannelAssociationsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListManagedNotificationChannelAssociationsRequest"}
-	iListManagedNotificationChannelAssociationsResponse       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListManagedNotificationChannelAssociationsResponse"}
-	iListManagedNotificationChildEventsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListManagedNotificationChildEventsRequest"}
-	iListManagedNotificationChildEventsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListManagedNotificationChildEventsResponse"}
-	iListManagedNotificationConfigurationsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListManagedNotificationConfigurationsRequest"}
-	iListManagedNotificationConfigurationsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListManagedNotificationConfigurationsResponse"}
-	iListManagedNotificationEventsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListManagedNotificationEventsRequest"}
-	iListManagedNotificationEventsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListManagedNotificationEventsResponse"}
-	iListMemberAccountsRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListMemberAccountsRequest"}
-	iListMemberAccountsResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListMemberAccountsResponse"}
-	iListNotificationConfigurationsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListNotificationConfigurationsRequest"}
-	iListNotificationConfigurationsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListNotificationConfigurationsResponse"}
-	iListNotificationEventsRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListNotificationEventsRequest"}
-	iListNotificationEventsResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListNotificationEventsResponse"}
-	iListNotificationHubsRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListNotificationHubsRequest"}
-	iListNotificationHubsResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListNotificationHubsResponse"}
-	iListOrganizationalUnitsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListOrganizationalUnitsRequest"}
-	iListOrganizationalUnitsResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListOrganizationalUnitsResponse"}
-	iListTagsForResourceRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "ListTagsForResourceResponse"}
-	iRegisterNotificationHubRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "RegisterNotificationHubRequest"}
-	iRegisterNotificationHubResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "RegisterNotificationHubResponse"}
-	iTagResourceRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TagResourceRequest"}
-	iTagResourceResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "TagResourceResponse"}
-	iUntagResourceRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "UntagResourceResponse"}
-	iUpdateEventRuleRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "UpdateEventRuleRequest"}
-	iUpdateEventRuleResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "UpdateEventRuleResponse"}
-	iUpdateManagedNotificationChannelAssociationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "UpdateManagedNotificationChannelAssociationRequest"}
-	iUpdateManagedNotificationChannelAssociationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "UpdateManagedNotificationChannelAssociationResponse"}
-	iUpdateNotificationConfigurationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "UpdateNotificationConfigurationRequest"}
-	iUpdateNotificationConfigurationResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.notifications", Name: "UpdateNotificationConfigurationResponse"}
-	pUnit                                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pString                                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pTimestamp                                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e7Qo3,
+	ecomI,
+	eDGti,
+	e30o6,
+	eEEwQ,
+	e3oRz,
+	eCjt1,
+	elx7L,
+	eIdK4,
+	eTt1I,
+	e3A5z,
+	e3EoF,
+	eFate,
+	eecmh,
+	eq22M,
+	eg99J,
+	ezB0Q,
+	eEXLb,
+	eh1yC,
+	eSH97,
+	eKzbT,
+	eJHcL,
+	e6PzG,
+	eRT0Z,
+	etvFR,
+	eiUoy,
+	er8ll,
+	eUP12,
+	ebt17,
+	evJCG,
+	e1zcS,
+	elOxr,
+	eL47a,
+	eM9Sf,
+	ePF4q,
+	eTF9d,
+	edZFM,
+	e0vYW,
+	e7aMQ,
+	ekgkQ,
+	eWAI6,
+	erhKV, eeVOu,
+	eE0UD, ewsQX, eGD3v, eERKR, e3JtZ,
+	ePvc2,
+	eB6R6,
+	eL65m, eK4HL,
+	egmvD, eowY7,
+	e366p,
+	elNAG,
+	ezUlx, eGgYl, eBgCI,
+	e14c9, eVBB4,
+	etfVt, eaq1L, eOQgb, e4Kdr, eg8KK, e6b0Q, eWyzw,
+	ec9eP,
+	ev4x4,
+	ehfG9,
+	ejmCI,
+	eNJk0,
+	eGHWx,
+	eR0QY, eBnMm,
+	eQCGo, e0ymA, e5VaY, eUiqS, eI2ze,
+	erXRE, eXdI4, euFRI,
+	ekn8Z,
+	eDAGq, edS4c, ejkW6,
+	e9lHz, eDVtb,
+	euPT3,
+	eyY1a,
+	ebx5d,
+	e6Xn9, eO3tw,
+	eAKEa,
+	ermSf,
+	eEXnp, et2tn, e5kXo,
+	eAm1A, eKcDY, eFRa7, eyh07, eeFfL, eJF40, evNXL, eAAkX, eSRHR, eSpMr,
+	eDDqQ,
+	eCB9J,
+	ew1MU, eFXmQ,
+	eegng,
+	ecw4W,
+	eu8YV, ePYg8,
+	etiAM, eoTRF, eae87, ehvGQ, eOFFm,
+	eLhx7,
+	eAkp6, eCOeL, e7afy, etLDv, eN8TZ, e3JIL, engOX, eY8OG, e7LDf, eLx2P, et1BH, edA6t, exS0U, eCgnN,
+	eJupB,
+	epGKv, eUp6K, e22O5, eItkw, eWs9L, eaGwn, eNZRH, eHpIW,
+	eOsVy, e6ICb,
+	ev0Bh, eD9UG, ey6ru, eVIxV, eBPEE, eGPd3, eNgkN,
+	eGto6,
+	eH9LO,
+	ekYBQ,
+	eoM9D, eDQUc,
+	eHV6B, e4hP3, enBul, eJTF6,
+	eWCRi, empN4, eQtx2, elmmB, eYw7k, e2Z4p, e74CV, ePW8l, eyqJ8, eigjf, e6vgG, elLdb, e8DfX, e5D1f, ezOlI,
+	ezZeQ,
+	e0tSl, elnmI, eSPEc, e2Vt2, eiZAn, e1mLB, e2Qo1, eOB1F, ehS8B, eZMS3,
+	eP2lQ, eddjk,
+	etwQh, eZPUL, eYw1d, e4ip1, e1C8c, e8ByT,
+	e1sXo,
+	ewOzS, eC2q5,
+	e6ZyP, e31Yb, eazuf, eNtub,
+	eYxPL, eryom,
+	eOdiX, eX1l3, eMFdo, eEkAL, enKrR,
+	erUNj,
+	e6gIK,
+	eAKrn, emSgg, eSwXJ, eNy5n, e9wFc, eXcgn,
+	eNnXd,
+	eMc0C, eQJDi,
+	e8P8o, eH1do, eW3dx, eLEOH, ebg7c, ewBeo,
+	e2JV8, elnGx,
+	eEW8R,
+	ekJ31,
+	eKbJV,
+	e8296,
+	eGodU, e3QkZ,
+	ekFVS,
+	eug1l, ec1Gl, eeAgD, eUcEi, eLpZY, eOSuj, eytz2, eimeJ,
+	egMc3,
+	ez48k,
+	eKTOi, eAJV3, eFSCc, eOwF4,
+	ei6ML, e2Si1,
+	eyevO,
+	eqqkK, eBjZL, eC7iV, e4KGg, e2dXf, eB8X5, eckhz, ekk7k, e4PE8, ePudh,
+	eMc9q, eHHEB,
+	e7G5o, eukq6, eYWXy, eIISZ, ec1wi, e6OGV, emYE9, ePh26, es22n, ejOVM, ebYNs, eFRVz, eD6Gb, eIZAu, eLNlZ, eivgp, eJ3Ln,
+	ejqhh, ev9XE, eUQq7, e3Nkl, em3mv, eLHgr,
+	eU4bP, e2NXk, eDhwB, eGfR2, ecgPQ,
+	eyU83, ebcu8,
+	eeGZL,
+	enkjL,
+	eHsMW, ecwyK, ej7Ds,
+	eDGa3, ewXxa,
+	eyKtS,
+	e7sZe,
+	evgA0, eDdKz,
+	ezv3o,
+	esvEb,
+	eDPiO, esKBJ,
+	eUqyo, eoPwQ, ewTuM, e4otM, eJzjk,
+	eeUog,
+	evunP, ezfzD, eZmpz,
+	esDox, enxlv,
+	egfo9,
+	e4X3i, eewSZ,
+	eDXd8,
+	eFBlY,
+	eVWJv,
+	e0a0b, eqpX5, es6ug, ee4zS, ecihz, eIfFT,
+	eaOad,
+	eBxYV, eMl2z, eSbDa, eemSU, ereo4, eZMYi, eFn8I, eiJhm, eTMCt,
+	eu1Nh, e1w3O, eJQuN, eeJh3,
+	egf3h, eStau, epEzV,
+	eqh6h, eQGOb, eFGI3,
+	eXIVg, eWS4H,
+	eFNVS, eqy2c, e9GXa, eagwB,
+	ehYc6, e6YGR,
+	enU9A,
+	eZ7sN, eliN7,
+	e3suJ, eKVhH, eC7qN,
+	eoKcR, egBAt,
+	eH8rv,
+	e3rvD, ecZKr, e4ntv,
+	e74Fl,
+	eKvTX,
+	eqG7w, eOnhk, eGnnK,
+	eduje,
+	eHsra, ep1wC, eoGR7, eLH2l, eSKi4,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	e0vDA,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eRTRn,
+	esLty, edUEu, eHJfb,
+	e65U4,
+	eKp83, eyidQ, eeFSI, eFiDd,
+	eOh8A,
+	e8PYg, e7FS4, ebTZa, eSFZb,
+	eCXna,
+	eN8pT, ecJ40, eRpxr,
+	ettzk,
+	ejFRS, eURbT, epWO3, emS2H, eUzrZ, e7Q0o,
+	e74yo, eGtPf, eja8P, eWxAa,
+	eZMfg, eGOPf, eHmmd, e0KVg, eXiW3,
+	exaNs, efL8T, ep3w0,
+	eonKG, eWPGr,
+	ecp0X,
+	e5Jpu, eU0DR,
+	eOihA,
+	efyc0, eQkPL,
+	et7PH, evOdF, epwha,
+	e5Bth,
+	eoqzk,
+	eBOER, ekIml, ebo0q,
+	eycI6,
+	emDHK, eGeUQ, eULFD,
+	eXVvM,
+	en4KT, eYHqg, emnb5,
+	eNCfF,
+	eBSll, eP6OP, ejD26,
+	eSPlW,
+	e49O5,
+	eeZr9,
+	ef0Ei, etGs5,
+	eJYrb, eXZdm, eQ4hd, ekOUn, eZ1Ah, egw4g, eyNkA, e9TAc, e1MiX, e7HnM,
+	ef52n, egsJQ, etTYP,
+	eKKni, eEWOD, eEv4i, eoPV1, eJUF1,
+	eCAE0, eWn9m,
+	etodu, eflVJ, eIH9q, eE7Xp, eLznk, en0Sd,
+	eIb8S, e2rSz, eoBcc,
+	eEhkb, eHvkt, e9153, eslH8, evfL0,
+	ew7HZ, ecvx5,
+	elZqw, eWUin, eJTX2, eOcUB, ey0v2, eVWxv, eLWeT, erLNn,
+	e62cI, ehJpJ, eJL6U,
+	eDlhe, erdNl, eOnEM, eGzVp, eAK9s,
+	erDju,
+	eXnID, eaUak,
+	etQWf, eX4dE, eCPgG, eb0Uz,
+	ezPjx, eXy9a, eXGaR,
+	eW73s, eSHNj, eJw0f, eOBH2,
+	ew8wn, exO8G, ehFQZ,
+	ecScb, eNodW, eqJPn, e1nFQ,
+	eCfMB, eLX21, e564g,
+	e5aVD, el4bd, eH7J2, eOzVC, exEYD, e3D3Q, eNyFT, eoFHb, e9TND,
+	e7cOn, en7WS, ehMW8,
+	e304H, eMw8L, eSE8s, eQBAM,
+	eZclp, eetCy, eXePI,
+	e9gGV, ealMD, eVDmn, eicTy, egnh0, eIrzA, eGxtQ, eSBt2, eZHMj, eubii,
+	eui06, eTPwm, eDxvZ,
+	egvMj, evDJF, eRUiH, eH9QG, evusr, esPPU, ecSWy,
+	eXN6T, eKxdv, ePK2G,
+	ehzUn, efJMQ, e5RCL, eQMnq, eW8Tv, eqNd5, eQiRQ,
+	ePKeY, emfRK, e8mpn,
+	eG9E0, eC0HV, eh4aL, e8Dkr, eQs9h, eIMDX, e2TP9, eB9zM, e0umS, eSH9S,
+	exyLr, eziLN, eSYGi,
+	e7Jab, epxWp, eiigu,
+	e3qvm, ezLvU, eUZAA,
+	e6dkg, ep1ZS, e8PGm, erSxl,
+	e9BD5, emVL3, en7VN,
+	ehTxW, e7hRG,
+	eafXZ, eHWdi,
+	eQSD5, e96Jh,
+	ezSzy, e96gN, eMKpY, eHXaj, eEGig,
+	eHpCO, elf6x, eTwZT,
+	euaLD,
+	eHL0K, eAU1C, e38Ee,
+	eR4oi,
+	egxoc, ecRGN, eTRYu, eyuKH,
+	e4lIT, exLVE, eGjCH, eVZSY,
+	e6P7u, eCRNm, eMxsF, e1fE7,
+	eNMV4,
+	eovud, ev2nd, eqvRg, eFEPf, e5dVM,
+	eKhNj, eMdCO smithy.SchemaExtensions
+
+var i7Qo3 = n("AssociateChannel")
+var icomI = n("AssociateManagedNotificationAccountContact")
+var iDGti = n("AssociateManagedNotificationAdditionalChannel")
+var i30o6 = n("AssociateOrganizationalUnit")
+var iEEwQ = n("CreateEventRule")
+var i3oRz = n("CreateNotificationConfiguration")
+var iCjt1 = n("DeleteEventRule")
+var ilx7L = n("DeleteNotificationConfiguration")
+var iIdK4 = n("DeregisterNotificationHub")
+var iTt1I = n("DisableNotificationsAccessForOrganization")
+var i3A5z = n("DisassociateChannel")
+var i3EoF = n("DisassociateManagedNotificationAccountContact")
+var iFate = n("DisassociateManagedNotificationAdditionalChannel")
+var iecmh = n("DisassociateOrganizationalUnit")
+var iq22M = n("EnableNotificationsAccessForOrganization")
+var ig99J = n("GetEventRule")
+var izB0Q = n("GetManagedNotificationChildEvent")
+var iEXLb = n("GetManagedNotificationConfiguration")
+var ih1yC = n("GetManagedNotificationEvent")
+var iSH97 = n("GetNotificationConfiguration")
+var iKzbT = n("GetNotificationEvent")
+var iJHcL = n("GetNotificationsAccessForOrganization")
+var i6PzG = n("ListChannels")
+var iRT0Z = n("ListEventRules")
+var itvFR = n("ListManagedNotificationChannelAssociations")
+var iiUoy = n("ListManagedNotificationChildEvents")
+var ir8ll = n("ListManagedNotificationConfigurations")
+var iUP12 = n("ListManagedNotificationEvents")
+var ibt17 = n("ListMemberAccounts")
+var ivJCG = n("ListNotificationConfigurations")
+var i1zcS = n("ListNotificationEvents")
+var ilOxr = n("ListNotificationHubs")
+var iL47a = n("ListOrganizationalUnits")
+var iM9Sf = n("ListTagsForResource")
+var iPF4q = n("RegisterNotificationHub")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i0vYW = n("UpdateEventRule")
+var i7aMQ = n("UpdateManagedNotificationChannelAssociation")
+var ikgkQ = n("UpdateNotificationConfiguration")
+var iWAI6 = n("Notifications")
+var irhKV = n("AccessDeniedException")
+var iE0UD = n("AccessStatus")
+var iPvc2 = n("AccountContactType")
+var iB6R6 = n("AccountId")
+var iL65m = n("AggregatedNotificationRegions")
+var igmvD = n("AggregationDetail")
+var i366p = n("AggregationDuration")
+var ilNAG = n("AggregationEventType")
+var izUlx = n("AggregationKey")
+var i14c9 = n("AggregationKeys")
+var itfVt = n("AggregationSummary")
+var ic9eP = n("Arn")
+var iv4x4 = n("AttachmentContentType")
+var ihfG9 = n("AttachmentDisplayName")
+var ijmCI = n("ChannelArn")
+var iNJk0 = n("ChannelAssociationOverrideOption")
+var iGHWx = n("ChannelIdentifier")
+var iR0QY = n("Channels")
+var iQCGo = n("ChannelType")
+var irXRE = n("ConflictException")
+var ikn8Z = n("CreationTime")
+var iDAGq = n("Dimension")
+var i9lHz = n("Dimensions")
+var iuPT3 = n("ErrorMessage")
+var iyY1a = n("EventRuleArn")
+var ibx5d = n("EventRuleEventPattern")
+var i6Xn9 = n("EventRules")
+var iAKEa = n("EventRuleStatus")
+var irmSf = n("EventRuleStatusReason")
+var iEXnp = n("EventRuleStatusSummary")
+var iAm1A = n("EventRuleStructure")
+var iDDqQ = n("EventStatus")
+var iCB9J = n("EventType")
+var iw1MU = n("InternalServerException")
+var iegng = n("LastActivationTime")
+var icw4W = n("LocaleCode")
+var iu8YV = n("ManagedNotificationChannelAssociations")
+var itiAM = n("ManagedNotificationChannelAssociationSummary")
+var iLhx7 = n("ManagedNotificationChannelIdentifier")
+var iAkp6 = n("ManagedNotificationChildEvent")
+var iJupB = n("ManagedNotificationChildEventArn")
+var ipGKv = n("ManagedNotificationChildEventOverview")
+var iOsVy = n("ManagedNotificationChildEvents")
+var iv0Bh = n("ManagedNotificationChildEventSummary")
+var iGto6 = n("ManagedNotificationConfigurationDescription")
+var iH9LO = n("ManagedNotificationConfigurationName")
+var ikYBQ = n("ManagedNotificationConfigurationOsArn")
+var ioM9D = n("ManagedNotificationConfigurations")
+var iHV6B = n("ManagedNotificationConfigurationStructure")
+var iWCRi = n("ManagedNotificationEvent")
+var izZeQ = n("ManagedNotificationEventArn")
+var i0tSl = n("ManagedNotificationEventOverview")
+var iP2lQ = n("ManagedNotificationEvents")
+var itwQh = n("ManagedNotificationEventSummary")
+var i1sXo = n("ManagedRuleArn")
+var iwOzS = n("ManagedRuleArns")
+var i6ZyP = n("ManagedSourceEventMetadataSummary")
+var iYxPL = n("Media")
+var iOdiX = n("MediaElement")
+var irUNj = n("MediaElementType")
+var i6gIK = n("MediaId")
+var iAKrn = n("MemberAccount")
+var iNnXd = n("MemberAccountNotificationConfigurationStatus")
+var iMc0C = n("MemberAccounts")
+var i8P8o = n("MessageComponents")
+var i2JV8 = n("MessageComponentsSummary")
+var iEW8R = n("NextToken")
+var ikJ31 = n("NotificationConfigurationArn")
+var iKbJV = n("NotificationConfigurationDescription")
+var i8296 = n("NotificationConfigurationName")
+var iGodU = n("NotificationConfigurations")
+var ikFVS = n("NotificationConfigurationStatus")
+var iug1l = n("NotificationConfigurationStructure")
+var igMc3 = n("NotificationConfigurationSubtype")
+var iz48k = n("NotificationEventArn")
+var iKTOi = n("NotificationEventAttachment")
+var ii6ML = n("NotificationEventAttachmentList")
+var iyevO = n("NotificationEventId")
+var iqqkK = n("NotificationEventOverview")
+var iMc9q = n("NotificationEvents")
+var i7G5o = n("NotificationEventSchema")
+var ijqhh = n("NotificationEventSummary")
+var iU4bP = n("NotificationHubOverview")
+var iyU83 = n("NotificationHubs")
+var ieGZL = n("NotificationHubStatus")
+var inkjL = n("NotificationHubStatusReason")
+var iHsMW = n("NotificationHubStatusSummary")
+var iDGa3 = n("NotificationsAccessForOrganization")
+var iyKtS = n("NotificationType")
+var i7sZe = n("OrganizationalUnitId")
+var ivgA0 = n("OrganizationalUnits")
+var izv3o = n("QuotaCode")
+var isvEb = n("Region")
+var iDPiO = n("Regions")
+var iUqyo = n("Resource")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var isDox = n("Resources")
+var igfo9 = n("ResourceType")
+var i4X3i = n("SampleAggregationDimensionValues")
+var iDXd8 = n("SchemaVersion")
+var iFBlY = n("SensitiveUrl")
+var iVWJv = n("ServiceCode")
+var i0a0b = n("ServiceQuotaExceededException")
+var iaOad = n("Source")
+var iBxYV = n("SourceEventMetadata")
+var iu1Nh = n("SourceEventMetadataSummary")
+var igf3h = n("StatusSummaryByRegion")
+var iqh6h = n("SummarizationDimensionDetail")
+var iXIVg = n("SummarizationDimensionDetails")
+var iFNVS = n("SummarizationDimensionOverview")
+var ihYc6 = n("SummarizationDimensionOverviews")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var i3suJ = n("TagMap")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var i3rvD = n("TextByLocale")
+var i74Fl = n("TextPartId")
+var iKvTX = n("TextPartReference")
+var iqG7w = n("TextParts")
+var iduje = n("TextPartType")
+var iHsra = n("TextPartValue")
+var iOkKV = n("ThrottlingException")
+var i0vDA = n("Url")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iRTRn = n("ValidationExceptionReason")
+var isLty = n("AssociateChannelRequest")
+var i65U4 = n("AssociateChannelResponse")
+var iKp83 = n("AssociateManagedNotificationAccountContactRequest")
+var iOh8A = n("AssociateManagedNotificationAccountContactResponse")
+var i8PYg = n("AssociateManagedNotificationAdditionalChannelRequest")
+var iCXna = n("AssociateManagedNotificationAdditionalChannelResponse")
+var iN8pT = n("AssociateOrganizationalUnitRequest")
+var ittzk = n("AssociateOrganizationalUnitResponse")
+var ijFRS = n("CreateEventRuleRequest")
+var i74yo = n("CreateEventRuleResponse")
+var iZMfg = n("CreateNotificationConfigurationRequest")
+var ixaNs = n("CreateNotificationConfigurationResponse")
+var ionKG = n("DeleteEventRuleRequest")
+var icp0X = n("DeleteEventRuleResponse")
+var i5Jpu = n("DeleteNotificationConfigurationRequest")
+var iOihA = n("DeleteNotificationConfigurationResponse")
+var ifyc0 = n("DeregisterNotificationHubRequest")
+var it7PH = n("DeregisterNotificationHubResponse")
+var i5Bth = n("DisableNotificationsAccessForOrganizationRequest")
+var ioqzk = n("DisableNotificationsAccessForOrganizationResponse")
+var iBOER = n("DisassociateChannelRequest")
+var iycI6 = n("DisassociateChannelResponse")
+var imDHK = n("DisassociateManagedNotificationAccountContactRequest")
+var iXVvM = n("DisassociateManagedNotificationAccountContactResponse")
+var in4KT = n("DisassociateManagedNotificationAdditionalChannelRequest")
+var iNCfF = n("DisassociateManagedNotificationAdditionalChannelResponse")
+var iBSll = n("DisassociateOrganizationalUnitRequest")
+var iSPlW = n("DisassociateOrganizationalUnitResponse")
+var i49O5 = n("EnableNotificationsAccessForOrganizationRequest")
+var ieZr9 = n("EnableNotificationsAccessForOrganizationResponse")
+var if0Ei = n("GetEventRuleRequest")
+var iJYrb = n("GetEventRuleResponse")
+var if52n = n("GetManagedNotificationChildEventRequest")
+var iKKni = n("GetManagedNotificationChildEventResponse")
+var iCAE0 = n("GetManagedNotificationConfigurationRequest")
+var itodu = n("GetManagedNotificationConfigurationResponse")
+var iIb8S = n("GetManagedNotificationEventRequest")
+var iEhkb = n("GetManagedNotificationEventResponse")
+var iw7HZ = n("GetNotificationConfigurationRequest")
+var ilZqw = n("GetNotificationConfigurationResponse")
+var i62cI = n("GetNotificationEventRequest")
+var iDlhe = n("GetNotificationEventResponse")
+var irDju = n("GetNotificationsAccessForOrganizationRequest")
+var iXnID = n("GetNotificationsAccessForOrganizationResponse")
+var itQWf = n("ListChannelsRequest")
+var izPjx = n("ListChannelsResponse")
+var iW73s = n("ListEventRulesRequest")
+var iw8wn = n("ListEventRulesResponse")
+var icScb = n("ListManagedNotificationChannelAssociationsRequest")
+var iCfMB = n("ListManagedNotificationChannelAssociationsResponse")
+var i5aVD = n("ListManagedNotificationChildEventsRequest")
+var i7cOn = n("ListManagedNotificationChildEventsResponse")
+var i304H = n("ListManagedNotificationConfigurationsRequest")
+var iZclp = n("ListManagedNotificationConfigurationsResponse")
+var i9gGV = n("ListManagedNotificationEventsRequest")
+var iui06 = n("ListManagedNotificationEventsResponse")
+var igvMj = n("ListMemberAccountsRequest")
+var iXN6T = n("ListMemberAccountsResponse")
+var ihzUn = n("ListNotificationConfigurationsRequest")
+var iPKeY = n("ListNotificationConfigurationsResponse")
+var iG9E0 = n("ListNotificationEventsRequest")
+var ixyLr = n("ListNotificationEventsResponse")
+var i7Jab = n("ListNotificationHubsRequest")
+var i3qvm = n("ListNotificationHubsResponse")
+var i6dkg = n("ListOrganizationalUnitsRequest")
+var i9BD5 = n("ListOrganizationalUnitsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iQSD5 = n("RegisterNotificationHubRequest")
+var izSzy = n("RegisterNotificationHubResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var igxoc = n("UpdateEventRuleRequest")
+var i4lIT = n("UpdateEventRuleResponse")
+var i6P7u = n("UpdateManagedNotificationChannelAssociationRequest")
+var iNMV4 = n("UpdateManagedNotificationChannelAssociationResponse")
+var iovud = n("UpdateNotificationConfigurationRequest")
+var iKhNj = n("UpdateNotificationConfigurationResponse")
+var pUnit = p("Unit")
+var pString = p("String")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/channels/associate/{arn}",
 	Code: 201}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/contacts/associate-managed-notification/{contactIdentifier}",
 	Code: 201}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/channels/associate-managed-notification/{channelArn}",
 	Code: 201}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/organizational-units/associate/{organizationalUnitId}",
 	Code: 201}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/event-rules",
 	Code: 201}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/notification-configurations",
 	Code: 201}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/event-rules/{arn}",
-	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/notification-configurations/{arn}",
+	URI:  "/event-rules/{arn}",
 	Code: 200}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/notification-hubs/{notificationHubRegion}",
+	URI:  "/notification-configurations/{arn}",
 	Code: 200}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/notification-hubs/{notificationHubRegion}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/organization/access",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/channels/disassociate/{arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/contacts/disassociate-managed-notification/{contactIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/channels/disassociate-managed-notification/{channelArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/organizational-units/disassociate/{organizationalUnitId}",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/organization/access",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/event-rules/{arn}",
 	Code: 200}}, DirectMask: 0x2}
 var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managed-notification-child-events/{arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managed-notification-configurations/{arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managed-notification-events/{arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/notification-configurations/{arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/notification-events/{arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/organization/access",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/event-rules",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/list-managed-notification-channel-associations",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/list-managed-notification-child-events/{aggregateManagedNotificationEventArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managed-notification-configurations",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/managed-notification-events",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/list-member-accounts",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/notification-configurations",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/notification-events",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/notification-hubs",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/organizational-units",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/notification-hubs",
-	Code: 201}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/event-rules/{arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/channels/update-managed-notification-channel-association",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-notification-child-events/{arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-notification-configurations/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-notification-events/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/notification-configurations/{arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "locale"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "notificationConfigurationArn"}}, DirectMask: 0x10}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "managedNotificationConfigurationArn"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTime"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x410}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTime"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x410}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "relatedAccount"}}, DirectMask: 0x10}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "organizationalUnitId"}}, DirectMask: 0x10}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "channelIdentifier"}}, DirectMask: 0x10}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "source"}}, DirectMask: 0x10}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeSensitiveEvents"}}, DirectMask: 0x10}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "memberAccount"}}, DirectMask: 0x10}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "eventRuleSource"}}, DirectMask: 0x10}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "channelArn"}}, DirectMask: 0x10}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "subtype"}}, DirectMask: 0x10}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeChildEvents"}}, DirectMask: 0x10}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "aggregateNotificationEventArn"}}, DirectMask: 0x10}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/notification-events/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/organization/access",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/event-rules",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/list-managed-notification-channel-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/list-managed-notification-child-events/{aggregateManagedNotificationEventArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-notification-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/managed-notification-events",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/list-member-accounts",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/notification-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/notification-events",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/notification-hubs",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/organizational-units",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/notification-hubs",
+	Code: 201}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/event-rules/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/channels/update-managed-notification-channel-association",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/notification-configurations/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "locale"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "notificationConfigurationArn"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "managedNotificationConfigurationArn"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTime"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x410}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTime"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x410}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "relatedAccount"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "organizationalUnitId"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "channelIdentifier"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "source"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeSensitiveEvents"}}, DirectMask: 0x10}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "memberAccount"}}, DirectMask: 0x10}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "eventRuleSource"}}, DirectMask: 0x10}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "channelArn"}}, DirectMask: 0x10}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "subtype"}}, DirectMask: 0x10}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeChildEvents"}}, DirectMask: 0x10}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "aggregateNotificationEventArn"}}, DirectMask: 0x10}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAccessStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessStatus_ENABLED, &sAccessStatus_DISABLED, &sAccessStatus_PENDING, &sAccessStatus_FAILED}}
-var m_AggregatedNotificationRegions = smithy.SchemaMembers{List: []*smithy.Schema{&s_AggregatedNotificationRegions_member}}
-var mAggregationDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sAggregationDetail_summarizationDimensions}}
-var mAggregationKey = smithy.SchemaMembers{List: []*smithy.Schema{&sAggregationKey_name, &sAggregationKey_value}}
-var m_AggregationKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_AggregationKeys_member}}
-var mAggregationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAggregationSummary_eventCount, &sAggregationSummary_aggregatedBy, &sAggregationSummary_aggregatedAccounts, &sAggregationSummary_aggregatedRegions, &sAggregationSummary_aggregatedOrganizationalUnits, &sAggregationSummary_additionalSummarizationDimensions}}
-var m_Channels = smithy.SchemaMembers{List: []*smithy.Schema{&s_Channels_member}}
-var mChannelType = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelType_MOBILE, &sChannelType_CHATBOT, &sChannelType_EMAIL, &sChannelType_ACCOUNT_CONTACT}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId}}
-var mDimension = smithy.SchemaMembers{List: []*smithy.Schema{&sDimension_name, &sDimension_value}}
-var m_Dimensions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Dimensions_member}}
-var m_EventRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventRules_member}}
-var mEventRuleStatusSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEventRuleStatusSummary_status, &sEventRuleStatusSummary_reason}}
-var mEventRuleStructure = smithy.SchemaMembers{List: []*smithy.Schema{&sEventRuleStructure_arn, &sEventRuleStructure_notificationConfigurationArn, &sEventRuleStructure_creationTime, &sEventRuleStructure_source, &sEventRuleStructure_eventType, &sEventRuleStructure_eventPattern, &sEventRuleStructure_regions, &sEventRuleStructure_managedRules, &sEventRuleStructure_statusSummaryByRegion}, Hash: &hEventRuleStructure}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var m_ManagedNotificationChannelAssociations = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedNotificationChannelAssociations_member}}
-var mManagedNotificationChannelAssociationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedNotificationChannelAssociationSummary_channelIdentifier, &sManagedNotificationChannelAssociationSummary_channelType, &sManagedNotificationChannelAssociationSummary_overrideOption, &sManagedNotificationChannelAssociationSummary_isSensitiveEventsSubscribed}}
-var mManagedNotificationChildEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedNotificationChildEvent_schemaVersion, &sManagedNotificationChildEvent_id, &sManagedNotificationChildEvent_messageComponents, &sManagedNotificationChildEvent_sourceEventDetailUrl, &sManagedNotificationChildEvent_sourceEventDetailUrlDisplayText, &sManagedNotificationChildEvent_notificationType, &sManagedNotificationChildEvent_eventStatus, &sManagedNotificationChildEvent_aggregateManagedNotificationEventArn, &sManagedNotificationChildEvent_startTime, &sManagedNotificationChildEvent_endTime, &sManagedNotificationChildEvent_textParts, &sManagedNotificationChildEvent_organizationalUnitId, &sManagedNotificationChildEvent_aggregationDetail}, Hash: &hManagedNotificationChildEvent}
-var mManagedNotificationChildEventOverview = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedNotificationChildEventOverview_arn, &sManagedNotificationChildEventOverview_managedNotificationConfigurationArn, &sManagedNotificationChildEventOverview_relatedAccount, &sManagedNotificationChildEventOverview_creationTime, &sManagedNotificationChildEventOverview_childEvent, &sManagedNotificationChildEventOverview_aggregateManagedNotificationEventArn, &sManagedNotificationChildEventOverview_organizationalUnitId}}
-var m_ManagedNotificationChildEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedNotificationChildEvents_member}}
-var mManagedNotificationChildEventSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedNotificationChildEventSummary_schemaVersion, &sManagedNotificationChildEventSummary_sourceEventMetadata, &sManagedNotificationChildEventSummary_messageComponents, &sManagedNotificationChildEventSummary_aggregationDetail, &sManagedNotificationChildEventSummary_eventStatus, &sManagedNotificationChildEventSummary_notificationType}}
-var m_ManagedNotificationConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedNotificationConfigurations_member}}
-var mManagedNotificationConfigurationStructure = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedNotificationConfigurationStructure_arn, &sManagedNotificationConfigurationStructure_name, &sManagedNotificationConfigurationStructure_description}}
-var mManagedNotificationEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedNotificationEvent_schemaVersion, &sManagedNotificationEvent_id, &sManagedNotificationEvent_messageComponents, &sManagedNotificationEvent_sourceEventDetailUrl, &sManagedNotificationEvent_sourceEventDetailUrlDisplayText, &sManagedNotificationEvent_notificationType, &sManagedNotificationEvent_eventStatus, &sManagedNotificationEvent_aggregationEventType, &sManagedNotificationEvent_aggregationSummary, &sManagedNotificationEvent_startTime, &sManagedNotificationEvent_endTime, &sManagedNotificationEvent_textParts, &sManagedNotificationEvent_organizationalUnitId, &sManagedNotificationEvent_attachments}, Hash: &hManagedNotificationEvent}
-var mManagedNotificationEventOverview = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedNotificationEventOverview_arn, &sManagedNotificationEventOverview_managedNotificationConfigurationArn, &sManagedNotificationEventOverview_relatedAccount, &sManagedNotificationEventOverview_creationTime, &sManagedNotificationEventOverview_notificationEvent, &sManagedNotificationEventOverview_aggregationEventType, &sManagedNotificationEventOverview_organizationalUnitId, &sManagedNotificationEventOverview_aggregationSummary, &sManagedNotificationEventOverview_aggregatedNotificationRegions}, Hash: &hManagedNotificationEventOverview}
-var m_ManagedNotificationEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedNotificationEvents_member}}
-var mManagedNotificationEventSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedNotificationEventSummary_schemaVersion, &sManagedNotificationEventSummary_sourceEventMetadata, &sManagedNotificationEventSummary_messageComponents, &sManagedNotificationEventSummary_eventStatus, &sManagedNotificationEventSummary_notificationType}}
-var m_ManagedRuleArns = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedRuleArns_member}}
-var mManagedSourceEventMetadataSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedSourceEventMetadataSummary_eventOriginRegion, &sManagedSourceEventMetadataSummary_source, &sManagedSourceEventMetadataSummary_eventType}}
-var m_Media = smithy.SchemaMembers{List: []*smithy.Schema{&s_Media_member}}
-var mMediaElement = smithy.SchemaMembers{List: []*smithy.Schema{&sMediaElement_mediaId, &sMediaElement_type, &sMediaElement_url, &sMediaElement_caption}}
-var mMemberAccount = smithy.SchemaMembers{List: []*smithy.Schema{&sMemberAccount_notificationConfigurationArn, &sMemberAccount_accountId, &sMemberAccount_status, &sMemberAccount_statusReason, &sMemberAccount_organizationalUnitId}}
-var m_MemberAccounts = smithy.SchemaMembers{List: []*smithy.Schema{&s_MemberAccounts_member}}
-var mMessageComponents = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageComponents_headline, &sMessageComponents_paragraphSummary, &sMessageComponents_completeDescription, &sMessageComponents_markupDescription, &sMessageComponents_dimensions}}
-var mMessageComponentsSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageComponentsSummary_headline}}
-var m_NotificationConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationConfigurations_member}}
-var mNotificationConfigurationStructure = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationConfigurationStructure_arn, &sNotificationConfigurationStructure_name, &sNotificationConfigurationStructure_description, &sNotificationConfigurationStructure_status, &sNotificationConfigurationStructure_creationTime, &sNotificationConfigurationStructure_aggregationDuration, &sNotificationConfigurationStructure_subtype}}
-var mNotificationEventAttachment = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationEventAttachment_displayName, &sNotificationEventAttachment_attachmentDownloadUrl, &sNotificationEventAttachment_contentType}}
-var m_NotificationEventAttachmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationEventAttachmentList_member}}
-var mNotificationEventOverview = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationEventOverview_arn, &sNotificationEventOverview_notificationConfigurationArn, &sNotificationEventOverview_relatedAccount, &sNotificationEventOverview_creationTime, &sNotificationEventOverview_notificationEvent, &sNotificationEventOverview_aggregationEventType, &sNotificationEventOverview_aggregateNotificationEventArn, &sNotificationEventOverview_aggregationSummary, &sNotificationEventOverview_organizationalUnitId}, Hash: &hNotificationEventOverview}
-var m_NotificationEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationEvents_member}}
-var mNotificationEventSchema = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationEventSchema_schemaVersion, &sNotificationEventSchema_id, &sNotificationEventSchema_sourceEventMetadata, &sNotificationEventSchema_messageComponents, &sNotificationEventSchema_sourceEventDetailUrl, &sNotificationEventSchema_sourceEventDetailUrlDisplayText, &sNotificationEventSchema_notificationType, &sNotificationEventSchema_eventStatus, &sNotificationEventSchema_aggregationEventType, &sNotificationEventSchema_aggregateNotificationEventArn, &sNotificationEventSchema_aggregationSummary, &sNotificationEventSchema_startTime, &sNotificationEventSchema_endTime, &sNotificationEventSchema_textParts, &sNotificationEventSchema_media, &sNotificationEventSchema_organizationalUnitId}, Hash: &hNotificationEventSchema}
-var mNotificationEventSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationEventSummary_schemaVersion, &sNotificationEventSummary_sourceEventMetadata, &sNotificationEventSummary_messageComponents, &sNotificationEventSummary_eventStatus, &sNotificationEventSummary_notificationType}}
-var mNotificationHubOverview = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationHubOverview_notificationHubRegion, &sNotificationHubOverview_statusSummary, &sNotificationHubOverview_creationTime, &sNotificationHubOverview_lastActivationTime}}
-var m_NotificationHubs = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationHubs_member}}
-var mNotificationHubStatusSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationHubStatusSummary_status, &sNotificationHubStatusSummary_reason}}
-var mNotificationsAccessForOrganization = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationsAccessForOrganization_accessStatus}}
-var m_OrganizationalUnits = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationalUnits_member}}
-var m_Regions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Regions_member}}
-var mResource = smithy.SchemaMembers{List: []*smithy.Schema{&sResource_id, &sResource_arn, &sResource_detailUrl, &sResource_tags}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId}}
-var m_Resources = smithy.SchemaMembers{List: []*smithy.Schema{&s_Resources_member}}
-var m_SampleAggregationDimensionValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_SampleAggregationDimensionValues_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mSourceEventMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceEventMetadata_eventTypeVersion, &sSourceEventMetadata_sourceEventId, &sSourceEventMetadata_eventOriginRegion, &sSourceEventMetadata_relatedAccount, &sSourceEventMetadata_source, &sSourceEventMetadata_eventOccurrenceTime, &sSourceEventMetadata_eventType, &sSourceEventMetadata_relatedResources}}
-var mSourceEventMetadataSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceEventMetadataSummary_eventOriginRegion, &sSourceEventMetadataSummary_source, &sSourceEventMetadataSummary_eventType}}
-var m_StatusSummaryByRegion = smithy.SchemaMembers{List: []*smithy.Schema{&s_StatusSummaryByRegion_key, &s_StatusSummaryByRegion_value}}
-var mSummarizationDimensionDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sSummarizationDimensionDetail_name, &sSummarizationDimensionDetail_value}}
-var m_SummarizationDimensionDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_SummarizationDimensionDetails_member}}
-var mSummarizationDimensionOverview = smithy.SchemaMembers{List: []*smithy.Schema{&sSummarizationDimensionOverview_name, &sSummarizationDimensionOverview_count, &sSummarizationDimensionOverview_sampleValues}}
-var m_SummarizationDimensionOverviews = smithy.SchemaMembers{List: []*smithy.Schema{&s_SummarizationDimensionOverviews_member}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_member}}
-var m_TextByLocale = smithy.SchemaMembers{List: []*smithy.Schema{&s_TextByLocale_key, &s_TextByLocale_value}}
-var m_TextParts = smithy.SchemaMembers{List: []*smithy.Schema{&s_TextParts_key, &s_TextParts_value}}
-var mTextPartValue = smithy.SchemaMembers{List: []*smithy.Schema{&sTextPartValue_type, &sTextPartValue_displayText, &sTextPartValue_textByLocale, &sTextPartValue_url}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mAssociateChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateChannelRequest_arn, &sAssociateChannelRequest_notificationConfigurationArn}}
-var mAssociateManagedNotificationAccountContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateManagedNotificationAccountContactRequest_contactIdentifier, &sAssociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn, &sAssociateManagedNotificationAccountContactRequest_isSensitiveEventsSubscribed}}
-var mAssociateManagedNotificationAdditionalChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateManagedNotificationAdditionalChannelRequest_channelArn, &sAssociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn, &sAssociateManagedNotificationAdditionalChannelRequest_isSensitiveEventsSubscribed}}
-var mAssociateOrganizationalUnitRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateOrganizationalUnitRequest_organizationalUnitId, &sAssociateOrganizationalUnitRequest_notificationConfigurationArn}}
-var mCreateEventRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEventRuleRequest_notificationConfigurationArn, &sCreateEventRuleRequest_source, &sCreateEventRuleRequest_eventType, &sCreateEventRuleRequest_eventPattern, &sCreateEventRuleRequest_regions}}
-var mCreateEventRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEventRuleResponse_arn, &sCreateEventRuleResponse_notificationConfigurationArn, &sCreateEventRuleResponse_statusSummaryByRegion}}
-var mCreateNotificationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNotificationConfigurationRequest_name, &sCreateNotificationConfigurationRequest_description, &sCreateNotificationConfigurationRequest_aggregationDuration, &sCreateNotificationConfigurationRequest_tags}}
-var mCreateNotificationConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNotificationConfigurationResponse_arn, &sCreateNotificationConfigurationResponse_status}}
-var mDeleteEventRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEventRuleRequest_arn}}
-var mDeleteNotificationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNotificationConfigurationRequest_arn}}
-var mDeregisterNotificationHubRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterNotificationHubRequest_notificationHubRegion}}
-var mDeregisterNotificationHubResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterNotificationHubResponse_notificationHubRegion, &sDeregisterNotificationHubResponse_statusSummary}}
-var mDisassociateChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateChannelRequest_arn, &sDisassociateChannelRequest_notificationConfigurationArn}}
-var mDisassociateManagedNotificationAccountContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateManagedNotificationAccountContactRequest_contactIdentifier, &sDisassociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn}}
-var mDisassociateManagedNotificationAdditionalChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateManagedNotificationAdditionalChannelRequest_channelArn, &sDisassociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn}}
-var mDisassociateOrganizationalUnitRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateOrganizationalUnitRequest_organizationalUnitId, &sDisassociateOrganizationalUnitRequest_notificationConfigurationArn}}
-var mGetEventRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventRuleRequest_arn}}
-var mGetEventRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventRuleResponse_arn, &sGetEventRuleResponse_notificationConfigurationArn, &sGetEventRuleResponse_creationTime, &sGetEventRuleResponse_source, &sGetEventRuleResponse_eventType, &sGetEventRuleResponse_eventPattern, &sGetEventRuleResponse_regions, &sGetEventRuleResponse_managedRules, &sGetEventRuleResponse_statusSummaryByRegion}, Hash: &hGetEventRuleResponse}
-var mGetManagedNotificationChildEventRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedNotificationChildEventRequest_arn, &sGetManagedNotificationChildEventRequest_locale}}
-var mGetManagedNotificationChildEventResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedNotificationChildEventResponse_arn, &sGetManagedNotificationChildEventResponse_managedNotificationConfigurationArn, &sGetManagedNotificationChildEventResponse_creationTime, &sGetManagedNotificationChildEventResponse_content}}
-var mGetManagedNotificationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedNotificationConfigurationRequest_arn}}
-var mGetManagedNotificationConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedNotificationConfigurationResponse_arn, &sGetManagedNotificationConfigurationResponse_name, &sGetManagedNotificationConfigurationResponse_description, &sGetManagedNotificationConfigurationResponse_category, &sGetManagedNotificationConfigurationResponse_subCategory}}
-var mGetManagedNotificationEventRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedNotificationEventRequest_arn, &sGetManagedNotificationEventRequest_locale}}
-var mGetManagedNotificationEventResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetManagedNotificationEventResponse_arn, &sGetManagedNotificationEventResponse_managedNotificationConfigurationArn, &sGetManagedNotificationEventResponse_creationTime, &sGetManagedNotificationEventResponse_content}}
-var mGetNotificationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNotificationConfigurationRequest_arn}}
-var mGetNotificationConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNotificationConfigurationResponse_arn, &sGetNotificationConfigurationResponse_name, &sGetNotificationConfigurationResponse_description, &sGetNotificationConfigurationResponse_status, &sGetNotificationConfigurationResponse_creationTime, &sGetNotificationConfigurationResponse_aggregationDuration, &sGetNotificationConfigurationResponse_subtype}}
-var mGetNotificationEventRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNotificationEventRequest_arn, &sGetNotificationEventRequest_locale}}
-var mGetNotificationEventResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNotificationEventResponse_arn, &sGetNotificationEventResponse_notificationConfigurationArn, &sGetNotificationEventResponse_creationTime, &sGetNotificationEventResponse_content}}
-var mGetNotificationsAccessForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNotificationsAccessForOrganizationResponse_notificationsAccessForOrganization}}
-var mListChannelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelsRequest_notificationConfigurationArn, &sListChannelsRequest_maxResults, &sListChannelsRequest_nextToken}}
-var mListChannelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelsResponse_nextToken, &sListChannelsResponse_channels}}
-var mListEventRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventRulesRequest_notificationConfigurationArn, &sListEventRulesRequest_maxResults, &sListEventRulesRequest_nextToken}}
-var mListEventRulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventRulesResponse_nextToken, &sListEventRulesResponse_eventRules}}
-var mListManagedNotificationChannelAssociationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedNotificationChannelAssociationsRequest_managedNotificationConfigurationArn, &sListManagedNotificationChannelAssociationsRequest_maxResults, &sListManagedNotificationChannelAssociationsRequest_nextToken}}
-var mListManagedNotificationChannelAssociationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedNotificationChannelAssociationsResponse_nextToken, &sListManagedNotificationChannelAssociationsResponse_channelAssociations}}
-var mListManagedNotificationChildEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedNotificationChildEventsRequest_aggregateManagedNotificationEventArn, &sListManagedNotificationChildEventsRequest_startTime, &sListManagedNotificationChildEventsRequest_endTime, &sListManagedNotificationChildEventsRequest_locale, &sListManagedNotificationChildEventsRequest_maxResults, &sListManagedNotificationChildEventsRequest_relatedAccount, &sListManagedNotificationChildEventsRequest_organizationalUnitId, &sListManagedNotificationChildEventsRequest_nextToken}}
-var mListManagedNotificationChildEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedNotificationChildEventsResponse_nextToken, &sListManagedNotificationChildEventsResponse_managedNotificationChildEvents}}
-var mListManagedNotificationConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedNotificationConfigurationsRequest_channelIdentifier, &sListManagedNotificationConfigurationsRequest_maxResults, &sListManagedNotificationConfigurationsRequest_nextToken}}
-var mListManagedNotificationConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedNotificationConfigurationsResponse_nextToken, &sListManagedNotificationConfigurationsResponse_managedNotificationConfigurations}}
-var mListManagedNotificationEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedNotificationEventsRequest_startTime, &sListManagedNotificationEventsRequest_endTime, &sListManagedNotificationEventsRequest_locale, &sListManagedNotificationEventsRequest_source, &sListManagedNotificationEventsRequest_maxResults, &sListManagedNotificationEventsRequest_nextToken, &sListManagedNotificationEventsRequest_organizationalUnitId, &sListManagedNotificationEventsRequest_relatedAccount, &sListManagedNotificationEventsRequest_includeSensitiveEvents}, Hash: &hListManagedNotificationEventsRequest}
-var mListManagedNotificationEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedNotificationEventsResponse_nextToken, &sListManagedNotificationEventsResponse_managedNotificationEvents}}
-var mListMemberAccountsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMemberAccountsRequest_notificationConfigurationArn, &sListMemberAccountsRequest_maxResults, &sListMemberAccountsRequest_nextToken, &sListMemberAccountsRequest_memberAccount, &sListMemberAccountsRequest_status, &sListMemberAccountsRequest_organizationalUnitId}}
-var mListMemberAccountsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMemberAccountsResponse_memberAccounts, &sListMemberAccountsResponse_nextToken}}
-var mListNotificationConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationConfigurationsRequest_eventRuleSource, &sListNotificationConfigurationsRequest_channelArn, &sListNotificationConfigurationsRequest_status, &sListNotificationConfigurationsRequest_subtype, &sListNotificationConfigurationsRequest_maxResults, &sListNotificationConfigurationsRequest_nextToken}}
-var mListNotificationConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationConfigurationsResponse_nextToken, &sListNotificationConfigurationsResponse_notificationConfigurations}}
-var mListNotificationEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationEventsRequest_startTime, &sListNotificationEventsRequest_endTime, &sListNotificationEventsRequest_locale, &sListNotificationEventsRequest_source, &sListNotificationEventsRequest_includeChildEvents, &sListNotificationEventsRequest_aggregateNotificationEventArn, &sListNotificationEventsRequest_maxResults, &sListNotificationEventsRequest_nextToken, &sListNotificationEventsRequest_organizationalUnitId}, Hash: &hListNotificationEventsRequest}
-var mListNotificationEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationEventsResponse_nextToken, &sListNotificationEventsResponse_notificationEvents}}
-var mListNotificationHubsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationHubsRequest_maxResults, &sListNotificationHubsRequest_nextToken}}
-var mListNotificationHubsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListNotificationHubsResponse_notificationHubs, &sListNotificationHubsResponse_nextToken}}
-var mListOrganizationalUnitsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationalUnitsRequest_notificationConfigurationArn, &sListOrganizationalUnitsRequest_maxResults, &sListOrganizationalUnitsRequest_nextToken}}
-var mListOrganizationalUnitsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationalUnitsResponse_organizationalUnits, &sListOrganizationalUnitsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_arn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mRegisterNotificationHubRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterNotificationHubRequest_notificationHubRegion}}
-var mRegisterNotificationHubResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterNotificationHubResponse_notificationHubRegion, &sRegisterNotificationHubResponse_statusSummary, &sRegisterNotificationHubResponse_creationTime, &sRegisterNotificationHubResponse_lastActivationTime}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_arn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_arn, &sUntagResourceRequest_tagKeys}}
-var mUpdateEventRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEventRuleRequest_arn, &sUpdateEventRuleRequest_eventPattern, &sUpdateEventRuleRequest_regions}}
-var mUpdateEventRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEventRuleResponse_arn, &sUpdateEventRuleResponse_notificationConfigurationArn, &sUpdateEventRuleResponse_statusSummaryByRegion}}
-var mUpdateManagedNotificationChannelAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateManagedNotificationChannelAssociationRequest_managedNotificationConfigurationArn, &sUpdateManagedNotificationChannelAssociationRequest_channelIdentifier, &sUpdateManagedNotificationChannelAssociationRequest_isSensitiveEventsSubscribed}}
-var mUpdateNotificationConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNotificationConfigurationRequest_arn, &sUpdateNotificationConfigurationRequest_name, &sUpdateNotificationConfigurationRequest_description, &sUpdateNotificationConfigurationRequest_aggregationDuration}}
-var mUpdateNotificationConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNotificationConfigurationResponse_arn}}
+var mrhKV = l(&seVOu)
+var mE0UD = l(&swsQX, &sGD3v, &sERKR, &s3JtZ)
+var mL65m = l(&sK4HL)
+var mgmvD = l(&sowY7)
+var mzUlx = l(&sGgYl, &sBgCI)
+var m14c9 = l(&sVBB4)
+var mtfVt = l(&saq1L, &sOQgb, &s4Kdr, &sg8KK, &s6b0Q, &sWyzw)
+var mR0QY = l(&sBnMm)
+var mQCGo = l(&s0ymA, &s5VaY, &sUiqS, &sI2ze)
+var mrXRE = l(&sXdI4, &suFRI)
+var mDAGq = l(&sdS4c, &sjkW6)
+var m9lHz = l(&sDVtb)
+var m6Xn9 = l(&sO3tw)
+var mEXnp = l(&st2tn, &s5kXo)
+var mAm1A = lh(&hAm1A, &sKcDY, &sFRa7, &syh07, &seFfL, &sJF40, &svNXL, &sAAkX, &sSRHR, &sSpMr)
+var mw1MU = l(&sFXmQ)
+var mu8YV = l(&sPYg8)
+var mtiAM = l(&soTRF, &sae87, &shvGQ, &sOFFm)
+var mAkp6 = lh(&hAkp6, &sCOeL, &s7afy, &stLDv, &sN8TZ, &s3JIL, &sngOX, &sY8OG, &s7LDf, &sLx2P, &st1BH, &sdA6t, &sxS0U, &sCgnN)
+var mpGKv = l(&sUp6K, &s22O5, &sItkw, &sWs9L, &saGwn, &sNZRH, &sHpIW)
+var mOsVy = l(&s6ICb)
+var mv0Bh = l(&sD9UG, &sy6ru, &sVIxV, &sBPEE, &sGPd3, &sNgkN)
+var moM9D = l(&sDQUc)
+var mHV6B = l(&s4hP3, &snBul, &sJTF6)
+var mWCRi = lh(&hWCRi, &smpN4, &sQtx2, &slmmB, &sYw7k, &s2Z4p, &s74CV, &sPW8l, &syqJ8, &sigjf, &s6vgG, &slLdb, &s8DfX, &s5D1f, &szOlI)
+var m0tSl = lh(&h0tSl, &slnmI, &sSPEc, &s2Vt2, &siZAn, &s1mLB, &s2Qo1, &sOB1F, &shS8B, &sZMS3)
+var mP2lQ = l(&sddjk)
+var mtwQh = l(&sZPUL, &sYw1d, &s4ip1, &s1C8c, &s8ByT)
+var mwOzS = l(&sC2q5)
+var m6ZyP = l(&s31Yb, &sazuf, &sNtub)
+var mYxPL = l(&sryom)
+var mOdiX = l(&sX1l3, &sMFdo, &sEkAL, &snKrR)
+var mAKrn = l(&smSgg, &sSwXJ, &sNy5n, &s9wFc, &sXcgn)
+var mMc0C = l(&sQJDi)
+var m8P8o = l(&sH1do, &sW3dx, &sLEOH, &sbg7c, &swBeo)
+var m2JV8 = l(&slnGx)
+var mGodU = l(&s3QkZ)
+var mug1l = l(&sc1Gl, &seAgD, &sUcEi, &sLpZY, &sOSuj, &sytz2, &simeJ)
+var mKTOi = l(&sAJV3, &sFSCc, &sOwF4)
+var mi6ML = l(&s2Si1)
+var mqqkK = lh(&hqqkK, &sBjZL, &sC7iV, &s4KGg, &s2dXf, &sB8X5, &sckhz, &skk7k, &s4PE8, &sPudh)
+var mMc9q = l(&sHHEB)
+var m7G5o = lh(&h7G5o, &sukq6, &sYWXy, &sIISZ, &sc1wi, &s6OGV, &smYE9, &sPh26, &ss22n, &sjOVM, &sbYNs, &sFRVz, &sD6Gb, &sIZAu, &sLNlZ, &sivgp, &sJ3Ln)
+var mjqhh = l(&sv9XE, &sUQq7, &s3Nkl, &sm3mv, &sLHgr)
+var mU4bP = l(&s2NXk, &sDhwB, &sGfR2, &scgPQ)
+var myU83 = l(&sbcu8)
+var mHsMW = l(&scwyK, &sj7Ds)
+var mDGa3 = l(&swXxa)
+var mvgA0 = l(&sDdKz)
+var mDPiO = l(&ssKBJ)
+var mUqyo = l(&soPwQ, &swTuM, &s4otM, &sJzjk)
+var mvunP = l(&szfzD, &sZmpz)
+var msDox = l(&snxlv)
+var m4X3i = l(&sewSZ)
+var m0a0b = l(&sqpX5, &ss6ug, &se4zS, &scihz, &sIfFT)
+var mBxYV = l(&sMl2z, &sSbDa, &semSU, &sreo4, &sZMYi, &sFn8I, &siJhm, &sTMCt)
+var mu1Nh = l(&s1w3O, &sJQuN, &seJh3)
+var mgf3h = l(&sStau, &spEzV)
+var mqh6h = l(&sQGOb, &sFGI3)
+var mXIVg = l(&sWS4H)
+var mFNVS = l(&sqy2c, &s9GXa, &sagwB)
+var mhYc6 = l(&s6YGR)
+var mZ7sN = l(&sliN7)
+var m3suJ = l(&sKVhH, &sC7qN)
+var moKcR = l(&sgBAt)
+var m3rvD = l(&scZKr, &s4ntv)
+var mqG7w = l(&sOnhk, &sGnnK)
+var mHsra = l(&sp1wC, &soGR7, &sLH2l, &sSKi4)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var msLty = l(&sdUEu, &sHJfb)
+var mKp83 = l(&syidQ, &seFSI, &sFiDd)
+var m8PYg = l(&s7FS4, &sbTZa, &sSFZb)
+var mN8pT = l(&scJ40, &sRpxr)
+var mjFRS = l(&sURbT, &spWO3, &smS2H, &sUzrZ, &s7Q0o)
+var m74yo = l(&sGtPf, &sja8P, &sWxAa)
+var mZMfg = l(&sGOPf, &sHmmd, &s0KVg, &sXiW3)
+var mxaNs = l(&sfL8T, &sp3w0)
+var monKG = l(&sWPGr)
+var m5Jpu = l(&sU0DR)
+var mfyc0 = l(&sQkPL)
+var mt7PH = l(&svOdF, &spwha)
+var mBOER = l(&skIml, &sbo0q)
+var mmDHK = l(&sGeUQ, &sULFD)
+var mn4KT = l(&sYHqg, &smnb5)
+var mBSll = l(&sP6OP, &sjD26)
+var mf0Ei = l(&stGs5)
+var mJYrb = lh(&hJYrb, &sXZdm, &sQ4hd, &skOUn, &sZ1Ah, &sgw4g, &syNkA, &s9TAc, &s1MiX, &s7HnM)
+var mf52n = l(&sgsJQ, &stTYP)
+var mKKni = l(&sEWOD, &sEv4i, &soPV1, &sJUF1)
+var mCAE0 = l(&sWn9m)
+var mtodu = l(&sflVJ, &sIH9q, &sE7Xp, &sLznk, &sn0Sd)
+var mIb8S = l(&s2rSz, &soBcc)
+var mEhkb = l(&sHvkt, &s9153, &sslH8, &svfL0)
+var mw7HZ = l(&scvx5)
+var mlZqw = l(&sWUin, &sJTX2, &sOcUB, &sy0v2, &sVWxv, &sLWeT, &srLNn)
+var m62cI = l(&shJpJ, &sJL6U)
+var mDlhe = l(&srdNl, &sOnEM, &sGzVp, &sAK9s)
+var mXnID = l(&saUak)
+var mtQWf = l(&sX4dE, &sCPgG, &sb0Uz)
+var mzPjx = l(&sXy9a, &sXGaR)
+var mW73s = l(&sSHNj, &sJw0f, &sOBH2)
+var mw8wn = l(&sxO8G, &shFQZ)
+var mcScb = l(&sNodW, &sqJPn, &s1nFQ)
+var mCfMB = l(&sLX21, &s564g)
+var m5aVD = l(&sl4bd, &sH7J2, &sOzVC, &sxEYD, &s3D3Q, &sNyFT, &soFHb, &s9TND)
+var m7cOn = l(&sn7WS, &shMW8)
+var m304H = l(&sMw8L, &sSE8s, &sQBAM)
+var mZclp = l(&setCy, &sXePI)
+var m9gGV = lh(&h9gGV, &salMD, &sVDmn, &sicTy, &sgnh0, &sIrzA, &sGxtQ, &sSBt2, &sZHMj, &subii)
+var mui06 = l(&sTPwm, &sDxvZ)
+var mgvMj = l(&svDJF, &sRUiH, &sH9QG, &svusr, &ssPPU, &scSWy)
+var mXN6T = l(&sKxdv, &sPK2G)
+var mhzUn = l(&sfJMQ, &s5RCL, &sQMnq, &sW8Tv, &sqNd5, &sQiRQ)
+var mPKeY = l(&smfRK, &s8mpn)
+var mG9E0 = lh(&hG9E0, &sC0HV, &sh4aL, &s8Dkr, &sQs9h, &sIMDX, &s2TP9, &sB9zM, &s0umS, &sSH9S)
+var mxyLr = l(&sziLN, &sSYGi)
+var m7Jab = l(&spxWp, &siigu)
+var m3qvm = l(&szLvU, &sUZAA)
+var m6dkg = l(&sp1ZS, &s8PGm, &srSxl)
+var m9BD5 = l(&smVL3, &sn7VN)
+var mhTxW = l(&s7hRG)
+var mafXZ = l(&sHWdi)
+var mQSD5 = l(&s96Jh)
+var mzSzy = l(&s96gN, &sMKpY, &sHXaj, &sEGig)
+var mHpCO = l(&slf6x, &sTwZT)
+var mHL0K = l(&sAU1C, &s38Ee)
+var mgxoc = l(&scRGN, &sTRYu, &syuKH)
+var m4lIT = l(&sxLVE, &sGjCH, &sVZSY)
+var m6P7u = l(&sCRNm, &sMxsF, &s1fE7)
+var movud = l(&sv2nd, &sqvRg, &sFEPf, &s5dVM)
+var mKhNj = l(&sMdCO)
 
-var hEventRuleStructure = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hAm1A = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 3, 0, 0, 0, 0, 5, 8, 0, 0, 0, 0, 0,
 	6, 2, 0, 0, 0, 4, 7, 0,
 }}
-var hManagedNotificationChildEvent = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hAkp6 = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 0, 6, 0, 7, 8, 0, 0, 5, 0, 0, 0, 0, 9, 3, 11, 4, 0, 0, 0, 0, 1, 12, 0,
 	0, 0, 13, 2, 0, 0, 0, 10,
 }}
-var hManagedNotificationEvent = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hWCRi = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 0, 6, 0, 7, 0, 0, 0, 5, 0, 0, 0, 0, 10, 3, 12, 4, 8, 0, 0, 0, 1, 13, 0,
 	14, 0, 0, 2, 0, 0, 9, 11,
 }}
-var hManagedNotificationEventOverview = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h0tSl = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 1, 9, 0, 0, 0, 0, 0, 0, 0, 3, 0, 6, 4, 2, 0, 7, 8,
 	0, 0, 0, 0, 5, 0, 0, 0,
 }}
-var hNotificationEventOverview = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hqqkK = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 1, 7, 0, 6, 8, 0, 0, 4, 0,
 	0, 0, 0, 0, 3, 0, 9, 0,
 }}
-var hNotificationEventSchema = smithy.MemberHash{Seed: 49, Slots: []uint16{
+var h7G5o = smithy.MemberHash{Seed: 49, Slots: []uint16{
 	0, 9, 0, 8, 0, 0, 12, 2, 3, 7, 0, 13, 0, 4, 0, 0, 0, 10, 6, 0, 0, 0, 0, 1,
 	15, 0, 0, 14, 11, 16, 5, 0,
 }}
-var hGetEventRuleResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hJYrb = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 3, 0, 0, 0, 0, 5, 8, 0, 0, 0, 0, 0,
 	6, 2, 0, 0, 0, 4, 7, 0,
 }}
-var hListManagedNotificationEventsRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h9gGV = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 3, 9, 0, 0, 0, 1, 2, 0, 0, 0, 4, 0, 0, 8, 0, 0, 0, 0, 0, 7, 0,
 	6, 0, 0, 0, 0, 0, 5, 0,
 }}
-var hListNotificationEventsRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hG9E0 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 6, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0,
 	8, 0, 1, 5, 9, 0, 0, 2,
 }}
 
-var sAssociateChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateChannel, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateChannel})
-var sAssociateManagedNotificationAccountContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateManagedNotificationAccountContact, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eAssociateManagedNotificationAccountContact})
-var sAssociateManagedNotificationAdditionalChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateManagedNotificationAdditionalChannel, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eAssociateManagedNotificationAdditionalChannel})
-var sAssociateOrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateOrganizationalUnit, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eAssociateOrganizationalUnit})
-var sCreateEventRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventRule, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateEventRule})
-var sCreateNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotificationConfiguration, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateNotificationConfiguration})
-var sDeleteEventRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventRule, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEventRule})
-var sDeleteNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotificationConfiguration, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteNotificationConfiguration})
-var sDeregisterNotificationHub = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterNotificationHub, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterNotificationHub})
-var sDisableNotificationsAccessForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableNotificationsAccessForOrganization, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDisableNotificationsAccessForOrganization})
-var sDisassociateChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateChannel, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateChannel})
-var sDisassociateManagedNotificationAccountContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateManagedNotificationAccountContact, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateManagedNotificationAccountContact})
-var sDisassociateManagedNotificationAdditionalChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateManagedNotificationAdditionalChannel, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateManagedNotificationAdditionalChannel})
-var sDisassociateOrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateOrganizationalUnit, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateOrganizationalUnit})
-var sEnableNotificationsAccessForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableNotificationsAccessForOrganization, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eEnableNotificationsAccessForOrganization})
-var sGetEventRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventRule, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetEventRule})
-var sGetManagedNotificationChildEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedNotificationChildEvent, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetManagedNotificationChildEvent})
-var sGetManagedNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedNotificationConfiguration, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetManagedNotificationConfiguration})
-var sGetManagedNotificationEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedNotificationEvent, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetManagedNotificationEvent})
-var sGetNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotificationConfiguration, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetNotificationConfiguration})
-var sGetNotificationEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotificationEvent, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetNotificationEvent})
-var sGetNotificationsAccessForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotificationsAccessForOrganization, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eGetNotificationsAccessForOrganization})
-var sListChannels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannels, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListChannels})
-var sListEventRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventRules, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListEventRules})
-var sListManagedNotificationChannelAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedNotificationChannelAssociations, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListManagedNotificationChannelAssociations})
-var sListManagedNotificationChildEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedNotificationChildEvents, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListManagedNotificationChildEvents})
-var sListManagedNotificationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedNotificationConfigurations, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eListManagedNotificationConfigurations})
-var sListManagedNotificationEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedNotificationEvents, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eListManagedNotificationEvents})
-var sListMemberAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMemberAccounts, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eListMemberAccounts})
-var sListNotificationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationConfigurations, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eListNotificationConfigurations})
-var sListNotificationEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationEvents, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eListNotificationEvents})
-var sListNotificationHubs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationHubs, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eListNotificationHubs})
-var sListOrganizationalUnits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationalUnits, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eListOrganizationalUnits})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRegisterNotificationHub = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterNotificationHub, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eRegisterNotificationHub})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateEventRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventRule, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEventRule})
-var sUpdateManagedNotificationChannelAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateManagedNotificationChannelAssociation, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eUpdateManagedNotificationChannelAssociation})
-var sUpdateNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationConfiguration, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eUpdateNotificationConfiguration})
-var s_Notifications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Notifications, Type: smithy.ShapeTypeService, Ext: &e_Notifications})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccessStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessStatus, Members: &mAccessStatus, Type: smithy.ShapeTypeEnum, Ext: &eAccessStatus})
-var sAccessStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessStatus_ENABLED})
-var sAccessStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessStatus_DISABLED})
-var sAccessStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessStatus_PENDING})
-var sAccessStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessStatus_FAILED})
-var s_AccountContactType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountContactType, Type: smithy.ShapeTypeString, Ext: &e_AccountContactType})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AggregatedNotificationRegions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AggregatedNotificationRegions, Members: &m_AggregatedNotificationRegions, Type: smithy.ShapeTypeList, Ext: &e_AggregatedNotificationRegions})
-var s_AggregatedNotificationRegions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_AggregatedNotificationRegions_member})
-var sAggregationDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAggregationDetail, Members: &mAggregationDetail, Type: smithy.ShapeTypeStructure, Ext: &eAggregationDetail})
-var sAggregationDetail_summarizationDimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summarizationDimensions", ID: &i_SummarizationDimensionDetails, Members: &m_SummarizationDimensionDetails, Type: smithy.ShapeTypeList, Ext: &eAggregationDetail_summarizationDimensions})
-var s_AggregationDuration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AggregationDuration, Type: smithy.ShapeTypeString, Ext: &e_AggregationDuration})
-var s_AggregationEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AggregationEventType, Type: smithy.ShapeTypeString, Ext: &e_AggregationEventType})
-var sAggregationKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAggregationKey, Members: &mAggregationKey, Type: smithy.ShapeTypeStructure, Ext: &eAggregationKey})
-var sAggregationKey_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAggregationKey_name})
-var sAggregationKey_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAggregationKey_value})
-var s_AggregationKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AggregationKeys, Members: &m_AggregationKeys, Type: smithy.ShapeTypeList, Ext: &e_AggregationKeys})
-var s_AggregationKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAggregationKey, Members: &mAggregationKey, Type: smithy.ShapeTypeStructure, Ext: &e_AggregationKeys_member})
-var sAggregationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAggregationSummary, Members: &mAggregationSummary, Type: smithy.ShapeTypeStructure, Ext: &eAggregationSummary})
-var sAggregationSummary_eventCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAggregationSummary_eventCount})
-var sAggregationSummary_aggregatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregatedBy", ID: &i_AggregationKeys, Members: &m_AggregationKeys, Type: smithy.ShapeTypeList, Ext: &eAggregationSummary_aggregatedBy})
-var sAggregationSummary_aggregatedAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregatedAccounts", ID: &iSummarizationDimensionOverview, Members: &mSummarizationDimensionOverview, Type: smithy.ShapeTypeStructure, Ext: &eAggregationSummary_aggregatedAccounts})
-var sAggregationSummary_aggregatedRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregatedRegions", ID: &iSummarizationDimensionOverview, Members: &mSummarizationDimensionOverview, Type: smithy.ShapeTypeStructure, Ext: &eAggregationSummary_aggregatedRegions})
-var sAggregationSummary_aggregatedOrganizationalUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregatedOrganizationalUnits", ID: &iSummarizationDimensionOverview, Members: &mSummarizationDimensionOverview, Type: smithy.ShapeTypeStructure, Ext: &eAggregationSummary_aggregatedOrganizationalUnits})
-var sAggregationSummary_additionalSummarizationDimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalSummarizationDimensions", ID: &i_SummarizationDimensionOverviews, Members: &m_SummarizationDimensionOverviews, Type: smithy.ShapeTypeList, Ext: &eAggregationSummary_additionalSummarizationDimensions})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AttachmentContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttachmentContentType, Type: smithy.ShapeTypeString, Ext: &e_AttachmentContentType})
-var s_AttachmentDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttachmentDisplayName, Type: smithy.ShapeTypeString, Ext: &e_AttachmentDisplayName})
-var s_ChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &e_ChannelArn})
-var s_ChannelAssociationOverrideOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelAssociationOverrideOption, Type: smithy.ShapeTypeString, Ext: &e_ChannelAssociationOverrideOption})
-var s_ChannelIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ChannelIdentifier})
-var s_Channels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Channels, Members: &m_Channels, Type: smithy.ShapeTypeList, Ext: &e_Channels})
-var s_Channels_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &e_Channels_member})
-var sChannelType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eChannelType})
-var sChannelType_MOBILE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MOBILE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_MOBILE})
-var sChannelType_CHATBOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHATBOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_CHATBOT})
-var sChannelType_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_EMAIL})
-var sChannelType_ACCOUNT_CONTACT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_CONTACT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_ACCOUNT_CONTACT})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t41, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var s_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreationTime, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreationTime})
-var sDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeStructure, Ext: &eDimension})
-var sDimension_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_TextPartReference, Type: smithy.ShapeTypeString, Ext: &eDimension_name})
-var sDimension_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TextPartReference, Type: smithy.ShapeTypeString, Ext: &eDimension_value})
-var s_Dimensions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &e_Dimensions})
-var s_Dimensions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDimension, Members: &mDimension, Type: smithy.ShapeTypeStructure, Ext: &e_Dimensions_member})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_EventRuleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventRuleArn, Type: smithy.ShapeTypeString, Ext: &e_EventRuleArn})
-var s_EventRuleEventPattern = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventRuleEventPattern, Type: smithy.ShapeTypeString, Ext: &e_EventRuleEventPattern})
-var s_EventRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventRules, Members: &m_EventRules, Type: smithy.ShapeTypeList, Ext: &e_EventRules})
-var s_EventRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventRuleStructure, Members: &mEventRuleStructure, Type: smithy.ShapeTypeStructure, Ext: &e_EventRules_member})
-var s_EventRuleStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventRuleStatus, Type: smithy.ShapeTypeString, Ext: &e_EventRuleStatus})
-var s_EventRuleStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventRuleStatusReason, Type: smithy.ShapeTypeString, Ext: &e_EventRuleStatusReason})
-var sEventRuleStatusSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventRuleStatusSummary, Members: &mEventRuleStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eEventRuleStatusSummary})
-var sEventRuleStatusSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_EventRuleStatus, Type: smithy.ShapeTypeString, Ext: &eEventRuleStatusSummary_status})
-var sEventRuleStatusSummary_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_EventRuleStatusReason, Type: smithy.ShapeTypeString, Ext: &eEventRuleStatusSummary_reason})
-var sEventRuleStructure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventRuleStructure, Members: &mEventRuleStructure, Type: smithy.ShapeTypeStructure, Ext: &eEventRuleStructure})
-var sEventRuleStructure_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EventRuleArn, Type: smithy.ShapeTypeString, Ext: &eEventRuleStructure_arn})
-var sEventRuleStructure_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eEventRuleStructure_notificationConfigurationArn})
-var sEventRuleStructure_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eEventRuleStructure_creationTime})
-var sEventRuleStructure_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eEventRuleStructure_source})
-var sEventRuleStructure_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_EventType, Type: smithy.ShapeTypeString, Ext: &eEventRuleStructure_eventType})
-var sEventRuleStructure_eventPattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventPattern", ID: &i_EventRuleEventPattern, Type: smithy.ShapeTypeString, Ext: &eEventRuleStructure_eventPattern})
-var sEventRuleStructure_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_Regions, Members: &m_Regions, Type: smithy.ShapeTypeList, Ext: &eEventRuleStructure_regions})
-var sEventRuleStructure_managedRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedRules", ID: &i_ManagedRuleArns, Members: &m_ManagedRuleArns, Type: smithy.ShapeTypeList, Ext: &eEventRuleStructure_managedRules})
-var sEventRuleStructure_statusSummaryByRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusSummaryByRegion", ID: &i_StatusSummaryByRegion, Members: &m_StatusSummaryByRegion, Type: smithy.ShapeTypeMap, Ext: &eEventRuleStructure_statusSummaryByRegion})
-var s_EventStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventStatus, Type: smithy.ShapeTypeString, Ext: &e_EventStatus})
-var s_EventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventType, Type: smithy.ShapeTypeString, Ext: &e_EventType})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_LastActivationTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastActivationTime, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastActivationTime})
-var s_LocaleCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocaleCode, Type: smithy.ShapeTypeString, Ext: &e_LocaleCode})
-var s_ManagedNotificationChannelAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedNotificationChannelAssociations, Members: &m_ManagedNotificationChannelAssociations, Type: smithy.ShapeTypeList, Ext: &e_ManagedNotificationChannelAssociations})
-var s_ManagedNotificationChannelAssociations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedNotificationChannelAssociationSummary, Members: &mManagedNotificationChannelAssociationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedNotificationChannelAssociations_member})
-var sManagedNotificationChannelAssociationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedNotificationChannelAssociationSummary, Members: &mManagedNotificationChannelAssociationSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationChannelAssociationSummary})
-var sManagedNotificationChannelAssociationSummary_channelIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChannelAssociationSummary_channelIdentifier})
-var sManagedNotificationChannelAssociationSummary_channelType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelType", ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eManagedNotificationChannelAssociationSummary_channelType})
-var sManagedNotificationChannelAssociationSummary_overrideOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrideOption", ID: &i_ChannelAssociationOverrideOption, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChannelAssociationSummary_overrideOption})
-var sManagedNotificationChannelAssociationSummary_isSensitiveEventsSubscribed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSensitiveEventsSubscribed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eManagedNotificationChannelAssociationSummary_isSensitiveEventsSubscribed})
-var s_ManagedNotificationChannelIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedNotificationChannelIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ManagedNotificationChannelIdentifier})
-var sManagedNotificationChildEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedNotificationChildEvent, Members: &mManagedNotificationChildEvent, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationChildEvent})
-var sManagedNotificationChildEvent_schemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaVersion", ID: &i_SchemaVersion, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEvent_schemaVersion})
-var sManagedNotificationChildEvent_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NotificationEventId, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEvent_id})
-var sManagedNotificationChildEvent_messageComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageComponents", ID: &iMessageComponents, Members: &mMessageComponents, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationChildEvent_messageComponents})
-var sManagedNotificationChildEvent_sourceEventDetailUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceEventDetailUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEvent_sourceEventDetailUrl})
-var sManagedNotificationChildEvent_sourceEventDetailUrlDisplayText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceEventDetailUrlDisplayText", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEvent_sourceEventDetailUrlDisplayText})
-var sManagedNotificationChildEvent_notificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationType", ID: &i_NotificationType, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEvent_notificationType})
-var sManagedNotificationChildEvent_eventStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventStatus", ID: &i_EventStatus, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEvent_eventStatus})
-var sManagedNotificationChildEvent_aggregateManagedNotificationEventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregateManagedNotificationEventArn", ID: &i_ManagedNotificationEventArn, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEvent_aggregateManagedNotificationEventArn})
-var sManagedNotificationChildEvent_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedNotificationChildEvent_startTime})
-var sManagedNotificationChildEvent_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedNotificationChildEvent_endTime})
-var sManagedNotificationChildEvent_textParts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textParts", ID: &i_TextParts, Members: &m_TextParts, Type: smithy.ShapeTypeMap, Ext: &eManagedNotificationChildEvent_textParts})
-var sManagedNotificationChildEvent_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEvent_organizationalUnitId})
-var sManagedNotificationChildEvent_aggregationDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationDetail", ID: &iAggregationDetail, Members: &mAggregationDetail, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationChildEvent_aggregationDetail})
-var s_ManagedNotificationChildEventArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedNotificationChildEventArn, Type: smithy.ShapeTypeString, Ext: &e_ManagedNotificationChildEventArn})
-var sManagedNotificationChildEventOverview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedNotificationChildEventOverview, Members: &mManagedNotificationChildEventOverview, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationChildEventOverview})
-var sManagedNotificationChildEventOverview_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ManagedNotificationEventArn, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEventOverview_arn})
-var sManagedNotificationChildEventOverview_managedNotificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationConfigurationArn", ID: &i_ManagedNotificationConfigurationOsArn, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEventOverview_managedNotificationConfigurationArn})
-var sManagedNotificationChildEventOverview_relatedAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedAccount", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEventOverview_relatedAccount})
-var sManagedNotificationChildEventOverview_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedNotificationChildEventOverview_creationTime})
-var sManagedNotificationChildEventOverview_childEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childEvent", ID: &iManagedNotificationChildEventSummary, Members: &mManagedNotificationChildEventSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationChildEventOverview_childEvent})
-var sManagedNotificationChildEventOverview_aggregateManagedNotificationEventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregateManagedNotificationEventArn", ID: &i_ManagedNotificationEventArn, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEventOverview_aggregateManagedNotificationEventArn})
-var sManagedNotificationChildEventOverview_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEventOverview_organizationalUnitId})
-var s_ManagedNotificationChildEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedNotificationChildEvents, Members: &m_ManagedNotificationChildEvents, Type: smithy.ShapeTypeList, Ext: &e_ManagedNotificationChildEvents})
-var s_ManagedNotificationChildEvents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedNotificationChildEventOverview, Members: &mManagedNotificationChildEventOverview, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedNotificationChildEvents_member})
-var sManagedNotificationChildEventSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedNotificationChildEventSummary, Members: &mManagedNotificationChildEventSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationChildEventSummary})
-var sManagedNotificationChildEventSummary_schemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaVersion", ID: &i_SchemaVersion, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEventSummary_schemaVersion})
-var sManagedNotificationChildEventSummary_sourceEventMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceEventMetadata", ID: &iManagedSourceEventMetadataSummary, Members: &mManagedSourceEventMetadataSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationChildEventSummary_sourceEventMetadata})
-var sManagedNotificationChildEventSummary_messageComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageComponents", ID: &iMessageComponentsSummary, Members: &mMessageComponentsSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationChildEventSummary_messageComponents})
-var sManagedNotificationChildEventSummary_aggregationDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationDetail", ID: &iAggregationDetail, Members: &mAggregationDetail, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationChildEventSummary_aggregationDetail})
-var sManagedNotificationChildEventSummary_eventStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventStatus", ID: &i_EventStatus, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEventSummary_eventStatus})
-var sManagedNotificationChildEventSummary_notificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationType", ID: &i_NotificationType, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationChildEventSummary_notificationType})
-var s_ManagedNotificationConfigurationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedNotificationConfigurationDescription, Type: smithy.ShapeTypeString, Ext: &e_ManagedNotificationConfigurationDescription})
-var s_ManagedNotificationConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedNotificationConfigurationName, Type: smithy.ShapeTypeString, Ext: &e_ManagedNotificationConfigurationName})
-var s_ManagedNotificationConfigurationOsArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedNotificationConfigurationOsArn, Type: smithy.ShapeTypeString, Ext: &e_ManagedNotificationConfigurationOsArn})
-var s_ManagedNotificationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedNotificationConfigurations, Members: &m_ManagedNotificationConfigurations, Type: smithy.ShapeTypeList, Ext: &e_ManagedNotificationConfigurations})
-var s_ManagedNotificationConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedNotificationConfigurationStructure, Members: &mManagedNotificationConfigurationStructure, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedNotificationConfigurations_member})
-var sManagedNotificationConfigurationStructure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedNotificationConfigurationStructure, Members: &mManagedNotificationConfigurationStructure, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationConfigurationStructure})
-var sManagedNotificationConfigurationStructure_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ManagedNotificationConfigurationOsArn, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationConfigurationStructure_arn})
-var sManagedNotificationConfigurationStructure_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ManagedNotificationConfigurationName, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationConfigurationStructure_name})
-var sManagedNotificationConfigurationStructure_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ManagedNotificationConfigurationDescription, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationConfigurationStructure_description})
-var sManagedNotificationEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedNotificationEvent, Members: &mManagedNotificationEvent, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationEvent})
-var sManagedNotificationEvent_schemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaVersion", ID: &i_SchemaVersion, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEvent_schemaVersion})
-var sManagedNotificationEvent_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NotificationEventId, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEvent_id})
-var sManagedNotificationEvent_messageComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageComponents", ID: &iMessageComponents, Members: &mMessageComponents, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationEvent_messageComponents})
-var sManagedNotificationEvent_sourceEventDetailUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceEventDetailUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEvent_sourceEventDetailUrl})
-var sManagedNotificationEvent_sourceEventDetailUrlDisplayText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceEventDetailUrlDisplayText", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEvent_sourceEventDetailUrlDisplayText})
-var sManagedNotificationEvent_notificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationType", ID: &i_NotificationType, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEvent_notificationType})
-var sManagedNotificationEvent_eventStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventStatus", ID: &i_EventStatus, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEvent_eventStatus})
-var sManagedNotificationEvent_aggregationEventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationEventType", ID: &i_AggregationEventType, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEvent_aggregationEventType})
-var sManagedNotificationEvent_aggregationSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationSummary", ID: &iAggregationSummary, Members: &mAggregationSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationEvent_aggregationSummary})
-var sManagedNotificationEvent_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedNotificationEvent_startTime})
-var sManagedNotificationEvent_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedNotificationEvent_endTime})
-var sManagedNotificationEvent_textParts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textParts", ID: &i_TextParts, Members: &m_TextParts, Type: smithy.ShapeTypeMap, Ext: &eManagedNotificationEvent_textParts})
-var sManagedNotificationEvent_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEvent_organizationalUnitId})
-var sManagedNotificationEvent_attachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachments", ID: &i_NotificationEventAttachmentList, Members: &m_NotificationEventAttachmentList, Type: smithy.ShapeTypeList, Ext: &eManagedNotificationEvent_attachments})
-var s_ManagedNotificationEventArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedNotificationEventArn, Type: smithy.ShapeTypeString, Ext: &e_ManagedNotificationEventArn})
-var sManagedNotificationEventOverview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedNotificationEventOverview, Members: &mManagedNotificationEventOverview, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationEventOverview})
-var sManagedNotificationEventOverview_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ManagedNotificationEventArn, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEventOverview_arn})
-var sManagedNotificationEventOverview_managedNotificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationConfigurationArn", ID: &i_ManagedNotificationConfigurationOsArn, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEventOverview_managedNotificationConfigurationArn})
-var sManagedNotificationEventOverview_relatedAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedAccount", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEventOverview_relatedAccount})
-var sManagedNotificationEventOverview_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedNotificationEventOverview_creationTime})
-var sManagedNotificationEventOverview_notificationEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationEvent", ID: &iManagedNotificationEventSummary, Members: &mManagedNotificationEventSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationEventOverview_notificationEvent})
-var sManagedNotificationEventOverview_aggregationEventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationEventType", ID: &i_AggregationEventType, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEventOverview_aggregationEventType})
-var sManagedNotificationEventOverview_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEventOverview_organizationalUnitId})
-var sManagedNotificationEventOverview_aggregationSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationSummary", ID: &iAggregationSummary, Members: &mAggregationSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationEventOverview_aggregationSummary})
-var sManagedNotificationEventOverview_aggregatedNotificationRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregatedNotificationRegions", ID: &i_AggregatedNotificationRegions, Members: &m_AggregatedNotificationRegions, Type: smithy.ShapeTypeList, Ext: &eManagedNotificationEventOverview_aggregatedNotificationRegions})
-var s_ManagedNotificationEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedNotificationEvents, Members: &m_ManagedNotificationEvents, Type: smithy.ShapeTypeList, Ext: &e_ManagedNotificationEvents})
-var s_ManagedNotificationEvents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedNotificationEventOverview, Members: &mManagedNotificationEventOverview, Type: smithy.ShapeTypeStructure, Ext: &e_ManagedNotificationEvents_member})
-var sManagedNotificationEventSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedNotificationEventSummary, Members: &mManagedNotificationEventSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationEventSummary})
-var sManagedNotificationEventSummary_schemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaVersion", ID: &i_SchemaVersion, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEventSummary_schemaVersion})
-var sManagedNotificationEventSummary_sourceEventMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceEventMetadata", ID: &iManagedSourceEventMetadataSummary, Members: &mManagedSourceEventMetadataSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationEventSummary_sourceEventMetadata})
-var sManagedNotificationEventSummary_messageComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageComponents", ID: &iMessageComponentsSummary, Members: &mMessageComponentsSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedNotificationEventSummary_messageComponents})
-var sManagedNotificationEventSummary_eventStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventStatus", ID: &i_EventStatus, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEventSummary_eventStatus})
-var sManagedNotificationEventSummary_notificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationType", ID: &i_NotificationType, Type: smithy.ShapeTypeString, Ext: &eManagedNotificationEventSummary_notificationType})
-var s_ManagedRuleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedRuleArn, Type: smithy.ShapeTypeString, Ext: &e_ManagedRuleArn})
-var s_ManagedRuleArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedRuleArns, Members: &m_ManagedRuleArns, Type: smithy.ShapeTypeList, Ext: &e_ManagedRuleArns})
-var s_ManagedRuleArns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ManagedRuleArn, Type: smithy.ShapeTypeString, Ext: &e_ManagedRuleArns_member})
-var sManagedSourceEventMetadataSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedSourceEventMetadataSummary, Members: &mManagedSourceEventMetadataSummary, Type: smithy.ShapeTypeStructure, Ext: &eManagedSourceEventMetadataSummary})
-var sManagedSourceEventMetadataSummary_eventOriginRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventOriginRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eManagedSourceEventMetadataSummary_eventOriginRegion})
-var sManagedSourceEventMetadataSummary_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eManagedSourceEventMetadataSummary_source})
-var sManagedSourceEventMetadataSummary_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_EventType, Type: smithy.ShapeTypeString, Ext: &eManagedSourceEventMetadataSummary_eventType})
-var s_Media = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Media, Members: &m_Media, Type: smithy.ShapeTypeList, Ext: &e_Media})
-var s_Media_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMediaElement, Members: &mMediaElement, Type: smithy.ShapeTypeStructure, Ext: &e_Media_member})
-var sMediaElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMediaElement, Members: &mMediaElement, Type: smithy.ShapeTypeStructure, Ext: &eMediaElement})
-var sMediaElement_mediaId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaId", ID: &i_MediaId, Type: smithy.ShapeTypeString, Ext: &eMediaElement_mediaId})
-var sMediaElement_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_MediaElementType, Type: smithy.ShapeTypeString, Ext: &eMediaElement_type})
-var sMediaElement_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eMediaElement_url})
-var sMediaElement_caption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "caption", ID: &i_TextPartReference, Type: smithy.ShapeTypeString, Ext: &eMediaElement_caption})
-var s_MediaElementType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediaElementType, Type: smithy.ShapeTypeString, Ext: &e_MediaElementType})
-var s_MediaId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediaId, Type: smithy.ShapeTypeString, Ext: &e_MediaId})
-var sMemberAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemberAccount, Members: &mMemberAccount, Type: smithy.ShapeTypeStructure, Ext: &eMemberAccount})
-var sMemberAccount_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eMemberAccount_notificationConfigurationArn})
-var sMemberAccount_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eMemberAccount_accountId})
-var sMemberAccount_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_MemberAccountNotificationConfigurationStatus, Type: smithy.ShapeTypeString, Ext: &eMemberAccount_status})
-var sMemberAccount_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemberAccount_statusReason})
-var sMemberAccount_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eMemberAccount_organizationalUnitId})
-var s_MemberAccountNotificationConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemberAccountNotificationConfigurationStatus, Type: smithy.ShapeTypeString, Ext: &e_MemberAccountNotificationConfigurationStatus})
-var s_MemberAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemberAccounts, Members: &m_MemberAccounts, Type: smithy.ShapeTypeList, Ext: &e_MemberAccounts})
-var s_MemberAccounts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMemberAccount, Members: &mMemberAccount, Type: smithy.ShapeTypeStructure, Ext: &e_MemberAccounts_member})
-var sMessageComponents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageComponents, Members: &mMessageComponents, Type: smithy.ShapeTypeStructure, Ext: &eMessageComponents})
-var sMessageComponents_headline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "headline", ID: &i_TextPartReference, Type: smithy.ShapeTypeString, Ext: &eMessageComponents_headline})
-var sMessageComponents_paragraphSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paragraphSummary", ID: &i_TextPartReference, Type: smithy.ShapeTypeString, Ext: &eMessageComponents_paragraphSummary})
-var sMessageComponents_completeDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completeDescription", ID: &i_TextPartReference, Type: smithy.ShapeTypeString, Ext: &eMessageComponents_completeDescription})
-var sMessageComponents_markupDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "markupDescription", ID: &i_TextPartReference, Type: smithy.ShapeTypeString, Ext: &eMessageComponents_markupDescription})
-var sMessageComponents_dimensions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dimensions", ID: &i_Dimensions, Members: &m_Dimensions, Type: smithy.ShapeTypeList, Ext: &eMessageComponents_dimensions})
-var sMessageComponentsSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageComponentsSummary, Members: &mMessageComponentsSummary, Type: smithy.ShapeTypeStructure, Ext: &eMessageComponentsSummary})
-var sMessageComponentsSummary_headline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "headline", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMessageComponentsSummary_headline})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NotificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_NotificationConfigurationArn})
-var s_NotificationConfigurationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationConfigurationDescription, Type: smithy.ShapeTypeString, Ext: &e_NotificationConfigurationDescription})
-var s_NotificationConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationConfigurationName, Type: smithy.ShapeTypeString, Ext: &e_NotificationConfigurationName})
-var s_NotificationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationConfigurations, Members: &m_NotificationConfigurations, Type: smithy.ShapeTypeList, Ext: &e_NotificationConfigurations})
-var s_NotificationConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotificationConfigurationStructure, Members: &mNotificationConfigurationStructure, Type: smithy.ShapeTypeStructure, Ext: &e_NotificationConfigurations_member})
-var s_NotificationConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationConfigurationStatus, Type: smithy.ShapeTypeString, Ext: &e_NotificationConfigurationStatus})
-var sNotificationConfigurationStructure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationConfigurationStructure, Members: &mNotificationConfigurationStructure, Type: smithy.ShapeTypeStructure, Ext: &eNotificationConfigurationStructure})
-var sNotificationConfigurationStructure_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eNotificationConfigurationStructure_arn})
-var sNotificationConfigurationStructure_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_NotificationConfigurationName, Type: smithy.ShapeTypeString, Ext: &eNotificationConfigurationStructure_name})
-var sNotificationConfigurationStructure_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_NotificationConfigurationDescription, Type: smithy.ShapeTypeString, Ext: &eNotificationConfigurationStructure_description})
-var sNotificationConfigurationStructure_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_NotificationConfigurationStatus, Type: smithy.ShapeTypeString, Ext: &eNotificationConfigurationStructure_status})
-var sNotificationConfigurationStructure_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eNotificationConfigurationStructure_creationTime})
-var sNotificationConfigurationStructure_aggregationDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationDuration", ID: &i_AggregationDuration, Type: smithy.ShapeTypeString, Ext: &eNotificationConfigurationStructure_aggregationDuration})
-var sNotificationConfigurationStructure_subtype = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subtype", ID: &i_NotificationConfigurationSubtype, Type: smithy.ShapeTypeString, Ext: &eNotificationConfigurationStructure_subtype})
-var s_NotificationConfigurationSubtype = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationConfigurationSubtype, Type: smithy.ShapeTypeString, Ext: &e_NotificationConfigurationSubtype})
-var s_NotificationEventArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationEventArn, Type: smithy.ShapeTypeString, Ext: &e_NotificationEventArn})
-var sNotificationEventAttachment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationEventAttachment, Members: &mNotificationEventAttachment, Type: smithy.ShapeTypeStructure, Ext: &eNotificationEventAttachment})
-var sNotificationEventAttachment_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_AttachmentDisplayName, Type: smithy.ShapeTypeString, Ext: &eNotificationEventAttachment_displayName})
-var sNotificationEventAttachment_attachmentDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentDownloadUrl", ID: &i_SensitiveUrl, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &eNotificationEventAttachment_attachmentDownloadUrl})
-var sNotificationEventAttachment_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &i_AttachmentContentType, Type: smithy.ShapeTypeString, Ext: &eNotificationEventAttachment_contentType})
-var s_NotificationEventAttachmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationEventAttachmentList, Members: &m_NotificationEventAttachmentList, Type: smithy.ShapeTypeList, Ext: &e_NotificationEventAttachmentList})
-var s_NotificationEventAttachmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotificationEventAttachment, Members: &mNotificationEventAttachment, Type: smithy.ShapeTypeStructure, Ext: &e_NotificationEventAttachmentList_member})
-var s_NotificationEventId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationEventId, Type: smithy.ShapeTypeString, Ext: &e_NotificationEventId})
-var sNotificationEventOverview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationEventOverview, Members: &mNotificationEventOverview, Type: smithy.ShapeTypeStructure, Ext: &eNotificationEventOverview})
-var sNotificationEventOverview_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationEventArn, Type: smithy.ShapeTypeString, Ext: &eNotificationEventOverview_arn})
-var sNotificationEventOverview_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eNotificationEventOverview_notificationConfigurationArn})
-var sNotificationEventOverview_relatedAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedAccount", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eNotificationEventOverview_relatedAccount})
-var sNotificationEventOverview_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eNotificationEventOverview_creationTime})
-var sNotificationEventOverview_notificationEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationEvent", ID: &iNotificationEventSummary, Members: &mNotificationEventSummary, Type: smithy.ShapeTypeStructure, Ext: &eNotificationEventOverview_notificationEvent})
-var sNotificationEventOverview_aggregationEventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationEventType", ID: &i_AggregationEventType, Type: smithy.ShapeTypeString, Ext: &eNotificationEventOverview_aggregationEventType})
-var sNotificationEventOverview_aggregateNotificationEventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregateNotificationEventArn", ID: &i_NotificationEventArn, Type: smithy.ShapeTypeString, Ext: &eNotificationEventOverview_aggregateNotificationEventArn})
-var sNotificationEventOverview_aggregationSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationSummary", ID: &iAggregationSummary, Members: &mAggregationSummary, Type: smithy.ShapeTypeStructure, Ext: &eNotificationEventOverview_aggregationSummary})
-var sNotificationEventOverview_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eNotificationEventOverview_organizationalUnitId})
-var s_NotificationEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationEvents, Members: &m_NotificationEvents, Type: smithy.ShapeTypeList, Ext: &e_NotificationEvents})
-var s_NotificationEvents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotificationEventOverview, Members: &mNotificationEventOverview, Type: smithy.ShapeTypeStructure, Ext: &e_NotificationEvents_member})
-var sNotificationEventSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationEventSchema, Members: &mNotificationEventSchema, Type: smithy.ShapeTypeStructure, Ext: &eNotificationEventSchema})
-var sNotificationEventSchema_schemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaVersion", ID: &i_SchemaVersion, Type: smithy.ShapeTypeString, Ext: &eNotificationEventSchema_schemaVersion})
-var sNotificationEventSchema_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NotificationEventId, Type: smithy.ShapeTypeString, Ext: &eNotificationEventSchema_id})
-var sNotificationEventSchema_sourceEventMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceEventMetadata", ID: &iSourceEventMetadata, Members: &mSourceEventMetadata, Type: smithy.ShapeTypeStructure, Ext: &eNotificationEventSchema_sourceEventMetadata})
-var sNotificationEventSchema_messageComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageComponents", ID: &iMessageComponents, Members: &mMessageComponents, Type: smithy.ShapeTypeStructure, Ext: &eNotificationEventSchema_messageComponents})
-var sNotificationEventSchema_sourceEventDetailUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceEventDetailUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eNotificationEventSchema_sourceEventDetailUrl})
-var sNotificationEventSchema_sourceEventDetailUrlDisplayText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceEventDetailUrlDisplayText", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNotificationEventSchema_sourceEventDetailUrlDisplayText})
-var sNotificationEventSchema_notificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationType", ID: &i_NotificationType, Type: smithy.ShapeTypeString, Ext: &eNotificationEventSchema_notificationType})
-var sNotificationEventSchema_eventStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventStatus", ID: &i_EventStatus, Type: smithy.ShapeTypeString, Ext: &eNotificationEventSchema_eventStatus})
-var sNotificationEventSchema_aggregationEventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationEventType", ID: &i_AggregationEventType, Type: smithy.ShapeTypeString, Ext: &eNotificationEventSchema_aggregationEventType})
-var sNotificationEventSchema_aggregateNotificationEventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregateNotificationEventArn", ID: &i_NotificationEventArn, Type: smithy.ShapeTypeString, Ext: &eNotificationEventSchema_aggregateNotificationEventArn})
-var sNotificationEventSchema_aggregationSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationSummary", ID: &iAggregationSummary, Members: &mAggregationSummary, Type: smithy.ShapeTypeStructure, Ext: &eNotificationEventSchema_aggregationSummary})
-var sNotificationEventSchema_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eNotificationEventSchema_startTime})
-var sNotificationEventSchema_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eNotificationEventSchema_endTime})
-var sNotificationEventSchema_textParts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textParts", ID: &i_TextParts, Members: &m_TextParts, Type: smithy.ShapeTypeMap, Ext: &eNotificationEventSchema_textParts})
-var sNotificationEventSchema_media = smithy.NewStaticSchema(smithy.StaticSchema{Member: "media", ID: &i_Media, Members: &m_Media, Type: smithy.ShapeTypeList, Ext: &eNotificationEventSchema_media})
-var sNotificationEventSchema_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eNotificationEventSchema_organizationalUnitId})
-var sNotificationEventSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationEventSummary, Members: &mNotificationEventSummary, Type: smithy.ShapeTypeStructure, Ext: &eNotificationEventSummary})
-var sNotificationEventSummary_schemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaVersion", ID: &i_SchemaVersion, Type: smithy.ShapeTypeString, Ext: &eNotificationEventSummary_schemaVersion})
-var sNotificationEventSummary_sourceEventMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceEventMetadata", ID: &iSourceEventMetadataSummary, Members: &mSourceEventMetadataSummary, Type: smithy.ShapeTypeStructure, Ext: &eNotificationEventSummary_sourceEventMetadata})
-var sNotificationEventSummary_messageComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageComponents", ID: &iMessageComponentsSummary, Members: &mMessageComponentsSummary, Type: smithy.ShapeTypeStructure, Ext: &eNotificationEventSummary_messageComponents})
-var sNotificationEventSummary_eventStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventStatus", ID: &i_EventStatus, Type: smithy.ShapeTypeString, Ext: &eNotificationEventSummary_eventStatus})
-var sNotificationEventSummary_notificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationType", ID: &i_NotificationType, Type: smithy.ShapeTypeString, Ext: &eNotificationEventSummary_notificationType})
-var sNotificationHubOverview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationHubOverview, Members: &mNotificationHubOverview, Type: smithy.ShapeTypeStructure, Ext: &eNotificationHubOverview})
-var sNotificationHubOverview_notificationHubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationHubRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eNotificationHubOverview_notificationHubRegion})
-var sNotificationHubOverview_statusSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusSummary", ID: &iNotificationHubStatusSummary, Members: &mNotificationHubStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eNotificationHubOverview_statusSummary})
-var sNotificationHubOverview_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eNotificationHubOverview_creationTime})
-var sNotificationHubOverview_lastActivationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastActivationTime", ID: &i_LastActivationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eNotificationHubOverview_lastActivationTime})
-var s_NotificationHubs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationHubs, Members: &m_NotificationHubs, Type: smithy.ShapeTypeList, Ext: &e_NotificationHubs})
-var s_NotificationHubs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotificationHubOverview, Members: &mNotificationHubOverview, Type: smithy.ShapeTypeStructure, Ext: &e_NotificationHubs_member})
-var s_NotificationHubStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationHubStatus, Type: smithy.ShapeTypeString, Ext: &e_NotificationHubStatus})
-var s_NotificationHubStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationHubStatusReason, Type: smithy.ShapeTypeString, Ext: &e_NotificationHubStatusReason})
-var sNotificationHubStatusSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationHubStatusSummary, Members: &mNotificationHubStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eNotificationHubStatusSummary})
-var sNotificationHubStatusSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_NotificationHubStatus, Type: smithy.ShapeTypeString, Ext: &eNotificationHubStatusSummary_status})
-var sNotificationHubStatusSummary_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_NotificationHubStatusReason, Type: smithy.ShapeTypeString, Ext: &eNotificationHubStatusSummary_reason})
-var sNotificationsAccessForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationsAccessForOrganization, Members: &mNotificationsAccessForOrganization, Type: smithy.ShapeTypeStructure, Ext: &eNotificationsAccessForOrganization})
-var sNotificationsAccessForOrganization_accessStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessStatus", ID: &iAccessStatus, Members: &mAccessStatus, Type: smithy.ShapeTypeEnum, Ext: &eNotificationsAccessForOrganization_accessStatus})
-var s_NotificationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationType, Type: smithy.ShapeTypeString, Ext: &e_NotificationType})
-var s_OrganizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitId})
-var s_OrganizationalUnits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnits, Members: &m_OrganizationalUnits, Type: smithy.ShapeTypeList, Ext: &e_OrganizationalUnits})
-var s_OrganizationalUnits_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnits_member})
-var s_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QuotaCode, Type: smithy.ShapeTypeString, Ext: &e_QuotaCode})
-var s_Region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_Region})
-var s_Regions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Regions, Members: &m_Regions, Type: smithy.ShapeTypeList, Ext: &e_Regions})
-var s_Regions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_Regions_member})
-var sResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResource, Members: &mResource, Type: smithy.ShapeTypeStructure, Ext: &eResource})
-var sResource_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResource_id})
-var sResource_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eResource_arn})
-var sResource_detailUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detailUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eResource_detailUrl})
-var sResource_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eResource_tags})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var s_Resources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Resources, Members: &m_Resources, Type: smithy.ShapeTypeList, Ext: &e_Resources})
-var s_Resources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResource, Members: &mResource, Type: smithy.ShapeTypeStructure, Ext: &e_Resources_member})
-var s_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceType})
-var s_SampleAggregationDimensionValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SampleAggregationDimensionValues, Members: &m_SampleAggregationDimensionValues, Type: smithy.ShapeTypeList, Ext: &e_SampleAggregationDimensionValues})
-var s_SampleAggregationDimensionValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SampleAggregationDimensionValues_member})
-var s_SchemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaVersion, Type: smithy.ShapeTypeString, Ext: &e_SchemaVersion})
-var s_SensitiveUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveUrl, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &e_SensitiveUrl})
-var s_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &e_ServiceCode})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &i_QuotaCode, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var s_Source = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &e_Source})
-var sSourceEventMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceEventMetadata, Members: &mSourceEventMetadata, Type: smithy.ShapeTypeStructure, Ext: &eSourceEventMetadata})
-var sSourceEventMetadata_eventTypeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypeVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSourceEventMetadata_eventTypeVersion})
-var sSourceEventMetadata_sourceEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceEventId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSourceEventMetadata_sourceEventId})
-var sSourceEventMetadata_eventOriginRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventOriginRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eSourceEventMetadata_eventOriginRegion})
-var sSourceEventMetadata_relatedAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedAccount", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eSourceEventMetadata_relatedAccount})
-var sSourceEventMetadata_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eSourceEventMetadata_source})
-var sSourceEventMetadata_eventOccurrenceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventOccurrenceTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eSourceEventMetadata_eventOccurrenceTime})
-var sSourceEventMetadata_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSourceEventMetadata_eventType})
-var sSourceEventMetadata_relatedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedResources", ID: &i_Resources, Members: &m_Resources, Type: smithy.ShapeTypeList, Ext: &eSourceEventMetadata_relatedResources})
-var sSourceEventMetadataSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceEventMetadataSummary, Members: &mSourceEventMetadataSummary, Type: smithy.ShapeTypeStructure, Ext: &eSourceEventMetadataSummary})
-var sSourceEventMetadataSummary_eventOriginRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventOriginRegion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSourceEventMetadataSummary_eventOriginRegion})
-var sSourceEventMetadataSummary_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSourceEventMetadataSummary_source})
-var sSourceEventMetadataSummary_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSourceEventMetadataSummary_eventType})
-var s_StatusSummaryByRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusSummaryByRegion, Members: &m_StatusSummaryByRegion, Type: smithy.ShapeTypeMap, Ext: &e_StatusSummaryByRegion})
-var s_StatusSummaryByRegion_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_StatusSummaryByRegion_key})
-var s_StatusSummaryByRegion_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iEventRuleStatusSummary, Members: &mEventRuleStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &e_StatusSummaryByRegion_value})
-var sSummarizationDimensionDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSummarizationDimensionDetail, Members: &mSummarizationDimensionDetail, Type: smithy.ShapeTypeStructure, Ext: &eSummarizationDimensionDetail})
-var sSummarizationDimensionDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSummarizationDimensionDetail_name})
-var sSummarizationDimensionDetail_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSummarizationDimensionDetail_value})
-var s_SummarizationDimensionDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SummarizationDimensionDetails, Members: &m_SummarizationDimensionDetails, Type: smithy.ShapeTypeList, Ext: &e_SummarizationDimensionDetails})
-var s_SummarizationDimensionDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSummarizationDimensionDetail, Members: &mSummarizationDimensionDetail, Type: smithy.ShapeTypeStructure, Ext: &e_SummarizationDimensionDetails_member})
-var sSummarizationDimensionOverview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSummarizationDimensionOverview, Members: &mSummarizationDimensionOverview, Type: smithy.ShapeTypeStructure, Ext: &eSummarizationDimensionOverview})
-var sSummarizationDimensionOverview_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSummarizationDimensionOverview_name})
-var sSummarizationDimensionOverview_count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "count", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSummarizationDimensionOverview_count})
-var sSummarizationDimensionOverview_sampleValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleValues", ID: &i_SampleAggregationDimensionValues, Members: &m_SampleAggregationDimensionValues, Type: smithy.ShapeTypeList, Ext: &eSummarizationDimensionOverview_sampleValues})
-var s_SummarizationDimensionOverviews = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SummarizationDimensionOverviews, Members: &m_SummarizationDimensionOverviews, Type: smithy.ShapeTypeList, Ext: &e_SummarizationDimensionOverviews})
-var s_SummarizationDimensionOverviews_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSummarizationDimensionOverview, Members: &mSummarizationDimensionOverview, Type: smithy.ShapeTypeStructure, Ext: &e_SummarizationDimensionOverviews_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &e_Tags})
-var s_Tags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Tags_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TextByLocale = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TextByLocale, Members: &m_TextByLocale, Type: smithy.ShapeTypeMap, Ext: &e_TextByLocale})
-var s_TextByLocale_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_LocaleCode, Type: smithy.ShapeTypeString, Ext: &e_TextByLocale_key})
-var s_TextByLocale_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TextByLocale_value})
-var s_TextPartId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TextPartId, Type: smithy.ShapeTypeString, Ext: &e_TextPartId})
-var s_TextPartReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TextPartReference, Type: smithy.ShapeTypeString, Ext: &e_TextPartReference})
-var s_TextParts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TextParts, Members: &m_TextParts, Type: smithy.ShapeTypeMap, Ext: &e_TextParts})
-var s_TextParts_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TextPartId, Type: smithy.ShapeTypeString, Ext: &e_TextParts_key})
-var s_TextParts_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iTextPartValue, Members: &mTextPartValue, Type: smithy.ShapeTypeStructure, Ext: &e_TextParts_value})
-var s_TextPartType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TextPartType, Type: smithy.ShapeTypeString, Ext: &e_TextPartType})
-var sTextPartValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextPartValue, Members: &mTextPartValue, Type: smithy.ShapeTypeStructure, Ext: &eTextPartValue})
-var sTextPartValue_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_TextPartType, Type: smithy.ShapeTypeString, Ext: &eTextPartValue_type})
-var sTextPartValue_displayText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayText", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTextPartValue_displayText})
-var sTextPartValue_textByLocale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textByLocale", ID: &i_TextByLocale, Members: &m_TextByLocale, Type: smithy.ShapeTypeMap, Ext: &eTextPartValue_textByLocale})
-var sTextPartValue_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eTextPartValue_url})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &i_QuotaCode, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &e_Url})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionReason})
-var sAssociateChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateChannelRequest, Members: &mAssociateChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateChannelRequest})
-var sAssociateChannelRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ChannelArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eAssociateChannelRequest_arn})
-var sAssociateChannelRequest_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eAssociateChannelRequest_notificationConfigurationArn})
-var sAssociateChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateChannelResponse})
-var sAssociateManagedNotificationAccountContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateManagedNotificationAccountContactRequest, Members: &mAssociateManagedNotificationAccountContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateManagedNotificationAccountContactRequest})
-var sAssociateManagedNotificationAccountContactRequest_contactIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contactIdentifier", ID: &i_AccountContactType, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eAssociateManagedNotificationAccountContactRequest_contactIdentifier})
-var sAssociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationConfigurationArn", ID: &i_ManagedNotificationConfigurationOsArn, Type: smithy.ShapeTypeString, Ext: &eAssociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn})
-var sAssociateManagedNotificationAccountContactRequest_isSensitiveEventsSubscribed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSensitiveEventsSubscribed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAssociateManagedNotificationAccountContactRequest_isSensitiveEventsSubscribed})
-var sAssociateManagedNotificationAccountContactResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateManagedNotificationAccountContactResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateManagedNotificationAccountContactResponse})
-var sAssociateManagedNotificationAdditionalChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateManagedNotificationAdditionalChannelRequest, Members: &mAssociateManagedNotificationAdditionalChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateManagedNotificationAdditionalChannelRequest})
-var sAssociateManagedNotificationAdditionalChannelRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eAssociateManagedNotificationAdditionalChannelRequest_channelArn})
-var sAssociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationConfigurationArn", ID: &i_ManagedNotificationConfigurationOsArn, Type: smithy.ShapeTypeString, Ext: &eAssociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn})
-var sAssociateManagedNotificationAdditionalChannelRequest_isSensitiveEventsSubscribed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSensitiveEventsSubscribed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAssociateManagedNotificationAdditionalChannelRequest_isSensitiveEventsSubscribed})
-var sAssociateManagedNotificationAdditionalChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateManagedNotificationAdditionalChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateManagedNotificationAdditionalChannelResponse})
-var sAssociateOrganizationalUnitRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateOrganizationalUnitRequest, Members: &mAssociateOrganizationalUnitRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateOrganizationalUnitRequest})
-var sAssociateOrganizationalUnitRequest_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eAssociateOrganizationalUnitRequest_organizationalUnitId})
-var sAssociateOrganizationalUnitRequest_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eAssociateOrganizationalUnitRequest_notificationConfigurationArn})
-var sAssociateOrganizationalUnitResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateOrganizationalUnitResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateOrganizationalUnitResponse})
-var sCreateEventRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventRuleRequest, Members: &mCreateEventRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventRuleRequest})
-var sCreateEventRuleRequest_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eCreateEventRuleRequest_notificationConfigurationArn})
-var sCreateEventRuleRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eCreateEventRuleRequest_source})
-var sCreateEventRuleRequest_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_EventType, Type: smithy.ShapeTypeString, Ext: &eCreateEventRuleRequest_eventType})
-var sCreateEventRuleRequest_eventPattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventPattern", ID: &i_EventRuleEventPattern, Type: smithy.ShapeTypeString, Ext: &eCreateEventRuleRequest_eventPattern})
-var sCreateEventRuleRequest_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_Regions, Members: &m_Regions, Type: smithy.ShapeTypeList, Ext: &eCreateEventRuleRequest_regions})
-var sCreateEventRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventRuleResponse, Members: &mCreateEventRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventRuleResponse})
-var sCreateEventRuleResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EventRuleArn, Type: smithy.ShapeTypeString, Ext: &eCreateEventRuleResponse_arn})
-var sCreateEventRuleResponse_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eCreateEventRuleResponse_notificationConfigurationArn})
-var sCreateEventRuleResponse_statusSummaryByRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusSummaryByRegion", ID: &i_StatusSummaryByRegion, Members: &m_StatusSummaryByRegion, Type: smithy.ShapeTypeMap, Ext: &eCreateEventRuleResponse_statusSummaryByRegion})
-var sCreateNotificationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotificationConfigurationRequest, Members: &mCreateNotificationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotificationConfigurationRequest})
-var sCreateNotificationConfigurationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_NotificationConfigurationName, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationConfigurationRequest_name})
-var sCreateNotificationConfigurationRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_NotificationConfigurationDescription, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationConfigurationRequest_description})
-var sCreateNotificationConfigurationRequest_aggregationDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationDuration", ID: &i_AggregationDuration, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationConfigurationRequest_aggregationDuration})
-var sCreateNotificationConfigurationRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateNotificationConfigurationRequest_tags})
-var sCreateNotificationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNotificationConfigurationResponse, Members: &mCreateNotificationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateNotificationConfigurationResponse})
-var sCreateNotificationConfigurationResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationConfigurationResponse_arn})
-var sCreateNotificationConfigurationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_NotificationConfigurationStatus, Type: smithy.ShapeTypeString, Ext: &eCreateNotificationConfigurationResponse_status})
-var sDeleteEventRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventRuleRequest, Members: &mDeleteEventRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEventRuleRequest})
-var sDeleteEventRuleRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EventRuleArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteEventRuleRequest_arn})
-var sDeleteEventRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEventRuleResponse})
-var sDeleteNotificationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotificationConfigurationRequest, Members: &mDeleteNotificationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNotificationConfigurationRequest})
-var sDeleteNotificationConfigurationRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationConfigurationArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteNotificationConfigurationRequest_arn})
-var sDeleteNotificationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNotificationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNotificationConfigurationResponse})
-var sDeregisterNotificationHubRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterNotificationHubRequest, Members: &mDeregisterNotificationHubRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterNotificationHubRequest})
-var sDeregisterNotificationHubRequest_notificationHubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationHubRegion", ID: &i_Region, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeregisterNotificationHubRequest_notificationHubRegion})
-var sDeregisterNotificationHubResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterNotificationHubResponse, Members: &mDeregisterNotificationHubResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterNotificationHubResponse})
-var sDeregisterNotificationHubResponse_notificationHubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationHubRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eDeregisterNotificationHubResponse_notificationHubRegion})
-var sDeregisterNotificationHubResponse_statusSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusSummary", ID: &iNotificationHubStatusSummary, Members: &mNotificationHubStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterNotificationHubResponse_statusSummary})
-var sDisableNotificationsAccessForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableNotificationsAccessForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableNotificationsAccessForOrganizationRequest})
-var sDisableNotificationsAccessForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableNotificationsAccessForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisableNotificationsAccessForOrganizationResponse})
-var sDisassociateChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateChannelRequest, Members: &mDisassociateChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateChannelRequest})
-var sDisassociateChannelRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ChannelArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDisassociateChannelRequest_arn})
-var sDisassociateChannelRequest_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDisassociateChannelRequest_notificationConfigurationArn})
-var sDisassociateChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateChannelResponse})
-var sDisassociateManagedNotificationAccountContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateManagedNotificationAccountContactRequest, Members: &mDisassociateManagedNotificationAccountContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateManagedNotificationAccountContactRequest})
-var sDisassociateManagedNotificationAccountContactRequest_contactIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contactIdentifier", ID: &i_AccountContactType, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDisassociateManagedNotificationAccountContactRequest_contactIdentifier})
-var sDisassociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationConfigurationArn", ID: &i_ManagedNotificationConfigurationOsArn, Type: smithy.ShapeTypeString, Ext: &eDisassociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn})
-var sDisassociateManagedNotificationAccountContactResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateManagedNotificationAccountContactResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateManagedNotificationAccountContactResponse})
-var sDisassociateManagedNotificationAdditionalChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateManagedNotificationAdditionalChannelRequest, Members: &mDisassociateManagedNotificationAdditionalChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateManagedNotificationAdditionalChannelRequest})
-var sDisassociateManagedNotificationAdditionalChannelRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDisassociateManagedNotificationAdditionalChannelRequest_channelArn})
-var sDisassociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationConfigurationArn", ID: &i_ManagedNotificationConfigurationOsArn, Type: smithy.ShapeTypeString, Ext: &eDisassociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn})
-var sDisassociateManagedNotificationAdditionalChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateManagedNotificationAdditionalChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateManagedNotificationAdditionalChannelResponse})
-var sDisassociateOrganizationalUnitRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateOrganizationalUnitRequest, Members: &mDisassociateOrganizationalUnitRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateOrganizationalUnitRequest})
-var sDisassociateOrganizationalUnitRequest_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDisassociateOrganizationalUnitRequest_organizationalUnitId})
-var sDisassociateOrganizationalUnitRequest_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDisassociateOrganizationalUnitRequest_notificationConfigurationArn})
-var sDisassociateOrganizationalUnitResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateOrganizationalUnitResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateOrganizationalUnitResponse})
-var sEnableNotificationsAccessForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableNotificationsAccessForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableNotificationsAccessForOrganizationRequest})
-var sEnableNotificationsAccessForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableNotificationsAccessForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eEnableNotificationsAccessForOrganizationResponse})
-var sGetEventRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventRuleRequest, Members: &mGetEventRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEventRuleRequest})
-var sGetEventRuleRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EventRuleArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetEventRuleRequest_arn})
-var sGetEventRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventRuleResponse, Members: &mGetEventRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEventRuleResponse})
-var sGetEventRuleResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EventRuleArn, Type: smithy.ShapeTypeString, Ext: &eGetEventRuleResponse_arn})
-var sGetEventRuleResponse_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eGetEventRuleResponse_notificationConfigurationArn})
-var sGetEventRuleResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEventRuleResponse_creationTime})
-var sGetEventRuleResponse_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eGetEventRuleResponse_source})
-var sGetEventRuleResponse_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_EventType, Type: smithy.ShapeTypeString, Ext: &eGetEventRuleResponse_eventType})
-var sGetEventRuleResponse_eventPattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventPattern", ID: &i_EventRuleEventPattern, Type: smithy.ShapeTypeString, Ext: &eGetEventRuleResponse_eventPattern})
-var sGetEventRuleResponse_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_Regions, Members: &m_Regions, Type: smithy.ShapeTypeList, Ext: &eGetEventRuleResponse_regions})
-var sGetEventRuleResponse_managedRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedRules", ID: &i_ManagedRuleArns, Members: &m_ManagedRuleArns, Type: smithy.ShapeTypeList, Ext: &eGetEventRuleResponse_managedRules})
-var sGetEventRuleResponse_statusSummaryByRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusSummaryByRegion", ID: &i_StatusSummaryByRegion, Members: &m_StatusSummaryByRegion, Type: smithy.ShapeTypeMap, Ext: &eGetEventRuleResponse_statusSummaryByRegion})
-var sGetManagedNotificationChildEventRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedNotificationChildEventRequest, Members: &mGetManagedNotificationChildEventRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedNotificationChildEventRequest})
-var sGetManagedNotificationChildEventRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ManagedNotificationChildEventArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationChildEventRequest_arn})
-var sGetManagedNotificationChildEventRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_LocaleCode, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationChildEventRequest_locale})
-var sGetManagedNotificationChildEventResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedNotificationChildEventResponse, Members: &mGetManagedNotificationChildEventResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedNotificationChildEventResponse})
-var sGetManagedNotificationChildEventResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ManagedNotificationChildEventArn, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationChildEventResponse_arn})
-var sGetManagedNotificationChildEventResponse_managedNotificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationConfigurationArn", ID: &i_ManagedNotificationConfigurationOsArn, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationChildEventResponse_managedNotificationConfigurationArn})
-var sGetManagedNotificationChildEventResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eGetManagedNotificationChildEventResponse_creationTime})
-var sGetManagedNotificationChildEventResponse_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &iManagedNotificationChildEvent, Members: &mManagedNotificationChildEvent, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedNotificationChildEventResponse_content})
-var sGetManagedNotificationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedNotificationConfigurationRequest, Members: &mGetManagedNotificationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedNotificationConfigurationRequest})
-var sGetManagedNotificationConfigurationRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ManagedNotificationConfigurationOsArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationConfigurationRequest_arn})
-var sGetManagedNotificationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedNotificationConfigurationResponse, Members: &mGetManagedNotificationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedNotificationConfigurationResponse})
-var sGetManagedNotificationConfigurationResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ManagedNotificationConfigurationOsArn, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationConfigurationResponse_arn})
-var sGetManagedNotificationConfigurationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ManagedNotificationConfigurationName, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationConfigurationResponse_name})
-var sGetManagedNotificationConfigurationResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ManagedNotificationConfigurationDescription, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationConfigurationResponse_description})
-var sGetManagedNotificationConfigurationResponse_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationConfigurationResponse_category})
-var sGetManagedNotificationConfigurationResponse_subCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subCategory", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationConfigurationResponse_subCategory})
-var sGetManagedNotificationEventRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedNotificationEventRequest, Members: &mGetManagedNotificationEventRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedNotificationEventRequest})
-var sGetManagedNotificationEventRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ManagedNotificationEventArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationEventRequest_arn})
-var sGetManagedNotificationEventRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_LocaleCode, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationEventRequest_locale})
-var sGetManagedNotificationEventResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetManagedNotificationEventResponse, Members: &mGetManagedNotificationEventResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedNotificationEventResponse})
-var sGetManagedNotificationEventResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ManagedNotificationEventArn, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationEventResponse_arn})
-var sGetManagedNotificationEventResponse_managedNotificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationConfigurationArn", ID: &i_ManagedNotificationConfigurationOsArn, Type: smithy.ShapeTypeString, Ext: &eGetManagedNotificationEventResponse_managedNotificationConfigurationArn})
-var sGetManagedNotificationEventResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eGetManagedNotificationEventResponse_creationTime})
-var sGetManagedNotificationEventResponse_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &iManagedNotificationEvent, Members: &mManagedNotificationEvent, Type: smithy.ShapeTypeStructure, Ext: &eGetManagedNotificationEventResponse_content})
-var sGetNotificationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotificationConfigurationRequest, Members: &mGetNotificationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetNotificationConfigurationRequest})
-var sGetNotificationConfigurationRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationConfigurationArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetNotificationConfigurationRequest_arn})
-var sGetNotificationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotificationConfigurationResponse, Members: &mGetNotificationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetNotificationConfigurationResponse})
-var sGetNotificationConfigurationResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eGetNotificationConfigurationResponse_arn})
-var sGetNotificationConfigurationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_NotificationConfigurationName, Type: smithy.ShapeTypeString, Ext: &eGetNotificationConfigurationResponse_name})
-var sGetNotificationConfigurationResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_NotificationConfigurationDescription, Type: smithy.ShapeTypeString, Ext: &eGetNotificationConfigurationResponse_description})
-var sGetNotificationConfigurationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_NotificationConfigurationStatus, Type: smithy.ShapeTypeString, Ext: &eGetNotificationConfigurationResponse_status})
-var sGetNotificationConfigurationResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eGetNotificationConfigurationResponse_creationTime})
-var sGetNotificationConfigurationResponse_aggregationDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationDuration", ID: &i_AggregationDuration, Type: smithy.ShapeTypeString, Ext: &eGetNotificationConfigurationResponse_aggregationDuration})
-var sGetNotificationConfigurationResponse_subtype = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subtype", ID: &i_NotificationConfigurationSubtype, Type: smithy.ShapeTypeString, Ext: &eGetNotificationConfigurationResponse_subtype})
-var sGetNotificationEventRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotificationEventRequest, Members: &mGetNotificationEventRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetNotificationEventRequest})
-var sGetNotificationEventRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationEventArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetNotificationEventRequest_arn})
-var sGetNotificationEventRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_LocaleCode, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetNotificationEventRequest_locale})
-var sGetNotificationEventResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotificationEventResponse, Members: &mGetNotificationEventResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetNotificationEventResponse})
-var sGetNotificationEventResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationEventArn, Type: smithy.ShapeTypeString, Ext: &eGetNotificationEventResponse_arn})
-var sGetNotificationEventResponse_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eGetNotificationEventResponse_notificationConfigurationArn})
-var sGetNotificationEventResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eGetNotificationEventResponse_creationTime})
-var sGetNotificationEventResponse_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &iNotificationEventSchema, Members: &mNotificationEventSchema, Type: smithy.ShapeTypeStructure, Ext: &eGetNotificationEventResponse_content})
-var sGetNotificationsAccessForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotificationsAccessForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetNotificationsAccessForOrganizationRequest})
-var sGetNotificationsAccessForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNotificationsAccessForOrganizationResponse, Members: &mGetNotificationsAccessForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetNotificationsAccessForOrganizationResponse})
-var sGetNotificationsAccessForOrganizationResponse_notificationsAccessForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationsAccessForOrganization", ID: &iNotificationsAccessForOrganization, Members: &mNotificationsAccessForOrganization, Type: smithy.ShapeTypeStructure, Ext: &eGetNotificationsAccessForOrganizationResponse_notificationsAccessForOrganization})
-var sListChannelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelsRequest, Members: &mListChannelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListChannelsRequest})
-var sListChannelsRequest_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eListChannelsRequest_notificationConfigurationArn})
-var sListChannelsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListChannelsRequest_maxResults})
-var sListChannelsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListChannelsRequest_nextToken})
-var sListChannelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelsResponse, Members: &mListChannelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListChannelsResponse})
-var sListChannelsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListChannelsResponse_nextToken})
-var sListChannelsResponse_channels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channels", ID: &i_Channels, Members: &m_Channels, Type: smithy.ShapeTypeList, Ext: &eListChannelsResponse_channels})
-var sListEventRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventRulesRequest, Members: &mListEventRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEventRulesRequest})
-var sListEventRulesRequest_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eListEventRulesRequest_notificationConfigurationArn})
-var sListEventRulesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListEventRulesRequest_maxResults})
-var sListEventRulesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListEventRulesRequest_nextToken})
-var sListEventRulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventRulesResponse, Members: &mListEventRulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEventRulesResponse})
-var sListEventRulesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEventRulesResponse_nextToken})
-var sListEventRulesResponse_eventRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventRules", ID: &i_EventRules, Members: &m_EventRules, Type: smithy.ShapeTypeList, Ext: &eListEventRulesResponse_eventRules})
-var sListManagedNotificationChannelAssociationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedNotificationChannelAssociationsRequest, Members: &mListManagedNotificationChannelAssociationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListManagedNotificationChannelAssociationsRequest})
-var sListManagedNotificationChannelAssociationsRequest_managedNotificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationConfigurationArn", ID: &i_ManagedNotificationConfigurationOsArn, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationChannelAssociationsRequest_managedNotificationConfigurationArn})
-var sListManagedNotificationChannelAssociationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListManagedNotificationChannelAssociationsRequest_maxResults})
-var sListManagedNotificationChannelAssociationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationChannelAssociationsRequest_nextToken})
-var sListManagedNotificationChannelAssociationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedNotificationChannelAssociationsResponse, Members: &mListManagedNotificationChannelAssociationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListManagedNotificationChannelAssociationsResponse})
-var sListManagedNotificationChannelAssociationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationChannelAssociationsResponse_nextToken})
-var sListManagedNotificationChannelAssociationsResponse_channelAssociations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelAssociations", ID: &i_ManagedNotificationChannelAssociations, Members: &m_ManagedNotificationChannelAssociations, Type: smithy.ShapeTypeList, Ext: &eListManagedNotificationChannelAssociationsResponse_channelAssociations})
-var sListManagedNotificationChildEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedNotificationChildEventsRequest, Members: &mListManagedNotificationChildEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListManagedNotificationChildEventsRequest})
-var sListManagedNotificationChildEventsRequest_aggregateManagedNotificationEventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregateManagedNotificationEventArn", ID: &i_ManagedNotificationEventArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationChildEventsRequest_aggregateManagedNotificationEventArn})
-var sListManagedNotificationChildEventsRequest_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t58, Type: smithy.ShapeTypeTimestamp, Ext: &eListManagedNotificationChildEventsRequest_startTime})
-var sListManagedNotificationChildEventsRequest_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t59, Type: smithy.ShapeTypeTimestamp, Ext: &eListManagedNotificationChildEventsRequest_endTime})
-var sListManagedNotificationChildEventsRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_LocaleCode, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationChildEventsRequest_locale})
-var sListManagedNotificationChildEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListManagedNotificationChildEventsRequest_maxResults})
-var sListManagedNotificationChildEventsRequest_relatedAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedAccount", ID: &i_AccountId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationChildEventsRequest_relatedAccount})
-var sListManagedNotificationChildEventsRequest_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationChildEventsRequest_organizationalUnitId})
-var sListManagedNotificationChildEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationChildEventsRequest_nextToken})
-var sListManagedNotificationChildEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedNotificationChildEventsResponse, Members: &mListManagedNotificationChildEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListManagedNotificationChildEventsResponse})
-var sListManagedNotificationChildEventsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationChildEventsResponse_nextToken})
-var sListManagedNotificationChildEventsResponse_managedNotificationChildEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationChildEvents", ID: &i_ManagedNotificationChildEvents, Members: &m_ManagedNotificationChildEvents, Type: smithy.ShapeTypeList, Ext: &eListManagedNotificationChildEventsResponse_managedNotificationChildEvents})
-var sListManagedNotificationConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedNotificationConfigurationsRequest, Members: &mListManagedNotificationConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListManagedNotificationConfigurationsRequest})
-var sListManagedNotificationConfigurationsRequest_channelIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelIdentifier", ID: &i_ChannelIdentifier, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationConfigurationsRequest_channelIdentifier})
-var sListManagedNotificationConfigurationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListManagedNotificationConfigurationsRequest_maxResults})
-var sListManagedNotificationConfigurationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationConfigurationsRequest_nextToken})
-var sListManagedNotificationConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedNotificationConfigurationsResponse, Members: &mListManagedNotificationConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListManagedNotificationConfigurationsResponse})
-var sListManagedNotificationConfigurationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationConfigurationsResponse_nextToken})
-var sListManagedNotificationConfigurationsResponse_managedNotificationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationConfigurations", ID: &i_ManagedNotificationConfigurations, Members: &m_ManagedNotificationConfigurations, Type: smithy.ShapeTypeList, Ext: &eListManagedNotificationConfigurationsResponse_managedNotificationConfigurations})
-var sListManagedNotificationEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedNotificationEventsRequest, Members: &mListManagedNotificationEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListManagedNotificationEventsRequest})
-var sListManagedNotificationEventsRequest_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t58, Type: smithy.ShapeTypeTimestamp, Ext: &eListManagedNotificationEventsRequest_startTime})
-var sListManagedNotificationEventsRequest_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t59, Type: smithy.ShapeTypeTimestamp, Ext: &eListManagedNotificationEventsRequest_endTime})
-var sListManagedNotificationEventsRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_LocaleCode, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationEventsRequest_locale})
-var sListManagedNotificationEventsRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &i_Source, Traits: &t63, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationEventsRequest_source})
-var sListManagedNotificationEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListManagedNotificationEventsRequest_maxResults})
-var sListManagedNotificationEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationEventsRequest_nextToken})
-var sListManagedNotificationEventsRequest_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationEventsRequest_organizationalUnitId})
-var sListManagedNotificationEventsRequest_relatedAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedAccount", ID: &i_AccountId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationEventsRequest_relatedAccount})
-var sListManagedNotificationEventsRequest_includeSensitiveEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeSensitiveEvents", ID: &pBoolean, Traits: &t64, Type: smithy.ShapeTypeBoolean, Ext: &eListManagedNotificationEventsRequest_includeSensitiveEvents})
-var sListManagedNotificationEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedNotificationEventsResponse, Members: &mListManagedNotificationEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListManagedNotificationEventsResponse})
-var sListManagedNotificationEventsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListManagedNotificationEventsResponse_nextToken})
-var sListManagedNotificationEventsResponse_managedNotificationEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationEvents", ID: &i_ManagedNotificationEvents, Members: &m_ManagedNotificationEvents, Type: smithy.ShapeTypeList, Ext: &eListManagedNotificationEventsResponse_managedNotificationEvents})
-var sListMemberAccountsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMemberAccountsRequest, Members: &mListMemberAccountsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMemberAccountsRequest})
-var sListMemberAccountsRequest_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eListMemberAccountsRequest_notificationConfigurationArn})
-var sListMemberAccountsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListMemberAccountsRequest_maxResults})
-var sListMemberAccountsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListMemberAccountsRequest_nextToken})
-var sListMemberAccountsRequest_memberAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memberAccount", ID: &i_AccountId, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eListMemberAccountsRequest_memberAccount})
-var sListMemberAccountsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_MemberAccountNotificationConfigurationStatus, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eListMemberAccountsRequest_status})
-var sListMemberAccountsRequest_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &eListMemberAccountsRequest_organizationalUnitId})
-var sListMemberAccountsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMemberAccountsResponse, Members: &mListMemberAccountsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMemberAccountsResponse})
-var sListMemberAccountsResponse_memberAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memberAccounts", ID: &i_MemberAccounts, Members: &m_MemberAccounts, Type: smithy.ShapeTypeList, Ext: &eListMemberAccountsResponse_memberAccounts})
-var sListMemberAccountsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMemberAccountsResponse_nextToken})
-var sListNotificationConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationConfigurationsRequest, Members: &mListNotificationConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationConfigurationsRequest})
-var sListNotificationConfigurationsRequest_eventRuleSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventRuleSource", ID: &i_Source, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eListNotificationConfigurationsRequest_eventRuleSource})
-var sListNotificationConfigurationsRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eListNotificationConfigurationsRequest_channelArn})
-var sListNotificationConfigurationsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_NotificationConfigurationStatus, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eListNotificationConfigurationsRequest_status})
-var sListNotificationConfigurationsRequest_subtype = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subtype", ID: &i_NotificationConfigurationSubtype, Traits: &t69, Type: smithy.ShapeTypeString, Ext: &eListNotificationConfigurationsRequest_subtype})
-var sListNotificationConfigurationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListNotificationConfigurationsRequest_maxResults})
-var sListNotificationConfigurationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListNotificationConfigurationsRequest_nextToken})
-var sListNotificationConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationConfigurationsResponse, Members: &mListNotificationConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationConfigurationsResponse})
-var sListNotificationConfigurationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListNotificationConfigurationsResponse_nextToken})
-var sListNotificationConfigurationsResponse_notificationConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurations", ID: &i_NotificationConfigurations, Members: &m_NotificationConfigurations, Type: smithy.ShapeTypeList, Ext: &eListNotificationConfigurationsResponse_notificationConfigurations})
-var sListNotificationEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationEventsRequest, Members: &mListNotificationEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationEventsRequest})
-var sListNotificationEventsRequest_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t58, Type: smithy.ShapeTypeTimestamp, Ext: &eListNotificationEventsRequest_startTime})
-var sListNotificationEventsRequest_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t59, Type: smithy.ShapeTypeTimestamp, Ext: &eListNotificationEventsRequest_endTime})
-var sListNotificationEventsRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &i_LocaleCode, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListNotificationEventsRequest_locale})
-var sListNotificationEventsRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &i_Source, Traits: &t63, Type: smithy.ShapeTypeString, Ext: &eListNotificationEventsRequest_source})
-var sListNotificationEventsRequest_includeChildEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeChildEvents", ID: &pBoolean, Traits: &t70, Type: smithy.ShapeTypeBoolean, Ext: &eListNotificationEventsRequest_includeChildEvents})
-var sListNotificationEventsRequest_aggregateNotificationEventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregateNotificationEventArn", ID: &i_NotificationEventArn, Traits: &t71, Type: smithy.ShapeTypeString, Ext: &eListNotificationEventsRequest_aggregateNotificationEventArn})
-var sListNotificationEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListNotificationEventsRequest_maxResults})
-var sListNotificationEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListNotificationEventsRequest_nextToken})
-var sListNotificationEventsRequest_organizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnitId", ID: &i_OrganizationalUnitId, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &eListNotificationEventsRequest_organizationalUnitId})
-var sListNotificationEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationEventsResponse, Members: &mListNotificationEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationEventsResponse})
-var sListNotificationEventsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListNotificationEventsResponse_nextToken})
-var sListNotificationEventsResponse_notificationEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationEvents", ID: &i_NotificationEvents, Members: &m_NotificationEvents, Type: smithy.ShapeTypeList, Ext: &eListNotificationEventsResponse_notificationEvents})
-var sListNotificationHubsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationHubsRequest, Members: &mListNotificationHubsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationHubsRequest})
-var sListNotificationHubsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListNotificationHubsRequest_maxResults})
-var sListNotificationHubsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListNotificationHubsRequest_nextToken})
-var sListNotificationHubsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNotificationHubsResponse, Members: &mListNotificationHubsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListNotificationHubsResponse})
-var sListNotificationHubsResponse_notificationHubs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationHubs", ID: &i_NotificationHubs, Members: &m_NotificationHubs, Type: smithy.ShapeTypeList, Ext: &eListNotificationHubsResponse_notificationHubs})
-var sListNotificationHubsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListNotificationHubsResponse_nextToken})
-var sListOrganizationalUnitsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationalUnitsRequest, Members: &mListOrganizationalUnitsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationalUnitsRequest})
-var sListOrganizationalUnitsRequest_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eListOrganizationalUnitsRequest_notificationConfigurationArn})
-var sListOrganizationalUnitsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eListOrganizationalUnitsRequest_maxResults})
-var sListOrganizationalUnitsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListOrganizationalUnitsRequest_nextToken})
-var sListOrganizationalUnitsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationalUnitsResponse, Members: &mListOrganizationalUnitsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationalUnitsResponse})
-var sListOrganizationalUnitsResponse_organizationalUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationalUnits", ID: &i_OrganizationalUnits, Members: &m_OrganizationalUnits, Type: smithy.ShapeTypeList, Ext: &eListOrganizationalUnitsResponse_organizationalUnits})
-var sListOrganizationalUnitsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOrganizationalUnitsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationConfigurationArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_arn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sRegisterNotificationHubRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterNotificationHubRequest, Members: &mRegisterNotificationHubRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterNotificationHubRequest})
-var sRegisterNotificationHubRequest_notificationHubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationHubRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eRegisterNotificationHubRequest_notificationHubRegion})
-var sRegisterNotificationHubResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterNotificationHubResponse, Members: &mRegisterNotificationHubResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterNotificationHubResponse})
-var sRegisterNotificationHubResponse_notificationHubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationHubRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eRegisterNotificationHubResponse_notificationHubRegion})
-var sRegisterNotificationHubResponse_statusSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusSummary", ID: &iNotificationHubStatusSummary, Members: &mNotificationHubStatusSummary, Type: smithy.ShapeTypeStructure, Ext: &eRegisterNotificationHubResponse_statusSummary})
-var sRegisterNotificationHubResponse_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eRegisterNotificationHubResponse_creationTime})
-var sRegisterNotificationHubResponse_lastActivationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastActivationTime", ID: &i_LastActivationTime, Traits: &t43, Type: smithy.ShapeTypeTimestamp, Ext: &eRegisterNotificationHubResponse_lastActivationTime})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationConfigurationArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_arn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationConfigurationArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_arn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t72, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateEventRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventRuleRequest, Members: &mUpdateEventRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventRuleRequest})
-var sUpdateEventRuleRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EventRuleArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateEventRuleRequest_arn})
-var sUpdateEventRuleRequest_eventPattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventPattern", ID: &i_EventRuleEventPattern, Type: smithy.ShapeTypeString, Ext: &eUpdateEventRuleRequest_eventPattern})
-var sUpdateEventRuleRequest_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_Regions, Members: &m_Regions, Type: smithy.ShapeTypeList, Ext: &eUpdateEventRuleRequest_regions})
-var sUpdateEventRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEventRuleResponse, Members: &mUpdateEventRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEventRuleResponse})
-var sUpdateEventRuleResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EventRuleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEventRuleResponse_arn})
-var sUpdateEventRuleResponse_notificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfigurationArn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEventRuleResponse_notificationConfigurationArn})
-var sUpdateEventRuleResponse_statusSummaryByRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusSummaryByRegion", ID: &i_StatusSummaryByRegion, Members: &m_StatusSummaryByRegion, Type: smithy.ShapeTypeMap, Ext: &eUpdateEventRuleResponse_statusSummaryByRegion})
-var sUpdateManagedNotificationChannelAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateManagedNotificationChannelAssociationRequest, Members: &mUpdateManagedNotificationChannelAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateManagedNotificationChannelAssociationRequest})
-var sUpdateManagedNotificationChannelAssociationRequest_managedNotificationConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedNotificationConfigurationArn", ID: &i_ManagedNotificationConfigurationOsArn, Type: smithy.ShapeTypeString, Ext: &eUpdateManagedNotificationChannelAssociationRequest_managedNotificationConfigurationArn})
-var sUpdateManagedNotificationChannelAssociationRequest_channelIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelIdentifier", ID: &i_ManagedNotificationChannelIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateManagedNotificationChannelAssociationRequest_channelIdentifier})
-var sUpdateManagedNotificationChannelAssociationRequest_isSensitiveEventsSubscribed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSensitiveEventsSubscribed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateManagedNotificationChannelAssociationRequest_isSensitiveEventsSubscribed})
-var sUpdateManagedNotificationChannelAssociationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateManagedNotificationChannelAssociationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateManagedNotificationChannelAssociationResponse})
-var sUpdateNotificationConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationConfigurationRequest, Members: &mUpdateNotificationConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotificationConfigurationRequest})
-var sUpdateNotificationConfigurationRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationConfigurationArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateNotificationConfigurationRequest_arn})
-var sUpdateNotificationConfigurationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_NotificationConfigurationName, Type: smithy.ShapeTypeString, Ext: &eUpdateNotificationConfigurationRequest_name})
-var sUpdateNotificationConfigurationRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_NotificationConfigurationDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateNotificationConfigurationRequest_description})
-var sUpdateNotificationConfigurationRequest_aggregationDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationDuration", ID: &i_AggregationDuration, Type: smithy.ShapeTypeString, Ext: &eUpdateNotificationConfigurationRequest_aggregationDuration})
-var sUpdateNotificationConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNotificationConfigurationResponse, Members: &mUpdateNotificationConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNotificationConfigurationResponse})
-var sUpdateNotificationConfigurationResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NotificationConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateNotificationConfigurationResponse_arn})
-
-var AssociateChannel = &sAssociateChannel
-
-var AssociateManagedNotificationAccountContact = &sAssociateManagedNotificationAccountContact
-
-var AssociateManagedNotificationAdditionalChannel = &sAssociateManagedNotificationAdditionalChannel
-
-var AssociateOrganizationalUnit = &sAssociateOrganizationalUnit
-
-var CreateEventRule = &sCreateEventRule
-
-var CreateNotificationConfiguration = &sCreateNotificationConfiguration
-
-var DeleteEventRule = &sDeleteEventRule
-
-var DeleteNotificationConfiguration = &sDeleteNotificationConfiguration
-
-var DeregisterNotificationHub = &sDeregisterNotificationHub
-
-var DisableNotificationsAccessForOrganization = &sDisableNotificationsAccessForOrganization
-
-var DisassociateChannel = &sDisassociateChannel
-
-var DisassociateManagedNotificationAccountContact = &sDisassociateManagedNotificationAccountContact
-
-var DisassociateManagedNotificationAdditionalChannel = &sDisassociateManagedNotificationAdditionalChannel
-
-var DisassociateOrganizationalUnit = &sDisassociateOrganizationalUnit
-
-var EnableNotificationsAccessForOrganization = &sEnableNotificationsAccessForOrganization
-
-var GetEventRule = &sGetEventRule
-
-var GetManagedNotificationChildEvent = &sGetManagedNotificationChildEvent
-
-var GetManagedNotificationConfiguration = &sGetManagedNotificationConfiguration
-
-var GetManagedNotificationEvent = &sGetManagedNotificationEvent
-
-var GetNotificationConfiguration = &sGetNotificationConfiguration
-
-var GetNotificationEvent = &sGetNotificationEvent
-
-var GetNotificationsAccessForOrganization = &sGetNotificationsAccessForOrganization
-
-var ListChannels = &sListChannels
-
-var ListEventRules = &sListEventRules
-
-var ListManagedNotificationChannelAssociations = &sListManagedNotificationChannelAssociations
-
-var ListManagedNotificationChildEvents = &sListManagedNotificationChildEvents
-
-var ListManagedNotificationConfigurations = &sListManagedNotificationConfigurations
-
-var ListManagedNotificationEvents = &sListManagedNotificationEvents
-
-var ListMemberAccounts = &sListMemberAccounts
-
-var ListNotificationConfigurations = &sListNotificationConfigurations
-
-var ListNotificationEvents = &sListNotificationEvents
-
-var ListNotificationHubs = &sListNotificationHubs
-
-var ListOrganizationalUnits = &sListOrganizationalUnits
-
-var ListTagsForResource = &sListTagsForResource
-
-var RegisterNotificationHub = &sRegisterNotificationHub
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateEventRule = &sUpdateEventRule
-
-var UpdateManagedNotificationChannelAssociation = &sUpdateManagedNotificationChannelAssociation
-
-var UpdateNotificationConfiguration = &sUpdateNotificationConfiguration
-
-var _Notifications = &s_Notifications
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AccessStatus = &sAccessStatus
-var AccessStatus_ENABLED = &sAccessStatus_ENABLED
-var AccessStatus_DISABLED = &sAccessStatus_DISABLED
-var AccessStatus_PENDING = &sAccessStatus_PENDING
-var AccessStatus_FAILED = &sAccessStatus_FAILED
-
-var _AccountContactType = &s_AccountContactType
-
-var _AccountId = &s_AccountId
-
-var _AggregatedNotificationRegions = &s_AggregatedNotificationRegions
-var _AggregatedNotificationRegions_member = &s_AggregatedNotificationRegions_member
-
-var AggregationDetail = &sAggregationDetail
-var AggregationDetail_summarizationDimensions = &sAggregationDetail_summarizationDimensions
-
-var _AggregationDuration = &s_AggregationDuration
-
-var _AggregationEventType = &s_AggregationEventType
-
-var AggregationKey = &sAggregationKey
-var AggregationKey_name = &sAggregationKey_name
-var AggregationKey_value = &sAggregationKey_value
-
-var _AggregationKeys = &s_AggregationKeys
-var _AggregationKeys_member = &s_AggregationKeys_member
-
-var AggregationSummary = &sAggregationSummary
-var AggregationSummary_eventCount = &sAggregationSummary_eventCount
-var AggregationSummary_aggregatedBy = &sAggregationSummary_aggregatedBy
-var AggregationSummary_aggregatedAccounts = &sAggregationSummary_aggregatedAccounts
-var AggregationSummary_aggregatedRegions = &sAggregationSummary_aggregatedRegions
-var AggregationSummary_aggregatedOrganizationalUnits = &sAggregationSummary_aggregatedOrganizationalUnits
-var AggregationSummary_additionalSummarizationDimensions = &sAggregationSummary_additionalSummarizationDimensions
-
-var _Arn = &s_Arn
-
-var _AttachmentContentType = &s_AttachmentContentType
-
-var _AttachmentDisplayName = &s_AttachmentDisplayName
-
-var _ChannelArn = &s_ChannelArn
-
-var _ChannelAssociationOverrideOption = &s_ChannelAssociationOverrideOption
-
-var _ChannelIdentifier = &s_ChannelIdentifier
-
-var _Channels = &s_Channels
-var _Channels_member = &s_Channels_member
-
-var ChannelType = &sChannelType
-var ChannelType_MOBILE = &sChannelType_MOBILE
-var ChannelType_CHATBOT = &sChannelType_CHATBOT
-var ChannelType_EMAIL = &sChannelType_EMAIL
-var ChannelType_ACCOUNT_CONTACT = &sChannelType_ACCOUNT_CONTACT
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-
-var _CreationTime = &s_CreationTime
-
-var Dimension = &sDimension
-var Dimension_name = &sDimension_name
-var Dimension_value = &sDimension_value
-
-var _Dimensions = &s_Dimensions
-var _Dimensions_member = &s_Dimensions_member
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _EventRuleArn = &s_EventRuleArn
-
-var _EventRuleEventPattern = &s_EventRuleEventPattern
-
-var _EventRules = &s_EventRules
-var _EventRules_member = &s_EventRules_member
-
-var _EventRuleStatus = &s_EventRuleStatus
-
-var _EventRuleStatusReason = &s_EventRuleStatusReason
-
-var EventRuleStatusSummary = &sEventRuleStatusSummary
-var EventRuleStatusSummary_status = &sEventRuleStatusSummary_status
-var EventRuleStatusSummary_reason = &sEventRuleStatusSummary_reason
-
-var EventRuleStructure = &sEventRuleStructure
-var EventRuleStructure_arn = &sEventRuleStructure_arn
-var EventRuleStructure_notificationConfigurationArn = &sEventRuleStructure_notificationConfigurationArn
-var EventRuleStructure_creationTime = &sEventRuleStructure_creationTime
-var EventRuleStructure_source = &sEventRuleStructure_source
-var EventRuleStructure_eventType = &sEventRuleStructure_eventType
-var EventRuleStructure_eventPattern = &sEventRuleStructure_eventPattern
-var EventRuleStructure_regions = &sEventRuleStructure_regions
-var EventRuleStructure_managedRules = &sEventRuleStructure_managedRules
-var EventRuleStructure_statusSummaryByRegion = &sEventRuleStructure_statusSummaryByRegion
-
-var _EventStatus = &s_EventStatus
-
-var _EventType = &s_EventType
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _LastActivationTime = &s_LastActivationTime
-
-var _LocaleCode = &s_LocaleCode
-
-var _ManagedNotificationChannelAssociations = &s_ManagedNotificationChannelAssociations
-var _ManagedNotificationChannelAssociations_member = &s_ManagedNotificationChannelAssociations_member
-
-var ManagedNotificationChannelAssociationSummary = &sManagedNotificationChannelAssociationSummary
-var ManagedNotificationChannelAssociationSummary_channelIdentifier = &sManagedNotificationChannelAssociationSummary_channelIdentifier
-var ManagedNotificationChannelAssociationSummary_channelType = &sManagedNotificationChannelAssociationSummary_channelType
-var ManagedNotificationChannelAssociationSummary_overrideOption = &sManagedNotificationChannelAssociationSummary_overrideOption
-var ManagedNotificationChannelAssociationSummary_isSensitiveEventsSubscribed = &sManagedNotificationChannelAssociationSummary_isSensitiveEventsSubscribed
-
-var _ManagedNotificationChannelIdentifier = &s_ManagedNotificationChannelIdentifier
-
-var ManagedNotificationChildEvent = &sManagedNotificationChildEvent
-var ManagedNotificationChildEvent_schemaVersion = &sManagedNotificationChildEvent_schemaVersion
-var ManagedNotificationChildEvent_id = &sManagedNotificationChildEvent_id
-var ManagedNotificationChildEvent_messageComponents = &sManagedNotificationChildEvent_messageComponents
-var ManagedNotificationChildEvent_sourceEventDetailUrl = &sManagedNotificationChildEvent_sourceEventDetailUrl
-var ManagedNotificationChildEvent_sourceEventDetailUrlDisplayText = &sManagedNotificationChildEvent_sourceEventDetailUrlDisplayText
-var ManagedNotificationChildEvent_notificationType = &sManagedNotificationChildEvent_notificationType
-var ManagedNotificationChildEvent_eventStatus = &sManagedNotificationChildEvent_eventStatus
-var ManagedNotificationChildEvent_aggregateManagedNotificationEventArn = &sManagedNotificationChildEvent_aggregateManagedNotificationEventArn
-var ManagedNotificationChildEvent_startTime = &sManagedNotificationChildEvent_startTime
-var ManagedNotificationChildEvent_endTime = &sManagedNotificationChildEvent_endTime
-var ManagedNotificationChildEvent_textParts = &sManagedNotificationChildEvent_textParts
-var ManagedNotificationChildEvent_organizationalUnitId = &sManagedNotificationChildEvent_organizationalUnitId
-var ManagedNotificationChildEvent_aggregationDetail = &sManagedNotificationChildEvent_aggregationDetail
-
-var _ManagedNotificationChildEventArn = &s_ManagedNotificationChildEventArn
-
-var ManagedNotificationChildEventOverview = &sManagedNotificationChildEventOverview
-var ManagedNotificationChildEventOverview_arn = &sManagedNotificationChildEventOverview_arn
-var ManagedNotificationChildEventOverview_managedNotificationConfigurationArn = &sManagedNotificationChildEventOverview_managedNotificationConfigurationArn
-var ManagedNotificationChildEventOverview_relatedAccount = &sManagedNotificationChildEventOverview_relatedAccount
-var ManagedNotificationChildEventOverview_creationTime = &sManagedNotificationChildEventOverview_creationTime
-var ManagedNotificationChildEventOverview_childEvent = &sManagedNotificationChildEventOverview_childEvent
-var ManagedNotificationChildEventOverview_aggregateManagedNotificationEventArn = &sManagedNotificationChildEventOverview_aggregateManagedNotificationEventArn
-var ManagedNotificationChildEventOverview_organizationalUnitId = &sManagedNotificationChildEventOverview_organizationalUnitId
-
-var _ManagedNotificationChildEvents = &s_ManagedNotificationChildEvents
-var _ManagedNotificationChildEvents_member = &s_ManagedNotificationChildEvents_member
-
-var ManagedNotificationChildEventSummary = &sManagedNotificationChildEventSummary
-var ManagedNotificationChildEventSummary_schemaVersion = &sManagedNotificationChildEventSummary_schemaVersion
-var ManagedNotificationChildEventSummary_sourceEventMetadata = &sManagedNotificationChildEventSummary_sourceEventMetadata
-var ManagedNotificationChildEventSummary_messageComponents = &sManagedNotificationChildEventSummary_messageComponents
-var ManagedNotificationChildEventSummary_aggregationDetail = &sManagedNotificationChildEventSummary_aggregationDetail
-var ManagedNotificationChildEventSummary_eventStatus = &sManagedNotificationChildEventSummary_eventStatus
-var ManagedNotificationChildEventSummary_notificationType = &sManagedNotificationChildEventSummary_notificationType
-
-var _ManagedNotificationConfigurationDescription = &s_ManagedNotificationConfigurationDescription
-
-var _ManagedNotificationConfigurationName = &s_ManagedNotificationConfigurationName
-
-var _ManagedNotificationConfigurationOsArn = &s_ManagedNotificationConfigurationOsArn
-
-var _ManagedNotificationConfigurations = &s_ManagedNotificationConfigurations
-var _ManagedNotificationConfigurations_member = &s_ManagedNotificationConfigurations_member
-
-var ManagedNotificationConfigurationStructure = &sManagedNotificationConfigurationStructure
-var ManagedNotificationConfigurationStructure_arn = &sManagedNotificationConfigurationStructure_arn
-var ManagedNotificationConfigurationStructure_name = &sManagedNotificationConfigurationStructure_name
-var ManagedNotificationConfigurationStructure_description = &sManagedNotificationConfigurationStructure_description
-
-var ManagedNotificationEvent = &sManagedNotificationEvent
-var ManagedNotificationEvent_schemaVersion = &sManagedNotificationEvent_schemaVersion
-var ManagedNotificationEvent_id = &sManagedNotificationEvent_id
-var ManagedNotificationEvent_messageComponents = &sManagedNotificationEvent_messageComponents
-var ManagedNotificationEvent_sourceEventDetailUrl = &sManagedNotificationEvent_sourceEventDetailUrl
-var ManagedNotificationEvent_sourceEventDetailUrlDisplayText = &sManagedNotificationEvent_sourceEventDetailUrlDisplayText
-var ManagedNotificationEvent_notificationType = &sManagedNotificationEvent_notificationType
-var ManagedNotificationEvent_eventStatus = &sManagedNotificationEvent_eventStatus
-var ManagedNotificationEvent_aggregationEventType = &sManagedNotificationEvent_aggregationEventType
-var ManagedNotificationEvent_aggregationSummary = &sManagedNotificationEvent_aggregationSummary
-var ManagedNotificationEvent_startTime = &sManagedNotificationEvent_startTime
-var ManagedNotificationEvent_endTime = &sManagedNotificationEvent_endTime
-var ManagedNotificationEvent_textParts = &sManagedNotificationEvent_textParts
-var ManagedNotificationEvent_organizationalUnitId = &sManagedNotificationEvent_organizationalUnitId
-var ManagedNotificationEvent_attachments = &sManagedNotificationEvent_attachments
-
-var _ManagedNotificationEventArn = &s_ManagedNotificationEventArn
-
-var ManagedNotificationEventOverview = &sManagedNotificationEventOverview
-var ManagedNotificationEventOverview_arn = &sManagedNotificationEventOverview_arn
-var ManagedNotificationEventOverview_managedNotificationConfigurationArn = &sManagedNotificationEventOverview_managedNotificationConfigurationArn
-var ManagedNotificationEventOverview_relatedAccount = &sManagedNotificationEventOverview_relatedAccount
-var ManagedNotificationEventOverview_creationTime = &sManagedNotificationEventOverview_creationTime
-var ManagedNotificationEventOverview_notificationEvent = &sManagedNotificationEventOverview_notificationEvent
-var ManagedNotificationEventOverview_aggregationEventType = &sManagedNotificationEventOverview_aggregationEventType
-var ManagedNotificationEventOverview_organizationalUnitId = &sManagedNotificationEventOverview_organizationalUnitId
-var ManagedNotificationEventOverview_aggregationSummary = &sManagedNotificationEventOverview_aggregationSummary
-var ManagedNotificationEventOverview_aggregatedNotificationRegions = &sManagedNotificationEventOverview_aggregatedNotificationRegions
-
-var _ManagedNotificationEvents = &s_ManagedNotificationEvents
-var _ManagedNotificationEvents_member = &s_ManagedNotificationEvents_member
-
-var ManagedNotificationEventSummary = &sManagedNotificationEventSummary
-var ManagedNotificationEventSummary_schemaVersion = &sManagedNotificationEventSummary_schemaVersion
-var ManagedNotificationEventSummary_sourceEventMetadata = &sManagedNotificationEventSummary_sourceEventMetadata
-var ManagedNotificationEventSummary_messageComponents = &sManagedNotificationEventSummary_messageComponents
-var ManagedNotificationEventSummary_eventStatus = &sManagedNotificationEventSummary_eventStatus
-var ManagedNotificationEventSummary_notificationType = &sManagedNotificationEventSummary_notificationType
-
-var _ManagedRuleArn = &s_ManagedRuleArn
-
-var _ManagedRuleArns = &s_ManagedRuleArns
-var _ManagedRuleArns_member = &s_ManagedRuleArns_member
-
-var ManagedSourceEventMetadataSummary = &sManagedSourceEventMetadataSummary
-var ManagedSourceEventMetadataSummary_eventOriginRegion = &sManagedSourceEventMetadataSummary_eventOriginRegion
-var ManagedSourceEventMetadataSummary_source = &sManagedSourceEventMetadataSummary_source
-var ManagedSourceEventMetadataSummary_eventType = &sManagedSourceEventMetadataSummary_eventType
-
-var _Media = &s_Media
-var _Media_member = &s_Media_member
-
-var MediaElement = &sMediaElement
-var MediaElement_mediaId = &sMediaElement_mediaId
-var MediaElement_type = &sMediaElement_type
-var MediaElement_url = &sMediaElement_url
-var MediaElement_caption = &sMediaElement_caption
-
-var _MediaElementType = &s_MediaElementType
-
-var _MediaId = &s_MediaId
-
-var MemberAccount = &sMemberAccount
-var MemberAccount_notificationConfigurationArn = &sMemberAccount_notificationConfigurationArn
-var MemberAccount_accountId = &sMemberAccount_accountId
-var MemberAccount_status = &sMemberAccount_status
-var MemberAccount_statusReason = &sMemberAccount_statusReason
-var MemberAccount_organizationalUnitId = &sMemberAccount_organizationalUnitId
-
-var _MemberAccountNotificationConfigurationStatus = &s_MemberAccountNotificationConfigurationStatus
-
-var _MemberAccounts = &s_MemberAccounts
-var _MemberAccounts_member = &s_MemberAccounts_member
-
-var MessageComponents = &sMessageComponents
-var MessageComponents_headline = &sMessageComponents_headline
-var MessageComponents_paragraphSummary = &sMessageComponents_paragraphSummary
-var MessageComponents_completeDescription = &sMessageComponents_completeDescription
-var MessageComponents_markupDescription = &sMessageComponents_markupDescription
-var MessageComponents_dimensions = &sMessageComponents_dimensions
-
-var MessageComponentsSummary = &sMessageComponentsSummary
-var MessageComponentsSummary_headline = &sMessageComponentsSummary_headline
-
-var _NextToken = &s_NextToken
-
-var _NotificationConfigurationArn = &s_NotificationConfigurationArn
-
-var _NotificationConfigurationDescription = &s_NotificationConfigurationDescription
-
-var _NotificationConfigurationName = &s_NotificationConfigurationName
-
-var _NotificationConfigurations = &s_NotificationConfigurations
-var _NotificationConfigurations_member = &s_NotificationConfigurations_member
-
-var _NotificationConfigurationStatus = &s_NotificationConfigurationStatus
-
-var NotificationConfigurationStructure = &sNotificationConfigurationStructure
-var NotificationConfigurationStructure_arn = &sNotificationConfigurationStructure_arn
-var NotificationConfigurationStructure_name = &sNotificationConfigurationStructure_name
-var NotificationConfigurationStructure_description = &sNotificationConfigurationStructure_description
-var NotificationConfigurationStructure_status = &sNotificationConfigurationStructure_status
-var NotificationConfigurationStructure_creationTime = &sNotificationConfigurationStructure_creationTime
-var NotificationConfigurationStructure_aggregationDuration = &sNotificationConfigurationStructure_aggregationDuration
-var NotificationConfigurationStructure_subtype = &sNotificationConfigurationStructure_subtype
-
-var _NotificationConfigurationSubtype = &s_NotificationConfigurationSubtype
-
-var _NotificationEventArn = &s_NotificationEventArn
-
-var NotificationEventAttachment = &sNotificationEventAttachment
-var NotificationEventAttachment_displayName = &sNotificationEventAttachment_displayName
-var NotificationEventAttachment_attachmentDownloadUrl = &sNotificationEventAttachment_attachmentDownloadUrl
-var NotificationEventAttachment_contentType = &sNotificationEventAttachment_contentType
-
-var _NotificationEventAttachmentList = &s_NotificationEventAttachmentList
-var _NotificationEventAttachmentList_member = &s_NotificationEventAttachmentList_member
-
-var _NotificationEventId = &s_NotificationEventId
-
-var NotificationEventOverview = &sNotificationEventOverview
-var NotificationEventOverview_arn = &sNotificationEventOverview_arn
-var NotificationEventOverview_notificationConfigurationArn = &sNotificationEventOverview_notificationConfigurationArn
-var NotificationEventOverview_relatedAccount = &sNotificationEventOverview_relatedAccount
-var NotificationEventOverview_creationTime = &sNotificationEventOverview_creationTime
-var NotificationEventOverview_notificationEvent = &sNotificationEventOverview_notificationEvent
-var NotificationEventOverview_aggregationEventType = &sNotificationEventOverview_aggregationEventType
-var NotificationEventOverview_aggregateNotificationEventArn = &sNotificationEventOverview_aggregateNotificationEventArn
-var NotificationEventOverview_aggregationSummary = &sNotificationEventOverview_aggregationSummary
-var NotificationEventOverview_organizationalUnitId = &sNotificationEventOverview_organizationalUnitId
-
-var _NotificationEvents = &s_NotificationEvents
-var _NotificationEvents_member = &s_NotificationEvents_member
-
-var NotificationEventSchema = &sNotificationEventSchema
-var NotificationEventSchema_schemaVersion = &sNotificationEventSchema_schemaVersion
-var NotificationEventSchema_id = &sNotificationEventSchema_id
-var NotificationEventSchema_sourceEventMetadata = &sNotificationEventSchema_sourceEventMetadata
-var NotificationEventSchema_messageComponents = &sNotificationEventSchema_messageComponents
-var NotificationEventSchema_sourceEventDetailUrl = &sNotificationEventSchema_sourceEventDetailUrl
-var NotificationEventSchema_sourceEventDetailUrlDisplayText = &sNotificationEventSchema_sourceEventDetailUrlDisplayText
-var NotificationEventSchema_notificationType = &sNotificationEventSchema_notificationType
-var NotificationEventSchema_eventStatus = &sNotificationEventSchema_eventStatus
-var NotificationEventSchema_aggregationEventType = &sNotificationEventSchema_aggregationEventType
-var NotificationEventSchema_aggregateNotificationEventArn = &sNotificationEventSchema_aggregateNotificationEventArn
-var NotificationEventSchema_aggregationSummary = &sNotificationEventSchema_aggregationSummary
-var NotificationEventSchema_startTime = &sNotificationEventSchema_startTime
-var NotificationEventSchema_endTime = &sNotificationEventSchema_endTime
-var NotificationEventSchema_textParts = &sNotificationEventSchema_textParts
-var NotificationEventSchema_media = &sNotificationEventSchema_media
-var NotificationEventSchema_organizationalUnitId = &sNotificationEventSchema_organizationalUnitId
-
-var NotificationEventSummary = &sNotificationEventSummary
-var NotificationEventSummary_schemaVersion = &sNotificationEventSummary_schemaVersion
-var NotificationEventSummary_sourceEventMetadata = &sNotificationEventSummary_sourceEventMetadata
-var NotificationEventSummary_messageComponents = &sNotificationEventSummary_messageComponents
-var NotificationEventSummary_eventStatus = &sNotificationEventSummary_eventStatus
-var NotificationEventSummary_notificationType = &sNotificationEventSummary_notificationType
-
-var NotificationHubOverview = &sNotificationHubOverview
-var NotificationHubOverview_notificationHubRegion = &sNotificationHubOverview_notificationHubRegion
-var NotificationHubOverview_statusSummary = &sNotificationHubOverview_statusSummary
-var NotificationHubOverview_creationTime = &sNotificationHubOverview_creationTime
-var NotificationHubOverview_lastActivationTime = &sNotificationHubOverview_lastActivationTime
-
-var _NotificationHubs = &s_NotificationHubs
-var _NotificationHubs_member = &s_NotificationHubs_member
-
-var _NotificationHubStatus = &s_NotificationHubStatus
-
-var _NotificationHubStatusReason = &s_NotificationHubStatusReason
-
-var NotificationHubStatusSummary = &sNotificationHubStatusSummary
-var NotificationHubStatusSummary_status = &sNotificationHubStatusSummary_status
-var NotificationHubStatusSummary_reason = &sNotificationHubStatusSummary_reason
-
-var NotificationsAccessForOrganization = &sNotificationsAccessForOrganization
-var NotificationsAccessForOrganization_accessStatus = &sNotificationsAccessForOrganization_accessStatus
-
-var _NotificationType = &s_NotificationType
-
-var _OrganizationalUnitId = &s_OrganizationalUnitId
-
-var _OrganizationalUnits = &s_OrganizationalUnits
-var _OrganizationalUnits_member = &s_OrganizationalUnits_member
-
-var _QuotaCode = &s_QuotaCode
-
-var _Region = &s_Region
-
-var _Regions = &s_Regions
-var _Regions_member = &s_Regions_member
-
-var Resource = &sResource
-var Resource_id = &sResource_id
-var Resource_arn = &sResource_arn
-var Resource_detailUrl = &sResource_detailUrl
-var Resource_tags = &sResource_tags
-
-var _ResourceId = &s_ResourceId
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-
-var _Resources = &s_Resources
-var _Resources_member = &s_Resources_member
-
-var _ResourceType = &s_ResourceType
-
-var _SampleAggregationDimensionValues = &s_SampleAggregationDimensionValues
-var _SampleAggregationDimensionValues_member = &s_SampleAggregationDimensionValues_member
-
-var _SchemaVersion = &s_SchemaVersion
-
-var _SensitiveUrl = &s_SensitiveUrl
-
-var _ServiceCode = &s_ServiceCode
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var _Source = &s_Source
-
-var SourceEventMetadata = &sSourceEventMetadata
-var SourceEventMetadata_eventTypeVersion = &sSourceEventMetadata_eventTypeVersion
-var SourceEventMetadata_sourceEventId = &sSourceEventMetadata_sourceEventId
-var SourceEventMetadata_eventOriginRegion = &sSourceEventMetadata_eventOriginRegion
-var SourceEventMetadata_relatedAccount = &sSourceEventMetadata_relatedAccount
-var SourceEventMetadata_source = &sSourceEventMetadata_source
-var SourceEventMetadata_eventOccurrenceTime = &sSourceEventMetadata_eventOccurrenceTime
-var SourceEventMetadata_eventType = &sSourceEventMetadata_eventType
-var SourceEventMetadata_relatedResources = &sSourceEventMetadata_relatedResources
-
-var SourceEventMetadataSummary = &sSourceEventMetadataSummary
-var SourceEventMetadataSummary_eventOriginRegion = &sSourceEventMetadataSummary_eventOriginRegion
-var SourceEventMetadataSummary_source = &sSourceEventMetadataSummary_source
-var SourceEventMetadataSummary_eventType = &sSourceEventMetadataSummary_eventType
-
-var _StatusSummaryByRegion = &s_StatusSummaryByRegion
-var _StatusSummaryByRegion_key = &s_StatusSummaryByRegion_key
-var _StatusSummaryByRegion_value = &s_StatusSummaryByRegion_value
-
-var SummarizationDimensionDetail = &sSummarizationDimensionDetail
-var SummarizationDimensionDetail_name = &sSummarizationDimensionDetail_name
-var SummarizationDimensionDetail_value = &sSummarizationDimensionDetail_value
-
-var _SummarizationDimensionDetails = &s_SummarizationDimensionDetails
-var _SummarizationDimensionDetails_member = &s_SummarizationDimensionDetails_member
-
-var SummarizationDimensionOverview = &sSummarizationDimensionOverview
-var SummarizationDimensionOverview_name = &sSummarizationDimensionOverview_name
-var SummarizationDimensionOverview_count = &sSummarizationDimensionOverview_count
-var SummarizationDimensionOverview_sampleValues = &sSummarizationDimensionOverview_sampleValues
-
-var _SummarizationDimensionOverviews = &s_SummarizationDimensionOverviews
-var _SummarizationDimensionOverviews_member = &s_SummarizationDimensionOverviews_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _Tags = &s_Tags
-var _Tags_member = &s_Tags_member
-
-var _TagValue = &s_TagValue
-
-var _TextByLocale = &s_TextByLocale
-var _TextByLocale_key = &s_TextByLocale_key
-var _TextByLocale_value = &s_TextByLocale_value
-
-var _TextPartId = &s_TextPartId
-
-var _TextPartReference = &s_TextPartReference
-
-var _TextParts = &s_TextParts
-var _TextParts_key = &s_TextParts_key
-var _TextParts_value = &s_TextParts_value
-
-var _TextPartType = &s_TextPartType
-
-var TextPartValue = &sTextPartValue
-var TextPartValue_type = &sTextPartValue_type
-var TextPartValue_displayText = &sTextPartValue_displayText
-var TextPartValue_textByLocale = &sTextPartValue_textByLocale
-var TextPartValue_url = &sTextPartValue_url
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _Url = &s_Url
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidationExceptionReason = &s_ValidationExceptionReason
-
-var AssociateChannelRequest = &sAssociateChannelRequest
-var AssociateChannelRequest_arn = &sAssociateChannelRequest_arn
-var AssociateChannelRequest_notificationConfigurationArn = &sAssociateChannelRequest_notificationConfigurationArn
-
-var AssociateChannelResponse = &sAssociateChannelResponse
-
-var AssociateManagedNotificationAccountContactRequest = &sAssociateManagedNotificationAccountContactRequest
-var AssociateManagedNotificationAccountContactRequest_contactIdentifier = &sAssociateManagedNotificationAccountContactRequest_contactIdentifier
-var AssociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn = &sAssociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn
-var AssociateManagedNotificationAccountContactRequest_isSensitiveEventsSubscribed = &sAssociateManagedNotificationAccountContactRequest_isSensitiveEventsSubscribed
-
-var AssociateManagedNotificationAccountContactResponse = &sAssociateManagedNotificationAccountContactResponse
-
-var AssociateManagedNotificationAdditionalChannelRequest = &sAssociateManagedNotificationAdditionalChannelRequest
-var AssociateManagedNotificationAdditionalChannelRequest_channelArn = &sAssociateManagedNotificationAdditionalChannelRequest_channelArn
-var AssociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn = &sAssociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn
-var AssociateManagedNotificationAdditionalChannelRequest_isSensitiveEventsSubscribed = &sAssociateManagedNotificationAdditionalChannelRequest_isSensitiveEventsSubscribed
-
-var AssociateManagedNotificationAdditionalChannelResponse = &sAssociateManagedNotificationAdditionalChannelResponse
-
-var AssociateOrganizationalUnitRequest = &sAssociateOrganizationalUnitRequest
-var AssociateOrganizationalUnitRequest_organizationalUnitId = &sAssociateOrganizationalUnitRequest_organizationalUnitId
-var AssociateOrganizationalUnitRequest_notificationConfigurationArn = &sAssociateOrganizationalUnitRequest_notificationConfigurationArn
-
-var AssociateOrganizationalUnitResponse = &sAssociateOrganizationalUnitResponse
-
-var CreateEventRuleRequest = &sCreateEventRuleRequest
-var CreateEventRuleRequest_notificationConfigurationArn = &sCreateEventRuleRequest_notificationConfigurationArn
-var CreateEventRuleRequest_source = &sCreateEventRuleRequest_source
-var CreateEventRuleRequest_eventType = &sCreateEventRuleRequest_eventType
-var CreateEventRuleRequest_eventPattern = &sCreateEventRuleRequest_eventPattern
-var CreateEventRuleRequest_regions = &sCreateEventRuleRequest_regions
-
-var CreateEventRuleResponse = &sCreateEventRuleResponse
-var CreateEventRuleResponse_arn = &sCreateEventRuleResponse_arn
-var CreateEventRuleResponse_notificationConfigurationArn = &sCreateEventRuleResponse_notificationConfigurationArn
-var CreateEventRuleResponse_statusSummaryByRegion = &sCreateEventRuleResponse_statusSummaryByRegion
-
-var CreateNotificationConfigurationRequest = &sCreateNotificationConfigurationRequest
-var CreateNotificationConfigurationRequest_name = &sCreateNotificationConfigurationRequest_name
-var CreateNotificationConfigurationRequest_description = &sCreateNotificationConfigurationRequest_description
-var CreateNotificationConfigurationRequest_aggregationDuration = &sCreateNotificationConfigurationRequest_aggregationDuration
-var CreateNotificationConfigurationRequest_tags = &sCreateNotificationConfigurationRequest_tags
-
-var CreateNotificationConfigurationResponse = &sCreateNotificationConfigurationResponse
-var CreateNotificationConfigurationResponse_arn = &sCreateNotificationConfigurationResponse_arn
-var CreateNotificationConfigurationResponse_status = &sCreateNotificationConfigurationResponse_status
-
-var DeleteEventRuleRequest = &sDeleteEventRuleRequest
-var DeleteEventRuleRequest_arn = &sDeleteEventRuleRequest_arn
-
-var DeleteEventRuleResponse = &sDeleteEventRuleResponse
-
-var DeleteNotificationConfigurationRequest = &sDeleteNotificationConfigurationRequest
-var DeleteNotificationConfigurationRequest_arn = &sDeleteNotificationConfigurationRequest_arn
-
-var DeleteNotificationConfigurationResponse = &sDeleteNotificationConfigurationResponse
-
-var DeregisterNotificationHubRequest = &sDeregisterNotificationHubRequest
-var DeregisterNotificationHubRequest_notificationHubRegion = &sDeregisterNotificationHubRequest_notificationHubRegion
-
-var DeregisterNotificationHubResponse = &sDeregisterNotificationHubResponse
-var DeregisterNotificationHubResponse_notificationHubRegion = &sDeregisterNotificationHubResponse_notificationHubRegion
-var DeregisterNotificationHubResponse_statusSummary = &sDeregisterNotificationHubResponse_statusSummary
-
-var DisableNotificationsAccessForOrganizationRequest = &sDisableNotificationsAccessForOrganizationRequest
-
-var DisableNotificationsAccessForOrganizationResponse = &sDisableNotificationsAccessForOrganizationResponse
-
-var DisassociateChannelRequest = &sDisassociateChannelRequest
-var DisassociateChannelRequest_arn = &sDisassociateChannelRequest_arn
-var DisassociateChannelRequest_notificationConfigurationArn = &sDisassociateChannelRequest_notificationConfigurationArn
-
-var DisassociateChannelResponse = &sDisassociateChannelResponse
-
-var DisassociateManagedNotificationAccountContactRequest = &sDisassociateManagedNotificationAccountContactRequest
-var DisassociateManagedNotificationAccountContactRequest_contactIdentifier = &sDisassociateManagedNotificationAccountContactRequest_contactIdentifier
-var DisassociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn = &sDisassociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn
-
-var DisassociateManagedNotificationAccountContactResponse = &sDisassociateManagedNotificationAccountContactResponse
-
-var DisassociateManagedNotificationAdditionalChannelRequest = &sDisassociateManagedNotificationAdditionalChannelRequest
-var DisassociateManagedNotificationAdditionalChannelRequest_channelArn = &sDisassociateManagedNotificationAdditionalChannelRequest_channelArn
-var DisassociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn = &sDisassociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn
-
-var DisassociateManagedNotificationAdditionalChannelResponse = &sDisassociateManagedNotificationAdditionalChannelResponse
-
-var DisassociateOrganizationalUnitRequest = &sDisassociateOrganizationalUnitRequest
-var DisassociateOrganizationalUnitRequest_organizationalUnitId = &sDisassociateOrganizationalUnitRequest_organizationalUnitId
-var DisassociateOrganizationalUnitRequest_notificationConfigurationArn = &sDisassociateOrganizationalUnitRequest_notificationConfigurationArn
-
-var DisassociateOrganizationalUnitResponse = &sDisassociateOrganizationalUnitResponse
-
-var EnableNotificationsAccessForOrganizationRequest = &sEnableNotificationsAccessForOrganizationRequest
-
-var EnableNotificationsAccessForOrganizationResponse = &sEnableNotificationsAccessForOrganizationResponse
-
-var GetEventRuleRequest = &sGetEventRuleRequest
-var GetEventRuleRequest_arn = &sGetEventRuleRequest_arn
-
-var GetEventRuleResponse = &sGetEventRuleResponse
-var GetEventRuleResponse_arn = &sGetEventRuleResponse_arn
-var GetEventRuleResponse_notificationConfigurationArn = &sGetEventRuleResponse_notificationConfigurationArn
-var GetEventRuleResponse_creationTime = &sGetEventRuleResponse_creationTime
-var GetEventRuleResponse_source = &sGetEventRuleResponse_source
-var GetEventRuleResponse_eventType = &sGetEventRuleResponse_eventType
-var GetEventRuleResponse_eventPattern = &sGetEventRuleResponse_eventPattern
-var GetEventRuleResponse_regions = &sGetEventRuleResponse_regions
-var GetEventRuleResponse_managedRules = &sGetEventRuleResponse_managedRules
-var GetEventRuleResponse_statusSummaryByRegion = &sGetEventRuleResponse_statusSummaryByRegion
-
-var GetManagedNotificationChildEventRequest = &sGetManagedNotificationChildEventRequest
-var GetManagedNotificationChildEventRequest_arn = &sGetManagedNotificationChildEventRequest_arn
-var GetManagedNotificationChildEventRequest_locale = &sGetManagedNotificationChildEventRequest_locale
-
-var GetManagedNotificationChildEventResponse = &sGetManagedNotificationChildEventResponse
-var GetManagedNotificationChildEventResponse_arn = &sGetManagedNotificationChildEventResponse_arn
-var GetManagedNotificationChildEventResponse_managedNotificationConfigurationArn = &sGetManagedNotificationChildEventResponse_managedNotificationConfigurationArn
-var GetManagedNotificationChildEventResponse_creationTime = &sGetManagedNotificationChildEventResponse_creationTime
-var GetManagedNotificationChildEventResponse_content = &sGetManagedNotificationChildEventResponse_content
-
-var GetManagedNotificationConfigurationRequest = &sGetManagedNotificationConfigurationRequest
-var GetManagedNotificationConfigurationRequest_arn = &sGetManagedNotificationConfigurationRequest_arn
-
-var GetManagedNotificationConfigurationResponse = &sGetManagedNotificationConfigurationResponse
-var GetManagedNotificationConfigurationResponse_arn = &sGetManagedNotificationConfigurationResponse_arn
-var GetManagedNotificationConfigurationResponse_name = &sGetManagedNotificationConfigurationResponse_name
-var GetManagedNotificationConfigurationResponse_description = &sGetManagedNotificationConfigurationResponse_description
-var GetManagedNotificationConfigurationResponse_category = &sGetManagedNotificationConfigurationResponse_category
-var GetManagedNotificationConfigurationResponse_subCategory = &sGetManagedNotificationConfigurationResponse_subCategory
-
-var GetManagedNotificationEventRequest = &sGetManagedNotificationEventRequest
-var GetManagedNotificationEventRequest_arn = &sGetManagedNotificationEventRequest_arn
-var GetManagedNotificationEventRequest_locale = &sGetManagedNotificationEventRequest_locale
-
-var GetManagedNotificationEventResponse = &sGetManagedNotificationEventResponse
-var GetManagedNotificationEventResponse_arn = &sGetManagedNotificationEventResponse_arn
-var GetManagedNotificationEventResponse_managedNotificationConfigurationArn = &sGetManagedNotificationEventResponse_managedNotificationConfigurationArn
-var GetManagedNotificationEventResponse_creationTime = &sGetManagedNotificationEventResponse_creationTime
-var GetManagedNotificationEventResponse_content = &sGetManagedNotificationEventResponse_content
-
-var GetNotificationConfigurationRequest = &sGetNotificationConfigurationRequest
-var GetNotificationConfigurationRequest_arn = &sGetNotificationConfigurationRequest_arn
-
-var GetNotificationConfigurationResponse = &sGetNotificationConfigurationResponse
-var GetNotificationConfigurationResponse_arn = &sGetNotificationConfigurationResponse_arn
-var GetNotificationConfigurationResponse_name = &sGetNotificationConfigurationResponse_name
-var GetNotificationConfigurationResponse_description = &sGetNotificationConfigurationResponse_description
-var GetNotificationConfigurationResponse_status = &sGetNotificationConfigurationResponse_status
-var GetNotificationConfigurationResponse_creationTime = &sGetNotificationConfigurationResponse_creationTime
-var GetNotificationConfigurationResponse_aggregationDuration = &sGetNotificationConfigurationResponse_aggregationDuration
-var GetNotificationConfigurationResponse_subtype = &sGetNotificationConfigurationResponse_subtype
-
-var GetNotificationEventRequest = &sGetNotificationEventRequest
-var GetNotificationEventRequest_arn = &sGetNotificationEventRequest_arn
-var GetNotificationEventRequest_locale = &sGetNotificationEventRequest_locale
-
-var GetNotificationEventResponse = &sGetNotificationEventResponse
-var GetNotificationEventResponse_arn = &sGetNotificationEventResponse_arn
-var GetNotificationEventResponse_notificationConfigurationArn = &sGetNotificationEventResponse_notificationConfigurationArn
-var GetNotificationEventResponse_creationTime = &sGetNotificationEventResponse_creationTime
-var GetNotificationEventResponse_content = &sGetNotificationEventResponse_content
-
-var GetNotificationsAccessForOrganizationRequest = &sGetNotificationsAccessForOrganizationRequest
-
-var GetNotificationsAccessForOrganizationResponse = &sGetNotificationsAccessForOrganizationResponse
-var GetNotificationsAccessForOrganizationResponse_notificationsAccessForOrganization = &sGetNotificationsAccessForOrganizationResponse_notificationsAccessForOrganization
-
-var ListChannelsRequest = &sListChannelsRequest
-var ListChannelsRequest_notificationConfigurationArn = &sListChannelsRequest_notificationConfigurationArn
-var ListChannelsRequest_maxResults = &sListChannelsRequest_maxResults
-var ListChannelsRequest_nextToken = &sListChannelsRequest_nextToken
-
-var ListChannelsResponse = &sListChannelsResponse
-var ListChannelsResponse_nextToken = &sListChannelsResponse_nextToken
-var ListChannelsResponse_channels = &sListChannelsResponse_channels
-
-var ListEventRulesRequest = &sListEventRulesRequest
-var ListEventRulesRequest_notificationConfigurationArn = &sListEventRulesRequest_notificationConfigurationArn
-var ListEventRulesRequest_maxResults = &sListEventRulesRequest_maxResults
-var ListEventRulesRequest_nextToken = &sListEventRulesRequest_nextToken
-
-var ListEventRulesResponse = &sListEventRulesResponse
-var ListEventRulesResponse_nextToken = &sListEventRulesResponse_nextToken
-var ListEventRulesResponse_eventRules = &sListEventRulesResponse_eventRules
-
-var ListManagedNotificationChannelAssociationsRequest = &sListManagedNotificationChannelAssociationsRequest
-var ListManagedNotificationChannelAssociationsRequest_managedNotificationConfigurationArn = &sListManagedNotificationChannelAssociationsRequest_managedNotificationConfigurationArn
-var ListManagedNotificationChannelAssociationsRequest_maxResults = &sListManagedNotificationChannelAssociationsRequest_maxResults
-var ListManagedNotificationChannelAssociationsRequest_nextToken = &sListManagedNotificationChannelAssociationsRequest_nextToken
-
-var ListManagedNotificationChannelAssociationsResponse = &sListManagedNotificationChannelAssociationsResponse
-var ListManagedNotificationChannelAssociationsResponse_nextToken = &sListManagedNotificationChannelAssociationsResponse_nextToken
-var ListManagedNotificationChannelAssociationsResponse_channelAssociations = &sListManagedNotificationChannelAssociationsResponse_channelAssociations
-
-var ListManagedNotificationChildEventsRequest = &sListManagedNotificationChildEventsRequest
-var ListManagedNotificationChildEventsRequest_aggregateManagedNotificationEventArn = &sListManagedNotificationChildEventsRequest_aggregateManagedNotificationEventArn
-var ListManagedNotificationChildEventsRequest_startTime = &sListManagedNotificationChildEventsRequest_startTime
-var ListManagedNotificationChildEventsRequest_endTime = &sListManagedNotificationChildEventsRequest_endTime
-var ListManagedNotificationChildEventsRequest_locale = &sListManagedNotificationChildEventsRequest_locale
-var ListManagedNotificationChildEventsRequest_maxResults = &sListManagedNotificationChildEventsRequest_maxResults
-var ListManagedNotificationChildEventsRequest_relatedAccount = &sListManagedNotificationChildEventsRequest_relatedAccount
-var ListManagedNotificationChildEventsRequest_organizationalUnitId = &sListManagedNotificationChildEventsRequest_organizationalUnitId
-var ListManagedNotificationChildEventsRequest_nextToken = &sListManagedNotificationChildEventsRequest_nextToken
-
-var ListManagedNotificationChildEventsResponse = &sListManagedNotificationChildEventsResponse
-var ListManagedNotificationChildEventsResponse_nextToken = &sListManagedNotificationChildEventsResponse_nextToken
-var ListManagedNotificationChildEventsResponse_managedNotificationChildEvents = &sListManagedNotificationChildEventsResponse_managedNotificationChildEvents
-
-var ListManagedNotificationConfigurationsRequest = &sListManagedNotificationConfigurationsRequest
-var ListManagedNotificationConfigurationsRequest_channelIdentifier = &sListManagedNotificationConfigurationsRequest_channelIdentifier
-var ListManagedNotificationConfigurationsRequest_maxResults = &sListManagedNotificationConfigurationsRequest_maxResults
-var ListManagedNotificationConfigurationsRequest_nextToken = &sListManagedNotificationConfigurationsRequest_nextToken
-
-var ListManagedNotificationConfigurationsResponse = &sListManagedNotificationConfigurationsResponse
-var ListManagedNotificationConfigurationsResponse_nextToken = &sListManagedNotificationConfigurationsResponse_nextToken
-var ListManagedNotificationConfigurationsResponse_managedNotificationConfigurations = &sListManagedNotificationConfigurationsResponse_managedNotificationConfigurations
-
-var ListManagedNotificationEventsRequest = &sListManagedNotificationEventsRequest
-var ListManagedNotificationEventsRequest_startTime = &sListManagedNotificationEventsRequest_startTime
-var ListManagedNotificationEventsRequest_endTime = &sListManagedNotificationEventsRequest_endTime
-var ListManagedNotificationEventsRequest_locale = &sListManagedNotificationEventsRequest_locale
-var ListManagedNotificationEventsRequest_source = &sListManagedNotificationEventsRequest_source
-var ListManagedNotificationEventsRequest_maxResults = &sListManagedNotificationEventsRequest_maxResults
-var ListManagedNotificationEventsRequest_nextToken = &sListManagedNotificationEventsRequest_nextToken
-var ListManagedNotificationEventsRequest_organizationalUnitId = &sListManagedNotificationEventsRequest_organizationalUnitId
-var ListManagedNotificationEventsRequest_relatedAccount = &sListManagedNotificationEventsRequest_relatedAccount
-var ListManagedNotificationEventsRequest_includeSensitiveEvents = &sListManagedNotificationEventsRequest_includeSensitiveEvents
-
-var ListManagedNotificationEventsResponse = &sListManagedNotificationEventsResponse
-var ListManagedNotificationEventsResponse_nextToken = &sListManagedNotificationEventsResponse_nextToken
-var ListManagedNotificationEventsResponse_managedNotificationEvents = &sListManagedNotificationEventsResponse_managedNotificationEvents
-
-var ListMemberAccountsRequest = &sListMemberAccountsRequest
-var ListMemberAccountsRequest_notificationConfigurationArn = &sListMemberAccountsRequest_notificationConfigurationArn
-var ListMemberAccountsRequest_maxResults = &sListMemberAccountsRequest_maxResults
-var ListMemberAccountsRequest_nextToken = &sListMemberAccountsRequest_nextToken
-var ListMemberAccountsRequest_memberAccount = &sListMemberAccountsRequest_memberAccount
-var ListMemberAccountsRequest_status = &sListMemberAccountsRequest_status
-var ListMemberAccountsRequest_organizationalUnitId = &sListMemberAccountsRequest_organizationalUnitId
-
-var ListMemberAccountsResponse = &sListMemberAccountsResponse
-var ListMemberAccountsResponse_memberAccounts = &sListMemberAccountsResponse_memberAccounts
-var ListMemberAccountsResponse_nextToken = &sListMemberAccountsResponse_nextToken
-
-var ListNotificationConfigurationsRequest = &sListNotificationConfigurationsRequest
-var ListNotificationConfigurationsRequest_eventRuleSource = &sListNotificationConfigurationsRequest_eventRuleSource
-var ListNotificationConfigurationsRequest_channelArn = &sListNotificationConfigurationsRequest_channelArn
-var ListNotificationConfigurationsRequest_status = &sListNotificationConfigurationsRequest_status
-var ListNotificationConfigurationsRequest_subtype = &sListNotificationConfigurationsRequest_subtype
-var ListNotificationConfigurationsRequest_maxResults = &sListNotificationConfigurationsRequest_maxResults
-var ListNotificationConfigurationsRequest_nextToken = &sListNotificationConfigurationsRequest_nextToken
-
-var ListNotificationConfigurationsResponse = &sListNotificationConfigurationsResponse
-var ListNotificationConfigurationsResponse_nextToken = &sListNotificationConfigurationsResponse_nextToken
-var ListNotificationConfigurationsResponse_notificationConfigurations = &sListNotificationConfigurationsResponse_notificationConfigurations
-
-var ListNotificationEventsRequest = &sListNotificationEventsRequest
-var ListNotificationEventsRequest_startTime = &sListNotificationEventsRequest_startTime
-var ListNotificationEventsRequest_endTime = &sListNotificationEventsRequest_endTime
-var ListNotificationEventsRequest_locale = &sListNotificationEventsRequest_locale
-var ListNotificationEventsRequest_source = &sListNotificationEventsRequest_source
-var ListNotificationEventsRequest_includeChildEvents = &sListNotificationEventsRequest_includeChildEvents
-var ListNotificationEventsRequest_aggregateNotificationEventArn = &sListNotificationEventsRequest_aggregateNotificationEventArn
-var ListNotificationEventsRequest_maxResults = &sListNotificationEventsRequest_maxResults
-var ListNotificationEventsRequest_nextToken = &sListNotificationEventsRequest_nextToken
-var ListNotificationEventsRequest_organizationalUnitId = &sListNotificationEventsRequest_organizationalUnitId
-
-var ListNotificationEventsResponse = &sListNotificationEventsResponse
-var ListNotificationEventsResponse_nextToken = &sListNotificationEventsResponse_nextToken
-var ListNotificationEventsResponse_notificationEvents = &sListNotificationEventsResponse_notificationEvents
-
-var ListNotificationHubsRequest = &sListNotificationHubsRequest
-var ListNotificationHubsRequest_maxResults = &sListNotificationHubsRequest_maxResults
-var ListNotificationHubsRequest_nextToken = &sListNotificationHubsRequest_nextToken
-
-var ListNotificationHubsResponse = &sListNotificationHubsResponse
-var ListNotificationHubsResponse_notificationHubs = &sListNotificationHubsResponse_notificationHubs
-var ListNotificationHubsResponse_nextToken = &sListNotificationHubsResponse_nextToken
-
-var ListOrganizationalUnitsRequest = &sListOrganizationalUnitsRequest
-var ListOrganizationalUnitsRequest_notificationConfigurationArn = &sListOrganizationalUnitsRequest_notificationConfigurationArn
-var ListOrganizationalUnitsRequest_maxResults = &sListOrganizationalUnitsRequest_maxResults
-var ListOrganizationalUnitsRequest_nextToken = &sListOrganizationalUnitsRequest_nextToken
-
-var ListOrganizationalUnitsResponse = &sListOrganizationalUnitsResponse
-var ListOrganizationalUnitsResponse_organizationalUnits = &sListOrganizationalUnitsResponse_organizationalUnits
-var ListOrganizationalUnitsResponse_nextToken = &sListOrganizationalUnitsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_arn = &sListTagsForResourceRequest_arn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var RegisterNotificationHubRequest = &sRegisterNotificationHubRequest
-var RegisterNotificationHubRequest_notificationHubRegion = &sRegisterNotificationHubRequest_notificationHubRegion
-
-var RegisterNotificationHubResponse = &sRegisterNotificationHubResponse
-var RegisterNotificationHubResponse_notificationHubRegion = &sRegisterNotificationHubResponse_notificationHubRegion
-var RegisterNotificationHubResponse_statusSummary = &sRegisterNotificationHubResponse_statusSummary
-var RegisterNotificationHubResponse_creationTime = &sRegisterNotificationHubResponse_creationTime
-var RegisterNotificationHubResponse_lastActivationTime = &sRegisterNotificationHubResponse_lastActivationTime
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_arn = &sTagResourceRequest_arn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_arn = &sUntagResourceRequest_arn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateEventRuleRequest = &sUpdateEventRuleRequest
-var UpdateEventRuleRequest_arn = &sUpdateEventRuleRequest_arn
-var UpdateEventRuleRequest_eventPattern = &sUpdateEventRuleRequest_eventPattern
-var UpdateEventRuleRequest_regions = &sUpdateEventRuleRequest_regions
-
-var UpdateEventRuleResponse = &sUpdateEventRuleResponse
-var UpdateEventRuleResponse_arn = &sUpdateEventRuleResponse_arn
-var UpdateEventRuleResponse_notificationConfigurationArn = &sUpdateEventRuleResponse_notificationConfigurationArn
-var UpdateEventRuleResponse_statusSummaryByRegion = &sUpdateEventRuleResponse_statusSummaryByRegion
-
-var UpdateManagedNotificationChannelAssociationRequest = &sUpdateManagedNotificationChannelAssociationRequest
-var UpdateManagedNotificationChannelAssociationRequest_managedNotificationConfigurationArn = &sUpdateManagedNotificationChannelAssociationRequest_managedNotificationConfigurationArn
-var UpdateManagedNotificationChannelAssociationRequest_channelIdentifier = &sUpdateManagedNotificationChannelAssociationRequest_channelIdentifier
-var UpdateManagedNotificationChannelAssociationRequest_isSensitiveEventsSubscribed = &sUpdateManagedNotificationChannelAssociationRequest_isSensitiveEventsSubscribed
-
-var UpdateManagedNotificationChannelAssociationResponse = &sUpdateManagedNotificationChannelAssociationResponse
-
-var UpdateNotificationConfigurationRequest = &sUpdateNotificationConfigurationRequest
-var UpdateNotificationConfigurationRequest_arn = &sUpdateNotificationConfigurationRequest_arn
-var UpdateNotificationConfigurationRequest_name = &sUpdateNotificationConfigurationRequest_name
-var UpdateNotificationConfigurationRequest_description = &sUpdateNotificationConfigurationRequest_description
-var UpdateNotificationConfigurationRequest_aggregationDuration = &sUpdateNotificationConfigurationRequest_aggregationDuration
-
-var UpdateNotificationConfigurationResponse = &sUpdateNotificationConfigurationResponse
-var UpdateNotificationConfigurationResponse_arn = &sUpdateNotificationConfigurationResponse_arn
-
-var Notifications = &smithy.ServiceSchema{Schema: &s_Notifications, Version: "2018-05-10"}
+var s7Qo3 = s(&i7Qo3, nil, &t1, kO, &e7Qo3)
+var scomI = s(&icomI, nil, &t2, kO, &ecomI)
+var sDGti = s(&iDGti, nil, &t3, kO, &eDGti)
+var s30o6 = s(&i30o6, nil, &t4, kO, &e30o6)
+var sEEwQ = s(&iEEwQ, nil, &t5, kO, &eEEwQ)
+var s3oRz = s(&i3oRz, nil, &t6, kO, &e3oRz)
+var sCjt1 = s(&iCjt1, nil, &t7, kO, &eCjt1)
+var slx7L = s(&ilx7L, nil, &t8, kO, &elx7L)
+var sIdK4 = s(&iIdK4, nil, &t9, kO, &eIdK4)
+var sTt1I = s(&iTt1I, nil, &t10, kO, &eTt1I)
+var s3A5z = s(&i3A5z, nil, &t11, kO, &e3A5z)
+var s3EoF = s(&i3EoF, nil, &t12, kO, &e3EoF)
+var sFate = s(&iFate, nil, &t13, kO, &eFate)
+var secmh = s(&iecmh, nil, &t14, kO, &eecmh)
+var sq22M = s(&iq22M, nil, &t15, kO, &eq22M)
+var sg99J = s(&ig99J, nil, &t16, kO, &eg99J)
+var szB0Q = s(&izB0Q, nil, &t17, kO, &ezB0Q)
+var sEXLb = s(&iEXLb, nil, &t18, kO, &eEXLb)
+var sh1yC = s(&ih1yC, nil, &t19, kO, &eh1yC)
+var sSH97 = s(&iSH97, nil, &t20, kO, &eSH97)
+var sKzbT = s(&iKzbT, nil, &t21, kO, &eKzbT)
+var sJHcL = s(&iJHcL, nil, &t22, kO, &eJHcL)
+var s6PzG = s(&i6PzG, nil, &t23, kO, &e6PzG)
+var sRT0Z = s(&iRT0Z, nil, &t24, kO, &eRT0Z)
+var stvFR = s(&itvFR, nil, &t25, kO, &etvFR)
+var siUoy = s(&iiUoy, nil, &t26, kO, &eiUoy)
+var sr8ll = s(&ir8ll, nil, &t27, kO, &er8ll)
+var sUP12 = s(&iUP12, nil, &t28, kO, &eUP12)
+var sbt17 = s(&ibt17, nil, &t29, kO, &ebt17)
+var svJCG = s(&ivJCG, nil, &t30, kO, &evJCG)
+var s1zcS = s(&i1zcS, nil, &t31, kO, &e1zcS)
+var slOxr = s(&ilOxr, nil, &t32, kO, &elOxr)
+var sL47a = s(&iL47a, nil, &t33, kO, &eL47a)
+var sM9Sf = s(&iM9Sf, nil, &t34, kO, &eM9Sf)
+var sPF4q = s(&iPF4q, nil, &t35, kO, &ePF4q)
+var sTF9d = s(&iTF9d, nil, &t36, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t37, kO, &edZFM)
+var s0vYW = s(&i0vYW, nil, &t38, kO, &e0vYW)
+var s7aMQ = s(&i7aMQ, nil, &t39, kO, &e7aMQ)
+var skgkQ = s(&ikgkQ, nil, &t40, kO, &ekgkQ)
+var sWAI6 = s(&iWAI6, nil, nil, kV, &eWAI6)
+var srhKV = s(&irhKV, &mrhKV, &t41, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var sE0UD = s(&iE0UD, &mE0UD, nil, ke, &eE0UD)
+var swsQX = f("ENABLED", &pUnit, nil, nil, kT, &ewsQX)
+var sGD3v = f("DISABLED", &pUnit, nil, nil, kT, &eGD3v)
+var sERKR = f("PENDING", &pUnit, nil, nil, kT, &eERKR)
+var s3JtZ = f("FAILED", &pUnit, nil, nil, kT, &e3JtZ)
+var sPvc2 = s(&iPvc2, nil, nil, ks, &ePvc2)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sL65m = s(&iL65m, &mL65m, nil, kL, &eL65m)
+var sK4HL = f("member", &isvEb, nil, nil, ks, &eK4HL)
+var sgmvD = s(&igmvD, &mgmvD, nil, kT, &egmvD)
+var sowY7 = f("summarizationDimensions", &iXIVg, &mXIVg, nil, kL, &eowY7)
+var s366p = s(&i366p, nil, nil, ks, &e366p)
+var slNAG = s(&ilNAG, nil, nil, ks, &elNAG)
+var szUlx = s(&izUlx, &mzUlx, nil, kT, &ezUlx)
+var sGgYl = f("name", &pString, nil, nil, ks, &eGgYl)
+var sBgCI = f("value", &pString, nil, nil, ks, &eBgCI)
+var s14c9 = s(&i14c9, &m14c9, nil, kL, &e14c9)
+var sVBB4 = f("member", &izUlx, &mzUlx, nil, kT, &eVBB4)
+var stfVt = s(&itfVt, &mtfVt, nil, kT, &etfVt)
+var saq1L = f("eventCount", &pInteger, nil, nil, ki, &eaq1L)
+var sOQgb = f("aggregatedBy", &i14c9, &m14c9, nil, kL, &eOQgb)
+var s4Kdr = f("aggregatedAccounts", &iFNVS, &mFNVS, nil, kT, &e4Kdr)
+var sg8KK = f("aggregatedRegions", &iFNVS, &mFNVS, nil, kT, &eg8KK)
+var s6b0Q = f("aggregatedOrganizationalUnits", &iFNVS, &mFNVS, nil, kT, &e6b0Q)
+var sWyzw = f("additionalSummarizationDimensions", &ihYc6, &mhYc6, nil, kL, &eWyzw)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sv4x4 = s(&iv4x4, nil, nil, ks, &ev4x4)
+var shfG9 = s(&ihfG9, nil, nil, ks, &ehfG9)
+var sjmCI = s(&ijmCI, nil, nil, ks, &ejmCI)
+var sNJk0 = s(&iNJk0, nil, nil, ks, &eNJk0)
+var sGHWx = s(&iGHWx, nil, nil, ks, &eGHWx)
+var sR0QY = s(&iR0QY, &mR0QY, nil, kL, &eR0QY)
+var sBnMm = f("member", &ijmCI, nil, nil, ks, &eBnMm)
+var sQCGo = s(&iQCGo, &mQCGo, nil, ke, &eQCGo)
+var s0ymA = f("MOBILE", &pUnit, nil, nil, kT, &e0ymA)
+var s5VaY = f("CHATBOT", &pUnit, nil, nil, kT, &e5VaY)
+var sUiqS = f("EMAIL", &pUnit, nil, nil, kT, &eUiqS)
+var sI2ze = f("ACCOUNT_CONTACT", &pUnit, nil, nil, kT, &eI2ze)
+var srXRE = s(&irXRE, &mrXRE, &t42, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &ieUog, nil, nil, ks, &euFRI)
+var skn8Z = s(&ikn8Z, nil, &t43, kt, &ekn8Z)
+var sDAGq = s(&iDAGq, &mDAGq, nil, kT, &eDAGq)
+var sdS4c = f("name", &iKvTX, nil, nil, ks, &edS4c)
+var sjkW6 = f("value", &iKvTX, nil, nil, ks, &ejkW6)
+var s9lHz = s(&i9lHz, &m9lHz, nil, kL, &e9lHz)
+var sDVtb = f("member", &iDAGq, &mDAGq, nil, kT, &eDVtb)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var syY1a = s(&iyY1a, nil, nil, ks, &eyY1a)
+var sbx5d = s(&ibx5d, nil, nil, ks, &ebx5d)
+var s6Xn9 = s(&i6Xn9, &m6Xn9, nil, kL, &e6Xn9)
+var sO3tw = f("member", &iAm1A, &mAm1A, nil, kT, &eO3tw)
+var sAKEa = s(&iAKEa, nil, nil, ks, &eAKEa)
+var srmSf = s(&irmSf, nil, nil, ks, &ermSf)
+var sEXnp = s(&iEXnp, &mEXnp, nil, kT, &eEXnp)
+var st2tn = f("status", &iAKEa, nil, nil, ks, &et2tn)
+var s5kXo = f("reason", &irmSf, nil, nil, ks, &e5kXo)
+var sAm1A = s(&iAm1A, &mAm1A, nil, kT, &eAm1A)
+var sKcDY = f("arn", &iyY1a, nil, nil, ks, &eKcDY)
+var sFRa7 = f("notificationConfigurationArn", &ikJ31, nil, nil, ks, &eFRa7)
+var syh07 = f("creationTime", &ikn8Z, nil, &t44, kt, &eyh07)
+var seFfL = f("source", &iaOad, nil, nil, ks, &eeFfL)
+var sJF40 = f("eventType", &iCB9J, nil, nil, ks, &eJF40)
+var svNXL = f("eventPattern", &ibx5d, nil, nil, ks, &evNXL)
+var sAAkX = f("regions", &iDPiO, &mDPiO, nil, kL, &eAAkX)
+var sSRHR = f("managedRules", &iwOzS, &mwOzS, nil, kL, &eSRHR)
+var sSpMr = f("statusSummaryByRegion", &igf3h, &mgf3h, nil, kM, &eSpMr)
+var sDDqQ = s(&iDDqQ, nil, nil, ks, &eDDqQ)
+var sCB9J = s(&iCB9J, nil, nil, ks, &eCB9J)
+var sw1MU = s(&iw1MU, &mw1MU, &t45, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, nil, ks, &eFXmQ)
+var segng = s(&iegng, nil, &t43, kt, &eegng)
+var scw4W = s(&icw4W, nil, nil, ks, &ecw4W)
+var su8YV = s(&iu8YV, &mu8YV, nil, kL, &eu8YV)
+var sPYg8 = f("member", &itiAM, &mtiAM, nil, kT, &ePYg8)
+var stiAM = s(&itiAM, &mtiAM, nil, kT, &etiAM)
+var soTRF = f("channelIdentifier", &pString, nil, nil, ks, &eoTRF)
+var sae87 = f("channelType", &iQCGo, &mQCGo, nil, ke, &eae87)
+var shvGQ = f("overrideOption", &iNJk0, nil, nil, ks, &ehvGQ)
+var sOFFm = f("isSensitiveEventsSubscribed", &pBoolean, nil, nil, kz, &eOFFm)
+var sLhx7 = s(&iLhx7, nil, nil, ks, &eLhx7)
+var sAkp6 = s(&iAkp6, &mAkp6, nil, kT, &eAkp6)
+var sCOeL = f("schemaVersion", &iDXd8, nil, nil, ks, &eCOeL)
+var s7afy = f("id", &iyevO, nil, nil, ks, &e7afy)
+var stLDv = f("messageComponents", &i8P8o, &m8P8o, nil, kT, &etLDv)
+var sN8TZ = f("sourceEventDetailUrl", &i0vDA, nil, nil, ks, &eN8TZ)
+var s3JIL = f("sourceEventDetailUrlDisplayText", &pString, nil, nil, ks, &e3JIL)
+var sngOX = f("notificationType", &iyKtS, nil, nil, ks, &engOX)
+var sY8OG = f("eventStatus", &iDDqQ, nil, nil, ks, &eY8OG)
+var s7LDf = f("aggregateManagedNotificationEventArn", &izZeQ, nil, nil, ks, &e7LDf)
+var sLx2P = f("startTime", &pTimestamp, nil, &t43, kt, &eLx2P)
+var st1BH = f("endTime", &pTimestamp, nil, &t43, kt, &et1BH)
+var sdA6t = f("textParts", &iqG7w, &mqG7w, nil, kM, &edA6t)
+var sxS0U = f("organizationalUnitId", &i7sZe, nil, nil, ks, &exS0U)
+var sCgnN = f("aggregationDetail", &igmvD, &mgmvD, nil, kT, &eCgnN)
+var sJupB = s(&iJupB, nil, nil, ks, &eJupB)
+var spGKv = s(&ipGKv, &mpGKv, nil, kT, &epGKv)
+var sUp6K = f("arn", &izZeQ, nil, nil, ks, &eUp6K)
+var s22O5 = f("managedNotificationConfigurationArn", &ikYBQ, nil, nil, ks, &e22O5)
+var sItkw = f("relatedAccount", &iB6R6, nil, nil, ks, &eItkw)
+var sWs9L = f("creationTime", &ikn8Z, nil, &t44, kt, &eWs9L)
+var saGwn = f("childEvent", &iv0Bh, &mv0Bh, nil, kT, &eaGwn)
+var sNZRH = f("aggregateManagedNotificationEventArn", &izZeQ, nil, nil, ks, &eNZRH)
+var sHpIW = f("organizationalUnitId", &i7sZe, nil, nil, ks, &eHpIW)
+var sOsVy = s(&iOsVy, &mOsVy, nil, kL, &eOsVy)
+var s6ICb = f("member", &ipGKv, &mpGKv, nil, kT, &e6ICb)
+var sv0Bh = s(&iv0Bh, &mv0Bh, nil, kT, &ev0Bh)
+var sD9UG = f("schemaVersion", &iDXd8, nil, nil, ks, &eD9UG)
+var sy6ru = f("sourceEventMetadata", &i6ZyP, &m6ZyP, nil, kT, &ey6ru)
+var sVIxV = f("messageComponents", &i2JV8, &m2JV8, nil, kT, &eVIxV)
+var sBPEE = f("aggregationDetail", &igmvD, &mgmvD, nil, kT, &eBPEE)
+var sGPd3 = f("eventStatus", &iDDqQ, nil, nil, ks, &eGPd3)
+var sNgkN = f("notificationType", &iyKtS, nil, nil, ks, &eNgkN)
+var sGto6 = s(&iGto6, nil, nil, ks, &eGto6)
+var sH9LO = s(&iH9LO, nil, nil, ks, &eH9LO)
+var skYBQ = s(&ikYBQ, nil, nil, ks, &ekYBQ)
+var soM9D = s(&ioM9D, &moM9D, nil, kL, &eoM9D)
+var sDQUc = f("member", &iHV6B, &mHV6B, nil, kT, &eDQUc)
+var sHV6B = s(&iHV6B, &mHV6B, nil, kT, &eHV6B)
+var s4hP3 = f("arn", &ikYBQ, nil, nil, ks, &e4hP3)
+var snBul = f("name", &iH9LO, nil, nil, ks, &enBul)
+var sJTF6 = f("description", &iGto6, nil, nil, ks, &eJTF6)
+var sWCRi = s(&iWCRi, &mWCRi, nil, kT, &eWCRi)
+var smpN4 = f("schemaVersion", &iDXd8, nil, nil, ks, &empN4)
+var sQtx2 = f("id", &iyevO, nil, nil, ks, &eQtx2)
+var slmmB = f("messageComponents", &i8P8o, &m8P8o, nil, kT, &elmmB)
+var sYw7k = f("sourceEventDetailUrl", &i0vDA, nil, nil, ks, &eYw7k)
+var s2Z4p = f("sourceEventDetailUrlDisplayText", &pString, nil, nil, ks, &e2Z4p)
+var s74CV = f("notificationType", &iyKtS, nil, nil, ks, &e74CV)
+var sPW8l = f("eventStatus", &iDDqQ, nil, nil, ks, &ePW8l)
+var syqJ8 = f("aggregationEventType", &ilNAG, nil, nil, ks, &eyqJ8)
+var sigjf = f("aggregationSummary", &itfVt, &mtfVt, nil, kT, &eigjf)
+var s6vgG = f("startTime", &pTimestamp, nil, &t43, kt, &e6vgG)
+var slLdb = f("endTime", &pTimestamp, nil, &t43, kt, &elLdb)
+var s8DfX = f("textParts", &iqG7w, &mqG7w, nil, kM, &e8DfX)
+var s5D1f = f("organizationalUnitId", &i7sZe, nil, nil, ks, &e5D1f)
+var szOlI = f("attachments", &ii6ML, &mi6ML, nil, kL, &ezOlI)
+var szZeQ = s(&izZeQ, nil, nil, ks, &ezZeQ)
+var s0tSl = s(&i0tSl, &m0tSl, nil, kT, &e0tSl)
+var slnmI = f("arn", &izZeQ, nil, nil, ks, &elnmI)
+var sSPEc = f("managedNotificationConfigurationArn", &ikYBQ, nil, nil, ks, &eSPEc)
+var s2Vt2 = f("relatedAccount", &iB6R6, nil, nil, ks, &e2Vt2)
+var siZAn = f("creationTime", &ikn8Z, nil, &t44, kt, &eiZAn)
+var s1mLB = f("notificationEvent", &itwQh, &mtwQh, nil, kT, &e1mLB)
+var s2Qo1 = f("aggregationEventType", &ilNAG, nil, nil, ks, &e2Qo1)
+var sOB1F = f("organizationalUnitId", &i7sZe, nil, nil, ks, &eOB1F)
+var shS8B = f("aggregationSummary", &itfVt, &mtfVt, nil, kT, &ehS8B)
+var sZMS3 = f("aggregatedNotificationRegions", &iL65m, &mL65m, nil, kL, &eZMS3)
+var sP2lQ = s(&iP2lQ, &mP2lQ, nil, kL, &eP2lQ)
+var sddjk = f("member", &i0tSl, &m0tSl, nil, kT, &eddjk)
+var stwQh = s(&itwQh, &mtwQh, nil, kT, &etwQh)
+var sZPUL = f("schemaVersion", &iDXd8, nil, nil, ks, &eZPUL)
+var sYw1d = f("sourceEventMetadata", &i6ZyP, &m6ZyP, nil, kT, &eYw1d)
+var s4ip1 = f("messageComponents", &i2JV8, &m2JV8, nil, kT, &e4ip1)
+var s1C8c = f("eventStatus", &iDDqQ, nil, nil, ks, &e1C8c)
+var s8ByT = f("notificationType", &iyKtS, nil, nil, ks, &e8ByT)
+var s1sXo = s(&i1sXo, nil, nil, ks, &e1sXo)
+var swOzS = s(&iwOzS, &mwOzS, nil, kL, &ewOzS)
+var sC2q5 = f("member", &i1sXo, nil, nil, ks, &eC2q5)
+var s6ZyP = s(&i6ZyP, &m6ZyP, nil, kT, &e6ZyP)
+var s31Yb = f("eventOriginRegion", &isvEb, nil, nil, ks, &e31Yb)
+var sazuf = f("source", &iaOad, nil, nil, ks, &eazuf)
+var sNtub = f("eventType", &iCB9J, nil, nil, ks, &eNtub)
+var sYxPL = s(&iYxPL, &mYxPL, nil, kL, &eYxPL)
+var sryom = f("member", &iOdiX, &mOdiX, nil, kT, &eryom)
+var sOdiX = s(&iOdiX, &mOdiX, nil, kT, &eOdiX)
+var sX1l3 = f("mediaId", &i6gIK, nil, nil, ks, &eX1l3)
+var sMFdo = f("type", &irUNj, nil, nil, ks, &eMFdo)
+var sEkAL = f("url", &i0vDA, nil, nil, ks, &eEkAL)
+var snKrR = f("caption", &iKvTX, nil, nil, ks, &enKrR)
+var srUNj = s(&irUNj, nil, nil, ks, &erUNj)
+var s6gIK = s(&i6gIK, nil, nil, ks, &e6gIK)
+var sAKrn = s(&iAKrn, &mAKrn, nil, kT, &eAKrn)
+var smSgg = f("notificationConfigurationArn", &ikJ31, nil, nil, ks, &emSgg)
+var sSwXJ = f("accountId", &iB6R6, nil, nil, ks, &eSwXJ)
+var sNy5n = f("status", &iNnXd, nil, nil, ks, &eNy5n)
+var s9wFc = f("statusReason", &pString, nil, nil, ks, &e9wFc)
+var sXcgn = f("organizationalUnitId", &i7sZe, nil, nil, ks, &eXcgn)
+var sNnXd = s(&iNnXd, nil, nil, ks, &eNnXd)
+var sMc0C = s(&iMc0C, &mMc0C, nil, kL, &eMc0C)
+var sQJDi = f("member", &iAKrn, &mAKrn, nil, kT, &eQJDi)
+var s8P8o = s(&i8P8o, &m8P8o, nil, kT, &e8P8o)
+var sH1do = f("headline", &iKvTX, nil, nil, ks, &eH1do)
+var sW3dx = f("paragraphSummary", &iKvTX, nil, nil, ks, &eW3dx)
+var sLEOH = f("completeDescription", &iKvTX, nil, nil, ks, &eLEOH)
+var sbg7c = f("markupDescription", &iKvTX, nil, nil, ks, &ebg7c)
+var swBeo = f("dimensions", &i9lHz, &m9lHz, nil, kL, &ewBeo)
+var s2JV8 = s(&i2JV8, &m2JV8, nil, kT, &e2JV8)
+var slnGx = f("headline", &pString, nil, nil, ks, &elnGx)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var skJ31 = s(&ikJ31, nil, nil, ks, &ekJ31)
+var sKbJV = s(&iKbJV, nil, nil, ks, &eKbJV)
+var s8296 = s(&i8296, nil, nil, ks, &e8296)
+var sGodU = s(&iGodU, &mGodU, nil, kL, &eGodU)
+var s3QkZ = f("member", &iug1l, &mug1l, nil, kT, &e3QkZ)
+var skFVS = s(&ikFVS, nil, nil, ks, &ekFVS)
+var sug1l = s(&iug1l, &mug1l, nil, kT, &eug1l)
+var sc1Gl = f("arn", &ikJ31, nil, nil, ks, &ec1Gl)
+var seAgD = f("name", &i8296, nil, nil, ks, &eeAgD)
+var sUcEi = f("description", &iKbJV, nil, nil, ks, &eUcEi)
+var sLpZY = f("status", &ikFVS, nil, nil, ks, &eLpZY)
+var sOSuj = f("creationTime", &ikn8Z, nil, &t44, kt, &eOSuj)
+var sytz2 = f("aggregationDuration", &i366p, nil, nil, ks, &eytz2)
+var simeJ = f("subtype", &igMc3, nil, nil, ks, &eimeJ)
+var sgMc3 = s(&igMc3, nil, nil, ks, &egMc3)
+var sz48k = s(&iz48k, nil, nil, ks, &ez48k)
+var sKTOi = s(&iKTOi, &mKTOi, nil, kT, &eKTOi)
+var sAJV3 = f("displayName", &ihfG9, nil, nil, ks, &eAJV3)
+var sFSCc = f("attachmentDownloadUrl", &iFBlY, nil, &t46, ks, &eFSCc)
+var sOwF4 = f("contentType", &iv4x4, nil, nil, ks, &eOwF4)
+var si6ML = s(&ii6ML, &mi6ML, nil, kL, &ei6ML)
+var s2Si1 = f("member", &iKTOi, &mKTOi, nil, kT, &e2Si1)
+var syevO = s(&iyevO, nil, nil, ks, &eyevO)
+var sqqkK = s(&iqqkK, &mqqkK, nil, kT, &eqqkK)
+var sBjZL = f("arn", &iz48k, nil, nil, ks, &eBjZL)
+var sC7iV = f("notificationConfigurationArn", &ikJ31, nil, nil, ks, &eC7iV)
+var s4KGg = f("relatedAccount", &iB6R6, nil, nil, ks, &e4KGg)
+var s2dXf = f("creationTime", &ikn8Z, nil, &t44, kt, &e2dXf)
+var sB8X5 = f("notificationEvent", &ijqhh, &mjqhh, nil, kT, &eB8X5)
+var sckhz = f("aggregationEventType", &ilNAG, nil, nil, ks, &eckhz)
+var skk7k = f("aggregateNotificationEventArn", &iz48k, nil, nil, ks, &ekk7k)
+var s4PE8 = f("aggregationSummary", &itfVt, &mtfVt, nil, kT, &e4PE8)
+var sPudh = f("organizationalUnitId", &i7sZe, nil, nil, ks, &ePudh)
+var sMc9q = s(&iMc9q, &mMc9q, nil, kL, &eMc9q)
+var sHHEB = f("member", &iqqkK, &mqqkK, nil, kT, &eHHEB)
+var s7G5o = s(&i7G5o, &m7G5o, nil, kT, &e7G5o)
+var sukq6 = f("schemaVersion", &iDXd8, nil, nil, ks, &eukq6)
+var sYWXy = f("id", &iyevO, nil, nil, ks, &eYWXy)
+var sIISZ = f("sourceEventMetadata", &iBxYV, &mBxYV, nil, kT, &eIISZ)
+var sc1wi = f("messageComponents", &i8P8o, &m8P8o, nil, kT, &ec1wi)
+var s6OGV = f("sourceEventDetailUrl", &i0vDA, nil, nil, ks, &e6OGV)
+var smYE9 = f("sourceEventDetailUrlDisplayText", &pString, nil, nil, ks, &emYE9)
+var sPh26 = f("notificationType", &iyKtS, nil, nil, ks, &ePh26)
+var ss22n = f("eventStatus", &iDDqQ, nil, nil, ks, &es22n)
+var sjOVM = f("aggregationEventType", &ilNAG, nil, nil, ks, &ejOVM)
+var sbYNs = f("aggregateNotificationEventArn", &iz48k, nil, nil, ks, &ebYNs)
+var sFRVz = f("aggregationSummary", &itfVt, &mtfVt, nil, kT, &eFRVz)
+var sD6Gb = f("startTime", &pTimestamp, nil, &t43, kt, &eD6Gb)
+var sIZAu = f("endTime", &pTimestamp, nil, &t43, kt, &eIZAu)
+var sLNlZ = f("textParts", &iqG7w, &mqG7w, nil, kM, &eLNlZ)
+var sivgp = f("media", &iYxPL, &mYxPL, nil, kL, &eivgp)
+var sJ3Ln = f("organizationalUnitId", &i7sZe, nil, nil, ks, &eJ3Ln)
+var sjqhh = s(&ijqhh, &mjqhh, nil, kT, &ejqhh)
+var sv9XE = f("schemaVersion", &iDXd8, nil, nil, ks, &ev9XE)
+var sUQq7 = f("sourceEventMetadata", &iu1Nh, &mu1Nh, nil, kT, &eUQq7)
+var s3Nkl = f("messageComponents", &i2JV8, &m2JV8, nil, kT, &e3Nkl)
+var sm3mv = f("eventStatus", &iDDqQ, nil, nil, ks, &em3mv)
+var sLHgr = f("notificationType", &iyKtS, nil, nil, ks, &eLHgr)
+var sU4bP = s(&iU4bP, &mU4bP, nil, kT, &eU4bP)
+var s2NXk = f("notificationHubRegion", &isvEb, nil, nil, ks, &e2NXk)
+var sDhwB = f("statusSummary", &iHsMW, &mHsMW, nil, kT, &eDhwB)
+var sGfR2 = f("creationTime", &ikn8Z, nil, &t44, kt, &eGfR2)
+var scgPQ = f("lastActivationTime", &iegng, nil, &t44, kt, &ecgPQ)
+var syU83 = s(&iyU83, &myU83, nil, kL, &eyU83)
+var sbcu8 = f("member", &iU4bP, &mU4bP, nil, kT, &ebcu8)
+var seGZL = s(&ieGZL, nil, nil, ks, &eeGZL)
+var snkjL = s(&inkjL, nil, nil, ks, &enkjL)
+var sHsMW = s(&iHsMW, &mHsMW, nil, kT, &eHsMW)
+var scwyK = f("status", &ieGZL, nil, nil, ks, &ecwyK)
+var sj7Ds = f("reason", &inkjL, nil, nil, ks, &ej7Ds)
+var sDGa3 = s(&iDGa3, &mDGa3, nil, kT, &eDGa3)
+var swXxa = f("accessStatus", &iE0UD, &mE0UD, nil, ke, &ewXxa)
+var syKtS = s(&iyKtS, nil, nil, ks, &eyKtS)
+var s7sZe = s(&i7sZe, nil, nil, ks, &e7sZe)
+var svgA0 = s(&ivgA0, &mvgA0, nil, kL, &evgA0)
+var sDdKz = f("member", &i7sZe, nil, nil, ks, &eDdKz)
+var szv3o = s(&izv3o, nil, nil, ks, &ezv3o)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var sDPiO = s(&iDPiO, &mDPiO, nil, kL, &eDPiO)
+var ssKBJ = f("member", &isvEb, nil, nil, ks, &esKBJ)
+var sUqyo = s(&iUqyo, &mUqyo, nil, kT, &eUqyo)
+var soPwQ = f("id", &pString, nil, nil, ks, &eoPwQ)
+var swTuM = f("arn", &ic9eP, nil, nil, ks, &ewTuM)
+var s4otM = f("detailUrl", &i0vDA, nil, nil, ks, &e4otM)
+var sJzjk = f("tags", &ioKcR, &moKcR, nil, kL, &eJzjk)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t47, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &ieUog, nil, nil, ks, &eZmpz)
+var ssDox = s(&isDox, &msDox, nil, kL, &esDox)
+var snxlv = f("member", &iUqyo, &mUqyo, nil, kT, &enxlv)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var s4X3i = s(&i4X3i, &m4X3i, nil, kL, &e4X3i)
+var sewSZ = f("member", &pString, nil, nil, ks, &eewSZ)
+var sDXd8 = s(&iDXd8, nil, nil, ks, &eDXd8)
+var sFBlY = s(&iFBlY, nil, &t48, ks, &eFBlY)
+var sVWJv = s(&iVWJv, nil, nil, ks, &eVWJv)
+var s0a0b = s(&i0a0b, &m0a0b, &t49, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, nil, ks, &eqpX5)
+var ss6ug = f("resourceType", &igfo9, nil, nil, ks, &es6ug)
+var se4zS = f("resourceId", &ieUog, nil, nil, ks, &ee4zS)
+var scihz = f("serviceCode", &iVWJv, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &izv3o, nil, nil, ks, &eIfFT)
+var saOad = s(&iaOad, nil, nil, ks, &eaOad)
+var sBxYV = s(&iBxYV, &mBxYV, nil, kT, &eBxYV)
+var sMl2z = f("eventTypeVersion", &pString, nil, nil, ks, &eMl2z)
+var sSbDa = f("sourceEventId", &pString, nil, nil, ks, &eSbDa)
+var semSU = f("eventOriginRegion", &isvEb, nil, nil, ks, &eemSU)
+var sreo4 = f("relatedAccount", &iB6R6, nil, nil, ks, &ereo4)
+var sZMYi = f("source", &iaOad, nil, nil, ks, &eZMYi)
+var sFn8I = f("eventOccurrenceTime", &pTimestamp, nil, &t43, kt, &eFn8I)
+var siJhm = f("eventType", &pString, nil, nil, ks, &eiJhm)
+var sTMCt = f("relatedResources", &isDox, &msDox, nil, kL, &eTMCt)
+var su1Nh = s(&iu1Nh, &mu1Nh, nil, kT, &eu1Nh)
+var s1w3O = f("eventOriginRegion", &pString, nil, nil, ks, &e1w3O)
+var sJQuN = f("source", &pString, nil, nil, ks, &eJQuN)
+var seJh3 = f("eventType", &pString, nil, nil, ks, &eeJh3)
+var sgf3h = s(&igf3h, &mgf3h, nil, kM, &egf3h)
+var sStau = f("key", &isvEb, nil, nil, ks, &eStau)
+var spEzV = f("value", &iEXnp, &mEXnp, nil, kT, &epEzV)
+var sqh6h = s(&iqh6h, &mqh6h, nil, kT, &eqh6h)
+var sQGOb = f("name", &pString, nil, nil, ks, &eQGOb)
+var sFGI3 = f("value", &pString, nil, nil, ks, &eFGI3)
+var sXIVg = s(&iXIVg, &mXIVg, nil, kL, &eXIVg)
+var sWS4H = f("member", &iqh6h, &mqh6h, nil, kT, &eWS4H)
+var sFNVS = s(&iFNVS, &mFNVS, nil, kT, &eFNVS)
+var sqy2c = f("name", &pString, nil, nil, ks, &eqy2c)
+var s9GXa = f("count", &pInteger, nil, nil, ki, &e9GXa)
+var sagwB = f("sampleValues", &i4X3i, &m4X3i, nil, kL, &eagwB)
+var shYc6 = s(&ihYc6, &mhYc6, nil, kL, &ehYc6)
+var s6YGR = f("member", &iFNVS, &mFNVS, nil, kT, &e6YGR)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &pString, nil, nil, ks, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var s3rvD = s(&i3rvD, &m3rvD, nil, kM, &e3rvD)
+var scZKr = f("key", &icw4W, nil, nil, ks, &ecZKr)
+var s4ntv = f("value", &pString, nil, nil, ks, &e4ntv)
+var s74Fl = s(&i74Fl, nil, nil, ks, &e74Fl)
+var sKvTX = s(&iKvTX, nil, nil, ks, &eKvTX)
+var sqG7w = s(&iqG7w, &mqG7w, nil, kM, &eqG7w)
+var sOnhk = f("key", &i74Fl, nil, nil, ks, &eOnhk)
+var sGnnK = f("value", &iHsra, &mHsra, nil, kT, &eGnnK)
+var sduje = s(&iduje, nil, nil, ks, &eduje)
+var sHsra = s(&iHsra, &mHsra, nil, kT, &eHsra)
+var sp1wC = f("type", &iduje, nil, nil, ks, &ep1wC)
+var soGR7 = f("displayText", &pString, nil, nil, ks, &eoGR7)
+var sLH2l = f("textByLocale", &i3rvD, &m3rvD, nil, kM, &eLH2l)
+var sSKi4 = f("url", &i0vDA, nil, nil, ks, &eSKi4)
+var sOkKV = s(&iOkKV, &mOkKV, &t50, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &iVWJv, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &izv3o, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t51, ki, &ezMF9)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var sOfYK = s(&iOfYK, &mOfYK, &t52, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iRTRn, nil, nil, ks, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var ssLty = s(&isLty, &msLty, nil, kT, &esLty)
+var sdUEu = f("arn", &ijmCI, nil, &t53, ks, &edUEu)
+var sHJfb = f("notificationConfigurationArn", &ikJ31, nil, nil, ks, &eHJfb)
+var s65U4 = s(&i65U4, nil, nil, kT, &e65U4)
+var sKp83 = s(&iKp83, &mKp83, nil, kT, &eKp83)
+var syidQ = f("contactIdentifier", &iPvc2, nil, &t53, ks, &eyidQ)
+var seFSI = f("managedNotificationConfigurationArn", &ikYBQ, nil, nil, ks, &eeFSI)
+var sFiDd = f("isSensitiveEventsSubscribed", &pBoolean, nil, nil, kz, &eFiDd)
+var sOh8A = s(&iOh8A, nil, nil, kT, &eOh8A)
+var s8PYg = s(&i8PYg, &m8PYg, nil, kT, &e8PYg)
+var s7FS4 = f("channelArn", &ijmCI, nil, &t53, ks, &e7FS4)
+var sbTZa = f("managedNotificationConfigurationArn", &ikYBQ, nil, nil, ks, &ebTZa)
+var sSFZb = f("isSensitiveEventsSubscribed", &pBoolean, nil, nil, kz, &eSFZb)
+var sCXna = s(&iCXna, nil, nil, kT, &eCXna)
+var sN8pT = s(&iN8pT, &mN8pT, nil, kT, &eN8pT)
+var scJ40 = f("organizationalUnitId", &i7sZe, nil, &t53, ks, &ecJ40)
+var sRpxr = f("notificationConfigurationArn", &ikJ31, nil, nil, ks, &eRpxr)
+var sttzk = s(&ittzk, nil, nil, kT, &ettzk)
+var sjFRS = s(&ijFRS, &mjFRS, nil, kT, &ejFRS)
+var sURbT = f("notificationConfigurationArn", &ikJ31, nil, nil, ks, &eURbT)
+var spWO3 = f("source", &iaOad, nil, nil, ks, &epWO3)
+var smS2H = f("eventType", &iCB9J, nil, nil, ks, &emS2H)
+var sUzrZ = f("eventPattern", &ibx5d, nil, nil, ks, &eUzrZ)
+var s7Q0o = f("regions", &iDPiO, &mDPiO, nil, kL, &e7Q0o)
+var s74yo = s(&i74yo, &m74yo, nil, kT, &e74yo)
+var sGtPf = f("arn", &iyY1a, nil, nil, ks, &eGtPf)
+var sja8P = f("notificationConfigurationArn", &ikJ31, nil, nil, ks, &eja8P)
+var sWxAa = f("statusSummaryByRegion", &igf3h, &mgf3h, nil, kM, &eWxAa)
+var sZMfg = s(&iZMfg, &mZMfg, nil, kT, &eZMfg)
+var sGOPf = f("name", &i8296, nil, nil, ks, &eGOPf)
+var sHmmd = f("description", &iKbJV, nil, nil, ks, &eHmmd)
+var s0KVg = f("aggregationDuration", &i366p, nil, nil, ks, &e0KVg)
+var sXiW3 = f("tags", &i3suJ, &m3suJ, nil, kM, &eXiW3)
+var sxaNs = s(&ixaNs, &mxaNs, nil, kT, &exaNs)
+var sfL8T = f("arn", &ikJ31, nil, nil, ks, &efL8T)
+var sp3w0 = f("status", &ikFVS, nil, nil, ks, &ep3w0)
+var sonKG = s(&ionKG, &monKG, nil, kT, &eonKG)
+var sWPGr = f("arn", &iyY1a, nil, &t53, ks, &eWPGr)
+var scp0X = s(&icp0X, nil, nil, kT, &ecp0X)
+var s5Jpu = s(&i5Jpu, &m5Jpu, nil, kT, &e5Jpu)
+var sU0DR = f("arn", &ikJ31, nil, &t53, ks, &eU0DR)
+var sOihA = s(&iOihA, nil, nil, kT, &eOihA)
+var sfyc0 = s(&ifyc0, &mfyc0, nil, kT, &efyc0)
+var sQkPL = f("notificationHubRegion", &isvEb, nil, &t53, ks, &eQkPL)
+var st7PH = s(&it7PH, &mt7PH, nil, kT, &et7PH)
+var svOdF = f("notificationHubRegion", &isvEb, nil, nil, ks, &evOdF)
+var spwha = f("statusSummary", &iHsMW, &mHsMW, nil, kT, &epwha)
+var s5Bth = s(&i5Bth, nil, nil, kT, &e5Bth)
+var soqzk = s(&ioqzk, nil, nil, kT, &eoqzk)
+var sBOER = s(&iBOER, &mBOER, nil, kT, &eBOER)
+var skIml = f("arn", &ijmCI, nil, &t53, ks, &ekIml)
+var sbo0q = f("notificationConfigurationArn", &ikJ31, nil, nil, ks, &ebo0q)
+var sycI6 = s(&iycI6, nil, nil, kT, &eycI6)
+var smDHK = s(&imDHK, &mmDHK, nil, kT, &emDHK)
+var sGeUQ = f("contactIdentifier", &iPvc2, nil, &t53, ks, &eGeUQ)
+var sULFD = f("managedNotificationConfigurationArn", &ikYBQ, nil, nil, ks, &eULFD)
+var sXVvM = s(&iXVvM, nil, nil, kT, &eXVvM)
+var sn4KT = s(&in4KT, &mn4KT, nil, kT, &en4KT)
+var sYHqg = f("channelArn", &ijmCI, nil, &t53, ks, &eYHqg)
+var smnb5 = f("managedNotificationConfigurationArn", &ikYBQ, nil, nil, ks, &emnb5)
+var sNCfF = s(&iNCfF, nil, nil, kT, &eNCfF)
+var sBSll = s(&iBSll, &mBSll, nil, kT, &eBSll)
+var sP6OP = f("organizationalUnitId", &i7sZe, nil, &t53, ks, &eP6OP)
+var sjD26 = f("notificationConfigurationArn", &ikJ31, nil, nil, ks, &ejD26)
+var sSPlW = s(&iSPlW, nil, nil, kT, &eSPlW)
+var s49O5 = s(&i49O5, nil, nil, kT, &e49O5)
+var seZr9 = s(&ieZr9, nil, nil, kT, &eeZr9)
+var sf0Ei = s(&if0Ei, &mf0Ei, nil, kT, &ef0Ei)
+var stGs5 = f("arn", &iyY1a, nil, &t53, ks, &etGs5)
+var sJYrb = s(&iJYrb, &mJYrb, nil, kT, &eJYrb)
+var sXZdm = f("arn", &iyY1a, nil, nil, ks, &eXZdm)
+var sQ4hd = f("notificationConfigurationArn", &ikJ31, nil, nil, ks, &eQ4hd)
+var skOUn = f("creationTime", &ikn8Z, nil, &t44, kt, &ekOUn)
+var sZ1Ah = f("source", &iaOad, nil, nil, ks, &eZ1Ah)
+var sgw4g = f("eventType", &iCB9J, nil, nil, ks, &egw4g)
+var syNkA = f("eventPattern", &ibx5d, nil, nil, ks, &eyNkA)
+var s9TAc = f("regions", &iDPiO, &mDPiO, nil, kL, &e9TAc)
+var s1MiX = f("managedRules", &iwOzS, &mwOzS, nil, kL, &e1MiX)
+var s7HnM = f("statusSummaryByRegion", &igf3h, &mgf3h, nil, kM, &e7HnM)
+var sf52n = s(&if52n, &mf52n, nil, kT, &ef52n)
+var sgsJQ = f("arn", &iJupB, nil, &t53, ks, &egsJQ)
+var stTYP = f("locale", &icw4W, nil, &t54, ks, &etTYP)
+var sKKni = s(&iKKni, &mKKni, nil, kT, &eKKni)
+var sEWOD = f("arn", &iJupB, nil, nil, ks, &eEWOD)
+var sEv4i = f("managedNotificationConfigurationArn", &ikYBQ, nil, nil, ks, &eEv4i)
+var soPV1 = f("creationTime", &ikn8Z, nil, &t44, kt, &eoPV1)
+var sJUF1 = f("content", &iAkp6, &mAkp6, nil, kT, &eJUF1)
+var sCAE0 = s(&iCAE0, &mCAE0, nil, kT, &eCAE0)
+var sWn9m = f("arn", &ikYBQ, nil, &t53, ks, &eWn9m)
+var stodu = s(&itodu, &mtodu, nil, kT, &etodu)
+var sflVJ = f("arn", &ikYBQ, nil, nil, ks, &eflVJ)
+var sIH9q = f("name", &iH9LO, nil, nil, ks, &eIH9q)
+var sE7Xp = f("description", &iGto6, nil, nil, ks, &eE7Xp)
+var sLznk = f("category", &pString, nil, nil, ks, &eLznk)
+var sn0Sd = f("subCategory", &pString, nil, nil, ks, &en0Sd)
+var sIb8S = s(&iIb8S, &mIb8S, nil, kT, &eIb8S)
+var s2rSz = f("arn", &izZeQ, nil, &t53, ks, &e2rSz)
+var soBcc = f("locale", &icw4W, nil, &t54, ks, &eoBcc)
+var sEhkb = s(&iEhkb, &mEhkb, nil, kT, &eEhkb)
+var sHvkt = f("arn", &izZeQ, nil, nil, ks, &eHvkt)
+var s9153 = f("managedNotificationConfigurationArn", &ikYBQ, nil, nil, ks, &e9153)
+var sslH8 = f("creationTime", &ikn8Z, nil, &t44, kt, &eslH8)
+var svfL0 = f("content", &iWCRi, &mWCRi, nil, kT, &evfL0)
+var sw7HZ = s(&iw7HZ, &mw7HZ, nil, kT, &ew7HZ)
+var scvx5 = f("arn", &ikJ31, nil, &t53, ks, &ecvx5)
+var slZqw = s(&ilZqw, &mlZqw, nil, kT, &elZqw)
+var sWUin = f("arn", &ikJ31, nil, nil, ks, &eWUin)
+var sJTX2 = f("name", &i8296, nil, nil, ks, &eJTX2)
+var sOcUB = f("description", &iKbJV, nil, nil, ks, &eOcUB)
+var sy0v2 = f("status", &ikFVS, nil, nil, ks, &ey0v2)
+var sVWxv = f("creationTime", &ikn8Z, nil, &t44, kt, &eVWxv)
+var sLWeT = f("aggregationDuration", &i366p, nil, nil, ks, &eLWeT)
+var srLNn = f("subtype", &igMc3, nil, nil, ks, &erLNn)
+var s62cI = s(&i62cI, &m62cI, nil, kT, &e62cI)
+var shJpJ = f("arn", &iz48k, nil, &t53, ks, &ehJpJ)
+var sJL6U = f("locale", &icw4W, nil, &t54, ks, &eJL6U)
+var sDlhe = s(&iDlhe, &mDlhe, nil, kT, &eDlhe)
+var srdNl = f("arn", &iz48k, nil, nil, ks, &erdNl)
+var sOnEM = f("notificationConfigurationArn", &ikJ31, nil, nil, ks, &eOnEM)
+var sGzVp = f("creationTime", &ikn8Z, nil, &t44, kt, &eGzVp)
+var sAK9s = f("content", &i7G5o, &m7G5o, nil, kT, &eAK9s)
+var srDju = s(&irDju, nil, nil, kT, &erDju)
+var sXnID = s(&iXnID, &mXnID, nil, kT, &eXnID)
+var saUak = f("notificationsAccessForOrganization", &iDGa3, &mDGa3, nil, kT, &eaUak)
+var stQWf = s(&itQWf, &mtQWf, nil, kT, &etQWf)
+var sX4dE = f("notificationConfigurationArn", &ikJ31, nil, &t55, ks, &eX4dE)
+var sCPgG = f("maxResults", &pInteger, nil, &t56, ki, &eCPgG)
+var sb0Uz = f("nextToken", &iEW8R, nil, &t57, ks, &eb0Uz)
+var szPjx = s(&izPjx, &mzPjx, nil, kT, &ezPjx)
+var sXy9a = f("nextToken", &iEW8R, nil, nil, ks, &eXy9a)
+var sXGaR = f("channels", &iR0QY, &mR0QY, nil, kL, &eXGaR)
+var sW73s = s(&iW73s, &mW73s, nil, kT, &eW73s)
+var sSHNj = f("notificationConfigurationArn", &ikJ31, nil, &t55, ks, &eSHNj)
+var sJw0f = f("maxResults", &pInteger, nil, &t56, ki, &eJw0f)
+var sOBH2 = f("nextToken", &iEW8R, nil, &t57, ks, &eOBH2)
+var sw8wn = s(&iw8wn, &mw8wn, nil, kT, &ew8wn)
+var sxO8G = f("nextToken", &iEW8R, nil, nil, ks, &exO8G)
+var shFQZ = f("eventRules", &i6Xn9, &m6Xn9, nil, kL, &ehFQZ)
+var scScb = s(&icScb, &mcScb, nil, kT, &ecScb)
+var sNodW = f("managedNotificationConfigurationArn", &ikYBQ, nil, &t58, ks, &eNodW)
+var sqJPn = f("maxResults", &pInteger, nil, &t56, ki, &eqJPn)
+var s1nFQ = f("nextToken", &iEW8R, nil, &t57, ks, &e1nFQ)
+var sCfMB = s(&iCfMB, &mCfMB, nil, kT, &eCfMB)
+var sLX21 = f("nextToken", &iEW8R, nil, nil, ks, &eLX21)
+var s564g = f("channelAssociations", &iu8YV, &mu8YV, nil, kL, &e564g)
+var s5aVD = s(&i5aVD, &m5aVD, nil, kT, &e5aVD)
+var sl4bd = f("aggregateManagedNotificationEventArn", &izZeQ, nil, &t53, ks, &el4bd)
+var sH7J2 = f("startTime", &pTimestamp, nil, &t59, kt, &eH7J2)
+var sOzVC = f("endTime", &pTimestamp, nil, &t60, kt, &eOzVC)
+var sxEYD = f("locale", &icw4W, nil, &t54, ks, &exEYD)
+var s3D3Q = f("maxResults", &pInteger, nil, &t56, ki, &e3D3Q)
+var sNyFT = f("relatedAccount", &iB6R6, nil, &t61, ks, &eNyFT)
+var soFHb = f("organizationalUnitId", &i7sZe, nil, &t62, ks, &eoFHb)
+var s9TND = f("nextToken", &iEW8R, nil, &t57, ks, &e9TND)
+var s7cOn = s(&i7cOn, &m7cOn, nil, kT, &e7cOn)
+var sn7WS = f("nextToken", &iEW8R, nil, nil, ks, &en7WS)
+var shMW8 = f("managedNotificationChildEvents", &iOsVy, &mOsVy, nil, kL, &ehMW8)
+var s304H = s(&i304H, &m304H, nil, kT, &e304H)
+var sMw8L = f("channelIdentifier", &iGHWx, nil, &t63, ks, &eMw8L)
+var sSE8s = f("maxResults", &pInteger, nil, &t56, ki, &eSE8s)
+var sQBAM = f("nextToken", &iEW8R, nil, &t57, ks, &eQBAM)
+var sZclp = s(&iZclp, &mZclp, nil, kT, &eZclp)
+var setCy = f("nextToken", &iEW8R, nil, nil, ks, &eetCy)
+var sXePI = f("managedNotificationConfigurations", &ioM9D, &moM9D, nil, kL, &eXePI)
+var s9gGV = s(&i9gGV, &m9gGV, nil, kT, &e9gGV)
+var salMD = f("startTime", &pTimestamp, nil, &t59, kt, &ealMD)
+var sVDmn = f("endTime", &pTimestamp, nil, &t60, kt, &eVDmn)
+var sicTy = f("locale", &icw4W, nil, &t54, ks, &eicTy)
+var sgnh0 = f("source", &iaOad, nil, &t64, ks, &egnh0)
+var sIrzA = f("maxResults", &pInteger, nil, &t56, ki, &eIrzA)
+var sGxtQ = f("nextToken", &iEW8R, nil, &t57, ks, &eGxtQ)
+var sSBt2 = f("organizationalUnitId", &i7sZe, nil, &t62, ks, &eSBt2)
+var sZHMj = f("relatedAccount", &iB6R6, nil, &t61, ks, &eZHMj)
+var subii = f("includeSensitiveEvents", &pBoolean, nil, &t65, kz, &eubii)
+var sui06 = s(&iui06, &mui06, nil, kT, &eui06)
+var sTPwm = f("nextToken", &iEW8R, nil, nil, ks, &eTPwm)
+var sDxvZ = f("managedNotificationEvents", &iP2lQ, &mP2lQ, nil, kL, &eDxvZ)
+var sgvMj = s(&igvMj, &mgvMj, nil, kT, &egvMj)
+var svDJF = f("notificationConfigurationArn", &ikJ31, nil, &t55, ks, &evDJF)
+var sRUiH = f("maxResults", &pInteger, nil, &t56, ki, &eRUiH)
+var sH9QG = f("nextToken", &iEW8R, nil, &t57, ks, &eH9QG)
+var svusr = f("memberAccount", &iB6R6, nil, &t66, ks, &evusr)
+var ssPPU = f("status", &iNnXd, nil, &t67, ks, &esPPU)
+var scSWy = f("organizationalUnitId", &i7sZe, nil, &t62, ks, &ecSWy)
+var sXN6T = s(&iXN6T, &mXN6T, nil, kT, &eXN6T)
+var sKxdv = f("memberAccounts", &iMc0C, &mMc0C, nil, kL, &eKxdv)
+var sPK2G = f("nextToken", &iEW8R, nil, nil, ks, &ePK2G)
+var shzUn = s(&ihzUn, &mhzUn, nil, kT, &ehzUn)
+var sfJMQ = f("eventRuleSource", &iaOad, nil, &t68, ks, &efJMQ)
+var s5RCL = f("channelArn", &ijmCI, nil, &t69, ks, &e5RCL)
+var sQMnq = f("status", &ikFVS, nil, &t67, ks, &eQMnq)
+var sW8Tv = f("subtype", &igMc3, nil, &t70, ks, &eW8Tv)
+var sqNd5 = f("maxResults", &pInteger, nil, &t56, ki, &eqNd5)
+var sQiRQ = f("nextToken", &iEW8R, nil, &t57, ks, &eQiRQ)
+var sPKeY = s(&iPKeY, &mPKeY, nil, kT, &ePKeY)
+var smfRK = f("nextToken", &iEW8R, nil, nil, ks, &emfRK)
+var s8mpn = f("notificationConfigurations", &iGodU, &mGodU, nil, kL, &e8mpn)
+var sG9E0 = s(&iG9E0, &mG9E0, nil, kT, &eG9E0)
+var sC0HV = f("startTime", &pTimestamp, nil, &t59, kt, &eC0HV)
+var sh4aL = f("endTime", &pTimestamp, nil, &t60, kt, &eh4aL)
+var s8Dkr = f("locale", &icw4W, nil, &t54, ks, &e8Dkr)
+var sQs9h = f("source", &iaOad, nil, &t64, ks, &eQs9h)
+var sIMDX = f("includeChildEvents", &pBoolean, nil, &t71, kz, &eIMDX)
+var s2TP9 = f("aggregateNotificationEventArn", &iz48k, nil, &t72, ks, &e2TP9)
+var sB9zM = f("maxResults", &pInteger, nil, &t56, ki, &eB9zM)
+var s0umS = f("nextToken", &iEW8R, nil, &t57, ks, &e0umS)
+var sSH9S = f("organizationalUnitId", &i7sZe, nil, &t62, ks, &eSH9S)
+var sxyLr = s(&ixyLr, &mxyLr, nil, kT, &exyLr)
+var sziLN = f("nextToken", &iEW8R, nil, nil, ks, &eziLN)
+var sSYGi = f("notificationEvents", &iMc9q, &mMc9q, nil, kL, &eSYGi)
+var s7Jab = s(&i7Jab, &m7Jab, nil, kT, &e7Jab)
+var spxWp = f("maxResults", &pInteger, nil, &t56, ki, &epxWp)
+var siigu = f("nextToken", &iEW8R, nil, &t57, ks, &eiigu)
+var s3qvm = s(&i3qvm, &m3qvm, nil, kT, &e3qvm)
+var szLvU = f("notificationHubs", &iyU83, &myU83, nil, kL, &ezLvU)
+var sUZAA = f("nextToken", &iEW8R, nil, nil, ks, &eUZAA)
+var s6dkg = s(&i6dkg, &m6dkg, nil, kT, &e6dkg)
+var sp1ZS = f("notificationConfigurationArn", &ikJ31, nil, &t55, ks, &ep1ZS)
+var s8PGm = f("maxResults", &pInteger, nil, &t56, ki, &e8PGm)
+var srSxl = f("nextToken", &iEW8R, nil, &t57, ks, &erSxl)
+var s9BD5 = s(&i9BD5, &m9BD5, nil, kT, &e9BD5)
+var smVL3 = f("organizationalUnits", &ivgA0, &mvgA0, nil, kL, &emVL3)
+var sn7VN = f("nextToken", &iEW8R, nil, nil, ks, &en7VN)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var s7hRG = f("arn", &ikJ31, nil, &t53, ks, &e7hRG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sQSD5 = s(&iQSD5, &mQSD5, nil, kT, &eQSD5)
+var s96Jh = f("notificationHubRegion", &isvEb, nil, nil, ks, &e96Jh)
+var szSzy = s(&izSzy, &mzSzy, nil, kT, &ezSzy)
+var s96gN = f("notificationHubRegion", &isvEb, nil, nil, ks, &e96gN)
+var sMKpY = f("statusSummary", &iHsMW, &mHsMW, nil, kT, &eMKpY)
+var sHXaj = f("creationTime", &ikn8Z, nil, &t44, kt, &eHXaj)
+var sEGig = f("lastActivationTime", &iegng, nil, &t44, kt, &eEGig)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var slf6x = f("arn", &ikJ31, nil, &t53, ks, &elf6x)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sAU1C = f("arn", &ikJ31, nil, &t53, ks, &eAU1C)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t73, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sgxoc = s(&igxoc, &mgxoc, nil, kT, &egxoc)
+var scRGN = f("arn", &iyY1a, nil, &t53, ks, &ecRGN)
+var sTRYu = f("eventPattern", &ibx5d, nil, nil, ks, &eTRYu)
+var syuKH = f("regions", &iDPiO, &mDPiO, nil, kL, &eyuKH)
+var s4lIT = s(&i4lIT, &m4lIT, nil, kT, &e4lIT)
+var sxLVE = f("arn", &iyY1a, nil, nil, ks, &exLVE)
+var sGjCH = f("notificationConfigurationArn", &ikJ31, nil, nil, ks, &eGjCH)
+var sVZSY = f("statusSummaryByRegion", &igf3h, &mgf3h, nil, kM, &eVZSY)
+var s6P7u = s(&i6P7u, &m6P7u, nil, kT, &e6P7u)
+var sCRNm = f("managedNotificationConfigurationArn", &ikYBQ, nil, nil, ks, &eCRNm)
+var sMxsF = f("channelIdentifier", &iLhx7, nil, nil, ks, &eMxsF)
+var s1fE7 = f("isSensitiveEventsSubscribed", &pBoolean, nil, nil, kz, &e1fE7)
+var sNMV4 = s(&iNMV4, nil, nil, kT, &eNMV4)
+var sovud = s(&iovud, &movud, nil, kT, &eovud)
+var sv2nd = f("arn", &ikJ31, nil, &t53, ks, &ev2nd)
+var sqvRg = f("name", &i8296, nil, nil, ks, &eqvRg)
+var sFEPf = f("description", &iKbJV, nil, nil, ks, &eFEPf)
+var s5dVM = f("aggregationDuration", &i366p, nil, nil, ks, &e5dVM)
+var sKhNj = s(&iKhNj, &mKhNj, nil, kT, &eKhNj)
+var sMdCO = f("arn", &ikJ31, nil, nil, ks, &eMdCO)
+
+var AssociateChannel = &s7Qo3
+
+var AssociateManagedNotificationAccountContact = &scomI
+
+var AssociateManagedNotificationAdditionalChannel = &sDGti
+
+var AssociateOrganizationalUnit = &s30o6
+
+var CreateEventRule = &sEEwQ
+
+var CreateNotificationConfiguration = &s3oRz
+
+var DeleteEventRule = &sCjt1
+
+var DeleteNotificationConfiguration = &slx7L
+
+var DeregisterNotificationHub = &sIdK4
+
+var DisableNotificationsAccessForOrganization = &sTt1I
+
+var DisassociateChannel = &s3A5z
+
+var DisassociateManagedNotificationAccountContact = &s3EoF
+
+var DisassociateManagedNotificationAdditionalChannel = &sFate
+
+var DisassociateOrganizationalUnit = &secmh
+
+var EnableNotificationsAccessForOrganization = &sq22M
+
+var GetEventRule = &sg99J
+
+var GetManagedNotificationChildEvent = &szB0Q
+
+var GetManagedNotificationConfiguration = &sEXLb
+
+var GetManagedNotificationEvent = &sh1yC
+
+var GetNotificationConfiguration = &sSH97
+
+var GetNotificationEvent = &sKzbT
+
+var GetNotificationsAccessForOrganization = &sJHcL
+
+var ListChannels = &s6PzG
+
+var ListEventRules = &sRT0Z
+
+var ListManagedNotificationChannelAssociations = &stvFR
+
+var ListManagedNotificationChildEvents = &siUoy
+
+var ListManagedNotificationConfigurations = &sr8ll
+
+var ListManagedNotificationEvents = &sUP12
+
+var ListMemberAccounts = &sbt17
+
+var ListNotificationConfigurations = &svJCG
+
+var ListNotificationEvents = &s1zcS
+
+var ListNotificationHubs = &slOxr
+
+var ListOrganizationalUnits = &sL47a
+
+var ListTagsForResource = &sM9Sf
+
+var RegisterNotificationHub = &sPF4q
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateEventRule = &s0vYW
+
+var UpdateManagedNotificationChannelAssociation = &s7aMQ
+
+var UpdateNotificationConfiguration = &skgkQ
+
+var _Notifications = &sWAI6
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AccessStatus = &sE0UD
+var AccessStatus_ENABLED = &swsQX
+var AccessStatus_DISABLED = &sGD3v
+var AccessStatus_PENDING = &sERKR
+var AccessStatus_FAILED = &s3JtZ
+
+var _AccountContactType = &sPvc2
+
+var _AccountId = &sB6R6
+
+var _AggregatedNotificationRegions = &sL65m
+var _AggregatedNotificationRegions_member = &sK4HL
+
+var AggregationDetail = &sgmvD
+var AggregationDetail_summarizationDimensions = &sowY7
+
+var _AggregationDuration = &s366p
+
+var _AggregationEventType = &slNAG
+
+var AggregationKey = &szUlx
+var AggregationKey_name = &sGgYl
+var AggregationKey_value = &sBgCI
+
+var _AggregationKeys = &s14c9
+var _AggregationKeys_member = &sVBB4
+
+var AggregationSummary = &stfVt
+var AggregationSummary_eventCount = &saq1L
+var AggregationSummary_aggregatedBy = &sOQgb
+var AggregationSummary_aggregatedAccounts = &s4Kdr
+var AggregationSummary_aggregatedRegions = &sg8KK
+var AggregationSummary_aggregatedOrganizationalUnits = &s6b0Q
+var AggregationSummary_additionalSummarizationDimensions = &sWyzw
+
+var _Arn = &sc9eP
+
+var _AttachmentContentType = &sv4x4
+
+var _AttachmentDisplayName = &shfG9
+
+var _ChannelArn = &sjmCI
+
+var _ChannelAssociationOverrideOption = &sNJk0
+
+var _ChannelIdentifier = &sGHWx
+
+var _Channels = &sR0QY
+var _Channels_member = &sBnMm
+
+var ChannelType = &sQCGo
+var ChannelType_MOBILE = &s0ymA
+var ChannelType_CHATBOT = &s5VaY
+var ChannelType_EMAIL = &sUiqS
+var ChannelType_ACCOUNT_CONTACT = &sI2ze
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+
+var _CreationTime = &skn8Z
+
+var Dimension = &sDAGq
+var Dimension_name = &sdS4c
+var Dimension_value = &sjkW6
+
+var _Dimensions = &s9lHz
+var _Dimensions_member = &sDVtb
+
+var _ErrorMessage = &suPT3
+
+var _EventRuleArn = &syY1a
+
+var _EventRuleEventPattern = &sbx5d
+
+var _EventRules = &s6Xn9
+var _EventRules_member = &sO3tw
+
+var _EventRuleStatus = &sAKEa
+
+var _EventRuleStatusReason = &srmSf
+
+var EventRuleStatusSummary = &sEXnp
+var EventRuleStatusSummary_status = &st2tn
+var EventRuleStatusSummary_reason = &s5kXo
+
+var EventRuleStructure = &sAm1A
+var EventRuleStructure_arn = &sKcDY
+var EventRuleStructure_notificationConfigurationArn = &sFRa7
+var EventRuleStructure_creationTime = &syh07
+var EventRuleStructure_source = &seFfL
+var EventRuleStructure_eventType = &sJF40
+var EventRuleStructure_eventPattern = &svNXL
+var EventRuleStructure_regions = &sAAkX
+var EventRuleStructure_managedRules = &sSRHR
+var EventRuleStructure_statusSummaryByRegion = &sSpMr
+
+var _EventStatus = &sDDqQ
+
+var _EventType = &sCB9J
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _LastActivationTime = &segng
+
+var _LocaleCode = &scw4W
+
+var _ManagedNotificationChannelAssociations = &su8YV
+var _ManagedNotificationChannelAssociations_member = &sPYg8
+
+var ManagedNotificationChannelAssociationSummary = &stiAM
+var ManagedNotificationChannelAssociationSummary_channelIdentifier = &soTRF
+var ManagedNotificationChannelAssociationSummary_channelType = &sae87
+var ManagedNotificationChannelAssociationSummary_overrideOption = &shvGQ
+var ManagedNotificationChannelAssociationSummary_isSensitiveEventsSubscribed = &sOFFm
+
+var _ManagedNotificationChannelIdentifier = &sLhx7
+
+var ManagedNotificationChildEvent = &sAkp6
+var ManagedNotificationChildEvent_schemaVersion = &sCOeL
+var ManagedNotificationChildEvent_id = &s7afy
+var ManagedNotificationChildEvent_messageComponents = &stLDv
+var ManagedNotificationChildEvent_sourceEventDetailUrl = &sN8TZ
+var ManagedNotificationChildEvent_sourceEventDetailUrlDisplayText = &s3JIL
+var ManagedNotificationChildEvent_notificationType = &sngOX
+var ManagedNotificationChildEvent_eventStatus = &sY8OG
+var ManagedNotificationChildEvent_aggregateManagedNotificationEventArn = &s7LDf
+var ManagedNotificationChildEvent_startTime = &sLx2P
+var ManagedNotificationChildEvent_endTime = &st1BH
+var ManagedNotificationChildEvent_textParts = &sdA6t
+var ManagedNotificationChildEvent_organizationalUnitId = &sxS0U
+var ManagedNotificationChildEvent_aggregationDetail = &sCgnN
+
+var _ManagedNotificationChildEventArn = &sJupB
+
+var ManagedNotificationChildEventOverview = &spGKv
+var ManagedNotificationChildEventOverview_arn = &sUp6K
+var ManagedNotificationChildEventOverview_managedNotificationConfigurationArn = &s22O5
+var ManagedNotificationChildEventOverview_relatedAccount = &sItkw
+var ManagedNotificationChildEventOverview_creationTime = &sWs9L
+var ManagedNotificationChildEventOverview_childEvent = &saGwn
+var ManagedNotificationChildEventOverview_aggregateManagedNotificationEventArn = &sNZRH
+var ManagedNotificationChildEventOverview_organizationalUnitId = &sHpIW
+
+var _ManagedNotificationChildEvents = &sOsVy
+var _ManagedNotificationChildEvents_member = &s6ICb
+
+var ManagedNotificationChildEventSummary = &sv0Bh
+var ManagedNotificationChildEventSummary_schemaVersion = &sD9UG
+var ManagedNotificationChildEventSummary_sourceEventMetadata = &sy6ru
+var ManagedNotificationChildEventSummary_messageComponents = &sVIxV
+var ManagedNotificationChildEventSummary_aggregationDetail = &sBPEE
+var ManagedNotificationChildEventSummary_eventStatus = &sGPd3
+var ManagedNotificationChildEventSummary_notificationType = &sNgkN
+
+var _ManagedNotificationConfigurationDescription = &sGto6
+
+var _ManagedNotificationConfigurationName = &sH9LO
+
+var _ManagedNotificationConfigurationOsArn = &skYBQ
+
+var _ManagedNotificationConfigurations = &soM9D
+var _ManagedNotificationConfigurations_member = &sDQUc
+
+var ManagedNotificationConfigurationStructure = &sHV6B
+var ManagedNotificationConfigurationStructure_arn = &s4hP3
+var ManagedNotificationConfigurationStructure_name = &snBul
+var ManagedNotificationConfigurationStructure_description = &sJTF6
+
+var ManagedNotificationEvent = &sWCRi
+var ManagedNotificationEvent_schemaVersion = &smpN4
+var ManagedNotificationEvent_id = &sQtx2
+var ManagedNotificationEvent_messageComponents = &slmmB
+var ManagedNotificationEvent_sourceEventDetailUrl = &sYw7k
+var ManagedNotificationEvent_sourceEventDetailUrlDisplayText = &s2Z4p
+var ManagedNotificationEvent_notificationType = &s74CV
+var ManagedNotificationEvent_eventStatus = &sPW8l
+var ManagedNotificationEvent_aggregationEventType = &syqJ8
+var ManagedNotificationEvent_aggregationSummary = &sigjf
+var ManagedNotificationEvent_startTime = &s6vgG
+var ManagedNotificationEvent_endTime = &slLdb
+var ManagedNotificationEvent_textParts = &s8DfX
+var ManagedNotificationEvent_organizationalUnitId = &s5D1f
+var ManagedNotificationEvent_attachments = &szOlI
+
+var _ManagedNotificationEventArn = &szZeQ
+
+var ManagedNotificationEventOverview = &s0tSl
+var ManagedNotificationEventOverview_arn = &slnmI
+var ManagedNotificationEventOverview_managedNotificationConfigurationArn = &sSPEc
+var ManagedNotificationEventOverview_relatedAccount = &s2Vt2
+var ManagedNotificationEventOverview_creationTime = &siZAn
+var ManagedNotificationEventOverview_notificationEvent = &s1mLB
+var ManagedNotificationEventOverview_aggregationEventType = &s2Qo1
+var ManagedNotificationEventOverview_organizationalUnitId = &sOB1F
+var ManagedNotificationEventOverview_aggregationSummary = &shS8B
+var ManagedNotificationEventOverview_aggregatedNotificationRegions = &sZMS3
+
+var _ManagedNotificationEvents = &sP2lQ
+var _ManagedNotificationEvents_member = &sddjk
+
+var ManagedNotificationEventSummary = &stwQh
+var ManagedNotificationEventSummary_schemaVersion = &sZPUL
+var ManagedNotificationEventSummary_sourceEventMetadata = &sYw1d
+var ManagedNotificationEventSummary_messageComponents = &s4ip1
+var ManagedNotificationEventSummary_eventStatus = &s1C8c
+var ManagedNotificationEventSummary_notificationType = &s8ByT
+
+var _ManagedRuleArn = &s1sXo
+
+var _ManagedRuleArns = &swOzS
+var _ManagedRuleArns_member = &sC2q5
+
+var ManagedSourceEventMetadataSummary = &s6ZyP
+var ManagedSourceEventMetadataSummary_eventOriginRegion = &s31Yb
+var ManagedSourceEventMetadataSummary_source = &sazuf
+var ManagedSourceEventMetadataSummary_eventType = &sNtub
+
+var _Media = &sYxPL
+var _Media_member = &sryom
+
+var MediaElement = &sOdiX
+var MediaElement_mediaId = &sX1l3
+var MediaElement_type = &sMFdo
+var MediaElement_url = &sEkAL
+var MediaElement_caption = &snKrR
+
+var _MediaElementType = &srUNj
+
+var _MediaId = &s6gIK
+
+var MemberAccount = &sAKrn
+var MemberAccount_notificationConfigurationArn = &smSgg
+var MemberAccount_accountId = &sSwXJ
+var MemberAccount_status = &sNy5n
+var MemberAccount_statusReason = &s9wFc
+var MemberAccount_organizationalUnitId = &sXcgn
+
+var _MemberAccountNotificationConfigurationStatus = &sNnXd
+
+var _MemberAccounts = &sMc0C
+var _MemberAccounts_member = &sQJDi
+
+var MessageComponents = &s8P8o
+var MessageComponents_headline = &sH1do
+var MessageComponents_paragraphSummary = &sW3dx
+var MessageComponents_completeDescription = &sLEOH
+var MessageComponents_markupDescription = &sbg7c
+var MessageComponents_dimensions = &swBeo
+
+var MessageComponentsSummary = &s2JV8
+var MessageComponentsSummary_headline = &slnGx
+
+var _NextToken = &sEW8R
+
+var _NotificationConfigurationArn = &skJ31
+
+var _NotificationConfigurationDescription = &sKbJV
+
+var _NotificationConfigurationName = &s8296
+
+var _NotificationConfigurations = &sGodU
+var _NotificationConfigurations_member = &s3QkZ
+
+var _NotificationConfigurationStatus = &skFVS
+
+var NotificationConfigurationStructure = &sug1l
+var NotificationConfigurationStructure_arn = &sc1Gl
+var NotificationConfigurationStructure_name = &seAgD
+var NotificationConfigurationStructure_description = &sUcEi
+var NotificationConfigurationStructure_status = &sLpZY
+var NotificationConfigurationStructure_creationTime = &sOSuj
+var NotificationConfigurationStructure_aggregationDuration = &sytz2
+var NotificationConfigurationStructure_subtype = &simeJ
+
+var _NotificationConfigurationSubtype = &sgMc3
+
+var _NotificationEventArn = &sz48k
+
+var NotificationEventAttachment = &sKTOi
+var NotificationEventAttachment_displayName = &sAJV3
+var NotificationEventAttachment_attachmentDownloadUrl = &sFSCc
+var NotificationEventAttachment_contentType = &sOwF4
+
+var _NotificationEventAttachmentList = &si6ML
+var _NotificationEventAttachmentList_member = &s2Si1
+
+var _NotificationEventId = &syevO
+
+var NotificationEventOverview = &sqqkK
+var NotificationEventOverview_arn = &sBjZL
+var NotificationEventOverview_notificationConfigurationArn = &sC7iV
+var NotificationEventOverview_relatedAccount = &s4KGg
+var NotificationEventOverview_creationTime = &s2dXf
+var NotificationEventOverview_notificationEvent = &sB8X5
+var NotificationEventOverview_aggregationEventType = &sckhz
+var NotificationEventOverview_aggregateNotificationEventArn = &skk7k
+var NotificationEventOverview_aggregationSummary = &s4PE8
+var NotificationEventOverview_organizationalUnitId = &sPudh
+
+var _NotificationEvents = &sMc9q
+var _NotificationEvents_member = &sHHEB
+
+var NotificationEventSchema = &s7G5o
+var NotificationEventSchema_schemaVersion = &sukq6
+var NotificationEventSchema_id = &sYWXy
+var NotificationEventSchema_sourceEventMetadata = &sIISZ
+var NotificationEventSchema_messageComponents = &sc1wi
+var NotificationEventSchema_sourceEventDetailUrl = &s6OGV
+var NotificationEventSchema_sourceEventDetailUrlDisplayText = &smYE9
+var NotificationEventSchema_notificationType = &sPh26
+var NotificationEventSchema_eventStatus = &ss22n
+var NotificationEventSchema_aggregationEventType = &sjOVM
+var NotificationEventSchema_aggregateNotificationEventArn = &sbYNs
+var NotificationEventSchema_aggregationSummary = &sFRVz
+var NotificationEventSchema_startTime = &sD6Gb
+var NotificationEventSchema_endTime = &sIZAu
+var NotificationEventSchema_textParts = &sLNlZ
+var NotificationEventSchema_media = &sivgp
+var NotificationEventSchema_organizationalUnitId = &sJ3Ln
+
+var NotificationEventSummary = &sjqhh
+var NotificationEventSummary_schemaVersion = &sv9XE
+var NotificationEventSummary_sourceEventMetadata = &sUQq7
+var NotificationEventSummary_messageComponents = &s3Nkl
+var NotificationEventSummary_eventStatus = &sm3mv
+var NotificationEventSummary_notificationType = &sLHgr
+
+var NotificationHubOverview = &sU4bP
+var NotificationHubOverview_notificationHubRegion = &s2NXk
+var NotificationHubOverview_statusSummary = &sDhwB
+var NotificationHubOverview_creationTime = &sGfR2
+var NotificationHubOverview_lastActivationTime = &scgPQ
+
+var _NotificationHubs = &syU83
+var _NotificationHubs_member = &sbcu8
+
+var _NotificationHubStatus = &seGZL
+
+var _NotificationHubStatusReason = &snkjL
+
+var NotificationHubStatusSummary = &sHsMW
+var NotificationHubStatusSummary_status = &scwyK
+var NotificationHubStatusSummary_reason = &sj7Ds
+
+var NotificationsAccessForOrganization = &sDGa3
+var NotificationsAccessForOrganization_accessStatus = &swXxa
+
+var _NotificationType = &syKtS
+
+var _OrganizationalUnitId = &s7sZe
+
+var _OrganizationalUnits = &svgA0
+var _OrganizationalUnits_member = &sDdKz
+
+var _QuotaCode = &szv3o
+
+var _Region = &ssvEb
+
+var _Regions = &sDPiO
+var _Regions_member = &ssKBJ
+
+var Resource = &sUqyo
+var Resource_id = &soPwQ
+var Resource_arn = &swTuM
+var Resource_detailUrl = &s4otM
+var Resource_tags = &sJzjk
+
+var _ResourceId = &seUog
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+
+var _Resources = &ssDox
+var _Resources_member = &snxlv
+
+var _ResourceType = &sgfo9
+
+var _SampleAggregationDimensionValues = &s4X3i
+var _SampleAggregationDimensionValues_member = &sewSZ
+
+var _SchemaVersion = &sDXd8
+
+var _SensitiveUrl = &sFBlY
+
+var _ServiceCode = &sVWJv
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _Source = &saOad
+
+var SourceEventMetadata = &sBxYV
+var SourceEventMetadata_eventTypeVersion = &sMl2z
+var SourceEventMetadata_sourceEventId = &sSbDa
+var SourceEventMetadata_eventOriginRegion = &semSU
+var SourceEventMetadata_relatedAccount = &sreo4
+var SourceEventMetadata_source = &sZMYi
+var SourceEventMetadata_eventOccurrenceTime = &sFn8I
+var SourceEventMetadata_eventType = &siJhm
+var SourceEventMetadata_relatedResources = &sTMCt
+
+var SourceEventMetadataSummary = &su1Nh
+var SourceEventMetadataSummary_eventOriginRegion = &s1w3O
+var SourceEventMetadataSummary_source = &sJQuN
+var SourceEventMetadataSummary_eventType = &seJh3
+
+var _StatusSummaryByRegion = &sgf3h
+var _StatusSummaryByRegion_key = &sStau
+var _StatusSummaryByRegion_value = &spEzV
+
+var SummarizationDimensionDetail = &sqh6h
+var SummarizationDimensionDetail_name = &sQGOb
+var SummarizationDimensionDetail_value = &sFGI3
+
+var _SummarizationDimensionDetails = &sXIVg
+var _SummarizationDimensionDetails_member = &sWS4H
+
+var SummarizationDimensionOverview = &sFNVS
+var SummarizationDimensionOverview_name = &sqy2c
+var SummarizationDimensionOverview_count = &s9GXa
+var SummarizationDimensionOverview_sampleValues = &sagwB
+
+var _SummarizationDimensionOverviews = &shYc6
+var _SummarizationDimensionOverviews_member = &s6YGR
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var _TextByLocale = &s3rvD
+var _TextByLocale_key = &scZKr
+var _TextByLocale_value = &s4ntv
+
+var _TextPartId = &s74Fl
+
+var _TextPartReference = &sKvTX
+
+var _TextParts = &sqG7w
+var _TextParts_key = &sOnhk
+var _TextParts_value = &sGnnK
+
+var _TextPartType = &sduje
+
+var TextPartValue = &sHsra
+var TextPartValue_type = &sp1wC
+var TextPartValue_displayText = &soGR7
+var TextPartValue_textByLocale = &sLH2l
+var TextPartValue_url = &sSKi4
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _Url = &s0vDA
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionReason = &sRTRn
+
+var AssociateChannelRequest = &ssLty
+var AssociateChannelRequest_arn = &sdUEu
+var AssociateChannelRequest_notificationConfigurationArn = &sHJfb
+
+var AssociateChannelResponse = &s65U4
+
+var AssociateManagedNotificationAccountContactRequest = &sKp83
+var AssociateManagedNotificationAccountContactRequest_contactIdentifier = &syidQ
+var AssociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn = &seFSI
+var AssociateManagedNotificationAccountContactRequest_isSensitiveEventsSubscribed = &sFiDd
+
+var AssociateManagedNotificationAccountContactResponse = &sOh8A
+
+var AssociateManagedNotificationAdditionalChannelRequest = &s8PYg
+var AssociateManagedNotificationAdditionalChannelRequest_channelArn = &s7FS4
+var AssociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn = &sbTZa
+var AssociateManagedNotificationAdditionalChannelRequest_isSensitiveEventsSubscribed = &sSFZb
+
+var AssociateManagedNotificationAdditionalChannelResponse = &sCXna
+
+var AssociateOrganizationalUnitRequest = &sN8pT
+var AssociateOrganizationalUnitRequest_organizationalUnitId = &scJ40
+var AssociateOrganizationalUnitRequest_notificationConfigurationArn = &sRpxr
+
+var AssociateOrganizationalUnitResponse = &sttzk
+
+var CreateEventRuleRequest = &sjFRS
+var CreateEventRuleRequest_notificationConfigurationArn = &sURbT
+var CreateEventRuleRequest_source = &spWO3
+var CreateEventRuleRequest_eventType = &smS2H
+var CreateEventRuleRequest_eventPattern = &sUzrZ
+var CreateEventRuleRequest_regions = &s7Q0o
+
+var CreateEventRuleResponse = &s74yo
+var CreateEventRuleResponse_arn = &sGtPf
+var CreateEventRuleResponse_notificationConfigurationArn = &sja8P
+var CreateEventRuleResponse_statusSummaryByRegion = &sWxAa
+
+var CreateNotificationConfigurationRequest = &sZMfg
+var CreateNotificationConfigurationRequest_name = &sGOPf
+var CreateNotificationConfigurationRequest_description = &sHmmd
+var CreateNotificationConfigurationRequest_aggregationDuration = &s0KVg
+var CreateNotificationConfigurationRequest_tags = &sXiW3
+
+var CreateNotificationConfigurationResponse = &sxaNs
+var CreateNotificationConfigurationResponse_arn = &sfL8T
+var CreateNotificationConfigurationResponse_status = &sp3w0
+
+var DeleteEventRuleRequest = &sonKG
+var DeleteEventRuleRequest_arn = &sWPGr
+
+var DeleteEventRuleResponse = &scp0X
+
+var DeleteNotificationConfigurationRequest = &s5Jpu
+var DeleteNotificationConfigurationRequest_arn = &sU0DR
+
+var DeleteNotificationConfigurationResponse = &sOihA
+
+var DeregisterNotificationHubRequest = &sfyc0
+var DeregisterNotificationHubRequest_notificationHubRegion = &sQkPL
+
+var DeregisterNotificationHubResponse = &st7PH
+var DeregisterNotificationHubResponse_notificationHubRegion = &svOdF
+var DeregisterNotificationHubResponse_statusSummary = &spwha
+
+var DisableNotificationsAccessForOrganizationRequest = &s5Bth
+
+var DisableNotificationsAccessForOrganizationResponse = &soqzk
+
+var DisassociateChannelRequest = &sBOER
+var DisassociateChannelRequest_arn = &skIml
+var DisassociateChannelRequest_notificationConfigurationArn = &sbo0q
+
+var DisassociateChannelResponse = &sycI6
+
+var DisassociateManagedNotificationAccountContactRequest = &smDHK
+var DisassociateManagedNotificationAccountContactRequest_contactIdentifier = &sGeUQ
+var DisassociateManagedNotificationAccountContactRequest_managedNotificationConfigurationArn = &sULFD
+
+var DisassociateManagedNotificationAccountContactResponse = &sXVvM
+
+var DisassociateManagedNotificationAdditionalChannelRequest = &sn4KT
+var DisassociateManagedNotificationAdditionalChannelRequest_channelArn = &sYHqg
+var DisassociateManagedNotificationAdditionalChannelRequest_managedNotificationConfigurationArn = &smnb5
+
+var DisassociateManagedNotificationAdditionalChannelResponse = &sNCfF
+
+var DisassociateOrganizationalUnitRequest = &sBSll
+var DisassociateOrganizationalUnitRequest_organizationalUnitId = &sP6OP
+var DisassociateOrganizationalUnitRequest_notificationConfigurationArn = &sjD26
+
+var DisassociateOrganizationalUnitResponse = &sSPlW
+
+var EnableNotificationsAccessForOrganizationRequest = &s49O5
+
+var EnableNotificationsAccessForOrganizationResponse = &seZr9
+
+var GetEventRuleRequest = &sf0Ei
+var GetEventRuleRequest_arn = &stGs5
+
+var GetEventRuleResponse = &sJYrb
+var GetEventRuleResponse_arn = &sXZdm
+var GetEventRuleResponse_notificationConfigurationArn = &sQ4hd
+var GetEventRuleResponse_creationTime = &skOUn
+var GetEventRuleResponse_source = &sZ1Ah
+var GetEventRuleResponse_eventType = &sgw4g
+var GetEventRuleResponse_eventPattern = &syNkA
+var GetEventRuleResponse_regions = &s9TAc
+var GetEventRuleResponse_managedRules = &s1MiX
+var GetEventRuleResponse_statusSummaryByRegion = &s7HnM
+
+var GetManagedNotificationChildEventRequest = &sf52n
+var GetManagedNotificationChildEventRequest_arn = &sgsJQ
+var GetManagedNotificationChildEventRequest_locale = &stTYP
+
+var GetManagedNotificationChildEventResponse = &sKKni
+var GetManagedNotificationChildEventResponse_arn = &sEWOD
+var GetManagedNotificationChildEventResponse_managedNotificationConfigurationArn = &sEv4i
+var GetManagedNotificationChildEventResponse_creationTime = &soPV1
+var GetManagedNotificationChildEventResponse_content = &sJUF1
+
+var GetManagedNotificationConfigurationRequest = &sCAE0
+var GetManagedNotificationConfigurationRequest_arn = &sWn9m
+
+var GetManagedNotificationConfigurationResponse = &stodu
+var GetManagedNotificationConfigurationResponse_arn = &sflVJ
+var GetManagedNotificationConfigurationResponse_name = &sIH9q
+var GetManagedNotificationConfigurationResponse_description = &sE7Xp
+var GetManagedNotificationConfigurationResponse_category = &sLznk
+var GetManagedNotificationConfigurationResponse_subCategory = &sn0Sd
+
+var GetManagedNotificationEventRequest = &sIb8S
+var GetManagedNotificationEventRequest_arn = &s2rSz
+var GetManagedNotificationEventRequest_locale = &soBcc
+
+var GetManagedNotificationEventResponse = &sEhkb
+var GetManagedNotificationEventResponse_arn = &sHvkt
+var GetManagedNotificationEventResponse_managedNotificationConfigurationArn = &s9153
+var GetManagedNotificationEventResponse_creationTime = &sslH8
+var GetManagedNotificationEventResponse_content = &svfL0
+
+var GetNotificationConfigurationRequest = &sw7HZ
+var GetNotificationConfigurationRequest_arn = &scvx5
+
+var GetNotificationConfigurationResponse = &slZqw
+var GetNotificationConfigurationResponse_arn = &sWUin
+var GetNotificationConfigurationResponse_name = &sJTX2
+var GetNotificationConfigurationResponse_description = &sOcUB
+var GetNotificationConfigurationResponse_status = &sy0v2
+var GetNotificationConfigurationResponse_creationTime = &sVWxv
+var GetNotificationConfigurationResponse_aggregationDuration = &sLWeT
+var GetNotificationConfigurationResponse_subtype = &srLNn
+
+var GetNotificationEventRequest = &s62cI
+var GetNotificationEventRequest_arn = &shJpJ
+var GetNotificationEventRequest_locale = &sJL6U
+
+var GetNotificationEventResponse = &sDlhe
+var GetNotificationEventResponse_arn = &srdNl
+var GetNotificationEventResponse_notificationConfigurationArn = &sOnEM
+var GetNotificationEventResponse_creationTime = &sGzVp
+var GetNotificationEventResponse_content = &sAK9s
+
+var GetNotificationsAccessForOrganizationRequest = &srDju
+
+var GetNotificationsAccessForOrganizationResponse = &sXnID
+var GetNotificationsAccessForOrganizationResponse_notificationsAccessForOrganization = &saUak
+
+var ListChannelsRequest = &stQWf
+var ListChannelsRequest_notificationConfigurationArn = &sX4dE
+var ListChannelsRequest_maxResults = &sCPgG
+var ListChannelsRequest_nextToken = &sb0Uz
+
+var ListChannelsResponse = &szPjx
+var ListChannelsResponse_nextToken = &sXy9a
+var ListChannelsResponse_channels = &sXGaR
+
+var ListEventRulesRequest = &sW73s
+var ListEventRulesRequest_notificationConfigurationArn = &sSHNj
+var ListEventRulesRequest_maxResults = &sJw0f
+var ListEventRulesRequest_nextToken = &sOBH2
+
+var ListEventRulesResponse = &sw8wn
+var ListEventRulesResponse_nextToken = &sxO8G
+var ListEventRulesResponse_eventRules = &shFQZ
+
+var ListManagedNotificationChannelAssociationsRequest = &scScb
+var ListManagedNotificationChannelAssociationsRequest_managedNotificationConfigurationArn = &sNodW
+var ListManagedNotificationChannelAssociationsRequest_maxResults = &sqJPn
+var ListManagedNotificationChannelAssociationsRequest_nextToken = &s1nFQ
+
+var ListManagedNotificationChannelAssociationsResponse = &sCfMB
+var ListManagedNotificationChannelAssociationsResponse_nextToken = &sLX21
+var ListManagedNotificationChannelAssociationsResponse_channelAssociations = &s564g
+
+var ListManagedNotificationChildEventsRequest = &s5aVD
+var ListManagedNotificationChildEventsRequest_aggregateManagedNotificationEventArn = &sl4bd
+var ListManagedNotificationChildEventsRequest_startTime = &sH7J2
+var ListManagedNotificationChildEventsRequest_endTime = &sOzVC
+var ListManagedNotificationChildEventsRequest_locale = &sxEYD
+var ListManagedNotificationChildEventsRequest_maxResults = &s3D3Q
+var ListManagedNotificationChildEventsRequest_relatedAccount = &sNyFT
+var ListManagedNotificationChildEventsRequest_organizationalUnitId = &soFHb
+var ListManagedNotificationChildEventsRequest_nextToken = &s9TND
+
+var ListManagedNotificationChildEventsResponse = &s7cOn
+var ListManagedNotificationChildEventsResponse_nextToken = &sn7WS
+var ListManagedNotificationChildEventsResponse_managedNotificationChildEvents = &shMW8
+
+var ListManagedNotificationConfigurationsRequest = &s304H
+var ListManagedNotificationConfigurationsRequest_channelIdentifier = &sMw8L
+var ListManagedNotificationConfigurationsRequest_maxResults = &sSE8s
+var ListManagedNotificationConfigurationsRequest_nextToken = &sQBAM
+
+var ListManagedNotificationConfigurationsResponse = &sZclp
+var ListManagedNotificationConfigurationsResponse_nextToken = &setCy
+var ListManagedNotificationConfigurationsResponse_managedNotificationConfigurations = &sXePI
+
+var ListManagedNotificationEventsRequest = &s9gGV
+var ListManagedNotificationEventsRequest_startTime = &salMD
+var ListManagedNotificationEventsRequest_endTime = &sVDmn
+var ListManagedNotificationEventsRequest_locale = &sicTy
+var ListManagedNotificationEventsRequest_source = &sgnh0
+var ListManagedNotificationEventsRequest_maxResults = &sIrzA
+var ListManagedNotificationEventsRequest_nextToken = &sGxtQ
+var ListManagedNotificationEventsRequest_organizationalUnitId = &sSBt2
+var ListManagedNotificationEventsRequest_relatedAccount = &sZHMj
+var ListManagedNotificationEventsRequest_includeSensitiveEvents = &subii
+
+var ListManagedNotificationEventsResponse = &sui06
+var ListManagedNotificationEventsResponse_nextToken = &sTPwm
+var ListManagedNotificationEventsResponse_managedNotificationEvents = &sDxvZ
+
+var ListMemberAccountsRequest = &sgvMj
+var ListMemberAccountsRequest_notificationConfigurationArn = &svDJF
+var ListMemberAccountsRequest_maxResults = &sRUiH
+var ListMemberAccountsRequest_nextToken = &sH9QG
+var ListMemberAccountsRequest_memberAccount = &svusr
+var ListMemberAccountsRequest_status = &ssPPU
+var ListMemberAccountsRequest_organizationalUnitId = &scSWy
+
+var ListMemberAccountsResponse = &sXN6T
+var ListMemberAccountsResponse_memberAccounts = &sKxdv
+var ListMemberAccountsResponse_nextToken = &sPK2G
+
+var ListNotificationConfigurationsRequest = &shzUn
+var ListNotificationConfigurationsRequest_eventRuleSource = &sfJMQ
+var ListNotificationConfigurationsRequest_channelArn = &s5RCL
+var ListNotificationConfigurationsRequest_status = &sQMnq
+var ListNotificationConfigurationsRequest_subtype = &sW8Tv
+var ListNotificationConfigurationsRequest_maxResults = &sqNd5
+var ListNotificationConfigurationsRequest_nextToken = &sQiRQ
+
+var ListNotificationConfigurationsResponse = &sPKeY
+var ListNotificationConfigurationsResponse_nextToken = &smfRK
+var ListNotificationConfigurationsResponse_notificationConfigurations = &s8mpn
+
+var ListNotificationEventsRequest = &sG9E0
+var ListNotificationEventsRequest_startTime = &sC0HV
+var ListNotificationEventsRequest_endTime = &sh4aL
+var ListNotificationEventsRequest_locale = &s8Dkr
+var ListNotificationEventsRequest_source = &sQs9h
+var ListNotificationEventsRequest_includeChildEvents = &sIMDX
+var ListNotificationEventsRequest_aggregateNotificationEventArn = &s2TP9
+var ListNotificationEventsRequest_maxResults = &sB9zM
+var ListNotificationEventsRequest_nextToken = &s0umS
+var ListNotificationEventsRequest_organizationalUnitId = &sSH9S
+
+var ListNotificationEventsResponse = &sxyLr
+var ListNotificationEventsResponse_nextToken = &sziLN
+var ListNotificationEventsResponse_notificationEvents = &sSYGi
+
+var ListNotificationHubsRequest = &s7Jab
+var ListNotificationHubsRequest_maxResults = &spxWp
+var ListNotificationHubsRequest_nextToken = &siigu
+
+var ListNotificationHubsResponse = &s3qvm
+var ListNotificationHubsResponse_notificationHubs = &szLvU
+var ListNotificationHubsResponse_nextToken = &sUZAA
+
+var ListOrganizationalUnitsRequest = &s6dkg
+var ListOrganizationalUnitsRequest_notificationConfigurationArn = &sp1ZS
+var ListOrganizationalUnitsRequest_maxResults = &s8PGm
+var ListOrganizationalUnitsRequest_nextToken = &srSxl
+
+var ListOrganizationalUnitsResponse = &s9BD5
+var ListOrganizationalUnitsResponse_organizationalUnits = &smVL3
+var ListOrganizationalUnitsResponse_nextToken = &sn7VN
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_arn = &s7hRG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RegisterNotificationHubRequest = &sQSD5
+var RegisterNotificationHubRequest_notificationHubRegion = &s96Jh
+
+var RegisterNotificationHubResponse = &szSzy
+var RegisterNotificationHubResponse_notificationHubRegion = &s96gN
+var RegisterNotificationHubResponse_statusSummary = &sMKpY
+var RegisterNotificationHubResponse_creationTime = &sHXaj
+var RegisterNotificationHubResponse_lastActivationTime = &sEGig
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_arn = &slf6x
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_arn = &sAU1C
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateEventRuleRequest = &sgxoc
+var UpdateEventRuleRequest_arn = &scRGN
+var UpdateEventRuleRequest_eventPattern = &sTRYu
+var UpdateEventRuleRequest_regions = &syuKH
+
+var UpdateEventRuleResponse = &s4lIT
+var UpdateEventRuleResponse_arn = &sxLVE
+var UpdateEventRuleResponse_notificationConfigurationArn = &sGjCH
+var UpdateEventRuleResponse_statusSummaryByRegion = &sVZSY
+
+var UpdateManagedNotificationChannelAssociationRequest = &s6P7u
+var UpdateManagedNotificationChannelAssociationRequest_managedNotificationConfigurationArn = &sCRNm
+var UpdateManagedNotificationChannelAssociationRequest_channelIdentifier = &sMxsF
+var UpdateManagedNotificationChannelAssociationRequest_isSensitiveEventsSubscribed = &s1fE7
+
+var UpdateManagedNotificationChannelAssociationResponse = &sNMV4
+
+var UpdateNotificationConfigurationRequest = &sovud
+var UpdateNotificationConfigurationRequest_arn = &sv2nd
+var UpdateNotificationConfigurationRequest_name = &sqvRg
+var UpdateNotificationConfigurationRequest_description = &sFEPf
+var UpdateNotificationConfigurationRequest_aggregationDuration = &s5dVM
+
+var UpdateNotificationConfigurationResponse = &sKhNj
+var UpdateNotificationConfigurationResponse_arn = &sMdCO
+
+var Notifications = &smithy.ServiceSchema{Schema: &sWAI6, Version: "2018-05-10"}

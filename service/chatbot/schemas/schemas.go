@@ -7,2074 +7,1831 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateToConfiguration                                            smithy.SchemaExtensions
-	eCreateChimeWebhookConfiguration                                     smithy.SchemaExtensions
-	eCreateCustomAction                                                  smithy.SchemaExtensions
-	eCreateMicrosoftTeamsChannelConfiguration                            smithy.SchemaExtensions
-	eCreateSlackChannelConfiguration                                     smithy.SchemaExtensions
-	eDeleteChimeWebhookConfiguration                                     smithy.SchemaExtensions
-	eDeleteCustomAction                                                  smithy.SchemaExtensions
-	eDeleteMicrosoftTeamsChannelConfiguration                            smithy.SchemaExtensions
-	eDeleteMicrosoftTeamsConfiguredTeam                                  smithy.SchemaExtensions
-	eDeleteMicrosoftTeamsUserIdentity                                    smithy.SchemaExtensions
-	eDeleteSlackChannelConfiguration                                     smithy.SchemaExtensions
-	eDeleteSlackUserIdentity                                             smithy.SchemaExtensions
-	eDeleteSlackWorkspaceAuthorization                                   smithy.SchemaExtensions
-	eDescribeChimeWebhookConfigurations                                  smithy.SchemaExtensions
-	eDescribeSlackChannelConfigurations                                  smithy.SchemaExtensions
-	eDescribeSlackUserIdentities                                         smithy.SchemaExtensions
-	eDescribeSlackWorkspaces                                             smithy.SchemaExtensions
-	eDisassociateFromConfiguration                                       smithy.SchemaExtensions
-	eGetAccountPreferences                                               smithy.SchemaExtensions
-	eGetCustomAction                                                     smithy.SchemaExtensions
-	eGetMicrosoftTeamsChannelConfiguration                               smithy.SchemaExtensions
-	eListAssociations                                                    smithy.SchemaExtensions
-	eListCustomActions                                                   smithy.SchemaExtensions
-	eListMicrosoftTeamsChannelConfigurations                             smithy.SchemaExtensions
-	eListMicrosoftTeamsConfiguredTeams                                   smithy.SchemaExtensions
-	eListMicrosoftTeamsUserIdentities                                    smithy.SchemaExtensions
-	eListTagsForResource                                                 smithy.SchemaExtensions
-	eTagResource                                                         smithy.SchemaExtensions
-	eUntagResource                                                       smithy.SchemaExtensions
-	eUpdateAccountPreferences                                            smithy.SchemaExtensions
-	eUpdateChimeWebhookConfiguration                                     smithy.SchemaExtensions
-	eUpdateCustomAction                                                  smithy.SchemaExtensions
-	eUpdateMicrosoftTeamsChannelConfiguration                            smithy.SchemaExtensions
-	eUpdateSlackChannelConfiguration                                     smithy.SchemaExtensions
-	e_WheatleyOrchestration_20171011                                     smithy.SchemaExtensions
-	eAccountPreferences                                                  smithy.SchemaExtensions
-	eAccountPreferences_UserAuthorizationRequired                        smithy.SchemaExtensions
-	eAccountPreferences_TrainingDataCollectionEnabled                    smithy.SchemaExtensions
-	e_AmazonResourceName                                                 smithy.SchemaExtensions
-	e_Arn                                                                smithy.SchemaExtensions
-	e_AssociationList                                                    smithy.SchemaExtensions
-	e_AssociationList_member                                             smithy.SchemaExtensions
-	eAssociationListing                                                  smithy.SchemaExtensions
-	eAssociationListing_Resource                                         smithy.SchemaExtensions
-	e_AwsUserIdentity                                                    smithy.SchemaExtensions
-	e_BooleanAccountPreference                                           smithy.SchemaExtensions
-	e_ChatConfigurationArn                                               smithy.SchemaExtensions
-	eChimeWebhookConfiguration                                           smithy.SchemaExtensions
-	eChimeWebhookConfiguration_WebhookDescription                        smithy.SchemaExtensions
-	eChimeWebhookConfiguration_ChatConfigurationArn                      smithy.SchemaExtensions
-	eChimeWebhookConfiguration_IamRoleArn                                smithy.SchemaExtensions
-	eChimeWebhookConfiguration_SnsTopicArns                              smithy.SchemaExtensions
-	eChimeWebhookConfiguration_ConfigurationName                         smithy.SchemaExtensions
-	eChimeWebhookConfiguration_LoggingLevel                              smithy.SchemaExtensions
-	eChimeWebhookConfiguration_Tags                                      smithy.SchemaExtensions
-	eChimeWebhookConfiguration_State                                     smithy.SchemaExtensions
-	eChimeWebhookConfiguration_StateReason                               smithy.SchemaExtensions
-	e_ChimeWebhookConfigurationList                                      smithy.SchemaExtensions
-	e_ChimeWebhookConfigurationList_member                               smithy.SchemaExtensions
-	e_ChimeWebhookDescription                                            smithy.SchemaExtensions
-	e_ChimeWebhookUrl                                                    smithy.SchemaExtensions
-	e_ClientToken                                                        smithy.SchemaExtensions
-	e_ConfigurationName                                                  smithy.SchemaExtensions
-	eConfiguredTeam                                                      smithy.SchemaExtensions
-	eConfiguredTeam_TenantId                                             smithy.SchemaExtensions
-	eConfiguredTeam_TeamId                                               smithy.SchemaExtensions
-	eConfiguredTeam_TeamName                                             smithy.SchemaExtensions
-	eConfiguredTeam_State                                                smithy.SchemaExtensions
-	eConfiguredTeam_StateReason                                          smithy.SchemaExtensions
-	e_ConfiguredTeamsList                                                smithy.SchemaExtensions
-	e_ConfiguredTeamsList_member                                         smithy.SchemaExtensions
-	eConflictException                                                   smithy.SchemaExtensions
-	eConflictException_message                                           smithy.SchemaExtensions
-	eCreateChimeWebhookConfigurationException                            smithy.SchemaExtensions
-	eCreateChimeWebhookConfigurationException_Message                    smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationException                            smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationException_Message                    smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationException                            smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationException_Message                    smithy.SchemaExtensions
-	eCustomAction                                                        smithy.SchemaExtensions
-	eCustomAction_CustomActionArn                                        smithy.SchemaExtensions
-	eCustomAction_Definition                                             smithy.SchemaExtensions
-	eCustomAction_AliasName                                              smithy.SchemaExtensions
-	eCustomAction_Attachments                                            smithy.SchemaExtensions
-	eCustomAction_ActionName                                             smithy.SchemaExtensions
-	e_CustomActionAliasName                                              smithy.SchemaExtensions
-	e_CustomActionArn                                                    smithy.SchemaExtensions
-	e_CustomActionArnList                                                smithy.SchemaExtensions
-	e_CustomActionArnList_member                                         smithy.SchemaExtensions
-	eCustomActionAttachment                                              smithy.SchemaExtensions
-	eCustomActionAttachment_NotificationType                             smithy.SchemaExtensions
-	eCustomActionAttachment_ButtonText                                   smithy.SchemaExtensions
-	eCustomActionAttachment_Criteria                                     smithy.SchemaExtensions
-	eCustomActionAttachment_Variables                                    smithy.SchemaExtensions
-	eCustomActionAttachmentCriteria                                      smithy.SchemaExtensions
-	eCustomActionAttachmentCriteria_Operator                             smithy.SchemaExtensions
-	eCustomActionAttachmentCriteria_VariableName                         smithy.SchemaExtensions
-	eCustomActionAttachmentCriteria_Value                                smithy.SchemaExtensions
-	e_CustomActionAttachmentCriteriaList                                 smithy.SchemaExtensions
-	e_CustomActionAttachmentCriteriaList_member                          smithy.SchemaExtensions
-	eCustomActionAttachmentCriteriaOperator                              smithy.SchemaExtensions
-	eCustomActionAttachmentCriteriaOperator_HAS_VALUE                    smithy.SchemaExtensions
-	eCustomActionAttachmentCriteriaOperator_EQUALS                       smithy.SchemaExtensions
-	e_CustomActionAttachmentList                                         smithy.SchemaExtensions
-	e_CustomActionAttachmentList_member                                  smithy.SchemaExtensions
-	e_CustomActionAttachmentNotificationType                             smithy.SchemaExtensions
-	e_CustomActionAttachmentVariables                                    smithy.SchemaExtensions
-	e_CustomActionAttachmentVariables_key                                smithy.SchemaExtensions
-	e_CustomActionAttachmentVariables_value                              smithy.SchemaExtensions
-	e_CustomActionButtonText                                             smithy.SchemaExtensions
-	eCustomActionDefinition                                              smithy.SchemaExtensions
-	eCustomActionDefinition_CommandText                                  smithy.SchemaExtensions
-	e_CustomActionName                                                   smithy.SchemaExtensions
-	e_CustomerCwLogLevel                                                 smithy.SchemaExtensions
-	eDeleteChimeWebhookConfigurationException                            smithy.SchemaExtensions
-	eDeleteChimeWebhookConfigurationException_Message                    smithy.SchemaExtensions
-	eDeleteMicrosoftTeamsUserIdentityException                           smithy.SchemaExtensions
-	eDeleteMicrosoftTeamsUserIdentityException_Message                   smithy.SchemaExtensions
-	eDeleteSlackChannelConfigurationException                            smithy.SchemaExtensions
-	eDeleteSlackChannelConfigurationException_Message                    smithy.SchemaExtensions
-	eDeleteSlackUserIdentityException                                    smithy.SchemaExtensions
-	eDeleteSlackUserIdentityException_Message                            smithy.SchemaExtensions
-	eDeleteSlackWorkspaceAuthorizationFault                              smithy.SchemaExtensions
-	eDeleteSlackWorkspaceAuthorizationFault_Message                      smithy.SchemaExtensions
-	eDeleteTeamsChannelConfigurationException                            smithy.SchemaExtensions
-	eDeleteTeamsChannelConfigurationException_Message                    smithy.SchemaExtensions
-	eDeleteTeamsConfiguredTeamException                                  smithy.SchemaExtensions
-	eDeleteTeamsConfiguredTeamException_Message                          smithy.SchemaExtensions
-	eDescribeChimeWebhookConfigurationsException                         smithy.SchemaExtensions
-	eDescribeChimeWebhookConfigurationsException_Message                 smithy.SchemaExtensions
-	eDescribeSlackChannelConfigurationsException                         smithy.SchemaExtensions
-	eDescribeSlackChannelConfigurationsException_Message                 smithy.SchemaExtensions
-	eDescribeSlackUserIdentitiesException                                smithy.SchemaExtensions
-	eDescribeSlackUserIdentitiesException_Message                        smithy.SchemaExtensions
-	eDescribeSlackWorkspacesException                                    smithy.SchemaExtensions
-	eDescribeSlackWorkspacesException_Message                            smithy.SchemaExtensions
-	e_ErrorMessage                                                       smithy.SchemaExtensions
-	eGetAccountPreferencesException                                      smithy.SchemaExtensions
-	eGetAccountPreferencesException_Message                              smithy.SchemaExtensions
-	eGetTeamsChannelConfigurationException                               smithy.SchemaExtensions
-	eGetTeamsChannelConfigurationException_Message                       smithy.SchemaExtensions
-	e_GuardrailPolicyArn                                                 smithy.SchemaExtensions
-	e_GuardrailPolicyArnList                                             smithy.SchemaExtensions
-	e_GuardrailPolicyArnList_member                                      smithy.SchemaExtensions
-	eInternalServiceError                                                smithy.SchemaExtensions
-	eInternalServiceError_Message                                        smithy.SchemaExtensions
-	eInvalidParameterException                                           smithy.SchemaExtensions
-	eInvalidParameterException_message                                   smithy.SchemaExtensions
-	eInvalidRequestException                                             smithy.SchemaExtensions
-	eInvalidRequestException_message                                     smithy.SchemaExtensions
-	eLimitExceededException                                              smithy.SchemaExtensions
-	eLimitExceededException_message                                      smithy.SchemaExtensions
-	eListMicrosoftTeamsConfiguredTeamsException                          smithy.SchemaExtensions
-	eListMicrosoftTeamsConfiguredTeamsException_Message                  smithy.SchemaExtensions
-	eListMicrosoftTeamsUserIdentitiesException                           smithy.SchemaExtensions
-	eListMicrosoftTeamsUserIdentitiesException_Message                   smithy.SchemaExtensions
-	eListTeamsChannelConfigurationsException                             smithy.SchemaExtensions
-	eListTeamsChannelConfigurationsException_Message                     smithy.SchemaExtensions
-	e_MaxResults                                                         smithy.SchemaExtensions
-	e_PaginationToken                                                    smithy.SchemaExtensions
-	e_ResourceIdentifier                                                 smithy.SchemaExtensions
-	eResourceNotFoundException                                           smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                   smithy.SchemaExtensions
-	e_ResourceState                                                      smithy.SchemaExtensions
-	eServiceUnavailableException                                         smithy.SchemaExtensions
-	eServiceUnavailableException_message                                 smithy.SchemaExtensions
-	eSlackChannelConfiguration                                           smithy.SchemaExtensions
-	eSlackChannelConfiguration_SlackTeamName                             smithy.SchemaExtensions
-	eSlackChannelConfiguration_SlackTeamId                               smithy.SchemaExtensions
-	eSlackChannelConfiguration_SlackChannelId                            smithy.SchemaExtensions
-	eSlackChannelConfiguration_SlackChannelName                          smithy.SchemaExtensions
-	eSlackChannelConfiguration_ChatConfigurationArn                      smithy.SchemaExtensions
-	eSlackChannelConfiguration_IamRoleArn                                smithy.SchemaExtensions
-	eSlackChannelConfiguration_SnsTopicArns                              smithy.SchemaExtensions
-	eSlackChannelConfiguration_ConfigurationName                         smithy.SchemaExtensions
-	eSlackChannelConfiguration_LoggingLevel                              smithy.SchemaExtensions
-	eSlackChannelConfiguration_GuardrailPolicyArns                       smithy.SchemaExtensions
-	eSlackChannelConfiguration_UserAuthorizationRequired                 smithy.SchemaExtensions
-	eSlackChannelConfiguration_Tags                                      smithy.SchemaExtensions
-	eSlackChannelConfiguration_State                                     smithy.SchemaExtensions
-	eSlackChannelConfiguration_StateReason                               smithy.SchemaExtensions
-	e_SlackChannelConfigurationList                                      smithy.SchemaExtensions
-	e_SlackChannelConfigurationList_member                               smithy.SchemaExtensions
-	e_SlackChannelDisplayName                                            smithy.SchemaExtensions
-	e_SlackChannelId                                                     smithy.SchemaExtensions
-	e_SlackTeamId                                                        smithy.SchemaExtensions
-	e_SlackTeamName                                                      smithy.SchemaExtensions
-	e_SlackUserId                                                        smithy.SchemaExtensions
-	e_SlackUserIdentitiesList                                            smithy.SchemaExtensions
-	e_SlackUserIdentitiesList_member                                     smithy.SchemaExtensions
-	eSlackUserIdentity                                                   smithy.SchemaExtensions
-	eSlackUserIdentity_IamRoleArn                                        smithy.SchemaExtensions
-	eSlackUserIdentity_ChatConfigurationArn                              smithy.SchemaExtensions
-	eSlackUserIdentity_SlackTeamId                                       smithy.SchemaExtensions
-	eSlackUserIdentity_SlackUserId                                       smithy.SchemaExtensions
-	eSlackUserIdentity_AwsUserIdentity                                   smithy.SchemaExtensions
-	eSlackWorkspace                                                      smithy.SchemaExtensions
-	eSlackWorkspace_SlackTeamId                                          smithy.SchemaExtensions
-	eSlackWorkspace_SlackTeamName                                        smithy.SchemaExtensions
-	eSlackWorkspace_State                                                smithy.SchemaExtensions
-	eSlackWorkspace_StateReason                                          smithy.SchemaExtensions
-	e_SlackWorkspacesList                                                smithy.SchemaExtensions
-	e_SlackWorkspacesList_member                                         smithy.SchemaExtensions
-	e_SnsTopicArnList                                                    smithy.SchemaExtensions
-	e_SnsTopicArnList_member                                             smithy.SchemaExtensions
-	e_String                                                             smithy.SchemaExtensions
-	eTag                                                                 smithy.SchemaExtensions
-	eTag_TagKey                                                          smithy.SchemaExtensions
-	eTag_TagValue                                                        smithy.SchemaExtensions
-	e_TagKey                                                             smithy.SchemaExtensions
-	e_TagKeyList                                                         smithy.SchemaExtensions
-	e_TagKeyList_member                                                  smithy.SchemaExtensions
-	e_TagList                                                            smithy.SchemaExtensions
-	e_TagList_member                                                     smithy.SchemaExtensions
-	e_Tags                                                               smithy.SchemaExtensions
-	e_Tags_member                                                        smithy.SchemaExtensions
-	e_TagValue                                                           smithy.SchemaExtensions
-	e_TeamChannelConfigurationsList                                      smithy.SchemaExtensions
-	e_TeamChannelConfigurationsList_member                               smithy.SchemaExtensions
-	e_TeamName                                                           smithy.SchemaExtensions
-	eTeamsChannelConfiguration                                           smithy.SchemaExtensions
-	eTeamsChannelConfiguration_ChannelId                                 smithy.SchemaExtensions
-	eTeamsChannelConfiguration_ChannelName                               smithy.SchemaExtensions
-	eTeamsChannelConfiguration_TeamId                                    smithy.SchemaExtensions
-	eTeamsChannelConfiguration_TeamName                                  smithy.SchemaExtensions
-	eTeamsChannelConfiguration_TenantId                                  smithy.SchemaExtensions
-	eTeamsChannelConfiguration_ChatConfigurationArn                      smithy.SchemaExtensions
-	eTeamsChannelConfiguration_IamRoleArn                                smithy.SchemaExtensions
-	eTeamsChannelConfiguration_SnsTopicArns                              smithy.SchemaExtensions
-	eTeamsChannelConfiguration_ConfigurationName                         smithy.SchemaExtensions
-	eTeamsChannelConfiguration_LoggingLevel                              smithy.SchemaExtensions
-	eTeamsChannelConfiguration_GuardrailPolicyArns                       smithy.SchemaExtensions
-	eTeamsChannelConfiguration_UserAuthorizationRequired                 smithy.SchemaExtensions
-	eTeamsChannelConfiguration_Tags                                      smithy.SchemaExtensions
-	eTeamsChannelConfiguration_State                                     smithy.SchemaExtensions
-	eTeamsChannelConfiguration_StateReason                               smithy.SchemaExtensions
-	e_TeamsChannelId                                                     smithy.SchemaExtensions
-	e_TeamsChannelName                                                   smithy.SchemaExtensions
-	e_TeamsUserIdentitiesList                                            smithy.SchemaExtensions
-	e_TeamsUserIdentitiesList_member                                     smithy.SchemaExtensions
-	eTeamsUserIdentity                                                   smithy.SchemaExtensions
-	eTeamsUserIdentity_IamRoleArn                                        smithy.SchemaExtensions
-	eTeamsUserIdentity_ChatConfigurationArn                              smithy.SchemaExtensions
-	eTeamsUserIdentity_TeamId                                            smithy.SchemaExtensions
-	eTeamsUserIdentity_UserId                                            smithy.SchemaExtensions
-	eTeamsUserIdentity_AwsUserIdentity                                   smithy.SchemaExtensions
-	eTeamsUserIdentity_TeamsChannelId                                    smithy.SchemaExtensions
-	eTeamsUserIdentity_TeamsTenantId                                     smithy.SchemaExtensions
-	eTooManyTagsException                                                smithy.SchemaExtensions
-	eTooManyTagsException_message                                        smithy.SchemaExtensions
-	eUnauthorizedException                                               smithy.SchemaExtensions
-	eUnauthorizedException_message                                       smithy.SchemaExtensions
-	eUpdateAccountPreferencesException                                   smithy.SchemaExtensions
-	eUpdateAccountPreferencesException_Message                           smithy.SchemaExtensions
-	eUpdateChimeWebhookConfigurationException                            smithy.SchemaExtensions
-	eUpdateChimeWebhookConfigurationException_Message                    smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationException                            smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationException_Message                    smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationException                            smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationException_Message                    smithy.SchemaExtensions
-	e_UUID                                                               smithy.SchemaExtensions
-	eAssociateToConfigurationRequest                                     smithy.SchemaExtensions
-	eAssociateToConfigurationRequest_Resource                            smithy.SchemaExtensions
-	eAssociateToConfigurationRequest_ChatConfiguration                   smithy.SchemaExtensions
-	eAssociateToConfigurationResult                                      smithy.SchemaExtensions
-	eCreateChimeWebhookConfigurationRequest                              smithy.SchemaExtensions
-	eCreateChimeWebhookConfigurationRequest_WebhookDescription           smithy.SchemaExtensions
-	eCreateChimeWebhookConfigurationRequest_WebhookUrl                   smithy.SchemaExtensions
-	eCreateChimeWebhookConfigurationRequest_SnsTopicArns                 smithy.SchemaExtensions
-	eCreateChimeWebhookConfigurationRequest_IamRoleArn                   smithy.SchemaExtensions
-	eCreateChimeWebhookConfigurationRequest_ConfigurationName            smithy.SchemaExtensions
-	eCreateChimeWebhookConfigurationRequest_LoggingLevel                 smithy.SchemaExtensions
-	eCreateChimeWebhookConfigurationRequest_Tags                         smithy.SchemaExtensions
-	eCreateChimeWebhookConfigurationResult                               smithy.SchemaExtensions
-	eCreateChimeWebhookConfigurationResult_WebhookConfiguration          smithy.SchemaExtensions
-	eCreateCustomActionRequest                                           smithy.SchemaExtensions
-	eCreateCustomActionRequest_Definition                                smithy.SchemaExtensions
-	eCreateCustomActionRequest_AliasName                                 smithy.SchemaExtensions
-	eCreateCustomActionRequest_Attachments                               smithy.SchemaExtensions
-	eCreateCustomActionRequest_Tags                                      smithy.SchemaExtensions
-	eCreateCustomActionRequest_ClientToken                               smithy.SchemaExtensions
-	eCreateCustomActionRequest_ActionName                                smithy.SchemaExtensions
-	eCreateCustomActionResult                                            smithy.SchemaExtensions
-	eCreateCustomActionResult_CustomActionArn                            smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest                              smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest_ChannelId                    smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest_ChannelName                  smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest_TeamId                       smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest_TeamName                     smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest_TenantId                     smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest_SnsTopicArns                 smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest_IamRoleArn                   smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest_ConfigurationName            smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest_LoggingLevel                 smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest_GuardrailPolicyArns          smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest_UserAuthorizationRequired    smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationRequest_Tags                         smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationResult                               smithy.SchemaExtensions
-	eCreateTeamsChannelConfigurationResult_ChannelConfiguration          smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest                              smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_SlackTeamId                  smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_SlackChannelId               smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_SlackChannelName             smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_SnsTopicArns                 smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_IamRoleArn                   smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_ConfigurationName            smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_LoggingLevel                 smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_GuardrailPolicyArns          smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_UserAuthorizationRequired    smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationRequest_Tags                         smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationResult                               smithy.SchemaExtensions
-	eCreateSlackChannelConfigurationResult_ChannelConfiguration          smithy.SchemaExtensions
-	eDeleteChimeWebhookConfigurationRequest                              smithy.SchemaExtensions
-	eDeleteChimeWebhookConfigurationRequest_ChatConfigurationArn         smithy.SchemaExtensions
-	eDeleteChimeWebhookConfigurationResult                               smithy.SchemaExtensions
-	eDeleteCustomActionRequest                                           smithy.SchemaExtensions
-	eDeleteCustomActionRequest_CustomActionArn                           smithy.SchemaExtensions
-	eDeleteCustomActionResult                                            smithy.SchemaExtensions
-	eDeleteTeamsChannelConfigurationRequest                              smithy.SchemaExtensions
-	eDeleteTeamsChannelConfigurationRequest_ChatConfigurationArn         smithy.SchemaExtensions
-	eDeleteTeamsChannelConfigurationResult                               smithy.SchemaExtensions
-	eDeleteTeamsConfiguredTeamRequest                                    smithy.SchemaExtensions
-	eDeleteTeamsConfiguredTeamRequest_TeamId                             smithy.SchemaExtensions
-	eDeleteTeamsConfiguredTeamResult                                     smithy.SchemaExtensions
-	eDeleteMicrosoftTeamsUserIdentityRequest                             smithy.SchemaExtensions
-	eDeleteMicrosoftTeamsUserIdentityRequest_ChatConfigurationArn        smithy.SchemaExtensions
-	eDeleteMicrosoftTeamsUserIdentityRequest_UserId                      smithy.SchemaExtensions
-	eDeleteMicrosoftTeamsUserIdentityResult                              smithy.SchemaExtensions
-	eDeleteSlackChannelConfigurationRequest                              smithy.SchemaExtensions
-	eDeleteSlackChannelConfigurationRequest_ChatConfigurationArn         smithy.SchemaExtensions
-	eDeleteSlackChannelConfigurationResult                               smithy.SchemaExtensions
-	eDeleteSlackUserIdentityRequest                                      smithy.SchemaExtensions
-	eDeleteSlackUserIdentityRequest_ChatConfigurationArn                 smithy.SchemaExtensions
-	eDeleteSlackUserIdentityRequest_SlackTeamId                          smithy.SchemaExtensions
-	eDeleteSlackUserIdentityRequest_SlackUserId                          smithy.SchemaExtensions
-	eDeleteSlackUserIdentityResult                                       smithy.SchemaExtensions
-	eDeleteSlackWorkspaceAuthorizationRequest                            smithy.SchemaExtensions
-	eDeleteSlackWorkspaceAuthorizationRequest_SlackTeamId                smithy.SchemaExtensions
-	eDeleteSlackWorkspaceAuthorizationResult                             smithy.SchemaExtensions
-	eDescribeChimeWebhookConfigurationsRequest                           smithy.SchemaExtensions
-	eDescribeChimeWebhookConfigurationsRequest_MaxResults                smithy.SchemaExtensions
-	eDescribeChimeWebhookConfigurationsRequest_NextToken                 smithy.SchemaExtensions
-	eDescribeChimeWebhookConfigurationsRequest_ChatConfigurationArn      smithy.SchemaExtensions
-	eDescribeChimeWebhookConfigurationsResult                            smithy.SchemaExtensions
-	eDescribeChimeWebhookConfigurationsResult_NextToken                  smithy.SchemaExtensions
-	eDescribeChimeWebhookConfigurationsResult_WebhookConfigurations      smithy.SchemaExtensions
-	eDescribeSlackChannelConfigurationsRequest                           smithy.SchemaExtensions
-	eDescribeSlackChannelConfigurationsRequest_MaxResults                smithy.SchemaExtensions
-	eDescribeSlackChannelConfigurationsRequest_NextToken                 smithy.SchemaExtensions
-	eDescribeSlackChannelConfigurationsRequest_ChatConfigurationArn      smithy.SchemaExtensions
-	eDescribeSlackChannelConfigurationsResult                            smithy.SchemaExtensions
-	eDescribeSlackChannelConfigurationsResult_NextToken                  smithy.SchemaExtensions
-	eDescribeSlackChannelConfigurationsResult_SlackChannelConfigurations smithy.SchemaExtensions
-	eDescribeSlackUserIdentitiesRequest                                  smithy.SchemaExtensions
-	eDescribeSlackUserIdentitiesRequest_ChatConfigurationArn             smithy.SchemaExtensions
-	eDescribeSlackUserIdentitiesRequest_NextToken                        smithy.SchemaExtensions
-	eDescribeSlackUserIdentitiesRequest_MaxResults                       smithy.SchemaExtensions
-	eDescribeSlackUserIdentitiesResult                                   smithy.SchemaExtensions
-	eDescribeSlackUserIdentitiesResult_SlackUserIdentities               smithy.SchemaExtensions
-	eDescribeSlackUserIdentitiesResult_NextToken                         smithy.SchemaExtensions
-	eDescribeSlackWorkspacesRequest                                      smithy.SchemaExtensions
-	eDescribeSlackWorkspacesRequest_MaxResults                           smithy.SchemaExtensions
-	eDescribeSlackWorkspacesRequest_NextToken                            smithy.SchemaExtensions
-	eDescribeSlackWorkspacesResult                                       smithy.SchemaExtensions
-	eDescribeSlackWorkspacesResult_SlackWorkspaces                       smithy.SchemaExtensions
-	eDescribeSlackWorkspacesResult_NextToken                             smithy.SchemaExtensions
-	eDisassociateFromConfigurationRequest                                smithy.SchemaExtensions
-	eDisassociateFromConfigurationRequest_Resource                       smithy.SchemaExtensions
-	eDisassociateFromConfigurationRequest_ChatConfiguration              smithy.SchemaExtensions
-	eDisassociateFromConfigurationResult                                 smithy.SchemaExtensions
-	eGetAccountPreferencesRequest                                        smithy.SchemaExtensions
-	eGetAccountPreferencesResult                                         smithy.SchemaExtensions
-	eGetAccountPreferencesResult_AccountPreferences                      smithy.SchemaExtensions
-	eGetCustomActionRequest                                              smithy.SchemaExtensions
-	eGetCustomActionRequest_CustomActionArn                              smithy.SchemaExtensions
-	eGetCustomActionResult                                               smithy.SchemaExtensions
-	eGetCustomActionResult_CustomAction                                  smithy.SchemaExtensions
-	eGetTeamsChannelConfigurationRequest                                 smithy.SchemaExtensions
-	eGetTeamsChannelConfigurationRequest_ChatConfigurationArn            smithy.SchemaExtensions
-	eGetTeamsChannelConfigurationResult                                  smithy.SchemaExtensions
-	eGetTeamsChannelConfigurationResult_ChannelConfiguration             smithy.SchemaExtensions
-	eListAssociationsRequest                                             smithy.SchemaExtensions
-	eListAssociationsRequest_ChatConfiguration                           smithy.SchemaExtensions
-	eListAssociationsRequest_MaxResults                                  smithy.SchemaExtensions
-	eListAssociationsRequest_NextToken                                   smithy.SchemaExtensions
-	eListAssociationsResult                                              smithy.SchemaExtensions
-	eListAssociationsResult_Associations                                 smithy.SchemaExtensions
-	eListAssociationsResult_NextToken                                    smithy.SchemaExtensions
-	eListCustomActionsRequest                                            smithy.SchemaExtensions
-	eListCustomActionsRequest_MaxResults                                 smithy.SchemaExtensions
-	eListCustomActionsRequest_NextToken                                  smithy.SchemaExtensions
-	eListCustomActionsResult                                             smithy.SchemaExtensions
-	eListCustomActionsResult_CustomActions                               smithy.SchemaExtensions
-	eListCustomActionsResult_NextToken                                   smithy.SchemaExtensions
-	eListTeamsChannelConfigurationsRequest                               smithy.SchemaExtensions
-	eListTeamsChannelConfigurationsRequest_MaxResults                    smithy.SchemaExtensions
-	eListTeamsChannelConfigurationsRequest_NextToken                     smithy.SchemaExtensions
-	eListTeamsChannelConfigurationsRequest_TeamId                        smithy.SchemaExtensions
-	eListTeamsChannelConfigurationsResult                                smithy.SchemaExtensions
-	eListTeamsChannelConfigurationsResult_NextToken                      smithy.SchemaExtensions
-	eListTeamsChannelConfigurationsResult_TeamChannelConfigurations      smithy.SchemaExtensions
-	eListMicrosoftTeamsConfiguredTeamsRequest                            smithy.SchemaExtensions
-	eListMicrosoftTeamsConfiguredTeamsRequest_MaxResults                 smithy.SchemaExtensions
-	eListMicrosoftTeamsConfiguredTeamsRequest_NextToken                  smithy.SchemaExtensions
-	eListMicrosoftTeamsConfiguredTeamsResult                             smithy.SchemaExtensions
-	eListMicrosoftTeamsConfiguredTeamsResult_ConfiguredTeams             smithy.SchemaExtensions
-	eListMicrosoftTeamsConfiguredTeamsResult_NextToken                   smithy.SchemaExtensions
-	eListMicrosoftTeamsUserIdentitiesRequest                             smithy.SchemaExtensions
-	eListMicrosoftTeamsUserIdentitiesRequest_ChatConfigurationArn        smithy.SchemaExtensions
-	eListMicrosoftTeamsUserIdentitiesRequest_NextToken                   smithy.SchemaExtensions
-	eListMicrosoftTeamsUserIdentitiesRequest_MaxResults                  smithy.SchemaExtensions
-	eListMicrosoftTeamsUserIdentitiesResult                              smithy.SchemaExtensions
-	eListMicrosoftTeamsUserIdentitiesResult_TeamsUserIdentities          smithy.SchemaExtensions
-	eListMicrosoftTeamsUserIdentitiesResult_NextToken                    smithy.SchemaExtensions
-	eListTagsForResourceRequest                                          smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceARN                              smithy.SchemaExtensions
-	eListTagsForResourceResponse                                         smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                    smithy.SchemaExtensions
-	eTagResourceRequest                                                  smithy.SchemaExtensions
-	eTagResourceRequest_ResourceARN                                      smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                             smithy.SchemaExtensions
-	eTagResourceResponse                                                 smithy.SchemaExtensions
-	eUntagResourceRequest                                                smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceARN                                    smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                        smithy.SchemaExtensions
-	eUntagResourceResponse                                               smithy.SchemaExtensions
-	eUpdateAccountPreferencesRequest                                     smithy.SchemaExtensions
-	eUpdateAccountPreferencesRequest_UserAuthorizationRequired           smithy.SchemaExtensions
-	eUpdateAccountPreferencesRequest_TrainingDataCollectionEnabled       smithy.SchemaExtensions
-	eUpdateAccountPreferencesResult                                      smithy.SchemaExtensions
-	eUpdateAccountPreferencesResult_AccountPreferences                   smithy.SchemaExtensions
-	eUpdateChimeWebhookConfigurationRequest                              smithy.SchemaExtensions
-	eUpdateChimeWebhookConfigurationRequest_ChatConfigurationArn         smithy.SchemaExtensions
-	eUpdateChimeWebhookConfigurationRequest_WebhookDescription           smithy.SchemaExtensions
-	eUpdateChimeWebhookConfigurationRequest_WebhookUrl                   smithy.SchemaExtensions
-	eUpdateChimeWebhookConfigurationRequest_SnsTopicArns                 smithy.SchemaExtensions
-	eUpdateChimeWebhookConfigurationRequest_IamRoleArn                   smithy.SchemaExtensions
-	eUpdateChimeWebhookConfigurationRequest_LoggingLevel                 smithy.SchemaExtensions
-	eUpdateChimeWebhookConfigurationResult                               smithy.SchemaExtensions
-	eUpdateChimeWebhookConfigurationResult_WebhookConfiguration          smithy.SchemaExtensions
-	eUpdateCustomActionRequest                                           smithy.SchemaExtensions
-	eUpdateCustomActionRequest_CustomActionArn                           smithy.SchemaExtensions
-	eUpdateCustomActionRequest_Definition                                smithy.SchemaExtensions
-	eUpdateCustomActionRequest_AliasName                                 smithy.SchemaExtensions
-	eUpdateCustomActionRequest_Attachments                               smithy.SchemaExtensions
-	eUpdateCustomActionResult                                            smithy.SchemaExtensions
-	eUpdateCustomActionResult_CustomActionArn                            smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationRequest                              smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationRequest_ChatConfigurationArn         smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationRequest_ChannelId                    smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationRequest_ChannelName                  smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationRequest_SnsTopicArns                 smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationRequest_IamRoleArn                   smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationRequest_LoggingLevel                 smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationRequest_GuardrailPolicyArns          smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationRequest_UserAuthorizationRequired    smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationResult                               smithy.SchemaExtensions
-	eUpdateTeamsChannelConfigurationResult_ChannelConfiguration          smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest                              smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_ChatConfigurationArn         smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_SlackChannelId               smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_SlackChannelName             smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_SnsTopicArns                 smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_IamRoleArn                   smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_LoggingLevel                 smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_GuardrailPolicyArns          smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationRequest_UserAuthorizationRequired    smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationResult                               smithy.SchemaExtensions
-	eUpdateSlackChannelConfigurationResult_ChannelConfiguration          smithy.SchemaExtensions
+const ns = "com.amazonaws.chatbot"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iAssociateToConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "AssociateToConfiguration"}
-	iCreateChimeWebhookConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateChimeWebhookConfiguration"}
-	iCreateCustomAction                          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateCustomAction"}
-	iCreateMicrosoftTeamsChannelConfiguration    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateMicrosoftTeamsChannelConfiguration"}
-	iCreateSlackChannelConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateSlackChannelConfiguration"}
-	iDeleteChimeWebhookConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteChimeWebhookConfiguration"}
-	iDeleteCustomAction                          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteCustomAction"}
-	iDeleteMicrosoftTeamsChannelConfiguration    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteMicrosoftTeamsChannelConfiguration"}
-	iDeleteMicrosoftTeamsConfiguredTeam          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteMicrosoftTeamsConfiguredTeam"}
-	iDeleteMicrosoftTeamsUserIdentity            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteMicrosoftTeamsUserIdentity"}
-	iDeleteSlackChannelConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteSlackChannelConfiguration"}
-	iDeleteSlackUserIdentity                     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteSlackUserIdentity"}
-	iDeleteSlackWorkspaceAuthorization           = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteSlackWorkspaceAuthorization"}
-	iDescribeChimeWebhookConfigurations          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeChimeWebhookConfigurations"}
-	iDescribeSlackChannelConfigurations          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeSlackChannelConfigurations"}
-	iDescribeSlackUserIdentities                 = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeSlackUserIdentities"}
-	iDescribeSlackWorkspaces                     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeSlackWorkspaces"}
-	iDisassociateFromConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DisassociateFromConfiguration"}
-	iGetAccountPreferences                       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GetAccountPreferences"}
-	iGetCustomAction                             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GetCustomAction"}
-	iGetMicrosoftTeamsChannelConfiguration       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GetMicrosoftTeamsChannelConfiguration"}
-	iListAssociations                            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListAssociations"}
-	iListCustomActions                           = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListCustomActions"}
-	iListMicrosoftTeamsChannelConfigurations     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListMicrosoftTeamsChannelConfigurations"}
-	iListMicrosoftTeamsConfiguredTeams           = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListMicrosoftTeamsConfiguredTeams"}
-	iListMicrosoftTeamsUserIdentities            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListMicrosoftTeamsUserIdentities"}
-	iListTagsForResource                         = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListTagsForResource"}
-	iTagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TagResource"}
-	iUntagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UntagResource"}
-	iUpdateAccountPreferences                    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateAccountPreferences"}
-	iUpdateChimeWebhookConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateChimeWebhookConfiguration"}
-	iUpdateCustomAction                          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateCustomAction"}
-	iUpdateMicrosoftTeamsChannelConfiguration    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateMicrosoftTeamsChannelConfiguration"}
-	iUpdateSlackChannelConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateSlackChannelConfiguration"}
-	i_WheatleyOrchestration_20171011             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "WheatleyOrchestration_20171011"}
-	iAccountPreferences                          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "AccountPreferences"}
-	i_AmazonResourceName                         = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "AmazonResourceName"}
-	i_Arn                                        = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "Arn"}
-	i_AssociationList                            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "AssociationList"}
-	iAssociationListing                          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "AssociationListing"}
-	i_AwsUserIdentity                            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "AwsUserIdentity"}
-	i_BooleanAccountPreference                   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "BooleanAccountPreference"}
-	i_ChatConfigurationArn                       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ChatConfigurationArn"}
-	iChimeWebhookConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ChimeWebhookConfiguration"}
-	i_ChimeWebhookConfigurationList              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ChimeWebhookConfigurationList"}
-	i_ChimeWebhookDescription                    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ChimeWebhookDescription"}
-	i_ChimeWebhookUrl                            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ChimeWebhookUrl"}
-	i_ClientToken                                = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ClientToken"}
-	i_ConfigurationName                          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ConfigurationName"}
-	iConfiguredTeam                              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ConfiguredTeam"}
-	i_ConfiguredTeamsList                        = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ConfiguredTeamsList"}
-	iConflictException                           = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ConflictException"}
-	iCreateChimeWebhookConfigurationException    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateChimeWebhookConfigurationException"}
-	iCreateSlackChannelConfigurationException    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateSlackChannelConfigurationException"}
-	iCreateTeamsChannelConfigurationException    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateTeamsChannelConfigurationException"}
-	iCustomAction                                = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomAction"}
-	i_CustomActionAliasName                      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionAliasName"}
-	i_CustomActionArn                            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionArn"}
-	i_CustomActionArnList                        = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionArnList"}
-	iCustomActionAttachment                      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionAttachment"}
-	iCustomActionAttachmentCriteria              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionAttachmentCriteria"}
-	i_CustomActionAttachmentCriteriaList         = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionAttachmentCriteriaList"}
-	iCustomActionAttachmentCriteriaOperator      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionAttachmentCriteriaOperator"}
-	i_CustomActionAttachmentList                 = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionAttachmentList"}
-	i_CustomActionAttachmentNotificationType     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionAttachmentNotificationType"}
-	i_CustomActionAttachmentVariables            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionAttachmentVariables"}
-	i_CustomActionButtonText                     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionButtonText"}
-	iCustomActionDefinition                      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionDefinition"}
-	i_CustomActionName                           = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomActionName"}
-	i_CustomerCwLogLevel                         = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CustomerCwLogLevel"}
-	iDeleteChimeWebhookConfigurationException    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteChimeWebhookConfigurationException"}
-	iDeleteMicrosoftTeamsUserIdentityException   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteMicrosoftTeamsUserIdentityException"}
-	iDeleteSlackChannelConfigurationException    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteSlackChannelConfigurationException"}
-	iDeleteSlackUserIdentityException            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteSlackUserIdentityException"}
-	iDeleteSlackWorkspaceAuthorizationFault      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteSlackWorkspaceAuthorizationFault"}
-	iDeleteTeamsChannelConfigurationException    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteTeamsChannelConfigurationException"}
-	iDeleteTeamsConfiguredTeamException          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteTeamsConfiguredTeamException"}
-	iDescribeChimeWebhookConfigurationsException = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeChimeWebhookConfigurationsException"}
-	iDescribeSlackChannelConfigurationsException = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeSlackChannelConfigurationsException"}
-	iDescribeSlackUserIdentitiesException        = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeSlackUserIdentitiesException"}
-	iDescribeSlackWorkspacesException            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeSlackWorkspacesException"}
-	i_ErrorMessage                               = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ErrorMessage"}
-	iGetAccountPreferencesException              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GetAccountPreferencesException"}
-	iGetTeamsChannelConfigurationException       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GetTeamsChannelConfigurationException"}
-	i_GuardrailPolicyArn                         = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GuardrailPolicyArn"}
-	i_GuardrailPolicyArnList                     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GuardrailPolicyArnList"}
-	iInternalServiceError                        = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "InternalServiceError"}
-	iInvalidParameterException                   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "InvalidParameterException"}
-	iInvalidRequestException                     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "InvalidRequestException"}
-	iLimitExceededException                      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "LimitExceededException"}
-	iListMicrosoftTeamsConfiguredTeamsException  = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListMicrosoftTeamsConfiguredTeamsException"}
-	iListMicrosoftTeamsUserIdentitiesException   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListMicrosoftTeamsUserIdentitiesException"}
-	iListTeamsChannelConfigurationsException     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListTeamsChannelConfigurationsException"}
-	i_MaxResults                                 = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "MaxResults"}
-	i_PaginationToken                            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "PaginationToken"}
-	i_ResourceIdentifier                         = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ResourceIdentifier"}
-	iResourceNotFoundException                   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ResourceNotFoundException"}
-	i_ResourceState                              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ResourceState"}
-	iServiceUnavailableException                 = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ServiceUnavailableException"}
-	iSlackChannelConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "SlackChannelConfiguration"}
-	i_SlackChannelConfigurationList              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "SlackChannelConfigurationList"}
-	i_SlackChannelDisplayName                    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "SlackChannelDisplayName"}
-	i_SlackChannelId                             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "SlackChannelId"}
-	i_SlackTeamId                                = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "SlackTeamId"}
-	i_SlackTeamName                              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "SlackTeamName"}
-	i_SlackUserId                                = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "SlackUserId"}
-	i_SlackUserIdentitiesList                    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "SlackUserIdentitiesList"}
-	iSlackUserIdentity                           = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "SlackUserIdentity"}
-	iSlackWorkspace                              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "SlackWorkspace"}
-	i_SlackWorkspacesList                        = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "SlackWorkspacesList"}
-	i_SnsTopicArnList                            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "SnsTopicArnList"}
-	i_String                                     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "String"}
-	iTag                                         = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "Tag"}
-	i_TagKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TagKey"}
-	i_TagKeyList                                 = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TagKeyList"}
-	i_TagList                                    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TagList"}
-	i_Tags                                       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "Tags"}
-	i_TagValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TagValue"}
-	i_TeamChannelConfigurationsList              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TeamChannelConfigurationsList"}
-	i_TeamName                                   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TeamName"}
-	iTeamsChannelConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TeamsChannelConfiguration"}
-	i_TeamsChannelId                             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TeamsChannelId"}
-	i_TeamsChannelName                           = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TeamsChannelName"}
-	i_TeamsUserIdentitiesList                    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TeamsUserIdentitiesList"}
-	iTeamsUserIdentity                           = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TeamsUserIdentity"}
-	iTooManyTagsException                        = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TooManyTagsException"}
-	iUnauthorizedException                       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UnauthorizedException"}
-	iUpdateAccountPreferencesException           = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateAccountPreferencesException"}
-	iUpdateChimeWebhookConfigurationException    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateChimeWebhookConfigurationException"}
-	iUpdateSlackChannelConfigurationException    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateSlackChannelConfigurationException"}
-	iUpdateTeamsChannelConfigurationException    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateTeamsChannelConfigurationException"}
-	i_UUID                                       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UUID"}
-	iAssociateToConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "AssociateToConfigurationRequest"}
-	iAssociateToConfigurationResult              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "AssociateToConfigurationResult"}
-	iCreateChimeWebhookConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateChimeWebhookConfigurationRequest"}
-	iCreateChimeWebhookConfigurationResult       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateChimeWebhookConfigurationResult"}
-	iCreateCustomActionRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateCustomActionRequest"}
-	iCreateCustomActionResult                    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateCustomActionResult"}
-	iCreateTeamsChannelConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateTeamsChannelConfigurationRequest"}
-	iCreateTeamsChannelConfigurationResult       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateTeamsChannelConfigurationResult"}
-	iCreateSlackChannelConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateSlackChannelConfigurationRequest"}
-	iCreateSlackChannelConfigurationResult       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "CreateSlackChannelConfigurationResult"}
-	iDeleteChimeWebhookConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteChimeWebhookConfigurationRequest"}
-	iDeleteChimeWebhookConfigurationResult       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteChimeWebhookConfigurationResult"}
-	iDeleteCustomActionRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteCustomActionRequest"}
-	iDeleteCustomActionResult                    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteCustomActionResult"}
-	iDeleteTeamsChannelConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteTeamsChannelConfigurationRequest"}
-	iDeleteTeamsChannelConfigurationResult       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteTeamsChannelConfigurationResult"}
-	iDeleteTeamsConfiguredTeamRequest            = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteTeamsConfiguredTeamRequest"}
-	iDeleteTeamsConfiguredTeamResult             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteTeamsConfiguredTeamResult"}
-	iDeleteMicrosoftTeamsUserIdentityRequest     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteMicrosoftTeamsUserIdentityRequest"}
-	iDeleteMicrosoftTeamsUserIdentityResult      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteMicrosoftTeamsUserIdentityResult"}
-	iDeleteSlackChannelConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteSlackChannelConfigurationRequest"}
-	iDeleteSlackChannelConfigurationResult       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteSlackChannelConfigurationResult"}
-	iDeleteSlackUserIdentityRequest              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteSlackUserIdentityRequest"}
-	iDeleteSlackUserIdentityResult               = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteSlackUserIdentityResult"}
-	iDeleteSlackWorkspaceAuthorizationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteSlackWorkspaceAuthorizationRequest"}
-	iDeleteSlackWorkspaceAuthorizationResult     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DeleteSlackWorkspaceAuthorizationResult"}
-	iDescribeChimeWebhookConfigurationsRequest   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeChimeWebhookConfigurationsRequest"}
-	iDescribeChimeWebhookConfigurationsResult    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeChimeWebhookConfigurationsResult"}
-	iDescribeSlackChannelConfigurationsRequest   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeSlackChannelConfigurationsRequest"}
-	iDescribeSlackChannelConfigurationsResult    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeSlackChannelConfigurationsResult"}
-	iDescribeSlackUserIdentitiesRequest          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeSlackUserIdentitiesRequest"}
-	iDescribeSlackUserIdentitiesResult           = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeSlackUserIdentitiesResult"}
-	iDescribeSlackWorkspacesRequest              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeSlackWorkspacesRequest"}
-	iDescribeSlackWorkspacesResult               = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DescribeSlackWorkspacesResult"}
-	iDisassociateFromConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DisassociateFromConfigurationRequest"}
-	iDisassociateFromConfigurationResult         = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "DisassociateFromConfigurationResult"}
-	iGetAccountPreferencesRequest                = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GetAccountPreferencesRequest"}
-	iGetAccountPreferencesResult                 = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GetAccountPreferencesResult"}
-	iGetCustomActionRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GetCustomActionRequest"}
-	iGetCustomActionResult                       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GetCustomActionResult"}
-	iGetTeamsChannelConfigurationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GetTeamsChannelConfigurationRequest"}
-	iGetTeamsChannelConfigurationResult          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "GetTeamsChannelConfigurationResult"}
-	iListAssociationsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListAssociationsRequest"}
-	iListAssociationsResult                      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListAssociationsResult"}
-	iListCustomActionsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListCustomActionsRequest"}
-	iListCustomActionsResult                     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListCustomActionsResult"}
-	iListTeamsChannelConfigurationsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListTeamsChannelConfigurationsRequest"}
-	iListTeamsChannelConfigurationsResult        = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListTeamsChannelConfigurationsResult"}
-	iListMicrosoftTeamsConfiguredTeamsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListMicrosoftTeamsConfiguredTeamsRequest"}
-	iListMicrosoftTeamsConfiguredTeamsResult     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListMicrosoftTeamsConfiguredTeamsResult"}
-	iListMicrosoftTeamsUserIdentitiesRequest     = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListMicrosoftTeamsUserIdentitiesRequest"}
-	iListMicrosoftTeamsUserIdentitiesResult      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListMicrosoftTeamsUserIdentitiesResult"}
-	iListTagsForResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "ListTagsForResourceResponse"}
-	iTagResourceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TagResourceRequest"}
-	iTagResourceResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "TagResourceResponse"}
-	iUntagResourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UntagResourceResponse"}
-	iUpdateAccountPreferencesRequest             = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateAccountPreferencesRequest"}
-	iUpdateAccountPreferencesResult              = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateAccountPreferencesResult"}
-	iUpdateChimeWebhookConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateChimeWebhookConfigurationRequest"}
-	iUpdateChimeWebhookConfigurationResult       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateChimeWebhookConfigurationResult"}
-	iUpdateCustomActionRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateCustomActionRequest"}
-	iUpdateCustomActionResult                    = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateCustomActionResult"}
-	iUpdateTeamsChannelConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateTeamsChannelConfigurationRequest"}
-	iUpdateTeamsChannelConfigurationResult       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateTeamsChannelConfigurationResult"}
-	iUpdateSlackChannelConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateSlackChannelConfigurationRequest"}
-	iUpdateSlackChannelConfigurationResult       = smithy.ShapeName{Namespace: "com.amazonaws.chatbot", Name: "UpdateSlackChannelConfigurationResult"}
-	pString                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eljOL,
+	e3Ccc,
+	e34fS,
+	ehfYM,
+	eAYC1,
+	esgNc,
+	eNPWO,
+	ecsnh,
+	e97kj,
+	eaBOf,
+	eu9NY,
+	eJLg1,
+	eJMpd,
+	ejAuP,
+	e1SHH,
+	e9YiV,
+	eO9U5,
+	eqard,
+	eyGhL,
+	eof8L,
+	eaxRM,
+	e9YjX,
+	ee9mW,
+	e7r45,
+	eRxL0,
+	ekGsT,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	e5mTW,
+	eFd4b,
+	euV2p,
+	eBYgA,
+	eAR1h,
+	eYTnC,
+	ezRVD, e4Hm5, e8ILa,
+	e5dau,
+	ec9eP,
+	eQpJI, eeXSC,
+	egmRe, eAwT2,
+	eEypR,
+	eiRal,
+	eWGiw,
+	egIKP, ebdyv, eaoig, eiFyN, eCYe2, e3TDH, eMUYW, eDv8Z, eapzi, eDKaZ,
+	eMxXQ, eOJe6,
+	e8W8i,
+	ekU5z,
+	eMQq9,
+	eVn2J,
+	ehDDz, e23Og, eXu2o, e503s, ejbp7, ep1rM,
+	eM6j1, eEAlW,
+	erXRE, eXdI4,
+	etih4, eVWaj,
+	eJCaS, e62Se,
+	ewvV9, eotLs,
+	eYfdY, eM4zh, eu4nD, eV77v, ewk9e, ekifb,
+	eIkBu,
+	edKic,
+	eWwUO, esUuG,
+	eJbRV, e9GzF, eGr12, eIgxG, eQOEr,
+	etA3Q, euioU, emHfg, ekLU2,
+	e4kRZ, eowjI,
+	eFHRc, e3r45, enaPW,
+	ekluv, ehJlX,
+	e3UgU,
+	eLGH1, ew2C1, eY3fl,
+	eLtrF,
+	eLLm2, e4EeG,
+	eKTyq,
+	epUM1,
+	eKWwP, eeNSG,
+	eheAF, elT7y,
+	eZLdR, eCesB,
+	eVebn, efvUu,
+	e92v1, euhxM,
+	eQVe8, epy83,
+	etohb, euwpx,
+	ern9W, eU4kS,
+	edHzl, eIceS,
+	ezJ2Q, eGyBe,
+	e7FAz, e2O0N,
+	euPT3,
+	eJSyv, eziYu,
+	eMh66, eNEgg,
+	e4sdJ,
+	eGKeS, ehPNo,
+	eZjCX, eQ7j7,
+	eYGNY, e0pch,
+	eZR0K, eqwdQ,
+	eeC8n, ejZ9s,
+	eOhWi, eSYhb,
+	eVpTu, eY6QF,
+	ecESv, eLLbk,
+	eXYwW,
+	eMfLZ,
+	ePXC9,
+	evunP, eYgrR,
+	etRPJ,
+	eywKk, elNco,
+	eijrI, eZCK3, eJN5w, enIRc, es7PZ, e59Dr, eSdMv, eJRah, esAhW, eZvHL, efOiV, eYpYH, e1S2J, eWQpN, eqzjT,
+	eVpBn, eIHDN,
+	ej2XF,
+	ets0e,
+	eGUwO,
+	e4Stl,
+	ey1wQ,
+	ed7wB, eATfT,
+	ePy4R, eA6WR, e1fVK, egl2z, ehHUo, ewmLw,
+	emgfR, e3lf8, eG2Zp, e93w1, efZKd,
+	eZ56Q, eSIED,
+	easbK, ezVkH,
+	eLdlk,
+	e40B7, e0QEC, eJ5xh,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eoKcR, egBAt,
+	eH8rv,
+	eOo4I, e8M3G,
+	e9cHN,
+	eMyE7, eT7RV, eMwgo, e4kPz, e3RwT, e07Hv, eRIMC, eLbKr, esXs6, e99zv, e0jw5, el9XI, eEiQ4, ePUsW, elcdG, ewA7w,
+	e0LKp,
+	enwu1,
+	eYQNR, eryQf,
+	eVdnY, eiLD6, ednDk, edFNW, e7JBL, e9a1a, ev9ne, ehlGg,
+	eMPOC, ej1Vo,
+	eZNCy, e0Bcp,
+	e9PW9, eTbsz,
+	e21VW, ehItf,
+	eggvA, enJNX,
+	eb5dq, ehh8e,
+	eInXU,
+	eLedQ, eHiYs, ed6LT,
+	ePw5R,
+	e8jJm, ejx0b, ej01O, eoj9s, ewl2F, ewC63, e5i1K, e8EOv,
+	eDnLu, eQkDj,
+	eSTp1, eZ2Dy, e1tuY, eXqKz, e7MHh, eENjp, en2cz,
+	eZvHM, e17xH,
+	ek9n6, ei8CS, eUTNA, e5OIV, eKg0m, eFy60, eptcD, eGUi6, epSlo, ed5Ud, elzk7, eOt3H, ej7yo,
+	exNKI, eRTVM,
+	ejykk, eFL6s, eSXr7, e9P9h, eApsm, e2prt, e09Jo, eVvLC, eCWNa, e6O9q, edTOz,
+	ebq6J, eVuoE,
+	ekcpg, erq9m,
+	eLg7a,
+	e8yFw, eseNP,
+	e51hb,
+	eYg2S, eO0QJ,
+	eZ7Zd,
+	euLgR, eoOKD,
+	efAKQ,
+	eFxh9, enbVQ, eT9gJ,
+	edYhc,
+	e7BJj, eqDnA,
+	eudSS,
+	e1So2, ex1Qj, elnld, eBsil,
+	ernUn,
+	eo0Up, ee3XQ,
+	eDh79,
+	eLdJ8, eCIqI, eJilz, eSMMd,
+	ebjAn, eOEbW, emLLm,
+	evN1h, exDFZ, evt95, eCNFz,
+	emS54, e88PI, eHt1x,
+	ek0Oe, enzEy, exHPD, e0Cjt,
+	eFiyT, eJk5Q, e7lbz,
+	eKEk1, eLLab, e1sIh,
+	e4XXZ, easoS, eJMSd,
+	e23aW, eWc2Z, e7lWA,
+	eRWHq,
+	ePutJ,
+	eRyU5, eRx2I,
+	ez7z6, eHu8e,
+	eRV0r, eE82n,
+	efIg0, eN8ti,
+	ehnxw, exDKS,
+	eJKxG, e6kEl, evX2V, erfr3,
+	eNgYf, eCwMd, e7sij,
+	emqRF, edETQ, e1m1n,
+	eLtRw, eKhNb, eKmkm,
+	eqfci, e58vX, el2sl, eMPE8,
+	e7Dg7, e4qGJ, eQLBe,
+	eSELL, e22nv, eGVhq,
+	e8umX, ezZiE, eb1JH,
+	e3UdW, elnQt, ewm1M, elL4M,
+	ei3wk, eUbsY, eaPto,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	eiihS, ejiQE, eyvxv,
+	etys8, eGlOA,
+	eovf7, eSnAl, ekXFe, eI0sG, eiZfk, ePxkw, eS3tC,
+	e5LTo, eXzAC,
+	eMu1v, ezsy6, eBErC, etIzc, e4xPX,
+	euHrm, eyJdp,
+	eq36t, eYQRT, ecld8, eLLmS, e3v7J, en0Fp, efCtB, elsQS, e00Qt,
+	eQI8L, e15vL,
+	eDtU2, eBhg2, efvcV, eZYoI, espi8, eW7OP, eFoyY, eJypT, e51IY,
+	eQggc, e42Ip smithy.SchemaExtensions
+
+var iljOL = n("AssociateToConfiguration")
+var i3Ccc = n("CreateChimeWebhookConfiguration")
+var i34fS = n("CreateCustomAction")
+var ihfYM = n("CreateMicrosoftTeamsChannelConfiguration")
+var iAYC1 = n("CreateSlackChannelConfiguration")
+var isgNc = n("DeleteChimeWebhookConfiguration")
+var iNPWO = n("DeleteCustomAction")
+var icsnh = n("DeleteMicrosoftTeamsChannelConfiguration")
+var i97kj = n("DeleteMicrosoftTeamsConfiguredTeam")
+var iaBOf = n("DeleteMicrosoftTeamsUserIdentity")
+var iu9NY = n("DeleteSlackChannelConfiguration")
+var iJLg1 = n("DeleteSlackUserIdentity")
+var iJMpd = n("DeleteSlackWorkspaceAuthorization")
+var ijAuP = n("DescribeChimeWebhookConfigurations")
+var i1SHH = n("DescribeSlackChannelConfigurations")
+var i9YiV = n("DescribeSlackUserIdentities")
+var iO9U5 = n("DescribeSlackWorkspaces")
+var iqard = n("DisassociateFromConfiguration")
+var iyGhL = n("GetAccountPreferences")
+var iof8L = n("GetCustomAction")
+var iaxRM = n("GetMicrosoftTeamsChannelConfiguration")
+var i9YjX = n("ListAssociations")
+var ie9mW = n("ListCustomActions")
+var i7r45 = n("ListMicrosoftTeamsChannelConfigurations")
+var iRxL0 = n("ListMicrosoftTeamsConfiguredTeams")
+var ikGsT = n("ListMicrosoftTeamsUserIdentities")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i5mTW = n("UpdateAccountPreferences")
+var iFd4b = n("UpdateChimeWebhookConfiguration")
+var iuV2p = n("UpdateCustomAction")
+var iBYgA = n("UpdateMicrosoftTeamsChannelConfiguration")
+var iAR1h = n("UpdateSlackChannelConfiguration")
+var iYTnC = n("WheatleyOrchestration_20171011")
+var izRVD = n("AccountPreferences")
+var i5dau = n("AmazonResourceName")
+var ic9eP = n("Arn")
+var iQpJI = n("AssociationList")
+var igmRe = n("AssociationListing")
+var iEypR = n("AwsUserIdentity")
+var iiRal = n("BooleanAccountPreference")
+var iWGiw = n("ChatConfigurationArn")
+var igIKP = n("ChimeWebhookConfiguration")
+var iMxXQ = n("ChimeWebhookConfigurationList")
+var i8W8i = n("ChimeWebhookDescription")
+var ikU5z = n("ChimeWebhookUrl")
+var iMQq9 = n("ClientToken")
+var iVn2J = n("ConfigurationName")
+var ihDDz = n("ConfiguredTeam")
+var iM6j1 = n("ConfiguredTeamsList")
+var irXRE = n("ConflictException")
+var itih4 = n("CreateChimeWebhookConfigurationException")
+var iJCaS = n("CreateSlackChannelConfigurationException")
+var iwvV9 = n("CreateTeamsChannelConfigurationException")
+var iYfdY = n("CustomAction")
+var iIkBu = n("CustomActionAliasName")
+var idKic = n("CustomActionArn")
+var iWwUO = n("CustomActionArnList")
+var iJbRV = n("CustomActionAttachment")
+var itA3Q = n("CustomActionAttachmentCriteria")
+var i4kRZ = n("CustomActionAttachmentCriteriaList")
+var iFHRc = n("CustomActionAttachmentCriteriaOperator")
+var ikluv = n("CustomActionAttachmentList")
+var i3UgU = n("CustomActionAttachmentNotificationType")
+var iLGH1 = n("CustomActionAttachmentVariables")
+var iLtrF = n("CustomActionButtonText")
+var iLLm2 = n("CustomActionDefinition")
+var iKTyq = n("CustomActionName")
+var ipUM1 = n("CustomerCwLogLevel")
+var iKWwP = n("DeleteChimeWebhookConfigurationException")
+var iheAF = n("DeleteMicrosoftTeamsUserIdentityException")
+var iZLdR = n("DeleteSlackChannelConfigurationException")
+var iVebn = n("DeleteSlackUserIdentityException")
+var i92v1 = n("DeleteSlackWorkspaceAuthorizationFault")
+var iQVe8 = n("DeleteTeamsChannelConfigurationException")
+var itohb = n("DeleteTeamsConfiguredTeamException")
+var irn9W = n("DescribeChimeWebhookConfigurationsException")
+var idHzl = n("DescribeSlackChannelConfigurationsException")
+var izJ2Q = n("DescribeSlackUserIdentitiesException")
+var i7FAz = n("DescribeSlackWorkspacesException")
+var iuPT3 = n("ErrorMessage")
+var iJSyv = n("GetAccountPreferencesException")
+var iMh66 = n("GetTeamsChannelConfigurationException")
+var i4sdJ = n("GuardrailPolicyArn")
+var iGKeS = n("GuardrailPolicyArnList")
+var iZjCX = n("InternalServiceError")
+var iYGNY = n("InvalidParameterException")
+var iZR0K = n("InvalidRequestException")
+var ieC8n = n("LimitExceededException")
+var iOhWi = n("ListMicrosoftTeamsConfiguredTeamsException")
+var iVpTu = n("ListMicrosoftTeamsUserIdentitiesException")
+var icESv = n("ListTeamsChannelConfigurationsException")
+var iXYwW = n("MaxResults")
+var iMfLZ = n("PaginationToken")
+var iPXC9 = n("ResourceIdentifier")
+var ivunP = n("ResourceNotFoundException")
+var itRPJ = n("ResourceState")
+var iywKk = n("ServiceUnavailableException")
+var iijrI = n("SlackChannelConfiguration")
+var iVpBn = n("SlackChannelConfigurationList")
+var ij2XF = n("SlackChannelDisplayName")
+var its0e = n("SlackChannelId")
+var iGUwO = n("SlackTeamId")
+var i4Stl = n("SlackTeamName")
+var iy1wQ = n("SlackUserId")
+var id7wB = n("SlackUserIdentitiesList")
+var iPy4R = n("SlackUserIdentity")
+var imgfR = n("SlackWorkspace")
+var iZ56Q = n("SlackWorkspacesList")
+var iasbK = n("SnsTopicArnList")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iOo4I = n("TeamChannelConfigurationsList")
+var i9cHN = n("TeamName")
+var iMyE7 = n("TeamsChannelConfiguration")
+var i0LKp = n("TeamsChannelId")
+var inwu1 = n("TeamsChannelName")
+var iYQNR = n("TeamsUserIdentitiesList")
+var iVdnY = n("TeamsUserIdentity")
+var iMPOC = n("TooManyTagsException")
+var iZNCy = n("UnauthorizedException")
+var i9PW9 = n("UpdateAccountPreferencesException")
+var i21VW = n("UpdateChimeWebhookConfigurationException")
+var iggvA = n("UpdateSlackChannelConfigurationException")
+var ib5dq = n("UpdateTeamsChannelConfigurationException")
+var iInXU = n("UUID")
+var iLedQ = n("AssociateToConfigurationRequest")
+var iPw5R = n("AssociateToConfigurationResult")
+var i8jJm = n("CreateChimeWebhookConfigurationRequest")
+var iDnLu = n("CreateChimeWebhookConfigurationResult")
+var iSTp1 = n("CreateCustomActionRequest")
+var iZvHM = n("CreateCustomActionResult")
+var ik9n6 = n("CreateTeamsChannelConfigurationRequest")
+var ixNKI = n("CreateTeamsChannelConfigurationResult")
+var ijykk = n("CreateSlackChannelConfigurationRequest")
+var ibq6J = n("CreateSlackChannelConfigurationResult")
+var ikcpg = n("DeleteChimeWebhookConfigurationRequest")
+var iLg7a = n("DeleteChimeWebhookConfigurationResult")
+var i8yFw = n("DeleteCustomActionRequest")
+var i51hb = n("DeleteCustomActionResult")
+var iYg2S = n("DeleteTeamsChannelConfigurationRequest")
+var iZ7Zd = n("DeleteTeamsChannelConfigurationResult")
+var iuLgR = n("DeleteTeamsConfiguredTeamRequest")
+var ifAKQ = n("DeleteTeamsConfiguredTeamResult")
+var iFxh9 = n("DeleteMicrosoftTeamsUserIdentityRequest")
+var idYhc = n("DeleteMicrosoftTeamsUserIdentityResult")
+var i7BJj = n("DeleteSlackChannelConfigurationRequest")
+var iudSS = n("DeleteSlackChannelConfigurationResult")
+var i1So2 = n("DeleteSlackUserIdentityRequest")
+var irnUn = n("DeleteSlackUserIdentityResult")
+var io0Up = n("DeleteSlackWorkspaceAuthorizationRequest")
+var iDh79 = n("DeleteSlackWorkspaceAuthorizationResult")
+var iLdJ8 = n("DescribeChimeWebhookConfigurationsRequest")
+var ibjAn = n("DescribeChimeWebhookConfigurationsResult")
+var ivN1h = n("DescribeSlackChannelConfigurationsRequest")
+var imS54 = n("DescribeSlackChannelConfigurationsResult")
+var ik0Oe = n("DescribeSlackUserIdentitiesRequest")
+var iFiyT = n("DescribeSlackUserIdentitiesResult")
+var iKEk1 = n("DescribeSlackWorkspacesRequest")
+var i4XXZ = n("DescribeSlackWorkspacesResult")
+var i23aW = n("DisassociateFromConfigurationRequest")
+var iRWHq = n("DisassociateFromConfigurationResult")
+var iPutJ = n("GetAccountPreferencesRequest")
+var iRyU5 = n("GetAccountPreferencesResult")
+var iz7z6 = n("GetCustomActionRequest")
+var iRV0r = n("GetCustomActionResult")
+var ifIg0 = n("GetTeamsChannelConfigurationRequest")
+var ihnxw = n("GetTeamsChannelConfigurationResult")
+var iJKxG = n("ListAssociationsRequest")
+var iNgYf = n("ListAssociationsResult")
+var imqRF = n("ListCustomActionsRequest")
+var iLtRw = n("ListCustomActionsResult")
+var iqfci = n("ListTeamsChannelConfigurationsRequest")
+var i7Dg7 = n("ListTeamsChannelConfigurationsResult")
+var iSELL = n("ListMicrosoftTeamsConfiguredTeamsRequest")
+var i8umX = n("ListMicrosoftTeamsConfiguredTeamsResult")
+var i3UdW = n("ListMicrosoftTeamsUserIdentitiesRequest")
+var ii3wk = n("ListMicrosoftTeamsUserIdentitiesResult")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iiihS = n("UpdateAccountPreferencesRequest")
+var itys8 = n("UpdateAccountPreferencesResult")
+var iovf7 = n("UpdateChimeWebhookConfigurationRequest")
+var i5LTo = n("UpdateChimeWebhookConfigurationResult")
+var iMu1v = n("UpdateCustomActionRequest")
+var iuHrm = n("UpdateCustomActionResult")
+var iq36t = n("UpdateTeamsChannelConfigurationRequest")
+var iQI8L = n("UpdateTeamsChannelConfigurationResult")
+var iDtU2 = n("UpdateSlackChannelConfigurationRequest")
+var iQggc = n("UpdateSlackChannelConfigurationResult")
+var pString = p("String")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/associate-to-configuration",
 	Code: 201}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/create-chime-webhook-configuration",
 	Code: 201}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/create-custom-action",
 	Code: 201}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/create-ms-teams-channel-configuration",
 	Code: 201}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/create-slack-channel-configuration",
 	Code: 201}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/delete-chime-webhook-configuration",
 	Code: 204}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/delete-custom-action",
 	Code: 204}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/delete-ms-teams-channel-configuration",
 	Code: 204}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/delete-ms-teams-configured-teams",
 	Code: 204}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/delete-ms-teams-user-identity",
 	Code: 204}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/delete-slack-channel-configuration",
 	Code: 204}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/delete-slack-user-identity",
 	Code: 204}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/delete-slack-workspace-authorization",
 	Code: 204}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describe-chime-webhook-configurations",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describe-slack-channel-configurations",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describe-slack-user-identities",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/describe-slack-workspaces",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/disassociate-from-configuration",
 	Code: 204}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/get-account-preferences",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/get-custom-action",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/get-ms-teams-channel-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-associations",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-custom-actions",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-ms-teams-channel-configurations",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-ms-teams-configured-teams",
 	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-ms-teams-user-identities",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/list-tags-for-resource",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tag-resource",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/untag-resource",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/update-account-preferences",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/update-chime-webhook-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/update-custom-action",
 	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/update-ms-teams-channel-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/update-slack-channel-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://wheatley.amazonaws.com/orchestration/2017-10-11/"}}, DirectMask: 0x8000}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://wheatley.amazonaws.com/orchestration/2017-10-11/"}}, DirectMask: 0x8000}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccountPreferences = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountPreferences_UserAuthorizationRequired, &sAccountPreferences_TrainingDataCollectionEnabled}}
-var m_AssociationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociationList_member}}
-var mAssociationListing = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociationListing_Resource}}
-var mChimeWebhookConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sChimeWebhookConfiguration_WebhookDescription, &sChimeWebhookConfiguration_ChatConfigurationArn, &sChimeWebhookConfiguration_IamRoleArn, &sChimeWebhookConfiguration_SnsTopicArns, &sChimeWebhookConfiguration_ConfigurationName, &sChimeWebhookConfiguration_LoggingLevel, &sChimeWebhookConfiguration_Tags, &sChimeWebhookConfiguration_State, &sChimeWebhookConfiguration_StateReason}, Hash: &hChimeWebhookConfiguration}
-var m_ChimeWebhookConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChimeWebhookConfigurationList_member}}
-var mConfiguredTeam = smithy.SchemaMembers{List: []*smithy.Schema{&sConfiguredTeam_TenantId, &sConfiguredTeam_TeamId, &sConfiguredTeam_TeamName, &sConfiguredTeam_State, &sConfiguredTeam_StateReason}}
-var m_ConfiguredTeamsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConfiguredTeamsList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mCreateChimeWebhookConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChimeWebhookConfigurationException_Message}}
-var mCreateSlackChannelConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSlackChannelConfigurationException_Message}}
-var mCreateTeamsChannelConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTeamsChannelConfigurationException_Message}}
-var mCustomAction = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomAction_CustomActionArn, &sCustomAction_Definition, &sCustomAction_AliasName, &sCustomAction_Attachments, &sCustomAction_ActionName}}
-var m_CustomActionArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomActionArnList_member}}
-var mCustomActionAttachment = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomActionAttachment_NotificationType, &sCustomActionAttachment_ButtonText, &sCustomActionAttachment_Criteria, &sCustomActionAttachment_Variables}}
-var mCustomActionAttachmentCriteria = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomActionAttachmentCriteria_Operator, &sCustomActionAttachmentCriteria_VariableName, &sCustomActionAttachmentCriteria_Value}}
-var m_CustomActionAttachmentCriteriaList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomActionAttachmentCriteriaList_member}}
-var mCustomActionAttachmentCriteriaOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomActionAttachmentCriteriaOperator_HAS_VALUE, &sCustomActionAttachmentCriteriaOperator_EQUALS}}
-var m_CustomActionAttachmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomActionAttachmentList_member}}
-var m_CustomActionAttachmentVariables = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomActionAttachmentVariables_key, &s_CustomActionAttachmentVariables_value}}
-var mCustomActionDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomActionDefinition_CommandText}}
-var mDeleteChimeWebhookConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteChimeWebhookConfigurationException_Message}}
-var mDeleteMicrosoftTeamsUserIdentityException = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMicrosoftTeamsUserIdentityException_Message}}
-var mDeleteSlackChannelConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSlackChannelConfigurationException_Message}}
-var mDeleteSlackUserIdentityException = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSlackUserIdentityException_Message}}
-var mDeleteSlackWorkspaceAuthorizationFault = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSlackWorkspaceAuthorizationFault_Message}}
-var mDeleteTeamsChannelConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTeamsChannelConfigurationException_Message}}
-var mDeleteTeamsConfiguredTeamException = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTeamsConfiguredTeamException_Message}}
-var mDescribeChimeWebhookConfigurationsException = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeChimeWebhookConfigurationsException_Message}}
-var mDescribeSlackChannelConfigurationsException = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSlackChannelConfigurationsException_Message}}
-var mDescribeSlackUserIdentitiesException = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSlackUserIdentitiesException_Message}}
-var mDescribeSlackWorkspacesException = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSlackWorkspacesException_Message}}
-var mGetAccountPreferencesException = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountPreferencesException_Message}}
-var mGetTeamsChannelConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTeamsChannelConfigurationException_Message}}
-var m_GuardrailPolicyArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GuardrailPolicyArnList_member}}
-var mInternalServiceError = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceError_Message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_message}}
-var mInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRequestException_message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var mListMicrosoftTeamsConfiguredTeamsException = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrosoftTeamsConfiguredTeamsException_Message}}
-var mListMicrosoftTeamsUserIdentitiesException = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrosoftTeamsUserIdentitiesException_Message}}
-var mListTeamsChannelConfigurationsException = smithy.SchemaMembers{List: []*smithy.Schema{&sListTeamsChannelConfigurationsException_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message}}
-var mSlackChannelConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSlackChannelConfiguration_SlackTeamName, &sSlackChannelConfiguration_SlackTeamId, &sSlackChannelConfiguration_SlackChannelId, &sSlackChannelConfiguration_SlackChannelName, &sSlackChannelConfiguration_ChatConfigurationArn, &sSlackChannelConfiguration_IamRoleArn, &sSlackChannelConfiguration_SnsTopicArns, &sSlackChannelConfiguration_ConfigurationName, &sSlackChannelConfiguration_LoggingLevel, &sSlackChannelConfiguration_GuardrailPolicyArns, &sSlackChannelConfiguration_UserAuthorizationRequired, &sSlackChannelConfiguration_Tags, &sSlackChannelConfiguration_State, &sSlackChannelConfiguration_StateReason}, Hash: &hSlackChannelConfiguration}
-var m_SlackChannelConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SlackChannelConfigurationList_member}}
-var m_SlackUserIdentitiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SlackUserIdentitiesList_member}}
-var mSlackUserIdentity = smithy.SchemaMembers{List: []*smithy.Schema{&sSlackUserIdentity_IamRoleArn, &sSlackUserIdentity_ChatConfigurationArn, &sSlackUserIdentity_SlackTeamId, &sSlackUserIdentity_SlackUserId, &sSlackUserIdentity_AwsUserIdentity}}
-var mSlackWorkspace = smithy.SchemaMembers{List: []*smithy.Schema{&sSlackWorkspace_SlackTeamId, &sSlackWorkspace_SlackTeamName, &sSlackWorkspace_State, &sSlackWorkspace_StateReason}}
-var m_SlackWorkspacesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SlackWorkspacesList_member}}
-var m_SnsTopicArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SnsTopicArnList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_TagKey, &sTag_TagValue}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_member}}
-var m_TeamChannelConfigurationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TeamChannelConfigurationsList_member}}
-var mTeamsChannelConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTeamsChannelConfiguration_ChannelId, &sTeamsChannelConfiguration_ChannelName, &sTeamsChannelConfiguration_TeamId, &sTeamsChannelConfiguration_TeamName, &sTeamsChannelConfiguration_TenantId, &sTeamsChannelConfiguration_ChatConfigurationArn, &sTeamsChannelConfiguration_IamRoleArn, &sTeamsChannelConfiguration_SnsTopicArns, &sTeamsChannelConfiguration_ConfigurationName, &sTeamsChannelConfiguration_LoggingLevel, &sTeamsChannelConfiguration_GuardrailPolicyArns, &sTeamsChannelConfiguration_UserAuthorizationRequired, &sTeamsChannelConfiguration_Tags, &sTeamsChannelConfiguration_State, &sTeamsChannelConfiguration_StateReason}, Hash: &hTeamsChannelConfiguration}
-var m_TeamsUserIdentitiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TeamsUserIdentitiesList_member}}
-var mTeamsUserIdentity = smithy.SchemaMembers{List: []*smithy.Schema{&sTeamsUserIdentity_IamRoleArn, &sTeamsUserIdentity_ChatConfigurationArn, &sTeamsUserIdentity_TeamId, &sTeamsUserIdentity_UserId, &sTeamsUserIdentity_AwsUserIdentity, &sTeamsUserIdentity_TeamsChannelId, &sTeamsUserIdentity_TeamsTenantId}}
-var mTooManyTagsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsException_message}}
-var mUnauthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedException_message}}
-var mUpdateAccountPreferencesException = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountPreferencesException_Message}}
-var mUpdateChimeWebhookConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChimeWebhookConfigurationException_Message}}
-var mUpdateSlackChannelConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSlackChannelConfigurationException_Message}}
-var mUpdateTeamsChannelConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTeamsChannelConfigurationException_Message}}
-var mAssociateToConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateToConfigurationRequest_Resource, &sAssociateToConfigurationRequest_ChatConfiguration}}
-var mCreateChimeWebhookConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChimeWebhookConfigurationRequest_WebhookDescription, &sCreateChimeWebhookConfigurationRequest_WebhookUrl, &sCreateChimeWebhookConfigurationRequest_SnsTopicArns, &sCreateChimeWebhookConfigurationRequest_IamRoleArn, &sCreateChimeWebhookConfigurationRequest_ConfigurationName, &sCreateChimeWebhookConfigurationRequest_LoggingLevel, &sCreateChimeWebhookConfigurationRequest_Tags}}
-var mCreateChimeWebhookConfigurationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChimeWebhookConfigurationResult_WebhookConfiguration}}
-var mCreateCustomActionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCustomActionRequest_Definition, &sCreateCustomActionRequest_AliasName, &sCreateCustomActionRequest_Attachments, &sCreateCustomActionRequest_Tags, &sCreateCustomActionRequest_ClientToken, &sCreateCustomActionRequest_ActionName}}
-var mCreateCustomActionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCustomActionResult_CustomActionArn}}
-var mCreateTeamsChannelConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTeamsChannelConfigurationRequest_ChannelId, &sCreateTeamsChannelConfigurationRequest_ChannelName, &sCreateTeamsChannelConfigurationRequest_TeamId, &sCreateTeamsChannelConfigurationRequest_TeamName, &sCreateTeamsChannelConfigurationRequest_TenantId, &sCreateTeamsChannelConfigurationRequest_SnsTopicArns, &sCreateTeamsChannelConfigurationRequest_IamRoleArn, &sCreateTeamsChannelConfigurationRequest_ConfigurationName, &sCreateTeamsChannelConfigurationRequest_LoggingLevel, &sCreateTeamsChannelConfigurationRequest_GuardrailPolicyArns, &sCreateTeamsChannelConfigurationRequest_UserAuthorizationRequired, &sCreateTeamsChannelConfigurationRequest_Tags}, Hash: &hCreateTeamsChannelConfigurationRequest}
-var mCreateTeamsChannelConfigurationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTeamsChannelConfigurationResult_ChannelConfiguration}}
-var mCreateSlackChannelConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSlackChannelConfigurationRequest_SlackTeamId, &sCreateSlackChannelConfigurationRequest_SlackChannelId, &sCreateSlackChannelConfigurationRequest_SlackChannelName, &sCreateSlackChannelConfigurationRequest_SnsTopicArns, &sCreateSlackChannelConfigurationRequest_IamRoleArn, &sCreateSlackChannelConfigurationRequest_ConfigurationName, &sCreateSlackChannelConfigurationRequest_LoggingLevel, &sCreateSlackChannelConfigurationRequest_GuardrailPolicyArns, &sCreateSlackChannelConfigurationRequest_UserAuthorizationRequired, &sCreateSlackChannelConfigurationRequest_Tags}, Hash: &hCreateSlackChannelConfigurationRequest}
-var mCreateSlackChannelConfigurationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSlackChannelConfigurationResult_ChannelConfiguration}}
-var mDeleteChimeWebhookConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteChimeWebhookConfigurationRequest_ChatConfigurationArn}}
-var mDeleteCustomActionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCustomActionRequest_CustomActionArn}}
-var mDeleteTeamsChannelConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTeamsChannelConfigurationRequest_ChatConfigurationArn}}
-var mDeleteTeamsConfiguredTeamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTeamsConfiguredTeamRequest_TeamId}}
-var mDeleteMicrosoftTeamsUserIdentityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMicrosoftTeamsUserIdentityRequest_ChatConfigurationArn, &sDeleteMicrosoftTeamsUserIdentityRequest_UserId}}
-var mDeleteSlackChannelConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSlackChannelConfigurationRequest_ChatConfigurationArn}}
-var mDeleteSlackUserIdentityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSlackUserIdentityRequest_ChatConfigurationArn, &sDeleteSlackUserIdentityRequest_SlackTeamId, &sDeleteSlackUserIdentityRequest_SlackUserId}}
-var mDeleteSlackWorkspaceAuthorizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSlackWorkspaceAuthorizationRequest_SlackTeamId}}
-var mDescribeChimeWebhookConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeChimeWebhookConfigurationsRequest_MaxResults, &sDescribeChimeWebhookConfigurationsRequest_NextToken, &sDescribeChimeWebhookConfigurationsRequest_ChatConfigurationArn}}
-var mDescribeChimeWebhookConfigurationsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeChimeWebhookConfigurationsResult_NextToken, &sDescribeChimeWebhookConfigurationsResult_WebhookConfigurations}}
-var mDescribeSlackChannelConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSlackChannelConfigurationsRequest_MaxResults, &sDescribeSlackChannelConfigurationsRequest_NextToken, &sDescribeSlackChannelConfigurationsRequest_ChatConfigurationArn}}
-var mDescribeSlackChannelConfigurationsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSlackChannelConfigurationsResult_NextToken, &sDescribeSlackChannelConfigurationsResult_SlackChannelConfigurations}}
-var mDescribeSlackUserIdentitiesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSlackUserIdentitiesRequest_ChatConfigurationArn, &sDescribeSlackUserIdentitiesRequest_NextToken, &sDescribeSlackUserIdentitiesRequest_MaxResults}}
-var mDescribeSlackUserIdentitiesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSlackUserIdentitiesResult_SlackUserIdentities, &sDescribeSlackUserIdentitiesResult_NextToken}}
-var mDescribeSlackWorkspacesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSlackWorkspacesRequest_MaxResults, &sDescribeSlackWorkspacesRequest_NextToken}}
-var mDescribeSlackWorkspacesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSlackWorkspacesResult_SlackWorkspaces, &sDescribeSlackWorkspacesResult_NextToken}}
-var mDisassociateFromConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateFromConfigurationRequest_Resource, &sDisassociateFromConfigurationRequest_ChatConfiguration}}
-var mGetAccountPreferencesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountPreferencesResult_AccountPreferences}}
-var mGetCustomActionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCustomActionRequest_CustomActionArn}}
-var mGetCustomActionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCustomActionResult_CustomAction}}
-var mGetTeamsChannelConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTeamsChannelConfigurationRequest_ChatConfigurationArn}}
-var mGetTeamsChannelConfigurationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTeamsChannelConfigurationResult_ChannelConfiguration}}
-var mListAssociationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAssociationsRequest_ChatConfiguration, &sListAssociationsRequest_MaxResults, &sListAssociationsRequest_NextToken}}
-var mListAssociationsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListAssociationsResult_Associations, &sListAssociationsResult_NextToken}}
-var mListCustomActionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCustomActionsRequest_MaxResults, &sListCustomActionsRequest_NextToken}}
-var mListCustomActionsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListCustomActionsResult_CustomActions, &sListCustomActionsResult_NextToken}}
-var mListTeamsChannelConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTeamsChannelConfigurationsRequest_MaxResults, &sListTeamsChannelConfigurationsRequest_NextToken, &sListTeamsChannelConfigurationsRequest_TeamId}}
-var mListTeamsChannelConfigurationsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListTeamsChannelConfigurationsResult_NextToken, &sListTeamsChannelConfigurationsResult_TeamChannelConfigurations}}
-var mListMicrosoftTeamsConfiguredTeamsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrosoftTeamsConfiguredTeamsRequest_MaxResults, &sListMicrosoftTeamsConfiguredTeamsRequest_NextToken}}
-var mListMicrosoftTeamsConfiguredTeamsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrosoftTeamsConfiguredTeamsResult_ConfiguredTeams, &sListMicrosoftTeamsConfiguredTeamsResult_NextToken}}
-var mListMicrosoftTeamsUserIdentitiesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrosoftTeamsUserIdentitiesRequest_ChatConfigurationArn, &sListMicrosoftTeamsUserIdentitiesRequest_NextToken, &sListMicrosoftTeamsUserIdentitiesRequest_MaxResults}}
-var mListMicrosoftTeamsUserIdentitiesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListMicrosoftTeamsUserIdentitiesResult_TeamsUserIdentities, &sListMicrosoftTeamsUserIdentitiesResult_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceARN}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceARN, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceARN, &sUntagResourceRequest_TagKeys}}
-var mUpdateAccountPreferencesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountPreferencesRequest_UserAuthorizationRequired, &sUpdateAccountPreferencesRequest_TrainingDataCollectionEnabled}}
-var mUpdateAccountPreferencesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountPreferencesResult_AccountPreferences}}
-var mUpdateChimeWebhookConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChimeWebhookConfigurationRequest_ChatConfigurationArn, &sUpdateChimeWebhookConfigurationRequest_WebhookDescription, &sUpdateChimeWebhookConfigurationRequest_WebhookUrl, &sUpdateChimeWebhookConfigurationRequest_SnsTopicArns, &sUpdateChimeWebhookConfigurationRequest_IamRoleArn, &sUpdateChimeWebhookConfigurationRequest_LoggingLevel}}
-var mUpdateChimeWebhookConfigurationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChimeWebhookConfigurationResult_WebhookConfiguration}}
-var mUpdateCustomActionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCustomActionRequest_CustomActionArn, &sUpdateCustomActionRequest_Definition, &sUpdateCustomActionRequest_AliasName, &sUpdateCustomActionRequest_Attachments}}
-var mUpdateCustomActionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCustomActionResult_CustomActionArn}}
-var mUpdateTeamsChannelConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTeamsChannelConfigurationRequest_ChatConfigurationArn, &sUpdateTeamsChannelConfigurationRequest_ChannelId, &sUpdateTeamsChannelConfigurationRequest_ChannelName, &sUpdateTeamsChannelConfigurationRequest_SnsTopicArns, &sUpdateTeamsChannelConfigurationRequest_IamRoleArn, &sUpdateTeamsChannelConfigurationRequest_LoggingLevel, &sUpdateTeamsChannelConfigurationRequest_GuardrailPolicyArns, &sUpdateTeamsChannelConfigurationRequest_UserAuthorizationRequired}}
-var mUpdateTeamsChannelConfigurationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTeamsChannelConfigurationResult_ChannelConfiguration}}
-var mUpdateSlackChannelConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSlackChannelConfigurationRequest_ChatConfigurationArn, &sUpdateSlackChannelConfigurationRequest_SlackChannelId, &sUpdateSlackChannelConfigurationRequest_SlackChannelName, &sUpdateSlackChannelConfigurationRequest_SnsTopicArns, &sUpdateSlackChannelConfigurationRequest_IamRoleArn, &sUpdateSlackChannelConfigurationRequest_LoggingLevel, &sUpdateSlackChannelConfigurationRequest_GuardrailPolicyArns, &sUpdateSlackChannelConfigurationRequest_UserAuthorizationRequired}}
-var mUpdateSlackChannelConfigurationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSlackChannelConfigurationResult_ChannelConfiguration}}
+var mzRVD = l(&s4Hm5, &s8ILa)
+var mQpJI = l(&seXSC)
+var mgmRe = l(&sAwT2)
+var mgIKP = lh(&hgIKP, &sbdyv, &saoig, &siFyN, &sCYe2, &s3TDH, &sMUYW, &sDv8Z, &sapzi, &sDKaZ)
+var mMxXQ = l(&sOJe6)
+var mhDDz = l(&s23Og, &sXu2o, &s503s, &sjbp7, &sp1rM)
+var mM6j1 = l(&sEAlW)
+var mrXRE = l(&sXdI4)
+var mtih4 = l(&sVWaj)
+var mJCaS = l(&s62Se)
+var mwvV9 = l(&sotLs)
+var mYfdY = l(&sM4zh, &su4nD, &sV77v, &swk9e, &skifb)
+var mWwUO = l(&ssUuG)
+var mJbRV = l(&s9GzF, &sGr12, &sIgxG, &sQOEr)
+var mtA3Q = l(&suioU, &smHfg, &skLU2)
+var m4kRZ = l(&sowjI)
+var mFHRc = l(&s3r45, &snaPW)
+var mkluv = l(&shJlX)
+var mLGH1 = l(&sw2C1, &sY3fl)
+var mLLm2 = l(&s4EeG)
+var mKWwP = l(&seNSG)
+var mheAF = l(&slT7y)
+var mZLdR = l(&sCesB)
+var mVebn = l(&sfvUu)
+var m92v1 = l(&suhxM)
+var mQVe8 = l(&spy83)
+var mtohb = l(&suwpx)
+var mrn9W = l(&sU4kS)
+var mdHzl = l(&sIceS)
+var mzJ2Q = l(&sGyBe)
+var m7FAz = l(&s2O0N)
+var mJSyv = l(&sziYu)
+var mMh66 = l(&sNEgg)
+var mGKeS = l(&shPNo)
+var mZjCX = l(&sQ7j7)
+var mYGNY = l(&s0pch)
+var mZR0K = l(&sqwdQ)
+var meC8n = l(&sjZ9s)
+var mOhWi = l(&sSYhb)
+var mVpTu = l(&sY6QF)
+var mcESv = l(&sLLbk)
+var mvunP = l(&sYgrR)
+var mywKk = l(&slNco)
+var mijrI = lh(&hijrI, &sZCK3, &sJN5w, &snIRc, &ss7PZ, &s59Dr, &sSdMv, &sJRah, &ssAhW, &sZvHL, &sfOiV, &sYpYH, &s1S2J, &sWQpN, &sqzjT)
+var mVpBn = l(&sIHDN)
+var md7wB = l(&sATfT)
+var mPy4R = l(&sA6WR, &s1fVK, &sgl2z, &shHUo, &swmLw)
+var mmgfR = l(&s3lf8, &sG2Zp, &s93w1, &sfZKd)
+var mZ56Q = l(&sSIED)
+var masbK = l(&szVkH)
+var m40B7 = l(&s0QEC, &sJ5xh)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var moKcR = l(&sgBAt)
+var mOo4I = l(&s8M3G)
+var mMyE7 = lh(&hMyE7, &sT7RV, &sMwgo, &s4kPz, &s3RwT, &s07Hv, &sRIMC, &sLbKr, &ssXs6, &s99zv, &s0jw5, &sl9XI, &sEiQ4, &sPUsW, &slcdG, &swA7w)
+var mYQNR = l(&sryQf)
+var mVdnY = l(&siLD6, &sdnDk, &sdFNW, &s7JBL, &s9a1a, &sv9ne, &shlGg)
+var mMPOC = l(&sj1Vo)
+var mZNCy = l(&s0Bcp)
+var m9PW9 = l(&sTbsz)
+var m21VW = l(&shItf)
+var mggvA = l(&snJNX)
+var mb5dq = l(&shh8e)
+var mLedQ = l(&sHiYs, &sd6LT)
+var m8jJm = l(&sjx0b, &sj01O, &soj9s, &swl2F, &swC63, &s5i1K, &s8EOv)
+var mDnLu = l(&sQkDj)
+var mSTp1 = l(&sZ2Dy, &s1tuY, &sXqKz, &s7MHh, &sENjp, &sn2cz)
+var mZvHM = l(&s17xH)
+var mk9n6 = lh(&hk9n6, &si8CS, &sUTNA, &s5OIV, &sKg0m, &sFy60, &sptcD, &sGUi6, &spSlo, &sd5Ud, &slzk7, &sOt3H, &sj7yo)
+var mxNKI = l(&sRTVM)
+var mjykk = lh(&hjykk, &sFL6s, &sSXr7, &s9P9h, &sApsm, &s2prt, &s09Jo, &sVvLC, &sCWNa, &s6O9q, &sdTOz)
+var mbq6J = l(&sVuoE)
+var mkcpg = l(&srq9m)
+var m8yFw = l(&sseNP)
+var mYg2S = l(&sO0QJ)
+var muLgR = l(&soOKD)
+var mFxh9 = l(&snbVQ, &sT9gJ)
+var m7BJj = l(&sqDnA)
+var m1So2 = l(&sx1Qj, &slnld, &sBsil)
+var mo0Up = l(&se3XQ)
+var mLdJ8 = l(&sCIqI, &sJilz, &sSMMd)
+var mbjAn = l(&sOEbW, &smLLm)
+var mvN1h = l(&sxDFZ, &svt95, &sCNFz)
+var mmS54 = l(&s88PI, &sHt1x)
+var mk0Oe = l(&snzEy, &sxHPD, &s0Cjt)
+var mFiyT = l(&sJk5Q, &s7lbz)
+var mKEk1 = l(&sLLab, &s1sIh)
+var m4XXZ = l(&sasoS, &sJMSd)
+var m23aW = l(&sWc2Z, &s7lWA)
+var mRyU5 = l(&sRx2I)
+var mz7z6 = l(&sHu8e)
+var mRV0r = l(&sE82n)
+var mfIg0 = l(&sN8ti)
+var mhnxw = l(&sxDKS)
+var mJKxG = l(&s6kEl, &svX2V, &srfr3)
+var mNgYf = l(&sCwMd, &s7sij)
+var mmqRF = l(&sdETQ, &s1m1n)
+var mLtRw = l(&sKhNb, &sKmkm)
+var mqfci = l(&s58vX, &sl2sl, &sMPE8)
+var m7Dg7 = l(&s4qGJ, &sQLBe)
+var mSELL = l(&s22nv, &sGVhq)
+var m8umX = l(&szZiE, &sb1JH)
+var m3UdW = l(&slnQt, &swm1M, &slL4M)
+var mi3wk = l(&sUbsY, &saPto)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var miihS = l(&sjiQE, &syvxv)
+var mtys8 = l(&sGlOA)
+var movf7 = l(&sSnAl, &skXFe, &sI0sG, &siZfk, &sPxkw, &sS3tC)
+var m5LTo = l(&sXzAC)
+var mMu1v = l(&szsy6, &sBErC, &stIzc, &s4xPX)
+var muHrm = l(&syJdp)
+var mq36t = l(&sYQRT, &scld8, &sLLmS, &s3v7J, &sn0Fp, &sfCtB, &slsQS, &s00Qt)
+var mQI8L = l(&s15vL)
+var mDtU2 = l(&sBhg2, &sfvcV, &sZYoI, &sspi8, &sW7OP, &sFoyY, &sJypT, &s51IY)
+var mQggc = l(&s42Ip)
 
-var hChimeWebhookConfiguration = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hgIKP = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 7, 0, 0, 0, 8, 3, 2, 0, 0, 6, 0, 0, 4, 0, 1, 0, 5, 0, 0, 0, 9, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hSlackChannelConfiguration = smithy.MemberHash{Seed: 76, Slots: []uint16{
+var hijrI = smithy.MemberHash{Seed: 76, Slots: []uint16{
 	1, 0, 0, 14, 0, 0, 8, 0, 0, 2, 13, 11, 0, 12, 5, 0, 10, 0, 6, 3, 7, 0, 0, 0,
 	0, 0, 0, 4, 0, 9, 0, 0,
 }}
-var hTeamsChannelConfiguration = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hMyE7 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 13, 3, 5, 0, 14, 7, 6, 1, 0, 10, 0, 0, 8, 0, 0, 0, 9, 0, 0, 0, 15, 0, 0,
 	0, 4, 2, 0, 12, 11, 0, 0,
 }}
-var hCreateTeamsChannelConfigurationRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hk9n6 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 12, 3, 5, 0, 0, 7, 0, 1, 0, 9, 0, 0, 6, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0,
 	0, 4, 2, 0, 11, 10, 0, 0,
 }}
-var hCreateSlackChannelConfigurationRequest = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hjykk = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 7, 0, 0, 0, 0, 1, 0, 0, 0, 8, 3, 0, 0, 4, 9, 5, 0, 6, 0, 2, 0,
 	0, 0, 10, 0, 0, 0, 0, 0,
 }}
 
-var sAssociateToConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateToConfiguration, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateToConfiguration})
-var sCreateChimeWebhookConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChimeWebhookConfiguration, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateChimeWebhookConfiguration})
-var sCreateCustomAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCustomAction, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateCustomAction})
-var sCreateMicrosoftTeamsChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMicrosoftTeamsChannelConfiguration, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateMicrosoftTeamsChannelConfiguration})
-var sCreateSlackChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSlackChannelConfiguration, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateSlackChannelConfiguration})
-var sDeleteChimeWebhookConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChimeWebhookConfiguration, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteChimeWebhookConfiguration})
-var sDeleteCustomAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCustomAction, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCustomAction})
-var sDeleteMicrosoftTeamsChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMicrosoftTeamsChannelConfiguration, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMicrosoftTeamsChannelConfiguration})
-var sDeleteMicrosoftTeamsConfiguredTeam = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMicrosoftTeamsConfiguredTeam, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMicrosoftTeamsConfiguredTeam})
-var sDeleteMicrosoftTeamsUserIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMicrosoftTeamsUserIdentity, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMicrosoftTeamsUserIdentity})
-var sDeleteSlackChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackChannelConfiguration, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSlackChannelConfiguration})
-var sDeleteSlackUserIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackUserIdentity, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSlackUserIdentity})
-var sDeleteSlackWorkspaceAuthorization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackWorkspaceAuthorization, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSlackWorkspaceAuthorization})
-var sDescribeChimeWebhookConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeChimeWebhookConfigurations, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDescribeChimeWebhookConfigurations})
-var sDescribeSlackChannelConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSlackChannelConfigurations, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSlackChannelConfigurations})
-var sDescribeSlackUserIdentities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSlackUserIdentities, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSlackUserIdentities})
-var sDescribeSlackWorkspaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSlackWorkspaces, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSlackWorkspaces})
-var sDisassociateFromConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateFromConfiguration, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateFromConfiguration})
-var sGetAccountPreferences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountPreferences, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetAccountPreferences})
-var sGetCustomAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCustomAction, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetCustomAction})
-var sGetMicrosoftTeamsChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMicrosoftTeamsChannelConfiguration, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetMicrosoftTeamsChannelConfiguration})
-var sListAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssociations, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListAssociations})
-var sListCustomActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCustomActions, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListCustomActions})
-var sListMicrosoftTeamsChannelConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrosoftTeamsChannelConfigurations, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListMicrosoftTeamsChannelConfigurations})
-var sListMicrosoftTeamsConfiguredTeams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrosoftTeamsConfiguredTeams, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListMicrosoftTeamsConfiguredTeams})
-var sListMicrosoftTeamsUserIdentities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrosoftTeamsUserIdentities, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListMicrosoftTeamsUserIdentities})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAccountPreferences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountPreferences, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAccountPreferences})
-var sUpdateChimeWebhookConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChimeWebhookConfiguration, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eUpdateChimeWebhookConfiguration})
-var sUpdateCustomAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCustomAction, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCustomAction})
-var sUpdateMicrosoftTeamsChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMicrosoftTeamsChannelConfiguration, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMicrosoftTeamsChannelConfiguration})
-var sUpdateSlackChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSlackChannelConfiguration, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSlackChannelConfiguration})
-var s_WheatleyOrchestration_20171011 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WheatleyOrchestration_20171011, Traits: &t34, Type: smithy.ShapeTypeService, Ext: &e_WheatleyOrchestration_20171011})
-var sAccountPreferences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountPreferences, Members: &mAccountPreferences, Type: smithy.ShapeTypeStructure, Ext: &eAccountPreferences})
-var sAccountPreferences_UserAuthorizationRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserAuthorizationRequired", ID: &i_BooleanAccountPreference, Type: smithy.ShapeTypeBoolean, Ext: &eAccountPreferences_UserAuthorizationRequired})
-var sAccountPreferences_TrainingDataCollectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingDataCollectionEnabled", ID: &i_BooleanAccountPreference, Type: smithy.ShapeTypeBoolean, Ext: &eAccountPreferences_TrainingDataCollectionEnabled})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AssociationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociationList, Members: &m_AssociationList, Type: smithy.ShapeTypeList, Ext: &e_AssociationList})
-var s_AssociationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssociationListing, Members: &mAssociationListing, Type: smithy.ShapeTypeStructure, Ext: &e_AssociationList_member})
-var sAssociationListing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociationListing, Members: &mAssociationListing, Type: smithy.ShapeTypeStructure, Ext: &eAssociationListing})
-var sAssociationListing_Resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resource", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAssociationListing_Resource})
-var s_AwsUserIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsUserIdentity, Type: smithy.ShapeTypeString, Ext: &e_AwsUserIdentity})
-var s_BooleanAccountPreference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BooleanAccountPreference, Type: smithy.ShapeTypeBoolean, Ext: &e_BooleanAccountPreference})
-var s_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_ChatConfigurationArn})
-var sChimeWebhookConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChimeWebhookConfiguration, Members: &mChimeWebhookConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eChimeWebhookConfiguration})
-var sChimeWebhookConfiguration_WebhookDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebhookDescription", ID: &i_ChimeWebhookDescription, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eChimeWebhookConfiguration_WebhookDescription})
-var sChimeWebhookConfiguration_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eChimeWebhookConfiguration_ChatConfigurationArn})
-var sChimeWebhookConfiguration_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eChimeWebhookConfiguration_IamRoleArn})
-var sChimeWebhookConfiguration_SnsTopicArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicArns", ID: &i_SnsTopicArnList, Members: &m_SnsTopicArnList, Type: smithy.ShapeTypeList, Ext: &eChimeWebhookConfiguration_SnsTopicArns})
-var sChimeWebhookConfiguration_ConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationName", ID: &i_ConfigurationName, Type: smithy.ShapeTypeString, Ext: &eChimeWebhookConfiguration_ConfigurationName})
-var sChimeWebhookConfiguration_LoggingLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingLevel", ID: &i_CustomerCwLogLevel, Type: smithy.ShapeTypeString, Ext: &eChimeWebhookConfiguration_LoggingLevel})
-var sChimeWebhookConfiguration_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eChimeWebhookConfiguration_Tags})
-var sChimeWebhookConfiguration_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ResourceState, Type: smithy.ShapeTypeString, Ext: &eChimeWebhookConfiguration_State})
-var sChimeWebhookConfiguration_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eChimeWebhookConfiguration_StateReason})
-var s_ChimeWebhookConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChimeWebhookConfigurationList, Members: &m_ChimeWebhookConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_ChimeWebhookConfigurationList})
-var s_ChimeWebhookConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChimeWebhookConfiguration, Members: &mChimeWebhookConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_ChimeWebhookConfigurationList_member})
-var s_ChimeWebhookDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChimeWebhookDescription, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &e_ChimeWebhookDescription})
-var s_ChimeWebhookUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChimeWebhookUrl, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &e_ChimeWebhookUrl})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var s_ConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationName, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationName})
-var sConfiguredTeam = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfiguredTeam, Members: &mConfiguredTeam, Type: smithy.ShapeTypeStructure, Ext: &eConfiguredTeam})
-var sConfiguredTeam_TenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TenantId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eConfiguredTeam_TenantId})
-var sConfiguredTeam_TeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eConfiguredTeam_TeamId})
-var sConfiguredTeam_TeamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamName", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eConfiguredTeam_TeamName})
-var sConfiguredTeam_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ResourceState, Type: smithy.ShapeTypeString, Ext: &eConfiguredTeam_State})
-var sConfiguredTeam_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConfiguredTeam_StateReason})
-var s_ConfiguredTeamsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfiguredTeamsList, Members: &m_ConfiguredTeamsList, Type: smithy.ShapeTypeList, Ext: &e_ConfiguredTeamsList})
-var s_ConfiguredTeamsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConfiguredTeam, Members: &mConfiguredTeam, Type: smithy.ShapeTypeStructure, Ext: &e_ConfiguredTeamsList_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sCreateChimeWebhookConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChimeWebhookConfigurationException, Members: &mCreateChimeWebhookConfigurationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eCreateChimeWebhookConfigurationException})
-var sCreateChimeWebhookConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCreateChimeWebhookConfigurationException_Message})
-var sCreateSlackChannelConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSlackChannelConfigurationException, Members: &mCreateSlackChannelConfigurationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eCreateSlackChannelConfigurationException})
-var sCreateSlackChannelConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCreateSlackChannelConfigurationException_Message})
-var sCreateTeamsChannelConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTeamsChannelConfigurationException, Members: &mCreateTeamsChannelConfigurationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eCreateTeamsChannelConfigurationException})
-var sCreateTeamsChannelConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCreateTeamsChannelConfigurationException_Message})
-var sCustomAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomAction, Members: &mCustomAction, Type: smithy.ShapeTypeStructure, Ext: &eCustomAction})
-var sCustomAction_CustomActionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomActionArn", ID: &i_CustomActionArn, Type: smithy.ShapeTypeString, Ext: &eCustomAction_CustomActionArn})
-var sCustomAction_Definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Definition", ID: &iCustomActionDefinition, Members: &mCustomActionDefinition, Type: smithy.ShapeTypeStructure, Ext: &eCustomAction_Definition})
-var sCustomAction_AliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AliasName", ID: &i_CustomActionAliasName, Type: smithy.ShapeTypeString, Ext: &eCustomAction_AliasName})
-var sCustomAction_Attachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attachments", ID: &i_CustomActionAttachmentList, Members: &m_CustomActionAttachmentList, Type: smithy.ShapeTypeList, Ext: &eCustomAction_Attachments})
-var sCustomAction_ActionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionName", ID: &i_CustomActionName, Type: smithy.ShapeTypeString, Ext: &eCustomAction_ActionName})
-var s_CustomActionAliasName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomActionAliasName, Type: smithy.ShapeTypeString, Ext: &e_CustomActionAliasName})
-var s_CustomActionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomActionArn, Type: smithy.ShapeTypeString, Ext: &e_CustomActionArn})
-var s_CustomActionArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomActionArnList, Members: &m_CustomActionArnList, Type: smithy.ShapeTypeList, Ext: &e_CustomActionArnList})
-var s_CustomActionArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CustomActionArn, Type: smithy.ShapeTypeString, Ext: &e_CustomActionArnList_member})
-var sCustomActionAttachment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomActionAttachment, Members: &mCustomActionAttachment, Type: smithy.ShapeTypeStructure, Ext: &eCustomActionAttachment})
-var sCustomActionAttachment_NotificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationType", ID: &i_CustomActionAttachmentNotificationType, Type: smithy.ShapeTypeString, Ext: &eCustomActionAttachment_NotificationType})
-var sCustomActionAttachment_ButtonText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ButtonText", ID: &i_CustomActionButtonText, Type: smithy.ShapeTypeString, Ext: &eCustomActionAttachment_ButtonText})
-var sCustomActionAttachment_Criteria = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Criteria", ID: &i_CustomActionAttachmentCriteriaList, Members: &m_CustomActionAttachmentCriteriaList, Type: smithy.ShapeTypeList, Ext: &eCustomActionAttachment_Criteria})
-var sCustomActionAttachment_Variables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Variables", ID: &i_CustomActionAttachmentVariables, Members: &m_CustomActionAttachmentVariables, Type: smithy.ShapeTypeMap, Ext: &eCustomActionAttachment_Variables})
-var sCustomActionAttachmentCriteria = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomActionAttachmentCriteria, Members: &mCustomActionAttachmentCriteria, Type: smithy.ShapeTypeStructure, Ext: &eCustomActionAttachmentCriteria})
-var sCustomActionAttachmentCriteria_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iCustomActionAttachmentCriteriaOperator, Members: &mCustomActionAttachmentCriteriaOperator, Type: smithy.ShapeTypeEnum, Ext: &eCustomActionAttachmentCriteria_Operator})
-var sCustomActionAttachmentCriteria_VariableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VariableName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCustomActionAttachmentCriteria_VariableName})
-var sCustomActionAttachmentCriteria_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCustomActionAttachmentCriteria_Value})
-var s_CustomActionAttachmentCriteriaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomActionAttachmentCriteriaList, Members: &m_CustomActionAttachmentCriteriaList, Type: smithy.ShapeTypeList, Ext: &e_CustomActionAttachmentCriteriaList})
-var s_CustomActionAttachmentCriteriaList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCustomActionAttachmentCriteria, Members: &mCustomActionAttachmentCriteria, Type: smithy.ShapeTypeStructure, Ext: &e_CustomActionAttachmentCriteriaList_member})
-var sCustomActionAttachmentCriteriaOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomActionAttachmentCriteriaOperator, Members: &mCustomActionAttachmentCriteriaOperator, Type: smithy.ShapeTypeEnum, Ext: &eCustomActionAttachmentCriteriaOperator})
-var sCustomActionAttachmentCriteriaOperator_HAS_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HAS_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomActionAttachmentCriteriaOperator_HAS_VALUE})
-var sCustomActionAttachmentCriteriaOperator_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomActionAttachmentCriteriaOperator_EQUALS})
-var s_CustomActionAttachmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomActionAttachmentList, Members: &m_CustomActionAttachmentList, Type: smithy.ShapeTypeList, Ext: &e_CustomActionAttachmentList})
-var s_CustomActionAttachmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCustomActionAttachment, Members: &mCustomActionAttachment, Type: smithy.ShapeTypeStructure, Ext: &e_CustomActionAttachmentList_member})
-var s_CustomActionAttachmentNotificationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomActionAttachmentNotificationType, Type: smithy.ShapeTypeString, Ext: &e_CustomActionAttachmentNotificationType})
-var s_CustomActionAttachmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomActionAttachmentVariables, Members: &m_CustomActionAttachmentVariables, Type: smithy.ShapeTypeMap, Ext: &e_CustomActionAttachmentVariables})
-var s_CustomActionAttachmentVariables_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_CustomActionAttachmentVariables_key})
-var s_CustomActionAttachmentVariables_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_CustomActionAttachmentVariables_value})
-var s_CustomActionButtonText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomActionButtonText, Type: smithy.ShapeTypeString, Ext: &e_CustomActionButtonText})
-var sCustomActionDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomActionDefinition, Members: &mCustomActionDefinition, Type: smithy.ShapeTypeStructure, Ext: &eCustomActionDefinition})
-var sCustomActionDefinition_CommandText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommandText", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCustomActionDefinition_CommandText})
-var s_CustomActionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomActionName, Type: smithy.ShapeTypeString, Ext: &e_CustomActionName})
-var s_CustomerCwLogLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerCwLogLevel, Type: smithy.ShapeTypeString, Ext: &e_CustomerCwLogLevel})
-var sDeleteChimeWebhookConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChimeWebhookConfigurationException, Members: &mDeleteChimeWebhookConfigurationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChimeWebhookConfigurationException})
-var sDeleteChimeWebhookConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDeleteChimeWebhookConfigurationException_Message})
-var sDeleteMicrosoftTeamsUserIdentityException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMicrosoftTeamsUserIdentityException, Members: &mDeleteMicrosoftTeamsUserIdentityException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMicrosoftTeamsUserIdentityException})
-var sDeleteMicrosoftTeamsUserIdentityException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDeleteMicrosoftTeamsUserIdentityException_Message})
-var sDeleteSlackChannelConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackChannelConfigurationException, Members: &mDeleteSlackChannelConfigurationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackChannelConfigurationException})
-var sDeleteSlackChannelConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDeleteSlackChannelConfigurationException_Message})
-var sDeleteSlackUserIdentityException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackUserIdentityException, Members: &mDeleteSlackUserIdentityException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackUserIdentityException})
-var sDeleteSlackUserIdentityException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDeleteSlackUserIdentityException_Message})
-var sDeleteSlackWorkspaceAuthorizationFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackWorkspaceAuthorizationFault, Members: &mDeleteSlackWorkspaceAuthorizationFault, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackWorkspaceAuthorizationFault})
-var sDeleteSlackWorkspaceAuthorizationFault_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDeleteSlackWorkspaceAuthorizationFault_Message})
-var sDeleteTeamsChannelConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTeamsChannelConfigurationException, Members: &mDeleteTeamsChannelConfigurationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTeamsChannelConfigurationException})
-var sDeleteTeamsChannelConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDeleteTeamsChannelConfigurationException_Message})
-var sDeleteTeamsConfiguredTeamException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTeamsConfiguredTeamException, Members: &mDeleteTeamsConfiguredTeamException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTeamsConfiguredTeamException})
-var sDeleteTeamsConfiguredTeamException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDeleteTeamsConfiguredTeamException_Message})
-var sDescribeChimeWebhookConfigurationsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeChimeWebhookConfigurationsException, Members: &mDescribeChimeWebhookConfigurationsException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eDescribeChimeWebhookConfigurationsException})
-var sDescribeChimeWebhookConfigurationsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDescribeChimeWebhookConfigurationsException_Message})
-var sDescribeSlackChannelConfigurationsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSlackChannelConfigurationsException, Members: &mDescribeSlackChannelConfigurationsException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSlackChannelConfigurationsException})
-var sDescribeSlackChannelConfigurationsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDescribeSlackChannelConfigurationsException_Message})
-var sDescribeSlackUserIdentitiesException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSlackUserIdentitiesException, Members: &mDescribeSlackUserIdentitiesException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSlackUserIdentitiesException})
-var sDescribeSlackUserIdentitiesException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDescribeSlackUserIdentitiesException_Message})
-var sDescribeSlackWorkspacesException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSlackWorkspacesException, Members: &mDescribeSlackWorkspacesException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSlackWorkspacesException})
-var sDescribeSlackWorkspacesException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDescribeSlackWorkspacesException_Message})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sGetAccountPreferencesException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountPreferencesException, Members: &mGetAccountPreferencesException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountPreferencesException})
-var sGetAccountPreferencesException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eGetAccountPreferencesException_Message})
-var sGetTeamsChannelConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTeamsChannelConfigurationException, Members: &mGetTeamsChannelConfigurationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eGetTeamsChannelConfigurationException})
-var sGetTeamsChannelConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eGetTeamsChannelConfigurationException_Message})
-var s_GuardrailPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailPolicyArn, Type: smithy.ShapeTypeString, Ext: &e_GuardrailPolicyArn})
-var s_GuardrailPolicyArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GuardrailPolicyArnList, Members: &m_GuardrailPolicyArnList, Type: smithy.ShapeTypeList, Ext: &e_GuardrailPolicyArnList})
-var s_GuardrailPolicyArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_GuardrailPolicyArn, Type: smithy.ShapeTypeString, Ext: &e_GuardrailPolicyArnList_member})
-var sInternalServiceError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceError, Members: &mInternalServiceError, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceError})
-var sInternalServiceError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServiceError_Message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_message})
-var sInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRequestException, Members: &mInvalidRequestException, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRequestException})
-var sInvalidRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_message})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var sListMicrosoftTeamsConfiguredTeamsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrosoftTeamsConfiguredTeamsException, Members: &mListMicrosoftTeamsConfiguredTeamsException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eListMicrosoftTeamsConfiguredTeamsException})
-var sListMicrosoftTeamsConfiguredTeamsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eListMicrosoftTeamsConfiguredTeamsException_Message})
-var sListMicrosoftTeamsUserIdentitiesException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrosoftTeamsUserIdentitiesException, Members: &mListMicrosoftTeamsUserIdentitiesException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eListMicrosoftTeamsUserIdentitiesException})
-var sListMicrosoftTeamsUserIdentitiesException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eListMicrosoftTeamsUserIdentitiesException_Message})
-var sListTeamsChannelConfigurationsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTeamsChannelConfigurationsException, Members: &mListTeamsChannelConfigurationsException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eListTeamsChannelConfigurationsException})
-var sListTeamsChannelConfigurationsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eListTeamsChannelConfigurationsException_Message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var s_ResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ResourceIdentifier})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t41, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_ResourceState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceState, Type: smithy.ShapeTypeString, Ext: &e_ResourceState})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
-var sSlackChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlackChannelConfiguration, Members: &mSlackChannelConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSlackChannelConfiguration})
-var sSlackChannelConfiguration_SlackTeamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackTeamName", ID: &i_SlackTeamName, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_SlackTeamName})
-var sSlackChannelConfiguration_SlackTeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackTeamId", ID: &i_SlackTeamId, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_SlackTeamId})
-var sSlackChannelConfiguration_SlackChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackChannelId", ID: &i_SlackChannelId, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_SlackChannelId})
-var sSlackChannelConfiguration_SlackChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackChannelName", ID: &i_SlackChannelDisplayName, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_SlackChannelName})
-var sSlackChannelConfiguration_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_ChatConfigurationArn})
-var sSlackChannelConfiguration_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_IamRoleArn})
-var sSlackChannelConfiguration_SnsTopicArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicArns", ID: &i_SnsTopicArnList, Members: &m_SnsTopicArnList, Type: smithy.ShapeTypeList, Ext: &eSlackChannelConfiguration_SnsTopicArns})
-var sSlackChannelConfiguration_ConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationName", ID: &i_ConfigurationName, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_ConfigurationName})
-var sSlackChannelConfiguration_LoggingLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingLevel", ID: &i_CustomerCwLogLevel, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_LoggingLevel})
-var sSlackChannelConfiguration_GuardrailPolicyArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuardrailPolicyArns", ID: &i_GuardrailPolicyArnList, Members: &m_GuardrailPolicyArnList, Type: smithy.ShapeTypeList, Ext: &eSlackChannelConfiguration_GuardrailPolicyArns})
-var sSlackChannelConfiguration_UserAuthorizationRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserAuthorizationRequired", ID: &i_BooleanAccountPreference, Type: smithy.ShapeTypeBoolean, Ext: &eSlackChannelConfiguration_UserAuthorizationRequired})
-var sSlackChannelConfiguration_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eSlackChannelConfiguration_Tags})
-var sSlackChannelConfiguration_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ResourceState, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_State})
-var sSlackChannelConfiguration_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSlackChannelConfiguration_StateReason})
-var s_SlackChannelConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlackChannelConfigurationList, Members: &m_SlackChannelConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_SlackChannelConfigurationList})
-var s_SlackChannelConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSlackChannelConfiguration, Members: &mSlackChannelConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_SlackChannelConfigurationList_member})
-var s_SlackChannelDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlackChannelDisplayName, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &e_SlackChannelDisplayName})
-var s_SlackChannelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlackChannelId, Type: smithy.ShapeTypeString, Ext: &e_SlackChannelId})
-var s_SlackTeamId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlackTeamId, Type: smithy.ShapeTypeString, Ext: &e_SlackTeamId})
-var s_SlackTeamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlackTeamName, Type: smithy.ShapeTypeString, Ext: &e_SlackTeamName})
-var s_SlackUserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlackUserId, Type: smithy.ShapeTypeString, Ext: &e_SlackUserId})
-var s_SlackUserIdentitiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlackUserIdentitiesList, Members: &m_SlackUserIdentitiesList, Type: smithy.ShapeTypeList, Ext: &e_SlackUserIdentitiesList})
-var s_SlackUserIdentitiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSlackUserIdentity, Members: &mSlackUserIdentity, Type: smithy.ShapeTypeStructure, Ext: &e_SlackUserIdentitiesList_member})
-var sSlackUserIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlackUserIdentity, Members: &mSlackUserIdentity, Type: smithy.ShapeTypeStructure, Ext: &eSlackUserIdentity})
-var sSlackUserIdentity_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eSlackUserIdentity_IamRoleArn})
-var sSlackUserIdentity_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eSlackUserIdentity_ChatConfigurationArn})
-var sSlackUserIdentity_SlackTeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackTeamId", ID: &i_SlackTeamId, Type: smithy.ShapeTypeString, Ext: &eSlackUserIdentity_SlackTeamId})
-var sSlackUserIdentity_SlackUserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackUserId", ID: &i_SlackUserId, Type: smithy.ShapeTypeString, Ext: &eSlackUserIdentity_SlackUserId})
-var sSlackUserIdentity_AwsUserIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsUserIdentity", ID: &i_AwsUserIdentity, Type: smithy.ShapeTypeString, Ext: &eSlackUserIdentity_AwsUserIdentity})
-var sSlackWorkspace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlackWorkspace, Members: &mSlackWorkspace, Type: smithy.ShapeTypeStructure, Ext: &eSlackWorkspace})
-var sSlackWorkspace_SlackTeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackTeamId", ID: &i_SlackTeamId, Type: smithy.ShapeTypeString, Ext: &eSlackWorkspace_SlackTeamId})
-var sSlackWorkspace_SlackTeamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackTeamName", ID: &i_SlackTeamName, Type: smithy.ShapeTypeString, Ext: &eSlackWorkspace_SlackTeamName})
-var sSlackWorkspace_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ResourceState, Type: smithy.ShapeTypeString, Ext: &eSlackWorkspace_State})
-var sSlackWorkspace_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSlackWorkspace_StateReason})
-var s_SlackWorkspacesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlackWorkspacesList, Members: &m_SlackWorkspacesList, Type: smithy.ShapeTypeList, Ext: &e_SlackWorkspacesList})
-var s_SlackWorkspacesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSlackWorkspace, Members: &mSlackWorkspace, Type: smithy.ShapeTypeStructure, Ext: &e_SlackWorkspacesList_member})
-var s_SnsTopicArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnsTopicArnList, Members: &m_SnsTopicArnList, Type: smithy.ShapeTypeList, Ext: &e_SnsTopicArnList})
-var s_SnsTopicArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_SnsTopicArnList_member})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKey", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_TagKey})
-var sTag_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagValue", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_TagValue})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &e_Tags})
-var s_Tags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_Tags_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TeamChannelConfigurationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TeamChannelConfigurationsList, Members: &m_TeamChannelConfigurationsList, Type: smithy.ShapeTypeList, Ext: &e_TeamChannelConfigurationsList})
-var s_TeamChannelConfigurationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTeamsChannelConfiguration, Members: &mTeamsChannelConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_TeamChannelConfigurationsList_member})
-var s_TeamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TeamName, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &e_TeamName})
-var sTeamsChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTeamsChannelConfiguration, Members: &mTeamsChannelConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTeamsChannelConfiguration})
-var sTeamsChannelConfiguration_ChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelId", ID: &i_TeamsChannelId, Type: smithy.ShapeTypeString, Ext: &eTeamsChannelConfiguration_ChannelId})
-var sTeamsChannelConfiguration_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_TeamsChannelName, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eTeamsChannelConfiguration_ChannelName})
-var sTeamsChannelConfiguration_TeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eTeamsChannelConfiguration_TeamId})
-var sTeamsChannelConfiguration_TeamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamName", ID: &i_TeamName, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eTeamsChannelConfiguration_TeamName})
-var sTeamsChannelConfiguration_TenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TenantId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eTeamsChannelConfiguration_TenantId})
-var sTeamsChannelConfiguration_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eTeamsChannelConfiguration_ChatConfigurationArn})
-var sTeamsChannelConfiguration_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTeamsChannelConfiguration_IamRoleArn})
-var sTeamsChannelConfiguration_SnsTopicArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicArns", ID: &i_SnsTopicArnList, Members: &m_SnsTopicArnList, Type: smithy.ShapeTypeList, Ext: &eTeamsChannelConfiguration_SnsTopicArns})
-var sTeamsChannelConfiguration_ConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationName", ID: &i_ConfigurationName, Type: smithy.ShapeTypeString, Ext: &eTeamsChannelConfiguration_ConfigurationName})
-var sTeamsChannelConfiguration_LoggingLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingLevel", ID: &i_CustomerCwLogLevel, Type: smithy.ShapeTypeString, Ext: &eTeamsChannelConfiguration_LoggingLevel})
-var sTeamsChannelConfiguration_GuardrailPolicyArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuardrailPolicyArns", ID: &i_GuardrailPolicyArnList, Members: &m_GuardrailPolicyArnList, Type: smithy.ShapeTypeList, Ext: &eTeamsChannelConfiguration_GuardrailPolicyArns})
-var sTeamsChannelConfiguration_UserAuthorizationRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserAuthorizationRequired", ID: &i_BooleanAccountPreference, Type: smithy.ShapeTypeBoolean, Ext: &eTeamsChannelConfiguration_UserAuthorizationRequired})
-var sTeamsChannelConfiguration_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eTeamsChannelConfiguration_Tags})
-var sTeamsChannelConfiguration_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ResourceState, Type: smithy.ShapeTypeString, Ext: &eTeamsChannelConfiguration_State})
-var sTeamsChannelConfiguration_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTeamsChannelConfiguration_StateReason})
-var s_TeamsChannelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TeamsChannelId, Type: smithy.ShapeTypeString, Ext: &e_TeamsChannelId})
-var s_TeamsChannelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TeamsChannelName, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &e_TeamsChannelName})
-var s_TeamsUserIdentitiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TeamsUserIdentitiesList, Members: &m_TeamsUserIdentitiesList, Type: smithy.ShapeTypeList, Ext: &e_TeamsUserIdentitiesList})
-var s_TeamsUserIdentitiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTeamsUserIdentity, Members: &mTeamsUserIdentity, Type: smithy.ShapeTypeStructure, Ext: &e_TeamsUserIdentitiesList_member})
-var sTeamsUserIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTeamsUserIdentity, Members: &mTeamsUserIdentity, Type: smithy.ShapeTypeStructure, Ext: &eTeamsUserIdentity})
-var sTeamsUserIdentity_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTeamsUserIdentity_IamRoleArn})
-var sTeamsUserIdentity_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eTeamsUserIdentity_ChatConfigurationArn})
-var sTeamsUserIdentity_TeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eTeamsUserIdentity_TeamId})
-var sTeamsUserIdentity_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eTeamsUserIdentity_UserId})
-var sTeamsUserIdentity_AwsUserIdentity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsUserIdentity", ID: &i_AwsUserIdentity, Type: smithy.ShapeTypeString, Ext: &eTeamsUserIdentity_AwsUserIdentity})
-var sTeamsUserIdentity_TeamsChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamsChannelId", ID: &i_TeamsChannelId, Type: smithy.ShapeTypeString, Ext: &eTeamsUserIdentity_TeamsChannelId})
-var sTeamsUserIdentity_TeamsTenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamsTenantId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eTeamsUserIdentity_TeamsTenantId})
-var sTooManyTagsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsException, Members: &mTooManyTagsException, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsException})
-var sTooManyTagsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_message})
-var sUnauthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedException, Members: &mUnauthorizedException, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedException})
-var sUnauthorizedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedException_message})
-var sUpdateAccountPreferencesException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountPreferencesException, Members: &mUpdateAccountPreferencesException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountPreferencesException})
-var sUpdateAccountPreferencesException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUpdateAccountPreferencesException_Message})
-var sUpdateChimeWebhookConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChimeWebhookConfigurationException, Members: &mUpdateChimeWebhookConfigurationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChimeWebhookConfigurationException})
-var sUpdateChimeWebhookConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUpdateChimeWebhookConfigurationException_Message})
-var sUpdateSlackChannelConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSlackChannelConfigurationException, Members: &mUpdateSlackChannelConfigurationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSlackChannelConfigurationException})
-var sUpdateSlackChannelConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationException_Message})
-var sUpdateTeamsChannelConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTeamsChannelConfigurationException, Members: &mUpdateTeamsChannelConfigurationException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTeamsChannelConfigurationException})
-var sUpdateTeamsChannelConfigurationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUpdateTeamsChannelConfigurationException_Message})
-var s_UUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_UUID})
-var sAssociateToConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateToConfigurationRequest, Members: &mAssociateToConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateToConfigurationRequest})
-var sAssociateToConfigurationRequest_Resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resource", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eAssociateToConfigurationRequest_Resource})
-var sAssociateToConfigurationRequest_ChatConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfiguration", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eAssociateToConfigurationRequest_ChatConfiguration})
-var sAssociateToConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateToConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eAssociateToConfigurationResult})
-var sCreateChimeWebhookConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChimeWebhookConfigurationRequest, Members: &mCreateChimeWebhookConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateChimeWebhookConfigurationRequest})
-var sCreateChimeWebhookConfigurationRequest_WebhookDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebhookDescription", ID: &i_ChimeWebhookDescription, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateChimeWebhookConfigurationRequest_WebhookDescription})
-var sCreateChimeWebhookConfigurationRequest_WebhookUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebhookUrl", ID: &i_ChimeWebhookUrl, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateChimeWebhookConfigurationRequest_WebhookUrl})
-var sCreateChimeWebhookConfigurationRequest_SnsTopicArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicArns", ID: &i_SnsTopicArnList, Members: &m_SnsTopicArnList, Type: smithy.ShapeTypeList, Ext: &eCreateChimeWebhookConfigurationRequest_SnsTopicArns})
-var sCreateChimeWebhookConfigurationRequest_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateChimeWebhookConfigurationRequest_IamRoleArn})
-var sCreateChimeWebhookConfigurationRequest_ConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationName", ID: &i_ConfigurationName, Type: smithy.ShapeTypeString, Ext: &eCreateChimeWebhookConfigurationRequest_ConfigurationName})
-var sCreateChimeWebhookConfigurationRequest_LoggingLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingLevel", ID: &i_CustomerCwLogLevel, Type: smithy.ShapeTypeString, Ext: &eCreateChimeWebhookConfigurationRequest_LoggingLevel})
-var sCreateChimeWebhookConfigurationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateChimeWebhookConfigurationRequest_Tags})
-var sCreateChimeWebhookConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChimeWebhookConfigurationResult, Members: &mCreateChimeWebhookConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateChimeWebhookConfigurationResult})
-var sCreateChimeWebhookConfigurationResult_WebhookConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebhookConfiguration", ID: &iChimeWebhookConfiguration, Members: &mChimeWebhookConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateChimeWebhookConfigurationResult_WebhookConfiguration})
-var sCreateCustomActionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCustomActionRequest, Members: &mCreateCustomActionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCustomActionRequest})
-var sCreateCustomActionRequest_Definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Definition", ID: &iCustomActionDefinition, Members: &mCustomActionDefinition, Type: smithy.ShapeTypeStructure, Ext: &eCreateCustomActionRequest_Definition})
-var sCreateCustomActionRequest_AliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AliasName", ID: &i_CustomActionAliasName, Type: smithy.ShapeTypeString, Ext: &eCreateCustomActionRequest_AliasName})
-var sCreateCustomActionRequest_Attachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attachments", ID: &i_CustomActionAttachmentList, Members: &m_CustomActionAttachmentList, Type: smithy.ShapeTypeList, Ext: &eCreateCustomActionRequest_Attachments})
-var sCreateCustomActionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateCustomActionRequest_Tags})
-var sCreateCustomActionRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateCustomActionRequest_ClientToken})
-var sCreateCustomActionRequest_ActionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionName", ID: &i_CustomActionName, Type: smithy.ShapeTypeString, Ext: &eCreateCustomActionRequest_ActionName})
-var sCreateCustomActionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCustomActionResult, Members: &mCreateCustomActionResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateCustomActionResult})
-var sCreateCustomActionResult_CustomActionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomActionArn", ID: &i_CustomActionArn, Type: smithy.ShapeTypeString, Ext: &eCreateCustomActionResult_CustomActionArn})
-var sCreateTeamsChannelConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTeamsChannelConfigurationRequest, Members: &mCreateTeamsChannelConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTeamsChannelConfigurationRequest})
-var sCreateTeamsChannelConfigurationRequest_ChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelId", ID: &i_TeamsChannelId, Type: smithy.ShapeTypeString, Ext: &eCreateTeamsChannelConfigurationRequest_ChannelId})
-var sCreateTeamsChannelConfigurationRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_TeamsChannelName, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateTeamsChannelConfigurationRequest_ChannelName})
-var sCreateTeamsChannelConfigurationRequest_TeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateTeamsChannelConfigurationRequest_TeamId})
-var sCreateTeamsChannelConfigurationRequest_TeamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamName", ID: &i_TeamName, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateTeamsChannelConfigurationRequest_TeamName})
-var sCreateTeamsChannelConfigurationRequest_TenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TenantId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateTeamsChannelConfigurationRequest_TenantId})
-var sCreateTeamsChannelConfigurationRequest_SnsTopicArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicArns", ID: &i_SnsTopicArnList, Members: &m_SnsTopicArnList, Type: smithy.ShapeTypeList, Ext: &eCreateTeamsChannelConfigurationRequest_SnsTopicArns})
-var sCreateTeamsChannelConfigurationRequest_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateTeamsChannelConfigurationRequest_IamRoleArn})
-var sCreateTeamsChannelConfigurationRequest_ConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationName", ID: &i_ConfigurationName, Type: smithy.ShapeTypeString, Ext: &eCreateTeamsChannelConfigurationRequest_ConfigurationName})
-var sCreateTeamsChannelConfigurationRequest_LoggingLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingLevel", ID: &i_CustomerCwLogLevel, Type: smithy.ShapeTypeString, Ext: &eCreateTeamsChannelConfigurationRequest_LoggingLevel})
-var sCreateTeamsChannelConfigurationRequest_GuardrailPolicyArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuardrailPolicyArns", ID: &i_GuardrailPolicyArnList, Members: &m_GuardrailPolicyArnList, Type: smithy.ShapeTypeList, Ext: &eCreateTeamsChannelConfigurationRequest_GuardrailPolicyArns})
-var sCreateTeamsChannelConfigurationRequest_UserAuthorizationRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserAuthorizationRequired", ID: &i_BooleanAccountPreference, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTeamsChannelConfigurationRequest_UserAuthorizationRequired})
-var sCreateTeamsChannelConfigurationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateTeamsChannelConfigurationRequest_Tags})
-var sCreateTeamsChannelConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTeamsChannelConfigurationResult, Members: &mCreateTeamsChannelConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateTeamsChannelConfigurationResult})
-var sCreateTeamsChannelConfigurationResult_ChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelConfiguration", ID: &iTeamsChannelConfiguration, Members: &mTeamsChannelConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateTeamsChannelConfigurationResult_ChannelConfiguration})
-var sCreateSlackChannelConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSlackChannelConfigurationRequest, Members: &mCreateSlackChannelConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSlackChannelConfigurationRequest})
-var sCreateSlackChannelConfigurationRequest_SlackTeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackTeamId", ID: &i_SlackTeamId, Type: smithy.ShapeTypeString, Ext: &eCreateSlackChannelConfigurationRequest_SlackTeamId})
-var sCreateSlackChannelConfigurationRequest_SlackChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackChannelId", ID: &i_SlackChannelId, Type: smithy.ShapeTypeString, Ext: &eCreateSlackChannelConfigurationRequest_SlackChannelId})
-var sCreateSlackChannelConfigurationRequest_SlackChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackChannelName", ID: &i_SlackChannelDisplayName, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateSlackChannelConfigurationRequest_SlackChannelName})
-var sCreateSlackChannelConfigurationRequest_SnsTopicArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicArns", ID: &i_SnsTopicArnList, Members: &m_SnsTopicArnList, Type: smithy.ShapeTypeList, Ext: &eCreateSlackChannelConfigurationRequest_SnsTopicArns})
-var sCreateSlackChannelConfigurationRequest_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateSlackChannelConfigurationRequest_IamRoleArn})
-var sCreateSlackChannelConfigurationRequest_ConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationName", ID: &i_ConfigurationName, Type: smithy.ShapeTypeString, Ext: &eCreateSlackChannelConfigurationRequest_ConfigurationName})
-var sCreateSlackChannelConfigurationRequest_LoggingLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingLevel", ID: &i_CustomerCwLogLevel, Type: smithy.ShapeTypeString, Ext: &eCreateSlackChannelConfigurationRequest_LoggingLevel})
-var sCreateSlackChannelConfigurationRequest_GuardrailPolicyArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuardrailPolicyArns", ID: &i_GuardrailPolicyArnList, Members: &m_GuardrailPolicyArnList, Type: smithy.ShapeTypeList, Ext: &eCreateSlackChannelConfigurationRequest_GuardrailPolicyArns})
-var sCreateSlackChannelConfigurationRequest_UserAuthorizationRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserAuthorizationRequired", ID: &i_BooleanAccountPreference, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSlackChannelConfigurationRequest_UserAuthorizationRequired})
-var sCreateSlackChannelConfigurationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateSlackChannelConfigurationRequest_Tags})
-var sCreateSlackChannelConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSlackChannelConfigurationResult, Members: &mCreateSlackChannelConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateSlackChannelConfigurationResult})
-var sCreateSlackChannelConfigurationResult_ChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelConfiguration", ID: &iSlackChannelConfiguration, Members: &mSlackChannelConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateSlackChannelConfigurationResult_ChannelConfiguration})
-var sDeleteChimeWebhookConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChimeWebhookConfigurationRequest, Members: &mDeleteChimeWebhookConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChimeWebhookConfigurationRequest})
-var sDeleteChimeWebhookConfigurationRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteChimeWebhookConfigurationRequest_ChatConfigurationArn})
-var sDeleteChimeWebhookConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChimeWebhookConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChimeWebhookConfigurationResult})
-var sDeleteCustomActionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCustomActionRequest, Members: &mDeleteCustomActionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCustomActionRequest})
-var sDeleteCustomActionRequest_CustomActionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomActionArn", ID: &i_CustomActionArn, Type: smithy.ShapeTypeString, Ext: &eDeleteCustomActionRequest_CustomActionArn})
-var sDeleteCustomActionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCustomActionResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCustomActionResult})
-var sDeleteTeamsChannelConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTeamsChannelConfigurationRequest, Members: &mDeleteTeamsChannelConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTeamsChannelConfigurationRequest})
-var sDeleteTeamsChannelConfigurationRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteTeamsChannelConfigurationRequest_ChatConfigurationArn})
-var sDeleteTeamsChannelConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTeamsChannelConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTeamsChannelConfigurationResult})
-var sDeleteTeamsConfiguredTeamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTeamsConfiguredTeamRequest, Members: &mDeleteTeamsConfiguredTeamRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTeamsConfiguredTeamRequest})
-var sDeleteTeamsConfiguredTeamRequest_TeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDeleteTeamsConfiguredTeamRequest_TeamId})
-var sDeleteTeamsConfiguredTeamResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTeamsConfiguredTeamResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTeamsConfiguredTeamResult})
-var sDeleteMicrosoftTeamsUserIdentityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMicrosoftTeamsUserIdentityRequest, Members: &mDeleteMicrosoftTeamsUserIdentityRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMicrosoftTeamsUserIdentityRequest})
-var sDeleteMicrosoftTeamsUserIdentityRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteMicrosoftTeamsUserIdentityRequest_ChatConfigurationArn})
-var sDeleteMicrosoftTeamsUserIdentityRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDeleteMicrosoftTeamsUserIdentityRequest_UserId})
-var sDeleteMicrosoftTeamsUserIdentityResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMicrosoftTeamsUserIdentityResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMicrosoftTeamsUserIdentityResult})
-var sDeleteSlackChannelConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackChannelConfigurationRequest, Members: &mDeleteSlackChannelConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackChannelConfigurationRequest})
-var sDeleteSlackChannelConfigurationRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteSlackChannelConfigurationRequest_ChatConfigurationArn})
-var sDeleteSlackChannelConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackChannelConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackChannelConfigurationResult})
-var sDeleteSlackUserIdentityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackUserIdentityRequest, Members: &mDeleteSlackUserIdentityRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackUserIdentityRequest})
-var sDeleteSlackUserIdentityRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteSlackUserIdentityRequest_ChatConfigurationArn})
-var sDeleteSlackUserIdentityRequest_SlackTeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackTeamId", ID: &i_SlackTeamId, Type: smithy.ShapeTypeString, Ext: &eDeleteSlackUserIdentityRequest_SlackTeamId})
-var sDeleteSlackUserIdentityRequest_SlackUserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackUserId", ID: &i_SlackUserId, Type: smithy.ShapeTypeString, Ext: &eDeleteSlackUserIdentityRequest_SlackUserId})
-var sDeleteSlackUserIdentityResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackUserIdentityResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackUserIdentityResult})
-var sDeleteSlackWorkspaceAuthorizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackWorkspaceAuthorizationRequest, Members: &mDeleteSlackWorkspaceAuthorizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackWorkspaceAuthorizationRequest})
-var sDeleteSlackWorkspaceAuthorizationRequest_SlackTeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackTeamId", ID: &i_SlackTeamId, Type: smithy.ShapeTypeString, Ext: &eDeleteSlackWorkspaceAuthorizationRequest_SlackTeamId})
-var sDeleteSlackWorkspaceAuthorizationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlackWorkspaceAuthorizationResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlackWorkspaceAuthorizationResult})
-var sDescribeChimeWebhookConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeChimeWebhookConfigurationsRequest, Members: &mDescribeChimeWebhookConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeChimeWebhookConfigurationsRequest})
-var sDescribeChimeWebhookConfigurationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeChimeWebhookConfigurationsRequest_MaxResults})
-var sDescribeChimeWebhookConfigurationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeChimeWebhookConfigurationsRequest_NextToken})
-var sDescribeChimeWebhookConfigurationsRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeChimeWebhookConfigurationsRequest_ChatConfigurationArn})
-var sDescribeChimeWebhookConfigurationsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeChimeWebhookConfigurationsResult, Members: &mDescribeChimeWebhookConfigurationsResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeChimeWebhookConfigurationsResult})
-var sDescribeChimeWebhookConfigurationsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeChimeWebhookConfigurationsResult_NextToken})
-var sDescribeChimeWebhookConfigurationsResult_WebhookConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebhookConfigurations", ID: &i_ChimeWebhookConfigurationList, Members: &m_ChimeWebhookConfigurationList, Type: smithy.ShapeTypeList, Ext: &eDescribeChimeWebhookConfigurationsResult_WebhookConfigurations})
-var sDescribeSlackChannelConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSlackChannelConfigurationsRequest, Members: &mDescribeSlackChannelConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSlackChannelConfigurationsRequest})
-var sDescribeSlackChannelConfigurationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSlackChannelConfigurationsRequest_MaxResults})
-var sDescribeSlackChannelConfigurationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSlackChannelConfigurationsRequest_NextToken})
-var sDescribeSlackChannelConfigurationsRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeSlackChannelConfigurationsRequest_ChatConfigurationArn})
-var sDescribeSlackChannelConfigurationsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSlackChannelConfigurationsResult, Members: &mDescribeSlackChannelConfigurationsResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSlackChannelConfigurationsResult})
-var sDescribeSlackChannelConfigurationsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSlackChannelConfigurationsResult_NextToken})
-var sDescribeSlackChannelConfigurationsResult_SlackChannelConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackChannelConfigurations", ID: &i_SlackChannelConfigurationList, Members: &m_SlackChannelConfigurationList, Type: smithy.ShapeTypeList, Ext: &eDescribeSlackChannelConfigurationsResult_SlackChannelConfigurations})
-var sDescribeSlackUserIdentitiesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSlackUserIdentitiesRequest, Members: &mDescribeSlackUserIdentitiesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSlackUserIdentitiesRequest})
-var sDescribeSlackUserIdentitiesRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeSlackUserIdentitiesRequest_ChatConfigurationArn})
-var sDescribeSlackUserIdentitiesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSlackUserIdentitiesRequest_NextToken})
-var sDescribeSlackUserIdentitiesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSlackUserIdentitiesRequest_MaxResults})
-var sDescribeSlackUserIdentitiesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSlackUserIdentitiesResult, Members: &mDescribeSlackUserIdentitiesResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSlackUserIdentitiesResult})
-var sDescribeSlackUserIdentitiesResult_SlackUserIdentities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackUserIdentities", ID: &i_SlackUserIdentitiesList, Members: &m_SlackUserIdentitiesList, Type: smithy.ShapeTypeList, Ext: &eDescribeSlackUserIdentitiesResult_SlackUserIdentities})
-var sDescribeSlackUserIdentitiesResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSlackUserIdentitiesResult_NextToken})
-var sDescribeSlackWorkspacesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSlackWorkspacesRequest, Members: &mDescribeSlackWorkspacesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSlackWorkspacesRequest})
-var sDescribeSlackWorkspacesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSlackWorkspacesRequest_MaxResults})
-var sDescribeSlackWorkspacesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSlackWorkspacesRequest_NextToken})
-var sDescribeSlackWorkspacesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSlackWorkspacesResult, Members: &mDescribeSlackWorkspacesResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSlackWorkspacesResult})
-var sDescribeSlackWorkspacesResult_SlackWorkspaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackWorkspaces", ID: &i_SlackWorkspacesList, Members: &m_SlackWorkspacesList, Type: smithy.ShapeTypeList, Ext: &eDescribeSlackWorkspacesResult_SlackWorkspaces})
-var sDescribeSlackWorkspacesResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSlackWorkspacesResult_NextToken})
-var sDisassociateFromConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateFromConfigurationRequest, Members: &mDisassociateFromConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateFromConfigurationRequest})
-var sDisassociateFromConfigurationRequest_Resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resource", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisassociateFromConfigurationRequest_Resource})
-var sDisassociateFromConfigurationRequest_ChatConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfiguration", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDisassociateFromConfigurationRequest_ChatConfiguration})
-var sDisassociateFromConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateFromConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateFromConfigurationResult})
-var sGetAccountPreferencesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountPreferencesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountPreferencesRequest})
-var sGetAccountPreferencesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountPreferencesResult, Members: &mGetAccountPreferencesResult, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountPreferencesResult})
-var sGetAccountPreferencesResult_AccountPreferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountPreferences", ID: &iAccountPreferences, Members: &mAccountPreferences, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountPreferencesResult_AccountPreferences})
-var sGetCustomActionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCustomActionRequest, Members: &mGetCustomActionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCustomActionRequest})
-var sGetCustomActionRequest_CustomActionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomActionArn", ID: &i_CustomActionArn, Type: smithy.ShapeTypeString, Ext: &eGetCustomActionRequest_CustomActionArn})
-var sGetCustomActionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCustomActionResult, Members: &mGetCustomActionResult, Type: smithy.ShapeTypeStructure, Ext: &eGetCustomActionResult})
-var sGetCustomActionResult_CustomAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomAction", ID: &iCustomAction, Members: &mCustomAction, Type: smithy.ShapeTypeStructure, Ext: &eGetCustomActionResult_CustomAction})
-var sGetTeamsChannelConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTeamsChannelConfigurationRequest, Members: &mGetTeamsChannelConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTeamsChannelConfigurationRequest})
-var sGetTeamsChannelConfigurationRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eGetTeamsChannelConfigurationRequest_ChatConfigurationArn})
-var sGetTeamsChannelConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTeamsChannelConfigurationResult, Members: &mGetTeamsChannelConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eGetTeamsChannelConfigurationResult})
-var sGetTeamsChannelConfigurationResult_ChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelConfiguration", ID: &iTeamsChannelConfiguration, Members: &mTeamsChannelConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetTeamsChannelConfigurationResult_ChannelConfiguration})
-var sListAssociationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssociationsRequest, Members: &mListAssociationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAssociationsRequest})
-var sListAssociationsRequest_ChatConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfiguration", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eListAssociationsRequest_ChatConfiguration})
-var sListAssociationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListAssociationsRequest_MaxResults})
-var sListAssociationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListAssociationsRequest_NextToken})
-var sListAssociationsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssociationsResult, Members: &mListAssociationsResult, Type: smithy.ShapeTypeStructure, Ext: &eListAssociationsResult})
-var sListAssociationsResult_Associations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Associations", ID: &i_AssociationList, Members: &m_AssociationList, Type: smithy.ShapeTypeList, Ext: &eListAssociationsResult_Associations})
-var sListAssociationsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListAssociationsResult_NextToken})
-var sListCustomActionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCustomActionsRequest, Members: &mListCustomActionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCustomActionsRequest})
-var sListCustomActionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListCustomActionsRequest_MaxResults})
-var sListCustomActionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListCustomActionsRequest_NextToken})
-var sListCustomActionsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCustomActionsResult, Members: &mListCustomActionsResult, Type: smithy.ShapeTypeStructure, Ext: &eListCustomActionsResult})
-var sListCustomActionsResult_CustomActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomActions", ID: &i_CustomActionArnList, Members: &m_CustomActionArnList, Type: smithy.ShapeTypeList, Ext: &eListCustomActionsResult_CustomActions})
-var sListCustomActionsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListCustomActionsResult_NextToken})
-var sListTeamsChannelConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTeamsChannelConfigurationsRequest, Members: &mListTeamsChannelConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTeamsChannelConfigurationsRequest})
-var sListTeamsChannelConfigurationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTeamsChannelConfigurationsRequest_MaxResults})
-var sListTeamsChannelConfigurationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListTeamsChannelConfigurationsRequest_NextToken})
-var sListTeamsChannelConfigurationsRequest_TeamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eListTeamsChannelConfigurationsRequest_TeamId})
-var sListTeamsChannelConfigurationsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTeamsChannelConfigurationsResult, Members: &mListTeamsChannelConfigurationsResult, Type: smithy.ShapeTypeStructure, Ext: &eListTeamsChannelConfigurationsResult})
-var sListTeamsChannelConfigurationsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListTeamsChannelConfigurationsResult_NextToken})
-var sListTeamsChannelConfigurationsResult_TeamChannelConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamChannelConfigurations", ID: &i_TeamChannelConfigurationsList, Members: &m_TeamChannelConfigurationsList, Type: smithy.ShapeTypeList, Ext: &eListTeamsChannelConfigurationsResult_TeamChannelConfigurations})
-var sListMicrosoftTeamsConfiguredTeamsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrosoftTeamsConfiguredTeamsRequest, Members: &mListMicrosoftTeamsConfiguredTeamsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMicrosoftTeamsConfiguredTeamsRequest})
-var sListMicrosoftTeamsConfiguredTeamsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListMicrosoftTeamsConfiguredTeamsRequest_MaxResults})
-var sListMicrosoftTeamsConfiguredTeamsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListMicrosoftTeamsConfiguredTeamsRequest_NextToken})
-var sListMicrosoftTeamsConfiguredTeamsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrosoftTeamsConfiguredTeamsResult, Members: &mListMicrosoftTeamsConfiguredTeamsResult, Type: smithy.ShapeTypeStructure, Ext: &eListMicrosoftTeamsConfiguredTeamsResult})
-var sListMicrosoftTeamsConfiguredTeamsResult_ConfiguredTeams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfiguredTeams", ID: &i_ConfiguredTeamsList, Members: &m_ConfiguredTeamsList, Type: smithy.ShapeTypeList, Ext: &eListMicrosoftTeamsConfiguredTeamsResult_ConfiguredTeams})
-var sListMicrosoftTeamsConfiguredTeamsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListMicrosoftTeamsConfiguredTeamsResult_NextToken})
-var sListMicrosoftTeamsUserIdentitiesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrosoftTeamsUserIdentitiesRequest, Members: &mListMicrosoftTeamsUserIdentitiesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMicrosoftTeamsUserIdentitiesRequest})
-var sListMicrosoftTeamsUserIdentitiesRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eListMicrosoftTeamsUserIdentitiesRequest_ChatConfigurationArn})
-var sListMicrosoftTeamsUserIdentitiesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListMicrosoftTeamsUserIdentitiesRequest_NextToken})
-var sListMicrosoftTeamsUserIdentitiesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListMicrosoftTeamsUserIdentitiesRequest_MaxResults})
-var sListMicrosoftTeamsUserIdentitiesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMicrosoftTeamsUserIdentitiesResult, Members: &mListMicrosoftTeamsUserIdentitiesResult, Type: smithy.ShapeTypeStructure, Ext: &eListMicrosoftTeamsUserIdentitiesResult})
-var sListMicrosoftTeamsUserIdentitiesResult_TeamsUserIdentities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TeamsUserIdentities", ID: &i_TeamsUserIdentitiesList, Members: &m_TeamsUserIdentitiesList, Type: smithy.ShapeTypeList, Ext: &eListMicrosoftTeamsUserIdentitiesResult_TeamsUserIdentities})
-var sListMicrosoftTeamsUserIdentitiesResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListMicrosoftTeamsUserIdentitiesResult_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceARN})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceARN})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceARN})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateAccountPreferencesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountPreferencesRequest, Members: &mUpdateAccountPreferencesRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountPreferencesRequest})
-var sUpdateAccountPreferencesRequest_UserAuthorizationRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserAuthorizationRequired", ID: &i_BooleanAccountPreference, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateAccountPreferencesRequest_UserAuthorizationRequired})
-var sUpdateAccountPreferencesRequest_TrainingDataCollectionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingDataCollectionEnabled", ID: &i_BooleanAccountPreference, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateAccountPreferencesRequest_TrainingDataCollectionEnabled})
-var sUpdateAccountPreferencesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountPreferencesResult, Members: &mUpdateAccountPreferencesResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountPreferencesResult})
-var sUpdateAccountPreferencesResult_AccountPreferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountPreferences", ID: &iAccountPreferences, Members: &mAccountPreferences, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountPreferencesResult_AccountPreferences})
-var sUpdateChimeWebhookConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChimeWebhookConfigurationRequest, Members: &mUpdateChimeWebhookConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChimeWebhookConfigurationRequest})
-var sUpdateChimeWebhookConfigurationRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateChimeWebhookConfigurationRequest_ChatConfigurationArn})
-var sUpdateChimeWebhookConfigurationRequest_WebhookDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebhookDescription", ID: &i_ChimeWebhookDescription, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eUpdateChimeWebhookConfigurationRequest_WebhookDescription})
-var sUpdateChimeWebhookConfigurationRequest_WebhookUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebhookUrl", ID: &i_ChimeWebhookUrl, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eUpdateChimeWebhookConfigurationRequest_WebhookUrl})
-var sUpdateChimeWebhookConfigurationRequest_SnsTopicArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicArns", ID: &i_SnsTopicArnList, Members: &m_SnsTopicArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateChimeWebhookConfigurationRequest_SnsTopicArns})
-var sUpdateChimeWebhookConfigurationRequest_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateChimeWebhookConfigurationRequest_IamRoleArn})
-var sUpdateChimeWebhookConfigurationRequest_LoggingLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingLevel", ID: &i_CustomerCwLogLevel, Type: smithy.ShapeTypeString, Ext: &eUpdateChimeWebhookConfigurationRequest_LoggingLevel})
-var sUpdateChimeWebhookConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChimeWebhookConfigurationResult, Members: &mUpdateChimeWebhookConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChimeWebhookConfigurationResult})
-var sUpdateChimeWebhookConfigurationResult_WebhookConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebhookConfiguration", ID: &iChimeWebhookConfiguration, Members: &mChimeWebhookConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChimeWebhookConfigurationResult_WebhookConfiguration})
-var sUpdateCustomActionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCustomActionRequest, Members: &mUpdateCustomActionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCustomActionRequest})
-var sUpdateCustomActionRequest_CustomActionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomActionArn", ID: &i_CustomActionArn, Type: smithy.ShapeTypeString, Ext: &eUpdateCustomActionRequest_CustomActionArn})
-var sUpdateCustomActionRequest_Definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Definition", ID: &iCustomActionDefinition, Members: &mCustomActionDefinition, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCustomActionRequest_Definition})
-var sUpdateCustomActionRequest_AliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AliasName", ID: &i_CustomActionAliasName, Type: smithy.ShapeTypeString, Ext: &eUpdateCustomActionRequest_AliasName})
-var sUpdateCustomActionRequest_Attachments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attachments", ID: &i_CustomActionAttachmentList, Members: &m_CustomActionAttachmentList, Type: smithy.ShapeTypeList, Ext: &eUpdateCustomActionRequest_Attachments})
-var sUpdateCustomActionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCustomActionResult, Members: &mUpdateCustomActionResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCustomActionResult})
-var sUpdateCustomActionResult_CustomActionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomActionArn", ID: &i_CustomActionArn, Type: smithy.ShapeTypeString, Ext: &eUpdateCustomActionResult_CustomActionArn})
-var sUpdateTeamsChannelConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTeamsChannelConfigurationRequest, Members: &mUpdateTeamsChannelConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTeamsChannelConfigurationRequest})
-var sUpdateTeamsChannelConfigurationRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateTeamsChannelConfigurationRequest_ChatConfigurationArn})
-var sUpdateTeamsChannelConfigurationRequest_ChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelId", ID: &i_TeamsChannelId, Type: smithy.ShapeTypeString, Ext: &eUpdateTeamsChannelConfigurationRequest_ChannelId})
-var sUpdateTeamsChannelConfigurationRequest_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelName", ID: &i_TeamsChannelName, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eUpdateTeamsChannelConfigurationRequest_ChannelName})
-var sUpdateTeamsChannelConfigurationRequest_SnsTopicArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicArns", ID: &i_SnsTopicArnList, Members: &m_SnsTopicArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateTeamsChannelConfigurationRequest_SnsTopicArns})
-var sUpdateTeamsChannelConfigurationRequest_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateTeamsChannelConfigurationRequest_IamRoleArn})
-var sUpdateTeamsChannelConfigurationRequest_LoggingLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingLevel", ID: &i_CustomerCwLogLevel, Type: smithy.ShapeTypeString, Ext: &eUpdateTeamsChannelConfigurationRequest_LoggingLevel})
-var sUpdateTeamsChannelConfigurationRequest_GuardrailPolicyArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuardrailPolicyArns", ID: &i_GuardrailPolicyArnList, Members: &m_GuardrailPolicyArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateTeamsChannelConfigurationRequest_GuardrailPolicyArns})
-var sUpdateTeamsChannelConfigurationRequest_UserAuthorizationRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserAuthorizationRequired", ID: &i_BooleanAccountPreference, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateTeamsChannelConfigurationRequest_UserAuthorizationRequired})
-var sUpdateTeamsChannelConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTeamsChannelConfigurationResult, Members: &mUpdateTeamsChannelConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTeamsChannelConfigurationResult})
-var sUpdateTeamsChannelConfigurationResult_ChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelConfiguration", ID: &iTeamsChannelConfiguration, Members: &mTeamsChannelConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTeamsChannelConfigurationResult_ChannelConfiguration})
-var sUpdateSlackChannelConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSlackChannelConfigurationRequest, Members: &mUpdateSlackChannelConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSlackChannelConfigurationRequest})
-var sUpdateSlackChannelConfigurationRequest_ChatConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChatConfigurationArn", ID: &i_ChatConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationRequest_ChatConfigurationArn})
-var sUpdateSlackChannelConfigurationRequest_SlackChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackChannelId", ID: &i_SlackChannelId, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationRequest_SlackChannelId})
-var sUpdateSlackChannelConfigurationRequest_SlackChannelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SlackChannelName", ID: &i_SlackChannelDisplayName, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationRequest_SlackChannelName})
-var sUpdateSlackChannelConfigurationRequest_SnsTopicArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsTopicArns", ID: &i_SnsTopicArnList, Members: &m_SnsTopicArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateSlackChannelConfigurationRequest_SnsTopicArns})
-var sUpdateSlackChannelConfigurationRequest_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationRequest_IamRoleArn})
-var sUpdateSlackChannelConfigurationRequest_LoggingLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoggingLevel", ID: &i_CustomerCwLogLevel, Type: smithy.ShapeTypeString, Ext: &eUpdateSlackChannelConfigurationRequest_LoggingLevel})
-var sUpdateSlackChannelConfigurationRequest_GuardrailPolicyArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuardrailPolicyArns", ID: &i_GuardrailPolicyArnList, Members: &m_GuardrailPolicyArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateSlackChannelConfigurationRequest_GuardrailPolicyArns})
-var sUpdateSlackChannelConfigurationRequest_UserAuthorizationRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserAuthorizationRequired", ID: &i_BooleanAccountPreference, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSlackChannelConfigurationRequest_UserAuthorizationRequired})
-var sUpdateSlackChannelConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSlackChannelConfigurationResult, Members: &mUpdateSlackChannelConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSlackChannelConfigurationResult})
-var sUpdateSlackChannelConfigurationResult_ChannelConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelConfiguration", ID: &iSlackChannelConfiguration, Members: &mSlackChannelConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSlackChannelConfigurationResult_ChannelConfiguration})
-
-var AssociateToConfiguration = &sAssociateToConfiguration
-
-var CreateChimeWebhookConfiguration = &sCreateChimeWebhookConfiguration
-
-var CreateCustomAction = &sCreateCustomAction
-
-var CreateMicrosoftTeamsChannelConfiguration = &sCreateMicrosoftTeamsChannelConfiguration
-
-var CreateSlackChannelConfiguration = &sCreateSlackChannelConfiguration
-
-var DeleteChimeWebhookConfiguration = &sDeleteChimeWebhookConfiguration
-
-var DeleteCustomAction = &sDeleteCustomAction
-
-var DeleteMicrosoftTeamsChannelConfiguration = &sDeleteMicrosoftTeamsChannelConfiguration
-
-var DeleteMicrosoftTeamsConfiguredTeam = &sDeleteMicrosoftTeamsConfiguredTeam
-
-var DeleteMicrosoftTeamsUserIdentity = &sDeleteMicrosoftTeamsUserIdentity
-
-var DeleteSlackChannelConfiguration = &sDeleteSlackChannelConfiguration
-
-var DeleteSlackUserIdentity = &sDeleteSlackUserIdentity
-
-var DeleteSlackWorkspaceAuthorization = &sDeleteSlackWorkspaceAuthorization
-
-var DescribeChimeWebhookConfigurations = &sDescribeChimeWebhookConfigurations
-
-var DescribeSlackChannelConfigurations = &sDescribeSlackChannelConfigurations
-
-var DescribeSlackUserIdentities = &sDescribeSlackUserIdentities
-
-var DescribeSlackWorkspaces = &sDescribeSlackWorkspaces
-
-var DisassociateFromConfiguration = &sDisassociateFromConfiguration
-
-var GetAccountPreferences = &sGetAccountPreferences
-
-var GetCustomAction = &sGetCustomAction
-
-var GetMicrosoftTeamsChannelConfiguration = &sGetMicrosoftTeamsChannelConfiguration
-
-var ListAssociations = &sListAssociations
-
-var ListCustomActions = &sListCustomActions
-
-var ListMicrosoftTeamsChannelConfigurations = &sListMicrosoftTeamsChannelConfigurations
-
-var ListMicrosoftTeamsConfiguredTeams = &sListMicrosoftTeamsConfiguredTeams
-
-var ListMicrosoftTeamsUserIdentities = &sListMicrosoftTeamsUserIdentities
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateAccountPreferences = &sUpdateAccountPreferences
-
-var UpdateChimeWebhookConfiguration = &sUpdateChimeWebhookConfiguration
-
-var UpdateCustomAction = &sUpdateCustomAction
-
-var UpdateMicrosoftTeamsChannelConfiguration = &sUpdateMicrosoftTeamsChannelConfiguration
-
-var UpdateSlackChannelConfiguration = &sUpdateSlackChannelConfiguration
-
-var _WheatleyOrchestration_20171011 = &s_WheatleyOrchestration_20171011
-
-var AccountPreferences = &sAccountPreferences
-var AccountPreferences_UserAuthorizationRequired = &sAccountPreferences_UserAuthorizationRequired
-var AccountPreferences_TrainingDataCollectionEnabled = &sAccountPreferences_TrainingDataCollectionEnabled
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var _Arn = &s_Arn
-
-var _AssociationList = &s_AssociationList
-var _AssociationList_member = &s_AssociationList_member
-
-var AssociationListing = &sAssociationListing
-var AssociationListing_Resource = &sAssociationListing_Resource
-
-var _AwsUserIdentity = &s_AwsUserIdentity
-
-var _BooleanAccountPreference = &s_BooleanAccountPreference
-
-var _ChatConfigurationArn = &s_ChatConfigurationArn
-
-var ChimeWebhookConfiguration = &sChimeWebhookConfiguration
-var ChimeWebhookConfiguration_WebhookDescription = &sChimeWebhookConfiguration_WebhookDescription
-var ChimeWebhookConfiguration_ChatConfigurationArn = &sChimeWebhookConfiguration_ChatConfigurationArn
-var ChimeWebhookConfiguration_IamRoleArn = &sChimeWebhookConfiguration_IamRoleArn
-var ChimeWebhookConfiguration_SnsTopicArns = &sChimeWebhookConfiguration_SnsTopicArns
-var ChimeWebhookConfiguration_ConfigurationName = &sChimeWebhookConfiguration_ConfigurationName
-var ChimeWebhookConfiguration_LoggingLevel = &sChimeWebhookConfiguration_LoggingLevel
-var ChimeWebhookConfiguration_Tags = &sChimeWebhookConfiguration_Tags
-var ChimeWebhookConfiguration_State = &sChimeWebhookConfiguration_State
-var ChimeWebhookConfiguration_StateReason = &sChimeWebhookConfiguration_StateReason
-
-var _ChimeWebhookConfigurationList = &s_ChimeWebhookConfigurationList
-var _ChimeWebhookConfigurationList_member = &s_ChimeWebhookConfigurationList_member
-
-var _ChimeWebhookDescription = &s_ChimeWebhookDescription
-
-var _ChimeWebhookUrl = &s_ChimeWebhookUrl
-
-var _ClientToken = &s_ClientToken
-
-var _ConfigurationName = &s_ConfigurationName
-
-var ConfiguredTeam = &sConfiguredTeam
-var ConfiguredTeam_TenantId = &sConfiguredTeam_TenantId
-var ConfiguredTeam_TeamId = &sConfiguredTeam_TeamId
-var ConfiguredTeam_TeamName = &sConfiguredTeam_TeamName
-var ConfiguredTeam_State = &sConfiguredTeam_State
-var ConfiguredTeam_StateReason = &sConfiguredTeam_StateReason
-
-var _ConfiguredTeamsList = &s_ConfiguredTeamsList
-var _ConfiguredTeamsList_member = &s_ConfiguredTeamsList_member
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var CreateChimeWebhookConfigurationException = &sCreateChimeWebhookConfigurationException
-var CreateChimeWebhookConfigurationException_Message = &sCreateChimeWebhookConfigurationException_Message
-
-var CreateSlackChannelConfigurationException = &sCreateSlackChannelConfigurationException
-var CreateSlackChannelConfigurationException_Message = &sCreateSlackChannelConfigurationException_Message
-
-var CreateTeamsChannelConfigurationException = &sCreateTeamsChannelConfigurationException
-var CreateTeamsChannelConfigurationException_Message = &sCreateTeamsChannelConfigurationException_Message
-
-var CustomAction = &sCustomAction
-var CustomAction_CustomActionArn = &sCustomAction_CustomActionArn
-var CustomAction_Definition = &sCustomAction_Definition
-var CustomAction_AliasName = &sCustomAction_AliasName
-var CustomAction_Attachments = &sCustomAction_Attachments
-var CustomAction_ActionName = &sCustomAction_ActionName
-
-var _CustomActionAliasName = &s_CustomActionAliasName
-
-var _CustomActionArn = &s_CustomActionArn
-
-var _CustomActionArnList = &s_CustomActionArnList
-var _CustomActionArnList_member = &s_CustomActionArnList_member
-
-var CustomActionAttachment = &sCustomActionAttachment
-var CustomActionAttachment_NotificationType = &sCustomActionAttachment_NotificationType
-var CustomActionAttachment_ButtonText = &sCustomActionAttachment_ButtonText
-var CustomActionAttachment_Criteria = &sCustomActionAttachment_Criteria
-var CustomActionAttachment_Variables = &sCustomActionAttachment_Variables
-
-var CustomActionAttachmentCriteria = &sCustomActionAttachmentCriteria
-var CustomActionAttachmentCriteria_Operator = &sCustomActionAttachmentCriteria_Operator
-var CustomActionAttachmentCriteria_VariableName = &sCustomActionAttachmentCriteria_VariableName
-var CustomActionAttachmentCriteria_Value = &sCustomActionAttachmentCriteria_Value
-
-var _CustomActionAttachmentCriteriaList = &s_CustomActionAttachmentCriteriaList
-var _CustomActionAttachmentCriteriaList_member = &s_CustomActionAttachmentCriteriaList_member
-
-var CustomActionAttachmentCriteriaOperator = &sCustomActionAttachmentCriteriaOperator
-var CustomActionAttachmentCriteriaOperator_HAS_VALUE = &sCustomActionAttachmentCriteriaOperator_HAS_VALUE
-var CustomActionAttachmentCriteriaOperator_EQUALS = &sCustomActionAttachmentCriteriaOperator_EQUALS
-
-var _CustomActionAttachmentList = &s_CustomActionAttachmentList
-var _CustomActionAttachmentList_member = &s_CustomActionAttachmentList_member
-
-var _CustomActionAttachmentNotificationType = &s_CustomActionAttachmentNotificationType
-
-var _CustomActionAttachmentVariables = &s_CustomActionAttachmentVariables
-var _CustomActionAttachmentVariables_key = &s_CustomActionAttachmentVariables_key
-var _CustomActionAttachmentVariables_value = &s_CustomActionAttachmentVariables_value
-
-var _CustomActionButtonText = &s_CustomActionButtonText
-
-var CustomActionDefinition = &sCustomActionDefinition
-var CustomActionDefinition_CommandText = &sCustomActionDefinition_CommandText
-
-var _CustomActionName = &s_CustomActionName
-
-var _CustomerCwLogLevel = &s_CustomerCwLogLevel
-
-var DeleteChimeWebhookConfigurationException = &sDeleteChimeWebhookConfigurationException
-var DeleteChimeWebhookConfigurationException_Message = &sDeleteChimeWebhookConfigurationException_Message
-
-var DeleteMicrosoftTeamsUserIdentityException = &sDeleteMicrosoftTeamsUserIdentityException
-var DeleteMicrosoftTeamsUserIdentityException_Message = &sDeleteMicrosoftTeamsUserIdentityException_Message
-
-var DeleteSlackChannelConfigurationException = &sDeleteSlackChannelConfigurationException
-var DeleteSlackChannelConfigurationException_Message = &sDeleteSlackChannelConfigurationException_Message
-
-var DeleteSlackUserIdentityException = &sDeleteSlackUserIdentityException
-var DeleteSlackUserIdentityException_Message = &sDeleteSlackUserIdentityException_Message
-
-var DeleteSlackWorkspaceAuthorizationFault = &sDeleteSlackWorkspaceAuthorizationFault
-var DeleteSlackWorkspaceAuthorizationFault_Message = &sDeleteSlackWorkspaceAuthorizationFault_Message
-
-var DeleteTeamsChannelConfigurationException = &sDeleteTeamsChannelConfigurationException
-var DeleteTeamsChannelConfigurationException_Message = &sDeleteTeamsChannelConfigurationException_Message
-
-var DeleteTeamsConfiguredTeamException = &sDeleteTeamsConfiguredTeamException
-var DeleteTeamsConfiguredTeamException_Message = &sDeleteTeamsConfiguredTeamException_Message
-
-var DescribeChimeWebhookConfigurationsException = &sDescribeChimeWebhookConfigurationsException
-var DescribeChimeWebhookConfigurationsException_Message = &sDescribeChimeWebhookConfigurationsException_Message
-
-var DescribeSlackChannelConfigurationsException = &sDescribeSlackChannelConfigurationsException
-var DescribeSlackChannelConfigurationsException_Message = &sDescribeSlackChannelConfigurationsException_Message
-
-var DescribeSlackUserIdentitiesException = &sDescribeSlackUserIdentitiesException
-var DescribeSlackUserIdentitiesException_Message = &sDescribeSlackUserIdentitiesException_Message
-
-var DescribeSlackWorkspacesException = &sDescribeSlackWorkspacesException
-var DescribeSlackWorkspacesException_Message = &sDescribeSlackWorkspacesException_Message
-
-var _ErrorMessage = &s_ErrorMessage
-
-var GetAccountPreferencesException = &sGetAccountPreferencesException
-var GetAccountPreferencesException_Message = &sGetAccountPreferencesException_Message
-
-var GetTeamsChannelConfigurationException = &sGetTeamsChannelConfigurationException
-var GetTeamsChannelConfigurationException_Message = &sGetTeamsChannelConfigurationException_Message
-
-var _GuardrailPolicyArn = &s_GuardrailPolicyArn
-
-var _GuardrailPolicyArnList = &s_GuardrailPolicyArnList
-var _GuardrailPolicyArnList_member = &s_GuardrailPolicyArnList_member
-
-var InternalServiceError = &sInternalServiceError
-var InternalServiceError_Message = &sInternalServiceError_Message
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_message = &sInvalidParameterException_message
-
-var InvalidRequestException = &sInvalidRequestException
-var InvalidRequestException_message = &sInvalidRequestException_message
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var ListMicrosoftTeamsConfiguredTeamsException = &sListMicrosoftTeamsConfiguredTeamsException
-var ListMicrosoftTeamsConfiguredTeamsException_Message = &sListMicrosoftTeamsConfiguredTeamsException_Message
-
-var ListMicrosoftTeamsUserIdentitiesException = &sListMicrosoftTeamsUserIdentitiesException
-var ListMicrosoftTeamsUserIdentitiesException_Message = &sListMicrosoftTeamsUserIdentitiesException_Message
-
-var ListTeamsChannelConfigurationsException = &sListTeamsChannelConfigurationsException
-var ListTeamsChannelConfigurationsException_Message = &sListTeamsChannelConfigurationsException_Message
-
-var _MaxResults = &s_MaxResults
-
-var _PaginationToken = &s_PaginationToken
-
-var _ResourceIdentifier = &s_ResourceIdentifier
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _ResourceState = &s_ResourceState
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_message = &sServiceUnavailableException_message
-
-var SlackChannelConfiguration = &sSlackChannelConfiguration
-var SlackChannelConfiguration_SlackTeamName = &sSlackChannelConfiguration_SlackTeamName
-var SlackChannelConfiguration_SlackTeamId = &sSlackChannelConfiguration_SlackTeamId
-var SlackChannelConfiguration_SlackChannelId = &sSlackChannelConfiguration_SlackChannelId
-var SlackChannelConfiguration_SlackChannelName = &sSlackChannelConfiguration_SlackChannelName
-var SlackChannelConfiguration_ChatConfigurationArn = &sSlackChannelConfiguration_ChatConfigurationArn
-var SlackChannelConfiguration_IamRoleArn = &sSlackChannelConfiguration_IamRoleArn
-var SlackChannelConfiguration_SnsTopicArns = &sSlackChannelConfiguration_SnsTopicArns
-var SlackChannelConfiguration_ConfigurationName = &sSlackChannelConfiguration_ConfigurationName
-var SlackChannelConfiguration_LoggingLevel = &sSlackChannelConfiguration_LoggingLevel
-var SlackChannelConfiguration_GuardrailPolicyArns = &sSlackChannelConfiguration_GuardrailPolicyArns
-var SlackChannelConfiguration_UserAuthorizationRequired = &sSlackChannelConfiguration_UserAuthorizationRequired
-var SlackChannelConfiguration_Tags = &sSlackChannelConfiguration_Tags
-var SlackChannelConfiguration_State = &sSlackChannelConfiguration_State
-var SlackChannelConfiguration_StateReason = &sSlackChannelConfiguration_StateReason
-
-var _SlackChannelConfigurationList = &s_SlackChannelConfigurationList
-var _SlackChannelConfigurationList_member = &s_SlackChannelConfigurationList_member
-
-var _SlackChannelDisplayName = &s_SlackChannelDisplayName
-
-var _SlackChannelId = &s_SlackChannelId
-
-var _SlackTeamId = &s_SlackTeamId
-
-var _SlackTeamName = &s_SlackTeamName
-
-var _SlackUserId = &s_SlackUserId
-
-var _SlackUserIdentitiesList = &s_SlackUserIdentitiesList
-var _SlackUserIdentitiesList_member = &s_SlackUserIdentitiesList_member
-
-var SlackUserIdentity = &sSlackUserIdentity
-var SlackUserIdentity_IamRoleArn = &sSlackUserIdentity_IamRoleArn
-var SlackUserIdentity_ChatConfigurationArn = &sSlackUserIdentity_ChatConfigurationArn
-var SlackUserIdentity_SlackTeamId = &sSlackUserIdentity_SlackTeamId
-var SlackUserIdentity_SlackUserId = &sSlackUserIdentity_SlackUserId
-var SlackUserIdentity_AwsUserIdentity = &sSlackUserIdentity_AwsUserIdentity
-
-var SlackWorkspace = &sSlackWorkspace
-var SlackWorkspace_SlackTeamId = &sSlackWorkspace_SlackTeamId
-var SlackWorkspace_SlackTeamName = &sSlackWorkspace_SlackTeamName
-var SlackWorkspace_State = &sSlackWorkspace_State
-var SlackWorkspace_StateReason = &sSlackWorkspace_StateReason
-
-var _SlackWorkspacesList = &s_SlackWorkspacesList
-var _SlackWorkspacesList_member = &s_SlackWorkspacesList_member
-
-var _SnsTopicArnList = &s_SnsTopicArnList
-var _SnsTopicArnList_member = &s_SnsTopicArnList_member
-
-var _String = &s_String
-
-var Tag = &sTag
-var Tag_TagKey = &sTag_TagKey
-var Tag_TagValue = &sTag_TagValue
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _Tags = &s_Tags
-var _Tags_member = &s_Tags_member
-
-var _TagValue = &s_TagValue
-
-var _TeamChannelConfigurationsList = &s_TeamChannelConfigurationsList
-var _TeamChannelConfigurationsList_member = &s_TeamChannelConfigurationsList_member
-
-var _TeamName = &s_TeamName
-
-var TeamsChannelConfiguration = &sTeamsChannelConfiguration
-var TeamsChannelConfiguration_ChannelId = &sTeamsChannelConfiguration_ChannelId
-var TeamsChannelConfiguration_ChannelName = &sTeamsChannelConfiguration_ChannelName
-var TeamsChannelConfiguration_TeamId = &sTeamsChannelConfiguration_TeamId
-var TeamsChannelConfiguration_TeamName = &sTeamsChannelConfiguration_TeamName
-var TeamsChannelConfiguration_TenantId = &sTeamsChannelConfiguration_TenantId
-var TeamsChannelConfiguration_ChatConfigurationArn = &sTeamsChannelConfiguration_ChatConfigurationArn
-var TeamsChannelConfiguration_IamRoleArn = &sTeamsChannelConfiguration_IamRoleArn
-var TeamsChannelConfiguration_SnsTopicArns = &sTeamsChannelConfiguration_SnsTopicArns
-var TeamsChannelConfiguration_ConfigurationName = &sTeamsChannelConfiguration_ConfigurationName
-var TeamsChannelConfiguration_LoggingLevel = &sTeamsChannelConfiguration_LoggingLevel
-var TeamsChannelConfiguration_GuardrailPolicyArns = &sTeamsChannelConfiguration_GuardrailPolicyArns
-var TeamsChannelConfiguration_UserAuthorizationRequired = &sTeamsChannelConfiguration_UserAuthorizationRequired
-var TeamsChannelConfiguration_Tags = &sTeamsChannelConfiguration_Tags
-var TeamsChannelConfiguration_State = &sTeamsChannelConfiguration_State
-var TeamsChannelConfiguration_StateReason = &sTeamsChannelConfiguration_StateReason
-
-var _TeamsChannelId = &s_TeamsChannelId
-
-var _TeamsChannelName = &s_TeamsChannelName
-
-var _TeamsUserIdentitiesList = &s_TeamsUserIdentitiesList
-var _TeamsUserIdentitiesList_member = &s_TeamsUserIdentitiesList_member
-
-var TeamsUserIdentity = &sTeamsUserIdentity
-var TeamsUserIdentity_IamRoleArn = &sTeamsUserIdentity_IamRoleArn
-var TeamsUserIdentity_ChatConfigurationArn = &sTeamsUserIdentity_ChatConfigurationArn
-var TeamsUserIdentity_TeamId = &sTeamsUserIdentity_TeamId
-var TeamsUserIdentity_UserId = &sTeamsUserIdentity_UserId
-var TeamsUserIdentity_AwsUserIdentity = &sTeamsUserIdentity_AwsUserIdentity
-var TeamsUserIdentity_TeamsChannelId = &sTeamsUserIdentity_TeamsChannelId
-var TeamsUserIdentity_TeamsTenantId = &sTeamsUserIdentity_TeamsTenantId
-
-var TooManyTagsException = &sTooManyTagsException
-var TooManyTagsException_message = &sTooManyTagsException_message
-
-var UnauthorizedException = &sUnauthorizedException
-var UnauthorizedException_message = &sUnauthorizedException_message
-
-var UpdateAccountPreferencesException = &sUpdateAccountPreferencesException
-var UpdateAccountPreferencesException_Message = &sUpdateAccountPreferencesException_Message
-
-var UpdateChimeWebhookConfigurationException = &sUpdateChimeWebhookConfigurationException
-var UpdateChimeWebhookConfigurationException_Message = &sUpdateChimeWebhookConfigurationException_Message
-
-var UpdateSlackChannelConfigurationException = &sUpdateSlackChannelConfigurationException
-var UpdateSlackChannelConfigurationException_Message = &sUpdateSlackChannelConfigurationException_Message
-
-var UpdateTeamsChannelConfigurationException = &sUpdateTeamsChannelConfigurationException
-var UpdateTeamsChannelConfigurationException_Message = &sUpdateTeamsChannelConfigurationException_Message
-
-var _UUID = &s_UUID
-
-var AssociateToConfigurationRequest = &sAssociateToConfigurationRequest
-var AssociateToConfigurationRequest_Resource = &sAssociateToConfigurationRequest_Resource
-var AssociateToConfigurationRequest_ChatConfiguration = &sAssociateToConfigurationRequest_ChatConfiguration
-
-var AssociateToConfigurationResult = &sAssociateToConfigurationResult
-
-var CreateChimeWebhookConfigurationRequest = &sCreateChimeWebhookConfigurationRequest
-var CreateChimeWebhookConfigurationRequest_WebhookDescription = &sCreateChimeWebhookConfigurationRequest_WebhookDescription
-var CreateChimeWebhookConfigurationRequest_WebhookUrl = &sCreateChimeWebhookConfigurationRequest_WebhookUrl
-var CreateChimeWebhookConfigurationRequest_SnsTopicArns = &sCreateChimeWebhookConfigurationRequest_SnsTopicArns
-var CreateChimeWebhookConfigurationRequest_IamRoleArn = &sCreateChimeWebhookConfigurationRequest_IamRoleArn
-var CreateChimeWebhookConfigurationRequest_ConfigurationName = &sCreateChimeWebhookConfigurationRequest_ConfigurationName
-var CreateChimeWebhookConfigurationRequest_LoggingLevel = &sCreateChimeWebhookConfigurationRequest_LoggingLevel
-var CreateChimeWebhookConfigurationRequest_Tags = &sCreateChimeWebhookConfigurationRequest_Tags
-
-var CreateChimeWebhookConfigurationResult = &sCreateChimeWebhookConfigurationResult
-var CreateChimeWebhookConfigurationResult_WebhookConfiguration = &sCreateChimeWebhookConfigurationResult_WebhookConfiguration
-
-var CreateCustomActionRequest = &sCreateCustomActionRequest
-var CreateCustomActionRequest_Definition = &sCreateCustomActionRequest_Definition
-var CreateCustomActionRequest_AliasName = &sCreateCustomActionRequest_AliasName
-var CreateCustomActionRequest_Attachments = &sCreateCustomActionRequest_Attachments
-var CreateCustomActionRequest_Tags = &sCreateCustomActionRequest_Tags
-var CreateCustomActionRequest_ClientToken = &sCreateCustomActionRequest_ClientToken
-var CreateCustomActionRequest_ActionName = &sCreateCustomActionRequest_ActionName
-
-var CreateCustomActionResult = &sCreateCustomActionResult
-var CreateCustomActionResult_CustomActionArn = &sCreateCustomActionResult_CustomActionArn
-
-var CreateTeamsChannelConfigurationRequest = &sCreateTeamsChannelConfigurationRequest
-var CreateTeamsChannelConfigurationRequest_ChannelId = &sCreateTeamsChannelConfigurationRequest_ChannelId
-var CreateTeamsChannelConfigurationRequest_ChannelName = &sCreateTeamsChannelConfigurationRequest_ChannelName
-var CreateTeamsChannelConfigurationRequest_TeamId = &sCreateTeamsChannelConfigurationRequest_TeamId
-var CreateTeamsChannelConfigurationRequest_TeamName = &sCreateTeamsChannelConfigurationRequest_TeamName
-var CreateTeamsChannelConfigurationRequest_TenantId = &sCreateTeamsChannelConfigurationRequest_TenantId
-var CreateTeamsChannelConfigurationRequest_SnsTopicArns = &sCreateTeamsChannelConfigurationRequest_SnsTopicArns
-var CreateTeamsChannelConfigurationRequest_IamRoleArn = &sCreateTeamsChannelConfigurationRequest_IamRoleArn
-var CreateTeamsChannelConfigurationRequest_ConfigurationName = &sCreateTeamsChannelConfigurationRequest_ConfigurationName
-var CreateTeamsChannelConfigurationRequest_LoggingLevel = &sCreateTeamsChannelConfigurationRequest_LoggingLevel
-var CreateTeamsChannelConfigurationRequest_GuardrailPolicyArns = &sCreateTeamsChannelConfigurationRequest_GuardrailPolicyArns
-var CreateTeamsChannelConfigurationRequest_UserAuthorizationRequired = &sCreateTeamsChannelConfigurationRequest_UserAuthorizationRequired
-var CreateTeamsChannelConfigurationRequest_Tags = &sCreateTeamsChannelConfigurationRequest_Tags
-
-var CreateTeamsChannelConfigurationResult = &sCreateTeamsChannelConfigurationResult
-var CreateTeamsChannelConfigurationResult_ChannelConfiguration = &sCreateTeamsChannelConfigurationResult_ChannelConfiguration
-
-var CreateSlackChannelConfigurationRequest = &sCreateSlackChannelConfigurationRequest
-var CreateSlackChannelConfigurationRequest_SlackTeamId = &sCreateSlackChannelConfigurationRequest_SlackTeamId
-var CreateSlackChannelConfigurationRequest_SlackChannelId = &sCreateSlackChannelConfigurationRequest_SlackChannelId
-var CreateSlackChannelConfigurationRequest_SlackChannelName = &sCreateSlackChannelConfigurationRequest_SlackChannelName
-var CreateSlackChannelConfigurationRequest_SnsTopicArns = &sCreateSlackChannelConfigurationRequest_SnsTopicArns
-var CreateSlackChannelConfigurationRequest_IamRoleArn = &sCreateSlackChannelConfigurationRequest_IamRoleArn
-var CreateSlackChannelConfigurationRequest_ConfigurationName = &sCreateSlackChannelConfigurationRequest_ConfigurationName
-var CreateSlackChannelConfigurationRequest_LoggingLevel = &sCreateSlackChannelConfigurationRequest_LoggingLevel
-var CreateSlackChannelConfigurationRequest_GuardrailPolicyArns = &sCreateSlackChannelConfigurationRequest_GuardrailPolicyArns
-var CreateSlackChannelConfigurationRequest_UserAuthorizationRequired = &sCreateSlackChannelConfigurationRequest_UserAuthorizationRequired
-var CreateSlackChannelConfigurationRequest_Tags = &sCreateSlackChannelConfigurationRequest_Tags
-
-var CreateSlackChannelConfigurationResult = &sCreateSlackChannelConfigurationResult
-var CreateSlackChannelConfigurationResult_ChannelConfiguration = &sCreateSlackChannelConfigurationResult_ChannelConfiguration
-
-var DeleteChimeWebhookConfigurationRequest = &sDeleteChimeWebhookConfigurationRequest
-var DeleteChimeWebhookConfigurationRequest_ChatConfigurationArn = &sDeleteChimeWebhookConfigurationRequest_ChatConfigurationArn
-
-var DeleteChimeWebhookConfigurationResult = &sDeleteChimeWebhookConfigurationResult
-
-var DeleteCustomActionRequest = &sDeleteCustomActionRequest
-var DeleteCustomActionRequest_CustomActionArn = &sDeleteCustomActionRequest_CustomActionArn
-
-var DeleteCustomActionResult = &sDeleteCustomActionResult
-
-var DeleteTeamsChannelConfigurationRequest = &sDeleteTeamsChannelConfigurationRequest
-var DeleteTeamsChannelConfigurationRequest_ChatConfigurationArn = &sDeleteTeamsChannelConfigurationRequest_ChatConfigurationArn
-
-var DeleteTeamsChannelConfigurationResult = &sDeleteTeamsChannelConfigurationResult
-
-var DeleteTeamsConfiguredTeamRequest = &sDeleteTeamsConfiguredTeamRequest
-var DeleteTeamsConfiguredTeamRequest_TeamId = &sDeleteTeamsConfiguredTeamRequest_TeamId
-
-var DeleteTeamsConfiguredTeamResult = &sDeleteTeamsConfiguredTeamResult
-
-var DeleteMicrosoftTeamsUserIdentityRequest = &sDeleteMicrosoftTeamsUserIdentityRequest
-var DeleteMicrosoftTeamsUserIdentityRequest_ChatConfigurationArn = &sDeleteMicrosoftTeamsUserIdentityRequest_ChatConfigurationArn
-var DeleteMicrosoftTeamsUserIdentityRequest_UserId = &sDeleteMicrosoftTeamsUserIdentityRequest_UserId
-
-var DeleteMicrosoftTeamsUserIdentityResult = &sDeleteMicrosoftTeamsUserIdentityResult
-
-var DeleteSlackChannelConfigurationRequest = &sDeleteSlackChannelConfigurationRequest
-var DeleteSlackChannelConfigurationRequest_ChatConfigurationArn = &sDeleteSlackChannelConfigurationRequest_ChatConfigurationArn
-
-var DeleteSlackChannelConfigurationResult = &sDeleteSlackChannelConfigurationResult
-
-var DeleteSlackUserIdentityRequest = &sDeleteSlackUserIdentityRequest
-var DeleteSlackUserIdentityRequest_ChatConfigurationArn = &sDeleteSlackUserIdentityRequest_ChatConfigurationArn
-var DeleteSlackUserIdentityRequest_SlackTeamId = &sDeleteSlackUserIdentityRequest_SlackTeamId
-var DeleteSlackUserIdentityRequest_SlackUserId = &sDeleteSlackUserIdentityRequest_SlackUserId
-
-var DeleteSlackUserIdentityResult = &sDeleteSlackUserIdentityResult
-
-var DeleteSlackWorkspaceAuthorizationRequest = &sDeleteSlackWorkspaceAuthorizationRequest
-var DeleteSlackWorkspaceAuthorizationRequest_SlackTeamId = &sDeleteSlackWorkspaceAuthorizationRequest_SlackTeamId
-
-var DeleteSlackWorkspaceAuthorizationResult = &sDeleteSlackWorkspaceAuthorizationResult
-
-var DescribeChimeWebhookConfigurationsRequest = &sDescribeChimeWebhookConfigurationsRequest
-var DescribeChimeWebhookConfigurationsRequest_MaxResults = &sDescribeChimeWebhookConfigurationsRequest_MaxResults
-var DescribeChimeWebhookConfigurationsRequest_NextToken = &sDescribeChimeWebhookConfigurationsRequest_NextToken
-var DescribeChimeWebhookConfigurationsRequest_ChatConfigurationArn = &sDescribeChimeWebhookConfigurationsRequest_ChatConfigurationArn
-
-var DescribeChimeWebhookConfigurationsResult = &sDescribeChimeWebhookConfigurationsResult
-var DescribeChimeWebhookConfigurationsResult_NextToken = &sDescribeChimeWebhookConfigurationsResult_NextToken
-var DescribeChimeWebhookConfigurationsResult_WebhookConfigurations = &sDescribeChimeWebhookConfigurationsResult_WebhookConfigurations
-
-var DescribeSlackChannelConfigurationsRequest = &sDescribeSlackChannelConfigurationsRequest
-var DescribeSlackChannelConfigurationsRequest_MaxResults = &sDescribeSlackChannelConfigurationsRequest_MaxResults
-var DescribeSlackChannelConfigurationsRequest_NextToken = &sDescribeSlackChannelConfigurationsRequest_NextToken
-var DescribeSlackChannelConfigurationsRequest_ChatConfigurationArn = &sDescribeSlackChannelConfigurationsRequest_ChatConfigurationArn
-
-var DescribeSlackChannelConfigurationsResult = &sDescribeSlackChannelConfigurationsResult
-var DescribeSlackChannelConfigurationsResult_NextToken = &sDescribeSlackChannelConfigurationsResult_NextToken
-var DescribeSlackChannelConfigurationsResult_SlackChannelConfigurations = &sDescribeSlackChannelConfigurationsResult_SlackChannelConfigurations
-
-var DescribeSlackUserIdentitiesRequest = &sDescribeSlackUserIdentitiesRequest
-var DescribeSlackUserIdentitiesRequest_ChatConfigurationArn = &sDescribeSlackUserIdentitiesRequest_ChatConfigurationArn
-var DescribeSlackUserIdentitiesRequest_NextToken = &sDescribeSlackUserIdentitiesRequest_NextToken
-var DescribeSlackUserIdentitiesRequest_MaxResults = &sDescribeSlackUserIdentitiesRequest_MaxResults
-
-var DescribeSlackUserIdentitiesResult = &sDescribeSlackUserIdentitiesResult
-var DescribeSlackUserIdentitiesResult_SlackUserIdentities = &sDescribeSlackUserIdentitiesResult_SlackUserIdentities
-var DescribeSlackUserIdentitiesResult_NextToken = &sDescribeSlackUserIdentitiesResult_NextToken
-
-var DescribeSlackWorkspacesRequest = &sDescribeSlackWorkspacesRequest
-var DescribeSlackWorkspacesRequest_MaxResults = &sDescribeSlackWorkspacesRequest_MaxResults
-var DescribeSlackWorkspacesRequest_NextToken = &sDescribeSlackWorkspacesRequest_NextToken
-
-var DescribeSlackWorkspacesResult = &sDescribeSlackWorkspacesResult
-var DescribeSlackWorkspacesResult_SlackWorkspaces = &sDescribeSlackWorkspacesResult_SlackWorkspaces
-var DescribeSlackWorkspacesResult_NextToken = &sDescribeSlackWorkspacesResult_NextToken
-
-var DisassociateFromConfigurationRequest = &sDisassociateFromConfigurationRequest
-var DisassociateFromConfigurationRequest_Resource = &sDisassociateFromConfigurationRequest_Resource
-var DisassociateFromConfigurationRequest_ChatConfiguration = &sDisassociateFromConfigurationRequest_ChatConfiguration
-
-var DisassociateFromConfigurationResult = &sDisassociateFromConfigurationResult
-
-var GetAccountPreferencesRequest = &sGetAccountPreferencesRequest
-
-var GetAccountPreferencesResult = &sGetAccountPreferencesResult
-var GetAccountPreferencesResult_AccountPreferences = &sGetAccountPreferencesResult_AccountPreferences
-
-var GetCustomActionRequest = &sGetCustomActionRequest
-var GetCustomActionRequest_CustomActionArn = &sGetCustomActionRequest_CustomActionArn
-
-var GetCustomActionResult = &sGetCustomActionResult
-var GetCustomActionResult_CustomAction = &sGetCustomActionResult_CustomAction
-
-var GetTeamsChannelConfigurationRequest = &sGetTeamsChannelConfigurationRequest
-var GetTeamsChannelConfigurationRequest_ChatConfigurationArn = &sGetTeamsChannelConfigurationRequest_ChatConfigurationArn
-
-var GetTeamsChannelConfigurationResult = &sGetTeamsChannelConfigurationResult
-var GetTeamsChannelConfigurationResult_ChannelConfiguration = &sGetTeamsChannelConfigurationResult_ChannelConfiguration
-
-var ListAssociationsRequest = &sListAssociationsRequest
-var ListAssociationsRequest_ChatConfiguration = &sListAssociationsRequest_ChatConfiguration
-var ListAssociationsRequest_MaxResults = &sListAssociationsRequest_MaxResults
-var ListAssociationsRequest_NextToken = &sListAssociationsRequest_NextToken
-
-var ListAssociationsResult = &sListAssociationsResult
-var ListAssociationsResult_Associations = &sListAssociationsResult_Associations
-var ListAssociationsResult_NextToken = &sListAssociationsResult_NextToken
-
-var ListCustomActionsRequest = &sListCustomActionsRequest
-var ListCustomActionsRequest_MaxResults = &sListCustomActionsRequest_MaxResults
-var ListCustomActionsRequest_NextToken = &sListCustomActionsRequest_NextToken
-
-var ListCustomActionsResult = &sListCustomActionsResult
-var ListCustomActionsResult_CustomActions = &sListCustomActionsResult_CustomActions
-var ListCustomActionsResult_NextToken = &sListCustomActionsResult_NextToken
-
-var ListTeamsChannelConfigurationsRequest = &sListTeamsChannelConfigurationsRequest
-var ListTeamsChannelConfigurationsRequest_MaxResults = &sListTeamsChannelConfigurationsRequest_MaxResults
-var ListTeamsChannelConfigurationsRequest_NextToken = &sListTeamsChannelConfigurationsRequest_NextToken
-var ListTeamsChannelConfigurationsRequest_TeamId = &sListTeamsChannelConfigurationsRequest_TeamId
-
-var ListTeamsChannelConfigurationsResult = &sListTeamsChannelConfigurationsResult
-var ListTeamsChannelConfigurationsResult_NextToken = &sListTeamsChannelConfigurationsResult_NextToken
-var ListTeamsChannelConfigurationsResult_TeamChannelConfigurations = &sListTeamsChannelConfigurationsResult_TeamChannelConfigurations
-
-var ListMicrosoftTeamsConfiguredTeamsRequest = &sListMicrosoftTeamsConfiguredTeamsRequest
-var ListMicrosoftTeamsConfiguredTeamsRequest_MaxResults = &sListMicrosoftTeamsConfiguredTeamsRequest_MaxResults
-var ListMicrosoftTeamsConfiguredTeamsRequest_NextToken = &sListMicrosoftTeamsConfiguredTeamsRequest_NextToken
-
-var ListMicrosoftTeamsConfiguredTeamsResult = &sListMicrosoftTeamsConfiguredTeamsResult
-var ListMicrosoftTeamsConfiguredTeamsResult_ConfiguredTeams = &sListMicrosoftTeamsConfiguredTeamsResult_ConfiguredTeams
-var ListMicrosoftTeamsConfiguredTeamsResult_NextToken = &sListMicrosoftTeamsConfiguredTeamsResult_NextToken
-
-var ListMicrosoftTeamsUserIdentitiesRequest = &sListMicrosoftTeamsUserIdentitiesRequest
-var ListMicrosoftTeamsUserIdentitiesRequest_ChatConfigurationArn = &sListMicrosoftTeamsUserIdentitiesRequest_ChatConfigurationArn
-var ListMicrosoftTeamsUserIdentitiesRequest_NextToken = &sListMicrosoftTeamsUserIdentitiesRequest_NextToken
-var ListMicrosoftTeamsUserIdentitiesRequest_MaxResults = &sListMicrosoftTeamsUserIdentitiesRequest_MaxResults
-
-var ListMicrosoftTeamsUserIdentitiesResult = &sListMicrosoftTeamsUserIdentitiesResult
-var ListMicrosoftTeamsUserIdentitiesResult_TeamsUserIdentities = &sListMicrosoftTeamsUserIdentitiesResult_TeamsUserIdentities
-var ListMicrosoftTeamsUserIdentitiesResult_NextToken = &sListMicrosoftTeamsUserIdentitiesResult_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceARN = &sListTagsForResourceRequest_ResourceARN
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceARN = &sTagResourceRequest_ResourceARN
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceARN = &sUntagResourceRequest_ResourceARN
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateAccountPreferencesRequest = &sUpdateAccountPreferencesRequest
-var UpdateAccountPreferencesRequest_UserAuthorizationRequired = &sUpdateAccountPreferencesRequest_UserAuthorizationRequired
-var UpdateAccountPreferencesRequest_TrainingDataCollectionEnabled = &sUpdateAccountPreferencesRequest_TrainingDataCollectionEnabled
-
-var UpdateAccountPreferencesResult = &sUpdateAccountPreferencesResult
-var UpdateAccountPreferencesResult_AccountPreferences = &sUpdateAccountPreferencesResult_AccountPreferences
-
-var UpdateChimeWebhookConfigurationRequest = &sUpdateChimeWebhookConfigurationRequest
-var UpdateChimeWebhookConfigurationRequest_ChatConfigurationArn = &sUpdateChimeWebhookConfigurationRequest_ChatConfigurationArn
-var UpdateChimeWebhookConfigurationRequest_WebhookDescription = &sUpdateChimeWebhookConfigurationRequest_WebhookDescription
-var UpdateChimeWebhookConfigurationRequest_WebhookUrl = &sUpdateChimeWebhookConfigurationRequest_WebhookUrl
-var UpdateChimeWebhookConfigurationRequest_SnsTopicArns = &sUpdateChimeWebhookConfigurationRequest_SnsTopicArns
-var UpdateChimeWebhookConfigurationRequest_IamRoleArn = &sUpdateChimeWebhookConfigurationRequest_IamRoleArn
-var UpdateChimeWebhookConfigurationRequest_LoggingLevel = &sUpdateChimeWebhookConfigurationRequest_LoggingLevel
-
-var UpdateChimeWebhookConfigurationResult = &sUpdateChimeWebhookConfigurationResult
-var UpdateChimeWebhookConfigurationResult_WebhookConfiguration = &sUpdateChimeWebhookConfigurationResult_WebhookConfiguration
-
-var UpdateCustomActionRequest = &sUpdateCustomActionRequest
-var UpdateCustomActionRequest_CustomActionArn = &sUpdateCustomActionRequest_CustomActionArn
-var UpdateCustomActionRequest_Definition = &sUpdateCustomActionRequest_Definition
-var UpdateCustomActionRequest_AliasName = &sUpdateCustomActionRequest_AliasName
-var UpdateCustomActionRequest_Attachments = &sUpdateCustomActionRequest_Attachments
-
-var UpdateCustomActionResult = &sUpdateCustomActionResult
-var UpdateCustomActionResult_CustomActionArn = &sUpdateCustomActionResult_CustomActionArn
-
-var UpdateTeamsChannelConfigurationRequest = &sUpdateTeamsChannelConfigurationRequest
-var UpdateTeamsChannelConfigurationRequest_ChatConfigurationArn = &sUpdateTeamsChannelConfigurationRequest_ChatConfigurationArn
-var UpdateTeamsChannelConfigurationRequest_ChannelId = &sUpdateTeamsChannelConfigurationRequest_ChannelId
-var UpdateTeamsChannelConfigurationRequest_ChannelName = &sUpdateTeamsChannelConfigurationRequest_ChannelName
-var UpdateTeamsChannelConfigurationRequest_SnsTopicArns = &sUpdateTeamsChannelConfigurationRequest_SnsTopicArns
-var UpdateTeamsChannelConfigurationRequest_IamRoleArn = &sUpdateTeamsChannelConfigurationRequest_IamRoleArn
-var UpdateTeamsChannelConfigurationRequest_LoggingLevel = &sUpdateTeamsChannelConfigurationRequest_LoggingLevel
-var UpdateTeamsChannelConfigurationRequest_GuardrailPolicyArns = &sUpdateTeamsChannelConfigurationRequest_GuardrailPolicyArns
-var UpdateTeamsChannelConfigurationRequest_UserAuthorizationRequired = &sUpdateTeamsChannelConfigurationRequest_UserAuthorizationRequired
-
-var UpdateTeamsChannelConfigurationResult = &sUpdateTeamsChannelConfigurationResult
-var UpdateTeamsChannelConfigurationResult_ChannelConfiguration = &sUpdateTeamsChannelConfigurationResult_ChannelConfiguration
-
-var UpdateSlackChannelConfigurationRequest = &sUpdateSlackChannelConfigurationRequest
-var UpdateSlackChannelConfigurationRequest_ChatConfigurationArn = &sUpdateSlackChannelConfigurationRequest_ChatConfigurationArn
-var UpdateSlackChannelConfigurationRequest_SlackChannelId = &sUpdateSlackChannelConfigurationRequest_SlackChannelId
-var UpdateSlackChannelConfigurationRequest_SlackChannelName = &sUpdateSlackChannelConfigurationRequest_SlackChannelName
-var UpdateSlackChannelConfigurationRequest_SnsTopicArns = &sUpdateSlackChannelConfigurationRequest_SnsTopicArns
-var UpdateSlackChannelConfigurationRequest_IamRoleArn = &sUpdateSlackChannelConfigurationRequest_IamRoleArn
-var UpdateSlackChannelConfigurationRequest_LoggingLevel = &sUpdateSlackChannelConfigurationRequest_LoggingLevel
-var UpdateSlackChannelConfigurationRequest_GuardrailPolicyArns = &sUpdateSlackChannelConfigurationRequest_GuardrailPolicyArns
-var UpdateSlackChannelConfigurationRequest_UserAuthorizationRequired = &sUpdateSlackChannelConfigurationRequest_UserAuthorizationRequired
-
-var UpdateSlackChannelConfigurationResult = &sUpdateSlackChannelConfigurationResult
-var UpdateSlackChannelConfigurationResult_ChannelConfiguration = &sUpdateSlackChannelConfigurationResult_ChannelConfiguration
-
-var WheatleyOrchestration_20171011 = &smithy.ServiceSchema{Schema: &s_WheatleyOrchestration_20171011, Version: "2017-10-11"}
+var sljOL = s(&iljOL, nil, &t1, kO, &eljOL)
+var s3Ccc = s(&i3Ccc, nil, &t2, kO, &e3Ccc)
+var s34fS = s(&i34fS, nil, &t3, kO, &e34fS)
+var shfYM = s(&ihfYM, nil, &t4, kO, &ehfYM)
+var sAYC1 = s(&iAYC1, nil, &t5, kO, &eAYC1)
+var ssgNc = s(&isgNc, nil, &t6, kO, &esgNc)
+var sNPWO = s(&iNPWO, nil, &t7, kO, &eNPWO)
+var scsnh = s(&icsnh, nil, &t8, kO, &ecsnh)
+var s97kj = s(&i97kj, nil, &t9, kO, &e97kj)
+var saBOf = s(&iaBOf, nil, &t10, kO, &eaBOf)
+var su9NY = s(&iu9NY, nil, &t11, kO, &eu9NY)
+var sJLg1 = s(&iJLg1, nil, &t12, kO, &eJLg1)
+var sJMpd = s(&iJMpd, nil, &t13, kO, &eJMpd)
+var sjAuP = s(&ijAuP, nil, &t14, kO, &ejAuP)
+var s1SHH = s(&i1SHH, nil, &t15, kO, &e1SHH)
+var s9YiV = s(&i9YiV, nil, &t16, kO, &e9YiV)
+var sO9U5 = s(&iO9U5, nil, &t17, kO, &eO9U5)
+var sqard = s(&iqard, nil, &t18, kO, &eqard)
+var syGhL = s(&iyGhL, nil, &t19, kO, &eyGhL)
+var sof8L = s(&iof8L, nil, &t20, kO, &eof8L)
+var saxRM = s(&iaxRM, nil, &t21, kO, &eaxRM)
+var s9YjX = s(&i9YjX, nil, &t22, kO, &e9YjX)
+var se9mW = s(&ie9mW, nil, &t23, kO, &ee9mW)
+var s7r45 = s(&i7r45, nil, &t24, kO, &e7r45)
+var sRxL0 = s(&iRxL0, nil, &t25, kO, &eRxL0)
+var skGsT = s(&ikGsT, nil, &t26, kO, &ekGsT)
+var sM9Sf = s(&iM9Sf, nil, &t27, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t28, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t29, kO, &edZFM)
+var s5mTW = s(&i5mTW, nil, &t30, kO, &e5mTW)
+var sFd4b = s(&iFd4b, nil, &t31, kO, &eFd4b)
+var suV2p = s(&iuV2p, nil, &t32, kO, &euV2p)
+var sBYgA = s(&iBYgA, nil, &t33, kO, &eBYgA)
+var sAR1h = s(&iAR1h, nil, &t34, kO, &eAR1h)
+var sYTnC = s(&iYTnC, nil, &t35, kV, &eYTnC)
+var szRVD = s(&izRVD, &mzRVD, nil, kT, &ezRVD)
+var s4Hm5 = f("UserAuthorizationRequired", &iiRal, nil, nil, kz, &e4Hm5)
+var s8ILa = f("TrainingDataCollectionEnabled", &iiRal, nil, nil, kz, &e8ILa)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sQpJI = s(&iQpJI, &mQpJI, nil, kL, &eQpJI)
+var seXSC = f("member", &igmRe, &mgmRe, nil, kT, &eeXSC)
+var sgmRe = s(&igmRe, &mgmRe, nil, kT, &egmRe)
+var sAwT2 = f("Resource", &ic9eP, nil, nil, ks, &eAwT2)
+var sEypR = s(&iEypR, nil, nil, ks, &eEypR)
+var siRal = s(&iiRal, nil, nil, kz, &eiRal)
+var sWGiw = s(&iWGiw, nil, nil, ks, &eWGiw)
+var sgIKP = s(&igIKP, &mgIKP, nil, kT, &egIKP)
+var sbdyv = f("WebhookDescription", &i8W8i, nil, &t36, ks, &ebdyv)
+var saoig = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &eaoig)
+var siFyN = f("IamRoleArn", &ic9eP, nil, nil, ks, &eiFyN)
+var sCYe2 = f("SnsTopicArns", &iasbK, &masbK, nil, kL, &eCYe2)
+var s3TDH = f("ConfigurationName", &iVn2J, nil, nil, ks, &e3TDH)
+var sMUYW = f("LoggingLevel", &ipUM1, nil, nil, ks, &eMUYW)
+var sDv8Z = f("Tags", &ioKcR, &moKcR, nil, kL, &eDv8Z)
+var sapzi = f("State", &itRPJ, nil, nil, ks, &eapzi)
+var sDKaZ = f("StateReason", &iLdlk, nil, nil, ks, &eDKaZ)
+var sMxXQ = s(&iMxXQ, &mMxXQ, nil, kL, &eMxXQ)
+var sOJe6 = f("member", &igIKP, &mgIKP, nil, kT, &eOJe6)
+var s8W8i = s(&i8W8i, nil, &t37, ks, &e8W8i)
+var skU5z = s(&ikU5z, nil, &t37, ks, &ekU5z)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sVn2J = s(&iVn2J, nil, nil, ks, &eVn2J)
+var shDDz = s(&ihDDz, &mhDDz, nil, kT, &ehDDz)
+var s23Og = f("TenantId", &iInXU, nil, nil, ks, &e23Og)
+var sXu2o = f("TeamId", &iInXU, nil, nil, ks, &eXu2o)
+var s503s = f("TeamName", &iInXU, nil, nil, ks, &e503s)
+var sjbp7 = f("State", &itRPJ, nil, nil, ks, &ejbp7)
+var sp1rM = f("StateReason", &iLdlk, nil, nil, ks, &ep1rM)
+var sM6j1 = s(&iM6j1, &mM6j1, nil, kL, &eM6j1)
+var sEAlW = f("member", &ihDDz, &mhDDz, nil, kT, &eEAlW)
+var srXRE = s(&irXRE, &mrXRE, &t38, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var stih4 = s(&itih4, &mtih4, &t39, kT, &etih4)
+var sVWaj = f("Message", &iuPT3, nil, nil, ks, &eVWaj)
+var sJCaS = s(&iJCaS, &mJCaS, &t39, kT, &eJCaS)
+var s62Se = f("Message", &iuPT3, nil, nil, ks, &e62Se)
+var swvV9 = s(&iwvV9, &mwvV9, &t39, kT, &ewvV9)
+var sotLs = f("Message", &iuPT3, nil, nil, ks, &eotLs)
+var sYfdY = s(&iYfdY, &mYfdY, nil, kT, &eYfdY)
+var sM4zh = f("CustomActionArn", &idKic, nil, nil, ks, &eM4zh)
+var su4nD = f("Definition", &iLLm2, &mLLm2, nil, kT, &eu4nD)
+var sV77v = f("AliasName", &iIkBu, nil, nil, ks, &eV77v)
+var swk9e = f("Attachments", &ikluv, &mkluv, nil, kL, &ewk9e)
+var skifb = f("ActionName", &iKTyq, nil, nil, ks, &ekifb)
+var sIkBu = s(&iIkBu, nil, nil, ks, &eIkBu)
+var sdKic = s(&idKic, nil, nil, ks, &edKic)
+var sWwUO = s(&iWwUO, &mWwUO, nil, kL, &eWwUO)
+var ssUuG = f("member", &idKic, nil, nil, ks, &esUuG)
+var sJbRV = s(&iJbRV, &mJbRV, nil, kT, &eJbRV)
+var s9GzF = f("NotificationType", &i3UgU, nil, nil, ks, &e9GzF)
+var sGr12 = f("ButtonText", &iLtrF, nil, nil, ks, &eGr12)
+var sIgxG = f("Criteria", &i4kRZ, &m4kRZ, nil, kL, &eIgxG)
+var sQOEr = f("Variables", &iLGH1, &mLGH1, nil, kM, &eQOEr)
+var stA3Q = s(&itA3Q, &mtA3Q, nil, kT, &etA3Q)
+var suioU = f("Operator", &iFHRc, &mFHRc, nil, ke, &euioU)
+var smHfg = f("VariableName", &pString, nil, nil, ks, &emHfg)
+var skLU2 = f("Value", &pString, nil, nil, ks, &ekLU2)
+var s4kRZ = s(&i4kRZ, &m4kRZ, nil, kL, &e4kRZ)
+var sowjI = f("member", &itA3Q, &mtA3Q, nil, kT, &eowjI)
+var sFHRc = s(&iFHRc, &mFHRc, nil, ke, &eFHRc)
+var s3r45 = f("HAS_VALUE", &pUnit, nil, nil, kT, &e3r45)
+var snaPW = f("EQUALS", &pUnit, nil, nil, kT, &enaPW)
+var skluv = s(&ikluv, &mkluv, nil, kL, &ekluv)
+var shJlX = f("member", &iJbRV, &mJbRV, nil, kT, &ehJlX)
+var s3UgU = s(&i3UgU, nil, nil, ks, &e3UgU)
+var sLGH1 = s(&iLGH1, &mLGH1, nil, kM, &eLGH1)
+var sw2C1 = f("key", &pString, nil, nil, ks, &ew2C1)
+var sY3fl = f("value", &pString, nil, nil, ks, &eY3fl)
+var sLtrF = s(&iLtrF, nil, nil, ks, &eLtrF)
+var sLLm2 = s(&iLLm2, &mLLm2, nil, kT, &eLLm2)
+var s4EeG = f("CommandText", &pString, nil, nil, ks, &e4EeG)
+var sKTyq = s(&iKTyq, nil, nil, ks, &eKTyq)
+var spUM1 = s(&ipUM1, nil, nil, ks, &epUM1)
+var sKWwP = s(&iKWwP, &mKWwP, &t39, kT, &eKWwP)
+var seNSG = f("Message", &iuPT3, nil, nil, ks, &eeNSG)
+var sheAF = s(&iheAF, &mheAF, &t39, kT, &eheAF)
+var slT7y = f("Message", &iuPT3, nil, nil, ks, &elT7y)
+var sZLdR = s(&iZLdR, &mZLdR, &t39, kT, &eZLdR)
+var sCesB = f("Message", &iuPT3, nil, nil, ks, &eCesB)
+var sVebn = s(&iVebn, &mVebn, &t39, kT, &eVebn)
+var sfvUu = f("Message", &iuPT3, nil, nil, ks, &efvUu)
+var s92v1 = s(&i92v1, &m92v1, &t39, kT, &e92v1)
+var suhxM = f("Message", &iuPT3, nil, nil, ks, &euhxM)
+var sQVe8 = s(&iQVe8, &mQVe8, &t39, kT, &eQVe8)
+var spy83 = f("Message", &iuPT3, nil, nil, ks, &epy83)
+var stohb = s(&itohb, &mtohb, &t39, kT, &etohb)
+var suwpx = f("Message", &iuPT3, nil, nil, ks, &euwpx)
+var srn9W = s(&irn9W, &mrn9W, &t39, kT, &ern9W)
+var sU4kS = f("Message", &iuPT3, nil, nil, ks, &eU4kS)
+var sdHzl = s(&idHzl, &mdHzl, &t39, kT, &edHzl)
+var sIceS = f("Message", &iuPT3, nil, nil, ks, &eIceS)
+var szJ2Q = s(&izJ2Q, &mzJ2Q, &t39, kT, &ezJ2Q)
+var sGyBe = f("Message", &iuPT3, nil, nil, ks, &eGyBe)
+var s7FAz = s(&i7FAz, &m7FAz, &t39, kT, &e7FAz)
+var s2O0N = f("Message", &iuPT3, nil, nil, ks, &e2O0N)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sJSyv = s(&iJSyv, &mJSyv, &t39, kT, &eJSyv)
+var sziYu = f("Message", &iuPT3, nil, nil, ks, &eziYu)
+var sMh66 = s(&iMh66, &mMh66, &t39, kT, &eMh66)
+var sNEgg = f("Message", &iuPT3, nil, nil, ks, &eNEgg)
+var s4sdJ = s(&i4sdJ, nil, nil, ks, &e4sdJ)
+var sGKeS = s(&iGKeS, &mGKeS, nil, kL, &eGKeS)
+var shPNo = f("member", &i4sdJ, nil, nil, ks, &ehPNo)
+var sZjCX = s(&iZjCX, &mZjCX, &t39, kT, &eZjCX)
+var sQ7j7 = f("Message", &iuPT3, nil, nil, ks, &eQ7j7)
+var sYGNY = s(&iYGNY, &mYGNY, &t40, kT, &eYGNY)
+var s0pch = f("message", &iuPT3, nil, nil, ks, &e0pch)
+var sZR0K = s(&iZR0K, &mZR0K, &t40, kT, &eZR0K)
+var sqwdQ = f("message", &iuPT3, nil, nil, ks, &eqwdQ)
+var seC8n = s(&ieC8n, &meC8n, &t41, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var sOhWi = s(&iOhWi, &mOhWi, &t39, kT, &eOhWi)
+var sSYhb = f("Message", &iuPT3, nil, nil, ks, &eSYhb)
+var sVpTu = s(&iVpTu, &mVpTu, &t39, kT, &eVpTu)
+var sY6QF = f("Message", &iuPT3, nil, nil, ks, &eY6QF)
+var scESv = s(&icESv, &mcESv, &t39, kT, &ecESv)
+var sLLbk = f("Message", &iuPT3, nil, nil, ks, &eLLbk)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sPXC9 = s(&iPXC9, nil, nil, ks, &ePXC9)
+var svunP = s(&ivunP, &mvunP, &t42, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var stRPJ = s(&itRPJ, nil, nil, ks, &etRPJ)
+var sywKk = s(&iywKk, &mywKk, &t43, kT, &eywKk)
+var slNco = f("message", &iuPT3, nil, nil, ks, &elNco)
+var sijrI = s(&iijrI, &mijrI, nil, kT, &eijrI)
+var sZCK3 = f("SlackTeamName", &i4Stl, nil, nil, ks, &eZCK3)
+var sJN5w = f("SlackTeamId", &iGUwO, nil, nil, ks, &eJN5w)
+var snIRc = f("SlackChannelId", &its0e, nil, nil, ks, &enIRc)
+var ss7PZ = f("SlackChannelName", &ij2XF, nil, &t36, ks, &es7PZ)
+var s59Dr = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &e59Dr)
+var sSdMv = f("IamRoleArn", &ic9eP, nil, nil, ks, &eSdMv)
+var sJRah = f("SnsTopicArns", &iasbK, &masbK, nil, kL, &eJRah)
+var ssAhW = f("ConfigurationName", &iVn2J, nil, nil, ks, &esAhW)
+var sZvHL = f("LoggingLevel", &ipUM1, nil, nil, ks, &eZvHL)
+var sfOiV = f("GuardrailPolicyArns", &iGKeS, &mGKeS, nil, kL, &efOiV)
+var sYpYH = f("UserAuthorizationRequired", &iiRal, nil, nil, kz, &eYpYH)
+var s1S2J = f("Tags", &ioKcR, &moKcR, nil, kL, &e1S2J)
+var sWQpN = f("State", &itRPJ, nil, nil, ks, &eWQpN)
+var sqzjT = f("StateReason", &iLdlk, nil, nil, ks, &eqzjT)
+var sVpBn = s(&iVpBn, &mVpBn, nil, kL, &eVpBn)
+var sIHDN = f("member", &iijrI, &mijrI, nil, kT, &eIHDN)
+var sj2XF = s(&ij2XF, nil, &t37, ks, &ej2XF)
+var sts0e = s(&its0e, nil, nil, ks, &ets0e)
+var sGUwO = s(&iGUwO, nil, nil, ks, &eGUwO)
+var s4Stl = s(&i4Stl, nil, nil, ks, &e4Stl)
+var sy1wQ = s(&iy1wQ, nil, nil, ks, &ey1wQ)
+var sd7wB = s(&id7wB, &md7wB, nil, kL, &ed7wB)
+var sATfT = f("member", &iPy4R, &mPy4R, nil, kT, &eATfT)
+var sPy4R = s(&iPy4R, &mPy4R, nil, kT, &ePy4R)
+var sA6WR = f("IamRoleArn", &ic9eP, nil, nil, ks, &eA6WR)
+var s1fVK = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &e1fVK)
+var sgl2z = f("SlackTeamId", &iGUwO, nil, nil, ks, &egl2z)
+var shHUo = f("SlackUserId", &iy1wQ, nil, nil, ks, &ehHUo)
+var swmLw = f("AwsUserIdentity", &iEypR, nil, nil, ks, &ewmLw)
+var smgfR = s(&imgfR, &mmgfR, nil, kT, &emgfR)
+var s3lf8 = f("SlackTeamId", &iGUwO, nil, nil, ks, &e3lf8)
+var sG2Zp = f("SlackTeamName", &i4Stl, nil, nil, ks, &eG2Zp)
+var s93w1 = f("State", &itRPJ, nil, nil, ks, &e93w1)
+var sfZKd = f("StateReason", &iLdlk, nil, nil, ks, &efZKd)
+var sZ56Q = s(&iZ56Q, &mZ56Q, nil, kL, &eZ56Q)
+var sSIED = f("member", &imgfR, &mmgfR, nil, kT, &eSIED)
+var sasbK = s(&iasbK, &masbK, nil, kL, &easbK)
+var szVkH = f("member", &ic9eP, nil, nil, ks, &ezVkH)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0QEC = f("TagKey", &inU9A, nil, nil, ks, &e0QEC)
+var sJ5xh = f("TagValue", &iH8rv, nil, nil, ks, &eJ5xh)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOo4I = s(&iOo4I, &mOo4I, nil, kL, &eOo4I)
+var s8M3G = f("member", &iMyE7, &mMyE7, nil, kT, &e8M3G)
+var s9cHN = s(&i9cHN, nil, &t37, ks, &e9cHN)
+var sMyE7 = s(&iMyE7, &mMyE7, nil, kT, &eMyE7)
+var sT7RV = f("ChannelId", &i0LKp, nil, nil, ks, &eT7RV)
+var sMwgo = f("ChannelName", &inwu1, nil, &t36, ks, &eMwgo)
+var s4kPz = f("TeamId", &iInXU, nil, nil, ks, &e4kPz)
+var s3RwT = f("TeamName", &i9cHN, nil, &t36, ks, &e3RwT)
+var s07Hv = f("TenantId", &iInXU, nil, nil, ks, &e07Hv)
+var sRIMC = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &eRIMC)
+var sLbKr = f("IamRoleArn", &ic9eP, nil, nil, ks, &eLbKr)
+var ssXs6 = f("SnsTopicArns", &iasbK, &masbK, nil, kL, &esXs6)
+var s99zv = f("ConfigurationName", &iVn2J, nil, nil, ks, &e99zv)
+var s0jw5 = f("LoggingLevel", &ipUM1, nil, nil, ks, &e0jw5)
+var sl9XI = f("GuardrailPolicyArns", &iGKeS, &mGKeS, nil, kL, &el9XI)
+var sEiQ4 = f("UserAuthorizationRequired", &iiRal, nil, nil, kz, &eEiQ4)
+var sPUsW = f("Tags", &ioKcR, &moKcR, nil, kL, &ePUsW)
+var slcdG = f("State", &itRPJ, nil, nil, ks, &elcdG)
+var swA7w = f("StateReason", &iLdlk, nil, nil, ks, &ewA7w)
+var s0LKp = s(&i0LKp, nil, nil, ks, &e0LKp)
+var snwu1 = s(&inwu1, nil, &t37, ks, &enwu1)
+var sYQNR = s(&iYQNR, &mYQNR, nil, kL, &eYQNR)
+var sryQf = f("member", &iVdnY, &mVdnY, nil, kT, &eryQf)
+var sVdnY = s(&iVdnY, &mVdnY, nil, kT, &eVdnY)
+var siLD6 = f("IamRoleArn", &ic9eP, nil, nil, ks, &eiLD6)
+var sdnDk = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &ednDk)
+var sdFNW = f("TeamId", &iInXU, nil, nil, ks, &edFNW)
+var s7JBL = f("UserId", &iInXU, nil, nil, ks, &e7JBL)
+var s9a1a = f("AwsUserIdentity", &iEypR, nil, nil, ks, &e9a1a)
+var sv9ne = f("TeamsChannelId", &i0LKp, nil, nil, ks, &ev9ne)
+var shlGg = f("TeamsTenantId", &iInXU, nil, nil, ks, &ehlGg)
+var sMPOC = s(&iMPOC, &mMPOC, &t40, kT, &eMPOC)
+var sj1Vo = f("message", &iuPT3, nil, nil, ks, &ej1Vo)
+var sZNCy = s(&iZNCy, &mZNCy, &t41, kT, &eZNCy)
+var s0Bcp = f("message", &iuPT3, nil, nil, ks, &e0Bcp)
+var s9PW9 = s(&i9PW9, &m9PW9, &t39, kT, &e9PW9)
+var sTbsz = f("Message", &iuPT3, nil, nil, ks, &eTbsz)
+var s21VW = s(&i21VW, &m21VW, &t39, kT, &e21VW)
+var shItf = f("Message", &iuPT3, nil, nil, ks, &ehItf)
+var sggvA = s(&iggvA, &mggvA, &t39, kT, &eggvA)
+var snJNX = f("Message", &iuPT3, nil, nil, ks, &enJNX)
+var sb5dq = s(&ib5dq, &mb5dq, &t39, kT, &eb5dq)
+var shh8e = f("Message", &iuPT3, nil, nil, ks, &ehh8e)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sLedQ = s(&iLedQ, &mLedQ, nil, kT, &eLedQ)
+var sHiYs = f("Resource", &iPXC9, nil, nil, ks, &eHiYs)
+var sd6LT = f("ChatConfiguration", &iWGiw, nil, nil, ks, &ed6LT)
+var sPw5R = s(&iPw5R, nil, nil, kT, &ePw5R)
+var s8jJm = s(&i8jJm, &m8jJm, nil, kT, &e8jJm)
+var sjx0b = f("WebhookDescription", &i8W8i, nil, &t36, ks, &ejx0b)
+var sj01O = f("WebhookUrl", &ikU5z, nil, &t36, ks, &ej01O)
+var soj9s = f("SnsTopicArns", &iasbK, &masbK, nil, kL, &eoj9s)
+var swl2F = f("IamRoleArn", &ic9eP, nil, nil, ks, &ewl2F)
+var swC63 = f("ConfigurationName", &iVn2J, nil, nil, ks, &ewC63)
+var s5i1K = f("LoggingLevel", &ipUM1, nil, nil, ks, &e5i1K)
+var s8EOv = f("Tags", &ioKcR, &moKcR, nil, kL, &e8EOv)
+var sDnLu = s(&iDnLu, &mDnLu, nil, kT, &eDnLu)
+var sQkDj = f("WebhookConfiguration", &igIKP, &mgIKP, nil, kT, &eQkDj)
+var sSTp1 = s(&iSTp1, &mSTp1, nil, kT, &eSTp1)
+var sZ2Dy = f("Definition", &iLLm2, &mLLm2, nil, kT, &eZ2Dy)
+var s1tuY = f("AliasName", &iIkBu, nil, nil, ks, &e1tuY)
+var sXqKz = f("Attachments", &ikluv, &mkluv, nil, kL, &eXqKz)
+var s7MHh = f("Tags", &ivT8A, &mvT8A, nil, kL, &e7MHh)
+var sENjp = f("ClientToken", &iMQq9, nil, nil, ks, &eENjp)
+var sn2cz = f("ActionName", &iKTyq, nil, nil, ks, &en2cz)
+var sZvHM = s(&iZvHM, &mZvHM, nil, kT, &eZvHM)
+var s17xH = f("CustomActionArn", &idKic, nil, nil, ks, &e17xH)
+var sk9n6 = s(&ik9n6, &mk9n6, nil, kT, &ek9n6)
+var si8CS = f("ChannelId", &i0LKp, nil, nil, ks, &ei8CS)
+var sUTNA = f("ChannelName", &inwu1, nil, &t36, ks, &eUTNA)
+var s5OIV = f("TeamId", &iInXU, nil, nil, ks, &e5OIV)
+var sKg0m = f("TeamName", &i9cHN, nil, &t36, ks, &eKg0m)
+var sFy60 = f("TenantId", &iInXU, nil, nil, ks, &eFy60)
+var sptcD = f("SnsTopicArns", &iasbK, &masbK, nil, kL, &eptcD)
+var sGUi6 = f("IamRoleArn", &ic9eP, nil, nil, ks, &eGUi6)
+var spSlo = f("ConfigurationName", &iVn2J, nil, nil, ks, &epSlo)
+var sd5Ud = f("LoggingLevel", &ipUM1, nil, nil, ks, &ed5Ud)
+var slzk7 = f("GuardrailPolicyArns", &iGKeS, &mGKeS, nil, kL, &elzk7)
+var sOt3H = f("UserAuthorizationRequired", &iiRal, nil, nil, kz, &eOt3H)
+var sj7yo = f("Tags", &ioKcR, &moKcR, nil, kL, &ej7yo)
+var sxNKI = s(&ixNKI, &mxNKI, nil, kT, &exNKI)
+var sRTVM = f("ChannelConfiguration", &iMyE7, &mMyE7, nil, kT, &eRTVM)
+var sjykk = s(&ijykk, &mjykk, nil, kT, &ejykk)
+var sFL6s = f("SlackTeamId", &iGUwO, nil, nil, ks, &eFL6s)
+var sSXr7 = f("SlackChannelId", &its0e, nil, nil, ks, &eSXr7)
+var s9P9h = f("SlackChannelName", &ij2XF, nil, &t36, ks, &e9P9h)
+var sApsm = f("SnsTopicArns", &iasbK, &masbK, nil, kL, &eApsm)
+var s2prt = f("IamRoleArn", &ic9eP, nil, nil, ks, &e2prt)
+var s09Jo = f("ConfigurationName", &iVn2J, nil, nil, ks, &e09Jo)
+var sVvLC = f("LoggingLevel", &ipUM1, nil, nil, ks, &eVvLC)
+var sCWNa = f("GuardrailPolicyArns", &iGKeS, &mGKeS, nil, kL, &eCWNa)
+var s6O9q = f("UserAuthorizationRequired", &iiRal, nil, nil, kz, &e6O9q)
+var sdTOz = f("Tags", &ioKcR, &moKcR, nil, kL, &edTOz)
+var sbq6J = s(&ibq6J, &mbq6J, nil, kT, &ebq6J)
+var sVuoE = f("ChannelConfiguration", &iijrI, &mijrI, nil, kT, &eVuoE)
+var skcpg = s(&ikcpg, &mkcpg, nil, kT, &ekcpg)
+var srq9m = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &erq9m)
+var sLg7a = s(&iLg7a, nil, nil, kT, &eLg7a)
+var s8yFw = s(&i8yFw, &m8yFw, nil, kT, &e8yFw)
+var sseNP = f("CustomActionArn", &idKic, nil, nil, ks, &eseNP)
+var s51hb = s(&i51hb, nil, nil, kT, &e51hb)
+var sYg2S = s(&iYg2S, &mYg2S, nil, kT, &eYg2S)
+var sO0QJ = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &eO0QJ)
+var sZ7Zd = s(&iZ7Zd, nil, nil, kT, &eZ7Zd)
+var suLgR = s(&iuLgR, &muLgR, nil, kT, &euLgR)
+var soOKD = f("TeamId", &iInXU, nil, nil, ks, &eoOKD)
+var sfAKQ = s(&ifAKQ, nil, nil, kT, &efAKQ)
+var sFxh9 = s(&iFxh9, &mFxh9, nil, kT, &eFxh9)
+var snbVQ = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &enbVQ)
+var sT9gJ = f("UserId", &iInXU, nil, nil, ks, &eT9gJ)
+var sdYhc = s(&idYhc, nil, nil, kT, &edYhc)
+var s7BJj = s(&i7BJj, &m7BJj, nil, kT, &e7BJj)
+var sqDnA = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &eqDnA)
+var sudSS = s(&iudSS, nil, nil, kT, &eudSS)
+var s1So2 = s(&i1So2, &m1So2, nil, kT, &e1So2)
+var sx1Qj = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &ex1Qj)
+var slnld = f("SlackTeamId", &iGUwO, nil, nil, ks, &elnld)
+var sBsil = f("SlackUserId", &iy1wQ, nil, nil, ks, &eBsil)
+var srnUn = s(&irnUn, nil, nil, kT, &ernUn)
+var so0Up = s(&io0Up, &mo0Up, nil, kT, &eo0Up)
+var se3XQ = f("SlackTeamId", &iGUwO, nil, nil, ks, &ee3XQ)
+var sDh79 = s(&iDh79, nil, nil, kT, &eDh79)
+var sLdJ8 = s(&iLdJ8, &mLdJ8, nil, kT, &eLdJ8)
+var sCIqI = f("MaxResults", &iXYwW, nil, nil, ki, &eCIqI)
+var sJilz = f("NextToken", &iMfLZ, nil, nil, ks, &eJilz)
+var sSMMd = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &eSMMd)
+var sbjAn = s(&ibjAn, &mbjAn, nil, kT, &ebjAn)
+var sOEbW = f("NextToken", &iMfLZ, nil, nil, ks, &eOEbW)
+var smLLm = f("WebhookConfigurations", &iMxXQ, &mMxXQ, nil, kL, &emLLm)
+var svN1h = s(&ivN1h, &mvN1h, nil, kT, &evN1h)
+var sxDFZ = f("MaxResults", &iXYwW, nil, nil, ki, &exDFZ)
+var svt95 = f("NextToken", &iMfLZ, nil, nil, ks, &evt95)
+var sCNFz = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &eCNFz)
+var smS54 = s(&imS54, &mmS54, nil, kT, &emS54)
+var s88PI = f("NextToken", &iMfLZ, nil, nil, ks, &e88PI)
+var sHt1x = f("SlackChannelConfigurations", &iVpBn, &mVpBn, nil, kL, &eHt1x)
+var sk0Oe = s(&ik0Oe, &mk0Oe, nil, kT, &ek0Oe)
+var snzEy = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &enzEy)
+var sxHPD = f("NextToken", &iMfLZ, nil, nil, ks, &exHPD)
+var s0Cjt = f("MaxResults", &iXYwW, nil, nil, ki, &e0Cjt)
+var sFiyT = s(&iFiyT, &mFiyT, nil, kT, &eFiyT)
+var sJk5Q = f("SlackUserIdentities", &id7wB, &md7wB, nil, kL, &eJk5Q)
+var s7lbz = f("NextToken", &iMfLZ, nil, nil, ks, &e7lbz)
+var sKEk1 = s(&iKEk1, &mKEk1, nil, kT, &eKEk1)
+var sLLab = f("MaxResults", &iXYwW, nil, nil, ki, &eLLab)
+var s1sIh = f("NextToken", &iMfLZ, nil, nil, ks, &e1sIh)
+var s4XXZ = s(&i4XXZ, &m4XXZ, nil, kT, &e4XXZ)
+var sasoS = f("SlackWorkspaces", &iZ56Q, &mZ56Q, nil, kL, &easoS)
+var sJMSd = f("NextToken", &iMfLZ, nil, nil, ks, &eJMSd)
+var s23aW = s(&i23aW, &m23aW, nil, kT, &e23aW)
+var sWc2Z = f("Resource", &iPXC9, nil, nil, ks, &eWc2Z)
+var s7lWA = f("ChatConfiguration", &iWGiw, nil, nil, ks, &e7lWA)
+var sRWHq = s(&iRWHq, nil, nil, kT, &eRWHq)
+var sPutJ = s(&iPutJ, nil, nil, kT, &ePutJ)
+var sRyU5 = s(&iRyU5, &mRyU5, nil, kT, &eRyU5)
+var sRx2I = f("AccountPreferences", &izRVD, &mzRVD, nil, kT, &eRx2I)
+var sz7z6 = s(&iz7z6, &mz7z6, nil, kT, &ez7z6)
+var sHu8e = f("CustomActionArn", &idKic, nil, nil, ks, &eHu8e)
+var sRV0r = s(&iRV0r, &mRV0r, nil, kT, &eRV0r)
+var sE82n = f("CustomAction", &iYfdY, &mYfdY, nil, kT, &eE82n)
+var sfIg0 = s(&ifIg0, &mfIg0, nil, kT, &efIg0)
+var sN8ti = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &eN8ti)
+var shnxw = s(&ihnxw, &mhnxw, nil, kT, &ehnxw)
+var sxDKS = f("ChannelConfiguration", &iMyE7, &mMyE7, nil, kT, &exDKS)
+var sJKxG = s(&iJKxG, &mJKxG, nil, kT, &eJKxG)
+var s6kEl = f("ChatConfiguration", &iWGiw, nil, nil, ks, &e6kEl)
+var svX2V = f("MaxResults", &pInteger, nil, nil, ki, &evX2V)
+var srfr3 = f("NextToken", &iLdlk, nil, nil, ks, &erfr3)
+var sNgYf = s(&iNgYf, &mNgYf, nil, kT, &eNgYf)
+var sCwMd = f("Associations", &iQpJI, &mQpJI, nil, kL, &eCwMd)
+var s7sij = f("NextToken", &iLdlk, nil, nil, ks, &e7sij)
+var smqRF = s(&imqRF, &mmqRF, nil, kT, &emqRF)
+var sdETQ = f("MaxResults", &pInteger, nil, nil, ki, &edETQ)
+var s1m1n = f("NextToken", &pString, nil, nil, ks, &e1m1n)
+var sLtRw = s(&iLtRw, &mLtRw, nil, kT, &eLtRw)
+var sKhNb = f("CustomActions", &iWwUO, &mWwUO, nil, kL, &eKhNb)
+var sKmkm = f("NextToken", &pString, nil, nil, ks, &eKmkm)
+var sqfci = s(&iqfci, &mqfci, nil, kT, &eqfci)
+var s58vX = f("MaxResults", &iXYwW, nil, nil, ki, &e58vX)
+var sl2sl = f("NextToken", &iMfLZ, nil, nil, ks, &el2sl)
+var sMPE8 = f("TeamId", &iInXU, nil, nil, ks, &eMPE8)
+var s7Dg7 = s(&i7Dg7, &m7Dg7, nil, kT, &e7Dg7)
+var s4qGJ = f("NextToken", &iMfLZ, nil, nil, ks, &e4qGJ)
+var sQLBe = f("TeamChannelConfigurations", &iOo4I, &mOo4I, nil, kL, &eQLBe)
+var sSELL = s(&iSELL, &mSELL, nil, kT, &eSELL)
+var s22nv = f("MaxResults", &iXYwW, nil, nil, ki, &e22nv)
+var sGVhq = f("NextToken", &iMfLZ, nil, nil, ks, &eGVhq)
+var s8umX = s(&i8umX, &m8umX, nil, kT, &e8umX)
+var szZiE = f("ConfiguredTeams", &iM6j1, &mM6j1, nil, kL, &ezZiE)
+var sb1JH = f("NextToken", &iMfLZ, nil, nil, ks, &eb1JH)
+var s3UdW = s(&i3UdW, &m3UdW, nil, kT, &e3UdW)
+var slnQt = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &elnQt)
+var swm1M = f("NextToken", &iMfLZ, nil, nil, ks, &ewm1M)
+var slL4M = f("MaxResults", &iXYwW, nil, nil, ki, &elL4M)
+var si3wk = s(&ii3wk, &mi3wk, nil, kT, &ei3wk)
+var sUbsY = f("TeamsUserIdentities", &iYQNR, &mYQNR, nil, kL, &eUbsY)
+var saPto = f("NextToken", &iMfLZ, nil, nil, ks, &eaPto)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var siihS = s(&iiihS, &miihS, nil, kT, &eiihS)
+var sjiQE = f("UserAuthorizationRequired", &iiRal, nil, nil, kz, &ejiQE)
+var syvxv = f("TrainingDataCollectionEnabled", &iiRal, nil, nil, kz, &eyvxv)
+var stys8 = s(&itys8, &mtys8, nil, kT, &etys8)
+var sGlOA = f("AccountPreferences", &izRVD, &mzRVD, nil, kT, &eGlOA)
+var sovf7 = s(&iovf7, &movf7, nil, kT, &eovf7)
+var sSnAl = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &eSnAl)
+var skXFe = f("WebhookDescription", &i8W8i, nil, &t36, ks, &ekXFe)
+var sI0sG = f("WebhookUrl", &ikU5z, nil, &t36, ks, &eI0sG)
+var siZfk = f("SnsTopicArns", &iasbK, &masbK, nil, kL, &eiZfk)
+var sPxkw = f("IamRoleArn", &ic9eP, nil, nil, ks, &ePxkw)
+var sS3tC = f("LoggingLevel", &ipUM1, nil, nil, ks, &eS3tC)
+var s5LTo = s(&i5LTo, &m5LTo, nil, kT, &e5LTo)
+var sXzAC = f("WebhookConfiguration", &igIKP, &mgIKP, nil, kT, &eXzAC)
+var sMu1v = s(&iMu1v, &mMu1v, nil, kT, &eMu1v)
+var szsy6 = f("CustomActionArn", &idKic, nil, nil, ks, &ezsy6)
+var sBErC = f("Definition", &iLLm2, &mLLm2, nil, kT, &eBErC)
+var stIzc = f("AliasName", &iIkBu, nil, nil, ks, &etIzc)
+var s4xPX = f("Attachments", &ikluv, &mkluv, nil, kL, &e4xPX)
+var suHrm = s(&iuHrm, &muHrm, nil, kT, &euHrm)
+var syJdp = f("CustomActionArn", &idKic, nil, nil, ks, &eyJdp)
+var sq36t = s(&iq36t, &mq36t, nil, kT, &eq36t)
+var sYQRT = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &eYQRT)
+var scld8 = f("ChannelId", &i0LKp, nil, nil, ks, &ecld8)
+var sLLmS = f("ChannelName", &inwu1, nil, &t36, ks, &eLLmS)
+var s3v7J = f("SnsTopicArns", &iasbK, &masbK, nil, kL, &e3v7J)
+var sn0Fp = f("IamRoleArn", &ic9eP, nil, nil, ks, &en0Fp)
+var sfCtB = f("LoggingLevel", &ipUM1, nil, nil, ks, &efCtB)
+var slsQS = f("GuardrailPolicyArns", &iGKeS, &mGKeS, nil, kL, &elsQS)
+var s00Qt = f("UserAuthorizationRequired", &iiRal, nil, nil, kz, &e00Qt)
+var sQI8L = s(&iQI8L, &mQI8L, nil, kT, &eQI8L)
+var s15vL = f("ChannelConfiguration", &iMyE7, &mMyE7, nil, kT, &e15vL)
+var sDtU2 = s(&iDtU2, &mDtU2, nil, kT, &eDtU2)
+var sBhg2 = f("ChatConfigurationArn", &iWGiw, nil, nil, ks, &eBhg2)
+var sfvcV = f("SlackChannelId", &its0e, nil, nil, ks, &efvcV)
+var sZYoI = f("SlackChannelName", &ij2XF, nil, &t36, ks, &eZYoI)
+var sspi8 = f("SnsTopicArns", &iasbK, &masbK, nil, kL, &espi8)
+var sW7OP = f("IamRoleArn", &ic9eP, nil, nil, ks, &eW7OP)
+var sFoyY = f("LoggingLevel", &ipUM1, nil, nil, ks, &eFoyY)
+var sJypT = f("GuardrailPolicyArns", &iGKeS, &mGKeS, nil, kL, &eJypT)
+var s51IY = f("UserAuthorizationRequired", &iiRal, nil, nil, kz, &e51IY)
+var sQggc = s(&iQggc, &mQggc, nil, kT, &eQggc)
+var s42Ip = f("ChannelConfiguration", &iijrI, &mijrI, nil, kT, &e42Ip)
+
+var AssociateToConfiguration = &sljOL
+
+var CreateChimeWebhookConfiguration = &s3Ccc
+
+var CreateCustomAction = &s34fS
+
+var CreateMicrosoftTeamsChannelConfiguration = &shfYM
+
+var CreateSlackChannelConfiguration = &sAYC1
+
+var DeleteChimeWebhookConfiguration = &ssgNc
+
+var DeleteCustomAction = &sNPWO
+
+var DeleteMicrosoftTeamsChannelConfiguration = &scsnh
+
+var DeleteMicrosoftTeamsConfiguredTeam = &s97kj
+
+var DeleteMicrosoftTeamsUserIdentity = &saBOf
+
+var DeleteSlackChannelConfiguration = &su9NY
+
+var DeleteSlackUserIdentity = &sJLg1
+
+var DeleteSlackWorkspaceAuthorization = &sJMpd
+
+var DescribeChimeWebhookConfigurations = &sjAuP
+
+var DescribeSlackChannelConfigurations = &s1SHH
+
+var DescribeSlackUserIdentities = &s9YiV
+
+var DescribeSlackWorkspaces = &sO9U5
+
+var DisassociateFromConfiguration = &sqard
+
+var GetAccountPreferences = &syGhL
+
+var GetCustomAction = &sof8L
+
+var GetMicrosoftTeamsChannelConfiguration = &saxRM
+
+var ListAssociations = &s9YjX
+
+var ListCustomActions = &se9mW
+
+var ListMicrosoftTeamsChannelConfigurations = &s7r45
+
+var ListMicrosoftTeamsConfiguredTeams = &sRxL0
+
+var ListMicrosoftTeamsUserIdentities = &skGsT
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAccountPreferences = &s5mTW
+
+var UpdateChimeWebhookConfiguration = &sFd4b
+
+var UpdateCustomAction = &suV2p
+
+var UpdateMicrosoftTeamsChannelConfiguration = &sBYgA
+
+var UpdateSlackChannelConfiguration = &sAR1h
+
+var _WheatleyOrchestration_20171011 = &sYTnC
+
+var AccountPreferences = &szRVD
+var AccountPreferences_UserAuthorizationRequired = &s4Hm5
+var AccountPreferences_TrainingDataCollectionEnabled = &s8ILa
+
+var _AmazonResourceName = &s5dau
+
+var _Arn = &sc9eP
+
+var _AssociationList = &sQpJI
+var _AssociationList_member = &seXSC
+
+var AssociationListing = &sgmRe
+var AssociationListing_Resource = &sAwT2
+
+var _AwsUserIdentity = &sEypR
+
+var _BooleanAccountPreference = &siRal
+
+var _ChatConfigurationArn = &sWGiw
+
+var ChimeWebhookConfiguration = &sgIKP
+var ChimeWebhookConfiguration_WebhookDescription = &sbdyv
+var ChimeWebhookConfiguration_ChatConfigurationArn = &saoig
+var ChimeWebhookConfiguration_IamRoleArn = &siFyN
+var ChimeWebhookConfiguration_SnsTopicArns = &sCYe2
+var ChimeWebhookConfiguration_ConfigurationName = &s3TDH
+var ChimeWebhookConfiguration_LoggingLevel = &sMUYW
+var ChimeWebhookConfiguration_Tags = &sDv8Z
+var ChimeWebhookConfiguration_State = &sapzi
+var ChimeWebhookConfiguration_StateReason = &sDKaZ
+
+var _ChimeWebhookConfigurationList = &sMxXQ
+var _ChimeWebhookConfigurationList_member = &sOJe6
+
+var _ChimeWebhookDescription = &s8W8i
+
+var _ChimeWebhookUrl = &skU5z
+
+var _ClientToken = &sMQq9
+
+var _ConfigurationName = &sVn2J
+
+var ConfiguredTeam = &shDDz
+var ConfiguredTeam_TenantId = &s23Og
+var ConfiguredTeam_TeamId = &sXu2o
+var ConfiguredTeam_TeamName = &s503s
+var ConfiguredTeam_State = &sjbp7
+var ConfiguredTeam_StateReason = &sp1rM
+
+var _ConfiguredTeamsList = &sM6j1
+var _ConfiguredTeamsList_member = &sEAlW
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var CreateChimeWebhookConfigurationException = &stih4
+var CreateChimeWebhookConfigurationException_Message = &sVWaj
+
+var CreateSlackChannelConfigurationException = &sJCaS
+var CreateSlackChannelConfigurationException_Message = &s62Se
+
+var CreateTeamsChannelConfigurationException = &swvV9
+var CreateTeamsChannelConfigurationException_Message = &sotLs
+
+var CustomAction = &sYfdY
+var CustomAction_CustomActionArn = &sM4zh
+var CustomAction_Definition = &su4nD
+var CustomAction_AliasName = &sV77v
+var CustomAction_Attachments = &swk9e
+var CustomAction_ActionName = &skifb
+
+var _CustomActionAliasName = &sIkBu
+
+var _CustomActionArn = &sdKic
+
+var _CustomActionArnList = &sWwUO
+var _CustomActionArnList_member = &ssUuG
+
+var CustomActionAttachment = &sJbRV
+var CustomActionAttachment_NotificationType = &s9GzF
+var CustomActionAttachment_ButtonText = &sGr12
+var CustomActionAttachment_Criteria = &sIgxG
+var CustomActionAttachment_Variables = &sQOEr
+
+var CustomActionAttachmentCriteria = &stA3Q
+var CustomActionAttachmentCriteria_Operator = &suioU
+var CustomActionAttachmentCriteria_VariableName = &smHfg
+var CustomActionAttachmentCriteria_Value = &skLU2
+
+var _CustomActionAttachmentCriteriaList = &s4kRZ
+var _CustomActionAttachmentCriteriaList_member = &sowjI
+
+var CustomActionAttachmentCriteriaOperator = &sFHRc
+var CustomActionAttachmentCriteriaOperator_HAS_VALUE = &s3r45
+var CustomActionAttachmentCriteriaOperator_EQUALS = &snaPW
+
+var _CustomActionAttachmentList = &skluv
+var _CustomActionAttachmentList_member = &shJlX
+
+var _CustomActionAttachmentNotificationType = &s3UgU
+
+var _CustomActionAttachmentVariables = &sLGH1
+var _CustomActionAttachmentVariables_key = &sw2C1
+var _CustomActionAttachmentVariables_value = &sY3fl
+
+var _CustomActionButtonText = &sLtrF
+
+var CustomActionDefinition = &sLLm2
+var CustomActionDefinition_CommandText = &s4EeG
+
+var _CustomActionName = &sKTyq
+
+var _CustomerCwLogLevel = &spUM1
+
+var DeleteChimeWebhookConfigurationException = &sKWwP
+var DeleteChimeWebhookConfigurationException_Message = &seNSG
+
+var DeleteMicrosoftTeamsUserIdentityException = &sheAF
+var DeleteMicrosoftTeamsUserIdentityException_Message = &slT7y
+
+var DeleteSlackChannelConfigurationException = &sZLdR
+var DeleteSlackChannelConfigurationException_Message = &sCesB
+
+var DeleteSlackUserIdentityException = &sVebn
+var DeleteSlackUserIdentityException_Message = &sfvUu
+
+var DeleteSlackWorkspaceAuthorizationFault = &s92v1
+var DeleteSlackWorkspaceAuthorizationFault_Message = &suhxM
+
+var DeleteTeamsChannelConfigurationException = &sQVe8
+var DeleteTeamsChannelConfigurationException_Message = &spy83
+
+var DeleteTeamsConfiguredTeamException = &stohb
+var DeleteTeamsConfiguredTeamException_Message = &suwpx
+
+var DescribeChimeWebhookConfigurationsException = &srn9W
+var DescribeChimeWebhookConfigurationsException_Message = &sU4kS
+
+var DescribeSlackChannelConfigurationsException = &sdHzl
+var DescribeSlackChannelConfigurationsException_Message = &sIceS
+
+var DescribeSlackUserIdentitiesException = &szJ2Q
+var DescribeSlackUserIdentitiesException_Message = &sGyBe
+
+var DescribeSlackWorkspacesException = &s7FAz
+var DescribeSlackWorkspacesException_Message = &s2O0N
+
+var _ErrorMessage = &suPT3
+
+var GetAccountPreferencesException = &sJSyv
+var GetAccountPreferencesException_Message = &sziYu
+
+var GetTeamsChannelConfigurationException = &sMh66
+var GetTeamsChannelConfigurationException_Message = &sNEgg
+
+var _GuardrailPolicyArn = &s4sdJ
+
+var _GuardrailPolicyArnList = &sGKeS
+var _GuardrailPolicyArnList_member = &shPNo
+
+var InternalServiceError = &sZjCX
+var InternalServiceError_Message = &sQ7j7
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_message = &sqwdQ
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var ListMicrosoftTeamsConfiguredTeamsException = &sOhWi
+var ListMicrosoftTeamsConfiguredTeamsException_Message = &sSYhb
+
+var ListMicrosoftTeamsUserIdentitiesException = &sVpTu
+var ListMicrosoftTeamsUserIdentitiesException_Message = &sY6QF
+
+var ListTeamsChannelConfigurationsException = &scESv
+var ListTeamsChannelConfigurationsException_Message = &sLLbk
+
+var _MaxResults = &sXYwW
+
+var _PaginationToken = &sMfLZ
+
+var _ResourceIdentifier = &sPXC9
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ResourceState = &stRPJ
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+
+var SlackChannelConfiguration = &sijrI
+var SlackChannelConfiguration_SlackTeamName = &sZCK3
+var SlackChannelConfiguration_SlackTeamId = &sJN5w
+var SlackChannelConfiguration_SlackChannelId = &snIRc
+var SlackChannelConfiguration_SlackChannelName = &ss7PZ
+var SlackChannelConfiguration_ChatConfigurationArn = &s59Dr
+var SlackChannelConfiguration_IamRoleArn = &sSdMv
+var SlackChannelConfiguration_SnsTopicArns = &sJRah
+var SlackChannelConfiguration_ConfigurationName = &ssAhW
+var SlackChannelConfiguration_LoggingLevel = &sZvHL
+var SlackChannelConfiguration_GuardrailPolicyArns = &sfOiV
+var SlackChannelConfiguration_UserAuthorizationRequired = &sYpYH
+var SlackChannelConfiguration_Tags = &s1S2J
+var SlackChannelConfiguration_State = &sWQpN
+var SlackChannelConfiguration_StateReason = &sqzjT
+
+var _SlackChannelConfigurationList = &sVpBn
+var _SlackChannelConfigurationList_member = &sIHDN
+
+var _SlackChannelDisplayName = &sj2XF
+
+var _SlackChannelId = &sts0e
+
+var _SlackTeamId = &sGUwO
+
+var _SlackTeamName = &s4Stl
+
+var _SlackUserId = &sy1wQ
+
+var _SlackUserIdentitiesList = &sd7wB
+var _SlackUserIdentitiesList_member = &sATfT
+
+var SlackUserIdentity = &sPy4R
+var SlackUserIdentity_IamRoleArn = &sA6WR
+var SlackUserIdentity_ChatConfigurationArn = &s1fVK
+var SlackUserIdentity_SlackTeamId = &sgl2z
+var SlackUserIdentity_SlackUserId = &shHUo
+var SlackUserIdentity_AwsUserIdentity = &swmLw
+
+var SlackWorkspace = &smgfR
+var SlackWorkspace_SlackTeamId = &s3lf8
+var SlackWorkspace_SlackTeamName = &sG2Zp
+var SlackWorkspace_State = &s93w1
+var SlackWorkspace_StateReason = &sfZKd
+
+var _SlackWorkspacesList = &sZ56Q
+var _SlackWorkspacesList_member = &sSIED
+
+var _SnsTopicArnList = &sasbK
+var _SnsTopicArnList_member = &szVkH
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_TagKey = &s0QEC
+var Tag_TagValue = &sJ5xh
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var _TeamChannelConfigurationsList = &sOo4I
+var _TeamChannelConfigurationsList_member = &s8M3G
+
+var _TeamName = &s9cHN
+
+var TeamsChannelConfiguration = &sMyE7
+var TeamsChannelConfiguration_ChannelId = &sT7RV
+var TeamsChannelConfiguration_ChannelName = &sMwgo
+var TeamsChannelConfiguration_TeamId = &s4kPz
+var TeamsChannelConfiguration_TeamName = &s3RwT
+var TeamsChannelConfiguration_TenantId = &s07Hv
+var TeamsChannelConfiguration_ChatConfigurationArn = &sRIMC
+var TeamsChannelConfiguration_IamRoleArn = &sLbKr
+var TeamsChannelConfiguration_SnsTopicArns = &ssXs6
+var TeamsChannelConfiguration_ConfigurationName = &s99zv
+var TeamsChannelConfiguration_LoggingLevel = &s0jw5
+var TeamsChannelConfiguration_GuardrailPolicyArns = &sl9XI
+var TeamsChannelConfiguration_UserAuthorizationRequired = &sEiQ4
+var TeamsChannelConfiguration_Tags = &sPUsW
+var TeamsChannelConfiguration_State = &slcdG
+var TeamsChannelConfiguration_StateReason = &swA7w
+
+var _TeamsChannelId = &s0LKp
+
+var _TeamsChannelName = &snwu1
+
+var _TeamsUserIdentitiesList = &sYQNR
+var _TeamsUserIdentitiesList_member = &sryQf
+
+var TeamsUserIdentity = &sVdnY
+var TeamsUserIdentity_IamRoleArn = &siLD6
+var TeamsUserIdentity_ChatConfigurationArn = &sdnDk
+var TeamsUserIdentity_TeamId = &sdFNW
+var TeamsUserIdentity_UserId = &s7JBL
+var TeamsUserIdentity_AwsUserIdentity = &s9a1a
+var TeamsUserIdentity_TeamsChannelId = &sv9ne
+var TeamsUserIdentity_TeamsTenantId = &shlGg
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_message = &sj1Vo
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_message = &s0Bcp
+
+var UpdateAccountPreferencesException = &s9PW9
+var UpdateAccountPreferencesException_Message = &sTbsz
+
+var UpdateChimeWebhookConfigurationException = &s21VW
+var UpdateChimeWebhookConfigurationException_Message = &shItf
+
+var UpdateSlackChannelConfigurationException = &sggvA
+var UpdateSlackChannelConfigurationException_Message = &snJNX
+
+var UpdateTeamsChannelConfigurationException = &sb5dq
+var UpdateTeamsChannelConfigurationException_Message = &shh8e
+
+var _UUID = &sInXU
+
+var AssociateToConfigurationRequest = &sLedQ
+var AssociateToConfigurationRequest_Resource = &sHiYs
+var AssociateToConfigurationRequest_ChatConfiguration = &sd6LT
+
+var AssociateToConfigurationResult = &sPw5R
+
+var CreateChimeWebhookConfigurationRequest = &s8jJm
+var CreateChimeWebhookConfigurationRequest_WebhookDescription = &sjx0b
+var CreateChimeWebhookConfigurationRequest_WebhookUrl = &sj01O
+var CreateChimeWebhookConfigurationRequest_SnsTopicArns = &soj9s
+var CreateChimeWebhookConfigurationRequest_IamRoleArn = &swl2F
+var CreateChimeWebhookConfigurationRequest_ConfigurationName = &swC63
+var CreateChimeWebhookConfigurationRequest_LoggingLevel = &s5i1K
+var CreateChimeWebhookConfigurationRequest_Tags = &s8EOv
+
+var CreateChimeWebhookConfigurationResult = &sDnLu
+var CreateChimeWebhookConfigurationResult_WebhookConfiguration = &sQkDj
+
+var CreateCustomActionRequest = &sSTp1
+var CreateCustomActionRequest_Definition = &sZ2Dy
+var CreateCustomActionRequest_AliasName = &s1tuY
+var CreateCustomActionRequest_Attachments = &sXqKz
+var CreateCustomActionRequest_Tags = &s7MHh
+var CreateCustomActionRequest_ClientToken = &sENjp
+var CreateCustomActionRequest_ActionName = &sn2cz
+
+var CreateCustomActionResult = &sZvHM
+var CreateCustomActionResult_CustomActionArn = &s17xH
+
+var CreateTeamsChannelConfigurationRequest = &sk9n6
+var CreateTeamsChannelConfigurationRequest_ChannelId = &si8CS
+var CreateTeamsChannelConfigurationRequest_ChannelName = &sUTNA
+var CreateTeamsChannelConfigurationRequest_TeamId = &s5OIV
+var CreateTeamsChannelConfigurationRequest_TeamName = &sKg0m
+var CreateTeamsChannelConfigurationRequest_TenantId = &sFy60
+var CreateTeamsChannelConfigurationRequest_SnsTopicArns = &sptcD
+var CreateTeamsChannelConfigurationRequest_IamRoleArn = &sGUi6
+var CreateTeamsChannelConfigurationRequest_ConfigurationName = &spSlo
+var CreateTeamsChannelConfigurationRequest_LoggingLevel = &sd5Ud
+var CreateTeamsChannelConfigurationRequest_GuardrailPolicyArns = &slzk7
+var CreateTeamsChannelConfigurationRequest_UserAuthorizationRequired = &sOt3H
+var CreateTeamsChannelConfigurationRequest_Tags = &sj7yo
+
+var CreateTeamsChannelConfigurationResult = &sxNKI
+var CreateTeamsChannelConfigurationResult_ChannelConfiguration = &sRTVM
+
+var CreateSlackChannelConfigurationRequest = &sjykk
+var CreateSlackChannelConfigurationRequest_SlackTeamId = &sFL6s
+var CreateSlackChannelConfigurationRequest_SlackChannelId = &sSXr7
+var CreateSlackChannelConfigurationRequest_SlackChannelName = &s9P9h
+var CreateSlackChannelConfigurationRequest_SnsTopicArns = &sApsm
+var CreateSlackChannelConfigurationRequest_IamRoleArn = &s2prt
+var CreateSlackChannelConfigurationRequest_ConfigurationName = &s09Jo
+var CreateSlackChannelConfigurationRequest_LoggingLevel = &sVvLC
+var CreateSlackChannelConfigurationRequest_GuardrailPolicyArns = &sCWNa
+var CreateSlackChannelConfigurationRequest_UserAuthorizationRequired = &s6O9q
+var CreateSlackChannelConfigurationRequest_Tags = &sdTOz
+
+var CreateSlackChannelConfigurationResult = &sbq6J
+var CreateSlackChannelConfigurationResult_ChannelConfiguration = &sVuoE
+
+var DeleteChimeWebhookConfigurationRequest = &skcpg
+var DeleteChimeWebhookConfigurationRequest_ChatConfigurationArn = &srq9m
+
+var DeleteChimeWebhookConfigurationResult = &sLg7a
+
+var DeleteCustomActionRequest = &s8yFw
+var DeleteCustomActionRequest_CustomActionArn = &sseNP
+
+var DeleteCustomActionResult = &s51hb
+
+var DeleteTeamsChannelConfigurationRequest = &sYg2S
+var DeleteTeamsChannelConfigurationRequest_ChatConfigurationArn = &sO0QJ
+
+var DeleteTeamsChannelConfigurationResult = &sZ7Zd
+
+var DeleteTeamsConfiguredTeamRequest = &suLgR
+var DeleteTeamsConfiguredTeamRequest_TeamId = &soOKD
+
+var DeleteTeamsConfiguredTeamResult = &sfAKQ
+
+var DeleteMicrosoftTeamsUserIdentityRequest = &sFxh9
+var DeleteMicrosoftTeamsUserIdentityRequest_ChatConfigurationArn = &snbVQ
+var DeleteMicrosoftTeamsUserIdentityRequest_UserId = &sT9gJ
+
+var DeleteMicrosoftTeamsUserIdentityResult = &sdYhc
+
+var DeleteSlackChannelConfigurationRequest = &s7BJj
+var DeleteSlackChannelConfigurationRequest_ChatConfigurationArn = &sqDnA
+
+var DeleteSlackChannelConfigurationResult = &sudSS
+
+var DeleteSlackUserIdentityRequest = &s1So2
+var DeleteSlackUserIdentityRequest_ChatConfigurationArn = &sx1Qj
+var DeleteSlackUserIdentityRequest_SlackTeamId = &slnld
+var DeleteSlackUserIdentityRequest_SlackUserId = &sBsil
+
+var DeleteSlackUserIdentityResult = &srnUn
+
+var DeleteSlackWorkspaceAuthorizationRequest = &so0Up
+var DeleteSlackWorkspaceAuthorizationRequest_SlackTeamId = &se3XQ
+
+var DeleteSlackWorkspaceAuthorizationResult = &sDh79
+
+var DescribeChimeWebhookConfigurationsRequest = &sLdJ8
+var DescribeChimeWebhookConfigurationsRequest_MaxResults = &sCIqI
+var DescribeChimeWebhookConfigurationsRequest_NextToken = &sJilz
+var DescribeChimeWebhookConfigurationsRequest_ChatConfigurationArn = &sSMMd
+
+var DescribeChimeWebhookConfigurationsResult = &sbjAn
+var DescribeChimeWebhookConfigurationsResult_NextToken = &sOEbW
+var DescribeChimeWebhookConfigurationsResult_WebhookConfigurations = &smLLm
+
+var DescribeSlackChannelConfigurationsRequest = &svN1h
+var DescribeSlackChannelConfigurationsRequest_MaxResults = &sxDFZ
+var DescribeSlackChannelConfigurationsRequest_NextToken = &svt95
+var DescribeSlackChannelConfigurationsRequest_ChatConfigurationArn = &sCNFz
+
+var DescribeSlackChannelConfigurationsResult = &smS54
+var DescribeSlackChannelConfigurationsResult_NextToken = &s88PI
+var DescribeSlackChannelConfigurationsResult_SlackChannelConfigurations = &sHt1x
+
+var DescribeSlackUserIdentitiesRequest = &sk0Oe
+var DescribeSlackUserIdentitiesRequest_ChatConfigurationArn = &snzEy
+var DescribeSlackUserIdentitiesRequest_NextToken = &sxHPD
+var DescribeSlackUserIdentitiesRequest_MaxResults = &s0Cjt
+
+var DescribeSlackUserIdentitiesResult = &sFiyT
+var DescribeSlackUserIdentitiesResult_SlackUserIdentities = &sJk5Q
+var DescribeSlackUserIdentitiesResult_NextToken = &s7lbz
+
+var DescribeSlackWorkspacesRequest = &sKEk1
+var DescribeSlackWorkspacesRequest_MaxResults = &sLLab
+var DescribeSlackWorkspacesRequest_NextToken = &s1sIh
+
+var DescribeSlackWorkspacesResult = &s4XXZ
+var DescribeSlackWorkspacesResult_SlackWorkspaces = &sasoS
+var DescribeSlackWorkspacesResult_NextToken = &sJMSd
+
+var DisassociateFromConfigurationRequest = &s23aW
+var DisassociateFromConfigurationRequest_Resource = &sWc2Z
+var DisassociateFromConfigurationRequest_ChatConfiguration = &s7lWA
+
+var DisassociateFromConfigurationResult = &sRWHq
+
+var GetAccountPreferencesRequest = &sPutJ
+
+var GetAccountPreferencesResult = &sRyU5
+var GetAccountPreferencesResult_AccountPreferences = &sRx2I
+
+var GetCustomActionRequest = &sz7z6
+var GetCustomActionRequest_CustomActionArn = &sHu8e
+
+var GetCustomActionResult = &sRV0r
+var GetCustomActionResult_CustomAction = &sE82n
+
+var GetTeamsChannelConfigurationRequest = &sfIg0
+var GetTeamsChannelConfigurationRequest_ChatConfigurationArn = &sN8ti
+
+var GetTeamsChannelConfigurationResult = &shnxw
+var GetTeamsChannelConfigurationResult_ChannelConfiguration = &sxDKS
+
+var ListAssociationsRequest = &sJKxG
+var ListAssociationsRequest_ChatConfiguration = &s6kEl
+var ListAssociationsRequest_MaxResults = &svX2V
+var ListAssociationsRequest_NextToken = &srfr3
+
+var ListAssociationsResult = &sNgYf
+var ListAssociationsResult_Associations = &sCwMd
+var ListAssociationsResult_NextToken = &s7sij
+
+var ListCustomActionsRequest = &smqRF
+var ListCustomActionsRequest_MaxResults = &sdETQ
+var ListCustomActionsRequest_NextToken = &s1m1n
+
+var ListCustomActionsResult = &sLtRw
+var ListCustomActionsResult_CustomActions = &sKhNb
+var ListCustomActionsResult_NextToken = &sKmkm
+
+var ListTeamsChannelConfigurationsRequest = &sqfci
+var ListTeamsChannelConfigurationsRequest_MaxResults = &s58vX
+var ListTeamsChannelConfigurationsRequest_NextToken = &sl2sl
+var ListTeamsChannelConfigurationsRequest_TeamId = &sMPE8
+
+var ListTeamsChannelConfigurationsResult = &s7Dg7
+var ListTeamsChannelConfigurationsResult_NextToken = &s4qGJ
+var ListTeamsChannelConfigurationsResult_TeamChannelConfigurations = &sQLBe
+
+var ListMicrosoftTeamsConfiguredTeamsRequest = &sSELL
+var ListMicrosoftTeamsConfiguredTeamsRequest_MaxResults = &s22nv
+var ListMicrosoftTeamsConfiguredTeamsRequest_NextToken = &sGVhq
+
+var ListMicrosoftTeamsConfiguredTeamsResult = &s8umX
+var ListMicrosoftTeamsConfiguredTeamsResult_ConfiguredTeams = &szZiE
+var ListMicrosoftTeamsConfiguredTeamsResult_NextToken = &sb1JH
+
+var ListMicrosoftTeamsUserIdentitiesRequest = &s3UdW
+var ListMicrosoftTeamsUserIdentitiesRequest_ChatConfigurationArn = &slnQt
+var ListMicrosoftTeamsUserIdentitiesRequest_NextToken = &swm1M
+var ListMicrosoftTeamsUserIdentitiesRequest_MaxResults = &slL4M
+
+var ListMicrosoftTeamsUserIdentitiesResult = &si3wk
+var ListMicrosoftTeamsUserIdentitiesResult_TeamsUserIdentities = &sUbsY
+var ListMicrosoftTeamsUserIdentitiesResult_NextToken = &saPto
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAccountPreferencesRequest = &siihS
+var UpdateAccountPreferencesRequest_UserAuthorizationRequired = &sjiQE
+var UpdateAccountPreferencesRequest_TrainingDataCollectionEnabled = &syvxv
+
+var UpdateAccountPreferencesResult = &stys8
+var UpdateAccountPreferencesResult_AccountPreferences = &sGlOA
+
+var UpdateChimeWebhookConfigurationRequest = &sovf7
+var UpdateChimeWebhookConfigurationRequest_ChatConfigurationArn = &sSnAl
+var UpdateChimeWebhookConfigurationRequest_WebhookDescription = &skXFe
+var UpdateChimeWebhookConfigurationRequest_WebhookUrl = &sI0sG
+var UpdateChimeWebhookConfigurationRequest_SnsTopicArns = &siZfk
+var UpdateChimeWebhookConfigurationRequest_IamRoleArn = &sPxkw
+var UpdateChimeWebhookConfigurationRequest_LoggingLevel = &sS3tC
+
+var UpdateChimeWebhookConfigurationResult = &s5LTo
+var UpdateChimeWebhookConfigurationResult_WebhookConfiguration = &sXzAC
+
+var UpdateCustomActionRequest = &sMu1v
+var UpdateCustomActionRequest_CustomActionArn = &szsy6
+var UpdateCustomActionRequest_Definition = &sBErC
+var UpdateCustomActionRequest_AliasName = &stIzc
+var UpdateCustomActionRequest_Attachments = &s4xPX
+
+var UpdateCustomActionResult = &suHrm
+var UpdateCustomActionResult_CustomActionArn = &syJdp
+
+var UpdateTeamsChannelConfigurationRequest = &sq36t
+var UpdateTeamsChannelConfigurationRequest_ChatConfigurationArn = &sYQRT
+var UpdateTeamsChannelConfigurationRequest_ChannelId = &scld8
+var UpdateTeamsChannelConfigurationRequest_ChannelName = &sLLmS
+var UpdateTeamsChannelConfigurationRequest_SnsTopicArns = &s3v7J
+var UpdateTeamsChannelConfigurationRequest_IamRoleArn = &sn0Fp
+var UpdateTeamsChannelConfigurationRequest_LoggingLevel = &sfCtB
+var UpdateTeamsChannelConfigurationRequest_GuardrailPolicyArns = &slsQS
+var UpdateTeamsChannelConfigurationRequest_UserAuthorizationRequired = &s00Qt
+
+var UpdateTeamsChannelConfigurationResult = &sQI8L
+var UpdateTeamsChannelConfigurationResult_ChannelConfiguration = &s15vL
+
+var UpdateSlackChannelConfigurationRequest = &sDtU2
+var UpdateSlackChannelConfigurationRequest_ChatConfigurationArn = &sBhg2
+var UpdateSlackChannelConfigurationRequest_SlackChannelId = &sfvcV
+var UpdateSlackChannelConfigurationRequest_SlackChannelName = &sZYoI
+var UpdateSlackChannelConfigurationRequest_SnsTopicArns = &sspi8
+var UpdateSlackChannelConfigurationRequest_IamRoleArn = &sW7OP
+var UpdateSlackChannelConfigurationRequest_LoggingLevel = &sFoyY
+var UpdateSlackChannelConfigurationRequest_GuardrailPolicyArns = &sJypT
+var UpdateSlackChannelConfigurationRequest_UserAuthorizationRequired = &s51IY
+
+var UpdateSlackChannelConfigurationResult = &sQggc
+var UpdateSlackChannelConfigurationResult_ChannelConfiguration = &s42Ip
+
+var WheatleyOrchestration_20171011 = &smithy.ServiceSchema{Schema: &sYTnC, Version: "2017-10-11"}

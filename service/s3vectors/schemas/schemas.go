@@ -7,1590 +7,1408 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateIndex                                           smithy.SchemaExtensions
-	eCreateVectorBucket                                    smithy.SchemaExtensions
-	eDeleteIndex                                           smithy.SchemaExtensions
-	eDeleteVectorBucket                                    smithy.SchemaExtensions
-	eDeleteVectorBucketPolicy                              smithy.SchemaExtensions
-	eDeleteVectors                                         smithy.SchemaExtensions
-	eGetIndex                                              smithy.SchemaExtensions
-	eGetVectorBucket                                       smithy.SchemaExtensions
-	eGetVectorBucketPolicy                                 smithy.SchemaExtensions
-	eGetVectors                                            smithy.SchemaExtensions
-	eListIndexes                                           smithy.SchemaExtensions
-	eListTagsForResource                                   smithy.SchemaExtensions
-	eListVectorBuckets                                     smithy.SchemaExtensions
-	eListVectors                                           smithy.SchemaExtensions
-	ePutVectorBucketDefaultIndexMode                       smithy.SchemaExtensions
-	ePutVectorBucketPolicy                                 smithy.SchemaExtensions
-	ePutVectors                                            smithy.SchemaExtensions
-	eQueryVectors                                          smithy.SchemaExtensions
-	eTagResource                                           smithy.SchemaExtensions
-	eUntagResource                                         smithy.SchemaExtensions
-	eUpdateIndexMode                                       smithy.SchemaExtensions
-	eUpdateMetadataConfiguration                           smithy.SchemaExtensions
-	e_S3Vectors                                            smithy.SchemaExtensions
-	eAccessDeniedException                                 smithy.SchemaExtensions
-	eAccessDeniedException_message                         smithy.SchemaExtensions
-	eAnalyzerStatus                                        smithy.SchemaExtensions
-	eAnalyzerStatus_ACTIVE                                 smithy.SchemaExtensions
-	eAnalyzerStatus_BUILDING                               smithy.SchemaExtensions
-	eBm25Score                                             smithy.SchemaExtensions
-	eBm25Score_metadataKey                                 smithy.SchemaExtensions
-	eBm25Score_score                                       smithy.SchemaExtensions
-	e_Bm25ScoreList                                        smithy.SchemaExtensions
-	e_Bm25ScoreList_member                                 smithy.SchemaExtensions
-	eConflictException                                     smithy.SchemaExtensions
-	eConflictException_message                             smithy.SchemaExtensions
-	eDataType                                              smithy.SchemaExtensions
-	eDataType_FLOAT32                                      smithy.SchemaExtensions
-	e_DeleteVectorsInputList                               smithy.SchemaExtensions
-	e_DeleteVectorsInputList_member                        smithy.SchemaExtensions
-	e_Dimension                                            smithy.SchemaExtensions
-	eDistanceMetric                                        smithy.SchemaExtensions
-	eDistanceMetric_EUCLIDEAN                              smithy.SchemaExtensions
-	eDistanceMetric_COSINE                                 smithy.SchemaExtensions
-	eEncryptionConfiguration                               smithy.SchemaExtensions
-	eEncryptionConfiguration_sseType                       smithy.SchemaExtensions
-	eEncryptionConfiguration_kmsKeyArn                     smithy.SchemaExtensions
-	e_ExceptionMessage                                     smithy.SchemaExtensions
-	e_Float32VectorData                                    smithy.SchemaExtensions
-	e_Float32VectorData_member                             smithy.SchemaExtensions
-	eGetOutputVector                                       smithy.SchemaExtensions
-	eGetOutputVector_key                                   smithy.SchemaExtensions
-	eGetOutputVector_data                                  smithy.SchemaExtensions
-	eGetOutputVector_metadata                              smithy.SchemaExtensions
-	e_GetVectorsInputList                                  smithy.SchemaExtensions
-	e_GetVectorsInputList_member                           smithy.SchemaExtensions
-	e_GetVectorsOutputList                                 smithy.SchemaExtensions
-	e_GetVectorsOutputList_member                          smithy.SchemaExtensions
-	eIndex                                                 smithy.SchemaExtensions
-	eIndex_vectorBucketName                                smithy.SchemaExtensions
-	eIndex_indexName                                       smithy.SchemaExtensions
-	eIndex_indexArn                                        smithy.SchemaExtensions
-	eIndex_creationTime                                    smithy.SchemaExtensions
-	eIndex_dataType                                        smithy.SchemaExtensions
-	eIndex_dimension                                       smithy.SchemaExtensions
-	eIndex_distanceMetric                                  smithy.SchemaExtensions
-	eIndex_metadataConfiguration                           smithy.SchemaExtensions
-	eIndex_encryptionConfiguration                         smithy.SchemaExtensions
-	eIndex_indexMode                                       smithy.SchemaExtensions
-	e_IndexArn                                             smithy.SchemaExtensions
-	eIndexMode                                             smithy.SchemaExtensions
-	eIndexMode_CLASSIC                                     smithy.SchemaExtensions
-	eIndexMode_ENHANCED                                    smithy.SchemaExtensions
-	e_IndexName                                            smithy.SchemaExtensions
-	eIndexSummary                                          smithy.SchemaExtensions
-	eIndexSummary_vectorBucketName                         smithy.SchemaExtensions
-	eIndexSummary_indexName                                smithy.SchemaExtensions
-	eIndexSummary_indexArn                                 smithy.SchemaExtensions
-	eIndexSummary_creationTime                             smithy.SchemaExtensions
-	eInternalServerException                               smithy.SchemaExtensions
-	eInternalServerException_message                       smithy.SchemaExtensions
-	eKmsDisabledException                                  smithy.SchemaExtensions
-	eKmsDisabledException_message                          smithy.SchemaExtensions
-	eKmsInvalidKeyUsageException                           smithy.SchemaExtensions
-	eKmsInvalidKeyUsageException_message                   smithy.SchemaExtensions
-	eKmsInvalidStateException                              smithy.SchemaExtensions
-	eKmsInvalidStateException_message                      smithy.SchemaExtensions
-	e_KmsKeyArn                                            smithy.SchemaExtensions
-	eKmsNotFoundException                                  smithy.SchemaExtensions
-	eKmsNotFoundException_message                          smithy.SchemaExtensions
-	eLanguageCode                                          smithy.SchemaExtensions
-	eLanguageCode_EN                                       smithy.SchemaExtensions
-	eLanguageCode_FR                                       smithy.SchemaExtensions
-	eLanguageCode_ES                                       smithy.SchemaExtensions
-	eLanguageCode_PT                                       smithy.SchemaExtensions
-	eLanguageCode_IT                                       smithy.SchemaExtensions
-	eLanguageCode_DE                                       smithy.SchemaExtensions
-	eLanguageCode_NL                                       smithy.SchemaExtensions
-	eLanguageCode_ZH                                       smithy.SchemaExtensions
-	eLanguageCode_JA                                       smithy.SchemaExtensions
-	eLanguageCode_KO                                       smithy.SchemaExtensions
-	e_ListIndexesMaxResults                                smithy.SchemaExtensions
-	e_ListIndexesNextToken                                 smithy.SchemaExtensions
-	e_ListIndexesOutputList                                smithy.SchemaExtensions
-	e_ListIndexesOutputList_member                         smithy.SchemaExtensions
-	e_ListIndexesPrefix                                    smithy.SchemaExtensions
-	eListOutputVector                                      smithy.SchemaExtensions
-	eListOutputVector_key                                  smithy.SchemaExtensions
-	eListOutputVector_data                                 smithy.SchemaExtensions
-	eListOutputVector_metadata                             smithy.SchemaExtensions
-	e_ListVectorBucketsMaxResults                          smithy.SchemaExtensions
-	e_ListVectorBucketsNextToken                           smithy.SchemaExtensions
-	e_ListVectorBucketsOutputList                          smithy.SchemaExtensions
-	e_ListVectorBucketsOutputList_member                   smithy.SchemaExtensions
-	e_ListVectorBucketsPrefix                              smithy.SchemaExtensions
-	e_ListVectorsMaxResults                                smithy.SchemaExtensions
-	e_ListVectorsNextToken                                 smithy.SchemaExtensions
-	e_ListVectorsOutputList                                smithy.SchemaExtensions
-	e_ListVectorsOutputList_member                         smithy.SchemaExtensions
-	e_ListVectorsSegmentCount                              smithy.SchemaExtensions
-	e_ListVectorsSegmentIndex                              smithy.SchemaExtensions
-	eMetadataConfiguration                                 smithy.SchemaExtensions
-	eMetadataConfiguration_nonFilterableMetadataKeys       smithy.SchemaExtensions
-	eMetadataConfiguration_textSearchConfigurations        smithy.SchemaExtensions
-	eMetadataConfigurationAdd                              smithy.SchemaExtensions
-	eMetadataConfigurationAdd_textSearchConfigurations     smithy.SchemaExtensions
-	eMetadataConfigurationDelete                           smithy.SchemaExtensions
-	eMetadataConfigurationDelete_textSearchConfigurations  smithy.SchemaExtensions
-	e_MetadataKey                                          smithy.SchemaExtensions
-	e_NonFilterableMetadataKeys                            smithy.SchemaExtensions
-	e_NonFilterableMetadataKeys_member                     smithy.SchemaExtensions
-	eNotFoundException                                     smithy.SchemaExtensions
-	eNotFoundException_message                             smithy.SchemaExtensions
-	ePutInputVector                                        smithy.SchemaExtensions
-	ePutInputVector_key                                    smithy.SchemaExtensions
-	ePutInputVector_data                                   smithy.SchemaExtensions
-	ePutInputVector_metadata                               smithy.SchemaExtensions
-	e_PutVectorsInputList                                  smithy.SchemaExtensions
-	e_PutVectorsInputList_member                           smithy.SchemaExtensions
-	eQueryOutputVector                                     smithy.SchemaExtensions
-	eQueryOutputVector_distance                            smithy.SchemaExtensions
-	eQueryOutputVector_scores                              smithy.SchemaExtensions
-	eQueryOutputVector_key                                 smithy.SchemaExtensions
-	eQueryOutputVector_metadata                            smithy.SchemaExtensions
-	eQueryScores                                           smithy.SchemaExtensions
-	eQueryScores_fused                                     smithy.SchemaExtensions
-	eQueryScores_bm25Scores                                smithy.SchemaExtensions
-	eQueryScores_vectorDistance                            smithy.SchemaExtensions
-	eQueryText                                             smithy.SchemaExtensions
-	eQueryText_text                                        smithy.SchemaExtensions
-	eQueryText_metadataKey                                 smithy.SchemaExtensions
-	e_QueryTextList                                        smithy.SchemaExtensions
-	e_QueryTextList_member                                 smithy.SchemaExtensions
-	e_QueryTextString                                      smithy.SchemaExtensions
-	e_QueryVectorsNextToken                                smithy.SchemaExtensions
-	e_QueryVectorsOutputList                               smithy.SchemaExtensions
-	e_QueryVectorsOutputList_member                        smithy.SchemaExtensions
-	eRequestTimeoutException                               smithy.SchemaExtensions
-	eRequestTimeoutException_message                       smithy.SchemaExtensions
-	e_ResourceARN                                          smithy.SchemaExtensions
-	eServiceQuotaExceededException                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                 smithy.SchemaExtensions
-	eServiceUnavailableException                           smithy.SchemaExtensions
-	eServiceUnavailableException_message                   smithy.SchemaExtensions
-	eSseType                                               smithy.SchemaExtensions
-	eSseType_AES256                                        smithy.SchemaExtensions
-	eSseType_AWS_KMS                                       smithy.SchemaExtensions
-	e_TagKey                                               smithy.SchemaExtensions
-	e_TagKeyList                                           smithy.SchemaExtensions
-	e_TagKeyList_member                                    smithy.SchemaExtensions
-	e_TagsMap                                              smithy.SchemaExtensions
-	e_TagsMap_key                                          smithy.SchemaExtensions
-	e_TagsMap_value                                        smithy.SchemaExtensions
-	e_TagValue                                             smithy.SchemaExtensions
-	eTextSearchConfiguration                               smithy.SchemaExtensions
-	eTextSearchConfiguration_metadataKey                   smithy.SchemaExtensions
-	eTextSearchConfiguration_language                      smithy.SchemaExtensions
-	eTextSearchConfiguration_status                        smithy.SchemaExtensions
-	eTextSearchConfigurationKey                            smithy.SchemaExtensions
-	eTextSearchConfigurationKey_metadataKey                smithy.SchemaExtensions
-	e_TextSearchConfigurationKeys                          smithy.SchemaExtensions
-	e_TextSearchConfigurationKeys_member                   smithy.SchemaExtensions
-	e_TextSearchConfigurations                             smithy.SchemaExtensions
-	e_TextSearchConfigurations_member                      smithy.SchemaExtensions
-	eTooManyRequestsException                              smithy.SchemaExtensions
-	eTooManyRequestsException_message                      smithy.SchemaExtensions
-	e_TopK                                                 smithy.SchemaExtensions
-	eValidationException                                   smithy.SchemaExtensions
-	eValidationException_message                           smithy.SchemaExtensions
-	eValidationException_fieldList                         smithy.SchemaExtensions
-	eValidationExceptionField                              smithy.SchemaExtensions
-	eValidationExceptionField_path                         smithy.SchemaExtensions
-	eValidationExceptionField_message                      smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                         smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                  smithy.SchemaExtensions
-	eVectorBucket                                          smithy.SchemaExtensions
-	eVectorBucket_vectorBucketName                         smithy.SchemaExtensions
-	eVectorBucket_vectorBucketArn                          smithy.SchemaExtensions
-	eVectorBucket_creationTime                             smithy.SchemaExtensions
-	eVectorBucket_encryptionConfiguration                  smithy.SchemaExtensions
-	eVectorBucket_defaultIndexMode                         smithy.SchemaExtensions
-	e_VectorBucketArn                                      smithy.SchemaExtensions
-	e_VectorBucketName                                     smithy.SchemaExtensions
-	e_VectorBucketPolicy                                   smithy.SchemaExtensions
-	eVectorBucketSummary                                   smithy.SchemaExtensions
-	eVectorBucketSummary_vectorBucketName                  smithy.SchemaExtensions
-	eVectorBucketSummary_vectorBucketArn                   smithy.SchemaExtensions
-	eVectorBucketSummary_creationTime                      smithy.SchemaExtensions
-	eVectorData                                            smithy.SchemaExtensions
-	eVectorData_float32                                    smithy.SchemaExtensions
-	e_VectorKey                                            smithy.SchemaExtensions
-	e_VectorMetadata                                       smithy.SchemaExtensions
-	eCreateIndexInput                                      smithy.SchemaExtensions
-	eCreateIndexInput_vectorBucketName                     smithy.SchemaExtensions
-	eCreateIndexInput_vectorBucketArn                      smithy.SchemaExtensions
-	eCreateIndexInput_indexName                            smithy.SchemaExtensions
-	eCreateIndexInput_dataType                             smithy.SchemaExtensions
-	eCreateIndexInput_dimension                            smithy.SchemaExtensions
-	eCreateIndexInput_distanceMetric                       smithy.SchemaExtensions
-	eCreateIndexInput_metadataConfiguration                smithy.SchemaExtensions
-	eCreateIndexInput_encryptionConfiguration              smithy.SchemaExtensions
-	eCreateIndexInput_tags                                 smithy.SchemaExtensions
-	eCreateIndexOutput                                     smithy.SchemaExtensions
-	eCreateIndexOutput_indexArn                            smithy.SchemaExtensions
-	eCreateVectorBucketInput                               smithy.SchemaExtensions
-	eCreateVectorBucketInput_vectorBucketName              smithy.SchemaExtensions
-	eCreateVectorBucketInput_encryptionConfiguration       smithy.SchemaExtensions
-	eCreateVectorBucketInput_tags                          smithy.SchemaExtensions
-	eCreateVectorBucketOutput                              smithy.SchemaExtensions
-	eCreateVectorBucketOutput_vectorBucketArn              smithy.SchemaExtensions
-	eDeleteIndexInput                                      smithy.SchemaExtensions
-	eDeleteIndexInput_vectorBucketName                     smithy.SchemaExtensions
-	eDeleteIndexInput_indexName                            smithy.SchemaExtensions
-	eDeleteIndexInput_indexArn                             smithy.SchemaExtensions
-	eDeleteIndexOutput                                     smithy.SchemaExtensions
-	eDeleteVectorBucketInput                               smithy.SchemaExtensions
-	eDeleteVectorBucketInput_vectorBucketName              smithy.SchemaExtensions
-	eDeleteVectorBucketInput_vectorBucketArn               smithy.SchemaExtensions
-	eDeleteVectorBucketOutput                              smithy.SchemaExtensions
-	eDeleteVectorBucketPolicyInput                         smithy.SchemaExtensions
-	eDeleteVectorBucketPolicyInput_vectorBucketName        smithy.SchemaExtensions
-	eDeleteVectorBucketPolicyInput_vectorBucketArn         smithy.SchemaExtensions
-	eDeleteVectorBucketPolicyOutput                        smithy.SchemaExtensions
-	eDeleteVectorsInput                                    smithy.SchemaExtensions
-	eDeleteVectorsInput_vectorBucketName                   smithy.SchemaExtensions
-	eDeleteVectorsInput_indexName                          smithy.SchemaExtensions
-	eDeleteVectorsInput_indexArn                           smithy.SchemaExtensions
-	eDeleteVectorsInput_keys                               smithy.SchemaExtensions
-	eDeleteVectorsOutput                                   smithy.SchemaExtensions
-	eGetIndexInput                                         smithy.SchemaExtensions
-	eGetIndexInput_vectorBucketName                        smithy.SchemaExtensions
-	eGetIndexInput_indexName                               smithy.SchemaExtensions
-	eGetIndexInput_indexArn                                smithy.SchemaExtensions
-	eGetIndexOutput                                        smithy.SchemaExtensions
-	eGetIndexOutput_index                                  smithy.SchemaExtensions
-	eGetVectorBucketInput                                  smithy.SchemaExtensions
-	eGetVectorBucketInput_vectorBucketName                 smithy.SchemaExtensions
-	eGetVectorBucketInput_vectorBucketArn                  smithy.SchemaExtensions
-	eGetVectorBucketOutput                                 smithy.SchemaExtensions
-	eGetVectorBucketOutput_vectorBucket                    smithy.SchemaExtensions
-	eGetVectorBucketPolicyInput                            smithy.SchemaExtensions
-	eGetVectorBucketPolicyInput_vectorBucketName           smithy.SchemaExtensions
-	eGetVectorBucketPolicyInput_vectorBucketArn            smithy.SchemaExtensions
-	eGetVectorBucketPolicyOutput                           smithy.SchemaExtensions
-	eGetVectorBucketPolicyOutput_policy                    smithy.SchemaExtensions
-	eGetVectorsInput                                       smithy.SchemaExtensions
-	eGetVectorsInput_vectorBucketName                      smithy.SchemaExtensions
-	eGetVectorsInput_indexName                             smithy.SchemaExtensions
-	eGetVectorsInput_indexArn                              smithy.SchemaExtensions
-	eGetVectorsInput_keys                                  smithy.SchemaExtensions
-	eGetVectorsInput_returnData                            smithy.SchemaExtensions
-	eGetVectorsInput_returnMetadata                        smithy.SchemaExtensions
-	eGetVectorsOutput                                      smithy.SchemaExtensions
-	eGetVectorsOutput_vectors                              smithy.SchemaExtensions
-	eListIndexesInput                                      smithy.SchemaExtensions
-	eListIndexesInput_vectorBucketName                     smithy.SchemaExtensions
-	eListIndexesInput_vectorBucketArn                      smithy.SchemaExtensions
-	eListIndexesInput_maxResults                           smithy.SchemaExtensions
-	eListIndexesInput_nextToken                            smithy.SchemaExtensions
-	eListIndexesInput_prefix                               smithy.SchemaExtensions
-	eListIndexesOutput                                     smithy.SchemaExtensions
-	eListIndexesOutput_nextToken                           smithy.SchemaExtensions
-	eListIndexesOutput_indexes                             smithy.SchemaExtensions
-	eListTagsForResourceInput                              smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                  smithy.SchemaExtensions
-	eListTagsForResourceOutput                             smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                        smithy.SchemaExtensions
-	eListVectorBucketsInput                                smithy.SchemaExtensions
-	eListVectorBucketsInput_maxResults                     smithy.SchemaExtensions
-	eListVectorBucketsInput_nextToken                      smithy.SchemaExtensions
-	eListVectorBucketsInput_prefix                         smithy.SchemaExtensions
-	eListVectorBucketsOutput                               smithy.SchemaExtensions
-	eListVectorBucketsOutput_nextToken                     smithy.SchemaExtensions
-	eListVectorBucketsOutput_vectorBuckets                 smithy.SchemaExtensions
-	eListVectorsInput                                      smithy.SchemaExtensions
-	eListVectorsInput_vectorBucketName                     smithy.SchemaExtensions
-	eListVectorsInput_indexName                            smithy.SchemaExtensions
-	eListVectorsInput_indexArn                             smithy.SchemaExtensions
-	eListVectorsInput_maxResults                           smithy.SchemaExtensions
-	eListVectorsInput_nextToken                            smithy.SchemaExtensions
-	eListVectorsInput_segmentCount                         smithy.SchemaExtensions
-	eListVectorsInput_segmentIndex                         smithy.SchemaExtensions
-	eListVectorsInput_returnData                           smithy.SchemaExtensions
-	eListVectorsInput_returnMetadata                       smithy.SchemaExtensions
-	eListVectorsOutput                                     smithy.SchemaExtensions
-	eListVectorsOutput_nextToken                           smithy.SchemaExtensions
-	eListVectorsOutput_vectors                             smithy.SchemaExtensions
-	ePutVectorBucketDefaultIndexModeInput                  smithy.SchemaExtensions
-	ePutVectorBucketDefaultIndexModeInput_vectorBucketName smithy.SchemaExtensions
-	ePutVectorBucketDefaultIndexModeInput_vectorBucketArn  smithy.SchemaExtensions
-	ePutVectorBucketDefaultIndexModeInput_defaultIndexMode smithy.SchemaExtensions
-	ePutVectorBucketDefaultIndexModeOutput                 smithy.SchemaExtensions
-	ePutVectorBucketPolicyInput                            smithy.SchemaExtensions
-	ePutVectorBucketPolicyInput_vectorBucketName           smithy.SchemaExtensions
-	ePutVectorBucketPolicyInput_vectorBucketArn            smithy.SchemaExtensions
-	ePutVectorBucketPolicyInput_policy                     smithy.SchemaExtensions
-	ePutVectorBucketPolicyOutput                           smithy.SchemaExtensions
-	ePutVectorsInput                                       smithy.SchemaExtensions
-	ePutVectorsInput_vectorBucketName                      smithy.SchemaExtensions
-	ePutVectorsInput_indexName                             smithy.SchemaExtensions
-	ePutVectorsInput_indexArn                              smithy.SchemaExtensions
-	ePutVectorsInput_vectors                               smithy.SchemaExtensions
-	ePutVectorsOutput                                      smithy.SchemaExtensions
-	eQueryVectorsInput                                     smithy.SchemaExtensions
-	eQueryVectorsInput_vectorBucketName                    smithy.SchemaExtensions
-	eQueryVectorsInput_indexName                           smithy.SchemaExtensions
-	eQueryVectorsInput_indexArn                            smithy.SchemaExtensions
-	eQueryVectorsInput_topK                                smithy.SchemaExtensions
-	eQueryVectorsInput_queryVector                         smithy.SchemaExtensions
-	eQueryVectorsInput_filter                              smithy.SchemaExtensions
-	eQueryVectorsInput_queryMode                           smithy.SchemaExtensions
-	eQueryVectorsInput_returnMetadata                      smithy.SchemaExtensions
-	eQueryVectorsInput_returnDistance                      smithy.SchemaExtensions
-	eQueryVectorsInput_queryTexts                          smithy.SchemaExtensions
-	eQueryVectorsInput_returnScores                        smithy.SchemaExtensions
-	eQueryVectorsInput_nextToken                           smithy.SchemaExtensions
-	eQueryVectorsOutput                                    smithy.SchemaExtensions
-	eQueryVectorsOutput_vectors                            smithy.SchemaExtensions
-	eQueryVectorsOutput_distanceMetric                     smithy.SchemaExtensions
-	eQueryVectorsOutput_nextToken                          smithy.SchemaExtensions
-	eTagResourceInput                                      smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                          smithy.SchemaExtensions
-	eTagResourceInput_tags                                 smithy.SchemaExtensions
-	eTagResourceOutput                                     smithy.SchemaExtensions
-	eUntagResourceInput                                    smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                        smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                            smithy.SchemaExtensions
-	eUntagResourceOutput                                   smithy.SchemaExtensions
-	eUpdateIndexModeInput                                  smithy.SchemaExtensions
-	eUpdateIndexModeInput_vectorBucketName                 smithy.SchemaExtensions
-	eUpdateIndexModeInput_indexName                        smithy.SchemaExtensions
-	eUpdateIndexModeInput_indexArn                         smithy.SchemaExtensions
-	eUpdateIndexModeInput_indexMode                        smithy.SchemaExtensions
-	eUpdateIndexModeOutput                                 smithy.SchemaExtensions
-	eUpdateMetadataConfigurationInput                      smithy.SchemaExtensions
-	eUpdateMetadataConfigurationInput_vectorBucketName     smithy.SchemaExtensions
-	eUpdateMetadataConfigurationInput_indexName            smithy.SchemaExtensions
-	eUpdateMetadataConfigurationInput_indexArn             smithy.SchemaExtensions
-	eUpdateMetadataConfigurationInput_add                  smithy.SchemaExtensions
-	eUpdateMetadataConfigurationInput_delete               smithy.SchemaExtensions
-	eUpdateMetadataConfigurationOutput                     smithy.SchemaExtensions
-	eUpdateMetadataConfigurationOutput_indexArn            smithy.SchemaExtensions
+const ns = "com.amazonaws.s3vectors"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateIndex                           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "CreateIndex"}
-	iCreateVectorBucket                    = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "CreateVectorBucket"}
-	iDeleteIndex                           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteIndex"}
-	iDeleteVectorBucket                    = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteVectorBucket"}
-	iDeleteVectorBucketPolicy              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteVectorBucketPolicy"}
-	iDeleteVectors                         = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteVectors"}
-	iGetIndex                              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetIndex"}
-	iGetVectorBucket                       = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetVectorBucket"}
-	iGetVectorBucketPolicy                 = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetVectorBucketPolicy"}
-	iGetVectors                            = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetVectors"}
-	iListIndexes                           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListIndexes"}
-	iListTagsForResource                   = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListTagsForResource"}
-	iListVectorBuckets                     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorBuckets"}
-	iListVectors                           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectors"}
-	iPutVectorBucketDefaultIndexMode       = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "PutVectorBucketDefaultIndexMode"}
-	iPutVectorBucketPolicy                 = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "PutVectorBucketPolicy"}
-	iPutVectors                            = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "PutVectors"}
-	iQueryVectors                          = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "QueryVectors"}
-	iTagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TagResource"}
-	iUntagResource                         = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "UntagResource"}
-	iUpdateIndexMode                       = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "UpdateIndexMode"}
-	iUpdateMetadataConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "UpdateMetadataConfiguration"}
-	i_S3Vectors                            = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "S3Vectors"}
-	iAccessDeniedException                 = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "AccessDeniedException"}
-	iAnalyzerStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "AnalyzerStatus"}
-	iBm25Score                             = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "Bm25Score"}
-	i_Bm25ScoreList                        = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "Bm25ScoreList"}
-	iConflictException                     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ConflictException"}
-	iDataType                              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DataType"}
-	i_DeleteVectorsInputList               = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteVectorsInputList"}
-	i_Dimension                            = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "Dimension"}
-	iDistanceMetric                        = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DistanceMetric"}
-	iEncryptionConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "EncryptionConfiguration"}
-	i_ExceptionMessage                     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ExceptionMessage"}
-	i_Float32VectorData                    = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "Float32VectorData"}
-	iGetOutputVector                       = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetOutputVector"}
-	i_GetVectorsInputList                  = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetVectorsInputList"}
-	i_GetVectorsOutputList                 = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetVectorsOutputList"}
-	iIndex                                 = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "Index"}
-	i_IndexArn                             = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "IndexArn"}
-	iIndexMode                             = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "IndexMode"}
-	i_IndexName                            = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "IndexName"}
-	iIndexSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "IndexSummary"}
-	iInternalServerException               = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "InternalServerException"}
-	iKmsDisabledException                  = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "KmsDisabledException"}
-	iKmsInvalidKeyUsageException           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "KmsInvalidKeyUsageException"}
-	iKmsInvalidStateException              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "KmsInvalidStateException"}
-	i_KmsKeyArn                            = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "KmsKeyArn"}
-	iKmsNotFoundException                  = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "KmsNotFoundException"}
-	iLanguageCode                          = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "LanguageCode"}
-	i_ListIndexesMaxResults                = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListIndexesMaxResults"}
-	i_ListIndexesNextToken                 = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListIndexesNextToken"}
-	i_ListIndexesOutputList                = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListIndexesOutputList"}
-	i_ListIndexesPrefix                    = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListIndexesPrefix"}
-	iListOutputVector                      = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListOutputVector"}
-	i_ListVectorBucketsMaxResults          = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorBucketsMaxResults"}
-	i_ListVectorBucketsNextToken           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorBucketsNextToken"}
-	i_ListVectorBucketsOutputList          = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorBucketsOutputList"}
-	i_ListVectorBucketsPrefix              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorBucketsPrefix"}
-	i_ListVectorsMaxResults                = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorsMaxResults"}
-	i_ListVectorsNextToken                 = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorsNextToken"}
-	i_ListVectorsOutputList                = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorsOutputList"}
-	i_ListVectorsSegmentCount              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorsSegmentCount"}
-	i_ListVectorsSegmentIndex              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorsSegmentIndex"}
-	iMetadataConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "MetadataConfiguration"}
-	iMetadataConfigurationAdd              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "MetadataConfigurationAdd"}
-	iMetadataConfigurationDelete           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "MetadataConfigurationDelete"}
-	i_MetadataKey                          = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "MetadataKey"}
-	i_NonFilterableMetadataKeys            = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "NonFilterableMetadataKeys"}
-	iNotFoundException                     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "NotFoundException"}
-	iPutInputVector                        = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "PutInputVector"}
-	i_PutVectorsInputList                  = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "PutVectorsInputList"}
-	iQueryOutputVector                     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "QueryOutputVector"}
-	iQueryScores                           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "QueryScores"}
-	iQueryText                             = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "QueryText"}
-	i_QueryTextList                        = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "QueryTextList"}
-	i_QueryTextString                      = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "QueryTextString"}
-	i_QueryVectorsNextToken                = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "QueryVectorsNextToken"}
-	i_QueryVectorsOutputList               = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "QueryVectorsOutputList"}
-	iRequestTimeoutException               = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "RequestTimeoutException"}
-	i_ResourceARN                          = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ResourceARN"}
-	iServiceQuotaExceededException         = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ServiceQuotaExceededException"}
-	iServiceUnavailableException           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ServiceUnavailableException"}
-	iSseType                               = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "SseType"}
-	i_TagKey                               = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TagKey"}
-	i_TagKeyList                           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TagKeyList"}
-	i_TagsMap                              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TagsMap"}
-	i_TagValue                             = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TagValue"}
-	iTextSearchConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TextSearchConfiguration"}
-	iTextSearchConfigurationKey            = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TextSearchConfigurationKey"}
-	i_TextSearchConfigurationKeys          = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TextSearchConfigurationKeys"}
-	i_TextSearchConfigurations             = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TextSearchConfigurations"}
-	iTooManyRequestsException              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TooManyRequestsException"}
-	i_TopK                                 = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TopK"}
-	iValidationException                   = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ValidationException"}
-	iValidationExceptionField              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList         = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ValidationExceptionFieldList"}
-	iVectorBucket                          = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "VectorBucket"}
-	i_VectorBucketArn                      = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "VectorBucketArn"}
-	i_VectorBucketName                     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "VectorBucketName"}
-	i_VectorBucketPolicy                   = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "VectorBucketPolicy"}
-	iVectorBucketSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "VectorBucketSummary"}
-	iVectorData                            = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "VectorData"}
-	i_VectorKey                            = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "VectorKey"}
-	i_VectorMetadata                       = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "VectorMetadata"}
-	iCreateIndexInput                      = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "CreateIndexInput"}
-	iCreateIndexOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "CreateIndexOutput"}
-	iCreateVectorBucketInput               = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "CreateVectorBucketInput"}
-	iCreateVectorBucketOutput              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "CreateVectorBucketOutput"}
-	iDeleteIndexInput                      = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteIndexInput"}
-	iDeleteIndexOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteIndexOutput"}
-	iDeleteVectorBucketInput               = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteVectorBucketInput"}
-	iDeleteVectorBucketOutput              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteVectorBucketOutput"}
-	iDeleteVectorBucketPolicyInput         = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteVectorBucketPolicyInput"}
-	iDeleteVectorBucketPolicyOutput        = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteVectorBucketPolicyOutput"}
-	iDeleteVectorsInput                    = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteVectorsInput"}
-	iDeleteVectorsOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "DeleteVectorsOutput"}
-	iGetIndexInput                         = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetIndexInput"}
-	iGetIndexOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetIndexOutput"}
-	iGetVectorBucketInput                  = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetVectorBucketInput"}
-	iGetVectorBucketOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetVectorBucketOutput"}
-	iGetVectorBucketPolicyInput            = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetVectorBucketPolicyInput"}
-	iGetVectorBucketPolicyOutput           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetVectorBucketPolicyOutput"}
-	iGetVectorsInput                       = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetVectorsInput"}
-	iGetVectorsOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "GetVectorsOutput"}
-	iListIndexesInput                      = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListIndexesInput"}
-	iListIndexesOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListIndexesOutput"}
-	iListTagsForResourceInput              = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput             = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListTagsForResourceOutput"}
-	iListVectorBucketsInput                = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorBucketsInput"}
-	iListVectorBucketsOutput               = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorBucketsOutput"}
-	iListVectorsInput                      = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorsInput"}
-	iListVectorsOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "ListVectorsOutput"}
-	iPutVectorBucketDefaultIndexModeInput  = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "PutVectorBucketDefaultIndexModeInput"}
-	iPutVectorBucketDefaultIndexModeOutput = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "PutVectorBucketDefaultIndexModeOutput"}
-	iPutVectorBucketPolicyInput            = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "PutVectorBucketPolicyInput"}
-	iPutVectorBucketPolicyOutput           = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "PutVectorBucketPolicyOutput"}
-	iPutVectorsInput                       = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "PutVectorsInput"}
-	iPutVectorsOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "PutVectorsOutput"}
-	iQueryVectorsInput                     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "QueryVectorsInput"}
-	iQueryVectorsOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "QueryVectorsOutput"}
-	iTagResourceInput                      = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TagResourceInput"}
-	iTagResourceOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "TagResourceOutput"}
-	iUntagResourceInput                    = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "UntagResourceInput"}
-	iUntagResourceOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "UntagResourceOutput"}
-	iUpdateIndexModeInput                  = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "UpdateIndexModeInput"}
-	iUpdateIndexModeOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "UpdateIndexModeOutput"}
-	iUpdateMetadataConfigurationInput      = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "UpdateMetadataConfigurationInput"}
-	iUpdateMetadataConfigurationOutput     = smithy.ShapeName{Namespace: "com.amazonaws.s3vectors", Name: "UpdateMetadataConfigurationOutput"}
-	pUnit                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pFloat                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Float"}
-	pTimestamp                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pString                                = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pBoolean                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pDocument                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e9Wwg,
+	eRU5K,
+	ecWTi,
+	e2u4M,
+	ejv5J,
+	eEVxo,
+	ehCKr,
+	esOK0,
+	etToi,
+	eCZup,
+	eweCS,
+	eM9Sf,
+	etVb1,
+	eNVxV,
+	e1w0F,
+	euyVD,
+	e87vZ,
+	ejUbM,
+	eTF9d,
+	edZFM,
+	ecCmL,
+	eAWEI,
+	eKTnr,
+	erhKV, eeVOu,
+	e4xc0, ezWXn, eFcxQ,
+	ePPGJ, eEAFg, eGezK,
+	e4qT6, eN121,
+	erXRE, eXdI4,
+	ereV2, eXtMq,
+	ejShL, e4FL9,
+	eI8LL,
+	eBZZp, eF8fF, eZuou,
+	eNS4F, eI6ot, eHgXf,
+	e9iqi,
+	eFC0D, e0nlu,
+	ePp0M, ec2up, edz82, euji5,
+	eKso6, ekrVf,
+	e6gyH, eiMTQ,
+	eftNR, eAyxH, eCB0R, eQCmi, eQ5uh, enwdM, eDULo, e6eno, ekHpx, eAd9J, eco6E,
+	eeP8v,
+	eDS5x, eSEp3, e88Zk,
+	ev9iN,
+	etLtk, eCEpB, e7RBx, eZsK9, eMJkX,
+	ew1MU, eFXmQ,
+	eqKnQ, eElH7,
+	eObQ7, e1BxE,
+	eJJBL, eKTQb,
+	eNyb9,
+	ehWxv, ecK5B,
+	eKspc, eFegL, eLPHA, eX1qi, eoBKq, evB77, eE8o8, ejoBU, eIlBR, eT5XQ, eWXn1,
+	ermtc,
+	e4xUs,
+	eeaux, eXtnG,
+	engJb,
+	e58eQ, eFfwP, ef1vF, ekZE9,
+	e8Ojy,
+	eC980,
+	eRuJN, eM1cL,
+	eEbhu,
+	educL,
+	ewjht,
+	eNomO, emzWw,
+	ed6uH,
+	eAfH1,
+	eWvsj, eaj3v, eZ04B,
+	eHn2Y, ecP5O,
+	eTeeF, eLeZY,
+	eTL6s,
+	eUnv4, eFZ84,
+	eoXX2, eQXVR,
+	e1jlZ, e60On, eaQSV, efDmb,
+	eR33x, ezo6N,
+	eEq4k, ejR6F, eOK6H, eXVlZ, em5r4,
+	eVHDo, eqwkx, eIj5q, eGzCl,
+	enOgv, erYhB, elz7u,
+	eJaDF, eC6KW,
+	eOdZp,
+	ehVjy,
+	ectug, e3Hhg,
+	eZ02Y, eJs8n,
+	eOvvl,
+	e0a0b, eqpX5,
+	eywKk, elNco,
+	eikMW, e2J3z, e7AkO,
+	enU9A,
+	eB7IJ, euv5f,
+	eKRKN, eH8Qe, er0GT,
+	eH8rv,
+	erwUg, erh2N, eiHDF, eJpZF,
+	eAciB, ePORW,
+	eARno, ep9OA,
+	eb2kH, ehWvx,
+	erBxz, eYs1K,
+	es5Sz,
+	eOfYK, eCVAt, egzqr,
+	eaupK, eOi8Z, efV2R,
+	ein10, efRly,
+	e3Ds6, e3FBe, e7Orq, edBlZ, eLIkY, eWdXy,
+	e2aU7,
+	eEUme,
+	ev8o1,
+	e0vNn, eYxlC, efoie, eWK2D,
+	emFa6, ex50w,
+	eR475,
+	euino,
+	exnpM, eZboj, eE7Tr, eYgVE, eW1Tb, efYJS, ep0oR, eMsDv, exkpy, ergfc,
+	emzvV, e0T1K,
+	er3Hu, eODVc, e5z5l, eyCk4,
+	eh8jz, ecoX8,
+	eBiQd, efsJy, elvEz, eCf40,
+	e2RDk,
+	eWq4Y, eTbq2, eqJt5,
+	egHlV,
+	eIBNr, ebU9g, eRUvX,
+	ekVbK,
+	eAVjn, elNlJ, eNmSq, e6MM9, eUwGm,
+	eZCCY,
+	eYtJ5, e4rQX, e9wMm, e6n6l,
+	elxxt, eG4Ls,
+	evXnI, epFIc, eDaot,
+	eqQgN, eoSaz,
+	el1ae, eeSaU, eFQte,
+	eSWMX, eAp7I,
+	e8NMC, eE2WO, eeaza, eEm1m, eWNpA, ev0iU, eNbJN,
+	elVkO, ekZeh,
+	eJxhE, e8ipt, ezH3V, ehhhH, eBwrt, eIBkW,
+	ekxNj, eDkNC, epSVf,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	eilcz, eohhU, eWaIR, efeMb,
+	eyl39, ec1I5, ejCt7,
+	eV7YM, eoJ5R, eC40u, eE4I8, eqYPZ, er8uJ, ekdh9, eOmLj, eHww4, ep32n,
+	eil4s, eQ3H1, e35oK,
+	eGEeI, eFubj, e2lvU, ehyVo,
+	ejdxx,
+	eFHVE, egGPT, evFLv, e0EUE,
+	ek537,
+	ewp63, eXr6S, ePLwV, ejQGD, e8oTj,
+	eAmjT,
+	eLIc9, e1dNB, eyuIw, eIZ8R, eEhon, eR3P0, e5MUf, e57sC, eukqG, eOI6Y, evmIs, eJMYl, eaxN4,
+	eqmbh, eYOsE, eXib0, eeOAi,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	eiD9q, e3guD, ecRUi, ePrsu, eljra,
+	exYTj,
+	e6VDf, eNCKN, ezF0P, e7NlF, eIdYA, emwsB,
+	eQIcD, eeKZQ smithy.SchemaExtensions
+
+var i9Wwg = n("CreateIndex")
+var iRU5K = n("CreateVectorBucket")
+var icWTi = n("DeleteIndex")
+var i2u4M = n("DeleteVectorBucket")
+var ijv5J = n("DeleteVectorBucketPolicy")
+var iEVxo = n("DeleteVectors")
+var ihCKr = n("GetIndex")
+var isOK0 = n("GetVectorBucket")
+var itToi = n("GetVectorBucketPolicy")
+var iCZup = n("GetVectors")
+var iweCS = n("ListIndexes")
+var iM9Sf = n("ListTagsForResource")
+var itVb1 = n("ListVectorBuckets")
+var iNVxV = n("ListVectors")
+var i1w0F = n("PutVectorBucketDefaultIndexMode")
+var iuyVD = n("PutVectorBucketPolicy")
+var i87vZ = n("PutVectors")
+var ijUbM = n("QueryVectors")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var icCmL = n("UpdateIndexMode")
+var iAWEI = n("UpdateMetadataConfiguration")
+var iKTnr = n("S3Vectors")
+var irhKV = n("AccessDeniedException")
+var i4xc0 = n("AnalyzerStatus")
+var iPPGJ = n("Bm25Score")
+var i4qT6 = n("Bm25ScoreList")
+var irXRE = n("ConflictException")
+var ireV2 = n("DataType")
+var ijShL = n("DeleteVectorsInputList")
+var iI8LL = n("Dimension")
+var iBZZp = n("DistanceMetric")
+var iNS4F = n("EncryptionConfiguration")
+var i9iqi = n("ExceptionMessage")
+var iFC0D = n("Float32VectorData")
+var iPp0M = n("GetOutputVector")
+var iKso6 = n("GetVectorsInputList")
+var i6gyH = n("GetVectorsOutputList")
+var iftNR = n("Index")
+var ieP8v = n("IndexArn")
+var iDS5x = n("IndexMode")
+var iv9iN = n("IndexName")
+var itLtk = n("IndexSummary")
+var iw1MU = n("InternalServerException")
+var iqKnQ = n("KmsDisabledException")
+var iObQ7 = n("KmsInvalidKeyUsageException")
+var iJJBL = n("KmsInvalidStateException")
+var iNyb9 = n("KmsKeyArn")
+var ihWxv = n("KmsNotFoundException")
+var iKspc = n("LanguageCode")
+var irmtc = n("ListIndexesMaxResults")
+var i4xUs = n("ListIndexesNextToken")
+var ieaux = n("ListIndexesOutputList")
+var ingJb = n("ListIndexesPrefix")
+var i58eQ = n("ListOutputVector")
+var i8Ojy = n("ListVectorBucketsMaxResults")
+var iC980 = n("ListVectorBucketsNextToken")
+var iRuJN = n("ListVectorBucketsOutputList")
+var iEbhu = n("ListVectorBucketsPrefix")
+var iducL = n("ListVectorsMaxResults")
+var iwjht = n("ListVectorsNextToken")
+var iNomO = n("ListVectorsOutputList")
+var id6uH = n("ListVectorsSegmentCount")
+var iAfH1 = n("ListVectorsSegmentIndex")
+var iWvsj = n("MetadataConfiguration")
+var iHn2Y = n("MetadataConfigurationAdd")
+var iTeeF = n("MetadataConfigurationDelete")
+var iTL6s = n("MetadataKey")
+var iUnv4 = n("NonFilterableMetadataKeys")
+var ioXX2 = n("NotFoundException")
+var i1jlZ = n("PutInputVector")
+var iR33x = n("PutVectorsInputList")
+var iEq4k = n("QueryOutputVector")
+var iVHDo = n("QueryScores")
+var inOgv = n("QueryText")
+var iJaDF = n("QueryTextList")
+var iOdZp = n("QueryTextString")
+var ihVjy = n("QueryVectorsNextToken")
+var ictug = n("QueryVectorsOutputList")
+var iZ02Y = n("RequestTimeoutException")
+var iOvvl = n("ResourceARN")
+var i0a0b = n("ServiceQuotaExceededException")
+var iywKk = n("ServiceUnavailableException")
+var iikMW = n("SseType")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var iKRKN = n("TagsMap")
+var iH8rv = n("TagValue")
+var irwUg = n("TextSearchConfiguration")
+var iAciB = n("TextSearchConfigurationKey")
+var iARno = n("TextSearchConfigurationKeys")
+var ib2kH = n("TextSearchConfigurations")
+var irBxz = n("TooManyRequestsException")
+var is5Sz = n("TopK")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var i3Ds6 = n("VectorBucket")
+var i2aU7 = n("VectorBucketArn")
+var iEUme = n("VectorBucketName")
+var iv8o1 = n("VectorBucketPolicy")
+var i0vNn = n("VectorBucketSummary")
+var imFa6 = n("VectorData")
+var iR475 = n("VectorKey")
+var iuino = n("VectorMetadata")
+var ixnpM = n("CreateIndexInput")
+var imzvV = n("CreateIndexOutput")
+var ir3Hu = n("CreateVectorBucketInput")
+var ih8jz = n("CreateVectorBucketOutput")
+var iBiQd = n("DeleteIndexInput")
+var i2RDk = n("DeleteIndexOutput")
+var iWq4Y = n("DeleteVectorBucketInput")
+var igHlV = n("DeleteVectorBucketOutput")
+var iIBNr = n("DeleteVectorBucketPolicyInput")
+var ikVbK = n("DeleteVectorBucketPolicyOutput")
+var iAVjn = n("DeleteVectorsInput")
+var iZCCY = n("DeleteVectorsOutput")
+var iYtJ5 = n("GetIndexInput")
+var ilxxt = n("GetIndexOutput")
+var ivXnI = n("GetVectorBucketInput")
+var iqQgN = n("GetVectorBucketOutput")
+var il1ae = n("GetVectorBucketPolicyInput")
+var iSWMX = n("GetVectorBucketPolicyOutput")
+var i8NMC = n("GetVectorsInput")
+var ilVkO = n("GetVectorsOutput")
+var iJxhE = n("ListIndexesInput")
+var ikxNj = n("ListIndexesOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iilcz = n("ListVectorBucketsInput")
+var iyl39 = n("ListVectorBucketsOutput")
+var iV7YM = n("ListVectorsInput")
+var iil4s = n("ListVectorsOutput")
+var iGEeI = n("PutVectorBucketDefaultIndexModeInput")
+var ijdxx = n("PutVectorBucketDefaultIndexModeOutput")
+var iFHVE = n("PutVectorBucketPolicyInput")
+var ik537 = n("PutVectorBucketPolicyOutput")
+var iwp63 = n("PutVectorsInput")
+var iAmjT = n("PutVectorsOutput")
+var iLIc9 = n("QueryVectorsInput")
+var iqmbh = n("QueryVectorsOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iiD9q = n("UpdateIndexModeInput")
+var ixYTj = n("UpdateIndexModeOutput")
+var i6VDf = n("UpdateMetadataConfigurationInput")
+var iQIcD = n("UpdateMetadataConfigurationOutput")
+var pUnit = p("Unit")
+var pFloat = p("Float")
+var pTimestamp = p("Timestamp")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pDocument = p("Document")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateIndex",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateVectorBucket",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteIndex",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteVectorBucket",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteVectorBucketPolicy",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteVectors",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetIndex",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetVectorBucket",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetVectorBucketPolicy",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetVectors",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListIndexes",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListVectorBuckets",
 	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListVectors",
+	URI:  "/ListVectorBuckets",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/PutVectorBucketDefaultIndexMode",
+	URI:  "/ListVectors",
 	Code: 200}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/PutVectorBucketPolicy",
+	URI:  "/PutVectorBucketDefaultIndexMode",
 	Code: 200}}, DirectMask: 0x2}
 var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/PutVectors",
+	URI:  "/PutVectorBucketPolicy",
 	Code: 200}}, DirectMask: 0x2}
 var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/QueryVectors",
+	URI:  "/PutVectors",
 	Code: 200}}, DirectMask: 0x2}
 var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/QueryVectors",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/UpdateIndexMode",
 	Code: 200}}, DirectMask: 0x2}
 var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/UpdateIndexMode",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateMetadataConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAnalyzerStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyzerStatus_ACTIVE, &sAnalyzerStatus_BUILDING}}
-var mBm25Score = smithy.SchemaMembers{List: []*smithy.Schema{&sBm25Score_metadataKey, &sBm25Score_score}}
-var m_Bm25ScoreList = smithy.SchemaMembers{List: []*smithy.Schema{&s_Bm25ScoreList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mDataType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataType_FLOAT32}}
-var m_DeleteVectorsInputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeleteVectorsInputList_member}}
-var mDistanceMetric = smithy.SchemaMembers{List: []*smithy.Schema{&sDistanceMetric_EUCLIDEAN, &sDistanceMetric_COSINE}}
-var mEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfiguration_sseType, &sEncryptionConfiguration_kmsKeyArn}}
-var m_Float32VectorData = smithy.SchemaMembers{List: []*smithy.Schema{&s_Float32VectorData_member}}
-var mGetOutputVector = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOutputVector_key, &sGetOutputVector_data, &sGetOutputVector_metadata}}
-var m_GetVectorsInputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GetVectorsInputList_member}}
-var m_GetVectorsOutputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GetVectorsOutputList_member}}
-var mIndex = smithy.SchemaMembers{List: []*smithy.Schema{&sIndex_vectorBucketName, &sIndex_indexName, &sIndex_indexArn, &sIndex_creationTime, &sIndex_dataType, &sIndex_dimension, &sIndex_distanceMetric, &sIndex_metadataConfiguration, &sIndex_encryptionConfiguration, &sIndex_indexMode}, Hash: &hIndex}
-var mIndexMode = smithy.SchemaMembers{List: []*smithy.Schema{&sIndexMode_CLASSIC, &sIndexMode_ENHANCED}}
-var mIndexSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sIndexSummary_vectorBucketName, &sIndexSummary_indexName, &sIndexSummary_indexArn, &sIndexSummary_creationTime}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mKmsDisabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsDisabledException_message}}
-var mKmsInvalidKeyUsageException = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsInvalidKeyUsageException_message}}
-var mKmsInvalidStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsInvalidStateException_message}}
-var mKmsNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsNotFoundException_message}}
-var mLanguageCode = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguageCode_EN, &sLanguageCode_FR, &sLanguageCode_ES, &sLanguageCode_PT, &sLanguageCode_IT, &sLanguageCode_DE, &sLanguageCode_NL, &sLanguageCode_ZH, &sLanguageCode_JA, &sLanguageCode_KO}, Hash: &hLanguageCode}
-var m_ListIndexesOutputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListIndexesOutputList_member}}
-var mListOutputVector = smithy.SchemaMembers{List: []*smithy.Schema{&sListOutputVector_key, &sListOutputVector_data, &sListOutputVector_metadata}}
-var m_ListVectorBucketsOutputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListVectorBucketsOutputList_member}}
-var m_ListVectorsOutputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListVectorsOutputList_member}}
-var mMetadataConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMetadataConfiguration_nonFilterableMetadataKeys, &sMetadataConfiguration_textSearchConfigurations}}
-var mMetadataConfigurationAdd = smithy.SchemaMembers{List: []*smithy.Schema{&sMetadataConfigurationAdd_textSearchConfigurations}}
-var mMetadataConfigurationDelete = smithy.SchemaMembers{List: []*smithy.Schema{&sMetadataConfigurationDelete_textSearchConfigurations}}
-var m_NonFilterableMetadataKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_NonFilterableMetadataKeys_member}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_message}}
-var mPutInputVector = smithy.SchemaMembers{List: []*smithy.Schema{&sPutInputVector_key, &sPutInputVector_data, &sPutInputVector_metadata}}
-var m_PutVectorsInputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PutVectorsInputList_member}}
-var mQueryOutputVector = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryOutputVector_distance, &sQueryOutputVector_scores, &sQueryOutputVector_key, &sQueryOutputVector_metadata}}
-var mQueryScores = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryScores_fused, &sQueryScores_bm25Scores, &sQueryScores_vectorDistance}}
-var mQueryText = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryText_text, &sQueryText_metadataKey}}
-var m_QueryTextList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryTextList_member}}
-var m_QueryVectorsOutputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryVectorsOutputList_member}}
-var mRequestTimeoutException = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestTimeoutException_message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message}}
-var mSseType = smithy.SchemaMembers{List: []*smithy.Schema{&sSseType_AES256, &sSseType_AWS_KMS}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsMap_key, &s_TagsMap_value}}
-var mTextSearchConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTextSearchConfiguration_metadataKey, &sTextSearchConfiguration_language, &sTextSearchConfiguration_status}}
-var mTextSearchConfigurationKey = smithy.SchemaMembers{List: []*smithy.Schema{&sTextSearchConfigurationKey_metadataKey}}
-var m_TextSearchConfigurationKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TextSearchConfigurationKeys_member}}
-var m_TextSearchConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_TextSearchConfigurations_member}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_path, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mVectorBucket = smithy.SchemaMembers{List: []*smithy.Schema{&sVectorBucket_vectorBucketName, &sVectorBucket_vectorBucketArn, &sVectorBucket_creationTime, &sVectorBucket_encryptionConfiguration, &sVectorBucket_defaultIndexMode}}
-var mVectorBucketSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sVectorBucketSummary_vectorBucketName, &sVectorBucketSummary_vectorBucketArn, &sVectorBucketSummary_creationTime}}
-var mVectorData = smithy.SchemaMembers{List: []*smithy.Schema{&sVectorData_float32}}
-var mCreateIndexInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIndexInput_vectorBucketName, &sCreateIndexInput_vectorBucketArn, &sCreateIndexInput_indexName, &sCreateIndexInput_dataType, &sCreateIndexInput_dimension, &sCreateIndexInput_distanceMetric, &sCreateIndexInput_metadataConfiguration, &sCreateIndexInput_encryptionConfiguration, &sCreateIndexInput_tags}, Hash: &hCreateIndexInput}
-var mCreateIndexOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIndexOutput_indexArn}}
-var mCreateVectorBucketInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVectorBucketInput_vectorBucketName, &sCreateVectorBucketInput_encryptionConfiguration, &sCreateVectorBucketInput_tags}}
-var mCreateVectorBucketOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVectorBucketOutput_vectorBucketArn}}
-var mDeleteIndexInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIndexInput_vectorBucketName, &sDeleteIndexInput_indexName, &sDeleteIndexInput_indexArn}}
-var mDeleteVectorBucketInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVectorBucketInput_vectorBucketName, &sDeleteVectorBucketInput_vectorBucketArn}}
-var mDeleteVectorBucketPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVectorBucketPolicyInput_vectorBucketName, &sDeleteVectorBucketPolicyInput_vectorBucketArn}}
-var mDeleteVectorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVectorsInput_vectorBucketName, &sDeleteVectorsInput_indexName, &sDeleteVectorsInput_indexArn, &sDeleteVectorsInput_keys}}
-var mGetIndexInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIndexInput_vectorBucketName, &sGetIndexInput_indexName, &sGetIndexInput_indexArn}}
-var mGetIndexOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIndexOutput_index}}
-var mGetVectorBucketInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVectorBucketInput_vectorBucketName, &sGetVectorBucketInput_vectorBucketArn}}
-var mGetVectorBucketOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVectorBucketOutput_vectorBucket}}
-var mGetVectorBucketPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVectorBucketPolicyInput_vectorBucketName, &sGetVectorBucketPolicyInput_vectorBucketArn}}
-var mGetVectorBucketPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVectorBucketPolicyOutput_policy}}
-var mGetVectorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVectorsInput_vectorBucketName, &sGetVectorsInput_indexName, &sGetVectorsInput_indexArn, &sGetVectorsInput_keys, &sGetVectorsInput_returnData, &sGetVectorsInput_returnMetadata}}
-var mGetVectorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVectorsOutput_vectors}}
-var mListIndexesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListIndexesInput_vectorBucketName, &sListIndexesInput_vectorBucketArn, &sListIndexesInput_maxResults, &sListIndexesInput_nextToken, &sListIndexesInput_prefix}}
-var mListIndexesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListIndexesOutput_nextToken, &sListIndexesOutput_indexes}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
-var mListVectorBucketsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVectorBucketsInput_maxResults, &sListVectorBucketsInput_nextToken, &sListVectorBucketsInput_prefix}}
-var mListVectorBucketsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVectorBucketsOutput_nextToken, &sListVectorBucketsOutput_vectorBuckets}}
-var mListVectorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVectorsInput_vectorBucketName, &sListVectorsInput_indexName, &sListVectorsInput_indexArn, &sListVectorsInput_maxResults, &sListVectorsInput_nextToken, &sListVectorsInput_segmentCount, &sListVectorsInput_segmentIndex, &sListVectorsInput_returnData, &sListVectorsInput_returnMetadata}, Hash: &hListVectorsInput}
-var mListVectorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVectorsOutput_nextToken, &sListVectorsOutput_vectors}}
-var mPutVectorBucketDefaultIndexModeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVectorBucketDefaultIndexModeInput_vectorBucketName, &sPutVectorBucketDefaultIndexModeInput_vectorBucketArn, &sPutVectorBucketDefaultIndexModeInput_defaultIndexMode}}
-var mPutVectorBucketPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVectorBucketPolicyInput_vectorBucketName, &sPutVectorBucketPolicyInput_vectorBucketArn, &sPutVectorBucketPolicyInput_policy}}
-var mPutVectorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutVectorsInput_vectorBucketName, &sPutVectorsInput_indexName, &sPutVectorsInput_indexArn, &sPutVectorsInput_vectors}}
-var mQueryVectorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryVectorsInput_vectorBucketName, &sQueryVectorsInput_indexName, &sQueryVectorsInput_indexArn, &sQueryVectorsInput_topK, &sQueryVectorsInput_queryVector, &sQueryVectorsInput_filter, &sQueryVectorsInput_queryMode, &sQueryVectorsInput_returnMetadata, &sQueryVectorsInput_returnDistance, &sQueryVectorsInput_queryTexts, &sQueryVectorsInput_returnScores, &sQueryVectorsInput_nextToken}, Hash: &hQueryVectorsInput}
-var mQueryVectorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryVectorsOutput_vectors, &sQueryVectorsOutput_distanceMetric, &sQueryVectorsOutput_nextToken}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
-var mUpdateIndexModeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIndexModeInput_vectorBucketName, &sUpdateIndexModeInput_indexName, &sUpdateIndexModeInput_indexArn, &sUpdateIndexModeInput_indexMode}}
-var mUpdateMetadataConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMetadataConfigurationInput_vectorBucketName, &sUpdateMetadataConfigurationInput_indexName, &sUpdateMetadataConfigurationInput_indexArn, &sUpdateMetadataConfigurationInput_add, &sUpdateMetadataConfigurationInput_delete}}
-var mUpdateMetadataConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMetadataConfigurationOutput_indexArn}}
+var mrhKV = l(&seVOu)
+var m4xc0 = l(&szWXn, &sFcxQ)
+var mPPGJ = l(&sEAFg, &sGezK)
+var m4qT6 = l(&sN121)
+var mrXRE = l(&sXdI4)
+var mreV2 = l(&sXtMq)
+var mjShL = l(&s4FL9)
+var mBZZp = l(&sF8fF, &sZuou)
+var mNS4F = l(&sI6ot, &sHgXf)
+var mFC0D = l(&s0nlu)
+var mPp0M = l(&sc2up, &sdz82, &suji5)
+var mKso6 = l(&skrVf)
+var m6gyH = l(&siMTQ)
+var mftNR = lh(&hftNR, &sAyxH, &sCB0R, &sQCmi, &sQ5uh, &snwdM, &sDULo, &s6eno, &skHpx, &sAd9J, &sco6E)
+var mDS5x = l(&sSEp3, &s88Zk)
+var mtLtk = l(&sCEpB, &s7RBx, &sZsK9, &sMJkX)
+var mw1MU = l(&sFXmQ)
+var mqKnQ = l(&sElH7)
+var mObQ7 = l(&s1BxE)
+var mJJBL = l(&sKTQb)
+var mhWxv = l(&scK5B)
+var mKspc = lh(&hKspc, &sFegL, &sLPHA, &sX1qi, &soBKq, &svB77, &sE8o8, &sjoBU, &sIlBR, &sT5XQ, &sWXn1)
+var meaux = l(&sXtnG)
+var m58eQ = l(&sFfwP, &sf1vF, &skZE9)
+var mRuJN = l(&sM1cL)
+var mNomO = l(&smzWw)
+var mWvsj = l(&saj3v, &sZ04B)
+var mHn2Y = l(&scP5O)
+var mTeeF = l(&sLeZY)
+var mUnv4 = l(&sFZ84)
+var moXX2 = l(&sQXVR)
+var m1jlZ = l(&s60On, &saQSV, &sfDmb)
+var mR33x = l(&szo6N)
+var mEq4k = l(&sjR6F, &sOK6H, &sXVlZ, &sm5r4)
+var mVHDo = l(&sqwkx, &sIj5q, &sGzCl)
+var mnOgv = l(&srYhB, &slz7u)
+var mJaDF = l(&sC6KW)
+var mctug = l(&s3Hhg)
+var mZ02Y = l(&sJs8n)
+var m0a0b = l(&sqpX5)
+var mywKk = l(&slNco)
+var mikMW = l(&s2J3z, &s7AkO)
+var mB7IJ = l(&suv5f)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mrwUg = l(&srh2N, &siHDF, &sJpZF)
+var mAciB = l(&sPORW)
+var mARno = l(&sp9OA)
+var mb2kH = l(&shWvx)
+var mrBxz = l(&sYs1K)
+var mOfYK = l(&sCVAt, &sgzqr)
+var maupK = l(&sOi8Z, &sfV2R)
+var min10 = l(&sfRly)
+var m3Ds6 = l(&s3FBe, &s7Orq, &sdBlZ, &sLIkY, &sWdXy)
+var m0vNn = l(&sYxlC, &sfoie, &sWK2D)
+var mmFa6 = l(&sx50w)
+var mxnpM = lh(&hxnpM, &sZboj, &sE7Tr, &sYgVE, &sW1Tb, &sfYJS, &sp0oR, &sMsDv, &sxkpy, &srgfc)
+var mmzvV = l(&s0T1K)
+var mr3Hu = l(&sODVc, &s5z5l, &syCk4)
+var mh8jz = l(&scoX8)
+var mBiQd = l(&sfsJy, &slvEz, &sCf40)
+var mWq4Y = l(&sTbq2, &sqJt5)
+var mIBNr = l(&sbU9g, &sRUvX)
+var mAVjn = l(&slNlJ, &sNmSq, &s6MM9, &sUwGm)
+var mYtJ5 = l(&s4rQX, &s9wMm, &s6n6l)
+var mlxxt = l(&sG4Ls)
+var mvXnI = l(&spFIc, &sDaot)
+var mqQgN = l(&soSaz)
+var ml1ae = l(&seSaU, &sFQte)
+var mSWMX = l(&sAp7I)
+var m8NMC = l(&sE2WO, &seaza, &sEm1m, &sWNpA, &sv0iU, &sNbJN)
+var mlVkO = l(&skZeh)
+var mJxhE = l(&s8ipt, &szH3V, &shhhH, &sBwrt, &sIBkW)
+var mkxNj = l(&sDkNC, &spSVf)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var milcz = l(&sohhU, &sWaIR, &sfeMb)
+var myl39 = l(&sc1I5, &sjCt7)
+var mV7YM = lh(&hV7YM, &soJ5R, &sC40u, &sE4I8, &sqYPZ, &sr8uJ, &skdh9, &sOmLj, &sHww4, &sp32n)
+var mil4s = l(&sQ3H1, &s35oK)
+var mGEeI = l(&sFubj, &s2lvU, &shyVo)
+var mFHVE = l(&sgGPT, &svFLv, &s0EUE)
+var mwp63 = l(&sXr6S, &sPLwV, &sjQGD, &s8oTj)
+var mLIc9 = lh(&hLIc9, &s1dNB, &syuIw, &sIZ8R, &sEhon, &sR3P0, &s5MUf, &s57sC, &sukqG, &sOI6Y, &svmIs, &sJMYl, &saxN4)
+var mqmbh = l(&sYOsE, &sXib0, &seOAi)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var miD9q = l(&s3guD, &scRUi, &sPrsu, &sljra)
+var m6VDf = l(&sNCKN, &szF0P, &s7NlF, &sIdYA, &smwsB)
+var mQIcD = l(&seKZQ)
 
-var hIndex = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hftNR = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 3, 0, 0, 5, 0, 4, 2, 0, 0, 0, 0, 6, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0,
 	8, 9, 0, 0, 0, 1, 0, 7,
 }}
-var hLanguageCode = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hKspc = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 3, 0, 5, 0, 0, 0, 0, 0, 9, 0, 0, 8, 0, 0, 0, 6, 2, 0, 7, 0, 0, 0, 0,
 	4, 0, 0, 10, 0, 0, 1, 0,
 }}
-var hCreateIndexInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hxnpM = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 5, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 6, 0, 0, 9, 7,
 	0, 0, 0, 4, 0, 0, 8, 0,
 }}
-var hListVectorsInput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hV7YM = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 8, 2, 0, 0, 0, 4, 9, 0, 3, 1, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 5, 0, 0, 0, 6,
 }}
-var hQueryVectorsInput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hLIc9 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 5, 7, 10, 2, 0, 0, 0, 0, 8, 0, 3, 1, 4, 0, 0, 0, 0, 0, 9, 0, 0, 6,
 	0, 0, 0, 12, 11, 0, 0, 0,
 }}
 
-var sCreateIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIndex, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateIndex})
-var sCreateVectorBucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVectorBucket, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateVectorBucket})
-var sDeleteIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIndex, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIndex})
-var sDeleteVectorBucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVectorBucket, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVectorBucket})
-var sDeleteVectorBucketPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVectorBucketPolicy, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVectorBucketPolicy})
-var sDeleteVectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVectors, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVectors})
-var sGetIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIndex, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetIndex})
-var sGetVectorBucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVectorBucket, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetVectorBucket})
-var sGetVectorBucketPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVectorBucketPolicy, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetVectorBucketPolicy})
-var sGetVectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVectors, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetVectors})
-var sListIndexes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIndexes, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListIndexes})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListVectorBuckets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVectorBuckets, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListVectorBuckets})
-var sListVectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVectors, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListVectors})
-var sPutVectorBucketDefaultIndexMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVectorBucketDefaultIndexMode, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &ePutVectorBucketDefaultIndexMode})
-var sPutVectorBucketPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVectorBucketPolicy, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &ePutVectorBucketPolicy})
-var sPutVectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVectors, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &ePutVectors})
-var sQueryVectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryVectors, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eQueryVectors})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateIndexMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIndexMode, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eUpdateIndexMode})
-var sUpdateMetadataConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMetadataConfiguration, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMetadataConfiguration})
-var s_S3Vectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Vectors, Type: smithy.ShapeTypeService, Ext: &e_S3Vectors})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAnalyzerStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzerStatus, Members: &mAnalyzerStatus, Type: smithy.ShapeTypeEnum, Ext: &eAnalyzerStatus})
-var sAnalyzerStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzerStatus_ACTIVE})
-var sAnalyzerStatus_BUILDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzerStatus_BUILDING})
-var sBm25Score = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBm25Score, Members: &mBm25Score, Type: smithy.ShapeTypeStructure, Ext: &eBm25Score})
-var sBm25Score_metadataKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadataKey", ID: &i_MetadataKey, Type: smithy.ShapeTypeString, Ext: &eBm25Score_metadataKey})
-var sBm25Score_score = smithy.NewStaticSchema(smithy.StaticSchema{Member: "score", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eBm25Score_score})
-var s_Bm25ScoreList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Bm25ScoreList, Members: &m_Bm25ScoreList, Type: smithy.ShapeTypeList, Ext: &e_Bm25ScoreList})
-var s_Bm25ScoreList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBm25Score, Members: &mBm25Score, Type: smithy.ShapeTypeStructure, Ext: &e_Bm25ScoreList_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataType, Members: &mDataType, Type: smithy.ShapeTypeEnum, Ext: &eDataType})
-var sDataType_FLOAT32 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLOAT32", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataType_FLOAT32})
-var s_DeleteVectorsInputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeleteVectorsInputList, Members: &m_DeleteVectorsInputList, Type: smithy.ShapeTypeList, Ext: &e_DeleteVectorsInputList})
-var s_DeleteVectorsInputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_VectorKey, Type: smithy.ShapeTypeString, Ext: &e_DeleteVectorsInputList_member})
-var s_Dimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Dimension, Type: smithy.ShapeTypeInteger, Ext: &e_Dimension})
-var sDistanceMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDistanceMetric, Members: &mDistanceMetric, Type: smithy.ShapeTypeEnum, Ext: &eDistanceMetric})
-var sDistanceMetric_EUCLIDEAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EUCLIDEAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDistanceMetric_EUCLIDEAN})
-var sDistanceMetric_COSINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COSINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDistanceMetric_COSINE})
-var sEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration})
-var sEncryptionConfiguration_sseType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sseType", ID: &iSseType, Members: &mSseType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionConfiguration_sseType})
-var sEncryptionConfiguration_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfiguration_kmsKeyArn})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var s_Float32VectorData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Float32VectorData, Members: &m_Float32VectorData, Type: smithy.ShapeTypeList, Ext: &e_Float32VectorData})
-var s_Float32VectorData_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &e_Float32VectorData_member})
-var sGetOutputVector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOutputVector, Members: &mGetOutputVector, Type: smithy.ShapeTypeStructure, Ext: &eGetOutputVector})
-var sGetOutputVector_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_VectorKey, Type: smithy.ShapeTypeString, Ext: &eGetOutputVector_key})
-var sGetOutputVector_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &iVectorData, Members: &mVectorData, Type: smithy.ShapeTypeUnion, Ext: &eGetOutputVector_data})
-var sGetOutputVector_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_VectorMetadata, Type: smithy.ShapeTypeDocument, Ext: &eGetOutputVector_metadata})
-var s_GetVectorsInputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetVectorsInputList, Members: &m_GetVectorsInputList, Type: smithy.ShapeTypeList, Ext: &e_GetVectorsInputList})
-var s_GetVectorsInputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_VectorKey, Type: smithy.ShapeTypeString, Ext: &e_GetVectorsInputList_member})
-var s_GetVectorsOutputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetVectorsOutputList, Members: &m_GetVectorsOutputList, Type: smithy.ShapeTypeList, Ext: &e_GetVectorsOutputList})
-var s_GetVectorsOutputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGetOutputVector, Members: &mGetOutputVector, Type: smithy.ShapeTypeStructure, Ext: &e_GetVectorsOutputList_member})
-var sIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndex, Members: &mIndex, Type: smithy.ShapeTypeStructure, Ext: &eIndex})
-var sIndex_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eIndex_vectorBucketName})
-var sIndex_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eIndex_indexName})
-var sIndex_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &eIndex_indexArn})
-var sIndex_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIndex_creationTime})
-var sIndex_dataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataType", ID: &iDataType, Members: &mDataType, Type: smithy.ShapeTypeEnum, Ext: &eIndex_dataType})
-var sIndex_dimension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dimension", ID: &i_Dimension, Type: smithy.ShapeTypeInteger, Ext: &eIndex_dimension})
-var sIndex_distanceMetric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "distanceMetric", ID: &iDistanceMetric, Members: &mDistanceMetric, Type: smithy.ShapeTypeEnum, Ext: &eIndex_distanceMetric})
-var sIndex_metadataConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadataConfiguration", ID: &iMetadataConfiguration, Members: &mMetadataConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIndex_metadataConfiguration})
-var sIndex_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIndex_encryptionConfiguration})
-var sIndex_indexMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexMode", ID: &iIndexMode, Members: &mIndexMode, Type: smithy.ShapeTypeEnum, Ext: &eIndex_indexMode})
-var s_IndexArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &e_IndexArn})
-var sIndexMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndexMode, Members: &mIndexMode, Type: smithy.ShapeTypeEnum, Ext: &eIndexMode})
-var sIndexMode_CLASSIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLASSIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexMode_CLASSIC})
-var sIndexMode_ENHANCED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENHANCED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndexMode_ENHANCED})
-var s_IndexName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &e_IndexName})
-var sIndexSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndexSummary, Members: &mIndexSummary, Type: smithy.ShapeTypeStructure, Ext: &eIndexSummary})
-var sIndexSummary_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eIndexSummary_vectorBucketName})
-var sIndexSummary_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eIndexSummary_indexName})
-var sIndexSummary_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &eIndexSummary_indexArn})
-var sIndexSummary_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIndexSummary_creationTime})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sKmsDisabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsDisabledException, Members: &mKmsDisabledException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eKmsDisabledException})
-var sKmsDisabledException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eKmsDisabledException_message})
-var sKmsInvalidKeyUsageException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsInvalidKeyUsageException, Members: &mKmsInvalidKeyUsageException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eKmsInvalidKeyUsageException})
-var sKmsInvalidKeyUsageException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eKmsInvalidKeyUsageException_message})
-var sKmsInvalidStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsInvalidStateException, Members: &mKmsInvalidStateException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eKmsInvalidStateException})
-var sKmsInvalidStateException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eKmsInvalidStateException_message})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var sKmsNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsNotFoundException, Members: &mKmsNotFoundException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eKmsNotFoundException})
-var sKmsNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eKmsNotFoundException_message})
-var sLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eLanguageCode})
-var sLanguageCode_EN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EN})
-var sLanguageCode_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_FR})
-var sLanguageCode_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ES})
-var sLanguageCode_PT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_PT})
-var sLanguageCode_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_IT})
-var sLanguageCode_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_DE})
-var sLanguageCode_NL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_NL})
-var sLanguageCode_ZH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ZH})
-var sLanguageCode_JA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_JA})
-var sLanguageCode_KO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_KO})
-var s_ListIndexesMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListIndexesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListIndexesMaxResults})
-var s_ListIndexesNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListIndexesNextToken, Type: smithy.ShapeTypeString, Ext: &e_ListIndexesNextToken})
-var s_ListIndexesOutputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListIndexesOutputList, Members: &m_ListIndexesOutputList, Type: smithy.ShapeTypeList, Ext: &e_ListIndexesOutputList})
-var s_ListIndexesOutputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIndexSummary, Members: &mIndexSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ListIndexesOutputList_member})
-var s_ListIndexesPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListIndexesPrefix, Type: smithy.ShapeTypeString, Ext: &e_ListIndexesPrefix})
-var sListOutputVector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOutputVector, Members: &mListOutputVector, Type: smithy.ShapeTypeStructure, Ext: &eListOutputVector})
-var sListOutputVector_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_VectorKey, Type: smithy.ShapeTypeString, Ext: &eListOutputVector_key})
-var sListOutputVector_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &iVectorData, Members: &mVectorData, Type: smithy.ShapeTypeUnion, Ext: &eListOutputVector_data})
-var sListOutputVector_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_VectorMetadata, Type: smithy.ShapeTypeDocument, Ext: &eListOutputVector_metadata})
-var s_ListVectorBucketsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListVectorBucketsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListVectorBucketsMaxResults})
-var s_ListVectorBucketsNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListVectorBucketsNextToken, Type: smithy.ShapeTypeString, Ext: &e_ListVectorBucketsNextToken})
-var s_ListVectorBucketsOutputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListVectorBucketsOutputList, Members: &m_ListVectorBucketsOutputList, Type: smithy.ShapeTypeList, Ext: &e_ListVectorBucketsOutputList})
-var s_ListVectorBucketsOutputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVectorBucketSummary, Members: &mVectorBucketSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ListVectorBucketsOutputList_member})
-var s_ListVectorBucketsPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListVectorBucketsPrefix, Type: smithy.ShapeTypeString, Ext: &e_ListVectorBucketsPrefix})
-var s_ListVectorsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListVectorsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListVectorsMaxResults})
-var s_ListVectorsNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListVectorsNextToken, Type: smithy.ShapeTypeString, Ext: &e_ListVectorsNextToken})
-var s_ListVectorsOutputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListVectorsOutputList, Members: &m_ListVectorsOutputList, Type: smithy.ShapeTypeList, Ext: &e_ListVectorsOutputList})
-var s_ListVectorsOutputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListOutputVector, Members: &mListOutputVector, Type: smithy.ShapeTypeStructure, Ext: &e_ListVectorsOutputList_member})
-var s_ListVectorsSegmentCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListVectorsSegmentCount, Type: smithy.ShapeTypeInteger, Ext: &e_ListVectorsSegmentCount})
-var s_ListVectorsSegmentIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListVectorsSegmentIndex, Type: smithy.ShapeTypeInteger, Ext: &e_ListVectorsSegmentIndex})
-var sMetadataConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetadataConfiguration, Members: &mMetadataConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMetadataConfiguration})
-var sMetadataConfiguration_nonFilterableMetadataKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nonFilterableMetadataKeys", ID: &i_NonFilterableMetadataKeys, Members: &m_NonFilterableMetadataKeys, Type: smithy.ShapeTypeList, Ext: &eMetadataConfiguration_nonFilterableMetadataKeys})
-var sMetadataConfiguration_textSearchConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textSearchConfigurations", ID: &i_TextSearchConfigurations, Members: &m_TextSearchConfigurations, Type: smithy.ShapeTypeList, Ext: &eMetadataConfiguration_textSearchConfigurations})
-var sMetadataConfigurationAdd = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetadataConfigurationAdd, Members: &mMetadataConfigurationAdd, Type: smithy.ShapeTypeStructure, Ext: &eMetadataConfigurationAdd})
-var sMetadataConfigurationAdd_textSearchConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textSearchConfigurations", ID: &i_TextSearchConfigurations, Members: &m_TextSearchConfigurations, Type: smithy.ShapeTypeList, Ext: &eMetadataConfigurationAdd_textSearchConfigurations})
-var sMetadataConfigurationDelete = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetadataConfigurationDelete, Members: &mMetadataConfigurationDelete, Type: smithy.ShapeTypeStructure, Ext: &eMetadataConfigurationDelete})
-var sMetadataConfigurationDelete_textSearchConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textSearchConfigurations", ID: &i_TextSearchConfigurationKeys, Members: &m_TextSearchConfigurationKeys, Type: smithy.ShapeTypeList, Ext: &eMetadataConfigurationDelete_textSearchConfigurations})
-var s_MetadataKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetadataKey, Type: smithy.ShapeTypeString, Ext: &e_MetadataKey})
-var s_NonFilterableMetadataKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonFilterableMetadataKeys, Members: &m_NonFilterableMetadataKeys, Type: smithy.ShapeTypeList, Ext: &e_NonFilterableMetadataKeys})
-var s_NonFilterableMetadataKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MetadataKey, Type: smithy.ShapeTypeString, Ext: &e_NonFilterableMetadataKeys_member})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_message})
-var sPutInputVector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInputVector, Members: &mPutInputVector, Type: smithy.ShapeTypeStructure, Ext: &ePutInputVector})
-var sPutInputVector_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_VectorKey, Type: smithy.ShapeTypeString, Ext: &ePutInputVector_key})
-var sPutInputVector_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &iVectorData, Members: &mVectorData, Type: smithy.ShapeTypeUnion, Ext: &ePutInputVector_data})
-var sPutInputVector_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_VectorMetadata, Type: smithy.ShapeTypeDocument, Ext: &ePutInputVector_metadata})
-var s_PutVectorsInputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PutVectorsInputList, Members: &m_PutVectorsInputList, Type: smithy.ShapeTypeList, Ext: &e_PutVectorsInputList})
-var s_PutVectorsInputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPutInputVector, Members: &mPutInputVector, Type: smithy.ShapeTypeStructure, Ext: &e_PutVectorsInputList_member})
-var sQueryOutputVector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryOutputVector, Members: &mQueryOutputVector, Type: smithy.ShapeTypeStructure, Ext: &eQueryOutputVector})
-var sQueryOutputVector_distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "distance", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eQueryOutputVector_distance})
-var sQueryOutputVector_scores = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scores", ID: &iQueryScores, Members: &mQueryScores, Type: smithy.ShapeTypeStructure, Ext: &eQueryOutputVector_scores})
-var sQueryOutputVector_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_VectorKey, Type: smithy.ShapeTypeString, Ext: &eQueryOutputVector_key})
-var sQueryOutputVector_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_VectorMetadata, Type: smithy.ShapeTypeDocument, Ext: &eQueryOutputVector_metadata})
-var sQueryScores = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryScores, Members: &mQueryScores, Type: smithy.ShapeTypeStructure, Ext: &eQueryScores})
-var sQueryScores_fused = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fused", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eQueryScores_fused})
-var sQueryScores_bm25Scores = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bm25Scores", ID: &i_Bm25ScoreList, Members: &m_Bm25ScoreList, Type: smithy.ShapeTypeList, Ext: &eQueryScores_bm25Scores})
-var sQueryScores_vectorDistance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorDistance", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eQueryScores_vectorDistance})
-var sQueryText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryText, Members: &mQueryText, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eQueryText})
-var sQueryText_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &i_QueryTextString, Type: smithy.ShapeTypeString, Ext: &eQueryText_text})
-var sQueryText_metadataKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadataKey", ID: &i_MetadataKey, Type: smithy.ShapeTypeString, Ext: &eQueryText_metadataKey})
-var s_QueryTextList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryTextList, Members: &m_QueryTextList, Type: smithy.ShapeTypeList, Ext: &e_QueryTextList})
-var s_QueryTextList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueryText, Members: &mQueryText, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &e_QueryTextList_member})
-var s_QueryTextString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryTextString, Type: smithy.ShapeTypeString, Ext: &e_QueryTextString})
-var s_QueryVectorsNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryVectorsNextToken, Type: smithy.ShapeTypeString, Ext: &e_QueryVectorsNextToken})
-var s_QueryVectorsOutputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryVectorsOutputList, Members: &m_QueryVectorsOutputList, Type: smithy.ShapeTypeList, Ext: &e_QueryVectorsOutputList})
-var s_QueryVectorsOutputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueryOutputVector, Members: &mQueryOutputVector, Type: smithy.ShapeTypeStructure, Ext: &e_QueryVectorsOutputList_member})
-var sRequestTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestTimeoutException, Members: &mRequestTimeoutException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eRequestTimeoutException})
-var sRequestTimeoutException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eRequestTimeoutException_message})
-var s_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &e_ResourceARN})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
-var sSseType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSseType, Members: &mSseType, Type: smithy.ShapeTypeEnum, Ext: &eSseType})
-var sSseType_AES256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AES256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSseType_AES256})
-var sSseType_AWS_KMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_KMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSseType_AWS_KMS})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &e_TagsMap})
-var s_TagsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_key})
-var s_TagsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagsMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTextSearchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextSearchConfiguration, Members: &mTextSearchConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTextSearchConfiguration})
-var sTextSearchConfiguration_metadataKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadataKey", ID: &i_MetadataKey, Type: smithy.ShapeTypeString, Ext: &eTextSearchConfiguration_metadataKey})
-var sTextSearchConfiguration_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eTextSearchConfiguration_language})
-var sTextSearchConfiguration_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAnalyzerStatus, Members: &mAnalyzerStatus, Type: smithy.ShapeTypeEnum, Ext: &eTextSearchConfiguration_status})
-var sTextSearchConfigurationKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextSearchConfigurationKey, Members: &mTextSearchConfigurationKey, Type: smithy.ShapeTypeStructure, Ext: &eTextSearchConfigurationKey})
-var sTextSearchConfigurationKey_metadataKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadataKey", ID: &i_MetadataKey, Type: smithy.ShapeTypeString, Ext: &eTextSearchConfigurationKey_metadataKey})
-var s_TextSearchConfigurationKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TextSearchConfigurationKeys, Members: &m_TextSearchConfigurationKeys, Type: smithy.ShapeTypeList, Ext: &e_TextSearchConfigurationKeys})
-var s_TextSearchConfigurationKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTextSearchConfigurationKey, Members: &mTextSearchConfigurationKey, Type: smithy.ShapeTypeStructure, Ext: &e_TextSearchConfigurationKeys_member})
-var s_TextSearchConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TextSearchConfigurations, Members: &m_TextSearchConfigurations, Type: smithy.ShapeTypeList, Ext: &e_TextSearchConfigurations})
-var s_TextSearchConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTextSearchConfiguration, Members: &mTextSearchConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_TextSearchConfigurations_member})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_message})
-var s_TopK = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TopK, Type: smithy.ShapeTypeInteger, Ext: &e_TopK})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_path})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sVectorBucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVectorBucket, Members: &mVectorBucket, Type: smithy.ShapeTypeStructure, Ext: &eVectorBucket})
-var sVectorBucket_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eVectorBucket_vectorBucketName})
-var sVectorBucket_vectorBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketArn", ID: &i_VectorBucketArn, Type: smithy.ShapeTypeString, Ext: &eVectorBucket_vectorBucketArn})
-var sVectorBucket_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eVectorBucket_creationTime})
-var sVectorBucket_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eVectorBucket_encryptionConfiguration})
-var sVectorBucket_defaultIndexMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultIndexMode", ID: &iIndexMode, Members: &mIndexMode, Type: smithy.ShapeTypeEnum, Ext: &eVectorBucket_defaultIndexMode})
-var s_VectorBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorBucketArn, Type: smithy.ShapeTypeString, Ext: &e_VectorBucketArn})
-var s_VectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &e_VectorBucketName})
-var s_VectorBucketPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorBucketPolicy, Type: smithy.ShapeTypeString, Ext: &e_VectorBucketPolicy})
-var sVectorBucketSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVectorBucketSummary, Members: &mVectorBucketSummary, Type: smithy.ShapeTypeStructure, Ext: &eVectorBucketSummary})
-var sVectorBucketSummary_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eVectorBucketSummary_vectorBucketName})
-var sVectorBucketSummary_vectorBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketArn", ID: &i_VectorBucketArn, Type: smithy.ShapeTypeString, Ext: &eVectorBucketSummary_vectorBucketArn})
-var sVectorBucketSummary_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eVectorBucketSummary_creationTime})
-var sVectorData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVectorData, Members: &mVectorData, Type: smithy.ShapeTypeUnion, Ext: &eVectorData})
-var sVectorData_float32 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "float32", ID: &i_Float32VectorData, Members: &m_Float32VectorData, Type: smithy.ShapeTypeList, Ext: &eVectorData_float32})
-var s_VectorKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorKey, Type: smithy.ShapeTypeString, Ext: &e_VectorKey})
-var s_VectorMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VectorMetadata, Type: smithy.ShapeTypeDocument, Ext: &e_VectorMetadata})
-var sCreateIndexInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIndexInput, Members: &mCreateIndexInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateIndexInput})
-var sCreateIndexInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eCreateIndexInput_vectorBucketName})
-var sCreateIndexInput_vectorBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketArn", ID: &i_VectorBucketArn, Type: smithy.ShapeTypeString, Ext: &eCreateIndexInput_vectorBucketArn})
-var sCreateIndexInput_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eCreateIndexInput_indexName})
-var sCreateIndexInput_dataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataType", ID: &iDataType, Members: &mDataType, Type: smithy.ShapeTypeEnum, Ext: &eCreateIndexInput_dataType})
-var sCreateIndexInput_dimension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dimension", ID: &i_Dimension, Type: smithy.ShapeTypeInteger, Ext: &eCreateIndexInput_dimension})
-var sCreateIndexInput_distanceMetric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "distanceMetric", ID: &iDistanceMetric, Members: &mDistanceMetric, Type: smithy.ShapeTypeEnum, Ext: &eCreateIndexInput_distanceMetric})
-var sCreateIndexInput_metadataConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadataConfiguration", ID: &iMetadataConfiguration, Members: &mMetadataConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateIndexInput_metadataConfiguration})
-var sCreateIndexInput_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateIndexInput_encryptionConfiguration})
-var sCreateIndexInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateIndexInput_tags})
-var sCreateIndexOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIndexOutput, Members: &mCreateIndexOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateIndexOutput})
-var sCreateIndexOutput_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &eCreateIndexOutput_indexArn})
-var sCreateVectorBucketInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVectorBucketInput, Members: &mCreateVectorBucketInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateVectorBucketInput})
-var sCreateVectorBucketInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eCreateVectorBucketInput_vectorBucketName})
-var sCreateVectorBucketInput_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateVectorBucketInput_encryptionConfiguration})
-var sCreateVectorBucketInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eCreateVectorBucketInput_tags})
-var sCreateVectorBucketOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVectorBucketOutput, Members: &mCreateVectorBucketOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateVectorBucketOutput})
-var sCreateVectorBucketOutput_vectorBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketArn", ID: &i_VectorBucketArn, Type: smithy.ShapeTypeString, Ext: &eCreateVectorBucketOutput_vectorBucketArn})
-var sDeleteIndexInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIndexInput, Members: &mDeleteIndexInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIndexInput})
-var sDeleteIndexInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eDeleteIndexInput_vectorBucketName})
-var sDeleteIndexInput_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eDeleteIndexInput_indexName})
-var sDeleteIndexInput_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &eDeleteIndexInput_indexArn})
-var sDeleteIndexOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIndexOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIndexOutput})
-var sDeleteVectorBucketInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVectorBucketInput, Members: &mDeleteVectorBucketInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVectorBucketInput})
-var sDeleteVectorBucketInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eDeleteVectorBucketInput_vectorBucketName})
-var sDeleteVectorBucketInput_vectorBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketArn", ID: &i_VectorBucketArn, Type: smithy.ShapeTypeString, Ext: &eDeleteVectorBucketInput_vectorBucketArn})
-var sDeleteVectorBucketOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVectorBucketOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVectorBucketOutput})
-var sDeleteVectorBucketPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVectorBucketPolicyInput, Members: &mDeleteVectorBucketPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVectorBucketPolicyInput})
-var sDeleteVectorBucketPolicyInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eDeleteVectorBucketPolicyInput_vectorBucketName})
-var sDeleteVectorBucketPolicyInput_vectorBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketArn", ID: &i_VectorBucketArn, Type: smithy.ShapeTypeString, Ext: &eDeleteVectorBucketPolicyInput_vectorBucketArn})
-var sDeleteVectorBucketPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVectorBucketPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVectorBucketPolicyOutput})
-var sDeleteVectorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVectorsInput, Members: &mDeleteVectorsInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVectorsInput})
-var sDeleteVectorsInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eDeleteVectorsInput_vectorBucketName})
-var sDeleteVectorsInput_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eDeleteVectorsInput_indexName})
-var sDeleteVectorsInput_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &eDeleteVectorsInput_indexArn})
-var sDeleteVectorsInput_keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keys", ID: &i_DeleteVectorsInputList, Members: &m_DeleteVectorsInputList, Type: smithy.ShapeTypeList, Ext: &eDeleteVectorsInput_keys})
-var sDeleteVectorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVectorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVectorsOutput})
-var sGetIndexInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIndexInput, Members: &mGetIndexInput, Type: smithy.ShapeTypeStructure, Ext: &eGetIndexInput})
-var sGetIndexInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eGetIndexInput_vectorBucketName})
-var sGetIndexInput_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eGetIndexInput_indexName})
-var sGetIndexInput_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &eGetIndexInput_indexArn})
-var sGetIndexOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIndexOutput, Members: &mGetIndexOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetIndexOutput})
-var sGetIndexOutput_index = smithy.NewStaticSchema(smithy.StaticSchema{Member: "index", ID: &iIndex, Members: &mIndex, Type: smithy.ShapeTypeStructure, Ext: &eGetIndexOutput_index})
-var sGetVectorBucketInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVectorBucketInput, Members: &mGetVectorBucketInput, Type: smithy.ShapeTypeStructure, Ext: &eGetVectorBucketInput})
-var sGetVectorBucketInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eGetVectorBucketInput_vectorBucketName})
-var sGetVectorBucketInput_vectorBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketArn", ID: &i_VectorBucketArn, Type: smithy.ShapeTypeString, Ext: &eGetVectorBucketInput_vectorBucketArn})
-var sGetVectorBucketOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVectorBucketOutput, Members: &mGetVectorBucketOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetVectorBucketOutput})
-var sGetVectorBucketOutput_vectorBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucket", ID: &iVectorBucket, Members: &mVectorBucket, Type: smithy.ShapeTypeStructure, Ext: &eGetVectorBucketOutput_vectorBucket})
-var sGetVectorBucketPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVectorBucketPolicyInput, Members: &mGetVectorBucketPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetVectorBucketPolicyInput})
-var sGetVectorBucketPolicyInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eGetVectorBucketPolicyInput_vectorBucketName})
-var sGetVectorBucketPolicyInput_vectorBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketArn", ID: &i_VectorBucketArn, Type: smithy.ShapeTypeString, Ext: &eGetVectorBucketPolicyInput_vectorBucketArn})
-var sGetVectorBucketPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVectorBucketPolicyOutput, Members: &mGetVectorBucketPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetVectorBucketPolicyOutput})
-var sGetVectorBucketPolicyOutput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_VectorBucketPolicy, Type: smithy.ShapeTypeString, Ext: &eGetVectorBucketPolicyOutput_policy})
-var sGetVectorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVectorsInput, Members: &mGetVectorsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetVectorsInput})
-var sGetVectorsInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eGetVectorsInput_vectorBucketName})
-var sGetVectorsInput_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eGetVectorsInput_indexName})
-var sGetVectorsInput_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &eGetVectorsInput_indexArn})
-var sGetVectorsInput_keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keys", ID: &i_GetVectorsInputList, Members: &m_GetVectorsInputList, Type: smithy.ShapeTypeList, Ext: &eGetVectorsInput_keys})
-var sGetVectorsInput_returnData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnData", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetVectorsInput_returnData})
-var sGetVectorsInput_returnMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnMetadata", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetVectorsInput_returnMetadata})
-var sGetVectorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVectorsOutput, Members: &mGetVectorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetVectorsOutput})
-var sGetVectorsOutput_vectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectors", ID: &i_GetVectorsOutputList, Members: &m_GetVectorsOutputList, Type: smithy.ShapeTypeList, Ext: &eGetVectorsOutput_vectors})
-var sListIndexesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIndexesInput, Members: &mListIndexesInput, Type: smithy.ShapeTypeStructure, Ext: &eListIndexesInput})
-var sListIndexesInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eListIndexesInput_vectorBucketName})
-var sListIndexesInput_vectorBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketArn", ID: &i_VectorBucketArn, Type: smithy.ShapeTypeString, Ext: &eListIndexesInput_vectorBucketArn})
-var sListIndexesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListIndexesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListIndexesInput_maxResults})
-var sListIndexesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_ListIndexesNextToken, Type: smithy.ShapeTypeString, Ext: &eListIndexesInput_nextToken})
-var sListIndexesInput_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_ListIndexesPrefix, Type: smithy.ShapeTypeString, Ext: &eListIndexesInput_prefix})
-var sListIndexesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIndexesOutput, Members: &mListIndexesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListIndexesOutput})
-var sListIndexesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_ListIndexesNextToken, Type: smithy.ShapeTypeString, Ext: &eListIndexesOutput_nextToken})
-var sListIndexesOutput_indexes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexes", ID: &i_ListIndexesOutputList, Members: &m_ListIndexesOutputList, Type: smithy.ShapeTypeList, Ext: &eListIndexesOutput_indexes})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceARN, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_tags})
-var sListVectorBucketsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVectorBucketsInput, Members: &mListVectorBucketsInput, Type: smithy.ShapeTypeStructure, Ext: &eListVectorBucketsInput})
-var sListVectorBucketsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListVectorBucketsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListVectorBucketsInput_maxResults})
-var sListVectorBucketsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_ListVectorBucketsNextToken, Type: smithy.ShapeTypeString, Ext: &eListVectorBucketsInput_nextToken})
-var sListVectorBucketsInput_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_ListVectorBucketsPrefix, Type: smithy.ShapeTypeString, Ext: &eListVectorBucketsInput_prefix})
-var sListVectorBucketsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVectorBucketsOutput, Members: &mListVectorBucketsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListVectorBucketsOutput})
-var sListVectorBucketsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_ListVectorBucketsNextToken, Type: smithy.ShapeTypeString, Ext: &eListVectorBucketsOutput_nextToken})
-var sListVectorBucketsOutput_vectorBuckets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBuckets", ID: &i_ListVectorBucketsOutputList, Members: &m_ListVectorBucketsOutputList, Type: smithy.ShapeTypeList, Ext: &eListVectorBucketsOutput_vectorBuckets})
-var sListVectorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVectorsInput, Members: &mListVectorsInput, Type: smithy.ShapeTypeStructure, Ext: &eListVectorsInput})
-var sListVectorsInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eListVectorsInput_vectorBucketName})
-var sListVectorsInput_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eListVectorsInput_indexName})
-var sListVectorsInput_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &eListVectorsInput_indexArn})
-var sListVectorsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListVectorsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListVectorsInput_maxResults})
-var sListVectorsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_ListVectorsNextToken, Type: smithy.ShapeTypeString, Ext: &eListVectorsInput_nextToken})
-var sListVectorsInput_segmentCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "segmentCount", ID: &i_ListVectorsSegmentCount, Type: smithy.ShapeTypeInteger, Ext: &eListVectorsInput_segmentCount})
-var sListVectorsInput_segmentIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "segmentIndex", ID: &i_ListVectorsSegmentIndex, Type: smithy.ShapeTypeInteger, Ext: &eListVectorsInput_segmentIndex})
-var sListVectorsInput_returnData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnData", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eListVectorsInput_returnData})
-var sListVectorsInput_returnMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnMetadata", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eListVectorsInput_returnMetadata})
-var sListVectorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVectorsOutput, Members: &mListVectorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListVectorsOutput})
-var sListVectorsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_ListVectorsNextToken, Type: smithy.ShapeTypeString, Ext: &eListVectorsOutput_nextToken})
-var sListVectorsOutput_vectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectors", ID: &i_ListVectorsOutputList, Members: &m_ListVectorsOutputList, Type: smithy.ShapeTypeList, Ext: &eListVectorsOutput_vectors})
-var sPutVectorBucketDefaultIndexModeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVectorBucketDefaultIndexModeInput, Members: &mPutVectorBucketDefaultIndexModeInput, Type: smithy.ShapeTypeStructure, Ext: &ePutVectorBucketDefaultIndexModeInput})
-var sPutVectorBucketDefaultIndexModeInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &ePutVectorBucketDefaultIndexModeInput_vectorBucketName})
-var sPutVectorBucketDefaultIndexModeInput_vectorBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketArn", ID: &i_VectorBucketArn, Type: smithy.ShapeTypeString, Ext: &ePutVectorBucketDefaultIndexModeInput_vectorBucketArn})
-var sPutVectorBucketDefaultIndexModeInput_defaultIndexMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultIndexMode", ID: &iIndexMode, Members: &mIndexMode, Type: smithy.ShapeTypeEnum, Ext: &ePutVectorBucketDefaultIndexModeInput_defaultIndexMode})
-var sPutVectorBucketDefaultIndexModeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVectorBucketDefaultIndexModeOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutVectorBucketDefaultIndexModeOutput})
-var sPutVectorBucketPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVectorBucketPolicyInput, Members: &mPutVectorBucketPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &ePutVectorBucketPolicyInput})
-var sPutVectorBucketPolicyInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &ePutVectorBucketPolicyInput_vectorBucketName})
-var sPutVectorBucketPolicyInput_vectorBucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketArn", ID: &i_VectorBucketArn, Type: smithy.ShapeTypeString, Ext: &ePutVectorBucketPolicyInput_vectorBucketArn})
-var sPutVectorBucketPolicyInput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_VectorBucketPolicy, Type: smithy.ShapeTypeString, Ext: &ePutVectorBucketPolicyInput_policy})
-var sPutVectorBucketPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVectorBucketPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutVectorBucketPolicyOutput})
-var sPutVectorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVectorsInput, Members: &mPutVectorsInput, Type: smithy.ShapeTypeStructure, Ext: &ePutVectorsInput})
-var sPutVectorsInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &ePutVectorsInput_vectorBucketName})
-var sPutVectorsInput_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &ePutVectorsInput_indexName})
-var sPutVectorsInput_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &ePutVectorsInput_indexArn})
-var sPutVectorsInput_vectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectors", ID: &i_PutVectorsInputList, Members: &m_PutVectorsInputList, Type: smithy.ShapeTypeList, Ext: &ePutVectorsInput_vectors})
-var sPutVectorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutVectorsOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutVectorsOutput})
-var sQueryVectorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryVectorsInput, Members: &mQueryVectorsInput, Type: smithy.ShapeTypeStructure, Ext: &eQueryVectorsInput})
-var sQueryVectorsInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eQueryVectorsInput_vectorBucketName})
-var sQueryVectorsInput_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eQueryVectorsInput_indexName})
-var sQueryVectorsInput_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &eQueryVectorsInput_indexArn})
-var sQueryVectorsInput_topK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topK", ID: &i_TopK, Type: smithy.ShapeTypeInteger, Ext: &eQueryVectorsInput_topK})
-var sQueryVectorsInput_queryVector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryVector", ID: &iVectorData, Members: &mVectorData, Type: smithy.ShapeTypeUnion, Ext: &eQueryVectorsInput_queryVector})
-var sQueryVectorsInput_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eQueryVectorsInput_filter})
-var sQueryVectorsInput_queryMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryMode", ID: &iIndexMode, Members: &mIndexMode, Type: smithy.ShapeTypeEnum, Ext: &eQueryVectorsInput_queryMode})
-var sQueryVectorsInput_returnMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnMetadata", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eQueryVectorsInput_returnMetadata})
-var sQueryVectorsInput_returnDistance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnDistance", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eQueryVectorsInput_returnDistance})
-var sQueryVectorsInput_queryTexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryTexts", ID: &i_QueryTextList, Members: &m_QueryTextList, Type: smithy.ShapeTypeList, Ext: &eQueryVectorsInput_queryTexts})
-var sQueryVectorsInput_returnScores = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnScores", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eQueryVectorsInput_returnScores})
-var sQueryVectorsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_QueryVectorsNextToken, Type: smithy.ShapeTypeString, Ext: &eQueryVectorsInput_nextToken})
-var sQueryVectorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryVectorsOutput, Members: &mQueryVectorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eQueryVectorsOutput})
-var sQueryVectorsOutput_vectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectors", ID: &i_QueryVectorsOutputList, Members: &m_QueryVectorsOutputList, Type: smithy.ShapeTypeList, Ext: &eQueryVectorsOutput_vectors})
-var sQueryVectorsOutput_distanceMetric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "distanceMetric", ID: &iDistanceMetric, Members: &mDistanceMetric, Type: smithy.ShapeTypeEnum, Ext: &eQueryVectorsOutput_distanceMetric})
-var sQueryVectorsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_QueryVectorsNextToken, Type: smithy.ShapeTypeString, Ext: &eQueryVectorsOutput_nextToken})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceARN, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagsMap, Members: &m_TagsMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceARN, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t35, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateIndexModeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIndexModeInput, Members: &mUpdateIndexModeInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIndexModeInput})
-var sUpdateIndexModeInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eUpdateIndexModeInput_vectorBucketName})
-var sUpdateIndexModeInput_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eUpdateIndexModeInput_indexName})
-var sUpdateIndexModeInput_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &eUpdateIndexModeInput_indexArn})
-var sUpdateIndexModeInput_indexMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexMode", ID: &iIndexMode, Members: &mIndexMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateIndexModeInput_indexMode})
-var sUpdateIndexModeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIndexModeOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIndexModeOutput})
-var sUpdateMetadataConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMetadataConfigurationInput, Members: &mUpdateMetadataConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMetadataConfigurationInput})
-var sUpdateMetadataConfigurationInput_vectorBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vectorBucketName", ID: &i_VectorBucketName, Type: smithy.ShapeTypeString, Ext: &eUpdateMetadataConfigurationInput_vectorBucketName})
-var sUpdateMetadataConfigurationInput_indexName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexName", ID: &i_IndexName, Type: smithy.ShapeTypeString, Ext: &eUpdateMetadataConfigurationInput_indexName})
-var sUpdateMetadataConfigurationInput_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &eUpdateMetadataConfigurationInput_indexArn})
-var sUpdateMetadataConfigurationInput_add = smithy.NewStaticSchema(smithy.StaticSchema{Member: "add", ID: &iMetadataConfigurationAdd, Members: &mMetadataConfigurationAdd, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMetadataConfigurationInput_add})
-var sUpdateMetadataConfigurationInput_delete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "delete", ID: &iMetadataConfigurationDelete, Members: &mMetadataConfigurationDelete, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMetadataConfigurationInput_delete})
-var sUpdateMetadataConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMetadataConfigurationOutput, Members: &mUpdateMetadataConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMetadataConfigurationOutput})
-var sUpdateMetadataConfigurationOutput_indexArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "indexArn", ID: &i_IndexArn, Type: smithy.ShapeTypeString, Ext: &eUpdateMetadataConfigurationOutput_indexArn})
-
-var CreateIndex = &sCreateIndex
-
-var CreateVectorBucket = &sCreateVectorBucket
-
-var DeleteIndex = &sDeleteIndex
-
-var DeleteVectorBucket = &sDeleteVectorBucket
-
-var DeleteVectorBucketPolicy = &sDeleteVectorBucketPolicy
-
-var DeleteVectors = &sDeleteVectors
-
-var GetIndex = &sGetIndex
-
-var GetVectorBucket = &sGetVectorBucket
-
-var GetVectorBucketPolicy = &sGetVectorBucketPolicy
-
-var GetVectors = &sGetVectors
-
-var ListIndexes = &sListIndexes
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListVectorBuckets = &sListVectorBuckets
-
-var ListVectors = &sListVectors
-
-var PutVectorBucketDefaultIndexMode = &sPutVectorBucketDefaultIndexMode
-
-var PutVectorBucketPolicy = &sPutVectorBucketPolicy
-
-var PutVectors = &sPutVectors
-
-var QueryVectors = &sQueryVectors
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateIndexMode = &sUpdateIndexMode
-
-var UpdateMetadataConfiguration = &sUpdateMetadataConfiguration
-
-var _S3Vectors = &s_S3Vectors
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AnalyzerStatus = &sAnalyzerStatus
-var AnalyzerStatus_ACTIVE = &sAnalyzerStatus_ACTIVE
-var AnalyzerStatus_BUILDING = &sAnalyzerStatus_BUILDING
-
-var Bm25Score = &sBm25Score
-var Bm25Score_metadataKey = &sBm25Score_metadataKey
-var Bm25Score_score = &sBm25Score_score
-
-var _Bm25ScoreList = &s_Bm25ScoreList
-var _Bm25ScoreList_member = &s_Bm25ScoreList_member
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var DataType = &sDataType
-var DataType_FLOAT32 = &sDataType_FLOAT32
-
-var _DeleteVectorsInputList = &s_DeleteVectorsInputList
-var _DeleteVectorsInputList_member = &s_DeleteVectorsInputList_member
-
-var _Dimension = &s_Dimension
-
-var DistanceMetric = &sDistanceMetric
-var DistanceMetric_EUCLIDEAN = &sDistanceMetric_EUCLIDEAN
-var DistanceMetric_COSINE = &sDistanceMetric_COSINE
-
-var EncryptionConfiguration = &sEncryptionConfiguration
-var EncryptionConfiguration_sseType = &sEncryptionConfiguration_sseType
-var EncryptionConfiguration_kmsKeyArn = &sEncryptionConfiguration_kmsKeyArn
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var _Float32VectorData = &s_Float32VectorData
-var _Float32VectorData_member = &s_Float32VectorData_member
-
-var GetOutputVector = &sGetOutputVector
-var GetOutputVector_key = &sGetOutputVector_key
-var GetOutputVector_data = &sGetOutputVector_data
-var GetOutputVector_metadata = &sGetOutputVector_metadata
-
-var _GetVectorsInputList = &s_GetVectorsInputList
-var _GetVectorsInputList_member = &s_GetVectorsInputList_member
-
-var _GetVectorsOutputList = &s_GetVectorsOutputList
-var _GetVectorsOutputList_member = &s_GetVectorsOutputList_member
-
-var Index = &sIndex
-var Index_vectorBucketName = &sIndex_vectorBucketName
-var Index_indexName = &sIndex_indexName
-var Index_indexArn = &sIndex_indexArn
-var Index_creationTime = &sIndex_creationTime
-var Index_dataType = &sIndex_dataType
-var Index_dimension = &sIndex_dimension
-var Index_distanceMetric = &sIndex_distanceMetric
-var Index_metadataConfiguration = &sIndex_metadataConfiguration
-var Index_encryptionConfiguration = &sIndex_encryptionConfiguration
-var Index_indexMode = &sIndex_indexMode
-
-var _IndexArn = &s_IndexArn
-
-var IndexMode = &sIndexMode
-var IndexMode_CLASSIC = &sIndexMode_CLASSIC
-var IndexMode_ENHANCED = &sIndexMode_ENHANCED
-
-var _IndexName = &s_IndexName
-
-var IndexSummary = &sIndexSummary
-var IndexSummary_vectorBucketName = &sIndexSummary_vectorBucketName
-var IndexSummary_indexName = &sIndexSummary_indexName
-var IndexSummary_indexArn = &sIndexSummary_indexArn
-var IndexSummary_creationTime = &sIndexSummary_creationTime
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var KmsDisabledException = &sKmsDisabledException
-var KmsDisabledException_message = &sKmsDisabledException_message
-
-var KmsInvalidKeyUsageException = &sKmsInvalidKeyUsageException
-var KmsInvalidKeyUsageException_message = &sKmsInvalidKeyUsageException_message
-
-var KmsInvalidStateException = &sKmsInvalidStateException
-var KmsInvalidStateException_message = &sKmsInvalidStateException_message
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var KmsNotFoundException = &sKmsNotFoundException
-var KmsNotFoundException_message = &sKmsNotFoundException_message
-
-var LanguageCode = &sLanguageCode
-var LanguageCode_EN = &sLanguageCode_EN
-var LanguageCode_FR = &sLanguageCode_FR
-var LanguageCode_ES = &sLanguageCode_ES
-var LanguageCode_PT = &sLanguageCode_PT
-var LanguageCode_IT = &sLanguageCode_IT
-var LanguageCode_DE = &sLanguageCode_DE
-var LanguageCode_NL = &sLanguageCode_NL
-var LanguageCode_ZH = &sLanguageCode_ZH
-var LanguageCode_JA = &sLanguageCode_JA
-var LanguageCode_KO = &sLanguageCode_KO
-
-var _ListIndexesMaxResults = &s_ListIndexesMaxResults
-
-var _ListIndexesNextToken = &s_ListIndexesNextToken
-
-var _ListIndexesOutputList = &s_ListIndexesOutputList
-var _ListIndexesOutputList_member = &s_ListIndexesOutputList_member
-
-var _ListIndexesPrefix = &s_ListIndexesPrefix
-
-var ListOutputVector = &sListOutputVector
-var ListOutputVector_key = &sListOutputVector_key
-var ListOutputVector_data = &sListOutputVector_data
-var ListOutputVector_metadata = &sListOutputVector_metadata
-
-var _ListVectorBucketsMaxResults = &s_ListVectorBucketsMaxResults
-
-var _ListVectorBucketsNextToken = &s_ListVectorBucketsNextToken
-
-var _ListVectorBucketsOutputList = &s_ListVectorBucketsOutputList
-var _ListVectorBucketsOutputList_member = &s_ListVectorBucketsOutputList_member
-
-var _ListVectorBucketsPrefix = &s_ListVectorBucketsPrefix
-
-var _ListVectorsMaxResults = &s_ListVectorsMaxResults
-
-var _ListVectorsNextToken = &s_ListVectorsNextToken
-
-var _ListVectorsOutputList = &s_ListVectorsOutputList
-var _ListVectorsOutputList_member = &s_ListVectorsOutputList_member
-
-var _ListVectorsSegmentCount = &s_ListVectorsSegmentCount
-
-var _ListVectorsSegmentIndex = &s_ListVectorsSegmentIndex
-
-var MetadataConfiguration = &sMetadataConfiguration
-var MetadataConfiguration_nonFilterableMetadataKeys = &sMetadataConfiguration_nonFilterableMetadataKeys
-var MetadataConfiguration_textSearchConfigurations = &sMetadataConfiguration_textSearchConfigurations
-
-var MetadataConfigurationAdd = &sMetadataConfigurationAdd
-var MetadataConfigurationAdd_textSearchConfigurations = &sMetadataConfigurationAdd_textSearchConfigurations
-
-var MetadataConfigurationDelete = &sMetadataConfigurationDelete
-var MetadataConfigurationDelete_textSearchConfigurations = &sMetadataConfigurationDelete_textSearchConfigurations
-
-var _MetadataKey = &s_MetadataKey
-
-var _NonFilterableMetadataKeys = &s_NonFilterableMetadataKeys
-var _NonFilterableMetadataKeys_member = &s_NonFilterableMetadataKeys_member
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_message = &sNotFoundException_message
-
-var PutInputVector = &sPutInputVector
-var PutInputVector_key = &sPutInputVector_key
-var PutInputVector_data = &sPutInputVector_data
-var PutInputVector_metadata = &sPutInputVector_metadata
-
-var _PutVectorsInputList = &s_PutVectorsInputList
-var _PutVectorsInputList_member = &s_PutVectorsInputList_member
-
-var QueryOutputVector = &sQueryOutputVector
-var QueryOutputVector_distance = &sQueryOutputVector_distance
-var QueryOutputVector_scores = &sQueryOutputVector_scores
-var QueryOutputVector_key = &sQueryOutputVector_key
-var QueryOutputVector_metadata = &sQueryOutputVector_metadata
-
-var QueryScores = &sQueryScores
-var QueryScores_fused = &sQueryScores_fused
-var QueryScores_bm25Scores = &sQueryScores_bm25Scores
-var QueryScores_vectorDistance = &sQueryScores_vectorDistance
-
-var QueryText = &sQueryText
-var QueryText_text = &sQueryText_text
-var QueryText_metadataKey = &sQueryText_metadataKey
-
-var _QueryTextList = &s_QueryTextList
-var _QueryTextList_member = &s_QueryTextList_member
-
-var _QueryTextString = &s_QueryTextString
-
-var _QueryVectorsNextToken = &s_QueryVectorsNextToken
-
-var _QueryVectorsOutputList = &s_QueryVectorsOutputList
-var _QueryVectorsOutputList_member = &s_QueryVectorsOutputList_member
-
-var RequestTimeoutException = &sRequestTimeoutException
-var RequestTimeoutException_message = &sRequestTimeoutException_message
-
-var _ResourceARN = &s_ResourceARN
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_message = &sServiceUnavailableException_message
-
-var SseType = &sSseType
-var SseType_AES256 = &sSseType_AES256
-var SseType_AWS_KMS = &sSseType_AWS_KMS
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagsMap = &s_TagsMap
-var _TagsMap_key = &s_TagsMap_key
-var _TagsMap_value = &s_TagsMap_value
-
-var _TagValue = &s_TagValue
-
-var TextSearchConfiguration = &sTextSearchConfiguration
-var TextSearchConfiguration_metadataKey = &sTextSearchConfiguration_metadataKey
-var TextSearchConfiguration_language = &sTextSearchConfiguration_language
-var TextSearchConfiguration_status = &sTextSearchConfiguration_status
-
-var TextSearchConfigurationKey = &sTextSearchConfigurationKey
-var TextSearchConfigurationKey_metadataKey = &sTextSearchConfigurationKey_metadataKey
-
-var _TextSearchConfigurationKeys = &s_TextSearchConfigurationKeys
-var _TextSearchConfigurationKeys_member = &s_TextSearchConfigurationKeys_member
-
-var _TextSearchConfigurations = &s_TextSearchConfigurations
-var _TextSearchConfigurations_member = &s_TextSearchConfigurations_member
-
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_message = &sTooManyRequestsException_message
-
-var _TopK = &s_TopK
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_path = &sValidationExceptionField_path
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var VectorBucket = &sVectorBucket
-var VectorBucket_vectorBucketName = &sVectorBucket_vectorBucketName
-var VectorBucket_vectorBucketArn = &sVectorBucket_vectorBucketArn
-var VectorBucket_creationTime = &sVectorBucket_creationTime
-var VectorBucket_encryptionConfiguration = &sVectorBucket_encryptionConfiguration
-var VectorBucket_defaultIndexMode = &sVectorBucket_defaultIndexMode
-
-var _VectorBucketArn = &s_VectorBucketArn
-
-var _VectorBucketName = &s_VectorBucketName
-
-var _VectorBucketPolicy = &s_VectorBucketPolicy
-
-var VectorBucketSummary = &sVectorBucketSummary
-var VectorBucketSummary_vectorBucketName = &sVectorBucketSummary_vectorBucketName
-var VectorBucketSummary_vectorBucketArn = &sVectorBucketSummary_vectorBucketArn
-var VectorBucketSummary_creationTime = &sVectorBucketSummary_creationTime
-
-var VectorData = &sVectorData
-var VectorData_float32 = &sVectorData_float32
-
-var _VectorKey = &s_VectorKey
-
-var _VectorMetadata = &s_VectorMetadata
-
-var CreateIndexInput = &sCreateIndexInput
-var CreateIndexInput_vectorBucketName = &sCreateIndexInput_vectorBucketName
-var CreateIndexInput_vectorBucketArn = &sCreateIndexInput_vectorBucketArn
-var CreateIndexInput_indexName = &sCreateIndexInput_indexName
-var CreateIndexInput_dataType = &sCreateIndexInput_dataType
-var CreateIndexInput_dimension = &sCreateIndexInput_dimension
-var CreateIndexInput_distanceMetric = &sCreateIndexInput_distanceMetric
-var CreateIndexInput_metadataConfiguration = &sCreateIndexInput_metadataConfiguration
-var CreateIndexInput_encryptionConfiguration = &sCreateIndexInput_encryptionConfiguration
-var CreateIndexInput_tags = &sCreateIndexInput_tags
-
-var CreateIndexOutput = &sCreateIndexOutput
-var CreateIndexOutput_indexArn = &sCreateIndexOutput_indexArn
-
-var CreateVectorBucketInput = &sCreateVectorBucketInput
-var CreateVectorBucketInput_vectorBucketName = &sCreateVectorBucketInput_vectorBucketName
-var CreateVectorBucketInput_encryptionConfiguration = &sCreateVectorBucketInput_encryptionConfiguration
-var CreateVectorBucketInput_tags = &sCreateVectorBucketInput_tags
-
-var CreateVectorBucketOutput = &sCreateVectorBucketOutput
-var CreateVectorBucketOutput_vectorBucketArn = &sCreateVectorBucketOutput_vectorBucketArn
-
-var DeleteIndexInput = &sDeleteIndexInput
-var DeleteIndexInput_vectorBucketName = &sDeleteIndexInput_vectorBucketName
-var DeleteIndexInput_indexName = &sDeleteIndexInput_indexName
-var DeleteIndexInput_indexArn = &sDeleteIndexInput_indexArn
-
-var DeleteIndexOutput = &sDeleteIndexOutput
-
-var DeleteVectorBucketInput = &sDeleteVectorBucketInput
-var DeleteVectorBucketInput_vectorBucketName = &sDeleteVectorBucketInput_vectorBucketName
-var DeleteVectorBucketInput_vectorBucketArn = &sDeleteVectorBucketInput_vectorBucketArn
-
-var DeleteVectorBucketOutput = &sDeleteVectorBucketOutput
-
-var DeleteVectorBucketPolicyInput = &sDeleteVectorBucketPolicyInput
-var DeleteVectorBucketPolicyInput_vectorBucketName = &sDeleteVectorBucketPolicyInput_vectorBucketName
-var DeleteVectorBucketPolicyInput_vectorBucketArn = &sDeleteVectorBucketPolicyInput_vectorBucketArn
-
-var DeleteVectorBucketPolicyOutput = &sDeleteVectorBucketPolicyOutput
-
-var DeleteVectorsInput = &sDeleteVectorsInput
-var DeleteVectorsInput_vectorBucketName = &sDeleteVectorsInput_vectorBucketName
-var DeleteVectorsInput_indexName = &sDeleteVectorsInput_indexName
-var DeleteVectorsInput_indexArn = &sDeleteVectorsInput_indexArn
-var DeleteVectorsInput_keys = &sDeleteVectorsInput_keys
-
-var DeleteVectorsOutput = &sDeleteVectorsOutput
-
-var GetIndexInput = &sGetIndexInput
-var GetIndexInput_vectorBucketName = &sGetIndexInput_vectorBucketName
-var GetIndexInput_indexName = &sGetIndexInput_indexName
-var GetIndexInput_indexArn = &sGetIndexInput_indexArn
-
-var GetIndexOutput = &sGetIndexOutput
-var GetIndexOutput_index = &sGetIndexOutput_index
-
-var GetVectorBucketInput = &sGetVectorBucketInput
-var GetVectorBucketInput_vectorBucketName = &sGetVectorBucketInput_vectorBucketName
-var GetVectorBucketInput_vectorBucketArn = &sGetVectorBucketInput_vectorBucketArn
-
-var GetVectorBucketOutput = &sGetVectorBucketOutput
-var GetVectorBucketOutput_vectorBucket = &sGetVectorBucketOutput_vectorBucket
-
-var GetVectorBucketPolicyInput = &sGetVectorBucketPolicyInput
-var GetVectorBucketPolicyInput_vectorBucketName = &sGetVectorBucketPolicyInput_vectorBucketName
-var GetVectorBucketPolicyInput_vectorBucketArn = &sGetVectorBucketPolicyInput_vectorBucketArn
-
-var GetVectorBucketPolicyOutput = &sGetVectorBucketPolicyOutput
-var GetVectorBucketPolicyOutput_policy = &sGetVectorBucketPolicyOutput_policy
-
-var GetVectorsInput = &sGetVectorsInput
-var GetVectorsInput_vectorBucketName = &sGetVectorsInput_vectorBucketName
-var GetVectorsInput_indexName = &sGetVectorsInput_indexName
-var GetVectorsInput_indexArn = &sGetVectorsInput_indexArn
-var GetVectorsInput_keys = &sGetVectorsInput_keys
-var GetVectorsInput_returnData = &sGetVectorsInput_returnData
-var GetVectorsInput_returnMetadata = &sGetVectorsInput_returnMetadata
-
-var GetVectorsOutput = &sGetVectorsOutput
-var GetVectorsOutput_vectors = &sGetVectorsOutput_vectors
-
-var ListIndexesInput = &sListIndexesInput
-var ListIndexesInput_vectorBucketName = &sListIndexesInput_vectorBucketName
-var ListIndexesInput_vectorBucketArn = &sListIndexesInput_vectorBucketArn
-var ListIndexesInput_maxResults = &sListIndexesInput_maxResults
-var ListIndexesInput_nextToken = &sListIndexesInput_nextToken
-var ListIndexesInput_prefix = &sListIndexesInput_prefix
-
-var ListIndexesOutput = &sListIndexesOutput
-var ListIndexesOutput_nextToken = &sListIndexesOutput_nextToken
-var ListIndexesOutput_indexes = &sListIndexesOutput_indexes
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-
-var ListVectorBucketsInput = &sListVectorBucketsInput
-var ListVectorBucketsInput_maxResults = &sListVectorBucketsInput_maxResults
-var ListVectorBucketsInput_nextToken = &sListVectorBucketsInput_nextToken
-var ListVectorBucketsInput_prefix = &sListVectorBucketsInput_prefix
-
-var ListVectorBucketsOutput = &sListVectorBucketsOutput
-var ListVectorBucketsOutput_nextToken = &sListVectorBucketsOutput_nextToken
-var ListVectorBucketsOutput_vectorBuckets = &sListVectorBucketsOutput_vectorBuckets
-
-var ListVectorsInput = &sListVectorsInput
-var ListVectorsInput_vectorBucketName = &sListVectorsInput_vectorBucketName
-var ListVectorsInput_indexName = &sListVectorsInput_indexName
-var ListVectorsInput_indexArn = &sListVectorsInput_indexArn
-var ListVectorsInput_maxResults = &sListVectorsInput_maxResults
-var ListVectorsInput_nextToken = &sListVectorsInput_nextToken
-var ListVectorsInput_segmentCount = &sListVectorsInput_segmentCount
-var ListVectorsInput_segmentIndex = &sListVectorsInput_segmentIndex
-var ListVectorsInput_returnData = &sListVectorsInput_returnData
-var ListVectorsInput_returnMetadata = &sListVectorsInput_returnMetadata
-
-var ListVectorsOutput = &sListVectorsOutput
-var ListVectorsOutput_nextToken = &sListVectorsOutput_nextToken
-var ListVectorsOutput_vectors = &sListVectorsOutput_vectors
-
-var PutVectorBucketDefaultIndexModeInput = &sPutVectorBucketDefaultIndexModeInput
-var PutVectorBucketDefaultIndexModeInput_vectorBucketName = &sPutVectorBucketDefaultIndexModeInput_vectorBucketName
-var PutVectorBucketDefaultIndexModeInput_vectorBucketArn = &sPutVectorBucketDefaultIndexModeInput_vectorBucketArn
-var PutVectorBucketDefaultIndexModeInput_defaultIndexMode = &sPutVectorBucketDefaultIndexModeInput_defaultIndexMode
-
-var PutVectorBucketDefaultIndexModeOutput = &sPutVectorBucketDefaultIndexModeOutput
-
-var PutVectorBucketPolicyInput = &sPutVectorBucketPolicyInput
-var PutVectorBucketPolicyInput_vectorBucketName = &sPutVectorBucketPolicyInput_vectorBucketName
-var PutVectorBucketPolicyInput_vectorBucketArn = &sPutVectorBucketPolicyInput_vectorBucketArn
-var PutVectorBucketPolicyInput_policy = &sPutVectorBucketPolicyInput_policy
-
-var PutVectorBucketPolicyOutput = &sPutVectorBucketPolicyOutput
-
-var PutVectorsInput = &sPutVectorsInput
-var PutVectorsInput_vectorBucketName = &sPutVectorsInput_vectorBucketName
-var PutVectorsInput_indexName = &sPutVectorsInput_indexName
-var PutVectorsInput_indexArn = &sPutVectorsInput_indexArn
-var PutVectorsInput_vectors = &sPutVectorsInput_vectors
-
-var PutVectorsOutput = &sPutVectorsOutput
-
-var QueryVectorsInput = &sQueryVectorsInput
-var QueryVectorsInput_vectorBucketName = &sQueryVectorsInput_vectorBucketName
-var QueryVectorsInput_indexName = &sQueryVectorsInput_indexName
-var QueryVectorsInput_indexArn = &sQueryVectorsInput_indexArn
-var QueryVectorsInput_topK = &sQueryVectorsInput_topK
-var QueryVectorsInput_queryVector = &sQueryVectorsInput_queryVector
-var QueryVectorsInput_filter = &sQueryVectorsInput_filter
-var QueryVectorsInput_queryMode = &sQueryVectorsInput_queryMode
-var QueryVectorsInput_returnMetadata = &sQueryVectorsInput_returnMetadata
-var QueryVectorsInput_returnDistance = &sQueryVectorsInput_returnDistance
-var QueryVectorsInput_queryTexts = &sQueryVectorsInput_queryTexts
-var QueryVectorsInput_returnScores = &sQueryVectorsInput_returnScores
-var QueryVectorsInput_nextToken = &sQueryVectorsInput_nextToken
-
-var QueryVectorsOutput = &sQueryVectorsOutput
-var QueryVectorsOutput_vectors = &sQueryVectorsOutput_vectors
-var QueryVectorsOutput_distanceMetric = &sQueryVectorsOutput_distanceMetric
-var QueryVectorsOutput_nextToken = &sQueryVectorsOutput_nextToken
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateIndexModeInput = &sUpdateIndexModeInput
-var UpdateIndexModeInput_vectorBucketName = &sUpdateIndexModeInput_vectorBucketName
-var UpdateIndexModeInput_indexName = &sUpdateIndexModeInput_indexName
-var UpdateIndexModeInput_indexArn = &sUpdateIndexModeInput_indexArn
-var UpdateIndexModeInput_indexMode = &sUpdateIndexModeInput_indexMode
-
-var UpdateIndexModeOutput = &sUpdateIndexModeOutput
-
-var UpdateMetadataConfigurationInput = &sUpdateMetadataConfigurationInput
-var UpdateMetadataConfigurationInput_vectorBucketName = &sUpdateMetadataConfigurationInput_vectorBucketName
-var UpdateMetadataConfigurationInput_indexName = &sUpdateMetadataConfigurationInput_indexName
-var UpdateMetadataConfigurationInput_indexArn = &sUpdateMetadataConfigurationInput_indexArn
-var UpdateMetadataConfigurationInput_add = &sUpdateMetadataConfigurationInput_add
-var UpdateMetadataConfigurationInput_delete = &sUpdateMetadataConfigurationInput_delete
-
-var UpdateMetadataConfigurationOutput = &sUpdateMetadataConfigurationOutput
-var UpdateMetadataConfigurationOutput_indexArn = &sUpdateMetadataConfigurationOutput_indexArn
-
-var S3Vectors = &smithy.ServiceSchema{Schema: &s_S3Vectors, Version: "2025-07-15"}
+var s9Wwg = s(&i9Wwg, nil, &t1, kO, &e9Wwg)
+var sRU5K = s(&iRU5K, nil, &t2, kO, &eRU5K)
+var scWTi = s(&icWTi, nil, &t3, kO, &ecWTi)
+var s2u4M = s(&i2u4M, nil, &t4, kO, &e2u4M)
+var sjv5J = s(&ijv5J, nil, &t5, kO, &ejv5J)
+var sEVxo = s(&iEVxo, nil, &t6, kO, &eEVxo)
+var shCKr = s(&ihCKr, nil, &t7, kO, &ehCKr)
+var ssOK0 = s(&isOK0, nil, &t8, kO, &esOK0)
+var stToi = s(&itToi, nil, &t9, kO, &etToi)
+var sCZup = s(&iCZup, nil, &t10, kO, &eCZup)
+var sweCS = s(&iweCS, nil, &t11, kO, &eweCS)
+var sM9Sf = s(&iM9Sf, nil, &t12, kO, &eM9Sf)
+var stVb1 = s(&itVb1, nil, &t13, kO, &etVb1)
+var sNVxV = s(&iNVxV, nil, &t14, kO, &eNVxV)
+var s1w0F = s(&i1w0F, nil, &t15, kO, &e1w0F)
+var suyVD = s(&iuyVD, nil, &t16, kO, &euyVD)
+var s87vZ = s(&i87vZ, nil, &t17, kO, &e87vZ)
+var sjUbM = s(&ijUbM, nil, &t18, kO, &ejUbM)
+var sTF9d = s(&iTF9d, nil, &t19, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t20, kO, &edZFM)
+var scCmL = s(&icCmL, nil, &t21, kO, &ecCmL)
+var sAWEI = s(&iAWEI, nil, &t22, kO, &eAWEI)
+var sKTnr = s(&iKTnr, nil, nil, kV, &eKTnr)
+var srhKV = s(&irhKV, &mrhKV, &t23, kT, &erhKV)
+var seVOu = f("message", &i9iqi, nil, nil, ks, &eeVOu)
+var s4xc0 = s(&i4xc0, &m4xc0, nil, ke, &e4xc0)
+var szWXn = f("ACTIVE", &pUnit, nil, nil, kT, &ezWXn)
+var sFcxQ = f("BUILDING", &pUnit, nil, nil, kT, &eFcxQ)
+var sPPGJ = s(&iPPGJ, &mPPGJ, nil, kT, &ePPGJ)
+var sEAFg = f("metadataKey", &iTL6s, nil, nil, ks, &eEAFg)
+var sGezK = f("score", &pFloat, nil, nil, kf, &eGezK)
+var s4qT6 = s(&i4qT6, &m4qT6, nil, kL, &e4qT6)
+var sN121 = f("member", &iPPGJ, &mPPGJ, nil, kT, &eN121)
+var srXRE = s(&irXRE, &mrXRE, &t24, kT, &erXRE)
+var sXdI4 = f("message", &i9iqi, nil, nil, ks, &eXdI4)
+var sreV2 = s(&ireV2, &mreV2, nil, ke, &ereV2)
+var sXtMq = f("FLOAT32", &pUnit, nil, nil, kT, &eXtMq)
+var sjShL = s(&ijShL, &mjShL, nil, kL, &ejShL)
+var s4FL9 = f("member", &iR475, nil, nil, ks, &e4FL9)
+var sI8LL = s(&iI8LL, nil, nil, ki, &eI8LL)
+var sBZZp = s(&iBZZp, &mBZZp, nil, ke, &eBZZp)
+var sF8fF = f("EUCLIDEAN", &pUnit, nil, nil, kT, &eF8fF)
+var sZuou = f("COSINE", &pUnit, nil, nil, kT, &eZuou)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var sI6ot = f("sseType", &iikMW, &mikMW, nil, ke, &eI6ot)
+var sHgXf = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eHgXf)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sFC0D = s(&iFC0D, &mFC0D, nil, kL, &eFC0D)
+var s0nlu = f("member", &pFloat, nil, nil, kf, &e0nlu)
+var sPp0M = s(&iPp0M, &mPp0M, nil, kT, &ePp0M)
+var sc2up = f("key", &iR475, nil, nil, ks, &ec2up)
+var sdz82 = f("data", &imFa6, &mmFa6, nil, kU, &edz82)
+var suji5 = f("metadata", &iuino, nil, nil, kd, &euji5)
+var sKso6 = s(&iKso6, &mKso6, nil, kL, &eKso6)
+var skrVf = f("member", &iR475, nil, nil, ks, &ekrVf)
+var s6gyH = s(&i6gyH, &m6gyH, nil, kL, &e6gyH)
+var siMTQ = f("member", &iPp0M, &mPp0M, nil, kT, &eiMTQ)
+var sftNR = s(&iftNR, &mftNR, nil, kT, &eftNR)
+var sAyxH = f("vectorBucketName", &iEUme, nil, nil, ks, &eAyxH)
+var sCB0R = f("indexName", &iv9iN, nil, nil, ks, &eCB0R)
+var sQCmi = f("indexArn", &ieP8v, nil, nil, ks, &eQCmi)
+var sQ5uh = f("creationTime", &pTimestamp, nil, nil, kt, &eQ5uh)
+var snwdM = f("dataType", &ireV2, &mreV2, nil, ke, &enwdM)
+var sDULo = f("dimension", &iI8LL, nil, nil, ki, &eDULo)
+var s6eno = f("distanceMetric", &iBZZp, &mBZZp, nil, ke, &e6eno)
+var skHpx = f("metadataConfiguration", &iWvsj, &mWvsj, nil, kT, &ekHpx)
+var sAd9J = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eAd9J)
+var sco6E = f("indexMode", &iDS5x, &mDS5x, nil, ke, &eco6E)
+var seP8v = s(&ieP8v, nil, nil, ks, &eeP8v)
+var sDS5x = s(&iDS5x, &mDS5x, nil, ke, &eDS5x)
+var sSEp3 = f("CLASSIC", &pUnit, nil, nil, kT, &eSEp3)
+var s88Zk = f("ENHANCED", &pUnit, nil, nil, kT, &e88Zk)
+var sv9iN = s(&iv9iN, nil, nil, ks, &ev9iN)
+var stLtk = s(&itLtk, &mtLtk, nil, kT, &etLtk)
+var sCEpB = f("vectorBucketName", &iEUme, nil, nil, ks, &eCEpB)
+var s7RBx = f("indexName", &iv9iN, nil, nil, ks, &e7RBx)
+var sZsK9 = f("indexArn", &ieP8v, nil, nil, ks, &eZsK9)
+var sMJkX = f("creationTime", &pTimestamp, nil, nil, kt, &eMJkX)
+var sw1MU = s(&iw1MU, &mw1MU, &t25, kT, &ew1MU)
+var sFXmQ = f("message", &i9iqi, nil, nil, ks, &eFXmQ)
+var sqKnQ = s(&iqKnQ, &mqKnQ, &t26, kT, &eqKnQ)
+var sElH7 = f("message", &i9iqi, nil, nil, ks, &eElH7)
+var sObQ7 = s(&iObQ7, &mObQ7, &t26, kT, &eObQ7)
+var s1BxE = f("message", &i9iqi, nil, nil, ks, &e1BxE)
+var sJJBL = s(&iJJBL, &mJJBL, &t26, kT, &eJJBL)
+var sKTQb = f("message", &i9iqi, nil, nil, ks, &eKTQb)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var shWxv = s(&ihWxv, &mhWxv, &t26, kT, &ehWxv)
+var scK5B = f("message", &i9iqi, nil, nil, ks, &ecK5B)
+var sKspc = s(&iKspc, &mKspc, nil, ke, &eKspc)
+var sFegL = f("EN", &pUnit, nil, nil, kT, &eFegL)
+var sLPHA = f("FR", &pUnit, nil, nil, kT, &eLPHA)
+var sX1qi = f("ES", &pUnit, nil, nil, kT, &eX1qi)
+var soBKq = f("PT", &pUnit, nil, nil, kT, &eoBKq)
+var svB77 = f("IT", &pUnit, nil, nil, kT, &evB77)
+var sE8o8 = f("DE", &pUnit, nil, nil, kT, &eE8o8)
+var sjoBU = f("NL", &pUnit, nil, nil, kT, &ejoBU)
+var sIlBR = f("ZH", &pUnit, nil, nil, kT, &eIlBR)
+var sT5XQ = f("JA", &pUnit, nil, nil, kT, &eT5XQ)
+var sWXn1 = f("KO", &pUnit, nil, nil, kT, &eWXn1)
+var srmtc = s(&irmtc, nil, nil, ki, &ermtc)
+var s4xUs = s(&i4xUs, nil, nil, ks, &e4xUs)
+var seaux = s(&ieaux, &meaux, nil, kL, &eeaux)
+var sXtnG = f("member", &itLtk, &mtLtk, nil, kT, &eXtnG)
+var sngJb = s(&ingJb, nil, nil, ks, &engJb)
+var s58eQ = s(&i58eQ, &m58eQ, nil, kT, &e58eQ)
+var sFfwP = f("key", &iR475, nil, nil, ks, &eFfwP)
+var sf1vF = f("data", &imFa6, &mmFa6, nil, kU, &ef1vF)
+var skZE9 = f("metadata", &iuino, nil, nil, kd, &ekZE9)
+var s8Ojy = s(&i8Ojy, nil, nil, ki, &e8Ojy)
+var sC980 = s(&iC980, nil, nil, ks, &eC980)
+var sRuJN = s(&iRuJN, &mRuJN, nil, kL, &eRuJN)
+var sM1cL = f("member", &i0vNn, &m0vNn, nil, kT, &eM1cL)
+var sEbhu = s(&iEbhu, nil, nil, ks, &eEbhu)
+var sducL = s(&iducL, nil, nil, ki, &educL)
+var swjht = s(&iwjht, nil, nil, ks, &ewjht)
+var sNomO = s(&iNomO, &mNomO, nil, kL, &eNomO)
+var smzWw = f("member", &i58eQ, &m58eQ, nil, kT, &emzWw)
+var sd6uH = s(&id6uH, nil, nil, ki, &ed6uH)
+var sAfH1 = s(&iAfH1, nil, nil, ki, &eAfH1)
+var sWvsj = s(&iWvsj, &mWvsj, nil, kT, &eWvsj)
+var saj3v = f("nonFilterableMetadataKeys", &iUnv4, &mUnv4, nil, kL, &eaj3v)
+var sZ04B = f("textSearchConfigurations", &ib2kH, &mb2kH, nil, kL, &eZ04B)
+var sHn2Y = s(&iHn2Y, &mHn2Y, nil, kT, &eHn2Y)
+var scP5O = f("textSearchConfigurations", &ib2kH, &mb2kH, nil, kL, &ecP5O)
+var sTeeF = s(&iTeeF, &mTeeF, nil, kT, &eTeeF)
+var sLeZY = f("textSearchConfigurations", &iARno, &mARno, nil, kL, &eLeZY)
+var sTL6s = s(&iTL6s, nil, nil, ks, &eTL6s)
+var sUnv4 = s(&iUnv4, &mUnv4, nil, kL, &eUnv4)
+var sFZ84 = f("member", &iTL6s, nil, nil, ks, &eFZ84)
+var soXX2 = s(&ioXX2, &moXX2, &t27, kT, &eoXX2)
+var sQXVR = f("message", &i9iqi, nil, nil, ks, &eQXVR)
+var s1jlZ = s(&i1jlZ, &m1jlZ, nil, kT, &e1jlZ)
+var s60On = f("key", &iR475, nil, nil, ks, &e60On)
+var saQSV = f("data", &imFa6, &mmFa6, nil, kU, &eaQSV)
+var sfDmb = f("metadata", &iuino, nil, nil, kd, &efDmb)
+var sR33x = s(&iR33x, &mR33x, nil, kL, &eR33x)
+var szo6N = f("member", &i1jlZ, &m1jlZ, nil, kT, &ezo6N)
+var sEq4k = s(&iEq4k, &mEq4k, nil, kT, &eEq4k)
+var sjR6F = f("distance", &pFloat, nil, nil, kf, &ejR6F)
+var sOK6H = f("scores", &iVHDo, &mVHDo, nil, kT, &eOK6H)
+var sXVlZ = f("key", &iR475, nil, nil, ks, &eXVlZ)
+var sm5r4 = f("metadata", &iuino, nil, nil, kd, &em5r4)
+var sVHDo = s(&iVHDo, &mVHDo, nil, kT, &eVHDo)
+var sqwkx = f("fused", &pFloat, nil, nil, kf, &eqwkx)
+var sIj5q = f("bm25Scores", &i4qT6, &m4qT6, nil, kL, &eIj5q)
+var sGzCl = f("vectorDistance", &pFloat, nil, nil, kf, &eGzCl)
+var snOgv = s(&inOgv, &mnOgv, &t28, kT, &enOgv)
+var srYhB = f("text", &iOdZp, nil, nil, ks, &erYhB)
+var slz7u = f("metadataKey", &iTL6s, nil, nil, ks, &elz7u)
+var sJaDF = s(&iJaDF, &mJaDF, nil, kL, &eJaDF)
+var sC6KW = f("member", &inOgv, &mnOgv, &t29, kT, &eC6KW)
+var sOdZp = s(&iOdZp, nil, nil, ks, &eOdZp)
+var shVjy = s(&ihVjy, nil, nil, ks, &ehVjy)
+var sctug = s(&ictug, &mctug, nil, kL, &ectug)
+var s3Hhg = f("member", &iEq4k, &mEq4k, nil, kT, &e3Hhg)
+var sZ02Y = s(&iZ02Y, &mZ02Y, &t30, kT, &eZ02Y)
+var sJs8n = f("message", &i9iqi, nil, nil, ks, &eJs8n)
+var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
+var s0a0b = s(&i0a0b, &m0a0b, &t31, kT, &e0a0b)
+var sqpX5 = f("message", &i9iqi, nil, nil, ks, &eqpX5)
+var sywKk = s(&iywKk, &mywKk, &t32, kT, &eywKk)
+var slNco = f("message", &i9iqi, nil, nil, ks, &elNco)
+var sikMW = s(&iikMW, &mikMW, nil, ke, &eikMW)
+var s2J3z = f("AES256", &pUnit, nil, nil, kT, &e2J3z)
+var s7AkO = f("AWS_KMS", &pUnit, nil, nil, kT, &e7AkO)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var sKRKN = s(&iKRKN, &mKRKN, nil, kM, &eKRKN)
+var sH8Qe = f("key", &inU9A, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &iH8rv, nil, nil, ks, &er0GT)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var srwUg = s(&irwUg, &mrwUg, nil, kT, &erwUg)
+var srh2N = f("metadataKey", &iTL6s, nil, nil, ks, &erh2N)
+var siHDF = f("language", &iKspc, &mKspc, nil, ke, &eiHDF)
+var sJpZF = f("status", &i4xc0, &m4xc0, nil, ke, &eJpZF)
+var sAciB = s(&iAciB, &mAciB, nil, kT, &eAciB)
+var sPORW = f("metadataKey", &iTL6s, nil, nil, ks, &ePORW)
+var sARno = s(&iARno, &mARno, nil, kL, &eARno)
+var sp9OA = f("member", &iAciB, &mAciB, nil, kT, &ep9OA)
+var sb2kH = s(&ib2kH, &mb2kH, nil, kL, &eb2kH)
+var shWvx = f("member", &irwUg, &mrwUg, nil, kT, &ehWvx)
+var srBxz = s(&irBxz, &mrBxz, &t33, kT, &erBxz)
+var sYs1K = f("message", &i9iqi, nil, nil, ks, &eYs1K)
+var ss5Sz = s(&is5Sz, nil, nil, ki, &es5Sz)
+var sOfYK = s(&iOfYK, &mOfYK, &t34, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOi8Z = f("path", &pString, nil, nil, ks, &eOi8Z)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var s3Ds6 = s(&i3Ds6, &m3Ds6, nil, kT, &e3Ds6)
+var s3FBe = f("vectorBucketName", &iEUme, nil, nil, ks, &e3FBe)
+var s7Orq = f("vectorBucketArn", &i2aU7, nil, nil, ks, &e7Orq)
+var sdBlZ = f("creationTime", &pTimestamp, nil, nil, kt, &edBlZ)
+var sLIkY = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eLIkY)
+var sWdXy = f("defaultIndexMode", &iDS5x, &mDS5x, nil, ke, &eWdXy)
+var s2aU7 = s(&i2aU7, nil, nil, ks, &e2aU7)
+var sEUme = s(&iEUme, nil, nil, ks, &eEUme)
+var sv8o1 = s(&iv8o1, nil, nil, ks, &ev8o1)
+var s0vNn = s(&i0vNn, &m0vNn, nil, kT, &e0vNn)
+var sYxlC = f("vectorBucketName", &iEUme, nil, nil, ks, &eYxlC)
+var sfoie = f("vectorBucketArn", &i2aU7, nil, nil, ks, &efoie)
+var sWK2D = f("creationTime", &pTimestamp, nil, nil, kt, &eWK2D)
+var smFa6 = s(&imFa6, &mmFa6, nil, kU, &emFa6)
+var sx50w = f("float32", &iFC0D, &mFC0D, nil, kL, &ex50w)
+var sR475 = s(&iR475, nil, nil, ks, &eR475)
+var suino = s(&iuino, nil, nil, kd, &euino)
+var sxnpM = s(&ixnpM, &mxnpM, nil, kT, &exnpM)
+var sZboj = f("vectorBucketName", &iEUme, nil, nil, ks, &eZboj)
+var sE7Tr = f("vectorBucketArn", &i2aU7, nil, nil, ks, &eE7Tr)
+var sYgVE = f("indexName", &iv9iN, nil, nil, ks, &eYgVE)
+var sW1Tb = f("dataType", &ireV2, &mreV2, nil, ke, &eW1Tb)
+var sfYJS = f("dimension", &iI8LL, nil, nil, ki, &efYJS)
+var sp0oR = f("distanceMetric", &iBZZp, &mBZZp, nil, ke, &ep0oR)
+var sMsDv = f("metadataConfiguration", &iWvsj, &mWvsj, nil, kT, &eMsDv)
+var sxkpy = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &exkpy)
+var srgfc = f("tags", &iKRKN, &mKRKN, nil, kM, &ergfc)
+var smzvV = s(&imzvV, &mmzvV, nil, kT, &emzvV)
+var s0T1K = f("indexArn", &ieP8v, nil, nil, ks, &e0T1K)
+var sr3Hu = s(&ir3Hu, &mr3Hu, nil, kT, &er3Hu)
+var sODVc = f("vectorBucketName", &iEUme, nil, nil, ks, &eODVc)
+var s5z5l = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &e5z5l)
+var syCk4 = f("tags", &iKRKN, &mKRKN, nil, kM, &eyCk4)
+var sh8jz = s(&ih8jz, &mh8jz, nil, kT, &eh8jz)
+var scoX8 = f("vectorBucketArn", &i2aU7, nil, nil, ks, &ecoX8)
+var sBiQd = s(&iBiQd, &mBiQd, nil, kT, &eBiQd)
+var sfsJy = f("vectorBucketName", &iEUme, nil, nil, ks, &efsJy)
+var slvEz = f("indexName", &iv9iN, nil, nil, ks, &elvEz)
+var sCf40 = f("indexArn", &ieP8v, nil, nil, ks, &eCf40)
+var s2RDk = s(&i2RDk, nil, nil, kT, &e2RDk)
+var sWq4Y = s(&iWq4Y, &mWq4Y, nil, kT, &eWq4Y)
+var sTbq2 = f("vectorBucketName", &iEUme, nil, nil, ks, &eTbq2)
+var sqJt5 = f("vectorBucketArn", &i2aU7, nil, nil, ks, &eqJt5)
+var sgHlV = s(&igHlV, nil, nil, kT, &egHlV)
+var sIBNr = s(&iIBNr, &mIBNr, nil, kT, &eIBNr)
+var sbU9g = f("vectorBucketName", &iEUme, nil, nil, ks, &ebU9g)
+var sRUvX = f("vectorBucketArn", &i2aU7, nil, nil, ks, &eRUvX)
+var skVbK = s(&ikVbK, nil, nil, kT, &ekVbK)
+var sAVjn = s(&iAVjn, &mAVjn, nil, kT, &eAVjn)
+var slNlJ = f("vectorBucketName", &iEUme, nil, nil, ks, &elNlJ)
+var sNmSq = f("indexName", &iv9iN, nil, nil, ks, &eNmSq)
+var s6MM9 = f("indexArn", &ieP8v, nil, nil, ks, &e6MM9)
+var sUwGm = f("keys", &ijShL, &mjShL, nil, kL, &eUwGm)
+var sZCCY = s(&iZCCY, nil, nil, kT, &eZCCY)
+var sYtJ5 = s(&iYtJ5, &mYtJ5, nil, kT, &eYtJ5)
+var s4rQX = f("vectorBucketName", &iEUme, nil, nil, ks, &e4rQX)
+var s9wMm = f("indexName", &iv9iN, nil, nil, ks, &e9wMm)
+var s6n6l = f("indexArn", &ieP8v, nil, nil, ks, &e6n6l)
+var slxxt = s(&ilxxt, &mlxxt, nil, kT, &elxxt)
+var sG4Ls = f("index", &iftNR, &mftNR, nil, kT, &eG4Ls)
+var svXnI = s(&ivXnI, &mvXnI, nil, kT, &evXnI)
+var spFIc = f("vectorBucketName", &iEUme, nil, nil, ks, &epFIc)
+var sDaot = f("vectorBucketArn", &i2aU7, nil, nil, ks, &eDaot)
+var sqQgN = s(&iqQgN, &mqQgN, nil, kT, &eqQgN)
+var soSaz = f("vectorBucket", &i3Ds6, &m3Ds6, nil, kT, &eoSaz)
+var sl1ae = s(&il1ae, &ml1ae, nil, kT, &el1ae)
+var seSaU = f("vectorBucketName", &iEUme, nil, nil, ks, &eeSaU)
+var sFQte = f("vectorBucketArn", &i2aU7, nil, nil, ks, &eFQte)
+var sSWMX = s(&iSWMX, &mSWMX, nil, kT, &eSWMX)
+var sAp7I = f("policy", &iv8o1, nil, nil, ks, &eAp7I)
+var s8NMC = s(&i8NMC, &m8NMC, nil, kT, &e8NMC)
+var sE2WO = f("vectorBucketName", &iEUme, nil, nil, ks, &eE2WO)
+var seaza = f("indexName", &iv9iN, nil, nil, ks, &eeaza)
+var sEm1m = f("indexArn", &ieP8v, nil, nil, ks, &eEm1m)
+var sWNpA = f("keys", &iKso6, &mKso6, nil, kL, &eWNpA)
+var sv0iU = f("returnData", &pBoolean, nil, nil, kz, &ev0iU)
+var sNbJN = f("returnMetadata", &pBoolean, nil, nil, kz, &eNbJN)
+var slVkO = s(&ilVkO, &mlVkO, nil, kT, &elVkO)
+var skZeh = f("vectors", &i6gyH, &m6gyH, nil, kL, &ekZeh)
+var sJxhE = s(&iJxhE, &mJxhE, nil, kT, &eJxhE)
+var s8ipt = f("vectorBucketName", &iEUme, nil, nil, ks, &e8ipt)
+var szH3V = f("vectorBucketArn", &i2aU7, nil, nil, ks, &ezH3V)
+var shhhH = f("maxResults", &irmtc, nil, nil, ki, &ehhhH)
+var sBwrt = f("nextToken", &i4xUs, nil, nil, ks, &eBwrt)
+var sIBkW = f("prefix", &ingJb, nil, nil, ks, &eIBkW)
+var skxNj = s(&ikxNj, &mkxNj, nil, kT, &ekxNj)
+var sDkNC = f("nextToken", &i4xUs, nil, nil, ks, &eDkNC)
+var spSVf = f("indexes", &ieaux, &meaux, nil, kL, &epSVf)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &iOvvl, nil, &t35, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &iKRKN, &mKRKN, nil, kM, &e1hHY)
+var silcz = s(&iilcz, &milcz, nil, kT, &eilcz)
+var sohhU = f("maxResults", &i8Ojy, nil, nil, ki, &eohhU)
+var sWaIR = f("nextToken", &iC980, nil, nil, ks, &eWaIR)
+var sfeMb = f("prefix", &iEbhu, nil, nil, ks, &efeMb)
+var syl39 = s(&iyl39, &myl39, nil, kT, &eyl39)
+var sc1I5 = f("nextToken", &iC980, nil, nil, ks, &ec1I5)
+var sjCt7 = f("vectorBuckets", &iRuJN, &mRuJN, nil, kL, &ejCt7)
+var sV7YM = s(&iV7YM, &mV7YM, nil, kT, &eV7YM)
+var soJ5R = f("vectorBucketName", &iEUme, nil, nil, ks, &eoJ5R)
+var sC40u = f("indexName", &iv9iN, nil, nil, ks, &eC40u)
+var sE4I8 = f("indexArn", &ieP8v, nil, nil, ks, &eE4I8)
+var sqYPZ = f("maxResults", &iducL, nil, nil, ki, &eqYPZ)
+var sr8uJ = f("nextToken", &iwjht, nil, nil, ks, &er8uJ)
+var skdh9 = f("segmentCount", &id6uH, nil, nil, ki, &ekdh9)
+var sOmLj = f("segmentIndex", &iAfH1, nil, nil, ki, &eOmLj)
+var sHww4 = f("returnData", &pBoolean, nil, nil, kz, &eHww4)
+var sp32n = f("returnMetadata", &pBoolean, nil, nil, kz, &ep32n)
+var sil4s = s(&iil4s, &mil4s, nil, kT, &eil4s)
+var sQ3H1 = f("nextToken", &iwjht, nil, nil, ks, &eQ3H1)
+var s35oK = f("vectors", &iNomO, &mNomO, nil, kL, &e35oK)
+var sGEeI = s(&iGEeI, &mGEeI, nil, kT, &eGEeI)
+var sFubj = f("vectorBucketName", &iEUme, nil, nil, ks, &eFubj)
+var s2lvU = f("vectorBucketArn", &i2aU7, nil, nil, ks, &e2lvU)
+var shyVo = f("defaultIndexMode", &iDS5x, &mDS5x, nil, ke, &ehyVo)
+var sjdxx = s(&ijdxx, nil, nil, kT, &ejdxx)
+var sFHVE = s(&iFHVE, &mFHVE, nil, kT, &eFHVE)
+var sgGPT = f("vectorBucketName", &iEUme, nil, nil, ks, &egGPT)
+var svFLv = f("vectorBucketArn", &i2aU7, nil, nil, ks, &evFLv)
+var s0EUE = f("policy", &iv8o1, nil, nil, ks, &e0EUE)
+var sk537 = s(&ik537, nil, nil, kT, &ek537)
+var swp63 = s(&iwp63, &mwp63, nil, kT, &ewp63)
+var sXr6S = f("vectorBucketName", &iEUme, nil, nil, ks, &eXr6S)
+var sPLwV = f("indexName", &iv9iN, nil, nil, ks, &ePLwV)
+var sjQGD = f("indexArn", &ieP8v, nil, nil, ks, &ejQGD)
+var s8oTj = f("vectors", &iR33x, &mR33x, nil, kL, &e8oTj)
+var sAmjT = s(&iAmjT, nil, nil, kT, &eAmjT)
+var sLIc9 = s(&iLIc9, &mLIc9, nil, kT, &eLIc9)
+var s1dNB = f("vectorBucketName", &iEUme, nil, nil, ks, &e1dNB)
+var syuIw = f("indexName", &iv9iN, nil, nil, ks, &eyuIw)
+var sIZ8R = f("indexArn", &ieP8v, nil, nil, ks, &eIZ8R)
+var sEhon = f("topK", &is5Sz, nil, nil, ki, &eEhon)
+var sR3P0 = f("queryVector", &imFa6, &mmFa6, nil, kU, &eR3P0)
+var s5MUf = f("filter", &pDocument, nil, nil, kd, &e5MUf)
+var s57sC = f("queryMode", &iDS5x, &mDS5x, nil, ke, &e57sC)
+var sukqG = f("returnMetadata", &pBoolean, nil, nil, kz, &eukqG)
+var sOI6Y = f("returnDistance", &pBoolean, nil, nil, kz, &eOI6Y)
+var svmIs = f("queryTexts", &iJaDF, &mJaDF, nil, kL, &evmIs)
+var sJMYl = f("returnScores", &pBoolean, nil, nil, kz, &eJMYl)
+var saxN4 = f("nextToken", &ihVjy, nil, nil, ks, &eaxN4)
+var sqmbh = s(&iqmbh, &mqmbh, nil, kT, &eqmbh)
+var sYOsE = f("vectors", &ictug, &mctug, nil, kL, &eYOsE)
+var sXib0 = f("distanceMetric", &iBZZp, &mBZZp, nil, ke, &eXib0)
+var seOAi = f("nextToken", &ihVjy, nil, nil, ks, &eeOAi)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &iOvvl, nil, &t35, ks, &esAPj)
+var sYvO8 = f("tags", &iKRKN, &mKRKN, nil, kM, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &iOvvl, nil, &t35, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t36, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var siD9q = s(&iiD9q, &miD9q, nil, kT, &eiD9q)
+var s3guD = f("vectorBucketName", &iEUme, nil, nil, ks, &e3guD)
+var scRUi = f("indexName", &iv9iN, nil, nil, ks, &ecRUi)
+var sPrsu = f("indexArn", &ieP8v, nil, nil, ks, &ePrsu)
+var sljra = f("indexMode", &iDS5x, &mDS5x, nil, ke, &eljra)
+var sxYTj = s(&ixYTj, nil, nil, kT, &exYTj)
+var s6VDf = s(&i6VDf, &m6VDf, nil, kT, &e6VDf)
+var sNCKN = f("vectorBucketName", &iEUme, nil, nil, ks, &eNCKN)
+var szF0P = f("indexName", &iv9iN, nil, nil, ks, &ezF0P)
+var s7NlF = f("indexArn", &ieP8v, nil, nil, ks, &e7NlF)
+var sIdYA = f("add", &iHn2Y, &mHn2Y, nil, kT, &eIdYA)
+var smwsB = f("delete", &iTeeF, &mTeeF, nil, kT, &emwsB)
+var sQIcD = s(&iQIcD, &mQIcD, nil, kT, &eQIcD)
+var seKZQ = f("indexArn", &ieP8v, nil, nil, ks, &eeKZQ)
+
+var CreateIndex = &s9Wwg
+
+var CreateVectorBucket = &sRU5K
+
+var DeleteIndex = &scWTi
+
+var DeleteVectorBucket = &s2u4M
+
+var DeleteVectorBucketPolicy = &sjv5J
+
+var DeleteVectors = &sEVxo
+
+var GetIndex = &shCKr
+
+var GetVectorBucket = &ssOK0
+
+var GetVectorBucketPolicy = &stToi
+
+var GetVectors = &sCZup
+
+var ListIndexes = &sweCS
+
+var ListTagsForResource = &sM9Sf
+
+var ListVectorBuckets = &stVb1
+
+var ListVectors = &sNVxV
+
+var PutVectorBucketDefaultIndexMode = &s1w0F
+
+var PutVectorBucketPolicy = &suyVD
+
+var PutVectors = &s87vZ
+
+var QueryVectors = &sjUbM
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateIndexMode = &scCmL
+
+var UpdateMetadataConfiguration = &sAWEI
+
+var _S3Vectors = &sKTnr
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AnalyzerStatus = &s4xc0
+var AnalyzerStatus_ACTIVE = &szWXn
+var AnalyzerStatus_BUILDING = &sFcxQ
+
+var Bm25Score = &sPPGJ
+var Bm25Score_metadataKey = &sEAFg
+var Bm25Score_score = &sGezK
+
+var _Bm25ScoreList = &s4qT6
+var _Bm25ScoreList_member = &sN121
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var DataType = &sreV2
+var DataType_FLOAT32 = &sXtMq
+
+var _DeleteVectorsInputList = &sjShL
+var _DeleteVectorsInputList_member = &s4FL9
+
+var _Dimension = &sI8LL
+
+var DistanceMetric = &sBZZp
+var DistanceMetric_EUCLIDEAN = &sF8fF
+var DistanceMetric_COSINE = &sZuou
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_sseType = &sI6ot
+var EncryptionConfiguration_kmsKeyArn = &sHgXf
+
+var _ExceptionMessage = &s9iqi
+
+var _Float32VectorData = &sFC0D
+var _Float32VectorData_member = &s0nlu
+
+var GetOutputVector = &sPp0M
+var GetOutputVector_key = &sc2up
+var GetOutputVector_data = &sdz82
+var GetOutputVector_metadata = &suji5
+
+var _GetVectorsInputList = &sKso6
+var _GetVectorsInputList_member = &skrVf
+
+var _GetVectorsOutputList = &s6gyH
+var _GetVectorsOutputList_member = &siMTQ
+
+var Index = &sftNR
+var Index_vectorBucketName = &sAyxH
+var Index_indexName = &sCB0R
+var Index_indexArn = &sQCmi
+var Index_creationTime = &sQ5uh
+var Index_dataType = &snwdM
+var Index_dimension = &sDULo
+var Index_distanceMetric = &s6eno
+var Index_metadataConfiguration = &skHpx
+var Index_encryptionConfiguration = &sAd9J
+var Index_indexMode = &sco6E
+
+var _IndexArn = &seP8v
+
+var IndexMode = &sDS5x
+var IndexMode_CLASSIC = &sSEp3
+var IndexMode_ENHANCED = &s88Zk
+
+var _IndexName = &sv9iN
+
+var IndexSummary = &stLtk
+var IndexSummary_vectorBucketName = &sCEpB
+var IndexSummary_indexName = &s7RBx
+var IndexSummary_indexArn = &sZsK9
+var IndexSummary_creationTime = &sMJkX
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var KmsDisabledException = &sqKnQ
+var KmsDisabledException_message = &sElH7
+
+var KmsInvalidKeyUsageException = &sObQ7
+var KmsInvalidKeyUsageException_message = &s1BxE
+
+var KmsInvalidStateException = &sJJBL
+var KmsInvalidStateException_message = &sKTQb
+
+var _KmsKeyArn = &sNyb9
+
+var KmsNotFoundException = &shWxv
+var KmsNotFoundException_message = &scK5B
+
+var LanguageCode = &sKspc
+var LanguageCode_EN = &sFegL
+var LanguageCode_FR = &sLPHA
+var LanguageCode_ES = &sX1qi
+var LanguageCode_PT = &soBKq
+var LanguageCode_IT = &svB77
+var LanguageCode_DE = &sE8o8
+var LanguageCode_NL = &sjoBU
+var LanguageCode_ZH = &sIlBR
+var LanguageCode_JA = &sT5XQ
+var LanguageCode_KO = &sWXn1
+
+var _ListIndexesMaxResults = &srmtc
+
+var _ListIndexesNextToken = &s4xUs
+
+var _ListIndexesOutputList = &seaux
+var _ListIndexesOutputList_member = &sXtnG
+
+var _ListIndexesPrefix = &sngJb
+
+var ListOutputVector = &s58eQ
+var ListOutputVector_key = &sFfwP
+var ListOutputVector_data = &sf1vF
+var ListOutputVector_metadata = &skZE9
+
+var _ListVectorBucketsMaxResults = &s8Ojy
+
+var _ListVectorBucketsNextToken = &sC980
+
+var _ListVectorBucketsOutputList = &sRuJN
+var _ListVectorBucketsOutputList_member = &sM1cL
+
+var _ListVectorBucketsPrefix = &sEbhu
+
+var _ListVectorsMaxResults = &sducL
+
+var _ListVectorsNextToken = &swjht
+
+var _ListVectorsOutputList = &sNomO
+var _ListVectorsOutputList_member = &smzWw
+
+var _ListVectorsSegmentCount = &sd6uH
+
+var _ListVectorsSegmentIndex = &sAfH1
+
+var MetadataConfiguration = &sWvsj
+var MetadataConfiguration_nonFilterableMetadataKeys = &saj3v
+var MetadataConfiguration_textSearchConfigurations = &sZ04B
+
+var MetadataConfigurationAdd = &sHn2Y
+var MetadataConfigurationAdd_textSearchConfigurations = &scP5O
+
+var MetadataConfigurationDelete = &sTeeF
+var MetadataConfigurationDelete_textSearchConfigurations = &sLeZY
+
+var _MetadataKey = &sTL6s
+
+var _NonFilterableMetadataKeys = &sUnv4
+var _NonFilterableMetadataKeys_member = &sFZ84
+
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
+
+var PutInputVector = &s1jlZ
+var PutInputVector_key = &s60On
+var PutInputVector_data = &saQSV
+var PutInputVector_metadata = &sfDmb
+
+var _PutVectorsInputList = &sR33x
+var _PutVectorsInputList_member = &szo6N
+
+var QueryOutputVector = &sEq4k
+var QueryOutputVector_distance = &sjR6F
+var QueryOutputVector_scores = &sOK6H
+var QueryOutputVector_key = &sXVlZ
+var QueryOutputVector_metadata = &sm5r4
+
+var QueryScores = &sVHDo
+var QueryScores_fused = &sqwkx
+var QueryScores_bm25Scores = &sIj5q
+var QueryScores_vectorDistance = &sGzCl
+
+var QueryText = &snOgv
+var QueryText_text = &srYhB
+var QueryText_metadataKey = &slz7u
+
+var _QueryTextList = &sJaDF
+var _QueryTextList_member = &sC6KW
+
+var _QueryTextString = &sOdZp
+
+var _QueryVectorsNextToken = &shVjy
+
+var _QueryVectorsOutputList = &sctug
+var _QueryVectorsOutputList_member = &s3Hhg
+
+var RequestTimeoutException = &sZ02Y
+var RequestTimeoutException_message = &sJs8n
+
+var _ResourceARN = &sOvvl
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+
+var SseType = &sikMW
+var SseType_AES256 = &s2J3z
+var SseType_AWS_KMS = &s7AkO
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
+
+var _TagValue = &sH8rv
+
+var TextSearchConfiguration = &srwUg
+var TextSearchConfiguration_metadataKey = &srh2N
+var TextSearchConfiguration_language = &siHDF
+var TextSearchConfiguration_status = &sJpZF
+
+var TextSearchConfigurationKey = &sAciB
+var TextSearchConfigurationKey_metadataKey = &sPORW
+
+var _TextSearchConfigurationKeys = &sARno
+var _TextSearchConfigurationKeys_member = &sp9OA
+
+var _TextSearchConfigurations = &sb2kH
+var _TextSearchConfigurations_member = &shWvx
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_message = &sYs1K
+
+var _TopK = &ss5Sz
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_path = &sOi8Z
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var VectorBucket = &s3Ds6
+var VectorBucket_vectorBucketName = &s3FBe
+var VectorBucket_vectorBucketArn = &s7Orq
+var VectorBucket_creationTime = &sdBlZ
+var VectorBucket_encryptionConfiguration = &sLIkY
+var VectorBucket_defaultIndexMode = &sWdXy
+
+var _VectorBucketArn = &s2aU7
+
+var _VectorBucketName = &sEUme
+
+var _VectorBucketPolicy = &sv8o1
+
+var VectorBucketSummary = &s0vNn
+var VectorBucketSummary_vectorBucketName = &sYxlC
+var VectorBucketSummary_vectorBucketArn = &sfoie
+var VectorBucketSummary_creationTime = &sWK2D
+
+var VectorData = &smFa6
+var VectorData_float32 = &sx50w
+
+var _VectorKey = &sR475
+
+var _VectorMetadata = &suino
+
+var CreateIndexInput = &sxnpM
+var CreateIndexInput_vectorBucketName = &sZboj
+var CreateIndexInput_vectorBucketArn = &sE7Tr
+var CreateIndexInput_indexName = &sYgVE
+var CreateIndexInput_dataType = &sW1Tb
+var CreateIndexInput_dimension = &sfYJS
+var CreateIndexInput_distanceMetric = &sp0oR
+var CreateIndexInput_metadataConfiguration = &sMsDv
+var CreateIndexInput_encryptionConfiguration = &sxkpy
+var CreateIndexInput_tags = &srgfc
+
+var CreateIndexOutput = &smzvV
+var CreateIndexOutput_indexArn = &s0T1K
+
+var CreateVectorBucketInput = &sr3Hu
+var CreateVectorBucketInput_vectorBucketName = &sODVc
+var CreateVectorBucketInput_encryptionConfiguration = &s5z5l
+var CreateVectorBucketInput_tags = &syCk4
+
+var CreateVectorBucketOutput = &sh8jz
+var CreateVectorBucketOutput_vectorBucketArn = &scoX8
+
+var DeleteIndexInput = &sBiQd
+var DeleteIndexInput_vectorBucketName = &sfsJy
+var DeleteIndexInput_indexName = &slvEz
+var DeleteIndexInput_indexArn = &sCf40
+
+var DeleteIndexOutput = &s2RDk
+
+var DeleteVectorBucketInput = &sWq4Y
+var DeleteVectorBucketInput_vectorBucketName = &sTbq2
+var DeleteVectorBucketInput_vectorBucketArn = &sqJt5
+
+var DeleteVectorBucketOutput = &sgHlV
+
+var DeleteVectorBucketPolicyInput = &sIBNr
+var DeleteVectorBucketPolicyInput_vectorBucketName = &sbU9g
+var DeleteVectorBucketPolicyInput_vectorBucketArn = &sRUvX
+
+var DeleteVectorBucketPolicyOutput = &skVbK
+
+var DeleteVectorsInput = &sAVjn
+var DeleteVectorsInput_vectorBucketName = &slNlJ
+var DeleteVectorsInput_indexName = &sNmSq
+var DeleteVectorsInput_indexArn = &s6MM9
+var DeleteVectorsInput_keys = &sUwGm
+
+var DeleteVectorsOutput = &sZCCY
+
+var GetIndexInput = &sYtJ5
+var GetIndexInput_vectorBucketName = &s4rQX
+var GetIndexInput_indexName = &s9wMm
+var GetIndexInput_indexArn = &s6n6l
+
+var GetIndexOutput = &slxxt
+var GetIndexOutput_index = &sG4Ls
+
+var GetVectorBucketInput = &svXnI
+var GetVectorBucketInput_vectorBucketName = &spFIc
+var GetVectorBucketInput_vectorBucketArn = &sDaot
+
+var GetVectorBucketOutput = &sqQgN
+var GetVectorBucketOutput_vectorBucket = &soSaz
+
+var GetVectorBucketPolicyInput = &sl1ae
+var GetVectorBucketPolicyInput_vectorBucketName = &seSaU
+var GetVectorBucketPolicyInput_vectorBucketArn = &sFQte
+
+var GetVectorBucketPolicyOutput = &sSWMX
+var GetVectorBucketPolicyOutput_policy = &sAp7I
+
+var GetVectorsInput = &s8NMC
+var GetVectorsInput_vectorBucketName = &sE2WO
+var GetVectorsInput_indexName = &seaza
+var GetVectorsInput_indexArn = &sEm1m
+var GetVectorsInput_keys = &sWNpA
+var GetVectorsInput_returnData = &sv0iU
+var GetVectorsInput_returnMetadata = &sNbJN
+
+var GetVectorsOutput = &slVkO
+var GetVectorsOutput_vectors = &skZeh
+
+var ListIndexesInput = &sJxhE
+var ListIndexesInput_vectorBucketName = &s8ipt
+var ListIndexesInput_vectorBucketArn = &szH3V
+var ListIndexesInput_maxResults = &shhhH
+var ListIndexesInput_nextToken = &sBwrt
+var ListIndexesInput_prefix = &sIBkW
+
+var ListIndexesOutput = &skxNj
+var ListIndexesOutput_nextToken = &sDkNC
+var ListIndexesOutput_indexes = &spSVf
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var ListVectorBucketsInput = &silcz
+var ListVectorBucketsInput_maxResults = &sohhU
+var ListVectorBucketsInput_nextToken = &sWaIR
+var ListVectorBucketsInput_prefix = &sfeMb
+
+var ListVectorBucketsOutput = &syl39
+var ListVectorBucketsOutput_nextToken = &sc1I5
+var ListVectorBucketsOutput_vectorBuckets = &sjCt7
+
+var ListVectorsInput = &sV7YM
+var ListVectorsInput_vectorBucketName = &soJ5R
+var ListVectorsInput_indexName = &sC40u
+var ListVectorsInput_indexArn = &sE4I8
+var ListVectorsInput_maxResults = &sqYPZ
+var ListVectorsInput_nextToken = &sr8uJ
+var ListVectorsInput_segmentCount = &skdh9
+var ListVectorsInput_segmentIndex = &sOmLj
+var ListVectorsInput_returnData = &sHww4
+var ListVectorsInput_returnMetadata = &sp32n
+
+var ListVectorsOutput = &sil4s
+var ListVectorsOutput_nextToken = &sQ3H1
+var ListVectorsOutput_vectors = &s35oK
+
+var PutVectorBucketDefaultIndexModeInput = &sGEeI
+var PutVectorBucketDefaultIndexModeInput_vectorBucketName = &sFubj
+var PutVectorBucketDefaultIndexModeInput_vectorBucketArn = &s2lvU
+var PutVectorBucketDefaultIndexModeInput_defaultIndexMode = &shyVo
+
+var PutVectorBucketDefaultIndexModeOutput = &sjdxx
+
+var PutVectorBucketPolicyInput = &sFHVE
+var PutVectorBucketPolicyInput_vectorBucketName = &sgGPT
+var PutVectorBucketPolicyInput_vectorBucketArn = &svFLv
+var PutVectorBucketPolicyInput_policy = &s0EUE
+
+var PutVectorBucketPolicyOutput = &sk537
+
+var PutVectorsInput = &swp63
+var PutVectorsInput_vectorBucketName = &sXr6S
+var PutVectorsInput_indexName = &sPLwV
+var PutVectorsInput_indexArn = &sjQGD
+var PutVectorsInput_vectors = &s8oTj
+
+var PutVectorsOutput = &sAmjT
+
+var QueryVectorsInput = &sLIc9
+var QueryVectorsInput_vectorBucketName = &s1dNB
+var QueryVectorsInput_indexName = &syuIw
+var QueryVectorsInput_indexArn = &sIZ8R
+var QueryVectorsInput_topK = &sEhon
+var QueryVectorsInput_queryVector = &sR3P0
+var QueryVectorsInput_filter = &s5MUf
+var QueryVectorsInput_queryMode = &s57sC
+var QueryVectorsInput_returnMetadata = &sukqG
+var QueryVectorsInput_returnDistance = &sOI6Y
+var QueryVectorsInput_queryTexts = &svmIs
+var QueryVectorsInput_returnScores = &sJMYl
+var QueryVectorsInput_nextToken = &saxN4
+
+var QueryVectorsOutput = &sqmbh
+var QueryVectorsOutput_vectors = &sYOsE
+var QueryVectorsOutput_distanceMetric = &sXib0
+var QueryVectorsOutput_nextToken = &seOAi
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateIndexModeInput = &siD9q
+var UpdateIndexModeInput_vectorBucketName = &s3guD
+var UpdateIndexModeInput_indexName = &scRUi
+var UpdateIndexModeInput_indexArn = &sPrsu
+var UpdateIndexModeInput_indexMode = &sljra
+
+var UpdateIndexModeOutput = &sxYTj
+
+var UpdateMetadataConfigurationInput = &s6VDf
+var UpdateMetadataConfigurationInput_vectorBucketName = &sNCKN
+var UpdateMetadataConfigurationInput_indexName = &szF0P
+var UpdateMetadataConfigurationInput_indexArn = &s7NlF
+var UpdateMetadataConfigurationInput_add = &sIdYA
+var UpdateMetadataConfigurationInput_delete = &smwsB
+
+var UpdateMetadataConfigurationOutput = &sQIcD
+var UpdateMetadataConfigurationOutput_indexArn = &seKZQ
+
+var S3Vectors = &smithy.ServiceSchema{Schema: &sKTnr, Version: "2025-07-15"}

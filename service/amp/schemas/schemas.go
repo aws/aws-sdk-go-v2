@@ -7,2739 +7,2372 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateAlertManagerDefinition                                        smithy.SchemaExtensions
-	eCreateAnomalyDetector                                               smithy.SchemaExtensions
-	eCreateLoggingConfiguration                                          smithy.SchemaExtensions
-	eCreateQueryLoggingConfiguration                                     smithy.SchemaExtensions
-	eCreateRuleGroupsNamespace                                           smithy.SchemaExtensions
-	eCreateScraper                                                       smithy.SchemaExtensions
-	eCreateWorkspace                                                     smithy.SchemaExtensions
-	eDeleteAlertManagerDefinition                                        smithy.SchemaExtensions
-	eDeleteAnomalyDetector                                               smithy.SchemaExtensions
-	eDeleteLoggingConfiguration                                          smithy.SchemaExtensions
-	eDeleteQueryLoggingConfiguration                                     smithy.SchemaExtensions
-	eDeleteResourcePolicy                                                smithy.SchemaExtensions
-	eDeleteRuleGroupsNamespace                                           smithy.SchemaExtensions
-	eDeleteScraper                                                       smithy.SchemaExtensions
-	eDeleteScraperLoggingConfiguration                                   smithy.SchemaExtensions
-	eDeleteWorkspace                                                     smithy.SchemaExtensions
-	eDescribeAlertManagerDefinition                                      smithy.SchemaExtensions
-	eDescribeAnomalyDetector                                             smithy.SchemaExtensions
-	eDescribeLoggingConfiguration                                        smithy.SchemaExtensions
-	eDescribeQueryLoggingConfiguration                                   smithy.SchemaExtensions
-	eDescribeResourcePolicy                                              smithy.SchemaExtensions
-	eDescribeRuleGroupsNamespace                                         smithy.SchemaExtensions
-	eDescribeScraper                                                     smithy.SchemaExtensions
-	eDescribeScraperLoggingConfiguration                                 smithy.SchemaExtensions
-	eDescribeWorkspace                                                   smithy.SchemaExtensions
-	eDescribeWorkspaceConfiguration                                      smithy.SchemaExtensions
-	eGetDefaultScraperConfiguration                                      smithy.SchemaExtensions
-	eListAnomalyDetectors                                                smithy.SchemaExtensions
-	eListRuleGroupsNamespaces                                            smithy.SchemaExtensions
-	eListScrapers                                                        smithy.SchemaExtensions
-	eListTagsForResource                                                 smithy.SchemaExtensions
-	eListWorkspaces                                                      smithy.SchemaExtensions
-	ePutAlertManagerDefinition                                           smithy.SchemaExtensions
-	ePutAnomalyDetector                                                  smithy.SchemaExtensions
-	ePutResourcePolicy                                                   smithy.SchemaExtensions
-	ePutRuleGroupsNamespace                                              smithy.SchemaExtensions
-	eTagResource                                                         smithy.SchemaExtensions
-	eUntagResource                                                       smithy.SchemaExtensions
-	eUpdateLoggingConfiguration                                          smithy.SchemaExtensions
-	eUpdateQueryLoggingConfiguration                                     smithy.SchemaExtensions
-	eUpdateScraper                                                       smithy.SchemaExtensions
-	eUpdateScraperLoggingConfiguration                                   smithy.SchemaExtensions
-	eUpdateWorkspaceAlias                                                smithy.SchemaExtensions
-	eUpdateWorkspaceConfiguration                                        smithy.SchemaExtensions
-	e_AmazonPrometheusService                                            smithy.SchemaExtensions
-	eAccessDeniedException                                               smithy.SchemaExtensions
-	eAccessDeniedException_message                                       smithy.SchemaExtensions
-	e_AlertManagerDefinitionData                                         smithy.SchemaExtensions
-	eAlertManagerDefinitionDescription                                   smithy.SchemaExtensions
-	eAlertManagerDefinitionDescription_status                            smithy.SchemaExtensions
-	eAlertManagerDefinitionDescription_data                              smithy.SchemaExtensions
-	eAlertManagerDefinitionDescription_createdAt                         smithy.SchemaExtensions
-	eAlertManagerDefinitionDescription_modifiedAt                        smithy.SchemaExtensions
-	eAlertManagerDefinitionStatus                                        smithy.SchemaExtensions
-	eAlertManagerDefinitionStatus_statusCode                             smithy.SchemaExtensions
-	eAlertManagerDefinitionStatus_statusReason                           smithy.SchemaExtensions
-	e_AlertManagerDefinitionStatusCode                                   smithy.SchemaExtensions
-	eAmpConfiguration                                                    smithy.SchemaExtensions
-	eAmpConfiguration_workspaceArn                                       smithy.SchemaExtensions
-	e_AnomalyDetectorAlias                                               smithy.SchemaExtensions
-	e_AnomalyDetectorArn                                                 smithy.SchemaExtensions
-	eAnomalyDetectorConfiguration                                        smithy.SchemaExtensions
-	eAnomalyDetectorConfiguration_randomCutForest                        smithy.SchemaExtensions
-	eAnomalyDetectorDescription                                          smithy.SchemaExtensions
-	eAnomalyDetectorDescription_arn                                      smithy.SchemaExtensions
-	eAnomalyDetectorDescription_anomalyDetectorId                        smithy.SchemaExtensions
-	eAnomalyDetectorDescription_alias                                    smithy.SchemaExtensions
-	eAnomalyDetectorDescription_evaluationIntervalInSeconds              smithy.SchemaExtensions
-	eAnomalyDetectorDescription_missingDataAction                        smithy.SchemaExtensions
-	eAnomalyDetectorDescription_configuration                            smithy.SchemaExtensions
-	eAnomalyDetectorDescription_labels                                   smithy.SchemaExtensions
-	eAnomalyDetectorDescription_status                                   smithy.SchemaExtensions
-	eAnomalyDetectorDescription_createdAt                                smithy.SchemaExtensions
-	eAnomalyDetectorDescription_modifiedAt                               smithy.SchemaExtensions
-	eAnomalyDetectorDescription_tags                                     smithy.SchemaExtensions
-	e_AnomalyDetectorEvaluationInterval                                  smithy.SchemaExtensions
-	e_AnomalyDetectorId                                                  smithy.SchemaExtensions
-	eAnomalyDetectorMissingDataAction                                    smithy.SchemaExtensions
-	eAnomalyDetectorMissingDataAction_markAsAnomaly                      smithy.SchemaExtensions
-	eAnomalyDetectorMissingDataAction_skip                               smithy.SchemaExtensions
-	eAnomalyDetectorStatus                                               smithy.SchemaExtensions
-	eAnomalyDetectorStatus_statusCode                                    smithy.SchemaExtensions
-	eAnomalyDetectorStatus_statusReason                                  smithy.SchemaExtensions
-	eAnomalyDetectorStatusCode                                           smithy.SchemaExtensions
-	eAnomalyDetectorStatusCode_CREATING                                  smithy.SchemaExtensions
-	eAnomalyDetectorStatusCode_ACTIVE                                    smithy.SchemaExtensions
-	eAnomalyDetectorStatusCode_UPDATING                                  smithy.SchemaExtensions
-	eAnomalyDetectorStatusCode_DELETING                                  smithy.SchemaExtensions
-	eAnomalyDetectorStatusCode_CREATION_FAILED                           smithy.SchemaExtensions
-	eAnomalyDetectorStatusCode_UPDATE_FAILED                             smithy.SchemaExtensions
-	eAnomalyDetectorStatusCode_DELETION_FAILED                           smithy.SchemaExtensions
-	eAnomalyDetectorSummary                                              smithy.SchemaExtensions
-	eAnomalyDetectorSummary_arn                                          smithy.SchemaExtensions
-	eAnomalyDetectorSummary_anomalyDetectorId                            smithy.SchemaExtensions
-	eAnomalyDetectorSummary_alias                                        smithy.SchemaExtensions
-	eAnomalyDetectorSummary_status                                       smithy.SchemaExtensions
-	eAnomalyDetectorSummary_createdAt                                    smithy.SchemaExtensions
-	eAnomalyDetectorSummary_modifiedAt                                   smithy.SchemaExtensions
-	eAnomalyDetectorSummary_tags                                         smithy.SchemaExtensions
-	e_AnomalyDetectorSummaryList                                         smithy.SchemaExtensions
-	e_AnomalyDetectorSummaryList_member                                  smithy.SchemaExtensions
-	eCloudWatchConfiguration                                             smithy.SchemaExtensions
-	eCloudWatchConfiguration_datasetArn                                  smithy.SchemaExtensions
-	e_CloudWatchDatasetArn                                               smithy.SchemaExtensions
-	eCloudWatchLogDestination                                            smithy.SchemaExtensions
-	eCloudWatchLogDestination_logGroupArn                                smithy.SchemaExtensions
-	e_ClusterArn                                                         smithy.SchemaExtensions
-	eComponentConfig                                                     smithy.SchemaExtensions
-	eComponentConfig_options                                             smithy.SchemaExtensions
-	eConflictException                                                   smithy.SchemaExtensions
-	eConflictException_message                                           smithy.SchemaExtensions
-	eConflictException_resourceId                                        smithy.SchemaExtensions
-	eConflictException_resourceType                                      smithy.SchemaExtensions
-	eDestination                                                         smithy.SchemaExtensions
-	eDestination_ampConfiguration                                        smithy.SchemaExtensions
-	eDestination_cloudWatchConfiguration                                 smithy.SchemaExtensions
-	eEksConfiguration                                                    smithy.SchemaExtensions
-	eEksConfiguration_clusterArn                                         smithy.SchemaExtensions
-	eEksConfiguration_securityGroupIds                                   smithy.SchemaExtensions
-	eEksConfiguration_subnetIds                                          smithy.SchemaExtensions
-	eExporterConfiguration                                               smithy.SchemaExtensions
-	eExporterConfiguration_openSearchConfiguration                       smithy.SchemaExtensions
-	eExporterConfiguration_kafkaConfiguration                            smithy.SchemaExtensions
-	e_ExporterList                                                       smithy.SchemaExtensions
-	e_ExporterList_member                                                smithy.SchemaExtensions
-	e_FilterKey                                                          smithy.SchemaExtensions
-	e_FilterValue                                                        smithy.SchemaExtensions
-	e_FilterValues                                                       smithy.SchemaExtensions
-	e_FilterValues_member                                                smithy.SchemaExtensions
-	e_IamRoleArn                                                         smithy.SchemaExtensions
-	e_IdempotencyToken                                                   smithy.SchemaExtensions
-	eIgnoreNearExpected                                                  smithy.SchemaExtensions
-	eIgnoreNearExpected_amount                                           smithy.SchemaExtensions
-	eIgnoreNearExpected_ratio                                            smithy.SchemaExtensions
-	eInternalServerException                                             smithy.SchemaExtensions
-	eInternalServerException_message                                     smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                           smithy.SchemaExtensions
-	eKafkaExporterConfiguration                                          smithy.SchemaExtensions
-	eKafkaExporterConfiguration_clusterArn                               smithy.SchemaExtensions
-	eKafkaExporterConfiguration_topicFilter                              smithy.SchemaExtensions
-	eKafkaExporterConfiguration_consumerGroupFilter                      smithy.SchemaExtensions
-	e_KafkaExporterFilter                                                smithy.SchemaExtensions
-	e_KmsKeyArn                                                          smithy.SchemaExtensions
-	e_LabelName                                                          smithy.SchemaExtensions
-	e_LabelSet                                                           smithy.SchemaExtensions
-	e_LabelSet_key                                                       smithy.SchemaExtensions
-	e_LabelSet_value                                                     smithy.SchemaExtensions
-	e_LabelValue                                                         smithy.SchemaExtensions
-	eLimitsPerLabelSet                                                   smithy.SchemaExtensions
-	eLimitsPerLabelSet_limits                                            smithy.SchemaExtensions
-	eLimitsPerLabelSet_labelSet                                          smithy.SchemaExtensions
-	eLimitsPerLabelSetEntry                                              smithy.SchemaExtensions
-	eLimitsPerLabelSetEntry_maxSeries                                    smithy.SchemaExtensions
-	e_LimitsPerLabelSetList                                              smithy.SchemaExtensions
-	e_LimitsPerLabelSetList_member                                       smithy.SchemaExtensions
-	eLoggingConfigurationMetadata                                        smithy.SchemaExtensions
-	eLoggingConfigurationMetadata_status                                 smithy.SchemaExtensions
-	eLoggingConfigurationMetadata_workspace                              smithy.SchemaExtensions
-	eLoggingConfigurationMetadata_logGroupArn                            smithy.SchemaExtensions
-	eLoggingConfigurationMetadata_createdAt                              smithy.SchemaExtensions
-	eLoggingConfigurationMetadata_modifiedAt                             smithy.SchemaExtensions
-	eLoggingConfigurationStatus                                          smithy.SchemaExtensions
-	eLoggingConfigurationStatus_statusCode                               smithy.SchemaExtensions
-	eLoggingConfigurationStatus_statusReason                             smithy.SchemaExtensions
-	e_LoggingConfigurationStatusCode                                     smithy.SchemaExtensions
-	eLoggingDestination                                                  smithy.SchemaExtensions
-	eLoggingDestination_cloudWatchLogs                                   smithy.SchemaExtensions
-	eLoggingDestination_filters                                          smithy.SchemaExtensions
-	e_LoggingDestinations                                                smithy.SchemaExtensions
-	e_LoggingDestinations_member                                         smithy.SchemaExtensions
-	eLoggingFilter                                                       smithy.SchemaExtensions
-	eLoggingFilter_qspThreshold                                          smithy.SchemaExtensions
-	e_LogGroupArn                                                        smithy.SchemaExtensions
-	e_MskClusterArn                                                      smithy.SchemaExtensions
-	e_OpenSearchDomainArn                                                smithy.SchemaExtensions
-	eOpenSearchExporterConfiguration                                     smithy.SchemaExtensions
-	eOpenSearchExporterConfiguration_domainArn                           smithy.SchemaExtensions
-	e_PaginationToken                                                    smithy.SchemaExtensions
-	e_PrometheusMetricLabelKey                                           smithy.SchemaExtensions
-	e_PrometheusMetricLabelMap                                           smithy.SchemaExtensions
-	e_PrometheusMetricLabelMap_key                                       smithy.SchemaExtensions
-	e_PrometheusMetricLabelMap_value                                     smithy.SchemaExtensions
-	e_PrometheusMetricLabelValue                                         smithy.SchemaExtensions
-	eQueryLoggingConfigurationMetadata                                   smithy.SchemaExtensions
-	eQueryLoggingConfigurationMetadata_status                            smithy.SchemaExtensions
-	eQueryLoggingConfigurationMetadata_workspace                         smithy.SchemaExtensions
-	eQueryLoggingConfigurationMetadata_destinations                      smithy.SchemaExtensions
-	eQueryLoggingConfigurationMetadata_createdAt                         smithy.SchemaExtensions
-	eQueryLoggingConfigurationMetadata_modifiedAt                        smithy.SchemaExtensions
-	eQueryLoggingConfigurationStatus                                     smithy.SchemaExtensions
-	eQueryLoggingConfigurationStatus_statusCode                          smithy.SchemaExtensions
-	eQueryLoggingConfigurationStatus_statusReason                        smithy.SchemaExtensions
-	e_QueryLoggingConfigurationStatusCode                                smithy.SchemaExtensions
-	eRandomCutForestConfiguration                                        smithy.SchemaExtensions
-	eRandomCutForestConfiguration_query                                  smithy.SchemaExtensions
-	eRandomCutForestConfiguration_shingleSize                            smithy.SchemaExtensions
-	eRandomCutForestConfiguration_sampleSize                             smithy.SchemaExtensions
-	eRandomCutForestConfiguration_ignoreNearExpectedFromAbove            smithy.SchemaExtensions
-	eRandomCutForestConfiguration_ignoreNearExpectedFromBelow            smithy.SchemaExtensions
-	e_RandomCutForestQuery                                               smithy.SchemaExtensions
-	eResourceNotFoundException                                           smithy.SchemaExtensions
-	eResourceNotFoundException_message                                   smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                              smithy.SchemaExtensions
-	eRoleConfiguration                                                   smithy.SchemaExtensions
-	eRoleConfiguration_sourceRoleArn                                     smithy.SchemaExtensions
-	eRoleConfiguration_targetRoleArn                                     smithy.SchemaExtensions
-	e_RuleGroupsNamespaceArn                                             smithy.SchemaExtensions
-	e_RuleGroupsNamespaceData                                            smithy.SchemaExtensions
-	eRuleGroupsNamespaceDescription                                      smithy.SchemaExtensions
-	eRuleGroupsNamespaceDescription_arn                                  smithy.SchemaExtensions
-	eRuleGroupsNamespaceDescription_name                                 smithy.SchemaExtensions
-	eRuleGroupsNamespaceDescription_status                               smithy.SchemaExtensions
-	eRuleGroupsNamespaceDescription_data                                 smithy.SchemaExtensions
-	eRuleGroupsNamespaceDescription_createdAt                            smithy.SchemaExtensions
-	eRuleGroupsNamespaceDescription_modifiedAt                           smithy.SchemaExtensions
-	eRuleGroupsNamespaceDescription_tags                                 smithy.SchemaExtensions
-	e_RuleGroupsNamespaceName                                            smithy.SchemaExtensions
-	eRuleGroupsNamespaceStatus                                           smithy.SchemaExtensions
-	eRuleGroupsNamespaceStatus_statusCode                                smithy.SchemaExtensions
-	eRuleGroupsNamespaceStatus_statusReason                              smithy.SchemaExtensions
-	e_RuleGroupsNamespaceStatusCode                                      smithy.SchemaExtensions
-	eRuleGroupsNamespaceSummary                                          smithy.SchemaExtensions
-	eRuleGroupsNamespaceSummary_arn                                      smithy.SchemaExtensions
-	eRuleGroupsNamespaceSummary_name                                     smithy.SchemaExtensions
-	eRuleGroupsNamespaceSummary_status                                   smithy.SchemaExtensions
-	eRuleGroupsNamespaceSummary_createdAt                                smithy.SchemaExtensions
-	eRuleGroupsNamespaceSummary_modifiedAt                               smithy.SchemaExtensions
-	eRuleGroupsNamespaceSummary_tags                                     smithy.SchemaExtensions
-	e_RuleGroupsNamespaceSummaryList                                     smithy.SchemaExtensions
-	e_RuleGroupsNamespaceSummaryList_member                              smithy.SchemaExtensions
-	eScrapeConfiguration                                                 smithy.SchemaExtensions
-	eScrapeConfiguration_configurationBlob                               smithy.SchemaExtensions
-	e_ScraperAlias                                                       smithy.SchemaExtensions
-	e_ScraperArn                                                         smithy.SchemaExtensions
-	eScraperComponent                                                    smithy.SchemaExtensions
-	eScraperComponent_type                                               smithy.SchemaExtensions
-	eScraperComponent_config                                             smithy.SchemaExtensions
-	e_ScraperComponents                                                  smithy.SchemaExtensions
-	e_ScraperComponents_member                                           smithy.SchemaExtensions
-	e_ScraperComponentType                                               smithy.SchemaExtensions
-	eScraperDescription                                                  smithy.SchemaExtensions
-	eScraperDescription_alias                                            smithy.SchemaExtensions
-	eScraperDescription_scraperId                                        smithy.SchemaExtensions
-	eScraperDescription_arn                                              smithy.SchemaExtensions
-	eScraperDescription_roleArn                                          smithy.SchemaExtensions
-	eScraperDescription_status                                           smithy.SchemaExtensions
-	eScraperDescription_createdAt                                        smithy.SchemaExtensions
-	eScraperDescription_lastModifiedAt                                   smithy.SchemaExtensions
-	eScraperDescription_tags                                             smithy.SchemaExtensions
-	eScraperDescription_statusReason                                     smithy.SchemaExtensions
-	eScraperDescription_scrapeConfiguration                              smithy.SchemaExtensions
-	eScraperDescription_source                                           smithy.SchemaExtensions
-	eScraperDescription_destination                                      smithy.SchemaExtensions
-	eScraperDescription_roleConfiguration                                smithy.SchemaExtensions
-	eScraperDescription_exporters                                        smithy.SchemaExtensions
-	e_ScraperFilters                                                     smithy.SchemaExtensions
-	e_ScraperFilters_key                                                 smithy.SchemaExtensions
-	e_ScraperFilters_value                                               smithy.SchemaExtensions
-	e_ScraperId                                                          smithy.SchemaExtensions
-	eScraperLoggingConfigurationStatus                                   smithy.SchemaExtensions
-	eScraperLoggingConfigurationStatus_statusCode                        smithy.SchemaExtensions
-	eScraperLoggingConfigurationStatus_statusReason                      smithy.SchemaExtensions
-	e_ScraperLoggingConfigurationStatusCode                              smithy.SchemaExtensions
-	eScraperLoggingDestination                                           smithy.SchemaExtensions
-	eScraperLoggingDestination_cloudWatchLogs                            smithy.SchemaExtensions
-	eScraperStatus                                                       smithy.SchemaExtensions
-	eScraperStatus_statusCode                                            smithy.SchemaExtensions
-	e_ScraperStatusCode                                                  smithy.SchemaExtensions
-	eScraperSummary                                                      smithy.SchemaExtensions
-	eScraperSummary_alias                                                smithy.SchemaExtensions
-	eScraperSummary_scraperId                                            smithy.SchemaExtensions
-	eScraperSummary_arn                                                  smithy.SchemaExtensions
-	eScraperSummary_roleArn                                              smithy.SchemaExtensions
-	eScraperSummary_status                                               smithy.SchemaExtensions
-	eScraperSummary_createdAt                                            smithy.SchemaExtensions
-	eScraperSummary_lastModifiedAt                                       smithy.SchemaExtensions
-	eScraperSummary_tags                                                 smithy.SchemaExtensions
-	eScraperSummary_statusReason                                         smithy.SchemaExtensions
-	eScraperSummary_source                                               smithy.SchemaExtensions
-	eScraperSummary_destination                                          smithy.SchemaExtensions
-	eScraperSummary_roleConfiguration                                    smithy.SchemaExtensions
-	eScraperSummary_exporters                                            smithy.SchemaExtensions
-	e_ScraperSummaryList                                                 smithy.SchemaExtensions
-	e_ScraperSummaryList_member                                          smithy.SchemaExtensions
-	e_SecurityGroupId                                                    smithy.SchemaExtensions
-	e_SecurityGroupIds                                                   smithy.SchemaExtensions
-	e_SecurityGroupIds_member                                            smithy.SchemaExtensions
-	eServiceQuotaExceededException                                       smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                               smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                            smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                          smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                           smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                             smithy.SchemaExtensions
-	eSource                                                              smithy.SchemaExtensions
-	eSource_eksConfiguration                                             smithy.SchemaExtensions
-	eSource_vpcConfiguration                                             smithy.SchemaExtensions
-	e_StatusReason                                                       smithy.SchemaExtensions
-	e_StringMap                                                          smithy.SchemaExtensions
-	e_StringMap_key                                                      smithy.SchemaExtensions
-	e_StringMap_value                                                    smithy.SchemaExtensions
-	e_SubnetId                                                           smithy.SchemaExtensions
-	e_SubnetIds                                                          smithy.SchemaExtensions
-	e_SubnetIds_member                                                   smithy.SchemaExtensions
-	e_TagKey                                                             smithy.SchemaExtensions
-	e_TagKeys                                                            smithy.SchemaExtensions
-	e_TagKeys_member                                                     smithy.SchemaExtensions
-	e_TagMap                                                             smithy.SchemaExtensions
-	e_TagMap_key                                                         smithy.SchemaExtensions
-	e_TagMap_value                                                       smithy.SchemaExtensions
-	e_TagValue                                                           smithy.SchemaExtensions
-	eThrottlingException                                                 smithy.SchemaExtensions
-	eThrottlingException_message                                         smithy.SchemaExtensions
-	eThrottlingException_serviceCode                                     smithy.SchemaExtensions
-	eThrottlingException_quotaCode                                       smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                               smithy.SchemaExtensions
-	e_Uri                                                                smithy.SchemaExtensions
-	eValidationException                                                 smithy.SchemaExtensions
-	eValidationException_message                                         smithy.SchemaExtensions
-	eValidationException_reason                                          smithy.SchemaExtensions
-	eValidationException_fieldList                                       smithy.SchemaExtensions
-	eValidationExceptionField                                            smithy.SchemaExtensions
-	eValidationExceptionField_name                                       smithy.SchemaExtensions
-	eValidationExceptionField_message                                    smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                       smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                smithy.SchemaExtensions
-	e_ValidationExceptionReason                                          smithy.SchemaExtensions
-	eVpcConfiguration                                                    smithy.SchemaExtensions
-	eVpcConfiguration_securityGroupIds                                   smithy.SchemaExtensions
-	eVpcConfiguration_subnetIds                                          smithy.SchemaExtensions
-	e_WorkspaceAlias                                                     smithy.SchemaExtensions
-	e_WorkspaceArn                                                       smithy.SchemaExtensions
-	eWorkspaceConfigurationDescription                                   smithy.SchemaExtensions
-	eWorkspaceConfigurationDescription_status                            smithy.SchemaExtensions
-	eWorkspaceConfigurationDescription_limitsPerLabelSet                 smithy.SchemaExtensions
-	eWorkspaceConfigurationDescription_retentionPeriodInDays             smithy.SchemaExtensions
-	eWorkspaceConfigurationDescription_outOfOrderTimeWindowInSeconds     smithy.SchemaExtensions
-	eWorkspaceConfigurationDescription_ruleQueryOffsetInSeconds          smithy.SchemaExtensions
-	eWorkspaceConfigurationStatus                                        smithy.SchemaExtensions
-	eWorkspaceConfigurationStatus_statusCode                             smithy.SchemaExtensions
-	eWorkspaceConfigurationStatus_statusReason                           smithy.SchemaExtensions
-	e_WorkspaceConfigurationStatusCode                                   smithy.SchemaExtensions
-	eWorkspaceDescription                                                smithy.SchemaExtensions
-	eWorkspaceDescription_workspaceId                                    smithy.SchemaExtensions
-	eWorkspaceDescription_alias                                          smithy.SchemaExtensions
-	eWorkspaceDescription_arn                                            smithy.SchemaExtensions
-	eWorkspaceDescription_status                                         smithy.SchemaExtensions
-	eWorkspaceDescription_prometheusEndpoint                             smithy.SchemaExtensions
-	eWorkspaceDescription_createdAt                                      smithy.SchemaExtensions
-	eWorkspaceDescription_tags                                           smithy.SchemaExtensions
-	eWorkspaceDescription_kmsKeyArn                                      smithy.SchemaExtensions
-	e_WorkspaceId                                                        smithy.SchemaExtensions
-	e_WorkspacePolicyStatusCode                                          smithy.SchemaExtensions
-	eWorkspaceStatus                                                     smithy.SchemaExtensions
-	eWorkspaceStatus_statusCode                                          smithy.SchemaExtensions
-	e_WorkspaceStatusCode                                                smithy.SchemaExtensions
-	eWorkspaceSummary                                                    smithy.SchemaExtensions
-	eWorkspaceSummary_workspaceId                                        smithy.SchemaExtensions
-	eWorkspaceSummary_alias                                              smithy.SchemaExtensions
-	eWorkspaceSummary_arn                                                smithy.SchemaExtensions
-	eWorkspaceSummary_status                                             smithy.SchemaExtensions
-	eWorkspaceSummary_createdAt                                          smithy.SchemaExtensions
-	eWorkspaceSummary_tags                                               smithy.SchemaExtensions
-	eWorkspaceSummary_kmsKeyArn                                          smithy.SchemaExtensions
-	e_WorkspaceSummaryList                                               smithy.SchemaExtensions
-	e_WorkspaceSummaryList_member                                        smithy.SchemaExtensions
-	eCreateAlertManagerDefinitionRequest                                 smithy.SchemaExtensions
-	eCreateAlertManagerDefinitionRequest_workspaceId                     smithy.SchemaExtensions
-	eCreateAlertManagerDefinitionRequest_data                            smithy.SchemaExtensions
-	eCreateAlertManagerDefinitionRequest_clientToken                     smithy.SchemaExtensions
-	eCreateAlertManagerDefinitionResponse                                smithy.SchemaExtensions
-	eCreateAlertManagerDefinitionResponse_status                         smithy.SchemaExtensions
-	eCreateAnomalyDetectorRequest                                        smithy.SchemaExtensions
-	eCreateAnomalyDetectorRequest_workspaceId                            smithy.SchemaExtensions
-	eCreateAnomalyDetectorRequest_alias                                  smithy.SchemaExtensions
-	eCreateAnomalyDetectorRequest_evaluationIntervalInSeconds            smithy.SchemaExtensions
-	eCreateAnomalyDetectorRequest_missingDataAction                      smithy.SchemaExtensions
-	eCreateAnomalyDetectorRequest_configuration                          smithy.SchemaExtensions
-	eCreateAnomalyDetectorRequest_labels                                 smithy.SchemaExtensions
-	eCreateAnomalyDetectorRequest_clientToken                            smithy.SchemaExtensions
-	eCreateAnomalyDetectorRequest_tags                                   smithy.SchemaExtensions
-	eCreateAnomalyDetectorResponse                                       smithy.SchemaExtensions
-	eCreateAnomalyDetectorResponse_anomalyDetectorId                     smithy.SchemaExtensions
-	eCreateAnomalyDetectorResponse_arn                                   smithy.SchemaExtensions
-	eCreateAnomalyDetectorResponse_status                                smithy.SchemaExtensions
-	eCreateAnomalyDetectorResponse_tags                                  smithy.SchemaExtensions
-	eCreateLoggingConfigurationRequest                                   smithy.SchemaExtensions
-	eCreateLoggingConfigurationRequest_workspaceId                       smithy.SchemaExtensions
-	eCreateLoggingConfigurationRequest_logGroupArn                       smithy.SchemaExtensions
-	eCreateLoggingConfigurationRequest_clientToken                       smithy.SchemaExtensions
-	eCreateLoggingConfigurationResponse                                  smithy.SchemaExtensions
-	eCreateLoggingConfigurationResponse_status                           smithy.SchemaExtensions
-	eCreateQueryLoggingConfigurationRequest                              smithy.SchemaExtensions
-	eCreateQueryLoggingConfigurationRequest_workspaceId                  smithy.SchemaExtensions
-	eCreateQueryLoggingConfigurationRequest_destinations                 smithy.SchemaExtensions
-	eCreateQueryLoggingConfigurationRequest_clientToken                  smithy.SchemaExtensions
-	eCreateQueryLoggingConfigurationResponse                             smithy.SchemaExtensions
-	eCreateQueryLoggingConfigurationResponse_status                      smithy.SchemaExtensions
-	eCreateRuleGroupsNamespaceRequest                                    smithy.SchemaExtensions
-	eCreateRuleGroupsNamespaceRequest_workspaceId                        smithy.SchemaExtensions
-	eCreateRuleGroupsNamespaceRequest_name                               smithy.SchemaExtensions
-	eCreateRuleGroupsNamespaceRequest_data                               smithy.SchemaExtensions
-	eCreateRuleGroupsNamespaceRequest_clientToken                        smithy.SchemaExtensions
-	eCreateRuleGroupsNamespaceRequest_tags                               smithy.SchemaExtensions
-	eCreateRuleGroupsNamespaceResponse                                   smithy.SchemaExtensions
-	eCreateRuleGroupsNamespaceResponse_name                              smithy.SchemaExtensions
-	eCreateRuleGroupsNamespaceResponse_arn                               smithy.SchemaExtensions
-	eCreateRuleGroupsNamespaceResponse_status                            smithy.SchemaExtensions
-	eCreateRuleGroupsNamespaceResponse_tags                              smithy.SchemaExtensions
-	eCreateScraperRequest                                                smithy.SchemaExtensions
-	eCreateScraperRequest_alias                                          smithy.SchemaExtensions
-	eCreateScraperRequest_scrapeConfiguration                            smithy.SchemaExtensions
-	eCreateScraperRequest_source                                         smithy.SchemaExtensions
-	eCreateScraperRequest_destination                                    smithy.SchemaExtensions
-	eCreateScraperRequest_roleConfiguration                              smithy.SchemaExtensions
-	eCreateScraperRequest_clientToken                                    smithy.SchemaExtensions
-	eCreateScraperRequest_tags                                           smithy.SchemaExtensions
-	eCreateScraperRequest_exporters                                      smithy.SchemaExtensions
-	eCreateScraperResponse                                               smithy.SchemaExtensions
-	eCreateScraperResponse_scraperId                                     smithy.SchemaExtensions
-	eCreateScraperResponse_arn                                           smithy.SchemaExtensions
-	eCreateScraperResponse_status                                        smithy.SchemaExtensions
-	eCreateScraperResponse_tags                                          smithy.SchemaExtensions
-	eCreateWorkspaceRequest                                              smithy.SchemaExtensions
-	eCreateWorkspaceRequest_alias                                        smithy.SchemaExtensions
-	eCreateWorkspaceRequest_clientToken                                  smithy.SchemaExtensions
-	eCreateWorkspaceRequest_tags                                         smithy.SchemaExtensions
-	eCreateWorkspaceRequest_kmsKeyArn                                    smithy.SchemaExtensions
-	eCreateWorkspaceResponse                                             smithy.SchemaExtensions
-	eCreateWorkspaceResponse_workspaceId                                 smithy.SchemaExtensions
-	eCreateWorkspaceResponse_arn                                         smithy.SchemaExtensions
-	eCreateWorkspaceResponse_status                                      smithy.SchemaExtensions
-	eCreateWorkspaceResponse_tags                                        smithy.SchemaExtensions
-	eCreateWorkspaceResponse_kmsKeyArn                                   smithy.SchemaExtensions
-	eDeleteAlertManagerDefinitionRequest                                 smithy.SchemaExtensions
-	eDeleteAlertManagerDefinitionRequest_workspaceId                     smithy.SchemaExtensions
-	eDeleteAlertManagerDefinitionRequest_clientToken                     smithy.SchemaExtensions
-	eDeleteAnomalyDetectorRequest                                        smithy.SchemaExtensions
-	eDeleteAnomalyDetectorRequest_workspaceId                            smithy.SchemaExtensions
-	eDeleteAnomalyDetectorRequest_anomalyDetectorId                      smithy.SchemaExtensions
-	eDeleteAnomalyDetectorRequest_clientToken                            smithy.SchemaExtensions
-	eDeleteLoggingConfigurationRequest                                   smithy.SchemaExtensions
-	eDeleteLoggingConfigurationRequest_workspaceId                       smithy.SchemaExtensions
-	eDeleteLoggingConfigurationRequest_clientToken                       smithy.SchemaExtensions
-	eDeleteQueryLoggingConfigurationRequest                              smithy.SchemaExtensions
-	eDeleteQueryLoggingConfigurationRequest_workspaceId                  smithy.SchemaExtensions
-	eDeleteQueryLoggingConfigurationRequest_clientToken                  smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest                                         smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest_workspaceId                             smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest_clientToken                             smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest_revisionId                              smithy.SchemaExtensions
-	eDeleteRuleGroupsNamespaceRequest                                    smithy.SchemaExtensions
-	eDeleteRuleGroupsNamespaceRequest_workspaceId                        smithy.SchemaExtensions
-	eDeleteRuleGroupsNamespaceRequest_name                               smithy.SchemaExtensions
-	eDeleteRuleGroupsNamespaceRequest_clientToken                        smithy.SchemaExtensions
-	eDeleteScraperRequest                                                smithy.SchemaExtensions
-	eDeleteScraperRequest_scraperId                                      smithy.SchemaExtensions
-	eDeleteScraperRequest_clientToken                                    smithy.SchemaExtensions
-	eDeleteScraperLoggingConfigurationRequest                            smithy.SchemaExtensions
-	eDeleteScraperLoggingConfigurationRequest_scraperId                  smithy.SchemaExtensions
-	eDeleteScraperLoggingConfigurationRequest_clientToken                smithy.SchemaExtensions
-	eDeleteScraperResponse                                               smithy.SchemaExtensions
-	eDeleteScraperResponse_scraperId                                     smithy.SchemaExtensions
-	eDeleteScraperResponse_status                                        smithy.SchemaExtensions
-	eDeleteWorkspaceRequest                                              smithy.SchemaExtensions
-	eDeleteWorkspaceRequest_workspaceId                                  smithy.SchemaExtensions
-	eDeleteWorkspaceRequest_clientToken                                  smithy.SchemaExtensions
-	eDescribeAlertManagerDefinitionRequest                               smithy.SchemaExtensions
-	eDescribeAlertManagerDefinitionRequest_workspaceId                   smithy.SchemaExtensions
-	eDescribeAlertManagerDefinitionResponse                              smithy.SchemaExtensions
-	eDescribeAlertManagerDefinitionResponse_alertManagerDefinition       smithy.SchemaExtensions
-	eDescribeAnomalyDetectorRequest                                      smithy.SchemaExtensions
-	eDescribeAnomalyDetectorRequest_workspaceId                          smithy.SchemaExtensions
-	eDescribeAnomalyDetectorRequest_anomalyDetectorId                    smithy.SchemaExtensions
-	eDescribeAnomalyDetectorResponse                                     smithy.SchemaExtensions
-	eDescribeAnomalyDetectorResponse_anomalyDetector                     smithy.SchemaExtensions
-	eDescribeLoggingConfigurationRequest                                 smithy.SchemaExtensions
-	eDescribeLoggingConfigurationRequest_workspaceId                     smithy.SchemaExtensions
-	eDescribeLoggingConfigurationResponse                                smithy.SchemaExtensions
-	eDescribeLoggingConfigurationResponse_loggingConfiguration           smithy.SchemaExtensions
-	eDescribeQueryLoggingConfigurationRequest                            smithy.SchemaExtensions
-	eDescribeQueryLoggingConfigurationRequest_workspaceId                smithy.SchemaExtensions
-	eDescribeQueryLoggingConfigurationResponse                           smithy.SchemaExtensions
-	eDescribeQueryLoggingConfigurationResponse_queryLoggingConfiguration smithy.SchemaExtensions
-	eDescribeResourcePolicyRequest                                       smithy.SchemaExtensions
-	eDescribeResourcePolicyRequest_workspaceId                           smithy.SchemaExtensions
-	eDescribeResourcePolicyResponse                                      smithy.SchemaExtensions
-	eDescribeResourcePolicyResponse_policyDocument                       smithy.SchemaExtensions
-	eDescribeResourcePolicyResponse_policyStatus                         smithy.SchemaExtensions
-	eDescribeResourcePolicyResponse_revisionId                           smithy.SchemaExtensions
-	eDescribeRuleGroupsNamespaceRequest                                  smithy.SchemaExtensions
-	eDescribeRuleGroupsNamespaceRequest_workspaceId                      smithy.SchemaExtensions
-	eDescribeRuleGroupsNamespaceRequest_name                             smithy.SchemaExtensions
-	eDescribeRuleGroupsNamespaceResponse                                 smithy.SchemaExtensions
-	eDescribeRuleGroupsNamespaceResponse_ruleGroupsNamespace             smithy.SchemaExtensions
-	eDescribeScraperRequest                                              smithy.SchemaExtensions
-	eDescribeScraperRequest_scraperId                                    smithy.SchemaExtensions
-	eDescribeScraperLoggingConfigurationRequest                          smithy.SchemaExtensions
-	eDescribeScraperLoggingConfigurationRequest_scraperId                smithy.SchemaExtensions
-	eDescribeScraperLoggingConfigurationResponse                         smithy.SchemaExtensions
-	eDescribeScraperLoggingConfigurationResponse_status                  smithy.SchemaExtensions
-	eDescribeScraperLoggingConfigurationResponse_scraperId               smithy.SchemaExtensions
-	eDescribeScraperLoggingConfigurationResponse_loggingDestination      smithy.SchemaExtensions
-	eDescribeScraperLoggingConfigurationResponse_scraperComponents       smithy.SchemaExtensions
-	eDescribeScraperLoggingConfigurationResponse_modifiedAt              smithy.SchemaExtensions
-	eDescribeScraperResponse                                             smithy.SchemaExtensions
-	eDescribeScraperResponse_scraper                                     smithy.SchemaExtensions
-	eDescribeWorkspaceConfigurationRequest                               smithy.SchemaExtensions
-	eDescribeWorkspaceConfigurationRequest_workspaceId                   smithy.SchemaExtensions
-	eDescribeWorkspaceConfigurationResponse                              smithy.SchemaExtensions
-	eDescribeWorkspaceConfigurationResponse_workspaceConfiguration       smithy.SchemaExtensions
-	eDescribeWorkspaceRequest                                            smithy.SchemaExtensions
-	eDescribeWorkspaceRequest_workspaceId                                smithy.SchemaExtensions
-	eDescribeWorkspaceResponse                                           smithy.SchemaExtensions
-	eDescribeWorkspaceResponse_workspace                                 smithy.SchemaExtensions
-	eGetDefaultScraperConfigurationRequest                               smithy.SchemaExtensions
-	eGetDefaultScraperConfigurationResponse                              smithy.SchemaExtensions
-	eGetDefaultScraperConfigurationResponse_configuration                smithy.SchemaExtensions
-	eListAnomalyDetectorsRequest                                         smithy.SchemaExtensions
-	eListAnomalyDetectorsRequest_workspaceId                             smithy.SchemaExtensions
-	eListAnomalyDetectorsRequest_alias                                   smithy.SchemaExtensions
-	eListAnomalyDetectorsRequest_maxResults                              smithy.SchemaExtensions
-	eListAnomalyDetectorsRequest_nextToken                               smithy.SchemaExtensions
-	eListAnomalyDetectorsResponse                                        smithy.SchemaExtensions
-	eListAnomalyDetectorsResponse_anomalyDetectors                       smithy.SchemaExtensions
-	eListAnomalyDetectorsResponse_nextToken                              smithy.SchemaExtensions
-	eListRuleGroupsNamespacesRequest                                     smithy.SchemaExtensions
-	eListRuleGroupsNamespacesRequest_workspaceId                         smithy.SchemaExtensions
-	eListRuleGroupsNamespacesRequest_name                                smithy.SchemaExtensions
-	eListRuleGroupsNamespacesRequest_nextToken                           smithy.SchemaExtensions
-	eListRuleGroupsNamespacesRequest_maxResults                          smithy.SchemaExtensions
-	eListRuleGroupsNamespacesResponse                                    smithy.SchemaExtensions
-	eListRuleGroupsNamespacesResponse_ruleGroupsNamespaces               smithy.SchemaExtensions
-	eListRuleGroupsNamespacesResponse_nextToken                          smithy.SchemaExtensions
-	eListScrapersRequest                                                 smithy.SchemaExtensions
-	eListScrapersRequest_filters                                         smithy.SchemaExtensions
-	eListScrapersRequest_nextToken                                       smithy.SchemaExtensions
-	eListScrapersRequest_maxResults                                      smithy.SchemaExtensions
-	eListScrapersResponse                                                smithy.SchemaExtensions
-	eListScrapersResponse_scrapers                                       smithy.SchemaExtensions
-	eListScrapersResponse_nextToken                                      smithy.SchemaExtensions
-	eListTagsForResourceRequest                                          smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                              smithy.SchemaExtensions
-	eListTagsForResourceResponse                                         smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                    smithy.SchemaExtensions
-	eListWorkspacesRequest                                               smithy.SchemaExtensions
-	eListWorkspacesRequest_nextToken                                     smithy.SchemaExtensions
-	eListWorkspacesRequest_alias                                         smithy.SchemaExtensions
-	eListWorkspacesRequest_maxResults                                    smithy.SchemaExtensions
-	eListWorkspacesResponse                                              smithy.SchemaExtensions
-	eListWorkspacesResponse_workspaces                                   smithy.SchemaExtensions
-	eListWorkspacesResponse_nextToken                                    smithy.SchemaExtensions
-	ePutAlertManagerDefinitionRequest                                    smithy.SchemaExtensions
-	ePutAlertManagerDefinitionRequest_workspaceId                        smithy.SchemaExtensions
-	ePutAlertManagerDefinitionRequest_data                               smithy.SchemaExtensions
-	ePutAlertManagerDefinitionRequest_clientToken                        smithy.SchemaExtensions
-	ePutAlertManagerDefinitionResponse                                   smithy.SchemaExtensions
-	ePutAlertManagerDefinitionResponse_status                            smithy.SchemaExtensions
-	ePutAnomalyDetectorRequest                                           smithy.SchemaExtensions
-	ePutAnomalyDetectorRequest_workspaceId                               smithy.SchemaExtensions
-	ePutAnomalyDetectorRequest_anomalyDetectorId                         smithy.SchemaExtensions
-	ePutAnomalyDetectorRequest_evaluationIntervalInSeconds               smithy.SchemaExtensions
-	ePutAnomalyDetectorRequest_missingDataAction                         smithy.SchemaExtensions
-	ePutAnomalyDetectorRequest_configuration                             smithy.SchemaExtensions
-	ePutAnomalyDetectorRequest_labels                                    smithy.SchemaExtensions
-	ePutAnomalyDetectorRequest_clientToken                               smithy.SchemaExtensions
-	ePutAnomalyDetectorResponse                                          smithy.SchemaExtensions
-	ePutAnomalyDetectorResponse_anomalyDetectorId                        smithy.SchemaExtensions
-	ePutAnomalyDetectorResponse_arn                                      smithy.SchemaExtensions
-	ePutAnomalyDetectorResponse_status                                   smithy.SchemaExtensions
-	ePutAnomalyDetectorResponse_tags                                     smithy.SchemaExtensions
-	ePutResourcePolicyRequest                                            smithy.SchemaExtensions
-	ePutResourcePolicyRequest_workspaceId                                smithy.SchemaExtensions
-	ePutResourcePolicyRequest_policyDocument                             smithy.SchemaExtensions
-	ePutResourcePolicyRequest_clientToken                                smithy.SchemaExtensions
-	ePutResourcePolicyRequest_revisionId                                 smithy.SchemaExtensions
-	ePutResourcePolicyResponse                                           smithy.SchemaExtensions
-	ePutResourcePolicyResponse_policyStatus                              smithy.SchemaExtensions
-	ePutResourcePolicyResponse_revisionId                                smithy.SchemaExtensions
-	ePutRuleGroupsNamespaceRequest                                       smithy.SchemaExtensions
-	ePutRuleGroupsNamespaceRequest_workspaceId                           smithy.SchemaExtensions
-	ePutRuleGroupsNamespaceRequest_name                                  smithy.SchemaExtensions
-	ePutRuleGroupsNamespaceRequest_data                                  smithy.SchemaExtensions
-	ePutRuleGroupsNamespaceRequest_clientToken                           smithy.SchemaExtensions
-	ePutRuleGroupsNamespaceResponse                                      smithy.SchemaExtensions
-	ePutRuleGroupsNamespaceResponse_name                                 smithy.SchemaExtensions
-	ePutRuleGroupsNamespaceResponse_arn                                  smithy.SchemaExtensions
-	ePutRuleGroupsNamespaceResponse_status                               smithy.SchemaExtensions
-	ePutRuleGroupsNamespaceResponse_tags                                 smithy.SchemaExtensions
-	eTagResourceRequest                                                  smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                      smithy.SchemaExtensions
-	eTagResourceRequest_tags                                             smithy.SchemaExtensions
-	eTagResourceResponse                                                 smithy.SchemaExtensions
-	eUntagResourceRequest                                                smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                    smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                        smithy.SchemaExtensions
-	eUntagResourceResponse                                               smithy.SchemaExtensions
-	eUpdateLoggingConfigurationRequest                                   smithy.SchemaExtensions
-	eUpdateLoggingConfigurationRequest_workspaceId                       smithy.SchemaExtensions
-	eUpdateLoggingConfigurationRequest_logGroupArn                       smithy.SchemaExtensions
-	eUpdateLoggingConfigurationRequest_clientToken                       smithy.SchemaExtensions
-	eUpdateLoggingConfigurationResponse                                  smithy.SchemaExtensions
-	eUpdateLoggingConfigurationResponse_status                           smithy.SchemaExtensions
-	eUpdateQueryLoggingConfigurationRequest                              smithy.SchemaExtensions
-	eUpdateQueryLoggingConfigurationRequest_workspaceId                  smithy.SchemaExtensions
-	eUpdateQueryLoggingConfigurationRequest_destinations                 smithy.SchemaExtensions
-	eUpdateQueryLoggingConfigurationRequest_clientToken                  smithy.SchemaExtensions
-	eUpdateQueryLoggingConfigurationResponse                             smithy.SchemaExtensions
-	eUpdateQueryLoggingConfigurationResponse_status                      smithy.SchemaExtensions
-	eUpdateScraperRequest                                                smithy.SchemaExtensions
-	eUpdateScraperRequest_scraperId                                      smithy.SchemaExtensions
-	eUpdateScraperRequest_alias                                          smithy.SchemaExtensions
-	eUpdateScraperRequest_scrapeConfiguration                            smithy.SchemaExtensions
-	eUpdateScraperRequest_destination                                    smithy.SchemaExtensions
-	eUpdateScraperRequest_roleConfiguration                              smithy.SchemaExtensions
-	eUpdateScraperRequest_clientToken                                    smithy.SchemaExtensions
-	eUpdateScraperRequest_exporters                                      smithy.SchemaExtensions
-	eUpdateScraperLoggingConfigurationRequest                            smithy.SchemaExtensions
-	eUpdateScraperLoggingConfigurationRequest_scraperId                  smithy.SchemaExtensions
-	eUpdateScraperLoggingConfigurationRequest_loggingDestination         smithy.SchemaExtensions
-	eUpdateScraperLoggingConfigurationRequest_scraperComponents          smithy.SchemaExtensions
-	eUpdateScraperLoggingConfigurationResponse                           smithy.SchemaExtensions
-	eUpdateScraperLoggingConfigurationResponse_status                    smithy.SchemaExtensions
-	eUpdateScraperResponse                                               smithy.SchemaExtensions
-	eUpdateScraperResponse_scraperId                                     smithy.SchemaExtensions
-	eUpdateScraperResponse_arn                                           smithy.SchemaExtensions
-	eUpdateScraperResponse_status                                        smithy.SchemaExtensions
-	eUpdateScraperResponse_tags                                          smithy.SchemaExtensions
-	eUpdateWorkspaceAliasRequest                                         smithy.SchemaExtensions
-	eUpdateWorkspaceAliasRequest_workspaceId                             smithy.SchemaExtensions
-	eUpdateWorkspaceAliasRequest_alias                                   smithy.SchemaExtensions
-	eUpdateWorkspaceAliasRequest_clientToken                             smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationRequest                                 smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationRequest_workspaceId                     smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationRequest_clientToken                     smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationRequest_limitsPerLabelSet               smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationRequest_retentionPeriodInDays           smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationRequest_outOfOrderTimeWindowInSeconds   smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationRequest_ruleQueryOffsetInSeconds        smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationResponse                                smithy.SchemaExtensions
-	eUpdateWorkspaceConfigurationResponse_status                         smithy.SchemaExtensions
+const ns = "com.amazonaws.amp"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateAlertManagerDefinition                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateAlertManagerDefinition"}
-	iCreateAnomalyDetector                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateAnomalyDetector"}
-	iCreateLoggingConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateLoggingConfiguration"}
-	iCreateQueryLoggingConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateQueryLoggingConfiguration"}
-	iCreateRuleGroupsNamespace                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateRuleGroupsNamespace"}
-	iCreateScraper                               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateScraper"}
-	iCreateWorkspace                             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateWorkspace"}
-	iDeleteAlertManagerDefinition                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteAlertManagerDefinition"}
-	iDeleteAnomalyDetector                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteAnomalyDetector"}
-	iDeleteLoggingConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteLoggingConfiguration"}
-	iDeleteQueryLoggingConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteQueryLoggingConfiguration"}
-	iDeleteResourcePolicy                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteResourcePolicy"}
-	iDeleteRuleGroupsNamespace                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteRuleGroupsNamespace"}
-	iDeleteScraper                               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteScraper"}
-	iDeleteScraperLoggingConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteScraperLoggingConfiguration"}
-	iDeleteWorkspace                             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteWorkspace"}
-	iDescribeAlertManagerDefinition              = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeAlertManagerDefinition"}
-	iDescribeAnomalyDetector                     = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeAnomalyDetector"}
-	iDescribeLoggingConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeLoggingConfiguration"}
-	iDescribeQueryLoggingConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeQueryLoggingConfiguration"}
-	iDescribeResourcePolicy                      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeResourcePolicy"}
-	iDescribeRuleGroupsNamespace                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeRuleGroupsNamespace"}
-	iDescribeScraper                             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeScraper"}
-	iDescribeScraperLoggingConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeScraperLoggingConfiguration"}
-	iDescribeWorkspace                           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeWorkspace"}
-	iDescribeWorkspaceConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeWorkspaceConfiguration"}
-	iGetDefaultScraperConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "GetDefaultScraperConfiguration"}
-	iListAnomalyDetectors                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListAnomalyDetectors"}
-	iListRuleGroupsNamespaces                    = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListRuleGroupsNamespaces"}
-	iListScrapers                                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListScrapers"}
-	iListTagsForResource                         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListTagsForResource"}
-	iListWorkspaces                              = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListWorkspaces"}
-	iPutAlertManagerDefinition                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PutAlertManagerDefinition"}
-	iPutAnomalyDetector                          = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PutAnomalyDetector"}
-	iPutResourcePolicy                           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PutResourcePolicy"}
-	iPutRuleGroupsNamespace                      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PutRuleGroupsNamespace"}
-	iTagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "TagResource"}
-	iUntagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UntagResource"}
-	iUpdateLoggingConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateLoggingConfiguration"}
-	iUpdateQueryLoggingConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateQueryLoggingConfiguration"}
-	iUpdateScraper                               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateScraper"}
-	iUpdateScraperLoggingConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateScraperLoggingConfiguration"}
-	iUpdateWorkspaceAlias                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateWorkspaceAlias"}
-	iUpdateWorkspaceConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateWorkspaceConfiguration"}
-	i_AmazonPrometheusService                    = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AmazonPrometheusService"}
-	iAccessDeniedException                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AccessDeniedException"}
-	i_AlertManagerDefinitionData                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AlertManagerDefinitionData"}
-	iAlertManagerDefinitionDescription           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AlertManagerDefinitionDescription"}
-	iAlertManagerDefinitionStatus                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AlertManagerDefinitionStatus"}
-	i_AlertManagerDefinitionStatusCode           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AlertManagerDefinitionStatusCode"}
-	iAmpConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AmpConfiguration"}
-	i_AnomalyDetectorAlias                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AnomalyDetectorAlias"}
-	i_AnomalyDetectorArn                         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AnomalyDetectorArn"}
-	iAnomalyDetectorConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AnomalyDetectorConfiguration"}
-	iAnomalyDetectorDescription                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AnomalyDetectorDescription"}
-	i_AnomalyDetectorEvaluationInterval          = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AnomalyDetectorEvaluationInterval"}
-	i_AnomalyDetectorId                          = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AnomalyDetectorId"}
-	iAnomalyDetectorMissingDataAction            = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AnomalyDetectorMissingDataAction"}
-	iAnomalyDetectorStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AnomalyDetectorStatus"}
-	iAnomalyDetectorStatusCode                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AnomalyDetectorStatusCode"}
-	iAnomalyDetectorSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AnomalyDetectorSummary"}
-	i_AnomalyDetectorSummaryList                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "AnomalyDetectorSummaryList"}
-	iCloudWatchConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CloudWatchConfiguration"}
-	i_CloudWatchDatasetArn                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CloudWatchDatasetArn"}
-	iCloudWatchLogDestination                    = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CloudWatchLogDestination"}
-	i_ClusterArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ClusterArn"}
-	iComponentConfig                             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ComponentConfig"}
-	iConflictException                           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ConflictException"}
-	iDestination                                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "Destination"}
-	iEksConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "EksConfiguration"}
-	iExporterConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ExporterConfiguration"}
-	i_ExporterList                               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ExporterList"}
-	i_FilterKey                                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "FilterKey"}
-	i_FilterValue                                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "FilterValue"}
-	i_FilterValues                               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "FilterValues"}
-	i_IamRoleArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "IamRoleArn"}
-	i_IdempotencyToken                           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "IdempotencyToken"}
-	iIgnoreNearExpected                          = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "IgnoreNearExpected"}
-	iInternalServerException                     = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "InternalServerException"}
-	iKafkaExporterConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "KafkaExporterConfiguration"}
-	i_KafkaExporterFilter                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "KafkaExporterFilter"}
-	i_KmsKeyArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "KmsKeyArn"}
-	i_LabelName                                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LabelName"}
-	i_LabelSet                                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LabelSet"}
-	i_LabelValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LabelValue"}
-	iLimitsPerLabelSet                           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LimitsPerLabelSet"}
-	iLimitsPerLabelSetEntry                      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LimitsPerLabelSetEntry"}
-	i_LimitsPerLabelSetList                      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LimitsPerLabelSetList"}
-	iLoggingConfigurationMetadata                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LoggingConfigurationMetadata"}
-	iLoggingConfigurationStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LoggingConfigurationStatus"}
-	i_LoggingConfigurationStatusCode             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LoggingConfigurationStatusCode"}
-	iLoggingDestination                          = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LoggingDestination"}
-	i_LoggingDestinations                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LoggingDestinations"}
-	iLoggingFilter                               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LoggingFilter"}
-	i_LogGroupArn                                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "LogGroupArn"}
-	i_MskClusterArn                              = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "MskClusterArn"}
-	i_OpenSearchDomainArn                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "OpenSearchDomainArn"}
-	iOpenSearchExporterConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "OpenSearchExporterConfiguration"}
-	i_PaginationToken                            = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PaginationToken"}
-	i_PrometheusMetricLabelKey                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PrometheusMetricLabelKey"}
-	i_PrometheusMetricLabelMap                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PrometheusMetricLabelMap"}
-	i_PrometheusMetricLabelValue                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PrometheusMetricLabelValue"}
-	iQueryLoggingConfigurationMetadata           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "QueryLoggingConfigurationMetadata"}
-	iQueryLoggingConfigurationStatus             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "QueryLoggingConfigurationStatus"}
-	i_QueryLoggingConfigurationStatusCode        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "QueryLoggingConfigurationStatusCode"}
-	iRandomCutForestConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "RandomCutForestConfiguration"}
-	i_RandomCutForestQuery                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "RandomCutForestQuery"}
-	iResourceNotFoundException                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ResourceNotFoundException"}
-	iRoleConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "RoleConfiguration"}
-	i_RuleGroupsNamespaceArn                     = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "RuleGroupsNamespaceArn"}
-	i_RuleGroupsNamespaceData                    = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "RuleGroupsNamespaceData"}
-	iRuleGroupsNamespaceDescription              = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "RuleGroupsNamespaceDescription"}
-	i_RuleGroupsNamespaceName                    = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "RuleGroupsNamespaceName"}
-	iRuleGroupsNamespaceStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "RuleGroupsNamespaceStatus"}
-	i_RuleGroupsNamespaceStatusCode              = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "RuleGroupsNamespaceStatusCode"}
-	iRuleGroupsNamespaceSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "RuleGroupsNamespaceSummary"}
-	i_RuleGroupsNamespaceSummaryList             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "RuleGroupsNamespaceSummaryList"}
-	iScrapeConfiguration                         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScrapeConfiguration"}
-	i_ScraperAlias                               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperAlias"}
-	i_ScraperArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperArn"}
-	iScraperComponent                            = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperComponent"}
-	i_ScraperComponents                          = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperComponents"}
-	i_ScraperComponentType                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperComponentType"}
-	iScraperDescription                          = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperDescription"}
-	i_ScraperFilters                             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperFilters"}
-	i_ScraperId                                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperId"}
-	iScraperLoggingConfigurationStatus           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperLoggingConfigurationStatus"}
-	i_ScraperLoggingConfigurationStatusCode      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperLoggingConfigurationStatusCode"}
-	iScraperLoggingDestination                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperLoggingDestination"}
-	iScraperStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperStatus"}
-	i_ScraperStatusCode                          = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperStatusCode"}
-	iScraperSummary                              = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperSummary"}
-	i_ScraperSummaryList                         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ScraperSummaryList"}
-	i_SecurityGroupId                            = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "SecurityGroupId"}
-	i_SecurityGroupIds                           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "SecurityGroupIds"}
-	iServiceQuotaExceededException               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ServiceQuotaExceededException"}
-	iSource                                      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "Source"}
-	i_StatusReason                               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "StatusReason"}
-	i_StringMap                                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "StringMap"}
-	i_SubnetId                                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "SubnetId"}
-	i_SubnetIds                                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "SubnetIds"}
-	i_TagKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "TagKey"}
-	i_TagKeys                                    = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "TagKeys"}
-	i_TagMap                                     = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "TagMap"}
-	i_TagValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "TagValue"}
-	iThrottlingException                         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ThrottlingException"}
-	i_Uri                                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "Uri"}
-	iValidationException                         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ValidationException"}
-	iValidationExceptionField                    = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ValidationExceptionFieldList"}
-	i_ValidationExceptionReason                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ValidationExceptionReason"}
-	iVpcConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "VpcConfiguration"}
-	i_WorkspaceAlias                             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "WorkspaceAlias"}
-	i_WorkspaceArn                               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "WorkspaceArn"}
-	iWorkspaceConfigurationDescription           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "WorkspaceConfigurationDescription"}
-	iWorkspaceConfigurationStatus                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "WorkspaceConfigurationStatus"}
-	i_WorkspaceConfigurationStatusCode           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "WorkspaceConfigurationStatusCode"}
-	iWorkspaceDescription                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "WorkspaceDescription"}
-	i_WorkspaceId                                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "WorkspaceId"}
-	i_WorkspacePolicyStatusCode                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "WorkspacePolicyStatusCode"}
-	iWorkspaceStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "WorkspaceStatus"}
-	i_WorkspaceStatusCode                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "WorkspaceStatusCode"}
-	iWorkspaceSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "WorkspaceSummary"}
-	i_WorkspaceSummaryList                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "WorkspaceSummaryList"}
-	iCreateAlertManagerDefinitionRequest         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateAlertManagerDefinitionRequest"}
-	iCreateAlertManagerDefinitionResponse        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateAlertManagerDefinitionResponse"}
-	iCreateAnomalyDetectorRequest                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateAnomalyDetectorRequest"}
-	iCreateAnomalyDetectorResponse               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateAnomalyDetectorResponse"}
-	iCreateLoggingConfigurationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateLoggingConfigurationRequest"}
-	iCreateLoggingConfigurationResponse          = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateLoggingConfigurationResponse"}
-	iCreateQueryLoggingConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateQueryLoggingConfigurationRequest"}
-	iCreateQueryLoggingConfigurationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateQueryLoggingConfigurationResponse"}
-	iCreateRuleGroupsNamespaceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateRuleGroupsNamespaceRequest"}
-	iCreateRuleGroupsNamespaceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateRuleGroupsNamespaceResponse"}
-	iCreateScraperRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateScraperRequest"}
-	iCreateScraperResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateScraperResponse"}
-	iCreateWorkspaceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateWorkspaceRequest"}
-	iCreateWorkspaceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "CreateWorkspaceResponse"}
-	iDeleteAlertManagerDefinitionRequest         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteAlertManagerDefinitionRequest"}
-	iDeleteAnomalyDetectorRequest                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteAnomalyDetectorRequest"}
-	iDeleteLoggingConfigurationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteLoggingConfigurationRequest"}
-	iDeleteQueryLoggingConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteQueryLoggingConfigurationRequest"}
-	iDeleteResourcePolicyRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteResourcePolicyRequest"}
-	iDeleteRuleGroupsNamespaceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteRuleGroupsNamespaceRequest"}
-	iDeleteScraperRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteScraperRequest"}
-	iDeleteScraperLoggingConfigurationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteScraperLoggingConfigurationRequest"}
-	iDeleteScraperResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteScraperResponse"}
-	iDeleteWorkspaceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DeleteWorkspaceRequest"}
-	iDescribeAlertManagerDefinitionRequest       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeAlertManagerDefinitionRequest"}
-	iDescribeAlertManagerDefinitionResponse      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeAlertManagerDefinitionResponse"}
-	iDescribeAnomalyDetectorRequest              = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeAnomalyDetectorRequest"}
-	iDescribeAnomalyDetectorResponse             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeAnomalyDetectorResponse"}
-	iDescribeLoggingConfigurationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeLoggingConfigurationRequest"}
-	iDescribeLoggingConfigurationResponse        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeLoggingConfigurationResponse"}
-	iDescribeQueryLoggingConfigurationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeQueryLoggingConfigurationRequest"}
-	iDescribeQueryLoggingConfigurationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeQueryLoggingConfigurationResponse"}
-	iDescribeResourcePolicyRequest               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeResourcePolicyRequest"}
-	iDescribeResourcePolicyResponse              = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeResourcePolicyResponse"}
-	iDescribeRuleGroupsNamespaceRequest          = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeRuleGroupsNamespaceRequest"}
-	iDescribeRuleGroupsNamespaceResponse         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeRuleGroupsNamespaceResponse"}
-	iDescribeScraperRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeScraperRequest"}
-	iDescribeScraperLoggingConfigurationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeScraperLoggingConfigurationRequest"}
-	iDescribeScraperLoggingConfigurationResponse = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeScraperLoggingConfigurationResponse"}
-	iDescribeScraperResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeScraperResponse"}
-	iDescribeWorkspaceConfigurationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeWorkspaceConfigurationRequest"}
-	iDescribeWorkspaceConfigurationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeWorkspaceConfigurationResponse"}
-	iDescribeWorkspaceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeWorkspaceRequest"}
-	iDescribeWorkspaceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "DescribeWorkspaceResponse"}
-	iGetDefaultScraperConfigurationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "GetDefaultScraperConfigurationRequest"}
-	iGetDefaultScraperConfigurationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "GetDefaultScraperConfigurationResponse"}
-	iListAnomalyDetectorsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListAnomalyDetectorsRequest"}
-	iListAnomalyDetectorsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListAnomalyDetectorsResponse"}
-	iListRuleGroupsNamespacesRequest             = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListRuleGroupsNamespacesRequest"}
-	iListRuleGroupsNamespacesResponse            = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListRuleGroupsNamespacesResponse"}
-	iListScrapersRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListScrapersRequest"}
-	iListScrapersResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListScrapersResponse"}
-	iListTagsForResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListTagsForResourceResponse"}
-	iListWorkspacesRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListWorkspacesRequest"}
-	iListWorkspacesResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "ListWorkspacesResponse"}
-	iPutAlertManagerDefinitionRequest            = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PutAlertManagerDefinitionRequest"}
-	iPutAlertManagerDefinitionResponse           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PutAlertManagerDefinitionResponse"}
-	iPutAnomalyDetectorRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PutAnomalyDetectorRequest"}
-	iPutAnomalyDetectorResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PutAnomalyDetectorResponse"}
-	iPutResourcePolicyRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PutResourcePolicyRequest"}
-	iPutResourcePolicyResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PutResourcePolicyResponse"}
-	iPutRuleGroupsNamespaceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PutRuleGroupsNamespaceRequest"}
-	iPutRuleGroupsNamespaceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "PutRuleGroupsNamespaceResponse"}
-	iTagResourceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "TagResourceRequest"}
-	iTagResourceResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "TagResourceResponse"}
-	iUntagResourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UntagResourceResponse"}
-	iUpdateLoggingConfigurationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateLoggingConfigurationRequest"}
-	iUpdateLoggingConfigurationResponse          = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateLoggingConfigurationResponse"}
-	iUpdateQueryLoggingConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateQueryLoggingConfigurationRequest"}
-	iUpdateQueryLoggingConfigurationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateQueryLoggingConfigurationResponse"}
-	iUpdateScraperRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateScraperRequest"}
-	iUpdateScraperLoggingConfigurationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateScraperLoggingConfigurationRequest"}
-	iUpdateScraperLoggingConfigurationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateScraperLoggingConfigurationResponse"}
-	iUpdateScraperResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateScraperResponse"}
-	iUpdateWorkspaceAliasRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateWorkspaceAliasRequest"}
-	iUpdateWorkspaceConfigurationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateWorkspaceConfigurationRequest"}
-	iUpdateWorkspaceConfigurationResponse        = smithy.ShapeName{Namespace: "com.amazonaws.amp", Name: "UpdateWorkspaceConfigurationResponse"}
-	pString                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBoolean                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pUnit                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pDouble                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pInteger                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pLong                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pBlob                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Blob"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/alertmanager/definition",
-	Code: 202}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eCOCG,
+	eewhe,
+	espR3,
+	ewnJT,
+	e1zgo,
+	e9ZWR,
+	eyeoG,
+	eW3Hj,
+	ecORl,
+	eBulP,
+	efqoB,
+	e3kzo,
+	eviRd,
+	e3gpl,
+	eRHP1,
+	e3hPt,
+	eimWc,
+	e5lXe,
+	etnaU,
+	eSx2U,
+	eThXo,
+	eQiTw,
+	eyhxn,
+	eqmmG,
+	ekb8G,
+	e1WWZ,
+	eMANm,
+	eWe8X,
+	eaKJK,
+	eNfsZ,
+	eM9Sf,
+	eL6Tp,
+	epZAT,
+	ebw7d,
+	eoTjO,
+	eHTAu,
+	eTF9d,
+	edZFM,
+	eKjjT,
+	eMlIQ,
+	ewxVN,
+	epX7f,
+	ebupk,
+	eGLdx,
+	etVWd,
+	erhKV, eeVOu,
+	eisew,
+	eUfRe, e3l9n, eToIS, eaDgl, egXES,
+	etYlD, evCDW, eKIdG,
+	eGXy4,
+	ef180, e74NS,
+	ecaZ6,
+	edlBh,
+	eBIcf, eRJz5,
+	e6vus, es54A, eBMEj, eXMAF, eOWo4, eSNf2, eNJ6B, eW1fs, eJcmK, ezOt6, eL1AO, eI6cs,
+	eJ2hf,
+	exPtu,
+	eUNTr, e8m0N, eVO6u,
+	eRQz7, eh4FG, eQcee,
+	eVr6Z, ei3Lb, eg0Wo, en60G, ePnUc, eIWyP, eKvZi, ezo4R,
+	etSc3, eHU5u, e55ew, eK3JB, eMaWS, ecDzH, e01zu, eMLrC,
+	eEFNU, eg92l,
+	ecCUf, eMasZ,
+	eU989,
+	eYkui, eCljx,
+	ejaGr,
+	e4nBo, e4ngO,
+	erXRE, eXdI4, euFRI, erLQn,
+	eQg6S, e2Z2y, eqL70,
+	etLbN, eKMlb, ePVjP, eRWSQ,
+	ehmVN, ej44Z, elTxr,
+	eFoEm, eNBtU,
+	eToWf,
+	eRotc,
+	eCagl, egy5m,
+	eXW48,
+	eeXvk,
+	eKLnz, epX8N, eYkQZ,
+	ew1MU, eFXmQ, eYgVK,
+	eQGFc, eh2Oi, enJBv, eqyoM,
+	etBp6,
+	eNyb9,
+	euyTO,
+	eZoHg, eJyuW, euEzv,
+	ecak3,
+	e6Arh, e0rz1, eAy8g,
+	edyqO, e17yC,
+	exVy5, eznms,
+	eghs9, entrF, e431O, exh73, ePwgu, ewbx1,
+	ezDo4, e7DlB, eU6yP,
+	erwnC,
+	ethW0, ehjvn, ewotr,
+	eqm11, eA1u0,
+	ePuJp, eAJl5,
+	e99Z9,
+	eZYZE,
+	esv7W,
+	ePNKD, e0kjx,
+	eMfLZ,
+	egnNo,
+	eaymj, eFZjK, eL82G,
+	e3JGY,
+	epqZa, expqP, eylFm, efvfl, eYxtf, e60T5,
+	e8CUY, eyLWu, eRC6y,
+	ee8h8,
+	eFdeW, e7B7m, ebPO0, eTRb0, eKmfi, eop7l,
+	e5Ykz,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eO1Q7, ezHTn, emyGC,
+	e1T37,
+	eu8P9,
+	e4Cnr, e6bbo, ewFSo, eI4x9, e5d2y, eVy7b, eLXeV, er6xr,
+	e3p9I,
+	eCSEF, eBqnE, e2uMc,
+	eqE5K,
+	eG3eD, eaQ9e, ex1Tm, esKCh, emY3T, e2n4p, eDZzu,
+	equ69, eBNRf,
+	eED1G, ej49A,
+	e3xwu,
+	etXgw,
+	eNAb9, eWJCK, eyvKc,
+	eUYGY, eUOIu,
+	ee2JP,
+	e2AMg, eGgVw, e3gY7, eMMzE, e1Efm, emHMR, eaJ9X, eRLAy, eyZGd, emeJO, erkFX, ezGDg, eqB1T, eWOzB, e0FWx,
+	exs91, eE420, eOsKn,
+	en4Gn,
+	eqTro, ei5J6, eZl8H,
+	epzm6,
+	e1FJW, eCZAP,
+	e4QCa, ewU59,
+	ezBst,
+	eBE1Y, enFpe, ew0lA, egxkX, ey423, e6gr1, eFtAw, ezI4F, eczr3, e6FVV, e5VPX, e2A1Z, eRxOS, eA1sl,
+	e19ZY, ed9Fm,
+	eGTa8,
+	eP7pJ, e0WCH,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	eGj5T, e6hOd, emmiJ,
+	eFQg1,
+	e5fqj, eitSt, eSF18,
+	epeDF,
+	eOzZV, evkqu,
+	enU9A,
+	eZ7sN, eliN7,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	e2NH3,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eRTRn,
+	eMaPT, emEcc, exgzs,
+	ee5xF,
+	eppa8,
+	evqjW, e370l, eCF69, etHzM, eBnu6, e4Lqc,
+	e2bmH, eIzR6, eTOip,
+	eKLaO,
+	eEGXj, eJvQN, eEiWJ, esyM8, e1T78, eYNTY, eiKpF, e52GJ, errCX,
+	eL8d3,
+	e58qq,
+	eeUx6, egeS3,
+	e86Hn,
+	eZVbg, eRV7a, eLtoK, eu77j, e0czi, ei0gU, eLMM7, eQ1bh,
+	etXzG, eRlI3,
+	eTbrF, eNIVD, e0Wxv, ew3kT,
+	eeNCN, eG9aK,
+	elMSN, eadBZ, eqIHq, ech5l, eqKCY, eCYJN, eVFA7, eruIv, eDNrd,
+	edf4h, ellHG, eJchw, e2Nan, eVCWz,
+	eYsAa, eoXbh, eqvXl, eqlrU,
+	ev47E, ehbBR,
+	eyzqc, e1pGZ, eBvYY, eVM6c,
+	eG2vJ, et1MR,
+	eF5TN, erCkn, ed60D, eCcug, evZZG, ePR0c,
+	eXVuQ, eRobB, ePyOe, eWPfs, e57A1,
+	e1N7y, eQO0N, eWLxj, ebkTs, egGbe, eROln, euwyU, eq9lq, e8U9p,
+	eCphl, eLcX8, eKq8e, ekcNU, evecX,
+	eyDSc, eYlXM, eRjXe, eaym4, e4vsd,
+	eBqUB, eLKy9, eL2zb, ezgP0, e9NBE, ediuO,
+	eZOtr, ehkXr, e3hiZ,
+	e02Yz, eDjlf, eO8IW, eWmdL,
+	es5s6, eBEYn, ejLAD,
+	eeSTO, ejE8J, eiXql,
+	egsIJ, eNq1n, eWgMw, eOG1C,
+	ek4S6, eEumn, eUDyb, euLKi,
+	erkJd, eJzqb, e9nMj,
+	etrvK, ebeEx, epHjT,
+	eENvW, ekcmL, e3tkj,
+	eDISc, ekrJN, eoMFW,
+	e06JC, ewvVl,
+	e5OF2, eaLO8,
+	epC9F, eVUhm, eAbKa,
+	eaXsL, e5ozv,
+	eF1um, eSbtF,
+	eu9sW, eF9KQ,
+	egnGb, egTk0,
+	ei7Nq, eS9Dy,
+	e9o0J, em7je,
+	eZtWV, eWcAQ, ekBiu, e2dvP,
+	eWWy0, ek1yD, esdXn,
+	eFIHX, elInA,
+	eUcrt, e9whb,
+	eKF7t, eHsCM,
+	eXjEd, eoQjS, eCYG1, ec93D, ezBZE, e7oEv,
+	e5TkB, eLLLK,
+	eFKFs, eegm3,
+	eADas, eyN3Z,
+	e9SJK, eU6Iu,
+	eIlpI, eXSIM,
+	eVRWl,
+	ejdxE, eHPXG,
+	eirhG, etVmO, e4PDI, elb4u, eJTF8,
+	ew1yW, eOr61, eFhfi,
+	ezqVn, e8EAT, eRgtw, e3rco, eDQbe,
+	eoMnj, eXdTC, efz5D,
+	ecgzM, ertIm, eRvG3, emsjd,
+	en9zy, etRYc, egeQJ,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	em7Fb, eUU31, e9Apq, eAyfc,
+	e7cXO, ean33, e9KIi,
+	eXYQM, en0Xz, eCPTW, eOGOO,
+	edGvO, eNY9V,
+	eJXnv, etBuK, eF6Gp, edR1g, eFn07, eOz7T, enpso, eb8wg,
+	ekACb, eS6Cl, eM9wO, e7RGk, epxAv,
+	ehSGw, eunWc, e5tq3, eGogi, ew0JH,
+	eV188, eh1La, edJRG,
+	eORLO, e6PpD, ek6lP, e5CYk, emCBJ,
+	elcYy, edg0S, eiWQc, eYcVp, eICrV,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eXpCY, eB6DL, ec3IN, eAhuY,
+	eB3fz, eAqCu,
+	eUB2s, epaR1, eHdtZ, eaD4A,
+	eQ8nq, eRFQz,
+	en9IR, eApQs, eeh60, eyAof, ei8ey, evYbu, eCCfV, eMHmf,
+	ev6jU, edyZW, eztTg, e6bZH,
+	exVjK, eVbnc,
+	e2hYW, eN8Tv, ein3P, eCfp4, ecG2A,
+	eH83S, eSkre, eaS3e, ex3ag,
+	eLta4, epFkR, el5zT, ezhwn, ear72, eQhl2, eK1cy,
+	eEkeg, eWBw3 smithy.SchemaExtensions
+
+var iCOCG = n("CreateAlertManagerDefinition")
+var iewhe = n("CreateAnomalyDetector")
+var ispR3 = n("CreateLoggingConfiguration")
+var iwnJT = n("CreateQueryLoggingConfiguration")
+var i1zgo = n("CreateRuleGroupsNamespace")
+var i9ZWR = n("CreateScraper")
+var iyeoG = n("CreateWorkspace")
+var iW3Hj = n("DeleteAlertManagerDefinition")
+var icORl = n("DeleteAnomalyDetector")
+var iBulP = n("DeleteLoggingConfiguration")
+var ifqoB = n("DeleteQueryLoggingConfiguration")
+var i3kzo = n("DeleteResourcePolicy")
+var iviRd = n("DeleteRuleGroupsNamespace")
+var i3gpl = n("DeleteScraper")
+var iRHP1 = n("DeleteScraperLoggingConfiguration")
+var i3hPt = n("DeleteWorkspace")
+var iimWc = n("DescribeAlertManagerDefinition")
+var i5lXe = n("DescribeAnomalyDetector")
+var itnaU = n("DescribeLoggingConfiguration")
+var iSx2U = n("DescribeQueryLoggingConfiguration")
+var iThXo = n("DescribeResourcePolicy")
+var iQiTw = n("DescribeRuleGroupsNamespace")
+var iyhxn = n("DescribeScraper")
+var iqmmG = n("DescribeScraperLoggingConfiguration")
+var ikb8G = n("DescribeWorkspace")
+var i1WWZ = n("DescribeWorkspaceConfiguration")
+var iMANm = n("GetDefaultScraperConfiguration")
+var iWe8X = n("ListAnomalyDetectors")
+var iaKJK = n("ListRuleGroupsNamespaces")
+var iNfsZ = n("ListScrapers")
+var iM9Sf = n("ListTagsForResource")
+var iL6Tp = n("ListWorkspaces")
+var ipZAT = n("PutAlertManagerDefinition")
+var ibw7d = n("PutAnomalyDetector")
+var ioTjO = n("PutResourcePolicy")
+var iHTAu = n("PutRuleGroupsNamespace")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iKjjT = n("UpdateLoggingConfiguration")
+var iMlIQ = n("UpdateQueryLoggingConfiguration")
+var iwxVN = n("UpdateScraper")
+var ipX7f = n("UpdateScraperLoggingConfiguration")
+var ibupk = n("UpdateWorkspaceAlias")
+var iGLdx = n("UpdateWorkspaceConfiguration")
+var itVWd = n("AmazonPrometheusService")
+var irhKV = n("AccessDeniedException")
+var iisew = n("AlertManagerDefinitionData")
+var iUfRe = n("AlertManagerDefinitionDescription")
+var itYlD = n("AlertManagerDefinitionStatus")
+var iGXy4 = n("AlertManagerDefinitionStatusCode")
+var if180 = n("AmpConfiguration")
+var icaZ6 = n("AnomalyDetectorAlias")
+var idlBh = n("AnomalyDetectorArn")
+var iBIcf = n("AnomalyDetectorConfiguration")
+var i6vus = n("AnomalyDetectorDescription")
+var iJ2hf = n("AnomalyDetectorEvaluationInterval")
+var ixPtu = n("AnomalyDetectorId")
+var iUNTr = n("AnomalyDetectorMissingDataAction")
+var iRQz7 = n("AnomalyDetectorStatus")
+var iVr6Z = n("AnomalyDetectorStatusCode")
+var itSc3 = n("AnomalyDetectorSummary")
+var iEFNU = n("AnomalyDetectorSummaryList")
+var icCUf = n("CloudWatchConfiguration")
+var iU989 = n("CloudWatchDatasetArn")
+var iYkui = n("CloudWatchLogDestination")
+var ijaGr = n("ClusterArn")
+var i4nBo = n("ComponentConfig")
+var irXRE = n("ConflictException")
+var iQg6S = n("Destination")
+var itLbN = n("EksConfiguration")
+var ihmVN = n("ExporterConfiguration")
+var iFoEm = n("ExporterList")
+var iToWf = n("FilterKey")
+var iRotc = n("FilterValue")
+var iCagl = n("FilterValues")
+var iXW48 = n("IamRoleArn")
+var ieXvk = n("IdempotencyToken")
+var iKLnz = n("IgnoreNearExpected")
+var iw1MU = n("InternalServerException")
+var iQGFc = n("KafkaExporterConfiguration")
+var itBp6 = n("KafkaExporterFilter")
+var iNyb9 = n("KmsKeyArn")
+var iuyTO = n("LabelName")
+var iZoHg = n("LabelSet")
+var icak3 = n("LabelValue")
+var i6Arh = n("LimitsPerLabelSet")
+var idyqO = n("LimitsPerLabelSetEntry")
+var ixVy5 = n("LimitsPerLabelSetList")
+var ighs9 = n("LoggingConfigurationMetadata")
+var izDo4 = n("LoggingConfigurationStatus")
+var irwnC = n("LoggingConfigurationStatusCode")
+var ithW0 = n("LoggingDestination")
+var iqm11 = n("LoggingDestinations")
+var iPuJp = n("LoggingFilter")
+var i99Z9 = n("LogGroupArn")
+var iZYZE = n("MskClusterArn")
+var isv7W = n("OpenSearchDomainArn")
+var iPNKD = n("OpenSearchExporterConfiguration")
+var iMfLZ = n("PaginationToken")
+var ignNo = n("PrometheusMetricLabelKey")
+var iaymj = n("PrometheusMetricLabelMap")
+var i3JGY = n("PrometheusMetricLabelValue")
+var ipqZa = n("QueryLoggingConfigurationMetadata")
+var i8CUY = n("QueryLoggingConfigurationStatus")
+var ie8h8 = n("QueryLoggingConfigurationStatusCode")
+var iFdeW = n("RandomCutForestConfiguration")
+var i5Ykz = n("RandomCutForestQuery")
+var ivunP = n("ResourceNotFoundException")
+var iO1Q7 = n("RoleConfiguration")
+var i1T37 = n("RuleGroupsNamespaceArn")
+var iu8P9 = n("RuleGroupsNamespaceData")
+var i4Cnr = n("RuleGroupsNamespaceDescription")
+var i3p9I = n("RuleGroupsNamespaceName")
+var iCSEF = n("RuleGroupsNamespaceStatus")
+var iqE5K = n("RuleGroupsNamespaceStatusCode")
+var iG3eD = n("RuleGroupsNamespaceSummary")
+var iqu69 = n("RuleGroupsNamespaceSummaryList")
+var iED1G = n("ScrapeConfiguration")
+var i3xwu = n("ScraperAlias")
+var itXgw = n("ScraperArn")
+var iNAb9 = n("ScraperComponent")
+var iUYGY = n("ScraperComponents")
+var ie2JP = n("ScraperComponentType")
+var i2AMg = n("ScraperDescription")
+var ixs91 = n("ScraperFilters")
+var in4Gn = n("ScraperId")
+var iqTro = n("ScraperLoggingConfigurationStatus")
+var ipzm6 = n("ScraperLoggingConfigurationStatusCode")
+var i1FJW = n("ScraperLoggingDestination")
+var i4QCa = n("ScraperStatus")
+var izBst = n("ScraperStatusCode")
+var iBE1Y = n("ScraperSummary")
+var i19ZY = n("ScraperSummaryList")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var i0a0b = n("ServiceQuotaExceededException")
+var iGj5T = n("Source")
+var iFQg1 = n("StatusReason")
+var i5fqj = n("StringMap")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var i2NH3 = n("Uri")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iRTRn = n("ValidationExceptionReason")
+var iMaPT = n("VpcConfiguration")
+var ie5xF = n("WorkspaceAlias")
+var ippa8 = n("WorkspaceArn")
+var ivqjW = n("WorkspaceConfigurationDescription")
+var i2bmH = n("WorkspaceConfigurationStatus")
+var iKLaO = n("WorkspaceConfigurationStatusCode")
+var iEGXj = n("WorkspaceDescription")
+var iL8d3 = n("WorkspaceId")
+var i58qq = n("WorkspacePolicyStatusCode")
+var ieUx6 = n("WorkspaceStatus")
+var i86Hn = n("WorkspaceStatusCode")
+var iZVbg = n("WorkspaceSummary")
+var itXzG = n("WorkspaceSummaryList")
+var iTbrF = n("CreateAlertManagerDefinitionRequest")
+var ieNCN = n("CreateAlertManagerDefinitionResponse")
+var ilMSN = n("CreateAnomalyDetectorRequest")
+var idf4h = n("CreateAnomalyDetectorResponse")
+var iYsAa = n("CreateLoggingConfigurationRequest")
+var iv47E = n("CreateLoggingConfigurationResponse")
+var iyzqc = n("CreateQueryLoggingConfigurationRequest")
+var iG2vJ = n("CreateQueryLoggingConfigurationResponse")
+var iF5TN = n("CreateRuleGroupsNamespaceRequest")
+var iXVuQ = n("CreateRuleGroupsNamespaceResponse")
+var i1N7y = n("CreateScraperRequest")
+var iCphl = n("CreateScraperResponse")
+var iyDSc = n("CreateWorkspaceRequest")
+var iBqUB = n("CreateWorkspaceResponse")
+var iZOtr = n("DeleteAlertManagerDefinitionRequest")
+var i02Yz = n("DeleteAnomalyDetectorRequest")
+var is5s6 = n("DeleteLoggingConfigurationRequest")
+var ieSTO = n("DeleteQueryLoggingConfigurationRequest")
+var igsIJ = n("DeleteResourcePolicyRequest")
+var ik4S6 = n("DeleteRuleGroupsNamespaceRequest")
+var irkJd = n("DeleteScraperRequest")
+var itrvK = n("DeleteScraperLoggingConfigurationRequest")
+var iENvW = n("DeleteScraperResponse")
+var iDISc = n("DeleteWorkspaceRequest")
+var i06JC = n("DescribeAlertManagerDefinitionRequest")
+var i5OF2 = n("DescribeAlertManagerDefinitionResponse")
+var ipC9F = n("DescribeAnomalyDetectorRequest")
+var iaXsL = n("DescribeAnomalyDetectorResponse")
+var iF1um = n("DescribeLoggingConfigurationRequest")
+var iu9sW = n("DescribeLoggingConfigurationResponse")
+var ignGb = n("DescribeQueryLoggingConfigurationRequest")
+var ii7Nq = n("DescribeQueryLoggingConfigurationResponse")
+var i9o0J = n("DescribeResourcePolicyRequest")
+var iZtWV = n("DescribeResourcePolicyResponse")
+var iWWy0 = n("DescribeRuleGroupsNamespaceRequest")
+var iFIHX = n("DescribeRuleGroupsNamespaceResponse")
+var iUcrt = n("DescribeScraperRequest")
+var iKF7t = n("DescribeScraperLoggingConfigurationRequest")
+var iXjEd = n("DescribeScraperLoggingConfigurationResponse")
+var i5TkB = n("DescribeScraperResponse")
+var iFKFs = n("DescribeWorkspaceConfigurationRequest")
+var iADas = n("DescribeWorkspaceConfigurationResponse")
+var i9SJK = n("DescribeWorkspaceRequest")
+var iIlpI = n("DescribeWorkspaceResponse")
+var iVRWl = n("GetDefaultScraperConfigurationRequest")
+var ijdxE = n("GetDefaultScraperConfigurationResponse")
+var iirhG = n("ListAnomalyDetectorsRequest")
+var iw1yW = n("ListAnomalyDetectorsResponse")
+var izqVn = n("ListRuleGroupsNamespacesRequest")
+var ioMnj = n("ListRuleGroupsNamespacesResponse")
+var icgzM = n("ListScrapersRequest")
+var in9zy = n("ListScrapersResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var im7Fb = n("ListWorkspacesRequest")
+var i7cXO = n("ListWorkspacesResponse")
+var iXYQM = n("PutAlertManagerDefinitionRequest")
+var idGvO = n("PutAlertManagerDefinitionResponse")
+var iJXnv = n("PutAnomalyDetectorRequest")
+var ikACb = n("PutAnomalyDetectorResponse")
+var ihSGw = n("PutResourcePolicyRequest")
+var iV188 = n("PutResourcePolicyResponse")
+var iORLO = n("PutRuleGroupsNamespaceRequest")
+var ilcYy = n("PutRuleGroupsNamespaceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iXpCY = n("UpdateLoggingConfigurationRequest")
+var iB3fz = n("UpdateLoggingConfigurationResponse")
+var iUB2s = n("UpdateQueryLoggingConfigurationRequest")
+var iQ8nq = n("UpdateQueryLoggingConfigurationResponse")
+var in9IR = n("UpdateScraperRequest")
+var iv6jU = n("UpdateScraperLoggingConfigurationRequest")
+var ixVjK = n("UpdateScraperLoggingConfigurationResponse")
+var i2hYW = n("UpdateScraperResponse")
+var iH83S = n("UpdateWorkspaceAliasRequest")
+var iLta4 = n("UpdateWorkspaceConfigurationRequest")
+var iEkeg = n("UpdateWorkspaceConfigurationResponse")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pBoolean = p("Boolean")
+var pUnit = p("Unit")
+var pDouble = p("Double")
+var pInteger = p("Integer")
+var pLong = p("Long")
+var pBlob = p("Blob")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/anomalydetectors",
+	URI:  "/workspaces/{workspaceId}/alertmanager/definition",
 	Code: 202}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/logging",
+	URI:  "/workspaces/{workspaceId}/anomalydetectors",
 	Code: 202}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/logging/query",
+	URI:  "/workspaces/{workspaceId}/logging",
 	Code: 202}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/rulegroupsnamespaces",
+	URI:  "/workspaces/{workspaceId}/logging/query",
 	Code: 202}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/scrapers",
+	URI:  "/workspaces/{workspaceId}/rulegroupsnamespaces",
 	Code: 202}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces",
+	URI:  "/scrapers",
 	Code: 202}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workspaces/{workspaceId}/alertmanager/definition",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces",
 	Code: 202}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workspaces/{workspaceId}/anomalydetectors/{anomalyDetectorId}",
+	URI:  "/workspaces/{workspaceId}/alertmanager/definition",
 	Code: 202}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workspaces/{workspaceId}/logging",
+	URI:  "/workspaces/{workspaceId}/anomalydetectors/{anomalyDetectorId}",
 	Code: 202}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workspaces/{workspaceId}/logging/query",
+	URI:  "/workspaces/{workspaceId}/logging",
 	Code: 202}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workspaces/{workspaceId}/policy",
+	URI:  "/workspaces/{workspaceId}/logging/query",
 	Code: 202}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workspaces/{workspaceId}/rulegroupsnamespaces/{name}",
+	URI:  "/workspaces/{workspaceId}/policy",
 	Code: 202}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/scrapers/{scraperId}",
+	URI:  "/workspaces/{workspaceId}/rulegroupsnamespaces/{name}",
 	Code: 202}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/scrapers/{scraperId}/logging-configuration",
+	URI:  "/scrapers/{scraperId}",
 	Code: 202}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/scrapers/{scraperId}/logging-configuration",
+	Code: 202}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/workspaces/{workspaceId}",
 	Code: 202}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/alertmanager/definition",
-	Code: 200}}, DirectMask: 0x2}
 var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/anomalydetectors/{anomalyDetectorId}",
+	URI:  "/workspaces/{workspaceId}/alertmanager/definition",
 	Code: 200}}, DirectMask: 0x2}
 var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/logging",
+	URI:  "/workspaces/{workspaceId}/anomalydetectors/{anomalyDetectorId}",
 	Code: 200}}, DirectMask: 0x2}
 var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/logging/query",
+	URI:  "/workspaces/{workspaceId}/logging",
 	Code: 200}}, DirectMask: 0x2}
 var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/policy",
+	URI:  "/workspaces/{workspaceId}/logging/query",
 	Code: 200}}, DirectMask: 0x2}
 var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/rulegroupsnamespaces/{name}",
+	URI:  "/workspaces/{workspaceId}/policy",
 	Code: 200}}, DirectMask: 0x2}
 var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scrapers/{scraperId}",
+	URI:  "/workspaces/{workspaceId}/rulegroupsnamespaces/{name}",
 	Code: 200}}, DirectMask: 0x2}
 var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scrapers/{scraperId}/logging-configuration",
+	URI:  "/scrapers/{scraperId}",
 	Code: 200}}, DirectMask: 0x2}
 var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}",
+	URI:  "/scrapers/{scraperId}/logging-configuration",
 	Code: 200}}, DirectMask: 0x2}
 var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/configuration",
+	URI:  "/workspaces/{workspaceId}",
 	Code: 200}}, DirectMask: 0x2}
 var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scraperconfiguration",
+	URI:  "/workspaces/{workspaceId}/configuration",
 	Code: 200}}, DirectMask: 0x2}
 var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/anomalydetectors",
+	URI:  "/scraperconfiguration",
 	Code: 200}}, DirectMask: 0x2}
 var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/rulegroupsnamespaces",
+	URI:  "/workspaces/{workspaceId}/anomalydetectors",
 	Code: 200}}, DirectMask: 0x2}
 var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scrapers",
+	URI:  "/workspaces/{workspaceId}/rulegroupsnamespaces",
 	Code: 200}}, DirectMask: 0x2}
 var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
+	URI:  "/scrapers",
 	Code: 200}}, DirectMask: 0x2}
 var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/workspaces",
 	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workspaces/{workspaceId}/alertmanager/definition",
 	Code: 202}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workspaces/{workspaceId}/anomalydetectors/{anomalyDetectorId}",
 	Code: 202}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workspaces/{workspaceId}/policy",
 	Code: 202}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workspaces/{workspaceId}/rulegroupsnamespaces/{name}",
 	Code: 202}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workspaces/{workspaceId}/logging",
 	Code: 202}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workspaces/{workspaceId}/logging/query",
 	Code: 202}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/scrapers/{scraperId}",
 	Code: 202}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/scrapers/{scraperId}/logging-configuration",
 	Code: 202}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/workspaces/{workspaceId}/alias",
 	Code: 204}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/workspaces/{workspaceId}/configuration",
 	Code: 202}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "revisionId"}}, DirectMask: 0x10}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "alias"}}, DirectMask: 0x10}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPQueryParams{}}, DirectMask: 0x80000}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "revisionId"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "alias"}}, DirectMask: 0x10}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPQueryParams{}}, DirectMask: 0x80000}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAlertManagerDefinitionDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sAlertManagerDefinitionDescription_status, &sAlertManagerDefinitionDescription_data, &sAlertManagerDefinitionDescription_createdAt, &sAlertManagerDefinitionDescription_modifiedAt}}
-var mAlertManagerDefinitionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAlertManagerDefinitionStatus_statusCode, &sAlertManagerDefinitionStatus_statusReason}}
-var mAmpConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAmpConfiguration_workspaceArn}}
-var mAnomalyDetectorConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyDetectorConfiguration_randomCutForest}}
-var mAnomalyDetectorDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyDetectorDescription_arn, &sAnomalyDetectorDescription_anomalyDetectorId, &sAnomalyDetectorDescription_alias, &sAnomalyDetectorDescription_evaluationIntervalInSeconds, &sAnomalyDetectorDescription_missingDataAction, &sAnomalyDetectorDescription_configuration, &sAnomalyDetectorDescription_labels, &sAnomalyDetectorDescription_status, &sAnomalyDetectorDescription_createdAt, &sAnomalyDetectorDescription_modifiedAt, &sAnomalyDetectorDescription_tags}, Hash: &hAnomalyDetectorDescription}
-var mAnomalyDetectorMissingDataAction = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyDetectorMissingDataAction_markAsAnomaly, &sAnomalyDetectorMissingDataAction_skip}}
-var mAnomalyDetectorStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyDetectorStatus_statusCode, &sAnomalyDetectorStatus_statusReason}}
-var mAnomalyDetectorStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyDetectorStatusCode_CREATING, &sAnomalyDetectorStatusCode_ACTIVE, &sAnomalyDetectorStatusCode_UPDATING, &sAnomalyDetectorStatusCode_DELETING, &sAnomalyDetectorStatusCode_CREATION_FAILED, &sAnomalyDetectorStatusCode_UPDATE_FAILED, &sAnomalyDetectorStatusCode_DELETION_FAILED}}
-var mAnomalyDetectorSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAnomalyDetectorSummary_arn, &sAnomalyDetectorSummary_anomalyDetectorId, &sAnomalyDetectorSummary_alias, &sAnomalyDetectorSummary_status, &sAnomalyDetectorSummary_createdAt, &sAnomalyDetectorSummary_modifiedAt, &sAnomalyDetectorSummary_tags}}
-var m_AnomalyDetectorSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AnomalyDetectorSummaryList_member}}
-var mCloudWatchConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchConfiguration_datasetArn}}
-var mCloudWatchLogDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchLogDestination_logGroupArn}}
-var mComponentConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentConfig_options}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sDestination_ampConfiguration, &sDestination_cloudWatchConfiguration}}
-var mEksConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEksConfiguration_clusterArn, &sEksConfiguration_securityGroupIds, &sEksConfiguration_subnetIds}}
-var mExporterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sExporterConfiguration_openSearchConfiguration, &sExporterConfiguration_kafkaConfiguration}}
-var m_ExporterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExporterList_member}}
-var m_FilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterValues_member}}
-var mIgnoreNearExpected = smithy.SchemaMembers{List: []*smithy.Schema{&sIgnoreNearExpected_amount, &sIgnoreNearExpected_ratio}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mKafkaExporterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sKafkaExporterConfiguration_clusterArn, &sKafkaExporterConfiguration_topicFilter, &sKafkaExporterConfiguration_consumerGroupFilter}}
-var m_LabelSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_LabelSet_key, &s_LabelSet_value}}
-var mLimitsPerLabelSet = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitsPerLabelSet_limits, &sLimitsPerLabelSet_labelSet}}
-var mLimitsPerLabelSetEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitsPerLabelSetEntry_maxSeries}}
-var m_LimitsPerLabelSetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LimitsPerLabelSetList_member}}
-var mLoggingConfigurationMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sLoggingConfigurationMetadata_status, &sLoggingConfigurationMetadata_workspace, &sLoggingConfigurationMetadata_logGroupArn, &sLoggingConfigurationMetadata_createdAt, &sLoggingConfigurationMetadata_modifiedAt}}
-var mLoggingConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLoggingConfigurationStatus_statusCode, &sLoggingConfigurationStatus_statusReason}}
-var mLoggingDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sLoggingDestination_cloudWatchLogs, &sLoggingDestination_filters}}
-var m_LoggingDestinations = smithy.SchemaMembers{List: []*smithy.Schema{&s_LoggingDestinations_member}}
-var mLoggingFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sLoggingFilter_qspThreshold}}
-var mOpenSearchExporterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sOpenSearchExporterConfiguration_domainArn}}
-var m_PrometheusMetricLabelMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_PrometheusMetricLabelMap_key, &s_PrometheusMetricLabelMap_value}}
-var mQueryLoggingConfigurationMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryLoggingConfigurationMetadata_status, &sQueryLoggingConfigurationMetadata_workspace, &sQueryLoggingConfigurationMetadata_destinations, &sQueryLoggingConfigurationMetadata_createdAt, &sQueryLoggingConfigurationMetadata_modifiedAt}}
-var mQueryLoggingConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryLoggingConfigurationStatus_statusCode, &sQueryLoggingConfigurationStatus_statusReason}}
-var mRandomCutForestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRandomCutForestConfiguration_query, &sRandomCutForestConfiguration_shingleSize, &sRandomCutForestConfiguration_sampleSize, &sRandomCutForestConfiguration_ignoreNearExpectedFromAbove, &sRandomCutForestConfiguration_ignoreNearExpectedFromBelow}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mRoleConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRoleConfiguration_sourceRoleArn, &sRoleConfiguration_targetRoleArn}}
-var mRuleGroupsNamespaceDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleGroupsNamespaceDescription_arn, &sRuleGroupsNamespaceDescription_name, &sRuleGroupsNamespaceDescription_status, &sRuleGroupsNamespaceDescription_data, &sRuleGroupsNamespaceDescription_createdAt, &sRuleGroupsNamespaceDescription_modifiedAt, &sRuleGroupsNamespaceDescription_tags}}
-var mRuleGroupsNamespaceStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleGroupsNamespaceStatus_statusCode, &sRuleGroupsNamespaceStatus_statusReason}}
-var mRuleGroupsNamespaceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleGroupsNamespaceSummary_arn, &sRuleGroupsNamespaceSummary_name, &sRuleGroupsNamespaceSummary_status, &sRuleGroupsNamespaceSummary_createdAt, &sRuleGroupsNamespaceSummary_modifiedAt, &sRuleGroupsNamespaceSummary_tags}}
-var m_RuleGroupsNamespaceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleGroupsNamespaceSummaryList_member}}
-var mScrapeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sScrapeConfiguration_configurationBlob}}
-var mScraperComponent = smithy.SchemaMembers{List: []*smithy.Schema{&sScraperComponent_type, &sScraperComponent_config}}
-var m_ScraperComponents = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScraperComponents_member}}
-var mScraperDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sScraperDescription_alias, &sScraperDescription_scraperId, &sScraperDescription_arn, &sScraperDescription_roleArn, &sScraperDescription_status, &sScraperDescription_createdAt, &sScraperDescription_lastModifiedAt, &sScraperDescription_tags, &sScraperDescription_statusReason, &sScraperDescription_scrapeConfiguration, &sScraperDescription_source, &sScraperDescription_destination, &sScraperDescription_roleConfiguration, &sScraperDescription_exporters}, Hash: &hScraperDescription}
-var m_ScraperFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScraperFilters_key, &s_ScraperFilters_value}}
-var mScraperLoggingConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sScraperLoggingConfigurationStatus_statusCode, &sScraperLoggingConfigurationStatus_statusReason}}
-var mScraperLoggingDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sScraperLoggingDestination_cloudWatchLogs}}
-var mScraperStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sScraperStatus_statusCode}}
-var mScraperSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sScraperSummary_alias, &sScraperSummary_scraperId, &sScraperSummary_arn, &sScraperSummary_roleArn, &sScraperSummary_status, &sScraperSummary_createdAt, &sScraperSummary_lastModifiedAt, &sScraperSummary_tags, &sScraperSummary_statusReason, &sScraperSummary_source, &sScraperSummary_destination, &sScraperSummary_roleConfiguration, &sScraperSummary_exporters}, Hash: &hScraperSummary}
-var m_ScraperSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScraperSummaryList_member}}
-var m_SecurityGroupIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupIds_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mSource = smithy.SchemaMembers{List: []*smithy.Schema{&sSource_eksConfiguration, &sSource_vpcConfiguration}}
-var m_StringMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringMap_key, &s_StringMap_value}}
-var m_SubnetIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetIds_member}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mVpcConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcConfiguration_securityGroupIds, &sVpcConfiguration_subnetIds}}
-var mWorkspaceConfigurationDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkspaceConfigurationDescription_status, &sWorkspaceConfigurationDescription_limitsPerLabelSet, &sWorkspaceConfigurationDescription_retentionPeriodInDays, &sWorkspaceConfigurationDescription_outOfOrderTimeWindowInSeconds, &sWorkspaceConfigurationDescription_ruleQueryOffsetInSeconds}}
-var mWorkspaceConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkspaceConfigurationStatus_statusCode, &sWorkspaceConfigurationStatus_statusReason}}
-var mWorkspaceDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkspaceDescription_workspaceId, &sWorkspaceDescription_alias, &sWorkspaceDescription_arn, &sWorkspaceDescription_status, &sWorkspaceDescription_prometheusEndpoint, &sWorkspaceDescription_createdAt, &sWorkspaceDescription_tags, &sWorkspaceDescription_kmsKeyArn}}
-var mWorkspaceStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkspaceStatus_statusCode}}
-var mWorkspaceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkspaceSummary_workspaceId, &sWorkspaceSummary_alias, &sWorkspaceSummary_arn, &sWorkspaceSummary_status, &sWorkspaceSummary_createdAt, &sWorkspaceSummary_tags, &sWorkspaceSummary_kmsKeyArn}}
-var m_WorkspaceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkspaceSummaryList_member}}
-var mCreateAlertManagerDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAlertManagerDefinitionRequest_workspaceId, &sCreateAlertManagerDefinitionRequest_data, &sCreateAlertManagerDefinitionRequest_clientToken}}
-var mCreateAlertManagerDefinitionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAlertManagerDefinitionResponse_status}}
-var mCreateAnomalyDetectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAnomalyDetectorRequest_workspaceId, &sCreateAnomalyDetectorRequest_alias, &sCreateAnomalyDetectorRequest_evaluationIntervalInSeconds, &sCreateAnomalyDetectorRequest_missingDataAction, &sCreateAnomalyDetectorRequest_configuration, &sCreateAnomalyDetectorRequest_labels, &sCreateAnomalyDetectorRequest_clientToken, &sCreateAnomalyDetectorRequest_tags}}
-var mCreateAnomalyDetectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAnomalyDetectorResponse_anomalyDetectorId, &sCreateAnomalyDetectorResponse_arn, &sCreateAnomalyDetectorResponse_status, &sCreateAnomalyDetectorResponse_tags}}
-var mCreateLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLoggingConfigurationRequest_workspaceId, &sCreateLoggingConfigurationRequest_logGroupArn, &sCreateLoggingConfigurationRequest_clientToken}}
-var mCreateLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLoggingConfigurationResponse_status}}
-var mCreateQueryLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateQueryLoggingConfigurationRequest_workspaceId, &sCreateQueryLoggingConfigurationRequest_destinations, &sCreateQueryLoggingConfigurationRequest_clientToken}}
-var mCreateQueryLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateQueryLoggingConfigurationResponse_status}}
-var mCreateRuleGroupsNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleGroupsNamespaceRequest_workspaceId, &sCreateRuleGroupsNamespaceRequest_name, &sCreateRuleGroupsNamespaceRequest_data, &sCreateRuleGroupsNamespaceRequest_clientToken, &sCreateRuleGroupsNamespaceRequest_tags}}
-var mCreateRuleGroupsNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuleGroupsNamespaceResponse_name, &sCreateRuleGroupsNamespaceResponse_arn, &sCreateRuleGroupsNamespaceResponse_status, &sCreateRuleGroupsNamespaceResponse_tags}}
-var mCreateScraperRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScraperRequest_alias, &sCreateScraperRequest_scrapeConfiguration, &sCreateScraperRequest_source, &sCreateScraperRequest_destination, &sCreateScraperRequest_roleConfiguration, &sCreateScraperRequest_clientToken, &sCreateScraperRequest_tags, &sCreateScraperRequest_exporters}}
-var mCreateScraperResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScraperResponse_scraperId, &sCreateScraperResponse_arn, &sCreateScraperResponse_status, &sCreateScraperResponse_tags}}
-var mCreateWorkspaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkspaceRequest_alias, &sCreateWorkspaceRequest_clientToken, &sCreateWorkspaceRequest_tags, &sCreateWorkspaceRequest_kmsKeyArn}}
-var mCreateWorkspaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkspaceResponse_workspaceId, &sCreateWorkspaceResponse_arn, &sCreateWorkspaceResponse_status, &sCreateWorkspaceResponse_tags, &sCreateWorkspaceResponse_kmsKeyArn}}
-var mDeleteAlertManagerDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAlertManagerDefinitionRequest_workspaceId, &sDeleteAlertManagerDefinitionRequest_clientToken}}
-var mDeleteAnomalyDetectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAnomalyDetectorRequest_workspaceId, &sDeleteAnomalyDetectorRequest_anomalyDetectorId, &sDeleteAnomalyDetectorRequest_clientToken}}
-var mDeleteLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLoggingConfigurationRequest_workspaceId, &sDeleteLoggingConfigurationRequest_clientToken}}
-var mDeleteQueryLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteQueryLoggingConfigurationRequest_workspaceId, &sDeleteQueryLoggingConfigurationRequest_clientToken}}
-var mDeleteResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourcePolicyRequest_workspaceId, &sDeleteResourcePolicyRequest_clientToken, &sDeleteResourcePolicyRequest_revisionId}}
-var mDeleteRuleGroupsNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRuleGroupsNamespaceRequest_workspaceId, &sDeleteRuleGroupsNamespaceRequest_name, &sDeleteRuleGroupsNamespaceRequest_clientToken}}
-var mDeleteScraperRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteScraperRequest_scraperId, &sDeleteScraperRequest_clientToken}}
-var mDeleteScraperLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteScraperLoggingConfigurationRequest_scraperId, &sDeleteScraperLoggingConfigurationRequest_clientToken}}
-var mDeleteScraperResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteScraperResponse_scraperId, &sDeleteScraperResponse_status}}
-var mDeleteWorkspaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkspaceRequest_workspaceId, &sDeleteWorkspaceRequest_clientToken}}
-var mDescribeAlertManagerDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAlertManagerDefinitionRequest_workspaceId}}
-var mDescribeAlertManagerDefinitionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAlertManagerDefinitionResponse_alertManagerDefinition}}
-var mDescribeAnomalyDetectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAnomalyDetectorRequest_workspaceId, &sDescribeAnomalyDetectorRequest_anomalyDetectorId}}
-var mDescribeAnomalyDetectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAnomalyDetectorResponse_anomalyDetector}}
-var mDescribeLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLoggingConfigurationRequest_workspaceId}}
-var mDescribeLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLoggingConfigurationResponse_loggingConfiguration}}
-var mDescribeQueryLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeQueryLoggingConfigurationRequest_workspaceId}}
-var mDescribeQueryLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeQueryLoggingConfigurationResponse_queryLoggingConfiguration}}
-var mDescribeResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResourcePolicyRequest_workspaceId}}
-var mDescribeResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResourcePolicyResponse_policyDocument, &sDescribeResourcePolicyResponse_policyStatus, &sDescribeResourcePolicyResponse_revisionId}}
-var mDescribeRuleGroupsNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRuleGroupsNamespaceRequest_workspaceId, &sDescribeRuleGroupsNamespaceRequest_name}}
-var mDescribeRuleGroupsNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRuleGroupsNamespaceResponse_ruleGroupsNamespace}}
-var mDescribeScraperRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeScraperRequest_scraperId}}
-var mDescribeScraperLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeScraperLoggingConfigurationRequest_scraperId}}
-var mDescribeScraperLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeScraperLoggingConfigurationResponse_status, &sDescribeScraperLoggingConfigurationResponse_scraperId, &sDescribeScraperLoggingConfigurationResponse_loggingDestination, &sDescribeScraperLoggingConfigurationResponse_scraperComponents, &sDescribeScraperLoggingConfigurationResponse_modifiedAt}}
-var mDescribeScraperResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeScraperResponse_scraper}}
-var mDescribeWorkspaceConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkspaceConfigurationRequest_workspaceId}}
-var mDescribeWorkspaceConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkspaceConfigurationResponse_workspaceConfiguration}}
-var mDescribeWorkspaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkspaceRequest_workspaceId}}
-var mDescribeWorkspaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkspaceResponse_workspace}}
-var mGetDefaultScraperConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDefaultScraperConfigurationResponse_configuration}}
-var mListAnomalyDetectorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAnomalyDetectorsRequest_workspaceId, &sListAnomalyDetectorsRequest_alias, &sListAnomalyDetectorsRequest_maxResults, &sListAnomalyDetectorsRequest_nextToken}}
-var mListAnomalyDetectorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAnomalyDetectorsResponse_anomalyDetectors, &sListAnomalyDetectorsResponse_nextToken}}
-var mListRuleGroupsNamespacesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuleGroupsNamespacesRequest_workspaceId, &sListRuleGroupsNamespacesRequest_name, &sListRuleGroupsNamespacesRequest_nextToken, &sListRuleGroupsNamespacesRequest_maxResults}}
-var mListRuleGroupsNamespacesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuleGroupsNamespacesResponse_ruleGroupsNamespaces, &sListRuleGroupsNamespacesResponse_nextToken}}
-var mListScrapersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListScrapersRequest_filters, &sListScrapersRequest_nextToken, &sListScrapersRequest_maxResults}}
-var mListScrapersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListScrapersResponse_scrapers, &sListScrapersResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mListWorkspacesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkspacesRequest_nextToken, &sListWorkspacesRequest_alias, &sListWorkspacesRequest_maxResults}}
-var mListWorkspacesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkspacesResponse_workspaces, &sListWorkspacesResponse_nextToken}}
-var mPutAlertManagerDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAlertManagerDefinitionRequest_workspaceId, &sPutAlertManagerDefinitionRequest_data, &sPutAlertManagerDefinitionRequest_clientToken}}
-var mPutAlertManagerDefinitionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAlertManagerDefinitionResponse_status}}
-var mPutAnomalyDetectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAnomalyDetectorRequest_workspaceId, &sPutAnomalyDetectorRequest_anomalyDetectorId, &sPutAnomalyDetectorRequest_evaluationIntervalInSeconds, &sPutAnomalyDetectorRequest_missingDataAction, &sPutAnomalyDetectorRequest_configuration, &sPutAnomalyDetectorRequest_labels, &sPutAnomalyDetectorRequest_clientToken}}
-var mPutAnomalyDetectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAnomalyDetectorResponse_anomalyDetectorId, &sPutAnomalyDetectorResponse_arn, &sPutAnomalyDetectorResponse_status, &sPutAnomalyDetectorResponse_tags}}
-var mPutResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyRequest_workspaceId, &sPutResourcePolicyRequest_policyDocument, &sPutResourcePolicyRequest_clientToken, &sPutResourcePolicyRequest_revisionId}}
-var mPutResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyResponse_policyStatus, &sPutResourcePolicyResponse_revisionId}}
-var mPutRuleGroupsNamespaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRuleGroupsNamespaceRequest_workspaceId, &sPutRuleGroupsNamespaceRequest_name, &sPutRuleGroupsNamespaceRequest_data, &sPutRuleGroupsNamespaceRequest_clientToken}}
-var mPutRuleGroupsNamespaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRuleGroupsNamespaceResponse_name, &sPutRuleGroupsNamespaceResponse_arn, &sPutRuleGroupsNamespaceResponse_status, &sPutRuleGroupsNamespaceResponse_tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLoggingConfigurationRequest_workspaceId, &sUpdateLoggingConfigurationRequest_logGroupArn, &sUpdateLoggingConfigurationRequest_clientToken}}
-var mUpdateLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLoggingConfigurationResponse_status}}
-var mUpdateQueryLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQueryLoggingConfigurationRequest_workspaceId, &sUpdateQueryLoggingConfigurationRequest_destinations, &sUpdateQueryLoggingConfigurationRequest_clientToken}}
-var mUpdateQueryLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQueryLoggingConfigurationResponse_status}}
-var mUpdateScraperRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScraperRequest_scraperId, &sUpdateScraperRequest_alias, &sUpdateScraperRequest_scrapeConfiguration, &sUpdateScraperRequest_destination, &sUpdateScraperRequest_roleConfiguration, &sUpdateScraperRequest_clientToken, &sUpdateScraperRequest_exporters}}
-var mUpdateScraperLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScraperLoggingConfigurationRequest_scraperId, &sUpdateScraperLoggingConfigurationRequest_loggingDestination, &sUpdateScraperLoggingConfigurationRequest_scraperComponents}}
-var mUpdateScraperLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScraperLoggingConfigurationResponse_status}}
-var mUpdateScraperResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScraperResponse_scraperId, &sUpdateScraperResponse_arn, &sUpdateScraperResponse_status, &sUpdateScraperResponse_tags}}
-var mUpdateWorkspaceAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWorkspaceAliasRequest_workspaceId, &sUpdateWorkspaceAliasRequest_alias, &sUpdateWorkspaceAliasRequest_clientToken}}
-var mUpdateWorkspaceConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWorkspaceConfigurationRequest_workspaceId, &sUpdateWorkspaceConfigurationRequest_clientToken, &sUpdateWorkspaceConfigurationRequest_limitsPerLabelSet, &sUpdateWorkspaceConfigurationRequest_retentionPeriodInDays, &sUpdateWorkspaceConfigurationRequest_outOfOrderTimeWindowInSeconds, &sUpdateWorkspaceConfigurationRequest_ruleQueryOffsetInSeconds}}
-var mUpdateWorkspaceConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWorkspaceConfigurationResponse_status}}
+var mrhKV = l(&seVOu)
+var mUfRe = l(&s3l9n, &sToIS, &saDgl, &sgXES)
+var mtYlD = l(&svCDW, &sKIdG)
+var mf180 = l(&s74NS)
+var mBIcf = l(&sRJz5)
+var m6vus = lh(&h6vus, &ss54A, &sBMEj, &sXMAF, &sOWo4, &sSNf2, &sNJ6B, &sW1fs, &sJcmK, &szOt6, &sL1AO, &sI6cs)
+var mUNTr = l(&s8m0N, &sVO6u)
+var mRQz7 = l(&sh4FG, &sQcee)
+var mVr6Z = l(&si3Lb, &sg0Wo, &sn60G, &sPnUc, &sIWyP, &sKvZi, &szo4R)
+var mtSc3 = l(&sHU5u, &s55ew, &sK3JB, &sMaWS, &scDzH, &s01zu, &sMLrC)
+var mEFNU = l(&sg92l)
+var mcCUf = l(&sMasZ)
+var mYkui = l(&sCljx)
+var m4nBo = l(&s4ngO)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mQg6S = l(&s2Z2y, &sqL70)
+var mtLbN = l(&sKMlb, &sPVjP, &sRWSQ)
+var mhmVN = l(&sj44Z, &slTxr)
+var mFoEm = l(&sNBtU)
+var mCagl = l(&sgy5m)
+var mKLnz = l(&spX8N, &sYkQZ)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mQGFc = l(&sh2Oi, &snJBv, &sqyoM)
+var mZoHg = l(&sJyuW, &suEzv)
+var m6Arh = l(&s0rz1, &sAy8g)
+var mdyqO = l(&s17yC)
+var mxVy5 = l(&sznms)
+var mghs9 = l(&sntrF, &s431O, &sxh73, &sPwgu, &swbx1)
+var mzDo4 = l(&s7DlB, &sU6yP)
+var mthW0 = l(&shjvn, &swotr)
+var mqm11 = l(&sA1u0)
+var mPuJp = l(&sAJl5)
+var mPNKD = l(&s0kjx)
+var maymj = l(&sFZjK, &sL82G)
+var mpqZa = l(&sxpqP, &sylFm, &sfvfl, &sYxtf, &s60T5)
+var m8CUY = l(&syLWu, &sRC6y)
+var mFdeW = l(&s7B7m, &sbPO0, &sTRb0, &sKmfi, &sop7l)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mO1Q7 = l(&szHTn, &smyGC)
+var m4Cnr = l(&s6bbo, &swFSo, &sI4x9, &s5d2y, &sVy7b, &sLXeV, &sr6xr)
+var mCSEF = l(&sBqnE, &s2uMc)
+var mG3eD = l(&saQ9e, &sx1Tm, &ssKCh, &smY3T, &s2n4p, &sDZzu)
+var mqu69 = l(&sBNRf)
+var mED1G = l(&sj49A)
+var mNAb9 = l(&sWJCK, &syvKc)
+var mUYGY = l(&sUOIu)
+var m2AMg = lh(&h2AMg, &sGgVw, &s3gY7, &sMMzE, &s1Efm, &smHMR, &saJ9X, &sRLAy, &syZGd, &smeJO, &srkFX, &szGDg, &sqB1T, &sWOzB, &s0FWx)
+var mxs91 = l(&sE420, &sOsKn)
+var mqTro = l(&si5J6, &sZl8H)
+var m1FJW = l(&sCZAP)
+var m4QCa = l(&swU59)
+var mBE1Y = lh(&hBE1Y, &snFpe, &sw0lA, &sgxkX, &sy423, &s6gr1, &sFtAw, &szI4F, &sczr3, &s6FVV, &s5VPX, &s2A1Z, &sRxOS, &sA1sl)
+var m19ZY = l(&sd9Fm)
+var mP7pJ = l(&s0WCH)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mGj5T = l(&s6hOd, &smmiJ)
+var m5fqj = l(&sitSt, &sSF18)
+var mOzZV = l(&svkqu)
+var mZ7sN = l(&sliN7)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mMaPT = l(&smEcc, &sxgzs)
+var mvqjW = l(&s370l, &sCF69, &stHzM, &sBnu6, &s4Lqc)
+var m2bmH = l(&sIzR6, &sTOip)
+var mEGXj = l(&sJvQN, &sEiWJ, &ssyM8, &s1T78, &sYNTY, &siKpF, &s52GJ, &srrCX)
+var meUx6 = l(&sgeS3)
+var mZVbg = l(&sRV7a, &sLtoK, &su77j, &s0czi, &si0gU, &sLMM7, &sQ1bh)
+var mtXzG = l(&sRlI3)
+var mTbrF = l(&sNIVD, &s0Wxv, &sw3kT)
+var meNCN = l(&sG9aK)
+var mlMSN = l(&sadBZ, &sqIHq, &sch5l, &sqKCY, &sCYJN, &sVFA7, &sruIv, &sDNrd)
+var mdf4h = l(&sllHG, &sJchw, &s2Nan, &sVCWz)
+var mYsAa = l(&soXbh, &sqvXl, &sqlrU)
+var mv47E = l(&shbBR)
+var myzqc = l(&s1pGZ, &sBvYY, &sVM6c)
+var mG2vJ = l(&st1MR)
+var mF5TN = l(&srCkn, &sd60D, &sCcug, &svZZG, &sPR0c)
+var mXVuQ = l(&sRobB, &sPyOe, &sWPfs, &s57A1)
+var m1N7y = l(&sQO0N, &sWLxj, &sbkTs, &sgGbe, &sROln, &suwyU, &sq9lq, &s8U9p)
+var mCphl = l(&sLcX8, &sKq8e, &skcNU, &svecX)
+var myDSc = l(&sYlXM, &sRjXe, &saym4, &s4vsd)
+var mBqUB = l(&sLKy9, &sL2zb, &szgP0, &s9NBE, &sdiuO)
+var mZOtr = l(&shkXr, &s3hiZ)
+var m02Yz = l(&sDjlf, &sO8IW, &sWmdL)
+var ms5s6 = l(&sBEYn, &sjLAD)
+var meSTO = l(&sjE8J, &siXql)
+var mgsIJ = l(&sNq1n, &sWgMw, &sOG1C)
+var mk4S6 = l(&sEumn, &sUDyb, &suLKi)
+var mrkJd = l(&sJzqb, &s9nMj)
+var mtrvK = l(&sbeEx, &spHjT)
+var mENvW = l(&skcmL, &s3tkj)
+var mDISc = l(&skrJN, &soMFW)
+var m06JC = l(&swvVl)
+var m5OF2 = l(&saLO8)
+var mpC9F = l(&sVUhm, &sAbKa)
+var maXsL = l(&s5ozv)
+var mF1um = l(&sSbtF)
+var mu9sW = l(&sF9KQ)
+var mgnGb = l(&sgTk0)
+var mi7Nq = l(&sS9Dy)
+var m9o0J = l(&sm7je)
+var mZtWV = l(&sWcAQ, &skBiu, &s2dvP)
+var mWWy0 = l(&sk1yD, &ssdXn)
+var mFIHX = l(&slInA)
+var mUcrt = l(&s9whb)
+var mKF7t = l(&sHsCM)
+var mXjEd = l(&soQjS, &sCYG1, &sc93D, &szBZE, &s7oEv)
+var m5TkB = l(&sLLLK)
+var mFKFs = l(&segm3)
+var mADas = l(&syN3Z)
+var m9SJK = l(&sU6Iu)
+var mIlpI = l(&sXSIM)
+var mjdxE = l(&sHPXG)
+var mirhG = l(&stVmO, &s4PDI, &slb4u, &sJTF8)
+var mw1yW = l(&sOr61, &sFhfi)
+var mzqVn = l(&s8EAT, &sRgtw, &s3rco, &sDQbe)
+var moMnj = l(&sXdTC, &sfz5D)
+var mcgzM = l(&srtIm, &sRvG3, &smsjd)
+var mn9zy = l(&stRYc, &sgeQJ)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mm7Fb = l(&sUU31, &s9Apq, &sAyfc)
+var m7cXO = l(&san33, &s9KIi)
+var mXYQM = l(&sn0Xz, &sCPTW, &sOGOO)
+var mdGvO = l(&sNY9V)
+var mJXnv = l(&stBuK, &sF6Gp, &sdR1g, &sFn07, &sOz7T, &snpso, &sb8wg)
+var mkACb = l(&sS6Cl, &sM9wO, &s7RGk, &spxAv)
+var mhSGw = l(&sunWc, &s5tq3, &sGogi, &sw0JH)
+var mV188 = l(&sh1La, &sdJRG)
+var mORLO = l(&s6PpD, &sk6lP, &s5CYk, &smCBJ)
+var mlcYy = l(&sdg0S, &siWQc, &sYcVp, &sICrV)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mXpCY = l(&sB6DL, &sc3IN, &sAhuY)
+var mB3fz = l(&sAqCu)
+var mUB2s = l(&spaR1, &sHdtZ, &saD4A)
+var mQ8nq = l(&sRFQz)
+var mn9IR = l(&sApQs, &seh60, &syAof, &si8ey, &svYbu, &sCCfV, &sMHmf)
+var mv6jU = l(&sdyZW, &sztTg, &s6bZH)
+var mxVjK = l(&sVbnc)
+var m2hYW = l(&sN8Tv, &sin3P, &sCfp4, &scG2A)
+var mH83S = l(&sSkre, &saS3e, &sx3ag)
+var mLta4 = l(&spFkR, &sl5zT, &szhwn, &sar72, &sQhl2, &sK1cy)
+var mEkeg = l(&sWBw3)
 
-var hAnomalyDetectorDescription = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var h6vus = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 8, 3, 9, 0, 0, 0, 0, 0, 0, 5, 0, 0, 6, 2,
 	10, 0, 0, 0, 0, 11, 4, 0,
 }}
-var hScraperDescription = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var h2AMg = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	11, 10, 8, 0, 3, 0, 6, 0, 7, 14, 12, 0, 5, 0, 1, 13, 4, 0, 0, 0, 0, 0, 0, 0,
 	0, 9, 0, 0, 0, 2, 0, 0,
 }}
-var hScraperSummary = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hBE1Y = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 0, 0, 0, 7, 1, 9, 4, 11, 0, 8, 0, 3, 13, 0, 0, 0, 0, 0, 0, 5, 0, 2,
 	0, 0, 0, 12, 10, 0, 0, 6,
 }}
 
-var sCreateAlertManagerDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAlertManagerDefinition, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateAlertManagerDefinition})
-var sCreateAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAnomalyDetector, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateAnomalyDetector})
-var sCreateLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoggingConfiguration, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateLoggingConfiguration})
-var sCreateQueryLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQueryLoggingConfiguration, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateQueryLoggingConfiguration})
-var sCreateRuleGroupsNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleGroupsNamespace, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateRuleGroupsNamespace})
-var sCreateScraper = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScraper, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateScraper})
-var sCreateWorkspace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspace, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateWorkspace})
-var sDeleteAlertManagerDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAlertManagerDefinition, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAlertManagerDefinition})
-var sDeleteAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAnomalyDetector, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAnomalyDetector})
-var sDeleteLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoggingConfiguration, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLoggingConfiguration})
-var sDeleteQueryLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQueryLoggingConfiguration, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteQueryLoggingConfiguration})
-var sDeleteResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicy, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourcePolicy})
-var sDeleteRuleGroupsNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleGroupsNamespace, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRuleGroupsNamespace})
-var sDeleteScraper = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScraper, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeleteScraper})
-var sDeleteScraperLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScraperLoggingConfiguration, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDeleteScraperLoggingConfiguration})
-var sDeleteWorkspace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspace, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWorkspace})
-var sDescribeAlertManagerDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlertManagerDefinition, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAlertManagerDefinition})
-var sDescribeAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAnomalyDetector, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAnomalyDetector})
-var sDescribeLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoggingConfiguration, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLoggingConfiguration})
-var sDescribeQueryLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeQueryLoggingConfiguration, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eDescribeQueryLoggingConfiguration})
-var sDescribeResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourcePolicy, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eDescribeResourcePolicy})
-var sDescribeRuleGroupsNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRuleGroupsNamespace, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRuleGroupsNamespace})
-var sDescribeScraper = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScraper, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eDescribeScraper})
-var sDescribeScraperLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScraperLoggingConfiguration, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eDescribeScraperLoggingConfiguration})
-var sDescribeWorkspace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspace, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eDescribeWorkspace})
-var sDescribeWorkspaceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceConfiguration, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eDescribeWorkspaceConfiguration})
-var sGetDefaultScraperConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDefaultScraperConfiguration, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eGetDefaultScraperConfiguration})
-var sListAnomalyDetectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnomalyDetectors, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eListAnomalyDetectors})
-var sListRuleGroupsNamespaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuleGroupsNamespaces, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eListRuleGroupsNamespaces})
-var sListScrapers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScrapers, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eListScrapers})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListWorkspaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspaces, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eListWorkspaces})
-var sPutAlertManagerDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAlertManagerDefinition, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &ePutAlertManagerDefinition})
-var sPutAnomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAnomalyDetector, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &ePutAnomalyDetector})
-var sPutResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicy, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &ePutResourcePolicy})
-var sPutRuleGroupsNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRuleGroupsNamespace, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &ePutRuleGroupsNamespace})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLoggingConfiguration, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLoggingConfiguration})
-var sUpdateQueryLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQueryLoggingConfiguration, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eUpdateQueryLoggingConfiguration})
-var sUpdateScraper = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScraper, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eUpdateScraper})
-var sUpdateScraperLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScraperLoggingConfiguration, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eUpdateScraperLoggingConfiguration})
-var sUpdateWorkspaceAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceAlias, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWorkspaceAlias})
-var sUpdateWorkspaceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceConfiguration, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWorkspaceConfiguration})
-var s_AmazonPrometheusService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonPrometheusService, Type: smithy.ShapeTypeService, Ext: &e_AmazonPrometheusService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AlertManagerDefinitionData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlertManagerDefinitionData, Type: smithy.ShapeTypeBlob, Ext: &e_AlertManagerDefinitionData})
-var sAlertManagerDefinitionDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlertManagerDefinitionDescription, Members: &mAlertManagerDefinitionDescription, Type: smithy.ShapeTypeStructure, Ext: &eAlertManagerDefinitionDescription})
-var sAlertManagerDefinitionDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAlertManagerDefinitionStatus, Members: &mAlertManagerDefinitionStatus, Type: smithy.ShapeTypeStructure, Ext: &eAlertManagerDefinitionDescription_status})
-var sAlertManagerDefinitionDescription_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_AlertManagerDefinitionData, Type: smithy.ShapeTypeBlob, Ext: &eAlertManagerDefinitionDescription_data})
-var sAlertManagerDefinitionDescription_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAlertManagerDefinitionDescription_createdAt})
-var sAlertManagerDefinitionDescription_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAlertManagerDefinitionDescription_modifiedAt})
-var sAlertManagerDefinitionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlertManagerDefinitionStatus, Members: &mAlertManagerDefinitionStatus, Type: smithy.ShapeTypeStructure, Ext: &eAlertManagerDefinitionStatus})
-var sAlertManagerDefinitionStatus_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &i_AlertManagerDefinitionStatusCode, Type: smithy.ShapeTypeString, Ext: &eAlertManagerDefinitionStatus_statusCode})
-var sAlertManagerDefinitionStatus_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAlertManagerDefinitionStatus_statusReason})
-var s_AlertManagerDefinitionStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlertManagerDefinitionStatusCode, Type: smithy.ShapeTypeString, Ext: &e_AlertManagerDefinitionStatusCode})
-var sAmpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmpConfiguration, Members: &mAmpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAmpConfiguration})
-var sAmpConfiguration_workspaceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceArn", ID: &i_WorkspaceArn, Type: smithy.ShapeTypeString, Ext: &eAmpConfiguration_workspaceArn})
-var s_AnomalyDetectorAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDetectorAlias, Type: smithy.ShapeTypeString, Ext: &e_AnomalyDetectorAlias})
-var s_AnomalyDetectorArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDetectorArn, Type: smithy.ShapeTypeString, Ext: &e_AnomalyDetectorArn})
-var sAnomalyDetectorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyDetectorConfiguration, Members: &mAnomalyDetectorConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eAnomalyDetectorConfiguration})
-var sAnomalyDetectorConfiguration_randomCutForest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "randomCutForest", ID: &iRandomCutForestConfiguration, Members: &mRandomCutForestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorConfiguration_randomCutForest})
-var sAnomalyDetectorDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyDetectorDescription, Members: &mAnomalyDetectorDescription, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorDescription})
-var sAnomalyDetectorDescription_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AnomalyDetectorArn, Type: smithy.ShapeTypeString, Ext: &eAnomalyDetectorDescription_arn})
-var sAnomalyDetectorDescription_anomalyDetectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "anomalyDetectorId", ID: &i_AnomalyDetectorId, Type: smithy.ShapeTypeString, Ext: &eAnomalyDetectorDescription_anomalyDetectorId})
-var sAnomalyDetectorDescription_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_AnomalyDetectorAlias, Type: smithy.ShapeTypeString, Ext: &eAnomalyDetectorDescription_alias})
-var sAnomalyDetectorDescription_evaluationIntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "evaluationIntervalInSeconds", ID: &i_AnomalyDetectorEvaluationInterval, Type: smithy.ShapeTypeInteger, Ext: &eAnomalyDetectorDescription_evaluationIntervalInSeconds})
-var sAnomalyDetectorDescription_missingDataAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "missingDataAction", ID: &iAnomalyDetectorMissingDataAction, Members: &mAnomalyDetectorMissingDataAction, Type: smithy.ShapeTypeUnion, Ext: &eAnomalyDetectorDescription_missingDataAction})
-var sAnomalyDetectorDescription_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iAnomalyDetectorConfiguration, Members: &mAnomalyDetectorConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eAnomalyDetectorDescription_configuration})
-var sAnomalyDetectorDescription_labels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "labels", ID: &i_PrometheusMetricLabelMap, Members: &m_PrometheusMetricLabelMap, Type: smithy.ShapeTypeMap, Ext: &eAnomalyDetectorDescription_labels})
-var sAnomalyDetectorDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAnomalyDetectorStatus, Members: &mAnomalyDetectorStatus, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorDescription_status})
-var sAnomalyDetectorDescription_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAnomalyDetectorDescription_createdAt})
-var sAnomalyDetectorDescription_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAnomalyDetectorDescription_modifiedAt})
-var sAnomalyDetectorDescription_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eAnomalyDetectorDescription_tags})
-var s_AnomalyDetectorEvaluationInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDetectorEvaluationInterval, Type: smithy.ShapeTypeInteger, Ext: &e_AnomalyDetectorEvaluationInterval})
-var s_AnomalyDetectorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDetectorId, Type: smithy.ShapeTypeString, Ext: &e_AnomalyDetectorId})
-var sAnomalyDetectorMissingDataAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyDetectorMissingDataAction, Members: &mAnomalyDetectorMissingDataAction, Type: smithy.ShapeTypeUnion, Ext: &eAnomalyDetectorMissingDataAction})
-var sAnomalyDetectorMissingDataAction_markAsAnomaly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "markAsAnomaly", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAnomalyDetectorMissingDataAction_markAsAnomaly})
-var sAnomalyDetectorMissingDataAction_skip = smithy.NewStaticSchema(smithy.StaticSchema{Member: "skip", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAnomalyDetectorMissingDataAction_skip})
-var sAnomalyDetectorStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyDetectorStatus, Members: &mAnomalyDetectorStatus, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorStatus})
-var sAnomalyDetectorStatus_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &iAnomalyDetectorStatusCode, Members: &mAnomalyDetectorStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eAnomalyDetectorStatus_statusCode})
-var sAnomalyDetectorStatus_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAnomalyDetectorStatus_statusReason})
-var sAnomalyDetectorStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyDetectorStatusCode, Members: &mAnomalyDetectorStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eAnomalyDetectorStatusCode})
-var sAnomalyDetectorStatusCode_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorStatusCode_CREATING})
-var sAnomalyDetectorStatusCode_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorStatusCode_ACTIVE})
-var sAnomalyDetectorStatusCode_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorStatusCode_UPDATING})
-var sAnomalyDetectorStatusCode_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorStatusCode_DELETING})
-var sAnomalyDetectorStatusCode_CREATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorStatusCode_CREATION_FAILED})
-var sAnomalyDetectorStatusCode_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorStatusCode_UPDATE_FAILED})
-var sAnomalyDetectorStatusCode_DELETION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorStatusCode_DELETION_FAILED})
-var sAnomalyDetectorSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnomalyDetectorSummary, Members: &mAnomalyDetectorSummary, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorSummary})
-var sAnomalyDetectorSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AnomalyDetectorArn, Type: smithy.ShapeTypeString, Ext: &eAnomalyDetectorSummary_arn})
-var sAnomalyDetectorSummary_anomalyDetectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "anomalyDetectorId", ID: &i_AnomalyDetectorId, Type: smithy.ShapeTypeString, Ext: &eAnomalyDetectorSummary_anomalyDetectorId})
-var sAnomalyDetectorSummary_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_AnomalyDetectorAlias, Type: smithy.ShapeTypeString, Ext: &eAnomalyDetectorSummary_alias})
-var sAnomalyDetectorSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAnomalyDetectorStatus, Members: &mAnomalyDetectorStatus, Type: smithy.ShapeTypeStructure, Ext: &eAnomalyDetectorSummary_status})
-var sAnomalyDetectorSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAnomalyDetectorSummary_createdAt})
-var sAnomalyDetectorSummary_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAnomalyDetectorSummary_modifiedAt})
-var sAnomalyDetectorSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eAnomalyDetectorSummary_tags})
-var s_AnomalyDetectorSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AnomalyDetectorSummaryList, Members: &m_AnomalyDetectorSummaryList, Type: smithy.ShapeTypeList, Ext: &e_AnomalyDetectorSummaryList})
-var s_AnomalyDetectorSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAnomalyDetectorSummary, Members: &mAnomalyDetectorSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AnomalyDetectorSummaryList_member})
-var sCloudWatchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchConfiguration, Members: &mCloudWatchConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchConfiguration})
-var sCloudWatchConfiguration_datasetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datasetArn", ID: &i_CloudWatchDatasetArn, Type: smithy.ShapeTypeString, Ext: &eCloudWatchConfiguration_datasetArn})
-var s_CloudWatchDatasetArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchDatasetArn, Type: smithy.ShapeTypeString, Ext: &e_CloudWatchDatasetArn})
-var sCloudWatchLogDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchLogDestination, Members: &mCloudWatchLogDestination, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchLogDestination})
-var sCloudWatchLogDestination_logGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupArn", ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLogDestination_logGroupArn})
-var s_ClusterArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterArn, Type: smithy.ShapeTypeString, Ext: &e_ClusterArn})
-var sComponentConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentConfig, Members: &mComponentConfig, Type: smithy.ShapeTypeStructure, Ext: &eComponentConfig})
-var sComponentConfig_options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "options", ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &eComponentConfig_options})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeUnion, Ext: &eDestination})
-var sDestination_ampConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ampConfiguration", ID: &iAmpConfiguration, Members: &mAmpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDestination_ampConfiguration})
-var sDestination_cloudWatchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudWatchConfiguration", ID: &iCloudWatchConfiguration, Members: &mCloudWatchConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDestination_cloudWatchConfiguration})
-var sEksConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEksConfiguration, Members: &mEksConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEksConfiguration})
-var sEksConfiguration_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &i_ClusterArn, Type: smithy.ShapeTypeString, Ext: &eEksConfiguration_clusterArn})
-var sEksConfiguration_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eEksConfiguration_securityGroupIds})
-var sEksConfiguration_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eEksConfiguration_subnetIds})
-var sExporterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExporterConfiguration, Members: &mExporterConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eExporterConfiguration})
-var sExporterConfiguration_openSearchConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openSearchConfiguration", ID: &iOpenSearchExporterConfiguration, Members: &mOpenSearchExporterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExporterConfiguration_openSearchConfiguration})
-var sExporterConfiguration_kafkaConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kafkaConfiguration", ID: &iKafkaExporterConfiguration, Members: &mKafkaExporterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExporterConfiguration_kafkaConfiguration})
-var s_ExporterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExporterList, Members: &m_ExporterList, Type: smithy.ShapeTypeList, Ext: &e_ExporterList})
-var s_ExporterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExporterConfiguration, Members: &mExporterConfiguration, Type: smithy.ShapeTypeUnion, Ext: &e_ExporterList_member})
-var s_FilterKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterKey, Type: smithy.ShapeTypeString, Ext: &e_FilterKey})
-var s_FilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValue})
-var s_FilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &e_FilterValues})
-var s_FilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValues_member})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var s_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyToken})
-var sIgnoreNearExpected = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIgnoreNearExpected, Members: &mIgnoreNearExpected, Type: smithy.ShapeTypeUnion, Ext: &eIgnoreNearExpected})
-var sIgnoreNearExpected_amount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amount", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eIgnoreNearExpected_amount})
-var sIgnoreNearExpected_ratio = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ratio", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eIgnoreNearExpected_ratio})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t47, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var sKafkaExporterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKafkaExporterConfiguration, Members: &mKafkaExporterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eKafkaExporterConfiguration})
-var sKafkaExporterConfiguration_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &i_MskClusterArn, Type: smithy.ShapeTypeString, Ext: &eKafkaExporterConfiguration_clusterArn})
-var sKafkaExporterConfiguration_topicFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topicFilter", ID: &i_KafkaExporterFilter, Type: smithy.ShapeTypeString, Ext: &eKafkaExporterConfiguration_topicFilter})
-var sKafkaExporterConfiguration_consumerGroupFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "consumerGroupFilter", ID: &i_KafkaExporterFilter, Type: smithy.ShapeTypeString, Ext: &eKafkaExporterConfiguration_consumerGroupFilter})
-var s_KafkaExporterFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KafkaExporterFilter, Type: smithy.ShapeTypeString, Ext: &e_KafkaExporterFilter})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_LabelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LabelName, Type: smithy.ShapeTypeString, Ext: &e_LabelName})
-var s_LabelSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LabelSet, Members: &m_LabelSet, Type: smithy.ShapeTypeMap, Ext: &e_LabelSet})
-var s_LabelSet_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_LabelName, Type: smithy.ShapeTypeString, Ext: &e_LabelSet_key})
-var s_LabelSet_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_LabelValue, Type: smithy.ShapeTypeString, Ext: &e_LabelSet_value})
-var s_LabelValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LabelValue, Type: smithy.ShapeTypeString, Ext: &e_LabelValue})
-var sLimitsPerLabelSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitsPerLabelSet, Members: &mLimitsPerLabelSet, Type: smithy.ShapeTypeStructure, Ext: &eLimitsPerLabelSet})
-var sLimitsPerLabelSet_limits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limits", ID: &iLimitsPerLabelSetEntry, Members: &mLimitsPerLabelSetEntry, Type: smithy.ShapeTypeStructure, Ext: &eLimitsPerLabelSet_limits})
-var sLimitsPerLabelSet_labelSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "labelSet", ID: &i_LabelSet, Members: &m_LabelSet, Type: smithy.ShapeTypeMap, Ext: &eLimitsPerLabelSet_labelSet})
-var sLimitsPerLabelSetEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitsPerLabelSetEntry, Members: &mLimitsPerLabelSetEntry, Type: smithy.ShapeTypeStructure, Ext: &eLimitsPerLabelSetEntry})
-var sLimitsPerLabelSetEntry_maxSeries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxSeries", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eLimitsPerLabelSetEntry_maxSeries})
-var s_LimitsPerLabelSetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LimitsPerLabelSetList, Members: &m_LimitsPerLabelSetList, Type: smithy.ShapeTypeList, Ext: &e_LimitsPerLabelSetList})
-var s_LimitsPerLabelSetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLimitsPerLabelSet, Members: &mLimitsPerLabelSet, Type: smithy.ShapeTypeStructure, Ext: &e_LimitsPerLabelSetList_member})
-var sLoggingConfigurationMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoggingConfigurationMetadata, Members: &mLoggingConfigurationMetadata, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfigurationMetadata})
-var sLoggingConfigurationMetadata_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLoggingConfigurationStatus, Members: &mLoggingConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfigurationMetadata_status})
-var sLoggingConfigurationMetadata_workspace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspace", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eLoggingConfigurationMetadata_workspace})
-var sLoggingConfigurationMetadata_logGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupArn", ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &eLoggingConfigurationMetadata_logGroupArn})
-var sLoggingConfigurationMetadata_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLoggingConfigurationMetadata_createdAt})
-var sLoggingConfigurationMetadata_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eLoggingConfigurationMetadata_modifiedAt})
-var sLoggingConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoggingConfigurationStatus, Members: &mLoggingConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfigurationStatus})
-var sLoggingConfigurationStatus_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &i_LoggingConfigurationStatusCode, Type: smithy.ShapeTypeString, Ext: &eLoggingConfigurationStatus_statusCode})
-var sLoggingConfigurationStatus_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLoggingConfigurationStatus_statusReason})
-var s_LoggingConfigurationStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoggingConfigurationStatusCode, Type: smithy.ShapeTypeString, Ext: &e_LoggingConfigurationStatusCode})
-var sLoggingDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoggingDestination, Members: &mLoggingDestination, Type: smithy.ShapeTypeStructure, Ext: &eLoggingDestination})
-var sLoggingDestination_cloudWatchLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudWatchLogs", ID: &iCloudWatchLogDestination, Members: &mCloudWatchLogDestination, Type: smithy.ShapeTypeStructure, Ext: &eLoggingDestination_cloudWatchLogs})
-var sLoggingDestination_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &iLoggingFilter, Members: &mLoggingFilter, Type: smithy.ShapeTypeStructure, Ext: &eLoggingDestination_filters})
-var s_LoggingDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoggingDestinations, Members: &m_LoggingDestinations, Type: smithy.ShapeTypeList, Ext: &e_LoggingDestinations})
-var s_LoggingDestinations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLoggingDestination, Members: &mLoggingDestination, Type: smithy.ShapeTypeStructure, Ext: &e_LoggingDestinations_member})
-var sLoggingFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoggingFilter, Members: &mLoggingFilter, Type: smithy.ShapeTypeStructure, Ext: &eLoggingFilter})
-var sLoggingFilter_qspThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qspThreshold", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eLoggingFilter_qspThreshold})
-var s_LogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &e_LogGroupArn})
-var s_MskClusterArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MskClusterArn, Type: smithy.ShapeTypeString, Ext: &e_MskClusterArn})
-var s_OpenSearchDomainArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OpenSearchDomainArn, Type: smithy.ShapeTypeString, Ext: &e_OpenSearchDomainArn})
-var sOpenSearchExporterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpenSearchExporterConfiguration, Members: &mOpenSearchExporterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eOpenSearchExporterConfiguration})
-var sOpenSearchExporterConfiguration_domainArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainArn", ID: &i_OpenSearchDomainArn, Type: smithy.ShapeTypeString, Ext: &eOpenSearchExporterConfiguration_domainArn})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var s_PrometheusMetricLabelKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrometheusMetricLabelKey, Type: smithy.ShapeTypeString, Ext: &e_PrometheusMetricLabelKey})
-var s_PrometheusMetricLabelMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrometheusMetricLabelMap, Members: &m_PrometheusMetricLabelMap, Type: smithy.ShapeTypeMap, Ext: &e_PrometheusMetricLabelMap})
-var s_PrometheusMetricLabelMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_PrometheusMetricLabelKey, Type: smithy.ShapeTypeString, Ext: &e_PrometheusMetricLabelMap_key})
-var s_PrometheusMetricLabelMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_PrometheusMetricLabelValue, Type: smithy.ShapeTypeString, Ext: &e_PrometheusMetricLabelMap_value})
-var s_PrometheusMetricLabelValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrometheusMetricLabelValue, Type: smithy.ShapeTypeString, Ext: &e_PrometheusMetricLabelValue})
-var sQueryLoggingConfigurationMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryLoggingConfigurationMetadata, Members: &mQueryLoggingConfigurationMetadata, Type: smithy.ShapeTypeStructure, Ext: &eQueryLoggingConfigurationMetadata})
-var sQueryLoggingConfigurationMetadata_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iQueryLoggingConfigurationStatus, Members: &mQueryLoggingConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eQueryLoggingConfigurationMetadata_status})
-var sQueryLoggingConfigurationMetadata_workspace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspace", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eQueryLoggingConfigurationMetadata_workspace})
-var sQueryLoggingConfigurationMetadata_destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinations", ID: &i_LoggingDestinations, Members: &m_LoggingDestinations, Type: smithy.ShapeTypeList, Ext: &eQueryLoggingConfigurationMetadata_destinations})
-var sQueryLoggingConfigurationMetadata_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eQueryLoggingConfigurationMetadata_createdAt})
-var sQueryLoggingConfigurationMetadata_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eQueryLoggingConfigurationMetadata_modifiedAt})
-var sQueryLoggingConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryLoggingConfigurationStatus, Members: &mQueryLoggingConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eQueryLoggingConfigurationStatus})
-var sQueryLoggingConfigurationStatus_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &i_QueryLoggingConfigurationStatusCode, Type: smithy.ShapeTypeString, Ext: &eQueryLoggingConfigurationStatus_statusCode})
-var sQueryLoggingConfigurationStatus_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueryLoggingConfigurationStatus_statusReason})
-var s_QueryLoggingConfigurationStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryLoggingConfigurationStatusCode, Type: smithy.ShapeTypeString, Ext: &e_QueryLoggingConfigurationStatusCode})
-var sRandomCutForestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRandomCutForestConfiguration, Members: &mRandomCutForestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRandomCutForestConfiguration})
-var sRandomCutForestConfiguration_query = smithy.NewStaticSchema(smithy.StaticSchema{Member: "query", ID: &i_RandomCutForestQuery, Type: smithy.ShapeTypeString, Ext: &eRandomCutForestConfiguration_query})
-var sRandomCutForestConfiguration_shingleSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shingleSize", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRandomCutForestConfiguration_shingleSize})
-var sRandomCutForestConfiguration_sampleSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleSize", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRandomCutForestConfiguration_sampleSize})
-var sRandomCutForestConfiguration_ignoreNearExpectedFromAbove = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ignoreNearExpectedFromAbove", ID: &iIgnoreNearExpected, Members: &mIgnoreNearExpected, Type: smithy.ShapeTypeUnion, Ext: &eRandomCutForestConfiguration_ignoreNearExpectedFromAbove})
-var sRandomCutForestConfiguration_ignoreNearExpectedFromBelow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ignoreNearExpectedFromBelow", ID: &iIgnoreNearExpected, Members: &mIgnoreNearExpected, Type: smithy.ShapeTypeUnion, Ext: &eRandomCutForestConfiguration_ignoreNearExpectedFromBelow})
-var s_RandomCutForestQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RandomCutForestQuery, Type: smithy.ShapeTypeString, Ext: &e_RandomCutForestQuery})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sRoleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoleConfiguration, Members: &mRoleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRoleConfiguration})
-var sRoleConfiguration_sourceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eRoleConfiguration_sourceRoleArn})
-var sRoleConfiguration_targetRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eRoleConfiguration_targetRoleArn})
-var s_RuleGroupsNamespaceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleGroupsNamespaceArn, Type: smithy.ShapeTypeString, Ext: &e_RuleGroupsNamespaceArn})
-var s_RuleGroupsNamespaceData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleGroupsNamespaceData, Type: smithy.ShapeTypeBlob, Ext: &e_RuleGroupsNamespaceData})
-var sRuleGroupsNamespaceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleGroupsNamespaceDescription, Members: &mRuleGroupsNamespaceDescription, Type: smithy.ShapeTypeStructure, Ext: &eRuleGroupsNamespaceDescription})
-var sRuleGroupsNamespaceDescription_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RuleGroupsNamespaceArn, Type: smithy.ShapeTypeString, Ext: &eRuleGroupsNamespaceDescription_arn})
-var sRuleGroupsNamespaceDescription_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RuleGroupsNamespaceName, Type: smithy.ShapeTypeString, Ext: &eRuleGroupsNamespaceDescription_name})
-var sRuleGroupsNamespaceDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRuleGroupsNamespaceStatus, Members: &mRuleGroupsNamespaceStatus, Type: smithy.ShapeTypeStructure, Ext: &eRuleGroupsNamespaceDescription_status})
-var sRuleGroupsNamespaceDescription_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_RuleGroupsNamespaceData, Type: smithy.ShapeTypeBlob, Ext: &eRuleGroupsNamespaceDescription_data})
-var sRuleGroupsNamespaceDescription_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRuleGroupsNamespaceDescription_createdAt})
-var sRuleGroupsNamespaceDescription_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRuleGroupsNamespaceDescription_modifiedAt})
-var sRuleGroupsNamespaceDescription_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eRuleGroupsNamespaceDescription_tags})
-var s_RuleGroupsNamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleGroupsNamespaceName, Type: smithy.ShapeTypeString, Ext: &e_RuleGroupsNamespaceName})
-var sRuleGroupsNamespaceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleGroupsNamespaceStatus, Members: &mRuleGroupsNamespaceStatus, Type: smithy.ShapeTypeStructure, Ext: &eRuleGroupsNamespaceStatus})
-var sRuleGroupsNamespaceStatus_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &i_RuleGroupsNamespaceStatusCode, Type: smithy.ShapeTypeString, Ext: &eRuleGroupsNamespaceStatus_statusCode})
-var sRuleGroupsNamespaceStatus_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRuleGroupsNamespaceStatus_statusReason})
-var s_RuleGroupsNamespaceStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleGroupsNamespaceStatusCode, Type: smithy.ShapeTypeString, Ext: &e_RuleGroupsNamespaceStatusCode})
-var sRuleGroupsNamespaceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleGroupsNamespaceSummary, Members: &mRuleGroupsNamespaceSummary, Type: smithy.ShapeTypeStructure, Ext: &eRuleGroupsNamespaceSummary})
-var sRuleGroupsNamespaceSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RuleGroupsNamespaceArn, Type: smithy.ShapeTypeString, Ext: &eRuleGroupsNamespaceSummary_arn})
-var sRuleGroupsNamespaceSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RuleGroupsNamespaceName, Type: smithy.ShapeTypeString, Ext: &eRuleGroupsNamespaceSummary_name})
-var sRuleGroupsNamespaceSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRuleGroupsNamespaceStatus, Members: &mRuleGroupsNamespaceStatus, Type: smithy.ShapeTypeStructure, Ext: &eRuleGroupsNamespaceSummary_status})
-var sRuleGroupsNamespaceSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRuleGroupsNamespaceSummary_createdAt})
-var sRuleGroupsNamespaceSummary_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRuleGroupsNamespaceSummary_modifiedAt})
-var sRuleGroupsNamespaceSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eRuleGroupsNamespaceSummary_tags})
-var s_RuleGroupsNamespaceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleGroupsNamespaceSummaryList, Members: &m_RuleGroupsNamespaceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RuleGroupsNamespaceSummaryList})
-var s_RuleGroupsNamespaceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleGroupsNamespaceSummary, Members: &mRuleGroupsNamespaceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RuleGroupsNamespaceSummaryList_member})
-var sScrapeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScrapeConfiguration, Members: &mScrapeConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eScrapeConfiguration})
-var sScrapeConfiguration_configurationBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationBlob", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eScrapeConfiguration_configurationBlob})
-var s_ScraperAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScraperAlias, Type: smithy.ShapeTypeString, Ext: &e_ScraperAlias})
-var s_ScraperArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScraperArn, Type: smithy.ShapeTypeString, Ext: &e_ScraperArn})
-var sScraperComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScraperComponent, Members: &mScraperComponent, Type: smithy.ShapeTypeStructure, Ext: &eScraperComponent})
-var sScraperComponent_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_ScraperComponentType, Type: smithy.ShapeTypeString, Ext: &eScraperComponent_type})
-var sScraperComponent_config = smithy.NewStaticSchema(smithy.StaticSchema{Member: "config", ID: &iComponentConfig, Members: &mComponentConfig, Type: smithy.ShapeTypeStructure, Ext: &eScraperComponent_config})
-var s_ScraperComponents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScraperComponents, Members: &m_ScraperComponents, Type: smithy.ShapeTypeList, Ext: &e_ScraperComponents})
-var s_ScraperComponents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScraperComponent, Members: &mScraperComponent, Type: smithy.ShapeTypeStructure, Ext: &e_ScraperComponents_member})
-var s_ScraperComponentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScraperComponentType, Type: smithy.ShapeTypeString, Ext: &e_ScraperComponentType})
-var sScraperDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScraperDescription, Members: &mScraperDescription, Type: smithy.ShapeTypeStructure, Ext: &eScraperDescription})
-var sScraperDescription_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_ScraperAlias, Type: smithy.ShapeTypeString, Ext: &eScraperDescription_alias})
-var sScraperDescription_scraperId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperId", ID: &i_ScraperId, Type: smithy.ShapeTypeString, Ext: &eScraperDescription_scraperId})
-var sScraperDescription_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ScraperArn, Type: smithy.ShapeTypeString, Ext: &eScraperDescription_arn})
-var sScraperDescription_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eScraperDescription_roleArn})
-var sScraperDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScraperStatus, Members: &mScraperStatus, Type: smithy.ShapeTypeStructure, Ext: &eScraperDescription_status})
-var sScraperDescription_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eScraperDescription_createdAt})
-var sScraperDescription_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eScraperDescription_lastModifiedAt})
-var sScraperDescription_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eScraperDescription_tags})
-var sScraperDescription_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &eScraperDescription_statusReason})
-var sScraperDescription_scrapeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scrapeConfiguration", ID: &iScrapeConfiguration, Members: &mScrapeConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eScraperDescription_scrapeConfiguration})
-var sScraperDescription_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeUnion, Ext: &eScraperDescription_source})
-var sScraperDescription_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeUnion, Ext: &eScraperDescription_destination})
-var sScraperDescription_roleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleConfiguration", ID: &iRoleConfiguration, Members: &mRoleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eScraperDescription_roleConfiguration})
-var sScraperDescription_exporters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exporters", ID: &i_ExporterList, Members: &m_ExporterList, Type: smithy.ShapeTypeList, Ext: &eScraperDescription_exporters})
-var s_ScraperFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScraperFilters, Members: &m_ScraperFilters, Type: smithy.ShapeTypeMap, Ext: &e_ScraperFilters})
-var s_ScraperFilters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_FilterKey, Type: smithy.ShapeTypeString, Ext: &e_ScraperFilters_key})
-var s_ScraperFilters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &e_ScraperFilters_value})
-var s_ScraperId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScraperId, Type: smithy.ShapeTypeString, Ext: &e_ScraperId})
-var sScraperLoggingConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScraperLoggingConfigurationStatus, Members: &mScraperLoggingConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eScraperLoggingConfigurationStatus})
-var sScraperLoggingConfigurationStatus_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &i_ScraperLoggingConfigurationStatusCode, Type: smithy.ShapeTypeString, Ext: &eScraperLoggingConfigurationStatus_statusCode})
-var sScraperLoggingConfigurationStatus_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eScraperLoggingConfigurationStatus_statusReason})
-var s_ScraperLoggingConfigurationStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScraperLoggingConfigurationStatusCode, Type: smithy.ShapeTypeString, Ext: &e_ScraperLoggingConfigurationStatusCode})
-var sScraperLoggingDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScraperLoggingDestination, Members: &mScraperLoggingDestination, Type: smithy.ShapeTypeUnion, Ext: &eScraperLoggingDestination})
-var sScraperLoggingDestination_cloudWatchLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudWatchLogs", ID: &iCloudWatchLogDestination, Members: &mCloudWatchLogDestination, Type: smithy.ShapeTypeStructure, Ext: &eScraperLoggingDestination_cloudWatchLogs})
-var sScraperStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScraperStatus, Members: &mScraperStatus, Type: smithy.ShapeTypeStructure, Ext: &eScraperStatus})
-var sScraperStatus_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &i_ScraperStatusCode, Type: smithy.ShapeTypeString, Ext: &eScraperStatus_statusCode})
-var s_ScraperStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScraperStatusCode, Type: smithy.ShapeTypeString, Ext: &e_ScraperStatusCode})
-var sScraperSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScraperSummary, Members: &mScraperSummary, Type: smithy.ShapeTypeStructure, Ext: &eScraperSummary})
-var sScraperSummary_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_ScraperAlias, Type: smithy.ShapeTypeString, Ext: &eScraperSummary_alias})
-var sScraperSummary_scraperId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperId", ID: &i_ScraperId, Type: smithy.ShapeTypeString, Ext: &eScraperSummary_scraperId})
-var sScraperSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ScraperArn, Type: smithy.ShapeTypeString, Ext: &eScraperSummary_arn})
-var sScraperSummary_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eScraperSummary_roleArn})
-var sScraperSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScraperStatus, Members: &mScraperStatus, Type: smithy.ShapeTypeStructure, Ext: &eScraperSummary_status})
-var sScraperSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eScraperSummary_createdAt})
-var sScraperSummary_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eScraperSummary_lastModifiedAt})
-var sScraperSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eScraperSummary_tags})
-var sScraperSummary_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &eScraperSummary_statusReason})
-var sScraperSummary_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeUnion, Ext: &eScraperSummary_source})
-var sScraperSummary_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeUnion, Ext: &eScraperSummary_destination})
-var sScraperSummary_roleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleConfiguration", ID: &iRoleConfiguration, Members: &mRoleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eScraperSummary_roleConfiguration})
-var sScraperSummary_exporters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exporters", ID: &i_ExporterList, Members: &m_ExporterList, Type: smithy.ShapeTypeList, Ext: &eScraperSummary_exporters})
-var s_ScraperSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScraperSummaryList, Members: &m_ScraperSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ScraperSummaryList})
-var s_ScraperSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScraperSummary, Members: &mScraperSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ScraperSummaryList_member})
-var s_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupId})
-var s_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupIds})
-var s_SecurityGroupIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupIds_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var sSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeUnion, Ext: &eSource})
-var sSource_eksConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eksConfiguration", ID: &iEksConfiguration, Members: &mEksConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSource_eksConfiguration})
-var sSource_vpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfiguration", ID: &iVpcConfiguration, Members: &mVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSource_vpcConfiguration})
-var s_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &e_StatusReason})
-var s_StringMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &e_StringMap})
-var s_StringMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringMap_key})
-var s_StringMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringMap_value})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var s_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &e_SubnetIds})
-var s_SubnetIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetIds_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t47, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &e_Uri})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionReason})
-var sVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcConfiguration, Members: &mVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eVpcConfiguration})
-var sVpcConfiguration_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eVpcConfiguration_securityGroupIds})
-var sVpcConfiguration_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eVpcConfiguration_subnetIds})
-var s_WorkspaceAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceAlias, Type: smithy.ShapeTypeString, Ext: &e_WorkspaceAlias})
-var s_WorkspaceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceArn, Type: smithy.ShapeTypeString, Ext: &e_WorkspaceArn})
-var sWorkspaceConfigurationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkspaceConfigurationDescription, Members: &mWorkspaceConfigurationDescription, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceConfigurationDescription})
-var sWorkspaceConfigurationDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkspaceConfigurationStatus, Members: &mWorkspaceConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceConfigurationDescription_status})
-var sWorkspaceConfigurationDescription_limitsPerLabelSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limitsPerLabelSet", ID: &i_LimitsPerLabelSetList, Members: &m_LimitsPerLabelSetList, Type: smithy.ShapeTypeList, Ext: &eWorkspaceConfigurationDescription_limitsPerLabelSet})
-var sWorkspaceConfigurationDescription_retentionPeriodInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retentionPeriodInDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eWorkspaceConfigurationDescription_retentionPeriodInDays})
-var sWorkspaceConfigurationDescription_outOfOrderTimeWindowInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outOfOrderTimeWindowInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eWorkspaceConfigurationDescription_outOfOrderTimeWindowInSeconds})
-var sWorkspaceConfigurationDescription_ruleQueryOffsetInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleQueryOffsetInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eWorkspaceConfigurationDescription_ruleQueryOffsetInSeconds})
-var sWorkspaceConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkspaceConfigurationStatus, Members: &mWorkspaceConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceConfigurationStatus})
-var sWorkspaceConfigurationStatus_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &i_WorkspaceConfigurationStatusCode, Type: smithy.ShapeTypeString, Ext: &eWorkspaceConfigurationStatus_statusCode})
-var sWorkspaceConfigurationStatus_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWorkspaceConfigurationStatus_statusReason})
-var s_WorkspaceConfigurationStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceConfigurationStatusCode, Type: smithy.ShapeTypeString, Ext: &e_WorkspaceConfigurationStatusCode})
-var sWorkspaceDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkspaceDescription, Members: &mWorkspaceDescription, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceDescription})
-var sWorkspaceDescription_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_workspaceId})
-var sWorkspaceDescription_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_WorkspaceAlias, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_alias})
-var sWorkspaceDescription_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_WorkspaceArn, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_arn})
-var sWorkspaceDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkspaceStatus, Members: &mWorkspaceStatus, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceDescription_status})
-var sWorkspaceDescription_prometheusEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prometheusEndpoint", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_prometheusEndpoint})
-var sWorkspaceDescription_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkspaceDescription_createdAt})
-var sWorkspaceDescription_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eWorkspaceDescription_tags})
-var sWorkspaceDescription_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eWorkspaceDescription_kmsKeyArn})
-var s_WorkspaceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &e_WorkspaceId})
-var s_WorkspacePolicyStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspacePolicyStatusCode, Type: smithy.ShapeTypeString, Ext: &e_WorkspacePolicyStatusCode})
-var sWorkspaceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkspaceStatus, Members: &mWorkspaceStatus, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceStatus})
-var sWorkspaceStatus_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &i_WorkspaceStatusCode, Type: smithy.ShapeTypeString, Ext: &eWorkspaceStatus_statusCode})
-var s_WorkspaceStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceStatusCode, Type: smithy.ShapeTypeString, Ext: &e_WorkspaceStatusCode})
-var sWorkspaceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkspaceSummary, Members: &mWorkspaceSummary, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceSummary})
-var sWorkspaceSummary_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eWorkspaceSummary_workspaceId})
-var sWorkspaceSummary_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_WorkspaceAlias, Type: smithy.ShapeTypeString, Ext: &eWorkspaceSummary_alias})
-var sWorkspaceSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_WorkspaceArn, Type: smithy.ShapeTypeString, Ext: &eWorkspaceSummary_arn})
-var sWorkspaceSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkspaceStatus, Members: &mWorkspaceStatus, Type: smithy.ShapeTypeStructure, Ext: &eWorkspaceSummary_status})
-var sWorkspaceSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkspaceSummary_createdAt})
-var sWorkspaceSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eWorkspaceSummary_tags})
-var sWorkspaceSummary_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eWorkspaceSummary_kmsKeyArn})
-var s_WorkspaceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkspaceSummaryList, Members: &m_WorkspaceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_WorkspaceSummaryList})
-var s_WorkspaceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkspaceSummary, Members: &mWorkspaceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_WorkspaceSummaryList_member})
-var sCreateAlertManagerDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAlertManagerDefinitionRequest, Members: &mCreateAlertManagerDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAlertManagerDefinitionRequest})
-var sCreateAlertManagerDefinitionRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateAlertManagerDefinitionRequest_workspaceId})
-var sCreateAlertManagerDefinitionRequest_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_AlertManagerDefinitionData, Type: smithy.ShapeTypeBlob, Ext: &eCreateAlertManagerDefinitionRequest_data})
-var sCreateAlertManagerDefinitionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateAlertManagerDefinitionRequest_clientToken})
-var sCreateAlertManagerDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAlertManagerDefinitionResponse, Members: &mCreateAlertManagerDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAlertManagerDefinitionResponse})
-var sCreateAlertManagerDefinitionResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAlertManagerDefinitionStatus, Members: &mAlertManagerDefinitionStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateAlertManagerDefinitionResponse_status})
-var sCreateAnomalyDetectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAnomalyDetectorRequest, Members: &mCreateAnomalyDetectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAnomalyDetectorRequest})
-var sCreateAnomalyDetectorRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateAnomalyDetectorRequest_workspaceId})
-var sCreateAnomalyDetectorRequest_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_AnomalyDetectorAlias, Type: smithy.ShapeTypeString, Ext: &eCreateAnomalyDetectorRequest_alias})
-var sCreateAnomalyDetectorRequest_evaluationIntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "evaluationIntervalInSeconds", ID: &i_AnomalyDetectorEvaluationInterval, Type: smithy.ShapeTypeInteger, Ext: &eCreateAnomalyDetectorRequest_evaluationIntervalInSeconds})
-var sCreateAnomalyDetectorRequest_missingDataAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "missingDataAction", ID: &iAnomalyDetectorMissingDataAction, Members: &mAnomalyDetectorMissingDataAction, Type: smithy.ShapeTypeUnion, Ext: &eCreateAnomalyDetectorRequest_missingDataAction})
-var sCreateAnomalyDetectorRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iAnomalyDetectorConfiguration, Members: &mAnomalyDetectorConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateAnomalyDetectorRequest_configuration})
-var sCreateAnomalyDetectorRequest_labels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "labels", ID: &i_PrometheusMetricLabelMap, Members: &m_PrometheusMetricLabelMap, Type: smithy.ShapeTypeMap, Ext: &eCreateAnomalyDetectorRequest_labels})
-var sCreateAnomalyDetectorRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateAnomalyDetectorRequest_clientToken})
-var sCreateAnomalyDetectorRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateAnomalyDetectorRequest_tags})
-var sCreateAnomalyDetectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAnomalyDetectorResponse, Members: &mCreateAnomalyDetectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAnomalyDetectorResponse})
-var sCreateAnomalyDetectorResponse_anomalyDetectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "anomalyDetectorId", ID: &i_AnomalyDetectorId, Type: smithy.ShapeTypeString, Ext: &eCreateAnomalyDetectorResponse_anomalyDetectorId})
-var sCreateAnomalyDetectorResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AnomalyDetectorArn, Type: smithy.ShapeTypeString, Ext: &eCreateAnomalyDetectorResponse_arn})
-var sCreateAnomalyDetectorResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAnomalyDetectorStatus, Members: &mAnomalyDetectorStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateAnomalyDetectorResponse_status})
-var sCreateAnomalyDetectorResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateAnomalyDetectorResponse_tags})
-var sCreateLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoggingConfigurationRequest, Members: &mCreateLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLoggingConfigurationRequest})
-var sCreateLoggingConfigurationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateLoggingConfigurationRequest_workspaceId})
-var sCreateLoggingConfigurationRequest_logGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupArn", ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &eCreateLoggingConfigurationRequest_logGroupArn})
-var sCreateLoggingConfigurationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateLoggingConfigurationRequest_clientToken})
-var sCreateLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoggingConfigurationResponse, Members: &mCreateLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLoggingConfigurationResponse})
-var sCreateLoggingConfigurationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLoggingConfigurationStatus, Members: &mLoggingConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateLoggingConfigurationResponse_status})
-var sCreateQueryLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQueryLoggingConfigurationRequest, Members: &mCreateQueryLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateQueryLoggingConfigurationRequest})
-var sCreateQueryLoggingConfigurationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateQueryLoggingConfigurationRequest_workspaceId})
-var sCreateQueryLoggingConfigurationRequest_destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinations", ID: &i_LoggingDestinations, Members: &m_LoggingDestinations, Type: smithy.ShapeTypeList, Ext: &eCreateQueryLoggingConfigurationRequest_destinations})
-var sCreateQueryLoggingConfigurationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateQueryLoggingConfigurationRequest_clientToken})
-var sCreateQueryLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQueryLoggingConfigurationResponse, Members: &mCreateQueryLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateQueryLoggingConfigurationResponse})
-var sCreateQueryLoggingConfigurationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iQueryLoggingConfigurationStatus, Members: &mQueryLoggingConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateQueryLoggingConfigurationResponse_status})
-var sCreateRuleGroupsNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleGroupsNamespaceRequest, Members: &mCreateRuleGroupsNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleGroupsNamespaceRequest})
-var sCreateRuleGroupsNamespaceRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateRuleGroupsNamespaceRequest_workspaceId})
-var sCreateRuleGroupsNamespaceRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RuleGroupsNamespaceName, Type: smithy.ShapeTypeString, Ext: &eCreateRuleGroupsNamespaceRequest_name})
-var sCreateRuleGroupsNamespaceRequest_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_RuleGroupsNamespaceData, Type: smithy.ShapeTypeBlob, Ext: &eCreateRuleGroupsNamespaceRequest_data})
-var sCreateRuleGroupsNamespaceRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateRuleGroupsNamespaceRequest_clientToken})
-var sCreateRuleGroupsNamespaceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateRuleGroupsNamespaceRequest_tags})
-var sCreateRuleGroupsNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuleGroupsNamespaceResponse, Members: &mCreateRuleGroupsNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleGroupsNamespaceResponse})
-var sCreateRuleGroupsNamespaceResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RuleGroupsNamespaceName, Type: smithy.ShapeTypeString, Ext: &eCreateRuleGroupsNamespaceResponse_name})
-var sCreateRuleGroupsNamespaceResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RuleGroupsNamespaceArn, Type: smithy.ShapeTypeString, Ext: &eCreateRuleGroupsNamespaceResponse_arn})
-var sCreateRuleGroupsNamespaceResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRuleGroupsNamespaceStatus, Members: &mRuleGroupsNamespaceStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuleGroupsNamespaceResponse_status})
-var sCreateRuleGroupsNamespaceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateRuleGroupsNamespaceResponse_tags})
-var sCreateScraperRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScraperRequest, Members: &mCreateScraperRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateScraperRequest})
-var sCreateScraperRequest_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_ScraperAlias, Type: smithy.ShapeTypeString, Ext: &eCreateScraperRequest_alias})
-var sCreateScraperRequest_scrapeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scrapeConfiguration", ID: &iScrapeConfiguration, Members: &mScrapeConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateScraperRequest_scrapeConfiguration})
-var sCreateScraperRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeUnion, Ext: &eCreateScraperRequest_source})
-var sCreateScraperRequest_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeUnion, Ext: &eCreateScraperRequest_destination})
-var sCreateScraperRequest_roleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleConfiguration", ID: &iRoleConfiguration, Members: &mRoleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateScraperRequest_roleConfiguration})
-var sCreateScraperRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateScraperRequest_clientToken})
-var sCreateScraperRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateScraperRequest_tags})
-var sCreateScraperRequest_exporters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exporters", ID: &i_ExporterList, Members: &m_ExporterList, Type: smithy.ShapeTypeList, Ext: &eCreateScraperRequest_exporters})
-var sCreateScraperResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScraperResponse, Members: &mCreateScraperResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateScraperResponse})
-var sCreateScraperResponse_scraperId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperId", ID: &i_ScraperId, Type: smithy.ShapeTypeString, Ext: &eCreateScraperResponse_scraperId})
-var sCreateScraperResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ScraperArn, Type: smithy.ShapeTypeString, Ext: &eCreateScraperResponse_arn})
-var sCreateScraperResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScraperStatus, Members: &mScraperStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateScraperResponse_status})
-var sCreateScraperResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateScraperResponse_tags})
-var sCreateWorkspaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceRequest, Members: &mCreateWorkspaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceRequest})
-var sCreateWorkspaceRequest_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_WorkspaceAlias, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_alias})
-var sCreateWorkspaceRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_clientToken})
-var sCreateWorkspaceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateWorkspaceRequest_tags})
-var sCreateWorkspaceRequest_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceRequest_kmsKeyArn})
-var sCreateWorkspaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkspaceResponse, Members: &mCreateWorkspaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceResponse})
-var sCreateWorkspaceResponse_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceResponse_workspaceId})
-var sCreateWorkspaceResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_WorkspaceArn, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceResponse_arn})
-var sCreateWorkspaceResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkspaceStatus, Members: &mWorkspaceStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkspaceResponse_status})
-var sCreateWorkspaceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateWorkspaceResponse_tags})
-var sCreateWorkspaceResponse_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateWorkspaceResponse_kmsKeyArn})
-var sDeleteAlertManagerDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAlertManagerDefinitionRequest, Members: &mDeleteAlertManagerDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAlertManagerDefinitionRequest})
-var sDeleteAlertManagerDefinitionRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteAlertManagerDefinitionRequest_workspaceId})
-var sDeleteAlertManagerDefinitionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteAlertManagerDefinitionRequest_clientToken})
-var sDeleteAnomalyDetectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAnomalyDetectorRequest, Members: &mDeleteAnomalyDetectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAnomalyDetectorRequest})
-var sDeleteAnomalyDetectorRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteAnomalyDetectorRequest_workspaceId})
-var sDeleteAnomalyDetectorRequest_anomalyDetectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "anomalyDetectorId", ID: &i_AnomalyDetectorId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteAnomalyDetectorRequest_anomalyDetectorId})
-var sDeleteAnomalyDetectorRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteAnomalyDetectorRequest_clientToken})
-var sDeleteLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoggingConfigurationRequest, Members: &mDeleteLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLoggingConfigurationRequest})
-var sDeleteLoggingConfigurationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteLoggingConfigurationRequest_workspaceId})
-var sDeleteLoggingConfigurationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteLoggingConfigurationRequest_clientToken})
-var sDeleteQueryLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQueryLoggingConfigurationRequest, Members: &mDeleteQueryLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteQueryLoggingConfigurationRequest})
-var sDeleteQueryLoggingConfigurationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteQueryLoggingConfigurationRequest_workspaceId})
-var sDeleteQueryLoggingConfigurationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteQueryLoggingConfigurationRequest_clientToken})
-var sDeleteResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyRequest, Members: &mDeleteResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyRequest})
-var sDeleteResourcePolicyRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyRequest_workspaceId})
-var sDeleteResourcePolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyRequest_clientToken})
-var sDeleteResourcePolicyRequest_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &pString, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyRequest_revisionId})
-var sDeleteRuleGroupsNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuleGroupsNamespaceRequest, Members: &mDeleteRuleGroupsNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuleGroupsNamespaceRequest})
-var sDeleteRuleGroupsNamespaceRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteRuleGroupsNamespaceRequest_workspaceId})
-var sDeleteRuleGroupsNamespaceRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RuleGroupsNamespaceName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteRuleGroupsNamespaceRequest_name})
-var sDeleteRuleGroupsNamespaceRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteRuleGroupsNamespaceRequest_clientToken})
-var sDeleteScraperRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScraperRequest, Members: &mDeleteScraperRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScraperRequest})
-var sDeleteScraperRequest_scraperId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperId", ID: &i_ScraperId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteScraperRequest_scraperId})
-var sDeleteScraperRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteScraperRequest_clientToken})
-var sDeleteScraperLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScraperLoggingConfigurationRequest, Members: &mDeleteScraperLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScraperLoggingConfigurationRequest})
-var sDeleteScraperLoggingConfigurationRequest_scraperId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperId", ID: &i_ScraperId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteScraperLoggingConfigurationRequest_scraperId})
-var sDeleteScraperLoggingConfigurationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteScraperLoggingConfigurationRequest_clientToken})
-var sDeleteScraperResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScraperResponse, Members: &mDeleteScraperResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScraperResponse})
-var sDeleteScraperResponse_scraperId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperId", ID: &i_ScraperId, Type: smithy.ShapeTypeString, Ext: &eDeleteScraperResponse_scraperId})
-var sDeleteScraperResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScraperStatus, Members: &mScraperStatus, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScraperResponse_status})
-var sDeleteWorkspaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkspaceRequest, Members: &mDeleteWorkspaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkspaceRequest})
-var sDeleteWorkspaceRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceRequest_workspaceId})
-var sDeleteWorkspaceRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkspaceRequest_clientToken})
-var sDescribeAlertManagerDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlertManagerDefinitionRequest, Members: &mDescribeAlertManagerDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlertManagerDefinitionRequest})
-var sDescribeAlertManagerDefinitionRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeAlertManagerDefinitionRequest_workspaceId})
-var sDescribeAlertManagerDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAlertManagerDefinitionResponse, Members: &mDescribeAlertManagerDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlertManagerDefinitionResponse})
-var sDescribeAlertManagerDefinitionResponse_alertManagerDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alertManagerDefinition", ID: &iAlertManagerDefinitionDescription, Members: &mAlertManagerDefinitionDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAlertManagerDefinitionResponse_alertManagerDefinition})
-var sDescribeAnomalyDetectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAnomalyDetectorRequest, Members: &mDescribeAnomalyDetectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAnomalyDetectorRequest})
-var sDescribeAnomalyDetectorRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeAnomalyDetectorRequest_workspaceId})
-var sDescribeAnomalyDetectorRequest_anomalyDetectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "anomalyDetectorId", ID: &i_AnomalyDetectorId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeAnomalyDetectorRequest_anomalyDetectorId})
-var sDescribeAnomalyDetectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAnomalyDetectorResponse, Members: &mDescribeAnomalyDetectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAnomalyDetectorResponse})
-var sDescribeAnomalyDetectorResponse_anomalyDetector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "anomalyDetector", ID: &iAnomalyDetectorDescription, Members: &mAnomalyDetectorDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAnomalyDetectorResponse_anomalyDetector})
-var sDescribeLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoggingConfigurationRequest, Members: &mDescribeLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLoggingConfigurationRequest})
-var sDescribeLoggingConfigurationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeLoggingConfigurationRequest_workspaceId})
-var sDescribeLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoggingConfigurationResponse, Members: &mDescribeLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLoggingConfigurationResponse})
-var sDescribeLoggingConfigurationResponse_loggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingConfiguration", ID: &iLoggingConfigurationMetadata, Members: &mLoggingConfigurationMetadata, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLoggingConfigurationResponse_loggingConfiguration})
-var sDescribeQueryLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeQueryLoggingConfigurationRequest, Members: &mDescribeQueryLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeQueryLoggingConfigurationRequest})
-var sDescribeQueryLoggingConfigurationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeQueryLoggingConfigurationRequest_workspaceId})
-var sDescribeQueryLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeQueryLoggingConfigurationResponse, Members: &mDescribeQueryLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeQueryLoggingConfigurationResponse})
-var sDescribeQueryLoggingConfigurationResponse_queryLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryLoggingConfiguration", ID: &iQueryLoggingConfigurationMetadata, Members: &mQueryLoggingConfigurationMetadata, Type: smithy.ShapeTypeStructure, Ext: &eDescribeQueryLoggingConfigurationResponse_queryLoggingConfiguration})
-var sDescribeResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourcePolicyRequest, Members: &mDescribeResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourcePolicyRequest})
-var sDescribeResourcePolicyRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeResourcePolicyRequest_workspaceId})
-var sDescribeResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourcePolicyResponse, Members: &mDescribeResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourcePolicyResponse})
-var sDescribeResourcePolicyResponse_policyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDocument", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDescribeResourcePolicyResponse_policyDocument})
-var sDescribeResourcePolicyResponse_policyStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyStatus", ID: &i_WorkspacePolicyStatusCode, Type: smithy.ShapeTypeString, Ext: &eDescribeResourcePolicyResponse_policyStatus})
-var sDescribeResourcePolicyResponse_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDescribeResourcePolicyResponse_revisionId})
-var sDescribeRuleGroupsNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRuleGroupsNamespaceRequest, Members: &mDescribeRuleGroupsNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRuleGroupsNamespaceRequest})
-var sDescribeRuleGroupsNamespaceRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeRuleGroupsNamespaceRequest_workspaceId})
-var sDescribeRuleGroupsNamespaceRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RuleGroupsNamespaceName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeRuleGroupsNamespaceRequest_name})
-var sDescribeRuleGroupsNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRuleGroupsNamespaceResponse, Members: &mDescribeRuleGroupsNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRuleGroupsNamespaceResponse})
-var sDescribeRuleGroupsNamespaceResponse_ruleGroupsNamespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleGroupsNamespace", ID: &iRuleGroupsNamespaceDescription, Members: &mRuleGroupsNamespaceDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRuleGroupsNamespaceResponse_ruleGroupsNamespace})
-var sDescribeScraperRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScraperRequest, Members: &mDescribeScraperRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScraperRequest})
-var sDescribeScraperRequest_scraperId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperId", ID: &i_ScraperId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeScraperRequest_scraperId})
-var sDescribeScraperLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScraperLoggingConfigurationRequest, Members: &mDescribeScraperLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScraperLoggingConfigurationRequest})
-var sDescribeScraperLoggingConfigurationRequest_scraperId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperId", ID: &i_ScraperId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeScraperLoggingConfigurationRequest_scraperId})
-var sDescribeScraperLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScraperLoggingConfigurationResponse, Members: &mDescribeScraperLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScraperLoggingConfigurationResponse})
-var sDescribeScraperLoggingConfigurationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScraperLoggingConfigurationStatus, Members: &mScraperLoggingConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScraperLoggingConfigurationResponse_status})
-var sDescribeScraperLoggingConfigurationResponse_scraperId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperId", ID: &i_ScraperId, Type: smithy.ShapeTypeString, Ext: &eDescribeScraperLoggingConfigurationResponse_scraperId})
-var sDescribeScraperLoggingConfigurationResponse_loggingDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingDestination", ID: &iScraperLoggingDestination, Members: &mScraperLoggingDestination, Type: smithy.ShapeTypeUnion, Ext: &eDescribeScraperLoggingConfigurationResponse_loggingDestination})
-var sDescribeScraperLoggingConfigurationResponse_scraperComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperComponents", ID: &i_ScraperComponents, Members: &m_ScraperComponents, Type: smithy.ShapeTypeList, Ext: &eDescribeScraperLoggingConfigurationResponse_scraperComponents})
-var sDescribeScraperLoggingConfigurationResponse_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeScraperLoggingConfigurationResponse_modifiedAt})
-var sDescribeScraperResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeScraperResponse, Members: &mDescribeScraperResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScraperResponse})
-var sDescribeScraperResponse_scraper = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraper", ID: &iScraperDescription, Members: &mScraperDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribeScraperResponse_scraper})
-var sDescribeWorkspaceConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceConfigurationRequest, Members: &mDescribeWorkspaceConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceConfigurationRequest})
-var sDescribeWorkspaceConfigurationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeWorkspaceConfigurationRequest_workspaceId})
-var sDescribeWorkspaceConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceConfigurationResponse, Members: &mDescribeWorkspaceConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceConfigurationResponse})
-var sDescribeWorkspaceConfigurationResponse_workspaceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceConfiguration", ID: &iWorkspaceConfigurationDescription, Members: &mWorkspaceConfigurationDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceConfigurationResponse_workspaceConfiguration})
-var sDescribeWorkspaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceRequest, Members: &mDescribeWorkspaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceRequest})
-var sDescribeWorkspaceRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeWorkspaceRequest_workspaceId})
-var sDescribeWorkspaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkspaceResponse, Members: &mDescribeWorkspaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceResponse})
-var sDescribeWorkspaceResponse_workspace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspace", ID: &iWorkspaceDescription, Members: &mWorkspaceDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkspaceResponse_workspace})
-var sGetDefaultScraperConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDefaultScraperConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDefaultScraperConfigurationRequest})
-var sGetDefaultScraperConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDefaultScraperConfigurationResponse, Members: &mGetDefaultScraperConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDefaultScraperConfigurationResponse})
-var sGetDefaultScraperConfigurationResponse_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eGetDefaultScraperConfigurationResponse_configuration})
-var sListAnomalyDetectorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnomalyDetectorsRequest, Members: &mListAnomalyDetectorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAnomalyDetectorsRequest})
-var sListAnomalyDetectorsRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListAnomalyDetectorsRequest_workspaceId})
-var sListAnomalyDetectorsRequest_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_AnomalyDetectorAlias, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eListAnomalyDetectorsRequest_alias})
-var sListAnomalyDetectorsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t56, Type: smithy.ShapeTypeInteger, Ext: &eListAnomalyDetectorsRequest_maxResults})
-var sListAnomalyDetectorsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListAnomalyDetectorsRequest_nextToken})
-var sListAnomalyDetectorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAnomalyDetectorsResponse, Members: &mListAnomalyDetectorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAnomalyDetectorsResponse})
-var sListAnomalyDetectorsResponse_anomalyDetectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "anomalyDetectors", ID: &i_AnomalyDetectorSummaryList, Members: &m_AnomalyDetectorSummaryList, Type: smithy.ShapeTypeList, Ext: &eListAnomalyDetectorsResponse_anomalyDetectors})
-var sListAnomalyDetectorsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAnomalyDetectorsResponse_nextToken})
-var sListRuleGroupsNamespacesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuleGroupsNamespacesRequest, Members: &mListRuleGroupsNamespacesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRuleGroupsNamespacesRequest})
-var sListRuleGroupsNamespacesRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListRuleGroupsNamespacesRequest_workspaceId})
-var sListRuleGroupsNamespacesRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RuleGroupsNamespaceName, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListRuleGroupsNamespacesRequest_name})
-var sListRuleGroupsNamespacesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListRuleGroupsNamespacesRequest_nextToken})
-var sListRuleGroupsNamespacesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t56, Type: smithy.ShapeTypeInteger, Ext: &eListRuleGroupsNamespacesRequest_maxResults})
-var sListRuleGroupsNamespacesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuleGroupsNamespacesResponse, Members: &mListRuleGroupsNamespacesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRuleGroupsNamespacesResponse})
-var sListRuleGroupsNamespacesResponse_ruleGroupsNamespaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleGroupsNamespaces", ID: &i_RuleGroupsNamespaceSummaryList, Members: &m_RuleGroupsNamespaceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRuleGroupsNamespacesResponse_ruleGroupsNamespaces})
-var sListRuleGroupsNamespacesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRuleGroupsNamespacesResponse_nextToken})
-var sListScrapersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScrapersRequest, Members: &mListScrapersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListScrapersRequest})
-var sListScrapersRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_ScraperFilters, Members: &m_ScraperFilters, Traits: &t59, Type: smithy.ShapeTypeMap, Ext: &eListScrapersRequest_filters})
-var sListScrapersRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListScrapersRequest_nextToken})
-var sListScrapersRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t56, Type: smithy.ShapeTypeInteger, Ext: &eListScrapersRequest_maxResults})
-var sListScrapersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScrapersResponse, Members: &mListScrapersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListScrapersResponse})
-var sListScrapersResponse_scrapers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scrapers", ID: &i_ScraperSummaryList, Members: &m_ScraperSummaryList, Type: smithy.ShapeTypeList, Ext: &eListScrapersResponse_scrapers})
-var sListScrapersResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListScrapersResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sListWorkspacesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspacesRequest, Members: &mListWorkspacesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWorkspacesRequest})
-var sListWorkspacesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListWorkspacesRequest_nextToken})
-var sListWorkspacesRequest_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_WorkspaceAlias, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eListWorkspacesRequest_alias})
-var sListWorkspacesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t56, Type: smithy.ShapeTypeInteger, Ext: &eListWorkspacesRequest_maxResults})
-var sListWorkspacesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkspacesResponse, Members: &mListWorkspacesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWorkspacesResponse})
-var sListWorkspacesResponse_workspaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaces", ID: &i_WorkspaceSummaryList, Members: &m_WorkspaceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListWorkspacesResponse_workspaces})
-var sListWorkspacesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListWorkspacesResponse_nextToken})
-var sPutAlertManagerDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAlertManagerDefinitionRequest, Members: &mPutAlertManagerDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAlertManagerDefinitionRequest})
-var sPutAlertManagerDefinitionRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutAlertManagerDefinitionRequest_workspaceId})
-var sPutAlertManagerDefinitionRequest_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_AlertManagerDefinitionData, Type: smithy.ShapeTypeBlob, Ext: &ePutAlertManagerDefinitionRequest_data})
-var sPutAlertManagerDefinitionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &ePutAlertManagerDefinitionRequest_clientToken})
-var sPutAlertManagerDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAlertManagerDefinitionResponse, Members: &mPutAlertManagerDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutAlertManagerDefinitionResponse})
-var sPutAlertManagerDefinitionResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAlertManagerDefinitionStatus, Members: &mAlertManagerDefinitionStatus, Type: smithy.ShapeTypeStructure, Ext: &ePutAlertManagerDefinitionResponse_status})
-var sPutAnomalyDetectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAnomalyDetectorRequest, Members: &mPutAnomalyDetectorRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAnomalyDetectorRequest})
-var sPutAnomalyDetectorRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutAnomalyDetectorRequest_workspaceId})
-var sPutAnomalyDetectorRequest_anomalyDetectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "anomalyDetectorId", ID: &i_AnomalyDetectorId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutAnomalyDetectorRequest_anomalyDetectorId})
-var sPutAnomalyDetectorRequest_evaluationIntervalInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "evaluationIntervalInSeconds", ID: &i_AnomalyDetectorEvaluationInterval, Type: smithy.ShapeTypeInteger, Ext: &ePutAnomalyDetectorRequest_evaluationIntervalInSeconds})
-var sPutAnomalyDetectorRequest_missingDataAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "missingDataAction", ID: &iAnomalyDetectorMissingDataAction, Members: &mAnomalyDetectorMissingDataAction, Type: smithy.ShapeTypeUnion, Ext: &ePutAnomalyDetectorRequest_missingDataAction})
-var sPutAnomalyDetectorRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iAnomalyDetectorConfiguration, Members: &mAnomalyDetectorConfiguration, Type: smithy.ShapeTypeUnion, Ext: &ePutAnomalyDetectorRequest_configuration})
-var sPutAnomalyDetectorRequest_labels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "labels", ID: &i_PrometheusMetricLabelMap, Members: &m_PrometheusMetricLabelMap, Type: smithy.ShapeTypeMap, Ext: &ePutAnomalyDetectorRequest_labels})
-var sPutAnomalyDetectorRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &ePutAnomalyDetectorRequest_clientToken})
-var sPutAnomalyDetectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAnomalyDetectorResponse, Members: &mPutAnomalyDetectorResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutAnomalyDetectorResponse})
-var sPutAnomalyDetectorResponse_anomalyDetectorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "anomalyDetectorId", ID: &i_AnomalyDetectorId, Type: smithy.ShapeTypeString, Ext: &ePutAnomalyDetectorResponse_anomalyDetectorId})
-var sPutAnomalyDetectorResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AnomalyDetectorArn, Type: smithy.ShapeTypeString, Ext: &ePutAnomalyDetectorResponse_arn})
-var sPutAnomalyDetectorResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAnomalyDetectorStatus, Members: &mAnomalyDetectorStatus, Type: smithy.ShapeTypeStructure, Ext: &ePutAnomalyDetectorResponse_status})
-var sPutAnomalyDetectorResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &ePutAnomalyDetectorResponse_tags})
-var sPutResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyRequest, Members: &mPutResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyRequest})
-var sPutResourcePolicyRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_workspaceId})
-var sPutResourcePolicyRequest_policyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDocument", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_policyDocument})
-var sPutResourcePolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_clientToken})
-var sPutResourcePolicyRequest_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_revisionId})
-var sPutResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyResponse, Members: &mPutResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyResponse})
-var sPutResourcePolicyResponse_policyStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyStatus", ID: &i_WorkspacePolicyStatusCode, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_policyStatus})
-var sPutResourcePolicyResponse_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_revisionId})
-var sPutRuleGroupsNamespaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRuleGroupsNamespaceRequest, Members: &mPutRuleGroupsNamespaceRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutRuleGroupsNamespaceRequest})
-var sPutRuleGroupsNamespaceRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutRuleGroupsNamespaceRequest_workspaceId})
-var sPutRuleGroupsNamespaceRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RuleGroupsNamespaceName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutRuleGroupsNamespaceRequest_name})
-var sPutRuleGroupsNamespaceRequest_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_RuleGroupsNamespaceData, Type: smithy.ShapeTypeBlob, Ext: &ePutRuleGroupsNamespaceRequest_data})
-var sPutRuleGroupsNamespaceRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &ePutRuleGroupsNamespaceRequest_clientToken})
-var sPutRuleGroupsNamespaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRuleGroupsNamespaceResponse, Members: &mPutRuleGroupsNamespaceResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutRuleGroupsNamespaceResponse})
-var sPutRuleGroupsNamespaceResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RuleGroupsNamespaceName, Type: smithy.ShapeTypeString, Ext: &ePutRuleGroupsNamespaceResponse_name})
-var sPutRuleGroupsNamespaceResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RuleGroupsNamespaceArn, Type: smithy.ShapeTypeString, Ext: &ePutRuleGroupsNamespaceResponse_arn})
-var sPutRuleGroupsNamespaceResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRuleGroupsNamespaceStatus, Members: &mRuleGroupsNamespaceStatus, Type: smithy.ShapeTypeStructure, Ext: &ePutRuleGroupsNamespaceResponse_status})
-var sPutRuleGroupsNamespaceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &ePutRuleGroupsNamespaceResponse_tags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t60, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLoggingConfigurationRequest, Members: &mUpdateLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLoggingConfigurationRequest})
-var sUpdateLoggingConfigurationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateLoggingConfigurationRequest_workspaceId})
-var sUpdateLoggingConfigurationRequest_logGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupArn", ID: &i_LogGroupArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLoggingConfigurationRequest_logGroupArn})
-var sUpdateLoggingConfigurationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eUpdateLoggingConfigurationRequest_clientToken})
-var sUpdateLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLoggingConfigurationResponse, Members: &mUpdateLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLoggingConfigurationResponse})
-var sUpdateLoggingConfigurationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLoggingConfigurationStatus, Members: &mLoggingConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLoggingConfigurationResponse_status})
-var sUpdateQueryLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQueryLoggingConfigurationRequest, Members: &mUpdateQueryLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQueryLoggingConfigurationRequest})
-var sUpdateQueryLoggingConfigurationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateQueryLoggingConfigurationRequest_workspaceId})
-var sUpdateQueryLoggingConfigurationRequest_destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinations", ID: &i_LoggingDestinations, Members: &m_LoggingDestinations, Type: smithy.ShapeTypeList, Ext: &eUpdateQueryLoggingConfigurationRequest_destinations})
-var sUpdateQueryLoggingConfigurationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eUpdateQueryLoggingConfigurationRequest_clientToken})
-var sUpdateQueryLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQueryLoggingConfigurationResponse, Members: &mUpdateQueryLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQueryLoggingConfigurationResponse})
-var sUpdateQueryLoggingConfigurationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iQueryLoggingConfigurationStatus, Members: &mQueryLoggingConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQueryLoggingConfigurationResponse_status})
-var sUpdateScraperRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScraperRequest, Members: &mUpdateScraperRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScraperRequest})
-var sUpdateScraperRequest_scraperId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperId", ID: &i_ScraperId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateScraperRequest_scraperId})
-var sUpdateScraperRequest_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_ScraperAlias, Type: smithy.ShapeTypeString, Ext: &eUpdateScraperRequest_alias})
-var sUpdateScraperRequest_scrapeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scrapeConfiguration", ID: &iScrapeConfiguration, Members: &mScrapeConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateScraperRequest_scrapeConfiguration})
-var sUpdateScraperRequest_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeUnion, Ext: &eUpdateScraperRequest_destination})
-var sUpdateScraperRequest_roleConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleConfiguration", ID: &iRoleConfiguration, Members: &mRoleConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScraperRequest_roleConfiguration})
-var sUpdateScraperRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eUpdateScraperRequest_clientToken})
-var sUpdateScraperRequest_exporters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exporters", ID: &i_ExporterList, Members: &m_ExporterList, Type: smithy.ShapeTypeList, Ext: &eUpdateScraperRequest_exporters})
-var sUpdateScraperLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScraperLoggingConfigurationRequest, Members: &mUpdateScraperLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScraperLoggingConfigurationRequest})
-var sUpdateScraperLoggingConfigurationRequest_scraperId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperId", ID: &i_ScraperId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateScraperLoggingConfigurationRequest_scraperId})
-var sUpdateScraperLoggingConfigurationRequest_loggingDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingDestination", ID: &iScraperLoggingDestination, Members: &mScraperLoggingDestination, Type: smithy.ShapeTypeUnion, Ext: &eUpdateScraperLoggingConfigurationRequest_loggingDestination})
-var sUpdateScraperLoggingConfigurationRequest_scraperComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperComponents", ID: &i_ScraperComponents, Members: &m_ScraperComponents, Type: smithy.ShapeTypeList, Ext: &eUpdateScraperLoggingConfigurationRequest_scraperComponents})
-var sUpdateScraperLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScraperLoggingConfigurationResponse, Members: &mUpdateScraperLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScraperLoggingConfigurationResponse})
-var sUpdateScraperLoggingConfigurationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScraperLoggingConfigurationStatus, Members: &mScraperLoggingConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScraperLoggingConfigurationResponse_status})
-var sUpdateScraperResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScraperResponse, Members: &mUpdateScraperResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScraperResponse})
-var sUpdateScraperResponse_scraperId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scraperId", ID: &i_ScraperId, Type: smithy.ShapeTypeString, Ext: &eUpdateScraperResponse_scraperId})
-var sUpdateScraperResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ScraperArn, Type: smithy.ShapeTypeString, Ext: &eUpdateScraperResponse_arn})
-var sUpdateScraperResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScraperStatus, Members: &mScraperStatus, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScraperResponse_status})
-var sUpdateScraperResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateScraperResponse_tags})
-var sUpdateWorkspaceAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceAliasRequest, Members: &mUpdateWorkspaceAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceAliasRequest})
-var sUpdateWorkspaceAliasRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceAliasRequest_workspaceId})
-var sUpdateWorkspaceAliasRequest_alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alias", ID: &i_WorkspaceAlias, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceAliasRequest_alias})
-var sUpdateWorkspaceAliasRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceAliasRequest_clientToken})
-var sUpdateWorkspaceConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceConfigurationRequest, Members: &mUpdateWorkspaceConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceConfigurationRequest})
-var sUpdateWorkspaceConfigurationRequest_workspaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workspaceId", ID: &i_WorkspaceId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceConfigurationRequest_workspaceId})
-var sUpdateWorkspaceConfigurationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkspaceConfigurationRequest_clientToken})
-var sUpdateWorkspaceConfigurationRequest_limitsPerLabelSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limitsPerLabelSet", ID: &i_LimitsPerLabelSetList, Members: &m_LimitsPerLabelSetList, Type: smithy.ShapeTypeList, Ext: &eUpdateWorkspaceConfigurationRequest_limitsPerLabelSet})
-var sUpdateWorkspaceConfigurationRequest_retentionPeriodInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retentionPeriodInDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateWorkspaceConfigurationRequest_retentionPeriodInDays})
-var sUpdateWorkspaceConfigurationRequest_outOfOrderTimeWindowInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outOfOrderTimeWindowInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateWorkspaceConfigurationRequest_outOfOrderTimeWindowInSeconds})
-var sUpdateWorkspaceConfigurationRequest_ruleQueryOffsetInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleQueryOffsetInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateWorkspaceConfigurationRequest_ruleQueryOffsetInSeconds})
-var sUpdateWorkspaceConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkspaceConfigurationResponse, Members: &mUpdateWorkspaceConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceConfigurationResponse})
-var sUpdateWorkspaceConfigurationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkspaceConfigurationStatus, Members: &mWorkspaceConfigurationStatus, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkspaceConfigurationResponse_status})
-
-var CreateAlertManagerDefinition = &sCreateAlertManagerDefinition
-
-var CreateAnomalyDetector = &sCreateAnomalyDetector
-
-var CreateLoggingConfiguration = &sCreateLoggingConfiguration
-
-var CreateQueryLoggingConfiguration = &sCreateQueryLoggingConfiguration
-
-var CreateRuleGroupsNamespace = &sCreateRuleGroupsNamespace
-
-var CreateScraper = &sCreateScraper
-
-var CreateWorkspace = &sCreateWorkspace
-
-var DeleteAlertManagerDefinition = &sDeleteAlertManagerDefinition
-
-var DeleteAnomalyDetector = &sDeleteAnomalyDetector
-
-var DeleteLoggingConfiguration = &sDeleteLoggingConfiguration
-
-var DeleteQueryLoggingConfiguration = &sDeleteQueryLoggingConfiguration
-
-var DeleteResourcePolicy = &sDeleteResourcePolicy
-
-var DeleteRuleGroupsNamespace = &sDeleteRuleGroupsNamespace
-
-var DeleteScraper = &sDeleteScraper
-
-var DeleteScraperLoggingConfiguration = &sDeleteScraperLoggingConfiguration
-
-var DeleteWorkspace = &sDeleteWorkspace
-
-var DescribeAlertManagerDefinition = &sDescribeAlertManagerDefinition
-
-var DescribeAnomalyDetector = &sDescribeAnomalyDetector
-
-var DescribeLoggingConfiguration = &sDescribeLoggingConfiguration
-
-var DescribeQueryLoggingConfiguration = &sDescribeQueryLoggingConfiguration
-
-var DescribeResourcePolicy = &sDescribeResourcePolicy
-
-var DescribeRuleGroupsNamespace = &sDescribeRuleGroupsNamespace
-
-var DescribeScraper = &sDescribeScraper
-
-var DescribeScraperLoggingConfiguration = &sDescribeScraperLoggingConfiguration
-
-var DescribeWorkspace = &sDescribeWorkspace
-
-var DescribeWorkspaceConfiguration = &sDescribeWorkspaceConfiguration
-
-var GetDefaultScraperConfiguration = &sGetDefaultScraperConfiguration
-
-var ListAnomalyDetectors = &sListAnomalyDetectors
-
-var ListRuleGroupsNamespaces = &sListRuleGroupsNamespaces
-
-var ListScrapers = &sListScrapers
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListWorkspaces = &sListWorkspaces
-
-var PutAlertManagerDefinition = &sPutAlertManagerDefinition
-
-var PutAnomalyDetector = &sPutAnomalyDetector
-
-var PutResourcePolicy = &sPutResourcePolicy
-
-var PutRuleGroupsNamespace = &sPutRuleGroupsNamespace
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateLoggingConfiguration = &sUpdateLoggingConfiguration
-
-var UpdateQueryLoggingConfiguration = &sUpdateQueryLoggingConfiguration
-
-var UpdateScraper = &sUpdateScraper
-
-var UpdateScraperLoggingConfiguration = &sUpdateScraperLoggingConfiguration
-
-var UpdateWorkspaceAlias = &sUpdateWorkspaceAlias
-
-var UpdateWorkspaceConfiguration = &sUpdateWorkspaceConfiguration
-
-var _AmazonPrometheusService = &s_AmazonPrometheusService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AlertManagerDefinitionData = &s_AlertManagerDefinitionData
-
-var AlertManagerDefinitionDescription = &sAlertManagerDefinitionDescription
-var AlertManagerDefinitionDescription_status = &sAlertManagerDefinitionDescription_status
-var AlertManagerDefinitionDescription_data = &sAlertManagerDefinitionDescription_data
-var AlertManagerDefinitionDescription_createdAt = &sAlertManagerDefinitionDescription_createdAt
-var AlertManagerDefinitionDescription_modifiedAt = &sAlertManagerDefinitionDescription_modifiedAt
-
-var AlertManagerDefinitionStatus = &sAlertManagerDefinitionStatus
-var AlertManagerDefinitionStatus_statusCode = &sAlertManagerDefinitionStatus_statusCode
-var AlertManagerDefinitionStatus_statusReason = &sAlertManagerDefinitionStatus_statusReason
-
-var _AlertManagerDefinitionStatusCode = &s_AlertManagerDefinitionStatusCode
-
-var AmpConfiguration = &sAmpConfiguration
-var AmpConfiguration_workspaceArn = &sAmpConfiguration_workspaceArn
-
-var _AnomalyDetectorAlias = &s_AnomalyDetectorAlias
-
-var _AnomalyDetectorArn = &s_AnomalyDetectorArn
-
-var AnomalyDetectorConfiguration = &sAnomalyDetectorConfiguration
-var AnomalyDetectorConfiguration_randomCutForest = &sAnomalyDetectorConfiguration_randomCutForest
-
-var AnomalyDetectorDescription = &sAnomalyDetectorDescription
-var AnomalyDetectorDescription_arn = &sAnomalyDetectorDescription_arn
-var AnomalyDetectorDescription_anomalyDetectorId = &sAnomalyDetectorDescription_anomalyDetectorId
-var AnomalyDetectorDescription_alias = &sAnomalyDetectorDescription_alias
-var AnomalyDetectorDescription_evaluationIntervalInSeconds = &sAnomalyDetectorDescription_evaluationIntervalInSeconds
-var AnomalyDetectorDescription_missingDataAction = &sAnomalyDetectorDescription_missingDataAction
-var AnomalyDetectorDescription_configuration = &sAnomalyDetectorDescription_configuration
-var AnomalyDetectorDescription_labels = &sAnomalyDetectorDescription_labels
-var AnomalyDetectorDescription_status = &sAnomalyDetectorDescription_status
-var AnomalyDetectorDescription_createdAt = &sAnomalyDetectorDescription_createdAt
-var AnomalyDetectorDescription_modifiedAt = &sAnomalyDetectorDescription_modifiedAt
-var AnomalyDetectorDescription_tags = &sAnomalyDetectorDescription_tags
-
-var _AnomalyDetectorEvaluationInterval = &s_AnomalyDetectorEvaluationInterval
-
-var _AnomalyDetectorId = &s_AnomalyDetectorId
-
-var AnomalyDetectorMissingDataAction = &sAnomalyDetectorMissingDataAction
-var AnomalyDetectorMissingDataAction_markAsAnomaly = &sAnomalyDetectorMissingDataAction_markAsAnomaly
-var AnomalyDetectorMissingDataAction_skip = &sAnomalyDetectorMissingDataAction_skip
-
-var AnomalyDetectorStatus = &sAnomalyDetectorStatus
-var AnomalyDetectorStatus_statusCode = &sAnomalyDetectorStatus_statusCode
-var AnomalyDetectorStatus_statusReason = &sAnomalyDetectorStatus_statusReason
-
-var AnomalyDetectorStatusCode = &sAnomalyDetectorStatusCode
-var AnomalyDetectorStatusCode_CREATING = &sAnomalyDetectorStatusCode_CREATING
-var AnomalyDetectorStatusCode_ACTIVE = &sAnomalyDetectorStatusCode_ACTIVE
-var AnomalyDetectorStatusCode_UPDATING = &sAnomalyDetectorStatusCode_UPDATING
-var AnomalyDetectorStatusCode_DELETING = &sAnomalyDetectorStatusCode_DELETING
-var AnomalyDetectorStatusCode_CREATION_FAILED = &sAnomalyDetectorStatusCode_CREATION_FAILED
-var AnomalyDetectorStatusCode_UPDATE_FAILED = &sAnomalyDetectorStatusCode_UPDATE_FAILED
-var AnomalyDetectorStatusCode_DELETION_FAILED = &sAnomalyDetectorStatusCode_DELETION_FAILED
-
-var AnomalyDetectorSummary = &sAnomalyDetectorSummary
-var AnomalyDetectorSummary_arn = &sAnomalyDetectorSummary_arn
-var AnomalyDetectorSummary_anomalyDetectorId = &sAnomalyDetectorSummary_anomalyDetectorId
-var AnomalyDetectorSummary_alias = &sAnomalyDetectorSummary_alias
-var AnomalyDetectorSummary_status = &sAnomalyDetectorSummary_status
-var AnomalyDetectorSummary_createdAt = &sAnomalyDetectorSummary_createdAt
-var AnomalyDetectorSummary_modifiedAt = &sAnomalyDetectorSummary_modifiedAt
-var AnomalyDetectorSummary_tags = &sAnomalyDetectorSummary_tags
-
-var _AnomalyDetectorSummaryList = &s_AnomalyDetectorSummaryList
-var _AnomalyDetectorSummaryList_member = &s_AnomalyDetectorSummaryList_member
-
-var CloudWatchConfiguration = &sCloudWatchConfiguration
-var CloudWatchConfiguration_datasetArn = &sCloudWatchConfiguration_datasetArn
-
-var _CloudWatchDatasetArn = &s_CloudWatchDatasetArn
-
-var CloudWatchLogDestination = &sCloudWatchLogDestination
-var CloudWatchLogDestination_logGroupArn = &sCloudWatchLogDestination_logGroupArn
-
-var _ClusterArn = &s_ClusterArn
-
-var ComponentConfig = &sComponentConfig
-var ComponentConfig_options = &sComponentConfig_options
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var Destination = &sDestination
-var Destination_ampConfiguration = &sDestination_ampConfiguration
-var Destination_cloudWatchConfiguration = &sDestination_cloudWatchConfiguration
-
-var EksConfiguration = &sEksConfiguration
-var EksConfiguration_clusterArn = &sEksConfiguration_clusterArn
-var EksConfiguration_securityGroupIds = &sEksConfiguration_securityGroupIds
-var EksConfiguration_subnetIds = &sEksConfiguration_subnetIds
-
-var ExporterConfiguration = &sExporterConfiguration
-var ExporterConfiguration_openSearchConfiguration = &sExporterConfiguration_openSearchConfiguration
-var ExporterConfiguration_kafkaConfiguration = &sExporterConfiguration_kafkaConfiguration
-
-var _ExporterList = &s_ExporterList
-var _ExporterList_member = &s_ExporterList_member
-
-var _FilterKey = &s_FilterKey
-
-var _FilterValue = &s_FilterValue
-
-var _FilterValues = &s_FilterValues
-var _FilterValues_member = &s_FilterValues_member
-
-var _IamRoleArn = &s_IamRoleArn
-
-var _IdempotencyToken = &s_IdempotencyToken
-
-var IgnoreNearExpected = &sIgnoreNearExpected
-var IgnoreNearExpected_amount = &sIgnoreNearExpected_amount
-var IgnoreNearExpected_ratio = &sIgnoreNearExpected_ratio
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var KafkaExporterConfiguration = &sKafkaExporterConfiguration
-var KafkaExporterConfiguration_clusterArn = &sKafkaExporterConfiguration_clusterArn
-var KafkaExporterConfiguration_topicFilter = &sKafkaExporterConfiguration_topicFilter
-var KafkaExporterConfiguration_consumerGroupFilter = &sKafkaExporterConfiguration_consumerGroupFilter
-
-var _KafkaExporterFilter = &s_KafkaExporterFilter
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _LabelName = &s_LabelName
-
-var _LabelSet = &s_LabelSet
-var _LabelSet_key = &s_LabelSet_key
-var _LabelSet_value = &s_LabelSet_value
-
-var _LabelValue = &s_LabelValue
-
-var LimitsPerLabelSet = &sLimitsPerLabelSet
-var LimitsPerLabelSet_limits = &sLimitsPerLabelSet_limits
-var LimitsPerLabelSet_labelSet = &sLimitsPerLabelSet_labelSet
-
-var LimitsPerLabelSetEntry = &sLimitsPerLabelSetEntry
-var LimitsPerLabelSetEntry_maxSeries = &sLimitsPerLabelSetEntry_maxSeries
-
-var _LimitsPerLabelSetList = &s_LimitsPerLabelSetList
-var _LimitsPerLabelSetList_member = &s_LimitsPerLabelSetList_member
-
-var LoggingConfigurationMetadata = &sLoggingConfigurationMetadata
-var LoggingConfigurationMetadata_status = &sLoggingConfigurationMetadata_status
-var LoggingConfigurationMetadata_workspace = &sLoggingConfigurationMetadata_workspace
-var LoggingConfigurationMetadata_logGroupArn = &sLoggingConfigurationMetadata_logGroupArn
-var LoggingConfigurationMetadata_createdAt = &sLoggingConfigurationMetadata_createdAt
-var LoggingConfigurationMetadata_modifiedAt = &sLoggingConfigurationMetadata_modifiedAt
-
-var LoggingConfigurationStatus = &sLoggingConfigurationStatus
-var LoggingConfigurationStatus_statusCode = &sLoggingConfigurationStatus_statusCode
-var LoggingConfigurationStatus_statusReason = &sLoggingConfigurationStatus_statusReason
-
-var _LoggingConfigurationStatusCode = &s_LoggingConfigurationStatusCode
-
-var LoggingDestination = &sLoggingDestination
-var LoggingDestination_cloudWatchLogs = &sLoggingDestination_cloudWatchLogs
-var LoggingDestination_filters = &sLoggingDestination_filters
-
-var _LoggingDestinations = &s_LoggingDestinations
-var _LoggingDestinations_member = &s_LoggingDestinations_member
-
-var LoggingFilter = &sLoggingFilter
-var LoggingFilter_qspThreshold = &sLoggingFilter_qspThreshold
-
-var _LogGroupArn = &s_LogGroupArn
-
-var _MskClusterArn = &s_MskClusterArn
-
-var _OpenSearchDomainArn = &s_OpenSearchDomainArn
-
-var OpenSearchExporterConfiguration = &sOpenSearchExporterConfiguration
-var OpenSearchExporterConfiguration_domainArn = &sOpenSearchExporterConfiguration_domainArn
-
-var _PaginationToken = &s_PaginationToken
-
-var _PrometheusMetricLabelKey = &s_PrometheusMetricLabelKey
-
-var _PrometheusMetricLabelMap = &s_PrometheusMetricLabelMap
-var _PrometheusMetricLabelMap_key = &s_PrometheusMetricLabelMap_key
-var _PrometheusMetricLabelMap_value = &s_PrometheusMetricLabelMap_value
-
-var _PrometheusMetricLabelValue = &s_PrometheusMetricLabelValue
-
-var QueryLoggingConfigurationMetadata = &sQueryLoggingConfigurationMetadata
-var QueryLoggingConfigurationMetadata_status = &sQueryLoggingConfigurationMetadata_status
-var QueryLoggingConfigurationMetadata_workspace = &sQueryLoggingConfigurationMetadata_workspace
-var QueryLoggingConfigurationMetadata_destinations = &sQueryLoggingConfigurationMetadata_destinations
-var QueryLoggingConfigurationMetadata_createdAt = &sQueryLoggingConfigurationMetadata_createdAt
-var QueryLoggingConfigurationMetadata_modifiedAt = &sQueryLoggingConfigurationMetadata_modifiedAt
-
-var QueryLoggingConfigurationStatus = &sQueryLoggingConfigurationStatus
-var QueryLoggingConfigurationStatus_statusCode = &sQueryLoggingConfigurationStatus_statusCode
-var QueryLoggingConfigurationStatus_statusReason = &sQueryLoggingConfigurationStatus_statusReason
-
-var _QueryLoggingConfigurationStatusCode = &s_QueryLoggingConfigurationStatusCode
-
-var RandomCutForestConfiguration = &sRandomCutForestConfiguration
-var RandomCutForestConfiguration_query = &sRandomCutForestConfiguration_query
-var RandomCutForestConfiguration_shingleSize = &sRandomCutForestConfiguration_shingleSize
-var RandomCutForestConfiguration_sampleSize = &sRandomCutForestConfiguration_sampleSize
-var RandomCutForestConfiguration_ignoreNearExpectedFromAbove = &sRandomCutForestConfiguration_ignoreNearExpectedFromAbove
-var RandomCutForestConfiguration_ignoreNearExpectedFromBelow = &sRandomCutForestConfiguration_ignoreNearExpectedFromBelow
-
-var _RandomCutForestQuery = &s_RandomCutForestQuery
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var RoleConfiguration = &sRoleConfiguration
-var RoleConfiguration_sourceRoleArn = &sRoleConfiguration_sourceRoleArn
-var RoleConfiguration_targetRoleArn = &sRoleConfiguration_targetRoleArn
-
-var _RuleGroupsNamespaceArn = &s_RuleGroupsNamespaceArn
-
-var _RuleGroupsNamespaceData = &s_RuleGroupsNamespaceData
-
-var RuleGroupsNamespaceDescription = &sRuleGroupsNamespaceDescription
-var RuleGroupsNamespaceDescription_arn = &sRuleGroupsNamespaceDescription_arn
-var RuleGroupsNamespaceDescription_name = &sRuleGroupsNamespaceDescription_name
-var RuleGroupsNamespaceDescription_status = &sRuleGroupsNamespaceDescription_status
-var RuleGroupsNamespaceDescription_data = &sRuleGroupsNamespaceDescription_data
-var RuleGroupsNamespaceDescription_createdAt = &sRuleGroupsNamespaceDescription_createdAt
-var RuleGroupsNamespaceDescription_modifiedAt = &sRuleGroupsNamespaceDescription_modifiedAt
-var RuleGroupsNamespaceDescription_tags = &sRuleGroupsNamespaceDescription_tags
-
-var _RuleGroupsNamespaceName = &s_RuleGroupsNamespaceName
-
-var RuleGroupsNamespaceStatus = &sRuleGroupsNamespaceStatus
-var RuleGroupsNamespaceStatus_statusCode = &sRuleGroupsNamespaceStatus_statusCode
-var RuleGroupsNamespaceStatus_statusReason = &sRuleGroupsNamespaceStatus_statusReason
-
-var _RuleGroupsNamespaceStatusCode = &s_RuleGroupsNamespaceStatusCode
-
-var RuleGroupsNamespaceSummary = &sRuleGroupsNamespaceSummary
-var RuleGroupsNamespaceSummary_arn = &sRuleGroupsNamespaceSummary_arn
-var RuleGroupsNamespaceSummary_name = &sRuleGroupsNamespaceSummary_name
-var RuleGroupsNamespaceSummary_status = &sRuleGroupsNamespaceSummary_status
-var RuleGroupsNamespaceSummary_createdAt = &sRuleGroupsNamespaceSummary_createdAt
-var RuleGroupsNamespaceSummary_modifiedAt = &sRuleGroupsNamespaceSummary_modifiedAt
-var RuleGroupsNamespaceSummary_tags = &sRuleGroupsNamespaceSummary_tags
-
-var _RuleGroupsNamespaceSummaryList = &s_RuleGroupsNamespaceSummaryList
-var _RuleGroupsNamespaceSummaryList_member = &s_RuleGroupsNamespaceSummaryList_member
-
-var ScrapeConfiguration = &sScrapeConfiguration
-var ScrapeConfiguration_configurationBlob = &sScrapeConfiguration_configurationBlob
-
-var _ScraperAlias = &s_ScraperAlias
-
-var _ScraperArn = &s_ScraperArn
-
-var ScraperComponent = &sScraperComponent
-var ScraperComponent_type = &sScraperComponent_type
-var ScraperComponent_config = &sScraperComponent_config
-
-var _ScraperComponents = &s_ScraperComponents
-var _ScraperComponents_member = &s_ScraperComponents_member
-
-var _ScraperComponentType = &s_ScraperComponentType
-
-var ScraperDescription = &sScraperDescription
-var ScraperDescription_alias = &sScraperDescription_alias
-var ScraperDescription_scraperId = &sScraperDescription_scraperId
-var ScraperDescription_arn = &sScraperDescription_arn
-var ScraperDescription_roleArn = &sScraperDescription_roleArn
-var ScraperDescription_status = &sScraperDescription_status
-var ScraperDescription_createdAt = &sScraperDescription_createdAt
-var ScraperDescription_lastModifiedAt = &sScraperDescription_lastModifiedAt
-var ScraperDescription_tags = &sScraperDescription_tags
-var ScraperDescription_statusReason = &sScraperDescription_statusReason
-var ScraperDescription_scrapeConfiguration = &sScraperDescription_scrapeConfiguration
-var ScraperDescription_source = &sScraperDescription_source
-var ScraperDescription_destination = &sScraperDescription_destination
-var ScraperDescription_roleConfiguration = &sScraperDescription_roleConfiguration
-var ScraperDescription_exporters = &sScraperDescription_exporters
-
-var _ScraperFilters = &s_ScraperFilters
-var _ScraperFilters_key = &s_ScraperFilters_key
-var _ScraperFilters_value = &s_ScraperFilters_value
-
-var _ScraperId = &s_ScraperId
-
-var ScraperLoggingConfigurationStatus = &sScraperLoggingConfigurationStatus
-var ScraperLoggingConfigurationStatus_statusCode = &sScraperLoggingConfigurationStatus_statusCode
-var ScraperLoggingConfigurationStatus_statusReason = &sScraperLoggingConfigurationStatus_statusReason
-
-var _ScraperLoggingConfigurationStatusCode = &s_ScraperLoggingConfigurationStatusCode
-
-var ScraperLoggingDestination = &sScraperLoggingDestination
-var ScraperLoggingDestination_cloudWatchLogs = &sScraperLoggingDestination_cloudWatchLogs
-
-var ScraperStatus = &sScraperStatus
-var ScraperStatus_statusCode = &sScraperStatus_statusCode
-
-var _ScraperStatusCode = &s_ScraperStatusCode
-
-var ScraperSummary = &sScraperSummary
-var ScraperSummary_alias = &sScraperSummary_alias
-var ScraperSummary_scraperId = &sScraperSummary_scraperId
-var ScraperSummary_arn = &sScraperSummary_arn
-var ScraperSummary_roleArn = &sScraperSummary_roleArn
-var ScraperSummary_status = &sScraperSummary_status
-var ScraperSummary_createdAt = &sScraperSummary_createdAt
-var ScraperSummary_lastModifiedAt = &sScraperSummary_lastModifiedAt
-var ScraperSummary_tags = &sScraperSummary_tags
-var ScraperSummary_statusReason = &sScraperSummary_statusReason
-var ScraperSummary_source = &sScraperSummary_source
-var ScraperSummary_destination = &sScraperSummary_destination
-var ScraperSummary_roleConfiguration = &sScraperSummary_roleConfiguration
-var ScraperSummary_exporters = &sScraperSummary_exporters
-
-var _ScraperSummaryList = &s_ScraperSummaryList
-var _ScraperSummaryList_member = &s_ScraperSummaryList_member
-
-var _SecurityGroupId = &s_SecurityGroupId
-
-var _SecurityGroupIds = &s_SecurityGroupIds
-var _SecurityGroupIds_member = &s_SecurityGroupIds_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var Source = &sSource
-var Source_eksConfiguration = &sSource_eksConfiguration
-var Source_vpcConfiguration = &sSource_vpcConfiguration
-
-var _StatusReason = &s_StatusReason
-
-var _StringMap = &s_StringMap
-var _StringMap_key = &s_StringMap_key
-var _StringMap_value = &s_StringMap_value
-
-var _SubnetId = &s_SubnetId
-
-var _SubnetIds = &s_SubnetIds
-var _SubnetIds_member = &s_SubnetIds_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _Uri = &s_Uri
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidationExceptionReason = &s_ValidationExceptionReason
-
-var VpcConfiguration = &sVpcConfiguration
-var VpcConfiguration_securityGroupIds = &sVpcConfiguration_securityGroupIds
-var VpcConfiguration_subnetIds = &sVpcConfiguration_subnetIds
-
-var _WorkspaceAlias = &s_WorkspaceAlias
-
-var _WorkspaceArn = &s_WorkspaceArn
-
-var WorkspaceConfigurationDescription = &sWorkspaceConfigurationDescription
-var WorkspaceConfigurationDescription_status = &sWorkspaceConfigurationDescription_status
-var WorkspaceConfigurationDescription_limitsPerLabelSet = &sWorkspaceConfigurationDescription_limitsPerLabelSet
-var WorkspaceConfigurationDescription_retentionPeriodInDays = &sWorkspaceConfigurationDescription_retentionPeriodInDays
-var WorkspaceConfigurationDescription_outOfOrderTimeWindowInSeconds = &sWorkspaceConfigurationDescription_outOfOrderTimeWindowInSeconds
-var WorkspaceConfigurationDescription_ruleQueryOffsetInSeconds = &sWorkspaceConfigurationDescription_ruleQueryOffsetInSeconds
-
-var WorkspaceConfigurationStatus = &sWorkspaceConfigurationStatus
-var WorkspaceConfigurationStatus_statusCode = &sWorkspaceConfigurationStatus_statusCode
-var WorkspaceConfigurationStatus_statusReason = &sWorkspaceConfigurationStatus_statusReason
-
-var _WorkspaceConfigurationStatusCode = &s_WorkspaceConfigurationStatusCode
-
-var WorkspaceDescription = &sWorkspaceDescription
-var WorkspaceDescription_workspaceId = &sWorkspaceDescription_workspaceId
-var WorkspaceDescription_alias = &sWorkspaceDescription_alias
-var WorkspaceDescription_arn = &sWorkspaceDescription_arn
-var WorkspaceDescription_status = &sWorkspaceDescription_status
-var WorkspaceDescription_prometheusEndpoint = &sWorkspaceDescription_prometheusEndpoint
-var WorkspaceDescription_createdAt = &sWorkspaceDescription_createdAt
-var WorkspaceDescription_tags = &sWorkspaceDescription_tags
-var WorkspaceDescription_kmsKeyArn = &sWorkspaceDescription_kmsKeyArn
-
-var _WorkspaceId = &s_WorkspaceId
-
-var _WorkspacePolicyStatusCode = &s_WorkspacePolicyStatusCode
-
-var WorkspaceStatus = &sWorkspaceStatus
-var WorkspaceStatus_statusCode = &sWorkspaceStatus_statusCode
-
-var _WorkspaceStatusCode = &s_WorkspaceStatusCode
-
-var WorkspaceSummary = &sWorkspaceSummary
-var WorkspaceSummary_workspaceId = &sWorkspaceSummary_workspaceId
-var WorkspaceSummary_alias = &sWorkspaceSummary_alias
-var WorkspaceSummary_arn = &sWorkspaceSummary_arn
-var WorkspaceSummary_status = &sWorkspaceSummary_status
-var WorkspaceSummary_createdAt = &sWorkspaceSummary_createdAt
-var WorkspaceSummary_tags = &sWorkspaceSummary_tags
-var WorkspaceSummary_kmsKeyArn = &sWorkspaceSummary_kmsKeyArn
-
-var _WorkspaceSummaryList = &s_WorkspaceSummaryList
-var _WorkspaceSummaryList_member = &s_WorkspaceSummaryList_member
-
-var CreateAlertManagerDefinitionRequest = &sCreateAlertManagerDefinitionRequest
-var CreateAlertManagerDefinitionRequest_workspaceId = &sCreateAlertManagerDefinitionRequest_workspaceId
-var CreateAlertManagerDefinitionRequest_data = &sCreateAlertManagerDefinitionRequest_data
-var CreateAlertManagerDefinitionRequest_clientToken = &sCreateAlertManagerDefinitionRequest_clientToken
-
-var CreateAlertManagerDefinitionResponse = &sCreateAlertManagerDefinitionResponse
-var CreateAlertManagerDefinitionResponse_status = &sCreateAlertManagerDefinitionResponse_status
-
-var CreateAnomalyDetectorRequest = &sCreateAnomalyDetectorRequest
-var CreateAnomalyDetectorRequest_workspaceId = &sCreateAnomalyDetectorRequest_workspaceId
-var CreateAnomalyDetectorRequest_alias = &sCreateAnomalyDetectorRequest_alias
-var CreateAnomalyDetectorRequest_evaluationIntervalInSeconds = &sCreateAnomalyDetectorRequest_evaluationIntervalInSeconds
-var CreateAnomalyDetectorRequest_missingDataAction = &sCreateAnomalyDetectorRequest_missingDataAction
-var CreateAnomalyDetectorRequest_configuration = &sCreateAnomalyDetectorRequest_configuration
-var CreateAnomalyDetectorRequest_labels = &sCreateAnomalyDetectorRequest_labels
-var CreateAnomalyDetectorRequest_clientToken = &sCreateAnomalyDetectorRequest_clientToken
-var CreateAnomalyDetectorRequest_tags = &sCreateAnomalyDetectorRequest_tags
-
-var CreateAnomalyDetectorResponse = &sCreateAnomalyDetectorResponse
-var CreateAnomalyDetectorResponse_anomalyDetectorId = &sCreateAnomalyDetectorResponse_anomalyDetectorId
-var CreateAnomalyDetectorResponse_arn = &sCreateAnomalyDetectorResponse_arn
-var CreateAnomalyDetectorResponse_status = &sCreateAnomalyDetectorResponse_status
-var CreateAnomalyDetectorResponse_tags = &sCreateAnomalyDetectorResponse_tags
-
-var CreateLoggingConfigurationRequest = &sCreateLoggingConfigurationRequest
-var CreateLoggingConfigurationRequest_workspaceId = &sCreateLoggingConfigurationRequest_workspaceId
-var CreateLoggingConfigurationRequest_logGroupArn = &sCreateLoggingConfigurationRequest_logGroupArn
-var CreateLoggingConfigurationRequest_clientToken = &sCreateLoggingConfigurationRequest_clientToken
-
-var CreateLoggingConfigurationResponse = &sCreateLoggingConfigurationResponse
-var CreateLoggingConfigurationResponse_status = &sCreateLoggingConfigurationResponse_status
-
-var CreateQueryLoggingConfigurationRequest = &sCreateQueryLoggingConfigurationRequest
-var CreateQueryLoggingConfigurationRequest_workspaceId = &sCreateQueryLoggingConfigurationRequest_workspaceId
-var CreateQueryLoggingConfigurationRequest_destinations = &sCreateQueryLoggingConfigurationRequest_destinations
-var CreateQueryLoggingConfigurationRequest_clientToken = &sCreateQueryLoggingConfigurationRequest_clientToken
-
-var CreateQueryLoggingConfigurationResponse = &sCreateQueryLoggingConfigurationResponse
-var CreateQueryLoggingConfigurationResponse_status = &sCreateQueryLoggingConfigurationResponse_status
-
-var CreateRuleGroupsNamespaceRequest = &sCreateRuleGroupsNamespaceRequest
-var CreateRuleGroupsNamespaceRequest_workspaceId = &sCreateRuleGroupsNamespaceRequest_workspaceId
-var CreateRuleGroupsNamespaceRequest_name = &sCreateRuleGroupsNamespaceRequest_name
-var CreateRuleGroupsNamespaceRequest_data = &sCreateRuleGroupsNamespaceRequest_data
-var CreateRuleGroupsNamespaceRequest_clientToken = &sCreateRuleGroupsNamespaceRequest_clientToken
-var CreateRuleGroupsNamespaceRequest_tags = &sCreateRuleGroupsNamespaceRequest_tags
-
-var CreateRuleGroupsNamespaceResponse = &sCreateRuleGroupsNamespaceResponse
-var CreateRuleGroupsNamespaceResponse_name = &sCreateRuleGroupsNamespaceResponse_name
-var CreateRuleGroupsNamespaceResponse_arn = &sCreateRuleGroupsNamespaceResponse_arn
-var CreateRuleGroupsNamespaceResponse_status = &sCreateRuleGroupsNamespaceResponse_status
-var CreateRuleGroupsNamespaceResponse_tags = &sCreateRuleGroupsNamespaceResponse_tags
-
-var CreateScraperRequest = &sCreateScraperRequest
-var CreateScraperRequest_alias = &sCreateScraperRequest_alias
-var CreateScraperRequest_scrapeConfiguration = &sCreateScraperRequest_scrapeConfiguration
-var CreateScraperRequest_source = &sCreateScraperRequest_source
-var CreateScraperRequest_destination = &sCreateScraperRequest_destination
-var CreateScraperRequest_roleConfiguration = &sCreateScraperRequest_roleConfiguration
-var CreateScraperRequest_clientToken = &sCreateScraperRequest_clientToken
-var CreateScraperRequest_tags = &sCreateScraperRequest_tags
-var CreateScraperRequest_exporters = &sCreateScraperRequest_exporters
-
-var CreateScraperResponse = &sCreateScraperResponse
-var CreateScraperResponse_scraperId = &sCreateScraperResponse_scraperId
-var CreateScraperResponse_arn = &sCreateScraperResponse_arn
-var CreateScraperResponse_status = &sCreateScraperResponse_status
-var CreateScraperResponse_tags = &sCreateScraperResponse_tags
-
-var CreateWorkspaceRequest = &sCreateWorkspaceRequest
-var CreateWorkspaceRequest_alias = &sCreateWorkspaceRequest_alias
-var CreateWorkspaceRequest_clientToken = &sCreateWorkspaceRequest_clientToken
-var CreateWorkspaceRequest_tags = &sCreateWorkspaceRequest_tags
-var CreateWorkspaceRequest_kmsKeyArn = &sCreateWorkspaceRequest_kmsKeyArn
-
-var CreateWorkspaceResponse = &sCreateWorkspaceResponse
-var CreateWorkspaceResponse_workspaceId = &sCreateWorkspaceResponse_workspaceId
-var CreateWorkspaceResponse_arn = &sCreateWorkspaceResponse_arn
-var CreateWorkspaceResponse_status = &sCreateWorkspaceResponse_status
-var CreateWorkspaceResponse_tags = &sCreateWorkspaceResponse_tags
-var CreateWorkspaceResponse_kmsKeyArn = &sCreateWorkspaceResponse_kmsKeyArn
-
-var DeleteAlertManagerDefinitionRequest = &sDeleteAlertManagerDefinitionRequest
-var DeleteAlertManagerDefinitionRequest_workspaceId = &sDeleteAlertManagerDefinitionRequest_workspaceId
-var DeleteAlertManagerDefinitionRequest_clientToken = &sDeleteAlertManagerDefinitionRequest_clientToken
-
-var DeleteAnomalyDetectorRequest = &sDeleteAnomalyDetectorRequest
-var DeleteAnomalyDetectorRequest_workspaceId = &sDeleteAnomalyDetectorRequest_workspaceId
-var DeleteAnomalyDetectorRequest_anomalyDetectorId = &sDeleteAnomalyDetectorRequest_anomalyDetectorId
-var DeleteAnomalyDetectorRequest_clientToken = &sDeleteAnomalyDetectorRequest_clientToken
-
-var DeleteLoggingConfigurationRequest = &sDeleteLoggingConfigurationRequest
-var DeleteLoggingConfigurationRequest_workspaceId = &sDeleteLoggingConfigurationRequest_workspaceId
-var DeleteLoggingConfigurationRequest_clientToken = &sDeleteLoggingConfigurationRequest_clientToken
-
-var DeleteQueryLoggingConfigurationRequest = &sDeleteQueryLoggingConfigurationRequest
-var DeleteQueryLoggingConfigurationRequest_workspaceId = &sDeleteQueryLoggingConfigurationRequest_workspaceId
-var DeleteQueryLoggingConfigurationRequest_clientToken = &sDeleteQueryLoggingConfigurationRequest_clientToken
-
-var DeleteResourcePolicyRequest = &sDeleteResourcePolicyRequest
-var DeleteResourcePolicyRequest_workspaceId = &sDeleteResourcePolicyRequest_workspaceId
-var DeleteResourcePolicyRequest_clientToken = &sDeleteResourcePolicyRequest_clientToken
-var DeleteResourcePolicyRequest_revisionId = &sDeleteResourcePolicyRequest_revisionId
-
-var DeleteRuleGroupsNamespaceRequest = &sDeleteRuleGroupsNamespaceRequest
-var DeleteRuleGroupsNamespaceRequest_workspaceId = &sDeleteRuleGroupsNamespaceRequest_workspaceId
-var DeleteRuleGroupsNamespaceRequest_name = &sDeleteRuleGroupsNamespaceRequest_name
-var DeleteRuleGroupsNamespaceRequest_clientToken = &sDeleteRuleGroupsNamespaceRequest_clientToken
-
-var DeleteScraperRequest = &sDeleteScraperRequest
-var DeleteScraperRequest_scraperId = &sDeleteScraperRequest_scraperId
-var DeleteScraperRequest_clientToken = &sDeleteScraperRequest_clientToken
-
-var DeleteScraperLoggingConfigurationRequest = &sDeleteScraperLoggingConfigurationRequest
-var DeleteScraperLoggingConfigurationRequest_scraperId = &sDeleteScraperLoggingConfigurationRequest_scraperId
-var DeleteScraperLoggingConfigurationRequest_clientToken = &sDeleteScraperLoggingConfigurationRequest_clientToken
-
-var DeleteScraperResponse = &sDeleteScraperResponse
-var DeleteScraperResponse_scraperId = &sDeleteScraperResponse_scraperId
-var DeleteScraperResponse_status = &sDeleteScraperResponse_status
-
-var DeleteWorkspaceRequest = &sDeleteWorkspaceRequest
-var DeleteWorkspaceRequest_workspaceId = &sDeleteWorkspaceRequest_workspaceId
-var DeleteWorkspaceRequest_clientToken = &sDeleteWorkspaceRequest_clientToken
-
-var DescribeAlertManagerDefinitionRequest = &sDescribeAlertManagerDefinitionRequest
-var DescribeAlertManagerDefinitionRequest_workspaceId = &sDescribeAlertManagerDefinitionRequest_workspaceId
-
-var DescribeAlertManagerDefinitionResponse = &sDescribeAlertManagerDefinitionResponse
-var DescribeAlertManagerDefinitionResponse_alertManagerDefinition = &sDescribeAlertManagerDefinitionResponse_alertManagerDefinition
-
-var DescribeAnomalyDetectorRequest = &sDescribeAnomalyDetectorRequest
-var DescribeAnomalyDetectorRequest_workspaceId = &sDescribeAnomalyDetectorRequest_workspaceId
-var DescribeAnomalyDetectorRequest_anomalyDetectorId = &sDescribeAnomalyDetectorRequest_anomalyDetectorId
-
-var DescribeAnomalyDetectorResponse = &sDescribeAnomalyDetectorResponse
-var DescribeAnomalyDetectorResponse_anomalyDetector = &sDescribeAnomalyDetectorResponse_anomalyDetector
-
-var DescribeLoggingConfigurationRequest = &sDescribeLoggingConfigurationRequest
-var DescribeLoggingConfigurationRequest_workspaceId = &sDescribeLoggingConfigurationRequest_workspaceId
-
-var DescribeLoggingConfigurationResponse = &sDescribeLoggingConfigurationResponse
-var DescribeLoggingConfigurationResponse_loggingConfiguration = &sDescribeLoggingConfigurationResponse_loggingConfiguration
-
-var DescribeQueryLoggingConfigurationRequest = &sDescribeQueryLoggingConfigurationRequest
-var DescribeQueryLoggingConfigurationRequest_workspaceId = &sDescribeQueryLoggingConfigurationRequest_workspaceId
-
-var DescribeQueryLoggingConfigurationResponse = &sDescribeQueryLoggingConfigurationResponse
-var DescribeQueryLoggingConfigurationResponse_queryLoggingConfiguration = &sDescribeQueryLoggingConfigurationResponse_queryLoggingConfiguration
-
-var DescribeResourcePolicyRequest = &sDescribeResourcePolicyRequest
-var DescribeResourcePolicyRequest_workspaceId = &sDescribeResourcePolicyRequest_workspaceId
-
-var DescribeResourcePolicyResponse = &sDescribeResourcePolicyResponse
-var DescribeResourcePolicyResponse_policyDocument = &sDescribeResourcePolicyResponse_policyDocument
-var DescribeResourcePolicyResponse_policyStatus = &sDescribeResourcePolicyResponse_policyStatus
-var DescribeResourcePolicyResponse_revisionId = &sDescribeResourcePolicyResponse_revisionId
-
-var DescribeRuleGroupsNamespaceRequest = &sDescribeRuleGroupsNamespaceRequest
-var DescribeRuleGroupsNamespaceRequest_workspaceId = &sDescribeRuleGroupsNamespaceRequest_workspaceId
-var DescribeRuleGroupsNamespaceRequest_name = &sDescribeRuleGroupsNamespaceRequest_name
-
-var DescribeRuleGroupsNamespaceResponse = &sDescribeRuleGroupsNamespaceResponse
-var DescribeRuleGroupsNamespaceResponse_ruleGroupsNamespace = &sDescribeRuleGroupsNamespaceResponse_ruleGroupsNamespace
-
-var DescribeScraperRequest = &sDescribeScraperRequest
-var DescribeScraperRequest_scraperId = &sDescribeScraperRequest_scraperId
-
-var DescribeScraperLoggingConfigurationRequest = &sDescribeScraperLoggingConfigurationRequest
-var DescribeScraperLoggingConfigurationRequest_scraperId = &sDescribeScraperLoggingConfigurationRequest_scraperId
-
-var DescribeScraperLoggingConfigurationResponse = &sDescribeScraperLoggingConfigurationResponse
-var DescribeScraperLoggingConfigurationResponse_status = &sDescribeScraperLoggingConfigurationResponse_status
-var DescribeScraperLoggingConfigurationResponse_scraperId = &sDescribeScraperLoggingConfigurationResponse_scraperId
-var DescribeScraperLoggingConfigurationResponse_loggingDestination = &sDescribeScraperLoggingConfigurationResponse_loggingDestination
-var DescribeScraperLoggingConfigurationResponse_scraperComponents = &sDescribeScraperLoggingConfigurationResponse_scraperComponents
-var DescribeScraperLoggingConfigurationResponse_modifiedAt = &sDescribeScraperLoggingConfigurationResponse_modifiedAt
-
-var DescribeScraperResponse = &sDescribeScraperResponse
-var DescribeScraperResponse_scraper = &sDescribeScraperResponse_scraper
-
-var DescribeWorkspaceConfigurationRequest = &sDescribeWorkspaceConfigurationRequest
-var DescribeWorkspaceConfigurationRequest_workspaceId = &sDescribeWorkspaceConfigurationRequest_workspaceId
-
-var DescribeWorkspaceConfigurationResponse = &sDescribeWorkspaceConfigurationResponse
-var DescribeWorkspaceConfigurationResponse_workspaceConfiguration = &sDescribeWorkspaceConfigurationResponse_workspaceConfiguration
-
-var DescribeWorkspaceRequest = &sDescribeWorkspaceRequest
-var DescribeWorkspaceRequest_workspaceId = &sDescribeWorkspaceRequest_workspaceId
-
-var DescribeWorkspaceResponse = &sDescribeWorkspaceResponse
-var DescribeWorkspaceResponse_workspace = &sDescribeWorkspaceResponse_workspace
-
-var GetDefaultScraperConfigurationRequest = &sGetDefaultScraperConfigurationRequest
-
-var GetDefaultScraperConfigurationResponse = &sGetDefaultScraperConfigurationResponse
-var GetDefaultScraperConfigurationResponse_configuration = &sGetDefaultScraperConfigurationResponse_configuration
-
-var ListAnomalyDetectorsRequest = &sListAnomalyDetectorsRequest
-var ListAnomalyDetectorsRequest_workspaceId = &sListAnomalyDetectorsRequest_workspaceId
-var ListAnomalyDetectorsRequest_alias = &sListAnomalyDetectorsRequest_alias
-var ListAnomalyDetectorsRequest_maxResults = &sListAnomalyDetectorsRequest_maxResults
-var ListAnomalyDetectorsRequest_nextToken = &sListAnomalyDetectorsRequest_nextToken
-
-var ListAnomalyDetectorsResponse = &sListAnomalyDetectorsResponse
-var ListAnomalyDetectorsResponse_anomalyDetectors = &sListAnomalyDetectorsResponse_anomalyDetectors
-var ListAnomalyDetectorsResponse_nextToken = &sListAnomalyDetectorsResponse_nextToken
-
-var ListRuleGroupsNamespacesRequest = &sListRuleGroupsNamespacesRequest
-var ListRuleGroupsNamespacesRequest_workspaceId = &sListRuleGroupsNamespacesRequest_workspaceId
-var ListRuleGroupsNamespacesRequest_name = &sListRuleGroupsNamespacesRequest_name
-var ListRuleGroupsNamespacesRequest_nextToken = &sListRuleGroupsNamespacesRequest_nextToken
-var ListRuleGroupsNamespacesRequest_maxResults = &sListRuleGroupsNamespacesRequest_maxResults
-
-var ListRuleGroupsNamespacesResponse = &sListRuleGroupsNamespacesResponse
-var ListRuleGroupsNamespacesResponse_ruleGroupsNamespaces = &sListRuleGroupsNamespacesResponse_ruleGroupsNamespaces
-var ListRuleGroupsNamespacesResponse_nextToken = &sListRuleGroupsNamespacesResponse_nextToken
-
-var ListScrapersRequest = &sListScrapersRequest
-var ListScrapersRequest_filters = &sListScrapersRequest_filters
-var ListScrapersRequest_nextToken = &sListScrapersRequest_nextToken
-var ListScrapersRequest_maxResults = &sListScrapersRequest_maxResults
-
-var ListScrapersResponse = &sListScrapersResponse
-var ListScrapersResponse_scrapers = &sListScrapersResponse_scrapers
-var ListScrapersResponse_nextToken = &sListScrapersResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var ListWorkspacesRequest = &sListWorkspacesRequest
-var ListWorkspacesRequest_nextToken = &sListWorkspacesRequest_nextToken
-var ListWorkspacesRequest_alias = &sListWorkspacesRequest_alias
-var ListWorkspacesRequest_maxResults = &sListWorkspacesRequest_maxResults
-
-var ListWorkspacesResponse = &sListWorkspacesResponse
-var ListWorkspacesResponse_workspaces = &sListWorkspacesResponse_workspaces
-var ListWorkspacesResponse_nextToken = &sListWorkspacesResponse_nextToken
-
-var PutAlertManagerDefinitionRequest = &sPutAlertManagerDefinitionRequest
-var PutAlertManagerDefinitionRequest_workspaceId = &sPutAlertManagerDefinitionRequest_workspaceId
-var PutAlertManagerDefinitionRequest_data = &sPutAlertManagerDefinitionRequest_data
-var PutAlertManagerDefinitionRequest_clientToken = &sPutAlertManagerDefinitionRequest_clientToken
-
-var PutAlertManagerDefinitionResponse = &sPutAlertManagerDefinitionResponse
-var PutAlertManagerDefinitionResponse_status = &sPutAlertManagerDefinitionResponse_status
-
-var PutAnomalyDetectorRequest = &sPutAnomalyDetectorRequest
-var PutAnomalyDetectorRequest_workspaceId = &sPutAnomalyDetectorRequest_workspaceId
-var PutAnomalyDetectorRequest_anomalyDetectorId = &sPutAnomalyDetectorRequest_anomalyDetectorId
-var PutAnomalyDetectorRequest_evaluationIntervalInSeconds = &sPutAnomalyDetectorRequest_evaluationIntervalInSeconds
-var PutAnomalyDetectorRequest_missingDataAction = &sPutAnomalyDetectorRequest_missingDataAction
-var PutAnomalyDetectorRequest_configuration = &sPutAnomalyDetectorRequest_configuration
-var PutAnomalyDetectorRequest_labels = &sPutAnomalyDetectorRequest_labels
-var PutAnomalyDetectorRequest_clientToken = &sPutAnomalyDetectorRequest_clientToken
-
-var PutAnomalyDetectorResponse = &sPutAnomalyDetectorResponse
-var PutAnomalyDetectorResponse_anomalyDetectorId = &sPutAnomalyDetectorResponse_anomalyDetectorId
-var PutAnomalyDetectorResponse_arn = &sPutAnomalyDetectorResponse_arn
-var PutAnomalyDetectorResponse_status = &sPutAnomalyDetectorResponse_status
-var PutAnomalyDetectorResponse_tags = &sPutAnomalyDetectorResponse_tags
-
-var PutResourcePolicyRequest = &sPutResourcePolicyRequest
-var PutResourcePolicyRequest_workspaceId = &sPutResourcePolicyRequest_workspaceId
-var PutResourcePolicyRequest_policyDocument = &sPutResourcePolicyRequest_policyDocument
-var PutResourcePolicyRequest_clientToken = &sPutResourcePolicyRequest_clientToken
-var PutResourcePolicyRequest_revisionId = &sPutResourcePolicyRequest_revisionId
-
-var PutResourcePolicyResponse = &sPutResourcePolicyResponse
-var PutResourcePolicyResponse_policyStatus = &sPutResourcePolicyResponse_policyStatus
-var PutResourcePolicyResponse_revisionId = &sPutResourcePolicyResponse_revisionId
-
-var PutRuleGroupsNamespaceRequest = &sPutRuleGroupsNamespaceRequest
-var PutRuleGroupsNamespaceRequest_workspaceId = &sPutRuleGroupsNamespaceRequest_workspaceId
-var PutRuleGroupsNamespaceRequest_name = &sPutRuleGroupsNamespaceRequest_name
-var PutRuleGroupsNamespaceRequest_data = &sPutRuleGroupsNamespaceRequest_data
-var PutRuleGroupsNamespaceRequest_clientToken = &sPutRuleGroupsNamespaceRequest_clientToken
-
-var PutRuleGroupsNamespaceResponse = &sPutRuleGroupsNamespaceResponse
-var PutRuleGroupsNamespaceResponse_name = &sPutRuleGroupsNamespaceResponse_name
-var PutRuleGroupsNamespaceResponse_arn = &sPutRuleGroupsNamespaceResponse_arn
-var PutRuleGroupsNamespaceResponse_status = &sPutRuleGroupsNamespaceResponse_status
-var PutRuleGroupsNamespaceResponse_tags = &sPutRuleGroupsNamespaceResponse_tags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateLoggingConfigurationRequest = &sUpdateLoggingConfigurationRequest
-var UpdateLoggingConfigurationRequest_workspaceId = &sUpdateLoggingConfigurationRequest_workspaceId
-var UpdateLoggingConfigurationRequest_logGroupArn = &sUpdateLoggingConfigurationRequest_logGroupArn
-var UpdateLoggingConfigurationRequest_clientToken = &sUpdateLoggingConfigurationRequest_clientToken
-
-var UpdateLoggingConfigurationResponse = &sUpdateLoggingConfigurationResponse
-var UpdateLoggingConfigurationResponse_status = &sUpdateLoggingConfigurationResponse_status
-
-var UpdateQueryLoggingConfigurationRequest = &sUpdateQueryLoggingConfigurationRequest
-var UpdateQueryLoggingConfigurationRequest_workspaceId = &sUpdateQueryLoggingConfigurationRequest_workspaceId
-var UpdateQueryLoggingConfigurationRequest_destinations = &sUpdateQueryLoggingConfigurationRequest_destinations
-var UpdateQueryLoggingConfigurationRequest_clientToken = &sUpdateQueryLoggingConfigurationRequest_clientToken
-
-var UpdateQueryLoggingConfigurationResponse = &sUpdateQueryLoggingConfigurationResponse
-var UpdateQueryLoggingConfigurationResponse_status = &sUpdateQueryLoggingConfigurationResponse_status
-
-var UpdateScraperRequest = &sUpdateScraperRequest
-var UpdateScraperRequest_scraperId = &sUpdateScraperRequest_scraperId
-var UpdateScraperRequest_alias = &sUpdateScraperRequest_alias
-var UpdateScraperRequest_scrapeConfiguration = &sUpdateScraperRequest_scrapeConfiguration
-var UpdateScraperRequest_destination = &sUpdateScraperRequest_destination
-var UpdateScraperRequest_roleConfiguration = &sUpdateScraperRequest_roleConfiguration
-var UpdateScraperRequest_clientToken = &sUpdateScraperRequest_clientToken
-var UpdateScraperRequest_exporters = &sUpdateScraperRequest_exporters
-
-var UpdateScraperLoggingConfigurationRequest = &sUpdateScraperLoggingConfigurationRequest
-var UpdateScraperLoggingConfigurationRequest_scraperId = &sUpdateScraperLoggingConfigurationRequest_scraperId
-var UpdateScraperLoggingConfigurationRequest_loggingDestination = &sUpdateScraperLoggingConfigurationRequest_loggingDestination
-var UpdateScraperLoggingConfigurationRequest_scraperComponents = &sUpdateScraperLoggingConfigurationRequest_scraperComponents
-
-var UpdateScraperLoggingConfigurationResponse = &sUpdateScraperLoggingConfigurationResponse
-var UpdateScraperLoggingConfigurationResponse_status = &sUpdateScraperLoggingConfigurationResponse_status
-
-var UpdateScraperResponse = &sUpdateScraperResponse
-var UpdateScraperResponse_scraperId = &sUpdateScraperResponse_scraperId
-var UpdateScraperResponse_arn = &sUpdateScraperResponse_arn
-var UpdateScraperResponse_status = &sUpdateScraperResponse_status
-var UpdateScraperResponse_tags = &sUpdateScraperResponse_tags
-
-var UpdateWorkspaceAliasRequest = &sUpdateWorkspaceAliasRequest
-var UpdateWorkspaceAliasRequest_workspaceId = &sUpdateWorkspaceAliasRequest_workspaceId
-var UpdateWorkspaceAliasRequest_alias = &sUpdateWorkspaceAliasRequest_alias
-var UpdateWorkspaceAliasRequest_clientToken = &sUpdateWorkspaceAliasRequest_clientToken
-
-var UpdateWorkspaceConfigurationRequest = &sUpdateWorkspaceConfigurationRequest
-var UpdateWorkspaceConfigurationRequest_workspaceId = &sUpdateWorkspaceConfigurationRequest_workspaceId
-var UpdateWorkspaceConfigurationRequest_clientToken = &sUpdateWorkspaceConfigurationRequest_clientToken
-var UpdateWorkspaceConfigurationRequest_limitsPerLabelSet = &sUpdateWorkspaceConfigurationRequest_limitsPerLabelSet
-var UpdateWorkspaceConfigurationRequest_retentionPeriodInDays = &sUpdateWorkspaceConfigurationRequest_retentionPeriodInDays
-var UpdateWorkspaceConfigurationRequest_outOfOrderTimeWindowInSeconds = &sUpdateWorkspaceConfigurationRequest_outOfOrderTimeWindowInSeconds
-var UpdateWorkspaceConfigurationRequest_ruleQueryOffsetInSeconds = &sUpdateWorkspaceConfigurationRequest_ruleQueryOffsetInSeconds
-
-var UpdateWorkspaceConfigurationResponse = &sUpdateWorkspaceConfigurationResponse
-var UpdateWorkspaceConfigurationResponse_status = &sUpdateWorkspaceConfigurationResponse_status
-
-var AmazonPrometheusService = &smithy.ServiceSchema{Schema: &s_AmazonPrometheusService, Version: "2020-08-01"}
+var sCOCG = s(&iCOCG, nil, &t1, kO, &eCOCG)
+var sewhe = s(&iewhe, nil, &t2, kO, &eewhe)
+var sspR3 = s(&ispR3, nil, &t3, kO, &espR3)
+var swnJT = s(&iwnJT, nil, &t4, kO, &ewnJT)
+var s1zgo = s(&i1zgo, nil, &t5, kO, &e1zgo)
+var s9ZWR = s(&i9ZWR, nil, &t6, kO, &e9ZWR)
+var syeoG = s(&iyeoG, nil, &t7, kO, &eyeoG)
+var sW3Hj = s(&iW3Hj, nil, &t8, kO, &eW3Hj)
+var scORl = s(&icORl, nil, &t9, kO, &ecORl)
+var sBulP = s(&iBulP, nil, &t10, kO, &eBulP)
+var sfqoB = s(&ifqoB, nil, &t11, kO, &efqoB)
+var s3kzo = s(&i3kzo, nil, &t12, kO, &e3kzo)
+var sviRd = s(&iviRd, nil, &t13, kO, &eviRd)
+var s3gpl = s(&i3gpl, nil, &t14, kO, &e3gpl)
+var sRHP1 = s(&iRHP1, nil, &t15, kO, &eRHP1)
+var s3hPt = s(&i3hPt, nil, &t16, kO, &e3hPt)
+var simWc = s(&iimWc, nil, &t17, kO, &eimWc)
+var s5lXe = s(&i5lXe, nil, &t18, kO, &e5lXe)
+var stnaU = s(&itnaU, nil, &t19, kO, &etnaU)
+var sSx2U = s(&iSx2U, nil, &t20, kO, &eSx2U)
+var sThXo = s(&iThXo, nil, &t21, kO, &eThXo)
+var sQiTw = s(&iQiTw, nil, &t22, kO, &eQiTw)
+var syhxn = s(&iyhxn, nil, &t23, kO, &eyhxn)
+var sqmmG = s(&iqmmG, nil, &t24, kO, &eqmmG)
+var skb8G = s(&ikb8G, nil, &t25, kO, &ekb8G)
+var s1WWZ = s(&i1WWZ, nil, &t26, kO, &e1WWZ)
+var sMANm = s(&iMANm, nil, &t27, kO, &eMANm)
+var sWe8X = s(&iWe8X, nil, &t28, kO, &eWe8X)
+var saKJK = s(&iaKJK, nil, &t29, kO, &eaKJK)
+var sNfsZ = s(&iNfsZ, nil, &t30, kO, &eNfsZ)
+var sM9Sf = s(&iM9Sf, nil, &t31, kO, &eM9Sf)
+var sL6Tp = s(&iL6Tp, nil, &t32, kO, &eL6Tp)
+var spZAT = s(&ipZAT, nil, &t33, kO, &epZAT)
+var sbw7d = s(&ibw7d, nil, &t34, kO, &ebw7d)
+var soTjO = s(&ioTjO, nil, &t35, kO, &eoTjO)
+var sHTAu = s(&iHTAu, nil, &t36, kO, &eHTAu)
+var sTF9d = s(&iTF9d, nil, &t37, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t38, kO, &edZFM)
+var sKjjT = s(&iKjjT, nil, &t39, kO, &eKjjT)
+var sMlIQ = s(&iMlIQ, nil, &t40, kO, &eMlIQ)
+var swxVN = s(&iwxVN, nil, &t41, kO, &ewxVN)
+var spX7f = s(&ipX7f, nil, &t42, kO, &epX7f)
+var sbupk = s(&ibupk, nil, &t43, kO, &ebupk)
+var sGLdx = s(&iGLdx, nil, &t44, kO, &eGLdx)
+var stVWd = s(&itVWd, nil, nil, kV, &etVWd)
+var srhKV = s(&irhKV, &mrhKV, &t45, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sisew = s(&iisew, nil, nil, kb, &eisew)
+var sUfRe = s(&iUfRe, &mUfRe, nil, kT, &eUfRe)
+var s3l9n = f("status", &itYlD, &mtYlD, nil, kT, &e3l9n)
+var sToIS = f("data", &iisew, nil, nil, kb, &eToIS)
+var saDgl = f("createdAt", &pTimestamp, nil, nil, kt, &eaDgl)
+var sgXES = f("modifiedAt", &pTimestamp, nil, nil, kt, &egXES)
+var stYlD = s(&itYlD, &mtYlD, nil, kT, &etYlD)
+var svCDW = f("statusCode", &iGXy4, nil, nil, ks, &evCDW)
+var sKIdG = f("statusReason", &pString, nil, nil, ks, &eKIdG)
+var sGXy4 = s(&iGXy4, nil, nil, ks, &eGXy4)
+var sf180 = s(&if180, &mf180, nil, kT, &ef180)
+var s74NS = f("workspaceArn", &ippa8, nil, nil, ks, &e74NS)
+var scaZ6 = s(&icaZ6, nil, nil, ks, &ecaZ6)
+var sdlBh = s(&idlBh, nil, nil, ks, &edlBh)
+var sBIcf = s(&iBIcf, &mBIcf, nil, kU, &eBIcf)
+var sRJz5 = f("randomCutForest", &iFdeW, &mFdeW, nil, kT, &eRJz5)
+var s6vus = s(&i6vus, &m6vus, nil, kT, &e6vus)
+var ss54A = f("arn", &idlBh, nil, nil, ks, &es54A)
+var sBMEj = f("anomalyDetectorId", &ixPtu, nil, nil, ks, &eBMEj)
+var sXMAF = f("alias", &icaZ6, nil, nil, ks, &eXMAF)
+var sOWo4 = f("evaluationIntervalInSeconds", &iJ2hf, nil, nil, ki, &eOWo4)
+var sSNf2 = f("missingDataAction", &iUNTr, &mUNTr, nil, kU, &eSNf2)
+var sNJ6B = f("configuration", &iBIcf, &mBIcf, nil, kU, &eNJ6B)
+var sW1fs = f("labels", &iaymj, &maymj, nil, kM, &eW1fs)
+var sJcmK = f("status", &iRQz7, &mRQz7, nil, kT, &eJcmK)
+var szOt6 = f("createdAt", &pTimestamp, nil, nil, kt, &ezOt6)
+var sL1AO = f("modifiedAt", &pTimestamp, nil, nil, kt, &eL1AO)
+var sI6cs = f("tags", &i3suJ, &m3suJ, nil, kM, &eI6cs)
+var sJ2hf = s(&iJ2hf, nil, nil, ki, &eJ2hf)
+var sxPtu = s(&ixPtu, nil, nil, ks, &exPtu)
+var sUNTr = s(&iUNTr, &mUNTr, nil, kU, &eUNTr)
+var s8m0N = f("markAsAnomaly", &pBoolean, nil, nil, kz, &e8m0N)
+var sVO6u = f("skip", &pBoolean, nil, nil, kz, &eVO6u)
+var sRQz7 = s(&iRQz7, &mRQz7, nil, kT, &eRQz7)
+var sh4FG = f("statusCode", &iVr6Z, &mVr6Z, nil, ke, &eh4FG)
+var sQcee = f("statusReason", &pString, nil, nil, ks, &eQcee)
+var sVr6Z = s(&iVr6Z, &mVr6Z, nil, ke, &eVr6Z)
+var si3Lb = f("CREATING", &pUnit, nil, nil, kT, &ei3Lb)
+var sg0Wo = f("ACTIVE", &pUnit, nil, nil, kT, &eg0Wo)
+var sn60G = f("UPDATING", &pUnit, nil, nil, kT, &en60G)
+var sPnUc = f("DELETING", &pUnit, nil, nil, kT, &ePnUc)
+var sIWyP = f("CREATION_FAILED", &pUnit, nil, nil, kT, &eIWyP)
+var sKvZi = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eKvZi)
+var szo4R = f("DELETION_FAILED", &pUnit, nil, nil, kT, &ezo4R)
+var stSc3 = s(&itSc3, &mtSc3, nil, kT, &etSc3)
+var sHU5u = f("arn", &idlBh, nil, nil, ks, &eHU5u)
+var s55ew = f("anomalyDetectorId", &ixPtu, nil, nil, ks, &e55ew)
+var sK3JB = f("alias", &icaZ6, nil, nil, ks, &eK3JB)
+var sMaWS = f("status", &iRQz7, &mRQz7, nil, kT, &eMaWS)
+var scDzH = f("createdAt", &pTimestamp, nil, nil, kt, &ecDzH)
+var s01zu = f("modifiedAt", &pTimestamp, nil, nil, kt, &e01zu)
+var sMLrC = f("tags", &i3suJ, &m3suJ, nil, kM, &eMLrC)
+var sEFNU = s(&iEFNU, &mEFNU, nil, kL, &eEFNU)
+var sg92l = f("member", &itSc3, &mtSc3, nil, kT, &eg92l)
+var scCUf = s(&icCUf, &mcCUf, nil, kT, &ecCUf)
+var sMasZ = f("datasetArn", &iU989, nil, nil, ks, &eMasZ)
+var sU989 = s(&iU989, nil, nil, ks, &eU989)
+var sYkui = s(&iYkui, &mYkui, nil, kT, &eYkui)
+var sCljx = f("logGroupArn", &i99Z9, nil, nil, ks, &eCljx)
+var sjaGr = s(&ijaGr, nil, nil, ks, &ejaGr)
+var s4nBo = s(&i4nBo, &m4nBo, nil, kT, &e4nBo)
+var s4ngO = f("options", &i5fqj, &m5fqj, nil, kM, &e4ngO)
+var srXRE = s(&irXRE, &mrXRE, &t46, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sQg6S = s(&iQg6S, &mQg6S, nil, kU, &eQg6S)
+var s2Z2y = f("ampConfiguration", &if180, &mf180, nil, kT, &e2Z2y)
+var sqL70 = f("cloudWatchConfiguration", &icCUf, &mcCUf, nil, kT, &eqL70)
+var stLbN = s(&itLbN, &mtLbN, nil, kT, &etLbN)
+var sKMlb = f("clusterArn", &ijaGr, nil, nil, ks, &eKMlb)
+var sPVjP = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &ePVjP)
+var sRWSQ = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &eRWSQ)
+var shmVN = s(&ihmVN, &mhmVN, nil, kU, &ehmVN)
+var sj44Z = f("openSearchConfiguration", &iPNKD, &mPNKD, nil, kT, &ej44Z)
+var slTxr = f("kafkaConfiguration", &iQGFc, &mQGFc, nil, kT, &elTxr)
+var sFoEm = s(&iFoEm, &mFoEm, nil, kL, &eFoEm)
+var sNBtU = f("member", &ihmVN, &mhmVN, nil, kU, &eNBtU)
+var sToWf = s(&iToWf, nil, nil, ks, &eToWf)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sCagl = s(&iCagl, &mCagl, nil, kL, &eCagl)
+var sgy5m = f("member", &iRotc, nil, nil, ks, &egy5m)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var sKLnz = s(&iKLnz, &mKLnz, nil, kU, &eKLnz)
+var spX8N = f("amount", &pDouble, nil, nil, kx, &epX8N)
+var sYkQZ = f("ratio", &pDouble, nil, nil, kx, &eYkQZ)
+var sw1MU = s(&iw1MU, &mw1MU, &t47, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t48, ki, &eYgVK)
+var sQGFc = s(&iQGFc, &mQGFc, nil, kT, &eQGFc)
+var sh2Oi = f("clusterArn", &iZYZE, nil, nil, ks, &eh2Oi)
+var snJBv = f("topicFilter", &itBp6, nil, nil, ks, &enJBv)
+var sqyoM = f("consumerGroupFilter", &itBp6, nil, nil, ks, &eqyoM)
+var stBp6 = s(&itBp6, nil, nil, ks, &etBp6)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var suyTO = s(&iuyTO, nil, nil, ks, &euyTO)
+var sZoHg = s(&iZoHg, &mZoHg, nil, kM, &eZoHg)
+var sJyuW = f("key", &iuyTO, nil, nil, ks, &eJyuW)
+var suEzv = f("value", &icak3, nil, nil, ks, &euEzv)
+var scak3 = s(&icak3, nil, nil, ks, &ecak3)
+var s6Arh = s(&i6Arh, &m6Arh, nil, kT, &e6Arh)
+var s0rz1 = f("limits", &idyqO, &mdyqO, nil, kT, &e0rz1)
+var sAy8g = f("labelSet", &iZoHg, &mZoHg, nil, kM, &eAy8g)
+var sdyqO = s(&idyqO, &mdyqO, nil, kT, &edyqO)
+var s17yC = f("maxSeries", &pLong, nil, nil, kl, &e17yC)
+var sxVy5 = s(&ixVy5, &mxVy5, nil, kL, &exVy5)
+var sznms = f("member", &i6Arh, &m6Arh, nil, kT, &eznms)
+var sghs9 = s(&ighs9, &mghs9, nil, kT, &eghs9)
+var sntrF = f("status", &izDo4, &mzDo4, nil, kT, &entrF)
+var s431O = f("workspace", &iL8d3, nil, nil, ks, &e431O)
+var sxh73 = f("logGroupArn", &i99Z9, nil, nil, ks, &exh73)
+var sPwgu = f("createdAt", &pTimestamp, nil, nil, kt, &ePwgu)
+var swbx1 = f("modifiedAt", &pTimestamp, nil, nil, kt, &ewbx1)
+var szDo4 = s(&izDo4, &mzDo4, nil, kT, &ezDo4)
+var s7DlB = f("statusCode", &irwnC, nil, nil, ks, &e7DlB)
+var sU6yP = f("statusReason", &pString, nil, nil, ks, &eU6yP)
+var srwnC = s(&irwnC, nil, nil, ks, &erwnC)
+var sthW0 = s(&ithW0, &mthW0, nil, kT, &ethW0)
+var shjvn = f("cloudWatchLogs", &iYkui, &mYkui, nil, kT, &ehjvn)
+var swotr = f("filters", &iPuJp, &mPuJp, nil, kT, &ewotr)
+var sqm11 = s(&iqm11, &mqm11, nil, kL, &eqm11)
+var sA1u0 = f("member", &ithW0, &mthW0, nil, kT, &eA1u0)
+var sPuJp = s(&iPuJp, &mPuJp, nil, kT, &ePuJp)
+var sAJl5 = f("qspThreshold", &pLong, nil, nil, kl, &eAJl5)
+var s99Z9 = s(&i99Z9, nil, nil, ks, &e99Z9)
+var sZYZE = s(&iZYZE, nil, nil, ks, &eZYZE)
+var ssv7W = s(&isv7W, nil, nil, ks, &esv7W)
+var sPNKD = s(&iPNKD, &mPNKD, nil, kT, &ePNKD)
+var s0kjx = f("domainArn", &isv7W, nil, nil, ks, &e0kjx)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sgnNo = s(&ignNo, nil, nil, ks, &egnNo)
+var saymj = s(&iaymj, &maymj, nil, kM, &eaymj)
+var sFZjK = f("key", &ignNo, nil, nil, ks, &eFZjK)
+var sL82G = f("value", &i3JGY, nil, nil, ks, &eL82G)
+var s3JGY = s(&i3JGY, nil, nil, ks, &e3JGY)
+var spqZa = s(&ipqZa, &mpqZa, nil, kT, &epqZa)
+var sxpqP = f("status", &i8CUY, &m8CUY, nil, kT, &expqP)
+var sylFm = f("workspace", &iL8d3, nil, nil, ks, &eylFm)
+var sfvfl = f("destinations", &iqm11, &mqm11, nil, kL, &efvfl)
+var sYxtf = f("createdAt", &pTimestamp, nil, nil, kt, &eYxtf)
+var s60T5 = f("modifiedAt", &pTimestamp, nil, nil, kt, &e60T5)
+var s8CUY = s(&i8CUY, &m8CUY, nil, kT, &e8CUY)
+var syLWu = f("statusCode", &ie8h8, nil, nil, ks, &eyLWu)
+var sRC6y = f("statusReason", &pString, nil, nil, ks, &eRC6y)
+var se8h8 = s(&ie8h8, nil, nil, ks, &ee8h8)
+var sFdeW = s(&iFdeW, &mFdeW, nil, kT, &eFdeW)
+var s7B7m = f("query", &i5Ykz, nil, nil, ks, &e7B7m)
+var sbPO0 = f("shingleSize", &pInteger, nil, nil, ki, &ebPO0)
+var sTRb0 = f("sampleSize", &pInteger, nil, nil, ki, &eTRb0)
+var sKmfi = f("ignoreNearExpectedFromAbove", &iKLnz, &mKLnz, nil, kU, &eKmfi)
+var sop7l = f("ignoreNearExpectedFromBelow", &iKLnz, &mKLnz, nil, kU, &eop7l)
+var s5Ykz = s(&i5Ykz, nil, nil, ks, &e5Ykz)
+var svunP = s(&ivunP, &mvunP, &t49, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var sO1Q7 = s(&iO1Q7, &mO1Q7, nil, kT, &eO1Q7)
+var szHTn = f("sourceRoleArn", &iXW48, nil, nil, ks, &ezHTn)
+var smyGC = f("targetRoleArn", &iXW48, nil, nil, ks, &emyGC)
+var s1T37 = s(&i1T37, nil, nil, ks, &e1T37)
+var su8P9 = s(&iu8P9, nil, nil, kb, &eu8P9)
+var s4Cnr = s(&i4Cnr, &m4Cnr, nil, kT, &e4Cnr)
+var s6bbo = f("arn", &i1T37, nil, nil, ks, &e6bbo)
+var swFSo = f("name", &i3p9I, nil, nil, ks, &ewFSo)
+var sI4x9 = f("status", &iCSEF, &mCSEF, nil, kT, &eI4x9)
+var s5d2y = f("data", &iu8P9, nil, nil, kb, &e5d2y)
+var sVy7b = f("createdAt", &pTimestamp, nil, nil, kt, &eVy7b)
+var sLXeV = f("modifiedAt", &pTimestamp, nil, nil, kt, &eLXeV)
+var sr6xr = f("tags", &i3suJ, &m3suJ, nil, kM, &er6xr)
+var s3p9I = s(&i3p9I, nil, nil, ks, &e3p9I)
+var sCSEF = s(&iCSEF, &mCSEF, nil, kT, &eCSEF)
+var sBqnE = f("statusCode", &iqE5K, nil, nil, ks, &eBqnE)
+var s2uMc = f("statusReason", &pString, nil, nil, ks, &e2uMc)
+var sqE5K = s(&iqE5K, nil, nil, ks, &eqE5K)
+var sG3eD = s(&iG3eD, &mG3eD, nil, kT, &eG3eD)
+var saQ9e = f("arn", &i1T37, nil, nil, ks, &eaQ9e)
+var sx1Tm = f("name", &i3p9I, nil, nil, ks, &ex1Tm)
+var ssKCh = f("status", &iCSEF, &mCSEF, nil, kT, &esKCh)
+var smY3T = f("createdAt", &pTimestamp, nil, nil, kt, &emY3T)
+var s2n4p = f("modifiedAt", &pTimestamp, nil, nil, kt, &e2n4p)
+var sDZzu = f("tags", &i3suJ, &m3suJ, nil, kM, &eDZzu)
+var squ69 = s(&iqu69, &mqu69, nil, kL, &equ69)
+var sBNRf = f("member", &iG3eD, &mG3eD, nil, kT, &eBNRf)
+var sED1G = s(&iED1G, &mED1G, nil, kU, &eED1G)
+var sj49A = f("configurationBlob", &pBlob, nil, nil, kb, &ej49A)
+var s3xwu = s(&i3xwu, nil, nil, ks, &e3xwu)
+var stXgw = s(&itXgw, nil, nil, ks, &etXgw)
+var sNAb9 = s(&iNAb9, &mNAb9, nil, kT, &eNAb9)
+var sWJCK = f("type", &ie2JP, nil, nil, ks, &eWJCK)
+var syvKc = f("config", &i4nBo, &m4nBo, nil, kT, &eyvKc)
+var sUYGY = s(&iUYGY, &mUYGY, nil, kL, &eUYGY)
+var sUOIu = f("member", &iNAb9, &mNAb9, nil, kT, &eUOIu)
+var se2JP = s(&ie2JP, nil, nil, ks, &ee2JP)
+var s2AMg = s(&i2AMg, &m2AMg, nil, kT, &e2AMg)
+var sGgVw = f("alias", &i3xwu, nil, nil, ks, &eGgVw)
+var s3gY7 = f("scraperId", &in4Gn, nil, nil, ks, &e3gY7)
+var sMMzE = f("arn", &itXgw, nil, nil, ks, &eMMzE)
+var s1Efm = f("roleArn", &iXW48, nil, nil, ks, &e1Efm)
+var smHMR = f("status", &i4QCa, &m4QCa, nil, kT, &emHMR)
+var saJ9X = f("createdAt", &pTimestamp, nil, nil, kt, &eaJ9X)
+var sRLAy = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &eRLAy)
+var syZGd = f("tags", &i3suJ, &m3suJ, nil, kM, &eyZGd)
+var smeJO = f("statusReason", &iFQg1, nil, nil, ks, &emeJO)
+var srkFX = f("scrapeConfiguration", &iED1G, &mED1G, nil, kU, &erkFX)
+var szGDg = f("source", &iGj5T, &mGj5T, nil, kU, &ezGDg)
+var sqB1T = f("destination", &iQg6S, &mQg6S, nil, kU, &eqB1T)
+var sWOzB = f("roleConfiguration", &iO1Q7, &mO1Q7, nil, kT, &eWOzB)
+var s0FWx = f("exporters", &iFoEm, &mFoEm, nil, kL, &e0FWx)
+var sxs91 = s(&ixs91, &mxs91, nil, kM, &exs91)
+var sE420 = f("key", &iToWf, nil, nil, ks, &eE420)
+var sOsKn = f("value", &iCagl, &mCagl, nil, kL, &eOsKn)
+var sn4Gn = s(&in4Gn, nil, nil, ks, &en4Gn)
+var sqTro = s(&iqTro, &mqTro, nil, kT, &eqTro)
+var si5J6 = f("statusCode", &ipzm6, nil, nil, ks, &ei5J6)
+var sZl8H = f("statusReason", &pString, nil, nil, ks, &eZl8H)
+var spzm6 = s(&ipzm6, nil, nil, ks, &epzm6)
+var s1FJW = s(&i1FJW, &m1FJW, nil, kU, &e1FJW)
+var sCZAP = f("cloudWatchLogs", &iYkui, &mYkui, nil, kT, &eCZAP)
+var s4QCa = s(&i4QCa, &m4QCa, nil, kT, &e4QCa)
+var swU59 = f("statusCode", &izBst, nil, nil, ks, &ewU59)
+var szBst = s(&izBst, nil, nil, ks, &ezBst)
+var sBE1Y = s(&iBE1Y, &mBE1Y, nil, kT, &eBE1Y)
+var snFpe = f("alias", &i3xwu, nil, nil, ks, &enFpe)
+var sw0lA = f("scraperId", &in4Gn, nil, nil, ks, &ew0lA)
+var sgxkX = f("arn", &itXgw, nil, nil, ks, &egxkX)
+var sy423 = f("roleArn", &iXW48, nil, nil, ks, &ey423)
+var s6gr1 = f("status", &i4QCa, &m4QCa, nil, kT, &e6gr1)
+var sFtAw = f("createdAt", &pTimestamp, nil, nil, kt, &eFtAw)
+var szI4F = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &ezI4F)
+var sczr3 = f("tags", &i3suJ, &m3suJ, nil, kM, &eczr3)
+var s6FVV = f("statusReason", &iFQg1, nil, nil, ks, &e6FVV)
+var s5VPX = f("source", &iGj5T, &mGj5T, nil, kU, &e5VPX)
+var s2A1Z = f("destination", &iQg6S, &mQg6S, nil, kU, &e2A1Z)
+var sRxOS = f("roleConfiguration", &iO1Q7, &mO1Q7, nil, kT, &eRxOS)
+var sA1sl = f("exporters", &iFoEm, &mFoEm, nil, kL, &eA1sl)
+var s19ZY = s(&i19ZY, &m19ZY, nil, kL, &e19ZY)
+var sd9Fm = f("member", &iBE1Y, &mBE1Y, nil, kT, &ed9Fm)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &iGTa8, nil, nil, ks, &e0WCH)
+var s0a0b = s(&i0a0b, &m0a0b, &t50, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sGj5T = s(&iGj5T, &mGj5T, nil, kU, &eGj5T)
+var s6hOd = f("eksConfiguration", &itLbN, &mtLbN, nil, kT, &e6hOd)
+var smmiJ = f("vpcConfiguration", &iMaPT, &mMaPT, nil, kT, &emmiJ)
+var sFQg1 = s(&iFQg1, nil, nil, ks, &eFQg1)
+var s5fqj = s(&i5fqj, &m5fqj, nil, kM, &e5fqj)
+var sitSt = f("key", &pString, nil, nil, ks, &eitSt)
+var sSF18 = f("value", &pString, nil, nil, ks, &eSF18)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &ipeDF, nil, nil, ks, &evkqu)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t51, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t48, ki, &ezMF9)
+var s2NH3 = s(&i2NH3, nil, nil, ks, &e2NH3)
+var sOfYK = s(&iOfYK, &mOfYK, &t52, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iRTRn, nil, nil, ks, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var sMaPT = s(&iMaPT, &mMaPT, nil, kT, &eMaPT)
+var smEcc = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &emEcc)
+var sxgzs = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &exgzs)
+var se5xF = s(&ie5xF, nil, nil, ks, &ee5xF)
+var sppa8 = s(&ippa8, nil, nil, ks, &eppa8)
+var svqjW = s(&ivqjW, &mvqjW, nil, kT, &evqjW)
+var s370l = f("status", &i2bmH, &m2bmH, nil, kT, &e370l)
+var sCF69 = f("limitsPerLabelSet", &ixVy5, &mxVy5, nil, kL, &eCF69)
+var stHzM = f("retentionPeriodInDays", &pInteger, nil, nil, ki, &etHzM)
+var sBnu6 = f("outOfOrderTimeWindowInSeconds", &pInteger, nil, nil, ki, &eBnu6)
+var s4Lqc = f("ruleQueryOffsetInSeconds", &pInteger, nil, nil, ki, &e4Lqc)
+var s2bmH = s(&i2bmH, &m2bmH, nil, kT, &e2bmH)
+var sIzR6 = f("statusCode", &iKLaO, nil, nil, ks, &eIzR6)
+var sTOip = f("statusReason", &pString, nil, nil, ks, &eTOip)
+var sKLaO = s(&iKLaO, nil, nil, ks, &eKLaO)
+var sEGXj = s(&iEGXj, &mEGXj, nil, kT, &eEGXj)
+var sJvQN = f("workspaceId", &iL8d3, nil, nil, ks, &eJvQN)
+var sEiWJ = f("alias", &ie5xF, nil, nil, ks, &eEiWJ)
+var ssyM8 = f("arn", &ippa8, nil, nil, ks, &esyM8)
+var s1T78 = f("status", &ieUx6, &meUx6, nil, kT, &e1T78)
+var sYNTY = f("prometheusEndpoint", &i2NH3, nil, nil, ks, &eYNTY)
+var siKpF = f("createdAt", &pTimestamp, nil, nil, kt, &eiKpF)
+var s52GJ = f("tags", &i3suJ, &m3suJ, nil, kM, &e52GJ)
+var srrCX = f("kmsKeyArn", &iNyb9, nil, nil, ks, &errCX)
+var sL8d3 = s(&iL8d3, nil, nil, ks, &eL8d3)
+var s58qq = s(&i58qq, nil, nil, ks, &e58qq)
+var seUx6 = s(&ieUx6, &meUx6, nil, kT, &eeUx6)
+var sgeS3 = f("statusCode", &i86Hn, nil, nil, ks, &egeS3)
+var s86Hn = s(&i86Hn, nil, nil, ks, &e86Hn)
+var sZVbg = s(&iZVbg, &mZVbg, nil, kT, &eZVbg)
+var sRV7a = f("workspaceId", &iL8d3, nil, nil, ks, &eRV7a)
+var sLtoK = f("alias", &ie5xF, nil, nil, ks, &eLtoK)
+var su77j = f("arn", &ippa8, nil, nil, ks, &eu77j)
+var s0czi = f("status", &ieUx6, &meUx6, nil, kT, &e0czi)
+var si0gU = f("createdAt", &pTimestamp, nil, nil, kt, &ei0gU)
+var sLMM7 = f("tags", &i3suJ, &m3suJ, nil, kM, &eLMM7)
+var sQ1bh = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eQ1bh)
+var stXzG = s(&itXzG, &mtXzG, nil, kL, &etXzG)
+var sRlI3 = f("member", &iZVbg, &mZVbg, nil, kT, &eRlI3)
+var sTbrF = s(&iTbrF, &mTbrF, nil, kT, &eTbrF)
+var sNIVD = f("workspaceId", &iL8d3, nil, &t53, ks, &eNIVD)
+var s0Wxv = f("data", &iisew, nil, nil, kb, &e0Wxv)
+var sw3kT = f("clientToken", &ieXvk, nil, nil, ks, &ew3kT)
+var seNCN = s(&ieNCN, &meNCN, nil, kT, &eeNCN)
+var sG9aK = f("status", &itYlD, &mtYlD, nil, kT, &eG9aK)
+var slMSN = s(&ilMSN, &mlMSN, nil, kT, &elMSN)
+var sadBZ = f("workspaceId", &iL8d3, nil, &t53, ks, &eadBZ)
+var sqIHq = f("alias", &icaZ6, nil, nil, ks, &eqIHq)
+var sch5l = f("evaluationIntervalInSeconds", &iJ2hf, nil, nil, ki, &ech5l)
+var sqKCY = f("missingDataAction", &iUNTr, &mUNTr, nil, kU, &eqKCY)
+var sCYJN = f("configuration", &iBIcf, &mBIcf, nil, kU, &eCYJN)
+var sVFA7 = f("labels", &iaymj, &maymj, nil, kM, &eVFA7)
+var sruIv = f("clientToken", &ieXvk, nil, nil, ks, &eruIv)
+var sDNrd = f("tags", &i3suJ, &m3suJ, nil, kM, &eDNrd)
+var sdf4h = s(&idf4h, &mdf4h, nil, kT, &edf4h)
+var sllHG = f("anomalyDetectorId", &ixPtu, nil, nil, ks, &ellHG)
+var sJchw = f("arn", &idlBh, nil, nil, ks, &eJchw)
+var s2Nan = f("status", &iRQz7, &mRQz7, nil, kT, &e2Nan)
+var sVCWz = f("tags", &i3suJ, &m3suJ, nil, kM, &eVCWz)
+var sYsAa = s(&iYsAa, &mYsAa, nil, kT, &eYsAa)
+var soXbh = f("workspaceId", &iL8d3, nil, &t53, ks, &eoXbh)
+var sqvXl = f("logGroupArn", &i99Z9, nil, nil, ks, &eqvXl)
+var sqlrU = f("clientToken", &ieXvk, nil, nil, ks, &eqlrU)
+var sv47E = s(&iv47E, &mv47E, nil, kT, &ev47E)
+var shbBR = f("status", &izDo4, &mzDo4, nil, kT, &ehbBR)
+var syzqc = s(&iyzqc, &myzqc, nil, kT, &eyzqc)
+var s1pGZ = f("workspaceId", &iL8d3, nil, &t53, ks, &e1pGZ)
+var sBvYY = f("destinations", &iqm11, &mqm11, nil, kL, &eBvYY)
+var sVM6c = f("clientToken", &ieXvk, nil, nil, ks, &eVM6c)
+var sG2vJ = s(&iG2vJ, &mG2vJ, nil, kT, &eG2vJ)
+var st1MR = f("status", &i8CUY, &m8CUY, nil, kT, &et1MR)
+var sF5TN = s(&iF5TN, &mF5TN, nil, kT, &eF5TN)
+var srCkn = f("workspaceId", &iL8d3, nil, &t53, ks, &erCkn)
+var sd60D = f("name", &i3p9I, nil, nil, ks, &ed60D)
+var sCcug = f("data", &iu8P9, nil, nil, kb, &eCcug)
+var svZZG = f("clientToken", &ieXvk, nil, nil, ks, &evZZG)
+var sPR0c = f("tags", &i3suJ, &m3suJ, nil, kM, &ePR0c)
+var sXVuQ = s(&iXVuQ, &mXVuQ, nil, kT, &eXVuQ)
+var sRobB = f("name", &i3p9I, nil, nil, ks, &eRobB)
+var sPyOe = f("arn", &i1T37, nil, nil, ks, &ePyOe)
+var sWPfs = f("status", &iCSEF, &mCSEF, nil, kT, &eWPfs)
+var s57A1 = f("tags", &i3suJ, &m3suJ, nil, kM, &e57A1)
+var s1N7y = s(&i1N7y, &m1N7y, nil, kT, &e1N7y)
+var sQO0N = f("alias", &i3xwu, nil, nil, ks, &eQO0N)
+var sWLxj = f("scrapeConfiguration", &iED1G, &mED1G, nil, kU, &eWLxj)
+var sbkTs = f("source", &iGj5T, &mGj5T, nil, kU, &ebkTs)
+var sgGbe = f("destination", &iQg6S, &mQg6S, nil, kU, &egGbe)
+var sROln = f("roleConfiguration", &iO1Q7, &mO1Q7, nil, kT, &eROln)
+var suwyU = f("clientToken", &ieXvk, nil, nil, ks, &euwyU)
+var sq9lq = f("tags", &i3suJ, &m3suJ, nil, kM, &eq9lq)
+var s8U9p = f("exporters", &iFoEm, &mFoEm, nil, kL, &e8U9p)
+var sCphl = s(&iCphl, &mCphl, nil, kT, &eCphl)
+var sLcX8 = f("scraperId", &in4Gn, nil, nil, ks, &eLcX8)
+var sKq8e = f("arn", &itXgw, nil, nil, ks, &eKq8e)
+var skcNU = f("status", &i4QCa, &m4QCa, nil, kT, &ekcNU)
+var svecX = f("tags", &i3suJ, &m3suJ, nil, kM, &evecX)
+var syDSc = s(&iyDSc, &myDSc, nil, kT, &eyDSc)
+var sYlXM = f("alias", &ie5xF, nil, nil, ks, &eYlXM)
+var sRjXe = f("clientToken", &ieXvk, nil, nil, ks, &eRjXe)
+var saym4 = f("tags", &i3suJ, &m3suJ, nil, kM, &eaym4)
+var s4vsd = f("kmsKeyArn", &iNyb9, nil, nil, ks, &e4vsd)
+var sBqUB = s(&iBqUB, &mBqUB, nil, kT, &eBqUB)
+var sLKy9 = f("workspaceId", &iL8d3, nil, nil, ks, &eLKy9)
+var sL2zb = f("arn", &ippa8, nil, nil, ks, &eL2zb)
+var szgP0 = f("status", &ieUx6, &meUx6, nil, kT, &ezgP0)
+var s9NBE = f("tags", &i3suJ, &m3suJ, nil, kM, &e9NBE)
+var sdiuO = f("kmsKeyArn", &iNyb9, nil, nil, ks, &ediuO)
+var sZOtr = s(&iZOtr, &mZOtr, nil, kT, &eZOtr)
+var shkXr = f("workspaceId", &iL8d3, nil, &t53, ks, &ehkXr)
+var s3hiZ = f("clientToken", &ieXvk, nil, &t54, ks, &e3hiZ)
+var s02Yz = s(&i02Yz, &m02Yz, nil, kT, &e02Yz)
+var sDjlf = f("workspaceId", &iL8d3, nil, &t53, ks, &eDjlf)
+var sO8IW = f("anomalyDetectorId", &ixPtu, nil, &t53, ks, &eO8IW)
+var sWmdL = f("clientToken", &ieXvk, nil, &t54, ks, &eWmdL)
+var ss5s6 = s(&is5s6, &ms5s6, nil, kT, &es5s6)
+var sBEYn = f("workspaceId", &iL8d3, nil, &t53, ks, &eBEYn)
+var sjLAD = f("clientToken", &ieXvk, nil, &t54, ks, &ejLAD)
+var seSTO = s(&ieSTO, &meSTO, nil, kT, &eeSTO)
+var sjE8J = f("workspaceId", &iL8d3, nil, &t53, ks, &ejE8J)
+var siXql = f("clientToken", &ieXvk, nil, &t54, ks, &eiXql)
+var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
+var sNq1n = f("workspaceId", &iL8d3, nil, &t53, ks, &eNq1n)
+var sWgMw = f("clientToken", &ieXvk, nil, &t54, ks, &eWgMw)
+var sOG1C = f("revisionId", &pString, nil, &t55, ks, &eOG1C)
+var sk4S6 = s(&ik4S6, &mk4S6, nil, kT, &ek4S6)
+var sEumn = f("workspaceId", &iL8d3, nil, &t53, ks, &eEumn)
+var sUDyb = f("name", &i3p9I, nil, &t53, ks, &eUDyb)
+var suLKi = f("clientToken", &ieXvk, nil, &t54, ks, &euLKi)
+var srkJd = s(&irkJd, &mrkJd, nil, kT, &erkJd)
+var sJzqb = f("scraperId", &in4Gn, nil, &t53, ks, &eJzqb)
+var s9nMj = f("clientToken", &ieXvk, nil, &t54, ks, &e9nMj)
+var strvK = s(&itrvK, &mtrvK, nil, kT, &etrvK)
+var sbeEx = f("scraperId", &in4Gn, nil, &t53, ks, &ebeEx)
+var spHjT = f("clientToken", &ieXvk, nil, &t54, ks, &epHjT)
+var sENvW = s(&iENvW, &mENvW, nil, kT, &eENvW)
+var skcmL = f("scraperId", &in4Gn, nil, nil, ks, &ekcmL)
+var s3tkj = f("status", &i4QCa, &m4QCa, nil, kT, &e3tkj)
+var sDISc = s(&iDISc, &mDISc, nil, kT, &eDISc)
+var skrJN = f("workspaceId", &iL8d3, nil, &t53, ks, &ekrJN)
+var soMFW = f("clientToken", &ieXvk, nil, &t54, ks, &eoMFW)
+var s06JC = s(&i06JC, &m06JC, nil, kT, &e06JC)
+var swvVl = f("workspaceId", &iL8d3, nil, &t53, ks, &ewvVl)
+var s5OF2 = s(&i5OF2, &m5OF2, nil, kT, &e5OF2)
+var saLO8 = f("alertManagerDefinition", &iUfRe, &mUfRe, nil, kT, &eaLO8)
+var spC9F = s(&ipC9F, &mpC9F, nil, kT, &epC9F)
+var sVUhm = f("workspaceId", &iL8d3, nil, &t53, ks, &eVUhm)
+var sAbKa = f("anomalyDetectorId", &ixPtu, nil, &t53, ks, &eAbKa)
+var saXsL = s(&iaXsL, &maXsL, nil, kT, &eaXsL)
+var s5ozv = f("anomalyDetector", &i6vus, &m6vus, nil, kT, &e5ozv)
+var sF1um = s(&iF1um, &mF1um, nil, kT, &eF1um)
+var sSbtF = f("workspaceId", &iL8d3, nil, &t53, ks, &eSbtF)
+var su9sW = s(&iu9sW, &mu9sW, nil, kT, &eu9sW)
+var sF9KQ = f("loggingConfiguration", &ighs9, &mghs9, nil, kT, &eF9KQ)
+var sgnGb = s(&ignGb, &mgnGb, nil, kT, &egnGb)
+var sgTk0 = f("workspaceId", &iL8d3, nil, &t53, ks, &egTk0)
+var si7Nq = s(&ii7Nq, &mi7Nq, nil, kT, &ei7Nq)
+var sS9Dy = f("queryLoggingConfiguration", &ipqZa, &mpqZa, nil, kT, &eS9Dy)
+var s9o0J = s(&i9o0J, &m9o0J, nil, kT, &e9o0J)
+var sm7je = f("workspaceId", &iL8d3, nil, &t53, ks, &em7je)
+var sZtWV = s(&iZtWV, &mZtWV, nil, kT, &eZtWV)
+var sWcAQ = f("policyDocument", &pString, nil, nil, ks, &eWcAQ)
+var skBiu = f("policyStatus", &i58qq, nil, nil, ks, &ekBiu)
+var s2dvP = f("revisionId", &pString, nil, nil, ks, &e2dvP)
+var sWWy0 = s(&iWWy0, &mWWy0, nil, kT, &eWWy0)
+var sk1yD = f("workspaceId", &iL8d3, nil, &t53, ks, &ek1yD)
+var ssdXn = f("name", &i3p9I, nil, &t53, ks, &esdXn)
+var sFIHX = s(&iFIHX, &mFIHX, nil, kT, &eFIHX)
+var slInA = f("ruleGroupsNamespace", &i4Cnr, &m4Cnr, nil, kT, &elInA)
+var sUcrt = s(&iUcrt, &mUcrt, nil, kT, &eUcrt)
+var s9whb = f("scraperId", &in4Gn, nil, &t53, ks, &e9whb)
+var sKF7t = s(&iKF7t, &mKF7t, nil, kT, &eKF7t)
+var sHsCM = f("scraperId", &in4Gn, nil, &t53, ks, &eHsCM)
+var sXjEd = s(&iXjEd, &mXjEd, nil, kT, &eXjEd)
+var soQjS = f("status", &iqTro, &mqTro, nil, kT, &eoQjS)
+var sCYG1 = f("scraperId", &in4Gn, nil, nil, ks, &eCYG1)
+var sc93D = f("loggingDestination", &i1FJW, &m1FJW, nil, kU, &ec93D)
+var szBZE = f("scraperComponents", &iUYGY, &mUYGY, nil, kL, &ezBZE)
+var s7oEv = f("modifiedAt", &pTimestamp, nil, nil, kt, &e7oEv)
+var s5TkB = s(&i5TkB, &m5TkB, nil, kT, &e5TkB)
+var sLLLK = f("scraper", &i2AMg, &m2AMg, nil, kT, &eLLLK)
+var sFKFs = s(&iFKFs, &mFKFs, nil, kT, &eFKFs)
+var segm3 = f("workspaceId", &iL8d3, nil, &t53, ks, &eegm3)
+var sADas = s(&iADas, &mADas, nil, kT, &eADas)
+var syN3Z = f("workspaceConfiguration", &ivqjW, &mvqjW, nil, kT, &eyN3Z)
+var s9SJK = s(&i9SJK, &m9SJK, nil, kT, &e9SJK)
+var sU6Iu = f("workspaceId", &iL8d3, nil, &t53, ks, &eU6Iu)
+var sIlpI = s(&iIlpI, &mIlpI, nil, kT, &eIlpI)
+var sXSIM = f("workspace", &iEGXj, &mEGXj, nil, kT, &eXSIM)
+var sVRWl = s(&iVRWl, nil, nil, kT, &eVRWl)
+var sjdxE = s(&ijdxE, &mjdxE, nil, kT, &ejdxE)
+var sHPXG = f("configuration", &pBlob, nil, nil, kb, &eHPXG)
+var sirhG = s(&iirhG, &mirhG, nil, kT, &eirhG)
+var stVmO = f("workspaceId", &iL8d3, nil, &t53, ks, &etVmO)
+var s4PDI = f("alias", &icaZ6, nil, &t56, ks, &e4PDI)
+var slb4u = f("maxResults", &pInteger, nil, &t57, ki, &elb4u)
+var sJTF8 = f("nextToken", &iMfLZ, nil, &t58, ks, &eJTF8)
+var sw1yW = s(&iw1yW, &mw1yW, nil, kT, &ew1yW)
+var sOr61 = f("anomalyDetectors", &iEFNU, &mEFNU, nil, kL, &eOr61)
+var sFhfi = f("nextToken", &iMfLZ, nil, nil, ks, &eFhfi)
+var szqVn = s(&izqVn, &mzqVn, nil, kT, &ezqVn)
+var s8EAT = f("workspaceId", &iL8d3, nil, &t53, ks, &e8EAT)
+var sRgtw = f("name", &i3p9I, nil, &t59, ks, &eRgtw)
+var s3rco = f("nextToken", &iMfLZ, nil, &t58, ks, &e3rco)
+var sDQbe = f("maxResults", &pInteger, nil, &t57, ki, &eDQbe)
+var soMnj = s(&ioMnj, &moMnj, nil, kT, &eoMnj)
+var sXdTC = f("ruleGroupsNamespaces", &iqu69, &mqu69, nil, kL, &eXdTC)
+var sfz5D = f("nextToken", &iMfLZ, nil, nil, ks, &efz5D)
+var scgzM = s(&icgzM, &mcgzM, nil, kT, &ecgzM)
+var srtIm = f("filters", &ixs91, &mxs91, &t60, kM, &ertIm)
+var sRvG3 = f("nextToken", &iMfLZ, nil, &t58, ks, &eRvG3)
+var smsjd = f("maxResults", &pInteger, nil, &t57, ki, &emsjd)
+var sn9zy = s(&in9zy, &mn9zy, nil, kT, &en9zy)
+var stRYc = f("scrapers", &i19ZY, &m19ZY, nil, kL, &etRYc)
+var sgeQJ = f("nextToken", &iMfLZ, nil, nil, ks, &egeQJ)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &pString, nil, &t53, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sm7Fb = s(&im7Fb, &mm7Fb, nil, kT, &em7Fb)
+var sUU31 = f("nextToken", &iMfLZ, nil, &t58, ks, &eUU31)
+var s9Apq = f("alias", &ie5xF, nil, &t56, ks, &e9Apq)
+var sAyfc = f("maxResults", &pInteger, nil, &t57, ki, &eAyfc)
+var s7cXO = s(&i7cXO, &m7cXO, nil, kT, &e7cXO)
+var san33 = f("workspaces", &itXzG, &mtXzG, nil, kL, &ean33)
+var s9KIi = f("nextToken", &iMfLZ, nil, nil, ks, &e9KIi)
+var sXYQM = s(&iXYQM, &mXYQM, nil, kT, &eXYQM)
+var sn0Xz = f("workspaceId", &iL8d3, nil, &t53, ks, &en0Xz)
+var sCPTW = f("data", &iisew, nil, nil, kb, &eCPTW)
+var sOGOO = f("clientToken", &ieXvk, nil, nil, ks, &eOGOO)
+var sdGvO = s(&idGvO, &mdGvO, nil, kT, &edGvO)
+var sNY9V = f("status", &itYlD, &mtYlD, nil, kT, &eNY9V)
+var sJXnv = s(&iJXnv, &mJXnv, nil, kT, &eJXnv)
+var stBuK = f("workspaceId", &iL8d3, nil, &t53, ks, &etBuK)
+var sF6Gp = f("anomalyDetectorId", &ixPtu, nil, &t53, ks, &eF6Gp)
+var sdR1g = f("evaluationIntervalInSeconds", &iJ2hf, nil, nil, ki, &edR1g)
+var sFn07 = f("missingDataAction", &iUNTr, &mUNTr, nil, kU, &eFn07)
+var sOz7T = f("configuration", &iBIcf, &mBIcf, nil, kU, &eOz7T)
+var snpso = f("labels", &iaymj, &maymj, nil, kM, &enpso)
+var sb8wg = f("clientToken", &ieXvk, nil, nil, ks, &eb8wg)
+var skACb = s(&ikACb, &mkACb, nil, kT, &ekACb)
+var sS6Cl = f("anomalyDetectorId", &ixPtu, nil, nil, ks, &eS6Cl)
+var sM9wO = f("arn", &idlBh, nil, nil, ks, &eM9wO)
+var s7RGk = f("status", &iRQz7, &mRQz7, nil, kT, &e7RGk)
+var spxAv = f("tags", &i3suJ, &m3suJ, nil, kM, &epxAv)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var sunWc = f("workspaceId", &iL8d3, nil, &t53, ks, &eunWc)
+var s5tq3 = f("policyDocument", &pString, nil, nil, ks, &e5tq3)
+var sGogi = f("clientToken", &ieXvk, nil, nil, ks, &eGogi)
+var sw0JH = f("revisionId", &pString, nil, nil, ks, &ew0JH)
+var sV188 = s(&iV188, &mV188, nil, kT, &eV188)
+var sh1La = f("policyStatus", &i58qq, nil, nil, ks, &eh1La)
+var sdJRG = f("revisionId", &pString, nil, nil, ks, &edJRG)
+var sORLO = s(&iORLO, &mORLO, nil, kT, &eORLO)
+var s6PpD = f("workspaceId", &iL8d3, nil, &t53, ks, &e6PpD)
+var sk6lP = f("name", &i3p9I, nil, &t53, ks, &ek6lP)
+var s5CYk = f("data", &iu8P9, nil, nil, kb, &e5CYk)
+var smCBJ = f("clientToken", &ieXvk, nil, nil, ks, &emCBJ)
+var slcYy = s(&ilcYy, &mlcYy, nil, kT, &elcYy)
+var sdg0S = f("name", &i3p9I, nil, nil, ks, &edg0S)
+var siWQc = f("arn", &i1T37, nil, nil, ks, &eiWQc)
+var sYcVp = f("status", &iCSEF, &mCSEF, nil, kT, &eYcVp)
+var sICrV = f("tags", &i3suJ, &m3suJ, nil, kM, &eICrV)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &pString, nil, &t53, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &pString, nil, &t53, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t61, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sXpCY = s(&iXpCY, &mXpCY, nil, kT, &eXpCY)
+var sB6DL = f("workspaceId", &iL8d3, nil, &t53, ks, &eB6DL)
+var sc3IN = f("logGroupArn", &i99Z9, nil, nil, ks, &ec3IN)
+var sAhuY = f("clientToken", &ieXvk, nil, nil, ks, &eAhuY)
+var sB3fz = s(&iB3fz, &mB3fz, nil, kT, &eB3fz)
+var sAqCu = f("status", &izDo4, &mzDo4, nil, kT, &eAqCu)
+var sUB2s = s(&iUB2s, &mUB2s, nil, kT, &eUB2s)
+var spaR1 = f("workspaceId", &iL8d3, nil, &t53, ks, &epaR1)
+var sHdtZ = f("destinations", &iqm11, &mqm11, nil, kL, &eHdtZ)
+var saD4A = f("clientToken", &ieXvk, nil, nil, ks, &eaD4A)
+var sQ8nq = s(&iQ8nq, &mQ8nq, nil, kT, &eQ8nq)
+var sRFQz = f("status", &i8CUY, &m8CUY, nil, kT, &eRFQz)
+var sn9IR = s(&in9IR, &mn9IR, nil, kT, &en9IR)
+var sApQs = f("scraperId", &in4Gn, nil, &t53, ks, &eApQs)
+var seh60 = f("alias", &i3xwu, nil, nil, ks, &eeh60)
+var syAof = f("scrapeConfiguration", &iED1G, &mED1G, nil, kU, &eyAof)
+var si8ey = f("destination", &iQg6S, &mQg6S, nil, kU, &ei8ey)
+var svYbu = f("roleConfiguration", &iO1Q7, &mO1Q7, nil, kT, &evYbu)
+var sCCfV = f("clientToken", &ieXvk, nil, nil, ks, &eCCfV)
+var sMHmf = f("exporters", &iFoEm, &mFoEm, nil, kL, &eMHmf)
+var sv6jU = s(&iv6jU, &mv6jU, nil, kT, &ev6jU)
+var sdyZW = f("scraperId", &in4Gn, nil, &t53, ks, &edyZW)
+var sztTg = f("loggingDestination", &i1FJW, &m1FJW, nil, kU, &eztTg)
+var s6bZH = f("scraperComponents", &iUYGY, &mUYGY, nil, kL, &e6bZH)
+var sxVjK = s(&ixVjK, &mxVjK, nil, kT, &exVjK)
+var sVbnc = f("status", &iqTro, &mqTro, nil, kT, &eVbnc)
+var s2hYW = s(&i2hYW, &m2hYW, nil, kT, &e2hYW)
+var sN8Tv = f("scraperId", &in4Gn, nil, nil, ks, &eN8Tv)
+var sin3P = f("arn", &itXgw, nil, nil, ks, &ein3P)
+var sCfp4 = f("status", &i4QCa, &m4QCa, nil, kT, &eCfp4)
+var scG2A = f("tags", &i3suJ, &m3suJ, nil, kM, &ecG2A)
+var sH83S = s(&iH83S, &mH83S, nil, kT, &eH83S)
+var sSkre = f("workspaceId", &iL8d3, nil, &t53, ks, &eSkre)
+var saS3e = f("alias", &ie5xF, nil, nil, ks, &eaS3e)
+var sx3ag = f("clientToken", &ieXvk, nil, nil, ks, &ex3ag)
+var sLta4 = s(&iLta4, &mLta4, nil, kT, &eLta4)
+var spFkR = f("workspaceId", &iL8d3, nil, &t53, ks, &epFkR)
+var sl5zT = f("clientToken", &ieXvk, nil, nil, ks, &el5zT)
+var szhwn = f("limitsPerLabelSet", &ixVy5, &mxVy5, nil, kL, &ezhwn)
+var sar72 = f("retentionPeriodInDays", &pInteger, nil, nil, ki, &ear72)
+var sQhl2 = f("outOfOrderTimeWindowInSeconds", &pInteger, nil, nil, ki, &eQhl2)
+var sK1cy = f("ruleQueryOffsetInSeconds", &pInteger, nil, nil, ki, &eK1cy)
+var sEkeg = s(&iEkeg, &mEkeg, nil, kT, &eEkeg)
+var sWBw3 = f("status", &i2bmH, &m2bmH, nil, kT, &eWBw3)
+
+var CreateAlertManagerDefinition = &sCOCG
+
+var CreateAnomalyDetector = &sewhe
+
+var CreateLoggingConfiguration = &sspR3
+
+var CreateQueryLoggingConfiguration = &swnJT
+
+var CreateRuleGroupsNamespace = &s1zgo
+
+var CreateScraper = &s9ZWR
+
+var CreateWorkspace = &syeoG
+
+var DeleteAlertManagerDefinition = &sW3Hj
+
+var DeleteAnomalyDetector = &scORl
+
+var DeleteLoggingConfiguration = &sBulP
+
+var DeleteQueryLoggingConfiguration = &sfqoB
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteRuleGroupsNamespace = &sviRd
+
+var DeleteScraper = &s3gpl
+
+var DeleteScraperLoggingConfiguration = &sRHP1
+
+var DeleteWorkspace = &s3hPt
+
+var DescribeAlertManagerDefinition = &simWc
+
+var DescribeAnomalyDetector = &s5lXe
+
+var DescribeLoggingConfiguration = &stnaU
+
+var DescribeQueryLoggingConfiguration = &sSx2U
+
+var DescribeResourcePolicy = &sThXo
+
+var DescribeRuleGroupsNamespace = &sQiTw
+
+var DescribeScraper = &syhxn
+
+var DescribeScraperLoggingConfiguration = &sqmmG
+
+var DescribeWorkspace = &skb8G
+
+var DescribeWorkspaceConfiguration = &s1WWZ
+
+var GetDefaultScraperConfiguration = &sMANm
+
+var ListAnomalyDetectors = &sWe8X
+
+var ListRuleGroupsNamespaces = &saKJK
+
+var ListScrapers = &sNfsZ
+
+var ListTagsForResource = &sM9Sf
+
+var ListWorkspaces = &sL6Tp
+
+var PutAlertManagerDefinition = &spZAT
+
+var PutAnomalyDetector = &sbw7d
+
+var PutResourcePolicy = &soTjO
+
+var PutRuleGroupsNamespace = &sHTAu
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateLoggingConfiguration = &sKjjT
+
+var UpdateQueryLoggingConfiguration = &sMlIQ
+
+var UpdateScraper = &swxVN
+
+var UpdateScraperLoggingConfiguration = &spX7f
+
+var UpdateWorkspaceAlias = &sbupk
+
+var UpdateWorkspaceConfiguration = &sGLdx
+
+var _AmazonPrometheusService = &stVWd
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AlertManagerDefinitionData = &sisew
+
+var AlertManagerDefinitionDescription = &sUfRe
+var AlertManagerDefinitionDescription_status = &s3l9n
+var AlertManagerDefinitionDescription_data = &sToIS
+var AlertManagerDefinitionDescription_createdAt = &saDgl
+var AlertManagerDefinitionDescription_modifiedAt = &sgXES
+
+var AlertManagerDefinitionStatus = &stYlD
+var AlertManagerDefinitionStatus_statusCode = &svCDW
+var AlertManagerDefinitionStatus_statusReason = &sKIdG
+
+var _AlertManagerDefinitionStatusCode = &sGXy4
+
+var AmpConfiguration = &sf180
+var AmpConfiguration_workspaceArn = &s74NS
+
+var _AnomalyDetectorAlias = &scaZ6
+
+var _AnomalyDetectorArn = &sdlBh
+
+var AnomalyDetectorConfiguration = &sBIcf
+var AnomalyDetectorConfiguration_randomCutForest = &sRJz5
+
+var AnomalyDetectorDescription = &s6vus
+var AnomalyDetectorDescription_arn = &ss54A
+var AnomalyDetectorDescription_anomalyDetectorId = &sBMEj
+var AnomalyDetectorDescription_alias = &sXMAF
+var AnomalyDetectorDescription_evaluationIntervalInSeconds = &sOWo4
+var AnomalyDetectorDescription_missingDataAction = &sSNf2
+var AnomalyDetectorDescription_configuration = &sNJ6B
+var AnomalyDetectorDescription_labels = &sW1fs
+var AnomalyDetectorDescription_status = &sJcmK
+var AnomalyDetectorDescription_createdAt = &szOt6
+var AnomalyDetectorDescription_modifiedAt = &sL1AO
+var AnomalyDetectorDescription_tags = &sI6cs
+
+var _AnomalyDetectorEvaluationInterval = &sJ2hf
+
+var _AnomalyDetectorId = &sxPtu
+
+var AnomalyDetectorMissingDataAction = &sUNTr
+var AnomalyDetectorMissingDataAction_markAsAnomaly = &s8m0N
+var AnomalyDetectorMissingDataAction_skip = &sVO6u
+
+var AnomalyDetectorStatus = &sRQz7
+var AnomalyDetectorStatus_statusCode = &sh4FG
+var AnomalyDetectorStatus_statusReason = &sQcee
+
+var AnomalyDetectorStatusCode = &sVr6Z
+var AnomalyDetectorStatusCode_CREATING = &si3Lb
+var AnomalyDetectorStatusCode_ACTIVE = &sg0Wo
+var AnomalyDetectorStatusCode_UPDATING = &sn60G
+var AnomalyDetectorStatusCode_DELETING = &sPnUc
+var AnomalyDetectorStatusCode_CREATION_FAILED = &sIWyP
+var AnomalyDetectorStatusCode_UPDATE_FAILED = &sKvZi
+var AnomalyDetectorStatusCode_DELETION_FAILED = &szo4R
+
+var AnomalyDetectorSummary = &stSc3
+var AnomalyDetectorSummary_arn = &sHU5u
+var AnomalyDetectorSummary_anomalyDetectorId = &s55ew
+var AnomalyDetectorSummary_alias = &sK3JB
+var AnomalyDetectorSummary_status = &sMaWS
+var AnomalyDetectorSummary_createdAt = &scDzH
+var AnomalyDetectorSummary_modifiedAt = &s01zu
+var AnomalyDetectorSummary_tags = &sMLrC
+
+var _AnomalyDetectorSummaryList = &sEFNU
+var _AnomalyDetectorSummaryList_member = &sg92l
+
+var CloudWatchConfiguration = &scCUf
+var CloudWatchConfiguration_datasetArn = &sMasZ
+
+var _CloudWatchDatasetArn = &sU989
+
+var CloudWatchLogDestination = &sYkui
+var CloudWatchLogDestination_logGroupArn = &sCljx
+
+var _ClusterArn = &sjaGr
+
+var ComponentConfig = &s4nBo
+var ComponentConfig_options = &s4ngO
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var Destination = &sQg6S
+var Destination_ampConfiguration = &s2Z2y
+var Destination_cloudWatchConfiguration = &sqL70
+
+var EksConfiguration = &stLbN
+var EksConfiguration_clusterArn = &sKMlb
+var EksConfiguration_securityGroupIds = &sPVjP
+var EksConfiguration_subnetIds = &sRWSQ
+
+var ExporterConfiguration = &shmVN
+var ExporterConfiguration_openSearchConfiguration = &sj44Z
+var ExporterConfiguration_kafkaConfiguration = &slTxr
+
+var _ExporterList = &sFoEm
+var _ExporterList_member = &sNBtU
+
+var _FilterKey = &sToWf
+
+var _FilterValue = &sRotc
+
+var _FilterValues = &sCagl
+var _FilterValues_member = &sgy5m
+
+var _IamRoleArn = &sXW48
+
+var _IdempotencyToken = &seXvk
+
+var IgnoreNearExpected = &sKLnz
+var IgnoreNearExpected_amount = &spX8N
+var IgnoreNearExpected_ratio = &sYkQZ
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var KafkaExporterConfiguration = &sQGFc
+var KafkaExporterConfiguration_clusterArn = &sh2Oi
+var KafkaExporterConfiguration_topicFilter = &snJBv
+var KafkaExporterConfiguration_consumerGroupFilter = &sqyoM
+
+var _KafkaExporterFilter = &stBp6
+
+var _KmsKeyArn = &sNyb9
+
+var _LabelName = &suyTO
+
+var _LabelSet = &sZoHg
+var _LabelSet_key = &sJyuW
+var _LabelSet_value = &suEzv
+
+var _LabelValue = &scak3
+
+var LimitsPerLabelSet = &s6Arh
+var LimitsPerLabelSet_limits = &s0rz1
+var LimitsPerLabelSet_labelSet = &sAy8g
+
+var LimitsPerLabelSetEntry = &sdyqO
+var LimitsPerLabelSetEntry_maxSeries = &s17yC
+
+var _LimitsPerLabelSetList = &sxVy5
+var _LimitsPerLabelSetList_member = &sznms
+
+var LoggingConfigurationMetadata = &sghs9
+var LoggingConfigurationMetadata_status = &sntrF
+var LoggingConfigurationMetadata_workspace = &s431O
+var LoggingConfigurationMetadata_logGroupArn = &sxh73
+var LoggingConfigurationMetadata_createdAt = &sPwgu
+var LoggingConfigurationMetadata_modifiedAt = &swbx1
+
+var LoggingConfigurationStatus = &szDo4
+var LoggingConfigurationStatus_statusCode = &s7DlB
+var LoggingConfigurationStatus_statusReason = &sU6yP
+
+var _LoggingConfigurationStatusCode = &srwnC
+
+var LoggingDestination = &sthW0
+var LoggingDestination_cloudWatchLogs = &shjvn
+var LoggingDestination_filters = &swotr
+
+var _LoggingDestinations = &sqm11
+var _LoggingDestinations_member = &sA1u0
+
+var LoggingFilter = &sPuJp
+var LoggingFilter_qspThreshold = &sAJl5
+
+var _LogGroupArn = &s99Z9
+
+var _MskClusterArn = &sZYZE
+
+var _OpenSearchDomainArn = &ssv7W
+
+var OpenSearchExporterConfiguration = &sPNKD
+var OpenSearchExporterConfiguration_domainArn = &s0kjx
+
+var _PaginationToken = &sMfLZ
+
+var _PrometheusMetricLabelKey = &sgnNo
+
+var _PrometheusMetricLabelMap = &saymj
+var _PrometheusMetricLabelMap_key = &sFZjK
+var _PrometheusMetricLabelMap_value = &sL82G
+
+var _PrometheusMetricLabelValue = &s3JGY
+
+var QueryLoggingConfigurationMetadata = &spqZa
+var QueryLoggingConfigurationMetadata_status = &sxpqP
+var QueryLoggingConfigurationMetadata_workspace = &sylFm
+var QueryLoggingConfigurationMetadata_destinations = &sfvfl
+var QueryLoggingConfigurationMetadata_createdAt = &sYxtf
+var QueryLoggingConfigurationMetadata_modifiedAt = &s60T5
+
+var QueryLoggingConfigurationStatus = &s8CUY
+var QueryLoggingConfigurationStatus_statusCode = &syLWu
+var QueryLoggingConfigurationStatus_statusReason = &sRC6y
+
+var _QueryLoggingConfigurationStatusCode = &se8h8
+
+var RandomCutForestConfiguration = &sFdeW
+var RandomCutForestConfiguration_query = &s7B7m
+var RandomCutForestConfiguration_shingleSize = &sbPO0
+var RandomCutForestConfiguration_sampleSize = &sTRb0
+var RandomCutForestConfiguration_ignoreNearExpectedFromAbove = &sKmfi
+var RandomCutForestConfiguration_ignoreNearExpectedFromBelow = &sop7l
+
+var _RandomCutForestQuery = &s5Ykz
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var RoleConfiguration = &sO1Q7
+var RoleConfiguration_sourceRoleArn = &szHTn
+var RoleConfiguration_targetRoleArn = &smyGC
+
+var _RuleGroupsNamespaceArn = &s1T37
+
+var _RuleGroupsNamespaceData = &su8P9
+
+var RuleGroupsNamespaceDescription = &s4Cnr
+var RuleGroupsNamespaceDescription_arn = &s6bbo
+var RuleGroupsNamespaceDescription_name = &swFSo
+var RuleGroupsNamespaceDescription_status = &sI4x9
+var RuleGroupsNamespaceDescription_data = &s5d2y
+var RuleGroupsNamespaceDescription_createdAt = &sVy7b
+var RuleGroupsNamespaceDescription_modifiedAt = &sLXeV
+var RuleGroupsNamespaceDescription_tags = &sr6xr
+
+var _RuleGroupsNamespaceName = &s3p9I
+
+var RuleGroupsNamespaceStatus = &sCSEF
+var RuleGroupsNamespaceStatus_statusCode = &sBqnE
+var RuleGroupsNamespaceStatus_statusReason = &s2uMc
+
+var _RuleGroupsNamespaceStatusCode = &sqE5K
+
+var RuleGroupsNamespaceSummary = &sG3eD
+var RuleGroupsNamespaceSummary_arn = &saQ9e
+var RuleGroupsNamespaceSummary_name = &sx1Tm
+var RuleGroupsNamespaceSummary_status = &ssKCh
+var RuleGroupsNamespaceSummary_createdAt = &smY3T
+var RuleGroupsNamespaceSummary_modifiedAt = &s2n4p
+var RuleGroupsNamespaceSummary_tags = &sDZzu
+
+var _RuleGroupsNamespaceSummaryList = &squ69
+var _RuleGroupsNamespaceSummaryList_member = &sBNRf
+
+var ScrapeConfiguration = &sED1G
+var ScrapeConfiguration_configurationBlob = &sj49A
+
+var _ScraperAlias = &s3xwu
+
+var _ScraperArn = &stXgw
+
+var ScraperComponent = &sNAb9
+var ScraperComponent_type = &sWJCK
+var ScraperComponent_config = &syvKc
+
+var _ScraperComponents = &sUYGY
+var _ScraperComponents_member = &sUOIu
+
+var _ScraperComponentType = &se2JP
+
+var ScraperDescription = &s2AMg
+var ScraperDescription_alias = &sGgVw
+var ScraperDescription_scraperId = &s3gY7
+var ScraperDescription_arn = &sMMzE
+var ScraperDescription_roleArn = &s1Efm
+var ScraperDescription_status = &smHMR
+var ScraperDescription_createdAt = &saJ9X
+var ScraperDescription_lastModifiedAt = &sRLAy
+var ScraperDescription_tags = &syZGd
+var ScraperDescription_statusReason = &smeJO
+var ScraperDescription_scrapeConfiguration = &srkFX
+var ScraperDescription_source = &szGDg
+var ScraperDescription_destination = &sqB1T
+var ScraperDescription_roleConfiguration = &sWOzB
+var ScraperDescription_exporters = &s0FWx
+
+var _ScraperFilters = &sxs91
+var _ScraperFilters_key = &sE420
+var _ScraperFilters_value = &sOsKn
+
+var _ScraperId = &sn4Gn
+
+var ScraperLoggingConfigurationStatus = &sqTro
+var ScraperLoggingConfigurationStatus_statusCode = &si5J6
+var ScraperLoggingConfigurationStatus_statusReason = &sZl8H
+
+var _ScraperLoggingConfigurationStatusCode = &spzm6
+
+var ScraperLoggingDestination = &s1FJW
+var ScraperLoggingDestination_cloudWatchLogs = &sCZAP
+
+var ScraperStatus = &s4QCa
+var ScraperStatus_statusCode = &swU59
+
+var _ScraperStatusCode = &szBst
+
+var ScraperSummary = &sBE1Y
+var ScraperSummary_alias = &snFpe
+var ScraperSummary_scraperId = &sw0lA
+var ScraperSummary_arn = &sgxkX
+var ScraperSummary_roleArn = &sy423
+var ScraperSummary_status = &s6gr1
+var ScraperSummary_createdAt = &sFtAw
+var ScraperSummary_lastModifiedAt = &szI4F
+var ScraperSummary_tags = &sczr3
+var ScraperSummary_statusReason = &s6FVV
+var ScraperSummary_source = &s5VPX
+var ScraperSummary_destination = &s2A1Z
+var ScraperSummary_roleConfiguration = &sRxOS
+var ScraperSummary_exporters = &sA1sl
+
+var _ScraperSummaryList = &s19ZY
+var _ScraperSummaryList_member = &sd9Fm
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var Source = &sGj5T
+var Source_eksConfiguration = &s6hOd
+var Source_vpcConfiguration = &smmiJ
+
+var _StatusReason = &sFQg1
+
+var _StringMap = &s5fqj
+var _StringMap_key = &sitSt
+var _StringMap_value = &sSF18
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _Uri = &s2NH3
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionReason = &sRTRn
+
+var VpcConfiguration = &sMaPT
+var VpcConfiguration_securityGroupIds = &smEcc
+var VpcConfiguration_subnetIds = &sxgzs
+
+var _WorkspaceAlias = &se5xF
+
+var _WorkspaceArn = &sppa8
+
+var WorkspaceConfigurationDescription = &svqjW
+var WorkspaceConfigurationDescription_status = &s370l
+var WorkspaceConfigurationDescription_limitsPerLabelSet = &sCF69
+var WorkspaceConfigurationDescription_retentionPeriodInDays = &stHzM
+var WorkspaceConfigurationDescription_outOfOrderTimeWindowInSeconds = &sBnu6
+var WorkspaceConfigurationDescription_ruleQueryOffsetInSeconds = &s4Lqc
+
+var WorkspaceConfigurationStatus = &s2bmH
+var WorkspaceConfigurationStatus_statusCode = &sIzR6
+var WorkspaceConfigurationStatus_statusReason = &sTOip
+
+var _WorkspaceConfigurationStatusCode = &sKLaO
+
+var WorkspaceDescription = &sEGXj
+var WorkspaceDescription_workspaceId = &sJvQN
+var WorkspaceDescription_alias = &sEiWJ
+var WorkspaceDescription_arn = &ssyM8
+var WorkspaceDescription_status = &s1T78
+var WorkspaceDescription_prometheusEndpoint = &sYNTY
+var WorkspaceDescription_createdAt = &siKpF
+var WorkspaceDescription_tags = &s52GJ
+var WorkspaceDescription_kmsKeyArn = &srrCX
+
+var _WorkspaceId = &sL8d3
+
+var _WorkspacePolicyStatusCode = &s58qq
+
+var WorkspaceStatus = &seUx6
+var WorkspaceStatus_statusCode = &sgeS3
+
+var _WorkspaceStatusCode = &s86Hn
+
+var WorkspaceSummary = &sZVbg
+var WorkspaceSummary_workspaceId = &sRV7a
+var WorkspaceSummary_alias = &sLtoK
+var WorkspaceSummary_arn = &su77j
+var WorkspaceSummary_status = &s0czi
+var WorkspaceSummary_createdAt = &si0gU
+var WorkspaceSummary_tags = &sLMM7
+var WorkspaceSummary_kmsKeyArn = &sQ1bh
+
+var _WorkspaceSummaryList = &stXzG
+var _WorkspaceSummaryList_member = &sRlI3
+
+var CreateAlertManagerDefinitionRequest = &sTbrF
+var CreateAlertManagerDefinitionRequest_workspaceId = &sNIVD
+var CreateAlertManagerDefinitionRequest_data = &s0Wxv
+var CreateAlertManagerDefinitionRequest_clientToken = &sw3kT
+
+var CreateAlertManagerDefinitionResponse = &seNCN
+var CreateAlertManagerDefinitionResponse_status = &sG9aK
+
+var CreateAnomalyDetectorRequest = &slMSN
+var CreateAnomalyDetectorRequest_workspaceId = &sadBZ
+var CreateAnomalyDetectorRequest_alias = &sqIHq
+var CreateAnomalyDetectorRequest_evaluationIntervalInSeconds = &sch5l
+var CreateAnomalyDetectorRequest_missingDataAction = &sqKCY
+var CreateAnomalyDetectorRequest_configuration = &sCYJN
+var CreateAnomalyDetectorRequest_labels = &sVFA7
+var CreateAnomalyDetectorRequest_clientToken = &sruIv
+var CreateAnomalyDetectorRequest_tags = &sDNrd
+
+var CreateAnomalyDetectorResponse = &sdf4h
+var CreateAnomalyDetectorResponse_anomalyDetectorId = &sllHG
+var CreateAnomalyDetectorResponse_arn = &sJchw
+var CreateAnomalyDetectorResponse_status = &s2Nan
+var CreateAnomalyDetectorResponse_tags = &sVCWz
+
+var CreateLoggingConfigurationRequest = &sYsAa
+var CreateLoggingConfigurationRequest_workspaceId = &soXbh
+var CreateLoggingConfigurationRequest_logGroupArn = &sqvXl
+var CreateLoggingConfigurationRequest_clientToken = &sqlrU
+
+var CreateLoggingConfigurationResponse = &sv47E
+var CreateLoggingConfigurationResponse_status = &shbBR
+
+var CreateQueryLoggingConfigurationRequest = &syzqc
+var CreateQueryLoggingConfigurationRequest_workspaceId = &s1pGZ
+var CreateQueryLoggingConfigurationRequest_destinations = &sBvYY
+var CreateQueryLoggingConfigurationRequest_clientToken = &sVM6c
+
+var CreateQueryLoggingConfigurationResponse = &sG2vJ
+var CreateQueryLoggingConfigurationResponse_status = &st1MR
+
+var CreateRuleGroupsNamespaceRequest = &sF5TN
+var CreateRuleGroupsNamespaceRequest_workspaceId = &srCkn
+var CreateRuleGroupsNamespaceRequest_name = &sd60D
+var CreateRuleGroupsNamespaceRequest_data = &sCcug
+var CreateRuleGroupsNamespaceRequest_clientToken = &svZZG
+var CreateRuleGroupsNamespaceRequest_tags = &sPR0c
+
+var CreateRuleGroupsNamespaceResponse = &sXVuQ
+var CreateRuleGroupsNamespaceResponse_name = &sRobB
+var CreateRuleGroupsNamespaceResponse_arn = &sPyOe
+var CreateRuleGroupsNamespaceResponse_status = &sWPfs
+var CreateRuleGroupsNamespaceResponse_tags = &s57A1
+
+var CreateScraperRequest = &s1N7y
+var CreateScraperRequest_alias = &sQO0N
+var CreateScraperRequest_scrapeConfiguration = &sWLxj
+var CreateScraperRequest_source = &sbkTs
+var CreateScraperRequest_destination = &sgGbe
+var CreateScraperRequest_roleConfiguration = &sROln
+var CreateScraperRequest_clientToken = &suwyU
+var CreateScraperRequest_tags = &sq9lq
+var CreateScraperRequest_exporters = &s8U9p
+
+var CreateScraperResponse = &sCphl
+var CreateScraperResponse_scraperId = &sLcX8
+var CreateScraperResponse_arn = &sKq8e
+var CreateScraperResponse_status = &skcNU
+var CreateScraperResponse_tags = &svecX
+
+var CreateWorkspaceRequest = &syDSc
+var CreateWorkspaceRequest_alias = &sYlXM
+var CreateWorkspaceRequest_clientToken = &sRjXe
+var CreateWorkspaceRequest_tags = &saym4
+var CreateWorkspaceRequest_kmsKeyArn = &s4vsd
+
+var CreateWorkspaceResponse = &sBqUB
+var CreateWorkspaceResponse_workspaceId = &sLKy9
+var CreateWorkspaceResponse_arn = &sL2zb
+var CreateWorkspaceResponse_status = &szgP0
+var CreateWorkspaceResponse_tags = &s9NBE
+var CreateWorkspaceResponse_kmsKeyArn = &sdiuO
+
+var DeleteAlertManagerDefinitionRequest = &sZOtr
+var DeleteAlertManagerDefinitionRequest_workspaceId = &shkXr
+var DeleteAlertManagerDefinitionRequest_clientToken = &s3hiZ
+
+var DeleteAnomalyDetectorRequest = &s02Yz
+var DeleteAnomalyDetectorRequest_workspaceId = &sDjlf
+var DeleteAnomalyDetectorRequest_anomalyDetectorId = &sO8IW
+var DeleteAnomalyDetectorRequest_clientToken = &sWmdL
+
+var DeleteLoggingConfigurationRequest = &ss5s6
+var DeleteLoggingConfigurationRequest_workspaceId = &sBEYn
+var DeleteLoggingConfigurationRequest_clientToken = &sjLAD
+
+var DeleteQueryLoggingConfigurationRequest = &seSTO
+var DeleteQueryLoggingConfigurationRequest_workspaceId = &sjE8J
+var DeleteQueryLoggingConfigurationRequest_clientToken = &siXql
+
+var DeleteResourcePolicyRequest = &sgsIJ
+var DeleteResourcePolicyRequest_workspaceId = &sNq1n
+var DeleteResourcePolicyRequest_clientToken = &sWgMw
+var DeleteResourcePolicyRequest_revisionId = &sOG1C
+
+var DeleteRuleGroupsNamespaceRequest = &sk4S6
+var DeleteRuleGroupsNamespaceRequest_workspaceId = &sEumn
+var DeleteRuleGroupsNamespaceRequest_name = &sUDyb
+var DeleteRuleGroupsNamespaceRequest_clientToken = &suLKi
+
+var DeleteScraperRequest = &srkJd
+var DeleteScraperRequest_scraperId = &sJzqb
+var DeleteScraperRequest_clientToken = &s9nMj
+
+var DeleteScraperLoggingConfigurationRequest = &strvK
+var DeleteScraperLoggingConfigurationRequest_scraperId = &sbeEx
+var DeleteScraperLoggingConfigurationRequest_clientToken = &spHjT
+
+var DeleteScraperResponse = &sENvW
+var DeleteScraperResponse_scraperId = &skcmL
+var DeleteScraperResponse_status = &s3tkj
+
+var DeleteWorkspaceRequest = &sDISc
+var DeleteWorkspaceRequest_workspaceId = &skrJN
+var DeleteWorkspaceRequest_clientToken = &soMFW
+
+var DescribeAlertManagerDefinitionRequest = &s06JC
+var DescribeAlertManagerDefinitionRequest_workspaceId = &swvVl
+
+var DescribeAlertManagerDefinitionResponse = &s5OF2
+var DescribeAlertManagerDefinitionResponse_alertManagerDefinition = &saLO8
+
+var DescribeAnomalyDetectorRequest = &spC9F
+var DescribeAnomalyDetectorRequest_workspaceId = &sVUhm
+var DescribeAnomalyDetectorRequest_anomalyDetectorId = &sAbKa
+
+var DescribeAnomalyDetectorResponse = &saXsL
+var DescribeAnomalyDetectorResponse_anomalyDetector = &s5ozv
+
+var DescribeLoggingConfigurationRequest = &sF1um
+var DescribeLoggingConfigurationRequest_workspaceId = &sSbtF
+
+var DescribeLoggingConfigurationResponse = &su9sW
+var DescribeLoggingConfigurationResponse_loggingConfiguration = &sF9KQ
+
+var DescribeQueryLoggingConfigurationRequest = &sgnGb
+var DescribeQueryLoggingConfigurationRequest_workspaceId = &sgTk0
+
+var DescribeQueryLoggingConfigurationResponse = &si7Nq
+var DescribeQueryLoggingConfigurationResponse_queryLoggingConfiguration = &sS9Dy
+
+var DescribeResourcePolicyRequest = &s9o0J
+var DescribeResourcePolicyRequest_workspaceId = &sm7je
+
+var DescribeResourcePolicyResponse = &sZtWV
+var DescribeResourcePolicyResponse_policyDocument = &sWcAQ
+var DescribeResourcePolicyResponse_policyStatus = &skBiu
+var DescribeResourcePolicyResponse_revisionId = &s2dvP
+
+var DescribeRuleGroupsNamespaceRequest = &sWWy0
+var DescribeRuleGroupsNamespaceRequest_workspaceId = &sk1yD
+var DescribeRuleGroupsNamespaceRequest_name = &ssdXn
+
+var DescribeRuleGroupsNamespaceResponse = &sFIHX
+var DescribeRuleGroupsNamespaceResponse_ruleGroupsNamespace = &slInA
+
+var DescribeScraperRequest = &sUcrt
+var DescribeScraperRequest_scraperId = &s9whb
+
+var DescribeScraperLoggingConfigurationRequest = &sKF7t
+var DescribeScraperLoggingConfigurationRequest_scraperId = &sHsCM
+
+var DescribeScraperLoggingConfigurationResponse = &sXjEd
+var DescribeScraperLoggingConfigurationResponse_status = &soQjS
+var DescribeScraperLoggingConfigurationResponse_scraperId = &sCYG1
+var DescribeScraperLoggingConfigurationResponse_loggingDestination = &sc93D
+var DescribeScraperLoggingConfigurationResponse_scraperComponents = &szBZE
+var DescribeScraperLoggingConfigurationResponse_modifiedAt = &s7oEv
+
+var DescribeScraperResponse = &s5TkB
+var DescribeScraperResponse_scraper = &sLLLK
+
+var DescribeWorkspaceConfigurationRequest = &sFKFs
+var DescribeWorkspaceConfigurationRequest_workspaceId = &segm3
+
+var DescribeWorkspaceConfigurationResponse = &sADas
+var DescribeWorkspaceConfigurationResponse_workspaceConfiguration = &syN3Z
+
+var DescribeWorkspaceRequest = &s9SJK
+var DescribeWorkspaceRequest_workspaceId = &sU6Iu
+
+var DescribeWorkspaceResponse = &sIlpI
+var DescribeWorkspaceResponse_workspace = &sXSIM
+
+var GetDefaultScraperConfigurationRequest = &sVRWl
+
+var GetDefaultScraperConfigurationResponse = &sjdxE
+var GetDefaultScraperConfigurationResponse_configuration = &sHPXG
+
+var ListAnomalyDetectorsRequest = &sirhG
+var ListAnomalyDetectorsRequest_workspaceId = &stVmO
+var ListAnomalyDetectorsRequest_alias = &s4PDI
+var ListAnomalyDetectorsRequest_maxResults = &slb4u
+var ListAnomalyDetectorsRequest_nextToken = &sJTF8
+
+var ListAnomalyDetectorsResponse = &sw1yW
+var ListAnomalyDetectorsResponse_anomalyDetectors = &sOr61
+var ListAnomalyDetectorsResponse_nextToken = &sFhfi
+
+var ListRuleGroupsNamespacesRequest = &szqVn
+var ListRuleGroupsNamespacesRequest_workspaceId = &s8EAT
+var ListRuleGroupsNamespacesRequest_name = &sRgtw
+var ListRuleGroupsNamespacesRequest_nextToken = &s3rco
+var ListRuleGroupsNamespacesRequest_maxResults = &sDQbe
+
+var ListRuleGroupsNamespacesResponse = &soMnj
+var ListRuleGroupsNamespacesResponse_ruleGroupsNamespaces = &sXdTC
+var ListRuleGroupsNamespacesResponse_nextToken = &sfz5D
+
+var ListScrapersRequest = &scgzM
+var ListScrapersRequest_filters = &srtIm
+var ListScrapersRequest_nextToken = &sRvG3
+var ListScrapersRequest_maxResults = &smsjd
+
+var ListScrapersResponse = &sn9zy
+var ListScrapersResponse_scrapers = &stRYc
+var ListScrapersResponse_nextToken = &sgeQJ
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListWorkspacesRequest = &sm7Fb
+var ListWorkspacesRequest_nextToken = &sUU31
+var ListWorkspacesRequest_alias = &s9Apq
+var ListWorkspacesRequest_maxResults = &sAyfc
+
+var ListWorkspacesResponse = &s7cXO
+var ListWorkspacesResponse_workspaces = &san33
+var ListWorkspacesResponse_nextToken = &s9KIi
+
+var PutAlertManagerDefinitionRequest = &sXYQM
+var PutAlertManagerDefinitionRequest_workspaceId = &sn0Xz
+var PutAlertManagerDefinitionRequest_data = &sCPTW
+var PutAlertManagerDefinitionRequest_clientToken = &sOGOO
+
+var PutAlertManagerDefinitionResponse = &sdGvO
+var PutAlertManagerDefinitionResponse_status = &sNY9V
+
+var PutAnomalyDetectorRequest = &sJXnv
+var PutAnomalyDetectorRequest_workspaceId = &stBuK
+var PutAnomalyDetectorRequest_anomalyDetectorId = &sF6Gp
+var PutAnomalyDetectorRequest_evaluationIntervalInSeconds = &sdR1g
+var PutAnomalyDetectorRequest_missingDataAction = &sFn07
+var PutAnomalyDetectorRequest_configuration = &sOz7T
+var PutAnomalyDetectorRequest_labels = &snpso
+var PutAnomalyDetectorRequest_clientToken = &sb8wg
+
+var PutAnomalyDetectorResponse = &skACb
+var PutAnomalyDetectorResponse_anomalyDetectorId = &sS6Cl
+var PutAnomalyDetectorResponse_arn = &sM9wO
+var PutAnomalyDetectorResponse_status = &s7RGk
+var PutAnomalyDetectorResponse_tags = &spxAv
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_workspaceId = &sunWc
+var PutResourcePolicyRequest_policyDocument = &s5tq3
+var PutResourcePolicyRequest_clientToken = &sGogi
+var PutResourcePolicyRequest_revisionId = &sw0JH
+
+var PutResourcePolicyResponse = &sV188
+var PutResourcePolicyResponse_policyStatus = &sh1La
+var PutResourcePolicyResponse_revisionId = &sdJRG
+
+var PutRuleGroupsNamespaceRequest = &sORLO
+var PutRuleGroupsNamespaceRequest_workspaceId = &s6PpD
+var PutRuleGroupsNamespaceRequest_name = &sk6lP
+var PutRuleGroupsNamespaceRequest_data = &s5CYk
+var PutRuleGroupsNamespaceRequest_clientToken = &smCBJ
+
+var PutRuleGroupsNamespaceResponse = &slcYy
+var PutRuleGroupsNamespaceResponse_name = &sdg0S
+var PutRuleGroupsNamespaceResponse_arn = &siWQc
+var PutRuleGroupsNamespaceResponse_status = &sYcVp
+var PutRuleGroupsNamespaceResponse_tags = &sICrV
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateLoggingConfigurationRequest = &sXpCY
+var UpdateLoggingConfigurationRequest_workspaceId = &sB6DL
+var UpdateLoggingConfigurationRequest_logGroupArn = &sc3IN
+var UpdateLoggingConfigurationRequest_clientToken = &sAhuY
+
+var UpdateLoggingConfigurationResponse = &sB3fz
+var UpdateLoggingConfigurationResponse_status = &sAqCu
+
+var UpdateQueryLoggingConfigurationRequest = &sUB2s
+var UpdateQueryLoggingConfigurationRequest_workspaceId = &spaR1
+var UpdateQueryLoggingConfigurationRequest_destinations = &sHdtZ
+var UpdateQueryLoggingConfigurationRequest_clientToken = &saD4A
+
+var UpdateQueryLoggingConfigurationResponse = &sQ8nq
+var UpdateQueryLoggingConfigurationResponse_status = &sRFQz
+
+var UpdateScraperRequest = &sn9IR
+var UpdateScraperRequest_scraperId = &sApQs
+var UpdateScraperRequest_alias = &seh60
+var UpdateScraperRequest_scrapeConfiguration = &syAof
+var UpdateScraperRequest_destination = &si8ey
+var UpdateScraperRequest_roleConfiguration = &svYbu
+var UpdateScraperRequest_clientToken = &sCCfV
+var UpdateScraperRequest_exporters = &sMHmf
+
+var UpdateScraperLoggingConfigurationRequest = &sv6jU
+var UpdateScraperLoggingConfigurationRequest_scraperId = &sdyZW
+var UpdateScraperLoggingConfigurationRequest_loggingDestination = &sztTg
+var UpdateScraperLoggingConfigurationRequest_scraperComponents = &s6bZH
+
+var UpdateScraperLoggingConfigurationResponse = &sxVjK
+var UpdateScraperLoggingConfigurationResponse_status = &sVbnc
+
+var UpdateScraperResponse = &s2hYW
+var UpdateScraperResponse_scraperId = &sN8Tv
+var UpdateScraperResponse_arn = &sin3P
+var UpdateScraperResponse_status = &sCfp4
+var UpdateScraperResponse_tags = &scG2A
+
+var UpdateWorkspaceAliasRequest = &sH83S
+var UpdateWorkspaceAliasRequest_workspaceId = &sSkre
+var UpdateWorkspaceAliasRequest_alias = &saS3e
+var UpdateWorkspaceAliasRequest_clientToken = &sx3ag
+
+var UpdateWorkspaceConfigurationRequest = &sLta4
+var UpdateWorkspaceConfigurationRequest_workspaceId = &spFkR
+var UpdateWorkspaceConfigurationRequest_clientToken = &sl5zT
+var UpdateWorkspaceConfigurationRequest_limitsPerLabelSet = &szhwn
+var UpdateWorkspaceConfigurationRequest_retentionPeriodInDays = &sar72
+var UpdateWorkspaceConfigurationRequest_outOfOrderTimeWindowInSeconds = &sQhl2
+var UpdateWorkspaceConfigurationRequest_ruleQueryOffsetInSeconds = &sK1cy
+
+var UpdateWorkspaceConfigurationResponse = &sEkeg
+var UpdateWorkspaceConfigurationResponse_status = &sWBw3
+
+var AmazonPrometheusService = &smithy.ServiceSchema{Schema: &stVWd, Version: "2020-08-01"}

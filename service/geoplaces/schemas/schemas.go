@@ -7,3188 +7,2574 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAutocomplete                                                   smithy.SchemaExtensions
-	eGeocode                                                        smithy.SchemaExtensions
-	eGetPlace                                                       smithy.SchemaExtensions
-	eReverseGeocode                                                 smithy.SchemaExtensions
-	eSearchNearby                                                   smithy.SchemaExtensions
-	eSearchText                                                     smithy.SchemaExtensions
-	eSuggest                                                        smithy.SchemaExtensions
-	e_PlacesService                                                 smithy.SchemaExtensions
-	eAccessDeniedException                                          smithy.SchemaExtensions
-	eAccessDeniedException_Message                                  smithy.SchemaExtensions
-	eAccessPoint                                                    smithy.SchemaExtensions
-	eAccessPoint_Position                                           smithy.SchemaExtensions
-	eAccessPoint_Type                                               smithy.SchemaExtensions
-	eAccessPoint_Primary                                            smithy.SchemaExtensions
-	eAccessPoint_Label                                              smithy.SchemaExtensions
-	e_AccessPointList                                               smithy.SchemaExtensions
-	e_AccessPointList_member                                        smithy.SchemaExtensions
-	eAccessPointType                                                smithy.SchemaExtensions
-	eAccessPointType_DELIVERY                                       smithy.SchemaExtensions
-	eAccessPointType_EMERGENCY                                      smithy.SchemaExtensions
-	eAccessPointType_ENTRANCE                                       smithy.SchemaExtensions
-	eAccessPointType_LOADING                                        smithy.SchemaExtensions
-	eAccessPointType_OTHER                                          smithy.SchemaExtensions
-	eAccessPointType_PARKING                                        smithy.SchemaExtensions
-	eAccessPointType_TAXI                                           smithy.SchemaExtensions
-	eAccessRestriction                                              smithy.SchemaExtensions
-	eAccessRestriction_Restricted                                   smithy.SchemaExtensions
-	eAccessRestriction_Categories                                   smithy.SchemaExtensions
-	e_AccessRestrictionList                                         smithy.SchemaExtensions
-	e_AccessRestrictionList_member                                  smithy.SchemaExtensions
-	eAddress                                                        smithy.SchemaExtensions
-	eAddress_Label                                                  smithy.SchemaExtensions
-	eAddress_Country                                                smithy.SchemaExtensions
-	eAddress_Region                                                 smithy.SchemaExtensions
-	eAddress_SubRegion                                              smithy.SchemaExtensions
-	eAddress_Locality                                               smithy.SchemaExtensions
-	eAddress_District                                               smithy.SchemaExtensions
-	eAddress_SubDistrict                                            smithy.SchemaExtensions
-	eAddress_PostalCode                                             smithy.SchemaExtensions
-	eAddress_Block                                                  smithy.SchemaExtensions
-	eAddress_SubBlock                                               smithy.SchemaExtensions
-	eAddress_Intersection                                           smithy.SchemaExtensions
-	eAddress_Street                                                 smithy.SchemaExtensions
-	eAddress_StreetComponents                                       smithy.SchemaExtensions
-	eAddress_AddressNumber                                          smithy.SchemaExtensions
-	eAddress_Building                                               smithy.SchemaExtensions
-	eAddress_SecondaryAddressComponents                             smithy.SchemaExtensions
-	eAddressComponentMatchScores                                    smithy.SchemaExtensions
-	eAddressComponentMatchScores_Country                            smithy.SchemaExtensions
-	eAddressComponentMatchScores_Region                             smithy.SchemaExtensions
-	eAddressComponentMatchScores_SubRegion                          smithy.SchemaExtensions
-	eAddressComponentMatchScores_Locality                           smithy.SchemaExtensions
-	eAddressComponentMatchScores_District                           smithy.SchemaExtensions
-	eAddressComponentMatchScores_SubDistrict                        smithy.SchemaExtensions
-	eAddressComponentMatchScores_PostalCode                         smithy.SchemaExtensions
-	eAddressComponentMatchScores_Block                              smithy.SchemaExtensions
-	eAddressComponentMatchScores_SubBlock                           smithy.SchemaExtensions
-	eAddressComponentMatchScores_Intersection                       smithy.SchemaExtensions
-	eAddressComponentMatchScores_AddressNumber                      smithy.SchemaExtensions
-	eAddressComponentMatchScores_Building                           smithy.SchemaExtensions
-	eAddressComponentMatchScores_SecondaryAddressComponents         smithy.SchemaExtensions
-	eAddressComponentPhonemes                                       smithy.SchemaExtensions
-	eAddressComponentPhonemes_Country                               smithy.SchemaExtensions
-	eAddressComponentPhonemes_Region                                smithy.SchemaExtensions
-	eAddressComponentPhonemes_SubRegion                             smithy.SchemaExtensions
-	eAddressComponentPhonemes_Locality                              smithy.SchemaExtensions
-	eAddressComponentPhonemes_District                              smithy.SchemaExtensions
-	eAddressComponentPhonemes_SubDistrict                           smithy.SchemaExtensions
-	eAddressComponentPhonemes_Block                                 smithy.SchemaExtensions
-	eAddressComponentPhonemes_SubBlock                              smithy.SchemaExtensions
-	eAddressComponentPhonemes_Street                                smithy.SchemaExtensions
-	eAddressTranslationComponent                                    smithy.SchemaExtensions
-	eAddressTranslationComponent_DISTRICT                           smithy.SchemaExtensions
-	eAddressTranslationComponent_LOCALITY                           smithy.SchemaExtensions
-	eAddressTranslationComponent_REGION                             smithy.SchemaExtensions
-	eAddressTranslationComponent_SUB_REGION                         smithy.SchemaExtensions
-	e_AddressTranslationComponentList                               smithy.SchemaExtensions
-	e_AddressTranslationComponentList_member                        smithy.SchemaExtensions
-	eAdminNames                                                     smithy.SchemaExtensions
-	eAdminNames_Names                                               smithy.SchemaExtensions
-	eAdminNames_Preference                                          smithy.SchemaExtensions
-	e_AdminNamesList                                                smithy.SchemaExtensions
-	e_AdminNamesList_member                                         smithy.SchemaExtensions
-	eAdminNamesPreference                                           smithy.SchemaExtensions
-	eAdminNamesPreference_ALTERNATIVE                               smithy.SchemaExtensions
-	eAdminNamesPreference_PRIMARY                                   smithy.SchemaExtensions
-	e_ApiKey                                                        smithy.SchemaExtensions
-	eAutocompleteAdditionalFeature                                  smithy.SchemaExtensions
-	eAutocompleteAdditionalFeature_CORE                             smithy.SchemaExtensions
-	e_AutocompleteAdditionalFeatureList                             smithy.SchemaExtensions
-	e_AutocompleteAdditionalFeatureList_member                      smithy.SchemaExtensions
-	eAutocompleteAddressHighlights                                  smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_Label                            smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_Country                          smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_Region                           smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_SubRegion                        smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_Locality                         smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_District                         smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_SubDistrict                      smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_Street                           smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_Block                            smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_SubBlock                         smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_Intersection                     smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_PostalCode                       smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_AddressNumber                    smithy.SchemaExtensions
-	eAutocompleteAddressHighlights_Building                         smithy.SchemaExtensions
-	eAutocompleteFilter                                             smithy.SchemaExtensions
-	eAutocompleteFilter_BoundingBox                                 smithy.SchemaExtensions
-	eAutocompleteFilter_Circle                                      smithy.SchemaExtensions
-	eAutocompleteFilter_IncludeCountries                            smithy.SchemaExtensions
-	eAutocompleteFilter_IncludePlaceTypes                           smithy.SchemaExtensions
-	eAutocompleteFilterPlaceType                                    smithy.SchemaExtensions
-	eAutocompleteFilterPlaceType_LOCALITY                           smithy.SchemaExtensions
-	eAutocompleteFilterPlaceType_POSTAL_CODE                        smithy.SchemaExtensions
-	eAutocompleteFilterPlaceType_STREET                             smithy.SchemaExtensions
-	eAutocompleteFilterPlaceType_INTERSECTION                       smithy.SchemaExtensions
-	eAutocompleteFilterPlaceType_POINT_ADDRESS                      smithy.SchemaExtensions
-	eAutocompleteFilterPlaceType_INTERPOLATED_ADDRESS               smithy.SchemaExtensions
-	eAutocompleteFilterPlaceType_COUNTRY                            smithy.SchemaExtensions
-	eAutocompleteFilterPlaceType_REGION                             smithy.SchemaExtensions
-	e_AutocompleteFilterPlaceTypeList                               smithy.SchemaExtensions
-	e_AutocompleteFilterPlaceTypeList_member                        smithy.SchemaExtensions
-	eAutocompleteHighlights                                         smithy.SchemaExtensions
-	eAutocompleteHighlights_Title                                   smithy.SchemaExtensions
-	eAutocompleteHighlights_Address                                 smithy.SchemaExtensions
-	eAutocompleteIntendedUse                                        smithy.SchemaExtensions
-	eAutocompleteIntendedUse_SINGLE_USE                             smithy.SchemaExtensions
-	eAutocompleteResultItem                                         smithy.SchemaExtensions
-	eAutocompleteResultItem_PlaceId                                 smithy.SchemaExtensions
-	eAutocompleteResultItem_PlaceType                               smithy.SchemaExtensions
-	eAutocompleteResultItem_Title                                   smithy.SchemaExtensions
-	eAutocompleteResultItem_Address                                 smithy.SchemaExtensions
-	eAutocompleteResultItem_Distance                                smithy.SchemaExtensions
-	eAutocompleteResultItem_Language                                smithy.SchemaExtensions
-	eAutocompleteResultItem_PoliticalView                           smithy.SchemaExtensions
-	eAutocompleteResultItem_Highlights                              smithy.SchemaExtensions
-	eAutocompleteResultItem_EstimatedPointAddress                   smithy.SchemaExtensions
-	e_AutocompleteResultItemList                                    smithy.SchemaExtensions
-	e_AutocompleteResultItemList_member                             smithy.SchemaExtensions
-	e_BoundingBox                                                   smithy.SchemaExtensions
-	e_BoundingBox_member                                            smithy.SchemaExtensions
-	eBusinessChain                                                  smithy.SchemaExtensions
-	eBusinessChain_Name                                             smithy.SchemaExtensions
-	eBusinessChain_Id                                               smithy.SchemaExtensions
-	e_BusinessChainList                                             smithy.SchemaExtensions
-	e_BusinessChainList_member                                      smithy.SchemaExtensions
-	eCategory                                                       smithy.SchemaExtensions
-	eCategory_Id                                                    smithy.SchemaExtensions
-	eCategory_Name                                                  smithy.SchemaExtensions
-	eCategory_LocalizedName                                         smithy.SchemaExtensions
-	eCategory_Primary                                               smithy.SchemaExtensions
-	e_CategoryList                                                  smithy.SchemaExtensions
-	e_CategoryList_member                                           smithy.SchemaExtensions
-	eComponentMatchScores                                           smithy.SchemaExtensions
-	eComponentMatchScores_Title                                     smithy.SchemaExtensions
-	eComponentMatchScores_Address                                   smithy.SchemaExtensions
-	eContactDetails                                                 smithy.SchemaExtensions
-	eContactDetails_Label                                           smithy.SchemaExtensions
-	eContactDetails_Value                                           smithy.SchemaExtensions
-	eContactDetails_Categories                                      smithy.SchemaExtensions
-	e_ContactDetailsList                                            smithy.SchemaExtensions
-	e_ContactDetailsList_member                                     smithy.SchemaExtensions
-	eContacts                                                       smithy.SchemaExtensions
-	eContacts_Phones                                                smithy.SchemaExtensions
-	eContacts_Faxes                                                 smithy.SchemaExtensions
-	eContacts_Websites                                              smithy.SchemaExtensions
-	eContacts_Emails                                                smithy.SchemaExtensions
-	eCountry                                                        smithy.SchemaExtensions
-	eCountry_Code2                                                  smithy.SchemaExtensions
-	eCountry_Code3                                                  smithy.SchemaExtensions
-	eCountry_Name                                                   smithy.SchemaExtensions
-	e_CountryCode                                                   smithy.SchemaExtensions
-	e_CountryCode2                                                  smithy.SchemaExtensions
-	e_CountryCode3                                                  smithy.SchemaExtensions
-	e_CountryCodeList                                               smithy.SchemaExtensions
-	e_CountryCodeList_member                                        smithy.SchemaExtensions
-	eCountryHighlights                                              smithy.SchemaExtensions
-	eCountryHighlights_Code                                         smithy.SchemaExtensions
-	eCountryHighlights_Name                                         smithy.SchemaExtensions
-	eCrossReference                                                 smithy.SchemaExtensions
-	eCrossReference_Source                                          smithy.SchemaExtensions
-	eCrossReference_SourcePlaceId                                   smithy.SchemaExtensions
-	eCrossReference_SourceCategories                                smithy.SchemaExtensions
-	e_CrossReferenceList                                            smithy.SchemaExtensions
-	e_CrossReferenceList_member                                     smithy.SchemaExtensions
-	e_DistanceMeters                                                smithy.SchemaExtensions
-	e_DurationSeconds                                               smithy.SchemaExtensions
-	e_FilterBusinessChainList                                       smithy.SchemaExtensions
-	e_FilterBusinessChainList_member                                smithy.SchemaExtensions
-	e_FilterCategoryList                                            smithy.SchemaExtensions
-	e_FilterCategoryList_member                                     smithy.SchemaExtensions
-	eFilterCircle                                                   smithy.SchemaExtensions
-	eFilterCircle_Center                                            smithy.SchemaExtensions
-	eFilterCircle_Radius                                            smithy.SchemaExtensions
-	e_FilterFoodTypeList                                            smithy.SchemaExtensions
-	e_FilterFoodTypeList_member                                     smithy.SchemaExtensions
-	eFoodType                                                       smithy.SchemaExtensions
-	eFoodType_LocalizedName                                         smithy.SchemaExtensions
-	eFoodType_Id                                                    smithy.SchemaExtensions
-	eFoodType_Primary                                               smithy.SchemaExtensions
-	e_FoodTypeList                                                  smithy.SchemaExtensions
-	e_FoodTypeList_member                                           smithy.SchemaExtensions
-	eGeocodeAdditionalFeature                                       smithy.SchemaExtensions
-	eGeocodeAdditionalFeature_TIME_ZONE                             smithy.SchemaExtensions
-	eGeocodeAdditionalFeature_ACCESS                                smithy.SchemaExtensions
-	eGeocodeAdditionalFeature_SECONDARY_ADDRESSES                   smithy.SchemaExtensions
-	eGeocodeAdditionalFeature_INTERSECTIONS                         smithy.SchemaExtensions
-	e_GeocodeAdditionalFeatureList                                  smithy.SchemaExtensions
-	e_GeocodeAdditionalFeatureList_member                           smithy.SchemaExtensions
-	eGeocodeAddressNamesMode                                        smithy.SchemaExtensions
-	eGeocodeAddressNamesMode_MATCHED                                smithy.SchemaExtensions
-	eGeocodeAddressNamesMode_ADMINISTRATIVE                         smithy.SchemaExtensions
-	eGeocodeFilter                                                  smithy.SchemaExtensions
-	eGeocodeFilter_IncludeCountries                                 smithy.SchemaExtensions
-	eGeocodeFilter_IncludePlaceTypes                                smithy.SchemaExtensions
-	eGeocodeFilterPlaceType                                         smithy.SchemaExtensions
-	eGeocodeFilterPlaceType_LOCALITY                                smithy.SchemaExtensions
-	eGeocodeFilterPlaceType_POSTAL_CODE                             smithy.SchemaExtensions
-	eGeocodeFilterPlaceType_INTERSECTION                            smithy.SchemaExtensions
-	eGeocodeFilterPlaceType_STREET                                  smithy.SchemaExtensions
-	eGeocodeFilterPlaceType_POINT_ADDRESS                           smithy.SchemaExtensions
-	eGeocodeFilterPlaceType_INTERPOLATED_ADDRESS                    smithy.SchemaExtensions
-	eGeocodeFilterPlaceType_SECONDARY_ADDRESS                       smithy.SchemaExtensions
-	eGeocodeFilterPlaceType_POINT_OF_INTEREST                       smithy.SchemaExtensions
-	eGeocodeFilterPlaceType_COUNTRY                                 smithy.SchemaExtensions
-	eGeocodeFilterPlaceType_REGION                                  smithy.SchemaExtensions
-	e_GeocodeFilterPlaceTypeList                                    smithy.SchemaExtensions
-	e_GeocodeFilterPlaceTypeList_member                             smithy.SchemaExtensions
-	eGeocodeIntendedUse                                             smithy.SchemaExtensions
-	eGeocodeIntendedUse_SINGLE_USE                                  smithy.SchemaExtensions
-	eGeocodeIntendedUse_STORAGE                                     smithy.SchemaExtensions
-	eGeocodeParsedQuery                                             smithy.SchemaExtensions
-	eGeocodeParsedQuery_Title                                       smithy.SchemaExtensions
-	eGeocodeParsedQuery_Address                                     smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents                            smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_Country                    smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_Region                     smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_SubRegion                  smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_Locality                   smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_District                   smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_SubDistrict                smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_PostalCode                 smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_Block                      smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_SubBlock                   smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_Street                     smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_AddressNumber              smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_Building                   smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_SecondaryAddressComponents smithy.SchemaExtensions
-	eGeocodeParsedQueryAddressComponents_OtherComponents            smithy.SchemaExtensions
-	eGeocodeQueryComponents                                         smithy.SchemaExtensions
-	eGeocodeQueryComponents_Country                                 smithy.SchemaExtensions
-	eGeocodeQueryComponents_Region                                  smithy.SchemaExtensions
-	eGeocodeQueryComponents_SubRegion                               smithy.SchemaExtensions
-	eGeocodeQueryComponents_Locality                                smithy.SchemaExtensions
-	eGeocodeQueryComponents_District                                smithy.SchemaExtensions
-	eGeocodeQueryComponents_Street                                  smithy.SchemaExtensions
-	eGeocodeQueryComponents_AddressNumber                           smithy.SchemaExtensions
-	eGeocodeQueryComponents_PostalCode                              smithy.SchemaExtensions
-	eGeocodeResultItem                                              smithy.SchemaExtensions
-	eGeocodeResultItem_PlaceId                                      smithy.SchemaExtensions
-	eGeocodeResultItem_PlaceType                                    smithy.SchemaExtensions
-	eGeocodeResultItem_Title                                        smithy.SchemaExtensions
-	eGeocodeResultItem_Address                                      smithy.SchemaExtensions
-	eGeocodeResultItem_AddressNumberCorrected                       smithy.SchemaExtensions
-	eGeocodeResultItem_PostalCodeDetails                            smithy.SchemaExtensions
-	eGeocodeResultItem_Position                                     smithy.SchemaExtensions
-	eGeocodeResultItem_Distance                                     smithy.SchemaExtensions
-	eGeocodeResultItem_MapView                                      smithy.SchemaExtensions
-	eGeocodeResultItem_Categories                                   smithy.SchemaExtensions
-	eGeocodeResultItem_FoodTypes                                    smithy.SchemaExtensions
-	eGeocodeResultItem_AccessPoints                                 smithy.SchemaExtensions
-	eGeocodeResultItem_TimeZone                                     smithy.SchemaExtensions
-	eGeocodeResultItem_PoliticalView                                smithy.SchemaExtensions
-	eGeocodeResultItem_MatchScores                                  smithy.SchemaExtensions
-	eGeocodeResultItem_ParsedQuery                                  smithy.SchemaExtensions
-	eGeocodeResultItem_Intersections                                smithy.SchemaExtensions
-	eGeocodeResultItem_MainAddress                                  smithy.SchemaExtensions
-	eGeocodeResultItem_SecondaryAddresses                           smithy.SchemaExtensions
-	eGeocodeResultItem_Translations                                 smithy.SchemaExtensions
-	eGeocodeResultItem_EstimatedPointAddress                        smithy.SchemaExtensions
-	e_GeocodeResultItemList                                         smithy.SchemaExtensions
-	e_GeocodeResultItemList_member                                  smithy.SchemaExtensions
-	eGetPlaceAdditionalFeature                                      smithy.SchemaExtensions
-	eGetPlaceAdditionalFeature_TIME_ZONE                            smithy.SchemaExtensions
-	eGetPlaceAdditionalFeature_PHONEMES                             smithy.SchemaExtensions
-	eGetPlaceAdditionalFeature_ACCESS                               smithy.SchemaExtensions
-	eGetPlaceAdditionalFeature_CONTACT                              smithy.SchemaExtensions
-	eGetPlaceAdditionalFeature_SECONDARY_ADDRESSES                  smithy.SchemaExtensions
-	eGetPlaceAdditionalFeature_CROSS_REFERENCES                     smithy.SchemaExtensions
-	e_GetPlaceAdditionalFeatureList                                 smithy.SchemaExtensions
-	e_GetPlaceAdditionalFeatureList_member                          smithy.SchemaExtensions
-	eGetPlaceAddressNamesMode                                       smithy.SchemaExtensions
-	eGetPlaceAddressNamesMode_ADMINISTRATIVE                        smithy.SchemaExtensions
-	eGetPlaceIntendedUse                                            smithy.SchemaExtensions
-	eGetPlaceIntendedUse_SINGLE_USE                                 smithy.SchemaExtensions
-	eGetPlaceIntendedUse_STORAGE                                    smithy.SchemaExtensions
-	e_Heading                                                       smithy.SchemaExtensions
-	eHighlight                                                      smithy.SchemaExtensions
-	eHighlight_StartIndex                                           smithy.SchemaExtensions
-	eHighlight_EndIndex                                             smithy.SchemaExtensions
-	eHighlight_Value                                                smithy.SchemaExtensions
-	e_HighlightList                                                 smithy.SchemaExtensions
-	e_HighlightList_member                                          smithy.SchemaExtensions
-	eInternalServerException                                        smithy.SchemaExtensions
-	eInternalServerException_Message                                smithy.SchemaExtensions
-	eIntersection                                                   smithy.SchemaExtensions
-	eIntersection_PlaceId                                           smithy.SchemaExtensions
-	eIntersection_Title                                             smithy.SchemaExtensions
-	eIntersection_Address                                           smithy.SchemaExtensions
-	eIntersection_Position                                          smithy.SchemaExtensions
-	eIntersection_Distance                                          smithy.SchemaExtensions
-	eIntersection_RouteDistance                                     smithy.SchemaExtensions
-	eIntersection_MapView                                           smithy.SchemaExtensions
-	eIntersection_AccessPoints                                      smithy.SchemaExtensions
-	e_IntersectionHighlightsList                                    smithy.SchemaExtensions
-	e_IntersectionHighlightsList_member                             smithy.SchemaExtensions
-	e_IntersectionList                                              smithy.SchemaExtensions
-	e_IntersectionList_member                                       smithy.SchemaExtensions
-	e_IntersectionStreet                                            smithy.SchemaExtensions
-	e_IntersectionStreetList                                        smithy.SchemaExtensions
-	e_IntersectionStreetList_member                                 smithy.SchemaExtensions
-	e_LanguageTag                                                   smithy.SchemaExtensions
-	e_MatchScore                                                    smithy.SchemaExtensions
-	eMatchScoreDetails                                              smithy.SchemaExtensions
-	eMatchScoreDetails_Overall                                      smithy.SchemaExtensions
-	eMatchScoreDetails_Components                                   smithy.SchemaExtensions
-	e_MatchScoreList                                                smithy.SchemaExtensions
-	e_MatchScoreList_member                                         smithy.SchemaExtensions
-	eOpeningHours                                                   smithy.SchemaExtensions
-	eOpeningHours_Display                                           smithy.SchemaExtensions
-	eOpeningHours_OpenNow                                           smithy.SchemaExtensions
-	eOpeningHours_Components                                        smithy.SchemaExtensions
-	eOpeningHours_Categories                                        smithy.SchemaExtensions
-	eOpeningHoursComponents                                         smithy.SchemaExtensions
-	eOpeningHoursComponents_OpenTime                                smithy.SchemaExtensions
-	eOpeningHoursComponents_OpenDuration                            smithy.SchemaExtensions
-	eOpeningHoursComponents_Recurrence                              smithy.SchemaExtensions
-	e_OpeningHoursComponentsList                                    smithy.SchemaExtensions
-	e_OpeningHoursComponentsList_member                             smithy.SchemaExtensions
-	e_OpeningHoursDisplay                                           smithy.SchemaExtensions
-	e_OpeningHoursDisplayList                                       smithy.SchemaExtensions
-	e_OpeningHoursDisplayList_member                                smithy.SchemaExtensions
-	e_OpeningHoursList                                              smithy.SchemaExtensions
-	e_OpeningHoursList_member                                       smithy.SchemaExtensions
-	eParsedQueryComponent                                           smithy.SchemaExtensions
-	eParsedQueryComponent_StartIndex                                smithy.SchemaExtensions
-	eParsedQueryComponent_EndIndex                                  smithy.SchemaExtensions
-	eParsedQueryComponent_Value                                     smithy.SchemaExtensions
-	eParsedQueryComponent_QueryComponent                            smithy.SchemaExtensions
-	e_ParsedQueryComponentList                                      smithy.SchemaExtensions
-	e_ParsedQueryComponentList_member                               smithy.SchemaExtensions
-	eParsedQuerySecondaryAddressComponent                           smithy.SchemaExtensions
-	eParsedQuerySecondaryAddressComponent_StartIndex                smithy.SchemaExtensions
-	eParsedQuerySecondaryAddressComponent_EndIndex                  smithy.SchemaExtensions
-	eParsedQuerySecondaryAddressComponent_Value                     smithy.SchemaExtensions
-	eParsedQuerySecondaryAddressComponent_Number                    smithy.SchemaExtensions
-	eParsedQuerySecondaryAddressComponent_Designator                smithy.SchemaExtensions
-	e_ParsedQuerySecondaryAddressComponentList                      smithy.SchemaExtensions
-	e_ParsedQuerySecondaryAddressComponentList_member               smithy.SchemaExtensions
-	ePhonemeDetails                                                 smithy.SchemaExtensions
-	ePhonemeDetails_Title                                           smithy.SchemaExtensions
-	ePhonemeDetails_Address                                         smithy.SchemaExtensions
-	ePhonemeTranscription                                           smithy.SchemaExtensions
-	ePhonemeTranscription_Value                                     smithy.SchemaExtensions
-	ePhonemeTranscription_Language                                  smithy.SchemaExtensions
-	ePhonemeTranscription_Preferred                                 smithy.SchemaExtensions
-	e_PhonemeTranscriptionList                                      smithy.SchemaExtensions
-	e_PhonemeTranscriptionList_member                               smithy.SchemaExtensions
-	ePlaceAttribute                                                 smithy.SchemaExtensions
-	ePlaceAttribute_DRIVE_THROUGH                                   smithy.SchemaExtensions
-	e_PlaceAttributeList                                            smithy.SchemaExtensions
-	e_PlaceAttributeList_member                                     smithy.SchemaExtensions
-	ePlaceType                                                      smithy.SchemaExtensions
-	ePlaceType_COUNTRY                                              smithy.SchemaExtensions
-	ePlaceType_REGION                                               smithy.SchemaExtensions
-	ePlaceType_SUB_REGION                                           smithy.SchemaExtensions
-	ePlaceType_LOCALITY                                             smithy.SchemaExtensions
-	ePlaceType_DISTRICT                                             smithy.SchemaExtensions
-	ePlaceType_SUB_DISTRICT                                         smithy.SchemaExtensions
-	ePlaceType_POSTAL_CODE                                          smithy.SchemaExtensions
-	ePlaceType_BLOCK                                                smithy.SchemaExtensions
-	ePlaceType_SUB_BLOCK                                            smithy.SchemaExtensions
-	ePlaceType_INTERSECTION                                         smithy.SchemaExtensions
-	ePlaceType_STREET                                               smithy.SchemaExtensions
-	ePlaceType_POINT_OF_INTEREST                                    smithy.SchemaExtensions
-	ePlaceType_POINT_ADDRESS                                        smithy.SchemaExtensions
-	ePlaceType_INTERPOLATED_ADDRESS                                 smithy.SchemaExtensions
-	ePlaceType_SECONDARY_ADDRESS                                    smithy.SchemaExtensions
-	ePlaceType_INFERRED_SECONDARY_ADDRESS                           smithy.SchemaExtensions
-	e_Position                                                      smithy.SchemaExtensions
-	e_Position_member                                               smithy.SchemaExtensions
-	ePostalAuthority                                                smithy.SchemaExtensions
-	ePostalAuthority_USPS                                           smithy.SchemaExtensions
-	ePostalCodeDetails                                              smithy.SchemaExtensions
-	ePostalCodeDetails_PostalCode                                   smithy.SchemaExtensions
-	ePostalCodeDetails_PostalAuthority                              smithy.SchemaExtensions
-	ePostalCodeDetails_PostalCodeType                               smithy.SchemaExtensions
-	ePostalCodeDetails_UspsZip                                      smithy.SchemaExtensions
-	ePostalCodeDetails_UspsZipPlus4                                 smithy.SchemaExtensions
-	e_PostalCodeDetailsList                                         smithy.SchemaExtensions
-	e_PostalCodeDetailsList_member                                  smithy.SchemaExtensions
-	ePostalCodeMode                                                 smithy.SchemaExtensions
-	ePostalCodeMode_MERGE_ALL_SPANNED_LOCALITIES                    smithy.SchemaExtensions
-	ePostalCodeMode_ENUMERATE_SPANNED_LOCALITIES                    smithy.SchemaExtensions
-	ePostalCodeMode_ENUMERATE_SPANNED_DISTRICTS                     smithy.SchemaExtensions
-	ePostalCodeType                                                 smithy.SchemaExtensions
-	ePostalCodeType_USPS_ZIP                                        smithy.SchemaExtensions
-	ePostalCodeType_USPS_ZIP_PLUS_4                                 smithy.SchemaExtensions
-	eQueryRefinement                                                smithy.SchemaExtensions
-	eQueryRefinement_RefinedTerm                                    smithy.SchemaExtensions
-	eQueryRefinement_OriginalTerm                                   smithy.SchemaExtensions
-	eQueryRefinement_StartIndex                                     smithy.SchemaExtensions
-	eQueryRefinement_EndIndex                                       smithy.SchemaExtensions
-	e_QueryRefinementList                                           smithy.SchemaExtensions
-	e_QueryRefinementList_member                                    smithy.SchemaExtensions
-	eQueryType                                                      smithy.SchemaExtensions
-	eQueryType_CATEGORY                                             smithy.SchemaExtensions
-	eQueryType_BUSINESS_CHAIN                                       smithy.SchemaExtensions
-	eRecordTypeCode                                                 smithy.SchemaExtensions
-	eRecordTypeCode_FIRM                                            smithy.SchemaExtensions
-	eRecordTypeCode_GENERAL                                         smithy.SchemaExtensions
-	eRecordTypeCode_HIGH_RISE                                       smithy.SchemaExtensions
-	eRecordTypeCode_POST_OFFICE_BOX                                 smithy.SchemaExtensions
-	eRecordTypeCode_RURAL                                           smithy.SchemaExtensions
-	eRecordTypeCode_STREET                                          smithy.SchemaExtensions
-	eRegion                                                         smithy.SchemaExtensions
-	eRegion_Code                                                    smithy.SchemaExtensions
-	eRegion_Name                                                    smithy.SchemaExtensions
-	eRegionHighlights                                               smithy.SchemaExtensions
-	eRegionHighlights_Code                                          smithy.SchemaExtensions
-	eRegionHighlights_Name                                          smithy.SchemaExtensions
-	eRelatedPlace                                                   smithy.SchemaExtensions
-	eRelatedPlace_PlaceId                                           smithy.SchemaExtensions
-	eRelatedPlace_PlaceType                                         smithy.SchemaExtensions
-	eRelatedPlace_Title                                             smithy.SchemaExtensions
-	eRelatedPlace_Address                                           smithy.SchemaExtensions
-	eRelatedPlace_Position                                          smithy.SchemaExtensions
-	eRelatedPlace_AccessPoints                                      smithy.SchemaExtensions
-	e_RelatedPlaceList                                              smithy.SchemaExtensions
-	e_RelatedPlaceList_member                                       smithy.SchemaExtensions
-	eReverseGeocodeAdditionalFeature                                smithy.SchemaExtensions
-	eReverseGeocodeAdditionalFeature_TIME_ZONE                      smithy.SchemaExtensions
-	eReverseGeocodeAdditionalFeature_ACCESS                         smithy.SchemaExtensions
-	eReverseGeocodeAdditionalFeature_INTERSECTIONS                  smithy.SchemaExtensions
-	e_ReverseGeocodeAdditionalFeatureList                           smithy.SchemaExtensions
-	e_ReverseGeocodeAdditionalFeatureList_member                    smithy.SchemaExtensions
-	eReverseGeocodeAddressNamesMode                                 smithy.SchemaExtensions
-	eReverseGeocodeAddressNamesMode_ADMINISTRATIVE                  smithy.SchemaExtensions
-	eReverseGeocodeFilter                                           smithy.SchemaExtensions
-	eReverseGeocodeFilter_IncludePlaceTypes                         smithy.SchemaExtensions
-	eReverseGeocodeFilterPlaceType                                  smithy.SchemaExtensions
-	eReverseGeocodeFilterPlaceType_LOCALITY                         smithy.SchemaExtensions
-	eReverseGeocodeFilterPlaceType_INTERSECTION                     smithy.SchemaExtensions
-	eReverseGeocodeFilterPlaceType_STREET                           smithy.SchemaExtensions
-	eReverseGeocodeFilterPlaceType_POINT_ADDRESS                    smithy.SchemaExtensions
-	eReverseGeocodeFilterPlaceType_INTERPOLATED_ADDRESS             smithy.SchemaExtensions
-	eReverseGeocodeFilterPlaceType_SECONDARY_ADDRESS                smithy.SchemaExtensions
-	eReverseGeocodeFilterPlaceType_POINT_OF_INTEREST                smithy.SchemaExtensions
-	e_ReverseGeocodeFilterPlaceTypeList                             smithy.SchemaExtensions
-	e_ReverseGeocodeFilterPlaceTypeList_member                      smithy.SchemaExtensions
-	eReverseGeocodeIntendedUse                                      smithy.SchemaExtensions
-	eReverseGeocodeIntendedUse_SINGLE_USE                           smithy.SchemaExtensions
-	eReverseGeocodeIntendedUse_STORAGE                              smithy.SchemaExtensions
-	eReverseGeocodeResultItem                                       smithy.SchemaExtensions
-	eReverseGeocodeResultItem_PlaceId                               smithy.SchemaExtensions
-	eReverseGeocodeResultItem_PlaceType                             smithy.SchemaExtensions
-	eReverseGeocodeResultItem_Title                                 smithy.SchemaExtensions
-	eReverseGeocodeResultItem_Address                               smithy.SchemaExtensions
-	eReverseGeocodeResultItem_AddressNumberCorrected                smithy.SchemaExtensions
-	eReverseGeocodeResultItem_PostalCodeDetails                     smithy.SchemaExtensions
-	eReverseGeocodeResultItem_Position                              smithy.SchemaExtensions
-	eReverseGeocodeResultItem_Distance                              smithy.SchemaExtensions
-	eReverseGeocodeResultItem_MapView                               smithy.SchemaExtensions
-	eReverseGeocodeResultItem_Categories                            smithy.SchemaExtensions
-	eReverseGeocodeResultItem_FoodTypes                             smithy.SchemaExtensions
-	eReverseGeocodeResultItem_AccessPoints                          smithy.SchemaExtensions
-	eReverseGeocodeResultItem_TimeZone                              smithy.SchemaExtensions
-	eReverseGeocodeResultItem_PoliticalView                         smithy.SchemaExtensions
-	eReverseGeocodeResultItem_Intersections                         smithy.SchemaExtensions
-	eReverseGeocodeResultItem_MainAddress                           smithy.SchemaExtensions
-	eReverseGeocodeResultItem_EstimatedPointAddress                 smithy.SchemaExtensions
-	e_ReverseGeocodeResultItemList                                  smithy.SchemaExtensions
-	e_ReverseGeocodeResultItemList_member                           smithy.SchemaExtensions
-	eSearchNearbyAdditionalFeature                                  smithy.SchemaExtensions
-	eSearchNearbyAdditionalFeature_TIME_ZONE                        smithy.SchemaExtensions
-	eSearchNearbyAdditionalFeature_PHONEMES                         smithy.SchemaExtensions
-	eSearchNearbyAdditionalFeature_ACCESS                           smithy.SchemaExtensions
-	eSearchNearbyAdditionalFeature_CONTACT                          smithy.SchemaExtensions
-	eSearchNearbyAdditionalFeature_CROSS_REFERENCES                 smithy.SchemaExtensions
-	e_SearchNearbyAdditionalFeatureList                             smithy.SchemaExtensions
-	e_SearchNearbyAdditionalFeatureList_member                      smithy.SchemaExtensions
-	eSearchNearbyFilter                                             smithy.SchemaExtensions
-	eSearchNearbyFilter_BoundingBox                                 smithy.SchemaExtensions
-	eSearchNearbyFilter_IncludeCountries                            smithy.SchemaExtensions
-	eSearchNearbyFilter_IncludeCategories                           smithy.SchemaExtensions
-	eSearchNearbyFilter_ExcludeCategories                           smithy.SchemaExtensions
-	eSearchNearbyFilter_IncludeBusinessChains                       smithy.SchemaExtensions
-	eSearchNearbyFilter_ExcludeBusinessChains                       smithy.SchemaExtensions
-	eSearchNearbyFilter_IncludeFoodTypes                            smithy.SchemaExtensions
-	eSearchNearbyFilter_ExcludeFoodTypes                            smithy.SchemaExtensions
-	eSearchNearbyIntendedUse                                        smithy.SchemaExtensions
-	eSearchNearbyIntendedUse_SINGLE_USE                             smithy.SchemaExtensions
-	eSearchNearbyIntendedUse_STORAGE                                smithy.SchemaExtensions
-	eSearchNearbyResultItem                                         smithy.SchemaExtensions
-	eSearchNearbyResultItem_PlaceId                                 smithy.SchemaExtensions
-	eSearchNearbyResultItem_PlaceType                               smithy.SchemaExtensions
-	eSearchNearbyResultItem_Title                                   smithy.SchemaExtensions
-	eSearchNearbyResultItem_Address                                 smithy.SchemaExtensions
-	eSearchNearbyResultItem_AddressNumberCorrected                  smithy.SchemaExtensions
-	eSearchNearbyResultItem_Position                                smithy.SchemaExtensions
-	eSearchNearbyResultItem_Distance                                smithy.SchemaExtensions
-	eSearchNearbyResultItem_MapView                                 smithy.SchemaExtensions
-	eSearchNearbyResultItem_Categories                              smithy.SchemaExtensions
-	eSearchNearbyResultItem_FoodTypes                               smithy.SchemaExtensions
-	eSearchNearbyResultItem_BusinessChains                          smithy.SchemaExtensions
-	eSearchNearbyResultItem_Contacts                                smithy.SchemaExtensions
-	eSearchNearbyResultItem_OpeningHours                            smithy.SchemaExtensions
-	eSearchNearbyResultItem_AccessPoints                            smithy.SchemaExtensions
-	eSearchNearbyResultItem_AccessRestrictions                      smithy.SchemaExtensions
-	eSearchNearbyResultItem_TimeZone                                smithy.SchemaExtensions
-	eSearchNearbyResultItem_PoliticalView                           smithy.SchemaExtensions
-	eSearchNearbyResultItem_Phonemes                                smithy.SchemaExtensions
-	eSearchNearbyResultItem_PlaceAttributes                         smithy.SchemaExtensions
-	eSearchNearbyResultItem_CrossReferences                         smithy.SchemaExtensions
-	e_SearchNearbyResultItemList                                    smithy.SchemaExtensions
-	e_SearchNearbyResultItemList_member                             smithy.SchemaExtensions
-	eSearchTextAdditionalFeature                                    smithy.SchemaExtensions
-	eSearchTextAdditionalFeature_TIME_ZONE                          smithy.SchemaExtensions
-	eSearchTextAdditionalFeature_PHONEMES                           smithy.SchemaExtensions
-	eSearchTextAdditionalFeature_ACCESS                             smithy.SchemaExtensions
-	eSearchTextAdditionalFeature_CONTACT                            smithy.SchemaExtensions
-	eSearchTextAdditionalFeature_CROSS_REFERENCES                   smithy.SchemaExtensions
-	e_SearchTextAdditionalFeatureList                               smithy.SchemaExtensions
-	e_SearchTextAdditionalFeatureList_member                        smithy.SchemaExtensions
-	eSearchTextFilter                                               smithy.SchemaExtensions
-	eSearchTextFilter_BoundingBox                                   smithy.SchemaExtensions
-	eSearchTextFilter_Circle                                        smithy.SchemaExtensions
-	eSearchTextFilter_IncludeCountries                              smithy.SchemaExtensions
-	eSearchTextIntendedUse                                          smithy.SchemaExtensions
-	eSearchTextIntendedUse_SINGLE_USE                               smithy.SchemaExtensions
-	eSearchTextIntendedUse_STORAGE                                  smithy.SchemaExtensions
-	eSearchTextResultItem                                           smithy.SchemaExtensions
-	eSearchTextResultItem_PlaceId                                   smithy.SchemaExtensions
-	eSearchTextResultItem_PlaceType                                 smithy.SchemaExtensions
-	eSearchTextResultItem_Title                                     smithy.SchemaExtensions
-	eSearchTextResultItem_Address                                   smithy.SchemaExtensions
-	eSearchTextResultItem_AddressNumberCorrected                    smithy.SchemaExtensions
-	eSearchTextResultItem_Position                                  smithy.SchemaExtensions
-	eSearchTextResultItem_Distance                                  smithy.SchemaExtensions
-	eSearchTextResultItem_MapView                                   smithy.SchemaExtensions
-	eSearchTextResultItem_Categories                                smithy.SchemaExtensions
-	eSearchTextResultItem_FoodTypes                                 smithy.SchemaExtensions
-	eSearchTextResultItem_BusinessChains                            smithy.SchemaExtensions
-	eSearchTextResultItem_Contacts                                  smithy.SchemaExtensions
-	eSearchTextResultItem_OpeningHours                              smithy.SchemaExtensions
-	eSearchTextResultItem_AccessPoints                              smithy.SchemaExtensions
-	eSearchTextResultItem_AccessRestrictions                        smithy.SchemaExtensions
-	eSearchTextResultItem_TimeZone                                  smithy.SchemaExtensions
-	eSearchTextResultItem_PoliticalView                             smithy.SchemaExtensions
-	eSearchTextResultItem_Phonemes                                  smithy.SchemaExtensions
-	eSearchTextResultItem_PlaceAttributes                           smithy.SchemaExtensions
-	eSearchTextResultItem_CrossReferences                           smithy.SchemaExtensions
-	e_SearchTextResultItemList                                      smithy.SchemaExtensions
-	e_SearchTextResultItemList_member                               smithy.SchemaExtensions
-	eSearchTextTravelMode                                           smithy.SchemaExtensions
-	eSearchTextTravelMode_CAR                                       smithy.SchemaExtensions
-	eSearchTextTravelMode_SCOOTER                                   smithy.SchemaExtensions
-	eSearchTextTravelMode_TRUCK                                     smithy.SchemaExtensions
-	eSecondaryAddressComponent                                      smithy.SchemaExtensions
-	eSecondaryAddressComponent_Number                               smithy.SchemaExtensions
-	eSecondaryAddressComponent_Designator                           smithy.SchemaExtensions
-	e_SecondaryAddressComponentList                                 smithy.SchemaExtensions
-	e_SecondaryAddressComponentList_member                          smithy.SchemaExtensions
-	eSecondaryAddressComponentMatchScore                            smithy.SchemaExtensions
-	eSecondaryAddressComponentMatchScore_Number                     smithy.SchemaExtensions
-	e_SecondaryAddressComponentMatchScoreList                       smithy.SchemaExtensions
-	e_SecondaryAddressComponentMatchScoreList_member                smithy.SchemaExtensions
-	e_SensitiveBoolean                                              smithy.SchemaExtensions
-	e_SensitiveString                                               smithy.SchemaExtensions
-	eStreetComponents                                               smithy.SchemaExtensions
-	eStreetComponents_BaseName                                      smithy.SchemaExtensions
-	eStreetComponents_Type                                          smithy.SchemaExtensions
-	eStreetComponents_TypePlacement                                 smithy.SchemaExtensions
-	eStreetComponents_TypeSeparator                                 smithy.SchemaExtensions
-	eStreetComponents_Prefix                                        smithy.SchemaExtensions
-	eStreetComponents_Suffix                                        smithy.SchemaExtensions
-	eStreetComponents_Direction                                     smithy.SchemaExtensions
-	eStreetComponents_Language                                      smithy.SchemaExtensions
-	e_StreetComponentsList                                          smithy.SchemaExtensions
-	e_StreetComponentsList_member                                   smithy.SchemaExtensions
-	eSubRegion                                                      smithy.SchemaExtensions
-	eSubRegion_Code                                                 smithy.SchemaExtensions
-	eSubRegion_Name                                                 smithy.SchemaExtensions
-	eSubRegionHighlights                                            smithy.SchemaExtensions
-	eSubRegionHighlights_Code                                       smithy.SchemaExtensions
-	eSubRegionHighlights_Name                                       smithy.SchemaExtensions
-	eSuggestAdditionalFeature                                       smithy.SchemaExtensions
-	eSuggestAdditionalFeature_CORE                                  smithy.SchemaExtensions
-	eSuggestAdditionalFeature_TIME_ZONE                             smithy.SchemaExtensions
-	eSuggestAdditionalFeature_PHONEMES                              smithy.SchemaExtensions
-	eSuggestAdditionalFeature_ACCESS                                smithy.SchemaExtensions
-	eSuggestAdditionalFeature_CROSS_REFERENCES                      smithy.SchemaExtensions
-	e_SuggestAdditionalFeatureList                                  smithy.SchemaExtensions
-	e_SuggestAdditionalFeatureList_member                           smithy.SchemaExtensions
-	eSuggestAddressHighlights                                       smithy.SchemaExtensions
-	eSuggestAddressHighlights_Label                                 smithy.SchemaExtensions
-	eSuggestFilter                                                  smithy.SchemaExtensions
-	eSuggestFilter_BoundingBox                                      smithy.SchemaExtensions
-	eSuggestFilter_Circle                                           smithy.SchemaExtensions
-	eSuggestFilter_IncludeCountries                                 smithy.SchemaExtensions
-	eSuggestHighlights                                              smithy.SchemaExtensions
-	eSuggestHighlights_Title                                        smithy.SchemaExtensions
-	eSuggestHighlights_Address                                      smithy.SchemaExtensions
-	eSuggestIntendedUse                                             smithy.SchemaExtensions
-	eSuggestIntendedUse_SINGLE_USE                                  smithy.SchemaExtensions
-	eSuggestPlaceResult                                             smithy.SchemaExtensions
-	eSuggestPlaceResult_PlaceId                                     smithy.SchemaExtensions
-	eSuggestPlaceResult_PlaceType                                   smithy.SchemaExtensions
-	eSuggestPlaceResult_Address                                     smithy.SchemaExtensions
-	eSuggestPlaceResult_Position                                    smithy.SchemaExtensions
-	eSuggestPlaceResult_Distance                                    smithy.SchemaExtensions
-	eSuggestPlaceResult_MapView                                     smithy.SchemaExtensions
-	eSuggestPlaceResult_Categories                                  smithy.SchemaExtensions
-	eSuggestPlaceResult_FoodTypes                                   smithy.SchemaExtensions
-	eSuggestPlaceResult_BusinessChains                              smithy.SchemaExtensions
-	eSuggestPlaceResult_AccessPoints                                smithy.SchemaExtensions
-	eSuggestPlaceResult_AccessRestrictions                          smithy.SchemaExtensions
-	eSuggestPlaceResult_TimeZone                                    smithy.SchemaExtensions
-	eSuggestPlaceResult_PoliticalView                               smithy.SchemaExtensions
-	eSuggestPlaceResult_Phonemes                                    smithy.SchemaExtensions
-	eSuggestPlaceResult_PlaceAttributes                             smithy.SchemaExtensions
-	eSuggestPlaceResult_CrossReferences                             smithy.SchemaExtensions
-	eSuggestQueryResult                                             smithy.SchemaExtensions
-	eSuggestQueryResult_QueryId                                     smithy.SchemaExtensions
-	eSuggestQueryResult_QueryType                                   smithy.SchemaExtensions
-	eSuggestResultItem                                              smithy.SchemaExtensions
-	eSuggestResultItem_Title                                        smithy.SchemaExtensions
-	eSuggestResultItem_SuggestResultItemType                        smithy.SchemaExtensions
-	eSuggestResultItem_Place                                        smithy.SchemaExtensions
-	eSuggestResultItem_Query                                        smithy.SchemaExtensions
-	eSuggestResultItem_Highlights                                   smithy.SchemaExtensions
-	e_SuggestResultItemList                                         smithy.SchemaExtensions
-	e_SuggestResultItemList_member                                  smithy.SchemaExtensions
-	eSuggestResultItemType                                          smithy.SchemaExtensions
-	eSuggestResultItemType_PLACE                                    smithy.SchemaExtensions
-	eSuggestResultItemType_QUERY                                    smithy.SchemaExtensions
-	eSuggestTravelMode                                              smithy.SchemaExtensions
-	eSuggestTravelMode_CAR                                          smithy.SchemaExtensions
-	eSuggestTravelMode_SCOOTER                                      smithy.SchemaExtensions
-	eSuggestTravelMode_TRUCK                                        smithy.SchemaExtensions
-	eThrottlingException                                            smithy.SchemaExtensions
-	eThrottlingException_Message                                    smithy.SchemaExtensions
-	eTimeZone                                                       smithy.SchemaExtensions
-	eTimeZone_Name                                                  smithy.SchemaExtensions
-	eTimeZone_Offset                                                smithy.SchemaExtensions
-	eTimeZone_OffsetSeconds                                         smithy.SchemaExtensions
-	e_Token                                                         smithy.SchemaExtensions
-	eTranslationDetails                                             smithy.SchemaExtensions
-	eTranslationDetails_Locality                                    smithy.SchemaExtensions
-	eTranslationDetails_Region                                      smithy.SchemaExtensions
-	eTranslationDetails_District                                    smithy.SchemaExtensions
-	eTranslationDetails_SubRegion                                   smithy.SchemaExtensions
-	eTranslationName                                                smithy.SchemaExtensions
-	eTranslationName_Value                                          smithy.SchemaExtensions
-	eTranslationName_Language                                       smithy.SchemaExtensions
-	eTranslationName_Type                                           smithy.SchemaExtensions
-	eTranslationName_Primary                                        smithy.SchemaExtensions
-	eTranslationName_Transliterated                                 smithy.SchemaExtensions
-	e_TranslationNameList                                           smithy.SchemaExtensions
-	e_TranslationNameList_member                                    smithy.SchemaExtensions
-	eTranslationNameType                                            smithy.SchemaExtensions
-	eTranslationNameType_ABBREVIATION                               smithy.SchemaExtensions
-	eTranslationNameType_AREA_CODE                                  smithy.SchemaExtensions
-	eTranslationNameType_BASE_NAME                                  smithy.SchemaExtensions
-	eTranslationNameType_EXONYM                                     smithy.SchemaExtensions
-	eTranslationNameType_SHORTENED                                  smithy.SchemaExtensions
-	eTranslationNameType_SYNONYM                                    smithy.SchemaExtensions
-	eTypePlacement                                                  smithy.SchemaExtensions
-	eTypePlacement_BEFORE_BASE_NAME                                 smithy.SchemaExtensions
-	eTypePlacement_AFTER_BASE_NAME                                  smithy.SchemaExtensions
-	e_TypeSeparator                                                 smithy.SchemaExtensions
-	eUspsZip                                                        smithy.SchemaExtensions
-	eUspsZip_ZipClassificationCode                                  smithy.SchemaExtensions
-	eUspsZipPlus4                                                   smithy.SchemaExtensions
-	eUspsZipPlus4_RecordTypeCode                                    smithy.SchemaExtensions
-	eValidationException                                            smithy.SchemaExtensions
-	eValidationException_Message                                    smithy.SchemaExtensions
-	eValidationException_Reason                                     smithy.SchemaExtensions
-	eValidationException_FieldList                                  smithy.SchemaExtensions
-	eValidationExceptionField                                       smithy.SchemaExtensions
-	eValidationExceptionField_Name                                  smithy.SchemaExtensions
-	eValidationExceptionField_Message                               smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                  smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                           smithy.SchemaExtensions
-	eValidationExceptionReason                                      smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION                    smithy.SchemaExtensions
-	eValidationExceptionReason_MISSING                              smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                         smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED              smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_FIELD                        smithy.SchemaExtensions
-	eZipClassificationCode                                          smithy.SchemaExtensions
-	eZipClassificationCode_MILITARY                                 smithy.SchemaExtensions
-	eZipClassificationCode_POST_OFFICE_BOXES                        smithy.SchemaExtensions
-	eZipClassificationCode_UNIQUE                                   smithy.SchemaExtensions
-	eAutocompleteRequest                                            smithy.SchemaExtensions
-	eAutocompleteRequest_QueryText                                  smithy.SchemaExtensions
-	eAutocompleteRequest_MaxResults                                 smithy.SchemaExtensions
-	eAutocompleteRequest_BiasPosition                               smithy.SchemaExtensions
-	eAutocompleteRequest_Filter                                     smithy.SchemaExtensions
-	eAutocompleteRequest_PostalCodeMode                             smithy.SchemaExtensions
-	eAutocompleteRequest_AdditionalFeatures                         smithy.SchemaExtensions
-	eAutocompleteRequest_Language                                   smithy.SchemaExtensions
-	eAutocompleteRequest_PoliticalView                              smithy.SchemaExtensions
-	eAutocompleteRequest_IntendedUse                                smithy.SchemaExtensions
-	eAutocompleteRequest_Key                                        smithy.SchemaExtensions
-	eAutocompleteResponse                                           smithy.SchemaExtensions
-	eAutocompleteResponse_PricingBucket                             smithy.SchemaExtensions
-	eAutocompleteResponse_ResultItems                               smithy.SchemaExtensions
-	eGeocodeRequest                                                 smithy.SchemaExtensions
-	eGeocodeRequest_QueryText                                       smithy.SchemaExtensions
-	eGeocodeRequest_QueryComponents                                 smithy.SchemaExtensions
-	eGeocodeRequest_MaxResults                                      smithy.SchemaExtensions
-	eGeocodeRequest_BiasPosition                                    smithy.SchemaExtensions
-	eGeocodeRequest_Filter                                          smithy.SchemaExtensions
-	eGeocodeRequest_AdditionalFeatures                              smithy.SchemaExtensions
-	eGeocodeRequest_Language                                        smithy.SchemaExtensions
-	eGeocodeRequest_PoliticalView                                   smithy.SchemaExtensions
-	eGeocodeRequest_IntendedUse                                     smithy.SchemaExtensions
-	eGeocodeRequest_Key                                             smithy.SchemaExtensions
-	eGeocodeRequest_PostalCodeMode                                  smithy.SchemaExtensions
-	eGeocodeRequest_AddressTranslations                             smithy.SchemaExtensions
-	eGeocodeRequest_AddressNamesMode                                smithy.SchemaExtensions
-	eGeocodeResponse                                                smithy.SchemaExtensions
-	eGeocodeResponse_PricingBucket                                  smithy.SchemaExtensions
-	eGeocodeResponse_ResultItems                                    smithy.SchemaExtensions
-	eGetPlaceRequest                                                smithy.SchemaExtensions
-	eGetPlaceRequest_PlaceId                                        smithy.SchemaExtensions
-	eGetPlaceRequest_AdditionalFeatures                             smithy.SchemaExtensions
-	eGetPlaceRequest_Language                                       smithy.SchemaExtensions
-	eGetPlaceRequest_PoliticalView                                  smithy.SchemaExtensions
-	eGetPlaceRequest_IntendedUse                                    smithy.SchemaExtensions
-	eGetPlaceRequest_Key                                            smithy.SchemaExtensions
-	eGetPlaceRequest_AddressNamesMode                               smithy.SchemaExtensions
-	eGetPlaceResponse                                               smithy.SchemaExtensions
-	eGetPlaceResponse_PlaceId                                       smithy.SchemaExtensions
-	eGetPlaceResponse_PlaceType                                     smithy.SchemaExtensions
-	eGetPlaceResponse_Title                                         smithy.SchemaExtensions
-	eGetPlaceResponse_PricingBucket                                 smithy.SchemaExtensions
-	eGetPlaceResponse_Address                                       smithy.SchemaExtensions
-	eGetPlaceResponse_AddressNumberCorrected                        smithy.SchemaExtensions
-	eGetPlaceResponse_PostalCodeDetails                             smithy.SchemaExtensions
-	eGetPlaceResponse_Position                                      smithy.SchemaExtensions
-	eGetPlaceResponse_MapView                                       smithy.SchemaExtensions
-	eGetPlaceResponse_Categories                                    smithy.SchemaExtensions
-	eGetPlaceResponse_FoodTypes                                     smithy.SchemaExtensions
-	eGetPlaceResponse_BusinessChains                                smithy.SchemaExtensions
-	eGetPlaceResponse_Contacts                                      smithy.SchemaExtensions
-	eGetPlaceResponse_OpeningHours                                  smithy.SchemaExtensions
-	eGetPlaceResponse_AccessPoints                                  smithy.SchemaExtensions
-	eGetPlaceResponse_AccessRestrictions                            smithy.SchemaExtensions
-	eGetPlaceResponse_TimeZone                                      smithy.SchemaExtensions
-	eGetPlaceResponse_PoliticalView                                 smithy.SchemaExtensions
-	eGetPlaceResponse_Phonemes                                      smithy.SchemaExtensions
-	eGetPlaceResponse_MainAddress                                   smithy.SchemaExtensions
-	eGetPlaceResponse_SecondaryAddresses                            smithy.SchemaExtensions
-	eGetPlaceResponse_PlaceAttributes                               smithy.SchemaExtensions
-	eGetPlaceResponse_EstimatedPointAddress                         smithy.SchemaExtensions
-	eGetPlaceResponse_CrossReferences                               smithy.SchemaExtensions
-	eReverseGeocodeRequest                                          smithy.SchemaExtensions
-	eReverseGeocodeRequest_QueryPosition                            smithy.SchemaExtensions
-	eReverseGeocodeRequest_QueryRadius                              smithy.SchemaExtensions
-	eReverseGeocodeRequest_MaxResults                               smithy.SchemaExtensions
-	eReverseGeocodeRequest_Filter                                   smithy.SchemaExtensions
-	eReverseGeocodeRequest_AdditionalFeatures                       smithy.SchemaExtensions
-	eReverseGeocodeRequest_Language                                 smithy.SchemaExtensions
-	eReverseGeocodeRequest_PoliticalView                            smithy.SchemaExtensions
-	eReverseGeocodeRequest_IntendedUse                              smithy.SchemaExtensions
-	eReverseGeocodeRequest_Key                                      smithy.SchemaExtensions
-	eReverseGeocodeRequest_Heading                                  smithy.SchemaExtensions
-	eReverseGeocodeRequest_AddressNamesMode                         smithy.SchemaExtensions
-	eReverseGeocodeResponse                                         smithy.SchemaExtensions
-	eReverseGeocodeResponse_PricingBucket                           smithy.SchemaExtensions
-	eReverseGeocodeResponse_ResultItems                             smithy.SchemaExtensions
-	eSearchNearbyRequest                                            smithy.SchemaExtensions
-	eSearchNearbyRequest_QueryPosition                              smithy.SchemaExtensions
-	eSearchNearbyRequest_QueryRadius                                smithy.SchemaExtensions
-	eSearchNearbyRequest_MaxResults                                 smithy.SchemaExtensions
-	eSearchNearbyRequest_Filter                                     smithy.SchemaExtensions
-	eSearchNearbyRequest_AdditionalFeatures                         smithy.SchemaExtensions
-	eSearchNearbyRequest_Language                                   smithy.SchemaExtensions
-	eSearchNearbyRequest_PoliticalView                              smithy.SchemaExtensions
-	eSearchNearbyRequest_IntendedUse                                smithy.SchemaExtensions
-	eSearchNearbyRequest_NextToken                                  smithy.SchemaExtensions
-	eSearchNearbyRequest_Key                                        smithy.SchemaExtensions
-	eSearchNearbyResponse                                           smithy.SchemaExtensions
-	eSearchNearbyResponse_PricingBucket                             smithy.SchemaExtensions
-	eSearchNearbyResponse_ResultItems                               smithy.SchemaExtensions
-	eSearchNearbyResponse_NextToken                                 smithy.SchemaExtensions
-	eSearchTextRequest                                              smithy.SchemaExtensions
-	eSearchTextRequest_QueryText                                    smithy.SchemaExtensions
-	eSearchTextRequest_QueryId                                      smithy.SchemaExtensions
-	eSearchTextRequest_MaxResults                                   smithy.SchemaExtensions
-	eSearchTextRequest_BiasPosition                                 smithy.SchemaExtensions
-	eSearchTextRequest_Filter                                       smithy.SchemaExtensions
-	eSearchTextRequest_AdditionalFeatures                           smithy.SchemaExtensions
-	eSearchTextRequest_Language                                     smithy.SchemaExtensions
-	eSearchTextRequest_PoliticalView                                smithy.SchemaExtensions
-	eSearchTextRequest_IntendedUse                                  smithy.SchemaExtensions
-	eSearchTextRequest_NextToken                                    smithy.SchemaExtensions
-	eSearchTextRequest_TravelMode                                   smithy.SchemaExtensions
-	eSearchTextRequest_Key                                          smithy.SchemaExtensions
-	eSearchTextResponse                                             smithy.SchemaExtensions
-	eSearchTextResponse_PricingBucket                               smithy.SchemaExtensions
-	eSearchTextResponse_ResultItems                                 smithy.SchemaExtensions
-	eSearchTextResponse_NextToken                                   smithy.SchemaExtensions
-	eSuggestRequest                                                 smithy.SchemaExtensions
-	eSuggestRequest_QueryText                                       smithy.SchemaExtensions
-	eSuggestRequest_MaxResults                                      smithy.SchemaExtensions
-	eSuggestRequest_MaxQueryRefinements                             smithy.SchemaExtensions
-	eSuggestRequest_BiasPosition                                    smithy.SchemaExtensions
-	eSuggestRequest_Filter                                          smithy.SchemaExtensions
-	eSuggestRequest_AdditionalFeatures                              smithy.SchemaExtensions
-	eSuggestRequest_Language                                        smithy.SchemaExtensions
-	eSuggestRequest_PoliticalView                                   smithy.SchemaExtensions
-	eSuggestRequest_IntendedUse                                     smithy.SchemaExtensions
-	eSuggestRequest_TravelMode                                      smithy.SchemaExtensions
-	eSuggestRequest_Key                                             smithy.SchemaExtensions
-	eSuggestResponse                                                smithy.SchemaExtensions
-	eSuggestResponse_PricingBucket                                  smithy.SchemaExtensions
-	eSuggestResponse_ResultItems                                    smithy.SchemaExtensions
-	eSuggestResponse_QueryRefinements                               smithy.SchemaExtensions
+const ns = "com.amazonaws.geoplaces"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iAutocomplete                              = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Autocomplete"}
-	iGeocode                                   = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Geocode"}
-	iGetPlace                                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GetPlace"}
-	iReverseGeocode                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ReverseGeocode"}
-	iSearchNearby                              = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchNearby"}
-	iSearchText                                = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchText"}
-	iSuggest                                   = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Suggest"}
-	i_PlacesService                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "PlacesService"}
-	iAccessDeniedException                     = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AccessDeniedException"}
-	iAccessPoint                               = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AccessPoint"}
-	i_AccessPointList                          = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AccessPointList"}
-	iAccessPointType                           = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AccessPointType"}
-	iAccessRestriction                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AccessRestriction"}
-	i_AccessRestrictionList                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AccessRestrictionList"}
-	iAddress                                   = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Address"}
-	iAddressComponentMatchScores               = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AddressComponentMatchScores"}
-	iAddressComponentPhonemes                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AddressComponentPhonemes"}
-	iAddressTranslationComponent               = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AddressTranslationComponent"}
-	i_AddressTranslationComponentList          = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AddressTranslationComponentList"}
-	iAdminNames                                = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AdminNames"}
-	i_AdminNamesList                           = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AdminNamesList"}
-	iAdminNamesPreference                      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AdminNamesPreference"}
-	i_ApiKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ApiKey"}
-	iAutocompleteAdditionalFeature             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AutocompleteAdditionalFeature"}
-	i_AutocompleteAdditionalFeatureList        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AutocompleteAdditionalFeatureList"}
-	iAutocompleteAddressHighlights             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AutocompleteAddressHighlights"}
-	iAutocompleteFilter                        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AutocompleteFilter"}
-	iAutocompleteFilterPlaceType               = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AutocompleteFilterPlaceType"}
-	i_AutocompleteFilterPlaceTypeList          = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AutocompleteFilterPlaceTypeList"}
-	iAutocompleteHighlights                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AutocompleteHighlights"}
-	iAutocompleteIntendedUse                   = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AutocompleteIntendedUse"}
-	iAutocompleteResultItem                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AutocompleteResultItem"}
-	i_AutocompleteResultItemList               = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AutocompleteResultItemList"}
-	i_BoundingBox                              = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "BoundingBox"}
-	iBusinessChain                             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "BusinessChain"}
-	i_BusinessChainList                        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "BusinessChainList"}
-	iCategory                                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Category"}
-	i_CategoryList                             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "CategoryList"}
-	iComponentMatchScores                      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ComponentMatchScores"}
-	iContactDetails                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ContactDetails"}
-	i_ContactDetailsList                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ContactDetailsList"}
-	iContacts                                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Contacts"}
-	iCountry                                   = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Country"}
-	i_CountryCode                              = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "CountryCode"}
-	i_CountryCode2                             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "CountryCode2"}
-	i_CountryCode3                             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "CountryCode3"}
-	i_CountryCodeList                          = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "CountryCodeList"}
-	iCountryHighlights                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "CountryHighlights"}
-	iCrossReference                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "CrossReference"}
-	i_CrossReferenceList                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "CrossReferenceList"}
-	i_DistanceMeters                           = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "DistanceMeters"}
-	i_DurationSeconds                          = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "DurationSeconds"}
-	i_FilterBusinessChainList                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "FilterBusinessChainList"}
-	i_FilterCategoryList                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "FilterCategoryList"}
-	iFilterCircle                              = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "FilterCircle"}
-	i_FilterFoodTypeList                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "FilterFoodTypeList"}
-	iFoodType                                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "FoodType"}
-	i_FoodTypeList                             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "FoodTypeList"}
-	iGeocodeAdditionalFeature                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeAdditionalFeature"}
-	i_GeocodeAdditionalFeatureList             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeAdditionalFeatureList"}
-	iGeocodeAddressNamesMode                   = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeAddressNamesMode"}
-	iGeocodeFilter                             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeFilter"}
-	iGeocodeFilterPlaceType                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeFilterPlaceType"}
-	i_GeocodeFilterPlaceTypeList               = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeFilterPlaceTypeList"}
-	iGeocodeIntendedUse                        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeIntendedUse"}
-	iGeocodeParsedQuery                        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeParsedQuery"}
-	iGeocodeParsedQueryAddressComponents       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeParsedQueryAddressComponents"}
-	iGeocodeQueryComponents                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeQueryComponents"}
-	iGeocodeResultItem                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeResultItem"}
-	i_GeocodeResultItemList                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeResultItemList"}
-	iGetPlaceAdditionalFeature                 = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GetPlaceAdditionalFeature"}
-	i_GetPlaceAdditionalFeatureList            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GetPlaceAdditionalFeatureList"}
-	iGetPlaceAddressNamesMode                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GetPlaceAddressNamesMode"}
-	iGetPlaceIntendedUse                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GetPlaceIntendedUse"}
-	i_Heading                                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Heading"}
-	iHighlight                                 = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Highlight"}
-	i_HighlightList                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "HighlightList"}
-	iInternalServerException                   = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "InternalServerException"}
-	iIntersection                              = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Intersection"}
-	i_IntersectionHighlightsList               = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "IntersectionHighlightsList"}
-	i_IntersectionList                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "IntersectionList"}
-	i_IntersectionStreet                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "IntersectionStreet"}
-	i_IntersectionStreetList                   = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "IntersectionStreetList"}
-	i_LanguageTag                              = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "LanguageTag"}
-	i_MatchScore                               = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "MatchScore"}
-	iMatchScoreDetails                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "MatchScoreDetails"}
-	i_MatchScoreList                           = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "MatchScoreList"}
-	iOpeningHours                              = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "OpeningHours"}
-	iOpeningHoursComponents                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "OpeningHoursComponents"}
-	i_OpeningHoursComponentsList               = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "OpeningHoursComponentsList"}
-	i_OpeningHoursDisplay                      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "OpeningHoursDisplay"}
-	i_OpeningHoursDisplayList                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "OpeningHoursDisplayList"}
-	i_OpeningHoursList                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "OpeningHoursList"}
-	iParsedQueryComponent                      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ParsedQueryComponent"}
-	i_ParsedQueryComponentList                 = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ParsedQueryComponentList"}
-	iParsedQuerySecondaryAddressComponent      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ParsedQuerySecondaryAddressComponent"}
-	i_ParsedQuerySecondaryAddressComponentList = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ParsedQuerySecondaryAddressComponentList"}
-	iPhonemeDetails                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "PhonemeDetails"}
-	iPhonemeTranscription                      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "PhonemeTranscription"}
-	i_PhonemeTranscriptionList                 = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "PhonemeTranscriptionList"}
-	iPlaceAttribute                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "PlaceAttribute"}
-	i_PlaceAttributeList                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "PlaceAttributeList"}
-	iPlaceType                                 = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "PlaceType"}
-	i_Position                                 = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Position"}
-	iPostalAuthority                           = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "PostalAuthority"}
-	iPostalCodeDetails                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "PostalCodeDetails"}
-	i_PostalCodeDetailsList                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "PostalCodeDetailsList"}
-	iPostalCodeMode                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "PostalCodeMode"}
-	iPostalCodeType                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "PostalCodeType"}
-	iQueryRefinement                           = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "QueryRefinement"}
-	i_QueryRefinementList                      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "QueryRefinementList"}
-	iQueryType                                 = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "QueryType"}
-	iRecordTypeCode                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "RecordTypeCode"}
-	iRegion                                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Region"}
-	iRegionHighlights                          = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "RegionHighlights"}
-	iRelatedPlace                              = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "RelatedPlace"}
-	i_RelatedPlaceList                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "RelatedPlaceList"}
-	iReverseGeocodeAdditionalFeature           = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ReverseGeocodeAdditionalFeature"}
-	i_ReverseGeocodeAdditionalFeatureList      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ReverseGeocodeAdditionalFeatureList"}
-	iReverseGeocodeAddressNamesMode            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ReverseGeocodeAddressNamesMode"}
-	iReverseGeocodeFilter                      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ReverseGeocodeFilter"}
-	iReverseGeocodeFilterPlaceType             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ReverseGeocodeFilterPlaceType"}
-	i_ReverseGeocodeFilterPlaceTypeList        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ReverseGeocodeFilterPlaceTypeList"}
-	iReverseGeocodeIntendedUse                 = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ReverseGeocodeIntendedUse"}
-	iReverseGeocodeResultItem                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ReverseGeocodeResultItem"}
-	i_ReverseGeocodeResultItemList             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ReverseGeocodeResultItemList"}
-	iSearchNearbyAdditionalFeature             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchNearbyAdditionalFeature"}
-	i_SearchNearbyAdditionalFeatureList        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchNearbyAdditionalFeatureList"}
-	iSearchNearbyFilter                        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchNearbyFilter"}
-	iSearchNearbyIntendedUse                   = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchNearbyIntendedUse"}
-	iSearchNearbyResultItem                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchNearbyResultItem"}
-	i_SearchNearbyResultItemList               = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchNearbyResultItemList"}
-	iSearchTextAdditionalFeature               = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchTextAdditionalFeature"}
-	i_SearchTextAdditionalFeatureList          = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchTextAdditionalFeatureList"}
-	iSearchTextFilter                          = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchTextFilter"}
-	iSearchTextIntendedUse                     = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchTextIntendedUse"}
-	iSearchTextResultItem                      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchTextResultItem"}
-	i_SearchTextResultItemList                 = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchTextResultItemList"}
-	iSearchTextTravelMode                      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchTextTravelMode"}
-	iSecondaryAddressComponent                 = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SecondaryAddressComponent"}
-	i_SecondaryAddressComponentList            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SecondaryAddressComponentList"}
-	iSecondaryAddressComponentMatchScore       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SecondaryAddressComponentMatchScore"}
-	i_SecondaryAddressComponentMatchScoreList  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SecondaryAddressComponentMatchScoreList"}
-	i_SensitiveBoolean                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SensitiveBoolean"}
-	i_SensitiveString                          = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SensitiveString"}
-	iStreetComponents                          = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "StreetComponents"}
-	i_StreetComponentsList                     = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "StreetComponentsList"}
-	iSubRegion                                 = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SubRegion"}
-	iSubRegionHighlights                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SubRegionHighlights"}
-	iSuggestAdditionalFeature                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestAdditionalFeature"}
-	i_SuggestAdditionalFeatureList             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestAdditionalFeatureList"}
-	iSuggestAddressHighlights                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestAddressHighlights"}
-	iSuggestFilter                             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestFilter"}
-	iSuggestHighlights                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestHighlights"}
-	iSuggestIntendedUse                        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestIntendedUse"}
-	iSuggestPlaceResult                        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestPlaceResult"}
-	iSuggestQueryResult                        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestQueryResult"}
-	iSuggestResultItem                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestResultItem"}
-	i_SuggestResultItemList                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestResultItemList"}
-	iSuggestResultItemType                     = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestResultItemType"}
-	iSuggestTravelMode                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestTravelMode"}
-	iThrottlingException                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ThrottlingException"}
-	iTimeZone                                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "TimeZone"}
-	i_Token                                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "Token"}
-	iTranslationDetails                        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "TranslationDetails"}
-	iTranslationName                           = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "TranslationName"}
-	i_TranslationNameList                      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "TranslationNameList"}
-	iTranslationNameType                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "TranslationNameType"}
-	iTypePlacement                             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "TypePlacement"}
-	i_TypeSeparator                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "TypeSeparator"}
-	iUspsZip                                   = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "UspsZip"}
-	iUspsZipPlus4                              = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "UspsZipPlus4"}
-	iValidationException                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ValidationException"}
-	iValidationExceptionField                  = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList             = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason                 = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ValidationExceptionReason"}
-	iZipClassificationCode                     = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ZipClassificationCode"}
-	iAutocompleteRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AutocompleteRequest"}
-	iAutocompleteResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "AutocompleteResponse"}
-	iGeocodeRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeRequest"}
-	iGeocodeResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GeocodeResponse"}
-	iGetPlaceRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GetPlaceRequest"}
-	iGetPlaceResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "GetPlaceResponse"}
-	iReverseGeocodeRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ReverseGeocodeRequest"}
-	iReverseGeocodeResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "ReverseGeocodeResponse"}
-	iSearchNearbyRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchNearbyRequest"}
-	iSearchNearbyResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchNearbyResponse"}
-	iSearchTextRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchTextRequest"}
-	iSearchTextResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SearchTextResponse"}
-	iSuggestRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestRequest"}
-	iSuggestResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.geoplaces", Name: "SuggestResponse"}
-	pString                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pDouble                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pInteger                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var emoY3,
+	eVhnE,
+	eOSep,
+	ei0BA,
+	eeLi9,
+	ePbiE,
+	ex7Ss,
+	eZ1QL,
+	erhKV, exSnA,
+	eZGYf, ePgkw, ej9Nu, eSxVZ, et8nW,
+	e9bdV, ekwJR,
+	eN5XM, e8uJg, eld0D, egX1p, eztPz, eDlyi, eNpPH, eadQh,
+	e492B, eKnkD, eThRG,
+	euPtg, eAeJx,
+	eghYo, e0kon, eBqtt, e2VeD, eVwSI, eLyn8, eSuOr, e17u1, ehim8, eZZ6b, eDvxb, e5bGn, eQDCZ, eiVU9, eznFs, etECS, edAqo,
+	ezumq, e7h6X, euxXb, eSaG2, eaDjt, e3UdJ, eibAn, eIuD9, euGep, eoVBU, eI7b5, eoC6h, eGYfJ, egM1K,
+	eiMKb, e7vjE, eCiyz, eIkM7, eneiH, eNvd9, eDLIw, e3or7, eVPzh, e3Kpz,
+	e3Jqs, epWAp, efa8V, enoP2, e6WPn,
+	e5eYt, ewDhO,
+	elFqG, eatyV, eZ1LL,
+	eGYYb, eCY3e,
+	ekxtN, egAR1, epmcx,
+	efvLd,
+	ek5Y2, ew7E6,
+	e77zO, eMwSe,
+	eGYMc, eOzIS, eekeS, eqe1C, eLFBU, eHnsU, e4sY3, eLlQc, e3wQn, ezQ2U, ecY09, emYEn, ecT8H, emeY9, eBgcl,
+	ehjq8, e6PY4, eZJbC, e60GQ, eaigH,
+	eFZN2, etGZ1, ehbrV, eh87O, eKp6G, eYdFL, eXZLx, ejuc6, ev4fE,
+	el0lx, eEuil,
+	eRCot, e3DgG, eK0Gz,
+	eHIDk, e3tXm,
+	eRV8M, e3mi2, eOKd1, enL55, e7kgq, ehzPj, eDO5k, eCWJb, e2il9, edRhz,
+	eVNNI, erI9I,
+	e6u13, e2GHO,
+	ef4OA, ePJy6, eB41p,
+	e6lvG, ePjMp,
+	eqIEM, eF8Ms, eFQER, eH5q7, ewHm2,
+	eP3bt, eLT8J,
+	eUltQ, e2TMp, e27KZ,
+	ehNLp, ewUGx, eo95P, emuUj,
+	e2jSK, eI8GS,
+	eS0ky, eIS4v, ekZCn, e6sXH, ea9Ge,
+	e0Wwx, ekGlJ, eSyOP, eROr2,
+	eMJqC,
+	e2Ym5,
+	em3WX,
+	ervdj, ecqDM,
+	ewFq8, e7oov, ei9FZ,
+	ebKdy, edjX1, eXzGq, eOHAs,
+	ek6hP, e9f6I,
+	eOyLT,
+	egRCF,
+	eqzOw, eAYUm,
+	eMZaF, ebE3U,
+	er5JA, eyDod, eBjTP,
+	ecBea, eDyM5,
+	e97JC, ebIu1, eDPwq, ee72j,
+	eIGjG, ezbhO,
+	eMSZm, e6UmN, eRn2B, e9gYI, ekMfd,
+	efktv, eUZ3j,
+	eBcLR, eyfSF, eiVkH,
+	erOaS, eo6lh, eZ9qq,
+	exqQB, e69Hm, ePenr, e64za, e8Gx7, eDvcp, e6qYz, e7noc, e0Ra3, ejy3l, e9eNd,
+	edKB7, eC1qp,
+	eIm80, eqvlj, exUI3,
+	ecz5Q, epjR8, eSwfp,
+	e8L5F, eTeZU, eBO1Z, eGZlG, elRa3, eeo4L, eq6X5, eOPdi, ejj9o, euPUi, e6qfz, efI1E, esMYw, eOndC, ePSBN,
+	eWTVX, eyjwp, e9Du7, e5hbV, efHHZ, eWUb0, eMWHP, evMrQ, eaoqD,
+	eThQT, eRPkc, e7eMM, epG86, e36bw, eT0Av, eYs6K, eND3s, elG7m, ec0D4, etbJs, enE6m, er9Ue, eOHu3, e13Ep, eMUAd, eNy0W, ewePO, esME6, e9UCR, emH79, e2xtY,
+	eTpvx, e8CjJ,
+	eiyQm, eH8TU, eCeWC, eigPV, e1VPu, eRqmU, eH5CA,
+	eqxav, eb49x,
+	eI7VB, emMeS,
+	ejfeR, elVVw, eGdfb,
+	e9DMT,
+	e4LaG, ezxNJ, ejoDE, eYrLt,
+	e7P1E, e2XqV,
+	ew1MU, evx6u,
+	elehZ, emczk, e4dUv, e8eqN, e61IN, eLgde, eqzJP, e1H8y, ees0C,
+	e12e6, e7yYd,
+	eEokv, eoWpR,
+	edEH2,
+	eHbw2, ecbjY,
+	eVGBl,
+	eirEe,
+	eE6bF, e0ozd, ehvHl,
+	eBic9, eqiBK,
+	ewWTP, efsRV, e1gqs, eRcQ1, e0p1T,
+	eKkXc, eqFPo, ep2bu, e1YFi,
+	e3jhB, e44kv,
+	e6yTL,
+	eMBNn, ecQel,
+	ebcWs, eZc82,
+	eGE6j, e08Oy, eXBJg, eF8OQ, eXKx7,
+	eDE5z, eMYNT,
+	ezwaM, eTIBt, et0Xd, eUOOB, ea7aQ, eom8q,
+	eSsE4, e5kB5,
+	eY88v, eduu9, eg2as,
+	eqvIm, eRLGG, ev1QV, en7KG,
+	ewi4t, eU9qE,
+	e7ZQ0, eItag,
+	eW09b, eDkXF,
+	eSpYx, eDppY, e3FuZ, eC59Y, eCjZO, e9eMD, euWz7, eaMG3, eHjMY, egaah, ed8EI, egBkK, erGoN, eVOf1, eZQLU, ew6HZ, eh3kn,
+	e6RL9, enFn1,
+	e0Pga, edIp0,
+	e13m7, eI0Xv, etgVH, ebPLf, eDWWP, ewPn2,
+	eApNr, eMO3k,
+	euWe6, esTb1, e7rDK, e6irK,
+	eAATA, ebytK, etjQ1,
+	evtub, eBg6l, eXqgY, eHoTs, eTbri,
+	e2NK2, eKkTB,
+	eVxzS, eVtOu, ecPO8,
+	etSS7, eLrGr, ebvnQ, edlTU, ejscD, e0X64, eK62S,
+	eUWhT, eFjBw, ek4fI,
+	elJh5, eaix2, eTnNl,
+	ekYdQ, eSfJj, e9sf8, e1ENy, esCzC, eCNhq, evVcd,
+	e0IF1, eVLwi,
+	ehUjL, el9P8, ehVW1, e3Qk5,
+	exJhy, eK3XN,
+	eSc4y, ex6v0,
+	etcd5, ePK23,
+	eThCn, e5SGM, eCl7m, eZ1lR, eeQX5, eOxOW, eAj3z, eHcIx,
+	e7eoP, ewq0T,
+	e8EuU, eMEz3, epQW3,
+	eCfad, eau17, eBco9, eisTc, emOFn, e7Czo, eHVbG, eDYbv, e91Oh, eWCI1, e1zET, egYSL, e5lJm, ezIvC, egbEP, egL2k, eGWLy, eEMz1,
+	eaYbA, eNMOM,
+	e2gxO, eEwhB, eOamu, eF7Ce, e2cLU, eoCEt,
+	ePP9d, e1dxJ,
+	ewseJ, eBlgO, eYK2Q, e0tFU, eSQUh, eHARd, emJV7, exEG8, ePGEv,
+	ecVmn, e4mz3, ejXZi,
+	e77uX, eGLiP, e1uvy, e9Q7f, ezhFg, eIhOc, e8wQd, e6P5l, emPnE, ewCy0, eBElW, eOGbw, eksTW, erZOW, e0AQy, emuVi, ecVga, eZhxU, eumuJ, eY24I, ebuxG,
+	eabJU, eFLwe,
+	e1N85, eoqHB, eCdRZ, eTsR3, eYclN, ellMi,
+	eQiI7, eazRg,
+	ezTd9, eDYrN, eKoox, ep49c,
+	e0jYQ, exWen, eiEjN,
+	ezHaZ, ezZK3, e8PHr, ec0I8, erBVz, et2K6, ePkNC, exPJL, eJgt8, eXUzF, euKJm, eyl0Z, eVy5i, ey040, eB7zv, epU1r, e5H05, eV0XX, eXhy5, eeTK4, eGdVb,
+	eYXYv, eDvXS,
+	efTSZ, e4hg0, edt2o, eMNk6,
+	e2HEE, e3vcu, eI5ND,
+	eC4kX, etD6e,
+	edZOv, eQ2GH,
+	eVI4w, eHlLb,
+	eTLo5,
+	eoSOf,
+	eWDVj, eaRLF, ekMxp, eOT6W, encuI, eLcVE, eAvyE, e6bOD, eMlhq,
+	eexZ3, ejuht,
+	eS1Ln, eoSp1, eZJz8,
+	eHRTy, edfKn, eqDkm,
+	eYQRs, eUyDP, efFs3, eFdmJ, eGvMd, eIy77,
+	e70tc, efd5n,
+	e8cpI, efOR9,
+	eVSmY, eZRL0, etIdA, ex2m8,
+	ezeDC, eisz4, ePve9,
+	ev7rq, ecrHt,
+	e6Ryl, eLAK4, eBhq5, e24Ww, eJX68, esI2h, e6Jyv, ecXok, essv1, edjsR, e24kF, etrw2, eA6CY, e7mSD, eR0EC, endo3, eRU6c,
+	ek6gA, eIggk, e3A80,
+	e4g0M, eBfEG, ebHDG, eEVii, esL3S, edE8I,
+	eAfdm, eWFa7,
+	ewGBO, eEJBq, ejTWK,
+	eiqdA, ehDf5, eO5xQ, e4guQ,
+	eOkKV, emGb8,
+	etT9R, ewoYF, eLV5G, eGSH2,
+	eu3R1,
+	emug3, eb27G, eiG3e, eo8o3, er7Tc,
+	ehVOE, e1fkK, expHL, eEiyC, ewyMf, eHQwc,
+	ekz1P, eERyK,
+	eOeqR, eH6VX, eToaV, ensOM, eu8MV, ex9FJ, eqw0Z,
+	e3ozw, eu2WI, eYmnE,
+	e9DL8,
+	epn1B, eZ1tz,
+	e9kvp, efeyc,
+	eOfYK, ed9Ix, eD5fK, exS1L,
+	eaupK, eOabi, eDjRF,
+	ein10, efRly,
+	eKUWJ, eSppT, e3UV2, e8IQy, eY0BF, eaUct, eCdMc,
+	e3xbt, e6qDs, eGdzX, e13IW,
+	efdB1, e13Cc, egbT5, eJMW1, eUVZt, e8fgi, eNthJ, eRQNY, eesiT, e8tiD, eEttc,
+	eJtma, ePp6G, eceNc,
+	exiBc, eNkYI, edIcC, eHf9H, eeEhP, e1DGa, emEGc, e8UXL, eAv4l, e7QeR, eymuG, e1zlE, ez7bz, eZ4zE,
+	erx9F, e5eWE, esK1h,
+	e36R4, eElvs, exjYt, e3qQ6, eK6C0, eZnep, edNnK, ewRL5,
+	ewMvj, eWguW, eIi2M, enbwA, eYXSd, eOABs, eudxj, etn1X, enSvH, e2xpt, euNHS, ewQDU, e2qxw, ePFeM, efwLh, ePENl, e0t93, eMQHp, eJsd8, eOPNZ, eM4cV, eozE7, ecETe, e6UrL, eKXKj,
+	ey5hN, eEYih, ersQt, eU2nI, eyoAw, e1Vu9, ezsLe, enadw, eGOly, e2qlL, e1Dk5, eKefM,
+	ehZRf, e5SPg, e6WU5,
+	ej6Ed, eCmPX, eiuLx, eV0Qt, eRe4r, eXEHI, evX3K, egJp5, eQepz, erNcH, et4fn,
+	epB9M, emUz8, eTtzl, eVPqa,
+	eOhVD, eCHdd, eKGDA, evhUp, e58up, eluC2, eIoOs, eUwKQ, eVIaU, eDFIf, ebbCH, ewNCH, esP9I,
+	etYEG, eEBOL, eWtu4, eGBzF,
+	eFYY8, eO8w1, eVLx1, ezs8r, eAyyi, eXi4c, eBmur, e1nTQ, eswFG, enLaE, edLHh, ebVv0,
+	e8Vsq, e8Mbz, eaHui, e0T7t smithy.SchemaExtensions
+
+var imoY3 = n("Autocomplete")
+var iVhnE = n("Geocode")
+var iOSep = n("GetPlace")
+var ii0BA = n("ReverseGeocode")
+var ieLi9 = n("SearchNearby")
+var iPbiE = n("SearchText")
+var ix7Ss = n("Suggest")
+var iZ1QL = n("PlacesService")
+var irhKV = n("AccessDeniedException")
+var iZGYf = n("AccessPoint")
+var i9bdV = n("AccessPointList")
+var iN5XM = n("AccessPointType")
+var i492B = n("AccessRestriction")
+var iuPtg = n("AccessRestrictionList")
+var ighYo = n("Address")
+var izumq = n("AddressComponentMatchScores")
+var iiMKb = n("AddressComponentPhonemes")
+var i3Jqs = n("AddressTranslationComponent")
+var i5eYt = n("AddressTranslationComponentList")
+var ilFqG = n("AdminNames")
+var iGYYb = n("AdminNamesList")
+var ikxtN = n("AdminNamesPreference")
+var ifvLd = n("ApiKey")
+var ik5Y2 = n("AutocompleteAdditionalFeature")
+var i77zO = n("AutocompleteAdditionalFeatureList")
+var iGYMc = n("AutocompleteAddressHighlights")
+var ihjq8 = n("AutocompleteFilter")
+var iFZN2 = n("AutocompleteFilterPlaceType")
+var il0lx = n("AutocompleteFilterPlaceTypeList")
+var iRCot = n("AutocompleteHighlights")
+var iHIDk = n("AutocompleteIntendedUse")
+var iRV8M = n("AutocompleteResultItem")
+var iVNNI = n("AutocompleteResultItemList")
+var i6u13 = n("BoundingBox")
+var if4OA = n("BusinessChain")
+var i6lvG = n("BusinessChainList")
+var iqIEM = n("Category")
+var iP3bt = n("CategoryList")
+var iUltQ = n("ComponentMatchScores")
+var ihNLp = n("ContactDetails")
+var i2jSK = n("ContactDetailsList")
+var iS0ky = n("Contacts")
+var i0Wwx = n("Country")
+var iMJqC = n("CountryCode")
+var i2Ym5 = n("CountryCode2")
+var im3WX = n("CountryCode3")
+var irvdj = n("CountryCodeList")
+var iwFq8 = n("CountryHighlights")
+var ibKdy = n("CrossReference")
+var ik6hP = n("CrossReferenceList")
+var iOyLT = n("DistanceMeters")
+var igRCF = n("DurationSeconds")
+var iqzOw = n("FilterBusinessChainList")
+var iMZaF = n("FilterCategoryList")
+var ir5JA = n("FilterCircle")
+var icBea = n("FilterFoodTypeList")
+var i97JC = n("FoodType")
+var iIGjG = n("FoodTypeList")
+var iMSZm = n("GeocodeAdditionalFeature")
+var ifktv = n("GeocodeAdditionalFeatureList")
+var iBcLR = n("GeocodeAddressNamesMode")
+var irOaS = n("GeocodeFilter")
+var ixqQB = n("GeocodeFilterPlaceType")
+var idKB7 = n("GeocodeFilterPlaceTypeList")
+var iIm80 = n("GeocodeIntendedUse")
+var icz5Q = n("GeocodeParsedQuery")
+var i8L5F = n("GeocodeParsedQueryAddressComponents")
+var iWTVX = n("GeocodeQueryComponents")
+var iThQT = n("GeocodeResultItem")
+var iTpvx = n("GeocodeResultItemList")
+var iiyQm = n("GetPlaceAdditionalFeature")
+var iqxav = n("GetPlaceAdditionalFeatureList")
+var iI7VB = n("GetPlaceAddressNamesMode")
+var ijfeR = n("GetPlaceIntendedUse")
+var i9DMT = n("Heading")
+var i4LaG = n("Highlight")
+var i7P1E = n("HighlightList")
+var iw1MU = n("InternalServerException")
+var ilehZ = n("Intersection")
+var i12e6 = n("IntersectionHighlightsList")
+var iEokv = n("IntersectionList")
+var idEH2 = n("IntersectionStreet")
+var iHbw2 = n("IntersectionStreetList")
+var iVGBl = n("LanguageTag")
+var iirEe = n("MatchScore")
+var iE6bF = n("MatchScoreDetails")
+var iBic9 = n("MatchScoreList")
+var iwWTP = n("OpeningHours")
+var iKkXc = n("OpeningHoursComponents")
+var i3jhB = n("OpeningHoursComponentsList")
+var i6yTL = n("OpeningHoursDisplay")
+var iMBNn = n("OpeningHoursDisplayList")
+var ibcWs = n("OpeningHoursList")
+var iGE6j = n("ParsedQueryComponent")
+var iDE5z = n("ParsedQueryComponentList")
+var izwaM = n("ParsedQuerySecondaryAddressComponent")
+var iSsE4 = n("ParsedQuerySecondaryAddressComponentList")
+var iY88v = n("PhonemeDetails")
+var iqvIm = n("PhonemeTranscription")
+var iwi4t = n("PhonemeTranscriptionList")
+var i7ZQ0 = n("PlaceAttribute")
+var iW09b = n("PlaceAttributeList")
+var iSpYx = n("PlaceType")
+var i6RL9 = n("Position")
+var i0Pga = n("PostalAuthority")
+var i13m7 = n("PostalCodeDetails")
+var iApNr = n("PostalCodeDetailsList")
+var iuWe6 = n("PostalCodeMode")
+var iAATA = n("PostalCodeType")
+var ivtub = n("QueryRefinement")
+var i2NK2 = n("QueryRefinementList")
+var iVxzS = n("QueryType")
+var itSS7 = n("RecordTypeCode")
+var iUWhT = n("Region")
+var ilJh5 = n("RegionHighlights")
+var ikYdQ = n("RelatedPlace")
+var i0IF1 = n("RelatedPlaceList")
+var ihUjL = n("ReverseGeocodeAdditionalFeature")
+var ixJhy = n("ReverseGeocodeAdditionalFeatureList")
+var iSc4y = n("ReverseGeocodeAddressNamesMode")
+var itcd5 = n("ReverseGeocodeFilter")
+var iThCn = n("ReverseGeocodeFilterPlaceType")
+var i7eoP = n("ReverseGeocodeFilterPlaceTypeList")
+var i8EuU = n("ReverseGeocodeIntendedUse")
+var iCfad = n("ReverseGeocodeResultItem")
+var iaYbA = n("ReverseGeocodeResultItemList")
+var i2gxO = n("SearchNearbyAdditionalFeature")
+var iPP9d = n("SearchNearbyAdditionalFeatureList")
+var iwseJ = n("SearchNearbyFilter")
+var icVmn = n("SearchNearbyIntendedUse")
+var i77uX = n("SearchNearbyResultItem")
+var iabJU = n("SearchNearbyResultItemList")
+var i1N85 = n("SearchTextAdditionalFeature")
+var iQiI7 = n("SearchTextAdditionalFeatureList")
+var izTd9 = n("SearchTextFilter")
+var i0jYQ = n("SearchTextIntendedUse")
+var izHaZ = n("SearchTextResultItem")
+var iYXYv = n("SearchTextResultItemList")
+var ifTSZ = n("SearchTextTravelMode")
+var i2HEE = n("SecondaryAddressComponent")
+var iC4kX = n("SecondaryAddressComponentList")
+var idZOv = n("SecondaryAddressComponentMatchScore")
+var iVI4w = n("SecondaryAddressComponentMatchScoreList")
+var iTLo5 = n("SensitiveBoolean")
+var ioSOf = n("SensitiveString")
+var iWDVj = n("StreetComponents")
+var iexZ3 = n("StreetComponentsList")
+var iS1Ln = n("SubRegion")
+var iHRTy = n("SubRegionHighlights")
+var iYQRs = n("SuggestAdditionalFeature")
+var i70tc = n("SuggestAdditionalFeatureList")
+var i8cpI = n("SuggestAddressHighlights")
+var iVSmY = n("SuggestFilter")
+var izeDC = n("SuggestHighlights")
+var iv7rq = n("SuggestIntendedUse")
+var i6Ryl = n("SuggestPlaceResult")
+var ik6gA = n("SuggestQueryResult")
+var i4g0M = n("SuggestResultItem")
+var iAfdm = n("SuggestResultItemList")
+var iwGBO = n("SuggestResultItemType")
+var iiqdA = n("SuggestTravelMode")
+var iOkKV = n("ThrottlingException")
+var itT9R = n("TimeZone")
+var iu3R1 = n("Token")
+var imug3 = n("TranslationDetails")
+var ihVOE = n("TranslationName")
+var ikz1P = n("TranslationNameList")
+var iOeqR = n("TranslationNameType")
+var i3ozw = n("TypePlacement")
+var i9DL8 = n("TypeSeparator")
+var ipn1B = n("UspsZip")
+var i9kvp = n("UspsZipPlus4")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var i3xbt = n("ZipClassificationCode")
+var ifdB1 = n("AutocompleteRequest")
+var iJtma = n("AutocompleteResponse")
+var ixiBc = n("GeocodeRequest")
+var irx9F = n("GeocodeResponse")
+var i36R4 = n("GetPlaceRequest")
+var iwMvj = n("GetPlaceResponse")
+var iy5hN = n("ReverseGeocodeRequest")
+var ihZRf = n("ReverseGeocodeResponse")
+var ij6Ed = n("SearchNearbyRequest")
+var ipB9M = n("SearchNearbyResponse")
+var iOhVD = n("SearchTextRequest")
+var itYEG = n("SearchTextResponse")
+var iFYY8 = n("SuggestRequest")
+var i8Vsq = n("SuggestResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pDouble = p("Double")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/autocomplete",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/geocode",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/place/{PlaceId}",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/reverse-geocode",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/search-nearby",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/search-text",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/suggest",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reason"}}, DirectMask: 0x1}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "fieldList"}}, DirectMask: 0x1}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "key"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-geo-pricing-bucket"}}, DirectMask: 0x80}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "additional-features"}}, DirectMask: 0x10}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "language"}}, DirectMask: 0x10}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "political-view"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "intended-use"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "address-names-mode"}}, DirectMask: 0x10}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "reason"}}, DirectMask: 0x1}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "fieldList"}}, DirectMask: 0x1}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "name"}}, DirectMask: 0x1}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "key"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-geo-pricing-bucket"}}, DirectMask: 0x80}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "additional-features"}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "language"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "political-view"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "intended-use"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "address-names-mode"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAccessPoint = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessPoint_Position, &sAccessPoint_Type, &sAccessPoint_Primary, &sAccessPoint_Label}}
-var m_AccessPointList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessPointList_member}}
-var mAccessPointType = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessPointType_DELIVERY, &sAccessPointType_EMERGENCY, &sAccessPointType_ENTRANCE, &sAccessPointType_LOADING, &sAccessPointType_OTHER, &sAccessPointType_PARKING, &sAccessPointType_TAXI}}
-var mAccessRestriction = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessRestriction_Restricted, &sAccessRestriction_Categories}}
-var m_AccessRestrictionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessRestrictionList_member}}
-var mAddress = smithy.SchemaMembers{List: []*smithy.Schema{&sAddress_Label, &sAddress_Country, &sAddress_Region, &sAddress_SubRegion, &sAddress_Locality, &sAddress_District, &sAddress_SubDistrict, &sAddress_PostalCode, &sAddress_Block, &sAddress_SubBlock, &sAddress_Intersection, &sAddress_Street, &sAddress_StreetComponents, &sAddress_AddressNumber, &sAddress_Building, &sAddress_SecondaryAddressComponents}, Hash: &hAddress}
-var mAddressComponentMatchScores = smithy.SchemaMembers{List: []*smithy.Schema{&sAddressComponentMatchScores_Country, &sAddressComponentMatchScores_Region, &sAddressComponentMatchScores_SubRegion, &sAddressComponentMatchScores_Locality, &sAddressComponentMatchScores_District, &sAddressComponentMatchScores_SubDistrict, &sAddressComponentMatchScores_PostalCode, &sAddressComponentMatchScores_Block, &sAddressComponentMatchScores_SubBlock, &sAddressComponentMatchScores_Intersection, &sAddressComponentMatchScores_AddressNumber, &sAddressComponentMatchScores_Building, &sAddressComponentMatchScores_SecondaryAddressComponents}, Hash: &hAddressComponentMatchScores}
-var mAddressComponentPhonemes = smithy.SchemaMembers{List: []*smithy.Schema{&sAddressComponentPhonemes_Country, &sAddressComponentPhonemes_Region, &sAddressComponentPhonemes_SubRegion, &sAddressComponentPhonemes_Locality, &sAddressComponentPhonemes_District, &sAddressComponentPhonemes_SubDistrict, &sAddressComponentPhonemes_Block, &sAddressComponentPhonemes_SubBlock, &sAddressComponentPhonemes_Street}, Hash: &hAddressComponentPhonemes}
-var mAddressTranslationComponent = smithy.SchemaMembers{List: []*smithy.Schema{&sAddressTranslationComponent_DISTRICT, &sAddressTranslationComponent_LOCALITY, &sAddressTranslationComponent_REGION, &sAddressTranslationComponent_SUB_REGION}}
-var m_AddressTranslationComponentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AddressTranslationComponentList_member}}
-var mAdminNames = smithy.SchemaMembers{List: []*smithy.Schema{&sAdminNames_Names, &sAdminNames_Preference}}
-var m_AdminNamesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdminNamesList_member}}
-var mAdminNamesPreference = smithy.SchemaMembers{List: []*smithy.Schema{&sAdminNamesPreference_ALTERNATIVE, &sAdminNamesPreference_PRIMARY}}
-var mAutocompleteAdditionalFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sAutocompleteAdditionalFeature_CORE}}
-var m_AutocompleteAdditionalFeatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AutocompleteAdditionalFeatureList_member}}
-var mAutocompleteAddressHighlights = smithy.SchemaMembers{List: []*smithy.Schema{&sAutocompleteAddressHighlights_Label, &sAutocompleteAddressHighlights_Country, &sAutocompleteAddressHighlights_Region, &sAutocompleteAddressHighlights_SubRegion, &sAutocompleteAddressHighlights_Locality, &sAutocompleteAddressHighlights_District, &sAutocompleteAddressHighlights_SubDistrict, &sAutocompleteAddressHighlights_Street, &sAutocompleteAddressHighlights_Block, &sAutocompleteAddressHighlights_SubBlock, &sAutocompleteAddressHighlights_Intersection, &sAutocompleteAddressHighlights_PostalCode, &sAutocompleteAddressHighlights_AddressNumber, &sAutocompleteAddressHighlights_Building}, Hash: &hAutocompleteAddressHighlights}
-var mAutocompleteFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sAutocompleteFilter_BoundingBox, &sAutocompleteFilter_Circle, &sAutocompleteFilter_IncludeCountries, &sAutocompleteFilter_IncludePlaceTypes}}
-var mAutocompleteFilterPlaceType = smithy.SchemaMembers{List: []*smithy.Schema{&sAutocompleteFilterPlaceType_LOCALITY, &sAutocompleteFilterPlaceType_POSTAL_CODE, &sAutocompleteFilterPlaceType_STREET, &sAutocompleteFilterPlaceType_INTERSECTION, &sAutocompleteFilterPlaceType_POINT_ADDRESS, &sAutocompleteFilterPlaceType_INTERPOLATED_ADDRESS, &sAutocompleteFilterPlaceType_COUNTRY, &sAutocompleteFilterPlaceType_REGION}}
-var m_AutocompleteFilterPlaceTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AutocompleteFilterPlaceTypeList_member}}
-var mAutocompleteHighlights = smithy.SchemaMembers{List: []*smithy.Schema{&sAutocompleteHighlights_Title, &sAutocompleteHighlights_Address}}
-var mAutocompleteIntendedUse = smithy.SchemaMembers{List: []*smithy.Schema{&sAutocompleteIntendedUse_SINGLE_USE}}
-var mAutocompleteResultItem = smithy.SchemaMembers{List: []*smithy.Schema{&sAutocompleteResultItem_PlaceId, &sAutocompleteResultItem_PlaceType, &sAutocompleteResultItem_Title, &sAutocompleteResultItem_Address, &sAutocompleteResultItem_Distance, &sAutocompleteResultItem_Language, &sAutocompleteResultItem_PoliticalView, &sAutocompleteResultItem_Highlights, &sAutocompleteResultItem_EstimatedPointAddress}, Hash: &hAutocompleteResultItem}
-var m_AutocompleteResultItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AutocompleteResultItemList_member}}
-var m_BoundingBox = smithy.SchemaMembers{List: []*smithy.Schema{&s_BoundingBox_member}}
-var mBusinessChain = smithy.SchemaMembers{List: []*smithy.Schema{&sBusinessChain_Name, &sBusinessChain_Id}}
-var m_BusinessChainList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BusinessChainList_member}}
-var mCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sCategory_Id, &sCategory_Name, &sCategory_LocalizedName, &sCategory_Primary}}
-var m_CategoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CategoryList_member}}
-var mComponentMatchScores = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentMatchScores_Title, &sComponentMatchScores_Address}}
-var mContactDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sContactDetails_Label, &sContactDetails_Value, &sContactDetails_Categories}}
-var m_ContactDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContactDetailsList_member}}
-var mContacts = smithy.SchemaMembers{List: []*smithy.Schema{&sContacts_Phones, &sContacts_Faxes, &sContacts_Websites, &sContacts_Emails}}
-var mCountry = smithy.SchemaMembers{List: []*smithy.Schema{&sCountry_Code2, &sCountry_Code3, &sCountry_Name}}
-var m_CountryCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CountryCodeList_member}}
-var mCountryHighlights = smithy.SchemaMembers{List: []*smithy.Schema{&sCountryHighlights_Code, &sCountryHighlights_Name}}
-var mCrossReference = smithy.SchemaMembers{List: []*smithy.Schema{&sCrossReference_Source, &sCrossReference_SourcePlaceId, &sCrossReference_SourceCategories}}
-var m_CrossReferenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CrossReferenceList_member}}
-var m_FilterBusinessChainList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterBusinessChainList_member}}
-var m_FilterCategoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterCategoryList_member}}
-var mFilterCircle = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterCircle_Center, &sFilterCircle_Radius}}
-var m_FilterFoodTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterFoodTypeList_member}}
-var mFoodType = smithy.SchemaMembers{List: []*smithy.Schema{&sFoodType_LocalizedName, &sFoodType_Id, &sFoodType_Primary}}
-var m_FoodTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FoodTypeList_member}}
-var mGeocodeAdditionalFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sGeocodeAdditionalFeature_TIME_ZONE, &sGeocodeAdditionalFeature_ACCESS, &sGeocodeAdditionalFeature_SECONDARY_ADDRESSES, &sGeocodeAdditionalFeature_INTERSECTIONS}}
-var m_GeocodeAdditionalFeatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GeocodeAdditionalFeatureList_member}}
-var mGeocodeAddressNamesMode = smithy.SchemaMembers{List: []*smithy.Schema{&sGeocodeAddressNamesMode_MATCHED, &sGeocodeAddressNamesMode_ADMINISTRATIVE}}
-var mGeocodeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sGeocodeFilter_IncludeCountries, &sGeocodeFilter_IncludePlaceTypes}}
-var mGeocodeFilterPlaceType = smithy.SchemaMembers{List: []*smithy.Schema{&sGeocodeFilterPlaceType_LOCALITY, &sGeocodeFilterPlaceType_POSTAL_CODE, &sGeocodeFilterPlaceType_INTERSECTION, &sGeocodeFilterPlaceType_STREET, &sGeocodeFilterPlaceType_POINT_ADDRESS, &sGeocodeFilterPlaceType_INTERPOLATED_ADDRESS, &sGeocodeFilterPlaceType_SECONDARY_ADDRESS, &sGeocodeFilterPlaceType_POINT_OF_INTEREST, &sGeocodeFilterPlaceType_COUNTRY, &sGeocodeFilterPlaceType_REGION}, Hash: &hGeocodeFilterPlaceType}
-var m_GeocodeFilterPlaceTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GeocodeFilterPlaceTypeList_member}}
-var mGeocodeIntendedUse = smithy.SchemaMembers{List: []*smithy.Schema{&sGeocodeIntendedUse_SINGLE_USE, &sGeocodeIntendedUse_STORAGE}}
-var mGeocodeParsedQuery = smithy.SchemaMembers{List: []*smithy.Schema{&sGeocodeParsedQuery_Title, &sGeocodeParsedQuery_Address}}
-var mGeocodeParsedQueryAddressComponents = smithy.SchemaMembers{List: []*smithy.Schema{&sGeocodeParsedQueryAddressComponents_Country, &sGeocodeParsedQueryAddressComponents_Region, &sGeocodeParsedQueryAddressComponents_SubRegion, &sGeocodeParsedQueryAddressComponents_Locality, &sGeocodeParsedQueryAddressComponents_District, &sGeocodeParsedQueryAddressComponents_SubDistrict, &sGeocodeParsedQueryAddressComponents_PostalCode, &sGeocodeParsedQueryAddressComponents_Block, &sGeocodeParsedQueryAddressComponents_SubBlock, &sGeocodeParsedQueryAddressComponents_Street, &sGeocodeParsedQueryAddressComponents_AddressNumber, &sGeocodeParsedQueryAddressComponents_Building, &sGeocodeParsedQueryAddressComponents_SecondaryAddressComponents, &sGeocodeParsedQueryAddressComponents_OtherComponents}, Hash: &hGeocodeParsedQueryAddressComponents}
-var mGeocodeQueryComponents = smithy.SchemaMembers{List: []*smithy.Schema{&sGeocodeQueryComponents_Country, &sGeocodeQueryComponents_Region, &sGeocodeQueryComponents_SubRegion, &sGeocodeQueryComponents_Locality, &sGeocodeQueryComponents_District, &sGeocodeQueryComponents_Street, &sGeocodeQueryComponents_AddressNumber, &sGeocodeQueryComponents_PostalCode}}
-var mGeocodeResultItem = smithy.SchemaMembers{List: []*smithy.Schema{&sGeocodeResultItem_PlaceId, &sGeocodeResultItem_PlaceType, &sGeocodeResultItem_Title, &sGeocodeResultItem_Address, &sGeocodeResultItem_AddressNumberCorrected, &sGeocodeResultItem_PostalCodeDetails, &sGeocodeResultItem_Position, &sGeocodeResultItem_Distance, &sGeocodeResultItem_MapView, &sGeocodeResultItem_Categories, &sGeocodeResultItem_FoodTypes, &sGeocodeResultItem_AccessPoints, &sGeocodeResultItem_TimeZone, &sGeocodeResultItem_PoliticalView, &sGeocodeResultItem_MatchScores, &sGeocodeResultItem_ParsedQuery, &sGeocodeResultItem_Intersections, &sGeocodeResultItem_MainAddress, &sGeocodeResultItem_SecondaryAddresses, &sGeocodeResultItem_Translations, &sGeocodeResultItem_EstimatedPointAddress}, Hash: &hGeocodeResultItem}
-var m_GeocodeResultItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GeocodeResultItemList_member}}
-var mGetPlaceAdditionalFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlaceAdditionalFeature_TIME_ZONE, &sGetPlaceAdditionalFeature_PHONEMES, &sGetPlaceAdditionalFeature_ACCESS, &sGetPlaceAdditionalFeature_CONTACT, &sGetPlaceAdditionalFeature_SECONDARY_ADDRESSES, &sGetPlaceAdditionalFeature_CROSS_REFERENCES}}
-var m_GetPlaceAdditionalFeatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GetPlaceAdditionalFeatureList_member}}
-var mGetPlaceAddressNamesMode = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlaceAddressNamesMode_ADMINISTRATIVE}}
-var mGetPlaceIntendedUse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlaceIntendedUse_SINGLE_USE, &sGetPlaceIntendedUse_STORAGE}}
-var mHighlight = smithy.SchemaMembers{List: []*smithy.Schema{&sHighlight_StartIndex, &sHighlight_EndIndex, &sHighlight_Value}}
-var m_HighlightList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HighlightList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mIntersection = smithy.SchemaMembers{List: []*smithy.Schema{&sIntersection_PlaceId, &sIntersection_Title, &sIntersection_Address, &sIntersection_Position, &sIntersection_Distance, &sIntersection_RouteDistance, &sIntersection_MapView, &sIntersection_AccessPoints}}
-var m_IntersectionHighlightsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntersectionHighlightsList_member}}
-var m_IntersectionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntersectionList_member}}
-var m_IntersectionStreetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntersectionStreetList_member}}
-var mMatchScoreDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sMatchScoreDetails_Overall, &sMatchScoreDetails_Components}}
-var m_MatchScoreList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatchScoreList_member}}
-var mOpeningHours = smithy.SchemaMembers{List: []*smithy.Schema{&sOpeningHours_Display, &sOpeningHours_OpenNow, &sOpeningHours_Components, &sOpeningHours_Categories}}
-var mOpeningHoursComponents = smithy.SchemaMembers{List: []*smithy.Schema{&sOpeningHoursComponents_OpenTime, &sOpeningHoursComponents_OpenDuration, &sOpeningHoursComponents_Recurrence}}
-var m_OpeningHoursComponentsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OpeningHoursComponentsList_member}}
-var m_OpeningHoursDisplayList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OpeningHoursDisplayList_member}}
-var m_OpeningHoursList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OpeningHoursList_member}}
-var mParsedQueryComponent = smithy.SchemaMembers{List: []*smithy.Schema{&sParsedQueryComponent_StartIndex, &sParsedQueryComponent_EndIndex, &sParsedQueryComponent_Value, &sParsedQueryComponent_QueryComponent}}
-var m_ParsedQueryComponentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParsedQueryComponentList_member}}
-var mParsedQuerySecondaryAddressComponent = smithy.SchemaMembers{List: []*smithy.Schema{&sParsedQuerySecondaryAddressComponent_StartIndex, &sParsedQuerySecondaryAddressComponent_EndIndex, &sParsedQuerySecondaryAddressComponent_Value, &sParsedQuerySecondaryAddressComponent_Number, &sParsedQuerySecondaryAddressComponent_Designator}}
-var m_ParsedQuerySecondaryAddressComponentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParsedQuerySecondaryAddressComponentList_member}}
-var mPhonemeDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sPhonemeDetails_Title, &sPhonemeDetails_Address}}
-var mPhonemeTranscription = smithy.SchemaMembers{List: []*smithy.Schema{&sPhonemeTranscription_Value, &sPhonemeTranscription_Language, &sPhonemeTranscription_Preferred}}
-var m_PhonemeTranscriptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhonemeTranscriptionList_member}}
-var mPlaceAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sPlaceAttribute_DRIVE_THROUGH}}
-var m_PlaceAttributeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PlaceAttributeList_member}}
-var mPlaceType = smithy.SchemaMembers{List: []*smithy.Schema{&sPlaceType_COUNTRY, &sPlaceType_REGION, &sPlaceType_SUB_REGION, &sPlaceType_LOCALITY, &sPlaceType_DISTRICT, &sPlaceType_SUB_DISTRICT, &sPlaceType_POSTAL_CODE, &sPlaceType_BLOCK, &sPlaceType_SUB_BLOCK, &sPlaceType_INTERSECTION, &sPlaceType_STREET, &sPlaceType_POINT_OF_INTEREST, &sPlaceType_POINT_ADDRESS, &sPlaceType_INTERPOLATED_ADDRESS, &sPlaceType_SECONDARY_ADDRESS, &sPlaceType_INFERRED_SECONDARY_ADDRESS}, Hash: &hPlaceType}
-var m_Position = smithy.SchemaMembers{List: []*smithy.Schema{&s_Position_member}}
-var mPostalAuthority = smithy.SchemaMembers{List: []*smithy.Schema{&sPostalAuthority_USPS}}
-var mPostalCodeDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sPostalCodeDetails_PostalCode, &sPostalCodeDetails_PostalAuthority, &sPostalCodeDetails_PostalCodeType, &sPostalCodeDetails_UspsZip, &sPostalCodeDetails_UspsZipPlus4}}
-var m_PostalCodeDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PostalCodeDetailsList_member}}
-var mPostalCodeMode = smithy.SchemaMembers{List: []*smithy.Schema{&sPostalCodeMode_MERGE_ALL_SPANNED_LOCALITIES, &sPostalCodeMode_ENUMERATE_SPANNED_LOCALITIES, &sPostalCodeMode_ENUMERATE_SPANNED_DISTRICTS}}
-var mPostalCodeType = smithy.SchemaMembers{List: []*smithy.Schema{&sPostalCodeType_USPS_ZIP, &sPostalCodeType_USPS_ZIP_PLUS_4}}
-var mQueryRefinement = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryRefinement_RefinedTerm, &sQueryRefinement_OriginalTerm, &sQueryRefinement_StartIndex, &sQueryRefinement_EndIndex}}
-var m_QueryRefinementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryRefinementList_member}}
-var mQueryType = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryType_CATEGORY, &sQueryType_BUSINESS_CHAIN}}
-var mRecordTypeCode = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordTypeCode_FIRM, &sRecordTypeCode_GENERAL, &sRecordTypeCode_HIGH_RISE, &sRecordTypeCode_POST_OFFICE_BOX, &sRecordTypeCode_RURAL, &sRecordTypeCode_STREET}}
-var mRegion = smithy.SchemaMembers{List: []*smithy.Schema{&sRegion_Code, &sRegion_Name}}
-var mRegionHighlights = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionHighlights_Code, &sRegionHighlights_Name}}
-var mRelatedPlace = smithy.SchemaMembers{List: []*smithy.Schema{&sRelatedPlace_PlaceId, &sRelatedPlace_PlaceType, &sRelatedPlace_Title, &sRelatedPlace_Address, &sRelatedPlace_Position, &sRelatedPlace_AccessPoints}}
-var m_RelatedPlaceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RelatedPlaceList_member}}
-var mReverseGeocodeAdditionalFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sReverseGeocodeAdditionalFeature_TIME_ZONE, &sReverseGeocodeAdditionalFeature_ACCESS, &sReverseGeocodeAdditionalFeature_INTERSECTIONS}}
-var m_ReverseGeocodeAdditionalFeatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReverseGeocodeAdditionalFeatureList_member}}
-var mReverseGeocodeAddressNamesMode = smithy.SchemaMembers{List: []*smithy.Schema{&sReverseGeocodeAddressNamesMode_ADMINISTRATIVE}}
-var mReverseGeocodeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sReverseGeocodeFilter_IncludePlaceTypes}}
-var mReverseGeocodeFilterPlaceType = smithy.SchemaMembers{List: []*smithy.Schema{&sReverseGeocodeFilterPlaceType_LOCALITY, &sReverseGeocodeFilterPlaceType_INTERSECTION, &sReverseGeocodeFilterPlaceType_STREET, &sReverseGeocodeFilterPlaceType_POINT_ADDRESS, &sReverseGeocodeFilterPlaceType_INTERPOLATED_ADDRESS, &sReverseGeocodeFilterPlaceType_SECONDARY_ADDRESS, &sReverseGeocodeFilterPlaceType_POINT_OF_INTEREST}}
-var m_ReverseGeocodeFilterPlaceTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReverseGeocodeFilterPlaceTypeList_member}}
-var mReverseGeocodeIntendedUse = smithy.SchemaMembers{List: []*smithy.Schema{&sReverseGeocodeIntendedUse_SINGLE_USE, &sReverseGeocodeIntendedUse_STORAGE}}
-var mReverseGeocodeResultItem = smithy.SchemaMembers{List: []*smithy.Schema{&sReverseGeocodeResultItem_PlaceId, &sReverseGeocodeResultItem_PlaceType, &sReverseGeocodeResultItem_Title, &sReverseGeocodeResultItem_Address, &sReverseGeocodeResultItem_AddressNumberCorrected, &sReverseGeocodeResultItem_PostalCodeDetails, &sReverseGeocodeResultItem_Position, &sReverseGeocodeResultItem_Distance, &sReverseGeocodeResultItem_MapView, &sReverseGeocodeResultItem_Categories, &sReverseGeocodeResultItem_FoodTypes, &sReverseGeocodeResultItem_AccessPoints, &sReverseGeocodeResultItem_TimeZone, &sReverseGeocodeResultItem_PoliticalView, &sReverseGeocodeResultItem_Intersections, &sReverseGeocodeResultItem_MainAddress, &sReverseGeocodeResultItem_EstimatedPointAddress}, Hash: &hReverseGeocodeResultItem}
-var m_ReverseGeocodeResultItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReverseGeocodeResultItemList_member}}
-var mSearchNearbyAdditionalFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchNearbyAdditionalFeature_TIME_ZONE, &sSearchNearbyAdditionalFeature_PHONEMES, &sSearchNearbyAdditionalFeature_ACCESS, &sSearchNearbyAdditionalFeature_CONTACT, &sSearchNearbyAdditionalFeature_CROSS_REFERENCES}}
-var m_SearchNearbyAdditionalFeatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchNearbyAdditionalFeatureList_member}}
-var mSearchNearbyFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchNearbyFilter_BoundingBox, &sSearchNearbyFilter_IncludeCountries, &sSearchNearbyFilter_IncludeCategories, &sSearchNearbyFilter_ExcludeCategories, &sSearchNearbyFilter_IncludeBusinessChains, &sSearchNearbyFilter_ExcludeBusinessChains, &sSearchNearbyFilter_IncludeFoodTypes, &sSearchNearbyFilter_ExcludeFoodTypes}}
-var mSearchNearbyIntendedUse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchNearbyIntendedUse_SINGLE_USE, &sSearchNearbyIntendedUse_STORAGE}}
-var mSearchNearbyResultItem = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchNearbyResultItem_PlaceId, &sSearchNearbyResultItem_PlaceType, &sSearchNearbyResultItem_Title, &sSearchNearbyResultItem_Address, &sSearchNearbyResultItem_AddressNumberCorrected, &sSearchNearbyResultItem_Position, &sSearchNearbyResultItem_Distance, &sSearchNearbyResultItem_MapView, &sSearchNearbyResultItem_Categories, &sSearchNearbyResultItem_FoodTypes, &sSearchNearbyResultItem_BusinessChains, &sSearchNearbyResultItem_Contacts, &sSearchNearbyResultItem_OpeningHours, &sSearchNearbyResultItem_AccessPoints, &sSearchNearbyResultItem_AccessRestrictions, &sSearchNearbyResultItem_TimeZone, &sSearchNearbyResultItem_PoliticalView, &sSearchNearbyResultItem_Phonemes, &sSearchNearbyResultItem_PlaceAttributes, &sSearchNearbyResultItem_CrossReferences}, Hash: &hSearchNearbyResultItem}
-var m_SearchNearbyResultItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchNearbyResultItemList_member}}
-var mSearchTextAdditionalFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchTextAdditionalFeature_TIME_ZONE, &sSearchTextAdditionalFeature_PHONEMES, &sSearchTextAdditionalFeature_ACCESS, &sSearchTextAdditionalFeature_CONTACT, &sSearchTextAdditionalFeature_CROSS_REFERENCES}}
-var m_SearchTextAdditionalFeatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchTextAdditionalFeatureList_member}}
-var mSearchTextFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchTextFilter_BoundingBox, &sSearchTextFilter_Circle, &sSearchTextFilter_IncludeCountries}}
-var mSearchTextIntendedUse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchTextIntendedUse_SINGLE_USE, &sSearchTextIntendedUse_STORAGE}}
-var mSearchTextResultItem = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchTextResultItem_PlaceId, &sSearchTextResultItem_PlaceType, &sSearchTextResultItem_Title, &sSearchTextResultItem_Address, &sSearchTextResultItem_AddressNumberCorrected, &sSearchTextResultItem_Position, &sSearchTextResultItem_Distance, &sSearchTextResultItem_MapView, &sSearchTextResultItem_Categories, &sSearchTextResultItem_FoodTypes, &sSearchTextResultItem_BusinessChains, &sSearchTextResultItem_Contacts, &sSearchTextResultItem_OpeningHours, &sSearchTextResultItem_AccessPoints, &sSearchTextResultItem_AccessRestrictions, &sSearchTextResultItem_TimeZone, &sSearchTextResultItem_PoliticalView, &sSearchTextResultItem_Phonemes, &sSearchTextResultItem_PlaceAttributes, &sSearchTextResultItem_CrossReferences}, Hash: &hSearchTextResultItem}
-var m_SearchTextResultItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchTextResultItemList_member}}
-var mSearchTextTravelMode = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchTextTravelMode_CAR, &sSearchTextTravelMode_SCOOTER, &sSearchTextTravelMode_TRUCK}}
-var mSecondaryAddressComponent = smithy.SchemaMembers{List: []*smithy.Schema{&sSecondaryAddressComponent_Number, &sSecondaryAddressComponent_Designator}}
-var m_SecondaryAddressComponentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecondaryAddressComponentList_member}}
-var mSecondaryAddressComponentMatchScore = smithy.SchemaMembers{List: []*smithy.Schema{&sSecondaryAddressComponentMatchScore_Number}}
-var m_SecondaryAddressComponentMatchScoreList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecondaryAddressComponentMatchScoreList_member}}
-var mStreetComponents = smithy.SchemaMembers{List: []*smithy.Schema{&sStreetComponents_BaseName, &sStreetComponents_Type, &sStreetComponents_TypePlacement, &sStreetComponents_TypeSeparator, &sStreetComponents_Prefix, &sStreetComponents_Suffix, &sStreetComponents_Direction, &sStreetComponents_Language}}
-var m_StreetComponentsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreetComponentsList_member}}
-var mSubRegion = smithy.SchemaMembers{List: []*smithy.Schema{&sSubRegion_Code, &sSubRegion_Name}}
-var mSubRegionHighlights = smithy.SchemaMembers{List: []*smithy.Schema{&sSubRegionHighlights_Code, &sSubRegionHighlights_Name}}
-var mSuggestAdditionalFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggestAdditionalFeature_CORE, &sSuggestAdditionalFeature_TIME_ZONE, &sSuggestAdditionalFeature_PHONEMES, &sSuggestAdditionalFeature_ACCESS, &sSuggestAdditionalFeature_CROSS_REFERENCES}}
-var m_SuggestAdditionalFeatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SuggestAdditionalFeatureList_member}}
-var mSuggestAddressHighlights = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggestAddressHighlights_Label}}
-var mSuggestFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggestFilter_BoundingBox, &sSuggestFilter_Circle, &sSuggestFilter_IncludeCountries}}
-var mSuggestHighlights = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggestHighlights_Title, &sSuggestHighlights_Address}}
-var mSuggestIntendedUse = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggestIntendedUse_SINGLE_USE}}
-var mSuggestPlaceResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggestPlaceResult_PlaceId, &sSuggestPlaceResult_PlaceType, &sSuggestPlaceResult_Address, &sSuggestPlaceResult_Position, &sSuggestPlaceResult_Distance, &sSuggestPlaceResult_MapView, &sSuggestPlaceResult_Categories, &sSuggestPlaceResult_FoodTypes, &sSuggestPlaceResult_BusinessChains, &sSuggestPlaceResult_AccessPoints, &sSuggestPlaceResult_AccessRestrictions, &sSuggestPlaceResult_TimeZone, &sSuggestPlaceResult_PoliticalView, &sSuggestPlaceResult_Phonemes, &sSuggestPlaceResult_PlaceAttributes, &sSuggestPlaceResult_CrossReferences}, Hash: &hSuggestPlaceResult}
-var mSuggestQueryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggestQueryResult_QueryId, &sSuggestQueryResult_QueryType}}
-var mSuggestResultItem = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggestResultItem_Title, &sSuggestResultItem_SuggestResultItemType, &sSuggestResultItem_Place, &sSuggestResultItem_Query, &sSuggestResultItem_Highlights}}
-var m_SuggestResultItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SuggestResultItemList_member}}
-var mSuggestResultItemType = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggestResultItemType_PLACE, &sSuggestResultItemType_QUERY}}
-var mSuggestTravelMode = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggestTravelMode_CAR, &sSuggestTravelMode_SCOOTER, &sSuggestTravelMode_TRUCK}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mTimeZone = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeZone_Name, &sTimeZone_Offset, &sTimeZone_OffsetSeconds}}
-var mTranslationDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslationDetails_Locality, &sTranslationDetails_Region, &sTranslationDetails_District, &sTranslationDetails_SubRegion}}
-var mTranslationName = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslationName_Value, &sTranslationName_Language, &sTranslationName_Type, &sTranslationName_Primary, &sTranslationName_Transliterated}}
-var m_TranslationNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TranslationNameList_member}}
-var mTranslationNameType = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslationNameType_ABBREVIATION, &sTranslationNameType_AREA_CODE, &sTranslationNameType_BASE_NAME, &sTranslationNameType_EXONYM, &sTranslationNameType_SHORTENED, &sTranslationNameType_SYNONYM}}
-var mTypePlacement = smithy.SchemaMembers{List: []*smithy.Schema{&sTypePlacement_BEFORE_BASE_NAME, &sTypePlacement_AFTER_BASE_NAME}}
-var mUspsZip = smithy.SchemaMembers{List: []*smithy.Schema{&sUspsZip_ZipClassificationCode}}
-var mUspsZipPlus4 = smithy.SchemaMembers{List: []*smithy.Schema{&sUspsZipPlus4_RecordTypeCode}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason, &sValidationException_FieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_Name, &sValidationExceptionField_Message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_MISSING, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER, &sValidationExceptionReason_UNKNOWN_FIELD}}
-var mZipClassificationCode = smithy.SchemaMembers{List: []*smithy.Schema{&sZipClassificationCode_MILITARY, &sZipClassificationCode_POST_OFFICE_BOXES, &sZipClassificationCode_UNIQUE}}
-var mAutocompleteRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAutocompleteRequest_QueryText, &sAutocompleteRequest_MaxResults, &sAutocompleteRequest_BiasPosition, &sAutocompleteRequest_Filter, &sAutocompleteRequest_PostalCodeMode, &sAutocompleteRequest_AdditionalFeatures, &sAutocompleteRequest_Language, &sAutocompleteRequest_PoliticalView, &sAutocompleteRequest_IntendedUse, &sAutocompleteRequest_Key}, Hash: &hAutocompleteRequest}
-var mAutocompleteResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAutocompleteResponse_PricingBucket, &sAutocompleteResponse_ResultItems}}
-var mGeocodeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGeocodeRequest_QueryText, &sGeocodeRequest_QueryComponents, &sGeocodeRequest_MaxResults, &sGeocodeRequest_BiasPosition, &sGeocodeRequest_Filter, &sGeocodeRequest_AdditionalFeatures, &sGeocodeRequest_Language, &sGeocodeRequest_PoliticalView, &sGeocodeRequest_IntendedUse, &sGeocodeRequest_Key, &sGeocodeRequest_PostalCodeMode, &sGeocodeRequest_AddressTranslations, &sGeocodeRequest_AddressNamesMode}, Hash: &hGeocodeRequest}
-var mGeocodeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGeocodeResponse_PricingBucket, &sGeocodeResponse_ResultItems}}
-var mGetPlaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlaceRequest_PlaceId, &sGetPlaceRequest_AdditionalFeatures, &sGetPlaceRequest_Language, &sGetPlaceRequest_PoliticalView, &sGetPlaceRequest_IntendedUse, &sGetPlaceRequest_Key, &sGetPlaceRequest_AddressNamesMode}}
-var mGetPlaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlaceResponse_PlaceId, &sGetPlaceResponse_PlaceType, &sGetPlaceResponse_Title, &sGetPlaceResponse_PricingBucket, &sGetPlaceResponse_Address, &sGetPlaceResponse_AddressNumberCorrected, &sGetPlaceResponse_PostalCodeDetails, &sGetPlaceResponse_Position, &sGetPlaceResponse_MapView, &sGetPlaceResponse_Categories, &sGetPlaceResponse_FoodTypes, &sGetPlaceResponse_BusinessChains, &sGetPlaceResponse_Contacts, &sGetPlaceResponse_OpeningHours, &sGetPlaceResponse_AccessPoints, &sGetPlaceResponse_AccessRestrictions, &sGetPlaceResponse_TimeZone, &sGetPlaceResponse_PoliticalView, &sGetPlaceResponse_Phonemes, &sGetPlaceResponse_MainAddress, &sGetPlaceResponse_SecondaryAddresses, &sGetPlaceResponse_PlaceAttributes, &sGetPlaceResponse_EstimatedPointAddress, &sGetPlaceResponse_CrossReferences}, Hash: &hGetPlaceResponse}
-var mReverseGeocodeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sReverseGeocodeRequest_QueryPosition, &sReverseGeocodeRequest_QueryRadius, &sReverseGeocodeRequest_MaxResults, &sReverseGeocodeRequest_Filter, &sReverseGeocodeRequest_AdditionalFeatures, &sReverseGeocodeRequest_Language, &sReverseGeocodeRequest_PoliticalView, &sReverseGeocodeRequest_IntendedUse, &sReverseGeocodeRequest_Key, &sReverseGeocodeRequest_Heading, &sReverseGeocodeRequest_AddressNamesMode}, Hash: &hReverseGeocodeRequest}
-var mReverseGeocodeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sReverseGeocodeResponse_PricingBucket, &sReverseGeocodeResponse_ResultItems}}
-var mSearchNearbyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchNearbyRequest_QueryPosition, &sSearchNearbyRequest_QueryRadius, &sSearchNearbyRequest_MaxResults, &sSearchNearbyRequest_Filter, &sSearchNearbyRequest_AdditionalFeatures, &sSearchNearbyRequest_Language, &sSearchNearbyRequest_PoliticalView, &sSearchNearbyRequest_IntendedUse, &sSearchNearbyRequest_NextToken, &sSearchNearbyRequest_Key}, Hash: &hSearchNearbyRequest}
-var mSearchNearbyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchNearbyResponse_PricingBucket, &sSearchNearbyResponse_ResultItems, &sSearchNearbyResponse_NextToken}}
-var mSearchTextRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchTextRequest_QueryText, &sSearchTextRequest_QueryId, &sSearchTextRequest_MaxResults, &sSearchTextRequest_BiasPosition, &sSearchTextRequest_Filter, &sSearchTextRequest_AdditionalFeatures, &sSearchTextRequest_Language, &sSearchTextRequest_PoliticalView, &sSearchTextRequest_IntendedUse, &sSearchTextRequest_NextToken, &sSearchTextRequest_TravelMode, &sSearchTextRequest_Key}, Hash: &hSearchTextRequest}
-var mSearchTextResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchTextResponse_PricingBucket, &sSearchTextResponse_ResultItems, &sSearchTextResponse_NextToken}}
-var mSuggestRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggestRequest_QueryText, &sSuggestRequest_MaxResults, &sSuggestRequest_MaxQueryRefinements, &sSuggestRequest_BiasPosition, &sSuggestRequest_Filter, &sSuggestRequest_AdditionalFeatures, &sSuggestRequest_Language, &sSuggestRequest_PoliticalView, &sSuggestRequest_IntendedUse, &sSuggestRequest_TravelMode, &sSuggestRequest_Key}, Hash: &hSuggestRequest}
-var mSuggestResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSuggestResponse_PricingBucket, &sSuggestResponse_ResultItems, &sSuggestResponse_QueryRefinements}}
+var mrhKV = l(&sxSnA)
+var mZGYf = l(&sPgkw, &sj9Nu, &sSxVZ, &st8nW)
+var m9bdV = l(&skwJR)
+var mN5XM = l(&s8uJg, &sld0D, &sgX1p, &sztPz, &sDlyi, &sNpPH, &sadQh)
+var m492B = l(&sKnkD, &sThRG)
+var muPtg = l(&sAeJx)
+var mghYo = lh(&hghYo, &s0kon, &sBqtt, &s2VeD, &sVwSI, &sLyn8, &sSuOr, &s17u1, &shim8, &sZZ6b, &sDvxb, &s5bGn, &sQDCZ, &siVU9, &sznFs, &stECS, &sdAqo)
+var mzumq = lh(&hzumq, &s7h6X, &suxXb, &sSaG2, &saDjt, &s3UdJ, &sibAn, &sIuD9, &suGep, &soVBU, &sI7b5, &soC6h, &sGYfJ, &sgM1K)
+var miMKb = lh(&hiMKb, &s7vjE, &sCiyz, &sIkM7, &sneiH, &sNvd9, &sDLIw, &s3or7, &sVPzh, &s3Kpz)
+var m3Jqs = l(&spWAp, &sfa8V, &snoP2, &s6WPn)
+var m5eYt = l(&swDhO)
+var mlFqG = l(&satyV, &sZ1LL)
+var mGYYb = l(&sCY3e)
+var mkxtN = l(&sgAR1, &spmcx)
+var mk5Y2 = l(&sw7E6)
+var m77zO = l(&sMwSe)
+var mGYMc = lh(&hGYMc, &sOzIS, &sekeS, &sqe1C, &sLFBU, &sHnsU, &s4sY3, &sLlQc, &s3wQn, &szQ2U, &scY09, &smYEn, &scT8H, &smeY9, &sBgcl)
+var mhjq8 = l(&s6PY4, &sZJbC, &s60GQ, &saigH)
+var mFZN2 = l(&stGZ1, &shbrV, &sh87O, &sKp6G, &sYdFL, &sXZLx, &sjuc6, &sv4fE)
+var ml0lx = l(&sEuil)
+var mRCot = l(&s3DgG, &sK0Gz)
+var mHIDk = l(&s3tXm)
+var mRV8M = lh(&hRV8M, &s3mi2, &sOKd1, &snL55, &s7kgq, &shzPj, &sDO5k, &sCWJb, &s2il9, &sdRhz)
+var mVNNI = l(&srI9I)
+var m6u13 = l(&s2GHO)
+var mf4OA = l(&sPJy6, &sB41p)
+var m6lvG = l(&sPjMp)
+var mqIEM = l(&sF8Ms, &sFQER, &sH5q7, &swHm2)
+var mP3bt = l(&sLT8J)
+var mUltQ = l(&s2TMp, &s27KZ)
+var mhNLp = l(&swUGx, &so95P, &smuUj)
+var m2jSK = l(&sI8GS)
+var mS0ky = l(&sIS4v, &skZCn, &s6sXH, &sa9Ge)
+var m0Wwx = l(&skGlJ, &sSyOP, &sROr2)
+var mrvdj = l(&scqDM)
+var mwFq8 = l(&s7oov, &si9FZ)
+var mbKdy = l(&sdjX1, &sXzGq, &sOHAs)
+var mk6hP = l(&s9f6I)
+var mqzOw = l(&sAYUm)
+var mMZaF = l(&sbE3U)
+var mr5JA = l(&syDod, &sBjTP)
+var mcBea = l(&sDyM5)
+var m97JC = l(&sbIu1, &sDPwq, &se72j)
+var mIGjG = l(&szbhO)
+var mMSZm = l(&s6UmN, &sRn2B, &s9gYI, &skMfd)
+var mfktv = l(&sUZ3j)
+var mBcLR = l(&syfSF, &siVkH)
+var mrOaS = l(&so6lh, &sZ9qq)
+var mxqQB = lh(&hxqQB, &s69Hm, &sPenr, &s64za, &s8Gx7, &sDvcp, &s6qYz, &s7noc, &s0Ra3, &sjy3l, &s9eNd)
+var mdKB7 = l(&sC1qp)
+var mIm80 = l(&sqvlj, &sxUI3)
+var mcz5Q = l(&spjR8, &sSwfp)
+var m8L5F = lh(&h8L5F, &sTeZU, &sBO1Z, &sGZlG, &slRa3, &seo4L, &sq6X5, &sOPdi, &sjj9o, &suPUi, &s6qfz, &sfI1E, &ssMYw, &sOndC, &sPSBN)
+var mWTVX = l(&syjwp, &s9Du7, &s5hbV, &sfHHZ, &sWUb0, &sMWHP, &svMrQ, &saoqD)
+var mThQT = lh(&hThQT, &sRPkc, &s7eMM, &spG86, &s36bw, &sT0Av, &sYs6K, &sND3s, &slG7m, &sc0D4, &stbJs, &snE6m, &sr9Ue, &sOHu3, &s13Ep, &sMUAd, &sNy0W, &swePO, &ssME6, &s9UCR, &smH79, &s2xtY)
+var mTpvx = l(&s8CjJ)
+var miyQm = l(&sH8TU, &sCeWC, &sigPV, &s1VPu, &sRqmU, &sH5CA)
+var mqxav = l(&sb49x)
+var mI7VB = l(&smMeS)
+var mjfeR = l(&slVVw, &sGdfb)
+var m4LaG = l(&szxNJ, &sjoDE, &sYrLt)
+var m7P1E = l(&s2XqV)
+var mw1MU = l(&svx6u)
+var mlehZ = l(&smczk, &s4dUv, &s8eqN, &s61IN, &sLgde, &sqzJP, &s1H8y, &ses0C)
+var m12e6 = l(&s7yYd)
+var mEokv = l(&soWpR)
+var mHbw2 = l(&scbjY)
+var mE6bF = l(&s0ozd, &shvHl)
+var mBic9 = l(&sqiBK)
+var mwWTP = l(&sfsRV, &s1gqs, &sRcQ1, &s0p1T)
+var mKkXc = l(&sqFPo, &sp2bu, &s1YFi)
+var m3jhB = l(&s44kv)
+var mMBNn = l(&scQel)
+var mbcWs = l(&sZc82)
+var mGE6j = l(&s08Oy, &sXBJg, &sF8OQ, &sXKx7)
+var mDE5z = l(&sMYNT)
+var mzwaM = l(&sTIBt, &st0Xd, &sUOOB, &sa7aQ, &som8q)
+var mSsE4 = l(&s5kB5)
+var mY88v = l(&sduu9, &sg2as)
+var mqvIm = l(&sRLGG, &sv1QV, &sn7KG)
+var mwi4t = l(&sU9qE)
+var m7ZQ0 = l(&sItag)
+var mW09b = l(&sDkXF)
+var mSpYx = lh(&hSpYx, &sDppY, &s3FuZ, &sC59Y, &sCjZO, &s9eMD, &suWz7, &saMG3, &sHjMY, &sgaah, &sd8EI, &sgBkK, &srGoN, &sVOf1, &sZQLU, &sw6HZ, &sh3kn)
+var m6RL9 = l(&snFn1)
+var m0Pga = l(&sdIp0)
+var m13m7 = l(&sI0Xv, &stgVH, &sbPLf, &sDWWP, &swPn2)
+var mApNr = l(&sMO3k)
+var muWe6 = l(&ssTb1, &s7rDK, &s6irK)
+var mAATA = l(&sbytK, &stjQ1)
+var mvtub = l(&sBg6l, &sXqgY, &sHoTs, &sTbri)
+var m2NK2 = l(&sKkTB)
+var mVxzS = l(&sVtOu, &scPO8)
+var mtSS7 = l(&sLrGr, &sbvnQ, &sdlTU, &sjscD, &s0X64, &sK62S)
+var mUWhT = l(&sFjBw, &sk4fI)
+var mlJh5 = l(&saix2, &sTnNl)
+var mkYdQ = l(&sSfJj, &s9sf8, &s1ENy, &ssCzC, &sCNhq, &svVcd)
+var m0IF1 = l(&sVLwi)
+var mhUjL = l(&sl9P8, &shVW1, &s3Qk5)
+var mxJhy = l(&sK3XN)
+var mSc4y = l(&sx6v0)
+var mtcd5 = l(&sPK23)
+var mThCn = l(&s5SGM, &sCl7m, &sZ1lR, &seQX5, &sOxOW, &sAj3z, &sHcIx)
+var m7eoP = l(&swq0T)
+var m8EuU = l(&sMEz3, &spQW3)
+var mCfad = lh(&hCfad, &sau17, &sBco9, &sisTc, &smOFn, &s7Czo, &sHVbG, &sDYbv, &s91Oh, &sWCI1, &s1zET, &sgYSL, &s5lJm, &szIvC, &sgbEP, &sgL2k, &sGWLy, &sEMz1)
+var maYbA = l(&sNMOM)
+var m2gxO = l(&sEwhB, &sOamu, &sF7Ce, &s2cLU, &soCEt)
+var mPP9d = l(&s1dxJ)
+var mwseJ = l(&sBlgO, &sYK2Q, &s0tFU, &sSQUh, &sHARd, &smJV7, &sxEG8, &sPGEv)
+var mcVmn = l(&s4mz3, &sjXZi)
+var m77uX = lh(&h77uX, &sGLiP, &s1uvy, &s9Q7f, &szhFg, &sIhOc, &s8wQd, &s6P5l, &smPnE, &swCy0, &sBElW, &sOGbw, &sksTW, &srZOW, &s0AQy, &smuVi, &scVga, &sZhxU, &sumuJ, &sY24I, &sbuxG)
+var mabJU = l(&sFLwe)
+var m1N85 = l(&soqHB, &sCdRZ, &sTsR3, &sYclN, &sllMi)
+var mQiI7 = l(&sazRg)
+var mzTd9 = l(&sDYrN, &sKoox, &sp49c)
+var m0jYQ = l(&sxWen, &siEjN)
+var mzHaZ = lh(&hzHaZ, &szZK3, &s8PHr, &sc0I8, &srBVz, &st2K6, &sPkNC, &sxPJL, &sJgt8, &sXUzF, &suKJm, &syl0Z, &sVy5i, &sy040, &sB7zv, &spU1r, &s5H05, &sV0XX, &sXhy5, &seTK4, &sGdVb)
+var mYXYv = l(&sDvXS)
+var mfTSZ = l(&s4hg0, &sdt2o, &sMNk6)
+var m2HEE = l(&s3vcu, &sI5ND)
+var mC4kX = l(&stD6e)
+var mdZOv = l(&sQ2GH)
+var mVI4w = l(&sHlLb)
+var mWDVj = l(&saRLF, &skMxp, &sOT6W, &sncuI, &sLcVE, &sAvyE, &s6bOD, &sMlhq)
+var mexZ3 = l(&sjuht)
+var mS1Ln = l(&soSp1, &sZJz8)
+var mHRTy = l(&sdfKn, &sqDkm)
+var mYQRs = l(&sUyDP, &sfFs3, &sFdmJ, &sGvMd, &sIy77)
+var m70tc = l(&sfd5n)
+var m8cpI = l(&sfOR9)
+var mVSmY = l(&sZRL0, &stIdA, &sx2m8)
+var mzeDC = l(&sisz4, &sPve9)
+var mv7rq = l(&scrHt)
+var m6Ryl = lh(&h6Ryl, &sLAK4, &sBhq5, &s24Ww, &sJX68, &ssI2h, &s6Jyv, &scXok, &sssv1, &sdjsR, &s24kF, &strw2, &sA6CY, &s7mSD, &sR0EC, &sndo3, &sRU6c)
+var mk6gA = l(&sIggk, &s3A80)
+var m4g0M = l(&sBfEG, &sbHDG, &sEVii, &ssL3S, &sdE8I)
+var mAfdm = l(&sWFa7)
+var mwGBO = l(&sEJBq, &sjTWK)
+var miqdA = l(&shDf5, &sO5xQ, &s4guQ)
+var mOkKV = l(&smGb8)
+var mtT9R = l(&swoYF, &sLV5G, &sGSH2)
+var mmug3 = l(&sb27G, &siG3e, &so8o3, &sr7Tc)
+var mhVOE = l(&s1fkK, &sxpHL, &sEiyC, &swyMf, &sHQwc)
+var mkz1P = l(&sERyK)
+var mOeqR = l(&sH6VX, &sToaV, &snsOM, &su8MV, &sx9FJ, &sqw0Z)
+var m3ozw = l(&su2WI, &sYmnE)
+var mpn1B = l(&sZ1tz)
+var m9kvp = l(&sfeyc)
+var mOfYK = l(&sd9Ix, &sD5fK, &sxS1L)
+var maupK = l(&sOabi, &sDjRF)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s3UV2, &s8IQy, &sY0BF, &saUct, &sCdMc)
+var m3xbt = l(&s6qDs, &sGdzX, &s13IW)
+var mfdB1 = lh(&hfdB1, &s13Cc, &sgbT5, &sJMW1, &sUVZt, &s8fgi, &sNthJ, &sRQNY, &sesiT, &s8tiD, &sEttc)
+var mJtma = l(&sPp6G, &sceNc)
+var mxiBc = lh(&hxiBc, &sNkYI, &sdIcC, &sHf9H, &seEhP, &s1DGa, &smEGc, &s8UXL, &sAv4l, &s7QeR, &symuG, &s1zlE, &sz7bz, &sZ4zE)
+var mrx9F = l(&s5eWE, &ssK1h)
+var m36R4 = l(&sElvs, &sxjYt, &s3qQ6, &sK6C0, &sZnep, &sdNnK, &swRL5)
+var mwMvj = lh(&hwMvj, &sWguW, &sIi2M, &snbwA, &sYXSd, &sOABs, &sudxj, &stn1X, &snSvH, &s2xpt, &suNHS, &swQDU, &s2qxw, &sPFeM, &sfwLh, &sPENl, &s0t93, &sMQHp, &sJsd8, &sOPNZ, &sM4cV, &sozE7, &scETe, &s6UrL, &sKXKj)
+var my5hN = lh(&hy5hN, &sEYih, &srsQt, &sU2nI, &syoAw, &s1Vu9, &szsLe, &snadw, &sGOly, &s2qlL, &s1Dk5, &sKefM)
+var mhZRf = l(&s5SPg, &s6WU5)
+var mj6Ed = lh(&hj6Ed, &sCmPX, &siuLx, &sV0Qt, &sRe4r, &sXEHI, &svX3K, &sgJp5, &sQepz, &srNcH, &st4fn)
+var mpB9M = l(&smUz8, &sTtzl, &sVPqa)
+var mOhVD = lh(&hOhVD, &sCHdd, &sKGDA, &svhUp, &s58up, &sluC2, &sIoOs, &sUwKQ, &sVIaU, &sDFIf, &sbbCH, &swNCH, &ssP9I)
+var mtYEG = l(&sEBOL, &sWtu4, &sGBzF)
+var mFYY8 = lh(&hFYY8, &sO8w1, &sVLx1, &szs8r, &sAyyi, &sXi4c, &sBmur, &s1nTQ, &sswFG, &snLaE, &sdLHh, &sbVv0)
+var m8Vsq = l(&s8Mbz, &saHui, &s0T7t)
 
-var hAddress = smithy.MemberHash{Seed: 196, Slots: []uint16{
+var hghYo = smithy.MemberHash{Seed: 196, Slots: []uint16{
 	0, 12, 0, 15, 0, 11, 13, 3, 0, 0, 0, 0, 0, 0, 0, 2, 8, 0, 6, 16, 0, 10, 7, 0,
 	0, 4, 1, 0, 14, 5, 9, 0,
 }}
-var hAddressComponentMatchScores = smithy.MemberHash{Seed: 31, Slots: []uint16{
+var hzumq = smithy.MemberHash{Seed: 31, Slots: []uint16{
 	13, 12, 0, 5, 9, 0, 2, 4, 6, 3, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 11, 1, 10, 0,
 	8, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hAddressComponentPhonemes = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hiMKb = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 5, 0, 4, 0, 6, 0, 8, 0, 0, 3, 0, 0, 0, 9, 0, 2, 0, 0, 0,
 	1, 0, 0, 7, 0, 0, 0, 0,
 }}
-var hAutocompleteAddressHighlights = smithy.MemberHash{Seed: 129, Slots: []uint16{
+var hGYMc = smithy.MemberHash{Seed: 129, Slots: []uint16{
 	0, 7, 0, 0, 0, 0, 4, 10, 0, 0, 14, 13, 6, 0, 0, 1, 8, 0, 0, 12, 0, 0, 11, 0,
 	5, 9, 0, 3, 0, 2, 0, 0,
 }}
-var hAutocompleteResultItem = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hRV8M = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	9, 0, 4, 0, 0, 0, 0, 0, 6, 0, 0, 3, 0, 0, 0, 0, 2, 0, 0, 7, 0, 0, 0, 0,
 	0, 0, 0, 0, 8, 5, 0, 1,
 }}
-var hGeocodeFilterPlaceType = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hxqQB = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 5, 0, 4, 0, 0, 0, 0, 8, 0, 7, 0, 0, 0, 0, 9, 0, 6, 0, 2, 10, 0, 0, 0,
 	3, 0, 0, 0, 0, 0, 0, 1,
 }}
-var hGeocodeParsedQueryAddressComponents = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var h8L5F = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	13, 1, 0, 8, 0, 14, 0, 7, 0, 0, 12, 9, 0, 0, 0, 0, 4, 5, 0, 6, 2, 0, 11, 3,
 	0, 0, 0, 0, 0, 0, 0, 10,
 }}
-var hGeocodeResultItem = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hThQT = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 0, 0, 0, 4, 16, 0, 21, 0, 8, 0, 0, 0, 17, 0, 0, 0, 0, 0, 15, 0, 6, 0, 0,
 	0, 10, 0, 0, 11, 0, 12, 20, 0, 0, 3, 0, 9, 0, 13, 0, 0, 0, 0, 0, 5, 0, 0, 7,
 	0, 0, 1, 19, 0, 0, 0, 0, 18, 2, 0, 0, 14, 0, 0, 0,
 }}
-var hPlaceType = smithy.MemberHash{Seed: 24, Slots: []uint16{
+var hSpYx = smithy.MemberHash{Seed: 24, Slots: []uint16{
 	0, 0, 0, 11, 3, 0, 15, 13, 0, 0, 9, 0, 0, 0, 14, 12, 0, 0, 0, 1, 10, 16, 5, 4,
 	0, 0, 2, 8, 0, 7, 0, 6,
 }}
-var hReverseGeocodeResultItem = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hCfad = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	6, 12, 0, 0, 11, 2, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17,
 	0, 0, 0, 16, 0, 0, 0, 0, 0, 8, 5, 0, 0, 3, 0, 0, 0, 0, 0, 15, 0, 0, 0, 7,
 	0, 1, 4, 0, 10, 0, 0, 0, 13, 0, 0, 0, 0, 0, 14, 0,
 }}
-var hSearchNearbyResultItem = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var h77uX = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 0, 0, 0, 4, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 15, 0, 0, 0,
 	0, 9, 12, 11, 10, 0, 14, 0, 0, 0, 3, 0, 8, 19, 16, 0, 0, 0, 0, 0, 5, 0, 0, 6,
 	0, 0, 1, 0, 18, 0, 20, 0, 0, 2, 0, 0, 17, 0, 0, 0,
 }}
-var hSearchTextResultItem = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hzHaZ = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 0, 0, 0, 4, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 15, 0, 0, 0,
 	0, 9, 12, 11, 10, 0, 14, 0, 0, 0, 3, 0, 8, 19, 16, 0, 0, 0, 0, 0, 5, 0, 0, 6,
 	0, 0, 1, 0, 18, 0, 20, 0, 0, 2, 0, 0, 17, 0, 0, 0,
 }}
-var hSuggestPlaceResult = smithy.MemberHash{Seed: 89, Slots: []uint16{
+var h6Ryl = smithy.MemberHash{Seed: 89, Slots: []uint16{
 	6, 0, 8, 0, 2, 9, 11, 0, 0, 14, 0, 12, 13, 0, 16, 0, 0, 7, 0, 1, 0, 0, 0, 0,
 	3, 15, 5, 0, 10, 0, 0, 4,
 }}
-var hAutocompleteRequest = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hfdB1 = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	8, 0, 0, 2, 0, 6, 10, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 5, 0, 0, 9, 7, 0, 0,
 	3, 0, 0, 1, 0, 0, 0, 0,
 }}
-var hGeocodeRequest = smithy.MemberHash{Seed: 21, Slots: []uint16{
+var hxiBc = smithy.MemberHash{Seed: 21, Slots: []uint16{
 	0, 0, 0, 13, 0, 3, 7, 10, 6, 0, 0, 2, 4, 0, 0, 0, 0, 0, 0, 0, 5, 9, 0, 0,
 	11, 0, 1, 12, 0, 0, 0, 8,
 }}
-var hGetPlaceResponse = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hwMvj = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 0, 0, 0, 5, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 16, 7, 0, 0,
 	0, 10, 13, 12, 11, 0, 15, 0, 4, 0, 3, 0, 9, 22, 17, 0, 0, 0, 0, 0, 6, 0, 0, 8,
 	0, 0, 1, 21, 19, 0, 24, 0, 20, 2, 0, 0, 18, 0, 0, 0,
 }}
-var hReverseGeocodeRequest = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hy5hN = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 9, 1, 0, 0, 0, 4, 0, 8, 0, 0, 6, 0, 0, 11, 0, 0, 0, 5, 3, 0, 10, 0,
 	0, 0, 0, 7, 0, 0, 2, 0,
 }}
-var hSearchNearbyRequest = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hj6Ed = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 10, 1, 0, 0, 0, 4, 0, 8, 0, 0, 6, 0, 0, 0, 0, 0, 0, 5, 3, 0, 0, 0,
 	0, 0, 0, 7, 9, 0, 2, 0,
 }}
-var hSearchTextRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hOhVD = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 7, 0, 0, 0, 0, 0, 5, 11, 0, 0, 0, 0, 9, 0, 4, 1, 12, 2, 6, 0, 3,
 	0, 0, 0, 8, 10, 0, 0, 0,
 }}
-var hSuggestRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hFYY8 = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 7, 0, 0, 0, 0, 0, 5, 10, 0, 0, 0, 0, 9, 0, 4, 1, 11, 0, 6, 0, 2,
 	0, 0, 0, 8, 0, 0, 0, 3,
 }}
 
-var sAutocomplete = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutocomplete, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAutocomplete})
-var sGeocode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeocode, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGeocode})
-var sGetPlace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlace, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetPlace})
-var sReverseGeocode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseGeocode, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eReverseGeocode})
-var sSearchNearby = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchNearby, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eSearchNearby})
-var sSearchText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchText, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eSearchText})
-var sSuggest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggest, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eSuggest})
-var s_PlacesService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlacesService, Type: smithy.ShapeTypeService, Ext: &e_PlacesService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAccessPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessPoint, Members: &mAccessPoint, Type: smithy.ShapeTypeStructure, Ext: &eAccessPoint})
-var sAccessPoint_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eAccessPoint_Position})
-var sAccessPoint_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iAccessPointType, Members: &mAccessPointType, Type: smithy.ShapeTypeEnum, Ext: &eAccessPoint_Type})
-var sAccessPoint_Primary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Primary", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eAccessPoint_Primary})
-var sAccessPoint_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAccessPoint_Label})
-var s_AccessPointList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPointList, Members: &m_AccessPointList, Type: smithy.ShapeTypeList, Ext: &e_AccessPointList})
-var s_AccessPointList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccessPoint, Members: &mAccessPoint, Type: smithy.ShapeTypeStructure, Ext: &e_AccessPointList_member})
-var sAccessPointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessPointType, Members: &mAccessPointType, Type: smithy.ShapeTypeEnum, Ext: &eAccessPointType})
-var sAccessPointType_DELIVERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELIVERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessPointType_DELIVERY})
-var sAccessPointType_EMERGENCY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMERGENCY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessPointType_EMERGENCY})
-var sAccessPointType_ENTRANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENTRANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessPointType_ENTRANCE})
-var sAccessPointType_LOADING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOADING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessPointType_LOADING})
-var sAccessPointType_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessPointType_OTHER})
-var sAccessPointType_PARKING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARKING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessPointType_PARKING})
-var sAccessPointType_TAXI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAXI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessPointType_TAXI})
-var sAccessRestriction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessRestriction, Members: &mAccessRestriction, Type: smithy.ShapeTypeStructure, Ext: &eAccessRestriction})
-var sAccessRestriction_Restricted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Restricted", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eAccessRestriction_Restricted})
-var sAccessRestriction_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eAccessRestriction_Categories})
-var s_AccessRestrictionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessRestrictionList, Members: &m_AccessRestrictionList, Type: smithy.ShapeTypeList, Ext: &e_AccessRestrictionList})
-var s_AccessRestrictionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccessRestriction, Members: &mAccessRestriction, Type: smithy.ShapeTypeStructure, Ext: &e_AccessRestrictionList_member})
-var sAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eAddress})
-var sAddress_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAddress_Label})
-var sAddress_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &iCountry, Members: &mCountry, Type: smithy.ShapeTypeStructure, Ext: &eAddress_Country})
-var sAddress_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &iRegion, Members: &mRegion, Type: smithy.ShapeTypeStructure, Ext: &eAddress_Region})
-var sAddress_SubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubRegion", ID: &iSubRegion, Members: &mSubRegion, Type: smithy.ShapeTypeStructure, Ext: &eAddress_SubRegion})
-var sAddress_Locality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locality", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAddress_Locality})
-var sAddress_District = smithy.NewStaticSchema(smithy.StaticSchema{Member: "District", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAddress_District})
-var sAddress_SubDistrict = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubDistrict", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAddress_SubDistrict})
-var sAddress_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCode", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAddress_PostalCode})
-var sAddress_Block = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Block", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAddress_Block})
-var sAddress_SubBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubBlock", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAddress_SubBlock})
-var sAddress_Intersection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Intersection", ID: &i_IntersectionStreetList, Members: &m_IntersectionStreetList, Type: smithy.ShapeTypeList, Ext: &eAddress_Intersection})
-var sAddress_Street = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Street", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAddress_Street})
-var sAddress_StreetComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreetComponents", ID: &i_StreetComponentsList, Members: &m_StreetComponentsList, Type: smithy.ShapeTypeList, Ext: &eAddress_StreetComponents})
-var sAddress_AddressNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNumber", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAddress_AddressNumber})
-var sAddress_Building = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Building", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAddress_Building})
-var sAddress_SecondaryAddressComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecondaryAddressComponents", ID: &i_SecondaryAddressComponentList, Members: &m_SecondaryAddressComponentList, Type: smithy.ShapeTypeList, Ext: &eAddress_SecondaryAddressComponents})
-var sAddressComponentMatchScores = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddressComponentMatchScores, Members: &mAddressComponentMatchScores, Type: smithy.ShapeTypeStructure, Ext: &eAddressComponentMatchScores})
-var sAddressComponentMatchScores_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eAddressComponentMatchScores_Country})
-var sAddressComponentMatchScores_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eAddressComponentMatchScores_Region})
-var sAddressComponentMatchScores_SubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubRegion", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eAddressComponentMatchScores_SubRegion})
-var sAddressComponentMatchScores_Locality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locality", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eAddressComponentMatchScores_Locality})
-var sAddressComponentMatchScores_District = smithy.NewStaticSchema(smithy.StaticSchema{Member: "District", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eAddressComponentMatchScores_District})
-var sAddressComponentMatchScores_SubDistrict = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubDistrict", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eAddressComponentMatchScores_SubDistrict})
-var sAddressComponentMatchScores_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCode", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eAddressComponentMatchScores_PostalCode})
-var sAddressComponentMatchScores_Block = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Block", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eAddressComponentMatchScores_Block})
-var sAddressComponentMatchScores_SubBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubBlock", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eAddressComponentMatchScores_SubBlock})
-var sAddressComponentMatchScores_Intersection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Intersection", ID: &i_MatchScoreList, Members: &m_MatchScoreList, Type: smithy.ShapeTypeList, Ext: &eAddressComponentMatchScores_Intersection})
-var sAddressComponentMatchScores_AddressNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNumber", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eAddressComponentMatchScores_AddressNumber})
-var sAddressComponentMatchScores_Building = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Building", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eAddressComponentMatchScores_Building})
-var sAddressComponentMatchScores_SecondaryAddressComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecondaryAddressComponents", ID: &i_SecondaryAddressComponentMatchScoreList, Members: &m_SecondaryAddressComponentMatchScoreList, Type: smithy.ShapeTypeList, Ext: &eAddressComponentMatchScores_SecondaryAddressComponents})
-var sAddressComponentPhonemes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddressComponentPhonemes, Members: &mAddressComponentPhonemes, Type: smithy.ShapeTypeStructure, Ext: &eAddressComponentPhonemes})
-var sAddressComponentPhonemes_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_PhonemeTranscriptionList, Members: &m_PhonemeTranscriptionList, Type: smithy.ShapeTypeList, Ext: &eAddressComponentPhonemes_Country})
-var sAddressComponentPhonemes_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_PhonemeTranscriptionList, Members: &m_PhonemeTranscriptionList, Type: smithy.ShapeTypeList, Ext: &eAddressComponentPhonemes_Region})
-var sAddressComponentPhonemes_SubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubRegion", ID: &i_PhonemeTranscriptionList, Members: &m_PhonemeTranscriptionList, Type: smithy.ShapeTypeList, Ext: &eAddressComponentPhonemes_SubRegion})
-var sAddressComponentPhonemes_Locality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locality", ID: &i_PhonemeTranscriptionList, Members: &m_PhonemeTranscriptionList, Type: smithy.ShapeTypeList, Ext: &eAddressComponentPhonemes_Locality})
-var sAddressComponentPhonemes_District = smithy.NewStaticSchema(smithy.StaticSchema{Member: "District", ID: &i_PhonemeTranscriptionList, Members: &m_PhonemeTranscriptionList, Type: smithy.ShapeTypeList, Ext: &eAddressComponentPhonemes_District})
-var sAddressComponentPhonemes_SubDistrict = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubDistrict", ID: &i_PhonemeTranscriptionList, Members: &m_PhonemeTranscriptionList, Type: smithy.ShapeTypeList, Ext: &eAddressComponentPhonemes_SubDistrict})
-var sAddressComponentPhonemes_Block = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Block", ID: &i_PhonemeTranscriptionList, Members: &m_PhonemeTranscriptionList, Type: smithy.ShapeTypeList, Ext: &eAddressComponentPhonemes_Block})
-var sAddressComponentPhonemes_SubBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubBlock", ID: &i_PhonemeTranscriptionList, Members: &m_PhonemeTranscriptionList, Type: smithy.ShapeTypeList, Ext: &eAddressComponentPhonemes_SubBlock})
-var sAddressComponentPhonemes_Street = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Street", ID: &i_PhonemeTranscriptionList, Members: &m_PhonemeTranscriptionList, Type: smithy.ShapeTypeList, Ext: &eAddressComponentPhonemes_Street})
-var sAddressTranslationComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddressTranslationComponent, Members: &mAddressTranslationComponent, Type: smithy.ShapeTypeEnum, Ext: &eAddressTranslationComponent})
-var sAddressTranslationComponent_DISTRICT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRICT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAddressTranslationComponent_DISTRICT})
-var sAddressTranslationComponent_LOCALITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCALITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAddressTranslationComponent_LOCALITY})
-var sAddressTranslationComponent_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAddressTranslationComponent_REGION})
-var sAddressTranslationComponent_SUB_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUB_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAddressTranslationComponent_SUB_REGION})
-var s_AddressTranslationComponentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressTranslationComponentList, Members: &m_AddressTranslationComponentList, Type: smithy.ShapeTypeList, Ext: &e_AddressTranslationComponentList})
-var s_AddressTranslationComponentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAddressTranslationComponent, Members: &mAddressTranslationComponent, Type: smithy.ShapeTypeEnum, Ext: &e_AddressTranslationComponentList_member})
-var sAdminNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdminNames, Members: &mAdminNames, Type: smithy.ShapeTypeStructure, Ext: &eAdminNames})
-var sAdminNames_Names = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Names", ID: &i_TranslationNameList, Members: &m_TranslationNameList, Type: smithy.ShapeTypeList, Ext: &eAdminNames_Names})
-var sAdminNames_Preference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Preference", ID: &iAdminNamesPreference, Members: &mAdminNamesPreference, Type: smithy.ShapeTypeEnum, Ext: &eAdminNames_Preference})
-var s_AdminNamesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdminNamesList, Members: &m_AdminNamesList, Type: smithy.ShapeTypeList, Ext: &e_AdminNamesList})
-var s_AdminNamesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdminNames, Members: &mAdminNames, Type: smithy.ShapeTypeStructure, Ext: &e_AdminNamesList_member})
-var sAdminNamesPreference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdminNamesPreference, Members: &mAdminNamesPreference, Type: smithy.ShapeTypeEnum, Ext: &eAdminNamesPreference})
-var sAdminNamesPreference_ALTERNATIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALTERNATIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdminNamesPreference_ALTERNATIVE})
-var sAdminNamesPreference_PRIMARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIMARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdminNamesPreference_PRIMARY})
-var s_ApiKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiKey, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &e_ApiKey})
-var sAutocompleteAdditionalFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutocompleteAdditionalFeature, Members: &mAutocompleteAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &eAutocompleteAdditionalFeature})
-var sAutocompleteAdditionalFeature_CORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteAdditionalFeature_CORE})
-var s_AutocompleteAdditionalFeatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutocompleteAdditionalFeatureList, Members: &m_AutocompleteAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &e_AutocompleteAdditionalFeatureList})
-var s_AutocompleteAdditionalFeatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAutocompleteAdditionalFeature, Members: &mAutocompleteAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &e_AutocompleteAdditionalFeatureList_member})
-var sAutocompleteAddressHighlights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutocompleteAddressHighlights, Members: &mAutocompleteAddressHighlights, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteAddressHighlights})
-var sAutocompleteAddressHighlights_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteAddressHighlights_Label})
-var sAutocompleteAddressHighlights_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &iCountryHighlights, Members: &mCountryHighlights, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteAddressHighlights_Country})
-var sAutocompleteAddressHighlights_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &iRegionHighlights, Members: &mRegionHighlights, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteAddressHighlights_Region})
-var sAutocompleteAddressHighlights_SubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubRegion", ID: &iSubRegionHighlights, Members: &mSubRegionHighlights, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteAddressHighlights_SubRegion})
-var sAutocompleteAddressHighlights_Locality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locality", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteAddressHighlights_Locality})
-var sAutocompleteAddressHighlights_District = smithy.NewStaticSchema(smithy.StaticSchema{Member: "District", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteAddressHighlights_District})
-var sAutocompleteAddressHighlights_SubDistrict = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubDistrict", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteAddressHighlights_SubDistrict})
-var sAutocompleteAddressHighlights_Street = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Street", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteAddressHighlights_Street})
-var sAutocompleteAddressHighlights_Block = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Block", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteAddressHighlights_Block})
-var sAutocompleteAddressHighlights_SubBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubBlock", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteAddressHighlights_SubBlock})
-var sAutocompleteAddressHighlights_Intersection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Intersection", ID: &i_IntersectionHighlightsList, Members: &m_IntersectionHighlightsList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteAddressHighlights_Intersection})
-var sAutocompleteAddressHighlights_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCode", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteAddressHighlights_PostalCode})
-var sAutocompleteAddressHighlights_AddressNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNumber", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteAddressHighlights_AddressNumber})
-var sAutocompleteAddressHighlights_Building = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Building", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteAddressHighlights_Building})
-var sAutocompleteFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutocompleteFilter, Members: &mAutocompleteFilter, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteFilter})
-var sAutocompleteFilter_BoundingBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BoundingBox", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eAutocompleteFilter_BoundingBox})
-var sAutocompleteFilter_Circle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Circle", ID: &iFilterCircle, Members: &mFilterCircle, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteFilter_Circle})
-var sAutocompleteFilter_IncludeCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeCountries", ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteFilter_IncludeCountries})
-var sAutocompleteFilter_IncludePlaceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludePlaceTypes", ID: &i_AutocompleteFilterPlaceTypeList, Members: &m_AutocompleteFilterPlaceTypeList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteFilter_IncludePlaceTypes})
-var sAutocompleteFilterPlaceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutocompleteFilterPlaceType, Members: &mAutocompleteFilterPlaceType, Type: smithy.ShapeTypeEnum, Ext: &eAutocompleteFilterPlaceType})
-var sAutocompleteFilterPlaceType_LOCALITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCALITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteFilterPlaceType_LOCALITY})
-var sAutocompleteFilterPlaceType_POSTAL_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POSTAL_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteFilterPlaceType_POSTAL_CODE})
-var sAutocompleteFilterPlaceType_STREET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STREET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteFilterPlaceType_STREET})
-var sAutocompleteFilterPlaceType_INTERSECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERSECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteFilterPlaceType_INTERSECTION})
-var sAutocompleteFilterPlaceType_POINT_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POINT_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteFilterPlaceType_POINT_ADDRESS})
-var sAutocompleteFilterPlaceType_INTERPOLATED_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERPOLATED_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteFilterPlaceType_INTERPOLATED_ADDRESS})
-var sAutocompleteFilterPlaceType_COUNTRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COUNTRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteFilterPlaceType_COUNTRY})
-var sAutocompleteFilterPlaceType_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteFilterPlaceType_REGION})
-var s_AutocompleteFilterPlaceTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutocompleteFilterPlaceTypeList, Members: &m_AutocompleteFilterPlaceTypeList, Type: smithy.ShapeTypeList, Ext: &e_AutocompleteFilterPlaceTypeList})
-var s_AutocompleteFilterPlaceTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAutocompleteFilterPlaceType, Members: &mAutocompleteFilterPlaceType, Type: smithy.ShapeTypeEnum, Ext: &e_AutocompleteFilterPlaceTypeList_member})
-var sAutocompleteHighlights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutocompleteHighlights, Members: &mAutocompleteHighlights, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteHighlights})
-var sAutocompleteHighlights_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteHighlights_Title})
-var sAutocompleteHighlights_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAutocompleteAddressHighlights, Members: &mAutocompleteAddressHighlights, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteHighlights_Address})
-var sAutocompleteIntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutocompleteIntendedUse, Members: &mAutocompleteIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eAutocompleteIntendedUse})
-var sAutocompleteIntendedUse_SINGLE_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteIntendedUse_SINGLE_USE})
-var sAutocompleteResultItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutocompleteResultItem, Members: &mAutocompleteResultItem, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteResultItem})
-var sAutocompleteResultItem_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAutocompleteResultItem_PlaceId})
-var sAutocompleteResultItem_PlaceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceType", ID: &iPlaceType, Members: &mPlaceType, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &eAutocompleteResultItem_PlaceType})
-var sAutocompleteResultItem_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAutocompleteResultItem_Title})
-var sAutocompleteResultItem_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteResultItem_Address})
-var sAutocompleteResultItem_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_DistanceMeters, Traits: &t9, Type: smithy.ShapeTypeLong, Ext: &eAutocompleteResultItem_Distance})
-var sAutocompleteResultItem_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eAutocompleteResultItem_Language})
-var sAutocompleteResultItem_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode3, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAutocompleteResultItem_PoliticalView})
-var sAutocompleteResultItem_Highlights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Highlights", ID: &iAutocompleteHighlights, Members: &mAutocompleteHighlights, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteResultItem_Highlights})
-var sAutocompleteResultItem_EstimatedPointAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedPointAddress", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eAutocompleteResultItem_EstimatedPointAddress})
-var s_AutocompleteResultItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutocompleteResultItemList, Members: &m_AutocompleteResultItemList, Type: smithy.ShapeTypeList, Ext: &e_AutocompleteResultItemList})
-var s_AutocompleteResultItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAutocompleteResultItem, Members: &mAutocompleteResultItem, Type: smithy.ShapeTypeStructure, Ext: &e_AutocompleteResultItemList_member})
-var s_BoundingBox = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t10, Type: smithy.ShapeTypeList, Ext: &e_BoundingBox})
-var s_BoundingBox_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &e_BoundingBox_member})
-var sBusinessChain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBusinessChain, Members: &mBusinessChain, Type: smithy.ShapeTypeStructure, Ext: &eBusinessChain})
-var sBusinessChain_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eBusinessChain_Name})
-var sBusinessChain_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eBusinessChain_Id})
-var s_BusinessChainList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BusinessChainList, Members: &m_BusinessChainList, Type: smithy.ShapeTypeList, Ext: &e_BusinessChainList})
-var s_BusinessChainList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBusinessChain, Members: &mBusinessChain, Type: smithy.ShapeTypeStructure, Ext: &e_BusinessChainList_member})
-var sCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategory, Members: &mCategory, Type: smithy.ShapeTypeStructure, Ext: &eCategory})
-var sCategory_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eCategory_Id})
-var sCategory_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eCategory_Name})
-var sCategory_LocalizedName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocalizedName", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eCategory_LocalizedName})
-var sCategory_Primary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Primary", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eCategory_Primary})
-var s_CategoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &e_CategoryList})
-var s_CategoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCategory, Members: &mCategory, Type: smithy.ShapeTypeStructure, Ext: &e_CategoryList_member})
-var sComponentMatchScores = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentMatchScores, Members: &mComponentMatchScores, Type: smithy.ShapeTypeStructure, Ext: &eComponentMatchScores})
-var sComponentMatchScores_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eComponentMatchScores_Title})
-var sComponentMatchScores_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAddressComponentMatchScores, Members: &mAddressComponentMatchScores, Type: smithy.ShapeTypeStructure, Ext: &eComponentMatchScores_Address})
-var sContactDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContactDetails, Members: &mContactDetails, Type: smithy.ShapeTypeStructure, Ext: &eContactDetails})
-var sContactDetails_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eContactDetails_Label})
-var sContactDetails_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eContactDetails_Value})
-var sContactDetails_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eContactDetails_Categories})
-var s_ContactDetailsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactDetailsList, Members: &m_ContactDetailsList, Type: smithy.ShapeTypeList, Ext: &e_ContactDetailsList})
-var s_ContactDetailsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContactDetails, Members: &mContactDetails, Type: smithy.ShapeTypeStructure, Ext: &e_ContactDetailsList_member})
-var sContacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContacts, Members: &mContacts, Type: smithy.ShapeTypeStructure, Ext: &eContacts})
-var sContacts_Phones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Phones", ID: &i_ContactDetailsList, Members: &m_ContactDetailsList, Type: smithy.ShapeTypeList, Ext: &eContacts_Phones})
-var sContacts_Faxes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Faxes", ID: &i_ContactDetailsList, Members: &m_ContactDetailsList, Type: smithy.ShapeTypeList, Ext: &eContacts_Faxes})
-var sContacts_Websites = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Websites", ID: &i_ContactDetailsList, Members: &m_ContactDetailsList, Type: smithy.ShapeTypeList, Ext: &eContacts_Websites})
-var sContacts_Emails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Emails", ID: &i_ContactDetailsList, Members: &m_ContactDetailsList, Type: smithy.ShapeTypeList, Ext: &eContacts_Emails})
-var sCountry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountry, Members: &mCountry, Type: smithy.ShapeTypeStructure, Ext: &eCountry})
-var sCountry_Code2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code2", ID: &i_CountryCode2, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eCountry_Code2})
-var sCountry_Code3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code3", ID: &i_CountryCode3, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eCountry_Code3})
-var sCountry_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eCountry_Name})
-var s_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCode, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &e_CountryCode})
-var s_CountryCode2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCode2, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &e_CountryCode2})
-var s_CountryCode3 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCode3, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &e_CountryCode3})
-var s_CountryCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &e_CountryCodeList})
-var s_CountryCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CountryCode, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &e_CountryCodeList_member})
-var sCountryHighlights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountryHighlights, Members: &mCountryHighlights, Type: smithy.ShapeTypeStructure, Ext: &eCountryHighlights})
-var sCountryHighlights_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eCountryHighlights_Code})
-var sCountryHighlights_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eCountryHighlights_Name})
-var sCrossReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCrossReference, Members: &mCrossReference, Type: smithy.ShapeTypeStructure, Ext: &eCrossReference})
-var sCrossReference_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eCrossReference_Source})
-var sCrossReference_SourcePlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourcePlaceId", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eCrossReference_SourcePlaceId})
-var sCrossReference_SourceCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceCategories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eCrossReference_SourceCategories})
-var s_CrossReferenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CrossReferenceList, Members: &m_CrossReferenceList, Type: smithy.ShapeTypeList, Ext: &e_CrossReferenceList})
-var s_CrossReferenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCrossReference, Members: &mCrossReference, Type: smithy.ShapeTypeStructure, Ext: &e_CrossReferenceList_member})
-var s_DistanceMeters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DistanceMeters, Traits: &t10, Type: smithy.ShapeTypeLong, Ext: &e_DistanceMeters})
-var s_DurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DurationSeconds, Traits: &t10, Type: smithy.ShapeTypeLong, Ext: &e_DurationSeconds})
-var s_FilterBusinessChainList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterBusinessChainList, Members: &m_FilterBusinessChainList, Type: smithy.ShapeTypeList, Ext: &e_FilterBusinessChainList})
-var s_FilterBusinessChainList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &e_FilterBusinessChainList_member})
-var s_FilterCategoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterCategoryList, Members: &m_FilterCategoryList, Type: smithy.ShapeTypeList, Ext: &e_FilterCategoryList})
-var s_FilterCategoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &e_FilterCategoryList_member})
-var sFilterCircle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterCircle, Members: &mFilterCircle, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eFilterCircle})
-var sFilterCircle_Center = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Center", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eFilterCircle_Center})
-var sFilterCircle_Radius = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Radius", ID: &i_DistanceMeters, Traits: &t9, Type: smithy.ShapeTypeLong, Ext: &eFilterCircle_Radius})
-var s_FilterFoodTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterFoodTypeList, Members: &m_FilterFoodTypeList, Type: smithy.ShapeTypeList, Ext: &e_FilterFoodTypeList})
-var s_FilterFoodTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &e_FilterFoodTypeList_member})
-var sFoodType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFoodType, Members: &mFoodType, Type: smithy.ShapeTypeStructure, Ext: &eFoodType})
-var sFoodType_LocalizedName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocalizedName", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eFoodType_LocalizedName})
-var sFoodType_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eFoodType_Id})
-var sFoodType_Primary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Primary", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eFoodType_Primary})
-var s_FoodTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FoodTypeList, Members: &m_FoodTypeList, Type: smithy.ShapeTypeList, Ext: &e_FoodTypeList})
-var s_FoodTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFoodType, Members: &mFoodType, Type: smithy.ShapeTypeStructure, Ext: &e_FoodTypeList_member})
-var sGeocodeAdditionalFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeocodeAdditionalFeature, Members: &mGeocodeAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &eGeocodeAdditionalFeature})
-var sGeocodeAdditionalFeature_TIME_ZONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIME_ZONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeAdditionalFeature_TIME_ZONE})
-var sGeocodeAdditionalFeature_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeAdditionalFeature_ACCESS})
-var sGeocodeAdditionalFeature_SECONDARY_ADDRESSES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECONDARY_ADDRESSES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeAdditionalFeature_SECONDARY_ADDRESSES})
-var sGeocodeAdditionalFeature_INTERSECTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERSECTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeAdditionalFeature_INTERSECTIONS})
-var s_GeocodeAdditionalFeatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeocodeAdditionalFeatureList, Members: &m_GeocodeAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &e_GeocodeAdditionalFeatureList})
-var s_GeocodeAdditionalFeatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGeocodeAdditionalFeature, Members: &mGeocodeAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &e_GeocodeAdditionalFeatureList_member})
-var sGeocodeAddressNamesMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeocodeAddressNamesMode, Members: &mGeocodeAddressNamesMode, Type: smithy.ShapeTypeEnum, Ext: &eGeocodeAddressNamesMode})
-var sGeocodeAddressNamesMode_MATCHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MATCHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeAddressNamesMode_MATCHED})
-var sGeocodeAddressNamesMode_ADMINISTRATIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADMINISTRATIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeAddressNamesMode_ADMINISTRATIVE})
-var sGeocodeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeocodeFilter, Members: &mGeocodeFilter, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeFilter})
-var sGeocodeFilter_IncludeCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeCountries", ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &eGeocodeFilter_IncludeCountries})
-var sGeocodeFilter_IncludePlaceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludePlaceTypes", ID: &i_GeocodeFilterPlaceTypeList, Members: &m_GeocodeFilterPlaceTypeList, Type: smithy.ShapeTypeList, Ext: &eGeocodeFilter_IncludePlaceTypes})
-var sGeocodeFilterPlaceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeocodeFilterPlaceType, Members: &mGeocodeFilterPlaceType, Traits: &t10, Type: smithy.ShapeTypeEnum, Ext: &eGeocodeFilterPlaceType})
-var sGeocodeFilterPlaceType_LOCALITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCALITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeFilterPlaceType_LOCALITY})
-var sGeocodeFilterPlaceType_POSTAL_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POSTAL_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeFilterPlaceType_POSTAL_CODE})
-var sGeocodeFilterPlaceType_INTERSECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERSECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeFilterPlaceType_INTERSECTION})
-var sGeocodeFilterPlaceType_STREET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STREET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeFilterPlaceType_STREET})
-var sGeocodeFilterPlaceType_POINT_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POINT_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeFilterPlaceType_POINT_ADDRESS})
-var sGeocodeFilterPlaceType_INTERPOLATED_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERPOLATED_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeFilterPlaceType_INTERPOLATED_ADDRESS})
-var sGeocodeFilterPlaceType_SECONDARY_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECONDARY_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeFilterPlaceType_SECONDARY_ADDRESS})
-var sGeocodeFilterPlaceType_POINT_OF_INTEREST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POINT_OF_INTEREST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeFilterPlaceType_POINT_OF_INTEREST})
-var sGeocodeFilterPlaceType_COUNTRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COUNTRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeFilterPlaceType_COUNTRY})
-var sGeocodeFilterPlaceType_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeFilterPlaceType_REGION})
-var s_GeocodeFilterPlaceTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeocodeFilterPlaceTypeList, Members: &m_GeocodeFilterPlaceTypeList, Type: smithy.ShapeTypeList, Ext: &e_GeocodeFilterPlaceTypeList})
-var s_GeocodeFilterPlaceTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGeocodeFilterPlaceType, Members: &mGeocodeFilterPlaceType, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &e_GeocodeFilterPlaceTypeList_member})
-var sGeocodeIntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeocodeIntendedUse, Members: &mGeocodeIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eGeocodeIntendedUse})
-var sGeocodeIntendedUse_SINGLE_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeIntendedUse_SINGLE_USE})
-var sGeocodeIntendedUse_STORAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STORAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeIntendedUse_STORAGE})
-var sGeocodeParsedQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeocodeParsedQuery, Members: &mGeocodeParsedQuery, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeParsedQuery})
-var sGeocodeParsedQuery_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQuery_Title})
-var sGeocodeParsedQuery_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iGeocodeParsedQueryAddressComponents, Members: &mGeocodeParsedQueryAddressComponents, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeParsedQuery_Address})
-var sGeocodeParsedQueryAddressComponents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeocodeParsedQueryAddressComponents, Members: &mGeocodeParsedQueryAddressComponents, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeParsedQueryAddressComponents})
-var sGeocodeParsedQueryAddressComponents_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_Country})
-var sGeocodeParsedQueryAddressComponents_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_Region})
-var sGeocodeParsedQueryAddressComponents_SubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubRegion", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_SubRegion})
-var sGeocodeParsedQueryAddressComponents_Locality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locality", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_Locality})
-var sGeocodeParsedQueryAddressComponents_District = smithy.NewStaticSchema(smithy.StaticSchema{Member: "District", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_District})
-var sGeocodeParsedQueryAddressComponents_SubDistrict = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubDistrict", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_SubDistrict})
-var sGeocodeParsedQueryAddressComponents_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCode", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_PostalCode})
-var sGeocodeParsedQueryAddressComponents_Block = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Block", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_Block})
-var sGeocodeParsedQueryAddressComponents_SubBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubBlock", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_SubBlock})
-var sGeocodeParsedQueryAddressComponents_Street = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Street", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_Street})
-var sGeocodeParsedQueryAddressComponents_AddressNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNumber", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_AddressNumber})
-var sGeocodeParsedQueryAddressComponents_Building = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Building", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_Building})
-var sGeocodeParsedQueryAddressComponents_SecondaryAddressComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecondaryAddressComponents", ID: &i_ParsedQuerySecondaryAddressComponentList, Members: &m_ParsedQuerySecondaryAddressComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_SecondaryAddressComponents})
-var sGeocodeParsedQueryAddressComponents_OtherComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherComponents", ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeParsedQueryAddressComponents_OtherComponents})
-var sGeocodeQueryComponents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeocodeQueryComponents, Members: &mGeocodeQueryComponents, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeQueryComponents})
-var sGeocodeQueryComponents_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeQueryComponents_Country})
-var sGeocodeQueryComponents_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeQueryComponents_Region})
-var sGeocodeQueryComponents_SubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubRegion", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeQueryComponents_SubRegion})
-var sGeocodeQueryComponents_Locality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locality", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeQueryComponents_Locality})
-var sGeocodeQueryComponents_District = smithy.NewStaticSchema(smithy.StaticSchema{Member: "District", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeQueryComponents_District})
-var sGeocodeQueryComponents_Street = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Street", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeQueryComponents_Street})
-var sGeocodeQueryComponents_AddressNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNumber", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeQueryComponents_AddressNumber})
-var sGeocodeQueryComponents_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCode", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeQueryComponents_PostalCode})
-var sGeocodeResultItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeocodeResultItem, Members: &mGeocodeResultItem, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeResultItem})
-var sGeocodeResultItem_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeResultItem_PlaceId})
-var sGeocodeResultItem_PlaceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceType", ID: &iPlaceType, Members: &mPlaceType, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &eGeocodeResultItem_PlaceType})
-var sGeocodeResultItem_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeResultItem_Title})
-var sGeocodeResultItem_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeResultItem_Address})
-var sGeocodeResultItem_AddressNumberCorrected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNumberCorrected", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eGeocodeResultItem_AddressNumberCorrected})
-var sGeocodeResultItem_PostalCodeDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCodeDetails", ID: &i_PostalCodeDetailsList, Members: &m_PostalCodeDetailsList, Type: smithy.ShapeTypeList, Ext: &eGeocodeResultItem_PostalCodeDetails})
-var sGeocodeResultItem_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eGeocodeResultItem_Position})
-var sGeocodeResultItem_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_DistanceMeters, Traits: &t9, Type: smithy.ShapeTypeLong, Ext: &eGeocodeResultItem_Distance})
-var sGeocodeResultItem_MapView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapView", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eGeocodeResultItem_MapView})
-var sGeocodeResultItem_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eGeocodeResultItem_Categories})
-var sGeocodeResultItem_FoodTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoodTypes", ID: &i_FoodTypeList, Members: &m_FoodTypeList, Type: smithy.ShapeTypeList, Ext: &eGeocodeResultItem_FoodTypes})
-var sGeocodeResultItem_AccessPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPoints", ID: &i_AccessPointList, Members: &m_AccessPointList, Type: smithy.ShapeTypeList, Ext: &eGeocodeResultItem_AccessPoints})
-var sGeocodeResultItem_TimeZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZone", ID: &iTimeZone, Members: &mTimeZone, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeResultItem_TimeZone})
-var sGeocodeResultItem_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode3, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeResultItem_PoliticalView})
-var sGeocodeResultItem_MatchScores = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MatchScores", ID: &iMatchScoreDetails, Members: &mMatchScoreDetails, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeResultItem_MatchScores})
-var sGeocodeResultItem_ParsedQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParsedQuery", ID: &iGeocodeParsedQuery, Members: &mGeocodeParsedQuery, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeResultItem_ParsedQuery})
-var sGeocodeResultItem_Intersections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Intersections", ID: &i_IntersectionList, Members: &m_IntersectionList, Type: smithy.ShapeTypeList, Ext: &eGeocodeResultItem_Intersections})
-var sGeocodeResultItem_MainAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MainAddress", ID: &iRelatedPlace, Members: &mRelatedPlace, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeResultItem_MainAddress})
-var sGeocodeResultItem_SecondaryAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecondaryAddresses", ID: &i_RelatedPlaceList, Members: &m_RelatedPlaceList, Type: smithy.ShapeTypeList, Ext: &eGeocodeResultItem_SecondaryAddresses})
-var sGeocodeResultItem_Translations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Translations", ID: &iTranslationDetails, Members: &mTranslationDetails, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeResultItem_Translations})
-var sGeocodeResultItem_EstimatedPointAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedPointAddress", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eGeocodeResultItem_EstimatedPointAddress})
-var s_GeocodeResultItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeocodeResultItemList, Members: &m_GeocodeResultItemList, Type: smithy.ShapeTypeList, Ext: &e_GeocodeResultItemList})
-var s_GeocodeResultItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGeocodeResultItem, Members: &mGeocodeResultItem, Type: smithy.ShapeTypeStructure, Ext: &e_GeocodeResultItemList_member})
-var sGetPlaceAdditionalFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaceAdditionalFeature, Members: &mGetPlaceAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &eGetPlaceAdditionalFeature})
-var sGetPlaceAdditionalFeature_TIME_ZONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIME_ZONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceAdditionalFeature_TIME_ZONE})
-var sGetPlaceAdditionalFeature_PHONEMES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONEMES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceAdditionalFeature_PHONEMES})
-var sGetPlaceAdditionalFeature_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceAdditionalFeature_ACCESS})
-var sGetPlaceAdditionalFeature_CONTACT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTACT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceAdditionalFeature_CONTACT})
-var sGetPlaceAdditionalFeature_SECONDARY_ADDRESSES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECONDARY_ADDRESSES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceAdditionalFeature_SECONDARY_ADDRESSES})
-var sGetPlaceAdditionalFeature_CROSS_REFERENCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CROSS_REFERENCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceAdditionalFeature_CROSS_REFERENCES})
-var s_GetPlaceAdditionalFeatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetPlaceAdditionalFeatureList, Members: &m_GetPlaceAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &e_GetPlaceAdditionalFeatureList})
-var s_GetPlaceAdditionalFeatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGetPlaceAdditionalFeature, Members: &mGetPlaceAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &e_GetPlaceAdditionalFeatureList_member})
-var sGetPlaceAddressNamesMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaceAddressNamesMode, Members: &mGetPlaceAddressNamesMode, Type: smithy.ShapeTypeEnum, Ext: &eGetPlaceAddressNamesMode})
-var sGetPlaceAddressNamesMode_ADMINISTRATIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADMINISTRATIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceAddressNamesMode_ADMINISTRATIVE})
-var sGetPlaceIntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaceIntendedUse, Members: &mGetPlaceIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eGetPlaceIntendedUse})
-var sGetPlaceIntendedUse_SINGLE_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceIntendedUse_SINGLE_USE})
-var sGetPlaceIntendedUse_STORAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STORAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceIntendedUse_STORAGE})
-var s_Heading = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Heading, Traits: &t10, Type: smithy.ShapeTypeDouble, Ext: &e_Heading})
-var sHighlight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHighlight, Members: &mHighlight, Type: smithy.ShapeTypeStructure, Ext: &eHighlight})
-var sHighlight_StartIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eHighlight_StartIndex})
-var sHighlight_EndIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eHighlight_EndIndex})
-var sHighlight_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eHighlight_Value})
-var s_HighlightList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &e_HighlightList})
-var s_HighlightList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHighlight, Members: &mHighlight, Type: smithy.ShapeTypeStructure, Ext: &e_HighlightList_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sIntersection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntersection, Members: &mIntersection, Type: smithy.ShapeTypeStructure, Ext: &eIntersection})
-var sIntersection_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eIntersection_PlaceId})
-var sIntersection_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eIntersection_Title})
-var sIntersection_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eIntersection_Address})
-var sIntersection_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eIntersection_Position})
-var sIntersection_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_DistanceMeters, Traits: &t9, Type: smithy.ShapeTypeLong, Ext: &eIntersection_Distance})
-var sIntersection_RouteDistance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteDistance", ID: &i_DistanceMeters, Traits: &t9, Type: smithy.ShapeTypeLong, Ext: &eIntersection_RouteDistance})
-var sIntersection_MapView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapView", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eIntersection_MapView})
-var sIntersection_AccessPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPoints", ID: &i_AccessPointList, Members: &m_AccessPointList, Type: smithy.ShapeTypeList, Ext: &eIntersection_AccessPoints})
-var s_IntersectionHighlightsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntersectionHighlightsList, Members: &m_IntersectionHighlightsList, Type: smithy.ShapeTypeList, Ext: &e_IntersectionHighlightsList})
-var s_IntersectionHighlightsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &e_IntersectionHighlightsList_member})
-var s_IntersectionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntersectionList, Members: &m_IntersectionList, Type: smithy.ShapeTypeList, Ext: &e_IntersectionList})
-var s_IntersectionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIntersection, Members: &mIntersection, Type: smithy.ShapeTypeStructure, Ext: &e_IntersectionList_member})
-var s_IntersectionStreet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntersectionStreet, Type: smithy.ShapeTypeString, Ext: &e_IntersectionStreet})
-var s_IntersectionStreetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntersectionStreetList, Members: &m_IntersectionStreetList, Type: smithy.ShapeTypeList, Ext: &e_IntersectionStreetList})
-var s_IntersectionStreetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_IntersectionStreet, Type: smithy.ShapeTypeString, Ext: &e_IntersectionStreetList_member})
-var s_LanguageTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &e_LanguageTag})
-var s_MatchScore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &e_MatchScore})
-var sMatchScoreDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatchScoreDetails, Members: &mMatchScoreDetails, Type: smithy.ShapeTypeStructure, Ext: &eMatchScoreDetails})
-var sMatchScoreDetails_Overall = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Overall", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eMatchScoreDetails_Overall})
-var sMatchScoreDetails_Components = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Components", ID: &iComponentMatchScores, Members: &mComponentMatchScores, Type: smithy.ShapeTypeStructure, Ext: &eMatchScoreDetails_Components})
-var s_MatchScoreList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatchScoreList, Members: &m_MatchScoreList, Type: smithy.ShapeTypeList, Ext: &e_MatchScoreList})
-var s_MatchScoreList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &e_MatchScoreList_member})
-var sOpeningHours = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpeningHours, Members: &mOpeningHours, Type: smithy.ShapeTypeStructure, Ext: &eOpeningHours})
-var sOpeningHours_Display = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Display", ID: &i_OpeningHoursDisplayList, Members: &m_OpeningHoursDisplayList, Type: smithy.ShapeTypeList, Ext: &eOpeningHours_Display})
-var sOpeningHours_OpenNow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenNow", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eOpeningHours_OpenNow})
-var sOpeningHours_Components = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Components", ID: &i_OpeningHoursComponentsList, Members: &m_OpeningHoursComponentsList, Type: smithy.ShapeTypeList, Ext: &eOpeningHours_Components})
-var sOpeningHours_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eOpeningHours_Categories})
-var sOpeningHoursComponents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpeningHoursComponents, Members: &mOpeningHoursComponents, Type: smithy.ShapeTypeStructure, Ext: &eOpeningHoursComponents})
-var sOpeningHoursComponents_OpenTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenTime", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eOpeningHoursComponents_OpenTime})
-var sOpeningHoursComponents_OpenDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenDuration", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eOpeningHoursComponents_OpenDuration})
-var sOpeningHoursComponents_Recurrence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recurrence", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eOpeningHoursComponents_Recurrence})
-var s_OpeningHoursComponentsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OpeningHoursComponentsList, Members: &m_OpeningHoursComponentsList, Type: smithy.ShapeTypeList, Ext: &e_OpeningHoursComponentsList})
-var s_OpeningHoursComponentsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOpeningHoursComponents, Members: &mOpeningHoursComponents, Type: smithy.ShapeTypeStructure, Ext: &e_OpeningHoursComponentsList_member})
-var s_OpeningHoursDisplay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OpeningHoursDisplay, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &e_OpeningHoursDisplay})
-var s_OpeningHoursDisplayList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OpeningHoursDisplayList, Members: &m_OpeningHoursDisplayList, Type: smithy.ShapeTypeList, Ext: &e_OpeningHoursDisplayList})
-var s_OpeningHoursDisplayList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_OpeningHoursDisplay, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &e_OpeningHoursDisplayList_member})
-var s_OpeningHoursList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OpeningHoursList, Members: &m_OpeningHoursList, Type: smithy.ShapeTypeList, Ext: &e_OpeningHoursList})
-var s_OpeningHoursList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOpeningHours, Members: &mOpeningHours, Type: smithy.ShapeTypeStructure, Ext: &e_OpeningHoursList_member})
-var sParsedQueryComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParsedQueryComponent, Members: &mParsedQueryComponent, Type: smithy.ShapeTypeStructure, Ext: &eParsedQueryComponent})
-var sParsedQueryComponent_StartIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eParsedQueryComponent_StartIndex})
-var sParsedQueryComponent_EndIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eParsedQueryComponent_EndIndex})
-var sParsedQueryComponent_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eParsedQueryComponent_Value})
-var sParsedQueryComponent_QueryComponent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryComponent", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eParsedQueryComponent_QueryComponent})
-var s_ParsedQueryComponentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParsedQueryComponentList, Members: &m_ParsedQueryComponentList, Type: smithy.ShapeTypeList, Ext: &e_ParsedQueryComponentList})
-var s_ParsedQueryComponentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParsedQueryComponent, Members: &mParsedQueryComponent, Type: smithy.ShapeTypeStructure, Ext: &e_ParsedQueryComponentList_member})
-var sParsedQuerySecondaryAddressComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParsedQuerySecondaryAddressComponent, Members: &mParsedQuerySecondaryAddressComponent, Type: smithy.ShapeTypeStructure, Ext: &eParsedQuerySecondaryAddressComponent})
-var sParsedQuerySecondaryAddressComponent_StartIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eParsedQuerySecondaryAddressComponent_StartIndex})
-var sParsedQuerySecondaryAddressComponent_EndIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eParsedQuerySecondaryAddressComponent_EndIndex})
-var sParsedQuerySecondaryAddressComponent_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eParsedQuerySecondaryAddressComponent_Value})
-var sParsedQuerySecondaryAddressComponent_Number = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Number", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eParsedQuerySecondaryAddressComponent_Number})
-var sParsedQuerySecondaryAddressComponent_Designator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Designator", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eParsedQuerySecondaryAddressComponent_Designator})
-var s_ParsedQuerySecondaryAddressComponentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParsedQuerySecondaryAddressComponentList, Members: &m_ParsedQuerySecondaryAddressComponentList, Type: smithy.ShapeTypeList, Ext: &e_ParsedQuerySecondaryAddressComponentList})
-var s_ParsedQuerySecondaryAddressComponentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParsedQuerySecondaryAddressComponent, Members: &mParsedQuerySecondaryAddressComponent, Type: smithy.ShapeTypeStructure, Ext: &e_ParsedQuerySecondaryAddressComponentList_member})
-var sPhonemeDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhonemeDetails, Members: &mPhonemeDetails, Type: smithy.ShapeTypeStructure, Ext: &ePhonemeDetails})
-var sPhonemeDetails_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_PhonemeTranscriptionList, Members: &m_PhonemeTranscriptionList, Type: smithy.ShapeTypeList, Ext: &ePhonemeDetails_Title})
-var sPhonemeDetails_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAddressComponentPhonemes, Members: &mAddressComponentPhonemes, Type: smithy.ShapeTypeStructure, Ext: &ePhonemeDetails_Address})
-var sPhonemeTranscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhonemeTranscription, Members: &mPhonemeTranscription, Type: smithy.ShapeTypeStructure, Ext: &ePhonemeTranscription})
-var sPhonemeTranscription_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &ePhonemeTranscription_Value})
-var sPhonemeTranscription_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &ePhonemeTranscription_Language})
-var sPhonemeTranscription_Preferred = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Preferred", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &ePhonemeTranscription_Preferred})
-var s_PhonemeTranscriptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhonemeTranscriptionList, Members: &m_PhonemeTranscriptionList, Type: smithy.ShapeTypeList, Ext: &e_PhonemeTranscriptionList})
-var s_PhonemeTranscriptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhonemeTranscription, Members: &mPhonemeTranscription, Type: smithy.ShapeTypeStructure, Ext: &e_PhonemeTranscriptionList_member})
-var sPlaceAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlaceAttribute, Members: &mPlaceAttribute, Traits: &t10, Type: smithy.ShapeTypeEnum, Ext: &ePlaceAttribute})
-var sPlaceAttribute_DRIVE_THROUGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRIVE_THROUGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceAttribute_DRIVE_THROUGH})
-var s_PlaceAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaceAttributeList, Members: &m_PlaceAttributeList, Type: smithy.ShapeTypeList, Ext: &e_PlaceAttributeList})
-var s_PlaceAttributeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPlaceAttribute, Members: &mPlaceAttribute, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &e_PlaceAttributeList_member})
-var sPlaceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlaceType, Members: &mPlaceType, Traits: &t10, Type: smithy.ShapeTypeEnum, Ext: &ePlaceType})
-var sPlaceType_COUNTRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COUNTRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_COUNTRY})
-var sPlaceType_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_REGION})
-var sPlaceType_SUB_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUB_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_SUB_REGION})
-var sPlaceType_LOCALITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCALITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_LOCALITY})
-var sPlaceType_DISTRICT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRICT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_DISTRICT})
-var sPlaceType_SUB_DISTRICT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUB_DISTRICT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_SUB_DISTRICT})
-var sPlaceType_POSTAL_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POSTAL_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_POSTAL_CODE})
-var sPlaceType_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_BLOCK})
-var sPlaceType_SUB_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUB_BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_SUB_BLOCK})
-var sPlaceType_INTERSECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERSECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_INTERSECTION})
-var sPlaceType_STREET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STREET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_STREET})
-var sPlaceType_POINT_OF_INTEREST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POINT_OF_INTEREST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_POINT_OF_INTEREST})
-var sPlaceType_POINT_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POINT_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_POINT_ADDRESS})
-var sPlaceType_INTERPOLATED_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERPOLATED_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_INTERPOLATED_ADDRESS})
-var sPlaceType_SECONDARY_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECONDARY_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_SECONDARY_ADDRESS})
-var sPlaceType_INFERRED_SECONDARY_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFERRED_SECONDARY_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlaceType_INFERRED_SECONDARY_ADDRESS})
-var s_Position = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Position, Members: &m_Position, Traits: &t10, Type: smithy.ShapeTypeList, Ext: &e_Position})
-var s_Position_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &e_Position_member})
-var sPostalAuthority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostalAuthority, Members: &mPostalAuthority, Traits: &t10, Type: smithy.ShapeTypeEnum, Ext: &ePostalAuthority})
-var sPostalAuthority_USPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostalAuthority_USPS})
-var sPostalCodeDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostalCodeDetails, Members: &mPostalCodeDetails, Type: smithy.ShapeTypeStructure, Ext: &ePostalCodeDetails})
-var sPostalCodeDetails_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCode", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &ePostalCodeDetails_PostalCode})
-var sPostalCodeDetails_PostalAuthority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalAuthority", ID: &iPostalAuthority, Members: &mPostalAuthority, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &ePostalCodeDetails_PostalAuthority})
-var sPostalCodeDetails_PostalCodeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCodeType", ID: &iPostalCodeType, Members: &mPostalCodeType, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &ePostalCodeDetails_PostalCodeType})
-var sPostalCodeDetails_UspsZip = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UspsZip", ID: &iUspsZip, Members: &mUspsZip, Type: smithy.ShapeTypeStructure, Ext: &ePostalCodeDetails_UspsZip})
-var sPostalCodeDetails_UspsZipPlus4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UspsZipPlus4", ID: &iUspsZipPlus4, Members: &mUspsZipPlus4, Type: smithy.ShapeTypeStructure, Ext: &ePostalCodeDetails_UspsZipPlus4})
-var s_PostalCodeDetailsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PostalCodeDetailsList, Members: &m_PostalCodeDetailsList, Type: smithy.ShapeTypeList, Ext: &e_PostalCodeDetailsList})
-var s_PostalCodeDetailsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPostalCodeDetails, Members: &mPostalCodeDetails, Type: smithy.ShapeTypeStructure, Ext: &e_PostalCodeDetailsList_member})
-var sPostalCodeMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostalCodeMode, Members: &mPostalCodeMode, Type: smithy.ShapeTypeEnum, Ext: &ePostalCodeMode})
-var sPostalCodeMode_MERGE_ALL_SPANNED_LOCALITIES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MERGE_ALL_SPANNED_LOCALITIES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostalCodeMode_MERGE_ALL_SPANNED_LOCALITIES})
-var sPostalCodeMode_ENUMERATE_SPANNED_LOCALITIES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENUMERATE_SPANNED_LOCALITIES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostalCodeMode_ENUMERATE_SPANNED_LOCALITIES})
-var sPostalCodeMode_ENUMERATE_SPANNED_DISTRICTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENUMERATE_SPANNED_DISTRICTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostalCodeMode_ENUMERATE_SPANNED_DISTRICTS})
-var sPostalCodeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostalCodeType, Members: &mPostalCodeType, Traits: &t10, Type: smithy.ShapeTypeEnum, Ext: &ePostalCodeType})
-var sPostalCodeType_USPS_ZIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USPS_ZIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostalCodeType_USPS_ZIP})
-var sPostalCodeType_USPS_ZIP_PLUS_4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USPS_ZIP_PLUS_4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePostalCodeType_USPS_ZIP_PLUS_4})
-var sQueryRefinement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryRefinement, Members: &mQueryRefinement, Type: smithy.ShapeTypeStructure, Ext: &eQueryRefinement})
-var sQueryRefinement_RefinedTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RefinedTerm", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eQueryRefinement_RefinedTerm})
-var sQueryRefinement_OriginalTerm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginalTerm", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eQueryRefinement_OriginalTerm})
-var sQueryRefinement_StartIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eQueryRefinement_StartIndex})
-var sQueryRefinement_EndIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndIndex", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eQueryRefinement_EndIndex})
-var s_QueryRefinementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryRefinementList, Members: &m_QueryRefinementList, Type: smithy.ShapeTypeList, Ext: &e_QueryRefinementList})
-var s_QueryRefinementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueryRefinement, Members: &mQueryRefinement, Type: smithy.ShapeTypeStructure, Ext: &e_QueryRefinementList_member})
-var sQueryType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryType, Members: &mQueryType, Type: smithy.ShapeTypeEnum, Ext: &eQueryType})
-var sQueryType_CATEGORY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CATEGORY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryType_CATEGORY})
-var sQueryType_BUSINESS_CHAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSINESS_CHAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryType_BUSINESS_CHAIN})
-var sRecordTypeCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordTypeCode, Members: &mRecordTypeCode, Traits: &t10, Type: smithy.ShapeTypeEnum, Ext: &eRecordTypeCode})
-var sRecordTypeCode_FIRM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIRM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordTypeCode_FIRM})
-var sRecordTypeCode_GENERAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordTypeCode_GENERAL})
-var sRecordTypeCode_HIGH_RISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH_RISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordTypeCode_HIGH_RISE})
-var sRecordTypeCode_POST_OFFICE_BOX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POST_OFFICE_BOX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordTypeCode_POST_OFFICE_BOX})
-var sRecordTypeCode_RURAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RURAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordTypeCode_RURAL})
-var sRecordTypeCode_STREET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STREET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordTypeCode_STREET})
-var sRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegion, Members: &mRegion, Type: smithy.ShapeTypeStructure, Ext: &eRegion})
-var sRegion_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eRegion_Code})
-var sRegion_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eRegion_Name})
-var sRegionHighlights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionHighlights, Members: &mRegionHighlights, Type: smithy.ShapeTypeStructure, Ext: &eRegionHighlights})
-var sRegionHighlights_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eRegionHighlights_Code})
-var sRegionHighlights_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eRegionHighlights_Name})
-var sRelatedPlace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelatedPlace, Members: &mRelatedPlace, Type: smithy.ShapeTypeStructure, Ext: &eRelatedPlace})
-var sRelatedPlace_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eRelatedPlace_PlaceId})
-var sRelatedPlace_PlaceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceType", ID: &iPlaceType, Members: &mPlaceType, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &eRelatedPlace_PlaceType})
-var sRelatedPlace_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eRelatedPlace_Title})
-var sRelatedPlace_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eRelatedPlace_Address})
-var sRelatedPlace_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eRelatedPlace_Position})
-var sRelatedPlace_AccessPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPoints", ID: &i_AccessPointList, Members: &m_AccessPointList, Type: smithy.ShapeTypeList, Ext: &eRelatedPlace_AccessPoints})
-var s_RelatedPlaceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelatedPlaceList, Members: &m_RelatedPlaceList, Type: smithy.ShapeTypeList, Ext: &e_RelatedPlaceList})
-var s_RelatedPlaceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRelatedPlace, Members: &mRelatedPlace, Type: smithy.ShapeTypeStructure, Ext: &e_RelatedPlaceList_member})
-var sReverseGeocodeAdditionalFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseGeocodeAdditionalFeature, Members: &mReverseGeocodeAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &eReverseGeocodeAdditionalFeature})
-var sReverseGeocodeAdditionalFeature_TIME_ZONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIME_ZONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeAdditionalFeature_TIME_ZONE})
-var sReverseGeocodeAdditionalFeature_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeAdditionalFeature_ACCESS})
-var sReverseGeocodeAdditionalFeature_INTERSECTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERSECTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeAdditionalFeature_INTERSECTIONS})
-var s_ReverseGeocodeAdditionalFeatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReverseGeocodeAdditionalFeatureList, Members: &m_ReverseGeocodeAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &e_ReverseGeocodeAdditionalFeatureList})
-var s_ReverseGeocodeAdditionalFeatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReverseGeocodeAdditionalFeature, Members: &mReverseGeocodeAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &e_ReverseGeocodeAdditionalFeatureList_member})
-var sReverseGeocodeAddressNamesMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseGeocodeAddressNamesMode, Members: &mReverseGeocodeAddressNamesMode, Type: smithy.ShapeTypeEnum, Ext: &eReverseGeocodeAddressNamesMode})
-var sReverseGeocodeAddressNamesMode_ADMINISTRATIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADMINISTRATIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeAddressNamesMode_ADMINISTRATIVE})
-var sReverseGeocodeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseGeocodeFilter, Members: &mReverseGeocodeFilter, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeFilter})
-var sReverseGeocodeFilter_IncludePlaceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludePlaceTypes", ID: &i_ReverseGeocodeFilterPlaceTypeList, Members: &m_ReverseGeocodeFilterPlaceTypeList, Type: smithy.ShapeTypeList, Ext: &eReverseGeocodeFilter_IncludePlaceTypes})
-var sReverseGeocodeFilterPlaceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseGeocodeFilterPlaceType, Members: &mReverseGeocodeFilterPlaceType, Type: smithy.ShapeTypeEnum, Ext: &eReverseGeocodeFilterPlaceType})
-var sReverseGeocodeFilterPlaceType_LOCALITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCALITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeFilterPlaceType_LOCALITY})
-var sReverseGeocodeFilterPlaceType_INTERSECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERSECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeFilterPlaceType_INTERSECTION})
-var sReverseGeocodeFilterPlaceType_STREET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STREET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeFilterPlaceType_STREET})
-var sReverseGeocodeFilterPlaceType_POINT_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POINT_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeFilterPlaceType_POINT_ADDRESS})
-var sReverseGeocodeFilterPlaceType_INTERPOLATED_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERPOLATED_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeFilterPlaceType_INTERPOLATED_ADDRESS})
-var sReverseGeocodeFilterPlaceType_SECONDARY_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECONDARY_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeFilterPlaceType_SECONDARY_ADDRESS})
-var sReverseGeocodeFilterPlaceType_POINT_OF_INTEREST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POINT_OF_INTEREST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeFilterPlaceType_POINT_OF_INTEREST})
-var s_ReverseGeocodeFilterPlaceTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReverseGeocodeFilterPlaceTypeList, Members: &m_ReverseGeocodeFilterPlaceTypeList, Type: smithy.ShapeTypeList, Ext: &e_ReverseGeocodeFilterPlaceTypeList})
-var s_ReverseGeocodeFilterPlaceTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReverseGeocodeFilterPlaceType, Members: &mReverseGeocodeFilterPlaceType, Type: smithy.ShapeTypeEnum, Ext: &e_ReverseGeocodeFilterPlaceTypeList_member})
-var sReverseGeocodeIntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseGeocodeIntendedUse, Members: &mReverseGeocodeIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eReverseGeocodeIntendedUse})
-var sReverseGeocodeIntendedUse_SINGLE_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeIntendedUse_SINGLE_USE})
-var sReverseGeocodeIntendedUse_STORAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STORAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeIntendedUse_STORAGE})
-var sReverseGeocodeResultItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseGeocodeResultItem, Members: &mReverseGeocodeResultItem, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeResultItem})
-var sReverseGeocodeResultItem_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eReverseGeocodeResultItem_PlaceId})
-var sReverseGeocodeResultItem_PlaceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceType", ID: &iPlaceType, Members: &mPlaceType, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &eReverseGeocodeResultItem_PlaceType})
-var sReverseGeocodeResultItem_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eReverseGeocodeResultItem_Title})
-var sReverseGeocodeResultItem_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeResultItem_Address})
-var sReverseGeocodeResultItem_AddressNumberCorrected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNumberCorrected", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eReverseGeocodeResultItem_AddressNumberCorrected})
-var sReverseGeocodeResultItem_PostalCodeDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCodeDetails", ID: &i_PostalCodeDetailsList, Members: &m_PostalCodeDetailsList, Type: smithy.ShapeTypeList, Ext: &eReverseGeocodeResultItem_PostalCodeDetails})
-var sReverseGeocodeResultItem_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eReverseGeocodeResultItem_Position})
-var sReverseGeocodeResultItem_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_DistanceMeters, Traits: &t9, Type: smithy.ShapeTypeLong, Ext: &eReverseGeocodeResultItem_Distance})
-var sReverseGeocodeResultItem_MapView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapView", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eReverseGeocodeResultItem_MapView})
-var sReverseGeocodeResultItem_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eReverseGeocodeResultItem_Categories})
-var sReverseGeocodeResultItem_FoodTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoodTypes", ID: &i_FoodTypeList, Members: &m_FoodTypeList, Type: smithy.ShapeTypeList, Ext: &eReverseGeocodeResultItem_FoodTypes})
-var sReverseGeocodeResultItem_AccessPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPoints", ID: &i_AccessPointList, Members: &m_AccessPointList, Type: smithy.ShapeTypeList, Ext: &eReverseGeocodeResultItem_AccessPoints})
-var sReverseGeocodeResultItem_TimeZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZone", ID: &iTimeZone, Members: &mTimeZone, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeResultItem_TimeZone})
-var sReverseGeocodeResultItem_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode3, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eReverseGeocodeResultItem_PoliticalView})
-var sReverseGeocodeResultItem_Intersections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Intersections", ID: &i_IntersectionList, Members: &m_IntersectionList, Type: smithy.ShapeTypeList, Ext: &eReverseGeocodeResultItem_Intersections})
-var sReverseGeocodeResultItem_MainAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MainAddress", ID: &iRelatedPlace, Members: &mRelatedPlace, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeResultItem_MainAddress})
-var sReverseGeocodeResultItem_EstimatedPointAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedPointAddress", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eReverseGeocodeResultItem_EstimatedPointAddress})
-var s_ReverseGeocodeResultItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReverseGeocodeResultItemList, Members: &m_ReverseGeocodeResultItemList, Type: smithy.ShapeTypeList, Ext: &e_ReverseGeocodeResultItemList})
-var s_ReverseGeocodeResultItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReverseGeocodeResultItem, Members: &mReverseGeocodeResultItem, Type: smithy.ShapeTypeStructure, Ext: &e_ReverseGeocodeResultItemList_member})
-var sSearchNearbyAdditionalFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchNearbyAdditionalFeature, Members: &mSearchNearbyAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &eSearchNearbyAdditionalFeature})
-var sSearchNearbyAdditionalFeature_TIME_ZONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIME_ZONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyAdditionalFeature_TIME_ZONE})
-var sSearchNearbyAdditionalFeature_PHONEMES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONEMES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyAdditionalFeature_PHONEMES})
-var sSearchNearbyAdditionalFeature_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyAdditionalFeature_ACCESS})
-var sSearchNearbyAdditionalFeature_CONTACT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTACT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyAdditionalFeature_CONTACT})
-var sSearchNearbyAdditionalFeature_CROSS_REFERENCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CROSS_REFERENCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyAdditionalFeature_CROSS_REFERENCES})
-var s_SearchNearbyAdditionalFeatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchNearbyAdditionalFeatureList, Members: &m_SearchNearbyAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &e_SearchNearbyAdditionalFeatureList})
-var s_SearchNearbyAdditionalFeatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchNearbyAdditionalFeature, Members: &mSearchNearbyAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &e_SearchNearbyAdditionalFeatureList_member})
-var sSearchNearbyFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchNearbyFilter, Members: &mSearchNearbyFilter, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyFilter})
-var sSearchNearbyFilter_BoundingBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BoundingBox", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyFilter_BoundingBox})
-var sSearchNearbyFilter_IncludeCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeCountries", ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyFilter_IncludeCountries})
-var sSearchNearbyFilter_IncludeCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeCategories", ID: &i_FilterCategoryList, Members: &m_FilterCategoryList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyFilter_IncludeCategories})
-var sSearchNearbyFilter_ExcludeCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeCategories", ID: &i_FilterCategoryList, Members: &m_FilterCategoryList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyFilter_ExcludeCategories})
-var sSearchNearbyFilter_IncludeBusinessChains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeBusinessChains", ID: &i_FilterBusinessChainList, Members: &m_FilterBusinessChainList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyFilter_IncludeBusinessChains})
-var sSearchNearbyFilter_ExcludeBusinessChains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeBusinessChains", ID: &i_FilterBusinessChainList, Members: &m_FilterBusinessChainList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyFilter_ExcludeBusinessChains})
-var sSearchNearbyFilter_IncludeFoodTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeFoodTypes", ID: &i_FilterFoodTypeList, Members: &m_FilterFoodTypeList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyFilter_IncludeFoodTypes})
-var sSearchNearbyFilter_ExcludeFoodTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeFoodTypes", ID: &i_FilterFoodTypeList, Members: &m_FilterFoodTypeList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyFilter_ExcludeFoodTypes})
-var sSearchNearbyIntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchNearbyIntendedUse, Members: &mSearchNearbyIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eSearchNearbyIntendedUse})
-var sSearchNearbyIntendedUse_SINGLE_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyIntendedUse_SINGLE_USE})
-var sSearchNearbyIntendedUse_STORAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STORAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyIntendedUse_STORAGE})
-var sSearchNearbyResultItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchNearbyResultItem, Members: &mSearchNearbyResultItem, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyResultItem})
-var sSearchNearbyResultItem_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSearchNearbyResultItem_PlaceId})
-var sSearchNearbyResultItem_PlaceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceType", ID: &iPlaceType, Members: &mPlaceType, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &eSearchNearbyResultItem_PlaceType})
-var sSearchNearbyResultItem_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSearchNearbyResultItem_Title})
-var sSearchNearbyResultItem_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyResultItem_Address})
-var sSearchNearbyResultItem_AddressNumberCorrected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNumberCorrected", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eSearchNearbyResultItem_AddressNumberCorrected})
-var sSearchNearbyResultItem_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyResultItem_Position})
-var sSearchNearbyResultItem_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_DistanceMeters, Traits: &t9, Type: smithy.ShapeTypeLong, Ext: &eSearchNearbyResultItem_Distance})
-var sSearchNearbyResultItem_MapView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapView", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyResultItem_MapView})
-var sSearchNearbyResultItem_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyResultItem_Categories})
-var sSearchNearbyResultItem_FoodTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoodTypes", ID: &i_FoodTypeList, Members: &m_FoodTypeList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyResultItem_FoodTypes})
-var sSearchNearbyResultItem_BusinessChains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BusinessChains", ID: &i_BusinessChainList, Members: &m_BusinessChainList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyResultItem_BusinessChains})
-var sSearchNearbyResultItem_Contacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contacts", ID: &iContacts, Members: &mContacts, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyResultItem_Contacts})
-var sSearchNearbyResultItem_OpeningHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpeningHours", ID: &i_OpeningHoursList, Members: &m_OpeningHoursList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyResultItem_OpeningHours})
-var sSearchNearbyResultItem_AccessPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPoints", ID: &i_AccessPointList, Members: &m_AccessPointList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyResultItem_AccessPoints})
-var sSearchNearbyResultItem_AccessRestrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessRestrictions", ID: &i_AccessRestrictionList, Members: &m_AccessRestrictionList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyResultItem_AccessRestrictions})
-var sSearchNearbyResultItem_TimeZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZone", ID: &iTimeZone, Members: &mTimeZone, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyResultItem_TimeZone})
-var sSearchNearbyResultItem_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode3, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSearchNearbyResultItem_PoliticalView})
-var sSearchNearbyResultItem_Phonemes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Phonemes", ID: &iPhonemeDetails, Members: &mPhonemeDetails, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyResultItem_Phonemes})
-var sSearchNearbyResultItem_PlaceAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceAttributes", ID: &i_PlaceAttributeList, Members: &m_PlaceAttributeList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyResultItem_PlaceAttributes})
-var sSearchNearbyResultItem_CrossReferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossReferences", ID: &i_CrossReferenceList, Members: &m_CrossReferenceList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyResultItem_CrossReferences})
-var s_SearchNearbyResultItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchNearbyResultItemList, Members: &m_SearchNearbyResultItemList, Type: smithy.ShapeTypeList, Ext: &e_SearchNearbyResultItemList})
-var s_SearchNearbyResultItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchNearbyResultItem, Members: &mSearchNearbyResultItem, Type: smithy.ShapeTypeStructure, Ext: &e_SearchNearbyResultItemList_member})
-var sSearchTextAdditionalFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchTextAdditionalFeature, Members: &mSearchTextAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &eSearchTextAdditionalFeature})
-var sSearchTextAdditionalFeature_TIME_ZONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIME_ZONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextAdditionalFeature_TIME_ZONE})
-var sSearchTextAdditionalFeature_PHONEMES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONEMES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextAdditionalFeature_PHONEMES})
-var sSearchTextAdditionalFeature_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextAdditionalFeature_ACCESS})
-var sSearchTextAdditionalFeature_CONTACT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTACT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextAdditionalFeature_CONTACT})
-var sSearchTextAdditionalFeature_CROSS_REFERENCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CROSS_REFERENCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextAdditionalFeature_CROSS_REFERENCES})
-var s_SearchTextAdditionalFeatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchTextAdditionalFeatureList, Members: &m_SearchTextAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &e_SearchTextAdditionalFeatureList})
-var s_SearchTextAdditionalFeatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchTextAdditionalFeature, Members: &mSearchTextAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &e_SearchTextAdditionalFeatureList_member})
-var sSearchTextFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchTextFilter, Members: &mSearchTextFilter, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextFilter})
-var sSearchTextFilter_BoundingBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BoundingBox", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eSearchTextFilter_BoundingBox})
-var sSearchTextFilter_Circle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Circle", ID: &iFilterCircle, Members: &mFilterCircle, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextFilter_Circle})
-var sSearchTextFilter_IncludeCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeCountries", ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &eSearchTextFilter_IncludeCountries})
-var sSearchTextIntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchTextIntendedUse, Members: &mSearchTextIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eSearchTextIntendedUse})
-var sSearchTextIntendedUse_SINGLE_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextIntendedUse_SINGLE_USE})
-var sSearchTextIntendedUse_STORAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STORAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextIntendedUse_STORAGE})
-var sSearchTextResultItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchTextResultItem, Members: &mSearchTextResultItem, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextResultItem})
-var sSearchTextResultItem_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSearchTextResultItem_PlaceId})
-var sSearchTextResultItem_PlaceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceType", ID: &iPlaceType, Members: &mPlaceType, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &eSearchTextResultItem_PlaceType})
-var sSearchTextResultItem_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSearchTextResultItem_Title})
-var sSearchTextResultItem_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextResultItem_Address})
-var sSearchTextResultItem_AddressNumberCorrected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNumberCorrected", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eSearchTextResultItem_AddressNumberCorrected})
-var sSearchTextResultItem_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eSearchTextResultItem_Position})
-var sSearchTextResultItem_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_DistanceMeters, Traits: &t9, Type: smithy.ShapeTypeLong, Ext: &eSearchTextResultItem_Distance})
-var sSearchTextResultItem_MapView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapView", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eSearchTextResultItem_MapView})
-var sSearchTextResultItem_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eSearchTextResultItem_Categories})
-var sSearchTextResultItem_FoodTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoodTypes", ID: &i_FoodTypeList, Members: &m_FoodTypeList, Type: smithy.ShapeTypeList, Ext: &eSearchTextResultItem_FoodTypes})
-var sSearchTextResultItem_BusinessChains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BusinessChains", ID: &i_BusinessChainList, Members: &m_BusinessChainList, Type: smithy.ShapeTypeList, Ext: &eSearchTextResultItem_BusinessChains})
-var sSearchTextResultItem_Contacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contacts", ID: &iContacts, Members: &mContacts, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextResultItem_Contacts})
-var sSearchTextResultItem_OpeningHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpeningHours", ID: &i_OpeningHoursList, Members: &m_OpeningHoursList, Type: smithy.ShapeTypeList, Ext: &eSearchTextResultItem_OpeningHours})
-var sSearchTextResultItem_AccessPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPoints", ID: &i_AccessPointList, Members: &m_AccessPointList, Type: smithy.ShapeTypeList, Ext: &eSearchTextResultItem_AccessPoints})
-var sSearchTextResultItem_AccessRestrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessRestrictions", ID: &i_AccessRestrictionList, Members: &m_AccessRestrictionList, Type: smithy.ShapeTypeList, Ext: &eSearchTextResultItem_AccessRestrictions})
-var sSearchTextResultItem_TimeZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZone", ID: &iTimeZone, Members: &mTimeZone, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextResultItem_TimeZone})
-var sSearchTextResultItem_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode3, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSearchTextResultItem_PoliticalView})
-var sSearchTextResultItem_Phonemes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Phonemes", ID: &iPhonemeDetails, Members: &mPhonemeDetails, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextResultItem_Phonemes})
-var sSearchTextResultItem_PlaceAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceAttributes", ID: &i_PlaceAttributeList, Members: &m_PlaceAttributeList, Type: smithy.ShapeTypeList, Ext: &eSearchTextResultItem_PlaceAttributes})
-var sSearchTextResultItem_CrossReferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossReferences", ID: &i_CrossReferenceList, Members: &m_CrossReferenceList, Type: smithy.ShapeTypeList, Ext: &eSearchTextResultItem_CrossReferences})
-var s_SearchTextResultItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchTextResultItemList, Members: &m_SearchTextResultItemList, Type: smithy.ShapeTypeList, Ext: &e_SearchTextResultItemList})
-var s_SearchTextResultItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchTextResultItem, Members: &mSearchTextResultItem, Type: smithy.ShapeTypeStructure, Ext: &e_SearchTextResultItemList_member})
-var sSearchTextTravelMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchTextTravelMode, Members: &mSearchTextTravelMode, Type: smithy.ShapeTypeEnum, Ext: &eSearchTextTravelMode})
-var sSearchTextTravelMode_CAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextTravelMode_CAR})
-var sSearchTextTravelMode_SCOOTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCOOTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextTravelMode_SCOOTER})
-var sSearchTextTravelMode_TRUCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextTravelMode_TRUCK})
-var sSecondaryAddressComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecondaryAddressComponent, Members: &mSecondaryAddressComponent, Type: smithy.ShapeTypeStructure, Ext: &eSecondaryAddressComponent})
-var sSecondaryAddressComponent_Number = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Number", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSecondaryAddressComponent_Number})
-var sSecondaryAddressComponent_Designator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Designator", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSecondaryAddressComponent_Designator})
-var s_SecondaryAddressComponentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecondaryAddressComponentList, Members: &m_SecondaryAddressComponentList, Type: smithy.ShapeTypeList, Ext: &e_SecondaryAddressComponentList})
-var s_SecondaryAddressComponentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSecondaryAddressComponent, Members: &mSecondaryAddressComponent, Type: smithy.ShapeTypeStructure, Ext: &e_SecondaryAddressComponentList_member})
-var sSecondaryAddressComponentMatchScore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecondaryAddressComponentMatchScore, Members: &mSecondaryAddressComponentMatchScore, Type: smithy.ShapeTypeStructure, Ext: &eSecondaryAddressComponentMatchScore})
-var sSecondaryAddressComponentMatchScore_Number = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Number", ID: &i_MatchScore, Type: smithy.ShapeTypeDouble, Ext: &eSecondaryAddressComponentMatchScore_Number})
-var s_SecondaryAddressComponentMatchScoreList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecondaryAddressComponentMatchScoreList, Members: &m_SecondaryAddressComponentMatchScoreList, Type: smithy.ShapeTypeList, Ext: &e_SecondaryAddressComponentMatchScoreList})
-var s_SecondaryAddressComponentMatchScoreList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSecondaryAddressComponentMatchScore, Members: &mSecondaryAddressComponentMatchScore, Type: smithy.ShapeTypeStructure, Ext: &e_SecondaryAddressComponentMatchScoreList_member})
-var s_SensitiveBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveBoolean, Traits: &t10, Type: smithy.ShapeTypeBoolean, Ext: &e_SensitiveBoolean})
-var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
-var sStreetComponents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreetComponents, Members: &mStreetComponents, Type: smithy.ShapeTypeStructure, Ext: &eStreetComponents})
-var sStreetComponents_BaseName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BaseName", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eStreetComponents_BaseName})
-var sStreetComponents_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eStreetComponents_Type})
-var sStreetComponents_TypePlacement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypePlacement", ID: &iTypePlacement, Members: &mTypePlacement, Type: smithy.ShapeTypeEnum, Ext: &eStreetComponents_TypePlacement})
-var sStreetComponents_TypeSeparator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TypeSeparator", ID: &i_TypeSeparator, Type: smithy.ShapeTypeString, Ext: &eStreetComponents_TypeSeparator})
-var sStreetComponents_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eStreetComponents_Prefix})
-var sStreetComponents_Suffix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Suffix", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eStreetComponents_Suffix})
-var sStreetComponents_Direction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Direction", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eStreetComponents_Direction})
-var sStreetComponents_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eStreetComponents_Language})
-var s_StreetComponentsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreetComponentsList, Members: &m_StreetComponentsList, Type: smithy.ShapeTypeList, Ext: &e_StreetComponentsList})
-var s_StreetComponentsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStreetComponents, Members: &mStreetComponents, Type: smithy.ShapeTypeStructure, Ext: &e_StreetComponentsList_member})
-var sSubRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubRegion, Members: &mSubRegion, Type: smithy.ShapeTypeStructure, Ext: &eSubRegion})
-var sSubRegion_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSubRegion_Code})
-var sSubRegion_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSubRegion_Name})
-var sSubRegionHighlights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubRegionHighlights, Members: &mSubRegionHighlights, Type: smithy.ShapeTypeStructure, Ext: &eSubRegionHighlights})
-var sSubRegionHighlights_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eSubRegionHighlights_Code})
-var sSubRegionHighlights_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eSubRegionHighlights_Name})
-var sSuggestAdditionalFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggestAdditionalFeature, Members: &mSuggestAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &eSuggestAdditionalFeature})
-var sSuggestAdditionalFeature_CORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggestAdditionalFeature_CORE})
-var sSuggestAdditionalFeature_TIME_ZONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIME_ZONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggestAdditionalFeature_TIME_ZONE})
-var sSuggestAdditionalFeature_PHONEMES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONEMES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggestAdditionalFeature_PHONEMES})
-var sSuggestAdditionalFeature_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggestAdditionalFeature_ACCESS})
-var sSuggestAdditionalFeature_CROSS_REFERENCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CROSS_REFERENCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggestAdditionalFeature_CROSS_REFERENCES})
-var s_SuggestAdditionalFeatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SuggestAdditionalFeatureList, Members: &m_SuggestAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &e_SuggestAdditionalFeatureList})
-var s_SuggestAdditionalFeatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSuggestAdditionalFeature, Members: &mSuggestAdditionalFeature, Type: smithy.ShapeTypeEnum, Ext: &e_SuggestAdditionalFeatureList_member})
-var sSuggestAddressHighlights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggestAddressHighlights, Members: &mSuggestAddressHighlights, Type: smithy.ShapeTypeStructure, Ext: &eSuggestAddressHighlights})
-var sSuggestAddressHighlights_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eSuggestAddressHighlights_Label})
-var sSuggestFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggestFilter, Members: &mSuggestFilter, Type: smithy.ShapeTypeStructure, Ext: &eSuggestFilter})
-var sSuggestFilter_BoundingBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BoundingBox", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eSuggestFilter_BoundingBox})
-var sSuggestFilter_Circle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Circle", ID: &iFilterCircle, Members: &mFilterCircle, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eSuggestFilter_Circle})
-var sSuggestFilter_IncludeCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeCountries", ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &eSuggestFilter_IncludeCountries})
-var sSuggestHighlights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggestHighlights, Members: &mSuggestHighlights, Type: smithy.ShapeTypeStructure, Ext: &eSuggestHighlights})
-var sSuggestHighlights_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_HighlightList, Members: &m_HighlightList, Type: smithy.ShapeTypeList, Ext: &eSuggestHighlights_Title})
-var sSuggestHighlights_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iSuggestAddressHighlights, Members: &mSuggestAddressHighlights, Type: smithy.ShapeTypeStructure, Ext: &eSuggestHighlights_Address})
-var sSuggestIntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggestIntendedUse, Members: &mSuggestIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eSuggestIntendedUse})
-var sSuggestIntendedUse_SINGLE_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggestIntendedUse_SINGLE_USE})
-var sSuggestPlaceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggestPlaceResult, Members: &mSuggestPlaceResult, Type: smithy.ShapeTypeStructure, Ext: &eSuggestPlaceResult})
-var sSuggestPlaceResult_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSuggestPlaceResult_PlaceId})
-var sSuggestPlaceResult_PlaceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceType", ID: &iPlaceType, Members: &mPlaceType, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &eSuggestPlaceResult_PlaceType})
-var sSuggestPlaceResult_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eSuggestPlaceResult_Address})
-var sSuggestPlaceResult_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eSuggestPlaceResult_Position})
-var sSuggestPlaceResult_Distance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Distance", ID: &i_DistanceMeters, Traits: &t9, Type: smithy.ShapeTypeLong, Ext: &eSuggestPlaceResult_Distance})
-var sSuggestPlaceResult_MapView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapView", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eSuggestPlaceResult_MapView})
-var sSuggestPlaceResult_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eSuggestPlaceResult_Categories})
-var sSuggestPlaceResult_FoodTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoodTypes", ID: &i_FoodTypeList, Members: &m_FoodTypeList, Type: smithy.ShapeTypeList, Ext: &eSuggestPlaceResult_FoodTypes})
-var sSuggestPlaceResult_BusinessChains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BusinessChains", ID: &i_BusinessChainList, Members: &m_BusinessChainList, Type: smithy.ShapeTypeList, Ext: &eSuggestPlaceResult_BusinessChains})
-var sSuggestPlaceResult_AccessPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPoints", ID: &i_AccessPointList, Members: &m_AccessPointList, Type: smithy.ShapeTypeList, Ext: &eSuggestPlaceResult_AccessPoints})
-var sSuggestPlaceResult_AccessRestrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessRestrictions", ID: &i_AccessRestrictionList, Members: &m_AccessRestrictionList, Type: smithy.ShapeTypeList, Ext: &eSuggestPlaceResult_AccessRestrictions})
-var sSuggestPlaceResult_TimeZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZone", ID: &iTimeZone, Members: &mTimeZone, Type: smithy.ShapeTypeStructure, Ext: &eSuggestPlaceResult_TimeZone})
-var sSuggestPlaceResult_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode3, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSuggestPlaceResult_PoliticalView})
-var sSuggestPlaceResult_Phonemes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Phonemes", ID: &iPhonemeDetails, Members: &mPhonemeDetails, Type: smithy.ShapeTypeStructure, Ext: &eSuggestPlaceResult_Phonemes})
-var sSuggestPlaceResult_PlaceAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceAttributes", ID: &i_PlaceAttributeList, Members: &m_PlaceAttributeList, Type: smithy.ShapeTypeList, Ext: &eSuggestPlaceResult_PlaceAttributes})
-var sSuggestPlaceResult_CrossReferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossReferences", ID: &i_CrossReferenceList, Members: &m_CrossReferenceList, Type: smithy.ShapeTypeList, Ext: &eSuggestPlaceResult_CrossReferences})
-var sSuggestQueryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggestQueryResult, Members: &mSuggestQueryResult, Type: smithy.ShapeTypeStructure, Ext: &eSuggestQueryResult})
-var sSuggestQueryResult_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSuggestQueryResult_QueryId})
-var sSuggestQueryResult_QueryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryType", ID: &iQueryType, Members: &mQueryType, Type: smithy.ShapeTypeEnum, Ext: &eSuggestQueryResult_QueryType})
-var sSuggestResultItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggestResultItem, Members: &mSuggestResultItem, Type: smithy.ShapeTypeStructure, Ext: &eSuggestResultItem})
-var sSuggestResultItem_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSuggestResultItem_Title})
-var sSuggestResultItem_SuggestResultItemType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SuggestResultItemType", ID: &iSuggestResultItemType, Members: &mSuggestResultItemType, Type: smithy.ShapeTypeEnum, Ext: &eSuggestResultItem_SuggestResultItemType})
-var sSuggestResultItem_Place = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Place", ID: &iSuggestPlaceResult, Members: &mSuggestPlaceResult, Type: smithy.ShapeTypeStructure, Ext: &eSuggestResultItem_Place})
-var sSuggestResultItem_Query = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Query", ID: &iSuggestQueryResult, Members: &mSuggestQueryResult, Type: smithy.ShapeTypeStructure, Ext: &eSuggestResultItem_Query})
-var sSuggestResultItem_Highlights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Highlights", ID: &iSuggestHighlights, Members: &mSuggestHighlights, Type: smithy.ShapeTypeStructure, Ext: &eSuggestResultItem_Highlights})
-var s_SuggestResultItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SuggestResultItemList, Members: &m_SuggestResultItemList, Type: smithy.ShapeTypeList, Ext: &e_SuggestResultItemList})
-var s_SuggestResultItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSuggestResultItem, Members: &mSuggestResultItem, Type: smithy.ShapeTypeStructure, Ext: &e_SuggestResultItemList_member})
-var sSuggestResultItemType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggestResultItemType, Members: &mSuggestResultItemType, Type: smithy.ShapeTypeEnum, Ext: &eSuggestResultItemType})
-var sSuggestResultItemType_PLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggestResultItemType_PLACE})
-var sSuggestResultItemType_QUERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggestResultItemType_QUERY})
-var sSuggestTravelMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggestTravelMode, Members: &mSuggestTravelMode, Type: smithy.ShapeTypeEnum, Ext: &eSuggestTravelMode})
-var sSuggestTravelMode_CAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggestTravelMode_CAR})
-var sSuggestTravelMode_SCOOTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCOOTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggestTravelMode_SCOOTER})
-var sSuggestTravelMode_TRUCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSuggestTravelMode_TRUCK})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sTimeZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeZone, Members: &mTimeZone, Type: smithy.ShapeTypeStructure, Ext: &eTimeZone})
-var sTimeZone_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eTimeZone_Name})
-var sTimeZone_Offset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Offset", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eTimeZone_Offset})
-var sTimeZone_OffsetSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OffsetSeconds", ID: &i_DurationSeconds, Traits: &t9, Type: smithy.ShapeTypeLong, Ext: &eTimeZone_OffsetSeconds})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var sTranslationDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslationDetails, Members: &mTranslationDetails, Type: smithy.ShapeTypeStructure, Ext: &eTranslationDetails})
-var sTranslationDetails_Locality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Locality", ID: &i_AdminNamesList, Members: &m_AdminNamesList, Type: smithy.ShapeTypeList, Ext: &eTranslationDetails_Locality})
-var sTranslationDetails_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_AdminNamesList, Members: &m_AdminNamesList, Type: smithy.ShapeTypeList, Ext: &eTranslationDetails_Region})
-var sTranslationDetails_District = smithy.NewStaticSchema(smithy.StaticSchema{Member: "District", ID: &i_AdminNamesList, Members: &m_AdminNamesList, Type: smithy.ShapeTypeList, Ext: &eTranslationDetails_District})
-var sTranslationDetails_SubRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubRegion", ID: &i_AdminNamesList, Members: &m_AdminNamesList, Type: smithy.ShapeTypeList, Ext: &eTranslationDetails_SubRegion})
-var sTranslationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslationName, Members: &mTranslationName, Type: smithy.ShapeTypeStructure, Ext: &eTranslationName})
-var sTranslationName_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eTranslationName_Value})
-var sTranslationName_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eTranslationName_Language})
-var sTranslationName_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iTranslationNameType, Members: &mTranslationNameType, Type: smithy.ShapeTypeEnum, Ext: &eTranslationName_Type})
-var sTranslationName_Primary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Primary", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eTranslationName_Primary})
-var sTranslationName_Transliterated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transliterated", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eTranslationName_Transliterated})
-var s_TranslationNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TranslationNameList, Members: &m_TranslationNameList, Type: smithy.ShapeTypeList, Ext: &e_TranslationNameList})
-var s_TranslationNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTranslationName, Members: &mTranslationName, Type: smithy.ShapeTypeStructure, Ext: &e_TranslationNameList_member})
-var sTranslationNameType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslationNameType, Members: &mTranslationNameType, Type: smithy.ShapeTypeEnum, Ext: &eTranslationNameType})
-var sTranslationNameType_ABBREVIATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ABBREVIATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranslationNameType_ABBREVIATION})
-var sTranslationNameType_AREA_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AREA_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranslationNameType_AREA_CODE})
-var sTranslationNameType_BASE_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BASE_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranslationNameType_BASE_NAME})
-var sTranslationNameType_EXONYM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXONYM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranslationNameType_EXONYM})
-var sTranslationNameType_SHORTENED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHORTENED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranslationNameType_SHORTENED})
-var sTranslationNameType_SYNONYM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYNONYM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranslationNameType_SYNONYM})
-var sTypePlacement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypePlacement, Members: &mTypePlacement, Type: smithy.ShapeTypeEnum, Ext: &eTypePlacement})
-var sTypePlacement_BEFORE_BASE_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEFORE_BASE_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTypePlacement_BEFORE_BASE_NAME})
-var sTypePlacement_AFTER_BASE_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AFTER_BASE_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTypePlacement_AFTER_BASE_NAME})
-var s_TypeSeparator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TypeSeparator, Type: smithy.ShapeTypeString, Ext: &e_TypeSeparator})
-var sUspsZip = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUspsZip, Members: &mUspsZip, Type: smithy.ShapeTypeStructure, Ext: &eUspsZip})
-var sUspsZip_ZipClassificationCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZipClassificationCode", ID: &iZipClassificationCode, Members: &mZipClassificationCode, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &eUspsZip_ZipClassificationCode})
-var sUspsZipPlus4 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUspsZipPlus4, Members: &mUspsZipPlus4, Type: smithy.ShapeTypeStructure, Ext: &eUspsZipPlus4})
-var sUspsZipPlus4_RecordTypeCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordTypeCode", ID: &iRecordTypeCode, Members: &mRecordTypeCode, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &eUspsZipPlus4_RecordTypeCode})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Traits: &t14, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
-var sValidationException_FieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Traits: &t15, Type: smithy.ShapeTypeList, Ext: &eValidationException_FieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Name})
-var sValidationExceptionField_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_MISSING})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sValidationExceptionReason_UNKNOWN_FIELD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_FIELD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_FIELD})
-var sZipClassificationCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iZipClassificationCode, Members: &mZipClassificationCode, Traits: &t10, Type: smithy.ShapeTypeEnum, Ext: &eZipClassificationCode})
-var sZipClassificationCode_MILITARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MILITARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eZipClassificationCode_MILITARY})
-var sZipClassificationCode_POST_OFFICE_BOXES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POST_OFFICE_BOXES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eZipClassificationCode_POST_OFFICE_BOXES})
-var sZipClassificationCode_UNIQUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNIQUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eZipClassificationCode_UNIQUE})
-var sAutocompleteRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutocompleteRequest, Members: &mAutocompleteRequest, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteRequest})
-var sAutocompleteRequest_QueryText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryText", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAutocompleteRequest_QueryText})
-var sAutocompleteRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAutocompleteRequest_MaxResults})
-var sAutocompleteRequest_BiasPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BiasPosition", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eAutocompleteRequest_BiasPosition})
-var sAutocompleteRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iAutocompleteFilter, Members: &mAutocompleteFilter, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteRequest_Filter})
-var sAutocompleteRequest_PostalCodeMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCodeMode", ID: &iPostalCodeMode, Members: &mPostalCodeMode, Type: smithy.ShapeTypeEnum, Ext: &eAutocompleteRequest_PostalCodeMode})
-var sAutocompleteRequest_AdditionalFeatures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalFeatures", ID: &i_AutocompleteAdditionalFeatureList, Members: &m_AutocompleteAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteRequest_AdditionalFeatures})
-var sAutocompleteRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eAutocompleteRequest_Language})
-var sAutocompleteRequest_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eAutocompleteRequest_PoliticalView})
-var sAutocompleteRequest_IntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntendedUse", ID: &iAutocompleteIntendedUse, Members: &mAutocompleteIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eAutocompleteRequest_IntendedUse})
-var sAutocompleteRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eAutocompleteRequest_Key})
-var sAutocompleteResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutocompleteResponse, Members: &mAutocompleteResponse, Type: smithy.ShapeTypeStructure, Ext: &eAutocompleteResponse})
-var sAutocompleteResponse_PricingBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingBucket", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eAutocompleteResponse_PricingBucket})
-var sAutocompleteResponse_ResultItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultItems", ID: &i_AutocompleteResultItemList, Members: &m_AutocompleteResultItemList, Type: smithy.ShapeTypeList, Ext: &eAutocompleteResponse_ResultItems})
-var sGeocodeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeocodeRequest, Members: &mGeocodeRequest, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeRequest})
-var sGeocodeRequest_QueryText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryText", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeRequest_QueryText})
-var sGeocodeRequest_QueryComponents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryComponents", ID: &iGeocodeQueryComponents, Members: &mGeocodeQueryComponents, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeRequest_QueryComponents})
-var sGeocodeRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGeocodeRequest_MaxResults})
-var sGeocodeRequest_BiasPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BiasPosition", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eGeocodeRequest_BiasPosition})
-var sGeocodeRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iGeocodeFilter, Members: &mGeocodeFilter, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeRequest_Filter})
-var sGeocodeRequest_AdditionalFeatures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalFeatures", ID: &i_GeocodeAdditionalFeatureList, Members: &m_GeocodeAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &eGeocodeRequest_AdditionalFeatures})
-var sGeocodeRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eGeocodeRequest_Language})
-var sGeocodeRequest_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGeocodeRequest_PoliticalView})
-var sGeocodeRequest_IntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntendedUse", ID: &iGeocodeIntendedUse, Members: &mGeocodeIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eGeocodeRequest_IntendedUse})
-var sGeocodeRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGeocodeRequest_Key})
-var sGeocodeRequest_PostalCodeMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCodeMode", ID: &iPostalCodeMode, Members: &mPostalCodeMode, Type: smithy.ShapeTypeEnum, Ext: &eGeocodeRequest_PostalCodeMode})
-var sGeocodeRequest_AddressTranslations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressTranslations", ID: &i_AddressTranslationComponentList, Members: &m_AddressTranslationComponentList, Type: smithy.ShapeTypeList, Ext: &eGeocodeRequest_AddressTranslations})
-var sGeocodeRequest_AddressNamesMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNamesMode", ID: &iGeocodeAddressNamesMode, Members: &mGeocodeAddressNamesMode, Type: smithy.ShapeTypeEnum, Ext: &eGeocodeRequest_AddressNamesMode})
-var sGeocodeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeocodeResponse, Members: &mGeocodeResponse, Type: smithy.ShapeTypeStructure, Ext: &eGeocodeResponse})
-var sGeocodeResponse_PricingBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingBucket", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGeocodeResponse_PricingBucket})
-var sGeocodeResponse_ResultItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultItems", ID: &i_GeocodeResultItemList, Members: &m_GeocodeResultItemList, Type: smithy.ShapeTypeList, Ext: &eGeocodeResponse_ResultItems})
-var sGetPlaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaceRequest, Members: &mGetPlaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceRequest})
-var sGetPlaceRequest_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_SensitiveString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetPlaceRequest_PlaceId})
-var sGetPlaceRequest_AdditionalFeatures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalFeatures", ID: &i_GetPlaceAdditionalFeatureList, Members: &m_GetPlaceAdditionalFeatureList, Traits: &t20, Type: smithy.ShapeTypeList, Ext: &eGetPlaceRequest_AdditionalFeatures})
-var sGetPlaceRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eGetPlaceRequest_Language})
-var sGetPlaceRequest_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetPlaceRequest_PoliticalView})
-var sGetPlaceRequest_IntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntendedUse", ID: &iGetPlaceIntendedUse, Members: &mGetPlaceIntendedUse, Traits: &t23, Type: smithy.ShapeTypeEnum, Ext: &eGetPlaceRequest_IntendedUse})
-var sGetPlaceRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetPlaceRequest_Key})
-var sGetPlaceRequest_AddressNamesMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNamesMode", ID: &iGetPlaceAddressNamesMode, Members: &mGetPlaceAddressNamesMode, Traits: &t24, Type: smithy.ShapeTypeEnum, Ext: &eGetPlaceRequest_AddressNamesMode})
-var sGetPlaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaceResponse, Members: &mGetPlaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceResponse})
-var sGetPlaceResponse_PlaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceId", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGetPlaceResponse_PlaceId})
-var sGetPlaceResponse_PlaceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceType", ID: &iPlaceType, Members: &mPlaceType, Traits: &t9, Type: smithy.ShapeTypeEnum, Ext: &eGetPlaceResponse_PlaceType})
-var sGetPlaceResponse_Title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Title", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGetPlaceResponse_Title})
-var sGetPlaceResponse_PricingBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingBucket", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eGetPlaceResponse_PricingBucket})
-var sGetPlaceResponse_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &iAddress, Members: &mAddress, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceResponse_Address})
-var sGetPlaceResponse_AddressNumberCorrected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNumberCorrected", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eGetPlaceResponse_AddressNumberCorrected})
-var sGetPlaceResponse_PostalCodeDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostalCodeDetails", ID: &i_PostalCodeDetailsList, Members: &m_PostalCodeDetailsList, Type: smithy.ShapeTypeList, Ext: &eGetPlaceResponse_PostalCodeDetails})
-var sGetPlaceResponse_Position = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Position", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eGetPlaceResponse_Position})
-var sGetPlaceResponse_MapView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MapView", ID: &i_BoundingBox, Members: &m_BoundingBox, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eGetPlaceResponse_MapView})
-var sGetPlaceResponse_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eGetPlaceResponse_Categories})
-var sGetPlaceResponse_FoodTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FoodTypes", ID: &i_FoodTypeList, Members: &m_FoodTypeList, Type: smithy.ShapeTypeList, Ext: &eGetPlaceResponse_FoodTypes})
-var sGetPlaceResponse_BusinessChains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BusinessChains", ID: &i_BusinessChainList, Members: &m_BusinessChainList, Type: smithy.ShapeTypeList, Ext: &eGetPlaceResponse_BusinessChains})
-var sGetPlaceResponse_Contacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contacts", ID: &iContacts, Members: &mContacts, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceResponse_Contacts})
-var sGetPlaceResponse_OpeningHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpeningHours", ID: &i_OpeningHoursList, Members: &m_OpeningHoursList, Type: smithy.ShapeTypeList, Ext: &eGetPlaceResponse_OpeningHours})
-var sGetPlaceResponse_AccessPoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessPoints", ID: &i_AccessPointList, Members: &m_AccessPointList, Type: smithy.ShapeTypeList, Ext: &eGetPlaceResponse_AccessPoints})
-var sGetPlaceResponse_AccessRestrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessRestrictions", ID: &i_AccessRestrictionList, Members: &m_AccessRestrictionList, Type: smithy.ShapeTypeList, Ext: &eGetPlaceResponse_AccessRestrictions})
-var sGetPlaceResponse_TimeZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZone", ID: &iTimeZone, Members: &mTimeZone, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceResponse_TimeZone})
-var sGetPlaceResponse_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode3, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGetPlaceResponse_PoliticalView})
-var sGetPlaceResponse_Phonemes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Phonemes", ID: &iPhonemeDetails, Members: &mPhonemeDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceResponse_Phonemes})
-var sGetPlaceResponse_MainAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MainAddress", ID: &iRelatedPlace, Members: &mRelatedPlace, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaceResponse_MainAddress})
-var sGetPlaceResponse_SecondaryAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecondaryAddresses", ID: &i_RelatedPlaceList, Members: &m_RelatedPlaceList, Type: smithy.ShapeTypeList, Ext: &eGetPlaceResponse_SecondaryAddresses})
-var sGetPlaceResponse_PlaceAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaceAttributes", ID: &i_PlaceAttributeList, Members: &m_PlaceAttributeList, Type: smithy.ShapeTypeList, Ext: &eGetPlaceResponse_PlaceAttributes})
-var sGetPlaceResponse_EstimatedPointAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedPointAddress", ID: &i_SensitiveBoolean, Traits: &t9, Type: smithy.ShapeTypeBoolean, Ext: &eGetPlaceResponse_EstimatedPointAddress})
-var sGetPlaceResponse_CrossReferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossReferences", ID: &i_CrossReferenceList, Members: &m_CrossReferenceList, Type: smithy.ShapeTypeList, Ext: &eGetPlaceResponse_CrossReferences})
-var sReverseGeocodeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseGeocodeRequest, Members: &mReverseGeocodeRequest, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeRequest})
-var sReverseGeocodeRequest_QueryPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryPosition", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eReverseGeocodeRequest_QueryPosition})
-var sReverseGeocodeRequest_QueryRadius = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryRadius", ID: &i_DistanceMeters, Traits: &t9, Type: smithy.ShapeTypeLong, Ext: &eReverseGeocodeRequest_QueryRadius})
-var sReverseGeocodeRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eReverseGeocodeRequest_MaxResults})
-var sReverseGeocodeRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iReverseGeocodeFilter, Members: &mReverseGeocodeFilter, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeRequest_Filter})
-var sReverseGeocodeRequest_AdditionalFeatures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalFeatures", ID: &i_ReverseGeocodeAdditionalFeatureList, Members: &m_ReverseGeocodeAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &eReverseGeocodeRequest_AdditionalFeatures})
-var sReverseGeocodeRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eReverseGeocodeRequest_Language})
-var sReverseGeocodeRequest_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eReverseGeocodeRequest_PoliticalView})
-var sReverseGeocodeRequest_IntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntendedUse", ID: &iReverseGeocodeIntendedUse, Members: &mReverseGeocodeIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eReverseGeocodeRequest_IntendedUse})
-var sReverseGeocodeRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eReverseGeocodeRequest_Key})
-var sReverseGeocodeRequest_Heading = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Heading", ID: &i_Heading, Traits: &t9, Type: smithy.ShapeTypeDouble, Ext: &eReverseGeocodeRequest_Heading})
-var sReverseGeocodeRequest_AddressNamesMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddressNamesMode", ID: &iReverseGeocodeAddressNamesMode, Members: &mReverseGeocodeAddressNamesMode, Type: smithy.ShapeTypeEnum, Ext: &eReverseGeocodeRequest_AddressNamesMode})
-var sReverseGeocodeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReverseGeocodeResponse, Members: &mReverseGeocodeResponse, Type: smithy.ShapeTypeStructure, Ext: &eReverseGeocodeResponse})
-var sReverseGeocodeResponse_PricingBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingBucket", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eReverseGeocodeResponse_PricingBucket})
-var sReverseGeocodeResponse_ResultItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultItems", ID: &i_ReverseGeocodeResultItemList, Members: &m_ReverseGeocodeResultItemList, Type: smithy.ShapeTypeList, Ext: &eReverseGeocodeResponse_ResultItems})
-var sSearchNearbyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchNearbyRequest, Members: &mSearchNearbyRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyRequest})
-var sSearchNearbyRequest_QueryPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryPosition", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyRequest_QueryPosition})
-var sSearchNearbyRequest_QueryRadius = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryRadius", ID: &i_DistanceMeters, Traits: &t9, Type: smithy.ShapeTypeLong, Ext: &eSearchNearbyRequest_QueryRadius})
-var sSearchNearbyRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchNearbyRequest_MaxResults})
-var sSearchNearbyRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iSearchNearbyFilter, Members: &mSearchNearbyFilter, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyRequest_Filter})
-var sSearchNearbyRequest_AdditionalFeatures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalFeatures", ID: &i_SearchNearbyAdditionalFeatureList, Members: &m_SearchNearbyAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyRequest_AdditionalFeatures})
-var sSearchNearbyRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eSearchNearbyRequest_Language})
-var sSearchNearbyRequest_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSearchNearbyRequest_PoliticalView})
-var sSearchNearbyRequest_IntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntendedUse", ID: &iSearchNearbyIntendedUse, Members: &mSearchNearbyIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eSearchNearbyRequest_IntendedUse})
-var sSearchNearbyRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eSearchNearbyRequest_NextToken})
-var sSearchNearbyRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eSearchNearbyRequest_Key})
-var sSearchNearbyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchNearbyResponse, Members: &mSearchNearbyResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchNearbyResponse})
-var sSearchNearbyResponse_PricingBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingBucket", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eSearchNearbyResponse_PricingBucket})
-var sSearchNearbyResponse_ResultItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultItems", ID: &i_SearchNearbyResultItemList, Members: &m_SearchNearbyResultItemList, Type: smithy.ShapeTypeList, Ext: &eSearchNearbyResponse_ResultItems})
-var sSearchNearbyResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eSearchNearbyResponse_NextToken})
-var sSearchTextRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchTextRequest, Members: &mSearchTextRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextRequest})
-var sSearchTextRequest_QueryText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryText", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSearchTextRequest_QueryText})
-var sSearchTextRequest_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSearchTextRequest_QueryId})
-var sSearchTextRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchTextRequest_MaxResults})
-var sSearchTextRequest_BiasPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BiasPosition", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eSearchTextRequest_BiasPosition})
-var sSearchTextRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iSearchTextFilter, Members: &mSearchTextFilter, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextRequest_Filter})
-var sSearchTextRequest_AdditionalFeatures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalFeatures", ID: &i_SearchTextAdditionalFeatureList, Members: &m_SearchTextAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &eSearchTextRequest_AdditionalFeatures})
-var sSearchTextRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eSearchTextRequest_Language})
-var sSearchTextRequest_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSearchTextRequest_PoliticalView})
-var sSearchTextRequest_IntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntendedUse", ID: &iSearchTextIntendedUse, Members: &mSearchTextIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eSearchTextRequest_IntendedUse})
-var sSearchTextRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eSearchTextRequest_NextToken})
-var sSearchTextRequest_TravelMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TravelMode", ID: &iSearchTextTravelMode, Members: &mSearchTextTravelMode, Type: smithy.ShapeTypeEnum, Ext: &eSearchTextRequest_TravelMode})
-var sSearchTextRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eSearchTextRequest_Key})
-var sSearchTextResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchTextResponse, Members: &mSearchTextResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchTextResponse})
-var sSearchTextResponse_PricingBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingBucket", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eSearchTextResponse_PricingBucket})
-var sSearchTextResponse_ResultItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultItems", ID: &i_SearchTextResultItemList, Members: &m_SearchTextResultItemList, Type: smithy.ShapeTypeList, Ext: &eSearchTextResponse_ResultItems})
-var sSearchTextResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eSearchTextResponse_NextToken})
-var sSuggestRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggestRequest, Members: &mSuggestRequest, Type: smithy.ShapeTypeStructure, Ext: &eSuggestRequest})
-var sSuggestRequest_QueryText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryText", ID: &i_SensitiveString, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSuggestRequest_QueryText})
-var sSuggestRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSuggestRequest_MaxResults})
-var sSuggestRequest_MaxQueryRefinements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxQueryRefinements", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSuggestRequest_MaxQueryRefinements})
-var sSuggestRequest_BiasPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BiasPosition", ID: &i_Position, Members: &m_Position, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eSuggestRequest_BiasPosition})
-var sSuggestRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iSuggestFilter, Members: &mSuggestFilter, Type: smithy.ShapeTypeStructure, Ext: &eSuggestRequest_Filter})
-var sSuggestRequest_AdditionalFeatures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalFeatures", ID: &i_SuggestAdditionalFeatureList, Members: &m_SuggestAdditionalFeatureList, Type: smithy.ShapeTypeList, Ext: &eSuggestRequest_AdditionalFeatures})
-var sSuggestRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageTag, Type: smithy.ShapeTypeString, Ext: &eSuggestRequest_Language})
-var sSuggestRequest_PoliticalView = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoliticalView", ID: &i_CountryCode, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eSuggestRequest_PoliticalView})
-var sSuggestRequest_IntendedUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntendedUse", ID: &iSuggestIntendedUse, Members: &mSuggestIntendedUse, Type: smithy.ShapeTypeEnum, Ext: &eSuggestRequest_IntendedUse})
-var sSuggestRequest_TravelMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TravelMode", ID: &iSuggestTravelMode, Members: &mSuggestTravelMode, Type: smithy.ShapeTypeEnum, Ext: &eSuggestRequest_TravelMode})
-var sSuggestRequest_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_ApiKey, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eSuggestRequest_Key})
-var sSuggestResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuggestResponse, Members: &mSuggestResponse, Type: smithy.ShapeTypeStructure, Ext: &eSuggestResponse})
-var sSuggestResponse_PricingBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PricingBucket", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eSuggestResponse_PricingBucket})
-var sSuggestResponse_ResultItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResultItems", ID: &i_SuggestResultItemList, Members: &m_SuggestResultItemList, Type: smithy.ShapeTypeList, Ext: &eSuggestResponse_ResultItems})
-var sSuggestResponse_QueryRefinements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryRefinements", ID: &i_QueryRefinementList, Members: &m_QueryRefinementList, Type: smithy.ShapeTypeList, Ext: &eSuggestResponse_QueryRefinements})
-
-var Autocomplete = &sAutocomplete
-
-var Geocode = &sGeocode
-
-var GetPlace = &sGetPlace
-
-var ReverseGeocode = &sReverseGeocode
-
-var SearchNearby = &sSearchNearby
-
-var SearchText = &sSearchText
-
-var Suggest = &sSuggest
-
-var _PlacesService = &s_PlacesService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AccessPoint = &sAccessPoint
-var AccessPoint_Position = &sAccessPoint_Position
-var AccessPoint_Type = &sAccessPoint_Type
-var AccessPoint_Primary = &sAccessPoint_Primary
-var AccessPoint_Label = &sAccessPoint_Label
-
-var _AccessPointList = &s_AccessPointList
-var _AccessPointList_member = &s_AccessPointList_member
-
-var AccessPointType = &sAccessPointType
-var AccessPointType_DELIVERY = &sAccessPointType_DELIVERY
-var AccessPointType_EMERGENCY = &sAccessPointType_EMERGENCY
-var AccessPointType_ENTRANCE = &sAccessPointType_ENTRANCE
-var AccessPointType_LOADING = &sAccessPointType_LOADING
-var AccessPointType_OTHER = &sAccessPointType_OTHER
-var AccessPointType_PARKING = &sAccessPointType_PARKING
-var AccessPointType_TAXI = &sAccessPointType_TAXI
-
-var AccessRestriction = &sAccessRestriction
-var AccessRestriction_Restricted = &sAccessRestriction_Restricted
-var AccessRestriction_Categories = &sAccessRestriction_Categories
-
-var _AccessRestrictionList = &s_AccessRestrictionList
-var _AccessRestrictionList_member = &s_AccessRestrictionList_member
-
-var Address = &sAddress
-var Address_Label = &sAddress_Label
-var Address_Country = &sAddress_Country
-var Address_Region = &sAddress_Region
-var Address_SubRegion = &sAddress_SubRegion
-var Address_Locality = &sAddress_Locality
-var Address_District = &sAddress_District
-var Address_SubDistrict = &sAddress_SubDistrict
-var Address_PostalCode = &sAddress_PostalCode
-var Address_Block = &sAddress_Block
-var Address_SubBlock = &sAddress_SubBlock
-var Address_Intersection = &sAddress_Intersection
-var Address_Street = &sAddress_Street
-var Address_StreetComponents = &sAddress_StreetComponents
-var Address_AddressNumber = &sAddress_AddressNumber
-var Address_Building = &sAddress_Building
-var Address_SecondaryAddressComponents = &sAddress_SecondaryAddressComponents
-
-var AddressComponentMatchScores = &sAddressComponentMatchScores
-var AddressComponentMatchScores_Country = &sAddressComponentMatchScores_Country
-var AddressComponentMatchScores_Region = &sAddressComponentMatchScores_Region
-var AddressComponentMatchScores_SubRegion = &sAddressComponentMatchScores_SubRegion
-var AddressComponentMatchScores_Locality = &sAddressComponentMatchScores_Locality
-var AddressComponentMatchScores_District = &sAddressComponentMatchScores_District
-var AddressComponentMatchScores_SubDistrict = &sAddressComponentMatchScores_SubDistrict
-var AddressComponentMatchScores_PostalCode = &sAddressComponentMatchScores_PostalCode
-var AddressComponentMatchScores_Block = &sAddressComponentMatchScores_Block
-var AddressComponentMatchScores_SubBlock = &sAddressComponentMatchScores_SubBlock
-var AddressComponentMatchScores_Intersection = &sAddressComponentMatchScores_Intersection
-var AddressComponentMatchScores_AddressNumber = &sAddressComponentMatchScores_AddressNumber
-var AddressComponentMatchScores_Building = &sAddressComponentMatchScores_Building
-var AddressComponentMatchScores_SecondaryAddressComponents = &sAddressComponentMatchScores_SecondaryAddressComponents
-
-var AddressComponentPhonemes = &sAddressComponentPhonemes
-var AddressComponentPhonemes_Country = &sAddressComponentPhonemes_Country
-var AddressComponentPhonemes_Region = &sAddressComponentPhonemes_Region
-var AddressComponentPhonemes_SubRegion = &sAddressComponentPhonemes_SubRegion
-var AddressComponentPhonemes_Locality = &sAddressComponentPhonemes_Locality
-var AddressComponentPhonemes_District = &sAddressComponentPhonemes_District
-var AddressComponentPhonemes_SubDistrict = &sAddressComponentPhonemes_SubDistrict
-var AddressComponentPhonemes_Block = &sAddressComponentPhonemes_Block
-var AddressComponentPhonemes_SubBlock = &sAddressComponentPhonemes_SubBlock
-var AddressComponentPhonemes_Street = &sAddressComponentPhonemes_Street
-
-var AddressTranslationComponent = &sAddressTranslationComponent
-var AddressTranslationComponent_DISTRICT = &sAddressTranslationComponent_DISTRICT
-var AddressTranslationComponent_LOCALITY = &sAddressTranslationComponent_LOCALITY
-var AddressTranslationComponent_REGION = &sAddressTranslationComponent_REGION
-var AddressTranslationComponent_SUB_REGION = &sAddressTranslationComponent_SUB_REGION
-
-var _AddressTranslationComponentList = &s_AddressTranslationComponentList
-var _AddressTranslationComponentList_member = &s_AddressTranslationComponentList_member
-
-var AdminNames = &sAdminNames
-var AdminNames_Names = &sAdminNames_Names
-var AdminNames_Preference = &sAdminNames_Preference
-
-var _AdminNamesList = &s_AdminNamesList
-var _AdminNamesList_member = &s_AdminNamesList_member
-
-var AdminNamesPreference = &sAdminNamesPreference
-var AdminNamesPreference_ALTERNATIVE = &sAdminNamesPreference_ALTERNATIVE
-var AdminNamesPreference_PRIMARY = &sAdminNamesPreference_PRIMARY
-
-var _ApiKey = &s_ApiKey
-
-var AutocompleteAdditionalFeature = &sAutocompleteAdditionalFeature
-var AutocompleteAdditionalFeature_CORE = &sAutocompleteAdditionalFeature_CORE
-
-var _AutocompleteAdditionalFeatureList = &s_AutocompleteAdditionalFeatureList
-var _AutocompleteAdditionalFeatureList_member = &s_AutocompleteAdditionalFeatureList_member
-
-var AutocompleteAddressHighlights = &sAutocompleteAddressHighlights
-var AutocompleteAddressHighlights_Label = &sAutocompleteAddressHighlights_Label
-var AutocompleteAddressHighlights_Country = &sAutocompleteAddressHighlights_Country
-var AutocompleteAddressHighlights_Region = &sAutocompleteAddressHighlights_Region
-var AutocompleteAddressHighlights_SubRegion = &sAutocompleteAddressHighlights_SubRegion
-var AutocompleteAddressHighlights_Locality = &sAutocompleteAddressHighlights_Locality
-var AutocompleteAddressHighlights_District = &sAutocompleteAddressHighlights_District
-var AutocompleteAddressHighlights_SubDistrict = &sAutocompleteAddressHighlights_SubDistrict
-var AutocompleteAddressHighlights_Street = &sAutocompleteAddressHighlights_Street
-var AutocompleteAddressHighlights_Block = &sAutocompleteAddressHighlights_Block
-var AutocompleteAddressHighlights_SubBlock = &sAutocompleteAddressHighlights_SubBlock
-var AutocompleteAddressHighlights_Intersection = &sAutocompleteAddressHighlights_Intersection
-var AutocompleteAddressHighlights_PostalCode = &sAutocompleteAddressHighlights_PostalCode
-var AutocompleteAddressHighlights_AddressNumber = &sAutocompleteAddressHighlights_AddressNumber
-var AutocompleteAddressHighlights_Building = &sAutocompleteAddressHighlights_Building
-
-var AutocompleteFilter = &sAutocompleteFilter
-var AutocompleteFilter_BoundingBox = &sAutocompleteFilter_BoundingBox
-var AutocompleteFilter_Circle = &sAutocompleteFilter_Circle
-var AutocompleteFilter_IncludeCountries = &sAutocompleteFilter_IncludeCountries
-var AutocompleteFilter_IncludePlaceTypes = &sAutocompleteFilter_IncludePlaceTypes
-
-var AutocompleteFilterPlaceType = &sAutocompleteFilterPlaceType
-var AutocompleteFilterPlaceType_LOCALITY = &sAutocompleteFilterPlaceType_LOCALITY
-var AutocompleteFilterPlaceType_POSTAL_CODE = &sAutocompleteFilterPlaceType_POSTAL_CODE
-var AutocompleteFilterPlaceType_STREET = &sAutocompleteFilterPlaceType_STREET
-var AutocompleteFilterPlaceType_INTERSECTION = &sAutocompleteFilterPlaceType_INTERSECTION
-var AutocompleteFilterPlaceType_POINT_ADDRESS = &sAutocompleteFilterPlaceType_POINT_ADDRESS
-var AutocompleteFilterPlaceType_INTERPOLATED_ADDRESS = &sAutocompleteFilterPlaceType_INTERPOLATED_ADDRESS
-var AutocompleteFilterPlaceType_COUNTRY = &sAutocompleteFilterPlaceType_COUNTRY
-var AutocompleteFilterPlaceType_REGION = &sAutocompleteFilterPlaceType_REGION
-
-var _AutocompleteFilterPlaceTypeList = &s_AutocompleteFilterPlaceTypeList
-var _AutocompleteFilterPlaceTypeList_member = &s_AutocompleteFilterPlaceTypeList_member
-
-var AutocompleteHighlights = &sAutocompleteHighlights
-var AutocompleteHighlights_Title = &sAutocompleteHighlights_Title
-var AutocompleteHighlights_Address = &sAutocompleteHighlights_Address
-
-var AutocompleteIntendedUse = &sAutocompleteIntendedUse
-var AutocompleteIntendedUse_SINGLE_USE = &sAutocompleteIntendedUse_SINGLE_USE
-
-var AutocompleteResultItem = &sAutocompleteResultItem
-var AutocompleteResultItem_PlaceId = &sAutocompleteResultItem_PlaceId
-var AutocompleteResultItem_PlaceType = &sAutocompleteResultItem_PlaceType
-var AutocompleteResultItem_Title = &sAutocompleteResultItem_Title
-var AutocompleteResultItem_Address = &sAutocompleteResultItem_Address
-var AutocompleteResultItem_Distance = &sAutocompleteResultItem_Distance
-var AutocompleteResultItem_Language = &sAutocompleteResultItem_Language
-var AutocompleteResultItem_PoliticalView = &sAutocompleteResultItem_PoliticalView
-var AutocompleteResultItem_Highlights = &sAutocompleteResultItem_Highlights
-var AutocompleteResultItem_EstimatedPointAddress = &sAutocompleteResultItem_EstimatedPointAddress
-
-var _AutocompleteResultItemList = &s_AutocompleteResultItemList
-var _AutocompleteResultItemList_member = &s_AutocompleteResultItemList_member
-
-var _BoundingBox = &s_BoundingBox
-var _BoundingBox_member = &s_BoundingBox_member
-
-var BusinessChain = &sBusinessChain
-var BusinessChain_Name = &sBusinessChain_Name
-var BusinessChain_Id = &sBusinessChain_Id
-
-var _BusinessChainList = &s_BusinessChainList
-var _BusinessChainList_member = &s_BusinessChainList_member
-
-var Category = &sCategory
-var Category_Id = &sCategory_Id
-var Category_Name = &sCategory_Name
-var Category_LocalizedName = &sCategory_LocalizedName
-var Category_Primary = &sCategory_Primary
-
-var _CategoryList = &s_CategoryList
-var _CategoryList_member = &s_CategoryList_member
-
-var ComponentMatchScores = &sComponentMatchScores
-var ComponentMatchScores_Title = &sComponentMatchScores_Title
-var ComponentMatchScores_Address = &sComponentMatchScores_Address
-
-var ContactDetails = &sContactDetails
-var ContactDetails_Label = &sContactDetails_Label
-var ContactDetails_Value = &sContactDetails_Value
-var ContactDetails_Categories = &sContactDetails_Categories
-
-var _ContactDetailsList = &s_ContactDetailsList
-var _ContactDetailsList_member = &s_ContactDetailsList_member
-
-var Contacts = &sContacts
-var Contacts_Phones = &sContacts_Phones
-var Contacts_Faxes = &sContacts_Faxes
-var Contacts_Websites = &sContacts_Websites
-var Contacts_Emails = &sContacts_Emails
-
-var Country = &sCountry
-var Country_Code2 = &sCountry_Code2
-var Country_Code3 = &sCountry_Code3
-var Country_Name = &sCountry_Name
-
-var _CountryCode = &s_CountryCode
-
-var _CountryCode2 = &s_CountryCode2
-
-var _CountryCode3 = &s_CountryCode3
-
-var _CountryCodeList = &s_CountryCodeList
-var _CountryCodeList_member = &s_CountryCodeList_member
-
-var CountryHighlights = &sCountryHighlights
-var CountryHighlights_Code = &sCountryHighlights_Code
-var CountryHighlights_Name = &sCountryHighlights_Name
-
-var CrossReference = &sCrossReference
-var CrossReference_Source = &sCrossReference_Source
-var CrossReference_SourcePlaceId = &sCrossReference_SourcePlaceId
-var CrossReference_SourceCategories = &sCrossReference_SourceCategories
-
-var _CrossReferenceList = &s_CrossReferenceList
-var _CrossReferenceList_member = &s_CrossReferenceList_member
-
-var _DistanceMeters = &s_DistanceMeters
-
-var _DurationSeconds = &s_DurationSeconds
-
-var _FilterBusinessChainList = &s_FilterBusinessChainList
-var _FilterBusinessChainList_member = &s_FilterBusinessChainList_member
-
-var _FilterCategoryList = &s_FilterCategoryList
-var _FilterCategoryList_member = &s_FilterCategoryList_member
-
-var FilterCircle = &sFilterCircle
-var FilterCircle_Center = &sFilterCircle_Center
-var FilterCircle_Radius = &sFilterCircle_Radius
-
-var _FilterFoodTypeList = &s_FilterFoodTypeList
-var _FilterFoodTypeList_member = &s_FilterFoodTypeList_member
-
-var FoodType = &sFoodType
-var FoodType_LocalizedName = &sFoodType_LocalizedName
-var FoodType_Id = &sFoodType_Id
-var FoodType_Primary = &sFoodType_Primary
-
-var _FoodTypeList = &s_FoodTypeList
-var _FoodTypeList_member = &s_FoodTypeList_member
-
-var GeocodeAdditionalFeature = &sGeocodeAdditionalFeature
-var GeocodeAdditionalFeature_TIME_ZONE = &sGeocodeAdditionalFeature_TIME_ZONE
-var GeocodeAdditionalFeature_ACCESS = &sGeocodeAdditionalFeature_ACCESS
-var GeocodeAdditionalFeature_SECONDARY_ADDRESSES = &sGeocodeAdditionalFeature_SECONDARY_ADDRESSES
-var GeocodeAdditionalFeature_INTERSECTIONS = &sGeocodeAdditionalFeature_INTERSECTIONS
-
-var _GeocodeAdditionalFeatureList = &s_GeocodeAdditionalFeatureList
-var _GeocodeAdditionalFeatureList_member = &s_GeocodeAdditionalFeatureList_member
-
-var GeocodeAddressNamesMode = &sGeocodeAddressNamesMode
-var GeocodeAddressNamesMode_MATCHED = &sGeocodeAddressNamesMode_MATCHED
-var GeocodeAddressNamesMode_ADMINISTRATIVE = &sGeocodeAddressNamesMode_ADMINISTRATIVE
-
-var GeocodeFilter = &sGeocodeFilter
-var GeocodeFilter_IncludeCountries = &sGeocodeFilter_IncludeCountries
-var GeocodeFilter_IncludePlaceTypes = &sGeocodeFilter_IncludePlaceTypes
-
-var GeocodeFilterPlaceType = &sGeocodeFilterPlaceType
-var GeocodeFilterPlaceType_LOCALITY = &sGeocodeFilterPlaceType_LOCALITY
-var GeocodeFilterPlaceType_POSTAL_CODE = &sGeocodeFilterPlaceType_POSTAL_CODE
-var GeocodeFilterPlaceType_INTERSECTION = &sGeocodeFilterPlaceType_INTERSECTION
-var GeocodeFilterPlaceType_STREET = &sGeocodeFilterPlaceType_STREET
-var GeocodeFilterPlaceType_POINT_ADDRESS = &sGeocodeFilterPlaceType_POINT_ADDRESS
-var GeocodeFilterPlaceType_INTERPOLATED_ADDRESS = &sGeocodeFilterPlaceType_INTERPOLATED_ADDRESS
-var GeocodeFilterPlaceType_SECONDARY_ADDRESS = &sGeocodeFilterPlaceType_SECONDARY_ADDRESS
-var GeocodeFilterPlaceType_POINT_OF_INTEREST = &sGeocodeFilterPlaceType_POINT_OF_INTEREST
-var GeocodeFilterPlaceType_COUNTRY = &sGeocodeFilterPlaceType_COUNTRY
-var GeocodeFilterPlaceType_REGION = &sGeocodeFilterPlaceType_REGION
-
-var _GeocodeFilterPlaceTypeList = &s_GeocodeFilterPlaceTypeList
-var _GeocodeFilterPlaceTypeList_member = &s_GeocodeFilterPlaceTypeList_member
-
-var GeocodeIntendedUse = &sGeocodeIntendedUse
-var GeocodeIntendedUse_SINGLE_USE = &sGeocodeIntendedUse_SINGLE_USE
-var GeocodeIntendedUse_STORAGE = &sGeocodeIntendedUse_STORAGE
-
-var GeocodeParsedQuery = &sGeocodeParsedQuery
-var GeocodeParsedQuery_Title = &sGeocodeParsedQuery_Title
-var GeocodeParsedQuery_Address = &sGeocodeParsedQuery_Address
-
-var GeocodeParsedQueryAddressComponents = &sGeocodeParsedQueryAddressComponents
-var GeocodeParsedQueryAddressComponents_Country = &sGeocodeParsedQueryAddressComponents_Country
-var GeocodeParsedQueryAddressComponents_Region = &sGeocodeParsedQueryAddressComponents_Region
-var GeocodeParsedQueryAddressComponents_SubRegion = &sGeocodeParsedQueryAddressComponents_SubRegion
-var GeocodeParsedQueryAddressComponents_Locality = &sGeocodeParsedQueryAddressComponents_Locality
-var GeocodeParsedQueryAddressComponents_District = &sGeocodeParsedQueryAddressComponents_District
-var GeocodeParsedQueryAddressComponents_SubDistrict = &sGeocodeParsedQueryAddressComponents_SubDistrict
-var GeocodeParsedQueryAddressComponents_PostalCode = &sGeocodeParsedQueryAddressComponents_PostalCode
-var GeocodeParsedQueryAddressComponents_Block = &sGeocodeParsedQueryAddressComponents_Block
-var GeocodeParsedQueryAddressComponents_SubBlock = &sGeocodeParsedQueryAddressComponents_SubBlock
-var GeocodeParsedQueryAddressComponents_Street = &sGeocodeParsedQueryAddressComponents_Street
-var GeocodeParsedQueryAddressComponents_AddressNumber = &sGeocodeParsedQueryAddressComponents_AddressNumber
-var GeocodeParsedQueryAddressComponents_Building = &sGeocodeParsedQueryAddressComponents_Building
-var GeocodeParsedQueryAddressComponents_SecondaryAddressComponents = &sGeocodeParsedQueryAddressComponents_SecondaryAddressComponents
-var GeocodeParsedQueryAddressComponents_OtherComponents = &sGeocodeParsedQueryAddressComponents_OtherComponents
-
-var GeocodeQueryComponents = &sGeocodeQueryComponents
-var GeocodeQueryComponents_Country = &sGeocodeQueryComponents_Country
-var GeocodeQueryComponents_Region = &sGeocodeQueryComponents_Region
-var GeocodeQueryComponents_SubRegion = &sGeocodeQueryComponents_SubRegion
-var GeocodeQueryComponents_Locality = &sGeocodeQueryComponents_Locality
-var GeocodeQueryComponents_District = &sGeocodeQueryComponents_District
-var GeocodeQueryComponents_Street = &sGeocodeQueryComponents_Street
-var GeocodeQueryComponents_AddressNumber = &sGeocodeQueryComponents_AddressNumber
-var GeocodeQueryComponents_PostalCode = &sGeocodeQueryComponents_PostalCode
-
-var GeocodeResultItem = &sGeocodeResultItem
-var GeocodeResultItem_PlaceId = &sGeocodeResultItem_PlaceId
-var GeocodeResultItem_PlaceType = &sGeocodeResultItem_PlaceType
-var GeocodeResultItem_Title = &sGeocodeResultItem_Title
-var GeocodeResultItem_Address = &sGeocodeResultItem_Address
-var GeocodeResultItem_AddressNumberCorrected = &sGeocodeResultItem_AddressNumberCorrected
-var GeocodeResultItem_PostalCodeDetails = &sGeocodeResultItem_PostalCodeDetails
-var GeocodeResultItem_Position = &sGeocodeResultItem_Position
-var GeocodeResultItem_Distance = &sGeocodeResultItem_Distance
-var GeocodeResultItem_MapView = &sGeocodeResultItem_MapView
-var GeocodeResultItem_Categories = &sGeocodeResultItem_Categories
-var GeocodeResultItem_FoodTypes = &sGeocodeResultItem_FoodTypes
-var GeocodeResultItem_AccessPoints = &sGeocodeResultItem_AccessPoints
-var GeocodeResultItem_TimeZone = &sGeocodeResultItem_TimeZone
-var GeocodeResultItem_PoliticalView = &sGeocodeResultItem_PoliticalView
-var GeocodeResultItem_MatchScores = &sGeocodeResultItem_MatchScores
-var GeocodeResultItem_ParsedQuery = &sGeocodeResultItem_ParsedQuery
-var GeocodeResultItem_Intersections = &sGeocodeResultItem_Intersections
-var GeocodeResultItem_MainAddress = &sGeocodeResultItem_MainAddress
-var GeocodeResultItem_SecondaryAddresses = &sGeocodeResultItem_SecondaryAddresses
-var GeocodeResultItem_Translations = &sGeocodeResultItem_Translations
-var GeocodeResultItem_EstimatedPointAddress = &sGeocodeResultItem_EstimatedPointAddress
-
-var _GeocodeResultItemList = &s_GeocodeResultItemList
-var _GeocodeResultItemList_member = &s_GeocodeResultItemList_member
-
-var GetPlaceAdditionalFeature = &sGetPlaceAdditionalFeature
-var GetPlaceAdditionalFeature_TIME_ZONE = &sGetPlaceAdditionalFeature_TIME_ZONE
-var GetPlaceAdditionalFeature_PHONEMES = &sGetPlaceAdditionalFeature_PHONEMES
-var GetPlaceAdditionalFeature_ACCESS = &sGetPlaceAdditionalFeature_ACCESS
-var GetPlaceAdditionalFeature_CONTACT = &sGetPlaceAdditionalFeature_CONTACT
-var GetPlaceAdditionalFeature_SECONDARY_ADDRESSES = &sGetPlaceAdditionalFeature_SECONDARY_ADDRESSES
-var GetPlaceAdditionalFeature_CROSS_REFERENCES = &sGetPlaceAdditionalFeature_CROSS_REFERENCES
-
-var _GetPlaceAdditionalFeatureList = &s_GetPlaceAdditionalFeatureList
-var _GetPlaceAdditionalFeatureList_member = &s_GetPlaceAdditionalFeatureList_member
-
-var GetPlaceAddressNamesMode = &sGetPlaceAddressNamesMode
-var GetPlaceAddressNamesMode_ADMINISTRATIVE = &sGetPlaceAddressNamesMode_ADMINISTRATIVE
-
-var GetPlaceIntendedUse = &sGetPlaceIntendedUse
-var GetPlaceIntendedUse_SINGLE_USE = &sGetPlaceIntendedUse_SINGLE_USE
-var GetPlaceIntendedUse_STORAGE = &sGetPlaceIntendedUse_STORAGE
-
-var _Heading = &s_Heading
-
-var Highlight = &sHighlight
-var Highlight_StartIndex = &sHighlight_StartIndex
-var Highlight_EndIndex = &sHighlight_EndIndex
-var Highlight_Value = &sHighlight_Value
-
-var _HighlightList = &s_HighlightList
-var _HighlightList_member = &s_HighlightList_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var Intersection = &sIntersection
-var Intersection_PlaceId = &sIntersection_PlaceId
-var Intersection_Title = &sIntersection_Title
-var Intersection_Address = &sIntersection_Address
-var Intersection_Position = &sIntersection_Position
-var Intersection_Distance = &sIntersection_Distance
-var Intersection_RouteDistance = &sIntersection_RouteDistance
-var Intersection_MapView = &sIntersection_MapView
-var Intersection_AccessPoints = &sIntersection_AccessPoints
-
-var _IntersectionHighlightsList = &s_IntersectionHighlightsList
-var _IntersectionHighlightsList_member = &s_IntersectionHighlightsList_member
-
-var _IntersectionList = &s_IntersectionList
-var _IntersectionList_member = &s_IntersectionList_member
-
-var _IntersectionStreet = &s_IntersectionStreet
-
-var _IntersectionStreetList = &s_IntersectionStreetList
-var _IntersectionStreetList_member = &s_IntersectionStreetList_member
-
-var _LanguageTag = &s_LanguageTag
-
-var _MatchScore = &s_MatchScore
-
-var MatchScoreDetails = &sMatchScoreDetails
-var MatchScoreDetails_Overall = &sMatchScoreDetails_Overall
-var MatchScoreDetails_Components = &sMatchScoreDetails_Components
-
-var _MatchScoreList = &s_MatchScoreList
-var _MatchScoreList_member = &s_MatchScoreList_member
-
-var OpeningHours = &sOpeningHours
-var OpeningHours_Display = &sOpeningHours_Display
-var OpeningHours_OpenNow = &sOpeningHours_OpenNow
-var OpeningHours_Components = &sOpeningHours_Components
-var OpeningHours_Categories = &sOpeningHours_Categories
-
-var OpeningHoursComponents = &sOpeningHoursComponents
-var OpeningHoursComponents_OpenTime = &sOpeningHoursComponents_OpenTime
-var OpeningHoursComponents_OpenDuration = &sOpeningHoursComponents_OpenDuration
-var OpeningHoursComponents_Recurrence = &sOpeningHoursComponents_Recurrence
-
-var _OpeningHoursComponentsList = &s_OpeningHoursComponentsList
-var _OpeningHoursComponentsList_member = &s_OpeningHoursComponentsList_member
-
-var _OpeningHoursDisplay = &s_OpeningHoursDisplay
-
-var _OpeningHoursDisplayList = &s_OpeningHoursDisplayList
-var _OpeningHoursDisplayList_member = &s_OpeningHoursDisplayList_member
-
-var _OpeningHoursList = &s_OpeningHoursList
-var _OpeningHoursList_member = &s_OpeningHoursList_member
-
-var ParsedQueryComponent = &sParsedQueryComponent
-var ParsedQueryComponent_StartIndex = &sParsedQueryComponent_StartIndex
-var ParsedQueryComponent_EndIndex = &sParsedQueryComponent_EndIndex
-var ParsedQueryComponent_Value = &sParsedQueryComponent_Value
-var ParsedQueryComponent_QueryComponent = &sParsedQueryComponent_QueryComponent
-
-var _ParsedQueryComponentList = &s_ParsedQueryComponentList
-var _ParsedQueryComponentList_member = &s_ParsedQueryComponentList_member
-
-var ParsedQuerySecondaryAddressComponent = &sParsedQuerySecondaryAddressComponent
-var ParsedQuerySecondaryAddressComponent_StartIndex = &sParsedQuerySecondaryAddressComponent_StartIndex
-var ParsedQuerySecondaryAddressComponent_EndIndex = &sParsedQuerySecondaryAddressComponent_EndIndex
-var ParsedQuerySecondaryAddressComponent_Value = &sParsedQuerySecondaryAddressComponent_Value
-var ParsedQuerySecondaryAddressComponent_Number = &sParsedQuerySecondaryAddressComponent_Number
-var ParsedQuerySecondaryAddressComponent_Designator = &sParsedQuerySecondaryAddressComponent_Designator
-
-var _ParsedQuerySecondaryAddressComponentList = &s_ParsedQuerySecondaryAddressComponentList
-var _ParsedQuerySecondaryAddressComponentList_member = &s_ParsedQuerySecondaryAddressComponentList_member
-
-var PhonemeDetails = &sPhonemeDetails
-var PhonemeDetails_Title = &sPhonemeDetails_Title
-var PhonemeDetails_Address = &sPhonemeDetails_Address
-
-var PhonemeTranscription = &sPhonemeTranscription
-var PhonemeTranscription_Value = &sPhonemeTranscription_Value
-var PhonemeTranscription_Language = &sPhonemeTranscription_Language
-var PhonemeTranscription_Preferred = &sPhonemeTranscription_Preferred
-
-var _PhonemeTranscriptionList = &s_PhonemeTranscriptionList
-var _PhonemeTranscriptionList_member = &s_PhonemeTranscriptionList_member
-
-var PlaceAttribute = &sPlaceAttribute
-var PlaceAttribute_DRIVE_THROUGH = &sPlaceAttribute_DRIVE_THROUGH
-
-var _PlaceAttributeList = &s_PlaceAttributeList
-var _PlaceAttributeList_member = &s_PlaceAttributeList_member
-
-var PlaceType = &sPlaceType
-var PlaceType_COUNTRY = &sPlaceType_COUNTRY
-var PlaceType_REGION = &sPlaceType_REGION
-var PlaceType_SUB_REGION = &sPlaceType_SUB_REGION
-var PlaceType_LOCALITY = &sPlaceType_LOCALITY
-var PlaceType_DISTRICT = &sPlaceType_DISTRICT
-var PlaceType_SUB_DISTRICT = &sPlaceType_SUB_DISTRICT
-var PlaceType_POSTAL_CODE = &sPlaceType_POSTAL_CODE
-var PlaceType_BLOCK = &sPlaceType_BLOCK
-var PlaceType_SUB_BLOCK = &sPlaceType_SUB_BLOCK
-var PlaceType_INTERSECTION = &sPlaceType_INTERSECTION
-var PlaceType_STREET = &sPlaceType_STREET
-var PlaceType_POINT_OF_INTEREST = &sPlaceType_POINT_OF_INTEREST
-var PlaceType_POINT_ADDRESS = &sPlaceType_POINT_ADDRESS
-var PlaceType_INTERPOLATED_ADDRESS = &sPlaceType_INTERPOLATED_ADDRESS
-var PlaceType_SECONDARY_ADDRESS = &sPlaceType_SECONDARY_ADDRESS
-var PlaceType_INFERRED_SECONDARY_ADDRESS = &sPlaceType_INFERRED_SECONDARY_ADDRESS
-
-var _Position = &s_Position
-var _Position_member = &s_Position_member
-
-var PostalAuthority = &sPostalAuthority
-var PostalAuthority_USPS = &sPostalAuthority_USPS
-
-var PostalCodeDetails = &sPostalCodeDetails
-var PostalCodeDetails_PostalCode = &sPostalCodeDetails_PostalCode
-var PostalCodeDetails_PostalAuthority = &sPostalCodeDetails_PostalAuthority
-var PostalCodeDetails_PostalCodeType = &sPostalCodeDetails_PostalCodeType
-var PostalCodeDetails_UspsZip = &sPostalCodeDetails_UspsZip
-var PostalCodeDetails_UspsZipPlus4 = &sPostalCodeDetails_UspsZipPlus4
-
-var _PostalCodeDetailsList = &s_PostalCodeDetailsList
-var _PostalCodeDetailsList_member = &s_PostalCodeDetailsList_member
-
-var PostalCodeMode = &sPostalCodeMode
-var PostalCodeMode_MERGE_ALL_SPANNED_LOCALITIES = &sPostalCodeMode_MERGE_ALL_SPANNED_LOCALITIES
-var PostalCodeMode_ENUMERATE_SPANNED_LOCALITIES = &sPostalCodeMode_ENUMERATE_SPANNED_LOCALITIES
-var PostalCodeMode_ENUMERATE_SPANNED_DISTRICTS = &sPostalCodeMode_ENUMERATE_SPANNED_DISTRICTS
-
-var PostalCodeType = &sPostalCodeType
-var PostalCodeType_USPS_ZIP = &sPostalCodeType_USPS_ZIP
-var PostalCodeType_USPS_ZIP_PLUS_4 = &sPostalCodeType_USPS_ZIP_PLUS_4
-
-var QueryRefinement = &sQueryRefinement
-var QueryRefinement_RefinedTerm = &sQueryRefinement_RefinedTerm
-var QueryRefinement_OriginalTerm = &sQueryRefinement_OriginalTerm
-var QueryRefinement_StartIndex = &sQueryRefinement_StartIndex
-var QueryRefinement_EndIndex = &sQueryRefinement_EndIndex
-
-var _QueryRefinementList = &s_QueryRefinementList
-var _QueryRefinementList_member = &s_QueryRefinementList_member
-
-var QueryType = &sQueryType
-var QueryType_CATEGORY = &sQueryType_CATEGORY
-var QueryType_BUSINESS_CHAIN = &sQueryType_BUSINESS_CHAIN
-
-var RecordTypeCode = &sRecordTypeCode
-var RecordTypeCode_FIRM = &sRecordTypeCode_FIRM
-var RecordTypeCode_GENERAL = &sRecordTypeCode_GENERAL
-var RecordTypeCode_HIGH_RISE = &sRecordTypeCode_HIGH_RISE
-var RecordTypeCode_POST_OFFICE_BOX = &sRecordTypeCode_POST_OFFICE_BOX
-var RecordTypeCode_RURAL = &sRecordTypeCode_RURAL
-var RecordTypeCode_STREET = &sRecordTypeCode_STREET
-
-var Region = &sRegion
-var Region_Code = &sRegion_Code
-var Region_Name = &sRegion_Name
-
-var RegionHighlights = &sRegionHighlights
-var RegionHighlights_Code = &sRegionHighlights_Code
-var RegionHighlights_Name = &sRegionHighlights_Name
-
-var RelatedPlace = &sRelatedPlace
-var RelatedPlace_PlaceId = &sRelatedPlace_PlaceId
-var RelatedPlace_PlaceType = &sRelatedPlace_PlaceType
-var RelatedPlace_Title = &sRelatedPlace_Title
-var RelatedPlace_Address = &sRelatedPlace_Address
-var RelatedPlace_Position = &sRelatedPlace_Position
-var RelatedPlace_AccessPoints = &sRelatedPlace_AccessPoints
-
-var _RelatedPlaceList = &s_RelatedPlaceList
-var _RelatedPlaceList_member = &s_RelatedPlaceList_member
-
-var ReverseGeocodeAdditionalFeature = &sReverseGeocodeAdditionalFeature
-var ReverseGeocodeAdditionalFeature_TIME_ZONE = &sReverseGeocodeAdditionalFeature_TIME_ZONE
-var ReverseGeocodeAdditionalFeature_ACCESS = &sReverseGeocodeAdditionalFeature_ACCESS
-var ReverseGeocodeAdditionalFeature_INTERSECTIONS = &sReverseGeocodeAdditionalFeature_INTERSECTIONS
-
-var _ReverseGeocodeAdditionalFeatureList = &s_ReverseGeocodeAdditionalFeatureList
-var _ReverseGeocodeAdditionalFeatureList_member = &s_ReverseGeocodeAdditionalFeatureList_member
-
-var ReverseGeocodeAddressNamesMode = &sReverseGeocodeAddressNamesMode
-var ReverseGeocodeAddressNamesMode_ADMINISTRATIVE = &sReverseGeocodeAddressNamesMode_ADMINISTRATIVE
-
-var ReverseGeocodeFilter = &sReverseGeocodeFilter
-var ReverseGeocodeFilter_IncludePlaceTypes = &sReverseGeocodeFilter_IncludePlaceTypes
-
-var ReverseGeocodeFilterPlaceType = &sReverseGeocodeFilterPlaceType
-var ReverseGeocodeFilterPlaceType_LOCALITY = &sReverseGeocodeFilterPlaceType_LOCALITY
-var ReverseGeocodeFilterPlaceType_INTERSECTION = &sReverseGeocodeFilterPlaceType_INTERSECTION
-var ReverseGeocodeFilterPlaceType_STREET = &sReverseGeocodeFilterPlaceType_STREET
-var ReverseGeocodeFilterPlaceType_POINT_ADDRESS = &sReverseGeocodeFilterPlaceType_POINT_ADDRESS
-var ReverseGeocodeFilterPlaceType_INTERPOLATED_ADDRESS = &sReverseGeocodeFilterPlaceType_INTERPOLATED_ADDRESS
-var ReverseGeocodeFilterPlaceType_SECONDARY_ADDRESS = &sReverseGeocodeFilterPlaceType_SECONDARY_ADDRESS
-var ReverseGeocodeFilterPlaceType_POINT_OF_INTEREST = &sReverseGeocodeFilterPlaceType_POINT_OF_INTEREST
-
-var _ReverseGeocodeFilterPlaceTypeList = &s_ReverseGeocodeFilterPlaceTypeList
-var _ReverseGeocodeFilterPlaceTypeList_member = &s_ReverseGeocodeFilterPlaceTypeList_member
-
-var ReverseGeocodeIntendedUse = &sReverseGeocodeIntendedUse
-var ReverseGeocodeIntendedUse_SINGLE_USE = &sReverseGeocodeIntendedUse_SINGLE_USE
-var ReverseGeocodeIntendedUse_STORAGE = &sReverseGeocodeIntendedUse_STORAGE
-
-var ReverseGeocodeResultItem = &sReverseGeocodeResultItem
-var ReverseGeocodeResultItem_PlaceId = &sReverseGeocodeResultItem_PlaceId
-var ReverseGeocodeResultItem_PlaceType = &sReverseGeocodeResultItem_PlaceType
-var ReverseGeocodeResultItem_Title = &sReverseGeocodeResultItem_Title
-var ReverseGeocodeResultItem_Address = &sReverseGeocodeResultItem_Address
-var ReverseGeocodeResultItem_AddressNumberCorrected = &sReverseGeocodeResultItem_AddressNumberCorrected
-var ReverseGeocodeResultItem_PostalCodeDetails = &sReverseGeocodeResultItem_PostalCodeDetails
-var ReverseGeocodeResultItem_Position = &sReverseGeocodeResultItem_Position
-var ReverseGeocodeResultItem_Distance = &sReverseGeocodeResultItem_Distance
-var ReverseGeocodeResultItem_MapView = &sReverseGeocodeResultItem_MapView
-var ReverseGeocodeResultItem_Categories = &sReverseGeocodeResultItem_Categories
-var ReverseGeocodeResultItem_FoodTypes = &sReverseGeocodeResultItem_FoodTypes
-var ReverseGeocodeResultItem_AccessPoints = &sReverseGeocodeResultItem_AccessPoints
-var ReverseGeocodeResultItem_TimeZone = &sReverseGeocodeResultItem_TimeZone
-var ReverseGeocodeResultItem_PoliticalView = &sReverseGeocodeResultItem_PoliticalView
-var ReverseGeocodeResultItem_Intersections = &sReverseGeocodeResultItem_Intersections
-var ReverseGeocodeResultItem_MainAddress = &sReverseGeocodeResultItem_MainAddress
-var ReverseGeocodeResultItem_EstimatedPointAddress = &sReverseGeocodeResultItem_EstimatedPointAddress
-
-var _ReverseGeocodeResultItemList = &s_ReverseGeocodeResultItemList
-var _ReverseGeocodeResultItemList_member = &s_ReverseGeocodeResultItemList_member
-
-var SearchNearbyAdditionalFeature = &sSearchNearbyAdditionalFeature
-var SearchNearbyAdditionalFeature_TIME_ZONE = &sSearchNearbyAdditionalFeature_TIME_ZONE
-var SearchNearbyAdditionalFeature_PHONEMES = &sSearchNearbyAdditionalFeature_PHONEMES
-var SearchNearbyAdditionalFeature_ACCESS = &sSearchNearbyAdditionalFeature_ACCESS
-var SearchNearbyAdditionalFeature_CONTACT = &sSearchNearbyAdditionalFeature_CONTACT
-var SearchNearbyAdditionalFeature_CROSS_REFERENCES = &sSearchNearbyAdditionalFeature_CROSS_REFERENCES
-
-var _SearchNearbyAdditionalFeatureList = &s_SearchNearbyAdditionalFeatureList
-var _SearchNearbyAdditionalFeatureList_member = &s_SearchNearbyAdditionalFeatureList_member
-
-var SearchNearbyFilter = &sSearchNearbyFilter
-var SearchNearbyFilter_BoundingBox = &sSearchNearbyFilter_BoundingBox
-var SearchNearbyFilter_IncludeCountries = &sSearchNearbyFilter_IncludeCountries
-var SearchNearbyFilter_IncludeCategories = &sSearchNearbyFilter_IncludeCategories
-var SearchNearbyFilter_ExcludeCategories = &sSearchNearbyFilter_ExcludeCategories
-var SearchNearbyFilter_IncludeBusinessChains = &sSearchNearbyFilter_IncludeBusinessChains
-var SearchNearbyFilter_ExcludeBusinessChains = &sSearchNearbyFilter_ExcludeBusinessChains
-var SearchNearbyFilter_IncludeFoodTypes = &sSearchNearbyFilter_IncludeFoodTypes
-var SearchNearbyFilter_ExcludeFoodTypes = &sSearchNearbyFilter_ExcludeFoodTypes
-
-var SearchNearbyIntendedUse = &sSearchNearbyIntendedUse
-var SearchNearbyIntendedUse_SINGLE_USE = &sSearchNearbyIntendedUse_SINGLE_USE
-var SearchNearbyIntendedUse_STORAGE = &sSearchNearbyIntendedUse_STORAGE
-
-var SearchNearbyResultItem = &sSearchNearbyResultItem
-var SearchNearbyResultItem_PlaceId = &sSearchNearbyResultItem_PlaceId
-var SearchNearbyResultItem_PlaceType = &sSearchNearbyResultItem_PlaceType
-var SearchNearbyResultItem_Title = &sSearchNearbyResultItem_Title
-var SearchNearbyResultItem_Address = &sSearchNearbyResultItem_Address
-var SearchNearbyResultItem_AddressNumberCorrected = &sSearchNearbyResultItem_AddressNumberCorrected
-var SearchNearbyResultItem_Position = &sSearchNearbyResultItem_Position
-var SearchNearbyResultItem_Distance = &sSearchNearbyResultItem_Distance
-var SearchNearbyResultItem_MapView = &sSearchNearbyResultItem_MapView
-var SearchNearbyResultItem_Categories = &sSearchNearbyResultItem_Categories
-var SearchNearbyResultItem_FoodTypes = &sSearchNearbyResultItem_FoodTypes
-var SearchNearbyResultItem_BusinessChains = &sSearchNearbyResultItem_BusinessChains
-var SearchNearbyResultItem_Contacts = &sSearchNearbyResultItem_Contacts
-var SearchNearbyResultItem_OpeningHours = &sSearchNearbyResultItem_OpeningHours
-var SearchNearbyResultItem_AccessPoints = &sSearchNearbyResultItem_AccessPoints
-var SearchNearbyResultItem_AccessRestrictions = &sSearchNearbyResultItem_AccessRestrictions
-var SearchNearbyResultItem_TimeZone = &sSearchNearbyResultItem_TimeZone
-var SearchNearbyResultItem_PoliticalView = &sSearchNearbyResultItem_PoliticalView
-var SearchNearbyResultItem_Phonemes = &sSearchNearbyResultItem_Phonemes
-var SearchNearbyResultItem_PlaceAttributes = &sSearchNearbyResultItem_PlaceAttributes
-var SearchNearbyResultItem_CrossReferences = &sSearchNearbyResultItem_CrossReferences
-
-var _SearchNearbyResultItemList = &s_SearchNearbyResultItemList
-var _SearchNearbyResultItemList_member = &s_SearchNearbyResultItemList_member
-
-var SearchTextAdditionalFeature = &sSearchTextAdditionalFeature
-var SearchTextAdditionalFeature_TIME_ZONE = &sSearchTextAdditionalFeature_TIME_ZONE
-var SearchTextAdditionalFeature_PHONEMES = &sSearchTextAdditionalFeature_PHONEMES
-var SearchTextAdditionalFeature_ACCESS = &sSearchTextAdditionalFeature_ACCESS
-var SearchTextAdditionalFeature_CONTACT = &sSearchTextAdditionalFeature_CONTACT
-var SearchTextAdditionalFeature_CROSS_REFERENCES = &sSearchTextAdditionalFeature_CROSS_REFERENCES
-
-var _SearchTextAdditionalFeatureList = &s_SearchTextAdditionalFeatureList
-var _SearchTextAdditionalFeatureList_member = &s_SearchTextAdditionalFeatureList_member
-
-var SearchTextFilter = &sSearchTextFilter
-var SearchTextFilter_BoundingBox = &sSearchTextFilter_BoundingBox
-var SearchTextFilter_Circle = &sSearchTextFilter_Circle
-var SearchTextFilter_IncludeCountries = &sSearchTextFilter_IncludeCountries
-
-var SearchTextIntendedUse = &sSearchTextIntendedUse
-var SearchTextIntendedUse_SINGLE_USE = &sSearchTextIntendedUse_SINGLE_USE
-var SearchTextIntendedUse_STORAGE = &sSearchTextIntendedUse_STORAGE
-
-var SearchTextResultItem = &sSearchTextResultItem
-var SearchTextResultItem_PlaceId = &sSearchTextResultItem_PlaceId
-var SearchTextResultItem_PlaceType = &sSearchTextResultItem_PlaceType
-var SearchTextResultItem_Title = &sSearchTextResultItem_Title
-var SearchTextResultItem_Address = &sSearchTextResultItem_Address
-var SearchTextResultItem_AddressNumberCorrected = &sSearchTextResultItem_AddressNumberCorrected
-var SearchTextResultItem_Position = &sSearchTextResultItem_Position
-var SearchTextResultItem_Distance = &sSearchTextResultItem_Distance
-var SearchTextResultItem_MapView = &sSearchTextResultItem_MapView
-var SearchTextResultItem_Categories = &sSearchTextResultItem_Categories
-var SearchTextResultItem_FoodTypes = &sSearchTextResultItem_FoodTypes
-var SearchTextResultItem_BusinessChains = &sSearchTextResultItem_BusinessChains
-var SearchTextResultItem_Contacts = &sSearchTextResultItem_Contacts
-var SearchTextResultItem_OpeningHours = &sSearchTextResultItem_OpeningHours
-var SearchTextResultItem_AccessPoints = &sSearchTextResultItem_AccessPoints
-var SearchTextResultItem_AccessRestrictions = &sSearchTextResultItem_AccessRestrictions
-var SearchTextResultItem_TimeZone = &sSearchTextResultItem_TimeZone
-var SearchTextResultItem_PoliticalView = &sSearchTextResultItem_PoliticalView
-var SearchTextResultItem_Phonemes = &sSearchTextResultItem_Phonemes
-var SearchTextResultItem_PlaceAttributes = &sSearchTextResultItem_PlaceAttributes
-var SearchTextResultItem_CrossReferences = &sSearchTextResultItem_CrossReferences
-
-var _SearchTextResultItemList = &s_SearchTextResultItemList
-var _SearchTextResultItemList_member = &s_SearchTextResultItemList_member
-
-var SearchTextTravelMode = &sSearchTextTravelMode
-var SearchTextTravelMode_CAR = &sSearchTextTravelMode_CAR
-var SearchTextTravelMode_SCOOTER = &sSearchTextTravelMode_SCOOTER
-var SearchTextTravelMode_TRUCK = &sSearchTextTravelMode_TRUCK
-
-var SecondaryAddressComponent = &sSecondaryAddressComponent
-var SecondaryAddressComponent_Number = &sSecondaryAddressComponent_Number
-var SecondaryAddressComponent_Designator = &sSecondaryAddressComponent_Designator
-
-var _SecondaryAddressComponentList = &s_SecondaryAddressComponentList
-var _SecondaryAddressComponentList_member = &s_SecondaryAddressComponentList_member
-
-var SecondaryAddressComponentMatchScore = &sSecondaryAddressComponentMatchScore
-var SecondaryAddressComponentMatchScore_Number = &sSecondaryAddressComponentMatchScore_Number
-
-var _SecondaryAddressComponentMatchScoreList = &s_SecondaryAddressComponentMatchScoreList
-var _SecondaryAddressComponentMatchScoreList_member = &s_SecondaryAddressComponentMatchScoreList_member
-
-var _SensitiveBoolean = &s_SensitiveBoolean
-
-var _SensitiveString = &s_SensitiveString
-
-var StreetComponents = &sStreetComponents
-var StreetComponents_BaseName = &sStreetComponents_BaseName
-var StreetComponents_Type = &sStreetComponents_Type
-var StreetComponents_TypePlacement = &sStreetComponents_TypePlacement
-var StreetComponents_TypeSeparator = &sStreetComponents_TypeSeparator
-var StreetComponents_Prefix = &sStreetComponents_Prefix
-var StreetComponents_Suffix = &sStreetComponents_Suffix
-var StreetComponents_Direction = &sStreetComponents_Direction
-var StreetComponents_Language = &sStreetComponents_Language
-
-var _StreetComponentsList = &s_StreetComponentsList
-var _StreetComponentsList_member = &s_StreetComponentsList_member
-
-var SubRegion = &sSubRegion
-var SubRegion_Code = &sSubRegion_Code
-var SubRegion_Name = &sSubRegion_Name
-
-var SubRegionHighlights = &sSubRegionHighlights
-var SubRegionHighlights_Code = &sSubRegionHighlights_Code
-var SubRegionHighlights_Name = &sSubRegionHighlights_Name
-
-var SuggestAdditionalFeature = &sSuggestAdditionalFeature
-var SuggestAdditionalFeature_CORE = &sSuggestAdditionalFeature_CORE
-var SuggestAdditionalFeature_TIME_ZONE = &sSuggestAdditionalFeature_TIME_ZONE
-var SuggestAdditionalFeature_PHONEMES = &sSuggestAdditionalFeature_PHONEMES
-var SuggestAdditionalFeature_ACCESS = &sSuggestAdditionalFeature_ACCESS
-var SuggestAdditionalFeature_CROSS_REFERENCES = &sSuggestAdditionalFeature_CROSS_REFERENCES
-
-var _SuggestAdditionalFeatureList = &s_SuggestAdditionalFeatureList
-var _SuggestAdditionalFeatureList_member = &s_SuggestAdditionalFeatureList_member
-
-var SuggestAddressHighlights = &sSuggestAddressHighlights
-var SuggestAddressHighlights_Label = &sSuggestAddressHighlights_Label
-
-var SuggestFilter = &sSuggestFilter
-var SuggestFilter_BoundingBox = &sSuggestFilter_BoundingBox
-var SuggestFilter_Circle = &sSuggestFilter_Circle
-var SuggestFilter_IncludeCountries = &sSuggestFilter_IncludeCountries
-
-var SuggestHighlights = &sSuggestHighlights
-var SuggestHighlights_Title = &sSuggestHighlights_Title
-var SuggestHighlights_Address = &sSuggestHighlights_Address
-
-var SuggestIntendedUse = &sSuggestIntendedUse
-var SuggestIntendedUse_SINGLE_USE = &sSuggestIntendedUse_SINGLE_USE
-
-var SuggestPlaceResult = &sSuggestPlaceResult
-var SuggestPlaceResult_PlaceId = &sSuggestPlaceResult_PlaceId
-var SuggestPlaceResult_PlaceType = &sSuggestPlaceResult_PlaceType
-var SuggestPlaceResult_Address = &sSuggestPlaceResult_Address
-var SuggestPlaceResult_Position = &sSuggestPlaceResult_Position
-var SuggestPlaceResult_Distance = &sSuggestPlaceResult_Distance
-var SuggestPlaceResult_MapView = &sSuggestPlaceResult_MapView
-var SuggestPlaceResult_Categories = &sSuggestPlaceResult_Categories
-var SuggestPlaceResult_FoodTypes = &sSuggestPlaceResult_FoodTypes
-var SuggestPlaceResult_BusinessChains = &sSuggestPlaceResult_BusinessChains
-var SuggestPlaceResult_AccessPoints = &sSuggestPlaceResult_AccessPoints
-var SuggestPlaceResult_AccessRestrictions = &sSuggestPlaceResult_AccessRestrictions
-var SuggestPlaceResult_TimeZone = &sSuggestPlaceResult_TimeZone
-var SuggestPlaceResult_PoliticalView = &sSuggestPlaceResult_PoliticalView
-var SuggestPlaceResult_Phonemes = &sSuggestPlaceResult_Phonemes
-var SuggestPlaceResult_PlaceAttributes = &sSuggestPlaceResult_PlaceAttributes
-var SuggestPlaceResult_CrossReferences = &sSuggestPlaceResult_CrossReferences
-
-var SuggestQueryResult = &sSuggestQueryResult
-var SuggestQueryResult_QueryId = &sSuggestQueryResult_QueryId
-var SuggestQueryResult_QueryType = &sSuggestQueryResult_QueryType
-
-var SuggestResultItem = &sSuggestResultItem
-var SuggestResultItem_Title = &sSuggestResultItem_Title
-var SuggestResultItem_SuggestResultItemType = &sSuggestResultItem_SuggestResultItemType
-var SuggestResultItem_Place = &sSuggestResultItem_Place
-var SuggestResultItem_Query = &sSuggestResultItem_Query
-var SuggestResultItem_Highlights = &sSuggestResultItem_Highlights
-
-var _SuggestResultItemList = &s_SuggestResultItemList
-var _SuggestResultItemList_member = &s_SuggestResultItemList_member
-
-var SuggestResultItemType = &sSuggestResultItemType
-var SuggestResultItemType_PLACE = &sSuggestResultItemType_PLACE
-var SuggestResultItemType_QUERY = &sSuggestResultItemType_QUERY
-
-var SuggestTravelMode = &sSuggestTravelMode
-var SuggestTravelMode_CAR = &sSuggestTravelMode_CAR
-var SuggestTravelMode_SCOOTER = &sSuggestTravelMode_SCOOTER
-var SuggestTravelMode_TRUCK = &sSuggestTravelMode_TRUCK
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var TimeZone = &sTimeZone
-var TimeZone_Name = &sTimeZone_Name
-var TimeZone_Offset = &sTimeZone_Offset
-var TimeZone_OffsetSeconds = &sTimeZone_OffsetSeconds
-
-var _Token = &s_Token
-
-var TranslationDetails = &sTranslationDetails
-var TranslationDetails_Locality = &sTranslationDetails_Locality
-var TranslationDetails_Region = &sTranslationDetails_Region
-var TranslationDetails_District = &sTranslationDetails_District
-var TranslationDetails_SubRegion = &sTranslationDetails_SubRegion
-
-var TranslationName = &sTranslationName
-var TranslationName_Value = &sTranslationName_Value
-var TranslationName_Language = &sTranslationName_Language
-var TranslationName_Type = &sTranslationName_Type
-var TranslationName_Primary = &sTranslationName_Primary
-var TranslationName_Transliterated = &sTranslationName_Transliterated
-
-var _TranslationNameList = &s_TranslationNameList
-var _TranslationNameList_member = &s_TranslationNameList_member
-
-var TranslationNameType = &sTranslationNameType
-var TranslationNameType_ABBREVIATION = &sTranslationNameType_ABBREVIATION
-var TranslationNameType_AREA_CODE = &sTranslationNameType_AREA_CODE
-var TranslationNameType_BASE_NAME = &sTranslationNameType_BASE_NAME
-var TranslationNameType_EXONYM = &sTranslationNameType_EXONYM
-var TranslationNameType_SHORTENED = &sTranslationNameType_SHORTENED
-var TranslationNameType_SYNONYM = &sTranslationNameType_SYNONYM
-
-var TypePlacement = &sTypePlacement
-var TypePlacement_BEFORE_BASE_NAME = &sTypePlacement_BEFORE_BASE_NAME
-var TypePlacement_AFTER_BASE_NAME = &sTypePlacement_AFTER_BASE_NAME
-
-var _TypeSeparator = &s_TypeSeparator
-
-var UspsZip = &sUspsZip
-var UspsZip_ZipClassificationCode = &sUspsZip_ZipClassificationCode
-
-var UspsZipPlus4 = &sUspsZipPlus4
-var UspsZipPlus4_RecordTypeCode = &sUspsZipPlus4_RecordTypeCode
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-var ValidationException_FieldList = &sValidationException_FieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_Name = &sValidationExceptionField_Name
-var ValidationExceptionField_Message = &sValidationExceptionField_Message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_MISSING = &sValidationExceptionReason_MISSING
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-var ValidationExceptionReason_UNKNOWN_FIELD = &sValidationExceptionReason_UNKNOWN_FIELD
-
-var ZipClassificationCode = &sZipClassificationCode
-var ZipClassificationCode_MILITARY = &sZipClassificationCode_MILITARY
-var ZipClassificationCode_POST_OFFICE_BOXES = &sZipClassificationCode_POST_OFFICE_BOXES
-var ZipClassificationCode_UNIQUE = &sZipClassificationCode_UNIQUE
-
-var AutocompleteRequest = &sAutocompleteRequest
-var AutocompleteRequest_QueryText = &sAutocompleteRequest_QueryText
-var AutocompleteRequest_MaxResults = &sAutocompleteRequest_MaxResults
-var AutocompleteRequest_BiasPosition = &sAutocompleteRequest_BiasPosition
-var AutocompleteRequest_Filter = &sAutocompleteRequest_Filter
-var AutocompleteRequest_PostalCodeMode = &sAutocompleteRequest_PostalCodeMode
-var AutocompleteRequest_AdditionalFeatures = &sAutocompleteRequest_AdditionalFeatures
-var AutocompleteRequest_Language = &sAutocompleteRequest_Language
-var AutocompleteRequest_PoliticalView = &sAutocompleteRequest_PoliticalView
-var AutocompleteRequest_IntendedUse = &sAutocompleteRequest_IntendedUse
-var AutocompleteRequest_Key = &sAutocompleteRequest_Key
-
-var AutocompleteResponse = &sAutocompleteResponse
-var AutocompleteResponse_PricingBucket = &sAutocompleteResponse_PricingBucket
-var AutocompleteResponse_ResultItems = &sAutocompleteResponse_ResultItems
-
-var GeocodeRequest = &sGeocodeRequest
-var GeocodeRequest_QueryText = &sGeocodeRequest_QueryText
-var GeocodeRequest_QueryComponents = &sGeocodeRequest_QueryComponents
-var GeocodeRequest_MaxResults = &sGeocodeRequest_MaxResults
-var GeocodeRequest_BiasPosition = &sGeocodeRequest_BiasPosition
-var GeocodeRequest_Filter = &sGeocodeRequest_Filter
-var GeocodeRequest_AdditionalFeatures = &sGeocodeRequest_AdditionalFeatures
-var GeocodeRequest_Language = &sGeocodeRequest_Language
-var GeocodeRequest_PoliticalView = &sGeocodeRequest_PoliticalView
-var GeocodeRequest_IntendedUse = &sGeocodeRequest_IntendedUse
-var GeocodeRequest_Key = &sGeocodeRequest_Key
-var GeocodeRequest_PostalCodeMode = &sGeocodeRequest_PostalCodeMode
-var GeocodeRequest_AddressTranslations = &sGeocodeRequest_AddressTranslations
-var GeocodeRequest_AddressNamesMode = &sGeocodeRequest_AddressNamesMode
-
-var GeocodeResponse = &sGeocodeResponse
-var GeocodeResponse_PricingBucket = &sGeocodeResponse_PricingBucket
-var GeocodeResponse_ResultItems = &sGeocodeResponse_ResultItems
-
-var GetPlaceRequest = &sGetPlaceRequest
-var GetPlaceRequest_PlaceId = &sGetPlaceRequest_PlaceId
-var GetPlaceRequest_AdditionalFeatures = &sGetPlaceRequest_AdditionalFeatures
-var GetPlaceRequest_Language = &sGetPlaceRequest_Language
-var GetPlaceRequest_PoliticalView = &sGetPlaceRequest_PoliticalView
-var GetPlaceRequest_IntendedUse = &sGetPlaceRequest_IntendedUse
-var GetPlaceRequest_Key = &sGetPlaceRequest_Key
-var GetPlaceRequest_AddressNamesMode = &sGetPlaceRequest_AddressNamesMode
-
-var GetPlaceResponse = &sGetPlaceResponse
-var GetPlaceResponse_PlaceId = &sGetPlaceResponse_PlaceId
-var GetPlaceResponse_PlaceType = &sGetPlaceResponse_PlaceType
-var GetPlaceResponse_Title = &sGetPlaceResponse_Title
-var GetPlaceResponse_PricingBucket = &sGetPlaceResponse_PricingBucket
-var GetPlaceResponse_Address = &sGetPlaceResponse_Address
-var GetPlaceResponse_AddressNumberCorrected = &sGetPlaceResponse_AddressNumberCorrected
-var GetPlaceResponse_PostalCodeDetails = &sGetPlaceResponse_PostalCodeDetails
-var GetPlaceResponse_Position = &sGetPlaceResponse_Position
-var GetPlaceResponse_MapView = &sGetPlaceResponse_MapView
-var GetPlaceResponse_Categories = &sGetPlaceResponse_Categories
-var GetPlaceResponse_FoodTypes = &sGetPlaceResponse_FoodTypes
-var GetPlaceResponse_BusinessChains = &sGetPlaceResponse_BusinessChains
-var GetPlaceResponse_Contacts = &sGetPlaceResponse_Contacts
-var GetPlaceResponse_OpeningHours = &sGetPlaceResponse_OpeningHours
-var GetPlaceResponse_AccessPoints = &sGetPlaceResponse_AccessPoints
-var GetPlaceResponse_AccessRestrictions = &sGetPlaceResponse_AccessRestrictions
-var GetPlaceResponse_TimeZone = &sGetPlaceResponse_TimeZone
-var GetPlaceResponse_PoliticalView = &sGetPlaceResponse_PoliticalView
-var GetPlaceResponse_Phonemes = &sGetPlaceResponse_Phonemes
-var GetPlaceResponse_MainAddress = &sGetPlaceResponse_MainAddress
-var GetPlaceResponse_SecondaryAddresses = &sGetPlaceResponse_SecondaryAddresses
-var GetPlaceResponse_PlaceAttributes = &sGetPlaceResponse_PlaceAttributes
-var GetPlaceResponse_EstimatedPointAddress = &sGetPlaceResponse_EstimatedPointAddress
-var GetPlaceResponse_CrossReferences = &sGetPlaceResponse_CrossReferences
-
-var ReverseGeocodeRequest = &sReverseGeocodeRequest
-var ReverseGeocodeRequest_QueryPosition = &sReverseGeocodeRequest_QueryPosition
-var ReverseGeocodeRequest_QueryRadius = &sReverseGeocodeRequest_QueryRadius
-var ReverseGeocodeRequest_MaxResults = &sReverseGeocodeRequest_MaxResults
-var ReverseGeocodeRequest_Filter = &sReverseGeocodeRequest_Filter
-var ReverseGeocodeRequest_AdditionalFeatures = &sReverseGeocodeRequest_AdditionalFeatures
-var ReverseGeocodeRequest_Language = &sReverseGeocodeRequest_Language
-var ReverseGeocodeRequest_PoliticalView = &sReverseGeocodeRequest_PoliticalView
-var ReverseGeocodeRequest_IntendedUse = &sReverseGeocodeRequest_IntendedUse
-var ReverseGeocodeRequest_Key = &sReverseGeocodeRequest_Key
-var ReverseGeocodeRequest_Heading = &sReverseGeocodeRequest_Heading
-var ReverseGeocodeRequest_AddressNamesMode = &sReverseGeocodeRequest_AddressNamesMode
-
-var ReverseGeocodeResponse = &sReverseGeocodeResponse
-var ReverseGeocodeResponse_PricingBucket = &sReverseGeocodeResponse_PricingBucket
-var ReverseGeocodeResponse_ResultItems = &sReverseGeocodeResponse_ResultItems
-
-var SearchNearbyRequest = &sSearchNearbyRequest
-var SearchNearbyRequest_QueryPosition = &sSearchNearbyRequest_QueryPosition
-var SearchNearbyRequest_QueryRadius = &sSearchNearbyRequest_QueryRadius
-var SearchNearbyRequest_MaxResults = &sSearchNearbyRequest_MaxResults
-var SearchNearbyRequest_Filter = &sSearchNearbyRequest_Filter
-var SearchNearbyRequest_AdditionalFeatures = &sSearchNearbyRequest_AdditionalFeatures
-var SearchNearbyRequest_Language = &sSearchNearbyRequest_Language
-var SearchNearbyRequest_PoliticalView = &sSearchNearbyRequest_PoliticalView
-var SearchNearbyRequest_IntendedUse = &sSearchNearbyRequest_IntendedUse
-var SearchNearbyRequest_NextToken = &sSearchNearbyRequest_NextToken
-var SearchNearbyRequest_Key = &sSearchNearbyRequest_Key
-
-var SearchNearbyResponse = &sSearchNearbyResponse
-var SearchNearbyResponse_PricingBucket = &sSearchNearbyResponse_PricingBucket
-var SearchNearbyResponse_ResultItems = &sSearchNearbyResponse_ResultItems
-var SearchNearbyResponse_NextToken = &sSearchNearbyResponse_NextToken
-
-var SearchTextRequest = &sSearchTextRequest
-var SearchTextRequest_QueryText = &sSearchTextRequest_QueryText
-var SearchTextRequest_QueryId = &sSearchTextRequest_QueryId
-var SearchTextRequest_MaxResults = &sSearchTextRequest_MaxResults
-var SearchTextRequest_BiasPosition = &sSearchTextRequest_BiasPosition
-var SearchTextRequest_Filter = &sSearchTextRequest_Filter
-var SearchTextRequest_AdditionalFeatures = &sSearchTextRequest_AdditionalFeatures
-var SearchTextRequest_Language = &sSearchTextRequest_Language
-var SearchTextRequest_PoliticalView = &sSearchTextRequest_PoliticalView
-var SearchTextRequest_IntendedUse = &sSearchTextRequest_IntendedUse
-var SearchTextRequest_NextToken = &sSearchTextRequest_NextToken
-var SearchTextRequest_TravelMode = &sSearchTextRequest_TravelMode
-var SearchTextRequest_Key = &sSearchTextRequest_Key
-
-var SearchTextResponse = &sSearchTextResponse
-var SearchTextResponse_PricingBucket = &sSearchTextResponse_PricingBucket
-var SearchTextResponse_ResultItems = &sSearchTextResponse_ResultItems
-var SearchTextResponse_NextToken = &sSearchTextResponse_NextToken
-
-var SuggestRequest = &sSuggestRequest
-var SuggestRequest_QueryText = &sSuggestRequest_QueryText
-var SuggestRequest_MaxResults = &sSuggestRequest_MaxResults
-var SuggestRequest_MaxQueryRefinements = &sSuggestRequest_MaxQueryRefinements
-var SuggestRequest_BiasPosition = &sSuggestRequest_BiasPosition
-var SuggestRequest_Filter = &sSuggestRequest_Filter
-var SuggestRequest_AdditionalFeatures = &sSuggestRequest_AdditionalFeatures
-var SuggestRequest_Language = &sSuggestRequest_Language
-var SuggestRequest_PoliticalView = &sSuggestRequest_PoliticalView
-var SuggestRequest_IntendedUse = &sSuggestRequest_IntendedUse
-var SuggestRequest_TravelMode = &sSuggestRequest_TravelMode
-var SuggestRequest_Key = &sSuggestRequest_Key
-
-var SuggestResponse = &sSuggestResponse
-var SuggestResponse_PricingBucket = &sSuggestResponse_PricingBucket
-var SuggestResponse_ResultItems = &sSuggestResponse_ResultItems
-var SuggestResponse_QueryRefinements = &sSuggestResponse_QueryRefinements
-
-var PlacesService = &smithy.ServiceSchema{Schema: &s_PlacesService, Version: "2020-11-19"}
+var smoY3 = s(&imoY3, nil, &t1, kO, &emoY3)
+var sVhnE = s(&iVhnE, nil, &t2, kO, &eVhnE)
+var sOSep = s(&iOSep, nil, &t3, kO, &eOSep)
+var si0BA = s(&ii0BA, nil, &t4, kO, &ei0BA)
+var seLi9 = s(&ieLi9, nil, &t5, kO, &eeLi9)
+var sPbiE = s(&iPbiE, nil, &t6, kO, &ePbiE)
+var sx7Ss = s(&ix7Ss, nil, &t7, kO, &ex7Ss)
+var sZ1QL = s(&iZ1QL, nil, nil, kV, &eZ1QL)
+var srhKV = s(&irhKV, &mrhKV, &t8, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, &t9, ks, &exSnA)
+var sZGYf = s(&iZGYf, &mZGYf, nil, kT, &eZGYf)
+var sPgkw = f("Position", &i6RL9, &m6RL9, &t10, kL, &ePgkw)
+var sj9Nu = f("Type", &iN5XM, &mN5XM, nil, ke, &ej9Nu)
+var sSxVZ = f("Primary", &iTLo5, nil, &t10, kz, &eSxVZ)
+var st8nW = f("Label", &ioSOf, nil, &t10, ks, &et8nW)
+var s9bdV = s(&i9bdV, &m9bdV, nil, kL, &e9bdV)
+var skwJR = f("member", &iZGYf, &mZGYf, nil, kT, &ekwJR)
+var sN5XM = s(&iN5XM, &mN5XM, nil, ke, &eN5XM)
+var s8uJg = f("DELIVERY", &pUnit, nil, nil, kT, &e8uJg)
+var sld0D = f("EMERGENCY", &pUnit, nil, nil, kT, &eld0D)
+var sgX1p = f("ENTRANCE", &pUnit, nil, nil, kT, &egX1p)
+var sztPz = f("LOADING", &pUnit, nil, nil, kT, &eztPz)
+var sDlyi = f("OTHER", &pUnit, nil, nil, kT, &eDlyi)
+var sNpPH = f("PARKING", &pUnit, nil, nil, kT, &eNpPH)
+var sadQh = f("TAXI", &pUnit, nil, nil, kT, &eadQh)
+var s492B = s(&i492B, &m492B, nil, kT, &e492B)
+var sKnkD = f("Restricted", &iTLo5, nil, &t10, kz, &eKnkD)
+var sThRG = f("Categories", &iP3bt, &mP3bt, nil, kL, &eThRG)
+var suPtg = s(&iuPtg, &muPtg, nil, kL, &euPtg)
+var sAeJx = f("member", &i492B, &m492B, nil, kT, &eAeJx)
+var sghYo = s(&ighYo, &mghYo, nil, kT, &eghYo)
+var s0kon = f("Label", &ioSOf, nil, &t10, ks, &e0kon)
+var sBqtt = f("Country", &i0Wwx, &m0Wwx, nil, kT, &eBqtt)
+var s2VeD = f("Region", &iUWhT, &mUWhT, nil, kT, &e2VeD)
+var sVwSI = f("SubRegion", &iS1Ln, &mS1Ln, nil, kT, &eVwSI)
+var sLyn8 = f("Locality", &ioSOf, nil, &t10, ks, &eLyn8)
+var sSuOr = f("District", &ioSOf, nil, &t10, ks, &eSuOr)
+var s17u1 = f("SubDistrict", &ioSOf, nil, &t10, ks, &e17u1)
+var shim8 = f("PostalCode", &ioSOf, nil, &t10, ks, &ehim8)
+var sZZ6b = f("Block", &ioSOf, nil, &t10, ks, &eZZ6b)
+var sDvxb = f("SubBlock", &ioSOf, nil, &t10, ks, &eDvxb)
+var s5bGn = f("Intersection", &iHbw2, &mHbw2, nil, kL, &e5bGn)
+var sQDCZ = f("Street", &ioSOf, nil, &t10, ks, &eQDCZ)
+var siVU9 = f("StreetComponents", &iexZ3, &mexZ3, nil, kL, &eiVU9)
+var sznFs = f("AddressNumber", &ioSOf, nil, &t10, ks, &eznFs)
+var stECS = f("Building", &ioSOf, nil, &t10, ks, &etECS)
+var sdAqo = f("SecondaryAddressComponents", &iC4kX, &mC4kX, nil, kL, &edAqo)
+var szumq = s(&izumq, &mzumq, nil, kT, &ezumq)
+var s7h6X = f("Country", &iirEe, nil, nil, kx, &e7h6X)
+var suxXb = f("Region", &iirEe, nil, nil, kx, &euxXb)
+var sSaG2 = f("SubRegion", &iirEe, nil, nil, kx, &eSaG2)
+var saDjt = f("Locality", &iirEe, nil, nil, kx, &eaDjt)
+var s3UdJ = f("District", &iirEe, nil, nil, kx, &e3UdJ)
+var sibAn = f("SubDistrict", &iirEe, nil, nil, kx, &eibAn)
+var sIuD9 = f("PostalCode", &iirEe, nil, nil, kx, &eIuD9)
+var suGep = f("Block", &iirEe, nil, nil, kx, &euGep)
+var soVBU = f("SubBlock", &iirEe, nil, nil, kx, &eoVBU)
+var sI7b5 = f("Intersection", &iBic9, &mBic9, nil, kL, &eI7b5)
+var soC6h = f("AddressNumber", &iirEe, nil, nil, kx, &eoC6h)
+var sGYfJ = f("Building", &iirEe, nil, nil, kx, &eGYfJ)
+var sgM1K = f("SecondaryAddressComponents", &iVI4w, &mVI4w, nil, kL, &egM1K)
+var siMKb = s(&iiMKb, &miMKb, nil, kT, &eiMKb)
+var s7vjE = f("Country", &iwi4t, &mwi4t, nil, kL, &e7vjE)
+var sCiyz = f("Region", &iwi4t, &mwi4t, nil, kL, &eCiyz)
+var sIkM7 = f("SubRegion", &iwi4t, &mwi4t, nil, kL, &eIkM7)
+var sneiH = f("Locality", &iwi4t, &mwi4t, nil, kL, &eneiH)
+var sNvd9 = f("District", &iwi4t, &mwi4t, nil, kL, &eNvd9)
+var sDLIw = f("SubDistrict", &iwi4t, &mwi4t, nil, kL, &eDLIw)
+var s3or7 = f("Block", &iwi4t, &mwi4t, nil, kL, &e3or7)
+var sVPzh = f("SubBlock", &iwi4t, &mwi4t, nil, kL, &eVPzh)
+var s3Kpz = f("Street", &iwi4t, &mwi4t, nil, kL, &e3Kpz)
+var s3Jqs = s(&i3Jqs, &m3Jqs, nil, ke, &e3Jqs)
+var spWAp = f("DISTRICT", &pUnit, nil, nil, kT, &epWAp)
+var sfa8V = f("LOCALITY", &pUnit, nil, nil, kT, &efa8V)
+var snoP2 = f("REGION", &pUnit, nil, nil, kT, &enoP2)
+var s6WPn = f("SUB_REGION", &pUnit, nil, nil, kT, &e6WPn)
+var s5eYt = s(&i5eYt, &m5eYt, nil, kL, &e5eYt)
+var swDhO = f("member", &i3Jqs, &m3Jqs, nil, ke, &ewDhO)
+var slFqG = s(&ilFqG, &mlFqG, nil, kT, &elFqG)
+var satyV = f("Names", &ikz1P, &mkz1P, nil, kL, &eatyV)
+var sZ1LL = f("Preference", &ikxtN, &mkxtN, nil, ke, &eZ1LL)
+var sGYYb = s(&iGYYb, &mGYYb, nil, kL, &eGYYb)
+var sCY3e = f("member", &ilFqG, &mlFqG, nil, kT, &eCY3e)
+var skxtN = s(&ikxtN, &mkxtN, nil, ke, &ekxtN)
+var sgAR1 = f("ALTERNATIVE", &pUnit, nil, nil, kT, &egAR1)
+var spmcx = f("PRIMARY", &pUnit, nil, nil, kT, &epmcx)
+var sfvLd = s(&ifvLd, nil, &t11, ks, &efvLd)
+var sk5Y2 = s(&ik5Y2, &mk5Y2, nil, ke, &ek5Y2)
+var sw7E6 = f("CORE", &pUnit, nil, nil, kT, &ew7E6)
+var s77zO = s(&i77zO, &m77zO, nil, kL, &e77zO)
+var sMwSe = f("member", &ik5Y2, &mk5Y2, nil, ke, &eMwSe)
+var sGYMc = s(&iGYMc, &mGYMc, nil, kT, &eGYMc)
+var sOzIS = f("Label", &i7P1E, &m7P1E, nil, kL, &eOzIS)
+var sekeS = f("Country", &iwFq8, &mwFq8, nil, kT, &eekeS)
+var sqe1C = f("Region", &ilJh5, &mlJh5, nil, kT, &eqe1C)
+var sLFBU = f("SubRegion", &iHRTy, &mHRTy, nil, kT, &eLFBU)
+var sHnsU = f("Locality", &i7P1E, &m7P1E, nil, kL, &eHnsU)
+var s4sY3 = f("District", &i7P1E, &m7P1E, nil, kL, &e4sY3)
+var sLlQc = f("SubDistrict", &i7P1E, &m7P1E, nil, kL, &eLlQc)
+var s3wQn = f("Street", &i7P1E, &m7P1E, nil, kL, &e3wQn)
+var szQ2U = f("Block", &i7P1E, &m7P1E, nil, kL, &ezQ2U)
+var scY09 = f("SubBlock", &i7P1E, &m7P1E, nil, kL, &ecY09)
+var smYEn = f("Intersection", &i12e6, &m12e6, nil, kL, &emYEn)
+var scT8H = f("PostalCode", &i7P1E, &m7P1E, nil, kL, &ecT8H)
+var smeY9 = f("AddressNumber", &i7P1E, &m7P1E, nil, kL, &emeY9)
+var sBgcl = f("Building", &i7P1E, &m7P1E, nil, kL, &eBgcl)
+var shjq8 = s(&ihjq8, &mhjq8, nil, kT, &ehjq8)
+var s6PY4 = f("BoundingBox", &i6u13, &m6u13, &t10, kL, &e6PY4)
+var sZJbC = f("Circle", &ir5JA, &mr5JA, &t10, kT, &eZJbC)
+var s60GQ = f("IncludeCountries", &irvdj, &mrvdj, nil, kL, &e60GQ)
+var saigH = f("IncludePlaceTypes", &il0lx, &ml0lx, nil, kL, &eaigH)
+var sFZN2 = s(&iFZN2, &mFZN2, nil, ke, &eFZN2)
+var stGZ1 = f("LOCALITY", &pUnit, nil, nil, kT, &etGZ1)
+var shbrV = f("POSTAL_CODE", &pUnit, nil, nil, kT, &ehbrV)
+var sh87O = f("STREET", &pUnit, nil, nil, kT, &eh87O)
+var sKp6G = f("INTERSECTION", &pUnit, nil, nil, kT, &eKp6G)
+var sYdFL = f("POINT_ADDRESS", &pUnit, nil, nil, kT, &eYdFL)
+var sXZLx = f("INTERPOLATED_ADDRESS", &pUnit, nil, nil, kT, &eXZLx)
+var sjuc6 = f("COUNTRY", &pUnit, nil, nil, kT, &ejuc6)
+var sv4fE = f("REGION", &pUnit, nil, nil, kT, &ev4fE)
+var sl0lx = s(&il0lx, &ml0lx, nil, kL, &el0lx)
+var sEuil = f("member", &iFZN2, &mFZN2, nil, ke, &eEuil)
+var sRCot = s(&iRCot, &mRCot, nil, kT, &eRCot)
+var s3DgG = f("Title", &i7P1E, &m7P1E, nil, kL, &e3DgG)
+var sK0Gz = f("Address", &iGYMc, &mGYMc, nil, kT, &eK0Gz)
+var sHIDk = s(&iHIDk, &mHIDk, nil, ke, &eHIDk)
+var s3tXm = f("SINGLE_USE", &pUnit, nil, nil, kT, &e3tXm)
+var sRV8M = s(&iRV8M, &mRV8M, nil, kT, &eRV8M)
+var s3mi2 = f("PlaceId", &ioSOf, nil, &t10, ks, &e3mi2)
+var sOKd1 = f("PlaceType", &iSpYx, &mSpYx, &t10, ke, &eOKd1)
+var snL55 = f("Title", &ioSOf, nil, &t10, ks, &enL55)
+var s7kgq = f("Address", &ighYo, &mghYo, nil, kT, &e7kgq)
+var shzPj = f("Distance", &iOyLT, nil, &t10, kl, &ehzPj)
+var sDO5k = f("Language", &iVGBl, nil, nil, ks, &eDO5k)
+var sCWJb = f("PoliticalView", &im3WX, nil, &t10, ks, &eCWJb)
+var s2il9 = f("Highlights", &iRCot, &mRCot, nil, kT, &e2il9)
+var sdRhz = f("EstimatedPointAddress", &iTLo5, nil, &t10, kz, &edRhz)
+var sVNNI = s(&iVNNI, &mVNNI, nil, kL, &eVNNI)
+var srI9I = f("member", &iRV8M, &mRV8M, nil, kT, &erI9I)
+var s6u13 = s(&i6u13, &m6u13, &t11, kL, &e6u13)
+var s2GHO = f("member", &pDouble, nil, nil, kx, &e2GHO)
+var sf4OA = s(&if4OA, &mf4OA, nil, kT, &ef4OA)
+var sPJy6 = f("Name", &ioSOf, nil, &t10, ks, &ePJy6)
+var sB41p = f("Id", &ioSOf, nil, &t10, ks, &eB41p)
+var s6lvG = s(&i6lvG, &m6lvG, nil, kL, &e6lvG)
+var sPjMp = f("member", &if4OA, &mf4OA, nil, kT, &ePjMp)
+var sqIEM = s(&iqIEM, &mqIEM, nil, kT, &eqIEM)
+var sF8Ms = f("Id", &ioSOf, nil, &t10, ks, &eF8Ms)
+var sFQER = f("Name", &ioSOf, nil, &t10, ks, &eFQER)
+var sH5q7 = f("LocalizedName", &ioSOf, nil, &t10, ks, &eH5q7)
+var swHm2 = f("Primary", &iTLo5, nil, &t10, kz, &ewHm2)
+var sP3bt = s(&iP3bt, &mP3bt, nil, kL, &eP3bt)
+var sLT8J = f("member", &iqIEM, &mqIEM, nil, kT, &eLT8J)
+var sUltQ = s(&iUltQ, &mUltQ, nil, kT, &eUltQ)
+var s2TMp = f("Title", &iirEe, nil, nil, kx, &e2TMp)
+var s27KZ = f("Address", &izumq, &mzumq, nil, kT, &e27KZ)
+var shNLp = s(&ihNLp, &mhNLp, nil, kT, &ehNLp)
+var swUGx = f("Label", &ioSOf, nil, &t10, ks, &ewUGx)
+var so95P = f("Value", &ioSOf, nil, &t10, ks, &eo95P)
+var smuUj = f("Categories", &iP3bt, &mP3bt, nil, kL, &emuUj)
+var s2jSK = s(&i2jSK, &m2jSK, nil, kL, &e2jSK)
+var sI8GS = f("member", &ihNLp, &mhNLp, nil, kT, &eI8GS)
+var sS0ky = s(&iS0ky, &mS0ky, nil, kT, &eS0ky)
+var sIS4v = f("Phones", &i2jSK, &m2jSK, nil, kL, &eIS4v)
+var skZCn = f("Faxes", &i2jSK, &m2jSK, nil, kL, &ekZCn)
+var s6sXH = f("Websites", &i2jSK, &m2jSK, nil, kL, &e6sXH)
+var sa9Ge = f("Emails", &i2jSK, &m2jSK, nil, kL, &ea9Ge)
+var s0Wwx = s(&i0Wwx, &m0Wwx, nil, kT, &e0Wwx)
+var skGlJ = f("Code2", &i2Ym5, nil, &t10, ks, &ekGlJ)
+var sSyOP = f("Code3", &im3WX, nil, &t10, ks, &eSyOP)
+var sROr2 = f("Name", &ioSOf, nil, &t10, ks, &eROr2)
+var sMJqC = s(&iMJqC, nil, &t11, ks, &eMJqC)
+var s2Ym5 = s(&i2Ym5, nil, &t11, ks, &e2Ym5)
+var sm3WX = s(&im3WX, nil, &t11, ks, &em3WX)
+var srvdj = s(&irvdj, &mrvdj, nil, kL, &ervdj)
+var scqDM = f("member", &iMJqC, nil, &t10, ks, &ecqDM)
+var swFq8 = s(&iwFq8, &mwFq8, nil, kT, &ewFq8)
+var s7oov = f("Code", &i7P1E, &m7P1E, nil, kL, &e7oov)
+var si9FZ = f("Name", &i7P1E, &m7P1E, nil, kL, &ei9FZ)
+var sbKdy = s(&ibKdy, &mbKdy, nil, kT, &ebKdy)
+var sdjX1 = f("Source", &ioSOf, nil, &t10, ks, &edjX1)
+var sXzGq = f("SourcePlaceId", &ioSOf, nil, &t10, ks, &eXzGq)
+var sOHAs = f("SourceCategories", &iP3bt, &mP3bt, nil, kL, &eOHAs)
+var sk6hP = s(&ik6hP, &mk6hP, nil, kL, &ek6hP)
+var s9f6I = f("member", &ibKdy, &mbKdy, nil, kT, &e9f6I)
+var sOyLT = s(&iOyLT, nil, &t11, kl, &eOyLT)
+var sgRCF = s(&igRCF, nil, &t11, kl, &egRCF)
+var sqzOw = s(&iqzOw, &mqzOw, nil, kL, &eqzOw)
+var sAYUm = f("member", &ioSOf, nil, &t10, ks, &eAYUm)
+var sMZaF = s(&iMZaF, &mMZaF, nil, kL, &eMZaF)
+var sbE3U = f("member", &ioSOf, nil, &t10, ks, &ebE3U)
+var sr5JA = s(&ir5JA, &mr5JA, &t11, kT, &er5JA)
+var syDod = f("Center", &i6RL9, &m6RL9, &t10, kL, &eyDod)
+var sBjTP = f("Radius", &iOyLT, nil, &t10, kl, &eBjTP)
+var scBea = s(&icBea, &mcBea, nil, kL, &ecBea)
+var sDyM5 = f("member", &ioSOf, nil, &t10, ks, &eDyM5)
+var s97JC = s(&i97JC, &m97JC, nil, kT, &e97JC)
+var sbIu1 = f("LocalizedName", &ioSOf, nil, &t10, ks, &ebIu1)
+var sDPwq = f("Id", &ioSOf, nil, &t10, ks, &eDPwq)
+var se72j = f("Primary", &iTLo5, nil, &t10, kz, &ee72j)
+var sIGjG = s(&iIGjG, &mIGjG, nil, kL, &eIGjG)
+var szbhO = f("member", &i97JC, &m97JC, nil, kT, &ezbhO)
+var sMSZm = s(&iMSZm, &mMSZm, nil, ke, &eMSZm)
+var s6UmN = f("TIME_ZONE", &pUnit, nil, nil, kT, &e6UmN)
+var sRn2B = f("ACCESS", &pUnit, nil, nil, kT, &eRn2B)
+var s9gYI = f("SECONDARY_ADDRESSES", &pUnit, nil, nil, kT, &e9gYI)
+var skMfd = f("INTERSECTIONS", &pUnit, nil, nil, kT, &ekMfd)
+var sfktv = s(&ifktv, &mfktv, nil, kL, &efktv)
+var sUZ3j = f("member", &iMSZm, &mMSZm, nil, ke, &eUZ3j)
+var sBcLR = s(&iBcLR, &mBcLR, nil, ke, &eBcLR)
+var syfSF = f("MATCHED", &pUnit, nil, nil, kT, &eyfSF)
+var siVkH = f("ADMINISTRATIVE", &pUnit, nil, nil, kT, &eiVkH)
+var srOaS = s(&irOaS, &mrOaS, nil, kT, &erOaS)
+var so6lh = f("IncludeCountries", &irvdj, &mrvdj, nil, kL, &eo6lh)
+var sZ9qq = f("IncludePlaceTypes", &idKB7, &mdKB7, nil, kL, &eZ9qq)
+var sxqQB = s(&ixqQB, &mxqQB, &t11, ke, &exqQB)
+var s69Hm = f("LOCALITY", &pUnit, nil, nil, kT, &e69Hm)
+var sPenr = f("POSTAL_CODE", &pUnit, nil, nil, kT, &ePenr)
+var s64za = f("INTERSECTION", &pUnit, nil, nil, kT, &e64za)
+var s8Gx7 = f("STREET", &pUnit, nil, nil, kT, &e8Gx7)
+var sDvcp = f("POINT_ADDRESS", &pUnit, nil, nil, kT, &eDvcp)
+var s6qYz = f("INTERPOLATED_ADDRESS", &pUnit, nil, nil, kT, &e6qYz)
+var s7noc = f("SECONDARY_ADDRESS", &pUnit, nil, nil, kT, &e7noc)
+var s0Ra3 = f("POINT_OF_INTEREST", &pUnit, nil, nil, kT, &e0Ra3)
+var sjy3l = f("COUNTRY", &pUnit, nil, nil, kT, &ejy3l)
+var s9eNd = f("REGION", &pUnit, nil, nil, kT, &e9eNd)
+var sdKB7 = s(&idKB7, &mdKB7, nil, kL, &edKB7)
+var sC1qp = f("member", &ixqQB, &mxqQB, &t10, ke, &eC1qp)
+var sIm80 = s(&iIm80, &mIm80, nil, ke, &eIm80)
+var sqvlj = f("SINGLE_USE", &pUnit, nil, nil, kT, &eqvlj)
+var sxUI3 = f("STORAGE", &pUnit, nil, nil, kT, &exUI3)
+var scz5Q = s(&icz5Q, &mcz5Q, nil, kT, &ecz5Q)
+var spjR8 = f("Title", &iDE5z, &mDE5z, nil, kL, &epjR8)
+var sSwfp = f("Address", &i8L5F, &m8L5F, nil, kT, &eSwfp)
+var s8L5F = s(&i8L5F, &m8L5F, nil, kT, &e8L5F)
+var sTeZU = f("Country", &iDE5z, &mDE5z, nil, kL, &eTeZU)
+var sBO1Z = f("Region", &iDE5z, &mDE5z, nil, kL, &eBO1Z)
+var sGZlG = f("SubRegion", &iDE5z, &mDE5z, nil, kL, &eGZlG)
+var slRa3 = f("Locality", &iDE5z, &mDE5z, nil, kL, &elRa3)
+var seo4L = f("District", &iDE5z, &mDE5z, nil, kL, &eeo4L)
+var sq6X5 = f("SubDistrict", &iDE5z, &mDE5z, nil, kL, &eq6X5)
+var sOPdi = f("PostalCode", &iDE5z, &mDE5z, nil, kL, &eOPdi)
+var sjj9o = f("Block", &iDE5z, &mDE5z, nil, kL, &ejj9o)
+var suPUi = f("SubBlock", &iDE5z, &mDE5z, nil, kL, &euPUi)
+var s6qfz = f("Street", &iDE5z, &mDE5z, nil, kL, &e6qfz)
+var sfI1E = f("AddressNumber", &iDE5z, &mDE5z, nil, kL, &efI1E)
+var ssMYw = f("Building", &iDE5z, &mDE5z, nil, kL, &esMYw)
+var sOndC = f("SecondaryAddressComponents", &iSsE4, &mSsE4, nil, kL, &eOndC)
+var sPSBN = f("OtherComponents", &iDE5z, &mDE5z, nil, kL, &ePSBN)
+var sWTVX = s(&iWTVX, &mWTVX, nil, kT, &eWTVX)
+var syjwp = f("Country", &ioSOf, nil, &t10, ks, &eyjwp)
+var s9Du7 = f("Region", &ioSOf, nil, &t10, ks, &e9Du7)
+var s5hbV = f("SubRegion", &ioSOf, nil, &t10, ks, &e5hbV)
+var sfHHZ = f("Locality", &ioSOf, nil, &t10, ks, &efHHZ)
+var sWUb0 = f("District", &ioSOf, nil, &t10, ks, &eWUb0)
+var sMWHP = f("Street", &ioSOf, nil, &t10, ks, &eMWHP)
+var svMrQ = f("AddressNumber", &ioSOf, nil, &t10, ks, &evMrQ)
+var saoqD = f("PostalCode", &ioSOf, nil, &t10, ks, &eaoqD)
+var sThQT = s(&iThQT, &mThQT, nil, kT, &eThQT)
+var sRPkc = f("PlaceId", &ioSOf, nil, &t10, ks, &eRPkc)
+var s7eMM = f("PlaceType", &iSpYx, &mSpYx, &t10, ke, &e7eMM)
+var spG86 = f("Title", &ioSOf, nil, &t10, ks, &epG86)
+var s36bw = f("Address", &ighYo, &mghYo, nil, kT, &e36bw)
+var sT0Av = f("AddressNumberCorrected", &iTLo5, nil, &t10, kz, &eT0Av)
+var sYs6K = f("PostalCodeDetails", &iApNr, &mApNr, nil, kL, &eYs6K)
+var sND3s = f("Position", &i6RL9, &m6RL9, &t10, kL, &eND3s)
+var slG7m = f("Distance", &iOyLT, nil, &t10, kl, &elG7m)
+var sc0D4 = f("MapView", &i6u13, &m6u13, &t10, kL, &ec0D4)
+var stbJs = f("Categories", &iP3bt, &mP3bt, nil, kL, &etbJs)
+var snE6m = f("FoodTypes", &iIGjG, &mIGjG, nil, kL, &enE6m)
+var sr9Ue = f("AccessPoints", &i9bdV, &m9bdV, nil, kL, &er9Ue)
+var sOHu3 = f("TimeZone", &itT9R, &mtT9R, nil, kT, &eOHu3)
+var s13Ep = f("PoliticalView", &im3WX, nil, &t10, ks, &e13Ep)
+var sMUAd = f("MatchScores", &iE6bF, &mE6bF, nil, kT, &eMUAd)
+var sNy0W = f("ParsedQuery", &icz5Q, &mcz5Q, nil, kT, &eNy0W)
+var swePO = f("Intersections", &iEokv, &mEokv, nil, kL, &ewePO)
+var ssME6 = f("MainAddress", &ikYdQ, &mkYdQ, nil, kT, &esME6)
+var s9UCR = f("SecondaryAddresses", &i0IF1, &m0IF1, nil, kL, &e9UCR)
+var smH79 = f("Translations", &imug3, &mmug3, nil, kT, &emH79)
+var s2xtY = f("EstimatedPointAddress", &iTLo5, nil, &t10, kz, &e2xtY)
+var sTpvx = s(&iTpvx, &mTpvx, nil, kL, &eTpvx)
+var s8CjJ = f("member", &iThQT, &mThQT, nil, kT, &e8CjJ)
+var siyQm = s(&iiyQm, &miyQm, nil, ke, &eiyQm)
+var sH8TU = f("TIME_ZONE", &pUnit, nil, nil, kT, &eH8TU)
+var sCeWC = f("PHONEMES", &pUnit, nil, nil, kT, &eCeWC)
+var sigPV = f("ACCESS", &pUnit, nil, nil, kT, &eigPV)
+var s1VPu = f("CONTACT", &pUnit, nil, nil, kT, &e1VPu)
+var sRqmU = f("SECONDARY_ADDRESSES", &pUnit, nil, nil, kT, &eRqmU)
+var sH5CA = f("CROSS_REFERENCES", &pUnit, nil, nil, kT, &eH5CA)
+var sqxav = s(&iqxav, &mqxav, nil, kL, &eqxav)
+var sb49x = f("member", &iiyQm, &miyQm, nil, ke, &eb49x)
+var sI7VB = s(&iI7VB, &mI7VB, nil, ke, &eI7VB)
+var smMeS = f("ADMINISTRATIVE", &pUnit, nil, nil, kT, &emMeS)
+var sjfeR = s(&ijfeR, &mjfeR, nil, ke, &ejfeR)
+var slVVw = f("SINGLE_USE", &pUnit, nil, nil, kT, &elVVw)
+var sGdfb = f("STORAGE", &pUnit, nil, nil, kT, &eGdfb)
+var s9DMT = s(&i9DMT, nil, &t11, kx, &e9DMT)
+var s4LaG = s(&i4LaG, &m4LaG, nil, kT, &e4LaG)
+var szxNJ = f("StartIndex", &pInteger, nil, nil, ki, &ezxNJ)
+var sjoDE = f("EndIndex", &pInteger, nil, nil, ki, &ejoDE)
+var sYrLt = f("Value", &ioSOf, nil, &t10, ks, &eYrLt)
+var s7P1E = s(&i7P1E, &m7P1E, nil, kL, &e7P1E)
+var s2XqV = f("member", &i4LaG, &m4LaG, nil, kT, &e2XqV)
+var sw1MU = s(&iw1MU, &mw1MU, &t12, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, &t9, ks, &evx6u)
+var slehZ = s(&ilehZ, &mlehZ, nil, kT, &elehZ)
+var smczk = f("PlaceId", &ioSOf, nil, &t10, ks, &emczk)
+var s4dUv = f("Title", &ioSOf, nil, &t10, ks, &e4dUv)
+var s8eqN = f("Address", &ighYo, &mghYo, nil, kT, &e8eqN)
+var s61IN = f("Position", &i6RL9, &m6RL9, &t10, kL, &e61IN)
+var sLgde = f("Distance", &iOyLT, nil, &t10, kl, &eLgde)
+var sqzJP = f("RouteDistance", &iOyLT, nil, &t10, kl, &eqzJP)
+var s1H8y = f("MapView", &i6u13, &m6u13, &t10, kL, &e1H8y)
+var ses0C = f("AccessPoints", &i9bdV, &m9bdV, nil, kL, &ees0C)
+var s12e6 = s(&i12e6, &m12e6, nil, kL, &e12e6)
+var s7yYd = f("member", &i7P1E, &m7P1E, nil, kL, &e7yYd)
+var sEokv = s(&iEokv, &mEokv, nil, kL, &eEokv)
+var soWpR = f("member", &ilehZ, &mlehZ, nil, kT, &eoWpR)
+var sdEH2 = s(&idEH2, nil, nil, ks, &edEH2)
+var sHbw2 = s(&iHbw2, &mHbw2, nil, kL, &eHbw2)
+var scbjY = f("member", &idEH2, nil, nil, ks, &ecbjY)
+var sVGBl = s(&iVGBl, nil, nil, ks, &eVGBl)
+var sirEe = s(&iirEe, nil, nil, kx, &eirEe)
+var sE6bF = s(&iE6bF, &mE6bF, nil, kT, &eE6bF)
+var s0ozd = f("Overall", &iirEe, nil, nil, kx, &e0ozd)
+var shvHl = f("Components", &iUltQ, &mUltQ, nil, kT, &ehvHl)
+var sBic9 = s(&iBic9, &mBic9, nil, kL, &eBic9)
+var sqiBK = f("member", &iirEe, nil, nil, kx, &eqiBK)
+var swWTP = s(&iwWTP, &mwWTP, nil, kT, &ewWTP)
+var sfsRV = f("Display", &iMBNn, &mMBNn, nil, kL, &efsRV)
+var s1gqs = f("OpenNow", &iTLo5, nil, &t10, kz, &e1gqs)
+var sRcQ1 = f("Components", &i3jhB, &m3jhB, nil, kL, &eRcQ1)
+var s0p1T = f("Categories", &iP3bt, &mP3bt, nil, kL, &e0p1T)
+var sKkXc = s(&iKkXc, &mKkXc, nil, kT, &eKkXc)
+var sqFPo = f("OpenTime", &ioSOf, nil, &t10, ks, &eqFPo)
+var sp2bu = f("OpenDuration", &ioSOf, nil, &t10, ks, &ep2bu)
+var s1YFi = f("Recurrence", &ioSOf, nil, &t10, ks, &e1YFi)
+var s3jhB = s(&i3jhB, &m3jhB, nil, kL, &e3jhB)
+var s44kv = f("member", &iKkXc, &mKkXc, nil, kT, &e44kv)
+var s6yTL = s(&i6yTL, nil, &t11, ks, &e6yTL)
+var sMBNn = s(&iMBNn, &mMBNn, nil, kL, &eMBNn)
+var scQel = f("member", &i6yTL, nil, &t10, ks, &ecQel)
+var sbcWs = s(&ibcWs, &mbcWs, nil, kL, &ebcWs)
+var sZc82 = f("member", &iwWTP, &mwWTP, nil, kT, &eZc82)
+var sGE6j = s(&iGE6j, &mGE6j, nil, kT, &eGE6j)
+var s08Oy = f("StartIndex", &pInteger, nil, nil, ki, &e08Oy)
+var sXBJg = f("EndIndex", &pInteger, nil, nil, ki, &eXBJg)
+var sF8OQ = f("Value", &ioSOf, nil, &t10, ks, &eF8OQ)
+var sXKx7 = f("QueryComponent", &ioSOf, nil, &t10, ks, &eXKx7)
+var sDE5z = s(&iDE5z, &mDE5z, nil, kL, &eDE5z)
+var sMYNT = f("member", &iGE6j, &mGE6j, nil, kT, &eMYNT)
+var szwaM = s(&izwaM, &mzwaM, nil, kT, &ezwaM)
+var sTIBt = f("StartIndex", &pInteger, nil, nil, ki, &eTIBt)
+var st0Xd = f("EndIndex", &pInteger, nil, nil, ki, &et0Xd)
+var sUOOB = f("Value", &ioSOf, nil, &t10, ks, &eUOOB)
+var sa7aQ = f("Number", &ioSOf, nil, &t10, ks, &ea7aQ)
+var som8q = f("Designator", &ioSOf, nil, &t10, ks, &eom8q)
+var sSsE4 = s(&iSsE4, &mSsE4, nil, kL, &eSsE4)
+var s5kB5 = f("member", &izwaM, &mzwaM, nil, kT, &e5kB5)
+var sY88v = s(&iY88v, &mY88v, nil, kT, &eY88v)
+var sduu9 = f("Title", &iwi4t, &mwi4t, nil, kL, &eduu9)
+var sg2as = f("Address", &iiMKb, &miMKb, nil, kT, &eg2as)
+var sqvIm = s(&iqvIm, &mqvIm, nil, kT, &eqvIm)
+var sRLGG = f("Value", &ioSOf, nil, &t10, ks, &eRLGG)
+var sv1QV = f("Language", &iVGBl, nil, nil, ks, &ev1QV)
+var sn7KG = f("Preferred", &iTLo5, nil, &t10, kz, &en7KG)
+var swi4t = s(&iwi4t, &mwi4t, nil, kL, &ewi4t)
+var sU9qE = f("member", &iqvIm, &mqvIm, nil, kT, &eU9qE)
+var s7ZQ0 = s(&i7ZQ0, &m7ZQ0, &t11, ke, &e7ZQ0)
+var sItag = f("DRIVE_THROUGH", &pUnit, nil, nil, kT, &eItag)
+var sW09b = s(&iW09b, &mW09b, nil, kL, &eW09b)
+var sDkXF = f("member", &i7ZQ0, &m7ZQ0, &t10, ke, &eDkXF)
+var sSpYx = s(&iSpYx, &mSpYx, &t11, ke, &eSpYx)
+var sDppY = f("COUNTRY", &pUnit, nil, nil, kT, &eDppY)
+var s3FuZ = f("REGION", &pUnit, nil, nil, kT, &e3FuZ)
+var sC59Y = f("SUB_REGION", &pUnit, nil, nil, kT, &eC59Y)
+var sCjZO = f("LOCALITY", &pUnit, nil, nil, kT, &eCjZO)
+var s9eMD = f("DISTRICT", &pUnit, nil, nil, kT, &e9eMD)
+var suWz7 = f("SUB_DISTRICT", &pUnit, nil, nil, kT, &euWz7)
+var saMG3 = f("POSTAL_CODE", &pUnit, nil, nil, kT, &eaMG3)
+var sHjMY = f("BLOCK", &pUnit, nil, nil, kT, &eHjMY)
+var sgaah = f("SUB_BLOCK", &pUnit, nil, nil, kT, &egaah)
+var sd8EI = f("INTERSECTION", &pUnit, nil, nil, kT, &ed8EI)
+var sgBkK = f("STREET", &pUnit, nil, nil, kT, &egBkK)
+var srGoN = f("POINT_OF_INTEREST", &pUnit, nil, nil, kT, &erGoN)
+var sVOf1 = f("POINT_ADDRESS", &pUnit, nil, nil, kT, &eVOf1)
+var sZQLU = f("INTERPOLATED_ADDRESS", &pUnit, nil, nil, kT, &eZQLU)
+var sw6HZ = f("SECONDARY_ADDRESS", &pUnit, nil, nil, kT, &ew6HZ)
+var sh3kn = f("INFERRED_SECONDARY_ADDRESS", &pUnit, nil, nil, kT, &eh3kn)
+var s6RL9 = s(&i6RL9, &m6RL9, &t11, kL, &e6RL9)
+var snFn1 = f("member", &pDouble, nil, nil, kx, &enFn1)
+var s0Pga = s(&i0Pga, &m0Pga, &t11, ke, &e0Pga)
+var sdIp0 = f("USPS", &pUnit, nil, nil, kT, &edIp0)
+var s13m7 = s(&i13m7, &m13m7, nil, kT, &e13m7)
+var sI0Xv = f("PostalCode", &ioSOf, nil, &t10, ks, &eI0Xv)
+var stgVH = f("PostalAuthority", &i0Pga, &m0Pga, &t10, ke, &etgVH)
+var sbPLf = f("PostalCodeType", &iAATA, &mAATA, &t10, ke, &ebPLf)
+var sDWWP = f("UspsZip", &ipn1B, &mpn1B, nil, kT, &eDWWP)
+var swPn2 = f("UspsZipPlus4", &i9kvp, &m9kvp, nil, kT, &ewPn2)
+var sApNr = s(&iApNr, &mApNr, nil, kL, &eApNr)
+var sMO3k = f("member", &i13m7, &m13m7, nil, kT, &eMO3k)
+var suWe6 = s(&iuWe6, &muWe6, nil, ke, &euWe6)
+var ssTb1 = f("MERGE_ALL_SPANNED_LOCALITIES", &pUnit, nil, nil, kT, &esTb1)
+var s7rDK = f("ENUMERATE_SPANNED_LOCALITIES", &pUnit, nil, nil, kT, &e7rDK)
+var s6irK = f("ENUMERATE_SPANNED_DISTRICTS", &pUnit, nil, nil, kT, &e6irK)
+var sAATA = s(&iAATA, &mAATA, &t11, ke, &eAATA)
+var sbytK = f("USPS_ZIP", &pUnit, nil, nil, kT, &ebytK)
+var stjQ1 = f("USPS_ZIP_PLUS_4", &pUnit, nil, nil, kT, &etjQ1)
+var svtub = s(&ivtub, &mvtub, nil, kT, &evtub)
+var sBg6l = f("RefinedTerm", &ioSOf, nil, &t10, ks, &eBg6l)
+var sXqgY = f("OriginalTerm", &ioSOf, nil, &t10, ks, &eXqgY)
+var sHoTs = f("StartIndex", &pInteger, nil, nil, ki, &eHoTs)
+var sTbri = f("EndIndex", &pInteger, nil, nil, ki, &eTbri)
+var s2NK2 = s(&i2NK2, &m2NK2, nil, kL, &e2NK2)
+var sKkTB = f("member", &ivtub, &mvtub, nil, kT, &eKkTB)
+var sVxzS = s(&iVxzS, &mVxzS, nil, ke, &eVxzS)
+var sVtOu = f("CATEGORY", &pUnit, nil, nil, kT, &eVtOu)
+var scPO8 = f("BUSINESS_CHAIN", &pUnit, nil, nil, kT, &ecPO8)
+var stSS7 = s(&itSS7, &mtSS7, &t11, ke, &etSS7)
+var sLrGr = f("FIRM", &pUnit, nil, nil, kT, &eLrGr)
+var sbvnQ = f("GENERAL", &pUnit, nil, nil, kT, &ebvnQ)
+var sdlTU = f("HIGH_RISE", &pUnit, nil, nil, kT, &edlTU)
+var sjscD = f("POST_OFFICE_BOX", &pUnit, nil, nil, kT, &ejscD)
+var s0X64 = f("RURAL", &pUnit, nil, nil, kT, &e0X64)
+var sK62S = f("STREET", &pUnit, nil, nil, kT, &eK62S)
+var sUWhT = s(&iUWhT, &mUWhT, nil, kT, &eUWhT)
+var sFjBw = f("Code", &ioSOf, nil, &t10, ks, &eFjBw)
+var sk4fI = f("Name", &ioSOf, nil, &t10, ks, &ek4fI)
+var slJh5 = s(&ilJh5, &mlJh5, nil, kT, &elJh5)
+var saix2 = f("Code", &i7P1E, &m7P1E, nil, kL, &eaix2)
+var sTnNl = f("Name", &i7P1E, &m7P1E, nil, kL, &eTnNl)
+var skYdQ = s(&ikYdQ, &mkYdQ, nil, kT, &ekYdQ)
+var sSfJj = f("PlaceId", &ioSOf, nil, &t10, ks, &eSfJj)
+var s9sf8 = f("PlaceType", &iSpYx, &mSpYx, &t10, ke, &e9sf8)
+var s1ENy = f("Title", &ioSOf, nil, &t10, ks, &e1ENy)
+var ssCzC = f("Address", &ighYo, &mghYo, nil, kT, &esCzC)
+var sCNhq = f("Position", &i6RL9, &m6RL9, &t10, kL, &eCNhq)
+var svVcd = f("AccessPoints", &i9bdV, &m9bdV, nil, kL, &evVcd)
+var s0IF1 = s(&i0IF1, &m0IF1, nil, kL, &e0IF1)
+var sVLwi = f("member", &ikYdQ, &mkYdQ, nil, kT, &eVLwi)
+var shUjL = s(&ihUjL, &mhUjL, nil, ke, &ehUjL)
+var sl9P8 = f("TIME_ZONE", &pUnit, nil, nil, kT, &el9P8)
+var shVW1 = f("ACCESS", &pUnit, nil, nil, kT, &ehVW1)
+var s3Qk5 = f("INTERSECTIONS", &pUnit, nil, nil, kT, &e3Qk5)
+var sxJhy = s(&ixJhy, &mxJhy, nil, kL, &exJhy)
+var sK3XN = f("member", &ihUjL, &mhUjL, nil, ke, &eK3XN)
+var sSc4y = s(&iSc4y, &mSc4y, nil, ke, &eSc4y)
+var sx6v0 = f("ADMINISTRATIVE", &pUnit, nil, nil, kT, &ex6v0)
+var stcd5 = s(&itcd5, &mtcd5, nil, kT, &etcd5)
+var sPK23 = f("IncludePlaceTypes", &i7eoP, &m7eoP, nil, kL, &ePK23)
+var sThCn = s(&iThCn, &mThCn, nil, ke, &eThCn)
+var s5SGM = f("LOCALITY", &pUnit, nil, nil, kT, &e5SGM)
+var sCl7m = f("INTERSECTION", &pUnit, nil, nil, kT, &eCl7m)
+var sZ1lR = f("STREET", &pUnit, nil, nil, kT, &eZ1lR)
+var seQX5 = f("POINT_ADDRESS", &pUnit, nil, nil, kT, &eeQX5)
+var sOxOW = f("INTERPOLATED_ADDRESS", &pUnit, nil, nil, kT, &eOxOW)
+var sAj3z = f("SECONDARY_ADDRESS", &pUnit, nil, nil, kT, &eAj3z)
+var sHcIx = f("POINT_OF_INTEREST", &pUnit, nil, nil, kT, &eHcIx)
+var s7eoP = s(&i7eoP, &m7eoP, nil, kL, &e7eoP)
+var swq0T = f("member", &iThCn, &mThCn, nil, ke, &ewq0T)
+var s8EuU = s(&i8EuU, &m8EuU, nil, ke, &e8EuU)
+var sMEz3 = f("SINGLE_USE", &pUnit, nil, nil, kT, &eMEz3)
+var spQW3 = f("STORAGE", &pUnit, nil, nil, kT, &epQW3)
+var sCfad = s(&iCfad, &mCfad, nil, kT, &eCfad)
+var sau17 = f("PlaceId", &ioSOf, nil, &t10, ks, &eau17)
+var sBco9 = f("PlaceType", &iSpYx, &mSpYx, &t10, ke, &eBco9)
+var sisTc = f("Title", &ioSOf, nil, &t10, ks, &eisTc)
+var smOFn = f("Address", &ighYo, &mghYo, nil, kT, &emOFn)
+var s7Czo = f("AddressNumberCorrected", &iTLo5, nil, &t10, kz, &e7Czo)
+var sHVbG = f("PostalCodeDetails", &iApNr, &mApNr, nil, kL, &eHVbG)
+var sDYbv = f("Position", &i6RL9, &m6RL9, &t10, kL, &eDYbv)
+var s91Oh = f("Distance", &iOyLT, nil, &t10, kl, &e91Oh)
+var sWCI1 = f("MapView", &i6u13, &m6u13, &t10, kL, &eWCI1)
+var s1zET = f("Categories", &iP3bt, &mP3bt, nil, kL, &e1zET)
+var sgYSL = f("FoodTypes", &iIGjG, &mIGjG, nil, kL, &egYSL)
+var s5lJm = f("AccessPoints", &i9bdV, &m9bdV, nil, kL, &e5lJm)
+var szIvC = f("TimeZone", &itT9R, &mtT9R, nil, kT, &ezIvC)
+var sgbEP = f("PoliticalView", &im3WX, nil, &t10, ks, &egbEP)
+var sgL2k = f("Intersections", &iEokv, &mEokv, nil, kL, &egL2k)
+var sGWLy = f("MainAddress", &ikYdQ, &mkYdQ, nil, kT, &eGWLy)
+var sEMz1 = f("EstimatedPointAddress", &iTLo5, nil, &t10, kz, &eEMz1)
+var saYbA = s(&iaYbA, &maYbA, nil, kL, &eaYbA)
+var sNMOM = f("member", &iCfad, &mCfad, nil, kT, &eNMOM)
+var s2gxO = s(&i2gxO, &m2gxO, nil, ke, &e2gxO)
+var sEwhB = f("TIME_ZONE", &pUnit, nil, nil, kT, &eEwhB)
+var sOamu = f("PHONEMES", &pUnit, nil, nil, kT, &eOamu)
+var sF7Ce = f("ACCESS", &pUnit, nil, nil, kT, &eF7Ce)
+var s2cLU = f("CONTACT", &pUnit, nil, nil, kT, &e2cLU)
+var soCEt = f("CROSS_REFERENCES", &pUnit, nil, nil, kT, &eoCEt)
+var sPP9d = s(&iPP9d, &mPP9d, nil, kL, &ePP9d)
+var s1dxJ = f("member", &i2gxO, &m2gxO, nil, ke, &e1dxJ)
+var swseJ = s(&iwseJ, &mwseJ, nil, kT, &ewseJ)
+var sBlgO = f("BoundingBox", &i6u13, &m6u13, &t10, kL, &eBlgO)
+var sYK2Q = f("IncludeCountries", &irvdj, &mrvdj, nil, kL, &eYK2Q)
+var s0tFU = f("IncludeCategories", &iMZaF, &mMZaF, nil, kL, &e0tFU)
+var sSQUh = f("ExcludeCategories", &iMZaF, &mMZaF, nil, kL, &eSQUh)
+var sHARd = f("IncludeBusinessChains", &iqzOw, &mqzOw, nil, kL, &eHARd)
+var smJV7 = f("ExcludeBusinessChains", &iqzOw, &mqzOw, nil, kL, &emJV7)
+var sxEG8 = f("IncludeFoodTypes", &icBea, &mcBea, nil, kL, &exEG8)
+var sPGEv = f("ExcludeFoodTypes", &icBea, &mcBea, nil, kL, &ePGEv)
+var scVmn = s(&icVmn, &mcVmn, nil, ke, &ecVmn)
+var s4mz3 = f("SINGLE_USE", &pUnit, nil, nil, kT, &e4mz3)
+var sjXZi = f("STORAGE", &pUnit, nil, nil, kT, &ejXZi)
+var s77uX = s(&i77uX, &m77uX, nil, kT, &e77uX)
+var sGLiP = f("PlaceId", &ioSOf, nil, &t10, ks, &eGLiP)
+var s1uvy = f("PlaceType", &iSpYx, &mSpYx, &t10, ke, &e1uvy)
+var s9Q7f = f("Title", &ioSOf, nil, &t10, ks, &e9Q7f)
+var szhFg = f("Address", &ighYo, &mghYo, nil, kT, &ezhFg)
+var sIhOc = f("AddressNumberCorrected", &iTLo5, nil, &t10, kz, &eIhOc)
+var s8wQd = f("Position", &i6RL9, &m6RL9, &t10, kL, &e8wQd)
+var s6P5l = f("Distance", &iOyLT, nil, &t10, kl, &e6P5l)
+var smPnE = f("MapView", &i6u13, &m6u13, &t10, kL, &emPnE)
+var swCy0 = f("Categories", &iP3bt, &mP3bt, nil, kL, &ewCy0)
+var sBElW = f("FoodTypes", &iIGjG, &mIGjG, nil, kL, &eBElW)
+var sOGbw = f("BusinessChains", &i6lvG, &m6lvG, nil, kL, &eOGbw)
+var sksTW = f("Contacts", &iS0ky, &mS0ky, nil, kT, &eksTW)
+var srZOW = f("OpeningHours", &ibcWs, &mbcWs, nil, kL, &erZOW)
+var s0AQy = f("AccessPoints", &i9bdV, &m9bdV, nil, kL, &e0AQy)
+var smuVi = f("AccessRestrictions", &iuPtg, &muPtg, nil, kL, &emuVi)
+var scVga = f("TimeZone", &itT9R, &mtT9R, nil, kT, &ecVga)
+var sZhxU = f("PoliticalView", &im3WX, nil, &t10, ks, &eZhxU)
+var sumuJ = f("Phonemes", &iY88v, &mY88v, nil, kT, &eumuJ)
+var sY24I = f("PlaceAttributes", &iW09b, &mW09b, nil, kL, &eY24I)
+var sbuxG = f("CrossReferences", &ik6hP, &mk6hP, nil, kL, &ebuxG)
+var sabJU = s(&iabJU, &mabJU, nil, kL, &eabJU)
+var sFLwe = f("member", &i77uX, &m77uX, nil, kT, &eFLwe)
+var s1N85 = s(&i1N85, &m1N85, nil, ke, &e1N85)
+var soqHB = f("TIME_ZONE", &pUnit, nil, nil, kT, &eoqHB)
+var sCdRZ = f("PHONEMES", &pUnit, nil, nil, kT, &eCdRZ)
+var sTsR3 = f("ACCESS", &pUnit, nil, nil, kT, &eTsR3)
+var sYclN = f("CONTACT", &pUnit, nil, nil, kT, &eYclN)
+var sllMi = f("CROSS_REFERENCES", &pUnit, nil, nil, kT, &ellMi)
+var sQiI7 = s(&iQiI7, &mQiI7, nil, kL, &eQiI7)
+var sazRg = f("member", &i1N85, &m1N85, nil, ke, &eazRg)
+var szTd9 = s(&izTd9, &mzTd9, nil, kT, &ezTd9)
+var sDYrN = f("BoundingBox", &i6u13, &m6u13, &t10, kL, &eDYrN)
+var sKoox = f("Circle", &ir5JA, &mr5JA, &t10, kT, &eKoox)
+var sp49c = f("IncludeCountries", &irvdj, &mrvdj, nil, kL, &ep49c)
+var s0jYQ = s(&i0jYQ, &m0jYQ, nil, ke, &e0jYQ)
+var sxWen = f("SINGLE_USE", &pUnit, nil, nil, kT, &exWen)
+var siEjN = f("STORAGE", &pUnit, nil, nil, kT, &eiEjN)
+var szHaZ = s(&izHaZ, &mzHaZ, nil, kT, &ezHaZ)
+var szZK3 = f("PlaceId", &ioSOf, nil, &t10, ks, &ezZK3)
+var s8PHr = f("PlaceType", &iSpYx, &mSpYx, &t10, ke, &e8PHr)
+var sc0I8 = f("Title", &ioSOf, nil, &t10, ks, &ec0I8)
+var srBVz = f("Address", &ighYo, &mghYo, nil, kT, &erBVz)
+var st2K6 = f("AddressNumberCorrected", &iTLo5, nil, &t10, kz, &et2K6)
+var sPkNC = f("Position", &i6RL9, &m6RL9, &t10, kL, &ePkNC)
+var sxPJL = f("Distance", &iOyLT, nil, &t10, kl, &exPJL)
+var sJgt8 = f("MapView", &i6u13, &m6u13, &t10, kL, &eJgt8)
+var sXUzF = f("Categories", &iP3bt, &mP3bt, nil, kL, &eXUzF)
+var suKJm = f("FoodTypes", &iIGjG, &mIGjG, nil, kL, &euKJm)
+var syl0Z = f("BusinessChains", &i6lvG, &m6lvG, nil, kL, &eyl0Z)
+var sVy5i = f("Contacts", &iS0ky, &mS0ky, nil, kT, &eVy5i)
+var sy040 = f("OpeningHours", &ibcWs, &mbcWs, nil, kL, &ey040)
+var sB7zv = f("AccessPoints", &i9bdV, &m9bdV, nil, kL, &eB7zv)
+var spU1r = f("AccessRestrictions", &iuPtg, &muPtg, nil, kL, &epU1r)
+var s5H05 = f("TimeZone", &itT9R, &mtT9R, nil, kT, &e5H05)
+var sV0XX = f("PoliticalView", &im3WX, nil, &t10, ks, &eV0XX)
+var sXhy5 = f("Phonemes", &iY88v, &mY88v, nil, kT, &eXhy5)
+var seTK4 = f("PlaceAttributes", &iW09b, &mW09b, nil, kL, &eeTK4)
+var sGdVb = f("CrossReferences", &ik6hP, &mk6hP, nil, kL, &eGdVb)
+var sYXYv = s(&iYXYv, &mYXYv, nil, kL, &eYXYv)
+var sDvXS = f("member", &izHaZ, &mzHaZ, nil, kT, &eDvXS)
+var sfTSZ = s(&ifTSZ, &mfTSZ, nil, ke, &efTSZ)
+var s4hg0 = f("CAR", &pUnit, nil, nil, kT, &e4hg0)
+var sdt2o = f("SCOOTER", &pUnit, nil, nil, kT, &edt2o)
+var sMNk6 = f("TRUCK", &pUnit, nil, nil, kT, &eMNk6)
+var s2HEE = s(&i2HEE, &m2HEE, nil, kT, &e2HEE)
+var s3vcu = f("Number", &ioSOf, nil, &t10, ks, &e3vcu)
+var sI5ND = f("Designator", &ioSOf, nil, &t10, ks, &eI5ND)
+var sC4kX = s(&iC4kX, &mC4kX, nil, kL, &eC4kX)
+var stD6e = f("member", &i2HEE, &m2HEE, nil, kT, &etD6e)
+var sdZOv = s(&idZOv, &mdZOv, nil, kT, &edZOv)
+var sQ2GH = f("Number", &iirEe, nil, nil, kx, &eQ2GH)
+var sVI4w = s(&iVI4w, &mVI4w, nil, kL, &eVI4w)
+var sHlLb = f("member", &idZOv, &mdZOv, nil, kT, &eHlLb)
+var sTLo5 = s(&iTLo5, nil, &t11, kz, &eTLo5)
+var soSOf = s(&ioSOf, nil, &t11, ks, &eoSOf)
+var sWDVj = s(&iWDVj, &mWDVj, nil, kT, &eWDVj)
+var saRLF = f("BaseName", &ioSOf, nil, &t10, ks, &eaRLF)
+var skMxp = f("Type", &ioSOf, nil, &t10, ks, &ekMxp)
+var sOT6W = f("TypePlacement", &i3ozw, &m3ozw, nil, ke, &eOT6W)
+var sncuI = f("TypeSeparator", &i9DL8, nil, nil, ks, &encuI)
+var sLcVE = f("Prefix", &ioSOf, nil, &t10, ks, &eLcVE)
+var sAvyE = f("Suffix", &ioSOf, nil, &t10, ks, &eAvyE)
+var s6bOD = f("Direction", &ioSOf, nil, &t10, ks, &e6bOD)
+var sMlhq = f("Language", &iVGBl, nil, nil, ks, &eMlhq)
+var sexZ3 = s(&iexZ3, &mexZ3, nil, kL, &eexZ3)
+var sjuht = f("member", &iWDVj, &mWDVj, nil, kT, &ejuht)
+var sS1Ln = s(&iS1Ln, &mS1Ln, nil, kT, &eS1Ln)
+var soSp1 = f("Code", &ioSOf, nil, &t10, ks, &eoSp1)
+var sZJz8 = f("Name", &ioSOf, nil, &t10, ks, &eZJz8)
+var sHRTy = s(&iHRTy, &mHRTy, nil, kT, &eHRTy)
+var sdfKn = f("Code", &i7P1E, &m7P1E, nil, kL, &edfKn)
+var sqDkm = f("Name", &i7P1E, &m7P1E, nil, kL, &eqDkm)
+var sYQRs = s(&iYQRs, &mYQRs, nil, ke, &eYQRs)
+var sUyDP = f("CORE", &pUnit, nil, nil, kT, &eUyDP)
+var sfFs3 = f("TIME_ZONE", &pUnit, nil, nil, kT, &efFs3)
+var sFdmJ = f("PHONEMES", &pUnit, nil, nil, kT, &eFdmJ)
+var sGvMd = f("ACCESS", &pUnit, nil, nil, kT, &eGvMd)
+var sIy77 = f("CROSS_REFERENCES", &pUnit, nil, nil, kT, &eIy77)
+var s70tc = s(&i70tc, &m70tc, nil, kL, &e70tc)
+var sfd5n = f("member", &iYQRs, &mYQRs, nil, ke, &efd5n)
+var s8cpI = s(&i8cpI, &m8cpI, nil, kT, &e8cpI)
+var sfOR9 = f("Label", &i7P1E, &m7P1E, nil, kL, &efOR9)
+var sVSmY = s(&iVSmY, &mVSmY, nil, kT, &eVSmY)
+var sZRL0 = f("BoundingBox", &i6u13, &m6u13, &t10, kL, &eZRL0)
+var stIdA = f("Circle", &ir5JA, &mr5JA, &t10, kT, &etIdA)
+var sx2m8 = f("IncludeCountries", &irvdj, &mrvdj, nil, kL, &ex2m8)
+var szeDC = s(&izeDC, &mzeDC, nil, kT, &ezeDC)
+var sisz4 = f("Title", &i7P1E, &m7P1E, nil, kL, &eisz4)
+var sPve9 = f("Address", &i8cpI, &m8cpI, nil, kT, &ePve9)
+var sv7rq = s(&iv7rq, &mv7rq, nil, ke, &ev7rq)
+var scrHt = f("SINGLE_USE", &pUnit, nil, nil, kT, &ecrHt)
+var s6Ryl = s(&i6Ryl, &m6Ryl, nil, kT, &e6Ryl)
+var sLAK4 = f("PlaceId", &ioSOf, nil, &t10, ks, &eLAK4)
+var sBhq5 = f("PlaceType", &iSpYx, &mSpYx, &t10, ke, &eBhq5)
+var s24Ww = f("Address", &ighYo, &mghYo, nil, kT, &e24Ww)
+var sJX68 = f("Position", &i6RL9, &m6RL9, &t10, kL, &eJX68)
+var ssI2h = f("Distance", &iOyLT, nil, &t10, kl, &esI2h)
+var s6Jyv = f("MapView", &i6u13, &m6u13, &t10, kL, &e6Jyv)
+var scXok = f("Categories", &iP3bt, &mP3bt, nil, kL, &ecXok)
+var sssv1 = f("FoodTypes", &iIGjG, &mIGjG, nil, kL, &essv1)
+var sdjsR = f("BusinessChains", &i6lvG, &m6lvG, nil, kL, &edjsR)
+var s24kF = f("AccessPoints", &i9bdV, &m9bdV, nil, kL, &e24kF)
+var strw2 = f("AccessRestrictions", &iuPtg, &muPtg, nil, kL, &etrw2)
+var sA6CY = f("TimeZone", &itT9R, &mtT9R, nil, kT, &eA6CY)
+var s7mSD = f("PoliticalView", &im3WX, nil, &t10, ks, &e7mSD)
+var sR0EC = f("Phonemes", &iY88v, &mY88v, nil, kT, &eR0EC)
+var sndo3 = f("PlaceAttributes", &iW09b, &mW09b, nil, kL, &endo3)
+var sRU6c = f("CrossReferences", &ik6hP, &mk6hP, nil, kL, &eRU6c)
+var sk6gA = s(&ik6gA, &mk6gA, nil, kT, &ek6gA)
+var sIggk = f("QueryId", &ioSOf, nil, &t10, ks, &eIggk)
+var s3A80 = f("QueryType", &iVxzS, &mVxzS, nil, ke, &e3A80)
+var s4g0M = s(&i4g0M, &m4g0M, nil, kT, &e4g0M)
+var sBfEG = f("Title", &ioSOf, nil, &t10, ks, &eBfEG)
+var sbHDG = f("SuggestResultItemType", &iwGBO, &mwGBO, nil, ke, &ebHDG)
+var sEVii = f("Place", &i6Ryl, &m6Ryl, nil, kT, &eEVii)
+var ssL3S = f("Query", &ik6gA, &mk6gA, nil, kT, &esL3S)
+var sdE8I = f("Highlights", &izeDC, &mzeDC, nil, kT, &edE8I)
+var sAfdm = s(&iAfdm, &mAfdm, nil, kL, &eAfdm)
+var sWFa7 = f("member", &i4g0M, &m4g0M, nil, kT, &eWFa7)
+var swGBO = s(&iwGBO, &mwGBO, nil, ke, &ewGBO)
+var sEJBq = f("PLACE", &pUnit, nil, nil, kT, &eEJBq)
+var sjTWK = f("QUERY", &pUnit, nil, nil, kT, &ejTWK)
+var siqdA = s(&iiqdA, &miqdA, nil, ke, &eiqdA)
+var shDf5 = f("CAR", &pUnit, nil, nil, kT, &ehDf5)
+var sO5xQ = f("SCOOTER", &pUnit, nil, nil, kT, &eO5xQ)
+var s4guQ = f("TRUCK", &pUnit, nil, nil, kT, &e4guQ)
+var sOkKV = s(&iOkKV, &mOkKV, &t13, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, &t9, ks, &emGb8)
+var stT9R = s(&itT9R, &mtT9R, nil, kT, &etT9R)
+var swoYF = f("Name", &ioSOf, nil, &t10, ks, &ewoYF)
+var sLV5G = f("Offset", &ioSOf, nil, &t10, ks, &eLV5G)
+var sGSH2 = f("OffsetSeconds", &igRCF, nil, &t10, kl, &eGSH2)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var smug3 = s(&imug3, &mmug3, nil, kT, &emug3)
+var sb27G = f("Locality", &iGYYb, &mGYYb, nil, kL, &eb27G)
+var siG3e = f("Region", &iGYYb, &mGYYb, nil, kL, &eiG3e)
+var so8o3 = f("District", &iGYYb, &mGYYb, nil, kL, &eo8o3)
+var sr7Tc = f("SubRegion", &iGYYb, &mGYYb, nil, kL, &er7Tc)
+var shVOE = s(&ihVOE, &mhVOE, nil, kT, &ehVOE)
+var s1fkK = f("Value", &ioSOf, nil, &t10, ks, &e1fkK)
+var sxpHL = f("Language", &iVGBl, nil, nil, ks, &expHL)
+var sEiyC = f("Type", &iOeqR, &mOeqR, nil, ke, &eEiyC)
+var swyMf = f("Primary", &iTLo5, nil, &t10, kz, &ewyMf)
+var sHQwc = f("Transliterated", &iTLo5, nil, &t10, kz, &eHQwc)
+var skz1P = s(&ikz1P, &mkz1P, nil, kL, &ekz1P)
+var sERyK = f("member", &ihVOE, &mhVOE, nil, kT, &eERyK)
+var sOeqR = s(&iOeqR, &mOeqR, nil, ke, &eOeqR)
+var sH6VX = f("ABBREVIATION", &pUnit, nil, nil, kT, &eH6VX)
+var sToaV = f("AREA_CODE", &pUnit, nil, nil, kT, &eToaV)
+var snsOM = f("BASE_NAME", &pUnit, nil, nil, kT, &ensOM)
+var su8MV = f("EXONYM", &pUnit, nil, nil, kT, &eu8MV)
+var sx9FJ = f("SHORTENED", &pUnit, nil, nil, kT, &ex9FJ)
+var sqw0Z = f("SYNONYM", &pUnit, nil, nil, kT, &eqw0Z)
+var s3ozw = s(&i3ozw, &m3ozw, nil, ke, &e3ozw)
+var su2WI = f("BEFORE_BASE_NAME", &pUnit, nil, nil, kT, &eu2WI)
+var sYmnE = f("AFTER_BASE_NAME", &pUnit, nil, nil, kT, &eYmnE)
+var s9DL8 = s(&i9DL8, nil, nil, ks, &e9DL8)
+var spn1B = s(&ipn1B, &mpn1B, nil, kT, &epn1B)
+var sZ1tz = f("ZipClassificationCode", &i3xbt, &m3xbt, &t10, ke, &eZ1tz)
+var s9kvp = s(&i9kvp, &m9kvp, nil, kT, &e9kvp)
+var sfeyc = f("RecordTypeCode", &itSS7, &mtSS7, &t10, ke, &efeyc)
+var sOfYK = s(&iOfYK, &mOfYK, &t14, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, &t9, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, &t15, ke, &eD5fK)
+var sxS1L = f("FieldList", &iin10, &min10, &t16, kL, &exS1L)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &pString, nil, &t17, ks, &eOabi)
+var sDjRF = f("Message", &pString, nil, &t9, ks, &eDjRF)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s3UV2 = f("MISSING", &pUnit, nil, nil, kT, &e3UV2)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sCdMc = f("UNKNOWN_FIELD", &pUnit, nil, nil, kT, &eCdMc)
+var s3xbt = s(&i3xbt, &m3xbt, &t11, ke, &e3xbt)
+var s6qDs = f("MILITARY", &pUnit, nil, nil, kT, &e6qDs)
+var sGdzX = f("POST_OFFICE_BOXES", &pUnit, nil, nil, kT, &eGdzX)
+var s13IW = f("UNIQUE", &pUnit, nil, nil, kT, &e13IW)
+var sfdB1 = s(&ifdB1, &mfdB1, nil, kT, &efdB1)
+var s13Cc = f("QueryText", &ioSOf, nil, &t10, ks, &e13Cc)
+var sgbT5 = f("MaxResults", &pInteger, nil, nil, ki, &egbT5)
+var sJMW1 = f("BiasPosition", &i6RL9, &m6RL9, &t10, kL, &eJMW1)
+var sUVZt = f("Filter", &ihjq8, &mhjq8, nil, kT, &eUVZt)
+var s8fgi = f("PostalCodeMode", &iuWe6, &muWe6, nil, ke, &e8fgi)
+var sNthJ = f("AdditionalFeatures", &i77zO, &m77zO, nil, kL, &eNthJ)
+var sRQNY = f("Language", &iVGBl, nil, nil, ks, &eRQNY)
+var sesiT = f("PoliticalView", &iMJqC, nil, &t10, ks, &eesiT)
+var s8tiD = f("IntendedUse", &iHIDk, &mHIDk, nil, ke, &e8tiD)
+var sEttc = f("Key", &ifvLd, nil, &t18, ks, &eEttc)
+var sJtma = s(&iJtma, &mJtma, nil, kT, &eJtma)
+var sPp6G = f("PricingBucket", &pString, nil, &t19, ks, &ePp6G)
+var sceNc = f("ResultItems", &iVNNI, &mVNNI, nil, kL, &eceNc)
+var sxiBc = s(&ixiBc, &mxiBc, nil, kT, &exiBc)
+var sNkYI = f("QueryText", &ioSOf, nil, &t10, ks, &eNkYI)
+var sdIcC = f("QueryComponents", &iWTVX, &mWTVX, nil, kT, &edIcC)
+var sHf9H = f("MaxResults", &pInteger, nil, nil, ki, &eHf9H)
+var seEhP = f("BiasPosition", &i6RL9, &m6RL9, &t10, kL, &eeEhP)
+var s1DGa = f("Filter", &irOaS, &mrOaS, nil, kT, &e1DGa)
+var smEGc = f("AdditionalFeatures", &ifktv, &mfktv, nil, kL, &emEGc)
+var s8UXL = f("Language", &iVGBl, nil, nil, ks, &e8UXL)
+var sAv4l = f("PoliticalView", &iMJqC, nil, &t10, ks, &eAv4l)
+var s7QeR = f("IntendedUse", &iIm80, &mIm80, nil, ke, &e7QeR)
+var symuG = f("Key", &ifvLd, nil, &t18, ks, &eymuG)
+var s1zlE = f("PostalCodeMode", &iuWe6, &muWe6, nil, ke, &e1zlE)
+var sz7bz = f("AddressTranslations", &i5eYt, &m5eYt, nil, kL, &ez7bz)
+var sZ4zE = f("AddressNamesMode", &iBcLR, &mBcLR, nil, ke, &eZ4zE)
+var srx9F = s(&irx9F, &mrx9F, nil, kT, &erx9F)
+var s5eWE = f("PricingBucket", &pString, nil, &t19, ks, &e5eWE)
+var ssK1h = f("ResultItems", &iTpvx, &mTpvx, nil, kL, &esK1h)
+var s36R4 = s(&i36R4, &m36R4, nil, kT, &e36R4)
+var sElvs = f("PlaceId", &ioSOf, nil, &t20, ks, &eElvs)
+var sxjYt = f("AdditionalFeatures", &iqxav, &mqxav, &t21, kL, &exjYt)
+var s3qQ6 = f("Language", &iVGBl, nil, &t22, ks, &e3qQ6)
+var sK6C0 = f("PoliticalView", &iMJqC, nil, &t23, ks, &eK6C0)
+var sZnep = f("IntendedUse", &ijfeR, &mjfeR, &t24, ke, &eZnep)
+var sdNnK = f("Key", &ifvLd, nil, &t18, ks, &edNnK)
+var swRL5 = f("AddressNamesMode", &iI7VB, &mI7VB, &t25, ke, &ewRL5)
+var swMvj = s(&iwMvj, &mwMvj, nil, kT, &ewMvj)
+var sWguW = f("PlaceId", &ioSOf, nil, &t10, ks, &eWguW)
+var sIi2M = f("PlaceType", &iSpYx, &mSpYx, &t10, ke, &eIi2M)
+var snbwA = f("Title", &ioSOf, nil, &t10, ks, &enbwA)
+var sYXSd = f("PricingBucket", &pString, nil, &t19, ks, &eYXSd)
+var sOABs = f("Address", &ighYo, &mghYo, nil, kT, &eOABs)
+var sudxj = f("AddressNumberCorrected", &iTLo5, nil, &t10, kz, &eudxj)
+var stn1X = f("PostalCodeDetails", &iApNr, &mApNr, nil, kL, &etn1X)
+var snSvH = f("Position", &i6RL9, &m6RL9, &t10, kL, &enSvH)
+var s2xpt = f("MapView", &i6u13, &m6u13, &t10, kL, &e2xpt)
+var suNHS = f("Categories", &iP3bt, &mP3bt, nil, kL, &euNHS)
+var swQDU = f("FoodTypes", &iIGjG, &mIGjG, nil, kL, &ewQDU)
+var s2qxw = f("BusinessChains", &i6lvG, &m6lvG, nil, kL, &e2qxw)
+var sPFeM = f("Contacts", &iS0ky, &mS0ky, nil, kT, &ePFeM)
+var sfwLh = f("OpeningHours", &ibcWs, &mbcWs, nil, kL, &efwLh)
+var sPENl = f("AccessPoints", &i9bdV, &m9bdV, nil, kL, &ePENl)
+var s0t93 = f("AccessRestrictions", &iuPtg, &muPtg, nil, kL, &e0t93)
+var sMQHp = f("TimeZone", &itT9R, &mtT9R, nil, kT, &eMQHp)
+var sJsd8 = f("PoliticalView", &im3WX, nil, &t10, ks, &eJsd8)
+var sOPNZ = f("Phonemes", &iY88v, &mY88v, nil, kT, &eOPNZ)
+var sM4cV = f("MainAddress", &ikYdQ, &mkYdQ, nil, kT, &eM4cV)
+var sozE7 = f("SecondaryAddresses", &i0IF1, &m0IF1, nil, kL, &eozE7)
+var scETe = f("PlaceAttributes", &iW09b, &mW09b, nil, kL, &ecETe)
+var s6UrL = f("EstimatedPointAddress", &iTLo5, nil, &t10, kz, &e6UrL)
+var sKXKj = f("CrossReferences", &ik6hP, &mk6hP, nil, kL, &eKXKj)
+var sy5hN = s(&iy5hN, &my5hN, nil, kT, &ey5hN)
+var sEYih = f("QueryPosition", &i6RL9, &m6RL9, &t10, kL, &eEYih)
+var srsQt = f("QueryRadius", &iOyLT, nil, &t10, kl, &ersQt)
+var sU2nI = f("MaxResults", &pInteger, nil, nil, ki, &eU2nI)
+var syoAw = f("Filter", &itcd5, &mtcd5, nil, kT, &eyoAw)
+var s1Vu9 = f("AdditionalFeatures", &ixJhy, &mxJhy, nil, kL, &e1Vu9)
+var szsLe = f("Language", &iVGBl, nil, nil, ks, &ezsLe)
+var snadw = f("PoliticalView", &iMJqC, nil, &t10, ks, &enadw)
+var sGOly = f("IntendedUse", &i8EuU, &m8EuU, nil, ke, &eGOly)
+var s2qlL = f("Key", &ifvLd, nil, &t18, ks, &e2qlL)
+var s1Dk5 = f("Heading", &i9DMT, nil, &t10, kx, &e1Dk5)
+var sKefM = f("AddressNamesMode", &iSc4y, &mSc4y, nil, ke, &eKefM)
+var shZRf = s(&ihZRf, &mhZRf, nil, kT, &ehZRf)
+var s5SPg = f("PricingBucket", &pString, nil, &t19, ks, &e5SPg)
+var s6WU5 = f("ResultItems", &iaYbA, &maYbA, nil, kL, &e6WU5)
+var sj6Ed = s(&ij6Ed, &mj6Ed, nil, kT, &ej6Ed)
+var sCmPX = f("QueryPosition", &i6RL9, &m6RL9, &t10, kL, &eCmPX)
+var siuLx = f("QueryRadius", &iOyLT, nil, &t10, kl, &eiuLx)
+var sV0Qt = f("MaxResults", &pInteger, nil, nil, ki, &eV0Qt)
+var sRe4r = f("Filter", &iwseJ, &mwseJ, nil, kT, &eRe4r)
+var sXEHI = f("AdditionalFeatures", &iPP9d, &mPP9d, nil, kL, &eXEHI)
+var svX3K = f("Language", &iVGBl, nil, nil, ks, &evX3K)
+var sgJp5 = f("PoliticalView", &iMJqC, nil, &t10, ks, &egJp5)
+var sQepz = f("IntendedUse", &icVmn, &mcVmn, nil, ke, &eQepz)
+var srNcH = f("NextToken", &iu3R1, nil, nil, ks, &erNcH)
+var st4fn = f("Key", &ifvLd, nil, &t18, ks, &et4fn)
+var spB9M = s(&ipB9M, &mpB9M, nil, kT, &epB9M)
+var smUz8 = f("PricingBucket", &pString, nil, &t19, ks, &emUz8)
+var sTtzl = f("ResultItems", &iabJU, &mabJU, nil, kL, &eTtzl)
+var sVPqa = f("NextToken", &iu3R1, nil, nil, ks, &eVPqa)
+var sOhVD = s(&iOhVD, &mOhVD, nil, kT, &eOhVD)
+var sCHdd = f("QueryText", &ioSOf, nil, &t10, ks, &eCHdd)
+var sKGDA = f("QueryId", &ioSOf, nil, &t10, ks, &eKGDA)
+var svhUp = f("MaxResults", &pInteger, nil, nil, ki, &evhUp)
+var s58up = f("BiasPosition", &i6RL9, &m6RL9, &t10, kL, &e58up)
+var sluC2 = f("Filter", &izTd9, &mzTd9, nil, kT, &eluC2)
+var sIoOs = f("AdditionalFeatures", &iQiI7, &mQiI7, nil, kL, &eIoOs)
+var sUwKQ = f("Language", &iVGBl, nil, nil, ks, &eUwKQ)
+var sVIaU = f("PoliticalView", &iMJqC, nil, &t10, ks, &eVIaU)
+var sDFIf = f("IntendedUse", &i0jYQ, &m0jYQ, nil, ke, &eDFIf)
+var sbbCH = f("NextToken", &iu3R1, nil, nil, ks, &ebbCH)
+var swNCH = f("TravelMode", &ifTSZ, &mfTSZ, nil, ke, &ewNCH)
+var ssP9I = f("Key", &ifvLd, nil, &t18, ks, &esP9I)
+var stYEG = s(&itYEG, &mtYEG, nil, kT, &etYEG)
+var sEBOL = f("PricingBucket", &pString, nil, &t19, ks, &eEBOL)
+var sWtu4 = f("ResultItems", &iYXYv, &mYXYv, nil, kL, &eWtu4)
+var sGBzF = f("NextToken", &iu3R1, nil, nil, ks, &eGBzF)
+var sFYY8 = s(&iFYY8, &mFYY8, nil, kT, &eFYY8)
+var sO8w1 = f("QueryText", &ioSOf, nil, &t10, ks, &eO8w1)
+var sVLx1 = f("MaxResults", &pInteger, nil, nil, ki, &eVLx1)
+var szs8r = f("MaxQueryRefinements", &pInteger, nil, nil, ki, &ezs8r)
+var sAyyi = f("BiasPosition", &i6RL9, &m6RL9, &t10, kL, &eAyyi)
+var sXi4c = f("Filter", &iVSmY, &mVSmY, nil, kT, &eXi4c)
+var sBmur = f("AdditionalFeatures", &i70tc, &m70tc, nil, kL, &eBmur)
+var s1nTQ = f("Language", &iVGBl, nil, nil, ks, &e1nTQ)
+var sswFG = f("PoliticalView", &iMJqC, nil, &t10, ks, &eswFG)
+var snLaE = f("IntendedUse", &iv7rq, &mv7rq, nil, ke, &enLaE)
+var sdLHh = f("TravelMode", &iiqdA, &miqdA, nil, ke, &edLHh)
+var sbVv0 = f("Key", &ifvLd, nil, &t18, ks, &ebVv0)
+var s8Vsq = s(&i8Vsq, &m8Vsq, nil, kT, &e8Vsq)
+var s8Mbz = f("PricingBucket", &pString, nil, &t19, ks, &e8Mbz)
+var saHui = f("ResultItems", &iAfdm, &mAfdm, nil, kL, &eaHui)
+var s0T7t = f("QueryRefinements", &i2NK2, &m2NK2, nil, kL, &e0T7t)
+
+var Autocomplete = &smoY3
+
+var Geocode = &sVhnE
+
+var GetPlace = &sOSep
+
+var ReverseGeocode = &si0BA
+
+var SearchNearby = &seLi9
+
+var SearchText = &sPbiE
+
+var Suggest = &sx7Ss
+
+var _PlacesService = &sZ1QL
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AccessPoint = &sZGYf
+var AccessPoint_Position = &sPgkw
+var AccessPoint_Type = &sj9Nu
+var AccessPoint_Primary = &sSxVZ
+var AccessPoint_Label = &st8nW
+
+var _AccessPointList = &s9bdV
+var _AccessPointList_member = &skwJR
+
+var AccessPointType = &sN5XM
+var AccessPointType_DELIVERY = &s8uJg
+var AccessPointType_EMERGENCY = &sld0D
+var AccessPointType_ENTRANCE = &sgX1p
+var AccessPointType_LOADING = &sztPz
+var AccessPointType_OTHER = &sDlyi
+var AccessPointType_PARKING = &sNpPH
+var AccessPointType_TAXI = &sadQh
+
+var AccessRestriction = &s492B
+var AccessRestriction_Restricted = &sKnkD
+var AccessRestriction_Categories = &sThRG
+
+var _AccessRestrictionList = &suPtg
+var _AccessRestrictionList_member = &sAeJx
+
+var Address = &sghYo
+var Address_Label = &s0kon
+var Address_Country = &sBqtt
+var Address_Region = &s2VeD
+var Address_SubRegion = &sVwSI
+var Address_Locality = &sLyn8
+var Address_District = &sSuOr
+var Address_SubDistrict = &s17u1
+var Address_PostalCode = &shim8
+var Address_Block = &sZZ6b
+var Address_SubBlock = &sDvxb
+var Address_Intersection = &s5bGn
+var Address_Street = &sQDCZ
+var Address_StreetComponents = &siVU9
+var Address_AddressNumber = &sznFs
+var Address_Building = &stECS
+var Address_SecondaryAddressComponents = &sdAqo
+
+var AddressComponentMatchScores = &szumq
+var AddressComponentMatchScores_Country = &s7h6X
+var AddressComponentMatchScores_Region = &suxXb
+var AddressComponentMatchScores_SubRegion = &sSaG2
+var AddressComponentMatchScores_Locality = &saDjt
+var AddressComponentMatchScores_District = &s3UdJ
+var AddressComponentMatchScores_SubDistrict = &sibAn
+var AddressComponentMatchScores_PostalCode = &sIuD9
+var AddressComponentMatchScores_Block = &suGep
+var AddressComponentMatchScores_SubBlock = &soVBU
+var AddressComponentMatchScores_Intersection = &sI7b5
+var AddressComponentMatchScores_AddressNumber = &soC6h
+var AddressComponentMatchScores_Building = &sGYfJ
+var AddressComponentMatchScores_SecondaryAddressComponents = &sgM1K
+
+var AddressComponentPhonemes = &siMKb
+var AddressComponentPhonemes_Country = &s7vjE
+var AddressComponentPhonemes_Region = &sCiyz
+var AddressComponentPhonemes_SubRegion = &sIkM7
+var AddressComponentPhonemes_Locality = &sneiH
+var AddressComponentPhonemes_District = &sNvd9
+var AddressComponentPhonemes_SubDistrict = &sDLIw
+var AddressComponentPhonemes_Block = &s3or7
+var AddressComponentPhonemes_SubBlock = &sVPzh
+var AddressComponentPhonemes_Street = &s3Kpz
+
+var AddressTranslationComponent = &s3Jqs
+var AddressTranslationComponent_DISTRICT = &spWAp
+var AddressTranslationComponent_LOCALITY = &sfa8V
+var AddressTranslationComponent_REGION = &snoP2
+var AddressTranslationComponent_SUB_REGION = &s6WPn
+
+var _AddressTranslationComponentList = &s5eYt
+var _AddressTranslationComponentList_member = &swDhO
+
+var AdminNames = &slFqG
+var AdminNames_Names = &satyV
+var AdminNames_Preference = &sZ1LL
+
+var _AdminNamesList = &sGYYb
+var _AdminNamesList_member = &sCY3e
+
+var AdminNamesPreference = &skxtN
+var AdminNamesPreference_ALTERNATIVE = &sgAR1
+var AdminNamesPreference_PRIMARY = &spmcx
+
+var _ApiKey = &sfvLd
+
+var AutocompleteAdditionalFeature = &sk5Y2
+var AutocompleteAdditionalFeature_CORE = &sw7E6
+
+var _AutocompleteAdditionalFeatureList = &s77zO
+var _AutocompleteAdditionalFeatureList_member = &sMwSe
+
+var AutocompleteAddressHighlights = &sGYMc
+var AutocompleteAddressHighlights_Label = &sOzIS
+var AutocompleteAddressHighlights_Country = &sekeS
+var AutocompleteAddressHighlights_Region = &sqe1C
+var AutocompleteAddressHighlights_SubRegion = &sLFBU
+var AutocompleteAddressHighlights_Locality = &sHnsU
+var AutocompleteAddressHighlights_District = &s4sY3
+var AutocompleteAddressHighlights_SubDistrict = &sLlQc
+var AutocompleteAddressHighlights_Street = &s3wQn
+var AutocompleteAddressHighlights_Block = &szQ2U
+var AutocompleteAddressHighlights_SubBlock = &scY09
+var AutocompleteAddressHighlights_Intersection = &smYEn
+var AutocompleteAddressHighlights_PostalCode = &scT8H
+var AutocompleteAddressHighlights_AddressNumber = &smeY9
+var AutocompleteAddressHighlights_Building = &sBgcl
+
+var AutocompleteFilter = &shjq8
+var AutocompleteFilter_BoundingBox = &s6PY4
+var AutocompleteFilter_Circle = &sZJbC
+var AutocompleteFilter_IncludeCountries = &s60GQ
+var AutocompleteFilter_IncludePlaceTypes = &saigH
+
+var AutocompleteFilterPlaceType = &sFZN2
+var AutocompleteFilterPlaceType_LOCALITY = &stGZ1
+var AutocompleteFilterPlaceType_POSTAL_CODE = &shbrV
+var AutocompleteFilterPlaceType_STREET = &sh87O
+var AutocompleteFilterPlaceType_INTERSECTION = &sKp6G
+var AutocompleteFilterPlaceType_POINT_ADDRESS = &sYdFL
+var AutocompleteFilterPlaceType_INTERPOLATED_ADDRESS = &sXZLx
+var AutocompleteFilterPlaceType_COUNTRY = &sjuc6
+var AutocompleteFilterPlaceType_REGION = &sv4fE
+
+var _AutocompleteFilterPlaceTypeList = &sl0lx
+var _AutocompleteFilterPlaceTypeList_member = &sEuil
+
+var AutocompleteHighlights = &sRCot
+var AutocompleteHighlights_Title = &s3DgG
+var AutocompleteHighlights_Address = &sK0Gz
+
+var AutocompleteIntendedUse = &sHIDk
+var AutocompleteIntendedUse_SINGLE_USE = &s3tXm
+
+var AutocompleteResultItem = &sRV8M
+var AutocompleteResultItem_PlaceId = &s3mi2
+var AutocompleteResultItem_PlaceType = &sOKd1
+var AutocompleteResultItem_Title = &snL55
+var AutocompleteResultItem_Address = &s7kgq
+var AutocompleteResultItem_Distance = &shzPj
+var AutocompleteResultItem_Language = &sDO5k
+var AutocompleteResultItem_PoliticalView = &sCWJb
+var AutocompleteResultItem_Highlights = &s2il9
+var AutocompleteResultItem_EstimatedPointAddress = &sdRhz
+
+var _AutocompleteResultItemList = &sVNNI
+var _AutocompleteResultItemList_member = &srI9I
+
+var _BoundingBox = &s6u13
+var _BoundingBox_member = &s2GHO
+
+var BusinessChain = &sf4OA
+var BusinessChain_Name = &sPJy6
+var BusinessChain_Id = &sB41p
+
+var _BusinessChainList = &s6lvG
+var _BusinessChainList_member = &sPjMp
+
+var Category = &sqIEM
+var Category_Id = &sF8Ms
+var Category_Name = &sFQER
+var Category_LocalizedName = &sH5q7
+var Category_Primary = &swHm2
+
+var _CategoryList = &sP3bt
+var _CategoryList_member = &sLT8J
+
+var ComponentMatchScores = &sUltQ
+var ComponentMatchScores_Title = &s2TMp
+var ComponentMatchScores_Address = &s27KZ
+
+var ContactDetails = &shNLp
+var ContactDetails_Label = &swUGx
+var ContactDetails_Value = &so95P
+var ContactDetails_Categories = &smuUj
+
+var _ContactDetailsList = &s2jSK
+var _ContactDetailsList_member = &sI8GS
+
+var Contacts = &sS0ky
+var Contacts_Phones = &sIS4v
+var Contacts_Faxes = &skZCn
+var Contacts_Websites = &s6sXH
+var Contacts_Emails = &sa9Ge
+
+var Country = &s0Wwx
+var Country_Code2 = &skGlJ
+var Country_Code3 = &sSyOP
+var Country_Name = &sROr2
+
+var _CountryCode = &sMJqC
+
+var _CountryCode2 = &s2Ym5
+
+var _CountryCode3 = &sm3WX
+
+var _CountryCodeList = &srvdj
+var _CountryCodeList_member = &scqDM
+
+var CountryHighlights = &swFq8
+var CountryHighlights_Code = &s7oov
+var CountryHighlights_Name = &si9FZ
+
+var CrossReference = &sbKdy
+var CrossReference_Source = &sdjX1
+var CrossReference_SourcePlaceId = &sXzGq
+var CrossReference_SourceCategories = &sOHAs
+
+var _CrossReferenceList = &sk6hP
+var _CrossReferenceList_member = &s9f6I
+
+var _DistanceMeters = &sOyLT
+
+var _DurationSeconds = &sgRCF
+
+var _FilterBusinessChainList = &sqzOw
+var _FilterBusinessChainList_member = &sAYUm
+
+var _FilterCategoryList = &sMZaF
+var _FilterCategoryList_member = &sbE3U
+
+var FilterCircle = &sr5JA
+var FilterCircle_Center = &syDod
+var FilterCircle_Radius = &sBjTP
+
+var _FilterFoodTypeList = &scBea
+var _FilterFoodTypeList_member = &sDyM5
+
+var FoodType = &s97JC
+var FoodType_LocalizedName = &sbIu1
+var FoodType_Id = &sDPwq
+var FoodType_Primary = &se72j
+
+var _FoodTypeList = &sIGjG
+var _FoodTypeList_member = &szbhO
+
+var GeocodeAdditionalFeature = &sMSZm
+var GeocodeAdditionalFeature_TIME_ZONE = &s6UmN
+var GeocodeAdditionalFeature_ACCESS = &sRn2B
+var GeocodeAdditionalFeature_SECONDARY_ADDRESSES = &s9gYI
+var GeocodeAdditionalFeature_INTERSECTIONS = &skMfd
+
+var _GeocodeAdditionalFeatureList = &sfktv
+var _GeocodeAdditionalFeatureList_member = &sUZ3j
+
+var GeocodeAddressNamesMode = &sBcLR
+var GeocodeAddressNamesMode_MATCHED = &syfSF
+var GeocodeAddressNamesMode_ADMINISTRATIVE = &siVkH
+
+var GeocodeFilter = &srOaS
+var GeocodeFilter_IncludeCountries = &so6lh
+var GeocodeFilter_IncludePlaceTypes = &sZ9qq
+
+var GeocodeFilterPlaceType = &sxqQB
+var GeocodeFilterPlaceType_LOCALITY = &s69Hm
+var GeocodeFilterPlaceType_POSTAL_CODE = &sPenr
+var GeocodeFilterPlaceType_INTERSECTION = &s64za
+var GeocodeFilterPlaceType_STREET = &s8Gx7
+var GeocodeFilterPlaceType_POINT_ADDRESS = &sDvcp
+var GeocodeFilterPlaceType_INTERPOLATED_ADDRESS = &s6qYz
+var GeocodeFilterPlaceType_SECONDARY_ADDRESS = &s7noc
+var GeocodeFilterPlaceType_POINT_OF_INTEREST = &s0Ra3
+var GeocodeFilterPlaceType_COUNTRY = &sjy3l
+var GeocodeFilterPlaceType_REGION = &s9eNd
+
+var _GeocodeFilterPlaceTypeList = &sdKB7
+var _GeocodeFilterPlaceTypeList_member = &sC1qp
+
+var GeocodeIntendedUse = &sIm80
+var GeocodeIntendedUse_SINGLE_USE = &sqvlj
+var GeocodeIntendedUse_STORAGE = &sxUI3
+
+var GeocodeParsedQuery = &scz5Q
+var GeocodeParsedQuery_Title = &spjR8
+var GeocodeParsedQuery_Address = &sSwfp
+
+var GeocodeParsedQueryAddressComponents = &s8L5F
+var GeocodeParsedQueryAddressComponents_Country = &sTeZU
+var GeocodeParsedQueryAddressComponents_Region = &sBO1Z
+var GeocodeParsedQueryAddressComponents_SubRegion = &sGZlG
+var GeocodeParsedQueryAddressComponents_Locality = &slRa3
+var GeocodeParsedQueryAddressComponents_District = &seo4L
+var GeocodeParsedQueryAddressComponents_SubDistrict = &sq6X5
+var GeocodeParsedQueryAddressComponents_PostalCode = &sOPdi
+var GeocodeParsedQueryAddressComponents_Block = &sjj9o
+var GeocodeParsedQueryAddressComponents_SubBlock = &suPUi
+var GeocodeParsedQueryAddressComponents_Street = &s6qfz
+var GeocodeParsedQueryAddressComponents_AddressNumber = &sfI1E
+var GeocodeParsedQueryAddressComponents_Building = &ssMYw
+var GeocodeParsedQueryAddressComponents_SecondaryAddressComponents = &sOndC
+var GeocodeParsedQueryAddressComponents_OtherComponents = &sPSBN
+
+var GeocodeQueryComponents = &sWTVX
+var GeocodeQueryComponents_Country = &syjwp
+var GeocodeQueryComponents_Region = &s9Du7
+var GeocodeQueryComponents_SubRegion = &s5hbV
+var GeocodeQueryComponents_Locality = &sfHHZ
+var GeocodeQueryComponents_District = &sWUb0
+var GeocodeQueryComponents_Street = &sMWHP
+var GeocodeQueryComponents_AddressNumber = &svMrQ
+var GeocodeQueryComponents_PostalCode = &saoqD
+
+var GeocodeResultItem = &sThQT
+var GeocodeResultItem_PlaceId = &sRPkc
+var GeocodeResultItem_PlaceType = &s7eMM
+var GeocodeResultItem_Title = &spG86
+var GeocodeResultItem_Address = &s36bw
+var GeocodeResultItem_AddressNumberCorrected = &sT0Av
+var GeocodeResultItem_PostalCodeDetails = &sYs6K
+var GeocodeResultItem_Position = &sND3s
+var GeocodeResultItem_Distance = &slG7m
+var GeocodeResultItem_MapView = &sc0D4
+var GeocodeResultItem_Categories = &stbJs
+var GeocodeResultItem_FoodTypes = &snE6m
+var GeocodeResultItem_AccessPoints = &sr9Ue
+var GeocodeResultItem_TimeZone = &sOHu3
+var GeocodeResultItem_PoliticalView = &s13Ep
+var GeocodeResultItem_MatchScores = &sMUAd
+var GeocodeResultItem_ParsedQuery = &sNy0W
+var GeocodeResultItem_Intersections = &swePO
+var GeocodeResultItem_MainAddress = &ssME6
+var GeocodeResultItem_SecondaryAddresses = &s9UCR
+var GeocodeResultItem_Translations = &smH79
+var GeocodeResultItem_EstimatedPointAddress = &s2xtY
+
+var _GeocodeResultItemList = &sTpvx
+var _GeocodeResultItemList_member = &s8CjJ
+
+var GetPlaceAdditionalFeature = &siyQm
+var GetPlaceAdditionalFeature_TIME_ZONE = &sH8TU
+var GetPlaceAdditionalFeature_PHONEMES = &sCeWC
+var GetPlaceAdditionalFeature_ACCESS = &sigPV
+var GetPlaceAdditionalFeature_CONTACT = &s1VPu
+var GetPlaceAdditionalFeature_SECONDARY_ADDRESSES = &sRqmU
+var GetPlaceAdditionalFeature_CROSS_REFERENCES = &sH5CA
+
+var _GetPlaceAdditionalFeatureList = &sqxav
+var _GetPlaceAdditionalFeatureList_member = &sb49x
+
+var GetPlaceAddressNamesMode = &sI7VB
+var GetPlaceAddressNamesMode_ADMINISTRATIVE = &smMeS
+
+var GetPlaceIntendedUse = &sjfeR
+var GetPlaceIntendedUse_SINGLE_USE = &slVVw
+var GetPlaceIntendedUse_STORAGE = &sGdfb
+
+var _Heading = &s9DMT
+
+var Highlight = &s4LaG
+var Highlight_StartIndex = &szxNJ
+var Highlight_EndIndex = &sjoDE
+var Highlight_Value = &sYrLt
+
+var _HighlightList = &s7P1E
+var _HighlightList_member = &s2XqV
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var Intersection = &slehZ
+var Intersection_PlaceId = &smczk
+var Intersection_Title = &s4dUv
+var Intersection_Address = &s8eqN
+var Intersection_Position = &s61IN
+var Intersection_Distance = &sLgde
+var Intersection_RouteDistance = &sqzJP
+var Intersection_MapView = &s1H8y
+var Intersection_AccessPoints = &ses0C
+
+var _IntersectionHighlightsList = &s12e6
+var _IntersectionHighlightsList_member = &s7yYd
+
+var _IntersectionList = &sEokv
+var _IntersectionList_member = &soWpR
+
+var _IntersectionStreet = &sdEH2
+
+var _IntersectionStreetList = &sHbw2
+var _IntersectionStreetList_member = &scbjY
+
+var _LanguageTag = &sVGBl
+
+var _MatchScore = &sirEe
+
+var MatchScoreDetails = &sE6bF
+var MatchScoreDetails_Overall = &s0ozd
+var MatchScoreDetails_Components = &shvHl
+
+var _MatchScoreList = &sBic9
+var _MatchScoreList_member = &sqiBK
+
+var OpeningHours = &swWTP
+var OpeningHours_Display = &sfsRV
+var OpeningHours_OpenNow = &s1gqs
+var OpeningHours_Components = &sRcQ1
+var OpeningHours_Categories = &s0p1T
+
+var OpeningHoursComponents = &sKkXc
+var OpeningHoursComponents_OpenTime = &sqFPo
+var OpeningHoursComponents_OpenDuration = &sp2bu
+var OpeningHoursComponents_Recurrence = &s1YFi
+
+var _OpeningHoursComponentsList = &s3jhB
+var _OpeningHoursComponentsList_member = &s44kv
+
+var _OpeningHoursDisplay = &s6yTL
+
+var _OpeningHoursDisplayList = &sMBNn
+var _OpeningHoursDisplayList_member = &scQel
+
+var _OpeningHoursList = &sbcWs
+var _OpeningHoursList_member = &sZc82
+
+var ParsedQueryComponent = &sGE6j
+var ParsedQueryComponent_StartIndex = &s08Oy
+var ParsedQueryComponent_EndIndex = &sXBJg
+var ParsedQueryComponent_Value = &sF8OQ
+var ParsedQueryComponent_QueryComponent = &sXKx7
+
+var _ParsedQueryComponentList = &sDE5z
+var _ParsedQueryComponentList_member = &sMYNT
+
+var ParsedQuerySecondaryAddressComponent = &szwaM
+var ParsedQuerySecondaryAddressComponent_StartIndex = &sTIBt
+var ParsedQuerySecondaryAddressComponent_EndIndex = &st0Xd
+var ParsedQuerySecondaryAddressComponent_Value = &sUOOB
+var ParsedQuerySecondaryAddressComponent_Number = &sa7aQ
+var ParsedQuerySecondaryAddressComponent_Designator = &som8q
+
+var _ParsedQuerySecondaryAddressComponentList = &sSsE4
+var _ParsedQuerySecondaryAddressComponentList_member = &s5kB5
+
+var PhonemeDetails = &sY88v
+var PhonemeDetails_Title = &sduu9
+var PhonemeDetails_Address = &sg2as
+
+var PhonemeTranscription = &sqvIm
+var PhonemeTranscription_Value = &sRLGG
+var PhonemeTranscription_Language = &sv1QV
+var PhonemeTranscription_Preferred = &sn7KG
+
+var _PhonemeTranscriptionList = &swi4t
+var _PhonemeTranscriptionList_member = &sU9qE
+
+var PlaceAttribute = &s7ZQ0
+var PlaceAttribute_DRIVE_THROUGH = &sItag
+
+var _PlaceAttributeList = &sW09b
+var _PlaceAttributeList_member = &sDkXF
+
+var PlaceType = &sSpYx
+var PlaceType_COUNTRY = &sDppY
+var PlaceType_REGION = &s3FuZ
+var PlaceType_SUB_REGION = &sC59Y
+var PlaceType_LOCALITY = &sCjZO
+var PlaceType_DISTRICT = &s9eMD
+var PlaceType_SUB_DISTRICT = &suWz7
+var PlaceType_POSTAL_CODE = &saMG3
+var PlaceType_BLOCK = &sHjMY
+var PlaceType_SUB_BLOCK = &sgaah
+var PlaceType_INTERSECTION = &sd8EI
+var PlaceType_STREET = &sgBkK
+var PlaceType_POINT_OF_INTEREST = &srGoN
+var PlaceType_POINT_ADDRESS = &sVOf1
+var PlaceType_INTERPOLATED_ADDRESS = &sZQLU
+var PlaceType_SECONDARY_ADDRESS = &sw6HZ
+var PlaceType_INFERRED_SECONDARY_ADDRESS = &sh3kn
+
+var _Position = &s6RL9
+var _Position_member = &snFn1
+
+var PostalAuthority = &s0Pga
+var PostalAuthority_USPS = &sdIp0
+
+var PostalCodeDetails = &s13m7
+var PostalCodeDetails_PostalCode = &sI0Xv
+var PostalCodeDetails_PostalAuthority = &stgVH
+var PostalCodeDetails_PostalCodeType = &sbPLf
+var PostalCodeDetails_UspsZip = &sDWWP
+var PostalCodeDetails_UspsZipPlus4 = &swPn2
+
+var _PostalCodeDetailsList = &sApNr
+var _PostalCodeDetailsList_member = &sMO3k
+
+var PostalCodeMode = &suWe6
+var PostalCodeMode_MERGE_ALL_SPANNED_LOCALITIES = &ssTb1
+var PostalCodeMode_ENUMERATE_SPANNED_LOCALITIES = &s7rDK
+var PostalCodeMode_ENUMERATE_SPANNED_DISTRICTS = &s6irK
+
+var PostalCodeType = &sAATA
+var PostalCodeType_USPS_ZIP = &sbytK
+var PostalCodeType_USPS_ZIP_PLUS_4 = &stjQ1
+
+var QueryRefinement = &svtub
+var QueryRefinement_RefinedTerm = &sBg6l
+var QueryRefinement_OriginalTerm = &sXqgY
+var QueryRefinement_StartIndex = &sHoTs
+var QueryRefinement_EndIndex = &sTbri
+
+var _QueryRefinementList = &s2NK2
+var _QueryRefinementList_member = &sKkTB
+
+var QueryType = &sVxzS
+var QueryType_CATEGORY = &sVtOu
+var QueryType_BUSINESS_CHAIN = &scPO8
+
+var RecordTypeCode = &stSS7
+var RecordTypeCode_FIRM = &sLrGr
+var RecordTypeCode_GENERAL = &sbvnQ
+var RecordTypeCode_HIGH_RISE = &sdlTU
+var RecordTypeCode_POST_OFFICE_BOX = &sjscD
+var RecordTypeCode_RURAL = &s0X64
+var RecordTypeCode_STREET = &sK62S
+
+var Region = &sUWhT
+var Region_Code = &sFjBw
+var Region_Name = &sk4fI
+
+var RegionHighlights = &slJh5
+var RegionHighlights_Code = &saix2
+var RegionHighlights_Name = &sTnNl
+
+var RelatedPlace = &skYdQ
+var RelatedPlace_PlaceId = &sSfJj
+var RelatedPlace_PlaceType = &s9sf8
+var RelatedPlace_Title = &s1ENy
+var RelatedPlace_Address = &ssCzC
+var RelatedPlace_Position = &sCNhq
+var RelatedPlace_AccessPoints = &svVcd
+
+var _RelatedPlaceList = &s0IF1
+var _RelatedPlaceList_member = &sVLwi
+
+var ReverseGeocodeAdditionalFeature = &shUjL
+var ReverseGeocodeAdditionalFeature_TIME_ZONE = &sl9P8
+var ReverseGeocodeAdditionalFeature_ACCESS = &shVW1
+var ReverseGeocodeAdditionalFeature_INTERSECTIONS = &s3Qk5
+
+var _ReverseGeocodeAdditionalFeatureList = &sxJhy
+var _ReverseGeocodeAdditionalFeatureList_member = &sK3XN
+
+var ReverseGeocodeAddressNamesMode = &sSc4y
+var ReverseGeocodeAddressNamesMode_ADMINISTRATIVE = &sx6v0
+
+var ReverseGeocodeFilter = &stcd5
+var ReverseGeocodeFilter_IncludePlaceTypes = &sPK23
+
+var ReverseGeocodeFilterPlaceType = &sThCn
+var ReverseGeocodeFilterPlaceType_LOCALITY = &s5SGM
+var ReverseGeocodeFilterPlaceType_INTERSECTION = &sCl7m
+var ReverseGeocodeFilterPlaceType_STREET = &sZ1lR
+var ReverseGeocodeFilterPlaceType_POINT_ADDRESS = &seQX5
+var ReverseGeocodeFilterPlaceType_INTERPOLATED_ADDRESS = &sOxOW
+var ReverseGeocodeFilterPlaceType_SECONDARY_ADDRESS = &sAj3z
+var ReverseGeocodeFilterPlaceType_POINT_OF_INTEREST = &sHcIx
+
+var _ReverseGeocodeFilterPlaceTypeList = &s7eoP
+var _ReverseGeocodeFilterPlaceTypeList_member = &swq0T
+
+var ReverseGeocodeIntendedUse = &s8EuU
+var ReverseGeocodeIntendedUse_SINGLE_USE = &sMEz3
+var ReverseGeocodeIntendedUse_STORAGE = &spQW3
+
+var ReverseGeocodeResultItem = &sCfad
+var ReverseGeocodeResultItem_PlaceId = &sau17
+var ReverseGeocodeResultItem_PlaceType = &sBco9
+var ReverseGeocodeResultItem_Title = &sisTc
+var ReverseGeocodeResultItem_Address = &smOFn
+var ReverseGeocodeResultItem_AddressNumberCorrected = &s7Czo
+var ReverseGeocodeResultItem_PostalCodeDetails = &sHVbG
+var ReverseGeocodeResultItem_Position = &sDYbv
+var ReverseGeocodeResultItem_Distance = &s91Oh
+var ReverseGeocodeResultItem_MapView = &sWCI1
+var ReverseGeocodeResultItem_Categories = &s1zET
+var ReverseGeocodeResultItem_FoodTypes = &sgYSL
+var ReverseGeocodeResultItem_AccessPoints = &s5lJm
+var ReverseGeocodeResultItem_TimeZone = &szIvC
+var ReverseGeocodeResultItem_PoliticalView = &sgbEP
+var ReverseGeocodeResultItem_Intersections = &sgL2k
+var ReverseGeocodeResultItem_MainAddress = &sGWLy
+var ReverseGeocodeResultItem_EstimatedPointAddress = &sEMz1
+
+var _ReverseGeocodeResultItemList = &saYbA
+var _ReverseGeocodeResultItemList_member = &sNMOM
+
+var SearchNearbyAdditionalFeature = &s2gxO
+var SearchNearbyAdditionalFeature_TIME_ZONE = &sEwhB
+var SearchNearbyAdditionalFeature_PHONEMES = &sOamu
+var SearchNearbyAdditionalFeature_ACCESS = &sF7Ce
+var SearchNearbyAdditionalFeature_CONTACT = &s2cLU
+var SearchNearbyAdditionalFeature_CROSS_REFERENCES = &soCEt
+
+var _SearchNearbyAdditionalFeatureList = &sPP9d
+var _SearchNearbyAdditionalFeatureList_member = &s1dxJ
+
+var SearchNearbyFilter = &swseJ
+var SearchNearbyFilter_BoundingBox = &sBlgO
+var SearchNearbyFilter_IncludeCountries = &sYK2Q
+var SearchNearbyFilter_IncludeCategories = &s0tFU
+var SearchNearbyFilter_ExcludeCategories = &sSQUh
+var SearchNearbyFilter_IncludeBusinessChains = &sHARd
+var SearchNearbyFilter_ExcludeBusinessChains = &smJV7
+var SearchNearbyFilter_IncludeFoodTypes = &sxEG8
+var SearchNearbyFilter_ExcludeFoodTypes = &sPGEv
+
+var SearchNearbyIntendedUse = &scVmn
+var SearchNearbyIntendedUse_SINGLE_USE = &s4mz3
+var SearchNearbyIntendedUse_STORAGE = &sjXZi
+
+var SearchNearbyResultItem = &s77uX
+var SearchNearbyResultItem_PlaceId = &sGLiP
+var SearchNearbyResultItem_PlaceType = &s1uvy
+var SearchNearbyResultItem_Title = &s9Q7f
+var SearchNearbyResultItem_Address = &szhFg
+var SearchNearbyResultItem_AddressNumberCorrected = &sIhOc
+var SearchNearbyResultItem_Position = &s8wQd
+var SearchNearbyResultItem_Distance = &s6P5l
+var SearchNearbyResultItem_MapView = &smPnE
+var SearchNearbyResultItem_Categories = &swCy0
+var SearchNearbyResultItem_FoodTypes = &sBElW
+var SearchNearbyResultItem_BusinessChains = &sOGbw
+var SearchNearbyResultItem_Contacts = &sksTW
+var SearchNearbyResultItem_OpeningHours = &srZOW
+var SearchNearbyResultItem_AccessPoints = &s0AQy
+var SearchNearbyResultItem_AccessRestrictions = &smuVi
+var SearchNearbyResultItem_TimeZone = &scVga
+var SearchNearbyResultItem_PoliticalView = &sZhxU
+var SearchNearbyResultItem_Phonemes = &sumuJ
+var SearchNearbyResultItem_PlaceAttributes = &sY24I
+var SearchNearbyResultItem_CrossReferences = &sbuxG
+
+var _SearchNearbyResultItemList = &sabJU
+var _SearchNearbyResultItemList_member = &sFLwe
+
+var SearchTextAdditionalFeature = &s1N85
+var SearchTextAdditionalFeature_TIME_ZONE = &soqHB
+var SearchTextAdditionalFeature_PHONEMES = &sCdRZ
+var SearchTextAdditionalFeature_ACCESS = &sTsR3
+var SearchTextAdditionalFeature_CONTACT = &sYclN
+var SearchTextAdditionalFeature_CROSS_REFERENCES = &sllMi
+
+var _SearchTextAdditionalFeatureList = &sQiI7
+var _SearchTextAdditionalFeatureList_member = &sazRg
+
+var SearchTextFilter = &szTd9
+var SearchTextFilter_BoundingBox = &sDYrN
+var SearchTextFilter_Circle = &sKoox
+var SearchTextFilter_IncludeCountries = &sp49c
+
+var SearchTextIntendedUse = &s0jYQ
+var SearchTextIntendedUse_SINGLE_USE = &sxWen
+var SearchTextIntendedUse_STORAGE = &siEjN
+
+var SearchTextResultItem = &szHaZ
+var SearchTextResultItem_PlaceId = &szZK3
+var SearchTextResultItem_PlaceType = &s8PHr
+var SearchTextResultItem_Title = &sc0I8
+var SearchTextResultItem_Address = &srBVz
+var SearchTextResultItem_AddressNumberCorrected = &st2K6
+var SearchTextResultItem_Position = &sPkNC
+var SearchTextResultItem_Distance = &sxPJL
+var SearchTextResultItem_MapView = &sJgt8
+var SearchTextResultItem_Categories = &sXUzF
+var SearchTextResultItem_FoodTypes = &suKJm
+var SearchTextResultItem_BusinessChains = &syl0Z
+var SearchTextResultItem_Contacts = &sVy5i
+var SearchTextResultItem_OpeningHours = &sy040
+var SearchTextResultItem_AccessPoints = &sB7zv
+var SearchTextResultItem_AccessRestrictions = &spU1r
+var SearchTextResultItem_TimeZone = &s5H05
+var SearchTextResultItem_PoliticalView = &sV0XX
+var SearchTextResultItem_Phonemes = &sXhy5
+var SearchTextResultItem_PlaceAttributes = &seTK4
+var SearchTextResultItem_CrossReferences = &sGdVb
+
+var _SearchTextResultItemList = &sYXYv
+var _SearchTextResultItemList_member = &sDvXS
+
+var SearchTextTravelMode = &sfTSZ
+var SearchTextTravelMode_CAR = &s4hg0
+var SearchTextTravelMode_SCOOTER = &sdt2o
+var SearchTextTravelMode_TRUCK = &sMNk6
+
+var SecondaryAddressComponent = &s2HEE
+var SecondaryAddressComponent_Number = &s3vcu
+var SecondaryAddressComponent_Designator = &sI5ND
+
+var _SecondaryAddressComponentList = &sC4kX
+var _SecondaryAddressComponentList_member = &stD6e
+
+var SecondaryAddressComponentMatchScore = &sdZOv
+var SecondaryAddressComponentMatchScore_Number = &sQ2GH
+
+var _SecondaryAddressComponentMatchScoreList = &sVI4w
+var _SecondaryAddressComponentMatchScoreList_member = &sHlLb
+
+var _SensitiveBoolean = &sTLo5
+
+var _SensitiveString = &soSOf
+
+var StreetComponents = &sWDVj
+var StreetComponents_BaseName = &saRLF
+var StreetComponents_Type = &skMxp
+var StreetComponents_TypePlacement = &sOT6W
+var StreetComponents_TypeSeparator = &sncuI
+var StreetComponents_Prefix = &sLcVE
+var StreetComponents_Suffix = &sAvyE
+var StreetComponents_Direction = &s6bOD
+var StreetComponents_Language = &sMlhq
+
+var _StreetComponentsList = &sexZ3
+var _StreetComponentsList_member = &sjuht
+
+var SubRegion = &sS1Ln
+var SubRegion_Code = &soSp1
+var SubRegion_Name = &sZJz8
+
+var SubRegionHighlights = &sHRTy
+var SubRegionHighlights_Code = &sdfKn
+var SubRegionHighlights_Name = &sqDkm
+
+var SuggestAdditionalFeature = &sYQRs
+var SuggestAdditionalFeature_CORE = &sUyDP
+var SuggestAdditionalFeature_TIME_ZONE = &sfFs3
+var SuggestAdditionalFeature_PHONEMES = &sFdmJ
+var SuggestAdditionalFeature_ACCESS = &sGvMd
+var SuggestAdditionalFeature_CROSS_REFERENCES = &sIy77
+
+var _SuggestAdditionalFeatureList = &s70tc
+var _SuggestAdditionalFeatureList_member = &sfd5n
+
+var SuggestAddressHighlights = &s8cpI
+var SuggestAddressHighlights_Label = &sfOR9
+
+var SuggestFilter = &sVSmY
+var SuggestFilter_BoundingBox = &sZRL0
+var SuggestFilter_Circle = &stIdA
+var SuggestFilter_IncludeCountries = &sx2m8
+
+var SuggestHighlights = &szeDC
+var SuggestHighlights_Title = &sisz4
+var SuggestHighlights_Address = &sPve9
+
+var SuggestIntendedUse = &sv7rq
+var SuggestIntendedUse_SINGLE_USE = &scrHt
+
+var SuggestPlaceResult = &s6Ryl
+var SuggestPlaceResult_PlaceId = &sLAK4
+var SuggestPlaceResult_PlaceType = &sBhq5
+var SuggestPlaceResult_Address = &s24Ww
+var SuggestPlaceResult_Position = &sJX68
+var SuggestPlaceResult_Distance = &ssI2h
+var SuggestPlaceResult_MapView = &s6Jyv
+var SuggestPlaceResult_Categories = &scXok
+var SuggestPlaceResult_FoodTypes = &sssv1
+var SuggestPlaceResult_BusinessChains = &sdjsR
+var SuggestPlaceResult_AccessPoints = &s24kF
+var SuggestPlaceResult_AccessRestrictions = &strw2
+var SuggestPlaceResult_TimeZone = &sA6CY
+var SuggestPlaceResult_PoliticalView = &s7mSD
+var SuggestPlaceResult_Phonemes = &sR0EC
+var SuggestPlaceResult_PlaceAttributes = &sndo3
+var SuggestPlaceResult_CrossReferences = &sRU6c
+
+var SuggestQueryResult = &sk6gA
+var SuggestQueryResult_QueryId = &sIggk
+var SuggestQueryResult_QueryType = &s3A80
+
+var SuggestResultItem = &s4g0M
+var SuggestResultItem_Title = &sBfEG
+var SuggestResultItem_SuggestResultItemType = &sbHDG
+var SuggestResultItem_Place = &sEVii
+var SuggestResultItem_Query = &ssL3S
+var SuggestResultItem_Highlights = &sdE8I
+
+var _SuggestResultItemList = &sAfdm
+var _SuggestResultItemList_member = &sWFa7
+
+var SuggestResultItemType = &swGBO
+var SuggestResultItemType_PLACE = &sEJBq
+var SuggestResultItemType_QUERY = &sjTWK
+
+var SuggestTravelMode = &siqdA
+var SuggestTravelMode_CAR = &shDf5
+var SuggestTravelMode_SCOOTER = &sO5xQ
+var SuggestTravelMode_TRUCK = &s4guQ
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var TimeZone = &stT9R
+var TimeZone_Name = &swoYF
+var TimeZone_Offset = &sLV5G
+var TimeZone_OffsetSeconds = &sGSH2
+
+var _Token = &su3R1
+
+var TranslationDetails = &smug3
+var TranslationDetails_Locality = &sb27G
+var TranslationDetails_Region = &siG3e
+var TranslationDetails_District = &so8o3
+var TranslationDetails_SubRegion = &sr7Tc
+
+var TranslationName = &shVOE
+var TranslationName_Value = &s1fkK
+var TranslationName_Language = &sxpHL
+var TranslationName_Type = &sEiyC
+var TranslationName_Primary = &swyMf
+var TranslationName_Transliterated = &sHQwc
+
+var _TranslationNameList = &skz1P
+var _TranslationNameList_member = &sERyK
+
+var TranslationNameType = &sOeqR
+var TranslationNameType_ABBREVIATION = &sH6VX
+var TranslationNameType_AREA_CODE = &sToaV
+var TranslationNameType_BASE_NAME = &snsOM
+var TranslationNameType_EXONYM = &su8MV
+var TranslationNameType_SHORTENED = &sx9FJ
+var TranslationNameType_SYNONYM = &sqw0Z
+
+var TypePlacement = &s3ozw
+var TypePlacement_BEFORE_BASE_NAME = &su2WI
+var TypePlacement_AFTER_BASE_NAME = &sYmnE
+
+var _TypeSeparator = &s9DL8
+
+var UspsZip = &spn1B
+var UspsZip_ZipClassificationCode = &sZ1tz
+
+var UspsZipPlus4 = &s9kvp
+var UspsZipPlus4_RecordTypeCode = &sfeyc
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+var ValidationException_FieldList = &sxS1L
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_Message = &sDjRF
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_MISSING = &s3UV2
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+var ValidationExceptionReason_UNKNOWN_FIELD = &sCdMc
+
+var ZipClassificationCode = &s3xbt
+var ZipClassificationCode_MILITARY = &s6qDs
+var ZipClassificationCode_POST_OFFICE_BOXES = &sGdzX
+var ZipClassificationCode_UNIQUE = &s13IW
+
+var AutocompleteRequest = &sfdB1
+var AutocompleteRequest_QueryText = &s13Cc
+var AutocompleteRequest_MaxResults = &sgbT5
+var AutocompleteRequest_BiasPosition = &sJMW1
+var AutocompleteRequest_Filter = &sUVZt
+var AutocompleteRequest_PostalCodeMode = &s8fgi
+var AutocompleteRequest_AdditionalFeatures = &sNthJ
+var AutocompleteRequest_Language = &sRQNY
+var AutocompleteRequest_PoliticalView = &sesiT
+var AutocompleteRequest_IntendedUse = &s8tiD
+var AutocompleteRequest_Key = &sEttc
+
+var AutocompleteResponse = &sJtma
+var AutocompleteResponse_PricingBucket = &sPp6G
+var AutocompleteResponse_ResultItems = &sceNc
+
+var GeocodeRequest = &sxiBc
+var GeocodeRequest_QueryText = &sNkYI
+var GeocodeRequest_QueryComponents = &sdIcC
+var GeocodeRequest_MaxResults = &sHf9H
+var GeocodeRequest_BiasPosition = &seEhP
+var GeocodeRequest_Filter = &s1DGa
+var GeocodeRequest_AdditionalFeatures = &smEGc
+var GeocodeRequest_Language = &s8UXL
+var GeocodeRequest_PoliticalView = &sAv4l
+var GeocodeRequest_IntendedUse = &s7QeR
+var GeocodeRequest_Key = &symuG
+var GeocodeRequest_PostalCodeMode = &s1zlE
+var GeocodeRequest_AddressTranslations = &sz7bz
+var GeocodeRequest_AddressNamesMode = &sZ4zE
+
+var GeocodeResponse = &srx9F
+var GeocodeResponse_PricingBucket = &s5eWE
+var GeocodeResponse_ResultItems = &ssK1h
+
+var GetPlaceRequest = &s36R4
+var GetPlaceRequest_PlaceId = &sElvs
+var GetPlaceRequest_AdditionalFeatures = &sxjYt
+var GetPlaceRequest_Language = &s3qQ6
+var GetPlaceRequest_PoliticalView = &sK6C0
+var GetPlaceRequest_IntendedUse = &sZnep
+var GetPlaceRequest_Key = &sdNnK
+var GetPlaceRequest_AddressNamesMode = &swRL5
+
+var GetPlaceResponse = &swMvj
+var GetPlaceResponse_PlaceId = &sWguW
+var GetPlaceResponse_PlaceType = &sIi2M
+var GetPlaceResponse_Title = &snbwA
+var GetPlaceResponse_PricingBucket = &sYXSd
+var GetPlaceResponse_Address = &sOABs
+var GetPlaceResponse_AddressNumberCorrected = &sudxj
+var GetPlaceResponse_PostalCodeDetails = &stn1X
+var GetPlaceResponse_Position = &snSvH
+var GetPlaceResponse_MapView = &s2xpt
+var GetPlaceResponse_Categories = &suNHS
+var GetPlaceResponse_FoodTypes = &swQDU
+var GetPlaceResponse_BusinessChains = &s2qxw
+var GetPlaceResponse_Contacts = &sPFeM
+var GetPlaceResponse_OpeningHours = &sfwLh
+var GetPlaceResponse_AccessPoints = &sPENl
+var GetPlaceResponse_AccessRestrictions = &s0t93
+var GetPlaceResponse_TimeZone = &sMQHp
+var GetPlaceResponse_PoliticalView = &sJsd8
+var GetPlaceResponse_Phonemes = &sOPNZ
+var GetPlaceResponse_MainAddress = &sM4cV
+var GetPlaceResponse_SecondaryAddresses = &sozE7
+var GetPlaceResponse_PlaceAttributes = &scETe
+var GetPlaceResponse_EstimatedPointAddress = &s6UrL
+var GetPlaceResponse_CrossReferences = &sKXKj
+
+var ReverseGeocodeRequest = &sy5hN
+var ReverseGeocodeRequest_QueryPosition = &sEYih
+var ReverseGeocodeRequest_QueryRadius = &srsQt
+var ReverseGeocodeRequest_MaxResults = &sU2nI
+var ReverseGeocodeRequest_Filter = &syoAw
+var ReverseGeocodeRequest_AdditionalFeatures = &s1Vu9
+var ReverseGeocodeRequest_Language = &szsLe
+var ReverseGeocodeRequest_PoliticalView = &snadw
+var ReverseGeocodeRequest_IntendedUse = &sGOly
+var ReverseGeocodeRequest_Key = &s2qlL
+var ReverseGeocodeRequest_Heading = &s1Dk5
+var ReverseGeocodeRequest_AddressNamesMode = &sKefM
+
+var ReverseGeocodeResponse = &shZRf
+var ReverseGeocodeResponse_PricingBucket = &s5SPg
+var ReverseGeocodeResponse_ResultItems = &s6WU5
+
+var SearchNearbyRequest = &sj6Ed
+var SearchNearbyRequest_QueryPosition = &sCmPX
+var SearchNearbyRequest_QueryRadius = &siuLx
+var SearchNearbyRequest_MaxResults = &sV0Qt
+var SearchNearbyRequest_Filter = &sRe4r
+var SearchNearbyRequest_AdditionalFeatures = &sXEHI
+var SearchNearbyRequest_Language = &svX3K
+var SearchNearbyRequest_PoliticalView = &sgJp5
+var SearchNearbyRequest_IntendedUse = &sQepz
+var SearchNearbyRequest_NextToken = &srNcH
+var SearchNearbyRequest_Key = &st4fn
+
+var SearchNearbyResponse = &spB9M
+var SearchNearbyResponse_PricingBucket = &smUz8
+var SearchNearbyResponse_ResultItems = &sTtzl
+var SearchNearbyResponse_NextToken = &sVPqa
+
+var SearchTextRequest = &sOhVD
+var SearchTextRequest_QueryText = &sCHdd
+var SearchTextRequest_QueryId = &sKGDA
+var SearchTextRequest_MaxResults = &svhUp
+var SearchTextRequest_BiasPosition = &s58up
+var SearchTextRequest_Filter = &sluC2
+var SearchTextRequest_AdditionalFeatures = &sIoOs
+var SearchTextRequest_Language = &sUwKQ
+var SearchTextRequest_PoliticalView = &sVIaU
+var SearchTextRequest_IntendedUse = &sDFIf
+var SearchTextRequest_NextToken = &sbbCH
+var SearchTextRequest_TravelMode = &swNCH
+var SearchTextRequest_Key = &ssP9I
+
+var SearchTextResponse = &stYEG
+var SearchTextResponse_PricingBucket = &sEBOL
+var SearchTextResponse_ResultItems = &sWtu4
+var SearchTextResponse_NextToken = &sGBzF
+
+var SuggestRequest = &sFYY8
+var SuggestRequest_QueryText = &sO8w1
+var SuggestRequest_MaxResults = &sVLx1
+var SuggestRequest_MaxQueryRefinements = &szs8r
+var SuggestRequest_BiasPosition = &sAyyi
+var SuggestRequest_Filter = &sXi4c
+var SuggestRequest_AdditionalFeatures = &sBmur
+var SuggestRequest_Language = &s1nTQ
+var SuggestRequest_PoliticalView = &sswFG
+var SuggestRequest_IntendedUse = &snLaE
+var SuggestRequest_TravelMode = &sdLHh
+var SuggestRequest_Key = &sbVv0
+
+var SuggestResponse = &s8Vsq
+var SuggestResponse_PricingBucket = &s8Mbz
+var SuggestResponse_ResultItems = &saHui
+var SuggestResponse_QueryRefinements = &s0T7t
+
+var PlacesService = &smithy.ServiceSchema{Schema: &sZ1QL, Version: "2020-11-19"}

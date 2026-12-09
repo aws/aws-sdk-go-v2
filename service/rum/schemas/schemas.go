@@ -7,1518 +7,1344 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchCreateRumMetricDefinitions                             smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitions                             smithy.SchemaExtensions
-	eBatchGetRumMetricDefinitions                                smithy.SchemaExtensions
-	eCreateAppMonitor                                            smithy.SchemaExtensions
-	eDeleteAppMonitor                                            smithy.SchemaExtensions
-	eDeleteResourcePolicy                                        smithy.SchemaExtensions
-	eDeleteRumMetricsDestination                                 smithy.SchemaExtensions
-	eGetAppMonitor                                               smithy.SchemaExtensions
-	eGetAppMonitorData                                           smithy.SchemaExtensions
-	eGetResourcePolicy                                           smithy.SchemaExtensions
-	eListAppMonitors                                             smithy.SchemaExtensions
-	eListRumMetricsDestinations                                  smithy.SchemaExtensions
-	eListTagsForResource                                         smithy.SchemaExtensions
-	ePutResourcePolicy                                           smithy.SchemaExtensions
-	ePutRumEvents                                                smithy.SchemaExtensions
-	ePutRumMetricsDestination                                    smithy.SchemaExtensions
-	eTagResource                                                 smithy.SchemaExtensions
-	eUntagResource                                               smithy.SchemaExtensions
-	eUpdateAppMonitor                                            smithy.SchemaExtensions
-	eUpdateRumMetricDefinition                                   smithy.SchemaExtensions
-	e_RUM                                                        smithy.SchemaExtensions
-	eAccessDeniedException                                       smithy.SchemaExtensions
-	eAccessDeniedException_message                               smithy.SchemaExtensions
-	e_Alias                                                      smithy.SchemaExtensions
-	eAppMonitor                                                  smithy.SchemaExtensions
-	eAppMonitor_Name                                             smithy.SchemaExtensions
-	eAppMonitor_Domain                                           smithy.SchemaExtensions
-	eAppMonitor_DomainList                                       smithy.SchemaExtensions
-	eAppMonitor_Id                                               smithy.SchemaExtensions
-	eAppMonitor_Created                                          smithy.SchemaExtensions
-	eAppMonitor_LastModified                                     smithy.SchemaExtensions
-	eAppMonitor_Tags                                             smithy.SchemaExtensions
-	eAppMonitor_State                                            smithy.SchemaExtensions
-	eAppMonitor_AppMonitorConfiguration                          smithy.SchemaExtensions
-	eAppMonitor_DataStorage                                      smithy.SchemaExtensions
-	eAppMonitor_CustomEvents                                     smithy.SchemaExtensions
-	eAppMonitor_DeobfuscationConfiguration                       smithy.SchemaExtensions
-	eAppMonitor_Platform                                         smithy.SchemaExtensions
-	eAppMonitorConfiguration                                     smithy.SchemaExtensions
-	eAppMonitorConfiguration_IdentityPoolId                      smithy.SchemaExtensions
-	eAppMonitorConfiguration_ExcludedPages                       smithy.SchemaExtensions
-	eAppMonitorConfiguration_IncludedPages                       smithy.SchemaExtensions
-	eAppMonitorConfiguration_FavoritePages                       smithy.SchemaExtensions
-	eAppMonitorConfiguration_SessionSampleRate                   smithy.SchemaExtensions
-	eAppMonitorConfiguration_GuestRoleArn                        smithy.SchemaExtensions
-	eAppMonitorConfiguration_AllowCookies                        smithy.SchemaExtensions
-	eAppMonitorConfiguration_Telemetries                         smithy.SchemaExtensions
-	eAppMonitorConfiguration_EnableXRay                          smithy.SchemaExtensions
-	eAppMonitorDetails                                           smithy.SchemaExtensions
-	eAppMonitorDetails_name                                      smithy.SchemaExtensions
-	eAppMonitorDetails_id                                        smithy.SchemaExtensions
-	eAppMonitorDetails_version                                   smithy.SchemaExtensions
-	e_AppMonitorDomain                                           smithy.SchemaExtensions
-	e_AppMonitorDomainList                                       smithy.SchemaExtensions
-	e_AppMonitorDomainList_member                                smithy.SchemaExtensions
-	e_AppMonitorId                                               smithy.SchemaExtensions
-	e_AppMonitorName                                             smithy.SchemaExtensions
-	e_AppMonitorPlatform                                         smithy.SchemaExtensions
-	eAppMonitorSummary                                           smithy.SchemaExtensions
-	eAppMonitorSummary_Name                                      smithy.SchemaExtensions
-	eAppMonitorSummary_Id                                        smithy.SchemaExtensions
-	eAppMonitorSummary_Created                                   smithy.SchemaExtensions
-	eAppMonitorSummary_LastModified                              smithy.SchemaExtensions
-	eAppMonitorSummary_State                                     smithy.SchemaExtensions
-	eAppMonitorSummary_Platform                                  smithy.SchemaExtensions
-	e_AppMonitorSummaryList                                      smithy.SchemaExtensions
-	e_AppMonitorSummaryList_member                               smithy.SchemaExtensions
-	e_Arn                                                        smithy.SchemaExtensions
-	eBatchCreateRumMetricDefinitionsError                        smithy.SchemaExtensions
-	eBatchCreateRumMetricDefinitionsError_MetricDefinition       smithy.SchemaExtensions
-	eBatchCreateRumMetricDefinitionsError_ErrorCode              smithy.SchemaExtensions
-	eBatchCreateRumMetricDefinitionsError_ErrorMessage           smithy.SchemaExtensions
-	e_BatchCreateRumMetricDefinitionsErrors                      smithy.SchemaExtensions
-	e_BatchCreateRumMetricDefinitionsErrors_member               smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitionsError                        smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitionsError_MetricDefinitionId     smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitionsError_ErrorCode              smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitionsError_ErrorMessage           smithy.SchemaExtensions
-	e_BatchDeleteRumMetricDefinitionsErrors                      smithy.SchemaExtensions
-	e_BatchDeleteRumMetricDefinitionsErrors_member               smithy.SchemaExtensions
-	eConflictException                                           smithy.SchemaExtensions
-	eConflictException_message                                   smithy.SchemaExtensions
-	eConflictException_resourceName                              smithy.SchemaExtensions
-	eConflictException_resourceType                              smithy.SchemaExtensions
-	eCustomEvents                                                smithy.SchemaExtensions
-	eCustomEvents_Status                                         smithy.SchemaExtensions
-	e_CustomEventsStatus                                         smithy.SchemaExtensions
-	eCwLog                                                       smithy.SchemaExtensions
-	eCwLog_CwLogEnabled                                          smithy.SchemaExtensions
-	eCwLog_CwLogGroup                                            smithy.SchemaExtensions
-	eDataStorage                                                 smithy.SchemaExtensions
-	eDataStorage_CwLog                                           smithy.SchemaExtensions
-	eDeobfuscationConfiguration                                  smithy.SchemaExtensions
-	eDeobfuscationConfiguration_JavaScriptSourceMaps             smithy.SchemaExtensions
-	e_DeobfuscationS3Uri                                         smithy.SchemaExtensions
-	e_DeobfuscationStatus                                        smithy.SchemaExtensions
-	e_DestinationArn                                             smithy.SchemaExtensions
-	e_DimensionKey                                               smithy.SchemaExtensions
-	e_DimensionKeysMap                                           smithy.SchemaExtensions
-	e_DimensionKeysMap_key                                       smithy.SchemaExtensions
-	e_DimensionKeysMap_value                                     smithy.SchemaExtensions
-	e_DimensionName                                              smithy.SchemaExtensions
-	e_EventData                                                  smithy.SchemaExtensions
-	e_EventDataList                                              smithy.SchemaExtensions
-	e_EventDataList_member                                       smithy.SchemaExtensions
-	e_EventPattern                                               smithy.SchemaExtensions
-	e_FavoritePages                                              smithy.SchemaExtensions
-	e_FavoritePages_member                                       smithy.SchemaExtensions
-	e_IamRoleArn                                                 smithy.SchemaExtensions
-	e_IdentityPoolId                                             smithy.SchemaExtensions
-	eInternalServerException                                     smithy.SchemaExtensions
-	eInternalServerException_message                             smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                   smithy.SchemaExtensions
-	eInvalidPolicyRevisionIdException                            smithy.SchemaExtensions
-	eInvalidPolicyRevisionIdException_message                    smithy.SchemaExtensions
-	e_ISOTimestampString                                         smithy.SchemaExtensions
-	eJavaScriptSourceMaps                                        smithy.SchemaExtensions
-	eJavaScriptSourceMaps_Status                                 smithy.SchemaExtensions
-	eJavaScriptSourceMaps_S3Uri                                  smithy.SchemaExtensions
-	e_JsonValue                                                  smithy.SchemaExtensions
-	eMalformedPolicyDocumentException                            smithy.SchemaExtensions
-	eMalformedPolicyDocumentException_message                    smithy.SchemaExtensions
-	e_MaxQueryResults                                            smithy.SchemaExtensions
-	e_MaxResultsInteger                                          smithy.SchemaExtensions
-	eMetricDefinition                                            smithy.SchemaExtensions
-	eMetricDefinition_MetricDefinitionId                         smithy.SchemaExtensions
-	eMetricDefinition_Name                                       smithy.SchemaExtensions
-	eMetricDefinition_ValueKey                                   smithy.SchemaExtensions
-	eMetricDefinition_UnitLabel                                  smithy.SchemaExtensions
-	eMetricDefinition_DimensionKeys                              smithy.SchemaExtensions
-	eMetricDefinition_EventPattern                               smithy.SchemaExtensions
-	eMetricDefinition_Namespace                                  smithy.SchemaExtensions
-	e_MetricDefinitionId                                         smithy.SchemaExtensions
-	e_MetricDefinitionIds                                        smithy.SchemaExtensions
-	e_MetricDefinitionIds_member                                 smithy.SchemaExtensions
-	eMetricDefinitionRequest                                     smithy.SchemaExtensions
-	eMetricDefinitionRequest_Name                                smithy.SchemaExtensions
-	eMetricDefinitionRequest_ValueKey                            smithy.SchemaExtensions
-	eMetricDefinitionRequest_UnitLabel                           smithy.SchemaExtensions
-	eMetricDefinitionRequest_DimensionKeys                       smithy.SchemaExtensions
-	eMetricDefinitionRequest_EventPattern                        smithy.SchemaExtensions
-	eMetricDefinitionRequest_Namespace                           smithy.SchemaExtensions
-	e_MetricDefinitions                                          smithy.SchemaExtensions
-	e_MetricDefinitions_member                                   smithy.SchemaExtensions
-	e_MetricDefinitionsRequest                                   smithy.SchemaExtensions
-	e_MetricDefinitionsRequest_member                            smithy.SchemaExtensions
-	e_MetricDestination                                          smithy.SchemaExtensions
-	eMetricDestinationSummary                                    smithy.SchemaExtensions
-	eMetricDestinationSummary_Destination                        smithy.SchemaExtensions
-	eMetricDestinationSummary_DestinationArn                     smithy.SchemaExtensions
-	eMetricDestinationSummary_IamRoleArn                         smithy.SchemaExtensions
-	e_MetricDestinationSummaryList                               smithy.SchemaExtensions
-	e_MetricDestinationSummaryList_member                        smithy.SchemaExtensions
-	e_MetricName                                                 smithy.SchemaExtensions
-	e_Namespace                                                  smithy.SchemaExtensions
-	e_Pages                                                      smithy.SchemaExtensions
-	e_Pages_member                                               smithy.SchemaExtensions
-	ePolicyNotFoundException                                     smithy.SchemaExtensions
-	ePolicyNotFoundException_message                             smithy.SchemaExtensions
-	e_PolicyRevisionId                                           smithy.SchemaExtensions
-	ePolicySizeLimitExceededException                            smithy.SchemaExtensions
-	ePolicySizeLimitExceededException_message                    smithy.SchemaExtensions
-	eQueryFilter                                                 smithy.SchemaExtensions
-	eQueryFilter_Name                                            smithy.SchemaExtensions
-	eQueryFilter_Values                                          smithy.SchemaExtensions
-	e_QueryFilterKey                                             smithy.SchemaExtensions
-	e_QueryFilters                                               smithy.SchemaExtensions
-	e_QueryFilters_member                                        smithy.SchemaExtensions
-	e_QueryFilterValue                                           smithy.SchemaExtensions
-	e_QueryFilterValueList                                       smithy.SchemaExtensions
-	e_QueryFilterValueList_member                                smithy.SchemaExtensions
-	e_QueryTimestamp                                             smithy.SchemaExtensions
-	eResourceNotFoundException                                   smithy.SchemaExtensions
-	eResourceNotFoundException_message                           smithy.SchemaExtensions
-	eResourceNotFoundException_resourceName                      smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                      smithy.SchemaExtensions
-	eRumEvent                                                    smithy.SchemaExtensions
-	eRumEvent_id                                                 smithy.SchemaExtensions
-	eRumEvent_timestamp                                          smithy.SchemaExtensions
-	eRumEvent_type                                               smithy.SchemaExtensions
-	eRumEvent_metadata                                           smithy.SchemaExtensions
-	eRumEvent_details                                            smithy.SchemaExtensions
-	e_RumEventList                                               smithy.SchemaExtensions
-	e_RumEventList_member                                        smithy.SchemaExtensions
-	eServiceQuotaExceededException                               smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                       smithy.SchemaExtensions
-	e_SessionSampleRate                                          smithy.SchemaExtensions
-	e_StateEnum                                                  smithy.SchemaExtensions
-	e_TagKey                                                     smithy.SchemaExtensions
-	e_TagKeyList                                                 smithy.SchemaExtensions
-	e_TagKeyList_member                                          smithy.SchemaExtensions
-	e_TagMap                                                     smithy.SchemaExtensions
-	e_TagMap_key                                                 smithy.SchemaExtensions
-	e_TagMap_value                                               smithy.SchemaExtensions
-	e_TagValue                                                   smithy.SchemaExtensions
-	e_Telemetries                                                smithy.SchemaExtensions
-	e_Telemetries_member                                         smithy.SchemaExtensions
-	e_Telemetry                                                  smithy.SchemaExtensions
-	eThrottlingException                                         smithy.SchemaExtensions
-	eThrottlingException_message                                 smithy.SchemaExtensions
-	eThrottlingException_serviceCode                             smithy.SchemaExtensions
-	eThrottlingException_quotaCode                               smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                       smithy.SchemaExtensions
-	eTimeRange                                                   smithy.SchemaExtensions
-	eTimeRange_After                                             smithy.SchemaExtensions
-	eTimeRange_Before                                            smithy.SchemaExtensions
-	e_Token                                                      smithy.SchemaExtensions
-	e_UnitLabel                                                  smithy.SchemaExtensions
-	e_Url                                                        smithy.SchemaExtensions
-	eUserDetails                                                 smithy.SchemaExtensions
-	eUserDetails_userId                                          smithy.SchemaExtensions
-	eUserDetails_sessionId                                       smithy.SchemaExtensions
-	eValidationException                                         smithy.SchemaExtensions
-	eValidationException_message                                 smithy.SchemaExtensions
-	e_ValueKey                                                   smithy.SchemaExtensions
-	eBatchCreateRumMetricDefinitionsRequest                      smithy.SchemaExtensions
-	eBatchCreateRumMetricDefinitionsRequest_AppMonitorName       smithy.SchemaExtensions
-	eBatchCreateRumMetricDefinitionsRequest_Destination          smithy.SchemaExtensions
-	eBatchCreateRumMetricDefinitionsRequest_DestinationArn       smithy.SchemaExtensions
-	eBatchCreateRumMetricDefinitionsRequest_MetricDefinitions    smithy.SchemaExtensions
-	eBatchCreateRumMetricDefinitionsResponse                     smithy.SchemaExtensions
-	eBatchCreateRumMetricDefinitionsResponse_Errors              smithy.SchemaExtensions
-	eBatchCreateRumMetricDefinitionsResponse_MetricDefinitions   smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitionsRequest                      smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitionsRequest_AppMonitorName       smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitionsRequest_Destination          smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitionsRequest_DestinationArn       smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitionsRequest_MetricDefinitionIds  smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitionsResponse                     smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitionsResponse_Errors              smithy.SchemaExtensions
-	eBatchDeleteRumMetricDefinitionsResponse_MetricDefinitionIds smithy.SchemaExtensions
-	eBatchGetRumMetricDefinitionsRequest                         smithy.SchemaExtensions
-	eBatchGetRumMetricDefinitionsRequest_AppMonitorName          smithy.SchemaExtensions
-	eBatchGetRumMetricDefinitionsRequest_Destination             smithy.SchemaExtensions
-	eBatchGetRumMetricDefinitionsRequest_DestinationArn          smithy.SchemaExtensions
-	eBatchGetRumMetricDefinitionsRequest_MaxResults              smithy.SchemaExtensions
-	eBatchGetRumMetricDefinitionsRequest_NextToken               smithy.SchemaExtensions
-	eBatchGetRumMetricDefinitionsResponse                        smithy.SchemaExtensions
-	eBatchGetRumMetricDefinitionsResponse_MetricDefinitions      smithy.SchemaExtensions
-	eBatchGetRumMetricDefinitionsResponse_NextToken              smithy.SchemaExtensions
-	eCreateAppMonitorRequest                                     smithy.SchemaExtensions
-	eCreateAppMonitorRequest_Name                                smithy.SchemaExtensions
-	eCreateAppMonitorRequest_Domain                              smithy.SchemaExtensions
-	eCreateAppMonitorRequest_DomainList                          smithy.SchemaExtensions
-	eCreateAppMonitorRequest_Tags                                smithy.SchemaExtensions
-	eCreateAppMonitorRequest_AppMonitorConfiguration             smithy.SchemaExtensions
-	eCreateAppMonitorRequest_CwLogEnabled                        smithy.SchemaExtensions
-	eCreateAppMonitorRequest_CustomEvents                        smithy.SchemaExtensions
-	eCreateAppMonitorRequest_DeobfuscationConfiguration          smithy.SchemaExtensions
-	eCreateAppMonitorRequest_Platform                            smithy.SchemaExtensions
-	eCreateAppMonitorResponse                                    smithy.SchemaExtensions
-	eCreateAppMonitorResponse_Id                                 smithy.SchemaExtensions
-	eDeleteAppMonitorRequest                                     smithy.SchemaExtensions
-	eDeleteAppMonitorRequest_Name                                smithy.SchemaExtensions
-	eDeleteAppMonitorResponse                                    smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest                                 smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest_Name                            smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest_PolicyRevisionId                smithy.SchemaExtensions
-	eDeleteResourcePolicyResponse                                smithy.SchemaExtensions
-	eDeleteResourcePolicyResponse_PolicyRevisionId               smithy.SchemaExtensions
-	eDeleteRumMetricsDestinationRequest                          smithy.SchemaExtensions
-	eDeleteRumMetricsDestinationRequest_AppMonitorName           smithy.SchemaExtensions
-	eDeleteRumMetricsDestinationRequest_Destination              smithy.SchemaExtensions
-	eDeleteRumMetricsDestinationRequest_DestinationArn           smithy.SchemaExtensions
-	eDeleteRumMetricsDestinationResponse                         smithy.SchemaExtensions
-	eGetAppMonitorDataRequest                                    smithy.SchemaExtensions
-	eGetAppMonitorDataRequest_Name                               smithy.SchemaExtensions
-	eGetAppMonitorDataRequest_TimeRange                          smithy.SchemaExtensions
-	eGetAppMonitorDataRequest_Filters                            smithy.SchemaExtensions
-	eGetAppMonitorDataRequest_MaxResults                         smithy.SchemaExtensions
-	eGetAppMonitorDataRequest_NextToken                          smithy.SchemaExtensions
-	eGetAppMonitorDataResponse                                   smithy.SchemaExtensions
-	eGetAppMonitorDataResponse_Events                            smithy.SchemaExtensions
-	eGetAppMonitorDataResponse_NextToken                         smithy.SchemaExtensions
-	eGetAppMonitorRequest                                        smithy.SchemaExtensions
-	eGetAppMonitorRequest_Name                                   smithy.SchemaExtensions
-	eGetAppMonitorResponse                                       smithy.SchemaExtensions
-	eGetAppMonitorResponse_AppMonitor                            smithy.SchemaExtensions
-	eGetResourcePolicyRequest                                    smithy.SchemaExtensions
-	eGetResourcePolicyRequest_Name                               smithy.SchemaExtensions
-	eGetResourcePolicyResponse                                   smithy.SchemaExtensions
-	eGetResourcePolicyResponse_PolicyDocument                    smithy.SchemaExtensions
-	eGetResourcePolicyResponse_PolicyRevisionId                  smithy.SchemaExtensions
-	eListAppMonitorsRequest                                      smithy.SchemaExtensions
-	eListAppMonitorsRequest_MaxResults                           smithy.SchemaExtensions
-	eListAppMonitorsRequest_NextToken                            smithy.SchemaExtensions
-	eListAppMonitorsResponse                                     smithy.SchemaExtensions
-	eListAppMonitorsResponse_NextToken                           smithy.SchemaExtensions
-	eListAppMonitorsResponse_AppMonitorSummaries                 smithy.SchemaExtensions
-	eListRumMetricsDestinationsRequest                           smithy.SchemaExtensions
-	eListRumMetricsDestinationsRequest_AppMonitorName            smithy.SchemaExtensions
-	eListRumMetricsDestinationsRequest_MaxResults                smithy.SchemaExtensions
-	eListRumMetricsDestinationsRequest_NextToken                 smithy.SchemaExtensions
-	eListRumMetricsDestinationsResponse                          smithy.SchemaExtensions
-	eListRumMetricsDestinationsResponse_Destinations             smithy.SchemaExtensions
-	eListRumMetricsDestinationsResponse_NextToken                smithy.SchemaExtensions
-	eListTagsForResourceRequest                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                      smithy.SchemaExtensions
-	eListTagsForResourceResponse                                 smithy.SchemaExtensions
-	eListTagsForResourceResponse_ResourceArn                     smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                            smithy.SchemaExtensions
-	ePutResourcePolicyRequest                                    smithy.SchemaExtensions
-	ePutResourcePolicyRequest_Name                               smithy.SchemaExtensions
-	ePutResourcePolicyRequest_PolicyDocument                     smithy.SchemaExtensions
-	ePutResourcePolicyRequest_PolicyRevisionId                   smithy.SchemaExtensions
-	ePutResourcePolicyResponse                                   smithy.SchemaExtensions
-	ePutResourcePolicyResponse_PolicyDocument                    smithy.SchemaExtensions
-	ePutResourcePolicyResponse_PolicyRevisionId                  smithy.SchemaExtensions
-	ePutRumEventsRequest                                         smithy.SchemaExtensions
-	ePutRumEventsRequest_Id                                      smithy.SchemaExtensions
-	ePutRumEventsRequest_BatchId                                 smithy.SchemaExtensions
-	ePutRumEventsRequest_AppMonitorDetails                       smithy.SchemaExtensions
-	ePutRumEventsRequest_UserDetails                             smithy.SchemaExtensions
-	ePutRumEventsRequest_RumEvents                               smithy.SchemaExtensions
-	ePutRumEventsRequest_Alias                                   smithy.SchemaExtensions
-	ePutRumEventsRequest_SessionMetadata                         smithy.SchemaExtensions
-	ePutRumEventsResponse                                        smithy.SchemaExtensions
-	ePutRumMetricsDestinationRequest                             smithy.SchemaExtensions
-	ePutRumMetricsDestinationRequest_AppMonitorName              smithy.SchemaExtensions
-	ePutRumMetricsDestinationRequest_Destination                 smithy.SchemaExtensions
-	ePutRumMetricsDestinationRequest_DestinationArn              smithy.SchemaExtensions
-	ePutRumMetricsDestinationRequest_IamRoleArn                  smithy.SchemaExtensions
-	ePutRumMetricsDestinationResponse                            smithy.SchemaExtensions
-	eTagResourceRequest                                          smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                              smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                     smithy.SchemaExtensions
-	eTagResourceResponse                                         smithy.SchemaExtensions
-	eUntagResourceRequest                                        smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                            smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                smithy.SchemaExtensions
-	eUntagResourceResponse                                       smithy.SchemaExtensions
-	eUpdateAppMonitorRequest                                     smithy.SchemaExtensions
-	eUpdateAppMonitorRequest_Name                                smithy.SchemaExtensions
-	eUpdateAppMonitorRequest_Domain                              smithy.SchemaExtensions
-	eUpdateAppMonitorRequest_DomainList                          smithy.SchemaExtensions
-	eUpdateAppMonitorRequest_AppMonitorConfiguration             smithy.SchemaExtensions
-	eUpdateAppMonitorRequest_CwLogEnabled                        smithy.SchemaExtensions
-	eUpdateAppMonitorRequest_CustomEvents                        smithy.SchemaExtensions
-	eUpdateAppMonitorRequest_DeobfuscationConfiguration          smithy.SchemaExtensions
-	eUpdateAppMonitorResponse                                    smithy.SchemaExtensions
-	eUpdateRumMetricDefinitionRequest                            smithy.SchemaExtensions
-	eUpdateRumMetricDefinitionRequest_AppMonitorName             smithy.SchemaExtensions
-	eUpdateRumMetricDefinitionRequest_Destination                smithy.SchemaExtensions
-	eUpdateRumMetricDefinitionRequest_DestinationArn             smithy.SchemaExtensions
-	eUpdateRumMetricDefinitionRequest_MetricDefinition           smithy.SchemaExtensions
-	eUpdateRumMetricDefinitionRequest_MetricDefinitionId         smithy.SchemaExtensions
-	eUpdateRumMetricDefinitionResponse                           smithy.SchemaExtensions
+const ns = "com.amazonaws.rum"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBatchCreateRumMetricDefinitions         = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchCreateRumMetricDefinitions"}
-	iBatchDeleteRumMetricDefinitions         = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchDeleteRumMetricDefinitions"}
-	iBatchGetRumMetricDefinitions            = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchGetRumMetricDefinitions"}
-	iCreateAppMonitor                        = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "CreateAppMonitor"}
-	iDeleteAppMonitor                        = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DeleteAppMonitor"}
-	iDeleteResourcePolicy                    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DeleteResourcePolicy"}
-	iDeleteRumMetricsDestination             = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DeleteRumMetricsDestination"}
-	iGetAppMonitor                           = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "GetAppMonitor"}
-	iGetAppMonitorData                       = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "GetAppMonitorData"}
-	iGetResourcePolicy                       = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "GetResourcePolicy"}
-	iListAppMonitors                         = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ListAppMonitors"}
-	iListRumMetricsDestinations              = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ListRumMetricsDestinations"}
-	iListTagsForResource                     = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ListTagsForResource"}
-	iPutResourcePolicy                       = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "PutResourcePolicy"}
-	iPutRumEvents                            = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "PutRumEvents"}
-	iPutRumMetricsDestination                = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "PutRumMetricsDestination"}
-	iTagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "TagResource"}
-	iUntagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "UntagResource"}
-	iUpdateAppMonitor                        = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "UpdateAppMonitor"}
-	iUpdateRumMetricDefinition               = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "UpdateRumMetricDefinition"}
-	i_RUM                                    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "RUM"}
-	iAccessDeniedException                   = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "AccessDeniedException"}
-	i_Alias                                  = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "Alias"}
-	iAppMonitor                              = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "AppMonitor"}
-	iAppMonitorConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "AppMonitorConfiguration"}
-	iAppMonitorDetails                       = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "AppMonitorDetails"}
-	i_AppMonitorDomain                       = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "AppMonitorDomain"}
-	i_AppMonitorDomainList                   = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "AppMonitorDomainList"}
-	i_AppMonitorId                           = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "AppMonitorId"}
-	i_AppMonitorName                         = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "AppMonitorName"}
-	i_AppMonitorPlatform                     = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "AppMonitorPlatform"}
-	iAppMonitorSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "AppMonitorSummary"}
-	i_AppMonitorSummaryList                  = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "AppMonitorSummaryList"}
-	i_Arn                                    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "Arn"}
-	iBatchCreateRumMetricDefinitionsError    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchCreateRumMetricDefinitionsError"}
-	i_BatchCreateRumMetricDefinitionsErrors  = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchCreateRumMetricDefinitionsErrors"}
-	iBatchDeleteRumMetricDefinitionsError    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchDeleteRumMetricDefinitionsError"}
-	i_BatchDeleteRumMetricDefinitionsErrors  = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchDeleteRumMetricDefinitionsErrors"}
-	iConflictException                       = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ConflictException"}
-	iCustomEvents                            = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "CustomEvents"}
-	i_CustomEventsStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "CustomEventsStatus"}
-	iCwLog                                   = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "CwLog"}
-	iDataStorage                             = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DataStorage"}
-	iDeobfuscationConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DeobfuscationConfiguration"}
-	i_DeobfuscationS3Uri                     = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DeobfuscationS3Uri"}
-	i_DeobfuscationStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DeobfuscationStatus"}
-	i_DestinationArn                         = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DestinationArn"}
-	i_DimensionKey                           = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DimensionKey"}
-	i_DimensionKeysMap                       = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DimensionKeysMap"}
-	i_DimensionName                          = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DimensionName"}
-	i_EventData                              = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "EventData"}
-	i_EventDataList                          = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "EventDataList"}
-	i_EventPattern                           = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "EventPattern"}
-	i_FavoritePages                          = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "FavoritePages"}
-	i_IamRoleArn                             = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "IamRoleArn"}
-	i_IdentityPoolId                         = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "IdentityPoolId"}
-	iInternalServerException                 = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "InternalServerException"}
-	iInvalidPolicyRevisionIdException        = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "InvalidPolicyRevisionIdException"}
-	i_ISOTimestampString                     = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ISOTimestampString"}
-	iJavaScriptSourceMaps                    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "JavaScriptSourceMaps"}
-	i_JsonValue                              = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "JsonValue"}
-	iMalformedPolicyDocumentException        = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MalformedPolicyDocumentException"}
-	i_MaxQueryResults                        = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MaxQueryResults"}
-	i_MaxResultsInteger                      = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MaxResultsInteger"}
-	iMetricDefinition                        = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MetricDefinition"}
-	i_MetricDefinitionId                     = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MetricDefinitionId"}
-	i_MetricDefinitionIds                    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MetricDefinitionIds"}
-	iMetricDefinitionRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MetricDefinitionRequest"}
-	i_MetricDefinitions                      = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MetricDefinitions"}
-	i_MetricDefinitionsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MetricDefinitionsRequest"}
-	i_MetricDestination                      = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MetricDestination"}
-	iMetricDestinationSummary                = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MetricDestinationSummary"}
-	i_MetricDestinationSummaryList           = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MetricDestinationSummaryList"}
-	i_MetricName                             = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "MetricName"}
-	i_Namespace                              = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "Namespace"}
-	i_Pages                                  = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "Pages"}
-	iPolicyNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "PolicyNotFoundException"}
-	i_PolicyRevisionId                       = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "PolicyRevisionId"}
-	iPolicySizeLimitExceededException        = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "PolicySizeLimitExceededException"}
-	iQueryFilter                             = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "QueryFilter"}
-	i_QueryFilterKey                         = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "QueryFilterKey"}
-	i_QueryFilters                           = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "QueryFilters"}
-	i_QueryFilterValue                       = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "QueryFilterValue"}
-	i_QueryFilterValueList                   = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "QueryFilterValueList"}
-	i_QueryTimestamp                         = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "QueryTimestamp"}
-	iResourceNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ResourceNotFoundException"}
-	iRumEvent                                = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "RumEvent"}
-	i_RumEventList                           = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "RumEventList"}
-	iServiceQuotaExceededException           = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ServiceQuotaExceededException"}
-	i_SessionSampleRate                      = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "SessionSampleRate"}
-	i_StateEnum                              = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "StateEnum"}
-	i_TagKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "TagKey"}
-	i_TagKeyList                             = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "TagKeyList"}
-	i_TagMap                                 = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "TagMap"}
-	i_TagValue                               = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "TagValue"}
-	i_Telemetries                            = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "Telemetries"}
-	i_Telemetry                              = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "Telemetry"}
-	iThrottlingException                     = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ThrottlingException"}
-	iTimeRange                               = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "TimeRange"}
-	i_Token                                  = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "Token"}
-	i_UnitLabel                              = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "UnitLabel"}
-	i_Url                                    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "Url"}
-	iUserDetails                             = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "UserDetails"}
-	iValidationException                     = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ValidationException"}
-	i_ValueKey                               = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ValueKey"}
-	iBatchCreateRumMetricDefinitionsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchCreateRumMetricDefinitionsRequest"}
-	iBatchCreateRumMetricDefinitionsResponse = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchCreateRumMetricDefinitionsResponse"}
-	iBatchDeleteRumMetricDefinitionsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchDeleteRumMetricDefinitionsRequest"}
-	iBatchDeleteRumMetricDefinitionsResponse = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchDeleteRumMetricDefinitionsResponse"}
-	iBatchGetRumMetricDefinitionsRequest     = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchGetRumMetricDefinitionsRequest"}
-	iBatchGetRumMetricDefinitionsResponse    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "BatchGetRumMetricDefinitionsResponse"}
-	iCreateAppMonitorRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "CreateAppMonitorRequest"}
-	iCreateAppMonitorResponse                = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "CreateAppMonitorResponse"}
-	iDeleteAppMonitorRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DeleteAppMonitorRequest"}
-	iDeleteAppMonitorResponse                = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DeleteAppMonitorResponse"}
-	iDeleteResourcePolicyRequest             = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DeleteResourcePolicyRequest"}
-	iDeleteResourcePolicyResponse            = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DeleteResourcePolicyResponse"}
-	iDeleteRumMetricsDestinationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DeleteRumMetricsDestinationRequest"}
-	iDeleteRumMetricsDestinationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "DeleteRumMetricsDestinationResponse"}
-	iGetAppMonitorDataRequest                = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "GetAppMonitorDataRequest"}
-	iGetAppMonitorDataResponse               = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "GetAppMonitorDataResponse"}
-	iGetAppMonitorRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "GetAppMonitorRequest"}
-	iGetAppMonitorResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "GetAppMonitorResponse"}
-	iGetResourcePolicyRequest                = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "GetResourcePolicyRequest"}
-	iGetResourcePolicyResponse               = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "GetResourcePolicyResponse"}
-	iListAppMonitorsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ListAppMonitorsRequest"}
-	iListAppMonitorsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ListAppMonitorsResponse"}
-	iListRumMetricsDestinationsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ListRumMetricsDestinationsRequest"}
-	iListRumMetricsDestinationsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ListRumMetricsDestinationsResponse"}
-	iListTagsForResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "ListTagsForResourceResponse"}
-	iPutResourcePolicyRequest                = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "PutResourcePolicyRequest"}
-	iPutResourcePolicyResponse               = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "PutResourcePolicyResponse"}
-	iPutRumEventsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "PutRumEventsRequest"}
-	iPutRumEventsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "PutRumEventsResponse"}
-	iPutRumMetricsDestinationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "PutRumMetricsDestinationRequest"}
-	iPutRumMetricsDestinationResponse        = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "PutRumMetricsDestinationResponse"}
-	iTagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "TagResourceRequest"}
-	iTagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "TagResourceResponse"}
-	iUntagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "UntagResourceResponse"}
-	iUpdateAppMonitorRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "UpdateAppMonitorRequest"}
-	iUpdateAppMonitorResponse                = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "UpdateAppMonitorResponse"}
-	iUpdateRumMetricDefinitionRequest        = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "UpdateRumMetricDefinitionRequest"}
-	iUpdateRumMetricDefinitionResponse       = smithy.ShapeName{Namespace: "com.amazonaws.rum", Name: "UpdateRumMetricDefinitionResponse"}
-	pString                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pBoolean                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pInteger                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pTimestamp                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ewqzU,
+	epiCS,
+	ehTI9,
+	edjdJ,
+	eTTXl,
+	e3kzo,
+	eo2rl,
+	efqXk,
+	evYoe,
+	ebnaL,
+	e6haq,
+	e7qqy,
+	eM9Sf,
+	eoTjO,
+	eYzT5,
+	eUFep,
+	eTF9d,
+	edZFM,
+	eJwbp,
+	eQOQY,
+	e183D,
+	erhKV, eeVOu,
+	ef0Oa,
+	ebz4f, e87Fj, egBmc, eIiRt, eQAKP, eQRQ7, eTA7g, exxd5, e1thC, eTkIk, eaH8z, eyR4K, ewA25, eqN72,
+	eJdLg, elQqc, etY9n, eV81X, e6hoD, eakCA, e8noA, ewoU2, eMTwc, eRP6U,
+	ezHu9, ekeLQ, eFQEK, exf85,
+	eLJ4M,
+	ei968, ec8Ni,
+	edGNJ,
+	ebj4t,
+	eH0qJ,
+	elvY8, efQlb, eIDd2, edC3F, ePwS6, ei2lo, erzo1,
+	e5Ld5, ecFbP,
+	ec9eP,
+	en3Vp, eDJxW, ehoDt, eVIpU,
+	eM0gW, eHpwu,
+	eQRO2, eGJBc, e6eo3, eCJ26,
+	eUpkU, e0mJm,
+	erXRE, eXdI4, eRtnA, erLQn,
+	enWOW, eyLo9,
+	eK921,
+	e5LqN, evndr, emQNx,
+	eKStC, eEBsT,
+	eIyYn, eqk6n,
+	e19Fa,
+	eIkXl,
+	elrbE,
+	ew34p,
+	eDZyo, eL6KI, eud5X,
+	ey29z,
+	eMKMZ,
+	eNxg9, eZc1c,
+	elLa6,
+	eh3hZ, ecXbC,
+	eXW48,
+	eBXzg,
+	ew1MU, eFXmQ, eYgVK,
+	e83lM, eomN1,
+	eRgTj,
+	eZWNZ, eYlTE, elFin,
+	e8mZB,
+	eKoCC, eJjdu,
+	epfm6,
+	edmBR,
+	e51Zm, ejlL9, efafH, e7tfV, ewIGB, e9OZk, euTup, eBNe3,
+	eDvfU,
+	eyeqt, eexAC,
+	ebFhQ, ep1t8, evyyi, e8lay, esL6c, eijiK, euWWc,
+	e0YwT, edg4q,
+	enB9h, eIbWH,
+	eFx0U,
+	ecaZC, ehXzF, eDjpP, eEPuc,
+	eTpWL, eWAIL,
+	etfSC,
+	ejLFR,
+	eY36G, eOmet,
+	eo1e8, e2EaM,
+	evNMf,
+	eXpkA, emR6Z,
+	e4ijn, eUtyZ, eG00L,
+	emnfp,
+	epQC8, e0WtA,
+	eQstg,
+	e6CW3, eJeyi,
+	eNniX,
+	evunP, ezfzD, eQjPN, eG52Y,
+	ehz5c, en5l9, edvSO, eQvKe, e3SdD, e0zxP,
+	erKcY, eYW7z,
+	e0a0b, eqpX5,
+	ewhzy,
+	epMO4,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	es5UV, eA2NP,
+	eVM1p,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	eoAhg, evKdz, efel2,
+	eu3R1,
+	elSNV,
+	e0vDA,
+	ehaCY, eU1Tu, eTrXr,
+	eOfYK, eCVAt,
+	e4dOd,
+	e9tVd, egy6N, eLH6o, evenz, e84y0,
+	emKmp, esqJj, e9dlq,
+	eRCbe, eCdT2, eWNEK, eSmEl, ecWhK,
+	etoDp, eyxst, eL9N9,
+	evsPZ, euX3w, egDmb, epxNA, eaBej, eFYyC,
+	eeMkX, eQEYF, eMqFB,
+	eGXDT, eGOKL, efZd3, eL2pc, eRzVB, eKMjU, ehtVF, eJMNp, etip6, edkx2,
+	eb21n, eG6wY,
+	eVaKW, edsaq,
+	eqMbq,
+	egsIJ, eVpgS, eHdGX,
+	egnOp, e1rja,
+	eKda3, eZnMt, e6qM7, e9oMs,
+	emDzT,
+	ecXa1, euXz3, ecsmB, eTWdJ, eepTh, eXD1W,
+	e6vfw, eToXB, eBbV6,
+	etZlM, eAdWc,
+	eiUJj, eqf9O,
+	eibBv, eCLki,
+	ePhhM, ec3ix, eM1A2,
+	eQ238, eLirH, e5JVO,
+	eatV9, eUm5F, eoOty,
+	eTwfL, e0bUl, eNPyk, eYJQY,
+	eQ3xW, eiHvh, eblbv,
+	ehTxW, ecWhG,
+	eafXZ, eghIT, eXaSM,
+	ehSGw, eNcXF, eGTMM, e5wSH,
+	eV188, eaDHO, eYstL,
+	eZkzC, eGwIN, eWItG, ell6t, e5lkH, eVNhr, eifpI, eNV8M,
+	ey5wd,
+	eJyN6, ertvs, eWOIB, eyfmT, eU2kV,
+	eR9gK,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	e7Klj, eSI7P, e6Eak, e2qEv, erj8R, e6stO, eY6CM, e308y,
+	em87G,
+	eNVEn, eJHwo, ew0yG, epPrQ, eo09p, eMINM,
+	eZvTk smithy.SchemaExtensions
+
+var iwqzU = n("BatchCreateRumMetricDefinitions")
+var ipiCS = n("BatchDeleteRumMetricDefinitions")
+var ihTI9 = n("BatchGetRumMetricDefinitions")
+var idjdJ = n("CreateAppMonitor")
+var iTTXl = n("DeleteAppMonitor")
+var i3kzo = n("DeleteResourcePolicy")
+var io2rl = n("DeleteRumMetricsDestination")
+var ifqXk = n("GetAppMonitor")
+var ivYoe = n("GetAppMonitorData")
+var ibnaL = n("GetResourcePolicy")
+var i6haq = n("ListAppMonitors")
+var i7qqy = n("ListRumMetricsDestinations")
+var iM9Sf = n("ListTagsForResource")
+var ioTjO = n("PutResourcePolicy")
+var iYzT5 = n("PutRumEvents")
+var iUFep = n("PutRumMetricsDestination")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iJwbp = n("UpdateAppMonitor")
+var iQOQY = n("UpdateRumMetricDefinition")
+var i183D = n("RUM")
+var irhKV = n("AccessDeniedException")
+var if0Oa = n("Alias")
+var ibz4f = n("AppMonitor")
+var iJdLg = n("AppMonitorConfiguration")
+var izHu9 = n("AppMonitorDetails")
+var iLJ4M = n("AppMonitorDomain")
+var ii968 = n("AppMonitorDomainList")
+var idGNJ = n("AppMonitorId")
+var ibj4t = n("AppMonitorName")
+var iH0qJ = n("AppMonitorPlatform")
+var ilvY8 = n("AppMonitorSummary")
+var i5Ld5 = n("AppMonitorSummaryList")
+var ic9eP = n("Arn")
+var in3Vp = n("BatchCreateRumMetricDefinitionsError")
+var iM0gW = n("BatchCreateRumMetricDefinitionsErrors")
+var iQRO2 = n("BatchDeleteRumMetricDefinitionsError")
+var iUpkU = n("BatchDeleteRumMetricDefinitionsErrors")
+var irXRE = n("ConflictException")
+var inWOW = n("CustomEvents")
+var iK921 = n("CustomEventsStatus")
+var i5LqN = n("CwLog")
+var iKStC = n("DataStorage")
+var iIyYn = n("DeobfuscationConfiguration")
+var i19Fa = n("DeobfuscationS3Uri")
+var iIkXl = n("DeobfuscationStatus")
+var ilrbE = n("DestinationArn")
+var iw34p = n("DimensionKey")
+var iDZyo = n("DimensionKeysMap")
+var iy29z = n("DimensionName")
+var iMKMZ = n("EventData")
+var iNxg9 = n("EventDataList")
+var ilLa6 = n("EventPattern")
+var ih3hZ = n("FavoritePages")
+var iXW48 = n("IamRoleArn")
+var iBXzg = n("IdentityPoolId")
+var iw1MU = n("InternalServerException")
+var i83lM = n("InvalidPolicyRevisionIdException")
+var iRgTj = n("ISOTimestampString")
+var iZWNZ = n("JavaScriptSourceMaps")
+var i8mZB = n("JsonValue")
+var iKoCC = n("MalformedPolicyDocumentException")
+var ipfm6 = n("MaxQueryResults")
+var idmBR = n("MaxResultsInteger")
+var i51Zm = n("MetricDefinition")
+var iDvfU = n("MetricDefinitionId")
+var iyeqt = n("MetricDefinitionIds")
+var ibFhQ = n("MetricDefinitionRequest")
+var i0YwT = n("MetricDefinitions")
+var inB9h = n("MetricDefinitionsRequest")
+var iFx0U = n("MetricDestination")
+var icaZC = n("MetricDestinationSummary")
+var iTpWL = n("MetricDestinationSummaryList")
+var itfSC = n("MetricName")
+var ijLFR = n("Namespace")
+var iY36G = n("Pages")
+var io1e8 = n("PolicyNotFoundException")
+var ivNMf = n("PolicyRevisionId")
+var iXpkA = n("PolicySizeLimitExceededException")
+var i4ijn = n("QueryFilter")
+var imnfp = n("QueryFilterKey")
+var ipQC8 = n("QueryFilters")
+var iQstg = n("QueryFilterValue")
+var i6CW3 = n("QueryFilterValueList")
+var iNniX = n("QueryTimestamp")
+var ivunP = n("ResourceNotFoundException")
+var ihz5c = n("RumEvent")
+var irKcY = n("RumEventList")
+var i0a0b = n("ServiceQuotaExceededException")
+var iwhzy = n("SessionSampleRate")
+var ipMO4 = n("StateEnum")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var is5UV = n("Telemetries")
+var iVM1p = n("Telemetry")
+var iOkKV = n("ThrottlingException")
+var ioAhg = n("TimeRange")
+var iu3R1 = n("Token")
+var ilSNV = n("UnitLabel")
+var i0vDA = n("Url")
+var ihaCY = n("UserDetails")
+var iOfYK = n("ValidationException")
+var i4dOd = n("ValueKey")
+var i9tVd = n("BatchCreateRumMetricDefinitionsRequest")
+var imKmp = n("BatchCreateRumMetricDefinitionsResponse")
+var iRCbe = n("BatchDeleteRumMetricDefinitionsRequest")
+var itoDp = n("BatchDeleteRumMetricDefinitionsResponse")
+var ivsPZ = n("BatchGetRumMetricDefinitionsRequest")
+var ieMkX = n("BatchGetRumMetricDefinitionsResponse")
+var iGXDT = n("CreateAppMonitorRequest")
+var ib21n = n("CreateAppMonitorResponse")
+var iVaKW = n("DeleteAppMonitorRequest")
+var iqMbq = n("DeleteAppMonitorResponse")
+var igsIJ = n("DeleteResourcePolicyRequest")
+var ignOp = n("DeleteResourcePolicyResponse")
+var iKda3 = n("DeleteRumMetricsDestinationRequest")
+var imDzT = n("DeleteRumMetricsDestinationResponse")
+var icXa1 = n("GetAppMonitorDataRequest")
+var i6vfw = n("GetAppMonitorDataResponse")
+var itZlM = n("GetAppMonitorRequest")
+var iiUJj = n("GetAppMonitorResponse")
+var iibBv = n("GetResourcePolicyRequest")
+var iPhhM = n("GetResourcePolicyResponse")
+var iQ238 = n("ListAppMonitorsRequest")
+var iatV9 = n("ListAppMonitorsResponse")
+var iTwfL = n("ListRumMetricsDestinationsRequest")
+var iQ3xW = n("ListRumMetricsDestinationsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ihSGw = n("PutResourcePolicyRequest")
+var iV188 = n("PutResourcePolicyResponse")
+var iZkzC = n("PutRumEventsRequest")
+var iy5wd = n("PutRumEventsResponse")
+var iJyN6 = n("PutRumMetricsDestinationRequest")
+var iR9gK = n("PutRumMetricsDestinationResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i7Klj = n("UpdateAppMonitorRequest")
+var im87G = n("UpdateAppMonitorResponse")
+var iNVEn = n("UpdateRumMetricDefinitionRequest")
+var iZvTk = n("UpdateRumMetricDefinitionResponse")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/rummetrics/{AppMonitorName}/metrics",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/rummetrics/{AppMonitorName}/metrics",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/rummetrics/{AppMonitorName}/metrics",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/appmonitor",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/appmonitor/{Name}",
-	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/appmonitor/{Name}/policy",
+	URI:  "/appmonitor/{Name}",
 	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/appmonitor/{Name}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/rummetrics/{AppMonitorName}/metricsdestination",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/appmonitor/{Name}",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/appmonitor/{Name}/data",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/appmonitor/{Name}/policy",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/appmonitors",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/rummetrics/{AppMonitorName}/metricsdestination",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/appmonitor/{Name}/policy",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/appmonitors/{Id}/",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/rummetrics/{AppMonitorName}/metricsdestination",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/appmonitor/{Name}",
 	Code: 200}}, DirectMask: 0x2}
 var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/appmonitor/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/rummetrics/{AppMonitorName}/metrics",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "destination"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "destinationArn"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "metricDefinitionIds"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyRevisionId"}}, DirectMask: 0x10}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "destination"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "destinationArn"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "metricDefinitionIds"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyRevisionId"}}, DirectMask: 0x10}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAppMonitor = smithy.SchemaMembers{List: []*smithy.Schema{&sAppMonitor_Name, &sAppMonitor_Domain, &sAppMonitor_DomainList, &sAppMonitor_Id, &sAppMonitor_Created, &sAppMonitor_LastModified, &sAppMonitor_Tags, &sAppMonitor_State, &sAppMonitor_AppMonitorConfiguration, &sAppMonitor_DataStorage, &sAppMonitor_CustomEvents, &sAppMonitor_DeobfuscationConfiguration, &sAppMonitor_Platform}, Hash: &hAppMonitor}
-var mAppMonitorConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAppMonitorConfiguration_IdentityPoolId, &sAppMonitorConfiguration_ExcludedPages, &sAppMonitorConfiguration_IncludedPages, &sAppMonitorConfiguration_FavoritePages, &sAppMonitorConfiguration_SessionSampleRate, &sAppMonitorConfiguration_GuestRoleArn, &sAppMonitorConfiguration_AllowCookies, &sAppMonitorConfiguration_Telemetries, &sAppMonitorConfiguration_EnableXRay}, Hash: &hAppMonitorConfiguration}
-var mAppMonitorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sAppMonitorDetails_name, &sAppMonitorDetails_id, &sAppMonitorDetails_version}}
-var m_AppMonitorDomainList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AppMonitorDomainList_member}}
-var mAppMonitorSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAppMonitorSummary_Name, &sAppMonitorSummary_Id, &sAppMonitorSummary_Created, &sAppMonitorSummary_LastModified, &sAppMonitorSummary_State, &sAppMonitorSummary_Platform}}
-var m_AppMonitorSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AppMonitorSummaryList_member}}
-var mBatchCreateRumMetricDefinitionsError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateRumMetricDefinitionsError_MetricDefinition, &sBatchCreateRumMetricDefinitionsError_ErrorCode, &sBatchCreateRumMetricDefinitionsError_ErrorMessage}}
-var m_BatchCreateRumMetricDefinitionsErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchCreateRumMetricDefinitionsErrors_member}}
-var mBatchDeleteRumMetricDefinitionsError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteRumMetricDefinitionsError_MetricDefinitionId, &sBatchDeleteRumMetricDefinitionsError_ErrorCode, &sBatchDeleteRumMetricDefinitionsError_ErrorMessage}}
-var m_BatchDeleteRumMetricDefinitionsErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchDeleteRumMetricDefinitionsErrors_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceName, &sConflictException_resourceType}}
-var mCustomEvents = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomEvents_Status}}
-var mCwLog = smithy.SchemaMembers{List: []*smithy.Schema{&sCwLog_CwLogEnabled, &sCwLog_CwLogGroup}}
-var mDataStorage = smithy.SchemaMembers{List: []*smithy.Schema{&sDataStorage_CwLog}}
-var mDeobfuscationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDeobfuscationConfiguration_JavaScriptSourceMaps}}
-var m_DimensionKeysMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DimensionKeysMap_key, &s_DimensionKeysMap_value}}
-var m_EventDataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventDataList_member}}
-var m_FavoritePages = smithy.SchemaMembers{List: []*smithy.Schema{&s_FavoritePages_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mInvalidPolicyRevisionIdException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidPolicyRevisionIdException_message}}
-var mJavaScriptSourceMaps = smithy.SchemaMembers{List: []*smithy.Schema{&sJavaScriptSourceMaps_Status, &sJavaScriptSourceMaps_S3Uri}}
-var mMalformedPolicyDocumentException = smithy.SchemaMembers{List: []*smithy.Schema{&sMalformedPolicyDocumentException_message}}
-var mMetricDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDefinition_MetricDefinitionId, &sMetricDefinition_Name, &sMetricDefinition_ValueKey, &sMetricDefinition_UnitLabel, &sMetricDefinition_DimensionKeys, &sMetricDefinition_EventPattern, &sMetricDefinition_Namespace}}
-var m_MetricDefinitionIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricDefinitionIds_member}}
-var mMetricDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDefinitionRequest_Name, &sMetricDefinitionRequest_ValueKey, &sMetricDefinitionRequest_UnitLabel, &sMetricDefinitionRequest_DimensionKeys, &sMetricDefinitionRequest_EventPattern, &sMetricDefinitionRequest_Namespace}}
-var m_MetricDefinitions = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricDefinitions_member}}
-var m_MetricDefinitionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricDefinitionsRequest_member}}
-var mMetricDestinationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDestinationSummary_Destination, &sMetricDestinationSummary_DestinationArn, &sMetricDestinationSummary_IamRoleArn}}
-var m_MetricDestinationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricDestinationSummaryList_member}}
-var m_Pages = smithy.SchemaMembers{List: []*smithy.Schema{&s_Pages_member}}
-var mPolicyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyNotFoundException_message}}
-var mPolicySizeLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicySizeLimitExceededException_message}}
-var mQueryFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryFilter_Name, &sQueryFilter_Values}}
-var m_QueryFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryFilters_member}}
-var m_QueryFilterValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryFilterValueList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceName, &sResourceNotFoundException_resourceType}}
-var mRumEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sRumEvent_id, &sRumEvent_timestamp, &sRumEvent_type, &sRumEvent_metadata, &sRumEvent_details}}
-var m_RumEventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RumEventList_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var m_Telemetries = smithy.SchemaMembers{List: []*smithy.Schema{&s_Telemetries_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeRange_After, &sTimeRange_Before}}
-var mUserDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sUserDetails_userId, &sUserDetails_sessionId}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mBatchCreateRumMetricDefinitionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateRumMetricDefinitionsRequest_AppMonitorName, &sBatchCreateRumMetricDefinitionsRequest_Destination, &sBatchCreateRumMetricDefinitionsRequest_DestinationArn, &sBatchCreateRumMetricDefinitionsRequest_MetricDefinitions}}
-var mBatchCreateRumMetricDefinitionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateRumMetricDefinitionsResponse_Errors, &sBatchCreateRumMetricDefinitionsResponse_MetricDefinitions}}
-var mBatchDeleteRumMetricDefinitionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteRumMetricDefinitionsRequest_AppMonitorName, &sBatchDeleteRumMetricDefinitionsRequest_Destination, &sBatchDeleteRumMetricDefinitionsRequest_DestinationArn, &sBatchDeleteRumMetricDefinitionsRequest_MetricDefinitionIds}}
-var mBatchDeleteRumMetricDefinitionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteRumMetricDefinitionsResponse_Errors, &sBatchDeleteRumMetricDefinitionsResponse_MetricDefinitionIds}}
-var mBatchGetRumMetricDefinitionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetRumMetricDefinitionsRequest_AppMonitorName, &sBatchGetRumMetricDefinitionsRequest_Destination, &sBatchGetRumMetricDefinitionsRequest_DestinationArn, &sBatchGetRumMetricDefinitionsRequest_MaxResults, &sBatchGetRumMetricDefinitionsRequest_NextToken}}
-var mBatchGetRumMetricDefinitionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetRumMetricDefinitionsResponse_MetricDefinitions, &sBatchGetRumMetricDefinitionsResponse_NextToken}}
-var mCreateAppMonitorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppMonitorRequest_Name, &sCreateAppMonitorRequest_Domain, &sCreateAppMonitorRequest_DomainList, &sCreateAppMonitorRequest_Tags, &sCreateAppMonitorRequest_AppMonitorConfiguration, &sCreateAppMonitorRequest_CwLogEnabled, &sCreateAppMonitorRequest_CustomEvents, &sCreateAppMonitorRequest_DeobfuscationConfiguration, &sCreateAppMonitorRequest_Platform}, Hash: &hCreateAppMonitorRequest}
-var mCreateAppMonitorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppMonitorResponse_Id}}
-var mDeleteAppMonitorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAppMonitorRequest_Name}}
-var mDeleteResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourcePolicyRequest_Name, &sDeleteResourcePolicyRequest_PolicyRevisionId}}
-var mDeleteResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourcePolicyResponse_PolicyRevisionId}}
-var mDeleteRumMetricsDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRumMetricsDestinationRequest_AppMonitorName, &sDeleteRumMetricsDestinationRequest_Destination, &sDeleteRumMetricsDestinationRequest_DestinationArn}}
-var mGetAppMonitorDataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppMonitorDataRequest_Name, &sGetAppMonitorDataRequest_TimeRange, &sGetAppMonitorDataRequest_Filters, &sGetAppMonitorDataRequest_MaxResults, &sGetAppMonitorDataRequest_NextToken}}
-var mGetAppMonitorDataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppMonitorDataResponse_Events, &sGetAppMonitorDataResponse_NextToken}}
-var mGetAppMonitorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppMonitorRequest_Name}}
-var mGetAppMonitorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppMonitorResponse_AppMonitor}}
-var mGetResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyRequest_Name}}
-var mGetResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyResponse_PolicyDocument, &sGetResourcePolicyResponse_PolicyRevisionId}}
-var mListAppMonitorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppMonitorsRequest_MaxResults, &sListAppMonitorsRequest_NextToken}}
-var mListAppMonitorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppMonitorsResponse_NextToken, &sListAppMonitorsResponse_AppMonitorSummaries}}
-var mListRumMetricsDestinationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRumMetricsDestinationsRequest_AppMonitorName, &sListRumMetricsDestinationsRequest_MaxResults, &sListRumMetricsDestinationsRequest_NextToken}}
-var mListRumMetricsDestinationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRumMetricsDestinationsResponse_Destinations, &sListRumMetricsDestinationsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_ResourceArn, &sListTagsForResourceResponse_Tags}}
-var mPutResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyRequest_Name, &sPutResourcePolicyRequest_PolicyDocument, &sPutResourcePolicyRequest_PolicyRevisionId}}
-var mPutResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyResponse_PolicyDocument, &sPutResourcePolicyResponse_PolicyRevisionId}}
-var mPutRumEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRumEventsRequest_Id, &sPutRumEventsRequest_BatchId, &sPutRumEventsRequest_AppMonitorDetails, &sPutRumEventsRequest_UserDetails, &sPutRumEventsRequest_RumEvents, &sPutRumEventsRequest_Alias, &sPutRumEventsRequest_SessionMetadata}}
-var mPutRumMetricsDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRumMetricsDestinationRequest_AppMonitorName, &sPutRumMetricsDestinationRequest_Destination, &sPutRumMetricsDestinationRequest_DestinationArn, &sPutRumMetricsDestinationRequest_IamRoleArn}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateAppMonitorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAppMonitorRequest_Name, &sUpdateAppMonitorRequest_Domain, &sUpdateAppMonitorRequest_DomainList, &sUpdateAppMonitorRequest_AppMonitorConfiguration, &sUpdateAppMonitorRequest_CwLogEnabled, &sUpdateAppMonitorRequest_CustomEvents, &sUpdateAppMonitorRequest_DeobfuscationConfiguration}}
-var mUpdateRumMetricDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRumMetricDefinitionRequest_AppMonitorName, &sUpdateRumMetricDefinitionRequest_Destination, &sUpdateRumMetricDefinitionRequest_DestinationArn, &sUpdateRumMetricDefinitionRequest_MetricDefinition, &sUpdateRumMetricDefinitionRequest_MetricDefinitionId}}
+var mrhKV = l(&seVOu)
+var mbz4f = lh(&hbz4f, &s87Fj, &sgBmc, &sIiRt, &sQAKP, &sQRQ7, &sTA7g, &sxxd5, &s1thC, &sTkIk, &saH8z, &syR4K, &swA25, &sqN72)
+var mJdLg = lh(&hJdLg, &slQqc, &stY9n, &sV81X, &s6hoD, &sakCA, &s8noA, &swoU2, &sMTwc, &sRP6U)
+var mzHu9 = l(&skeLQ, &sFQEK, &sxf85)
+var mi968 = l(&sc8Ni)
+var mlvY8 = l(&sfQlb, &sIDd2, &sdC3F, &sPwS6, &si2lo, &srzo1)
+var m5Ld5 = l(&scFbP)
+var mn3Vp = l(&sDJxW, &shoDt, &sVIpU)
+var mM0gW = l(&sHpwu)
+var mQRO2 = l(&sGJBc, &s6eo3, &sCJ26)
+var mUpkU = l(&s0mJm)
+var mrXRE = l(&sXdI4, &sRtnA, &srLQn)
+var mnWOW = l(&syLo9)
+var m5LqN = l(&svndr, &smQNx)
+var mKStC = l(&sEBsT)
+var mIyYn = l(&sqk6n)
+var mDZyo = l(&sL6KI, &sud5X)
+var mNxg9 = l(&sZc1c)
+var mh3hZ = l(&scXbC)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var m83lM = l(&somN1)
+var mZWNZ = l(&sYlTE, &slFin)
+var mKoCC = l(&sJjdu)
+var m51Zm = l(&sjlL9, &sfafH, &s7tfV, &swIGB, &s9OZk, &suTup, &sBNe3)
+var myeqt = l(&sexAC)
+var mbFhQ = l(&sp1t8, &svyyi, &s8lay, &ssL6c, &sijiK, &suWWc)
+var m0YwT = l(&sdg4q)
+var mnB9h = l(&sIbWH)
+var mcaZC = l(&shXzF, &sDjpP, &sEPuc)
+var mTpWL = l(&sWAIL)
+var mY36G = l(&sOmet)
+var mo1e8 = l(&s2EaM)
+var mXpkA = l(&smR6Z)
+var m4ijn = l(&sUtyZ, &sG00L)
+var mpQC8 = l(&s0WtA)
+var m6CW3 = l(&sJeyi)
+var mvunP = l(&szfzD, &sQjPN, &sG52Y)
+var mhz5c = l(&sn5l9, &sdvSO, &sQvKe, &s3SdD, &s0zxP)
+var mrKcY = l(&sYW7z)
+var m0a0b = l(&sqpX5)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var ms5UV = l(&sA2NP)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var moAhg = l(&svKdz, &sfel2)
+var mhaCY = l(&sU1Tu, &sTrXr)
+var mOfYK = l(&sCVAt)
+var m9tVd = l(&sgy6N, &sLH6o, &svenz, &s84y0)
+var mmKmp = l(&ssqJj, &s9dlq)
+var mRCbe = l(&sCdT2, &sWNEK, &sSmEl, &scWhK)
+var mtoDp = l(&syxst, &sL9N9)
+var mvsPZ = l(&suX3w, &sgDmb, &spxNA, &saBej, &sFYyC)
+var meMkX = l(&sQEYF, &sMqFB)
+var mGXDT = lh(&hGXDT, &sGOKL, &sfZd3, &sL2pc, &sRzVB, &sKMjU, &shtVF, &sJMNp, &stip6, &sdkx2)
+var mb21n = l(&sG6wY)
+var mVaKW = l(&sdsaq)
+var mgsIJ = l(&sVpgS, &sHdGX)
+var mgnOp = l(&s1rja)
+var mKda3 = l(&sZnMt, &s6qM7, &s9oMs)
+var mcXa1 = l(&suXz3, &scsmB, &sTWdJ, &sepTh, &sXD1W)
+var m6vfw = l(&sToXB, &sBbV6)
+var mtZlM = l(&sAdWc)
+var miUJj = l(&sqf9O)
+var mibBv = l(&sCLki)
+var mPhhM = l(&sc3ix, &sM1A2)
+var mQ238 = l(&sLirH, &s5JVO)
+var matV9 = l(&sUm5F, &soOty)
+var mTwfL = l(&s0bUl, &sNPyk, &sYJQY)
+var mQ3xW = l(&siHvh, &sblbv)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sghIT, &sXaSM)
+var mhSGw = l(&sNcXF, &sGTMM, &s5wSH)
+var mV188 = l(&saDHO, &sYstL)
+var mZkzC = l(&sGwIN, &sWItG, &sll6t, &s5lkH, &sVNhr, &sifpI, &sNV8M)
+var mJyN6 = l(&srtvs, &sWOIB, &syfmT, &sU2kV)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var m7Klj = l(&sSI7P, &s6Eak, &s2qEv, &srj8R, &s6stO, &sY6CM, &s308y)
+var mNVEn = l(&sJHwo, &sw0yG, &spPrQ, &so09p, &sMINM)
 
-var hAppMonitor = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var hbz4f = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	3, 1, 5, 0, 4, 0, 6, 12, 0, 0, 0, 0, 2, 10, 0, 0, 0, 9, 0, 0, 11, 0, 7, 8,
 	0, 0, 0, 0, 13, 0, 0, 0,
 }}
-var hAppMonitorConfiguration = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hJdLg = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 1, 0, 0, 0, 0, 0, 5, 0, 7, 0, 9, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0,
 	8, 0, 0, 0, 4, 6, 3, 0,
 }}
-var hCreateAppMonitorRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hGXDT = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 3, 0, 5, 0, 0, 0, 2, 0, 8, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 7,
 	0, 0, 6, 0, 0, 0, 9, 0,
 }}
 
-var sBatchCreateRumMetricDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateRumMetricDefinitions, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eBatchCreateRumMetricDefinitions})
-var sBatchDeleteRumMetricDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteRumMetricDefinitions, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eBatchDeleteRumMetricDefinitions})
-var sBatchGetRumMetricDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetRumMetricDefinitions, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetRumMetricDefinitions})
-var sCreateAppMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppMonitor, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateAppMonitor})
-var sDeleteAppMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppMonitor, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAppMonitor})
-var sDeleteResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicy, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourcePolicy})
-var sDeleteRumMetricsDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRumMetricsDestination, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRumMetricsDestination})
-var sGetAppMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppMonitor, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetAppMonitor})
-var sGetAppMonitorData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppMonitorData, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetAppMonitorData})
-var sGetResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicy, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetResourcePolicy})
-var sListAppMonitors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppMonitors, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListAppMonitors})
-var sListRumMetricsDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRumMetricsDestinations, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListRumMetricsDestinations})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicy, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &ePutResourcePolicy})
-var sPutRumEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRumEvents, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &ePutRumEvents})
-var sPutRumMetricsDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRumMetricsDestination, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &ePutRumMetricsDestination})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAppMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppMonitor, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAppMonitor})
-var sUpdateRumMetricDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRumMetricDefinition, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRumMetricDefinition})
-var s_RUM = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RUM, Type: smithy.ShapeTypeService, Ext: &e_RUM})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_Alias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Alias, Type: smithy.ShapeTypeString, Ext: &e_Alias})
-var sAppMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppMonitor, Members: &mAppMonitor, Type: smithy.ShapeTypeStructure, Ext: &eAppMonitor})
-var sAppMonitor_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AppMonitorName, Type: smithy.ShapeTypeString, Ext: &eAppMonitor_Name})
-var sAppMonitor_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_AppMonitorDomain, Type: smithy.ShapeTypeString, Ext: &eAppMonitor_Domain})
-var sAppMonitor_DomainList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainList", ID: &i_AppMonitorDomainList, Members: &m_AppMonitorDomainList, Type: smithy.ShapeTypeList, Ext: &eAppMonitor_DomainList})
-var sAppMonitor_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_AppMonitorId, Type: smithy.ShapeTypeString, Ext: &eAppMonitor_Id})
-var sAppMonitor_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_ISOTimestampString, Type: smithy.ShapeTypeString, Ext: &eAppMonitor_Created})
-var sAppMonitor_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_ISOTimestampString, Type: smithy.ShapeTypeString, Ext: &eAppMonitor_LastModified})
-var sAppMonitor_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eAppMonitor_Tags})
-var sAppMonitor_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_StateEnum, Type: smithy.ShapeTypeString, Ext: &eAppMonitor_State})
-var sAppMonitor_AppMonitorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitorConfiguration", ID: &iAppMonitorConfiguration, Members: &mAppMonitorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAppMonitor_AppMonitorConfiguration})
-var sAppMonitor_DataStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataStorage", ID: &iDataStorage, Members: &mDataStorage, Type: smithy.ShapeTypeStructure, Ext: &eAppMonitor_DataStorage})
-var sAppMonitor_CustomEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomEvents", ID: &iCustomEvents, Members: &mCustomEvents, Type: smithy.ShapeTypeStructure, Ext: &eAppMonitor_CustomEvents})
-var sAppMonitor_DeobfuscationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeobfuscationConfiguration", ID: &iDeobfuscationConfiguration, Members: &mDeobfuscationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAppMonitor_DeobfuscationConfiguration})
-var sAppMonitor_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &i_AppMonitorPlatform, Type: smithy.ShapeTypeString, Ext: &eAppMonitor_Platform})
-var sAppMonitorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppMonitorConfiguration, Members: &mAppMonitorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAppMonitorConfiguration})
-var sAppMonitorConfiguration_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityPoolId", ID: &i_IdentityPoolId, Type: smithy.ShapeTypeString, Ext: &eAppMonitorConfiguration_IdentityPoolId})
-var sAppMonitorConfiguration_ExcludedPages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludedPages", ID: &i_Pages, Members: &m_Pages, Type: smithy.ShapeTypeList, Ext: &eAppMonitorConfiguration_ExcludedPages})
-var sAppMonitorConfiguration_IncludedPages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludedPages", ID: &i_Pages, Members: &m_Pages, Type: smithy.ShapeTypeList, Ext: &eAppMonitorConfiguration_IncludedPages})
-var sAppMonitorConfiguration_FavoritePages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FavoritePages", ID: &i_FavoritePages, Members: &m_FavoritePages, Type: smithy.ShapeTypeList, Ext: &eAppMonitorConfiguration_FavoritePages})
-var sAppMonitorConfiguration_SessionSampleRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionSampleRate", ID: &i_SessionSampleRate, Type: smithy.ShapeTypeDouble, Ext: &eAppMonitorConfiguration_SessionSampleRate})
-var sAppMonitorConfiguration_GuestRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuestRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAppMonitorConfiguration_GuestRoleArn})
-var sAppMonitorConfiguration_AllowCookies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowCookies", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAppMonitorConfiguration_AllowCookies})
-var sAppMonitorConfiguration_Telemetries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Telemetries", ID: &i_Telemetries, Members: &m_Telemetries, Type: smithy.ShapeTypeList, Ext: &eAppMonitorConfiguration_Telemetries})
-var sAppMonitorConfiguration_EnableXRay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableXRay", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAppMonitorConfiguration_EnableXRay})
-var sAppMonitorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppMonitorDetails, Members: &mAppMonitorDetails, Type: smithy.ShapeTypeStructure, Ext: &eAppMonitorDetails})
-var sAppMonitorDetails_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAppMonitorDetails_name})
-var sAppMonitorDetails_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAppMonitorDetails_id})
-var sAppMonitorDetails_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAppMonitorDetails_version})
-var s_AppMonitorDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppMonitorDomain, Type: smithy.ShapeTypeString, Ext: &e_AppMonitorDomain})
-var s_AppMonitorDomainList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppMonitorDomainList, Members: &m_AppMonitorDomainList, Type: smithy.ShapeTypeList, Ext: &e_AppMonitorDomainList})
-var s_AppMonitorDomainList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AppMonitorDomain, Type: smithy.ShapeTypeString, Ext: &e_AppMonitorDomainList_member})
-var s_AppMonitorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppMonitorId, Type: smithy.ShapeTypeString, Ext: &e_AppMonitorId})
-var s_AppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppMonitorName, Type: smithy.ShapeTypeString, Ext: &e_AppMonitorName})
-var s_AppMonitorPlatform = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppMonitorPlatform, Type: smithy.ShapeTypeString, Ext: &e_AppMonitorPlatform})
-var sAppMonitorSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppMonitorSummary, Members: &mAppMonitorSummary, Type: smithy.ShapeTypeStructure, Ext: &eAppMonitorSummary})
-var sAppMonitorSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AppMonitorName, Type: smithy.ShapeTypeString, Ext: &eAppMonitorSummary_Name})
-var sAppMonitorSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_AppMonitorId, Type: smithy.ShapeTypeString, Ext: &eAppMonitorSummary_Id})
-var sAppMonitorSummary_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_ISOTimestampString, Type: smithy.ShapeTypeString, Ext: &eAppMonitorSummary_Created})
-var sAppMonitorSummary_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_ISOTimestampString, Type: smithy.ShapeTypeString, Ext: &eAppMonitorSummary_LastModified})
-var sAppMonitorSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_StateEnum, Type: smithy.ShapeTypeString, Ext: &eAppMonitorSummary_State})
-var sAppMonitorSummary_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &i_AppMonitorPlatform, Type: smithy.ShapeTypeString, Ext: &eAppMonitorSummary_Platform})
-var s_AppMonitorSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppMonitorSummaryList, Members: &m_AppMonitorSummaryList, Type: smithy.ShapeTypeList, Ext: &e_AppMonitorSummaryList})
-var s_AppMonitorSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAppMonitorSummary, Members: &mAppMonitorSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AppMonitorSummaryList_member})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sBatchCreateRumMetricDefinitionsError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateRumMetricDefinitionsError, Members: &mBatchCreateRumMetricDefinitionsError, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateRumMetricDefinitionsError})
-var sBatchCreateRumMetricDefinitionsError_MetricDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDefinition", ID: &iMetricDefinitionRequest, Members: &mMetricDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateRumMetricDefinitionsError_MetricDefinition})
-var sBatchCreateRumMetricDefinitionsError_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchCreateRumMetricDefinitionsError_ErrorCode})
-var sBatchCreateRumMetricDefinitionsError_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchCreateRumMetricDefinitionsError_ErrorMessage})
-var s_BatchCreateRumMetricDefinitionsErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchCreateRumMetricDefinitionsErrors, Members: &m_BatchCreateRumMetricDefinitionsErrors, Type: smithy.ShapeTypeList, Ext: &e_BatchCreateRumMetricDefinitionsErrors})
-var s_BatchCreateRumMetricDefinitionsErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchCreateRumMetricDefinitionsError, Members: &mBatchCreateRumMetricDefinitionsError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchCreateRumMetricDefinitionsErrors_member})
-var sBatchDeleteRumMetricDefinitionsError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteRumMetricDefinitionsError, Members: &mBatchDeleteRumMetricDefinitionsError, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteRumMetricDefinitionsError})
-var sBatchDeleteRumMetricDefinitionsError_MetricDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDefinitionId", ID: &i_MetricDefinitionId, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteRumMetricDefinitionsError_MetricDefinitionId})
-var sBatchDeleteRumMetricDefinitionsError_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteRumMetricDefinitionsError_ErrorCode})
-var sBatchDeleteRumMetricDefinitionsError_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteRumMetricDefinitionsError_ErrorMessage})
-var s_BatchDeleteRumMetricDefinitionsErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchDeleteRumMetricDefinitionsErrors, Members: &m_BatchDeleteRumMetricDefinitionsErrors, Type: smithy.ShapeTypeList, Ext: &e_BatchDeleteRumMetricDefinitionsErrors})
-var s_BatchDeleteRumMetricDefinitionsErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchDeleteRumMetricDefinitionsError, Members: &mBatchDeleteRumMetricDefinitionsError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchDeleteRumMetricDefinitionsErrors_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceName})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sCustomEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomEvents, Members: &mCustomEvents, Type: smithy.ShapeTypeStructure, Ext: &eCustomEvents})
-var sCustomEvents_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_CustomEventsStatus, Type: smithy.ShapeTypeString, Ext: &eCustomEvents_Status})
-var s_CustomEventsStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomEventsStatus, Type: smithy.ShapeTypeString, Ext: &e_CustomEventsStatus})
-var sCwLog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCwLog, Members: &mCwLog, Type: smithy.ShapeTypeStructure, Ext: &eCwLog})
-var sCwLog_CwLogEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CwLogEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCwLog_CwLogEnabled})
-var sCwLog_CwLogGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CwLogGroup", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCwLog_CwLogGroup})
-var sDataStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataStorage, Members: &mDataStorage, Type: smithy.ShapeTypeStructure, Ext: &eDataStorage})
-var sDataStorage_CwLog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CwLog", ID: &iCwLog, Members: &mCwLog, Type: smithy.ShapeTypeStructure, Ext: &eDataStorage_CwLog})
-var sDeobfuscationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeobfuscationConfiguration, Members: &mDeobfuscationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDeobfuscationConfiguration})
-var sDeobfuscationConfiguration_JavaScriptSourceMaps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JavaScriptSourceMaps", ID: &iJavaScriptSourceMaps, Members: &mJavaScriptSourceMaps, Type: smithy.ShapeTypeStructure, Ext: &eDeobfuscationConfiguration_JavaScriptSourceMaps})
-var s_DeobfuscationS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeobfuscationS3Uri, Type: smithy.ShapeTypeString, Ext: &e_DeobfuscationS3Uri})
-var s_DeobfuscationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeobfuscationStatus, Type: smithy.ShapeTypeString, Ext: &e_DeobfuscationStatus})
-var s_DestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DestinationArn, Type: smithy.ShapeTypeString, Ext: &e_DestinationArn})
-var s_DimensionKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionKey, Type: smithy.ShapeTypeString, Ext: &e_DimensionKey})
-var s_DimensionKeysMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionKeysMap, Members: &m_DimensionKeysMap, Type: smithy.ShapeTypeMap, Ext: &e_DimensionKeysMap})
-var s_DimensionKeysMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_DimensionKey, Type: smithy.ShapeTypeString, Ext: &e_DimensionKeysMap_key})
-var s_DimensionKeysMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_DimensionName, Type: smithy.ShapeTypeString, Ext: &e_DimensionKeysMap_value})
-var s_DimensionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DimensionName, Type: smithy.ShapeTypeString, Ext: &e_DimensionName})
-var s_EventData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventData, Type: smithy.ShapeTypeString, Ext: &e_EventData})
-var s_EventDataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventDataList, Members: &m_EventDataList, Type: smithy.ShapeTypeList, Ext: &e_EventDataList})
-var s_EventDataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EventData, Type: smithy.ShapeTypeString, Ext: &e_EventDataList_member})
-var s_EventPattern = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventPattern, Type: smithy.ShapeTypeString, Ext: &e_EventPattern})
-var s_FavoritePages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FavoritePages, Members: &m_FavoritePages, Type: smithy.ShapeTypeList, Ext: &e_FavoritePages})
-var s_FavoritePages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_FavoritePages_member})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var s_IdentityPoolId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityPoolId, Type: smithy.ShapeTypeString, Ext: &e_IdentityPoolId})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var sInvalidPolicyRevisionIdException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidPolicyRevisionIdException, Members: &mInvalidPolicyRevisionIdException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eInvalidPolicyRevisionIdException})
-var sInvalidPolicyRevisionIdException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidPolicyRevisionIdException_message})
-var s_ISOTimestampString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ISOTimestampString, Type: smithy.ShapeTypeString, Ext: &e_ISOTimestampString})
-var sJavaScriptSourceMaps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJavaScriptSourceMaps, Members: &mJavaScriptSourceMaps, Type: smithy.ShapeTypeStructure, Ext: &eJavaScriptSourceMaps})
-var sJavaScriptSourceMaps_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_DeobfuscationStatus, Type: smithy.ShapeTypeString, Ext: &eJavaScriptSourceMaps_Status})
-var sJavaScriptSourceMaps_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_DeobfuscationS3Uri, Type: smithy.ShapeTypeString, Ext: &eJavaScriptSourceMaps_S3Uri})
-var s_JsonValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JsonValue, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &e_JsonValue})
-var sMalformedPolicyDocumentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMalformedPolicyDocumentException, Members: &mMalformedPolicyDocumentException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eMalformedPolicyDocumentException})
-var sMalformedPolicyDocumentException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMalformedPolicyDocumentException_message})
-var s_MaxQueryResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxQueryResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxQueryResults})
-var s_MaxResultsInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResultsInteger, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResultsInteger})
-var sMetricDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDefinition, Members: &mMetricDefinition, Type: smithy.ShapeTypeStructure, Ext: &eMetricDefinition})
-var sMetricDefinition_MetricDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDefinitionId", ID: &i_MetricDefinitionId, Type: smithy.ShapeTypeString, Ext: &eMetricDefinition_MetricDefinitionId})
-var sMetricDefinition_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eMetricDefinition_Name})
-var sMetricDefinition_ValueKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValueKey", ID: &i_ValueKey, Type: smithy.ShapeTypeString, Ext: &eMetricDefinition_ValueKey})
-var sMetricDefinition_UnitLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnitLabel", ID: &i_UnitLabel, Type: smithy.ShapeTypeString, Ext: &eMetricDefinition_UnitLabel})
-var sMetricDefinition_DimensionKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DimensionKeys", ID: &i_DimensionKeysMap, Members: &m_DimensionKeysMap, Type: smithy.ShapeTypeMap, Ext: &eMetricDefinition_DimensionKeys})
-var sMetricDefinition_EventPattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventPattern", ID: &i_EventPattern, Type: smithy.ShapeTypeString, Ext: &eMetricDefinition_EventPattern})
-var sMetricDefinition_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eMetricDefinition_Namespace})
-var s_MetricDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDefinitionId, Type: smithy.ShapeTypeString, Ext: &e_MetricDefinitionId})
-var s_MetricDefinitionIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDefinitionIds, Members: &m_MetricDefinitionIds, Type: smithy.ShapeTypeList, Ext: &e_MetricDefinitionIds})
-var s_MetricDefinitionIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MetricDefinitionId, Type: smithy.ShapeTypeString, Ext: &e_MetricDefinitionIds_member})
-var sMetricDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDefinitionRequest, Members: &mMetricDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eMetricDefinitionRequest})
-var sMetricDefinitionRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eMetricDefinitionRequest_Name})
-var sMetricDefinitionRequest_ValueKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValueKey", ID: &i_ValueKey, Type: smithy.ShapeTypeString, Ext: &eMetricDefinitionRequest_ValueKey})
-var sMetricDefinitionRequest_UnitLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnitLabel", ID: &i_UnitLabel, Type: smithy.ShapeTypeString, Ext: &eMetricDefinitionRequest_UnitLabel})
-var sMetricDefinitionRequest_DimensionKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DimensionKeys", ID: &i_DimensionKeysMap, Members: &m_DimensionKeysMap, Type: smithy.ShapeTypeMap, Ext: &eMetricDefinitionRequest_DimensionKeys})
-var sMetricDefinitionRequest_EventPattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventPattern", ID: &i_EventPattern, Type: smithy.ShapeTypeString, Ext: &eMetricDefinitionRequest_EventPattern})
-var sMetricDefinitionRequest_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Namespace", ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &eMetricDefinitionRequest_Namespace})
-var s_MetricDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDefinitions, Members: &m_MetricDefinitions, Type: smithy.ShapeTypeList, Ext: &e_MetricDefinitions})
-var s_MetricDefinitions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricDefinition, Members: &mMetricDefinition, Type: smithy.ShapeTypeStructure, Ext: &e_MetricDefinitions_member})
-var s_MetricDefinitionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDefinitionsRequest, Members: &m_MetricDefinitionsRequest, Type: smithy.ShapeTypeList, Ext: &e_MetricDefinitionsRequest})
-var s_MetricDefinitionsRequest_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricDefinitionRequest, Members: &mMetricDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &e_MetricDefinitionsRequest_member})
-var s_MetricDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDestination, Type: smithy.ShapeTypeString, Ext: &e_MetricDestination})
-var sMetricDestinationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDestinationSummary, Members: &mMetricDestinationSummary, Type: smithy.ShapeTypeStructure, Ext: &eMetricDestinationSummary})
-var sMetricDestinationSummary_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &i_MetricDestination, Type: smithy.ShapeTypeString, Ext: &eMetricDestinationSummary_Destination})
-var sMetricDestinationSummary_DestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationArn", ID: &i_DestinationArn, Type: smithy.ShapeTypeString, Ext: &eMetricDestinationSummary_DestinationArn})
-var sMetricDestinationSummary_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eMetricDestinationSummary_IamRoleArn})
-var s_MetricDestinationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDestinationSummaryList, Members: &m_MetricDestinationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_MetricDestinationSummaryList})
-var s_MetricDestinationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricDestinationSummary, Members: &mMetricDestinationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MetricDestinationSummaryList_member})
-var s_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &e_MetricName})
-var s_Namespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Namespace, Type: smithy.ShapeTypeString, Ext: &e_Namespace})
-var s_Pages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Pages, Members: &m_Pages, Type: smithy.ShapeTypeList, Ext: &e_Pages})
-var s_Pages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &e_Pages_member})
-var sPolicyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyNotFoundException, Members: &mPolicyNotFoundException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &ePolicyNotFoundException})
-var sPolicyNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePolicyNotFoundException_message})
-var s_PolicyRevisionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyRevisionId, Type: smithy.ShapeTypeString, Ext: &e_PolicyRevisionId})
-var sPolicySizeLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicySizeLimitExceededException, Members: &mPolicySizeLimitExceededException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &ePolicySizeLimitExceededException})
-var sPolicySizeLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePolicySizeLimitExceededException_message})
-var sQueryFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryFilter, Members: &mQueryFilter, Type: smithy.ShapeTypeStructure, Ext: &eQueryFilter})
-var sQueryFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_QueryFilterKey, Type: smithy.ShapeTypeString, Ext: &eQueryFilter_Name})
-var sQueryFilter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_QueryFilterValueList, Members: &m_QueryFilterValueList, Type: smithy.ShapeTypeList, Ext: &eQueryFilter_Values})
-var s_QueryFilterKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryFilterKey, Type: smithy.ShapeTypeString, Ext: &e_QueryFilterKey})
-var s_QueryFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryFilters, Members: &m_QueryFilters, Type: smithy.ShapeTypeList, Ext: &e_QueryFilters})
-var s_QueryFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueryFilter, Members: &mQueryFilter, Type: smithy.ShapeTypeStructure, Ext: &e_QueryFilters_member})
-var s_QueryFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryFilterValue, Type: smithy.ShapeTypeString, Ext: &e_QueryFilterValue})
-var s_QueryFilterValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryFilterValueList, Members: &m_QueryFilterValueList, Type: smithy.ShapeTypeList, Ext: &e_QueryFilterValueList})
-var s_QueryFilterValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_QueryFilterValue, Type: smithy.ShapeTypeString, Ext: &e_QueryFilterValueList_member})
-var s_QueryTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryTimestamp, Type: smithy.ShapeTypeLong, Ext: &e_QueryTimestamp})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceName})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sRumEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRumEvent, Members: &mRumEvent, Type: smithy.ShapeTypeStructure, Ext: &eRumEvent})
-var sRumEvent_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRumEvent_id})
-var sRumEvent_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRumEvent_timestamp})
-var sRumEvent_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRumEvent_type})
-var sRumEvent_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_JsonValue, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eRumEvent_metadata})
-var sRumEvent_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_JsonValue, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eRumEvent_details})
-var s_RumEventList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RumEventList, Members: &m_RumEventList, Type: smithy.ShapeTypeList, Ext: &e_RumEventList})
-var s_RumEventList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRumEvent, Members: &mRumEvent, Type: smithy.ShapeTypeStructure, Ext: &e_RumEventList_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_SessionSampleRate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionSampleRate, Type: smithy.ShapeTypeDouble, Ext: &e_SessionSampleRate})
-var s_StateEnum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StateEnum, Type: smithy.ShapeTypeString, Ext: &e_StateEnum})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_Telemetries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Telemetries, Members: &m_Telemetries, Type: smithy.ShapeTypeList, Ext: &e_Telemetries})
-var s_Telemetries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Telemetry, Type: smithy.ShapeTypeString, Ext: &e_Telemetries_member})
-var s_Telemetry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Telemetry, Type: smithy.ShapeTypeString, Ext: &e_Telemetry})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeRange, Members: &mTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eTimeRange})
-var sTimeRange_After = smithy.NewStaticSchema(smithy.StaticSchema{Member: "After", ID: &i_QueryTimestamp, Type: smithy.ShapeTypeLong, Ext: &eTimeRange_After})
-var sTimeRange_Before = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Before", ID: &i_QueryTimestamp, Type: smithy.ShapeTypeLong, Ext: &eTimeRange_Before})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var s_UnitLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnitLabel, Type: smithy.ShapeTypeString, Ext: &e_UnitLabel})
-var s_Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &e_Url})
-var sUserDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserDetails, Members: &mUserDetails, Type: smithy.ShapeTypeStructure, Ext: &eUserDetails})
-var sUserDetails_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUserDetails_userId})
-var sUserDetails_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUserDetails_sessionId})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_ValueKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValueKey, Type: smithy.ShapeTypeString, Ext: &e_ValueKey})
-var sBatchCreateRumMetricDefinitionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateRumMetricDefinitionsRequest, Members: &mBatchCreateRumMetricDefinitionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateRumMetricDefinitionsRequest})
-var sBatchCreateRumMetricDefinitionsRequest_AppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitorName", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eBatchCreateRumMetricDefinitionsRequest_AppMonitorName})
-var sBatchCreateRumMetricDefinitionsRequest_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &i_MetricDestination, Type: smithy.ShapeTypeString, Ext: &eBatchCreateRumMetricDefinitionsRequest_Destination})
-var sBatchCreateRumMetricDefinitionsRequest_DestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationArn", ID: &i_DestinationArn, Type: smithy.ShapeTypeString, Ext: &eBatchCreateRumMetricDefinitionsRequest_DestinationArn})
-var sBatchCreateRumMetricDefinitionsRequest_MetricDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDefinitions", ID: &i_MetricDefinitionsRequest, Members: &m_MetricDefinitionsRequest, Type: smithy.ShapeTypeList, Ext: &eBatchCreateRumMetricDefinitionsRequest_MetricDefinitions})
-var sBatchCreateRumMetricDefinitionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateRumMetricDefinitionsResponse, Members: &mBatchCreateRumMetricDefinitionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateRumMetricDefinitionsResponse})
-var sBatchCreateRumMetricDefinitionsResponse_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_BatchCreateRumMetricDefinitionsErrors, Members: &m_BatchCreateRumMetricDefinitionsErrors, Type: smithy.ShapeTypeList, Ext: &eBatchCreateRumMetricDefinitionsResponse_Errors})
-var sBatchCreateRumMetricDefinitionsResponse_MetricDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDefinitions", ID: &i_MetricDefinitions, Members: &m_MetricDefinitions, Type: smithy.ShapeTypeList, Ext: &eBatchCreateRumMetricDefinitionsResponse_MetricDefinitions})
-var sBatchDeleteRumMetricDefinitionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteRumMetricDefinitionsRequest, Members: &mBatchDeleteRumMetricDefinitionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteRumMetricDefinitionsRequest})
-var sBatchDeleteRumMetricDefinitionsRequest_AppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitorName", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteRumMetricDefinitionsRequest_AppMonitorName})
-var sBatchDeleteRumMetricDefinitionsRequest_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &i_MetricDestination, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteRumMetricDefinitionsRequest_Destination})
-var sBatchDeleteRumMetricDefinitionsRequest_DestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationArn", ID: &i_DestinationArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteRumMetricDefinitionsRequest_DestinationArn})
-var sBatchDeleteRumMetricDefinitionsRequest_MetricDefinitionIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDefinitionIds", ID: &i_MetricDefinitionIds, Members: &m_MetricDefinitionIds, Traits: &t33, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteRumMetricDefinitionsRequest_MetricDefinitionIds})
-var sBatchDeleteRumMetricDefinitionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteRumMetricDefinitionsResponse, Members: &mBatchDeleteRumMetricDefinitionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteRumMetricDefinitionsResponse})
-var sBatchDeleteRumMetricDefinitionsResponse_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_BatchDeleteRumMetricDefinitionsErrors, Members: &m_BatchDeleteRumMetricDefinitionsErrors, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteRumMetricDefinitionsResponse_Errors})
-var sBatchDeleteRumMetricDefinitionsResponse_MetricDefinitionIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDefinitionIds", ID: &i_MetricDefinitionIds, Members: &m_MetricDefinitionIds, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteRumMetricDefinitionsResponse_MetricDefinitionIds})
-var sBatchGetRumMetricDefinitionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetRumMetricDefinitionsRequest, Members: &mBatchGetRumMetricDefinitionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetRumMetricDefinitionsRequest})
-var sBatchGetRumMetricDefinitionsRequest_AppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitorName", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eBatchGetRumMetricDefinitionsRequest_AppMonitorName})
-var sBatchGetRumMetricDefinitionsRequest_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &i_MetricDestination, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eBatchGetRumMetricDefinitionsRequest_Destination})
-var sBatchGetRumMetricDefinitionsRequest_DestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationArn", ID: &i_DestinationArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eBatchGetRumMetricDefinitionsRequest_DestinationArn})
-var sBatchGetRumMetricDefinitionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResultsInteger, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eBatchGetRumMetricDefinitionsRequest_MaxResults})
-var sBatchGetRumMetricDefinitionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eBatchGetRumMetricDefinitionsRequest_NextToken})
-var sBatchGetRumMetricDefinitionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetRumMetricDefinitionsResponse, Members: &mBatchGetRumMetricDefinitionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetRumMetricDefinitionsResponse})
-var sBatchGetRumMetricDefinitionsResponse_MetricDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDefinitions", ID: &i_MetricDefinitions, Members: &m_MetricDefinitions, Type: smithy.ShapeTypeList, Ext: &eBatchGetRumMetricDefinitionsResponse_MetricDefinitions})
-var sBatchGetRumMetricDefinitionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchGetRumMetricDefinitionsResponse_NextToken})
-var sCreateAppMonitorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppMonitorRequest, Members: &mCreateAppMonitorRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppMonitorRequest})
-var sCreateAppMonitorRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AppMonitorName, Type: smithy.ShapeTypeString, Ext: &eCreateAppMonitorRequest_Name})
-var sCreateAppMonitorRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_AppMonitorDomain, Type: smithy.ShapeTypeString, Ext: &eCreateAppMonitorRequest_Domain})
-var sCreateAppMonitorRequest_DomainList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainList", ID: &i_AppMonitorDomainList, Members: &m_AppMonitorDomainList, Type: smithy.ShapeTypeList, Ext: &eCreateAppMonitorRequest_DomainList})
-var sCreateAppMonitorRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateAppMonitorRequest_Tags})
-var sCreateAppMonitorRequest_AppMonitorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitorConfiguration", ID: &iAppMonitorConfiguration, Members: &mAppMonitorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppMonitorRequest_AppMonitorConfiguration})
-var sCreateAppMonitorRequest_CwLogEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CwLogEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateAppMonitorRequest_CwLogEnabled})
-var sCreateAppMonitorRequest_CustomEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomEvents", ID: &iCustomEvents, Members: &mCustomEvents, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppMonitorRequest_CustomEvents})
-var sCreateAppMonitorRequest_DeobfuscationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeobfuscationConfiguration", ID: &iDeobfuscationConfiguration, Members: &mDeobfuscationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppMonitorRequest_DeobfuscationConfiguration})
-var sCreateAppMonitorRequest_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &i_AppMonitorPlatform, Type: smithy.ShapeTypeString, Ext: &eCreateAppMonitorRequest_Platform})
-var sCreateAppMonitorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppMonitorResponse, Members: &mCreateAppMonitorResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppMonitorResponse})
-var sCreateAppMonitorResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_AppMonitorId, Type: smithy.ShapeTypeString, Ext: &eCreateAppMonitorResponse_Id})
-var sDeleteAppMonitorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppMonitorRequest, Members: &mDeleteAppMonitorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAppMonitorRequest})
-var sDeleteAppMonitorRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eDeleteAppMonitorRequest_Name})
-var sDeleteAppMonitorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppMonitorResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAppMonitorResponse})
-var sDeleteResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyRequest, Members: &mDeleteResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyRequest})
-var sDeleteResourcePolicyRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyRequest_Name})
-var sDeleteResourcePolicyRequest_PolicyRevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyRevisionId", ID: &i_PolicyRevisionId, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyRequest_PolicyRevisionId})
-var sDeleteResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyResponse, Members: &mDeleteResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyResponse})
-var sDeleteResourcePolicyResponse_PolicyRevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyRevisionId", ID: &i_PolicyRevisionId, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyResponse_PolicyRevisionId})
-var sDeleteRumMetricsDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRumMetricsDestinationRequest, Members: &mDeleteRumMetricsDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRumMetricsDestinationRequest})
-var sDeleteRumMetricsDestinationRequest_AppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitorName", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eDeleteRumMetricsDestinationRequest_AppMonitorName})
-var sDeleteRumMetricsDestinationRequest_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &i_MetricDestination, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDeleteRumMetricsDestinationRequest_Destination})
-var sDeleteRumMetricsDestinationRequest_DestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationArn", ID: &i_DestinationArn, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eDeleteRumMetricsDestinationRequest_DestinationArn})
-var sDeleteRumMetricsDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRumMetricsDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRumMetricsDestinationResponse})
-var sGetAppMonitorDataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppMonitorDataRequest, Members: &mGetAppMonitorDataRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAppMonitorDataRequest})
-var sGetAppMonitorDataRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetAppMonitorDataRequest_Name})
-var sGetAppMonitorDataRequest_TimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeRange", ID: &iTimeRange, Members: &mTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eGetAppMonitorDataRequest_TimeRange})
-var sGetAppMonitorDataRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_QueryFilters, Members: &m_QueryFilters, Type: smithy.ShapeTypeList, Ext: &eGetAppMonitorDataRequest_Filters})
-var sGetAppMonitorDataRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxQueryResults, Type: smithy.ShapeTypeInteger, Ext: &eGetAppMonitorDataRequest_MaxResults})
-var sGetAppMonitorDataRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eGetAppMonitorDataRequest_NextToken})
-var sGetAppMonitorDataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppMonitorDataResponse, Members: &mGetAppMonitorDataResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAppMonitorDataResponse})
-var sGetAppMonitorDataResponse_Events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Events", ID: &i_EventDataList, Members: &m_EventDataList, Type: smithy.ShapeTypeList, Ext: &eGetAppMonitorDataResponse_Events})
-var sGetAppMonitorDataResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eGetAppMonitorDataResponse_NextToken})
-var sGetAppMonitorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppMonitorRequest, Members: &mGetAppMonitorRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAppMonitorRequest})
-var sGetAppMonitorRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetAppMonitorRequest_Name})
-var sGetAppMonitorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppMonitorResponse, Members: &mGetAppMonitorResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAppMonitorResponse})
-var sGetAppMonitorResponse_AppMonitor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitor", ID: &iAppMonitor, Members: &mAppMonitor, Type: smithy.ShapeTypeStructure, Ext: &eGetAppMonitorResponse_AppMonitor})
-var sGetResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyRequest, Members: &mGetResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyRequest})
-var sGetResourcePolicyRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyRequest_Name})
-var sGetResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyResponse, Members: &mGetResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyResponse})
-var sGetResourcePolicyResponse_PolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyDocument", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_PolicyDocument})
-var sGetResourcePolicyResponse_PolicyRevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyRevisionId", ID: &i_PolicyRevisionId, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_PolicyRevisionId})
-var sListAppMonitorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppMonitorsRequest, Members: &mListAppMonitorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAppMonitorsRequest})
-var sListAppMonitorsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResultsInteger, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eListAppMonitorsRequest_MaxResults})
-var sListAppMonitorsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListAppMonitorsRequest_NextToken})
-var sListAppMonitorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppMonitorsResponse, Members: &mListAppMonitorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAppMonitorsResponse})
-var sListAppMonitorsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAppMonitorsResponse_NextToken})
-var sListAppMonitorsResponse_AppMonitorSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitorSummaries", ID: &i_AppMonitorSummaryList, Members: &m_AppMonitorSummaryList, Type: smithy.ShapeTypeList, Ext: &eListAppMonitorsResponse_AppMonitorSummaries})
-var sListRumMetricsDestinationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRumMetricsDestinationsRequest, Members: &mListRumMetricsDestinationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRumMetricsDestinationsRequest})
-var sListRumMetricsDestinationsRequest_AppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitorName", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eListRumMetricsDestinationsRequest_AppMonitorName})
-var sListRumMetricsDestinationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResultsInteger, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eListRumMetricsDestinationsRequest_MaxResults})
-var sListRumMetricsDestinationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListRumMetricsDestinationsRequest_NextToken})
-var sListRumMetricsDestinationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRumMetricsDestinationsResponse, Members: &mListRumMetricsDestinationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRumMetricsDestinationsResponse})
-var sListRumMetricsDestinationsResponse_Destinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destinations", ID: &i_MetricDestinationSummaryList, Members: &m_MetricDestinationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRumMetricsDestinationsResponse_Destinations})
-var sListRumMetricsDestinationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRumMetricsDestinationsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceResponse_ResourceArn})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sPutResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyRequest, Members: &mPutResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyRequest})
-var sPutResourcePolicyRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_Name})
-var sPutResourcePolicyRequest_PolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyDocument", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_PolicyDocument})
-var sPutResourcePolicyRequest_PolicyRevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyRevisionId", ID: &i_PolicyRevisionId, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_PolicyRevisionId})
-var sPutResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyResponse, Members: &mPutResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyResponse})
-var sPutResourcePolicyResponse_PolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyDocument", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_PolicyDocument})
-var sPutResourcePolicyResponse_PolicyRevisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyRevisionId", ID: &i_PolicyRevisionId, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyResponse_PolicyRevisionId})
-var sPutRumEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRumEventsRequest, Members: &mPutRumEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutRumEventsRequest})
-var sPutRumEventsRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_AppMonitorId, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &ePutRumEventsRequest_Id})
-var sPutRumEventsRequest_BatchId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutRumEventsRequest_BatchId})
-var sPutRumEventsRequest_AppMonitorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitorDetails", ID: &iAppMonitorDetails, Members: &mAppMonitorDetails, Type: smithy.ShapeTypeStructure, Ext: &ePutRumEventsRequest_AppMonitorDetails})
-var sPutRumEventsRequest_UserDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserDetails", ID: &iUserDetails, Members: &mUserDetails, Type: smithy.ShapeTypeStructure, Ext: &ePutRumEventsRequest_UserDetails})
-var sPutRumEventsRequest_RumEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RumEvents", ID: &i_RumEventList, Members: &m_RumEventList, Type: smithy.ShapeTypeList, Ext: &ePutRumEventsRequest_RumEvents})
-var sPutRumEventsRequest_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_Alias, Type: smithy.ShapeTypeString, Ext: &ePutRumEventsRequest_Alias})
-var sPutRumEventsRequest_SessionMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionMetadata", ID: &i_JsonValue, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &ePutRumEventsRequest_SessionMetadata})
-var sPutRumEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRumEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutRumEventsResponse})
-var sPutRumMetricsDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRumMetricsDestinationRequest, Members: &mPutRumMetricsDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutRumMetricsDestinationRequest})
-var sPutRumMetricsDestinationRequest_AppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitorName", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &ePutRumMetricsDestinationRequest_AppMonitorName})
-var sPutRumMetricsDestinationRequest_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &i_MetricDestination, Type: smithy.ShapeTypeString, Ext: &ePutRumMetricsDestinationRequest_Destination})
-var sPutRumMetricsDestinationRequest_DestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationArn", ID: &i_DestinationArn, Type: smithy.ShapeTypeString, Ext: &ePutRumMetricsDestinationRequest_DestinationArn})
-var sPutRumMetricsDestinationRequest_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &ePutRumMetricsDestinationRequest_IamRoleArn})
-var sPutRumMetricsDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRumMetricsDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutRumMetricsDestinationResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t37, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateAppMonitorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppMonitorRequest, Members: &mUpdateAppMonitorRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppMonitorRequest})
-var sUpdateAppMonitorRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eUpdateAppMonitorRequest_Name})
-var sUpdateAppMonitorRequest_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_AppMonitorDomain, Type: smithy.ShapeTypeString, Ext: &eUpdateAppMonitorRequest_Domain})
-var sUpdateAppMonitorRequest_DomainList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainList", ID: &i_AppMonitorDomainList, Members: &m_AppMonitorDomainList, Type: smithy.ShapeTypeList, Ext: &eUpdateAppMonitorRequest_DomainList})
-var sUpdateAppMonitorRequest_AppMonitorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitorConfiguration", ID: &iAppMonitorConfiguration, Members: &mAppMonitorConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppMonitorRequest_AppMonitorConfiguration})
-var sUpdateAppMonitorRequest_CwLogEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CwLogEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateAppMonitorRequest_CwLogEnabled})
-var sUpdateAppMonitorRequest_CustomEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomEvents", ID: &iCustomEvents, Members: &mCustomEvents, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppMonitorRequest_CustomEvents})
-var sUpdateAppMonitorRequest_DeobfuscationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeobfuscationConfiguration", ID: &iDeobfuscationConfiguration, Members: &mDeobfuscationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppMonitorRequest_DeobfuscationConfiguration})
-var sUpdateAppMonitorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppMonitorResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppMonitorResponse})
-var sUpdateRumMetricDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRumMetricDefinitionRequest, Members: &mUpdateRumMetricDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRumMetricDefinitionRequest})
-var sUpdateRumMetricDefinitionRequest_AppMonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppMonitorName", ID: &i_AppMonitorName, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eUpdateRumMetricDefinitionRequest_AppMonitorName})
-var sUpdateRumMetricDefinitionRequest_Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Destination", ID: &i_MetricDestination, Type: smithy.ShapeTypeString, Ext: &eUpdateRumMetricDefinitionRequest_Destination})
-var sUpdateRumMetricDefinitionRequest_DestinationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationArn", ID: &i_DestinationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRumMetricDefinitionRequest_DestinationArn})
-var sUpdateRumMetricDefinitionRequest_MetricDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDefinition", ID: &iMetricDefinitionRequest, Members: &mMetricDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRumMetricDefinitionRequest_MetricDefinition})
-var sUpdateRumMetricDefinitionRequest_MetricDefinitionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricDefinitionId", ID: &i_MetricDefinitionId, Type: smithy.ShapeTypeString, Ext: &eUpdateRumMetricDefinitionRequest_MetricDefinitionId})
-var sUpdateRumMetricDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRumMetricDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRumMetricDefinitionResponse})
-
-var BatchCreateRumMetricDefinitions = &sBatchCreateRumMetricDefinitions
-
-var BatchDeleteRumMetricDefinitions = &sBatchDeleteRumMetricDefinitions
-
-var BatchGetRumMetricDefinitions = &sBatchGetRumMetricDefinitions
-
-var CreateAppMonitor = &sCreateAppMonitor
-
-var DeleteAppMonitor = &sDeleteAppMonitor
-
-var DeleteResourcePolicy = &sDeleteResourcePolicy
-
-var DeleteRumMetricsDestination = &sDeleteRumMetricsDestination
-
-var GetAppMonitor = &sGetAppMonitor
-
-var GetAppMonitorData = &sGetAppMonitorData
-
-var GetResourcePolicy = &sGetResourcePolicy
-
-var ListAppMonitors = &sListAppMonitors
-
-var ListRumMetricsDestinations = &sListRumMetricsDestinations
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutResourcePolicy = &sPutResourcePolicy
-
-var PutRumEvents = &sPutRumEvents
-
-var PutRumMetricsDestination = &sPutRumMetricsDestination
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateAppMonitor = &sUpdateAppMonitor
-
-var UpdateRumMetricDefinition = &sUpdateRumMetricDefinition
-
-var _RUM = &s_RUM
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _Alias = &s_Alias
-
-var AppMonitor = &sAppMonitor
-var AppMonitor_Name = &sAppMonitor_Name
-var AppMonitor_Domain = &sAppMonitor_Domain
-var AppMonitor_DomainList = &sAppMonitor_DomainList
-var AppMonitor_Id = &sAppMonitor_Id
-var AppMonitor_Created = &sAppMonitor_Created
-var AppMonitor_LastModified = &sAppMonitor_LastModified
-var AppMonitor_Tags = &sAppMonitor_Tags
-var AppMonitor_State = &sAppMonitor_State
-var AppMonitor_AppMonitorConfiguration = &sAppMonitor_AppMonitorConfiguration
-var AppMonitor_DataStorage = &sAppMonitor_DataStorage
-var AppMonitor_CustomEvents = &sAppMonitor_CustomEvents
-var AppMonitor_DeobfuscationConfiguration = &sAppMonitor_DeobfuscationConfiguration
-var AppMonitor_Platform = &sAppMonitor_Platform
-
-var AppMonitorConfiguration = &sAppMonitorConfiguration
-var AppMonitorConfiguration_IdentityPoolId = &sAppMonitorConfiguration_IdentityPoolId
-var AppMonitorConfiguration_ExcludedPages = &sAppMonitorConfiguration_ExcludedPages
-var AppMonitorConfiguration_IncludedPages = &sAppMonitorConfiguration_IncludedPages
-var AppMonitorConfiguration_FavoritePages = &sAppMonitorConfiguration_FavoritePages
-var AppMonitorConfiguration_SessionSampleRate = &sAppMonitorConfiguration_SessionSampleRate
-var AppMonitorConfiguration_GuestRoleArn = &sAppMonitorConfiguration_GuestRoleArn
-var AppMonitorConfiguration_AllowCookies = &sAppMonitorConfiguration_AllowCookies
-var AppMonitorConfiguration_Telemetries = &sAppMonitorConfiguration_Telemetries
-var AppMonitorConfiguration_EnableXRay = &sAppMonitorConfiguration_EnableXRay
-
-var AppMonitorDetails = &sAppMonitorDetails
-var AppMonitorDetails_name = &sAppMonitorDetails_name
-var AppMonitorDetails_id = &sAppMonitorDetails_id
-var AppMonitorDetails_version = &sAppMonitorDetails_version
-
-var _AppMonitorDomain = &s_AppMonitorDomain
-
-var _AppMonitorDomainList = &s_AppMonitorDomainList
-var _AppMonitorDomainList_member = &s_AppMonitorDomainList_member
-
-var _AppMonitorId = &s_AppMonitorId
-
-var _AppMonitorName = &s_AppMonitorName
-
-var _AppMonitorPlatform = &s_AppMonitorPlatform
-
-var AppMonitorSummary = &sAppMonitorSummary
-var AppMonitorSummary_Name = &sAppMonitorSummary_Name
-var AppMonitorSummary_Id = &sAppMonitorSummary_Id
-var AppMonitorSummary_Created = &sAppMonitorSummary_Created
-var AppMonitorSummary_LastModified = &sAppMonitorSummary_LastModified
-var AppMonitorSummary_State = &sAppMonitorSummary_State
-var AppMonitorSummary_Platform = &sAppMonitorSummary_Platform
-
-var _AppMonitorSummaryList = &s_AppMonitorSummaryList
-var _AppMonitorSummaryList_member = &s_AppMonitorSummaryList_member
-
-var _Arn = &s_Arn
-
-var BatchCreateRumMetricDefinitionsError = &sBatchCreateRumMetricDefinitionsError
-var BatchCreateRumMetricDefinitionsError_MetricDefinition = &sBatchCreateRumMetricDefinitionsError_MetricDefinition
-var BatchCreateRumMetricDefinitionsError_ErrorCode = &sBatchCreateRumMetricDefinitionsError_ErrorCode
-var BatchCreateRumMetricDefinitionsError_ErrorMessage = &sBatchCreateRumMetricDefinitionsError_ErrorMessage
-
-var _BatchCreateRumMetricDefinitionsErrors = &s_BatchCreateRumMetricDefinitionsErrors
-var _BatchCreateRumMetricDefinitionsErrors_member = &s_BatchCreateRumMetricDefinitionsErrors_member
-
-var BatchDeleteRumMetricDefinitionsError = &sBatchDeleteRumMetricDefinitionsError
-var BatchDeleteRumMetricDefinitionsError_MetricDefinitionId = &sBatchDeleteRumMetricDefinitionsError_MetricDefinitionId
-var BatchDeleteRumMetricDefinitionsError_ErrorCode = &sBatchDeleteRumMetricDefinitionsError_ErrorCode
-var BatchDeleteRumMetricDefinitionsError_ErrorMessage = &sBatchDeleteRumMetricDefinitionsError_ErrorMessage
-
-var _BatchDeleteRumMetricDefinitionsErrors = &s_BatchDeleteRumMetricDefinitionsErrors
-var _BatchDeleteRumMetricDefinitionsErrors_member = &s_BatchDeleteRumMetricDefinitionsErrors_member
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceName = &sConflictException_resourceName
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var CustomEvents = &sCustomEvents
-var CustomEvents_Status = &sCustomEvents_Status
-
-var _CustomEventsStatus = &s_CustomEventsStatus
-
-var CwLog = &sCwLog
-var CwLog_CwLogEnabled = &sCwLog_CwLogEnabled
-var CwLog_CwLogGroup = &sCwLog_CwLogGroup
-
-var DataStorage = &sDataStorage
-var DataStorage_CwLog = &sDataStorage_CwLog
-
-var DeobfuscationConfiguration = &sDeobfuscationConfiguration
-var DeobfuscationConfiguration_JavaScriptSourceMaps = &sDeobfuscationConfiguration_JavaScriptSourceMaps
-
-var _DeobfuscationS3Uri = &s_DeobfuscationS3Uri
-
-var _DeobfuscationStatus = &s_DeobfuscationStatus
-
-var _DestinationArn = &s_DestinationArn
-
-var _DimensionKey = &s_DimensionKey
-
-var _DimensionKeysMap = &s_DimensionKeysMap
-var _DimensionKeysMap_key = &s_DimensionKeysMap_key
-var _DimensionKeysMap_value = &s_DimensionKeysMap_value
-
-var _DimensionName = &s_DimensionName
-
-var _EventData = &s_EventData
-
-var _EventDataList = &s_EventDataList
-var _EventDataList_member = &s_EventDataList_member
-
-var _EventPattern = &s_EventPattern
-
-var _FavoritePages = &s_FavoritePages
-var _FavoritePages_member = &s_FavoritePages_member
-
-var _IamRoleArn = &s_IamRoleArn
-
-var _IdentityPoolId = &s_IdentityPoolId
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var InvalidPolicyRevisionIdException = &sInvalidPolicyRevisionIdException
-var InvalidPolicyRevisionIdException_message = &sInvalidPolicyRevisionIdException_message
-
-var _ISOTimestampString = &s_ISOTimestampString
-
-var JavaScriptSourceMaps = &sJavaScriptSourceMaps
-var JavaScriptSourceMaps_Status = &sJavaScriptSourceMaps_Status
-var JavaScriptSourceMaps_S3Uri = &sJavaScriptSourceMaps_S3Uri
-
-var _JsonValue = &s_JsonValue
-
-var MalformedPolicyDocumentException = &sMalformedPolicyDocumentException
-var MalformedPolicyDocumentException_message = &sMalformedPolicyDocumentException_message
-
-var _MaxQueryResults = &s_MaxQueryResults
-
-var _MaxResultsInteger = &s_MaxResultsInteger
-
-var MetricDefinition = &sMetricDefinition
-var MetricDefinition_MetricDefinitionId = &sMetricDefinition_MetricDefinitionId
-var MetricDefinition_Name = &sMetricDefinition_Name
-var MetricDefinition_ValueKey = &sMetricDefinition_ValueKey
-var MetricDefinition_UnitLabel = &sMetricDefinition_UnitLabel
-var MetricDefinition_DimensionKeys = &sMetricDefinition_DimensionKeys
-var MetricDefinition_EventPattern = &sMetricDefinition_EventPattern
-var MetricDefinition_Namespace = &sMetricDefinition_Namespace
-
-var _MetricDefinitionId = &s_MetricDefinitionId
-
-var _MetricDefinitionIds = &s_MetricDefinitionIds
-var _MetricDefinitionIds_member = &s_MetricDefinitionIds_member
-
-var MetricDefinitionRequest = &sMetricDefinitionRequest
-var MetricDefinitionRequest_Name = &sMetricDefinitionRequest_Name
-var MetricDefinitionRequest_ValueKey = &sMetricDefinitionRequest_ValueKey
-var MetricDefinitionRequest_UnitLabel = &sMetricDefinitionRequest_UnitLabel
-var MetricDefinitionRequest_DimensionKeys = &sMetricDefinitionRequest_DimensionKeys
-var MetricDefinitionRequest_EventPattern = &sMetricDefinitionRequest_EventPattern
-var MetricDefinitionRequest_Namespace = &sMetricDefinitionRequest_Namespace
-
-var _MetricDefinitions = &s_MetricDefinitions
-var _MetricDefinitions_member = &s_MetricDefinitions_member
-
-var _MetricDefinitionsRequest = &s_MetricDefinitionsRequest
-var _MetricDefinitionsRequest_member = &s_MetricDefinitionsRequest_member
-
-var _MetricDestination = &s_MetricDestination
-
-var MetricDestinationSummary = &sMetricDestinationSummary
-var MetricDestinationSummary_Destination = &sMetricDestinationSummary_Destination
-var MetricDestinationSummary_DestinationArn = &sMetricDestinationSummary_DestinationArn
-var MetricDestinationSummary_IamRoleArn = &sMetricDestinationSummary_IamRoleArn
-
-var _MetricDestinationSummaryList = &s_MetricDestinationSummaryList
-var _MetricDestinationSummaryList_member = &s_MetricDestinationSummaryList_member
-
-var _MetricName = &s_MetricName
-
-var _Namespace = &s_Namespace
-
-var _Pages = &s_Pages
-var _Pages_member = &s_Pages_member
-
-var PolicyNotFoundException = &sPolicyNotFoundException
-var PolicyNotFoundException_message = &sPolicyNotFoundException_message
-
-var _PolicyRevisionId = &s_PolicyRevisionId
-
-var PolicySizeLimitExceededException = &sPolicySizeLimitExceededException
-var PolicySizeLimitExceededException_message = &sPolicySizeLimitExceededException_message
-
-var QueryFilter = &sQueryFilter
-var QueryFilter_Name = &sQueryFilter_Name
-var QueryFilter_Values = &sQueryFilter_Values
-
-var _QueryFilterKey = &s_QueryFilterKey
-
-var _QueryFilters = &s_QueryFilters
-var _QueryFilters_member = &s_QueryFilters_member
-
-var _QueryFilterValue = &s_QueryFilterValue
-
-var _QueryFilterValueList = &s_QueryFilterValueList
-var _QueryFilterValueList_member = &s_QueryFilterValueList_member
-
-var _QueryTimestamp = &s_QueryTimestamp
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceName = &sResourceNotFoundException_resourceName
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var RumEvent = &sRumEvent
-var RumEvent_id = &sRumEvent_id
-var RumEvent_timestamp = &sRumEvent_timestamp
-var RumEvent_type = &sRumEvent_type
-var RumEvent_metadata = &sRumEvent_metadata
-var RumEvent_details = &sRumEvent_details
-
-var _RumEventList = &s_RumEventList
-var _RumEventList_member = &s_RumEventList_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var _SessionSampleRate = &s_SessionSampleRate
-
-var _StateEnum = &s_StateEnum
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var _Telemetries = &s_Telemetries
-var _Telemetries_member = &s_Telemetries_member
-
-var _Telemetry = &s_Telemetry
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var TimeRange = &sTimeRange
-var TimeRange_After = &sTimeRange_After
-var TimeRange_Before = &sTimeRange_Before
-
-var _Token = &s_Token
-
-var _UnitLabel = &s_UnitLabel
-
-var _Url = &s_Url
-
-var UserDetails = &sUserDetails
-var UserDetails_userId = &sUserDetails_userId
-var UserDetails_sessionId = &sUserDetails_sessionId
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _ValueKey = &s_ValueKey
-
-var BatchCreateRumMetricDefinitionsRequest = &sBatchCreateRumMetricDefinitionsRequest
-var BatchCreateRumMetricDefinitionsRequest_AppMonitorName = &sBatchCreateRumMetricDefinitionsRequest_AppMonitorName
-var BatchCreateRumMetricDefinitionsRequest_Destination = &sBatchCreateRumMetricDefinitionsRequest_Destination
-var BatchCreateRumMetricDefinitionsRequest_DestinationArn = &sBatchCreateRumMetricDefinitionsRequest_DestinationArn
-var BatchCreateRumMetricDefinitionsRequest_MetricDefinitions = &sBatchCreateRumMetricDefinitionsRequest_MetricDefinitions
-
-var BatchCreateRumMetricDefinitionsResponse = &sBatchCreateRumMetricDefinitionsResponse
-var BatchCreateRumMetricDefinitionsResponse_Errors = &sBatchCreateRumMetricDefinitionsResponse_Errors
-var BatchCreateRumMetricDefinitionsResponse_MetricDefinitions = &sBatchCreateRumMetricDefinitionsResponse_MetricDefinitions
-
-var BatchDeleteRumMetricDefinitionsRequest = &sBatchDeleteRumMetricDefinitionsRequest
-var BatchDeleteRumMetricDefinitionsRequest_AppMonitorName = &sBatchDeleteRumMetricDefinitionsRequest_AppMonitorName
-var BatchDeleteRumMetricDefinitionsRequest_Destination = &sBatchDeleteRumMetricDefinitionsRequest_Destination
-var BatchDeleteRumMetricDefinitionsRequest_DestinationArn = &sBatchDeleteRumMetricDefinitionsRequest_DestinationArn
-var BatchDeleteRumMetricDefinitionsRequest_MetricDefinitionIds = &sBatchDeleteRumMetricDefinitionsRequest_MetricDefinitionIds
-
-var BatchDeleteRumMetricDefinitionsResponse = &sBatchDeleteRumMetricDefinitionsResponse
-var BatchDeleteRumMetricDefinitionsResponse_Errors = &sBatchDeleteRumMetricDefinitionsResponse_Errors
-var BatchDeleteRumMetricDefinitionsResponse_MetricDefinitionIds = &sBatchDeleteRumMetricDefinitionsResponse_MetricDefinitionIds
-
-var BatchGetRumMetricDefinitionsRequest = &sBatchGetRumMetricDefinitionsRequest
-var BatchGetRumMetricDefinitionsRequest_AppMonitorName = &sBatchGetRumMetricDefinitionsRequest_AppMonitorName
-var BatchGetRumMetricDefinitionsRequest_Destination = &sBatchGetRumMetricDefinitionsRequest_Destination
-var BatchGetRumMetricDefinitionsRequest_DestinationArn = &sBatchGetRumMetricDefinitionsRequest_DestinationArn
-var BatchGetRumMetricDefinitionsRequest_MaxResults = &sBatchGetRumMetricDefinitionsRequest_MaxResults
-var BatchGetRumMetricDefinitionsRequest_NextToken = &sBatchGetRumMetricDefinitionsRequest_NextToken
-
-var BatchGetRumMetricDefinitionsResponse = &sBatchGetRumMetricDefinitionsResponse
-var BatchGetRumMetricDefinitionsResponse_MetricDefinitions = &sBatchGetRumMetricDefinitionsResponse_MetricDefinitions
-var BatchGetRumMetricDefinitionsResponse_NextToken = &sBatchGetRumMetricDefinitionsResponse_NextToken
-
-var CreateAppMonitorRequest = &sCreateAppMonitorRequest
-var CreateAppMonitorRequest_Name = &sCreateAppMonitorRequest_Name
-var CreateAppMonitorRequest_Domain = &sCreateAppMonitorRequest_Domain
-var CreateAppMonitorRequest_DomainList = &sCreateAppMonitorRequest_DomainList
-var CreateAppMonitorRequest_Tags = &sCreateAppMonitorRequest_Tags
-var CreateAppMonitorRequest_AppMonitorConfiguration = &sCreateAppMonitorRequest_AppMonitorConfiguration
-var CreateAppMonitorRequest_CwLogEnabled = &sCreateAppMonitorRequest_CwLogEnabled
-var CreateAppMonitorRequest_CustomEvents = &sCreateAppMonitorRequest_CustomEvents
-var CreateAppMonitorRequest_DeobfuscationConfiguration = &sCreateAppMonitorRequest_DeobfuscationConfiguration
-var CreateAppMonitorRequest_Platform = &sCreateAppMonitorRequest_Platform
-
-var CreateAppMonitorResponse = &sCreateAppMonitorResponse
-var CreateAppMonitorResponse_Id = &sCreateAppMonitorResponse_Id
-
-var DeleteAppMonitorRequest = &sDeleteAppMonitorRequest
-var DeleteAppMonitorRequest_Name = &sDeleteAppMonitorRequest_Name
-
-var DeleteAppMonitorResponse = &sDeleteAppMonitorResponse
-
-var DeleteResourcePolicyRequest = &sDeleteResourcePolicyRequest
-var DeleteResourcePolicyRequest_Name = &sDeleteResourcePolicyRequest_Name
-var DeleteResourcePolicyRequest_PolicyRevisionId = &sDeleteResourcePolicyRequest_PolicyRevisionId
-
-var DeleteResourcePolicyResponse = &sDeleteResourcePolicyResponse
-var DeleteResourcePolicyResponse_PolicyRevisionId = &sDeleteResourcePolicyResponse_PolicyRevisionId
-
-var DeleteRumMetricsDestinationRequest = &sDeleteRumMetricsDestinationRequest
-var DeleteRumMetricsDestinationRequest_AppMonitorName = &sDeleteRumMetricsDestinationRequest_AppMonitorName
-var DeleteRumMetricsDestinationRequest_Destination = &sDeleteRumMetricsDestinationRequest_Destination
-var DeleteRumMetricsDestinationRequest_DestinationArn = &sDeleteRumMetricsDestinationRequest_DestinationArn
-
-var DeleteRumMetricsDestinationResponse = &sDeleteRumMetricsDestinationResponse
-
-var GetAppMonitorDataRequest = &sGetAppMonitorDataRequest
-var GetAppMonitorDataRequest_Name = &sGetAppMonitorDataRequest_Name
-var GetAppMonitorDataRequest_TimeRange = &sGetAppMonitorDataRequest_TimeRange
-var GetAppMonitorDataRequest_Filters = &sGetAppMonitorDataRequest_Filters
-var GetAppMonitorDataRequest_MaxResults = &sGetAppMonitorDataRequest_MaxResults
-var GetAppMonitorDataRequest_NextToken = &sGetAppMonitorDataRequest_NextToken
-
-var GetAppMonitorDataResponse = &sGetAppMonitorDataResponse
-var GetAppMonitorDataResponse_Events = &sGetAppMonitorDataResponse_Events
-var GetAppMonitorDataResponse_NextToken = &sGetAppMonitorDataResponse_NextToken
-
-var GetAppMonitorRequest = &sGetAppMonitorRequest
-var GetAppMonitorRequest_Name = &sGetAppMonitorRequest_Name
-
-var GetAppMonitorResponse = &sGetAppMonitorResponse
-var GetAppMonitorResponse_AppMonitor = &sGetAppMonitorResponse_AppMonitor
-
-var GetResourcePolicyRequest = &sGetResourcePolicyRequest
-var GetResourcePolicyRequest_Name = &sGetResourcePolicyRequest_Name
-
-var GetResourcePolicyResponse = &sGetResourcePolicyResponse
-var GetResourcePolicyResponse_PolicyDocument = &sGetResourcePolicyResponse_PolicyDocument
-var GetResourcePolicyResponse_PolicyRevisionId = &sGetResourcePolicyResponse_PolicyRevisionId
-
-var ListAppMonitorsRequest = &sListAppMonitorsRequest
-var ListAppMonitorsRequest_MaxResults = &sListAppMonitorsRequest_MaxResults
-var ListAppMonitorsRequest_NextToken = &sListAppMonitorsRequest_NextToken
-
-var ListAppMonitorsResponse = &sListAppMonitorsResponse
-var ListAppMonitorsResponse_NextToken = &sListAppMonitorsResponse_NextToken
-var ListAppMonitorsResponse_AppMonitorSummaries = &sListAppMonitorsResponse_AppMonitorSummaries
-
-var ListRumMetricsDestinationsRequest = &sListRumMetricsDestinationsRequest
-var ListRumMetricsDestinationsRequest_AppMonitorName = &sListRumMetricsDestinationsRequest_AppMonitorName
-var ListRumMetricsDestinationsRequest_MaxResults = &sListRumMetricsDestinationsRequest_MaxResults
-var ListRumMetricsDestinationsRequest_NextToken = &sListRumMetricsDestinationsRequest_NextToken
-
-var ListRumMetricsDestinationsResponse = &sListRumMetricsDestinationsResponse
-var ListRumMetricsDestinationsResponse_Destinations = &sListRumMetricsDestinationsResponse_Destinations
-var ListRumMetricsDestinationsResponse_NextToken = &sListRumMetricsDestinationsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_ResourceArn = &sListTagsForResourceResponse_ResourceArn
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var PutResourcePolicyRequest = &sPutResourcePolicyRequest
-var PutResourcePolicyRequest_Name = &sPutResourcePolicyRequest_Name
-var PutResourcePolicyRequest_PolicyDocument = &sPutResourcePolicyRequest_PolicyDocument
-var PutResourcePolicyRequest_PolicyRevisionId = &sPutResourcePolicyRequest_PolicyRevisionId
-
-var PutResourcePolicyResponse = &sPutResourcePolicyResponse
-var PutResourcePolicyResponse_PolicyDocument = &sPutResourcePolicyResponse_PolicyDocument
-var PutResourcePolicyResponse_PolicyRevisionId = &sPutResourcePolicyResponse_PolicyRevisionId
-
-var PutRumEventsRequest = &sPutRumEventsRequest
-var PutRumEventsRequest_Id = &sPutRumEventsRequest_Id
-var PutRumEventsRequest_BatchId = &sPutRumEventsRequest_BatchId
-var PutRumEventsRequest_AppMonitorDetails = &sPutRumEventsRequest_AppMonitorDetails
-var PutRumEventsRequest_UserDetails = &sPutRumEventsRequest_UserDetails
-var PutRumEventsRequest_RumEvents = &sPutRumEventsRequest_RumEvents
-var PutRumEventsRequest_Alias = &sPutRumEventsRequest_Alias
-var PutRumEventsRequest_SessionMetadata = &sPutRumEventsRequest_SessionMetadata
-
-var PutRumEventsResponse = &sPutRumEventsResponse
-
-var PutRumMetricsDestinationRequest = &sPutRumMetricsDestinationRequest
-var PutRumMetricsDestinationRequest_AppMonitorName = &sPutRumMetricsDestinationRequest_AppMonitorName
-var PutRumMetricsDestinationRequest_Destination = &sPutRumMetricsDestinationRequest_Destination
-var PutRumMetricsDestinationRequest_DestinationArn = &sPutRumMetricsDestinationRequest_DestinationArn
-var PutRumMetricsDestinationRequest_IamRoleArn = &sPutRumMetricsDestinationRequest_IamRoleArn
-
-var PutRumMetricsDestinationResponse = &sPutRumMetricsDestinationResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateAppMonitorRequest = &sUpdateAppMonitorRequest
-var UpdateAppMonitorRequest_Name = &sUpdateAppMonitorRequest_Name
-var UpdateAppMonitorRequest_Domain = &sUpdateAppMonitorRequest_Domain
-var UpdateAppMonitorRequest_DomainList = &sUpdateAppMonitorRequest_DomainList
-var UpdateAppMonitorRequest_AppMonitorConfiguration = &sUpdateAppMonitorRequest_AppMonitorConfiguration
-var UpdateAppMonitorRequest_CwLogEnabled = &sUpdateAppMonitorRequest_CwLogEnabled
-var UpdateAppMonitorRequest_CustomEvents = &sUpdateAppMonitorRequest_CustomEvents
-var UpdateAppMonitorRequest_DeobfuscationConfiguration = &sUpdateAppMonitorRequest_DeobfuscationConfiguration
-
-var UpdateAppMonitorResponse = &sUpdateAppMonitorResponse
-
-var UpdateRumMetricDefinitionRequest = &sUpdateRumMetricDefinitionRequest
-var UpdateRumMetricDefinitionRequest_AppMonitorName = &sUpdateRumMetricDefinitionRequest_AppMonitorName
-var UpdateRumMetricDefinitionRequest_Destination = &sUpdateRumMetricDefinitionRequest_Destination
-var UpdateRumMetricDefinitionRequest_DestinationArn = &sUpdateRumMetricDefinitionRequest_DestinationArn
-var UpdateRumMetricDefinitionRequest_MetricDefinition = &sUpdateRumMetricDefinitionRequest_MetricDefinition
-var UpdateRumMetricDefinitionRequest_MetricDefinitionId = &sUpdateRumMetricDefinitionRequest_MetricDefinitionId
-
-var UpdateRumMetricDefinitionResponse = &sUpdateRumMetricDefinitionResponse
-
-var RUM = &smithy.ServiceSchema{Schema: &s_RUM, Version: "2018-05-10"}
+var swqzU = s(&iwqzU, nil, &t1, kO, &ewqzU)
+var spiCS = s(&ipiCS, nil, &t2, kO, &epiCS)
+var shTI9 = s(&ihTI9, nil, &t3, kO, &ehTI9)
+var sdjdJ = s(&idjdJ, nil, &t4, kO, &edjdJ)
+var sTTXl = s(&iTTXl, nil, &t5, kO, &eTTXl)
+var s3kzo = s(&i3kzo, nil, &t6, kO, &e3kzo)
+var so2rl = s(&io2rl, nil, &t7, kO, &eo2rl)
+var sfqXk = s(&ifqXk, nil, &t8, kO, &efqXk)
+var svYoe = s(&ivYoe, nil, &t9, kO, &evYoe)
+var sbnaL = s(&ibnaL, nil, &t10, kO, &ebnaL)
+var s6haq = s(&i6haq, nil, &t11, kO, &e6haq)
+var s7qqy = s(&i7qqy, nil, &t12, kO, &e7qqy)
+var sM9Sf = s(&iM9Sf, nil, &t13, kO, &eM9Sf)
+var soTjO = s(&ioTjO, nil, &t14, kO, &eoTjO)
+var sYzT5 = s(&iYzT5, nil, &t15, kO, &eYzT5)
+var sUFep = s(&iUFep, nil, &t16, kO, &eUFep)
+var sTF9d = s(&iTF9d, nil, &t17, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t18, kO, &edZFM)
+var sJwbp = s(&iJwbp, nil, &t19, kO, &eJwbp)
+var sQOQY = s(&iQOQY, nil, &t20, kO, &eQOQY)
+var s183D = s(&i183D, nil, nil, kV, &e183D)
+var srhKV = s(&irhKV, &mrhKV, &t21, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sf0Oa = s(&if0Oa, nil, nil, ks, &ef0Oa)
+var sbz4f = s(&ibz4f, &mbz4f, nil, kT, &ebz4f)
+var s87Fj = f("Name", &ibj4t, nil, nil, ks, &e87Fj)
+var sgBmc = f("Domain", &iLJ4M, nil, nil, ks, &egBmc)
+var sIiRt = f("DomainList", &ii968, &mi968, nil, kL, &eIiRt)
+var sQAKP = f("Id", &idGNJ, nil, nil, ks, &eQAKP)
+var sQRQ7 = f("Created", &iRgTj, nil, nil, ks, &eQRQ7)
+var sTA7g = f("LastModified", &iRgTj, nil, nil, ks, &eTA7g)
+var sxxd5 = f("Tags", &i3suJ, &m3suJ, nil, kM, &exxd5)
+var s1thC = f("State", &ipMO4, nil, nil, ks, &e1thC)
+var sTkIk = f("AppMonitorConfiguration", &iJdLg, &mJdLg, nil, kT, &eTkIk)
+var saH8z = f("DataStorage", &iKStC, &mKStC, nil, kT, &eaH8z)
+var syR4K = f("CustomEvents", &inWOW, &mnWOW, nil, kT, &eyR4K)
+var swA25 = f("DeobfuscationConfiguration", &iIyYn, &mIyYn, nil, kT, &ewA25)
+var sqN72 = f("Platform", &iH0qJ, nil, nil, ks, &eqN72)
+var sJdLg = s(&iJdLg, &mJdLg, nil, kT, &eJdLg)
+var slQqc = f("IdentityPoolId", &iBXzg, nil, nil, ks, &elQqc)
+var stY9n = f("ExcludedPages", &iY36G, &mY36G, nil, kL, &etY9n)
+var sV81X = f("IncludedPages", &iY36G, &mY36G, nil, kL, &eV81X)
+var s6hoD = f("FavoritePages", &ih3hZ, &mh3hZ, nil, kL, &e6hoD)
+var sakCA = f("SessionSampleRate", &iwhzy, nil, nil, kx, &eakCA)
+var s8noA = f("GuestRoleArn", &ic9eP, nil, nil, ks, &e8noA)
+var swoU2 = f("AllowCookies", &pBoolean, nil, nil, kz, &ewoU2)
+var sMTwc = f("Telemetries", &is5UV, &ms5UV, nil, kL, &eMTwc)
+var sRP6U = f("EnableXRay", &pBoolean, nil, nil, kz, &eRP6U)
+var szHu9 = s(&izHu9, &mzHu9, nil, kT, &ezHu9)
+var skeLQ = f("name", &pString, nil, nil, ks, &ekeLQ)
+var sFQEK = f("id", &pString, nil, nil, ks, &eFQEK)
+var sxf85 = f("version", &pString, nil, nil, ks, &exf85)
+var sLJ4M = s(&iLJ4M, nil, nil, ks, &eLJ4M)
+var si968 = s(&ii968, &mi968, nil, kL, &ei968)
+var sc8Ni = f("member", &iLJ4M, nil, nil, ks, &ec8Ni)
+var sdGNJ = s(&idGNJ, nil, nil, ks, &edGNJ)
+var sbj4t = s(&ibj4t, nil, nil, ks, &ebj4t)
+var sH0qJ = s(&iH0qJ, nil, nil, ks, &eH0qJ)
+var slvY8 = s(&ilvY8, &mlvY8, nil, kT, &elvY8)
+var sfQlb = f("Name", &ibj4t, nil, nil, ks, &efQlb)
+var sIDd2 = f("Id", &idGNJ, nil, nil, ks, &eIDd2)
+var sdC3F = f("Created", &iRgTj, nil, nil, ks, &edC3F)
+var sPwS6 = f("LastModified", &iRgTj, nil, nil, ks, &ePwS6)
+var si2lo = f("State", &ipMO4, nil, nil, ks, &ei2lo)
+var srzo1 = f("Platform", &iH0qJ, nil, nil, ks, &erzo1)
+var s5Ld5 = s(&i5Ld5, &m5Ld5, nil, kL, &e5Ld5)
+var scFbP = f("member", &ilvY8, &mlvY8, nil, kT, &ecFbP)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sn3Vp = s(&in3Vp, &mn3Vp, nil, kT, &en3Vp)
+var sDJxW = f("MetricDefinition", &ibFhQ, &mbFhQ, nil, kT, &eDJxW)
+var shoDt = f("ErrorCode", &pString, nil, nil, ks, &ehoDt)
+var sVIpU = f("ErrorMessage", &pString, nil, nil, ks, &eVIpU)
+var sM0gW = s(&iM0gW, &mM0gW, nil, kL, &eM0gW)
+var sHpwu = f("member", &in3Vp, &mn3Vp, nil, kT, &eHpwu)
+var sQRO2 = s(&iQRO2, &mQRO2, nil, kT, &eQRO2)
+var sGJBc = f("MetricDefinitionId", &iDvfU, nil, nil, ks, &eGJBc)
+var s6eo3 = f("ErrorCode", &pString, nil, nil, ks, &e6eo3)
+var sCJ26 = f("ErrorMessage", &pString, nil, nil, ks, &eCJ26)
+var sUpkU = s(&iUpkU, &mUpkU, nil, kL, &eUpkU)
+var s0mJm = f("member", &iQRO2, &mQRO2, nil, kT, &e0mJm)
+var srXRE = s(&irXRE, &mrXRE, &t22, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sRtnA = f("resourceName", &pString, nil, nil, ks, &eRtnA)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var snWOW = s(&inWOW, &mnWOW, nil, kT, &enWOW)
+var syLo9 = f("Status", &iK921, nil, nil, ks, &eyLo9)
+var sK921 = s(&iK921, nil, nil, ks, &eK921)
+var s5LqN = s(&i5LqN, &m5LqN, nil, kT, &e5LqN)
+var svndr = f("CwLogEnabled", &pBoolean, nil, nil, kz, &evndr)
+var smQNx = f("CwLogGroup", &pString, nil, nil, ks, &emQNx)
+var sKStC = s(&iKStC, &mKStC, nil, kT, &eKStC)
+var sEBsT = f("CwLog", &i5LqN, &m5LqN, nil, kT, &eEBsT)
+var sIyYn = s(&iIyYn, &mIyYn, nil, kT, &eIyYn)
+var sqk6n = f("JavaScriptSourceMaps", &iZWNZ, &mZWNZ, nil, kT, &eqk6n)
+var s19Fa = s(&i19Fa, nil, nil, ks, &e19Fa)
+var sIkXl = s(&iIkXl, nil, nil, ks, &eIkXl)
+var slrbE = s(&ilrbE, nil, nil, ks, &elrbE)
+var sw34p = s(&iw34p, nil, nil, ks, &ew34p)
+var sDZyo = s(&iDZyo, &mDZyo, nil, kM, &eDZyo)
+var sL6KI = f("key", &iw34p, nil, nil, ks, &eL6KI)
+var sud5X = f("value", &iy29z, nil, nil, ks, &eud5X)
+var sy29z = s(&iy29z, nil, nil, ks, &ey29z)
+var sMKMZ = s(&iMKMZ, nil, nil, ks, &eMKMZ)
+var sNxg9 = s(&iNxg9, &mNxg9, nil, kL, &eNxg9)
+var sZc1c = f("member", &iMKMZ, nil, nil, ks, &eZc1c)
+var slLa6 = s(&ilLa6, nil, nil, ks, &elLa6)
+var sh3hZ = s(&ih3hZ, &mh3hZ, nil, kL, &eh3hZ)
+var scXbC = f("member", &pString, nil, nil, ks, &ecXbC)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sBXzg = s(&iBXzg, nil, nil, ks, &eBXzg)
+var sw1MU = s(&iw1MU, &mw1MU, &t23, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t24, ki, &eYgVK)
+var s83lM = s(&i83lM, &m83lM, &t25, kT, &e83lM)
+var somN1 = f("message", &pString, nil, nil, ks, &eomN1)
+var sRgTj = s(&iRgTj, nil, nil, ks, &eRgTj)
+var sZWNZ = s(&iZWNZ, &mZWNZ, nil, kT, &eZWNZ)
+var sYlTE = f("Status", &iIkXl, nil, nil, ks, &eYlTE)
+var slFin = f("S3Uri", &i19Fa, nil, nil, ks, &elFin)
+var s8mZB = s(&i8mZB, nil, &t26, ks, &e8mZB)
+var sKoCC = s(&iKoCC, &mKoCC, &t25, kT, &eKoCC)
+var sJjdu = f("message", &pString, nil, nil, ks, &eJjdu)
+var spfm6 = s(&ipfm6, nil, nil, ki, &epfm6)
+var sdmBR = s(&idmBR, nil, nil, ki, &edmBR)
+var s51Zm = s(&i51Zm, &m51Zm, nil, kT, &e51Zm)
+var sjlL9 = f("MetricDefinitionId", &iDvfU, nil, nil, ks, &ejlL9)
+var sfafH = f("Name", &itfSC, nil, nil, ks, &efafH)
+var s7tfV = f("ValueKey", &i4dOd, nil, nil, ks, &e7tfV)
+var swIGB = f("UnitLabel", &ilSNV, nil, nil, ks, &ewIGB)
+var s9OZk = f("DimensionKeys", &iDZyo, &mDZyo, nil, kM, &e9OZk)
+var suTup = f("EventPattern", &ilLa6, nil, nil, ks, &euTup)
+var sBNe3 = f("Namespace", &ijLFR, nil, nil, ks, &eBNe3)
+var sDvfU = s(&iDvfU, nil, nil, ks, &eDvfU)
+var syeqt = s(&iyeqt, &myeqt, nil, kL, &eyeqt)
+var sexAC = f("member", &iDvfU, nil, nil, ks, &eexAC)
+var sbFhQ = s(&ibFhQ, &mbFhQ, nil, kT, &ebFhQ)
+var sp1t8 = f("Name", &itfSC, nil, nil, ks, &ep1t8)
+var svyyi = f("ValueKey", &i4dOd, nil, nil, ks, &evyyi)
+var s8lay = f("UnitLabel", &ilSNV, nil, nil, ks, &e8lay)
+var ssL6c = f("DimensionKeys", &iDZyo, &mDZyo, nil, kM, &esL6c)
+var sijiK = f("EventPattern", &ilLa6, nil, nil, ks, &eijiK)
+var suWWc = f("Namespace", &ijLFR, nil, nil, ks, &euWWc)
+var s0YwT = s(&i0YwT, &m0YwT, nil, kL, &e0YwT)
+var sdg4q = f("member", &i51Zm, &m51Zm, nil, kT, &edg4q)
+var snB9h = s(&inB9h, &mnB9h, nil, kL, &enB9h)
+var sIbWH = f("member", &ibFhQ, &mbFhQ, nil, kT, &eIbWH)
+var sFx0U = s(&iFx0U, nil, nil, ks, &eFx0U)
+var scaZC = s(&icaZC, &mcaZC, nil, kT, &ecaZC)
+var shXzF = f("Destination", &iFx0U, nil, nil, ks, &ehXzF)
+var sDjpP = f("DestinationArn", &ilrbE, nil, nil, ks, &eDjpP)
+var sEPuc = f("IamRoleArn", &iXW48, nil, nil, ks, &eEPuc)
+var sTpWL = s(&iTpWL, &mTpWL, nil, kL, &eTpWL)
+var sWAIL = f("member", &icaZC, &mcaZC, nil, kT, &eWAIL)
+var stfSC = s(&itfSC, nil, nil, ks, &etfSC)
+var sjLFR = s(&ijLFR, nil, nil, ks, &ejLFR)
+var sY36G = s(&iY36G, &mY36G, nil, kL, &eY36G)
+var sOmet = f("member", &i0vDA, nil, nil, ks, &eOmet)
+var so1e8 = s(&io1e8, &mo1e8, &t27, kT, &eo1e8)
+var s2EaM = f("message", &pString, nil, nil, ks, &e2EaM)
+var svNMf = s(&ivNMf, nil, nil, ks, &evNMf)
+var sXpkA = s(&iXpkA, &mXpkA, &t25, kT, &eXpkA)
+var smR6Z = f("message", &pString, nil, nil, ks, &emR6Z)
+var s4ijn = s(&i4ijn, &m4ijn, nil, kT, &e4ijn)
+var sUtyZ = f("Name", &imnfp, nil, nil, ks, &eUtyZ)
+var sG00L = f("Values", &i6CW3, &m6CW3, nil, kL, &eG00L)
+var smnfp = s(&imnfp, nil, nil, ks, &emnfp)
+var spQC8 = s(&ipQC8, &mpQC8, nil, kL, &epQC8)
+var s0WtA = f("member", &i4ijn, &m4ijn, nil, kT, &e0WtA)
+var sQstg = s(&iQstg, nil, nil, ks, &eQstg)
+var s6CW3 = s(&i6CW3, &m6CW3, nil, kL, &e6CW3)
+var sJeyi = f("member", &iQstg, nil, nil, ks, &eJeyi)
+var sNniX = s(&iNniX, nil, nil, kl, &eNniX)
+var svunP = s(&ivunP, &mvunP, &t27, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sQjPN = f("resourceName", &pString, nil, nil, ks, &eQjPN)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var shz5c = s(&ihz5c, &mhz5c, nil, kT, &ehz5c)
+var sn5l9 = f("id", &pString, nil, nil, ks, &en5l9)
+var sdvSO = f("timestamp", &pTimestamp, nil, nil, kt, &edvSO)
+var sQvKe = f("type", &pString, nil, nil, ks, &eQvKe)
+var s3SdD = f("metadata", &i8mZB, nil, &t28, ks, &e3SdD)
+var s0zxP = f("details", &i8mZB, nil, &t28, ks, &e0zxP)
+var srKcY = s(&irKcY, &mrKcY, nil, kL, &erKcY)
+var sYW7z = f("member", &ihz5c, &mhz5c, nil, kT, &eYW7z)
+var s0a0b = s(&i0a0b, &m0a0b, &t29, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var swhzy = s(&iwhzy, nil, nil, kx, &ewhzy)
+var spMO4 = s(&ipMO4, nil, nil, ks, &epMO4)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var ss5UV = s(&is5UV, &ms5UV, nil, kL, &es5UV)
+var sA2NP = f("member", &iVM1p, nil, nil, ks, &eA2NP)
+var sVM1p = s(&iVM1p, nil, nil, ks, &eVM1p)
+var sOkKV = s(&iOkKV, &mOkKV, &t30, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t24, ki, &ezMF9)
+var soAhg = s(&ioAhg, &moAhg, nil, kT, &eoAhg)
+var svKdz = f("After", &iNniX, nil, nil, kl, &evKdz)
+var sfel2 = f("Before", &iNniX, nil, nil, kl, &efel2)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var slSNV = s(&ilSNV, nil, nil, ks, &elSNV)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var shaCY = s(&ihaCY, &mhaCY, nil, kT, &ehaCY)
+var sU1Tu = f("userId", &pString, nil, nil, ks, &eU1Tu)
+var sTrXr = f("sessionId", &pString, nil, nil, ks, &eTrXr)
+var sOfYK = s(&iOfYK, &mOfYK, &t25, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var s4dOd = s(&i4dOd, nil, nil, ks, &e4dOd)
+var s9tVd = s(&i9tVd, &m9tVd, nil, kT, &e9tVd)
+var sgy6N = f("AppMonitorName", &ibj4t, nil, &t31, ks, &egy6N)
+var sLH6o = f("Destination", &iFx0U, nil, nil, ks, &eLH6o)
+var svenz = f("DestinationArn", &ilrbE, nil, nil, ks, &evenz)
+var s84y0 = f("MetricDefinitions", &inB9h, &mnB9h, nil, kL, &e84y0)
+var smKmp = s(&imKmp, &mmKmp, nil, kT, &emKmp)
+var ssqJj = f("Errors", &iM0gW, &mM0gW, nil, kL, &esqJj)
+var s9dlq = f("MetricDefinitions", &i0YwT, &m0YwT, nil, kL, &e9dlq)
+var sRCbe = s(&iRCbe, &mRCbe, nil, kT, &eRCbe)
+var sCdT2 = f("AppMonitorName", &ibj4t, nil, &t31, ks, &eCdT2)
+var sWNEK = f("Destination", &iFx0U, nil, &t32, ks, &eWNEK)
+var sSmEl = f("DestinationArn", &ilrbE, nil, &t33, ks, &eSmEl)
+var scWhK = f("MetricDefinitionIds", &iyeqt, &myeqt, &t34, kL, &ecWhK)
+var stoDp = s(&itoDp, &mtoDp, nil, kT, &etoDp)
+var syxst = f("Errors", &iUpkU, &mUpkU, nil, kL, &eyxst)
+var sL9N9 = f("MetricDefinitionIds", &iyeqt, &myeqt, nil, kL, &eL9N9)
+var svsPZ = s(&ivsPZ, &mvsPZ, nil, kT, &evsPZ)
+var suX3w = f("AppMonitorName", &ibj4t, nil, &t31, ks, &euX3w)
+var sgDmb = f("Destination", &iFx0U, nil, &t32, ks, &egDmb)
+var spxNA = f("DestinationArn", &ilrbE, nil, &t33, ks, &epxNA)
+var saBej = f("MaxResults", &idmBR, nil, &t35, ki, &eaBej)
+var sFYyC = f("NextToken", &pString, nil, &t36, ks, &eFYyC)
+var seMkX = s(&ieMkX, &meMkX, nil, kT, &eeMkX)
+var sQEYF = f("MetricDefinitions", &i0YwT, &m0YwT, nil, kL, &eQEYF)
+var sMqFB = f("NextToken", &pString, nil, nil, ks, &eMqFB)
+var sGXDT = s(&iGXDT, &mGXDT, nil, kT, &eGXDT)
+var sGOKL = f("Name", &ibj4t, nil, nil, ks, &eGOKL)
+var sfZd3 = f("Domain", &iLJ4M, nil, nil, ks, &efZd3)
+var sL2pc = f("DomainList", &ii968, &mi968, nil, kL, &eL2pc)
+var sRzVB = f("Tags", &i3suJ, &m3suJ, nil, kM, &eRzVB)
+var sKMjU = f("AppMonitorConfiguration", &iJdLg, &mJdLg, nil, kT, &eKMjU)
+var shtVF = f("CwLogEnabled", &pBoolean, nil, nil, kz, &ehtVF)
+var sJMNp = f("CustomEvents", &inWOW, &mnWOW, nil, kT, &eJMNp)
+var stip6 = f("DeobfuscationConfiguration", &iIyYn, &mIyYn, nil, kT, &etip6)
+var sdkx2 = f("Platform", &iH0qJ, nil, nil, ks, &edkx2)
+var sb21n = s(&ib21n, &mb21n, nil, kT, &eb21n)
+var sG6wY = f("Id", &idGNJ, nil, nil, ks, &eG6wY)
+var sVaKW = s(&iVaKW, &mVaKW, nil, kT, &eVaKW)
+var sdsaq = f("Name", &ibj4t, nil, &t31, ks, &edsaq)
+var sqMbq = s(&iqMbq, nil, nil, kT, &eqMbq)
+var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
+var sVpgS = f("Name", &ibj4t, nil, &t31, ks, &eVpgS)
+var sHdGX = f("PolicyRevisionId", &ivNMf, nil, &t37, ks, &eHdGX)
+var sgnOp = s(&ignOp, &mgnOp, nil, kT, &egnOp)
+var s1rja = f("PolicyRevisionId", &ivNMf, nil, nil, ks, &e1rja)
+var sKda3 = s(&iKda3, &mKda3, nil, kT, &eKda3)
+var sZnMt = f("AppMonitorName", &ibj4t, nil, &t31, ks, &eZnMt)
+var s6qM7 = f("Destination", &iFx0U, nil, &t32, ks, &e6qM7)
+var s9oMs = f("DestinationArn", &ilrbE, nil, &t33, ks, &e9oMs)
+var smDzT = s(&imDzT, nil, nil, kT, &emDzT)
+var scXa1 = s(&icXa1, &mcXa1, nil, kT, &ecXa1)
+var suXz3 = f("Name", &ibj4t, nil, &t31, ks, &euXz3)
+var scsmB = f("TimeRange", &ioAhg, &moAhg, nil, kT, &ecsmB)
+var sTWdJ = f("Filters", &ipQC8, &mpQC8, nil, kL, &eTWdJ)
+var sepTh = f("MaxResults", &ipfm6, nil, nil, ki, &eepTh)
+var sXD1W = f("NextToken", &iu3R1, nil, nil, ks, &eXD1W)
+var s6vfw = s(&i6vfw, &m6vfw, nil, kT, &e6vfw)
+var sToXB = f("Events", &iNxg9, &mNxg9, nil, kL, &eToXB)
+var sBbV6 = f("NextToken", &iu3R1, nil, nil, ks, &eBbV6)
+var stZlM = s(&itZlM, &mtZlM, nil, kT, &etZlM)
+var sAdWc = f("Name", &ibj4t, nil, &t31, ks, &eAdWc)
+var siUJj = s(&iiUJj, &miUJj, nil, kT, &eiUJj)
+var sqf9O = f("AppMonitor", &ibz4f, &mbz4f, nil, kT, &eqf9O)
+var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
+var sCLki = f("Name", &ibj4t, nil, &t31, ks, &eCLki)
+var sPhhM = s(&iPhhM, &mPhhM, nil, kT, &ePhhM)
+var sc3ix = f("PolicyDocument", &pString, nil, nil, ks, &ec3ix)
+var sM1A2 = f("PolicyRevisionId", &ivNMf, nil, nil, ks, &eM1A2)
+var sQ238 = s(&iQ238, &mQ238, nil, kT, &eQ238)
+var sLirH = f("MaxResults", &idmBR, nil, &t35, ki, &eLirH)
+var s5JVO = f("NextToken", &pString, nil, &t36, ks, &e5JVO)
+var satV9 = s(&iatV9, &matV9, nil, kT, &eatV9)
+var sUm5F = f("NextToken", &pString, nil, nil, ks, &eUm5F)
+var soOty = f("AppMonitorSummaries", &i5Ld5, &m5Ld5, nil, kL, &eoOty)
+var sTwfL = s(&iTwfL, &mTwfL, nil, kT, &eTwfL)
+var s0bUl = f("AppMonitorName", &ibj4t, nil, &t31, ks, &e0bUl)
+var sNPyk = f("MaxResults", &idmBR, nil, &t35, ki, &eNPyk)
+var sYJQY = f("NextToken", &pString, nil, &t36, ks, &eYJQY)
+var sQ3xW = s(&iQ3xW, &mQ3xW, nil, kT, &eQ3xW)
+var siHvh = f("Destinations", &iTpWL, &mTpWL, nil, kL, &eiHvh)
+var sblbv = f("NextToken", &pString, nil, nil, ks, &eblbv)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, &t31, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sghIT = f("ResourceArn", &ic9eP, nil, nil, ks, &eghIT)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, nil, kM, &eXaSM)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var sNcXF = f("Name", &ibj4t, nil, &t31, ks, &eNcXF)
+var sGTMM = f("PolicyDocument", &pString, nil, nil, ks, &eGTMM)
+var s5wSH = f("PolicyRevisionId", &ivNMf, nil, nil, ks, &e5wSH)
+var sV188 = s(&iV188, &mV188, nil, kT, &eV188)
+var saDHO = f("PolicyDocument", &pString, nil, nil, ks, &eaDHO)
+var sYstL = f("PolicyRevisionId", &ivNMf, nil, nil, ks, &eYstL)
+var sZkzC = s(&iZkzC, &mZkzC, nil, kT, &eZkzC)
+var sGwIN = f("Id", &idGNJ, nil, &t31, ks, &eGwIN)
+var sWItG = f("BatchId", &pString, nil, nil, ks, &eWItG)
+var sll6t = f("AppMonitorDetails", &izHu9, &mzHu9, nil, kT, &ell6t)
+var s5lkH = f("UserDetails", &ihaCY, &mhaCY, nil, kT, &e5lkH)
+var sVNhr = f("RumEvents", &irKcY, &mrKcY, nil, kL, &eVNhr)
+var sifpI = f("Alias", &if0Oa, nil, nil, ks, &eifpI)
+var sNV8M = f("SessionMetadata", &i8mZB, nil, &t28, ks, &eNV8M)
+var sy5wd = s(&iy5wd, nil, nil, kT, &ey5wd)
+var sJyN6 = s(&iJyN6, &mJyN6, nil, kT, &eJyN6)
+var srtvs = f("AppMonitorName", &ibj4t, nil, &t31, ks, &ertvs)
+var sWOIB = f("Destination", &iFx0U, nil, nil, ks, &eWOIB)
+var syfmT = f("DestinationArn", &ilrbE, nil, nil, ks, &eyfmT)
+var sU2kV = f("IamRoleArn", &iXW48, nil, nil, ks, &eU2kV)
+var sR9gK = s(&iR9gK, nil, nil, kT, &eR9gK)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, &t31, ks, &eRXzc)
+var seLaW = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, &t31, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t38, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s7Klj = s(&i7Klj, &m7Klj, nil, kT, &e7Klj)
+var sSI7P = f("Name", &ibj4t, nil, &t31, ks, &eSI7P)
+var s6Eak = f("Domain", &iLJ4M, nil, nil, ks, &e6Eak)
+var s2qEv = f("DomainList", &ii968, &mi968, nil, kL, &e2qEv)
+var srj8R = f("AppMonitorConfiguration", &iJdLg, &mJdLg, nil, kT, &erj8R)
+var s6stO = f("CwLogEnabled", &pBoolean, nil, nil, kz, &e6stO)
+var sY6CM = f("CustomEvents", &inWOW, &mnWOW, nil, kT, &eY6CM)
+var s308y = f("DeobfuscationConfiguration", &iIyYn, &mIyYn, nil, kT, &e308y)
+var sm87G = s(&im87G, nil, nil, kT, &em87G)
+var sNVEn = s(&iNVEn, &mNVEn, nil, kT, &eNVEn)
+var sJHwo = f("AppMonitorName", &ibj4t, nil, &t31, ks, &eJHwo)
+var sw0yG = f("Destination", &iFx0U, nil, nil, ks, &ew0yG)
+var spPrQ = f("DestinationArn", &ilrbE, nil, nil, ks, &epPrQ)
+var so09p = f("MetricDefinition", &ibFhQ, &mbFhQ, nil, kT, &eo09p)
+var sMINM = f("MetricDefinitionId", &iDvfU, nil, nil, ks, &eMINM)
+var sZvTk = s(&iZvTk, nil, nil, kT, &eZvTk)
+
+var BatchCreateRumMetricDefinitions = &swqzU
+
+var BatchDeleteRumMetricDefinitions = &spiCS
+
+var BatchGetRumMetricDefinitions = &shTI9
+
+var CreateAppMonitor = &sdjdJ
+
+var DeleteAppMonitor = &sTTXl
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteRumMetricsDestination = &so2rl
+
+var GetAppMonitor = &sfqXk
+
+var GetAppMonitorData = &svYoe
+
+var GetResourcePolicy = &sbnaL
+
+var ListAppMonitors = &s6haq
+
+var ListRumMetricsDestinations = &s7qqy
+
+var ListTagsForResource = &sM9Sf
+
+var PutResourcePolicy = &soTjO
+
+var PutRumEvents = &sYzT5
+
+var PutRumMetricsDestination = &sUFep
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAppMonitor = &sJwbp
+
+var UpdateRumMetricDefinition = &sQOQY
+
+var _RUM = &s183D
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _Alias = &sf0Oa
+
+var AppMonitor = &sbz4f
+var AppMonitor_Name = &s87Fj
+var AppMonitor_Domain = &sgBmc
+var AppMonitor_DomainList = &sIiRt
+var AppMonitor_Id = &sQAKP
+var AppMonitor_Created = &sQRQ7
+var AppMonitor_LastModified = &sTA7g
+var AppMonitor_Tags = &sxxd5
+var AppMonitor_State = &s1thC
+var AppMonitor_AppMonitorConfiguration = &sTkIk
+var AppMonitor_DataStorage = &saH8z
+var AppMonitor_CustomEvents = &syR4K
+var AppMonitor_DeobfuscationConfiguration = &swA25
+var AppMonitor_Platform = &sqN72
+
+var AppMonitorConfiguration = &sJdLg
+var AppMonitorConfiguration_IdentityPoolId = &slQqc
+var AppMonitorConfiguration_ExcludedPages = &stY9n
+var AppMonitorConfiguration_IncludedPages = &sV81X
+var AppMonitorConfiguration_FavoritePages = &s6hoD
+var AppMonitorConfiguration_SessionSampleRate = &sakCA
+var AppMonitorConfiguration_GuestRoleArn = &s8noA
+var AppMonitorConfiguration_AllowCookies = &swoU2
+var AppMonitorConfiguration_Telemetries = &sMTwc
+var AppMonitorConfiguration_EnableXRay = &sRP6U
+
+var AppMonitorDetails = &szHu9
+var AppMonitorDetails_name = &skeLQ
+var AppMonitorDetails_id = &sFQEK
+var AppMonitorDetails_version = &sxf85
+
+var _AppMonitorDomain = &sLJ4M
+
+var _AppMonitorDomainList = &si968
+var _AppMonitorDomainList_member = &sc8Ni
+
+var _AppMonitorId = &sdGNJ
+
+var _AppMonitorName = &sbj4t
+
+var _AppMonitorPlatform = &sH0qJ
+
+var AppMonitorSummary = &slvY8
+var AppMonitorSummary_Name = &sfQlb
+var AppMonitorSummary_Id = &sIDd2
+var AppMonitorSummary_Created = &sdC3F
+var AppMonitorSummary_LastModified = &sPwS6
+var AppMonitorSummary_State = &si2lo
+var AppMonitorSummary_Platform = &srzo1
+
+var _AppMonitorSummaryList = &s5Ld5
+var _AppMonitorSummaryList_member = &scFbP
+
+var _Arn = &sc9eP
+
+var BatchCreateRumMetricDefinitionsError = &sn3Vp
+var BatchCreateRumMetricDefinitionsError_MetricDefinition = &sDJxW
+var BatchCreateRumMetricDefinitionsError_ErrorCode = &shoDt
+var BatchCreateRumMetricDefinitionsError_ErrorMessage = &sVIpU
+
+var _BatchCreateRumMetricDefinitionsErrors = &sM0gW
+var _BatchCreateRumMetricDefinitionsErrors_member = &sHpwu
+
+var BatchDeleteRumMetricDefinitionsError = &sQRO2
+var BatchDeleteRumMetricDefinitionsError_MetricDefinitionId = &sGJBc
+var BatchDeleteRumMetricDefinitionsError_ErrorCode = &s6eo3
+var BatchDeleteRumMetricDefinitionsError_ErrorMessage = &sCJ26
+
+var _BatchDeleteRumMetricDefinitionsErrors = &sUpkU
+var _BatchDeleteRumMetricDefinitionsErrors_member = &s0mJm
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceName = &sRtnA
+var ConflictException_resourceType = &srLQn
+
+var CustomEvents = &snWOW
+var CustomEvents_Status = &syLo9
+
+var _CustomEventsStatus = &sK921
+
+var CwLog = &s5LqN
+var CwLog_CwLogEnabled = &svndr
+var CwLog_CwLogGroup = &smQNx
+
+var DataStorage = &sKStC
+var DataStorage_CwLog = &sEBsT
+
+var DeobfuscationConfiguration = &sIyYn
+var DeobfuscationConfiguration_JavaScriptSourceMaps = &sqk6n
+
+var _DeobfuscationS3Uri = &s19Fa
+
+var _DeobfuscationStatus = &sIkXl
+
+var _DestinationArn = &slrbE
+
+var _DimensionKey = &sw34p
+
+var _DimensionKeysMap = &sDZyo
+var _DimensionKeysMap_key = &sL6KI
+var _DimensionKeysMap_value = &sud5X
+
+var _DimensionName = &sy29z
+
+var _EventData = &sMKMZ
+
+var _EventDataList = &sNxg9
+var _EventDataList_member = &sZc1c
+
+var _EventPattern = &slLa6
+
+var _FavoritePages = &sh3hZ
+var _FavoritePages_member = &scXbC
+
+var _IamRoleArn = &sXW48
+
+var _IdentityPoolId = &sBXzg
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var InvalidPolicyRevisionIdException = &s83lM
+var InvalidPolicyRevisionIdException_message = &somN1
+
+var _ISOTimestampString = &sRgTj
+
+var JavaScriptSourceMaps = &sZWNZ
+var JavaScriptSourceMaps_Status = &sYlTE
+var JavaScriptSourceMaps_S3Uri = &slFin
+
+var _JsonValue = &s8mZB
+
+var MalformedPolicyDocumentException = &sKoCC
+var MalformedPolicyDocumentException_message = &sJjdu
+
+var _MaxQueryResults = &spfm6
+
+var _MaxResultsInteger = &sdmBR
+
+var MetricDefinition = &s51Zm
+var MetricDefinition_MetricDefinitionId = &sjlL9
+var MetricDefinition_Name = &sfafH
+var MetricDefinition_ValueKey = &s7tfV
+var MetricDefinition_UnitLabel = &swIGB
+var MetricDefinition_DimensionKeys = &s9OZk
+var MetricDefinition_EventPattern = &suTup
+var MetricDefinition_Namespace = &sBNe3
+
+var _MetricDefinitionId = &sDvfU
+
+var _MetricDefinitionIds = &syeqt
+var _MetricDefinitionIds_member = &sexAC
+
+var MetricDefinitionRequest = &sbFhQ
+var MetricDefinitionRequest_Name = &sp1t8
+var MetricDefinitionRequest_ValueKey = &svyyi
+var MetricDefinitionRequest_UnitLabel = &s8lay
+var MetricDefinitionRequest_DimensionKeys = &ssL6c
+var MetricDefinitionRequest_EventPattern = &sijiK
+var MetricDefinitionRequest_Namespace = &suWWc
+
+var _MetricDefinitions = &s0YwT
+var _MetricDefinitions_member = &sdg4q
+
+var _MetricDefinitionsRequest = &snB9h
+var _MetricDefinitionsRequest_member = &sIbWH
+
+var _MetricDestination = &sFx0U
+
+var MetricDestinationSummary = &scaZC
+var MetricDestinationSummary_Destination = &shXzF
+var MetricDestinationSummary_DestinationArn = &sDjpP
+var MetricDestinationSummary_IamRoleArn = &sEPuc
+
+var _MetricDestinationSummaryList = &sTpWL
+var _MetricDestinationSummaryList_member = &sWAIL
+
+var _MetricName = &stfSC
+
+var _Namespace = &sjLFR
+
+var _Pages = &sY36G
+var _Pages_member = &sOmet
+
+var PolicyNotFoundException = &so1e8
+var PolicyNotFoundException_message = &s2EaM
+
+var _PolicyRevisionId = &svNMf
+
+var PolicySizeLimitExceededException = &sXpkA
+var PolicySizeLimitExceededException_message = &smR6Z
+
+var QueryFilter = &s4ijn
+var QueryFilter_Name = &sUtyZ
+var QueryFilter_Values = &sG00L
+
+var _QueryFilterKey = &smnfp
+
+var _QueryFilters = &spQC8
+var _QueryFilters_member = &s0WtA
+
+var _QueryFilterValue = &sQstg
+
+var _QueryFilterValueList = &s6CW3
+var _QueryFilterValueList_member = &sJeyi
+
+var _QueryTimestamp = &sNniX
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceName = &sQjPN
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var RumEvent = &shz5c
+var RumEvent_id = &sn5l9
+var RumEvent_timestamp = &sdvSO
+var RumEvent_type = &sQvKe
+var RumEvent_metadata = &s3SdD
+var RumEvent_details = &s0zxP
+
+var _RumEventList = &srKcY
+var _RumEventList_member = &sYW7z
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _SessionSampleRate = &swhzy
+
+var _StateEnum = &spMO4
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _Telemetries = &ss5UV
+var _Telemetries_member = &sA2NP
+
+var _Telemetry = &sVM1p
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var TimeRange = &soAhg
+var TimeRange_After = &svKdz
+var TimeRange_Before = &sfel2
+
+var _Token = &su3R1
+
+var _UnitLabel = &slSNV
+
+var _Url = &s0vDA
+
+var UserDetails = &shaCY
+var UserDetails_userId = &sU1Tu
+var UserDetails_sessionId = &sTrXr
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _ValueKey = &s4dOd
+
+var BatchCreateRumMetricDefinitionsRequest = &s9tVd
+var BatchCreateRumMetricDefinitionsRequest_AppMonitorName = &sgy6N
+var BatchCreateRumMetricDefinitionsRequest_Destination = &sLH6o
+var BatchCreateRumMetricDefinitionsRequest_DestinationArn = &svenz
+var BatchCreateRumMetricDefinitionsRequest_MetricDefinitions = &s84y0
+
+var BatchCreateRumMetricDefinitionsResponse = &smKmp
+var BatchCreateRumMetricDefinitionsResponse_Errors = &ssqJj
+var BatchCreateRumMetricDefinitionsResponse_MetricDefinitions = &s9dlq
+
+var BatchDeleteRumMetricDefinitionsRequest = &sRCbe
+var BatchDeleteRumMetricDefinitionsRequest_AppMonitorName = &sCdT2
+var BatchDeleteRumMetricDefinitionsRequest_Destination = &sWNEK
+var BatchDeleteRumMetricDefinitionsRequest_DestinationArn = &sSmEl
+var BatchDeleteRumMetricDefinitionsRequest_MetricDefinitionIds = &scWhK
+
+var BatchDeleteRumMetricDefinitionsResponse = &stoDp
+var BatchDeleteRumMetricDefinitionsResponse_Errors = &syxst
+var BatchDeleteRumMetricDefinitionsResponse_MetricDefinitionIds = &sL9N9
+
+var BatchGetRumMetricDefinitionsRequest = &svsPZ
+var BatchGetRumMetricDefinitionsRequest_AppMonitorName = &suX3w
+var BatchGetRumMetricDefinitionsRequest_Destination = &sgDmb
+var BatchGetRumMetricDefinitionsRequest_DestinationArn = &spxNA
+var BatchGetRumMetricDefinitionsRequest_MaxResults = &saBej
+var BatchGetRumMetricDefinitionsRequest_NextToken = &sFYyC
+
+var BatchGetRumMetricDefinitionsResponse = &seMkX
+var BatchGetRumMetricDefinitionsResponse_MetricDefinitions = &sQEYF
+var BatchGetRumMetricDefinitionsResponse_NextToken = &sMqFB
+
+var CreateAppMonitorRequest = &sGXDT
+var CreateAppMonitorRequest_Name = &sGOKL
+var CreateAppMonitorRequest_Domain = &sfZd3
+var CreateAppMonitorRequest_DomainList = &sL2pc
+var CreateAppMonitorRequest_Tags = &sRzVB
+var CreateAppMonitorRequest_AppMonitorConfiguration = &sKMjU
+var CreateAppMonitorRequest_CwLogEnabled = &shtVF
+var CreateAppMonitorRequest_CustomEvents = &sJMNp
+var CreateAppMonitorRequest_DeobfuscationConfiguration = &stip6
+var CreateAppMonitorRequest_Platform = &sdkx2
+
+var CreateAppMonitorResponse = &sb21n
+var CreateAppMonitorResponse_Id = &sG6wY
+
+var DeleteAppMonitorRequest = &sVaKW
+var DeleteAppMonitorRequest_Name = &sdsaq
+
+var DeleteAppMonitorResponse = &sqMbq
+
+var DeleteResourcePolicyRequest = &sgsIJ
+var DeleteResourcePolicyRequest_Name = &sVpgS
+var DeleteResourcePolicyRequest_PolicyRevisionId = &sHdGX
+
+var DeleteResourcePolicyResponse = &sgnOp
+var DeleteResourcePolicyResponse_PolicyRevisionId = &s1rja
+
+var DeleteRumMetricsDestinationRequest = &sKda3
+var DeleteRumMetricsDestinationRequest_AppMonitorName = &sZnMt
+var DeleteRumMetricsDestinationRequest_Destination = &s6qM7
+var DeleteRumMetricsDestinationRequest_DestinationArn = &s9oMs
+
+var DeleteRumMetricsDestinationResponse = &smDzT
+
+var GetAppMonitorDataRequest = &scXa1
+var GetAppMonitorDataRequest_Name = &suXz3
+var GetAppMonitorDataRequest_TimeRange = &scsmB
+var GetAppMonitorDataRequest_Filters = &sTWdJ
+var GetAppMonitorDataRequest_MaxResults = &sepTh
+var GetAppMonitorDataRequest_NextToken = &sXD1W
+
+var GetAppMonitorDataResponse = &s6vfw
+var GetAppMonitorDataResponse_Events = &sToXB
+var GetAppMonitorDataResponse_NextToken = &sBbV6
+
+var GetAppMonitorRequest = &stZlM
+var GetAppMonitorRequest_Name = &sAdWc
+
+var GetAppMonitorResponse = &siUJj
+var GetAppMonitorResponse_AppMonitor = &sqf9O
+
+var GetResourcePolicyRequest = &sibBv
+var GetResourcePolicyRequest_Name = &sCLki
+
+var GetResourcePolicyResponse = &sPhhM
+var GetResourcePolicyResponse_PolicyDocument = &sc3ix
+var GetResourcePolicyResponse_PolicyRevisionId = &sM1A2
+
+var ListAppMonitorsRequest = &sQ238
+var ListAppMonitorsRequest_MaxResults = &sLirH
+var ListAppMonitorsRequest_NextToken = &s5JVO
+
+var ListAppMonitorsResponse = &satV9
+var ListAppMonitorsResponse_NextToken = &sUm5F
+var ListAppMonitorsResponse_AppMonitorSummaries = &soOty
+
+var ListRumMetricsDestinationsRequest = &sTwfL
+var ListRumMetricsDestinationsRequest_AppMonitorName = &s0bUl
+var ListRumMetricsDestinationsRequest_MaxResults = &sNPyk
+var ListRumMetricsDestinationsRequest_NextToken = &sYJQY
+
+var ListRumMetricsDestinationsResponse = &sQ3xW
+var ListRumMetricsDestinationsResponse_Destinations = &siHvh
+var ListRumMetricsDestinationsResponse_NextToken = &sblbv
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_ResourceArn = &sghIT
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_Name = &sNcXF
+var PutResourcePolicyRequest_PolicyDocument = &sGTMM
+var PutResourcePolicyRequest_PolicyRevisionId = &s5wSH
+
+var PutResourcePolicyResponse = &sV188
+var PutResourcePolicyResponse_PolicyDocument = &saDHO
+var PutResourcePolicyResponse_PolicyRevisionId = &sYstL
+
+var PutRumEventsRequest = &sZkzC
+var PutRumEventsRequest_Id = &sGwIN
+var PutRumEventsRequest_BatchId = &sWItG
+var PutRumEventsRequest_AppMonitorDetails = &sll6t
+var PutRumEventsRequest_UserDetails = &s5lkH
+var PutRumEventsRequest_RumEvents = &sVNhr
+var PutRumEventsRequest_Alias = &sifpI
+var PutRumEventsRequest_SessionMetadata = &sNV8M
+
+var PutRumEventsResponse = &sy5wd
+
+var PutRumMetricsDestinationRequest = &sJyN6
+var PutRumMetricsDestinationRequest_AppMonitorName = &srtvs
+var PutRumMetricsDestinationRequest_Destination = &sWOIB
+var PutRumMetricsDestinationRequest_DestinationArn = &syfmT
+var PutRumMetricsDestinationRequest_IamRoleArn = &sU2kV
+
+var PutRumMetricsDestinationResponse = &sR9gK
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAppMonitorRequest = &s7Klj
+var UpdateAppMonitorRequest_Name = &sSI7P
+var UpdateAppMonitorRequest_Domain = &s6Eak
+var UpdateAppMonitorRequest_DomainList = &s2qEv
+var UpdateAppMonitorRequest_AppMonitorConfiguration = &srj8R
+var UpdateAppMonitorRequest_CwLogEnabled = &s6stO
+var UpdateAppMonitorRequest_CustomEvents = &sY6CM
+var UpdateAppMonitorRequest_DeobfuscationConfiguration = &s308y
+
+var UpdateAppMonitorResponse = &sm87G
+
+var UpdateRumMetricDefinitionRequest = &sNVEn
+var UpdateRumMetricDefinitionRequest_AppMonitorName = &sJHwo
+var UpdateRumMetricDefinitionRequest_Destination = &sw0yG
+var UpdateRumMetricDefinitionRequest_DestinationArn = &spPrQ
+var UpdateRumMetricDefinitionRequest_MetricDefinition = &so09p
+var UpdateRumMetricDefinitionRequest_MetricDefinitionId = &sMINM
+
+var UpdateRumMetricDefinitionResponse = &sZvTk
+
+var RUM = &smithy.ServiceSchema{Schema: &s183D, Version: "2018-05-10"}

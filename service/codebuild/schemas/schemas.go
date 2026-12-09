@@ -7,2139 +7,1123 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchDeleteBuilds                                         smithy.SchemaExtensions
-	eBatchGetBuildBatches                                      smithy.SchemaExtensions
-	eBatchGetBuilds                                            smithy.SchemaExtensions
-	eBatchGetCommandExecutions                                 smithy.SchemaExtensions
-	eBatchGetFleets                                            smithy.SchemaExtensions
-	eBatchGetProjects                                          smithy.SchemaExtensions
-	eBatchGetReportGroups                                      smithy.SchemaExtensions
-	eBatchGetReports                                           smithy.SchemaExtensions
-	eBatchGetSandboxes                                         smithy.SchemaExtensions
-	eCreateFleet                                               smithy.SchemaExtensions
-	eCreateProject                                             smithy.SchemaExtensions
-	eCreateReportGroup                                         smithy.SchemaExtensions
-	eCreateWebhook                                             smithy.SchemaExtensions
-	eDeleteBuildBatch                                          smithy.SchemaExtensions
-	eDeleteFleet                                               smithy.SchemaExtensions
-	eDeleteProject                                             smithy.SchemaExtensions
-	eDeleteReport                                              smithy.SchemaExtensions
-	eDeleteReportGroup                                         smithy.SchemaExtensions
-	eDeleteResourcePolicy                                      smithy.SchemaExtensions
-	eDeleteSourceCredentials                                   smithy.SchemaExtensions
-	eDeleteWebhook                                             smithy.SchemaExtensions
-	eDescribeCodeCoverages                                     smithy.SchemaExtensions
-	eDescribeTestCases                                         smithy.SchemaExtensions
-	eGetReportGroupTrend                                       smithy.SchemaExtensions
-	eGetResourcePolicy                                         smithy.SchemaExtensions
-	eImportSourceCredentials                                   smithy.SchemaExtensions
-	eInvalidateProjectCache                                    smithy.SchemaExtensions
-	eListBuildBatches                                          smithy.SchemaExtensions
-	eListBuildBatchesForProject                                smithy.SchemaExtensions
-	eListBuilds                                                smithy.SchemaExtensions
-	eListBuildsForProject                                      smithy.SchemaExtensions
-	eListCommandExecutionsForSandbox                           smithy.SchemaExtensions
-	eListCuratedEnvironmentImages                              smithy.SchemaExtensions
-	eListFleets                                                smithy.SchemaExtensions
-	eListProjects                                              smithy.SchemaExtensions
-	eListReportGroups                                          smithy.SchemaExtensions
-	eListReports                                               smithy.SchemaExtensions
-	eListReportsForReportGroup                                 smithy.SchemaExtensions
-	eListSandboxes                                             smithy.SchemaExtensions
-	eListSandboxesForProject                                   smithy.SchemaExtensions
-	eListSharedProjects                                        smithy.SchemaExtensions
-	eListSharedReportGroups                                    smithy.SchemaExtensions
-	eListSourceCredentials                                     smithy.SchemaExtensions
-	ePutResourcePolicy                                         smithy.SchemaExtensions
-	eRetryBuild                                                smithy.SchemaExtensions
-	eRetryBuildBatch                                           smithy.SchemaExtensions
-	eStartBuild                                                smithy.SchemaExtensions
-	eStartBuildBatch                                           smithy.SchemaExtensions
-	eStartCommandExecution                                     smithy.SchemaExtensions
-	eStartSandbox                                              smithy.SchemaExtensions
-	eStartSandboxConnection                                    smithy.SchemaExtensions
-	eStopBuild                                                 smithy.SchemaExtensions
-	eStopBuildBatch                                            smithy.SchemaExtensions
-	eStopSandbox                                               smithy.SchemaExtensions
-	eUpdateFleet                                               smithy.SchemaExtensions
-	eUpdateProject                                             smithy.SchemaExtensions
-	eUpdateProjectVisibility                                   smithy.SchemaExtensions
-	eUpdateReportGroup                                         smithy.SchemaExtensions
-	eUpdateWebhook                                             smithy.SchemaExtensions
-	e_CodeBuild_20161006                                       smithy.SchemaExtensions
-	eAccountLimitExceededException                             smithy.SchemaExtensions
-	eAccountLimitExceededException_message                     smithy.SchemaExtensions
-	eAccountSuspendedException                                 smithy.SchemaExtensions
-	eAccountSuspendedException_message                         smithy.SchemaExtensions
-	eArtifactNamespace                                         smithy.SchemaExtensions
-	eArtifactNamespace_NONE                                    smithy.SchemaExtensions
-	eArtifactNamespace_BUILD_ID                                smithy.SchemaExtensions
-	eArtifactPackaging                                         smithy.SchemaExtensions
-	eArtifactPackaging_NONE                                    smithy.SchemaExtensions
-	eArtifactPackaging_ZIP                                     smithy.SchemaExtensions
-	eArtifactsType                                             smithy.SchemaExtensions
-	eArtifactsType_CODEPIPELINE                                smithy.SchemaExtensions
-	eArtifactsType_S3                                          smithy.SchemaExtensions
-	eArtifactsType_NO_ARTIFACTS                                smithy.SchemaExtensions
-	eAuthType                                                  smithy.SchemaExtensions
-	eAuthType_OAUTH                                            smithy.SchemaExtensions
-	eAuthType_BASIC_AUTH                                       smithy.SchemaExtensions
-	eAuthType_PERSONAL_ACCESS_TOKEN                            smithy.SchemaExtensions
-	eAuthType_CODECONNECTIONS                                  smithy.SchemaExtensions
-	eAuthType_SECRETS_MANAGER                                  smithy.SchemaExtensions
-	eAutoRetryConfig                                           smithy.SchemaExtensions
-	eAutoRetryConfig_autoRetryLimit                            smithy.SchemaExtensions
-	eAutoRetryConfig_autoRetryNumber                           smithy.SchemaExtensions
-	eAutoRetryConfig_nextAutoRetry                             smithy.SchemaExtensions
-	eAutoRetryConfig_previousAutoRetry                         smithy.SchemaExtensions
-	eBatchReportModeType                                       smithy.SchemaExtensions
-	eBatchReportModeType_REPORT_INDIVIDUAL_BUILDS              smithy.SchemaExtensions
-	eBatchReportModeType_REPORT_AGGREGATED_BATCH               smithy.SchemaExtensions
-	eBatchRestrictions                                         smithy.SchemaExtensions
-	eBatchRestrictions_maximumBuildsAllowed                    smithy.SchemaExtensions
-	eBatchRestrictions_computeTypesAllowed                     smithy.SchemaExtensions
-	eBatchRestrictions_fleetsAllowed                           smithy.SchemaExtensions
-	e_Boolean                                                  smithy.SchemaExtensions
-	eBucketOwnerAccess                                         smithy.SchemaExtensions
-	eBucketOwnerAccess_NONE                                    smithy.SchemaExtensions
-	eBucketOwnerAccess_READ_ONLY                               smithy.SchemaExtensions
-	eBucketOwnerAccess_FULL                                    smithy.SchemaExtensions
-	eBuild                                                     smithy.SchemaExtensions
-	eBuild_id                                                  smithy.SchemaExtensions
-	eBuild_arn                                                 smithy.SchemaExtensions
-	eBuild_buildNumber                                         smithy.SchemaExtensions
-	eBuild_startTime                                           smithy.SchemaExtensions
-	eBuild_endTime                                             smithy.SchemaExtensions
-	eBuild_currentPhase                                        smithy.SchemaExtensions
-	eBuild_buildStatus                                         smithy.SchemaExtensions
-	eBuild_sourceVersion                                       smithy.SchemaExtensions
-	eBuild_resolvedSourceVersion                               smithy.SchemaExtensions
-	eBuild_projectName                                         smithy.SchemaExtensions
-	eBuild_phases                                              smithy.SchemaExtensions
-	eBuild_source                                              smithy.SchemaExtensions
-	eBuild_secondarySources                                    smithy.SchemaExtensions
-	eBuild_secondarySourceVersions                             smithy.SchemaExtensions
-	eBuild_artifacts                                           smithy.SchemaExtensions
-	eBuild_secondaryArtifacts                                  smithy.SchemaExtensions
-	eBuild_cache                                               smithy.SchemaExtensions
-	eBuild_environment                                         smithy.SchemaExtensions
-	eBuild_serviceRole                                         smithy.SchemaExtensions
-	eBuild_logs                                                smithy.SchemaExtensions
-	eBuild_timeoutInMinutes                                    smithy.SchemaExtensions
-	eBuild_queuedTimeoutInMinutes                              smithy.SchemaExtensions
-	eBuild_buildComplete                                       smithy.SchemaExtensions
-	eBuild_initiator                                           smithy.SchemaExtensions
-	eBuild_vpcConfig                                           smithy.SchemaExtensions
-	eBuild_networkInterface                                    smithy.SchemaExtensions
-	eBuild_encryptionKey                                       smithy.SchemaExtensions
-	eBuild_exportedEnvironmentVariables                        smithy.SchemaExtensions
-	eBuild_reportArns                                          smithy.SchemaExtensions
-	eBuild_fileSystemLocations                                 smithy.SchemaExtensions
-	eBuild_debugSession                                        smithy.SchemaExtensions
-	eBuild_buildBatchArn                                       smithy.SchemaExtensions
-	eBuild_autoRetryConfig                                     smithy.SchemaExtensions
-	eBuildArtifacts                                            smithy.SchemaExtensions
-	eBuildArtifacts_location                                   smithy.SchemaExtensions
-	eBuildArtifacts_sha256sum                                  smithy.SchemaExtensions
-	eBuildArtifacts_md5sum                                     smithy.SchemaExtensions
-	eBuildArtifacts_overrideArtifactName                       smithy.SchemaExtensions
-	eBuildArtifacts_encryptionDisabled                         smithy.SchemaExtensions
-	eBuildArtifacts_artifactIdentifier                         smithy.SchemaExtensions
-	eBuildArtifacts_bucketOwnerAccess                          smithy.SchemaExtensions
-	e_BuildArtifactsList                                       smithy.SchemaExtensions
-	e_BuildArtifactsList_member                                smithy.SchemaExtensions
-	eBuildBatch                                                smithy.SchemaExtensions
-	eBuildBatch_id                                             smithy.SchemaExtensions
-	eBuildBatch_arn                                            smithy.SchemaExtensions
-	eBuildBatch_startTime                                      smithy.SchemaExtensions
-	eBuildBatch_endTime                                        smithy.SchemaExtensions
-	eBuildBatch_currentPhase                                   smithy.SchemaExtensions
-	eBuildBatch_buildBatchStatus                               smithy.SchemaExtensions
-	eBuildBatch_sourceVersion                                  smithy.SchemaExtensions
-	eBuildBatch_resolvedSourceVersion                          smithy.SchemaExtensions
-	eBuildBatch_projectName                                    smithy.SchemaExtensions
-	eBuildBatch_phases                                         smithy.SchemaExtensions
-	eBuildBatch_source                                         smithy.SchemaExtensions
-	eBuildBatch_secondarySources                               smithy.SchemaExtensions
-	eBuildBatch_secondarySourceVersions                        smithy.SchemaExtensions
-	eBuildBatch_artifacts                                      smithy.SchemaExtensions
-	eBuildBatch_secondaryArtifacts                             smithy.SchemaExtensions
-	eBuildBatch_cache                                          smithy.SchemaExtensions
-	eBuildBatch_environment                                    smithy.SchemaExtensions
-	eBuildBatch_serviceRole                                    smithy.SchemaExtensions
-	eBuildBatch_logConfig                                      smithy.SchemaExtensions
-	eBuildBatch_buildTimeoutInMinutes                          smithy.SchemaExtensions
-	eBuildBatch_queuedTimeoutInMinutes                         smithy.SchemaExtensions
-	eBuildBatch_complete                                       smithy.SchemaExtensions
-	eBuildBatch_initiator                                      smithy.SchemaExtensions
-	eBuildBatch_vpcConfig                                      smithy.SchemaExtensions
-	eBuildBatch_encryptionKey                                  smithy.SchemaExtensions
-	eBuildBatch_buildBatchNumber                               smithy.SchemaExtensions
-	eBuildBatch_fileSystemLocations                            smithy.SchemaExtensions
-	eBuildBatch_buildBatchConfig                               smithy.SchemaExtensions
-	eBuildBatch_buildGroups                                    smithy.SchemaExtensions
-	eBuildBatch_debugSessionEnabled                            smithy.SchemaExtensions
-	eBuildBatch_reportArns                                     smithy.SchemaExtensions
-	e_BuildBatches                                             smithy.SchemaExtensions
-	e_BuildBatches_member                                      smithy.SchemaExtensions
-	eBuildBatchFilter                                          smithy.SchemaExtensions
-	eBuildBatchFilter_status                                   smithy.SchemaExtensions
-	e_BuildBatchIds                                            smithy.SchemaExtensions
-	e_BuildBatchIds_member                                     smithy.SchemaExtensions
-	eBuildBatchPhase                                           smithy.SchemaExtensions
-	eBuildBatchPhase_phaseType                                 smithy.SchemaExtensions
-	eBuildBatchPhase_phaseStatus                               smithy.SchemaExtensions
-	eBuildBatchPhase_startTime                                 smithy.SchemaExtensions
-	eBuildBatchPhase_endTime                                   smithy.SchemaExtensions
-	eBuildBatchPhase_durationInSeconds                         smithy.SchemaExtensions
-	eBuildBatchPhase_contexts                                  smithy.SchemaExtensions
-	e_BuildBatchPhases                                         smithy.SchemaExtensions
-	e_BuildBatchPhases_member                                  smithy.SchemaExtensions
-	eBuildBatchPhaseType                                       smithy.SchemaExtensions
-	eBuildBatchPhaseType_SUBMITTED                             smithy.SchemaExtensions
-	eBuildBatchPhaseType_DOWNLOAD_BATCHSPEC                    smithy.SchemaExtensions
-	eBuildBatchPhaseType_IN_PROGRESS                           smithy.SchemaExtensions
-	eBuildBatchPhaseType_COMBINE_ARTIFACTS                     smithy.SchemaExtensions
-	eBuildBatchPhaseType_SUCCEEDED                             smithy.SchemaExtensions
-	eBuildBatchPhaseType_FAILED                                smithy.SchemaExtensions
-	eBuildBatchPhaseType_STOPPED                               smithy.SchemaExtensions
-	eBuildGroup                                                smithy.SchemaExtensions
-	eBuildGroup_identifier                                     smithy.SchemaExtensions
-	eBuildGroup_dependsOn                                      smithy.SchemaExtensions
-	eBuildGroup_ignoreFailure                                  smithy.SchemaExtensions
-	eBuildGroup_currentBuildSummary                            smithy.SchemaExtensions
-	eBuildGroup_priorBuildSummaryList                          smithy.SchemaExtensions
-	e_BuildGroups                                              smithy.SchemaExtensions
-	e_BuildGroups_member                                       smithy.SchemaExtensions
-	e_BuildIds                                                 smithy.SchemaExtensions
-	e_BuildIds_member                                          smithy.SchemaExtensions
-	eBuildNotDeleted                                           smithy.SchemaExtensions
-	eBuildNotDeleted_id                                        smithy.SchemaExtensions
-	eBuildNotDeleted_statusCode                                smithy.SchemaExtensions
-	eBuildPhase                                                smithy.SchemaExtensions
-	eBuildPhase_phaseType                                      smithy.SchemaExtensions
-	eBuildPhase_phaseStatus                                    smithy.SchemaExtensions
-	eBuildPhase_startTime                                      smithy.SchemaExtensions
-	eBuildPhase_endTime                                        smithy.SchemaExtensions
-	eBuildPhase_durationInSeconds                              smithy.SchemaExtensions
-	eBuildPhase_contexts                                       smithy.SchemaExtensions
-	e_BuildPhases                                              smithy.SchemaExtensions
-	e_BuildPhases_member                                       smithy.SchemaExtensions
-	eBuildPhaseType                                            smithy.SchemaExtensions
-	eBuildPhaseType_SUBMITTED                                  smithy.SchemaExtensions
-	eBuildPhaseType_QUEUED                                     smithy.SchemaExtensions
-	eBuildPhaseType_PROVISIONING                               smithy.SchemaExtensions
-	eBuildPhaseType_DOWNLOAD_SOURCE                            smithy.SchemaExtensions
-	eBuildPhaseType_INSTALL                                    smithy.SchemaExtensions
-	eBuildPhaseType_PRE_BUILD                                  smithy.SchemaExtensions
-	eBuildPhaseType_BUILD                                      smithy.SchemaExtensions
-	eBuildPhaseType_POST_BUILD                                 smithy.SchemaExtensions
-	eBuildPhaseType_UPLOAD_ARTIFACTS                           smithy.SchemaExtensions
-	eBuildPhaseType_FINALIZING                                 smithy.SchemaExtensions
-	eBuildPhaseType_COMPLETED                                  smithy.SchemaExtensions
-	e_BuildReportArns                                          smithy.SchemaExtensions
-	e_BuildReportArns_member                                   smithy.SchemaExtensions
-	e_Builds                                                   smithy.SchemaExtensions
-	e_Builds_member                                            smithy.SchemaExtensions
-	e_BuildsNotDeleted                                         smithy.SchemaExtensions
-	e_BuildsNotDeleted_member                                  smithy.SchemaExtensions
-	eBuildStatusConfig                                         smithy.SchemaExtensions
-	eBuildStatusConfig_context                                 smithy.SchemaExtensions
-	eBuildStatusConfig_targetUrl                               smithy.SchemaExtensions
-	e_BuildSummaries                                           smithy.SchemaExtensions
-	e_BuildSummaries_member                                    smithy.SchemaExtensions
-	eBuildSummary                                              smithy.SchemaExtensions
-	eBuildSummary_arn                                          smithy.SchemaExtensions
-	eBuildSummary_requestedOn                                  smithy.SchemaExtensions
-	eBuildSummary_buildStatus                                  smithy.SchemaExtensions
-	eBuildSummary_primaryArtifact                              smithy.SchemaExtensions
-	eBuildSummary_secondaryArtifacts                           smithy.SchemaExtensions
-	e_BuildTimeOut                                             smithy.SchemaExtensions
-	eCacheMode                                                 smithy.SchemaExtensions
-	eCacheMode_LOCAL_DOCKER_LAYER_CACHE                        smithy.SchemaExtensions
-	eCacheMode_LOCAL_SOURCE_CACHE                              smithy.SchemaExtensions
-	eCacheMode_LOCAL_CUSTOM_CACHE                              smithy.SchemaExtensions
-	eCacheType                                                 smithy.SchemaExtensions
-	eCacheType_NO_CACHE                                        smithy.SchemaExtensions
-	eCacheType_S3                                              smithy.SchemaExtensions
-	eCacheType_LOCAL                                           smithy.SchemaExtensions
-	eCloudWatchLogsConfig                                      smithy.SchemaExtensions
-	eCloudWatchLogsConfig_status                               smithy.SchemaExtensions
-	eCloudWatchLogsConfig_groupName                            smithy.SchemaExtensions
-	eCloudWatchLogsConfig_streamName                           smithy.SchemaExtensions
-	eCodeCoverage                                              smithy.SchemaExtensions
-	eCodeCoverage_id                                           smithy.SchemaExtensions
-	eCodeCoverage_reportARN                                    smithy.SchemaExtensions
-	eCodeCoverage_filePath                                     smithy.SchemaExtensions
-	eCodeCoverage_lineCoveragePercentage                       smithy.SchemaExtensions
-	eCodeCoverage_linesCovered                                 smithy.SchemaExtensions
-	eCodeCoverage_linesMissed                                  smithy.SchemaExtensions
-	eCodeCoverage_branchCoveragePercentage                     smithy.SchemaExtensions
-	eCodeCoverage_branchesCovered                              smithy.SchemaExtensions
-	eCodeCoverage_branchesMissed                               smithy.SchemaExtensions
-	eCodeCoverage_expired                                      smithy.SchemaExtensions
-	eCodeCoverageReportSummary                                 smithy.SchemaExtensions
-	eCodeCoverageReportSummary_lineCoveragePercentage          smithy.SchemaExtensions
-	eCodeCoverageReportSummary_linesCovered                    smithy.SchemaExtensions
-	eCodeCoverageReportSummary_linesMissed                     smithy.SchemaExtensions
-	eCodeCoverageReportSummary_branchCoveragePercentage        smithy.SchemaExtensions
-	eCodeCoverageReportSummary_branchesCovered                 smithy.SchemaExtensions
-	eCodeCoverageReportSummary_branchesMissed                  smithy.SchemaExtensions
-	e_CodeCoverages                                            smithy.SchemaExtensions
-	e_CodeCoverages_member                                     smithy.SchemaExtensions
-	eCommandExecution                                          smithy.SchemaExtensions
-	eCommandExecution_id                                       smithy.SchemaExtensions
-	eCommandExecution_sandboxId                                smithy.SchemaExtensions
-	eCommandExecution_submitTime                               smithy.SchemaExtensions
-	eCommandExecution_startTime                                smithy.SchemaExtensions
-	eCommandExecution_endTime                                  smithy.SchemaExtensions
-	eCommandExecution_status                                   smithy.SchemaExtensions
-	eCommandExecution_command                                  smithy.SchemaExtensions
-	eCommandExecution_type                                     smithy.SchemaExtensions
-	eCommandExecution_exitCode                                 smithy.SchemaExtensions
-	eCommandExecution_standardOutputContent                    smithy.SchemaExtensions
-	eCommandExecution_standardErrContent                       smithy.SchemaExtensions
-	eCommandExecution_logs                                     smithy.SchemaExtensions
-	eCommandExecution_sandboxArn                               smithy.SchemaExtensions
-	e_CommandExecutionIds                                      smithy.SchemaExtensions
-	e_CommandExecutionIds_member                               smithy.SchemaExtensions
-	e_CommandExecutions                                        smithy.SchemaExtensions
-	e_CommandExecutions_member                                 smithy.SchemaExtensions
-	eCommandType                                               smithy.SchemaExtensions
-	eCommandType_SHELL                                         smithy.SchemaExtensions
-	eComputeConfiguration                                      smithy.SchemaExtensions
-	eComputeConfiguration_vCpu                                 smithy.SchemaExtensions
-	eComputeConfiguration_memory                               smithy.SchemaExtensions
-	eComputeConfiguration_disk                                 smithy.SchemaExtensions
-	eComputeConfiguration_machineType                          smithy.SchemaExtensions
-	eComputeConfiguration_instanceType                         smithy.SchemaExtensions
-	eComputeType                                               smithy.SchemaExtensions
-	eComputeType_BUILD_GENERAL1_SMALL                          smithy.SchemaExtensions
-	eComputeType_BUILD_GENERAL1_MEDIUM                         smithy.SchemaExtensions
-	eComputeType_BUILD_GENERAL1_LARGE                          smithy.SchemaExtensions
-	eComputeType_BUILD_GENERAL1_XLARGE                         smithy.SchemaExtensions
-	eComputeType_BUILD_GENERAL1_2XLARGE                        smithy.SchemaExtensions
-	eComputeType_BUILD_LAMBDA_1GB                              smithy.SchemaExtensions
-	eComputeType_BUILD_LAMBDA_2GB                              smithy.SchemaExtensions
-	eComputeType_BUILD_LAMBDA_4GB                              smithy.SchemaExtensions
-	eComputeType_BUILD_LAMBDA_8GB                              smithy.SchemaExtensions
-	eComputeType_BUILD_LAMBDA_10GB                             smithy.SchemaExtensions
-	eComputeType_ATTRIBUTE_BASED_COMPUTE                       smithy.SchemaExtensions
-	eComputeType_CUSTOM_INSTANCE_TYPE                          smithy.SchemaExtensions
-	e_ComputeTypesAllowed                                      smithy.SchemaExtensions
-	e_ComputeTypesAllowed_member                               smithy.SchemaExtensions
-	eCredentialProviderType                                    smithy.SchemaExtensions
-	eCredentialProviderType_SECRETS_MANAGER                    smithy.SchemaExtensions
-	eDebugSession                                              smithy.SchemaExtensions
-	eDebugSession_sessionEnabled                               smithy.SchemaExtensions
-	eDebugSession_sessionTarget                                smithy.SchemaExtensions
-	eDockerServer                                              smithy.SchemaExtensions
-	eDockerServer_computeType                                  smithy.SchemaExtensions
-	eDockerServer_securityGroupIds                             smithy.SchemaExtensions
-	eDockerServer_status                                       smithy.SchemaExtensions
-	eDockerServerStatus                                        smithy.SchemaExtensions
-	eDockerServerStatus_status                                 smithy.SchemaExtensions
-	eDockerServerStatus_message                                smithy.SchemaExtensions
-	eEnvironmentImage                                          smithy.SchemaExtensions
-	eEnvironmentImage_name                                     smithy.SchemaExtensions
-	eEnvironmentImage_description                              smithy.SchemaExtensions
-	eEnvironmentImage_versions                                 smithy.SchemaExtensions
-	e_EnvironmentImages                                        smithy.SchemaExtensions
-	e_EnvironmentImages_member                                 smithy.SchemaExtensions
-	eEnvironmentLanguage                                       smithy.SchemaExtensions
-	eEnvironmentLanguage_language                              smithy.SchemaExtensions
-	eEnvironmentLanguage_images                                smithy.SchemaExtensions
-	e_EnvironmentLanguages                                     smithy.SchemaExtensions
-	e_EnvironmentLanguages_member                              smithy.SchemaExtensions
-	eEnvironmentPlatform                                       smithy.SchemaExtensions
-	eEnvironmentPlatform_platform                              smithy.SchemaExtensions
-	eEnvironmentPlatform_languages                             smithy.SchemaExtensions
-	e_EnvironmentPlatforms                                     smithy.SchemaExtensions
-	e_EnvironmentPlatforms_member                              smithy.SchemaExtensions
-	eEnvironmentType                                           smithy.SchemaExtensions
-	eEnvironmentType_WINDOWS_CONTAINER                         smithy.SchemaExtensions
-	eEnvironmentType_LINUX_CONTAINER                           smithy.SchemaExtensions
-	eEnvironmentType_LINUX_GPU_CONTAINER                       smithy.SchemaExtensions
-	eEnvironmentType_ARM_CONTAINER                             smithy.SchemaExtensions
-	eEnvironmentType_WINDOWS_SERVER_2019_CONTAINER             smithy.SchemaExtensions
-	eEnvironmentType_WINDOWS_SERVER_2022_CONTAINER             smithy.SchemaExtensions
-	eEnvironmentType_LINUX_LAMBDA_CONTAINER                    smithy.SchemaExtensions
-	eEnvironmentType_ARM_LAMBDA_CONTAINER                      smithy.SchemaExtensions
-	eEnvironmentType_LINUX_EC2                                 smithy.SchemaExtensions
-	eEnvironmentType_ARM_EC2                                   smithy.SchemaExtensions
-	eEnvironmentType_WINDOWS_EC2                               smithy.SchemaExtensions
-	eEnvironmentType_MAC_ARM                                   smithy.SchemaExtensions
-	eEnvironmentVariable                                       smithy.SchemaExtensions
-	eEnvironmentVariable_name                                  smithy.SchemaExtensions
-	eEnvironmentVariable_value                                 smithy.SchemaExtensions
-	eEnvironmentVariable_type                                  smithy.SchemaExtensions
-	e_EnvironmentVariables                                     smithy.SchemaExtensions
-	e_EnvironmentVariables_member                              smithy.SchemaExtensions
-	eEnvironmentVariableType                                   smithy.SchemaExtensions
-	eEnvironmentVariableType_PLAINTEXT                         smithy.SchemaExtensions
-	eEnvironmentVariableType_PARAMETER_STORE                   smithy.SchemaExtensions
-	eEnvironmentVariableType_SECRETS_MANAGER                   smithy.SchemaExtensions
-	eExportedEnvironmentVariable                               smithy.SchemaExtensions
-	eExportedEnvironmentVariable_name                          smithy.SchemaExtensions
-	eExportedEnvironmentVariable_value                         smithy.SchemaExtensions
-	e_ExportedEnvironmentVariables                             smithy.SchemaExtensions
-	e_ExportedEnvironmentVariables_member                      smithy.SchemaExtensions
-	eFileSystemType                                            smithy.SchemaExtensions
-	eFileSystemType_EFS                                        smithy.SchemaExtensions
-	e_FilterGroup                                              smithy.SchemaExtensions
-	e_FilterGroup_member                                       smithy.SchemaExtensions
-	e_FilterGroups                                             smithy.SchemaExtensions
-	e_FilterGroups_member                                      smithy.SchemaExtensions
-	eFleet                                                     smithy.SchemaExtensions
-	eFleet_arn                                                 smithy.SchemaExtensions
-	eFleet_name                                                smithy.SchemaExtensions
-	eFleet_id                                                  smithy.SchemaExtensions
-	eFleet_created                                             smithy.SchemaExtensions
-	eFleet_lastModified                                        smithy.SchemaExtensions
-	eFleet_status                                              smithy.SchemaExtensions
-	eFleet_baseCapacity                                        smithy.SchemaExtensions
-	eFleet_environmentType                                     smithy.SchemaExtensions
-	eFleet_computeType                                         smithy.SchemaExtensions
-	eFleet_computeConfiguration                                smithy.SchemaExtensions
-	eFleet_scalingConfiguration                                smithy.SchemaExtensions
-	eFleet_overflowBehavior                                    smithy.SchemaExtensions
-	eFleet_vpcConfig                                           smithy.SchemaExtensions
-	eFleet_proxyConfiguration                                  smithy.SchemaExtensions
-	eFleet_imageId                                             smithy.SchemaExtensions
-	eFleet_fleetServiceRole                                    smithy.SchemaExtensions
-	eFleet_tags                                                smithy.SchemaExtensions
-	e_FleetArns                                                smithy.SchemaExtensions
-	e_FleetArns_member                                         smithy.SchemaExtensions
-	e_FleetCapacity                                            smithy.SchemaExtensions
-	eFleetContextCode                                          smithy.SchemaExtensions
-	eFleetContextCode_CREATE_FAILED                            smithy.SchemaExtensions
-	eFleetContextCode_UPDATE_FAILED                            smithy.SchemaExtensions
-	eFleetContextCode_ACTION_REQUIRED                          smithy.SchemaExtensions
-	eFleetContextCode_PENDING_DELETION                         smithy.SchemaExtensions
-	eFleetContextCode_INSUFFICIENT_CAPACITY                    smithy.SchemaExtensions
-	e_FleetName                                                smithy.SchemaExtensions
-	e_FleetNames                                               smithy.SchemaExtensions
-	e_FleetNames_member                                        smithy.SchemaExtensions
-	eFleetOverflowBehavior                                     smithy.SchemaExtensions
-	eFleetOverflowBehavior_QUEUE                               smithy.SchemaExtensions
-	eFleetOverflowBehavior_ON_DEMAND                           smithy.SchemaExtensions
-	eFleetProxyRule                                            smithy.SchemaExtensions
-	eFleetProxyRule_type                                       smithy.SchemaExtensions
-	eFleetProxyRule_effect                                     smithy.SchemaExtensions
-	eFleetProxyRule_entities                                   smithy.SchemaExtensions
-	eFleetProxyRuleBehavior                                    smithy.SchemaExtensions
-	eFleetProxyRuleBehavior_ALLOW_ALL                          smithy.SchemaExtensions
-	eFleetProxyRuleBehavior_DENY_ALL                           smithy.SchemaExtensions
-	eFleetProxyRuleEffectType                                  smithy.SchemaExtensions
-	eFleetProxyRuleEffectType_ALLOW                            smithy.SchemaExtensions
-	eFleetProxyRuleEffectType_DENY                             smithy.SchemaExtensions
-	e_FleetProxyRuleEntities                                   smithy.SchemaExtensions
-	e_FleetProxyRuleEntities_member                            smithy.SchemaExtensions
-	e_FleetProxyRules                                          smithy.SchemaExtensions
-	e_FleetProxyRules_member                                   smithy.SchemaExtensions
-	eFleetProxyRuleType                                        smithy.SchemaExtensions
-	eFleetProxyRuleType_DOMAIN                                 smithy.SchemaExtensions
-	eFleetProxyRuleType_IP                                     smithy.SchemaExtensions
-	e_Fleets                                                   smithy.SchemaExtensions
-	e_Fleets_member                                            smithy.SchemaExtensions
-	e_FleetsAllowed                                            smithy.SchemaExtensions
-	e_FleetsAllowed_member                                     smithy.SchemaExtensions
-	eFleetScalingMetricType                                    smithy.SchemaExtensions
-	eFleetScalingMetricType_FLEET_UTILIZATION_RATE             smithy.SchemaExtensions
-	eFleetScalingType                                          smithy.SchemaExtensions
-	eFleetScalingType_TARGET_TRACKING_SCALING                  smithy.SchemaExtensions
-	eFleetSortByType                                           smithy.SchemaExtensions
-	eFleetSortByType_NAME                                      smithy.SchemaExtensions
-	eFleetSortByType_CREATED_TIME                              smithy.SchemaExtensions
-	eFleetSortByType_LAST_MODIFIED_TIME                        smithy.SchemaExtensions
-	eFleetStatus                                               smithy.SchemaExtensions
-	eFleetStatus_statusCode                                    smithy.SchemaExtensions
-	eFleetStatus_context                                       smithy.SchemaExtensions
-	eFleetStatus_message                                       smithy.SchemaExtensions
-	eFleetStatusCode                                           smithy.SchemaExtensions
-	eFleetStatusCode_CREATING                                  smithy.SchemaExtensions
-	eFleetStatusCode_UPDATING                                  smithy.SchemaExtensions
-	eFleetStatusCode_ROTATING                                  smithy.SchemaExtensions
-	eFleetStatusCode_PENDING_DELETION                          smithy.SchemaExtensions
-	eFleetStatusCode_DELETING                                  smithy.SchemaExtensions
-	eFleetStatusCode_CREATE_FAILED                             smithy.SchemaExtensions
-	eFleetStatusCode_UPDATE_ROLLBACK_FAILED                    smithy.SchemaExtensions
-	eFleetStatusCode_ACTIVE                                    smithy.SchemaExtensions
-	e_GitCloneDepth                                            smithy.SchemaExtensions
-	eGitSubmodulesConfig                                       smithy.SchemaExtensions
-	eGitSubmodulesConfig_fetchSubmodules                       smithy.SchemaExtensions
-	eHostKernel                                                smithy.SchemaExtensions
-	eHostKernel_LINUX_KERNEL_4                                 smithy.SchemaExtensions
-	eHostKernel_LINUX_KERNEL_6                                 smithy.SchemaExtensions
-	eHostKernel_LINUX_KERNEL_LATEST                            smithy.SchemaExtensions
-	e_Identifiers                                              smithy.SchemaExtensions
-	e_Identifiers_member                                       smithy.SchemaExtensions
-	eImagePullCredentialsType                                  smithy.SchemaExtensions
-	eImagePullCredentialsType_CODEBUILD                        smithy.SchemaExtensions
-	eImagePullCredentialsType_SERVICE_ROLE                     smithy.SchemaExtensions
-	e_ImageVersions                                            smithy.SchemaExtensions
-	e_ImageVersions_member                                     smithy.SchemaExtensions
-	eInvalidInputException                                     smithy.SchemaExtensions
-	eInvalidInputException_message                             smithy.SchemaExtensions
-	e_KeyInput                                                 smithy.SchemaExtensions
-	eLanguageType                                              smithy.SchemaExtensions
-	eLanguageType_JAVA                                         smithy.SchemaExtensions
-	eLanguageType_PYTHON                                       smithy.SchemaExtensions
-	eLanguageType_NODE_JS                                      smithy.SchemaExtensions
-	eLanguageType_RUBY                                         smithy.SchemaExtensions
-	eLanguageType_GOLANG                                       smithy.SchemaExtensions
-	eLanguageType_DOCKER                                       smithy.SchemaExtensions
-	eLanguageType_ANDROID                                      smithy.SchemaExtensions
-	eLanguageType_DOTNET                                       smithy.SchemaExtensions
-	eLanguageType_BASE                                         smithy.SchemaExtensions
-	eLanguageType_PHP                                          smithy.SchemaExtensions
-	eLogsConfig                                                smithy.SchemaExtensions
-	eLogsConfig_cloudWatchLogs                                 smithy.SchemaExtensions
-	eLogsConfig_s3Logs                                         smithy.SchemaExtensions
-	eLogsConfigStatusType                                      smithy.SchemaExtensions
-	eLogsConfigStatusType_ENABLED                              smithy.SchemaExtensions
-	eLogsConfigStatusType_DISABLED                             smithy.SchemaExtensions
-	eLogsLocation                                              smithy.SchemaExtensions
-	eLogsLocation_groupName                                    smithy.SchemaExtensions
-	eLogsLocation_streamName                                   smithy.SchemaExtensions
-	eLogsLocation_deepLink                                     smithy.SchemaExtensions
-	eLogsLocation_s3DeepLink                                   smithy.SchemaExtensions
-	eLogsLocation_cloudWatchLogsArn                            smithy.SchemaExtensions
-	eLogsLocation_s3LogsArn                                    smithy.SchemaExtensions
-	eLogsLocation_cloudWatchLogs                               smithy.SchemaExtensions
-	eLogsLocation_s3Logs                                       smithy.SchemaExtensions
-	eMachineType                                               smithy.SchemaExtensions
-	eMachineType_GENERAL                                       smithy.SchemaExtensions
-	eMachineType_NVME                                          smithy.SchemaExtensions
-	eNetworkInterface                                          smithy.SchemaExtensions
-	eNetworkInterface_subnetId                                 smithy.SchemaExtensions
-	eNetworkInterface_networkInterfaceId                       smithy.SchemaExtensions
-	e_NonEmptyString                                           smithy.SchemaExtensions
-	e_NonNegativeInt                                           smithy.SchemaExtensions
-	eOAuthProviderException                                    smithy.SchemaExtensions
-	eOAuthProviderException_message                            smithy.SchemaExtensions
-	e_PageSize                                                 smithy.SchemaExtensions
-	e_Percentage                                               smithy.SchemaExtensions
-	ePhaseContext                                              smithy.SchemaExtensions
-	ePhaseContext_statusCode                                   smithy.SchemaExtensions
-	ePhaseContext_message                                      smithy.SchemaExtensions
-	e_PhaseContexts                                            smithy.SchemaExtensions
-	e_PhaseContexts_member                                     smithy.SchemaExtensions
-	ePlatformType                                              smithy.SchemaExtensions
-	ePlatformType_DEBIAN                                       smithy.SchemaExtensions
-	ePlatformType_AMAZON_LINUX                                 smithy.SchemaExtensions
-	ePlatformType_UBUNTU                                       smithy.SchemaExtensions
-	ePlatformType_WINDOWS_SERVER                               smithy.SchemaExtensions
-	eProject                                                   smithy.SchemaExtensions
-	eProject_name                                              smithy.SchemaExtensions
-	eProject_arn                                               smithy.SchemaExtensions
-	eProject_description                                       smithy.SchemaExtensions
-	eProject_source                                            smithy.SchemaExtensions
-	eProject_secondarySources                                  smithy.SchemaExtensions
-	eProject_sourceVersion                                     smithy.SchemaExtensions
-	eProject_secondarySourceVersions                           smithy.SchemaExtensions
-	eProject_artifacts                                         smithy.SchemaExtensions
-	eProject_secondaryArtifacts                                smithy.SchemaExtensions
-	eProject_cache                                             smithy.SchemaExtensions
-	eProject_environment                                       smithy.SchemaExtensions
-	eProject_serviceRole                                       smithy.SchemaExtensions
-	eProject_timeoutInMinutes                                  smithy.SchemaExtensions
-	eProject_queuedTimeoutInMinutes                            smithy.SchemaExtensions
-	eProject_encryptionKey                                     smithy.SchemaExtensions
-	eProject_tags                                              smithy.SchemaExtensions
-	eProject_created                                           smithy.SchemaExtensions
-	eProject_lastModified                                      smithy.SchemaExtensions
-	eProject_webhook                                           smithy.SchemaExtensions
-	eProject_vpcConfig                                         smithy.SchemaExtensions
-	eProject_badge                                             smithy.SchemaExtensions
-	eProject_logsConfig                                        smithy.SchemaExtensions
-	eProject_fileSystemLocations                               smithy.SchemaExtensions
-	eProject_buildBatchConfig                                  smithy.SchemaExtensions
-	eProject_concurrentBuildLimit                              smithy.SchemaExtensions
-	eProject_projectVisibility                                 smithy.SchemaExtensions
-	eProject_publicProjectAlias                                smithy.SchemaExtensions
-	eProject_resourceAccessRole                                smithy.SchemaExtensions
-	eProject_autoRetryLimit                                    smithy.SchemaExtensions
-	e_ProjectArns                                              smithy.SchemaExtensions
-	e_ProjectArns_member                                       smithy.SchemaExtensions
-	eProjectArtifacts                                          smithy.SchemaExtensions
-	eProjectArtifacts_type                                     smithy.SchemaExtensions
-	eProjectArtifacts_location                                 smithy.SchemaExtensions
-	eProjectArtifacts_path                                     smithy.SchemaExtensions
-	eProjectArtifacts_namespaceType                            smithy.SchemaExtensions
-	eProjectArtifacts_name                                     smithy.SchemaExtensions
-	eProjectArtifacts_packaging                                smithy.SchemaExtensions
-	eProjectArtifacts_overrideArtifactName                     smithy.SchemaExtensions
-	eProjectArtifacts_encryptionDisabled                       smithy.SchemaExtensions
-	eProjectArtifacts_artifactIdentifier                       smithy.SchemaExtensions
-	eProjectArtifacts_bucketOwnerAccess                        smithy.SchemaExtensions
-	e_ProjectArtifactsList                                     smithy.SchemaExtensions
-	e_ProjectArtifactsList_member                              smithy.SchemaExtensions
-	eProjectBadge                                              smithy.SchemaExtensions
-	eProjectBadge_badgeEnabled                                 smithy.SchemaExtensions
-	eProjectBadge_badgeRequestUrl                              smithy.SchemaExtensions
-	eProjectBuildBatchConfig                                   smithy.SchemaExtensions
-	eProjectBuildBatchConfig_serviceRole                       smithy.SchemaExtensions
-	eProjectBuildBatchConfig_combineArtifacts                  smithy.SchemaExtensions
-	eProjectBuildBatchConfig_restrictions                      smithy.SchemaExtensions
-	eProjectBuildBatchConfig_timeoutInMins                     smithy.SchemaExtensions
-	eProjectBuildBatchConfig_batchReportMode                   smithy.SchemaExtensions
-	eProjectCache                                              smithy.SchemaExtensions
-	eProjectCache_type                                         smithy.SchemaExtensions
-	eProjectCache_location                                     smithy.SchemaExtensions
-	eProjectCache_modes                                        smithy.SchemaExtensions
-	eProjectCache_cacheNamespace                               smithy.SchemaExtensions
-	e_ProjectCacheModes                                        smithy.SchemaExtensions
-	e_ProjectCacheModes_member                                 smithy.SchemaExtensions
-	e_ProjectDescription                                       smithy.SchemaExtensions
-	eProjectEnvironment                                        smithy.SchemaExtensions
-	eProjectEnvironment_type                                   smithy.SchemaExtensions
-	eProjectEnvironment_image                                  smithy.SchemaExtensions
-	eProjectEnvironment_computeType                            smithy.SchemaExtensions
-	eProjectEnvironment_computeConfiguration                   smithy.SchemaExtensions
-	eProjectEnvironment_fleet                                  smithy.SchemaExtensions
-	eProjectEnvironment_environmentVariables                   smithy.SchemaExtensions
-	eProjectEnvironment_privilegedMode                         smithy.SchemaExtensions
-	eProjectEnvironment_certificate                            smithy.SchemaExtensions
-	eProjectEnvironment_registryCredential                     smithy.SchemaExtensions
-	eProjectEnvironment_imagePullCredentialsType               smithy.SchemaExtensions
-	eProjectEnvironment_dockerServer                           smithy.SchemaExtensions
-	eProjectEnvironment_hostKernel                             smithy.SchemaExtensions
-	eProjectFileSystemLocation                                 smithy.SchemaExtensions
-	eProjectFileSystemLocation_type                            smithy.SchemaExtensions
-	eProjectFileSystemLocation_location                        smithy.SchemaExtensions
-	eProjectFileSystemLocation_mountPoint                      smithy.SchemaExtensions
-	eProjectFileSystemLocation_identifier                      smithy.SchemaExtensions
-	eProjectFileSystemLocation_mountOptions                    smithy.SchemaExtensions
-	e_ProjectFileSystemLocations                               smithy.SchemaExtensions
-	e_ProjectFileSystemLocations_member                        smithy.SchemaExtensions
-	eProjectFleet                                              smithy.SchemaExtensions
-	eProjectFleet_fleetArn                                     smithy.SchemaExtensions
-	e_ProjectName                                              smithy.SchemaExtensions
-	e_ProjectNames                                             smithy.SchemaExtensions
-	e_ProjectNames_member                                      smithy.SchemaExtensions
-	e_Projects                                                 smithy.SchemaExtensions
-	e_Projects_member                                          smithy.SchemaExtensions
-	e_ProjectSecondarySourceVersions                           smithy.SchemaExtensions
-	e_ProjectSecondarySourceVersions_member                    smithy.SchemaExtensions
-	eProjectSortByType                                         smithy.SchemaExtensions
-	eProjectSortByType_NAME                                    smithy.SchemaExtensions
-	eProjectSortByType_CREATED_TIME                            smithy.SchemaExtensions
-	eProjectSortByType_LAST_MODIFIED_TIME                      smithy.SchemaExtensions
-	eProjectSource                                             smithy.SchemaExtensions
-	eProjectSource_type                                        smithy.SchemaExtensions
-	eProjectSource_location                                    smithy.SchemaExtensions
-	eProjectSource_gitCloneDepth                               smithy.SchemaExtensions
-	eProjectSource_gitSubmodulesConfig                         smithy.SchemaExtensions
-	eProjectSource_buildspec                                   smithy.SchemaExtensions
-	eProjectSource_auth                                        smithy.SchemaExtensions
-	eProjectSource_reportBuildStatus                           smithy.SchemaExtensions
-	eProjectSource_buildStatusConfig                           smithy.SchemaExtensions
-	eProjectSource_insecureSsl                                 smithy.SchemaExtensions
-	eProjectSource_sourceIdentifier                            smithy.SchemaExtensions
-	e_ProjectSources                                           smithy.SchemaExtensions
-	e_ProjectSources_member                                    smithy.SchemaExtensions
-	eProjectSourceVersion                                      smithy.SchemaExtensions
-	eProjectSourceVersion_sourceIdentifier                     smithy.SchemaExtensions
-	eProjectSourceVersion_sourceVersion                        smithy.SchemaExtensions
-	eProjectVisibilityType                                     smithy.SchemaExtensions
-	eProjectVisibilityType_PUBLIC_READ                         smithy.SchemaExtensions
-	eProjectVisibilityType_PRIVATE                             smithy.SchemaExtensions
-	eProxyConfiguration                                        smithy.SchemaExtensions
-	eProxyConfiguration_defaultBehavior                        smithy.SchemaExtensions
-	eProxyConfiguration_orderedProxyRules                      smithy.SchemaExtensions
-	ePullRequestBuildApproverRole                              smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_GITHUB_READ                  smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_GITHUB_TRIAGE                smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_GITHUB_WRITE                 smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_GITHUB_MAINTAIN              smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_GITHUB_ADMIN                 smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_GITLAB_GUEST                 smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_GITLAB_PLANNER               smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_GITLAB_REPORTER              smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_GITLAB_DEVELOPER             smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_GITLAB_MAINTAINER            smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_GITLAB_OWNER                 smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_BITBUCKET_READ               smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_BITBUCKET_WRITE              smithy.SchemaExtensions
-	ePullRequestBuildApproverRole_BITBUCKET_ADMIN              smithy.SchemaExtensions
-	e_PullRequestBuildApproverRoles                            smithy.SchemaExtensions
-	e_PullRequestBuildApproverRoles_member                     smithy.SchemaExtensions
-	ePullRequestBuildCommentApproval                           smithy.SchemaExtensions
-	ePullRequestBuildCommentApproval_DISABLED                  smithy.SchemaExtensions
-	ePullRequestBuildCommentApproval_ALL_PULL_REQUESTS         smithy.SchemaExtensions
-	ePullRequestBuildCommentApproval_FORK_PULL_REQUESTS        smithy.SchemaExtensions
-	ePullRequestBuildPolicy                                    smithy.SchemaExtensions
-	ePullRequestBuildPolicy_requiresCommentApproval            smithy.SchemaExtensions
-	ePullRequestBuildPolicy_approverRoles                      smithy.SchemaExtensions
-	eRegistryCredential                                        smithy.SchemaExtensions
-	eRegistryCredential_credential                             smithy.SchemaExtensions
-	eRegistryCredential_credentialProvider                     smithy.SchemaExtensions
-	eReport                                                    smithy.SchemaExtensions
-	eReport_arn                                                smithy.SchemaExtensions
-	eReport_type                                               smithy.SchemaExtensions
-	eReport_name                                               smithy.SchemaExtensions
-	eReport_reportGroupArn                                     smithy.SchemaExtensions
-	eReport_executionId                                        smithy.SchemaExtensions
-	eReport_status                                             smithy.SchemaExtensions
-	eReport_created                                            smithy.SchemaExtensions
-	eReport_expired                                            smithy.SchemaExtensions
-	eReport_exportConfig                                       smithy.SchemaExtensions
-	eReport_truncated                                          smithy.SchemaExtensions
-	eReport_testSummary                                        smithy.SchemaExtensions
-	eReport_codeCoverageSummary                                smithy.SchemaExtensions
-	e_ReportArns                                               smithy.SchemaExtensions
-	e_ReportArns_member                                        smithy.SchemaExtensions
-	eReportCodeCoverageSortByType                              smithy.SchemaExtensions
-	eReportCodeCoverageSortByType_LINE_COVERAGE_PERCENTAGE     smithy.SchemaExtensions
-	eReportCodeCoverageSortByType_FILE_PATH                    smithy.SchemaExtensions
-	eReportExportConfig                                        smithy.SchemaExtensions
-	eReportExportConfig_exportConfigType                       smithy.SchemaExtensions
-	eReportExportConfig_s3Destination                          smithy.SchemaExtensions
-	eReportExportConfigType                                    smithy.SchemaExtensions
-	eReportExportConfigType_S3                                 smithy.SchemaExtensions
-	eReportExportConfigType_NO_EXPORT                          smithy.SchemaExtensions
-	eReportFilter                                              smithy.SchemaExtensions
-	eReportFilter_status                                       smithy.SchemaExtensions
-	eReportGroup                                               smithy.SchemaExtensions
-	eReportGroup_arn                                           smithy.SchemaExtensions
-	eReportGroup_name                                          smithy.SchemaExtensions
-	eReportGroup_type                                          smithy.SchemaExtensions
-	eReportGroup_exportConfig                                  smithy.SchemaExtensions
-	eReportGroup_created                                       smithy.SchemaExtensions
-	eReportGroup_lastModified                                  smithy.SchemaExtensions
-	eReportGroup_tags                                          smithy.SchemaExtensions
-	eReportGroup_status                                        smithy.SchemaExtensions
-	e_ReportGroupArns                                          smithy.SchemaExtensions
-	e_ReportGroupArns_member                                   smithy.SchemaExtensions
-	e_ReportGroupName                                          smithy.SchemaExtensions
-	e_ReportGroups                                             smithy.SchemaExtensions
-	e_ReportGroups_member                                      smithy.SchemaExtensions
-	eReportGroupSortByType                                     smithy.SchemaExtensions
-	eReportGroupSortByType_NAME                                smithy.SchemaExtensions
-	eReportGroupSortByType_CREATED_TIME                        smithy.SchemaExtensions
-	eReportGroupSortByType_LAST_MODIFIED_TIME                  smithy.SchemaExtensions
-	eReportGroupStatusType                                     smithy.SchemaExtensions
-	eReportGroupStatusType_ACTIVE                              smithy.SchemaExtensions
-	eReportGroupStatusType_DELETING                            smithy.SchemaExtensions
-	eReportGroupTrendFieldType                                 smithy.SchemaExtensions
-	eReportGroupTrendFieldType_PASS_RATE                       smithy.SchemaExtensions
-	eReportGroupTrendFieldType_DURATION                        smithy.SchemaExtensions
-	eReportGroupTrendFieldType_TOTAL                           smithy.SchemaExtensions
-	eReportGroupTrendFieldType_LINE_COVERAGE                   smithy.SchemaExtensions
-	eReportGroupTrendFieldType_LINES_COVERED                   smithy.SchemaExtensions
-	eReportGroupTrendFieldType_LINES_MISSED                    smithy.SchemaExtensions
-	eReportGroupTrendFieldType_BRANCH_COVERAGE                 smithy.SchemaExtensions
-	eReportGroupTrendFieldType_BRANCHES_COVERED                smithy.SchemaExtensions
-	eReportGroupTrendFieldType_BRANCHES_MISSED                 smithy.SchemaExtensions
-	e_ReportGroupTrendRawDataList                              smithy.SchemaExtensions
-	e_ReportGroupTrendRawDataList_member                       smithy.SchemaExtensions
-	eReportGroupTrendStats                                     smithy.SchemaExtensions
-	eReportGroupTrendStats_average                             smithy.SchemaExtensions
-	eReportGroupTrendStats_max                                 smithy.SchemaExtensions
-	eReportGroupTrendStats_min                                 smithy.SchemaExtensions
-	eReportPackagingType                                       smithy.SchemaExtensions
-	eReportPackagingType_ZIP                                   smithy.SchemaExtensions
-	eReportPackagingType_NONE                                  smithy.SchemaExtensions
-	e_Reports                                                  smithy.SchemaExtensions
-	e_Reports_member                                           smithy.SchemaExtensions
-	e_ReportStatusCounts                                       smithy.SchemaExtensions
-	e_ReportStatusCounts_key                                   smithy.SchemaExtensions
-	e_ReportStatusCounts_value                                 smithy.SchemaExtensions
-	eReportStatusType                                          smithy.SchemaExtensions
-	eReportStatusType_GENERATING                               smithy.SchemaExtensions
-	eReportStatusType_SUCCEEDED                                smithy.SchemaExtensions
-	eReportStatusType_FAILED                                   smithy.SchemaExtensions
-	eReportStatusType_INCOMPLETE                               smithy.SchemaExtensions
-	eReportStatusType_DELETING                                 smithy.SchemaExtensions
-	eReportType                                                smithy.SchemaExtensions
-	eReportType_TEST                                           smithy.SchemaExtensions
-	eReportType_CODE_COVERAGE                                  smithy.SchemaExtensions
-	eReportWithRawData                                         smithy.SchemaExtensions
-	eReportWithRawData_reportArn                               smithy.SchemaExtensions
-	eReportWithRawData_data                                    smithy.SchemaExtensions
-	eResolvedArtifact                                          smithy.SchemaExtensions
-	eResolvedArtifact_type                                     smithy.SchemaExtensions
-	eResolvedArtifact_location                                 smithy.SchemaExtensions
-	eResolvedArtifact_identifier                               smithy.SchemaExtensions
-	e_ResolvedSecondaryArtifacts                               smithy.SchemaExtensions
-	e_ResolvedSecondaryArtifacts_member                        smithy.SchemaExtensions
-	eResourceAlreadyExistsException                            smithy.SchemaExtensions
-	eResourceAlreadyExistsException_message                    smithy.SchemaExtensions
-	eResourceNotFoundException                                 smithy.SchemaExtensions
-	eResourceNotFoundException_message                         smithy.SchemaExtensions
-	eRetryBuildBatchType                                       smithy.SchemaExtensions
-	eRetryBuildBatchType_RETRY_ALL_BUILDS                      smithy.SchemaExtensions
-	eRetryBuildBatchType_RETRY_FAILED_BUILDS                   smithy.SchemaExtensions
-	eS3LogsConfig                                              smithy.SchemaExtensions
-	eS3LogsConfig_status                                       smithy.SchemaExtensions
-	eS3LogsConfig_location                                     smithy.SchemaExtensions
-	eS3LogsConfig_encryptionDisabled                           smithy.SchemaExtensions
-	eS3LogsConfig_bucketOwnerAccess                            smithy.SchemaExtensions
-	eS3ReportExportConfig                                      smithy.SchemaExtensions
-	eS3ReportExportConfig_bucket                               smithy.SchemaExtensions
-	eS3ReportExportConfig_bucketOwner                          smithy.SchemaExtensions
-	eS3ReportExportConfig_path                                 smithy.SchemaExtensions
-	eS3ReportExportConfig_packaging                            smithy.SchemaExtensions
-	eS3ReportExportConfig_encryptionKey                        smithy.SchemaExtensions
-	eS3ReportExportConfig_encryptionDisabled                   smithy.SchemaExtensions
-	eSandbox                                                   smithy.SchemaExtensions
-	eSandbox_id                                                smithy.SchemaExtensions
-	eSandbox_arn                                               smithy.SchemaExtensions
-	eSandbox_projectName                                       smithy.SchemaExtensions
-	eSandbox_requestTime                                       smithy.SchemaExtensions
-	eSandbox_startTime                                         smithy.SchemaExtensions
-	eSandbox_endTime                                           smithy.SchemaExtensions
-	eSandbox_status                                            smithy.SchemaExtensions
-	eSandbox_source                                            smithy.SchemaExtensions
-	eSandbox_sourceVersion                                     smithy.SchemaExtensions
-	eSandbox_secondarySources                                  smithy.SchemaExtensions
-	eSandbox_secondarySourceVersions                           smithy.SchemaExtensions
-	eSandbox_environment                                       smithy.SchemaExtensions
-	eSandbox_fileSystemLocations                               smithy.SchemaExtensions
-	eSandbox_timeoutInMinutes                                  smithy.SchemaExtensions
-	eSandbox_queuedTimeoutInMinutes                            smithy.SchemaExtensions
-	eSandbox_vpcConfig                                         smithy.SchemaExtensions
-	eSandbox_logConfig                                         smithy.SchemaExtensions
-	eSandbox_encryptionKey                                     smithy.SchemaExtensions
-	eSandbox_serviceRole                                       smithy.SchemaExtensions
-	eSandbox_currentSession                                    smithy.SchemaExtensions
-	e_Sandboxes                                                smithy.SchemaExtensions
-	e_Sandboxes_member                                         smithy.SchemaExtensions
-	e_SandboxIds                                               smithy.SchemaExtensions
-	e_SandboxIds_member                                        smithy.SchemaExtensions
-	eSandboxSession                                            smithy.SchemaExtensions
-	eSandboxSession_id                                         smithy.SchemaExtensions
-	eSandboxSession_status                                     smithy.SchemaExtensions
-	eSandboxSession_startTime                                  smithy.SchemaExtensions
-	eSandboxSession_endTime                                    smithy.SchemaExtensions
-	eSandboxSession_currentPhase                               smithy.SchemaExtensions
-	eSandboxSession_phases                                     smithy.SchemaExtensions
-	eSandboxSession_resolvedSourceVersion                      smithy.SchemaExtensions
-	eSandboxSession_logs                                       smithy.SchemaExtensions
-	eSandboxSession_networkInterface                           smithy.SchemaExtensions
-	eSandboxSessionPhase                                       smithy.SchemaExtensions
-	eSandboxSessionPhase_phaseType                             smithy.SchemaExtensions
-	eSandboxSessionPhase_phaseStatus                           smithy.SchemaExtensions
-	eSandboxSessionPhase_startTime                             smithy.SchemaExtensions
-	eSandboxSessionPhase_endTime                               smithy.SchemaExtensions
-	eSandboxSessionPhase_durationInSeconds                     smithy.SchemaExtensions
-	eSandboxSessionPhase_contexts                              smithy.SchemaExtensions
-	e_SandboxSessionPhases                                     smithy.SchemaExtensions
-	e_SandboxSessionPhases_member                              smithy.SchemaExtensions
-	eScalingConfigurationInput                                 smithy.SchemaExtensions
-	eScalingConfigurationInput_scalingType                     smithy.SchemaExtensions
-	eScalingConfigurationInput_targetTrackingScalingConfigs    smithy.SchemaExtensions
-	eScalingConfigurationInput_maxCapacity                     smithy.SchemaExtensions
-	eScalingConfigurationOutput                                smithy.SchemaExtensions
-	eScalingConfigurationOutput_scalingType                    smithy.SchemaExtensions
-	eScalingConfigurationOutput_targetTrackingScalingConfigs   smithy.SchemaExtensions
-	eScalingConfigurationOutput_maxCapacity                    smithy.SchemaExtensions
-	eScalingConfigurationOutput_desiredCapacity                smithy.SchemaExtensions
-	eScopeConfiguration                                        smithy.SchemaExtensions
-	eScopeConfiguration_name                                   smithy.SchemaExtensions
-	eScopeConfiguration_domain                                 smithy.SchemaExtensions
-	eScopeConfiguration_scope                                  smithy.SchemaExtensions
-	e_SecurityGroupIds                                         smithy.SchemaExtensions
-	e_SecurityGroupIds_member                                  smithy.SchemaExtensions
-	e_SensitiveNonEmptyString                                  smithy.SchemaExtensions
-	e_SensitiveString                                          smithy.SchemaExtensions
-	eServerType                                                smithy.SchemaExtensions
-	eServerType_GITHUB                                         smithy.SchemaExtensions
-	eServerType_BITBUCKET                                      smithy.SchemaExtensions
-	eServerType_GITHUB_ENTERPRISE                              smithy.SchemaExtensions
-	eServerType_GITLAB                                         smithy.SchemaExtensions
-	eServerType_GITLAB_SELF_MANAGED                            smithy.SchemaExtensions
-	eSharedResourceSortByType                                  smithy.SchemaExtensions
-	eSharedResourceSortByType_ARN                              smithy.SchemaExtensions
-	eSharedResourceSortByType_MODIFIED_TIME                    smithy.SchemaExtensions
-	eSortOrderType                                             smithy.SchemaExtensions
-	eSortOrderType_ASCENDING                                   smithy.SchemaExtensions
-	eSortOrderType_DESCENDING                                  smithy.SchemaExtensions
-	eSourceAuth                                                smithy.SchemaExtensions
-	eSourceAuth_type                                           smithy.SchemaExtensions
-	eSourceAuth_resource                                       smithy.SchemaExtensions
-	eSourceAuthType                                            smithy.SchemaExtensions
-	eSourceAuthType_OAUTH                                      smithy.SchemaExtensions
-	eSourceAuthType_CODECONNECTIONS                            smithy.SchemaExtensions
-	eSourceAuthType_SECRETS_MANAGER                            smithy.SchemaExtensions
-	eSourceCredentialsInfo                                     smithy.SchemaExtensions
-	eSourceCredentialsInfo_arn                                 smithy.SchemaExtensions
-	eSourceCredentialsInfo_serverType                          smithy.SchemaExtensions
-	eSourceCredentialsInfo_authType                            smithy.SchemaExtensions
-	eSourceCredentialsInfo_resource                            smithy.SchemaExtensions
-	e_SourceCredentialsInfos                                   smithy.SchemaExtensions
-	e_SourceCredentialsInfos_member                            smithy.SchemaExtensions
-	eSourceType                                                smithy.SchemaExtensions
-	eSourceType_CODECOMMIT                                     smithy.SchemaExtensions
-	eSourceType_CODEPIPELINE                                   smithy.SchemaExtensions
-	eSourceType_GITHUB                                         smithy.SchemaExtensions
-	eSourceType_GITLAB                                         smithy.SchemaExtensions
-	eSourceType_GITLAB_SELF_MANAGED                            smithy.SchemaExtensions
-	eSourceType_S3                                             smithy.SchemaExtensions
-	eSourceType_BITBUCKET                                      smithy.SchemaExtensions
-	eSourceType_GITHUB_ENTERPRISE                              smithy.SchemaExtensions
-	eSourceType_NO_SOURCE                                      smithy.SchemaExtensions
-	eSSMSession                                                smithy.SchemaExtensions
-	eSSMSession_sessionId                                      smithy.SchemaExtensions
-	eSSMSession_tokenValue                                     smithy.SchemaExtensions
-	eSSMSession_streamUrl                                      smithy.SchemaExtensions
-	eStatusType                                                smithy.SchemaExtensions
-	eStatusType_SUCCEEDED                                      smithy.SchemaExtensions
-	eStatusType_FAILED                                         smithy.SchemaExtensions
-	eStatusType_FAULT                                          smithy.SchemaExtensions
-	eStatusType_TIMED_OUT                                      smithy.SchemaExtensions
-	eStatusType_IN_PROGRESS                                    smithy.SchemaExtensions
-	eStatusType_STOPPED                                        smithy.SchemaExtensions
-	e_String                                                   smithy.SchemaExtensions
-	e_Subnets                                                  smithy.SchemaExtensions
-	e_Subnets_member                                           smithy.SchemaExtensions
-	eTag                                                       smithy.SchemaExtensions
-	eTag_key                                                   smithy.SchemaExtensions
-	eTag_value                                                 smithy.SchemaExtensions
-	e_TagList                                                  smithy.SchemaExtensions
-	e_TagList_member                                           smithy.SchemaExtensions
-	eTargetTrackingScalingConfiguration                        smithy.SchemaExtensions
-	eTargetTrackingScalingConfiguration_metricType             smithy.SchemaExtensions
-	eTargetTrackingScalingConfiguration_targetValue            smithy.SchemaExtensions
-	e_TargetTrackingScalingConfigurations                      smithy.SchemaExtensions
-	e_TargetTrackingScalingConfigurations_member               smithy.SchemaExtensions
-	eTestCase                                                  smithy.SchemaExtensions
-	eTestCase_reportArn                                        smithy.SchemaExtensions
-	eTestCase_testRawDataPath                                  smithy.SchemaExtensions
-	eTestCase_prefix                                           smithy.SchemaExtensions
-	eTestCase_name                                             smithy.SchemaExtensions
-	eTestCase_status                                           smithy.SchemaExtensions
-	eTestCase_durationInNanoSeconds                            smithy.SchemaExtensions
-	eTestCase_message                                          smithy.SchemaExtensions
-	eTestCase_expired                                          smithy.SchemaExtensions
-	eTestCase_testSuiteName                                    smithy.SchemaExtensions
-	eTestCaseFilter                                            smithy.SchemaExtensions
-	eTestCaseFilter_status                                     smithy.SchemaExtensions
-	eTestCaseFilter_keyword                                    smithy.SchemaExtensions
-	e_TestCases                                                smithy.SchemaExtensions
-	e_TestCases_member                                         smithy.SchemaExtensions
-	eTestReportSummary                                         smithy.SchemaExtensions
-	eTestReportSummary_total                                   smithy.SchemaExtensions
-	eTestReportSummary_statusCounts                            smithy.SchemaExtensions
-	eTestReportSummary_durationInNanoSeconds                   smithy.SchemaExtensions
-	e_TimeOut                                                  smithy.SchemaExtensions
-	e_Timestamp                                                smithy.SchemaExtensions
-	e_ValueInput                                               smithy.SchemaExtensions
-	eVpcConfig                                                 smithy.SchemaExtensions
-	eVpcConfig_vpcId                                           smithy.SchemaExtensions
-	eVpcConfig_subnets                                         smithy.SchemaExtensions
-	eVpcConfig_securityGroupIds                                smithy.SchemaExtensions
-	eWebhook                                                   smithy.SchemaExtensions
-	eWebhook_url                                               smithy.SchemaExtensions
-	eWebhook_payloadUrl                                        smithy.SchemaExtensions
-	eWebhook_secret                                            smithy.SchemaExtensions
-	eWebhook_branchFilter                                      smithy.SchemaExtensions
-	eWebhook_filterGroups                                      smithy.SchemaExtensions
-	eWebhook_buildType                                         smithy.SchemaExtensions
-	eWebhook_manualCreation                                    smithy.SchemaExtensions
-	eWebhook_lastModifiedSecret                                smithy.SchemaExtensions
-	eWebhook_scopeConfiguration                                smithy.SchemaExtensions
-	eWebhook_status                                            smithy.SchemaExtensions
-	eWebhook_statusMessage                                     smithy.SchemaExtensions
-	eWebhook_pullRequestBuildPolicy                            smithy.SchemaExtensions
-	eWebhookBuildType                                          smithy.SchemaExtensions
-	eWebhookBuildType_BUILD                                    smithy.SchemaExtensions
-	eWebhookBuildType_BUILD_BATCH                              smithy.SchemaExtensions
-	eWebhookBuildType_RUNNER_BUILDKITE_BUILD                   smithy.SchemaExtensions
-	eWebhookFilter                                             smithy.SchemaExtensions
-	eWebhookFilter_type                                        smithy.SchemaExtensions
-	eWebhookFilter_pattern                                     smithy.SchemaExtensions
-	eWebhookFilter_excludeMatchedPattern                       smithy.SchemaExtensions
-	eWebhookFilterType                                         smithy.SchemaExtensions
-	eWebhookFilterType_EVENT                                   smithy.SchemaExtensions
-	eWebhookFilterType_BASE_REF                                smithy.SchemaExtensions
-	eWebhookFilterType_HEAD_REF                                smithy.SchemaExtensions
-	eWebhookFilterType_ACTOR_ACCOUNT_ID                        smithy.SchemaExtensions
-	eWebhookFilterType_FILE_PATH                               smithy.SchemaExtensions
-	eWebhookFilterType_COMMIT_MESSAGE                          smithy.SchemaExtensions
-	eWebhookFilterType_WORKFLOW_NAME                           smithy.SchemaExtensions
-	eWebhookFilterType_TAG_NAME                                smithy.SchemaExtensions
-	eWebhookFilterType_RELEASE_NAME                            smithy.SchemaExtensions
-	eWebhookFilterType_REPOSITORY_NAME                         smithy.SchemaExtensions
-	eWebhookFilterType_ORGANIZATION_NAME                       smithy.SchemaExtensions
-	eWebhookScopeType                                          smithy.SchemaExtensions
-	eWebhookScopeType_GITHUB_ORGANIZATION                      smithy.SchemaExtensions
-	eWebhookScopeType_GITHUB_GLOBAL                            smithy.SchemaExtensions
-	eWebhookScopeType_GITLAB_GROUP                             smithy.SchemaExtensions
-	eWebhookStatus                                             smithy.SchemaExtensions
-	eWebhookStatus_CREATING                                    smithy.SchemaExtensions
-	eWebhookStatus_CREATE_FAILED                               smithy.SchemaExtensions
-	eWebhookStatus_ACTIVE                                      smithy.SchemaExtensions
-	eWebhookStatus_DELETING                                    smithy.SchemaExtensions
-	e_WrapperBoolean                                           smithy.SchemaExtensions
-	e_WrapperDouble                                            smithy.SchemaExtensions
-	e_WrapperInt                                               smithy.SchemaExtensions
-	e_WrapperLong                                              smithy.SchemaExtensions
-	eBatchDeleteBuildsInput                                    smithy.SchemaExtensions
-	eBatchDeleteBuildsInput_ids                                smithy.SchemaExtensions
-	eBatchDeleteBuildsOutput                                   smithy.SchemaExtensions
-	eBatchDeleteBuildsOutput_buildsDeleted                     smithy.SchemaExtensions
-	eBatchDeleteBuildsOutput_buildsNotDeleted                  smithy.SchemaExtensions
-	eBatchGetBuildBatchesInput                                 smithy.SchemaExtensions
-	eBatchGetBuildBatchesInput_ids                             smithy.SchemaExtensions
-	eBatchGetBuildBatchesOutput                                smithy.SchemaExtensions
-	eBatchGetBuildBatchesOutput_buildBatches                   smithy.SchemaExtensions
-	eBatchGetBuildBatchesOutput_buildBatchesNotFound           smithy.SchemaExtensions
-	eBatchGetBuildsInput                                       smithy.SchemaExtensions
-	eBatchGetBuildsInput_ids                                   smithy.SchemaExtensions
-	eBatchGetBuildsOutput                                      smithy.SchemaExtensions
-	eBatchGetBuildsOutput_builds                               smithy.SchemaExtensions
-	eBatchGetBuildsOutput_buildsNotFound                       smithy.SchemaExtensions
-	eBatchGetCommandExecutionsInput                            smithy.SchemaExtensions
-	eBatchGetCommandExecutionsInput_sandboxId                  smithy.SchemaExtensions
-	eBatchGetCommandExecutionsInput_commandExecutionIds        smithy.SchemaExtensions
-	eBatchGetCommandExecutionsOutput                           smithy.SchemaExtensions
-	eBatchGetCommandExecutionsOutput_commandExecutions         smithy.SchemaExtensions
-	eBatchGetCommandExecutionsOutput_commandExecutionsNotFound smithy.SchemaExtensions
-	eBatchGetFleetsInput                                       smithy.SchemaExtensions
-	eBatchGetFleetsInput_names                                 smithy.SchemaExtensions
-	eBatchGetFleetsOutput                                      smithy.SchemaExtensions
-	eBatchGetFleetsOutput_fleets                               smithy.SchemaExtensions
-	eBatchGetFleetsOutput_fleetsNotFound                       smithy.SchemaExtensions
-	eBatchGetProjectsInput                                     smithy.SchemaExtensions
-	eBatchGetProjectsInput_names                               smithy.SchemaExtensions
-	eBatchGetProjectsOutput                                    smithy.SchemaExtensions
-	eBatchGetProjectsOutput_projects                           smithy.SchemaExtensions
-	eBatchGetProjectsOutput_projectsNotFound                   smithy.SchemaExtensions
-	eBatchGetReportGroupsInput                                 smithy.SchemaExtensions
-	eBatchGetReportGroupsInput_reportGroupArns                 smithy.SchemaExtensions
-	eBatchGetReportGroupsOutput                                smithy.SchemaExtensions
-	eBatchGetReportGroupsOutput_reportGroups                   smithy.SchemaExtensions
-	eBatchGetReportGroupsOutput_reportGroupsNotFound           smithy.SchemaExtensions
-	eBatchGetReportsInput                                      smithy.SchemaExtensions
-	eBatchGetReportsInput_reportArns                           smithy.SchemaExtensions
-	eBatchGetReportsOutput                                     smithy.SchemaExtensions
-	eBatchGetReportsOutput_reports                             smithy.SchemaExtensions
-	eBatchGetReportsOutput_reportsNotFound                     smithy.SchemaExtensions
-	eBatchGetSandboxesInput                                    smithy.SchemaExtensions
-	eBatchGetSandboxesInput_ids                                smithy.SchemaExtensions
-	eBatchGetSandboxesOutput                                   smithy.SchemaExtensions
-	eBatchGetSandboxesOutput_sandboxes                         smithy.SchemaExtensions
-	eBatchGetSandboxesOutput_sandboxesNotFound                 smithy.SchemaExtensions
-	eCreateFleetInput                                          smithy.SchemaExtensions
-	eCreateFleetInput_name                                     smithy.SchemaExtensions
-	eCreateFleetInput_baseCapacity                             smithy.SchemaExtensions
-	eCreateFleetInput_environmentType                          smithy.SchemaExtensions
-	eCreateFleetInput_computeType                              smithy.SchemaExtensions
-	eCreateFleetInput_computeConfiguration                     smithy.SchemaExtensions
-	eCreateFleetInput_scalingConfiguration                     smithy.SchemaExtensions
-	eCreateFleetInput_overflowBehavior                         smithy.SchemaExtensions
-	eCreateFleetInput_vpcConfig                                smithy.SchemaExtensions
-	eCreateFleetInput_proxyConfiguration                       smithy.SchemaExtensions
-	eCreateFleetInput_imageId                                  smithy.SchemaExtensions
-	eCreateFleetInput_fleetServiceRole                         smithy.SchemaExtensions
-	eCreateFleetInput_tags                                     smithy.SchemaExtensions
-	eCreateFleetOutput                                         smithy.SchemaExtensions
-	eCreateFleetOutput_fleet                                   smithy.SchemaExtensions
-	eCreateProjectInput                                        smithy.SchemaExtensions
-	eCreateProjectInput_name                                   smithy.SchemaExtensions
-	eCreateProjectInput_description                            smithy.SchemaExtensions
-	eCreateProjectInput_source                                 smithy.SchemaExtensions
-	eCreateProjectInput_secondarySources                       smithy.SchemaExtensions
-	eCreateProjectInput_sourceVersion                          smithy.SchemaExtensions
-	eCreateProjectInput_secondarySourceVersions                smithy.SchemaExtensions
-	eCreateProjectInput_artifacts                              smithy.SchemaExtensions
-	eCreateProjectInput_secondaryArtifacts                     smithy.SchemaExtensions
-	eCreateProjectInput_cache                                  smithy.SchemaExtensions
-	eCreateProjectInput_environment                            smithy.SchemaExtensions
-	eCreateProjectInput_serviceRole                            smithy.SchemaExtensions
-	eCreateProjectInput_timeoutInMinutes                       smithy.SchemaExtensions
-	eCreateProjectInput_queuedTimeoutInMinutes                 smithy.SchemaExtensions
-	eCreateProjectInput_encryptionKey                          smithy.SchemaExtensions
-	eCreateProjectInput_tags                                   smithy.SchemaExtensions
-	eCreateProjectInput_vpcConfig                              smithy.SchemaExtensions
-	eCreateProjectInput_badgeEnabled                           smithy.SchemaExtensions
-	eCreateProjectInput_logsConfig                             smithy.SchemaExtensions
-	eCreateProjectInput_fileSystemLocations                    smithy.SchemaExtensions
-	eCreateProjectInput_buildBatchConfig                       smithy.SchemaExtensions
-	eCreateProjectInput_concurrentBuildLimit                   smithy.SchemaExtensions
-	eCreateProjectInput_autoRetryLimit                         smithy.SchemaExtensions
-	eCreateProjectOutput                                       smithy.SchemaExtensions
-	eCreateProjectOutput_project                               smithy.SchemaExtensions
-	eCreateReportGroupInput                                    smithy.SchemaExtensions
-	eCreateReportGroupInput_name                               smithy.SchemaExtensions
-	eCreateReportGroupInput_type                               smithy.SchemaExtensions
-	eCreateReportGroupInput_exportConfig                       smithy.SchemaExtensions
-	eCreateReportGroupInput_tags                               smithy.SchemaExtensions
-	eCreateReportGroupOutput                                   smithy.SchemaExtensions
-	eCreateReportGroupOutput_reportGroup                       smithy.SchemaExtensions
-	eCreateWebhookInput                                        smithy.SchemaExtensions
-	eCreateWebhookInput_projectName                            smithy.SchemaExtensions
-	eCreateWebhookInput_branchFilter                           smithy.SchemaExtensions
-	eCreateWebhookInput_filterGroups                           smithy.SchemaExtensions
-	eCreateWebhookInput_buildType                              smithy.SchemaExtensions
-	eCreateWebhookInput_manualCreation                         smithy.SchemaExtensions
-	eCreateWebhookInput_scopeConfiguration                     smithy.SchemaExtensions
-	eCreateWebhookInput_pullRequestBuildPolicy                 smithy.SchemaExtensions
-	eCreateWebhookOutput                                       smithy.SchemaExtensions
-	eCreateWebhookOutput_webhook                               smithy.SchemaExtensions
-	eDeleteBuildBatchInput                                     smithy.SchemaExtensions
-	eDeleteBuildBatchInput_id                                  smithy.SchemaExtensions
-	eDeleteBuildBatchOutput                                    smithy.SchemaExtensions
-	eDeleteBuildBatchOutput_statusCode                         smithy.SchemaExtensions
-	eDeleteBuildBatchOutput_buildsDeleted                      smithy.SchemaExtensions
-	eDeleteBuildBatchOutput_buildsNotDeleted                   smithy.SchemaExtensions
-	eDeleteFleetInput                                          smithy.SchemaExtensions
-	eDeleteFleetInput_arn                                      smithy.SchemaExtensions
-	eDeleteFleetOutput                                         smithy.SchemaExtensions
-	eDeleteProjectInput                                        smithy.SchemaExtensions
-	eDeleteProjectInput_name                                   smithy.SchemaExtensions
-	eDeleteProjectOutput                                       smithy.SchemaExtensions
-	eDeleteReportGroupInput                                    smithy.SchemaExtensions
-	eDeleteReportGroupInput_arn                                smithy.SchemaExtensions
-	eDeleteReportGroupInput_deleteReports                      smithy.SchemaExtensions
-	eDeleteReportGroupOutput                                   smithy.SchemaExtensions
-	eDeleteReportInput                                         smithy.SchemaExtensions
-	eDeleteReportInput_arn                                     smithy.SchemaExtensions
-	eDeleteReportOutput                                        smithy.SchemaExtensions
-	eDeleteResourcePolicyInput                                 smithy.SchemaExtensions
-	eDeleteResourcePolicyInput_resourceArn                     smithy.SchemaExtensions
-	eDeleteResourcePolicyOutput                                smithy.SchemaExtensions
-	eDeleteSourceCredentialsInput                              smithy.SchemaExtensions
-	eDeleteSourceCredentialsInput_arn                          smithy.SchemaExtensions
-	eDeleteSourceCredentialsOutput                             smithy.SchemaExtensions
-	eDeleteSourceCredentialsOutput_arn                         smithy.SchemaExtensions
-	eDeleteWebhookInput                                        smithy.SchemaExtensions
-	eDeleteWebhookInput_projectName                            smithy.SchemaExtensions
-	eDeleteWebhookOutput                                       smithy.SchemaExtensions
-	eDescribeCodeCoveragesInput                                smithy.SchemaExtensions
-	eDescribeCodeCoveragesInput_reportArn                      smithy.SchemaExtensions
-	eDescribeCodeCoveragesInput_nextToken                      smithy.SchemaExtensions
-	eDescribeCodeCoveragesInput_maxResults                     smithy.SchemaExtensions
-	eDescribeCodeCoveragesInput_sortOrder                      smithy.SchemaExtensions
-	eDescribeCodeCoveragesInput_sortBy                         smithy.SchemaExtensions
-	eDescribeCodeCoveragesInput_minLineCoveragePercentage      smithy.SchemaExtensions
-	eDescribeCodeCoveragesInput_maxLineCoveragePercentage      smithy.SchemaExtensions
-	eDescribeCodeCoveragesOutput                               smithy.SchemaExtensions
-	eDescribeCodeCoveragesOutput_nextToken                     smithy.SchemaExtensions
-	eDescribeCodeCoveragesOutput_codeCoverages                 smithy.SchemaExtensions
-	eDescribeTestCasesInput                                    smithy.SchemaExtensions
-	eDescribeTestCasesInput_reportArn                          smithy.SchemaExtensions
-	eDescribeTestCasesInput_nextToken                          smithy.SchemaExtensions
-	eDescribeTestCasesInput_maxResults                         smithy.SchemaExtensions
-	eDescribeTestCasesInput_filter                             smithy.SchemaExtensions
-	eDescribeTestCasesOutput                                   smithy.SchemaExtensions
-	eDescribeTestCasesOutput_nextToken                         smithy.SchemaExtensions
-	eDescribeTestCasesOutput_testCases                         smithy.SchemaExtensions
-	eGetReportGroupTrendInput                                  smithy.SchemaExtensions
-	eGetReportGroupTrendInput_reportGroupArn                   smithy.SchemaExtensions
-	eGetReportGroupTrendInput_numOfReports                     smithy.SchemaExtensions
-	eGetReportGroupTrendInput_trendField                       smithy.SchemaExtensions
-	eGetReportGroupTrendOutput                                 smithy.SchemaExtensions
-	eGetReportGroupTrendOutput_stats                           smithy.SchemaExtensions
-	eGetReportGroupTrendOutput_rawData                         smithy.SchemaExtensions
-	eGetResourcePolicyInput                                    smithy.SchemaExtensions
-	eGetResourcePolicyInput_resourceArn                        smithy.SchemaExtensions
-	eGetResourcePolicyOutput                                   smithy.SchemaExtensions
-	eGetResourcePolicyOutput_policy                            smithy.SchemaExtensions
-	eImportSourceCredentialsInput                              smithy.SchemaExtensions
-	eImportSourceCredentialsInput_username                     smithy.SchemaExtensions
-	eImportSourceCredentialsInput_token                        smithy.SchemaExtensions
-	eImportSourceCredentialsInput_serverType                   smithy.SchemaExtensions
-	eImportSourceCredentialsInput_authType                     smithy.SchemaExtensions
-	eImportSourceCredentialsInput_shouldOverwrite              smithy.SchemaExtensions
-	eImportSourceCredentialsOutput                             smithy.SchemaExtensions
-	eImportSourceCredentialsOutput_arn                         smithy.SchemaExtensions
-	eInvalidateProjectCacheInput                               smithy.SchemaExtensions
-	eInvalidateProjectCacheInput_projectName                   smithy.SchemaExtensions
-	eInvalidateProjectCacheOutput                              smithy.SchemaExtensions
-	eListBuildBatchesForProjectInput                           smithy.SchemaExtensions
-	eListBuildBatchesForProjectInput_projectName               smithy.SchemaExtensions
-	eListBuildBatchesForProjectInput_filter                    smithy.SchemaExtensions
-	eListBuildBatchesForProjectInput_maxResults                smithy.SchemaExtensions
-	eListBuildBatchesForProjectInput_sortOrder                 smithy.SchemaExtensions
-	eListBuildBatchesForProjectInput_nextToken                 smithy.SchemaExtensions
-	eListBuildBatchesForProjectOutput                          smithy.SchemaExtensions
-	eListBuildBatchesForProjectOutput_ids                      smithy.SchemaExtensions
-	eListBuildBatchesForProjectOutput_nextToken                smithy.SchemaExtensions
-	eListBuildBatchesInput                                     smithy.SchemaExtensions
-	eListBuildBatchesInput_filter                              smithy.SchemaExtensions
-	eListBuildBatchesInput_maxResults                          smithy.SchemaExtensions
-	eListBuildBatchesInput_sortOrder                           smithy.SchemaExtensions
-	eListBuildBatchesInput_nextToken                           smithy.SchemaExtensions
-	eListBuildBatchesOutput                                    smithy.SchemaExtensions
-	eListBuildBatchesOutput_ids                                smithy.SchemaExtensions
-	eListBuildBatchesOutput_nextToken                          smithy.SchemaExtensions
-	eListBuildsForProjectInput                                 smithy.SchemaExtensions
-	eListBuildsForProjectInput_projectName                     smithy.SchemaExtensions
-	eListBuildsForProjectInput_sortOrder                       smithy.SchemaExtensions
-	eListBuildsForProjectInput_nextToken                       smithy.SchemaExtensions
-	eListBuildsForProjectOutput                                smithy.SchemaExtensions
-	eListBuildsForProjectOutput_ids                            smithy.SchemaExtensions
-	eListBuildsForProjectOutput_nextToken                      smithy.SchemaExtensions
-	eListBuildsInput                                           smithy.SchemaExtensions
-	eListBuildsInput_sortOrder                                 smithy.SchemaExtensions
-	eListBuildsInput_nextToken                                 smithy.SchemaExtensions
-	eListBuildsOutput                                          smithy.SchemaExtensions
-	eListBuildsOutput_ids                                      smithy.SchemaExtensions
-	eListBuildsOutput_nextToken                                smithy.SchemaExtensions
-	eListCommandExecutionsForSandboxInput                      smithy.SchemaExtensions
-	eListCommandExecutionsForSandboxInput_sandboxId            smithy.SchemaExtensions
-	eListCommandExecutionsForSandboxInput_maxResults           smithy.SchemaExtensions
-	eListCommandExecutionsForSandboxInput_sortOrder            smithy.SchemaExtensions
-	eListCommandExecutionsForSandboxInput_nextToken            smithy.SchemaExtensions
-	eListCommandExecutionsForSandboxOutput                     smithy.SchemaExtensions
-	eListCommandExecutionsForSandboxOutput_commandExecutions   smithy.SchemaExtensions
-	eListCommandExecutionsForSandboxOutput_nextToken           smithy.SchemaExtensions
-	eListCuratedEnvironmentImagesInput                         smithy.SchemaExtensions
-	eListCuratedEnvironmentImagesOutput                        smithy.SchemaExtensions
-	eListCuratedEnvironmentImagesOutput_platforms              smithy.SchemaExtensions
-	eListFleetsInput                                           smithy.SchemaExtensions
-	eListFleetsInput_nextToken                                 smithy.SchemaExtensions
-	eListFleetsInput_maxResults                                smithy.SchemaExtensions
-	eListFleetsInput_sortOrder                                 smithy.SchemaExtensions
-	eListFleetsInput_sortBy                                    smithy.SchemaExtensions
-	eListFleetsOutput                                          smithy.SchemaExtensions
-	eListFleetsOutput_nextToken                                smithy.SchemaExtensions
-	eListFleetsOutput_fleets                                   smithy.SchemaExtensions
-	eListProjectsInput                                         smithy.SchemaExtensions
-	eListProjectsInput_sortBy                                  smithy.SchemaExtensions
-	eListProjectsInput_sortOrder                               smithy.SchemaExtensions
-	eListProjectsInput_nextToken                               smithy.SchemaExtensions
-	eListProjectsOutput                                        smithy.SchemaExtensions
-	eListProjectsOutput_nextToken                              smithy.SchemaExtensions
-	eListProjectsOutput_projects                               smithy.SchemaExtensions
-	eListReportGroupsInput                                     smithy.SchemaExtensions
-	eListReportGroupsInput_sortOrder                           smithy.SchemaExtensions
-	eListReportGroupsInput_sortBy                              smithy.SchemaExtensions
-	eListReportGroupsInput_nextToken                           smithy.SchemaExtensions
-	eListReportGroupsInput_maxResults                          smithy.SchemaExtensions
-	eListReportGroupsOutput                                    smithy.SchemaExtensions
-	eListReportGroupsOutput_nextToken                          smithy.SchemaExtensions
-	eListReportGroupsOutput_reportGroups                       smithy.SchemaExtensions
-	eListReportsForReportGroupInput                            smithy.SchemaExtensions
-	eListReportsForReportGroupInput_reportGroupArn             smithy.SchemaExtensions
-	eListReportsForReportGroupInput_nextToken                  smithy.SchemaExtensions
-	eListReportsForReportGroupInput_sortOrder                  smithy.SchemaExtensions
-	eListReportsForReportGroupInput_maxResults                 smithy.SchemaExtensions
-	eListReportsForReportGroupInput_filter                     smithy.SchemaExtensions
-	eListReportsForReportGroupOutput                           smithy.SchemaExtensions
-	eListReportsForReportGroupOutput_nextToken                 smithy.SchemaExtensions
-	eListReportsForReportGroupOutput_reports                   smithy.SchemaExtensions
-	eListReportsInput                                          smithy.SchemaExtensions
-	eListReportsInput_sortOrder                                smithy.SchemaExtensions
-	eListReportsInput_nextToken                                smithy.SchemaExtensions
-	eListReportsInput_maxResults                               smithy.SchemaExtensions
-	eListReportsInput_filter                                   smithy.SchemaExtensions
-	eListReportsOutput                                         smithy.SchemaExtensions
-	eListReportsOutput_nextToken                               smithy.SchemaExtensions
-	eListReportsOutput_reports                                 smithy.SchemaExtensions
-	eListSandboxesForProjectInput                              smithy.SchemaExtensions
-	eListSandboxesForProjectInput_projectName                  smithy.SchemaExtensions
-	eListSandboxesForProjectInput_maxResults                   smithy.SchemaExtensions
-	eListSandboxesForProjectInput_sortOrder                    smithy.SchemaExtensions
-	eListSandboxesForProjectInput_nextToken                    smithy.SchemaExtensions
-	eListSandboxesForProjectOutput                             smithy.SchemaExtensions
-	eListSandboxesForProjectOutput_ids                         smithy.SchemaExtensions
-	eListSandboxesForProjectOutput_nextToken                   smithy.SchemaExtensions
-	eListSandboxesInput                                        smithy.SchemaExtensions
-	eListSandboxesInput_maxResults                             smithy.SchemaExtensions
-	eListSandboxesInput_sortOrder                              smithy.SchemaExtensions
-	eListSandboxesInput_nextToken                              smithy.SchemaExtensions
-	eListSandboxesOutput                                       smithy.SchemaExtensions
-	eListSandboxesOutput_ids                                   smithy.SchemaExtensions
-	eListSandboxesOutput_nextToken                             smithy.SchemaExtensions
-	eListSharedProjectsInput                                   smithy.SchemaExtensions
-	eListSharedProjectsInput_sortBy                            smithy.SchemaExtensions
-	eListSharedProjectsInput_sortOrder                         smithy.SchemaExtensions
-	eListSharedProjectsInput_maxResults                        smithy.SchemaExtensions
-	eListSharedProjectsInput_nextToken                         smithy.SchemaExtensions
-	eListSharedProjectsOutput                                  smithy.SchemaExtensions
-	eListSharedProjectsOutput_nextToken                        smithy.SchemaExtensions
-	eListSharedProjectsOutput_projects                         smithy.SchemaExtensions
-	eListSharedReportGroupsInput                               smithy.SchemaExtensions
-	eListSharedReportGroupsInput_sortOrder                     smithy.SchemaExtensions
-	eListSharedReportGroupsInput_sortBy                        smithy.SchemaExtensions
-	eListSharedReportGroupsInput_nextToken                     smithy.SchemaExtensions
-	eListSharedReportGroupsInput_maxResults                    smithy.SchemaExtensions
-	eListSharedReportGroupsOutput                              smithy.SchemaExtensions
-	eListSharedReportGroupsOutput_nextToken                    smithy.SchemaExtensions
-	eListSharedReportGroupsOutput_reportGroups                 smithy.SchemaExtensions
-	eListSourceCredentialsInput                                smithy.SchemaExtensions
-	eListSourceCredentialsOutput                               smithy.SchemaExtensions
-	eListSourceCredentialsOutput_sourceCredentialsInfos        smithy.SchemaExtensions
-	ePutResourcePolicyInput                                    smithy.SchemaExtensions
-	ePutResourcePolicyInput_policy                             smithy.SchemaExtensions
-	ePutResourcePolicyInput_resourceArn                        smithy.SchemaExtensions
-	ePutResourcePolicyOutput                                   smithy.SchemaExtensions
-	ePutResourcePolicyOutput_resourceArn                       smithy.SchemaExtensions
-	eRetryBuildBatchInput                                      smithy.SchemaExtensions
-	eRetryBuildBatchInput_id                                   smithy.SchemaExtensions
-	eRetryBuildBatchInput_idempotencyToken                     smithy.SchemaExtensions
-	eRetryBuildBatchInput_retryType                            smithy.SchemaExtensions
-	eRetryBuildBatchOutput                                     smithy.SchemaExtensions
-	eRetryBuildBatchOutput_buildBatch                          smithy.SchemaExtensions
-	eRetryBuildInput                                           smithy.SchemaExtensions
-	eRetryBuildInput_id                                        smithy.SchemaExtensions
-	eRetryBuildInput_idempotencyToken                          smithy.SchemaExtensions
-	eRetryBuildOutput                                          smithy.SchemaExtensions
-	eRetryBuildOutput_build                                    smithy.SchemaExtensions
-	eStartBuildBatchInput                                      smithy.SchemaExtensions
-	eStartBuildBatchInput_projectName                          smithy.SchemaExtensions
-	eStartBuildBatchInput_secondarySourcesOverride             smithy.SchemaExtensions
-	eStartBuildBatchInput_secondarySourcesVersionOverride      smithy.SchemaExtensions
-	eStartBuildBatchInput_sourceVersion                        smithy.SchemaExtensions
-	eStartBuildBatchInput_artifactsOverride                    smithy.SchemaExtensions
-	eStartBuildBatchInput_secondaryArtifactsOverride           smithy.SchemaExtensions
-	eStartBuildBatchInput_environmentVariablesOverride         smithy.SchemaExtensions
-	eStartBuildBatchInput_sourceTypeOverride                   smithy.SchemaExtensions
-	eStartBuildBatchInput_sourceLocationOverride               smithy.SchemaExtensions
-	eStartBuildBatchInput_sourceAuthOverride                   smithy.SchemaExtensions
-	eStartBuildBatchInput_gitCloneDepthOverride                smithy.SchemaExtensions
-	eStartBuildBatchInput_gitSubmodulesConfigOverride          smithy.SchemaExtensions
-	eStartBuildBatchInput_buildspecOverride                    smithy.SchemaExtensions
-	eStartBuildBatchInput_insecureSslOverride                  smithy.SchemaExtensions
-	eStartBuildBatchInput_reportBuildBatchStatusOverride       smithy.SchemaExtensions
-	eStartBuildBatchInput_environmentTypeOverride              smithy.SchemaExtensions
-	eStartBuildBatchInput_imageOverride                        smithy.SchemaExtensions
-	eStartBuildBatchInput_computeTypeOverride                  smithy.SchemaExtensions
-	eStartBuildBatchInput_certificateOverride                  smithy.SchemaExtensions
-	eStartBuildBatchInput_cacheOverride                        smithy.SchemaExtensions
-	eStartBuildBatchInput_serviceRoleOverride                  smithy.SchemaExtensions
-	eStartBuildBatchInput_privilegedModeOverride               smithy.SchemaExtensions
-	eStartBuildBatchInput_buildTimeoutInMinutesOverride        smithy.SchemaExtensions
-	eStartBuildBatchInput_queuedTimeoutInMinutesOverride       smithy.SchemaExtensions
-	eStartBuildBatchInput_encryptionKeyOverride                smithy.SchemaExtensions
-	eStartBuildBatchInput_idempotencyToken                     smithy.SchemaExtensions
-	eStartBuildBatchInput_logsConfigOverride                   smithy.SchemaExtensions
-	eStartBuildBatchInput_registryCredentialOverride           smithy.SchemaExtensions
-	eStartBuildBatchInput_imagePullCredentialsTypeOverride     smithy.SchemaExtensions
-	eStartBuildBatchInput_buildBatchConfigOverride             smithy.SchemaExtensions
-	eStartBuildBatchInput_debugSessionEnabled                  smithy.SchemaExtensions
-	eStartBuildBatchOutput                                     smithy.SchemaExtensions
-	eStartBuildBatchOutput_buildBatch                          smithy.SchemaExtensions
-	eStartBuildInput                                           smithy.SchemaExtensions
-	eStartBuildInput_projectName                               smithy.SchemaExtensions
-	eStartBuildInput_secondarySourcesOverride                  smithy.SchemaExtensions
-	eStartBuildInput_secondarySourcesVersionOverride           smithy.SchemaExtensions
-	eStartBuildInput_sourceVersion                             smithy.SchemaExtensions
-	eStartBuildInput_artifactsOverride                         smithy.SchemaExtensions
-	eStartBuildInput_secondaryArtifactsOverride                smithy.SchemaExtensions
-	eStartBuildInput_environmentVariablesOverride              smithy.SchemaExtensions
-	eStartBuildInput_sourceTypeOverride                        smithy.SchemaExtensions
-	eStartBuildInput_sourceLocationOverride                    smithy.SchemaExtensions
-	eStartBuildInput_sourceAuthOverride                        smithy.SchemaExtensions
-	eStartBuildInput_gitCloneDepthOverride                     smithy.SchemaExtensions
-	eStartBuildInput_gitSubmodulesConfigOverride               smithy.SchemaExtensions
-	eStartBuildInput_buildspecOverride                         smithy.SchemaExtensions
-	eStartBuildInput_insecureSslOverride                       smithy.SchemaExtensions
-	eStartBuildInput_reportBuildStatusOverride                 smithy.SchemaExtensions
-	eStartBuildInput_buildStatusConfigOverride                 smithy.SchemaExtensions
-	eStartBuildInput_environmentTypeOverride                   smithy.SchemaExtensions
-	eStartBuildInput_imageOverride                             smithy.SchemaExtensions
-	eStartBuildInput_computeTypeOverride                       smithy.SchemaExtensions
-	eStartBuildInput_certificateOverride                       smithy.SchemaExtensions
-	eStartBuildInput_cacheOverride                             smithy.SchemaExtensions
-	eStartBuildInput_serviceRoleOverride                       smithy.SchemaExtensions
-	eStartBuildInput_privilegedModeOverride                    smithy.SchemaExtensions
-	eStartBuildInput_timeoutInMinutesOverride                  smithy.SchemaExtensions
-	eStartBuildInput_queuedTimeoutInMinutesOverride            smithy.SchemaExtensions
-	eStartBuildInput_encryptionKeyOverride                     smithy.SchemaExtensions
-	eStartBuildInput_idempotencyToken                          smithy.SchemaExtensions
-	eStartBuildInput_logsConfigOverride                        smithy.SchemaExtensions
-	eStartBuildInput_registryCredentialOverride                smithy.SchemaExtensions
-	eStartBuildInput_imagePullCredentialsTypeOverride          smithy.SchemaExtensions
-	eStartBuildInput_debugSessionEnabled                       smithy.SchemaExtensions
-	eStartBuildInput_fleetOverride                             smithy.SchemaExtensions
-	eStartBuildInput_autoRetryLimitOverride                    smithy.SchemaExtensions
-	eStartBuildInput_hostKernelOverride                        smithy.SchemaExtensions
-	eStartBuildOutput                                          smithy.SchemaExtensions
-	eStartBuildOutput_build                                    smithy.SchemaExtensions
-	eStartCommandExecutionInput                                smithy.SchemaExtensions
-	eStartCommandExecutionInput_sandboxId                      smithy.SchemaExtensions
-	eStartCommandExecutionInput_command                        smithy.SchemaExtensions
-	eStartCommandExecutionInput_type                           smithy.SchemaExtensions
-	eStartCommandExecutionOutput                               smithy.SchemaExtensions
-	eStartCommandExecutionOutput_commandExecution              smithy.SchemaExtensions
-	eStartSandboxConnectionInput                               smithy.SchemaExtensions
-	eStartSandboxConnectionInput_sandboxId                     smithy.SchemaExtensions
-	eStartSandboxConnectionOutput                              smithy.SchemaExtensions
-	eStartSandboxConnectionOutput_ssmSession                   smithy.SchemaExtensions
-	eStartSandboxInput                                         smithy.SchemaExtensions
-	eStartSandboxInput_projectName                             smithy.SchemaExtensions
-	eStartSandboxInput_idempotencyToken                        smithy.SchemaExtensions
-	eStartSandboxOutput                                        smithy.SchemaExtensions
-	eStartSandboxOutput_sandbox                                smithy.SchemaExtensions
-	eStopBuildBatchInput                                       smithy.SchemaExtensions
-	eStopBuildBatchInput_id                                    smithy.SchemaExtensions
-	eStopBuildBatchOutput                                      smithy.SchemaExtensions
-	eStopBuildBatchOutput_buildBatch                           smithy.SchemaExtensions
-	eStopBuildInput                                            smithy.SchemaExtensions
-	eStopBuildInput_id                                         smithy.SchemaExtensions
-	eStopBuildOutput                                           smithy.SchemaExtensions
-	eStopBuildOutput_build                                     smithy.SchemaExtensions
-	eStopSandboxInput                                          smithy.SchemaExtensions
-	eStopSandboxInput_id                                       smithy.SchemaExtensions
-	eStopSandboxOutput                                         smithy.SchemaExtensions
-	eStopSandboxOutput_sandbox                                 smithy.SchemaExtensions
-	eUpdateFleetInput                                          smithy.SchemaExtensions
-	eUpdateFleetInput_arn                                      smithy.SchemaExtensions
-	eUpdateFleetInput_baseCapacity                             smithy.SchemaExtensions
-	eUpdateFleetInput_environmentType                          smithy.SchemaExtensions
-	eUpdateFleetInput_computeType                              smithy.SchemaExtensions
-	eUpdateFleetInput_computeConfiguration                     smithy.SchemaExtensions
-	eUpdateFleetInput_scalingConfiguration                     smithy.SchemaExtensions
-	eUpdateFleetInput_overflowBehavior                         smithy.SchemaExtensions
-	eUpdateFleetInput_vpcConfig                                smithy.SchemaExtensions
-	eUpdateFleetInput_proxyConfiguration                       smithy.SchemaExtensions
-	eUpdateFleetInput_imageId                                  smithy.SchemaExtensions
-	eUpdateFleetInput_fleetServiceRole                         smithy.SchemaExtensions
-	eUpdateFleetInput_tags                                     smithy.SchemaExtensions
-	eUpdateFleetOutput                                         smithy.SchemaExtensions
-	eUpdateFleetOutput_fleet                                   smithy.SchemaExtensions
-	eUpdateProjectInput                                        smithy.SchemaExtensions
-	eUpdateProjectInput_name                                   smithy.SchemaExtensions
-	eUpdateProjectInput_description                            smithy.SchemaExtensions
-	eUpdateProjectInput_source                                 smithy.SchemaExtensions
-	eUpdateProjectInput_secondarySources                       smithy.SchemaExtensions
-	eUpdateProjectInput_sourceVersion                          smithy.SchemaExtensions
-	eUpdateProjectInput_secondarySourceVersions                smithy.SchemaExtensions
-	eUpdateProjectInput_artifacts                              smithy.SchemaExtensions
-	eUpdateProjectInput_secondaryArtifacts                     smithy.SchemaExtensions
-	eUpdateProjectInput_cache                                  smithy.SchemaExtensions
-	eUpdateProjectInput_environment                            smithy.SchemaExtensions
-	eUpdateProjectInput_serviceRole                            smithy.SchemaExtensions
-	eUpdateProjectInput_timeoutInMinutes                       smithy.SchemaExtensions
-	eUpdateProjectInput_queuedTimeoutInMinutes                 smithy.SchemaExtensions
-	eUpdateProjectInput_encryptionKey                          smithy.SchemaExtensions
-	eUpdateProjectInput_tags                                   smithy.SchemaExtensions
-	eUpdateProjectInput_vpcConfig                              smithy.SchemaExtensions
-	eUpdateProjectInput_badgeEnabled                           smithy.SchemaExtensions
-	eUpdateProjectInput_logsConfig                             smithy.SchemaExtensions
-	eUpdateProjectInput_fileSystemLocations                    smithy.SchemaExtensions
-	eUpdateProjectInput_buildBatchConfig                       smithy.SchemaExtensions
-	eUpdateProjectInput_concurrentBuildLimit                   smithy.SchemaExtensions
-	eUpdateProjectInput_autoRetryLimit                         smithy.SchemaExtensions
-	eUpdateProjectOutput                                       smithy.SchemaExtensions
-	eUpdateProjectOutput_project                               smithy.SchemaExtensions
-	eUpdateProjectVisibilityInput                              smithy.SchemaExtensions
-	eUpdateProjectVisibilityInput_projectArn                   smithy.SchemaExtensions
-	eUpdateProjectVisibilityInput_projectVisibility            smithy.SchemaExtensions
-	eUpdateProjectVisibilityInput_resourceAccessRole           smithy.SchemaExtensions
-	eUpdateProjectVisibilityOutput                             smithy.SchemaExtensions
-	eUpdateProjectVisibilityOutput_projectArn                  smithy.SchemaExtensions
-	eUpdateProjectVisibilityOutput_publicProjectAlias          smithy.SchemaExtensions
-	eUpdateProjectVisibilityOutput_projectVisibility           smithy.SchemaExtensions
-	eUpdateReportGroupInput                                    smithy.SchemaExtensions
-	eUpdateReportGroupInput_arn                                smithy.SchemaExtensions
-	eUpdateReportGroupInput_exportConfig                       smithy.SchemaExtensions
-	eUpdateReportGroupInput_tags                               smithy.SchemaExtensions
-	eUpdateReportGroupOutput                                   smithy.SchemaExtensions
-	eUpdateReportGroupOutput_reportGroup                       smithy.SchemaExtensions
-	eUpdateWebhookInput                                        smithy.SchemaExtensions
-	eUpdateWebhookInput_projectName                            smithy.SchemaExtensions
-	eUpdateWebhookInput_branchFilter                           smithy.SchemaExtensions
-	eUpdateWebhookInput_rotateSecret                           smithy.SchemaExtensions
-	eUpdateWebhookInput_filterGroups                           smithy.SchemaExtensions
-	eUpdateWebhookInput_buildType                              smithy.SchemaExtensions
-	eUpdateWebhookInput_pullRequestBuildPolicy                 smithy.SchemaExtensions
-	eUpdateWebhookOutput                                       smithy.SchemaExtensions
-	eUpdateWebhookOutput_webhook                               smithy.SchemaExtensions
+const ns = "com.amazonaws.codebuild"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBatchDeleteBuilds                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchDeleteBuilds"}
-	iBatchGetBuildBatches                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetBuildBatches"}
-	iBatchGetBuilds                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetBuilds"}
-	iBatchGetCommandExecutions             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetCommandExecutions"}
-	iBatchGetFleets                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetFleets"}
-	iBatchGetProjects                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetProjects"}
-	iBatchGetReportGroups                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetReportGroups"}
-	iBatchGetReports                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetReports"}
-	iBatchGetSandboxes                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetSandboxes"}
-	iCreateFleet                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CreateFleet"}
-	iCreateProject                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CreateProject"}
-	iCreateReportGroup                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CreateReportGroup"}
-	iCreateWebhook                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CreateWebhook"}
-	iDeleteBuildBatch                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteBuildBatch"}
-	iDeleteFleet                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteFleet"}
-	iDeleteProject                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteProject"}
-	iDeleteReport                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteReport"}
-	iDeleteReportGroup                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteReportGroup"}
-	iDeleteResourcePolicy                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteResourcePolicy"}
-	iDeleteSourceCredentials               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteSourceCredentials"}
-	iDeleteWebhook                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteWebhook"}
-	iDescribeCodeCoverages                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DescribeCodeCoverages"}
-	iDescribeTestCases                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DescribeTestCases"}
-	iGetReportGroupTrend                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "GetReportGroupTrend"}
-	iGetResourcePolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "GetResourcePolicy"}
-	iImportSourceCredentials               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ImportSourceCredentials"}
-	iInvalidateProjectCache                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "InvalidateProjectCache"}
-	iListBuildBatches                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListBuildBatches"}
-	iListBuildBatchesForProject            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListBuildBatchesForProject"}
-	iListBuilds                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListBuilds"}
-	iListBuildsForProject                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListBuildsForProject"}
-	iListCommandExecutionsForSandbox       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListCommandExecutionsForSandbox"}
-	iListCuratedEnvironmentImages          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListCuratedEnvironmentImages"}
-	iListFleets                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListFleets"}
-	iListProjects                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListProjects"}
-	iListReportGroups                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListReportGroups"}
-	iListReports                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListReports"}
-	iListReportsForReportGroup             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListReportsForReportGroup"}
-	iListSandboxes                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSandboxes"}
-	iListSandboxesForProject               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSandboxesForProject"}
-	iListSharedProjects                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSharedProjects"}
-	iListSharedReportGroups                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSharedReportGroups"}
-	iListSourceCredentials                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSourceCredentials"}
-	iPutResourcePolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "PutResourcePolicy"}
-	iRetryBuild                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "RetryBuild"}
-	iRetryBuildBatch                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "RetryBuildBatch"}
-	iStartBuild                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartBuild"}
-	iStartBuildBatch                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartBuildBatch"}
-	iStartCommandExecution                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartCommandExecution"}
-	iStartSandbox                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartSandbox"}
-	iStartSandboxConnection                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartSandboxConnection"}
-	iStopBuild                             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StopBuild"}
-	iStopBuildBatch                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StopBuildBatch"}
-	iStopSandbox                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StopSandbox"}
-	iUpdateFleet                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateFleet"}
-	iUpdateProject                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateProject"}
-	iUpdateProjectVisibility               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateProjectVisibility"}
-	iUpdateReportGroup                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateReportGroup"}
-	iUpdateWebhook                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateWebhook"}
-	i_CodeBuild_20161006                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CodeBuild_20161006"}
-	iAccountLimitExceededException         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "AccountLimitExceededException"}
-	iAccountSuspendedException             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "AccountSuspendedException"}
-	iArtifactNamespace                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ArtifactNamespace"}
-	iArtifactPackaging                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ArtifactPackaging"}
-	iArtifactsType                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ArtifactsType"}
-	iAuthType                              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "AuthType"}
-	iAutoRetryConfig                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "AutoRetryConfig"}
-	iBatchReportModeType                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchReportModeType"}
-	iBatchRestrictions                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchRestrictions"}
-	i_Boolean                              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Boolean"}
-	iBucketOwnerAccess                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BucketOwnerAccess"}
-	iBuild                                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Build"}
-	iBuildArtifacts                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildArtifacts"}
-	i_BuildArtifactsList                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildArtifactsList"}
-	iBuildBatch                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildBatch"}
-	i_BuildBatches                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildBatches"}
-	iBuildBatchFilter                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildBatchFilter"}
-	i_BuildBatchIds                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildBatchIds"}
-	iBuildBatchPhase                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildBatchPhase"}
-	i_BuildBatchPhases                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildBatchPhases"}
-	iBuildBatchPhaseType                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildBatchPhaseType"}
-	iBuildGroup                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildGroup"}
-	i_BuildGroups                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildGroups"}
-	i_BuildIds                             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildIds"}
-	iBuildNotDeleted                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildNotDeleted"}
-	iBuildPhase                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildPhase"}
-	i_BuildPhases                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildPhases"}
-	iBuildPhaseType                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildPhaseType"}
-	i_BuildReportArns                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildReportArns"}
-	i_Builds                               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Builds"}
-	i_BuildsNotDeleted                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildsNotDeleted"}
-	iBuildStatusConfig                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildStatusConfig"}
-	i_BuildSummaries                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildSummaries"}
-	iBuildSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildSummary"}
-	i_BuildTimeOut                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BuildTimeOut"}
-	iCacheMode                             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CacheMode"}
-	iCacheType                             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CacheType"}
-	iCloudWatchLogsConfig                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CloudWatchLogsConfig"}
-	iCodeCoverage                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CodeCoverage"}
-	iCodeCoverageReportSummary             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CodeCoverageReportSummary"}
-	i_CodeCoverages                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CodeCoverages"}
-	iCommandExecution                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CommandExecution"}
-	i_CommandExecutionIds                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CommandExecutionIds"}
-	i_CommandExecutions                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CommandExecutions"}
-	iCommandType                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CommandType"}
-	iComputeConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ComputeConfiguration"}
-	iComputeType                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ComputeType"}
-	i_ComputeTypesAllowed                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ComputeTypesAllowed"}
-	iCredentialProviderType                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CredentialProviderType"}
-	iDebugSession                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DebugSession"}
-	iDockerServer                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DockerServer"}
-	iDockerServerStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DockerServerStatus"}
-	iEnvironmentImage                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "EnvironmentImage"}
-	i_EnvironmentImages                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "EnvironmentImages"}
-	iEnvironmentLanguage                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "EnvironmentLanguage"}
-	i_EnvironmentLanguages                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "EnvironmentLanguages"}
-	iEnvironmentPlatform                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "EnvironmentPlatform"}
-	i_EnvironmentPlatforms                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "EnvironmentPlatforms"}
-	iEnvironmentType                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "EnvironmentType"}
-	iEnvironmentVariable                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "EnvironmentVariable"}
-	i_EnvironmentVariables                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "EnvironmentVariables"}
-	iEnvironmentVariableType               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "EnvironmentVariableType"}
-	iExportedEnvironmentVariable           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ExportedEnvironmentVariable"}
-	i_ExportedEnvironmentVariables         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ExportedEnvironmentVariables"}
-	iFileSystemType                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FileSystemType"}
-	i_FilterGroup                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FilterGroup"}
-	i_FilterGroups                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FilterGroups"}
-	iFleet                                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Fleet"}
-	i_FleetArns                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetArns"}
-	i_FleetCapacity                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetCapacity"}
-	iFleetContextCode                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetContextCode"}
-	i_FleetName                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetName"}
-	i_FleetNames                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetNames"}
-	iFleetOverflowBehavior                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetOverflowBehavior"}
-	iFleetProxyRule                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetProxyRule"}
-	iFleetProxyRuleBehavior                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetProxyRuleBehavior"}
-	iFleetProxyRuleEffectType              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetProxyRuleEffectType"}
-	i_FleetProxyRuleEntities               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetProxyRuleEntities"}
-	i_FleetProxyRules                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetProxyRules"}
-	iFleetProxyRuleType                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetProxyRuleType"}
-	i_Fleets                               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Fleets"}
-	i_FleetsAllowed                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetsAllowed"}
-	iFleetScalingMetricType                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetScalingMetricType"}
-	iFleetScalingType                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetScalingType"}
-	iFleetSortByType                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetSortByType"}
-	iFleetStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetStatus"}
-	iFleetStatusCode                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "FleetStatusCode"}
-	i_GitCloneDepth                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "GitCloneDepth"}
-	iGitSubmodulesConfig                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "GitSubmodulesConfig"}
-	iHostKernel                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "HostKernel"}
-	i_Identifiers                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Identifiers"}
-	iImagePullCredentialsType              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ImagePullCredentialsType"}
-	i_ImageVersions                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ImageVersions"}
-	iInvalidInputException                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "InvalidInputException"}
-	i_KeyInput                             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "KeyInput"}
-	iLanguageType                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "LanguageType"}
-	iLogsConfig                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "LogsConfig"}
-	iLogsConfigStatusType                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "LogsConfigStatusType"}
-	iLogsLocation                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "LogsLocation"}
-	iMachineType                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "MachineType"}
-	iNetworkInterface                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "NetworkInterface"}
-	i_NonEmptyString                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "NonEmptyString"}
-	i_NonNegativeInt                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "NonNegativeInt"}
-	iOAuthProviderException                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "OAuthProviderException"}
-	i_PageSize                             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "PageSize"}
-	i_Percentage                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Percentage"}
-	iPhaseContext                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "PhaseContext"}
-	i_PhaseContexts                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "PhaseContexts"}
-	iPlatformType                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "PlatformType"}
-	iProject                               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Project"}
-	i_ProjectArns                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectArns"}
-	iProjectArtifacts                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectArtifacts"}
-	i_ProjectArtifactsList                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectArtifactsList"}
-	iProjectBadge                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectBadge"}
-	iProjectBuildBatchConfig               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectBuildBatchConfig"}
-	iProjectCache                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectCache"}
-	i_ProjectCacheModes                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectCacheModes"}
-	i_ProjectDescription                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectDescription"}
-	iProjectEnvironment                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectEnvironment"}
-	iProjectFileSystemLocation             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectFileSystemLocation"}
-	i_ProjectFileSystemLocations           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectFileSystemLocations"}
-	iProjectFleet                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectFleet"}
-	i_ProjectName                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectName"}
-	i_ProjectNames                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectNames"}
-	i_Projects                             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Projects"}
-	i_ProjectSecondarySourceVersions       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectSecondarySourceVersions"}
-	iProjectSortByType                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectSortByType"}
-	iProjectSource                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectSource"}
-	i_ProjectSources                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectSources"}
-	iProjectSourceVersion                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectSourceVersion"}
-	iProjectVisibilityType                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProjectVisibilityType"}
-	iProxyConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ProxyConfiguration"}
-	iPullRequestBuildApproverRole          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "PullRequestBuildApproverRole"}
-	i_PullRequestBuildApproverRoles        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "PullRequestBuildApproverRoles"}
-	iPullRequestBuildCommentApproval       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "PullRequestBuildCommentApproval"}
-	iPullRequestBuildPolicy                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "PullRequestBuildPolicy"}
-	iRegistryCredential                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "RegistryCredential"}
-	iReport                                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Report"}
-	i_ReportArns                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportArns"}
-	iReportCodeCoverageSortByType          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportCodeCoverageSortByType"}
-	iReportExportConfig                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportExportConfig"}
-	iReportExportConfigType                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportExportConfigType"}
-	iReportFilter                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportFilter"}
-	iReportGroup                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportGroup"}
-	i_ReportGroupArns                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportGroupArns"}
-	i_ReportGroupName                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportGroupName"}
-	i_ReportGroups                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportGroups"}
-	iReportGroupSortByType                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportGroupSortByType"}
-	iReportGroupStatusType                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportGroupStatusType"}
-	iReportGroupTrendFieldType             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportGroupTrendFieldType"}
-	i_ReportGroupTrendRawDataList          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportGroupTrendRawDataList"}
-	iReportGroupTrendStats                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportGroupTrendStats"}
-	iReportPackagingType                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportPackagingType"}
-	i_Reports                              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Reports"}
-	i_ReportStatusCounts                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportStatusCounts"}
-	iReportStatusType                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportStatusType"}
-	iReportType                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportType"}
-	iReportWithRawData                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ReportWithRawData"}
-	iResolvedArtifact                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ResolvedArtifact"}
-	i_ResolvedSecondaryArtifacts           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ResolvedSecondaryArtifacts"}
-	iResourceAlreadyExistsException        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ResourceAlreadyExistsException"}
-	iResourceNotFoundException             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ResourceNotFoundException"}
-	iRetryBuildBatchType                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "RetryBuildBatchType"}
-	iS3LogsConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "S3LogsConfig"}
-	iS3ReportExportConfig                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "S3ReportExportConfig"}
-	iSandbox                               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Sandbox"}
-	i_Sandboxes                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Sandboxes"}
-	i_SandboxIds                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SandboxIds"}
-	iSandboxSession                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SandboxSession"}
-	iSandboxSessionPhase                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SandboxSessionPhase"}
-	i_SandboxSessionPhases                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SandboxSessionPhases"}
-	iScalingConfigurationInput             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ScalingConfigurationInput"}
-	iScalingConfigurationOutput            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ScalingConfigurationOutput"}
-	iScopeConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ScopeConfiguration"}
-	i_SecurityGroupIds                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SecurityGroupIds"}
-	i_SensitiveNonEmptyString              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SensitiveNonEmptyString"}
-	i_SensitiveString                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SensitiveString"}
-	iServerType                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ServerType"}
-	iSharedResourceSortByType              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SharedResourceSortByType"}
-	iSortOrderType                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SortOrderType"}
-	iSourceAuth                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SourceAuth"}
-	iSourceAuthType                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SourceAuthType"}
-	iSourceCredentialsInfo                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SourceCredentialsInfo"}
-	i_SourceCredentialsInfos               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SourceCredentialsInfos"}
-	iSourceType                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SourceType"}
-	iSSMSession                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "SSMSession"}
-	iStatusType                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StatusType"}
-	i_String                               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "String"}
-	i_Subnets                              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Subnets"}
-	iTag                                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Tag"}
-	i_TagList                              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "TagList"}
-	iTargetTrackingScalingConfiguration    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "TargetTrackingScalingConfiguration"}
-	i_TargetTrackingScalingConfigurations  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "TargetTrackingScalingConfigurations"}
-	iTestCase                              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "TestCase"}
-	iTestCaseFilter                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "TestCaseFilter"}
-	i_TestCases                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "TestCases"}
-	iTestReportSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "TestReportSummary"}
-	i_TimeOut                              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "TimeOut"}
-	i_Timestamp                            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Timestamp"}
-	i_ValueInput                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ValueInput"}
-	iVpcConfig                             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "VpcConfig"}
-	iWebhook                               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "Webhook"}
-	iWebhookBuildType                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "WebhookBuildType"}
-	iWebhookFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "WebhookFilter"}
-	iWebhookFilterType                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "WebhookFilterType"}
-	iWebhookScopeType                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "WebhookScopeType"}
-	iWebhookStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "WebhookStatus"}
-	i_WrapperBoolean                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "WrapperBoolean"}
-	i_WrapperDouble                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "WrapperDouble"}
-	i_WrapperInt                           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "WrapperInt"}
-	i_WrapperLong                          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "WrapperLong"}
-	iBatchDeleteBuildsInput                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchDeleteBuildsInput"}
-	iBatchDeleteBuildsOutput               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchDeleteBuildsOutput"}
-	iBatchGetBuildBatchesInput             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetBuildBatchesInput"}
-	iBatchGetBuildBatchesOutput            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetBuildBatchesOutput"}
-	iBatchGetBuildsInput                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetBuildsInput"}
-	iBatchGetBuildsOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetBuildsOutput"}
-	iBatchGetCommandExecutionsInput        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetCommandExecutionsInput"}
-	iBatchGetCommandExecutionsOutput       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetCommandExecutionsOutput"}
-	iBatchGetFleetsInput                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetFleetsInput"}
-	iBatchGetFleetsOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetFleetsOutput"}
-	iBatchGetProjectsInput                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetProjectsInput"}
-	iBatchGetProjectsOutput                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetProjectsOutput"}
-	iBatchGetReportGroupsInput             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetReportGroupsInput"}
-	iBatchGetReportGroupsOutput            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetReportGroupsOutput"}
-	iBatchGetReportsInput                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetReportsInput"}
-	iBatchGetReportsOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetReportsOutput"}
-	iBatchGetSandboxesInput                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetSandboxesInput"}
-	iBatchGetSandboxesOutput               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "BatchGetSandboxesOutput"}
-	iCreateFleetInput                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CreateFleetInput"}
-	iCreateFleetOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CreateFleetOutput"}
-	iCreateProjectInput                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CreateProjectInput"}
-	iCreateProjectOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CreateProjectOutput"}
-	iCreateReportGroupInput                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CreateReportGroupInput"}
-	iCreateReportGroupOutput               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CreateReportGroupOutput"}
-	iCreateWebhookInput                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CreateWebhookInput"}
-	iCreateWebhookOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "CreateWebhookOutput"}
-	iDeleteBuildBatchInput                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteBuildBatchInput"}
-	iDeleteBuildBatchOutput                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteBuildBatchOutput"}
-	iDeleteFleetInput                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteFleetInput"}
-	iDeleteFleetOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteFleetOutput"}
-	iDeleteProjectInput                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteProjectInput"}
-	iDeleteProjectOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteProjectOutput"}
-	iDeleteReportGroupInput                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteReportGroupInput"}
-	iDeleteReportGroupOutput               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteReportGroupOutput"}
-	iDeleteReportInput                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteReportInput"}
-	iDeleteReportOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteReportOutput"}
-	iDeleteResourcePolicyInput             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteResourcePolicyInput"}
-	iDeleteResourcePolicyOutput            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteResourcePolicyOutput"}
-	iDeleteSourceCredentialsInput          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteSourceCredentialsInput"}
-	iDeleteSourceCredentialsOutput         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteSourceCredentialsOutput"}
-	iDeleteWebhookInput                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteWebhookInput"}
-	iDeleteWebhookOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DeleteWebhookOutput"}
-	iDescribeCodeCoveragesInput            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DescribeCodeCoveragesInput"}
-	iDescribeCodeCoveragesOutput           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DescribeCodeCoveragesOutput"}
-	iDescribeTestCasesInput                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DescribeTestCasesInput"}
-	iDescribeTestCasesOutput               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "DescribeTestCasesOutput"}
-	iGetReportGroupTrendInput              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "GetReportGroupTrendInput"}
-	iGetReportGroupTrendOutput             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "GetReportGroupTrendOutput"}
-	iGetResourcePolicyInput                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "GetResourcePolicyInput"}
-	iGetResourcePolicyOutput               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "GetResourcePolicyOutput"}
-	iImportSourceCredentialsInput          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ImportSourceCredentialsInput"}
-	iImportSourceCredentialsOutput         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ImportSourceCredentialsOutput"}
-	iInvalidateProjectCacheInput           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "InvalidateProjectCacheInput"}
-	iInvalidateProjectCacheOutput          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "InvalidateProjectCacheOutput"}
-	iListBuildBatchesForProjectInput       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListBuildBatchesForProjectInput"}
-	iListBuildBatchesForProjectOutput      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListBuildBatchesForProjectOutput"}
-	iListBuildBatchesInput                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListBuildBatchesInput"}
-	iListBuildBatchesOutput                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListBuildBatchesOutput"}
-	iListBuildsForProjectInput             = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListBuildsForProjectInput"}
-	iListBuildsForProjectOutput            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListBuildsForProjectOutput"}
-	iListBuildsInput                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListBuildsInput"}
-	iListBuildsOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListBuildsOutput"}
-	iListCommandExecutionsForSandboxInput  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListCommandExecutionsForSandboxInput"}
-	iListCommandExecutionsForSandboxOutput = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListCommandExecutionsForSandboxOutput"}
-	iListCuratedEnvironmentImagesInput     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListCuratedEnvironmentImagesInput"}
-	iListCuratedEnvironmentImagesOutput    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListCuratedEnvironmentImagesOutput"}
-	iListFleetsInput                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListFleetsInput"}
-	iListFleetsOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListFleetsOutput"}
-	iListProjectsInput                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListProjectsInput"}
-	iListProjectsOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListProjectsOutput"}
-	iListReportGroupsInput                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListReportGroupsInput"}
-	iListReportGroupsOutput                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListReportGroupsOutput"}
-	iListReportsForReportGroupInput        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListReportsForReportGroupInput"}
-	iListReportsForReportGroupOutput       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListReportsForReportGroupOutput"}
-	iListReportsInput                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListReportsInput"}
-	iListReportsOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListReportsOutput"}
-	iListSandboxesForProjectInput          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSandboxesForProjectInput"}
-	iListSandboxesForProjectOutput         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSandboxesForProjectOutput"}
-	iListSandboxesInput                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSandboxesInput"}
-	iListSandboxesOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSandboxesOutput"}
-	iListSharedProjectsInput               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSharedProjectsInput"}
-	iListSharedProjectsOutput              = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSharedProjectsOutput"}
-	iListSharedReportGroupsInput           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSharedReportGroupsInput"}
-	iListSharedReportGroupsOutput          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSharedReportGroupsOutput"}
-	iListSourceCredentialsInput            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSourceCredentialsInput"}
-	iListSourceCredentialsOutput           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "ListSourceCredentialsOutput"}
-	iPutResourcePolicyInput                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "PutResourcePolicyInput"}
-	iPutResourcePolicyOutput               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "PutResourcePolicyOutput"}
-	iRetryBuildBatchInput                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "RetryBuildBatchInput"}
-	iRetryBuildBatchOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "RetryBuildBatchOutput"}
-	iRetryBuildInput                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "RetryBuildInput"}
-	iRetryBuildOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "RetryBuildOutput"}
-	iStartBuildBatchInput                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartBuildBatchInput"}
-	iStartBuildBatchOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartBuildBatchOutput"}
-	iStartBuildInput                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartBuildInput"}
-	iStartBuildOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartBuildOutput"}
-	iStartCommandExecutionInput            = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartCommandExecutionInput"}
-	iStartCommandExecutionOutput           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartCommandExecutionOutput"}
-	iStartSandboxConnectionInput           = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartSandboxConnectionInput"}
-	iStartSandboxConnectionOutput          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartSandboxConnectionOutput"}
-	iStartSandboxInput                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartSandboxInput"}
-	iStartSandboxOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StartSandboxOutput"}
-	iStopBuildBatchInput                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StopBuildBatchInput"}
-	iStopBuildBatchOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StopBuildBatchOutput"}
-	iStopBuildInput                        = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StopBuildInput"}
-	iStopBuildOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StopBuildOutput"}
-	iStopSandboxInput                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StopSandboxInput"}
-	iStopSandboxOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "StopSandboxOutput"}
-	iUpdateFleetInput                      = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateFleetInput"}
-	iUpdateFleetOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateFleetOutput"}
-	iUpdateProjectInput                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateProjectInput"}
-	iUpdateProjectOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateProjectOutput"}
-	iUpdateProjectVisibilityInput          = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateProjectVisibilityInput"}
-	iUpdateProjectVisibilityOutput         = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateProjectVisibilityOutput"}
-	iUpdateReportGroupInput                = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateReportGroupInput"}
-	iUpdateReportGroupOutput               = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateReportGroupOutput"}
-	iUpdateWebhookInput                    = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateWebhookInput"}
-	iUpdateWebhookOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.codebuild", Name: "UpdateWebhookOutput"}
-	pUnit                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccountLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountLimitExceededException_message}}
-var mAccountSuspendedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountSuspendedException_message}}
-var mArtifactNamespace = smithy.SchemaMembers{List: []*smithy.Schema{&sArtifactNamespace_NONE, &sArtifactNamespace_BUILD_ID}}
-var mArtifactPackaging = smithy.SchemaMembers{List: []*smithy.Schema{&sArtifactPackaging_NONE, &sArtifactPackaging_ZIP}}
-var mArtifactsType = smithy.SchemaMembers{List: []*smithy.Schema{&sArtifactsType_CODEPIPELINE, &sArtifactsType_S3, &sArtifactsType_NO_ARTIFACTS}}
-var mAuthType = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthType_OAUTH, &sAuthType_BASIC_AUTH, &sAuthType_PERSONAL_ACCESS_TOKEN, &sAuthType_CODECONNECTIONS, &sAuthType_SECRETS_MANAGER}}
-var mAutoRetryConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoRetryConfig_autoRetryLimit, &sAutoRetryConfig_autoRetryNumber, &sAutoRetryConfig_nextAutoRetry, &sAutoRetryConfig_previousAutoRetry}}
-var mBatchReportModeType = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchReportModeType_REPORT_INDIVIDUAL_BUILDS, &sBatchReportModeType_REPORT_AGGREGATED_BATCH}}
-var mBatchRestrictions = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchRestrictions_maximumBuildsAllowed, &sBatchRestrictions_computeTypesAllowed, &sBatchRestrictions_fleetsAllowed}}
-var mBucketOwnerAccess = smithy.SchemaMembers{List: []*smithy.Schema{&sBucketOwnerAccess_NONE, &sBucketOwnerAccess_READ_ONLY, &sBucketOwnerAccess_FULL}}
-var mBuild = smithy.SchemaMembers{List: []*smithy.Schema{&sBuild_id, &sBuild_arn, &sBuild_buildNumber, &sBuild_startTime, &sBuild_endTime, &sBuild_currentPhase, &sBuild_buildStatus, &sBuild_sourceVersion, &sBuild_resolvedSourceVersion, &sBuild_projectName, &sBuild_phases, &sBuild_source, &sBuild_secondarySources, &sBuild_secondarySourceVersions, &sBuild_artifacts, &sBuild_secondaryArtifacts, &sBuild_cache, &sBuild_environment, &sBuild_serviceRole, &sBuild_logs, &sBuild_timeoutInMinutes, &sBuild_queuedTimeoutInMinutes, &sBuild_buildComplete, &sBuild_initiator, &sBuild_vpcConfig, &sBuild_networkInterface, &sBuild_encryptionKey, &sBuild_exportedEnvironmentVariables, &sBuild_reportArns, &sBuild_fileSystemLocations, &sBuild_debugSession, &sBuild_buildBatchArn, &sBuild_autoRetryConfig}, Hash: &hBuild}
-var mBuildArtifacts = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildArtifacts_location, &sBuildArtifacts_sha256sum, &sBuildArtifacts_md5sum, &sBuildArtifacts_overrideArtifactName, &sBuildArtifacts_encryptionDisabled, &sBuildArtifacts_artifactIdentifier, &sBuildArtifacts_bucketOwnerAccess}}
-var m_BuildArtifactsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuildArtifactsList_member}}
-var mBuildBatch = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildBatch_id, &sBuildBatch_arn, &sBuildBatch_startTime, &sBuildBatch_endTime, &sBuildBatch_currentPhase, &sBuildBatch_buildBatchStatus, &sBuildBatch_sourceVersion, &sBuildBatch_resolvedSourceVersion, &sBuildBatch_projectName, &sBuildBatch_phases, &sBuildBatch_source, &sBuildBatch_secondarySources, &sBuildBatch_secondarySourceVersions, &sBuildBatch_artifacts, &sBuildBatch_secondaryArtifacts, &sBuildBatch_cache, &sBuildBatch_environment, &sBuildBatch_serviceRole, &sBuildBatch_logConfig, &sBuildBatch_buildTimeoutInMinutes, &sBuildBatch_queuedTimeoutInMinutes, &sBuildBatch_complete, &sBuildBatch_initiator, &sBuildBatch_vpcConfig, &sBuildBatch_encryptionKey, &sBuildBatch_buildBatchNumber, &sBuildBatch_fileSystemLocations, &sBuildBatch_buildBatchConfig, &sBuildBatch_buildGroups, &sBuildBatch_debugSessionEnabled, &sBuildBatch_reportArns}, Hash: &hBuildBatch}
-var m_BuildBatches = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuildBatches_member}}
-var mBuildBatchFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildBatchFilter_status}}
-var m_BuildBatchIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuildBatchIds_member}}
-var mBuildBatchPhase = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildBatchPhase_phaseType, &sBuildBatchPhase_phaseStatus, &sBuildBatchPhase_startTime, &sBuildBatchPhase_endTime, &sBuildBatchPhase_durationInSeconds, &sBuildBatchPhase_contexts}}
-var m_BuildBatchPhases = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuildBatchPhases_member}}
-var mBuildBatchPhaseType = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildBatchPhaseType_SUBMITTED, &sBuildBatchPhaseType_DOWNLOAD_BATCHSPEC, &sBuildBatchPhaseType_IN_PROGRESS, &sBuildBatchPhaseType_COMBINE_ARTIFACTS, &sBuildBatchPhaseType_SUCCEEDED, &sBuildBatchPhaseType_FAILED, &sBuildBatchPhaseType_STOPPED}}
-var mBuildGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildGroup_identifier, &sBuildGroup_dependsOn, &sBuildGroup_ignoreFailure, &sBuildGroup_currentBuildSummary, &sBuildGroup_priorBuildSummaryList}}
-var m_BuildGroups = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuildGroups_member}}
-var m_BuildIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuildIds_member}}
-var mBuildNotDeleted = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildNotDeleted_id, &sBuildNotDeleted_statusCode}}
-var mBuildPhase = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildPhase_phaseType, &sBuildPhase_phaseStatus, &sBuildPhase_startTime, &sBuildPhase_endTime, &sBuildPhase_durationInSeconds, &sBuildPhase_contexts}}
-var m_BuildPhases = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuildPhases_member}}
-var mBuildPhaseType = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildPhaseType_SUBMITTED, &sBuildPhaseType_QUEUED, &sBuildPhaseType_PROVISIONING, &sBuildPhaseType_DOWNLOAD_SOURCE, &sBuildPhaseType_INSTALL, &sBuildPhaseType_PRE_BUILD, &sBuildPhaseType_BUILD, &sBuildPhaseType_POST_BUILD, &sBuildPhaseType_UPLOAD_ARTIFACTS, &sBuildPhaseType_FINALIZING, &sBuildPhaseType_COMPLETED}, Hash: &hBuildPhaseType}
-var m_BuildReportArns = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuildReportArns_member}}
-var m_Builds = smithy.SchemaMembers{List: []*smithy.Schema{&s_Builds_member}}
-var m_BuildsNotDeleted = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuildsNotDeleted_member}}
-var mBuildStatusConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildStatusConfig_context, &sBuildStatusConfig_targetUrl}}
-var m_BuildSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuildSummaries_member}}
-var mBuildSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildSummary_arn, &sBuildSummary_requestedOn, &sBuildSummary_buildStatus, &sBuildSummary_primaryArtifact, &sBuildSummary_secondaryArtifacts}}
-var mCacheMode = smithy.SchemaMembers{List: []*smithy.Schema{&sCacheMode_LOCAL_DOCKER_LAYER_CACHE, &sCacheMode_LOCAL_SOURCE_CACHE, &sCacheMode_LOCAL_CUSTOM_CACHE}}
-var mCacheType = smithy.SchemaMembers{List: []*smithy.Schema{&sCacheType_NO_CACHE, &sCacheType_S3, &sCacheType_LOCAL}}
-var mCloudWatchLogsConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchLogsConfig_status, &sCloudWatchLogsConfig_groupName, &sCloudWatchLogsConfig_streamName}}
-var mCodeCoverage = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeCoverage_id, &sCodeCoverage_reportARN, &sCodeCoverage_filePath, &sCodeCoverage_lineCoveragePercentage, &sCodeCoverage_linesCovered, &sCodeCoverage_linesMissed, &sCodeCoverage_branchCoveragePercentage, &sCodeCoverage_branchesCovered, &sCodeCoverage_branchesMissed, &sCodeCoverage_expired}, Hash: &hCodeCoverage}
-var mCodeCoverageReportSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeCoverageReportSummary_lineCoveragePercentage, &sCodeCoverageReportSummary_linesCovered, &sCodeCoverageReportSummary_linesMissed, &sCodeCoverageReportSummary_branchCoveragePercentage, &sCodeCoverageReportSummary_branchesCovered, &sCodeCoverageReportSummary_branchesMissed}}
-var m_CodeCoverages = smithy.SchemaMembers{List: []*smithy.Schema{&s_CodeCoverages_member}}
-var mCommandExecution = smithy.SchemaMembers{List: []*smithy.Schema{&sCommandExecution_id, &sCommandExecution_sandboxId, &sCommandExecution_submitTime, &sCommandExecution_startTime, &sCommandExecution_endTime, &sCommandExecution_status, &sCommandExecution_command, &sCommandExecution_type, &sCommandExecution_exitCode, &sCommandExecution_standardOutputContent, &sCommandExecution_standardErrContent, &sCommandExecution_logs, &sCommandExecution_sandboxArn}, Hash: &hCommandExecution}
-var m_CommandExecutionIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_CommandExecutionIds_member}}
-var m_CommandExecutions = smithy.SchemaMembers{List: []*smithy.Schema{&s_CommandExecutions_member}}
-var mCommandType = smithy.SchemaMembers{List: []*smithy.Schema{&sCommandType_SHELL}}
-var mComputeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeConfiguration_vCpu, &sComputeConfiguration_memory, &sComputeConfiguration_disk, &sComputeConfiguration_machineType, &sComputeConfiguration_instanceType}}
-var mComputeType = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeType_BUILD_GENERAL1_SMALL, &sComputeType_BUILD_GENERAL1_MEDIUM, &sComputeType_BUILD_GENERAL1_LARGE, &sComputeType_BUILD_GENERAL1_XLARGE, &sComputeType_BUILD_GENERAL1_2XLARGE, &sComputeType_BUILD_LAMBDA_1GB, &sComputeType_BUILD_LAMBDA_2GB, &sComputeType_BUILD_LAMBDA_4GB, &sComputeType_BUILD_LAMBDA_8GB, &sComputeType_BUILD_LAMBDA_10GB, &sComputeType_ATTRIBUTE_BASED_COMPUTE, &sComputeType_CUSTOM_INSTANCE_TYPE}, Hash: &hComputeType}
-var m_ComputeTypesAllowed = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComputeTypesAllowed_member}}
-var mCredentialProviderType = smithy.SchemaMembers{List: []*smithy.Schema{&sCredentialProviderType_SECRETS_MANAGER}}
-var mDebugSession = smithy.SchemaMembers{List: []*smithy.Schema{&sDebugSession_sessionEnabled, &sDebugSession_sessionTarget}}
-var mDockerServer = smithy.SchemaMembers{List: []*smithy.Schema{&sDockerServer_computeType, &sDockerServer_securityGroupIds, &sDockerServer_status}}
-var mDockerServerStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDockerServerStatus_status, &sDockerServerStatus_message}}
-var mEnvironmentImage = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentImage_name, &sEnvironmentImage_description, &sEnvironmentImage_versions}}
-var m_EnvironmentImages = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentImages_member}}
-var mEnvironmentLanguage = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentLanguage_language, &sEnvironmentLanguage_images}}
-var m_EnvironmentLanguages = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentLanguages_member}}
-var mEnvironmentPlatform = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentPlatform_platform, &sEnvironmentPlatform_languages}}
-var m_EnvironmentPlatforms = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentPlatforms_member}}
-var mEnvironmentType = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentType_WINDOWS_CONTAINER, &sEnvironmentType_LINUX_CONTAINER, &sEnvironmentType_LINUX_GPU_CONTAINER, &sEnvironmentType_ARM_CONTAINER, &sEnvironmentType_WINDOWS_SERVER_2019_CONTAINER, &sEnvironmentType_WINDOWS_SERVER_2022_CONTAINER, &sEnvironmentType_LINUX_LAMBDA_CONTAINER, &sEnvironmentType_ARM_LAMBDA_CONTAINER, &sEnvironmentType_LINUX_EC2, &sEnvironmentType_ARM_EC2, &sEnvironmentType_WINDOWS_EC2, &sEnvironmentType_MAC_ARM}, Hash: &hEnvironmentType}
-var mEnvironmentVariable = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentVariable_name, &sEnvironmentVariable_value, &sEnvironmentVariable_type}}
-var m_EnvironmentVariables = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentVariables_member}}
-var mEnvironmentVariableType = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentVariableType_PLAINTEXT, &sEnvironmentVariableType_PARAMETER_STORE, &sEnvironmentVariableType_SECRETS_MANAGER}}
-var mExportedEnvironmentVariable = smithy.SchemaMembers{List: []*smithy.Schema{&sExportedEnvironmentVariable_name, &sExportedEnvironmentVariable_value}}
-var m_ExportedEnvironmentVariables = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExportedEnvironmentVariables_member}}
-var mFileSystemType = smithy.SchemaMembers{List: []*smithy.Schema{&sFileSystemType_EFS}}
-var m_FilterGroup = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterGroup_member}}
-var m_FilterGroups = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterGroups_member}}
-var mFleet = smithy.SchemaMembers{List: []*smithy.Schema{&sFleet_arn, &sFleet_name, &sFleet_id, &sFleet_created, &sFleet_lastModified, &sFleet_status, &sFleet_baseCapacity, &sFleet_environmentType, &sFleet_computeType, &sFleet_computeConfiguration, &sFleet_scalingConfiguration, &sFleet_overflowBehavior, &sFleet_vpcConfig, &sFleet_proxyConfiguration, &sFleet_imageId, &sFleet_fleetServiceRole, &sFleet_tags}, Hash: &hFleet}
-var m_FleetArns = smithy.SchemaMembers{List: []*smithy.Schema{&s_FleetArns_member}}
-var mFleetContextCode = smithy.SchemaMembers{List: []*smithy.Schema{&sFleetContextCode_CREATE_FAILED, &sFleetContextCode_UPDATE_FAILED, &sFleetContextCode_ACTION_REQUIRED, &sFleetContextCode_PENDING_DELETION, &sFleetContextCode_INSUFFICIENT_CAPACITY}}
-var m_FleetNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_FleetNames_member}}
-var mFleetOverflowBehavior = smithy.SchemaMembers{List: []*smithy.Schema{&sFleetOverflowBehavior_QUEUE, &sFleetOverflowBehavior_ON_DEMAND}}
-var mFleetProxyRule = smithy.SchemaMembers{List: []*smithy.Schema{&sFleetProxyRule_type, &sFleetProxyRule_effect, &sFleetProxyRule_entities}}
-var mFleetProxyRuleBehavior = smithy.SchemaMembers{List: []*smithy.Schema{&sFleetProxyRuleBehavior_ALLOW_ALL, &sFleetProxyRuleBehavior_DENY_ALL}}
-var mFleetProxyRuleEffectType = smithy.SchemaMembers{List: []*smithy.Schema{&sFleetProxyRuleEffectType_ALLOW, &sFleetProxyRuleEffectType_DENY}}
-var m_FleetProxyRuleEntities = smithy.SchemaMembers{List: []*smithy.Schema{&s_FleetProxyRuleEntities_member}}
-var m_FleetProxyRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_FleetProxyRules_member}}
-var mFleetProxyRuleType = smithy.SchemaMembers{List: []*smithy.Schema{&sFleetProxyRuleType_DOMAIN, &sFleetProxyRuleType_IP}}
-var m_Fleets = smithy.SchemaMembers{List: []*smithy.Schema{&s_Fleets_member}}
-var m_FleetsAllowed = smithy.SchemaMembers{List: []*smithy.Schema{&s_FleetsAllowed_member}}
-var mFleetScalingMetricType = smithy.SchemaMembers{List: []*smithy.Schema{&sFleetScalingMetricType_FLEET_UTILIZATION_RATE}}
-var mFleetScalingType = smithy.SchemaMembers{List: []*smithy.Schema{&sFleetScalingType_TARGET_TRACKING_SCALING}}
-var mFleetSortByType = smithy.SchemaMembers{List: []*smithy.Schema{&sFleetSortByType_NAME, &sFleetSortByType_CREATED_TIME, &sFleetSortByType_LAST_MODIFIED_TIME}}
-var mFleetStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sFleetStatus_statusCode, &sFleetStatus_context, &sFleetStatus_message}}
-var mFleetStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sFleetStatusCode_CREATING, &sFleetStatusCode_UPDATING, &sFleetStatusCode_ROTATING, &sFleetStatusCode_PENDING_DELETION, &sFleetStatusCode_DELETING, &sFleetStatusCode_CREATE_FAILED, &sFleetStatusCode_UPDATE_ROLLBACK_FAILED, &sFleetStatusCode_ACTIVE}}
-var mGitSubmodulesConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sGitSubmodulesConfig_fetchSubmodules}}
-var mHostKernel = smithy.SchemaMembers{List: []*smithy.Schema{&sHostKernel_LINUX_KERNEL_4, &sHostKernel_LINUX_KERNEL_6, &sHostKernel_LINUX_KERNEL_LATEST}}
-var m_Identifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_Identifiers_member}}
-var mImagePullCredentialsType = smithy.SchemaMembers{List: []*smithy.Schema{&sImagePullCredentialsType_CODEBUILD, &sImagePullCredentialsType_SERVICE_ROLE}}
-var m_ImageVersions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageVersions_member}}
-var mInvalidInputException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidInputException_message}}
-var mLanguageType = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguageType_JAVA, &sLanguageType_PYTHON, &sLanguageType_NODE_JS, &sLanguageType_RUBY, &sLanguageType_GOLANG, &sLanguageType_DOCKER, &sLanguageType_ANDROID, &sLanguageType_DOTNET, &sLanguageType_BASE, &sLanguageType_PHP}, Hash: &hLanguageType}
-var mLogsConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sLogsConfig_cloudWatchLogs, &sLogsConfig_s3Logs}}
-var mLogsConfigStatusType = smithy.SchemaMembers{List: []*smithy.Schema{&sLogsConfigStatusType_ENABLED, &sLogsConfigStatusType_DISABLED}}
-var mLogsLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sLogsLocation_groupName, &sLogsLocation_streamName, &sLogsLocation_deepLink, &sLogsLocation_s3DeepLink, &sLogsLocation_cloudWatchLogsArn, &sLogsLocation_s3LogsArn, &sLogsLocation_cloudWatchLogs, &sLogsLocation_s3Logs}}
-var mMachineType = smithy.SchemaMembers{List: []*smithy.Schema{&sMachineType_GENERAL, &sMachineType_NVME}}
-var mNetworkInterface = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkInterface_subnetId, &sNetworkInterface_networkInterfaceId}}
-var mOAuthProviderException = smithy.SchemaMembers{List: []*smithy.Schema{&sOAuthProviderException_message}}
-var mPhaseContext = smithy.SchemaMembers{List: []*smithy.Schema{&sPhaseContext_statusCode, &sPhaseContext_message}}
-var m_PhaseContexts = smithy.SchemaMembers{List: []*smithy.Schema{&s_PhaseContexts_member}}
-var mPlatformType = smithy.SchemaMembers{List: []*smithy.Schema{&sPlatformType_DEBIAN, &sPlatformType_AMAZON_LINUX, &sPlatformType_UBUNTU, &sPlatformType_WINDOWS_SERVER}}
-var mProject = smithy.SchemaMembers{List: []*smithy.Schema{&sProject_name, &sProject_arn, &sProject_description, &sProject_source, &sProject_secondarySources, &sProject_sourceVersion, &sProject_secondarySourceVersions, &sProject_artifacts, &sProject_secondaryArtifacts, &sProject_cache, &sProject_environment, &sProject_serviceRole, &sProject_timeoutInMinutes, &sProject_queuedTimeoutInMinutes, &sProject_encryptionKey, &sProject_tags, &sProject_created, &sProject_lastModified, &sProject_webhook, &sProject_vpcConfig, &sProject_badge, &sProject_logsConfig, &sProject_fileSystemLocations, &sProject_buildBatchConfig, &sProject_concurrentBuildLimit, &sProject_projectVisibility, &sProject_publicProjectAlias, &sProject_resourceAccessRole, &sProject_autoRetryLimit}, Hash: &hProject}
-var m_ProjectArns = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProjectArns_member}}
-var mProjectArtifacts = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectArtifacts_type, &sProjectArtifacts_location, &sProjectArtifacts_path, &sProjectArtifacts_namespaceType, &sProjectArtifacts_name, &sProjectArtifacts_packaging, &sProjectArtifacts_overrideArtifactName, &sProjectArtifacts_encryptionDisabled, &sProjectArtifacts_artifactIdentifier, &sProjectArtifacts_bucketOwnerAccess}, Hash: &hProjectArtifacts}
-var m_ProjectArtifactsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProjectArtifactsList_member}}
-var mProjectBadge = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectBadge_badgeEnabled, &sProjectBadge_badgeRequestUrl}}
-var mProjectBuildBatchConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectBuildBatchConfig_serviceRole, &sProjectBuildBatchConfig_combineArtifacts, &sProjectBuildBatchConfig_restrictions, &sProjectBuildBatchConfig_timeoutInMins, &sProjectBuildBatchConfig_batchReportMode}}
-var mProjectCache = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectCache_type, &sProjectCache_location, &sProjectCache_modes, &sProjectCache_cacheNamespace}}
-var m_ProjectCacheModes = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProjectCacheModes_member}}
-var mProjectEnvironment = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectEnvironment_type, &sProjectEnvironment_image, &sProjectEnvironment_computeType, &sProjectEnvironment_computeConfiguration, &sProjectEnvironment_fleet, &sProjectEnvironment_environmentVariables, &sProjectEnvironment_privilegedMode, &sProjectEnvironment_certificate, &sProjectEnvironment_registryCredential, &sProjectEnvironment_imagePullCredentialsType, &sProjectEnvironment_dockerServer, &sProjectEnvironment_hostKernel}, Hash: &hProjectEnvironment}
-var mProjectFileSystemLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectFileSystemLocation_type, &sProjectFileSystemLocation_location, &sProjectFileSystemLocation_mountPoint, &sProjectFileSystemLocation_identifier, &sProjectFileSystemLocation_mountOptions}}
-var m_ProjectFileSystemLocations = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProjectFileSystemLocations_member}}
-var mProjectFleet = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectFleet_fleetArn}}
-var m_ProjectNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProjectNames_member}}
-var m_Projects = smithy.SchemaMembers{List: []*smithy.Schema{&s_Projects_member}}
-var m_ProjectSecondarySourceVersions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProjectSecondarySourceVersions_member}}
-var mProjectSortByType = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectSortByType_NAME, &sProjectSortByType_CREATED_TIME, &sProjectSortByType_LAST_MODIFIED_TIME}}
-var mProjectSource = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectSource_type, &sProjectSource_location, &sProjectSource_gitCloneDepth, &sProjectSource_gitSubmodulesConfig, &sProjectSource_buildspec, &sProjectSource_auth, &sProjectSource_reportBuildStatus, &sProjectSource_buildStatusConfig, &sProjectSource_insecureSsl, &sProjectSource_sourceIdentifier}, Hash: &hProjectSource}
-var m_ProjectSources = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProjectSources_member}}
-var mProjectSourceVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectSourceVersion_sourceIdentifier, &sProjectSourceVersion_sourceVersion}}
-var mProjectVisibilityType = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectVisibilityType_PUBLIC_READ, &sProjectVisibilityType_PRIVATE}}
-var mProxyConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyConfiguration_defaultBehavior, &sProxyConfiguration_orderedProxyRules}}
-var mPullRequestBuildApproverRole = smithy.SchemaMembers{List: []*smithy.Schema{&sPullRequestBuildApproverRole_GITHUB_READ, &sPullRequestBuildApproverRole_GITHUB_TRIAGE, &sPullRequestBuildApproverRole_GITHUB_WRITE, &sPullRequestBuildApproverRole_GITHUB_MAINTAIN, &sPullRequestBuildApproverRole_GITHUB_ADMIN, &sPullRequestBuildApproverRole_GITLAB_GUEST, &sPullRequestBuildApproverRole_GITLAB_PLANNER, &sPullRequestBuildApproverRole_GITLAB_REPORTER, &sPullRequestBuildApproverRole_GITLAB_DEVELOPER, &sPullRequestBuildApproverRole_GITLAB_MAINTAINER, &sPullRequestBuildApproverRole_GITLAB_OWNER, &sPullRequestBuildApproverRole_BITBUCKET_READ, &sPullRequestBuildApproverRole_BITBUCKET_WRITE, &sPullRequestBuildApproverRole_BITBUCKET_ADMIN}, Hash: &hPullRequestBuildApproverRole}
-var m_PullRequestBuildApproverRoles = smithy.SchemaMembers{List: []*smithy.Schema{&s_PullRequestBuildApproverRoles_member}}
-var mPullRequestBuildCommentApproval = smithy.SchemaMembers{List: []*smithy.Schema{&sPullRequestBuildCommentApproval_DISABLED, &sPullRequestBuildCommentApproval_ALL_PULL_REQUESTS, &sPullRequestBuildCommentApproval_FORK_PULL_REQUESTS}}
-var mPullRequestBuildPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sPullRequestBuildPolicy_requiresCommentApproval, &sPullRequestBuildPolicy_approverRoles}}
-var mRegistryCredential = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistryCredential_credential, &sRegistryCredential_credentialProvider}}
-var mReport = smithy.SchemaMembers{List: []*smithy.Schema{&sReport_arn, &sReport_type, &sReport_name, &sReport_reportGroupArn, &sReport_executionId, &sReport_status, &sReport_created, &sReport_expired, &sReport_exportConfig, &sReport_truncated, &sReport_testSummary, &sReport_codeCoverageSummary}, Hash: &hReport}
-var m_ReportArns = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReportArns_member}}
-var mReportCodeCoverageSortByType = smithy.SchemaMembers{List: []*smithy.Schema{&sReportCodeCoverageSortByType_LINE_COVERAGE_PERCENTAGE, &sReportCodeCoverageSortByType_FILE_PATH}}
-var mReportExportConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sReportExportConfig_exportConfigType, &sReportExportConfig_s3Destination}}
-var mReportExportConfigType = smithy.SchemaMembers{List: []*smithy.Schema{&sReportExportConfigType_S3, &sReportExportConfigType_NO_EXPORT}}
-var mReportFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sReportFilter_status}}
-var mReportGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sReportGroup_arn, &sReportGroup_name, &sReportGroup_type, &sReportGroup_exportConfig, &sReportGroup_created, &sReportGroup_lastModified, &sReportGroup_tags, &sReportGroup_status}}
-var m_ReportGroupArns = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReportGroupArns_member}}
-var m_ReportGroups = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReportGroups_member}}
-var mReportGroupSortByType = smithy.SchemaMembers{List: []*smithy.Schema{&sReportGroupSortByType_NAME, &sReportGroupSortByType_CREATED_TIME, &sReportGroupSortByType_LAST_MODIFIED_TIME}}
-var mReportGroupStatusType = smithy.SchemaMembers{List: []*smithy.Schema{&sReportGroupStatusType_ACTIVE, &sReportGroupStatusType_DELETING}}
-var mReportGroupTrendFieldType = smithy.SchemaMembers{List: []*smithy.Schema{&sReportGroupTrendFieldType_PASS_RATE, &sReportGroupTrendFieldType_DURATION, &sReportGroupTrendFieldType_TOTAL, &sReportGroupTrendFieldType_LINE_COVERAGE, &sReportGroupTrendFieldType_LINES_COVERED, &sReportGroupTrendFieldType_LINES_MISSED, &sReportGroupTrendFieldType_BRANCH_COVERAGE, &sReportGroupTrendFieldType_BRANCHES_COVERED, &sReportGroupTrendFieldType_BRANCHES_MISSED}, Hash: &hReportGroupTrendFieldType}
-var m_ReportGroupTrendRawDataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReportGroupTrendRawDataList_member}}
-var mReportGroupTrendStats = smithy.SchemaMembers{List: []*smithy.Schema{&sReportGroupTrendStats_average, &sReportGroupTrendStats_max, &sReportGroupTrendStats_min}}
-var mReportPackagingType = smithy.SchemaMembers{List: []*smithy.Schema{&sReportPackagingType_ZIP, &sReportPackagingType_NONE}}
-var m_Reports = smithy.SchemaMembers{List: []*smithy.Schema{&s_Reports_member}}
-var m_ReportStatusCounts = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReportStatusCounts_key, &s_ReportStatusCounts_value}}
-var mReportStatusType = smithy.SchemaMembers{List: []*smithy.Schema{&sReportStatusType_GENERATING, &sReportStatusType_SUCCEEDED, &sReportStatusType_FAILED, &sReportStatusType_INCOMPLETE, &sReportStatusType_DELETING}}
-var mReportType = smithy.SchemaMembers{List: []*smithy.Schema{&sReportType_TEST, &sReportType_CODE_COVERAGE}}
-var mReportWithRawData = smithy.SchemaMembers{List: []*smithy.Schema{&sReportWithRawData_reportArn, &sReportWithRawData_data}}
-var mResolvedArtifact = smithy.SchemaMembers{List: []*smithy.Schema{&sResolvedArtifact_type, &sResolvedArtifact_location, &sResolvedArtifact_identifier}}
-var m_ResolvedSecondaryArtifacts = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResolvedSecondaryArtifacts_member}}
-var mResourceAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceAlreadyExistsException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mRetryBuildBatchType = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryBuildBatchType_RETRY_ALL_BUILDS, &sRetryBuildBatchType_RETRY_FAILED_BUILDS}}
-var mS3LogsConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sS3LogsConfig_status, &sS3LogsConfig_location, &sS3LogsConfig_encryptionDisabled, &sS3LogsConfig_bucketOwnerAccess}}
-var mS3ReportExportConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sS3ReportExportConfig_bucket, &sS3ReportExportConfig_bucketOwner, &sS3ReportExportConfig_path, &sS3ReportExportConfig_packaging, &sS3ReportExportConfig_encryptionKey, &sS3ReportExportConfig_encryptionDisabled}}
-var mSandbox = smithy.SchemaMembers{List: []*smithy.Schema{&sSandbox_id, &sSandbox_arn, &sSandbox_projectName, &sSandbox_requestTime, &sSandbox_startTime, &sSandbox_endTime, &sSandbox_status, &sSandbox_source, &sSandbox_sourceVersion, &sSandbox_secondarySources, &sSandbox_secondarySourceVersions, &sSandbox_environment, &sSandbox_fileSystemLocations, &sSandbox_timeoutInMinutes, &sSandbox_queuedTimeoutInMinutes, &sSandbox_vpcConfig, &sSandbox_logConfig, &sSandbox_encryptionKey, &sSandbox_serviceRole, &sSandbox_currentSession}, Hash: &hSandbox}
-var m_Sandboxes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Sandboxes_member}}
-var m_SandboxIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SandboxIds_member}}
-var mSandboxSession = smithy.SchemaMembers{List: []*smithy.Schema{&sSandboxSession_id, &sSandboxSession_status, &sSandboxSession_startTime, &sSandboxSession_endTime, &sSandboxSession_currentPhase, &sSandboxSession_phases, &sSandboxSession_resolvedSourceVersion, &sSandboxSession_logs, &sSandboxSession_networkInterface}, Hash: &hSandboxSession}
-var mSandboxSessionPhase = smithy.SchemaMembers{List: []*smithy.Schema{&sSandboxSessionPhase_phaseType, &sSandboxSessionPhase_phaseStatus, &sSandboxSessionPhase_startTime, &sSandboxSessionPhase_endTime, &sSandboxSessionPhase_durationInSeconds, &sSandboxSessionPhase_contexts}}
-var m_SandboxSessionPhases = smithy.SchemaMembers{List: []*smithy.Schema{&s_SandboxSessionPhases_member}}
-var mScalingConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingConfigurationInput_scalingType, &sScalingConfigurationInput_targetTrackingScalingConfigs, &sScalingConfigurationInput_maxCapacity}}
-var mScalingConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingConfigurationOutput_scalingType, &sScalingConfigurationOutput_targetTrackingScalingConfigs, &sScalingConfigurationOutput_maxCapacity, &sScalingConfigurationOutput_desiredCapacity}}
-var mScopeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sScopeConfiguration_name, &sScopeConfiguration_domain, &sScopeConfiguration_scope}}
-var m_SecurityGroupIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupIds_member}}
-var mServerType = smithy.SchemaMembers{List: []*smithy.Schema{&sServerType_GITHUB, &sServerType_BITBUCKET, &sServerType_GITHUB_ENTERPRISE, &sServerType_GITLAB, &sServerType_GITLAB_SELF_MANAGED}}
-var mSharedResourceSortByType = smithy.SchemaMembers{List: []*smithy.Schema{&sSharedResourceSortByType_ARN, &sSharedResourceSortByType_MODIFIED_TIME}}
-var mSortOrderType = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrderType_ASCENDING, &sSortOrderType_DESCENDING}}
-var mSourceAuth = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceAuth_type, &sSourceAuth_resource}}
-var mSourceAuthType = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceAuthType_OAUTH, &sSourceAuthType_CODECONNECTIONS, &sSourceAuthType_SECRETS_MANAGER}}
-var mSourceCredentialsInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceCredentialsInfo_arn, &sSourceCredentialsInfo_serverType, &sSourceCredentialsInfo_authType, &sSourceCredentialsInfo_resource}}
-var m_SourceCredentialsInfos = smithy.SchemaMembers{List: []*smithy.Schema{&s_SourceCredentialsInfos_member}}
-var mSourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceType_CODECOMMIT, &sSourceType_CODEPIPELINE, &sSourceType_GITHUB, &sSourceType_GITLAB, &sSourceType_GITLAB_SELF_MANAGED, &sSourceType_S3, &sSourceType_BITBUCKET, &sSourceType_GITHUB_ENTERPRISE, &sSourceType_NO_SOURCE}, Hash: &hSourceType}
-var mSSMSession = smithy.SchemaMembers{List: []*smithy.Schema{&sSSMSession_sessionId, &sSSMSession_tokenValue, &sSSMSession_streamUrl}}
-var mStatusType = smithy.SchemaMembers{List: []*smithy.Schema{&sStatusType_SUCCEEDED, &sStatusType_FAILED, &sStatusType_FAULT, &sStatusType_TIMED_OUT, &sStatusType_IN_PROGRESS, &sStatusType_STOPPED}}
-var m_Subnets = smithy.SchemaMembers{List: []*smithy.Schema{&s_Subnets_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTargetTrackingScalingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetTrackingScalingConfiguration_metricType, &sTargetTrackingScalingConfiguration_targetValue}}
-var m_TargetTrackingScalingConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetTrackingScalingConfigurations_member}}
-var mTestCase = smithy.SchemaMembers{List: []*smithy.Schema{&sTestCase_reportArn, &sTestCase_testRawDataPath, &sTestCase_prefix, &sTestCase_name, &sTestCase_status, &sTestCase_durationInNanoSeconds, &sTestCase_message, &sTestCase_expired, &sTestCase_testSuiteName}, Hash: &hTestCase}
-var mTestCaseFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sTestCaseFilter_status, &sTestCaseFilter_keyword}}
-var m_TestCases = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestCases_member}}
-var mTestReportSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTestReportSummary_total, &sTestReportSummary_statusCounts, &sTestReportSummary_durationInNanoSeconds}}
-var mVpcConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcConfig_vpcId, &sVpcConfig_subnets, &sVpcConfig_securityGroupIds}}
-var mWebhook = smithy.SchemaMembers{List: []*smithy.Schema{&sWebhook_url, &sWebhook_payloadUrl, &sWebhook_secret, &sWebhook_branchFilter, &sWebhook_filterGroups, &sWebhook_buildType, &sWebhook_manualCreation, &sWebhook_lastModifiedSecret, &sWebhook_scopeConfiguration, &sWebhook_status, &sWebhook_statusMessage, &sWebhook_pullRequestBuildPolicy}, Hash: &hWebhook}
-var mWebhookBuildType = smithy.SchemaMembers{List: []*smithy.Schema{&sWebhookBuildType_BUILD, &sWebhookBuildType_BUILD_BATCH, &sWebhookBuildType_RUNNER_BUILDKITE_BUILD}}
-var mWebhookFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sWebhookFilter_type, &sWebhookFilter_pattern, &sWebhookFilter_excludeMatchedPattern}}
-var mWebhookFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sWebhookFilterType_EVENT, &sWebhookFilterType_BASE_REF, &sWebhookFilterType_HEAD_REF, &sWebhookFilterType_ACTOR_ACCOUNT_ID, &sWebhookFilterType_FILE_PATH, &sWebhookFilterType_COMMIT_MESSAGE, &sWebhookFilterType_WORKFLOW_NAME, &sWebhookFilterType_TAG_NAME, &sWebhookFilterType_RELEASE_NAME, &sWebhookFilterType_REPOSITORY_NAME, &sWebhookFilterType_ORGANIZATION_NAME}, Hash: &hWebhookFilterType}
-var mWebhookScopeType = smithy.SchemaMembers{List: []*smithy.Schema{&sWebhookScopeType_GITHUB_ORGANIZATION, &sWebhookScopeType_GITHUB_GLOBAL, &sWebhookScopeType_GITLAB_GROUP}}
-var mWebhookStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sWebhookStatus_CREATING, &sWebhookStatus_CREATE_FAILED, &sWebhookStatus_ACTIVE, &sWebhookStatus_DELETING}}
-var mBatchDeleteBuildsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteBuildsInput_ids}}
-var mBatchDeleteBuildsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteBuildsOutput_buildsDeleted, &sBatchDeleteBuildsOutput_buildsNotDeleted}}
-var mBatchGetBuildBatchesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetBuildBatchesInput_ids}}
-var mBatchGetBuildBatchesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetBuildBatchesOutput_buildBatches, &sBatchGetBuildBatchesOutput_buildBatchesNotFound}}
-var mBatchGetBuildsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetBuildsInput_ids}}
-var mBatchGetBuildsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetBuildsOutput_builds, &sBatchGetBuildsOutput_buildsNotFound}}
-var mBatchGetCommandExecutionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetCommandExecutionsInput_sandboxId, &sBatchGetCommandExecutionsInput_commandExecutionIds}}
-var mBatchGetCommandExecutionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetCommandExecutionsOutput_commandExecutions, &sBatchGetCommandExecutionsOutput_commandExecutionsNotFound}}
-var mBatchGetFleetsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetFleetsInput_names}}
-var mBatchGetFleetsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetFleetsOutput_fleets, &sBatchGetFleetsOutput_fleetsNotFound}}
-var mBatchGetProjectsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetProjectsInput_names}}
-var mBatchGetProjectsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetProjectsOutput_projects, &sBatchGetProjectsOutput_projectsNotFound}}
-var mBatchGetReportGroupsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetReportGroupsInput_reportGroupArns}}
-var mBatchGetReportGroupsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetReportGroupsOutput_reportGroups, &sBatchGetReportGroupsOutput_reportGroupsNotFound}}
-var mBatchGetReportsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetReportsInput_reportArns}}
-var mBatchGetReportsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetReportsOutput_reports, &sBatchGetReportsOutput_reportsNotFound}}
-var mBatchGetSandboxesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetSandboxesInput_ids}}
-var mBatchGetSandboxesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetSandboxesOutput_sandboxes, &sBatchGetSandboxesOutput_sandboxesNotFound}}
-var mCreateFleetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFleetInput_name, &sCreateFleetInput_baseCapacity, &sCreateFleetInput_environmentType, &sCreateFleetInput_computeType, &sCreateFleetInput_computeConfiguration, &sCreateFleetInput_scalingConfiguration, &sCreateFleetInput_overflowBehavior, &sCreateFleetInput_vpcConfig, &sCreateFleetInput_proxyConfiguration, &sCreateFleetInput_imageId, &sCreateFleetInput_fleetServiceRole, &sCreateFleetInput_tags}, Hash: &hCreateFleetInput}
-var mCreateFleetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFleetOutput_fleet}}
-var mCreateProjectInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProjectInput_name, &sCreateProjectInput_description, &sCreateProjectInput_source, &sCreateProjectInput_secondarySources, &sCreateProjectInput_sourceVersion, &sCreateProjectInput_secondarySourceVersions, &sCreateProjectInput_artifacts, &sCreateProjectInput_secondaryArtifacts, &sCreateProjectInput_cache, &sCreateProjectInput_environment, &sCreateProjectInput_serviceRole, &sCreateProjectInput_timeoutInMinutes, &sCreateProjectInput_queuedTimeoutInMinutes, &sCreateProjectInput_encryptionKey, &sCreateProjectInput_tags, &sCreateProjectInput_vpcConfig, &sCreateProjectInput_badgeEnabled, &sCreateProjectInput_logsConfig, &sCreateProjectInput_fileSystemLocations, &sCreateProjectInput_buildBatchConfig, &sCreateProjectInput_concurrentBuildLimit, &sCreateProjectInput_autoRetryLimit}, Hash: &hCreateProjectInput}
-var mCreateProjectOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProjectOutput_project}}
-var mCreateReportGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateReportGroupInput_name, &sCreateReportGroupInput_type, &sCreateReportGroupInput_exportConfig, &sCreateReportGroupInput_tags}}
-var mCreateReportGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateReportGroupOutput_reportGroup}}
-var mCreateWebhookInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebhookInput_projectName, &sCreateWebhookInput_branchFilter, &sCreateWebhookInput_filterGroups, &sCreateWebhookInput_buildType, &sCreateWebhookInput_manualCreation, &sCreateWebhookInput_scopeConfiguration, &sCreateWebhookInput_pullRequestBuildPolicy}}
-var mCreateWebhookOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebhookOutput_webhook}}
-var mDeleteBuildBatchInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBuildBatchInput_id}}
-var mDeleteBuildBatchOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBuildBatchOutput_statusCode, &sDeleteBuildBatchOutput_buildsDeleted, &sDeleteBuildBatchOutput_buildsNotDeleted}}
-var mDeleteFleetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFleetInput_arn}}
-var mDeleteProjectInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProjectInput_name}}
-var mDeleteReportGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteReportGroupInput_arn, &sDeleteReportGroupInput_deleteReports}}
-var mDeleteReportInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteReportInput_arn}}
-var mDeleteResourcePolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourcePolicyInput_resourceArn}}
-var mDeleteSourceCredentialsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSourceCredentialsInput_arn}}
-var mDeleteSourceCredentialsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSourceCredentialsOutput_arn}}
-var mDeleteWebhookInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWebhookInput_projectName}}
-var mDescribeCodeCoveragesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCodeCoveragesInput_reportArn, &sDescribeCodeCoveragesInput_nextToken, &sDescribeCodeCoveragesInput_maxResults, &sDescribeCodeCoveragesInput_sortOrder, &sDescribeCodeCoveragesInput_sortBy, &sDescribeCodeCoveragesInput_minLineCoveragePercentage, &sDescribeCodeCoveragesInput_maxLineCoveragePercentage}}
-var mDescribeCodeCoveragesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCodeCoveragesOutput_nextToken, &sDescribeCodeCoveragesOutput_codeCoverages}}
-var mDescribeTestCasesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTestCasesInput_reportArn, &sDescribeTestCasesInput_nextToken, &sDescribeTestCasesInput_maxResults, &sDescribeTestCasesInput_filter}}
-var mDescribeTestCasesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTestCasesOutput_nextToken, &sDescribeTestCasesOutput_testCases}}
-var mGetReportGroupTrendInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReportGroupTrendInput_reportGroupArn, &sGetReportGroupTrendInput_numOfReports, &sGetReportGroupTrendInput_trendField}}
-var mGetReportGroupTrendOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReportGroupTrendOutput_stats, &sGetReportGroupTrendOutput_rawData}}
-var mGetResourcePolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyInput_resourceArn}}
-var mGetResourcePolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyOutput_policy}}
-var mImportSourceCredentialsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sImportSourceCredentialsInput_username, &sImportSourceCredentialsInput_token, &sImportSourceCredentialsInput_serverType, &sImportSourceCredentialsInput_authType, &sImportSourceCredentialsInput_shouldOverwrite}}
-var mImportSourceCredentialsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sImportSourceCredentialsOutput_arn}}
-var mInvalidateProjectCacheInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidateProjectCacheInput_projectName}}
-var mListBuildBatchesForProjectInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBuildBatchesForProjectInput_projectName, &sListBuildBatchesForProjectInput_filter, &sListBuildBatchesForProjectInput_maxResults, &sListBuildBatchesForProjectInput_sortOrder, &sListBuildBatchesForProjectInput_nextToken}}
-var mListBuildBatchesForProjectOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBuildBatchesForProjectOutput_ids, &sListBuildBatchesForProjectOutput_nextToken}}
-var mListBuildBatchesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBuildBatchesInput_filter, &sListBuildBatchesInput_maxResults, &sListBuildBatchesInput_sortOrder, &sListBuildBatchesInput_nextToken}}
-var mListBuildBatchesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBuildBatchesOutput_ids, &sListBuildBatchesOutput_nextToken}}
-var mListBuildsForProjectInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBuildsForProjectInput_projectName, &sListBuildsForProjectInput_sortOrder, &sListBuildsForProjectInput_nextToken}}
-var mListBuildsForProjectOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBuildsForProjectOutput_ids, &sListBuildsForProjectOutput_nextToken}}
-var mListBuildsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBuildsInput_sortOrder, &sListBuildsInput_nextToken}}
-var mListBuildsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBuildsOutput_ids, &sListBuildsOutput_nextToken}}
-var mListCommandExecutionsForSandboxInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListCommandExecutionsForSandboxInput_sandboxId, &sListCommandExecutionsForSandboxInput_maxResults, &sListCommandExecutionsForSandboxInput_sortOrder, &sListCommandExecutionsForSandboxInput_nextToken}}
-var mListCommandExecutionsForSandboxOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListCommandExecutionsForSandboxOutput_commandExecutions, &sListCommandExecutionsForSandboxOutput_nextToken}}
-var mListCuratedEnvironmentImagesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListCuratedEnvironmentImagesOutput_platforms}}
-var mListFleetsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListFleetsInput_nextToken, &sListFleetsInput_maxResults, &sListFleetsInput_sortOrder, &sListFleetsInput_sortBy}}
-var mListFleetsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListFleetsOutput_nextToken, &sListFleetsOutput_fleets}}
-var mListProjectsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListProjectsInput_sortBy, &sListProjectsInput_sortOrder, &sListProjectsInput_nextToken}}
-var mListProjectsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListProjectsOutput_nextToken, &sListProjectsOutput_projects}}
-var mListReportGroupsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListReportGroupsInput_sortOrder, &sListReportGroupsInput_sortBy, &sListReportGroupsInput_nextToken, &sListReportGroupsInput_maxResults}}
-var mListReportGroupsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListReportGroupsOutput_nextToken, &sListReportGroupsOutput_reportGroups}}
-var mListReportsForReportGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListReportsForReportGroupInput_reportGroupArn, &sListReportsForReportGroupInput_nextToken, &sListReportsForReportGroupInput_sortOrder, &sListReportsForReportGroupInput_maxResults, &sListReportsForReportGroupInput_filter}}
-var mListReportsForReportGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListReportsForReportGroupOutput_nextToken, &sListReportsForReportGroupOutput_reports}}
-var mListReportsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListReportsInput_sortOrder, &sListReportsInput_nextToken, &sListReportsInput_maxResults, &sListReportsInput_filter}}
-var mListReportsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListReportsOutput_nextToken, &sListReportsOutput_reports}}
-var mListSandboxesForProjectInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSandboxesForProjectInput_projectName, &sListSandboxesForProjectInput_maxResults, &sListSandboxesForProjectInput_sortOrder, &sListSandboxesForProjectInput_nextToken}}
-var mListSandboxesForProjectOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSandboxesForProjectOutput_ids, &sListSandboxesForProjectOutput_nextToken}}
-var mListSandboxesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSandboxesInput_maxResults, &sListSandboxesInput_sortOrder, &sListSandboxesInput_nextToken}}
-var mListSandboxesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSandboxesOutput_ids, &sListSandboxesOutput_nextToken}}
-var mListSharedProjectsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSharedProjectsInput_sortBy, &sListSharedProjectsInput_sortOrder, &sListSharedProjectsInput_maxResults, &sListSharedProjectsInput_nextToken}}
-var mListSharedProjectsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSharedProjectsOutput_nextToken, &sListSharedProjectsOutput_projects}}
-var mListSharedReportGroupsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSharedReportGroupsInput_sortOrder, &sListSharedReportGroupsInput_sortBy, &sListSharedReportGroupsInput_nextToken, &sListSharedReportGroupsInput_maxResults}}
-var mListSharedReportGroupsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSharedReportGroupsOutput_nextToken, &sListSharedReportGroupsOutput_reportGroups}}
-var mListSourceCredentialsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSourceCredentialsOutput_sourceCredentialsInfos}}
-var mPutResourcePolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyInput_policy, &sPutResourcePolicyInput_resourceArn}}
-var mPutResourcePolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyOutput_resourceArn}}
-var mRetryBuildBatchInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryBuildBatchInput_id, &sRetryBuildBatchInput_idempotencyToken, &sRetryBuildBatchInput_retryType}}
-var mRetryBuildBatchOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryBuildBatchOutput_buildBatch}}
-var mRetryBuildInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryBuildInput_id, &sRetryBuildInput_idempotencyToken}}
-var mRetryBuildOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryBuildOutput_build}}
-var mStartBuildBatchInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartBuildBatchInput_projectName, &sStartBuildBatchInput_secondarySourcesOverride, &sStartBuildBatchInput_secondarySourcesVersionOverride, &sStartBuildBatchInput_sourceVersion, &sStartBuildBatchInput_artifactsOverride, &sStartBuildBatchInput_secondaryArtifactsOverride, &sStartBuildBatchInput_environmentVariablesOverride, &sStartBuildBatchInput_sourceTypeOverride, &sStartBuildBatchInput_sourceLocationOverride, &sStartBuildBatchInput_sourceAuthOverride, &sStartBuildBatchInput_gitCloneDepthOverride, &sStartBuildBatchInput_gitSubmodulesConfigOverride, &sStartBuildBatchInput_buildspecOverride, &sStartBuildBatchInput_insecureSslOverride, &sStartBuildBatchInput_reportBuildBatchStatusOverride, &sStartBuildBatchInput_environmentTypeOverride, &sStartBuildBatchInput_imageOverride, &sStartBuildBatchInput_computeTypeOverride, &sStartBuildBatchInput_certificateOverride, &sStartBuildBatchInput_cacheOverride, &sStartBuildBatchInput_serviceRoleOverride, &sStartBuildBatchInput_privilegedModeOverride, &sStartBuildBatchInput_buildTimeoutInMinutesOverride, &sStartBuildBatchInput_queuedTimeoutInMinutesOverride, &sStartBuildBatchInput_encryptionKeyOverride, &sStartBuildBatchInput_idempotencyToken, &sStartBuildBatchInput_logsConfigOverride, &sStartBuildBatchInput_registryCredentialOverride, &sStartBuildBatchInput_imagePullCredentialsTypeOverride, &sStartBuildBatchInput_buildBatchConfigOverride, &sStartBuildBatchInput_debugSessionEnabled}, Hash: &hStartBuildBatchInput}
-var mStartBuildBatchOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartBuildBatchOutput_buildBatch}}
-var mStartBuildInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartBuildInput_projectName, &sStartBuildInput_secondarySourcesOverride, &sStartBuildInput_secondarySourcesVersionOverride, &sStartBuildInput_sourceVersion, &sStartBuildInput_artifactsOverride, &sStartBuildInput_secondaryArtifactsOverride, &sStartBuildInput_environmentVariablesOverride, &sStartBuildInput_sourceTypeOverride, &sStartBuildInput_sourceLocationOverride, &sStartBuildInput_sourceAuthOverride, &sStartBuildInput_gitCloneDepthOverride, &sStartBuildInput_gitSubmodulesConfigOverride, &sStartBuildInput_buildspecOverride, &sStartBuildInput_insecureSslOverride, &sStartBuildInput_reportBuildStatusOverride, &sStartBuildInput_buildStatusConfigOverride, &sStartBuildInput_environmentTypeOverride, &sStartBuildInput_imageOverride, &sStartBuildInput_computeTypeOverride, &sStartBuildInput_certificateOverride, &sStartBuildInput_cacheOverride, &sStartBuildInput_serviceRoleOverride, &sStartBuildInput_privilegedModeOverride, &sStartBuildInput_timeoutInMinutesOverride, &sStartBuildInput_queuedTimeoutInMinutesOverride, &sStartBuildInput_encryptionKeyOverride, &sStartBuildInput_idempotencyToken, &sStartBuildInput_logsConfigOverride, &sStartBuildInput_registryCredentialOverride, &sStartBuildInput_imagePullCredentialsTypeOverride, &sStartBuildInput_debugSessionEnabled, &sStartBuildInput_fleetOverride, &sStartBuildInput_autoRetryLimitOverride, &sStartBuildInput_hostKernelOverride}, Hash: &hStartBuildInput}
-var mStartBuildOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartBuildOutput_build}}
-var mStartCommandExecutionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCommandExecutionInput_sandboxId, &sStartCommandExecutionInput_command, &sStartCommandExecutionInput_type}}
-var mStartCommandExecutionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCommandExecutionOutput_commandExecution}}
-var mStartSandboxConnectionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSandboxConnectionInput_sandboxId}}
-var mStartSandboxConnectionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSandboxConnectionOutput_ssmSession}}
-var mStartSandboxInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSandboxInput_projectName, &sStartSandboxInput_idempotencyToken}}
-var mStartSandboxOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSandboxOutput_sandbox}}
-var mStopBuildBatchInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopBuildBatchInput_id}}
-var mStopBuildBatchOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopBuildBatchOutput_buildBatch}}
-var mStopBuildInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopBuildInput_id}}
-var mStopBuildOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopBuildOutput_build}}
-var mStopSandboxInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopSandboxInput_id}}
-var mStopSandboxOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopSandboxOutput_sandbox}}
-var mUpdateFleetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFleetInput_arn, &sUpdateFleetInput_baseCapacity, &sUpdateFleetInput_environmentType, &sUpdateFleetInput_computeType, &sUpdateFleetInput_computeConfiguration, &sUpdateFleetInput_scalingConfiguration, &sUpdateFleetInput_overflowBehavior, &sUpdateFleetInput_vpcConfig, &sUpdateFleetInput_proxyConfiguration, &sUpdateFleetInput_imageId, &sUpdateFleetInput_fleetServiceRole, &sUpdateFleetInput_tags}, Hash: &hUpdateFleetInput}
-var mUpdateFleetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFleetOutput_fleet}}
-var mUpdateProjectInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProjectInput_name, &sUpdateProjectInput_description, &sUpdateProjectInput_source, &sUpdateProjectInput_secondarySources, &sUpdateProjectInput_sourceVersion, &sUpdateProjectInput_secondarySourceVersions, &sUpdateProjectInput_artifacts, &sUpdateProjectInput_secondaryArtifacts, &sUpdateProjectInput_cache, &sUpdateProjectInput_environment, &sUpdateProjectInput_serviceRole, &sUpdateProjectInput_timeoutInMinutes, &sUpdateProjectInput_queuedTimeoutInMinutes, &sUpdateProjectInput_encryptionKey, &sUpdateProjectInput_tags, &sUpdateProjectInput_vpcConfig, &sUpdateProjectInput_badgeEnabled, &sUpdateProjectInput_logsConfig, &sUpdateProjectInput_fileSystemLocations, &sUpdateProjectInput_buildBatchConfig, &sUpdateProjectInput_concurrentBuildLimit, &sUpdateProjectInput_autoRetryLimit}, Hash: &hUpdateProjectInput}
-var mUpdateProjectOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProjectOutput_project}}
-var mUpdateProjectVisibilityInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProjectVisibilityInput_projectArn, &sUpdateProjectVisibilityInput_projectVisibility, &sUpdateProjectVisibilityInput_resourceAccessRole}}
-var mUpdateProjectVisibilityOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProjectVisibilityOutput_projectArn, &sUpdateProjectVisibilityOutput_publicProjectAlias, &sUpdateProjectVisibilityOutput_projectVisibility}}
-var mUpdateReportGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateReportGroupInput_arn, &sUpdateReportGroupInput_exportConfig, &sUpdateReportGroupInput_tags}}
-var mUpdateReportGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateReportGroupOutput_reportGroup}}
-var mUpdateWebhookInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWebhookInput_projectName, &sUpdateWebhookInput_branchFilter, &sUpdateWebhookInput_rotateSecret, &sUpdateWebhookInput_filterGroups, &sUpdateWebhookInput_buildType, &sUpdateWebhookInput_pullRequestBuildPolicy}}
-var mUpdateWebhookOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWebhookOutput_webhook}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hBuild = smithy.MemberHash{Seed: 167, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eqKDZ,
+	eB2m2,
+	eWCVY,
+	e4892,
+	eMiuG,
+	eornw,
+	e1saW,
+	eTe6r,
+	eNLb2,
+	eFrOj,
+	ec0Tj,
+	eAX8r,
+	etKkP,
+	e4Cp7,
+	eGvjJ,
+	eMyUI,
+	eugL1,
+	eZFTk,
+	e3kzo,
+	edxfg,
+	eVzUv,
+	eRAEi,
+	e4puB,
+	eWPz4,
+	ebnaL,
+	eSqqQ,
+	eH6h6,
+	e5GeU,
+	erKk8,
+	e3tqe,
+	eJXuE,
+	eUh20,
+	eYrs6,
+	eJAa1,
+	e0zve,
+	eedso,
+	eUwSn,
+	eG0jc,
+	edd3F,
+	e4EQZ,
+	epATh,
+	e0JvC,
+	ejEot,
+	eoTjO,
+	eUxkW,
+	e0nS7,
+	eqWHj,
+	ea1eP,
+	evdSy,
+	eMkUr,
+	ejRcP,
+	eSuWc,
+	eoOUP,
+	eYu9v,
+	exUwW,
+	eXfB7,
+	ePeJq,
+	e4xF3,
+	e5DCM,
+	eG6eC,
+	egqCM, e1jFs,
+	e2gUR, eON58,
+	evObT, emElg, eCD5f,
+	eOYm1, eqJBI, e70f9,
+	eZ6au, ef5tz, ey4bP, e3gpk,
+	eoJTG, ec7VJ, eldxi, eXQyp, eZdjL, eP04g,
+	eDIVG, eXBpy, ekwYC, eOSWM, eZLIi,
+	elfH6, eS7zE, egszp,
+	ek7BQ, eCscl, eXEQF, esO7e,
+	eQ92R,
+	eEGeW, ejdgI, eHQbc, eQh47,
+	e85oR, eX0c1, e3IdD, eMwwx, enT80, ewmkP, erwyQ, eooi9, eFYWz, eyhsr, e4aSp, eFuV9, etxdO, enrgV, eSTeX, em0zu, eDh0D, exQTZ, ewBbR, e4lee, eNROl, e4bv9, eO4in, eeWIg, eQAdP, eUfLS, epJ88, eqKdL, eqVZf, eRv0u, efRP4, e3oGz, e7Jyu, eiW8K,
+	eev2F, egWFx, eOjBI, eOiaD, ee4IL, ekoOs, eFCBo, e4LCN,
+	ehuAb, e1AkB,
+	eelPN, eyBBo, e0Aar, ep9zD, e5TEq, efGyu, eQS4N, eRhKD, eQN0L, edDfK, eR30h, e681S, eWaFP, eDnIG, eOqqE, eMl4L, eqGiy, eAdxZ, egkYM, eaPg4, ehcMo, eO8CC, ed6MO, exKMb, eW6KM, eSZCI, eGOvq, eeNyA, exQao, eq3x6, eFK4S, eCrJU,
+	edS2l, e6t65,
+	e6Hn9, exF4x,
+	en76V, e0Och,
+	eb52F, e83NN, eniHu, euYDR, eK2Bf, eBgnb, eVeej,
+	eOOaR, epXeM,
+	eiOTC, eiydx, eWgVX, eqDVi, emC4o, eTSFK, ei3GK, eDjI6,
+	ewel0, egmqV, e06DI, epLG1, eN9ES, evkEs,
+	eAnwQ, exU91,
+	eIQKv, ehZDz,
+	ezcE3, eoPCd, eD3sX,
+	eE7qc, eGyDj, e4C8x, es9IL, eXlZf, eQLrL, eR7cx,
+	eIhg9, e0P6N,
+	e8Be7, ekc9L, eOWQT, e8H5M, eQkU9, eUUC3, eYCPP, eb5DF, ejOV5, eAlzU, e6cXV, eMEGu,
+	e7iFx, e8Svg,
+	e0zIW, e4zbU,
+	eno4I, egUxK,
+	eBmUs, e41qM, eiGlJ,
+	eoXGZ, e1VoV,
+	eBDMn, e0oAY, ezEuV, epNvL, eFiet, eWne6,
+	eLPz4,
+	elblL, exZZ3, euRPD, eCM07,
+	eHZyL, emm4p, ebH1l, ebP5G,
+	etp36, e2etm, eSbq3, e9sil,
+	ewoGR, eZeAr, eJmLn, ewfTW, eQI0V, e60dc, eelZm, eEQa8, eJhZQ, eybvm, e7Xpp,
+	eibea, exaJ7, e2oQU, edE8Y, eL3gT, eUvPU, e85p8,
+	eVCed, ePc11,
+	ecpFn, e8Wrc, e1Kj4, ejg7J, eZELD, ed95P, eWdH1, eEw9D, e1NVM, eXvMH, ejMHj, eRFzU, enTJR, ezKyU,
+	eA3h0, e99Pt,
+	evWM1, epHwF,
+	e9oFl, e2fPc,
+	eD2jZ, eJl2H, ehxHy, efk3S, eh9AM, eQ1rV,
+	ei1z0, es0Hc, es82U, eW14C, efpfN, eCJjY, eaj6X, e1BPp, e5AYS, ePwHM, eKeHj, eOTt8, eXBwR,
+	e06OZ, eoswi,
+	ezD5A, eJFIm,
+	eocFq, eTk6z, el3EQ,
+	edzhR, eMyIO, eqFdb, eI0bf,
+	epYs5, e5Tc5, eErCD,
+	e36Ol, ezBkn, eeUSo, eU786,
+	e7VIg, eVsd0,
+	ekdf4, e8AZ2, eM5gr,
+	eCjAv, eJVQ1,
+	eKweW, eeU0Y, eSxWU,
+	euGoc, ew7jl,
+	eDbEg, eFj2I, eZU1v, eslsk, eknZ8, eIv87, el5cs, eENuJ, eUtOv, ezTR2, eNK4V, eRFpB, ecBZJ,
+	e1dXV, evKi9, exl3B, eAVFf,
+	efwZK, ePtOJ,
+	eUJXG, efkEY, eSyGH, em6Y9,
+	eFVDi, eYftJ, eLtwC,
+	eOUEu, eDIVd,
+	e5erX, eyZzX,
+	ecHpB, eaxPs,
+	elV5h, eNkio,
+	e2eG2, eBtpM, eeunO, eYTxS, e33E0, eHhHu, epEYP, ew7xO, ewetk, ebATR, eW066, e5bcr, e1Vu6, ecfdf, ew6l8, ep9vu, eYYfY, eJgwR,
+	ecuBy, e5gPX,
+	eZrg2,
+	eCblq, eckKC, eQ4t9, e33RJ, ejbLf, eHVlw,
+	eBBga,
+	e9zyL, eJZz8,
+	e8OJU, emIUg, emV4D,
+	eQYAV, e7ztE, epCVT, emHpc,
+	ektE3, eEgQr, eNqKG,
+	eshSS, eEKXC, eNEcS,
+	efZgD, e76pb,
+	e9DP0, e4zSu,
+	ewKRH, ePmug, eNdzg,
+	eRKKC, e6Uc4,
+	eMhbo, e0FNk,
+	e9MeQ, e81W3,
+	eUpPR, e6vvw,
+	enKwU, ev4Al, eKvVg, eztvn,
+	egg4d, eIN3N, emb9a, ebZhW,
+	el6oW, eG0Cb, eQk0i, eTBlU, eCsnj, e0LOk, eC0R4, e2GAY, ebMlt,
+	e1kzC,
+	eU0Ww, ewY2p,
+	e0E6V, eyaUN, eS8ZX, e02gd,
+	em8bX, eOL1A,
+	e51VA, egfvr, eKWOw,
+	efvvL, ezRMW,
+	eHciu, etWCw,
+	eFsX6,
+	etPjv, eW3M5, ezSLZ, ePabq, etwpD, eG8ad, eMLUK, eBpol, eJWtG, eLTup, eFdag,
+	enVsf, eeOPs, eeNq3,
+	etLZ0, ePUfv, ezaFn,
+	efALq, eSDX3, eSHRd, e662M, ejrl9, eP8pP, esMvh, ellVA, eBASP,
+	eYNCq, eK9D7, euwE1,
+	ei8co, eBWpH, ez1xH,
+	e5PaG,
+	eVXco,
+	etor6, eInXW,
+	e8Rgu,
+	ePEzu,
+	etlyx, ehuSK, e8gkJ,
+	e25Hu, e15jb,
+	eF9nU, eLRQB, egsRF, eDiqd, e4K1e,
+	ez2Wa, egWP9, egXCd, eDoOd, eUoPS, eqhDj, eIvxP, eigcE, ejrSE, eur8S, eYJ22, ei4cX, efvcy, eeir8, eltGn, eHtDK, eoG95, eRkUR, eIDIg, evycw, ecDaW, eZ4l0, e4hZj, ekPcP, ewVFm, ef11C, egU8t, ePNSw, ecBHe, eRmB9,
+	eWgDg, eNHxf,
+	eZUK4, evrlN, eAKJc, ePKSH, ex8W0, eqFfO, ersI8, ehKcH, ek7K2, edX6P, eMQSl,
+	e1LvL, exCUq,
+	e74Ab, er097, e2psM,
+	ere0i, eeADo, eGJZH, eLVdd, eBi5H, e8lls,
+	eFYzq, efnlu, emgeN, eqWfH, eaZC8,
+	eRGQk, eHtbA,
+	etGC5,
+	e1xbm, epjs9, eUSEM, eAp0c, ezOBC, eU4vK, ey1z8, eCVCx, e989Q, eppyC, eCmra, e3exI, e4ncD,
+	eXJHQ, e0wzj, ewUri, eIQWP, eizkq, e5iMD,
+	eeXGc, e41a5,
+	eve4o, erlxk,
+	elGyu,
+	e4jq2, eThHn,
+	eMdE8, euytc,
+	exFcL, e92UX,
+	e2H4u, eAQzb, ekZpc, e2KWZ,
+	ec09n, ekThK, ea9Wu, eo3z7, eNLqE, eSC7C, efxkk, e3Gba, efYLA, e3iWq, ex2Id,
+	e2QcF, eOUph,
+	ePOM6, eXLxc, eqoFq,
+	eRa8S, emI7d, eZ5Vp,
+	eiQg6, e4sxq, ee07t,
+	eYKOJ, eXmHY, eMQNf, eDDWF, eQUZN, eR9YE, eYQ9Z, eu6H0, eDDjK, efbFh, eAcKg, eauFK, eikOp, e00ve, ein80,
+	eDvxK, eAEQM,
+	eckei, ecngN, e1uNq, evHaT,
+	eXLJu, e0Euw, epY96,
+	e5V4O, e36Ri, ebGG0,
+	euRru, ewMaA, egLlb, ehoZs, eG4PA, euMi0, eQFPZ, elZha, eLZxB, eLaQw, erMZi, eAp0G, e936M,
+	eic00, eNmGi,
+	esPw0, eksvd, eKYHi,
+	eSkql, e9WA1, eJklF,
+	eIPja, euhlN, eIMOT,
+	eNfwe, eZ9bi,
+	enpyG, eHAAo, exh9q, e7oVV, eagJ1, e2bGv, eeUyl, eSMwF, ec9PH,
+	ewRRe, eXzTs,
+	euSBK,
+	eRgb9, elKiK,
+	eKDWe, ebkQo, egpD0, e5xzu,
+	evatM, e8AQ5, ew4HE,
+	e8Du5, eEtqE, eHGmi, eELAF, euRKp, eGWqy, eXSzt, eiYJM, eYGDf, eJspx,
+	ecbvW, eKILl,
+	e1Rc9, eGKtk, eII6n, eVsTn,
+	eMDba, eZSP4, emaBZ,
+	eimwv, eu7kD,
+	eS2Q8, e8SRi, eOeEK,
+	elu1H, efcNv, ec3rr, eAjLJ, eC2xB, ezYC6,
+	efIEy, enwjX, ezVN7,
+	e6BGr, eV4bO, eyOQN,
+	e9IgC, e8LfB, eFRCf, eZZyJ,
+	eNNjF, eCbdt,
+	emHkZ, ec2lS,
+	evunP, ezfzD,
+	el3K3, eapcG, e43tM,
+	eU3at, e4mVe, ebBGb, eTVdM, eyc60,
+	eVQhD, eY8X1, eXCJo, ea7E1, ed9A9, e2iry, eaSMh,
+	ehGGf, examJ, e2mSR, eIxZQ, e8GrA, eT3CI, ea3b4, eTgo7, ec0Xe, eXaS5, eI8P2, eDyzD, e3XOL, eoLCW, eFA2f, eF7yi, etJXO, e2Awh, eg50Y, eQHVN, eTXtF,
+	e9HnO, eWYoM,
+	ekhl8, exgtq,
+	eAMDy, e5NBS, ez7iX, eJehB, e27yl, eWF7T, e5Bne, elB23, exApK, ebVFx,
+	eHZsI, eaNnN, eRVsB, e7L9V, etoUI, eWRdG, ek6E0,
+	emowF, epMbv,
+	e68kL, eEPuA, eTSNa, e1unW,
+	eHA9W, eOnGR, eWefV, etaPl, eMpll,
+	eOdPl, eaQ7R, emLuq, eTaH9,
+	eP7pJ, e0WCH,
+	e2oqC,
+	eoSOf,
+	eM8Bo, etGb0, ew0mr, eaRU8, eH4yn, eXRuL,
+	eRk3z, eEmNY, er2gd,
+	eYX7O, eNxyo, edJyg,
+	ehtg1, e8fIb, eBErQ,
+	eT9aq, eD0Ug, eEyuL, eaitw,
+	exwZF, eFuD7, ecYj1, eCcqu, e9UPg,
+	es7Bp, ezQdU,
+	ecspI, eASwL, eCiyf, eccor, e9otN, etDVo, eDVpO, eaj15, eHCVw, eLGb4,
+	egw6D, eYt4P, eDdRu, eJGi4,
+	eDStX, ecdez, emXV9, eSchZ, e7JhH, ertxG, epeOr,
+	eLdlk,
+	eqL0A, eF8Yu,
+	e40B7, e0SLl, eLq6I,
+	evT8A, euvtv,
+	eeYgs, e75pQ, eTT9L,
+	ejTHD, eF7A0,
+	eZFKa, ea1vd, e4I1L, eOpIl, e1vqq, edYuf, e49Lx, eXSTe, ezGna, eul6F,
+	eOdTL, eACJv, esVRm,
+	eHf7P, eNqmf,
+	e1mX7, ex1tX, e0DxK, e8Jj4,
+	ehQot,
+	enIVj,
+	edhxs,
+	eCMDq, eq07Q, e6rYw, eUoYM,
+	ejmoK, eBX4A, eAAdE, eELbn, eBmux, enY0i, eSeaW, ezzor, efSwr, eR3Nb, eujqt, e0fW9, er7Kp,
+	etL3J, enOI3, eAEUP, eVQ5f,
+	edwm8, eivGe, eBLbn, ewuNn,
+	ehsV0, eRhNg, eWERA, eWhj4, ebVj9, ehsfS, eQl7Y, el0lw, eTH1W, eAFv3, ewQNq, eyBqy,
+	elVGt, eubCP, ey564, ePzch,
+	ejyY1, eDNr1, eQfZu, eWna6, eDv00,
+	eg9va,
+	eEqOX,
+	eN64G,
+	eLFI4,
+	eQwsZ, entM2,
+	eyXoF, e1rRH, eAc6X,
+	eE60o, enSvx,
+	eZdch, e1pHI, ezL3V,
+	eAYeb, eR8tt,
+	eYjd3, e00Mg, eVJ1K,
+	eU8Ns, ehoK6, ewOa1,
+	eZl9m, e3VMK, eTyr9,
+	eF9q2, eyaSD,
+	e3ZwP, eSTWA, e14fU,
+	epjFf, eV5Y2,
+	eHH3V, e39gC, e2cnn,
+	euQRb, eVaxn,
+	esDo3, eRXmI, eECVe,
+	ezwDu, eeRts,
+	eie2r, esFFV, e5Kr5,
+	eUuBl, eYDm7,
+	eqMv1, eq3kM, eWEGf,
+	e9n6p, ecRb7, eUcHT, e73dF, eScVM, eLnGz, et5Nu, eXIBp, epojQ, eSwK3, e9Io4, eJmvi, eQAMl,
+	emHcI, eDIMU,
+	ed9JK, eIqRv, e0Brq, ez4BI, e6bOG, eXhTj, epm7M, eokBI, ek81D, eqF4i, eh2rz, ea4Ju, etHOD, eNLLz, e9paU, e177T, e3A4K, eWTJr, e3cDs, eoksf, eHBtm, eWlLf, ePS4f,
+	eUdqC, eovc3,
+	e5IyM, eKYgO, eAwv2, eHCnS, e8Swl,
+	eywBy, eTJK0,
+	eBIhI, ey4bk, e5t7f, ePWYu, ew3ir, eJqiy, ezUtO, eXpU0,
+	eiLLw, eHxvW,
+	eGYYh, elO5I,
+	eVykH, excfv, eExZg, ejv7G,
+	eb2ry, eDn6v,
+	edksv,
+	eZwvp, ejS61,
+	eNnb7,
+	eAiTZ, eIInE, ezG8z,
+	ekv2T,
+	ezPD6, ea9dx,
+	eWFEu,
+	ehSOs, e9atv,
+	etFn3,
+	eNJMb, eDHhK,
+	eITiz, egrv6,
+	exxlQ, eFRO1,
+	eBr3K,
+	e8Rmc, eSqqh, ei5tK, ezySH, eoRTY, eGmov, eOtzc, eUiQy,
+	e2FQi, eZcXK, e3siG,
+	ef2DS, ecGhZ, ejSaL, eK8aC, eHo78,
+	epl3Z, e2qSi, erBKM,
+	eYyCk, eQCXw, ejgUF, e3hW9,
+	exdlN, emThP, eM2fZ,
+	e186K, eEFY1,
+	e119K, enMLQ,
+	erNDu, ey7mU, eERud, ekeaF, eFsD9, eSLGe,
+	epJks, efMMS,
+	ev2CI, eFSRw,
+	ePnFo,
+	e8HPN, eDPov, eyCgW, eOoGf, ezdCQ, eEDZu,
+	e7Rld, ePNM2, eNkvx,
+	e2wwk, e3FDt, e5INH, ev5GJ, erDI2,
+	eqOuv, ehbXX, eRHyK,
+	eAfRq, eERsg, etR53, eb3gX,
+	eNU6o, euOLZ, eshGj,
+	eWiNX, ey0kJ, enIsq,
+	et6Vr, eSI98, ewo40,
+	eF6Zw, edCs3, evZvy, eOMSD, eiZ8e,
+	evUmN, elZc3, eaaSW,
+	eM4nZ,
+	egKfb, esEIz,
+	eEjoE, eVi99, ewY3s, eSEeY, eCbcA,
+	eklBH, eo0C2, eA9dG,
+	eHGsB, eTlFD, eWege, e6tDG,
+	e8Udf, eeJuj, e6Z4d,
+	e8FyA, eTO5m, egtg6, eipUW, eWYir,
+	eBqck, eiqkZ, eqQKZ,
+	ebsko, eouC1, ei79Q, e6oJ5, eiXUe, eWap3,
+	ev2JX, ec1qF, eBEQn,
+	eCxI2, eojYG, euyw7, eo473, eDVIO,
+	eTUkU, ekgFk, ePkrx,
+	eTpdm, ed3Ic, eYGD5, et1rT, e4LdO,
+	e7vI7, epnyQ, ernGM,
+	e8Ngj, eLmr6, eNvfb, eGoCW,
+	eYRpT, eusUz, eDZIQ,
+	ePKGs, egbLo, eILXt, eIvLV, eil7a,
+	eknlQ, ew8XB, eYdyY,
+	eRIdW, emKBs, eBkDT, eMCKk, eNnJP,
+	e3wUw, eo8GG, ebh1S,
+	edTJE,
+	eWI7H, exJVd,
+	ecZFH, e4CHA, ekYep,
+	e6Gts, eULFK,
+	eAdtA, eCdAz, ehttN, epDtv,
+	evAJD, eCfSu,
+	ekAKm, eaKYJ, ePy1y,
+	evFaq, ezQil,
+	eaTlz, eeQkq, e1jy4, en4IH, eblNZ, eJyUp, eCyTb, e9eBv, eKnQE, eKw9r, eYGV1, esyjA, eGbH0, eFvM2, eCj2x, egMdO, e2BLF, e23HT, eCDnZ, ed1KK, eXGmn, ePa7l, eCpZj, ekRc6, eDu26, eCin9, euATW, ey2O2, e9jGm, e8dKY, eNUWX, ef2hQ,
+	eZXJg, eLrWB,
+	eeGmJ, eFxQM, eKRet, eXMQ3, eyH94, eaVJp, e33W7, ebPnq, ejp8k, eoVmk, eEdM3, eqZR6, e1OmK, ejElw, eneox, erxjL, eTdIu, eoZkG, eXWJz, eM16Z, egMbQ, etF5P, ev4jF, ehXey, eiIfR, eNnwW, e7reF, ehvN1, eDuel, e8x0Z, eayuc, erN2t, ePFP2, eM8hV, ehami,
+	e1nYo, eec8W,
+	e6DWF, ePbIb, ex3U0, eVhmY,
+	erXnD, eZWQd,
+	eWCQK, eyG0k,
+	eAFg3, epqVO,
+	eQW2m, eYyFF, efaVQ,
+	eV2NN, et7Ja,
+	eHYmE, eanZF,
+	eCQZS, edDKN,
+	eZPLJ, esXv8,
+	evPWW, eE4TH,
+	epikC, eTR1i,
+	epaMM, ehFyc,
+	eyRSj, emjnt, eBPyY, euVw8, eLLhA, ew99F, eaH9A, eho7h, evybE, eE39u, e5Ww3, ez9A5, e2Btg,
+	eLsnM, eqAi0,
+	eEF2X, eIqxu, eBCVh, ea8jq, e5QE1, ewV9J, et9Re, eqm6m, e9cop, eoXRY, e6C7P, eakLw, eEo3A, eVKWX, eNTrG, eAzaX, eec2s, ejCf2, eQFms, e37hk, ejxWN, eHphU, e3dX1,
+	ebsCH, eWWtx,
+	eKGIR, eEzTN, eUijO, e5ipq,
+	e80dY, e47Xb, eFzim, ecww1,
+	eRiiT, eVE24, eGmW4, e2bWX,
+	eR98s, eJ2b0,
+	eWvfn, e9adE, euJyT, eX0Az, eoK8T, eXoga, exfqc,
+	elCpz, eAHYR smithy.SchemaExtensions
+
+var iqKDZ = n("BatchDeleteBuilds")
+var iB2m2 = n("BatchGetBuildBatches")
+var iWCVY = n("BatchGetBuilds")
+var i4892 = n("BatchGetCommandExecutions")
+var iMiuG = n("BatchGetFleets")
+var iornw = n("BatchGetProjects")
+var i1saW = n("BatchGetReportGroups")
+var iTe6r = n("BatchGetReports")
+var iNLb2 = n("BatchGetSandboxes")
+var iFrOj = n("CreateFleet")
+var ic0Tj = n("CreateProject")
+var iAX8r = n("CreateReportGroup")
+var itKkP = n("CreateWebhook")
+var i4Cp7 = n("DeleteBuildBatch")
+var iGvjJ = n("DeleteFleet")
+var iMyUI = n("DeleteProject")
+var iugL1 = n("DeleteReport")
+var iZFTk = n("DeleteReportGroup")
+var i3kzo = n("DeleteResourcePolicy")
+var idxfg = n("DeleteSourceCredentials")
+var iVzUv = n("DeleteWebhook")
+var iRAEi = n("DescribeCodeCoverages")
+var i4puB = n("DescribeTestCases")
+var iWPz4 = n("GetReportGroupTrend")
+var ibnaL = n("GetResourcePolicy")
+var iSqqQ = n("ImportSourceCredentials")
+var iH6h6 = n("InvalidateProjectCache")
+var i5GeU = n("ListBuildBatches")
+var irKk8 = n("ListBuildBatchesForProject")
+var i3tqe = n("ListBuilds")
+var iJXuE = n("ListBuildsForProject")
+var iUh20 = n("ListCommandExecutionsForSandbox")
+var iYrs6 = n("ListCuratedEnvironmentImages")
+var iJAa1 = n("ListFleets")
+var i0zve = n("ListProjects")
+var iedso = n("ListReportGroups")
+var iUwSn = n("ListReports")
+var iG0jc = n("ListReportsForReportGroup")
+var idd3F = n("ListSandboxes")
+var i4EQZ = n("ListSandboxesForProject")
+var ipATh = n("ListSharedProjects")
+var i0JvC = n("ListSharedReportGroups")
+var ijEot = n("ListSourceCredentials")
+var ioTjO = n("PutResourcePolicy")
+var iUxkW = n("RetryBuild")
+var i0nS7 = n("RetryBuildBatch")
+var iqWHj = n("StartBuild")
+var ia1eP = n("StartBuildBatch")
+var ivdSy = n("StartCommandExecution")
+var iMkUr = n("StartSandbox")
+var ijRcP = n("StartSandboxConnection")
+var iSuWc = n("StopBuild")
+var ioOUP = n("StopBuildBatch")
+var iYu9v = n("StopSandbox")
+var ixUwW = n("UpdateFleet")
+var iXfB7 = n("UpdateProject")
+var iPeJq = n("UpdateProjectVisibility")
+var i4xF3 = n("UpdateReportGroup")
+var i5DCM = n("UpdateWebhook")
+var iG6eC = n("CodeBuild_20161006")
+var igqCM = n("AccountLimitExceededException")
+var i2gUR = n("AccountSuspendedException")
+var ivObT = n("ArtifactNamespace")
+var iOYm1 = n("ArtifactPackaging")
+var iZ6au = n("ArtifactsType")
+var ioJTG = n("AuthType")
+var iDIVG = n("AutoRetryConfig")
+var ilfH6 = n("BatchReportModeType")
+var ik7BQ = n("BatchRestrictions")
+var iQ92R = n("Boolean")
+var iEGeW = n("BucketOwnerAccess")
+var i85oR = n("Build")
+var iev2F = n("BuildArtifacts")
+var ihuAb = n("BuildArtifactsList")
+var ielPN = n("BuildBatch")
+var idS2l = n("BuildBatches")
+var i6Hn9 = n("BuildBatchFilter")
+var in76V = n("BuildBatchIds")
+var ib52F = n("BuildBatchPhase")
+var iOOaR = n("BuildBatchPhases")
+var iiOTC = n("BuildBatchPhaseType")
+var iwel0 = n("BuildGroup")
+var iAnwQ = n("BuildGroups")
+var iIQKv = n("BuildIds")
+var izcE3 = n("BuildNotDeleted")
+var iE7qc = n("BuildPhase")
+var iIhg9 = n("BuildPhases")
+var i8Be7 = n("BuildPhaseType")
+var i7iFx = n("BuildReportArns")
+var i0zIW = n("Builds")
+var ino4I = n("BuildsNotDeleted")
+var iBmUs = n("BuildStatusConfig")
+var ioXGZ = n("BuildSummaries")
+var iBDMn = n("BuildSummary")
+var iLPz4 = n("BuildTimeOut")
+var ilblL = n("CacheMode")
+var iHZyL = n("CacheType")
+var itp36 = n("CloudWatchLogsConfig")
+var iwoGR = n("CodeCoverage")
+var iibea = n("CodeCoverageReportSummary")
+var iVCed = n("CodeCoverages")
+var icpFn = n("CommandExecution")
+var iA3h0 = n("CommandExecutionIds")
+var ivWM1 = n("CommandExecutions")
+var i9oFl = n("CommandType")
+var iD2jZ = n("ComputeConfiguration")
+var ii1z0 = n("ComputeType")
+var i06OZ = n("ComputeTypesAllowed")
+var izD5A = n("CredentialProviderType")
+var iocFq = n("DebugSession")
+var idzhR = n("DockerServer")
+var ipYs5 = n("DockerServerStatus")
+var i36Ol = n("EnvironmentImage")
+var i7VIg = n("EnvironmentImages")
+var ikdf4 = n("EnvironmentLanguage")
+var iCjAv = n("EnvironmentLanguages")
+var iKweW = n("EnvironmentPlatform")
+var iuGoc = n("EnvironmentPlatforms")
+var iDbEg = n("EnvironmentType")
+var i1dXV = n("EnvironmentVariable")
+var ifwZK = n("EnvironmentVariables")
+var iUJXG = n("EnvironmentVariableType")
+var iFVDi = n("ExportedEnvironmentVariable")
+var iOUEu = n("ExportedEnvironmentVariables")
+var i5erX = n("FileSystemType")
+var icHpB = n("FilterGroup")
+var ilV5h = n("FilterGroups")
+var i2eG2 = n("Fleet")
+var icuBy = n("FleetArns")
+var iZrg2 = n("FleetCapacity")
+var iCblq = n("FleetContextCode")
+var iBBga = n("FleetName")
+var i9zyL = n("FleetNames")
+var i8OJU = n("FleetOverflowBehavior")
+var iQYAV = n("FleetProxyRule")
+var iktE3 = n("FleetProxyRuleBehavior")
+var ishSS = n("FleetProxyRuleEffectType")
+var ifZgD = n("FleetProxyRuleEntities")
+var i9DP0 = n("FleetProxyRules")
+var iwKRH = n("FleetProxyRuleType")
+var iRKKC = n("Fleets")
+var iMhbo = n("FleetsAllowed")
+var i9MeQ = n("FleetScalingMetricType")
+var iUpPR = n("FleetScalingType")
+var inKwU = n("FleetSortByType")
+var igg4d = n("FleetStatus")
+var il6oW = n("FleetStatusCode")
+var i1kzC = n("GitCloneDepth")
+var iU0Ww = n("GitSubmodulesConfig")
+var i0E6V = n("HostKernel")
+var im8bX = n("Identifiers")
+var i51VA = n("ImagePullCredentialsType")
+var ifvvL = n("ImageVersions")
+var iHciu = n("InvalidInputException")
+var iFsX6 = n("KeyInput")
+var itPjv = n("LanguageType")
+var inVsf = n("LogsConfig")
+var itLZ0 = n("LogsConfigStatusType")
+var ifALq = n("LogsLocation")
+var iYNCq = n("MachineType")
+var ii8co = n("NetworkInterface")
+var i5PaG = n("NonEmptyString")
+var iVXco = n("NonNegativeInt")
+var itor6 = n("OAuthProviderException")
+var i8Rgu = n("PageSize")
+var iPEzu = n("Percentage")
+var itlyx = n("PhaseContext")
+var i25Hu = n("PhaseContexts")
+var iF9nU = n("PlatformType")
+var iz2Wa = n("Project")
+var iWgDg = n("ProjectArns")
+var iZUK4 = n("ProjectArtifacts")
+var i1LvL = n("ProjectArtifactsList")
+var i74Ab = n("ProjectBadge")
+var ire0i = n("ProjectBuildBatchConfig")
+var iFYzq = n("ProjectCache")
+var iRGQk = n("ProjectCacheModes")
+var itGC5 = n("ProjectDescription")
+var i1xbm = n("ProjectEnvironment")
+var iXJHQ = n("ProjectFileSystemLocation")
+var ieXGc = n("ProjectFileSystemLocations")
+var ive4o = n("ProjectFleet")
+var ilGyu = n("ProjectName")
+var i4jq2 = n("ProjectNames")
+var iMdE8 = n("Projects")
+var ixFcL = n("ProjectSecondarySourceVersions")
+var i2H4u = n("ProjectSortByType")
+var ic09n = n("ProjectSource")
+var i2QcF = n("ProjectSources")
+var iPOM6 = n("ProjectSourceVersion")
+var iRa8S = n("ProjectVisibilityType")
+var iiQg6 = n("ProxyConfiguration")
+var iYKOJ = n("PullRequestBuildApproverRole")
+var iDvxK = n("PullRequestBuildApproverRoles")
+var ickei = n("PullRequestBuildCommentApproval")
+var iXLJu = n("PullRequestBuildPolicy")
+var i5V4O = n("RegistryCredential")
+var iuRru = n("Report")
+var iic00 = n("ReportArns")
+var isPw0 = n("ReportCodeCoverageSortByType")
+var iSkql = n("ReportExportConfig")
+var iIPja = n("ReportExportConfigType")
+var iNfwe = n("ReportFilter")
+var inpyG = n("ReportGroup")
+var iwRRe = n("ReportGroupArns")
+var iuSBK = n("ReportGroupName")
+var iRgb9 = n("ReportGroups")
+var iKDWe = n("ReportGroupSortByType")
+var ivatM = n("ReportGroupStatusType")
+var i8Du5 = n("ReportGroupTrendFieldType")
+var icbvW = n("ReportGroupTrendRawDataList")
+var i1Rc9 = n("ReportGroupTrendStats")
+var iMDba = n("ReportPackagingType")
+var iimwv = n("Reports")
+var iS2Q8 = n("ReportStatusCounts")
+var ilu1H = n("ReportStatusType")
+var ifIEy = n("ReportType")
+var i6BGr = n("ReportWithRawData")
+var i9IgC = n("ResolvedArtifact")
+var iNNjF = n("ResolvedSecondaryArtifacts")
+var imHkZ = n("ResourceAlreadyExistsException")
+var ivunP = n("ResourceNotFoundException")
+var il3K3 = n("RetryBuildBatchType")
+var iU3at = n("S3LogsConfig")
+var iVQhD = n("S3ReportExportConfig")
+var ihGGf = n("Sandbox")
+var i9HnO = n("Sandboxes")
+var ikhl8 = n("SandboxIds")
+var iAMDy = n("SandboxSession")
+var iHZsI = n("SandboxSessionPhase")
+var imowF = n("SandboxSessionPhases")
+var i68kL = n("ScalingConfigurationInput")
+var iHA9W = n("ScalingConfigurationOutput")
+var iOdPl = n("ScopeConfiguration")
+var iP7pJ = n("SecurityGroupIds")
+var i2oqC = n("SensitiveNonEmptyString")
+var ioSOf = n("SensitiveString")
+var iM8Bo = n("ServerType")
+var iRk3z = n("SharedResourceSortByType")
+var iYX7O = n("SortOrderType")
+var ihtg1 = n("SourceAuth")
+var iT9aq = n("SourceAuthType")
+var ixwZF = n("SourceCredentialsInfo")
+var is7Bp = n("SourceCredentialsInfos")
+var icspI = n("SourceType")
+var igw6D = n("SSMSession")
+var iDStX = n("StatusType")
+var iLdlk = n("String")
+var iqL0A = n("Subnets")
+var i40B7 = n("Tag")
+var ivT8A = n("TagList")
+var ieYgs = n("TargetTrackingScalingConfiguration")
+var ijTHD = n("TargetTrackingScalingConfigurations")
+var iZFKa = n("TestCase")
+var iOdTL = n("TestCaseFilter")
+var iHf7P = n("TestCases")
+var i1mX7 = n("TestReportSummary")
+var ihQot = n("TimeOut")
+var inIVj = n("Timestamp")
+var idhxs = n("ValueInput")
+var iCMDq = n("VpcConfig")
+var ijmoK = n("Webhook")
+var itL3J = n("WebhookBuildType")
+var idwm8 = n("WebhookFilter")
+var ihsV0 = n("WebhookFilterType")
+var ilVGt = n("WebhookScopeType")
+var ijyY1 = n("WebhookStatus")
+var ig9va = n("WrapperBoolean")
+var iEqOX = n("WrapperDouble")
+var iN64G = n("WrapperInt")
+var iLFI4 = n("WrapperLong")
+var iQwsZ = n("BatchDeleteBuildsInput")
+var iyXoF = n("BatchDeleteBuildsOutput")
+var iE60o = n("BatchGetBuildBatchesInput")
+var iZdch = n("BatchGetBuildBatchesOutput")
+var iAYeb = n("BatchGetBuildsInput")
+var iYjd3 = n("BatchGetBuildsOutput")
+var iU8Ns = n("BatchGetCommandExecutionsInput")
+var iZl9m = n("BatchGetCommandExecutionsOutput")
+var iF9q2 = n("BatchGetFleetsInput")
+var i3ZwP = n("BatchGetFleetsOutput")
+var ipjFf = n("BatchGetProjectsInput")
+var iHH3V = n("BatchGetProjectsOutput")
+var iuQRb = n("BatchGetReportGroupsInput")
+var isDo3 = n("BatchGetReportGroupsOutput")
+var izwDu = n("BatchGetReportsInput")
+var iie2r = n("BatchGetReportsOutput")
+var iUuBl = n("BatchGetSandboxesInput")
+var iqMv1 = n("BatchGetSandboxesOutput")
+var i9n6p = n("CreateFleetInput")
+var imHcI = n("CreateFleetOutput")
+var id9JK = n("CreateProjectInput")
+var iUdqC = n("CreateProjectOutput")
+var i5IyM = n("CreateReportGroupInput")
+var iywBy = n("CreateReportGroupOutput")
+var iBIhI = n("CreateWebhookInput")
+var iiLLw = n("CreateWebhookOutput")
+var iGYYh = n("DeleteBuildBatchInput")
+var iVykH = n("DeleteBuildBatchOutput")
+var ib2ry = n("DeleteFleetInput")
+var idksv = n("DeleteFleetOutput")
+var iZwvp = n("DeleteProjectInput")
+var iNnb7 = n("DeleteProjectOutput")
+var iAiTZ = n("DeleteReportGroupInput")
+var ikv2T = n("DeleteReportGroupOutput")
+var izPD6 = n("DeleteReportInput")
+var iWFEu = n("DeleteReportOutput")
+var ihSOs = n("DeleteResourcePolicyInput")
+var itFn3 = n("DeleteResourcePolicyOutput")
+var iNJMb = n("DeleteSourceCredentialsInput")
+var iITiz = n("DeleteSourceCredentialsOutput")
+var ixxlQ = n("DeleteWebhookInput")
+var iBr3K = n("DeleteWebhookOutput")
+var i8Rmc = n("DescribeCodeCoveragesInput")
+var i2FQi = n("DescribeCodeCoveragesOutput")
+var if2DS = n("DescribeTestCasesInput")
+var ipl3Z = n("DescribeTestCasesOutput")
+var iYyCk = n("GetReportGroupTrendInput")
+var ixdlN = n("GetReportGroupTrendOutput")
+var i186K = n("GetResourcePolicyInput")
+var i119K = n("GetResourcePolicyOutput")
+var irNDu = n("ImportSourceCredentialsInput")
+var ipJks = n("ImportSourceCredentialsOutput")
+var iv2CI = n("InvalidateProjectCacheInput")
+var iPnFo = n("InvalidateProjectCacheOutput")
+var i8HPN = n("ListBuildBatchesForProjectInput")
+var i7Rld = n("ListBuildBatchesForProjectOutput")
+var i2wwk = n("ListBuildBatchesInput")
+var iqOuv = n("ListBuildBatchesOutput")
+var iAfRq = n("ListBuildsForProjectInput")
+var iNU6o = n("ListBuildsForProjectOutput")
+var iWiNX = n("ListBuildsInput")
+var it6Vr = n("ListBuildsOutput")
+var iF6Zw = n("ListCommandExecutionsForSandboxInput")
+var ivUmN = n("ListCommandExecutionsForSandboxOutput")
+var iM4nZ = n("ListCuratedEnvironmentImagesInput")
+var igKfb = n("ListCuratedEnvironmentImagesOutput")
+var iEjoE = n("ListFleetsInput")
+var iklBH = n("ListFleetsOutput")
+var iHGsB = n("ListProjectsInput")
+var i8Udf = n("ListProjectsOutput")
+var i8FyA = n("ListReportGroupsInput")
+var iBqck = n("ListReportGroupsOutput")
+var ibsko = n("ListReportsForReportGroupInput")
+var iv2JX = n("ListReportsForReportGroupOutput")
+var iCxI2 = n("ListReportsInput")
+var iTUkU = n("ListReportsOutput")
+var iTpdm = n("ListSandboxesForProjectInput")
+var i7vI7 = n("ListSandboxesForProjectOutput")
+var i8Ngj = n("ListSandboxesInput")
+var iYRpT = n("ListSandboxesOutput")
+var iPKGs = n("ListSharedProjectsInput")
+var iknlQ = n("ListSharedProjectsOutput")
+var iRIdW = n("ListSharedReportGroupsInput")
+var i3wUw = n("ListSharedReportGroupsOutput")
+var idTJE = n("ListSourceCredentialsInput")
+var iWI7H = n("ListSourceCredentialsOutput")
+var icZFH = n("PutResourcePolicyInput")
+var i6Gts = n("PutResourcePolicyOutput")
+var iAdtA = n("RetryBuildBatchInput")
+var ivAJD = n("RetryBuildBatchOutput")
+var ikAKm = n("RetryBuildInput")
+var ivFaq = n("RetryBuildOutput")
+var iaTlz = n("StartBuildBatchInput")
+var iZXJg = n("StartBuildBatchOutput")
+var ieGmJ = n("StartBuildInput")
+var i1nYo = n("StartBuildOutput")
+var i6DWF = n("StartCommandExecutionInput")
+var irXnD = n("StartCommandExecutionOutput")
+var iWCQK = n("StartSandboxConnectionInput")
+var iAFg3 = n("StartSandboxConnectionOutput")
+var iQW2m = n("StartSandboxInput")
+var iV2NN = n("StartSandboxOutput")
+var iHYmE = n("StopBuildBatchInput")
+var iCQZS = n("StopBuildBatchOutput")
+var iZPLJ = n("StopBuildInput")
+var ivPWW = n("StopBuildOutput")
+var ipikC = n("StopSandboxInput")
+var ipaMM = n("StopSandboxOutput")
+var iyRSj = n("UpdateFleetInput")
+var iLsnM = n("UpdateFleetOutput")
+var iEF2X = n("UpdateProjectInput")
+var ibsCH = n("UpdateProjectOutput")
+var iKGIR = n("UpdateProjectVisibilityInput")
+var i80dY = n("UpdateProjectVisibilityOutput")
+var iRiiT = n("UpdateReportGroupInput")
+var iR98s = n("UpdateReportGroupOutput")
+var iWvfn = n("UpdateWebhookInput")
+var ilCpz = n("UpdateWebhookOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+
+var mgqCM = l(&s1jFs)
+var m2gUR = l(&sON58)
+var mvObT = l(&smElg, &sCD5f)
+var mOYm1 = l(&sqJBI, &s70f9)
+var mZ6au = l(&sf5tz, &sy4bP, &s3gpk)
+var moJTG = l(&sc7VJ, &sldxi, &sXQyp, &sZdjL, &sP04g)
+var mDIVG = l(&sXBpy, &skwYC, &sOSWM, &sZLIi)
+var mlfH6 = l(&sS7zE, &sgszp)
+var mk7BQ = l(&sCscl, &sXEQF, &ssO7e)
+var mEGeW = l(&sjdgI, &sHQbc, &sQh47)
+var m85oR = lh(&h85oR, &sX0c1, &s3IdD, &sMwwx, &snT80, &swmkP, &srwyQ, &sooi9, &sFYWz, &syhsr, &s4aSp, &sFuV9, &stxdO, &snrgV, &sSTeX, &sm0zu, &sDh0D, &sxQTZ, &swBbR, &s4lee, &sNROl, &s4bv9, &sO4in, &seWIg, &sQAdP, &sUfLS, &spJ88, &sqKdL, &sqVZf, &sRv0u, &sfRP4, &s3oGz, &s7Jyu, &siW8K)
+var mev2F = l(&sgWFx, &sOjBI, &sOiaD, &se4IL, &skoOs, &sFCBo, &s4LCN)
+var mhuAb = l(&s1AkB)
+var melPN = lh(&helPN, &syBBo, &s0Aar, &sp9zD, &s5TEq, &sfGyu, &sQS4N, &sRhKD, &sQN0L, &sdDfK, &sR30h, &s681S, &sWaFP, &sDnIG, &sOqqE, &sMl4L, &sqGiy, &sAdxZ, &sgkYM, &saPg4, &shcMo, &sO8CC, &sd6MO, &sxKMb, &sW6KM, &sSZCI, &sGOvq, &seNyA, &sxQao, &sq3x6, &sFK4S, &sCrJU)
+var mdS2l = l(&s6t65)
+var m6Hn9 = l(&sxF4x)
+var mn76V = l(&s0Och)
+var mb52F = l(&s83NN, &sniHu, &suYDR, &sK2Bf, &sBgnb, &sVeej)
+var mOOaR = l(&spXeM)
+var miOTC = l(&siydx, &sWgVX, &sqDVi, &smC4o, &sTSFK, &si3GK, &sDjI6)
+var mwel0 = l(&sgmqV, &s06DI, &spLG1, &sN9ES, &svkEs)
+var mAnwQ = l(&sxU91)
+var mIQKv = l(&shZDz)
+var mzcE3 = l(&soPCd, &sD3sX)
+var mE7qc = l(&sGyDj, &s4C8x, &ss9IL, &sXlZf, &sQLrL, &sR7cx)
+var mIhg9 = l(&s0P6N)
+var m8Be7 = lh(&h8Be7, &skc9L, &sOWQT, &s8H5M, &sQkU9, &sUUC3, &sYCPP, &sb5DF, &sjOV5, &sAlzU, &s6cXV, &sMEGu)
+var m7iFx = l(&s8Svg)
+var m0zIW = l(&s4zbU)
+var mno4I = l(&sgUxK)
+var mBmUs = l(&s41qM, &siGlJ)
+var moXGZ = l(&s1VoV)
+var mBDMn = l(&s0oAY, &szEuV, &spNvL, &sFiet, &sWne6)
+var mlblL = l(&sxZZ3, &suRPD, &sCM07)
+var mHZyL = l(&smm4p, &sbH1l, &sbP5G)
+var mtp36 = l(&s2etm, &sSbq3, &s9sil)
+var mwoGR = lh(&hwoGR, &sZeAr, &sJmLn, &swfTW, &sQI0V, &s60dc, &selZm, &sEQa8, &sJhZQ, &sybvm, &s7Xpp)
+var mibea = l(&sxaJ7, &s2oQU, &sdE8Y, &sL3gT, &sUvPU, &s85p8)
+var mVCed = l(&sPc11)
+var mcpFn = lh(&hcpFn, &s8Wrc, &s1Kj4, &sjg7J, &sZELD, &sd95P, &sWdH1, &sEw9D, &s1NVM, &sXvMH, &sjMHj, &sRFzU, &snTJR, &szKyU)
+var mA3h0 = l(&s99Pt)
+var mvWM1 = l(&spHwF)
+var m9oFl = l(&s2fPc)
+var mD2jZ = l(&sJl2H, &shxHy, &sfk3S, &sh9AM, &sQ1rV)
+var mi1z0 = lh(&hi1z0, &ss0Hc, &ss82U, &sW14C, &sfpfN, &sCJjY, &saj6X, &s1BPp, &s5AYS, &sPwHM, &sKeHj, &sOTt8, &sXBwR)
+var m06OZ = l(&soswi)
+var mzD5A = l(&sJFIm)
+var mocFq = l(&sTk6z, &sl3EQ)
+var mdzhR = l(&sMyIO, &sqFdb, &sI0bf)
+var mpYs5 = l(&s5Tc5, &sErCD)
+var m36Ol = l(&szBkn, &seUSo, &sU786)
+var m7VIg = l(&sVsd0)
+var mkdf4 = l(&s8AZ2, &sM5gr)
+var mCjAv = l(&sJVQ1)
+var mKweW = l(&seU0Y, &sSxWU)
+var muGoc = l(&sw7jl)
+var mDbEg = lh(&hDbEg, &sFj2I, &sZU1v, &sslsk, &sknZ8, &sIv87, &sl5cs, &sENuJ, &sUtOv, &szTR2, &sNK4V, &sRFpB, &scBZJ)
+var m1dXV = l(&svKi9, &sxl3B, &sAVFf)
+var mfwZK = l(&sPtOJ)
+var mUJXG = l(&sfkEY, &sSyGH, &sm6Y9)
+var mFVDi = l(&sYftJ, &sLtwC)
+var mOUEu = l(&sDIVd)
+var m5erX = l(&syZzX)
+var mcHpB = l(&saxPs)
+var mlV5h = l(&sNkio)
+var m2eG2 = lh(&h2eG2, &sBtpM, &seunO, &sYTxS, &s33E0, &sHhHu, &spEYP, &sw7xO, &swetk, &sbATR, &sW066, &s5bcr, &s1Vu6, &scfdf, &sw6l8, &sp9vu, &sYYfY, &sJgwR)
+var mcuBy = l(&s5gPX)
+var mCblq = l(&sckKC, &sQ4t9, &s33RJ, &sjbLf, &sHVlw)
+var m9zyL = l(&sJZz8)
+var m8OJU = l(&smIUg, &smV4D)
+var mQYAV = l(&s7ztE, &spCVT, &smHpc)
+var mktE3 = l(&sEgQr, &sNqKG)
+var mshSS = l(&sEKXC, &sNEcS)
+var mfZgD = l(&s76pb)
+var m9DP0 = l(&s4zSu)
+var mwKRH = l(&sPmug, &sNdzg)
+var mRKKC = l(&s6Uc4)
+var mMhbo = l(&s0FNk)
+var m9MeQ = l(&s81W3)
+var mUpPR = l(&s6vvw)
+var mnKwU = l(&sv4Al, &sKvVg, &sztvn)
+var mgg4d = l(&sIN3N, &smb9a, &sbZhW)
+var ml6oW = l(&sG0Cb, &sQk0i, &sTBlU, &sCsnj, &s0LOk, &sC0R4, &s2GAY, &sbMlt)
+var mU0Ww = l(&swY2p)
+var m0E6V = l(&syaUN, &sS8ZX, &s02gd)
+var mm8bX = l(&sOL1A)
+var m51VA = l(&sgfvr, &sKWOw)
+var mfvvL = l(&szRMW)
+var mHciu = l(&stWCw)
+var mtPjv = lh(&htPjv, &sW3M5, &szSLZ, &sPabq, &stwpD, &sG8ad, &sMLUK, &sBpol, &sJWtG, &sLTup, &sFdag)
+var mnVsf = l(&seOPs, &seNq3)
+var mtLZ0 = l(&sPUfv, &szaFn)
+var mfALq = l(&sSDX3, &sSHRd, &s662M, &sjrl9, &sP8pP, &ssMvh, &sllVA, &sBASP)
+var mYNCq = l(&sK9D7, &suwE1)
+var mi8co = l(&sBWpH, &sz1xH)
+var mtor6 = l(&sInXW)
+var mtlyx = l(&shuSK, &s8gkJ)
+var m25Hu = l(&s15jb)
+var mF9nU = l(&sLRQB, &sgsRF, &sDiqd, &s4K1e)
+var mz2Wa = lh(&hz2Wa, &sgWP9, &sgXCd, &sDoOd, &sUoPS, &sqhDj, &sIvxP, &sigcE, &sjrSE, &sur8S, &sYJ22, &si4cX, &sfvcy, &seir8, &sltGn, &sHtDK, &soG95, &sRkUR, &sIDIg, &svycw, &scDaW, &sZ4l0, &s4hZj, &skPcP, &swVFm, &sf11C, &sgU8t, &sPNSw, &scBHe, &sRmB9)
+var mWgDg = l(&sNHxf)
+var mZUK4 = lh(&hZUK4, &svrlN, &sAKJc, &sPKSH, &sx8W0, &sqFfO, &srsI8, &shKcH, &sk7K2, &sdX6P, &sMQSl)
+var m1LvL = l(&sxCUq)
+var m74Ab = l(&sr097, &s2psM)
+var mre0i = l(&seADo, &sGJZH, &sLVdd, &sBi5H, &s8lls)
+var mFYzq = l(&sfnlu, &smgeN, &sqWfH, &saZC8)
+var mRGQk = l(&sHtbA)
+var m1xbm = lh(&h1xbm, &spjs9, &sUSEM, &sAp0c, &szOBC, &sU4vK, &sy1z8, &sCVCx, &s989Q, &sppyC, &sCmra, &s3exI, &s4ncD)
+var mXJHQ = l(&s0wzj, &swUri, &sIQWP, &sizkq, &s5iMD)
+var meXGc = l(&s41a5)
+var mve4o = l(&srlxk)
+var m4jq2 = l(&sThHn)
+var mMdE8 = l(&suytc)
+var mxFcL = l(&s92UX)
+var m2H4u = l(&sAQzb, &skZpc, &s2KWZ)
+var mc09n = lh(&hc09n, &skThK, &sa9Wu, &so3z7, &sNLqE, &sSC7C, &sfxkk, &s3Gba, &sfYLA, &s3iWq, &sx2Id)
+var m2QcF = l(&sOUph)
+var mPOM6 = l(&sXLxc, &sqoFq)
+var mRa8S = l(&smI7d, &sZ5Vp)
+var miQg6 = l(&s4sxq, &se07t)
+var mYKOJ = lh(&hYKOJ, &sXmHY, &sMQNf, &sDDWF, &sQUZN, &sR9YE, &sYQ9Z, &su6H0, &sDDjK, &sfbFh, &sAcKg, &sauFK, &sikOp, &s00ve, &sin80)
+var mDvxK = l(&sAEQM)
+var mckei = l(&scngN, &s1uNq, &svHaT)
+var mXLJu = l(&s0Euw, &spY96)
+var m5V4O = l(&s36Ri, &sbGG0)
+var muRru = lh(&huRru, &swMaA, &sgLlb, &shoZs, &sG4PA, &suMi0, &sQFPZ, &slZha, &sLZxB, &sLaQw, &srMZi, &sAp0G, &s936M)
+var mic00 = l(&sNmGi)
+var msPw0 = l(&sksvd, &sKYHi)
+var mSkql = l(&s9WA1, &sJklF)
+var mIPja = l(&suhlN, &sIMOT)
+var mNfwe = l(&sZ9bi)
+var mnpyG = l(&sHAAo, &sxh9q, &s7oVV, &sagJ1, &s2bGv, &seUyl, &sSMwF, &sc9PH)
+var mwRRe = l(&sXzTs)
+var mRgb9 = l(&slKiK)
+var mKDWe = l(&sbkQo, &sgpD0, &s5xzu)
+var mvatM = l(&s8AQ5, &sw4HE)
+var m8Du5 = lh(&h8Du5, &sEtqE, &sHGmi, &sELAF, &suRKp, &sGWqy, &sXSzt, &siYJM, &sYGDf, &sJspx)
+var mcbvW = l(&sKILl)
+var m1Rc9 = l(&sGKtk, &sII6n, &sVsTn)
+var mMDba = l(&sZSP4, &smaBZ)
+var mimwv = l(&su7kD)
+var mS2Q8 = l(&s8SRi, &sOeEK)
+var mlu1H = l(&sfcNv, &sc3rr, &sAjLJ, &sC2xB, &szYC6)
+var mfIEy = l(&snwjX, &szVN7)
+var m6BGr = l(&sV4bO, &syOQN)
+var m9IgC = l(&s8LfB, &sFRCf, &sZZyJ)
+var mNNjF = l(&sCbdt)
+var mmHkZ = l(&sc2lS)
+var mvunP = l(&szfzD)
+var ml3K3 = l(&sapcG, &s43tM)
+var mU3at = l(&s4mVe, &sbBGb, &sTVdM, &syc60)
+var mVQhD = l(&sY8X1, &sXCJo, &sa7E1, &sd9A9, &s2iry, &saSMh)
+var mhGGf = lh(&hhGGf, &sxamJ, &s2mSR, &sIxZQ, &s8GrA, &sT3CI, &sa3b4, &sTgo7, &sc0Xe, &sXaS5, &sI8P2, &sDyzD, &s3XOL, &soLCW, &sFA2f, &sF7yi, &stJXO, &s2Awh, &sg50Y, &sQHVN, &sTXtF)
+var m9HnO = l(&sWYoM)
+var mkhl8 = l(&sxgtq)
+var mAMDy = lh(&hAMDy, &s5NBS, &sz7iX, &sJehB, &s27yl, &sWF7T, &s5Bne, &slB23, &sxApK, &sbVFx)
+var mHZsI = l(&saNnN, &sRVsB, &s7L9V, &stoUI, &sWRdG, &sk6E0)
+var mmowF = l(&spMbv)
+var m68kL = l(&sEPuA, &sTSNa, &s1unW)
+var mHA9W = l(&sOnGR, &sWefV, &staPl, &sMpll)
+var mOdPl = l(&saQ7R, &smLuq, &sTaH9)
+var mP7pJ = l(&s0WCH)
+var mM8Bo = l(&stGb0, &sw0mr, &saRU8, &sH4yn, &sXRuL)
+var mRk3z = l(&sEmNY, &sr2gd)
+var mYX7O = l(&sNxyo, &sdJyg)
+var mhtg1 = l(&s8fIb, &sBErQ)
+var mT9aq = l(&sD0Ug, &sEyuL, &saitw)
+var mxwZF = l(&sFuD7, &scYj1, &sCcqu, &s9UPg)
+var ms7Bp = l(&szQdU)
+var mcspI = lh(&hcspI, &sASwL, &sCiyf, &sccor, &s9otN, &stDVo, &sDVpO, &saj15, &sHCVw, &sLGb4)
+var mgw6D = l(&sYt4P, &sDdRu, &sJGi4)
+var mDStX = l(&scdez, &smXV9, &sSchZ, &s7JhH, &srtxG, &speOr)
+var mqL0A = l(&sF8Yu)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mvT8A = l(&suvtv)
+var meYgs = l(&s75pQ, &sTT9L)
+var mjTHD = l(&sF7A0)
+var mZFKa = lh(&hZFKa, &sa1vd, &s4I1L, &sOpIl, &s1vqq, &sdYuf, &s49Lx, &sXSTe, &szGna, &sul6F)
+var mOdTL = l(&sACJv, &ssVRm)
+var mHf7P = l(&sNqmf)
+var m1mX7 = l(&sx1tX, &s0DxK, &s8Jj4)
+var mCMDq = l(&sq07Q, &s6rYw, &sUoYM)
+var mjmoK = lh(&hjmoK, &sBX4A, &sAAdE, &sELbn, &sBmux, &snY0i, &sSeaW, &szzor, &sfSwr, &sR3Nb, &sujqt, &s0fW9, &sr7Kp)
+var mtL3J = l(&snOI3, &sAEUP, &sVQ5f)
+var mdwm8 = l(&sivGe, &sBLbn, &swuNn)
+var mhsV0 = lh(&hhsV0, &sRhNg, &sWERA, &sWhj4, &sbVj9, &shsfS, &sQl7Y, &sl0lw, &sTH1W, &sAFv3, &swQNq, &syBqy)
+var mlVGt = l(&subCP, &sy564, &sPzch)
+var mjyY1 = l(&sDNr1, &sQfZu, &sWna6, &sDv00)
+var mQwsZ = l(&sntM2)
+var myXoF = l(&s1rRH, &sAc6X)
+var mE60o = l(&snSvx)
+var mZdch = l(&s1pHI, &szL3V)
+var mAYeb = l(&sR8tt)
+var mYjd3 = l(&s00Mg, &sVJ1K)
+var mU8Ns = l(&shoK6, &swOa1)
+var mZl9m = l(&s3VMK, &sTyr9)
+var mF9q2 = l(&syaSD)
+var m3ZwP = l(&sSTWA, &s14fU)
+var mpjFf = l(&sV5Y2)
+var mHH3V = l(&s39gC, &s2cnn)
+var muQRb = l(&sVaxn)
+var msDo3 = l(&sRXmI, &sECVe)
+var mzwDu = l(&seRts)
+var mie2r = l(&ssFFV, &s5Kr5)
+var mUuBl = l(&sYDm7)
+var mqMv1 = l(&sq3kM, &sWEGf)
+var m9n6p = lh(&h9n6p, &scRb7, &sUcHT, &s73dF, &sScVM, &sLnGz, &st5Nu, &sXIBp, &spojQ, &sSwK3, &s9Io4, &sJmvi, &sQAMl)
+var mmHcI = l(&sDIMU)
+var md9JK = lh(&hd9JK, &sIqRv, &s0Brq, &sz4BI, &s6bOG, &sXhTj, &spm7M, &sokBI, &sk81D, &sqF4i, &sh2rz, &sa4Ju, &stHOD, &sNLLz, &s9paU, &s177T, &s3A4K, &sWTJr, &s3cDs, &soksf, &sHBtm, &sWlLf, &sPS4f)
+var mUdqC = l(&sovc3)
+var m5IyM = l(&sKYgO, &sAwv2, &sHCnS, &s8Swl)
+var mywBy = l(&sTJK0)
+var mBIhI = l(&sy4bk, &s5t7f, &sPWYu, &sw3ir, &sJqiy, &szUtO, &sXpU0)
+var miLLw = l(&sHxvW)
+var mGYYh = l(&slO5I)
+var mVykH = l(&sxcfv, &sExZg, &sjv7G)
+var mb2ry = l(&sDn6v)
+var mZwvp = l(&sjS61)
+var mAiTZ = l(&sIInE, &szG8z)
+var mzPD6 = l(&sa9dx)
+var mhSOs = l(&s9atv)
+var mNJMb = l(&sDHhK)
+var mITiz = l(&sgrv6)
+var mxxlQ = l(&sFRO1)
+var m8Rmc = l(&sSqqh, &si5tK, &szySH, &soRTY, &sGmov, &sOtzc, &sUiQy)
+var m2FQi = l(&sZcXK, &s3siG)
+var mf2DS = l(&scGhZ, &sjSaL, &sK8aC, &sHo78)
+var mpl3Z = l(&s2qSi, &srBKM)
+var mYyCk = l(&sQCXw, &sjgUF, &s3hW9)
+var mxdlN = l(&smThP, &sM2fZ)
+var m186K = l(&sEFY1)
+var m119K = l(&snMLQ)
+var mrNDu = l(&sy7mU, &sERud, &skeaF, &sFsD9, &sSLGe)
+var mpJks = l(&sfMMS)
+var mv2CI = l(&sFSRw)
+var m8HPN = l(&sDPov, &syCgW, &sOoGf, &szdCQ, &sEDZu)
+var m7Rld = l(&sPNM2, &sNkvx)
+var m2wwk = l(&s3FDt, &s5INH, &sv5GJ, &srDI2)
+var mqOuv = l(&shbXX, &sRHyK)
+var mAfRq = l(&sERsg, &stR53, &sb3gX)
+var mNU6o = l(&suOLZ, &sshGj)
+var mWiNX = l(&sy0kJ, &snIsq)
+var mt6Vr = l(&sSI98, &swo40)
+var mF6Zw = l(&sdCs3, &svZvy, &sOMSD, &siZ8e)
+var mvUmN = l(&slZc3, &saaSW)
+var mgKfb = l(&ssEIz)
+var mEjoE = l(&sVi99, &swY3s, &sSEeY, &sCbcA)
+var mklBH = l(&so0C2, &sA9dG)
+var mHGsB = l(&sTlFD, &sWege, &s6tDG)
+var m8Udf = l(&seJuj, &s6Z4d)
+var m8FyA = l(&sTO5m, &sgtg6, &sipUW, &sWYir)
+var mBqck = l(&siqkZ, &sqQKZ)
+var mbsko = l(&souC1, &si79Q, &s6oJ5, &siXUe, &sWap3)
+var mv2JX = l(&sc1qF, &sBEQn)
+var mCxI2 = l(&sojYG, &suyw7, &so473, &sDVIO)
+var mTUkU = l(&skgFk, &sPkrx)
+var mTpdm = l(&sd3Ic, &sYGD5, &st1rT, &s4LdO)
+var m7vI7 = l(&spnyQ, &srnGM)
+var m8Ngj = l(&sLmr6, &sNvfb, &sGoCW)
+var mYRpT = l(&susUz, &sDZIQ)
+var mPKGs = l(&sgbLo, &sILXt, &sIvLV, &sil7a)
+var mknlQ = l(&sw8XB, &sYdyY)
+var mRIdW = l(&smKBs, &sBkDT, &sMCKk, &sNnJP)
+var m3wUw = l(&so8GG, &sbh1S)
+var mWI7H = l(&sxJVd)
+var mcZFH = l(&s4CHA, &skYep)
+var m6Gts = l(&sULFK)
+var mAdtA = l(&sCdAz, &shttN, &spDtv)
+var mvAJD = l(&sCfSu)
+var mkAKm = l(&saKYJ, &sPy1y)
+var mvFaq = l(&szQil)
+var maTlz = lh(&haTlz, &seQkq, &s1jy4, &sn4IH, &sblNZ, &sJyUp, &sCyTb, &s9eBv, &sKnQE, &sKw9r, &sYGV1, &ssyjA, &sGbH0, &sFvM2, &sCj2x, &sgMdO, &s2BLF, &s23HT, &sCDnZ, &sd1KK, &sXGmn, &sPa7l, &sCpZj, &skRc6, &sDu26, &sCin9, &suATW, &sy2O2, &s9jGm, &s8dKY, &sNUWX, &sf2hQ)
+var mZXJg = l(&sLrWB)
+var meGmJ = lh(&heGmJ, &sFxQM, &sKRet, &sXMQ3, &syH94, &saVJp, &s33W7, &sbPnq, &sjp8k, &soVmk, &sEdM3, &sqZR6, &s1OmK, &sjElw, &sneox, &srxjL, &sTdIu, &soZkG, &sXWJz, &sM16Z, &sgMbQ, &stF5P, &sv4jF, &shXey, &siIfR, &sNnwW, &s7reF, &shvN1, &sDuel, &s8x0Z, &sayuc, &srN2t, &sPFP2, &sM8hV, &shami)
+var m1nYo = l(&sec8W)
+var m6DWF = l(&sPbIb, &sx3U0, &sVhmY)
+var mrXnD = l(&sZWQd)
+var mWCQK = l(&syG0k)
+var mAFg3 = l(&spqVO)
+var mQW2m = l(&sYyFF, &sfaVQ)
+var mV2NN = l(&st7Ja)
+var mHYmE = l(&sanZF)
+var mCQZS = l(&sdDKN)
+var mZPLJ = l(&ssXv8)
+var mvPWW = l(&sE4TH)
+var mpikC = l(&sTR1i)
+var mpaMM = l(&shFyc)
+var myRSj = lh(&hyRSj, &smjnt, &sBPyY, &suVw8, &sLLhA, &sw99F, &saH9A, &sho7h, &svybE, &sE39u, &s5Ww3, &sz9A5, &s2Btg)
+var mLsnM = l(&sqAi0)
+var mEF2X = lh(&hEF2X, &sIqxu, &sBCVh, &sa8jq, &s5QE1, &swV9J, &st9Re, &sqm6m, &s9cop, &soXRY, &s6C7P, &sakLw, &sEo3A, &sVKWX, &sNTrG, &sAzaX, &sec2s, &sjCf2, &sQFms, &s37hk, &sjxWN, &sHphU, &s3dX1)
+var mbsCH = l(&sWWtx)
+var mKGIR = l(&sEzTN, &sUijO, &s5ipq)
+var m80dY = l(&s47Xb, &sFzim, &scww1)
+var mRiiT = l(&sVE24, &sGmW4, &s2bWX)
+var mR98s = l(&sJ2b0)
+var mWvfn = l(&s9adE, &suJyT, &sX0Az, &soK8T, &sXoga, &sxfqc)
+var mlCpz = l(&sAHYR)
+
+var h85oR = smithy.MemberHash{Seed: 167, Slots: []uint16{
 	0, 22, 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 7, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0,
 	16, 1, 0, 11, 0, 0, 28, 0, 15, 0, 26, 0, 0, 0, 0, 0, 13, 0, 0, 21, 27, 0, 2, 25,
 	0, 0, 0, 0, 0, 0, 0, 8, 0, 5, 0, 0, 17, 0, 0, 0, 33, 0, 32, 31, 9, 0, 0, 0,
@@ -2147,109 +1131,109 @@ var hBuild = smithy.MemberHash{Seed: 167, Slots: []uint16{
 	0, 0, 20, 0, 0, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 24, 0, 0, 29, 0, 0,
 	0, 0, 0, 10, 0, 0, 0, 3,
 }}
-var hBuildBatch = smithy.MemberHash{Seed: 11829, Slots: []uint16{
+var helPN = smithy.MemberHash{Seed: 11829, Slots: []uint16{
 	26, 20, 29, 6, 23, 19, 0, 0, 13, 0, 21, 0, 25, 0, 15, 18, 10, 0, 0, 0, 1, 16, 22, 0,
 	0, 0, 11, 2, 0, 0, 0, 0, 0, 0, 31, 8, 7, 0, 27, 0, 0, 0, 4, 12, 28, 0, 0, 0,
 	0, 0, 14, 3, 0, 0, 0, 0, 5, 0, 30, 24, 9, 0, 0, 17,
 }}
-var hBuildPhaseType = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h8Be7 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 0, 3, 1, 0, 0, 6, 0, 4, 0, 5, 11, 0, 8, 0, 0, 0, 9, 7, 2, 0,
 	10, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hCodeCoverage = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hwoGR = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	1, 0, 3, 2, 0, 0, 5, 0, 6, 0, 0, 0, 0, 0, 0, 0, 10, 0, 7, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 9, 0, 4, 8,
 }}
-var hCommandExecution = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hcpFn = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	5, 10, 0, 0, 0, 3, 0, 0, 0, 2, 6, 9, 0, 0, 7, 0, 0, 0, 0, 8, 0, 0, 0, 0,
 	1, 0, 11, 4, 13, 0, 0, 12,
 }}
-var hComputeType = smithy.MemberHash{Seed: 32, Slots: []uint16{
+var hi1z0 = smithy.MemberHash{Seed: 32, Slots: []uint16{
 	0, 0, 8, 0, 7, 0, 9, 0, 0, 3, 0, 6, 4, 0, 11, 2, 0, 0, 0, 0, 5, 0, 0, 0,
 	0, 10, 1, 0, 12, 0, 0, 0,
 }}
-var hEnvironmentType = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hDbEg = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 8, 0, 11, 0, 6, 0, 2, 0, 0, 0, 0, 0, 3, 4, 7, 0, 10, 1, 0, 0, 12, 5, 0,
 	9, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hFleet = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h2eG2 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	1, 0, 15, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 12, 0,
 	0, 0, 14, 11, 0, 8, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 4, 0, 3, 0,
 	0, 0, 6, 13, 0, 16, 17, 0, 0, 0, 0, 0, 0, 0, 10, 0,
 }}
-var hLanguageType = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var htPjv = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 0, 0, 8, 0, 0, 0, 9, 10, 3, 0, 0, 0, 1, 0, 0, 6, 0, 0, 0, 0, 0, 0, 2,
 	0, 7, 0, 0, 0, 4, 0, 5,
 }}
-var hProject = smithy.MemberHash{Seed: 1652, Slots: []uint16{
+var hz2Wa = smithy.MemberHash{Seed: 1652, Slots: []uint16{
 	0, 0, 1, 0, 29, 0, 18, 0, 0, 7, 28, 6, 19, 0, 2, 0, 22, 0, 0, 21, 4, 14, 9, 0,
 	0, 0, 11, 26, 12, 0, 16, 3, 13, 0, 0, 25, 17, 0, 0, 24, 0, 15, 0, 0, 0, 20, 0, 0,
 	5, 0, 0, 0, 23, 10, 0, 8, 0, 0, 0, 27, 0, 0, 0, 0,
 }}
-var hProjectArtifacts = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hZUK4 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	3, 5, 0, 0, 6, 7, 0, 0, 9, 0, 0, 0, 0, 0, 0, 1, 4, 0, 0, 0, 8, 0, 10, 0,
 	0, 0, 0, 2, 0, 0, 0, 0,
 }}
-var hProjectEnvironment = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h1xbm = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 7, 0, 0, 0, 0, 3, 0, 0, 0, 9, 0, 0, 2, 6, 1, 12, 0, 0, 0, 0, 0, 0, 5,
 	0, 4, 11, 0, 0, 0, 8, 10,
 }}
-var hProjectSource = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hc09n = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 2, 0, 10, 0, 0, 5, 6, 3, 4, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 9, 0,
 	0, 0, 0, 0, 0, 0, 0, 7,
 }}
-var hPullRequestBuildApproverRole = smithy.MemberHash{Seed: 60, Slots: []uint16{
+var hYKOJ = smithy.MemberHash{Seed: 60, Slots: []uint16{
 	0, 12, 11, 9, 0, 0, 0, 0, 0, 6, 8, 0, 2, 0, 7, 3, 0, 0, 0, 0, 0, 14, 4, 1,
 	10, 13, 0, 0, 0, 0, 5, 0,
 }}
-var hReport = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var huRru = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 7, 9, 0, 1, 0, 12, 0, 0, 0, 0, 4, 3, 0, 0, 6, 0, 8, 0, 5, 0, 0, 2, 0,
 	11, 0, 10, 0, 0, 0, 0, 0,
 }}
-var hReportGroupTrendFieldType = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h8Du5 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 9, 8, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 7, 0, 0, 3, 0, 6, 0, 2, 0, 0, 0,
 	0, 0, 0, 1, 0, 0, 0, 4,
 }}
-var hSandbox = smithy.MemberHash{Seed: 40, Slots: []uint16{
+var hhGGf = smithy.MemberHash{Seed: 40, Slots: []uint16{
 	0, 0, 0, 14, 6, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 12, 0, 0,
 	9, 0, 0, 0, 0, 0, 0, 13, 4, 8, 15, 0, 3, 0, 0, 0, 5, 1, 7, 0, 0, 0, 0, 0,
 	0, 10, 2, 0, 18, 0, 19, 0, 0, 17, 11, 0, 0, 0, 0, 0,
 }}
-var hSandboxSession = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hAMDy = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 5, 0, 1, 3, 6, 4, 8, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 9,
 	0, 0, 0, 0, 0, 0, 2, 0,
 }}
-var hSourceType = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hcspI = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 0, 3, 0, 0, 0, 0, 9, 4, 0, 0, 0, 6, 0, 0, 0, 0, 8, 1, 0, 0, 0,
 	0, 0, 0, 0, 2, 5, 7, 0,
 }}
-var hTestCase = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hZFKa = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 4, 0, 1, 7, 0, 0, 0, 0, 0, 0, 0, 0, 6, 3, 8, 0, 5, 0,
 	0, 0, 0, 0, 0, 0, 9, 2,
 }}
-var hWebhook = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hjmoK = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 12, 0, 0, 3, 0, 10, 11, 0, 0, 0, 0, 0, 7, 0, 2, 0, 6, 9, 8, 0, 0, 1,
 	0, 0, 0, 0, 4, 0, 0, 5,
 }}
-var hWebhookFilterType = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hhsV0 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	2, 0, 6, 10, 0, 0, 0, 0, 0, 1, 9, 3, 0, 0, 0, 0, 0, 11, 8, 0, 0, 0, 0, 0,
 	7, 0, 4, 5, 0, 0, 0, 0,
 }}
-var hCreateFleetInput = smithy.MemberHash{Seed: 32, Slots: []uint16{
+var h9n6p = smithy.MemberHash{Seed: 32, Slots: []uint16{
 	0, 0, 2, 9, 5, 0, 0, 0, 10, 0, 0, 12, 3, 0, 11, 0, 4, 0, 7, 1, 0, 0, 0, 0,
 	0, 0, 6, 0, 0, 0, 8, 0,
 }}
-var hCreateProjectInput = smithy.MemberHash{Seed: 96, Slots: []uint16{
+var hd9JK = smithy.MemberHash{Seed: 96, Slots: []uint16{
 	0, 13, 0, 21, 0, 0, 0, 0, 0, 0, 22, 1, 16, 0, 0, 0, 17, 0, 0, 0, 4, 0, 3, 0,
 	7, 0, 0, 0, 0, 6, 0, 0, 5, 0, 0, 11, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 10,
 	19, 2, 0, 15, 0, 0, 0, 8, 12, 0, 20, 0, 9, 0, 0, 14,
 }}
-var hStartBuildBatchInput = smithy.MemberHash{Seed: 17245, Slots: []uint16{
+var haTlz = smithy.MemberHash{Seed: 17245, Slots: []uint16{
 	0, 8, 19, 17, 0, 0, 1, 10, 0, 30, 0, 9, 0, 0, 0, 3, 0, 5, 28, 7, 6, 2, 23, 31,
 	0, 0, 0, 0, 13, 11, 0, 18, 0, 0, 0, 24, 12, 4, 0, 29, 27, 0, 0, 0, 25, 0, 0, 0,
 	22, 0, 0, 16, 14, 0, 0, 26, 0, 20, 21, 15, 0, 0, 0, 0,
 }}
-var hStartBuildInput = smithy.MemberHash{Seed: 38, Slots: []uint16{
+var heGmJ = smithy.MemberHash{Seed: 38, Slots: []uint16{
 	0, 0, 0, 15, 0, 0, 17, 0, 0, 0, 6, 0, 0, 0, 0, 9, 0, 1, 0, 0, 0, 0, 0, 0,
 	5, 0, 13, 0, 0, 0, 16, 0, 0, 0, 3, 0, 0, 0, 0, 0, 14, 0, 34, 0, 0, 7, 0, 26,
 	0, 0, 20, 0, 0, 0, 0, 0, 0, 22, 31, 0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0,
@@ -2257,3272 +1241,3272 @@ var hStartBuildInput = smithy.MemberHash{Seed: 38, Slots: []uint16{
 	0, 0, 0, 33, 0, 0, 21, 0, 30, 8, 18, 0, 0, 0, 19, 0, 29, 25, 0, 0, 23, 12, 0, 0,
 	4, 0, 0, 0, 0, 0, 0, 27,
 }}
-var hUpdateFleetInput = smithy.MemberHash{Seed: 25, Slots: []uint16{
+var hyRSj = smithy.MemberHash{Seed: 25, Slots: []uint16{
 	0, 6, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 0, 12, 10, 0, 11, 7, 0, 0, 0, 4, 0, 0,
 	2, 9, 0, 0, 8, 0, 0, 5,
 }}
-var hUpdateProjectInput = smithy.MemberHash{Seed: 96, Slots: []uint16{
+var hEF2X = smithy.MemberHash{Seed: 96, Slots: []uint16{
 	0, 13, 0, 21, 0, 0, 0, 0, 0, 0, 22, 1, 16, 0, 0, 0, 17, 0, 0, 0, 4, 0, 3, 0,
 	7, 0, 0, 0, 0, 6, 0, 0, 5, 0, 0, 11, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 10,
 	19, 2, 0, 15, 0, 0, 0, 8, 12, 0, 20, 0, 9, 0, 0, 14,
 }}
 
-var sBatchDeleteBuilds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteBuilds, Type: smithy.ShapeTypeOperation, Ext: &eBatchDeleteBuilds})
-var sBatchGetBuildBatches = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetBuildBatches, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetBuildBatches})
-var sBatchGetBuilds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetBuilds, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetBuilds})
-var sBatchGetCommandExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetCommandExecutions, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetCommandExecutions})
-var sBatchGetFleets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetFleets, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetFleets})
-var sBatchGetProjects = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetProjects, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetProjects})
-var sBatchGetReportGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetReportGroups, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetReportGroups})
-var sBatchGetReports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetReports, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetReports})
-var sBatchGetSandboxes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetSandboxes, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetSandboxes})
-var sCreateFleet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFleet, Type: smithy.ShapeTypeOperation, Ext: &eCreateFleet})
-var sCreateProject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProject, Type: smithy.ShapeTypeOperation, Ext: &eCreateProject})
-var sCreateReportGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateReportGroup, Type: smithy.ShapeTypeOperation, Ext: &eCreateReportGroup})
-var sCreateWebhook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebhook, Type: smithy.ShapeTypeOperation, Ext: &eCreateWebhook})
-var sDeleteBuildBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBuildBatch, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBuildBatch})
-var sDeleteFleet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFleet, Type: smithy.ShapeTypeOperation, Ext: &eDeleteFleet})
-var sDeleteProject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProject, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProject})
-var sDeleteReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReport, Type: smithy.ShapeTypeOperation, Ext: &eDeleteReport})
-var sDeleteReportGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReportGroup, Type: smithy.ShapeTypeOperation, Ext: &eDeleteReportGroup})
-var sDeleteResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourcePolicy})
-var sDeleteSourceCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSourceCredentials, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSourceCredentials})
-var sDeleteWebhook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebhook, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWebhook})
-var sDescribeCodeCoverages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCodeCoverages, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCodeCoverages})
-var sDescribeTestCases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTestCases, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTestCases})
-var sGetReportGroupTrend = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReportGroupTrend, Type: smithy.ShapeTypeOperation, Ext: &eGetReportGroupTrend})
-var sGetResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetResourcePolicy})
-var sImportSourceCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportSourceCredentials, Type: smithy.ShapeTypeOperation, Ext: &eImportSourceCredentials})
-var sInvalidateProjectCache = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidateProjectCache, Type: smithy.ShapeTypeOperation, Ext: &eInvalidateProjectCache})
-var sListBuildBatches = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBuildBatches, Type: smithy.ShapeTypeOperation, Ext: &eListBuildBatches})
-var sListBuildBatchesForProject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBuildBatchesForProject, Type: smithy.ShapeTypeOperation, Ext: &eListBuildBatchesForProject})
-var sListBuilds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBuilds, Type: smithy.ShapeTypeOperation, Ext: &eListBuilds})
-var sListBuildsForProject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBuildsForProject, Type: smithy.ShapeTypeOperation, Ext: &eListBuildsForProject})
-var sListCommandExecutionsForSandbox = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCommandExecutionsForSandbox, Type: smithy.ShapeTypeOperation, Ext: &eListCommandExecutionsForSandbox})
-var sListCuratedEnvironmentImages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCuratedEnvironmentImages, Type: smithy.ShapeTypeOperation, Ext: &eListCuratedEnvironmentImages})
-var sListFleets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFleets, Type: smithy.ShapeTypeOperation, Ext: &eListFleets})
-var sListProjects = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProjects, Type: smithy.ShapeTypeOperation, Ext: &eListProjects})
-var sListReportGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportGroups, Type: smithy.ShapeTypeOperation, Ext: &eListReportGroups})
-var sListReports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReports, Type: smithy.ShapeTypeOperation, Ext: &eListReports})
-var sListReportsForReportGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportsForReportGroup, Type: smithy.ShapeTypeOperation, Ext: &eListReportsForReportGroup})
-var sListSandboxes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSandboxes, Type: smithy.ShapeTypeOperation, Ext: &eListSandboxes})
-var sListSandboxesForProject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSandboxesForProject, Type: smithy.ShapeTypeOperation, Ext: &eListSandboxesForProject})
-var sListSharedProjects = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSharedProjects, Type: smithy.ShapeTypeOperation, Ext: &eListSharedProjects})
-var sListSharedReportGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSharedReportGroups, Type: smithy.ShapeTypeOperation, Ext: &eListSharedReportGroups})
-var sListSourceCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSourceCredentials, Type: smithy.ShapeTypeOperation, Ext: &eListSourceCredentials})
-var sPutResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutResourcePolicy})
-var sRetryBuild = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryBuild, Type: smithy.ShapeTypeOperation, Ext: &eRetryBuild})
-var sRetryBuildBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryBuildBatch, Type: smithy.ShapeTypeOperation, Ext: &eRetryBuildBatch})
-var sStartBuild = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartBuild, Type: smithy.ShapeTypeOperation, Ext: &eStartBuild})
-var sStartBuildBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartBuildBatch, Type: smithy.ShapeTypeOperation, Ext: &eStartBuildBatch})
-var sStartCommandExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCommandExecution, Type: smithy.ShapeTypeOperation, Ext: &eStartCommandExecution})
-var sStartSandbox = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSandbox, Type: smithy.ShapeTypeOperation, Ext: &eStartSandbox})
-var sStartSandboxConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSandboxConnection, Type: smithy.ShapeTypeOperation, Ext: &eStartSandboxConnection})
-var sStopBuild = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopBuild, Type: smithy.ShapeTypeOperation, Ext: &eStopBuild})
-var sStopBuildBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopBuildBatch, Type: smithy.ShapeTypeOperation, Ext: &eStopBuildBatch})
-var sStopSandbox = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSandbox, Type: smithy.ShapeTypeOperation, Ext: &eStopSandbox})
-var sUpdateFleet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFleet, Type: smithy.ShapeTypeOperation, Ext: &eUpdateFleet})
-var sUpdateProject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProject, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProject})
-var sUpdateProjectVisibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProjectVisibility, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProjectVisibility})
-var sUpdateReportGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReportGroup, Type: smithy.ShapeTypeOperation, Ext: &eUpdateReportGroup})
-var sUpdateWebhook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWebhook, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWebhook})
-var s_CodeBuild_20161006 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodeBuild_20161006, Type: smithy.ShapeTypeService, Ext: &e_CodeBuild_20161006})
-var sAccountLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountLimitExceededException, Members: &mAccountLimitExceededException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccountLimitExceededException})
-var sAccountLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccountLimitExceededException_message})
-var sAccountSuspendedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountSuspendedException, Members: &mAccountSuspendedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccountSuspendedException})
-var sAccountSuspendedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccountSuspendedException_message})
-var sArtifactNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArtifactNamespace, Members: &mArtifactNamespace, Type: smithy.ShapeTypeEnum, Ext: &eArtifactNamespace})
-var sArtifactNamespace_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactNamespace_NONE})
-var sArtifactNamespace_BUILD_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactNamespace_BUILD_ID})
-var sArtifactPackaging = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArtifactPackaging, Members: &mArtifactPackaging, Type: smithy.ShapeTypeEnum, Ext: &eArtifactPackaging})
-var sArtifactPackaging_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactPackaging_NONE})
-var sArtifactPackaging_ZIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactPackaging_ZIP})
-var sArtifactsType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArtifactsType, Members: &mArtifactsType, Type: smithy.ShapeTypeEnum, Ext: &eArtifactsType})
-var sArtifactsType_CODEPIPELINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODEPIPELINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactsType_CODEPIPELINE})
-var sArtifactsType_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactsType_S3})
-var sArtifactsType_NO_ARTIFACTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_ARTIFACTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArtifactsType_NO_ARTIFACTS})
-var sAuthType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eAuthType})
-var sAuthType_OAUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthType_OAUTH})
-var sAuthType_BASIC_AUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BASIC_AUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthType_BASIC_AUTH})
-var sAuthType_PERSONAL_ACCESS_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERSONAL_ACCESS_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthType_PERSONAL_ACCESS_TOKEN})
-var sAuthType_CODECONNECTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODECONNECTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthType_CODECONNECTIONS})
-var sAuthType_SECRETS_MANAGER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECRETS_MANAGER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthType_SECRETS_MANAGER})
-var sAutoRetryConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoRetryConfig, Members: &mAutoRetryConfig, Type: smithy.ShapeTypeStructure, Ext: &eAutoRetryConfig})
-var sAutoRetryConfig_autoRetryLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoRetryLimit", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eAutoRetryConfig_autoRetryLimit})
-var sAutoRetryConfig_autoRetryNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoRetryNumber", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eAutoRetryConfig_autoRetryNumber})
-var sAutoRetryConfig_nextAutoRetry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextAutoRetry", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAutoRetryConfig_nextAutoRetry})
-var sAutoRetryConfig_previousAutoRetry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "previousAutoRetry", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAutoRetryConfig_previousAutoRetry})
-var sBatchReportModeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchReportModeType, Members: &mBatchReportModeType, Type: smithy.ShapeTypeEnum, Ext: &eBatchReportModeType})
-var sBatchReportModeType_REPORT_INDIVIDUAL_BUILDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPORT_INDIVIDUAL_BUILDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReportModeType_REPORT_INDIVIDUAL_BUILDS})
-var sBatchReportModeType_REPORT_AGGREGATED_BATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPORT_AGGREGATED_BATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchReportModeType_REPORT_AGGREGATED_BATCH})
-var sBatchRestrictions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchRestrictions, Members: &mBatchRestrictions, Type: smithy.ShapeTypeStructure, Ext: &eBatchRestrictions})
-var sBatchRestrictions_maximumBuildsAllowed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumBuildsAllowed", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eBatchRestrictions_maximumBuildsAllowed})
-var sBatchRestrictions_computeTypesAllowed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeTypesAllowed", ID: &i_ComputeTypesAllowed, Members: &m_ComputeTypesAllowed, Type: smithy.ShapeTypeList, Ext: &eBatchRestrictions_computeTypesAllowed})
-var sBatchRestrictions_fleetsAllowed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fleetsAllowed", ID: &i_FleetsAllowed, Members: &m_FleetsAllowed, Type: smithy.ShapeTypeList, Ext: &eBatchRestrictions_fleetsAllowed})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sBucketOwnerAccess = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBucketOwnerAccess, Members: &mBucketOwnerAccess, Type: smithy.ShapeTypeEnum, Ext: &eBucketOwnerAccess})
-var sBucketOwnerAccess_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBucketOwnerAccess_NONE})
-var sBucketOwnerAccess_READ_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBucketOwnerAccess_READ_ONLY})
-var sBucketOwnerAccess_FULL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBucketOwnerAccess_FULL})
-var sBuild = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuild, Members: &mBuild, Type: smithy.ShapeTypeStructure, Ext: &eBuild})
-var sBuild_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuild_id})
-var sBuild_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuild_arn})
-var sBuild_buildNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildNumber", ID: &i_WrapperLong, Type: smithy.ShapeTypeLong, Ext: &eBuild_buildNumber})
-var sBuild_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBuild_startTime})
-var sBuild_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBuild_endTime})
-var sBuild_currentPhase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentPhase", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuild_currentPhase})
-var sBuild_buildStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildStatus", ID: &iStatusType, Members: &mStatusType, Type: smithy.ShapeTypeEnum, Ext: &eBuild_buildStatus})
-var sBuild_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuild_sourceVersion})
-var sBuild_resolvedSourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedSourceVersion", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuild_resolvedSourceVersion})
-var sBuild_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuild_projectName})
-var sBuild_phases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phases", ID: &i_BuildPhases, Members: &m_BuildPhases, Type: smithy.ShapeTypeList, Ext: &eBuild_phases})
-var sBuild_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iProjectSource, Members: &mProjectSource, Type: smithy.ShapeTypeStructure, Ext: &eBuild_source})
-var sBuild_secondarySources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySources", ID: &i_ProjectSources, Members: &m_ProjectSources, Type: smithy.ShapeTypeList, Ext: &eBuild_secondarySources})
-var sBuild_secondarySourceVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySourceVersions", ID: &i_ProjectSecondarySourceVersions, Members: &m_ProjectSecondarySourceVersions, Type: smithy.ShapeTypeList, Ext: &eBuild_secondarySourceVersions})
-var sBuild_artifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifacts", ID: &iBuildArtifacts, Members: &mBuildArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eBuild_artifacts})
-var sBuild_secondaryArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryArtifacts", ID: &i_BuildArtifactsList, Members: &m_BuildArtifactsList, Type: smithy.ShapeTypeList, Ext: &eBuild_secondaryArtifacts})
-var sBuild_cache = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cache", ID: &iProjectCache, Members: &mProjectCache, Type: smithy.ShapeTypeStructure, Ext: &eBuild_cache})
-var sBuild_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iProjectEnvironment, Members: &mProjectEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eBuild_environment})
-var sBuild_serviceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceRole", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuild_serviceRole})
-var sBuild_logs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logs", ID: &iLogsLocation, Members: &mLogsLocation, Type: smithy.ShapeTypeStructure, Ext: &eBuild_logs})
-var sBuild_timeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutInMinutes", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eBuild_timeoutInMinutes})
-var sBuild_queuedTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuedTimeoutInMinutes", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eBuild_queuedTimeoutInMinutes})
-var sBuild_buildComplete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildComplete", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eBuild_buildComplete})
-var sBuild_initiator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiator", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuild_initiator})
-var sBuild_vpcConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfig", ID: &iVpcConfig, Members: &mVpcConfig, Type: smithy.ShapeTypeStructure, Ext: &eBuild_vpcConfig})
-var sBuild_networkInterface = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkInterface", ID: &iNetworkInterface, Members: &mNetworkInterface, Type: smithy.ShapeTypeStructure, Ext: &eBuild_networkInterface})
-var sBuild_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuild_encryptionKey})
-var sBuild_exportedEnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportedEnvironmentVariables", ID: &i_ExportedEnvironmentVariables, Members: &m_ExportedEnvironmentVariables, Type: smithy.ShapeTypeList, Ext: &eBuild_exportedEnvironmentVariables})
-var sBuild_reportArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportArns", ID: &i_BuildReportArns, Members: &m_BuildReportArns, Type: smithy.ShapeTypeList, Ext: &eBuild_reportArns})
-var sBuild_fileSystemLocations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemLocations", ID: &i_ProjectFileSystemLocations, Members: &m_ProjectFileSystemLocations, Type: smithy.ShapeTypeList, Ext: &eBuild_fileSystemLocations})
-var sBuild_debugSession = smithy.NewStaticSchema(smithy.StaticSchema{Member: "debugSession", ID: &iDebugSession, Members: &mDebugSession, Type: smithy.ShapeTypeStructure, Ext: &eBuild_debugSession})
-var sBuild_buildBatchArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatchArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuild_buildBatchArn})
-var sBuild_autoRetryConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoRetryConfig", ID: &iAutoRetryConfig, Members: &mAutoRetryConfig, Type: smithy.ShapeTypeStructure, Ext: &eBuild_autoRetryConfig})
-var sBuildArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildArtifacts, Members: &mBuildArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eBuildArtifacts})
-var sBuildArtifacts_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuildArtifacts_location})
-var sBuildArtifacts_sha256sum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sha256sum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuildArtifacts_sha256sum})
-var sBuildArtifacts_md5sum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "md5sum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuildArtifacts_md5sum})
-var sBuildArtifacts_overrideArtifactName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrideArtifactName", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eBuildArtifacts_overrideArtifactName})
-var sBuildArtifacts_encryptionDisabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionDisabled", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eBuildArtifacts_encryptionDisabled})
-var sBuildArtifacts_artifactIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactIdentifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuildArtifacts_artifactIdentifier})
-var sBuildArtifacts_bucketOwnerAccess = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketOwnerAccess", ID: &iBucketOwnerAccess, Members: &mBucketOwnerAccess, Type: smithy.ShapeTypeEnum, Ext: &eBuildArtifacts_bucketOwnerAccess})
-var s_BuildArtifactsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildArtifactsList, Members: &m_BuildArtifactsList, Type: smithy.ShapeTypeList, Ext: &e_BuildArtifactsList})
-var s_BuildArtifactsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBuildArtifacts, Members: &mBuildArtifacts, Type: smithy.ShapeTypeStructure, Ext: &e_BuildArtifactsList_member})
-var sBuildBatch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildBatch, Members: &mBuildBatch, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatch})
-var sBuildBatch_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuildBatch_id})
-var sBuildBatch_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuildBatch_arn})
-var sBuildBatch_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBuildBatch_startTime})
-var sBuildBatch_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBuildBatch_endTime})
-var sBuildBatch_currentPhase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentPhase", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuildBatch_currentPhase})
-var sBuildBatch_buildBatchStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatchStatus", ID: &iStatusType, Members: &mStatusType, Type: smithy.ShapeTypeEnum, Ext: &eBuildBatch_buildBatchStatus})
-var sBuildBatch_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuildBatch_sourceVersion})
-var sBuildBatch_resolvedSourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedSourceVersion", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuildBatch_resolvedSourceVersion})
-var sBuildBatch_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuildBatch_projectName})
-var sBuildBatch_phases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phases", ID: &i_BuildBatchPhases, Members: &m_BuildBatchPhases, Type: smithy.ShapeTypeList, Ext: &eBuildBatch_phases})
-var sBuildBatch_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iProjectSource, Members: &mProjectSource, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatch_source})
-var sBuildBatch_secondarySources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySources", ID: &i_ProjectSources, Members: &m_ProjectSources, Type: smithy.ShapeTypeList, Ext: &eBuildBatch_secondarySources})
-var sBuildBatch_secondarySourceVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySourceVersions", ID: &i_ProjectSecondarySourceVersions, Members: &m_ProjectSecondarySourceVersions, Type: smithy.ShapeTypeList, Ext: &eBuildBatch_secondarySourceVersions})
-var sBuildBatch_artifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifacts", ID: &iBuildArtifacts, Members: &mBuildArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatch_artifacts})
-var sBuildBatch_secondaryArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryArtifacts", ID: &i_BuildArtifactsList, Members: &m_BuildArtifactsList, Type: smithy.ShapeTypeList, Ext: &eBuildBatch_secondaryArtifacts})
-var sBuildBatch_cache = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cache", ID: &iProjectCache, Members: &mProjectCache, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatch_cache})
-var sBuildBatch_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iProjectEnvironment, Members: &mProjectEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatch_environment})
-var sBuildBatch_serviceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceRole", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuildBatch_serviceRole})
-var sBuildBatch_logConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logConfig", ID: &iLogsConfig, Members: &mLogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatch_logConfig})
-var sBuildBatch_buildTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildTimeoutInMinutes", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eBuildBatch_buildTimeoutInMinutes})
-var sBuildBatch_queuedTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuedTimeoutInMinutes", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eBuildBatch_queuedTimeoutInMinutes})
-var sBuildBatch_complete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "complete", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eBuildBatch_complete})
-var sBuildBatch_initiator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initiator", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuildBatch_initiator})
-var sBuildBatch_vpcConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfig", ID: &iVpcConfig, Members: &mVpcConfig, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatch_vpcConfig})
-var sBuildBatch_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuildBatch_encryptionKey})
-var sBuildBatch_buildBatchNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatchNumber", ID: &i_WrapperLong, Type: smithy.ShapeTypeLong, Ext: &eBuildBatch_buildBatchNumber})
-var sBuildBatch_fileSystemLocations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemLocations", ID: &i_ProjectFileSystemLocations, Members: &m_ProjectFileSystemLocations, Type: smithy.ShapeTypeList, Ext: &eBuildBatch_fileSystemLocations})
-var sBuildBatch_buildBatchConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatchConfig", ID: &iProjectBuildBatchConfig, Members: &mProjectBuildBatchConfig, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatch_buildBatchConfig})
-var sBuildBatch_buildGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildGroups", ID: &i_BuildGroups, Members: &m_BuildGroups, Type: smithy.ShapeTypeList, Ext: &eBuildBatch_buildGroups})
-var sBuildBatch_debugSessionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "debugSessionEnabled", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eBuildBatch_debugSessionEnabled})
-var sBuildBatch_reportArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportArns", ID: &i_BuildReportArns, Members: &m_BuildReportArns, Type: smithy.ShapeTypeList, Ext: &eBuildBatch_reportArns})
-var s_BuildBatches = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildBatches, Members: &m_BuildBatches, Type: smithy.ShapeTypeList, Ext: &e_BuildBatches})
-var s_BuildBatches_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBuildBatch, Members: &mBuildBatch, Type: smithy.ShapeTypeStructure, Ext: &e_BuildBatches_member})
-var sBuildBatchFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildBatchFilter, Members: &mBuildBatchFilter, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatchFilter})
-var sBuildBatchFilter_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatusType, Members: &mStatusType, Type: smithy.ShapeTypeEnum, Ext: &eBuildBatchFilter_status})
-var s_BuildBatchIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildBatchIds, Members: &m_BuildBatchIds, Type: smithy.ShapeTypeList, Ext: &e_BuildBatchIds})
-var s_BuildBatchIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_BuildBatchIds_member})
-var sBuildBatchPhase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildBatchPhase, Members: &mBuildBatchPhase, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatchPhase})
-var sBuildBatchPhase_phaseType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phaseType", ID: &iBuildBatchPhaseType, Members: &mBuildBatchPhaseType, Type: smithy.ShapeTypeEnum, Ext: &eBuildBatchPhase_phaseType})
-var sBuildBatchPhase_phaseStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phaseStatus", ID: &iStatusType, Members: &mStatusType, Type: smithy.ShapeTypeEnum, Ext: &eBuildBatchPhase_phaseStatus})
-var sBuildBatchPhase_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBuildBatchPhase_startTime})
-var sBuildBatchPhase_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBuildBatchPhase_endTime})
-var sBuildBatchPhase_durationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationInSeconds", ID: &i_WrapperLong, Type: smithy.ShapeTypeLong, Ext: &eBuildBatchPhase_durationInSeconds})
-var sBuildBatchPhase_contexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contexts", ID: &i_PhaseContexts, Members: &m_PhaseContexts, Type: smithy.ShapeTypeList, Ext: &eBuildBatchPhase_contexts})
-var s_BuildBatchPhases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildBatchPhases, Members: &m_BuildBatchPhases, Type: smithy.ShapeTypeList, Ext: &e_BuildBatchPhases})
-var s_BuildBatchPhases_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBuildBatchPhase, Members: &mBuildBatchPhase, Type: smithy.ShapeTypeStructure, Ext: &e_BuildBatchPhases_member})
-var sBuildBatchPhaseType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildBatchPhaseType, Members: &mBuildBatchPhaseType, Type: smithy.ShapeTypeEnum, Ext: &eBuildBatchPhaseType})
-var sBuildBatchPhaseType_SUBMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatchPhaseType_SUBMITTED})
-var sBuildBatchPhaseType_DOWNLOAD_BATCHSPEC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOWNLOAD_BATCHSPEC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatchPhaseType_DOWNLOAD_BATCHSPEC})
-var sBuildBatchPhaseType_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatchPhaseType_IN_PROGRESS})
-var sBuildBatchPhaseType_COMBINE_ARTIFACTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMBINE_ARTIFACTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatchPhaseType_COMBINE_ARTIFACTS})
-var sBuildBatchPhaseType_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatchPhaseType_SUCCEEDED})
-var sBuildBatchPhaseType_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatchPhaseType_FAILED})
-var sBuildBatchPhaseType_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildBatchPhaseType_STOPPED})
-var sBuildGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildGroup, Members: &mBuildGroup, Type: smithy.ShapeTypeStructure, Ext: &eBuildGroup})
-var sBuildGroup_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuildGroup_identifier})
-var sBuildGroup_dependsOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependsOn", ID: &i_Identifiers, Members: &m_Identifiers, Type: smithy.ShapeTypeList, Ext: &eBuildGroup_dependsOn})
-var sBuildGroup_ignoreFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ignoreFailure", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eBuildGroup_ignoreFailure})
-var sBuildGroup_currentBuildSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentBuildSummary", ID: &iBuildSummary, Members: &mBuildSummary, Type: smithy.ShapeTypeStructure, Ext: &eBuildGroup_currentBuildSummary})
-var sBuildGroup_priorBuildSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priorBuildSummaryList", ID: &i_BuildSummaries, Members: &m_BuildSummaries, Type: smithy.ShapeTypeList, Ext: &eBuildGroup_priorBuildSummaryList})
-var s_BuildGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildGroups, Members: &m_BuildGroups, Type: smithy.ShapeTypeList, Ext: &e_BuildGroups})
-var s_BuildGroups_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBuildGroup, Members: &mBuildGroup, Type: smithy.ShapeTypeStructure, Ext: &e_BuildGroups_member})
-var s_BuildIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildIds, Members: &m_BuildIds, Type: smithy.ShapeTypeList, Ext: &e_BuildIds})
-var s_BuildIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_BuildIds_member})
-var sBuildNotDeleted = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildNotDeleted, Members: &mBuildNotDeleted, Type: smithy.ShapeTypeStructure, Ext: &eBuildNotDeleted})
-var sBuildNotDeleted_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBuildNotDeleted_id})
-var sBuildNotDeleted_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuildNotDeleted_statusCode})
-var sBuildPhase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildPhase, Members: &mBuildPhase, Type: smithy.ShapeTypeStructure, Ext: &eBuildPhase})
-var sBuildPhase_phaseType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phaseType", ID: &iBuildPhaseType, Members: &mBuildPhaseType, Type: smithy.ShapeTypeEnum, Ext: &eBuildPhase_phaseType})
-var sBuildPhase_phaseStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phaseStatus", ID: &iStatusType, Members: &mStatusType, Type: smithy.ShapeTypeEnum, Ext: &eBuildPhase_phaseStatus})
-var sBuildPhase_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBuildPhase_startTime})
-var sBuildPhase_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBuildPhase_endTime})
-var sBuildPhase_durationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationInSeconds", ID: &i_WrapperLong, Type: smithy.ShapeTypeLong, Ext: &eBuildPhase_durationInSeconds})
-var sBuildPhase_contexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contexts", ID: &i_PhaseContexts, Members: &m_PhaseContexts, Type: smithy.ShapeTypeList, Ext: &eBuildPhase_contexts})
-var s_BuildPhases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildPhases, Members: &m_BuildPhases, Type: smithy.ShapeTypeList, Ext: &e_BuildPhases})
-var s_BuildPhases_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBuildPhase, Members: &mBuildPhase, Type: smithy.ShapeTypeStructure, Ext: &e_BuildPhases_member})
-var sBuildPhaseType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildPhaseType, Members: &mBuildPhaseType, Type: smithy.ShapeTypeEnum, Ext: &eBuildPhaseType})
-var sBuildPhaseType_SUBMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildPhaseType_SUBMITTED})
-var sBuildPhaseType_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildPhaseType_QUEUED})
-var sBuildPhaseType_PROVISIONING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVISIONING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildPhaseType_PROVISIONING})
-var sBuildPhaseType_DOWNLOAD_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOWNLOAD_SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildPhaseType_DOWNLOAD_SOURCE})
-var sBuildPhaseType_INSTALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildPhaseType_INSTALL})
-var sBuildPhaseType_PRE_BUILD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRE_BUILD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildPhaseType_PRE_BUILD})
-var sBuildPhaseType_BUILD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildPhaseType_BUILD})
-var sBuildPhaseType_POST_BUILD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POST_BUILD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildPhaseType_POST_BUILD})
-var sBuildPhaseType_UPLOAD_ARTIFACTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPLOAD_ARTIFACTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildPhaseType_UPLOAD_ARTIFACTS})
-var sBuildPhaseType_FINALIZING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FINALIZING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildPhaseType_FINALIZING})
-var sBuildPhaseType_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildPhaseType_COMPLETED})
-var s_BuildReportArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildReportArns, Members: &m_BuildReportArns, Type: smithy.ShapeTypeList, Ext: &e_BuildReportArns})
-var s_BuildReportArns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_BuildReportArns_member})
-var s_Builds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Builds, Members: &m_Builds, Type: smithy.ShapeTypeList, Ext: &e_Builds})
-var s_Builds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBuild, Members: &mBuild, Type: smithy.ShapeTypeStructure, Ext: &e_Builds_member})
-var s_BuildsNotDeleted = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildsNotDeleted, Members: &m_BuildsNotDeleted, Type: smithy.ShapeTypeList, Ext: &e_BuildsNotDeleted})
-var s_BuildsNotDeleted_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBuildNotDeleted, Members: &mBuildNotDeleted, Type: smithy.ShapeTypeStructure, Ext: &e_BuildsNotDeleted_member})
-var sBuildStatusConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildStatusConfig, Members: &mBuildStatusConfig, Type: smithy.ShapeTypeStructure, Ext: &eBuildStatusConfig})
-var sBuildStatusConfig_context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "context", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuildStatusConfig_context})
-var sBuildStatusConfig_targetUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetUrl", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuildStatusConfig_targetUrl})
-var s_BuildSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildSummaries, Members: &m_BuildSummaries, Type: smithy.ShapeTypeList, Ext: &e_BuildSummaries})
-var s_BuildSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBuildSummary, Members: &mBuildSummary, Type: smithy.ShapeTypeStructure, Ext: &e_BuildSummaries_member})
-var sBuildSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildSummary, Members: &mBuildSummary, Type: smithy.ShapeTypeStructure, Ext: &eBuildSummary})
-var sBuildSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuildSummary_arn})
-var sBuildSummary_requestedOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestedOn", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBuildSummary_requestedOn})
-var sBuildSummary_buildStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildStatus", ID: &iStatusType, Members: &mStatusType, Type: smithy.ShapeTypeEnum, Ext: &eBuildSummary_buildStatus})
-var sBuildSummary_primaryArtifact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "primaryArtifact", ID: &iResolvedArtifact, Members: &mResolvedArtifact, Type: smithy.ShapeTypeStructure, Ext: &eBuildSummary_primaryArtifact})
-var sBuildSummary_secondaryArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryArtifacts", ID: &i_ResolvedSecondaryArtifacts, Members: &m_ResolvedSecondaryArtifacts, Type: smithy.ShapeTypeList, Ext: &eBuildSummary_secondaryArtifacts})
-var s_BuildTimeOut = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildTimeOut, Type: smithy.ShapeTypeInteger, Ext: &e_BuildTimeOut})
-var sCacheMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCacheMode, Members: &mCacheMode, Type: smithy.ShapeTypeEnum, Ext: &eCacheMode})
-var sCacheMode_LOCAL_DOCKER_LAYER_CACHE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL_DOCKER_LAYER_CACHE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheMode_LOCAL_DOCKER_LAYER_CACHE})
-var sCacheMode_LOCAL_SOURCE_CACHE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL_SOURCE_CACHE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheMode_LOCAL_SOURCE_CACHE})
-var sCacheMode_LOCAL_CUSTOM_CACHE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL_CUSTOM_CACHE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheMode_LOCAL_CUSTOM_CACHE})
-var sCacheType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCacheType, Members: &mCacheType, Type: smithy.ShapeTypeEnum, Ext: &eCacheType})
-var sCacheType_NO_CACHE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_CACHE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheType_NO_CACHE})
-var sCacheType_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheType_S3})
-var sCacheType_LOCAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheType_LOCAL})
-var sCloudWatchLogsConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchLogsConfig, Members: &mCloudWatchLogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchLogsConfig})
-var sCloudWatchLogsConfig_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLogsConfigStatusType, Members: &mLogsConfigStatusType, Type: smithy.ShapeTypeEnum, Ext: &eCloudWatchLogsConfig_status})
-var sCloudWatchLogsConfig_groupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLogsConfig_groupName})
-var sCloudWatchLogsConfig_streamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLogsConfig_streamName})
-var sCodeCoverage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeCoverage, Members: &mCodeCoverage, Type: smithy.ShapeTypeStructure, Ext: &eCodeCoverage})
-var sCodeCoverage_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCodeCoverage_id})
-var sCodeCoverage_reportARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportARN", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCodeCoverage_reportARN})
-var sCodeCoverage_filePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filePath", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCodeCoverage_filePath})
-var sCodeCoverage_lineCoveragePercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lineCoveragePercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eCodeCoverage_lineCoveragePercentage})
-var sCodeCoverage_linesCovered = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linesCovered", ID: &i_NonNegativeInt, Type: smithy.ShapeTypeInteger, Ext: &eCodeCoverage_linesCovered})
-var sCodeCoverage_linesMissed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linesMissed", ID: &i_NonNegativeInt, Type: smithy.ShapeTypeInteger, Ext: &eCodeCoverage_linesMissed})
-var sCodeCoverage_branchCoveragePercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchCoveragePercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eCodeCoverage_branchCoveragePercentage})
-var sCodeCoverage_branchesCovered = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchesCovered", ID: &i_NonNegativeInt, Type: smithy.ShapeTypeInteger, Ext: &eCodeCoverage_branchesCovered})
-var sCodeCoverage_branchesMissed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchesMissed", ID: &i_NonNegativeInt, Type: smithy.ShapeTypeInteger, Ext: &eCodeCoverage_branchesMissed})
-var sCodeCoverage_expired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expired", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCodeCoverage_expired})
-var sCodeCoverageReportSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeCoverageReportSummary, Members: &mCodeCoverageReportSummary, Type: smithy.ShapeTypeStructure, Ext: &eCodeCoverageReportSummary})
-var sCodeCoverageReportSummary_lineCoveragePercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lineCoveragePercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eCodeCoverageReportSummary_lineCoveragePercentage})
-var sCodeCoverageReportSummary_linesCovered = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linesCovered", ID: &i_NonNegativeInt, Type: smithy.ShapeTypeInteger, Ext: &eCodeCoverageReportSummary_linesCovered})
-var sCodeCoverageReportSummary_linesMissed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "linesMissed", ID: &i_NonNegativeInt, Type: smithy.ShapeTypeInteger, Ext: &eCodeCoverageReportSummary_linesMissed})
-var sCodeCoverageReportSummary_branchCoveragePercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchCoveragePercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eCodeCoverageReportSummary_branchCoveragePercentage})
-var sCodeCoverageReportSummary_branchesCovered = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchesCovered", ID: &i_NonNegativeInt, Type: smithy.ShapeTypeInteger, Ext: &eCodeCoverageReportSummary_branchesCovered})
-var sCodeCoverageReportSummary_branchesMissed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchesMissed", ID: &i_NonNegativeInt, Type: smithy.ShapeTypeInteger, Ext: &eCodeCoverageReportSummary_branchesMissed})
-var s_CodeCoverages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodeCoverages, Members: &m_CodeCoverages, Type: smithy.ShapeTypeList, Ext: &e_CodeCoverages})
-var s_CodeCoverages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCodeCoverage, Members: &mCodeCoverage, Type: smithy.ShapeTypeStructure, Ext: &e_CodeCoverages_member})
-var sCommandExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommandExecution, Members: &mCommandExecution, Type: smithy.ShapeTypeStructure, Ext: &eCommandExecution})
-var sCommandExecution_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCommandExecution_id})
-var sCommandExecution_sandboxId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sandboxId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCommandExecution_sandboxId})
-var sCommandExecution_submitTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submitTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCommandExecution_submitTime})
-var sCommandExecution_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCommandExecution_startTime})
-var sCommandExecution_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCommandExecution_endTime})
-var sCommandExecution_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCommandExecution_status})
-var sCommandExecution_command = smithy.NewStaticSchema(smithy.StaticSchema{Member: "command", ID: &i_SensitiveNonEmptyString, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCommandExecution_command})
-var sCommandExecution_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCommandType, Members: &mCommandType, Type: smithy.ShapeTypeEnum, Ext: &eCommandExecution_type})
-var sCommandExecution_exitCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exitCode", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCommandExecution_exitCode})
-var sCommandExecution_standardOutputContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "standardOutputContent", ID: &i_SensitiveNonEmptyString, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCommandExecution_standardOutputContent})
-var sCommandExecution_standardErrContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "standardErrContent", ID: &i_SensitiveNonEmptyString, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCommandExecution_standardErrContent})
-var sCommandExecution_logs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logs", ID: &iLogsLocation, Members: &mLogsLocation, Type: smithy.ShapeTypeStructure, Ext: &eCommandExecution_logs})
-var sCommandExecution_sandboxArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sandboxArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCommandExecution_sandboxArn})
-var s_CommandExecutionIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommandExecutionIds, Members: &m_CommandExecutionIds, Type: smithy.ShapeTypeList, Ext: &e_CommandExecutionIds})
-var s_CommandExecutionIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_CommandExecutionIds_member})
-var s_CommandExecutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommandExecutions, Members: &m_CommandExecutions, Type: smithy.ShapeTypeList, Ext: &e_CommandExecutions})
-var s_CommandExecutions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCommandExecution, Members: &mCommandExecution, Type: smithy.ShapeTypeStructure, Ext: &e_CommandExecutions_member})
-var sCommandType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommandType, Members: &mCommandType, Type: smithy.ShapeTypeEnum, Ext: &eCommandType})
-var sCommandType_SHELL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHELL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCommandType_SHELL})
-var sComputeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeConfiguration, Members: &mComputeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eComputeConfiguration})
-var sComputeConfiguration_vCpu = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vCpu", ID: &i_WrapperLong, Type: smithy.ShapeTypeLong, Ext: &eComputeConfiguration_vCpu})
-var sComputeConfiguration_memory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memory", ID: &i_WrapperLong, Type: smithy.ShapeTypeLong, Ext: &eComputeConfiguration_memory})
-var sComputeConfiguration_disk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disk", ID: &i_WrapperLong, Type: smithy.ShapeTypeLong, Ext: &eComputeConfiguration_disk})
-var sComputeConfiguration_machineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "machineType", ID: &iMachineType, Members: &mMachineType, Type: smithy.ShapeTypeEnum, Ext: &eComputeConfiguration_machineType})
-var sComputeConfiguration_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eComputeConfiguration_instanceType})
-var sComputeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeType, Members: &mComputeType, Type: smithy.ShapeTypeEnum, Ext: &eComputeType})
-var sComputeType_BUILD_GENERAL1_SMALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_GENERAL1_SMALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeType_BUILD_GENERAL1_SMALL})
-var sComputeType_BUILD_GENERAL1_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_GENERAL1_MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeType_BUILD_GENERAL1_MEDIUM})
-var sComputeType_BUILD_GENERAL1_LARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_GENERAL1_LARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeType_BUILD_GENERAL1_LARGE})
-var sComputeType_BUILD_GENERAL1_XLARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_GENERAL1_XLARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeType_BUILD_GENERAL1_XLARGE})
-var sComputeType_BUILD_GENERAL1_2XLARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_GENERAL1_2XLARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeType_BUILD_GENERAL1_2XLARGE})
-var sComputeType_BUILD_LAMBDA_1GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_LAMBDA_1GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeType_BUILD_LAMBDA_1GB})
-var sComputeType_BUILD_LAMBDA_2GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_LAMBDA_2GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeType_BUILD_LAMBDA_2GB})
-var sComputeType_BUILD_LAMBDA_4GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_LAMBDA_4GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeType_BUILD_LAMBDA_4GB})
-var sComputeType_BUILD_LAMBDA_8GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_LAMBDA_8GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeType_BUILD_LAMBDA_8GB})
-var sComputeType_BUILD_LAMBDA_10GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_LAMBDA_10GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeType_BUILD_LAMBDA_10GB})
-var sComputeType_ATTRIBUTE_BASED_COMPUTE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ATTRIBUTE_BASED_COMPUTE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeType_ATTRIBUTE_BASED_COMPUTE})
-var sComputeType_CUSTOM_INSTANCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM_INSTANCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeType_CUSTOM_INSTANCE_TYPE})
-var s_ComputeTypesAllowed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComputeTypesAllowed, Members: &m_ComputeTypesAllowed, Type: smithy.ShapeTypeList, Ext: &e_ComputeTypesAllowed})
-var s_ComputeTypesAllowed_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_ComputeTypesAllowed_member})
-var sCredentialProviderType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredentialProviderType, Members: &mCredentialProviderType, Type: smithy.ShapeTypeEnum, Ext: &eCredentialProviderType})
-var sCredentialProviderType_SECRETS_MANAGER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECRETS_MANAGER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCredentialProviderType_SECRETS_MANAGER})
-var sDebugSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDebugSession, Members: &mDebugSession, Type: smithy.ShapeTypeStructure, Ext: &eDebugSession})
-var sDebugSession_sessionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionEnabled", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDebugSession_sessionEnabled})
-var sDebugSession_sessionTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionTarget", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eDebugSession_sessionTarget})
-var sDockerServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDockerServer, Members: &mDockerServer, Type: smithy.ShapeTypeStructure, Ext: &eDockerServer})
-var sDockerServer_computeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeType", ID: &iComputeType, Members: &mComputeType, Type: smithy.ShapeTypeEnum, Ext: &eDockerServer_computeType})
-var sDockerServer_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eDockerServer_securityGroupIds})
-var sDockerServer_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDockerServerStatus, Members: &mDockerServerStatus, Type: smithy.ShapeTypeStructure, Ext: &eDockerServer_status})
-var sDockerServerStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDockerServerStatus, Members: &mDockerServerStatus, Type: smithy.ShapeTypeStructure, Ext: &eDockerServerStatus})
-var sDockerServerStatus_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDockerServerStatus_status})
-var sDockerServerStatus_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDockerServerStatus_message})
-var sEnvironmentImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentImage, Members: &mEnvironmentImage, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentImage})
-var sEnvironmentImage_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEnvironmentImage_name})
-var sEnvironmentImage_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEnvironmentImage_description})
-var sEnvironmentImage_versions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versions", ID: &i_ImageVersions, Members: &m_ImageVersions, Type: smithy.ShapeTypeList, Ext: &eEnvironmentImage_versions})
-var s_EnvironmentImages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentImages, Members: &m_EnvironmentImages, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentImages})
-var s_EnvironmentImages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironmentImage, Members: &mEnvironmentImage, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentImages_member})
-var sEnvironmentLanguage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentLanguage, Members: &mEnvironmentLanguage, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentLanguage})
-var sEnvironmentLanguage_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &iLanguageType, Members: &mLanguageType, Type: smithy.ShapeTypeEnum, Ext: &eEnvironmentLanguage_language})
-var sEnvironmentLanguage_images = smithy.NewStaticSchema(smithy.StaticSchema{Member: "images", ID: &i_EnvironmentImages, Members: &m_EnvironmentImages, Type: smithy.ShapeTypeList, Ext: &eEnvironmentLanguage_images})
-var s_EnvironmentLanguages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentLanguages, Members: &m_EnvironmentLanguages, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentLanguages})
-var s_EnvironmentLanguages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironmentLanguage, Members: &mEnvironmentLanguage, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentLanguages_member})
-var sEnvironmentPlatform = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentPlatform, Members: &mEnvironmentPlatform, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentPlatform})
-var sEnvironmentPlatform_platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platform", ID: &iPlatformType, Members: &mPlatformType, Type: smithy.ShapeTypeEnum, Ext: &eEnvironmentPlatform_platform})
-var sEnvironmentPlatform_languages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "languages", ID: &i_EnvironmentLanguages, Members: &m_EnvironmentLanguages, Type: smithy.ShapeTypeList, Ext: &eEnvironmentPlatform_languages})
-var s_EnvironmentPlatforms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentPlatforms, Members: &m_EnvironmentPlatforms, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentPlatforms})
-var s_EnvironmentPlatforms_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironmentPlatform, Members: &mEnvironmentPlatform, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentPlatforms_member})
-var sEnvironmentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentType, Members: &mEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eEnvironmentType})
-var sEnvironmentType_WINDOWS_CONTAINER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WINDOWS_CONTAINER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentType_WINDOWS_CONTAINER})
-var sEnvironmentType_LINUX_CONTAINER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_CONTAINER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentType_LINUX_CONTAINER})
-var sEnvironmentType_LINUX_GPU_CONTAINER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_GPU_CONTAINER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentType_LINUX_GPU_CONTAINER})
-var sEnvironmentType_ARM_CONTAINER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARM_CONTAINER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentType_ARM_CONTAINER})
-var sEnvironmentType_WINDOWS_SERVER_2019_CONTAINER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WINDOWS_SERVER_2019_CONTAINER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentType_WINDOWS_SERVER_2019_CONTAINER})
-var sEnvironmentType_WINDOWS_SERVER_2022_CONTAINER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WINDOWS_SERVER_2022_CONTAINER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentType_WINDOWS_SERVER_2022_CONTAINER})
-var sEnvironmentType_LINUX_LAMBDA_CONTAINER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_LAMBDA_CONTAINER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentType_LINUX_LAMBDA_CONTAINER})
-var sEnvironmentType_ARM_LAMBDA_CONTAINER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARM_LAMBDA_CONTAINER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentType_ARM_LAMBDA_CONTAINER})
-var sEnvironmentType_LINUX_EC2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_EC2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentType_LINUX_EC2})
-var sEnvironmentType_ARM_EC2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARM_EC2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentType_ARM_EC2})
-var sEnvironmentType_WINDOWS_EC2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WINDOWS_EC2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentType_WINDOWS_EC2})
-var sEnvironmentType_MAC_ARM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAC_ARM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentType_MAC_ARM})
-var sEnvironmentVariable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentVariable, Members: &mEnvironmentVariable, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentVariable})
-var sEnvironmentVariable_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eEnvironmentVariable_name})
-var sEnvironmentVariable_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEnvironmentVariable_value})
-var sEnvironmentVariable_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iEnvironmentVariableType, Members: &mEnvironmentVariableType, Type: smithy.ShapeTypeEnum, Ext: &eEnvironmentVariable_type})
-var s_EnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentVariables})
-var s_EnvironmentVariables_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironmentVariable, Members: &mEnvironmentVariable, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentVariables_member})
-var sEnvironmentVariableType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentVariableType, Members: &mEnvironmentVariableType, Type: smithy.ShapeTypeEnum, Ext: &eEnvironmentVariableType})
-var sEnvironmentVariableType_PLAINTEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PLAINTEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentVariableType_PLAINTEXT})
-var sEnvironmentVariableType_PARAMETER_STORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARAMETER_STORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentVariableType_PARAMETER_STORE})
-var sEnvironmentVariableType_SECRETS_MANAGER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECRETS_MANAGER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentVariableType_SECRETS_MANAGER})
-var sExportedEnvironmentVariable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportedEnvironmentVariable, Members: &mExportedEnvironmentVariable, Type: smithy.ShapeTypeStructure, Ext: &eExportedEnvironmentVariable})
-var sExportedEnvironmentVariable_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eExportedEnvironmentVariable_name})
-var sExportedEnvironmentVariable_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eExportedEnvironmentVariable_value})
-var s_ExportedEnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportedEnvironmentVariables, Members: &m_ExportedEnvironmentVariables, Type: smithy.ShapeTypeList, Ext: &e_ExportedEnvironmentVariables})
-var s_ExportedEnvironmentVariables_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExportedEnvironmentVariable, Members: &mExportedEnvironmentVariable, Type: smithy.ShapeTypeStructure, Ext: &e_ExportedEnvironmentVariables_member})
-var sFileSystemType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileSystemType, Members: &mFileSystemType, Type: smithy.ShapeTypeEnum, Ext: &eFileSystemType})
-var sFileSystemType_EFS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EFS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileSystemType_EFS})
-var s_FilterGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterGroup, Members: &m_FilterGroup, Type: smithy.ShapeTypeList, Ext: &e_FilterGroup})
-var s_FilterGroup_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWebhookFilter, Members: &mWebhookFilter, Type: smithy.ShapeTypeStructure, Ext: &e_FilterGroup_member})
-var s_FilterGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterGroups, Members: &m_FilterGroups, Type: smithy.ShapeTypeList, Ext: &e_FilterGroups})
-var s_FilterGroups_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FilterGroup, Members: &m_FilterGroup, Type: smithy.ShapeTypeList, Ext: &e_FilterGroups_member})
-var sFleet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFleet, Members: &mFleet, Type: smithy.ShapeTypeStructure, Ext: &eFleet})
-var sFleet_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eFleet_arn})
-var sFleet_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FleetName, Type: smithy.ShapeTypeString, Ext: &eFleet_name})
-var sFleet_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eFleet_id})
-var sFleet_created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "created", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFleet_created})
-var sFleet_lastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModified", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFleet_lastModified})
-var sFleet_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iFleetStatus, Members: &mFleetStatus, Type: smithy.ShapeTypeStructure, Ext: &eFleet_status})
-var sFleet_baseCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseCapacity", ID: &i_FleetCapacity, Type: smithy.ShapeTypeInteger, Ext: &eFleet_baseCapacity})
-var sFleet_environmentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentType", ID: &iEnvironmentType, Members: &mEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eFleet_environmentType})
-var sFleet_computeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeType", ID: &iComputeType, Members: &mComputeType, Type: smithy.ShapeTypeEnum, Ext: &eFleet_computeType})
-var sFleet_computeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeConfiguration", ID: &iComputeConfiguration, Members: &mComputeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eFleet_computeConfiguration})
-var sFleet_scalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfiguration", ID: &iScalingConfigurationOutput, Members: &mScalingConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eFleet_scalingConfiguration})
-var sFleet_overflowBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overflowBehavior", ID: &iFleetOverflowBehavior, Members: &mFleetOverflowBehavior, Type: smithy.ShapeTypeEnum, Ext: &eFleet_overflowBehavior})
-var sFleet_vpcConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfig", ID: &iVpcConfig, Members: &mVpcConfig, Type: smithy.ShapeTypeStructure, Ext: &eFleet_vpcConfig})
-var sFleet_proxyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyConfiguration", ID: &iProxyConfiguration, Members: &mProxyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eFleet_proxyConfiguration})
-var sFleet_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eFleet_imageId})
-var sFleet_fleetServiceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fleetServiceRole", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eFleet_fleetServiceRole})
-var sFleet_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eFleet_tags})
-var s_FleetArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FleetArns, Members: &m_FleetArns, Type: smithy.ShapeTypeList, Ext: &e_FleetArns})
-var s_FleetArns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_FleetArns_member})
-var s_FleetCapacity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FleetCapacity, Type: smithy.ShapeTypeInteger, Ext: &e_FleetCapacity})
-var sFleetContextCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFleetContextCode, Members: &mFleetContextCode, Type: smithy.ShapeTypeEnum, Ext: &eFleetContextCode})
-var sFleetContextCode_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetContextCode_CREATE_FAILED})
-var sFleetContextCode_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetContextCode_UPDATE_FAILED})
-var sFleetContextCode_ACTION_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTION_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetContextCode_ACTION_REQUIRED})
-var sFleetContextCode_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetContextCode_PENDING_DELETION})
-var sFleetContextCode_INSUFFICIENT_CAPACITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_CAPACITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetContextCode_INSUFFICIENT_CAPACITY})
-var s_FleetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FleetName, Type: smithy.ShapeTypeString, Ext: &e_FleetName})
-var s_FleetNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FleetNames, Members: &m_FleetNames, Type: smithy.ShapeTypeList, Ext: &e_FleetNames})
-var s_FleetNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_FleetNames_member})
-var sFleetOverflowBehavior = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFleetOverflowBehavior, Members: &mFleetOverflowBehavior, Type: smithy.ShapeTypeEnum, Ext: &eFleetOverflowBehavior})
-var sFleetOverflowBehavior_QUEUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetOverflowBehavior_QUEUE})
-var sFleetOverflowBehavior_ON_DEMAND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON_DEMAND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetOverflowBehavior_ON_DEMAND})
-var sFleetProxyRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFleetProxyRule, Members: &mFleetProxyRule, Type: smithy.ShapeTypeStructure, Ext: &eFleetProxyRule})
-var sFleetProxyRule_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iFleetProxyRuleType, Members: &mFleetProxyRuleType, Type: smithy.ShapeTypeEnum, Ext: &eFleetProxyRule_type})
-var sFleetProxyRule_effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effect", ID: &iFleetProxyRuleEffectType, Members: &mFleetProxyRuleEffectType, Type: smithy.ShapeTypeEnum, Ext: &eFleetProxyRule_effect})
-var sFleetProxyRule_entities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entities", ID: &i_FleetProxyRuleEntities, Members: &m_FleetProxyRuleEntities, Type: smithy.ShapeTypeList, Ext: &eFleetProxyRule_entities})
-var sFleetProxyRuleBehavior = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFleetProxyRuleBehavior, Members: &mFleetProxyRuleBehavior, Type: smithy.ShapeTypeEnum, Ext: &eFleetProxyRuleBehavior})
-var sFleetProxyRuleBehavior_ALLOW_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW_ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetProxyRuleBehavior_ALLOW_ALL})
-var sFleetProxyRuleBehavior_DENY_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENY_ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetProxyRuleBehavior_DENY_ALL})
-var sFleetProxyRuleEffectType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFleetProxyRuleEffectType, Members: &mFleetProxyRuleEffectType, Type: smithy.ShapeTypeEnum, Ext: &eFleetProxyRuleEffectType})
-var sFleetProxyRuleEffectType_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetProxyRuleEffectType_ALLOW})
-var sFleetProxyRuleEffectType_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetProxyRuleEffectType_DENY})
-var s_FleetProxyRuleEntities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FleetProxyRuleEntities, Members: &m_FleetProxyRuleEntities, Type: smithy.ShapeTypeList, Ext: &e_FleetProxyRuleEntities})
-var s_FleetProxyRuleEntities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_FleetProxyRuleEntities_member})
-var s_FleetProxyRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FleetProxyRules, Members: &m_FleetProxyRules, Type: smithy.ShapeTypeList, Ext: &e_FleetProxyRules})
-var s_FleetProxyRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFleetProxyRule, Members: &mFleetProxyRule, Type: smithy.ShapeTypeStructure, Ext: &e_FleetProxyRules_member})
-var sFleetProxyRuleType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFleetProxyRuleType, Members: &mFleetProxyRuleType, Type: smithy.ShapeTypeEnum, Ext: &eFleetProxyRuleType})
-var sFleetProxyRuleType_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetProxyRuleType_DOMAIN})
-var sFleetProxyRuleType_IP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetProxyRuleType_IP})
-var s_Fleets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Fleets, Members: &m_Fleets, Type: smithy.ShapeTypeList, Ext: &e_Fleets})
-var s_Fleets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFleet, Members: &mFleet, Type: smithy.ShapeTypeStructure, Ext: &e_Fleets_member})
-var s_FleetsAllowed = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FleetsAllowed, Members: &m_FleetsAllowed, Type: smithy.ShapeTypeList, Ext: &e_FleetsAllowed})
-var s_FleetsAllowed_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_FleetsAllowed_member})
-var sFleetScalingMetricType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFleetScalingMetricType, Members: &mFleetScalingMetricType, Type: smithy.ShapeTypeEnum, Ext: &eFleetScalingMetricType})
-var sFleetScalingMetricType_FLEET_UTILIZATION_RATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLEET_UTILIZATION_RATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetScalingMetricType_FLEET_UTILIZATION_RATE})
-var sFleetScalingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFleetScalingType, Members: &mFleetScalingType, Type: smithy.ShapeTypeEnum, Ext: &eFleetScalingType})
-var sFleetScalingType_TARGET_TRACKING_SCALING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TARGET_TRACKING_SCALING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetScalingType_TARGET_TRACKING_SCALING})
-var sFleetSortByType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFleetSortByType, Members: &mFleetSortByType, Type: smithy.ShapeTypeEnum, Ext: &eFleetSortByType})
-var sFleetSortByType_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetSortByType_NAME})
-var sFleetSortByType_CREATED_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetSortByType_CREATED_TIME})
-var sFleetSortByType_LAST_MODIFIED_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAST_MODIFIED_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetSortByType_LAST_MODIFIED_TIME})
-var sFleetStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFleetStatus, Members: &mFleetStatus, Type: smithy.ShapeTypeStructure, Ext: &eFleetStatus})
-var sFleetStatus_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &iFleetStatusCode, Members: &mFleetStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eFleetStatus_statusCode})
-var sFleetStatus_context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "context", ID: &iFleetContextCode, Members: &mFleetContextCode, Type: smithy.ShapeTypeEnum, Ext: &eFleetStatus_context})
-var sFleetStatus_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eFleetStatus_message})
-var sFleetStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFleetStatusCode, Members: &mFleetStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eFleetStatusCode})
-var sFleetStatusCode_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetStatusCode_CREATING})
-var sFleetStatusCode_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetStatusCode_UPDATING})
-var sFleetStatusCode_ROTATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROTATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetStatusCode_ROTATING})
-var sFleetStatusCode_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetStatusCode_PENDING_DELETION})
-var sFleetStatusCode_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetStatusCode_DELETING})
-var sFleetStatusCode_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetStatusCode_CREATE_FAILED})
-var sFleetStatusCode_UPDATE_ROLLBACK_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_ROLLBACK_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetStatusCode_UPDATE_ROLLBACK_FAILED})
-var sFleetStatusCode_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFleetStatusCode_ACTIVE})
-var s_GitCloneDepth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GitCloneDepth, Type: smithy.ShapeTypeInteger, Ext: &e_GitCloneDepth})
-var sGitSubmodulesConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGitSubmodulesConfig, Members: &mGitSubmodulesConfig, Type: smithy.ShapeTypeStructure, Ext: &eGitSubmodulesConfig})
-var sGitSubmodulesConfig_fetchSubmodules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fetchSubmodules", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGitSubmodulesConfig_fetchSubmodules})
-var sHostKernel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHostKernel, Members: &mHostKernel, Type: smithy.ShapeTypeEnum, Ext: &eHostKernel})
-var sHostKernel_LINUX_KERNEL_4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_KERNEL_4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHostKernel_LINUX_KERNEL_4})
-var sHostKernel_LINUX_KERNEL_6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_KERNEL_6", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHostKernel_LINUX_KERNEL_6})
-var sHostKernel_LINUX_KERNEL_LATEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_KERNEL_LATEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHostKernel_LINUX_KERNEL_LATEST})
-var s_Identifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Identifiers, Members: &m_Identifiers, Type: smithy.ShapeTypeList, Ext: &e_Identifiers})
-var s_Identifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_Identifiers_member})
-var sImagePullCredentialsType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImagePullCredentialsType, Members: &mImagePullCredentialsType, Type: smithy.ShapeTypeEnum, Ext: &eImagePullCredentialsType})
-var sImagePullCredentialsType_CODEBUILD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODEBUILD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImagePullCredentialsType_CODEBUILD})
-var sImagePullCredentialsType_SERVICE_ROLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_ROLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImagePullCredentialsType_SERVICE_ROLE})
-var s_ImageVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageVersions, Members: &m_ImageVersions, Type: smithy.ShapeTypeList, Ext: &e_ImageVersions})
-var s_ImageVersions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ImageVersions_member})
-var sInvalidInputException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidInputException, Members: &mInvalidInputException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputException})
-var sInvalidInputException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidInputException_message})
-var s_KeyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyInput, Type: smithy.ShapeTypeString, Ext: &e_KeyInput})
-var sLanguageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguageType, Members: &mLanguageType, Type: smithy.ShapeTypeEnum, Ext: &eLanguageType})
-var sLanguageType_JAVA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JAVA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageType_JAVA})
-var sLanguageType_PYTHON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PYTHON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageType_PYTHON})
-var sLanguageType_NODE_JS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NODE_JS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageType_NODE_JS})
-var sLanguageType_RUBY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUBY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageType_RUBY})
-var sLanguageType_GOLANG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GOLANG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageType_GOLANG})
-var sLanguageType_DOCKER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCKER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageType_DOCKER})
-var sLanguageType_ANDROID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANDROID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageType_ANDROID})
-var sLanguageType_DOTNET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOTNET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageType_DOTNET})
-var sLanguageType_BASE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BASE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageType_BASE})
-var sLanguageType_PHP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageType_PHP})
-var sLogsConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogsConfig, Members: &mLogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eLogsConfig})
-var sLogsConfig_cloudWatchLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudWatchLogs", ID: &iCloudWatchLogsConfig, Members: &mCloudWatchLogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eLogsConfig_cloudWatchLogs})
-var sLogsConfig_s3Logs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Logs", ID: &iS3LogsConfig, Members: &mS3LogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eLogsConfig_s3Logs})
-var sLogsConfigStatusType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogsConfigStatusType, Members: &mLogsConfigStatusType, Type: smithy.ShapeTypeEnum, Ext: &eLogsConfigStatusType})
-var sLogsConfigStatusType_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogsConfigStatusType_ENABLED})
-var sLogsConfigStatusType_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogsConfigStatusType_DISABLED})
-var sLogsLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogsLocation, Members: &mLogsLocation, Type: smithy.ShapeTypeStructure, Ext: &eLogsLocation})
-var sLogsLocation_groupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLogsLocation_groupName})
-var sLogsLocation_streamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLogsLocation_streamName})
-var sLogsLocation_deepLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deepLink", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLogsLocation_deepLink})
-var sLogsLocation_s3DeepLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3DeepLink", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLogsLocation_s3DeepLink})
-var sLogsLocation_cloudWatchLogsArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudWatchLogsArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLogsLocation_cloudWatchLogsArn})
-var sLogsLocation_s3LogsArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3LogsArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLogsLocation_s3LogsArn})
-var sLogsLocation_cloudWatchLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudWatchLogs", ID: &iCloudWatchLogsConfig, Members: &mCloudWatchLogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eLogsLocation_cloudWatchLogs})
-var sLogsLocation_s3Logs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Logs", ID: &iS3LogsConfig, Members: &mS3LogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eLogsLocation_s3Logs})
-var sMachineType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMachineType, Members: &mMachineType, Type: smithy.ShapeTypeEnum, Ext: &eMachineType})
-var sMachineType_GENERAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMachineType_GENERAL})
-var sMachineType_NVME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NVME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMachineType_NVME})
-var sNetworkInterface = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkInterface, Members: &mNetworkInterface, Type: smithy.ShapeTypeStructure, Ext: &eNetworkInterface})
-var sNetworkInterface_subnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eNetworkInterface_subnetId})
-var sNetworkInterface_networkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkInterfaceId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eNetworkInterface_networkInterfaceId})
-var s_NonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString})
-var s_NonNegativeInt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonNegativeInt, Type: smithy.ShapeTypeInteger, Ext: &e_NonNegativeInt})
-var sOAuthProviderException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOAuthProviderException, Members: &mOAuthProviderException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eOAuthProviderException})
-var sOAuthProviderException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eOAuthProviderException_message})
-var s_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &e_PageSize})
-var s_Percentage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &e_Percentage})
-var sPhaseContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPhaseContext, Members: &mPhaseContext, Type: smithy.ShapeTypeStructure, Ext: &ePhaseContext})
-var sPhaseContext_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePhaseContext_statusCode})
-var sPhaseContext_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePhaseContext_message})
-var s_PhaseContexts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhaseContexts, Members: &m_PhaseContexts, Type: smithy.ShapeTypeList, Ext: &e_PhaseContexts})
-var s_PhaseContexts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPhaseContext, Members: &mPhaseContext, Type: smithy.ShapeTypeStructure, Ext: &e_PhaseContexts_member})
-var sPlatformType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlatformType, Members: &mPlatformType, Type: smithy.ShapeTypeEnum, Ext: &ePlatformType})
-var sPlatformType_DEBIAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEBIAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatformType_DEBIAN})
-var sPlatformType_AMAZON_LINUX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMAZON_LINUX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatformType_AMAZON_LINUX})
-var sPlatformType_UBUNTU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UBUNTU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatformType_UBUNTU})
-var sPlatformType_WINDOWS_SERVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WINDOWS_SERVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatformType_WINDOWS_SERVER})
-var sProject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProject, Members: &mProject, Type: smithy.ShapeTypeStructure, Ext: &eProject})
-var sProject_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProjectName, Type: smithy.ShapeTypeString, Ext: &eProject_name})
-var sProject_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProject_arn})
-var sProject_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ProjectDescription, Type: smithy.ShapeTypeString, Ext: &eProject_description})
-var sProject_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iProjectSource, Members: &mProjectSource, Type: smithy.ShapeTypeStructure, Ext: &eProject_source})
-var sProject_secondarySources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySources", ID: &i_ProjectSources, Members: &m_ProjectSources, Type: smithy.ShapeTypeList, Ext: &eProject_secondarySources})
-var sProject_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProject_sourceVersion})
-var sProject_secondarySourceVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySourceVersions", ID: &i_ProjectSecondarySourceVersions, Members: &m_ProjectSecondarySourceVersions, Type: smithy.ShapeTypeList, Ext: &eProject_secondarySourceVersions})
-var sProject_artifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifacts", ID: &iProjectArtifacts, Members: &mProjectArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eProject_artifacts})
-var sProject_secondaryArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryArtifacts", ID: &i_ProjectArtifactsList, Members: &m_ProjectArtifactsList, Type: smithy.ShapeTypeList, Ext: &eProject_secondaryArtifacts})
-var sProject_cache = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cache", ID: &iProjectCache, Members: &mProjectCache, Type: smithy.ShapeTypeStructure, Ext: &eProject_cache})
-var sProject_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iProjectEnvironment, Members: &mProjectEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eProject_environment})
-var sProject_serviceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceRole", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eProject_serviceRole})
-var sProject_timeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutInMinutes", ID: &i_BuildTimeOut, Type: smithy.ShapeTypeInteger, Ext: &eProject_timeoutInMinutes})
-var sProject_queuedTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuedTimeoutInMinutes", ID: &i_TimeOut, Type: smithy.ShapeTypeInteger, Ext: &eProject_queuedTimeoutInMinutes})
-var sProject_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eProject_encryptionKey})
-var sProject_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eProject_tags})
-var sProject_created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "created", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProject_created})
-var sProject_lastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModified", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProject_lastModified})
-var sProject_webhook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhook", ID: &iWebhook, Members: &mWebhook, Type: smithy.ShapeTypeStructure, Ext: &eProject_webhook})
-var sProject_vpcConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfig", ID: &iVpcConfig, Members: &mVpcConfig, Type: smithy.ShapeTypeStructure, Ext: &eProject_vpcConfig})
-var sProject_badge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "badge", ID: &iProjectBadge, Members: &mProjectBadge, Type: smithy.ShapeTypeStructure, Ext: &eProject_badge})
-var sProject_logsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logsConfig", ID: &iLogsConfig, Members: &mLogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eProject_logsConfig})
-var sProject_fileSystemLocations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemLocations", ID: &i_ProjectFileSystemLocations, Members: &m_ProjectFileSystemLocations, Type: smithy.ShapeTypeList, Ext: &eProject_fileSystemLocations})
-var sProject_buildBatchConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatchConfig", ID: &iProjectBuildBatchConfig, Members: &mProjectBuildBatchConfig, Type: smithy.ShapeTypeStructure, Ext: &eProject_buildBatchConfig})
-var sProject_concurrentBuildLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "concurrentBuildLimit", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eProject_concurrentBuildLimit})
-var sProject_projectVisibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectVisibility", ID: &iProjectVisibilityType, Members: &mProjectVisibilityType, Type: smithy.ShapeTypeEnum, Ext: &eProject_projectVisibility})
-var sProject_publicProjectAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publicProjectAlias", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eProject_publicProjectAlias})
-var sProject_resourceAccessRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceAccessRole", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eProject_resourceAccessRole})
-var sProject_autoRetryLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoRetryLimit", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eProject_autoRetryLimit})
-var s_ProjectArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectArns, Members: &m_ProjectArns, Type: smithy.ShapeTypeList, Ext: &e_ProjectArns})
-var s_ProjectArns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_ProjectArns_member})
-var sProjectArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectArtifacts, Members: &mProjectArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eProjectArtifacts})
-var sProjectArtifacts_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iArtifactsType, Members: &mArtifactsType, Type: smithy.ShapeTypeEnum, Ext: &eProjectArtifacts_type})
-var sProjectArtifacts_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectArtifacts_location})
-var sProjectArtifacts_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectArtifacts_path})
-var sProjectArtifacts_namespaceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaceType", ID: &iArtifactNamespace, Members: &mArtifactNamespace, Type: smithy.ShapeTypeEnum, Ext: &eProjectArtifacts_namespaceType})
-var sProjectArtifacts_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectArtifacts_name})
-var sProjectArtifacts_packaging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packaging", ID: &iArtifactPackaging, Members: &mArtifactPackaging, Type: smithy.ShapeTypeEnum, Ext: &eProjectArtifacts_packaging})
-var sProjectArtifacts_overrideArtifactName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrideArtifactName", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eProjectArtifacts_overrideArtifactName})
-var sProjectArtifacts_encryptionDisabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionDisabled", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eProjectArtifacts_encryptionDisabled})
-var sProjectArtifacts_artifactIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactIdentifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectArtifacts_artifactIdentifier})
-var sProjectArtifacts_bucketOwnerAccess = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketOwnerAccess", ID: &iBucketOwnerAccess, Members: &mBucketOwnerAccess, Type: smithy.ShapeTypeEnum, Ext: &eProjectArtifacts_bucketOwnerAccess})
-var s_ProjectArtifactsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectArtifactsList, Members: &m_ProjectArtifactsList, Type: smithy.ShapeTypeList, Ext: &e_ProjectArtifactsList})
-var s_ProjectArtifactsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProjectArtifacts, Members: &mProjectArtifacts, Type: smithy.ShapeTypeStructure, Ext: &e_ProjectArtifactsList_member})
-var sProjectBadge = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectBadge, Members: &mProjectBadge, Type: smithy.ShapeTypeStructure, Ext: &eProjectBadge})
-var sProjectBadge_badgeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "badgeEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eProjectBadge_badgeEnabled})
-var sProjectBadge_badgeRequestUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "badgeRequestUrl", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectBadge_badgeRequestUrl})
-var sProjectBuildBatchConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectBuildBatchConfig, Members: &mProjectBuildBatchConfig, Type: smithy.ShapeTypeStructure, Ext: &eProjectBuildBatchConfig})
-var sProjectBuildBatchConfig_serviceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceRole", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eProjectBuildBatchConfig_serviceRole})
-var sProjectBuildBatchConfig_combineArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "combineArtifacts", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eProjectBuildBatchConfig_combineArtifacts})
-var sProjectBuildBatchConfig_restrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restrictions", ID: &iBatchRestrictions, Members: &mBatchRestrictions, Type: smithy.ShapeTypeStructure, Ext: &eProjectBuildBatchConfig_restrictions})
-var sProjectBuildBatchConfig_timeoutInMins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutInMins", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eProjectBuildBatchConfig_timeoutInMins})
-var sProjectBuildBatchConfig_batchReportMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchReportMode", ID: &iBatchReportModeType, Members: &mBatchReportModeType, Type: smithy.ShapeTypeEnum, Ext: &eProjectBuildBatchConfig_batchReportMode})
-var sProjectCache = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectCache, Members: &mProjectCache, Type: smithy.ShapeTypeStructure, Ext: &eProjectCache})
-var sProjectCache_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCacheType, Members: &mCacheType, Type: smithy.ShapeTypeEnum, Ext: &eProjectCache_type})
-var sProjectCache_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectCache_location})
-var sProjectCache_modes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modes", ID: &i_ProjectCacheModes, Members: &m_ProjectCacheModes, Type: smithy.ShapeTypeList, Ext: &eProjectCache_modes})
-var sProjectCache_cacheNamespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheNamespace", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectCache_cacheNamespace})
-var s_ProjectCacheModes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectCacheModes, Members: &m_ProjectCacheModes, Type: smithy.ShapeTypeList, Ext: &e_ProjectCacheModes})
-var s_ProjectCacheModes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCacheMode, Members: &mCacheMode, Type: smithy.ShapeTypeEnum, Ext: &e_ProjectCacheModes_member})
-var s_ProjectDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectDescription, Type: smithy.ShapeTypeString, Ext: &e_ProjectDescription})
-var sProjectEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectEnvironment, Members: &mProjectEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eProjectEnvironment})
-var sProjectEnvironment_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iEnvironmentType, Members: &mEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eProjectEnvironment_type})
-var sProjectEnvironment_image = smithy.NewStaticSchema(smithy.StaticSchema{Member: "image", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eProjectEnvironment_image})
-var sProjectEnvironment_computeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeType", ID: &iComputeType, Members: &mComputeType, Type: smithy.ShapeTypeEnum, Ext: &eProjectEnvironment_computeType})
-var sProjectEnvironment_computeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeConfiguration", ID: &iComputeConfiguration, Members: &mComputeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProjectEnvironment_computeConfiguration})
-var sProjectEnvironment_fleet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fleet", ID: &iProjectFleet, Members: &mProjectFleet, Type: smithy.ShapeTypeStructure, Ext: &eProjectEnvironment_fleet})
-var sProjectEnvironment_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeList, Ext: &eProjectEnvironment_environmentVariables})
-var sProjectEnvironment_privilegedMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "privilegedMode", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eProjectEnvironment_privilegedMode})
-var sProjectEnvironment_certificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificate", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectEnvironment_certificate})
-var sProjectEnvironment_registryCredential = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryCredential", ID: &iRegistryCredential, Members: &mRegistryCredential, Type: smithy.ShapeTypeStructure, Ext: &eProjectEnvironment_registryCredential})
-var sProjectEnvironment_imagePullCredentialsType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imagePullCredentialsType", ID: &iImagePullCredentialsType, Members: &mImagePullCredentialsType, Type: smithy.ShapeTypeEnum, Ext: &eProjectEnvironment_imagePullCredentialsType})
-var sProjectEnvironment_dockerServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dockerServer", ID: &iDockerServer, Members: &mDockerServer, Type: smithy.ShapeTypeStructure, Ext: &eProjectEnvironment_dockerServer})
-var sProjectEnvironment_hostKernel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hostKernel", ID: &iHostKernel, Members: &mHostKernel, Type: smithy.ShapeTypeEnum, Ext: &eProjectEnvironment_hostKernel})
-var sProjectFileSystemLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectFileSystemLocation, Members: &mProjectFileSystemLocation, Type: smithy.ShapeTypeStructure, Ext: &eProjectFileSystemLocation})
-var sProjectFileSystemLocation_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iFileSystemType, Members: &mFileSystemType, Type: smithy.ShapeTypeEnum, Ext: &eProjectFileSystemLocation_type})
-var sProjectFileSystemLocation_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectFileSystemLocation_location})
-var sProjectFileSystemLocation_mountPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountPoint", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectFileSystemLocation_mountPoint})
-var sProjectFileSystemLocation_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectFileSystemLocation_identifier})
-var sProjectFileSystemLocation_mountOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mountOptions", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectFileSystemLocation_mountOptions})
-var s_ProjectFileSystemLocations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectFileSystemLocations, Members: &m_ProjectFileSystemLocations, Type: smithy.ShapeTypeList, Ext: &e_ProjectFileSystemLocations})
-var s_ProjectFileSystemLocations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProjectFileSystemLocation, Members: &mProjectFileSystemLocation, Type: smithy.ShapeTypeStructure, Ext: &e_ProjectFileSystemLocations_member})
-var sProjectFleet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectFleet, Members: &mProjectFleet, Type: smithy.ShapeTypeStructure, Ext: &eProjectFleet})
-var sProjectFleet_fleetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fleetArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectFleet_fleetArn})
-var s_ProjectName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectName, Type: smithy.ShapeTypeString, Ext: &e_ProjectName})
-var s_ProjectNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectNames, Members: &m_ProjectNames, Type: smithy.ShapeTypeList, Ext: &e_ProjectNames})
-var s_ProjectNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_ProjectNames_member})
-var s_Projects = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Projects, Members: &m_Projects, Type: smithy.ShapeTypeList, Ext: &e_Projects})
-var s_Projects_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProject, Members: &mProject, Type: smithy.ShapeTypeStructure, Ext: &e_Projects_member})
-var s_ProjectSecondarySourceVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectSecondarySourceVersions, Members: &m_ProjectSecondarySourceVersions, Type: smithy.ShapeTypeList, Ext: &e_ProjectSecondarySourceVersions})
-var s_ProjectSecondarySourceVersions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProjectSourceVersion, Members: &mProjectSourceVersion, Type: smithy.ShapeTypeStructure, Ext: &e_ProjectSecondarySourceVersions_member})
-var sProjectSortByType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectSortByType, Members: &mProjectSortByType, Type: smithy.ShapeTypeEnum, Ext: &eProjectSortByType})
-var sProjectSortByType_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProjectSortByType_NAME})
-var sProjectSortByType_CREATED_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProjectSortByType_CREATED_TIME})
-var sProjectSortByType_LAST_MODIFIED_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAST_MODIFIED_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProjectSortByType_LAST_MODIFIED_TIME})
-var sProjectSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectSource, Members: &mProjectSource, Type: smithy.ShapeTypeStructure, Ext: &eProjectSource})
-var sProjectSource_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iSourceType, Members: &mSourceType, Type: smithy.ShapeTypeEnum, Ext: &eProjectSource_type})
-var sProjectSource_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectSource_location})
-var sProjectSource_gitCloneDepth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gitCloneDepth", ID: &i_GitCloneDepth, Type: smithy.ShapeTypeInteger, Ext: &eProjectSource_gitCloneDepth})
-var sProjectSource_gitSubmodulesConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gitSubmodulesConfig", ID: &iGitSubmodulesConfig, Members: &mGitSubmodulesConfig, Type: smithy.ShapeTypeStructure, Ext: &eProjectSource_gitSubmodulesConfig})
-var sProjectSource_buildspec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildspec", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectSource_buildspec})
-var sProjectSource_auth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "auth", ID: &iSourceAuth, Members: &mSourceAuth, Type: smithy.ShapeTypeStructure, Ext: &eProjectSource_auth})
-var sProjectSource_reportBuildStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportBuildStatus", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eProjectSource_reportBuildStatus})
-var sProjectSource_buildStatusConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildStatusConfig", ID: &iBuildStatusConfig, Members: &mBuildStatusConfig, Type: smithy.ShapeTypeStructure, Ext: &eProjectSource_buildStatusConfig})
-var sProjectSource_insecureSsl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insecureSsl", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eProjectSource_insecureSsl})
-var sProjectSource_sourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceIdentifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectSource_sourceIdentifier})
-var s_ProjectSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectSources, Members: &m_ProjectSources, Type: smithy.ShapeTypeList, Ext: &e_ProjectSources})
-var s_ProjectSources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProjectSource, Members: &mProjectSource, Type: smithy.ShapeTypeStructure, Ext: &e_ProjectSources_member})
-var sProjectSourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectSourceVersion, Members: &mProjectSourceVersion, Type: smithy.ShapeTypeStructure, Ext: &eProjectSourceVersion})
-var sProjectSourceVersion_sourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceIdentifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectSourceVersion_sourceIdentifier})
-var sProjectSourceVersion_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProjectSourceVersion_sourceVersion})
-var sProjectVisibilityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectVisibilityType, Members: &mProjectVisibilityType, Type: smithy.ShapeTypeEnum, Ext: &eProjectVisibilityType})
-var sProjectVisibilityType_PUBLIC_READ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC_READ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProjectVisibilityType_PUBLIC_READ})
-var sProjectVisibilityType_PRIVATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProjectVisibilityType_PRIVATE})
-var sProxyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyConfiguration, Members: &mProxyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyConfiguration})
-var sProxyConfiguration_defaultBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultBehavior", ID: &iFleetProxyRuleBehavior, Members: &mFleetProxyRuleBehavior, Type: smithy.ShapeTypeEnum, Ext: &eProxyConfiguration_defaultBehavior})
-var sProxyConfiguration_orderedProxyRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "orderedProxyRules", ID: &i_FleetProxyRules, Members: &m_FleetProxyRules, Type: smithy.ShapeTypeList, Ext: &eProxyConfiguration_orderedProxyRules})
-var sPullRequestBuildApproverRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPullRequestBuildApproverRole, Members: &mPullRequestBuildApproverRole, Type: smithy.ShapeTypeEnum, Ext: &ePullRequestBuildApproverRole})
-var sPullRequestBuildApproverRole_GITHUB_READ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB_READ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_GITHUB_READ})
-var sPullRequestBuildApproverRole_GITHUB_TRIAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB_TRIAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_GITHUB_TRIAGE})
-var sPullRequestBuildApproverRole_GITHUB_WRITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB_WRITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_GITHUB_WRITE})
-var sPullRequestBuildApproverRole_GITHUB_MAINTAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB_MAINTAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_GITHUB_MAINTAIN})
-var sPullRequestBuildApproverRole_GITHUB_ADMIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB_ADMIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_GITHUB_ADMIN})
-var sPullRequestBuildApproverRole_GITLAB_GUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITLAB_GUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_GITLAB_GUEST})
-var sPullRequestBuildApproverRole_GITLAB_PLANNER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITLAB_PLANNER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_GITLAB_PLANNER})
-var sPullRequestBuildApproverRole_GITLAB_REPORTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITLAB_REPORTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_GITLAB_REPORTER})
-var sPullRequestBuildApproverRole_GITLAB_DEVELOPER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITLAB_DEVELOPER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_GITLAB_DEVELOPER})
-var sPullRequestBuildApproverRole_GITLAB_MAINTAINER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITLAB_MAINTAINER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_GITLAB_MAINTAINER})
-var sPullRequestBuildApproverRole_GITLAB_OWNER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITLAB_OWNER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_GITLAB_OWNER})
-var sPullRequestBuildApproverRole_BITBUCKET_READ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BITBUCKET_READ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_BITBUCKET_READ})
-var sPullRequestBuildApproverRole_BITBUCKET_WRITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BITBUCKET_WRITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_BITBUCKET_WRITE})
-var sPullRequestBuildApproverRole_BITBUCKET_ADMIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BITBUCKET_ADMIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildApproverRole_BITBUCKET_ADMIN})
-var s_PullRequestBuildApproverRoles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PullRequestBuildApproverRoles, Members: &m_PullRequestBuildApproverRoles, Type: smithy.ShapeTypeList, Ext: &e_PullRequestBuildApproverRoles})
-var s_PullRequestBuildApproverRoles_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPullRequestBuildApproverRole, Members: &mPullRequestBuildApproverRole, Type: smithy.ShapeTypeEnum, Ext: &e_PullRequestBuildApproverRoles_member})
-var sPullRequestBuildCommentApproval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPullRequestBuildCommentApproval, Members: &mPullRequestBuildCommentApproval, Type: smithy.ShapeTypeEnum, Ext: &ePullRequestBuildCommentApproval})
-var sPullRequestBuildCommentApproval_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildCommentApproval_DISABLED})
-var sPullRequestBuildCommentApproval_ALL_PULL_REQUESTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL_PULL_REQUESTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildCommentApproval_ALL_PULL_REQUESTS})
-var sPullRequestBuildCommentApproval_FORK_PULL_REQUESTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FORK_PULL_REQUESTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildCommentApproval_FORK_PULL_REQUESTS})
-var sPullRequestBuildPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPullRequestBuildPolicy, Members: &mPullRequestBuildPolicy, Type: smithy.ShapeTypeStructure, Ext: &ePullRequestBuildPolicy})
-var sPullRequestBuildPolicy_requiresCommentApproval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiresCommentApproval", ID: &iPullRequestBuildCommentApproval, Members: &mPullRequestBuildCommentApproval, Type: smithy.ShapeTypeEnum, Ext: &ePullRequestBuildPolicy_requiresCommentApproval})
-var sPullRequestBuildPolicy_approverRoles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "approverRoles", ID: &i_PullRequestBuildApproverRoles, Members: &m_PullRequestBuildApproverRoles, Type: smithy.ShapeTypeList, Ext: &ePullRequestBuildPolicy_approverRoles})
-var sRegistryCredential = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistryCredential, Members: &mRegistryCredential, Type: smithy.ShapeTypeStructure, Ext: &eRegistryCredential})
-var sRegistryCredential_credential = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credential", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eRegistryCredential_credential})
-var sRegistryCredential_credentialProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialProvider", ID: &iCredentialProviderType, Members: &mCredentialProviderType, Type: smithy.ShapeTypeEnum, Ext: &eRegistryCredential_credentialProvider})
-var sReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReport, Members: &mReport, Type: smithy.ShapeTypeStructure, Ext: &eReport})
-var sReport_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eReport_arn})
-var sReport_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iReportType, Members: &mReportType, Type: smithy.ShapeTypeEnum, Ext: &eReport_type})
-var sReport_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReport_name})
-var sReport_reportGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportGroupArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eReport_reportGroupArn})
-var sReport_executionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReport_executionId})
-var sReport_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReportStatusType, Members: &mReportStatusType, Type: smithy.ShapeTypeEnum, Ext: &eReport_status})
-var sReport_created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "created", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eReport_created})
-var sReport_expired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expired", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eReport_expired})
-var sReport_exportConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportConfig", ID: &iReportExportConfig, Members: &mReportExportConfig, Type: smithy.ShapeTypeStructure, Ext: &eReport_exportConfig})
-var sReport_truncated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "truncated", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReport_truncated})
-var sReport_testSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testSummary", ID: &iTestReportSummary, Members: &mTestReportSummary, Type: smithy.ShapeTypeStructure, Ext: &eReport_testSummary})
-var sReport_codeCoverageSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeCoverageSummary", ID: &iCodeCoverageReportSummary, Members: &mCodeCoverageReportSummary, Type: smithy.ShapeTypeStructure, Ext: &eReport_codeCoverageSummary})
-var s_ReportArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportArns, Members: &m_ReportArns, Type: smithy.ShapeTypeList, Ext: &e_ReportArns})
-var s_ReportArns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_ReportArns_member})
-var sReportCodeCoverageSortByType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportCodeCoverageSortByType, Members: &mReportCodeCoverageSortByType, Type: smithy.ShapeTypeEnum, Ext: &eReportCodeCoverageSortByType})
-var sReportCodeCoverageSortByType_LINE_COVERAGE_PERCENTAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINE_COVERAGE_PERCENTAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportCodeCoverageSortByType_LINE_COVERAGE_PERCENTAGE})
-var sReportCodeCoverageSortByType_FILE_PATH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FILE_PATH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportCodeCoverageSortByType_FILE_PATH})
-var sReportExportConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportExportConfig, Members: &mReportExportConfig, Type: smithy.ShapeTypeStructure, Ext: &eReportExportConfig})
-var sReportExportConfig_exportConfigType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportConfigType", ID: &iReportExportConfigType, Members: &mReportExportConfigType, Type: smithy.ShapeTypeEnum, Ext: &eReportExportConfig_exportConfigType})
-var sReportExportConfig_s3Destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Destination", ID: &iS3ReportExportConfig, Members: &mS3ReportExportConfig, Type: smithy.ShapeTypeStructure, Ext: &eReportExportConfig_s3Destination})
-var sReportExportConfigType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportExportConfigType, Members: &mReportExportConfigType, Type: smithy.ShapeTypeEnum, Ext: &eReportExportConfigType})
-var sReportExportConfigType_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportExportConfigType_S3})
-var sReportExportConfigType_NO_EXPORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_EXPORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportExportConfigType_NO_EXPORT})
-var sReportFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportFilter, Members: &mReportFilter, Type: smithy.ShapeTypeStructure, Ext: &eReportFilter})
-var sReportFilter_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReportStatusType, Members: &mReportStatusType, Type: smithy.ShapeTypeEnum, Ext: &eReportFilter_status})
-var sReportGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportGroup, Members: &mReportGroup, Type: smithy.ShapeTypeStructure, Ext: &eReportGroup})
-var sReportGroup_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eReportGroup_arn})
-var sReportGroup_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ReportGroupName, Type: smithy.ShapeTypeString, Ext: &eReportGroup_name})
-var sReportGroup_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iReportType, Members: &mReportType, Type: smithy.ShapeTypeEnum, Ext: &eReportGroup_type})
-var sReportGroup_exportConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportConfig", ID: &iReportExportConfig, Members: &mReportExportConfig, Type: smithy.ShapeTypeStructure, Ext: &eReportGroup_exportConfig})
-var sReportGroup_created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "created", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eReportGroup_created})
-var sReportGroup_lastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModified", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eReportGroup_lastModified})
-var sReportGroup_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eReportGroup_tags})
-var sReportGroup_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReportGroupStatusType, Members: &mReportGroupStatusType, Type: smithy.ShapeTypeEnum, Ext: &eReportGroup_status})
-var s_ReportGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportGroupArns, Members: &m_ReportGroupArns, Type: smithy.ShapeTypeList, Ext: &e_ReportGroupArns})
-var s_ReportGroupArns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_ReportGroupArns_member})
-var s_ReportGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportGroupName, Type: smithy.ShapeTypeString, Ext: &e_ReportGroupName})
-var s_ReportGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportGroups, Members: &m_ReportGroups, Type: smithy.ShapeTypeList, Ext: &e_ReportGroups})
-var s_ReportGroups_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReportGroup, Members: &mReportGroup, Type: smithy.ShapeTypeStructure, Ext: &e_ReportGroups_member})
-var sReportGroupSortByType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportGroupSortByType, Members: &mReportGroupSortByType, Type: smithy.ShapeTypeEnum, Ext: &eReportGroupSortByType})
-var sReportGroupSortByType_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupSortByType_NAME})
-var sReportGroupSortByType_CREATED_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupSortByType_CREATED_TIME})
-var sReportGroupSortByType_LAST_MODIFIED_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAST_MODIFIED_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupSortByType_LAST_MODIFIED_TIME})
-var sReportGroupStatusType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportGroupStatusType, Members: &mReportGroupStatusType, Type: smithy.ShapeTypeEnum, Ext: &eReportGroupStatusType})
-var sReportGroupStatusType_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupStatusType_ACTIVE})
-var sReportGroupStatusType_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupStatusType_DELETING})
-var sReportGroupTrendFieldType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportGroupTrendFieldType, Members: &mReportGroupTrendFieldType, Type: smithy.ShapeTypeEnum, Ext: &eReportGroupTrendFieldType})
-var sReportGroupTrendFieldType_PASS_RATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASS_RATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupTrendFieldType_PASS_RATE})
-var sReportGroupTrendFieldType_DURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupTrendFieldType_DURATION})
-var sReportGroupTrendFieldType_TOTAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOTAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupTrendFieldType_TOTAL})
-var sReportGroupTrendFieldType_LINE_COVERAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINE_COVERAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupTrendFieldType_LINE_COVERAGE})
-var sReportGroupTrendFieldType_LINES_COVERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINES_COVERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupTrendFieldType_LINES_COVERED})
-var sReportGroupTrendFieldType_LINES_MISSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINES_MISSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupTrendFieldType_LINES_MISSED})
-var sReportGroupTrendFieldType_BRANCH_COVERAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BRANCH_COVERAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupTrendFieldType_BRANCH_COVERAGE})
-var sReportGroupTrendFieldType_BRANCHES_COVERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BRANCHES_COVERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupTrendFieldType_BRANCHES_COVERED})
-var sReportGroupTrendFieldType_BRANCHES_MISSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BRANCHES_MISSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupTrendFieldType_BRANCHES_MISSED})
-var s_ReportGroupTrendRawDataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportGroupTrendRawDataList, Members: &m_ReportGroupTrendRawDataList, Type: smithy.ShapeTypeList, Ext: &e_ReportGroupTrendRawDataList})
-var s_ReportGroupTrendRawDataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReportWithRawData, Members: &mReportWithRawData, Type: smithy.ShapeTypeStructure, Ext: &e_ReportGroupTrendRawDataList_member})
-var sReportGroupTrendStats = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportGroupTrendStats, Members: &mReportGroupTrendStats, Type: smithy.ShapeTypeStructure, Ext: &eReportGroupTrendStats})
-var sReportGroupTrendStats_average = smithy.NewStaticSchema(smithy.StaticSchema{Member: "average", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReportGroupTrendStats_average})
-var sReportGroupTrendStats_max = smithy.NewStaticSchema(smithy.StaticSchema{Member: "max", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReportGroupTrendStats_max})
-var sReportGroupTrendStats_min = smithy.NewStaticSchema(smithy.StaticSchema{Member: "min", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReportGroupTrendStats_min})
-var sReportPackagingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportPackagingType, Members: &mReportPackagingType, Type: smithy.ShapeTypeEnum, Ext: &eReportPackagingType})
-var sReportPackagingType_ZIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportPackagingType_ZIP})
-var sReportPackagingType_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportPackagingType_NONE})
-var s_Reports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Reports, Members: &m_Reports, Type: smithy.ShapeTypeList, Ext: &e_Reports})
-var s_Reports_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReport, Members: &mReport, Type: smithy.ShapeTypeStructure, Ext: &e_Reports_member})
-var s_ReportStatusCounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportStatusCounts, Members: &m_ReportStatusCounts, Type: smithy.ShapeTypeMap, Ext: &e_ReportStatusCounts})
-var s_ReportStatusCounts_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ReportStatusCounts_key})
-var s_ReportStatusCounts_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &e_ReportStatusCounts_value})
-var sReportStatusType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportStatusType, Members: &mReportStatusType, Type: smithy.ShapeTypeEnum, Ext: &eReportStatusType})
-var sReportStatusType_GENERATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportStatusType_GENERATING})
-var sReportStatusType_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportStatusType_SUCCEEDED})
-var sReportStatusType_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportStatusType_FAILED})
-var sReportStatusType_INCOMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCOMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportStatusType_INCOMPLETE})
-var sReportStatusType_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportStatusType_DELETING})
-var sReportType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportType, Members: &mReportType, Type: smithy.ShapeTypeEnum, Ext: &eReportType})
-var sReportType_TEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportType_TEST})
-var sReportType_CODE_COVERAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODE_COVERAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportType_CODE_COVERAGE})
-var sReportWithRawData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportWithRawData, Members: &mReportWithRawData, Type: smithy.ShapeTypeStructure, Ext: &eReportWithRawData})
-var sReportWithRawData_reportArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eReportWithRawData_reportArn})
-var sReportWithRawData_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eReportWithRawData_data})
-var sResolvedArtifact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResolvedArtifact, Members: &mResolvedArtifact, Type: smithy.ShapeTypeStructure, Ext: &eResolvedArtifact})
-var sResolvedArtifact_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iArtifactsType, Members: &mArtifactsType, Type: smithy.ShapeTypeEnum, Ext: &eResolvedArtifact_type})
-var sResolvedArtifact_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResolvedArtifact_location})
-var sResolvedArtifact_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResolvedArtifact_identifier})
-var s_ResolvedSecondaryArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResolvedSecondaryArtifacts, Members: &m_ResolvedSecondaryArtifacts, Type: smithy.ShapeTypeList, Ext: &e_ResolvedSecondaryArtifacts})
-var s_ResolvedSecondaryArtifacts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResolvedArtifact, Members: &mResolvedArtifact, Type: smithy.ShapeTypeStructure, Ext: &e_ResolvedSecondaryArtifacts_member})
-var sResourceAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceAlreadyExistsException, Members: &mResourceAlreadyExistsException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eResourceAlreadyExistsException})
-var sResourceAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceAlreadyExistsException_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sRetryBuildBatchType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryBuildBatchType, Members: &mRetryBuildBatchType, Type: smithy.ShapeTypeEnum, Ext: &eRetryBuildBatchType})
-var sRetryBuildBatchType_RETRY_ALL_BUILDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETRY_ALL_BUILDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetryBuildBatchType_RETRY_ALL_BUILDS})
-var sRetryBuildBatchType_RETRY_FAILED_BUILDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETRY_FAILED_BUILDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetryBuildBatchType_RETRY_FAILED_BUILDS})
-var sS3LogsConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3LogsConfig, Members: &mS3LogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eS3LogsConfig})
-var sS3LogsConfig_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLogsConfigStatusType, Members: &mLogsConfigStatusType, Type: smithy.ShapeTypeEnum, Ext: &eS3LogsConfig_status})
-var sS3LogsConfig_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eS3LogsConfig_location})
-var sS3LogsConfig_encryptionDisabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionDisabled", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eS3LogsConfig_encryptionDisabled})
-var sS3LogsConfig_bucketOwnerAccess = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketOwnerAccess", ID: &iBucketOwnerAccess, Members: &mBucketOwnerAccess, Type: smithy.ShapeTypeEnum, Ext: &eS3LogsConfig_bucketOwnerAccess})
-var sS3ReportExportConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3ReportExportConfig, Members: &mS3ReportExportConfig, Type: smithy.ShapeTypeStructure, Ext: &eS3ReportExportConfig})
-var sS3ReportExportConfig_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eS3ReportExportConfig_bucket})
-var sS3ReportExportConfig_bucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketOwner", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eS3ReportExportConfig_bucketOwner})
-var sS3ReportExportConfig_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eS3ReportExportConfig_path})
-var sS3ReportExportConfig_packaging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packaging", ID: &iReportPackagingType, Members: &mReportPackagingType, Type: smithy.ShapeTypeEnum, Ext: &eS3ReportExportConfig_packaging})
-var sS3ReportExportConfig_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eS3ReportExportConfig_encryptionKey})
-var sS3ReportExportConfig_encryptionDisabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionDisabled", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eS3ReportExportConfig_encryptionDisabled})
-var sSandbox = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSandbox, Members: &mSandbox, Type: smithy.ShapeTypeStructure, Ext: &eSandbox})
-var sSandbox_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSandbox_id})
-var sSandbox_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSandbox_arn})
-var sSandbox_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSandbox_projectName})
-var sSandbox_requestTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSandbox_requestTime})
-var sSandbox_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSandbox_startTime})
-var sSandbox_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSandbox_endTime})
-var sSandbox_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSandbox_status})
-var sSandbox_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iProjectSource, Members: &mProjectSource, Type: smithy.ShapeTypeStructure, Ext: &eSandbox_source})
-var sSandbox_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSandbox_sourceVersion})
-var sSandbox_secondarySources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySources", ID: &i_ProjectSources, Members: &m_ProjectSources, Type: smithy.ShapeTypeList, Ext: &eSandbox_secondarySources})
-var sSandbox_secondarySourceVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySourceVersions", ID: &i_ProjectSecondarySourceVersions, Members: &m_ProjectSecondarySourceVersions, Type: smithy.ShapeTypeList, Ext: &eSandbox_secondarySourceVersions})
-var sSandbox_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iProjectEnvironment, Members: &mProjectEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eSandbox_environment})
-var sSandbox_fileSystemLocations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemLocations", ID: &i_ProjectFileSystemLocations, Members: &m_ProjectFileSystemLocations, Type: smithy.ShapeTypeList, Ext: &eSandbox_fileSystemLocations})
-var sSandbox_timeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutInMinutes", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eSandbox_timeoutInMinutes})
-var sSandbox_queuedTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuedTimeoutInMinutes", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eSandbox_queuedTimeoutInMinutes})
-var sSandbox_vpcConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfig", ID: &iVpcConfig, Members: &mVpcConfig, Type: smithy.ShapeTypeStructure, Ext: &eSandbox_vpcConfig})
-var sSandbox_logConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logConfig", ID: &iLogsConfig, Members: &mLogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eSandbox_logConfig})
-var sSandbox_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSandbox_encryptionKey})
-var sSandbox_serviceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceRole", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSandbox_serviceRole})
-var sSandbox_currentSession = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentSession", ID: &iSandboxSession, Members: &mSandboxSession, Type: smithy.ShapeTypeStructure, Ext: &eSandbox_currentSession})
-var s_Sandboxes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Sandboxes, Members: &m_Sandboxes, Type: smithy.ShapeTypeList, Ext: &e_Sandboxes})
-var s_Sandboxes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSandbox, Members: &mSandbox, Type: smithy.ShapeTypeStructure, Ext: &e_Sandboxes_member})
-var s_SandboxIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SandboxIds, Members: &m_SandboxIds, Type: smithy.ShapeTypeList, Ext: &e_SandboxIds})
-var s_SandboxIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_SandboxIds_member})
-var sSandboxSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSandboxSession, Members: &mSandboxSession, Type: smithy.ShapeTypeStructure, Ext: &eSandboxSession})
-var sSandboxSession_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSandboxSession_id})
-var sSandboxSession_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSandboxSession_status})
-var sSandboxSession_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSandboxSession_startTime})
-var sSandboxSession_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSandboxSession_endTime})
-var sSandboxSession_currentPhase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentPhase", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSandboxSession_currentPhase})
-var sSandboxSession_phases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phases", ID: &i_SandboxSessionPhases, Members: &m_SandboxSessionPhases, Type: smithy.ShapeTypeList, Ext: &eSandboxSession_phases})
-var sSandboxSession_resolvedSourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedSourceVersion", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSandboxSession_resolvedSourceVersion})
-var sSandboxSession_logs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logs", ID: &iLogsLocation, Members: &mLogsLocation, Type: smithy.ShapeTypeStructure, Ext: &eSandboxSession_logs})
-var sSandboxSession_networkInterface = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkInterface", ID: &iNetworkInterface, Members: &mNetworkInterface, Type: smithy.ShapeTypeStructure, Ext: &eSandboxSession_networkInterface})
-var sSandboxSessionPhase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSandboxSessionPhase, Members: &mSandboxSessionPhase, Type: smithy.ShapeTypeStructure, Ext: &eSandboxSessionPhase})
-var sSandboxSessionPhase_phaseType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phaseType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSandboxSessionPhase_phaseType})
-var sSandboxSessionPhase_phaseStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "phaseStatus", ID: &iStatusType, Members: &mStatusType, Type: smithy.ShapeTypeEnum, Ext: &eSandboxSessionPhase_phaseStatus})
-var sSandboxSessionPhase_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSandboxSessionPhase_startTime})
-var sSandboxSessionPhase_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSandboxSessionPhase_endTime})
-var sSandboxSessionPhase_durationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationInSeconds", ID: &i_WrapperLong, Type: smithy.ShapeTypeLong, Ext: &eSandboxSessionPhase_durationInSeconds})
-var sSandboxSessionPhase_contexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contexts", ID: &i_PhaseContexts, Members: &m_PhaseContexts, Type: smithy.ShapeTypeList, Ext: &eSandboxSessionPhase_contexts})
-var s_SandboxSessionPhases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SandboxSessionPhases, Members: &m_SandboxSessionPhases, Type: smithy.ShapeTypeList, Ext: &e_SandboxSessionPhases})
-var s_SandboxSessionPhases_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSandboxSessionPhase, Members: &mSandboxSessionPhase, Type: smithy.ShapeTypeStructure, Ext: &e_SandboxSessionPhases_member})
-var sScalingConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingConfigurationInput, Members: &mScalingConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eScalingConfigurationInput})
-var sScalingConfigurationInput_scalingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingType", ID: &iFleetScalingType, Members: &mFleetScalingType, Type: smithy.ShapeTypeEnum, Ext: &eScalingConfigurationInput_scalingType})
-var sScalingConfigurationInput_targetTrackingScalingConfigs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetTrackingScalingConfigs", ID: &i_TargetTrackingScalingConfigurations, Members: &m_TargetTrackingScalingConfigurations, Type: smithy.ShapeTypeList, Ext: &eScalingConfigurationInput_targetTrackingScalingConfigs})
-var sScalingConfigurationInput_maxCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxCapacity", ID: &i_FleetCapacity, Type: smithy.ShapeTypeInteger, Ext: &eScalingConfigurationInput_maxCapacity})
-var sScalingConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingConfigurationOutput, Members: &mScalingConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eScalingConfigurationOutput})
-var sScalingConfigurationOutput_scalingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingType", ID: &iFleetScalingType, Members: &mFleetScalingType, Type: smithy.ShapeTypeEnum, Ext: &eScalingConfigurationOutput_scalingType})
-var sScalingConfigurationOutput_targetTrackingScalingConfigs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetTrackingScalingConfigs", ID: &i_TargetTrackingScalingConfigurations, Members: &m_TargetTrackingScalingConfigurations, Type: smithy.ShapeTypeList, Ext: &eScalingConfigurationOutput_targetTrackingScalingConfigs})
-var sScalingConfigurationOutput_maxCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxCapacity", ID: &i_FleetCapacity, Type: smithy.ShapeTypeInteger, Ext: &eScalingConfigurationOutput_maxCapacity})
-var sScalingConfigurationOutput_desiredCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "desiredCapacity", ID: &i_FleetCapacity, Type: smithy.ShapeTypeInteger, Ext: &eScalingConfigurationOutput_desiredCapacity})
-var sScopeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScopeConfiguration, Members: &mScopeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eScopeConfiguration})
-var sScopeConfiguration_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eScopeConfiguration_name})
-var sScopeConfiguration_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eScopeConfiguration_domain})
-var sScopeConfiguration_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iWebhookScopeType, Members: &mWebhookScopeType, Type: smithy.ShapeTypeEnum, Ext: &eScopeConfiguration_scope})
-var s_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupIds})
-var s_SecurityGroupIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupIds_member})
-var s_SensitiveNonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveNonEmptyString, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SensitiveNonEmptyString})
-var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
-var sServerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServerType, Members: &mServerType, Type: smithy.ShapeTypeEnum, Ext: &eServerType})
-var sServerType_GITHUB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServerType_GITHUB})
-var sServerType_BITBUCKET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BITBUCKET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServerType_BITBUCKET})
-var sServerType_GITHUB_ENTERPRISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB_ENTERPRISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServerType_GITHUB_ENTERPRISE})
-var sServerType_GITLAB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITLAB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServerType_GITLAB})
-var sServerType_GITLAB_SELF_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITLAB_SELF_MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServerType_GITLAB_SELF_MANAGED})
-var sSharedResourceSortByType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSharedResourceSortByType, Members: &mSharedResourceSortByType, Type: smithy.ShapeTypeEnum, Ext: &eSharedResourceSortByType})
-var sSharedResourceSortByType_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSharedResourceSortByType_ARN})
-var sSharedResourceSortByType_MODIFIED_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODIFIED_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSharedResourceSortByType_MODIFIED_TIME})
-var sSortOrderType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eSortOrderType})
-var sSortOrderType_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrderType_ASCENDING})
-var sSortOrderType_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrderType_DESCENDING})
-var sSourceAuth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceAuth, Members: &mSourceAuth, Type: smithy.ShapeTypeStructure, Ext: &eSourceAuth})
-var sSourceAuth_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iSourceAuthType, Members: &mSourceAuthType, Type: smithy.ShapeTypeEnum, Ext: &eSourceAuth_type})
-var sSourceAuth_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSourceAuth_resource})
-var sSourceAuthType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceAuthType, Members: &mSourceAuthType, Type: smithy.ShapeTypeEnum, Ext: &eSourceAuthType})
-var sSourceAuthType_OAUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceAuthType_OAUTH})
-var sSourceAuthType_CODECONNECTIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODECONNECTIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceAuthType_CODECONNECTIONS})
-var sSourceAuthType_SECRETS_MANAGER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECRETS_MANAGER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceAuthType_SECRETS_MANAGER})
-var sSourceCredentialsInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceCredentialsInfo, Members: &mSourceCredentialsInfo, Type: smithy.ShapeTypeStructure, Ext: &eSourceCredentialsInfo})
-var sSourceCredentialsInfo_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSourceCredentialsInfo_arn})
-var sSourceCredentialsInfo_serverType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serverType", ID: &iServerType, Members: &mServerType, Type: smithy.ShapeTypeEnum, Ext: &eSourceCredentialsInfo_serverType})
-var sSourceCredentialsInfo_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eSourceCredentialsInfo_authType})
-var sSourceCredentialsInfo_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSourceCredentialsInfo_resource})
-var s_SourceCredentialsInfos = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceCredentialsInfos, Members: &m_SourceCredentialsInfos, Type: smithy.ShapeTypeList, Ext: &e_SourceCredentialsInfos})
-var s_SourceCredentialsInfos_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSourceCredentialsInfo, Members: &mSourceCredentialsInfo, Type: smithy.ShapeTypeStructure, Ext: &e_SourceCredentialsInfos_member})
-var sSourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceType, Members: &mSourceType, Type: smithy.ShapeTypeEnum, Ext: &eSourceType})
-var sSourceType_CODECOMMIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODECOMMIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceType_CODECOMMIT})
-var sSourceType_CODEPIPELINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODEPIPELINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceType_CODEPIPELINE})
-var sSourceType_GITHUB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceType_GITHUB})
-var sSourceType_GITLAB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITLAB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceType_GITLAB})
-var sSourceType_GITLAB_SELF_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITLAB_SELF_MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceType_GITLAB_SELF_MANAGED})
-var sSourceType_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceType_S3})
-var sSourceType_BITBUCKET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BITBUCKET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceType_BITBUCKET})
-var sSourceType_GITHUB_ENTERPRISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB_ENTERPRISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceType_GITHUB_ENTERPRISE})
-var sSourceType_NO_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceType_NO_SOURCE})
-var sSSMSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSSMSession, Members: &mSSMSession, Type: smithy.ShapeTypeStructure, Ext: &eSSMSession})
-var sSSMSession_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSSMSession_sessionId})
-var sSSMSession_tokenValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenValue", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSSMSession_tokenValue})
-var sSSMSession_streamUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamUrl", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSSMSession_streamUrl})
-var sStatusType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatusType, Members: &mStatusType, Type: smithy.ShapeTypeEnum, Ext: &eStatusType})
-var sStatusType_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusType_SUCCEEDED})
-var sStatusType_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusType_FAILED})
-var sStatusType_FAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusType_FAULT})
-var sStatusType_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusType_TIMED_OUT})
-var sStatusType_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusType_IN_PROGRESS})
-var sStatusType_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusType_STOPPED})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &e_Subnets})
-var s_Subnets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_Subnets_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_KeyInput, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ValueInput, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var sTargetTrackingScalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetTrackingScalingConfiguration, Members: &mTargetTrackingScalingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTargetTrackingScalingConfiguration})
-var sTargetTrackingScalingConfiguration_metricType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricType", ID: &iFleetScalingMetricType, Members: &mFleetScalingMetricType, Type: smithy.ShapeTypeEnum, Ext: &eTargetTrackingScalingConfiguration_metricType})
-var sTargetTrackingScalingConfiguration_targetValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetValue", ID: &i_WrapperDouble, Type: smithy.ShapeTypeDouble, Ext: &eTargetTrackingScalingConfiguration_targetValue})
-var s_TargetTrackingScalingConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetTrackingScalingConfigurations, Members: &m_TargetTrackingScalingConfigurations, Type: smithy.ShapeTypeList, Ext: &e_TargetTrackingScalingConfigurations})
-var s_TargetTrackingScalingConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTargetTrackingScalingConfiguration, Members: &mTargetTrackingScalingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_TargetTrackingScalingConfigurations_member})
-var sTestCase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestCase, Members: &mTestCase, Type: smithy.ShapeTypeStructure, Ext: &eTestCase})
-var sTestCase_reportArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eTestCase_reportArn})
-var sTestCase_testRawDataPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRawDataPath", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTestCase_testRawDataPath})
-var sTestCase_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTestCase_prefix})
-var sTestCase_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTestCase_name})
-var sTestCase_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTestCase_status})
-var sTestCase_durationInNanoSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationInNanoSeconds", ID: &i_WrapperLong, Type: smithy.ShapeTypeLong, Ext: &eTestCase_durationInNanoSeconds})
-var sTestCase_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTestCase_message})
-var sTestCase_expired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expired", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTestCase_expired})
-var sTestCase_testSuiteName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testSuiteName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTestCase_testSuiteName})
-var sTestCaseFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestCaseFilter, Members: &mTestCaseFilter, Type: smithy.ShapeTypeStructure, Ext: &eTestCaseFilter})
-var sTestCaseFilter_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTestCaseFilter_status})
-var sTestCaseFilter_keyword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyword", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTestCaseFilter_keyword})
-var s_TestCases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestCases, Members: &m_TestCases, Type: smithy.ShapeTypeList, Ext: &e_TestCases})
-var s_TestCases_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTestCase, Members: &mTestCase, Type: smithy.ShapeTypeStructure, Ext: &e_TestCases_member})
-var sTestReportSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestReportSummary, Members: &mTestReportSummary, Type: smithy.ShapeTypeStructure, Ext: &eTestReportSummary})
-var sTestReportSummary_total = smithy.NewStaticSchema(smithy.StaticSchema{Member: "total", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eTestReportSummary_total})
-var sTestReportSummary_statusCounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCounts", ID: &i_ReportStatusCounts, Members: &m_ReportStatusCounts, Type: smithy.ShapeTypeMap, Ext: &eTestReportSummary_statusCounts})
-var sTestReportSummary_durationInNanoSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationInNanoSeconds", ID: &i_WrapperLong, Type: smithy.ShapeTypeLong, Ext: &eTestReportSummary_durationInNanoSeconds})
-var s_TimeOut = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeOut, Type: smithy.ShapeTypeInteger, Ext: &e_TimeOut})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_ValueInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValueInput, Type: smithy.ShapeTypeString, Ext: &e_ValueInput})
-var sVpcConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcConfig, Members: &mVpcConfig, Type: smithy.ShapeTypeStructure, Ext: &eVpcConfig})
-var sVpcConfig_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eVpcConfig_vpcId})
-var sVpcConfig_subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnets", ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &eVpcConfig_subnets})
-var sVpcConfig_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eVpcConfig_securityGroupIds})
-var sWebhook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWebhook, Members: &mWebhook, Type: smithy.ShapeTypeStructure, Ext: &eWebhook})
-var sWebhook_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eWebhook_url})
-var sWebhook_payloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payloadUrl", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eWebhook_payloadUrl})
-var sWebhook_secret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secret", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eWebhook_secret})
-var sWebhook_branchFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchFilter", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eWebhook_branchFilter})
-var sWebhook_filterGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterGroups", ID: &i_FilterGroups, Members: &m_FilterGroups, Type: smithy.ShapeTypeList, Ext: &eWebhook_filterGroups})
-var sWebhook_buildType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildType", ID: &iWebhookBuildType, Members: &mWebhookBuildType, Type: smithy.ShapeTypeEnum, Ext: &eWebhook_buildType})
-var sWebhook_manualCreation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "manualCreation", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWebhook_manualCreation})
-var sWebhook_lastModifiedSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedSecret", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eWebhook_lastModifiedSecret})
-var sWebhook_scopeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeConfiguration", ID: &iScopeConfiguration, Members: &mScopeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWebhook_scopeConfiguration})
-var sWebhook_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWebhookStatus, Members: &mWebhookStatus, Type: smithy.ShapeTypeEnum, Ext: &eWebhook_status})
-var sWebhook_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eWebhook_statusMessage})
-var sWebhook_pullRequestBuildPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pullRequestBuildPolicy", ID: &iPullRequestBuildPolicy, Members: &mPullRequestBuildPolicy, Type: smithy.ShapeTypeStructure, Ext: &eWebhook_pullRequestBuildPolicy})
-var sWebhookBuildType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWebhookBuildType, Members: &mWebhookBuildType, Type: smithy.ShapeTypeEnum, Ext: &eWebhookBuildType})
-var sWebhookBuildType_BUILD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookBuildType_BUILD})
-var sWebhookBuildType_BUILD_BATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_BATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookBuildType_BUILD_BATCH})
-var sWebhookBuildType_RUNNER_BUILDKITE_BUILD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNER_BUILDKITE_BUILD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookBuildType_RUNNER_BUILDKITE_BUILD})
-var sWebhookFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWebhookFilter, Members: &mWebhookFilter, Type: smithy.ShapeTypeStructure, Ext: &eWebhookFilter})
-var sWebhookFilter_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iWebhookFilterType, Members: &mWebhookFilterType, Type: smithy.ShapeTypeEnum, Ext: &eWebhookFilter_type})
-var sWebhookFilter_pattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pattern", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eWebhookFilter_pattern})
-var sWebhookFilter_excludeMatchedPattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "excludeMatchedPattern", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eWebhookFilter_excludeMatchedPattern})
-var sWebhookFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWebhookFilterType, Members: &mWebhookFilterType, Type: smithy.ShapeTypeEnum, Ext: &eWebhookFilterType})
-var sWebhookFilterType_EVENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookFilterType_EVENT})
-var sWebhookFilterType_BASE_REF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BASE_REF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookFilterType_BASE_REF})
-var sWebhookFilterType_HEAD_REF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEAD_REF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookFilterType_HEAD_REF})
-var sWebhookFilterType_ACTOR_ACCOUNT_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTOR_ACCOUNT_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookFilterType_ACTOR_ACCOUNT_ID})
-var sWebhookFilterType_FILE_PATH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FILE_PATH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookFilterType_FILE_PATH})
-var sWebhookFilterType_COMMIT_MESSAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMMIT_MESSAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookFilterType_COMMIT_MESSAGE})
-var sWebhookFilterType_WORKFLOW_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORKFLOW_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookFilterType_WORKFLOW_NAME})
-var sWebhookFilterType_TAG_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAG_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookFilterType_TAG_NAME})
-var sWebhookFilterType_RELEASE_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RELEASE_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookFilterType_RELEASE_NAME})
-var sWebhookFilterType_REPOSITORY_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPOSITORY_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookFilterType_REPOSITORY_NAME})
-var sWebhookFilterType_ORGANIZATION_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookFilterType_ORGANIZATION_NAME})
-var sWebhookScopeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWebhookScopeType, Members: &mWebhookScopeType, Type: smithy.ShapeTypeEnum, Ext: &eWebhookScopeType})
-var sWebhookScopeType_GITHUB_ORGANIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB_ORGANIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookScopeType_GITHUB_ORGANIZATION})
-var sWebhookScopeType_GITHUB_GLOBAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB_GLOBAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookScopeType_GITHUB_GLOBAL})
-var sWebhookScopeType_GITLAB_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITLAB_GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookScopeType_GITLAB_GROUP})
-var sWebhookStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWebhookStatus, Members: &mWebhookStatus, Type: smithy.ShapeTypeEnum, Ext: &eWebhookStatus})
-var sWebhookStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookStatus_CREATING})
-var sWebhookStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookStatus_CREATE_FAILED})
-var sWebhookStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookStatus_ACTIVE})
-var sWebhookStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWebhookStatus_DELETING})
-var s_WrapperBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_WrapperBoolean})
-var s_WrapperDouble = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WrapperDouble, Type: smithy.ShapeTypeDouble, Ext: &e_WrapperDouble})
-var s_WrapperInt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &e_WrapperInt})
-var s_WrapperLong = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WrapperLong, Type: smithy.ShapeTypeLong, Ext: &e_WrapperLong})
-var sBatchDeleteBuildsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteBuildsInput, Members: &mBatchDeleteBuildsInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteBuildsInput})
-var sBatchDeleteBuildsInput_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_BuildIds, Members: &m_BuildIds, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteBuildsInput_ids})
-var sBatchDeleteBuildsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteBuildsOutput, Members: &mBatchDeleteBuildsOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteBuildsOutput})
-var sBatchDeleteBuildsOutput_buildsDeleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildsDeleted", ID: &i_BuildIds, Members: &m_BuildIds, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteBuildsOutput_buildsDeleted})
-var sBatchDeleteBuildsOutput_buildsNotDeleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildsNotDeleted", ID: &i_BuildsNotDeleted, Members: &m_BuildsNotDeleted, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteBuildsOutput_buildsNotDeleted})
-var sBatchGetBuildBatchesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetBuildBatchesInput, Members: &mBatchGetBuildBatchesInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetBuildBatchesInput})
-var sBatchGetBuildBatchesInput_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_BuildBatchIds, Members: &m_BuildBatchIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetBuildBatchesInput_ids})
-var sBatchGetBuildBatchesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetBuildBatchesOutput, Members: &mBatchGetBuildBatchesOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetBuildBatchesOutput})
-var sBatchGetBuildBatchesOutput_buildBatches = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatches", ID: &i_BuildBatches, Members: &m_BuildBatches, Type: smithy.ShapeTypeList, Ext: &eBatchGetBuildBatchesOutput_buildBatches})
-var sBatchGetBuildBatchesOutput_buildBatchesNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatchesNotFound", ID: &i_BuildBatchIds, Members: &m_BuildBatchIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetBuildBatchesOutput_buildBatchesNotFound})
-var sBatchGetBuildsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetBuildsInput, Members: &mBatchGetBuildsInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetBuildsInput})
-var sBatchGetBuildsInput_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_BuildIds, Members: &m_BuildIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetBuildsInput_ids})
-var sBatchGetBuildsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetBuildsOutput, Members: &mBatchGetBuildsOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetBuildsOutput})
-var sBatchGetBuildsOutput_builds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "builds", ID: &i_Builds, Members: &m_Builds, Type: smithy.ShapeTypeList, Ext: &eBatchGetBuildsOutput_builds})
-var sBatchGetBuildsOutput_buildsNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildsNotFound", ID: &i_BuildIds, Members: &m_BuildIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetBuildsOutput_buildsNotFound})
-var sBatchGetCommandExecutionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetCommandExecutionsInput, Members: &mBatchGetCommandExecutionsInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetCommandExecutionsInput})
-var sBatchGetCommandExecutionsInput_sandboxId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sandboxId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBatchGetCommandExecutionsInput_sandboxId})
-var sBatchGetCommandExecutionsInput_commandExecutionIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commandExecutionIds", ID: &i_CommandExecutionIds, Members: &m_CommandExecutionIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetCommandExecutionsInput_commandExecutionIds})
-var sBatchGetCommandExecutionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetCommandExecutionsOutput, Members: &mBatchGetCommandExecutionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetCommandExecutionsOutput})
-var sBatchGetCommandExecutionsOutput_commandExecutions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commandExecutions", ID: &i_CommandExecutions, Members: &m_CommandExecutions, Type: smithy.ShapeTypeList, Ext: &eBatchGetCommandExecutionsOutput_commandExecutions})
-var sBatchGetCommandExecutionsOutput_commandExecutionsNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commandExecutionsNotFound", ID: &i_CommandExecutionIds, Members: &m_CommandExecutionIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetCommandExecutionsOutput_commandExecutionsNotFound})
-var sBatchGetFleetsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetFleetsInput, Members: &mBatchGetFleetsInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetFleetsInput})
-var sBatchGetFleetsInput_names = smithy.NewStaticSchema(smithy.StaticSchema{Member: "names", ID: &i_FleetNames, Members: &m_FleetNames, Type: smithy.ShapeTypeList, Ext: &eBatchGetFleetsInput_names})
-var sBatchGetFleetsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetFleetsOutput, Members: &mBatchGetFleetsOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetFleetsOutput})
-var sBatchGetFleetsOutput_fleets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fleets", ID: &i_Fleets, Members: &m_Fleets, Type: smithy.ShapeTypeList, Ext: &eBatchGetFleetsOutput_fleets})
-var sBatchGetFleetsOutput_fleetsNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fleetsNotFound", ID: &i_FleetNames, Members: &m_FleetNames, Type: smithy.ShapeTypeList, Ext: &eBatchGetFleetsOutput_fleetsNotFound})
-var sBatchGetProjectsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetProjectsInput, Members: &mBatchGetProjectsInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetProjectsInput})
-var sBatchGetProjectsInput_names = smithy.NewStaticSchema(smithy.StaticSchema{Member: "names", ID: &i_ProjectNames, Members: &m_ProjectNames, Type: smithy.ShapeTypeList, Ext: &eBatchGetProjectsInput_names})
-var sBatchGetProjectsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetProjectsOutput, Members: &mBatchGetProjectsOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetProjectsOutput})
-var sBatchGetProjectsOutput_projects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projects", ID: &i_Projects, Members: &m_Projects, Type: smithy.ShapeTypeList, Ext: &eBatchGetProjectsOutput_projects})
-var sBatchGetProjectsOutput_projectsNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectsNotFound", ID: &i_ProjectNames, Members: &m_ProjectNames, Type: smithy.ShapeTypeList, Ext: &eBatchGetProjectsOutput_projectsNotFound})
-var sBatchGetReportGroupsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetReportGroupsInput, Members: &mBatchGetReportGroupsInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetReportGroupsInput})
-var sBatchGetReportGroupsInput_reportGroupArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportGroupArns", ID: &i_ReportGroupArns, Members: &m_ReportGroupArns, Type: smithy.ShapeTypeList, Ext: &eBatchGetReportGroupsInput_reportGroupArns})
-var sBatchGetReportGroupsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetReportGroupsOutput, Members: &mBatchGetReportGroupsOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetReportGroupsOutput})
-var sBatchGetReportGroupsOutput_reportGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportGroups", ID: &i_ReportGroups, Members: &m_ReportGroups, Type: smithy.ShapeTypeList, Ext: &eBatchGetReportGroupsOutput_reportGroups})
-var sBatchGetReportGroupsOutput_reportGroupsNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportGroupsNotFound", ID: &i_ReportGroupArns, Members: &m_ReportGroupArns, Type: smithy.ShapeTypeList, Ext: &eBatchGetReportGroupsOutput_reportGroupsNotFound})
-var sBatchGetReportsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetReportsInput, Members: &mBatchGetReportsInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetReportsInput})
-var sBatchGetReportsInput_reportArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportArns", ID: &i_ReportArns, Members: &m_ReportArns, Type: smithy.ShapeTypeList, Ext: &eBatchGetReportsInput_reportArns})
-var sBatchGetReportsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetReportsOutput, Members: &mBatchGetReportsOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetReportsOutput})
-var sBatchGetReportsOutput_reports = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reports", ID: &i_Reports, Members: &m_Reports, Type: smithy.ShapeTypeList, Ext: &eBatchGetReportsOutput_reports})
-var sBatchGetReportsOutput_reportsNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportsNotFound", ID: &i_ReportArns, Members: &m_ReportArns, Type: smithy.ShapeTypeList, Ext: &eBatchGetReportsOutput_reportsNotFound})
-var sBatchGetSandboxesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetSandboxesInput, Members: &mBatchGetSandboxesInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetSandboxesInput})
-var sBatchGetSandboxesInput_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_SandboxIds, Members: &m_SandboxIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetSandboxesInput_ids})
-var sBatchGetSandboxesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetSandboxesOutput, Members: &mBatchGetSandboxesOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetSandboxesOutput})
-var sBatchGetSandboxesOutput_sandboxes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sandboxes", ID: &i_Sandboxes, Members: &m_Sandboxes, Type: smithy.ShapeTypeList, Ext: &eBatchGetSandboxesOutput_sandboxes})
-var sBatchGetSandboxesOutput_sandboxesNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sandboxesNotFound", ID: &i_SandboxIds, Members: &m_SandboxIds, Type: smithy.ShapeTypeList, Ext: &eBatchGetSandboxesOutput_sandboxesNotFound})
-var sCreateFleetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFleetInput, Members: &mCreateFleetInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateFleetInput})
-var sCreateFleetInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FleetName, Type: smithy.ShapeTypeString, Ext: &eCreateFleetInput_name})
-var sCreateFleetInput_baseCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseCapacity", ID: &i_FleetCapacity, Type: smithy.ShapeTypeInteger, Ext: &eCreateFleetInput_baseCapacity})
-var sCreateFleetInput_environmentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentType", ID: &iEnvironmentType, Members: &mEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eCreateFleetInput_environmentType})
-var sCreateFleetInput_computeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeType", ID: &iComputeType, Members: &mComputeType, Type: smithy.ShapeTypeEnum, Ext: &eCreateFleetInput_computeType})
-var sCreateFleetInput_computeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeConfiguration", ID: &iComputeConfiguration, Members: &mComputeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateFleetInput_computeConfiguration})
-var sCreateFleetInput_scalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfiguration", ID: &iScalingConfigurationInput, Members: &mScalingConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateFleetInput_scalingConfiguration})
-var sCreateFleetInput_overflowBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overflowBehavior", ID: &iFleetOverflowBehavior, Members: &mFleetOverflowBehavior, Type: smithy.ShapeTypeEnum, Ext: &eCreateFleetInput_overflowBehavior})
-var sCreateFleetInput_vpcConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfig", ID: &iVpcConfig, Members: &mVpcConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateFleetInput_vpcConfig})
-var sCreateFleetInput_proxyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyConfiguration", ID: &iProxyConfiguration, Members: &mProxyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateFleetInput_proxyConfiguration})
-var sCreateFleetInput_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCreateFleetInput_imageId})
-var sCreateFleetInput_fleetServiceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fleetServiceRole", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCreateFleetInput_fleetServiceRole})
-var sCreateFleetInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateFleetInput_tags})
-var sCreateFleetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFleetOutput, Members: &mCreateFleetOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateFleetOutput})
-var sCreateFleetOutput_fleet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fleet", ID: &iFleet, Members: &mFleet, Type: smithy.ShapeTypeStructure, Ext: &eCreateFleetOutput_fleet})
-var sCreateProjectInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProjectInput, Members: &mCreateProjectInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectInput})
-var sCreateProjectInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProjectName, Type: smithy.ShapeTypeString, Ext: &eCreateProjectInput_name})
-var sCreateProjectInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ProjectDescription, Type: smithy.ShapeTypeString, Ext: &eCreateProjectInput_description})
-var sCreateProjectInput_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iProjectSource, Members: &mProjectSource, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectInput_source})
-var sCreateProjectInput_secondarySources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySources", ID: &i_ProjectSources, Members: &m_ProjectSources, Type: smithy.ShapeTypeList, Ext: &eCreateProjectInput_secondarySources})
-var sCreateProjectInput_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateProjectInput_sourceVersion})
-var sCreateProjectInput_secondarySourceVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySourceVersions", ID: &i_ProjectSecondarySourceVersions, Members: &m_ProjectSecondarySourceVersions, Type: smithy.ShapeTypeList, Ext: &eCreateProjectInput_secondarySourceVersions})
-var sCreateProjectInput_artifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifacts", ID: &iProjectArtifacts, Members: &mProjectArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectInput_artifacts})
-var sCreateProjectInput_secondaryArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryArtifacts", ID: &i_ProjectArtifactsList, Members: &m_ProjectArtifactsList, Type: smithy.ShapeTypeList, Ext: &eCreateProjectInput_secondaryArtifacts})
-var sCreateProjectInput_cache = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cache", ID: &iProjectCache, Members: &mProjectCache, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectInput_cache})
-var sCreateProjectInput_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iProjectEnvironment, Members: &mProjectEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectInput_environment})
-var sCreateProjectInput_serviceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceRole", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCreateProjectInput_serviceRole})
-var sCreateProjectInput_timeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutInMinutes", ID: &i_BuildTimeOut, Type: smithy.ShapeTypeInteger, Ext: &eCreateProjectInput_timeoutInMinutes})
-var sCreateProjectInput_queuedTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuedTimeoutInMinutes", ID: &i_TimeOut, Type: smithy.ShapeTypeInteger, Ext: &eCreateProjectInput_queuedTimeoutInMinutes})
-var sCreateProjectInput_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCreateProjectInput_encryptionKey})
-var sCreateProjectInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateProjectInput_tags})
-var sCreateProjectInput_vpcConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfig", ID: &iVpcConfig, Members: &mVpcConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectInput_vpcConfig})
-var sCreateProjectInput_badgeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "badgeEnabled", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateProjectInput_badgeEnabled})
-var sCreateProjectInput_logsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logsConfig", ID: &iLogsConfig, Members: &mLogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectInput_logsConfig})
-var sCreateProjectInput_fileSystemLocations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemLocations", ID: &i_ProjectFileSystemLocations, Members: &m_ProjectFileSystemLocations, Type: smithy.ShapeTypeList, Ext: &eCreateProjectInput_fileSystemLocations})
-var sCreateProjectInput_buildBatchConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatchConfig", ID: &iProjectBuildBatchConfig, Members: &mProjectBuildBatchConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectInput_buildBatchConfig})
-var sCreateProjectInput_concurrentBuildLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "concurrentBuildLimit", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eCreateProjectInput_concurrentBuildLimit})
-var sCreateProjectInput_autoRetryLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoRetryLimit", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eCreateProjectInput_autoRetryLimit})
-var sCreateProjectOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProjectOutput, Members: &mCreateProjectOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectOutput})
-var sCreateProjectOutput_project = smithy.NewStaticSchema(smithy.StaticSchema{Member: "project", ID: &iProject, Members: &mProject, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectOutput_project})
-var sCreateReportGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateReportGroupInput, Members: &mCreateReportGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateReportGroupInput})
-var sCreateReportGroupInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ReportGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateReportGroupInput_name})
-var sCreateReportGroupInput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iReportType, Members: &mReportType, Type: smithy.ShapeTypeEnum, Ext: &eCreateReportGroupInput_type})
-var sCreateReportGroupInput_exportConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportConfig", ID: &iReportExportConfig, Members: &mReportExportConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateReportGroupInput_exportConfig})
-var sCreateReportGroupInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateReportGroupInput_tags})
-var sCreateReportGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateReportGroupOutput, Members: &mCreateReportGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateReportGroupOutput})
-var sCreateReportGroupOutput_reportGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportGroup", ID: &iReportGroup, Members: &mReportGroup, Type: smithy.ShapeTypeStructure, Ext: &eCreateReportGroupOutput_reportGroup})
-var sCreateWebhookInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebhookInput, Members: &mCreateWebhookInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebhookInput})
-var sCreateWebhookInput_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_ProjectName, Type: smithy.ShapeTypeString, Ext: &eCreateWebhookInput_projectName})
-var sCreateWebhookInput_branchFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchFilter", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateWebhookInput_branchFilter})
-var sCreateWebhookInput_filterGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterGroups", ID: &i_FilterGroups, Members: &m_FilterGroups, Type: smithy.ShapeTypeList, Ext: &eCreateWebhookInput_filterGroups})
-var sCreateWebhookInput_buildType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildType", ID: &iWebhookBuildType, Members: &mWebhookBuildType, Type: smithy.ShapeTypeEnum, Ext: &eCreateWebhookInput_buildType})
-var sCreateWebhookInput_manualCreation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "manualCreation", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateWebhookInput_manualCreation})
-var sCreateWebhookInput_scopeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeConfiguration", ID: &iScopeConfiguration, Members: &mScopeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebhookInput_scopeConfiguration})
-var sCreateWebhookInput_pullRequestBuildPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pullRequestBuildPolicy", ID: &iPullRequestBuildPolicy, Members: &mPullRequestBuildPolicy, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebhookInput_pullRequestBuildPolicy})
-var sCreateWebhookOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebhookOutput, Members: &mCreateWebhookOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebhookOutput})
-var sCreateWebhookOutput_webhook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhook", ID: &iWebhook, Members: &mWebhook, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebhookOutput_webhook})
-var sDeleteBuildBatchInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBuildBatchInput, Members: &mDeleteBuildBatchInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBuildBatchInput})
-var sDeleteBuildBatchInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eDeleteBuildBatchInput_id})
-var sDeleteBuildBatchOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBuildBatchOutput, Members: &mDeleteBuildBatchOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBuildBatchOutput})
-var sDeleteBuildBatchOutput_statusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeleteBuildBatchOutput_statusCode})
-var sDeleteBuildBatchOutput_buildsDeleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildsDeleted", ID: &i_BuildIds, Members: &m_BuildIds, Type: smithy.ShapeTypeList, Ext: &eDeleteBuildBatchOutput_buildsDeleted})
-var sDeleteBuildBatchOutput_buildsNotDeleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildsNotDeleted", ID: &i_BuildsNotDeleted, Members: &m_BuildsNotDeleted, Type: smithy.ShapeTypeList, Ext: &eDeleteBuildBatchOutput_buildsNotDeleted})
-var sDeleteFleetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFleetInput, Members: &mDeleteFleetInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFleetInput})
-var sDeleteFleetInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eDeleteFleetInput_arn})
-var sDeleteFleetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFleetOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFleetOutput})
-var sDeleteProjectInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProjectInput, Members: &mDeleteProjectInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProjectInput})
-var sDeleteProjectInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eDeleteProjectInput_name})
-var sDeleteProjectOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProjectOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProjectOutput})
-var sDeleteReportGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReportGroupInput, Members: &mDeleteReportGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReportGroupInput})
-var sDeleteReportGroupInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eDeleteReportGroupInput_arn})
-var sDeleteReportGroupInput_deleteReports = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteReports", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteReportGroupInput_deleteReports})
-var sDeleteReportGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReportGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReportGroupOutput})
-var sDeleteReportInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReportInput, Members: &mDeleteReportInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReportInput})
-var sDeleteReportInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eDeleteReportInput_arn})
-var sDeleteReportOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReportOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReportOutput})
-var sDeleteResourcePolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyInput, Members: &mDeleteResourcePolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyInput})
-var sDeleteResourcePolicyInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyInput_resourceArn})
-var sDeleteResourcePolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyOutput})
-var sDeleteSourceCredentialsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSourceCredentialsInput, Members: &mDeleteSourceCredentialsInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSourceCredentialsInput})
-var sDeleteSourceCredentialsInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eDeleteSourceCredentialsInput_arn})
-var sDeleteSourceCredentialsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSourceCredentialsOutput, Members: &mDeleteSourceCredentialsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSourceCredentialsOutput})
-var sDeleteSourceCredentialsOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eDeleteSourceCredentialsOutput_arn})
-var sDeleteWebhookInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebhookInput, Members: &mDeleteWebhookInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWebhookInput})
-var sDeleteWebhookInput_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_ProjectName, Type: smithy.ShapeTypeString, Ext: &eDeleteWebhookInput_projectName})
-var sDeleteWebhookOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebhookOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWebhookOutput})
-var sDescribeCodeCoveragesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCodeCoveragesInput, Members: &mDescribeCodeCoveragesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCodeCoveragesInput})
-var sDescribeCodeCoveragesInput_reportArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eDescribeCodeCoveragesInput_reportArn})
-var sDescribeCodeCoveragesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeCodeCoveragesInput_nextToken})
-var sDescribeCodeCoveragesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eDescribeCodeCoveragesInput_maxResults})
-var sDescribeCodeCoveragesInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeCodeCoveragesInput_sortOrder})
-var sDescribeCodeCoveragesInput_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iReportCodeCoverageSortByType, Members: &mReportCodeCoverageSortByType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeCodeCoveragesInput_sortBy})
-var sDescribeCodeCoveragesInput_minLineCoveragePercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minLineCoveragePercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eDescribeCodeCoveragesInput_minLineCoveragePercentage})
-var sDescribeCodeCoveragesInput_maxLineCoveragePercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxLineCoveragePercentage", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eDescribeCodeCoveragesInput_maxLineCoveragePercentage})
-var sDescribeCodeCoveragesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCodeCoveragesOutput, Members: &mDescribeCodeCoveragesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCodeCoveragesOutput})
-var sDescribeCodeCoveragesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeCodeCoveragesOutput_nextToken})
-var sDescribeCodeCoveragesOutput_codeCoverages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeCoverages", ID: &i_CodeCoverages, Members: &m_CodeCoverages, Type: smithy.ShapeTypeList, Ext: &eDescribeCodeCoveragesOutput_codeCoverages})
-var sDescribeTestCasesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTestCasesInput, Members: &mDescribeTestCasesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTestCasesInput})
-var sDescribeTestCasesInput_reportArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTestCasesInput_reportArn})
-var sDescribeTestCasesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTestCasesInput_nextToken})
-var sDescribeTestCasesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eDescribeTestCasesInput_maxResults})
-var sDescribeTestCasesInput_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iTestCaseFilter, Members: &mTestCaseFilter, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTestCasesInput_filter})
-var sDescribeTestCasesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTestCasesOutput, Members: &mDescribeTestCasesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTestCasesOutput})
-var sDescribeTestCasesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeTestCasesOutput_nextToken})
-var sDescribeTestCasesOutput_testCases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testCases", ID: &i_TestCases, Members: &m_TestCases, Type: smithy.ShapeTypeList, Ext: &eDescribeTestCasesOutput_testCases})
-var sGetReportGroupTrendInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReportGroupTrendInput, Members: &mGetReportGroupTrendInput, Type: smithy.ShapeTypeStructure, Ext: &eGetReportGroupTrendInput})
-var sGetReportGroupTrendInput_reportGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportGroupArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetReportGroupTrendInput_reportGroupArn})
-var sGetReportGroupTrendInput_numOfReports = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numOfReports", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eGetReportGroupTrendInput_numOfReports})
-var sGetReportGroupTrendInput_trendField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trendField", ID: &iReportGroupTrendFieldType, Members: &mReportGroupTrendFieldType, Type: smithy.ShapeTypeEnum, Ext: &eGetReportGroupTrendInput_trendField})
-var sGetReportGroupTrendOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReportGroupTrendOutput, Members: &mGetReportGroupTrendOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetReportGroupTrendOutput})
-var sGetReportGroupTrendOutput_stats = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stats", ID: &iReportGroupTrendStats, Members: &mReportGroupTrendStats, Type: smithy.ShapeTypeStructure, Ext: &eGetReportGroupTrendOutput_stats})
-var sGetReportGroupTrendOutput_rawData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rawData", ID: &i_ReportGroupTrendRawDataList, Members: &m_ReportGroupTrendRawDataList, Type: smithy.ShapeTypeList, Ext: &eGetReportGroupTrendOutput_rawData})
-var sGetResourcePolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyInput, Members: &mGetResourcePolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyInput})
-var sGetResourcePolicyInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyInput_resourceArn})
-var sGetResourcePolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyOutput, Members: &mGetResourcePolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyOutput})
-var sGetResourcePolicyOutput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyOutput_policy})
-var sImportSourceCredentialsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportSourceCredentialsInput, Members: &mImportSourceCredentialsInput, Type: smithy.ShapeTypeStructure, Ext: &eImportSourceCredentialsInput})
-var sImportSourceCredentialsInput_username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "username", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eImportSourceCredentialsInput_username})
-var sImportSourceCredentialsInput_token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "token", ID: &i_SensitiveNonEmptyString, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eImportSourceCredentialsInput_token})
-var sImportSourceCredentialsInput_serverType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serverType", ID: &iServerType, Members: &mServerType, Type: smithy.ShapeTypeEnum, Ext: &eImportSourceCredentialsInput_serverType})
-var sImportSourceCredentialsInput_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &iAuthType, Members: &mAuthType, Type: smithy.ShapeTypeEnum, Ext: &eImportSourceCredentialsInput_authType})
-var sImportSourceCredentialsInput_shouldOverwrite = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shouldOverwrite", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eImportSourceCredentialsInput_shouldOverwrite})
-var sImportSourceCredentialsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportSourceCredentialsOutput, Members: &mImportSourceCredentialsOutput, Type: smithy.ShapeTypeStructure, Ext: &eImportSourceCredentialsOutput})
-var sImportSourceCredentialsOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eImportSourceCredentialsOutput_arn})
-var sInvalidateProjectCacheInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidateProjectCacheInput, Members: &mInvalidateProjectCacheInput, Type: smithy.ShapeTypeStructure, Ext: &eInvalidateProjectCacheInput})
-var sInvalidateProjectCacheInput_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eInvalidateProjectCacheInput_projectName})
-var sInvalidateProjectCacheOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidateProjectCacheOutput, Type: smithy.ShapeTypeStructure, Ext: &eInvalidateProjectCacheOutput})
-var sListBuildBatchesForProjectInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBuildBatchesForProjectInput, Members: &mListBuildBatchesForProjectInput, Type: smithy.ShapeTypeStructure, Ext: &eListBuildBatchesForProjectInput})
-var sListBuildBatchesForProjectInput_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eListBuildBatchesForProjectInput_projectName})
-var sListBuildBatchesForProjectInput_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iBuildBatchFilter, Members: &mBuildBatchFilter, Type: smithy.ShapeTypeStructure, Ext: &eListBuildBatchesForProjectInput_filter})
-var sListBuildBatchesForProjectInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListBuildBatchesForProjectInput_maxResults})
-var sListBuildBatchesForProjectInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListBuildBatchesForProjectInput_sortOrder})
-var sListBuildBatchesForProjectInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListBuildBatchesForProjectInput_nextToken})
-var sListBuildBatchesForProjectOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBuildBatchesForProjectOutput, Members: &mListBuildBatchesForProjectOutput, Type: smithy.ShapeTypeStructure, Ext: &eListBuildBatchesForProjectOutput})
-var sListBuildBatchesForProjectOutput_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_BuildBatchIds, Members: &m_BuildBatchIds, Type: smithy.ShapeTypeList, Ext: &eListBuildBatchesForProjectOutput_ids})
-var sListBuildBatchesForProjectOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListBuildBatchesForProjectOutput_nextToken})
-var sListBuildBatchesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBuildBatchesInput, Members: &mListBuildBatchesInput, Type: smithy.ShapeTypeStructure, Ext: &eListBuildBatchesInput})
-var sListBuildBatchesInput_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iBuildBatchFilter, Members: &mBuildBatchFilter, Type: smithy.ShapeTypeStructure, Ext: &eListBuildBatchesInput_filter})
-var sListBuildBatchesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListBuildBatchesInput_maxResults})
-var sListBuildBatchesInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListBuildBatchesInput_sortOrder})
-var sListBuildBatchesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListBuildBatchesInput_nextToken})
-var sListBuildBatchesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBuildBatchesOutput, Members: &mListBuildBatchesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListBuildBatchesOutput})
-var sListBuildBatchesOutput_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_BuildBatchIds, Members: &m_BuildBatchIds, Type: smithy.ShapeTypeList, Ext: &eListBuildBatchesOutput_ids})
-var sListBuildBatchesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListBuildBatchesOutput_nextToken})
-var sListBuildsForProjectInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBuildsForProjectInput, Members: &mListBuildsForProjectInput, Type: smithy.ShapeTypeStructure, Ext: &eListBuildsForProjectInput})
-var sListBuildsForProjectInput_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eListBuildsForProjectInput_projectName})
-var sListBuildsForProjectInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListBuildsForProjectInput_sortOrder})
-var sListBuildsForProjectInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListBuildsForProjectInput_nextToken})
-var sListBuildsForProjectOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBuildsForProjectOutput, Members: &mListBuildsForProjectOutput, Type: smithy.ShapeTypeStructure, Ext: &eListBuildsForProjectOutput})
-var sListBuildsForProjectOutput_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_BuildIds, Members: &m_BuildIds, Type: smithy.ShapeTypeList, Ext: &eListBuildsForProjectOutput_ids})
-var sListBuildsForProjectOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListBuildsForProjectOutput_nextToken})
-var sListBuildsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBuildsInput, Members: &mListBuildsInput, Type: smithy.ShapeTypeStructure, Ext: &eListBuildsInput})
-var sListBuildsInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListBuildsInput_sortOrder})
-var sListBuildsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListBuildsInput_nextToken})
-var sListBuildsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBuildsOutput, Members: &mListBuildsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListBuildsOutput})
-var sListBuildsOutput_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_BuildIds, Members: &m_BuildIds, Type: smithy.ShapeTypeList, Ext: &eListBuildsOutput_ids})
-var sListBuildsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListBuildsOutput_nextToken})
-var sListCommandExecutionsForSandboxInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCommandExecutionsForSandboxInput, Members: &mListCommandExecutionsForSandboxInput, Type: smithy.ShapeTypeStructure, Ext: &eListCommandExecutionsForSandboxInput})
-var sListCommandExecutionsForSandboxInput_sandboxId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sandboxId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eListCommandExecutionsForSandboxInput_sandboxId})
-var sListCommandExecutionsForSandboxInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListCommandExecutionsForSandboxInput_maxResults})
-var sListCommandExecutionsForSandboxInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListCommandExecutionsForSandboxInput_sortOrder})
-var sListCommandExecutionsForSandboxInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_SensitiveString, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eListCommandExecutionsForSandboxInput_nextToken})
-var sListCommandExecutionsForSandboxOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCommandExecutionsForSandboxOutput, Members: &mListCommandExecutionsForSandboxOutput, Type: smithy.ShapeTypeStructure, Ext: &eListCommandExecutionsForSandboxOutput})
-var sListCommandExecutionsForSandboxOutput_commandExecutions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commandExecutions", ID: &i_CommandExecutions, Members: &m_CommandExecutions, Type: smithy.ShapeTypeList, Ext: &eListCommandExecutionsForSandboxOutput_commandExecutions})
-var sListCommandExecutionsForSandboxOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListCommandExecutionsForSandboxOutput_nextToken})
-var sListCuratedEnvironmentImagesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCuratedEnvironmentImagesInput, Type: smithy.ShapeTypeStructure, Ext: &eListCuratedEnvironmentImagesInput})
-var sListCuratedEnvironmentImagesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCuratedEnvironmentImagesOutput, Members: &mListCuratedEnvironmentImagesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListCuratedEnvironmentImagesOutput})
-var sListCuratedEnvironmentImagesOutput_platforms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platforms", ID: &i_EnvironmentPlatforms, Members: &m_EnvironmentPlatforms, Type: smithy.ShapeTypeList, Ext: &eListCuratedEnvironmentImagesOutput_platforms})
-var sListFleetsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFleetsInput, Members: &mListFleetsInput, Type: smithy.ShapeTypeStructure, Ext: &eListFleetsInput})
-var sListFleetsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_SensitiveString, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eListFleetsInput_nextToken})
-var sListFleetsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListFleetsInput_maxResults})
-var sListFleetsInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListFleetsInput_sortOrder})
-var sListFleetsInput_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iFleetSortByType, Members: &mFleetSortByType, Type: smithy.ShapeTypeEnum, Ext: &eListFleetsInput_sortBy})
-var sListFleetsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFleetsOutput, Members: &mListFleetsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListFleetsOutput})
-var sListFleetsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListFleetsOutput_nextToken})
-var sListFleetsOutput_fleets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fleets", ID: &i_FleetArns, Members: &m_FleetArns, Type: smithy.ShapeTypeList, Ext: &eListFleetsOutput_fleets})
-var sListProjectsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProjectsInput, Members: &mListProjectsInput, Type: smithy.ShapeTypeStructure, Ext: &eListProjectsInput})
-var sListProjectsInput_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iProjectSortByType, Members: &mProjectSortByType, Type: smithy.ShapeTypeEnum, Ext: &eListProjectsInput_sortBy})
-var sListProjectsInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListProjectsInput_sortOrder})
-var sListProjectsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eListProjectsInput_nextToken})
-var sListProjectsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProjectsOutput, Members: &mListProjectsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListProjectsOutput})
-var sListProjectsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListProjectsOutput_nextToken})
-var sListProjectsOutput_projects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projects", ID: &i_ProjectNames, Members: &m_ProjectNames, Type: smithy.ShapeTypeList, Ext: &eListProjectsOutput_projects})
-var sListReportGroupsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportGroupsInput, Members: &mListReportGroupsInput, Type: smithy.ShapeTypeStructure, Ext: &eListReportGroupsInput})
-var sListReportGroupsInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListReportGroupsInput_sortOrder})
-var sListReportGroupsInput_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iReportGroupSortByType, Members: &mReportGroupSortByType, Type: smithy.ShapeTypeEnum, Ext: &eListReportGroupsInput_sortBy})
-var sListReportGroupsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListReportGroupsInput_nextToken})
-var sListReportGroupsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListReportGroupsInput_maxResults})
-var sListReportGroupsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportGroupsOutput, Members: &mListReportGroupsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListReportGroupsOutput})
-var sListReportGroupsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListReportGroupsOutput_nextToken})
-var sListReportGroupsOutput_reportGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportGroups", ID: &i_ReportGroupArns, Members: &m_ReportGroupArns, Type: smithy.ShapeTypeList, Ext: &eListReportGroupsOutput_reportGroups})
-var sListReportsForReportGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportsForReportGroupInput, Members: &mListReportsForReportGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eListReportsForReportGroupInput})
-var sListReportsForReportGroupInput_reportGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportGroupArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListReportsForReportGroupInput_reportGroupArn})
-var sListReportsForReportGroupInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListReportsForReportGroupInput_nextToken})
-var sListReportsForReportGroupInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListReportsForReportGroupInput_sortOrder})
-var sListReportsForReportGroupInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListReportsForReportGroupInput_maxResults})
-var sListReportsForReportGroupInput_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iReportFilter, Members: &mReportFilter, Type: smithy.ShapeTypeStructure, Ext: &eListReportsForReportGroupInput_filter})
-var sListReportsForReportGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportsForReportGroupOutput, Members: &mListReportsForReportGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eListReportsForReportGroupOutput})
-var sListReportsForReportGroupOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListReportsForReportGroupOutput_nextToken})
-var sListReportsForReportGroupOutput_reports = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reports", ID: &i_ReportArns, Members: &m_ReportArns, Type: smithy.ShapeTypeList, Ext: &eListReportsForReportGroupOutput_reports})
-var sListReportsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportsInput, Members: &mListReportsInput, Type: smithy.ShapeTypeStructure, Ext: &eListReportsInput})
-var sListReportsInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListReportsInput_sortOrder})
-var sListReportsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListReportsInput_nextToken})
-var sListReportsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListReportsInput_maxResults})
-var sListReportsInput_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iReportFilter, Members: &mReportFilter, Type: smithy.ShapeTypeStructure, Ext: &eListReportsInput_filter})
-var sListReportsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportsOutput, Members: &mListReportsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListReportsOutput})
-var sListReportsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListReportsOutput_nextToken})
-var sListReportsOutput_reports = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reports", ID: &i_ReportArns, Members: &m_ReportArns, Type: smithy.ShapeTypeList, Ext: &eListReportsOutput_reports})
-var sListSandboxesForProjectInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSandboxesForProjectInput, Members: &mListSandboxesForProjectInput, Type: smithy.ShapeTypeStructure, Ext: &eListSandboxesForProjectInput})
-var sListSandboxesForProjectInput_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eListSandboxesForProjectInput_projectName})
-var sListSandboxesForProjectInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListSandboxesForProjectInput_maxResults})
-var sListSandboxesForProjectInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListSandboxesForProjectInput_sortOrder})
-var sListSandboxesForProjectInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_SensitiveString, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eListSandboxesForProjectInput_nextToken})
-var sListSandboxesForProjectOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSandboxesForProjectOutput, Members: &mListSandboxesForProjectOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSandboxesForProjectOutput})
-var sListSandboxesForProjectOutput_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_SandboxIds, Members: &m_SandboxIds, Type: smithy.ShapeTypeList, Ext: &eListSandboxesForProjectOutput_ids})
-var sListSandboxesForProjectOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSandboxesForProjectOutput_nextToken})
-var sListSandboxesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSandboxesInput, Members: &mListSandboxesInput, Type: smithy.ShapeTypeStructure, Ext: &eListSandboxesInput})
-var sListSandboxesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListSandboxesInput_maxResults})
-var sListSandboxesInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListSandboxesInput_sortOrder})
-var sListSandboxesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSandboxesInput_nextToken})
-var sListSandboxesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSandboxesOutput, Members: &mListSandboxesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSandboxesOutput})
-var sListSandboxesOutput_ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ids", ID: &i_SandboxIds, Members: &m_SandboxIds, Type: smithy.ShapeTypeList, Ext: &eListSandboxesOutput_ids})
-var sListSandboxesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSandboxesOutput_nextToken})
-var sListSharedProjectsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSharedProjectsInput, Members: &mListSharedProjectsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSharedProjectsInput})
-var sListSharedProjectsInput_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iSharedResourceSortByType, Members: &mSharedResourceSortByType, Type: smithy.ShapeTypeEnum, Ext: &eListSharedProjectsInput_sortBy})
-var sListSharedProjectsInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListSharedProjectsInput_sortOrder})
-var sListSharedProjectsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListSharedProjectsInput_maxResults})
-var sListSharedProjectsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eListSharedProjectsInput_nextToken})
-var sListSharedProjectsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSharedProjectsOutput, Members: &mListSharedProjectsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSharedProjectsOutput})
-var sListSharedProjectsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSharedProjectsOutput_nextToken})
-var sListSharedProjectsOutput_projects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projects", ID: &i_ProjectArns, Members: &m_ProjectArns, Type: smithy.ShapeTypeList, Ext: &eListSharedProjectsOutput_projects})
-var sListSharedReportGroupsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSharedReportGroupsInput, Members: &mListSharedReportGroupsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSharedReportGroupsInput})
-var sListSharedReportGroupsInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrderType, Members: &mSortOrderType, Type: smithy.ShapeTypeEnum, Ext: &eListSharedReportGroupsInput_sortOrder})
-var sListSharedReportGroupsInput_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iSharedResourceSortByType, Members: &mSharedResourceSortByType, Type: smithy.ShapeTypeEnum, Ext: &eListSharedReportGroupsInput_sortBy})
-var sListSharedReportGroupsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSharedReportGroupsInput_nextToken})
-var sListSharedReportGroupsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eListSharedReportGroupsInput_maxResults})
-var sListSharedReportGroupsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSharedReportGroupsOutput, Members: &mListSharedReportGroupsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSharedReportGroupsOutput})
-var sListSharedReportGroupsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSharedReportGroupsOutput_nextToken})
-var sListSharedReportGroupsOutput_reportGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportGroups", ID: &i_ReportGroupArns, Members: &m_ReportGroupArns, Type: smithy.ShapeTypeList, Ext: &eListSharedReportGroupsOutput_reportGroups})
-var sListSourceCredentialsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSourceCredentialsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSourceCredentialsInput})
-var sListSourceCredentialsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSourceCredentialsOutput, Members: &mListSourceCredentialsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSourceCredentialsOutput})
-var sListSourceCredentialsOutput_sourceCredentialsInfos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceCredentialsInfos", ID: &i_SourceCredentialsInfos, Members: &m_SourceCredentialsInfos, Type: smithy.ShapeTypeList, Ext: &eListSourceCredentialsOutput_sourceCredentialsInfos})
-var sPutResourcePolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyInput, Members: &mPutResourcePolicyInput, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyInput})
-var sPutResourcePolicyInput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyInput_policy})
-var sPutResourcePolicyInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyInput_resourceArn})
-var sPutResourcePolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyOutput, Members: &mPutResourcePolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyOutput})
-var sPutResourcePolicyOutput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyOutput_resourceArn})
-var sRetryBuildBatchInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryBuildBatchInput, Members: &mRetryBuildBatchInput, Type: smithy.ShapeTypeStructure, Ext: &eRetryBuildBatchInput})
-var sRetryBuildBatchInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eRetryBuildBatchInput_id})
-var sRetryBuildBatchInput_idempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idempotencyToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRetryBuildBatchInput_idempotencyToken})
-var sRetryBuildBatchInput_retryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryType", ID: &iRetryBuildBatchType, Members: &mRetryBuildBatchType, Type: smithy.ShapeTypeEnum, Ext: &eRetryBuildBatchInput_retryType})
-var sRetryBuildBatchOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryBuildBatchOutput, Members: &mRetryBuildBatchOutput, Type: smithy.ShapeTypeStructure, Ext: &eRetryBuildBatchOutput})
-var sRetryBuildBatchOutput_buildBatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatch", ID: &iBuildBatch, Members: &mBuildBatch, Type: smithy.ShapeTypeStructure, Ext: &eRetryBuildBatchOutput_buildBatch})
-var sRetryBuildInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryBuildInput, Members: &mRetryBuildInput, Type: smithy.ShapeTypeStructure, Ext: &eRetryBuildInput})
-var sRetryBuildInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eRetryBuildInput_id})
-var sRetryBuildInput_idempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idempotencyToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRetryBuildInput_idempotencyToken})
-var sRetryBuildOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryBuildOutput, Members: &mRetryBuildOutput, Type: smithy.ShapeTypeStructure, Ext: &eRetryBuildOutput})
-var sRetryBuildOutput_build = smithy.NewStaticSchema(smithy.StaticSchema{Member: "build", ID: &iBuild, Members: &mBuild, Type: smithy.ShapeTypeStructure, Ext: &eRetryBuildOutput_build})
-var sStartBuildBatchInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartBuildBatchInput, Members: &mStartBuildBatchInput, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildBatchInput})
-var sStartBuildBatchInput_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartBuildBatchInput_projectName})
-var sStartBuildBatchInput_secondarySourcesOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySourcesOverride", ID: &i_ProjectSources, Members: &m_ProjectSources, Type: smithy.ShapeTypeList, Ext: &eStartBuildBatchInput_secondarySourcesOverride})
-var sStartBuildBatchInput_secondarySourcesVersionOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySourcesVersionOverride", ID: &i_ProjectSecondarySourceVersions, Members: &m_ProjectSecondarySourceVersions, Type: smithy.ShapeTypeList, Ext: &eStartBuildBatchInput_secondarySourcesVersionOverride})
-var sStartBuildBatchInput_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStartBuildBatchInput_sourceVersion})
-var sStartBuildBatchInput_artifactsOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactsOverride", ID: &iProjectArtifacts, Members: &mProjectArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildBatchInput_artifactsOverride})
-var sStartBuildBatchInput_secondaryArtifactsOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryArtifactsOverride", ID: &i_ProjectArtifactsList, Members: &m_ProjectArtifactsList, Type: smithy.ShapeTypeList, Ext: &eStartBuildBatchInput_secondaryArtifactsOverride})
-var sStartBuildBatchInput_environmentVariablesOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariablesOverride", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeList, Ext: &eStartBuildBatchInput_environmentVariablesOverride})
-var sStartBuildBatchInput_sourceTypeOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceTypeOverride", ID: &iSourceType, Members: &mSourceType, Type: smithy.ShapeTypeEnum, Ext: &eStartBuildBatchInput_sourceTypeOverride})
-var sStartBuildBatchInput_sourceLocationOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceLocationOverride", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStartBuildBatchInput_sourceLocationOverride})
-var sStartBuildBatchInput_sourceAuthOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceAuthOverride", ID: &iSourceAuth, Members: &mSourceAuth, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildBatchInput_sourceAuthOverride})
-var sStartBuildBatchInput_gitCloneDepthOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gitCloneDepthOverride", ID: &i_GitCloneDepth, Type: smithy.ShapeTypeInteger, Ext: &eStartBuildBatchInput_gitCloneDepthOverride})
-var sStartBuildBatchInput_gitSubmodulesConfigOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gitSubmodulesConfigOverride", ID: &iGitSubmodulesConfig, Members: &mGitSubmodulesConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildBatchInput_gitSubmodulesConfigOverride})
-var sStartBuildBatchInput_buildspecOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildspecOverride", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStartBuildBatchInput_buildspecOverride})
-var sStartBuildBatchInput_insecureSslOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insecureSslOverride", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartBuildBatchInput_insecureSslOverride})
-var sStartBuildBatchInput_reportBuildBatchStatusOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportBuildBatchStatusOverride", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartBuildBatchInput_reportBuildBatchStatusOverride})
-var sStartBuildBatchInput_environmentTypeOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentTypeOverride", ID: &iEnvironmentType, Members: &mEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eStartBuildBatchInput_environmentTypeOverride})
-var sStartBuildBatchInput_imageOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageOverride", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartBuildBatchInput_imageOverride})
-var sStartBuildBatchInput_computeTypeOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeTypeOverride", ID: &iComputeType, Members: &mComputeType, Type: smithy.ShapeTypeEnum, Ext: &eStartBuildBatchInput_computeTypeOverride})
-var sStartBuildBatchInput_certificateOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateOverride", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStartBuildBatchInput_certificateOverride})
-var sStartBuildBatchInput_cacheOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheOverride", ID: &iProjectCache, Members: &mProjectCache, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildBatchInput_cacheOverride})
-var sStartBuildBatchInput_serviceRoleOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceRoleOverride", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartBuildBatchInput_serviceRoleOverride})
-var sStartBuildBatchInput_privilegedModeOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "privilegedModeOverride", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartBuildBatchInput_privilegedModeOverride})
-var sStartBuildBatchInput_buildTimeoutInMinutesOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildTimeoutInMinutesOverride", ID: &i_BuildTimeOut, Type: smithy.ShapeTypeInteger, Ext: &eStartBuildBatchInput_buildTimeoutInMinutesOverride})
-var sStartBuildBatchInput_queuedTimeoutInMinutesOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuedTimeoutInMinutesOverride", ID: &i_TimeOut, Type: smithy.ShapeTypeInteger, Ext: &eStartBuildBatchInput_queuedTimeoutInMinutesOverride})
-var sStartBuildBatchInput_encryptionKeyOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKeyOverride", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartBuildBatchInput_encryptionKeyOverride})
-var sStartBuildBatchInput_idempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idempotencyToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStartBuildBatchInput_idempotencyToken})
-var sStartBuildBatchInput_logsConfigOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logsConfigOverride", ID: &iLogsConfig, Members: &mLogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildBatchInput_logsConfigOverride})
-var sStartBuildBatchInput_registryCredentialOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryCredentialOverride", ID: &iRegistryCredential, Members: &mRegistryCredential, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildBatchInput_registryCredentialOverride})
-var sStartBuildBatchInput_imagePullCredentialsTypeOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imagePullCredentialsTypeOverride", ID: &iImagePullCredentialsType, Members: &mImagePullCredentialsType, Type: smithy.ShapeTypeEnum, Ext: &eStartBuildBatchInput_imagePullCredentialsTypeOverride})
-var sStartBuildBatchInput_buildBatchConfigOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatchConfigOverride", ID: &iProjectBuildBatchConfig, Members: &mProjectBuildBatchConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildBatchInput_buildBatchConfigOverride})
-var sStartBuildBatchInput_debugSessionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "debugSessionEnabled", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartBuildBatchInput_debugSessionEnabled})
-var sStartBuildBatchOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartBuildBatchOutput, Members: &mStartBuildBatchOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildBatchOutput})
-var sStartBuildBatchOutput_buildBatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatch", ID: &iBuildBatch, Members: &mBuildBatch, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildBatchOutput_buildBatch})
-var sStartBuildInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartBuildInput, Members: &mStartBuildInput, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildInput})
-var sStartBuildInput_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartBuildInput_projectName})
-var sStartBuildInput_secondarySourcesOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySourcesOverride", ID: &i_ProjectSources, Members: &m_ProjectSources, Type: smithy.ShapeTypeList, Ext: &eStartBuildInput_secondarySourcesOverride})
-var sStartBuildInput_secondarySourcesVersionOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySourcesVersionOverride", ID: &i_ProjectSecondarySourceVersions, Members: &m_ProjectSecondarySourceVersions, Type: smithy.ShapeTypeList, Ext: &eStartBuildInput_secondarySourcesVersionOverride})
-var sStartBuildInput_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStartBuildInput_sourceVersion})
-var sStartBuildInput_artifactsOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactsOverride", ID: &iProjectArtifacts, Members: &mProjectArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildInput_artifactsOverride})
-var sStartBuildInput_secondaryArtifactsOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryArtifactsOverride", ID: &i_ProjectArtifactsList, Members: &m_ProjectArtifactsList, Type: smithy.ShapeTypeList, Ext: &eStartBuildInput_secondaryArtifactsOverride})
-var sStartBuildInput_environmentVariablesOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariablesOverride", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeList, Ext: &eStartBuildInput_environmentVariablesOverride})
-var sStartBuildInput_sourceTypeOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceTypeOverride", ID: &iSourceType, Members: &mSourceType, Type: smithy.ShapeTypeEnum, Ext: &eStartBuildInput_sourceTypeOverride})
-var sStartBuildInput_sourceLocationOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceLocationOverride", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStartBuildInput_sourceLocationOverride})
-var sStartBuildInput_sourceAuthOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceAuthOverride", ID: &iSourceAuth, Members: &mSourceAuth, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildInput_sourceAuthOverride})
-var sStartBuildInput_gitCloneDepthOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gitCloneDepthOverride", ID: &i_GitCloneDepth, Type: smithy.ShapeTypeInteger, Ext: &eStartBuildInput_gitCloneDepthOverride})
-var sStartBuildInput_gitSubmodulesConfigOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gitSubmodulesConfigOverride", ID: &iGitSubmodulesConfig, Members: &mGitSubmodulesConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildInput_gitSubmodulesConfigOverride})
-var sStartBuildInput_buildspecOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildspecOverride", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStartBuildInput_buildspecOverride})
-var sStartBuildInput_insecureSslOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insecureSslOverride", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartBuildInput_insecureSslOverride})
-var sStartBuildInput_reportBuildStatusOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportBuildStatusOverride", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartBuildInput_reportBuildStatusOverride})
-var sStartBuildInput_buildStatusConfigOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildStatusConfigOverride", ID: &iBuildStatusConfig, Members: &mBuildStatusConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildInput_buildStatusConfigOverride})
-var sStartBuildInput_environmentTypeOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentTypeOverride", ID: &iEnvironmentType, Members: &mEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eStartBuildInput_environmentTypeOverride})
-var sStartBuildInput_imageOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageOverride", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartBuildInput_imageOverride})
-var sStartBuildInput_computeTypeOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeTypeOverride", ID: &iComputeType, Members: &mComputeType, Type: smithy.ShapeTypeEnum, Ext: &eStartBuildInput_computeTypeOverride})
-var sStartBuildInput_certificateOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateOverride", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStartBuildInput_certificateOverride})
-var sStartBuildInput_cacheOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheOverride", ID: &iProjectCache, Members: &mProjectCache, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildInput_cacheOverride})
-var sStartBuildInput_serviceRoleOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceRoleOverride", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartBuildInput_serviceRoleOverride})
-var sStartBuildInput_privilegedModeOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "privilegedModeOverride", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartBuildInput_privilegedModeOverride})
-var sStartBuildInput_timeoutInMinutesOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutInMinutesOverride", ID: &i_BuildTimeOut, Type: smithy.ShapeTypeInteger, Ext: &eStartBuildInput_timeoutInMinutesOverride})
-var sStartBuildInput_queuedTimeoutInMinutesOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuedTimeoutInMinutesOverride", ID: &i_TimeOut, Type: smithy.ShapeTypeInteger, Ext: &eStartBuildInput_queuedTimeoutInMinutesOverride})
-var sStartBuildInput_encryptionKeyOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKeyOverride", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartBuildInput_encryptionKeyOverride})
-var sStartBuildInput_idempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idempotencyToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStartBuildInput_idempotencyToken})
-var sStartBuildInput_logsConfigOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logsConfigOverride", ID: &iLogsConfig, Members: &mLogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildInput_logsConfigOverride})
-var sStartBuildInput_registryCredentialOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryCredentialOverride", ID: &iRegistryCredential, Members: &mRegistryCredential, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildInput_registryCredentialOverride})
-var sStartBuildInput_imagePullCredentialsTypeOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imagePullCredentialsTypeOverride", ID: &iImagePullCredentialsType, Members: &mImagePullCredentialsType, Type: smithy.ShapeTypeEnum, Ext: &eStartBuildInput_imagePullCredentialsTypeOverride})
-var sStartBuildInput_debugSessionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "debugSessionEnabled", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartBuildInput_debugSessionEnabled})
-var sStartBuildInput_fleetOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fleetOverride", ID: &iProjectFleet, Members: &mProjectFleet, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildInput_fleetOverride})
-var sStartBuildInput_autoRetryLimitOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoRetryLimitOverride", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eStartBuildInput_autoRetryLimitOverride})
-var sStartBuildInput_hostKernelOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hostKernelOverride", ID: &iHostKernel, Members: &mHostKernel, Type: smithy.ShapeTypeEnum, Ext: &eStartBuildInput_hostKernelOverride})
-var sStartBuildOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartBuildOutput, Members: &mStartBuildOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildOutput})
-var sStartBuildOutput_build = smithy.NewStaticSchema(smithy.StaticSchema{Member: "build", ID: &iBuild, Members: &mBuild, Type: smithy.ShapeTypeStructure, Ext: &eStartBuildOutput_build})
-var sStartCommandExecutionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCommandExecutionInput, Members: &mStartCommandExecutionInput, Type: smithy.ShapeTypeStructure, Ext: &eStartCommandExecutionInput})
-var sStartCommandExecutionInput_sandboxId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sandboxId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartCommandExecutionInput_sandboxId})
-var sStartCommandExecutionInput_command = smithy.NewStaticSchema(smithy.StaticSchema{Member: "command", ID: &i_SensitiveNonEmptyString, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eStartCommandExecutionInput_command})
-var sStartCommandExecutionInput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCommandType, Members: &mCommandType, Type: smithy.ShapeTypeEnum, Ext: &eStartCommandExecutionInput_type})
-var sStartCommandExecutionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCommandExecutionOutput, Members: &mStartCommandExecutionOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartCommandExecutionOutput})
-var sStartCommandExecutionOutput_commandExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commandExecution", ID: &iCommandExecution, Members: &mCommandExecution, Type: smithy.ShapeTypeStructure, Ext: &eStartCommandExecutionOutput_commandExecution})
-var sStartSandboxConnectionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSandboxConnectionInput, Members: &mStartSandboxConnectionInput, Type: smithy.ShapeTypeStructure, Ext: &eStartSandboxConnectionInput})
-var sStartSandboxConnectionInput_sandboxId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sandboxId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartSandboxConnectionInput_sandboxId})
-var sStartSandboxConnectionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSandboxConnectionOutput, Members: &mStartSandboxConnectionOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartSandboxConnectionOutput})
-var sStartSandboxConnectionOutput_ssmSession = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ssmSession", ID: &iSSMSession, Members: &mSSMSession, Type: smithy.ShapeTypeStructure, Ext: &eStartSandboxConnectionOutput_ssmSession})
-var sStartSandboxInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSandboxInput, Members: &mStartSandboxInput, Type: smithy.ShapeTypeStructure, Ext: &eStartSandboxInput})
-var sStartSandboxInput_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStartSandboxInput_projectName})
-var sStartSandboxInput_idempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idempotencyToken", ID: &i_SensitiveString, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eStartSandboxInput_idempotencyToken})
-var sStartSandboxOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSandboxOutput, Members: &mStartSandboxOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartSandboxOutput})
-var sStartSandboxOutput_sandbox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sandbox", ID: &iSandbox, Members: &mSandbox, Type: smithy.ShapeTypeStructure, Ext: &eStartSandboxOutput_sandbox})
-var sStopBuildBatchInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopBuildBatchInput, Members: &mStopBuildBatchInput, Type: smithy.ShapeTypeStructure, Ext: &eStopBuildBatchInput})
-var sStopBuildBatchInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStopBuildBatchInput_id})
-var sStopBuildBatchOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopBuildBatchOutput, Members: &mStopBuildBatchOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopBuildBatchOutput})
-var sStopBuildBatchOutput_buildBatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatch", ID: &iBuildBatch, Members: &mBuildBatch, Type: smithy.ShapeTypeStructure, Ext: &eStopBuildBatchOutput_buildBatch})
-var sStopBuildInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopBuildInput, Members: &mStopBuildInput, Type: smithy.ShapeTypeStructure, Ext: &eStopBuildInput})
-var sStopBuildInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStopBuildInput_id})
-var sStopBuildOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopBuildOutput, Members: &mStopBuildOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopBuildOutput})
-var sStopBuildOutput_build = smithy.NewStaticSchema(smithy.StaticSchema{Member: "build", ID: &iBuild, Members: &mBuild, Type: smithy.ShapeTypeStructure, Ext: &eStopBuildOutput_build})
-var sStopSandboxInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSandboxInput, Members: &mStopSandboxInput, Type: smithy.ShapeTypeStructure, Ext: &eStopSandboxInput})
-var sStopSandboxInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eStopSandboxInput_id})
-var sStopSandboxOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSandboxOutput, Members: &mStopSandboxOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopSandboxOutput})
-var sStopSandboxOutput_sandbox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sandbox", ID: &iSandbox, Members: &mSandbox, Type: smithy.ShapeTypeStructure, Ext: &eStopSandboxOutput_sandbox})
-var sUpdateFleetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFleetInput, Members: &mUpdateFleetInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFleetInput})
-var sUpdateFleetInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateFleetInput_arn})
-var sUpdateFleetInput_baseCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "baseCapacity", ID: &i_FleetCapacity, Type: smithy.ShapeTypeInteger, Ext: &eUpdateFleetInput_baseCapacity})
-var sUpdateFleetInput_environmentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentType", ID: &iEnvironmentType, Members: &mEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateFleetInput_environmentType})
-var sUpdateFleetInput_computeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeType", ID: &iComputeType, Members: &mComputeType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateFleetInput_computeType})
-var sUpdateFleetInput_computeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeConfiguration", ID: &iComputeConfiguration, Members: &mComputeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFleetInput_computeConfiguration})
-var sUpdateFleetInput_scalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfiguration", ID: &iScalingConfigurationInput, Members: &mScalingConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFleetInput_scalingConfiguration})
-var sUpdateFleetInput_overflowBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overflowBehavior", ID: &iFleetOverflowBehavior, Members: &mFleetOverflowBehavior, Type: smithy.ShapeTypeEnum, Ext: &eUpdateFleetInput_overflowBehavior})
-var sUpdateFleetInput_vpcConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfig", ID: &iVpcConfig, Members: &mVpcConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFleetInput_vpcConfig})
-var sUpdateFleetInput_proxyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyConfiguration", ID: &iProxyConfiguration, Members: &mProxyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFleetInput_proxyConfiguration})
-var sUpdateFleetInput_imageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateFleetInput_imageId})
-var sUpdateFleetInput_fleetServiceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fleetServiceRole", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateFleetInput_fleetServiceRole})
-var sUpdateFleetInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eUpdateFleetInput_tags})
-var sUpdateFleetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFleetOutput, Members: &mUpdateFleetOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFleetOutput})
-var sUpdateFleetOutput_fleet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fleet", ID: &iFleet, Members: &mFleet, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFleetOutput_fleet})
-var sUpdateProjectInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProjectInput, Members: &mUpdateProjectInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectInput})
-var sUpdateProjectInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateProjectInput_name})
-var sUpdateProjectInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ProjectDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateProjectInput_description})
-var sUpdateProjectInput_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iProjectSource, Members: &mProjectSource, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectInput_source})
-var sUpdateProjectInput_secondarySources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySources", ID: &i_ProjectSources, Members: &m_ProjectSources, Type: smithy.ShapeTypeList, Ext: &eUpdateProjectInput_secondarySources})
-var sUpdateProjectInput_sourceVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateProjectInput_sourceVersion})
-var sUpdateProjectInput_secondarySourceVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondarySourceVersions", ID: &i_ProjectSecondarySourceVersions, Members: &m_ProjectSecondarySourceVersions, Type: smithy.ShapeTypeList, Ext: &eUpdateProjectInput_secondarySourceVersions})
-var sUpdateProjectInput_artifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifacts", ID: &iProjectArtifacts, Members: &mProjectArtifacts, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectInput_artifacts})
-var sUpdateProjectInput_secondaryArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryArtifacts", ID: &i_ProjectArtifactsList, Members: &m_ProjectArtifactsList, Type: smithy.ShapeTypeList, Ext: &eUpdateProjectInput_secondaryArtifacts})
-var sUpdateProjectInput_cache = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cache", ID: &iProjectCache, Members: &mProjectCache, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectInput_cache})
-var sUpdateProjectInput_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iProjectEnvironment, Members: &mProjectEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectInput_environment})
-var sUpdateProjectInput_serviceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceRole", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateProjectInput_serviceRole})
-var sUpdateProjectInput_timeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeoutInMinutes", ID: &i_BuildTimeOut, Type: smithy.ShapeTypeInteger, Ext: &eUpdateProjectInput_timeoutInMinutes})
-var sUpdateProjectInput_queuedTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuedTimeoutInMinutes", ID: &i_TimeOut, Type: smithy.ShapeTypeInteger, Ext: &eUpdateProjectInput_queuedTimeoutInMinutes})
-var sUpdateProjectInput_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateProjectInput_encryptionKey})
-var sUpdateProjectInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eUpdateProjectInput_tags})
-var sUpdateProjectInput_vpcConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfig", ID: &iVpcConfig, Members: &mVpcConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectInput_vpcConfig})
-var sUpdateProjectInput_badgeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "badgeEnabled", ID: &i_WrapperBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateProjectInput_badgeEnabled})
-var sUpdateProjectInput_logsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logsConfig", ID: &iLogsConfig, Members: &mLogsConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectInput_logsConfig})
-var sUpdateProjectInput_fileSystemLocations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileSystemLocations", ID: &i_ProjectFileSystemLocations, Members: &m_ProjectFileSystemLocations, Type: smithy.ShapeTypeList, Ext: &eUpdateProjectInput_fileSystemLocations})
-var sUpdateProjectInput_buildBatchConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildBatchConfig", ID: &iProjectBuildBatchConfig, Members: &mProjectBuildBatchConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectInput_buildBatchConfig})
-var sUpdateProjectInput_concurrentBuildLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "concurrentBuildLimit", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eUpdateProjectInput_concurrentBuildLimit})
-var sUpdateProjectInput_autoRetryLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoRetryLimit", ID: &i_WrapperInt, Type: smithy.ShapeTypeInteger, Ext: &eUpdateProjectInput_autoRetryLimit})
-var sUpdateProjectOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProjectOutput, Members: &mUpdateProjectOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectOutput})
-var sUpdateProjectOutput_project = smithy.NewStaticSchema(smithy.StaticSchema{Member: "project", ID: &iProject, Members: &mProject, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectOutput_project})
-var sUpdateProjectVisibilityInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProjectVisibilityInput, Members: &mUpdateProjectVisibilityInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectVisibilityInput})
-var sUpdateProjectVisibilityInput_projectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateProjectVisibilityInput_projectArn})
-var sUpdateProjectVisibilityInput_projectVisibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectVisibility", ID: &iProjectVisibilityType, Members: &mProjectVisibilityType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProjectVisibilityInput_projectVisibility})
-var sUpdateProjectVisibilityInput_resourceAccessRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceAccessRole", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateProjectVisibilityInput_resourceAccessRole})
-var sUpdateProjectVisibilityOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProjectVisibilityOutput, Members: &mUpdateProjectVisibilityOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectVisibilityOutput})
-var sUpdateProjectVisibilityOutput_projectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectArn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateProjectVisibilityOutput_projectArn})
-var sUpdateProjectVisibilityOutput_publicProjectAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publicProjectAlias", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateProjectVisibilityOutput_publicProjectAlias})
-var sUpdateProjectVisibilityOutput_projectVisibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectVisibility", ID: &iProjectVisibilityType, Members: &mProjectVisibilityType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProjectVisibilityOutput_projectVisibility})
-var sUpdateReportGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReportGroupInput, Members: &mUpdateReportGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReportGroupInput})
-var sUpdateReportGroupInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateReportGroupInput_arn})
-var sUpdateReportGroupInput_exportConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportConfig", ID: &iReportExportConfig, Members: &mReportExportConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReportGroupInput_exportConfig})
-var sUpdateReportGroupInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eUpdateReportGroupInput_tags})
-var sUpdateReportGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReportGroupOutput, Members: &mUpdateReportGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReportGroupOutput})
-var sUpdateReportGroupOutput_reportGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportGroup", ID: &iReportGroup, Members: &mReportGroup, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReportGroupOutput_reportGroup})
-var sUpdateWebhookInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWebhookInput, Members: &mUpdateWebhookInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebhookInput})
-var sUpdateWebhookInput_projectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "projectName", ID: &i_ProjectName, Type: smithy.ShapeTypeString, Ext: &eUpdateWebhookInput_projectName})
-var sUpdateWebhookInput_branchFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchFilter", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateWebhookInput_branchFilter})
-var sUpdateWebhookInput_rotateSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rotateSecret", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateWebhookInput_rotateSecret})
-var sUpdateWebhookInput_filterGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterGroups", ID: &i_FilterGroups, Members: &m_FilterGroups, Type: smithy.ShapeTypeList, Ext: &eUpdateWebhookInput_filterGroups})
-var sUpdateWebhookInput_buildType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildType", ID: &iWebhookBuildType, Members: &mWebhookBuildType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateWebhookInput_buildType})
-var sUpdateWebhookInput_pullRequestBuildPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pullRequestBuildPolicy", ID: &iPullRequestBuildPolicy, Members: &mPullRequestBuildPolicy, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebhookInput_pullRequestBuildPolicy})
-var sUpdateWebhookOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWebhookOutput, Members: &mUpdateWebhookOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebhookOutput})
-var sUpdateWebhookOutput_webhook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhook", ID: &iWebhook, Members: &mWebhook, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebhookOutput_webhook})
-
-var BatchDeleteBuilds = &sBatchDeleteBuilds
-
-var BatchGetBuildBatches = &sBatchGetBuildBatches
-
-var BatchGetBuilds = &sBatchGetBuilds
-
-var BatchGetCommandExecutions = &sBatchGetCommandExecutions
-
-var BatchGetFleets = &sBatchGetFleets
-
-var BatchGetProjects = &sBatchGetProjects
-
-var BatchGetReportGroups = &sBatchGetReportGroups
-
-var BatchGetReports = &sBatchGetReports
-
-var BatchGetSandboxes = &sBatchGetSandboxes
-
-var CreateFleet = &sCreateFleet
-
-var CreateProject = &sCreateProject
-
-var CreateReportGroup = &sCreateReportGroup
-
-var CreateWebhook = &sCreateWebhook
-
-var DeleteBuildBatch = &sDeleteBuildBatch
-
-var DeleteFleet = &sDeleteFleet
-
-var DeleteProject = &sDeleteProject
-
-var DeleteReport = &sDeleteReport
-
-var DeleteReportGroup = &sDeleteReportGroup
-
-var DeleteResourcePolicy = &sDeleteResourcePolicy
-
-var DeleteSourceCredentials = &sDeleteSourceCredentials
-
-var DeleteWebhook = &sDeleteWebhook
-
-var DescribeCodeCoverages = &sDescribeCodeCoverages
-
-var DescribeTestCases = &sDescribeTestCases
-
-var GetReportGroupTrend = &sGetReportGroupTrend
-
-var GetResourcePolicy = &sGetResourcePolicy
-
-var ImportSourceCredentials = &sImportSourceCredentials
-
-var InvalidateProjectCache = &sInvalidateProjectCache
-
-var ListBuildBatches = &sListBuildBatches
-
-var ListBuildBatchesForProject = &sListBuildBatchesForProject
-
-var ListBuilds = &sListBuilds
-
-var ListBuildsForProject = &sListBuildsForProject
-
-var ListCommandExecutionsForSandbox = &sListCommandExecutionsForSandbox
-
-var ListCuratedEnvironmentImages = &sListCuratedEnvironmentImages
-
-var ListFleets = &sListFleets
-
-var ListProjects = &sListProjects
-
-var ListReportGroups = &sListReportGroups
-
-var ListReports = &sListReports
-
-var ListReportsForReportGroup = &sListReportsForReportGroup
-
-var ListSandboxes = &sListSandboxes
-
-var ListSandboxesForProject = &sListSandboxesForProject
-
-var ListSharedProjects = &sListSharedProjects
-
-var ListSharedReportGroups = &sListSharedReportGroups
-
-var ListSourceCredentials = &sListSourceCredentials
-
-var PutResourcePolicy = &sPutResourcePolicy
-
-var RetryBuild = &sRetryBuild
-
-var RetryBuildBatch = &sRetryBuildBatch
-
-var StartBuild = &sStartBuild
-
-var StartBuildBatch = &sStartBuildBatch
-
-var StartCommandExecution = &sStartCommandExecution
-
-var StartSandbox = &sStartSandbox
-
-var StartSandboxConnection = &sStartSandboxConnection
-
-var StopBuild = &sStopBuild
-
-var StopBuildBatch = &sStopBuildBatch
-
-var StopSandbox = &sStopSandbox
-
-var UpdateFleet = &sUpdateFleet
-
-var UpdateProject = &sUpdateProject
-
-var UpdateProjectVisibility = &sUpdateProjectVisibility
-
-var UpdateReportGroup = &sUpdateReportGroup
-
-var UpdateWebhook = &sUpdateWebhook
-
-var _CodeBuild_20161006 = &s_CodeBuild_20161006
-
-var AccountLimitExceededException = &sAccountLimitExceededException
-var AccountLimitExceededException_message = &sAccountLimitExceededException_message
-
-var AccountSuspendedException = &sAccountSuspendedException
-var AccountSuspendedException_message = &sAccountSuspendedException_message
-
-var ArtifactNamespace = &sArtifactNamespace
-var ArtifactNamespace_NONE = &sArtifactNamespace_NONE
-var ArtifactNamespace_BUILD_ID = &sArtifactNamespace_BUILD_ID
-
-var ArtifactPackaging = &sArtifactPackaging
-var ArtifactPackaging_NONE = &sArtifactPackaging_NONE
-var ArtifactPackaging_ZIP = &sArtifactPackaging_ZIP
-
-var ArtifactsType = &sArtifactsType
-var ArtifactsType_CODEPIPELINE = &sArtifactsType_CODEPIPELINE
-var ArtifactsType_S3 = &sArtifactsType_S3
-var ArtifactsType_NO_ARTIFACTS = &sArtifactsType_NO_ARTIFACTS
-
-var AuthType = &sAuthType
-var AuthType_OAUTH = &sAuthType_OAUTH
-var AuthType_BASIC_AUTH = &sAuthType_BASIC_AUTH
-var AuthType_PERSONAL_ACCESS_TOKEN = &sAuthType_PERSONAL_ACCESS_TOKEN
-var AuthType_CODECONNECTIONS = &sAuthType_CODECONNECTIONS
-var AuthType_SECRETS_MANAGER = &sAuthType_SECRETS_MANAGER
-
-var AutoRetryConfig = &sAutoRetryConfig
-var AutoRetryConfig_autoRetryLimit = &sAutoRetryConfig_autoRetryLimit
-var AutoRetryConfig_autoRetryNumber = &sAutoRetryConfig_autoRetryNumber
-var AutoRetryConfig_nextAutoRetry = &sAutoRetryConfig_nextAutoRetry
-var AutoRetryConfig_previousAutoRetry = &sAutoRetryConfig_previousAutoRetry
-
-var BatchReportModeType = &sBatchReportModeType
-var BatchReportModeType_REPORT_INDIVIDUAL_BUILDS = &sBatchReportModeType_REPORT_INDIVIDUAL_BUILDS
-var BatchReportModeType_REPORT_AGGREGATED_BATCH = &sBatchReportModeType_REPORT_AGGREGATED_BATCH
-
-var BatchRestrictions = &sBatchRestrictions
-var BatchRestrictions_maximumBuildsAllowed = &sBatchRestrictions_maximumBuildsAllowed
-var BatchRestrictions_computeTypesAllowed = &sBatchRestrictions_computeTypesAllowed
-var BatchRestrictions_fleetsAllowed = &sBatchRestrictions_fleetsAllowed
-
-var _Boolean = &s_Boolean
-
-var BucketOwnerAccess = &sBucketOwnerAccess
-var BucketOwnerAccess_NONE = &sBucketOwnerAccess_NONE
-var BucketOwnerAccess_READ_ONLY = &sBucketOwnerAccess_READ_ONLY
-var BucketOwnerAccess_FULL = &sBucketOwnerAccess_FULL
-
-var Build = &sBuild
-var Build_id = &sBuild_id
-var Build_arn = &sBuild_arn
-var Build_buildNumber = &sBuild_buildNumber
-var Build_startTime = &sBuild_startTime
-var Build_endTime = &sBuild_endTime
-var Build_currentPhase = &sBuild_currentPhase
-var Build_buildStatus = &sBuild_buildStatus
-var Build_sourceVersion = &sBuild_sourceVersion
-var Build_resolvedSourceVersion = &sBuild_resolvedSourceVersion
-var Build_projectName = &sBuild_projectName
-var Build_phases = &sBuild_phases
-var Build_source = &sBuild_source
-var Build_secondarySources = &sBuild_secondarySources
-var Build_secondarySourceVersions = &sBuild_secondarySourceVersions
-var Build_artifacts = &sBuild_artifacts
-var Build_secondaryArtifacts = &sBuild_secondaryArtifacts
-var Build_cache = &sBuild_cache
-var Build_environment = &sBuild_environment
-var Build_serviceRole = &sBuild_serviceRole
-var Build_logs = &sBuild_logs
-var Build_timeoutInMinutes = &sBuild_timeoutInMinutes
-var Build_queuedTimeoutInMinutes = &sBuild_queuedTimeoutInMinutes
-var Build_buildComplete = &sBuild_buildComplete
-var Build_initiator = &sBuild_initiator
-var Build_vpcConfig = &sBuild_vpcConfig
-var Build_networkInterface = &sBuild_networkInterface
-var Build_encryptionKey = &sBuild_encryptionKey
-var Build_exportedEnvironmentVariables = &sBuild_exportedEnvironmentVariables
-var Build_reportArns = &sBuild_reportArns
-var Build_fileSystemLocations = &sBuild_fileSystemLocations
-var Build_debugSession = &sBuild_debugSession
-var Build_buildBatchArn = &sBuild_buildBatchArn
-var Build_autoRetryConfig = &sBuild_autoRetryConfig
-
-var BuildArtifacts = &sBuildArtifacts
-var BuildArtifacts_location = &sBuildArtifacts_location
-var BuildArtifacts_sha256sum = &sBuildArtifacts_sha256sum
-var BuildArtifacts_md5sum = &sBuildArtifacts_md5sum
-var BuildArtifacts_overrideArtifactName = &sBuildArtifacts_overrideArtifactName
-var BuildArtifacts_encryptionDisabled = &sBuildArtifacts_encryptionDisabled
-var BuildArtifacts_artifactIdentifier = &sBuildArtifacts_artifactIdentifier
-var BuildArtifacts_bucketOwnerAccess = &sBuildArtifacts_bucketOwnerAccess
-
-var _BuildArtifactsList = &s_BuildArtifactsList
-var _BuildArtifactsList_member = &s_BuildArtifactsList_member
-
-var BuildBatch = &sBuildBatch
-var BuildBatch_id = &sBuildBatch_id
-var BuildBatch_arn = &sBuildBatch_arn
-var BuildBatch_startTime = &sBuildBatch_startTime
-var BuildBatch_endTime = &sBuildBatch_endTime
-var BuildBatch_currentPhase = &sBuildBatch_currentPhase
-var BuildBatch_buildBatchStatus = &sBuildBatch_buildBatchStatus
-var BuildBatch_sourceVersion = &sBuildBatch_sourceVersion
-var BuildBatch_resolvedSourceVersion = &sBuildBatch_resolvedSourceVersion
-var BuildBatch_projectName = &sBuildBatch_projectName
-var BuildBatch_phases = &sBuildBatch_phases
-var BuildBatch_source = &sBuildBatch_source
-var BuildBatch_secondarySources = &sBuildBatch_secondarySources
-var BuildBatch_secondarySourceVersions = &sBuildBatch_secondarySourceVersions
-var BuildBatch_artifacts = &sBuildBatch_artifacts
-var BuildBatch_secondaryArtifacts = &sBuildBatch_secondaryArtifacts
-var BuildBatch_cache = &sBuildBatch_cache
-var BuildBatch_environment = &sBuildBatch_environment
-var BuildBatch_serviceRole = &sBuildBatch_serviceRole
-var BuildBatch_logConfig = &sBuildBatch_logConfig
-var BuildBatch_buildTimeoutInMinutes = &sBuildBatch_buildTimeoutInMinutes
-var BuildBatch_queuedTimeoutInMinutes = &sBuildBatch_queuedTimeoutInMinutes
-var BuildBatch_complete = &sBuildBatch_complete
-var BuildBatch_initiator = &sBuildBatch_initiator
-var BuildBatch_vpcConfig = &sBuildBatch_vpcConfig
-var BuildBatch_encryptionKey = &sBuildBatch_encryptionKey
-var BuildBatch_buildBatchNumber = &sBuildBatch_buildBatchNumber
-var BuildBatch_fileSystemLocations = &sBuildBatch_fileSystemLocations
-var BuildBatch_buildBatchConfig = &sBuildBatch_buildBatchConfig
-var BuildBatch_buildGroups = &sBuildBatch_buildGroups
-var BuildBatch_debugSessionEnabled = &sBuildBatch_debugSessionEnabled
-var BuildBatch_reportArns = &sBuildBatch_reportArns
-
-var _BuildBatches = &s_BuildBatches
-var _BuildBatches_member = &s_BuildBatches_member
-
-var BuildBatchFilter = &sBuildBatchFilter
-var BuildBatchFilter_status = &sBuildBatchFilter_status
-
-var _BuildBatchIds = &s_BuildBatchIds
-var _BuildBatchIds_member = &s_BuildBatchIds_member
-
-var BuildBatchPhase = &sBuildBatchPhase
-var BuildBatchPhase_phaseType = &sBuildBatchPhase_phaseType
-var BuildBatchPhase_phaseStatus = &sBuildBatchPhase_phaseStatus
-var BuildBatchPhase_startTime = &sBuildBatchPhase_startTime
-var BuildBatchPhase_endTime = &sBuildBatchPhase_endTime
-var BuildBatchPhase_durationInSeconds = &sBuildBatchPhase_durationInSeconds
-var BuildBatchPhase_contexts = &sBuildBatchPhase_contexts
-
-var _BuildBatchPhases = &s_BuildBatchPhases
-var _BuildBatchPhases_member = &s_BuildBatchPhases_member
-
-var BuildBatchPhaseType = &sBuildBatchPhaseType
-var BuildBatchPhaseType_SUBMITTED = &sBuildBatchPhaseType_SUBMITTED
-var BuildBatchPhaseType_DOWNLOAD_BATCHSPEC = &sBuildBatchPhaseType_DOWNLOAD_BATCHSPEC
-var BuildBatchPhaseType_IN_PROGRESS = &sBuildBatchPhaseType_IN_PROGRESS
-var BuildBatchPhaseType_COMBINE_ARTIFACTS = &sBuildBatchPhaseType_COMBINE_ARTIFACTS
-var BuildBatchPhaseType_SUCCEEDED = &sBuildBatchPhaseType_SUCCEEDED
-var BuildBatchPhaseType_FAILED = &sBuildBatchPhaseType_FAILED
-var BuildBatchPhaseType_STOPPED = &sBuildBatchPhaseType_STOPPED
-
-var BuildGroup = &sBuildGroup
-var BuildGroup_identifier = &sBuildGroup_identifier
-var BuildGroup_dependsOn = &sBuildGroup_dependsOn
-var BuildGroup_ignoreFailure = &sBuildGroup_ignoreFailure
-var BuildGroup_currentBuildSummary = &sBuildGroup_currentBuildSummary
-var BuildGroup_priorBuildSummaryList = &sBuildGroup_priorBuildSummaryList
-
-var _BuildGroups = &s_BuildGroups
-var _BuildGroups_member = &s_BuildGroups_member
-
-var _BuildIds = &s_BuildIds
-var _BuildIds_member = &s_BuildIds_member
-
-var BuildNotDeleted = &sBuildNotDeleted
-var BuildNotDeleted_id = &sBuildNotDeleted_id
-var BuildNotDeleted_statusCode = &sBuildNotDeleted_statusCode
-
-var BuildPhase = &sBuildPhase
-var BuildPhase_phaseType = &sBuildPhase_phaseType
-var BuildPhase_phaseStatus = &sBuildPhase_phaseStatus
-var BuildPhase_startTime = &sBuildPhase_startTime
-var BuildPhase_endTime = &sBuildPhase_endTime
-var BuildPhase_durationInSeconds = &sBuildPhase_durationInSeconds
-var BuildPhase_contexts = &sBuildPhase_contexts
-
-var _BuildPhases = &s_BuildPhases
-var _BuildPhases_member = &s_BuildPhases_member
-
-var BuildPhaseType = &sBuildPhaseType
-var BuildPhaseType_SUBMITTED = &sBuildPhaseType_SUBMITTED
-var BuildPhaseType_QUEUED = &sBuildPhaseType_QUEUED
-var BuildPhaseType_PROVISIONING = &sBuildPhaseType_PROVISIONING
-var BuildPhaseType_DOWNLOAD_SOURCE = &sBuildPhaseType_DOWNLOAD_SOURCE
-var BuildPhaseType_INSTALL = &sBuildPhaseType_INSTALL
-var BuildPhaseType_PRE_BUILD = &sBuildPhaseType_PRE_BUILD
-var BuildPhaseType_BUILD = &sBuildPhaseType_BUILD
-var BuildPhaseType_POST_BUILD = &sBuildPhaseType_POST_BUILD
-var BuildPhaseType_UPLOAD_ARTIFACTS = &sBuildPhaseType_UPLOAD_ARTIFACTS
-var BuildPhaseType_FINALIZING = &sBuildPhaseType_FINALIZING
-var BuildPhaseType_COMPLETED = &sBuildPhaseType_COMPLETED
-
-var _BuildReportArns = &s_BuildReportArns
-var _BuildReportArns_member = &s_BuildReportArns_member
-
-var _Builds = &s_Builds
-var _Builds_member = &s_Builds_member
-
-var _BuildsNotDeleted = &s_BuildsNotDeleted
-var _BuildsNotDeleted_member = &s_BuildsNotDeleted_member
-
-var BuildStatusConfig = &sBuildStatusConfig
-var BuildStatusConfig_context = &sBuildStatusConfig_context
-var BuildStatusConfig_targetUrl = &sBuildStatusConfig_targetUrl
-
-var _BuildSummaries = &s_BuildSummaries
-var _BuildSummaries_member = &s_BuildSummaries_member
-
-var BuildSummary = &sBuildSummary
-var BuildSummary_arn = &sBuildSummary_arn
-var BuildSummary_requestedOn = &sBuildSummary_requestedOn
-var BuildSummary_buildStatus = &sBuildSummary_buildStatus
-var BuildSummary_primaryArtifact = &sBuildSummary_primaryArtifact
-var BuildSummary_secondaryArtifacts = &sBuildSummary_secondaryArtifacts
-
-var _BuildTimeOut = &s_BuildTimeOut
-
-var CacheMode = &sCacheMode
-var CacheMode_LOCAL_DOCKER_LAYER_CACHE = &sCacheMode_LOCAL_DOCKER_LAYER_CACHE
-var CacheMode_LOCAL_SOURCE_CACHE = &sCacheMode_LOCAL_SOURCE_CACHE
-var CacheMode_LOCAL_CUSTOM_CACHE = &sCacheMode_LOCAL_CUSTOM_CACHE
-
-var CacheType = &sCacheType
-var CacheType_NO_CACHE = &sCacheType_NO_CACHE
-var CacheType_S3 = &sCacheType_S3
-var CacheType_LOCAL = &sCacheType_LOCAL
-
-var CloudWatchLogsConfig = &sCloudWatchLogsConfig
-var CloudWatchLogsConfig_status = &sCloudWatchLogsConfig_status
-var CloudWatchLogsConfig_groupName = &sCloudWatchLogsConfig_groupName
-var CloudWatchLogsConfig_streamName = &sCloudWatchLogsConfig_streamName
-
-var CodeCoverage = &sCodeCoverage
-var CodeCoverage_id = &sCodeCoverage_id
-var CodeCoverage_reportARN = &sCodeCoverage_reportARN
-var CodeCoverage_filePath = &sCodeCoverage_filePath
-var CodeCoverage_lineCoveragePercentage = &sCodeCoverage_lineCoveragePercentage
-var CodeCoverage_linesCovered = &sCodeCoverage_linesCovered
-var CodeCoverage_linesMissed = &sCodeCoverage_linesMissed
-var CodeCoverage_branchCoveragePercentage = &sCodeCoverage_branchCoveragePercentage
-var CodeCoverage_branchesCovered = &sCodeCoverage_branchesCovered
-var CodeCoverage_branchesMissed = &sCodeCoverage_branchesMissed
-var CodeCoverage_expired = &sCodeCoverage_expired
-
-var CodeCoverageReportSummary = &sCodeCoverageReportSummary
-var CodeCoverageReportSummary_lineCoveragePercentage = &sCodeCoverageReportSummary_lineCoveragePercentage
-var CodeCoverageReportSummary_linesCovered = &sCodeCoverageReportSummary_linesCovered
-var CodeCoverageReportSummary_linesMissed = &sCodeCoverageReportSummary_linesMissed
-var CodeCoverageReportSummary_branchCoveragePercentage = &sCodeCoverageReportSummary_branchCoveragePercentage
-var CodeCoverageReportSummary_branchesCovered = &sCodeCoverageReportSummary_branchesCovered
-var CodeCoverageReportSummary_branchesMissed = &sCodeCoverageReportSummary_branchesMissed
-
-var _CodeCoverages = &s_CodeCoverages
-var _CodeCoverages_member = &s_CodeCoverages_member
-
-var CommandExecution = &sCommandExecution
-var CommandExecution_id = &sCommandExecution_id
-var CommandExecution_sandboxId = &sCommandExecution_sandboxId
-var CommandExecution_submitTime = &sCommandExecution_submitTime
-var CommandExecution_startTime = &sCommandExecution_startTime
-var CommandExecution_endTime = &sCommandExecution_endTime
-var CommandExecution_status = &sCommandExecution_status
-var CommandExecution_command = &sCommandExecution_command
-var CommandExecution_type = &sCommandExecution_type
-var CommandExecution_exitCode = &sCommandExecution_exitCode
-var CommandExecution_standardOutputContent = &sCommandExecution_standardOutputContent
-var CommandExecution_standardErrContent = &sCommandExecution_standardErrContent
-var CommandExecution_logs = &sCommandExecution_logs
-var CommandExecution_sandboxArn = &sCommandExecution_sandboxArn
-
-var _CommandExecutionIds = &s_CommandExecutionIds
-var _CommandExecutionIds_member = &s_CommandExecutionIds_member
-
-var _CommandExecutions = &s_CommandExecutions
-var _CommandExecutions_member = &s_CommandExecutions_member
-
-var CommandType = &sCommandType
-var CommandType_SHELL = &sCommandType_SHELL
-
-var ComputeConfiguration = &sComputeConfiguration
-var ComputeConfiguration_vCpu = &sComputeConfiguration_vCpu
-var ComputeConfiguration_memory = &sComputeConfiguration_memory
-var ComputeConfiguration_disk = &sComputeConfiguration_disk
-var ComputeConfiguration_machineType = &sComputeConfiguration_machineType
-var ComputeConfiguration_instanceType = &sComputeConfiguration_instanceType
-
-var ComputeType = &sComputeType
-var ComputeType_BUILD_GENERAL1_SMALL = &sComputeType_BUILD_GENERAL1_SMALL
-var ComputeType_BUILD_GENERAL1_MEDIUM = &sComputeType_BUILD_GENERAL1_MEDIUM
-var ComputeType_BUILD_GENERAL1_LARGE = &sComputeType_BUILD_GENERAL1_LARGE
-var ComputeType_BUILD_GENERAL1_XLARGE = &sComputeType_BUILD_GENERAL1_XLARGE
-var ComputeType_BUILD_GENERAL1_2XLARGE = &sComputeType_BUILD_GENERAL1_2XLARGE
-var ComputeType_BUILD_LAMBDA_1GB = &sComputeType_BUILD_LAMBDA_1GB
-var ComputeType_BUILD_LAMBDA_2GB = &sComputeType_BUILD_LAMBDA_2GB
-var ComputeType_BUILD_LAMBDA_4GB = &sComputeType_BUILD_LAMBDA_4GB
-var ComputeType_BUILD_LAMBDA_8GB = &sComputeType_BUILD_LAMBDA_8GB
-var ComputeType_BUILD_LAMBDA_10GB = &sComputeType_BUILD_LAMBDA_10GB
-var ComputeType_ATTRIBUTE_BASED_COMPUTE = &sComputeType_ATTRIBUTE_BASED_COMPUTE
-var ComputeType_CUSTOM_INSTANCE_TYPE = &sComputeType_CUSTOM_INSTANCE_TYPE
-
-var _ComputeTypesAllowed = &s_ComputeTypesAllowed
-var _ComputeTypesAllowed_member = &s_ComputeTypesAllowed_member
-
-var CredentialProviderType = &sCredentialProviderType
-var CredentialProviderType_SECRETS_MANAGER = &sCredentialProviderType_SECRETS_MANAGER
-
-var DebugSession = &sDebugSession
-var DebugSession_sessionEnabled = &sDebugSession_sessionEnabled
-var DebugSession_sessionTarget = &sDebugSession_sessionTarget
-
-var DockerServer = &sDockerServer
-var DockerServer_computeType = &sDockerServer_computeType
-var DockerServer_securityGroupIds = &sDockerServer_securityGroupIds
-var DockerServer_status = &sDockerServer_status
-
-var DockerServerStatus = &sDockerServerStatus
-var DockerServerStatus_status = &sDockerServerStatus_status
-var DockerServerStatus_message = &sDockerServerStatus_message
-
-var EnvironmentImage = &sEnvironmentImage
-var EnvironmentImage_name = &sEnvironmentImage_name
-var EnvironmentImage_description = &sEnvironmentImage_description
-var EnvironmentImage_versions = &sEnvironmentImage_versions
-
-var _EnvironmentImages = &s_EnvironmentImages
-var _EnvironmentImages_member = &s_EnvironmentImages_member
-
-var EnvironmentLanguage = &sEnvironmentLanguage
-var EnvironmentLanguage_language = &sEnvironmentLanguage_language
-var EnvironmentLanguage_images = &sEnvironmentLanguage_images
-
-var _EnvironmentLanguages = &s_EnvironmentLanguages
-var _EnvironmentLanguages_member = &s_EnvironmentLanguages_member
-
-var EnvironmentPlatform = &sEnvironmentPlatform
-var EnvironmentPlatform_platform = &sEnvironmentPlatform_platform
-var EnvironmentPlatform_languages = &sEnvironmentPlatform_languages
-
-var _EnvironmentPlatforms = &s_EnvironmentPlatforms
-var _EnvironmentPlatforms_member = &s_EnvironmentPlatforms_member
-
-var EnvironmentType = &sEnvironmentType
-var EnvironmentType_WINDOWS_CONTAINER = &sEnvironmentType_WINDOWS_CONTAINER
-var EnvironmentType_LINUX_CONTAINER = &sEnvironmentType_LINUX_CONTAINER
-var EnvironmentType_LINUX_GPU_CONTAINER = &sEnvironmentType_LINUX_GPU_CONTAINER
-var EnvironmentType_ARM_CONTAINER = &sEnvironmentType_ARM_CONTAINER
-var EnvironmentType_WINDOWS_SERVER_2019_CONTAINER = &sEnvironmentType_WINDOWS_SERVER_2019_CONTAINER
-var EnvironmentType_WINDOWS_SERVER_2022_CONTAINER = &sEnvironmentType_WINDOWS_SERVER_2022_CONTAINER
-var EnvironmentType_LINUX_LAMBDA_CONTAINER = &sEnvironmentType_LINUX_LAMBDA_CONTAINER
-var EnvironmentType_ARM_LAMBDA_CONTAINER = &sEnvironmentType_ARM_LAMBDA_CONTAINER
-var EnvironmentType_LINUX_EC2 = &sEnvironmentType_LINUX_EC2
-var EnvironmentType_ARM_EC2 = &sEnvironmentType_ARM_EC2
-var EnvironmentType_WINDOWS_EC2 = &sEnvironmentType_WINDOWS_EC2
-var EnvironmentType_MAC_ARM = &sEnvironmentType_MAC_ARM
-
-var EnvironmentVariable = &sEnvironmentVariable
-var EnvironmentVariable_name = &sEnvironmentVariable_name
-var EnvironmentVariable_value = &sEnvironmentVariable_value
-var EnvironmentVariable_type = &sEnvironmentVariable_type
-
-var _EnvironmentVariables = &s_EnvironmentVariables
-var _EnvironmentVariables_member = &s_EnvironmentVariables_member
-
-var EnvironmentVariableType = &sEnvironmentVariableType
-var EnvironmentVariableType_PLAINTEXT = &sEnvironmentVariableType_PLAINTEXT
-var EnvironmentVariableType_PARAMETER_STORE = &sEnvironmentVariableType_PARAMETER_STORE
-var EnvironmentVariableType_SECRETS_MANAGER = &sEnvironmentVariableType_SECRETS_MANAGER
-
-var ExportedEnvironmentVariable = &sExportedEnvironmentVariable
-var ExportedEnvironmentVariable_name = &sExportedEnvironmentVariable_name
-var ExportedEnvironmentVariable_value = &sExportedEnvironmentVariable_value
-
-var _ExportedEnvironmentVariables = &s_ExportedEnvironmentVariables
-var _ExportedEnvironmentVariables_member = &s_ExportedEnvironmentVariables_member
-
-var FileSystemType = &sFileSystemType
-var FileSystemType_EFS = &sFileSystemType_EFS
-
-var _FilterGroup = &s_FilterGroup
-var _FilterGroup_member = &s_FilterGroup_member
-
-var _FilterGroups = &s_FilterGroups
-var _FilterGroups_member = &s_FilterGroups_member
-
-var Fleet = &sFleet
-var Fleet_arn = &sFleet_arn
-var Fleet_name = &sFleet_name
-var Fleet_id = &sFleet_id
-var Fleet_created = &sFleet_created
-var Fleet_lastModified = &sFleet_lastModified
-var Fleet_status = &sFleet_status
-var Fleet_baseCapacity = &sFleet_baseCapacity
-var Fleet_environmentType = &sFleet_environmentType
-var Fleet_computeType = &sFleet_computeType
-var Fleet_computeConfiguration = &sFleet_computeConfiguration
-var Fleet_scalingConfiguration = &sFleet_scalingConfiguration
-var Fleet_overflowBehavior = &sFleet_overflowBehavior
-var Fleet_vpcConfig = &sFleet_vpcConfig
-var Fleet_proxyConfiguration = &sFleet_proxyConfiguration
-var Fleet_imageId = &sFleet_imageId
-var Fleet_fleetServiceRole = &sFleet_fleetServiceRole
-var Fleet_tags = &sFleet_tags
-
-var _FleetArns = &s_FleetArns
-var _FleetArns_member = &s_FleetArns_member
-
-var _FleetCapacity = &s_FleetCapacity
-
-var FleetContextCode = &sFleetContextCode
-var FleetContextCode_CREATE_FAILED = &sFleetContextCode_CREATE_FAILED
-var FleetContextCode_UPDATE_FAILED = &sFleetContextCode_UPDATE_FAILED
-var FleetContextCode_ACTION_REQUIRED = &sFleetContextCode_ACTION_REQUIRED
-var FleetContextCode_PENDING_DELETION = &sFleetContextCode_PENDING_DELETION
-var FleetContextCode_INSUFFICIENT_CAPACITY = &sFleetContextCode_INSUFFICIENT_CAPACITY
-
-var _FleetName = &s_FleetName
-
-var _FleetNames = &s_FleetNames
-var _FleetNames_member = &s_FleetNames_member
-
-var FleetOverflowBehavior = &sFleetOverflowBehavior
-var FleetOverflowBehavior_QUEUE = &sFleetOverflowBehavior_QUEUE
-var FleetOverflowBehavior_ON_DEMAND = &sFleetOverflowBehavior_ON_DEMAND
-
-var FleetProxyRule = &sFleetProxyRule
-var FleetProxyRule_type = &sFleetProxyRule_type
-var FleetProxyRule_effect = &sFleetProxyRule_effect
-var FleetProxyRule_entities = &sFleetProxyRule_entities
-
-var FleetProxyRuleBehavior = &sFleetProxyRuleBehavior
-var FleetProxyRuleBehavior_ALLOW_ALL = &sFleetProxyRuleBehavior_ALLOW_ALL
-var FleetProxyRuleBehavior_DENY_ALL = &sFleetProxyRuleBehavior_DENY_ALL
-
-var FleetProxyRuleEffectType = &sFleetProxyRuleEffectType
-var FleetProxyRuleEffectType_ALLOW = &sFleetProxyRuleEffectType_ALLOW
-var FleetProxyRuleEffectType_DENY = &sFleetProxyRuleEffectType_DENY
-
-var _FleetProxyRuleEntities = &s_FleetProxyRuleEntities
-var _FleetProxyRuleEntities_member = &s_FleetProxyRuleEntities_member
-
-var _FleetProxyRules = &s_FleetProxyRules
-var _FleetProxyRules_member = &s_FleetProxyRules_member
-
-var FleetProxyRuleType = &sFleetProxyRuleType
-var FleetProxyRuleType_DOMAIN = &sFleetProxyRuleType_DOMAIN
-var FleetProxyRuleType_IP = &sFleetProxyRuleType_IP
-
-var _Fleets = &s_Fleets
-var _Fleets_member = &s_Fleets_member
-
-var _FleetsAllowed = &s_FleetsAllowed
-var _FleetsAllowed_member = &s_FleetsAllowed_member
-
-var FleetScalingMetricType = &sFleetScalingMetricType
-var FleetScalingMetricType_FLEET_UTILIZATION_RATE = &sFleetScalingMetricType_FLEET_UTILIZATION_RATE
-
-var FleetScalingType = &sFleetScalingType
-var FleetScalingType_TARGET_TRACKING_SCALING = &sFleetScalingType_TARGET_TRACKING_SCALING
-
-var FleetSortByType = &sFleetSortByType
-var FleetSortByType_NAME = &sFleetSortByType_NAME
-var FleetSortByType_CREATED_TIME = &sFleetSortByType_CREATED_TIME
-var FleetSortByType_LAST_MODIFIED_TIME = &sFleetSortByType_LAST_MODIFIED_TIME
-
-var FleetStatus = &sFleetStatus
-var FleetStatus_statusCode = &sFleetStatus_statusCode
-var FleetStatus_context = &sFleetStatus_context
-var FleetStatus_message = &sFleetStatus_message
-
-var FleetStatusCode = &sFleetStatusCode
-var FleetStatusCode_CREATING = &sFleetStatusCode_CREATING
-var FleetStatusCode_UPDATING = &sFleetStatusCode_UPDATING
-var FleetStatusCode_ROTATING = &sFleetStatusCode_ROTATING
-var FleetStatusCode_PENDING_DELETION = &sFleetStatusCode_PENDING_DELETION
-var FleetStatusCode_DELETING = &sFleetStatusCode_DELETING
-var FleetStatusCode_CREATE_FAILED = &sFleetStatusCode_CREATE_FAILED
-var FleetStatusCode_UPDATE_ROLLBACK_FAILED = &sFleetStatusCode_UPDATE_ROLLBACK_FAILED
-var FleetStatusCode_ACTIVE = &sFleetStatusCode_ACTIVE
-
-var _GitCloneDepth = &s_GitCloneDepth
-
-var GitSubmodulesConfig = &sGitSubmodulesConfig
-var GitSubmodulesConfig_fetchSubmodules = &sGitSubmodulesConfig_fetchSubmodules
-
-var HostKernel = &sHostKernel
-var HostKernel_LINUX_KERNEL_4 = &sHostKernel_LINUX_KERNEL_4
-var HostKernel_LINUX_KERNEL_6 = &sHostKernel_LINUX_KERNEL_6
-var HostKernel_LINUX_KERNEL_LATEST = &sHostKernel_LINUX_KERNEL_LATEST
-
-var _Identifiers = &s_Identifiers
-var _Identifiers_member = &s_Identifiers_member
-
-var ImagePullCredentialsType = &sImagePullCredentialsType
-var ImagePullCredentialsType_CODEBUILD = &sImagePullCredentialsType_CODEBUILD
-var ImagePullCredentialsType_SERVICE_ROLE = &sImagePullCredentialsType_SERVICE_ROLE
-
-var _ImageVersions = &s_ImageVersions
-var _ImageVersions_member = &s_ImageVersions_member
-
-var InvalidInputException = &sInvalidInputException
-var InvalidInputException_message = &sInvalidInputException_message
-
-var _KeyInput = &s_KeyInput
-
-var LanguageType = &sLanguageType
-var LanguageType_JAVA = &sLanguageType_JAVA
-var LanguageType_PYTHON = &sLanguageType_PYTHON
-var LanguageType_NODE_JS = &sLanguageType_NODE_JS
-var LanguageType_RUBY = &sLanguageType_RUBY
-var LanguageType_GOLANG = &sLanguageType_GOLANG
-var LanguageType_DOCKER = &sLanguageType_DOCKER
-var LanguageType_ANDROID = &sLanguageType_ANDROID
-var LanguageType_DOTNET = &sLanguageType_DOTNET
-var LanguageType_BASE = &sLanguageType_BASE
-var LanguageType_PHP = &sLanguageType_PHP
-
-var LogsConfig = &sLogsConfig
-var LogsConfig_cloudWatchLogs = &sLogsConfig_cloudWatchLogs
-var LogsConfig_s3Logs = &sLogsConfig_s3Logs
-
-var LogsConfigStatusType = &sLogsConfigStatusType
-var LogsConfigStatusType_ENABLED = &sLogsConfigStatusType_ENABLED
-var LogsConfigStatusType_DISABLED = &sLogsConfigStatusType_DISABLED
-
-var LogsLocation = &sLogsLocation
-var LogsLocation_groupName = &sLogsLocation_groupName
-var LogsLocation_streamName = &sLogsLocation_streamName
-var LogsLocation_deepLink = &sLogsLocation_deepLink
-var LogsLocation_s3DeepLink = &sLogsLocation_s3DeepLink
-var LogsLocation_cloudWatchLogsArn = &sLogsLocation_cloudWatchLogsArn
-var LogsLocation_s3LogsArn = &sLogsLocation_s3LogsArn
-var LogsLocation_cloudWatchLogs = &sLogsLocation_cloudWatchLogs
-var LogsLocation_s3Logs = &sLogsLocation_s3Logs
-
-var MachineType = &sMachineType
-var MachineType_GENERAL = &sMachineType_GENERAL
-var MachineType_NVME = &sMachineType_NVME
-
-var NetworkInterface = &sNetworkInterface
-var NetworkInterface_subnetId = &sNetworkInterface_subnetId
-var NetworkInterface_networkInterfaceId = &sNetworkInterface_networkInterfaceId
-
-var _NonEmptyString = &s_NonEmptyString
-
-var _NonNegativeInt = &s_NonNegativeInt
-
-var OAuthProviderException = &sOAuthProviderException
-var OAuthProviderException_message = &sOAuthProviderException_message
-
-var _PageSize = &s_PageSize
-
-var _Percentage = &s_Percentage
-
-var PhaseContext = &sPhaseContext
-var PhaseContext_statusCode = &sPhaseContext_statusCode
-var PhaseContext_message = &sPhaseContext_message
-
-var _PhaseContexts = &s_PhaseContexts
-var _PhaseContexts_member = &s_PhaseContexts_member
-
-var PlatformType = &sPlatformType
-var PlatformType_DEBIAN = &sPlatformType_DEBIAN
-var PlatformType_AMAZON_LINUX = &sPlatformType_AMAZON_LINUX
-var PlatformType_UBUNTU = &sPlatformType_UBUNTU
-var PlatformType_WINDOWS_SERVER = &sPlatformType_WINDOWS_SERVER
-
-var Project = &sProject
-var Project_name = &sProject_name
-var Project_arn = &sProject_arn
-var Project_description = &sProject_description
-var Project_source = &sProject_source
-var Project_secondarySources = &sProject_secondarySources
-var Project_sourceVersion = &sProject_sourceVersion
-var Project_secondarySourceVersions = &sProject_secondarySourceVersions
-var Project_artifacts = &sProject_artifacts
-var Project_secondaryArtifacts = &sProject_secondaryArtifacts
-var Project_cache = &sProject_cache
-var Project_environment = &sProject_environment
-var Project_serviceRole = &sProject_serviceRole
-var Project_timeoutInMinutes = &sProject_timeoutInMinutes
-var Project_queuedTimeoutInMinutes = &sProject_queuedTimeoutInMinutes
-var Project_encryptionKey = &sProject_encryptionKey
-var Project_tags = &sProject_tags
-var Project_created = &sProject_created
-var Project_lastModified = &sProject_lastModified
-var Project_webhook = &sProject_webhook
-var Project_vpcConfig = &sProject_vpcConfig
-var Project_badge = &sProject_badge
-var Project_logsConfig = &sProject_logsConfig
-var Project_fileSystemLocations = &sProject_fileSystemLocations
-var Project_buildBatchConfig = &sProject_buildBatchConfig
-var Project_concurrentBuildLimit = &sProject_concurrentBuildLimit
-var Project_projectVisibility = &sProject_projectVisibility
-var Project_publicProjectAlias = &sProject_publicProjectAlias
-var Project_resourceAccessRole = &sProject_resourceAccessRole
-var Project_autoRetryLimit = &sProject_autoRetryLimit
-
-var _ProjectArns = &s_ProjectArns
-var _ProjectArns_member = &s_ProjectArns_member
-
-var ProjectArtifacts = &sProjectArtifacts
-var ProjectArtifacts_type = &sProjectArtifacts_type
-var ProjectArtifacts_location = &sProjectArtifacts_location
-var ProjectArtifacts_path = &sProjectArtifacts_path
-var ProjectArtifacts_namespaceType = &sProjectArtifacts_namespaceType
-var ProjectArtifacts_name = &sProjectArtifacts_name
-var ProjectArtifacts_packaging = &sProjectArtifacts_packaging
-var ProjectArtifacts_overrideArtifactName = &sProjectArtifacts_overrideArtifactName
-var ProjectArtifacts_encryptionDisabled = &sProjectArtifacts_encryptionDisabled
-var ProjectArtifacts_artifactIdentifier = &sProjectArtifacts_artifactIdentifier
-var ProjectArtifacts_bucketOwnerAccess = &sProjectArtifacts_bucketOwnerAccess
-
-var _ProjectArtifactsList = &s_ProjectArtifactsList
-var _ProjectArtifactsList_member = &s_ProjectArtifactsList_member
-
-var ProjectBadge = &sProjectBadge
-var ProjectBadge_badgeEnabled = &sProjectBadge_badgeEnabled
-var ProjectBadge_badgeRequestUrl = &sProjectBadge_badgeRequestUrl
-
-var ProjectBuildBatchConfig = &sProjectBuildBatchConfig
-var ProjectBuildBatchConfig_serviceRole = &sProjectBuildBatchConfig_serviceRole
-var ProjectBuildBatchConfig_combineArtifacts = &sProjectBuildBatchConfig_combineArtifacts
-var ProjectBuildBatchConfig_restrictions = &sProjectBuildBatchConfig_restrictions
-var ProjectBuildBatchConfig_timeoutInMins = &sProjectBuildBatchConfig_timeoutInMins
-var ProjectBuildBatchConfig_batchReportMode = &sProjectBuildBatchConfig_batchReportMode
-
-var ProjectCache = &sProjectCache
-var ProjectCache_type = &sProjectCache_type
-var ProjectCache_location = &sProjectCache_location
-var ProjectCache_modes = &sProjectCache_modes
-var ProjectCache_cacheNamespace = &sProjectCache_cacheNamespace
-
-var _ProjectCacheModes = &s_ProjectCacheModes
-var _ProjectCacheModes_member = &s_ProjectCacheModes_member
-
-var _ProjectDescription = &s_ProjectDescription
-
-var ProjectEnvironment = &sProjectEnvironment
-var ProjectEnvironment_type = &sProjectEnvironment_type
-var ProjectEnvironment_image = &sProjectEnvironment_image
-var ProjectEnvironment_computeType = &sProjectEnvironment_computeType
-var ProjectEnvironment_computeConfiguration = &sProjectEnvironment_computeConfiguration
-var ProjectEnvironment_fleet = &sProjectEnvironment_fleet
-var ProjectEnvironment_environmentVariables = &sProjectEnvironment_environmentVariables
-var ProjectEnvironment_privilegedMode = &sProjectEnvironment_privilegedMode
-var ProjectEnvironment_certificate = &sProjectEnvironment_certificate
-var ProjectEnvironment_registryCredential = &sProjectEnvironment_registryCredential
-var ProjectEnvironment_imagePullCredentialsType = &sProjectEnvironment_imagePullCredentialsType
-var ProjectEnvironment_dockerServer = &sProjectEnvironment_dockerServer
-var ProjectEnvironment_hostKernel = &sProjectEnvironment_hostKernel
-
-var ProjectFileSystemLocation = &sProjectFileSystemLocation
-var ProjectFileSystemLocation_type = &sProjectFileSystemLocation_type
-var ProjectFileSystemLocation_location = &sProjectFileSystemLocation_location
-var ProjectFileSystemLocation_mountPoint = &sProjectFileSystemLocation_mountPoint
-var ProjectFileSystemLocation_identifier = &sProjectFileSystemLocation_identifier
-var ProjectFileSystemLocation_mountOptions = &sProjectFileSystemLocation_mountOptions
-
-var _ProjectFileSystemLocations = &s_ProjectFileSystemLocations
-var _ProjectFileSystemLocations_member = &s_ProjectFileSystemLocations_member
-
-var ProjectFleet = &sProjectFleet
-var ProjectFleet_fleetArn = &sProjectFleet_fleetArn
-
-var _ProjectName = &s_ProjectName
-
-var _ProjectNames = &s_ProjectNames
-var _ProjectNames_member = &s_ProjectNames_member
-
-var _Projects = &s_Projects
-var _Projects_member = &s_Projects_member
-
-var _ProjectSecondarySourceVersions = &s_ProjectSecondarySourceVersions
-var _ProjectSecondarySourceVersions_member = &s_ProjectSecondarySourceVersions_member
-
-var ProjectSortByType = &sProjectSortByType
-var ProjectSortByType_NAME = &sProjectSortByType_NAME
-var ProjectSortByType_CREATED_TIME = &sProjectSortByType_CREATED_TIME
-var ProjectSortByType_LAST_MODIFIED_TIME = &sProjectSortByType_LAST_MODIFIED_TIME
-
-var ProjectSource = &sProjectSource
-var ProjectSource_type = &sProjectSource_type
-var ProjectSource_location = &sProjectSource_location
-var ProjectSource_gitCloneDepth = &sProjectSource_gitCloneDepth
-var ProjectSource_gitSubmodulesConfig = &sProjectSource_gitSubmodulesConfig
-var ProjectSource_buildspec = &sProjectSource_buildspec
-var ProjectSource_auth = &sProjectSource_auth
-var ProjectSource_reportBuildStatus = &sProjectSource_reportBuildStatus
-var ProjectSource_buildStatusConfig = &sProjectSource_buildStatusConfig
-var ProjectSource_insecureSsl = &sProjectSource_insecureSsl
-var ProjectSource_sourceIdentifier = &sProjectSource_sourceIdentifier
-
-var _ProjectSources = &s_ProjectSources
-var _ProjectSources_member = &s_ProjectSources_member
-
-var ProjectSourceVersion = &sProjectSourceVersion
-var ProjectSourceVersion_sourceIdentifier = &sProjectSourceVersion_sourceIdentifier
-var ProjectSourceVersion_sourceVersion = &sProjectSourceVersion_sourceVersion
-
-var ProjectVisibilityType = &sProjectVisibilityType
-var ProjectVisibilityType_PUBLIC_READ = &sProjectVisibilityType_PUBLIC_READ
-var ProjectVisibilityType_PRIVATE = &sProjectVisibilityType_PRIVATE
-
-var ProxyConfiguration = &sProxyConfiguration
-var ProxyConfiguration_defaultBehavior = &sProxyConfiguration_defaultBehavior
-var ProxyConfiguration_orderedProxyRules = &sProxyConfiguration_orderedProxyRules
-
-var PullRequestBuildApproverRole = &sPullRequestBuildApproverRole
-var PullRequestBuildApproverRole_GITHUB_READ = &sPullRequestBuildApproverRole_GITHUB_READ
-var PullRequestBuildApproverRole_GITHUB_TRIAGE = &sPullRequestBuildApproverRole_GITHUB_TRIAGE
-var PullRequestBuildApproverRole_GITHUB_WRITE = &sPullRequestBuildApproverRole_GITHUB_WRITE
-var PullRequestBuildApproverRole_GITHUB_MAINTAIN = &sPullRequestBuildApproverRole_GITHUB_MAINTAIN
-var PullRequestBuildApproverRole_GITHUB_ADMIN = &sPullRequestBuildApproverRole_GITHUB_ADMIN
-var PullRequestBuildApproverRole_GITLAB_GUEST = &sPullRequestBuildApproverRole_GITLAB_GUEST
-var PullRequestBuildApproverRole_GITLAB_PLANNER = &sPullRequestBuildApproverRole_GITLAB_PLANNER
-var PullRequestBuildApproverRole_GITLAB_REPORTER = &sPullRequestBuildApproverRole_GITLAB_REPORTER
-var PullRequestBuildApproverRole_GITLAB_DEVELOPER = &sPullRequestBuildApproverRole_GITLAB_DEVELOPER
-var PullRequestBuildApproverRole_GITLAB_MAINTAINER = &sPullRequestBuildApproverRole_GITLAB_MAINTAINER
-var PullRequestBuildApproverRole_GITLAB_OWNER = &sPullRequestBuildApproverRole_GITLAB_OWNER
-var PullRequestBuildApproverRole_BITBUCKET_READ = &sPullRequestBuildApproverRole_BITBUCKET_READ
-var PullRequestBuildApproverRole_BITBUCKET_WRITE = &sPullRequestBuildApproverRole_BITBUCKET_WRITE
-var PullRequestBuildApproverRole_BITBUCKET_ADMIN = &sPullRequestBuildApproverRole_BITBUCKET_ADMIN
-
-var _PullRequestBuildApproverRoles = &s_PullRequestBuildApproverRoles
-var _PullRequestBuildApproverRoles_member = &s_PullRequestBuildApproverRoles_member
-
-var PullRequestBuildCommentApproval = &sPullRequestBuildCommentApproval
-var PullRequestBuildCommentApproval_DISABLED = &sPullRequestBuildCommentApproval_DISABLED
-var PullRequestBuildCommentApproval_ALL_PULL_REQUESTS = &sPullRequestBuildCommentApproval_ALL_PULL_REQUESTS
-var PullRequestBuildCommentApproval_FORK_PULL_REQUESTS = &sPullRequestBuildCommentApproval_FORK_PULL_REQUESTS
-
-var PullRequestBuildPolicy = &sPullRequestBuildPolicy
-var PullRequestBuildPolicy_requiresCommentApproval = &sPullRequestBuildPolicy_requiresCommentApproval
-var PullRequestBuildPolicy_approverRoles = &sPullRequestBuildPolicy_approverRoles
-
-var RegistryCredential = &sRegistryCredential
-var RegistryCredential_credential = &sRegistryCredential_credential
-var RegistryCredential_credentialProvider = &sRegistryCredential_credentialProvider
-
-var Report = &sReport
-var Report_arn = &sReport_arn
-var Report_type = &sReport_type
-var Report_name = &sReport_name
-var Report_reportGroupArn = &sReport_reportGroupArn
-var Report_executionId = &sReport_executionId
-var Report_status = &sReport_status
-var Report_created = &sReport_created
-var Report_expired = &sReport_expired
-var Report_exportConfig = &sReport_exportConfig
-var Report_truncated = &sReport_truncated
-var Report_testSummary = &sReport_testSummary
-var Report_codeCoverageSummary = &sReport_codeCoverageSummary
-
-var _ReportArns = &s_ReportArns
-var _ReportArns_member = &s_ReportArns_member
-
-var ReportCodeCoverageSortByType = &sReportCodeCoverageSortByType
-var ReportCodeCoverageSortByType_LINE_COVERAGE_PERCENTAGE = &sReportCodeCoverageSortByType_LINE_COVERAGE_PERCENTAGE
-var ReportCodeCoverageSortByType_FILE_PATH = &sReportCodeCoverageSortByType_FILE_PATH
-
-var ReportExportConfig = &sReportExportConfig
-var ReportExportConfig_exportConfigType = &sReportExportConfig_exportConfigType
-var ReportExportConfig_s3Destination = &sReportExportConfig_s3Destination
-
-var ReportExportConfigType = &sReportExportConfigType
-var ReportExportConfigType_S3 = &sReportExportConfigType_S3
-var ReportExportConfigType_NO_EXPORT = &sReportExportConfigType_NO_EXPORT
-
-var ReportFilter = &sReportFilter
-var ReportFilter_status = &sReportFilter_status
-
-var ReportGroup = &sReportGroup
-var ReportGroup_arn = &sReportGroup_arn
-var ReportGroup_name = &sReportGroup_name
-var ReportGroup_type = &sReportGroup_type
-var ReportGroup_exportConfig = &sReportGroup_exportConfig
-var ReportGroup_created = &sReportGroup_created
-var ReportGroup_lastModified = &sReportGroup_lastModified
-var ReportGroup_tags = &sReportGroup_tags
-var ReportGroup_status = &sReportGroup_status
-
-var _ReportGroupArns = &s_ReportGroupArns
-var _ReportGroupArns_member = &s_ReportGroupArns_member
-
-var _ReportGroupName = &s_ReportGroupName
-
-var _ReportGroups = &s_ReportGroups
-var _ReportGroups_member = &s_ReportGroups_member
-
-var ReportGroupSortByType = &sReportGroupSortByType
-var ReportGroupSortByType_NAME = &sReportGroupSortByType_NAME
-var ReportGroupSortByType_CREATED_TIME = &sReportGroupSortByType_CREATED_TIME
-var ReportGroupSortByType_LAST_MODIFIED_TIME = &sReportGroupSortByType_LAST_MODIFIED_TIME
-
-var ReportGroupStatusType = &sReportGroupStatusType
-var ReportGroupStatusType_ACTIVE = &sReportGroupStatusType_ACTIVE
-var ReportGroupStatusType_DELETING = &sReportGroupStatusType_DELETING
-
-var ReportGroupTrendFieldType = &sReportGroupTrendFieldType
-var ReportGroupTrendFieldType_PASS_RATE = &sReportGroupTrendFieldType_PASS_RATE
-var ReportGroupTrendFieldType_DURATION = &sReportGroupTrendFieldType_DURATION
-var ReportGroupTrendFieldType_TOTAL = &sReportGroupTrendFieldType_TOTAL
-var ReportGroupTrendFieldType_LINE_COVERAGE = &sReportGroupTrendFieldType_LINE_COVERAGE
-var ReportGroupTrendFieldType_LINES_COVERED = &sReportGroupTrendFieldType_LINES_COVERED
-var ReportGroupTrendFieldType_LINES_MISSED = &sReportGroupTrendFieldType_LINES_MISSED
-var ReportGroupTrendFieldType_BRANCH_COVERAGE = &sReportGroupTrendFieldType_BRANCH_COVERAGE
-var ReportGroupTrendFieldType_BRANCHES_COVERED = &sReportGroupTrendFieldType_BRANCHES_COVERED
-var ReportGroupTrendFieldType_BRANCHES_MISSED = &sReportGroupTrendFieldType_BRANCHES_MISSED
-
-var _ReportGroupTrendRawDataList = &s_ReportGroupTrendRawDataList
-var _ReportGroupTrendRawDataList_member = &s_ReportGroupTrendRawDataList_member
-
-var ReportGroupTrendStats = &sReportGroupTrendStats
-var ReportGroupTrendStats_average = &sReportGroupTrendStats_average
-var ReportGroupTrendStats_max = &sReportGroupTrendStats_max
-var ReportGroupTrendStats_min = &sReportGroupTrendStats_min
-
-var ReportPackagingType = &sReportPackagingType
-var ReportPackagingType_ZIP = &sReportPackagingType_ZIP
-var ReportPackagingType_NONE = &sReportPackagingType_NONE
-
-var _Reports = &s_Reports
-var _Reports_member = &s_Reports_member
-
-var _ReportStatusCounts = &s_ReportStatusCounts
-var _ReportStatusCounts_key = &s_ReportStatusCounts_key
-var _ReportStatusCounts_value = &s_ReportStatusCounts_value
-
-var ReportStatusType = &sReportStatusType
-var ReportStatusType_GENERATING = &sReportStatusType_GENERATING
-var ReportStatusType_SUCCEEDED = &sReportStatusType_SUCCEEDED
-var ReportStatusType_FAILED = &sReportStatusType_FAILED
-var ReportStatusType_INCOMPLETE = &sReportStatusType_INCOMPLETE
-var ReportStatusType_DELETING = &sReportStatusType_DELETING
-
-var ReportType = &sReportType
-var ReportType_TEST = &sReportType_TEST
-var ReportType_CODE_COVERAGE = &sReportType_CODE_COVERAGE
-
-var ReportWithRawData = &sReportWithRawData
-var ReportWithRawData_reportArn = &sReportWithRawData_reportArn
-var ReportWithRawData_data = &sReportWithRawData_data
-
-var ResolvedArtifact = &sResolvedArtifact
-var ResolvedArtifact_type = &sResolvedArtifact_type
-var ResolvedArtifact_location = &sResolvedArtifact_location
-var ResolvedArtifact_identifier = &sResolvedArtifact_identifier
-
-var _ResolvedSecondaryArtifacts = &s_ResolvedSecondaryArtifacts
-var _ResolvedSecondaryArtifacts_member = &s_ResolvedSecondaryArtifacts_member
-
-var ResourceAlreadyExistsException = &sResourceAlreadyExistsException
-var ResourceAlreadyExistsException_message = &sResourceAlreadyExistsException_message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var RetryBuildBatchType = &sRetryBuildBatchType
-var RetryBuildBatchType_RETRY_ALL_BUILDS = &sRetryBuildBatchType_RETRY_ALL_BUILDS
-var RetryBuildBatchType_RETRY_FAILED_BUILDS = &sRetryBuildBatchType_RETRY_FAILED_BUILDS
-
-var S3LogsConfig = &sS3LogsConfig
-var S3LogsConfig_status = &sS3LogsConfig_status
-var S3LogsConfig_location = &sS3LogsConfig_location
-var S3LogsConfig_encryptionDisabled = &sS3LogsConfig_encryptionDisabled
-var S3LogsConfig_bucketOwnerAccess = &sS3LogsConfig_bucketOwnerAccess
-
-var S3ReportExportConfig = &sS3ReportExportConfig
-var S3ReportExportConfig_bucket = &sS3ReportExportConfig_bucket
-var S3ReportExportConfig_bucketOwner = &sS3ReportExportConfig_bucketOwner
-var S3ReportExportConfig_path = &sS3ReportExportConfig_path
-var S3ReportExportConfig_packaging = &sS3ReportExportConfig_packaging
-var S3ReportExportConfig_encryptionKey = &sS3ReportExportConfig_encryptionKey
-var S3ReportExportConfig_encryptionDisabled = &sS3ReportExportConfig_encryptionDisabled
-
-var Sandbox = &sSandbox
-var Sandbox_id = &sSandbox_id
-var Sandbox_arn = &sSandbox_arn
-var Sandbox_projectName = &sSandbox_projectName
-var Sandbox_requestTime = &sSandbox_requestTime
-var Sandbox_startTime = &sSandbox_startTime
-var Sandbox_endTime = &sSandbox_endTime
-var Sandbox_status = &sSandbox_status
-var Sandbox_source = &sSandbox_source
-var Sandbox_sourceVersion = &sSandbox_sourceVersion
-var Sandbox_secondarySources = &sSandbox_secondarySources
-var Sandbox_secondarySourceVersions = &sSandbox_secondarySourceVersions
-var Sandbox_environment = &sSandbox_environment
-var Sandbox_fileSystemLocations = &sSandbox_fileSystemLocations
-var Sandbox_timeoutInMinutes = &sSandbox_timeoutInMinutes
-var Sandbox_queuedTimeoutInMinutes = &sSandbox_queuedTimeoutInMinutes
-var Sandbox_vpcConfig = &sSandbox_vpcConfig
-var Sandbox_logConfig = &sSandbox_logConfig
-var Sandbox_encryptionKey = &sSandbox_encryptionKey
-var Sandbox_serviceRole = &sSandbox_serviceRole
-var Sandbox_currentSession = &sSandbox_currentSession
-
-var _Sandboxes = &s_Sandboxes
-var _Sandboxes_member = &s_Sandboxes_member
-
-var _SandboxIds = &s_SandboxIds
-var _SandboxIds_member = &s_SandboxIds_member
-
-var SandboxSession = &sSandboxSession
-var SandboxSession_id = &sSandboxSession_id
-var SandboxSession_status = &sSandboxSession_status
-var SandboxSession_startTime = &sSandboxSession_startTime
-var SandboxSession_endTime = &sSandboxSession_endTime
-var SandboxSession_currentPhase = &sSandboxSession_currentPhase
-var SandboxSession_phases = &sSandboxSession_phases
-var SandboxSession_resolvedSourceVersion = &sSandboxSession_resolvedSourceVersion
-var SandboxSession_logs = &sSandboxSession_logs
-var SandboxSession_networkInterface = &sSandboxSession_networkInterface
-
-var SandboxSessionPhase = &sSandboxSessionPhase
-var SandboxSessionPhase_phaseType = &sSandboxSessionPhase_phaseType
-var SandboxSessionPhase_phaseStatus = &sSandboxSessionPhase_phaseStatus
-var SandboxSessionPhase_startTime = &sSandboxSessionPhase_startTime
-var SandboxSessionPhase_endTime = &sSandboxSessionPhase_endTime
-var SandboxSessionPhase_durationInSeconds = &sSandboxSessionPhase_durationInSeconds
-var SandboxSessionPhase_contexts = &sSandboxSessionPhase_contexts
-
-var _SandboxSessionPhases = &s_SandboxSessionPhases
-var _SandboxSessionPhases_member = &s_SandboxSessionPhases_member
-
-var ScalingConfigurationInput = &sScalingConfigurationInput
-var ScalingConfigurationInput_scalingType = &sScalingConfigurationInput_scalingType
-var ScalingConfigurationInput_targetTrackingScalingConfigs = &sScalingConfigurationInput_targetTrackingScalingConfigs
-var ScalingConfigurationInput_maxCapacity = &sScalingConfigurationInput_maxCapacity
-
-var ScalingConfigurationOutput = &sScalingConfigurationOutput
-var ScalingConfigurationOutput_scalingType = &sScalingConfigurationOutput_scalingType
-var ScalingConfigurationOutput_targetTrackingScalingConfigs = &sScalingConfigurationOutput_targetTrackingScalingConfigs
-var ScalingConfigurationOutput_maxCapacity = &sScalingConfigurationOutput_maxCapacity
-var ScalingConfigurationOutput_desiredCapacity = &sScalingConfigurationOutput_desiredCapacity
-
-var ScopeConfiguration = &sScopeConfiguration
-var ScopeConfiguration_name = &sScopeConfiguration_name
-var ScopeConfiguration_domain = &sScopeConfiguration_domain
-var ScopeConfiguration_scope = &sScopeConfiguration_scope
-
-var _SecurityGroupIds = &s_SecurityGroupIds
-var _SecurityGroupIds_member = &s_SecurityGroupIds_member
-
-var _SensitiveNonEmptyString = &s_SensitiveNonEmptyString
-
-var _SensitiveString = &s_SensitiveString
-
-var ServerType = &sServerType
-var ServerType_GITHUB = &sServerType_GITHUB
-var ServerType_BITBUCKET = &sServerType_BITBUCKET
-var ServerType_GITHUB_ENTERPRISE = &sServerType_GITHUB_ENTERPRISE
-var ServerType_GITLAB = &sServerType_GITLAB
-var ServerType_GITLAB_SELF_MANAGED = &sServerType_GITLAB_SELF_MANAGED
-
-var SharedResourceSortByType = &sSharedResourceSortByType
-var SharedResourceSortByType_ARN = &sSharedResourceSortByType_ARN
-var SharedResourceSortByType_MODIFIED_TIME = &sSharedResourceSortByType_MODIFIED_TIME
-
-var SortOrderType = &sSortOrderType
-var SortOrderType_ASCENDING = &sSortOrderType_ASCENDING
-var SortOrderType_DESCENDING = &sSortOrderType_DESCENDING
-
-var SourceAuth = &sSourceAuth
-var SourceAuth_type = &sSourceAuth_type
-var SourceAuth_resource = &sSourceAuth_resource
-
-var SourceAuthType = &sSourceAuthType
-var SourceAuthType_OAUTH = &sSourceAuthType_OAUTH
-var SourceAuthType_CODECONNECTIONS = &sSourceAuthType_CODECONNECTIONS
-var SourceAuthType_SECRETS_MANAGER = &sSourceAuthType_SECRETS_MANAGER
-
-var SourceCredentialsInfo = &sSourceCredentialsInfo
-var SourceCredentialsInfo_arn = &sSourceCredentialsInfo_arn
-var SourceCredentialsInfo_serverType = &sSourceCredentialsInfo_serverType
-var SourceCredentialsInfo_authType = &sSourceCredentialsInfo_authType
-var SourceCredentialsInfo_resource = &sSourceCredentialsInfo_resource
-
-var _SourceCredentialsInfos = &s_SourceCredentialsInfos
-var _SourceCredentialsInfos_member = &s_SourceCredentialsInfos_member
-
-var SourceType = &sSourceType
-var SourceType_CODECOMMIT = &sSourceType_CODECOMMIT
-var SourceType_CODEPIPELINE = &sSourceType_CODEPIPELINE
-var SourceType_GITHUB = &sSourceType_GITHUB
-var SourceType_GITLAB = &sSourceType_GITLAB
-var SourceType_GITLAB_SELF_MANAGED = &sSourceType_GITLAB_SELF_MANAGED
-var SourceType_S3 = &sSourceType_S3
-var SourceType_BITBUCKET = &sSourceType_BITBUCKET
-var SourceType_GITHUB_ENTERPRISE = &sSourceType_GITHUB_ENTERPRISE
-var SourceType_NO_SOURCE = &sSourceType_NO_SOURCE
-
-var SSMSession = &sSSMSession
-var SSMSession_sessionId = &sSSMSession_sessionId
-var SSMSession_tokenValue = &sSSMSession_tokenValue
-var SSMSession_streamUrl = &sSSMSession_streamUrl
-
-var StatusType = &sStatusType
-var StatusType_SUCCEEDED = &sStatusType_SUCCEEDED
-var StatusType_FAILED = &sStatusType_FAILED
-var StatusType_FAULT = &sStatusType_FAULT
-var StatusType_TIMED_OUT = &sStatusType_TIMED_OUT
-var StatusType_IN_PROGRESS = &sStatusType_IN_PROGRESS
-var StatusType_STOPPED = &sStatusType_STOPPED
-
-var _String = &s_String
-
-var _Subnets = &s_Subnets
-var _Subnets_member = &s_Subnets_member
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var TargetTrackingScalingConfiguration = &sTargetTrackingScalingConfiguration
-var TargetTrackingScalingConfiguration_metricType = &sTargetTrackingScalingConfiguration_metricType
-var TargetTrackingScalingConfiguration_targetValue = &sTargetTrackingScalingConfiguration_targetValue
-
-var _TargetTrackingScalingConfigurations = &s_TargetTrackingScalingConfigurations
-var _TargetTrackingScalingConfigurations_member = &s_TargetTrackingScalingConfigurations_member
-
-var TestCase = &sTestCase
-var TestCase_reportArn = &sTestCase_reportArn
-var TestCase_testRawDataPath = &sTestCase_testRawDataPath
-var TestCase_prefix = &sTestCase_prefix
-var TestCase_name = &sTestCase_name
-var TestCase_status = &sTestCase_status
-var TestCase_durationInNanoSeconds = &sTestCase_durationInNanoSeconds
-var TestCase_message = &sTestCase_message
-var TestCase_expired = &sTestCase_expired
-var TestCase_testSuiteName = &sTestCase_testSuiteName
-
-var TestCaseFilter = &sTestCaseFilter
-var TestCaseFilter_status = &sTestCaseFilter_status
-var TestCaseFilter_keyword = &sTestCaseFilter_keyword
-
-var _TestCases = &s_TestCases
-var _TestCases_member = &s_TestCases_member
-
-var TestReportSummary = &sTestReportSummary
-var TestReportSummary_total = &sTestReportSummary_total
-var TestReportSummary_statusCounts = &sTestReportSummary_statusCounts
-var TestReportSummary_durationInNanoSeconds = &sTestReportSummary_durationInNanoSeconds
-
-var _TimeOut = &s_TimeOut
-
-var _Timestamp = &s_Timestamp
-
-var _ValueInput = &s_ValueInput
-
-var VpcConfig = &sVpcConfig
-var VpcConfig_vpcId = &sVpcConfig_vpcId
-var VpcConfig_subnets = &sVpcConfig_subnets
-var VpcConfig_securityGroupIds = &sVpcConfig_securityGroupIds
-
-var Webhook = &sWebhook
-var Webhook_url = &sWebhook_url
-var Webhook_payloadUrl = &sWebhook_payloadUrl
-var Webhook_secret = &sWebhook_secret
-var Webhook_branchFilter = &sWebhook_branchFilter
-var Webhook_filterGroups = &sWebhook_filterGroups
-var Webhook_buildType = &sWebhook_buildType
-var Webhook_manualCreation = &sWebhook_manualCreation
-var Webhook_lastModifiedSecret = &sWebhook_lastModifiedSecret
-var Webhook_scopeConfiguration = &sWebhook_scopeConfiguration
-var Webhook_status = &sWebhook_status
-var Webhook_statusMessage = &sWebhook_statusMessage
-var Webhook_pullRequestBuildPolicy = &sWebhook_pullRequestBuildPolicy
-
-var WebhookBuildType = &sWebhookBuildType
-var WebhookBuildType_BUILD = &sWebhookBuildType_BUILD
-var WebhookBuildType_BUILD_BATCH = &sWebhookBuildType_BUILD_BATCH
-var WebhookBuildType_RUNNER_BUILDKITE_BUILD = &sWebhookBuildType_RUNNER_BUILDKITE_BUILD
-
-var WebhookFilter = &sWebhookFilter
-var WebhookFilter_type = &sWebhookFilter_type
-var WebhookFilter_pattern = &sWebhookFilter_pattern
-var WebhookFilter_excludeMatchedPattern = &sWebhookFilter_excludeMatchedPattern
-
-var WebhookFilterType = &sWebhookFilterType
-var WebhookFilterType_EVENT = &sWebhookFilterType_EVENT
-var WebhookFilterType_BASE_REF = &sWebhookFilterType_BASE_REF
-var WebhookFilterType_HEAD_REF = &sWebhookFilterType_HEAD_REF
-var WebhookFilterType_ACTOR_ACCOUNT_ID = &sWebhookFilterType_ACTOR_ACCOUNT_ID
-var WebhookFilterType_FILE_PATH = &sWebhookFilterType_FILE_PATH
-var WebhookFilterType_COMMIT_MESSAGE = &sWebhookFilterType_COMMIT_MESSAGE
-var WebhookFilterType_WORKFLOW_NAME = &sWebhookFilterType_WORKFLOW_NAME
-var WebhookFilterType_TAG_NAME = &sWebhookFilterType_TAG_NAME
-var WebhookFilterType_RELEASE_NAME = &sWebhookFilterType_RELEASE_NAME
-var WebhookFilterType_REPOSITORY_NAME = &sWebhookFilterType_REPOSITORY_NAME
-var WebhookFilterType_ORGANIZATION_NAME = &sWebhookFilterType_ORGANIZATION_NAME
-
-var WebhookScopeType = &sWebhookScopeType
-var WebhookScopeType_GITHUB_ORGANIZATION = &sWebhookScopeType_GITHUB_ORGANIZATION
-var WebhookScopeType_GITHUB_GLOBAL = &sWebhookScopeType_GITHUB_GLOBAL
-var WebhookScopeType_GITLAB_GROUP = &sWebhookScopeType_GITLAB_GROUP
-
-var WebhookStatus = &sWebhookStatus
-var WebhookStatus_CREATING = &sWebhookStatus_CREATING
-var WebhookStatus_CREATE_FAILED = &sWebhookStatus_CREATE_FAILED
-var WebhookStatus_ACTIVE = &sWebhookStatus_ACTIVE
-var WebhookStatus_DELETING = &sWebhookStatus_DELETING
-
-var _WrapperBoolean = &s_WrapperBoolean
-
-var _WrapperDouble = &s_WrapperDouble
-
-var _WrapperInt = &s_WrapperInt
-
-var _WrapperLong = &s_WrapperLong
-
-var BatchDeleteBuildsInput = &sBatchDeleteBuildsInput
-var BatchDeleteBuildsInput_ids = &sBatchDeleteBuildsInput_ids
-
-var BatchDeleteBuildsOutput = &sBatchDeleteBuildsOutput
-var BatchDeleteBuildsOutput_buildsDeleted = &sBatchDeleteBuildsOutput_buildsDeleted
-var BatchDeleteBuildsOutput_buildsNotDeleted = &sBatchDeleteBuildsOutput_buildsNotDeleted
-
-var BatchGetBuildBatchesInput = &sBatchGetBuildBatchesInput
-var BatchGetBuildBatchesInput_ids = &sBatchGetBuildBatchesInput_ids
-
-var BatchGetBuildBatchesOutput = &sBatchGetBuildBatchesOutput
-var BatchGetBuildBatchesOutput_buildBatches = &sBatchGetBuildBatchesOutput_buildBatches
-var BatchGetBuildBatchesOutput_buildBatchesNotFound = &sBatchGetBuildBatchesOutput_buildBatchesNotFound
-
-var BatchGetBuildsInput = &sBatchGetBuildsInput
-var BatchGetBuildsInput_ids = &sBatchGetBuildsInput_ids
-
-var BatchGetBuildsOutput = &sBatchGetBuildsOutput
-var BatchGetBuildsOutput_builds = &sBatchGetBuildsOutput_builds
-var BatchGetBuildsOutput_buildsNotFound = &sBatchGetBuildsOutput_buildsNotFound
-
-var BatchGetCommandExecutionsInput = &sBatchGetCommandExecutionsInput
-var BatchGetCommandExecutionsInput_sandboxId = &sBatchGetCommandExecutionsInput_sandboxId
-var BatchGetCommandExecutionsInput_commandExecutionIds = &sBatchGetCommandExecutionsInput_commandExecutionIds
-
-var BatchGetCommandExecutionsOutput = &sBatchGetCommandExecutionsOutput
-var BatchGetCommandExecutionsOutput_commandExecutions = &sBatchGetCommandExecutionsOutput_commandExecutions
-var BatchGetCommandExecutionsOutput_commandExecutionsNotFound = &sBatchGetCommandExecutionsOutput_commandExecutionsNotFound
-
-var BatchGetFleetsInput = &sBatchGetFleetsInput
-var BatchGetFleetsInput_names = &sBatchGetFleetsInput_names
-
-var BatchGetFleetsOutput = &sBatchGetFleetsOutput
-var BatchGetFleetsOutput_fleets = &sBatchGetFleetsOutput_fleets
-var BatchGetFleetsOutput_fleetsNotFound = &sBatchGetFleetsOutput_fleetsNotFound
-
-var BatchGetProjectsInput = &sBatchGetProjectsInput
-var BatchGetProjectsInput_names = &sBatchGetProjectsInput_names
-
-var BatchGetProjectsOutput = &sBatchGetProjectsOutput
-var BatchGetProjectsOutput_projects = &sBatchGetProjectsOutput_projects
-var BatchGetProjectsOutput_projectsNotFound = &sBatchGetProjectsOutput_projectsNotFound
-
-var BatchGetReportGroupsInput = &sBatchGetReportGroupsInput
-var BatchGetReportGroupsInput_reportGroupArns = &sBatchGetReportGroupsInput_reportGroupArns
-
-var BatchGetReportGroupsOutput = &sBatchGetReportGroupsOutput
-var BatchGetReportGroupsOutput_reportGroups = &sBatchGetReportGroupsOutput_reportGroups
-var BatchGetReportGroupsOutput_reportGroupsNotFound = &sBatchGetReportGroupsOutput_reportGroupsNotFound
-
-var BatchGetReportsInput = &sBatchGetReportsInput
-var BatchGetReportsInput_reportArns = &sBatchGetReportsInput_reportArns
-
-var BatchGetReportsOutput = &sBatchGetReportsOutput
-var BatchGetReportsOutput_reports = &sBatchGetReportsOutput_reports
-var BatchGetReportsOutput_reportsNotFound = &sBatchGetReportsOutput_reportsNotFound
-
-var BatchGetSandboxesInput = &sBatchGetSandboxesInput
-var BatchGetSandboxesInput_ids = &sBatchGetSandboxesInput_ids
-
-var BatchGetSandboxesOutput = &sBatchGetSandboxesOutput
-var BatchGetSandboxesOutput_sandboxes = &sBatchGetSandboxesOutput_sandboxes
-var BatchGetSandboxesOutput_sandboxesNotFound = &sBatchGetSandboxesOutput_sandboxesNotFound
-
-var CreateFleetInput = &sCreateFleetInput
-var CreateFleetInput_name = &sCreateFleetInput_name
-var CreateFleetInput_baseCapacity = &sCreateFleetInput_baseCapacity
-var CreateFleetInput_environmentType = &sCreateFleetInput_environmentType
-var CreateFleetInput_computeType = &sCreateFleetInput_computeType
-var CreateFleetInput_computeConfiguration = &sCreateFleetInput_computeConfiguration
-var CreateFleetInput_scalingConfiguration = &sCreateFleetInput_scalingConfiguration
-var CreateFleetInput_overflowBehavior = &sCreateFleetInput_overflowBehavior
-var CreateFleetInput_vpcConfig = &sCreateFleetInput_vpcConfig
-var CreateFleetInput_proxyConfiguration = &sCreateFleetInput_proxyConfiguration
-var CreateFleetInput_imageId = &sCreateFleetInput_imageId
-var CreateFleetInput_fleetServiceRole = &sCreateFleetInput_fleetServiceRole
-var CreateFleetInput_tags = &sCreateFleetInput_tags
-
-var CreateFleetOutput = &sCreateFleetOutput
-var CreateFleetOutput_fleet = &sCreateFleetOutput_fleet
-
-var CreateProjectInput = &sCreateProjectInput
-var CreateProjectInput_name = &sCreateProjectInput_name
-var CreateProjectInput_description = &sCreateProjectInput_description
-var CreateProjectInput_source = &sCreateProjectInput_source
-var CreateProjectInput_secondarySources = &sCreateProjectInput_secondarySources
-var CreateProjectInput_sourceVersion = &sCreateProjectInput_sourceVersion
-var CreateProjectInput_secondarySourceVersions = &sCreateProjectInput_secondarySourceVersions
-var CreateProjectInput_artifacts = &sCreateProjectInput_artifacts
-var CreateProjectInput_secondaryArtifacts = &sCreateProjectInput_secondaryArtifacts
-var CreateProjectInput_cache = &sCreateProjectInput_cache
-var CreateProjectInput_environment = &sCreateProjectInput_environment
-var CreateProjectInput_serviceRole = &sCreateProjectInput_serviceRole
-var CreateProjectInput_timeoutInMinutes = &sCreateProjectInput_timeoutInMinutes
-var CreateProjectInput_queuedTimeoutInMinutes = &sCreateProjectInput_queuedTimeoutInMinutes
-var CreateProjectInput_encryptionKey = &sCreateProjectInput_encryptionKey
-var CreateProjectInput_tags = &sCreateProjectInput_tags
-var CreateProjectInput_vpcConfig = &sCreateProjectInput_vpcConfig
-var CreateProjectInput_badgeEnabled = &sCreateProjectInput_badgeEnabled
-var CreateProjectInput_logsConfig = &sCreateProjectInput_logsConfig
-var CreateProjectInput_fileSystemLocations = &sCreateProjectInput_fileSystemLocations
-var CreateProjectInput_buildBatchConfig = &sCreateProjectInput_buildBatchConfig
-var CreateProjectInput_concurrentBuildLimit = &sCreateProjectInput_concurrentBuildLimit
-var CreateProjectInput_autoRetryLimit = &sCreateProjectInput_autoRetryLimit
-
-var CreateProjectOutput = &sCreateProjectOutput
-var CreateProjectOutput_project = &sCreateProjectOutput_project
-
-var CreateReportGroupInput = &sCreateReportGroupInput
-var CreateReportGroupInput_name = &sCreateReportGroupInput_name
-var CreateReportGroupInput_type = &sCreateReportGroupInput_type
-var CreateReportGroupInput_exportConfig = &sCreateReportGroupInput_exportConfig
-var CreateReportGroupInput_tags = &sCreateReportGroupInput_tags
-
-var CreateReportGroupOutput = &sCreateReportGroupOutput
-var CreateReportGroupOutput_reportGroup = &sCreateReportGroupOutput_reportGroup
-
-var CreateWebhookInput = &sCreateWebhookInput
-var CreateWebhookInput_projectName = &sCreateWebhookInput_projectName
-var CreateWebhookInput_branchFilter = &sCreateWebhookInput_branchFilter
-var CreateWebhookInput_filterGroups = &sCreateWebhookInput_filterGroups
-var CreateWebhookInput_buildType = &sCreateWebhookInput_buildType
-var CreateWebhookInput_manualCreation = &sCreateWebhookInput_manualCreation
-var CreateWebhookInput_scopeConfiguration = &sCreateWebhookInput_scopeConfiguration
-var CreateWebhookInput_pullRequestBuildPolicy = &sCreateWebhookInput_pullRequestBuildPolicy
-
-var CreateWebhookOutput = &sCreateWebhookOutput
-var CreateWebhookOutput_webhook = &sCreateWebhookOutput_webhook
-
-var DeleteBuildBatchInput = &sDeleteBuildBatchInput
-var DeleteBuildBatchInput_id = &sDeleteBuildBatchInput_id
-
-var DeleteBuildBatchOutput = &sDeleteBuildBatchOutput
-var DeleteBuildBatchOutput_statusCode = &sDeleteBuildBatchOutput_statusCode
-var DeleteBuildBatchOutput_buildsDeleted = &sDeleteBuildBatchOutput_buildsDeleted
-var DeleteBuildBatchOutput_buildsNotDeleted = &sDeleteBuildBatchOutput_buildsNotDeleted
-
-var DeleteFleetInput = &sDeleteFleetInput
-var DeleteFleetInput_arn = &sDeleteFleetInput_arn
-
-var DeleteFleetOutput = &sDeleteFleetOutput
-
-var DeleteProjectInput = &sDeleteProjectInput
-var DeleteProjectInput_name = &sDeleteProjectInput_name
-
-var DeleteProjectOutput = &sDeleteProjectOutput
-
-var DeleteReportGroupInput = &sDeleteReportGroupInput
-var DeleteReportGroupInput_arn = &sDeleteReportGroupInput_arn
-var DeleteReportGroupInput_deleteReports = &sDeleteReportGroupInput_deleteReports
-
-var DeleteReportGroupOutput = &sDeleteReportGroupOutput
-
-var DeleteReportInput = &sDeleteReportInput
-var DeleteReportInput_arn = &sDeleteReportInput_arn
-
-var DeleteReportOutput = &sDeleteReportOutput
-
-var DeleteResourcePolicyInput = &sDeleteResourcePolicyInput
-var DeleteResourcePolicyInput_resourceArn = &sDeleteResourcePolicyInput_resourceArn
-
-var DeleteResourcePolicyOutput = &sDeleteResourcePolicyOutput
-
-var DeleteSourceCredentialsInput = &sDeleteSourceCredentialsInput
-var DeleteSourceCredentialsInput_arn = &sDeleteSourceCredentialsInput_arn
-
-var DeleteSourceCredentialsOutput = &sDeleteSourceCredentialsOutput
-var DeleteSourceCredentialsOutput_arn = &sDeleteSourceCredentialsOutput_arn
-
-var DeleteWebhookInput = &sDeleteWebhookInput
-var DeleteWebhookInput_projectName = &sDeleteWebhookInput_projectName
-
-var DeleteWebhookOutput = &sDeleteWebhookOutput
-
-var DescribeCodeCoveragesInput = &sDescribeCodeCoveragesInput
-var DescribeCodeCoveragesInput_reportArn = &sDescribeCodeCoveragesInput_reportArn
-var DescribeCodeCoveragesInput_nextToken = &sDescribeCodeCoveragesInput_nextToken
-var DescribeCodeCoveragesInput_maxResults = &sDescribeCodeCoveragesInput_maxResults
-var DescribeCodeCoveragesInput_sortOrder = &sDescribeCodeCoveragesInput_sortOrder
-var DescribeCodeCoveragesInput_sortBy = &sDescribeCodeCoveragesInput_sortBy
-var DescribeCodeCoveragesInput_minLineCoveragePercentage = &sDescribeCodeCoveragesInput_minLineCoveragePercentage
-var DescribeCodeCoveragesInput_maxLineCoveragePercentage = &sDescribeCodeCoveragesInput_maxLineCoveragePercentage
-
-var DescribeCodeCoveragesOutput = &sDescribeCodeCoveragesOutput
-var DescribeCodeCoveragesOutput_nextToken = &sDescribeCodeCoveragesOutput_nextToken
-var DescribeCodeCoveragesOutput_codeCoverages = &sDescribeCodeCoveragesOutput_codeCoverages
-
-var DescribeTestCasesInput = &sDescribeTestCasesInput
-var DescribeTestCasesInput_reportArn = &sDescribeTestCasesInput_reportArn
-var DescribeTestCasesInput_nextToken = &sDescribeTestCasesInput_nextToken
-var DescribeTestCasesInput_maxResults = &sDescribeTestCasesInput_maxResults
-var DescribeTestCasesInput_filter = &sDescribeTestCasesInput_filter
-
-var DescribeTestCasesOutput = &sDescribeTestCasesOutput
-var DescribeTestCasesOutput_nextToken = &sDescribeTestCasesOutput_nextToken
-var DescribeTestCasesOutput_testCases = &sDescribeTestCasesOutput_testCases
-
-var GetReportGroupTrendInput = &sGetReportGroupTrendInput
-var GetReportGroupTrendInput_reportGroupArn = &sGetReportGroupTrendInput_reportGroupArn
-var GetReportGroupTrendInput_numOfReports = &sGetReportGroupTrendInput_numOfReports
-var GetReportGroupTrendInput_trendField = &sGetReportGroupTrendInput_trendField
-
-var GetReportGroupTrendOutput = &sGetReportGroupTrendOutput
-var GetReportGroupTrendOutput_stats = &sGetReportGroupTrendOutput_stats
-var GetReportGroupTrendOutput_rawData = &sGetReportGroupTrendOutput_rawData
-
-var GetResourcePolicyInput = &sGetResourcePolicyInput
-var GetResourcePolicyInput_resourceArn = &sGetResourcePolicyInput_resourceArn
-
-var GetResourcePolicyOutput = &sGetResourcePolicyOutput
-var GetResourcePolicyOutput_policy = &sGetResourcePolicyOutput_policy
-
-var ImportSourceCredentialsInput = &sImportSourceCredentialsInput
-var ImportSourceCredentialsInput_username = &sImportSourceCredentialsInput_username
-var ImportSourceCredentialsInput_token = &sImportSourceCredentialsInput_token
-var ImportSourceCredentialsInput_serverType = &sImportSourceCredentialsInput_serverType
-var ImportSourceCredentialsInput_authType = &sImportSourceCredentialsInput_authType
-var ImportSourceCredentialsInput_shouldOverwrite = &sImportSourceCredentialsInput_shouldOverwrite
-
-var ImportSourceCredentialsOutput = &sImportSourceCredentialsOutput
-var ImportSourceCredentialsOutput_arn = &sImportSourceCredentialsOutput_arn
-
-var InvalidateProjectCacheInput = &sInvalidateProjectCacheInput
-var InvalidateProjectCacheInput_projectName = &sInvalidateProjectCacheInput_projectName
-
-var InvalidateProjectCacheOutput = &sInvalidateProjectCacheOutput
-
-var ListBuildBatchesForProjectInput = &sListBuildBatchesForProjectInput
-var ListBuildBatchesForProjectInput_projectName = &sListBuildBatchesForProjectInput_projectName
-var ListBuildBatchesForProjectInput_filter = &sListBuildBatchesForProjectInput_filter
-var ListBuildBatchesForProjectInput_maxResults = &sListBuildBatchesForProjectInput_maxResults
-var ListBuildBatchesForProjectInput_sortOrder = &sListBuildBatchesForProjectInput_sortOrder
-var ListBuildBatchesForProjectInput_nextToken = &sListBuildBatchesForProjectInput_nextToken
-
-var ListBuildBatchesForProjectOutput = &sListBuildBatchesForProjectOutput
-var ListBuildBatchesForProjectOutput_ids = &sListBuildBatchesForProjectOutput_ids
-var ListBuildBatchesForProjectOutput_nextToken = &sListBuildBatchesForProjectOutput_nextToken
-
-var ListBuildBatchesInput = &sListBuildBatchesInput
-var ListBuildBatchesInput_filter = &sListBuildBatchesInput_filter
-var ListBuildBatchesInput_maxResults = &sListBuildBatchesInput_maxResults
-var ListBuildBatchesInput_sortOrder = &sListBuildBatchesInput_sortOrder
-var ListBuildBatchesInput_nextToken = &sListBuildBatchesInput_nextToken
-
-var ListBuildBatchesOutput = &sListBuildBatchesOutput
-var ListBuildBatchesOutput_ids = &sListBuildBatchesOutput_ids
-var ListBuildBatchesOutput_nextToken = &sListBuildBatchesOutput_nextToken
-
-var ListBuildsForProjectInput = &sListBuildsForProjectInput
-var ListBuildsForProjectInput_projectName = &sListBuildsForProjectInput_projectName
-var ListBuildsForProjectInput_sortOrder = &sListBuildsForProjectInput_sortOrder
-var ListBuildsForProjectInput_nextToken = &sListBuildsForProjectInput_nextToken
-
-var ListBuildsForProjectOutput = &sListBuildsForProjectOutput
-var ListBuildsForProjectOutput_ids = &sListBuildsForProjectOutput_ids
-var ListBuildsForProjectOutput_nextToken = &sListBuildsForProjectOutput_nextToken
-
-var ListBuildsInput = &sListBuildsInput
-var ListBuildsInput_sortOrder = &sListBuildsInput_sortOrder
-var ListBuildsInput_nextToken = &sListBuildsInput_nextToken
-
-var ListBuildsOutput = &sListBuildsOutput
-var ListBuildsOutput_ids = &sListBuildsOutput_ids
-var ListBuildsOutput_nextToken = &sListBuildsOutput_nextToken
-
-var ListCommandExecutionsForSandboxInput = &sListCommandExecutionsForSandboxInput
-var ListCommandExecutionsForSandboxInput_sandboxId = &sListCommandExecutionsForSandboxInput_sandboxId
-var ListCommandExecutionsForSandboxInput_maxResults = &sListCommandExecutionsForSandboxInput_maxResults
-var ListCommandExecutionsForSandboxInput_sortOrder = &sListCommandExecutionsForSandboxInput_sortOrder
-var ListCommandExecutionsForSandboxInput_nextToken = &sListCommandExecutionsForSandboxInput_nextToken
-
-var ListCommandExecutionsForSandboxOutput = &sListCommandExecutionsForSandboxOutput
-var ListCommandExecutionsForSandboxOutput_commandExecutions = &sListCommandExecutionsForSandboxOutput_commandExecutions
-var ListCommandExecutionsForSandboxOutput_nextToken = &sListCommandExecutionsForSandboxOutput_nextToken
-
-var ListCuratedEnvironmentImagesInput = &sListCuratedEnvironmentImagesInput
-
-var ListCuratedEnvironmentImagesOutput = &sListCuratedEnvironmentImagesOutput
-var ListCuratedEnvironmentImagesOutput_platforms = &sListCuratedEnvironmentImagesOutput_platforms
-
-var ListFleetsInput = &sListFleetsInput
-var ListFleetsInput_nextToken = &sListFleetsInput_nextToken
-var ListFleetsInput_maxResults = &sListFleetsInput_maxResults
-var ListFleetsInput_sortOrder = &sListFleetsInput_sortOrder
-var ListFleetsInput_sortBy = &sListFleetsInput_sortBy
-
-var ListFleetsOutput = &sListFleetsOutput
-var ListFleetsOutput_nextToken = &sListFleetsOutput_nextToken
-var ListFleetsOutput_fleets = &sListFleetsOutput_fleets
-
-var ListProjectsInput = &sListProjectsInput
-var ListProjectsInput_sortBy = &sListProjectsInput_sortBy
-var ListProjectsInput_sortOrder = &sListProjectsInput_sortOrder
-var ListProjectsInput_nextToken = &sListProjectsInput_nextToken
-
-var ListProjectsOutput = &sListProjectsOutput
-var ListProjectsOutput_nextToken = &sListProjectsOutput_nextToken
-var ListProjectsOutput_projects = &sListProjectsOutput_projects
-
-var ListReportGroupsInput = &sListReportGroupsInput
-var ListReportGroupsInput_sortOrder = &sListReportGroupsInput_sortOrder
-var ListReportGroupsInput_sortBy = &sListReportGroupsInput_sortBy
-var ListReportGroupsInput_nextToken = &sListReportGroupsInput_nextToken
-var ListReportGroupsInput_maxResults = &sListReportGroupsInput_maxResults
-
-var ListReportGroupsOutput = &sListReportGroupsOutput
-var ListReportGroupsOutput_nextToken = &sListReportGroupsOutput_nextToken
-var ListReportGroupsOutput_reportGroups = &sListReportGroupsOutput_reportGroups
-
-var ListReportsForReportGroupInput = &sListReportsForReportGroupInput
-var ListReportsForReportGroupInput_reportGroupArn = &sListReportsForReportGroupInput_reportGroupArn
-var ListReportsForReportGroupInput_nextToken = &sListReportsForReportGroupInput_nextToken
-var ListReportsForReportGroupInput_sortOrder = &sListReportsForReportGroupInput_sortOrder
-var ListReportsForReportGroupInput_maxResults = &sListReportsForReportGroupInput_maxResults
-var ListReportsForReportGroupInput_filter = &sListReportsForReportGroupInput_filter
-
-var ListReportsForReportGroupOutput = &sListReportsForReportGroupOutput
-var ListReportsForReportGroupOutput_nextToken = &sListReportsForReportGroupOutput_nextToken
-var ListReportsForReportGroupOutput_reports = &sListReportsForReportGroupOutput_reports
-
-var ListReportsInput = &sListReportsInput
-var ListReportsInput_sortOrder = &sListReportsInput_sortOrder
-var ListReportsInput_nextToken = &sListReportsInput_nextToken
-var ListReportsInput_maxResults = &sListReportsInput_maxResults
-var ListReportsInput_filter = &sListReportsInput_filter
-
-var ListReportsOutput = &sListReportsOutput
-var ListReportsOutput_nextToken = &sListReportsOutput_nextToken
-var ListReportsOutput_reports = &sListReportsOutput_reports
-
-var ListSandboxesForProjectInput = &sListSandboxesForProjectInput
-var ListSandboxesForProjectInput_projectName = &sListSandboxesForProjectInput_projectName
-var ListSandboxesForProjectInput_maxResults = &sListSandboxesForProjectInput_maxResults
-var ListSandboxesForProjectInput_sortOrder = &sListSandboxesForProjectInput_sortOrder
-var ListSandboxesForProjectInput_nextToken = &sListSandboxesForProjectInput_nextToken
-
-var ListSandboxesForProjectOutput = &sListSandboxesForProjectOutput
-var ListSandboxesForProjectOutput_ids = &sListSandboxesForProjectOutput_ids
-var ListSandboxesForProjectOutput_nextToken = &sListSandboxesForProjectOutput_nextToken
-
-var ListSandboxesInput = &sListSandboxesInput
-var ListSandboxesInput_maxResults = &sListSandboxesInput_maxResults
-var ListSandboxesInput_sortOrder = &sListSandboxesInput_sortOrder
-var ListSandboxesInput_nextToken = &sListSandboxesInput_nextToken
-
-var ListSandboxesOutput = &sListSandboxesOutput
-var ListSandboxesOutput_ids = &sListSandboxesOutput_ids
-var ListSandboxesOutput_nextToken = &sListSandboxesOutput_nextToken
-
-var ListSharedProjectsInput = &sListSharedProjectsInput
-var ListSharedProjectsInput_sortBy = &sListSharedProjectsInput_sortBy
-var ListSharedProjectsInput_sortOrder = &sListSharedProjectsInput_sortOrder
-var ListSharedProjectsInput_maxResults = &sListSharedProjectsInput_maxResults
-var ListSharedProjectsInput_nextToken = &sListSharedProjectsInput_nextToken
-
-var ListSharedProjectsOutput = &sListSharedProjectsOutput
-var ListSharedProjectsOutput_nextToken = &sListSharedProjectsOutput_nextToken
-var ListSharedProjectsOutput_projects = &sListSharedProjectsOutput_projects
-
-var ListSharedReportGroupsInput = &sListSharedReportGroupsInput
-var ListSharedReportGroupsInput_sortOrder = &sListSharedReportGroupsInput_sortOrder
-var ListSharedReportGroupsInput_sortBy = &sListSharedReportGroupsInput_sortBy
-var ListSharedReportGroupsInput_nextToken = &sListSharedReportGroupsInput_nextToken
-var ListSharedReportGroupsInput_maxResults = &sListSharedReportGroupsInput_maxResults
-
-var ListSharedReportGroupsOutput = &sListSharedReportGroupsOutput
-var ListSharedReportGroupsOutput_nextToken = &sListSharedReportGroupsOutput_nextToken
-var ListSharedReportGroupsOutput_reportGroups = &sListSharedReportGroupsOutput_reportGroups
-
-var ListSourceCredentialsInput = &sListSourceCredentialsInput
-
-var ListSourceCredentialsOutput = &sListSourceCredentialsOutput
-var ListSourceCredentialsOutput_sourceCredentialsInfos = &sListSourceCredentialsOutput_sourceCredentialsInfos
-
-var PutResourcePolicyInput = &sPutResourcePolicyInput
-var PutResourcePolicyInput_policy = &sPutResourcePolicyInput_policy
-var PutResourcePolicyInput_resourceArn = &sPutResourcePolicyInput_resourceArn
-
-var PutResourcePolicyOutput = &sPutResourcePolicyOutput
-var PutResourcePolicyOutput_resourceArn = &sPutResourcePolicyOutput_resourceArn
-
-var RetryBuildBatchInput = &sRetryBuildBatchInput
-var RetryBuildBatchInput_id = &sRetryBuildBatchInput_id
-var RetryBuildBatchInput_idempotencyToken = &sRetryBuildBatchInput_idempotencyToken
-var RetryBuildBatchInput_retryType = &sRetryBuildBatchInput_retryType
-
-var RetryBuildBatchOutput = &sRetryBuildBatchOutput
-var RetryBuildBatchOutput_buildBatch = &sRetryBuildBatchOutput_buildBatch
-
-var RetryBuildInput = &sRetryBuildInput
-var RetryBuildInput_id = &sRetryBuildInput_id
-var RetryBuildInput_idempotencyToken = &sRetryBuildInput_idempotencyToken
-
-var RetryBuildOutput = &sRetryBuildOutput
-var RetryBuildOutput_build = &sRetryBuildOutput_build
-
-var StartBuildBatchInput = &sStartBuildBatchInput
-var StartBuildBatchInput_projectName = &sStartBuildBatchInput_projectName
-var StartBuildBatchInput_secondarySourcesOverride = &sStartBuildBatchInput_secondarySourcesOverride
-var StartBuildBatchInput_secondarySourcesVersionOverride = &sStartBuildBatchInput_secondarySourcesVersionOverride
-var StartBuildBatchInput_sourceVersion = &sStartBuildBatchInput_sourceVersion
-var StartBuildBatchInput_artifactsOverride = &sStartBuildBatchInput_artifactsOverride
-var StartBuildBatchInput_secondaryArtifactsOverride = &sStartBuildBatchInput_secondaryArtifactsOverride
-var StartBuildBatchInput_environmentVariablesOverride = &sStartBuildBatchInput_environmentVariablesOverride
-var StartBuildBatchInput_sourceTypeOverride = &sStartBuildBatchInput_sourceTypeOverride
-var StartBuildBatchInput_sourceLocationOverride = &sStartBuildBatchInput_sourceLocationOverride
-var StartBuildBatchInput_sourceAuthOverride = &sStartBuildBatchInput_sourceAuthOverride
-var StartBuildBatchInput_gitCloneDepthOverride = &sStartBuildBatchInput_gitCloneDepthOverride
-var StartBuildBatchInput_gitSubmodulesConfigOverride = &sStartBuildBatchInput_gitSubmodulesConfigOverride
-var StartBuildBatchInput_buildspecOverride = &sStartBuildBatchInput_buildspecOverride
-var StartBuildBatchInput_insecureSslOverride = &sStartBuildBatchInput_insecureSslOverride
-var StartBuildBatchInput_reportBuildBatchStatusOverride = &sStartBuildBatchInput_reportBuildBatchStatusOverride
-var StartBuildBatchInput_environmentTypeOverride = &sStartBuildBatchInput_environmentTypeOverride
-var StartBuildBatchInput_imageOverride = &sStartBuildBatchInput_imageOverride
-var StartBuildBatchInput_computeTypeOverride = &sStartBuildBatchInput_computeTypeOverride
-var StartBuildBatchInput_certificateOverride = &sStartBuildBatchInput_certificateOverride
-var StartBuildBatchInput_cacheOverride = &sStartBuildBatchInput_cacheOverride
-var StartBuildBatchInput_serviceRoleOverride = &sStartBuildBatchInput_serviceRoleOverride
-var StartBuildBatchInput_privilegedModeOverride = &sStartBuildBatchInput_privilegedModeOverride
-var StartBuildBatchInput_buildTimeoutInMinutesOverride = &sStartBuildBatchInput_buildTimeoutInMinutesOverride
-var StartBuildBatchInput_queuedTimeoutInMinutesOverride = &sStartBuildBatchInput_queuedTimeoutInMinutesOverride
-var StartBuildBatchInput_encryptionKeyOverride = &sStartBuildBatchInput_encryptionKeyOverride
-var StartBuildBatchInput_idempotencyToken = &sStartBuildBatchInput_idempotencyToken
-var StartBuildBatchInput_logsConfigOverride = &sStartBuildBatchInput_logsConfigOverride
-var StartBuildBatchInput_registryCredentialOverride = &sStartBuildBatchInput_registryCredentialOverride
-var StartBuildBatchInput_imagePullCredentialsTypeOverride = &sStartBuildBatchInput_imagePullCredentialsTypeOverride
-var StartBuildBatchInput_buildBatchConfigOverride = &sStartBuildBatchInput_buildBatchConfigOverride
-var StartBuildBatchInput_debugSessionEnabled = &sStartBuildBatchInput_debugSessionEnabled
-
-var StartBuildBatchOutput = &sStartBuildBatchOutput
-var StartBuildBatchOutput_buildBatch = &sStartBuildBatchOutput_buildBatch
-
-var StartBuildInput = &sStartBuildInput
-var StartBuildInput_projectName = &sStartBuildInput_projectName
-var StartBuildInput_secondarySourcesOverride = &sStartBuildInput_secondarySourcesOverride
-var StartBuildInput_secondarySourcesVersionOverride = &sStartBuildInput_secondarySourcesVersionOverride
-var StartBuildInput_sourceVersion = &sStartBuildInput_sourceVersion
-var StartBuildInput_artifactsOverride = &sStartBuildInput_artifactsOverride
-var StartBuildInput_secondaryArtifactsOverride = &sStartBuildInput_secondaryArtifactsOverride
-var StartBuildInput_environmentVariablesOverride = &sStartBuildInput_environmentVariablesOverride
-var StartBuildInput_sourceTypeOverride = &sStartBuildInput_sourceTypeOverride
-var StartBuildInput_sourceLocationOverride = &sStartBuildInput_sourceLocationOverride
-var StartBuildInput_sourceAuthOverride = &sStartBuildInput_sourceAuthOverride
-var StartBuildInput_gitCloneDepthOverride = &sStartBuildInput_gitCloneDepthOverride
-var StartBuildInput_gitSubmodulesConfigOverride = &sStartBuildInput_gitSubmodulesConfigOverride
-var StartBuildInput_buildspecOverride = &sStartBuildInput_buildspecOverride
-var StartBuildInput_insecureSslOverride = &sStartBuildInput_insecureSslOverride
-var StartBuildInput_reportBuildStatusOverride = &sStartBuildInput_reportBuildStatusOverride
-var StartBuildInput_buildStatusConfigOverride = &sStartBuildInput_buildStatusConfigOverride
-var StartBuildInput_environmentTypeOverride = &sStartBuildInput_environmentTypeOverride
-var StartBuildInput_imageOverride = &sStartBuildInput_imageOverride
-var StartBuildInput_computeTypeOverride = &sStartBuildInput_computeTypeOverride
-var StartBuildInput_certificateOverride = &sStartBuildInput_certificateOverride
-var StartBuildInput_cacheOverride = &sStartBuildInput_cacheOverride
-var StartBuildInput_serviceRoleOverride = &sStartBuildInput_serviceRoleOverride
-var StartBuildInput_privilegedModeOverride = &sStartBuildInput_privilegedModeOverride
-var StartBuildInput_timeoutInMinutesOverride = &sStartBuildInput_timeoutInMinutesOverride
-var StartBuildInput_queuedTimeoutInMinutesOverride = &sStartBuildInput_queuedTimeoutInMinutesOverride
-var StartBuildInput_encryptionKeyOverride = &sStartBuildInput_encryptionKeyOverride
-var StartBuildInput_idempotencyToken = &sStartBuildInput_idempotencyToken
-var StartBuildInput_logsConfigOverride = &sStartBuildInput_logsConfigOverride
-var StartBuildInput_registryCredentialOverride = &sStartBuildInput_registryCredentialOverride
-var StartBuildInput_imagePullCredentialsTypeOverride = &sStartBuildInput_imagePullCredentialsTypeOverride
-var StartBuildInput_debugSessionEnabled = &sStartBuildInput_debugSessionEnabled
-var StartBuildInput_fleetOverride = &sStartBuildInput_fleetOverride
-var StartBuildInput_autoRetryLimitOverride = &sStartBuildInput_autoRetryLimitOverride
-var StartBuildInput_hostKernelOverride = &sStartBuildInput_hostKernelOverride
-
-var StartBuildOutput = &sStartBuildOutput
-var StartBuildOutput_build = &sStartBuildOutput_build
-
-var StartCommandExecutionInput = &sStartCommandExecutionInput
-var StartCommandExecutionInput_sandboxId = &sStartCommandExecutionInput_sandboxId
-var StartCommandExecutionInput_command = &sStartCommandExecutionInput_command
-var StartCommandExecutionInput_type = &sStartCommandExecutionInput_type
-
-var StartCommandExecutionOutput = &sStartCommandExecutionOutput
-var StartCommandExecutionOutput_commandExecution = &sStartCommandExecutionOutput_commandExecution
-
-var StartSandboxConnectionInput = &sStartSandboxConnectionInput
-var StartSandboxConnectionInput_sandboxId = &sStartSandboxConnectionInput_sandboxId
-
-var StartSandboxConnectionOutput = &sStartSandboxConnectionOutput
-var StartSandboxConnectionOutput_ssmSession = &sStartSandboxConnectionOutput_ssmSession
-
-var StartSandboxInput = &sStartSandboxInput
-var StartSandboxInput_projectName = &sStartSandboxInput_projectName
-var StartSandboxInput_idempotencyToken = &sStartSandboxInput_idempotencyToken
-
-var StartSandboxOutput = &sStartSandboxOutput
-var StartSandboxOutput_sandbox = &sStartSandboxOutput_sandbox
-
-var StopBuildBatchInput = &sStopBuildBatchInput
-var StopBuildBatchInput_id = &sStopBuildBatchInput_id
-
-var StopBuildBatchOutput = &sStopBuildBatchOutput
-var StopBuildBatchOutput_buildBatch = &sStopBuildBatchOutput_buildBatch
-
-var StopBuildInput = &sStopBuildInput
-var StopBuildInput_id = &sStopBuildInput_id
-
-var StopBuildOutput = &sStopBuildOutput
-var StopBuildOutput_build = &sStopBuildOutput_build
-
-var StopSandboxInput = &sStopSandboxInput
-var StopSandboxInput_id = &sStopSandboxInput_id
-
-var StopSandboxOutput = &sStopSandboxOutput
-var StopSandboxOutput_sandbox = &sStopSandboxOutput_sandbox
-
-var UpdateFleetInput = &sUpdateFleetInput
-var UpdateFleetInput_arn = &sUpdateFleetInput_arn
-var UpdateFleetInput_baseCapacity = &sUpdateFleetInput_baseCapacity
-var UpdateFleetInput_environmentType = &sUpdateFleetInput_environmentType
-var UpdateFleetInput_computeType = &sUpdateFleetInput_computeType
-var UpdateFleetInput_computeConfiguration = &sUpdateFleetInput_computeConfiguration
-var UpdateFleetInput_scalingConfiguration = &sUpdateFleetInput_scalingConfiguration
-var UpdateFleetInput_overflowBehavior = &sUpdateFleetInput_overflowBehavior
-var UpdateFleetInput_vpcConfig = &sUpdateFleetInput_vpcConfig
-var UpdateFleetInput_proxyConfiguration = &sUpdateFleetInput_proxyConfiguration
-var UpdateFleetInput_imageId = &sUpdateFleetInput_imageId
-var UpdateFleetInput_fleetServiceRole = &sUpdateFleetInput_fleetServiceRole
-var UpdateFleetInput_tags = &sUpdateFleetInput_tags
-
-var UpdateFleetOutput = &sUpdateFleetOutput
-var UpdateFleetOutput_fleet = &sUpdateFleetOutput_fleet
-
-var UpdateProjectInput = &sUpdateProjectInput
-var UpdateProjectInput_name = &sUpdateProjectInput_name
-var UpdateProjectInput_description = &sUpdateProjectInput_description
-var UpdateProjectInput_source = &sUpdateProjectInput_source
-var UpdateProjectInput_secondarySources = &sUpdateProjectInput_secondarySources
-var UpdateProjectInput_sourceVersion = &sUpdateProjectInput_sourceVersion
-var UpdateProjectInput_secondarySourceVersions = &sUpdateProjectInput_secondarySourceVersions
-var UpdateProjectInput_artifacts = &sUpdateProjectInput_artifacts
-var UpdateProjectInput_secondaryArtifacts = &sUpdateProjectInput_secondaryArtifacts
-var UpdateProjectInput_cache = &sUpdateProjectInput_cache
-var UpdateProjectInput_environment = &sUpdateProjectInput_environment
-var UpdateProjectInput_serviceRole = &sUpdateProjectInput_serviceRole
-var UpdateProjectInput_timeoutInMinutes = &sUpdateProjectInput_timeoutInMinutes
-var UpdateProjectInput_queuedTimeoutInMinutes = &sUpdateProjectInput_queuedTimeoutInMinutes
-var UpdateProjectInput_encryptionKey = &sUpdateProjectInput_encryptionKey
-var UpdateProjectInput_tags = &sUpdateProjectInput_tags
-var UpdateProjectInput_vpcConfig = &sUpdateProjectInput_vpcConfig
-var UpdateProjectInput_badgeEnabled = &sUpdateProjectInput_badgeEnabled
-var UpdateProjectInput_logsConfig = &sUpdateProjectInput_logsConfig
-var UpdateProjectInput_fileSystemLocations = &sUpdateProjectInput_fileSystemLocations
-var UpdateProjectInput_buildBatchConfig = &sUpdateProjectInput_buildBatchConfig
-var UpdateProjectInput_concurrentBuildLimit = &sUpdateProjectInput_concurrentBuildLimit
-var UpdateProjectInput_autoRetryLimit = &sUpdateProjectInput_autoRetryLimit
-
-var UpdateProjectOutput = &sUpdateProjectOutput
-var UpdateProjectOutput_project = &sUpdateProjectOutput_project
-
-var UpdateProjectVisibilityInput = &sUpdateProjectVisibilityInput
-var UpdateProjectVisibilityInput_projectArn = &sUpdateProjectVisibilityInput_projectArn
-var UpdateProjectVisibilityInput_projectVisibility = &sUpdateProjectVisibilityInput_projectVisibility
-var UpdateProjectVisibilityInput_resourceAccessRole = &sUpdateProjectVisibilityInput_resourceAccessRole
-
-var UpdateProjectVisibilityOutput = &sUpdateProjectVisibilityOutput
-var UpdateProjectVisibilityOutput_projectArn = &sUpdateProjectVisibilityOutput_projectArn
-var UpdateProjectVisibilityOutput_publicProjectAlias = &sUpdateProjectVisibilityOutput_publicProjectAlias
-var UpdateProjectVisibilityOutput_projectVisibility = &sUpdateProjectVisibilityOutput_projectVisibility
-
-var UpdateReportGroupInput = &sUpdateReportGroupInput
-var UpdateReportGroupInput_arn = &sUpdateReportGroupInput_arn
-var UpdateReportGroupInput_exportConfig = &sUpdateReportGroupInput_exportConfig
-var UpdateReportGroupInput_tags = &sUpdateReportGroupInput_tags
-
-var UpdateReportGroupOutput = &sUpdateReportGroupOutput
-var UpdateReportGroupOutput_reportGroup = &sUpdateReportGroupOutput_reportGroup
-
-var UpdateWebhookInput = &sUpdateWebhookInput
-var UpdateWebhookInput_projectName = &sUpdateWebhookInput_projectName
-var UpdateWebhookInput_branchFilter = &sUpdateWebhookInput_branchFilter
-var UpdateWebhookInput_rotateSecret = &sUpdateWebhookInput_rotateSecret
-var UpdateWebhookInput_filterGroups = &sUpdateWebhookInput_filterGroups
-var UpdateWebhookInput_buildType = &sUpdateWebhookInput_buildType
-var UpdateWebhookInput_pullRequestBuildPolicy = &sUpdateWebhookInput_pullRequestBuildPolicy
-
-var UpdateWebhookOutput = &sUpdateWebhookOutput
-var UpdateWebhookOutput_webhook = &sUpdateWebhookOutput_webhook
-
-var CodeBuild_20161006 = &smithy.ServiceSchema{Schema: &s_CodeBuild_20161006, Version: "2016-10-06"}
+var sqKDZ = s(&iqKDZ, nil, nil, kO, &eqKDZ)
+var sB2m2 = s(&iB2m2, nil, nil, kO, &eB2m2)
+var sWCVY = s(&iWCVY, nil, nil, kO, &eWCVY)
+var s4892 = s(&i4892, nil, nil, kO, &e4892)
+var sMiuG = s(&iMiuG, nil, nil, kO, &eMiuG)
+var sornw = s(&iornw, nil, nil, kO, &eornw)
+var s1saW = s(&i1saW, nil, nil, kO, &e1saW)
+var sTe6r = s(&iTe6r, nil, nil, kO, &eTe6r)
+var sNLb2 = s(&iNLb2, nil, nil, kO, &eNLb2)
+var sFrOj = s(&iFrOj, nil, nil, kO, &eFrOj)
+var sc0Tj = s(&ic0Tj, nil, nil, kO, &ec0Tj)
+var sAX8r = s(&iAX8r, nil, nil, kO, &eAX8r)
+var stKkP = s(&itKkP, nil, nil, kO, &etKkP)
+var s4Cp7 = s(&i4Cp7, nil, nil, kO, &e4Cp7)
+var sGvjJ = s(&iGvjJ, nil, nil, kO, &eGvjJ)
+var sMyUI = s(&iMyUI, nil, nil, kO, &eMyUI)
+var sugL1 = s(&iugL1, nil, nil, kO, &eugL1)
+var sZFTk = s(&iZFTk, nil, nil, kO, &eZFTk)
+var s3kzo = s(&i3kzo, nil, nil, kO, &e3kzo)
+var sdxfg = s(&idxfg, nil, nil, kO, &edxfg)
+var sVzUv = s(&iVzUv, nil, nil, kO, &eVzUv)
+var sRAEi = s(&iRAEi, nil, nil, kO, &eRAEi)
+var s4puB = s(&i4puB, nil, nil, kO, &e4puB)
+var sWPz4 = s(&iWPz4, nil, nil, kO, &eWPz4)
+var sbnaL = s(&ibnaL, nil, nil, kO, &ebnaL)
+var sSqqQ = s(&iSqqQ, nil, nil, kO, &eSqqQ)
+var sH6h6 = s(&iH6h6, nil, nil, kO, &eH6h6)
+var s5GeU = s(&i5GeU, nil, nil, kO, &e5GeU)
+var srKk8 = s(&irKk8, nil, nil, kO, &erKk8)
+var s3tqe = s(&i3tqe, nil, nil, kO, &e3tqe)
+var sJXuE = s(&iJXuE, nil, nil, kO, &eJXuE)
+var sUh20 = s(&iUh20, nil, nil, kO, &eUh20)
+var sYrs6 = s(&iYrs6, nil, nil, kO, &eYrs6)
+var sJAa1 = s(&iJAa1, nil, nil, kO, &eJAa1)
+var s0zve = s(&i0zve, nil, nil, kO, &e0zve)
+var sedso = s(&iedso, nil, nil, kO, &eedso)
+var sUwSn = s(&iUwSn, nil, nil, kO, &eUwSn)
+var sG0jc = s(&iG0jc, nil, nil, kO, &eG0jc)
+var sdd3F = s(&idd3F, nil, nil, kO, &edd3F)
+var s4EQZ = s(&i4EQZ, nil, nil, kO, &e4EQZ)
+var spATh = s(&ipATh, nil, nil, kO, &epATh)
+var s0JvC = s(&i0JvC, nil, nil, kO, &e0JvC)
+var sjEot = s(&ijEot, nil, nil, kO, &ejEot)
+var soTjO = s(&ioTjO, nil, nil, kO, &eoTjO)
+var sUxkW = s(&iUxkW, nil, nil, kO, &eUxkW)
+var s0nS7 = s(&i0nS7, nil, nil, kO, &e0nS7)
+var sqWHj = s(&iqWHj, nil, nil, kO, &eqWHj)
+var sa1eP = s(&ia1eP, nil, nil, kO, &ea1eP)
+var svdSy = s(&ivdSy, nil, nil, kO, &evdSy)
+var sMkUr = s(&iMkUr, nil, nil, kO, &eMkUr)
+var sjRcP = s(&ijRcP, nil, nil, kO, &ejRcP)
+var sSuWc = s(&iSuWc, nil, nil, kO, &eSuWc)
+var soOUP = s(&ioOUP, nil, nil, kO, &eoOUP)
+var sYu9v = s(&iYu9v, nil, nil, kO, &eYu9v)
+var sxUwW = s(&ixUwW, nil, nil, kO, &exUwW)
+var sXfB7 = s(&iXfB7, nil, nil, kO, &eXfB7)
+var sPeJq = s(&iPeJq, nil, nil, kO, &ePeJq)
+var s4xF3 = s(&i4xF3, nil, nil, kO, &e4xF3)
+var s5DCM = s(&i5DCM, nil, nil, kO, &e5DCM)
+var sG6eC = s(&iG6eC, nil, nil, kV, &eG6eC)
+var sgqCM = s(&igqCM, &mgqCM, &t1, kT, &egqCM)
+var s1jFs = f("message", &iLdlk, nil, nil, ks, &e1jFs)
+var s2gUR = s(&i2gUR, &m2gUR, &t1, kT, &e2gUR)
+var sON58 = f("message", &iLdlk, nil, nil, ks, &eON58)
+var svObT = s(&ivObT, &mvObT, nil, ke, &evObT)
+var smElg = f("NONE", &pUnit, nil, nil, kT, &emElg)
+var sCD5f = f("BUILD_ID", &pUnit, nil, nil, kT, &eCD5f)
+var sOYm1 = s(&iOYm1, &mOYm1, nil, ke, &eOYm1)
+var sqJBI = f("NONE", &pUnit, nil, nil, kT, &eqJBI)
+var s70f9 = f("ZIP", &pUnit, nil, nil, kT, &e70f9)
+var sZ6au = s(&iZ6au, &mZ6au, nil, ke, &eZ6au)
+var sf5tz = f("CODEPIPELINE", &pUnit, nil, nil, kT, &ef5tz)
+var sy4bP = f("S3", &pUnit, nil, nil, kT, &ey4bP)
+var s3gpk = f("NO_ARTIFACTS", &pUnit, nil, nil, kT, &e3gpk)
+var soJTG = s(&ioJTG, &moJTG, nil, ke, &eoJTG)
+var sc7VJ = f("OAUTH", &pUnit, nil, nil, kT, &ec7VJ)
+var sldxi = f("BASIC_AUTH", &pUnit, nil, nil, kT, &eldxi)
+var sXQyp = f("PERSONAL_ACCESS_TOKEN", &pUnit, nil, nil, kT, &eXQyp)
+var sZdjL = f("CODECONNECTIONS", &pUnit, nil, nil, kT, &eZdjL)
+var sP04g = f("SECRETS_MANAGER", &pUnit, nil, nil, kT, &eP04g)
+var sDIVG = s(&iDIVG, &mDIVG, nil, kT, &eDIVG)
+var sXBpy = f("autoRetryLimit", &iN64G, nil, nil, ki, &eXBpy)
+var skwYC = f("autoRetryNumber", &iN64G, nil, nil, ki, &ekwYC)
+var sOSWM = f("nextAutoRetry", &iLdlk, nil, nil, ks, &eOSWM)
+var sZLIi = f("previousAutoRetry", &iLdlk, nil, nil, ks, &eZLIi)
+var slfH6 = s(&ilfH6, &mlfH6, nil, ke, &elfH6)
+var sS7zE = f("REPORT_INDIVIDUAL_BUILDS", &pUnit, nil, nil, kT, &eS7zE)
+var sgszp = f("REPORT_AGGREGATED_BATCH", &pUnit, nil, nil, kT, &egszp)
+var sk7BQ = s(&ik7BQ, &mk7BQ, nil, kT, &ek7BQ)
+var sCscl = f("maximumBuildsAllowed", &iN64G, nil, nil, ki, &eCscl)
+var sXEQF = f("computeTypesAllowed", &i06OZ, &m06OZ, nil, kL, &eXEQF)
+var ssO7e = f("fleetsAllowed", &iMhbo, &mMhbo, nil, kL, &esO7e)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sEGeW = s(&iEGeW, &mEGeW, nil, ke, &eEGeW)
+var sjdgI = f("NONE", &pUnit, nil, nil, kT, &ejdgI)
+var sHQbc = f("READ_ONLY", &pUnit, nil, nil, kT, &eHQbc)
+var sQh47 = f("FULL", &pUnit, nil, nil, kT, &eQh47)
+var s85oR = s(&i85oR, &m85oR, nil, kT, &e85oR)
+var sX0c1 = f("id", &i5PaG, nil, nil, ks, &eX0c1)
+var s3IdD = f("arn", &i5PaG, nil, nil, ks, &e3IdD)
+var sMwwx = f("buildNumber", &iLFI4, nil, nil, kl, &eMwwx)
+var snT80 = f("startTime", &inIVj, nil, nil, kt, &enT80)
+var swmkP = f("endTime", &inIVj, nil, nil, kt, &ewmkP)
+var srwyQ = f("currentPhase", &iLdlk, nil, nil, ks, &erwyQ)
+var sooi9 = f("buildStatus", &iDStX, &mDStX, nil, ke, &eooi9)
+var sFYWz = f("sourceVersion", &i5PaG, nil, nil, ks, &eFYWz)
+var syhsr = f("resolvedSourceVersion", &i5PaG, nil, nil, ks, &eyhsr)
+var s4aSp = f("projectName", &i5PaG, nil, nil, ks, &e4aSp)
+var sFuV9 = f("phases", &iIhg9, &mIhg9, nil, kL, &eFuV9)
+var stxdO = f("source", &ic09n, &mc09n, nil, kT, &etxdO)
+var snrgV = f("secondarySources", &i2QcF, &m2QcF, nil, kL, &enrgV)
+var sSTeX = f("secondarySourceVersions", &ixFcL, &mxFcL, nil, kL, &eSTeX)
+var sm0zu = f("artifacts", &iev2F, &mev2F, nil, kT, &em0zu)
+var sDh0D = f("secondaryArtifacts", &ihuAb, &mhuAb, nil, kL, &eDh0D)
+var sxQTZ = f("cache", &iFYzq, &mFYzq, nil, kT, &exQTZ)
+var swBbR = f("environment", &i1xbm, &m1xbm, nil, kT, &ewBbR)
+var s4lee = f("serviceRole", &i5PaG, nil, nil, ks, &e4lee)
+var sNROl = f("logs", &ifALq, &mfALq, nil, kT, &eNROl)
+var s4bv9 = f("timeoutInMinutes", &iN64G, nil, nil, ki, &e4bv9)
+var sO4in = f("queuedTimeoutInMinutes", &iN64G, nil, nil, ki, &eO4in)
+var seWIg = f("buildComplete", &iQ92R, nil, nil, kz, &eeWIg)
+var sQAdP = f("initiator", &iLdlk, nil, nil, ks, &eQAdP)
+var sUfLS = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &eUfLS)
+var spJ88 = f("networkInterface", &ii8co, &mi8co, nil, kT, &epJ88)
+var sqKdL = f("encryptionKey", &i5PaG, nil, nil, ks, &eqKdL)
+var sqVZf = f("exportedEnvironmentVariables", &iOUEu, &mOUEu, nil, kL, &eqVZf)
+var sRv0u = f("reportArns", &i7iFx, &m7iFx, nil, kL, &eRv0u)
+var sfRP4 = f("fileSystemLocations", &ieXGc, &meXGc, nil, kL, &efRP4)
+var s3oGz = f("debugSession", &iocFq, &mocFq, nil, kT, &e3oGz)
+var s7Jyu = f("buildBatchArn", &iLdlk, nil, nil, ks, &e7Jyu)
+var siW8K = f("autoRetryConfig", &iDIVG, &mDIVG, nil, kT, &eiW8K)
+var sev2F = s(&iev2F, &mev2F, nil, kT, &eev2F)
+var sgWFx = f("location", &iLdlk, nil, nil, ks, &egWFx)
+var sOjBI = f("sha256sum", &iLdlk, nil, nil, ks, &eOjBI)
+var sOiaD = f("md5sum", &iLdlk, nil, nil, ks, &eOiaD)
+var se4IL = f("overrideArtifactName", &ig9va, nil, nil, kz, &ee4IL)
+var skoOs = f("encryptionDisabled", &ig9va, nil, nil, kz, &ekoOs)
+var sFCBo = f("artifactIdentifier", &iLdlk, nil, nil, ks, &eFCBo)
+var s4LCN = f("bucketOwnerAccess", &iEGeW, &mEGeW, nil, ke, &e4LCN)
+var shuAb = s(&ihuAb, &mhuAb, nil, kL, &ehuAb)
+var s1AkB = f("member", &iev2F, &mev2F, nil, kT, &e1AkB)
+var selPN = s(&ielPN, &melPN, nil, kT, &eelPN)
+var syBBo = f("id", &i5PaG, nil, nil, ks, &eyBBo)
+var s0Aar = f("arn", &i5PaG, nil, nil, ks, &e0Aar)
+var sp9zD = f("startTime", &inIVj, nil, nil, kt, &ep9zD)
+var s5TEq = f("endTime", &inIVj, nil, nil, kt, &e5TEq)
+var sfGyu = f("currentPhase", &iLdlk, nil, nil, ks, &efGyu)
+var sQS4N = f("buildBatchStatus", &iDStX, &mDStX, nil, ke, &eQS4N)
+var sRhKD = f("sourceVersion", &i5PaG, nil, nil, ks, &eRhKD)
+var sQN0L = f("resolvedSourceVersion", &i5PaG, nil, nil, ks, &eQN0L)
+var sdDfK = f("projectName", &i5PaG, nil, nil, ks, &edDfK)
+var sR30h = f("phases", &iOOaR, &mOOaR, nil, kL, &eR30h)
+var s681S = f("source", &ic09n, &mc09n, nil, kT, &e681S)
+var sWaFP = f("secondarySources", &i2QcF, &m2QcF, nil, kL, &eWaFP)
+var sDnIG = f("secondarySourceVersions", &ixFcL, &mxFcL, nil, kL, &eDnIG)
+var sOqqE = f("artifacts", &iev2F, &mev2F, nil, kT, &eOqqE)
+var sMl4L = f("secondaryArtifacts", &ihuAb, &mhuAb, nil, kL, &eMl4L)
+var sqGiy = f("cache", &iFYzq, &mFYzq, nil, kT, &eqGiy)
+var sAdxZ = f("environment", &i1xbm, &m1xbm, nil, kT, &eAdxZ)
+var sgkYM = f("serviceRole", &i5PaG, nil, nil, ks, &egkYM)
+var saPg4 = f("logConfig", &inVsf, &mnVsf, nil, kT, &eaPg4)
+var shcMo = f("buildTimeoutInMinutes", &iN64G, nil, nil, ki, &ehcMo)
+var sO8CC = f("queuedTimeoutInMinutes", &iN64G, nil, nil, ki, &eO8CC)
+var sd6MO = f("complete", &iQ92R, nil, nil, kz, &ed6MO)
+var sxKMb = f("initiator", &iLdlk, nil, nil, ks, &exKMb)
+var sW6KM = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &eW6KM)
+var sSZCI = f("encryptionKey", &i5PaG, nil, nil, ks, &eSZCI)
+var sGOvq = f("buildBatchNumber", &iLFI4, nil, nil, kl, &eGOvq)
+var seNyA = f("fileSystemLocations", &ieXGc, &meXGc, nil, kL, &eeNyA)
+var sxQao = f("buildBatchConfig", &ire0i, &mre0i, nil, kT, &exQao)
+var sq3x6 = f("buildGroups", &iAnwQ, &mAnwQ, nil, kL, &eq3x6)
+var sFK4S = f("debugSessionEnabled", &ig9va, nil, nil, kz, &eFK4S)
+var sCrJU = f("reportArns", &i7iFx, &m7iFx, nil, kL, &eCrJU)
+var sdS2l = s(&idS2l, &mdS2l, nil, kL, &edS2l)
+var s6t65 = f("member", &ielPN, &melPN, nil, kT, &e6t65)
+var s6Hn9 = s(&i6Hn9, &m6Hn9, nil, kT, &e6Hn9)
+var sxF4x = f("status", &iDStX, &mDStX, nil, ke, &exF4x)
+var sn76V = s(&in76V, &mn76V, nil, kL, &en76V)
+var s0Och = f("member", &i5PaG, nil, nil, ks, &e0Och)
+var sb52F = s(&ib52F, &mb52F, nil, kT, &eb52F)
+var s83NN = f("phaseType", &iiOTC, &miOTC, nil, ke, &e83NN)
+var sniHu = f("phaseStatus", &iDStX, &mDStX, nil, ke, &eniHu)
+var suYDR = f("startTime", &inIVj, nil, nil, kt, &euYDR)
+var sK2Bf = f("endTime", &inIVj, nil, nil, kt, &eK2Bf)
+var sBgnb = f("durationInSeconds", &iLFI4, nil, nil, kl, &eBgnb)
+var sVeej = f("contexts", &i25Hu, &m25Hu, nil, kL, &eVeej)
+var sOOaR = s(&iOOaR, &mOOaR, nil, kL, &eOOaR)
+var spXeM = f("member", &ib52F, &mb52F, nil, kT, &epXeM)
+var siOTC = s(&iiOTC, &miOTC, nil, ke, &eiOTC)
+var siydx = f("SUBMITTED", &pUnit, nil, nil, kT, &eiydx)
+var sWgVX = f("DOWNLOAD_BATCHSPEC", &pUnit, nil, nil, kT, &eWgVX)
+var sqDVi = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eqDVi)
+var smC4o = f("COMBINE_ARTIFACTS", &pUnit, nil, nil, kT, &emC4o)
+var sTSFK = f("SUCCEEDED", &pUnit, nil, nil, kT, &eTSFK)
+var si3GK = f("FAILED", &pUnit, nil, nil, kT, &ei3GK)
+var sDjI6 = f("STOPPED", &pUnit, nil, nil, kT, &eDjI6)
+var swel0 = s(&iwel0, &mwel0, nil, kT, &ewel0)
+var sgmqV = f("identifier", &iLdlk, nil, nil, ks, &egmqV)
+var s06DI = f("dependsOn", &im8bX, &mm8bX, nil, kL, &e06DI)
+var spLG1 = f("ignoreFailure", &iQ92R, nil, nil, kz, &epLG1)
+var sN9ES = f("currentBuildSummary", &iBDMn, &mBDMn, nil, kT, &eN9ES)
+var svkEs = f("priorBuildSummaryList", &ioXGZ, &moXGZ, nil, kL, &evkEs)
+var sAnwQ = s(&iAnwQ, &mAnwQ, nil, kL, &eAnwQ)
+var sxU91 = f("member", &iwel0, &mwel0, nil, kT, &exU91)
+var sIQKv = s(&iIQKv, &mIQKv, nil, kL, &eIQKv)
+var shZDz = f("member", &i5PaG, nil, nil, ks, &ehZDz)
+var szcE3 = s(&izcE3, &mzcE3, nil, kT, &ezcE3)
+var soPCd = f("id", &i5PaG, nil, nil, ks, &eoPCd)
+var sD3sX = f("statusCode", &iLdlk, nil, nil, ks, &eD3sX)
+var sE7qc = s(&iE7qc, &mE7qc, nil, kT, &eE7qc)
+var sGyDj = f("phaseType", &i8Be7, &m8Be7, nil, ke, &eGyDj)
+var s4C8x = f("phaseStatus", &iDStX, &mDStX, nil, ke, &e4C8x)
+var ss9IL = f("startTime", &inIVj, nil, nil, kt, &es9IL)
+var sXlZf = f("endTime", &inIVj, nil, nil, kt, &eXlZf)
+var sQLrL = f("durationInSeconds", &iLFI4, nil, nil, kl, &eQLrL)
+var sR7cx = f("contexts", &i25Hu, &m25Hu, nil, kL, &eR7cx)
+var sIhg9 = s(&iIhg9, &mIhg9, nil, kL, &eIhg9)
+var s0P6N = f("member", &iE7qc, &mE7qc, nil, kT, &e0P6N)
+var s8Be7 = s(&i8Be7, &m8Be7, nil, ke, &e8Be7)
+var skc9L = f("SUBMITTED", &pUnit, nil, nil, kT, &ekc9L)
+var sOWQT = f("QUEUED", &pUnit, nil, nil, kT, &eOWQT)
+var s8H5M = f("PROVISIONING", &pUnit, nil, nil, kT, &e8H5M)
+var sQkU9 = f("DOWNLOAD_SOURCE", &pUnit, nil, nil, kT, &eQkU9)
+var sUUC3 = f("INSTALL", &pUnit, nil, nil, kT, &eUUC3)
+var sYCPP = f("PRE_BUILD", &pUnit, nil, nil, kT, &eYCPP)
+var sb5DF = f("BUILD", &pUnit, nil, nil, kT, &eb5DF)
+var sjOV5 = f("POST_BUILD", &pUnit, nil, nil, kT, &ejOV5)
+var sAlzU = f("UPLOAD_ARTIFACTS", &pUnit, nil, nil, kT, &eAlzU)
+var s6cXV = f("FINALIZING", &pUnit, nil, nil, kT, &e6cXV)
+var sMEGu = f("COMPLETED", &pUnit, nil, nil, kT, &eMEGu)
+var s7iFx = s(&i7iFx, &m7iFx, nil, kL, &e7iFx)
+var s8Svg = f("member", &iLdlk, nil, nil, ks, &e8Svg)
+var s0zIW = s(&i0zIW, &m0zIW, nil, kL, &e0zIW)
+var s4zbU = f("member", &i85oR, &m85oR, nil, kT, &e4zbU)
+var sno4I = s(&ino4I, &mno4I, nil, kL, &eno4I)
+var sgUxK = f("member", &izcE3, &mzcE3, nil, kT, &egUxK)
+var sBmUs = s(&iBmUs, &mBmUs, nil, kT, &eBmUs)
+var s41qM = f("context", &iLdlk, nil, nil, ks, &e41qM)
+var siGlJ = f("targetUrl", &iLdlk, nil, nil, ks, &eiGlJ)
+var soXGZ = s(&ioXGZ, &moXGZ, nil, kL, &eoXGZ)
+var s1VoV = f("member", &iBDMn, &mBDMn, nil, kT, &e1VoV)
+var sBDMn = s(&iBDMn, &mBDMn, nil, kT, &eBDMn)
+var s0oAY = f("arn", &iLdlk, nil, nil, ks, &e0oAY)
+var szEuV = f("requestedOn", &inIVj, nil, nil, kt, &ezEuV)
+var spNvL = f("buildStatus", &iDStX, &mDStX, nil, ke, &epNvL)
+var sFiet = f("primaryArtifact", &i9IgC, &m9IgC, nil, kT, &eFiet)
+var sWne6 = f("secondaryArtifacts", &iNNjF, &mNNjF, nil, kL, &eWne6)
+var sLPz4 = s(&iLPz4, nil, nil, ki, &eLPz4)
+var slblL = s(&ilblL, &mlblL, nil, ke, &elblL)
+var sxZZ3 = f("LOCAL_DOCKER_LAYER_CACHE", &pUnit, nil, nil, kT, &exZZ3)
+var suRPD = f("LOCAL_SOURCE_CACHE", &pUnit, nil, nil, kT, &euRPD)
+var sCM07 = f("LOCAL_CUSTOM_CACHE", &pUnit, nil, nil, kT, &eCM07)
+var sHZyL = s(&iHZyL, &mHZyL, nil, ke, &eHZyL)
+var smm4p = f("NO_CACHE", &pUnit, nil, nil, kT, &emm4p)
+var sbH1l = f("S3", &pUnit, nil, nil, kT, &ebH1l)
+var sbP5G = f("LOCAL", &pUnit, nil, nil, kT, &ebP5G)
+var stp36 = s(&itp36, &mtp36, nil, kT, &etp36)
+var s2etm = f("status", &itLZ0, &mtLZ0, nil, ke, &e2etm)
+var sSbq3 = f("groupName", &iLdlk, nil, nil, ks, &eSbq3)
+var s9sil = f("streamName", &iLdlk, nil, nil, ks, &e9sil)
+var swoGR = s(&iwoGR, &mwoGR, nil, kT, &ewoGR)
+var sZeAr = f("id", &i5PaG, nil, nil, ks, &eZeAr)
+var sJmLn = f("reportARN", &i5PaG, nil, nil, ks, &eJmLn)
+var swfTW = f("filePath", &i5PaG, nil, nil, ks, &ewfTW)
+var sQI0V = f("lineCoveragePercentage", &iPEzu, nil, nil, kx, &eQI0V)
+var s60dc = f("linesCovered", &iVXco, nil, nil, ki, &e60dc)
+var selZm = f("linesMissed", &iVXco, nil, nil, ki, &eelZm)
+var sEQa8 = f("branchCoveragePercentage", &iPEzu, nil, nil, kx, &eEQa8)
+var sJhZQ = f("branchesCovered", &iVXco, nil, nil, ki, &eJhZQ)
+var sybvm = f("branchesMissed", &iVXco, nil, nil, ki, &eybvm)
+var s7Xpp = f("expired", &inIVj, nil, nil, kt, &e7Xpp)
+var sibea = s(&iibea, &mibea, nil, kT, &eibea)
+var sxaJ7 = f("lineCoveragePercentage", &iPEzu, nil, nil, kx, &exaJ7)
+var s2oQU = f("linesCovered", &iVXco, nil, nil, ki, &e2oQU)
+var sdE8Y = f("linesMissed", &iVXco, nil, nil, ki, &edE8Y)
+var sL3gT = f("branchCoveragePercentage", &iPEzu, nil, nil, kx, &eL3gT)
+var sUvPU = f("branchesCovered", &iVXco, nil, nil, ki, &eUvPU)
+var s85p8 = f("branchesMissed", &iVXco, nil, nil, ki, &e85p8)
+var sVCed = s(&iVCed, &mVCed, nil, kL, &eVCed)
+var sPc11 = f("member", &iwoGR, &mwoGR, nil, kT, &ePc11)
+var scpFn = s(&icpFn, &mcpFn, nil, kT, &ecpFn)
+var s8Wrc = f("id", &i5PaG, nil, nil, ks, &e8Wrc)
+var s1Kj4 = f("sandboxId", &i5PaG, nil, nil, ks, &e1Kj4)
+var sjg7J = f("submitTime", &inIVj, nil, nil, kt, &ejg7J)
+var sZELD = f("startTime", &inIVj, nil, nil, kt, &eZELD)
+var sd95P = f("endTime", &inIVj, nil, nil, kt, &ed95P)
+var sWdH1 = f("status", &i5PaG, nil, nil, ks, &eWdH1)
+var sEw9D = f("command", &i2oqC, nil, &t2, ks, &eEw9D)
+var s1NVM = f("type", &i9oFl, &m9oFl, nil, ke, &e1NVM)
+var sXvMH = f("exitCode", &i5PaG, nil, nil, ks, &eXvMH)
+var sjMHj = f("standardOutputContent", &i2oqC, nil, &t2, ks, &ejMHj)
+var sRFzU = f("standardErrContent", &i2oqC, nil, &t2, ks, &eRFzU)
+var snTJR = f("logs", &ifALq, &mfALq, nil, kT, &enTJR)
+var szKyU = f("sandboxArn", &i5PaG, nil, nil, ks, &ezKyU)
+var sA3h0 = s(&iA3h0, &mA3h0, nil, kL, &eA3h0)
+var s99Pt = f("member", &i5PaG, nil, nil, ks, &e99Pt)
+var svWM1 = s(&ivWM1, &mvWM1, nil, kL, &evWM1)
+var spHwF = f("member", &icpFn, &mcpFn, nil, kT, &epHwF)
+var s9oFl = s(&i9oFl, &m9oFl, nil, ke, &e9oFl)
+var s2fPc = f("SHELL", &pUnit, nil, nil, kT, &e2fPc)
+var sD2jZ = s(&iD2jZ, &mD2jZ, nil, kT, &eD2jZ)
+var sJl2H = f("vCpu", &iLFI4, nil, nil, kl, &eJl2H)
+var shxHy = f("memory", &iLFI4, nil, nil, kl, &ehxHy)
+var sfk3S = f("disk", &iLFI4, nil, nil, kl, &efk3S)
+var sh9AM = f("machineType", &iYNCq, &mYNCq, nil, ke, &eh9AM)
+var sQ1rV = f("instanceType", &i5PaG, nil, nil, ks, &eQ1rV)
+var si1z0 = s(&ii1z0, &mi1z0, nil, ke, &ei1z0)
+var ss0Hc = f("BUILD_GENERAL1_SMALL", &pUnit, nil, nil, kT, &es0Hc)
+var ss82U = f("BUILD_GENERAL1_MEDIUM", &pUnit, nil, nil, kT, &es82U)
+var sW14C = f("BUILD_GENERAL1_LARGE", &pUnit, nil, nil, kT, &eW14C)
+var sfpfN = f("BUILD_GENERAL1_XLARGE", &pUnit, nil, nil, kT, &efpfN)
+var sCJjY = f("BUILD_GENERAL1_2XLARGE", &pUnit, nil, nil, kT, &eCJjY)
+var saj6X = f("BUILD_LAMBDA_1GB", &pUnit, nil, nil, kT, &eaj6X)
+var s1BPp = f("BUILD_LAMBDA_2GB", &pUnit, nil, nil, kT, &e1BPp)
+var s5AYS = f("BUILD_LAMBDA_4GB", &pUnit, nil, nil, kT, &e5AYS)
+var sPwHM = f("BUILD_LAMBDA_8GB", &pUnit, nil, nil, kT, &ePwHM)
+var sKeHj = f("BUILD_LAMBDA_10GB", &pUnit, nil, nil, kT, &eKeHj)
+var sOTt8 = f("ATTRIBUTE_BASED_COMPUTE", &pUnit, nil, nil, kT, &eOTt8)
+var sXBwR = f("CUSTOM_INSTANCE_TYPE", &pUnit, nil, nil, kT, &eXBwR)
+var s06OZ = s(&i06OZ, &m06OZ, nil, kL, &e06OZ)
+var soswi = f("member", &i5PaG, nil, nil, ks, &eoswi)
+var szD5A = s(&izD5A, &mzD5A, nil, ke, &ezD5A)
+var sJFIm = f("SECRETS_MANAGER", &pUnit, nil, nil, kT, &eJFIm)
+var socFq = s(&iocFq, &mocFq, nil, kT, &eocFq)
+var sTk6z = f("sessionEnabled", &ig9va, nil, nil, kz, &eTk6z)
+var sl3EQ = f("sessionTarget", &i5PaG, nil, nil, ks, &el3EQ)
+var sdzhR = s(&idzhR, &mdzhR, nil, kT, &edzhR)
+var sMyIO = f("computeType", &ii1z0, &mi1z0, nil, ke, &eMyIO)
+var sqFdb = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eqFdb)
+var sI0bf = f("status", &ipYs5, &mpYs5, nil, kT, &eI0bf)
+var spYs5 = s(&ipYs5, &mpYs5, nil, kT, &epYs5)
+var s5Tc5 = f("status", &iLdlk, nil, nil, ks, &e5Tc5)
+var sErCD = f("message", &iLdlk, nil, nil, ks, &eErCD)
+var s36Ol = s(&i36Ol, &m36Ol, nil, kT, &e36Ol)
+var szBkn = f("name", &iLdlk, nil, nil, ks, &ezBkn)
+var seUSo = f("description", &iLdlk, nil, nil, ks, &eeUSo)
+var sU786 = f("versions", &ifvvL, &mfvvL, nil, kL, &eU786)
+var s7VIg = s(&i7VIg, &m7VIg, nil, kL, &e7VIg)
+var sVsd0 = f("member", &i36Ol, &m36Ol, nil, kT, &eVsd0)
+var skdf4 = s(&ikdf4, &mkdf4, nil, kT, &ekdf4)
+var s8AZ2 = f("language", &itPjv, &mtPjv, nil, ke, &e8AZ2)
+var sM5gr = f("images", &i7VIg, &m7VIg, nil, kL, &eM5gr)
+var sCjAv = s(&iCjAv, &mCjAv, nil, kL, &eCjAv)
+var sJVQ1 = f("member", &ikdf4, &mkdf4, nil, kT, &eJVQ1)
+var sKweW = s(&iKweW, &mKweW, nil, kT, &eKweW)
+var seU0Y = f("platform", &iF9nU, &mF9nU, nil, ke, &eeU0Y)
+var sSxWU = f("languages", &iCjAv, &mCjAv, nil, kL, &eSxWU)
+var suGoc = s(&iuGoc, &muGoc, nil, kL, &euGoc)
+var sw7jl = f("member", &iKweW, &mKweW, nil, kT, &ew7jl)
+var sDbEg = s(&iDbEg, &mDbEg, nil, ke, &eDbEg)
+var sFj2I = f("WINDOWS_CONTAINER", &pUnit, nil, nil, kT, &eFj2I)
+var sZU1v = f("LINUX_CONTAINER", &pUnit, nil, nil, kT, &eZU1v)
+var sslsk = f("LINUX_GPU_CONTAINER", &pUnit, nil, nil, kT, &eslsk)
+var sknZ8 = f("ARM_CONTAINER", &pUnit, nil, nil, kT, &eknZ8)
+var sIv87 = f("WINDOWS_SERVER_2019_CONTAINER", &pUnit, nil, nil, kT, &eIv87)
+var sl5cs = f("WINDOWS_SERVER_2022_CONTAINER", &pUnit, nil, nil, kT, &el5cs)
+var sENuJ = f("LINUX_LAMBDA_CONTAINER", &pUnit, nil, nil, kT, &eENuJ)
+var sUtOv = f("ARM_LAMBDA_CONTAINER", &pUnit, nil, nil, kT, &eUtOv)
+var szTR2 = f("LINUX_EC2", &pUnit, nil, nil, kT, &ezTR2)
+var sNK4V = f("ARM_EC2", &pUnit, nil, nil, kT, &eNK4V)
+var sRFpB = f("WINDOWS_EC2", &pUnit, nil, nil, kT, &eRFpB)
+var scBZJ = f("MAC_ARM", &pUnit, nil, nil, kT, &ecBZJ)
+var s1dXV = s(&i1dXV, &m1dXV, nil, kT, &e1dXV)
+var svKi9 = f("name", &i5PaG, nil, nil, ks, &evKi9)
+var sxl3B = f("value", &iLdlk, nil, nil, ks, &exl3B)
+var sAVFf = f("type", &iUJXG, &mUJXG, nil, ke, &eAVFf)
+var sfwZK = s(&ifwZK, &mfwZK, nil, kL, &efwZK)
+var sPtOJ = f("member", &i1dXV, &m1dXV, nil, kT, &ePtOJ)
+var sUJXG = s(&iUJXG, &mUJXG, nil, ke, &eUJXG)
+var sfkEY = f("PLAINTEXT", &pUnit, nil, nil, kT, &efkEY)
+var sSyGH = f("PARAMETER_STORE", &pUnit, nil, nil, kT, &eSyGH)
+var sm6Y9 = f("SECRETS_MANAGER", &pUnit, nil, nil, kT, &em6Y9)
+var sFVDi = s(&iFVDi, &mFVDi, nil, kT, &eFVDi)
+var sYftJ = f("name", &i5PaG, nil, nil, ks, &eYftJ)
+var sLtwC = f("value", &iLdlk, nil, nil, ks, &eLtwC)
+var sOUEu = s(&iOUEu, &mOUEu, nil, kL, &eOUEu)
+var sDIVd = f("member", &iFVDi, &mFVDi, nil, kT, &eDIVd)
+var s5erX = s(&i5erX, &m5erX, nil, ke, &e5erX)
+var syZzX = f("EFS", &pUnit, nil, nil, kT, &eyZzX)
+var scHpB = s(&icHpB, &mcHpB, nil, kL, &ecHpB)
+var saxPs = f("member", &idwm8, &mdwm8, nil, kT, &eaxPs)
+var slV5h = s(&ilV5h, &mlV5h, nil, kL, &elV5h)
+var sNkio = f("member", &icHpB, &mcHpB, nil, kL, &eNkio)
+var s2eG2 = s(&i2eG2, &m2eG2, nil, kT, &e2eG2)
+var sBtpM = f("arn", &i5PaG, nil, nil, ks, &eBtpM)
+var seunO = f("name", &iBBga, nil, nil, ks, &eeunO)
+var sYTxS = f("id", &i5PaG, nil, nil, ks, &eYTxS)
+var s33E0 = f("created", &inIVj, nil, nil, kt, &e33E0)
+var sHhHu = f("lastModified", &inIVj, nil, nil, kt, &eHhHu)
+var spEYP = f("status", &igg4d, &mgg4d, nil, kT, &epEYP)
+var sw7xO = f("baseCapacity", &iZrg2, nil, nil, ki, &ew7xO)
+var swetk = f("environmentType", &iDbEg, &mDbEg, nil, ke, &ewetk)
+var sbATR = f("computeType", &ii1z0, &mi1z0, nil, ke, &ebATR)
+var sW066 = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kT, &eW066)
+var s5bcr = f("scalingConfiguration", &iHA9W, &mHA9W, nil, kT, &e5bcr)
+var s1Vu6 = f("overflowBehavior", &i8OJU, &m8OJU, nil, ke, &e1Vu6)
+var scfdf = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &ecfdf)
+var sw6l8 = f("proxyConfiguration", &iiQg6, &miQg6, nil, kT, &ew6l8)
+var sp9vu = f("imageId", &i5PaG, nil, nil, ks, &ep9vu)
+var sYYfY = f("fleetServiceRole", &i5PaG, nil, nil, ks, &eYYfY)
+var sJgwR = f("tags", &ivT8A, &mvT8A, nil, kL, &eJgwR)
+var scuBy = s(&icuBy, &mcuBy, nil, kL, &ecuBy)
+var s5gPX = f("member", &i5PaG, nil, nil, ks, &e5gPX)
+var sZrg2 = s(&iZrg2, nil, nil, ki, &eZrg2)
+var sCblq = s(&iCblq, &mCblq, nil, ke, &eCblq)
+var sckKC = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eckKC)
+var sQ4t9 = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eQ4t9)
+var s33RJ = f("ACTION_REQUIRED", &pUnit, nil, nil, kT, &e33RJ)
+var sjbLf = f("PENDING_DELETION", &pUnit, nil, nil, kT, &ejbLf)
+var sHVlw = f("INSUFFICIENT_CAPACITY", &pUnit, nil, nil, kT, &eHVlw)
+var sBBga = s(&iBBga, nil, nil, ks, &eBBga)
+var s9zyL = s(&i9zyL, &m9zyL, nil, kL, &e9zyL)
+var sJZz8 = f("member", &i5PaG, nil, nil, ks, &eJZz8)
+var s8OJU = s(&i8OJU, &m8OJU, nil, ke, &e8OJU)
+var smIUg = f("QUEUE", &pUnit, nil, nil, kT, &emIUg)
+var smV4D = f("ON_DEMAND", &pUnit, nil, nil, kT, &emV4D)
+var sQYAV = s(&iQYAV, &mQYAV, nil, kT, &eQYAV)
+var s7ztE = f("type", &iwKRH, &mwKRH, nil, ke, &e7ztE)
+var spCVT = f("effect", &ishSS, &mshSS, nil, ke, &epCVT)
+var smHpc = f("entities", &ifZgD, &mfZgD, nil, kL, &emHpc)
+var sktE3 = s(&iktE3, &mktE3, nil, ke, &ektE3)
+var sEgQr = f("ALLOW_ALL", &pUnit, nil, nil, kT, &eEgQr)
+var sNqKG = f("DENY_ALL", &pUnit, nil, nil, kT, &eNqKG)
+var sshSS = s(&ishSS, &mshSS, nil, ke, &eshSS)
+var sEKXC = f("ALLOW", &pUnit, nil, nil, kT, &eEKXC)
+var sNEcS = f("DENY", &pUnit, nil, nil, kT, &eNEcS)
+var sfZgD = s(&ifZgD, &mfZgD, nil, kL, &efZgD)
+var s76pb = f("member", &iLdlk, nil, nil, ks, &e76pb)
+var s9DP0 = s(&i9DP0, &m9DP0, nil, kL, &e9DP0)
+var s4zSu = f("member", &iQYAV, &mQYAV, nil, kT, &e4zSu)
+var swKRH = s(&iwKRH, &mwKRH, nil, ke, &ewKRH)
+var sPmug = f("DOMAIN", &pUnit, nil, nil, kT, &ePmug)
+var sNdzg = f("IP", &pUnit, nil, nil, kT, &eNdzg)
+var sRKKC = s(&iRKKC, &mRKKC, nil, kL, &eRKKC)
+var s6Uc4 = f("member", &i2eG2, &m2eG2, nil, kT, &e6Uc4)
+var sMhbo = s(&iMhbo, &mMhbo, nil, kL, &eMhbo)
+var s0FNk = f("member", &i5PaG, nil, nil, ks, &e0FNk)
+var s9MeQ = s(&i9MeQ, &m9MeQ, nil, ke, &e9MeQ)
+var s81W3 = f("FLEET_UTILIZATION_RATE", &pUnit, nil, nil, kT, &e81W3)
+var sUpPR = s(&iUpPR, &mUpPR, nil, ke, &eUpPR)
+var s6vvw = f("TARGET_TRACKING_SCALING", &pUnit, nil, nil, kT, &e6vvw)
+var snKwU = s(&inKwU, &mnKwU, nil, ke, &enKwU)
+var sv4Al = f("NAME", &pUnit, nil, nil, kT, &ev4Al)
+var sKvVg = f("CREATED_TIME", &pUnit, nil, nil, kT, &eKvVg)
+var sztvn = f("LAST_MODIFIED_TIME", &pUnit, nil, nil, kT, &eztvn)
+var sgg4d = s(&igg4d, &mgg4d, nil, kT, &egg4d)
+var sIN3N = f("statusCode", &il6oW, &ml6oW, nil, ke, &eIN3N)
+var smb9a = f("context", &iCblq, &mCblq, nil, ke, &emb9a)
+var sbZhW = f("message", &iLdlk, nil, nil, ks, &ebZhW)
+var sl6oW = s(&il6oW, &ml6oW, nil, ke, &el6oW)
+var sG0Cb = f("CREATING", &pUnit, nil, nil, kT, &eG0Cb)
+var sQk0i = f("UPDATING", &pUnit, nil, nil, kT, &eQk0i)
+var sTBlU = f("ROTATING", &pUnit, nil, nil, kT, &eTBlU)
+var sCsnj = f("PENDING_DELETION", &pUnit, nil, nil, kT, &eCsnj)
+var s0LOk = f("DELETING", &pUnit, nil, nil, kT, &e0LOk)
+var sC0R4 = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eC0R4)
+var s2GAY = f("UPDATE_ROLLBACK_FAILED", &pUnit, nil, nil, kT, &e2GAY)
+var sbMlt = f("ACTIVE", &pUnit, nil, nil, kT, &ebMlt)
+var s1kzC = s(&i1kzC, nil, nil, ki, &e1kzC)
+var sU0Ww = s(&iU0Ww, &mU0Ww, nil, kT, &eU0Ww)
+var swY2p = f("fetchSubmodules", &ig9va, nil, nil, kz, &ewY2p)
+var s0E6V = s(&i0E6V, &m0E6V, nil, ke, &e0E6V)
+var syaUN = f("LINUX_KERNEL_4", &pUnit, nil, nil, kT, &eyaUN)
+var sS8ZX = f("LINUX_KERNEL_6", &pUnit, nil, nil, kT, &eS8ZX)
+var s02gd = f("LINUX_KERNEL_LATEST", &pUnit, nil, nil, kT, &e02gd)
+var sm8bX = s(&im8bX, &mm8bX, nil, kL, &em8bX)
+var sOL1A = f("member", &i5PaG, nil, nil, ks, &eOL1A)
+var s51VA = s(&i51VA, &m51VA, nil, ke, &e51VA)
+var sgfvr = f("CODEBUILD", &pUnit, nil, nil, kT, &egfvr)
+var sKWOw = f("SERVICE_ROLE", &pUnit, nil, nil, kT, &eKWOw)
+var sfvvL = s(&ifvvL, &mfvvL, nil, kL, &efvvL)
+var szRMW = f("member", &iLdlk, nil, nil, ks, &ezRMW)
+var sHciu = s(&iHciu, &mHciu, &t1, kT, &eHciu)
+var stWCw = f("message", &iLdlk, nil, nil, ks, &etWCw)
+var sFsX6 = s(&iFsX6, nil, nil, ks, &eFsX6)
+var stPjv = s(&itPjv, &mtPjv, nil, ke, &etPjv)
+var sW3M5 = f("JAVA", &pUnit, nil, nil, kT, &eW3M5)
+var szSLZ = f("PYTHON", &pUnit, nil, nil, kT, &ezSLZ)
+var sPabq = f("NODE_JS", &pUnit, nil, nil, kT, &ePabq)
+var stwpD = f("RUBY", &pUnit, nil, nil, kT, &etwpD)
+var sG8ad = f("GOLANG", &pUnit, nil, nil, kT, &eG8ad)
+var sMLUK = f("DOCKER", &pUnit, nil, nil, kT, &eMLUK)
+var sBpol = f("ANDROID", &pUnit, nil, nil, kT, &eBpol)
+var sJWtG = f("DOTNET", &pUnit, nil, nil, kT, &eJWtG)
+var sLTup = f("BASE", &pUnit, nil, nil, kT, &eLTup)
+var sFdag = f("PHP", &pUnit, nil, nil, kT, &eFdag)
+var snVsf = s(&inVsf, &mnVsf, nil, kT, &enVsf)
+var seOPs = f("cloudWatchLogs", &itp36, &mtp36, nil, kT, &eeOPs)
+var seNq3 = f("s3Logs", &iU3at, &mU3at, nil, kT, &eeNq3)
+var stLZ0 = s(&itLZ0, &mtLZ0, nil, ke, &etLZ0)
+var sPUfv = f("ENABLED", &pUnit, nil, nil, kT, &ePUfv)
+var szaFn = f("DISABLED", &pUnit, nil, nil, kT, &ezaFn)
+var sfALq = s(&ifALq, &mfALq, nil, kT, &efALq)
+var sSDX3 = f("groupName", &iLdlk, nil, nil, ks, &eSDX3)
+var sSHRd = f("streamName", &iLdlk, nil, nil, ks, &eSHRd)
+var s662M = f("deepLink", &iLdlk, nil, nil, ks, &e662M)
+var sjrl9 = f("s3DeepLink", &iLdlk, nil, nil, ks, &ejrl9)
+var sP8pP = f("cloudWatchLogsArn", &iLdlk, nil, nil, ks, &eP8pP)
+var ssMvh = f("s3LogsArn", &iLdlk, nil, nil, ks, &esMvh)
+var sllVA = f("cloudWatchLogs", &itp36, &mtp36, nil, kT, &ellVA)
+var sBASP = f("s3Logs", &iU3at, &mU3at, nil, kT, &eBASP)
+var sYNCq = s(&iYNCq, &mYNCq, nil, ke, &eYNCq)
+var sK9D7 = f("GENERAL", &pUnit, nil, nil, kT, &eK9D7)
+var suwE1 = f("NVME", &pUnit, nil, nil, kT, &euwE1)
+var si8co = s(&ii8co, &mi8co, nil, kT, &ei8co)
+var sBWpH = f("subnetId", &i5PaG, nil, nil, ks, &eBWpH)
+var sz1xH = f("networkInterfaceId", &i5PaG, nil, nil, ks, &ez1xH)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var sVXco = s(&iVXco, nil, nil, ki, &eVXco)
+var stor6 = s(&itor6, &mtor6, &t1, kT, &etor6)
+var sInXW = f("message", &iLdlk, nil, nil, ks, &eInXW)
+var s8Rgu = s(&i8Rgu, nil, nil, ki, &e8Rgu)
+var sPEzu = s(&iPEzu, nil, nil, kx, &ePEzu)
+var stlyx = s(&itlyx, &mtlyx, nil, kT, &etlyx)
+var shuSK = f("statusCode", &iLdlk, nil, nil, ks, &ehuSK)
+var s8gkJ = f("message", &iLdlk, nil, nil, ks, &e8gkJ)
+var s25Hu = s(&i25Hu, &m25Hu, nil, kL, &e25Hu)
+var s15jb = f("member", &itlyx, &mtlyx, nil, kT, &e15jb)
+var sF9nU = s(&iF9nU, &mF9nU, nil, ke, &eF9nU)
+var sLRQB = f("DEBIAN", &pUnit, nil, nil, kT, &eLRQB)
+var sgsRF = f("AMAZON_LINUX", &pUnit, nil, nil, kT, &egsRF)
+var sDiqd = f("UBUNTU", &pUnit, nil, nil, kT, &eDiqd)
+var s4K1e = f("WINDOWS_SERVER", &pUnit, nil, nil, kT, &e4K1e)
+var sz2Wa = s(&iz2Wa, &mz2Wa, nil, kT, &ez2Wa)
+var sgWP9 = f("name", &ilGyu, nil, nil, ks, &egWP9)
+var sgXCd = f("arn", &iLdlk, nil, nil, ks, &egXCd)
+var sDoOd = f("description", &itGC5, nil, nil, ks, &eDoOd)
+var sUoPS = f("source", &ic09n, &mc09n, nil, kT, &eUoPS)
+var sqhDj = f("secondarySources", &i2QcF, &m2QcF, nil, kL, &eqhDj)
+var sIvxP = f("sourceVersion", &iLdlk, nil, nil, ks, &eIvxP)
+var sigcE = f("secondarySourceVersions", &ixFcL, &mxFcL, nil, kL, &eigcE)
+var sjrSE = f("artifacts", &iZUK4, &mZUK4, nil, kT, &ejrSE)
+var sur8S = f("secondaryArtifacts", &i1LvL, &m1LvL, nil, kL, &eur8S)
+var sYJ22 = f("cache", &iFYzq, &mFYzq, nil, kT, &eYJ22)
+var si4cX = f("environment", &i1xbm, &m1xbm, nil, kT, &ei4cX)
+var sfvcy = f("serviceRole", &i5PaG, nil, nil, ks, &efvcy)
+var seir8 = f("timeoutInMinutes", &iLPz4, nil, nil, ki, &eeir8)
+var sltGn = f("queuedTimeoutInMinutes", &ihQot, nil, nil, ki, &eltGn)
+var sHtDK = f("encryptionKey", &i5PaG, nil, nil, ks, &eHtDK)
+var soG95 = f("tags", &ivT8A, &mvT8A, nil, kL, &eoG95)
+var sRkUR = f("created", &inIVj, nil, nil, kt, &eRkUR)
+var sIDIg = f("lastModified", &inIVj, nil, nil, kt, &eIDIg)
+var svycw = f("webhook", &ijmoK, &mjmoK, nil, kT, &evycw)
+var scDaW = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &ecDaW)
+var sZ4l0 = f("badge", &i74Ab, &m74Ab, nil, kT, &eZ4l0)
+var s4hZj = f("logsConfig", &inVsf, &mnVsf, nil, kT, &e4hZj)
+var skPcP = f("fileSystemLocations", &ieXGc, &meXGc, nil, kL, &ekPcP)
+var swVFm = f("buildBatchConfig", &ire0i, &mre0i, nil, kT, &ewVFm)
+var sf11C = f("concurrentBuildLimit", &iN64G, nil, nil, ki, &ef11C)
+var sgU8t = f("projectVisibility", &iRa8S, &mRa8S, nil, ke, &egU8t)
+var sPNSw = f("publicProjectAlias", &i5PaG, nil, nil, ks, &ePNSw)
+var scBHe = f("resourceAccessRole", &i5PaG, nil, nil, ks, &ecBHe)
+var sRmB9 = f("autoRetryLimit", &iN64G, nil, nil, ki, &eRmB9)
+var sWgDg = s(&iWgDg, &mWgDg, nil, kL, &eWgDg)
+var sNHxf = f("member", &i5PaG, nil, nil, ks, &eNHxf)
+var sZUK4 = s(&iZUK4, &mZUK4, nil, kT, &eZUK4)
+var svrlN = f("type", &iZ6au, &mZ6au, nil, ke, &evrlN)
+var sAKJc = f("location", &iLdlk, nil, nil, ks, &eAKJc)
+var sPKSH = f("path", &iLdlk, nil, nil, ks, &ePKSH)
+var sx8W0 = f("namespaceType", &ivObT, &mvObT, nil, ke, &ex8W0)
+var sqFfO = f("name", &iLdlk, nil, nil, ks, &eqFfO)
+var srsI8 = f("packaging", &iOYm1, &mOYm1, nil, ke, &ersI8)
+var shKcH = f("overrideArtifactName", &ig9va, nil, nil, kz, &ehKcH)
+var sk7K2 = f("encryptionDisabled", &ig9va, nil, nil, kz, &ek7K2)
+var sdX6P = f("artifactIdentifier", &iLdlk, nil, nil, ks, &edX6P)
+var sMQSl = f("bucketOwnerAccess", &iEGeW, &mEGeW, nil, ke, &eMQSl)
+var s1LvL = s(&i1LvL, &m1LvL, nil, kL, &e1LvL)
+var sxCUq = f("member", &iZUK4, &mZUK4, nil, kT, &exCUq)
+var s74Ab = s(&i74Ab, &m74Ab, nil, kT, &e74Ab)
+var sr097 = f("badgeEnabled", &iQ92R, nil, nil, kz, &er097)
+var s2psM = f("badgeRequestUrl", &iLdlk, nil, nil, ks, &e2psM)
+var sre0i = s(&ire0i, &mre0i, nil, kT, &ere0i)
+var seADo = f("serviceRole", &i5PaG, nil, nil, ks, &eeADo)
+var sGJZH = f("combineArtifacts", &ig9va, nil, nil, kz, &eGJZH)
+var sLVdd = f("restrictions", &ik7BQ, &mk7BQ, nil, kT, &eLVdd)
+var sBi5H = f("timeoutInMins", &iN64G, nil, nil, ki, &eBi5H)
+var s8lls = f("batchReportMode", &ilfH6, &mlfH6, nil, ke, &e8lls)
+var sFYzq = s(&iFYzq, &mFYzq, nil, kT, &eFYzq)
+var sfnlu = f("type", &iHZyL, &mHZyL, nil, ke, &efnlu)
+var smgeN = f("location", &iLdlk, nil, nil, ks, &emgeN)
+var sqWfH = f("modes", &iRGQk, &mRGQk, nil, kL, &eqWfH)
+var saZC8 = f("cacheNamespace", &iLdlk, nil, nil, ks, &eaZC8)
+var sRGQk = s(&iRGQk, &mRGQk, nil, kL, &eRGQk)
+var sHtbA = f("member", &ilblL, &mlblL, nil, ke, &eHtbA)
+var stGC5 = s(&itGC5, nil, nil, ks, &etGC5)
+var s1xbm = s(&i1xbm, &m1xbm, nil, kT, &e1xbm)
+var spjs9 = f("type", &iDbEg, &mDbEg, nil, ke, &epjs9)
+var sUSEM = f("image", &i5PaG, nil, nil, ks, &eUSEM)
+var sAp0c = f("computeType", &ii1z0, &mi1z0, nil, ke, &eAp0c)
+var szOBC = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kT, &ezOBC)
+var sU4vK = f("fleet", &ive4o, &mve4o, nil, kT, &eU4vK)
+var sy1z8 = f("environmentVariables", &ifwZK, &mfwZK, nil, kL, &ey1z8)
+var sCVCx = f("privilegedMode", &ig9va, nil, nil, kz, &eCVCx)
+var s989Q = f("certificate", &iLdlk, nil, nil, ks, &e989Q)
+var sppyC = f("registryCredential", &i5V4O, &m5V4O, nil, kT, &eppyC)
+var sCmra = f("imagePullCredentialsType", &i51VA, &m51VA, nil, ke, &eCmra)
+var s3exI = f("dockerServer", &idzhR, &mdzhR, nil, kT, &e3exI)
+var s4ncD = f("hostKernel", &i0E6V, &m0E6V, nil, ke, &e4ncD)
+var sXJHQ = s(&iXJHQ, &mXJHQ, nil, kT, &eXJHQ)
+var s0wzj = f("type", &i5erX, &m5erX, nil, ke, &e0wzj)
+var swUri = f("location", &iLdlk, nil, nil, ks, &ewUri)
+var sIQWP = f("mountPoint", &iLdlk, nil, nil, ks, &eIQWP)
+var sizkq = f("identifier", &iLdlk, nil, nil, ks, &eizkq)
+var s5iMD = f("mountOptions", &iLdlk, nil, nil, ks, &e5iMD)
+var seXGc = s(&ieXGc, &meXGc, nil, kL, &eeXGc)
+var s41a5 = f("member", &iXJHQ, &mXJHQ, nil, kT, &e41a5)
+var sve4o = s(&ive4o, &mve4o, nil, kT, &eve4o)
+var srlxk = f("fleetArn", &iLdlk, nil, nil, ks, &erlxk)
+var slGyu = s(&ilGyu, nil, nil, ks, &elGyu)
+var s4jq2 = s(&i4jq2, &m4jq2, nil, kL, &e4jq2)
+var sThHn = f("member", &i5PaG, nil, nil, ks, &eThHn)
+var sMdE8 = s(&iMdE8, &mMdE8, nil, kL, &eMdE8)
+var suytc = f("member", &iz2Wa, &mz2Wa, nil, kT, &euytc)
+var sxFcL = s(&ixFcL, &mxFcL, nil, kL, &exFcL)
+var s92UX = f("member", &iPOM6, &mPOM6, nil, kT, &e92UX)
+var s2H4u = s(&i2H4u, &m2H4u, nil, ke, &e2H4u)
+var sAQzb = f("NAME", &pUnit, nil, nil, kT, &eAQzb)
+var skZpc = f("CREATED_TIME", &pUnit, nil, nil, kT, &ekZpc)
+var s2KWZ = f("LAST_MODIFIED_TIME", &pUnit, nil, nil, kT, &e2KWZ)
+var sc09n = s(&ic09n, &mc09n, nil, kT, &ec09n)
+var skThK = f("type", &icspI, &mcspI, nil, ke, &ekThK)
+var sa9Wu = f("location", &iLdlk, nil, nil, ks, &ea9Wu)
+var so3z7 = f("gitCloneDepth", &i1kzC, nil, nil, ki, &eo3z7)
+var sNLqE = f("gitSubmodulesConfig", &iU0Ww, &mU0Ww, nil, kT, &eNLqE)
+var sSC7C = f("buildspec", &iLdlk, nil, nil, ks, &eSC7C)
+var sfxkk = f("auth", &ihtg1, &mhtg1, nil, kT, &efxkk)
+var s3Gba = f("reportBuildStatus", &ig9va, nil, nil, kz, &e3Gba)
+var sfYLA = f("buildStatusConfig", &iBmUs, &mBmUs, nil, kT, &efYLA)
+var s3iWq = f("insecureSsl", &ig9va, nil, nil, kz, &e3iWq)
+var sx2Id = f("sourceIdentifier", &iLdlk, nil, nil, ks, &ex2Id)
+var s2QcF = s(&i2QcF, &m2QcF, nil, kL, &e2QcF)
+var sOUph = f("member", &ic09n, &mc09n, nil, kT, &eOUph)
+var sPOM6 = s(&iPOM6, &mPOM6, nil, kT, &ePOM6)
+var sXLxc = f("sourceIdentifier", &iLdlk, nil, nil, ks, &eXLxc)
+var sqoFq = f("sourceVersion", &iLdlk, nil, nil, ks, &eqoFq)
+var sRa8S = s(&iRa8S, &mRa8S, nil, ke, &eRa8S)
+var smI7d = f("PUBLIC_READ", &pUnit, nil, nil, kT, &emI7d)
+var sZ5Vp = f("PRIVATE", &pUnit, nil, nil, kT, &eZ5Vp)
+var siQg6 = s(&iiQg6, &miQg6, nil, kT, &eiQg6)
+var s4sxq = f("defaultBehavior", &iktE3, &mktE3, nil, ke, &e4sxq)
+var se07t = f("orderedProxyRules", &i9DP0, &m9DP0, nil, kL, &ee07t)
+var sYKOJ = s(&iYKOJ, &mYKOJ, nil, ke, &eYKOJ)
+var sXmHY = f("GITHUB_READ", &pUnit, nil, nil, kT, &eXmHY)
+var sMQNf = f("GITHUB_TRIAGE", &pUnit, nil, nil, kT, &eMQNf)
+var sDDWF = f("GITHUB_WRITE", &pUnit, nil, nil, kT, &eDDWF)
+var sQUZN = f("GITHUB_MAINTAIN", &pUnit, nil, nil, kT, &eQUZN)
+var sR9YE = f("GITHUB_ADMIN", &pUnit, nil, nil, kT, &eR9YE)
+var sYQ9Z = f("GITLAB_GUEST", &pUnit, nil, nil, kT, &eYQ9Z)
+var su6H0 = f("GITLAB_PLANNER", &pUnit, nil, nil, kT, &eu6H0)
+var sDDjK = f("GITLAB_REPORTER", &pUnit, nil, nil, kT, &eDDjK)
+var sfbFh = f("GITLAB_DEVELOPER", &pUnit, nil, nil, kT, &efbFh)
+var sAcKg = f("GITLAB_MAINTAINER", &pUnit, nil, nil, kT, &eAcKg)
+var sauFK = f("GITLAB_OWNER", &pUnit, nil, nil, kT, &eauFK)
+var sikOp = f("BITBUCKET_READ", &pUnit, nil, nil, kT, &eikOp)
+var s00ve = f("BITBUCKET_WRITE", &pUnit, nil, nil, kT, &e00ve)
+var sin80 = f("BITBUCKET_ADMIN", &pUnit, nil, nil, kT, &ein80)
+var sDvxK = s(&iDvxK, &mDvxK, nil, kL, &eDvxK)
+var sAEQM = f("member", &iYKOJ, &mYKOJ, nil, ke, &eAEQM)
+var sckei = s(&ickei, &mckei, nil, ke, &eckei)
+var scngN = f("DISABLED", &pUnit, nil, nil, kT, &ecngN)
+var s1uNq = f("ALL_PULL_REQUESTS", &pUnit, nil, nil, kT, &e1uNq)
+var svHaT = f("FORK_PULL_REQUESTS", &pUnit, nil, nil, kT, &evHaT)
+var sXLJu = s(&iXLJu, &mXLJu, nil, kT, &eXLJu)
+var s0Euw = f("requiresCommentApproval", &ickei, &mckei, nil, ke, &e0Euw)
+var spY96 = f("approverRoles", &iDvxK, &mDvxK, nil, kL, &epY96)
+var s5V4O = s(&i5V4O, &m5V4O, nil, kT, &e5V4O)
+var s36Ri = f("credential", &i5PaG, nil, nil, ks, &e36Ri)
+var sbGG0 = f("credentialProvider", &izD5A, &mzD5A, nil, ke, &ebGG0)
+var suRru = s(&iuRru, &muRru, nil, kT, &euRru)
+var swMaA = f("arn", &i5PaG, nil, nil, ks, &ewMaA)
+var sgLlb = f("type", &ifIEy, &mfIEy, nil, ke, &egLlb)
+var shoZs = f("name", &iLdlk, nil, nil, ks, &ehoZs)
+var sG4PA = f("reportGroupArn", &i5PaG, nil, nil, ks, &eG4PA)
+var suMi0 = f("executionId", &iLdlk, nil, nil, ks, &euMi0)
+var sQFPZ = f("status", &ilu1H, &mlu1H, nil, ke, &eQFPZ)
+var slZha = f("created", &inIVj, nil, nil, kt, &elZha)
+var sLZxB = f("expired", &inIVj, nil, nil, kt, &eLZxB)
+var sLaQw = f("exportConfig", &iSkql, &mSkql, nil, kT, &eLaQw)
+var srMZi = f("truncated", &ig9va, nil, nil, kz, &erMZi)
+var sAp0G = f("testSummary", &i1mX7, &m1mX7, nil, kT, &eAp0G)
+var s936M = f("codeCoverageSummary", &iibea, &mibea, nil, kT, &e936M)
+var sic00 = s(&iic00, &mic00, nil, kL, &eic00)
+var sNmGi = f("member", &i5PaG, nil, nil, ks, &eNmGi)
+var ssPw0 = s(&isPw0, &msPw0, nil, ke, &esPw0)
+var sksvd = f("LINE_COVERAGE_PERCENTAGE", &pUnit, nil, nil, kT, &eksvd)
+var sKYHi = f("FILE_PATH", &pUnit, nil, nil, kT, &eKYHi)
+var sSkql = s(&iSkql, &mSkql, nil, kT, &eSkql)
+var s9WA1 = f("exportConfigType", &iIPja, &mIPja, nil, ke, &e9WA1)
+var sJklF = f("s3Destination", &iVQhD, &mVQhD, nil, kT, &eJklF)
+var sIPja = s(&iIPja, &mIPja, nil, ke, &eIPja)
+var suhlN = f("S3", &pUnit, nil, nil, kT, &euhlN)
+var sIMOT = f("NO_EXPORT", &pUnit, nil, nil, kT, &eIMOT)
+var sNfwe = s(&iNfwe, &mNfwe, nil, kT, &eNfwe)
+var sZ9bi = f("status", &ilu1H, &mlu1H, nil, ke, &eZ9bi)
+var snpyG = s(&inpyG, &mnpyG, nil, kT, &enpyG)
+var sHAAo = f("arn", &i5PaG, nil, nil, ks, &eHAAo)
+var sxh9q = f("name", &iuSBK, nil, nil, ks, &exh9q)
+var s7oVV = f("type", &ifIEy, &mfIEy, nil, ke, &e7oVV)
+var sagJ1 = f("exportConfig", &iSkql, &mSkql, nil, kT, &eagJ1)
+var s2bGv = f("created", &inIVj, nil, nil, kt, &e2bGv)
+var seUyl = f("lastModified", &inIVj, nil, nil, kt, &eeUyl)
+var sSMwF = f("tags", &ivT8A, &mvT8A, nil, kL, &eSMwF)
+var sc9PH = f("status", &ivatM, &mvatM, nil, ke, &ec9PH)
+var swRRe = s(&iwRRe, &mwRRe, nil, kL, &ewRRe)
+var sXzTs = f("member", &i5PaG, nil, nil, ks, &eXzTs)
+var suSBK = s(&iuSBK, nil, nil, ks, &euSBK)
+var sRgb9 = s(&iRgb9, &mRgb9, nil, kL, &eRgb9)
+var slKiK = f("member", &inpyG, &mnpyG, nil, kT, &elKiK)
+var sKDWe = s(&iKDWe, &mKDWe, nil, ke, &eKDWe)
+var sbkQo = f("NAME", &pUnit, nil, nil, kT, &ebkQo)
+var sgpD0 = f("CREATED_TIME", &pUnit, nil, nil, kT, &egpD0)
+var s5xzu = f("LAST_MODIFIED_TIME", &pUnit, nil, nil, kT, &e5xzu)
+var svatM = s(&ivatM, &mvatM, nil, ke, &evatM)
+var s8AQ5 = f("ACTIVE", &pUnit, nil, nil, kT, &e8AQ5)
+var sw4HE = f("DELETING", &pUnit, nil, nil, kT, &ew4HE)
+var s8Du5 = s(&i8Du5, &m8Du5, nil, ke, &e8Du5)
+var sEtqE = f("PASS_RATE", &pUnit, nil, nil, kT, &eEtqE)
+var sHGmi = f("DURATION", &pUnit, nil, nil, kT, &eHGmi)
+var sELAF = f("TOTAL", &pUnit, nil, nil, kT, &eELAF)
+var suRKp = f("LINE_COVERAGE", &pUnit, nil, nil, kT, &euRKp)
+var sGWqy = f("LINES_COVERED", &pUnit, nil, nil, kT, &eGWqy)
+var sXSzt = f("LINES_MISSED", &pUnit, nil, nil, kT, &eXSzt)
+var siYJM = f("BRANCH_COVERAGE", &pUnit, nil, nil, kT, &eiYJM)
+var sYGDf = f("BRANCHES_COVERED", &pUnit, nil, nil, kT, &eYGDf)
+var sJspx = f("BRANCHES_MISSED", &pUnit, nil, nil, kT, &eJspx)
+var scbvW = s(&icbvW, &mcbvW, nil, kL, &ecbvW)
+var sKILl = f("member", &i6BGr, &m6BGr, nil, kT, &eKILl)
+var s1Rc9 = s(&i1Rc9, &m1Rc9, nil, kT, &e1Rc9)
+var sGKtk = f("average", &iLdlk, nil, nil, ks, &eGKtk)
+var sII6n = f("max", &iLdlk, nil, nil, ks, &eII6n)
+var sVsTn = f("min", &iLdlk, nil, nil, ks, &eVsTn)
+var sMDba = s(&iMDba, &mMDba, nil, ke, &eMDba)
+var sZSP4 = f("ZIP", &pUnit, nil, nil, kT, &eZSP4)
+var smaBZ = f("NONE", &pUnit, nil, nil, kT, &emaBZ)
+var simwv = s(&iimwv, &mimwv, nil, kL, &eimwv)
+var su7kD = f("member", &iuRru, &muRru, nil, kT, &eu7kD)
+var sS2Q8 = s(&iS2Q8, &mS2Q8, nil, kM, &eS2Q8)
+var s8SRi = f("key", &iLdlk, nil, nil, ks, &e8SRi)
+var sOeEK = f("value", &iN64G, nil, nil, ki, &eOeEK)
+var slu1H = s(&ilu1H, &mlu1H, nil, ke, &elu1H)
+var sfcNv = f("GENERATING", &pUnit, nil, nil, kT, &efcNv)
+var sc3rr = f("SUCCEEDED", &pUnit, nil, nil, kT, &ec3rr)
+var sAjLJ = f("FAILED", &pUnit, nil, nil, kT, &eAjLJ)
+var sC2xB = f("INCOMPLETE", &pUnit, nil, nil, kT, &eC2xB)
+var szYC6 = f("DELETING", &pUnit, nil, nil, kT, &ezYC6)
+var sfIEy = s(&ifIEy, &mfIEy, nil, ke, &efIEy)
+var snwjX = f("TEST", &pUnit, nil, nil, kT, &enwjX)
+var szVN7 = f("CODE_COVERAGE", &pUnit, nil, nil, kT, &ezVN7)
+var s6BGr = s(&i6BGr, &m6BGr, nil, kT, &e6BGr)
+var sV4bO = f("reportArn", &i5PaG, nil, nil, ks, &eV4bO)
+var syOQN = f("data", &iLdlk, nil, nil, ks, &eyOQN)
+var s9IgC = s(&i9IgC, &m9IgC, nil, kT, &e9IgC)
+var s8LfB = f("type", &iZ6au, &mZ6au, nil, ke, &e8LfB)
+var sFRCf = f("location", &iLdlk, nil, nil, ks, &eFRCf)
+var sZZyJ = f("identifier", &iLdlk, nil, nil, ks, &eZZyJ)
+var sNNjF = s(&iNNjF, &mNNjF, nil, kL, &eNNjF)
+var sCbdt = f("member", &i9IgC, &m9IgC, nil, kT, &eCbdt)
+var smHkZ = s(&imHkZ, &mmHkZ, &t1, kT, &emHkZ)
+var sc2lS = f("message", &iLdlk, nil, nil, ks, &ec2lS)
+var svunP = s(&ivunP, &mvunP, &t1, kT, &evunP)
+var szfzD = f("message", &iLdlk, nil, nil, ks, &ezfzD)
+var sl3K3 = s(&il3K3, &ml3K3, nil, ke, &el3K3)
+var sapcG = f("RETRY_ALL_BUILDS", &pUnit, nil, nil, kT, &eapcG)
+var s43tM = f("RETRY_FAILED_BUILDS", &pUnit, nil, nil, kT, &e43tM)
+var sU3at = s(&iU3at, &mU3at, nil, kT, &eU3at)
+var s4mVe = f("status", &itLZ0, &mtLZ0, nil, ke, &e4mVe)
+var sbBGb = f("location", &iLdlk, nil, nil, ks, &ebBGb)
+var sTVdM = f("encryptionDisabled", &ig9va, nil, nil, kz, &eTVdM)
+var syc60 = f("bucketOwnerAccess", &iEGeW, &mEGeW, nil, ke, &eyc60)
+var sVQhD = s(&iVQhD, &mVQhD, nil, kT, &eVQhD)
+var sY8X1 = f("bucket", &i5PaG, nil, nil, ks, &eY8X1)
+var sXCJo = f("bucketOwner", &iLdlk, nil, nil, ks, &eXCJo)
+var sa7E1 = f("path", &iLdlk, nil, nil, ks, &ea7E1)
+var sd9A9 = f("packaging", &iMDba, &mMDba, nil, ke, &ed9A9)
+var s2iry = f("encryptionKey", &i5PaG, nil, nil, ks, &e2iry)
+var saSMh = f("encryptionDisabled", &ig9va, nil, nil, kz, &eaSMh)
+var shGGf = s(&ihGGf, &mhGGf, nil, kT, &ehGGf)
+var sxamJ = f("id", &i5PaG, nil, nil, ks, &examJ)
+var s2mSR = f("arn", &i5PaG, nil, nil, ks, &e2mSR)
+var sIxZQ = f("projectName", &i5PaG, nil, nil, ks, &eIxZQ)
+var s8GrA = f("requestTime", &inIVj, nil, nil, kt, &e8GrA)
+var sT3CI = f("startTime", &inIVj, nil, nil, kt, &eT3CI)
+var sa3b4 = f("endTime", &inIVj, nil, nil, kt, &ea3b4)
+var sTgo7 = f("status", &iLdlk, nil, nil, ks, &eTgo7)
+var sc0Xe = f("source", &ic09n, &mc09n, nil, kT, &ec0Xe)
+var sXaS5 = f("sourceVersion", &i5PaG, nil, nil, ks, &eXaS5)
+var sI8P2 = f("secondarySources", &i2QcF, &m2QcF, nil, kL, &eI8P2)
+var sDyzD = f("secondarySourceVersions", &ixFcL, &mxFcL, nil, kL, &eDyzD)
+var s3XOL = f("environment", &i1xbm, &m1xbm, nil, kT, &e3XOL)
+var soLCW = f("fileSystemLocations", &ieXGc, &meXGc, nil, kL, &eoLCW)
+var sFA2f = f("timeoutInMinutes", &iN64G, nil, nil, ki, &eFA2f)
+var sF7yi = f("queuedTimeoutInMinutes", &iN64G, nil, nil, ki, &eF7yi)
+var stJXO = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &etJXO)
+var s2Awh = f("logConfig", &inVsf, &mnVsf, nil, kT, &e2Awh)
+var sg50Y = f("encryptionKey", &i5PaG, nil, nil, ks, &eg50Y)
+var sQHVN = f("serviceRole", &i5PaG, nil, nil, ks, &eQHVN)
+var sTXtF = f("currentSession", &iAMDy, &mAMDy, nil, kT, &eTXtF)
+var s9HnO = s(&i9HnO, &m9HnO, nil, kL, &e9HnO)
+var sWYoM = f("member", &ihGGf, &mhGGf, nil, kT, &eWYoM)
+var skhl8 = s(&ikhl8, &mkhl8, nil, kL, &ekhl8)
+var sxgtq = f("member", &i5PaG, nil, nil, ks, &exgtq)
+var sAMDy = s(&iAMDy, &mAMDy, nil, kT, &eAMDy)
+var s5NBS = f("id", &i5PaG, nil, nil, ks, &e5NBS)
+var sz7iX = f("status", &iLdlk, nil, nil, ks, &ez7iX)
+var sJehB = f("startTime", &inIVj, nil, nil, kt, &eJehB)
+var s27yl = f("endTime", &inIVj, nil, nil, kt, &e27yl)
+var sWF7T = f("currentPhase", &iLdlk, nil, nil, ks, &eWF7T)
+var s5Bne = f("phases", &imowF, &mmowF, nil, kL, &e5Bne)
+var slB23 = f("resolvedSourceVersion", &i5PaG, nil, nil, ks, &elB23)
+var sxApK = f("logs", &ifALq, &mfALq, nil, kT, &exApK)
+var sbVFx = f("networkInterface", &ii8co, &mi8co, nil, kT, &ebVFx)
+var sHZsI = s(&iHZsI, &mHZsI, nil, kT, &eHZsI)
+var saNnN = f("phaseType", &iLdlk, nil, nil, ks, &eaNnN)
+var sRVsB = f("phaseStatus", &iDStX, &mDStX, nil, ke, &eRVsB)
+var s7L9V = f("startTime", &inIVj, nil, nil, kt, &e7L9V)
+var stoUI = f("endTime", &inIVj, nil, nil, kt, &etoUI)
+var sWRdG = f("durationInSeconds", &iLFI4, nil, nil, kl, &eWRdG)
+var sk6E0 = f("contexts", &i25Hu, &m25Hu, nil, kL, &ek6E0)
+var smowF = s(&imowF, &mmowF, nil, kL, &emowF)
+var spMbv = f("member", &iHZsI, &mHZsI, nil, kT, &epMbv)
+var s68kL = s(&i68kL, &m68kL, nil, kT, &e68kL)
+var sEPuA = f("scalingType", &iUpPR, &mUpPR, nil, ke, &eEPuA)
+var sTSNa = f("targetTrackingScalingConfigs", &ijTHD, &mjTHD, nil, kL, &eTSNa)
+var s1unW = f("maxCapacity", &iZrg2, nil, nil, ki, &e1unW)
+var sHA9W = s(&iHA9W, &mHA9W, nil, kT, &eHA9W)
+var sOnGR = f("scalingType", &iUpPR, &mUpPR, nil, ke, &eOnGR)
+var sWefV = f("targetTrackingScalingConfigs", &ijTHD, &mjTHD, nil, kL, &eWefV)
+var staPl = f("maxCapacity", &iZrg2, nil, nil, ki, &etaPl)
+var sMpll = f("desiredCapacity", &iZrg2, nil, nil, ki, &eMpll)
+var sOdPl = s(&iOdPl, &mOdPl, nil, kT, &eOdPl)
+var saQ7R = f("name", &iLdlk, nil, nil, ks, &eaQ7R)
+var smLuq = f("domain", &iLdlk, nil, nil, ks, &emLuq)
+var sTaH9 = f("scope", &ilVGt, &mlVGt, nil, ke, &eTaH9)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &i5PaG, nil, nil, ks, &e0WCH)
+var s2oqC = s(&i2oqC, nil, &t3, ks, &e2oqC)
+var soSOf = s(&ioSOf, nil, &t3, ks, &eoSOf)
+var sM8Bo = s(&iM8Bo, &mM8Bo, nil, ke, &eM8Bo)
+var stGb0 = f("GITHUB", &pUnit, nil, nil, kT, &etGb0)
+var sw0mr = f("BITBUCKET", &pUnit, nil, nil, kT, &ew0mr)
+var saRU8 = f("GITHUB_ENTERPRISE", &pUnit, nil, nil, kT, &eaRU8)
+var sH4yn = f("GITLAB", &pUnit, nil, nil, kT, &eH4yn)
+var sXRuL = f("GITLAB_SELF_MANAGED", &pUnit, nil, nil, kT, &eXRuL)
+var sRk3z = s(&iRk3z, &mRk3z, nil, ke, &eRk3z)
+var sEmNY = f("ARN", &pUnit, nil, nil, kT, &eEmNY)
+var sr2gd = f("MODIFIED_TIME", &pUnit, nil, nil, kT, &er2gd)
+var sYX7O = s(&iYX7O, &mYX7O, nil, ke, &eYX7O)
+var sNxyo = f("ASCENDING", &pUnit, nil, nil, kT, &eNxyo)
+var sdJyg = f("DESCENDING", &pUnit, nil, nil, kT, &edJyg)
+var shtg1 = s(&ihtg1, &mhtg1, nil, kT, &ehtg1)
+var s8fIb = f("type", &iT9aq, &mT9aq, nil, ke, &e8fIb)
+var sBErQ = f("resource", &iLdlk, nil, nil, ks, &eBErQ)
+var sT9aq = s(&iT9aq, &mT9aq, nil, ke, &eT9aq)
+var sD0Ug = f("OAUTH", &pUnit, nil, nil, kT, &eD0Ug)
+var sEyuL = f("CODECONNECTIONS", &pUnit, nil, nil, kT, &eEyuL)
+var saitw = f("SECRETS_MANAGER", &pUnit, nil, nil, kT, &eaitw)
+var sxwZF = s(&ixwZF, &mxwZF, nil, kT, &exwZF)
+var sFuD7 = f("arn", &i5PaG, nil, nil, ks, &eFuD7)
+var scYj1 = f("serverType", &iM8Bo, &mM8Bo, nil, ke, &ecYj1)
+var sCcqu = f("authType", &ioJTG, &moJTG, nil, ke, &eCcqu)
+var s9UPg = f("resource", &iLdlk, nil, nil, ks, &e9UPg)
+var ss7Bp = s(&is7Bp, &ms7Bp, nil, kL, &es7Bp)
+var szQdU = f("member", &ixwZF, &mxwZF, nil, kT, &ezQdU)
+var scspI = s(&icspI, &mcspI, nil, ke, &ecspI)
+var sASwL = f("CODECOMMIT", &pUnit, nil, nil, kT, &eASwL)
+var sCiyf = f("CODEPIPELINE", &pUnit, nil, nil, kT, &eCiyf)
+var sccor = f("GITHUB", &pUnit, nil, nil, kT, &eccor)
+var s9otN = f("GITLAB", &pUnit, nil, nil, kT, &e9otN)
+var stDVo = f("GITLAB_SELF_MANAGED", &pUnit, nil, nil, kT, &etDVo)
+var sDVpO = f("S3", &pUnit, nil, nil, kT, &eDVpO)
+var saj15 = f("BITBUCKET", &pUnit, nil, nil, kT, &eaj15)
+var sHCVw = f("GITHUB_ENTERPRISE", &pUnit, nil, nil, kT, &eHCVw)
+var sLGb4 = f("NO_SOURCE", &pUnit, nil, nil, kT, &eLGb4)
+var sgw6D = s(&igw6D, &mgw6D, nil, kT, &egw6D)
+var sYt4P = f("sessionId", &iLdlk, nil, nil, ks, &eYt4P)
+var sDdRu = f("tokenValue", &iLdlk, nil, nil, ks, &eDdRu)
+var sJGi4 = f("streamUrl", &iLdlk, nil, nil, ks, &eJGi4)
+var sDStX = s(&iDStX, &mDStX, nil, ke, &eDStX)
+var scdez = f("SUCCEEDED", &pUnit, nil, nil, kT, &ecdez)
+var smXV9 = f("FAILED", &pUnit, nil, nil, kT, &emXV9)
+var sSchZ = f("FAULT", &pUnit, nil, nil, kT, &eSchZ)
+var s7JhH = f("TIMED_OUT", &pUnit, nil, nil, kT, &e7JhH)
+var srtxG = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ertxG)
+var speOr = f("STOPPED", &pUnit, nil, nil, kT, &epeOr)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sqL0A = s(&iqL0A, &mqL0A, nil, kL, &eqL0A)
+var sF8Yu = f("member", &i5PaG, nil, nil, ks, &eF8Yu)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &iFsX6, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &idhxs, nil, nil, ks, &eLq6I)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var seYgs = s(&ieYgs, &meYgs, nil, kT, &eeYgs)
+var s75pQ = f("metricType", &i9MeQ, &m9MeQ, nil, ke, &e75pQ)
+var sTT9L = f("targetValue", &iEqOX, nil, nil, kx, &eTT9L)
+var sjTHD = s(&ijTHD, &mjTHD, nil, kL, &ejTHD)
+var sF7A0 = f("member", &ieYgs, &meYgs, nil, kT, &eF7A0)
+var sZFKa = s(&iZFKa, &mZFKa, nil, kT, &eZFKa)
+var sa1vd = f("reportArn", &i5PaG, nil, nil, ks, &ea1vd)
+var s4I1L = f("testRawDataPath", &iLdlk, nil, nil, ks, &e4I1L)
+var sOpIl = f("prefix", &iLdlk, nil, nil, ks, &eOpIl)
+var s1vqq = f("name", &iLdlk, nil, nil, ks, &e1vqq)
+var sdYuf = f("status", &iLdlk, nil, nil, ks, &edYuf)
+var s49Lx = f("durationInNanoSeconds", &iLFI4, nil, nil, kl, &e49Lx)
+var sXSTe = f("message", &iLdlk, nil, nil, ks, &eXSTe)
+var szGna = f("expired", &inIVj, nil, nil, kt, &ezGna)
+var sul6F = f("testSuiteName", &iLdlk, nil, nil, ks, &eul6F)
+var sOdTL = s(&iOdTL, &mOdTL, nil, kT, &eOdTL)
+var sACJv = f("status", &iLdlk, nil, nil, ks, &eACJv)
+var ssVRm = f("keyword", &iLdlk, nil, nil, ks, &esVRm)
+var sHf7P = s(&iHf7P, &mHf7P, nil, kL, &eHf7P)
+var sNqmf = f("member", &iZFKa, &mZFKa, nil, kT, &eNqmf)
+var s1mX7 = s(&i1mX7, &m1mX7, nil, kT, &e1mX7)
+var sx1tX = f("total", &iN64G, nil, nil, ki, &ex1tX)
+var s0DxK = f("statusCounts", &iS2Q8, &mS2Q8, nil, kM, &e0DxK)
+var s8Jj4 = f("durationInNanoSeconds", &iLFI4, nil, nil, kl, &e8Jj4)
+var shQot = s(&ihQot, nil, nil, ki, &ehQot)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sdhxs = s(&idhxs, nil, nil, ks, &edhxs)
+var sCMDq = s(&iCMDq, &mCMDq, nil, kT, &eCMDq)
+var sq07Q = f("vpcId", &i5PaG, nil, nil, ks, &eq07Q)
+var s6rYw = f("subnets", &iqL0A, &mqL0A, nil, kL, &e6rYw)
+var sUoYM = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eUoYM)
+var sjmoK = s(&ijmoK, &mjmoK, nil, kT, &ejmoK)
+var sBX4A = f("url", &i5PaG, nil, nil, ks, &eBX4A)
+var sAAdE = f("payloadUrl", &i5PaG, nil, nil, ks, &eAAdE)
+var sELbn = f("secret", &i5PaG, nil, nil, ks, &eELbn)
+var sBmux = f("branchFilter", &iLdlk, nil, nil, ks, &eBmux)
+var snY0i = f("filterGroups", &ilV5h, &mlV5h, nil, kL, &enY0i)
+var sSeaW = f("buildType", &itL3J, &mtL3J, nil, ke, &eSeaW)
+var szzor = f("manualCreation", &ig9va, nil, nil, kz, &ezzor)
+var sfSwr = f("lastModifiedSecret", &inIVj, nil, nil, kt, &efSwr)
+var sR3Nb = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &eR3Nb)
+var sujqt = f("status", &ijyY1, &mjyY1, nil, ke, &eujqt)
+var s0fW9 = f("statusMessage", &iLdlk, nil, nil, ks, &e0fW9)
+var sr7Kp = f("pullRequestBuildPolicy", &iXLJu, &mXLJu, nil, kT, &er7Kp)
+var stL3J = s(&itL3J, &mtL3J, nil, ke, &etL3J)
+var snOI3 = f("BUILD", &pUnit, nil, nil, kT, &enOI3)
+var sAEUP = f("BUILD_BATCH", &pUnit, nil, nil, kT, &eAEUP)
+var sVQ5f = f("RUNNER_BUILDKITE_BUILD", &pUnit, nil, nil, kT, &eVQ5f)
+var sdwm8 = s(&idwm8, &mdwm8, nil, kT, &edwm8)
+var sivGe = f("type", &ihsV0, &mhsV0, nil, ke, &eivGe)
+var sBLbn = f("pattern", &iLdlk, nil, nil, ks, &eBLbn)
+var swuNn = f("excludeMatchedPattern", &ig9va, nil, nil, kz, &ewuNn)
+var shsV0 = s(&ihsV0, &mhsV0, nil, ke, &ehsV0)
+var sRhNg = f("EVENT", &pUnit, nil, nil, kT, &eRhNg)
+var sWERA = f("BASE_REF", &pUnit, nil, nil, kT, &eWERA)
+var sWhj4 = f("HEAD_REF", &pUnit, nil, nil, kT, &eWhj4)
+var sbVj9 = f("ACTOR_ACCOUNT_ID", &pUnit, nil, nil, kT, &ebVj9)
+var shsfS = f("FILE_PATH", &pUnit, nil, nil, kT, &ehsfS)
+var sQl7Y = f("COMMIT_MESSAGE", &pUnit, nil, nil, kT, &eQl7Y)
+var sl0lw = f("WORKFLOW_NAME", &pUnit, nil, nil, kT, &el0lw)
+var sTH1W = f("TAG_NAME", &pUnit, nil, nil, kT, &eTH1W)
+var sAFv3 = f("RELEASE_NAME", &pUnit, nil, nil, kT, &eAFv3)
+var swQNq = f("REPOSITORY_NAME", &pUnit, nil, nil, kT, &ewQNq)
+var syBqy = f("ORGANIZATION_NAME", &pUnit, nil, nil, kT, &eyBqy)
+var slVGt = s(&ilVGt, &mlVGt, nil, ke, &elVGt)
+var subCP = f("GITHUB_ORGANIZATION", &pUnit, nil, nil, kT, &eubCP)
+var sy564 = f("GITHUB_GLOBAL", &pUnit, nil, nil, kT, &ey564)
+var sPzch = f("GITLAB_GROUP", &pUnit, nil, nil, kT, &ePzch)
+var sjyY1 = s(&ijyY1, &mjyY1, nil, ke, &ejyY1)
+var sDNr1 = f("CREATING", &pUnit, nil, nil, kT, &eDNr1)
+var sQfZu = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eQfZu)
+var sWna6 = f("ACTIVE", &pUnit, nil, nil, kT, &eWna6)
+var sDv00 = f("DELETING", &pUnit, nil, nil, kT, &eDv00)
+var sg9va = s(&ig9va, nil, nil, kz, &eg9va)
+var sEqOX = s(&iEqOX, nil, nil, kx, &eEqOX)
+var sN64G = s(&iN64G, nil, nil, ki, &eN64G)
+var sLFI4 = s(&iLFI4, nil, nil, kl, &eLFI4)
+var sQwsZ = s(&iQwsZ, &mQwsZ, nil, kT, &eQwsZ)
+var sntM2 = f("ids", &iIQKv, &mIQKv, nil, kL, &entM2)
+var syXoF = s(&iyXoF, &myXoF, nil, kT, &eyXoF)
+var s1rRH = f("buildsDeleted", &iIQKv, &mIQKv, nil, kL, &e1rRH)
+var sAc6X = f("buildsNotDeleted", &ino4I, &mno4I, nil, kL, &eAc6X)
+var sE60o = s(&iE60o, &mE60o, nil, kT, &eE60o)
+var snSvx = f("ids", &in76V, &mn76V, nil, kL, &enSvx)
+var sZdch = s(&iZdch, &mZdch, nil, kT, &eZdch)
+var s1pHI = f("buildBatches", &idS2l, &mdS2l, nil, kL, &e1pHI)
+var szL3V = f("buildBatchesNotFound", &in76V, &mn76V, nil, kL, &ezL3V)
+var sAYeb = s(&iAYeb, &mAYeb, nil, kT, &eAYeb)
+var sR8tt = f("ids", &iIQKv, &mIQKv, nil, kL, &eR8tt)
+var sYjd3 = s(&iYjd3, &mYjd3, nil, kT, &eYjd3)
+var s00Mg = f("builds", &i0zIW, &m0zIW, nil, kL, &e00Mg)
+var sVJ1K = f("buildsNotFound", &iIQKv, &mIQKv, nil, kL, &eVJ1K)
+var sU8Ns = s(&iU8Ns, &mU8Ns, nil, kT, &eU8Ns)
+var shoK6 = f("sandboxId", &i5PaG, nil, nil, ks, &ehoK6)
+var swOa1 = f("commandExecutionIds", &iA3h0, &mA3h0, nil, kL, &ewOa1)
+var sZl9m = s(&iZl9m, &mZl9m, nil, kT, &eZl9m)
+var s3VMK = f("commandExecutions", &ivWM1, &mvWM1, nil, kL, &e3VMK)
+var sTyr9 = f("commandExecutionsNotFound", &iA3h0, &mA3h0, nil, kL, &eTyr9)
+var sF9q2 = s(&iF9q2, &mF9q2, nil, kT, &eF9q2)
+var syaSD = f("names", &i9zyL, &m9zyL, nil, kL, &eyaSD)
+var s3ZwP = s(&i3ZwP, &m3ZwP, nil, kT, &e3ZwP)
+var sSTWA = f("fleets", &iRKKC, &mRKKC, nil, kL, &eSTWA)
+var s14fU = f("fleetsNotFound", &i9zyL, &m9zyL, nil, kL, &e14fU)
+var spjFf = s(&ipjFf, &mpjFf, nil, kT, &epjFf)
+var sV5Y2 = f("names", &i4jq2, &m4jq2, nil, kL, &eV5Y2)
+var sHH3V = s(&iHH3V, &mHH3V, nil, kT, &eHH3V)
+var s39gC = f("projects", &iMdE8, &mMdE8, nil, kL, &e39gC)
+var s2cnn = f("projectsNotFound", &i4jq2, &m4jq2, nil, kL, &e2cnn)
+var suQRb = s(&iuQRb, &muQRb, nil, kT, &euQRb)
+var sVaxn = f("reportGroupArns", &iwRRe, &mwRRe, nil, kL, &eVaxn)
+var ssDo3 = s(&isDo3, &msDo3, nil, kT, &esDo3)
+var sRXmI = f("reportGroups", &iRgb9, &mRgb9, nil, kL, &eRXmI)
+var sECVe = f("reportGroupsNotFound", &iwRRe, &mwRRe, nil, kL, &eECVe)
+var szwDu = s(&izwDu, &mzwDu, nil, kT, &ezwDu)
+var seRts = f("reportArns", &iic00, &mic00, nil, kL, &eeRts)
+var sie2r = s(&iie2r, &mie2r, nil, kT, &eie2r)
+var ssFFV = f("reports", &iimwv, &mimwv, nil, kL, &esFFV)
+var s5Kr5 = f("reportsNotFound", &iic00, &mic00, nil, kL, &e5Kr5)
+var sUuBl = s(&iUuBl, &mUuBl, nil, kT, &eUuBl)
+var sYDm7 = f("ids", &ikhl8, &mkhl8, nil, kL, &eYDm7)
+var sqMv1 = s(&iqMv1, &mqMv1, nil, kT, &eqMv1)
+var sq3kM = f("sandboxes", &i9HnO, &m9HnO, nil, kL, &eq3kM)
+var sWEGf = f("sandboxesNotFound", &ikhl8, &mkhl8, nil, kL, &eWEGf)
+var s9n6p = s(&i9n6p, &m9n6p, nil, kT, &e9n6p)
+var scRb7 = f("name", &iBBga, nil, nil, ks, &ecRb7)
+var sUcHT = f("baseCapacity", &iZrg2, nil, nil, ki, &eUcHT)
+var s73dF = f("environmentType", &iDbEg, &mDbEg, nil, ke, &e73dF)
+var sScVM = f("computeType", &ii1z0, &mi1z0, nil, ke, &eScVM)
+var sLnGz = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kT, &eLnGz)
+var st5Nu = f("scalingConfiguration", &i68kL, &m68kL, nil, kT, &et5Nu)
+var sXIBp = f("overflowBehavior", &i8OJU, &m8OJU, nil, ke, &eXIBp)
+var spojQ = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &epojQ)
+var sSwK3 = f("proxyConfiguration", &iiQg6, &miQg6, nil, kT, &eSwK3)
+var s9Io4 = f("imageId", &i5PaG, nil, nil, ks, &e9Io4)
+var sJmvi = f("fleetServiceRole", &i5PaG, nil, nil, ks, &eJmvi)
+var sQAMl = f("tags", &ivT8A, &mvT8A, nil, kL, &eQAMl)
+var smHcI = s(&imHcI, &mmHcI, nil, kT, &emHcI)
+var sDIMU = f("fleet", &i2eG2, &m2eG2, nil, kT, &eDIMU)
+var sd9JK = s(&id9JK, &md9JK, nil, kT, &ed9JK)
+var sIqRv = f("name", &ilGyu, nil, nil, ks, &eIqRv)
+var s0Brq = f("description", &itGC5, nil, nil, ks, &e0Brq)
+var sz4BI = f("source", &ic09n, &mc09n, nil, kT, &ez4BI)
+var s6bOG = f("secondarySources", &i2QcF, &m2QcF, nil, kL, &e6bOG)
+var sXhTj = f("sourceVersion", &iLdlk, nil, nil, ks, &eXhTj)
+var spm7M = f("secondarySourceVersions", &ixFcL, &mxFcL, nil, kL, &epm7M)
+var sokBI = f("artifacts", &iZUK4, &mZUK4, nil, kT, &eokBI)
+var sk81D = f("secondaryArtifacts", &i1LvL, &m1LvL, nil, kL, &ek81D)
+var sqF4i = f("cache", &iFYzq, &mFYzq, nil, kT, &eqF4i)
+var sh2rz = f("environment", &i1xbm, &m1xbm, nil, kT, &eh2rz)
+var sa4Ju = f("serviceRole", &i5PaG, nil, nil, ks, &ea4Ju)
+var stHOD = f("timeoutInMinutes", &iLPz4, nil, nil, ki, &etHOD)
+var sNLLz = f("queuedTimeoutInMinutes", &ihQot, nil, nil, ki, &eNLLz)
+var s9paU = f("encryptionKey", &i5PaG, nil, nil, ks, &e9paU)
+var s177T = f("tags", &ivT8A, &mvT8A, nil, kL, &e177T)
+var s3A4K = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &e3A4K)
+var sWTJr = f("badgeEnabled", &ig9va, nil, nil, kz, &eWTJr)
+var s3cDs = f("logsConfig", &inVsf, &mnVsf, nil, kT, &e3cDs)
+var soksf = f("fileSystemLocations", &ieXGc, &meXGc, nil, kL, &eoksf)
+var sHBtm = f("buildBatchConfig", &ire0i, &mre0i, nil, kT, &eHBtm)
+var sWlLf = f("concurrentBuildLimit", &iN64G, nil, nil, ki, &eWlLf)
+var sPS4f = f("autoRetryLimit", &iN64G, nil, nil, ki, &ePS4f)
+var sUdqC = s(&iUdqC, &mUdqC, nil, kT, &eUdqC)
+var sovc3 = f("project", &iz2Wa, &mz2Wa, nil, kT, &eovc3)
+var s5IyM = s(&i5IyM, &m5IyM, nil, kT, &e5IyM)
+var sKYgO = f("name", &iuSBK, nil, nil, ks, &eKYgO)
+var sAwv2 = f("type", &ifIEy, &mfIEy, nil, ke, &eAwv2)
+var sHCnS = f("exportConfig", &iSkql, &mSkql, nil, kT, &eHCnS)
+var s8Swl = f("tags", &ivT8A, &mvT8A, nil, kL, &e8Swl)
+var sywBy = s(&iywBy, &mywBy, nil, kT, &eywBy)
+var sTJK0 = f("reportGroup", &inpyG, &mnpyG, nil, kT, &eTJK0)
+var sBIhI = s(&iBIhI, &mBIhI, nil, kT, &eBIhI)
+var sy4bk = f("projectName", &ilGyu, nil, nil, ks, &ey4bk)
+var s5t7f = f("branchFilter", &iLdlk, nil, nil, ks, &e5t7f)
+var sPWYu = f("filterGroups", &ilV5h, &mlV5h, nil, kL, &ePWYu)
+var sw3ir = f("buildType", &itL3J, &mtL3J, nil, ke, &ew3ir)
+var sJqiy = f("manualCreation", &ig9va, nil, nil, kz, &eJqiy)
+var szUtO = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &ezUtO)
+var sXpU0 = f("pullRequestBuildPolicy", &iXLJu, &mXLJu, nil, kT, &eXpU0)
+var siLLw = s(&iiLLw, &miLLw, nil, kT, &eiLLw)
+var sHxvW = f("webhook", &ijmoK, &mjmoK, nil, kT, &eHxvW)
+var sGYYh = s(&iGYYh, &mGYYh, nil, kT, &eGYYh)
+var slO5I = f("id", &i5PaG, nil, nil, ks, &elO5I)
+var sVykH = s(&iVykH, &mVykH, nil, kT, &eVykH)
+var sxcfv = f("statusCode", &iLdlk, nil, nil, ks, &excfv)
+var sExZg = f("buildsDeleted", &iIQKv, &mIQKv, nil, kL, &eExZg)
+var sjv7G = f("buildsNotDeleted", &ino4I, &mno4I, nil, kL, &ejv7G)
+var sb2ry = s(&ib2ry, &mb2ry, nil, kT, &eb2ry)
+var sDn6v = f("arn", &i5PaG, nil, nil, ks, &eDn6v)
+var sdksv = s(&idksv, nil, nil, kT, &edksv)
+var sZwvp = s(&iZwvp, &mZwvp, nil, kT, &eZwvp)
+var sjS61 = f("name", &i5PaG, nil, nil, ks, &ejS61)
+var sNnb7 = s(&iNnb7, nil, nil, kT, &eNnb7)
+var sAiTZ = s(&iAiTZ, &mAiTZ, nil, kT, &eAiTZ)
+var sIInE = f("arn", &i5PaG, nil, nil, ks, &eIInE)
+var szG8z = f("deleteReports", &iQ92R, nil, nil, kz, &ezG8z)
+var skv2T = s(&ikv2T, nil, nil, kT, &ekv2T)
+var szPD6 = s(&izPD6, &mzPD6, nil, kT, &ezPD6)
+var sa9dx = f("arn", &i5PaG, nil, nil, ks, &ea9dx)
+var sWFEu = s(&iWFEu, nil, nil, kT, &eWFEu)
+var shSOs = s(&ihSOs, &mhSOs, nil, kT, &ehSOs)
+var s9atv = f("resourceArn", &i5PaG, nil, nil, ks, &e9atv)
+var stFn3 = s(&itFn3, nil, nil, kT, &etFn3)
+var sNJMb = s(&iNJMb, &mNJMb, nil, kT, &eNJMb)
+var sDHhK = f("arn", &i5PaG, nil, nil, ks, &eDHhK)
+var sITiz = s(&iITiz, &mITiz, nil, kT, &eITiz)
+var sgrv6 = f("arn", &i5PaG, nil, nil, ks, &egrv6)
+var sxxlQ = s(&ixxlQ, &mxxlQ, nil, kT, &exxlQ)
+var sFRO1 = f("projectName", &ilGyu, nil, nil, ks, &eFRO1)
+var sBr3K = s(&iBr3K, nil, nil, kT, &eBr3K)
+var s8Rmc = s(&i8Rmc, &m8Rmc, nil, kT, &e8Rmc)
+var sSqqh = f("reportArn", &i5PaG, nil, nil, ks, &eSqqh)
+var si5tK = f("nextToken", &iLdlk, nil, nil, ks, &ei5tK)
+var szySH = f("maxResults", &i8Rgu, nil, nil, ki, &ezySH)
+var soRTY = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &eoRTY)
+var sGmov = f("sortBy", &isPw0, &msPw0, nil, ke, &eGmov)
+var sOtzc = f("minLineCoveragePercentage", &iPEzu, nil, nil, kx, &eOtzc)
+var sUiQy = f("maxLineCoveragePercentage", &iPEzu, nil, nil, kx, &eUiQy)
+var s2FQi = s(&i2FQi, &m2FQi, nil, kT, &e2FQi)
+var sZcXK = f("nextToken", &iLdlk, nil, nil, ks, &eZcXK)
+var s3siG = f("codeCoverages", &iVCed, &mVCed, nil, kL, &e3siG)
+var sf2DS = s(&if2DS, &mf2DS, nil, kT, &ef2DS)
+var scGhZ = f("reportArn", &iLdlk, nil, nil, ks, &ecGhZ)
+var sjSaL = f("nextToken", &iLdlk, nil, nil, ks, &ejSaL)
+var sK8aC = f("maxResults", &i8Rgu, nil, nil, ki, &eK8aC)
+var sHo78 = f("filter", &iOdTL, &mOdTL, nil, kT, &eHo78)
+var spl3Z = s(&ipl3Z, &mpl3Z, nil, kT, &epl3Z)
+var s2qSi = f("nextToken", &iLdlk, nil, nil, ks, &e2qSi)
+var srBKM = f("testCases", &iHf7P, &mHf7P, nil, kL, &erBKM)
+var sYyCk = s(&iYyCk, &mYyCk, nil, kT, &eYyCk)
+var sQCXw = f("reportGroupArn", &i5PaG, nil, nil, ks, &eQCXw)
+var sjgUF = f("numOfReports", &i8Rgu, nil, nil, ki, &ejgUF)
+var s3hW9 = f("trendField", &i8Du5, &m8Du5, nil, ke, &e3hW9)
+var sxdlN = s(&ixdlN, &mxdlN, nil, kT, &exdlN)
+var smThP = f("stats", &i1Rc9, &m1Rc9, nil, kT, &emThP)
+var sM2fZ = f("rawData", &icbvW, &mcbvW, nil, kL, &eM2fZ)
+var s186K = s(&i186K, &m186K, nil, kT, &e186K)
+var sEFY1 = f("resourceArn", &i5PaG, nil, nil, ks, &eEFY1)
+var s119K = s(&i119K, &m119K, nil, kT, &e119K)
+var snMLQ = f("policy", &i5PaG, nil, nil, ks, &enMLQ)
+var srNDu = s(&irNDu, &mrNDu, nil, kT, &erNDu)
+var sy7mU = f("username", &i5PaG, nil, nil, ks, &ey7mU)
+var sERud = f("token", &i2oqC, nil, &t2, ks, &eERud)
+var skeaF = f("serverType", &iM8Bo, &mM8Bo, nil, ke, &ekeaF)
+var sFsD9 = f("authType", &ioJTG, &moJTG, nil, ke, &eFsD9)
+var sSLGe = f("shouldOverwrite", &ig9va, nil, nil, kz, &eSLGe)
+var spJks = s(&ipJks, &mpJks, nil, kT, &epJks)
+var sfMMS = f("arn", &i5PaG, nil, nil, ks, &efMMS)
+var sv2CI = s(&iv2CI, &mv2CI, nil, kT, &ev2CI)
+var sFSRw = f("projectName", &i5PaG, nil, nil, ks, &eFSRw)
+var sPnFo = s(&iPnFo, nil, nil, kT, &ePnFo)
+var s8HPN = s(&i8HPN, &m8HPN, nil, kT, &e8HPN)
+var sDPov = f("projectName", &i5PaG, nil, nil, ks, &eDPov)
+var syCgW = f("filter", &i6Hn9, &m6Hn9, nil, kT, &eyCgW)
+var sOoGf = f("maxResults", &i8Rgu, nil, nil, ki, &eOoGf)
+var szdCQ = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &ezdCQ)
+var sEDZu = f("nextToken", &iLdlk, nil, nil, ks, &eEDZu)
+var s7Rld = s(&i7Rld, &m7Rld, nil, kT, &e7Rld)
+var sPNM2 = f("ids", &in76V, &mn76V, nil, kL, &ePNM2)
+var sNkvx = f("nextToken", &iLdlk, nil, nil, ks, &eNkvx)
+var s2wwk = s(&i2wwk, &m2wwk, nil, kT, &e2wwk)
+var s3FDt = f("filter", &i6Hn9, &m6Hn9, nil, kT, &e3FDt)
+var s5INH = f("maxResults", &i8Rgu, nil, nil, ki, &e5INH)
+var sv5GJ = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &ev5GJ)
+var srDI2 = f("nextToken", &iLdlk, nil, nil, ks, &erDI2)
+var sqOuv = s(&iqOuv, &mqOuv, nil, kT, &eqOuv)
+var shbXX = f("ids", &in76V, &mn76V, nil, kL, &ehbXX)
+var sRHyK = f("nextToken", &iLdlk, nil, nil, ks, &eRHyK)
+var sAfRq = s(&iAfRq, &mAfRq, nil, kT, &eAfRq)
+var sERsg = f("projectName", &i5PaG, nil, nil, ks, &eERsg)
+var stR53 = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &etR53)
+var sb3gX = f("nextToken", &iLdlk, nil, nil, ks, &eb3gX)
+var sNU6o = s(&iNU6o, &mNU6o, nil, kT, &eNU6o)
+var suOLZ = f("ids", &iIQKv, &mIQKv, nil, kL, &euOLZ)
+var sshGj = f("nextToken", &iLdlk, nil, nil, ks, &eshGj)
+var sWiNX = s(&iWiNX, &mWiNX, nil, kT, &eWiNX)
+var sy0kJ = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &ey0kJ)
+var snIsq = f("nextToken", &iLdlk, nil, nil, ks, &enIsq)
+var st6Vr = s(&it6Vr, &mt6Vr, nil, kT, &et6Vr)
+var sSI98 = f("ids", &iIQKv, &mIQKv, nil, kL, &eSI98)
+var swo40 = f("nextToken", &iLdlk, nil, nil, ks, &ewo40)
+var sF6Zw = s(&iF6Zw, &mF6Zw, nil, kT, &eF6Zw)
+var sdCs3 = f("sandboxId", &i5PaG, nil, nil, ks, &edCs3)
+var svZvy = f("maxResults", &i8Rgu, nil, nil, ki, &evZvy)
+var sOMSD = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &eOMSD)
+var siZ8e = f("nextToken", &ioSOf, nil, &t2, ks, &eiZ8e)
+var svUmN = s(&ivUmN, &mvUmN, nil, kT, &evUmN)
+var slZc3 = f("commandExecutions", &ivWM1, &mvWM1, nil, kL, &elZc3)
+var saaSW = f("nextToken", &iLdlk, nil, nil, ks, &eaaSW)
+var sM4nZ = s(&iM4nZ, nil, nil, kT, &eM4nZ)
+var sgKfb = s(&igKfb, &mgKfb, nil, kT, &egKfb)
+var ssEIz = f("platforms", &iuGoc, &muGoc, nil, kL, &esEIz)
+var sEjoE = s(&iEjoE, &mEjoE, nil, kT, &eEjoE)
+var sVi99 = f("nextToken", &ioSOf, nil, &t2, ks, &eVi99)
+var swY3s = f("maxResults", &i8Rgu, nil, nil, ki, &ewY3s)
+var sSEeY = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &eSEeY)
+var sCbcA = f("sortBy", &inKwU, &mnKwU, nil, ke, &eCbcA)
+var sklBH = s(&iklBH, &mklBH, nil, kT, &eklBH)
+var so0C2 = f("nextToken", &iLdlk, nil, nil, ks, &eo0C2)
+var sA9dG = f("fleets", &icuBy, &mcuBy, nil, kL, &eA9dG)
+var sHGsB = s(&iHGsB, &mHGsB, nil, kT, &eHGsB)
+var sTlFD = f("sortBy", &i2H4u, &m2H4u, nil, ke, &eTlFD)
+var sWege = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &eWege)
+var s6tDG = f("nextToken", &i5PaG, nil, nil, ks, &e6tDG)
+var s8Udf = s(&i8Udf, &m8Udf, nil, kT, &e8Udf)
+var seJuj = f("nextToken", &iLdlk, nil, nil, ks, &eeJuj)
+var s6Z4d = f("projects", &i4jq2, &m4jq2, nil, kL, &e6Z4d)
+var s8FyA = s(&i8FyA, &m8FyA, nil, kT, &e8FyA)
+var sTO5m = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &eTO5m)
+var sgtg6 = f("sortBy", &iKDWe, &mKDWe, nil, ke, &egtg6)
+var sipUW = f("nextToken", &iLdlk, nil, nil, ks, &eipUW)
+var sWYir = f("maxResults", &i8Rgu, nil, nil, ki, &eWYir)
+var sBqck = s(&iBqck, &mBqck, nil, kT, &eBqck)
+var siqkZ = f("nextToken", &iLdlk, nil, nil, ks, &eiqkZ)
+var sqQKZ = f("reportGroups", &iwRRe, &mwRRe, nil, kL, &eqQKZ)
+var sbsko = s(&ibsko, &mbsko, nil, kT, &ebsko)
+var souC1 = f("reportGroupArn", &iLdlk, nil, nil, ks, &eouC1)
+var si79Q = f("nextToken", &iLdlk, nil, nil, ks, &ei79Q)
+var s6oJ5 = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &e6oJ5)
+var siXUe = f("maxResults", &i8Rgu, nil, nil, ki, &eiXUe)
+var sWap3 = f("filter", &iNfwe, &mNfwe, nil, kT, &eWap3)
+var sv2JX = s(&iv2JX, &mv2JX, nil, kT, &ev2JX)
+var sc1qF = f("nextToken", &iLdlk, nil, nil, ks, &ec1qF)
+var sBEQn = f("reports", &iic00, &mic00, nil, kL, &eBEQn)
+var sCxI2 = s(&iCxI2, &mCxI2, nil, kT, &eCxI2)
+var sojYG = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &eojYG)
+var suyw7 = f("nextToken", &iLdlk, nil, nil, ks, &euyw7)
+var so473 = f("maxResults", &i8Rgu, nil, nil, ki, &eo473)
+var sDVIO = f("filter", &iNfwe, &mNfwe, nil, kT, &eDVIO)
+var sTUkU = s(&iTUkU, &mTUkU, nil, kT, &eTUkU)
+var skgFk = f("nextToken", &iLdlk, nil, nil, ks, &ekgFk)
+var sPkrx = f("reports", &iic00, &mic00, nil, kL, &ePkrx)
+var sTpdm = s(&iTpdm, &mTpdm, nil, kT, &eTpdm)
+var sd3Ic = f("projectName", &i5PaG, nil, nil, ks, &ed3Ic)
+var sYGD5 = f("maxResults", &i8Rgu, nil, nil, ki, &eYGD5)
+var st1rT = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &et1rT)
+var s4LdO = f("nextToken", &ioSOf, nil, &t2, ks, &e4LdO)
+var s7vI7 = s(&i7vI7, &m7vI7, nil, kT, &e7vI7)
+var spnyQ = f("ids", &ikhl8, &mkhl8, nil, kL, &epnyQ)
+var srnGM = f("nextToken", &iLdlk, nil, nil, ks, &ernGM)
+var s8Ngj = s(&i8Ngj, &m8Ngj, nil, kT, &e8Ngj)
+var sLmr6 = f("maxResults", &i8Rgu, nil, nil, ki, &eLmr6)
+var sNvfb = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &eNvfb)
+var sGoCW = f("nextToken", &iLdlk, nil, nil, ks, &eGoCW)
+var sYRpT = s(&iYRpT, &mYRpT, nil, kT, &eYRpT)
+var susUz = f("ids", &ikhl8, &mkhl8, nil, kL, &eusUz)
+var sDZIQ = f("nextToken", &iLdlk, nil, nil, ks, &eDZIQ)
+var sPKGs = s(&iPKGs, &mPKGs, nil, kT, &ePKGs)
+var sgbLo = f("sortBy", &iRk3z, &mRk3z, nil, ke, &egbLo)
+var sILXt = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &eILXt)
+var sIvLV = f("maxResults", &i8Rgu, nil, nil, ki, &eIvLV)
+var sil7a = f("nextToken", &i5PaG, nil, nil, ks, &eil7a)
+var sknlQ = s(&iknlQ, &mknlQ, nil, kT, &eknlQ)
+var sw8XB = f("nextToken", &iLdlk, nil, nil, ks, &ew8XB)
+var sYdyY = f("projects", &iWgDg, &mWgDg, nil, kL, &eYdyY)
+var sRIdW = s(&iRIdW, &mRIdW, nil, kT, &eRIdW)
+var smKBs = f("sortOrder", &iYX7O, &mYX7O, nil, ke, &emKBs)
+var sBkDT = f("sortBy", &iRk3z, &mRk3z, nil, ke, &eBkDT)
+var sMCKk = f("nextToken", &iLdlk, nil, nil, ks, &eMCKk)
+var sNnJP = f("maxResults", &i8Rgu, nil, nil, ki, &eNnJP)
+var s3wUw = s(&i3wUw, &m3wUw, nil, kT, &e3wUw)
+var so8GG = f("nextToken", &iLdlk, nil, nil, ks, &eo8GG)
+var sbh1S = f("reportGroups", &iwRRe, &mwRRe, nil, kL, &ebh1S)
+var sdTJE = s(&idTJE, nil, nil, kT, &edTJE)
+var sWI7H = s(&iWI7H, &mWI7H, nil, kT, &eWI7H)
+var sxJVd = f("sourceCredentialsInfos", &is7Bp, &ms7Bp, nil, kL, &exJVd)
+var scZFH = s(&icZFH, &mcZFH, nil, kT, &ecZFH)
+var s4CHA = f("policy", &i5PaG, nil, nil, ks, &e4CHA)
+var skYep = f("resourceArn", &i5PaG, nil, nil, ks, &ekYep)
+var s6Gts = s(&i6Gts, &m6Gts, nil, kT, &e6Gts)
+var sULFK = f("resourceArn", &i5PaG, nil, nil, ks, &eULFK)
+var sAdtA = s(&iAdtA, &mAdtA, nil, kT, &eAdtA)
+var sCdAz = f("id", &i5PaG, nil, nil, ks, &eCdAz)
+var shttN = f("idempotencyToken", &iLdlk, nil, nil, ks, &ehttN)
+var spDtv = f("retryType", &il3K3, &ml3K3, nil, ke, &epDtv)
+var svAJD = s(&ivAJD, &mvAJD, nil, kT, &evAJD)
+var sCfSu = f("buildBatch", &ielPN, &melPN, nil, kT, &eCfSu)
+var skAKm = s(&ikAKm, &mkAKm, nil, kT, &ekAKm)
+var saKYJ = f("id", &i5PaG, nil, nil, ks, &eaKYJ)
+var sPy1y = f("idempotencyToken", &iLdlk, nil, nil, ks, &ePy1y)
+var svFaq = s(&ivFaq, &mvFaq, nil, kT, &evFaq)
+var szQil = f("build", &i85oR, &m85oR, nil, kT, &ezQil)
+var saTlz = s(&iaTlz, &maTlz, nil, kT, &eaTlz)
+var seQkq = f("projectName", &i5PaG, nil, nil, ks, &eeQkq)
+var s1jy4 = f("secondarySourcesOverride", &i2QcF, &m2QcF, nil, kL, &e1jy4)
+var sn4IH = f("secondarySourcesVersionOverride", &ixFcL, &mxFcL, nil, kL, &en4IH)
+var sblNZ = f("sourceVersion", &iLdlk, nil, nil, ks, &eblNZ)
+var sJyUp = f("artifactsOverride", &iZUK4, &mZUK4, nil, kT, &eJyUp)
+var sCyTb = f("secondaryArtifactsOverride", &i1LvL, &m1LvL, nil, kL, &eCyTb)
+var s9eBv = f("environmentVariablesOverride", &ifwZK, &mfwZK, nil, kL, &e9eBv)
+var sKnQE = f("sourceTypeOverride", &icspI, &mcspI, nil, ke, &eKnQE)
+var sKw9r = f("sourceLocationOverride", &iLdlk, nil, nil, ks, &eKw9r)
+var sYGV1 = f("sourceAuthOverride", &ihtg1, &mhtg1, nil, kT, &eYGV1)
+var ssyjA = f("gitCloneDepthOverride", &i1kzC, nil, nil, ki, &esyjA)
+var sGbH0 = f("gitSubmodulesConfigOverride", &iU0Ww, &mU0Ww, nil, kT, &eGbH0)
+var sFvM2 = f("buildspecOverride", &iLdlk, nil, nil, ks, &eFvM2)
+var sCj2x = f("insecureSslOverride", &ig9va, nil, nil, kz, &eCj2x)
+var sgMdO = f("reportBuildBatchStatusOverride", &ig9va, nil, nil, kz, &egMdO)
+var s2BLF = f("environmentTypeOverride", &iDbEg, &mDbEg, nil, ke, &e2BLF)
+var s23HT = f("imageOverride", &i5PaG, nil, nil, ks, &e23HT)
+var sCDnZ = f("computeTypeOverride", &ii1z0, &mi1z0, nil, ke, &eCDnZ)
+var sd1KK = f("certificateOverride", &iLdlk, nil, nil, ks, &ed1KK)
+var sXGmn = f("cacheOverride", &iFYzq, &mFYzq, nil, kT, &eXGmn)
+var sPa7l = f("serviceRoleOverride", &i5PaG, nil, nil, ks, &ePa7l)
+var sCpZj = f("privilegedModeOverride", &ig9va, nil, nil, kz, &eCpZj)
+var skRc6 = f("buildTimeoutInMinutesOverride", &iLPz4, nil, nil, ki, &ekRc6)
+var sDu26 = f("queuedTimeoutInMinutesOverride", &ihQot, nil, nil, ki, &eDu26)
+var sCin9 = f("encryptionKeyOverride", &i5PaG, nil, nil, ks, &eCin9)
+var suATW = f("idempotencyToken", &iLdlk, nil, nil, ks, &euATW)
+var sy2O2 = f("logsConfigOverride", &inVsf, &mnVsf, nil, kT, &ey2O2)
+var s9jGm = f("registryCredentialOverride", &i5V4O, &m5V4O, nil, kT, &e9jGm)
+var s8dKY = f("imagePullCredentialsTypeOverride", &i51VA, &m51VA, nil, ke, &e8dKY)
+var sNUWX = f("buildBatchConfigOverride", &ire0i, &mre0i, nil, kT, &eNUWX)
+var sf2hQ = f("debugSessionEnabled", &ig9va, nil, nil, kz, &ef2hQ)
+var sZXJg = s(&iZXJg, &mZXJg, nil, kT, &eZXJg)
+var sLrWB = f("buildBatch", &ielPN, &melPN, nil, kT, &eLrWB)
+var seGmJ = s(&ieGmJ, &meGmJ, nil, kT, &eeGmJ)
+var sFxQM = f("projectName", &i5PaG, nil, nil, ks, &eFxQM)
+var sKRet = f("secondarySourcesOverride", &i2QcF, &m2QcF, nil, kL, &eKRet)
+var sXMQ3 = f("secondarySourcesVersionOverride", &ixFcL, &mxFcL, nil, kL, &eXMQ3)
+var syH94 = f("sourceVersion", &iLdlk, nil, nil, ks, &eyH94)
+var saVJp = f("artifactsOverride", &iZUK4, &mZUK4, nil, kT, &eaVJp)
+var s33W7 = f("secondaryArtifactsOverride", &i1LvL, &m1LvL, nil, kL, &e33W7)
+var sbPnq = f("environmentVariablesOverride", &ifwZK, &mfwZK, nil, kL, &ebPnq)
+var sjp8k = f("sourceTypeOverride", &icspI, &mcspI, nil, ke, &ejp8k)
+var soVmk = f("sourceLocationOverride", &iLdlk, nil, nil, ks, &eoVmk)
+var sEdM3 = f("sourceAuthOverride", &ihtg1, &mhtg1, nil, kT, &eEdM3)
+var sqZR6 = f("gitCloneDepthOverride", &i1kzC, nil, nil, ki, &eqZR6)
+var s1OmK = f("gitSubmodulesConfigOverride", &iU0Ww, &mU0Ww, nil, kT, &e1OmK)
+var sjElw = f("buildspecOverride", &iLdlk, nil, nil, ks, &ejElw)
+var sneox = f("insecureSslOverride", &ig9va, nil, nil, kz, &eneox)
+var srxjL = f("reportBuildStatusOverride", &ig9va, nil, nil, kz, &erxjL)
+var sTdIu = f("buildStatusConfigOverride", &iBmUs, &mBmUs, nil, kT, &eTdIu)
+var soZkG = f("environmentTypeOverride", &iDbEg, &mDbEg, nil, ke, &eoZkG)
+var sXWJz = f("imageOverride", &i5PaG, nil, nil, ks, &eXWJz)
+var sM16Z = f("computeTypeOverride", &ii1z0, &mi1z0, nil, ke, &eM16Z)
+var sgMbQ = f("certificateOverride", &iLdlk, nil, nil, ks, &egMbQ)
+var stF5P = f("cacheOverride", &iFYzq, &mFYzq, nil, kT, &etF5P)
+var sv4jF = f("serviceRoleOverride", &i5PaG, nil, nil, ks, &ev4jF)
+var shXey = f("privilegedModeOverride", &ig9va, nil, nil, kz, &ehXey)
+var siIfR = f("timeoutInMinutesOverride", &iLPz4, nil, nil, ki, &eiIfR)
+var sNnwW = f("queuedTimeoutInMinutesOverride", &ihQot, nil, nil, ki, &eNnwW)
+var s7reF = f("encryptionKeyOverride", &i5PaG, nil, nil, ks, &e7reF)
+var shvN1 = f("idempotencyToken", &iLdlk, nil, nil, ks, &ehvN1)
+var sDuel = f("logsConfigOverride", &inVsf, &mnVsf, nil, kT, &eDuel)
+var s8x0Z = f("registryCredentialOverride", &i5V4O, &m5V4O, nil, kT, &e8x0Z)
+var sayuc = f("imagePullCredentialsTypeOverride", &i51VA, &m51VA, nil, ke, &eayuc)
+var srN2t = f("debugSessionEnabled", &ig9va, nil, nil, kz, &erN2t)
+var sPFP2 = f("fleetOverride", &ive4o, &mve4o, nil, kT, &ePFP2)
+var sM8hV = f("autoRetryLimitOverride", &iN64G, nil, nil, ki, &eM8hV)
+var shami = f("hostKernelOverride", &i0E6V, &m0E6V, nil, ke, &ehami)
+var s1nYo = s(&i1nYo, &m1nYo, nil, kT, &e1nYo)
+var sec8W = f("build", &i85oR, &m85oR, nil, kT, &eec8W)
+var s6DWF = s(&i6DWF, &m6DWF, nil, kT, &e6DWF)
+var sPbIb = f("sandboxId", &i5PaG, nil, nil, ks, &ePbIb)
+var sx3U0 = f("command", &i2oqC, nil, &t2, ks, &ex3U0)
+var sVhmY = f("type", &i9oFl, &m9oFl, nil, ke, &eVhmY)
+var srXnD = s(&irXnD, &mrXnD, nil, kT, &erXnD)
+var sZWQd = f("commandExecution", &icpFn, &mcpFn, nil, kT, &eZWQd)
+var sWCQK = s(&iWCQK, &mWCQK, nil, kT, &eWCQK)
+var syG0k = f("sandboxId", &i5PaG, nil, nil, ks, &eyG0k)
+var sAFg3 = s(&iAFg3, &mAFg3, nil, kT, &eAFg3)
+var spqVO = f("ssmSession", &igw6D, &mgw6D, nil, kT, &epqVO)
+var sQW2m = s(&iQW2m, &mQW2m, nil, kT, &eQW2m)
+var sYyFF = f("projectName", &i5PaG, nil, nil, ks, &eYyFF)
+var sfaVQ = f("idempotencyToken", &ioSOf, nil, &t2, ks, &efaVQ)
+var sV2NN = s(&iV2NN, &mV2NN, nil, kT, &eV2NN)
+var st7Ja = f("sandbox", &ihGGf, &mhGGf, nil, kT, &et7Ja)
+var sHYmE = s(&iHYmE, &mHYmE, nil, kT, &eHYmE)
+var sanZF = f("id", &i5PaG, nil, nil, ks, &eanZF)
+var sCQZS = s(&iCQZS, &mCQZS, nil, kT, &eCQZS)
+var sdDKN = f("buildBatch", &ielPN, &melPN, nil, kT, &edDKN)
+var sZPLJ = s(&iZPLJ, &mZPLJ, nil, kT, &eZPLJ)
+var ssXv8 = f("id", &i5PaG, nil, nil, ks, &esXv8)
+var svPWW = s(&ivPWW, &mvPWW, nil, kT, &evPWW)
+var sE4TH = f("build", &i85oR, &m85oR, nil, kT, &eE4TH)
+var spikC = s(&ipikC, &mpikC, nil, kT, &epikC)
+var sTR1i = f("id", &i5PaG, nil, nil, ks, &eTR1i)
+var spaMM = s(&ipaMM, &mpaMM, nil, kT, &epaMM)
+var shFyc = f("sandbox", &ihGGf, &mhGGf, nil, kT, &ehFyc)
+var syRSj = s(&iyRSj, &myRSj, nil, kT, &eyRSj)
+var smjnt = f("arn", &i5PaG, nil, nil, ks, &emjnt)
+var sBPyY = f("baseCapacity", &iZrg2, nil, nil, ki, &eBPyY)
+var suVw8 = f("environmentType", &iDbEg, &mDbEg, nil, ke, &euVw8)
+var sLLhA = f("computeType", &ii1z0, &mi1z0, nil, ke, &eLLhA)
+var sw99F = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kT, &ew99F)
+var saH9A = f("scalingConfiguration", &i68kL, &m68kL, nil, kT, &eaH9A)
+var sho7h = f("overflowBehavior", &i8OJU, &m8OJU, nil, ke, &eho7h)
+var svybE = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &evybE)
+var sE39u = f("proxyConfiguration", &iiQg6, &miQg6, nil, kT, &eE39u)
+var s5Ww3 = f("imageId", &i5PaG, nil, nil, ks, &e5Ww3)
+var sz9A5 = f("fleetServiceRole", &i5PaG, nil, nil, ks, &ez9A5)
+var s2Btg = f("tags", &ivT8A, &mvT8A, nil, kL, &e2Btg)
+var sLsnM = s(&iLsnM, &mLsnM, nil, kT, &eLsnM)
+var sqAi0 = f("fleet", &i2eG2, &m2eG2, nil, kT, &eqAi0)
+var sEF2X = s(&iEF2X, &mEF2X, nil, kT, &eEF2X)
+var sIqxu = f("name", &i5PaG, nil, nil, ks, &eIqxu)
+var sBCVh = f("description", &itGC5, nil, nil, ks, &eBCVh)
+var sa8jq = f("source", &ic09n, &mc09n, nil, kT, &ea8jq)
+var s5QE1 = f("secondarySources", &i2QcF, &m2QcF, nil, kL, &e5QE1)
+var swV9J = f("sourceVersion", &iLdlk, nil, nil, ks, &ewV9J)
+var st9Re = f("secondarySourceVersions", &ixFcL, &mxFcL, nil, kL, &et9Re)
+var sqm6m = f("artifacts", &iZUK4, &mZUK4, nil, kT, &eqm6m)
+var s9cop = f("secondaryArtifacts", &i1LvL, &m1LvL, nil, kL, &e9cop)
+var soXRY = f("cache", &iFYzq, &mFYzq, nil, kT, &eoXRY)
+var s6C7P = f("environment", &i1xbm, &m1xbm, nil, kT, &e6C7P)
+var sakLw = f("serviceRole", &i5PaG, nil, nil, ks, &eakLw)
+var sEo3A = f("timeoutInMinutes", &iLPz4, nil, nil, ki, &eEo3A)
+var sVKWX = f("queuedTimeoutInMinutes", &ihQot, nil, nil, ki, &eVKWX)
+var sNTrG = f("encryptionKey", &i5PaG, nil, nil, ks, &eNTrG)
+var sAzaX = f("tags", &ivT8A, &mvT8A, nil, kL, &eAzaX)
+var sec2s = f("vpcConfig", &iCMDq, &mCMDq, nil, kT, &eec2s)
+var sjCf2 = f("badgeEnabled", &ig9va, nil, nil, kz, &ejCf2)
+var sQFms = f("logsConfig", &inVsf, &mnVsf, nil, kT, &eQFms)
+var s37hk = f("fileSystemLocations", &ieXGc, &meXGc, nil, kL, &e37hk)
+var sjxWN = f("buildBatchConfig", &ire0i, &mre0i, nil, kT, &ejxWN)
+var sHphU = f("concurrentBuildLimit", &iN64G, nil, nil, ki, &eHphU)
+var s3dX1 = f("autoRetryLimit", &iN64G, nil, nil, ki, &e3dX1)
+var sbsCH = s(&ibsCH, &mbsCH, nil, kT, &ebsCH)
+var sWWtx = f("project", &iz2Wa, &mz2Wa, nil, kT, &eWWtx)
+var sKGIR = s(&iKGIR, &mKGIR, nil, kT, &eKGIR)
+var sEzTN = f("projectArn", &i5PaG, nil, nil, ks, &eEzTN)
+var sUijO = f("projectVisibility", &iRa8S, &mRa8S, nil, ke, &eUijO)
+var s5ipq = f("resourceAccessRole", &i5PaG, nil, nil, ks, &e5ipq)
+var s80dY = s(&i80dY, &m80dY, nil, kT, &e80dY)
+var s47Xb = f("projectArn", &i5PaG, nil, nil, ks, &e47Xb)
+var sFzim = f("publicProjectAlias", &i5PaG, nil, nil, ks, &eFzim)
+var scww1 = f("projectVisibility", &iRa8S, &mRa8S, nil, ke, &ecww1)
+var sRiiT = s(&iRiiT, &mRiiT, nil, kT, &eRiiT)
+var sVE24 = f("arn", &i5PaG, nil, nil, ks, &eVE24)
+var sGmW4 = f("exportConfig", &iSkql, &mSkql, nil, kT, &eGmW4)
+var s2bWX = f("tags", &ivT8A, &mvT8A, nil, kL, &e2bWX)
+var sR98s = s(&iR98s, &mR98s, nil, kT, &eR98s)
+var sJ2b0 = f("reportGroup", &inpyG, &mnpyG, nil, kT, &eJ2b0)
+var sWvfn = s(&iWvfn, &mWvfn, nil, kT, &eWvfn)
+var s9adE = f("projectName", &ilGyu, nil, nil, ks, &e9adE)
+var suJyT = f("branchFilter", &iLdlk, nil, nil, ks, &euJyT)
+var sX0Az = f("rotateSecret", &iQ92R, nil, nil, kz, &eX0Az)
+var soK8T = f("filterGroups", &ilV5h, &mlV5h, nil, kL, &eoK8T)
+var sXoga = f("buildType", &itL3J, &mtL3J, nil, ke, &eXoga)
+var sxfqc = f("pullRequestBuildPolicy", &iXLJu, &mXLJu, nil, kT, &exfqc)
+var slCpz = s(&ilCpz, &mlCpz, nil, kT, &elCpz)
+var sAHYR = f("webhook", &ijmoK, &mjmoK, nil, kT, &eAHYR)
+
+var BatchDeleteBuilds = &sqKDZ
+
+var BatchGetBuildBatches = &sB2m2
+
+var BatchGetBuilds = &sWCVY
+
+var BatchGetCommandExecutions = &s4892
+
+var BatchGetFleets = &sMiuG
+
+var BatchGetProjects = &sornw
+
+var BatchGetReportGroups = &s1saW
+
+var BatchGetReports = &sTe6r
+
+var BatchGetSandboxes = &sNLb2
+
+var CreateFleet = &sFrOj
+
+var CreateProject = &sc0Tj
+
+var CreateReportGroup = &sAX8r
+
+var CreateWebhook = &stKkP
+
+var DeleteBuildBatch = &s4Cp7
+
+var DeleteFleet = &sGvjJ
+
+var DeleteProject = &sMyUI
+
+var DeleteReport = &sugL1
+
+var DeleteReportGroup = &sZFTk
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteSourceCredentials = &sdxfg
+
+var DeleteWebhook = &sVzUv
+
+var DescribeCodeCoverages = &sRAEi
+
+var DescribeTestCases = &s4puB
+
+var GetReportGroupTrend = &sWPz4
+
+var GetResourcePolicy = &sbnaL
+
+var ImportSourceCredentials = &sSqqQ
+
+var InvalidateProjectCache = &sH6h6
+
+var ListBuildBatches = &s5GeU
+
+var ListBuildBatchesForProject = &srKk8
+
+var ListBuilds = &s3tqe
+
+var ListBuildsForProject = &sJXuE
+
+var ListCommandExecutionsForSandbox = &sUh20
+
+var ListCuratedEnvironmentImages = &sYrs6
+
+var ListFleets = &sJAa1
+
+var ListProjects = &s0zve
+
+var ListReportGroups = &sedso
+
+var ListReports = &sUwSn
+
+var ListReportsForReportGroup = &sG0jc
+
+var ListSandboxes = &sdd3F
+
+var ListSandboxesForProject = &s4EQZ
+
+var ListSharedProjects = &spATh
+
+var ListSharedReportGroups = &s0JvC
+
+var ListSourceCredentials = &sjEot
+
+var PutResourcePolicy = &soTjO
+
+var RetryBuild = &sUxkW
+
+var RetryBuildBatch = &s0nS7
+
+var StartBuild = &sqWHj
+
+var StartBuildBatch = &sa1eP
+
+var StartCommandExecution = &svdSy
+
+var StartSandbox = &sMkUr
+
+var StartSandboxConnection = &sjRcP
+
+var StopBuild = &sSuWc
+
+var StopBuildBatch = &soOUP
+
+var StopSandbox = &sYu9v
+
+var UpdateFleet = &sxUwW
+
+var UpdateProject = &sXfB7
+
+var UpdateProjectVisibility = &sPeJq
+
+var UpdateReportGroup = &s4xF3
+
+var UpdateWebhook = &s5DCM
+
+var _CodeBuild_20161006 = &sG6eC
+
+var AccountLimitExceededException = &sgqCM
+var AccountLimitExceededException_message = &s1jFs
+
+var AccountSuspendedException = &s2gUR
+var AccountSuspendedException_message = &sON58
+
+var ArtifactNamespace = &svObT
+var ArtifactNamespace_NONE = &smElg
+var ArtifactNamespace_BUILD_ID = &sCD5f
+
+var ArtifactPackaging = &sOYm1
+var ArtifactPackaging_NONE = &sqJBI
+var ArtifactPackaging_ZIP = &s70f9
+
+var ArtifactsType = &sZ6au
+var ArtifactsType_CODEPIPELINE = &sf5tz
+var ArtifactsType_S3 = &sy4bP
+var ArtifactsType_NO_ARTIFACTS = &s3gpk
+
+var AuthType = &soJTG
+var AuthType_OAUTH = &sc7VJ
+var AuthType_BASIC_AUTH = &sldxi
+var AuthType_PERSONAL_ACCESS_TOKEN = &sXQyp
+var AuthType_CODECONNECTIONS = &sZdjL
+var AuthType_SECRETS_MANAGER = &sP04g
+
+var AutoRetryConfig = &sDIVG
+var AutoRetryConfig_autoRetryLimit = &sXBpy
+var AutoRetryConfig_autoRetryNumber = &skwYC
+var AutoRetryConfig_nextAutoRetry = &sOSWM
+var AutoRetryConfig_previousAutoRetry = &sZLIi
+
+var BatchReportModeType = &slfH6
+var BatchReportModeType_REPORT_INDIVIDUAL_BUILDS = &sS7zE
+var BatchReportModeType_REPORT_AGGREGATED_BATCH = &sgszp
+
+var BatchRestrictions = &sk7BQ
+var BatchRestrictions_maximumBuildsAllowed = &sCscl
+var BatchRestrictions_computeTypesAllowed = &sXEQF
+var BatchRestrictions_fleetsAllowed = &ssO7e
+
+var _Boolean = &sQ92R
+
+var BucketOwnerAccess = &sEGeW
+var BucketOwnerAccess_NONE = &sjdgI
+var BucketOwnerAccess_READ_ONLY = &sHQbc
+var BucketOwnerAccess_FULL = &sQh47
+
+var Build = &s85oR
+var Build_id = &sX0c1
+var Build_arn = &s3IdD
+var Build_buildNumber = &sMwwx
+var Build_startTime = &snT80
+var Build_endTime = &swmkP
+var Build_currentPhase = &srwyQ
+var Build_buildStatus = &sooi9
+var Build_sourceVersion = &sFYWz
+var Build_resolvedSourceVersion = &syhsr
+var Build_projectName = &s4aSp
+var Build_phases = &sFuV9
+var Build_source = &stxdO
+var Build_secondarySources = &snrgV
+var Build_secondarySourceVersions = &sSTeX
+var Build_artifacts = &sm0zu
+var Build_secondaryArtifacts = &sDh0D
+var Build_cache = &sxQTZ
+var Build_environment = &swBbR
+var Build_serviceRole = &s4lee
+var Build_logs = &sNROl
+var Build_timeoutInMinutes = &s4bv9
+var Build_queuedTimeoutInMinutes = &sO4in
+var Build_buildComplete = &seWIg
+var Build_initiator = &sQAdP
+var Build_vpcConfig = &sUfLS
+var Build_networkInterface = &spJ88
+var Build_encryptionKey = &sqKdL
+var Build_exportedEnvironmentVariables = &sqVZf
+var Build_reportArns = &sRv0u
+var Build_fileSystemLocations = &sfRP4
+var Build_debugSession = &s3oGz
+var Build_buildBatchArn = &s7Jyu
+var Build_autoRetryConfig = &siW8K
+
+var BuildArtifacts = &sev2F
+var BuildArtifacts_location = &sgWFx
+var BuildArtifacts_sha256sum = &sOjBI
+var BuildArtifacts_md5sum = &sOiaD
+var BuildArtifacts_overrideArtifactName = &se4IL
+var BuildArtifacts_encryptionDisabled = &skoOs
+var BuildArtifacts_artifactIdentifier = &sFCBo
+var BuildArtifacts_bucketOwnerAccess = &s4LCN
+
+var _BuildArtifactsList = &shuAb
+var _BuildArtifactsList_member = &s1AkB
+
+var BuildBatch = &selPN
+var BuildBatch_id = &syBBo
+var BuildBatch_arn = &s0Aar
+var BuildBatch_startTime = &sp9zD
+var BuildBatch_endTime = &s5TEq
+var BuildBatch_currentPhase = &sfGyu
+var BuildBatch_buildBatchStatus = &sQS4N
+var BuildBatch_sourceVersion = &sRhKD
+var BuildBatch_resolvedSourceVersion = &sQN0L
+var BuildBatch_projectName = &sdDfK
+var BuildBatch_phases = &sR30h
+var BuildBatch_source = &s681S
+var BuildBatch_secondarySources = &sWaFP
+var BuildBatch_secondarySourceVersions = &sDnIG
+var BuildBatch_artifacts = &sOqqE
+var BuildBatch_secondaryArtifacts = &sMl4L
+var BuildBatch_cache = &sqGiy
+var BuildBatch_environment = &sAdxZ
+var BuildBatch_serviceRole = &sgkYM
+var BuildBatch_logConfig = &saPg4
+var BuildBatch_buildTimeoutInMinutes = &shcMo
+var BuildBatch_queuedTimeoutInMinutes = &sO8CC
+var BuildBatch_complete = &sd6MO
+var BuildBatch_initiator = &sxKMb
+var BuildBatch_vpcConfig = &sW6KM
+var BuildBatch_encryptionKey = &sSZCI
+var BuildBatch_buildBatchNumber = &sGOvq
+var BuildBatch_fileSystemLocations = &seNyA
+var BuildBatch_buildBatchConfig = &sxQao
+var BuildBatch_buildGroups = &sq3x6
+var BuildBatch_debugSessionEnabled = &sFK4S
+var BuildBatch_reportArns = &sCrJU
+
+var _BuildBatches = &sdS2l
+var _BuildBatches_member = &s6t65
+
+var BuildBatchFilter = &s6Hn9
+var BuildBatchFilter_status = &sxF4x
+
+var _BuildBatchIds = &sn76V
+var _BuildBatchIds_member = &s0Och
+
+var BuildBatchPhase = &sb52F
+var BuildBatchPhase_phaseType = &s83NN
+var BuildBatchPhase_phaseStatus = &sniHu
+var BuildBatchPhase_startTime = &suYDR
+var BuildBatchPhase_endTime = &sK2Bf
+var BuildBatchPhase_durationInSeconds = &sBgnb
+var BuildBatchPhase_contexts = &sVeej
+
+var _BuildBatchPhases = &sOOaR
+var _BuildBatchPhases_member = &spXeM
+
+var BuildBatchPhaseType = &siOTC
+var BuildBatchPhaseType_SUBMITTED = &siydx
+var BuildBatchPhaseType_DOWNLOAD_BATCHSPEC = &sWgVX
+var BuildBatchPhaseType_IN_PROGRESS = &sqDVi
+var BuildBatchPhaseType_COMBINE_ARTIFACTS = &smC4o
+var BuildBatchPhaseType_SUCCEEDED = &sTSFK
+var BuildBatchPhaseType_FAILED = &si3GK
+var BuildBatchPhaseType_STOPPED = &sDjI6
+
+var BuildGroup = &swel0
+var BuildGroup_identifier = &sgmqV
+var BuildGroup_dependsOn = &s06DI
+var BuildGroup_ignoreFailure = &spLG1
+var BuildGroup_currentBuildSummary = &sN9ES
+var BuildGroup_priorBuildSummaryList = &svkEs
+
+var _BuildGroups = &sAnwQ
+var _BuildGroups_member = &sxU91
+
+var _BuildIds = &sIQKv
+var _BuildIds_member = &shZDz
+
+var BuildNotDeleted = &szcE3
+var BuildNotDeleted_id = &soPCd
+var BuildNotDeleted_statusCode = &sD3sX
+
+var BuildPhase = &sE7qc
+var BuildPhase_phaseType = &sGyDj
+var BuildPhase_phaseStatus = &s4C8x
+var BuildPhase_startTime = &ss9IL
+var BuildPhase_endTime = &sXlZf
+var BuildPhase_durationInSeconds = &sQLrL
+var BuildPhase_contexts = &sR7cx
+
+var _BuildPhases = &sIhg9
+var _BuildPhases_member = &s0P6N
+
+var BuildPhaseType = &s8Be7
+var BuildPhaseType_SUBMITTED = &skc9L
+var BuildPhaseType_QUEUED = &sOWQT
+var BuildPhaseType_PROVISIONING = &s8H5M
+var BuildPhaseType_DOWNLOAD_SOURCE = &sQkU9
+var BuildPhaseType_INSTALL = &sUUC3
+var BuildPhaseType_PRE_BUILD = &sYCPP
+var BuildPhaseType_BUILD = &sb5DF
+var BuildPhaseType_POST_BUILD = &sjOV5
+var BuildPhaseType_UPLOAD_ARTIFACTS = &sAlzU
+var BuildPhaseType_FINALIZING = &s6cXV
+var BuildPhaseType_COMPLETED = &sMEGu
+
+var _BuildReportArns = &s7iFx
+var _BuildReportArns_member = &s8Svg
+
+var _Builds = &s0zIW
+var _Builds_member = &s4zbU
+
+var _BuildsNotDeleted = &sno4I
+var _BuildsNotDeleted_member = &sgUxK
+
+var BuildStatusConfig = &sBmUs
+var BuildStatusConfig_context = &s41qM
+var BuildStatusConfig_targetUrl = &siGlJ
+
+var _BuildSummaries = &soXGZ
+var _BuildSummaries_member = &s1VoV
+
+var BuildSummary = &sBDMn
+var BuildSummary_arn = &s0oAY
+var BuildSummary_requestedOn = &szEuV
+var BuildSummary_buildStatus = &spNvL
+var BuildSummary_primaryArtifact = &sFiet
+var BuildSummary_secondaryArtifacts = &sWne6
+
+var _BuildTimeOut = &sLPz4
+
+var CacheMode = &slblL
+var CacheMode_LOCAL_DOCKER_LAYER_CACHE = &sxZZ3
+var CacheMode_LOCAL_SOURCE_CACHE = &suRPD
+var CacheMode_LOCAL_CUSTOM_CACHE = &sCM07
+
+var CacheType = &sHZyL
+var CacheType_NO_CACHE = &smm4p
+var CacheType_S3 = &sbH1l
+var CacheType_LOCAL = &sbP5G
+
+var CloudWatchLogsConfig = &stp36
+var CloudWatchLogsConfig_status = &s2etm
+var CloudWatchLogsConfig_groupName = &sSbq3
+var CloudWatchLogsConfig_streamName = &s9sil
+
+var CodeCoverage = &swoGR
+var CodeCoverage_id = &sZeAr
+var CodeCoverage_reportARN = &sJmLn
+var CodeCoverage_filePath = &swfTW
+var CodeCoverage_lineCoveragePercentage = &sQI0V
+var CodeCoverage_linesCovered = &s60dc
+var CodeCoverage_linesMissed = &selZm
+var CodeCoverage_branchCoveragePercentage = &sEQa8
+var CodeCoverage_branchesCovered = &sJhZQ
+var CodeCoverage_branchesMissed = &sybvm
+var CodeCoverage_expired = &s7Xpp
+
+var CodeCoverageReportSummary = &sibea
+var CodeCoverageReportSummary_lineCoveragePercentage = &sxaJ7
+var CodeCoverageReportSummary_linesCovered = &s2oQU
+var CodeCoverageReportSummary_linesMissed = &sdE8Y
+var CodeCoverageReportSummary_branchCoveragePercentage = &sL3gT
+var CodeCoverageReportSummary_branchesCovered = &sUvPU
+var CodeCoverageReportSummary_branchesMissed = &s85p8
+
+var _CodeCoverages = &sVCed
+var _CodeCoverages_member = &sPc11
+
+var CommandExecution = &scpFn
+var CommandExecution_id = &s8Wrc
+var CommandExecution_sandboxId = &s1Kj4
+var CommandExecution_submitTime = &sjg7J
+var CommandExecution_startTime = &sZELD
+var CommandExecution_endTime = &sd95P
+var CommandExecution_status = &sWdH1
+var CommandExecution_command = &sEw9D
+var CommandExecution_type = &s1NVM
+var CommandExecution_exitCode = &sXvMH
+var CommandExecution_standardOutputContent = &sjMHj
+var CommandExecution_standardErrContent = &sRFzU
+var CommandExecution_logs = &snTJR
+var CommandExecution_sandboxArn = &szKyU
+
+var _CommandExecutionIds = &sA3h0
+var _CommandExecutionIds_member = &s99Pt
+
+var _CommandExecutions = &svWM1
+var _CommandExecutions_member = &spHwF
+
+var CommandType = &s9oFl
+var CommandType_SHELL = &s2fPc
+
+var ComputeConfiguration = &sD2jZ
+var ComputeConfiguration_vCpu = &sJl2H
+var ComputeConfiguration_memory = &shxHy
+var ComputeConfiguration_disk = &sfk3S
+var ComputeConfiguration_machineType = &sh9AM
+var ComputeConfiguration_instanceType = &sQ1rV
+
+var ComputeType = &si1z0
+var ComputeType_BUILD_GENERAL1_SMALL = &ss0Hc
+var ComputeType_BUILD_GENERAL1_MEDIUM = &ss82U
+var ComputeType_BUILD_GENERAL1_LARGE = &sW14C
+var ComputeType_BUILD_GENERAL1_XLARGE = &sfpfN
+var ComputeType_BUILD_GENERAL1_2XLARGE = &sCJjY
+var ComputeType_BUILD_LAMBDA_1GB = &saj6X
+var ComputeType_BUILD_LAMBDA_2GB = &s1BPp
+var ComputeType_BUILD_LAMBDA_4GB = &s5AYS
+var ComputeType_BUILD_LAMBDA_8GB = &sPwHM
+var ComputeType_BUILD_LAMBDA_10GB = &sKeHj
+var ComputeType_ATTRIBUTE_BASED_COMPUTE = &sOTt8
+var ComputeType_CUSTOM_INSTANCE_TYPE = &sXBwR
+
+var _ComputeTypesAllowed = &s06OZ
+var _ComputeTypesAllowed_member = &soswi
+
+var CredentialProviderType = &szD5A
+var CredentialProviderType_SECRETS_MANAGER = &sJFIm
+
+var DebugSession = &socFq
+var DebugSession_sessionEnabled = &sTk6z
+var DebugSession_sessionTarget = &sl3EQ
+
+var DockerServer = &sdzhR
+var DockerServer_computeType = &sMyIO
+var DockerServer_securityGroupIds = &sqFdb
+var DockerServer_status = &sI0bf
+
+var DockerServerStatus = &spYs5
+var DockerServerStatus_status = &s5Tc5
+var DockerServerStatus_message = &sErCD
+
+var EnvironmentImage = &s36Ol
+var EnvironmentImage_name = &szBkn
+var EnvironmentImage_description = &seUSo
+var EnvironmentImage_versions = &sU786
+
+var _EnvironmentImages = &s7VIg
+var _EnvironmentImages_member = &sVsd0
+
+var EnvironmentLanguage = &skdf4
+var EnvironmentLanguage_language = &s8AZ2
+var EnvironmentLanguage_images = &sM5gr
+
+var _EnvironmentLanguages = &sCjAv
+var _EnvironmentLanguages_member = &sJVQ1
+
+var EnvironmentPlatform = &sKweW
+var EnvironmentPlatform_platform = &seU0Y
+var EnvironmentPlatform_languages = &sSxWU
+
+var _EnvironmentPlatforms = &suGoc
+var _EnvironmentPlatforms_member = &sw7jl
+
+var EnvironmentType = &sDbEg
+var EnvironmentType_WINDOWS_CONTAINER = &sFj2I
+var EnvironmentType_LINUX_CONTAINER = &sZU1v
+var EnvironmentType_LINUX_GPU_CONTAINER = &sslsk
+var EnvironmentType_ARM_CONTAINER = &sknZ8
+var EnvironmentType_WINDOWS_SERVER_2019_CONTAINER = &sIv87
+var EnvironmentType_WINDOWS_SERVER_2022_CONTAINER = &sl5cs
+var EnvironmentType_LINUX_LAMBDA_CONTAINER = &sENuJ
+var EnvironmentType_ARM_LAMBDA_CONTAINER = &sUtOv
+var EnvironmentType_LINUX_EC2 = &szTR2
+var EnvironmentType_ARM_EC2 = &sNK4V
+var EnvironmentType_WINDOWS_EC2 = &sRFpB
+var EnvironmentType_MAC_ARM = &scBZJ
+
+var EnvironmentVariable = &s1dXV
+var EnvironmentVariable_name = &svKi9
+var EnvironmentVariable_value = &sxl3B
+var EnvironmentVariable_type = &sAVFf
+
+var _EnvironmentVariables = &sfwZK
+var _EnvironmentVariables_member = &sPtOJ
+
+var EnvironmentVariableType = &sUJXG
+var EnvironmentVariableType_PLAINTEXT = &sfkEY
+var EnvironmentVariableType_PARAMETER_STORE = &sSyGH
+var EnvironmentVariableType_SECRETS_MANAGER = &sm6Y9
+
+var ExportedEnvironmentVariable = &sFVDi
+var ExportedEnvironmentVariable_name = &sYftJ
+var ExportedEnvironmentVariable_value = &sLtwC
+
+var _ExportedEnvironmentVariables = &sOUEu
+var _ExportedEnvironmentVariables_member = &sDIVd
+
+var FileSystemType = &s5erX
+var FileSystemType_EFS = &syZzX
+
+var _FilterGroup = &scHpB
+var _FilterGroup_member = &saxPs
+
+var _FilterGroups = &slV5h
+var _FilterGroups_member = &sNkio
+
+var Fleet = &s2eG2
+var Fleet_arn = &sBtpM
+var Fleet_name = &seunO
+var Fleet_id = &sYTxS
+var Fleet_created = &s33E0
+var Fleet_lastModified = &sHhHu
+var Fleet_status = &spEYP
+var Fleet_baseCapacity = &sw7xO
+var Fleet_environmentType = &swetk
+var Fleet_computeType = &sbATR
+var Fleet_computeConfiguration = &sW066
+var Fleet_scalingConfiguration = &s5bcr
+var Fleet_overflowBehavior = &s1Vu6
+var Fleet_vpcConfig = &scfdf
+var Fleet_proxyConfiguration = &sw6l8
+var Fleet_imageId = &sp9vu
+var Fleet_fleetServiceRole = &sYYfY
+var Fleet_tags = &sJgwR
+
+var _FleetArns = &scuBy
+var _FleetArns_member = &s5gPX
+
+var _FleetCapacity = &sZrg2
+
+var FleetContextCode = &sCblq
+var FleetContextCode_CREATE_FAILED = &sckKC
+var FleetContextCode_UPDATE_FAILED = &sQ4t9
+var FleetContextCode_ACTION_REQUIRED = &s33RJ
+var FleetContextCode_PENDING_DELETION = &sjbLf
+var FleetContextCode_INSUFFICIENT_CAPACITY = &sHVlw
+
+var _FleetName = &sBBga
+
+var _FleetNames = &s9zyL
+var _FleetNames_member = &sJZz8
+
+var FleetOverflowBehavior = &s8OJU
+var FleetOverflowBehavior_QUEUE = &smIUg
+var FleetOverflowBehavior_ON_DEMAND = &smV4D
+
+var FleetProxyRule = &sQYAV
+var FleetProxyRule_type = &s7ztE
+var FleetProxyRule_effect = &spCVT
+var FleetProxyRule_entities = &smHpc
+
+var FleetProxyRuleBehavior = &sktE3
+var FleetProxyRuleBehavior_ALLOW_ALL = &sEgQr
+var FleetProxyRuleBehavior_DENY_ALL = &sNqKG
+
+var FleetProxyRuleEffectType = &sshSS
+var FleetProxyRuleEffectType_ALLOW = &sEKXC
+var FleetProxyRuleEffectType_DENY = &sNEcS
+
+var _FleetProxyRuleEntities = &sfZgD
+var _FleetProxyRuleEntities_member = &s76pb
+
+var _FleetProxyRules = &s9DP0
+var _FleetProxyRules_member = &s4zSu
+
+var FleetProxyRuleType = &swKRH
+var FleetProxyRuleType_DOMAIN = &sPmug
+var FleetProxyRuleType_IP = &sNdzg
+
+var _Fleets = &sRKKC
+var _Fleets_member = &s6Uc4
+
+var _FleetsAllowed = &sMhbo
+var _FleetsAllowed_member = &s0FNk
+
+var FleetScalingMetricType = &s9MeQ
+var FleetScalingMetricType_FLEET_UTILIZATION_RATE = &s81W3
+
+var FleetScalingType = &sUpPR
+var FleetScalingType_TARGET_TRACKING_SCALING = &s6vvw
+
+var FleetSortByType = &snKwU
+var FleetSortByType_NAME = &sv4Al
+var FleetSortByType_CREATED_TIME = &sKvVg
+var FleetSortByType_LAST_MODIFIED_TIME = &sztvn
+
+var FleetStatus = &sgg4d
+var FleetStatus_statusCode = &sIN3N
+var FleetStatus_context = &smb9a
+var FleetStatus_message = &sbZhW
+
+var FleetStatusCode = &sl6oW
+var FleetStatusCode_CREATING = &sG0Cb
+var FleetStatusCode_UPDATING = &sQk0i
+var FleetStatusCode_ROTATING = &sTBlU
+var FleetStatusCode_PENDING_DELETION = &sCsnj
+var FleetStatusCode_DELETING = &s0LOk
+var FleetStatusCode_CREATE_FAILED = &sC0R4
+var FleetStatusCode_UPDATE_ROLLBACK_FAILED = &s2GAY
+var FleetStatusCode_ACTIVE = &sbMlt
+
+var _GitCloneDepth = &s1kzC
+
+var GitSubmodulesConfig = &sU0Ww
+var GitSubmodulesConfig_fetchSubmodules = &swY2p
+
+var HostKernel = &s0E6V
+var HostKernel_LINUX_KERNEL_4 = &syaUN
+var HostKernel_LINUX_KERNEL_6 = &sS8ZX
+var HostKernel_LINUX_KERNEL_LATEST = &s02gd
+
+var _Identifiers = &sm8bX
+var _Identifiers_member = &sOL1A
+
+var ImagePullCredentialsType = &s51VA
+var ImagePullCredentialsType_CODEBUILD = &sgfvr
+var ImagePullCredentialsType_SERVICE_ROLE = &sKWOw
+
+var _ImageVersions = &sfvvL
+var _ImageVersions_member = &szRMW
+
+var InvalidInputException = &sHciu
+var InvalidInputException_message = &stWCw
+
+var _KeyInput = &sFsX6
+
+var LanguageType = &stPjv
+var LanguageType_JAVA = &sW3M5
+var LanguageType_PYTHON = &szSLZ
+var LanguageType_NODE_JS = &sPabq
+var LanguageType_RUBY = &stwpD
+var LanguageType_GOLANG = &sG8ad
+var LanguageType_DOCKER = &sMLUK
+var LanguageType_ANDROID = &sBpol
+var LanguageType_DOTNET = &sJWtG
+var LanguageType_BASE = &sLTup
+var LanguageType_PHP = &sFdag
+
+var LogsConfig = &snVsf
+var LogsConfig_cloudWatchLogs = &seOPs
+var LogsConfig_s3Logs = &seNq3
+
+var LogsConfigStatusType = &stLZ0
+var LogsConfigStatusType_ENABLED = &sPUfv
+var LogsConfigStatusType_DISABLED = &szaFn
+
+var LogsLocation = &sfALq
+var LogsLocation_groupName = &sSDX3
+var LogsLocation_streamName = &sSHRd
+var LogsLocation_deepLink = &s662M
+var LogsLocation_s3DeepLink = &sjrl9
+var LogsLocation_cloudWatchLogsArn = &sP8pP
+var LogsLocation_s3LogsArn = &ssMvh
+var LogsLocation_cloudWatchLogs = &sllVA
+var LogsLocation_s3Logs = &sBASP
+
+var MachineType = &sYNCq
+var MachineType_GENERAL = &sK9D7
+var MachineType_NVME = &suwE1
+
+var NetworkInterface = &si8co
+var NetworkInterface_subnetId = &sBWpH
+var NetworkInterface_networkInterfaceId = &sz1xH
+
+var _NonEmptyString = &s5PaG
+
+var _NonNegativeInt = &sVXco
+
+var OAuthProviderException = &stor6
+var OAuthProviderException_message = &sInXW
+
+var _PageSize = &s8Rgu
+
+var _Percentage = &sPEzu
+
+var PhaseContext = &stlyx
+var PhaseContext_statusCode = &shuSK
+var PhaseContext_message = &s8gkJ
+
+var _PhaseContexts = &s25Hu
+var _PhaseContexts_member = &s15jb
+
+var PlatformType = &sF9nU
+var PlatformType_DEBIAN = &sLRQB
+var PlatformType_AMAZON_LINUX = &sgsRF
+var PlatformType_UBUNTU = &sDiqd
+var PlatformType_WINDOWS_SERVER = &s4K1e
+
+var Project = &sz2Wa
+var Project_name = &sgWP9
+var Project_arn = &sgXCd
+var Project_description = &sDoOd
+var Project_source = &sUoPS
+var Project_secondarySources = &sqhDj
+var Project_sourceVersion = &sIvxP
+var Project_secondarySourceVersions = &sigcE
+var Project_artifacts = &sjrSE
+var Project_secondaryArtifacts = &sur8S
+var Project_cache = &sYJ22
+var Project_environment = &si4cX
+var Project_serviceRole = &sfvcy
+var Project_timeoutInMinutes = &seir8
+var Project_queuedTimeoutInMinutes = &sltGn
+var Project_encryptionKey = &sHtDK
+var Project_tags = &soG95
+var Project_created = &sRkUR
+var Project_lastModified = &sIDIg
+var Project_webhook = &svycw
+var Project_vpcConfig = &scDaW
+var Project_badge = &sZ4l0
+var Project_logsConfig = &s4hZj
+var Project_fileSystemLocations = &skPcP
+var Project_buildBatchConfig = &swVFm
+var Project_concurrentBuildLimit = &sf11C
+var Project_projectVisibility = &sgU8t
+var Project_publicProjectAlias = &sPNSw
+var Project_resourceAccessRole = &scBHe
+var Project_autoRetryLimit = &sRmB9
+
+var _ProjectArns = &sWgDg
+var _ProjectArns_member = &sNHxf
+
+var ProjectArtifacts = &sZUK4
+var ProjectArtifacts_type = &svrlN
+var ProjectArtifacts_location = &sAKJc
+var ProjectArtifacts_path = &sPKSH
+var ProjectArtifacts_namespaceType = &sx8W0
+var ProjectArtifacts_name = &sqFfO
+var ProjectArtifacts_packaging = &srsI8
+var ProjectArtifacts_overrideArtifactName = &shKcH
+var ProjectArtifacts_encryptionDisabled = &sk7K2
+var ProjectArtifacts_artifactIdentifier = &sdX6P
+var ProjectArtifacts_bucketOwnerAccess = &sMQSl
+
+var _ProjectArtifactsList = &s1LvL
+var _ProjectArtifactsList_member = &sxCUq
+
+var ProjectBadge = &s74Ab
+var ProjectBadge_badgeEnabled = &sr097
+var ProjectBadge_badgeRequestUrl = &s2psM
+
+var ProjectBuildBatchConfig = &sre0i
+var ProjectBuildBatchConfig_serviceRole = &seADo
+var ProjectBuildBatchConfig_combineArtifacts = &sGJZH
+var ProjectBuildBatchConfig_restrictions = &sLVdd
+var ProjectBuildBatchConfig_timeoutInMins = &sBi5H
+var ProjectBuildBatchConfig_batchReportMode = &s8lls
+
+var ProjectCache = &sFYzq
+var ProjectCache_type = &sfnlu
+var ProjectCache_location = &smgeN
+var ProjectCache_modes = &sqWfH
+var ProjectCache_cacheNamespace = &saZC8
+
+var _ProjectCacheModes = &sRGQk
+var _ProjectCacheModes_member = &sHtbA
+
+var _ProjectDescription = &stGC5
+
+var ProjectEnvironment = &s1xbm
+var ProjectEnvironment_type = &spjs9
+var ProjectEnvironment_image = &sUSEM
+var ProjectEnvironment_computeType = &sAp0c
+var ProjectEnvironment_computeConfiguration = &szOBC
+var ProjectEnvironment_fleet = &sU4vK
+var ProjectEnvironment_environmentVariables = &sy1z8
+var ProjectEnvironment_privilegedMode = &sCVCx
+var ProjectEnvironment_certificate = &s989Q
+var ProjectEnvironment_registryCredential = &sppyC
+var ProjectEnvironment_imagePullCredentialsType = &sCmra
+var ProjectEnvironment_dockerServer = &s3exI
+var ProjectEnvironment_hostKernel = &s4ncD
+
+var ProjectFileSystemLocation = &sXJHQ
+var ProjectFileSystemLocation_type = &s0wzj
+var ProjectFileSystemLocation_location = &swUri
+var ProjectFileSystemLocation_mountPoint = &sIQWP
+var ProjectFileSystemLocation_identifier = &sizkq
+var ProjectFileSystemLocation_mountOptions = &s5iMD
+
+var _ProjectFileSystemLocations = &seXGc
+var _ProjectFileSystemLocations_member = &s41a5
+
+var ProjectFleet = &sve4o
+var ProjectFleet_fleetArn = &srlxk
+
+var _ProjectName = &slGyu
+
+var _ProjectNames = &s4jq2
+var _ProjectNames_member = &sThHn
+
+var _Projects = &sMdE8
+var _Projects_member = &suytc
+
+var _ProjectSecondarySourceVersions = &sxFcL
+var _ProjectSecondarySourceVersions_member = &s92UX
+
+var ProjectSortByType = &s2H4u
+var ProjectSortByType_NAME = &sAQzb
+var ProjectSortByType_CREATED_TIME = &skZpc
+var ProjectSortByType_LAST_MODIFIED_TIME = &s2KWZ
+
+var ProjectSource = &sc09n
+var ProjectSource_type = &skThK
+var ProjectSource_location = &sa9Wu
+var ProjectSource_gitCloneDepth = &so3z7
+var ProjectSource_gitSubmodulesConfig = &sNLqE
+var ProjectSource_buildspec = &sSC7C
+var ProjectSource_auth = &sfxkk
+var ProjectSource_reportBuildStatus = &s3Gba
+var ProjectSource_buildStatusConfig = &sfYLA
+var ProjectSource_insecureSsl = &s3iWq
+var ProjectSource_sourceIdentifier = &sx2Id
+
+var _ProjectSources = &s2QcF
+var _ProjectSources_member = &sOUph
+
+var ProjectSourceVersion = &sPOM6
+var ProjectSourceVersion_sourceIdentifier = &sXLxc
+var ProjectSourceVersion_sourceVersion = &sqoFq
+
+var ProjectVisibilityType = &sRa8S
+var ProjectVisibilityType_PUBLIC_READ = &smI7d
+var ProjectVisibilityType_PRIVATE = &sZ5Vp
+
+var ProxyConfiguration = &siQg6
+var ProxyConfiguration_defaultBehavior = &s4sxq
+var ProxyConfiguration_orderedProxyRules = &se07t
+
+var PullRequestBuildApproverRole = &sYKOJ
+var PullRequestBuildApproverRole_GITHUB_READ = &sXmHY
+var PullRequestBuildApproverRole_GITHUB_TRIAGE = &sMQNf
+var PullRequestBuildApproverRole_GITHUB_WRITE = &sDDWF
+var PullRequestBuildApproverRole_GITHUB_MAINTAIN = &sQUZN
+var PullRequestBuildApproverRole_GITHUB_ADMIN = &sR9YE
+var PullRequestBuildApproverRole_GITLAB_GUEST = &sYQ9Z
+var PullRequestBuildApproverRole_GITLAB_PLANNER = &su6H0
+var PullRequestBuildApproverRole_GITLAB_REPORTER = &sDDjK
+var PullRequestBuildApproverRole_GITLAB_DEVELOPER = &sfbFh
+var PullRequestBuildApproverRole_GITLAB_MAINTAINER = &sAcKg
+var PullRequestBuildApproverRole_GITLAB_OWNER = &sauFK
+var PullRequestBuildApproverRole_BITBUCKET_READ = &sikOp
+var PullRequestBuildApproverRole_BITBUCKET_WRITE = &s00ve
+var PullRequestBuildApproverRole_BITBUCKET_ADMIN = &sin80
+
+var _PullRequestBuildApproverRoles = &sDvxK
+var _PullRequestBuildApproverRoles_member = &sAEQM
+
+var PullRequestBuildCommentApproval = &sckei
+var PullRequestBuildCommentApproval_DISABLED = &scngN
+var PullRequestBuildCommentApproval_ALL_PULL_REQUESTS = &s1uNq
+var PullRequestBuildCommentApproval_FORK_PULL_REQUESTS = &svHaT
+
+var PullRequestBuildPolicy = &sXLJu
+var PullRequestBuildPolicy_requiresCommentApproval = &s0Euw
+var PullRequestBuildPolicy_approverRoles = &spY96
+
+var RegistryCredential = &s5V4O
+var RegistryCredential_credential = &s36Ri
+var RegistryCredential_credentialProvider = &sbGG0
+
+var Report = &suRru
+var Report_arn = &swMaA
+var Report_type = &sgLlb
+var Report_name = &shoZs
+var Report_reportGroupArn = &sG4PA
+var Report_executionId = &suMi0
+var Report_status = &sQFPZ
+var Report_created = &slZha
+var Report_expired = &sLZxB
+var Report_exportConfig = &sLaQw
+var Report_truncated = &srMZi
+var Report_testSummary = &sAp0G
+var Report_codeCoverageSummary = &s936M
+
+var _ReportArns = &sic00
+var _ReportArns_member = &sNmGi
+
+var ReportCodeCoverageSortByType = &ssPw0
+var ReportCodeCoverageSortByType_LINE_COVERAGE_PERCENTAGE = &sksvd
+var ReportCodeCoverageSortByType_FILE_PATH = &sKYHi
+
+var ReportExportConfig = &sSkql
+var ReportExportConfig_exportConfigType = &s9WA1
+var ReportExportConfig_s3Destination = &sJklF
+
+var ReportExportConfigType = &sIPja
+var ReportExportConfigType_S3 = &suhlN
+var ReportExportConfigType_NO_EXPORT = &sIMOT
+
+var ReportFilter = &sNfwe
+var ReportFilter_status = &sZ9bi
+
+var ReportGroup = &snpyG
+var ReportGroup_arn = &sHAAo
+var ReportGroup_name = &sxh9q
+var ReportGroup_type = &s7oVV
+var ReportGroup_exportConfig = &sagJ1
+var ReportGroup_created = &s2bGv
+var ReportGroup_lastModified = &seUyl
+var ReportGroup_tags = &sSMwF
+var ReportGroup_status = &sc9PH
+
+var _ReportGroupArns = &swRRe
+var _ReportGroupArns_member = &sXzTs
+
+var _ReportGroupName = &suSBK
+
+var _ReportGroups = &sRgb9
+var _ReportGroups_member = &slKiK
+
+var ReportGroupSortByType = &sKDWe
+var ReportGroupSortByType_NAME = &sbkQo
+var ReportGroupSortByType_CREATED_TIME = &sgpD0
+var ReportGroupSortByType_LAST_MODIFIED_TIME = &s5xzu
+
+var ReportGroupStatusType = &svatM
+var ReportGroupStatusType_ACTIVE = &s8AQ5
+var ReportGroupStatusType_DELETING = &sw4HE
+
+var ReportGroupTrendFieldType = &s8Du5
+var ReportGroupTrendFieldType_PASS_RATE = &sEtqE
+var ReportGroupTrendFieldType_DURATION = &sHGmi
+var ReportGroupTrendFieldType_TOTAL = &sELAF
+var ReportGroupTrendFieldType_LINE_COVERAGE = &suRKp
+var ReportGroupTrendFieldType_LINES_COVERED = &sGWqy
+var ReportGroupTrendFieldType_LINES_MISSED = &sXSzt
+var ReportGroupTrendFieldType_BRANCH_COVERAGE = &siYJM
+var ReportGroupTrendFieldType_BRANCHES_COVERED = &sYGDf
+var ReportGroupTrendFieldType_BRANCHES_MISSED = &sJspx
+
+var _ReportGroupTrendRawDataList = &scbvW
+var _ReportGroupTrendRawDataList_member = &sKILl
+
+var ReportGroupTrendStats = &s1Rc9
+var ReportGroupTrendStats_average = &sGKtk
+var ReportGroupTrendStats_max = &sII6n
+var ReportGroupTrendStats_min = &sVsTn
+
+var ReportPackagingType = &sMDba
+var ReportPackagingType_ZIP = &sZSP4
+var ReportPackagingType_NONE = &smaBZ
+
+var _Reports = &simwv
+var _Reports_member = &su7kD
+
+var _ReportStatusCounts = &sS2Q8
+var _ReportStatusCounts_key = &s8SRi
+var _ReportStatusCounts_value = &sOeEK
+
+var ReportStatusType = &slu1H
+var ReportStatusType_GENERATING = &sfcNv
+var ReportStatusType_SUCCEEDED = &sc3rr
+var ReportStatusType_FAILED = &sAjLJ
+var ReportStatusType_INCOMPLETE = &sC2xB
+var ReportStatusType_DELETING = &szYC6
+
+var ReportType = &sfIEy
+var ReportType_TEST = &snwjX
+var ReportType_CODE_COVERAGE = &szVN7
+
+var ReportWithRawData = &s6BGr
+var ReportWithRawData_reportArn = &sV4bO
+var ReportWithRawData_data = &syOQN
+
+var ResolvedArtifact = &s9IgC
+var ResolvedArtifact_type = &s8LfB
+var ResolvedArtifact_location = &sFRCf
+var ResolvedArtifact_identifier = &sZZyJ
+
+var _ResolvedSecondaryArtifacts = &sNNjF
+var _ResolvedSecondaryArtifacts_member = &sCbdt
+
+var ResourceAlreadyExistsException = &smHkZ
+var ResourceAlreadyExistsException_message = &sc2lS
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var RetryBuildBatchType = &sl3K3
+var RetryBuildBatchType_RETRY_ALL_BUILDS = &sapcG
+var RetryBuildBatchType_RETRY_FAILED_BUILDS = &s43tM
+
+var S3LogsConfig = &sU3at
+var S3LogsConfig_status = &s4mVe
+var S3LogsConfig_location = &sbBGb
+var S3LogsConfig_encryptionDisabled = &sTVdM
+var S3LogsConfig_bucketOwnerAccess = &syc60
+
+var S3ReportExportConfig = &sVQhD
+var S3ReportExportConfig_bucket = &sY8X1
+var S3ReportExportConfig_bucketOwner = &sXCJo
+var S3ReportExportConfig_path = &sa7E1
+var S3ReportExportConfig_packaging = &sd9A9
+var S3ReportExportConfig_encryptionKey = &s2iry
+var S3ReportExportConfig_encryptionDisabled = &saSMh
+
+var Sandbox = &shGGf
+var Sandbox_id = &sxamJ
+var Sandbox_arn = &s2mSR
+var Sandbox_projectName = &sIxZQ
+var Sandbox_requestTime = &s8GrA
+var Sandbox_startTime = &sT3CI
+var Sandbox_endTime = &sa3b4
+var Sandbox_status = &sTgo7
+var Sandbox_source = &sc0Xe
+var Sandbox_sourceVersion = &sXaS5
+var Sandbox_secondarySources = &sI8P2
+var Sandbox_secondarySourceVersions = &sDyzD
+var Sandbox_environment = &s3XOL
+var Sandbox_fileSystemLocations = &soLCW
+var Sandbox_timeoutInMinutes = &sFA2f
+var Sandbox_queuedTimeoutInMinutes = &sF7yi
+var Sandbox_vpcConfig = &stJXO
+var Sandbox_logConfig = &s2Awh
+var Sandbox_encryptionKey = &sg50Y
+var Sandbox_serviceRole = &sQHVN
+var Sandbox_currentSession = &sTXtF
+
+var _Sandboxes = &s9HnO
+var _Sandboxes_member = &sWYoM
+
+var _SandboxIds = &skhl8
+var _SandboxIds_member = &sxgtq
+
+var SandboxSession = &sAMDy
+var SandboxSession_id = &s5NBS
+var SandboxSession_status = &sz7iX
+var SandboxSession_startTime = &sJehB
+var SandboxSession_endTime = &s27yl
+var SandboxSession_currentPhase = &sWF7T
+var SandboxSession_phases = &s5Bne
+var SandboxSession_resolvedSourceVersion = &slB23
+var SandboxSession_logs = &sxApK
+var SandboxSession_networkInterface = &sbVFx
+
+var SandboxSessionPhase = &sHZsI
+var SandboxSessionPhase_phaseType = &saNnN
+var SandboxSessionPhase_phaseStatus = &sRVsB
+var SandboxSessionPhase_startTime = &s7L9V
+var SandboxSessionPhase_endTime = &stoUI
+var SandboxSessionPhase_durationInSeconds = &sWRdG
+var SandboxSessionPhase_contexts = &sk6E0
+
+var _SandboxSessionPhases = &smowF
+var _SandboxSessionPhases_member = &spMbv
+
+var ScalingConfigurationInput = &s68kL
+var ScalingConfigurationInput_scalingType = &sEPuA
+var ScalingConfigurationInput_targetTrackingScalingConfigs = &sTSNa
+var ScalingConfigurationInput_maxCapacity = &s1unW
+
+var ScalingConfigurationOutput = &sHA9W
+var ScalingConfigurationOutput_scalingType = &sOnGR
+var ScalingConfigurationOutput_targetTrackingScalingConfigs = &sWefV
+var ScalingConfigurationOutput_maxCapacity = &staPl
+var ScalingConfigurationOutput_desiredCapacity = &sMpll
+
+var ScopeConfiguration = &sOdPl
+var ScopeConfiguration_name = &saQ7R
+var ScopeConfiguration_domain = &smLuq
+var ScopeConfiguration_scope = &sTaH9
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var _SensitiveNonEmptyString = &s2oqC
+
+var _SensitiveString = &soSOf
+
+var ServerType = &sM8Bo
+var ServerType_GITHUB = &stGb0
+var ServerType_BITBUCKET = &sw0mr
+var ServerType_GITHUB_ENTERPRISE = &saRU8
+var ServerType_GITLAB = &sH4yn
+var ServerType_GITLAB_SELF_MANAGED = &sXRuL
+
+var SharedResourceSortByType = &sRk3z
+var SharedResourceSortByType_ARN = &sEmNY
+var SharedResourceSortByType_MODIFIED_TIME = &sr2gd
+
+var SortOrderType = &sYX7O
+var SortOrderType_ASCENDING = &sNxyo
+var SortOrderType_DESCENDING = &sdJyg
+
+var SourceAuth = &shtg1
+var SourceAuth_type = &s8fIb
+var SourceAuth_resource = &sBErQ
+
+var SourceAuthType = &sT9aq
+var SourceAuthType_OAUTH = &sD0Ug
+var SourceAuthType_CODECONNECTIONS = &sEyuL
+var SourceAuthType_SECRETS_MANAGER = &saitw
+
+var SourceCredentialsInfo = &sxwZF
+var SourceCredentialsInfo_arn = &sFuD7
+var SourceCredentialsInfo_serverType = &scYj1
+var SourceCredentialsInfo_authType = &sCcqu
+var SourceCredentialsInfo_resource = &s9UPg
+
+var _SourceCredentialsInfos = &ss7Bp
+var _SourceCredentialsInfos_member = &szQdU
+
+var SourceType = &scspI
+var SourceType_CODECOMMIT = &sASwL
+var SourceType_CODEPIPELINE = &sCiyf
+var SourceType_GITHUB = &sccor
+var SourceType_GITLAB = &s9otN
+var SourceType_GITLAB_SELF_MANAGED = &stDVo
+var SourceType_S3 = &sDVpO
+var SourceType_BITBUCKET = &saj15
+var SourceType_GITHUB_ENTERPRISE = &sHCVw
+var SourceType_NO_SOURCE = &sLGb4
+
+var SSMSession = &sgw6D
+var SSMSession_sessionId = &sYt4P
+var SSMSession_tokenValue = &sDdRu
+var SSMSession_streamUrl = &sJGi4
+
+var StatusType = &sDStX
+var StatusType_SUCCEEDED = &scdez
+var StatusType_FAILED = &smXV9
+var StatusType_FAULT = &sSchZ
+var StatusType_TIMED_OUT = &s7JhH
+var StatusType_IN_PROGRESS = &srtxG
+var StatusType_STOPPED = &speOr
+
+var _String = &sLdlk
+
+var _Subnets = &sqL0A
+var _Subnets_member = &sF8Yu
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TargetTrackingScalingConfiguration = &seYgs
+var TargetTrackingScalingConfiguration_metricType = &s75pQ
+var TargetTrackingScalingConfiguration_targetValue = &sTT9L
+
+var _TargetTrackingScalingConfigurations = &sjTHD
+var _TargetTrackingScalingConfigurations_member = &sF7A0
+
+var TestCase = &sZFKa
+var TestCase_reportArn = &sa1vd
+var TestCase_testRawDataPath = &s4I1L
+var TestCase_prefix = &sOpIl
+var TestCase_name = &s1vqq
+var TestCase_status = &sdYuf
+var TestCase_durationInNanoSeconds = &s49Lx
+var TestCase_message = &sXSTe
+var TestCase_expired = &szGna
+var TestCase_testSuiteName = &sul6F
+
+var TestCaseFilter = &sOdTL
+var TestCaseFilter_status = &sACJv
+var TestCaseFilter_keyword = &ssVRm
+
+var _TestCases = &sHf7P
+var _TestCases_member = &sNqmf
+
+var TestReportSummary = &s1mX7
+var TestReportSummary_total = &sx1tX
+var TestReportSummary_statusCounts = &s0DxK
+var TestReportSummary_durationInNanoSeconds = &s8Jj4
+
+var _TimeOut = &shQot
+
+var _Timestamp = &snIVj
+
+var _ValueInput = &sdhxs
+
+var VpcConfig = &sCMDq
+var VpcConfig_vpcId = &sq07Q
+var VpcConfig_subnets = &s6rYw
+var VpcConfig_securityGroupIds = &sUoYM
+
+var Webhook = &sjmoK
+var Webhook_url = &sBX4A
+var Webhook_payloadUrl = &sAAdE
+var Webhook_secret = &sELbn
+var Webhook_branchFilter = &sBmux
+var Webhook_filterGroups = &snY0i
+var Webhook_buildType = &sSeaW
+var Webhook_manualCreation = &szzor
+var Webhook_lastModifiedSecret = &sfSwr
+var Webhook_scopeConfiguration = &sR3Nb
+var Webhook_status = &sujqt
+var Webhook_statusMessage = &s0fW9
+var Webhook_pullRequestBuildPolicy = &sr7Kp
+
+var WebhookBuildType = &stL3J
+var WebhookBuildType_BUILD = &snOI3
+var WebhookBuildType_BUILD_BATCH = &sAEUP
+var WebhookBuildType_RUNNER_BUILDKITE_BUILD = &sVQ5f
+
+var WebhookFilter = &sdwm8
+var WebhookFilter_type = &sivGe
+var WebhookFilter_pattern = &sBLbn
+var WebhookFilter_excludeMatchedPattern = &swuNn
+
+var WebhookFilterType = &shsV0
+var WebhookFilterType_EVENT = &sRhNg
+var WebhookFilterType_BASE_REF = &sWERA
+var WebhookFilterType_HEAD_REF = &sWhj4
+var WebhookFilterType_ACTOR_ACCOUNT_ID = &sbVj9
+var WebhookFilterType_FILE_PATH = &shsfS
+var WebhookFilterType_COMMIT_MESSAGE = &sQl7Y
+var WebhookFilterType_WORKFLOW_NAME = &sl0lw
+var WebhookFilterType_TAG_NAME = &sTH1W
+var WebhookFilterType_RELEASE_NAME = &sAFv3
+var WebhookFilterType_REPOSITORY_NAME = &swQNq
+var WebhookFilterType_ORGANIZATION_NAME = &syBqy
+
+var WebhookScopeType = &slVGt
+var WebhookScopeType_GITHUB_ORGANIZATION = &subCP
+var WebhookScopeType_GITHUB_GLOBAL = &sy564
+var WebhookScopeType_GITLAB_GROUP = &sPzch
+
+var WebhookStatus = &sjyY1
+var WebhookStatus_CREATING = &sDNr1
+var WebhookStatus_CREATE_FAILED = &sQfZu
+var WebhookStatus_ACTIVE = &sWna6
+var WebhookStatus_DELETING = &sDv00
+
+var _WrapperBoolean = &sg9va
+
+var _WrapperDouble = &sEqOX
+
+var _WrapperInt = &sN64G
+
+var _WrapperLong = &sLFI4
+
+var BatchDeleteBuildsInput = &sQwsZ
+var BatchDeleteBuildsInput_ids = &sntM2
+
+var BatchDeleteBuildsOutput = &syXoF
+var BatchDeleteBuildsOutput_buildsDeleted = &s1rRH
+var BatchDeleteBuildsOutput_buildsNotDeleted = &sAc6X
+
+var BatchGetBuildBatchesInput = &sE60o
+var BatchGetBuildBatchesInput_ids = &snSvx
+
+var BatchGetBuildBatchesOutput = &sZdch
+var BatchGetBuildBatchesOutput_buildBatches = &s1pHI
+var BatchGetBuildBatchesOutput_buildBatchesNotFound = &szL3V
+
+var BatchGetBuildsInput = &sAYeb
+var BatchGetBuildsInput_ids = &sR8tt
+
+var BatchGetBuildsOutput = &sYjd3
+var BatchGetBuildsOutput_builds = &s00Mg
+var BatchGetBuildsOutput_buildsNotFound = &sVJ1K
+
+var BatchGetCommandExecutionsInput = &sU8Ns
+var BatchGetCommandExecutionsInput_sandboxId = &shoK6
+var BatchGetCommandExecutionsInput_commandExecutionIds = &swOa1
+
+var BatchGetCommandExecutionsOutput = &sZl9m
+var BatchGetCommandExecutionsOutput_commandExecutions = &s3VMK
+var BatchGetCommandExecutionsOutput_commandExecutionsNotFound = &sTyr9
+
+var BatchGetFleetsInput = &sF9q2
+var BatchGetFleetsInput_names = &syaSD
+
+var BatchGetFleetsOutput = &s3ZwP
+var BatchGetFleetsOutput_fleets = &sSTWA
+var BatchGetFleetsOutput_fleetsNotFound = &s14fU
+
+var BatchGetProjectsInput = &spjFf
+var BatchGetProjectsInput_names = &sV5Y2
+
+var BatchGetProjectsOutput = &sHH3V
+var BatchGetProjectsOutput_projects = &s39gC
+var BatchGetProjectsOutput_projectsNotFound = &s2cnn
+
+var BatchGetReportGroupsInput = &suQRb
+var BatchGetReportGroupsInput_reportGroupArns = &sVaxn
+
+var BatchGetReportGroupsOutput = &ssDo3
+var BatchGetReportGroupsOutput_reportGroups = &sRXmI
+var BatchGetReportGroupsOutput_reportGroupsNotFound = &sECVe
+
+var BatchGetReportsInput = &szwDu
+var BatchGetReportsInput_reportArns = &seRts
+
+var BatchGetReportsOutput = &sie2r
+var BatchGetReportsOutput_reports = &ssFFV
+var BatchGetReportsOutput_reportsNotFound = &s5Kr5
+
+var BatchGetSandboxesInput = &sUuBl
+var BatchGetSandboxesInput_ids = &sYDm7
+
+var BatchGetSandboxesOutput = &sqMv1
+var BatchGetSandboxesOutput_sandboxes = &sq3kM
+var BatchGetSandboxesOutput_sandboxesNotFound = &sWEGf
+
+var CreateFleetInput = &s9n6p
+var CreateFleetInput_name = &scRb7
+var CreateFleetInput_baseCapacity = &sUcHT
+var CreateFleetInput_environmentType = &s73dF
+var CreateFleetInput_computeType = &sScVM
+var CreateFleetInput_computeConfiguration = &sLnGz
+var CreateFleetInput_scalingConfiguration = &st5Nu
+var CreateFleetInput_overflowBehavior = &sXIBp
+var CreateFleetInput_vpcConfig = &spojQ
+var CreateFleetInput_proxyConfiguration = &sSwK3
+var CreateFleetInput_imageId = &s9Io4
+var CreateFleetInput_fleetServiceRole = &sJmvi
+var CreateFleetInput_tags = &sQAMl
+
+var CreateFleetOutput = &smHcI
+var CreateFleetOutput_fleet = &sDIMU
+
+var CreateProjectInput = &sd9JK
+var CreateProjectInput_name = &sIqRv
+var CreateProjectInput_description = &s0Brq
+var CreateProjectInput_source = &sz4BI
+var CreateProjectInput_secondarySources = &s6bOG
+var CreateProjectInput_sourceVersion = &sXhTj
+var CreateProjectInput_secondarySourceVersions = &spm7M
+var CreateProjectInput_artifacts = &sokBI
+var CreateProjectInput_secondaryArtifacts = &sk81D
+var CreateProjectInput_cache = &sqF4i
+var CreateProjectInput_environment = &sh2rz
+var CreateProjectInput_serviceRole = &sa4Ju
+var CreateProjectInput_timeoutInMinutes = &stHOD
+var CreateProjectInput_queuedTimeoutInMinutes = &sNLLz
+var CreateProjectInput_encryptionKey = &s9paU
+var CreateProjectInput_tags = &s177T
+var CreateProjectInput_vpcConfig = &s3A4K
+var CreateProjectInput_badgeEnabled = &sWTJr
+var CreateProjectInput_logsConfig = &s3cDs
+var CreateProjectInput_fileSystemLocations = &soksf
+var CreateProjectInput_buildBatchConfig = &sHBtm
+var CreateProjectInput_concurrentBuildLimit = &sWlLf
+var CreateProjectInput_autoRetryLimit = &sPS4f
+
+var CreateProjectOutput = &sUdqC
+var CreateProjectOutput_project = &sovc3
+
+var CreateReportGroupInput = &s5IyM
+var CreateReportGroupInput_name = &sKYgO
+var CreateReportGroupInput_type = &sAwv2
+var CreateReportGroupInput_exportConfig = &sHCnS
+var CreateReportGroupInput_tags = &s8Swl
+
+var CreateReportGroupOutput = &sywBy
+var CreateReportGroupOutput_reportGroup = &sTJK0
+
+var CreateWebhookInput = &sBIhI
+var CreateWebhookInput_projectName = &sy4bk
+var CreateWebhookInput_branchFilter = &s5t7f
+var CreateWebhookInput_filterGroups = &sPWYu
+var CreateWebhookInput_buildType = &sw3ir
+var CreateWebhookInput_manualCreation = &sJqiy
+var CreateWebhookInput_scopeConfiguration = &szUtO
+var CreateWebhookInput_pullRequestBuildPolicy = &sXpU0
+
+var CreateWebhookOutput = &siLLw
+var CreateWebhookOutput_webhook = &sHxvW
+
+var DeleteBuildBatchInput = &sGYYh
+var DeleteBuildBatchInput_id = &slO5I
+
+var DeleteBuildBatchOutput = &sVykH
+var DeleteBuildBatchOutput_statusCode = &sxcfv
+var DeleteBuildBatchOutput_buildsDeleted = &sExZg
+var DeleteBuildBatchOutput_buildsNotDeleted = &sjv7G
+
+var DeleteFleetInput = &sb2ry
+var DeleteFleetInput_arn = &sDn6v
+
+var DeleteFleetOutput = &sdksv
+
+var DeleteProjectInput = &sZwvp
+var DeleteProjectInput_name = &sjS61
+
+var DeleteProjectOutput = &sNnb7
+
+var DeleteReportGroupInput = &sAiTZ
+var DeleteReportGroupInput_arn = &sIInE
+var DeleteReportGroupInput_deleteReports = &szG8z
+
+var DeleteReportGroupOutput = &skv2T
+
+var DeleteReportInput = &szPD6
+var DeleteReportInput_arn = &sa9dx
+
+var DeleteReportOutput = &sWFEu
+
+var DeleteResourcePolicyInput = &shSOs
+var DeleteResourcePolicyInput_resourceArn = &s9atv
+
+var DeleteResourcePolicyOutput = &stFn3
+
+var DeleteSourceCredentialsInput = &sNJMb
+var DeleteSourceCredentialsInput_arn = &sDHhK
+
+var DeleteSourceCredentialsOutput = &sITiz
+var DeleteSourceCredentialsOutput_arn = &sgrv6
+
+var DeleteWebhookInput = &sxxlQ
+var DeleteWebhookInput_projectName = &sFRO1
+
+var DeleteWebhookOutput = &sBr3K
+
+var DescribeCodeCoveragesInput = &s8Rmc
+var DescribeCodeCoveragesInput_reportArn = &sSqqh
+var DescribeCodeCoveragesInput_nextToken = &si5tK
+var DescribeCodeCoveragesInput_maxResults = &szySH
+var DescribeCodeCoveragesInput_sortOrder = &soRTY
+var DescribeCodeCoveragesInput_sortBy = &sGmov
+var DescribeCodeCoveragesInput_minLineCoveragePercentage = &sOtzc
+var DescribeCodeCoveragesInput_maxLineCoveragePercentage = &sUiQy
+
+var DescribeCodeCoveragesOutput = &s2FQi
+var DescribeCodeCoveragesOutput_nextToken = &sZcXK
+var DescribeCodeCoveragesOutput_codeCoverages = &s3siG
+
+var DescribeTestCasesInput = &sf2DS
+var DescribeTestCasesInput_reportArn = &scGhZ
+var DescribeTestCasesInput_nextToken = &sjSaL
+var DescribeTestCasesInput_maxResults = &sK8aC
+var DescribeTestCasesInput_filter = &sHo78
+
+var DescribeTestCasesOutput = &spl3Z
+var DescribeTestCasesOutput_nextToken = &s2qSi
+var DescribeTestCasesOutput_testCases = &srBKM
+
+var GetReportGroupTrendInput = &sYyCk
+var GetReportGroupTrendInput_reportGroupArn = &sQCXw
+var GetReportGroupTrendInput_numOfReports = &sjgUF
+var GetReportGroupTrendInput_trendField = &s3hW9
+
+var GetReportGroupTrendOutput = &sxdlN
+var GetReportGroupTrendOutput_stats = &smThP
+var GetReportGroupTrendOutput_rawData = &sM2fZ
+
+var GetResourcePolicyInput = &s186K
+var GetResourcePolicyInput_resourceArn = &sEFY1
+
+var GetResourcePolicyOutput = &s119K
+var GetResourcePolicyOutput_policy = &snMLQ
+
+var ImportSourceCredentialsInput = &srNDu
+var ImportSourceCredentialsInput_username = &sy7mU
+var ImportSourceCredentialsInput_token = &sERud
+var ImportSourceCredentialsInput_serverType = &skeaF
+var ImportSourceCredentialsInput_authType = &sFsD9
+var ImportSourceCredentialsInput_shouldOverwrite = &sSLGe
+
+var ImportSourceCredentialsOutput = &spJks
+var ImportSourceCredentialsOutput_arn = &sfMMS
+
+var InvalidateProjectCacheInput = &sv2CI
+var InvalidateProjectCacheInput_projectName = &sFSRw
+
+var InvalidateProjectCacheOutput = &sPnFo
+
+var ListBuildBatchesForProjectInput = &s8HPN
+var ListBuildBatchesForProjectInput_projectName = &sDPov
+var ListBuildBatchesForProjectInput_filter = &syCgW
+var ListBuildBatchesForProjectInput_maxResults = &sOoGf
+var ListBuildBatchesForProjectInput_sortOrder = &szdCQ
+var ListBuildBatchesForProjectInput_nextToken = &sEDZu
+
+var ListBuildBatchesForProjectOutput = &s7Rld
+var ListBuildBatchesForProjectOutput_ids = &sPNM2
+var ListBuildBatchesForProjectOutput_nextToken = &sNkvx
+
+var ListBuildBatchesInput = &s2wwk
+var ListBuildBatchesInput_filter = &s3FDt
+var ListBuildBatchesInput_maxResults = &s5INH
+var ListBuildBatchesInput_sortOrder = &sv5GJ
+var ListBuildBatchesInput_nextToken = &srDI2
+
+var ListBuildBatchesOutput = &sqOuv
+var ListBuildBatchesOutput_ids = &shbXX
+var ListBuildBatchesOutput_nextToken = &sRHyK
+
+var ListBuildsForProjectInput = &sAfRq
+var ListBuildsForProjectInput_projectName = &sERsg
+var ListBuildsForProjectInput_sortOrder = &stR53
+var ListBuildsForProjectInput_nextToken = &sb3gX
+
+var ListBuildsForProjectOutput = &sNU6o
+var ListBuildsForProjectOutput_ids = &suOLZ
+var ListBuildsForProjectOutput_nextToken = &sshGj
+
+var ListBuildsInput = &sWiNX
+var ListBuildsInput_sortOrder = &sy0kJ
+var ListBuildsInput_nextToken = &snIsq
+
+var ListBuildsOutput = &st6Vr
+var ListBuildsOutput_ids = &sSI98
+var ListBuildsOutput_nextToken = &swo40
+
+var ListCommandExecutionsForSandboxInput = &sF6Zw
+var ListCommandExecutionsForSandboxInput_sandboxId = &sdCs3
+var ListCommandExecutionsForSandboxInput_maxResults = &svZvy
+var ListCommandExecutionsForSandboxInput_sortOrder = &sOMSD
+var ListCommandExecutionsForSandboxInput_nextToken = &siZ8e
+
+var ListCommandExecutionsForSandboxOutput = &svUmN
+var ListCommandExecutionsForSandboxOutput_commandExecutions = &slZc3
+var ListCommandExecutionsForSandboxOutput_nextToken = &saaSW
+
+var ListCuratedEnvironmentImagesInput = &sM4nZ
+
+var ListCuratedEnvironmentImagesOutput = &sgKfb
+var ListCuratedEnvironmentImagesOutput_platforms = &ssEIz
+
+var ListFleetsInput = &sEjoE
+var ListFleetsInput_nextToken = &sVi99
+var ListFleetsInput_maxResults = &swY3s
+var ListFleetsInput_sortOrder = &sSEeY
+var ListFleetsInput_sortBy = &sCbcA
+
+var ListFleetsOutput = &sklBH
+var ListFleetsOutput_nextToken = &so0C2
+var ListFleetsOutput_fleets = &sA9dG
+
+var ListProjectsInput = &sHGsB
+var ListProjectsInput_sortBy = &sTlFD
+var ListProjectsInput_sortOrder = &sWege
+var ListProjectsInput_nextToken = &s6tDG
+
+var ListProjectsOutput = &s8Udf
+var ListProjectsOutput_nextToken = &seJuj
+var ListProjectsOutput_projects = &s6Z4d
+
+var ListReportGroupsInput = &s8FyA
+var ListReportGroupsInput_sortOrder = &sTO5m
+var ListReportGroupsInput_sortBy = &sgtg6
+var ListReportGroupsInput_nextToken = &sipUW
+var ListReportGroupsInput_maxResults = &sWYir
+
+var ListReportGroupsOutput = &sBqck
+var ListReportGroupsOutput_nextToken = &siqkZ
+var ListReportGroupsOutput_reportGroups = &sqQKZ
+
+var ListReportsForReportGroupInput = &sbsko
+var ListReportsForReportGroupInput_reportGroupArn = &souC1
+var ListReportsForReportGroupInput_nextToken = &si79Q
+var ListReportsForReportGroupInput_sortOrder = &s6oJ5
+var ListReportsForReportGroupInput_maxResults = &siXUe
+var ListReportsForReportGroupInput_filter = &sWap3
+
+var ListReportsForReportGroupOutput = &sv2JX
+var ListReportsForReportGroupOutput_nextToken = &sc1qF
+var ListReportsForReportGroupOutput_reports = &sBEQn
+
+var ListReportsInput = &sCxI2
+var ListReportsInput_sortOrder = &sojYG
+var ListReportsInput_nextToken = &suyw7
+var ListReportsInput_maxResults = &so473
+var ListReportsInput_filter = &sDVIO
+
+var ListReportsOutput = &sTUkU
+var ListReportsOutput_nextToken = &skgFk
+var ListReportsOutput_reports = &sPkrx
+
+var ListSandboxesForProjectInput = &sTpdm
+var ListSandboxesForProjectInput_projectName = &sd3Ic
+var ListSandboxesForProjectInput_maxResults = &sYGD5
+var ListSandboxesForProjectInput_sortOrder = &st1rT
+var ListSandboxesForProjectInput_nextToken = &s4LdO
+
+var ListSandboxesForProjectOutput = &s7vI7
+var ListSandboxesForProjectOutput_ids = &spnyQ
+var ListSandboxesForProjectOutput_nextToken = &srnGM
+
+var ListSandboxesInput = &s8Ngj
+var ListSandboxesInput_maxResults = &sLmr6
+var ListSandboxesInput_sortOrder = &sNvfb
+var ListSandboxesInput_nextToken = &sGoCW
+
+var ListSandboxesOutput = &sYRpT
+var ListSandboxesOutput_ids = &susUz
+var ListSandboxesOutput_nextToken = &sDZIQ
+
+var ListSharedProjectsInput = &sPKGs
+var ListSharedProjectsInput_sortBy = &sgbLo
+var ListSharedProjectsInput_sortOrder = &sILXt
+var ListSharedProjectsInput_maxResults = &sIvLV
+var ListSharedProjectsInput_nextToken = &sil7a
+
+var ListSharedProjectsOutput = &sknlQ
+var ListSharedProjectsOutput_nextToken = &sw8XB
+var ListSharedProjectsOutput_projects = &sYdyY
+
+var ListSharedReportGroupsInput = &sRIdW
+var ListSharedReportGroupsInput_sortOrder = &smKBs
+var ListSharedReportGroupsInput_sortBy = &sBkDT
+var ListSharedReportGroupsInput_nextToken = &sMCKk
+var ListSharedReportGroupsInput_maxResults = &sNnJP
+
+var ListSharedReportGroupsOutput = &s3wUw
+var ListSharedReportGroupsOutput_nextToken = &so8GG
+var ListSharedReportGroupsOutput_reportGroups = &sbh1S
+
+var ListSourceCredentialsInput = &sdTJE
+
+var ListSourceCredentialsOutput = &sWI7H
+var ListSourceCredentialsOutput_sourceCredentialsInfos = &sxJVd
+
+var PutResourcePolicyInput = &scZFH
+var PutResourcePolicyInput_policy = &s4CHA
+var PutResourcePolicyInput_resourceArn = &skYep
+
+var PutResourcePolicyOutput = &s6Gts
+var PutResourcePolicyOutput_resourceArn = &sULFK
+
+var RetryBuildBatchInput = &sAdtA
+var RetryBuildBatchInput_id = &sCdAz
+var RetryBuildBatchInput_idempotencyToken = &shttN
+var RetryBuildBatchInput_retryType = &spDtv
+
+var RetryBuildBatchOutput = &svAJD
+var RetryBuildBatchOutput_buildBatch = &sCfSu
+
+var RetryBuildInput = &skAKm
+var RetryBuildInput_id = &saKYJ
+var RetryBuildInput_idempotencyToken = &sPy1y
+
+var RetryBuildOutput = &svFaq
+var RetryBuildOutput_build = &szQil
+
+var StartBuildBatchInput = &saTlz
+var StartBuildBatchInput_projectName = &seQkq
+var StartBuildBatchInput_secondarySourcesOverride = &s1jy4
+var StartBuildBatchInput_secondarySourcesVersionOverride = &sn4IH
+var StartBuildBatchInput_sourceVersion = &sblNZ
+var StartBuildBatchInput_artifactsOverride = &sJyUp
+var StartBuildBatchInput_secondaryArtifactsOverride = &sCyTb
+var StartBuildBatchInput_environmentVariablesOverride = &s9eBv
+var StartBuildBatchInput_sourceTypeOverride = &sKnQE
+var StartBuildBatchInput_sourceLocationOverride = &sKw9r
+var StartBuildBatchInput_sourceAuthOverride = &sYGV1
+var StartBuildBatchInput_gitCloneDepthOverride = &ssyjA
+var StartBuildBatchInput_gitSubmodulesConfigOverride = &sGbH0
+var StartBuildBatchInput_buildspecOverride = &sFvM2
+var StartBuildBatchInput_insecureSslOverride = &sCj2x
+var StartBuildBatchInput_reportBuildBatchStatusOverride = &sgMdO
+var StartBuildBatchInput_environmentTypeOverride = &s2BLF
+var StartBuildBatchInput_imageOverride = &s23HT
+var StartBuildBatchInput_computeTypeOverride = &sCDnZ
+var StartBuildBatchInput_certificateOverride = &sd1KK
+var StartBuildBatchInput_cacheOverride = &sXGmn
+var StartBuildBatchInput_serviceRoleOverride = &sPa7l
+var StartBuildBatchInput_privilegedModeOverride = &sCpZj
+var StartBuildBatchInput_buildTimeoutInMinutesOverride = &skRc6
+var StartBuildBatchInput_queuedTimeoutInMinutesOverride = &sDu26
+var StartBuildBatchInput_encryptionKeyOverride = &sCin9
+var StartBuildBatchInput_idempotencyToken = &suATW
+var StartBuildBatchInput_logsConfigOverride = &sy2O2
+var StartBuildBatchInput_registryCredentialOverride = &s9jGm
+var StartBuildBatchInput_imagePullCredentialsTypeOverride = &s8dKY
+var StartBuildBatchInput_buildBatchConfigOverride = &sNUWX
+var StartBuildBatchInput_debugSessionEnabled = &sf2hQ
+
+var StartBuildBatchOutput = &sZXJg
+var StartBuildBatchOutput_buildBatch = &sLrWB
+
+var StartBuildInput = &seGmJ
+var StartBuildInput_projectName = &sFxQM
+var StartBuildInput_secondarySourcesOverride = &sKRet
+var StartBuildInput_secondarySourcesVersionOverride = &sXMQ3
+var StartBuildInput_sourceVersion = &syH94
+var StartBuildInput_artifactsOverride = &saVJp
+var StartBuildInput_secondaryArtifactsOverride = &s33W7
+var StartBuildInput_environmentVariablesOverride = &sbPnq
+var StartBuildInput_sourceTypeOverride = &sjp8k
+var StartBuildInput_sourceLocationOverride = &soVmk
+var StartBuildInput_sourceAuthOverride = &sEdM3
+var StartBuildInput_gitCloneDepthOverride = &sqZR6
+var StartBuildInput_gitSubmodulesConfigOverride = &s1OmK
+var StartBuildInput_buildspecOverride = &sjElw
+var StartBuildInput_insecureSslOverride = &sneox
+var StartBuildInput_reportBuildStatusOverride = &srxjL
+var StartBuildInput_buildStatusConfigOverride = &sTdIu
+var StartBuildInput_environmentTypeOverride = &soZkG
+var StartBuildInput_imageOverride = &sXWJz
+var StartBuildInput_computeTypeOverride = &sM16Z
+var StartBuildInput_certificateOverride = &sgMbQ
+var StartBuildInput_cacheOverride = &stF5P
+var StartBuildInput_serviceRoleOverride = &sv4jF
+var StartBuildInput_privilegedModeOverride = &shXey
+var StartBuildInput_timeoutInMinutesOverride = &siIfR
+var StartBuildInput_queuedTimeoutInMinutesOverride = &sNnwW
+var StartBuildInput_encryptionKeyOverride = &s7reF
+var StartBuildInput_idempotencyToken = &shvN1
+var StartBuildInput_logsConfigOverride = &sDuel
+var StartBuildInput_registryCredentialOverride = &s8x0Z
+var StartBuildInput_imagePullCredentialsTypeOverride = &sayuc
+var StartBuildInput_debugSessionEnabled = &srN2t
+var StartBuildInput_fleetOverride = &sPFP2
+var StartBuildInput_autoRetryLimitOverride = &sM8hV
+var StartBuildInput_hostKernelOverride = &shami
+
+var StartBuildOutput = &s1nYo
+var StartBuildOutput_build = &sec8W
+
+var StartCommandExecutionInput = &s6DWF
+var StartCommandExecutionInput_sandboxId = &sPbIb
+var StartCommandExecutionInput_command = &sx3U0
+var StartCommandExecutionInput_type = &sVhmY
+
+var StartCommandExecutionOutput = &srXnD
+var StartCommandExecutionOutput_commandExecution = &sZWQd
+
+var StartSandboxConnectionInput = &sWCQK
+var StartSandboxConnectionInput_sandboxId = &syG0k
+
+var StartSandboxConnectionOutput = &sAFg3
+var StartSandboxConnectionOutput_ssmSession = &spqVO
+
+var StartSandboxInput = &sQW2m
+var StartSandboxInput_projectName = &sYyFF
+var StartSandboxInput_idempotencyToken = &sfaVQ
+
+var StartSandboxOutput = &sV2NN
+var StartSandboxOutput_sandbox = &st7Ja
+
+var StopBuildBatchInput = &sHYmE
+var StopBuildBatchInput_id = &sanZF
+
+var StopBuildBatchOutput = &sCQZS
+var StopBuildBatchOutput_buildBatch = &sdDKN
+
+var StopBuildInput = &sZPLJ
+var StopBuildInput_id = &ssXv8
+
+var StopBuildOutput = &svPWW
+var StopBuildOutput_build = &sE4TH
+
+var StopSandboxInput = &spikC
+var StopSandboxInput_id = &sTR1i
+
+var StopSandboxOutput = &spaMM
+var StopSandboxOutput_sandbox = &shFyc
+
+var UpdateFleetInput = &syRSj
+var UpdateFleetInput_arn = &smjnt
+var UpdateFleetInput_baseCapacity = &sBPyY
+var UpdateFleetInput_environmentType = &suVw8
+var UpdateFleetInput_computeType = &sLLhA
+var UpdateFleetInput_computeConfiguration = &sw99F
+var UpdateFleetInput_scalingConfiguration = &saH9A
+var UpdateFleetInput_overflowBehavior = &sho7h
+var UpdateFleetInput_vpcConfig = &svybE
+var UpdateFleetInput_proxyConfiguration = &sE39u
+var UpdateFleetInput_imageId = &s5Ww3
+var UpdateFleetInput_fleetServiceRole = &sz9A5
+var UpdateFleetInput_tags = &s2Btg
+
+var UpdateFleetOutput = &sLsnM
+var UpdateFleetOutput_fleet = &sqAi0
+
+var UpdateProjectInput = &sEF2X
+var UpdateProjectInput_name = &sIqxu
+var UpdateProjectInput_description = &sBCVh
+var UpdateProjectInput_source = &sa8jq
+var UpdateProjectInput_secondarySources = &s5QE1
+var UpdateProjectInput_sourceVersion = &swV9J
+var UpdateProjectInput_secondarySourceVersions = &st9Re
+var UpdateProjectInput_artifacts = &sqm6m
+var UpdateProjectInput_secondaryArtifacts = &s9cop
+var UpdateProjectInput_cache = &soXRY
+var UpdateProjectInput_environment = &s6C7P
+var UpdateProjectInput_serviceRole = &sakLw
+var UpdateProjectInput_timeoutInMinutes = &sEo3A
+var UpdateProjectInput_queuedTimeoutInMinutes = &sVKWX
+var UpdateProjectInput_encryptionKey = &sNTrG
+var UpdateProjectInput_tags = &sAzaX
+var UpdateProjectInput_vpcConfig = &sec2s
+var UpdateProjectInput_badgeEnabled = &sjCf2
+var UpdateProjectInput_logsConfig = &sQFms
+var UpdateProjectInput_fileSystemLocations = &s37hk
+var UpdateProjectInput_buildBatchConfig = &sjxWN
+var UpdateProjectInput_concurrentBuildLimit = &sHphU
+var UpdateProjectInput_autoRetryLimit = &s3dX1
+
+var UpdateProjectOutput = &sbsCH
+var UpdateProjectOutput_project = &sWWtx
+
+var UpdateProjectVisibilityInput = &sKGIR
+var UpdateProjectVisibilityInput_projectArn = &sEzTN
+var UpdateProjectVisibilityInput_projectVisibility = &sUijO
+var UpdateProjectVisibilityInput_resourceAccessRole = &s5ipq
+
+var UpdateProjectVisibilityOutput = &s80dY
+var UpdateProjectVisibilityOutput_projectArn = &s47Xb
+var UpdateProjectVisibilityOutput_publicProjectAlias = &sFzim
+var UpdateProjectVisibilityOutput_projectVisibility = &scww1
+
+var UpdateReportGroupInput = &sRiiT
+var UpdateReportGroupInput_arn = &sVE24
+var UpdateReportGroupInput_exportConfig = &sGmW4
+var UpdateReportGroupInput_tags = &s2bWX
+
+var UpdateReportGroupOutput = &sR98s
+var UpdateReportGroupOutput_reportGroup = &sJ2b0
+
+var UpdateWebhookInput = &sWvfn
+var UpdateWebhookInput_projectName = &s9adE
+var UpdateWebhookInput_branchFilter = &suJyT
+var UpdateWebhookInput_rotateSecret = &sX0Az
+var UpdateWebhookInput_filterGroups = &soK8T
+var UpdateWebhookInput_buildType = &sXoga
+var UpdateWebhookInput_pullRequestBuildPolicy = &sxfqc
+
+var UpdateWebhookOutput = &slCpz
+var UpdateWebhookOutput_webhook = &sAHYR
+
+var CodeBuild_20161006 = &smithy.ServiceSchema{Schema: &sG6eC, Version: "2016-10-06"}

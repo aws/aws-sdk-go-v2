@@ -7,263 +7,254 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetAccountCustomizations                          smithy.SchemaExtensions
-	eListServices                                      smithy.SchemaExtensions
-	eUpdateAccountCustomizations                       smithy.SchemaExtensions
-	e_AWSAccountUXSetting                              smithy.SchemaExtensions
-	eAccessDeniedException                             smithy.SchemaExtensions
-	eAccessDeniedException_message                     smithy.SchemaExtensions
-	eAccountColor                                      smithy.SchemaExtensions
-	eAccountColor_NONE                                 smithy.SchemaExtensions
-	eAccountColor_PINK                                 smithy.SchemaExtensions
-	eAccountColor_PURPLE                               smithy.SchemaExtensions
-	eAccountColor_DARKBLUE                             smithy.SchemaExtensions
-	eAccountColor_LIGHTBLUE                            smithy.SchemaExtensions
-	eAccountColor_TEAL                                 smithy.SchemaExtensions
-	eAccountColor_GREEN                                smithy.SchemaExtensions
-	eAccountColor_YELLOW                               smithy.SchemaExtensions
-	eAccountColor_ORANGE                               smithy.SchemaExtensions
-	eAccountColor_RED                                  smithy.SchemaExtensions
-	eInternalServerException                           smithy.SchemaExtensions
-	eInternalServerException_message                   smithy.SchemaExtensions
-	e_MaxResults                                       smithy.SchemaExtensions
-	e_NextToken                                        smithy.SchemaExtensions
-	e_Region                                           smithy.SchemaExtensions
-	e_RegionsList                                      smithy.SchemaExtensions
-	e_RegionsList_member                               smithy.SchemaExtensions
-	e_Service                                          smithy.SchemaExtensions
-	e_ServiceList                                      smithy.SchemaExtensions
-	e_ServiceList_member                               smithy.SchemaExtensions
-	eThrottlingException                               smithy.SchemaExtensions
-	eThrottlingException_message                       smithy.SchemaExtensions
-	eValidationException                               smithy.SchemaExtensions
-	eValidationException_message                       smithy.SchemaExtensions
-	eValidationException_fieldList                     smithy.SchemaExtensions
-	eValidationExceptionField                          smithy.SchemaExtensions
-	eValidationExceptionField_path                     smithy.SchemaExtensions
-	eValidationExceptionField_message                  smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                     smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member              smithy.SchemaExtensions
-	eGetAccountCustomizationsInput                     smithy.SchemaExtensions
-	eGetAccountCustomizationsOutput                    smithy.SchemaExtensions
-	eGetAccountCustomizationsOutput_accountColor       smithy.SchemaExtensions
-	eGetAccountCustomizationsOutput_visibleServices    smithy.SchemaExtensions
-	eGetAccountCustomizationsOutput_visibleRegions     smithy.SchemaExtensions
-	eListServicesInput                                 smithy.SchemaExtensions
-	eListServicesInput_nextToken                       smithy.SchemaExtensions
-	eListServicesInput_maxResults                      smithy.SchemaExtensions
-	eListServicesOutput                                smithy.SchemaExtensions
-	eListServicesOutput_nextToken                      smithy.SchemaExtensions
-	eListServicesOutput_services                       smithy.SchemaExtensions
-	eUpdateAccountCustomizationsInput                  smithy.SchemaExtensions
-	eUpdateAccountCustomizationsInput_accountColor     smithy.SchemaExtensions
-	eUpdateAccountCustomizationsInput_visibleServices  smithy.SchemaExtensions
-	eUpdateAccountCustomizationsInput_visibleRegions   smithy.SchemaExtensions
-	eUpdateAccountCustomizationsOutput                 smithy.SchemaExtensions
-	eUpdateAccountCustomizationsOutput_accountColor    smithy.SchemaExtensions
-	eUpdateAccountCustomizationsOutput_visibleServices smithy.SchemaExtensions
-	eUpdateAccountCustomizationsOutput_visibleRegions  smithy.SchemaExtensions
+const ns = "com.amazonaws.uxc"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iGetAccountCustomizations          = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "GetAccountCustomizations"}
-	iListServices                      = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "ListServices"}
-	iUpdateAccountCustomizations       = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "UpdateAccountCustomizations"}
-	i_AWSAccountUXSetting              = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "AWSAccountUXSetting"}
-	iAccessDeniedException             = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "AccessDeniedException"}
-	iAccountColor                      = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "AccountColor"}
-	iInternalServerException           = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "InternalServerException"}
-	i_MaxResults                       = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "MaxResults"}
-	i_NextToken                        = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "NextToken"}
-	i_Region                           = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "Region"}
-	i_RegionsList                      = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "RegionsList"}
-	i_Service                          = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "Service"}
-	i_ServiceList                      = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "ServiceList"}
-	iThrottlingException               = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "ThrottlingException"}
-	iValidationException               = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "ValidationException"}
-	iValidationExceptionField          = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList     = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "ValidationExceptionFieldList"}
-	iGetAccountCustomizationsInput     = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "GetAccountCustomizationsInput"}
-	iGetAccountCustomizationsOutput    = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "GetAccountCustomizationsOutput"}
-	iListServicesInput                 = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "ListServicesInput"}
-	iListServicesOutput                = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "ListServicesOutput"}
-	iUpdateAccountCustomizationsInput  = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "UpdateAccountCustomizationsInput"}
-	iUpdateAccountCustomizationsOutput = smithy.ShapeName{Namespace: "com.amazonaws.uxc", Name: "UpdateAccountCustomizationsOutput"}
-	pString                            = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eV1F4,
+	eJ36r,
+	edwVx,
+	ezjnG,
+	erhKV, eeVOu,
+	e1XrB, eNWbO, eRQSP, ebgHz, ePaM7, ewjAE, ePzYM, eAbrg, eS1YL, eNARz, eQCL0,
+	ew1MU, eFXmQ,
+	eXYwW,
+	eEW8R,
+	esvEb,
+	eyP7y, e14nb,
+	eOT2R,
+	e8Byh, eWS9x,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt, egzqr,
+	eaupK, eOi8Z, efV2R,
+	ein10, efRly,
+	eI6iJ,
+	eFGIH, e3eDd, efV4M, eaEff,
+	eHhrT, eRYrA, eyDAd,
+	e0nKC, eLS4Z, ehVxp,
+	eED1j, e1N2w, e2qQL, emAlO,
+	e0G6x, e8JK2, ehkjh, eQ6tH smithy.SchemaExtensions
+
+var iV1F4 = n("GetAccountCustomizations")
+var iJ36r = n("ListServices")
+var idwVx = n("UpdateAccountCustomizations")
+var izjnG = n("AWSAccountUXSetting")
+var irhKV = n("AccessDeniedException")
+var i1XrB = n("AccountColor")
+var iw1MU = n("InternalServerException")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var isvEb = n("Region")
+var iyP7y = n("RegionsList")
+var iOT2R = n("Service")
+var i8Byh = n("ServiceList")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iI6iJ = n("GetAccountCustomizationsInput")
+var iFGIH = n("GetAccountCustomizationsOutput")
+var iHhrT = n("ListServicesInput")
+var i0nKC = n("ListServicesOutput")
+var iED1j = n("UpdateAccountCustomizationsInput")
+var i0G6x = n("UpdateAccountCustomizationsOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/account-customizations",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/services",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/v1/account-customizations",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAccountColor = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountColor_NONE, &sAccountColor_PINK, &sAccountColor_PURPLE, &sAccountColor_DARKBLUE, &sAccountColor_LIGHTBLUE, &sAccountColor_TEAL, &sAccountColor_GREEN, &sAccountColor_YELLOW, &sAccountColor_ORANGE, &sAccountColor_RED}, Hash: &hAccountColor}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var m_RegionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionsList_member}}
-var m_ServiceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_path, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mGetAccountCustomizationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountCustomizationsOutput_accountColor, &sGetAccountCustomizationsOutput_visibleServices, &sGetAccountCustomizationsOutput_visibleRegions}}
-var mListServicesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesInput_nextToken, &sListServicesInput_maxResults}}
-var mListServicesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesOutput_nextToken, &sListServicesOutput_services}}
-var mUpdateAccountCustomizationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountCustomizationsInput_accountColor, &sUpdateAccountCustomizationsInput_visibleServices, &sUpdateAccountCustomizationsInput_visibleRegions}}
-var mUpdateAccountCustomizationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountCustomizationsOutput_accountColor, &sUpdateAccountCustomizationsOutput_visibleServices, &sUpdateAccountCustomizationsOutput_visibleRegions}}
+var mrhKV = l(&seVOu)
+var m1XrB = lh(&h1XrB, &sNWbO, &sRQSP, &sbgHz, &sPaM7, &swjAE, &sPzYM, &sAbrg, &sS1YL, &sNARz, &sQCL0)
+var mw1MU = l(&sFXmQ)
+var myP7y = l(&s14nb)
+var m8Byh = l(&sWS9x)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt, &sgzqr)
+var maupK = l(&sOi8Z, &sfV2R)
+var min10 = l(&sfRly)
+var mFGIH = l(&s3eDd, &sfV4M, &saEff)
+var mHhrT = l(&sRYrA, &syDAd)
+var m0nKC = l(&sLS4Z, &shVxp)
+var mED1j = l(&s1N2w, &s2qQL, &smAlO)
+var m0G6x = l(&s8JK2, &shkjh, &sQ6tH)
 
-var hAccountColor = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h1XrB = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	8, 0, 0, 0, 0, 0, 0, 0, 0, 3, 7, 0, 0, 0, 0, 0, 6, 2, 4, 0, 5, 0, 10, 0,
 	1, 0, 0, 0, 9, 0, 0, 0,
 }}
 
-var sGetAccountCustomizations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountCustomizations, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetAccountCustomizations})
-var sListServices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServices, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eListServices})
-var sUpdateAccountCustomizations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountCustomizations, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAccountCustomizations})
-var s_AWSAccountUXSetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSAccountUXSetting, Type: smithy.ShapeTypeService, Ext: &e_AWSAccountUXSetting})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccountColor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountColor, Members: &mAccountColor, Type: smithy.ShapeTypeEnum, Ext: &eAccountColor})
-var sAccountColor_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountColor_NONE})
-var sAccountColor_PINK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PINK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountColor_PINK})
-var sAccountColor_PURPLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PURPLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountColor_PURPLE})
-var sAccountColor_DARKBLUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DARKBLUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountColor_DARKBLUE})
-var sAccountColor_LIGHTBLUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIGHTBLUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountColor_LIGHTBLUE})
-var sAccountColor_TEAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountColor_TEAL})
-var sAccountColor_GREEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GREEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountColor_GREEN})
-var sAccountColor_YELLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YELLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountColor_YELLOW})
-var sAccountColor_ORANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountColor_ORANGE})
-var sAccountColor_RED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountColor_RED})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_Region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_Region})
-var s_RegionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionsList, Members: &m_RegionsList, Type: smithy.ShapeTypeList, Ext: &e_RegionsList})
-var s_RegionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_RegionsList_member})
-var s_Service = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Service, Type: smithy.ShapeTypeString, Ext: &e_Service})
-var s_ServiceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceList, Members: &m_ServiceList, Type: smithy.ShapeTypeList, Ext: &e_ServiceList})
-var s_ServiceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Service, Type: smithy.ShapeTypeString, Ext: &e_ServiceList_member})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_path})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sGetAccountCustomizationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountCustomizationsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountCustomizationsInput})
-var sGetAccountCustomizationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountCustomizationsOutput, Members: &mGetAccountCustomizationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountCustomizationsOutput})
-var sGetAccountCustomizationsOutput_accountColor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountColor", ID: &iAccountColor, Members: &mAccountColor, Type: smithy.ShapeTypeEnum, Ext: &eGetAccountCustomizationsOutput_accountColor})
-var sGetAccountCustomizationsOutput_visibleServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "visibleServices", ID: &i_ServiceList, Members: &m_ServiceList, Type: smithy.ShapeTypeList, Ext: &eGetAccountCustomizationsOutput_visibleServices})
-var sGetAccountCustomizationsOutput_visibleRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "visibleRegions", ID: &i_RegionsList, Members: &m_RegionsList, Type: smithy.ShapeTypeList, Ext: &eGetAccountCustomizationsOutput_visibleRegions})
-var sListServicesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesInput, Members: &mListServicesInput, Type: smithy.ShapeTypeStructure, Ext: &eListServicesInput})
-var sListServicesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &eListServicesInput_nextToken})
-var sListServicesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t8, Type: smithy.ShapeTypeInteger, Ext: &eListServicesInput_maxResults})
-var sListServicesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesOutput, Members: &mListServicesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListServicesOutput})
-var sListServicesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServicesOutput_nextToken})
-var sListServicesOutput_services = smithy.NewStaticSchema(smithy.StaticSchema{Member: "services", ID: &i_ServiceList, Members: &m_ServiceList, Type: smithy.ShapeTypeList, Ext: &eListServicesOutput_services})
-var sUpdateAccountCustomizationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountCustomizationsInput, Members: &mUpdateAccountCustomizationsInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountCustomizationsInput})
-var sUpdateAccountCustomizationsInput_accountColor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountColor", ID: &iAccountColor, Members: &mAccountColor, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAccountCustomizationsInput_accountColor})
-var sUpdateAccountCustomizationsInput_visibleServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "visibleServices", ID: &i_ServiceList, Members: &m_ServiceList, Type: smithy.ShapeTypeList, Ext: &eUpdateAccountCustomizationsInput_visibleServices})
-var sUpdateAccountCustomizationsInput_visibleRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "visibleRegions", ID: &i_RegionsList, Members: &m_RegionsList, Type: smithy.ShapeTypeList, Ext: &eUpdateAccountCustomizationsInput_visibleRegions})
-var sUpdateAccountCustomizationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountCustomizationsOutput, Members: &mUpdateAccountCustomizationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountCustomizationsOutput})
-var sUpdateAccountCustomizationsOutput_accountColor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountColor", ID: &iAccountColor, Members: &mAccountColor, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAccountCustomizationsOutput_accountColor})
-var sUpdateAccountCustomizationsOutput_visibleServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "visibleServices", ID: &i_ServiceList, Members: &m_ServiceList, Type: smithy.ShapeTypeList, Ext: &eUpdateAccountCustomizationsOutput_visibleServices})
-var sUpdateAccountCustomizationsOutput_visibleRegions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "visibleRegions", ID: &i_RegionsList, Members: &m_RegionsList, Type: smithy.ShapeTypeList, Ext: &eUpdateAccountCustomizationsOutput_visibleRegions})
+var sV1F4 = s(&iV1F4, nil, &t1, kO, &eV1F4)
+var sJ36r = s(&iJ36r, nil, &t2, kO, &eJ36r)
+var sdwVx = s(&idwVx, nil, &t3, kO, &edwVx)
+var szjnG = s(&izjnG, nil, nil, kV, &ezjnG)
+var srhKV = s(&irhKV, &mrhKV, &t4, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var s1XrB = s(&i1XrB, &m1XrB, nil, ke, &e1XrB)
+var sNWbO = f("NONE", &pUnit, nil, nil, kT, &eNWbO)
+var sRQSP = f("PINK", &pUnit, nil, nil, kT, &eRQSP)
+var sbgHz = f("PURPLE", &pUnit, nil, nil, kT, &ebgHz)
+var sPaM7 = f("DARKBLUE", &pUnit, nil, nil, kT, &ePaM7)
+var swjAE = f("LIGHTBLUE", &pUnit, nil, nil, kT, &ewjAE)
+var sPzYM = f("TEAL", &pUnit, nil, nil, kT, &ePzYM)
+var sAbrg = f("GREEN", &pUnit, nil, nil, kT, &eAbrg)
+var sS1YL = f("YELLOW", &pUnit, nil, nil, kT, &eS1YL)
+var sNARz = f("ORANGE", &pUnit, nil, nil, kT, &eNARz)
+var sQCL0 = f("RED", &pUnit, nil, nil, kT, &eQCL0)
+var sw1MU = s(&iw1MU, &mw1MU, &t5, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var syP7y = s(&iyP7y, &myP7y, nil, kL, &eyP7y)
+var s14nb = f("member", &isvEb, nil, nil, ks, &e14nb)
+var sOT2R = s(&iOT2R, nil, nil, ks, &eOT2R)
+var s8Byh = s(&i8Byh, &m8Byh, nil, kL, &e8Byh)
+var sWS9x = f("member", &iOT2R, nil, nil, ks, &eWS9x)
+var sOkKV = s(&iOkKV, &mOkKV, &t6, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t7, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOi8Z = f("path", &pString, nil, nil, ks, &eOi8Z)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sI6iJ = s(&iI6iJ, nil, nil, kT, &eI6iJ)
+var sFGIH = s(&iFGIH, &mFGIH, nil, kT, &eFGIH)
+var s3eDd = f("accountColor", &i1XrB, &m1XrB, nil, ke, &e3eDd)
+var sfV4M = f("visibleServices", &i8Byh, &m8Byh, nil, kL, &efV4M)
+var saEff = f("visibleRegions", &iyP7y, &myP7y, nil, kL, &eaEff)
+var sHhrT = s(&iHhrT, &mHhrT, nil, kT, &eHhrT)
+var sRYrA = f("nextToken", &iEW8R, nil, &t8, ks, &eRYrA)
+var syDAd = f("maxResults", &iXYwW, nil, &t9, ki, &eyDAd)
+var s0nKC = s(&i0nKC, &m0nKC, nil, kT, &e0nKC)
+var sLS4Z = f("nextToken", &iEW8R, nil, nil, ks, &eLS4Z)
+var shVxp = f("services", &i8Byh, &m8Byh, nil, kL, &ehVxp)
+var sED1j = s(&iED1j, &mED1j, nil, kT, &eED1j)
+var s1N2w = f("accountColor", &i1XrB, &m1XrB, nil, ke, &e1N2w)
+var s2qQL = f("visibleServices", &i8Byh, &m8Byh, nil, kL, &e2qQL)
+var smAlO = f("visibleRegions", &iyP7y, &myP7y, nil, kL, &emAlO)
+var s0G6x = s(&i0G6x, &m0G6x, nil, kT, &e0G6x)
+var s8JK2 = f("accountColor", &i1XrB, &m1XrB, nil, ke, &e8JK2)
+var shkjh = f("visibleServices", &i8Byh, &m8Byh, nil, kL, &ehkjh)
+var sQ6tH = f("visibleRegions", &iyP7y, &myP7y, nil, kL, &eQ6tH)
 
-var GetAccountCustomizations = &sGetAccountCustomizations
+var GetAccountCustomizations = &sV1F4
 
-var ListServices = &sListServices
+var ListServices = &sJ36r
 
-var UpdateAccountCustomizations = &sUpdateAccountCustomizations
+var UpdateAccountCustomizations = &sdwVx
 
-var _AWSAccountUXSetting = &s_AWSAccountUXSetting
+var _AWSAccountUXSetting = &szjnG
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var AccountColor = &sAccountColor
-var AccountColor_NONE = &sAccountColor_NONE
-var AccountColor_PINK = &sAccountColor_PINK
-var AccountColor_PURPLE = &sAccountColor_PURPLE
-var AccountColor_DARKBLUE = &sAccountColor_DARKBLUE
-var AccountColor_LIGHTBLUE = &sAccountColor_LIGHTBLUE
-var AccountColor_TEAL = &sAccountColor_TEAL
-var AccountColor_GREEN = &sAccountColor_GREEN
-var AccountColor_YELLOW = &sAccountColor_YELLOW
-var AccountColor_ORANGE = &sAccountColor_ORANGE
-var AccountColor_RED = &sAccountColor_RED
+var AccountColor = &s1XrB
+var AccountColor_NONE = &sNWbO
+var AccountColor_PINK = &sRQSP
+var AccountColor_PURPLE = &sbgHz
+var AccountColor_DARKBLUE = &sPaM7
+var AccountColor_LIGHTBLUE = &swjAE
+var AccountColor_TEAL = &sPzYM
+var AccountColor_GREEN = &sAbrg
+var AccountColor_YELLOW = &sS1YL
+var AccountColor_ORANGE = &sNARz
+var AccountColor_RED = &sQCL0
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
 
-var _MaxResults = &s_MaxResults
+var _MaxResults = &sXYwW
 
-var _NextToken = &s_NextToken
+var _NextToken = &sEW8R
 
-var _Region = &s_Region
+var _Region = &ssvEb
 
-var _RegionsList = &s_RegionsList
-var _RegionsList_member = &s_RegionsList_member
+var _RegionsList = &syP7y
+var _RegionsList_member = &s14nb
 
-var _Service = &s_Service
+var _Service = &sOT2R
 
-var _ServiceList = &s_ServiceList
-var _ServiceList_member = &s_ServiceList_member
+var _ServiceList = &s8Byh
+var _ServiceList_member = &sWS9x
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_fieldList = &sValidationException_fieldList
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_fieldList = &sgzqr
 
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_path = &sValidationExceptionField_path
-var ValidationExceptionField_message = &sValidationExceptionField_message
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_path = &sOi8Z
+var ValidationExceptionField_message = &sfV2R
 
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
 
-var GetAccountCustomizationsInput = &sGetAccountCustomizationsInput
+var GetAccountCustomizationsInput = &sI6iJ
 
-var GetAccountCustomizationsOutput = &sGetAccountCustomizationsOutput
-var GetAccountCustomizationsOutput_accountColor = &sGetAccountCustomizationsOutput_accountColor
-var GetAccountCustomizationsOutput_visibleServices = &sGetAccountCustomizationsOutput_visibleServices
-var GetAccountCustomizationsOutput_visibleRegions = &sGetAccountCustomizationsOutput_visibleRegions
+var GetAccountCustomizationsOutput = &sFGIH
+var GetAccountCustomizationsOutput_accountColor = &s3eDd
+var GetAccountCustomizationsOutput_visibleServices = &sfV4M
+var GetAccountCustomizationsOutput_visibleRegions = &saEff
 
-var ListServicesInput = &sListServicesInput
-var ListServicesInput_nextToken = &sListServicesInput_nextToken
-var ListServicesInput_maxResults = &sListServicesInput_maxResults
+var ListServicesInput = &sHhrT
+var ListServicesInput_nextToken = &sRYrA
+var ListServicesInput_maxResults = &syDAd
 
-var ListServicesOutput = &sListServicesOutput
-var ListServicesOutput_nextToken = &sListServicesOutput_nextToken
-var ListServicesOutput_services = &sListServicesOutput_services
+var ListServicesOutput = &s0nKC
+var ListServicesOutput_nextToken = &sLS4Z
+var ListServicesOutput_services = &shVxp
 
-var UpdateAccountCustomizationsInput = &sUpdateAccountCustomizationsInput
-var UpdateAccountCustomizationsInput_accountColor = &sUpdateAccountCustomizationsInput_accountColor
-var UpdateAccountCustomizationsInput_visibleServices = &sUpdateAccountCustomizationsInput_visibleServices
-var UpdateAccountCustomizationsInput_visibleRegions = &sUpdateAccountCustomizationsInput_visibleRegions
+var UpdateAccountCustomizationsInput = &sED1j
+var UpdateAccountCustomizationsInput_accountColor = &s1N2w
+var UpdateAccountCustomizationsInput_visibleServices = &s2qQL
+var UpdateAccountCustomizationsInput_visibleRegions = &smAlO
 
-var UpdateAccountCustomizationsOutput = &sUpdateAccountCustomizationsOutput
-var UpdateAccountCustomizationsOutput_accountColor = &sUpdateAccountCustomizationsOutput_accountColor
-var UpdateAccountCustomizationsOutput_visibleServices = &sUpdateAccountCustomizationsOutput_visibleServices
-var UpdateAccountCustomizationsOutput_visibleRegions = &sUpdateAccountCustomizationsOutput_visibleRegions
+var UpdateAccountCustomizationsOutput = &s0G6x
+var UpdateAccountCustomizationsOutput_accountColor = &s8JK2
+var UpdateAccountCustomizationsOutput_visibleServices = &shkjh
+var UpdateAccountCustomizationsOutput_visibleRegions = &sQ6tH
 
-var AWSAccountUXSetting = &smithy.ServiceSchema{Schema: &s_AWSAccountUXSetting, Version: "2024-07-01"}
+var AWSAccountUXSetting = &smithy.ServiceSchema{Schema: &szjnG, Version: "2024-07-01"}

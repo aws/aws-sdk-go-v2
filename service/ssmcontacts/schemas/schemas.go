@@ -7,2371 +7,2040 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAcceptPage                                         smithy.SchemaExtensions
-	eActivateContactChannel                             smithy.SchemaExtensions
-	eCreateContact                                      smithy.SchemaExtensions
-	eCreateContactChannel                               smithy.SchemaExtensions
-	eCreateRotation                                     smithy.SchemaExtensions
-	eCreateRotationOverride                             smithy.SchemaExtensions
-	eDeactivateContactChannel                           smithy.SchemaExtensions
-	eDeleteContact                                      smithy.SchemaExtensions
-	eDeleteContactChannel                               smithy.SchemaExtensions
-	eDeleteRotation                                     smithy.SchemaExtensions
-	eDeleteRotationOverride                             smithy.SchemaExtensions
-	eDescribeEngagement                                 smithy.SchemaExtensions
-	eDescribePage                                       smithy.SchemaExtensions
-	eGetContact                                         smithy.SchemaExtensions
-	eGetContactChannel                                  smithy.SchemaExtensions
-	eGetContactPolicy                                   smithy.SchemaExtensions
-	eGetRotation                                        smithy.SchemaExtensions
-	eGetRotationOverride                                smithy.SchemaExtensions
-	eListContactChannels                                smithy.SchemaExtensions
-	eListContacts                                       smithy.SchemaExtensions
-	eListEngagements                                    smithy.SchemaExtensions
-	eListPageReceipts                                   smithy.SchemaExtensions
-	eListPageResolutions                                smithy.SchemaExtensions
-	eListPagesByContact                                 smithy.SchemaExtensions
-	eListPagesByEngagement                              smithy.SchemaExtensions
-	eListPreviewRotationShifts                          smithy.SchemaExtensions
-	eListRotationOverrides                              smithy.SchemaExtensions
-	eListRotations                                      smithy.SchemaExtensions
-	eListRotationShifts                                 smithy.SchemaExtensions
-	eListTagsForResource                                smithy.SchemaExtensions
-	ePutContactPolicy                                   smithy.SchemaExtensions
-	eSendActivationCode                                 smithy.SchemaExtensions
-	eStartEngagement                                    smithy.SchemaExtensions
-	eStopEngagement                                     smithy.SchemaExtensions
-	eTagResource                                        smithy.SchemaExtensions
-	eUntagResource                                      smithy.SchemaExtensions
-	eUpdateContact                                      smithy.SchemaExtensions
-	eUpdateContactChannel                               smithy.SchemaExtensions
-	eUpdateRotation                                     smithy.SchemaExtensions
-	e_SSMContacts                                       smithy.SchemaExtensions
-	e_AcceptCode                                        smithy.SchemaExtensions
-	eAcceptCodeValidation                               smithy.SchemaExtensions
-	eAcceptCodeValidation_IGNORE                        smithy.SchemaExtensions
-	eAcceptCodeValidation_ENFORCE                       smithy.SchemaExtensions
-	eAcceptType                                         smithy.SchemaExtensions
-	eAcceptType_DELIVERED                               smithy.SchemaExtensions
-	eAcceptType_READ                                    smithy.SchemaExtensions
-	eAccessDeniedException                              smithy.SchemaExtensions
-	eAccessDeniedException_Message                      smithy.SchemaExtensions
-	e_ActivationCode                                    smithy.SchemaExtensions
-	eActivationStatus                                   smithy.SchemaExtensions
-	eActivationStatus_ACTIVATED                         smithy.SchemaExtensions
-	eActivationStatus_NOT_ACTIVATED                     smithy.SchemaExtensions
-	e_AmazonResourceName                                smithy.SchemaExtensions
-	e_ChannelName                                       smithy.SchemaExtensions
-	eChannelTargetInfo                                  smithy.SchemaExtensions
-	eChannelTargetInfo_ContactChannelId                 smithy.SchemaExtensions
-	eChannelTargetInfo_RetryIntervalInMinutes           smithy.SchemaExtensions
-	eChannelType                                        smithy.SchemaExtensions
-	eChannelType_SMS                                    smithy.SchemaExtensions
-	eChannelType_VOICE                                  smithy.SchemaExtensions
-	eChannelType_EMAIL                                  smithy.SchemaExtensions
-	eConflictException                                  smithy.SchemaExtensions
-	eConflictException_Message                          smithy.SchemaExtensions
-	eConflictException_ResourceId                       smithy.SchemaExtensions
-	eConflictException_ResourceType                     smithy.SchemaExtensions
-	eConflictException_DependentEntities                smithy.SchemaExtensions
-	eContact                                            smithy.SchemaExtensions
-	eContact_ContactArn                                 smithy.SchemaExtensions
-	eContact_Alias                                      smithy.SchemaExtensions
-	eContact_DisplayName                                smithy.SchemaExtensions
-	eContact_Type                                       smithy.SchemaExtensions
-	e_ContactAlias                                      smithy.SchemaExtensions
-	eContactChannel                                     smithy.SchemaExtensions
-	eContactChannel_ContactChannelArn                   smithy.SchemaExtensions
-	eContactChannel_ContactArn                          smithy.SchemaExtensions
-	eContactChannel_Name                                smithy.SchemaExtensions
-	eContactChannel_Type                                smithy.SchemaExtensions
-	eContactChannel_DeliveryAddress                     smithy.SchemaExtensions
-	eContactChannel_ActivationStatus                    smithy.SchemaExtensions
-	eContactChannelAddress                              smithy.SchemaExtensions
-	eContactChannelAddress_SimpleAddress                smithy.SchemaExtensions
-	e_ContactChannelList                                smithy.SchemaExtensions
-	e_ContactChannelList_member                         smithy.SchemaExtensions
-	e_ContactName                                       smithy.SchemaExtensions
-	e_ContactsList                                      smithy.SchemaExtensions
-	e_ContactsList_member                               smithy.SchemaExtensions
-	eContactTargetInfo                                  smithy.SchemaExtensions
-	eContactTargetInfo_ContactId                        smithy.SchemaExtensions
-	eContactTargetInfo_IsEssential                      smithy.SchemaExtensions
-	eContactType                                        smithy.SchemaExtensions
-	eContactType_PERSONAL                               smithy.SchemaExtensions
-	eContactType_ESCALATION                             smithy.SchemaExtensions
-	eContactType_ONCALL_SCHEDULE                        smithy.SchemaExtensions
-	e_Content                                           smithy.SchemaExtensions
-	eCoverageTime                                       smithy.SchemaExtensions
-	eCoverageTime_Start                                 smithy.SchemaExtensions
-	eCoverageTime_End                                   smithy.SchemaExtensions
-	e_CoverageTimes                                     smithy.SchemaExtensions
-	e_CoverageTimes_member                              smithy.SchemaExtensions
-	e_DailySettings                                     smithy.SchemaExtensions
-	e_DailySettings_member                              smithy.SchemaExtensions
-	eDataEncryptionException                            smithy.SchemaExtensions
-	eDataEncryptionException_Message                    smithy.SchemaExtensions
-	e_DateTime                                          smithy.SchemaExtensions
-	e_DayOfMonth                                        smithy.SchemaExtensions
-	eDayOfWeek                                          smithy.SchemaExtensions
-	eDayOfWeek_MON                                      smithy.SchemaExtensions
-	eDayOfWeek_TUE                                      smithy.SchemaExtensions
-	eDayOfWeek_WED                                      smithy.SchemaExtensions
-	eDayOfWeek_THU                                      smithy.SchemaExtensions
-	eDayOfWeek_FRI                                      smithy.SchemaExtensions
-	eDayOfWeek_SAT                                      smithy.SchemaExtensions
-	eDayOfWeek_SUN                                      smithy.SchemaExtensions
-	e_DeferActivation                                   smithy.SchemaExtensions
-	eDependentEntity                                    smithy.SchemaExtensions
-	eDependentEntity_RelationType                       smithy.SchemaExtensions
-	eDependentEntity_DependentResourceIds               smithy.SchemaExtensions
-	e_DependentEntityList                               smithy.SchemaExtensions
-	e_DependentEntityList_member                        smithy.SchemaExtensions
-	eEngagement                                         smithy.SchemaExtensions
-	eEngagement_EngagementArn                           smithy.SchemaExtensions
-	eEngagement_ContactArn                              smithy.SchemaExtensions
-	eEngagement_Sender                                  smithy.SchemaExtensions
-	eEngagement_IncidentId                              smithy.SchemaExtensions
-	eEngagement_StartTime                               smithy.SchemaExtensions
-	eEngagement_StopTime                                smithy.SchemaExtensions
-	e_EngagementsList                                   smithy.SchemaExtensions
-	e_EngagementsList_member                            smithy.SchemaExtensions
-	eHandOffTime                                        smithy.SchemaExtensions
-	eHandOffTime_HourOfDay                              smithy.SchemaExtensions
-	eHandOffTime_MinuteOfHour                           smithy.SchemaExtensions
-	e_HourOfDay                                         smithy.SchemaExtensions
-	e_IdempotencyToken                                  smithy.SchemaExtensions
-	e_IncidentId                                        smithy.SchemaExtensions
-	eInternalServerException                            smithy.SchemaExtensions
-	eInternalServerException_Message                    smithy.SchemaExtensions
-	eInternalServerException_RetryAfterSeconds          smithy.SchemaExtensions
-	e_IsEssential                                       smithy.SchemaExtensions
-	e_MaxResults                                        smithy.SchemaExtensions
-	e_Member                                            smithy.SchemaExtensions
-	e_MinuteOfHour                                      smithy.SchemaExtensions
-	eMonthlySetting                                     smithy.SchemaExtensions
-	eMonthlySetting_DayOfMonth                          smithy.SchemaExtensions
-	eMonthlySetting_HandOffTime                         smithy.SchemaExtensions
-	e_MonthlySettings                                   smithy.SchemaExtensions
-	e_MonthlySettings_member                            smithy.SchemaExtensions
-	e_NumberOfOnCalls                                   smithy.SchemaExtensions
-	e_OverrideList                                      smithy.SchemaExtensions
-	e_OverrideList_member                               smithy.SchemaExtensions
-	ePage                                               smithy.SchemaExtensions
-	ePage_PageArn                                       smithy.SchemaExtensions
-	ePage_EngagementArn                                 smithy.SchemaExtensions
-	ePage_ContactArn                                    smithy.SchemaExtensions
-	ePage_Sender                                        smithy.SchemaExtensions
-	ePage_IncidentId                                    smithy.SchemaExtensions
-	ePage_SentTime                                      smithy.SchemaExtensions
-	ePage_DeliveryTime                                  smithy.SchemaExtensions
-	ePage_ReadTime                                      smithy.SchemaExtensions
-	e_PagesList                                         smithy.SchemaExtensions
-	e_PagesList_member                                  smithy.SchemaExtensions
-	e_PaginationToken                                   smithy.SchemaExtensions
-	ePlan                                               smithy.SchemaExtensions
-	ePlan_Stages                                        smithy.SchemaExtensions
-	ePlan_RotationIds                                   smithy.SchemaExtensions
-	e_Policy                                            smithy.SchemaExtensions
-	ePreviewOverride                                    smithy.SchemaExtensions
-	ePreviewOverride_NewMembers                         smithy.SchemaExtensions
-	ePreviewOverride_StartTime                          smithy.SchemaExtensions
-	ePreviewOverride_EndTime                            smithy.SchemaExtensions
-	e_PublicContent                                     smithy.SchemaExtensions
-	e_PublicSubject                                     smithy.SchemaExtensions
-	eReceipt                                            smithy.SchemaExtensions
-	eReceipt_ContactChannelArn                          smithy.SchemaExtensions
-	eReceipt_ReceiptType                                smithy.SchemaExtensions
-	eReceipt_ReceiptInfo                                smithy.SchemaExtensions
-	eReceipt_ReceiptTime                                smithy.SchemaExtensions
-	e_ReceiptInfo                                       smithy.SchemaExtensions
-	e_ReceiptsList                                      smithy.SchemaExtensions
-	e_ReceiptsList_member                               smithy.SchemaExtensions
-	eReceiptType                                        smithy.SchemaExtensions
-	eReceiptType_DELIVERED                              smithy.SchemaExtensions
-	eReceiptType_ERROR                                  smithy.SchemaExtensions
-	eReceiptType_READ                                   smithy.SchemaExtensions
-	eReceiptType_SENT                                   smithy.SchemaExtensions
-	eReceiptType_STOP                                   smithy.SchemaExtensions
-	e_RecurrenceMultiplier                              smithy.SchemaExtensions
-	eRecurrenceSettings                                 smithy.SchemaExtensions
-	eRecurrenceSettings_MonthlySettings                 smithy.SchemaExtensions
-	eRecurrenceSettings_WeeklySettings                  smithy.SchemaExtensions
-	eRecurrenceSettings_DailySettings                   smithy.SchemaExtensions
-	eRecurrenceSettings_NumberOfOnCalls                 smithy.SchemaExtensions
-	eRecurrenceSettings_ShiftCoverages                  smithy.SchemaExtensions
-	eRecurrenceSettings_RecurrenceMultiplier            smithy.SchemaExtensions
-	eResolutionContact                                  smithy.SchemaExtensions
-	eResolutionContact_ContactArn                       smithy.SchemaExtensions
-	eResolutionContact_Type                             smithy.SchemaExtensions
-	eResolutionContact_StageIndex                       smithy.SchemaExtensions
-	e_ResolutionList                                    smithy.SchemaExtensions
-	e_ResolutionList_member                             smithy.SchemaExtensions
-	eResourceNotFoundException                          smithy.SchemaExtensions
-	eResourceNotFoundException_Message                  smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceId               smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceType             smithy.SchemaExtensions
-	e_RetryAfterSeconds                                 smithy.SchemaExtensions
-	e_RetryIntervalInMinutes                            smithy.SchemaExtensions
-	eRotation                                           smithy.SchemaExtensions
-	eRotation_RotationArn                               smithy.SchemaExtensions
-	eRotation_Name                                      smithy.SchemaExtensions
-	eRotation_ContactIds                                smithy.SchemaExtensions
-	eRotation_StartTime                                 smithy.SchemaExtensions
-	eRotation_TimeZoneId                                smithy.SchemaExtensions
-	eRotation_Recurrence                                smithy.SchemaExtensions
-	e_RotationContactsArnList                           smithy.SchemaExtensions
-	e_RotationContactsArnList_member                    smithy.SchemaExtensions
-	e_RotationName                                      smithy.SchemaExtensions
-	eRotationOverride                                   smithy.SchemaExtensions
-	eRotationOverride_RotationOverrideId                smithy.SchemaExtensions
-	eRotationOverride_NewContactIds                     smithy.SchemaExtensions
-	eRotationOverride_StartTime                         smithy.SchemaExtensions
-	eRotationOverride_EndTime                           smithy.SchemaExtensions
-	eRotationOverride_CreateTime                        smithy.SchemaExtensions
-	e_RotationOverrideContactsArnList                   smithy.SchemaExtensions
-	e_RotationOverrideContactsArnList_member            smithy.SchemaExtensions
-	e_RotationOverridePreviewMemberList                 smithy.SchemaExtensions
-	e_RotationOverridePreviewMemberList_member          smithy.SchemaExtensions
-	e_RotationOverrides                                 smithy.SchemaExtensions
-	e_RotationOverrides_member                          smithy.SchemaExtensions
-	e_RotationPreviewMemberList                         smithy.SchemaExtensions
-	e_RotationPreviewMemberList_member                  smithy.SchemaExtensions
-	e_Rotations                                         smithy.SchemaExtensions
-	e_Rotations_member                                  smithy.SchemaExtensions
-	eRotationShift                                      smithy.SchemaExtensions
-	eRotationShift_ContactIds                           smithy.SchemaExtensions
-	eRotationShift_StartTime                            smithy.SchemaExtensions
-	eRotationShift_EndTime                              smithy.SchemaExtensions
-	eRotationShift_Type                                 smithy.SchemaExtensions
-	eRotationShift_ShiftDetails                         smithy.SchemaExtensions
-	e_RotationShifts                                    smithy.SchemaExtensions
-	e_RotationShifts_member                             smithy.SchemaExtensions
-	e_Sender                                            smithy.SchemaExtensions
-	eServiceQuotaExceededException                      smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message              smithy.SchemaExtensions
-	eServiceQuotaExceededException_ResourceId           smithy.SchemaExtensions
-	eServiceQuotaExceededException_ResourceType         smithy.SchemaExtensions
-	eServiceQuotaExceededException_QuotaCode            smithy.SchemaExtensions
-	eServiceQuotaExceededException_ServiceCode          smithy.SchemaExtensions
-	e_ShiftCoveragesMap                                 smithy.SchemaExtensions
-	e_ShiftCoveragesMap_key                             smithy.SchemaExtensions
-	e_ShiftCoveragesMap_value                           smithy.SchemaExtensions
-	eShiftDetails                                       smithy.SchemaExtensions
-	eShiftDetails_OverriddenContactIds                  smithy.SchemaExtensions
-	eShiftType                                          smithy.SchemaExtensions
-	eShiftType_REGULAR                                  smithy.SchemaExtensions
-	eShiftType_OVERRIDDEN                               smithy.SchemaExtensions
-	e_SimpleAddress                                     smithy.SchemaExtensions
-	e_SsmContactsArn                                    smithy.SchemaExtensions
-	e_SsmContactsArnList                                smithy.SchemaExtensions
-	e_SsmContactsArnList_member                         smithy.SchemaExtensions
-	eStage                                              smithy.SchemaExtensions
-	eStage_DurationInMinutes                            smithy.SchemaExtensions
-	eStage_Targets                                      smithy.SchemaExtensions
-	e_StageDurationInMins                               smithy.SchemaExtensions
-	e_StageIndex                                        smithy.SchemaExtensions
-	e_StagesList                                        smithy.SchemaExtensions
-	e_StagesList_member                                 smithy.SchemaExtensions
-	e_StopReason                                        smithy.SchemaExtensions
-	e_String                                            smithy.SchemaExtensions
-	e_Subject                                           smithy.SchemaExtensions
-	eTag                                                smithy.SchemaExtensions
-	eTag_Key                                            smithy.SchemaExtensions
-	eTag_Value                                          smithy.SchemaExtensions
-	e_TagKey                                            smithy.SchemaExtensions
-	e_TagKeyList                                        smithy.SchemaExtensions
-	e_TagKeyList_member                                 smithy.SchemaExtensions
-	e_TagsList                                          smithy.SchemaExtensions
-	e_TagsList_member                                   smithy.SchemaExtensions
-	e_TagValue                                          smithy.SchemaExtensions
-	eTarget                                             smithy.SchemaExtensions
-	eTarget_ChannelTargetInfo                           smithy.SchemaExtensions
-	eTarget_ContactTargetInfo                           smithy.SchemaExtensions
-	e_TargetsList                                       smithy.SchemaExtensions
-	e_TargetsList_member                                smithy.SchemaExtensions
-	eThrottlingException                                smithy.SchemaExtensions
-	eThrottlingException_Message                        smithy.SchemaExtensions
-	eThrottlingException_QuotaCode                      smithy.SchemaExtensions
-	eThrottlingException_ServiceCode                    smithy.SchemaExtensions
-	eThrottlingException_RetryAfterSeconds              smithy.SchemaExtensions
-	eTimeRange                                          smithy.SchemaExtensions
-	eTimeRange_StartTime                                smithy.SchemaExtensions
-	eTimeRange_EndTime                                  smithy.SchemaExtensions
-	e_TimeZoneId                                        smithy.SchemaExtensions
-	e_Uuid                                              smithy.SchemaExtensions
-	eValidationException                                smithy.SchemaExtensions
-	eValidationException_Message                        smithy.SchemaExtensions
-	eValidationException_Reason                         smithy.SchemaExtensions
-	eValidationException_Fields                         smithy.SchemaExtensions
-	eValidationExceptionField                           smithy.SchemaExtensions
-	eValidationExceptionField_Name                      smithy.SchemaExtensions
-	eValidationExceptionField_Message                   smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                      smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member               smithy.SchemaExtensions
-	eValidationExceptionReason                          smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION        smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE             smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED  smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                    smithy.SchemaExtensions
-	eWeeklySetting                                      smithy.SchemaExtensions
-	eWeeklySetting_DayOfWeek                            smithy.SchemaExtensions
-	eWeeklySetting_HandOffTime                          smithy.SchemaExtensions
-	e_WeeklySettings                                    smithy.SchemaExtensions
-	e_WeeklySettings_member                             smithy.SchemaExtensions
-	eAcceptPageRequest                                  smithy.SchemaExtensions
-	eAcceptPageRequest_PageId                           smithy.SchemaExtensions
-	eAcceptPageRequest_ContactChannelId                 smithy.SchemaExtensions
-	eAcceptPageRequest_AcceptType                       smithy.SchemaExtensions
-	eAcceptPageRequest_Note                             smithy.SchemaExtensions
-	eAcceptPageRequest_AcceptCode                       smithy.SchemaExtensions
-	eAcceptPageRequest_AcceptCodeValidation             smithy.SchemaExtensions
-	eAcceptPageResult                                   smithy.SchemaExtensions
-	eActivateContactChannelRequest                      smithy.SchemaExtensions
-	eActivateContactChannelRequest_ContactChannelId     smithy.SchemaExtensions
-	eActivateContactChannelRequest_ActivationCode       smithy.SchemaExtensions
-	eActivateContactChannelResult                       smithy.SchemaExtensions
-	eCreateContactChannelRequest                        smithy.SchemaExtensions
-	eCreateContactChannelRequest_ContactId              smithy.SchemaExtensions
-	eCreateContactChannelRequest_Name                   smithy.SchemaExtensions
-	eCreateContactChannelRequest_Type                   smithy.SchemaExtensions
-	eCreateContactChannelRequest_DeliveryAddress        smithy.SchemaExtensions
-	eCreateContactChannelRequest_DeferActivation        smithy.SchemaExtensions
-	eCreateContactChannelRequest_IdempotencyToken       smithy.SchemaExtensions
-	eCreateContactChannelResult                         smithy.SchemaExtensions
-	eCreateContactChannelResult_ContactChannelArn       smithy.SchemaExtensions
-	eCreateContactRequest                               smithy.SchemaExtensions
-	eCreateContactRequest_Alias                         smithy.SchemaExtensions
-	eCreateContactRequest_DisplayName                   smithy.SchemaExtensions
-	eCreateContactRequest_Type                          smithy.SchemaExtensions
-	eCreateContactRequest_Plan                          smithy.SchemaExtensions
-	eCreateContactRequest_Tags                          smithy.SchemaExtensions
-	eCreateContactRequest_IdempotencyToken              smithy.SchemaExtensions
-	eCreateContactResult                                smithy.SchemaExtensions
-	eCreateContactResult_ContactArn                     smithy.SchemaExtensions
-	eCreateRotationRequest                              smithy.SchemaExtensions
-	eCreateRotationRequest_Name                         smithy.SchemaExtensions
-	eCreateRotationRequest_ContactIds                   smithy.SchemaExtensions
-	eCreateRotationRequest_StartTime                    smithy.SchemaExtensions
-	eCreateRotationRequest_TimeZoneId                   smithy.SchemaExtensions
-	eCreateRotationRequest_Recurrence                   smithy.SchemaExtensions
-	eCreateRotationRequest_Tags                         smithy.SchemaExtensions
-	eCreateRotationRequest_IdempotencyToken             smithy.SchemaExtensions
-	eCreateRotationResult                               smithy.SchemaExtensions
-	eCreateRotationResult_RotationArn                   smithy.SchemaExtensions
-	eCreateRotationOverrideRequest                      smithy.SchemaExtensions
-	eCreateRotationOverrideRequest_RotationId           smithy.SchemaExtensions
-	eCreateRotationOverrideRequest_NewContactIds        smithy.SchemaExtensions
-	eCreateRotationOverrideRequest_StartTime            smithy.SchemaExtensions
-	eCreateRotationOverrideRequest_EndTime              smithy.SchemaExtensions
-	eCreateRotationOverrideRequest_IdempotencyToken     smithy.SchemaExtensions
-	eCreateRotationOverrideResult                       smithy.SchemaExtensions
-	eCreateRotationOverrideResult_RotationOverrideId    smithy.SchemaExtensions
-	eDeactivateContactChannelRequest                    smithy.SchemaExtensions
-	eDeactivateContactChannelRequest_ContactChannelId   smithy.SchemaExtensions
-	eDeactivateContactChannelResult                     smithy.SchemaExtensions
-	eDeleteContactChannelRequest                        smithy.SchemaExtensions
-	eDeleteContactChannelRequest_ContactChannelId       smithy.SchemaExtensions
-	eDeleteContactChannelResult                         smithy.SchemaExtensions
-	eDeleteContactRequest                               smithy.SchemaExtensions
-	eDeleteContactRequest_ContactId                     smithy.SchemaExtensions
-	eDeleteContactResult                                smithy.SchemaExtensions
-	eDeleteRotationRequest                              smithy.SchemaExtensions
-	eDeleteRotationRequest_RotationId                   smithy.SchemaExtensions
-	eDeleteRotationResult                               smithy.SchemaExtensions
-	eDeleteRotationOverrideRequest                      smithy.SchemaExtensions
-	eDeleteRotationOverrideRequest_RotationId           smithy.SchemaExtensions
-	eDeleteRotationOverrideRequest_RotationOverrideId   smithy.SchemaExtensions
-	eDeleteRotationOverrideResult                       smithy.SchemaExtensions
-	eDescribeEngagementRequest                          smithy.SchemaExtensions
-	eDescribeEngagementRequest_EngagementId             smithy.SchemaExtensions
-	eDescribeEngagementResult                           smithy.SchemaExtensions
-	eDescribeEngagementResult_ContactArn                smithy.SchemaExtensions
-	eDescribeEngagementResult_EngagementArn             smithy.SchemaExtensions
-	eDescribeEngagementResult_Sender                    smithy.SchemaExtensions
-	eDescribeEngagementResult_Subject                   smithy.SchemaExtensions
-	eDescribeEngagementResult_Content                   smithy.SchemaExtensions
-	eDescribeEngagementResult_PublicSubject             smithy.SchemaExtensions
-	eDescribeEngagementResult_PublicContent             smithy.SchemaExtensions
-	eDescribeEngagementResult_IncidentId                smithy.SchemaExtensions
-	eDescribeEngagementResult_StartTime                 smithy.SchemaExtensions
-	eDescribeEngagementResult_StopTime                  smithy.SchemaExtensions
-	eDescribePageRequest                                smithy.SchemaExtensions
-	eDescribePageRequest_PageId                         smithy.SchemaExtensions
-	eDescribePageResult                                 smithy.SchemaExtensions
-	eDescribePageResult_PageArn                         smithy.SchemaExtensions
-	eDescribePageResult_EngagementArn                   smithy.SchemaExtensions
-	eDescribePageResult_ContactArn                      smithy.SchemaExtensions
-	eDescribePageResult_Sender                          smithy.SchemaExtensions
-	eDescribePageResult_Subject                         smithy.SchemaExtensions
-	eDescribePageResult_Content                         smithy.SchemaExtensions
-	eDescribePageResult_PublicSubject                   smithy.SchemaExtensions
-	eDescribePageResult_PublicContent                   smithy.SchemaExtensions
-	eDescribePageResult_IncidentId                      smithy.SchemaExtensions
-	eDescribePageResult_SentTime                        smithy.SchemaExtensions
-	eDescribePageResult_ReadTime                        smithy.SchemaExtensions
-	eDescribePageResult_DeliveryTime                    smithy.SchemaExtensions
-	eGetContactChannelRequest                           smithy.SchemaExtensions
-	eGetContactChannelRequest_ContactChannelId          smithy.SchemaExtensions
-	eGetContactChannelResult                            smithy.SchemaExtensions
-	eGetContactChannelResult_ContactArn                 smithy.SchemaExtensions
-	eGetContactChannelResult_ContactChannelArn          smithy.SchemaExtensions
-	eGetContactChannelResult_Name                       smithy.SchemaExtensions
-	eGetContactChannelResult_Type                       smithy.SchemaExtensions
-	eGetContactChannelResult_DeliveryAddress            smithy.SchemaExtensions
-	eGetContactChannelResult_ActivationStatus           smithy.SchemaExtensions
-	eGetContactRequest                                  smithy.SchemaExtensions
-	eGetContactRequest_ContactId                        smithy.SchemaExtensions
-	eGetContactResult                                   smithy.SchemaExtensions
-	eGetContactResult_ContactArn                        smithy.SchemaExtensions
-	eGetContactResult_Alias                             smithy.SchemaExtensions
-	eGetContactResult_DisplayName                       smithy.SchemaExtensions
-	eGetContactResult_Type                              smithy.SchemaExtensions
-	eGetContactResult_Plan                              smithy.SchemaExtensions
-	eGetContactPolicyRequest                            smithy.SchemaExtensions
-	eGetContactPolicyRequest_ContactArn                 smithy.SchemaExtensions
-	eGetContactPolicyResult                             smithy.SchemaExtensions
-	eGetContactPolicyResult_ContactArn                  smithy.SchemaExtensions
-	eGetContactPolicyResult_Policy                      smithy.SchemaExtensions
-	eGetRotationRequest                                 smithy.SchemaExtensions
-	eGetRotationRequest_RotationId                      smithy.SchemaExtensions
-	eGetRotationResult                                  smithy.SchemaExtensions
-	eGetRotationResult_RotationArn                      smithy.SchemaExtensions
-	eGetRotationResult_Name                             smithy.SchemaExtensions
-	eGetRotationResult_ContactIds                       smithy.SchemaExtensions
-	eGetRotationResult_StartTime                        smithy.SchemaExtensions
-	eGetRotationResult_TimeZoneId                       smithy.SchemaExtensions
-	eGetRotationResult_Recurrence                       smithy.SchemaExtensions
-	eGetRotationOverrideRequest                         smithy.SchemaExtensions
-	eGetRotationOverrideRequest_RotationId              smithy.SchemaExtensions
-	eGetRotationOverrideRequest_RotationOverrideId      smithy.SchemaExtensions
-	eGetRotationOverrideResult                          smithy.SchemaExtensions
-	eGetRotationOverrideResult_RotationOverrideId       smithy.SchemaExtensions
-	eGetRotationOverrideResult_RotationArn              smithy.SchemaExtensions
-	eGetRotationOverrideResult_NewContactIds            smithy.SchemaExtensions
-	eGetRotationOverrideResult_StartTime                smithy.SchemaExtensions
-	eGetRotationOverrideResult_EndTime                  smithy.SchemaExtensions
-	eGetRotationOverrideResult_CreateTime               smithy.SchemaExtensions
-	eListContactChannelsRequest                         smithy.SchemaExtensions
-	eListContactChannelsRequest_ContactId               smithy.SchemaExtensions
-	eListContactChannelsRequest_NextToken               smithy.SchemaExtensions
-	eListContactChannelsRequest_MaxResults              smithy.SchemaExtensions
-	eListContactChannelsResult                          smithy.SchemaExtensions
-	eListContactChannelsResult_NextToken                smithy.SchemaExtensions
-	eListContactChannelsResult_ContactChannels          smithy.SchemaExtensions
-	eListContactsRequest                                smithy.SchemaExtensions
-	eListContactsRequest_NextToken                      smithy.SchemaExtensions
-	eListContactsRequest_MaxResults                     smithy.SchemaExtensions
-	eListContactsRequest_AliasPrefix                    smithy.SchemaExtensions
-	eListContactsRequest_Type                           smithy.SchemaExtensions
-	eListContactsResult                                 smithy.SchemaExtensions
-	eListContactsResult_NextToken                       smithy.SchemaExtensions
-	eListContactsResult_Contacts                        smithy.SchemaExtensions
-	eListEngagementsRequest                             smithy.SchemaExtensions
-	eListEngagementsRequest_NextToken                   smithy.SchemaExtensions
-	eListEngagementsRequest_MaxResults                  smithy.SchemaExtensions
-	eListEngagementsRequest_IncidentId                  smithy.SchemaExtensions
-	eListEngagementsRequest_TimeRangeValue              smithy.SchemaExtensions
-	eListEngagementsResult                              smithy.SchemaExtensions
-	eListEngagementsResult_NextToken                    smithy.SchemaExtensions
-	eListEngagementsResult_Engagements                  smithy.SchemaExtensions
-	eListPageReceiptsRequest                            smithy.SchemaExtensions
-	eListPageReceiptsRequest_PageId                     smithy.SchemaExtensions
-	eListPageReceiptsRequest_NextToken                  smithy.SchemaExtensions
-	eListPageReceiptsRequest_MaxResults                 smithy.SchemaExtensions
-	eListPageReceiptsResult                             smithy.SchemaExtensions
-	eListPageReceiptsResult_NextToken                   smithy.SchemaExtensions
-	eListPageReceiptsResult_Receipts                    smithy.SchemaExtensions
-	eListPageResolutionsRequest                         smithy.SchemaExtensions
-	eListPageResolutionsRequest_NextToken               smithy.SchemaExtensions
-	eListPageResolutionsRequest_PageId                  smithy.SchemaExtensions
-	eListPageResolutionsResult                          smithy.SchemaExtensions
-	eListPageResolutionsResult_NextToken                smithy.SchemaExtensions
-	eListPageResolutionsResult_PageResolutions          smithy.SchemaExtensions
-	eListPagesByContactRequest                          smithy.SchemaExtensions
-	eListPagesByContactRequest_ContactId                smithy.SchemaExtensions
-	eListPagesByContactRequest_NextToken                smithy.SchemaExtensions
-	eListPagesByContactRequest_MaxResults               smithy.SchemaExtensions
-	eListPagesByContactResult                           smithy.SchemaExtensions
-	eListPagesByContactResult_NextToken                 smithy.SchemaExtensions
-	eListPagesByContactResult_Pages                     smithy.SchemaExtensions
-	eListPagesByEngagementRequest                       smithy.SchemaExtensions
-	eListPagesByEngagementRequest_EngagementId          smithy.SchemaExtensions
-	eListPagesByEngagementRequest_NextToken             smithy.SchemaExtensions
-	eListPagesByEngagementRequest_MaxResults            smithy.SchemaExtensions
-	eListPagesByEngagementResult                        smithy.SchemaExtensions
-	eListPagesByEngagementResult_NextToken              smithy.SchemaExtensions
-	eListPagesByEngagementResult_Pages                  smithy.SchemaExtensions
-	eListPreviewRotationShiftsRequest                   smithy.SchemaExtensions
-	eListPreviewRotationShiftsRequest_RotationStartTime smithy.SchemaExtensions
-	eListPreviewRotationShiftsRequest_StartTime         smithy.SchemaExtensions
-	eListPreviewRotationShiftsRequest_EndTime           smithy.SchemaExtensions
-	eListPreviewRotationShiftsRequest_Members           smithy.SchemaExtensions
-	eListPreviewRotationShiftsRequest_TimeZoneId        smithy.SchemaExtensions
-	eListPreviewRotationShiftsRequest_Recurrence        smithy.SchemaExtensions
-	eListPreviewRotationShiftsRequest_Overrides         smithy.SchemaExtensions
-	eListPreviewRotationShiftsRequest_NextToken         smithy.SchemaExtensions
-	eListPreviewRotationShiftsRequest_MaxResults        smithy.SchemaExtensions
-	eListPreviewRotationShiftsResult                    smithy.SchemaExtensions
-	eListPreviewRotationShiftsResult_RotationShifts     smithy.SchemaExtensions
-	eListPreviewRotationShiftsResult_NextToken          smithy.SchemaExtensions
-	eListRotationOverridesRequest                       smithy.SchemaExtensions
-	eListRotationOverridesRequest_RotationId            smithy.SchemaExtensions
-	eListRotationOverridesRequest_StartTime             smithy.SchemaExtensions
-	eListRotationOverridesRequest_EndTime               smithy.SchemaExtensions
-	eListRotationOverridesRequest_NextToken             smithy.SchemaExtensions
-	eListRotationOverridesRequest_MaxResults            smithy.SchemaExtensions
-	eListRotationOverridesResult                        smithy.SchemaExtensions
-	eListRotationOverridesResult_RotationOverrides      smithy.SchemaExtensions
-	eListRotationOverridesResult_NextToken              smithy.SchemaExtensions
-	eListRotationShiftsRequest                          smithy.SchemaExtensions
-	eListRotationShiftsRequest_RotationId               smithy.SchemaExtensions
-	eListRotationShiftsRequest_StartTime                smithy.SchemaExtensions
-	eListRotationShiftsRequest_EndTime                  smithy.SchemaExtensions
-	eListRotationShiftsRequest_NextToken                smithy.SchemaExtensions
-	eListRotationShiftsRequest_MaxResults               smithy.SchemaExtensions
-	eListRotationShiftsResult                           smithy.SchemaExtensions
-	eListRotationShiftsResult_RotationShifts            smithy.SchemaExtensions
-	eListRotationShiftsResult_NextToken                 smithy.SchemaExtensions
-	eListRotationsRequest                               smithy.SchemaExtensions
-	eListRotationsRequest_RotationNamePrefix            smithy.SchemaExtensions
-	eListRotationsRequest_NextToken                     smithy.SchemaExtensions
-	eListRotationsRequest_MaxResults                    smithy.SchemaExtensions
-	eListRotationsResult                                smithy.SchemaExtensions
-	eListRotationsResult_NextToken                      smithy.SchemaExtensions
-	eListRotationsResult_Rotations                      smithy.SchemaExtensions
-	eListTagsForResourceRequest                         smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceARN             smithy.SchemaExtensions
-	eListTagsForResourceResult                          smithy.SchemaExtensions
-	eListTagsForResourceResult_Tags                     smithy.SchemaExtensions
-	ePutContactPolicyRequest                            smithy.SchemaExtensions
-	ePutContactPolicyRequest_ContactArn                 smithy.SchemaExtensions
-	ePutContactPolicyRequest_Policy                     smithy.SchemaExtensions
-	ePutContactPolicyResult                             smithy.SchemaExtensions
-	eSendActivationCodeRequest                          smithy.SchemaExtensions
-	eSendActivationCodeRequest_ContactChannelId         smithy.SchemaExtensions
-	eSendActivationCodeResult                           smithy.SchemaExtensions
-	eStartEngagementRequest                             smithy.SchemaExtensions
-	eStartEngagementRequest_ContactId                   smithy.SchemaExtensions
-	eStartEngagementRequest_Sender                      smithy.SchemaExtensions
-	eStartEngagementRequest_Subject                     smithy.SchemaExtensions
-	eStartEngagementRequest_Content                     smithy.SchemaExtensions
-	eStartEngagementRequest_PublicSubject               smithy.SchemaExtensions
-	eStartEngagementRequest_PublicContent               smithy.SchemaExtensions
-	eStartEngagementRequest_IncidentId                  smithy.SchemaExtensions
-	eStartEngagementRequest_IdempotencyToken            smithy.SchemaExtensions
-	eStartEngagementResult                              smithy.SchemaExtensions
-	eStartEngagementResult_EngagementArn                smithy.SchemaExtensions
-	eStopEngagementRequest                              smithy.SchemaExtensions
-	eStopEngagementRequest_EngagementId                 smithy.SchemaExtensions
-	eStopEngagementRequest_Reason                       smithy.SchemaExtensions
-	eStopEngagementResult                               smithy.SchemaExtensions
-	eTagResourceRequest                                 smithy.SchemaExtensions
-	eTagResourceRequest_ResourceARN                     smithy.SchemaExtensions
-	eTagResourceRequest_Tags                            smithy.SchemaExtensions
-	eTagResourceResult                                  smithy.SchemaExtensions
-	eUntagResourceRequest                               smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceARN                   smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                       smithy.SchemaExtensions
-	eUntagResourceResult                                smithy.SchemaExtensions
-	eUpdateContactChannelRequest                        smithy.SchemaExtensions
-	eUpdateContactChannelRequest_ContactChannelId       smithy.SchemaExtensions
-	eUpdateContactChannelRequest_Name                   smithy.SchemaExtensions
-	eUpdateContactChannelRequest_DeliveryAddress        smithy.SchemaExtensions
-	eUpdateContactChannelResult                         smithy.SchemaExtensions
-	eUpdateContactRequest                               smithy.SchemaExtensions
-	eUpdateContactRequest_ContactId                     smithy.SchemaExtensions
-	eUpdateContactRequest_DisplayName                   smithy.SchemaExtensions
-	eUpdateContactRequest_Plan                          smithy.SchemaExtensions
-	eUpdateContactResult                                smithy.SchemaExtensions
-	eUpdateRotationRequest                              smithy.SchemaExtensions
-	eUpdateRotationRequest_RotationId                   smithy.SchemaExtensions
-	eUpdateRotationRequest_ContactIds                   smithy.SchemaExtensions
-	eUpdateRotationRequest_StartTime                    smithy.SchemaExtensions
-	eUpdateRotationRequest_TimeZoneId                   smithy.SchemaExtensions
-	eUpdateRotationRequest_Recurrence                   smithy.SchemaExtensions
-	eUpdateRotationResult                               smithy.SchemaExtensions
+const ns = "com.amazonaws.ssmcontacts"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAcceptPage                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "AcceptPage"}
-	iActivateContactChannel             = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ActivateContactChannel"}
-	iCreateContact                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CreateContact"}
-	iCreateContactChannel               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CreateContactChannel"}
-	iCreateRotation                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CreateRotation"}
-	iCreateRotationOverride             = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CreateRotationOverride"}
-	iDeactivateContactChannel           = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeactivateContactChannel"}
-	iDeleteContact                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeleteContact"}
-	iDeleteContactChannel               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeleteContactChannel"}
-	iDeleteRotation                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeleteRotation"}
-	iDeleteRotationOverride             = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeleteRotationOverride"}
-	iDescribeEngagement                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DescribeEngagement"}
-	iDescribePage                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DescribePage"}
-	iGetContact                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetContact"}
-	iGetContactChannel                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetContactChannel"}
-	iGetContactPolicy                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetContactPolicy"}
-	iGetRotation                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetRotation"}
-	iGetRotationOverride                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetRotationOverride"}
-	iListContactChannels                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListContactChannels"}
-	iListContacts                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListContacts"}
-	iListEngagements                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListEngagements"}
-	iListPageReceipts                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPageReceipts"}
-	iListPageResolutions                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPageResolutions"}
-	iListPagesByContact                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPagesByContact"}
-	iListPagesByEngagement              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPagesByEngagement"}
-	iListPreviewRotationShifts          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPreviewRotationShifts"}
-	iListRotationOverrides              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListRotationOverrides"}
-	iListRotations                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListRotations"}
-	iListRotationShifts                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListRotationShifts"}
-	iListTagsForResource                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListTagsForResource"}
-	iPutContactPolicy                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "PutContactPolicy"}
-	iSendActivationCode                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "SendActivationCode"}
-	iStartEngagement                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "StartEngagement"}
-	iStopEngagement                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "StopEngagement"}
-	iTagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "TagResource"}
-	iUntagResource                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "UntagResource"}
-	iUpdateContact                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "UpdateContact"}
-	iUpdateContactChannel               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "UpdateContactChannel"}
-	iUpdateRotation                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "UpdateRotation"}
-	i_SSMContacts                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "SSMContacts"}
-	i_AcceptCode                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "AcceptCode"}
-	iAcceptCodeValidation               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "AcceptCodeValidation"}
-	iAcceptType                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "AcceptType"}
-	iAccessDeniedException              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "AccessDeniedException"}
-	i_ActivationCode                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ActivationCode"}
-	iActivationStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ActivationStatus"}
-	i_AmazonResourceName                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "AmazonResourceName"}
-	i_ChannelName                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ChannelName"}
-	iChannelTargetInfo                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ChannelTargetInfo"}
-	iChannelType                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ChannelType"}
-	iConflictException                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ConflictException"}
-	iContact                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Contact"}
-	i_ContactAlias                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ContactAlias"}
-	iContactChannel                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ContactChannel"}
-	iContactChannelAddress              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ContactChannelAddress"}
-	i_ContactChannelList                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ContactChannelList"}
-	i_ContactName                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ContactName"}
-	i_ContactsList                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ContactsList"}
-	iContactTargetInfo                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ContactTargetInfo"}
-	iContactType                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ContactType"}
-	i_Content                           = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Content"}
-	iCoverageTime                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CoverageTime"}
-	i_CoverageTimes                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CoverageTimes"}
-	i_DailySettings                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DailySettings"}
-	iDataEncryptionException            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DataEncryptionException"}
-	i_DateTime                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DateTime"}
-	i_DayOfMonth                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DayOfMonth"}
-	iDayOfWeek                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DayOfWeek"}
-	i_DeferActivation                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeferActivation"}
-	iDependentEntity                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DependentEntity"}
-	i_DependentEntityList               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DependentEntityList"}
-	iEngagement                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Engagement"}
-	i_EngagementsList                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "EngagementsList"}
-	iHandOffTime                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "HandOffTime"}
-	i_HourOfDay                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "HourOfDay"}
-	i_IdempotencyToken                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "IdempotencyToken"}
-	i_IncidentId                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "IncidentId"}
-	iInternalServerException            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "InternalServerException"}
-	i_IsEssential                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "IsEssential"}
-	i_MaxResults                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "MaxResults"}
-	i_Member                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Member"}
-	i_MinuteOfHour                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "MinuteOfHour"}
-	iMonthlySetting                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "MonthlySetting"}
-	i_MonthlySettings                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "MonthlySettings"}
-	i_NumberOfOnCalls                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "NumberOfOnCalls"}
-	i_OverrideList                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "OverrideList"}
-	iPage                               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Page"}
-	i_PagesList                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "PagesList"}
-	i_PaginationToken                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "PaginationToken"}
-	iPlan                               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Plan"}
-	i_Policy                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Policy"}
-	iPreviewOverride                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "PreviewOverride"}
-	i_PublicContent                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "PublicContent"}
-	i_PublicSubject                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "PublicSubject"}
-	iReceipt                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Receipt"}
-	i_ReceiptInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ReceiptInfo"}
-	i_ReceiptsList                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ReceiptsList"}
-	iReceiptType                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ReceiptType"}
-	i_RecurrenceMultiplier              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RecurrenceMultiplier"}
-	iRecurrenceSettings                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RecurrenceSettings"}
-	iResolutionContact                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ResolutionContact"}
-	i_ResolutionList                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ResolutionList"}
-	iResourceNotFoundException          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ResourceNotFoundException"}
-	i_RetryAfterSeconds                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RetryAfterSeconds"}
-	i_RetryIntervalInMinutes            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RetryIntervalInMinutes"}
-	iRotation                           = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Rotation"}
-	i_RotationContactsArnList           = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RotationContactsArnList"}
-	i_RotationName                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RotationName"}
-	iRotationOverride                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RotationOverride"}
-	i_RotationOverrideContactsArnList   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RotationOverrideContactsArnList"}
-	i_RotationOverridePreviewMemberList = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RotationOverridePreviewMemberList"}
-	i_RotationOverrides                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RotationOverrides"}
-	i_RotationPreviewMemberList         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RotationPreviewMemberList"}
-	i_Rotations                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Rotations"}
-	iRotationShift                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RotationShift"}
-	i_RotationShifts                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "RotationShifts"}
-	i_Sender                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Sender"}
-	iServiceQuotaExceededException      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ServiceQuotaExceededException"}
-	i_ShiftCoveragesMap                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ShiftCoveragesMap"}
-	iShiftDetails                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ShiftDetails"}
-	iShiftType                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ShiftType"}
-	i_SimpleAddress                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "SimpleAddress"}
-	i_SsmContactsArn                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "SsmContactsArn"}
-	i_SsmContactsArnList                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "SsmContactsArnList"}
-	iStage                              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Stage"}
-	i_StageDurationInMins               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "StageDurationInMins"}
-	i_StageIndex                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "StageIndex"}
-	i_StagesList                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "StagesList"}
-	i_StopReason                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "StopReason"}
-	i_String                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "String"}
-	i_Subject                           = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Subject"}
-	iTag                                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Tag"}
-	i_TagKey                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "TagKey"}
-	i_TagKeyList                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "TagKeyList"}
-	i_TagsList                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "TagsList"}
-	i_TagValue                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "TagValue"}
-	iTarget                             = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Target"}
-	i_TargetsList                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "TargetsList"}
-	iThrottlingException                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ThrottlingException"}
-	iTimeRange                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "TimeRange"}
-	i_TimeZoneId                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "TimeZoneId"}
-	i_Uuid                              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "Uuid"}
-	iValidationException                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ValidationException"}
-	iValidationExceptionField           = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ValidationExceptionReason"}
-	iWeeklySetting                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "WeeklySetting"}
-	i_WeeklySettings                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "WeeklySettings"}
-	iAcceptPageRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "AcceptPageRequest"}
-	iAcceptPageResult                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "AcceptPageResult"}
-	iActivateContactChannelRequest      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ActivateContactChannelRequest"}
-	iActivateContactChannelResult       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ActivateContactChannelResult"}
-	iCreateContactChannelRequest        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CreateContactChannelRequest"}
-	iCreateContactChannelResult         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CreateContactChannelResult"}
-	iCreateContactRequest               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CreateContactRequest"}
-	iCreateContactResult                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CreateContactResult"}
-	iCreateRotationRequest              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CreateRotationRequest"}
-	iCreateRotationResult               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CreateRotationResult"}
-	iCreateRotationOverrideRequest      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CreateRotationOverrideRequest"}
-	iCreateRotationOverrideResult       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "CreateRotationOverrideResult"}
-	iDeactivateContactChannelRequest    = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeactivateContactChannelRequest"}
-	iDeactivateContactChannelResult     = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeactivateContactChannelResult"}
-	iDeleteContactChannelRequest        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeleteContactChannelRequest"}
-	iDeleteContactChannelResult         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeleteContactChannelResult"}
-	iDeleteContactRequest               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeleteContactRequest"}
-	iDeleteContactResult                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeleteContactResult"}
-	iDeleteRotationRequest              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeleteRotationRequest"}
-	iDeleteRotationResult               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeleteRotationResult"}
-	iDeleteRotationOverrideRequest      = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeleteRotationOverrideRequest"}
-	iDeleteRotationOverrideResult       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DeleteRotationOverrideResult"}
-	iDescribeEngagementRequest          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DescribeEngagementRequest"}
-	iDescribeEngagementResult           = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DescribeEngagementResult"}
-	iDescribePageRequest                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DescribePageRequest"}
-	iDescribePageResult                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "DescribePageResult"}
-	iGetContactChannelRequest           = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetContactChannelRequest"}
-	iGetContactChannelResult            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetContactChannelResult"}
-	iGetContactRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetContactRequest"}
-	iGetContactResult                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetContactResult"}
-	iGetContactPolicyRequest            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetContactPolicyRequest"}
-	iGetContactPolicyResult             = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetContactPolicyResult"}
-	iGetRotationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetRotationRequest"}
-	iGetRotationResult                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetRotationResult"}
-	iGetRotationOverrideRequest         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetRotationOverrideRequest"}
-	iGetRotationOverrideResult          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "GetRotationOverrideResult"}
-	iListContactChannelsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListContactChannelsRequest"}
-	iListContactChannelsResult          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListContactChannelsResult"}
-	iListContactsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListContactsRequest"}
-	iListContactsResult                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListContactsResult"}
-	iListEngagementsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListEngagementsRequest"}
-	iListEngagementsResult              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListEngagementsResult"}
-	iListPageReceiptsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPageReceiptsRequest"}
-	iListPageReceiptsResult             = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPageReceiptsResult"}
-	iListPageResolutionsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPageResolutionsRequest"}
-	iListPageResolutionsResult          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPageResolutionsResult"}
-	iListPagesByContactRequest          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPagesByContactRequest"}
-	iListPagesByContactResult           = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPagesByContactResult"}
-	iListPagesByEngagementRequest       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPagesByEngagementRequest"}
-	iListPagesByEngagementResult        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPagesByEngagementResult"}
-	iListPreviewRotationShiftsRequest   = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPreviewRotationShiftsRequest"}
-	iListPreviewRotationShiftsResult    = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListPreviewRotationShiftsResult"}
-	iListRotationOverridesRequest       = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListRotationOverridesRequest"}
-	iListRotationOverridesResult        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListRotationOverridesResult"}
-	iListRotationShiftsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListRotationShiftsRequest"}
-	iListRotationShiftsResult           = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListRotationShiftsResult"}
-	iListRotationsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListRotationsRequest"}
-	iListRotationsResult                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListRotationsResult"}
-	iListTagsForResourceRequest         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResult          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "ListTagsForResourceResult"}
-	iPutContactPolicyRequest            = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "PutContactPolicyRequest"}
-	iPutContactPolicyResult             = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "PutContactPolicyResult"}
-	iSendActivationCodeRequest          = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "SendActivationCodeRequest"}
-	iSendActivationCodeResult           = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "SendActivationCodeResult"}
-	iStartEngagementRequest             = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "StartEngagementRequest"}
-	iStartEngagementResult              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "StartEngagementResult"}
-	iStopEngagementRequest              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "StopEngagementRequest"}
-	iStopEngagementResult               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "StopEngagementResult"}
-	iTagResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "TagResourceRequest"}
-	iTagResourceResult                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "TagResourceResult"}
-	iUntagResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "UntagResourceRequest"}
-	iUntagResourceResult                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "UntagResourceResult"}
-	iUpdateContactChannelRequest        = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "UpdateContactChannelRequest"}
-	iUpdateContactChannelResult         = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "UpdateContactChannelResult"}
-	iUpdateContactRequest               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "UpdateContactRequest"}
-	iUpdateContactResult                = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "UpdateContactResult"}
-	iUpdateRotationRequest              = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "UpdateRotationRequest"}
-	iUpdateRotationResult               = smithy.ShapeName{Namespace: "com.amazonaws.ssmcontacts", Name: "UpdateRotationResult"}
-	pUnit                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAcceptCodeValidation = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptCodeValidation_IGNORE, &sAcceptCodeValidation_ENFORCE}}
-var mAcceptType = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptType_DELIVERED, &sAcceptType_READ}}
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mActivationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sActivationStatus_ACTIVATED, &sActivationStatus_NOT_ACTIVATED}}
-var mChannelTargetInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelTargetInfo_ContactChannelId, &sChannelTargetInfo_RetryIntervalInMinutes}}
-var mChannelType = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelType_SMS, &sChannelType_VOICE, &sChannelType_EMAIL}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_ResourceId, &sConflictException_ResourceType, &sConflictException_DependentEntities}}
-var mContact = smithy.SchemaMembers{List: []*smithy.Schema{&sContact_ContactArn, &sContact_Alias, &sContact_DisplayName, &sContact_Type}}
-var mContactChannel = smithy.SchemaMembers{List: []*smithy.Schema{&sContactChannel_ContactChannelArn, &sContactChannel_ContactArn, &sContactChannel_Name, &sContactChannel_Type, &sContactChannel_DeliveryAddress, &sContactChannel_ActivationStatus}}
-var mContactChannelAddress = smithy.SchemaMembers{List: []*smithy.Schema{&sContactChannelAddress_SimpleAddress}}
-var m_ContactChannelList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContactChannelList_member}}
-var m_ContactsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContactsList_member}}
-var mContactTargetInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sContactTargetInfo_ContactId, &sContactTargetInfo_IsEssential}}
-var mContactType = smithy.SchemaMembers{List: []*smithy.Schema{&sContactType_PERSONAL, &sContactType_ESCALATION, &sContactType_ONCALL_SCHEDULE}}
-var mCoverageTime = smithy.SchemaMembers{List: []*smithy.Schema{&sCoverageTime_Start, &sCoverageTime_End}}
-var m_CoverageTimes = smithy.SchemaMembers{List: []*smithy.Schema{&s_CoverageTimes_member}}
-var m_DailySettings = smithy.SchemaMembers{List: []*smithy.Schema{&s_DailySettings_member}}
-var mDataEncryptionException = smithy.SchemaMembers{List: []*smithy.Schema{&sDataEncryptionException_Message}}
-var mDayOfWeek = smithy.SchemaMembers{List: []*smithy.Schema{&sDayOfWeek_MON, &sDayOfWeek_TUE, &sDayOfWeek_WED, &sDayOfWeek_THU, &sDayOfWeek_FRI, &sDayOfWeek_SAT, &sDayOfWeek_SUN}}
-var mDependentEntity = smithy.SchemaMembers{List: []*smithy.Schema{&sDependentEntity_RelationType, &sDependentEntity_DependentResourceIds}}
-var m_DependentEntityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DependentEntityList_member}}
-var mEngagement = smithy.SchemaMembers{List: []*smithy.Schema{&sEngagement_EngagementArn, &sEngagement_ContactArn, &sEngagement_Sender, &sEngagement_IncidentId, &sEngagement_StartTime, &sEngagement_StopTime}}
-var m_EngagementsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EngagementsList_member}}
-var mHandOffTime = smithy.SchemaMembers{List: []*smithy.Schema{&sHandOffTime_HourOfDay, &sHandOffTime_MinuteOfHour}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message, &sInternalServerException_RetryAfterSeconds}}
-var mMonthlySetting = smithy.SchemaMembers{List: []*smithy.Schema{&sMonthlySetting_DayOfMonth, &sMonthlySetting_HandOffTime}}
-var m_MonthlySettings = smithy.SchemaMembers{List: []*smithy.Schema{&s_MonthlySettings_member}}
-var m_OverrideList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OverrideList_member}}
-var mPage = smithy.SchemaMembers{List: []*smithy.Schema{&sPage_PageArn, &sPage_EngagementArn, &sPage_ContactArn, &sPage_Sender, &sPage_IncidentId, &sPage_SentTime, &sPage_DeliveryTime, &sPage_ReadTime}}
-var m_PagesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PagesList_member}}
-var mPlan = smithy.SchemaMembers{List: []*smithy.Schema{&sPlan_Stages, &sPlan_RotationIds}}
-var mPreviewOverride = smithy.SchemaMembers{List: []*smithy.Schema{&sPreviewOverride_NewMembers, &sPreviewOverride_StartTime, &sPreviewOverride_EndTime}}
-var mReceipt = smithy.SchemaMembers{List: []*smithy.Schema{&sReceipt_ContactChannelArn, &sReceipt_ReceiptType, &sReceipt_ReceiptInfo, &sReceipt_ReceiptTime}}
-var m_ReceiptsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReceiptsList_member}}
-var mReceiptType = smithy.SchemaMembers{List: []*smithy.Schema{&sReceiptType_DELIVERED, &sReceiptType_ERROR, &sReceiptType_READ, &sReceiptType_SENT, &sReceiptType_STOP}}
-var mRecurrenceSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sRecurrenceSettings_MonthlySettings, &sRecurrenceSettings_WeeklySettings, &sRecurrenceSettings_DailySettings, &sRecurrenceSettings_NumberOfOnCalls, &sRecurrenceSettings_ShiftCoverages, &sRecurrenceSettings_RecurrenceMultiplier}}
-var mResolutionContact = smithy.SchemaMembers{List: []*smithy.Schema{&sResolutionContact_ContactArn, &sResolutionContact_Type, &sResolutionContact_StageIndex}}
-var m_ResolutionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResolutionList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceId, &sResourceNotFoundException_ResourceType}}
-var mRotation = smithy.SchemaMembers{List: []*smithy.Schema{&sRotation_RotationArn, &sRotation_Name, &sRotation_ContactIds, &sRotation_StartTime, &sRotation_TimeZoneId, &sRotation_Recurrence}}
-var m_RotationContactsArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RotationContactsArnList_member}}
-var mRotationOverride = smithy.SchemaMembers{List: []*smithy.Schema{&sRotationOverride_RotationOverrideId, &sRotationOverride_NewContactIds, &sRotationOverride_StartTime, &sRotationOverride_EndTime, &sRotationOverride_CreateTime}}
-var m_RotationOverrideContactsArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RotationOverrideContactsArnList_member}}
-var m_RotationOverridePreviewMemberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RotationOverridePreviewMemberList_member}}
-var m_RotationOverrides = smithy.SchemaMembers{List: []*smithy.Schema{&s_RotationOverrides_member}}
-var m_RotationPreviewMemberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RotationPreviewMemberList_member}}
-var m_Rotations = smithy.SchemaMembers{List: []*smithy.Schema{&s_Rotations_member}}
-var mRotationShift = smithy.SchemaMembers{List: []*smithy.Schema{&sRotationShift_ContactIds, &sRotationShift_StartTime, &sRotationShift_EndTime, &sRotationShift_Type, &sRotationShift_ShiftDetails}}
-var m_RotationShifts = smithy.SchemaMembers{List: []*smithy.Schema{&s_RotationShifts_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_ResourceId, &sServiceQuotaExceededException_ResourceType, &sServiceQuotaExceededException_QuotaCode, &sServiceQuotaExceededException_ServiceCode}}
-var m_ShiftCoveragesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ShiftCoveragesMap_key, &s_ShiftCoveragesMap_value}}
-var mShiftDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sShiftDetails_OverriddenContactIds}}
-var mShiftType = smithy.SchemaMembers{List: []*smithy.Schema{&sShiftType_REGULAR, &sShiftType_OVERRIDDEN}}
-var m_SsmContactsArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SsmContactsArnList_member}}
-var mStage = smithy.SchemaMembers{List: []*smithy.Schema{&sStage_DurationInMinutes, &sStage_Targets}}
-var m_StagesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StagesList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagsList_member}}
-var mTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sTarget_ChannelTargetInfo, &sTarget_ContactTargetInfo}}
-var m_TargetsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetsList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message, &sThrottlingException_QuotaCode, &sThrottlingException_ServiceCode, &sThrottlingException_RetryAfterSeconds}}
-var mTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeRange_StartTime, &sTimeRange_EndTime}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason, &sValidationException_Fields}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_Name, &sValidationExceptionField_Message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
-var mWeeklySetting = smithy.SchemaMembers{List: []*smithy.Schema{&sWeeklySetting_DayOfWeek, &sWeeklySetting_HandOffTime}}
-var m_WeeklySettings = smithy.SchemaMembers{List: []*smithy.Schema{&s_WeeklySettings_member}}
-var mAcceptPageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptPageRequest_PageId, &sAcceptPageRequest_ContactChannelId, &sAcceptPageRequest_AcceptType, &sAcceptPageRequest_Note, &sAcceptPageRequest_AcceptCode, &sAcceptPageRequest_AcceptCodeValidation}}
-var mActivateContactChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sActivateContactChannelRequest_ContactChannelId, &sActivateContactChannelRequest_ActivationCode}}
-var mCreateContactChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateContactChannelRequest_ContactId, &sCreateContactChannelRequest_Name, &sCreateContactChannelRequest_Type, &sCreateContactChannelRequest_DeliveryAddress, &sCreateContactChannelRequest_DeferActivation, &sCreateContactChannelRequest_IdempotencyToken}}
-var mCreateContactChannelResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateContactChannelResult_ContactChannelArn}}
-var mCreateContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateContactRequest_Alias, &sCreateContactRequest_DisplayName, &sCreateContactRequest_Type, &sCreateContactRequest_Plan, &sCreateContactRequest_Tags, &sCreateContactRequest_IdempotencyToken}}
-var mCreateContactResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateContactResult_ContactArn}}
-var mCreateRotationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRotationRequest_Name, &sCreateRotationRequest_ContactIds, &sCreateRotationRequest_StartTime, &sCreateRotationRequest_TimeZoneId, &sCreateRotationRequest_Recurrence, &sCreateRotationRequest_Tags, &sCreateRotationRequest_IdempotencyToken}}
-var mCreateRotationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRotationResult_RotationArn}}
-var mCreateRotationOverrideRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRotationOverrideRequest_RotationId, &sCreateRotationOverrideRequest_NewContactIds, &sCreateRotationOverrideRequest_StartTime, &sCreateRotationOverrideRequest_EndTime, &sCreateRotationOverrideRequest_IdempotencyToken}}
-var mCreateRotationOverrideResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRotationOverrideResult_RotationOverrideId}}
-var mDeactivateContactChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeactivateContactChannelRequest_ContactChannelId}}
-var mDeleteContactChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteContactChannelRequest_ContactChannelId}}
-var mDeleteContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteContactRequest_ContactId}}
-var mDeleteRotationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRotationRequest_RotationId}}
-var mDeleteRotationOverrideRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRotationOverrideRequest_RotationId, &sDeleteRotationOverrideRequest_RotationOverrideId}}
-var mDescribeEngagementRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEngagementRequest_EngagementId}}
-var mDescribeEngagementResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEngagementResult_ContactArn, &sDescribeEngagementResult_EngagementArn, &sDescribeEngagementResult_Sender, &sDescribeEngagementResult_Subject, &sDescribeEngagementResult_Content, &sDescribeEngagementResult_PublicSubject, &sDescribeEngagementResult_PublicContent, &sDescribeEngagementResult_IncidentId, &sDescribeEngagementResult_StartTime, &sDescribeEngagementResult_StopTime}, Hash: &hDescribeEngagementResult}
-var mDescribePageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePageRequest_PageId}}
-var mDescribePageResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePageResult_PageArn, &sDescribePageResult_EngagementArn, &sDescribePageResult_ContactArn, &sDescribePageResult_Sender, &sDescribePageResult_Subject, &sDescribePageResult_Content, &sDescribePageResult_PublicSubject, &sDescribePageResult_PublicContent, &sDescribePageResult_IncidentId, &sDescribePageResult_SentTime, &sDescribePageResult_ReadTime, &sDescribePageResult_DeliveryTime}, Hash: &hDescribePageResult}
-var mGetContactChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetContactChannelRequest_ContactChannelId}}
-var mGetContactChannelResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetContactChannelResult_ContactArn, &sGetContactChannelResult_ContactChannelArn, &sGetContactChannelResult_Name, &sGetContactChannelResult_Type, &sGetContactChannelResult_DeliveryAddress, &sGetContactChannelResult_ActivationStatus}}
-var mGetContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetContactRequest_ContactId}}
-var mGetContactResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetContactResult_ContactArn, &sGetContactResult_Alias, &sGetContactResult_DisplayName, &sGetContactResult_Type, &sGetContactResult_Plan}}
-var mGetContactPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetContactPolicyRequest_ContactArn}}
-var mGetContactPolicyResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetContactPolicyResult_ContactArn, &sGetContactPolicyResult_Policy}}
-var mGetRotationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRotationRequest_RotationId}}
-var mGetRotationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRotationResult_RotationArn, &sGetRotationResult_Name, &sGetRotationResult_ContactIds, &sGetRotationResult_StartTime, &sGetRotationResult_TimeZoneId, &sGetRotationResult_Recurrence}}
-var mGetRotationOverrideRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRotationOverrideRequest_RotationId, &sGetRotationOverrideRequest_RotationOverrideId}}
-var mGetRotationOverrideResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRotationOverrideResult_RotationOverrideId, &sGetRotationOverrideResult_RotationArn, &sGetRotationOverrideResult_NewContactIds, &sGetRotationOverrideResult_StartTime, &sGetRotationOverrideResult_EndTime, &sGetRotationOverrideResult_CreateTime}}
-var mListContactChannelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListContactChannelsRequest_ContactId, &sListContactChannelsRequest_NextToken, &sListContactChannelsRequest_MaxResults}}
-var mListContactChannelsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListContactChannelsResult_NextToken, &sListContactChannelsResult_ContactChannels}}
-var mListContactsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListContactsRequest_NextToken, &sListContactsRequest_MaxResults, &sListContactsRequest_AliasPrefix, &sListContactsRequest_Type}}
-var mListContactsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListContactsResult_NextToken, &sListContactsResult_Contacts}}
-var mListEngagementsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEngagementsRequest_NextToken, &sListEngagementsRequest_MaxResults, &sListEngagementsRequest_IncidentId, &sListEngagementsRequest_TimeRangeValue}}
-var mListEngagementsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListEngagementsResult_NextToken, &sListEngagementsResult_Engagements}}
-var mListPageReceiptsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPageReceiptsRequest_PageId, &sListPageReceiptsRequest_NextToken, &sListPageReceiptsRequest_MaxResults}}
-var mListPageReceiptsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListPageReceiptsResult_NextToken, &sListPageReceiptsResult_Receipts}}
-var mListPageResolutionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPageResolutionsRequest_NextToken, &sListPageResolutionsRequest_PageId}}
-var mListPageResolutionsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListPageResolutionsResult_NextToken, &sListPageResolutionsResult_PageResolutions}}
-var mListPagesByContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPagesByContactRequest_ContactId, &sListPagesByContactRequest_NextToken, &sListPagesByContactRequest_MaxResults}}
-var mListPagesByContactResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListPagesByContactResult_NextToken, &sListPagesByContactResult_Pages}}
-var mListPagesByEngagementRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPagesByEngagementRequest_EngagementId, &sListPagesByEngagementRequest_NextToken, &sListPagesByEngagementRequest_MaxResults}}
-var mListPagesByEngagementResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListPagesByEngagementResult_NextToken, &sListPagesByEngagementResult_Pages}}
-var mListPreviewRotationShiftsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPreviewRotationShiftsRequest_RotationStartTime, &sListPreviewRotationShiftsRequest_StartTime, &sListPreviewRotationShiftsRequest_EndTime, &sListPreviewRotationShiftsRequest_Members, &sListPreviewRotationShiftsRequest_TimeZoneId, &sListPreviewRotationShiftsRequest_Recurrence, &sListPreviewRotationShiftsRequest_Overrides, &sListPreviewRotationShiftsRequest_NextToken, &sListPreviewRotationShiftsRequest_MaxResults}, Hash: &hListPreviewRotationShiftsRequest}
-var mListPreviewRotationShiftsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListPreviewRotationShiftsResult_RotationShifts, &sListPreviewRotationShiftsResult_NextToken}}
-var mListRotationOverridesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRotationOverridesRequest_RotationId, &sListRotationOverridesRequest_StartTime, &sListRotationOverridesRequest_EndTime, &sListRotationOverridesRequest_NextToken, &sListRotationOverridesRequest_MaxResults}}
-var mListRotationOverridesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListRotationOverridesResult_RotationOverrides, &sListRotationOverridesResult_NextToken}}
-var mListRotationShiftsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRotationShiftsRequest_RotationId, &sListRotationShiftsRequest_StartTime, &sListRotationShiftsRequest_EndTime, &sListRotationShiftsRequest_NextToken, &sListRotationShiftsRequest_MaxResults}}
-var mListRotationShiftsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListRotationShiftsResult_RotationShifts, &sListRotationShiftsResult_NextToken}}
-var mListRotationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRotationsRequest_RotationNamePrefix, &sListRotationsRequest_NextToken, &sListRotationsRequest_MaxResults}}
-var mListRotationsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListRotationsResult_NextToken, &sListRotationsResult_Rotations}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceARN}}
-var mListTagsForResourceResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResult_Tags}}
-var mPutContactPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutContactPolicyRequest_ContactArn, &sPutContactPolicyRequest_Policy}}
-var mSendActivationCodeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendActivationCodeRequest_ContactChannelId}}
-var mStartEngagementRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartEngagementRequest_ContactId, &sStartEngagementRequest_Sender, &sStartEngagementRequest_Subject, &sStartEngagementRequest_Content, &sStartEngagementRequest_PublicSubject, &sStartEngagementRequest_PublicContent, &sStartEngagementRequest_IncidentId, &sStartEngagementRequest_IdempotencyToken}}
-var mStartEngagementResult = smithy.SchemaMembers{List: []*smithy.Schema{&sStartEngagementResult_EngagementArn}}
-var mStopEngagementRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopEngagementRequest_EngagementId, &sStopEngagementRequest_Reason}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceARN, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceARN, &sUntagResourceRequest_TagKeys}}
-var mUpdateContactChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateContactChannelRequest_ContactChannelId, &sUpdateContactChannelRequest_Name, &sUpdateContactChannelRequest_DeliveryAddress}}
-var mUpdateContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateContactRequest_ContactId, &sUpdateContactRequest_DisplayName, &sUpdateContactRequest_Plan}}
-var mUpdateRotationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRotationRequest_RotationId, &sUpdateRotationRequest_ContactIds, &sUpdateRotationRequest_StartTime, &sUpdateRotationRequest_TimeZoneId, &sUpdateRotationRequest_Recurrence}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hDescribeEngagementResult = smithy.MemberHash{Seed: 2, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eLNRO,
+	eFYx6,
+	enjhl,
+	e1n1Q,
+	eKGbk,
+	e9dD2,
+	e3au2,
+	eebid,
+	epari,
+	ewDwd,
+	ekXAr,
+	e9A8C,
+	ePU6m,
+	e1c4O,
+	eNoqr,
+	ekWkw,
+	eWRWt,
+	eU3dc,
+	eOT9L,
+	eFlbB,
+	eInl2,
+	eOdKr,
+	eI3YE,
+	eM8KP,
+	equNt,
+	eJ3Tv,
+	e54qj,
+	eGLCB,
+	e2ZRV,
+	eM9Sf,
+	e0fLT,
+	ecHPX,
+	e5NK7,
+	e1gOG,
+	eTF9d,
+	edZFM,
+	e9QMp,
+	ebQjV,
+	eUWa5,
+	eg5q5,
+	eJRbD,
+	ezJsF, ehAYT, ekh52,
+	ewVwD, e3AEF, eu3eh,
+	erhKV, exSnA,
+	eLROG,
+	eSx6h, eAGJh, ez4xs,
+	e5dau,
+	eOosH,
+	eB6DE, eeWc2, efqin,
+	eQCGo, edjGl, eXiRk, eUiqS,
+	erXRE, eNc7w, eq6sr, eYDjQ, ewfFI,
+	ezwvF, e4AyJ, eBAy8, etzM6, e0lvB,
+	ebN0X,
+	eogXf, eS6na, ecCvV, edrc1, eHkxT, enKAR, eXvEQ,
+	eOwCS, exYvr,
+	eJS7E, eniQL,
+	ex2wc,
+	elafF, e7cBb,
+	eSXHz, ej5N8, ewwNM,
+	eUnLO, efbZm, eST49, eugdc,
+	ejuGU,
+	eOgUJ, enXOr, eKRq6,
+	enU91, eQ0L2,
+	eFx6H, ehGSP,
+	ejz7v, eTNzq,
+	eQBxG,
+	ehLl0,
+	em5JB, eedQs, ewUZ3, eklui, ea7qP, eCo2X, eJ3yi, eV4H8,
+	eylKN,
+	eL6rd, eBE8k, eA4pr,
+	eFQ63, ec6SZ,
+	eSm0h, ewUqU, e5LjX, exjuT, eM5K4, evMH5, eagBj,
+	eUl7Q, e2I8k,
+	eTC9S, ePY6E, eftSp,
+	eHTLy,
+	eeXvk,
+	ekizk,
+	ew1MU, evx6u, e0cRp,
+	eGh20,
+	eXYwW,
+	eGwFM,
+	e4m6g,
+	eV8jl, estMw, ewbU4,
+	eveuz, eQYcL,
+	eBIS4,
+	eckhJ, eGdyw,
+	eWAym, eS1EI, e1wXj, eWvIK, exvkq, eSD7D, ettjk, exFji, eZZd6,
+	ecdRi, ePA31,
+	eMfLZ,
+	eVSrh, eDXk5, etOUi,
+	eSqGL,
+	eRQBO, eIP3L, eLHWp, ewEvb,
+	e4p8B,
+	e9Mka,
+	eY0PH, ekGVc, eCodb, e7Kst, ezB9y,
+	eOpGv,
+	e0nFS, evfg0,
+	ex6aY, ep6eU, egPTQ, ej21S, elobl, ege7T,
+	ex1MS,
+	e6FAO, ejao3, eGNWo, et3Md, ecEmw, e9Agy, e2gMr,
+	e5QpN, esZwv, ejSgn, eiTXe,
+	eilkg, eMrMp,
+	evunP, eYgrR, ePVt0, ezgDS,
+	eidPf,
+	ezJwM,
+	eA5V9, eRfVD, euBcF, eS4h0, evYKO, eZTI8, e0ifk,
+	edrlX, eA5U8,
+	e7kxx,
+	esrTS, ecaYy, e4Ime, euSrI, e2nSr, eGsDt,
+	eAHWg, e2Smb,
+	eFEY6, eMOcR,
+	eHmFD, eYhCo,
+	e73Jo, e8sXK,
+	epAX3, eC6Nx,
+	eELG8, ebn16, eFagG, eZPur, ebvbP, eWb1d,
+	e3iwQ, erLY0,
+	eaLAn,
+	e0a0b, eCqnO, eqrVz, eMaID, ee66I, eXda2,
+	eitSI, eDkSU, eWvWK,
+	e2BmF, e33mr,
+	eXKBH, eKvv4, eqi49,
+	efXyt,
+	ePkLf,
+	e42ul, ewR3x,
+	ewlS6, eBUe2, ecYHL,
+	edJdj,
+	eiecr,
+	eOGs4, eMy87,
+	e7RfM,
+	eLdlk,
+	e4NBK,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	eorst, eDXoN,
+	eH8rv,
+	edhjO, eZadn, ec8HW,
+	e4gbp, eFyxM,
+	eOkKV, emGb8, esNRa, eh3rv, eYM1G,
+	eoAhg, e2q0m, e4qc6,
+	ekwq4,
+	eSyfD,
+	eOfYK, ed9Ix, eD5fK, ePlHw,
+	eaupK, eOabi, eDjRF,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct,
+	eGRPw, eS434, eP8d6,
+	e2Aa5, eX08n,
+	eKJWG, eIj1L, eGKwL, eKU4Q, eFiCr, e2yOT, epYEC,
+	emxqU,
+	erZee, efzZ7, eJu4h,
+	enZyc,
+	efAMf, eMN4P, e25Qy, eGvq1, el0eJ, egg81, eAVOi,
+	eTbfY, eafUB,
+	ejNQy, ea0CC, eyDfV, err75, eeQRl, e6aiK, exVWO,
+	eAjP6, egN9n,
+	edzsM, eVpSu, e8gRm, empeW, enkcq, eiMU1, e1DRR, eHrhZ,
+	edJ1U, evSlj,
+	eHaEf, eDih2, eyFbb, ex32D, eqsAq, e93F9,
+	eg7Ms, eS4m1,
+	eqmke, ewYsn,
+	e3Xed,
+	e7bHZ, elm5X,
+	eIunJ,
+	erIDo, eTgYl,
+	eyYsV,
+	efHpa, enIYm,
+	eF5I5,
+	e0bsT, ezmjW, eCMha,
+	e6QrN,
+	eGrGz, enQuv,
+	ebKG5, ePhp1, eb5Lc, ewPCo, emB83, enIsr, etCMi, ejYjo, e2xDZ, ehPdM, eqqMv,
+	eaxuo, e67r6,
+	eLBBu, erOfv, etrtZ, eZQp9, e4cGz, ebAOh, eghx9, e01gA, eD8la, e0BtC, e2WdC, eR9ZL, eXL92,
+	e8y2S, ehVby,
+	eJIjn, e5hHE, eBqwp, elsg2, ecrg3, eu1Sr, etF0e,
+	e6lcr, evDqi,
+	eSrdJ, e6r13, e3z0F, egykh, ee766, eTTV7,
+	eLZl5, eN7Oq,
+	eEeKb, ezgwu, e4QEA,
+	eWWed, en1yd,
+	eG4ut, ew6kz, eMkXh, eZtEZ, eTQdu, eKxPr, enaBr,
+	eVrig, eFziw, e20ZS,
+	eMH8J, etzdH, eZdeN, epcln, eOn8p, eTSKx, eMAqT,
+	ekOwJ, e2jYx, e4XEn, ew3rF,
+	ejmfu, ebcH5, e04Wg,
+	eHT4g, eQiSM, e1IkO, eaXmN, e0JiE,
+	ennAw, eQNFg, eO5yV,
+	expt1, eOwnC, ePuEf, e8aM9, eDVqw,
+	eN8BS, e4sSc, enaXK,
+	eNdux, evBvd, eEqxq, eLxA4,
+	eOKWx, efcpg, eCL4l,
+	eccu5, e0LCx, eakqq,
+	exGdH, eXL6F, eFTf8,
+	ena6n, eP5nH, e4o3Y, e7Z63,
+	eqN0n, eo0f9, ePWYI,
+	e8Jnf, evcEq, eZfhk, eVKSR,
+	eVzcI, eDPIn, eCHkp,
+	eHr1E, eI8aD, euEU9, ei0e1, el9oB, eLa7Z, eMlWM, ePH47, eDH3u, eDmdT,
+	ec5ic, e2Pci, e2b0D,
+	eO206, eMQii, e95sL, erFtS, e2Kjv, eweMQ,
+	e0ReJ, ehc2h, eLRhc,
+	e72iy, eNCRQ, eMxz2, ew5gX, egmYU, e6tkZ,
+	eukcn, eBzfL, eRkjG,
+	eob76, e0BOV, eur6r, eOhD3,
+	eR0T4, eqShL, e6R0l,
+	ehTxW, eDOAh,
+	eq0Qz, eKHuR,
+	eB1vp, eWgj3, egP2B,
+	eC3ci,
+	eaNxe, eH8Pr,
+	eliwG,
+	esCe2, eidJd, ebdAj, eufIJ, eKdNw, eF3lJ, eVPhp, eoeWG, e4V24,
+	eODug, eppXB,
+	e6pjm, ervk9, eP1bh,
+	eEYlb,
+	eHpCO, edysU, eeLaW,
+	eejn4,
+	eHL0K, eELzD, eK3Vp,
+	epciD,
+	eKkk8, eGXCn, eVLij, enb7X,
+	eoI69,
+	e4U01, ed9ov, ercU9, e1Fty,
+	ei0qB,
+	e1h32, eaCP1, eGuWH, ex1eR, eLwej, etRiD,
+	eQAyH smithy.SchemaExtensions
+
+var iLNRO = n("AcceptPage")
+var iFYx6 = n("ActivateContactChannel")
+var injhl = n("CreateContact")
+var i1n1Q = n("CreateContactChannel")
+var iKGbk = n("CreateRotation")
+var i9dD2 = n("CreateRotationOverride")
+var i3au2 = n("DeactivateContactChannel")
+var iebid = n("DeleteContact")
+var ipari = n("DeleteContactChannel")
+var iwDwd = n("DeleteRotation")
+var ikXAr = n("DeleteRotationOverride")
+var i9A8C = n("DescribeEngagement")
+var iPU6m = n("DescribePage")
+var i1c4O = n("GetContact")
+var iNoqr = n("GetContactChannel")
+var ikWkw = n("GetContactPolicy")
+var iWRWt = n("GetRotation")
+var iU3dc = n("GetRotationOverride")
+var iOT9L = n("ListContactChannels")
+var iFlbB = n("ListContacts")
+var iInl2 = n("ListEngagements")
+var iOdKr = n("ListPageReceipts")
+var iI3YE = n("ListPageResolutions")
+var iM8KP = n("ListPagesByContact")
+var iquNt = n("ListPagesByEngagement")
+var iJ3Tv = n("ListPreviewRotationShifts")
+var i54qj = n("ListRotationOverrides")
+var iGLCB = n("ListRotations")
+var i2ZRV = n("ListRotationShifts")
+var iM9Sf = n("ListTagsForResource")
+var i0fLT = n("PutContactPolicy")
+var icHPX = n("SendActivationCode")
+var i5NK7 = n("StartEngagement")
+var i1gOG = n("StopEngagement")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i9QMp = n("UpdateContact")
+var ibQjV = n("UpdateContactChannel")
+var iUWa5 = n("UpdateRotation")
+var ig5q5 = n("SSMContacts")
+var iJRbD = n("AcceptCode")
+var izJsF = n("AcceptCodeValidation")
+var iwVwD = n("AcceptType")
+var irhKV = n("AccessDeniedException")
+var iLROG = n("ActivationCode")
+var iSx6h = n("ActivationStatus")
+var i5dau = n("AmazonResourceName")
+var iOosH = n("ChannelName")
+var iB6DE = n("ChannelTargetInfo")
+var iQCGo = n("ChannelType")
+var irXRE = n("ConflictException")
+var izwvF = n("Contact")
+var ibN0X = n("ContactAlias")
+var iogXf = n("ContactChannel")
+var iOwCS = n("ContactChannelAddress")
+var iJS7E = n("ContactChannelList")
+var ix2wc = n("ContactName")
+var ilafF = n("ContactsList")
+var iSXHz = n("ContactTargetInfo")
+var iUnLO = n("ContactType")
+var ijuGU = n("Content")
+var iOgUJ = n("CoverageTime")
+var inU91 = n("CoverageTimes")
+var iFx6H = n("DailySettings")
+var ijz7v = n("DataEncryptionException")
+var iQBxG = n("DateTime")
+var ihLl0 = n("DayOfMonth")
+var im5JB = n("DayOfWeek")
+var iylKN = n("DeferActivation")
+var iL6rd = n("DependentEntity")
+var iFQ63 = n("DependentEntityList")
+var iSm0h = n("Engagement")
+var iUl7Q = n("EngagementsList")
+var iTC9S = n("HandOffTime")
+var iHTLy = n("HourOfDay")
+var ieXvk = n("IdempotencyToken")
+var ikizk = n("IncidentId")
+var iw1MU = n("InternalServerException")
+var iGh20 = n("IsEssential")
+var iXYwW = n("MaxResults")
+var iGwFM = n("Member")
+var i4m6g = n("MinuteOfHour")
+var iV8jl = n("MonthlySetting")
+var iveuz = n("MonthlySettings")
+var iBIS4 = n("NumberOfOnCalls")
+var ickhJ = n("OverrideList")
+var iWAym = n("Page")
+var icdRi = n("PagesList")
+var iMfLZ = n("PaginationToken")
+var iVSrh = n("Plan")
+var iSqGL = n("Policy")
+var iRQBO = n("PreviewOverride")
+var i4p8B = n("PublicContent")
+var i9Mka = n("PublicSubject")
+var iY0PH = n("Receipt")
+var iOpGv = n("ReceiptInfo")
+var i0nFS = n("ReceiptsList")
+var ix6aY = n("ReceiptType")
+var ix1MS = n("RecurrenceMultiplier")
+var i6FAO = n("RecurrenceSettings")
+var i5QpN = n("ResolutionContact")
+var iilkg = n("ResolutionList")
+var ivunP = n("ResourceNotFoundException")
+var iidPf = n("RetryAfterSeconds")
+var izJwM = n("RetryIntervalInMinutes")
+var iA5V9 = n("Rotation")
+var idrlX = n("RotationContactsArnList")
+var i7kxx = n("RotationName")
+var isrTS = n("RotationOverride")
+var iAHWg = n("RotationOverrideContactsArnList")
+var iFEY6 = n("RotationOverridePreviewMemberList")
+var iHmFD = n("RotationOverrides")
+var i73Jo = n("RotationPreviewMemberList")
+var ipAX3 = n("Rotations")
+var iELG8 = n("RotationShift")
+var i3iwQ = n("RotationShifts")
+var iaLAn = n("Sender")
+var i0a0b = n("ServiceQuotaExceededException")
+var iitSI = n("ShiftCoveragesMap")
+var i2BmF = n("ShiftDetails")
+var iXKBH = n("ShiftType")
+var ifXyt = n("SimpleAddress")
+var iPkLf = n("SsmContactsArn")
+var i42ul = n("SsmContactsArnList")
+var iwlS6 = n("Stage")
+var idJdj = n("StageDurationInMins")
+var iiecr = n("StageIndex")
+var iOGs4 = n("StagesList")
+var i7RfM = n("StopReason")
+var iLdlk = n("String")
+var i4NBK = n("Subject")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var iorst = n("TagsList")
+var iH8rv = n("TagValue")
+var idhjO = n("Target")
+var i4gbp = n("TargetsList")
+var iOkKV = n("ThrottlingException")
+var ioAhg = n("TimeRange")
+var ikwq4 = n("TimeZoneId")
+var iSyfD = n("Uuid")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var iGRPw = n("WeeklySetting")
+var i2Aa5 = n("WeeklySettings")
+var iKJWG = n("AcceptPageRequest")
+var imxqU = n("AcceptPageResult")
+var irZee = n("ActivateContactChannelRequest")
+var inZyc = n("ActivateContactChannelResult")
+var ifAMf = n("CreateContactChannelRequest")
+var iTbfY = n("CreateContactChannelResult")
+var ijNQy = n("CreateContactRequest")
+var iAjP6 = n("CreateContactResult")
+var idzsM = n("CreateRotationRequest")
+var idJ1U = n("CreateRotationResult")
+var iHaEf = n("CreateRotationOverrideRequest")
+var ig7Ms = n("CreateRotationOverrideResult")
+var iqmke = n("DeactivateContactChannelRequest")
+var i3Xed = n("DeactivateContactChannelResult")
+var i7bHZ = n("DeleteContactChannelRequest")
+var iIunJ = n("DeleteContactChannelResult")
+var irIDo = n("DeleteContactRequest")
+var iyYsV = n("DeleteContactResult")
+var ifHpa = n("DeleteRotationRequest")
+var iF5I5 = n("DeleteRotationResult")
+var i0bsT = n("DeleteRotationOverrideRequest")
+var i6QrN = n("DeleteRotationOverrideResult")
+var iGrGz = n("DescribeEngagementRequest")
+var ibKG5 = n("DescribeEngagementResult")
+var iaxuo = n("DescribePageRequest")
+var iLBBu = n("DescribePageResult")
+var i8y2S = n("GetContactChannelRequest")
+var iJIjn = n("GetContactChannelResult")
+var i6lcr = n("GetContactRequest")
+var iSrdJ = n("GetContactResult")
+var iLZl5 = n("GetContactPolicyRequest")
+var iEeKb = n("GetContactPolicyResult")
+var iWWed = n("GetRotationRequest")
+var iG4ut = n("GetRotationResult")
+var iVrig = n("GetRotationOverrideRequest")
+var iMH8J = n("GetRotationOverrideResult")
+var ikOwJ = n("ListContactChannelsRequest")
+var ijmfu = n("ListContactChannelsResult")
+var iHT4g = n("ListContactsRequest")
+var innAw = n("ListContactsResult")
+var ixpt1 = n("ListEngagementsRequest")
+var iN8BS = n("ListEngagementsResult")
+var iNdux = n("ListPageReceiptsRequest")
+var iOKWx = n("ListPageReceiptsResult")
+var iccu5 = n("ListPageResolutionsRequest")
+var ixGdH = n("ListPageResolutionsResult")
+var ina6n = n("ListPagesByContactRequest")
+var iqN0n = n("ListPagesByContactResult")
+var i8Jnf = n("ListPagesByEngagementRequest")
+var iVzcI = n("ListPagesByEngagementResult")
+var iHr1E = n("ListPreviewRotationShiftsRequest")
+var ic5ic = n("ListPreviewRotationShiftsResult")
+var iO206 = n("ListRotationOverridesRequest")
+var i0ReJ = n("ListRotationOverridesResult")
+var i72iy = n("ListRotationShiftsRequest")
+var iukcn = n("ListRotationShiftsResult")
+var iob76 = n("ListRotationsRequest")
+var iR0T4 = n("ListRotationsResult")
+var ihTxW = n("ListTagsForResourceRequest")
+var iq0Qz = n("ListTagsForResourceResult")
+var iB1vp = n("PutContactPolicyRequest")
+var iC3ci = n("PutContactPolicyResult")
+var iaNxe = n("SendActivationCodeRequest")
+var iliwG = n("SendActivationCodeResult")
+var isCe2 = n("StartEngagementRequest")
+var iODug = n("StartEngagementResult")
+var i6pjm = n("StopEngagementRequest")
+var iEYlb = n("StopEngagementResult")
+var iHpCO = n("TagResourceRequest")
+var iejn4 = n("TagResourceResult")
+var iHL0K = n("UntagResourceRequest")
+var ipciD = n("UntagResourceResult")
+var iKkk8 = n("UpdateContactChannelRequest")
+var ioI69 = n("UpdateContactChannelResult")
+var i4U01 = n("UpdateContactRequest")
+var ii0qB = n("UpdateContactResult")
+var i1h32 = n("UpdateRotationRequest")
+var iQAyH = n("UpdateRotationResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mzJsF = l(&shAYT, &skh52)
+var mwVwD = l(&s3AEF, &su3eh)
+var mrhKV = l(&sxSnA)
+var mSx6h = l(&sAGJh, &sz4xs)
+var mB6DE = l(&seWc2, &sfqin)
+var mQCGo = l(&sdjGl, &sXiRk, &sUiqS)
+var mrXRE = l(&sNc7w, &sq6sr, &sYDjQ, &swfFI)
+var mzwvF = l(&s4AyJ, &sBAy8, &stzM6, &s0lvB)
+var mogXf = l(&sS6na, &scCvV, &sdrc1, &sHkxT, &snKAR, &sXvEQ)
+var mOwCS = l(&sxYvr)
+var mJS7E = l(&sniQL)
+var mlafF = l(&s7cBb)
+var mSXHz = l(&sj5N8, &swwNM)
+var mUnLO = l(&sfbZm, &sST49, &sugdc)
+var mOgUJ = l(&snXOr, &sKRq6)
+var mnU91 = l(&sQ0L2)
+var mFx6H = l(&shGSP)
+var mjz7v = l(&sTNzq)
+var mm5JB = l(&sedQs, &swUZ3, &sklui, &sa7qP, &sCo2X, &sJ3yi, &sV4H8)
+var mL6rd = l(&sBE8k, &sA4pr)
+var mFQ63 = l(&sc6SZ)
+var mSm0h = l(&swUqU, &s5LjX, &sxjuT, &sM5K4, &svMH5, &sagBj)
+var mUl7Q = l(&s2I8k)
+var mTC9S = l(&sPY6E, &sftSp)
+var mw1MU = l(&svx6u, &s0cRp)
+var mV8jl = l(&sstMw, &swbU4)
+var mveuz = l(&sQYcL)
+var mckhJ = l(&sGdyw)
+var mWAym = l(&sS1EI, &s1wXj, &sWvIK, &sxvkq, &sSD7D, &sttjk, &sxFji, &sZZd6)
+var mcdRi = l(&sPA31)
+var mVSrh = l(&sDXk5, &stOUi)
+var mRQBO = l(&sIP3L, &sLHWp, &swEvb)
+var mY0PH = l(&skGVc, &sCodb, &s7Kst, &szB9y)
+var m0nFS = l(&svfg0)
+var mx6aY = l(&sp6eU, &sgPTQ, &sj21S, &slobl, &sge7T)
+var m6FAO = l(&sjao3, &sGNWo, &st3Md, &scEmw, &s9Agy, &s2gMr)
+var m5QpN = l(&ssZwv, &sjSgn, &siTXe)
+var milkg = l(&sMrMp)
+var mvunP = l(&sYgrR, &sPVt0, &szgDS)
+var mA5V9 = l(&sRfVD, &suBcF, &sS4h0, &svYKO, &sZTI8, &s0ifk)
+var mdrlX = l(&sA5U8)
+var msrTS = l(&scaYy, &s4Ime, &suSrI, &s2nSr, &sGsDt)
+var mAHWg = l(&s2Smb)
+var mFEY6 = l(&sMOcR)
+var mHmFD = l(&sYhCo)
+var m73Jo = l(&s8sXK)
+var mpAX3 = l(&sC6Nx)
+var mELG8 = l(&sbn16, &sFagG, &sZPur, &sbvbP, &sWb1d)
+var m3iwQ = l(&srLY0)
+var m0a0b = l(&sCqnO, &sqrVz, &sMaID, &se66I, &sXda2)
+var mitSI = l(&sDkSU, &sWvWK)
+var m2BmF = l(&s33mr)
+var mXKBH = l(&sKvv4, &sqi49)
+var m42ul = l(&swR3x)
+var mwlS6 = l(&sBUe2, &scYHL)
+var mOGs4 = l(&sMy87)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var morst = l(&sDXoN)
+var mdhjO = l(&sZadn, &sc8HW)
+var m4gbp = l(&sFyxM)
+var mOkKV = l(&smGb8, &ssNRa, &sh3rv, &sYM1G)
+var moAhg = l(&s2q0m, &s4qc6)
+var mOfYK = l(&sd9Ix, &sD5fK, &sPlHw)
+var maupK = l(&sOabi, &sDjRF)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct)
+var mGRPw = l(&sS434, &sP8d6)
+var m2Aa5 = l(&sX08n)
+var mKJWG = l(&sIj1L, &sGKwL, &sKU4Q, &sFiCr, &s2yOT, &spYEC)
+var mrZee = l(&sfzZ7, &sJu4h)
+var mfAMf = l(&sMN4P, &s25Qy, &sGvq1, &sl0eJ, &sgg81, &sAVOi)
+var mTbfY = l(&safUB)
+var mjNQy = l(&sa0CC, &syDfV, &srr75, &seQRl, &s6aiK, &sxVWO)
+var mAjP6 = l(&sgN9n)
+var mdzsM = l(&sVpSu, &s8gRm, &smpeW, &snkcq, &siMU1, &s1DRR, &sHrhZ)
+var mdJ1U = l(&svSlj)
+var mHaEf = l(&sDih2, &syFbb, &sx32D, &sqsAq, &s93F9)
+var mg7Ms = l(&sS4m1)
+var mqmke = l(&swYsn)
+var m7bHZ = l(&slm5X)
+var mrIDo = l(&sTgYl)
+var mfHpa = l(&snIYm)
+var m0bsT = l(&szmjW, &sCMha)
+var mGrGz = l(&snQuv)
+var mbKG5 = lh(&hbKG5, &sPhp1, &sb5Lc, &swPCo, &smB83, &snIsr, &stCMi, &sjYjo, &s2xDZ, &shPdM, &sqqMv)
+var maxuo = l(&s67r6)
+var mLBBu = lh(&hLBBu, &srOfv, &strtZ, &sZQp9, &s4cGz, &sbAOh, &sghx9, &s01gA, &sD8la, &s0BtC, &s2WdC, &sR9ZL, &sXL92)
+var m8y2S = l(&shVby)
+var mJIjn = l(&s5hHE, &sBqwp, &slsg2, &scrg3, &su1Sr, &stF0e)
+var m6lcr = l(&svDqi)
+var mSrdJ = l(&s6r13, &s3z0F, &sgykh, &se766, &sTTV7)
+var mLZl5 = l(&sN7Oq)
+var mEeKb = l(&szgwu, &s4QEA)
+var mWWed = l(&sn1yd)
+var mG4ut = l(&sw6kz, &sMkXh, &sZtEZ, &sTQdu, &sKxPr, &snaBr)
+var mVrig = l(&sFziw, &s20ZS)
+var mMH8J = l(&stzdH, &sZdeN, &spcln, &sOn8p, &sTSKx, &sMAqT)
+var mkOwJ = l(&s2jYx, &s4XEn, &sw3rF)
+var mjmfu = l(&sbcH5, &s04Wg)
+var mHT4g = l(&sQiSM, &s1IkO, &saXmN, &s0JiE)
+var mnnAw = l(&sQNFg, &sO5yV)
+var mxpt1 = l(&sOwnC, &sPuEf, &s8aM9, &sDVqw)
+var mN8BS = l(&s4sSc, &snaXK)
+var mNdux = l(&svBvd, &sEqxq, &sLxA4)
+var mOKWx = l(&sfcpg, &sCL4l)
+var mccu5 = l(&s0LCx, &sakqq)
+var mxGdH = l(&sXL6F, &sFTf8)
+var mna6n = l(&sP5nH, &s4o3Y, &s7Z63)
+var mqN0n = l(&so0f9, &sPWYI)
+var m8Jnf = l(&svcEq, &sZfhk, &sVKSR)
+var mVzcI = l(&sDPIn, &sCHkp)
+var mHr1E = lh(&hHr1E, &sI8aD, &suEU9, &si0e1, &sl9oB, &sLa7Z, &sMlWM, &sPH47, &sDH3u, &sDmdT)
+var mc5ic = l(&s2Pci, &s2b0D)
+var mO206 = l(&sMQii, &s95sL, &srFtS, &s2Kjv, &sweMQ)
+var m0ReJ = l(&shc2h, &sLRhc)
+var m72iy = l(&sNCRQ, &sMxz2, &sw5gX, &sgmYU, &s6tkZ)
+var mukcn = l(&sBzfL, &sRkjG)
+var mob76 = l(&s0BOV, &sur6r, &sOhD3)
+var mR0T4 = l(&sqShL, &s6R0l)
+var mhTxW = l(&sDOAh)
+var mq0Qz = l(&sKHuR)
+var mB1vp = l(&sWgj3, &sgP2B)
+var maNxe = l(&sH8Pr)
+var msCe2 = l(&sidJd, &sbdAj, &sufIJ, &sKdNw, &sF3lJ, &sVPhp, &soeWG, &s4V24)
+var mODug = l(&sppXB)
+var m6pjm = l(&srvk9, &sP1bh)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mKkk8 = l(&sGXCn, &sVLij, &snb7X)
+var m4U01 = l(&sd9ov, &srcU9, &s1Fty)
+var m1h32 = l(&saCP1, &sGuWH, &sx1eR, &sLwej, &stRiD)
+
+var hbKG5 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	3, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 8, 6, 0, 5, 0, 7, 0, 0, 0, 9, 1, 0, 0,
 	0, 0, 0, 0, 0, 4, 10, 0,
 }}
-var hDescribePageResult = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hLBBu = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 6, 0, 0, 0, 0, 0, 11, 0, 3, 0, 4, 0, 8, 0, 5, 10, 7, 0, 12, 9, 0, 1,
 	0, 2, 0, 0, 0, 0, 0, 0,
 }}
-var hListPreviewRotationShiftsRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hHr1E = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 8, 0, 0, 1, 0, 0, 4, 0, 0, 0, 0, 3, 0, 6, 0, 2, 0, 0, 0,
 	0, 9, 7, 5, 0, 0, 0, 0,
 }}
 
-var sAcceptPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptPage, Type: smithy.ShapeTypeOperation, Ext: &eAcceptPage})
-var sActivateContactChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateContactChannel, Type: smithy.ShapeTypeOperation, Ext: &eActivateContactChannel})
-var sCreateContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateContact, Type: smithy.ShapeTypeOperation, Ext: &eCreateContact})
-var sCreateContactChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateContactChannel, Type: smithy.ShapeTypeOperation, Ext: &eCreateContactChannel})
-var sCreateRotation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRotation, Type: smithy.ShapeTypeOperation, Ext: &eCreateRotation})
-var sCreateRotationOverride = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRotationOverride, Type: smithy.ShapeTypeOperation, Ext: &eCreateRotationOverride})
-var sDeactivateContactChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivateContactChannel, Type: smithy.ShapeTypeOperation, Ext: &eDeactivateContactChannel})
-var sDeleteContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteContact, Type: smithy.ShapeTypeOperation, Ext: &eDeleteContact})
-var sDeleteContactChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteContactChannel, Type: smithy.ShapeTypeOperation, Ext: &eDeleteContactChannel})
-var sDeleteRotation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRotation, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRotation})
-var sDeleteRotationOverride = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRotationOverride, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRotationOverride})
-var sDescribeEngagement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEngagement, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEngagement})
-var sDescribePage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePage, Type: smithy.ShapeTypeOperation, Ext: &eDescribePage})
-var sGetContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContact, Type: smithy.ShapeTypeOperation, Ext: &eGetContact})
-var sGetContactChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactChannel, Type: smithy.ShapeTypeOperation, Ext: &eGetContactChannel})
-var sGetContactPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetContactPolicy})
-var sGetRotation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRotation, Type: smithy.ShapeTypeOperation, Ext: &eGetRotation})
-var sGetRotationOverride = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRotationOverride, Type: smithy.ShapeTypeOperation, Ext: &eGetRotationOverride})
-var sListContactChannels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListContactChannels, Type: smithy.ShapeTypeOperation, Ext: &eListContactChannels})
-var sListContacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListContacts, Type: smithy.ShapeTypeOperation, Ext: &eListContacts})
-var sListEngagements = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEngagements, Type: smithy.ShapeTypeOperation, Ext: &eListEngagements})
-var sListPageReceipts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPageReceipts, Type: smithy.ShapeTypeOperation, Ext: &eListPageReceipts})
-var sListPageResolutions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPageResolutions, Type: smithy.ShapeTypeOperation, Ext: &eListPageResolutions})
-var sListPagesByContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPagesByContact, Type: smithy.ShapeTypeOperation, Ext: &eListPagesByContact})
-var sListPagesByEngagement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPagesByEngagement, Type: smithy.ShapeTypeOperation, Ext: &eListPagesByEngagement})
-var sListPreviewRotationShifts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPreviewRotationShifts, Type: smithy.ShapeTypeOperation, Ext: &eListPreviewRotationShifts})
-var sListRotationOverrides = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRotationOverrides, Type: smithy.ShapeTypeOperation, Ext: &eListRotationOverrides})
-var sListRotations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRotations, Type: smithy.ShapeTypeOperation, Ext: &eListRotations})
-var sListRotationShifts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRotationShifts, Type: smithy.ShapeTypeOperation, Ext: &eListRotationShifts})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutContactPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutContactPolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutContactPolicy})
-var sSendActivationCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendActivationCode, Type: smithy.ShapeTypeOperation, Ext: &eSendActivationCode})
-var sStartEngagement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartEngagement, Type: smithy.ShapeTypeOperation, Ext: &eStartEngagement})
-var sStopEngagement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopEngagement, Type: smithy.ShapeTypeOperation, Ext: &eStopEngagement})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateContact, Type: smithy.ShapeTypeOperation, Ext: &eUpdateContact})
-var sUpdateContactChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateContactChannel, Type: smithy.ShapeTypeOperation, Ext: &eUpdateContactChannel})
-var sUpdateRotation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRotation, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRotation})
-var s_SSMContacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SSMContacts, Type: smithy.ShapeTypeService, Ext: &e_SSMContacts})
-var s_AcceptCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AcceptCode, Type: smithy.ShapeTypeString, Ext: &e_AcceptCode})
-var sAcceptCodeValidation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptCodeValidation, Members: &mAcceptCodeValidation, Type: smithy.ShapeTypeEnum, Ext: &eAcceptCodeValidation})
-var sAcceptCodeValidation_IGNORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IGNORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcceptCodeValidation_IGNORE})
-var sAcceptCodeValidation_ENFORCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENFORCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcceptCodeValidation_ENFORCE})
-var sAcceptType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptType, Members: &mAcceptType, Type: smithy.ShapeTypeEnum, Ext: &eAcceptType})
-var sAcceptType_DELIVERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELIVERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcceptType_DELIVERED})
-var sAcceptType_READ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAcceptType_READ})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_ActivationCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActivationCode, Type: smithy.ShapeTypeString, Ext: &e_ActivationCode})
-var sActivationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivationStatus, Members: &mActivationStatus, Type: smithy.ShapeTypeEnum, Ext: &eActivationStatus})
-var sActivationStatus_ACTIVATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivationStatus_ACTIVATED})
-var sActivationStatus_NOT_ACTIVATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_ACTIVATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActivationStatus_NOT_ACTIVATED})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var s_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &e_ChannelName})
-var sChannelTargetInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelTargetInfo, Members: &mChannelTargetInfo, Type: smithy.ShapeTypeStructure, Ext: &eChannelTargetInfo})
-var sChannelTargetInfo_ContactChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannelId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eChannelTargetInfo_ContactChannelId})
-var sChannelTargetInfo_RetryIntervalInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryIntervalInMinutes", ID: &i_RetryIntervalInMinutes, Type: smithy.ShapeTypeInteger, Ext: &eChannelTargetInfo_RetryIntervalInMinutes})
-var sChannelType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eChannelType})
-var sChannelType_SMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_SMS})
-var sChannelType_VOICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_VOICE})
-var sChannelType_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_EMAIL})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConflictException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceId})
-var sConflictException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceType})
-var sConflictException_DependentEntities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DependentEntities", ID: &i_DependentEntityList, Members: &m_DependentEntityList, Type: smithy.ShapeTypeList, Ext: &eConflictException_DependentEntities})
-var sContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContact, Members: &mContact, Type: smithy.ShapeTypeStructure, Ext: &eContact})
-var sContact_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eContact_ContactArn})
-var sContact_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_ContactAlias, Type: smithy.ShapeTypeString, Ext: &eContact_Alias})
-var sContact_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_ContactName, Type: smithy.ShapeTypeString, Ext: &eContact_DisplayName})
-var sContact_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iContactType, Members: &mContactType, Type: smithy.ShapeTypeEnum, Ext: &eContact_Type})
-var s_ContactAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactAlias, Type: smithy.ShapeTypeString, Ext: &e_ContactAlias})
-var sContactChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContactChannel, Members: &mContactChannel, Type: smithy.ShapeTypeStructure, Ext: &eContactChannel})
-var sContactChannel_ContactChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannelArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eContactChannel_ContactChannelArn})
-var sContactChannel_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eContactChannel_ContactArn})
-var sContactChannel_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eContactChannel_Name})
-var sContactChannel_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eContactChannel_Type})
-var sContactChannel_DeliveryAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryAddress", ID: &iContactChannelAddress, Members: &mContactChannelAddress, Type: smithy.ShapeTypeStructure, Ext: &eContactChannel_DeliveryAddress})
-var sContactChannel_ActivationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationStatus", ID: &iActivationStatus, Members: &mActivationStatus, Type: smithy.ShapeTypeEnum, Ext: &eContactChannel_ActivationStatus})
-var sContactChannelAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContactChannelAddress, Members: &mContactChannelAddress, Type: smithy.ShapeTypeStructure, Ext: &eContactChannelAddress})
-var sContactChannelAddress_SimpleAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SimpleAddress", ID: &i_SimpleAddress, Type: smithy.ShapeTypeString, Ext: &eContactChannelAddress_SimpleAddress})
-var s_ContactChannelList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactChannelList, Members: &m_ContactChannelList, Type: smithy.ShapeTypeList, Ext: &e_ContactChannelList})
-var s_ContactChannelList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContactChannel, Members: &mContactChannel, Type: smithy.ShapeTypeStructure, Ext: &e_ContactChannelList_member})
-var s_ContactName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactName, Type: smithy.ShapeTypeString, Ext: &e_ContactName})
-var s_ContactsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactsList, Members: &m_ContactsList, Type: smithy.ShapeTypeList, Ext: &e_ContactsList})
-var s_ContactsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContact, Members: &mContact, Type: smithy.ShapeTypeStructure, Ext: &e_ContactsList_member})
-var sContactTargetInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContactTargetInfo, Members: &mContactTargetInfo, Type: smithy.ShapeTypeStructure, Ext: &eContactTargetInfo})
-var sContactTargetInfo_ContactId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eContactTargetInfo_ContactId})
-var sContactTargetInfo_IsEssential = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsEssential", ID: &i_IsEssential, Type: smithy.ShapeTypeBoolean, Ext: &eContactTargetInfo_IsEssential})
-var sContactType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContactType, Members: &mContactType, Type: smithy.ShapeTypeEnum, Ext: &eContactType})
-var sContactType_PERSONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERSONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContactType_PERSONAL})
-var sContactType_ESCALATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ESCALATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContactType_ESCALATION})
-var sContactType_ONCALL_SCHEDULE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONCALL_SCHEDULE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContactType_ONCALL_SCHEDULE})
-var s_Content = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Content, Type: smithy.ShapeTypeString, Ext: &e_Content})
-var sCoverageTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCoverageTime, Members: &mCoverageTime, Type: smithy.ShapeTypeStructure, Ext: &eCoverageTime})
-var sCoverageTime_Start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Start", ID: &iHandOffTime, Members: &mHandOffTime, Type: smithy.ShapeTypeStructure, Ext: &eCoverageTime_Start})
-var sCoverageTime_End = smithy.NewStaticSchema(smithy.StaticSchema{Member: "End", ID: &iHandOffTime, Members: &mHandOffTime, Type: smithy.ShapeTypeStructure, Ext: &eCoverageTime_End})
-var s_CoverageTimes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CoverageTimes, Members: &m_CoverageTimes, Type: smithy.ShapeTypeList, Ext: &e_CoverageTimes})
-var s_CoverageTimes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCoverageTime, Members: &mCoverageTime, Type: smithy.ShapeTypeStructure, Ext: &e_CoverageTimes_member})
-var s_DailySettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DailySettings, Members: &m_DailySettings, Type: smithy.ShapeTypeList, Ext: &e_DailySettings})
-var s_DailySettings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHandOffTime, Members: &mHandOffTime, Type: smithy.ShapeTypeStructure, Ext: &e_DailySettings_member})
-var sDataEncryptionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataEncryptionException, Members: &mDataEncryptionException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eDataEncryptionException})
-var sDataEncryptionException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDataEncryptionException_Message})
-var s_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTime})
-var s_DayOfMonth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DayOfMonth, Type: smithy.ShapeTypeInteger, Ext: &e_DayOfMonth})
-var sDayOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDayOfWeek, Members: &mDayOfWeek, Type: smithy.ShapeTypeEnum, Ext: &eDayOfWeek})
-var sDayOfWeek_MON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDayOfWeek_MON})
-var sDayOfWeek_TUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDayOfWeek_TUE})
-var sDayOfWeek_WED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDayOfWeek_WED})
-var sDayOfWeek_THU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDayOfWeek_THU})
-var sDayOfWeek_FRI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FRI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDayOfWeek_FRI})
-var sDayOfWeek_SAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDayOfWeek_SAT})
-var sDayOfWeek_SUN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDayOfWeek_SUN})
-var s_DeferActivation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeferActivation, Type: smithy.ShapeTypeBoolean, Ext: &e_DeferActivation})
-var sDependentEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDependentEntity, Members: &mDependentEntity, Type: smithy.ShapeTypeStructure, Ext: &eDependentEntity})
-var sDependentEntity_RelationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelationType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDependentEntity_RelationType})
-var sDependentEntity_DependentResourceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DependentResourceIds", ID: &i_SsmContactsArnList, Members: &m_SsmContactsArnList, Type: smithy.ShapeTypeList, Ext: &eDependentEntity_DependentResourceIds})
-var s_DependentEntityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DependentEntityList, Members: &m_DependentEntityList, Type: smithy.ShapeTypeList, Ext: &e_DependentEntityList})
-var s_DependentEntityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDependentEntity, Members: &mDependentEntity, Type: smithy.ShapeTypeStructure, Ext: &e_DependentEntityList_member})
-var sEngagement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEngagement, Members: &mEngagement, Type: smithy.ShapeTypeStructure, Ext: &eEngagement})
-var sEngagement_EngagementArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngagementArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eEngagement_EngagementArn})
-var sEngagement_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eEngagement_ContactArn})
-var sEngagement_Sender = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sender", ID: &i_Sender, Type: smithy.ShapeTypeString, Ext: &eEngagement_Sender})
-var sEngagement_IncidentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncidentId", ID: &i_IncidentId, Type: smithy.ShapeTypeString, Ext: &eEngagement_IncidentId})
-var sEngagement_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eEngagement_StartTime})
-var sEngagement_StopTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StopTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eEngagement_StopTime})
-var s_EngagementsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EngagementsList, Members: &m_EngagementsList, Type: smithy.ShapeTypeList, Ext: &e_EngagementsList})
-var s_EngagementsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEngagement, Members: &mEngagement, Type: smithy.ShapeTypeStructure, Ext: &e_EngagementsList_member})
-var sHandOffTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandOffTime, Members: &mHandOffTime, Type: smithy.ShapeTypeStructure, Ext: &eHandOffTime})
-var sHandOffTime_HourOfDay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HourOfDay", ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &eHandOffTime_HourOfDay})
-var sHandOffTime_MinuteOfHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinuteOfHour", ID: &i_MinuteOfHour, Type: smithy.ShapeTypeInteger, Ext: &eHandOffTime_MinuteOfHour})
-var s_HourOfDay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &e_HourOfDay})
-var s_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyToken})
-var s_IncidentId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncidentId, Type: smithy.ShapeTypeString, Ext: &e_IncidentId})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sInternalServerException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &i_RetryAfterSeconds, Traits: &t4, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_RetryAfterSeconds})
-var s_IsEssential = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IsEssential, Type: smithy.ShapeTypeBoolean, Ext: &e_IsEssential})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Member = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Member, Type: smithy.ShapeTypeString, Ext: &e_Member})
-var s_MinuteOfHour = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MinuteOfHour, Type: smithy.ShapeTypeInteger, Ext: &e_MinuteOfHour})
-var sMonthlySetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonthlySetting, Members: &mMonthlySetting, Type: smithy.ShapeTypeStructure, Ext: &eMonthlySetting})
-var sMonthlySetting_DayOfMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DayOfMonth", ID: &i_DayOfMonth, Type: smithy.ShapeTypeInteger, Ext: &eMonthlySetting_DayOfMonth})
-var sMonthlySetting_HandOffTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HandOffTime", ID: &iHandOffTime, Members: &mHandOffTime, Type: smithy.ShapeTypeStructure, Ext: &eMonthlySetting_HandOffTime})
-var s_MonthlySettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonthlySettings, Members: &m_MonthlySettings, Type: smithy.ShapeTypeList, Ext: &e_MonthlySettings})
-var s_MonthlySettings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMonthlySetting, Members: &mMonthlySetting, Type: smithy.ShapeTypeStructure, Ext: &e_MonthlySettings_member})
-var s_NumberOfOnCalls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberOfOnCalls, Type: smithy.ShapeTypeInteger, Ext: &e_NumberOfOnCalls})
-var s_OverrideList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OverrideList, Members: &m_OverrideList, Type: smithy.ShapeTypeList, Ext: &e_OverrideList})
-var s_OverrideList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPreviewOverride, Members: &mPreviewOverride, Type: smithy.ShapeTypeStructure, Ext: &e_OverrideList_member})
-var sPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPage, Members: &mPage, Type: smithy.ShapeTypeStructure, Ext: &ePage})
-var sPage_PageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &ePage_PageArn})
-var sPage_EngagementArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngagementArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &ePage_EngagementArn})
-var sPage_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &ePage_ContactArn})
-var sPage_Sender = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sender", ID: &i_Sender, Type: smithy.ShapeTypeString, Ext: &ePage_Sender})
-var sPage_IncidentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncidentId", ID: &i_IncidentId, Type: smithy.ShapeTypeString, Ext: &ePage_IncidentId})
-var sPage_SentTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SentTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &ePage_SentTime})
-var sPage_DeliveryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &ePage_DeliveryTime})
-var sPage_ReadTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &ePage_ReadTime})
-var s_PagesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PagesList, Members: &m_PagesList, Type: smithy.ShapeTypeList, Ext: &e_PagesList})
-var s_PagesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPage, Members: &mPage, Type: smithy.ShapeTypeStructure, Ext: &e_PagesList_member})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlan, Members: &mPlan, Type: smithy.ShapeTypeStructure, Ext: &ePlan})
-var sPlan_Stages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stages", ID: &i_StagesList, Members: &m_StagesList, Type: smithy.ShapeTypeList, Ext: &ePlan_Stages})
-var sPlan_RotationIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationIds", ID: &i_SsmContactsArnList, Members: &m_SsmContactsArnList, Type: smithy.ShapeTypeList, Ext: &ePlan_RotationIds})
-var s_Policy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Policy, Type: smithy.ShapeTypeString, Ext: &e_Policy})
-var sPreviewOverride = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPreviewOverride, Members: &mPreviewOverride, Type: smithy.ShapeTypeStructure, Ext: &ePreviewOverride})
-var sPreviewOverride_NewMembers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewMembers", ID: &i_RotationOverridePreviewMemberList, Members: &m_RotationOverridePreviewMemberList, Type: smithy.ShapeTypeList, Ext: &ePreviewOverride_NewMembers})
-var sPreviewOverride_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &ePreviewOverride_StartTime})
-var sPreviewOverride_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &ePreviewOverride_EndTime})
-var s_PublicContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PublicContent, Type: smithy.ShapeTypeString, Ext: &e_PublicContent})
-var s_PublicSubject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PublicSubject, Type: smithy.ShapeTypeString, Ext: &e_PublicSubject})
-var sReceipt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReceipt, Members: &mReceipt, Type: smithy.ShapeTypeStructure, Ext: &eReceipt})
-var sReceipt_ContactChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannelArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eReceipt_ContactChannelArn})
-var sReceipt_ReceiptType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceiptType", ID: &iReceiptType, Members: &mReceiptType, Type: smithy.ShapeTypeEnum, Ext: &eReceipt_ReceiptType})
-var sReceipt_ReceiptInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceiptInfo", ID: &i_ReceiptInfo, Type: smithy.ShapeTypeString, Ext: &eReceipt_ReceiptInfo})
-var sReceipt_ReceiptTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReceiptTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eReceipt_ReceiptTime})
-var s_ReceiptInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReceiptInfo, Type: smithy.ShapeTypeString, Ext: &e_ReceiptInfo})
-var s_ReceiptsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReceiptsList, Members: &m_ReceiptsList, Type: smithy.ShapeTypeList, Ext: &e_ReceiptsList})
-var s_ReceiptsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReceipt, Members: &mReceipt, Type: smithy.ShapeTypeStructure, Ext: &e_ReceiptsList_member})
-var sReceiptType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReceiptType, Members: &mReceiptType, Type: smithy.ShapeTypeEnum, Ext: &eReceiptType})
-var sReceiptType_DELIVERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELIVERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReceiptType_DELIVERED})
-var sReceiptType_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReceiptType_ERROR})
-var sReceiptType_READ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReceiptType_READ})
-var sReceiptType_SENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReceiptType_SENT})
-var sReceiptType_STOP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReceiptType_STOP})
-var s_RecurrenceMultiplier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecurrenceMultiplier, Type: smithy.ShapeTypeInteger, Ext: &e_RecurrenceMultiplier})
-var sRecurrenceSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecurrenceSettings, Members: &mRecurrenceSettings, Type: smithy.ShapeTypeStructure, Ext: &eRecurrenceSettings})
-var sRecurrenceSettings_MonthlySettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonthlySettings", ID: &i_MonthlySettings, Members: &m_MonthlySettings, Type: smithy.ShapeTypeList, Ext: &eRecurrenceSettings_MonthlySettings})
-var sRecurrenceSettings_WeeklySettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WeeklySettings", ID: &i_WeeklySettings, Members: &m_WeeklySettings, Type: smithy.ShapeTypeList, Ext: &eRecurrenceSettings_WeeklySettings})
-var sRecurrenceSettings_DailySettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DailySettings", ID: &i_DailySettings, Members: &m_DailySettings, Type: smithy.ShapeTypeList, Ext: &eRecurrenceSettings_DailySettings})
-var sRecurrenceSettings_NumberOfOnCalls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfOnCalls", ID: &i_NumberOfOnCalls, Type: smithy.ShapeTypeInteger, Ext: &eRecurrenceSettings_NumberOfOnCalls})
-var sRecurrenceSettings_ShiftCoverages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShiftCoverages", ID: &i_ShiftCoveragesMap, Members: &m_ShiftCoveragesMap, Type: smithy.ShapeTypeMap, Ext: &eRecurrenceSettings_ShiftCoverages})
-var sRecurrenceSettings_RecurrenceMultiplier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecurrenceMultiplier", ID: &i_RecurrenceMultiplier, Type: smithy.ShapeTypeInteger, Ext: &eRecurrenceSettings_RecurrenceMultiplier})
-var sResolutionContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResolutionContact, Members: &mResolutionContact, Type: smithy.ShapeTypeStructure, Ext: &eResolutionContact})
-var sResolutionContact_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eResolutionContact_ContactArn})
-var sResolutionContact_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iContactType, Members: &mContactType, Type: smithy.ShapeTypeEnum, Ext: &eResolutionContact_Type})
-var sResolutionContact_StageIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StageIndex", ID: &i_StageIndex, Type: smithy.ShapeTypeInteger, Ext: &eResolutionContact_StageIndex})
-var s_ResolutionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResolutionList, Members: &m_ResolutionList, Type: smithy.ShapeTypeList, Ext: &e_ResolutionList})
-var s_ResolutionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResolutionContact, Members: &mResolutionContact, Type: smithy.ShapeTypeStructure, Ext: &e_ResolutionList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
-var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
-var s_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetryAfterSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_RetryAfterSeconds})
-var s_RetryIntervalInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetryIntervalInMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_RetryIntervalInMinutes})
-var sRotation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRotation, Members: &mRotation, Type: smithy.ShapeTypeStructure, Ext: &eRotation})
-var sRotation_RotationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eRotation_RotationArn})
-var sRotation_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RotationName, Type: smithy.ShapeTypeString, Ext: &eRotation_Name})
-var sRotation_ContactIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactIds", ID: &i_SsmContactsArnList, Members: &m_SsmContactsArnList, Type: smithy.ShapeTypeList, Ext: &eRotation_ContactIds})
-var sRotation_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eRotation_StartTime})
-var sRotation_TimeZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZoneId", ID: &i_TimeZoneId, Type: smithy.ShapeTypeString, Ext: &eRotation_TimeZoneId})
-var sRotation_Recurrence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recurrence", ID: &iRecurrenceSettings, Members: &mRecurrenceSettings, Type: smithy.ShapeTypeStructure, Ext: &eRotation_Recurrence})
-var s_RotationContactsArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RotationContactsArnList, Members: &m_RotationContactsArnList, Type: smithy.ShapeTypeList, Ext: &e_RotationContactsArnList})
-var s_RotationContactsArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &e_RotationContactsArnList_member})
-var s_RotationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RotationName, Type: smithy.ShapeTypeString, Ext: &e_RotationName})
-var sRotationOverride = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRotationOverride, Members: &mRotationOverride, Type: smithy.ShapeTypeStructure, Ext: &eRotationOverride})
-var sRotationOverride_RotationOverrideId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationOverrideId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eRotationOverride_RotationOverrideId})
-var sRotationOverride_NewContactIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewContactIds", ID: &i_SsmContactsArnList, Members: &m_SsmContactsArnList, Type: smithy.ShapeTypeList, Ext: &eRotationOverride_NewContactIds})
-var sRotationOverride_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eRotationOverride_StartTime})
-var sRotationOverride_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eRotationOverride_EndTime})
-var sRotationOverride_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eRotationOverride_CreateTime})
-var s_RotationOverrideContactsArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RotationOverrideContactsArnList, Members: &m_RotationOverrideContactsArnList, Type: smithy.ShapeTypeList, Ext: &e_RotationOverrideContactsArnList})
-var s_RotationOverrideContactsArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &e_RotationOverrideContactsArnList_member})
-var s_RotationOverridePreviewMemberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RotationOverridePreviewMemberList, Members: &m_RotationOverridePreviewMemberList, Type: smithy.ShapeTypeList, Ext: &e_RotationOverridePreviewMemberList})
-var s_RotationOverridePreviewMemberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Member, Type: smithy.ShapeTypeString, Ext: &e_RotationOverridePreviewMemberList_member})
-var s_RotationOverrides = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RotationOverrides, Members: &m_RotationOverrides, Type: smithy.ShapeTypeList, Ext: &e_RotationOverrides})
-var s_RotationOverrides_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRotationOverride, Members: &mRotationOverride, Type: smithy.ShapeTypeStructure, Ext: &e_RotationOverrides_member})
-var s_RotationPreviewMemberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RotationPreviewMemberList, Members: &m_RotationPreviewMemberList, Type: smithy.ShapeTypeList, Ext: &e_RotationPreviewMemberList})
-var s_RotationPreviewMemberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Member, Type: smithy.ShapeTypeString, Ext: &e_RotationPreviewMemberList_member})
-var s_Rotations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Rotations, Members: &m_Rotations, Type: smithy.ShapeTypeList, Ext: &e_Rotations})
-var s_Rotations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRotation, Members: &mRotation, Type: smithy.ShapeTypeStructure, Ext: &e_Rotations_member})
-var sRotationShift = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRotationShift, Members: &mRotationShift, Type: smithy.ShapeTypeStructure, Ext: &eRotationShift})
-var sRotationShift_ContactIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactIds", ID: &i_SsmContactsArnList, Members: &m_SsmContactsArnList, Type: smithy.ShapeTypeList, Ext: &eRotationShift_ContactIds})
-var sRotationShift_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eRotationShift_StartTime})
-var sRotationShift_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eRotationShift_EndTime})
-var sRotationShift_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iShiftType, Members: &mShiftType, Type: smithy.ShapeTypeEnum, Ext: &eRotationShift_Type})
-var sRotationShift_ShiftDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShiftDetails", ID: &iShiftDetails, Members: &mShiftDetails, Type: smithy.ShapeTypeStructure, Ext: &eRotationShift_ShiftDetails})
-var s_RotationShifts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RotationShifts, Members: &m_RotationShifts, Type: smithy.ShapeTypeList, Ext: &e_RotationShifts})
-var s_RotationShifts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRotationShift, Members: &mRotationShift, Type: smithy.ShapeTypeStructure, Ext: &e_RotationShifts_member})
-var s_Sender = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Sender, Type: smithy.ShapeTypeString, Ext: &e_Sender})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceQuotaExceededException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceId})
-var sServiceQuotaExceededException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceType})
-var sServiceQuotaExceededException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_QuotaCode})
-var sServiceQuotaExceededException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ServiceCode})
-var s_ShiftCoveragesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ShiftCoveragesMap, Members: &m_ShiftCoveragesMap, Type: smithy.ShapeTypeMap, Ext: &e_ShiftCoveragesMap})
-var s_ShiftCoveragesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iDayOfWeek, Members: &mDayOfWeek, Type: smithy.ShapeTypeEnum, Ext: &e_ShiftCoveragesMap_key})
-var s_ShiftCoveragesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_CoverageTimes, Members: &m_CoverageTimes, Type: smithy.ShapeTypeList, Ext: &e_ShiftCoveragesMap_value})
-var sShiftDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShiftDetails, Members: &mShiftDetails, Type: smithy.ShapeTypeStructure, Ext: &eShiftDetails})
-var sShiftDetails_OverriddenContactIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OverriddenContactIds", ID: &i_SsmContactsArnList, Members: &m_SsmContactsArnList, Type: smithy.ShapeTypeList, Ext: &eShiftDetails_OverriddenContactIds})
-var sShiftType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShiftType, Members: &mShiftType, Type: smithy.ShapeTypeEnum, Ext: &eShiftType})
-var sShiftType_REGULAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGULAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShiftType_REGULAR})
-var sShiftType_OVERRIDDEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OVERRIDDEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eShiftType_OVERRIDDEN})
-var s_SimpleAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SimpleAddress, Type: smithy.ShapeTypeString, Ext: &e_SimpleAddress})
-var s_SsmContactsArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &e_SsmContactsArn})
-var s_SsmContactsArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SsmContactsArnList, Members: &m_SsmContactsArnList, Type: smithy.ShapeTypeList, Ext: &e_SsmContactsArnList})
-var s_SsmContactsArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &e_SsmContactsArnList_member})
-var sStage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStage, Members: &mStage, Type: smithy.ShapeTypeStructure, Ext: &eStage})
-var sStage_DurationInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInMinutes", ID: &i_StageDurationInMins, Type: smithy.ShapeTypeInteger, Ext: &eStage_DurationInMinutes})
-var sStage_Targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Targets", ID: &i_TargetsList, Members: &m_TargetsList, Type: smithy.ShapeTypeList, Ext: &eStage_Targets})
-var s_StageDurationInMins = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StageDurationInMins, Type: smithy.ShapeTypeInteger, Ext: &e_StageDurationInMins})
-var s_StageIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StageIndex, Type: smithy.ShapeTypeInteger, Ext: &e_StageIndex})
-var s_StagesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StagesList, Members: &m_StagesList, Type: smithy.ShapeTypeList, Ext: &e_StagesList})
-var s_StagesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStage, Members: &mStage, Type: smithy.ShapeTypeStructure, Ext: &e_StagesList_member})
-var s_StopReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StopReason, Type: smithy.ShapeTypeString, Ext: &e_StopReason})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_Subject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Subject, Type: smithy.ShapeTypeString, Ext: &e_Subject})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &e_TagsList})
-var s_TagsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagsList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &eTarget})
-var sTarget_ChannelTargetInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelTargetInfo", ID: &iChannelTargetInfo, Members: &mChannelTargetInfo, Type: smithy.ShapeTypeStructure, Ext: &eTarget_ChannelTargetInfo})
-var sTarget_ContactTargetInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactTargetInfo", ID: &iContactTargetInfo, Members: &mContactTargetInfo, Type: smithy.ShapeTypeStructure, Ext: &eTarget_ContactTargetInfo})
-var s_TargetsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetsList, Members: &m_TargetsList, Type: smithy.ShapeTypeList, Ext: &e_TargetsList})
-var s_TargetsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &e_TargetsList_member})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sThrottlingException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_QuotaCode})
-var sThrottlingException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_ServiceCode})
-var sThrottlingException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &i_RetryAfterSeconds, Traits: &t4, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_RetryAfterSeconds})
-var sTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeRange, Members: &mTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eTimeRange})
-var sTimeRange_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTimeRange_StartTime})
-var sTimeRange_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTimeRange_EndTime})
-var s_TimeZoneId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeZoneId, Type: smithy.ShapeTypeString, Ext: &e_TimeZoneId})
-var s_Uuid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &e_Uuid})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
-var sValidationException_Fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fields", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_Fields})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Name})
-var sValidationExceptionField_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sWeeklySetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWeeklySetting, Members: &mWeeklySetting, Type: smithy.ShapeTypeStructure, Ext: &eWeeklySetting})
-var sWeeklySetting_DayOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DayOfWeek", ID: &iDayOfWeek, Members: &mDayOfWeek, Type: smithy.ShapeTypeEnum, Ext: &eWeeklySetting_DayOfWeek})
-var sWeeklySetting_HandOffTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HandOffTime", ID: &iHandOffTime, Members: &mHandOffTime, Type: smithy.ShapeTypeStructure, Ext: &eWeeklySetting_HandOffTime})
-var s_WeeklySettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WeeklySettings, Members: &m_WeeklySettings, Type: smithy.ShapeTypeList, Ext: &e_WeeklySettings})
-var s_WeeklySettings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWeeklySetting, Members: &mWeeklySetting, Type: smithy.ShapeTypeStructure, Ext: &e_WeeklySettings_member})
-var sAcceptPageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptPageRequest, Members: &mAcceptPageRequest, Type: smithy.ShapeTypeStructure, Ext: &eAcceptPageRequest})
-var sAcceptPageRequest_PageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eAcceptPageRequest_PageId})
-var sAcceptPageRequest_ContactChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannelId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eAcceptPageRequest_ContactChannelId})
-var sAcceptPageRequest_AcceptType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptType", ID: &iAcceptType, Members: &mAcceptType, Type: smithy.ShapeTypeEnum, Ext: &eAcceptPageRequest_AcceptType})
-var sAcceptPageRequest_Note = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Note", ID: &i_ReceiptInfo, Type: smithy.ShapeTypeString, Ext: &eAcceptPageRequest_Note})
-var sAcceptPageRequest_AcceptCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptCode", ID: &i_AcceptCode, Type: smithy.ShapeTypeString, Ext: &eAcceptPageRequest_AcceptCode})
-var sAcceptPageRequest_AcceptCodeValidation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AcceptCodeValidation", ID: &iAcceptCodeValidation, Members: &mAcceptCodeValidation, Type: smithy.ShapeTypeEnum, Ext: &eAcceptPageRequest_AcceptCodeValidation})
-var sAcceptPageResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptPageResult, Type: smithy.ShapeTypeStructure, Ext: &eAcceptPageResult})
-var sActivateContactChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateContactChannelRequest, Members: &mActivateContactChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eActivateContactChannelRequest})
-var sActivateContactChannelRequest_ContactChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannelId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eActivateContactChannelRequest_ContactChannelId})
-var sActivateContactChannelRequest_ActivationCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationCode", ID: &i_ActivationCode, Type: smithy.ShapeTypeString, Ext: &eActivateContactChannelRequest_ActivationCode})
-var sActivateContactChannelResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateContactChannelResult, Type: smithy.ShapeTypeStructure, Ext: &eActivateContactChannelResult})
-var sCreateContactChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateContactChannelRequest, Members: &mCreateContactChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateContactChannelRequest})
-var sCreateContactChannelRequest_ContactId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eCreateContactChannelRequest_ContactId})
-var sCreateContactChannelRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eCreateContactChannelRequest_Name})
-var sCreateContactChannelRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eCreateContactChannelRequest_Type})
-var sCreateContactChannelRequest_DeliveryAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryAddress", ID: &iContactChannelAddress, Members: &mContactChannelAddress, Type: smithy.ShapeTypeStructure, Ext: &eCreateContactChannelRequest_DeliveryAddress})
-var sCreateContactChannelRequest_DeferActivation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeferActivation", ID: &i_DeferActivation, Type: smithy.ShapeTypeBoolean, Ext: &eCreateContactChannelRequest_DeferActivation})
-var sCreateContactChannelRequest_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdempotencyToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateContactChannelRequest_IdempotencyToken})
-var sCreateContactChannelResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateContactChannelResult, Members: &mCreateContactChannelResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateContactChannelResult})
-var sCreateContactChannelResult_ContactChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannelArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eCreateContactChannelResult_ContactChannelArn})
-var sCreateContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateContactRequest, Members: &mCreateContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateContactRequest})
-var sCreateContactRequest_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_ContactAlias, Type: smithy.ShapeTypeString, Ext: &eCreateContactRequest_Alias})
-var sCreateContactRequest_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_ContactName, Type: smithy.ShapeTypeString, Ext: &eCreateContactRequest_DisplayName})
-var sCreateContactRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iContactType, Members: &mContactType, Type: smithy.ShapeTypeEnum, Ext: &eCreateContactRequest_Type})
-var sCreateContactRequest_Plan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Plan", ID: &iPlan, Members: &mPlan, Type: smithy.ShapeTypeStructure, Ext: &eCreateContactRequest_Plan})
-var sCreateContactRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eCreateContactRequest_Tags})
-var sCreateContactRequest_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdempotencyToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateContactRequest_IdempotencyToken})
-var sCreateContactResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateContactResult, Members: &mCreateContactResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateContactResult})
-var sCreateContactResult_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eCreateContactResult_ContactArn})
-var sCreateRotationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRotationRequest, Members: &mCreateRotationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRotationRequest})
-var sCreateRotationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RotationName, Type: smithy.ShapeTypeString, Ext: &eCreateRotationRequest_Name})
-var sCreateRotationRequest_ContactIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactIds", ID: &i_RotationContactsArnList, Members: &m_RotationContactsArnList, Type: smithy.ShapeTypeList, Ext: &eCreateRotationRequest_ContactIds})
-var sCreateRotationRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRotationRequest_StartTime})
-var sCreateRotationRequest_TimeZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZoneId", ID: &i_TimeZoneId, Type: smithy.ShapeTypeString, Ext: &eCreateRotationRequest_TimeZoneId})
-var sCreateRotationRequest_Recurrence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recurrence", ID: &iRecurrenceSettings, Members: &mRecurrenceSettings, Type: smithy.ShapeTypeStructure, Ext: &eCreateRotationRequest_Recurrence})
-var sCreateRotationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eCreateRotationRequest_Tags})
-var sCreateRotationRequest_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdempotencyToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateRotationRequest_IdempotencyToken})
-var sCreateRotationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRotationResult, Members: &mCreateRotationResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateRotationResult})
-var sCreateRotationResult_RotationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eCreateRotationResult_RotationArn})
-var sCreateRotationOverrideRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRotationOverrideRequest, Members: &mCreateRotationOverrideRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRotationOverrideRequest})
-var sCreateRotationOverrideRequest_RotationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eCreateRotationOverrideRequest_RotationId})
-var sCreateRotationOverrideRequest_NewContactIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewContactIds", ID: &i_RotationOverrideContactsArnList, Members: &m_RotationOverrideContactsArnList, Type: smithy.ShapeTypeList, Ext: &eCreateRotationOverrideRequest_NewContactIds})
-var sCreateRotationOverrideRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRotationOverrideRequest_StartTime})
-var sCreateRotationOverrideRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRotationOverrideRequest_EndTime})
-var sCreateRotationOverrideRequest_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdempotencyToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eCreateRotationOverrideRequest_IdempotencyToken})
-var sCreateRotationOverrideResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRotationOverrideResult, Members: &mCreateRotationOverrideResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateRotationOverrideResult})
-var sCreateRotationOverrideResult_RotationOverrideId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationOverrideId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eCreateRotationOverrideResult_RotationOverrideId})
-var sDeactivateContactChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivateContactChannelRequest, Members: &mDeactivateContactChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeactivateContactChannelRequest})
-var sDeactivateContactChannelRequest_ContactChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannelId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eDeactivateContactChannelRequest_ContactChannelId})
-var sDeactivateContactChannelResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivateContactChannelResult, Type: smithy.ShapeTypeStructure, Ext: &eDeactivateContactChannelResult})
-var sDeleteContactChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteContactChannelRequest, Members: &mDeleteContactChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteContactChannelRequest})
-var sDeleteContactChannelRequest_ContactChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannelId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eDeleteContactChannelRequest_ContactChannelId})
-var sDeleteContactChannelResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteContactChannelResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteContactChannelResult})
-var sDeleteContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteContactRequest, Members: &mDeleteContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteContactRequest})
-var sDeleteContactRequest_ContactId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eDeleteContactRequest_ContactId})
-var sDeleteContactResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteContactResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteContactResult})
-var sDeleteRotationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRotationRequest, Members: &mDeleteRotationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRotationRequest})
-var sDeleteRotationRequest_RotationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eDeleteRotationRequest_RotationId})
-var sDeleteRotationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRotationResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRotationResult})
-var sDeleteRotationOverrideRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRotationOverrideRequest, Members: &mDeleteRotationOverrideRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRotationOverrideRequest})
-var sDeleteRotationOverrideRequest_RotationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eDeleteRotationOverrideRequest_RotationId})
-var sDeleteRotationOverrideRequest_RotationOverrideId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationOverrideId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eDeleteRotationOverrideRequest_RotationOverrideId})
-var sDeleteRotationOverrideResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRotationOverrideResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRotationOverrideResult})
-var sDescribeEngagementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEngagementRequest, Members: &mDescribeEngagementRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEngagementRequest})
-var sDescribeEngagementRequest_EngagementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngagementId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eDescribeEngagementRequest_EngagementId})
-var sDescribeEngagementResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEngagementResult, Members: &mDescribeEngagementResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEngagementResult})
-var sDescribeEngagementResult_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eDescribeEngagementResult_ContactArn})
-var sDescribeEngagementResult_EngagementArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngagementArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eDescribeEngagementResult_EngagementArn})
-var sDescribeEngagementResult_Sender = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sender", ID: &i_Sender, Type: smithy.ShapeTypeString, Ext: &eDescribeEngagementResult_Sender})
-var sDescribeEngagementResult_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &i_Subject, Type: smithy.ShapeTypeString, Ext: &eDescribeEngagementResult_Subject})
-var sDescribeEngagementResult_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_Content, Type: smithy.ShapeTypeString, Ext: &eDescribeEngagementResult_Content})
-var sDescribeEngagementResult_PublicSubject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicSubject", ID: &i_PublicSubject, Type: smithy.ShapeTypeString, Ext: &eDescribeEngagementResult_PublicSubject})
-var sDescribeEngagementResult_PublicContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicContent", ID: &i_PublicContent, Type: smithy.ShapeTypeString, Ext: &eDescribeEngagementResult_PublicContent})
-var sDescribeEngagementResult_IncidentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncidentId", ID: &i_IncidentId, Type: smithy.ShapeTypeString, Ext: &eDescribeEngagementResult_IncidentId})
-var sDescribeEngagementResult_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeEngagementResult_StartTime})
-var sDescribeEngagementResult_StopTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StopTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeEngagementResult_StopTime})
-var sDescribePageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePageRequest, Members: &mDescribePageRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribePageRequest})
-var sDescribePageRequest_PageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eDescribePageRequest_PageId})
-var sDescribePageResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePageResult, Members: &mDescribePageResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribePageResult})
-var sDescribePageResult_PageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eDescribePageResult_PageArn})
-var sDescribePageResult_EngagementArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngagementArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eDescribePageResult_EngagementArn})
-var sDescribePageResult_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eDescribePageResult_ContactArn})
-var sDescribePageResult_Sender = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sender", ID: &i_Sender, Type: smithy.ShapeTypeString, Ext: &eDescribePageResult_Sender})
-var sDescribePageResult_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &i_Subject, Type: smithy.ShapeTypeString, Ext: &eDescribePageResult_Subject})
-var sDescribePageResult_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_Content, Type: smithy.ShapeTypeString, Ext: &eDescribePageResult_Content})
-var sDescribePageResult_PublicSubject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicSubject", ID: &i_PublicSubject, Type: smithy.ShapeTypeString, Ext: &eDescribePageResult_PublicSubject})
-var sDescribePageResult_PublicContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicContent", ID: &i_PublicContent, Type: smithy.ShapeTypeString, Ext: &eDescribePageResult_PublicContent})
-var sDescribePageResult_IncidentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncidentId", ID: &i_IncidentId, Type: smithy.ShapeTypeString, Ext: &eDescribePageResult_IncidentId})
-var sDescribePageResult_SentTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SentTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribePageResult_SentTime})
-var sDescribePageResult_ReadTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribePageResult_ReadTime})
-var sDescribePageResult_DeliveryTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribePageResult_DeliveryTime})
-var sGetContactChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactChannelRequest, Members: &mGetContactChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetContactChannelRequest})
-var sGetContactChannelRequest_ContactChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannelId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eGetContactChannelRequest_ContactChannelId})
-var sGetContactChannelResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactChannelResult, Members: &mGetContactChannelResult, Type: smithy.ShapeTypeStructure, Ext: &eGetContactChannelResult})
-var sGetContactChannelResult_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eGetContactChannelResult_ContactArn})
-var sGetContactChannelResult_ContactChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannelArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eGetContactChannelResult_ContactChannelArn})
-var sGetContactChannelResult_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eGetContactChannelResult_Name})
-var sGetContactChannelResult_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eGetContactChannelResult_Type})
-var sGetContactChannelResult_DeliveryAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryAddress", ID: &iContactChannelAddress, Members: &mContactChannelAddress, Type: smithy.ShapeTypeStructure, Ext: &eGetContactChannelResult_DeliveryAddress})
-var sGetContactChannelResult_ActivationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationStatus", ID: &iActivationStatus, Members: &mActivationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetContactChannelResult_ActivationStatus})
-var sGetContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactRequest, Members: &mGetContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetContactRequest})
-var sGetContactRequest_ContactId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eGetContactRequest_ContactId})
-var sGetContactResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactResult, Members: &mGetContactResult, Type: smithy.ShapeTypeStructure, Ext: &eGetContactResult})
-var sGetContactResult_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eGetContactResult_ContactArn})
-var sGetContactResult_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_ContactAlias, Type: smithy.ShapeTypeString, Ext: &eGetContactResult_Alias})
-var sGetContactResult_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_ContactName, Type: smithy.ShapeTypeString, Ext: &eGetContactResult_DisplayName})
-var sGetContactResult_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iContactType, Members: &mContactType, Type: smithy.ShapeTypeEnum, Ext: &eGetContactResult_Type})
-var sGetContactResult_Plan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Plan", ID: &iPlan, Members: &mPlan, Type: smithy.ShapeTypeStructure, Ext: &eGetContactResult_Plan})
-var sGetContactPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactPolicyRequest, Members: &mGetContactPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetContactPolicyRequest})
-var sGetContactPolicyRequest_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eGetContactPolicyRequest_ContactArn})
-var sGetContactPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContactPolicyResult, Members: &mGetContactPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &eGetContactPolicyResult})
-var sGetContactPolicyResult_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eGetContactPolicyResult_ContactArn})
-var sGetContactPolicyResult_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_Policy, Type: smithy.ShapeTypeString, Ext: &eGetContactPolicyResult_Policy})
-var sGetRotationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRotationRequest, Members: &mGetRotationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRotationRequest})
-var sGetRotationRequest_RotationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eGetRotationRequest_RotationId})
-var sGetRotationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRotationResult, Members: &mGetRotationResult, Type: smithy.ShapeTypeStructure, Ext: &eGetRotationResult})
-var sGetRotationResult_RotationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eGetRotationResult_RotationArn})
-var sGetRotationResult_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RotationName, Type: smithy.ShapeTypeString, Ext: &eGetRotationResult_Name})
-var sGetRotationResult_ContactIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactIds", ID: &i_RotationContactsArnList, Members: &m_RotationContactsArnList, Type: smithy.ShapeTypeList, Ext: &eGetRotationResult_ContactIds})
-var sGetRotationResult_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRotationResult_StartTime})
-var sGetRotationResult_TimeZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZoneId", ID: &i_TimeZoneId, Type: smithy.ShapeTypeString, Ext: &eGetRotationResult_TimeZoneId})
-var sGetRotationResult_Recurrence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recurrence", ID: &iRecurrenceSettings, Members: &mRecurrenceSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetRotationResult_Recurrence})
-var sGetRotationOverrideRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRotationOverrideRequest, Members: &mGetRotationOverrideRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRotationOverrideRequest})
-var sGetRotationOverrideRequest_RotationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eGetRotationOverrideRequest_RotationId})
-var sGetRotationOverrideRequest_RotationOverrideId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationOverrideId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eGetRotationOverrideRequest_RotationOverrideId})
-var sGetRotationOverrideResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRotationOverrideResult, Members: &mGetRotationOverrideResult, Type: smithy.ShapeTypeStructure, Ext: &eGetRotationOverrideResult})
-var sGetRotationOverrideResult_RotationOverrideId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationOverrideId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eGetRotationOverrideResult_RotationOverrideId})
-var sGetRotationOverrideResult_RotationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eGetRotationOverrideResult_RotationArn})
-var sGetRotationOverrideResult_NewContactIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewContactIds", ID: &i_SsmContactsArnList, Members: &m_SsmContactsArnList, Type: smithy.ShapeTypeList, Ext: &eGetRotationOverrideResult_NewContactIds})
-var sGetRotationOverrideResult_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRotationOverrideResult_StartTime})
-var sGetRotationOverrideResult_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRotationOverrideResult_EndTime})
-var sGetRotationOverrideResult_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRotationOverrideResult_CreateTime})
-var sListContactChannelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListContactChannelsRequest, Members: &mListContactChannelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListContactChannelsRequest})
-var sListContactChannelsRequest_ContactId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eListContactChannelsRequest_ContactId})
-var sListContactChannelsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListContactChannelsRequest_NextToken})
-var sListContactChannelsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListContactChannelsRequest_MaxResults})
-var sListContactChannelsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListContactChannelsResult, Members: &mListContactChannelsResult, Type: smithy.ShapeTypeStructure, Ext: &eListContactChannelsResult})
-var sListContactChannelsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListContactChannelsResult_NextToken})
-var sListContactChannelsResult_ContactChannels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannels", ID: &i_ContactChannelList, Members: &m_ContactChannelList, Type: smithy.ShapeTypeList, Ext: &eListContactChannelsResult_ContactChannels})
-var sListContactsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListContactsRequest, Members: &mListContactsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListContactsRequest})
-var sListContactsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListContactsRequest_NextToken})
-var sListContactsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListContactsRequest_MaxResults})
-var sListContactsRequest_AliasPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AliasPrefix", ID: &i_ContactAlias, Type: smithy.ShapeTypeString, Ext: &eListContactsRequest_AliasPrefix})
-var sListContactsRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iContactType, Members: &mContactType, Type: smithy.ShapeTypeEnum, Ext: &eListContactsRequest_Type})
-var sListContactsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListContactsResult, Members: &mListContactsResult, Type: smithy.ShapeTypeStructure, Ext: &eListContactsResult})
-var sListContactsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListContactsResult_NextToken})
-var sListContactsResult_Contacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Contacts", ID: &i_ContactsList, Members: &m_ContactsList, Type: smithy.ShapeTypeList, Ext: &eListContactsResult_Contacts})
-var sListEngagementsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEngagementsRequest, Members: &mListEngagementsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEngagementsRequest})
-var sListEngagementsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListEngagementsRequest_NextToken})
-var sListEngagementsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListEngagementsRequest_MaxResults})
-var sListEngagementsRequest_IncidentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncidentId", ID: &i_IncidentId, Type: smithy.ShapeTypeString, Ext: &eListEngagementsRequest_IncidentId})
-var sListEngagementsRequest_TimeRangeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeRangeValue", ID: &iTimeRange, Members: &mTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eListEngagementsRequest_TimeRangeValue})
-var sListEngagementsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEngagementsResult, Members: &mListEngagementsResult, Type: smithy.ShapeTypeStructure, Ext: &eListEngagementsResult})
-var sListEngagementsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListEngagementsResult_NextToken})
-var sListEngagementsResult_Engagements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Engagements", ID: &i_EngagementsList, Members: &m_EngagementsList, Type: smithy.ShapeTypeList, Ext: &eListEngagementsResult_Engagements})
-var sListPageReceiptsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPageReceiptsRequest, Members: &mListPageReceiptsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPageReceiptsRequest})
-var sListPageReceiptsRequest_PageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eListPageReceiptsRequest_PageId})
-var sListPageReceiptsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPageReceiptsRequest_NextToken})
-var sListPageReceiptsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPageReceiptsRequest_MaxResults})
-var sListPageReceiptsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPageReceiptsResult, Members: &mListPageReceiptsResult, Type: smithy.ShapeTypeStructure, Ext: &eListPageReceiptsResult})
-var sListPageReceiptsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPageReceiptsResult_NextToken})
-var sListPageReceiptsResult_Receipts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Receipts", ID: &i_ReceiptsList, Members: &m_ReceiptsList, Type: smithy.ShapeTypeList, Ext: &eListPageReceiptsResult_Receipts})
-var sListPageResolutionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPageResolutionsRequest, Members: &mListPageResolutionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPageResolutionsRequest})
-var sListPageResolutionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPageResolutionsRequest_NextToken})
-var sListPageResolutionsRequest_PageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eListPageResolutionsRequest_PageId})
-var sListPageResolutionsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPageResolutionsResult, Members: &mListPageResolutionsResult, Type: smithy.ShapeTypeStructure, Ext: &eListPageResolutionsResult})
-var sListPageResolutionsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPageResolutionsResult_NextToken})
-var sListPageResolutionsResult_PageResolutions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageResolutions", ID: &i_ResolutionList, Members: &m_ResolutionList, Type: smithy.ShapeTypeList, Ext: &eListPageResolutionsResult_PageResolutions})
-var sListPagesByContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPagesByContactRequest, Members: &mListPagesByContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPagesByContactRequest})
-var sListPagesByContactRequest_ContactId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eListPagesByContactRequest_ContactId})
-var sListPagesByContactRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPagesByContactRequest_NextToken})
-var sListPagesByContactRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPagesByContactRequest_MaxResults})
-var sListPagesByContactResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPagesByContactResult, Members: &mListPagesByContactResult, Type: smithy.ShapeTypeStructure, Ext: &eListPagesByContactResult})
-var sListPagesByContactResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPagesByContactResult_NextToken})
-var sListPagesByContactResult_Pages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pages", ID: &i_PagesList, Members: &m_PagesList, Type: smithy.ShapeTypeList, Ext: &eListPagesByContactResult_Pages})
-var sListPagesByEngagementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPagesByEngagementRequest, Members: &mListPagesByEngagementRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPagesByEngagementRequest})
-var sListPagesByEngagementRequest_EngagementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngagementId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eListPagesByEngagementRequest_EngagementId})
-var sListPagesByEngagementRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPagesByEngagementRequest_NextToken})
-var sListPagesByEngagementRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPagesByEngagementRequest_MaxResults})
-var sListPagesByEngagementResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPagesByEngagementResult, Members: &mListPagesByEngagementResult, Type: smithy.ShapeTypeStructure, Ext: &eListPagesByEngagementResult})
-var sListPagesByEngagementResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPagesByEngagementResult_NextToken})
-var sListPagesByEngagementResult_Pages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pages", ID: &i_PagesList, Members: &m_PagesList, Type: smithy.ShapeTypeList, Ext: &eListPagesByEngagementResult_Pages})
-var sListPreviewRotationShiftsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPreviewRotationShiftsRequest, Members: &mListPreviewRotationShiftsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPreviewRotationShiftsRequest})
-var sListPreviewRotationShiftsRequest_RotationStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationStartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eListPreviewRotationShiftsRequest_RotationStartTime})
-var sListPreviewRotationShiftsRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eListPreviewRotationShiftsRequest_StartTime})
-var sListPreviewRotationShiftsRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eListPreviewRotationShiftsRequest_EndTime})
-var sListPreviewRotationShiftsRequest_Members = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Members", ID: &i_RotationPreviewMemberList, Members: &m_RotationPreviewMemberList, Type: smithy.ShapeTypeList, Ext: &eListPreviewRotationShiftsRequest_Members})
-var sListPreviewRotationShiftsRequest_TimeZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZoneId", ID: &i_TimeZoneId, Type: smithy.ShapeTypeString, Ext: &eListPreviewRotationShiftsRequest_TimeZoneId})
-var sListPreviewRotationShiftsRequest_Recurrence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recurrence", ID: &iRecurrenceSettings, Members: &mRecurrenceSettings, Type: smithy.ShapeTypeStructure, Ext: &eListPreviewRotationShiftsRequest_Recurrence})
-var sListPreviewRotationShiftsRequest_Overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Overrides", ID: &i_OverrideList, Members: &m_OverrideList, Type: smithy.ShapeTypeList, Ext: &eListPreviewRotationShiftsRequest_Overrides})
-var sListPreviewRotationShiftsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPreviewRotationShiftsRequest_NextToken})
-var sListPreviewRotationShiftsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPreviewRotationShiftsRequest_MaxResults})
-var sListPreviewRotationShiftsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPreviewRotationShiftsResult, Members: &mListPreviewRotationShiftsResult, Type: smithy.ShapeTypeStructure, Ext: &eListPreviewRotationShiftsResult})
-var sListPreviewRotationShiftsResult_RotationShifts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationShifts", ID: &i_RotationShifts, Members: &m_RotationShifts, Type: smithy.ShapeTypeList, Ext: &eListPreviewRotationShiftsResult_RotationShifts})
-var sListPreviewRotationShiftsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPreviewRotationShiftsResult_NextToken})
-var sListRotationOverridesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRotationOverridesRequest, Members: &mListRotationOverridesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRotationOverridesRequest})
-var sListRotationOverridesRequest_RotationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eListRotationOverridesRequest_RotationId})
-var sListRotationOverridesRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eListRotationOverridesRequest_StartTime})
-var sListRotationOverridesRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eListRotationOverridesRequest_EndTime})
-var sListRotationOverridesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRotationOverridesRequest_NextToken})
-var sListRotationOverridesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRotationOverridesRequest_MaxResults})
-var sListRotationOverridesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRotationOverridesResult, Members: &mListRotationOverridesResult, Type: smithy.ShapeTypeStructure, Ext: &eListRotationOverridesResult})
-var sListRotationOverridesResult_RotationOverrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationOverrides", ID: &i_RotationOverrides, Members: &m_RotationOverrides, Type: smithy.ShapeTypeList, Ext: &eListRotationOverridesResult_RotationOverrides})
-var sListRotationOverridesResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRotationOverridesResult_NextToken})
-var sListRotationShiftsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRotationShiftsRequest, Members: &mListRotationShiftsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRotationShiftsRequest})
-var sListRotationShiftsRequest_RotationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eListRotationShiftsRequest_RotationId})
-var sListRotationShiftsRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eListRotationShiftsRequest_StartTime})
-var sListRotationShiftsRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eListRotationShiftsRequest_EndTime})
-var sListRotationShiftsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRotationShiftsRequest_NextToken})
-var sListRotationShiftsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRotationShiftsRequest_MaxResults})
-var sListRotationShiftsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRotationShiftsResult, Members: &mListRotationShiftsResult, Type: smithy.ShapeTypeStructure, Ext: &eListRotationShiftsResult})
-var sListRotationShiftsResult_RotationShifts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationShifts", ID: &i_RotationShifts, Members: &m_RotationShifts, Type: smithy.ShapeTypeList, Ext: &eListRotationShiftsResult_RotationShifts})
-var sListRotationShiftsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRotationShiftsResult_NextToken})
-var sListRotationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRotationsRequest, Members: &mListRotationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRotationsRequest})
-var sListRotationsRequest_RotationNamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationNamePrefix", ID: &i_RotationName, Type: smithy.ShapeTypeString, Ext: &eListRotationsRequest_RotationNamePrefix})
-var sListRotationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRotationsRequest_NextToken})
-var sListRotationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRotationsRequest_MaxResults})
-var sListRotationsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRotationsResult, Members: &mListRotationsResult, Type: smithy.ShapeTypeStructure, Ext: &eListRotationsResult})
-var sListRotationsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRotationsResult_NextToken})
-var sListRotationsResult_Rotations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rotations", ID: &i_Rotations, Members: &m_Rotations, Type: smithy.ShapeTypeList, Ext: &eListRotationsResult_Rotations})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceARN})
-var sListTagsForResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResult, Members: &mListTagsForResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResult})
-var sListTagsForResourceResult_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResult_Tags})
-var sPutContactPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutContactPolicyRequest, Members: &mPutContactPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutContactPolicyRequest})
-var sPutContactPolicyRequest_ContactArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &ePutContactPolicyRequest_ContactArn})
-var sPutContactPolicyRequest_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_Policy, Type: smithy.ShapeTypeString, Ext: &ePutContactPolicyRequest_Policy})
-var sPutContactPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutContactPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &ePutContactPolicyResult})
-var sSendActivationCodeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendActivationCodeRequest, Members: &mSendActivationCodeRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendActivationCodeRequest})
-var sSendActivationCodeRequest_ContactChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannelId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eSendActivationCodeRequest_ContactChannelId})
-var sSendActivationCodeResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendActivationCodeResult, Type: smithy.ShapeTypeStructure, Ext: &eSendActivationCodeResult})
-var sStartEngagementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartEngagementRequest, Members: &mStartEngagementRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartEngagementRequest})
-var sStartEngagementRequest_ContactId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eStartEngagementRequest_ContactId})
-var sStartEngagementRequest_Sender = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sender", ID: &i_Sender, Type: smithy.ShapeTypeString, Ext: &eStartEngagementRequest_Sender})
-var sStartEngagementRequest_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &i_Subject, Type: smithy.ShapeTypeString, Ext: &eStartEngagementRequest_Subject})
-var sStartEngagementRequest_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_Content, Type: smithy.ShapeTypeString, Ext: &eStartEngagementRequest_Content})
-var sStartEngagementRequest_PublicSubject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicSubject", ID: &i_PublicSubject, Type: smithy.ShapeTypeString, Ext: &eStartEngagementRequest_PublicSubject})
-var sStartEngagementRequest_PublicContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicContent", ID: &i_PublicContent, Type: smithy.ShapeTypeString, Ext: &eStartEngagementRequest_PublicContent})
-var sStartEngagementRequest_IncidentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncidentId", ID: &i_IncidentId, Type: smithy.ShapeTypeString, Ext: &eStartEngagementRequest_IncidentId})
-var sStartEngagementRequest_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdempotencyToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eStartEngagementRequest_IdempotencyToken})
-var sStartEngagementResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartEngagementResult, Members: &mStartEngagementResult, Type: smithy.ShapeTypeStructure, Ext: &eStartEngagementResult})
-var sStartEngagementResult_EngagementArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngagementArn", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eStartEngagementResult_EngagementArn})
-var sStopEngagementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopEngagementRequest, Members: &mStopEngagementRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopEngagementRequest})
-var sStopEngagementRequest_EngagementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EngagementId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eStopEngagementRequest_EngagementId})
-var sStopEngagementRequest_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &i_StopReason, Type: smithy.ShapeTypeString, Ext: &eStopEngagementRequest_Reason})
-var sStopEngagementResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopEngagementResult, Type: smithy.ShapeTypeStructure, Ext: &eStopEngagementResult})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceARN})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagsList, Members: &m_TagsList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResult})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceARN})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResult})
-var sUpdateContactChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateContactChannelRequest, Members: &mUpdateContactChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateContactChannelRequest})
-var sUpdateContactChannelRequest_ContactChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactChannelId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eUpdateContactChannelRequest_ContactChannelId})
-var sUpdateContactChannelRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eUpdateContactChannelRequest_Name})
-var sUpdateContactChannelRequest_DeliveryAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryAddress", ID: &iContactChannelAddress, Members: &mContactChannelAddress, Type: smithy.ShapeTypeStructure, Ext: &eUpdateContactChannelRequest_DeliveryAddress})
-var sUpdateContactChannelResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateContactChannelResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateContactChannelResult})
-var sUpdateContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateContactRequest, Members: &mUpdateContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateContactRequest})
-var sUpdateContactRequest_ContactId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eUpdateContactRequest_ContactId})
-var sUpdateContactRequest_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_ContactName, Type: smithy.ShapeTypeString, Ext: &eUpdateContactRequest_DisplayName})
-var sUpdateContactRequest_Plan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Plan", ID: &iPlan, Members: &mPlan, Type: smithy.ShapeTypeStructure, Ext: &eUpdateContactRequest_Plan})
-var sUpdateContactResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateContactResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateContactResult})
-var sUpdateRotationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRotationRequest, Members: &mUpdateRotationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRotationRequest})
-var sUpdateRotationRequest_RotationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationId", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRotationRequest_RotationId})
-var sUpdateRotationRequest_ContactIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactIds", ID: &i_RotationContactsArnList, Members: &m_RotationContactsArnList, Type: smithy.ShapeTypeList, Ext: &eUpdateRotationRequest_ContactIds})
-var sUpdateRotationRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateRotationRequest_StartTime})
-var sUpdateRotationRequest_TimeZoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeZoneId", ID: &i_TimeZoneId, Type: smithy.ShapeTypeString, Ext: &eUpdateRotationRequest_TimeZoneId})
-var sUpdateRotationRequest_Recurrence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recurrence", ID: &iRecurrenceSettings, Members: &mRecurrenceSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRotationRequest_Recurrence})
-var sUpdateRotationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRotationResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRotationResult})
-
-var AcceptPage = &sAcceptPage
-
-var ActivateContactChannel = &sActivateContactChannel
-
-var CreateContact = &sCreateContact
-
-var CreateContactChannel = &sCreateContactChannel
-
-var CreateRotation = &sCreateRotation
-
-var CreateRotationOverride = &sCreateRotationOverride
-
-var DeactivateContactChannel = &sDeactivateContactChannel
-
-var DeleteContact = &sDeleteContact
-
-var DeleteContactChannel = &sDeleteContactChannel
-
-var DeleteRotation = &sDeleteRotation
-
-var DeleteRotationOverride = &sDeleteRotationOverride
-
-var DescribeEngagement = &sDescribeEngagement
-
-var DescribePage = &sDescribePage
-
-var GetContact = &sGetContact
-
-var GetContactChannel = &sGetContactChannel
-
-var GetContactPolicy = &sGetContactPolicy
-
-var GetRotation = &sGetRotation
-
-var GetRotationOverride = &sGetRotationOverride
-
-var ListContactChannels = &sListContactChannels
-
-var ListContacts = &sListContacts
-
-var ListEngagements = &sListEngagements
-
-var ListPageReceipts = &sListPageReceipts
-
-var ListPageResolutions = &sListPageResolutions
-
-var ListPagesByContact = &sListPagesByContact
-
-var ListPagesByEngagement = &sListPagesByEngagement
-
-var ListPreviewRotationShifts = &sListPreviewRotationShifts
-
-var ListRotationOverrides = &sListRotationOverrides
-
-var ListRotations = &sListRotations
-
-var ListRotationShifts = &sListRotationShifts
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutContactPolicy = &sPutContactPolicy
-
-var SendActivationCode = &sSendActivationCode
-
-var StartEngagement = &sStartEngagement
-
-var StopEngagement = &sStopEngagement
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateContact = &sUpdateContact
-
-var UpdateContactChannel = &sUpdateContactChannel
-
-var UpdateRotation = &sUpdateRotation
-
-var _SSMContacts = &s_SSMContacts
-
-var _AcceptCode = &s_AcceptCode
-
-var AcceptCodeValidation = &sAcceptCodeValidation
-var AcceptCodeValidation_IGNORE = &sAcceptCodeValidation_IGNORE
-var AcceptCodeValidation_ENFORCE = &sAcceptCodeValidation_ENFORCE
-
-var AcceptType = &sAcceptType
-var AcceptType_DELIVERED = &sAcceptType_DELIVERED
-var AcceptType_READ = &sAcceptType_READ
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _ActivationCode = &s_ActivationCode
-
-var ActivationStatus = &sActivationStatus
-var ActivationStatus_ACTIVATED = &sActivationStatus_ACTIVATED
-var ActivationStatus_NOT_ACTIVATED = &sActivationStatus_NOT_ACTIVATED
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var _ChannelName = &s_ChannelName
-
-var ChannelTargetInfo = &sChannelTargetInfo
-var ChannelTargetInfo_ContactChannelId = &sChannelTargetInfo_ContactChannelId
-var ChannelTargetInfo_RetryIntervalInMinutes = &sChannelTargetInfo_RetryIntervalInMinutes
-
-var ChannelType = &sChannelType
-var ChannelType_SMS = &sChannelType_SMS
-var ChannelType_VOICE = &sChannelType_VOICE
-var ChannelType_EMAIL = &sChannelType_EMAIL
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-var ConflictException_ResourceId = &sConflictException_ResourceId
-var ConflictException_ResourceType = &sConflictException_ResourceType
-var ConflictException_DependentEntities = &sConflictException_DependentEntities
-
-var Contact = &sContact
-var Contact_ContactArn = &sContact_ContactArn
-var Contact_Alias = &sContact_Alias
-var Contact_DisplayName = &sContact_DisplayName
-var Contact_Type = &sContact_Type
-
-var _ContactAlias = &s_ContactAlias
-
-var ContactChannel = &sContactChannel
-var ContactChannel_ContactChannelArn = &sContactChannel_ContactChannelArn
-var ContactChannel_ContactArn = &sContactChannel_ContactArn
-var ContactChannel_Name = &sContactChannel_Name
-var ContactChannel_Type = &sContactChannel_Type
-var ContactChannel_DeliveryAddress = &sContactChannel_DeliveryAddress
-var ContactChannel_ActivationStatus = &sContactChannel_ActivationStatus
-
-var ContactChannelAddress = &sContactChannelAddress
-var ContactChannelAddress_SimpleAddress = &sContactChannelAddress_SimpleAddress
-
-var _ContactChannelList = &s_ContactChannelList
-var _ContactChannelList_member = &s_ContactChannelList_member
-
-var _ContactName = &s_ContactName
-
-var _ContactsList = &s_ContactsList
-var _ContactsList_member = &s_ContactsList_member
-
-var ContactTargetInfo = &sContactTargetInfo
-var ContactTargetInfo_ContactId = &sContactTargetInfo_ContactId
-var ContactTargetInfo_IsEssential = &sContactTargetInfo_IsEssential
-
-var ContactType = &sContactType
-var ContactType_PERSONAL = &sContactType_PERSONAL
-var ContactType_ESCALATION = &sContactType_ESCALATION
-var ContactType_ONCALL_SCHEDULE = &sContactType_ONCALL_SCHEDULE
-
-var _Content = &s_Content
-
-var CoverageTime = &sCoverageTime
-var CoverageTime_Start = &sCoverageTime_Start
-var CoverageTime_End = &sCoverageTime_End
-
-var _CoverageTimes = &s_CoverageTimes
-var _CoverageTimes_member = &s_CoverageTimes_member
-
-var _DailySettings = &s_DailySettings
-var _DailySettings_member = &s_DailySettings_member
-
-var DataEncryptionException = &sDataEncryptionException
-var DataEncryptionException_Message = &sDataEncryptionException_Message
-
-var _DateTime = &s_DateTime
-
-var _DayOfMonth = &s_DayOfMonth
-
-var DayOfWeek = &sDayOfWeek
-var DayOfWeek_MON = &sDayOfWeek_MON
-var DayOfWeek_TUE = &sDayOfWeek_TUE
-var DayOfWeek_WED = &sDayOfWeek_WED
-var DayOfWeek_THU = &sDayOfWeek_THU
-var DayOfWeek_FRI = &sDayOfWeek_FRI
-var DayOfWeek_SAT = &sDayOfWeek_SAT
-var DayOfWeek_SUN = &sDayOfWeek_SUN
-
-var _DeferActivation = &s_DeferActivation
-
-var DependentEntity = &sDependentEntity
-var DependentEntity_RelationType = &sDependentEntity_RelationType
-var DependentEntity_DependentResourceIds = &sDependentEntity_DependentResourceIds
-
-var _DependentEntityList = &s_DependentEntityList
-var _DependentEntityList_member = &s_DependentEntityList_member
-
-var Engagement = &sEngagement
-var Engagement_EngagementArn = &sEngagement_EngagementArn
-var Engagement_ContactArn = &sEngagement_ContactArn
-var Engagement_Sender = &sEngagement_Sender
-var Engagement_IncidentId = &sEngagement_IncidentId
-var Engagement_StartTime = &sEngagement_StartTime
-var Engagement_StopTime = &sEngagement_StopTime
-
-var _EngagementsList = &s_EngagementsList
-var _EngagementsList_member = &s_EngagementsList_member
-
-var HandOffTime = &sHandOffTime
-var HandOffTime_HourOfDay = &sHandOffTime_HourOfDay
-var HandOffTime_MinuteOfHour = &sHandOffTime_MinuteOfHour
-
-var _HourOfDay = &s_HourOfDay
-
-var _IdempotencyToken = &s_IdempotencyToken
-
-var _IncidentId = &s_IncidentId
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-var InternalServerException_RetryAfterSeconds = &sInternalServerException_RetryAfterSeconds
-
-var _IsEssential = &s_IsEssential
-
-var _MaxResults = &s_MaxResults
-
-var _Member = &s_Member
-
-var _MinuteOfHour = &s_MinuteOfHour
-
-var MonthlySetting = &sMonthlySetting
-var MonthlySetting_DayOfMonth = &sMonthlySetting_DayOfMonth
-var MonthlySetting_HandOffTime = &sMonthlySetting_HandOffTime
-
-var _MonthlySettings = &s_MonthlySettings
-var _MonthlySettings_member = &s_MonthlySettings_member
-
-var _NumberOfOnCalls = &s_NumberOfOnCalls
-
-var _OverrideList = &s_OverrideList
-var _OverrideList_member = &s_OverrideList_member
-
-var Page = &sPage
-var Page_PageArn = &sPage_PageArn
-var Page_EngagementArn = &sPage_EngagementArn
-var Page_ContactArn = &sPage_ContactArn
-var Page_Sender = &sPage_Sender
-var Page_IncidentId = &sPage_IncidentId
-var Page_SentTime = &sPage_SentTime
-var Page_DeliveryTime = &sPage_DeliveryTime
-var Page_ReadTime = &sPage_ReadTime
-
-var _PagesList = &s_PagesList
-var _PagesList_member = &s_PagesList_member
-
-var _PaginationToken = &s_PaginationToken
-
-var Plan = &sPlan
-var Plan_Stages = &sPlan_Stages
-var Plan_RotationIds = &sPlan_RotationIds
-
-var _Policy = &s_Policy
-
-var PreviewOverride = &sPreviewOverride
-var PreviewOverride_NewMembers = &sPreviewOverride_NewMembers
-var PreviewOverride_StartTime = &sPreviewOverride_StartTime
-var PreviewOverride_EndTime = &sPreviewOverride_EndTime
-
-var _PublicContent = &s_PublicContent
-
-var _PublicSubject = &s_PublicSubject
-
-var Receipt = &sReceipt
-var Receipt_ContactChannelArn = &sReceipt_ContactChannelArn
-var Receipt_ReceiptType = &sReceipt_ReceiptType
-var Receipt_ReceiptInfo = &sReceipt_ReceiptInfo
-var Receipt_ReceiptTime = &sReceipt_ReceiptTime
-
-var _ReceiptInfo = &s_ReceiptInfo
-
-var _ReceiptsList = &s_ReceiptsList
-var _ReceiptsList_member = &s_ReceiptsList_member
-
-var ReceiptType = &sReceiptType
-var ReceiptType_DELIVERED = &sReceiptType_DELIVERED
-var ReceiptType_ERROR = &sReceiptType_ERROR
-var ReceiptType_READ = &sReceiptType_READ
-var ReceiptType_SENT = &sReceiptType_SENT
-var ReceiptType_STOP = &sReceiptType_STOP
-
-var _RecurrenceMultiplier = &s_RecurrenceMultiplier
-
-var RecurrenceSettings = &sRecurrenceSettings
-var RecurrenceSettings_MonthlySettings = &sRecurrenceSettings_MonthlySettings
-var RecurrenceSettings_WeeklySettings = &sRecurrenceSettings_WeeklySettings
-var RecurrenceSettings_DailySettings = &sRecurrenceSettings_DailySettings
-var RecurrenceSettings_NumberOfOnCalls = &sRecurrenceSettings_NumberOfOnCalls
-var RecurrenceSettings_ShiftCoverages = &sRecurrenceSettings_ShiftCoverages
-var RecurrenceSettings_RecurrenceMultiplier = &sRecurrenceSettings_RecurrenceMultiplier
-
-var ResolutionContact = &sResolutionContact
-var ResolutionContact_ContactArn = &sResolutionContact_ContactArn
-var ResolutionContact_Type = &sResolutionContact_Type
-var ResolutionContact_StageIndex = &sResolutionContact_StageIndex
-
-var _ResolutionList = &s_ResolutionList
-var _ResolutionList_member = &s_ResolutionList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
-var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
-
-var _RetryAfterSeconds = &s_RetryAfterSeconds
-
-var _RetryIntervalInMinutes = &s_RetryIntervalInMinutes
-
-var Rotation = &sRotation
-var Rotation_RotationArn = &sRotation_RotationArn
-var Rotation_Name = &sRotation_Name
-var Rotation_ContactIds = &sRotation_ContactIds
-var Rotation_StartTime = &sRotation_StartTime
-var Rotation_TimeZoneId = &sRotation_TimeZoneId
-var Rotation_Recurrence = &sRotation_Recurrence
-
-var _RotationContactsArnList = &s_RotationContactsArnList
-var _RotationContactsArnList_member = &s_RotationContactsArnList_member
-
-var _RotationName = &s_RotationName
-
-var RotationOverride = &sRotationOverride
-var RotationOverride_RotationOverrideId = &sRotationOverride_RotationOverrideId
-var RotationOverride_NewContactIds = &sRotationOverride_NewContactIds
-var RotationOverride_StartTime = &sRotationOverride_StartTime
-var RotationOverride_EndTime = &sRotationOverride_EndTime
-var RotationOverride_CreateTime = &sRotationOverride_CreateTime
-
-var _RotationOverrideContactsArnList = &s_RotationOverrideContactsArnList
-var _RotationOverrideContactsArnList_member = &s_RotationOverrideContactsArnList_member
-
-var _RotationOverridePreviewMemberList = &s_RotationOverridePreviewMemberList
-var _RotationOverridePreviewMemberList_member = &s_RotationOverridePreviewMemberList_member
-
-var _RotationOverrides = &s_RotationOverrides
-var _RotationOverrides_member = &s_RotationOverrides_member
-
-var _RotationPreviewMemberList = &s_RotationPreviewMemberList
-var _RotationPreviewMemberList_member = &s_RotationPreviewMemberList_member
-
-var _Rotations = &s_Rotations
-var _Rotations_member = &s_Rotations_member
-
-var RotationShift = &sRotationShift
-var RotationShift_ContactIds = &sRotationShift_ContactIds
-var RotationShift_StartTime = &sRotationShift_StartTime
-var RotationShift_EndTime = &sRotationShift_EndTime
-var RotationShift_Type = &sRotationShift_Type
-var RotationShift_ShiftDetails = &sRotationShift_ShiftDetails
-
-var _RotationShifts = &s_RotationShifts
-var _RotationShifts_member = &s_RotationShifts_member
-
-var _Sender = &s_Sender
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-var ServiceQuotaExceededException_ResourceId = &sServiceQuotaExceededException_ResourceId
-var ServiceQuotaExceededException_ResourceType = &sServiceQuotaExceededException_ResourceType
-var ServiceQuotaExceededException_QuotaCode = &sServiceQuotaExceededException_QuotaCode
-var ServiceQuotaExceededException_ServiceCode = &sServiceQuotaExceededException_ServiceCode
-
-var _ShiftCoveragesMap = &s_ShiftCoveragesMap
-var _ShiftCoveragesMap_key = &s_ShiftCoveragesMap_key
-var _ShiftCoveragesMap_value = &s_ShiftCoveragesMap_value
-
-var ShiftDetails = &sShiftDetails
-var ShiftDetails_OverriddenContactIds = &sShiftDetails_OverriddenContactIds
-
-var ShiftType = &sShiftType
-var ShiftType_REGULAR = &sShiftType_REGULAR
-var ShiftType_OVERRIDDEN = &sShiftType_OVERRIDDEN
-
-var _SimpleAddress = &s_SimpleAddress
-
-var _SsmContactsArn = &s_SsmContactsArn
-
-var _SsmContactsArnList = &s_SsmContactsArnList
-var _SsmContactsArnList_member = &s_SsmContactsArnList_member
-
-var Stage = &sStage
-var Stage_DurationInMinutes = &sStage_DurationInMinutes
-var Stage_Targets = &sStage_Targets
-
-var _StageDurationInMins = &s_StageDurationInMins
-
-var _StageIndex = &s_StageIndex
-
-var _StagesList = &s_StagesList
-var _StagesList_member = &s_StagesList_member
-
-var _StopReason = &s_StopReason
-
-var _String = &s_String
-
-var _Subject = &s_Subject
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagsList = &s_TagsList
-var _TagsList_member = &s_TagsList_member
-
-var _TagValue = &s_TagValue
-
-var Target = &sTarget
-var Target_ChannelTargetInfo = &sTarget_ChannelTargetInfo
-var Target_ContactTargetInfo = &sTarget_ContactTargetInfo
-
-var _TargetsList = &s_TargetsList
-var _TargetsList_member = &s_TargetsList_member
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-var ThrottlingException_QuotaCode = &sThrottlingException_QuotaCode
-var ThrottlingException_ServiceCode = &sThrottlingException_ServiceCode
-var ThrottlingException_RetryAfterSeconds = &sThrottlingException_RetryAfterSeconds
-
-var TimeRange = &sTimeRange
-var TimeRange_StartTime = &sTimeRange_StartTime
-var TimeRange_EndTime = &sTimeRange_EndTime
-
-var _TimeZoneId = &s_TimeZoneId
-
-var _Uuid = &s_Uuid
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-var ValidationException_Fields = &sValidationException_Fields
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_Name = &sValidationExceptionField_Name
-var ValidationExceptionField_Message = &sValidationExceptionField_Message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var WeeklySetting = &sWeeklySetting
-var WeeklySetting_DayOfWeek = &sWeeklySetting_DayOfWeek
-var WeeklySetting_HandOffTime = &sWeeklySetting_HandOffTime
-
-var _WeeklySettings = &s_WeeklySettings
-var _WeeklySettings_member = &s_WeeklySettings_member
-
-var AcceptPageRequest = &sAcceptPageRequest
-var AcceptPageRequest_PageId = &sAcceptPageRequest_PageId
-var AcceptPageRequest_ContactChannelId = &sAcceptPageRequest_ContactChannelId
-var AcceptPageRequest_AcceptType = &sAcceptPageRequest_AcceptType
-var AcceptPageRequest_Note = &sAcceptPageRequest_Note
-var AcceptPageRequest_AcceptCode = &sAcceptPageRequest_AcceptCode
-var AcceptPageRequest_AcceptCodeValidation = &sAcceptPageRequest_AcceptCodeValidation
-
-var AcceptPageResult = &sAcceptPageResult
-
-var ActivateContactChannelRequest = &sActivateContactChannelRequest
-var ActivateContactChannelRequest_ContactChannelId = &sActivateContactChannelRequest_ContactChannelId
-var ActivateContactChannelRequest_ActivationCode = &sActivateContactChannelRequest_ActivationCode
-
-var ActivateContactChannelResult = &sActivateContactChannelResult
-
-var CreateContactChannelRequest = &sCreateContactChannelRequest
-var CreateContactChannelRequest_ContactId = &sCreateContactChannelRequest_ContactId
-var CreateContactChannelRequest_Name = &sCreateContactChannelRequest_Name
-var CreateContactChannelRequest_Type = &sCreateContactChannelRequest_Type
-var CreateContactChannelRequest_DeliveryAddress = &sCreateContactChannelRequest_DeliveryAddress
-var CreateContactChannelRequest_DeferActivation = &sCreateContactChannelRequest_DeferActivation
-var CreateContactChannelRequest_IdempotencyToken = &sCreateContactChannelRequest_IdempotencyToken
-
-var CreateContactChannelResult = &sCreateContactChannelResult
-var CreateContactChannelResult_ContactChannelArn = &sCreateContactChannelResult_ContactChannelArn
-
-var CreateContactRequest = &sCreateContactRequest
-var CreateContactRequest_Alias = &sCreateContactRequest_Alias
-var CreateContactRequest_DisplayName = &sCreateContactRequest_DisplayName
-var CreateContactRequest_Type = &sCreateContactRequest_Type
-var CreateContactRequest_Plan = &sCreateContactRequest_Plan
-var CreateContactRequest_Tags = &sCreateContactRequest_Tags
-var CreateContactRequest_IdempotencyToken = &sCreateContactRequest_IdempotencyToken
-
-var CreateContactResult = &sCreateContactResult
-var CreateContactResult_ContactArn = &sCreateContactResult_ContactArn
-
-var CreateRotationRequest = &sCreateRotationRequest
-var CreateRotationRequest_Name = &sCreateRotationRequest_Name
-var CreateRotationRequest_ContactIds = &sCreateRotationRequest_ContactIds
-var CreateRotationRequest_StartTime = &sCreateRotationRequest_StartTime
-var CreateRotationRequest_TimeZoneId = &sCreateRotationRequest_TimeZoneId
-var CreateRotationRequest_Recurrence = &sCreateRotationRequest_Recurrence
-var CreateRotationRequest_Tags = &sCreateRotationRequest_Tags
-var CreateRotationRequest_IdempotencyToken = &sCreateRotationRequest_IdempotencyToken
-
-var CreateRotationResult = &sCreateRotationResult
-var CreateRotationResult_RotationArn = &sCreateRotationResult_RotationArn
-
-var CreateRotationOverrideRequest = &sCreateRotationOverrideRequest
-var CreateRotationOverrideRequest_RotationId = &sCreateRotationOverrideRequest_RotationId
-var CreateRotationOverrideRequest_NewContactIds = &sCreateRotationOverrideRequest_NewContactIds
-var CreateRotationOverrideRequest_StartTime = &sCreateRotationOverrideRequest_StartTime
-var CreateRotationOverrideRequest_EndTime = &sCreateRotationOverrideRequest_EndTime
-var CreateRotationOverrideRequest_IdempotencyToken = &sCreateRotationOverrideRequest_IdempotencyToken
-
-var CreateRotationOverrideResult = &sCreateRotationOverrideResult
-var CreateRotationOverrideResult_RotationOverrideId = &sCreateRotationOverrideResult_RotationOverrideId
-
-var DeactivateContactChannelRequest = &sDeactivateContactChannelRequest
-var DeactivateContactChannelRequest_ContactChannelId = &sDeactivateContactChannelRequest_ContactChannelId
-
-var DeactivateContactChannelResult = &sDeactivateContactChannelResult
-
-var DeleteContactChannelRequest = &sDeleteContactChannelRequest
-var DeleteContactChannelRequest_ContactChannelId = &sDeleteContactChannelRequest_ContactChannelId
-
-var DeleteContactChannelResult = &sDeleteContactChannelResult
-
-var DeleteContactRequest = &sDeleteContactRequest
-var DeleteContactRequest_ContactId = &sDeleteContactRequest_ContactId
-
-var DeleteContactResult = &sDeleteContactResult
-
-var DeleteRotationRequest = &sDeleteRotationRequest
-var DeleteRotationRequest_RotationId = &sDeleteRotationRequest_RotationId
-
-var DeleteRotationResult = &sDeleteRotationResult
-
-var DeleteRotationOverrideRequest = &sDeleteRotationOverrideRequest
-var DeleteRotationOverrideRequest_RotationId = &sDeleteRotationOverrideRequest_RotationId
-var DeleteRotationOverrideRequest_RotationOverrideId = &sDeleteRotationOverrideRequest_RotationOverrideId
-
-var DeleteRotationOverrideResult = &sDeleteRotationOverrideResult
-
-var DescribeEngagementRequest = &sDescribeEngagementRequest
-var DescribeEngagementRequest_EngagementId = &sDescribeEngagementRequest_EngagementId
-
-var DescribeEngagementResult = &sDescribeEngagementResult
-var DescribeEngagementResult_ContactArn = &sDescribeEngagementResult_ContactArn
-var DescribeEngagementResult_EngagementArn = &sDescribeEngagementResult_EngagementArn
-var DescribeEngagementResult_Sender = &sDescribeEngagementResult_Sender
-var DescribeEngagementResult_Subject = &sDescribeEngagementResult_Subject
-var DescribeEngagementResult_Content = &sDescribeEngagementResult_Content
-var DescribeEngagementResult_PublicSubject = &sDescribeEngagementResult_PublicSubject
-var DescribeEngagementResult_PublicContent = &sDescribeEngagementResult_PublicContent
-var DescribeEngagementResult_IncidentId = &sDescribeEngagementResult_IncidentId
-var DescribeEngagementResult_StartTime = &sDescribeEngagementResult_StartTime
-var DescribeEngagementResult_StopTime = &sDescribeEngagementResult_StopTime
-
-var DescribePageRequest = &sDescribePageRequest
-var DescribePageRequest_PageId = &sDescribePageRequest_PageId
-
-var DescribePageResult = &sDescribePageResult
-var DescribePageResult_PageArn = &sDescribePageResult_PageArn
-var DescribePageResult_EngagementArn = &sDescribePageResult_EngagementArn
-var DescribePageResult_ContactArn = &sDescribePageResult_ContactArn
-var DescribePageResult_Sender = &sDescribePageResult_Sender
-var DescribePageResult_Subject = &sDescribePageResult_Subject
-var DescribePageResult_Content = &sDescribePageResult_Content
-var DescribePageResult_PublicSubject = &sDescribePageResult_PublicSubject
-var DescribePageResult_PublicContent = &sDescribePageResult_PublicContent
-var DescribePageResult_IncidentId = &sDescribePageResult_IncidentId
-var DescribePageResult_SentTime = &sDescribePageResult_SentTime
-var DescribePageResult_ReadTime = &sDescribePageResult_ReadTime
-var DescribePageResult_DeliveryTime = &sDescribePageResult_DeliveryTime
-
-var GetContactChannelRequest = &sGetContactChannelRequest
-var GetContactChannelRequest_ContactChannelId = &sGetContactChannelRequest_ContactChannelId
-
-var GetContactChannelResult = &sGetContactChannelResult
-var GetContactChannelResult_ContactArn = &sGetContactChannelResult_ContactArn
-var GetContactChannelResult_ContactChannelArn = &sGetContactChannelResult_ContactChannelArn
-var GetContactChannelResult_Name = &sGetContactChannelResult_Name
-var GetContactChannelResult_Type = &sGetContactChannelResult_Type
-var GetContactChannelResult_DeliveryAddress = &sGetContactChannelResult_DeliveryAddress
-var GetContactChannelResult_ActivationStatus = &sGetContactChannelResult_ActivationStatus
-
-var GetContactRequest = &sGetContactRequest
-var GetContactRequest_ContactId = &sGetContactRequest_ContactId
-
-var GetContactResult = &sGetContactResult
-var GetContactResult_ContactArn = &sGetContactResult_ContactArn
-var GetContactResult_Alias = &sGetContactResult_Alias
-var GetContactResult_DisplayName = &sGetContactResult_DisplayName
-var GetContactResult_Type = &sGetContactResult_Type
-var GetContactResult_Plan = &sGetContactResult_Plan
-
-var GetContactPolicyRequest = &sGetContactPolicyRequest
-var GetContactPolicyRequest_ContactArn = &sGetContactPolicyRequest_ContactArn
-
-var GetContactPolicyResult = &sGetContactPolicyResult
-var GetContactPolicyResult_ContactArn = &sGetContactPolicyResult_ContactArn
-var GetContactPolicyResult_Policy = &sGetContactPolicyResult_Policy
-
-var GetRotationRequest = &sGetRotationRequest
-var GetRotationRequest_RotationId = &sGetRotationRequest_RotationId
-
-var GetRotationResult = &sGetRotationResult
-var GetRotationResult_RotationArn = &sGetRotationResult_RotationArn
-var GetRotationResult_Name = &sGetRotationResult_Name
-var GetRotationResult_ContactIds = &sGetRotationResult_ContactIds
-var GetRotationResult_StartTime = &sGetRotationResult_StartTime
-var GetRotationResult_TimeZoneId = &sGetRotationResult_TimeZoneId
-var GetRotationResult_Recurrence = &sGetRotationResult_Recurrence
-
-var GetRotationOverrideRequest = &sGetRotationOverrideRequest
-var GetRotationOverrideRequest_RotationId = &sGetRotationOverrideRequest_RotationId
-var GetRotationOverrideRequest_RotationOverrideId = &sGetRotationOverrideRequest_RotationOverrideId
-
-var GetRotationOverrideResult = &sGetRotationOverrideResult
-var GetRotationOverrideResult_RotationOverrideId = &sGetRotationOverrideResult_RotationOverrideId
-var GetRotationOverrideResult_RotationArn = &sGetRotationOverrideResult_RotationArn
-var GetRotationOverrideResult_NewContactIds = &sGetRotationOverrideResult_NewContactIds
-var GetRotationOverrideResult_StartTime = &sGetRotationOverrideResult_StartTime
-var GetRotationOverrideResult_EndTime = &sGetRotationOverrideResult_EndTime
-var GetRotationOverrideResult_CreateTime = &sGetRotationOverrideResult_CreateTime
-
-var ListContactChannelsRequest = &sListContactChannelsRequest
-var ListContactChannelsRequest_ContactId = &sListContactChannelsRequest_ContactId
-var ListContactChannelsRequest_NextToken = &sListContactChannelsRequest_NextToken
-var ListContactChannelsRequest_MaxResults = &sListContactChannelsRequest_MaxResults
-
-var ListContactChannelsResult = &sListContactChannelsResult
-var ListContactChannelsResult_NextToken = &sListContactChannelsResult_NextToken
-var ListContactChannelsResult_ContactChannels = &sListContactChannelsResult_ContactChannels
-
-var ListContactsRequest = &sListContactsRequest
-var ListContactsRequest_NextToken = &sListContactsRequest_NextToken
-var ListContactsRequest_MaxResults = &sListContactsRequest_MaxResults
-var ListContactsRequest_AliasPrefix = &sListContactsRequest_AliasPrefix
-var ListContactsRequest_Type = &sListContactsRequest_Type
-
-var ListContactsResult = &sListContactsResult
-var ListContactsResult_NextToken = &sListContactsResult_NextToken
-var ListContactsResult_Contacts = &sListContactsResult_Contacts
-
-var ListEngagementsRequest = &sListEngagementsRequest
-var ListEngagementsRequest_NextToken = &sListEngagementsRequest_NextToken
-var ListEngagementsRequest_MaxResults = &sListEngagementsRequest_MaxResults
-var ListEngagementsRequest_IncidentId = &sListEngagementsRequest_IncidentId
-var ListEngagementsRequest_TimeRangeValue = &sListEngagementsRequest_TimeRangeValue
-
-var ListEngagementsResult = &sListEngagementsResult
-var ListEngagementsResult_NextToken = &sListEngagementsResult_NextToken
-var ListEngagementsResult_Engagements = &sListEngagementsResult_Engagements
-
-var ListPageReceiptsRequest = &sListPageReceiptsRequest
-var ListPageReceiptsRequest_PageId = &sListPageReceiptsRequest_PageId
-var ListPageReceiptsRequest_NextToken = &sListPageReceiptsRequest_NextToken
-var ListPageReceiptsRequest_MaxResults = &sListPageReceiptsRequest_MaxResults
-
-var ListPageReceiptsResult = &sListPageReceiptsResult
-var ListPageReceiptsResult_NextToken = &sListPageReceiptsResult_NextToken
-var ListPageReceiptsResult_Receipts = &sListPageReceiptsResult_Receipts
-
-var ListPageResolutionsRequest = &sListPageResolutionsRequest
-var ListPageResolutionsRequest_NextToken = &sListPageResolutionsRequest_NextToken
-var ListPageResolutionsRequest_PageId = &sListPageResolutionsRequest_PageId
-
-var ListPageResolutionsResult = &sListPageResolutionsResult
-var ListPageResolutionsResult_NextToken = &sListPageResolutionsResult_NextToken
-var ListPageResolutionsResult_PageResolutions = &sListPageResolutionsResult_PageResolutions
-
-var ListPagesByContactRequest = &sListPagesByContactRequest
-var ListPagesByContactRequest_ContactId = &sListPagesByContactRequest_ContactId
-var ListPagesByContactRequest_NextToken = &sListPagesByContactRequest_NextToken
-var ListPagesByContactRequest_MaxResults = &sListPagesByContactRequest_MaxResults
-
-var ListPagesByContactResult = &sListPagesByContactResult
-var ListPagesByContactResult_NextToken = &sListPagesByContactResult_NextToken
-var ListPagesByContactResult_Pages = &sListPagesByContactResult_Pages
-
-var ListPagesByEngagementRequest = &sListPagesByEngagementRequest
-var ListPagesByEngagementRequest_EngagementId = &sListPagesByEngagementRequest_EngagementId
-var ListPagesByEngagementRequest_NextToken = &sListPagesByEngagementRequest_NextToken
-var ListPagesByEngagementRequest_MaxResults = &sListPagesByEngagementRequest_MaxResults
-
-var ListPagesByEngagementResult = &sListPagesByEngagementResult
-var ListPagesByEngagementResult_NextToken = &sListPagesByEngagementResult_NextToken
-var ListPagesByEngagementResult_Pages = &sListPagesByEngagementResult_Pages
-
-var ListPreviewRotationShiftsRequest = &sListPreviewRotationShiftsRequest
-var ListPreviewRotationShiftsRequest_RotationStartTime = &sListPreviewRotationShiftsRequest_RotationStartTime
-var ListPreviewRotationShiftsRequest_StartTime = &sListPreviewRotationShiftsRequest_StartTime
-var ListPreviewRotationShiftsRequest_EndTime = &sListPreviewRotationShiftsRequest_EndTime
-var ListPreviewRotationShiftsRequest_Members = &sListPreviewRotationShiftsRequest_Members
-var ListPreviewRotationShiftsRequest_TimeZoneId = &sListPreviewRotationShiftsRequest_TimeZoneId
-var ListPreviewRotationShiftsRequest_Recurrence = &sListPreviewRotationShiftsRequest_Recurrence
-var ListPreviewRotationShiftsRequest_Overrides = &sListPreviewRotationShiftsRequest_Overrides
-var ListPreviewRotationShiftsRequest_NextToken = &sListPreviewRotationShiftsRequest_NextToken
-var ListPreviewRotationShiftsRequest_MaxResults = &sListPreviewRotationShiftsRequest_MaxResults
-
-var ListPreviewRotationShiftsResult = &sListPreviewRotationShiftsResult
-var ListPreviewRotationShiftsResult_RotationShifts = &sListPreviewRotationShiftsResult_RotationShifts
-var ListPreviewRotationShiftsResult_NextToken = &sListPreviewRotationShiftsResult_NextToken
-
-var ListRotationOverridesRequest = &sListRotationOverridesRequest
-var ListRotationOverridesRequest_RotationId = &sListRotationOverridesRequest_RotationId
-var ListRotationOverridesRequest_StartTime = &sListRotationOverridesRequest_StartTime
-var ListRotationOverridesRequest_EndTime = &sListRotationOverridesRequest_EndTime
-var ListRotationOverridesRequest_NextToken = &sListRotationOverridesRequest_NextToken
-var ListRotationOverridesRequest_MaxResults = &sListRotationOverridesRequest_MaxResults
-
-var ListRotationOverridesResult = &sListRotationOverridesResult
-var ListRotationOverridesResult_RotationOverrides = &sListRotationOverridesResult_RotationOverrides
-var ListRotationOverridesResult_NextToken = &sListRotationOverridesResult_NextToken
-
-var ListRotationShiftsRequest = &sListRotationShiftsRequest
-var ListRotationShiftsRequest_RotationId = &sListRotationShiftsRequest_RotationId
-var ListRotationShiftsRequest_StartTime = &sListRotationShiftsRequest_StartTime
-var ListRotationShiftsRequest_EndTime = &sListRotationShiftsRequest_EndTime
-var ListRotationShiftsRequest_NextToken = &sListRotationShiftsRequest_NextToken
-var ListRotationShiftsRequest_MaxResults = &sListRotationShiftsRequest_MaxResults
-
-var ListRotationShiftsResult = &sListRotationShiftsResult
-var ListRotationShiftsResult_RotationShifts = &sListRotationShiftsResult_RotationShifts
-var ListRotationShiftsResult_NextToken = &sListRotationShiftsResult_NextToken
-
-var ListRotationsRequest = &sListRotationsRequest
-var ListRotationsRequest_RotationNamePrefix = &sListRotationsRequest_RotationNamePrefix
-var ListRotationsRequest_NextToken = &sListRotationsRequest_NextToken
-var ListRotationsRequest_MaxResults = &sListRotationsRequest_MaxResults
-
-var ListRotationsResult = &sListRotationsResult
-var ListRotationsResult_NextToken = &sListRotationsResult_NextToken
-var ListRotationsResult_Rotations = &sListRotationsResult_Rotations
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceARN = &sListTagsForResourceRequest_ResourceARN
-
-var ListTagsForResourceResult = &sListTagsForResourceResult
-var ListTagsForResourceResult_Tags = &sListTagsForResourceResult_Tags
-
-var PutContactPolicyRequest = &sPutContactPolicyRequest
-var PutContactPolicyRequest_ContactArn = &sPutContactPolicyRequest_ContactArn
-var PutContactPolicyRequest_Policy = &sPutContactPolicyRequest_Policy
-
-var PutContactPolicyResult = &sPutContactPolicyResult
-
-var SendActivationCodeRequest = &sSendActivationCodeRequest
-var SendActivationCodeRequest_ContactChannelId = &sSendActivationCodeRequest_ContactChannelId
-
-var SendActivationCodeResult = &sSendActivationCodeResult
-
-var StartEngagementRequest = &sStartEngagementRequest
-var StartEngagementRequest_ContactId = &sStartEngagementRequest_ContactId
-var StartEngagementRequest_Sender = &sStartEngagementRequest_Sender
-var StartEngagementRequest_Subject = &sStartEngagementRequest_Subject
-var StartEngagementRequest_Content = &sStartEngagementRequest_Content
-var StartEngagementRequest_PublicSubject = &sStartEngagementRequest_PublicSubject
-var StartEngagementRequest_PublicContent = &sStartEngagementRequest_PublicContent
-var StartEngagementRequest_IncidentId = &sStartEngagementRequest_IncidentId
-var StartEngagementRequest_IdempotencyToken = &sStartEngagementRequest_IdempotencyToken
-
-var StartEngagementResult = &sStartEngagementResult
-var StartEngagementResult_EngagementArn = &sStartEngagementResult_EngagementArn
-
-var StopEngagementRequest = &sStopEngagementRequest
-var StopEngagementRequest_EngagementId = &sStopEngagementRequest_EngagementId
-var StopEngagementRequest_Reason = &sStopEngagementRequest_Reason
-
-var StopEngagementResult = &sStopEngagementResult
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceARN = &sTagResourceRequest_ResourceARN
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResult = &sTagResourceResult
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceARN = &sUntagResourceRequest_ResourceARN
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResult = &sUntagResourceResult
-
-var UpdateContactChannelRequest = &sUpdateContactChannelRequest
-var UpdateContactChannelRequest_ContactChannelId = &sUpdateContactChannelRequest_ContactChannelId
-var UpdateContactChannelRequest_Name = &sUpdateContactChannelRequest_Name
-var UpdateContactChannelRequest_DeliveryAddress = &sUpdateContactChannelRequest_DeliveryAddress
-
-var UpdateContactChannelResult = &sUpdateContactChannelResult
-
-var UpdateContactRequest = &sUpdateContactRequest
-var UpdateContactRequest_ContactId = &sUpdateContactRequest_ContactId
-var UpdateContactRequest_DisplayName = &sUpdateContactRequest_DisplayName
-var UpdateContactRequest_Plan = &sUpdateContactRequest_Plan
-
-var UpdateContactResult = &sUpdateContactResult
-
-var UpdateRotationRequest = &sUpdateRotationRequest
-var UpdateRotationRequest_RotationId = &sUpdateRotationRequest_RotationId
-var UpdateRotationRequest_ContactIds = &sUpdateRotationRequest_ContactIds
-var UpdateRotationRequest_StartTime = &sUpdateRotationRequest_StartTime
-var UpdateRotationRequest_TimeZoneId = &sUpdateRotationRequest_TimeZoneId
-var UpdateRotationRequest_Recurrence = &sUpdateRotationRequest_Recurrence
-
-var UpdateRotationResult = &sUpdateRotationResult
-
-var SSMContacts = &smithy.ServiceSchema{Schema: &s_SSMContacts, Version: "2021-05-03"}
+var sLNRO = s(&iLNRO, nil, nil, kO, &eLNRO)
+var sFYx6 = s(&iFYx6, nil, nil, kO, &eFYx6)
+var snjhl = s(&injhl, nil, nil, kO, &enjhl)
+var s1n1Q = s(&i1n1Q, nil, nil, kO, &e1n1Q)
+var sKGbk = s(&iKGbk, nil, nil, kO, &eKGbk)
+var s9dD2 = s(&i9dD2, nil, nil, kO, &e9dD2)
+var s3au2 = s(&i3au2, nil, nil, kO, &e3au2)
+var sebid = s(&iebid, nil, nil, kO, &eebid)
+var spari = s(&ipari, nil, nil, kO, &epari)
+var swDwd = s(&iwDwd, nil, nil, kO, &ewDwd)
+var skXAr = s(&ikXAr, nil, nil, kO, &ekXAr)
+var s9A8C = s(&i9A8C, nil, nil, kO, &e9A8C)
+var sPU6m = s(&iPU6m, nil, nil, kO, &ePU6m)
+var s1c4O = s(&i1c4O, nil, nil, kO, &e1c4O)
+var sNoqr = s(&iNoqr, nil, nil, kO, &eNoqr)
+var skWkw = s(&ikWkw, nil, nil, kO, &ekWkw)
+var sWRWt = s(&iWRWt, nil, nil, kO, &eWRWt)
+var sU3dc = s(&iU3dc, nil, nil, kO, &eU3dc)
+var sOT9L = s(&iOT9L, nil, nil, kO, &eOT9L)
+var sFlbB = s(&iFlbB, nil, nil, kO, &eFlbB)
+var sInl2 = s(&iInl2, nil, nil, kO, &eInl2)
+var sOdKr = s(&iOdKr, nil, nil, kO, &eOdKr)
+var sI3YE = s(&iI3YE, nil, nil, kO, &eI3YE)
+var sM8KP = s(&iM8KP, nil, nil, kO, &eM8KP)
+var squNt = s(&iquNt, nil, nil, kO, &equNt)
+var sJ3Tv = s(&iJ3Tv, nil, nil, kO, &eJ3Tv)
+var s54qj = s(&i54qj, nil, nil, kO, &e54qj)
+var sGLCB = s(&iGLCB, nil, nil, kO, &eGLCB)
+var s2ZRV = s(&i2ZRV, nil, nil, kO, &e2ZRV)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var s0fLT = s(&i0fLT, nil, nil, kO, &e0fLT)
+var scHPX = s(&icHPX, nil, nil, kO, &ecHPX)
+var s5NK7 = s(&i5NK7, nil, nil, kO, &e5NK7)
+var s1gOG = s(&i1gOG, nil, nil, kO, &e1gOG)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s9QMp = s(&i9QMp, nil, nil, kO, &e9QMp)
+var sbQjV = s(&ibQjV, nil, nil, kO, &ebQjV)
+var sUWa5 = s(&iUWa5, nil, nil, kO, &eUWa5)
+var sg5q5 = s(&ig5q5, nil, nil, kV, &eg5q5)
+var sJRbD = s(&iJRbD, nil, nil, ks, &eJRbD)
+var szJsF = s(&izJsF, &mzJsF, nil, ke, &ezJsF)
+var shAYT = f("IGNORE", &pUnit, nil, nil, kT, &ehAYT)
+var skh52 = f("ENFORCE", &pUnit, nil, nil, kT, &ekh52)
+var swVwD = s(&iwVwD, &mwVwD, nil, ke, &ewVwD)
+var s3AEF = f("DELIVERED", &pUnit, nil, nil, kT, &e3AEF)
+var su3eh = f("READ", &pUnit, nil, nil, kT, &eu3eh)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &iLdlk, nil, nil, ks, &exSnA)
+var sLROG = s(&iLROG, nil, nil, ks, &eLROG)
+var sSx6h = s(&iSx6h, &mSx6h, nil, ke, &eSx6h)
+var sAGJh = f("ACTIVATED", &pUnit, nil, nil, kT, &eAGJh)
+var sz4xs = f("NOT_ACTIVATED", &pUnit, nil, nil, kT, &ez4xs)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sOosH = s(&iOosH, nil, nil, ks, &eOosH)
+var sB6DE = s(&iB6DE, &mB6DE, nil, kT, &eB6DE)
+var seWc2 = f("ContactChannelId", &iPkLf, nil, nil, ks, &eeWc2)
+var sfqin = f("RetryIntervalInMinutes", &izJwM, nil, nil, ki, &efqin)
+var sQCGo = s(&iQCGo, &mQCGo, nil, ke, &eQCGo)
+var sdjGl = f("SMS", &pUnit, nil, nil, kT, &edjGl)
+var sXiRk = f("VOICE", &pUnit, nil, nil, kT, &eXiRk)
+var sUiqS = f("EMAIL", &pUnit, nil, nil, kT, &eUiqS)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var sq6sr = f("ResourceId", &iLdlk, nil, nil, ks, &eq6sr)
+var sYDjQ = f("ResourceType", &iLdlk, nil, nil, ks, &eYDjQ)
+var swfFI = f("DependentEntities", &iFQ63, &mFQ63, nil, kL, &ewfFI)
+var szwvF = s(&izwvF, &mzwvF, nil, kT, &ezwvF)
+var s4AyJ = f("ContactArn", &iPkLf, nil, nil, ks, &e4AyJ)
+var sBAy8 = f("Alias", &ibN0X, nil, nil, ks, &eBAy8)
+var stzM6 = f("DisplayName", &ix2wc, nil, nil, ks, &etzM6)
+var s0lvB = f("Type", &iUnLO, &mUnLO, nil, ke, &e0lvB)
+var sbN0X = s(&ibN0X, nil, nil, ks, &ebN0X)
+var sogXf = s(&iogXf, &mogXf, nil, kT, &eogXf)
+var sS6na = f("ContactChannelArn", &iPkLf, nil, nil, ks, &eS6na)
+var scCvV = f("ContactArn", &iPkLf, nil, nil, ks, &ecCvV)
+var sdrc1 = f("Name", &iOosH, nil, nil, ks, &edrc1)
+var sHkxT = f("Type", &iQCGo, &mQCGo, nil, ke, &eHkxT)
+var snKAR = f("DeliveryAddress", &iOwCS, &mOwCS, nil, kT, &enKAR)
+var sXvEQ = f("ActivationStatus", &iSx6h, &mSx6h, nil, ke, &eXvEQ)
+var sOwCS = s(&iOwCS, &mOwCS, nil, kT, &eOwCS)
+var sxYvr = f("SimpleAddress", &ifXyt, nil, nil, ks, &exYvr)
+var sJS7E = s(&iJS7E, &mJS7E, nil, kL, &eJS7E)
+var sniQL = f("member", &iogXf, &mogXf, nil, kT, &eniQL)
+var sx2wc = s(&ix2wc, nil, nil, ks, &ex2wc)
+var slafF = s(&ilafF, &mlafF, nil, kL, &elafF)
+var s7cBb = f("member", &izwvF, &mzwvF, nil, kT, &e7cBb)
+var sSXHz = s(&iSXHz, &mSXHz, nil, kT, &eSXHz)
+var sj5N8 = f("ContactId", &iPkLf, nil, nil, ks, &ej5N8)
+var swwNM = f("IsEssential", &iGh20, nil, nil, kz, &ewwNM)
+var sUnLO = s(&iUnLO, &mUnLO, nil, ke, &eUnLO)
+var sfbZm = f("PERSONAL", &pUnit, nil, nil, kT, &efbZm)
+var sST49 = f("ESCALATION", &pUnit, nil, nil, kT, &eST49)
+var sugdc = f("ONCALL_SCHEDULE", &pUnit, nil, nil, kT, &eugdc)
+var sjuGU = s(&ijuGU, nil, nil, ks, &ejuGU)
+var sOgUJ = s(&iOgUJ, &mOgUJ, nil, kT, &eOgUJ)
+var snXOr = f("Start", &iTC9S, &mTC9S, nil, kT, &enXOr)
+var sKRq6 = f("End", &iTC9S, &mTC9S, nil, kT, &eKRq6)
+var snU91 = s(&inU91, &mnU91, nil, kL, &enU91)
+var sQ0L2 = f("member", &iOgUJ, &mOgUJ, nil, kT, &eQ0L2)
+var sFx6H = s(&iFx6H, &mFx6H, nil, kL, &eFx6H)
+var shGSP = f("member", &iTC9S, &mTC9S, nil, kT, &ehGSP)
+var sjz7v = s(&ijz7v, &mjz7v, &t3, kT, &ejz7v)
+var sTNzq = f("Message", &iLdlk, nil, nil, ks, &eTNzq)
+var sQBxG = s(&iQBxG, nil, nil, kt, &eQBxG)
+var shLl0 = s(&ihLl0, nil, nil, ki, &ehLl0)
+var sm5JB = s(&im5JB, &mm5JB, nil, ke, &em5JB)
+var sedQs = f("MON", &pUnit, nil, nil, kT, &eedQs)
+var swUZ3 = f("TUE", &pUnit, nil, nil, kT, &ewUZ3)
+var sklui = f("WED", &pUnit, nil, nil, kT, &eklui)
+var sa7qP = f("THU", &pUnit, nil, nil, kT, &ea7qP)
+var sCo2X = f("FRI", &pUnit, nil, nil, kT, &eCo2X)
+var sJ3yi = f("SAT", &pUnit, nil, nil, kT, &eJ3yi)
+var sV4H8 = f("SUN", &pUnit, nil, nil, kT, &eV4H8)
+var sylKN = s(&iylKN, nil, nil, kz, &eylKN)
+var sL6rd = s(&iL6rd, &mL6rd, nil, kT, &eL6rd)
+var sBE8k = f("RelationType", &iLdlk, nil, nil, ks, &eBE8k)
+var sA4pr = f("DependentResourceIds", &i42ul, &m42ul, nil, kL, &eA4pr)
+var sFQ63 = s(&iFQ63, &mFQ63, nil, kL, &eFQ63)
+var sc6SZ = f("member", &iL6rd, &mL6rd, nil, kT, &ec6SZ)
+var sSm0h = s(&iSm0h, &mSm0h, nil, kT, &eSm0h)
+var swUqU = f("EngagementArn", &iPkLf, nil, nil, ks, &ewUqU)
+var s5LjX = f("ContactArn", &iPkLf, nil, nil, ks, &e5LjX)
+var sxjuT = f("Sender", &iaLAn, nil, nil, ks, &exjuT)
+var sM5K4 = f("IncidentId", &ikizk, nil, nil, ks, &eM5K4)
+var svMH5 = f("StartTime", &iQBxG, nil, nil, kt, &evMH5)
+var sagBj = f("StopTime", &iQBxG, nil, nil, kt, &eagBj)
+var sUl7Q = s(&iUl7Q, &mUl7Q, nil, kL, &eUl7Q)
+var s2I8k = f("member", &iSm0h, &mSm0h, nil, kT, &e2I8k)
+var sTC9S = s(&iTC9S, &mTC9S, nil, kT, &eTC9S)
+var sPY6E = f("HourOfDay", &iHTLy, nil, nil, ki, &ePY6E)
+var sftSp = f("MinuteOfHour", &i4m6g, nil, nil, ki, &eftSp)
+var sHTLy = s(&iHTLy, nil, nil, ki, &eHTLy)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var skizk = s(&ikizk, nil, nil, ks, &ekizk)
+var sw1MU = s(&iw1MU, &mw1MU, &t4, kT, &ew1MU)
+var svx6u = f("Message", &iLdlk, nil, nil, ks, &evx6u)
+var s0cRp = f("RetryAfterSeconds", &iidPf, nil, &t5, ki, &e0cRp)
+var sGh20 = s(&iGh20, nil, nil, kz, &eGh20)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sGwFM = s(&iGwFM, nil, nil, ks, &eGwFM)
+var s4m6g = s(&i4m6g, nil, nil, ki, &e4m6g)
+var sV8jl = s(&iV8jl, &mV8jl, nil, kT, &eV8jl)
+var sstMw = f("DayOfMonth", &ihLl0, nil, nil, ki, &estMw)
+var swbU4 = f("HandOffTime", &iTC9S, &mTC9S, nil, kT, &ewbU4)
+var sveuz = s(&iveuz, &mveuz, nil, kL, &eveuz)
+var sQYcL = f("member", &iV8jl, &mV8jl, nil, kT, &eQYcL)
+var sBIS4 = s(&iBIS4, nil, nil, ki, &eBIS4)
+var sckhJ = s(&ickhJ, &mckhJ, nil, kL, &eckhJ)
+var sGdyw = f("member", &iRQBO, &mRQBO, nil, kT, &eGdyw)
+var sWAym = s(&iWAym, &mWAym, nil, kT, &eWAym)
+var sS1EI = f("PageArn", &iPkLf, nil, nil, ks, &eS1EI)
+var s1wXj = f("EngagementArn", &iPkLf, nil, nil, ks, &e1wXj)
+var sWvIK = f("ContactArn", &iPkLf, nil, nil, ks, &eWvIK)
+var sxvkq = f("Sender", &iaLAn, nil, nil, ks, &exvkq)
+var sSD7D = f("IncidentId", &ikizk, nil, nil, ks, &eSD7D)
+var sttjk = f("SentTime", &iQBxG, nil, nil, kt, &ettjk)
+var sxFji = f("DeliveryTime", &iQBxG, nil, nil, kt, &exFji)
+var sZZd6 = f("ReadTime", &iQBxG, nil, nil, kt, &eZZd6)
+var scdRi = s(&icdRi, &mcdRi, nil, kL, &ecdRi)
+var sPA31 = f("member", &iWAym, &mWAym, nil, kT, &ePA31)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sVSrh = s(&iVSrh, &mVSrh, nil, kT, &eVSrh)
+var sDXk5 = f("Stages", &iOGs4, &mOGs4, nil, kL, &eDXk5)
+var stOUi = f("RotationIds", &i42ul, &m42ul, nil, kL, &etOUi)
+var sSqGL = s(&iSqGL, nil, nil, ks, &eSqGL)
+var sRQBO = s(&iRQBO, &mRQBO, nil, kT, &eRQBO)
+var sIP3L = f("NewMembers", &iFEY6, &mFEY6, nil, kL, &eIP3L)
+var sLHWp = f("StartTime", &iQBxG, nil, nil, kt, &eLHWp)
+var swEvb = f("EndTime", &iQBxG, nil, nil, kt, &ewEvb)
+var s4p8B = s(&i4p8B, nil, nil, ks, &e4p8B)
+var s9Mka = s(&i9Mka, nil, nil, ks, &e9Mka)
+var sY0PH = s(&iY0PH, &mY0PH, nil, kT, &eY0PH)
+var skGVc = f("ContactChannelArn", &iPkLf, nil, nil, ks, &ekGVc)
+var sCodb = f("ReceiptType", &ix6aY, &mx6aY, nil, ke, &eCodb)
+var s7Kst = f("ReceiptInfo", &iOpGv, nil, nil, ks, &e7Kst)
+var szB9y = f("ReceiptTime", &iQBxG, nil, nil, kt, &ezB9y)
+var sOpGv = s(&iOpGv, nil, nil, ks, &eOpGv)
+var s0nFS = s(&i0nFS, &m0nFS, nil, kL, &e0nFS)
+var svfg0 = f("member", &iY0PH, &mY0PH, nil, kT, &evfg0)
+var sx6aY = s(&ix6aY, &mx6aY, nil, ke, &ex6aY)
+var sp6eU = f("DELIVERED", &pUnit, nil, nil, kT, &ep6eU)
+var sgPTQ = f("ERROR", &pUnit, nil, nil, kT, &egPTQ)
+var sj21S = f("READ", &pUnit, nil, nil, kT, &ej21S)
+var slobl = f("SENT", &pUnit, nil, nil, kT, &elobl)
+var sge7T = f("STOP", &pUnit, nil, nil, kT, &ege7T)
+var sx1MS = s(&ix1MS, nil, nil, ki, &ex1MS)
+var s6FAO = s(&i6FAO, &m6FAO, nil, kT, &e6FAO)
+var sjao3 = f("MonthlySettings", &iveuz, &mveuz, nil, kL, &ejao3)
+var sGNWo = f("WeeklySettings", &i2Aa5, &m2Aa5, nil, kL, &eGNWo)
+var st3Md = f("DailySettings", &iFx6H, &mFx6H, nil, kL, &et3Md)
+var scEmw = f("NumberOfOnCalls", &iBIS4, nil, nil, ki, &ecEmw)
+var s9Agy = f("ShiftCoverages", &iitSI, &mitSI, nil, kM, &e9Agy)
+var s2gMr = f("RecurrenceMultiplier", &ix1MS, nil, nil, ki, &e2gMr)
+var s5QpN = s(&i5QpN, &m5QpN, nil, kT, &e5QpN)
+var ssZwv = f("ContactArn", &iPkLf, nil, nil, ks, &esZwv)
+var sjSgn = f("Type", &iUnLO, &mUnLO, nil, ke, &ejSgn)
+var siTXe = f("StageIndex", &iiecr, nil, nil, ki, &eiTXe)
+var silkg = s(&iilkg, &milkg, nil, kL, &eilkg)
+var sMrMp = f("member", &i5QpN, &m5QpN, nil, kT, &eMrMp)
+var svunP = s(&ivunP, &mvunP, &t6, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &iLdlk, nil, nil, ks, &ePVt0)
+var szgDS = f("ResourceType", &iLdlk, nil, nil, ks, &ezgDS)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var szJwM = s(&izJwM, nil, nil, ki, &ezJwM)
+var sA5V9 = s(&iA5V9, &mA5V9, nil, kT, &eA5V9)
+var sRfVD = f("RotationArn", &iPkLf, nil, nil, ks, &eRfVD)
+var suBcF = f("Name", &i7kxx, nil, nil, ks, &euBcF)
+var sS4h0 = f("ContactIds", &i42ul, &m42ul, nil, kL, &eS4h0)
+var svYKO = f("StartTime", &iQBxG, nil, nil, kt, &evYKO)
+var sZTI8 = f("TimeZoneId", &ikwq4, nil, nil, ks, &eZTI8)
+var s0ifk = f("Recurrence", &i6FAO, &m6FAO, nil, kT, &e0ifk)
+var sdrlX = s(&idrlX, &mdrlX, nil, kL, &edrlX)
+var sA5U8 = f("member", &iPkLf, nil, nil, ks, &eA5U8)
+var s7kxx = s(&i7kxx, nil, nil, ks, &e7kxx)
+var ssrTS = s(&isrTS, &msrTS, nil, kT, &esrTS)
+var scaYy = f("RotationOverrideId", &iSyfD, nil, nil, ks, &ecaYy)
+var s4Ime = f("NewContactIds", &i42ul, &m42ul, nil, kL, &e4Ime)
+var suSrI = f("StartTime", &iQBxG, nil, nil, kt, &euSrI)
+var s2nSr = f("EndTime", &iQBxG, nil, nil, kt, &e2nSr)
+var sGsDt = f("CreateTime", &iQBxG, nil, nil, kt, &eGsDt)
+var sAHWg = s(&iAHWg, &mAHWg, nil, kL, &eAHWg)
+var s2Smb = f("member", &iPkLf, nil, nil, ks, &e2Smb)
+var sFEY6 = s(&iFEY6, &mFEY6, nil, kL, &eFEY6)
+var sMOcR = f("member", &iGwFM, nil, nil, ks, &eMOcR)
+var sHmFD = s(&iHmFD, &mHmFD, nil, kL, &eHmFD)
+var sYhCo = f("member", &isrTS, &msrTS, nil, kT, &eYhCo)
+var s73Jo = s(&i73Jo, &m73Jo, nil, kL, &e73Jo)
+var s8sXK = f("member", &iGwFM, nil, nil, ks, &e8sXK)
+var spAX3 = s(&ipAX3, &mpAX3, nil, kL, &epAX3)
+var sC6Nx = f("member", &iA5V9, &mA5V9, nil, kT, &eC6Nx)
+var sELG8 = s(&iELG8, &mELG8, nil, kT, &eELG8)
+var sbn16 = f("ContactIds", &i42ul, &m42ul, nil, kL, &ebn16)
+var sFagG = f("StartTime", &iQBxG, nil, nil, kt, &eFagG)
+var sZPur = f("EndTime", &iQBxG, nil, nil, kt, &eZPur)
+var sbvbP = f("Type", &iXKBH, &mXKBH, nil, ke, &ebvbP)
+var sWb1d = f("ShiftDetails", &i2BmF, &m2BmF, nil, kT, &eWb1d)
+var s3iwQ = s(&i3iwQ, &m3iwQ, nil, kL, &e3iwQ)
+var srLY0 = f("member", &iELG8, &mELG8, nil, kT, &erLY0)
+var saLAn = s(&iaLAn, nil, nil, ks, &eaLAn)
+var s0a0b = s(&i0a0b, &m0a0b, &t7, kT, &e0a0b)
+var sCqnO = f("Message", &iLdlk, nil, nil, ks, &eCqnO)
+var sqrVz = f("ResourceId", &iLdlk, nil, nil, ks, &eqrVz)
+var sMaID = f("ResourceType", &iLdlk, nil, nil, ks, &eMaID)
+var se66I = f("QuotaCode", &iLdlk, nil, nil, ks, &ee66I)
+var sXda2 = f("ServiceCode", &iLdlk, nil, nil, ks, &eXda2)
+var sitSI = s(&iitSI, &mitSI, nil, kM, &eitSI)
+var sDkSU = f("key", &im5JB, &mm5JB, nil, ke, &eDkSU)
+var sWvWK = f("value", &inU91, &mnU91, nil, kL, &eWvWK)
+var s2BmF = s(&i2BmF, &m2BmF, nil, kT, &e2BmF)
+var s33mr = f("OverriddenContactIds", &i42ul, &m42ul, nil, kL, &e33mr)
+var sXKBH = s(&iXKBH, &mXKBH, nil, ke, &eXKBH)
+var sKvv4 = f("REGULAR", &pUnit, nil, nil, kT, &eKvv4)
+var sqi49 = f("OVERRIDDEN", &pUnit, nil, nil, kT, &eqi49)
+var sfXyt = s(&ifXyt, nil, nil, ks, &efXyt)
+var sPkLf = s(&iPkLf, nil, nil, ks, &ePkLf)
+var s42ul = s(&i42ul, &m42ul, nil, kL, &e42ul)
+var swR3x = f("member", &iPkLf, nil, nil, ks, &ewR3x)
+var swlS6 = s(&iwlS6, &mwlS6, nil, kT, &ewlS6)
+var sBUe2 = f("DurationInMinutes", &idJdj, nil, nil, ki, &eBUe2)
+var scYHL = f("Targets", &i4gbp, &m4gbp, nil, kL, &ecYHL)
+var sdJdj = s(&idJdj, nil, nil, ki, &edJdj)
+var siecr = s(&iiecr, nil, nil, ki, &eiecr)
+var sOGs4 = s(&iOGs4, &mOGs4, nil, kL, &eOGs4)
+var sMy87 = f("member", &iwlS6, &mwlS6, nil, kT, &eMy87)
+var s7RfM = s(&i7RfM, nil, nil, ks, &e7RfM)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s4NBK = s(&i4NBK, nil, nil, ks, &e4NBK)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var sorst = s(&iorst, &morst, nil, kL, &eorst)
+var sDXoN = f("member", &i40B7, &m40B7, nil, kT, &eDXoN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sdhjO = s(&idhjO, &mdhjO, nil, kT, &edhjO)
+var sZadn = f("ChannelTargetInfo", &iB6DE, &mB6DE, nil, kT, &eZadn)
+var sc8HW = f("ContactTargetInfo", &iSXHz, &mSXHz, nil, kT, &ec8HW)
+var s4gbp = s(&i4gbp, &m4gbp, nil, kL, &e4gbp)
+var sFyxM = f("member", &idhjO, &mdhjO, nil, kT, &eFyxM)
+var sOkKV = s(&iOkKV, &mOkKV, &t8, kT, &eOkKV)
+var smGb8 = f("Message", &iLdlk, nil, nil, ks, &emGb8)
+var ssNRa = f("QuotaCode", &iLdlk, nil, nil, ks, &esNRa)
+var sh3rv = f("ServiceCode", &iLdlk, nil, nil, ks, &eh3rv)
+var sYM1G = f("RetryAfterSeconds", &iidPf, nil, &t5, ki, &eYM1G)
+var soAhg = s(&ioAhg, &moAhg, nil, kT, &eoAhg)
+var s2q0m = f("StartTime", &iQBxG, nil, nil, kt, &e2q0m)
+var s4qc6 = f("EndTime", &iQBxG, nil, nil, kt, &e4qc6)
+var skwq4 = s(&ikwq4, nil, nil, ks, &ekwq4)
+var sSyfD = s(&iSyfD, nil, nil, ks, &eSyfD)
+var sOfYK = s(&iOfYK, &mOfYK, &t3, kT, &eOfYK)
+var sd9Ix = f("Message", &iLdlk, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sPlHw = f("Fields", &iin10, &min10, nil, kL, &ePlHw)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &iLdlk, nil, nil, ks, &eOabi)
+var sDjRF = f("Message", &iLdlk, nil, nil, ks, &eDjRF)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sGRPw = s(&iGRPw, &mGRPw, nil, kT, &eGRPw)
+var sS434 = f("DayOfWeek", &im5JB, &mm5JB, nil, ke, &eS434)
+var sP8d6 = f("HandOffTime", &iTC9S, &mTC9S, nil, kT, &eP8d6)
+var s2Aa5 = s(&i2Aa5, &m2Aa5, nil, kL, &e2Aa5)
+var sX08n = f("member", &iGRPw, &mGRPw, nil, kT, &eX08n)
+var sKJWG = s(&iKJWG, &mKJWG, nil, kT, &eKJWG)
+var sIj1L = f("PageId", &iPkLf, nil, nil, ks, &eIj1L)
+var sGKwL = f("ContactChannelId", &iPkLf, nil, nil, ks, &eGKwL)
+var sKU4Q = f("AcceptType", &iwVwD, &mwVwD, nil, ke, &eKU4Q)
+var sFiCr = f("Note", &iOpGv, nil, nil, ks, &eFiCr)
+var s2yOT = f("AcceptCode", &iJRbD, nil, nil, ks, &e2yOT)
+var spYEC = f("AcceptCodeValidation", &izJsF, &mzJsF, nil, ke, &epYEC)
+var smxqU = s(&imxqU, nil, nil, kT, &emxqU)
+var srZee = s(&irZee, &mrZee, nil, kT, &erZee)
+var sfzZ7 = f("ContactChannelId", &iPkLf, nil, nil, ks, &efzZ7)
+var sJu4h = f("ActivationCode", &iLROG, nil, nil, ks, &eJu4h)
+var snZyc = s(&inZyc, nil, nil, kT, &enZyc)
+var sfAMf = s(&ifAMf, &mfAMf, nil, kT, &efAMf)
+var sMN4P = f("ContactId", &iPkLf, nil, nil, ks, &eMN4P)
+var s25Qy = f("Name", &iOosH, nil, nil, ks, &e25Qy)
+var sGvq1 = f("Type", &iQCGo, &mQCGo, nil, ke, &eGvq1)
+var sl0eJ = f("DeliveryAddress", &iOwCS, &mOwCS, nil, kT, &el0eJ)
+var sgg81 = f("DeferActivation", &iylKN, nil, nil, kz, &egg81)
+var sAVOi = f("IdempotencyToken", &ieXvk, nil, nil, ks, &eAVOi)
+var sTbfY = s(&iTbfY, &mTbfY, nil, kT, &eTbfY)
+var safUB = f("ContactChannelArn", &iPkLf, nil, nil, ks, &eafUB)
+var sjNQy = s(&ijNQy, &mjNQy, nil, kT, &ejNQy)
+var sa0CC = f("Alias", &ibN0X, nil, nil, ks, &ea0CC)
+var syDfV = f("DisplayName", &ix2wc, nil, nil, ks, &eyDfV)
+var srr75 = f("Type", &iUnLO, &mUnLO, nil, ke, &err75)
+var seQRl = f("Plan", &iVSrh, &mVSrh, nil, kT, &eeQRl)
+var s6aiK = f("Tags", &iorst, &morst, nil, kL, &e6aiK)
+var sxVWO = f("IdempotencyToken", &ieXvk, nil, nil, ks, &exVWO)
+var sAjP6 = s(&iAjP6, &mAjP6, nil, kT, &eAjP6)
+var sgN9n = f("ContactArn", &iPkLf, nil, nil, ks, &egN9n)
+var sdzsM = s(&idzsM, &mdzsM, nil, kT, &edzsM)
+var sVpSu = f("Name", &i7kxx, nil, nil, ks, &eVpSu)
+var s8gRm = f("ContactIds", &idrlX, &mdrlX, nil, kL, &e8gRm)
+var smpeW = f("StartTime", &iQBxG, nil, nil, kt, &empeW)
+var snkcq = f("TimeZoneId", &ikwq4, nil, nil, ks, &enkcq)
+var siMU1 = f("Recurrence", &i6FAO, &m6FAO, nil, kT, &eiMU1)
+var s1DRR = f("Tags", &iorst, &morst, nil, kL, &e1DRR)
+var sHrhZ = f("IdempotencyToken", &ieXvk, nil, nil, ks, &eHrhZ)
+var sdJ1U = s(&idJ1U, &mdJ1U, nil, kT, &edJ1U)
+var svSlj = f("RotationArn", &iPkLf, nil, nil, ks, &evSlj)
+var sHaEf = s(&iHaEf, &mHaEf, nil, kT, &eHaEf)
+var sDih2 = f("RotationId", &iPkLf, nil, nil, ks, &eDih2)
+var syFbb = f("NewContactIds", &iAHWg, &mAHWg, nil, kL, &eyFbb)
+var sx32D = f("StartTime", &iQBxG, nil, nil, kt, &ex32D)
+var sqsAq = f("EndTime", &iQBxG, nil, nil, kt, &eqsAq)
+var s93F9 = f("IdempotencyToken", &ieXvk, nil, nil, ks, &e93F9)
+var sg7Ms = s(&ig7Ms, &mg7Ms, nil, kT, &eg7Ms)
+var sS4m1 = f("RotationOverrideId", &iSyfD, nil, nil, ks, &eS4m1)
+var sqmke = s(&iqmke, &mqmke, nil, kT, &eqmke)
+var swYsn = f("ContactChannelId", &iPkLf, nil, nil, ks, &ewYsn)
+var s3Xed = s(&i3Xed, nil, nil, kT, &e3Xed)
+var s7bHZ = s(&i7bHZ, &m7bHZ, nil, kT, &e7bHZ)
+var slm5X = f("ContactChannelId", &iPkLf, nil, nil, ks, &elm5X)
+var sIunJ = s(&iIunJ, nil, nil, kT, &eIunJ)
+var srIDo = s(&irIDo, &mrIDo, nil, kT, &erIDo)
+var sTgYl = f("ContactId", &iPkLf, nil, nil, ks, &eTgYl)
+var syYsV = s(&iyYsV, nil, nil, kT, &eyYsV)
+var sfHpa = s(&ifHpa, &mfHpa, nil, kT, &efHpa)
+var snIYm = f("RotationId", &iPkLf, nil, nil, ks, &enIYm)
+var sF5I5 = s(&iF5I5, nil, nil, kT, &eF5I5)
+var s0bsT = s(&i0bsT, &m0bsT, nil, kT, &e0bsT)
+var szmjW = f("RotationId", &iPkLf, nil, nil, ks, &ezmjW)
+var sCMha = f("RotationOverrideId", &iSyfD, nil, nil, ks, &eCMha)
+var s6QrN = s(&i6QrN, nil, nil, kT, &e6QrN)
+var sGrGz = s(&iGrGz, &mGrGz, nil, kT, &eGrGz)
+var snQuv = f("EngagementId", &iPkLf, nil, nil, ks, &enQuv)
+var sbKG5 = s(&ibKG5, &mbKG5, nil, kT, &ebKG5)
+var sPhp1 = f("ContactArn", &iPkLf, nil, nil, ks, &ePhp1)
+var sb5Lc = f("EngagementArn", &iPkLf, nil, nil, ks, &eb5Lc)
+var swPCo = f("Sender", &iaLAn, nil, nil, ks, &ewPCo)
+var smB83 = f("Subject", &i4NBK, nil, nil, ks, &emB83)
+var snIsr = f("Content", &ijuGU, nil, nil, ks, &enIsr)
+var stCMi = f("PublicSubject", &i9Mka, nil, nil, ks, &etCMi)
+var sjYjo = f("PublicContent", &i4p8B, nil, nil, ks, &ejYjo)
+var s2xDZ = f("IncidentId", &ikizk, nil, nil, ks, &e2xDZ)
+var shPdM = f("StartTime", &iQBxG, nil, nil, kt, &ehPdM)
+var sqqMv = f("StopTime", &iQBxG, nil, nil, kt, &eqqMv)
+var saxuo = s(&iaxuo, &maxuo, nil, kT, &eaxuo)
+var s67r6 = f("PageId", &iPkLf, nil, nil, ks, &e67r6)
+var sLBBu = s(&iLBBu, &mLBBu, nil, kT, &eLBBu)
+var srOfv = f("PageArn", &iPkLf, nil, nil, ks, &erOfv)
+var strtZ = f("EngagementArn", &iPkLf, nil, nil, ks, &etrtZ)
+var sZQp9 = f("ContactArn", &iPkLf, nil, nil, ks, &eZQp9)
+var s4cGz = f("Sender", &iaLAn, nil, nil, ks, &e4cGz)
+var sbAOh = f("Subject", &i4NBK, nil, nil, ks, &ebAOh)
+var sghx9 = f("Content", &ijuGU, nil, nil, ks, &eghx9)
+var s01gA = f("PublicSubject", &i9Mka, nil, nil, ks, &e01gA)
+var sD8la = f("PublicContent", &i4p8B, nil, nil, ks, &eD8la)
+var s0BtC = f("IncidentId", &ikizk, nil, nil, ks, &e0BtC)
+var s2WdC = f("SentTime", &iQBxG, nil, nil, kt, &e2WdC)
+var sR9ZL = f("ReadTime", &iQBxG, nil, nil, kt, &eR9ZL)
+var sXL92 = f("DeliveryTime", &iQBxG, nil, nil, kt, &eXL92)
+var s8y2S = s(&i8y2S, &m8y2S, nil, kT, &e8y2S)
+var shVby = f("ContactChannelId", &iPkLf, nil, nil, ks, &ehVby)
+var sJIjn = s(&iJIjn, &mJIjn, nil, kT, &eJIjn)
+var s5hHE = f("ContactArn", &iPkLf, nil, nil, ks, &e5hHE)
+var sBqwp = f("ContactChannelArn", &iPkLf, nil, nil, ks, &eBqwp)
+var slsg2 = f("Name", &iOosH, nil, nil, ks, &elsg2)
+var scrg3 = f("Type", &iQCGo, &mQCGo, nil, ke, &ecrg3)
+var su1Sr = f("DeliveryAddress", &iOwCS, &mOwCS, nil, kT, &eu1Sr)
+var stF0e = f("ActivationStatus", &iSx6h, &mSx6h, nil, ke, &etF0e)
+var s6lcr = s(&i6lcr, &m6lcr, nil, kT, &e6lcr)
+var svDqi = f("ContactId", &iPkLf, nil, nil, ks, &evDqi)
+var sSrdJ = s(&iSrdJ, &mSrdJ, nil, kT, &eSrdJ)
+var s6r13 = f("ContactArn", &iPkLf, nil, nil, ks, &e6r13)
+var s3z0F = f("Alias", &ibN0X, nil, nil, ks, &e3z0F)
+var sgykh = f("DisplayName", &ix2wc, nil, nil, ks, &egykh)
+var se766 = f("Type", &iUnLO, &mUnLO, nil, ke, &ee766)
+var sTTV7 = f("Plan", &iVSrh, &mVSrh, nil, kT, &eTTV7)
+var sLZl5 = s(&iLZl5, &mLZl5, nil, kT, &eLZl5)
+var sN7Oq = f("ContactArn", &iPkLf, nil, nil, ks, &eN7Oq)
+var sEeKb = s(&iEeKb, &mEeKb, nil, kT, &eEeKb)
+var szgwu = f("ContactArn", &iPkLf, nil, nil, ks, &ezgwu)
+var s4QEA = f("Policy", &iSqGL, nil, nil, ks, &e4QEA)
+var sWWed = s(&iWWed, &mWWed, nil, kT, &eWWed)
+var sn1yd = f("RotationId", &iPkLf, nil, nil, ks, &en1yd)
+var sG4ut = s(&iG4ut, &mG4ut, nil, kT, &eG4ut)
+var sw6kz = f("RotationArn", &iPkLf, nil, nil, ks, &ew6kz)
+var sMkXh = f("Name", &i7kxx, nil, nil, ks, &eMkXh)
+var sZtEZ = f("ContactIds", &idrlX, &mdrlX, nil, kL, &eZtEZ)
+var sTQdu = f("StartTime", &iQBxG, nil, nil, kt, &eTQdu)
+var sKxPr = f("TimeZoneId", &ikwq4, nil, nil, ks, &eKxPr)
+var snaBr = f("Recurrence", &i6FAO, &m6FAO, nil, kT, &enaBr)
+var sVrig = s(&iVrig, &mVrig, nil, kT, &eVrig)
+var sFziw = f("RotationId", &iPkLf, nil, nil, ks, &eFziw)
+var s20ZS = f("RotationOverrideId", &iSyfD, nil, nil, ks, &e20ZS)
+var sMH8J = s(&iMH8J, &mMH8J, nil, kT, &eMH8J)
+var stzdH = f("RotationOverrideId", &iSyfD, nil, nil, ks, &etzdH)
+var sZdeN = f("RotationArn", &iPkLf, nil, nil, ks, &eZdeN)
+var spcln = f("NewContactIds", &i42ul, &m42ul, nil, kL, &epcln)
+var sOn8p = f("StartTime", &iQBxG, nil, nil, kt, &eOn8p)
+var sTSKx = f("EndTime", &iQBxG, nil, nil, kt, &eTSKx)
+var sMAqT = f("CreateTime", &iQBxG, nil, nil, kt, &eMAqT)
+var skOwJ = s(&ikOwJ, &mkOwJ, nil, kT, &ekOwJ)
+var s2jYx = f("ContactId", &iPkLf, nil, nil, ks, &e2jYx)
+var s4XEn = f("NextToken", &iMfLZ, nil, nil, ks, &e4XEn)
+var sw3rF = f("MaxResults", &iXYwW, nil, nil, ki, &ew3rF)
+var sjmfu = s(&ijmfu, &mjmfu, nil, kT, &ejmfu)
+var sbcH5 = f("NextToken", &iMfLZ, nil, nil, ks, &ebcH5)
+var s04Wg = f("ContactChannels", &iJS7E, &mJS7E, nil, kL, &e04Wg)
+var sHT4g = s(&iHT4g, &mHT4g, nil, kT, &eHT4g)
+var sQiSM = f("NextToken", &iMfLZ, nil, nil, ks, &eQiSM)
+var s1IkO = f("MaxResults", &iXYwW, nil, nil, ki, &e1IkO)
+var saXmN = f("AliasPrefix", &ibN0X, nil, nil, ks, &eaXmN)
+var s0JiE = f("Type", &iUnLO, &mUnLO, nil, ke, &e0JiE)
+var snnAw = s(&innAw, &mnnAw, nil, kT, &ennAw)
+var sQNFg = f("NextToken", &iMfLZ, nil, nil, ks, &eQNFg)
+var sO5yV = f("Contacts", &ilafF, &mlafF, nil, kL, &eO5yV)
+var sxpt1 = s(&ixpt1, &mxpt1, nil, kT, &expt1)
+var sOwnC = f("NextToken", &iMfLZ, nil, nil, ks, &eOwnC)
+var sPuEf = f("MaxResults", &iXYwW, nil, nil, ki, &ePuEf)
+var s8aM9 = f("IncidentId", &ikizk, nil, nil, ks, &e8aM9)
+var sDVqw = f("TimeRangeValue", &ioAhg, &moAhg, nil, kT, &eDVqw)
+var sN8BS = s(&iN8BS, &mN8BS, nil, kT, &eN8BS)
+var s4sSc = f("NextToken", &iMfLZ, nil, nil, ks, &e4sSc)
+var snaXK = f("Engagements", &iUl7Q, &mUl7Q, nil, kL, &enaXK)
+var sNdux = s(&iNdux, &mNdux, nil, kT, &eNdux)
+var svBvd = f("PageId", &iPkLf, nil, nil, ks, &evBvd)
+var sEqxq = f("NextToken", &iMfLZ, nil, nil, ks, &eEqxq)
+var sLxA4 = f("MaxResults", &iXYwW, nil, nil, ki, &eLxA4)
+var sOKWx = s(&iOKWx, &mOKWx, nil, kT, &eOKWx)
+var sfcpg = f("NextToken", &iMfLZ, nil, nil, ks, &efcpg)
+var sCL4l = f("Receipts", &i0nFS, &m0nFS, nil, kL, &eCL4l)
+var sccu5 = s(&iccu5, &mccu5, nil, kT, &eccu5)
+var s0LCx = f("NextToken", &iMfLZ, nil, nil, ks, &e0LCx)
+var sakqq = f("PageId", &iPkLf, nil, nil, ks, &eakqq)
+var sxGdH = s(&ixGdH, &mxGdH, nil, kT, &exGdH)
+var sXL6F = f("NextToken", &iMfLZ, nil, nil, ks, &eXL6F)
+var sFTf8 = f("PageResolutions", &iilkg, &milkg, nil, kL, &eFTf8)
+var sna6n = s(&ina6n, &mna6n, nil, kT, &ena6n)
+var sP5nH = f("ContactId", &iPkLf, nil, nil, ks, &eP5nH)
+var s4o3Y = f("NextToken", &iMfLZ, nil, nil, ks, &e4o3Y)
+var s7Z63 = f("MaxResults", &iXYwW, nil, nil, ki, &e7Z63)
+var sqN0n = s(&iqN0n, &mqN0n, nil, kT, &eqN0n)
+var so0f9 = f("NextToken", &iMfLZ, nil, nil, ks, &eo0f9)
+var sPWYI = f("Pages", &icdRi, &mcdRi, nil, kL, &ePWYI)
+var s8Jnf = s(&i8Jnf, &m8Jnf, nil, kT, &e8Jnf)
+var svcEq = f("EngagementId", &iPkLf, nil, nil, ks, &evcEq)
+var sZfhk = f("NextToken", &iMfLZ, nil, nil, ks, &eZfhk)
+var sVKSR = f("MaxResults", &iXYwW, nil, nil, ki, &eVKSR)
+var sVzcI = s(&iVzcI, &mVzcI, nil, kT, &eVzcI)
+var sDPIn = f("NextToken", &iMfLZ, nil, nil, ks, &eDPIn)
+var sCHkp = f("Pages", &icdRi, &mcdRi, nil, kL, &eCHkp)
+var sHr1E = s(&iHr1E, &mHr1E, nil, kT, &eHr1E)
+var sI8aD = f("RotationStartTime", &iQBxG, nil, nil, kt, &eI8aD)
+var suEU9 = f("StartTime", &iQBxG, nil, nil, kt, &euEU9)
+var si0e1 = f("EndTime", &iQBxG, nil, nil, kt, &ei0e1)
+var sl9oB = f("Members", &i73Jo, &m73Jo, nil, kL, &el9oB)
+var sLa7Z = f("TimeZoneId", &ikwq4, nil, nil, ks, &eLa7Z)
+var sMlWM = f("Recurrence", &i6FAO, &m6FAO, nil, kT, &eMlWM)
+var sPH47 = f("Overrides", &ickhJ, &mckhJ, nil, kL, &ePH47)
+var sDH3u = f("NextToken", &iMfLZ, nil, nil, ks, &eDH3u)
+var sDmdT = f("MaxResults", &iXYwW, nil, nil, ki, &eDmdT)
+var sc5ic = s(&ic5ic, &mc5ic, nil, kT, &ec5ic)
+var s2Pci = f("RotationShifts", &i3iwQ, &m3iwQ, nil, kL, &e2Pci)
+var s2b0D = f("NextToken", &iMfLZ, nil, nil, ks, &e2b0D)
+var sO206 = s(&iO206, &mO206, nil, kT, &eO206)
+var sMQii = f("RotationId", &iPkLf, nil, nil, ks, &eMQii)
+var s95sL = f("StartTime", &iQBxG, nil, nil, kt, &e95sL)
+var srFtS = f("EndTime", &iQBxG, nil, nil, kt, &erFtS)
+var s2Kjv = f("NextToken", &iMfLZ, nil, nil, ks, &e2Kjv)
+var sweMQ = f("MaxResults", &iXYwW, nil, nil, ki, &eweMQ)
+var s0ReJ = s(&i0ReJ, &m0ReJ, nil, kT, &e0ReJ)
+var shc2h = f("RotationOverrides", &iHmFD, &mHmFD, nil, kL, &ehc2h)
+var sLRhc = f("NextToken", &iMfLZ, nil, nil, ks, &eLRhc)
+var s72iy = s(&i72iy, &m72iy, nil, kT, &e72iy)
+var sNCRQ = f("RotationId", &iPkLf, nil, nil, ks, &eNCRQ)
+var sMxz2 = f("StartTime", &iQBxG, nil, nil, kt, &eMxz2)
+var sw5gX = f("EndTime", &iQBxG, nil, nil, kt, &ew5gX)
+var sgmYU = f("NextToken", &iMfLZ, nil, nil, ks, &egmYU)
+var s6tkZ = f("MaxResults", &iXYwW, nil, nil, ki, &e6tkZ)
+var sukcn = s(&iukcn, &mukcn, nil, kT, &eukcn)
+var sBzfL = f("RotationShifts", &i3iwQ, &m3iwQ, nil, kL, &eBzfL)
+var sRkjG = f("NextToken", &iMfLZ, nil, nil, ks, &eRkjG)
+var sob76 = s(&iob76, &mob76, nil, kT, &eob76)
+var s0BOV = f("RotationNamePrefix", &i7kxx, nil, nil, ks, &e0BOV)
+var sur6r = f("NextToken", &iMfLZ, nil, nil, ks, &eur6r)
+var sOhD3 = f("MaxResults", &iXYwW, nil, nil, ki, &eOhD3)
+var sR0T4 = s(&iR0T4, &mR0T4, nil, kT, &eR0T4)
+var sqShL = f("NextToken", &iMfLZ, nil, nil, ks, &eqShL)
+var s6R0l = f("Rotations", &ipAX3, &mpAX3, nil, kL, &e6R0l)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, nil, ks, &eDOAh)
+var sq0Qz = s(&iq0Qz, &mq0Qz, nil, kT, &eq0Qz)
+var sKHuR = f("Tags", &iorst, &morst, nil, kL, &eKHuR)
+var sB1vp = s(&iB1vp, &mB1vp, nil, kT, &eB1vp)
+var sWgj3 = f("ContactArn", &iPkLf, nil, nil, ks, &eWgj3)
+var sgP2B = f("Policy", &iSqGL, nil, nil, ks, &egP2B)
+var sC3ci = s(&iC3ci, nil, nil, kT, &eC3ci)
+var saNxe = s(&iaNxe, &maNxe, nil, kT, &eaNxe)
+var sH8Pr = f("ContactChannelId", &iPkLf, nil, nil, ks, &eH8Pr)
+var sliwG = s(&iliwG, nil, nil, kT, &eliwG)
+var ssCe2 = s(&isCe2, &msCe2, nil, kT, &esCe2)
+var sidJd = f("ContactId", &iPkLf, nil, nil, ks, &eidJd)
+var sbdAj = f("Sender", &iaLAn, nil, nil, ks, &ebdAj)
+var sufIJ = f("Subject", &i4NBK, nil, nil, ks, &eufIJ)
+var sKdNw = f("Content", &ijuGU, nil, nil, ks, &eKdNw)
+var sF3lJ = f("PublicSubject", &i9Mka, nil, nil, ks, &eF3lJ)
+var sVPhp = f("PublicContent", &i4p8B, nil, nil, ks, &eVPhp)
+var soeWG = f("IncidentId", &ikizk, nil, nil, ks, &eoeWG)
+var s4V24 = f("IdempotencyToken", &ieXvk, nil, nil, ks, &e4V24)
+var sODug = s(&iODug, &mODug, nil, kT, &eODug)
+var sppXB = f("EngagementArn", &iPkLf, nil, nil, ks, &eppXB)
+var s6pjm = s(&i6pjm, &m6pjm, nil, kT, &e6pjm)
+var srvk9 = f("EngagementId", &iPkLf, nil, nil, ks, &ervk9)
+var sP1bh = f("Reason", &i7RfM, nil, nil, ks, &eP1bh)
+var sEYlb = s(&iEYlb, nil, nil, kT, &eEYlb)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &iorst, &morst, nil, kL, &eeLaW)
+var sejn4 = s(&iejn4, nil, nil, kT, &eejn4)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var spciD = s(&ipciD, nil, nil, kT, &epciD)
+var sKkk8 = s(&iKkk8, &mKkk8, nil, kT, &eKkk8)
+var sGXCn = f("ContactChannelId", &iPkLf, nil, nil, ks, &eGXCn)
+var sVLij = f("Name", &iOosH, nil, nil, ks, &eVLij)
+var snb7X = f("DeliveryAddress", &iOwCS, &mOwCS, nil, kT, &enb7X)
+var soI69 = s(&ioI69, nil, nil, kT, &eoI69)
+var s4U01 = s(&i4U01, &m4U01, nil, kT, &e4U01)
+var sd9ov = f("ContactId", &iPkLf, nil, nil, ks, &ed9ov)
+var srcU9 = f("DisplayName", &ix2wc, nil, nil, ks, &ercU9)
+var s1Fty = f("Plan", &iVSrh, &mVSrh, nil, kT, &e1Fty)
+var si0qB = s(&ii0qB, nil, nil, kT, &ei0qB)
+var s1h32 = s(&i1h32, &m1h32, nil, kT, &e1h32)
+var saCP1 = f("RotationId", &iPkLf, nil, nil, ks, &eaCP1)
+var sGuWH = f("ContactIds", &idrlX, &mdrlX, nil, kL, &eGuWH)
+var sx1eR = f("StartTime", &iQBxG, nil, nil, kt, &ex1eR)
+var sLwej = f("TimeZoneId", &ikwq4, nil, nil, ks, &eLwej)
+var stRiD = f("Recurrence", &i6FAO, &m6FAO, nil, kT, &etRiD)
+var sQAyH = s(&iQAyH, nil, nil, kT, &eQAyH)
+
+var AcceptPage = &sLNRO
+
+var ActivateContactChannel = &sFYx6
+
+var CreateContact = &snjhl
+
+var CreateContactChannel = &s1n1Q
+
+var CreateRotation = &sKGbk
+
+var CreateRotationOverride = &s9dD2
+
+var DeactivateContactChannel = &s3au2
+
+var DeleteContact = &sebid
+
+var DeleteContactChannel = &spari
+
+var DeleteRotation = &swDwd
+
+var DeleteRotationOverride = &skXAr
+
+var DescribeEngagement = &s9A8C
+
+var DescribePage = &sPU6m
+
+var GetContact = &s1c4O
+
+var GetContactChannel = &sNoqr
+
+var GetContactPolicy = &skWkw
+
+var GetRotation = &sWRWt
+
+var GetRotationOverride = &sU3dc
+
+var ListContactChannels = &sOT9L
+
+var ListContacts = &sFlbB
+
+var ListEngagements = &sInl2
+
+var ListPageReceipts = &sOdKr
+
+var ListPageResolutions = &sI3YE
+
+var ListPagesByContact = &sM8KP
+
+var ListPagesByEngagement = &squNt
+
+var ListPreviewRotationShifts = &sJ3Tv
+
+var ListRotationOverrides = &s54qj
+
+var ListRotations = &sGLCB
+
+var ListRotationShifts = &s2ZRV
+
+var ListTagsForResource = &sM9Sf
+
+var PutContactPolicy = &s0fLT
+
+var SendActivationCode = &scHPX
+
+var StartEngagement = &s5NK7
+
+var StopEngagement = &s1gOG
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateContact = &s9QMp
+
+var UpdateContactChannel = &sbQjV
+
+var UpdateRotation = &sUWa5
+
+var _SSMContacts = &sg5q5
+
+var _AcceptCode = &sJRbD
+
+var AcceptCodeValidation = &szJsF
+var AcceptCodeValidation_IGNORE = &shAYT
+var AcceptCodeValidation_ENFORCE = &skh52
+
+var AcceptType = &swVwD
+var AcceptType_DELIVERED = &s3AEF
+var AcceptType_READ = &su3eh
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _ActivationCode = &sLROG
+
+var ActivationStatus = &sSx6h
+var ActivationStatus_ACTIVATED = &sAGJh
+var ActivationStatus_NOT_ACTIVATED = &sz4xs
+
+var _AmazonResourceName = &s5dau
+
+var _ChannelName = &sOosH
+
+var ChannelTargetInfo = &sB6DE
+var ChannelTargetInfo_ContactChannelId = &seWc2
+var ChannelTargetInfo_RetryIntervalInMinutes = &sfqin
+
+var ChannelType = &sQCGo
+var ChannelType_SMS = &sdjGl
+var ChannelType_VOICE = &sXiRk
+var ChannelType_EMAIL = &sUiqS
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ResourceId = &sq6sr
+var ConflictException_ResourceType = &sYDjQ
+var ConflictException_DependentEntities = &swfFI
+
+var Contact = &szwvF
+var Contact_ContactArn = &s4AyJ
+var Contact_Alias = &sBAy8
+var Contact_DisplayName = &stzM6
+var Contact_Type = &s0lvB
+
+var _ContactAlias = &sbN0X
+
+var ContactChannel = &sogXf
+var ContactChannel_ContactChannelArn = &sS6na
+var ContactChannel_ContactArn = &scCvV
+var ContactChannel_Name = &sdrc1
+var ContactChannel_Type = &sHkxT
+var ContactChannel_DeliveryAddress = &snKAR
+var ContactChannel_ActivationStatus = &sXvEQ
+
+var ContactChannelAddress = &sOwCS
+var ContactChannelAddress_SimpleAddress = &sxYvr
+
+var _ContactChannelList = &sJS7E
+var _ContactChannelList_member = &sniQL
+
+var _ContactName = &sx2wc
+
+var _ContactsList = &slafF
+var _ContactsList_member = &s7cBb
+
+var ContactTargetInfo = &sSXHz
+var ContactTargetInfo_ContactId = &sj5N8
+var ContactTargetInfo_IsEssential = &swwNM
+
+var ContactType = &sUnLO
+var ContactType_PERSONAL = &sfbZm
+var ContactType_ESCALATION = &sST49
+var ContactType_ONCALL_SCHEDULE = &sugdc
+
+var _Content = &sjuGU
+
+var CoverageTime = &sOgUJ
+var CoverageTime_Start = &snXOr
+var CoverageTime_End = &sKRq6
+
+var _CoverageTimes = &snU91
+var _CoverageTimes_member = &sQ0L2
+
+var _DailySettings = &sFx6H
+var _DailySettings_member = &shGSP
+
+var DataEncryptionException = &sjz7v
+var DataEncryptionException_Message = &sTNzq
+
+var _DateTime = &sQBxG
+
+var _DayOfMonth = &shLl0
+
+var DayOfWeek = &sm5JB
+var DayOfWeek_MON = &sedQs
+var DayOfWeek_TUE = &swUZ3
+var DayOfWeek_WED = &sklui
+var DayOfWeek_THU = &sa7qP
+var DayOfWeek_FRI = &sCo2X
+var DayOfWeek_SAT = &sJ3yi
+var DayOfWeek_SUN = &sV4H8
+
+var _DeferActivation = &sylKN
+
+var DependentEntity = &sL6rd
+var DependentEntity_RelationType = &sBE8k
+var DependentEntity_DependentResourceIds = &sA4pr
+
+var _DependentEntityList = &sFQ63
+var _DependentEntityList_member = &sc6SZ
+
+var Engagement = &sSm0h
+var Engagement_EngagementArn = &swUqU
+var Engagement_ContactArn = &s5LjX
+var Engagement_Sender = &sxjuT
+var Engagement_IncidentId = &sM5K4
+var Engagement_StartTime = &svMH5
+var Engagement_StopTime = &sagBj
+
+var _EngagementsList = &sUl7Q
+var _EngagementsList_member = &s2I8k
+
+var HandOffTime = &sTC9S
+var HandOffTime_HourOfDay = &sPY6E
+var HandOffTime_MinuteOfHour = &sftSp
+
+var _HourOfDay = &sHTLy
+
+var _IdempotencyToken = &seXvk
+
+var _IncidentId = &skizk
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+var InternalServerException_RetryAfterSeconds = &s0cRp
+
+var _IsEssential = &sGh20
+
+var _MaxResults = &sXYwW
+
+var _Member = &sGwFM
+
+var _MinuteOfHour = &s4m6g
+
+var MonthlySetting = &sV8jl
+var MonthlySetting_DayOfMonth = &sstMw
+var MonthlySetting_HandOffTime = &swbU4
+
+var _MonthlySettings = &sveuz
+var _MonthlySettings_member = &sQYcL
+
+var _NumberOfOnCalls = &sBIS4
+
+var _OverrideList = &sckhJ
+var _OverrideList_member = &sGdyw
+
+var Page = &sWAym
+var Page_PageArn = &sS1EI
+var Page_EngagementArn = &s1wXj
+var Page_ContactArn = &sWvIK
+var Page_Sender = &sxvkq
+var Page_IncidentId = &sSD7D
+var Page_SentTime = &sttjk
+var Page_DeliveryTime = &sxFji
+var Page_ReadTime = &sZZd6
+
+var _PagesList = &scdRi
+var _PagesList_member = &sPA31
+
+var _PaginationToken = &sMfLZ
+
+var Plan = &sVSrh
+var Plan_Stages = &sDXk5
+var Plan_RotationIds = &stOUi
+
+var _Policy = &sSqGL
+
+var PreviewOverride = &sRQBO
+var PreviewOverride_NewMembers = &sIP3L
+var PreviewOverride_StartTime = &sLHWp
+var PreviewOverride_EndTime = &swEvb
+
+var _PublicContent = &s4p8B
+
+var _PublicSubject = &s9Mka
+
+var Receipt = &sY0PH
+var Receipt_ContactChannelArn = &skGVc
+var Receipt_ReceiptType = &sCodb
+var Receipt_ReceiptInfo = &s7Kst
+var Receipt_ReceiptTime = &szB9y
+
+var _ReceiptInfo = &sOpGv
+
+var _ReceiptsList = &s0nFS
+var _ReceiptsList_member = &svfg0
+
+var ReceiptType = &sx6aY
+var ReceiptType_DELIVERED = &sp6eU
+var ReceiptType_ERROR = &sgPTQ
+var ReceiptType_READ = &sj21S
+var ReceiptType_SENT = &slobl
+var ReceiptType_STOP = &sge7T
+
+var _RecurrenceMultiplier = &sx1MS
+
+var RecurrenceSettings = &s6FAO
+var RecurrenceSettings_MonthlySettings = &sjao3
+var RecurrenceSettings_WeeklySettings = &sGNWo
+var RecurrenceSettings_DailySettings = &st3Md
+var RecurrenceSettings_NumberOfOnCalls = &scEmw
+var RecurrenceSettings_ShiftCoverages = &s9Agy
+var RecurrenceSettings_RecurrenceMultiplier = &s2gMr
+
+var ResolutionContact = &s5QpN
+var ResolutionContact_ContactArn = &ssZwv
+var ResolutionContact_Type = &sjSgn
+var ResolutionContact_StageIndex = &siTXe
+
+var _ResolutionList = &silkg
+var _ResolutionList_member = &sMrMp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var _RetryAfterSeconds = &sidPf
+
+var _RetryIntervalInMinutes = &szJwM
+
+var Rotation = &sA5V9
+var Rotation_RotationArn = &sRfVD
+var Rotation_Name = &suBcF
+var Rotation_ContactIds = &sS4h0
+var Rotation_StartTime = &svYKO
+var Rotation_TimeZoneId = &sZTI8
+var Rotation_Recurrence = &s0ifk
+
+var _RotationContactsArnList = &sdrlX
+var _RotationContactsArnList_member = &sA5U8
+
+var _RotationName = &s7kxx
+
+var RotationOverride = &ssrTS
+var RotationOverride_RotationOverrideId = &scaYy
+var RotationOverride_NewContactIds = &s4Ime
+var RotationOverride_StartTime = &suSrI
+var RotationOverride_EndTime = &s2nSr
+var RotationOverride_CreateTime = &sGsDt
+
+var _RotationOverrideContactsArnList = &sAHWg
+var _RotationOverrideContactsArnList_member = &s2Smb
+
+var _RotationOverridePreviewMemberList = &sFEY6
+var _RotationOverridePreviewMemberList_member = &sMOcR
+
+var _RotationOverrides = &sHmFD
+var _RotationOverrides_member = &sYhCo
+
+var _RotationPreviewMemberList = &s73Jo
+var _RotationPreviewMemberList_member = &s8sXK
+
+var _Rotations = &spAX3
+var _Rotations_member = &sC6Nx
+
+var RotationShift = &sELG8
+var RotationShift_ContactIds = &sbn16
+var RotationShift_StartTime = &sFagG
+var RotationShift_EndTime = &sZPur
+var RotationShift_Type = &sbvbP
+var RotationShift_ShiftDetails = &sWb1d
+
+var _RotationShifts = &s3iwQ
+var _RotationShifts_member = &srLY0
+
+var _Sender = &saLAn
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_ResourceId = &sqrVz
+var ServiceQuotaExceededException_ResourceType = &sMaID
+var ServiceQuotaExceededException_QuotaCode = &se66I
+var ServiceQuotaExceededException_ServiceCode = &sXda2
+
+var _ShiftCoveragesMap = &sitSI
+var _ShiftCoveragesMap_key = &sDkSU
+var _ShiftCoveragesMap_value = &sWvWK
+
+var ShiftDetails = &s2BmF
+var ShiftDetails_OverriddenContactIds = &s33mr
+
+var ShiftType = &sXKBH
+var ShiftType_REGULAR = &sKvv4
+var ShiftType_OVERRIDDEN = &sqi49
+
+var _SimpleAddress = &sfXyt
+
+var _SsmContactsArn = &sPkLf
+
+var _SsmContactsArnList = &s42ul
+var _SsmContactsArnList_member = &swR3x
+
+var Stage = &swlS6
+var Stage_DurationInMinutes = &sBUe2
+var Stage_Targets = &scYHL
+
+var _StageDurationInMins = &sdJdj
+
+var _StageIndex = &siecr
+
+var _StagesList = &sOGs4
+var _StagesList_member = &sMy87
+
+var _StopReason = &s7RfM
+
+var _String = &sLdlk
+
+var _Subject = &s4NBK
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagsList = &sorst
+var _TagsList_member = &sDXoN
+
+var _TagValue = &sH8rv
+
+var Target = &sdhjO
+var Target_ChannelTargetInfo = &sZadn
+var Target_ContactTargetInfo = &sc8HW
+
+var _TargetsList = &s4gbp
+var _TargetsList_member = &sFyxM
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_QuotaCode = &ssNRa
+var ThrottlingException_ServiceCode = &sh3rv
+var ThrottlingException_RetryAfterSeconds = &sYM1G
+
+var TimeRange = &soAhg
+var TimeRange_StartTime = &s2q0m
+var TimeRange_EndTime = &s4qc6
+
+var _TimeZoneId = &skwq4
+
+var _Uuid = &sSyfD
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+var ValidationException_Fields = &sPlHw
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_Message = &sDjRF
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var WeeklySetting = &sGRPw
+var WeeklySetting_DayOfWeek = &sS434
+var WeeklySetting_HandOffTime = &sP8d6
+
+var _WeeklySettings = &s2Aa5
+var _WeeklySettings_member = &sX08n
+
+var AcceptPageRequest = &sKJWG
+var AcceptPageRequest_PageId = &sIj1L
+var AcceptPageRequest_ContactChannelId = &sGKwL
+var AcceptPageRequest_AcceptType = &sKU4Q
+var AcceptPageRequest_Note = &sFiCr
+var AcceptPageRequest_AcceptCode = &s2yOT
+var AcceptPageRequest_AcceptCodeValidation = &spYEC
+
+var AcceptPageResult = &smxqU
+
+var ActivateContactChannelRequest = &srZee
+var ActivateContactChannelRequest_ContactChannelId = &sfzZ7
+var ActivateContactChannelRequest_ActivationCode = &sJu4h
+
+var ActivateContactChannelResult = &snZyc
+
+var CreateContactChannelRequest = &sfAMf
+var CreateContactChannelRequest_ContactId = &sMN4P
+var CreateContactChannelRequest_Name = &s25Qy
+var CreateContactChannelRequest_Type = &sGvq1
+var CreateContactChannelRequest_DeliveryAddress = &sl0eJ
+var CreateContactChannelRequest_DeferActivation = &sgg81
+var CreateContactChannelRequest_IdempotencyToken = &sAVOi
+
+var CreateContactChannelResult = &sTbfY
+var CreateContactChannelResult_ContactChannelArn = &safUB
+
+var CreateContactRequest = &sjNQy
+var CreateContactRequest_Alias = &sa0CC
+var CreateContactRequest_DisplayName = &syDfV
+var CreateContactRequest_Type = &srr75
+var CreateContactRequest_Plan = &seQRl
+var CreateContactRequest_Tags = &s6aiK
+var CreateContactRequest_IdempotencyToken = &sxVWO
+
+var CreateContactResult = &sAjP6
+var CreateContactResult_ContactArn = &sgN9n
+
+var CreateRotationRequest = &sdzsM
+var CreateRotationRequest_Name = &sVpSu
+var CreateRotationRequest_ContactIds = &s8gRm
+var CreateRotationRequest_StartTime = &smpeW
+var CreateRotationRequest_TimeZoneId = &snkcq
+var CreateRotationRequest_Recurrence = &siMU1
+var CreateRotationRequest_Tags = &s1DRR
+var CreateRotationRequest_IdempotencyToken = &sHrhZ
+
+var CreateRotationResult = &sdJ1U
+var CreateRotationResult_RotationArn = &svSlj
+
+var CreateRotationOverrideRequest = &sHaEf
+var CreateRotationOverrideRequest_RotationId = &sDih2
+var CreateRotationOverrideRequest_NewContactIds = &syFbb
+var CreateRotationOverrideRequest_StartTime = &sx32D
+var CreateRotationOverrideRequest_EndTime = &sqsAq
+var CreateRotationOverrideRequest_IdempotencyToken = &s93F9
+
+var CreateRotationOverrideResult = &sg7Ms
+var CreateRotationOverrideResult_RotationOverrideId = &sS4m1
+
+var DeactivateContactChannelRequest = &sqmke
+var DeactivateContactChannelRequest_ContactChannelId = &swYsn
+
+var DeactivateContactChannelResult = &s3Xed
+
+var DeleteContactChannelRequest = &s7bHZ
+var DeleteContactChannelRequest_ContactChannelId = &slm5X
+
+var DeleteContactChannelResult = &sIunJ
+
+var DeleteContactRequest = &srIDo
+var DeleteContactRequest_ContactId = &sTgYl
+
+var DeleteContactResult = &syYsV
+
+var DeleteRotationRequest = &sfHpa
+var DeleteRotationRequest_RotationId = &snIYm
+
+var DeleteRotationResult = &sF5I5
+
+var DeleteRotationOverrideRequest = &s0bsT
+var DeleteRotationOverrideRequest_RotationId = &szmjW
+var DeleteRotationOverrideRequest_RotationOverrideId = &sCMha
+
+var DeleteRotationOverrideResult = &s6QrN
+
+var DescribeEngagementRequest = &sGrGz
+var DescribeEngagementRequest_EngagementId = &snQuv
+
+var DescribeEngagementResult = &sbKG5
+var DescribeEngagementResult_ContactArn = &sPhp1
+var DescribeEngagementResult_EngagementArn = &sb5Lc
+var DescribeEngagementResult_Sender = &swPCo
+var DescribeEngagementResult_Subject = &smB83
+var DescribeEngagementResult_Content = &snIsr
+var DescribeEngagementResult_PublicSubject = &stCMi
+var DescribeEngagementResult_PublicContent = &sjYjo
+var DescribeEngagementResult_IncidentId = &s2xDZ
+var DescribeEngagementResult_StartTime = &shPdM
+var DescribeEngagementResult_StopTime = &sqqMv
+
+var DescribePageRequest = &saxuo
+var DescribePageRequest_PageId = &s67r6
+
+var DescribePageResult = &sLBBu
+var DescribePageResult_PageArn = &srOfv
+var DescribePageResult_EngagementArn = &strtZ
+var DescribePageResult_ContactArn = &sZQp9
+var DescribePageResult_Sender = &s4cGz
+var DescribePageResult_Subject = &sbAOh
+var DescribePageResult_Content = &sghx9
+var DescribePageResult_PublicSubject = &s01gA
+var DescribePageResult_PublicContent = &sD8la
+var DescribePageResult_IncidentId = &s0BtC
+var DescribePageResult_SentTime = &s2WdC
+var DescribePageResult_ReadTime = &sR9ZL
+var DescribePageResult_DeliveryTime = &sXL92
+
+var GetContactChannelRequest = &s8y2S
+var GetContactChannelRequest_ContactChannelId = &shVby
+
+var GetContactChannelResult = &sJIjn
+var GetContactChannelResult_ContactArn = &s5hHE
+var GetContactChannelResult_ContactChannelArn = &sBqwp
+var GetContactChannelResult_Name = &slsg2
+var GetContactChannelResult_Type = &scrg3
+var GetContactChannelResult_DeliveryAddress = &su1Sr
+var GetContactChannelResult_ActivationStatus = &stF0e
+
+var GetContactRequest = &s6lcr
+var GetContactRequest_ContactId = &svDqi
+
+var GetContactResult = &sSrdJ
+var GetContactResult_ContactArn = &s6r13
+var GetContactResult_Alias = &s3z0F
+var GetContactResult_DisplayName = &sgykh
+var GetContactResult_Type = &se766
+var GetContactResult_Plan = &sTTV7
+
+var GetContactPolicyRequest = &sLZl5
+var GetContactPolicyRequest_ContactArn = &sN7Oq
+
+var GetContactPolicyResult = &sEeKb
+var GetContactPolicyResult_ContactArn = &szgwu
+var GetContactPolicyResult_Policy = &s4QEA
+
+var GetRotationRequest = &sWWed
+var GetRotationRequest_RotationId = &sn1yd
+
+var GetRotationResult = &sG4ut
+var GetRotationResult_RotationArn = &sw6kz
+var GetRotationResult_Name = &sMkXh
+var GetRotationResult_ContactIds = &sZtEZ
+var GetRotationResult_StartTime = &sTQdu
+var GetRotationResult_TimeZoneId = &sKxPr
+var GetRotationResult_Recurrence = &snaBr
+
+var GetRotationOverrideRequest = &sVrig
+var GetRotationOverrideRequest_RotationId = &sFziw
+var GetRotationOverrideRequest_RotationOverrideId = &s20ZS
+
+var GetRotationOverrideResult = &sMH8J
+var GetRotationOverrideResult_RotationOverrideId = &stzdH
+var GetRotationOverrideResult_RotationArn = &sZdeN
+var GetRotationOverrideResult_NewContactIds = &spcln
+var GetRotationOverrideResult_StartTime = &sOn8p
+var GetRotationOverrideResult_EndTime = &sTSKx
+var GetRotationOverrideResult_CreateTime = &sMAqT
+
+var ListContactChannelsRequest = &skOwJ
+var ListContactChannelsRequest_ContactId = &s2jYx
+var ListContactChannelsRequest_NextToken = &s4XEn
+var ListContactChannelsRequest_MaxResults = &sw3rF
+
+var ListContactChannelsResult = &sjmfu
+var ListContactChannelsResult_NextToken = &sbcH5
+var ListContactChannelsResult_ContactChannels = &s04Wg
+
+var ListContactsRequest = &sHT4g
+var ListContactsRequest_NextToken = &sQiSM
+var ListContactsRequest_MaxResults = &s1IkO
+var ListContactsRequest_AliasPrefix = &saXmN
+var ListContactsRequest_Type = &s0JiE
+
+var ListContactsResult = &snnAw
+var ListContactsResult_NextToken = &sQNFg
+var ListContactsResult_Contacts = &sO5yV
+
+var ListEngagementsRequest = &sxpt1
+var ListEngagementsRequest_NextToken = &sOwnC
+var ListEngagementsRequest_MaxResults = &sPuEf
+var ListEngagementsRequest_IncidentId = &s8aM9
+var ListEngagementsRequest_TimeRangeValue = &sDVqw
+
+var ListEngagementsResult = &sN8BS
+var ListEngagementsResult_NextToken = &s4sSc
+var ListEngagementsResult_Engagements = &snaXK
+
+var ListPageReceiptsRequest = &sNdux
+var ListPageReceiptsRequest_PageId = &svBvd
+var ListPageReceiptsRequest_NextToken = &sEqxq
+var ListPageReceiptsRequest_MaxResults = &sLxA4
+
+var ListPageReceiptsResult = &sOKWx
+var ListPageReceiptsResult_NextToken = &sfcpg
+var ListPageReceiptsResult_Receipts = &sCL4l
+
+var ListPageResolutionsRequest = &sccu5
+var ListPageResolutionsRequest_NextToken = &s0LCx
+var ListPageResolutionsRequest_PageId = &sakqq
+
+var ListPageResolutionsResult = &sxGdH
+var ListPageResolutionsResult_NextToken = &sXL6F
+var ListPageResolutionsResult_PageResolutions = &sFTf8
+
+var ListPagesByContactRequest = &sna6n
+var ListPagesByContactRequest_ContactId = &sP5nH
+var ListPagesByContactRequest_NextToken = &s4o3Y
+var ListPagesByContactRequest_MaxResults = &s7Z63
+
+var ListPagesByContactResult = &sqN0n
+var ListPagesByContactResult_NextToken = &so0f9
+var ListPagesByContactResult_Pages = &sPWYI
+
+var ListPagesByEngagementRequest = &s8Jnf
+var ListPagesByEngagementRequest_EngagementId = &svcEq
+var ListPagesByEngagementRequest_NextToken = &sZfhk
+var ListPagesByEngagementRequest_MaxResults = &sVKSR
+
+var ListPagesByEngagementResult = &sVzcI
+var ListPagesByEngagementResult_NextToken = &sDPIn
+var ListPagesByEngagementResult_Pages = &sCHkp
+
+var ListPreviewRotationShiftsRequest = &sHr1E
+var ListPreviewRotationShiftsRequest_RotationStartTime = &sI8aD
+var ListPreviewRotationShiftsRequest_StartTime = &suEU9
+var ListPreviewRotationShiftsRequest_EndTime = &si0e1
+var ListPreviewRotationShiftsRequest_Members = &sl9oB
+var ListPreviewRotationShiftsRequest_TimeZoneId = &sLa7Z
+var ListPreviewRotationShiftsRequest_Recurrence = &sMlWM
+var ListPreviewRotationShiftsRequest_Overrides = &sPH47
+var ListPreviewRotationShiftsRequest_NextToken = &sDH3u
+var ListPreviewRotationShiftsRequest_MaxResults = &sDmdT
+
+var ListPreviewRotationShiftsResult = &sc5ic
+var ListPreviewRotationShiftsResult_RotationShifts = &s2Pci
+var ListPreviewRotationShiftsResult_NextToken = &s2b0D
+
+var ListRotationOverridesRequest = &sO206
+var ListRotationOverridesRequest_RotationId = &sMQii
+var ListRotationOverridesRequest_StartTime = &s95sL
+var ListRotationOverridesRequest_EndTime = &srFtS
+var ListRotationOverridesRequest_NextToken = &s2Kjv
+var ListRotationOverridesRequest_MaxResults = &sweMQ
+
+var ListRotationOverridesResult = &s0ReJ
+var ListRotationOverridesResult_RotationOverrides = &shc2h
+var ListRotationOverridesResult_NextToken = &sLRhc
+
+var ListRotationShiftsRequest = &s72iy
+var ListRotationShiftsRequest_RotationId = &sNCRQ
+var ListRotationShiftsRequest_StartTime = &sMxz2
+var ListRotationShiftsRequest_EndTime = &sw5gX
+var ListRotationShiftsRequest_NextToken = &sgmYU
+var ListRotationShiftsRequest_MaxResults = &s6tkZ
+
+var ListRotationShiftsResult = &sukcn
+var ListRotationShiftsResult_RotationShifts = &sBzfL
+var ListRotationShiftsResult_NextToken = &sRkjG
+
+var ListRotationsRequest = &sob76
+var ListRotationsRequest_RotationNamePrefix = &s0BOV
+var ListRotationsRequest_NextToken = &sur6r
+var ListRotationsRequest_MaxResults = &sOhD3
+
+var ListRotationsResult = &sR0T4
+var ListRotationsResult_NextToken = &sqShL
+var ListRotationsResult_Rotations = &s6R0l
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResult = &sq0Qz
+var ListTagsForResourceResult_Tags = &sKHuR
+
+var PutContactPolicyRequest = &sB1vp
+var PutContactPolicyRequest_ContactArn = &sWgj3
+var PutContactPolicyRequest_Policy = &sgP2B
+
+var PutContactPolicyResult = &sC3ci
+
+var SendActivationCodeRequest = &saNxe
+var SendActivationCodeRequest_ContactChannelId = &sH8Pr
+
+var SendActivationCodeResult = &sliwG
+
+var StartEngagementRequest = &ssCe2
+var StartEngagementRequest_ContactId = &sidJd
+var StartEngagementRequest_Sender = &sbdAj
+var StartEngagementRequest_Subject = &sufIJ
+var StartEngagementRequest_Content = &sKdNw
+var StartEngagementRequest_PublicSubject = &sF3lJ
+var StartEngagementRequest_PublicContent = &sVPhp
+var StartEngagementRequest_IncidentId = &soeWG
+var StartEngagementRequest_IdempotencyToken = &s4V24
+
+var StartEngagementResult = &sODug
+var StartEngagementResult_EngagementArn = &sppXB
+
+var StopEngagementRequest = &s6pjm
+var StopEngagementRequest_EngagementId = &srvk9
+var StopEngagementRequest_Reason = &sP1bh
+
+var StopEngagementResult = &sEYlb
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResult = &sejn4
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResult = &spciD
+
+var UpdateContactChannelRequest = &sKkk8
+var UpdateContactChannelRequest_ContactChannelId = &sGXCn
+var UpdateContactChannelRequest_Name = &sVLij
+var UpdateContactChannelRequest_DeliveryAddress = &snb7X
+
+var UpdateContactChannelResult = &soI69
+
+var UpdateContactRequest = &s4U01
+var UpdateContactRequest_ContactId = &sd9ov
+var UpdateContactRequest_DisplayName = &srcU9
+var UpdateContactRequest_Plan = &s1Fty
+
+var UpdateContactResult = &si0qB
+
+var UpdateRotationRequest = &s1h32
+var UpdateRotationRequest_RotationId = &saCP1
+var UpdateRotationRequest_ContactIds = &sGuWH
+var UpdateRotationRequest_StartTime = &sx1eR
+var UpdateRotationRequest_TimeZoneId = &sLwej
+var UpdateRotationRequest_Recurrence = &stRiD
+
+var UpdateRotationResult = &sQAyH
+
+var SSMContacts = &smithy.ServiceSchema{Schema: &sg5q5, Version: "2021-05-03"}

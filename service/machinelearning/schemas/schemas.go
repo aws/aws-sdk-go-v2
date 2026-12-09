@@ -7,2332 +7,1948 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddTags                                                smithy.SchemaExtensions
-	eCreateBatchPrediction                                  smithy.SchemaExtensions
-	eCreateDataSourceFromRDS                                smithy.SchemaExtensions
-	eCreateDataSourceFromRedshift                           smithy.SchemaExtensions
-	eCreateDataSourceFromS3                                 smithy.SchemaExtensions
-	eCreateEvaluation                                       smithy.SchemaExtensions
-	eCreateMLModel                                          smithy.SchemaExtensions
-	eCreateRealtimeEndpoint                                 smithy.SchemaExtensions
-	eDeleteBatchPrediction                                  smithy.SchemaExtensions
-	eDeleteDataSource                                       smithy.SchemaExtensions
-	eDeleteEvaluation                                       smithy.SchemaExtensions
-	eDeleteMLModel                                          smithy.SchemaExtensions
-	eDeleteRealtimeEndpoint                                 smithy.SchemaExtensions
-	eDeleteTags                                             smithy.SchemaExtensions
-	eDescribeBatchPredictions                               smithy.SchemaExtensions
-	eDescribeDataSources                                    smithy.SchemaExtensions
-	eDescribeEvaluations                                    smithy.SchemaExtensions
-	eDescribeMLModels                                       smithy.SchemaExtensions
-	eDescribeTags                                           smithy.SchemaExtensions
-	eGetBatchPrediction                                     smithy.SchemaExtensions
-	eGetDataSource                                          smithy.SchemaExtensions
-	eGetEvaluation                                          smithy.SchemaExtensions
-	eGetMLModel                                             smithy.SchemaExtensions
-	ePredict                                                smithy.SchemaExtensions
-	eUpdateBatchPrediction                                  smithy.SchemaExtensions
-	eUpdateDataSource                                       smithy.SchemaExtensions
-	eUpdateEvaluation                                       smithy.SchemaExtensions
-	eUpdateMLModel                                          smithy.SchemaExtensions
-	e_AmazonML_20141212                                     smithy.SchemaExtensions
-	eAlgorithm                                              smithy.SchemaExtensions
-	eAlgorithm_SGD                                          smithy.SchemaExtensions
-	e_AwsUserArn                                            smithy.SchemaExtensions
-	eBatchPrediction                                        smithy.SchemaExtensions
-	eBatchPrediction_BatchPredictionId                      smithy.SchemaExtensions
-	eBatchPrediction_MLModelId                              smithy.SchemaExtensions
-	eBatchPrediction_BatchPredictionDataSourceId            smithy.SchemaExtensions
-	eBatchPrediction_InputDataLocationS3                    smithy.SchemaExtensions
-	eBatchPrediction_CreatedByIamUser                       smithy.SchemaExtensions
-	eBatchPrediction_CreatedAt                              smithy.SchemaExtensions
-	eBatchPrediction_LastUpdatedAt                          smithy.SchemaExtensions
-	eBatchPrediction_Name                                   smithy.SchemaExtensions
-	eBatchPrediction_Status                                 smithy.SchemaExtensions
-	eBatchPrediction_OutputUri                              smithy.SchemaExtensions
-	eBatchPrediction_Message                                smithy.SchemaExtensions
-	eBatchPrediction_ComputeTime                            smithy.SchemaExtensions
-	eBatchPrediction_FinishedAt                             smithy.SchemaExtensions
-	eBatchPrediction_StartedAt                              smithy.SchemaExtensions
-	eBatchPrediction_TotalRecordCount                       smithy.SchemaExtensions
-	eBatchPrediction_InvalidRecordCount                     smithy.SchemaExtensions
-	eBatchPredictionFilterVariable                          smithy.SchemaExtensions
-	eBatchPredictionFilterVariable_CREATED_AT               smithy.SchemaExtensions
-	eBatchPredictionFilterVariable_LAST_UPDATED_AT          smithy.SchemaExtensions
-	eBatchPredictionFilterVariable_STATUS                   smithy.SchemaExtensions
-	eBatchPredictionFilterVariable_NAME                     smithy.SchemaExtensions
-	eBatchPredictionFilterVariable_IAM_USER                 smithy.SchemaExtensions
-	eBatchPredictionFilterVariable_ML_MODEL_ID              smithy.SchemaExtensions
-	eBatchPredictionFilterVariable_DATASOURCE_ID            smithy.SchemaExtensions
-	eBatchPredictionFilterVariable_DATA_URI                 smithy.SchemaExtensions
-	e_BatchPredictions                                      smithy.SchemaExtensions
-	e_BatchPredictions_member                               smithy.SchemaExtensions
-	e_ComparatorValue                                       smithy.SchemaExtensions
-	e_ComputeStatistics                                     smithy.SchemaExtensions
-	e_DataRearrangement                                     smithy.SchemaExtensions
-	e_DataSchema                                            smithy.SchemaExtensions
-	eDataSource                                             smithy.SchemaExtensions
-	eDataSource_DataSourceId                                smithy.SchemaExtensions
-	eDataSource_DataLocationS3                              smithy.SchemaExtensions
-	eDataSource_DataRearrangement                           smithy.SchemaExtensions
-	eDataSource_CreatedByIamUser                            smithy.SchemaExtensions
-	eDataSource_CreatedAt                                   smithy.SchemaExtensions
-	eDataSource_LastUpdatedAt                               smithy.SchemaExtensions
-	eDataSource_DataSizeInBytes                             smithy.SchemaExtensions
-	eDataSource_NumberOfFiles                               smithy.SchemaExtensions
-	eDataSource_Name                                        smithy.SchemaExtensions
-	eDataSource_Status                                      smithy.SchemaExtensions
-	eDataSource_Message                                     smithy.SchemaExtensions
-	eDataSource_RedshiftMetadata                            smithy.SchemaExtensions
-	eDataSource_RDSMetadata                                 smithy.SchemaExtensions
-	eDataSource_RoleARN                                     smithy.SchemaExtensions
-	eDataSource_ComputeStatistics                           smithy.SchemaExtensions
-	eDataSource_ComputeTime                                 smithy.SchemaExtensions
-	eDataSource_FinishedAt                                  smithy.SchemaExtensions
-	eDataSource_StartedAt                                   smithy.SchemaExtensions
-	eDataSourceFilterVariable                               smithy.SchemaExtensions
-	eDataSourceFilterVariable_CREATED_AT                    smithy.SchemaExtensions
-	eDataSourceFilterVariable_LAST_UPDATED_AT               smithy.SchemaExtensions
-	eDataSourceFilterVariable_STATUS                        smithy.SchemaExtensions
-	eDataSourceFilterVariable_NAME                          smithy.SchemaExtensions
-	eDataSourceFilterVariable_DATA_URI                      smithy.SchemaExtensions
-	eDataSourceFilterVariable_IAM_USER                      smithy.SchemaExtensions
-	e_DataSources                                           smithy.SchemaExtensions
-	e_DataSources_member                                    smithy.SchemaExtensions
-	eDetailsAttributes                                      smithy.SchemaExtensions
-	eDetailsAttributes_PREDICTIVE_MODEL_TYPE                smithy.SchemaExtensions
-	eDetailsAttributes_ALGORITHM                            smithy.SchemaExtensions
-	e_DetailsMap                                            smithy.SchemaExtensions
-	e_DetailsMap_key                                        smithy.SchemaExtensions
-	e_DetailsMap_value                                      smithy.SchemaExtensions
-	e_DetailsValue                                          smithy.SchemaExtensions
-	e_EDPPipelineId                                         smithy.SchemaExtensions
-	e_EDPResourceRole                                       smithy.SchemaExtensions
-	e_EDPSecurityGroupId                                    smithy.SchemaExtensions
-	e_EDPSecurityGroupIds                                   smithy.SchemaExtensions
-	e_EDPSecurityGroupIds_member                            smithy.SchemaExtensions
-	e_EDPServiceRole                                        smithy.SchemaExtensions
-	e_EDPSubnetId                                           smithy.SchemaExtensions
-	e_EntityId                                              smithy.SchemaExtensions
-	e_EntityName                                            smithy.SchemaExtensions
-	eEntityStatus                                           smithy.SchemaExtensions
-	eEntityStatus_PENDING                                   smithy.SchemaExtensions
-	eEntityStatus_INPROGRESS                                smithy.SchemaExtensions
-	eEntityStatus_FAILED                                    smithy.SchemaExtensions
-	eEntityStatus_COMPLETED                                 smithy.SchemaExtensions
-	eEntityStatus_DELETED                                   smithy.SchemaExtensions
-	e_EpochTime                                             smithy.SchemaExtensions
-	e_ErrorCode                                             smithy.SchemaExtensions
-	e_ErrorMessage                                          smithy.SchemaExtensions
-	eEvaluation                                             smithy.SchemaExtensions
-	eEvaluation_EvaluationId                                smithy.SchemaExtensions
-	eEvaluation_MLModelId                                   smithy.SchemaExtensions
-	eEvaluation_EvaluationDataSourceId                      smithy.SchemaExtensions
-	eEvaluation_InputDataLocationS3                         smithy.SchemaExtensions
-	eEvaluation_CreatedByIamUser                            smithy.SchemaExtensions
-	eEvaluation_CreatedAt                                   smithy.SchemaExtensions
-	eEvaluation_LastUpdatedAt                               smithy.SchemaExtensions
-	eEvaluation_Name                                        smithy.SchemaExtensions
-	eEvaluation_Status                                      smithy.SchemaExtensions
-	eEvaluation_PerformanceMetrics                          smithy.SchemaExtensions
-	eEvaluation_Message                                     smithy.SchemaExtensions
-	eEvaluation_ComputeTime                                 smithy.SchemaExtensions
-	eEvaluation_FinishedAt                                  smithy.SchemaExtensions
-	eEvaluation_StartedAt                                   smithy.SchemaExtensions
-	eEvaluationFilterVariable                               smithy.SchemaExtensions
-	eEvaluationFilterVariable_CREATED_AT                    smithy.SchemaExtensions
-	eEvaluationFilterVariable_LAST_UPDATED_AT               smithy.SchemaExtensions
-	eEvaluationFilterVariable_STATUS                        smithy.SchemaExtensions
-	eEvaluationFilterVariable_NAME                          smithy.SchemaExtensions
-	eEvaluationFilterVariable_IAM_USER                      smithy.SchemaExtensions
-	eEvaluationFilterVariable_ML_MODEL_ID                   smithy.SchemaExtensions
-	eEvaluationFilterVariable_DATASOURCE_ID                 smithy.SchemaExtensions
-	eEvaluationFilterVariable_DATA_URI                      smithy.SchemaExtensions
-	e_Evaluations                                           smithy.SchemaExtensions
-	e_Evaluations_member                                    smithy.SchemaExtensions
-	e_floatLabel                                            smithy.SchemaExtensions
-	eIdempotentParameterMismatchException                   smithy.SchemaExtensions
-	eIdempotentParameterMismatchException_message           smithy.SchemaExtensions
-	eIdempotentParameterMismatchException_code              smithy.SchemaExtensions
-	e_IntegerType                                           smithy.SchemaExtensions
-	eInternalServerException                                smithy.SchemaExtensions
-	eInternalServerException_message                        smithy.SchemaExtensions
-	eInternalServerException_code                           smithy.SchemaExtensions
-	eInvalidInputException                                  smithy.SchemaExtensions
-	eInvalidInputException_message                          smithy.SchemaExtensions
-	eInvalidInputException_code                             smithy.SchemaExtensions
-	eInvalidTagException                                    smithy.SchemaExtensions
-	eInvalidTagException_message                            smithy.SchemaExtensions
-	e_Label                                                 smithy.SchemaExtensions
-	eLimitExceededException                                 smithy.SchemaExtensions
-	eLimitExceededException_message                         smithy.SchemaExtensions
-	eLimitExceededException_code                            smithy.SchemaExtensions
-	e_LongType                                              smithy.SchemaExtensions
-	e_Message                                               smithy.SchemaExtensions
-	eMLModel                                                smithy.SchemaExtensions
-	eMLModel_MLModelId                                      smithy.SchemaExtensions
-	eMLModel_TrainingDataSourceId                           smithy.SchemaExtensions
-	eMLModel_CreatedByIamUser                               smithy.SchemaExtensions
-	eMLModel_CreatedAt                                      smithy.SchemaExtensions
-	eMLModel_LastUpdatedAt                                  smithy.SchemaExtensions
-	eMLModel_Name                                           smithy.SchemaExtensions
-	eMLModel_Status                                         smithy.SchemaExtensions
-	eMLModel_SizeInBytes                                    smithy.SchemaExtensions
-	eMLModel_EndpointInfo                                   smithy.SchemaExtensions
-	eMLModel_TrainingParameters                             smithy.SchemaExtensions
-	eMLModel_InputDataLocationS3                            smithy.SchemaExtensions
-	eMLModel_Algorithm                                      smithy.SchemaExtensions
-	eMLModel_MLModelType                                    smithy.SchemaExtensions
-	eMLModel_ScoreThreshold                                 smithy.SchemaExtensions
-	eMLModel_ScoreThresholdLastUpdatedAt                    smithy.SchemaExtensions
-	eMLModel_Message                                        smithy.SchemaExtensions
-	eMLModel_ComputeTime                                    smithy.SchemaExtensions
-	eMLModel_FinishedAt                                     smithy.SchemaExtensions
-	eMLModel_StartedAt                                      smithy.SchemaExtensions
-	eMLModelFilterVariable                                  smithy.SchemaExtensions
-	eMLModelFilterVariable_CREATED_AT                       smithy.SchemaExtensions
-	eMLModelFilterVariable_LAST_UPDATED_AT                  smithy.SchemaExtensions
-	eMLModelFilterVariable_STATUS                           smithy.SchemaExtensions
-	eMLModelFilterVariable_NAME                             smithy.SchemaExtensions
-	eMLModelFilterVariable_IAM_USER                         smithy.SchemaExtensions
-	eMLModelFilterVariable_TRAINING_DATASOURCE_ID           smithy.SchemaExtensions
-	eMLModelFilterVariable_REAL_TIME_ENDPOINT_STATUS        smithy.SchemaExtensions
-	eMLModelFilterVariable_ML_MODEL_TYPE                    smithy.SchemaExtensions
-	eMLModelFilterVariable_ALGORITHM                        smithy.SchemaExtensions
-	eMLModelFilterVariable_TRAINING_DATA_URI                smithy.SchemaExtensions
-	e_MLModelName                                           smithy.SchemaExtensions
-	e_MLModels                                              smithy.SchemaExtensions
-	e_MLModels_member                                       smithy.SchemaExtensions
-	eMLModelType                                            smithy.SchemaExtensions
-	eMLModelType_REGRESSION                                 smithy.SchemaExtensions
-	eMLModelType_BINARY                                     smithy.SchemaExtensions
-	eMLModelType_MULTICLASS                                 smithy.SchemaExtensions
-	e_PageLimit                                             smithy.SchemaExtensions
-	ePerformanceMetrics                                     smithy.SchemaExtensions
-	ePerformanceMetrics_Properties                          smithy.SchemaExtensions
-	e_PerformanceMetricsProperties                          smithy.SchemaExtensions
-	e_PerformanceMetricsProperties_key                      smithy.SchemaExtensions
-	e_PerformanceMetricsProperties_value                    smithy.SchemaExtensions
-	e_PerformanceMetricsPropertyKey                         smithy.SchemaExtensions
-	e_PerformanceMetricsPropertyValue                       smithy.SchemaExtensions
-	ePrediction                                             smithy.SchemaExtensions
-	ePrediction_predictedLabel                              smithy.SchemaExtensions
-	ePrediction_predictedValue                              smithy.SchemaExtensions
-	ePrediction_predictedScores                             smithy.SchemaExtensions
-	ePrediction_details                                     smithy.SchemaExtensions
-	ePredictorNotMountedException                           smithy.SchemaExtensions
-	ePredictorNotMountedException_message                   smithy.SchemaExtensions
-	e_PresignedS3Url                                        smithy.SchemaExtensions
-	eRDSDatabase                                            smithy.SchemaExtensions
-	eRDSDatabase_InstanceIdentifier                         smithy.SchemaExtensions
-	eRDSDatabase_DatabaseName                               smithy.SchemaExtensions
-	eRDSDatabaseCredentials                                 smithy.SchemaExtensions
-	eRDSDatabaseCredentials_Username                        smithy.SchemaExtensions
-	eRDSDatabaseCredentials_Password                        smithy.SchemaExtensions
-	e_RDSDatabaseName                                       smithy.SchemaExtensions
-	e_RDSDatabasePassword                                   smithy.SchemaExtensions
-	e_RDSDatabaseUsername                                   smithy.SchemaExtensions
-	eRDSDataSpec                                            smithy.SchemaExtensions
-	eRDSDataSpec_DatabaseInformation                        smithy.SchemaExtensions
-	eRDSDataSpec_SelectSqlQuery                             smithy.SchemaExtensions
-	eRDSDataSpec_DatabaseCredentials                        smithy.SchemaExtensions
-	eRDSDataSpec_S3StagingLocation                          smithy.SchemaExtensions
-	eRDSDataSpec_DataRearrangement                          smithy.SchemaExtensions
-	eRDSDataSpec_DataSchema                                 smithy.SchemaExtensions
-	eRDSDataSpec_DataSchemaUri                              smithy.SchemaExtensions
-	eRDSDataSpec_ResourceRole                               smithy.SchemaExtensions
-	eRDSDataSpec_ServiceRole                                smithy.SchemaExtensions
-	eRDSDataSpec_SubnetId                                   smithy.SchemaExtensions
-	eRDSDataSpec_SecurityGroupIds                           smithy.SchemaExtensions
-	e_RDSInstanceIdentifier                                 smithy.SchemaExtensions
-	eRDSMetadata                                            smithy.SchemaExtensions
-	eRDSMetadata_Database                                   smithy.SchemaExtensions
-	eRDSMetadata_DatabaseUserName                           smithy.SchemaExtensions
-	eRDSMetadata_SelectSqlQuery                             smithy.SchemaExtensions
-	eRDSMetadata_ResourceRole                               smithy.SchemaExtensions
-	eRDSMetadata_ServiceRole                                smithy.SchemaExtensions
-	eRDSMetadata_DataPipelineId                             smithy.SchemaExtensions
-	e_RDSSelectSqlQuery                                     smithy.SchemaExtensions
-	eRealtimeEndpointInfo                                   smithy.SchemaExtensions
-	eRealtimeEndpointInfo_PeakRequestsPerSecond             smithy.SchemaExtensions
-	eRealtimeEndpointInfo_CreatedAt                         smithy.SchemaExtensions
-	eRealtimeEndpointInfo_EndpointUrl                       smithy.SchemaExtensions
-	eRealtimeEndpointInfo_EndpointStatus                    smithy.SchemaExtensions
-	eRealtimeEndpointStatus                                 smithy.SchemaExtensions
-	eRealtimeEndpointStatus_NONE                            smithy.SchemaExtensions
-	eRealtimeEndpointStatus_READY                           smithy.SchemaExtensions
-	eRealtimeEndpointStatus_UPDATING                        smithy.SchemaExtensions
-	eRealtimeEndpointStatus_FAILED                          smithy.SchemaExtensions
-	e_Recipe                                                smithy.SchemaExtensions
-	e_Record                                                smithy.SchemaExtensions
-	e_Record_key                                            smithy.SchemaExtensions
-	e_Record_value                                          smithy.SchemaExtensions
-	e_RedshiftClusterIdentifier                             smithy.SchemaExtensions
-	eRedshiftDatabase                                       smithy.SchemaExtensions
-	eRedshiftDatabase_DatabaseName                          smithy.SchemaExtensions
-	eRedshiftDatabase_ClusterIdentifier                     smithy.SchemaExtensions
-	eRedshiftDatabaseCredentials                            smithy.SchemaExtensions
-	eRedshiftDatabaseCredentials_Username                   smithy.SchemaExtensions
-	eRedshiftDatabaseCredentials_Password                   smithy.SchemaExtensions
-	e_RedshiftDatabaseName                                  smithy.SchemaExtensions
-	e_RedshiftDatabasePassword                              smithy.SchemaExtensions
-	e_RedshiftDatabaseUsername                              smithy.SchemaExtensions
-	eRedshiftDataSpec                                       smithy.SchemaExtensions
-	eRedshiftDataSpec_DatabaseInformation                   smithy.SchemaExtensions
-	eRedshiftDataSpec_SelectSqlQuery                        smithy.SchemaExtensions
-	eRedshiftDataSpec_DatabaseCredentials                   smithy.SchemaExtensions
-	eRedshiftDataSpec_S3StagingLocation                     smithy.SchemaExtensions
-	eRedshiftDataSpec_DataRearrangement                     smithy.SchemaExtensions
-	eRedshiftDataSpec_DataSchema                            smithy.SchemaExtensions
-	eRedshiftDataSpec_DataSchemaUri                         smithy.SchemaExtensions
-	eRedshiftMetadata                                       smithy.SchemaExtensions
-	eRedshiftMetadata_RedshiftDatabase                      smithy.SchemaExtensions
-	eRedshiftMetadata_DatabaseUserName                      smithy.SchemaExtensions
-	eRedshiftMetadata_SelectSqlQuery                        smithy.SchemaExtensions
-	e_RedshiftSelectSqlQuery                                smithy.SchemaExtensions
-	eResourceNotFoundException                              smithy.SchemaExtensions
-	eResourceNotFoundException_message                      smithy.SchemaExtensions
-	eResourceNotFoundException_code                         smithy.SchemaExtensions
-	e_RoleARN                                               smithy.SchemaExtensions
-	eS3DataSpec                                             smithy.SchemaExtensions
-	eS3DataSpec_DataLocationS3                              smithy.SchemaExtensions
-	eS3DataSpec_DataRearrangement                           smithy.SchemaExtensions
-	eS3DataSpec_DataSchema                                  smithy.SchemaExtensions
-	eS3DataSpec_DataSchemaLocationS3                        smithy.SchemaExtensions
-	e_S3Url                                                 smithy.SchemaExtensions
-	e_ScoreThreshold                                        smithy.SchemaExtensions
-	e_ScoreValue                                            smithy.SchemaExtensions
-	e_ScoreValuePerLabelMap                                 smithy.SchemaExtensions
-	e_ScoreValuePerLabelMap_key                             smithy.SchemaExtensions
-	e_ScoreValuePerLabelMap_value                           smithy.SchemaExtensions
-	eSortOrder                                              smithy.SchemaExtensions
-	eSortOrder_ASC                                          smithy.SchemaExtensions
-	eSortOrder_DSC                                          smithy.SchemaExtensions
-	e_StringType                                            smithy.SchemaExtensions
-	eTag                                                    smithy.SchemaExtensions
-	eTag_Key                                                smithy.SchemaExtensions
-	eTag_Value                                              smithy.SchemaExtensions
-	eTaggableResourceType                                   smithy.SchemaExtensions
-	eTaggableResourceType_BATCH_PREDICTION                  smithy.SchemaExtensions
-	eTaggableResourceType_DATASOURCE                        smithy.SchemaExtensions
-	eTaggableResourceType_EVALUATION                        smithy.SchemaExtensions
-	eTaggableResourceType_ML_MODEL                          smithy.SchemaExtensions
-	e_TagKey                                                smithy.SchemaExtensions
-	e_TagKeyList                                            smithy.SchemaExtensions
-	e_TagKeyList_member                                     smithy.SchemaExtensions
-	eTagLimitExceededException                              smithy.SchemaExtensions
-	eTagLimitExceededException_message                      smithy.SchemaExtensions
-	e_TagList                                               smithy.SchemaExtensions
-	e_TagList_member                                        smithy.SchemaExtensions
-	e_TagValue                                              smithy.SchemaExtensions
-	e_TrainingParameters                                    smithy.SchemaExtensions
-	e_TrainingParameters_key                                smithy.SchemaExtensions
-	e_TrainingParameters_value                              smithy.SchemaExtensions
-	e_VariableName                                          smithy.SchemaExtensions
-	e_VariableValue                                         smithy.SchemaExtensions
-	e_Verbose                                               smithy.SchemaExtensions
-	e_VipURL                                                smithy.SchemaExtensions
-	eAddTagsInput                                           smithy.SchemaExtensions
-	eAddTagsInput_Tags                                      smithy.SchemaExtensions
-	eAddTagsInput_ResourceId                                smithy.SchemaExtensions
-	eAddTagsInput_ResourceType                              smithy.SchemaExtensions
-	eAddTagsOutput                                          smithy.SchemaExtensions
-	eAddTagsOutput_ResourceId                               smithy.SchemaExtensions
-	eAddTagsOutput_ResourceType                             smithy.SchemaExtensions
-	eCreateBatchPredictionInput                             smithy.SchemaExtensions
-	eCreateBatchPredictionInput_BatchPredictionId           smithy.SchemaExtensions
-	eCreateBatchPredictionInput_BatchPredictionName         smithy.SchemaExtensions
-	eCreateBatchPredictionInput_MLModelId                   smithy.SchemaExtensions
-	eCreateBatchPredictionInput_BatchPredictionDataSourceId smithy.SchemaExtensions
-	eCreateBatchPredictionInput_OutputUri                   smithy.SchemaExtensions
-	eCreateBatchPredictionOutput                            smithy.SchemaExtensions
-	eCreateBatchPredictionOutput_BatchPredictionId          smithy.SchemaExtensions
-	eCreateDataSourceFromRDSInput                           smithy.SchemaExtensions
-	eCreateDataSourceFromRDSInput_DataSourceId              smithy.SchemaExtensions
-	eCreateDataSourceFromRDSInput_DataSourceName            smithy.SchemaExtensions
-	eCreateDataSourceFromRDSInput_RDSData                   smithy.SchemaExtensions
-	eCreateDataSourceFromRDSInput_RoleARN                   smithy.SchemaExtensions
-	eCreateDataSourceFromRDSInput_ComputeStatistics         smithy.SchemaExtensions
-	eCreateDataSourceFromRDSOutput                          smithy.SchemaExtensions
-	eCreateDataSourceFromRDSOutput_DataSourceId             smithy.SchemaExtensions
-	eCreateDataSourceFromRedshiftInput                      smithy.SchemaExtensions
-	eCreateDataSourceFromRedshiftInput_DataSourceId         smithy.SchemaExtensions
-	eCreateDataSourceFromRedshiftInput_DataSourceName       smithy.SchemaExtensions
-	eCreateDataSourceFromRedshiftInput_DataSpec             smithy.SchemaExtensions
-	eCreateDataSourceFromRedshiftInput_RoleARN              smithy.SchemaExtensions
-	eCreateDataSourceFromRedshiftInput_ComputeStatistics    smithy.SchemaExtensions
-	eCreateDataSourceFromRedshiftOutput                     smithy.SchemaExtensions
-	eCreateDataSourceFromRedshiftOutput_DataSourceId        smithy.SchemaExtensions
-	eCreateDataSourceFromS3Input                            smithy.SchemaExtensions
-	eCreateDataSourceFromS3Input_DataSourceId               smithy.SchemaExtensions
-	eCreateDataSourceFromS3Input_DataSourceName             smithy.SchemaExtensions
-	eCreateDataSourceFromS3Input_DataSpec                   smithy.SchemaExtensions
-	eCreateDataSourceFromS3Input_ComputeStatistics          smithy.SchemaExtensions
-	eCreateDataSourceFromS3Output                           smithy.SchemaExtensions
-	eCreateDataSourceFromS3Output_DataSourceId              smithy.SchemaExtensions
-	eCreateEvaluationInput                                  smithy.SchemaExtensions
-	eCreateEvaluationInput_EvaluationId                     smithy.SchemaExtensions
-	eCreateEvaluationInput_EvaluationName                   smithy.SchemaExtensions
-	eCreateEvaluationInput_MLModelId                        smithy.SchemaExtensions
-	eCreateEvaluationInput_EvaluationDataSourceId           smithy.SchemaExtensions
-	eCreateEvaluationOutput                                 smithy.SchemaExtensions
-	eCreateEvaluationOutput_EvaluationId                    smithy.SchemaExtensions
-	eCreateMLModelInput                                     smithy.SchemaExtensions
-	eCreateMLModelInput_MLModelId                           smithy.SchemaExtensions
-	eCreateMLModelInput_MLModelName                         smithy.SchemaExtensions
-	eCreateMLModelInput_MLModelType                         smithy.SchemaExtensions
-	eCreateMLModelInput_Parameters                          smithy.SchemaExtensions
-	eCreateMLModelInput_TrainingDataSourceId                smithy.SchemaExtensions
-	eCreateMLModelInput_Recipe                              smithy.SchemaExtensions
-	eCreateMLModelInput_RecipeUri                           smithy.SchemaExtensions
-	eCreateMLModelOutput                                    smithy.SchemaExtensions
-	eCreateMLModelOutput_MLModelId                          smithy.SchemaExtensions
-	eCreateRealtimeEndpointInput                            smithy.SchemaExtensions
-	eCreateRealtimeEndpointInput_MLModelId                  smithy.SchemaExtensions
-	eCreateRealtimeEndpointOutput                           smithy.SchemaExtensions
-	eCreateRealtimeEndpointOutput_MLModelId                 smithy.SchemaExtensions
-	eCreateRealtimeEndpointOutput_RealtimeEndpointInfo      smithy.SchemaExtensions
-	eDeleteBatchPredictionInput                             smithy.SchemaExtensions
-	eDeleteBatchPredictionInput_BatchPredictionId           smithy.SchemaExtensions
-	eDeleteBatchPredictionOutput                            smithy.SchemaExtensions
-	eDeleteBatchPredictionOutput_BatchPredictionId          smithy.SchemaExtensions
-	eDeleteDataSourceInput                                  smithy.SchemaExtensions
-	eDeleteDataSourceInput_DataSourceId                     smithy.SchemaExtensions
-	eDeleteDataSourceOutput                                 smithy.SchemaExtensions
-	eDeleteDataSourceOutput_DataSourceId                    smithy.SchemaExtensions
-	eDeleteEvaluationInput                                  smithy.SchemaExtensions
-	eDeleteEvaluationInput_EvaluationId                     smithy.SchemaExtensions
-	eDeleteEvaluationOutput                                 smithy.SchemaExtensions
-	eDeleteEvaluationOutput_EvaluationId                    smithy.SchemaExtensions
-	eDeleteMLModelInput                                     smithy.SchemaExtensions
-	eDeleteMLModelInput_MLModelId                           smithy.SchemaExtensions
-	eDeleteMLModelOutput                                    smithy.SchemaExtensions
-	eDeleteMLModelOutput_MLModelId                          smithy.SchemaExtensions
-	eDeleteRealtimeEndpointInput                            smithy.SchemaExtensions
-	eDeleteRealtimeEndpointInput_MLModelId                  smithy.SchemaExtensions
-	eDeleteRealtimeEndpointOutput                           smithy.SchemaExtensions
-	eDeleteRealtimeEndpointOutput_MLModelId                 smithy.SchemaExtensions
-	eDeleteRealtimeEndpointOutput_RealtimeEndpointInfo      smithy.SchemaExtensions
-	eDeleteTagsInput                                        smithy.SchemaExtensions
-	eDeleteTagsInput_TagKeys                                smithy.SchemaExtensions
-	eDeleteTagsInput_ResourceId                             smithy.SchemaExtensions
-	eDeleteTagsInput_ResourceType                           smithy.SchemaExtensions
-	eDeleteTagsOutput                                       smithy.SchemaExtensions
-	eDeleteTagsOutput_ResourceId                            smithy.SchemaExtensions
-	eDeleteTagsOutput_ResourceType                          smithy.SchemaExtensions
-	eDescribeBatchPredictionsInput                          smithy.SchemaExtensions
-	eDescribeBatchPredictionsInput_FilterVariable           smithy.SchemaExtensions
-	eDescribeBatchPredictionsInput_EQ                       smithy.SchemaExtensions
-	eDescribeBatchPredictionsInput_GT                       smithy.SchemaExtensions
-	eDescribeBatchPredictionsInput_LT                       smithy.SchemaExtensions
-	eDescribeBatchPredictionsInput_GE                       smithy.SchemaExtensions
-	eDescribeBatchPredictionsInput_LE                       smithy.SchemaExtensions
-	eDescribeBatchPredictionsInput_NE                       smithy.SchemaExtensions
-	eDescribeBatchPredictionsInput_Prefix                   smithy.SchemaExtensions
-	eDescribeBatchPredictionsInput_SortOrder                smithy.SchemaExtensions
-	eDescribeBatchPredictionsInput_NextToken                smithy.SchemaExtensions
-	eDescribeBatchPredictionsInput_Limit                    smithy.SchemaExtensions
-	eDescribeBatchPredictionsOutput                         smithy.SchemaExtensions
-	eDescribeBatchPredictionsOutput_Results                 smithy.SchemaExtensions
-	eDescribeBatchPredictionsOutput_NextToken               smithy.SchemaExtensions
-	eDescribeDataSourcesInput                               smithy.SchemaExtensions
-	eDescribeDataSourcesInput_FilterVariable                smithy.SchemaExtensions
-	eDescribeDataSourcesInput_EQ                            smithy.SchemaExtensions
-	eDescribeDataSourcesInput_GT                            smithy.SchemaExtensions
-	eDescribeDataSourcesInput_LT                            smithy.SchemaExtensions
-	eDescribeDataSourcesInput_GE                            smithy.SchemaExtensions
-	eDescribeDataSourcesInput_LE                            smithy.SchemaExtensions
-	eDescribeDataSourcesInput_NE                            smithy.SchemaExtensions
-	eDescribeDataSourcesInput_Prefix                        smithy.SchemaExtensions
-	eDescribeDataSourcesInput_SortOrder                     smithy.SchemaExtensions
-	eDescribeDataSourcesInput_NextToken                     smithy.SchemaExtensions
-	eDescribeDataSourcesInput_Limit                         smithy.SchemaExtensions
-	eDescribeDataSourcesOutput                              smithy.SchemaExtensions
-	eDescribeDataSourcesOutput_Results                      smithy.SchemaExtensions
-	eDescribeDataSourcesOutput_NextToken                    smithy.SchemaExtensions
-	eDescribeEvaluationsInput                               smithy.SchemaExtensions
-	eDescribeEvaluationsInput_FilterVariable                smithy.SchemaExtensions
-	eDescribeEvaluationsInput_EQ                            smithy.SchemaExtensions
-	eDescribeEvaluationsInput_GT                            smithy.SchemaExtensions
-	eDescribeEvaluationsInput_LT                            smithy.SchemaExtensions
-	eDescribeEvaluationsInput_GE                            smithy.SchemaExtensions
-	eDescribeEvaluationsInput_LE                            smithy.SchemaExtensions
-	eDescribeEvaluationsInput_NE                            smithy.SchemaExtensions
-	eDescribeEvaluationsInput_Prefix                        smithy.SchemaExtensions
-	eDescribeEvaluationsInput_SortOrder                     smithy.SchemaExtensions
-	eDescribeEvaluationsInput_NextToken                     smithy.SchemaExtensions
-	eDescribeEvaluationsInput_Limit                         smithy.SchemaExtensions
-	eDescribeEvaluationsOutput                              smithy.SchemaExtensions
-	eDescribeEvaluationsOutput_Results                      smithy.SchemaExtensions
-	eDescribeEvaluationsOutput_NextToken                    smithy.SchemaExtensions
-	eDescribeMLModelsInput                                  smithy.SchemaExtensions
-	eDescribeMLModelsInput_FilterVariable                   smithy.SchemaExtensions
-	eDescribeMLModelsInput_EQ                               smithy.SchemaExtensions
-	eDescribeMLModelsInput_GT                               smithy.SchemaExtensions
-	eDescribeMLModelsInput_LT                               smithy.SchemaExtensions
-	eDescribeMLModelsInput_GE                               smithy.SchemaExtensions
-	eDescribeMLModelsInput_LE                               smithy.SchemaExtensions
-	eDescribeMLModelsInput_NE                               smithy.SchemaExtensions
-	eDescribeMLModelsInput_Prefix                           smithy.SchemaExtensions
-	eDescribeMLModelsInput_SortOrder                        smithy.SchemaExtensions
-	eDescribeMLModelsInput_NextToken                        smithy.SchemaExtensions
-	eDescribeMLModelsInput_Limit                            smithy.SchemaExtensions
-	eDescribeMLModelsOutput                                 smithy.SchemaExtensions
-	eDescribeMLModelsOutput_Results                         smithy.SchemaExtensions
-	eDescribeMLModelsOutput_NextToken                       smithy.SchemaExtensions
-	eDescribeTagsInput                                      smithy.SchemaExtensions
-	eDescribeTagsInput_ResourceId                           smithy.SchemaExtensions
-	eDescribeTagsInput_ResourceType                         smithy.SchemaExtensions
-	eDescribeTagsOutput                                     smithy.SchemaExtensions
-	eDescribeTagsOutput_ResourceId                          smithy.SchemaExtensions
-	eDescribeTagsOutput_ResourceType                        smithy.SchemaExtensions
-	eDescribeTagsOutput_Tags                                smithy.SchemaExtensions
-	eGetBatchPredictionInput                                smithy.SchemaExtensions
-	eGetBatchPredictionInput_BatchPredictionId              smithy.SchemaExtensions
-	eGetBatchPredictionOutput                               smithy.SchemaExtensions
-	eGetBatchPredictionOutput_BatchPredictionId             smithy.SchemaExtensions
-	eGetBatchPredictionOutput_MLModelId                     smithy.SchemaExtensions
-	eGetBatchPredictionOutput_BatchPredictionDataSourceId   smithy.SchemaExtensions
-	eGetBatchPredictionOutput_InputDataLocationS3           smithy.SchemaExtensions
-	eGetBatchPredictionOutput_CreatedByIamUser              smithy.SchemaExtensions
-	eGetBatchPredictionOutput_CreatedAt                     smithy.SchemaExtensions
-	eGetBatchPredictionOutput_LastUpdatedAt                 smithy.SchemaExtensions
-	eGetBatchPredictionOutput_Name                          smithy.SchemaExtensions
-	eGetBatchPredictionOutput_Status                        smithy.SchemaExtensions
-	eGetBatchPredictionOutput_OutputUri                     smithy.SchemaExtensions
-	eGetBatchPredictionOutput_LogUri                        smithy.SchemaExtensions
-	eGetBatchPredictionOutput_Message                       smithy.SchemaExtensions
-	eGetBatchPredictionOutput_ComputeTime                   smithy.SchemaExtensions
-	eGetBatchPredictionOutput_FinishedAt                    smithy.SchemaExtensions
-	eGetBatchPredictionOutput_StartedAt                     smithy.SchemaExtensions
-	eGetBatchPredictionOutput_TotalRecordCount              smithy.SchemaExtensions
-	eGetBatchPredictionOutput_InvalidRecordCount            smithy.SchemaExtensions
-	eGetDataSourceInput                                     smithy.SchemaExtensions
-	eGetDataSourceInput_DataSourceId                        smithy.SchemaExtensions
-	eGetDataSourceInput_Verbose                             smithy.SchemaExtensions
-	eGetDataSourceOutput                                    smithy.SchemaExtensions
-	eGetDataSourceOutput_DataSourceId                       smithy.SchemaExtensions
-	eGetDataSourceOutput_DataLocationS3                     smithy.SchemaExtensions
-	eGetDataSourceOutput_DataRearrangement                  smithy.SchemaExtensions
-	eGetDataSourceOutput_CreatedByIamUser                   smithy.SchemaExtensions
-	eGetDataSourceOutput_CreatedAt                          smithy.SchemaExtensions
-	eGetDataSourceOutput_LastUpdatedAt                      smithy.SchemaExtensions
-	eGetDataSourceOutput_DataSizeInBytes                    smithy.SchemaExtensions
-	eGetDataSourceOutput_NumberOfFiles                      smithy.SchemaExtensions
-	eGetDataSourceOutput_Name                               smithy.SchemaExtensions
-	eGetDataSourceOutput_Status                             smithy.SchemaExtensions
-	eGetDataSourceOutput_LogUri                             smithy.SchemaExtensions
-	eGetDataSourceOutput_Message                            smithy.SchemaExtensions
-	eGetDataSourceOutput_RedshiftMetadata                   smithy.SchemaExtensions
-	eGetDataSourceOutput_RDSMetadata                        smithy.SchemaExtensions
-	eGetDataSourceOutput_RoleARN                            smithy.SchemaExtensions
-	eGetDataSourceOutput_ComputeStatistics                  smithy.SchemaExtensions
-	eGetDataSourceOutput_ComputeTime                        smithy.SchemaExtensions
-	eGetDataSourceOutput_FinishedAt                         smithy.SchemaExtensions
-	eGetDataSourceOutput_StartedAt                          smithy.SchemaExtensions
-	eGetDataSourceOutput_DataSourceSchema                   smithy.SchemaExtensions
-	eGetEvaluationInput                                     smithy.SchemaExtensions
-	eGetEvaluationInput_EvaluationId                        smithy.SchemaExtensions
-	eGetEvaluationOutput                                    smithy.SchemaExtensions
-	eGetEvaluationOutput_EvaluationId                       smithy.SchemaExtensions
-	eGetEvaluationOutput_MLModelId                          smithy.SchemaExtensions
-	eGetEvaluationOutput_EvaluationDataSourceId             smithy.SchemaExtensions
-	eGetEvaluationOutput_InputDataLocationS3                smithy.SchemaExtensions
-	eGetEvaluationOutput_CreatedByIamUser                   smithy.SchemaExtensions
-	eGetEvaluationOutput_CreatedAt                          smithy.SchemaExtensions
-	eGetEvaluationOutput_LastUpdatedAt                      smithy.SchemaExtensions
-	eGetEvaluationOutput_Name                               smithy.SchemaExtensions
-	eGetEvaluationOutput_Status                             smithy.SchemaExtensions
-	eGetEvaluationOutput_PerformanceMetrics                 smithy.SchemaExtensions
-	eGetEvaluationOutput_LogUri                             smithy.SchemaExtensions
-	eGetEvaluationOutput_Message                            smithy.SchemaExtensions
-	eGetEvaluationOutput_ComputeTime                        smithy.SchemaExtensions
-	eGetEvaluationOutput_FinishedAt                         smithy.SchemaExtensions
-	eGetEvaluationOutput_StartedAt                          smithy.SchemaExtensions
-	eGetMLModelInput                                        smithy.SchemaExtensions
-	eGetMLModelInput_MLModelId                              smithy.SchemaExtensions
-	eGetMLModelInput_Verbose                                smithy.SchemaExtensions
-	eGetMLModelOutput                                       smithy.SchemaExtensions
-	eGetMLModelOutput_MLModelId                             smithy.SchemaExtensions
-	eGetMLModelOutput_TrainingDataSourceId                  smithy.SchemaExtensions
-	eGetMLModelOutput_CreatedByIamUser                      smithy.SchemaExtensions
-	eGetMLModelOutput_CreatedAt                             smithy.SchemaExtensions
-	eGetMLModelOutput_LastUpdatedAt                         smithy.SchemaExtensions
-	eGetMLModelOutput_Name                                  smithy.SchemaExtensions
-	eGetMLModelOutput_Status                                smithy.SchemaExtensions
-	eGetMLModelOutput_SizeInBytes                           smithy.SchemaExtensions
-	eGetMLModelOutput_EndpointInfo                          smithy.SchemaExtensions
-	eGetMLModelOutput_TrainingParameters                    smithy.SchemaExtensions
-	eGetMLModelOutput_InputDataLocationS3                   smithy.SchemaExtensions
-	eGetMLModelOutput_MLModelType                           smithy.SchemaExtensions
-	eGetMLModelOutput_ScoreThreshold                        smithy.SchemaExtensions
-	eGetMLModelOutput_ScoreThresholdLastUpdatedAt           smithy.SchemaExtensions
-	eGetMLModelOutput_LogUri                                smithy.SchemaExtensions
-	eGetMLModelOutput_Message                               smithy.SchemaExtensions
-	eGetMLModelOutput_ComputeTime                           smithy.SchemaExtensions
-	eGetMLModelOutput_FinishedAt                            smithy.SchemaExtensions
-	eGetMLModelOutput_StartedAt                             smithy.SchemaExtensions
-	eGetMLModelOutput_Recipe                                smithy.SchemaExtensions
-	eGetMLModelOutput_Schema                                smithy.SchemaExtensions
-	ePredictInput                                           smithy.SchemaExtensions
-	ePredictInput_MLModelId                                 smithy.SchemaExtensions
-	ePredictInput_Record                                    smithy.SchemaExtensions
-	ePredictInput_PredictEndpoint                           smithy.SchemaExtensions
-	ePredictOutput                                          smithy.SchemaExtensions
-	ePredictOutput_Prediction                               smithy.SchemaExtensions
-	eUpdateBatchPredictionInput                             smithy.SchemaExtensions
-	eUpdateBatchPredictionInput_BatchPredictionId           smithy.SchemaExtensions
-	eUpdateBatchPredictionInput_BatchPredictionName         smithy.SchemaExtensions
-	eUpdateBatchPredictionOutput                            smithy.SchemaExtensions
-	eUpdateBatchPredictionOutput_BatchPredictionId          smithy.SchemaExtensions
-	eUpdateDataSourceInput                                  smithy.SchemaExtensions
-	eUpdateDataSourceInput_DataSourceId                     smithy.SchemaExtensions
-	eUpdateDataSourceInput_DataSourceName                   smithy.SchemaExtensions
-	eUpdateDataSourceOutput                                 smithy.SchemaExtensions
-	eUpdateDataSourceOutput_DataSourceId                    smithy.SchemaExtensions
-	eUpdateEvaluationInput                                  smithy.SchemaExtensions
-	eUpdateEvaluationInput_EvaluationId                     smithy.SchemaExtensions
-	eUpdateEvaluationInput_EvaluationName                   smithy.SchemaExtensions
-	eUpdateEvaluationOutput                                 smithy.SchemaExtensions
-	eUpdateEvaluationOutput_EvaluationId                    smithy.SchemaExtensions
-	eUpdateMLModelInput                                     smithy.SchemaExtensions
-	eUpdateMLModelInput_MLModelId                           smithy.SchemaExtensions
-	eUpdateMLModelInput_MLModelName                         smithy.SchemaExtensions
-	eUpdateMLModelInput_ScoreThreshold                      smithy.SchemaExtensions
-	eUpdateMLModelOutput                                    smithy.SchemaExtensions
-	eUpdateMLModelOutput_MLModelId                          smithy.SchemaExtensions
+const ns = "com.amazonaws.machinelearning"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAddTags                              = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "AddTags"}
-	iCreateBatchPrediction                = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateBatchPrediction"}
-	iCreateDataSourceFromRDS              = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateDataSourceFromRDS"}
-	iCreateDataSourceFromRedshift         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateDataSourceFromRedshift"}
-	iCreateDataSourceFromS3               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateDataSourceFromS3"}
-	iCreateEvaluation                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateEvaluation"}
-	iCreateMLModel                        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateMLModel"}
-	iCreateRealtimeEndpoint               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateRealtimeEndpoint"}
-	iDeleteBatchPrediction                = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteBatchPrediction"}
-	iDeleteDataSource                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteDataSource"}
-	iDeleteEvaluation                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteEvaluation"}
-	iDeleteMLModel                        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteMLModel"}
-	iDeleteRealtimeEndpoint               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteRealtimeEndpoint"}
-	iDeleteTags                           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteTags"}
-	iDescribeBatchPredictions             = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeBatchPredictions"}
-	iDescribeDataSources                  = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeDataSources"}
-	iDescribeEvaluations                  = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeEvaluations"}
-	iDescribeMLModels                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeMLModels"}
-	iDescribeTags                         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeTags"}
-	iGetBatchPrediction                   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "GetBatchPrediction"}
-	iGetDataSource                        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "GetDataSource"}
-	iGetEvaluation                        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "GetEvaluation"}
-	iGetMLModel                           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "GetMLModel"}
-	iPredict                              = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "Predict"}
-	iUpdateBatchPrediction                = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "UpdateBatchPrediction"}
-	iUpdateDataSource                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "UpdateDataSource"}
-	iUpdateEvaluation                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "UpdateEvaluation"}
-	iUpdateMLModel                        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "UpdateMLModel"}
-	i_AmazonML_20141212                   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "AmazonML_20141212"}
-	iAlgorithm                            = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "Algorithm"}
-	i_AwsUserArn                          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "AwsUserArn"}
-	iBatchPrediction                      = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "BatchPrediction"}
-	iBatchPredictionFilterVariable        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "BatchPredictionFilterVariable"}
-	i_BatchPredictions                    = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "BatchPredictions"}
-	i_ComparatorValue                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "ComparatorValue"}
-	i_ComputeStatistics                   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "ComputeStatistics"}
-	i_DataRearrangement                   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DataRearrangement"}
-	i_DataSchema                          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DataSchema"}
-	iDataSource                           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DataSource"}
-	iDataSourceFilterVariable             = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DataSourceFilterVariable"}
-	i_DataSources                         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DataSources"}
-	iDetailsAttributes                    = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DetailsAttributes"}
-	i_DetailsMap                          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DetailsMap"}
-	i_DetailsValue                        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DetailsValue"}
-	i_EDPPipelineId                       = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "EDPPipelineId"}
-	i_EDPResourceRole                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "EDPResourceRole"}
-	i_EDPSecurityGroupId                  = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "EDPSecurityGroupId"}
-	i_EDPSecurityGroupIds                 = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "EDPSecurityGroupIds"}
-	i_EDPServiceRole                      = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "EDPServiceRole"}
-	i_EDPSubnetId                         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "EDPSubnetId"}
-	i_EntityId                            = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "EntityId"}
-	i_EntityName                          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "EntityName"}
-	iEntityStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "EntityStatus"}
-	i_EpochTime                           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "EpochTime"}
-	i_ErrorCode                           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "ErrorCode"}
-	i_ErrorMessage                        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "ErrorMessage"}
-	iEvaluation                           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "Evaluation"}
-	iEvaluationFilterVariable             = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "EvaluationFilterVariable"}
-	i_Evaluations                         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "Evaluations"}
-	i_floatLabel                          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "floatLabel"}
-	iIdempotentParameterMismatchException = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "IdempotentParameterMismatchException"}
-	i_IntegerType                         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "IntegerType"}
-	iInternalServerException              = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "InternalServerException"}
-	iInvalidInputException                = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "InvalidInputException"}
-	iInvalidTagException                  = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "InvalidTagException"}
-	i_Label                               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "Label"}
-	iLimitExceededException               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "LimitExceededException"}
-	i_LongType                            = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "LongType"}
-	i_Message                             = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "Message"}
-	iMLModel                              = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "MLModel"}
-	iMLModelFilterVariable                = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "MLModelFilterVariable"}
-	i_MLModelName                         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "MLModelName"}
-	i_MLModels                            = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "MLModels"}
-	iMLModelType                          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "MLModelType"}
-	i_PageLimit                           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "PageLimit"}
-	iPerformanceMetrics                   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "PerformanceMetrics"}
-	i_PerformanceMetricsProperties        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "PerformanceMetricsProperties"}
-	i_PerformanceMetricsPropertyKey       = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "PerformanceMetricsPropertyKey"}
-	i_PerformanceMetricsPropertyValue     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "PerformanceMetricsPropertyValue"}
-	iPrediction                           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "Prediction"}
-	iPredictorNotMountedException         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "PredictorNotMountedException"}
-	i_PresignedS3Url                      = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "PresignedS3Url"}
-	iRDSDatabase                          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RDSDatabase"}
-	iRDSDatabaseCredentials               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RDSDatabaseCredentials"}
-	i_RDSDatabaseName                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RDSDatabaseName"}
-	i_RDSDatabasePassword                 = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RDSDatabasePassword"}
-	i_RDSDatabaseUsername                 = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RDSDatabaseUsername"}
-	iRDSDataSpec                          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RDSDataSpec"}
-	i_RDSInstanceIdentifier               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RDSInstanceIdentifier"}
-	iRDSMetadata                          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RDSMetadata"}
-	i_RDSSelectSqlQuery                   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RDSSelectSqlQuery"}
-	iRealtimeEndpointInfo                 = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RealtimeEndpointInfo"}
-	iRealtimeEndpointStatus               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RealtimeEndpointStatus"}
-	i_Recipe                              = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "Recipe"}
-	i_Record                              = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "Record"}
-	i_RedshiftClusterIdentifier           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RedshiftClusterIdentifier"}
-	iRedshiftDatabase                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RedshiftDatabase"}
-	iRedshiftDatabaseCredentials          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RedshiftDatabaseCredentials"}
-	i_RedshiftDatabaseName                = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RedshiftDatabaseName"}
-	i_RedshiftDatabasePassword            = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RedshiftDatabasePassword"}
-	i_RedshiftDatabaseUsername            = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RedshiftDatabaseUsername"}
-	iRedshiftDataSpec                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RedshiftDataSpec"}
-	iRedshiftMetadata                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RedshiftMetadata"}
-	i_RedshiftSelectSqlQuery              = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RedshiftSelectSqlQuery"}
-	iResourceNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "ResourceNotFoundException"}
-	i_RoleARN                             = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "RoleARN"}
-	iS3DataSpec                           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "S3DataSpec"}
-	i_S3Url                               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "S3Url"}
-	i_ScoreThreshold                      = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "ScoreThreshold"}
-	i_ScoreValue                          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "ScoreValue"}
-	i_ScoreValuePerLabelMap               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "ScoreValuePerLabelMap"}
-	iSortOrder                            = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "SortOrder"}
-	i_StringType                          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "StringType"}
-	iTag                                  = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "Tag"}
-	iTaggableResourceType                 = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "TaggableResourceType"}
-	i_TagKey                              = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "TagKey"}
-	i_TagKeyList                          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "TagKeyList"}
-	iTagLimitExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "TagLimitExceededException"}
-	i_TagList                             = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "TagList"}
-	i_TagValue                            = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "TagValue"}
-	i_TrainingParameters                  = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "TrainingParameters"}
-	i_VariableName                        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "VariableName"}
-	i_VariableValue                       = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "VariableValue"}
-	i_Verbose                             = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "Verbose"}
-	i_VipURL                              = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "VipURL"}
-	iAddTagsInput                         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "AddTagsInput"}
-	iAddTagsOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "AddTagsOutput"}
-	iCreateBatchPredictionInput           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateBatchPredictionInput"}
-	iCreateBatchPredictionOutput          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateBatchPredictionOutput"}
-	iCreateDataSourceFromRDSInput         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateDataSourceFromRDSInput"}
-	iCreateDataSourceFromRDSOutput        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateDataSourceFromRDSOutput"}
-	iCreateDataSourceFromRedshiftInput    = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateDataSourceFromRedshiftInput"}
-	iCreateDataSourceFromRedshiftOutput   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateDataSourceFromRedshiftOutput"}
-	iCreateDataSourceFromS3Input          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateDataSourceFromS3Input"}
-	iCreateDataSourceFromS3Output         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateDataSourceFromS3Output"}
-	iCreateEvaluationInput                = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateEvaluationInput"}
-	iCreateEvaluationOutput               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateEvaluationOutput"}
-	iCreateMLModelInput                   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateMLModelInput"}
-	iCreateMLModelOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateMLModelOutput"}
-	iCreateRealtimeEndpointInput          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateRealtimeEndpointInput"}
-	iCreateRealtimeEndpointOutput         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "CreateRealtimeEndpointOutput"}
-	iDeleteBatchPredictionInput           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteBatchPredictionInput"}
-	iDeleteBatchPredictionOutput          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteBatchPredictionOutput"}
-	iDeleteDataSourceInput                = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteDataSourceInput"}
-	iDeleteDataSourceOutput               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteDataSourceOutput"}
-	iDeleteEvaluationInput                = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteEvaluationInput"}
-	iDeleteEvaluationOutput               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteEvaluationOutput"}
-	iDeleteMLModelInput                   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteMLModelInput"}
-	iDeleteMLModelOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteMLModelOutput"}
-	iDeleteRealtimeEndpointInput          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteRealtimeEndpointInput"}
-	iDeleteRealtimeEndpointOutput         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteRealtimeEndpointOutput"}
-	iDeleteTagsInput                      = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteTagsInput"}
-	iDeleteTagsOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DeleteTagsOutput"}
-	iDescribeBatchPredictionsInput        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeBatchPredictionsInput"}
-	iDescribeBatchPredictionsOutput       = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeBatchPredictionsOutput"}
-	iDescribeDataSourcesInput             = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeDataSourcesInput"}
-	iDescribeDataSourcesOutput            = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeDataSourcesOutput"}
-	iDescribeEvaluationsInput             = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeEvaluationsInput"}
-	iDescribeEvaluationsOutput            = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeEvaluationsOutput"}
-	iDescribeMLModelsInput                = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeMLModelsInput"}
-	iDescribeMLModelsOutput               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeMLModelsOutput"}
-	iDescribeTagsInput                    = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeTagsInput"}
-	iDescribeTagsOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "DescribeTagsOutput"}
-	iGetBatchPredictionInput              = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "GetBatchPredictionInput"}
-	iGetBatchPredictionOutput             = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "GetBatchPredictionOutput"}
-	iGetDataSourceInput                   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "GetDataSourceInput"}
-	iGetDataSourceOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "GetDataSourceOutput"}
-	iGetEvaluationInput                   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "GetEvaluationInput"}
-	iGetEvaluationOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "GetEvaluationOutput"}
-	iGetMLModelInput                      = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "GetMLModelInput"}
-	iGetMLModelOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "GetMLModelOutput"}
-	iPredictInput                         = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "PredictInput"}
-	iPredictOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "PredictOutput"}
-	iUpdateBatchPredictionInput           = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "UpdateBatchPredictionInput"}
-	iUpdateBatchPredictionOutput          = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "UpdateBatchPredictionOutput"}
-	iUpdateDataSourceInput                = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "UpdateDataSourceInput"}
-	iUpdateDataSourceOutput               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "UpdateDataSourceOutput"}
-	iUpdateEvaluationInput                = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "UpdateEvaluationInput"}
-	iUpdateEvaluationOutput               = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "UpdateEvaluationOutput"}
-	iUpdateMLModelInput                   = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "UpdateMLModelInput"}
-	iUpdateMLModelOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.machinelearning", Name: "UpdateMLModelOutput"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://machinelearning.amazonaws.com/doc/2014-12-12/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 417}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sAlgorithm_SGD}}
-var mBatchPrediction = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchPrediction_BatchPredictionId, &sBatchPrediction_MLModelId, &sBatchPrediction_BatchPredictionDataSourceId, &sBatchPrediction_InputDataLocationS3, &sBatchPrediction_CreatedByIamUser, &sBatchPrediction_CreatedAt, &sBatchPrediction_LastUpdatedAt, &sBatchPrediction_Name, &sBatchPrediction_Status, &sBatchPrediction_OutputUri, &sBatchPrediction_Message, &sBatchPrediction_ComputeTime, &sBatchPrediction_FinishedAt, &sBatchPrediction_StartedAt, &sBatchPrediction_TotalRecordCount, &sBatchPrediction_InvalidRecordCount}, Hash: &hBatchPrediction}
-var mBatchPredictionFilterVariable = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchPredictionFilterVariable_CREATED_AT, &sBatchPredictionFilterVariable_LAST_UPDATED_AT, &sBatchPredictionFilterVariable_STATUS, &sBatchPredictionFilterVariable_NAME, &sBatchPredictionFilterVariable_IAM_USER, &sBatchPredictionFilterVariable_ML_MODEL_ID, &sBatchPredictionFilterVariable_DATASOURCE_ID, &sBatchPredictionFilterVariable_DATA_URI}}
-var m_BatchPredictions = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchPredictions_member}}
-var mDataSource = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSource_DataSourceId, &sDataSource_DataLocationS3, &sDataSource_DataRearrangement, &sDataSource_CreatedByIamUser, &sDataSource_CreatedAt, &sDataSource_LastUpdatedAt, &sDataSource_DataSizeInBytes, &sDataSource_NumberOfFiles, &sDataSource_Name, &sDataSource_Status, &sDataSource_Message, &sDataSource_RedshiftMetadata, &sDataSource_RDSMetadata, &sDataSource_RoleARN, &sDataSource_ComputeStatistics, &sDataSource_ComputeTime, &sDataSource_FinishedAt, &sDataSource_StartedAt}, Hash: &hDataSource}
-var mDataSourceFilterVariable = smithy.SchemaMembers{List: []*smithy.Schema{&sDataSourceFilterVariable_CREATED_AT, &sDataSourceFilterVariable_LAST_UPDATED_AT, &sDataSourceFilterVariable_STATUS, &sDataSourceFilterVariable_NAME, &sDataSourceFilterVariable_DATA_URI, &sDataSourceFilterVariable_IAM_USER}}
-var m_DataSources = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataSources_member}}
-var mDetailsAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDetailsAttributes_PREDICTIVE_MODEL_TYPE, &sDetailsAttributes_ALGORITHM}}
-var m_DetailsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DetailsMap_key, &s_DetailsMap_value}}
-var m_EDPSecurityGroupIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_EDPSecurityGroupIds_member}}
-var mEntityStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityStatus_PENDING, &sEntityStatus_INPROGRESS, &sEntityStatus_FAILED, &sEntityStatus_COMPLETED, &sEntityStatus_DELETED}}
-var mEvaluation = smithy.SchemaMembers{List: []*smithy.Schema{&sEvaluation_EvaluationId, &sEvaluation_MLModelId, &sEvaluation_EvaluationDataSourceId, &sEvaluation_InputDataLocationS3, &sEvaluation_CreatedByIamUser, &sEvaluation_CreatedAt, &sEvaluation_LastUpdatedAt, &sEvaluation_Name, &sEvaluation_Status, &sEvaluation_PerformanceMetrics, &sEvaluation_Message, &sEvaluation_ComputeTime, &sEvaluation_FinishedAt, &sEvaluation_StartedAt}, Hash: &hEvaluation}
-var mEvaluationFilterVariable = smithy.SchemaMembers{List: []*smithy.Schema{&sEvaluationFilterVariable_CREATED_AT, &sEvaluationFilterVariable_LAST_UPDATED_AT, &sEvaluationFilterVariable_STATUS, &sEvaluationFilterVariable_NAME, &sEvaluationFilterVariable_IAM_USER, &sEvaluationFilterVariable_ML_MODEL_ID, &sEvaluationFilterVariable_DATASOURCE_ID, &sEvaluationFilterVariable_DATA_URI}}
-var m_Evaluations = smithy.SchemaMembers{List: []*smithy.Schema{&s_Evaluations_member}}
-var mIdempotentParameterMismatchException = smithy.SchemaMembers{List: []*smithy.Schema{&sIdempotentParameterMismatchException_message, &sIdempotentParameterMismatchException_code}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_code}}
-var mInvalidInputException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidInputException_message, &sInvalidInputException_code}}
-var mInvalidTagException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTagException_message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message, &sLimitExceededException_code}}
-var mMLModel = smithy.SchemaMembers{List: []*smithy.Schema{&sMLModel_MLModelId, &sMLModel_TrainingDataSourceId, &sMLModel_CreatedByIamUser, &sMLModel_CreatedAt, &sMLModel_LastUpdatedAt, &sMLModel_Name, &sMLModel_Status, &sMLModel_SizeInBytes, &sMLModel_EndpointInfo, &sMLModel_TrainingParameters, &sMLModel_InputDataLocationS3, &sMLModel_Algorithm, &sMLModel_MLModelType, &sMLModel_ScoreThreshold, &sMLModel_ScoreThresholdLastUpdatedAt, &sMLModel_Message, &sMLModel_ComputeTime, &sMLModel_FinishedAt, &sMLModel_StartedAt}, Hash: &hMLModel}
-var mMLModelFilterVariable = smithy.SchemaMembers{List: []*smithy.Schema{&sMLModelFilterVariable_CREATED_AT, &sMLModelFilterVariable_LAST_UPDATED_AT, &sMLModelFilterVariable_STATUS, &sMLModelFilterVariable_NAME, &sMLModelFilterVariable_IAM_USER, &sMLModelFilterVariable_TRAINING_DATASOURCE_ID, &sMLModelFilterVariable_REAL_TIME_ENDPOINT_STATUS, &sMLModelFilterVariable_ML_MODEL_TYPE, &sMLModelFilterVariable_ALGORITHM, &sMLModelFilterVariable_TRAINING_DATA_URI}, Hash: &hMLModelFilterVariable}
-var m_MLModels = smithy.SchemaMembers{List: []*smithy.Schema{&s_MLModels_member}}
-var mMLModelType = smithy.SchemaMembers{List: []*smithy.Schema{&sMLModelType_REGRESSION, &sMLModelType_BINARY, &sMLModelType_MULTICLASS}}
-var mPerformanceMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceMetrics_Properties}}
-var m_PerformanceMetricsProperties = smithy.SchemaMembers{List: []*smithy.Schema{&s_PerformanceMetricsProperties_key, &s_PerformanceMetricsProperties_value}}
-var mPrediction = smithy.SchemaMembers{List: []*smithy.Schema{&sPrediction_predictedLabel, &sPrediction_predictedValue, &sPrediction_predictedScores, &sPrediction_details}}
-var mPredictorNotMountedException = smithy.SchemaMembers{List: []*smithy.Schema{&sPredictorNotMountedException_message}}
-var mRDSDatabase = smithy.SchemaMembers{List: []*smithy.Schema{&sRDSDatabase_InstanceIdentifier, &sRDSDatabase_DatabaseName}}
-var mRDSDatabaseCredentials = smithy.SchemaMembers{List: []*smithy.Schema{&sRDSDatabaseCredentials_Username, &sRDSDatabaseCredentials_Password}}
-var mRDSDataSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sRDSDataSpec_DatabaseInformation, &sRDSDataSpec_SelectSqlQuery, &sRDSDataSpec_DatabaseCredentials, &sRDSDataSpec_S3StagingLocation, &sRDSDataSpec_DataRearrangement, &sRDSDataSpec_DataSchema, &sRDSDataSpec_DataSchemaUri, &sRDSDataSpec_ResourceRole, &sRDSDataSpec_ServiceRole, &sRDSDataSpec_SubnetId, &sRDSDataSpec_SecurityGroupIds}, Hash: &hRDSDataSpec}
-var mRDSMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sRDSMetadata_Database, &sRDSMetadata_DatabaseUserName, &sRDSMetadata_SelectSqlQuery, &sRDSMetadata_ResourceRole, &sRDSMetadata_ServiceRole, &sRDSMetadata_DataPipelineId}}
-var mRealtimeEndpointInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sRealtimeEndpointInfo_PeakRequestsPerSecond, &sRealtimeEndpointInfo_CreatedAt, &sRealtimeEndpointInfo_EndpointUrl, &sRealtimeEndpointInfo_EndpointStatus}}
-var mRealtimeEndpointStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRealtimeEndpointStatus_NONE, &sRealtimeEndpointStatus_READY, &sRealtimeEndpointStatus_UPDATING, &sRealtimeEndpointStatus_FAILED}}
-var m_Record = smithy.SchemaMembers{List: []*smithy.Schema{&s_Record_key, &s_Record_value}}
-var mRedshiftDatabase = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftDatabase_DatabaseName, &sRedshiftDatabase_ClusterIdentifier}}
-var mRedshiftDatabaseCredentials = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftDatabaseCredentials_Username, &sRedshiftDatabaseCredentials_Password}}
-var mRedshiftDataSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftDataSpec_DatabaseInformation, &sRedshiftDataSpec_SelectSqlQuery, &sRedshiftDataSpec_DatabaseCredentials, &sRedshiftDataSpec_S3StagingLocation, &sRedshiftDataSpec_DataRearrangement, &sRedshiftDataSpec_DataSchema, &sRedshiftDataSpec_DataSchemaUri}}
-var mRedshiftMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftMetadata_RedshiftDatabase, &sRedshiftMetadata_DatabaseUserName, &sRedshiftMetadata_SelectSqlQuery}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_code}}
-var mS3DataSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sS3DataSpec_DataLocationS3, &sS3DataSpec_DataRearrangement, &sS3DataSpec_DataSchema, &sS3DataSpec_DataSchemaLocationS3}}
-var m_ScoreValuePerLabelMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScoreValuePerLabelMap_key, &s_ScoreValuePerLabelMap_value}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASC, &sSortOrder_DSC}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var mTaggableResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sTaggableResourceType_BATCH_PREDICTION, &sTaggableResourceType_DATASOURCE, &sTaggableResourceType_EVALUATION, &sTaggableResourceType_ML_MODEL}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var mTagLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sTagLimitExceededException_message}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_TrainingParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrainingParameters_key, &s_TrainingParameters_value}}
-var mAddTagsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddTagsInput_Tags, &sAddTagsInput_ResourceId, &sAddTagsInput_ResourceType}}
-var mAddTagsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddTagsOutput_ResourceId, &sAddTagsOutput_ResourceType}}
-var mCreateBatchPredictionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBatchPredictionInput_BatchPredictionId, &sCreateBatchPredictionInput_BatchPredictionName, &sCreateBatchPredictionInput_MLModelId, &sCreateBatchPredictionInput_BatchPredictionDataSourceId, &sCreateBatchPredictionInput_OutputUri}}
-var mCreateBatchPredictionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBatchPredictionOutput_BatchPredictionId}}
-var mCreateDataSourceFromRDSInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSourceFromRDSInput_DataSourceId, &sCreateDataSourceFromRDSInput_DataSourceName, &sCreateDataSourceFromRDSInput_RDSData, &sCreateDataSourceFromRDSInput_RoleARN, &sCreateDataSourceFromRDSInput_ComputeStatistics}}
-var mCreateDataSourceFromRDSOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSourceFromRDSOutput_DataSourceId}}
-var mCreateDataSourceFromRedshiftInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSourceFromRedshiftInput_DataSourceId, &sCreateDataSourceFromRedshiftInput_DataSourceName, &sCreateDataSourceFromRedshiftInput_DataSpec, &sCreateDataSourceFromRedshiftInput_RoleARN, &sCreateDataSourceFromRedshiftInput_ComputeStatistics}}
-var mCreateDataSourceFromRedshiftOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSourceFromRedshiftOutput_DataSourceId}}
-var mCreateDataSourceFromS3Input = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSourceFromS3Input_DataSourceId, &sCreateDataSourceFromS3Input_DataSourceName, &sCreateDataSourceFromS3Input_DataSpec, &sCreateDataSourceFromS3Input_ComputeStatistics}}
-var mCreateDataSourceFromS3Output = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDataSourceFromS3Output_DataSourceId}}
-var mCreateEvaluationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEvaluationInput_EvaluationId, &sCreateEvaluationInput_EvaluationName, &sCreateEvaluationInput_MLModelId, &sCreateEvaluationInput_EvaluationDataSourceId}}
-var mCreateEvaluationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEvaluationOutput_EvaluationId}}
-var mCreateMLModelInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMLModelInput_MLModelId, &sCreateMLModelInput_MLModelName, &sCreateMLModelInput_MLModelType, &sCreateMLModelInput_Parameters, &sCreateMLModelInput_TrainingDataSourceId, &sCreateMLModelInput_Recipe, &sCreateMLModelInput_RecipeUri}}
-var mCreateMLModelOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMLModelOutput_MLModelId}}
-var mCreateRealtimeEndpointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRealtimeEndpointInput_MLModelId}}
-var mCreateRealtimeEndpointOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRealtimeEndpointOutput_MLModelId, &sCreateRealtimeEndpointOutput_RealtimeEndpointInfo}}
-var mDeleteBatchPredictionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBatchPredictionInput_BatchPredictionId}}
-var mDeleteBatchPredictionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBatchPredictionOutput_BatchPredictionId}}
-var mDeleteDataSourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataSourceInput_DataSourceId}}
-var mDeleteDataSourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDataSourceOutput_DataSourceId}}
-var mDeleteEvaluationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEvaluationInput_EvaluationId}}
-var mDeleteEvaluationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEvaluationOutput_EvaluationId}}
-var mDeleteMLModelInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMLModelInput_MLModelId}}
-var mDeleteMLModelOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMLModelOutput_MLModelId}}
-var mDeleteRealtimeEndpointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRealtimeEndpointInput_MLModelId}}
-var mDeleteRealtimeEndpointOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRealtimeEndpointOutput_MLModelId, &sDeleteRealtimeEndpointOutput_RealtimeEndpointInfo}}
-var mDeleteTagsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTagsInput_TagKeys, &sDeleteTagsInput_ResourceId, &sDeleteTagsInput_ResourceType}}
-var mDeleteTagsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTagsOutput_ResourceId, &sDeleteTagsOutput_ResourceType}}
-var mDescribeBatchPredictionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeBatchPredictionsInput_FilterVariable, &sDescribeBatchPredictionsInput_EQ, &sDescribeBatchPredictionsInput_GT, &sDescribeBatchPredictionsInput_LT, &sDescribeBatchPredictionsInput_GE, &sDescribeBatchPredictionsInput_LE, &sDescribeBatchPredictionsInput_NE, &sDescribeBatchPredictionsInput_Prefix, &sDescribeBatchPredictionsInput_SortOrder, &sDescribeBatchPredictionsInput_NextToken, &sDescribeBatchPredictionsInput_Limit}, Hash: &hDescribeBatchPredictionsInput}
-var mDescribeBatchPredictionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeBatchPredictionsOutput_Results, &sDescribeBatchPredictionsOutput_NextToken}}
-var mDescribeDataSourcesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDataSourcesInput_FilterVariable, &sDescribeDataSourcesInput_EQ, &sDescribeDataSourcesInput_GT, &sDescribeDataSourcesInput_LT, &sDescribeDataSourcesInput_GE, &sDescribeDataSourcesInput_LE, &sDescribeDataSourcesInput_NE, &sDescribeDataSourcesInput_Prefix, &sDescribeDataSourcesInput_SortOrder, &sDescribeDataSourcesInput_NextToken, &sDescribeDataSourcesInput_Limit}, Hash: &hDescribeDataSourcesInput}
-var mDescribeDataSourcesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDataSourcesOutput_Results, &sDescribeDataSourcesOutput_NextToken}}
-var mDescribeEvaluationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEvaluationsInput_FilterVariable, &sDescribeEvaluationsInput_EQ, &sDescribeEvaluationsInput_GT, &sDescribeEvaluationsInput_LT, &sDescribeEvaluationsInput_GE, &sDescribeEvaluationsInput_LE, &sDescribeEvaluationsInput_NE, &sDescribeEvaluationsInput_Prefix, &sDescribeEvaluationsInput_SortOrder, &sDescribeEvaluationsInput_NextToken, &sDescribeEvaluationsInput_Limit}, Hash: &hDescribeEvaluationsInput}
-var mDescribeEvaluationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEvaluationsOutput_Results, &sDescribeEvaluationsOutput_NextToken}}
-var mDescribeMLModelsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMLModelsInput_FilterVariable, &sDescribeMLModelsInput_EQ, &sDescribeMLModelsInput_GT, &sDescribeMLModelsInput_LT, &sDescribeMLModelsInput_GE, &sDescribeMLModelsInput_LE, &sDescribeMLModelsInput_NE, &sDescribeMLModelsInput_Prefix, &sDescribeMLModelsInput_SortOrder, &sDescribeMLModelsInput_NextToken, &sDescribeMLModelsInput_Limit}, Hash: &hDescribeMLModelsInput}
-var mDescribeMLModelsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMLModelsOutput_Results, &sDescribeMLModelsOutput_NextToken}}
-var mDescribeTagsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagsInput_ResourceId, &sDescribeTagsInput_ResourceType}}
-var mDescribeTagsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagsOutput_ResourceId, &sDescribeTagsOutput_ResourceType, &sDescribeTagsOutput_Tags}}
-var mGetBatchPredictionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBatchPredictionInput_BatchPredictionId}}
-var mGetBatchPredictionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBatchPredictionOutput_BatchPredictionId, &sGetBatchPredictionOutput_MLModelId, &sGetBatchPredictionOutput_BatchPredictionDataSourceId, &sGetBatchPredictionOutput_InputDataLocationS3, &sGetBatchPredictionOutput_CreatedByIamUser, &sGetBatchPredictionOutput_CreatedAt, &sGetBatchPredictionOutput_LastUpdatedAt, &sGetBatchPredictionOutput_Name, &sGetBatchPredictionOutput_Status, &sGetBatchPredictionOutput_OutputUri, &sGetBatchPredictionOutput_LogUri, &sGetBatchPredictionOutput_Message, &sGetBatchPredictionOutput_ComputeTime, &sGetBatchPredictionOutput_FinishedAt, &sGetBatchPredictionOutput_StartedAt, &sGetBatchPredictionOutput_TotalRecordCount, &sGetBatchPredictionOutput_InvalidRecordCount}, Hash: &hGetBatchPredictionOutput}
-var mGetDataSourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataSourceInput_DataSourceId, &sGetDataSourceInput_Verbose}}
-var mGetDataSourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataSourceOutput_DataSourceId, &sGetDataSourceOutput_DataLocationS3, &sGetDataSourceOutput_DataRearrangement, &sGetDataSourceOutput_CreatedByIamUser, &sGetDataSourceOutput_CreatedAt, &sGetDataSourceOutput_LastUpdatedAt, &sGetDataSourceOutput_DataSizeInBytes, &sGetDataSourceOutput_NumberOfFiles, &sGetDataSourceOutput_Name, &sGetDataSourceOutput_Status, &sGetDataSourceOutput_LogUri, &sGetDataSourceOutput_Message, &sGetDataSourceOutput_RedshiftMetadata, &sGetDataSourceOutput_RDSMetadata, &sGetDataSourceOutput_RoleARN, &sGetDataSourceOutput_ComputeStatistics, &sGetDataSourceOutput_ComputeTime, &sGetDataSourceOutput_FinishedAt, &sGetDataSourceOutput_StartedAt, &sGetDataSourceOutput_DataSourceSchema}, Hash: &hGetDataSourceOutput}
-var mGetEvaluationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEvaluationInput_EvaluationId}}
-var mGetEvaluationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEvaluationOutput_EvaluationId, &sGetEvaluationOutput_MLModelId, &sGetEvaluationOutput_EvaluationDataSourceId, &sGetEvaluationOutput_InputDataLocationS3, &sGetEvaluationOutput_CreatedByIamUser, &sGetEvaluationOutput_CreatedAt, &sGetEvaluationOutput_LastUpdatedAt, &sGetEvaluationOutput_Name, &sGetEvaluationOutput_Status, &sGetEvaluationOutput_PerformanceMetrics, &sGetEvaluationOutput_LogUri, &sGetEvaluationOutput_Message, &sGetEvaluationOutput_ComputeTime, &sGetEvaluationOutput_FinishedAt, &sGetEvaluationOutput_StartedAt}, Hash: &hGetEvaluationOutput}
-var mGetMLModelInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMLModelInput_MLModelId, &sGetMLModelInput_Verbose}}
-var mGetMLModelOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMLModelOutput_MLModelId, &sGetMLModelOutput_TrainingDataSourceId, &sGetMLModelOutput_CreatedByIamUser, &sGetMLModelOutput_CreatedAt, &sGetMLModelOutput_LastUpdatedAt, &sGetMLModelOutput_Name, &sGetMLModelOutput_Status, &sGetMLModelOutput_SizeInBytes, &sGetMLModelOutput_EndpointInfo, &sGetMLModelOutput_TrainingParameters, &sGetMLModelOutput_InputDataLocationS3, &sGetMLModelOutput_MLModelType, &sGetMLModelOutput_ScoreThreshold, &sGetMLModelOutput_ScoreThresholdLastUpdatedAt, &sGetMLModelOutput_LogUri, &sGetMLModelOutput_Message, &sGetMLModelOutput_ComputeTime, &sGetMLModelOutput_FinishedAt, &sGetMLModelOutput_StartedAt, &sGetMLModelOutput_Recipe, &sGetMLModelOutput_Schema}, Hash: &hGetMLModelOutput}
-var mPredictInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPredictInput_MLModelId, &sPredictInput_Record, &sPredictInput_PredictEndpoint}}
-var mPredictOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPredictOutput_Prediction}}
-var mUpdateBatchPredictionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBatchPredictionInput_BatchPredictionId, &sUpdateBatchPredictionInput_BatchPredictionName}}
-var mUpdateBatchPredictionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBatchPredictionOutput_BatchPredictionId}}
-var mUpdateDataSourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataSourceInput_DataSourceId, &sUpdateDataSourceInput_DataSourceName}}
-var mUpdateDataSourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDataSourceOutput_DataSourceId}}
-var mUpdateEvaluationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEvaluationInput_EvaluationId, &sUpdateEvaluationInput_EvaluationName}}
-var mUpdateEvaluationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEvaluationOutput_EvaluationId}}
-var mUpdateMLModelInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMLModelInput_MLModelId, &sUpdateMLModelInput_MLModelName, &sUpdateMLModelInput_ScoreThreshold}}
-var mUpdateMLModelOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMLModelOutput_MLModelId}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hBatchPrediction = smithy.MemberHash{Seed: 15, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eJ5jq,
+	eGW0M,
+	eM3Vb,
+	e4trJ,
+	eKL70,
+	ezmh4,
+	edEWL,
+	eQdWR,
+	eEw8e,
+	eeuwb,
+	eqwKY,
+	elYeY,
+	eSGaH,
+	e2q4S,
+	e1cqd,
+	ecJap,
+	e5SUK,
+	eVECC,
+	eQSk7,
+	ekzES,
+	ex9A6,
+	eVdWj,
+	esXlJ,
+	ePQSf,
+	ecafZ,
+	e0GnD,
+	eCBx8,
+	efVcd,
+	eVyYu,
+	eE1p3, eerFe,
+	eJWDK,
+	ejGrw, exaMm, et2Ur, epSD9, e2Ato, eRtVL, epX8w, e6pWT, ejujF, eR582, exllD, e4dAo, eHbNL, eajRY, ewBXm, eXuOf, eWl05,
+	eU6se, eS4BI, esHRb, ePVx7, ekNPe, exugc, ewkQi, e3YYa, eAUa3,
+	eQCKs, eeuZR,
+	epJTB,
+	eh0lm,
+	eu2tS,
+	ecuah,
+	eVaEN, emzDi, e6mdL, euWYB, eUSLf, eiwTw, e9h4u, eOPDA, e5eOL, eQHbv, eLERY, eyALE, e9EQY, ejJBn, exuL2, eWv1I, eCdKJ, eWw1O, e4qAG,
+	ekJo6, eRT2l, eYvOc, eXxLA, eG6fL, eldKY, ewSk3,
+	eqqth, edTCI,
+	egQVw, evi8f, er3aQ,
+	ev4Ws, eyAGQ, e1awZ,
+	ei7S0,
+	eOGcx,
+	egJGp,
+	emamH,
+	e0xXV, eRbHg,
+	ehRVe,
+	eAM93,
+	eD6Hj,
+	eZYsv,
+	eB6xH, e9FJp, ea8Hb, eTZrd, ePwYW, e8yVI,
+	egGyX,
+	ew8IN,
+	euPT3,
+	eYncB, eHEkK, e5ocV, egfDg, e0G4I, eyyJ6, e9DwP, ebFGq, eleDZ, ek06o, e9kSC, ep5wX, eU3fm, ei9A4, e1Vci,
+	ex1A0, eMrax, eSvNP, eYiUk, e1g9j, e1y2G, e3e4c, eAx6G, eaBDg,
+	eyWio, eHsj9,
+	ezIiJ,
+	e8CHn, eXQ8v, esVCf,
+	eIuT7,
+	ew1MU, eFXmQ, eNmyZ,
+	eHciu, etWCw, e1aRR,
+	eeSpK, e7fxX,
+	eWKnc,
+	eeC8n, ejZ9s, en1FP,
+	eWydy,
+	eJJJN,
+	erZZ5, eSrMM, eEdBn, eIOHS, ek9Vd, e6IC8, epxGv, eqByY, e25fB, ezRQS, eV7pg, eeqdX, eBgf2, eAhsy, eyrQG, etD0L, enVOZ, e0TI1, euRUP, eDnOw,
+	eNDv5, eD5dZ, ewgW9, eEeG5, el0Iy, epD9j, eYpAn, eCGbS, eIOZH, e23fW, eS3eF,
+	eYwZj,
+	eopYz, eYCSa,
+	esj35, eCbEV, eCGCS, ehEKf,
+	efXPS,
+	ekMhj, eOp1t,
+	eDdmj, eHMQ2, ehJ7q,
+	e6UfU,
+	eeAxD,
+	eBu0o, eE0PQ, ez7K4, eDoxQ, ejG08,
+	eDT6N, eMU1J,
+	e892c,
+	etU3u, emQgC, ePqTQ,
+	eW4gm, eJGLl, ejZzl,
+	eL3dO,
+	e4jK8,
+	esibV,
+	eOgCo, edBs5, ezpzR, eZxfu, eZh05, eH0sZ, e8ND2, eJv6E, eh41E, ebymJ, ePvYq, eNkMF,
+	eG5eW,
+	eamVp, eyYU5, et9M8, eydEx, eQ3lW, eoHW8, eMx5H,
+	eYDbT,
+	eedqm, eLD21, eZbAB, erRgA, e4VQT,
+	eirCz, etCFS, e1OOQ, ehvdp, eGqwp,
+	eTHJj,
+	ezqPX, eet3C, eJXmF,
+	eT4nA,
+	eCNG5, eQ9sl, e0ad0,
+	ehwnv, eAsuP, ejsUS,
+	e2BDx,
+	ep15t,
+	efCzA,
+	egYEo, ehjYu, ebRTC, eKkIR, e6kVg, eCxUt, eMt0d, edhey,
+	e6ujG, elsmd, eZMjh, eARBk,
+	ec09n,
+	evunP, ezfzD, eupZF,
+	ebpdh,
+	erTUz, eiKgY, e5tow, exQGO, eZOlX,
+	e3UjR,
+	eFyla,
+	ePJ8m,
+	eQmnl, eVMYJ, eIhCG,
+	eUAS0, eP1y3, e119v,
+	eJAOs,
+	e40B7, etmIz, eevSQ,
+	e5n1w, eSRW7, egynO, essFL, eO4pv,
+	enU9A,
+	eB7IJ, euv5f,
+	eb1kt, ehE7b,
+	evT8A, euvtv,
+	eH8rv,
+	eQHbw, eOfTE, exy5s,
+	e4Kje,
+	eFQxC,
+	eYTCr,
+	eO2nK,
+	eoJaL, ey8kr, eUZ1R, eLKkv,
+	eH4Ro, eFF4A, eQpz3,
+	e0NEy, eKqWJ, ePK8k, eIkn2, eshXb, eLpgH,
+	ekxgm, eCSN0,
+	etpaC, eJaho, exAUK, eBIp7, e6vzf, eoHln,
+	eIS4T, eId75,
+	eX5ai, e3FBE, eSKCi, eCdfP, eoAJP, eRZrC,
+	e4nx9, eyBMN,
+	ehacN, eyMpf, ecA2m, eOKvS, edYg9,
+	eoT7R, edsEg,
+	eNlxW, ej2IP, el2Js, ezObI, eeynT,
+	eNXMG, eo3vq,
+	eXhvU, ewVBV, eD4a2, eLgrA, euN0J, eLVAR, eeAIN, eR217,
+	eMjGG, esor8,
+	eLURf, esK2J,
+	efFWB, eZC8G, eXCSk,
+	egyPo, e94bo,
+	eY8gW, e71sb,
+	e3LTy, eMd5W,
+	eTTdd, exHwe,
+	eejk9, e1U4x,
+	eUuX5, eWvAy,
+	ecP0y, ege8o,
+	eppaQ, euNPZ,
+	ezKI3, eKDnt,
+	ex6FG, e3tnd, efNXT,
+	ePUhz, e6uZr, ewRL7, e9kjL,
+	e0AOF, eBJAo, etJEK,
+	ebQ3z, eHgx5, eeh4b, etDoj, eQOlq, eDrPc, ek9OB, ekdgE, ed7iJ, ecG9D, eqmz4, eCUcm,
+	eZqMb, eMvPS, eQHS9,
+	ez0gY, eaPFY, eIyPv, er0KV, e7dii, epSdP, emKn8, eyqqK, euu85, eaE07, eDG3w, eeUo7,
+	eC6Qf, eY4XQ, eMVko,
+	emhgs, eBPBF, eQkiB, e5rM5, ehTq9, eyJB4, e7l92, e83Wi, ea4BZ, eSS2x, e9XmD, eYxqB,
+	eQFEV, eYYyh, e1w07,
+	eGwQS, eGdQL, efH2b, ekNFQ, eVF0R, emtqX, eqteY, e35cA, eNdRD, e0kkD, eqJ2j, epiX3,
+	eOTEo, ek0t1, ehqMR,
+	ey39U, eLG94, ehbQY,
+	e251Y, eMO9M, e0OpQ, e3LZZ,
+	ec0X3, e7Zrm,
+	eAApK, eOKG7, esMDR, e9cMw, e2X6L, eWHMx, eo9MY, eEIU5, eEk97, eWe66, eOKcV, ej9M3, ewgLL, eAiRN, eHgsr, e8DSg, eoP46, ekl5R,
+	e7HXE, e78s3, encBd,
+	eFlew, ePKQn, e4tme, e177L, esLlV, ero0P, eJC34, eLW4S, eINai, eVm3q, eAoHN, etgWC, eQvHB, ej6xJ, ewv6q, eZxru, e6zyh, erEBZ, e2GsV, eZKI2, ek6MT,
+	eSJMy, eTTwu,
+	eZugY, e7xW1, e3vNU, eTm04, e96n5, eCzOR, euNva, eJfqt, etBi3, ekfBE, eXqNE, erFsT, ea0JS, eUBbf, eohY7, e1Fm9,
+	eE95W, ezYQs, eqs2d,
+	e5DVa, eJjje, eLjVa, ebh2d, eFfwX, eMLJD, enu7h, eUblz, eZccS, eG6Ub, erVbo, efSgb, evXle, eWMuF, ey0pp, evDHr, e9xb9, eDyGS, eGobt, e3Ebh, epZdR, enQ8S,
+	efgMV, eqlqe, eDdow, eVnOA,
+	eZjPb, e0q9k,
+	eMhrM, enjsz, eGS8B,
+	eBBu8, eql8j,
+	ez2cB, eUWSM, eQRs7,
+	eRGTd, eWxPF,
+	e8btN, edIz5, e5CpT,
+	eMzqy, egvhQ,
+	efzS4, eXCBt, e5qAh, eidH0,
+	eVGKz, eqCOl smithy.SchemaExtensions
+
+var iJ5jq = n("AddTags")
+var iGW0M = n("CreateBatchPrediction")
+var iM3Vb = n("CreateDataSourceFromRDS")
+var i4trJ = n("CreateDataSourceFromRedshift")
+var iKL70 = n("CreateDataSourceFromS3")
+var izmh4 = n("CreateEvaluation")
+var idEWL = n("CreateMLModel")
+var iQdWR = n("CreateRealtimeEndpoint")
+var iEw8e = n("DeleteBatchPrediction")
+var ieuwb = n("DeleteDataSource")
+var iqwKY = n("DeleteEvaluation")
+var ilYeY = n("DeleteMLModel")
+var iSGaH = n("DeleteRealtimeEndpoint")
+var i2q4S = n("DeleteTags")
+var i1cqd = n("DescribeBatchPredictions")
+var icJap = n("DescribeDataSources")
+var i5SUK = n("DescribeEvaluations")
+var iVECC = n("DescribeMLModels")
+var iQSk7 = n("DescribeTags")
+var ikzES = n("GetBatchPrediction")
+var ix9A6 = n("GetDataSource")
+var iVdWj = n("GetEvaluation")
+var isXlJ = n("GetMLModel")
+var iPQSf = n("Predict")
+var icafZ = n("UpdateBatchPrediction")
+var i0GnD = n("UpdateDataSource")
+var iCBx8 = n("UpdateEvaluation")
+var ifVcd = n("UpdateMLModel")
+var iVyYu = n("AmazonML_20141212")
+var iE1p3 = n("Algorithm")
+var iJWDK = n("AwsUserArn")
+var ijGrw = n("BatchPrediction")
+var iU6se = n("BatchPredictionFilterVariable")
+var iQCKs = n("BatchPredictions")
+var ipJTB = n("ComparatorValue")
+var ih0lm = n("ComputeStatistics")
+var iu2tS = n("DataRearrangement")
+var icuah = n("DataSchema")
+var iVaEN = n("DataSource")
+var ikJo6 = n("DataSourceFilterVariable")
+var iqqth = n("DataSources")
+var igQVw = n("DetailsAttributes")
+var iv4Ws = n("DetailsMap")
+var ii7S0 = n("DetailsValue")
+var iOGcx = n("EDPPipelineId")
+var igJGp = n("EDPResourceRole")
+var imamH = n("EDPSecurityGroupId")
+var i0xXV = n("EDPSecurityGroupIds")
+var ihRVe = n("EDPServiceRole")
+var iAM93 = n("EDPSubnetId")
+var iD6Hj = n("EntityId")
+var iZYsv = n("EntityName")
+var iB6xH = n("EntityStatus")
+var igGyX = n("EpochTime")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iYncB = n("Evaluation")
+var ix1A0 = n("EvaluationFilterVariable")
+var iyWio = n("Evaluations")
+var izIiJ = n("floatLabel")
+var i8CHn = n("IdempotentParameterMismatchException")
+var iIuT7 = n("IntegerType")
+var iw1MU = n("InternalServerException")
+var iHciu = n("InvalidInputException")
+var ieSpK = n("InvalidTagException")
+var iWKnc = n("Label")
+var ieC8n = n("LimitExceededException")
+var iWydy = n("LongType")
+var iJJJN = n("Message")
+var irZZ5 = n("MLModel")
+var iNDv5 = n("MLModelFilterVariable")
+var iYwZj = n("MLModelName")
+var iopYz = n("MLModels")
+var isj35 = n("MLModelType")
+var ifXPS = n("PageLimit")
+var ikMhj = n("PerformanceMetrics")
+var iDdmj = n("PerformanceMetricsProperties")
+var i6UfU = n("PerformanceMetricsPropertyKey")
+var ieAxD = n("PerformanceMetricsPropertyValue")
+var iBu0o = n("Prediction")
+var iDT6N = n("PredictorNotMountedException")
+var i892c = n("PresignedS3Url")
+var itU3u = n("RDSDatabase")
+var iW4gm = n("RDSDatabaseCredentials")
+var iL3dO = n("RDSDatabaseName")
+var i4jK8 = n("RDSDatabasePassword")
+var isibV = n("RDSDatabaseUsername")
+var iOgCo = n("RDSDataSpec")
+var iG5eW = n("RDSInstanceIdentifier")
+var iamVp = n("RDSMetadata")
+var iYDbT = n("RDSSelectSqlQuery")
+var iedqm = n("RealtimeEndpointInfo")
+var iirCz = n("RealtimeEndpointStatus")
+var iTHJj = n("Recipe")
+var izqPX = n("Record")
+var iT4nA = n("RedshiftClusterIdentifier")
+var iCNG5 = n("RedshiftDatabase")
+var ihwnv = n("RedshiftDatabaseCredentials")
+var i2BDx = n("RedshiftDatabaseName")
+var ip15t = n("RedshiftDatabasePassword")
+var ifCzA = n("RedshiftDatabaseUsername")
+var igYEo = n("RedshiftDataSpec")
+var i6ujG = n("RedshiftMetadata")
+var ic09n = n("RedshiftSelectSqlQuery")
+var ivunP = n("ResourceNotFoundException")
+var ibpdh = n("RoleARN")
+var irTUz = n("S3DataSpec")
+var i3UjR = n("S3Url")
+var iFyla = n("ScoreThreshold")
+var iPJ8m = n("ScoreValue")
+var iQmnl = n("ScoreValuePerLabelMap")
+var iUAS0 = n("SortOrder")
+var iJAOs = n("StringType")
+var i40B7 = n("Tag")
+var i5n1w = n("TaggableResourceType")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ib1kt = n("TagLimitExceededException")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iQHbw = n("TrainingParameters")
+var i4Kje = n("VariableName")
+var iFQxC = n("VariableValue")
+var iYTCr = n("Verbose")
+var iO2nK = n("VipURL")
+var ioJaL = n("AddTagsInput")
+var iH4Ro = n("AddTagsOutput")
+var i0NEy = n("CreateBatchPredictionInput")
+var ikxgm = n("CreateBatchPredictionOutput")
+var itpaC = n("CreateDataSourceFromRDSInput")
+var iIS4T = n("CreateDataSourceFromRDSOutput")
+var iX5ai = n("CreateDataSourceFromRedshiftInput")
+var i4nx9 = n("CreateDataSourceFromRedshiftOutput")
+var ihacN = n("CreateDataSourceFromS3Input")
+var ioT7R = n("CreateDataSourceFromS3Output")
+var iNlxW = n("CreateEvaluationInput")
+var iNXMG = n("CreateEvaluationOutput")
+var iXhvU = n("CreateMLModelInput")
+var iMjGG = n("CreateMLModelOutput")
+var iLURf = n("CreateRealtimeEndpointInput")
+var ifFWB = n("CreateRealtimeEndpointOutput")
+var igyPo = n("DeleteBatchPredictionInput")
+var iY8gW = n("DeleteBatchPredictionOutput")
+var i3LTy = n("DeleteDataSourceInput")
+var iTTdd = n("DeleteDataSourceOutput")
+var iejk9 = n("DeleteEvaluationInput")
+var iUuX5 = n("DeleteEvaluationOutput")
+var icP0y = n("DeleteMLModelInput")
+var ippaQ = n("DeleteMLModelOutput")
+var izKI3 = n("DeleteRealtimeEndpointInput")
+var ix6FG = n("DeleteRealtimeEndpointOutput")
+var iPUhz = n("DeleteTagsInput")
+var i0AOF = n("DeleteTagsOutput")
+var ibQ3z = n("DescribeBatchPredictionsInput")
+var iZqMb = n("DescribeBatchPredictionsOutput")
+var iz0gY = n("DescribeDataSourcesInput")
+var iC6Qf = n("DescribeDataSourcesOutput")
+var imhgs = n("DescribeEvaluationsInput")
+var iQFEV = n("DescribeEvaluationsOutput")
+var iGwQS = n("DescribeMLModelsInput")
+var iOTEo = n("DescribeMLModelsOutput")
+var iy39U = n("DescribeTagsInput")
+var i251Y = n("DescribeTagsOutput")
+var ic0X3 = n("GetBatchPredictionInput")
+var iAApK = n("GetBatchPredictionOutput")
+var i7HXE = n("GetDataSourceInput")
+var iFlew = n("GetDataSourceOutput")
+var iSJMy = n("GetEvaluationInput")
+var iZugY = n("GetEvaluationOutput")
+var iE95W = n("GetMLModelInput")
+var i5DVa = n("GetMLModelOutput")
+var ifgMV = n("PredictInput")
+var iZjPb = n("PredictOutput")
+var iMhrM = n("UpdateBatchPredictionInput")
+var iBBu8 = n("UpdateBatchPredictionOutput")
+var iz2cB = n("UpdateDataSourceInput")
+var iRGTd = n("UpdateDataSourceOutput")
+var i8btN = n("UpdateEvaluationInput")
+var iMzqy = n("UpdateEvaluationOutput")
+var ifzS4 = n("UpdateMLModelInput")
+var iVGKz = n("UpdateMLModelOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://machinelearning.amazonaws.com/doc/2014-12-12/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 417}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mE1p3 = l(&serFe)
+var mjGrw = lh(&hjGrw, &sxaMm, &st2Ur, &spSD9, &s2Ato, &sRtVL, &spX8w, &s6pWT, &sjujF, &sR582, &sxllD, &s4dAo, &sHbNL, &sajRY, &swBXm, &sXuOf, &sWl05)
+var mU6se = l(&sS4BI, &ssHRb, &sPVx7, &skNPe, &sxugc, &swkQi, &s3YYa, &sAUa3)
+var mQCKs = l(&seuZR)
+var mVaEN = lh(&hVaEN, &smzDi, &s6mdL, &suWYB, &sUSLf, &siwTw, &s9h4u, &sOPDA, &s5eOL, &sQHbv, &sLERY, &syALE, &s9EQY, &sjJBn, &sxuL2, &sWv1I, &sCdKJ, &sWw1O, &s4qAG)
+var mkJo6 = l(&sRT2l, &sYvOc, &sXxLA, &sG6fL, &sldKY, &swSk3)
+var mqqth = l(&sdTCI)
+var mgQVw = l(&svi8f, &sr3aQ)
+var mv4Ws = l(&syAGQ, &s1awZ)
+var m0xXV = l(&sRbHg)
+var mB6xH = l(&s9FJp, &sa8Hb, &sTZrd, &sPwYW, &s8yVI)
+var mYncB = lh(&hYncB, &sHEkK, &s5ocV, &sgfDg, &s0G4I, &syyJ6, &s9DwP, &sbFGq, &sleDZ, &sk06o, &s9kSC, &sp5wX, &sU3fm, &si9A4, &s1Vci)
+var mx1A0 = l(&sMrax, &sSvNP, &sYiUk, &s1g9j, &s1y2G, &s3e4c, &sAx6G, &saBDg)
+var myWio = l(&sHsj9)
+var m8CHn = l(&sXQ8v, &ssVCf)
+var mw1MU = l(&sFXmQ, &sNmyZ)
+var mHciu = l(&stWCw, &s1aRR)
+var meSpK = l(&s7fxX)
+var meC8n = l(&sjZ9s, &sn1FP)
+var mrZZ5 = lh(&hrZZ5, &sSrMM, &sEdBn, &sIOHS, &sk9Vd, &s6IC8, &spxGv, &sqByY, &s25fB, &szRQS, &sV7pg, &seqdX, &sBgf2, &sAhsy, &syrQG, &stD0L, &snVOZ, &s0TI1, &suRUP, &sDnOw)
+var mNDv5 = lh(&hNDv5, &sD5dZ, &swgW9, &sEeG5, &sl0Iy, &spD9j, &sYpAn, &sCGbS, &sIOZH, &s23fW, &sS3eF)
+var mopYz = l(&sYCSa)
+var msj35 = l(&sCbEV, &sCGCS, &shEKf)
+var mkMhj = l(&sOp1t)
+var mDdmj = l(&sHMQ2, &shJ7q)
+var mBu0o = l(&sE0PQ, &sz7K4, &sDoxQ, &sjG08)
+var mDT6N = l(&sMU1J)
+var mtU3u = l(&smQgC, &sPqTQ)
+var mW4gm = l(&sJGLl, &sjZzl)
+var mOgCo = lh(&hOgCo, &sdBs5, &szpzR, &sZxfu, &sZh05, &sH0sZ, &s8ND2, &sJv6E, &sh41E, &sbymJ, &sPvYq, &sNkMF)
+var mamVp = l(&syYU5, &st9M8, &sydEx, &sQ3lW, &soHW8, &sMx5H)
+var medqm = l(&sLD21, &sZbAB, &srRgA, &s4VQT)
+var mirCz = l(&stCFS, &s1OOQ, &shvdp, &sGqwp)
+var mzqPX = l(&set3C, &sJXmF)
+var mCNG5 = l(&sQ9sl, &s0ad0)
+var mhwnv = l(&sAsuP, &sjsUS)
+var mgYEo = l(&shjYu, &sbRTC, &sKkIR, &s6kVg, &sCxUt, &sMt0d, &sdhey)
+var m6ujG = l(&slsmd, &sZMjh, &sARBk)
+var mvunP = l(&szfzD, &supZF)
+var mrTUz = l(&siKgY, &s5tow, &sxQGO, &sZOlX)
+var mQmnl = l(&sVMYJ, &sIhCG)
+var mUAS0 = l(&sP1y3, &s119v)
+var m40B7 = l(&stmIz, &sevSQ)
+var m5n1w = l(&sSRW7, &sgynO, &sssFL, &sO4pv)
+var mB7IJ = l(&suv5f)
+var mb1kt = l(&shE7b)
+var mvT8A = l(&suvtv)
+var mQHbw = l(&sOfTE, &sxy5s)
+var moJaL = l(&sy8kr, &sUZ1R, &sLKkv)
+var mH4Ro = l(&sFF4A, &sQpz3)
+var m0NEy = l(&sKqWJ, &sPK8k, &sIkn2, &sshXb, &sLpgH)
+var mkxgm = l(&sCSN0)
+var mtpaC = l(&sJaho, &sxAUK, &sBIp7, &s6vzf, &soHln)
+var mIS4T = l(&sId75)
+var mX5ai = l(&s3FBE, &sSKCi, &sCdfP, &soAJP, &sRZrC)
+var m4nx9 = l(&syBMN)
+var mhacN = l(&syMpf, &scA2m, &sOKvS, &sdYg9)
+var moT7R = l(&sdsEg)
+var mNlxW = l(&sj2IP, &sl2Js, &szObI, &seynT)
+var mNXMG = l(&so3vq)
+var mXhvU = l(&swVBV, &sD4a2, &sLgrA, &suN0J, &sLVAR, &seAIN, &sR217)
+var mMjGG = l(&ssor8)
+var mLURf = l(&ssK2J)
+var mfFWB = l(&sZC8G, &sXCSk)
+var mgyPo = l(&s94bo)
+var mY8gW = l(&s71sb)
+var m3LTy = l(&sMd5W)
+var mTTdd = l(&sxHwe)
+var mejk9 = l(&s1U4x)
+var mUuX5 = l(&sWvAy)
+var mcP0y = l(&sge8o)
+var mppaQ = l(&suNPZ)
+var mzKI3 = l(&sKDnt)
+var mx6FG = l(&s3tnd, &sfNXT)
+var mPUhz = l(&s6uZr, &swRL7, &s9kjL)
+var m0AOF = l(&sBJAo, &stJEK)
+var mbQ3z = lh(&hbQ3z, &sHgx5, &seh4b, &stDoj, &sQOlq, &sDrPc, &sk9OB, &skdgE, &sd7iJ, &scG9D, &sqmz4, &sCUcm)
+var mZqMb = l(&sMvPS, &sQHS9)
+var mz0gY = lh(&hz0gY, &saPFY, &sIyPv, &sr0KV, &s7dii, &spSdP, &smKn8, &syqqK, &suu85, &saE07, &sDG3w, &seUo7)
+var mC6Qf = l(&sY4XQ, &sMVko)
+var mmhgs = lh(&hmhgs, &sBPBF, &sQkiB, &s5rM5, &shTq9, &syJB4, &s7l92, &s83Wi, &sa4BZ, &sSS2x, &s9XmD, &sYxqB)
+var mQFEV = l(&sYYyh, &s1w07)
+var mGwQS = lh(&hGwQS, &sGdQL, &sfH2b, &skNFQ, &sVF0R, &smtqX, &sqteY, &s35cA, &sNdRD, &s0kkD, &sqJ2j, &spiX3)
+var mOTEo = l(&sk0t1, &shqMR)
+var my39U = l(&sLG94, &shbQY)
+var m251Y = l(&sMO9M, &s0OpQ, &s3LZZ)
+var mc0X3 = l(&s7Zrm)
+var mAApK = lh(&hAApK, &sOKG7, &ssMDR, &s9cMw, &s2X6L, &sWHMx, &so9MY, &sEIU5, &sEk97, &sWe66, &sOKcV, &sj9M3, &swgLL, &sAiRN, &sHgsr, &s8DSg, &soP46, &skl5R)
+var m7HXE = l(&s78s3, &sncBd)
+var mFlew = lh(&hFlew, &sPKQn, &s4tme, &s177L, &ssLlV, &sro0P, &sJC34, &sLW4S, &sINai, &sVm3q, &sAoHN, &stgWC, &sQvHB, &sj6xJ, &swv6q, &sZxru, &s6zyh, &srEBZ, &s2GsV, &sZKI2, &sk6MT)
+var mSJMy = l(&sTTwu)
+var mZugY = lh(&hZugY, &s7xW1, &s3vNU, &sTm04, &s96n5, &sCzOR, &suNva, &sJfqt, &stBi3, &skfBE, &sXqNE, &srFsT, &sa0JS, &sUBbf, &sohY7, &s1Fm9)
+var mE95W = l(&szYQs, &sqs2d)
+var m5DVa = lh(&h5DVa, &sJjje, &sLjVa, &sbh2d, &sFfwX, &sMLJD, &snu7h, &sUblz, &sZccS, &sG6Ub, &srVbo, &sfSgb, &svXle, &sWMuF, &sy0pp, &svDHr, &s9xb9, &sDyGS, &sGobt, &s3Ebh, &spZdR, &snQ8S)
+var mfgMV = l(&sqlqe, &sDdow, &sVnOA)
+var mZjPb = l(&s0q9k)
+var mMhrM = l(&snjsz, &sGS8B)
+var mBBu8 = l(&sql8j)
+var mz2cB = l(&sUWSM, &sQRs7)
+var mRGTd = l(&sWxPF)
+var m8btN = l(&sdIz5, &s5CpT)
+var mMzqy = l(&sgvhQ)
+var mfzS4 = l(&sXCBt, &s5qAh, &sidH0)
+var mVGKz = l(&sqCOl)
+
+var hjGrw = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	11, 8, 5, 0, 0, 0, 10, 0, 15, 14, 0, 0, 9, 3, 7, 0, 0, 1, 2, 0, 0, 0, 13, 0,
 	12, 16, 4, 0, 0, 0, 6, 0,
 }}
-var hDataSource = smithy.MemberHash{Seed: 74, Slots: []uint16{
+var hVaEN = smithy.MemberHash{Seed: 74, Slots: []uint16{
 	0, 0, 0, 14, 0, 0, 0, 11, 1, 9, 0, 0, 0, 0, 0, 0, 3, 0, 18, 6, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 16, 13, 0, 0, 15, 0, 0, 0, 7, 0,
 	0, 12, 0, 0, 10, 0, 17, 5, 0, 0, 0, 4, 0, 0, 2, 0,
 }}
-var hEvaluation = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var hYncB = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	11, 8, 5, 0, 0, 0, 0, 0, 0, 14, 0, 0, 9, 1, 7, 0, 0, 0, 2, 3, 0, 10, 13, 0,
 	12, 0, 4, 0, 0, 0, 6, 0,
 }}
-var hMLModel = smithy.MemberHash{Seed: 28, Slots: []uint16{
+var hrZZ5 = smithy.MemberHash{Seed: 28, Slots: []uint16{
 	0, 12, 19, 0, 0, 1, 0, 0, 0, 0, 0, 3, 0, 0, 0, 14, 7, 0, 0, 0, 0, 0, 0, 10,
 	2, 0, 15, 0, 0, 13, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 4, 0, 6, 18, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 5, 11, 0, 9, 0, 0, 16, 0,
 }}
-var hMLModelFilterVariable = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hNDv5 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	9, 6, 0, 10, 7, 0, 0, 0, 0, 3, 0, 2, 0, 5, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1,
 	0, 0, 0, 0, 8, 0, 0, 0,
 }}
-var hRDSDataSpec = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hOgCo = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 3, 4, 0, 1, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 10, 0, 8, 0, 9, 0,
 	5, 0, 2, 0, 0, 0, 7, 6,
 }}
-var hDescribeBatchPredictionsInput = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hbQ3z = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	0, 1, 0, 0, 0, 6, 0, 7, 0, 0, 0, 2, 0, 9, 0, 5, 11, 0, 0, 3, 0, 0, 0, 8,
 	0, 10, 4, 0, 0, 0, 0, 0,
 }}
-var hDescribeDataSourcesInput = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hz0gY = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	0, 1, 0, 0, 0, 6, 0, 7, 0, 0, 0, 2, 0, 9, 0, 5, 11, 0, 0, 3, 0, 0, 0, 8,
 	0, 10, 4, 0, 0, 0, 0, 0,
 }}
-var hDescribeEvaluationsInput = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hmhgs = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	0, 1, 0, 0, 0, 6, 0, 7, 0, 0, 0, 2, 0, 9, 0, 5, 11, 0, 0, 3, 0, 0, 0, 8,
 	0, 10, 4, 0, 0, 0, 0, 0,
 }}
-var hDescribeMLModelsInput = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hGwQS = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	0, 1, 0, 0, 0, 6, 0, 7, 0, 0, 0, 2, 0, 9, 0, 5, 11, 0, 0, 3, 0, 0, 0, 8,
 	0, 10, 4, 0, 0, 0, 0, 0,
 }}
-var hGetBatchPredictionOutput = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var hAApK = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	12, 8, 5, 0, 0, 0, 10, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
 	0, 17, 4, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 11, 0, 0, 9, 3, 7, 0,
 	0, 0, 2, 0, 0, 0, 14, 0, 13, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hGetDataSourceOutput = smithy.MemberHash{Seed: 100, Slots: []uint16{
+var hFlew = smithy.MemberHash{Seed: 100, Slots: []uint16{
 	0, 0, 2, 0, 0, 0, 20, 19, 9, 0, 0, 0, 16, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 8, 0, 0, 0, 0, 0, 3, 18, 0, 0, 0, 0, 0, 0, 5, 0, 0, 17, 0, 0, 7, 14,
 	1, 0, 13, 12, 0, 0, 0, 0, 0, 0, 6, 10, 11, 0, 15, 0,
 }}
-var hGetEvaluationOutput = smithy.MemberHash{Seed: 47, Slots: []uint16{
+var hZugY = smithy.MemberHash{Seed: 47, Slots: []uint16{
 	9, 0, 0, 3, 0, 5, 7, 0, 0, 0, 0, 0, 4, 2, 0, 14, 0, 10, 0, 0, 12, 15, 1, 13,
 	0, 0, 0, 6, 8, 11, 0, 0,
 }}
-var hGetMLModelOutput = smithy.MemberHash{Seed: 38, Slots: []uint16{
+var h5DVa = smithy.MemberHash{Seed: 38, Slots: []uint16{
 	0, 19, 0, 0, 0, 0, 0, 14, 0, 11, 0, 0, 0, 20, 0, 4, 0, 0, 12, 0, 0, 0, 10, 0,
 	15, 0, 7, 0, 17, 0, 9, 0, 18, 3, 21, 0, 0, 1, 0, 0, 16, 13, 0, 8, 0, 0, 0, 0,
 	0, 6, 5, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 }}
 
-var sAddTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTags, Type: smithy.ShapeTypeOperation, Ext: &eAddTags})
-var sCreateBatchPrediction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBatchPrediction, Type: smithy.ShapeTypeOperation, Ext: &eCreateBatchPrediction})
-var sCreateDataSourceFromRDS = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSourceFromRDS, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataSourceFromRDS})
-var sCreateDataSourceFromRedshift = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSourceFromRedshift, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataSourceFromRedshift})
-var sCreateDataSourceFromS3 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSourceFromS3, Type: smithy.ShapeTypeOperation, Ext: &eCreateDataSourceFromS3})
-var sCreateEvaluation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEvaluation, Type: smithy.ShapeTypeOperation, Ext: &eCreateEvaluation})
-var sCreateMLModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMLModel, Type: smithy.ShapeTypeOperation, Ext: &eCreateMLModel})
-var sCreateRealtimeEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRealtimeEndpoint, Type: smithy.ShapeTypeOperation, Ext: &eCreateRealtimeEndpoint})
-var sDeleteBatchPrediction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBatchPrediction, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBatchPrediction})
-var sDeleteDataSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataSource, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDataSource})
-var sDeleteEvaluation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEvaluation, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEvaluation})
-var sDeleteMLModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMLModel, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMLModel})
-var sDeleteRealtimeEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRealtimeEndpoint, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRealtimeEndpoint})
-var sDeleteTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTags, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTags})
-var sDescribeBatchPredictions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBatchPredictions, Type: smithy.ShapeTypeOperation, Ext: &eDescribeBatchPredictions})
-var sDescribeDataSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataSources, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDataSources})
-var sDescribeEvaluations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEvaluations, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEvaluations})
-var sDescribeMLModels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMLModels, Type: smithy.ShapeTypeOperation, Ext: &eDescribeMLModels})
-var sDescribeTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTags, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTags})
-var sGetBatchPrediction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBatchPrediction, Type: smithy.ShapeTypeOperation, Ext: &eGetBatchPrediction})
-var sGetDataSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSource, Type: smithy.ShapeTypeOperation, Ext: &eGetDataSource})
-var sGetEvaluation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEvaluation, Type: smithy.ShapeTypeOperation, Ext: &eGetEvaluation})
-var sGetMLModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMLModel, Type: smithy.ShapeTypeOperation, Ext: &eGetMLModel})
-var sPredict = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredict, Type: smithy.ShapeTypeOperation, Ext: &ePredict})
-var sUpdateBatchPrediction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBatchPrediction, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBatchPrediction})
-var sUpdateDataSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataSource, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDataSource})
-var sUpdateEvaluation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEvaluation, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEvaluation})
-var sUpdateMLModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMLModel, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMLModel})
-var s_AmazonML_20141212 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonML_20141212, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_AmazonML_20141212})
-var sAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlgorithm, Members: &mAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eAlgorithm})
-var sAlgorithm_SGD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SGD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithm_SGD})
-var s_AwsUserArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsUserArn, Type: smithy.ShapeTypeString, Ext: &e_AwsUserArn})
-var sBatchPrediction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchPrediction, Members: &mBatchPrediction, Type: smithy.ShapeTypeStructure, Ext: &eBatchPrediction})
-var sBatchPrediction_BatchPredictionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eBatchPrediction_BatchPredictionId})
-var sBatchPrediction_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eBatchPrediction_MLModelId})
-var sBatchPrediction_BatchPredictionDataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionDataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eBatchPrediction_BatchPredictionDataSourceId})
-var sBatchPrediction_InputDataLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataLocationS3", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eBatchPrediction_InputDataLocationS3})
-var sBatchPrediction_CreatedByIamUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByIamUser", ID: &i_AwsUserArn, Type: smithy.ShapeTypeString, Ext: &eBatchPrediction_CreatedByIamUser})
-var sBatchPrediction_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchPrediction_CreatedAt})
-var sBatchPrediction_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchPrediction_LastUpdatedAt})
-var sBatchPrediction_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eBatchPrediction_Name})
-var sBatchPrediction_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eBatchPrediction_Status})
-var sBatchPrediction_OutputUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputUri", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eBatchPrediction_OutputUri})
-var sBatchPrediction_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eBatchPrediction_Message})
-var sBatchPrediction_ComputeTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeTime", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eBatchPrediction_ComputeTime})
-var sBatchPrediction_FinishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FinishedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchPrediction_FinishedAt})
-var sBatchPrediction_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eBatchPrediction_StartedAt})
-var sBatchPrediction_TotalRecordCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalRecordCount", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eBatchPrediction_TotalRecordCount})
-var sBatchPrediction_InvalidRecordCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidRecordCount", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eBatchPrediction_InvalidRecordCount})
-var sBatchPredictionFilterVariable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchPredictionFilterVariable, Members: &mBatchPredictionFilterVariable, Type: smithy.ShapeTypeEnum, Ext: &eBatchPredictionFilterVariable})
-var sBatchPredictionFilterVariable_CREATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchPredictionFilterVariable_CREATED_AT})
-var sBatchPredictionFilterVariable_LAST_UPDATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAST_UPDATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchPredictionFilterVariable_LAST_UPDATED_AT})
-var sBatchPredictionFilterVariable_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchPredictionFilterVariable_STATUS})
-var sBatchPredictionFilterVariable_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchPredictionFilterVariable_NAME})
-var sBatchPredictionFilterVariable_IAM_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IAM_USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchPredictionFilterVariable_IAM_USER})
-var sBatchPredictionFilterVariable_ML_MODEL_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_MODEL_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchPredictionFilterVariable_ML_MODEL_ID})
-var sBatchPredictionFilterVariable_DATASOURCE_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATASOURCE_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchPredictionFilterVariable_DATASOURCE_ID})
-var sBatchPredictionFilterVariable_DATA_URI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_URI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchPredictionFilterVariable_DATA_URI})
-var s_BatchPredictions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchPredictions, Members: &m_BatchPredictions, Type: smithy.ShapeTypeList, Ext: &e_BatchPredictions})
-var s_BatchPredictions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchPrediction, Members: &mBatchPrediction, Type: smithy.ShapeTypeStructure, Ext: &e_BatchPredictions_member})
-var s_ComparatorValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &e_ComparatorValue})
-var s_ComputeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComputeStatistics, Type: smithy.ShapeTypeBoolean, Ext: &e_ComputeStatistics})
-var s_DataRearrangement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataRearrangement, Type: smithy.ShapeTypeString, Ext: &e_DataRearrangement})
-var s_DataSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSchema, Type: smithy.ShapeTypeString, Ext: &e_DataSchema})
-var sDataSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSource, Members: &mDataSource, Type: smithy.ShapeTypeStructure, Ext: &eDataSource})
-var sDataSource_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDataSource_DataSourceId})
-var sDataSource_DataLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataLocationS3", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eDataSource_DataLocationS3})
-var sDataSource_DataRearrangement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataRearrangement", ID: &i_DataRearrangement, Type: smithy.ShapeTypeString, Ext: &eDataSource_DataRearrangement})
-var sDataSource_CreatedByIamUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByIamUser", ID: &i_AwsUserArn, Type: smithy.ShapeTypeString, Ext: &eDataSource_CreatedByIamUser})
-var sDataSource_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDataSource_CreatedAt})
-var sDataSource_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDataSource_LastUpdatedAt})
-var sDataSource_DataSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSizeInBytes", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eDataSource_DataSizeInBytes})
-var sDataSource_NumberOfFiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfFiles", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eDataSource_NumberOfFiles})
-var sDataSource_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eDataSource_Name})
-var sDataSource_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eDataSource_Status})
-var sDataSource_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eDataSource_Message})
-var sDataSource_RedshiftMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftMetadata", ID: &iRedshiftMetadata, Members: &mRedshiftMetadata, Type: smithy.ShapeTypeStructure, Ext: &eDataSource_RedshiftMetadata})
-var sDataSource_RDSMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDSMetadata", ID: &iRDSMetadata, Members: &mRDSMetadata, Type: smithy.ShapeTypeStructure, Ext: &eDataSource_RDSMetadata})
-var sDataSource_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eDataSource_RoleARN})
-var sDataSource_ComputeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeStatistics", ID: &i_ComputeStatistics, Type: smithy.ShapeTypeBoolean, Ext: &eDataSource_ComputeStatistics})
-var sDataSource_ComputeTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeTime", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eDataSource_ComputeTime})
-var sDataSource_FinishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FinishedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDataSource_FinishedAt})
-var sDataSource_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eDataSource_StartedAt})
-var sDataSourceFilterVariable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataSourceFilterVariable, Members: &mDataSourceFilterVariable, Type: smithy.ShapeTypeEnum, Ext: &eDataSourceFilterVariable})
-var sDataSourceFilterVariable_CREATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSourceFilterVariable_CREATED_AT})
-var sDataSourceFilterVariable_LAST_UPDATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAST_UPDATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSourceFilterVariable_LAST_UPDATED_AT})
-var sDataSourceFilterVariable_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSourceFilterVariable_STATUS})
-var sDataSourceFilterVariable_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSourceFilterVariable_NAME})
-var sDataSourceFilterVariable_DATA_URI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_URI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSourceFilterVariable_DATA_URI})
-var sDataSourceFilterVariable_IAM_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IAM_USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataSourceFilterVariable_IAM_USER})
-var s_DataSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSources, Members: &m_DataSources, Type: smithy.ShapeTypeList, Ext: &e_DataSources})
-var s_DataSources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataSource, Members: &mDataSource, Type: smithy.ShapeTypeStructure, Ext: &e_DataSources_member})
-var sDetailsAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetailsAttributes, Members: &mDetailsAttributes, Type: smithy.ShapeTypeEnum, Ext: &eDetailsAttributes})
-var sDetailsAttributes_PREDICTIVE_MODEL_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREDICTIVE_MODEL_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDetailsAttributes_PREDICTIVE_MODEL_TYPE})
-var sDetailsAttributes_ALGORITHM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALGORITHM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDetailsAttributes_ALGORITHM})
-var s_DetailsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DetailsMap, Members: &m_DetailsMap, Type: smithy.ShapeTypeMap, Ext: &e_DetailsMap})
-var s_DetailsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iDetailsAttributes, Members: &mDetailsAttributes, Type: smithy.ShapeTypeEnum, Ext: &e_DetailsMap_key})
-var s_DetailsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_DetailsValue, Type: smithy.ShapeTypeString, Ext: &e_DetailsMap_value})
-var s_DetailsValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DetailsValue, Type: smithy.ShapeTypeString, Ext: &e_DetailsValue})
-var s_EDPPipelineId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EDPPipelineId, Type: smithy.ShapeTypeString, Ext: &e_EDPPipelineId})
-var s_EDPResourceRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EDPResourceRole, Type: smithy.ShapeTypeString, Ext: &e_EDPResourceRole})
-var s_EDPSecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EDPSecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_EDPSecurityGroupId})
-var s_EDPSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EDPSecurityGroupIds, Members: &m_EDPSecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &e_EDPSecurityGroupIds})
-var s_EDPSecurityGroupIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EDPSecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_EDPSecurityGroupIds_member})
-var s_EDPServiceRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EDPServiceRole, Type: smithy.ShapeTypeString, Ext: &e_EDPServiceRole})
-var s_EDPSubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EDPSubnetId, Type: smithy.ShapeTypeString, Ext: &e_EDPSubnetId})
-var s_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &e_EntityId})
-var s_EntityName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &e_EntityName})
-var sEntityStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eEntityStatus})
-var sEntityStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityStatus_PENDING})
-var sEntityStatus_INPROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INPROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityStatus_INPROGRESS})
-var sEntityStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityStatus_FAILED})
-var sEntityStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityStatus_COMPLETED})
-var sEntityStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityStatus_DELETED})
-var s_EpochTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_EpochTime})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeInteger, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sEvaluation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvaluation, Members: &mEvaluation, Type: smithy.ShapeTypeStructure, Ext: &eEvaluation})
-var sEvaluation_EvaluationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eEvaluation_EvaluationId})
-var sEvaluation_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eEvaluation_MLModelId})
-var sEvaluation_EvaluationDataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationDataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eEvaluation_EvaluationDataSourceId})
-var sEvaluation_InputDataLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataLocationS3", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eEvaluation_InputDataLocationS3})
-var sEvaluation_CreatedByIamUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByIamUser", ID: &i_AwsUserArn, Type: smithy.ShapeTypeString, Ext: &eEvaluation_CreatedByIamUser})
-var sEvaluation_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eEvaluation_CreatedAt})
-var sEvaluation_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eEvaluation_LastUpdatedAt})
-var sEvaluation_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eEvaluation_Name})
-var sEvaluation_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eEvaluation_Status})
-var sEvaluation_PerformanceMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PerformanceMetrics", ID: &iPerformanceMetrics, Members: &mPerformanceMetrics, Type: smithy.ShapeTypeStructure, Ext: &eEvaluation_PerformanceMetrics})
-var sEvaluation_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eEvaluation_Message})
-var sEvaluation_ComputeTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeTime", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eEvaluation_ComputeTime})
-var sEvaluation_FinishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FinishedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eEvaluation_FinishedAt})
-var sEvaluation_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eEvaluation_StartedAt})
-var sEvaluationFilterVariable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvaluationFilterVariable, Members: &mEvaluationFilterVariable, Type: smithy.ShapeTypeEnum, Ext: &eEvaluationFilterVariable})
-var sEvaluationFilterVariable_CREATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationFilterVariable_CREATED_AT})
-var sEvaluationFilterVariable_LAST_UPDATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAST_UPDATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationFilterVariable_LAST_UPDATED_AT})
-var sEvaluationFilterVariable_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationFilterVariable_STATUS})
-var sEvaluationFilterVariable_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationFilterVariable_NAME})
-var sEvaluationFilterVariable_IAM_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IAM_USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationFilterVariable_IAM_USER})
-var sEvaluationFilterVariable_ML_MODEL_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_MODEL_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationFilterVariable_ML_MODEL_ID})
-var sEvaluationFilterVariable_DATASOURCE_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATASOURCE_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationFilterVariable_DATASOURCE_ID})
-var sEvaluationFilterVariable_DATA_URI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_URI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationFilterVariable_DATA_URI})
-var s_Evaluations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Evaluations, Members: &m_Evaluations, Type: smithy.ShapeTypeList, Ext: &e_Evaluations})
-var s_Evaluations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEvaluation, Members: &mEvaluation, Type: smithy.ShapeTypeStructure, Ext: &e_Evaluations_member})
-var s_floatLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_floatLabel, Type: smithy.ShapeTypeFloat, Ext: &e_floatLabel})
-var sIdempotentParameterMismatchException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdempotentParameterMismatchException, Members: &mIdempotentParameterMismatchException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eIdempotentParameterMismatchException})
-var sIdempotentParameterMismatchException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eIdempotentParameterMismatchException_message})
-var sIdempotentParameterMismatchException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeInteger, Ext: &eIdempotentParameterMismatchException_code})
-var s_IntegerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerType, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerType})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_code})
-var sInvalidInputException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidInputException, Members: &mInvalidInputException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputException})
-var sInvalidInputException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidInputException_message})
-var sInvalidInputException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeInteger, Ext: &eInvalidInputException_code})
-var sInvalidTagException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTagException, Members: &mInvalidTagException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTagException})
-var sInvalidTagException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidTagException_message})
-var s_Label = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Label, Type: smithy.ShapeTypeString, Ext: &e_Label})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var sLimitExceededException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeInteger, Ext: &eLimitExceededException_code})
-var s_LongType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &e_LongType})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var sMLModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMLModel, Members: &mMLModel, Type: smithy.ShapeTypeStructure, Ext: &eMLModel})
-var sMLModel_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eMLModel_MLModelId})
-var sMLModel_TrainingDataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingDataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eMLModel_TrainingDataSourceId})
-var sMLModel_CreatedByIamUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByIamUser", ID: &i_AwsUserArn, Type: smithy.ShapeTypeString, Ext: &eMLModel_CreatedByIamUser})
-var sMLModel_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMLModel_CreatedAt})
-var sMLModel_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMLModel_LastUpdatedAt})
-var sMLModel_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MLModelName, Type: smithy.ShapeTypeString, Ext: &eMLModel_Name})
-var sMLModel_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eMLModel_Status})
-var sMLModel_SizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInBytes", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eMLModel_SizeInBytes})
-var sMLModel_EndpointInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointInfo", ID: &iRealtimeEndpointInfo, Members: &mRealtimeEndpointInfo, Type: smithy.ShapeTypeStructure, Ext: &eMLModel_EndpointInfo})
-var sMLModel_TrainingParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingParameters", ID: &i_TrainingParameters, Members: &m_TrainingParameters, Type: smithy.ShapeTypeMap, Ext: &eMLModel_TrainingParameters})
-var sMLModel_InputDataLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataLocationS3", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eMLModel_InputDataLocationS3})
-var sMLModel_Algorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Algorithm", ID: &iAlgorithm, Members: &mAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eMLModel_Algorithm})
-var sMLModel_MLModelType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelType", ID: &iMLModelType, Members: &mMLModelType, Type: smithy.ShapeTypeEnum, Ext: &eMLModel_MLModelType})
-var sMLModel_ScoreThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScoreThreshold", ID: &i_ScoreThreshold, Type: smithy.ShapeTypeFloat, Ext: &eMLModel_ScoreThreshold})
-var sMLModel_ScoreThresholdLastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScoreThresholdLastUpdatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMLModel_ScoreThresholdLastUpdatedAt})
-var sMLModel_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eMLModel_Message})
-var sMLModel_ComputeTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeTime", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eMLModel_ComputeTime})
-var sMLModel_FinishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FinishedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMLModel_FinishedAt})
-var sMLModel_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMLModel_StartedAt})
-var sMLModelFilterVariable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMLModelFilterVariable, Members: &mMLModelFilterVariable, Type: smithy.ShapeTypeEnum, Ext: &eMLModelFilterVariable})
-var sMLModelFilterVariable_CREATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelFilterVariable_CREATED_AT})
-var sMLModelFilterVariable_LAST_UPDATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAST_UPDATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelFilterVariable_LAST_UPDATED_AT})
-var sMLModelFilterVariable_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelFilterVariable_STATUS})
-var sMLModelFilterVariable_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelFilterVariable_NAME})
-var sMLModelFilterVariable_IAM_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IAM_USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelFilterVariable_IAM_USER})
-var sMLModelFilterVariable_TRAINING_DATASOURCE_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRAINING_DATASOURCE_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelFilterVariable_TRAINING_DATASOURCE_ID})
-var sMLModelFilterVariable_REAL_TIME_ENDPOINT_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REAL_TIME_ENDPOINT_STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelFilterVariable_REAL_TIME_ENDPOINT_STATUS})
-var sMLModelFilterVariable_ML_MODEL_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_MODEL_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelFilterVariable_ML_MODEL_TYPE})
-var sMLModelFilterVariable_ALGORITHM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALGORITHM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelFilterVariable_ALGORITHM})
-var sMLModelFilterVariable_TRAINING_DATA_URI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRAINING_DATA_URI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelFilterVariable_TRAINING_DATA_URI})
-var s_MLModelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MLModelName, Type: smithy.ShapeTypeString, Ext: &e_MLModelName})
-var s_MLModels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MLModels, Members: &m_MLModels, Type: smithy.ShapeTypeList, Ext: &e_MLModels})
-var s_MLModels_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMLModel, Members: &mMLModel, Type: smithy.ShapeTypeStructure, Ext: &e_MLModels_member})
-var sMLModelType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMLModelType, Members: &mMLModelType, Type: smithy.ShapeTypeEnum, Ext: &eMLModelType})
-var sMLModelType_REGRESSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGRESSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelType_REGRESSION})
-var sMLModelType_BINARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BINARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelType_BINARY})
-var sMLModelType_MULTICLASS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTICLASS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMLModelType_MULTICLASS})
-var s_PageLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageLimit, Type: smithy.ShapeTypeInteger, Ext: &e_PageLimit})
-var sPerformanceMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceMetrics, Members: &mPerformanceMetrics, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceMetrics})
-var sPerformanceMetrics_Properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Properties", ID: &i_PerformanceMetricsProperties, Members: &m_PerformanceMetricsProperties, Type: smithy.ShapeTypeMap, Ext: &ePerformanceMetrics_Properties})
-var s_PerformanceMetricsProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceMetricsProperties, Members: &m_PerformanceMetricsProperties, Type: smithy.ShapeTypeMap, Ext: &e_PerformanceMetricsProperties})
-var s_PerformanceMetricsProperties_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_PerformanceMetricsPropertyKey, Type: smithy.ShapeTypeString, Ext: &e_PerformanceMetricsProperties_key})
-var s_PerformanceMetricsProperties_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_PerformanceMetricsPropertyValue, Type: smithy.ShapeTypeString, Ext: &e_PerformanceMetricsProperties_value})
-var s_PerformanceMetricsPropertyKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceMetricsPropertyKey, Type: smithy.ShapeTypeString, Ext: &e_PerformanceMetricsPropertyKey})
-var s_PerformanceMetricsPropertyValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceMetricsPropertyValue, Type: smithy.ShapeTypeString, Ext: &e_PerformanceMetricsPropertyValue})
-var sPrediction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrediction, Members: &mPrediction, Type: smithy.ShapeTypeStructure, Ext: &ePrediction})
-var sPrediction_predictedLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "predictedLabel", ID: &i_Label, Type: smithy.ShapeTypeString, Ext: &ePrediction_predictedLabel})
-var sPrediction_predictedValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "predictedValue", ID: &i_floatLabel, Type: smithy.ShapeTypeFloat, Ext: &ePrediction_predictedValue})
-var sPrediction_predictedScores = smithy.NewStaticSchema(smithy.StaticSchema{Member: "predictedScores", ID: &i_ScoreValuePerLabelMap, Members: &m_ScoreValuePerLabelMap, Type: smithy.ShapeTypeMap, Ext: &ePrediction_predictedScores})
-var sPrediction_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_DetailsMap, Members: &m_DetailsMap, Type: smithy.ShapeTypeMap, Ext: &ePrediction_details})
-var sPredictorNotMountedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictorNotMountedException, Members: &mPredictorNotMountedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &ePredictorNotMountedException})
-var sPredictorNotMountedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &ePredictorNotMountedException_message})
-var s_PresignedS3Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PresignedS3Url, Type: smithy.ShapeTypeString, Ext: &e_PresignedS3Url})
-var sRDSDatabase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRDSDatabase, Members: &mRDSDatabase, Type: smithy.ShapeTypeStructure, Ext: &eRDSDatabase})
-var sRDSDatabase_InstanceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceIdentifier", ID: &i_RDSInstanceIdentifier, Type: smithy.ShapeTypeString, Ext: &eRDSDatabase_InstanceIdentifier})
-var sRDSDatabase_DatabaseName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseName", ID: &i_RDSDatabaseName, Type: smithy.ShapeTypeString, Ext: &eRDSDatabase_DatabaseName})
-var sRDSDatabaseCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRDSDatabaseCredentials, Members: &mRDSDatabaseCredentials, Type: smithy.ShapeTypeStructure, Ext: &eRDSDatabaseCredentials})
-var sRDSDatabaseCredentials_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_RDSDatabaseUsername, Type: smithy.ShapeTypeString, Ext: &eRDSDatabaseCredentials_Username})
-var sRDSDatabaseCredentials_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_RDSDatabasePassword, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &eRDSDatabaseCredentials_Password})
-var s_RDSDatabaseName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RDSDatabaseName, Type: smithy.ShapeTypeString, Ext: &e_RDSDatabaseName})
-var s_RDSDatabasePassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RDSDatabasePassword, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &e_RDSDatabasePassword})
-var s_RDSDatabaseUsername = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RDSDatabaseUsername, Type: smithy.ShapeTypeString, Ext: &e_RDSDatabaseUsername})
-var sRDSDataSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRDSDataSpec, Members: &mRDSDataSpec, Type: smithy.ShapeTypeStructure, Ext: &eRDSDataSpec})
-var sRDSDataSpec_DatabaseInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseInformation", ID: &iRDSDatabase, Members: &mRDSDatabase, Type: smithy.ShapeTypeStructure, Ext: &eRDSDataSpec_DatabaseInformation})
-var sRDSDataSpec_SelectSqlQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelectSqlQuery", ID: &i_RDSSelectSqlQuery, Type: smithy.ShapeTypeString, Ext: &eRDSDataSpec_SelectSqlQuery})
-var sRDSDataSpec_DatabaseCredentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseCredentials", ID: &iRDSDatabaseCredentials, Members: &mRDSDatabaseCredentials, Type: smithy.ShapeTypeStructure, Ext: &eRDSDataSpec_DatabaseCredentials})
-var sRDSDataSpec_S3StagingLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3StagingLocation", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eRDSDataSpec_S3StagingLocation})
-var sRDSDataSpec_DataRearrangement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataRearrangement", ID: &i_DataRearrangement, Type: smithy.ShapeTypeString, Ext: &eRDSDataSpec_DataRearrangement})
-var sRDSDataSpec_DataSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSchema", ID: &i_DataSchema, Type: smithy.ShapeTypeString, Ext: &eRDSDataSpec_DataSchema})
-var sRDSDataSpec_DataSchemaUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSchemaUri", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eRDSDataSpec_DataSchemaUri})
-var sRDSDataSpec_ResourceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceRole", ID: &i_EDPResourceRole, Type: smithy.ShapeTypeString, Ext: &eRDSDataSpec_ResourceRole})
-var sRDSDataSpec_ServiceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceRole", ID: &i_EDPServiceRole, Type: smithy.ShapeTypeString, Ext: &eRDSDataSpec_ServiceRole})
-var sRDSDataSpec_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetId", ID: &i_EDPSubnetId, Type: smithy.ShapeTypeString, Ext: &eRDSDataSpec_SubnetId})
-var sRDSDataSpec_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupIds", ID: &i_EDPSecurityGroupIds, Members: &m_EDPSecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eRDSDataSpec_SecurityGroupIds})
-var s_RDSInstanceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RDSInstanceIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RDSInstanceIdentifier})
-var sRDSMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRDSMetadata, Members: &mRDSMetadata, Type: smithy.ShapeTypeStructure, Ext: &eRDSMetadata})
-var sRDSMetadata_Database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Database", ID: &iRDSDatabase, Members: &mRDSDatabase, Type: smithy.ShapeTypeStructure, Ext: &eRDSMetadata_Database})
-var sRDSMetadata_DatabaseUserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseUserName", ID: &i_RDSDatabaseUsername, Type: smithy.ShapeTypeString, Ext: &eRDSMetadata_DatabaseUserName})
-var sRDSMetadata_SelectSqlQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelectSqlQuery", ID: &i_RDSSelectSqlQuery, Type: smithy.ShapeTypeString, Ext: &eRDSMetadata_SelectSqlQuery})
-var sRDSMetadata_ResourceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceRole", ID: &i_EDPResourceRole, Type: smithy.ShapeTypeString, Ext: &eRDSMetadata_ResourceRole})
-var sRDSMetadata_ServiceRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceRole", ID: &i_EDPServiceRole, Type: smithy.ShapeTypeString, Ext: &eRDSMetadata_ServiceRole})
-var sRDSMetadata_DataPipelineId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataPipelineId", ID: &i_EDPPipelineId, Type: smithy.ShapeTypeString, Ext: &eRDSMetadata_DataPipelineId})
-var s_RDSSelectSqlQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RDSSelectSqlQuery, Type: smithy.ShapeTypeString, Ext: &e_RDSSelectSqlQuery})
-var sRealtimeEndpointInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRealtimeEndpointInfo, Members: &mRealtimeEndpointInfo, Type: smithy.ShapeTypeStructure, Ext: &eRealtimeEndpointInfo})
-var sRealtimeEndpointInfo_PeakRequestsPerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PeakRequestsPerSecond", ID: &i_IntegerType, Type: smithy.ShapeTypeInteger, Ext: &eRealtimeEndpointInfo_PeakRequestsPerSecond})
-var sRealtimeEndpointInfo_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eRealtimeEndpointInfo_CreatedAt})
-var sRealtimeEndpointInfo_EndpointUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointUrl", ID: &i_VipURL, Type: smithy.ShapeTypeString, Ext: &eRealtimeEndpointInfo_EndpointUrl})
-var sRealtimeEndpointInfo_EndpointStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointStatus", ID: &iRealtimeEndpointStatus, Members: &mRealtimeEndpointStatus, Type: smithy.ShapeTypeEnum, Ext: &eRealtimeEndpointInfo_EndpointStatus})
-var sRealtimeEndpointStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRealtimeEndpointStatus, Members: &mRealtimeEndpointStatus, Type: smithy.ShapeTypeEnum, Ext: &eRealtimeEndpointStatus})
-var sRealtimeEndpointStatus_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRealtimeEndpointStatus_NONE})
-var sRealtimeEndpointStatus_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRealtimeEndpointStatus_READY})
-var sRealtimeEndpointStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRealtimeEndpointStatus_UPDATING})
-var sRealtimeEndpointStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRealtimeEndpointStatus_FAILED})
-var s_Recipe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Recipe, Type: smithy.ShapeTypeString, Ext: &e_Recipe})
-var s_Record = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Record, Members: &m_Record, Type: smithy.ShapeTypeMap, Ext: &e_Record})
-var s_Record_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_VariableName, Type: smithy.ShapeTypeString, Ext: &e_Record_key})
-var s_Record_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_VariableValue, Type: smithy.ShapeTypeString, Ext: &e_Record_value})
-var s_RedshiftClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RedshiftClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RedshiftClusterIdentifier})
-var sRedshiftDatabase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftDatabase, Members: &mRedshiftDatabase, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDatabase})
-var sRedshiftDatabase_DatabaseName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseName", ID: &i_RedshiftDatabaseName, Type: smithy.ShapeTypeString, Ext: &eRedshiftDatabase_DatabaseName})
-var sRedshiftDatabase_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterIdentifier", ID: &i_RedshiftClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eRedshiftDatabase_ClusterIdentifier})
-var sRedshiftDatabaseCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftDatabaseCredentials, Members: &mRedshiftDatabaseCredentials, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDatabaseCredentials})
-var sRedshiftDatabaseCredentials_Username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Username", ID: &i_RedshiftDatabaseUsername, Type: smithy.ShapeTypeString, Ext: &eRedshiftDatabaseCredentials_Username})
-var sRedshiftDatabaseCredentials_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_RedshiftDatabasePassword, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &eRedshiftDatabaseCredentials_Password})
-var s_RedshiftDatabaseName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RedshiftDatabaseName, Type: smithy.ShapeTypeString, Ext: &e_RedshiftDatabaseName})
-var s_RedshiftDatabasePassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RedshiftDatabasePassword, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &e_RedshiftDatabasePassword})
-var s_RedshiftDatabaseUsername = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RedshiftDatabaseUsername, Type: smithy.ShapeTypeString, Ext: &e_RedshiftDatabaseUsername})
-var sRedshiftDataSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftDataSpec, Members: &mRedshiftDataSpec, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDataSpec})
-var sRedshiftDataSpec_DatabaseInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseInformation", ID: &iRedshiftDatabase, Members: &mRedshiftDatabase, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDataSpec_DatabaseInformation})
-var sRedshiftDataSpec_SelectSqlQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelectSqlQuery", ID: &i_RedshiftSelectSqlQuery, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataSpec_SelectSqlQuery})
-var sRedshiftDataSpec_DatabaseCredentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseCredentials", ID: &iRedshiftDatabaseCredentials, Members: &mRedshiftDatabaseCredentials, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftDataSpec_DatabaseCredentials})
-var sRedshiftDataSpec_S3StagingLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3StagingLocation", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataSpec_S3StagingLocation})
-var sRedshiftDataSpec_DataRearrangement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataRearrangement", ID: &i_DataRearrangement, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataSpec_DataRearrangement})
-var sRedshiftDataSpec_DataSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSchema", ID: &i_DataSchema, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataSpec_DataSchema})
-var sRedshiftDataSpec_DataSchemaUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSchemaUri", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eRedshiftDataSpec_DataSchemaUri})
-var sRedshiftMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftMetadata, Members: &mRedshiftMetadata, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftMetadata})
-var sRedshiftMetadata_RedshiftDatabase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftDatabase", ID: &iRedshiftDatabase, Members: &mRedshiftDatabase, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftMetadata_RedshiftDatabase})
-var sRedshiftMetadata_DatabaseUserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseUserName", ID: &i_RedshiftDatabaseUsername, Type: smithy.ShapeTypeString, Ext: &eRedshiftMetadata_DatabaseUserName})
-var sRedshiftMetadata_SelectSqlQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelectSqlQuery", ID: &i_RedshiftSelectSqlQuery, Type: smithy.ShapeTypeString, Ext: &eRedshiftMetadata_SelectSqlQuery})
-var s_RedshiftSelectSqlQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RedshiftSelectSqlQuery, Type: smithy.ShapeTypeString, Ext: &e_RedshiftSelectSqlQuery})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_ErrorCode, Type: smithy.ShapeTypeInteger, Ext: &eResourceNotFoundException_code})
-var s_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &e_RoleARN})
-var sS3DataSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3DataSpec, Members: &mS3DataSpec, Type: smithy.ShapeTypeStructure, Ext: &eS3DataSpec})
-var sS3DataSpec_DataLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataLocationS3", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eS3DataSpec_DataLocationS3})
-var sS3DataSpec_DataRearrangement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataRearrangement", ID: &i_DataRearrangement, Type: smithy.ShapeTypeString, Ext: &eS3DataSpec_DataRearrangement})
-var sS3DataSpec_DataSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSchema", ID: &i_DataSchema, Type: smithy.ShapeTypeString, Ext: &eS3DataSpec_DataSchema})
-var sS3DataSpec_DataSchemaLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSchemaLocationS3", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eS3DataSpec_DataSchemaLocationS3})
-var s_S3Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &e_S3Url})
-var s_ScoreThreshold = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScoreThreshold, Type: smithy.ShapeTypeFloat, Ext: &e_ScoreThreshold})
-var s_ScoreValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScoreValue, Type: smithy.ShapeTypeFloat, Ext: &e_ScoreValue})
-var s_ScoreValuePerLabelMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScoreValuePerLabelMap, Members: &m_ScoreValuePerLabelMap, Type: smithy.ShapeTypeMap, Ext: &e_ScoreValuePerLabelMap})
-var s_ScoreValuePerLabelMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_Label, Type: smithy.ShapeTypeString, Ext: &e_ScoreValuePerLabelMap_key})
-var s_ScoreValuePerLabelMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ScoreValue, Type: smithy.ShapeTypeFloat, Ext: &e_ScoreValuePerLabelMap_value})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASC})
-var sSortOrder_DSC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DSC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DSC})
-var s_StringType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringType, Type: smithy.ShapeTypeString, Ext: &e_StringType})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var sTaggableResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaggableResourceType, Members: &mTaggableResourceType, Type: smithy.ShapeTypeEnum, Ext: &eTaggableResourceType})
-var sTaggableResourceType_BATCH_PREDICTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BATCH_PREDICTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaggableResourceType_BATCH_PREDICTION})
-var sTaggableResourceType_DATASOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATASOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaggableResourceType_DATASOURCE})
-var sTaggableResourceType_EVALUATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVALUATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaggableResourceType_EVALUATION})
-var sTaggableResourceType_ML_MODEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_MODEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaggableResourceType_ML_MODEL})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var sTagLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagLimitExceededException, Members: &mTagLimitExceededException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eTagLimitExceededException})
-var sTagLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTagLimitExceededException_message})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TrainingParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrainingParameters, Members: &m_TrainingParameters, Type: smithy.ShapeTypeMap, Ext: &e_TrainingParameters})
-var s_TrainingParameters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_StringType, Type: smithy.ShapeTypeString, Ext: &e_TrainingParameters_key})
-var s_TrainingParameters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_StringType, Type: smithy.ShapeTypeString, Ext: &e_TrainingParameters_value})
-var s_VariableName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VariableName, Type: smithy.ShapeTypeString, Ext: &e_VariableName})
-var s_VariableValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VariableValue, Type: smithy.ShapeTypeString, Ext: &e_VariableValue})
-var s_Verbose = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Verbose, Type: smithy.ShapeTypeBoolean, Ext: &e_Verbose})
-var s_VipURL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VipURL, Type: smithy.ShapeTypeString, Ext: &e_VipURL})
-var sAddTagsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsInput, Members: &mAddTagsInput, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsInput})
-var sAddTagsInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eAddTagsInput_Tags})
-var sAddTagsInput_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eAddTagsInput_ResourceId})
-var sAddTagsInput_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iTaggableResourceType, Members: &mTaggableResourceType, Type: smithy.ShapeTypeEnum, Ext: &eAddTagsInput_ResourceType})
-var sAddTagsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsOutput, Members: &mAddTagsOutput, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsOutput})
-var sAddTagsOutput_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eAddTagsOutput_ResourceId})
-var sAddTagsOutput_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iTaggableResourceType, Members: &mTaggableResourceType, Type: smithy.ShapeTypeEnum, Ext: &eAddTagsOutput_ResourceType})
-var sCreateBatchPredictionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBatchPredictionInput, Members: &mCreateBatchPredictionInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBatchPredictionInput})
-var sCreateBatchPredictionInput_BatchPredictionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateBatchPredictionInput_BatchPredictionId})
-var sCreateBatchPredictionInput_BatchPredictionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateBatchPredictionInput_BatchPredictionName})
-var sCreateBatchPredictionInput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateBatchPredictionInput_MLModelId})
-var sCreateBatchPredictionInput_BatchPredictionDataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionDataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateBatchPredictionInput_BatchPredictionDataSourceId})
-var sCreateBatchPredictionInput_OutputUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputUri", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eCreateBatchPredictionInput_OutputUri})
-var sCreateBatchPredictionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBatchPredictionOutput, Members: &mCreateBatchPredictionOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBatchPredictionOutput})
-var sCreateBatchPredictionOutput_BatchPredictionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateBatchPredictionOutput_BatchPredictionId})
-var sCreateDataSourceFromRDSInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSourceFromRDSInput, Members: &mCreateDataSourceFromRDSInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSourceFromRDSInput})
-var sCreateDataSourceFromRDSInput_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateDataSourceFromRDSInput_DataSourceId})
-var sCreateDataSourceFromRDSInput_DataSourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateDataSourceFromRDSInput_DataSourceName})
-var sCreateDataSourceFromRDSInput_RDSData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDSData", ID: &iRDSDataSpec, Members: &mRDSDataSpec, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSourceFromRDSInput_RDSData})
-var sCreateDataSourceFromRDSInput_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eCreateDataSourceFromRDSInput_RoleARN})
-var sCreateDataSourceFromRDSInput_ComputeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeStatistics", ID: &i_ComputeStatistics, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDataSourceFromRDSInput_ComputeStatistics})
-var sCreateDataSourceFromRDSOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSourceFromRDSOutput, Members: &mCreateDataSourceFromRDSOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSourceFromRDSOutput})
-var sCreateDataSourceFromRDSOutput_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateDataSourceFromRDSOutput_DataSourceId})
-var sCreateDataSourceFromRedshiftInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSourceFromRedshiftInput, Members: &mCreateDataSourceFromRedshiftInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSourceFromRedshiftInput})
-var sCreateDataSourceFromRedshiftInput_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateDataSourceFromRedshiftInput_DataSourceId})
-var sCreateDataSourceFromRedshiftInput_DataSourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateDataSourceFromRedshiftInput_DataSourceName})
-var sCreateDataSourceFromRedshiftInput_DataSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSpec", ID: &iRedshiftDataSpec, Members: &mRedshiftDataSpec, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSourceFromRedshiftInput_DataSpec})
-var sCreateDataSourceFromRedshiftInput_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eCreateDataSourceFromRedshiftInput_RoleARN})
-var sCreateDataSourceFromRedshiftInput_ComputeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeStatistics", ID: &i_ComputeStatistics, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDataSourceFromRedshiftInput_ComputeStatistics})
-var sCreateDataSourceFromRedshiftOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSourceFromRedshiftOutput, Members: &mCreateDataSourceFromRedshiftOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSourceFromRedshiftOutput})
-var sCreateDataSourceFromRedshiftOutput_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateDataSourceFromRedshiftOutput_DataSourceId})
-var sCreateDataSourceFromS3Input = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSourceFromS3Input, Members: &mCreateDataSourceFromS3Input, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSourceFromS3Input})
-var sCreateDataSourceFromS3Input_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateDataSourceFromS3Input_DataSourceId})
-var sCreateDataSourceFromS3Input_DataSourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateDataSourceFromS3Input_DataSourceName})
-var sCreateDataSourceFromS3Input_DataSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSpec", ID: &iS3DataSpec, Members: &mS3DataSpec, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSourceFromS3Input_DataSpec})
-var sCreateDataSourceFromS3Input_ComputeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeStatistics", ID: &i_ComputeStatistics, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDataSourceFromS3Input_ComputeStatistics})
-var sCreateDataSourceFromS3Output = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDataSourceFromS3Output, Members: &mCreateDataSourceFromS3Output, Type: smithy.ShapeTypeStructure, Ext: &eCreateDataSourceFromS3Output})
-var sCreateDataSourceFromS3Output_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateDataSourceFromS3Output_DataSourceId})
-var sCreateEvaluationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEvaluationInput, Members: &mCreateEvaluationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEvaluationInput})
-var sCreateEvaluationInput_EvaluationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateEvaluationInput_EvaluationId})
-var sCreateEvaluationInput_EvaluationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateEvaluationInput_EvaluationName})
-var sCreateEvaluationInput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateEvaluationInput_MLModelId})
-var sCreateEvaluationInput_EvaluationDataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationDataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateEvaluationInput_EvaluationDataSourceId})
-var sCreateEvaluationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEvaluationOutput, Members: &mCreateEvaluationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEvaluationOutput})
-var sCreateEvaluationOutput_EvaluationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateEvaluationOutput_EvaluationId})
-var sCreateMLModelInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMLModelInput, Members: &mCreateMLModelInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMLModelInput})
-var sCreateMLModelInput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateMLModelInput_MLModelId})
-var sCreateMLModelInput_MLModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateMLModelInput_MLModelName})
-var sCreateMLModelInput_MLModelType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelType", ID: &iMLModelType, Members: &mMLModelType, Type: smithy.ShapeTypeEnum, Ext: &eCreateMLModelInput_MLModelType})
-var sCreateMLModelInput_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_TrainingParameters, Members: &m_TrainingParameters, Type: smithy.ShapeTypeMap, Ext: &eCreateMLModelInput_Parameters})
-var sCreateMLModelInput_TrainingDataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingDataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateMLModelInput_TrainingDataSourceId})
-var sCreateMLModelInput_Recipe = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recipe", ID: &i_Recipe, Type: smithy.ShapeTypeString, Ext: &eCreateMLModelInput_Recipe})
-var sCreateMLModelInput_RecipeUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecipeUri", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eCreateMLModelInput_RecipeUri})
-var sCreateMLModelOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMLModelOutput, Members: &mCreateMLModelOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMLModelOutput})
-var sCreateMLModelOutput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateMLModelOutput_MLModelId})
-var sCreateRealtimeEndpointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRealtimeEndpointInput, Members: &mCreateRealtimeEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRealtimeEndpointInput})
-var sCreateRealtimeEndpointInput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateRealtimeEndpointInput_MLModelId})
-var sCreateRealtimeEndpointOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRealtimeEndpointOutput, Members: &mCreateRealtimeEndpointOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRealtimeEndpointOutput})
-var sCreateRealtimeEndpointOutput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eCreateRealtimeEndpointOutput_MLModelId})
-var sCreateRealtimeEndpointOutput_RealtimeEndpointInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RealtimeEndpointInfo", ID: &iRealtimeEndpointInfo, Members: &mRealtimeEndpointInfo, Type: smithy.ShapeTypeStructure, Ext: &eCreateRealtimeEndpointOutput_RealtimeEndpointInfo})
-var sDeleteBatchPredictionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBatchPredictionInput, Members: &mDeleteBatchPredictionInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBatchPredictionInput})
-var sDeleteBatchPredictionInput_BatchPredictionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteBatchPredictionInput_BatchPredictionId})
-var sDeleteBatchPredictionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBatchPredictionOutput, Members: &mDeleteBatchPredictionOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBatchPredictionOutput})
-var sDeleteBatchPredictionOutput_BatchPredictionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteBatchPredictionOutput_BatchPredictionId})
-var sDeleteDataSourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataSourceInput, Members: &mDeleteDataSourceInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataSourceInput})
-var sDeleteDataSourceInput_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteDataSourceInput_DataSourceId})
-var sDeleteDataSourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDataSourceOutput, Members: &mDeleteDataSourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDataSourceOutput})
-var sDeleteDataSourceOutput_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteDataSourceOutput_DataSourceId})
-var sDeleteEvaluationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEvaluationInput, Members: &mDeleteEvaluationInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEvaluationInput})
-var sDeleteEvaluationInput_EvaluationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteEvaluationInput_EvaluationId})
-var sDeleteEvaluationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEvaluationOutput, Members: &mDeleteEvaluationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEvaluationOutput})
-var sDeleteEvaluationOutput_EvaluationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteEvaluationOutput_EvaluationId})
-var sDeleteMLModelInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMLModelInput, Members: &mDeleteMLModelInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMLModelInput})
-var sDeleteMLModelInput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteMLModelInput_MLModelId})
-var sDeleteMLModelOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMLModelOutput, Members: &mDeleteMLModelOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMLModelOutput})
-var sDeleteMLModelOutput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteMLModelOutput_MLModelId})
-var sDeleteRealtimeEndpointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRealtimeEndpointInput, Members: &mDeleteRealtimeEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRealtimeEndpointInput})
-var sDeleteRealtimeEndpointInput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteRealtimeEndpointInput_MLModelId})
-var sDeleteRealtimeEndpointOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRealtimeEndpointOutput, Members: &mDeleteRealtimeEndpointOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRealtimeEndpointOutput})
-var sDeleteRealtimeEndpointOutput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteRealtimeEndpointOutput_MLModelId})
-var sDeleteRealtimeEndpointOutput_RealtimeEndpointInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RealtimeEndpointInfo", ID: &iRealtimeEndpointInfo, Members: &mRealtimeEndpointInfo, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRealtimeEndpointOutput_RealtimeEndpointInfo})
-var sDeleteTagsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTagsInput, Members: &mDeleteTagsInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTagsInput})
-var sDeleteTagsInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eDeleteTagsInput_TagKeys})
-var sDeleteTagsInput_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteTagsInput_ResourceId})
-var sDeleteTagsInput_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iTaggableResourceType, Members: &mTaggableResourceType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteTagsInput_ResourceType})
-var sDeleteTagsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTagsOutput, Members: &mDeleteTagsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTagsOutput})
-var sDeleteTagsOutput_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDeleteTagsOutput_ResourceId})
-var sDeleteTagsOutput_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iTaggableResourceType, Members: &mTaggableResourceType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteTagsOutput_ResourceType})
-var sDescribeBatchPredictionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBatchPredictionsInput, Members: &mDescribeBatchPredictionsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBatchPredictionsInput})
-var sDescribeBatchPredictionsInput_FilterVariable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterVariable", ID: &iBatchPredictionFilterVariable, Members: &mBatchPredictionFilterVariable, Type: smithy.ShapeTypeEnum, Ext: &eDescribeBatchPredictionsInput_FilterVariable})
-var sDescribeBatchPredictionsInput_EQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQ", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeBatchPredictionsInput_EQ})
-var sDescribeBatchPredictionsInput_GT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GT", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeBatchPredictionsInput_GT})
-var sDescribeBatchPredictionsInput_LT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LT", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeBatchPredictionsInput_LT})
-var sDescribeBatchPredictionsInput_GE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GE", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeBatchPredictionsInput_GE})
-var sDescribeBatchPredictionsInput_LE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LE", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeBatchPredictionsInput_LE})
-var sDescribeBatchPredictionsInput_NE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NE", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeBatchPredictionsInput_NE})
-var sDescribeBatchPredictionsInput_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeBatchPredictionsInput_Prefix})
-var sDescribeBatchPredictionsInput_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eDescribeBatchPredictionsInput_SortOrder})
-var sDescribeBatchPredictionsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_StringType, Type: smithy.ShapeTypeString, Ext: &eDescribeBatchPredictionsInput_NextToken})
-var sDescribeBatchPredictionsInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PageLimit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeBatchPredictionsInput_Limit})
-var sDescribeBatchPredictionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBatchPredictionsOutput, Members: &mDescribeBatchPredictionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBatchPredictionsOutput})
-var sDescribeBatchPredictionsOutput_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_BatchPredictions, Members: &m_BatchPredictions, Type: smithy.ShapeTypeList, Ext: &eDescribeBatchPredictionsOutput_Results})
-var sDescribeBatchPredictionsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_StringType, Type: smithy.ShapeTypeString, Ext: &eDescribeBatchPredictionsOutput_NextToken})
-var sDescribeDataSourcesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataSourcesInput, Members: &mDescribeDataSourcesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataSourcesInput})
-var sDescribeDataSourcesInput_FilterVariable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterVariable", ID: &iDataSourceFilterVariable, Members: &mDataSourceFilterVariable, Type: smithy.ShapeTypeEnum, Ext: &eDescribeDataSourcesInput_FilterVariable})
-var sDescribeDataSourcesInput_EQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQ", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeDataSourcesInput_EQ})
-var sDescribeDataSourcesInput_GT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GT", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeDataSourcesInput_GT})
-var sDescribeDataSourcesInput_LT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LT", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeDataSourcesInput_LT})
-var sDescribeDataSourcesInput_GE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GE", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeDataSourcesInput_GE})
-var sDescribeDataSourcesInput_LE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LE", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeDataSourcesInput_LE})
-var sDescribeDataSourcesInput_NE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NE", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeDataSourcesInput_NE})
-var sDescribeDataSourcesInput_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeDataSourcesInput_Prefix})
-var sDescribeDataSourcesInput_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eDescribeDataSourcesInput_SortOrder})
-var sDescribeDataSourcesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_StringType, Type: smithy.ShapeTypeString, Ext: &eDescribeDataSourcesInput_NextToken})
-var sDescribeDataSourcesInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PageLimit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeDataSourcesInput_Limit})
-var sDescribeDataSourcesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDataSourcesOutput, Members: &mDescribeDataSourcesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDataSourcesOutput})
-var sDescribeDataSourcesOutput_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_DataSources, Members: &m_DataSources, Type: smithy.ShapeTypeList, Ext: &eDescribeDataSourcesOutput_Results})
-var sDescribeDataSourcesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_StringType, Type: smithy.ShapeTypeString, Ext: &eDescribeDataSourcesOutput_NextToken})
-var sDescribeEvaluationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEvaluationsInput, Members: &mDescribeEvaluationsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEvaluationsInput})
-var sDescribeEvaluationsInput_FilterVariable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterVariable", ID: &iEvaluationFilterVariable, Members: &mEvaluationFilterVariable, Type: smithy.ShapeTypeEnum, Ext: &eDescribeEvaluationsInput_FilterVariable})
-var sDescribeEvaluationsInput_EQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQ", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeEvaluationsInput_EQ})
-var sDescribeEvaluationsInput_GT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GT", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeEvaluationsInput_GT})
-var sDescribeEvaluationsInput_LT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LT", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeEvaluationsInput_LT})
-var sDescribeEvaluationsInput_GE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GE", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeEvaluationsInput_GE})
-var sDescribeEvaluationsInput_LE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LE", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeEvaluationsInput_LE})
-var sDescribeEvaluationsInput_NE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NE", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeEvaluationsInput_NE})
-var sDescribeEvaluationsInput_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeEvaluationsInput_Prefix})
-var sDescribeEvaluationsInput_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eDescribeEvaluationsInput_SortOrder})
-var sDescribeEvaluationsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_StringType, Type: smithy.ShapeTypeString, Ext: &eDescribeEvaluationsInput_NextToken})
-var sDescribeEvaluationsInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PageLimit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeEvaluationsInput_Limit})
-var sDescribeEvaluationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEvaluationsOutput, Members: &mDescribeEvaluationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEvaluationsOutput})
-var sDescribeEvaluationsOutput_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_Evaluations, Members: &m_Evaluations, Type: smithy.ShapeTypeList, Ext: &eDescribeEvaluationsOutput_Results})
-var sDescribeEvaluationsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_StringType, Type: smithy.ShapeTypeString, Ext: &eDescribeEvaluationsOutput_NextToken})
-var sDescribeMLModelsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMLModelsInput, Members: &mDescribeMLModelsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMLModelsInput})
-var sDescribeMLModelsInput_FilterVariable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterVariable", ID: &iMLModelFilterVariable, Members: &mMLModelFilterVariable, Type: smithy.ShapeTypeEnum, Ext: &eDescribeMLModelsInput_FilterVariable})
-var sDescribeMLModelsInput_EQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQ", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeMLModelsInput_EQ})
-var sDescribeMLModelsInput_GT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GT", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeMLModelsInput_GT})
-var sDescribeMLModelsInput_LT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LT", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeMLModelsInput_LT})
-var sDescribeMLModelsInput_GE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GE", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeMLModelsInput_GE})
-var sDescribeMLModelsInput_LE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LE", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeMLModelsInput_LE})
-var sDescribeMLModelsInput_NE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NE", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeMLModelsInput_NE})
-var sDescribeMLModelsInput_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_ComparatorValue, Type: smithy.ShapeTypeString, Ext: &eDescribeMLModelsInput_Prefix})
-var sDescribeMLModelsInput_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eDescribeMLModelsInput_SortOrder})
-var sDescribeMLModelsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_StringType, Type: smithy.ShapeTypeString, Ext: &eDescribeMLModelsInput_NextToken})
-var sDescribeMLModelsInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PageLimit, Type: smithy.ShapeTypeInteger, Ext: &eDescribeMLModelsInput_Limit})
-var sDescribeMLModelsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMLModelsOutput, Members: &mDescribeMLModelsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMLModelsOutput})
-var sDescribeMLModelsOutput_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_MLModels, Members: &m_MLModels, Type: smithy.ShapeTypeList, Ext: &eDescribeMLModelsOutput_Results})
-var sDescribeMLModelsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_StringType, Type: smithy.ShapeTypeString, Ext: &eDescribeMLModelsOutput_NextToken})
-var sDescribeTagsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsInput, Members: &mDescribeTagsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagsInput})
-var sDescribeTagsInput_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDescribeTagsInput_ResourceId})
-var sDescribeTagsInput_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iTaggableResourceType, Members: &mTaggableResourceType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeTagsInput_ResourceType})
-var sDescribeTagsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsOutput, Members: &mDescribeTagsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagsOutput})
-var sDescribeTagsOutput_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eDescribeTagsOutput_ResourceId})
-var sDescribeTagsOutput_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iTaggableResourceType, Members: &mTaggableResourceType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeTagsOutput_ResourceType})
-var sDescribeTagsOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eDescribeTagsOutput_Tags})
-var sGetBatchPredictionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBatchPredictionInput, Members: &mGetBatchPredictionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetBatchPredictionInput})
-var sGetBatchPredictionInput_BatchPredictionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetBatchPredictionInput_BatchPredictionId})
-var sGetBatchPredictionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBatchPredictionOutput, Members: &mGetBatchPredictionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetBatchPredictionOutput})
-var sGetBatchPredictionOutput_BatchPredictionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetBatchPredictionOutput_BatchPredictionId})
-var sGetBatchPredictionOutput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetBatchPredictionOutput_MLModelId})
-var sGetBatchPredictionOutput_BatchPredictionDataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionDataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetBatchPredictionOutput_BatchPredictionDataSourceId})
-var sGetBatchPredictionOutput_InputDataLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataLocationS3", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eGetBatchPredictionOutput_InputDataLocationS3})
-var sGetBatchPredictionOutput_CreatedByIamUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByIamUser", ID: &i_AwsUserArn, Type: smithy.ShapeTypeString, Ext: &eGetBatchPredictionOutput_CreatedByIamUser})
-var sGetBatchPredictionOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBatchPredictionOutput_CreatedAt})
-var sGetBatchPredictionOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBatchPredictionOutput_LastUpdatedAt})
-var sGetBatchPredictionOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eGetBatchPredictionOutput_Name})
-var sGetBatchPredictionOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetBatchPredictionOutput_Status})
-var sGetBatchPredictionOutput_OutputUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputUri", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eGetBatchPredictionOutput_OutputUri})
-var sGetBatchPredictionOutput_LogUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogUri", ID: &i_PresignedS3Url, Type: smithy.ShapeTypeString, Ext: &eGetBatchPredictionOutput_LogUri})
-var sGetBatchPredictionOutput_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eGetBatchPredictionOutput_Message})
-var sGetBatchPredictionOutput_ComputeTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeTime", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eGetBatchPredictionOutput_ComputeTime})
-var sGetBatchPredictionOutput_FinishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FinishedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBatchPredictionOutput_FinishedAt})
-var sGetBatchPredictionOutput_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBatchPredictionOutput_StartedAt})
-var sGetBatchPredictionOutput_TotalRecordCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalRecordCount", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eGetBatchPredictionOutput_TotalRecordCount})
-var sGetBatchPredictionOutput_InvalidRecordCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidRecordCount", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eGetBatchPredictionOutput_InvalidRecordCount})
-var sGetDataSourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSourceInput, Members: &mGetDataSourceInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSourceInput})
-var sGetDataSourceInput_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetDataSourceInput_DataSourceId})
-var sGetDataSourceInput_Verbose = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Verbose", ID: &i_Verbose, Type: smithy.ShapeTypeBoolean, Ext: &eGetDataSourceInput_Verbose})
-var sGetDataSourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataSourceOutput, Members: &mGetDataSourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSourceOutput})
-var sGetDataSourceOutput_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetDataSourceOutput_DataSourceId})
-var sGetDataSourceOutput_DataLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataLocationS3", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eGetDataSourceOutput_DataLocationS3})
-var sGetDataSourceOutput_DataRearrangement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataRearrangement", ID: &i_DataRearrangement, Type: smithy.ShapeTypeString, Ext: &eGetDataSourceOutput_DataRearrangement})
-var sGetDataSourceOutput_CreatedByIamUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByIamUser", ID: &i_AwsUserArn, Type: smithy.ShapeTypeString, Ext: &eGetDataSourceOutput_CreatedByIamUser})
-var sGetDataSourceOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataSourceOutput_CreatedAt})
-var sGetDataSourceOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataSourceOutput_LastUpdatedAt})
-var sGetDataSourceOutput_DataSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSizeInBytes", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eGetDataSourceOutput_DataSizeInBytes})
-var sGetDataSourceOutput_NumberOfFiles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfFiles", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eGetDataSourceOutput_NumberOfFiles})
-var sGetDataSourceOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eGetDataSourceOutput_Name})
-var sGetDataSourceOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDataSourceOutput_Status})
-var sGetDataSourceOutput_LogUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogUri", ID: &i_PresignedS3Url, Type: smithy.ShapeTypeString, Ext: &eGetDataSourceOutput_LogUri})
-var sGetDataSourceOutput_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eGetDataSourceOutput_Message})
-var sGetDataSourceOutput_RedshiftMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedshiftMetadata", ID: &iRedshiftMetadata, Members: &mRedshiftMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSourceOutput_RedshiftMetadata})
-var sGetDataSourceOutput_RDSMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDSMetadata", ID: &iRDSMetadata, Members: &mRDSMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetDataSourceOutput_RDSMetadata})
-var sGetDataSourceOutput_RoleARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleARN", ID: &i_RoleARN, Type: smithy.ShapeTypeString, Ext: &eGetDataSourceOutput_RoleARN})
-var sGetDataSourceOutput_ComputeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeStatistics", ID: &i_ComputeStatistics, Type: smithy.ShapeTypeBoolean, Ext: &eGetDataSourceOutput_ComputeStatistics})
-var sGetDataSourceOutput_ComputeTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeTime", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eGetDataSourceOutput_ComputeTime})
-var sGetDataSourceOutput_FinishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FinishedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataSourceOutput_FinishedAt})
-var sGetDataSourceOutput_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataSourceOutput_StartedAt})
-var sGetDataSourceOutput_DataSourceSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceSchema", ID: &i_DataSchema, Type: smithy.ShapeTypeString, Ext: &eGetDataSourceOutput_DataSourceSchema})
-var sGetEvaluationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEvaluationInput, Members: &mGetEvaluationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetEvaluationInput})
-var sGetEvaluationInput_EvaluationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetEvaluationInput_EvaluationId})
-var sGetEvaluationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEvaluationOutput, Members: &mGetEvaluationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetEvaluationOutput})
-var sGetEvaluationOutput_EvaluationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetEvaluationOutput_EvaluationId})
-var sGetEvaluationOutput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetEvaluationOutput_MLModelId})
-var sGetEvaluationOutput_EvaluationDataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationDataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetEvaluationOutput_EvaluationDataSourceId})
-var sGetEvaluationOutput_InputDataLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataLocationS3", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eGetEvaluationOutput_InputDataLocationS3})
-var sGetEvaluationOutput_CreatedByIamUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByIamUser", ID: &i_AwsUserArn, Type: smithy.ShapeTypeString, Ext: &eGetEvaluationOutput_CreatedByIamUser})
-var sGetEvaluationOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEvaluationOutput_CreatedAt})
-var sGetEvaluationOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEvaluationOutput_LastUpdatedAt})
-var sGetEvaluationOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eGetEvaluationOutput_Name})
-var sGetEvaluationOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetEvaluationOutput_Status})
-var sGetEvaluationOutput_PerformanceMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PerformanceMetrics", ID: &iPerformanceMetrics, Members: &mPerformanceMetrics, Type: smithy.ShapeTypeStructure, Ext: &eGetEvaluationOutput_PerformanceMetrics})
-var sGetEvaluationOutput_LogUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogUri", ID: &i_PresignedS3Url, Type: smithy.ShapeTypeString, Ext: &eGetEvaluationOutput_LogUri})
-var sGetEvaluationOutput_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eGetEvaluationOutput_Message})
-var sGetEvaluationOutput_ComputeTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeTime", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eGetEvaluationOutput_ComputeTime})
-var sGetEvaluationOutput_FinishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FinishedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEvaluationOutput_FinishedAt})
-var sGetEvaluationOutput_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEvaluationOutput_StartedAt})
-var sGetMLModelInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMLModelInput, Members: &mGetMLModelInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMLModelInput})
-var sGetMLModelInput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetMLModelInput_MLModelId})
-var sGetMLModelInput_Verbose = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Verbose", ID: &i_Verbose, Type: smithy.ShapeTypeBoolean, Ext: &eGetMLModelInput_Verbose})
-var sGetMLModelOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMLModelOutput, Members: &mGetMLModelOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMLModelOutput})
-var sGetMLModelOutput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetMLModelOutput_MLModelId})
-var sGetMLModelOutput_TrainingDataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingDataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eGetMLModelOutput_TrainingDataSourceId})
-var sGetMLModelOutput_CreatedByIamUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByIamUser", ID: &i_AwsUserArn, Type: smithy.ShapeTypeString, Ext: &eGetMLModelOutput_CreatedByIamUser})
-var sGetMLModelOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMLModelOutput_CreatedAt})
-var sGetMLModelOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMLModelOutput_LastUpdatedAt})
-var sGetMLModelOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_MLModelName, Type: smithy.ShapeTypeString, Ext: &eGetMLModelOutput_Name})
-var sGetMLModelOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iEntityStatus, Members: &mEntityStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetMLModelOutput_Status})
-var sGetMLModelOutput_SizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInBytes", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eGetMLModelOutput_SizeInBytes})
-var sGetMLModelOutput_EndpointInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointInfo", ID: &iRealtimeEndpointInfo, Members: &mRealtimeEndpointInfo, Type: smithy.ShapeTypeStructure, Ext: &eGetMLModelOutput_EndpointInfo})
-var sGetMLModelOutput_TrainingParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrainingParameters", ID: &i_TrainingParameters, Members: &m_TrainingParameters, Type: smithy.ShapeTypeMap, Ext: &eGetMLModelOutput_TrainingParameters})
-var sGetMLModelOutput_InputDataLocationS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataLocationS3", ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &eGetMLModelOutput_InputDataLocationS3})
-var sGetMLModelOutput_MLModelType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelType", ID: &iMLModelType, Members: &mMLModelType, Type: smithy.ShapeTypeEnum, Ext: &eGetMLModelOutput_MLModelType})
-var sGetMLModelOutput_ScoreThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScoreThreshold", ID: &i_ScoreThreshold, Type: smithy.ShapeTypeFloat, Ext: &eGetMLModelOutput_ScoreThreshold})
-var sGetMLModelOutput_ScoreThresholdLastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScoreThresholdLastUpdatedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMLModelOutput_ScoreThresholdLastUpdatedAt})
-var sGetMLModelOutput_LogUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogUri", ID: &i_PresignedS3Url, Type: smithy.ShapeTypeString, Ext: &eGetMLModelOutput_LogUri})
-var sGetMLModelOutput_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eGetMLModelOutput_Message})
-var sGetMLModelOutput_ComputeTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComputeTime", ID: &i_LongType, Type: smithy.ShapeTypeLong, Ext: &eGetMLModelOutput_ComputeTime})
-var sGetMLModelOutput_FinishedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FinishedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMLModelOutput_FinishedAt})
-var sGetMLModelOutput_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_EpochTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMLModelOutput_StartedAt})
-var sGetMLModelOutput_Recipe = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recipe", ID: &i_Recipe, Type: smithy.ShapeTypeString, Ext: &eGetMLModelOutput_Recipe})
-var sGetMLModelOutput_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_DataSchema, Type: smithy.ShapeTypeString, Ext: &eGetMLModelOutput_Schema})
-var sPredictInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictInput, Members: &mPredictInput, Type: smithy.ShapeTypeStructure, Ext: &ePredictInput})
-var sPredictInput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &ePredictInput_MLModelId})
-var sPredictInput_Record = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Record", ID: &i_Record, Members: &m_Record, Type: smithy.ShapeTypeMap, Ext: &ePredictInput_Record})
-var sPredictInput_PredictEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PredictEndpoint", ID: &i_VipURL, Type: smithy.ShapeTypeString, Ext: &ePredictInput_PredictEndpoint})
-var sPredictOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictOutput, Members: &mPredictOutput, Type: smithy.ShapeTypeStructure, Ext: &ePredictOutput})
-var sPredictOutput_Prediction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prediction", ID: &iPrediction, Members: &mPrediction, Type: smithy.ShapeTypeStructure, Ext: &ePredictOutput_Prediction})
-var sUpdateBatchPredictionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBatchPredictionInput, Members: &mUpdateBatchPredictionInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBatchPredictionInput})
-var sUpdateBatchPredictionInput_BatchPredictionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateBatchPredictionInput_BatchPredictionId})
-var sUpdateBatchPredictionInput_BatchPredictionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eUpdateBatchPredictionInput_BatchPredictionName})
-var sUpdateBatchPredictionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBatchPredictionOutput, Members: &mUpdateBatchPredictionOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBatchPredictionOutput})
-var sUpdateBatchPredictionOutput_BatchPredictionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BatchPredictionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateBatchPredictionOutput_BatchPredictionId})
-var sUpdateDataSourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataSourceInput, Members: &mUpdateDataSourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataSourceInput})
-var sUpdateDataSourceInput_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSourceInput_DataSourceId})
-var sUpdateDataSourceInput_DataSourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSourceInput_DataSourceName})
-var sUpdateDataSourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDataSourceOutput, Members: &mUpdateDataSourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDataSourceOutput})
-var sUpdateDataSourceOutput_DataSourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataSourceId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateDataSourceOutput_DataSourceId})
-var sUpdateEvaluationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEvaluationInput, Members: &mUpdateEvaluationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEvaluationInput})
-var sUpdateEvaluationInput_EvaluationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateEvaluationInput_EvaluationId})
-var sUpdateEvaluationInput_EvaluationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eUpdateEvaluationInput_EvaluationName})
-var sUpdateEvaluationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEvaluationOutput, Members: &mUpdateEvaluationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEvaluationOutput})
-var sUpdateEvaluationOutput_EvaluationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateEvaluationOutput_EvaluationId})
-var sUpdateMLModelInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMLModelInput, Members: &mUpdateMLModelInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMLModelInput})
-var sUpdateMLModelInput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateMLModelInput_MLModelId})
-var sUpdateMLModelInput_MLModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eUpdateMLModelInput_MLModelName})
-var sUpdateMLModelInput_ScoreThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScoreThreshold", ID: &i_ScoreThreshold, Type: smithy.ShapeTypeFloat, Ext: &eUpdateMLModelInput_ScoreThreshold})
-var sUpdateMLModelOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMLModelOutput, Members: &mUpdateMLModelOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMLModelOutput})
-var sUpdateMLModelOutput_MLModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MLModelId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eUpdateMLModelOutput_MLModelId})
-
-var AddTags = &sAddTags
-
-var CreateBatchPrediction = &sCreateBatchPrediction
-
-var CreateDataSourceFromRDS = &sCreateDataSourceFromRDS
-
-var CreateDataSourceFromRedshift = &sCreateDataSourceFromRedshift
-
-var CreateDataSourceFromS3 = &sCreateDataSourceFromS3
-
-var CreateEvaluation = &sCreateEvaluation
-
-var CreateMLModel = &sCreateMLModel
-
-var CreateRealtimeEndpoint = &sCreateRealtimeEndpoint
-
-var DeleteBatchPrediction = &sDeleteBatchPrediction
-
-var DeleteDataSource = &sDeleteDataSource
-
-var DeleteEvaluation = &sDeleteEvaluation
-
-var DeleteMLModel = &sDeleteMLModel
-
-var DeleteRealtimeEndpoint = &sDeleteRealtimeEndpoint
-
-var DeleteTags = &sDeleteTags
-
-var DescribeBatchPredictions = &sDescribeBatchPredictions
-
-var DescribeDataSources = &sDescribeDataSources
-
-var DescribeEvaluations = &sDescribeEvaluations
-
-var DescribeMLModels = &sDescribeMLModels
-
-var DescribeTags = &sDescribeTags
-
-var GetBatchPrediction = &sGetBatchPrediction
-
-var GetDataSource = &sGetDataSource
-
-var GetEvaluation = &sGetEvaluation
-
-var GetMLModel = &sGetMLModel
-
-var Predict = &sPredict
-
-var UpdateBatchPrediction = &sUpdateBatchPrediction
-
-var UpdateDataSource = &sUpdateDataSource
-
-var UpdateEvaluation = &sUpdateEvaluation
-
-var UpdateMLModel = &sUpdateMLModel
-
-var _AmazonML_20141212 = &s_AmazonML_20141212
-
-var Algorithm = &sAlgorithm
-var Algorithm_SGD = &sAlgorithm_SGD
-
-var _AwsUserArn = &s_AwsUserArn
-
-var BatchPrediction = &sBatchPrediction
-var BatchPrediction_BatchPredictionId = &sBatchPrediction_BatchPredictionId
-var BatchPrediction_MLModelId = &sBatchPrediction_MLModelId
-var BatchPrediction_BatchPredictionDataSourceId = &sBatchPrediction_BatchPredictionDataSourceId
-var BatchPrediction_InputDataLocationS3 = &sBatchPrediction_InputDataLocationS3
-var BatchPrediction_CreatedByIamUser = &sBatchPrediction_CreatedByIamUser
-var BatchPrediction_CreatedAt = &sBatchPrediction_CreatedAt
-var BatchPrediction_LastUpdatedAt = &sBatchPrediction_LastUpdatedAt
-var BatchPrediction_Name = &sBatchPrediction_Name
-var BatchPrediction_Status = &sBatchPrediction_Status
-var BatchPrediction_OutputUri = &sBatchPrediction_OutputUri
-var BatchPrediction_Message = &sBatchPrediction_Message
-var BatchPrediction_ComputeTime = &sBatchPrediction_ComputeTime
-var BatchPrediction_FinishedAt = &sBatchPrediction_FinishedAt
-var BatchPrediction_StartedAt = &sBatchPrediction_StartedAt
-var BatchPrediction_TotalRecordCount = &sBatchPrediction_TotalRecordCount
-var BatchPrediction_InvalidRecordCount = &sBatchPrediction_InvalidRecordCount
-
-var BatchPredictionFilterVariable = &sBatchPredictionFilterVariable
-var BatchPredictionFilterVariable_CREATED_AT = &sBatchPredictionFilterVariable_CREATED_AT
-var BatchPredictionFilterVariable_LAST_UPDATED_AT = &sBatchPredictionFilterVariable_LAST_UPDATED_AT
-var BatchPredictionFilterVariable_STATUS = &sBatchPredictionFilterVariable_STATUS
-var BatchPredictionFilterVariable_NAME = &sBatchPredictionFilterVariable_NAME
-var BatchPredictionFilterVariable_IAM_USER = &sBatchPredictionFilterVariable_IAM_USER
-var BatchPredictionFilterVariable_ML_MODEL_ID = &sBatchPredictionFilterVariable_ML_MODEL_ID
-var BatchPredictionFilterVariable_DATASOURCE_ID = &sBatchPredictionFilterVariable_DATASOURCE_ID
-var BatchPredictionFilterVariable_DATA_URI = &sBatchPredictionFilterVariable_DATA_URI
-
-var _BatchPredictions = &s_BatchPredictions
-var _BatchPredictions_member = &s_BatchPredictions_member
-
-var _ComparatorValue = &s_ComparatorValue
-
-var _ComputeStatistics = &s_ComputeStatistics
-
-var _DataRearrangement = &s_DataRearrangement
-
-var _DataSchema = &s_DataSchema
-
-var DataSource = &sDataSource
-var DataSource_DataSourceId = &sDataSource_DataSourceId
-var DataSource_DataLocationS3 = &sDataSource_DataLocationS3
-var DataSource_DataRearrangement = &sDataSource_DataRearrangement
-var DataSource_CreatedByIamUser = &sDataSource_CreatedByIamUser
-var DataSource_CreatedAt = &sDataSource_CreatedAt
-var DataSource_LastUpdatedAt = &sDataSource_LastUpdatedAt
-var DataSource_DataSizeInBytes = &sDataSource_DataSizeInBytes
-var DataSource_NumberOfFiles = &sDataSource_NumberOfFiles
-var DataSource_Name = &sDataSource_Name
-var DataSource_Status = &sDataSource_Status
-var DataSource_Message = &sDataSource_Message
-var DataSource_RedshiftMetadata = &sDataSource_RedshiftMetadata
-var DataSource_RDSMetadata = &sDataSource_RDSMetadata
-var DataSource_RoleARN = &sDataSource_RoleARN
-var DataSource_ComputeStatistics = &sDataSource_ComputeStatistics
-var DataSource_ComputeTime = &sDataSource_ComputeTime
-var DataSource_FinishedAt = &sDataSource_FinishedAt
-var DataSource_StartedAt = &sDataSource_StartedAt
-
-var DataSourceFilterVariable = &sDataSourceFilterVariable
-var DataSourceFilterVariable_CREATED_AT = &sDataSourceFilterVariable_CREATED_AT
-var DataSourceFilterVariable_LAST_UPDATED_AT = &sDataSourceFilterVariable_LAST_UPDATED_AT
-var DataSourceFilterVariable_STATUS = &sDataSourceFilterVariable_STATUS
-var DataSourceFilterVariable_NAME = &sDataSourceFilterVariable_NAME
-var DataSourceFilterVariable_DATA_URI = &sDataSourceFilterVariable_DATA_URI
-var DataSourceFilterVariable_IAM_USER = &sDataSourceFilterVariable_IAM_USER
-
-var _DataSources = &s_DataSources
-var _DataSources_member = &s_DataSources_member
-
-var DetailsAttributes = &sDetailsAttributes
-var DetailsAttributes_PREDICTIVE_MODEL_TYPE = &sDetailsAttributes_PREDICTIVE_MODEL_TYPE
-var DetailsAttributes_ALGORITHM = &sDetailsAttributes_ALGORITHM
-
-var _DetailsMap = &s_DetailsMap
-var _DetailsMap_key = &s_DetailsMap_key
-var _DetailsMap_value = &s_DetailsMap_value
-
-var _DetailsValue = &s_DetailsValue
-
-var _EDPPipelineId = &s_EDPPipelineId
-
-var _EDPResourceRole = &s_EDPResourceRole
-
-var _EDPSecurityGroupId = &s_EDPSecurityGroupId
-
-var _EDPSecurityGroupIds = &s_EDPSecurityGroupIds
-var _EDPSecurityGroupIds_member = &s_EDPSecurityGroupIds_member
-
-var _EDPServiceRole = &s_EDPServiceRole
-
-var _EDPSubnetId = &s_EDPSubnetId
-
-var _EntityId = &s_EntityId
-
-var _EntityName = &s_EntityName
-
-var EntityStatus = &sEntityStatus
-var EntityStatus_PENDING = &sEntityStatus_PENDING
-var EntityStatus_INPROGRESS = &sEntityStatus_INPROGRESS
-var EntityStatus_FAILED = &sEntityStatus_FAILED
-var EntityStatus_COMPLETED = &sEntityStatus_COMPLETED
-var EntityStatus_DELETED = &sEntityStatus_DELETED
-
-var _EpochTime = &s_EpochTime
-
-var _ErrorCode = &s_ErrorCode
-
-var _ErrorMessage = &s_ErrorMessage
-
-var Evaluation = &sEvaluation
-var Evaluation_EvaluationId = &sEvaluation_EvaluationId
-var Evaluation_MLModelId = &sEvaluation_MLModelId
-var Evaluation_EvaluationDataSourceId = &sEvaluation_EvaluationDataSourceId
-var Evaluation_InputDataLocationS3 = &sEvaluation_InputDataLocationS3
-var Evaluation_CreatedByIamUser = &sEvaluation_CreatedByIamUser
-var Evaluation_CreatedAt = &sEvaluation_CreatedAt
-var Evaluation_LastUpdatedAt = &sEvaluation_LastUpdatedAt
-var Evaluation_Name = &sEvaluation_Name
-var Evaluation_Status = &sEvaluation_Status
-var Evaluation_PerformanceMetrics = &sEvaluation_PerformanceMetrics
-var Evaluation_Message = &sEvaluation_Message
-var Evaluation_ComputeTime = &sEvaluation_ComputeTime
-var Evaluation_FinishedAt = &sEvaluation_FinishedAt
-var Evaluation_StartedAt = &sEvaluation_StartedAt
-
-var EvaluationFilterVariable = &sEvaluationFilterVariable
-var EvaluationFilterVariable_CREATED_AT = &sEvaluationFilterVariable_CREATED_AT
-var EvaluationFilterVariable_LAST_UPDATED_AT = &sEvaluationFilterVariable_LAST_UPDATED_AT
-var EvaluationFilterVariable_STATUS = &sEvaluationFilterVariable_STATUS
-var EvaluationFilterVariable_NAME = &sEvaluationFilterVariable_NAME
-var EvaluationFilterVariable_IAM_USER = &sEvaluationFilterVariable_IAM_USER
-var EvaluationFilterVariable_ML_MODEL_ID = &sEvaluationFilterVariable_ML_MODEL_ID
-var EvaluationFilterVariable_DATASOURCE_ID = &sEvaluationFilterVariable_DATASOURCE_ID
-var EvaluationFilterVariable_DATA_URI = &sEvaluationFilterVariable_DATA_URI
-
-var _Evaluations = &s_Evaluations
-var _Evaluations_member = &s_Evaluations_member
-
-var _floatLabel = &s_floatLabel
-
-var IdempotentParameterMismatchException = &sIdempotentParameterMismatchException
-var IdempotentParameterMismatchException_message = &sIdempotentParameterMismatchException_message
-var IdempotentParameterMismatchException_code = &sIdempotentParameterMismatchException_code
-
-var _IntegerType = &s_IntegerType
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_code = &sInternalServerException_code
-
-var InvalidInputException = &sInvalidInputException
-var InvalidInputException_message = &sInvalidInputException_message
-var InvalidInputException_code = &sInvalidInputException_code
-
-var InvalidTagException = &sInvalidTagException
-var InvalidTagException_message = &sInvalidTagException_message
-
-var _Label = &s_Label
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-var LimitExceededException_code = &sLimitExceededException_code
-
-var _LongType = &s_LongType
-
-var _Message = &s_Message
-
-var MLModel = &sMLModel
-var MLModel_MLModelId = &sMLModel_MLModelId
-var MLModel_TrainingDataSourceId = &sMLModel_TrainingDataSourceId
-var MLModel_CreatedByIamUser = &sMLModel_CreatedByIamUser
-var MLModel_CreatedAt = &sMLModel_CreatedAt
-var MLModel_LastUpdatedAt = &sMLModel_LastUpdatedAt
-var MLModel_Name = &sMLModel_Name
-var MLModel_Status = &sMLModel_Status
-var MLModel_SizeInBytes = &sMLModel_SizeInBytes
-var MLModel_EndpointInfo = &sMLModel_EndpointInfo
-var MLModel_TrainingParameters = &sMLModel_TrainingParameters
-var MLModel_InputDataLocationS3 = &sMLModel_InputDataLocationS3
-var MLModel_Algorithm = &sMLModel_Algorithm
-var MLModel_MLModelType = &sMLModel_MLModelType
-var MLModel_ScoreThreshold = &sMLModel_ScoreThreshold
-var MLModel_ScoreThresholdLastUpdatedAt = &sMLModel_ScoreThresholdLastUpdatedAt
-var MLModel_Message = &sMLModel_Message
-var MLModel_ComputeTime = &sMLModel_ComputeTime
-var MLModel_FinishedAt = &sMLModel_FinishedAt
-var MLModel_StartedAt = &sMLModel_StartedAt
-
-var MLModelFilterVariable = &sMLModelFilterVariable
-var MLModelFilterVariable_CREATED_AT = &sMLModelFilterVariable_CREATED_AT
-var MLModelFilterVariable_LAST_UPDATED_AT = &sMLModelFilterVariable_LAST_UPDATED_AT
-var MLModelFilterVariable_STATUS = &sMLModelFilterVariable_STATUS
-var MLModelFilterVariable_NAME = &sMLModelFilterVariable_NAME
-var MLModelFilterVariable_IAM_USER = &sMLModelFilterVariable_IAM_USER
-var MLModelFilterVariable_TRAINING_DATASOURCE_ID = &sMLModelFilterVariable_TRAINING_DATASOURCE_ID
-var MLModelFilterVariable_REAL_TIME_ENDPOINT_STATUS = &sMLModelFilterVariable_REAL_TIME_ENDPOINT_STATUS
-var MLModelFilterVariable_ML_MODEL_TYPE = &sMLModelFilterVariable_ML_MODEL_TYPE
-var MLModelFilterVariable_ALGORITHM = &sMLModelFilterVariable_ALGORITHM
-var MLModelFilterVariable_TRAINING_DATA_URI = &sMLModelFilterVariable_TRAINING_DATA_URI
-
-var _MLModelName = &s_MLModelName
-
-var _MLModels = &s_MLModels
-var _MLModels_member = &s_MLModels_member
-
-var MLModelType = &sMLModelType
-var MLModelType_REGRESSION = &sMLModelType_REGRESSION
-var MLModelType_BINARY = &sMLModelType_BINARY
-var MLModelType_MULTICLASS = &sMLModelType_MULTICLASS
-
-var _PageLimit = &s_PageLimit
-
-var PerformanceMetrics = &sPerformanceMetrics
-var PerformanceMetrics_Properties = &sPerformanceMetrics_Properties
-
-var _PerformanceMetricsProperties = &s_PerformanceMetricsProperties
-var _PerformanceMetricsProperties_key = &s_PerformanceMetricsProperties_key
-var _PerformanceMetricsProperties_value = &s_PerformanceMetricsProperties_value
-
-var _PerformanceMetricsPropertyKey = &s_PerformanceMetricsPropertyKey
-
-var _PerformanceMetricsPropertyValue = &s_PerformanceMetricsPropertyValue
-
-var Prediction = &sPrediction
-var Prediction_predictedLabel = &sPrediction_predictedLabel
-var Prediction_predictedValue = &sPrediction_predictedValue
-var Prediction_predictedScores = &sPrediction_predictedScores
-var Prediction_details = &sPrediction_details
-
-var PredictorNotMountedException = &sPredictorNotMountedException
-var PredictorNotMountedException_message = &sPredictorNotMountedException_message
-
-var _PresignedS3Url = &s_PresignedS3Url
-
-var RDSDatabase = &sRDSDatabase
-var RDSDatabase_InstanceIdentifier = &sRDSDatabase_InstanceIdentifier
-var RDSDatabase_DatabaseName = &sRDSDatabase_DatabaseName
-
-var RDSDatabaseCredentials = &sRDSDatabaseCredentials
-var RDSDatabaseCredentials_Username = &sRDSDatabaseCredentials_Username
-var RDSDatabaseCredentials_Password = &sRDSDatabaseCredentials_Password
-
-var _RDSDatabaseName = &s_RDSDatabaseName
-
-var _RDSDatabasePassword = &s_RDSDatabasePassword
-
-var _RDSDatabaseUsername = &s_RDSDatabaseUsername
-
-var RDSDataSpec = &sRDSDataSpec
-var RDSDataSpec_DatabaseInformation = &sRDSDataSpec_DatabaseInformation
-var RDSDataSpec_SelectSqlQuery = &sRDSDataSpec_SelectSqlQuery
-var RDSDataSpec_DatabaseCredentials = &sRDSDataSpec_DatabaseCredentials
-var RDSDataSpec_S3StagingLocation = &sRDSDataSpec_S3StagingLocation
-var RDSDataSpec_DataRearrangement = &sRDSDataSpec_DataRearrangement
-var RDSDataSpec_DataSchema = &sRDSDataSpec_DataSchema
-var RDSDataSpec_DataSchemaUri = &sRDSDataSpec_DataSchemaUri
-var RDSDataSpec_ResourceRole = &sRDSDataSpec_ResourceRole
-var RDSDataSpec_ServiceRole = &sRDSDataSpec_ServiceRole
-var RDSDataSpec_SubnetId = &sRDSDataSpec_SubnetId
-var RDSDataSpec_SecurityGroupIds = &sRDSDataSpec_SecurityGroupIds
-
-var _RDSInstanceIdentifier = &s_RDSInstanceIdentifier
-
-var RDSMetadata = &sRDSMetadata
-var RDSMetadata_Database = &sRDSMetadata_Database
-var RDSMetadata_DatabaseUserName = &sRDSMetadata_DatabaseUserName
-var RDSMetadata_SelectSqlQuery = &sRDSMetadata_SelectSqlQuery
-var RDSMetadata_ResourceRole = &sRDSMetadata_ResourceRole
-var RDSMetadata_ServiceRole = &sRDSMetadata_ServiceRole
-var RDSMetadata_DataPipelineId = &sRDSMetadata_DataPipelineId
-
-var _RDSSelectSqlQuery = &s_RDSSelectSqlQuery
-
-var RealtimeEndpointInfo = &sRealtimeEndpointInfo
-var RealtimeEndpointInfo_PeakRequestsPerSecond = &sRealtimeEndpointInfo_PeakRequestsPerSecond
-var RealtimeEndpointInfo_CreatedAt = &sRealtimeEndpointInfo_CreatedAt
-var RealtimeEndpointInfo_EndpointUrl = &sRealtimeEndpointInfo_EndpointUrl
-var RealtimeEndpointInfo_EndpointStatus = &sRealtimeEndpointInfo_EndpointStatus
-
-var RealtimeEndpointStatus = &sRealtimeEndpointStatus
-var RealtimeEndpointStatus_NONE = &sRealtimeEndpointStatus_NONE
-var RealtimeEndpointStatus_READY = &sRealtimeEndpointStatus_READY
-var RealtimeEndpointStatus_UPDATING = &sRealtimeEndpointStatus_UPDATING
-var RealtimeEndpointStatus_FAILED = &sRealtimeEndpointStatus_FAILED
-
-var _Recipe = &s_Recipe
-
-var _Record = &s_Record
-var _Record_key = &s_Record_key
-var _Record_value = &s_Record_value
-
-var _RedshiftClusterIdentifier = &s_RedshiftClusterIdentifier
-
-var RedshiftDatabase = &sRedshiftDatabase
-var RedshiftDatabase_DatabaseName = &sRedshiftDatabase_DatabaseName
-var RedshiftDatabase_ClusterIdentifier = &sRedshiftDatabase_ClusterIdentifier
-
-var RedshiftDatabaseCredentials = &sRedshiftDatabaseCredentials
-var RedshiftDatabaseCredentials_Username = &sRedshiftDatabaseCredentials_Username
-var RedshiftDatabaseCredentials_Password = &sRedshiftDatabaseCredentials_Password
-
-var _RedshiftDatabaseName = &s_RedshiftDatabaseName
-
-var _RedshiftDatabasePassword = &s_RedshiftDatabasePassword
-
-var _RedshiftDatabaseUsername = &s_RedshiftDatabaseUsername
-
-var RedshiftDataSpec = &sRedshiftDataSpec
-var RedshiftDataSpec_DatabaseInformation = &sRedshiftDataSpec_DatabaseInformation
-var RedshiftDataSpec_SelectSqlQuery = &sRedshiftDataSpec_SelectSqlQuery
-var RedshiftDataSpec_DatabaseCredentials = &sRedshiftDataSpec_DatabaseCredentials
-var RedshiftDataSpec_S3StagingLocation = &sRedshiftDataSpec_S3StagingLocation
-var RedshiftDataSpec_DataRearrangement = &sRedshiftDataSpec_DataRearrangement
-var RedshiftDataSpec_DataSchema = &sRedshiftDataSpec_DataSchema
-var RedshiftDataSpec_DataSchemaUri = &sRedshiftDataSpec_DataSchemaUri
-
-var RedshiftMetadata = &sRedshiftMetadata
-var RedshiftMetadata_RedshiftDatabase = &sRedshiftMetadata_RedshiftDatabase
-var RedshiftMetadata_DatabaseUserName = &sRedshiftMetadata_DatabaseUserName
-var RedshiftMetadata_SelectSqlQuery = &sRedshiftMetadata_SelectSqlQuery
-
-var _RedshiftSelectSqlQuery = &s_RedshiftSelectSqlQuery
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_code = &sResourceNotFoundException_code
-
-var _RoleARN = &s_RoleARN
-
-var S3DataSpec = &sS3DataSpec
-var S3DataSpec_DataLocationS3 = &sS3DataSpec_DataLocationS3
-var S3DataSpec_DataRearrangement = &sS3DataSpec_DataRearrangement
-var S3DataSpec_DataSchema = &sS3DataSpec_DataSchema
-var S3DataSpec_DataSchemaLocationS3 = &sS3DataSpec_DataSchemaLocationS3
-
-var _S3Url = &s_S3Url
-
-var _ScoreThreshold = &s_ScoreThreshold
-
-var _ScoreValue = &s_ScoreValue
-
-var _ScoreValuePerLabelMap = &s_ScoreValuePerLabelMap
-var _ScoreValuePerLabelMap_key = &s_ScoreValuePerLabelMap_key
-var _ScoreValuePerLabelMap_value = &s_ScoreValuePerLabelMap_value
-
-var SortOrder = &sSortOrder
-var SortOrder_ASC = &sSortOrder_ASC
-var SortOrder_DSC = &sSortOrder_DSC
-
-var _StringType = &s_StringType
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var TaggableResourceType = &sTaggableResourceType
-var TaggableResourceType_BATCH_PREDICTION = &sTaggableResourceType_BATCH_PREDICTION
-var TaggableResourceType_DATASOURCE = &sTaggableResourceType_DATASOURCE
-var TaggableResourceType_EVALUATION = &sTaggableResourceType_EVALUATION
-var TaggableResourceType_ML_MODEL = &sTaggableResourceType_ML_MODEL
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var TagLimitExceededException = &sTagLimitExceededException
-var TagLimitExceededException_message = &sTagLimitExceededException_message
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _TrainingParameters = &s_TrainingParameters
-var _TrainingParameters_key = &s_TrainingParameters_key
-var _TrainingParameters_value = &s_TrainingParameters_value
-
-var _VariableName = &s_VariableName
-
-var _VariableValue = &s_VariableValue
-
-var _Verbose = &s_Verbose
-
-var _VipURL = &s_VipURL
-
-var AddTagsInput = &sAddTagsInput
-var AddTagsInput_Tags = &sAddTagsInput_Tags
-var AddTagsInput_ResourceId = &sAddTagsInput_ResourceId
-var AddTagsInput_ResourceType = &sAddTagsInput_ResourceType
-
-var AddTagsOutput = &sAddTagsOutput
-var AddTagsOutput_ResourceId = &sAddTagsOutput_ResourceId
-var AddTagsOutput_ResourceType = &sAddTagsOutput_ResourceType
-
-var CreateBatchPredictionInput = &sCreateBatchPredictionInput
-var CreateBatchPredictionInput_BatchPredictionId = &sCreateBatchPredictionInput_BatchPredictionId
-var CreateBatchPredictionInput_BatchPredictionName = &sCreateBatchPredictionInput_BatchPredictionName
-var CreateBatchPredictionInput_MLModelId = &sCreateBatchPredictionInput_MLModelId
-var CreateBatchPredictionInput_BatchPredictionDataSourceId = &sCreateBatchPredictionInput_BatchPredictionDataSourceId
-var CreateBatchPredictionInput_OutputUri = &sCreateBatchPredictionInput_OutputUri
-
-var CreateBatchPredictionOutput = &sCreateBatchPredictionOutput
-var CreateBatchPredictionOutput_BatchPredictionId = &sCreateBatchPredictionOutput_BatchPredictionId
-
-var CreateDataSourceFromRDSInput = &sCreateDataSourceFromRDSInput
-var CreateDataSourceFromRDSInput_DataSourceId = &sCreateDataSourceFromRDSInput_DataSourceId
-var CreateDataSourceFromRDSInput_DataSourceName = &sCreateDataSourceFromRDSInput_DataSourceName
-var CreateDataSourceFromRDSInput_RDSData = &sCreateDataSourceFromRDSInput_RDSData
-var CreateDataSourceFromRDSInput_RoleARN = &sCreateDataSourceFromRDSInput_RoleARN
-var CreateDataSourceFromRDSInput_ComputeStatistics = &sCreateDataSourceFromRDSInput_ComputeStatistics
-
-var CreateDataSourceFromRDSOutput = &sCreateDataSourceFromRDSOutput
-var CreateDataSourceFromRDSOutput_DataSourceId = &sCreateDataSourceFromRDSOutput_DataSourceId
-
-var CreateDataSourceFromRedshiftInput = &sCreateDataSourceFromRedshiftInput
-var CreateDataSourceFromRedshiftInput_DataSourceId = &sCreateDataSourceFromRedshiftInput_DataSourceId
-var CreateDataSourceFromRedshiftInput_DataSourceName = &sCreateDataSourceFromRedshiftInput_DataSourceName
-var CreateDataSourceFromRedshiftInput_DataSpec = &sCreateDataSourceFromRedshiftInput_DataSpec
-var CreateDataSourceFromRedshiftInput_RoleARN = &sCreateDataSourceFromRedshiftInput_RoleARN
-var CreateDataSourceFromRedshiftInput_ComputeStatistics = &sCreateDataSourceFromRedshiftInput_ComputeStatistics
-
-var CreateDataSourceFromRedshiftOutput = &sCreateDataSourceFromRedshiftOutput
-var CreateDataSourceFromRedshiftOutput_DataSourceId = &sCreateDataSourceFromRedshiftOutput_DataSourceId
-
-var CreateDataSourceFromS3Input = &sCreateDataSourceFromS3Input
-var CreateDataSourceFromS3Input_DataSourceId = &sCreateDataSourceFromS3Input_DataSourceId
-var CreateDataSourceFromS3Input_DataSourceName = &sCreateDataSourceFromS3Input_DataSourceName
-var CreateDataSourceFromS3Input_DataSpec = &sCreateDataSourceFromS3Input_DataSpec
-var CreateDataSourceFromS3Input_ComputeStatistics = &sCreateDataSourceFromS3Input_ComputeStatistics
-
-var CreateDataSourceFromS3Output = &sCreateDataSourceFromS3Output
-var CreateDataSourceFromS3Output_DataSourceId = &sCreateDataSourceFromS3Output_DataSourceId
-
-var CreateEvaluationInput = &sCreateEvaluationInput
-var CreateEvaluationInput_EvaluationId = &sCreateEvaluationInput_EvaluationId
-var CreateEvaluationInput_EvaluationName = &sCreateEvaluationInput_EvaluationName
-var CreateEvaluationInput_MLModelId = &sCreateEvaluationInput_MLModelId
-var CreateEvaluationInput_EvaluationDataSourceId = &sCreateEvaluationInput_EvaluationDataSourceId
-
-var CreateEvaluationOutput = &sCreateEvaluationOutput
-var CreateEvaluationOutput_EvaluationId = &sCreateEvaluationOutput_EvaluationId
-
-var CreateMLModelInput = &sCreateMLModelInput
-var CreateMLModelInput_MLModelId = &sCreateMLModelInput_MLModelId
-var CreateMLModelInput_MLModelName = &sCreateMLModelInput_MLModelName
-var CreateMLModelInput_MLModelType = &sCreateMLModelInput_MLModelType
-var CreateMLModelInput_Parameters = &sCreateMLModelInput_Parameters
-var CreateMLModelInput_TrainingDataSourceId = &sCreateMLModelInput_TrainingDataSourceId
-var CreateMLModelInput_Recipe = &sCreateMLModelInput_Recipe
-var CreateMLModelInput_RecipeUri = &sCreateMLModelInput_RecipeUri
-
-var CreateMLModelOutput = &sCreateMLModelOutput
-var CreateMLModelOutput_MLModelId = &sCreateMLModelOutput_MLModelId
-
-var CreateRealtimeEndpointInput = &sCreateRealtimeEndpointInput
-var CreateRealtimeEndpointInput_MLModelId = &sCreateRealtimeEndpointInput_MLModelId
-
-var CreateRealtimeEndpointOutput = &sCreateRealtimeEndpointOutput
-var CreateRealtimeEndpointOutput_MLModelId = &sCreateRealtimeEndpointOutput_MLModelId
-var CreateRealtimeEndpointOutput_RealtimeEndpointInfo = &sCreateRealtimeEndpointOutput_RealtimeEndpointInfo
-
-var DeleteBatchPredictionInput = &sDeleteBatchPredictionInput
-var DeleteBatchPredictionInput_BatchPredictionId = &sDeleteBatchPredictionInput_BatchPredictionId
-
-var DeleteBatchPredictionOutput = &sDeleteBatchPredictionOutput
-var DeleteBatchPredictionOutput_BatchPredictionId = &sDeleteBatchPredictionOutput_BatchPredictionId
-
-var DeleteDataSourceInput = &sDeleteDataSourceInput
-var DeleteDataSourceInput_DataSourceId = &sDeleteDataSourceInput_DataSourceId
-
-var DeleteDataSourceOutput = &sDeleteDataSourceOutput
-var DeleteDataSourceOutput_DataSourceId = &sDeleteDataSourceOutput_DataSourceId
-
-var DeleteEvaluationInput = &sDeleteEvaluationInput
-var DeleteEvaluationInput_EvaluationId = &sDeleteEvaluationInput_EvaluationId
-
-var DeleteEvaluationOutput = &sDeleteEvaluationOutput
-var DeleteEvaluationOutput_EvaluationId = &sDeleteEvaluationOutput_EvaluationId
-
-var DeleteMLModelInput = &sDeleteMLModelInput
-var DeleteMLModelInput_MLModelId = &sDeleteMLModelInput_MLModelId
-
-var DeleteMLModelOutput = &sDeleteMLModelOutput
-var DeleteMLModelOutput_MLModelId = &sDeleteMLModelOutput_MLModelId
-
-var DeleteRealtimeEndpointInput = &sDeleteRealtimeEndpointInput
-var DeleteRealtimeEndpointInput_MLModelId = &sDeleteRealtimeEndpointInput_MLModelId
-
-var DeleteRealtimeEndpointOutput = &sDeleteRealtimeEndpointOutput
-var DeleteRealtimeEndpointOutput_MLModelId = &sDeleteRealtimeEndpointOutput_MLModelId
-var DeleteRealtimeEndpointOutput_RealtimeEndpointInfo = &sDeleteRealtimeEndpointOutput_RealtimeEndpointInfo
-
-var DeleteTagsInput = &sDeleteTagsInput
-var DeleteTagsInput_TagKeys = &sDeleteTagsInput_TagKeys
-var DeleteTagsInput_ResourceId = &sDeleteTagsInput_ResourceId
-var DeleteTagsInput_ResourceType = &sDeleteTagsInput_ResourceType
-
-var DeleteTagsOutput = &sDeleteTagsOutput
-var DeleteTagsOutput_ResourceId = &sDeleteTagsOutput_ResourceId
-var DeleteTagsOutput_ResourceType = &sDeleteTagsOutput_ResourceType
-
-var DescribeBatchPredictionsInput = &sDescribeBatchPredictionsInput
-var DescribeBatchPredictionsInput_FilterVariable = &sDescribeBatchPredictionsInput_FilterVariable
-var DescribeBatchPredictionsInput_EQ = &sDescribeBatchPredictionsInput_EQ
-var DescribeBatchPredictionsInput_GT = &sDescribeBatchPredictionsInput_GT
-var DescribeBatchPredictionsInput_LT = &sDescribeBatchPredictionsInput_LT
-var DescribeBatchPredictionsInput_GE = &sDescribeBatchPredictionsInput_GE
-var DescribeBatchPredictionsInput_LE = &sDescribeBatchPredictionsInput_LE
-var DescribeBatchPredictionsInput_NE = &sDescribeBatchPredictionsInput_NE
-var DescribeBatchPredictionsInput_Prefix = &sDescribeBatchPredictionsInput_Prefix
-var DescribeBatchPredictionsInput_SortOrder = &sDescribeBatchPredictionsInput_SortOrder
-var DescribeBatchPredictionsInput_NextToken = &sDescribeBatchPredictionsInput_NextToken
-var DescribeBatchPredictionsInput_Limit = &sDescribeBatchPredictionsInput_Limit
-
-var DescribeBatchPredictionsOutput = &sDescribeBatchPredictionsOutput
-var DescribeBatchPredictionsOutput_Results = &sDescribeBatchPredictionsOutput_Results
-var DescribeBatchPredictionsOutput_NextToken = &sDescribeBatchPredictionsOutput_NextToken
-
-var DescribeDataSourcesInput = &sDescribeDataSourcesInput
-var DescribeDataSourcesInput_FilterVariable = &sDescribeDataSourcesInput_FilterVariable
-var DescribeDataSourcesInput_EQ = &sDescribeDataSourcesInput_EQ
-var DescribeDataSourcesInput_GT = &sDescribeDataSourcesInput_GT
-var DescribeDataSourcesInput_LT = &sDescribeDataSourcesInput_LT
-var DescribeDataSourcesInput_GE = &sDescribeDataSourcesInput_GE
-var DescribeDataSourcesInput_LE = &sDescribeDataSourcesInput_LE
-var DescribeDataSourcesInput_NE = &sDescribeDataSourcesInput_NE
-var DescribeDataSourcesInput_Prefix = &sDescribeDataSourcesInput_Prefix
-var DescribeDataSourcesInput_SortOrder = &sDescribeDataSourcesInput_SortOrder
-var DescribeDataSourcesInput_NextToken = &sDescribeDataSourcesInput_NextToken
-var DescribeDataSourcesInput_Limit = &sDescribeDataSourcesInput_Limit
-
-var DescribeDataSourcesOutput = &sDescribeDataSourcesOutput
-var DescribeDataSourcesOutput_Results = &sDescribeDataSourcesOutput_Results
-var DescribeDataSourcesOutput_NextToken = &sDescribeDataSourcesOutput_NextToken
-
-var DescribeEvaluationsInput = &sDescribeEvaluationsInput
-var DescribeEvaluationsInput_FilterVariable = &sDescribeEvaluationsInput_FilterVariable
-var DescribeEvaluationsInput_EQ = &sDescribeEvaluationsInput_EQ
-var DescribeEvaluationsInput_GT = &sDescribeEvaluationsInput_GT
-var DescribeEvaluationsInput_LT = &sDescribeEvaluationsInput_LT
-var DescribeEvaluationsInput_GE = &sDescribeEvaluationsInput_GE
-var DescribeEvaluationsInput_LE = &sDescribeEvaluationsInput_LE
-var DescribeEvaluationsInput_NE = &sDescribeEvaluationsInput_NE
-var DescribeEvaluationsInput_Prefix = &sDescribeEvaluationsInput_Prefix
-var DescribeEvaluationsInput_SortOrder = &sDescribeEvaluationsInput_SortOrder
-var DescribeEvaluationsInput_NextToken = &sDescribeEvaluationsInput_NextToken
-var DescribeEvaluationsInput_Limit = &sDescribeEvaluationsInput_Limit
-
-var DescribeEvaluationsOutput = &sDescribeEvaluationsOutput
-var DescribeEvaluationsOutput_Results = &sDescribeEvaluationsOutput_Results
-var DescribeEvaluationsOutput_NextToken = &sDescribeEvaluationsOutput_NextToken
-
-var DescribeMLModelsInput = &sDescribeMLModelsInput
-var DescribeMLModelsInput_FilterVariable = &sDescribeMLModelsInput_FilterVariable
-var DescribeMLModelsInput_EQ = &sDescribeMLModelsInput_EQ
-var DescribeMLModelsInput_GT = &sDescribeMLModelsInput_GT
-var DescribeMLModelsInput_LT = &sDescribeMLModelsInput_LT
-var DescribeMLModelsInput_GE = &sDescribeMLModelsInput_GE
-var DescribeMLModelsInput_LE = &sDescribeMLModelsInput_LE
-var DescribeMLModelsInput_NE = &sDescribeMLModelsInput_NE
-var DescribeMLModelsInput_Prefix = &sDescribeMLModelsInput_Prefix
-var DescribeMLModelsInput_SortOrder = &sDescribeMLModelsInput_SortOrder
-var DescribeMLModelsInput_NextToken = &sDescribeMLModelsInput_NextToken
-var DescribeMLModelsInput_Limit = &sDescribeMLModelsInput_Limit
-
-var DescribeMLModelsOutput = &sDescribeMLModelsOutput
-var DescribeMLModelsOutput_Results = &sDescribeMLModelsOutput_Results
-var DescribeMLModelsOutput_NextToken = &sDescribeMLModelsOutput_NextToken
-
-var DescribeTagsInput = &sDescribeTagsInput
-var DescribeTagsInput_ResourceId = &sDescribeTagsInput_ResourceId
-var DescribeTagsInput_ResourceType = &sDescribeTagsInput_ResourceType
-
-var DescribeTagsOutput = &sDescribeTagsOutput
-var DescribeTagsOutput_ResourceId = &sDescribeTagsOutput_ResourceId
-var DescribeTagsOutput_ResourceType = &sDescribeTagsOutput_ResourceType
-var DescribeTagsOutput_Tags = &sDescribeTagsOutput_Tags
-
-var GetBatchPredictionInput = &sGetBatchPredictionInput
-var GetBatchPredictionInput_BatchPredictionId = &sGetBatchPredictionInput_BatchPredictionId
-
-var GetBatchPredictionOutput = &sGetBatchPredictionOutput
-var GetBatchPredictionOutput_BatchPredictionId = &sGetBatchPredictionOutput_BatchPredictionId
-var GetBatchPredictionOutput_MLModelId = &sGetBatchPredictionOutput_MLModelId
-var GetBatchPredictionOutput_BatchPredictionDataSourceId = &sGetBatchPredictionOutput_BatchPredictionDataSourceId
-var GetBatchPredictionOutput_InputDataLocationS3 = &sGetBatchPredictionOutput_InputDataLocationS3
-var GetBatchPredictionOutput_CreatedByIamUser = &sGetBatchPredictionOutput_CreatedByIamUser
-var GetBatchPredictionOutput_CreatedAt = &sGetBatchPredictionOutput_CreatedAt
-var GetBatchPredictionOutput_LastUpdatedAt = &sGetBatchPredictionOutput_LastUpdatedAt
-var GetBatchPredictionOutput_Name = &sGetBatchPredictionOutput_Name
-var GetBatchPredictionOutput_Status = &sGetBatchPredictionOutput_Status
-var GetBatchPredictionOutput_OutputUri = &sGetBatchPredictionOutput_OutputUri
-var GetBatchPredictionOutput_LogUri = &sGetBatchPredictionOutput_LogUri
-var GetBatchPredictionOutput_Message = &sGetBatchPredictionOutput_Message
-var GetBatchPredictionOutput_ComputeTime = &sGetBatchPredictionOutput_ComputeTime
-var GetBatchPredictionOutput_FinishedAt = &sGetBatchPredictionOutput_FinishedAt
-var GetBatchPredictionOutput_StartedAt = &sGetBatchPredictionOutput_StartedAt
-var GetBatchPredictionOutput_TotalRecordCount = &sGetBatchPredictionOutput_TotalRecordCount
-var GetBatchPredictionOutput_InvalidRecordCount = &sGetBatchPredictionOutput_InvalidRecordCount
-
-var GetDataSourceInput = &sGetDataSourceInput
-var GetDataSourceInput_DataSourceId = &sGetDataSourceInput_DataSourceId
-var GetDataSourceInput_Verbose = &sGetDataSourceInput_Verbose
-
-var GetDataSourceOutput = &sGetDataSourceOutput
-var GetDataSourceOutput_DataSourceId = &sGetDataSourceOutput_DataSourceId
-var GetDataSourceOutput_DataLocationS3 = &sGetDataSourceOutput_DataLocationS3
-var GetDataSourceOutput_DataRearrangement = &sGetDataSourceOutput_DataRearrangement
-var GetDataSourceOutput_CreatedByIamUser = &sGetDataSourceOutput_CreatedByIamUser
-var GetDataSourceOutput_CreatedAt = &sGetDataSourceOutput_CreatedAt
-var GetDataSourceOutput_LastUpdatedAt = &sGetDataSourceOutput_LastUpdatedAt
-var GetDataSourceOutput_DataSizeInBytes = &sGetDataSourceOutput_DataSizeInBytes
-var GetDataSourceOutput_NumberOfFiles = &sGetDataSourceOutput_NumberOfFiles
-var GetDataSourceOutput_Name = &sGetDataSourceOutput_Name
-var GetDataSourceOutput_Status = &sGetDataSourceOutput_Status
-var GetDataSourceOutput_LogUri = &sGetDataSourceOutput_LogUri
-var GetDataSourceOutput_Message = &sGetDataSourceOutput_Message
-var GetDataSourceOutput_RedshiftMetadata = &sGetDataSourceOutput_RedshiftMetadata
-var GetDataSourceOutput_RDSMetadata = &sGetDataSourceOutput_RDSMetadata
-var GetDataSourceOutput_RoleARN = &sGetDataSourceOutput_RoleARN
-var GetDataSourceOutput_ComputeStatistics = &sGetDataSourceOutput_ComputeStatistics
-var GetDataSourceOutput_ComputeTime = &sGetDataSourceOutput_ComputeTime
-var GetDataSourceOutput_FinishedAt = &sGetDataSourceOutput_FinishedAt
-var GetDataSourceOutput_StartedAt = &sGetDataSourceOutput_StartedAt
-var GetDataSourceOutput_DataSourceSchema = &sGetDataSourceOutput_DataSourceSchema
-
-var GetEvaluationInput = &sGetEvaluationInput
-var GetEvaluationInput_EvaluationId = &sGetEvaluationInput_EvaluationId
-
-var GetEvaluationOutput = &sGetEvaluationOutput
-var GetEvaluationOutput_EvaluationId = &sGetEvaluationOutput_EvaluationId
-var GetEvaluationOutput_MLModelId = &sGetEvaluationOutput_MLModelId
-var GetEvaluationOutput_EvaluationDataSourceId = &sGetEvaluationOutput_EvaluationDataSourceId
-var GetEvaluationOutput_InputDataLocationS3 = &sGetEvaluationOutput_InputDataLocationS3
-var GetEvaluationOutput_CreatedByIamUser = &sGetEvaluationOutput_CreatedByIamUser
-var GetEvaluationOutput_CreatedAt = &sGetEvaluationOutput_CreatedAt
-var GetEvaluationOutput_LastUpdatedAt = &sGetEvaluationOutput_LastUpdatedAt
-var GetEvaluationOutput_Name = &sGetEvaluationOutput_Name
-var GetEvaluationOutput_Status = &sGetEvaluationOutput_Status
-var GetEvaluationOutput_PerformanceMetrics = &sGetEvaluationOutput_PerformanceMetrics
-var GetEvaluationOutput_LogUri = &sGetEvaluationOutput_LogUri
-var GetEvaluationOutput_Message = &sGetEvaluationOutput_Message
-var GetEvaluationOutput_ComputeTime = &sGetEvaluationOutput_ComputeTime
-var GetEvaluationOutput_FinishedAt = &sGetEvaluationOutput_FinishedAt
-var GetEvaluationOutput_StartedAt = &sGetEvaluationOutput_StartedAt
-
-var GetMLModelInput = &sGetMLModelInput
-var GetMLModelInput_MLModelId = &sGetMLModelInput_MLModelId
-var GetMLModelInput_Verbose = &sGetMLModelInput_Verbose
-
-var GetMLModelOutput = &sGetMLModelOutput
-var GetMLModelOutput_MLModelId = &sGetMLModelOutput_MLModelId
-var GetMLModelOutput_TrainingDataSourceId = &sGetMLModelOutput_TrainingDataSourceId
-var GetMLModelOutput_CreatedByIamUser = &sGetMLModelOutput_CreatedByIamUser
-var GetMLModelOutput_CreatedAt = &sGetMLModelOutput_CreatedAt
-var GetMLModelOutput_LastUpdatedAt = &sGetMLModelOutput_LastUpdatedAt
-var GetMLModelOutput_Name = &sGetMLModelOutput_Name
-var GetMLModelOutput_Status = &sGetMLModelOutput_Status
-var GetMLModelOutput_SizeInBytes = &sGetMLModelOutput_SizeInBytes
-var GetMLModelOutput_EndpointInfo = &sGetMLModelOutput_EndpointInfo
-var GetMLModelOutput_TrainingParameters = &sGetMLModelOutput_TrainingParameters
-var GetMLModelOutput_InputDataLocationS3 = &sGetMLModelOutput_InputDataLocationS3
-var GetMLModelOutput_MLModelType = &sGetMLModelOutput_MLModelType
-var GetMLModelOutput_ScoreThreshold = &sGetMLModelOutput_ScoreThreshold
-var GetMLModelOutput_ScoreThresholdLastUpdatedAt = &sGetMLModelOutput_ScoreThresholdLastUpdatedAt
-var GetMLModelOutput_LogUri = &sGetMLModelOutput_LogUri
-var GetMLModelOutput_Message = &sGetMLModelOutput_Message
-var GetMLModelOutput_ComputeTime = &sGetMLModelOutput_ComputeTime
-var GetMLModelOutput_FinishedAt = &sGetMLModelOutput_FinishedAt
-var GetMLModelOutput_StartedAt = &sGetMLModelOutput_StartedAt
-var GetMLModelOutput_Recipe = &sGetMLModelOutput_Recipe
-var GetMLModelOutput_Schema = &sGetMLModelOutput_Schema
-
-var PredictInput = &sPredictInput
-var PredictInput_MLModelId = &sPredictInput_MLModelId
-var PredictInput_Record = &sPredictInput_Record
-var PredictInput_PredictEndpoint = &sPredictInput_PredictEndpoint
-
-var PredictOutput = &sPredictOutput
-var PredictOutput_Prediction = &sPredictOutput_Prediction
-
-var UpdateBatchPredictionInput = &sUpdateBatchPredictionInput
-var UpdateBatchPredictionInput_BatchPredictionId = &sUpdateBatchPredictionInput_BatchPredictionId
-var UpdateBatchPredictionInput_BatchPredictionName = &sUpdateBatchPredictionInput_BatchPredictionName
-
-var UpdateBatchPredictionOutput = &sUpdateBatchPredictionOutput
-var UpdateBatchPredictionOutput_BatchPredictionId = &sUpdateBatchPredictionOutput_BatchPredictionId
-
-var UpdateDataSourceInput = &sUpdateDataSourceInput
-var UpdateDataSourceInput_DataSourceId = &sUpdateDataSourceInput_DataSourceId
-var UpdateDataSourceInput_DataSourceName = &sUpdateDataSourceInput_DataSourceName
-
-var UpdateDataSourceOutput = &sUpdateDataSourceOutput
-var UpdateDataSourceOutput_DataSourceId = &sUpdateDataSourceOutput_DataSourceId
-
-var UpdateEvaluationInput = &sUpdateEvaluationInput
-var UpdateEvaluationInput_EvaluationId = &sUpdateEvaluationInput_EvaluationId
-var UpdateEvaluationInput_EvaluationName = &sUpdateEvaluationInput_EvaluationName
-
-var UpdateEvaluationOutput = &sUpdateEvaluationOutput
-var UpdateEvaluationOutput_EvaluationId = &sUpdateEvaluationOutput_EvaluationId
-
-var UpdateMLModelInput = &sUpdateMLModelInput
-var UpdateMLModelInput_MLModelId = &sUpdateMLModelInput_MLModelId
-var UpdateMLModelInput_MLModelName = &sUpdateMLModelInput_MLModelName
-var UpdateMLModelInput_ScoreThreshold = &sUpdateMLModelInput_ScoreThreshold
-
-var UpdateMLModelOutput = &sUpdateMLModelOutput
-var UpdateMLModelOutput_MLModelId = &sUpdateMLModelOutput_MLModelId
-
-var AmazonML_20141212 = &smithy.ServiceSchema{Schema: &s_AmazonML_20141212, Version: "2014-12-12"}
+var sJ5jq = s(&iJ5jq, nil, nil, kO, &eJ5jq)
+var sGW0M = s(&iGW0M, nil, nil, kO, &eGW0M)
+var sM3Vb = s(&iM3Vb, nil, nil, kO, &eM3Vb)
+var s4trJ = s(&i4trJ, nil, nil, kO, &e4trJ)
+var sKL70 = s(&iKL70, nil, nil, kO, &eKL70)
+var szmh4 = s(&izmh4, nil, nil, kO, &ezmh4)
+var sdEWL = s(&idEWL, nil, nil, kO, &edEWL)
+var sQdWR = s(&iQdWR, nil, nil, kO, &eQdWR)
+var sEw8e = s(&iEw8e, nil, nil, kO, &eEw8e)
+var seuwb = s(&ieuwb, nil, nil, kO, &eeuwb)
+var sqwKY = s(&iqwKY, nil, nil, kO, &eqwKY)
+var slYeY = s(&ilYeY, nil, nil, kO, &elYeY)
+var sSGaH = s(&iSGaH, nil, nil, kO, &eSGaH)
+var s2q4S = s(&i2q4S, nil, nil, kO, &e2q4S)
+var s1cqd = s(&i1cqd, nil, nil, kO, &e1cqd)
+var scJap = s(&icJap, nil, nil, kO, &ecJap)
+var s5SUK = s(&i5SUK, nil, nil, kO, &e5SUK)
+var sVECC = s(&iVECC, nil, nil, kO, &eVECC)
+var sQSk7 = s(&iQSk7, nil, nil, kO, &eQSk7)
+var skzES = s(&ikzES, nil, nil, kO, &ekzES)
+var sx9A6 = s(&ix9A6, nil, nil, kO, &ex9A6)
+var sVdWj = s(&iVdWj, nil, nil, kO, &eVdWj)
+var ssXlJ = s(&isXlJ, nil, nil, kO, &esXlJ)
+var sPQSf = s(&iPQSf, nil, nil, kO, &ePQSf)
+var scafZ = s(&icafZ, nil, nil, kO, &ecafZ)
+var s0GnD = s(&i0GnD, nil, nil, kO, &e0GnD)
+var sCBx8 = s(&iCBx8, nil, nil, kO, &eCBx8)
+var sfVcd = s(&ifVcd, nil, nil, kO, &efVcd)
+var sVyYu = s(&iVyYu, nil, &t1, kV, &eVyYu)
+var sE1p3 = s(&iE1p3, &mE1p3, nil, ke, &eE1p3)
+var serFe = f("SGD", &pUnit, nil, nil, kT, &eerFe)
+var sJWDK = s(&iJWDK, nil, nil, ks, &eJWDK)
+var sjGrw = s(&ijGrw, &mjGrw, nil, kT, &ejGrw)
+var sxaMm = f("BatchPredictionId", &iD6Hj, nil, nil, ks, &exaMm)
+var st2Ur = f("MLModelId", &iD6Hj, nil, nil, ks, &et2Ur)
+var spSD9 = f("BatchPredictionDataSourceId", &iD6Hj, nil, nil, ks, &epSD9)
+var s2Ato = f("InputDataLocationS3", &i3UjR, nil, nil, ks, &e2Ato)
+var sRtVL = f("CreatedByIamUser", &iJWDK, nil, nil, ks, &eRtVL)
+var spX8w = f("CreatedAt", &igGyX, nil, nil, kt, &epX8w)
+var s6pWT = f("LastUpdatedAt", &igGyX, nil, nil, kt, &e6pWT)
+var sjujF = f("Name", &iZYsv, nil, nil, ks, &ejujF)
+var sR582 = f("Status", &iB6xH, &mB6xH, nil, ke, &eR582)
+var sxllD = f("OutputUri", &i3UjR, nil, nil, ks, &exllD)
+var s4dAo = f("Message", &iJJJN, nil, nil, ks, &e4dAo)
+var sHbNL = f("ComputeTime", &iWydy, nil, nil, kl, &eHbNL)
+var sajRY = f("FinishedAt", &igGyX, nil, nil, kt, &eajRY)
+var swBXm = f("StartedAt", &igGyX, nil, nil, kt, &ewBXm)
+var sXuOf = f("TotalRecordCount", &iWydy, nil, nil, kl, &eXuOf)
+var sWl05 = f("InvalidRecordCount", &iWydy, nil, nil, kl, &eWl05)
+var sU6se = s(&iU6se, &mU6se, nil, ke, &eU6se)
+var sS4BI = f("CREATED_AT", &pUnit, nil, nil, kT, &eS4BI)
+var ssHRb = f("LAST_UPDATED_AT", &pUnit, nil, nil, kT, &esHRb)
+var sPVx7 = f("STATUS", &pUnit, nil, nil, kT, &ePVx7)
+var skNPe = f("NAME", &pUnit, nil, nil, kT, &ekNPe)
+var sxugc = f("IAM_USER", &pUnit, nil, nil, kT, &exugc)
+var swkQi = f("ML_MODEL_ID", &pUnit, nil, nil, kT, &ewkQi)
+var s3YYa = f("DATASOURCE_ID", &pUnit, nil, nil, kT, &e3YYa)
+var sAUa3 = f("DATA_URI", &pUnit, nil, nil, kT, &eAUa3)
+var sQCKs = s(&iQCKs, &mQCKs, nil, kL, &eQCKs)
+var seuZR = f("member", &ijGrw, &mjGrw, nil, kT, &eeuZR)
+var spJTB = s(&ipJTB, nil, nil, ks, &epJTB)
+var sh0lm = s(&ih0lm, nil, nil, kz, &eh0lm)
+var su2tS = s(&iu2tS, nil, nil, ks, &eu2tS)
+var scuah = s(&icuah, nil, nil, ks, &ecuah)
+var sVaEN = s(&iVaEN, &mVaEN, nil, kT, &eVaEN)
+var smzDi = f("DataSourceId", &iD6Hj, nil, nil, ks, &emzDi)
+var s6mdL = f("DataLocationS3", &i3UjR, nil, nil, ks, &e6mdL)
+var suWYB = f("DataRearrangement", &iu2tS, nil, nil, ks, &euWYB)
+var sUSLf = f("CreatedByIamUser", &iJWDK, nil, nil, ks, &eUSLf)
+var siwTw = f("CreatedAt", &igGyX, nil, nil, kt, &eiwTw)
+var s9h4u = f("LastUpdatedAt", &igGyX, nil, nil, kt, &e9h4u)
+var sOPDA = f("DataSizeInBytes", &iWydy, nil, nil, kl, &eOPDA)
+var s5eOL = f("NumberOfFiles", &iWydy, nil, nil, kl, &e5eOL)
+var sQHbv = f("Name", &iZYsv, nil, nil, ks, &eQHbv)
+var sLERY = f("Status", &iB6xH, &mB6xH, nil, ke, &eLERY)
+var syALE = f("Message", &iJJJN, nil, nil, ks, &eyALE)
+var s9EQY = f("RedshiftMetadata", &i6ujG, &m6ujG, nil, kT, &e9EQY)
+var sjJBn = f("RDSMetadata", &iamVp, &mamVp, nil, kT, &ejJBn)
+var sxuL2 = f("RoleARN", &ibpdh, nil, nil, ks, &exuL2)
+var sWv1I = f("ComputeStatistics", &ih0lm, nil, nil, kz, &eWv1I)
+var sCdKJ = f("ComputeTime", &iWydy, nil, nil, kl, &eCdKJ)
+var sWw1O = f("FinishedAt", &igGyX, nil, nil, kt, &eWw1O)
+var s4qAG = f("StartedAt", &igGyX, nil, nil, kt, &e4qAG)
+var skJo6 = s(&ikJo6, &mkJo6, nil, ke, &ekJo6)
+var sRT2l = f("CREATED_AT", &pUnit, nil, nil, kT, &eRT2l)
+var sYvOc = f("LAST_UPDATED_AT", &pUnit, nil, nil, kT, &eYvOc)
+var sXxLA = f("STATUS", &pUnit, nil, nil, kT, &eXxLA)
+var sG6fL = f("NAME", &pUnit, nil, nil, kT, &eG6fL)
+var sldKY = f("DATA_URI", &pUnit, nil, nil, kT, &eldKY)
+var swSk3 = f("IAM_USER", &pUnit, nil, nil, kT, &ewSk3)
+var sqqth = s(&iqqth, &mqqth, nil, kL, &eqqth)
+var sdTCI = f("member", &iVaEN, &mVaEN, nil, kT, &edTCI)
+var sgQVw = s(&igQVw, &mgQVw, nil, ke, &egQVw)
+var svi8f = f("PREDICTIVE_MODEL_TYPE", &pUnit, nil, nil, kT, &evi8f)
+var sr3aQ = f("ALGORITHM", &pUnit, nil, nil, kT, &er3aQ)
+var sv4Ws = s(&iv4Ws, &mv4Ws, nil, kM, &ev4Ws)
+var syAGQ = f("key", &igQVw, &mgQVw, nil, ke, &eyAGQ)
+var s1awZ = f("value", &ii7S0, nil, nil, ks, &e1awZ)
+var si7S0 = s(&ii7S0, nil, nil, ks, &ei7S0)
+var sOGcx = s(&iOGcx, nil, nil, ks, &eOGcx)
+var sgJGp = s(&igJGp, nil, nil, ks, &egJGp)
+var smamH = s(&imamH, nil, nil, ks, &emamH)
+var s0xXV = s(&i0xXV, &m0xXV, nil, kL, &e0xXV)
+var sRbHg = f("member", &imamH, nil, nil, ks, &eRbHg)
+var shRVe = s(&ihRVe, nil, nil, ks, &ehRVe)
+var sAM93 = s(&iAM93, nil, nil, ks, &eAM93)
+var sD6Hj = s(&iD6Hj, nil, nil, ks, &eD6Hj)
+var sZYsv = s(&iZYsv, nil, nil, ks, &eZYsv)
+var sB6xH = s(&iB6xH, &mB6xH, nil, ke, &eB6xH)
+var s9FJp = f("PENDING", &pUnit, nil, nil, kT, &e9FJp)
+var sa8Hb = f("INPROGRESS", &pUnit, nil, nil, kT, &ea8Hb)
+var sTZrd = f("FAILED", &pUnit, nil, nil, kT, &eTZrd)
+var sPwYW = f("COMPLETED", &pUnit, nil, nil, kT, &ePwYW)
+var s8yVI = f("DELETED", &pUnit, nil, nil, kT, &e8yVI)
+var sgGyX = s(&igGyX, nil, nil, kt, &egGyX)
+var sw8IN = s(&iw8IN, nil, nil, ki, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sYncB = s(&iYncB, &mYncB, nil, kT, &eYncB)
+var sHEkK = f("EvaluationId", &iD6Hj, nil, nil, ks, &eHEkK)
+var s5ocV = f("MLModelId", &iD6Hj, nil, nil, ks, &e5ocV)
+var sgfDg = f("EvaluationDataSourceId", &iD6Hj, nil, nil, ks, &egfDg)
+var s0G4I = f("InputDataLocationS3", &i3UjR, nil, nil, ks, &e0G4I)
+var syyJ6 = f("CreatedByIamUser", &iJWDK, nil, nil, ks, &eyyJ6)
+var s9DwP = f("CreatedAt", &igGyX, nil, nil, kt, &e9DwP)
+var sbFGq = f("LastUpdatedAt", &igGyX, nil, nil, kt, &ebFGq)
+var sleDZ = f("Name", &iZYsv, nil, nil, ks, &eleDZ)
+var sk06o = f("Status", &iB6xH, &mB6xH, nil, ke, &ek06o)
+var s9kSC = f("PerformanceMetrics", &ikMhj, &mkMhj, nil, kT, &e9kSC)
+var sp5wX = f("Message", &iJJJN, nil, nil, ks, &ep5wX)
+var sU3fm = f("ComputeTime", &iWydy, nil, nil, kl, &eU3fm)
+var si9A4 = f("FinishedAt", &igGyX, nil, nil, kt, &ei9A4)
+var s1Vci = f("StartedAt", &igGyX, nil, nil, kt, &e1Vci)
+var sx1A0 = s(&ix1A0, &mx1A0, nil, ke, &ex1A0)
+var sMrax = f("CREATED_AT", &pUnit, nil, nil, kT, &eMrax)
+var sSvNP = f("LAST_UPDATED_AT", &pUnit, nil, nil, kT, &eSvNP)
+var sYiUk = f("STATUS", &pUnit, nil, nil, kT, &eYiUk)
+var s1g9j = f("NAME", &pUnit, nil, nil, kT, &e1g9j)
+var s1y2G = f("IAM_USER", &pUnit, nil, nil, kT, &e1y2G)
+var s3e4c = f("ML_MODEL_ID", &pUnit, nil, nil, kT, &e3e4c)
+var sAx6G = f("DATASOURCE_ID", &pUnit, nil, nil, kT, &eAx6G)
+var saBDg = f("DATA_URI", &pUnit, nil, nil, kT, &eaBDg)
+var syWio = s(&iyWio, &myWio, nil, kL, &eyWio)
+var sHsj9 = f("member", &iYncB, &mYncB, nil, kT, &eHsj9)
+var szIiJ = s(&izIiJ, nil, nil, kf, &ezIiJ)
+var s8CHn = s(&i8CHn, &m8CHn, &t2, kT, &e8CHn)
+var sXQ8v = f("message", &iuPT3, nil, nil, ks, &eXQ8v)
+var ssVCf = f("code", &iw8IN, nil, nil, ki, &esVCf)
+var sIuT7 = s(&iIuT7, nil, nil, ki, &eIuT7)
+var sw1MU = s(&iw1MU, &mw1MU, &t3, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, nil, ks, &eFXmQ)
+var sNmyZ = f("code", &iw8IN, nil, nil, ki, &eNmyZ)
+var sHciu = s(&iHciu, &mHciu, &t2, kT, &eHciu)
+var stWCw = f("message", &iuPT3, nil, nil, ks, &etWCw)
+var s1aRR = f("code", &iw8IN, nil, nil, ki, &e1aRR)
+var seSpK = s(&ieSpK, &meSpK, &t4, kT, &eeSpK)
+var s7fxX = f("message", &iuPT3, nil, nil, ks, &e7fxX)
+var sWKnc = s(&iWKnc, nil, nil, ks, &eWKnc)
+var seC8n = s(&ieC8n, &meC8n, &t5, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var sn1FP = f("code", &iw8IN, nil, nil, ki, &en1FP)
+var sWydy = s(&iWydy, nil, nil, kl, &eWydy)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var srZZ5 = s(&irZZ5, &mrZZ5, nil, kT, &erZZ5)
+var sSrMM = f("MLModelId", &iD6Hj, nil, nil, ks, &eSrMM)
+var sEdBn = f("TrainingDataSourceId", &iD6Hj, nil, nil, ks, &eEdBn)
+var sIOHS = f("CreatedByIamUser", &iJWDK, nil, nil, ks, &eIOHS)
+var sk9Vd = f("CreatedAt", &igGyX, nil, nil, kt, &ek9Vd)
+var s6IC8 = f("LastUpdatedAt", &igGyX, nil, nil, kt, &e6IC8)
+var spxGv = f("Name", &iYwZj, nil, nil, ks, &epxGv)
+var sqByY = f("Status", &iB6xH, &mB6xH, nil, ke, &eqByY)
+var s25fB = f("SizeInBytes", &iWydy, nil, nil, kl, &e25fB)
+var szRQS = f("EndpointInfo", &iedqm, &medqm, nil, kT, &ezRQS)
+var sV7pg = f("TrainingParameters", &iQHbw, &mQHbw, nil, kM, &eV7pg)
+var seqdX = f("InputDataLocationS3", &i3UjR, nil, nil, ks, &eeqdX)
+var sBgf2 = f("Algorithm", &iE1p3, &mE1p3, nil, ke, &eBgf2)
+var sAhsy = f("MLModelType", &isj35, &msj35, nil, ke, &eAhsy)
+var syrQG = f("ScoreThreshold", &iFyla, nil, nil, kf, &eyrQG)
+var stD0L = f("ScoreThresholdLastUpdatedAt", &igGyX, nil, nil, kt, &etD0L)
+var snVOZ = f("Message", &iJJJN, nil, nil, ks, &enVOZ)
+var s0TI1 = f("ComputeTime", &iWydy, nil, nil, kl, &e0TI1)
+var suRUP = f("FinishedAt", &igGyX, nil, nil, kt, &euRUP)
+var sDnOw = f("StartedAt", &igGyX, nil, nil, kt, &eDnOw)
+var sNDv5 = s(&iNDv5, &mNDv5, nil, ke, &eNDv5)
+var sD5dZ = f("CREATED_AT", &pUnit, nil, nil, kT, &eD5dZ)
+var swgW9 = f("LAST_UPDATED_AT", &pUnit, nil, nil, kT, &ewgW9)
+var sEeG5 = f("STATUS", &pUnit, nil, nil, kT, &eEeG5)
+var sl0Iy = f("NAME", &pUnit, nil, nil, kT, &el0Iy)
+var spD9j = f("IAM_USER", &pUnit, nil, nil, kT, &epD9j)
+var sYpAn = f("TRAINING_DATASOURCE_ID", &pUnit, nil, nil, kT, &eYpAn)
+var sCGbS = f("REAL_TIME_ENDPOINT_STATUS", &pUnit, nil, nil, kT, &eCGbS)
+var sIOZH = f("ML_MODEL_TYPE", &pUnit, nil, nil, kT, &eIOZH)
+var s23fW = f("ALGORITHM", &pUnit, nil, nil, kT, &e23fW)
+var sS3eF = f("TRAINING_DATA_URI", &pUnit, nil, nil, kT, &eS3eF)
+var sYwZj = s(&iYwZj, nil, nil, ks, &eYwZj)
+var sopYz = s(&iopYz, &mopYz, nil, kL, &eopYz)
+var sYCSa = f("member", &irZZ5, &mrZZ5, nil, kT, &eYCSa)
+var ssj35 = s(&isj35, &msj35, nil, ke, &esj35)
+var sCbEV = f("REGRESSION", &pUnit, nil, nil, kT, &eCbEV)
+var sCGCS = f("BINARY", &pUnit, nil, nil, kT, &eCGCS)
+var shEKf = f("MULTICLASS", &pUnit, nil, nil, kT, &ehEKf)
+var sfXPS = s(&ifXPS, nil, nil, ki, &efXPS)
+var skMhj = s(&ikMhj, &mkMhj, nil, kT, &ekMhj)
+var sOp1t = f("Properties", &iDdmj, &mDdmj, nil, kM, &eOp1t)
+var sDdmj = s(&iDdmj, &mDdmj, nil, kM, &eDdmj)
+var sHMQ2 = f("key", &i6UfU, nil, nil, ks, &eHMQ2)
+var shJ7q = f("value", &ieAxD, nil, nil, ks, &ehJ7q)
+var s6UfU = s(&i6UfU, nil, nil, ks, &e6UfU)
+var seAxD = s(&ieAxD, nil, nil, ks, &eeAxD)
+var sBu0o = s(&iBu0o, &mBu0o, nil, kT, &eBu0o)
+var sE0PQ = f("predictedLabel", &iWKnc, nil, nil, ks, &eE0PQ)
+var sz7K4 = f("predictedValue", &izIiJ, nil, nil, kf, &ez7K4)
+var sDoxQ = f("predictedScores", &iQmnl, &mQmnl, nil, kM, &eDoxQ)
+var sjG08 = f("details", &iv4Ws, &mv4Ws, nil, kM, &ejG08)
+var sDT6N = s(&iDT6N, &mDT6N, &t2, kT, &eDT6N)
+var sMU1J = f("message", &iuPT3, nil, nil, ks, &eMU1J)
+var s892c = s(&i892c, nil, nil, ks, &e892c)
+var stU3u = s(&itU3u, &mtU3u, nil, kT, &etU3u)
+var smQgC = f("InstanceIdentifier", &iG5eW, nil, nil, ks, &emQgC)
+var sPqTQ = f("DatabaseName", &iL3dO, nil, nil, ks, &ePqTQ)
+var sW4gm = s(&iW4gm, &mW4gm, nil, kT, &eW4gm)
+var sJGLl = f("Username", &isibV, nil, nil, ks, &eJGLl)
+var sjZzl = f("Password", &i4jK8, nil, &t6, ks, &ejZzl)
+var sL3dO = s(&iL3dO, nil, nil, ks, &eL3dO)
+var s4jK8 = s(&i4jK8, nil, &t7, ks, &e4jK8)
+var ssibV = s(&isibV, nil, nil, ks, &esibV)
+var sOgCo = s(&iOgCo, &mOgCo, nil, kT, &eOgCo)
+var sdBs5 = f("DatabaseInformation", &itU3u, &mtU3u, nil, kT, &edBs5)
+var szpzR = f("SelectSqlQuery", &iYDbT, nil, nil, ks, &ezpzR)
+var sZxfu = f("DatabaseCredentials", &iW4gm, &mW4gm, nil, kT, &eZxfu)
+var sZh05 = f("S3StagingLocation", &i3UjR, nil, nil, ks, &eZh05)
+var sH0sZ = f("DataRearrangement", &iu2tS, nil, nil, ks, &eH0sZ)
+var s8ND2 = f("DataSchema", &icuah, nil, nil, ks, &e8ND2)
+var sJv6E = f("DataSchemaUri", &i3UjR, nil, nil, ks, &eJv6E)
+var sh41E = f("ResourceRole", &igJGp, nil, nil, ks, &eh41E)
+var sbymJ = f("ServiceRole", &ihRVe, nil, nil, ks, &ebymJ)
+var sPvYq = f("SubnetId", &iAM93, nil, nil, ks, &ePvYq)
+var sNkMF = f("SecurityGroupIds", &i0xXV, &m0xXV, nil, kL, &eNkMF)
+var sG5eW = s(&iG5eW, nil, nil, ks, &eG5eW)
+var samVp = s(&iamVp, &mamVp, nil, kT, &eamVp)
+var syYU5 = f("Database", &itU3u, &mtU3u, nil, kT, &eyYU5)
+var st9M8 = f("DatabaseUserName", &isibV, nil, nil, ks, &et9M8)
+var sydEx = f("SelectSqlQuery", &iYDbT, nil, nil, ks, &eydEx)
+var sQ3lW = f("ResourceRole", &igJGp, nil, nil, ks, &eQ3lW)
+var soHW8 = f("ServiceRole", &ihRVe, nil, nil, ks, &eoHW8)
+var sMx5H = f("DataPipelineId", &iOGcx, nil, nil, ks, &eMx5H)
+var sYDbT = s(&iYDbT, nil, nil, ks, &eYDbT)
+var sedqm = s(&iedqm, &medqm, nil, kT, &eedqm)
+var sLD21 = f("PeakRequestsPerSecond", &iIuT7, nil, nil, ki, &eLD21)
+var sZbAB = f("CreatedAt", &igGyX, nil, nil, kt, &eZbAB)
+var srRgA = f("EndpointUrl", &iO2nK, nil, nil, ks, &erRgA)
+var s4VQT = f("EndpointStatus", &iirCz, &mirCz, nil, ke, &e4VQT)
+var sirCz = s(&iirCz, &mirCz, nil, ke, &eirCz)
+var stCFS = f("NONE", &pUnit, nil, nil, kT, &etCFS)
+var s1OOQ = f("READY", &pUnit, nil, nil, kT, &e1OOQ)
+var shvdp = f("UPDATING", &pUnit, nil, nil, kT, &ehvdp)
+var sGqwp = f("FAILED", &pUnit, nil, nil, kT, &eGqwp)
+var sTHJj = s(&iTHJj, nil, nil, ks, &eTHJj)
+var szqPX = s(&izqPX, &mzqPX, nil, kM, &ezqPX)
+var set3C = f("key", &i4Kje, nil, nil, ks, &eet3C)
+var sJXmF = f("value", &iFQxC, nil, nil, ks, &eJXmF)
+var sT4nA = s(&iT4nA, nil, nil, ks, &eT4nA)
+var sCNG5 = s(&iCNG5, &mCNG5, nil, kT, &eCNG5)
+var sQ9sl = f("DatabaseName", &i2BDx, nil, nil, ks, &eQ9sl)
+var s0ad0 = f("ClusterIdentifier", &iT4nA, nil, nil, ks, &e0ad0)
+var shwnv = s(&ihwnv, &mhwnv, nil, kT, &ehwnv)
+var sAsuP = f("Username", &ifCzA, nil, nil, ks, &eAsuP)
+var sjsUS = f("Password", &ip15t, nil, &t6, ks, &ejsUS)
+var s2BDx = s(&i2BDx, nil, nil, ks, &e2BDx)
+var sp15t = s(&ip15t, nil, &t7, ks, &ep15t)
+var sfCzA = s(&ifCzA, nil, nil, ks, &efCzA)
+var sgYEo = s(&igYEo, &mgYEo, nil, kT, &egYEo)
+var shjYu = f("DatabaseInformation", &iCNG5, &mCNG5, nil, kT, &ehjYu)
+var sbRTC = f("SelectSqlQuery", &ic09n, nil, nil, ks, &ebRTC)
+var sKkIR = f("DatabaseCredentials", &ihwnv, &mhwnv, nil, kT, &eKkIR)
+var s6kVg = f("S3StagingLocation", &i3UjR, nil, nil, ks, &e6kVg)
+var sCxUt = f("DataRearrangement", &iu2tS, nil, nil, ks, &eCxUt)
+var sMt0d = f("DataSchema", &icuah, nil, nil, ks, &eMt0d)
+var sdhey = f("DataSchemaUri", &i3UjR, nil, nil, ks, &edhey)
+var s6ujG = s(&i6ujG, &m6ujG, nil, kT, &e6ujG)
+var slsmd = f("RedshiftDatabase", &iCNG5, &mCNG5, nil, kT, &elsmd)
+var sZMjh = f("DatabaseUserName", &ifCzA, nil, nil, ks, &eZMjh)
+var sARBk = f("SelectSqlQuery", &ic09n, nil, nil, ks, &eARBk)
+var sc09n = s(&ic09n, nil, nil, ks, &ec09n)
+var svunP = s(&ivunP, &mvunP, &t8, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var supZF = f("code", &iw8IN, nil, nil, ki, &eupZF)
+var sbpdh = s(&ibpdh, nil, nil, ks, &ebpdh)
+var srTUz = s(&irTUz, &mrTUz, nil, kT, &erTUz)
+var siKgY = f("DataLocationS3", &i3UjR, nil, nil, ks, &eiKgY)
+var s5tow = f("DataRearrangement", &iu2tS, nil, nil, ks, &e5tow)
+var sxQGO = f("DataSchema", &icuah, nil, nil, ks, &exQGO)
+var sZOlX = f("DataSchemaLocationS3", &i3UjR, nil, nil, ks, &eZOlX)
+var s3UjR = s(&i3UjR, nil, nil, ks, &e3UjR)
+var sFyla = s(&iFyla, nil, nil, kf, &eFyla)
+var sPJ8m = s(&iPJ8m, nil, nil, kf, &ePJ8m)
+var sQmnl = s(&iQmnl, &mQmnl, nil, kM, &eQmnl)
+var sVMYJ = f("key", &iWKnc, nil, nil, ks, &eVMYJ)
+var sIhCG = f("value", &iPJ8m, nil, nil, kf, &eIhCG)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var sP1y3 = f("ASC", &pUnit, nil, nil, kT, &eP1y3)
+var s119v = f("DSC", &pUnit, nil, nil, kT, &e119v)
+var sJAOs = s(&iJAOs, nil, nil, ks, &eJAOs)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var s5n1w = s(&i5n1w, &m5n1w, nil, ke, &e5n1w)
+var sSRW7 = f("BATCH_PREDICTION", &pUnit, nil, nil, kT, &eSRW7)
+var sgynO = f("DATASOURCE", &pUnit, nil, nil, kT, &egynO)
+var sssFL = f("EVALUATION", &pUnit, nil, nil, kT, &essFL)
+var sO4pv = f("ML_MODEL", &pUnit, nil, nil, kT, &eO4pv)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var sb1kt = s(&ib1kt, &mb1kt, &t4, kT, &eb1kt)
+var shE7b = f("message", &iuPT3, nil, nil, ks, &ehE7b)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sQHbw = s(&iQHbw, &mQHbw, nil, kM, &eQHbw)
+var sOfTE = f("key", &iJAOs, nil, nil, ks, &eOfTE)
+var sxy5s = f("value", &iJAOs, nil, nil, ks, &exy5s)
+var s4Kje = s(&i4Kje, nil, nil, ks, &e4Kje)
+var sFQxC = s(&iFQxC, nil, nil, ks, &eFQxC)
+var sYTCr = s(&iYTCr, nil, nil, kz, &eYTCr)
+var sO2nK = s(&iO2nK, nil, nil, ks, &eO2nK)
+var soJaL = s(&ioJaL, &moJaL, nil, kT, &eoJaL)
+var sy8kr = f("Tags", &ivT8A, &mvT8A, nil, kL, &ey8kr)
+var sUZ1R = f("ResourceId", &iD6Hj, nil, nil, ks, &eUZ1R)
+var sLKkv = f("ResourceType", &i5n1w, &m5n1w, nil, ke, &eLKkv)
+var sH4Ro = s(&iH4Ro, &mH4Ro, nil, kT, &eH4Ro)
+var sFF4A = f("ResourceId", &iD6Hj, nil, nil, ks, &eFF4A)
+var sQpz3 = f("ResourceType", &i5n1w, &m5n1w, nil, ke, &eQpz3)
+var s0NEy = s(&i0NEy, &m0NEy, nil, kT, &e0NEy)
+var sKqWJ = f("BatchPredictionId", &iD6Hj, nil, nil, ks, &eKqWJ)
+var sPK8k = f("BatchPredictionName", &iZYsv, nil, nil, ks, &ePK8k)
+var sIkn2 = f("MLModelId", &iD6Hj, nil, nil, ks, &eIkn2)
+var sshXb = f("BatchPredictionDataSourceId", &iD6Hj, nil, nil, ks, &eshXb)
+var sLpgH = f("OutputUri", &i3UjR, nil, nil, ks, &eLpgH)
+var skxgm = s(&ikxgm, &mkxgm, nil, kT, &ekxgm)
+var sCSN0 = f("BatchPredictionId", &iD6Hj, nil, nil, ks, &eCSN0)
+var stpaC = s(&itpaC, &mtpaC, nil, kT, &etpaC)
+var sJaho = f("DataSourceId", &iD6Hj, nil, nil, ks, &eJaho)
+var sxAUK = f("DataSourceName", &iZYsv, nil, nil, ks, &exAUK)
+var sBIp7 = f("RDSData", &iOgCo, &mOgCo, nil, kT, &eBIp7)
+var s6vzf = f("RoleARN", &ibpdh, nil, nil, ks, &e6vzf)
+var soHln = f("ComputeStatistics", &ih0lm, nil, nil, kz, &eoHln)
+var sIS4T = s(&iIS4T, &mIS4T, nil, kT, &eIS4T)
+var sId75 = f("DataSourceId", &iD6Hj, nil, nil, ks, &eId75)
+var sX5ai = s(&iX5ai, &mX5ai, nil, kT, &eX5ai)
+var s3FBE = f("DataSourceId", &iD6Hj, nil, nil, ks, &e3FBE)
+var sSKCi = f("DataSourceName", &iZYsv, nil, nil, ks, &eSKCi)
+var sCdfP = f("DataSpec", &igYEo, &mgYEo, nil, kT, &eCdfP)
+var soAJP = f("RoleARN", &ibpdh, nil, nil, ks, &eoAJP)
+var sRZrC = f("ComputeStatistics", &ih0lm, nil, nil, kz, &eRZrC)
+var s4nx9 = s(&i4nx9, &m4nx9, nil, kT, &e4nx9)
+var syBMN = f("DataSourceId", &iD6Hj, nil, nil, ks, &eyBMN)
+var shacN = s(&ihacN, &mhacN, nil, kT, &ehacN)
+var syMpf = f("DataSourceId", &iD6Hj, nil, nil, ks, &eyMpf)
+var scA2m = f("DataSourceName", &iZYsv, nil, nil, ks, &ecA2m)
+var sOKvS = f("DataSpec", &irTUz, &mrTUz, nil, kT, &eOKvS)
+var sdYg9 = f("ComputeStatistics", &ih0lm, nil, nil, kz, &edYg9)
+var soT7R = s(&ioT7R, &moT7R, nil, kT, &eoT7R)
+var sdsEg = f("DataSourceId", &iD6Hj, nil, nil, ks, &edsEg)
+var sNlxW = s(&iNlxW, &mNlxW, nil, kT, &eNlxW)
+var sj2IP = f("EvaluationId", &iD6Hj, nil, nil, ks, &ej2IP)
+var sl2Js = f("EvaluationName", &iZYsv, nil, nil, ks, &el2Js)
+var szObI = f("MLModelId", &iD6Hj, nil, nil, ks, &ezObI)
+var seynT = f("EvaluationDataSourceId", &iD6Hj, nil, nil, ks, &eeynT)
+var sNXMG = s(&iNXMG, &mNXMG, nil, kT, &eNXMG)
+var so3vq = f("EvaluationId", &iD6Hj, nil, nil, ks, &eo3vq)
+var sXhvU = s(&iXhvU, &mXhvU, nil, kT, &eXhvU)
+var swVBV = f("MLModelId", &iD6Hj, nil, nil, ks, &ewVBV)
+var sD4a2 = f("MLModelName", &iZYsv, nil, nil, ks, &eD4a2)
+var sLgrA = f("MLModelType", &isj35, &msj35, nil, ke, &eLgrA)
+var suN0J = f("Parameters", &iQHbw, &mQHbw, nil, kM, &euN0J)
+var sLVAR = f("TrainingDataSourceId", &iD6Hj, nil, nil, ks, &eLVAR)
+var seAIN = f("Recipe", &iTHJj, nil, nil, ks, &eeAIN)
+var sR217 = f("RecipeUri", &i3UjR, nil, nil, ks, &eR217)
+var sMjGG = s(&iMjGG, &mMjGG, nil, kT, &eMjGG)
+var ssor8 = f("MLModelId", &iD6Hj, nil, nil, ks, &esor8)
+var sLURf = s(&iLURf, &mLURf, nil, kT, &eLURf)
+var ssK2J = f("MLModelId", &iD6Hj, nil, nil, ks, &esK2J)
+var sfFWB = s(&ifFWB, &mfFWB, nil, kT, &efFWB)
+var sZC8G = f("MLModelId", &iD6Hj, nil, nil, ks, &eZC8G)
+var sXCSk = f("RealtimeEndpointInfo", &iedqm, &medqm, nil, kT, &eXCSk)
+var sgyPo = s(&igyPo, &mgyPo, nil, kT, &egyPo)
+var s94bo = f("BatchPredictionId", &iD6Hj, nil, nil, ks, &e94bo)
+var sY8gW = s(&iY8gW, &mY8gW, nil, kT, &eY8gW)
+var s71sb = f("BatchPredictionId", &iD6Hj, nil, nil, ks, &e71sb)
+var s3LTy = s(&i3LTy, &m3LTy, nil, kT, &e3LTy)
+var sMd5W = f("DataSourceId", &iD6Hj, nil, nil, ks, &eMd5W)
+var sTTdd = s(&iTTdd, &mTTdd, nil, kT, &eTTdd)
+var sxHwe = f("DataSourceId", &iD6Hj, nil, nil, ks, &exHwe)
+var sejk9 = s(&iejk9, &mejk9, nil, kT, &eejk9)
+var s1U4x = f("EvaluationId", &iD6Hj, nil, nil, ks, &e1U4x)
+var sUuX5 = s(&iUuX5, &mUuX5, nil, kT, &eUuX5)
+var sWvAy = f("EvaluationId", &iD6Hj, nil, nil, ks, &eWvAy)
+var scP0y = s(&icP0y, &mcP0y, nil, kT, &ecP0y)
+var sge8o = f("MLModelId", &iD6Hj, nil, nil, ks, &ege8o)
+var sppaQ = s(&ippaQ, &mppaQ, nil, kT, &eppaQ)
+var suNPZ = f("MLModelId", &iD6Hj, nil, nil, ks, &euNPZ)
+var szKI3 = s(&izKI3, &mzKI3, nil, kT, &ezKI3)
+var sKDnt = f("MLModelId", &iD6Hj, nil, nil, ks, &eKDnt)
+var sx6FG = s(&ix6FG, &mx6FG, nil, kT, &ex6FG)
+var s3tnd = f("MLModelId", &iD6Hj, nil, nil, ks, &e3tnd)
+var sfNXT = f("RealtimeEndpointInfo", &iedqm, &medqm, nil, kT, &efNXT)
+var sPUhz = s(&iPUhz, &mPUhz, nil, kT, &ePUhz)
+var s6uZr = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &e6uZr)
+var swRL7 = f("ResourceId", &iD6Hj, nil, nil, ks, &ewRL7)
+var s9kjL = f("ResourceType", &i5n1w, &m5n1w, nil, ke, &e9kjL)
+var s0AOF = s(&i0AOF, &m0AOF, nil, kT, &e0AOF)
+var sBJAo = f("ResourceId", &iD6Hj, nil, nil, ks, &eBJAo)
+var stJEK = f("ResourceType", &i5n1w, &m5n1w, nil, ke, &etJEK)
+var sbQ3z = s(&ibQ3z, &mbQ3z, nil, kT, &ebQ3z)
+var sHgx5 = f("FilterVariable", &iU6se, &mU6se, nil, ke, &eHgx5)
+var seh4b = f("EQ", &ipJTB, nil, nil, ks, &eeh4b)
+var stDoj = f("GT", &ipJTB, nil, nil, ks, &etDoj)
+var sQOlq = f("LT", &ipJTB, nil, nil, ks, &eQOlq)
+var sDrPc = f("GE", &ipJTB, nil, nil, ks, &eDrPc)
+var sk9OB = f("LE", &ipJTB, nil, nil, ks, &ek9OB)
+var skdgE = f("NE", &ipJTB, nil, nil, ks, &ekdgE)
+var sd7iJ = f("Prefix", &ipJTB, nil, nil, ks, &ed7iJ)
+var scG9D = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &ecG9D)
+var sqmz4 = f("NextToken", &iJAOs, nil, nil, ks, &eqmz4)
+var sCUcm = f("Limit", &ifXPS, nil, nil, ki, &eCUcm)
+var sZqMb = s(&iZqMb, &mZqMb, nil, kT, &eZqMb)
+var sMvPS = f("Results", &iQCKs, &mQCKs, nil, kL, &eMvPS)
+var sQHS9 = f("NextToken", &iJAOs, nil, nil, ks, &eQHS9)
+var sz0gY = s(&iz0gY, &mz0gY, nil, kT, &ez0gY)
+var saPFY = f("FilterVariable", &ikJo6, &mkJo6, nil, ke, &eaPFY)
+var sIyPv = f("EQ", &ipJTB, nil, nil, ks, &eIyPv)
+var sr0KV = f("GT", &ipJTB, nil, nil, ks, &er0KV)
+var s7dii = f("LT", &ipJTB, nil, nil, ks, &e7dii)
+var spSdP = f("GE", &ipJTB, nil, nil, ks, &epSdP)
+var smKn8 = f("LE", &ipJTB, nil, nil, ks, &emKn8)
+var syqqK = f("NE", &ipJTB, nil, nil, ks, &eyqqK)
+var suu85 = f("Prefix", &ipJTB, nil, nil, ks, &euu85)
+var saE07 = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &eaE07)
+var sDG3w = f("NextToken", &iJAOs, nil, nil, ks, &eDG3w)
+var seUo7 = f("Limit", &ifXPS, nil, nil, ki, &eeUo7)
+var sC6Qf = s(&iC6Qf, &mC6Qf, nil, kT, &eC6Qf)
+var sY4XQ = f("Results", &iqqth, &mqqth, nil, kL, &eY4XQ)
+var sMVko = f("NextToken", &iJAOs, nil, nil, ks, &eMVko)
+var smhgs = s(&imhgs, &mmhgs, nil, kT, &emhgs)
+var sBPBF = f("FilterVariable", &ix1A0, &mx1A0, nil, ke, &eBPBF)
+var sQkiB = f("EQ", &ipJTB, nil, nil, ks, &eQkiB)
+var s5rM5 = f("GT", &ipJTB, nil, nil, ks, &e5rM5)
+var shTq9 = f("LT", &ipJTB, nil, nil, ks, &ehTq9)
+var syJB4 = f("GE", &ipJTB, nil, nil, ks, &eyJB4)
+var s7l92 = f("LE", &ipJTB, nil, nil, ks, &e7l92)
+var s83Wi = f("NE", &ipJTB, nil, nil, ks, &e83Wi)
+var sa4BZ = f("Prefix", &ipJTB, nil, nil, ks, &ea4BZ)
+var sSS2x = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &eSS2x)
+var s9XmD = f("NextToken", &iJAOs, nil, nil, ks, &e9XmD)
+var sYxqB = f("Limit", &ifXPS, nil, nil, ki, &eYxqB)
+var sQFEV = s(&iQFEV, &mQFEV, nil, kT, &eQFEV)
+var sYYyh = f("Results", &iyWio, &myWio, nil, kL, &eYYyh)
+var s1w07 = f("NextToken", &iJAOs, nil, nil, ks, &e1w07)
+var sGwQS = s(&iGwQS, &mGwQS, nil, kT, &eGwQS)
+var sGdQL = f("FilterVariable", &iNDv5, &mNDv5, nil, ke, &eGdQL)
+var sfH2b = f("EQ", &ipJTB, nil, nil, ks, &efH2b)
+var skNFQ = f("GT", &ipJTB, nil, nil, ks, &ekNFQ)
+var sVF0R = f("LT", &ipJTB, nil, nil, ks, &eVF0R)
+var smtqX = f("GE", &ipJTB, nil, nil, ks, &emtqX)
+var sqteY = f("LE", &ipJTB, nil, nil, ks, &eqteY)
+var s35cA = f("NE", &ipJTB, nil, nil, ks, &e35cA)
+var sNdRD = f("Prefix", &ipJTB, nil, nil, ks, &eNdRD)
+var s0kkD = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &e0kkD)
+var sqJ2j = f("NextToken", &iJAOs, nil, nil, ks, &eqJ2j)
+var spiX3 = f("Limit", &ifXPS, nil, nil, ki, &epiX3)
+var sOTEo = s(&iOTEo, &mOTEo, nil, kT, &eOTEo)
+var sk0t1 = f("Results", &iopYz, &mopYz, nil, kL, &ek0t1)
+var shqMR = f("NextToken", &iJAOs, nil, nil, ks, &ehqMR)
+var sy39U = s(&iy39U, &my39U, nil, kT, &ey39U)
+var sLG94 = f("ResourceId", &iD6Hj, nil, nil, ks, &eLG94)
+var shbQY = f("ResourceType", &i5n1w, &m5n1w, nil, ke, &ehbQY)
+var s251Y = s(&i251Y, &m251Y, nil, kT, &e251Y)
+var sMO9M = f("ResourceId", &iD6Hj, nil, nil, ks, &eMO9M)
+var s0OpQ = f("ResourceType", &i5n1w, &m5n1w, nil, ke, &e0OpQ)
+var s3LZZ = f("Tags", &ivT8A, &mvT8A, nil, kL, &e3LZZ)
+var sc0X3 = s(&ic0X3, &mc0X3, nil, kT, &ec0X3)
+var s7Zrm = f("BatchPredictionId", &iD6Hj, nil, nil, ks, &e7Zrm)
+var sAApK = s(&iAApK, &mAApK, nil, kT, &eAApK)
+var sOKG7 = f("BatchPredictionId", &iD6Hj, nil, nil, ks, &eOKG7)
+var ssMDR = f("MLModelId", &iD6Hj, nil, nil, ks, &esMDR)
+var s9cMw = f("BatchPredictionDataSourceId", &iD6Hj, nil, nil, ks, &e9cMw)
+var s2X6L = f("InputDataLocationS3", &i3UjR, nil, nil, ks, &e2X6L)
+var sWHMx = f("CreatedByIamUser", &iJWDK, nil, nil, ks, &eWHMx)
+var so9MY = f("CreatedAt", &igGyX, nil, nil, kt, &eo9MY)
+var sEIU5 = f("LastUpdatedAt", &igGyX, nil, nil, kt, &eEIU5)
+var sEk97 = f("Name", &iZYsv, nil, nil, ks, &eEk97)
+var sWe66 = f("Status", &iB6xH, &mB6xH, nil, ke, &eWe66)
+var sOKcV = f("OutputUri", &i3UjR, nil, nil, ks, &eOKcV)
+var sj9M3 = f("LogUri", &i892c, nil, nil, ks, &ej9M3)
+var swgLL = f("Message", &iJJJN, nil, nil, ks, &ewgLL)
+var sAiRN = f("ComputeTime", &iWydy, nil, nil, kl, &eAiRN)
+var sHgsr = f("FinishedAt", &igGyX, nil, nil, kt, &eHgsr)
+var s8DSg = f("StartedAt", &igGyX, nil, nil, kt, &e8DSg)
+var soP46 = f("TotalRecordCount", &iWydy, nil, nil, kl, &eoP46)
+var skl5R = f("InvalidRecordCount", &iWydy, nil, nil, kl, &ekl5R)
+var s7HXE = s(&i7HXE, &m7HXE, nil, kT, &e7HXE)
+var s78s3 = f("DataSourceId", &iD6Hj, nil, nil, ks, &e78s3)
+var sncBd = f("Verbose", &iYTCr, nil, nil, kz, &encBd)
+var sFlew = s(&iFlew, &mFlew, nil, kT, &eFlew)
+var sPKQn = f("DataSourceId", &iD6Hj, nil, nil, ks, &ePKQn)
+var s4tme = f("DataLocationS3", &i3UjR, nil, nil, ks, &e4tme)
+var s177L = f("DataRearrangement", &iu2tS, nil, nil, ks, &e177L)
+var ssLlV = f("CreatedByIamUser", &iJWDK, nil, nil, ks, &esLlV)
+var sro0P = f("CreatedAt", &igGyX, nil, nil, kt, &ero0P)
+var sJC34 = f("LastUpdatedAt", &igGyX, nil, nil, kt, &eJC34)
+var sLW4S = f("DataSizeInBytes", &iWydy, nil, nil, kl, &eLW4S)
+var sINai = f("NumberOfFiles", &iWydy, nil, nil, kl, &eINai)
+var sVm3q = f("Name", &iZYsv, nil, nil, ks, &eVm3q)
+var sAoHN = f("Status", &iB6xH, &mB6xH, nil, ke, &eAoHN)
+var stgWC = f("LogUri", &i892c, nil, nil, ks, &etgWC)
+var sQvHB = f("Message", &iJJJN, nil, nil, ks, &eQvHB)
+var sj6xJ = f("RedshiftMetadata", &i6ujG, &m6ujG, nil, kT, &ej6xJ)
+var swv6q = f("RDSMetadata", &iamVp, &mamVp, nil, kT, &ewv6q)
+var sZxru = f("RoleARN", &ibpdh, nil, nil, ks, &eZxru)
+var s6zyh = f("ComputeStatistics", &ih0lm, nil, nil, kz, &e6zyh)
+var srEBZ = f("ComputeTime", &iWydy, nil, nil, kl, &erEBZ)
+var s2GsV = f("FinishedAt", &igGyX, nil, nil, kt, &e2GsV)
+var sZKI2 = f("StartedAt", &igGyX, nil, nil, kt, &eZKI2)
+var sk6MT = f("DataSourceSchema", &icuah, nil, nil, ks, &ek6MT)
+var sSJMy = s(&iSJMy, &mSJMy, nil, kT, &eSJMy)
+var sTTwu = f("EvaluationId", &iD6Hj, nil, nil, ks, &eTTwu)
+var sZugY = s(&iZugY, &mZugY, nil, kT, &eZugY)
+var s7xW1 = f("EvaluationId", &iD6Hj, nil, nil, ks, &e7xW1)
+var s3vNU = f("MLModelId", &iD6Hj, nil, nil, ks, &e3vNU)
+var sTm04 = f("EvaluationDataSourceId", &iD6Hj, nil, nil, ks, &eTm04)
+var s96n5 = f("InputDataLocationS3", &i3UjR, nil, nil, ks, &e96n5)
+var sCzOR = f("CreatedByIamUser", &iJWDK, nil, nil, ks, &eCzOR)
+var suNva = f("CreatedAt", &igGyX, nil, nil, kt, &euNva)
+var sJfqt = f("LastUpdatedAt", &igGyX, nil, nil, kt, &eJfqt)
+var stBi3 = f("Name", &iZYsv, nil, nil, ks, &etBi3)
+var skfBE = f("Status", &iB6xH, &mB6xH, nil, ke, &ekfBE)
+var sXqNE = f("PerformanceMetrics", &ikMhj, &mkMhj, nil, kT, &eXqNE)
+var srFsT = f("LogUri", &i892c, nil, nil, ks, &erFsT)
+var sa0JS = f("Message", &iJJJN, nil, nil, ks, &ea0JS)
+var sUBbf = f("ComputeTime", &iWydy, nil, nil, kl, &eUBbf)
+var sohY7 = f("FinishedAt", &igGyX, nil, nil, kt, &eohY7)
+var s1Fm9 = f("StartedAt", &igGyX, nil, nil, kt, &e1Fm9)
+var sE95W = s(&iE95W, &mE95W, nil, kT, &eE95W)
+var szYQs = f("MLModelId", &iD6Hj, nil, nil, ks, &ezYQs)
+var sqs2d = f("Verbose", &iYTCr, nil, nil, kz, &eqs2d)
+var s5DVa = s(&i5DVa, &m5DVa, nil, kT, &e5DVa)
+var sJjje = f("MLModelId", &iD6Hj, nil, nil, ks, &eJjje)
+var sLjVa = f("TrainingDataSourceId", &iD6Hj, nil, nil, ks, &eLjVa)
+var sbh2d = f("CreatedByIamUser", &iJWDK, nil, nil, ks, &ebh2d)
+var sFfwX = f("CreatedAt", &igGyX, nil, nil, kt, &eFfwX)
+var sMLJD = f("LastUpdatedAt", &igGyX, nil, nil, kt, &eMLJD)
+var snu7h = f("Name", &iYwZj, nil, nil, ks, &enu7h)
+var sUblz = f("Status", &iB6xH, &mB6xH, nil, ke, &eUblz)
+var sZccS = f("SizeInBytes", &iWydy, nil, nil, kl, &eZccS)
+var sG6Ub = f("EndpointInfo", &iedqm, &medqm, nil, kT, &eG6Ub)
+var srVbo = f("TrainingParameters", &iQHbw, &mQHbw, nil, kM, &erVbo)
+var sfSgb = f("InputDataLocationS3", &i3UjR, nil, nil, ks, &efSgb)
+var svXle = f("MLModelType", &isj35, &msj35, nil, ke, &evXle)
+var sWMuF = f("ScoreThreshold", &iFyla, nil, nil, kf, &eWMuF)
+var sy0pp = f("ScoreThresholdLastUpdatedAt", &igGyX, nil, nil, kt, &ey0pp)
+var svDHr = f("LogUri", &i892c, nil, nil, ks, &evDHr)
+var s9xb9 = f("Message", &iJJJN, nil, nil, ks, &e9xb9)
+var sDyGS = f("ComputeTime", &iWydy, nil, nil, kl, &eDyGS)
+var sGobt = f("FinishedAt", &igGyX, nil, nil, kt, &eGobt)
+var s3Ebh = f("StartedAt", &igGyX, nil, nil, kt, &e3Ebh)
+var spZdR = f("Recipe", &iTHJj, nil, nil, ks, &epZdR)
+var snQ8S = f("Schema", &icuah, nil, nil, ks, &enQ8S)
+var sfgMV = s(&ifgMV, &mfgMV, nil, kT, &efgMV)
+var sqlqe = f("MLModelId", &iD6Hj, nil, nil, ks, &eqlqe)
+var sDdow = f("Record", &izqPX, &mzqPX, nil, kM, &eDdow)
+var sVnOA = f("PredictEndpoint", &iO2nK, nil, nil, ks, &eVnOA)
+var sZjPb = s(&iZjPb, &mZjPb, nil, kT, &eZjPb)
+var s0q9k = f("Prediction", &iBu0o, &mBu0o, nil, kT, &e0q9k)
+var sMhrM = s(&iMhrM, &mMhrM, nil, kT, &eMhrM)
+var snjsz = f("BatchPredictionId", &iD6Hj, nil, nil, ks, &enjsz)
+var sGS8B = f("BatchPredictionName", &iZYsv, nil, nil, ks, &eGS8B)
+var sBBu8 = s(&iBBu8, &mBBu8, nil, kT, &eBBu8)
+var sql8j = f("BatchPredictionId", &iD6Hj, nil, nil, ks, &eql8j)
+var sz2cB = s(&iz2cB, &mz2cB, nil, kT, &ez2cB)
+var sUWSM = f("DataSourceId", &iD6Hj, nil, nil, ks, &eUWSM)
+var sQRs7 = f("DataSourceName", &iZYsv, nil, nil, ks, &eQRs7)
+var sRGTd = s(&iRGTd, &mRGTd, nil, kT, &eRGTd)
+var sWxPF = f("DataSourceId", &iD6Hj, nil, nil, ks, &eWxPF)
+var s8btN = s(&i8btN, &m8btN, nil, kT, &e8btN)
+var sdIz5 = f("EvaluationId", &iD6Hj, nil, nil, ks, &edIz5)
+var s5CpT = f("EvaluationName", &iZYsv, nil, nil, ks, &e5CpT)
+var sMzqy = s(&iMzqy, &mMzqy, nil, kT, &eMzqy)
+var sgvhQ = f("EvaluationId", &iD6Hj, nil, nil, ks, &egvhQ)
+var sfzS4 = s(&ifzS4, &mfzS4, nil, kT, &efzS4)
+var sXCBt = f("MLModelId", &iD6Hj, nil, nil, ks, &eXCBt)
+var s5qAh = f("MLModelName", &iZYsv, nil, nil, ks, &e5qAh)
+var sidH0 = f("ScoreThreshold", &iFyla, nil, nil, kf, &eidH0)
+var sVGKz = s(&iVGKz, &mVGKz, nil, kT, &eVGKz)
+var sqCOl = f("MLModelId", &iD6Hj, nil, nil, ks, &eqCOl)
+
+var AddTags = &sJ5jq
+
+var CreateBatchPrediction = &sGW0M
+
+var CreateDataSourceFromRDS = &sM3Vb
+
+var CreateDataSourceFromRedshift = &s4trJ
+
+var CreateDataSourceFromS3 = &sKL70
+
+var CreateEvaluation = &szmh4
+
+var CreateMLModel = &sdEWL
+
+var CreateRealtimeEndpoint = &sQdWR
+
+var DeleteBatchPrediction = &sEw8e
+
+var DeleteDataSource = &seuwb
+
+var DeleteEvaluation = &sqwKY
+
+var DeleteMLModel = &slYeY
+
+var DeleteRealtimeEndpoint = &sSGaH
+
+var DeleteTags = &s2q4S
+
+var DescribeBatchPredictions = &s1cqd
+
+var DescribeDataSources = &scJap
+
+var DescribeEvaluations = &s5SUK
+
+var DescribeMLModels = &sVECC
+
+var DescribeTags = &sQSk7
+
+var GetBatchPrediction = &skzES
+
+var GetDataSource = &sx9A6
+
+var GetEvaluation = &sVdWj
+
+var GetMLModel = &ssXlJ
+
+var Predict = &sPQSf
+
+var UpdateBatchPrediction = &scafZ
+
+var UpdateDataSource = &s0GnD
+
+var UpdateEvaluation = &sCBx8
+
+var UpdateMLModel = &sfVcd
+
+var _AmazonML_20141212 = &sVyYu
+
+var Algorithm = &sE1p3
+var Algorithm_SGD = &serFe
+
+var _AwsUserArn = &sJWDK
+
+var BatchPrediction = &sjGrw
+var BatchPrediction_BatchPredictionId = &sxaMm
+var BatchPrediction_MLModelId = &st2Ur
+var BatchPrediction_BatchPredictionDataSourceId = &spSD9
+var BatchPrediction_InputDataLocationS3 = &s2Ato
+var BatchPrediction_CreatedByIamUser = &sRtVL
+var BatchPrediction_CreatedAt = &spX8w
+var BatchPrediction_LastUpdatedAt = &s6pWT
+var BatchPrediction_Name = &sjujF
+var BatchPrediction_Status = &sR582
+var BatchPrediction_OutputUri = &sxllD
+var BatchPrediction_Message = &s4dAo
+var BatchPrediction_ComputeTime = &sHbNL
+var BatchPrediction_FinishedAt = &sajRY
+var BatchPrediction_StartedAt = &swBXm
+var BatchPrediction_TotalRecordCount = &sXuOf
+var BatchPrediction_InvalidRecordCount = &sWl05
+
+var BatchPredictionFilterVariable = &sU6se
+var BatchPredictionFilterVariable_CREATED_AT = &sS4BI
+var BatchPredictionFilterVariable_LAST_UPDATED_AT = &ssHRb
+var BatchPredictionFilterVariable_STATUS = &sPVx7
+var BatchPredictionFilterVariable_NAME = &skNPe
+var BatchPredictionFilterVariable_IAM_USER = &sxugc
+var BatchPredictionFilterVariable_ML_MODEL_ID = &swkQi
+var BatchPredictionFilterVariable_DATASOURCE_ID = &s3YYa
+var BatchPredictionFilterVariable_DATA_URI = &sAUa3
+
+var _BatchPredictions = &sQCKs
+var _BatchPredictions_member = &seuZR
+
+var _ComparatorValue = &spJTB
+
+var _ComputeStatistics = &sh0lm
+
+var _DataRearrangement = &su2tS
+
+var _DataSchema = &scuah
+
+var DataSource = &sVaEN
+var DataSource_DataSourceId = &smzDi
+var DataSource_DataLocationS3 = &s6mdL
+var DataSource_DataRearrangement = &suWYB
+var DataSource_CreatedByIamUser = &sUSLf
+var DataSource_CreatedAt = &siwTw
+var DataSource_LastUpdatedAt = &s9h4u
+var DataSource_DataSizeInBytes = &sOPDA
+var DataSource_NumberOfFiles = &s5eOL
+var DataSource_Name = &sQHbv
+var DataSource_Status = &sLERY
+var DataSource_Message = &syALE
+var DataSource_RedshiftMetadata = &s9EQY
+var DataSource_RDSMetadata = &sjJBn
+var DataSource_RoleARN = &sxuL2
+var DataSource_ComputeStatistics = &sWv1I
+var DataSource_ComputeTime = &sCdKJ
+var DataSource_FinishedAt = &sWw1O
+var DataSource_StartedAt = &s4qAG
+
+var DataSourceFilterVariable = &skJo6
+var DataSourceFilterVariable_CREATED_AT = &sRT2l
+var DataSourceFilterVariable_LAST_UPDATED_AT = &sYvOc
+var DataSourceFilterVariable_STATUS = &sXxLA
+var DataSourceFilterVariable_NAME = &sG6fL
+var DataSourceFilterVariable_DATA_URI = &sldKY
+var DataSourceFilterVariable_IAM_USER = &swSk3
+
+var _DataSources = &sqqth
+var _DataSources_member = &sdTCI
+
+var DetailsAttributes = &sgQVw
+var DetailsAttributes_PREDICTIVE_MODEL_TYPE = &svi8f
+var DetailsAttributes_ALGORITHM = &sr3aQ
+
+var _DetailsMap = &sv4Ws
+var _DetailsMap_key = &syAGQ
+var _DetailsMap_value = &s1awZ
+
+var _DetailsValue = &si7S0
+
+var _EDPPipelineId = &sOGcx
+
+var _EDPResourceRole = &sgJGp
+
+var _EDPSecurityGroupId = &smamH
+
+var _EDPSecurityGroupIds = &s0xXV
+var _EDPSecurityGroupIds_member = &sRbHg
+
+var _EDPServiceRole = &shRVe
+
+var _EDPSubnetId = &sAM93
+
+var _EntityId = &sD6Hj
+
+var _EntityName = &sZYsv
+
+var EntityStatus = &sB6xH
+var EntityStatus_PENDING = &s9FJp
+var EntityStatus_INPROGRESS = &sa8Hb
+var EntityStatus_FAILED = &sTZrd
+var EntityStatus_COMPLETED = &sPwYW
+var EntityStatus_DELETED = &s8yVI
+
+var _EpochTime = &sgGyX
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var Evaluation = &sYncB
+var Evaluation_EvaluationId = &sHEkK
+var Evaluation_MLModelId = &s5ocV
+var Evaluation_EvaluationDataSourceId = &sgfDg
+var Evaluation_InputDataLocationS3 = &s0G4I
+var Evaluation_CreatedByIamUser = &syyJ6
+var Evaluation_CreatedAt = &s9DwP
+var Evaluation_LastUpdatedAt = &sbFGq
+var Evaluation_Name = &sleDZ
+var Evaluation_Status = &sk06o
+var Evaluation_PerformanceMetrics = &s9kSC
+var Evaluation_Message = &sp5wX
+var Evaluation_ComputeTime = &sU3fm
+var Evaluation_FinishedAt = &si9A4
+var Evaluation_StartedAt = &s1Vci
+
+var EvaluationFilterVariable = &sx1A0
+var EvaluationFilterVariable_CREATED_AT = &sMrax
+var EvaluationFilterVariable_LAST_UPDATED_AT = &sSvNP
+var EvaluationFilterVariable_STATUS = &sYiUk
+var EvaluationFilterVariable_NAME = &s1g9j
+var EvaluationFilterVariable_IAM_USER = &s1y2G
+var EvaluationFilterVariable_ML_MODEL_ID = &s3e4c
+var EvaluationFilterVariable_DATASOURCE_ID = &sAx6G
+var EvaluationFilterVariable_DATA_URI = &saBDg
+
+var _Evaluations = &syWio
+var _Evaluations_member = &sHsj9
+
+var _floatLabel = &szIiJ
+
+var IdempotentParameterMismatchException = &s8CHn
+var IdempotentParameterMismatchException_message = &sXQ8v
+var IdempotentParameterMismatchException_code = &ssVCf
+
+var _IntegerType = &sIuT7
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_code = &sNmyZ
+
+var InvalidInputException = &sHciu
+var InvalidInputException_message = &stWCw
+var InvalidInputException_code = &s1aRR
+
+var InvalidTagException = &seSpK
+var InvalidTagException_message = &s7fxX
+
+var _Label = &sWKnc
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+var LimitExceededException_code = &sn1FP
+
+var _LongType = &sWydy
+
+var _Message = &sJJJN
+
+var MLModel = &srZZ5
+var MLModel_MLModelId = &sSrMM
+var MLModel_TrainingDataSourceId = &sEdBn
+var MLModel_CreatedByIamUser = &sIOHS
+var MLModel_CreatedAt = &sk9Vd
+var MLModel_LastUpdatedAt = &s6IC8
+var MLModel_Name = &spxGv
+var MLModel_Status = &sqByY
+var MLModel_SizeInBytes = &s25fB
+var MLModel_EndpointInfo = &szRQS
+var MLModel_TrainingParameters = &sV7pg
+var MLModel_InputDataLocationS3 = &seqdX
+var MLModel_Algorithm = &sBgf2
+var MLModel_MLModelType = &sAhsy
+var MLModel_ScoreThreshold = &syrQG
+var MLModel_ScoreThresholdLastUpdatedAt = &stD0L
+var MLModel_Message = &snVOZ
+var MLModel_ComputeTime = &s0TI1
+var MLModel_FinishedAt = &suRUP
+var MLModel_StartedAt = &sDnOw
+
+var MLModelFilterVariable = &sNDv5
+var MLModelFilterVariable_CREATED_AT = &sD5dZ
+var MLModelFilterVariable_LAST_UPDATED_AT = &swgW9
+var MLModelFilterVariable_STATUS = &sEeG5
+var MLModelFilterVariable_NAME = &sl0Iy
+var MLModelFilterVariable_IAM_USER = &spD9j
+var MLModelFilterVariable_TRAINING_DATASOURCE_ID = &sYpAn
+var MLModelFilterVariable_REAL_TIME_ENDPOINT_STATUS = &sCGbS
+var MLModelFilterVariable_ML_MODEL_TYPE = &sIOZH
+var MLModelFilterVariable_ALGORITHM = &s23fW
+var MLModelFilterVariable_TRAINING_DATA_URI = &sS3eF
+
+var _MLModelName = &sYwZj
+
+var _MLModels = &sopYz
+var _MLModels_member = &sYCSa
+
+var MLModelType = &ssj35
+var MLModelType_REGRESSION = &sCbEV
+var MLModelType_BINARY = &sCGCS
+var MLModelType_MULTICLASS = &shEKf
+
+var _PageLimit = &sfXPS
+
+var PerformanceMetrics = &skMhj
+var PerformanceMetrics_Properties = &sOp1t
+
+var _PerformanceMetricsProperties = &sDdmj
+var _PerformanceMetricsProperties_key = &sHMQ2
+var _PerformanceMetricsProperties_value = &shJ7q
+
+var _PerformanceMetricsPropertyKey = &s6UfU
+
+var _PerformanceMetricsPropertyValue = &seAxD
+
+var Prediction = &sBu0o
+var Prediction_predictedLabel = &sE0PQ
+var Prediction_predictedValue = &sz7K4
+var Prediction_predictedScores = &sDoxQ
+var Prediction_details = &sjG08
+
+var PredictorNotMountedException = &sDT6N
+var PredictorNotMountedException_message = &sMU1J
+
+var _PresignedS3Url = &s892c
+
+var RDSDatabase = &stU3u
+var RDSDatabase_InstanceIdentifier = &smQgC
+var RDSDatabase_DatabaseName = &sPqTQ
+
+var RDSDatabaseCredentials = &sW4gm
+var RDSDatabaseCredentials_Username = &sJGLl
+var RDSDatabaseCredentials_Password = &sjZzl
+
+var _RDSDatabaseName = &sL3dO
+
+var _RDSDatabasePassword = &s4jK8
+
+var _RDSDatabaseUsername = &ssibV
+
+var RDSDataSpec = &sOgCo
+var RDSDataSpec_DatabaseInformation = &sdBs5
+var RDSDataSpec_SelectSqlQuery = &szpzR
+var RDSDataSpec_DatabaseCredentials = &sZxfu
+var RDSDataSpec_S3StagingLocation = &sZh05
+var RDSDataSpec_DataRearrangement = &sH0sZ
+var RDSDataSpec_DataSchema = &s8ND2
+var RDSDataSpec_DataSchemaUri = &sJv6E
+var RDSDataSpec_ResourceRole = &sh41E
+var RDSDataSpec_ServiceRole = &sbymJ
+var RDSDataSpec_SubnetId = &sPvYq
+var RDSDataSpec_SecurityGroupIds = &sNkMF
+
+var _RDSInstanceIdentifier = &sG5eW
+
+var RDSMetadata = &samVp
+var RDSMetadata_Database = &syYU5
+var RDSMetadata_DatabaseUserName = &st9M8
+var RDSMetadata_SelectSqlQuery = &sydEx
+var RDSMetadata_ResourceRole = &sQ3lW
+var RDSMetadata_ServiceRole = &soHW8
+var RDSMetadata_DataPipelineId = &sMx5H
+
+var _RDSSelectSqlQuery = &sYDbT
+
+var RealtimeEndpointInfo = &sedqm
+var RealtimeEndpointInfo_PeakRequestsPerSecond = &sLD21
+var RealtimeEndpointInfo_CreatedAt = &sZbAB
+var RealtimeEndpointInfo_EndpointUrl = &srRgA
+var RealtimeEndpointInfo_EndpointStatus = &s4VQT
+
+var RealtimeEndpointStatus = &sirCz
+var RealtimeEndpointStatus_NONE = &stCFS
+var RealtimeEndpointStatus_READY = &s1OOQ
+var RealtimeEndpointStatus_UPDATING = &shvdp
+var RealtimeEndpointStatus_FAILED = &sGqwp
+
+var _Recipe = &sTHJj
+
+var _Record = &szqPX
+var _Record_key = &set3C
+var _Record_value = &sJXmF
+
+var _RedshiftClusterIdentifier = &sT4nA
+
+var RedshiftDatabase = &sCNG5
+var RedshiftDatabase_DatabaseName = &sQ9sl
+var RedshiftDatabase_ClusterIdentifier = &s0ad0
+
+var RedshiftDatabaseCredentials = &shwnv
+var RedshiftDatabaseCredentials_Username = &sAsuP
+var RedshiftDatabaseCredentials_Password = &sjsUS
+
+var _RedshiftDatabaseName = &s2BDx
+
+var _RedshiftDatabasePassword = &sp15t
+
+var _RedshiftDatabaseUsername = &sfCzA
+
+var RedshiftDataSpec = &sgYEo
+var RedshiftDataSpec_DatabaseInformation = &shjYu
+var RedshiftDataSpec_SelectSqlQuery = &sbRTC
+var RedshiftDataSpec_DatabaseCredentials = &sKkIR
+var RedshiftDataSpec_S3StagingLocation = &s6kVg
+var RedshiftDataSpec_DataRearrangement = &sCxUt
+var RedshiftDataSpec_DataSchema = &sMt0d
+var RedshiftDataSpec_DataSchemaUri = &sdhey
+
+var RedshiftMetadata = &s6ujG
+var RedshiftMetadata_RedshiftDatabase = &slsmd
+var RedshiftMetadata_DatabaseUserName = &sZMjh
+var RedshiftMetadata_SelectSqlQuery = &sARBk
+
+var _RedshiftSelectSqlQuery = &sc09n
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_code = &supZF
+
+var _RoleARN = &sbpdh
+
+var S3DataSpec = &srTUz
+var S3DataSpec_DataLocationS3 = &siKgY
+var S3DataSpec_DataRearrangement = &s5tow
+var S3DataSpec_DataSchema = &sxQGO
+var S3DataSpec_DataSchemaLocationS3 = &sZOlX
+
+var _S3Url = &s3UjR
+
+var _ScoreThreshold = &sFyla
+
+var _ScoreValue = &sPJ8m
+
+var _ScoreValuePerLabelMap = &sQmnl
+var _ScoreValuePerLabelMap_key = &sVMYJ
+var _ScoreValuePerLabelMap_value = &sIhCG
+
+var SortOrder = &sUAS0
+var SortOrder_ASC = &sP1y3
+var SortOrder_DSC = &s119v
+
+var _StringType = &sJAOs
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var TaggableResourceType = &s5n1w
+var TaggableResourceType_BATCH_PREDICTION = &sSRW7
+var TaggableResourceType_DATASOURCE = &sgynO
+var TaggableResourceType_EVALUATION = &sssFL
+var TaggableResourceType_ML_MODEL = &sO4pv
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var TagLimitExceededException = &sb1kt
+var TagLimitExceededException_message = &shE7b
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TrainingParameters = &sQHbw
+var _TrainingParameters_key = &sOfTE
+var _TrainingParameters_value = &sxy5s
+
+var _VariableName = &s4Kje
+
+var _VariableValue = &sFQxC
+
+var _Verbose = &sYTCr
+
+var _VipURL = &sO2nK
+
+var AddTagsInput = &soJaL
+var AddTagsInput_Tags = &sy8kr
+var AddTagsInput_ResourceId = &sUZ1R
+var AddTagsInput_ResourceType = &sLKkv
+
+var AddTagsOutput = &sH4Ro
+var AddTagsOutput_ResourceId = &sFF4A
+var AddTagsOutput_ResourceType = &sQpz3
+
+var CreateBatchPredictionInput = &s0NEy
+var CreateBatchPredictionInput_BatchPredictionId = &sKqWJ
+var CreateBatchPredictionInput_BatchPredictionName = &sPK8k
+var CreateBatchPredictionInput_MLModelId = &sIkn2
+var CreateBatchPredictionInput_BatchPredictionDataSourceId = &sshXb
+var CreateBatchPredictionInput_OutputUri = &sLpgH
+
+var CreateBatchPredictionOutput = &skxgm
+var CreateBatchPredictionOutput_BatchPredictionId = &sCSN0
+
+var CreateDataSourceFromRDSInput = &stpaC
+var CreateDataSourceFromRDSInput_DataSourceId = &sJaho
+var CreateDataSourceFromRDSInput_DataSourceName = &sxAUK
+var CreateDataSourceFromRDSInput_RDSData = &sBIp7
+var CreateDataSourceFromRDSInput_RoleARN = &s6vzf
+var CreateDataSourceFromRDSInput_ComputeStatistics = &soHln
+
+var CreateDataSourceFromRDSOutput = &sIS4T
+var CreateDataSourceFromRDSOutput_DataSourceId = &sId75
+
+var CreateDataSourceFromRedshiftInput = &sX5ai
+var CreateDataSourceFromRedshiftInput_DataSourceId = &s3FBE
+var CreateDataSourceFromRedshiftInput_DataSourceName = &sSKCi
+var CreateDataSourceFromRedshiftInput_DataSpec = &sCdfP
+var CreateDataSourceFromRedshiftInput_RoleARN = &soAJP
+var CreateDataSourceFromRedshiftInput_ComputeStatistics = &sRZrC
+
+var CreateDataSourceFromRedshiftOutput = &s4nx9
+var CreateDataSourceFromRedshiftOutput_DataSourceId = &syBMN
+
+var CreateDataSourceFromS3Input = &shacN
+var CreateDataSourceFromS3Input_DataSourceId = &syMpf
+var CreateDataSourceFromS3Input_DataSourceName = &scA2m
+var CreateDataSourceFromS3Input_DataSpec = &sOKvS
+var CreateDataSourceFromS3Input_ComputeStatistics = &sdYg9
+
+var CreateDataSourceFromS3Output = &soT7R
+var CreateDataSourceFromS3Output_DataSourceId = &sdsEg
+
+var CreateEvaluationInput = &sNlxW
+var CreateEvaluationInput_EvaluationId = &sj2IP
+var CreateEvaluationInput_EvaluationName = &sl2Js
+var CreateEvaluationInput_MLModelId = &szObI
+var CreateEvaluationInput_EvaluationDataSourceId = &seynT
+
+var CreateEvaluationOutput = &sNXMG
+var CreateEvaluationOutput_EvaluationId = &so3vq
+
+var CreateMLModelInput = &sXhvU
+var CreateMLModelInput_MLModelId = &swVBV
+var CreateMLModelInput_MLModelName = &sD4a2
+var CreateMLModelInput_MLModelType = &sLgrA
+var CreateMLModelInput_Parameters = &suN0J
+var CreateMLModelInput_TrainingDataSourceId = &sLVAR
+var CreateMLModelInput_Recipe = &seAIN
+var CreateMLModelInput_RecipeUri = &sR217
+
+var CreateMLModelOutput = &sMjGG
+var CreateMLModelOutput_MLModelId = &ssor8
+
+var CreateRealtimeEndpointInput = &sLURf
+var CreateRealtimeEndpointInput_MLModelId = &ssK2J
+
+var CreateRealtimeEndpointOutput = &sfFWB
+var CreateRealtimeEndpointOutput_MLModelId = &sZC8G
+var CreateRealtimeEndpointOutput_RealtimeEndpointInfo = &sXCSk
+
+var DeleteBatchPredictionInput = &sgyPo
+var DeleteBatchPredictionInput_BatchPredictionId = &s94bo
+
+var DeleteBatchPredictionOutput = &sY8gW
+var DeleteBatchPredictionOutput_BatchPredictionId = &s71sb
+
+var DeleteDataSourceInput = &s3LTy
+var DeleteDataSourceInput_DataSourceId = &sMd5W
+
+var DeleteDataSourceOutput = &sTTdd
+var DeleteDataSourceOutput_DataSourceId = &sxHwe
+
+var DeleteEvaluationInput = &sejk9
+var DeleteEvaluationInput_EvaluationId = &s1U4x
+
+var DeleteEvaluationOutput = &sUuX5
+var DeleteEvaluationOutput_EvaluationId = &sWvAy
+
+var DeleteMLModelInput = &scP0y
+var DeleteMLModelInput_MLModelId = &sge8o
+
+var DeleteMLModelOutput = &sppaQ
+var DeleteMLModelOutput_MLModelId = &suNPZ
+
+var DeleteRealtimeEndpointInput = &szKI3
+var DeleteRealtimeEndpointInput_MLModelId = &sKDnt
+
+var DeleteRealtimeEndpointOutput = &sx6FG
+var DeleteRealtimeEndpointOutput_MLModelId = &s3tnd
+var DeleteRealtimeEndpointOutput_RealtimeEndpointInfo = &sfNXT
+
+var DeleteTagsInput = &sPUhz
+var DeleteTagsInput_TagKeys = &s6uZr
+var DeleteTagsInput_ResourceId = &swRL7
+var DeleteTagsInput_ResourceType = &s9kjL
+
+var DeleteTagsOutput = &s0AOF
+var DeleteTagsOutput_ResourceId = &sBJAo
+var DeleteTagsOutput_ResourceType = &stJEK
+
+var DescribeBatchPredictionsInput = &sbQ3z
+var DescribeBatchPredictionsInput_FilterVariable = &sHgx5
+var DescribeBatchPredictionsInput_EQ = &seh4b
+var DescribeBatchPredictionsInput_GT = &stDoj
+var DescribeBatchPredictionsInput_LT = &sQOlq
+var DescribeBatchPredictionsInput_GE = &sDrPc
+var DescribeBatchPredictionsInput_LE = &sk9OB
+var DescribeBatchPredictionsInput_NE = &skdgE
+var DescribeBatchPredictionsInput_Prefix = &sd7iJ
+var DescribeBatchPredictionsInput_SortOrder = &scG9D
+var DescribeBatchPredictionsInput_NextToken = &sqmz4
+var DescribeBatchPredictionsInput_Limit = &sCUcm
+
+var DescribeBatchPredictionsOutput = &sZqMb
+var DescribeBatchPredictionsOutput_Results = &sMvPS
+var DescribeBatchPredictionsOutput_NextToken = &sQHS9
+
+var DescribeDataSourcesInput = &sz0gY
+var DescribeDataSourcesInput_FilterVariable = &saPFY
+var DescribeDataSourcesInput_EQ = &sIyPv
+var DescribeDataSourcesInput_GT = &sr0KV
+var DescribeDataSourcesInput_LT = &s7dii
+var DescribeDataSourcesInput_GE = &spSdP
+var DescribeDataSourcesInput_LE = &smKn8
+var DescribeDataSourcesInput_NE = &syqqK
+var DescribeDataSourcesInput_Prefix = &suu85
+var DescribeDataSourcesInput_SortOrder = &saE07
+var DescribeDataSourcesInput_NextToken = &sDG3w
+var DescribeDataSourcesInput_Limit = &seUo7
+
+var DescribeDataSourcesOutput = &sC6Qf
+var DescribeDataSourcesOutput_Results = &sY4XQ
+var DescribeDataSourcesOutput_NextToken = &sMVko
+
+var DescribeEvaluationsInput = &smhgs
+var DescribeEvaluationsInput_FilterVariable = &sBPBF
+var DescribeEvaluationsInput_EQ = &sQkiB
+var DescribeEvaluationsInput_GT = &s5rM5
+var DescribeEvaluationsInput_LT = &shTq9
+var DescribeEvaluationsInput_GE = &syJB4
+var DescribeEvaluationsInput_LE = &s7l92
+var DescribeEvaluationsInput_NE = &s83Wi
+var DescribeEvaluationsInput_Prefix = &sa4BZ
+var DescribeEvaluationsInput_SortOrder = &sSS2x
+var DescribeEvaluationsInput_NextToken = &s9XmD
+var DescribeEvaluationsInput_Limit = &sYxqB
+
+var DescribeEvaluationsOutput = &sQFEV
+var DescribeEvaluationsOutput_Results = &sYYyh
+var DescribeEvaluationsOutput_NextToken = &s1w07
+
+var DescribeMLModelsInput = &sGwQS
+var DescribeMLModelsInput_FilterVariable = &sGdQL
+var DescribeMLModelsInput_EQ = &sfH2b
+var DescribeMLModelsInput_GT = &skNFQ
+var DescribeMLModelsInput_LT = &sVF0R
+var DescribeMLModelsInput_GE = &smtqX
+var DescribeMLModelsInput_LE = &sqteY
+var DescribeMLModelsInput_NE = &s35cA
+var DescribeMLModelsInput_Prefix = &sNdRD
+var DescribeMLModelsInput_SortOrder = &s0kkD
+var DescribeMLModelsInput_NextToken = &sqJ2j
+var DescribeMLModelsInput_Limit = &spiX3
+
+var DescribeMLModelsOutput = &sOTEo
+var DescribeMLModelsOutput_Results = &sk0t1
+var DescribeMLModelsOutput_NextToken = &shqMR
+
+var DescribeTagsInput = &sy39U
+var DescribeTagsInput_ResourceId = &sLG94
+var DescribeTagsInput_ResourceType = &shbQY
+
+var DescribeTagsOutput = &s251Y
+var DescribeTagsOutput_ResourceId = &sMO9M
+var DescribeTagsOutput_ResourceType = &s0OpQ
+var DescribeTagsOutput_Tags = &s3LZZ
+
+var GetBatchPredictionInput = &sc0X3
+var GetBatchPredictionInput_BatchPredictionId = &s7Zrm
+
+var GetBatchPredictionOutput = &sAApK
+var GetBatchPredictionOutput_BatchPredictionId = &sOKG7
+var GetBatchPredictionOutput_MLModelId = &ssMDR
+var GetBatchPredictionOutput_BatchPredictionDataSourceId = &s9cMw
+var GetBatchPredictionOutput_InputDataLocationS3 = &s2X6L
+var GetBatchPredictionOutput_CreatedByIamUser = &sWHMx
+var GetBatchPredictionOutput_CreatedAt = &so9MY
+var GetBatchPredictionOutput_LastUpdatedAt = &sEIU5
+var GetBatchPredictionOutput_Name = &sEk97
+var GetBatchPredictionOutput_Status = &sWe66
+var GetBatchPredictionOutput_OutputUri = &sOKcV
+var GetBatchPredictionOutput_LogUri = &sj9M3
+var GetBatchPredictionOutput_Message = &swgLL
+var GetBatchPredictionOutput_ComputeTime = &sAiRN
+var GetBatchPredictionOutput_FinishedAt = &sHgsr
+var GetBatchPredictionOutput_StartedAt = &s8DSg
+var GetBatchPredictionOutput_TotalRecordCount = &soP46
+var GetBatchPredictionOutput_InvalidRecordCount = &skl5R
+
+var GetDataSourceInput = &s7HXE
+var GetDataSourceInput_DataSourceId = &s78s3
+var GetDataSourceInput_Verbose = &sncBd
+
+var GetDataSourceOutput = &sFlew
+var GetDataSourceOutput_DataSourceId = &sPKQn
+var GetDataSourceOutput_DataLocationS3 = &s4tme
+var GetDataSourceOutput_DataRearrangement = &s177L
+var GetDataSourceOutput_CreatedByIamUser = &ssLlV
+var GetDataSourceOutput_CreatedAt = &sro0P
+var GetDataSourceOutput_LastUpdatedAt = &sJC34
+var GetDataSourceOutput_DataSizeInBytes = &sLW4S
+var GetDataSourceOutput_NumberOfFiles = &sINai
+var GetDataSourceOutput_Name = &sVm3q
+var GetDataSourceOutput_Status = &sAoHN
+var GetDataSourceOutput_LogUri = &stgWC
+var GetDataSourceOutput_Message = &sQvHB
+var GetDataSourceOutput_RedshiftMetadata = &sj6xJ
+var GetDataSourceOutput_RDSMetadata = &swv6q
+var GetDataSourceOutput_RoleARN = &sZxru
+var GetDataSourceOutput_ComputeStatistics = &s6zyh
+var GetDataSourceOutput_ComputeTime = &srEBZ
+var GetDataSourceOutput_FinishedAt = &s2GsV
+var GetDataSourceOutput_StartedAt = &sZKI2
+var GetDataSourceOutput_DataSourceSchema = &sk6MT
+
+var GetEvaluationInput = &sSJMy
+var GetEvaluationInput_EvaluationId = &sTTwu
+
+var GetEvaluationOutput = &sZugY
+var GetEvaluationOutput_EvaluationId = &s7xW1
+var GetEvaluationOutput_MLModelId = &s3vNU
+var GetEvaluationOutput_EvaluationDataSourceId = &sTm04
+var GetEvaluationOutput_InputDataLocationS3 = &s96n5
+var GetEvaluationOutput_CreatedByIamUser = &sCzOR
+var GetEvaluationOutput_CreatedAt = &suNva
+var GetEvaluationOutput_LastUpdatedAt = &sJfqt
+var GetEvaluationOutput_Name = &stBi3
+var GetEvaluationOutput_Status = &skfBE
+var GetEvaluationOutput_PerformanceMetrics = &sXqNE
+var GetEvaluationOutput_LogUri = &srFsT
+var GetEvaluationOutput_Message = &sa0JS
+var GetEvaluationOutput_ComputeTime = &sUBbf
+var GetEvaluationOutput_FinishedAt = &sohY7
+var GetEvaluationOutput_StartedAt = &s1Fm9
+
+var GetMLModelInput = &sE95W
+var GetMLModelInput_MLModelId = &szYQs
+var GetMLModelInput_Verbose = &sqs2d
+
+var GetMLModelOutput = &s5DVa
+var GetMLModelOutput_MLModelId = &sJjje
+var GetMLModelOutput_TrainingDataSourceId = &sLjVa
+var GetMLModelOutput_CreatedByIamUser = &sbh2d
+var GetMLModelOutput_CreatedAt = &sFfwX
+var GetMLModelOutput_LastUpdatedAt = &sMLJD
+var GetMLModelOutput_Name = &snu7h
+var GetMLModelOutput_Status = &sUblz
+var GetMLModelOutput_SizeInBytes = &sZccS
+var GetMLModelOutput_EndpointInfo = &sG6Ub
+var GetMLModelOutput_TrainingParameters = &srVbo
+var GetMLModelOutput_InputDataLocationS3 = &sfSgb
+var GetMLModelOutput_MLModelType = &svXle
+var GetMLModelOutput_ScoreThreshold = &sWMuF
+var GetMLModelOutput_ScoreThresholdLastUpdatedAt = &sy0pp
+var GetMLModelOutput_LogUri = &svDHr
+var GetMLModelOutput_Message = &s9xb9
+var GetMLModelOutput_ComputeTime = &sDyGS
+var GetMLModelOutput_FinishedAt = &sGobt
+var GetMLModelOutput_StartedAt = &s3Ebh
+var GetMLModelOutput_Recipe = &spZdR
+var GetMLModelOutput_Schema = &snQ8S
+
+var PredictInput = &sfgMV
+var PredictInput_MLModelId = &sqlqe
+var PredictInput_Record = &sDdow
+var PredictInput_PredictEndpoint = &sVnOA
+
+var PredictOutput = &sZjPb
+var PredictOutput_Prediction = &s0q9k
+
+var UpdateBatchPredictionInput = &sMhrM
+var UpdateBatchPredictionInput_BatchPredictionId = &snjsz
+var UpdateBatchPredictionInput_BatchPredictionName = &sGS8B
+
+var UpdateBatchPredictionOutput = &sBBu8
+var UpdateBatchPredictionOutput_BatchPredictionId = &sql8j
+
+var UpdateDataSourceInput = &sz2cB
+var UpdateDataSourceInput_DataSourceId = &sUWSM
+var UpdateDataSourceInput_DataSourceName = &sQRs7
+
+var UpdateDataSourceOutput = &sRGTd
+var UpdateDataSourceOutput_DataSourceId = &sWxPF
+
+var UpdateEvaluationInput = &s8btN
+var UpdateEvaluationInput_EvaluationId = &sdIz5
+var UpdateEvaluationInput_EvaluationName = &s5CpT
+
+var UpdateEvaluationOutput = &sMzqy
+var UpdateEvaluationOutput_EvaluationId = &sgvhQ
+
+var UpdateMLModelInput = &sfzS4
+var UpdateMLModelInput_MLModelId = &sXCBt
+var UpdateMLModelInput_MLModelName = &s5qAh
+var UpdateMLModelInput_ScoreThreshold = &sidH0
+
+var UpdateMLModelOutput = &sVGKz
+var UpdateMLModelOutput_MLModelId = &sqCOl
+
+var AmazonML_20141212 = &smithy.ServiceSchema{Schema: &sVyYu, Version: "2014-12-12"}

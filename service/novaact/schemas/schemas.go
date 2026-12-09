@@ -7,1329 +7,1154 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateAct                                                   smithy.SchemaExtensions
-	eCreateSession                                               smithy.SchemaExtensions
-	eCreateWorkflowDefinition                                    smithy.SchemaExtensions
-	eCreateWorkflowRun                                           smithy.SchemaExtensions
-	eDeleteWorkflowDefinition                                    smithy.SchemaExtensions
-	eDeleteWorkflowRun                                           smithy.SchemaExtensions
-	eGetWorkflowDefinition                                       smithy.SchemaExtensions
-	eGetWorkflowRun                                              smithy.SchemaExtensions
-	eInvokeActStep                                               smithy.SchemaExtensions
-	eListActs                                                    smithy.SchemaExtensions
-	eListModels                                                  smithy.SchemaExtensions
-	eListSessions                                                smithy.SchemaExtensions
-	eListWorkflowDefinitions                                     smithy.SchemaExtensions
-	eListWorkflowRuns                                            smithy.SchemaExtensions
-	eUpdateAct                                                   smithy.SchemaExtensions
-	eUpdateWorkflowRun                                           smithy.SchemaExtensions
-	e_AmazonNovaAgentsDataPlane                                  smithy.SchemaExtensions
-	eAccessDeniedException                                       smithy.SchemaExtensions
-	eAccessDeniedException_message                               smithy.SchemaExtensions
-	eActError                                                    smithy.SchemaExtensions
-	eActError_message                                            smithy.SchemaExtensions
-	eActError_type                                               smithy.SchemaExtensions
-	eActStatus                                                   smithy.SchemaExtensions
-	eActStatus_RUNNING                                           smithy.SchemaExtensions
-	eActStatus_PENDING_CLIENT_ACTION                             smithy.SchemaExtensions
-	eActStatus_PENDING_HUMAN_ACTION                              smithy.SchemaExtensions
-	eActStatus_SUCCEEDED                                         smithy.SchemaExtensions
-	eActStatus_FAILED                                            smithy.SchemaExtensions
-	eActStatus_TIMED_OUT                                         smithy.SchemaExtensions
-	e_ActSummaries                                               smithy.SchemaExtensions
-	e_ActSummaries_member                                        smithy.SchemaExtensions
-	eActSummary                                                  smithy.SchemaExtensions
-	eActSummary_workflowRunId                                    smithy.SchemaExtensions
-	eActSummary_sessionId                                        smithy.SchemaExtensions
-	eActSummary_actId                                            smithy.SchemaExtensions
-	eActSummary_status                                           smithy.SchemaExtensions
-	eActSummary_startedAt                                        smithy.SchemaExtensions
-	eActSummary_endedAt                                          smithy.SchemaExtensions
-	eActSummary_traceLocation                                    smithy.SchemaExtensions
-	eCall                                                        smithy.SchemaExtensions
-	eCall_callId                                                 smithy.SchemaExtensions
-	eCall_input                                                  smithy.SchemaExtensions
-	eCall_name                                                   smithy.SchemaExtensions
-	e_CallId                                                     smithy.SchemaExtensions
-	eCallResult                                                  smithy.SchemaExtensions
-	eCallResult_callId                                           smithy.SchemaExtensions
-	eCallResult_content                                          smithy.SchemaExtensions
-	eCallResultContent                                           smithy.SchemaExtensions
-	eCallResultContent_text                                      smithy.SchemaExtensions
-	e_CallResultContents                                         smithy.SchemaExtensions
-	e_CallResultContents_member                                  smithy.SchemaExtensions
-	e_CallResults                                                smithy.SchemaExtensions
-	e_CallResults_member                                         smithy.SchemaExtensions
-	e_Calls                                                      smithy.SchemaExtensions
-	e_Calls_member                                               smithy.SchemaExtensions
-	eClientInfo                                                  smithy.SchemaExtensions
-	eClientInfo_compatibilityVersion                             smithy.SchemaExtensions
-	eClientInfo_sdkVersion                                       smithy.SchemaExtensions
-	e_ClientToken                                                smithy.SchemaExtensions
-	e_CloudWatchLogGroupName                                     smithy.SchemaExtensions
-	eCompatibilityInformation                                    smithy.SchemaExtensions
-	eCompatibilityInformation_clientCompatibilityVersion         smithy.SchemaExtensions
-	eCompatibilityInformation_supportedModelIds                  smithy.SchemaExtensions
-	eCompatibilityInformation_message                            smithy.SchemaExtensions
-	eConflictException                                           smithy.SchemaExtensions
-	eConflictException_message                                   smithy.SchemaExtensions
-	eConflictException_resourceId                                smithy.SchemaExtensions
-	eConflictException_resourceType                              smithy.SchemaExtensions
-	e_DateTimestamp                                              smithy.SchemaExtensions
-	eInternalServerException                                     smithy.SchemaExtensions
-	eInternalServerException_message                             smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                   smithy.SchemaExtensions
-	eInternalServerException_reason                              smithy.SchemaExtensions
-	eInternalServerExceptionReason                               smithy.SchemaExtensions
-	eInternalServerExceptionReason_INVALID_MODEL_GENERATION      smithy.SchemaExtensions
-	eInternalServerExceptionReason_TOKEN_LIMIT_EXCEEDED          smithy.SchemaExtensions
-	e_MaxResults                                                 smithy.SchemaExtensions
-	eModelAlias                                                  smithy.SchemaExtensions
-	eModelAlias_aliasName                                        smithy.SchemaExtensions
-	eModelAlias_latestModelId                                    smithy.SchemaExtensions
-	eModelAlias_resolvedModelId                                  smithy.SchemaExtensions
-	e_ModelAliases                                               smithy.SchemaExtensions
-	e_ModelAliases_member                                        smithy.SchemaExtensions
-	e_ModelId                                                    smithy.SchemaExtensions
-	e_ModelIdList                                                smithy.SchemaExtensions
-	e_ModelIdList_member                                         smithy.SchemaExtensions
-	eModelLifecycle                                              smithy.SchemaExtensions
-	eModelLifecycle_status                                       smithy.SchemaExtensions
-	eModelStatus                                                 smithy.SchemaExtensions
-	eModelStatus_ACTIVE                                          smithy.SchemaExtensions
-	eModelStatus_LEGACY                                          smithy.SchemaExtensions
-	eModelStatus_DEPRECATED                                      smithy.SchemaExtensions
-	eModelStatus_PREVIEW                                         smithy.SchemaExtensions
-	e_ModelSummaries                                             smithy.SchemaExtensions
-	e_ModelSummaries_member                                      smithy.SchemaExtensions
-	eModelSummary                                                smithy.SchemaExtensions
-	eModelSummary_modelId                                        smithy.SchemaExtensions
-	eModelSummary_modelLifecycle                                 smithy.SchemaExtensions
-	eModelSummary_minimumCompatibilityVersion                    smithy.SchemaExtensions
-	e_NextToken                                                  smithy.SchemaExtensions
-	e_NonBlankString                                             smithy.SchemaExtensions
-	eResourceNotFoundException                                   smithy.SchemaExtensions
-	eResourceNotFoundException_message                           smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                        smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                      smithy.SchemaExtensions
-	e_S3BucketName                                               smithy.SchemaExtensions
-	e_S3KeyPrefix                                                smithy.SchemaExtensions
-	e_SensitiveDocument                                          smithy.SchemaExtensions
-	e_SensitiveString                                            smithy.SchemaExtensions
-	eServiceQuotaExceededException                               smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                       smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                    smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                     smithy.SchemaExtensions
-	e_SessionSummaries                                           smithy.SchemaExtensions
-	e_SessionSummaries_member                                    smithy.SchemaExtensions
-	eSessionSummary                                              smithy.SchemaExtensions
-	eSessionSummary_sessionId                                    smithy.SchemaExtensions
-	eSortOrder                                                   smithy.SchemaExtensions
-	eSortOrder_ASC                                               smithy.SchemaExtensions
-	eSortOrder_DESC                                              smithy.SchemaExtensions
-	e_Task                                                       smithy.SchemaExtensions
-	eThrottlingException                                         smithy.SchemaExtensions
-	eThrottlingException_message                                 smithy.SchemaExtensions
-	eThrottlingException_serviceCode                             smithy.SchemaExtensions
-	eThrottlingException_quotaCode                               smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                       smithy.SchemaExtensions
-	e_ToolDescription                                            smithy.SchemaExtensions
-	eToolInputSchema                                             smithy.SchemaExtensions
-	eToolInputSchema_json                                        smithy.SchemaExtensions
-	e_ToolInputSchemaDocument                                    smithy.SchemaExtensions
-	e_ToolName                                                   smithy.SchemaExtensions
-	eToolSpec                                                    smithy.SchemaExtensions
-	eToolSpec_name                                               smithy.SchemaExtensions
-	eToolSpec_description                                        smithy.SchemaExtensions
-	eToolSpec_inputSchema                                        smithy.SchemaExtensions
-	e_ToolSpecs                                                  smithy.SchemaExtensions
-	e_ToolSpecs_member                                           smithy.SchemaExtensions
-	eTraceLocation                                               smithy.SchemaExtensions
-	eTraceLocation_locationType                                  smithy.SchemaExtensions
-	eTraceLocation_location                                      smithy.SchemaExtensions
-	eTraceLocationType                                           smithy.SchemaExtensions
-	eTraceLocationType_S3                                        smithy.SchemaExtensions
-	e_UuidString                                                 smithy.SchemaExtensions
-	eValidationException                                         smithy.SchemaExtensions
-	eValidationException_message                                 smithy.SchemaExtensions
-	eValidationException_reason                                  smithy.SchemaExtensions
-	eValidationException_fieldList                               smithy.SchemaExtensions
-	eValidationExceptionField                                    smithy.SchemaExtensions
-	eValidationExceptionField_name                               smithy.SchemaExtensions
-	eValidationExceptionField_message                            smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                               smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                        smithy.SchemaExtensions
-	eValidationExceptionReason                                   smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED           smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_STATUS                    smithy.SchemaExtensions
-	eValidationExceptionReason_GUARDRAIL_INTERVENED              smithy.SchemaExtensions
-	e_WorkflowDefinitionArn                                      smithy.SchemaExtensions
-	e_WorkflowDefinitionName                                     smithy.SchemaExtensions
-	eWorkflowDefinitionStatus                                    smithy.SchemaExtensions
-	eWorkflowDefinitionStatus_ACTIVE                             smithy.SchemaExtensions
-	eWorkflowDefinitionStatus_DELETING                           smithy.SchemaExtensions
-	e_WorkflowDefinitionSummaries                                smithy.SchemaExtensions
-	e_WorkflowDefinitionSummaries_member                         smithy.SchemaExtensions
-	eWorkflowDefinitionSummary                                   smithy.SchemaExtensions
-	eWorkflowDefinitionSummary_workflowDefinitionArn             smithy.SchemaExtensions
-	eWorkflowDefinitionSummary_workflowDefinitionName            smithy.SchemaExtensions
-	eWorkflowDefinitionSummary_createdAt                         smithy.SchemaExtensions
-	eWorkflowDefinitionSummary_status                            smithy.SchemaExtensions
-	e_WorkflowDescription                                        smithy.SchemaExtensions
-	eWorkflowExportConfig                                        smithy.SchemaExtensions
-	eWorkflowExportConfig_s3BucketName                           smithy.SchemaExtensions
-	eWorkflowExportConfig_s3KeyPrefix                            smithy.SchemaExtensions
-	e_WorkflowRunArn                                             smithy.SchemaExtensions
-	eWorkflowRunStatus                                           smithy.SchemaExtensions
-	eWorkflowRunStatus_RUNNING                                   smithy.SchemaExtensions
-	eWorkflowRunStatus_SUCCEEDED                                 smithy.SchemaExtensions
-	eWorkflowRunStatus_FAILED                                    smithy.SchemaExtensions
-	eWorkflowRunStatus_TIMED_OUT                                 smithy.SchemaExtensions
-	eWorkflowRunStatus_DELETING                                  smithy.SchemaExtensions
-	e_WorkflowRunSummaries                                       smithy.SchemaExtensions
-	e_WorkflowRunSummaries_member                                smithy.SchemaExtensions
-	eWorkflowRunSummary                                          smithy.SchemaExtensions
-	eWorkflowRunSummary_workflowRunArn                           smithy.SchemaExtensions
-	eWorkflowRunSummary_workflowRunId                            smithy.SchemaExtensions
-	eWorkflowRunSummary_status                                   smithy.SchemaExtensions
-	eWorkflowRunSummary_startedAt                                smithy.SchemaExtensions
-	eWorkflowRunSummary_endedAt                                  smithy.SchemaExtensions
-	eWorkflowRunSummary_traceLocation                            smithy.SchemaExtensions
-	eCreateActRequest                                            smithy.SchemaExtensions
-	eCreateActRequest_workflowDefinitionName                     smithy.SchemaExtensions
-	eCreateActRequest_workflowRunId                              smithy.SchemaExtensions
-	eCreateActRequest_sessionId                                  smithy.SchemaExtensions
-	eCreateActRequest_task                                       smithy.SchemaExtensions
-	eCreateActRequest_toolSpecs                                  smithy.SchemaExtensions
-	eCreateActRequest_clientToken                                smithy.SchemaExtensions
-	eCreateActResponse                                           smithy.SchemaExtensions
-	eCreateActResponse_actId                                     smithy.SchemaExtensions
-	eCreateActResponse_status                                    smithy.SchemaExtensions
-	eCreateSessionRequest                                        smithy.SchemaExtensions
-	eCreateSessionRequest_workflowDefinitionName                 smithy.SchemaExtensions
-	eCreateSessionRequest_workflowRunId                          smithy.SchemaExtensions
-	eCreateSessionRequest_clientToken                            smithy.SchemaExtensions
-	eCreateSessionResponse                                       smithy.SchemaExtensions
-	eCreateSessionResponse_sessionId                             smithy.SchemaExtensions
-	eCreateWorkflowDefinitionRequest                             smithy.SchemaExtensions
-	eCreateWorkflowDefinitionRequest_name                        smithy.SchemaExtensions
-	eCreateWorkflowDefinitionRequest_description                 smithy.SchemaExtensions
-	eCreateWorkflowDefinitionRequest_exportConfig                smithy.SchemaExtensions
-	eCreateWorkflowDefinitionRequest_clientToken                 smithy.SchemaExtensions
-	eCreateWorkflowDefinitionResponse                            smithy.SchemaExtensions
-	eCreateWorkflowDefinitionResponse_status                     smithy.SchemaExtensions
-	eCreateWorkflowRunRequest                                    smithy.SchemaExtensions
-	eCreateWorkflowRunRequest_workflowDefinitionName             smithy.SchemaExtensions
-	eCreateWorkflowRunRequest_modelId                            smithy.SchemaExtensions
-	eCreateWorkflowRunRequest_clientToken                        smithy.SchemaExtensions
-	eCreateWorkflowRunRequest_logGroupName                       smithy.SchemaExtensions
-	eCreateWorkflowRunRequest_clientInfo                         smithy.SchemaExtensions
-	eCreateWorkflowRunResponse                                   smithy.SchemaExtensions
-	eCreateWorkflowRunResponse_workflowRunId                     smithy.SchemaExtensions
-	eCreateWorkflowRunResponse_status                            smithy.SchemaExtensions
-	eDeleteWorkflowDefinitionRequest                             smithy.SchemaExtensions
-	eDeleteWorkflowDefinitionRequest_workflowDefinitionName      smithy.SchemaExtensions
-	eDeleteWorkflowDefinitionResponse                            smithy.SchemaExtensions
-	eDeleteWorkflowDefinitionResponse_status                     smithy.SchemaExtensions
-	eDeleteWorkflowRunRequest                                    smithy.SchemaExtensions
-	eDeleteWorkflowRunRequest_workflowDefinitionName             smithy.SchemaExtensions
-	eDeleteWorkflowRunRequest_workflowRunId                      smithy.SchemaExtensions
-	eDeleteWorkflowRunResponse                                   smithy.SchemaExtensions
-	eDeleteWorkflowRunResponse_status                            smithy.SchemaExtensions
-	eGetWorkflowDefinitionRequest                                smithy.SchemaExtensions
-	eGetWorkflowDefinitionRequest_workflowDefinitionName         smithy.SchemaExtensions
-	eGetWorkflowDefinitionResponse                               smithy.SchemaExtensions
-	eGetWorkflowDefinitionResponse_name                          smithy.SchemaExtensions
-	eGetWorkflowDefinitionResponse_arn                           smithy.SchemaExtensions
-	eGetWorkflowDefinitionResponse_createdAt                     smithy.SchemaExtensions
-	eGetWorkflowDefinitionResponse_description                   smithy.SchemaExtensions
-	eGetWorkflowDefinitionResponse_exportConfig                  smithy.SchemaExtensions
-	eGetWorkflowDefinitionResponse_status                        smithy.SchemaExtensions
-	eGetWorkflowRunRequest                                       smithy.SchemaExtensions
-	eGetWorkflowRunRequest_workflowDefinitionName                smithy.SchemaExtensions
-	eGetWorkflowRunRequest_workflowRunId                         smithy.SchemaExtensions
-	eGetWorkflowRunResponse                                      smithy.SchemaExtensions
-	eGetWorkflowRunResponse_workflowRunArn                       smithy.SchemaExtensions
-	eGetWorkflowRunResponse_workflowRunId                        smithy.SchemaExtensions
-	eGetWorkflowRunResponse_status                               smithy.SchemaExtensions
-	eGetWorkflowRunResponse_startedAt                            smithy.SchemaExtensions
-	eGetWorkflowRunResponse_endedAt                              smithy.SchemaExtensions
-	eGetWorkflowRunResponse_modelId                              smithy.SchemaExtensions
-	eGetWorkflowRunResponse_logGroupName                         smithy.SchemaExtensions
-	eInvokeActStepRequest                                        smithy.SchemaExtensions
-	eInvokeActStepRequest_workflowDefinitionName                 smithy.SchemaExtensions
-	eInvokeActStepRequest_workflowRunId                          smithy.SchemaExtensions
-	eInvokeActStepRequest_sessionId                              smithy.SchemaExtensions
-	eInvokeActStepRequest_actId                                  smithy.SchemaExtensions
-	eInvokeActStepRequest_callResults                            smithy.SchemaExtensions
-	eInvokeActStepRequest_previousStepId                         smithy.SchemaExtensions
-	eInvokeActStepResponse                                       smithy.SchemaExtensions
-	eInvokeActStepResponse_calls                                 smithy.SchemaExtensions
-	eInvokeActStepResponse_stepId                                smithy.SchemaExtensions
-	eListActsRequest                                             smithy.SchemaExtensions
-	eListActsRequest_workflowDefinitionName                      smithy.SchemaExtensions
-	eListActsRequest_workflowRunId                               smithy.SchemaExtensions
-	eListActsRequest_sessionId                                   smithy.SchemaExtensions
-	eListActsRequest_maxResults                                  smithy.SchemaExtensions
-	eListActsRequest_nextToken                                   smithy.SchemaExtensions
-	eListActsRequest_sortOrder                                   smithy.SchemaExtensions
-	eListActsResponse                                            smithy.SchemaExtensions
-	eListActsResponse_actSummaries                               smithy.SchemaExtensions
-	eListActsResponse_nextToken                                  smithy.SchemaExtensions
-	eListModelsRequest                                           smithy.SchemaExtensions
-	eListModelsRequest_clientCompatibilityVersion                smithy.SchemaExtensions
-	eListModelsResponse                                          smithy.SchemaExtensions
-	eListModelsResponse_modelSummaries                           smithy.SchemaExtensions
-	eListModelsResponse_modelAliases                             smithy.SchemaExtensions
-	eListModelsResponse_compatibilityInformation                 smithy.SchemaExtensions
-	eListSessionsRequest                                         smithy.SchemaExtensions
-	eListSessionsRequest_workflowDefinitionName                  smithy.SchemaExtensions
-	eListSessionsRequest_workflowRunId                           smithy.SchemaExtensions
-	eListSessionsRequest_maxResults                              smithy.SchemaExtensions
-	eListSessionsRequest_nextToken                               smithy.SchemaExtensions
-	eListSessionsRequest_sortOrder                               smithy.SchemaExtensions
-	eListSessionsResponse                                        smithy.SchemaExtensions
-	eListSessionsResponse_sessionSummaries                       smithy.SchemaExtensions
-	eListSessionsResponse_nextToken                              smithy.SchemaExtensions
-	eListWorkflowDefinitionsRequest                              smithy.SchemaExtensions
-	eListWorkflowDefinitionsRequest_maxResults                   smithy.SchemaExtensions
-	eListWorkflowDefinitionsRequest_nextToken                    smithy.SchemaExtensions
-	eListWorkflowDefinitionsRequest_sortOrder                    smithy.SchemaExtensions
-	eListWorkflowDefinitionsResponse                             smithy.SchemaExtensions
-	eListWorkflowDefinitionsResponse_workflowDefinitionSummaries smithy.SchemaExtensions
-	eListWorkflowDefinitionsResponse_nextToken                   smithy.SchemaExtensions
-	eListWorkflowRunsRequest                                     smithy.SchemaExtensions
-	eListWorkflowRunsRequest_workflowDefinitionName              smithy.SchemaExtensions
-	eListWorkflowRunsRequest_maxResults                          smithy.SchemaExtensions
-	eListWorkflowRunsRequest_nextToken                           smithy.SchemaExtensions
-	eListWorkflowRunsRequest_sortOrder                           smithy.SchemaExtensions
-	eListWorkflowRunsResponse                                    smithy.SchemaExtensions
-	eListWorkflowRunsResponse_workflowRunSummaries               smithy.SchemaExtensions
-	eListWorkflowRunsResponse_nextToken                          smithy.SchemaExtensions
-	eUpdateActRequest                                            smithy.SchemaExtensions
-	eUpdateActRequest_workflowDefinitionName                     smithy.SchemaExtensions
-	eUpdateActRequest_workflowRunId                              smithy.SchemaExtensions
-	eUpdateActRequest_sessionId                                  smithy.SchemaExtensions
-	eUpdateActRequest_actId                                      smithy.SchemaExtensions
-	eUpdateActRequest_status                                     smithy.SchemaExtensions
-	eUpdateActRequest_error                                      smithy.SchemaExtensions
-	eUpdateActResponse                                           smithy.SchemaExtensions
-	eUpdateWorkflowRunRequest                                    smithy.SchemaExtensions
-	eUpdateWorkflowRunRequest_workflowDefinitionName             smithy.SchemaExtensions
-	eUpdateWorkflowRunRequest_workflowRunId                      smithy.SchemaExtensions
-	eUpdateWorkflowRunRequest_status                             smithy.SchemaExtensions
-	eUpdateWorkflowRunResponse                                   smithy.SchemaExtensions
+const ns = "com.amazonaws.novaact"
+
+const (
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateAct                        = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CreateAct"}
-	iCreateSession                    = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CreateSession"}
-	iCreateWorkflowDefinition         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CreateWorkflowDefinition"}
-	iCreateWorkflowRun                = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CreateWorkflowRun"}
-	iDeleteWorkflowDefinition         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "DeleteWorkflowDefinition"}
-	iDeleteWorkflowRun                = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "DeleteWorkflowRun"}
-	iGetWorkflowDefinition            = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "GetWorkflowDefinition"}
-	iGetWorkflowRun                   = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "GetWorkflowRun"}
-	iInvokeActStep                    = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "InvokeActStep"}
-	iListActs                         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListActs"}
-	iListModels                       = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListModels"}
-	iListSessions                     = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListSessions"}
-	iListWorkflowDefinitions          = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListWorkflowDefinitions"}
-	iListWorkflowRuns                 = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListWorkflowRuns"}
-	iUpdateAct                        = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "UpdateAct"}
-	iUpdateWorkflowRun                = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "UpdateWorkflowRun"}
-	i_AmazonNovaAgentsDataPlane       = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "AmazonNovaAgentsDataPlane"}
-	iAccessDeniedException            = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "AccessDeniedException"}
-	iActError                         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ActError"}
-	iActStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ActStatus"}
-	i_ActSummaries                    = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ActSummaries"}
-	iActSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ActSummary"}
-	iCall                             = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "Call"}
-	i_CallId                          = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CallId"}
-	iCallResult                       = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CallResult"}
-	iCallResultContent                = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CallResultContent"}
-	i_CallResultContents              = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CallResultContents"}
-	i_CallResults                     = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CallResults"}
-	i_Calls                           = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "Calls"}
-	iClientInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ClientInfo"}
-	i_ClientToken                     = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ClientToken"}
-	i_CloudWatchLogGroupName          = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CloudWatchLogGroupName"}
-	iCompatibilityInformation         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CompatibilityInformation"}
-	iConflictException                = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ConflictException"}
-	i_DateTimestamp                   = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "DateTimestamp"}
-	iInternalServerException          = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "InternalServerException"}
-	iInternalServerExceptionReason    = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "InternalServerExceptionReason"}
-	i_MaxResults                      = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "MaxResults"}
-	iModelAlias                       = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ModelAlias"}
-	i_ModelAliases                    = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ModelAliases"}
-	i_ModelId                         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ModelId"}
-	i_ModelIdList                     = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ModelIdList"}
-	iModelLifecycle                   = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ModelLifecycle"}
-	iModelStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ModelStatus"}
-	i_ModelSummaries                  = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ModelSummaries"}
-	iModelSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ModelSummary"}
-	i_NextToken                       = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "NextToken"}
-	i_NonBlankString                  = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "NonBlankString"}
-	iResourceNotFoundException        = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ResourceNotFoundException"}
-	i_S3BucketName                    = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "S3BucketName"}
-	i_S3KeyPrefix                     = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "S3KeyPrefix"}
-	i_SensitiveDocument               = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "SensitiveDocument"}
-	i_SensitiveString                 = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "SensitiveString"}
-	iServiceQuotaExceededException    = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ServiceQuotaExceededException"}
-	i_SessionSummaries                = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "SessionSummaries"}
-	iSessionSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "SessionSummary"}
-	iSortOrder                        = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "SortOrder"}
-	i_Task                            = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "Task"}
-	iThrottlingException              = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ThrottlingException"}
-	i_ToolDescription                 = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ToolDescription"}
-	iToolInputSchema                  = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ToolInputSchema"}
-	i_ToolInputSchemaDocument         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ToolInputSchemaDocument"}
-	i_ToolName                        = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ToolName"}
-	iToolSpec                         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ToolSpec"}
-	i_ToolSpecs                       = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ToolSpecs"}
-	iTraceLocation                    = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "TraceLocation"}
-	iTraceLocationType                = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "TraceLocationType"}
-	i_UuidString                      = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "UuidString"}
-	iValidationException              = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ValidationException"}
-	iValidationExceptionField         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList    = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason        = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ValidationExceptionReason"}
-	i_WorkflowDefinitionArn           = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "WorkflowDefinitionArn"}
-	i_WorkflowDefinitionName          = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "WorkflowDefinitionName"}
-	iWorkflowDefinitionStatus         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "WorkflowDefinitionStatus"}
-	i_WorkflowDefinitionSummaries     = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "WorkflowDefinitionSummaries"}
-	iWorkflowDefinitionSummary        = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "WorkflowDefinitionSummary"}
-	i_WorkflowDescription             = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "WorkflowDescription"}
-	iWorkflowExportConfig             = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "WorkflowExportConfig"}
-	i_WorkflowRunArn                  = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "WorkflowRunArn"}
-	iWorkflowRunStatus                = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "WorkflowRunStatus"}
-	i_WorkflowRunSummaries            = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "WorkflowRunSummaries"}
-	iWorkflowRunSummary               = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "WorkflowRunSummary"}
-	iCreateActRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CreateActRequest"}
-	iCreateActResponse                = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CreateActResponse"}
-	iCreateSessionRequest             = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CreateSessionRequest"}
-	iCreateSessionResponse            = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CreateSessionResponse"}
-	iCreateWorkflowDefinitionRequest  = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CreateWorkflowDefinitionRequest"}
-	iCreateWorkflowDefinitionResponse = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CreateWorkflowDefinitionResponse"}
-	iCreateWorkflowRunRequest         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CreateWorkflowRunRequest"}
-	iCreateWorkflowRunResponse        = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "CreateWorkflowRunResponse"}
-	iDeleteWorkflowDefinitionRequest  = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "DeleteWorkflowDefinitionRequest"}
-	iDeleteWorkflowDefinitionResponse = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "DeleteWorkflowDefinitionResponse"}
-	iDeleteWorkflowRunRequest         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "DeleteWorkflowRunRequest"}
-	iDeleteWorkflowRunResponse        = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "DeleteWorkflowRunResponse"}
-	iGetWorkflowDefinitionRequest     = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "GetWorkflowDefinitionRequest"}
-	iGetWorkflowDefinitionResponse    = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "GetWorkflowDefinitionResponse"}
-	iGetWorkflowRunRequest            = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "GetWorkflowRunRequest"}
-	iGetWorkflowRunResponse           = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "GetWorkflowRunResponse"}
-	iInvokeActStepRequest             = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "InvokeActStepRequest"}
-	iInvokeActStepResponse            = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "InvokeActStepResponse"}
-	iListActsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListActsRequest"}
-	iListActsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListActsResponse"}
-	iListModelsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListModelsRequest"}
-	iListModelsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListModelsResponse"}
-	iListSessionsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListSessionsRequest"}
-	iListSessionsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListSessionsResponse"}
-	iListWorkflowDefinitionsRequest   = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListWorkflowDefinitionsRequest"}
-	iListWorkflowDefinitionsResponse  = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListWorkflowDefinitionsResponse"}
-	iListWorkflowRunsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListWorkflowRunsRequest"}
-	iListWorkflowRunsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "ListWorkflowRunsResponse"}
-	iUpdateActRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "UpdateActRequest"}
-	iUpdateActResponse                = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "UpdateActResponse"}
-	iUpdateWorkflowRunRequest         = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "UpdateWorkflowRunRequest"}
-	iUpdateWorkflowRunResponse        = smithy.ShapeName{Namespace: "com.amazonaws.novaact", Name: "UpdateWorkflowRunResponse"}
-	pString                           = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var ediOK,
+	erwZs,
+	eLdLR,
+	edK4x,
+	eHUKm,
+	epEVr,
+	eWnvM,
+	ej0jE,
+	eq2ZK,
+	exZ6G,
+	e0Tpz,
+	eR5oh,
+	eDBdo,
+	eTvo3,
+	eQKUl,
+	erNKv,
+	eonIT,
+	erhKV, eeVOu,
+	eeYKS, eafrQ, e8pnd,
+	eK0T6, eqTEU, eh0Ki, etMHR, e8ZjJ, eH9W3, e9ASN,
+	eJk8l, eBEw4,
+	e7ww4, ejROg, eGeTm, eNHww, eInLa, eps0U, ellvT, eQDyz,
+	eHmrG, eRaH9, eCgEO, e9rxS,
+	eyxKe,
+	eQEQA, edj0s, eAvGC,
+	eHdp3, e6hqJ,
+	eTKRu, em6vA,
+	e3vC1, e6TXC,
+	enEya, ecdlm,
+	eUhz6, ep4wx, e8LJ0,
+	eMQq9,
+	e2SPV,
+	eBSUP, eYg6p, eLnpa, ejJp4,
+	erXRE, eXdI4, euFRI, erLQn,
+	e3KHP,
+	ew1MU, eFXmQ, eYgVK, erxUU,
+	eXwBg, efwii, eTYWi,
+	eXYwW,
+	eo6vw, e8wQd, eRcYG, eMZ7n,
+	es3wV, e60kE,
+	eA2tj,
+	eXflS, e8T8U,
+	e8arR, ez5lt,
+	eqCM2, eapm1, eqJw5, e5Evl, e1Cx0,
+	eu2ry, e5OaY,
+	er1ww, eiEhG, e9Eg7, ey11y,
+	eEW8R,
+	egn5x,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eoY9E,
+	eM5VI,
+	ePJo8,
+	eoSOf,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	e1lrN, egUqk,
+	eusPe, ey2mY,
+	eUAS0, eP1y3, eaJgr,
+	e482v,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	ehDva,
+	ezDmK, eQs0o,
+	efQdG,
+	eUfVO,
+	eAiaq, eR6Ae, eywXt, eRJv5,
+	eqqw2, eXDWD,
+	eHlQ5, eEFaL, eYoOW,
+	erMIR, eN7iR,
+	e6nRv,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eY0BF, eATlw, en0v0,
+	eqfbN,
+	eAPVk,
+	et3nx, ePhqa, eFHYx,
+	eS4Jn, eG4Dy,
+	e3f4z, eawMc, e5iex, eBDXu, exdJm,
+	eg7Ww,
+	eDAMJ, eRNqY, efMFy,
+	eNR4S,
+	eUbm3, eGqM6, eBuaq, eYfBV, eIZTF, e6fBv,
+	e7uyT, ejDV3,
+	exHb5, eVUwM, el1lN, eQ7Qv, eq6kR, eTdhb, eR2N6,
+	eD9Bc, e0UmR, evJ1F, emXJl, e78yi, eciXq, eDcRa,
+	eDA79, edyh0, eIPJh,
+	eQNCw, eWVjv, eoRVW, etNDV,
+	egulc, eawIh,
+	egL4i, eeN92, eDaKd, eFIDO, el0yQ,
+	eKhRF, eweGw,
+	e4qku, erlyJ, eLGPr, eXuLI, eX2KY, ePO9j,
+	eRAkO, eOX8h, eAbLK,
+	eSRps, eZNqN,
+	eoXHd, esQgG,
+	ekfXz, e4TJH, eSano,
+	euQCy, eJ4Cc,
+	eADW1, eSslZ,
+	en0NK, eSmLN, eg4ev, eslLy, eFqEp, eNGSg, eI8mC,
+	eiNXf, eCZMT, eQEbh,
+	ezUCf, ew8oS, eVfau, elAZV, ek6Qs, eog3O, ehb62, eB5WV,
+	eU5ui, ezfUE, eoinu, eGfoc, eIcAa, eRFiV, eVBXP,
+	eoMkh, eHvSJ, egMTB,
+	enUbo, efAwV, eD2Ma, e1pma, e0qTi, e2HZy, ezqdY,
+	eQF7a, eDtcd, e1e4y,
+	eYQFn, envgF,
+	e1H7G, eIlpf, eYPQb, eWBOX,
+	eKRoi, eJSrw, ei1cK, edMrb, eJJUr, eqecP,
+	eB541, euml2, e2Z79,
+	eM1wz, eR8fi, eF1w7, eyPSu,
+	eeGNO, eW1El, ed4nm,
+	eeLDu, edKR2, evC6k, eCIQA, efVzr,
+	euxMc, ecwaA, e5pmK,
+	eiR1b, eFfd1, e5adH, eNVcT, eRQSP, eaPvN, eEYAT,
+	etR1R,
+	eEX7w, eehnY, eA2Zi, ekQ3J,
+	epH8c smithy.SchemaExtensions
+
+var idiOK = n("CreateAct")
+var irwZs = n("CreateSession")
+var iLdLR = n("CreateWorkflowDefinition")
+var idK4x = n("CreateWorkflowRun")
+var iHUKm = n("DeleteWorkflowDefinition")
+var ipEVr = n("DeleteWorkflowRun")
+var iWnvM = n("GetWorkflowDefinition")
+var ij0jE = n("GetWorkflowRun")
+var iq2ZK = n("InvokeActStep")
+var ixZ6G = n("ListActs")
+var i0Tpz = n("ListModels")
+var iR5oh = n("ListSessions")
+var iDBdo = n("ListWorkflowDefinitions")
+var iTvo3 = n("ListWorkflowRuns")
+var iQKUl = n("UpdateAct")
+var irNKv = n("UpdateWorkflowRun")
+var ionIT = n("AmazonNovaAgentsDataPlane")
+var irhKV = n("AccessDeniedException")
+var ieYKS = n("ActError")
+var iK0T6 = n("ActStatus")
+var iJk8l = n("ActSummaries")
+var i7ww4 = n("ActSummary")
+var iHmrG = n("Call")
+var iyxKe = n("CallId")
+var iQEQA = n("CallResult")
+var iHdp3 = n("CallResultContent")
+var iTKRu = n("CallResultContents")
+var i3vC1 = n("CallResults")
+var inEya = n("Calls")
+var iUhz6 = n("ClientInfo")
+var iMQq9 = n("ClientToken")
+var i2SPV = n("CloudWatchLogGroupName")
+var iBSUP = n("CompatibilityInformation")
+var irXRE = n("ConflictException")
+var i3KHP = n("DateTimestamp")
+var iw1MU = n("InternalServerException")
+var iXwBg = n("InternalServerExceptionReason")
+var iXYwW = n("MaxResults")
+var io6vw = n("ModelAlias")
+var is3wV = n("ModelAliases")
+var iA2tj = n("ModelId")
+var iXflS = n("ModelIdList")
+var i8arR = n("ModelLifecycle")
+var iqCM2 = n("ModelStatus")
+var iu2ry = n("ModelSummaries")
+var ir1ww = n("ModelSummary")
+var iEW8R = n("NextToken")
+var ign5x = n("NonBlankString")
+var ivunP = n("ResourceNotFoundException")
+var ioY9E = n("S3BucketName")
+var iM5VI = n("S3KeyPrefix")
+var iPJo8 = n("SensitiveDocument")
+var ioSOf = n("SensitiveString")
+var i0a0b = n("ServiceQuotaExceededException")
+var i1lrN = n("SessionSummaries")
+var iusPe = n("SessionSummary")
+var iUAS0 = n("SortOrder")
+var i482v = n("Task")
+var iOkKV = n("ThrottlingException")
+var ihDva = n("ToolDescription")
+var izDmK = n("ToolInputSchema")
+var ifQdG = n("ToolInputSchemaDocument")
+var iUfVO = n("ToolName")
+var iAiaq = n("ToolSpec")
+var iqqw2 = n("ToolSpecs")
+var iHlQ5 = n("TraceLocation")
+var irMIR = n("TraceLocationType")
+var i6nRv = n("UuidString")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var iqfbN = n("WorkflowDefinitionArn")
+var iAPVk = n("WorkflowDefinitionName")
+var it3nx = n("WorkflowDefinitionStatus")
+var iS4Jn = n("WorkflowDefinitionSummaries")
+var i3f4z = n("WorkflowDefinitionSummary")
+var ig7Ww = n("WorkflowDescription")
+var iDAMJ = n("WorkflowExportConfig")
+var iNR4S = n("WorkflowRunArn")
+var iUbm3 = n("WorkflowRunStatus")
+var i7uyT = n("WorkflowRunSummaries")
+var ixHb5 = n("WorkflowRunSummary")
+var iD9Bc = n("CreateActRequest")
+var iDA79 = n("CreateActResponse")
+var iQNCw = n("CreateSessionRequest")
+var igulc = n("CreateSessionResponse")
+var igL4i = n("CreateWorkflowDefinitionRequest")
+var iKhRF = n("CreateWorkflowDefinitionResponse")
+var i4qku = n("CreateWorkflowRunRequest")
+var iRAkO = n("CreateWorkflowRunResponse")
+var iSRps = n("DeleteWorkflowDefinitionRequest")
+var ioXHd = n("DeleteWorkflowDefinitionResponse")
+var ikfXz = n("DeleteWorkflowRunRequest")
+var iuQCy = n("DeleteWorkflowRunResponse")
+var iADW1 = n("GetWorkflowDefinitionRequest")
+var in0NK = n("GetWorkflowDefinitionResponse")
+var iiNXf = n("GetWorkflowRunRequest")
+var izUCf = n("GetWorkflowRunResponse")
+var iU5ui = n("InvokeActStepRequest")
+var ioMkh = n("InvokeActStepResponse")
+var inUbo = n("ListActsRequest")
+var iQF7a = n("ListActsResponse")
+var iYQFn = n("ListModelsRequest")
+var i1H7G = n("ListModelsResponse")
+var iKRoi = n("ListSessionsRequest")
+var iB541 = n("ListSessionsResponse")
+var iM1wz = n("ListWorkflowDefinitionsRequest")
+var ieGNO = n("ListWorkflowDefinitionsResponse")
+var ieLDu = n("ListWorkflowRunsRequest")
+var iuxMc = n("ListWorkflowRunsResponse")
+var iiR1b = n("UpdateActRequest")
+var itR1R = n("UpdateActResponse")
+var iEX7w = n("UpdateWorkflowRunRequest")
+var ipH8c = n("UpdateWorkflowRunResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}/sessions/{sessionId}/acts",
 	Code: 201}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}/sessions",
 	Code: 201}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workflow-definitions",
 	Code: 201}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workflow-definitions/{workflowDefinitionName}/workflow-runs",
 	Code: 201}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workflow-definitions/{workflowDefinitionName}",
-	Code: 202}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/workflow-definitions/{workflowDefinitionName}",
+	Code: 202}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}",
 	Code: 202}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/workflow-definitions/{workflowDefinitionName}",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}/sessions/{sessionId}/acts/{actId}/invoke-step/",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/workflow-definitions/{workflowDefinitionName}/acts",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/models",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}",
-	Code: 200}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workflow-definitions",
+	URI:  "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}",
 	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workflow-definitions",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/workflow-definitions/{workflowDefinitionName}/workflow-runs",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}/sessions/{sessionId}/acts/{actId}",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "workflowRunId"}}, DirectMask: 0x10}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sessionId"}}, DirectMask: 0x10}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientCompatibilityVersion"}}, DirectMask: 0x10}
-
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mActError = smithy.SchemaMembers{List: []*smithy.Schema{&sActError_message, &sActError_type}}
-var mActStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sActStatus_RUNNING, &sActStatus_PENDING_CLIENT_ACTION, &sActStatus_PENDING_HUMAN_ACTION, &sActStatus_SUCCEEDED, &sActStatus_FAILED, &sActStatus_TIMED_OUT}}
-var m_ActSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActSummaries_member}}
-var mActSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sActSummary_workflowRunId, &sActSummary_sessionId, &sActSummary_actId, &sActSummary_status, &sActSummary_startedAt, &sActSummary_endedAt, &sActSummary_traceLocation}}
-var mCall = smithy.SchemaMembers{List: []*smithy.Schema{&sCall_callId, &sCall_input, &sCall_name}}
-var mCallResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCallResult_callId, &sCallResult_content}}
-var mCallResultContent = smithy.SchemaMembers{List: []*smithy.Schema{&sCallResultContent_text}}
-var m_CallResultContents = smithy.SchemaMembers{List: []*smithy.Schema{&s_CallResultContents_member}}
-var m_CallResults = smithy.SchemaMembers{List: []*smithy.Schema{&s_CallResults_member}}
-var m_Calls = smithy.SchemaMembers{List: []*smithy.Schema{&s_Calls_member}}
-var mClientInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sClientInfo_compatibilityVersion, &sClientInfo_sdkVersion}}
-var mCompatibilityInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sCompatibilityInformation_clientCompatibilityVersion, &sCompatibilityInformation_supportedModelIds, &sCompatibilityInformation_message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds, &sInternalServerException_reason}}
-var mInternalServerExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerExceptionReason_INVALID_MODEL_GENERATION, &sInternalServerExceptionReason_TOKEN_LIMIT_EXCEEDED}}
-var mModelAlias = smithy.SchemaMembers{List: []*smithy.Schema{&sModelAlias_aliasName, &sModelAlias_latestModelId, &sModelAlias_resolvedModelId}}
-var m_ModelAliases = smithy.SchemaMembers{List: []*smithy.Schema{&s_ModelAliases_member}}
-var m_ModelIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ModelIdList_member}}
-var mModelLifecycle = smithy.SchemaMembers{List: []*smithy.Schema{&sModelLifecycle_status}}
-var mModelStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sModelStatus_ACTIVE, &sModelStatus_LEGACY, &sModelStatus_DEPRECATED, &sModelStatus_PREVIEW}}
-var m_ModelSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ModelSummaries_member}}
-var mModelSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sModelSummary_modelId, &sModelSummary_modelLifecycle, &sModelSummary_minimumCompatibilityVersion}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var m_SessionSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_SessionSummaries_member}}
-var mSessionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionSummary_sessionId}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASC, &sSortOrder_DESC}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mToolInputSchema = smithy.SchemaMembers{List: []*smithy.Schema{&sToolInputSchema_json}}
-var mToolSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sToolSpec_name, &sToolSpec_description, &sToolSpec_inputSchema}}
-var m_ToolSpecs = smithy.SchemaMembers{List: []*smithy.Schema{&s_ToolSpecs_member}}
-var mTraceLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sTraceLocation_locationType, &sTraceLocation_location}}
-var mTraceLocationType = smithy.SchemaMembers{List: []*smithy.Schema{&sTraceLocationType_S3}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_INVALID_STATUS, &sValidationExceptionReason_GUARDRAIL_INTERVENED}}
-var mWorkflowDefinitionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowDefinitionStatus_ACTIVE, &sWorkflowDefinitionStatus_DELETING}}
-var m_WorkflowDefinitionSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkflowDefinitionSummaries_member}}
-var mWorkflowDefinitionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowDefinitionSummary_workflowDefinitionArn, &sWorkflowDefinitionSummary_workflowDefinitionName, &sWorkflowDefinitionSummary_createdAt, &sWorkflowDefinitionSummary_status}}
-var mWorkflowExportConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowExportConfig_s3BucketName, &sWorkflowExportConfig_s3KeyPrefix}}
-var mWorkflowRunStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowRunStatus_RUNNING, &sWorkflowRunStatus_SUCCEEDED, &sWorkflowRunStatus_FAILED, &sWorkflowRunStatus_TIMED_OUT, &sWorkflowRunStatus_DELETING}}
-var m_WorkflowRunSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkflowRunSummaries_member}}
-var mWorkflowRunSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkflowRunSummary_workflowRunArn, &sWorkflowRunSummary_workflowRunId, &sWorkflowRunSummary_status, &sWorkflowRunSummary_startedAt, &sWorkflowRunSummary_endedAt, &sWorkflowRunSummary_traceLocation}}
-var mCreateActRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateActRequest_workflowDefinitionName, &sCreateActRequest_workflowRunId, &sCreateActRequest_sessionId, &sCreateActRequest_task, &sCreateActRequest_toolSpecs, &sCreateActRequest_clientToken}}
-var mCreateActResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateActResponse_actId, &sCreateActResponse_status}}
-var mCreateSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSessionRequest_workflowDefinitionName, &sCreateSessionRequest_workflowRunId, &sCreateSessionRequest_clientToken}}
-var mCreateSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSessionResponse_sessionId}}
-var mCreateWorkflowDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkflowDefinitionRequest_name, &sCreateWorkflowDefinitionRequest_description, &sCreateWorkflowDefinitionRequest_exportConfig, &sCreateWorkflowDefinitionRequest_clientToken}}
-var mCreateWorkflowDefinitionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkflowDefinitionResponse_status}}
-var mCreateWorkflowRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkflowRunRequest_workflowDefinitionName, &sCreateWorkflowRunRequest_modelId, &sCreateWorkflowRunRequest_clientToken, &sCreateWorkflowRunRequest_logGroupName, &sCreateWorkflowRunRequest_clientInfo}}
-var mCreateWorkflowRunResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWorkflowRunResponse_workflowRunId, &sCreateWorkflowRunResponse_status}}
-var mDeleteWorkflowDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkflowDefinitionRequest_workflowDefinitionName}}
-var mDeleteWorkflowDefinitionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkflowDefinitionResponse_status}}
-var mDeleteWorkflowRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkflowRunRequest_workflowDefinitionName, &sDeleteWorkflowRunRequest_workflowRunId}}
-var mDeleteWorkflowRunResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWorkflowRunResponse_status}}
-var mGetWorkflowDefinitionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWorkflowDefinitionRequest_workflowDefinitionName}}
-var mGetWorkflowDefinitionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWorkflowDefinitionResponse_name, &sGetWorkflowDefinitionResponse_arn, &sGetWorkflowDefinitionResponse_createdAt, &sGetWorkflowDefinitionResponse_description, &sGetWorkflowDefinitionResponse_exportConfig, &sGetWorkflowDefinitionResponse_status}}
-var mGetWorkflowRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWorkflowRunRequest_workflowDefinitionName, &sGetWorkflowRunRequest_workflowRunId}}
-var mGetWorkflowRunResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWorkflowRunResponse_workflowRunArn, &sGetWorkflowRunResponse_workflowRunId, &sGetWorkflowRunResponse_status, &sGetWorkflowRunResponse_startedAt, &sGetWorkflowRunResponse_endedAt, &sGetWorkflowRunResponse_modelId, &sGetWorkflowRunResponse_logGroupName}}
-var mInvokeActStepRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeActStepRequest_workflowDefinitionName, &sInvokeActStepRequest_workflowRunId, &sInvokeActStepRequest_sessionId, &sInvokeActStepRequest_actId, &sInvokeActStepRequest_callResults, &sInvokeActStepRequest_previousStepId}}
-var mInvokeActStepResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeActStepResponse_calls, &sInvokeActStepResponse_stepId}}
-var mListActsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListActsRequest_workflowDefinitionName, &sListActsRequest_workflowRunId, &sListActsRequest_sessionId, &sListActsRequest_maxResults, &sListActsRequest_nextToken, &sListActsRequest_sortOrder}}
-var mListActsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListActsResponse_actSummaries, &sListActsResponse_nextToken}}
-var mListModelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListModelsRequest_clientCompatibilityVersion}}
-var mListModelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListModelsResponse_modelSummaries, &sListModelsResponse_modelAliases, &sListModelsResponse_compatibilityInformation}}
-var mListSessionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSessionsRequest_workflowDefinitionName, &sListSessionsRequest_workflowRunId, &sListSessionsRequest_maxResults, &sListSessionsRequest_nextToken, &sListSessionsRequest_sortOrder}}
-var mListSessionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSessionsResponse_sessionSummaries, &sListSessionsResponse_nextToken}}
-var mListWorkflowDefinitionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkflowDefinitionsRequest_maxResults, &sListWorkflowDefinitionsRequest_nextToken, &sListWorkflowDefinitionsRequest_sortOrder}}
-var mListWorkflowDefinitionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkflowDefinitionsResponse_workflowDefinitionSummaries, &sListWorkflowDefinitionsResponse_nextToken}}
-var mListWorkflowRunsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkflowRunsRequest_workflowDefinitionName, &sListWorkflowRunsRequest_maxResults, &sListWorkflowRunsRequest_nextToken, &sListWorkflowRunsRequest_sortOrder}}
-var mListWorkflowRunsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListWorkflowRunsResponse_workflowRunSummaries, &sListWorkflowRunsResponse_nextToken}}
-var mUpdateActRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateActRequest_workflowDefinitionName, &sUpdateActRequest_workflowRunId, &sUpdateActRequest_sessionId, &sUpdateActRequest_actId, &sUpdateActRequest_status, &sUpdateActRequest_error}}
-var mUpdateWorkflowRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWorkflowRunRequest_workflowDefinitionName, &sUpdateWorkflowRunRequest_workflowRunId, &sUpdateWorkflowRunRequest_status}}
-
-var sCreateAct = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAct, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateAct})
-var sCreateSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSession, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateSession})
-var sCreateWorkflowDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkflowDefinition, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateWorkflowDefinition})
-var sCreateWorkflowRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkflowRun, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateWorkflowRun})
-var sDeleteWorkflowDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkflowDefinition, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWorkflowDefinition})
-var sDeleteWorkflowRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkflowRun, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWorkflowRun})
-var sGetWorkflowDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkflowDefinition, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetWorkflowDefinition})
-var sGetWorkflowRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkflowRun, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetWorkflowRun})
-var sInvokeActStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeActStep, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eInvokeActStep})
-var sListActs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListActs, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListActs})
-var sListModels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListModels, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListModels})
-var sListSessions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessions, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListSessions})
-var sListWorkflowDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkflowDefinitions, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListWorkflowDefinitions})
-var sListWorkflowRuns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkflowRuns, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListWorkflowRuns})
-var sUpdateAct = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAct, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAct})
-var sUpdateWorkflowRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkflowRun, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWorkflowRun})
-var s_AmazonNovaAgentsDataPlane = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonNovaAgentsDataPlane, Type: smithy.ShapeTypeService, Ext: &e_AmazonNovaAgentsDataPlane})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sActError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActError, Members: &mActError, Type: smithy.ShapeTypeStructure, Ext: &eActError})
-var sActError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_SensitiveString, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eActError_message})
-var sActError_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eActError_type})
-var sActStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActStatus, Members: &mActStatus, Type: smithy.ShapeTypeEnum, Ext: &eActStatus})
-var sActStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActStatus_RUNNING})
-var sActStatus_PENDING_CLIENT_ACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CLIENT_ACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActStatus_PENDING_CLIENT_ACTION})
-var sActStatus_PENDING_HUMAN_ACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_HUMAN_ACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActStatus_PENDING_HUMAN_ACTION})
-var sActStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActStatus_SUCCEEDED})
-var sActStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActStatus_FAILED})
-var sActStatus_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActStatus_TIMED_OUT})
-var s_ActSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActSummaries, Members: &m_ActSummaries, Type: smithy.ShapeTypeList, Ext: &e_ActSummaries})
-var s_ActSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iActSummary, Members: &mActSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ActSummaries_member})
-var sActSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActSummary, Members: &mActSummary, Type: smithy.ShapeTypeStructure, Ext: &eActSummary})
-var sActSummary_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eActSummary_workflowRunId})
-var sActSummary_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eActSummary_sessionId})
-var sActSummary_actId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actId", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eActSummary_actId})
-var sActSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iActStatus, Members: &mActStatus, Type: smithy.ShapeTypeEnum, Ext: &eActSummary_status})
-var sActSummary_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_DateTimestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eActSummary_startedAt})
-var sActSummary_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_DateTimestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eActSummary_endedAt})
-var sActSummary_traceLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "traceLocation", ID: &iTraceLocation, Members: &mTraceLocation, Type: smithy.ShapeTypeStructure, Ext: &eActSummary_traceLocation})
-var sCall = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCall, Members: &mCall, Type: smithy.ShapeTypeStructure, Ext: &eCall})
-var sCall_callId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callId", ID: &i_CallId, Type: smithy.ShapeTypeString, Ext: &eCall_callId})
-var sCall_input = smithy.NewStaticSchema(smithy.StaticSchema{Member: "input", ID: &i_SensitiveDocument, Traits: &t17, Type: smithy.ShapeTypeDocument, Ext: &eCall_input})
-var sCall_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCall_name})
-var s_CallId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CallId, Type: smithy.ShapeTypeString, Ext: &e_CallId})
-var sCallResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallResult, Members: &mCallResult, Type: smithy.ShapeTypeStructure, Ext: &eCallResult})
-var sCallResult_callId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callId", ID: &i_CallId, Type: smithy.ShapeTypeString, Ext: &eCallResult_callId})
-var sCallResult_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_CallResultContents, Members: &m_CallResultContents, Type: smithy.ShapeTypeList, Ext: &eCallResult_content})
-var sCallResultContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallResultContent, Members: &mCallResultContent, Traits: &t19, Type: smithy.ShapeTypeUnion, Ext: &eCallResultContent})
-var sCallResultContent_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCallResultContent_text})
-var s_CallResultContents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CallResultContents, Members: &m_CallResultContents, Type: smithy.ShapeTypeList, Ext: &e_CallResultContents})
-var s_CallResultContents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCallResultContent, Members: &mCallResultContent, Traits: &t17, Type: smithy.ShapeTypeUnion, Ext: &e_CallResultContents_member})
-var s_CallResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CallResults, Members: &m_CallResults, Type: smithy.ShapeTypeList, Ext: &e_CallResults})
-var s_CallResults_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCallResult, Members: &mCallResult, Type: smithy.ShapeTypeStructure, Ext: &e_CallResults_member})
-var s_Calls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Calls, Members: &m_Calls, Type: smithy.ShapeTypeList, Ext: &e_Calls})
-var s_Calls_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCall, Members: &mCall, Type: smithy.ShapeTypeStructure, Ext: &e_Calls_member})
-var sClientInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientInfo, Members: &mClientInfo, Type: smithy.ShapeTypeStructure, Ext: &eClientInfo})
-var sClientInfo_compatibilityVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compatibilityVersion", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eClientInfo_compatibilityVersion})
-var sClientInfo_sdkVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sdkVersion", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eClientInfo_sdkVersion})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var s_CloudWatchLogGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchLogGroupName, Type: smithy.ShapeTypeString, Ext: &e_CloudWatchLogGroupName})
-var sCompatibilityInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompatibilityInformation, Members: &mCompatibilityInformation, Type: smithy.ShapeTypeStructure, Ext: &eCompatibilityInformation})
-var sCompatibilityInformation_clientCompatibilityVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientCompatibilityVersion", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCompatibilityInformation_clientCompatibilityVersion})
-var sCompatibilityInformation_supportedModelIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedModelIds", ID: &i_ModelIdList, Members: &m_ModelIdList, Type: smithy.ShapeTypeList, Ext: &eCompatibilityInformation_supportedModelIds})
-var sCompatibilityInformation_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eCompatibilityInformation_message})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var s_DateTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTimestamp, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTimestamp})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var sInternalServerException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iInternalServerExceptionReason, Members: &mInternalServerExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eInternalServerException_reason})
-var sInternalServerExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerExceptionReason, Members: &mInternalServerExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eInternalServerExceptionReason})
-var sInternalServerExceptionReason_INVALID_MODEL_GENERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_MODEL_GENERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerExceptionReason_INVALID_MODEL_GENERATION})
-var sInternalServerExceptionReason_TOKEN_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOKEN_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerExceptionReason_TOKEN_LIMIT_EXCEEDED})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sModelAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelAlias, Members: &mModelAlias, Type: smithy.ShapeTypeStructure, Ext: &eModelAlias})
-var sModelAlias_aliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aliasName", ID: &i_ModelId, Type: smithy.ShapeTypeString, Ext: &eModelAlias_aliasName})
-var sModelAlias_latestModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestModelId", ID: &i_ModelId, Type: smithy.ShapeTypeString, Ext: &eModelAlias_latestModelId})
-var sModelAlias_resolvedModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedModelId", ID: &i_ModelId, Type: smithy.ShapeTypeString, Ext: &eModelAlias_resolvedModelId})
-var s_ModelAliases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelAliases, Members: &m_ModelAliases, Type: smithy.ShapeTypeList, Ext: &e_ModelAliases})
-var s_ModelAliases_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iModelAlias, Members: &mModelAlias, Type: smithy.ShapeTypeStructure, Ext: &e_ModelAliases_member})
-var s_ModelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelId, Type: smithy.ShapeTypeString, Ext: &e_ModelId})
-var s_ModelIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelIdList, Members: &m_ModelIdList, Type: smithy.ShapeTypeList, Ext: &e_ModelIdList})
-var s_ModelIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ModelId, Type: smithy.ShapeTypeString, Ext: &e_ModelIdList_member})
-var sModelLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelLifecycle, Members: &mModelLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eModelLifecycle})
-var sModelLifecycle_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iModelStatus, Members: &mModelStatus, Type: smithy.ShapeTypeEnum, Ext: &eModelLifecycle_status})
-var sModelStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelStatus, Members: &mModelStatus, Type: smithy.ShapeTypeEnum, Ext: &eModelStatus})
-var sModelStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelStatus_ACTIVE})
-var sModelStatus_LEGACY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LEGACY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelStatus_LEGACY})
-var sModelStatus_DEPRECATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPRECATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelStatus_DEPRECATED})
-var sModelStatus_PREVIEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREVIEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelStatus_PREVIEW})
-var s_ModelSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelSummaries, Members: &m_ModelSummaries, Type: smithy.ShapeTypeList, Ext: &e_ModelSummaries})
-var s_ModelSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iModelSummary, Members: &mModelSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ModelSummaries_member})
-var sModelSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelSummary, Members: &mModelSummary, Type: smithy.ShapeTypeStructure, Ext: &eModelSummary})
-var sModelSummary_modelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelId", ID: &i_ModelId, Type: smithy.ShapeTypeString, Ext: &eModelSummary_modelId})
-var sModelSummary_modelLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelLifecycle", ID: &iModelLifecycle, Members: &mModelLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eModelSummary_modelLifecycle})
-var sModelSummary_minimumCompatibilityVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minimumCompatibilityVersion", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eModelSummary_minimumCompatibilityVersion})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NonBlankString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &e_NonBlankString})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &e_S3BucketName})
-var s_S3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3KeyPrefix, Type: smithy.ShapeTypeString, Ext: &e_S3KeyPrefix})
-var s_SensitiveDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveDocument, Traits: &t19, Type: smithy.ShapeTypeDocument, Ext: &e_SensitiveDocument})
-var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var s_SessionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionSummaries, Members: &m_SessionSummaries, Type: smithy.ShapeTypeList, Ext: &e_SessionSummaries})
-var s_SessionSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSessionSummary, Members: &mSessionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SessionSummaries_member})
-var sSessionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionSummary, Members: &mSessionSummary, Type: smithy.ShapeTypeStructure, Ext: &eSessionSummary})
-var sSessionSummary_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_sessionId})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASC})
-var sSortOrder_DESC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESC})
-var s_Task = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Task, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &e_Task})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_ToolDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ToolDescription, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &e_ToolDescription})
-var sToolInputSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolInputSchema, Members: &mToolInputSchema, Traits: &t19, Type: smithy.ShapeTypeUnion, Ext: &eToolInputSchema})
-var sToolInputSchema_json = smithy.NewStaticSchema(smithy.StaticSchema{Member: "json", ID: &i_ToolInputSchemaDocument, Type: smithy.ShapeTypeDocument, Ext: &eToolInputSchema_json})
-var s_ToolInputSchemaDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ToolInputSchemaDocument, Type: smithy.ShapeTypeDocument, Ext: &e_ToolInputSchemaDocument})
-var s_ToolName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ToolName, Type: smithy.ShapeTypeString, Ext: &e_ToolName})
-var sToolSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToolSpec, Members: &mToolSpec, Type: smithy.ShapeTypeStructure, Ext: &eToolSpec})
-var sToolSpec_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ToolName, Type: smithy.ShapeTypeString, Ext: &eToolSpec_name})
-var sToolSpec_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ToolDescription, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eToolSpec_description})
-var sToolSpec_inputSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSchema", ID: &iToolInputSchema, Members: &mToolInputSchema, Traits: &t17, Type: smithy.ShapeTypeUnion, Ext: &eToolSpec_inputSchema})
-var s_ToolSpecs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ToolSpecs, Members: &m_ToolSpecs, Type: smithy.ShapeTypeList, Ext: &e_ToolSpecs})
-var s_ToolSpecs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iToolSpec, Members: &mToolSpec, Type: smithy.ShapeTypeStructure, Ext: &e_ToolSpecs_member})
-var sTraceLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTraceLocation, Members: &mTraceLocation, Type: smithy.ShapeTypeStructure, Ext: &eTraceLocation})
-var sTraceLocation_locationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locationType", ID: &iTraceLocationType, Members: &mTraceLocationType, Type: smithy.ShapeTypeEnum, Ext: &eTraceLocation_locationType})
-var sTraceLocation_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eTraceLocation_location})
-var sTraceLocationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTraceLocationType, Members: &mTraceLocationType, Type: smithy.ShapeTypeEnum, Ext: &eTraceLocationType})
-var sTraceLocationType_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTraceLocationType_S3})
-var s_UuidString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &e_UuidString})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_INVALID_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_STATUS})
-var sValidationExceptionReason_GUARDRAIL_INTERVENED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GUARDRAIL_INTERVENED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_GUARDRAIL_INTERVENED})
-var s_WorkflowDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkflowDefinitionArn, Type: smithy.ShapeTypeString, Ext: &e_WorkflowDefinitionArn})
-var s_WorkflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkflowDefinitionName, Type: smithy.ShapeTypeString, Ext: &e_WorkflowDefinitionName})
-var sWorkflowDefinitionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowDefinitionStatus, Members: &mWorkflowDefinitionStatus, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowDefinitionStatus})
-var sWorkflowDefinitionStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowDefinitionStatus_ACTIVE})
-var sWorkflowDefinitionStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowDefinitionStatus_DELETING})
-var s_WorkflowDefinitionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkflowDefinitionSummaries, Members: &m_WorkflowDefinitionSummaries, Type: smithy.ShapeTypeList, Ext: &e_WorkflowDefinitionSummaries})
-var s_WorkflowDefinitionSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkflowDefinitionSummary, Members: &mWorkflowDefinitionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_WorkflowDefinitionSummaries_member})
-var sWorkflowDefinitionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowDefinitionSummary, Members: &mWorkflowDefinitionSummary, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowDefinitionSummary})
-var sWorkflowDefinitionSummary_workflowDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionArn", ID: &i_WorkflowDefinitionArn, Type: smithy.ShapeTypeString, Ext: &eWorkflowDefinitionSummary_workflowDefinitionArn})
-var sWorkflowDefinitionSummary_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Type: smithy.ShapeTypeString, Ext: &eWorkflowDefinitionSummary_workflowDefinitionName})
-var sWorkflowDefinitionSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTimestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkflowDefinitionSummary_createdAt})
-var sWorkflowDefinitionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkflowDefinitionStatus, Members: &mWorkflowDefinitionStatus, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowDefinitionSummary_status})
-var s_WorkflowDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkflowDescription, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &e_WorkflowDescription})
-var sWorkflowExportConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowExportConfig, Members: &mWorkflowExportConfig, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowExportConfig})
-var sWorkflowExportConfig_s3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3BucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eWorkflowExportConfig_s3BucketName})
-var sWorkflowExportConfig_s3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3KeyPrefix", ID: &i_S3KeyPrefix, Type: smithy.ShapeTypeString, Ext: &eWorkflowExportConfig_s3KeyPrefix})
-var s_WorkflowRunArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkflowRunArn, Type: smithy.ShapeTypeString, Ext: &e_WorkflowRunArn})
-var sWorkflowRunStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowRunStatus, Members: &mWorkflowRunStatus, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowRunStatus})
-var sWorkflowRunStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowRunStatus_RUNNING})
-var sWorkflowRunStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowRunStatus_SUCCEEDED})
-var sWorkflowRunStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowRunStatus_FAILED})
-var sWorkflowRunStatus_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowRunStatus_TIMED_OUT})
-var sWorkflowRunStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowRunStatus_DELETING})
-var s_WorkflowRunSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkflowRunSummaries, Members: &m_WorkflowRunSummaries, Type: smithy.ShapeTypeList, Ext: &e_WorkflowRunSummaries})
-var s_WorkflowRunSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkflowRunSummary, Members: &mWorkflowRunSummary, Type: smithy.ShapeTypeStructure, Ext: &e_WorkflowRunSummaries_member})
-var sWorkflowRunSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkflowRunSummary, Members: &mWorkflowRunSummary, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowRunSummary})
-var sWorkflowRunSummary_workflowRunArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunArn", ID: &i_WorkflowRunArn, Type: smithy.ShapeTypeString, Ext: &eWorkflowRunSummary_workflowRunArn})
-var sWorkflowRunSummary_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eWorkflowRunSummary_workflowRunId})
-var sWorkflowRunSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkflowRunStatus, Members: &mWorkflowRunStatus, Type: smithy.ShapeTypeEnum, Ext: &eWorkflowRunSummary_status})
-var sWorkflowRunSummary_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_DateTimestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkflowRunSummary_startedAt})
-var sWorkflowRunSummary_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_DateTimestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eWorkflowRunSummary_endedAt})
-var sWorkflowRunSummary_traceLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "traceLocation", ID: &iTraceLocation, Members: &mTraceLocation, Type: smithy.ShapeTypeStructure, Ext: &eWorkflowRunSummary_traceLocation})
-var sCreateActRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateActRequest, Members: &mCreateActRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateActRequest})
-var sCreateActRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eCreateActRequest_workflowDefinitionName})
-var sCreateActRequest_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eCreateActRequest_workflowRunId})
-var sCreateActRequest_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eCreateActRequest_sessionId})
-var sCreateActRequest_task = smithy.NewStaticSchema(smithy.StaticSchema{Member: "task", ID: &i_Task, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eCreateActRequest_task})
-var sCreateActRequest_toolSpecs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "toolSpecs", ID: &i_ToolSpecs, Members: &m_ToolSpecs, Type: smithy.ShapeTypeList, Ext: &eCreateActRequest_toolSpecs})
-var sCreateActRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateActRequest_clientToken})
-var sCreateActResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateActResponse, Members: &mCreateActResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateActResponse})
-var sCreateActResponse_actId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actId", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eCreateActResponse_actId})
-var sCreateActResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iActStatus, Members: &mActStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateActResponse_status})
-var sCreateSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSessionRequest, Members: &mCreateSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSessionRequest})
-var sCreateSessionRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eCreateSessionRequest_workflowDefinitionName})
-var sCreateSessionRequest_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eCreateSessionRequest_workflowRunId})
-var sCreateSessionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateSessionRequest_clientToken})
-var sCreateSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSessionResponse, Members: &mCreateSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSessionResponse})
-var sCreateSessionResponse_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eCreateSessionResponse_sessionId})
-var sCreateWorkflowDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkflowDefinitionRequest, Members: &mCreateWorkflowDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkflowDefinitionRequest})
-var sCreateWorkflowDefinitionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_WorkflowDefinitionName, Type: smithy.ShapeTypeString, Ext: &eCreateWorkflowDefinitionRequest_name})
-var sCreateWorkflowDefinitionRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_WorkflowDescription, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eCreateWorkflowDefinitionRequest_description})
-var sCreateWorkflowDefinitionRequest_exportConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportConfig", ID: &iWorkflowExportConfig, Members: &mWorkflowExportConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkflowDefinitionRequest_exportConfig})
-var sCreateWorkflowDefinitionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateWorkflowDefinitionRequest_clientToken})
-var sCreateWorkflowDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkflowDefinitionResponse, Members: &mCreateWorkflowDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkflowDefinitionResponse})
-var sCreateWorkflowDefinitionResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkflowDefinitionStatus, Members: &mWorkflowDefinitionStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateWorkflowDefinitionResponse_status})
-var sCreateWorkflowRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkflowRunRequest, Members: &mCreateWorkflowRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkflowRunRequest})
-var sCreateWorkflowRunRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eCreateWorkflowRunRequest_workflowDefinitionName})
-var sCreateWorkflowRunRequest_modelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelId", ID: &i_ModelId, Type: smithy.ShapeTypeString, Ext: &eCreateWorkflowRunRequest_modelId})
-var sCreateWorkflowRunRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateWorkflowRunRequest_clientToken})
-var sCreateWorkflowRunRequest_logGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupName", ID: &i_CloudWatchLogGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateWorkflowRunRequest_logGroupName})
-var sCreateWorkflowRunRequest_clientInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientInfo", ID: &iClientInfo, Members: &mClientInfo, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkflowRunRequest_clientInfo})
-var sCreateWorkflowRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWorkflowRunResponse, Members: &mCreateWorkflowRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateWorkflowRunResponse})
-var sCreateWorkflowRunResponse_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eCreateWorkflowRunResponse_workflowRunId})
-var sCreateWorkflowRunResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkflowRunStatus, Members: &mWorkflowRunStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateWorkflowRunResponse_status})
-var sDeleteWorkflowDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkflowDefinitionRequest, Members: &mDeleteWorkflowDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkflowDefinitionRequest})
-var sDeleteWorkflowDefinitionRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkflowDefinitionRequest_workflowDefinitionName})
-var sDeleteWorkflowDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkflowDefinitionResponse, Members: &mDeleteWorkflowDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkflowDefinitionResponse})
-var sDeleteWorkflowDefinitionResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkflowDefinitionStatus, Members: &mWorkflowDefinitionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteWorkflowDefinitionResponse_status})
-var sDeleteWorkflowRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkflowRunRequest, Members: &mDeleteWorkflowRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkflowRunRequest})
-var sDeleteWorkflowRunRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkflowRunRequest_workflowDefinitionName})
-var sDeleteWorkflowRunRequest_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eDeleteWorkflowRunRequest_workflowRunId})
-var sDeleteWorkflowRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWorkflowRunResponse, Members: &mDeleteWorkflowRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWorkflowRunResponse})
-var sDeleteWorkflowRunResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkflowRunStatus, Members: &mWorkflowRunStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteWorkflowRunResponse_status})
-var sGetWorkflowDefinitionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkflowDefinitionRequest, Members: &mGetWorkflowDefinitionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkflowDefinitionRequest})
-var sGetWorkflowDefinitionRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eGetWorkflowDefinitionRequest_workflowDefinitionName})
-var sGetWorkflowDefinitionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkflowDefinitionResponse, Members: &mGetWorkflowDefinitionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkflowDefinitionResponse})
-var sGetWorkflowDefinitionResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_WorkflowDefinitionName, Type: smithy.ShapeTypeString, Ext: &eGetWorkflowDefinitionResponse_name})
-var sGetWorkflowDefinitionResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_WorkflowDefinitionArn, Type: smithy.ShapeTypeString, Ext: &eGetWorkflowDefinitionResponse_arn})
-var sGetWorkflowDefinitionResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTimestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eGetWorkflowDefinitionResponse_createdAt})
-var sGetWorkflowDefinitionResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_WorkflowDescription, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eGetWorkflowDefinitionResponse_description})
-var sGetWorkflowDefinitionResponse_exportConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportConfig", ID: &iWorkflowExportConfig, Members: &mWorkflowExportConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkflowDefinitionResponse_exportConfig})
-var sGetWorkflowDefinitionResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkflowDefinitionStatus, Members: &mWorkflowDefinitionStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetWorkflowDefinitionResponse_status})
-var sGetWorkflowRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkflowRunRequest, Members: &mGetWorkflowRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkflowRunRequest})
-var sGetWorkflowRunRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eGetWorkflowRunRequest_workflowDefinitionName})
-var sGetWorkflowRunRequest_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eGetWorkflowRunRequest_workflowRunId})
-var sGetWorkflowRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWorkflowRunResponse, Members: &mGetWorkflowRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetWorkflowRunResponse})
-var sGetWorkflowRunResponse_workflowRunArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunArn", ID: &i_WorkflowRunArn, Type: smithy.ShapeTypeString, Ext: &eGetWorkflowRunResponse_workflowRunArn})
-var sGetWorkflowRunResponse_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eGetWorkflowRunResponse_workflowRunId})
-var sGetWorkflowRunResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkflowRunStatus, Members: &mWorkflowRunStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetWorkflowRunResponse_status})
-var sGetWorkflowRunResponse_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_DateTimestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eGetWorkflowRunResponse_startedAt})
-var sGetWorkflowRunResponse_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_DateTimestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eGetWorkflowRunResponse_endedAt})
-var sGetWorkflowRunResponse_modelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelId", ID: &i_ModelId, Type: smithy.ShapeTypeString, Ext: &eGetWorkflowRunResponse_modelId})
-var sGetWorkflowRunResponse_logGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupName", ID: &i_CloudWatchLogGroupName, Type: smithy.ShapeTypeString, Ext: &eGetWorkflowRunResponse_logGroupName})
-var sInvokeActStepRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeActStepRequest, Members: &mInvokeActStepRequest, Type: smithy.ShapeTypeStructure, Ext: &eInvokeActStepRequest})
-var sInvokeActStepRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eInvokeActStepRequest_workflowDefinitionName})
-var sInvokeActStepRequest_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eInvokeActStepRequest_workflowRunId})
-var sInvokeActStepRequest_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eInvokeActStepRequest_sessionId})
-var sInvokeActStepRequest_actId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eInvokeActStepRequest_actId})
-var sInvokeActStepRequest_callResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "callResults", ID: &i_CallResults, Members: &m_CallResults, Type: smithy.ShapeTypeList, Ext: &eInvokeActStepRequest_callResults})
-var sInvokeActStepRequest_previousStepId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "previousStepId", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eInvokeActStepRequest_previousStepId})
-var sInvokeActStepResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeActStepResponse, Members: &mInvokeActStepResponse, Type: smithy.ShapeTypeStructure, Ext: &eInvokeActStepResponse})
-var sInvokeActStepResponse_calls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "calls", ID: &i_Calls, Members: &m_Calls, Type: smithy.ShapeTypeList, Ext: &eInvokeActStepResponse_calls})
-var sInvokeActStepResponse_stepId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepId", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eInvokeActStepResponse_stepId})
-var sListActsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListActsRequest, Members: &mListActsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListActsRequest})
-var sListActsRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListActsRequest_workflowDefinitionName})
-var sListActsRequest_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListActsRequest_workflowRunId})
-var sListActsRequest_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UuidString, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eListActsRequest_sessionId})
-var sListActsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t31, Type: smithy.ShapeTypeInteger, Ext: &eListActsRequest_maxResults})
-var sListActsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eListActsRequest_nextToken})
-var sListActsRequest_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListActsRequest_sortOrder})
-var sListActsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListActsResponse, Members: &mListActsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListActsResponse})
-var sListActsResponse_actSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actSummaries", ID: &i_ActSummaries, Members: &m_ActSummaries, Type: smithy.ShapeTypeList, Ext: &eListActsResponse_actSummaries})
-var sListActsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListActsResponse_nextToken})
-var sListModelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListModelsRequest, Members: &mListModelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListModelsRequest})
-var sListModelsRequest_clientCompatibilityVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientCompatibilityVersion", ID: &pInteger, Traits: &t33, Type: smithy.ShapeTypeInteger, Ext: &eListModelsRequest_clientCompatibilityVersion})
-var sListModelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListModelsResponse, Members: &mListModelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListModelsResponse})
-var sListModelsResponse_modelSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelSummaries", ID: &i_ModelSummaries, Members: &m_ModelSummaries, Type: smithy.ShapeTypeList, Ext: &eListModelsResponse_modelSummaries})
-var sListModelsResponse_modelAliases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelAliases", ID: &i_ModelAliases, Members: &m_ModelAliases, Type: smithy.ShapeTypeList, Ext: &eListModelsResponse_modelAliases})
-var sListModelsResponse_compatibilityInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compatibilityInformation", ID: &iCompatibilityInformation, Members: &mCompatibilityInformation, Type: smithy.ShapeTypeStructure, Ext: &eListModelsResponse_compatibilityInformation})
-var sListSessionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessionsRequest, Members: &mListSessionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSessionsRequest})
-var sListSessionsRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_workflowDefinitionName})
-var sListSessionsRequest_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_workflowRunId})
-var sListSessionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t31, Type: smithy.ShapeTypeInteger, Ext: &eListSessionsRequest_maxResults})
-var sListSessionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_nextToken})
-var sListSessionsRequest_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListSessionsRequest_sortOrder})
-var sListSessionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessionsResponse, Members: &mListSessionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSessionsResponse})
-var sListSessionsResponse_sessionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionSummaries", ID: &i_SessionSummaries, Members: &m_SessionSummaries, Type: smithy.ShapeTypeList, Ext: &eListSessionsResponse_sessionSummaries})
-var sListSessionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponse_nextToken})
-var sListWorkflowDefinitionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkflowDefinitionsRequest, Members: &mListWorkflowDefinitionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWorkflowDefinitionsRequest})
-var sListWorkflowDefinitionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t31, Type: smithy.ShapeTypeInteger, Ext: &eListWorkflowDefinitionsRequest_maxResults})
-var sListWorkflowDefinitionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eListWorkflowDefinitionsRequest_nextToken})
-var sListWorkflowDefinitionsRequest_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListWorkflowDefinitionsRequest_sortOrder})
-var sListWorkflowDefinitionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkflowDefinitionsResponse, Members: &mListWorkflowDefinitionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWorkflowDefinitionsResponse})
-var sListWorkflowDefinitionsResponse_workflowDefinitionSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionSummaries", ID: &i_WorkflowDefinitionSummaries, Members: &m_WorkflowDefinitionSummaries, Type: smithy.ShapeTypeList, Ext: &eListWorkflowDefinitionsResponse_workflowDefinitionSummaries})
-var sListWorkflowDefinitionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWorkflowDefinitionsResponse_nextToken})
-var sListWorkflowRunsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkflowRunsRequest, Members: &mListWorkflowRunsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWorkflowRunsRequest})
-var sListWorkflowRunsRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListWorkflowRunsRequest_workflowDefinitionName})
-var sListWorkflowRunsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t31, Type: smithy.ShapeTypeInteger, Ext: &eListWorkflowRunsRequest_maxResults})
-var sListWorkflowRunsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eListWorkflowRunsRequest_nextToken})
-var sListWorkflowRunsRequest_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListWorkflowRunsRequest_sortOrder})
-var sListWorkflowRunsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWorkflowRunsResponse, Members: &mListWorkflowRunsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListWorkflowRunsResponse})
-var sListWorkflowRunsResponse_workflowRunSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunSummaries", ID: &i_WorkflowRunSummaries, Members: &m_WorkflowRunSummaries, Type: smithy.ShapeTypeList, Ext: &eListWorkflowRunsResponse_workflowRunSummaries})
-var sListWorkflowRunsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWorkflowRunsResponse_nextToken})
-var sUpdateActRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateActRequest, Members: &mUpdateActRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateActRequest})
-var sUpdateActRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eUpdateActRequest_workflowDefinitionName})
-var sUpdateActRequest_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eUpdateActRequest_workflowRunId})
-var sUpdateActRequest_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eUpdateActRequest_sessionId})
-var sUpdateActRequest_actId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eUpdateActRequest_actId})
-var sUpdateActRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iActStatus, Members: &mActStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateActRequest_status})
-var sUpdateActRequest_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iActError, Members: &mActError, Type: smithy.ShapeTypeStructure, Ext: &eUpdateActRequest_error})
-var sUpdateActResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateActResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateActResponse})
-var sUpdateWorkflowRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkflowRunRequest, Members: &mUpdateWorkflowRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkflowRunRequest})
-var sUpdateWorkflowRunRequest_workflowDefinitionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowDefinitionName", ID: &i_WorkflowDefinitionName, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkflowRunRequest_workflowDefinitionName})
-var sUpdateWorkflowRunRequest_workflowRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowRunId", ID: &i_UuidString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eUpdateWorkflowRunRequest_workflowRunId})
-var sUpdateWorkflowRunRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iWorkflowRunStatus, Members: &mWorkflowRunStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateWorkflowRunRequest_status})
-var sUpdateWorkflowRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWorkflowRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWorkflowRunResponse})
-
-var CreateAct = &sCreateAct
-
-var CreateSession = &sCreateSession
-
-var CreateWorkflowDefinition = &sCreateWorkflowDefinition
-
-var CreateWorkflowRun = &sCreateWorkflowRun
-
-var DeleteWorkflowDefinition = &sDeleteWorkflowDefinition
-
-var DeleteWorkflowRun = &sDeleteWorkflowRun
-
-var GetWorkflowDefinition = &sGetWorkflowDefinition
-
-var GetWorkflowRun = &sGetWorkflowRun
-
-var InvokeActStep = &sInvokeActStep
-
-var ListActs = &sListActs
-
-var ListModels = &sListModels
-
-var ListSessions = &sListSessions
-
-var ListWorkflowDefinitions = &sListWorkflowDefinitions
-
-var ListWorkflowRuns = &sListWorkflowRuns
-
-var UpdateAct = &sUpdateAct
-
-var UpdateWorkflowRun = &sUpdateWorkflowRun
-
-var _AmazonNovaAgentsDataPlane = &s_AmazonNovaAgentsDataPlane
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var ActError = &sActError
-var ActError_message = &sActError_message
-var ActError_type = &sActError_type
-
-var ActStatus = &sActStatus
-var ActStatus_RUNNING = &sActStatus_RUNNING
-var ActStatus_PENDING_CLIENT_ACTION = &sActStatus_PENDING_CLIENT_ACTION
-var ActStatus_PENDING_HUMAN_ACTION = &sActStatus_PENDING_HUMAN_ACTION
-var ActStatus_SUCCEEDED = &sActStatus_SUCCEEDED
-var ActStatus_FAILED = &sActStatus_FAILED
-var ActStatus_TIMED_OUT = &sActStatus_TIMED_OUT
-
-var _ActSummaries = &s_ActSummaries
-var _ActSummaries_member = &s_ActSummaries_member
-
-var ActSummary = &sActSummary
-var ActSummary_workflowRunId = &sActSummary_workflowRunId
-var ActSummary_sessionId = &sActSummary_sessionId
-var ActSummary_actId = &sActSummary_actId
-var ActSummary_status = &sActSummary_status
-var ActSummary_startedAt = &sActSummary_startedAt
-var ActSummary_endedAt = &sActSummary_endedAt
-var ActSummary_traceLocation = &sActSummary_traceLocation
-
-var Call = &sCall
-var Call_callId = &sCall_callId
-var Call_input = &sCall_input
-var Call_name = &sCall_name
-
-var _CallId = &s_CallId
-
-var CallResult = &sCallResult
-var CallResult_callId = &sCallResult_callId
-var CallResult_content = &sCallResult_content
-
-var CallResultContent = &sCallResultContent
-var CallResultContent_text = &sCallResultContent_text
-
-var _CallResultContents = &s_CallResultContents
-var _CallResultContents_member = &s_CallResultContents_member
-
-var _CallResults = &s_CallResults
-var _CallResults_member = &s_CallResults_member
-
-var _Calls = &s_Calls
-var _Calls_member = &s_Calls_member
-
-var ClientInfo = &sClientInfo
-var ClientInfo_compatibilityVersion = &sClientInfo_compatibilityVersion
-var ClientInfo_sdkVersion = &sClientInfo_sdkVersion
-
-var _ClientToken = &s_ClientToken
-
-var _CloudWatchLogGroupName = &s_CloudWatchLogGroupName
-
-var CompatibilityInformation = &sCompatibilityInformation
-var CompatibilityInformation_clientCompatibilityVersion = &sCompatibilityInformation_clientCompatibilityVersion
-var CompatibilityInformation_supportedModelIds = &sCompatibilityInformation_supportedModelIds
-var CompatibilityInformation_message = &sCompatibilityInformation_message
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var _DateTimestamp = &s_DateTimestamp
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-var InternalServerException_reason = &sInternalServerException_reason
-
-var InternalServerExceptionReason = &sInternalServerExceptionReason
-var InternalServerExceptionReason_INVALID_MODEL_GENERATION = &sInternalServerExceptionReason_INVALID_MODEL_GENERATION
-var InternalServerExceptionReason_TOKEN_LIMIT_EXCEEDED = &sInternalServerExceptionReason_TOKEN_LIMIT_EXCEEDED
-
-var _MaxResults = &s_MaxResults
-
-var ModelAlias = &sModelAlias
-var ModelAlias_aliasName = &sModelAlias_aliasName
-var ModelAlias_latestModelId = &sModelAlias_latestModelId
-var ModelAlias_resolvedModelId = &sModelAlias_resolvedModelId
-
-var _ModelAliases = &s_ModelAliases
-var _ModelAliases_member = &s_ModelAliases_member
-
-var _ModelId = &s_ModelId
-
-var _ModelIdList = &s_ModelIdList
-var _ModelIdList_member = &s_ModelIdList_member
-
-var ModelLifecycle = &sModelLifecycle
-var ModelLifecycle_status = &sModelLifecycle_status
-
-var ModelStatus = &sModelStatus
-var ModelStatus_ACTIVE = &sModelStatus_ACTIVE
-var ModelStatus_LEGACY = &sModelStatus_LEGACY
-var ModelStatus_DEPRECATED = &sModelStatus_DEPRECATED
-var ModelStatus_PREVIEW = &sModelStatus_PREVIEW
-
-var _ModelSummaries = &s_ModelSummaries
-var _ModelSummaries_member = &s_ModelSummaries_member
-
-var ModelSummary = &sModelSummary
-var ModelSummary_modelId = &sModelSummary_modelId
-var ModelSummary_modelLifecycle = &sModelSummary_modelLifecycle
-var ModelSummary_minimumCompatibilityVersion = &sModelSummary_minimumCompatibilityVersion
-
-var _NextToken = &s_NextToken
-
-var _NonBlankString = &s_NonBlankString
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var _S3BucketName = &s_S3BucketName
-
-var _S3KeyPrefix = &s_S3KeyPrefix
-
-var _SensitiveDocument = &s_SensitiveDocument
-
-var _SensitiveString = &s_SensitiveString
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var _SessionSummaries = &s_SessionSummaries
-var _SessionSummaries_member = &s_SessionSummaries_member
-
-var SessionSummary = &sSessionSummary
-var SessionSummary_sessionId = &sSessionSummary_sessionId
-
-var SortOrder = &sSortOrder
-var SortOrder_ASC = &sSortOrder_ASC
-var SortOrder_DESC = &sSortOrder_DESC
-
-var _Task = &s_Task
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _ToolDescription = &s_ToolDescription
-
-var ToolInputSchema = &sToolInputSchema
-var ToolInputSchema_json = &sToolInputSchema_json
-
-var _ToolInputSchemaDocument = &s_ToolInputSchemaDocument
-
-var _ToolName = &s_ToolName
-
-var ToolSpec = &sToolSpec
-var ToolSpec_name = &sToolSpec_name
-var ToolSpec_description = &sToolSpec_description
-var ToolSpec_inputSchema = &sToolSpec_inputSchema
-
-var _ToolSpecs = &s_ToolSpecs
-var _ToolSpecs_member = &s_ToolSpecs_member
-
-var TraceLocation = &sTraceLocation
-var TraceLocation_locationType = &sTraceLocation_locationType
-var TraceLocation_location = &sTraceLocation_location
-
-var TraceLocationType = &sTraceLocationType
-var TraceLocationType_S3 = &sTraceLocationType_S3
-
-var _UuidString = &s_UuidString
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_INVALID_STATUS = &sValidationExceptionReason_INVALID_STATUS
-var ValidationExceptionReason_GUARDRAIL_INTERVENED = &sValidationExceptionReason_GUARDRAIL_INTERVENED
-
-var _WorkflowDefinitionArn = &s_WorkflowDefinitionArn
-
-var _WorkflowDefinitionName = &s_WorkflowDefinitionName
-
-var WorkflowDefinitionStatus = &sWorkflowDefinitionStatus
-var WorkflowDefinitionStatus_ACTIVE = &sWorkflowDefinitionStatus_ACTIVE
-var WorkflowDefinitionStatus_DELETING = &sWorkflowDefinitionStatus_DELETING
-
-var _WorkflowDefinitionSummaries = &s_WorkflowDefinitionSummaries
-var _WorkflowDefinitionSummaries_member = &s_WorkflowDefinitionSummaries_member
-
-var WorkflowDefinitionSummary = &sWorkflowDefinitionSummary
-var WorkflowDefinitionSummary_workflowDefinitionArn = &sWorkflowDefinitionSummary_workflowDefinitionArn
-var WorkflowDefinitionSummary_workflowDefinitionName = &sWorkflowDefinitionSummary_workflowDefinitionName
-var WorkflowDefinitionSummary_createdAt = &sWorkflowDefinitionSummary_createdAt
-var WorkflowDefinitionSummary_status = &sWorkflowDefinitionSummary_status
-
-var _WorkflowDescription = &s_WorkflowDescription
-
-var WorkflowExportConfig = &sWorkflowExportConfig
-var WorkflowExportConfig_s3BucketName = &sWorkflowExportConfig_s3BucketName
-var WorkflowExportConfig_s3KeyPrefix = &sWorkflowExportConfig_s3KeyPrefix
-
-var _WorkflowRunArn = &s_WorkflowRunArn
-
-var WorkflowRunStatus = &sWorkflowRunStatus
-var WorkflowRunStatus_RUNNING = &sWorkflowRunStatus_RUNNING
-var WorkflowRunStatus_SUCCEEDED = &sWorkflowRunStatus_SUCCEEDED
-var WorkflowRunStatus_FAILED = &sWorkflowRunStatus_FAILED
-var WorkflowRunStatus_TIMED_OUT = &sWorkflowRunStatus_TIMED_OUT
-var WorkflowRunStatus_DELETING = &sWorkflowRunStatus_DELETING
-
-var _WorkflowRunSummaries = &s_WorkflowRunSummaries
-var _WorkflowRunSummaries_member = &s_WorkflowRunSummaries_member
-
-var WorkflowRunSummary = &sWorkflowRunSummary
-var WorkflowRunSummary_workflowRunArn = &sWorkflowRunSummary_workflowRunArn
-var WorkflowRunSummary_workflowRunId = &sWorkflowRunSummary_workflowRunId
-var WorkflowRunSummary_status = &sWorkflowRunSummary_status
-var WorkflowRunSummary_startedAt = &sWorkflowRunSummary_startedAt
-var WorkflowRunSummary_endedAt = &sWorkflowRunSummary_endedAt
-var WorkflowRunSummary_traceLocation = &sWorkflowRunSummary_traceLocation
-
-var CreateActRequest = &sCreateActRequest
-var CreateActRequest_workflowDefinitionName = &sCreateActRequest_workflowDefinitionName
-var CreateActRequest_workflowRunId = &sCreateActRequest_workflowRunId
-var CreateActRequest_sessionId = &sCreateActRequest_sessionId
-var CreateActRequest_task = &sCreateActRequest_task
-var CreateActRequest_toolSpecs = &sCreateActRequest_toolSpecs
-var CreateActRequest_clientToken = &sCreateActRequest_clientToken
-
-var CreateActResponse = &sCreateActResponse
-var CreateActResponse_actId = &sCreateActResponse_actId
-var CreateActResponse_status = &sCreateActResponse_status
-
-var CreateSessionRequest = &sCreateSessionRequest
-var CreateSessionRequest_workflowDefinitionName = &sCreateSessionRequest_workflowDefinitionName
-var CreateSessionRequest_workflowRunId = &sCreateSessionRequest_workflowRunId
-var CreateSessionRequest_clientToken = &sCreateSessionRequest_clientToken
-
-var CreateSessionResponse = &sCreateSessionResponse
-var CreateSessionResponse_sessionId = &sCreateSessionResponse_sessionId
-
-var CreateWorkflowDefinitionRequest = &sCreateWorkflowDefinitionRequest
-var CreateWorkflowDefinitionRequest_name = &sCreateWorkflowDefinitionRequest_name
-var CreateWorkflowDefinitionRequest_description = &sCreateWorkflowDefinitionRequest_description
-var CreateWorkflowDefinitionRequest_exportConfig = &sCreateWorkflowDefinitionRequest_exportConfig
-var CreateWorkflowDefinitionRequest_clientToken = &sCreateWorkflowDefinitionRequest_clientToken
-
-var CreateWorkflowDefinitionResponse = &sCreateWorkflowDefinitionResponse
-var CreateWorkflowDefinitionResponse_status = &sCreateWorkflowDefinitionResponse_status
-
-var CreateWorkflowRunRequest = &sCreateWorkflowRunRequest
-var CreateWorkflowRunRequest_workflowDefinitionName = &sCreateWorkflowRunRequest_workflowDefinitionName
-var CreateWorkflowRunRequest_modelId = &sCreateWorkflowRunRequest_modelId
-var CreateWorkflowRunRequest_clientToken = &sCreateWorkflowRunRequest_clientToken
-var CreateWorkflowRunRequest_logGroupName = &sCreateWorkflowRunRequest_logGroupName
-var CreateWorkflowRunRequest_clientInfo = &sCreateWorkflowRunRequest_clientInfo
-
-var CreateWorkflowRunResponse = &sCreateWorkflowRunResponse
-var CreateWorkflowRunResponse_workflowRunId = &sCreateWorkflowRunResponse_workflowRunId
-var CreateWorkflowRunResponse_status = &sCreateWorkflowRunResponse_status
-
-var DeleteWorkflowDefinitionRequest = &sDeleteWorkflowDefinitionRequest
-var DeleteWorkflowDefinitionRequest_workflowDefinitionName = &sDeleteWorkflowDefinitionRequest_workflowDefinitionName
-
-var DeleteWorkflowDefinitionResponse = &sDeleteWorkflowDefinitionResponse
-var DeleteWorkflowDefinitionResponse_status = &sDeleteWorkflowDefinitionResponse_status
-
-var DeleteWorkflowRunRequest = &sDeleteWorkflowRunRequest
-var DeleteWorkflowRunRequest_workflowDefinitionName = &sDeleteWorkflowRunRequest_workflowDefinitionName
-var DeleteWorkflowRunRequest_workflowRunId = &sDeleteWorkflowRunRequest_workflowRunId
-
-var DeleteWorkflowRunResponse = &sDeleteWorkflowRunResponse
-var DeleteWorkflowRunResponse_status = &sDeleteWorkflowRunResponse_status
-
-var GetWorkflowDefinitionRequest = &sGetWorkflowDefinitionRequest
-var GetWorkflowDefinitionRequest_workflowDefinitionName = &sGetWorkflowDefinitionRequest_workflowDefinitionName
-
-var GetWorkflowDefinitionResponse = &sGetWorkflowDefinitionResponse
-var GetWorkflowDefinitionResponse_name = &sGetWorkflowDefinitionResponse_name
-var GetWorkflowDefinitionResponse_arn = &sGetWorkflowDefinitionResponse_arn
-var GetWorkflowDefinitionResponse_createdAt = &sGetWorkflowDefinitionResponse_createdAt
-var GetWorkflowDefinitionResponse_description = &sGetWorkflowDefinitionResponse_description
-var GetWorkflowDefinitionResponse_exportConfig = &sGetWorkflowDefinitionResponse_exportConfig
-var GetWorkflowDefinitionResponse_status = &sGetWorkflowDefinitionResponse_status
-
-var GetWorkflowRunRequest = &sGetWorkflowRunRequest
-var GetWorkflowRunRequest_workflowDefinitionName = &sGetWorkflowRunRequest_workflowDefinitionName
-var GetWorkflowRunRequest_workflowRunId = &sGetWorkflowRunRequest_workflowRunId
-
-var GetWorkflowRunResponse = &sGetWorkflowRunResponse
-var GetWorkflowRunResponse_workflowRunArn = &sGetWorkflowRunResponse_workflowRunArn
-var GetWorkflowRunResponse_workflowRunId = &sGetWorkflowRunResponse_workflowRunId
-var GetWorkflowRunResponse_status = &sGetWorkflowRunResponse_status
-var GetWorkflowRunResponse_startedAt = &sGetWorkflowRunResponse_startedAt
-var GetWorkflowRunResponse_endedAt = &sGetWorkflowRunResponse_endedAt
-var GetWorkflowRunResponse_modelId = &sGetWorkflowRunResponse_modelId
-var GetWorkflowRunResponse_logGroupName = &sGetWorkflowRunResponse_logGroupName
-
-var InvokeActStepRequest = &sInvokeActStepRequest
-var InvokeActStepRequest_workflowDefinitionName = &sInvokeActStepRequest_workflowDefinitionName
-var InvokeActStepRequest_workflowRunId = &sInvokeActStepRequest_workflowRunId
-var InvokeActStepRequest_sessionId = &sInvokeActStepRequest_sessionId
-var InvokeActStepRequest_actId = &sInvokeActStepRequest_actId
-var InvokeActStepRequest_callResults = &sInvokeActStepRequest_callResults
-var InvokeActStepRequest_previousStepId = &sInvokeActStepRequest_previousStepId
-
-var InvokeActStepResponse = &sInvokeActStepResponse
-var InvokeActStepResponse_calls = &sInvokeActStepResponse_calls
-var InvokeActStepResponse_stepId = &sInvokeActStepResponse_stepId
-
-var ListActsRequest = &sListActsRequest
-var ListActsRequest_workflowDefinitionName = &sListActsRequest_workflowDefinitionName
-var ListActsRequest_workflowRunId = &sListActsRequest_workflowRunId
-var ListActsRequest_sessionId = &sListActsRequest_sessionId
-var ListActsRequest_maxResults = &sListActsRequest_maxResults
-var ListActsRequest_nextToken = &sListActsRequest_nextToken
-var ListActsRequest_sortOrder = &sListActsRequest_sortOrder
-
-var ListActsResponse = &sListActsResponse
-var ListActsResponse_actSummaries = &sListActsResponse_actSummaries
-var ListActsResponse_nextToken = &sListActsResponse_nextToken
-
-var ListModelsRequest = &sListModelsRequest
-var ListModelsRequest_clientCompatibilityVersion = &sListModelsRequest_clientCompatibilityVersion
-
-var ListModelsResponse = &sListModelsResponse
-var ListModelsResponse_modelSummaries = &sListModelsResponse_modelSummaries
-var ListModelsResponse_modelAliases = &sListModelsResponse_modelAliases
-var ListModelsResponse_compatibilityInformation = &sListModelsResponse_compatibilityInformation
-
-var ListSessionsRequest = &sListSessionsRequest
-var ListSessionsRequest_workflowDefinitionName = &sListSessionsRequest_workflowDefinitionName
-var ListSessionsRequest_workflowRunId = &sListSessionsRequest_workflowRunId
-var ListSessionsRequest_maxResults = &sListSessionsRequest_maxResults
-var ListSessionsRequest_nextToken = &sListSessionsRequest_nextToken
-var ListSessionsRequest_sortOrder = &sListSessionsRequest_sortOrder
-
-var ListSessionsResponse = &sListSessionsResponse
-var ListSessionsResponse_sessionSummaries = &sListSessionsResponse_sessionSummaries
-var ListSessionsResponse_nextToken = &sListSessionsResponse_nextToken
-
-var ListWorkflowDefinitionsRequest = &sListWorkflowDefinitionsRequest
-var ListWorkflowDefinitionsRequest_maxResults = &sListWorkflowDefinitionsRequest_maxResults
-var ListWorkflowDefinitionsRequest_nextToken = &sListWorkflowDefinitionsRequest_nextToken
-var ListWorkflowDefinitionsRequest_sortOrder = &sListWorkflowDefinitionsRequest_sortOrder
-
-var ListWorkflowDefinitionsResponse = &sListWorkflowDefinitionsResponse
-var ListWorkflowDefinitionsResponse_workflowDefinitionSummaries = &sListWorkflowDefinitionsResponse_workflowDefinitionSummaries
-var ListWorkflowDefinitionsResponse_nextToken = &sListWorkflowDefinitionsResponse_nextToken
-
-var ListWorkflowRunsRequest = &sListWorkflowRunsRequest
-var ListWorkflowRunsRequest_workflowDefinitionName = &sListWorkflowRunsRequest_workflowDefinitionName
-var ListWorkflowRunsRequest_maxResults = &sListWorkflowRunsRequest_maxResults
-var ListWorkflowRunsRequest_nextToken = &sListWorkflowRunsRequest_nextToken
-var ListWorkflowRunsRequest_sortOrder = &sListWorkflowRunsRequest_sortOrder
-
-var ListWorkflowRunsResponse = &sListWorkflowRunsResponse
-var ListWorkflowRunsResponse_workflowRunSummaries = &sListWorkflowRunsResponse_workflowRunSummaries
-var ListWorkflowRunsResponse_nextToken = &sListWorkflowRunsResponse_nextToken
-
-var UpdateActRequest = &sUpdateActRequest
-var UpdateActRequest_workflowDefinitionName = &sUpdateActRequest_workflowDefinitionName
-var UpdateActRequest_workflowRunId = &sUpdateActRequest_workflowRunId
-var UpdateActRequest_sessionId = &sUpdateActRequest_sessionId
-var UpdateActRequest_actId = &sUpdateActRequest_actId
-var UpdateActRequest_status = &sUpdateActRequest_status
-var UpdateActRequest_error = &sUpdateActRequest_error
-
-var UpdateActResponse = &sUpdateActResponse
-
-var UpdateWorkflowRunRequest = &sUpdateWorkflowRunRequest
-var UpdateWorkflowRunRequest_workflowDefinitionName = &sUpdateWorkflowRunRequest_workflowDefinitionName
-var UpdateWorkflowRunRequest_workflowRunId = &sUpdateWorkflowRunRequest_workflowRunId
-var UpdateWorkflowRunRequest_status = &sUpdateWorkflowRunRequest_status
-
-var UpdateWorkflowRunResponse = &sUpdateWorkflowRunResponse
-
-var AmazonNovaAgentsDataPlane = &smithy.ServiceSchema{Schema: &s_AmazonNovaAgentsDataPlane, Version: "2025-08-22"}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "workflowRunId"}}, DirectMask: 0x10}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sessionId"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientCompatibilityVersion"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var meYKS = l(&safrQ, &s8pnd)
+var mK0T6 = l(&sqTEU, &sh0Ki, &stMHR, &s8ZjJ, &sH9W3, &s9ASN)
+var mJk8l = l(&sBEw4)
+var m7ww4 = l(&sjROg, &sGeTm, &sNHww, &sInLa, &sps0U, &sllvT, &sQDyz)
+var mHmrG = l(&sRaH9, &sCgEO, &s9rxS)
+var mQEQA = l(&sdj0s, &sAvGC)
+var mHdp3 = l(&s6hqJ)
+var mTKRu = l(&sm6vA)
+var m3vC1 = l(&s6TXC)
+var mnEya = l(&scdlm)
+var mUhz6 = l(&sp4wx, &s8LJ0)
+var mBSUP = l(&sYg6p, &sLnpa, &sjJp4)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mw1MU = l(&sFXmQ, &sYgVK, &srxUU)
+var mXwBg = l(&sfwii, &sTYWi)
+var mo6vw = l(&s8wQd, &sRcYG, &sMZ7n)
+var ms3wV = l(&s60kE)
+var mXflS = l(&s8T8U)
+var m8arR = l(&sz5lt)
+var mqCM2 = l(&sapm1, &sqJw5, &s5Evl, &s1Cx0)
+var mu2ry = l(&s5OaY)
+var mr1ww = l(&siEhG, &s9Eg7, &sy11y)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var m1lrN = l(&sgUqk)
+var musPe = l(&sy2mY)
+var mUAS0 = l(&sP1y3, &saJgr)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mzDmK = l(&sQs0o)
+var mAiaq = l(&sR6Ae, &sywXt, &sRJv5)
+var mqqw2 = l(&sXDWD)
+var mHlQ5 = l(&sEFaL, &sYoOW)
+var mrMIR = l(&sN7iR)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sY0BF, &sATlw, &sn0v0)
+var mt3nx = l(&sPhqa, &sFHYx)
+var mS4Jn = l(&sG4Dy)
+var m3f4z = l(&sawMc, &s5iex, &sBDXu, &sxdJm)
+var mDAMJ = l(&sRNqY, &sfMFy)
+var mUbm3 = l(&sGqM6, &sBuaq, &sYfBV, &sIZTF, &s6fBv)
+var m7uyT = l(&sjDV3)
+var mxHb5 = l(&sVUwM, &sl1lN, &sQ7Qv, &sq6kR, &sTdhb, &sR2N6)
+var mD9Bc = l(&s0UmR, &svJ1F, &smXJl, &s78yi, &sciXq, &sDcRa)
+var mDA79 = l(&sdyh0, &sIPJh)
+var mQNCw = l(&sWVjv, &soRVW, &stNDV)
+var mgulc = l(&sawIh)
+var mgL4i = l(&seN92, &sDaKd, &sFIDO, &sl0yQ)
+var mKhRF = l(&sweGw)
+var m4qku = l(&srlyJ, &sLGPr, &sXuLI, &sX2KY, &sPO9j)
+var mRAkO = l(&sOX8h, &sAbLK)
+var mSRps = l(&sZNqN)
+var moXHd = l(&ssQgG)
+var mkfXz = l(&s4TJH, &sSano)
+var muQCy = l(&sJ4Cc)
+var mADW1 = l(&sSslZ)
+var mn0NK = l(&sSmLN, &sg4ev, &sslLy, &sFqEp, &sNGSg, &sI8mC)
+var miNXf = l(&sCZMT, &sQEbh)
+var mzUCf = l(&sw8oS, &sVfau, &slAZV, &sk6Qs, &sog3O, &shb62, &sB5WV)
+var mU5ui = l(&szfUE, &soinu, &sGfoc, &sIcAa, &sRFiV, &sVBXP)
+var moMkh = l(&sHvSJ, &sgMTB)
+var mnUbo = l(&sfAwV, &sD2Ma, &s1pma, &s0qTi, &s2HZy, &szqdY)
+var mQF7a = l(&sDtcd, &s1e4y)
+var mYQFn = l(&snvgF)
+var m1H7G = l(&sIlpf, &sYPQb, &sWBOX)
+var mKRoi = l(&sJSrw, &si1cK, &sdMrb, &sJJUr, &sqecP)
+var mB541 = l(&suml2, &s2Z79)
+var mM1wz = l(&sR8fi, &sF1w7, &syPSu)
+var meGNO = l(&sW1El, &sd4nm)
+var meLDu = l(&sdKR2, &svC6k, &sCIQA, &sfVzr)
+var muxMc = l(&scwaA, &s5pmK)
+var miR1b = l(&sFfd1, &s5adH, &sNVcT, &sRQSP, &saPvN, &sEYAT)
+var mEX7w = l(&sehnY, &sA2Zi, &skQ3J)
+
+var sdiOK = s(&idiOK, nil, &t1, kO, &ediOK)
+var srwZs = s(&irwZs, nil, &t2, kO, &erwZs)
+var sLdLR = s(&iLdLR, nil, &t3, kO, &eLdLR)
+var sdK4x = s(&idK4x, nil, &t4, kO, &edK4x)
+var sHUKm = s(&iHUKm, nil, &t5, kO, &eHUKm)
+var spEVr = s(&ipEVr, nil, &t6, kO, &epEVr)
+var sWnvM = s(&iWnvM, nil, &t7, kO, &eWnvM)
+var sj0jE = s(&ij0jE, nil, &t8, kO, &ej0jE)
+var sq2ZK = s(&iq2ZK, nil, &t9, kO, &eq2ZK)
+var sxZ6G = s(&ixZ6G, nil, &t10, kO, &exZ6G)
+var s0Tpz = s(&i0Tpz, nil, &t11, kO, &e0Tpz)
+var sR5oh = s(&iR5oh, nil, &t12, kO, &eR5oh)
+var sDBdo = s(&iDBdo, nil, &t13, kO, &eDBdo)
+var sTvo3 = s(&iTvo3, nil, &t14, kO, &eTvo3)
+var sQKUl = s(&iQKUl, nil, &t15, kO, &eQKUl)
+var srNKv = s(&irNKv, nil, &t16, kO, &erNKv)
+var sonIT = s(&ionIT, nil, nil, kV, &eonIT)
+var srhKV = s(&irhKV, &mrhKV, &t17, kT, &erhKV)
+var seVOu = f("message", &ign5x, nil, nil, ks, &eeVOu)
+var seYKS = s(&ieYKS, &meYKS, nil, kT, &eeYKS)
+var safrQ = f("message", &ioSOf, nil, &t18, ks, &eafrQ)
+var s8pnd = f("type", &pString, nil, nil, ks, &e8pnd)
+var sK0T6 = s(&iK0T6, &mK0T6, nil, ke, &eK0T6)
+var sqTEU = f("RUNNING", &pUnit, nil, nil, kT, &eqTEU)
+var sh0Ki = f("PENDING_CLIENT_ACTION", &pUnit, nil, nil, kT, &eh0Ki)
+var stMHR = f("PENDING_HUMAN_ACTION", &pUnit, nil, nil, kT, &etMHR)
+var s8ZjJ = f("SUCCEEDED", &pUnit, nil, nil, kT, &e8ZjJ)
+var sH9W3 = f("FAILED", &pUnit, nil, nil, kT, &eH9W3)
+var s9ASN = f("TIMED_OUT", &pUnit, nil, nil, kT, &e9ASN)
+var sJk8l = s(&iJk8l, &mJk8l, nil, kL, &eJk8l)
+var sBEw4 = f("member", &i7ww4, &m7ww4, nil, kT, &eBEw4)
+var s7ww4 = s(&i7ww4, &m7ww4, nil, kT, &e7ww4)
+var sjROg = f("workflowRunId", &i6nRv, nil, nil, ks, &ejROg)
+var sGeTm = f("sessionId", &i6nRv, nil, nil, ks, &eGeTm)
+var sNHww = f("actId", &i6nRv, nil, nil, ks, &eNHww)
+var sInLa = f("status", &iK0T6, &mK0T6, nil, ke, &eInLa)
+var sps0U = f("startedAt", &i3KHP, nil, &t19, kt, &eps0U)
+var sllvT = f("endedAt", &i3KHP, nil, &t19, kt, &ellvT)
+var sQDyz = f("traceLocation", &iHlQ5, &mHlQ5, nil, kT, &eQDyz)
+var sHmrG = s(&iHmrG, &mHmrG, nil, kT, &eHmrG)
+var sRaH9 = f("callId", &iyxKe, nil, nil, ks, &eRaH9)
+var sCgEO = f("input", &iPJo8, nil, &t18, kd, &eCgEO)
+var s9rxS = f("name", &pString, nil, nil, ks, &e9rxS)
+var syxKe = s(&iyxKe, nil, nil, ks, &eyxKe)
+var sQEQA = s(&iQEQA, &mQEQA, nil, kT, &eQEQA)
+var sdj0s = f("callId", &iyxKe, nil, nil, ks, &edj0s)
+var sAvGC = f("content", &iTKRu, &mTKRu, nil, kL, &eAvGC)
+var sHdp3 = s(&iHdp3, &mHdp3, &t20, kU, &eHdp3)
+var s6hqJ = f("text", &pString, nil, nil, ks, &e6hqJ)
+var sTKRu = s(&iTKRu, &mTKRu, nil, kL, &eTKRu)
+var sm6vA = f("member", &iHdp3, &mHdp3, &t18, kU, &em6vA)
+var s3vC1 = s(&i3vC1, &m3vC1, nil, kL, &e3vC1)
+var s6TXC = f("member", &iQEQA, &mQEQA, nil, kT, &e6TXC)
+var snEya = s(&inEya, &mnEya, nil, kL, &enEya)
+var scdlm = f("member", &iHmrG, &mHmrG, nil, kT, &ecdlm)
+var sUhz6 = s(&iUhz6, &mUhz6, nil, kT, &eUhz6)
+var sp4wx = f("compatibilityVersion", &pInteger, nil, nil, ki, &ep4wx)
+var s8LJ0 = f("sdkVersion", &ign5x, nil, nil, ks, &e8LJ0)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var s2SPV = s(&i2SPV, nil, nil, ks, &e2SPV)
+var sBSUP = s(&iBSUP, &mBSUP, nil, kT, &eBSUP)
+var sYg6p = f("clientCompatibilityVersion", &pInteger, nil, nil, ki, &eYg6p)
+var sLnpa = f("supportedModelIds", &iXflS, &mXflS, nil, kL, &eLnpa)
+var sjJp4 = f("message", &ign5x, nil, nil, ks, &ejJp4)
+var srXRE = s(&irXRE, &mrXRE, &t21, kT, &erXRE)
+var sXdI4 = f("message", &ign5x, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &ign5x, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &ign5x, nil, nil, ks, &erLQn)
+var s3KHP = s(&i3KHP, nil, &t22, kt, &e3KHP)
+var sw1MU = s(&iw1MU, &mw1MU, &t23, kT, &ew1MU)
+var sFXmQ = f("message", &ign5x, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t24, ki, &eYgVK)
+var srxUU = f("reason", &iXwBg, &mXwBg, nil, ke, &erxUU)
+var sXwBg = s(&iXwBg, &mXwBg, nil, ke, &eXwBg)
+var sfwii = f("INVALID_MODEL_GENERATION", &pUnit, nil, nil, kT, &efwii)
+var sTYWi = f("TOKEN_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eTYWi)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var so6vw = s(&io6vw, &mo6vw, nil, kT, &eo6vw)
+var s8wQd = f("aliasName", &iA2tj, nil, nil, ks, &e8wQd)
+var sRcYG = f("latestModelId", &iA2tj, nil, nil, ks, &eRcYG)
+var sMZ7n = f("resolvedModelId", &iA2tj, nil, nil, ks, &eMZ7n)
+var ss3wV = s(&is3wV, &ms3wV, nil, kL, &es3wV)
+var s60kE = f("member", &io6vw, &mo6vw, nil, kT, &e60kE)
+var sA2tj = s(&iA2tj, nil, nil, ks, &eA2tj)
+var sXflS = s(&iXflS, &mXflS, nil, kL, &eXflS)
+var s8T8U = f("member", &iA2tj, nil, nil, ks, &e8T8U)
+var s8arR = s(&i8arR, &m8arR, nil, kT, &e8arR)
+var sz5lt = f("status", &iqCM2, &mqCM2, nil, ke, &ez5lt)
+var sqCM2 = s(&iqCM2, &mqCM2, nil, ke, &eqCM2)
+var sapm1 = f("ACTIVE", &pUnit, nil, nil, kT, &eapm1)
+var sqJw5 = f("LEGACY", &pUnit, nil, nil, kT, &eqJw5)
+var s5Evl = f("DEPRECATED", &pUnit, nil, nil, kT, &e5Evl)
+var s1Cx0 = f("PREVIEW", &pUnit, nil, nil, kT, &e1Cx0)
+var su2ry = s(&iu2ry, &mu2ry, nil, kL, &eu2ry)
+var s5OaY = f("member", &ir1ww, &mr1ww, nil, kT, &e5OaY)
+var sr1ww = s(&ir1ww, &mr1ww, nil, kT, &er1ww)
+var siEhG = f("modelId", &iA2tj, nil, nil, ks, &eiEhG)
+var s9Eg7 = f("modelLifecycle", &i8arR, &m8arR, nil, kT, &e9Eg7)
+var sy11y = f("minimumCompatibilityVersion", &pInteger, nil, nil, ki, &ey11y)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sgn5x = s(&ign5x, nil, nil, ks, &egn5x)
+var svunP = s(&ivunP, &mvunP, &t25, kT, &evunP)
+var szfzD = f("message", &ign5x, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &ign5x, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &ign5x, nil, nil, ks, &eG52Y)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sM5VI = s(&iM5VI, nil, nil, ks, &eM5VI)
+var sPJo8 = s(&iPJo8, nil, &t20, kd, &ePJo8)
+var soSOf = s(&ioSOf, nil, &t20, ks, &eoSOf)
+var s0a0b = s(&i0a0b, &m0a0b, &t26, kT, &e0a0b)
+var sqpX5 = f("message", &ign5x, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &ign5x, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &ign5x, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &ign5x, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &ign5x, nil, nil, ks, &eIfFT)
+var s1lrN = s(&i1lrN, &m1lrN, nil, kL, &e1lrN)
+var sgUqk = f("member", &iusPe, &musPe, nil, kT, &egUqk)
+var susPe = s(&iusPe, &musPe, nil, kT, &eusPe)
+var sy2mY = f("sessionId", &i6nRv, nil, nil, ks, &ey2mY)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var sP1y3 = f("ASC", &pUnit, nil, nil, kT, &eP1y3)
+var saJgr = f("DESC", &pUnit, nil, nil, kT, &eaJgr)
+var s482v = s(&i482v, nil, &t20, ks, &e482v)
+var sOkKV = s(&iOkKV, &mOkKV, &t27, kT, &eOkKV)
+var sJb8b = f("message", &ign5x, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &ign5x, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &ign5x, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t24, ki, &ezMF9)
+var shDva = s(&ihDva, nil, &t20, ks, &ehDva)
+var szDmK = s(&izDmK, &mzDmK, &t20, kU, &ezDmK)
+var sQs0o = f("json", &ifQdG, nil, nil, kd, &eQs0o)
+var sfQdG = s(&ifQdG, nil, nil, kd, &efQdG)
+var sUfVO = s(&iUfVO, nil, nil, ks, &eUfVO)
+var sAiaq = s(&iAiaq, &mAiaq, nil, kT, &eAiaq)
+var sR6Ae = f("name", &iUfVO, nil, nil, ks, &eR6Ae)
+var sywXt = f("description", &ihDva, nil, &t18, ks, &eywXt)
+var sRJv5 = f("inputSchema", &izDmK, &mzDmK, &t18, kU, &eRJv5)
+var sqqw2 = s(&iqqw2, &mqqw2, nil, kL, &eqqw2)
+var sXDWD = f("member", &iAiaq, &mAiaq, nil, kT, &eXDWD)
+var sHlQ5 = s(&iHlQ5, &mHlQ5, nil, kT, &eHlQ5)
+var sEFaL = f("locationType", &irMIR, &mrMIR, nil, ke, &eEFaL)
+var sYoOW = f("location", &ign5x, nil, nil, ks, &eYoOW)
+var srMIR = s(&irMIR, &mrMIR, nil, ke, &erMIR)
+var sN7iR = f("S3", &pUnit, nil, nil, kT, &eN7iR)
+var s6nRv = s(&i6nRv, nil, nil, ks, &e6nRv)
+var sOfYK = s(&iOfYK, &mOfYK, &t28, kT, &eOfYK)
+var sCVAt = f("message", &ign5x, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &ign5x, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &ign5x, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var sATlw = f("INVALID_STATUS", &pUnit, nil, nil, kT, &eATlw)
+var sn0v0 = f("GUARDRAIL_INTERVENED", &pUnit, nil, nil, kT, &en0v0)
+var sqfbN = s(&iqfbN, nil, nil, ks, &eqfbN)
+var sAPVk = s(&iAPVk, nil, nil, ks, &eAPVk)
+var st3nx = s(&it3nx, &mt3nx, nil, ke, &et3nx)
+var sPhqa = f("ACTIVE", &pUnit, nil, nil, kT, &ePhqa)
+var sFHYx = f("DELETING", &pUnit, nil, nil, kT, &eFHYx)
+var sS4Jn = s(&iS4Jn, &mS4Jn, nil, kL, &eS4Jn)
+var sG4Dy = f("member", &i3f4z, &m3f4z, nil, kT, &eG4Dy)
+var s3f4z = s(&i3f4z, &m3f4z, nil, kT, &e3f4z)
+var sawMc = f("workflowDefinitionArn", &iqfbN, nil, nil, ks, &eawMc)
+var s5iex = f("workflowDefinitionName", &iAPVk, nil, nil, ks, &e5iex)
+var sBDXu = f("createdAt", &i3KHP, nil, &t19, kt, &eBDXu)
+var sxdJm = f("status", &it3nx, &mt3nx, nil, ke, &exdJm)
+var sg7Ww = s(&ig7Ww, nil, &t20, ks, &eg7Ww)
+var sDAMJ = s(&iDAMJ, &mDAMJ, nil, kT, &eDAMJ)
+var sRNqY = f("s3BucketName", &ioY9E, nil, nil, ks, &eRNqY)
+var sfMFy = f("s3KeyPrefix", &iM5VI, nil, nil, ks, &efMFy)
+var sNR4S = s(&iNR4S, nil, nil, ks, &eNR4S)
+var sUbm3 = s(&iUbm3, &mUbm3, nil, ke, &eUbm3)
+var sGqM6 = f("RUNNING", &pUnit, nil, nil, kT, &eGqM6)
+var sBuaq = f("SUCCEEDED", &pUnit, nil, nil, kT, &eBuaq)
+var sYfBV = f("FAILED", &pUnit, nil, nil, kT, &eYfBV)
+var sIZTF = f("TIMED_OUT", &pUnit, nil, nil, kT, &eIZTF)
+var s6fBv = f("DELETING", &pUnit, nil, nil, kT, &e6fBv)
+var s7uyT = s(&i7uyT, &m7uyT, nil, kL, &e7uyT)
+var sjDV3 = f("member", &ixHb5, &mxHb5, nil, kT, &ejDV3)
+var sxHb5 = s(&ixHb5, &mxHb5, nil, kT, &exHb5)
+var sVUwM = f("workflowRunArn", &iNR4S, nil, nil, ks, &eVUwM)
+var sl1lN = f("workflowRunId", &i6nRv, nil, nil, ks, &el1lN)
+var sQ7Qv = f("status", &iUbm3, &mUbm3, nil, ke, &eQ7Qv)
+var sq6kR = f("startedAt", &i3KHP, nil, &t19, kt, &eq6kR)
+var sTdhb = f("endedAt", &i3KHP, nil, &t19, kt, &eTdhb)
+var sR2N6 = f("traceLocation", &iHlQ5, &mHlQ5, nil, kT, &eR2N6)
+var sD9Bc = s(&iD9Bc, &mD9Bc, nil, kT, &eD9Bc)
+var s0UmR = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &e0UmR)
+var svJ1F = f("workflowRunId", &i6nRv, nil, &t29, ks, &evJ1F)
+var smXJl = f("sessionId", &i6nRv, nil, &t29, ks, &emXJl)
+var s78yi = f("task", &i482v, nil, &t18, ks, &e78yi)
+var sciXq = f("toolSpecs", &iqqw2, &mqqw2, nil, kL, &eciXq)
+var sDcRa = f("clientToken", &iMQq9, nil, nil, ks, &eDcRa)
+var sDA79 = s(&iDA79, &mDA79, nil, kT, &eDA79)
+var sdyh0 = f("actId", &i6nRv, nil, nil, ks, &edyh0)
+var sIPJh = f("status", &iK0T6, &mK0T6, nil, ke, &eIPJh)
+var sQNCw = s(&iQNCw, &mQNCw, nil, kT, &eQNCw)
+var sWVjv = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &eWVjv)
+var soRVW = f("workflowRunId", &i6nRv, nil, &t29, ks, &eoRVW)
+var stNDV = f("clientToken", &iMQq9, nil, nil, ks, &etNDV)
+var sgulc = s(&igulc, &mgulc, nil, kT, &egulc)
+var sawIh = f("sessionId", &i6nRv, nil, nil, ks, &eawIh)
+var sgL4i = s(&igL4i, &mgL4i, nil, kT, &egL4i)
+var seN92 = f("name", &iAPVk, nil, nil, ks, &eeN92)
+var sDaKd = f("description", &ig7Ww, nil, &t18, ks, &eDaKd)
+var sFIDO = f("exportConfig", &iDAMJ, &mDAMJ, nil, kT, &eFIDO)
+var sl0yQ = f("clientToken", &iMQq9, nil, nil, ks, &el0yQ)
+var sKhRF = s(&iKhRF, &mKhRF, nil, kT, &eKhRF)
+var sweGw = f("status", &it3nx, &mt3nx, nil, ke, &eweGw)
+var s4qku = s(&i4qku, &m4qku, nil, kT, &e4qku)
+var srlyJ = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &erlyJ)
+var sLGPr = f("modelId", &iA2tj, nil, nil, ks, &eLGPr)
+var sXuLI = f("clientToken", &iMQq9, nil, nil, ks, &eXuLI)
+var sX2KY = f("logGroupName", &i2SPV, nil, nil, ks, &eX2KY)
+var sPO9j = f("clientInfo", &iUhz6, &mUhz6, nil, kT, &ePO9j)
+var sRAkO = s(&iRAkO, &mRAkO, nil, kT, &eRAkO)
+var sOX8h = f("workflowRunId", &i6nRv, nil, nil, ks, &eOX8h)
+var sAbLK = f("status", &iUbm3, &mUbm3, nil, ke, &eAbLK)
+var sSRps = s(&iSRps, &mSRps, nil, kT, &eSRps)
+var sZNqN = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &eZNqN)
+var soXHd = s(&ioXHd, &moXHd, nil, kT, &eoXHd)
+var ssQgG = f("status", &it3nx, &mt3nx, nil, ke, &esQgG)
+var skfXz = s(&ikfXz, &mkfXz, nil, kT, &ekfXz)
+var s4TJH = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &e4TJH)
+var sSano = f("workflowRunId", &i6nRv, nil, &t29, ks, &eSano)
+var suQCy = s(&iuQCy, &muQCy, nil, kT, &euQCy)
+var sJ4Cc = f("status", &iUbm3, &mUbm3, nil, ke, &eJ4Cc)
+var sADW1 = s(&iADW1, &mADW1, nil, kT, &eADW1)
+var sSslZ = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &eSslZ)
+var sn0NK = s(&in0NK, &mn0NK, nil, kT, &en0NK)
+var sSmLN = f("name", &iAPVk, nil, nil, ks, &eSmLN)
+var sg4ev = f("arn", &iqfbN, nil, nil, ks, &eg4ev)
+var sslLy = f("createdAt", &i3KHP, nil, &t19, kt, &eslLy)
+var sFqEp = f("description", &ig7Ww, nil, &t18, ks, &eFqEp)
+var sNGSg = f("exportConfig", &iDAMJ, &mDAMJ, nil, kT, &eNGSg)
+var sI8mC = f("status", &it3nx, &mt3nx, nil, ke, &eI8mC)
+var siNXf = s(&iiNXf, &miNXf, nil, kT, &eiNXf)
+var sCZMT = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &eCZMT)
+var sQEbh = f("workflowRunId", &i6nRv, nil, &t29, ks, &eQEbh)
+var szUCf = s(&izUCf, &mzUCf, nil, kT, &ezUCf)
+var sw8oS = f("workflowRunArn", &iNR4S, nil, nil, ks, &ew8oS)
+var sVfau = f("workflowRunId", &i6nRv, nil, nil, ks, &eVfau)
+var slAZV = f("status", &iUbm3, &mUbm3, nil, ke, &elAZV)
+var sk6Qs = f("startedAt", &i3KHP, nil, &t19, kt, &ek6Qs)
+var sog3O = f("endedAt", &i3KHP, nil, &t19, kt, &eog3O)
+var shb62 = f("modelId", &iA2tj, nil, nil, ks, &ehb62)
+var sB5WV = f("logGroupName", &i2SPV, nil, nil, ks, &eB5WV)
+var sU5ui = s(&iU5ui, &mU5ui, nil, kT, &eU5ui)
+var szfUE = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &ezfUE)
+var soinu = f("workflowRunId", &i6nRv, nil, &t29, ks, &eoinu)
+var sGfoc = f("sessionId", &i6nRv, nil, &t29, ks, &eGfoc)
+var sIcAa = f("actId", &i6nRv, nil, &t29, ks, &eIcAa)
+var sRFiV = f("callResults", &i3vC1, &m3vC1, nil, kL, &eRFiV)
+var sVBXP = f("previousStepId", &i6nRv, nil, nil, ks, &eVBXP)
+var soMkh = s(&ioMkh, &moMkh, nil, kT, &eoMkh)
+var sHvSJ = f("calls", &inEya, &mnEya, nil, kL, &eHvSJ)
+var sgMTB = f("stepId", &i6nRv, nil, nil, ks, &egMTB)
+var snUbo = s(&inUbo, &mnUbo, nil, kT, &enUbo)
+var sfAwV = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &efAwV)
+var sD2Ma = f("workflowRunId", &i6nRv, nil, &t30, ks, &eD2Ma)
+var s1pma = f("sessionId", &i6nRv, nil, &t31, ks, &e1pma)
+var s0qTi = f("maxResults", &iXYwW, nil, &t32, ki, &e0qTi)
+var s2HZy = f("nextToken", &iEW8R, nil, &t33, ks, &e2HZy)
+var szqdY = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &ezqdY)
+var sQF7a = s(&iQF7a, &mQF7a, nil, kT, &eQF7a)
+var sDtcd = f("actSummaries", &iJk8l, &mJk8l, nil, kL, &eDtcd)
+var s1e4y = f("nextToken", &iEW8R, nil, nil, ks, &e1e4y)
+var sYQFn = s(&iYQFn, &mYQFn, nil, kT, &eYQFn)
+var snvgF = f("clientCompatibilityVersion", &pInteger, nil, &t34, ki, &envgF)
+var s1H7G = s(&i1H7G, &m1H7G, nil, kT, &e1H7G)
+var sIlpf = f("modelSummaries", &iu2ry, &mu2ry, nil, kL, &eIlpf)
+var sYPQb = f("modelAliases", &is3wV, &ms3wV, nil, kL, &eYPQb)
+var sWBOX = f("compatibilityInformation", &iBSUP, &mBSUP, nil, kT, &eWBOX)
+var sKRoi = s(&iKRoi, &mKRoi, nil, kT, &eKRoi)
+var sJSrw = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &eJSrw)
+var si1cK = f("workflowRunId", &i6nRv, nil, &t29, ks, &ei1cK)
+var sdMrb = f("maxResults", &iXYwW, nil, &t32, ki, &edMrb)
+var sJJUr = f("nextToken", &iEW8R, nil, &t33, ks, &eJJUr)
+var sqecP = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &eqecP)
+var sB541 = s(&iB541, &mB541, nil, kT, &eB541)
+var suml2 = f("sessionSummaries", &i1lrN, &m1lrN, nil, kL, &euml2)
+var s2Z79 = f("nextToken", &iEW8R, nil, nil, ks, &e2Z79)
+var sM1wz = s(&iM1wz, &mM1wz, nil, kT, &eM1wz)
+var sR8fi = f("maxResults", &iXYwW, nil, &t32, ki, &eR8fi)
+var sF1w7 = f("nextToken", &iEW8R, nil, &t33, ks, &eF1w7)
+var syPSu = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &eyPSu)
+var seGNO = s(&ieGNO, &meGNO, nil, kT, &eeGNO)
+var sW1El = f("workflowDefinitionSummaries", &iS4Jn, &mS4Jn, nil, kL, &eW1El)
+var sd4nm = f("nextToken", &iEW8R, nil, nil, ks, &ed4nm)
+var seLDu = s(&ieLDu, &meLDu, nil, kT, &eeLDu)
+var sdKR2 = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &edKR2)
+var svC6k = f("maxResults", &iXYwW, nil, &t32, ki, &evC6k)
+var sCIQA = f("nextToken", &iEW8R, nil, &t33, ks, &eCIQA)
+var sfVzr = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &efVzr)
+var suxMc = s(&iuxMc, &muxMc, nil, kT, &euxMc)
+var scwaA = f("workflowRunSummaries", &i7uyT, &m7uyT, nil, kL, &ecwaA)
+var s5pmK = f("nextToken", &iEW8R, nil, nil, ks, &e5pmK)
+var siR1b = s(&iiR1b, &miR1b, nil, kT, &eiR1b)
+var sFfd1 = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &eFfd1)
+var s5adH = f("workflowRunId", &i6nRv, nil, &t29, ks, &e5adH)
+var sNVcT = f("sessionId", &i6nRv, nil, &t29, ks, &eNVcT)
+var sRQSP = f("actId", &i6nRv, nil, &t29, ks, &eRQSP)
+var saPvN = f("status", &iK0T6, &mK0T6, nil, ke, &eaPvN)
+var sEYAT = f("error", &ieYKS, &meYKS, nil, kT, &eEYAT)
+var stR1R = s(&itR1R, nil, nil, kT, &etR1R)
+var sEX7w = s(&iEX7w, &mEX7w, nil, kT, &eEX7w)
+var sehnY = f("workflowDefinitionName", &iAPVk, nil, &t29, ks, &eehnY)
+var sA2Zi = f("workflowRunId", &i6nRv, nil, &t29, ks, &eA2Zi)
+var skQ3J = f("status", &iUbm3, &mUbm3, nil, ke, &ekQ3J)
+var spH8c = s(&ipH8c, nil, nil, kT, &epH8c)
+
+var CreateAct = &sdiOK
+
+var CreateSession = &srwZs
+
+var CreateWorkflowDefinition = &sLdLR
+
+var CreateWorkflowRun = &sdK4x
+
+var DeleteWorkflowDefinition = &sHUKm
+
+var DeleteWorkflowRun = &spEVr
+
+var GetWorkflowDefinition = &sWnvM
+
+var GetWorkflowRun = &sj0jE
+
+var InvokeActStep = &sq2ZK
+
+var ListActs = &sxZ6G
+
+var ListModels = &s0Tpz
+
+var ListSessions = &sR5oh
+
+var ListWorkflowDefinitions = &sDBdo
+
+var ListWorkflowRuns = &sTvo3
+
+var UpdateAct = &sQKUl
+
+var UpdateWorkflowRun = &srNKv
+
+var _AmazonNovaAgentsDataPlane = &sonIT
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var ActError = &seYKS
+var ActError_message = &safrQ
+var ActError_type = &s8pnd
+
+var ActStatus = &sK0T6
+var ActStatus_RUNNING = &sqTEU
+var ActStatus_PENDING_CLIENT_ACTION = &sh0Ki
+var ActStatus_PENDING_HUMAN_ACTION = &stMHR
+var ActStatus_SUCCEEDED = &s8ZjJ
+var ActStatus_FAILED = &sH9W3
+var ActStatus_TIMED_OUT = &s9ASN
+
+var _ActSummaries = &sJk8l
+var _ActSummaries_member = &sBEw4
+
+var ActSummary = &s7ww4
+var ActSummary_workflowRunId = &sjROg
+var ActSummary_sessionId = &sGeTm
+var ActSummary_actId = &sNHww
+var ActSummary_status = &sInLa
+var ActSummary_startedAt = &sps0U
+var ActSummary_endedAt = &sllvT
+var ActSummary_traceLocation = &sQDyz
+
+var Call = &sHmrG
+var Call_callId = &sRaH9
+var Call_input = &sCgEO
+var Call_name = &s9rxS
+
+var _CallId = &syxKe
+
+var CallResult = &sQEQA
+var CallResult_callId = &sdj0s
+var CallResult_content = &sAvGC
+
+var CallResultContent = &sHdp3
+var CallResultContent_text = &s6hqJ
+
+var _CallResultContents = &sTKRu
+var _CallResultContents_member = &sm6vA
+
+var _CallResults = &s3vC1
+var _CallResults_member = &s6TXC
+
+var _Calls = &snEya
+var _Calls_member = &scdlm
+
+var ClientInfo = &sUhz6
+var ClientInfo_compatibilityVersion = &sp4wx
+var ClientInfo_sdkVersion = &s8LJ0
+
+var _ClientToken = &sMQq9
+
+var _CloudWatchLogGroupName = &s2SPV
+
+var CompatibilityInformation = &sBSUP
+var CompatibilityInformation_clientCompatibilityVersion = &sYg6p
+var CompatibilityInformation_supportedModelIds = &sLnpa
+var CompatibilityInformation_message = &sjJp4
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _DateTimestamp = &s3KHP
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+var InternalServerException_reason = &srxUU
+
+var InternalServerExceptionReason = &sXwBg
+var InternalServerExceptionReason_INVALID_MODEL_GENERATION = &sfwii
+var InternalServerExceptionReason_TOKEN_LIMIT_EXCEEDED = &sTYWi
+
+var _MaxResults = &sXYwW
+
+var ModelAlias = &so6vw
+var ModelAlias_aliasName = &s8wQd
+var ModelAlias_latestModelId = &sRcYG
+var ModelAlias_resolvedModelId = &sMZ7n
+
+var _ModelAliases = &ss3wV
+var _ModelAliases_member = &s60kE
+
+var _ModelId = &sA2tj
+
+var _ModelIdList = &sXflS
+var _ModelIdList_member = &s8T8U
+
+var ModelLifecycle = &s8arR
+var ModelLifecycle_status = &sz5lt
+
+var ModelStatus = &sqCM2
+var ModelStatus_ACTIVE = &sapm1
+var ModelStatus_LEGACY = &sqJw5
+var ModelStatus_DEPRECATED = &s5Evl
+var ModelStatus_PREVIEW = &s1Cx0
+
+var _ModelSummaries = &su2ry
+var _ModelSummaries_member = &s5OaY
+
+var ModelSummary = &sr1ww
+var ModelSummary_modelId = &siEhG
+var ModelSummary_modelLifecycle = &s9Eg7
+var ModelSummary_minimumCompatibilityVersion = &sy11y
+
+var _NextToken = &sEW8R
+
+var _NonBlankString = &sgn5x
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _S3BucketName = &soY9E
+
+var _S3KeyPrefix = &sM5VI
+
+var _SensitiveDocument = &sPJo8
+
+var _SensitiveString = &soSOf
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _SessionSummaries = &s1lrN
+var _SessionSummaries_member = &sgUqk
+
+var SessionSummary = &susPe
+var SessionSummary_sessionId = &sy2mY
+
+var SortOrder = &sUAS0
+var SortOrder_ASC = &sP1y3
+var SortOrder_DESC = &saJgr
+
+var _Task = &s482v
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _ToolDescription = &shDva
+
+var ToolInputSchema = &szDmK
+var ToolInputSchema_json = &sQs0o
+
+var _ToolInputSchemaDocument = &sfQdG
+
+var _ToolName = &sUfVO
+
+var ToolSpec = &sAiaq
+var ToolSpec_name = &sR6Ae
+var ToolSpec_description = &sywXt
+var ToolSpec_inputSchema = &sRJv5
+
+var _ToolSpecs = &sqqw2
+var _ToolSpecs_member = &sXDWD
+
+var TraceLocation = &sHlQ5
+var TraceLocation_locationType = &sEFaL
+var TraceLocation_location = &sYoOW
+
+var TraceLocationType = &srMIR
+var TraceLocationType_S3 = &sN7iR
+
+var _UuidString = &s6nRv
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_INVALID_STATUS = &sATlw
+var ValidationExceptionReason_GUARDRAIL_INTERVENED = &sn0v0
+
+var _WorkflowDefinitionArn = &sqfbN
+
+var _WorkflowDefinitionName = &sAPVk
+
+var WorkflowDefinitionStatus = &st3nx
+var WorkflowDefinitionStatus_ACTIVE = &sPhqa
+var WorkflowDefinitionStatus_DELETING = &sFHYx
+
+var _WorkflowDefinitionSummaries = &sS4Jn
+var _WorkflowDefinitionSummaries_member = &sG4Dy
+
+var WorkflowDefinitionSummary = &s3f4z
+var WorkflowDefinitionSummary_workflowDefinitionArn = &sawMc
+var WorkflowDefinitionSummary_workflowDefinitionName = &s5iex
+var WorkflowDefinitionSummary_createdAt = &sBDXu
+var WorkflowDefinitionSummary_status = &sxdJm
+
+var _WorkflowDescription = &sg7Ww
+
+var WorkflowExportConfig = &sDAMJ
+var WorkflowExportConfig_s3BucketName = &sRNqY
+var WorkflowExportConfig_s3KeyPrefix = &sfMFy
+
+var _WorkflowRunArn = &sNR4S
+
+var WorkflowRunStatus = &sUbm3
+var WorkflowRunStatus_RUNNING = &sGqM6
+var WorkflowRunStatus_SUCCEEDED = &sBuaq
+var WorkflowRunStatus_FAILED = &sYfBV
+var WorkflowRunStatus_TIMED_OUT = &sIZTF
+var WorkflowRunStatus_DELETING = &s6fBv
+
+var _WorkflowRunSummaries = &s7uyT
+var _WorkflowRunSummaries_member = &sjDV3
+
+var WorkflowRunSummary = &sxHb5
+var WorkflowRunSummary_workflowRunArn = &sVUwM
+var WorkflowRunSummary_workflowRunId = &sl1lN
+var WorkflowRunSummary_status = &sQ7Qv
+var WorkflowRunSummary_startedAt = &sq6kR
+var WorkflowRunSummary_endedAt = &sTdhb
+var WorkflowRunSummary_traceLocation = &sR2N6
+
+var CreateActRequest = &sD9Bc
+var CreateActRequest_workflowDefinitionName = &s0UmR
+var CreateActRequest_workflowRunId = &svJ1F
+var CreateActRequest_sessionId = &smXJl
+var CreateActRequest_task = &s78yi
+var CreateActRequest_toolSpecs = &sciXq
+var CreateActRequest_clientToken = &sDcRa
+
+var CreateActResponse = &sDA79
+var CreateActResponse_actId = &sdyh0
+var CreateActResponse_status = &sIPJh
+
+var CreateSessionRequest = &sQNCw
+var CreateSessionRequest_workflowDefinitionName = &sWVjv
+var CreateSessionRequest_workflowRunId = &soRVW
+var CreateSessionRequest_clientToken = &stNDV
+
+var CreateSessionResponse = &sgulc
+var CreateSessionResponse_sessionId = &sawIh
+
+var CreateWorkflowDefinitionRequest = &sgL4i
+var CreateWorkflowDefinitionRequest_name = &seN92
+var CreateWorkflowDefinitionRequest_description = &sDaKd
+var CreateWorkflowDefinitionRequest_exportConfig = &sFIDO
+var CreateWorkflowDefinitionRequest_clientToken = &sl0yQ
+
+var CreateWorkflowDefinitionResponse = &sKhRF
+var CreateWorkflowDefinitionResponse_status = &sweGw
+
+var CreateWorkflowRunRequest = &s4qku
+var CreateWorkflowRunRequest_workflowDefinitionName = &srlyJ
+var CreateWorkflowRunRequest_modelId = &sLGPr
+var CreateWorkflowRunRequest_clientToken = &sXuLI
+var CreateWorkflowRunRequest_logGroupName = &sX2KY
+var CreateWorkflowRunRequest_clientInfo = &sPO9j
+
+var CreateWorkflowRunResponse = &sRAkO
+var CreateWorkflowRunResponse_workflowRunId = &sOX8h
+var CreateWorkflowRunResponse_status = &sAbLK
+
+var DeleteWorkflowDefinitionRequest = &sSRps
+var DeleteWorkflowDefinitionRequest_workflowDefinitionName = &sZNqN
+
+var DeleteWorkflowDefinitionResponse = &soXHd
+var DeleteWorkflowDefinitionResponse_status = &ssQgG
+
+var DeleteWorkflowRunRequest = &skfXz
+var DeleteWorkflowRunRequest_workflowDefinitionName = &s4TJH
+var DeleteWorkflowRunRequest_workflowRunId = &sSano
+
+var DeleteWorkflowRunResponse = &suQCy
+var DeleteWorkflowRunResponse_status = &sJ4Cc
+
+var GetWorkflowDefinitionRequest = &sADW1
+var GetWorkflowDefinitionRequest_workflowDefinitionName = &sSslZ
+
+var GetWorkflowDefinitionResponse = &sn0NK
+var GetWorkflowDefinitionResponse_name = &sSmLN
+var GetWorkflowDefinitionResponse_arn = &sg4ev
+var GetWorkflowDefinitionResponse_createdAt = &sslLy
+var GetWorkflowDefinitionResponse_description = &sFqEp
+var GetWorkflowDefinitionResponse_exportConfig = &sNGSg
+var GetWorkflowDefinitionResponse_status = &sI8mC
+
+var GetWorkflowRunRequest = &siNXf
+var GetWorkflowRunRequest_workflowDefinitionName = &sCZMT
+var GetWorkflowRunRequest_workflowRunId = &sQEbh
+
+var GetWorkflowRunResponse = &szUCf
+var GetWorkflowRunResponse_workflowRunArn = &sw8oS
+var GetWorkflowRunResponse_workflowRunId = &sVfau
+var GetWorkflowRunResponse_status = &slAZV
+var GetWorkflowRunResponse_startedAt = &sk6Qs
+var GetWorkflowRunResponse_endedAt = &sog3O
+var GetWorkflowRunResponse_modelId = &shb62
+var GetWorkflowRunResponse_logGroupName = &sB5WV
+
+var InvokeActStepRequest = &sU5ui
+var InvokeActStepRequest_workflowDefinitionName = &szfUE
+var InvokeActStepRequest_workflowRunId = &soinu
+var InvokeActStepRequest_sessionId = &sGfoc
+var InvokeActStepRequest_actId = &sIcAa
+var InvokeActStepRequest_callResults = &sRFiV
+var InvokeActStepRequest_previousStepId = &sVBXP
+
+var InvokeActStepResponse = &soMkh
+var InvokeActStepResponse_calls = &sHvSJ
+var InvokeActStepResponse_stepId = &sgMTB
+
+var ListActsRequest = &snUbo
+var ListActsRequest_workflowDefinitionName = &sfAwV
+var ListActsRequest_workflowRunId = &sD2Ma
+var ListActsRequest_sessionId = &s1pma
+var ListActsRequest_maxResults = &s0qTi
+var ListActsRequest_nextToken = &s2HZy
+var ListActsRequest_sortOrder = &szqdY
+
+var ListActsResponse = &sQF7a
+var ListActsResponse_actSummaries = &sDtcd
+var ListActsResponse_nextToken = &s1e4y
+
+var ListModelsRequest = &sYQFn
+var ListModelsRequest_clientCompatibilityVersion = &snvgF
+
+var ListModelsResponse = &s1H7G
+var ListModelsResponse_modelSummaries = &sIlpf
+var ListModelsResponse_modelAliases = &sYPQb
+var ListModelsResponse_compatibilityInformation = &sWBOX
+
+var ListSessionsRequest = &sKRoi
+var ListSessionsRequest_workflowDefinitionName = &sJSrw
+var ListSessionsRequest_workflowRunId = &si1cK
+var ListSessionsRequest_maxResults = &sdMrb
+var ListSessionsRequest_nextToken = &sJJUr
+var ListSessionsRequest_sortOrder = &sqecP
+
+var ListSessionsResponse = &sB541
+var ListSessionsResponse_sessionSummaries = &suml2
+var ListSessionsResponse_nextToken = &s2Z79
+
+var ListWorkflowDefinitionsRequest = &sM1wz
+var ListWorkflowDefinitionsRequest_maxResults = &sR8fi
+var ListWorkflowDefinitionsRequest_nextToken = &sF1w7
+var ListWorkflowDefinitionsRequest_sortOrder = &syPSu
+
+var ListWorkflowDefinitionsResponse = &seGNO
+var ListWorkflowDefinitionsResponse_workflowDefinitionSummaries = &sW1El
+var ListWorkflowDefinitionsResponse_nextToken = &sd4nm
+
+var ListWorkflowRunsRequest = &seLDu
+var ListWorkflowRunsRequest_workflowDefinitionName = &sdKR2
+var ListWorkflowRunsRequest_maxResults = &svC6k
+var ListWorkflowRunsRequest_nextToken = &sCIQA
+var ListWorkflowRunsRequest_sortOrder = &sfVzr
+
+var ListWorkflowRunsResponse = &suxMc
+var ListWorkflowRunsResponse_workflowRunSummaries = &scwaA
+var ListWorkflowRunsResponse_nextToken = &s5pmK
+
+var UpdateActRequest = &siR1b
+var UpdateActRequest_workflowDefinitionName = &sFfd1
+var UpdateActRequest_workflowRunId = &s5adH
+var UpdateActRequest_sessionId = &sNVcT
+var UpdateActRequest_actId = &sRQSP
+var UpdateActRequest_status = &saPvN
+var UpdateActRequest_error = &sEYAT
+
+var UpdateActResponse = &stR1R
+
+var UpdateWorkflowRunRequest = &sEX7w
+var UpdateWorkflowRunRequest_workflowDefinitionName = &sehnY
+var UpdateWorkflowRunRequest_workflowRunId = &sA2Zi
+var UpdateWorkflowRunRequest_status = &skQ3J
+
+var UpdateWorkflowRunResponse = &spH8c
+
+var AmazonNovaAgentsDataPlane = &smithy.ServiceSchema{Schema: &sonIT, Version: "2025-08-22"}

@@ -7,1234 +7,537 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateDbBackup                                                         smithy.SchemaExtensions
-	eCreateDbCluster                                                        smithy.SchemaExtensions
-	eCreateDbInstance                                                       smithy.SchemaExtensions
-	eCreateDbParameterGroup                                                 smithy.SchemaExtensions
-	eDeleteDbBackup                                                         smithy.SchemaExtensions
-	eDeleteDbCluster                                                        smithy.SchemaExtensions
-	eDeleteDbInstance                                                       smithy.SchemaExtensions
-	eGetDbBackup                                                            smithy.SchemaExtensions
-	eGetDbCluster                                                           smithy.SchemaExtensions
-	eGetDbInstance                                                          smithy.SchemaExtensions
-	eGetDbParameterGroup                                                    smithy.SchemaExtensions
-	eListDbBackups                                                          smithy.SchemaExtensions
-	eListDbClusters                                                         smithy.SchemaExtensions
-	eListDbInstances                                                        smithy.SchemaExtensions
-	eListDbInstancesForCluster                                              smithy.SchemaExtensions
-	eListDbParameterGroups                                                  smithy.SchemaExtensions
-	eListTagsForResource                                                    smithy.SchemaExtensions
-	eRebootDbCluster                                                        smithy.SchemaExtensions
-	eRebootDbInstance                                                       smithy.SchemaExtensions
-	eRestoreFromDbBackup                                                    smithy.SchemaExtensions
-	eTagResource                                                            smithy.SchemaExtensions
-	eUntagResource                                                          smithy.SchemaExtensions
-	eUpdateDbCluster                                                        smithy.SchemaExtensions
-	eUpdateDbInstance                                                       smithy.SchemaExtensions
-	e_AmazonTimestreamInfluxDB                                              smithy.SchemaExtensions
-	eAccessDeniedException                                                  smithy.SchemaExtensions
-	eAccessDeniedException_message                                          smithy.SchemaExtensions
-	e_AllocatedStorage                                                      smithy.SchemaExtensions
-	e_Arn                                                                   smithy.SchemaExtensions
-	e_AutomatedBackupRetentionDays                                          smithy.SchemaExtensions
-	eAutomatedDbBackupType                                                  smithy.SchemaExtensions
-	eAutomatedDbBackupType_HOURLY                                           smithy.SchemaExtensions
-	eAutomatedDbBackupType_DAILY                                            smithy.SchemaExtensions
-	eAutomatedDbBackupType_WEEKLY                                           smithy.SchemaExtensions
-	eAutomatedDbBackupType_MONTHLY                                          smithy.SchemaExtensions
-	eAutomatedDbBackupType_CUSTOM_SCHEDULE                                  smithy.SchemaExtensions
-	eAutomatedDbBackupType_CONTINUOUS                                       smithy.SchemaExtensions
-	e_AwsCronSchedule                                                       smithy.SchemaExtensions
-	e_Bucket                                                                smithy.SchemaExtensions
-	eClusterConfiguration                                                   smithy.SchemaExtensions
-	eClusterConfiguration_ingestQueryInstances                              smithy.SchemaExtensions
-	eClusterConfiguration_queryOnlyInstances                                smithy.SchemaExtensions
-	eClusterConfiguration_dedicatedCompactor                                smithy.SchemaExtensions
-	eClusterDeploymentType                                                  smithy.SchemaExtensions
-	eClusterDeploymentType_MULTI_NODE_READ_REPLICAS                         smithy.SchemaExtensions
-	eClusterStatus                                                          smithy.SchemaExtensions
-	eClusterStatus_CREATING                                                 smithy.SchemaExtensions
-	eClusterStatus_UPDATING                                                 smithy.SchemaExtensions
-	eClusterStatus_DELETING                                                 smithy.SchemaExtensions
-	eClusterStatus_AVAILABLE                                                smithy.SchemaExtensions
-	eClusterStatus_FAILED                                                   smithy.SchemaExtensions
-	eClusterStatus_DELETED                                                  smithy.SchemaExtensions
-	eClusterStatus_MAINTENANCE                                              smithy.SchemaExtensions
-	eClusterStatus_UPDATING_INSTANCE_TYPE                                   smithy.SchemaExtensions
-	eClusterStatus_REBOOTING                                                smithy.SchemaExtensions
-	eClusterStatus_REBOOT_FAILED                                            smithy.SchemaExtensions
-	eClusterStatus_PARTIALLY_AVAILABLE                                      smithy.SchemaExtensions
-	eClusterStatus_RESTORING                                                smithy.SchemaExtensions
-	eClusterStatus_RESTORE_FAILED                                           smithy.SchemaExtensions
-	eConflictException                                                      smithy.SchemaExtensions
-	eConflictException_message                                              smithy.SchemaExtensions
-	eConflictException_resourceId                                           smithy.SchemaExtensions
-	eConflictException_resourceType                                         smithy.SchemaExtensions
-	eDataFusionRuntimeType                                                  smithy.SchemaExtensions
-	eDataFusionRuntimeType_MULTI_THREAD                                     smithy.SchemaExtensions
-	eDataFusionRuntimeType_MULTI_THREAD_ALT                                 smithy.SchemaExtensions
-	e_Date                                                                  smithy.SchemaExtensions
-	eDbBackupConfiguration                                                  smithy.SchemaExtensions
-	eDbBackupConfiguration_type                                             smithy.SchemaExtensions
-	eDbBackupConfiguration_retentionDays                                    smithy.SchemaExtensions
-	eDbBackupConfiguration_enabled                                          smithy.SchemaExtensions
-	eDbBackupConfiguration_customSchedule                                   smithy.SchemaExtensions
-	e_DbBackupConfigurationInputList                                        smithy.SchemaExtensions
-	e_DbBackupConfigurationInputList_member                                 smithy.SchemaExtensions
-	eDbBackupConfigurationOutput                                            smithy.SchemaExtensions
-	eDbBackupConfigurationOutput_type                                       smithy.SchemaExtensions
-	eDbBackupConfigurationOutput_retentionDays                              smithy.SchemaExtensions
-	eDbBackupConfigurationOutput_enabled                                    smithy.SchemaExtensions
-	eDbBackupConfigurationOutput_customSchedule                             smithy.SchemaExtensions
-	eDbBackupConfigurationOutput_nextAutomatedBackupTime                    smithy.SchemaExtensions
-	e_DbBackupConfigurationOutputList                                       smithy.SchemaExtensions
-	e_DbBackupConfigurationOutputList_member                                smithy.SchemaExtensions
-	e_DbBackupId                                                            smithy.SchemaExtensions
-	e_DbBackupName                                                          smithy.SchemaExtensions
-	eDbBackupStatus                                                         smithy.SchemaExtensions
-	eDbBackupStatus_IN_PROGRESS                                             smithy.SchemaExtensions
-	eDbBackupStatus_COMPLETED                                               smithy.SchemaExtensions
-	eDbBackupStatus_FAILED                                                  smithy.SchemaExtensions
-	eDbBackupStatus_DELETING                                                smithy.SchemaExtensions
-	eDbBackupStatus_DELETED                                                 smithy.SchemaExtensions
-	eDbBackupSummary                                                        smithy.SchemaExtensions
-	eDbBackupSummary_id                                                     smithy.SchemaExtensions
-	eDbBackupSummary_name                                                   smithy.SchemaExtensions
-	eDbBackupSummary_arn                                                    smithy.SchemaExtensions
-	eDbBackupSummary_status                                                 smithy.SchemaExtensions
-	eDbBackupSummary_createdAt                                              smithy.SchemaExtensions
-	eDbBackupSummary_expiresAfter                                           smithy.SchemaExtensions
-	eDbBackupSummary_dbResourceId                                           smithy.SchemaExtensions
-	eDbBackupSummary_type                                                   smithy.SchemaExtensions
-	eDbBackupSummary_engineType                                             smithy.SchemaExtensions
-	eDbBackupSummary_deploymentType                                         smithy.SchemaExtensions
-	eDbBackupSummary_kmsKeyId                                               smithy.SchemaExtensions
-	e_DbBackupSummaryList                                                   smithy.SchemaExtensions
-	e_DbBackupSummaryList_member                                            smithy.SchemaExtensions
-	eDbBackupType                                                           smithy.SchemaExtensions
-	eDbBackupType_HOURLY                                                    smithy.SchemaExtensions
-	eDbBackupType_DAILY                                                     smithy.SchemaExtensions
-	eDbBackupType_WEEKLY                                                    smithy.SchemaExtensions
-	eDbBackupType_MONTHLY                                                   smithy.SchemaExtensions
-	eDbBackupType_CUSTOM_SCHEDULE                                           smithy.SchemaExtensions
-	eDbBackupType_ON_DEMAND                                                 smithy.SchemaExtensions
-	eDbBackupType_CONTINUOUS                                                smithy.SchemaExtensions
-	e_DbClusterId                                                           smithy.SchemaExtensions
-	e_DbClusterName                                                         smithy.SchemaExtensions
-	eDbClusterSummary                                                       smithy.SchemaExtensions
-	eDbClusterSummary_id                                                    smithy.SchemaExtensions
-	eDbClusterSummary_name                                                  smithy.SchemaExtensions
-	eDbClusterSummary_arn                                                   smithy.SchemaExtensions
-	eDbClusterSummary_status                                                smithy.SchemaExtensions
-	eDbClusterSummary_endpoint                                              smithy.SchemaExtensions
-	eDbClusterSummary_readerEndpoint                                        smithy.SchemaExtensions
-	eDbClusterSummary_port                                                  smithy.SchemaExtensions
-	eDbClusterSummary_deploymentType                                        smithy.SchemaExtensions
-	eDbClusterSummary_dbInstanceType                                        smithy.SchemaExtensions
-	eDbClusterSummary_networkType                                           smithy.SchemaExtensions
-	eDbClusterSummary_dbStorageType                                         smithy.SchemaExtensions
-	eDbClusterSummary_allocatedStorage                                      smithy.SchemaExtensions
-	eDbClusterSummary_engineType                                            smithy.SchemaExtensions
-	e_DbClusterSummaryList                                                  smithy.SchemaExtensions
-	e_DbClusterSummaryList_member                                           smithy.SchemaExtensions
-	eDbInstanceForClusterSummary                                            smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_id                                         smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_name                                       smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_arn                                        smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_status                                     smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_endpoint                                   smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_port                                       smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_networkType                                smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_dbInstanceType                             smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_dbStorageType                              smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_allocatedStorage                           smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_deploymentType                             smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_instanceMode                               smithy.SchemaExtensions
-	eDbInstanceForClusterSummary_instanceModes                              smithy.SchemaExtensions
-	e_DbInstanceForClusterSummaryList                                       smithy.SchemaExtensions
-	e_DbInstanceForClusterSummaryList_member                                smithy.SchemaExtensions
-	e_DbInstanceId                                                          smithy.SchemaExtensions
-	e_DbInstanceIdentifier                                                  smithy.SchemaExtensions
-	e_DbInstanceIdList                                                      smithy.SchemaExtensions
-	e_DbInstanceIdList_member                                               smithy.SchemaExtensions
-	e_DbInstanceName                                                        smithy.SchemaExtensions
-	eDbInstanceSummary                                                      smithy.SchemaExtensions
-	eDbInstanceSummary_id                                                   smithy.SchemaExtensions
-	eDbInstanceSummary_name                                                 smithy.SchemaExtensions
-	eDbInstanceSummary_arn                                                  smithy.SchemaExtensions
-	eDbInstanceSummary_status                                               smithy.SchemaExtensions
-	eDbInstanceSummary_endpoint                                             smithy.SchemaExtensions
-	eDbInstanceSummary_port                                                 smithy.SchemaExtensions
-	eDbInstanceSummary_networkType                                          smithy.SchemaExtensions
-	eDbInstanceSummary_dbInstanceType                                       smithy.SchemaExtensions
-	eDbInstanceSummary_dbStorageType                                        smithy.SchemaExtensions
-	eDbInstanceSummary_allocatedStorage                                     smithy.SchemaExtensions
-	eDbInstanceSummary_deploymentType                                       smithy.SchemaExtensions
-	e_DbInstanceSummaryList                                                 smithy.SchemaExtensions
-	e_DbInstanceSummaryList_member                                          smithy.SchemaExtensions
-	eDbInstanceType                                                         smithy.SchemaExtensions
-	eDbInstanceType_DB_INFLUX_MEDIUM                                        smithy.SchemaExtensions
-	eDbInstanceType_DB_INFLUX_LARGE                                         smithy.SchemaExtensions
-	eDbInstanceType_DB_INFLUX_XLARGE                                        smithy.SchemaExtensions
-	eDbInstanceType_DB_INFLUX_2XLARGE                                       smithy.SchemaExtensions
-	eDbInstanceType_DB_INFLUX_4XLARGE                                       smithy.SchemaExtensions
-	eDbInstanceType_DB_INFLUX_8XLARGE                                       smithy.SchemaExtensions
-	eDbInstanceType_DB_INFLUX_12XLARGE                                      smithy.SchemaExtensions
-	eDbInstanceType_DB_INFLUX_16XLARGE                                      smithy.SchemaExtensions
-	eDbInstanceType_DB_INFLUX_24XLARGE                                      smithy.SchemaExtensions
-	e_DbParameterGroupId                                                    smithy.SchemaExtensions
-	e_DbParameterGroupIdentifier                                            smithy.SchemaExtensions
-	e_DbParameterGroupName                                                  smithy.SchemaExtensions
-	eDbParameterGroupSummary                                                smithy.SchemaExtensions
-	eDbParameterGroupSummary_id                                             smithy.SchemaExtensions
-	eDbParameterGroupSummary_name                                           smithy.SchemaExtensions
-	eDbParameterGroupSummary_arn                                            smithy.SchemaExtensions
-	eDbParameterGroupSummary_description                                    smithy.SchemaExtensions
-	e_DbParameterGroupSummaryList                                           smithy.SchemaExtensions
-	e_DbParameterGroupSummaryList_member                                    smithy.SchemaExtensions
-	e_DbResourceId                                                          smithy.SchemaExtensions
-	e_DbResourceName                                                        smithy.SchemaExtensions
-	eDbStorageType                                                          smithy.SchemaExtensions
-	eDbStorageType_INFLUX_IO_INCLUDED_T1                                    smithy.SchemaExtensions
-	eDbStorageType_INFLUX_IO_INCLUDED_T2                                    smithy.SchemaExtensions
-	eDbStorageType_INFLUX_IO_INCLUDED_T3                                    smithy.SchemaExtensions
-	eDeploymentConfiguration                                                smithy.SchemaExtensions
-	eDeploymentConfiguration_InfluxDBv3Enterprise                           smithy.SchemaExtensions
-	eDeploymentType                                                         smithy.SchemaExtensions
-	eDeploymentType_SINGLE_AZ                                               smithy.SchemaExtensions
-	eDeploymentType_WITH_MULTIAZ_STANDBY                                    smithy.SchemaExtensions
-	eDuration                                                               smithy.SchemaExtensions
-	eDuration_durationType                                                  smithy.SchemaExtensions
-	eDuration_value                                                         smithy.SchemaExtensions
-	eDurationType                                                           smithy.SchemaExtensions
-	eDurationType_HOURS                                                     smithy.SchemaExtensions
-	eDurationType_MINUTES                                                   smithy.SchemaExtensions
-	eDurationType_SECONDS                                                   smithy.SchemaExtensions
-	eDurationType_MILLISECONDS                                              smithy.SchemaExtensions
-	eDurationType_DAYS                                                      smithy.SchemaExtensions
-	eEngineType                                                             smithy.SchemaExtensions
-	eEngineType_INFLUXDB_V2                                                 smithy.SchemaExtensions
-	eEngineType_INFLUXDB_V3_CORE                                            smithy.SchemaExtensions
-	eEngineType_INFLUXDB_V3_ENTERPRISE                                      smithy.SchemaExtensions
-	eFailoverMode                                                           smithy.SchemaExtensions
-	eFailoverMode_AUTOMATIC                                                 smithy.SchemaExtensions
-	eFailoverMode_NO_FAILOVER                                               smithy.SchemaExtensions
-	e_IanaTimezone                                                          smithy.SchemaExtensions
-	eInfluxDBv2Parameters                                                   smithy.SchemaExtensions
-	eInfluxDBv2Parameters_fluxLogEnabled                                    smithy.SchemaExtensions
-	eInfluxDBv2Parameters_logLevel                                          smithy.SchemaExtensions
-	eInfluxDBv2Parameters_noTasks                                           smithy.SchemaExtensions
-	eInfluxDBv2Parameters_queryConcurrency                                  smithy.SchemaExtensions
-	eInfluxDBv2Parameters_queryQueueSize                                    smithy.SchemaExtensions
-	eInfluxDBv2Parameters_tracingType                                       smithy.SchemaExtensions
-	eInfluxDBv2Parameters_metricsDisabled                                   smithy.SchemaExtensions
-	eInfluxDBv2Parameters_httpIdleTimeout                                   smithy.SchemaExtensions
-	eInfluxDBv2Parameters_httpReadHeaderTimeout                             smithy.SchemaExtensions
-	eInfluxDBv2Parameters_httpReadTimeout                                   smithy.SchemaExtensions
-	eInfluxDBv2Parameters_httpWriteTimeout                                  smithy.SchemaExtensions
-	eInfluxDBv2Parameters_influxqlMaxSelectBuckets                          smithy.SchemaExtensions
-	eInfluxDBv2Parameters_influxqlMaxSelectPoint                            smithy.SchemaExtensions
-	eInfluxDBv2Parameters_influxqlMaxSelectSeries                           smithy.SchemaExtensions
-	eInfluxDBv2Parameters_pprofDisabled                                     smithy.SchemaExtensions
-	eInfluxDBv2Parameters_queryInitialMemoryBytes                           smithy.SchemaExtensions
-	eInfluxDBv2Parameters_queryMaxMemoryBytes                               smithy.SchemaExtensions
-	eInfluxDBv2Parameters_queryMemoryBytes                                  smithy.SchemaExtensions
-	eInfluxDBv2Parameters_sessionLength                                     smithy.SchemaExtensions
-	eInfluxDBv2Parameters_sessionRenewDisabled                              smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageCacheMaxMemorySize                         smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageCacheSnapshotMemorySize                    smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageCacheSnapshotWriteColdDuration             smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageCompactFullWriteColdDuration               smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageCompactThroughputBurst                     smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageMaxConcurrentCompactions                   smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageMaxIndexLogFileSize                        smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageNoValidateFieldSize                        smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageRetentionCheckInterval                     smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageSeriesFileMaxConcurrentSnapshotCompactions smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageSeriesIdSetCacheSize                       smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageWalMaxConcurrentWrites                     smithy.SchemaExtensions
-	eInfluxDBv2Parameters_storageWalMaxWriteDelay                           smithy.SchemaExtensions
-	eInfluxDBv2Parameters_uiDisabled                                        smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters                                               smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_queryFileLimit                                smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_queryLogSize                                  smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_logFilter                                     smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_logFormat                                     smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_dataFusionNumThreads                          smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_dataFusionRuntimeType                         smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_dataFusionRuntimeDisableLifoSlot              smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_dataFusionRuntimeEventInterval                smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_dataFusionRuntimeGlobalQueueInterval          smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_dataFusionRuntimeMaxBlockingThreads           smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_dataFusionRuntimeMaxIoEventsPerTick           smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_dataFusionRuntimeThreadKeepAlive              smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_dataFusionRuntimeThreadPriority               smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_dataFusionMaxParquetFanout                    smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_dataFusionUseCachedParquetLoader              smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_dataFusionConfig                              smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_maxHttpRequestSize                            smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_forceSnapshotMemThreshold                     smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_walSnapshotSize                               smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_walMaxWriteBufferSize                         smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_snapshottedWalFilesToKeep                     smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_preemptiveCacheAge                            smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_parquetMemCachePrunePercentage                smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_parquetMemCachePruneInterval                  smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_disableParquetMemCache                        smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_parquetMemCacheQueryPathDuration              smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_lastCacheEvictionInterval                     smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_distinctCacheEvictionInterval                 smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_gen1Duration                                  smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_execMemPoolBytes                              smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_parquetMemCacheSize                           smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_walReplayFailOnError                          smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_walReplayConcurrencyLimit                     smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_tableIndexCacheMaxEntries                     smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_tableIndexCacheConcurrencyLimit               smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_gen1LookbackDuration                          smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_retentionCheckInterval                        smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_deleteGracePeriod                             smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_hardDeleteDefaultDuration                     smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_pluginRepositoryUrl                           smithy.SchemaExtensions
-	eInfluxDBv3CoreParameters_pluginRepositorySecretArn                     smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseDeploymentConfiguration                            smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseDeploymentConfiguration_nodeGroups                 smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters                                         smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_queryFileLimit                          smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_queryLogSize                            smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_logFilter                               smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_logFormat                               smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dataFusionNumThreads                    smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dataFusionRuntimeType                   smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dataFusionRuntimeDisableLifoSlot        smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dataFusionRuntimeEventInterval          smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dataFusionRuntimeGlobalQueueInterval    smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxBlockingThreads     smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxIoEventsPerTick     smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadKeepAlive        smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadPriority         smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dataFusionMaxParquetFanout              smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dataFusionUseCachedParquetLoader        smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dataFusionConfig                        smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_maxHttpRequestSize                      smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_forceSnapshotMemThreshold               smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_walSnapshotSize                         smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_walMaxWriteBufferSize                   smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_snapshottedWalFilesToKeep               smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_preemptiveCacheAge                      smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_parquetMemCachePrunePercentage          smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_parquetMemCachePruneInterval            smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_disableParquetMemCache                  smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_parquetMemCacheQueryPathDuration        smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_lastCacheEvictionInterval               smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_distinctCacheEvictionInterval           smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_gen1Duration                            smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_execMemPoolBytes                        smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_parquetMemCacheSize                     smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_walReplayFailOnError                    smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_walReplayConcurrencyLimit               smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_tableIndexCacheMaxEntries               smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_tableIndexCacheConcurrencyLimit         smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_gen1LookbackDuration                    smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_retentionCheckInterval                  smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_deleteGracePeriod                       smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_hardDeleteDefaultDuration               smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_pluginRepositoryUrl                     smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_pluginRepositorySecretArn               smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_ingestQueryInstances                    smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_queryOnlyInstances                      smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_dedicatedCompactor                      smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_compactionRowLimit                      smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_compactionMaxNumFilesPerPlan            smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_compactionGen2Duration                  smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_compactionMultipliers                   smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_compactionCleanupWait                   smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_compactionCheckInterval                 smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_lastValueCacheDisableFromHistory        smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_distinctValueCacheDisableFromHistory    smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_replicationInterval                     smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_catalogSyncInterval                     smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_upgradePachaTree                        smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_walBufferSize                           smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_snapshotSize                            smithy.SchemaExtensions
-	eInfluxDBv3EnterpriseParameters_snapshotDuration                        smithy.SchemaExtensions
-	eInstanceMode                                                           smithy.SchemaExtensions
-	eInstanceMode_PRIMARY                                                   smithy.SchemaExtensions
-	eInstanceMode_STANDBY                                                   smithy.SchemaExtensions
-	eInstanceMode_REPLICA                                                   smithy.SchemaExtensions
-	eInstanceMode_INGEST                                                    smithy.SchemaExtensions
-	eInstanceMode_QUERY                                                     smithy.SchemaExtensions
-	eInstanceMode_COMPACT                                                   smithy.SchemaExtensions
-	eInstanceMode_PROCESS                                                   smithy.SchemaExtensions
-	e_InstanceModeList                                                      smithy.SchemaExtensions
-	e_InstanceModeList_member                                               smithy.SchemaExtensions
-	eInternalServerException                                                smithy.SchemaExtensions
-	eInternalServerException_message                                        smithy.SchemaExtensions
-	e_KmsKeyId                                                              smithy.SchemaExtensions
-	eLogDeliveryConfiguration                                               smithy.SchemaExtensions
-	eLogDeliveryConfiguration_s3Configuration                               smithy.SchemaExtensions
-	eLogFormats                                                             smithy.SchemaExtensions
-	eLogFormats_FULL                                                        smithy.SchemaExtensions
-	eLogLevel                                                               smithy.SchemaExtensions
-	eLogLevel_DEBUG                                                         smithy.SchemaExtensions
-	eLogLevel_INFO                                                          smithy.SchemaExtensions
-	eLogLevel_ERROR                                                         smithy.SchemaExtensions
-	eMaintenanceSchedule                                                    smithy.SchemaExtensions
-	eMaintenanceSchedule_timezone                                           smithy.SchemaExtensions
-	eMaintenanceSchedule_preferredMaintenanceWindow                         smithy.SchemaExtensions
-	e_MaintenanceWindow                                                     smithy.SchemaExtensions
-	e_MaxResults                                                            smithy.SchemaExtensions
-	eNetworkType                                                            smithy.SchemaExtensions
-	eNetworkType_IPV4                                                       smithy.SchemaExtensions
-	eNetworkType_DUAL                                                       smithy.SchemaExtensions
-	e_NextToken                                                             smithy.SchemaExtensions
-	eNodeGroup                                                              smithy.SchemaExtensions
-	eNodeGroup_instanceModes                                                smithy.SchemaExtensions
-	eNodeGroup_instanceType                                                 smithy.SchemaExtensions
-	eNodeGroup_count                                                        smithy.SchemaExtensions
-	e_NodeGroupList                                                         smithy.SchemaExtensions
-	e_NodeGroupList_member                                                  smithy.SchemaExtensions
-	e_Organization                                                          smithy.SchemaExtensions
-	eParameters                                                             smithy.SchemaExtensions
-	eParameters_InfluxDBv2                                                  smithy.SchemaExtensions
-	eParameters_InfluxDBv3Core                                              smithy.SchemaExtensions
-	eParameters_InfluxDBv3Enterprise                                        smithy.SchemaExtensions
-	e_Password                                                              smithy.SchemaExtensions
-	ePercentOrAbsoluteLong                                                  smithy.SchemaExtensions
-	ePercentOrAbsoluteLong_percent                                          smithy.SchemaExtensions
-	ePercentOrAbsoluteLong_absolute                                         smithy.SchemaExtensions
-	e_PluginRepositorySecretArn                                             smithy.SchemaExtensions
-	e_Port                                                                  smithy.SchemaExtensions
-	e_RequestTagMap                                                         smithy.SchemaExtensions
-	e_RequestTagMap_key                                                     smithy.SchemaExtensions
-	e_RequestTagMap_value                                                   smithy.SchemaExtensions
-	eResourceDeploymentType                                                 smithy.SchemaExtensions
-	eResourceDeploymentType_SINGLE_AZ                                       smithy.SchemaExtensions
-	eResourceDeploymentType_WITH_MULTIAZ_STANDBY                            smithy.SchemaExtensions
-	eResourceDeploymentType_MULTI_NODE_READ_REPLICAS                        smithy.SchemaExtensions
-	eResourceNotFoundException                                              smithy.SchemaExtensions
-	eResourceNotFoundException_message                                      smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                   smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                                 smithy.SchemaExtensions
-	eResourceType                                                           smithy.SchemaExtensions
-	eResourceType_DB_INSTANCE                                               smithy.SchemaExtensions
-	eResourceType_DB_CLUSTER                                                smithy.SchemaExtensions
-	e_ResponseTagMap                                                        smithy.SchemaExtensions
-	e_ResponseTagMap_key                                                    smithy.SchemaExtensions
-	e_ResponseTagMap_value                                                  smithy.SchemaExtensions
-	eRestoreMode                                                            smithy.SchemaExtensions
-	eRestoreMode_NEW_RESOURCE                                               smithy.SchemaExtensions
-	eRestoreMode_REPLACE_EXISTING                                           smithy.SchemaExtensions
-	eRestoreStatus                                                          smithy.SchemaExtensions
-	eRestoreStatus_RESTORING                                                smithy.SchemaExtensions
-	e_RetentionDays                                                         smithy.SchemaExtensions
-	eS3Configuration                                                        smithy.SchemaExtensions
-	eS3Configuration_bucketName                                             smithy.SchemaExtensions
-	eS3Configuration_enabled                                                smithy.SchemaExtensions
-	eServiceQuotaExceededException                                          smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                  smithy.SchemaExtensions
-	eStatus                                                                 smithy.SchemaExtensions
-	eStatus_CREATING                                                        smithy.SchemaExtensions
-	eStatus_AVAILABLE                                                       smithy.SchemaExtensions
-	eStatus_DELETING                                                        smithy.SchemaExtensions
-	eStatus_MODIFYING                                                       smithy.SchemaExtensions
-	eStatus_UPDATING                                                        smithy.SchemaExtensions
-	eStatus_DELETED                                                         smithy.SchemaExtensions
-	eStatus_FAILED                                                          smithy.SchemaExtensions
-	eStatus_UPDATING_DEPLOYMENT_TYPE                                        smithy.SchemaExtensions
-	eStatus_UPDATING_INSTANCE_TYPE                                          smithy.SchemaExtensions
-	eStatus_MAINTENANCE                                                     smithy.SchemaExtensions
-	eStatus_REBOOTING                                                       smithy.SchemaExtensions
-	eStatus_REBOOT_FAILED                                                   smithy.SchemaExtensions
-	eStatus_RESTORING                                                       smithy.SchemaExtensions
-	eStatus_RESTORE_FAILED                                                  smithy.SchemaExtensions
-	e_TagKey                                                                smithy.SchemaExtensions
-	e_TagKeys                                                               smithy.SchemaExtensions
-	e_TagKeys_member                                                        smithy.SchemaExtensions
-	e_TagValue                                                              smithy.SchemaExtensions
-	eThrottlingException                                                    smithy.SchemaExtensions
-	eThrottlingException_message                                            smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                                  smithy.SchemaExtensions
-	eTracingType                                                            smithy.SchemaExtensions
-	eTracingType_LOG                                                        smithy.SchemaExtensions
-	eTracingType_JAEGER                                                     smithy.SchemaExtensions
-	eTracingType_DISABLED                                                   smithy.SchemaExtensions
-	e_Username                                                              smithy.SchemaExtensions
-	eValidationException                                                    smithy.SchemaExtensions
-	eValidationException_message                                            smithy.SchemaExtensions
-	eValidationException_reason                                             smithy.SchemaExtensions
-	eValidationExceptionReason                                              smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED                      smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                        smithy.SchemaExtensions
-	e_VpcSecurityGroupId                                                    smithy.SchemaExtensions
-	e_VpcSecurityGroupIdList                                                smithy.SchemaExtensions
-	e_VpcSecurityGroupIdList_member                                         smithy.SchemaExtensions
-	e_VpcSubnetId                                                           smithy.SchemaExtensions
-	e_VpcSubnetIdList                                                       smithy.SchemaExtensions
-	e_VpcSubnetIdList_member                                                smithy.SchemaExtensions
-	eCreateDbBackupInput                                                    smithy.SchemaExtensions
-	eCreateDbBackupInput_name                                               smithy.SchemaExtensions
-	eCreateDbBackupInput_dbResourceId                                       smithy.SchemaExtensions
-	eCreateDbBackupInput_retentionDays                                      smithy.SchemaExtensions
-	eCreateDbBackupInput_tags                                               smithy.SchemaExtensions
-	eCreateDbBackupOutput                                                   smithy.SchemaExtensions
-	eCreateDbBackupOutput_id                                                smithy.SchemaExtensions
-	eCreateDbBackupOutput_name                                              smithy.SchemaExtensions
-	eCreateDbBackupOutput_arn                                               smithy.SchemaExtensions
-	eCreateDbBackupOutput_status                                            smithy.SchemaExtensions
-	eCreateDbBackupOutput_createdAt                                         smithy.SchemaExtensions
-	eCreateDbBackupOutput_expiresAfter                                      smithy.SchemaExtensions
-	eCreateDbBackupOutput_dbResourceId                                      smithy.SchemaExtensions
-	eCreateDbBackupOutput_type                                              smithy.SchemaExtensions
-	eCreateDbBackupOutput_engineType                                        smithy.SchemaExtensions
-	eCreateDbBackupOutput_deploymentType                                    smithy.SchemaExtensions
-	eCreateDbBackupOutput_kmsKeyId                                          smithy.SchemaExtensions
-	eCreateDbBackupOutput_clusterConfiguration                              smithy.SchemaExtensions
-	eCreateDbBackupOutput_deploymentConfiguration                           smithy.SchemaExtensions
-	eCreateDbBackupOutput_dbParameterGroupId                                smithy.SchemaExtensions
-	eCreateDbBackupOutput_dbInstanceType                                    smithy.SchemaExtensions
-	eCreateDbBackupOutput_logDeliveryConfiguration                          smithy.SchemaExtensions
-	eCreateDbBackupOutput_failoverMode                                      smithy.SchemaExtensions
-	eCreateDbBackupOutput_dbStorageType                                     smithy.SchemaExtensions
-	eCreateDbBackupOutput_allocatedStorage                                  smithy.SchemaExtensions
-	eCreateDbBackupOutput_vpcSubnetIds                                      smithy.SchemaExtensions
-	eCreateDbBackupOutput_vpcSecurityGroupIds                               smithy.SchemaExtensions
-	eCreateDbBackupOutput_publiclyAccessible                                smithy.SchemaExtensions
-	eCreateDbBackupOutput_port                                              smithy.SchemaExtensions
-	eCreateDbBackupOutput_networkType                                       smithy.SchemaExtensions
-	eCreateDbBackupOutput_influxAuthParametersSecretArn                     smithy.SchemaExtensions
-	eCreateDbBackupOutput_maintenanceSchedule                               smithy.SchemaExtensions
-	eCreateDbClusterInput                                                   smithy.SchemaExtensions
-	eCreateDbClusterInput_name                                              smithy.SchemaExtensions
-	eCreateDbClusterInput_username                                          smithy.SchemaExtensions
-	eCreateDbClusterInput_password                                          smithy.SchemaExtensions
-	eCreateDbClusterInput_organization                                      smithy.SchemaExtensions
-	eCreateDbClusterInput_bucket                                            smithy.SchemaExtensions
-	eCreateDbClusterInput_port                                              smithy.SchemaExtensions
-	eCreateDbClusterInput_dbParameterGroupIdentifier                        smithy.SchemaExtensions
-	eCreateDbClusterInput_dbInstanceType                                    smithy.SchemaExtensions
-	eCreateDbClusterInput_dbStorageType                                     smithy.SchemaExtensions
-	eCreateDbClusterInput_allocatedStorage                                  smithy.SchemaExtensions
-	eCreateDbClusterInput_networkType                                       smithy.SchemaExtensions
-	eCreateDbClusterInput_publiclyAccessible                                smithy.SchemaExtensions
-	eCreateDbClusterInput_vpcSubnetIds                                      smithy.SchemaExtensions
-	eCreateDbClusterInput_vpcSecurityGroupIds                               smithy.SchemaExtensions
-	eCreateDbClusterInput_deploymentType                                    smithy.SchemaExtensions
-	eCreateDbClusterInput_deploymentConfiguration                           smithy.SchemaExtensions
-	eCreateDbClusterInput_failoverMode                                      smithy.SchemaExtensions
-	eCreateDbClusterInput_logDeliveryConfiguration                          smithy.SchemaExtensions
-	eCreateDbClusterInput_maintenanceSchedule                               smithy.SchemaExtensions
-	eCreateDbClusterInput_dbBackupConfigurations                            smithy.SchemaExtensions
-	eCreateDbClusterInput_kmsKeyId                                          smithy.SchemaExtensions
-	eCreateDbClusterInput_tags                                              smithy.SchemaExtensions
-	eCreateDbClusterOutput                                                  smithy.SchemaExtensions
-	eCreateDbClusterOutput_dbClusterId                                      smithy.SchemaExtensions
-	eCreateDbClusterOutput_dbClusterStatus                                  smithy.SchemaExtensions
-	eCreateDbInstanceInput                                                  smithy.SchemaExtensions
-	eCreateDbInstanceInput_name                                             smithy.SchemaExtensions
-	eCreateDbInstanceInput_username                                         smithy.SchemaExtensions
-	eCreateDbInstanceInput_password                                         smithy.SchemaExtensions
-	eCreateDbInstanceInput_organization                                     smithy.SchemaExtensions
-	eCreateDbInstanceInput_bucket                                           smithy.SchemaExtensions
-	eCreateDbInstanceInput_dbInstanceType                                   smithy.SchemaExtensions
-	eCreateDbInstanceInput_vpcSubnetIds                                     smithy.SchemaExtensions
-	eCreateDbInstanceInput_vpcSecurityGroupIds                              smithy.SchemaExtensions
-	eCreateDbInstanceInput_publiclyAccessible                               smithy.SchemaExtensions
-	eCreateDbInstanceInput_dbStorageType                                    smithy.SchemaExtensions
-	eCreateDbInstanceInput_allocatedStorage                                 smithy.SchemaExtensions
-	eCreateDbInstanceInput_dbParameterGroupIdentifier                       smithy.SchemaExtensions
-	eCreateDbInstanceInput_deploymentType                                   smithy.SchemaExtensions
-	eCreateDbInstanceInput_logDeliveryConfiguration                         smithy.SchemaExtensions
-	eCreateDbInstanceInput_maintenanceSchedule                              smithy.SchemaExtensions
-	eCreateDbInstanceInput_tags                                             smithy.SchemaExtensions
-	eCreateDbInstanceInput_port                                             smithy.SchemaExtensions
-	eCreateDbInstanceInput_networkType                                      smithy.SchemaExtensions
-	eCreateDbInstanceInput_dbBackupConfigurations                           smithy.SchemaExtensions
-	eCreateDbInstanceInput_kmsKeyId                                         smithy.SchemaExtensions
-	eCreateDbInstanceOutput                                                 smithy.SchemaExtensions
-	eCreateDbInstanceOutput_id                                              smithy.SchemaExtensions
-	eCreateDbInstanceOutput_name                                            smithy.SchemaExtensions
-	eCreateDbInstanceOutput_arn                                             smithy.SchemaExtensions
-	eCreateDbInstanceOutput_status                                          smithy.SchemaExtensions
-	eCreateDbInstanceOutput_endpoint                                        smithy.SchemaExtensions
-	eCreateDbInstanceOutput_port                                            smithy.SchemaExtensions
-	eCreateDbInstanceOutput_networkType                                     smithy.SchemaExtensions
-	eCreateDbInstanceOutput_dbInstanceType                                  smithy.SchemaExtensions
-	eCreateDbInstanceOutput_dbStorageType                                   smithy.SchemaExtensions
-	eCreateDbInstanceOutput_allocatedStorage                                smithy.SchemaExtensions
-	eCreateDbInstanceOutput_deploymentType                                  smithy.SchemaExtensions
-	eCreateDbInstanceOutput_vpcSubnetIds                                    smithy.SchemaExtensions
-	eCreateDbInstanceOutput_publiclyAccessible                              smithy.SchemaExtensions
-	eCreateDbInstanceOutput_vpcSecurityGroupIds                             smithy.SchemaExtensions
-	eCreateDbInstanceOutput_dbParameterGroupIdentifier                      smithy.SchemaExtensions
-	eCreateDbInstanceOutput_availabilityZone                                smithy.SchemaExtensions
-	eCreateDbInstanceOutput_secondaryAvailabilityZone                       smithy.SchemaExtensions
-	eCreateDbInstanceOutput_logDeliveryConfiguration                        smithy.SchemaExtensions
-	eCreateDbInstanceOutput_influxAuthParametersSecretArn                   smithy.SchemaExtensions
-	eCreateDbInstanceOutput_dbClusterId                                     smithy.SchemaExtensions
-	eCreateDbInstanceOutput_instanceMode                                    smithy.SchemaExtensions
-	eCreateDbInstanceOutput_instanceModes                                   smithy.SchemaExtensions
-	eCreateDbInstanceOutput_maintenanceSchedule                             smithy.SchemaExtensions
-	eCreateDbInstanceOutput_lastMaintenanceTime                             smithy.SchemaExtensions
-	eCreateDbInstanceOutput_nextMaintenanceTime                             smithy.SchemaExtensions
-	eCreateDbInstanceOutput_dbBackupConfigurations                          smithy.SchemaExtensions
-	eCreateDbInstanceOutput_kmsKeyId                                        smithy.SchemaExtensions
-	eCreateDbParameterGroupInput                                            smithy.SchemaExtensions
-	eCreateDbParameterGroupInput_name                                       smithy.SchemaExtensions
-	eCreateDbParameterGroupInput_description                                smithy.SchemaExtensions
-	eCreateDbParameterGroupInput_parameters                                 smithy.SchemaExtensions
-	eCreateDbParameterGroupInput_tags                                       smithy.SchemaExtensions
-	eCreateDbParameterGroupOutput                                           smithy.SchemaExtensions
-	eCreateDbParameterGroupOutput_id                                        smithy.SchemaExtensions
-	eCreateDbParameterGroupOutput_name                                      smithy.SchemaExtensions
-	eCreateDbParameterGroupOutput_arn                                       smithy.SchemaExtensions
-	eCreateDbParameterGroupOutput_description                               smithy.SchemaExtensions
-	eCreateDbParameterGroupOutput_parameters                                smithy.SchemaExtensions
-	eDeleteDbBackupInput                                                    smithy.SchemaExtensions
-	eDeleteDbBackupInput_identifier                                         smithy.SchemaExtensions
-	eDeleteDbBackupOutput                                                   smithy.SchemaExtensions
-	eDeleteDbBackupOutput_id                                                smithy.SchemaExtensions
-	eDeleteDbBackupOutput_name                                              smithy.SchemaExtensions
-	eDeleteDbBackupOutput_arn                                               smithy.SchemaExtensions
-	eDeleteDbBackupOutput_status                                            smithy.SchemaExtensions
-	eDeleteDbBackupOutput_createdAt                                         smithy.SchemaExtensions
-	eDeleteDbBackupOutput_expiresAfter                                      smithy.SchemaExtensions
-	eDeleteDbBackupOutput_dbResourceId                                      smithy.SchemaExtensions
-	eDeleteDbBackupOutput_type                                              smithy.SchemaExtensions
-	eDeleteDbBackupOutput_engineType                                        smithy.SchemaExtensions
-	eDeleteDbBackupOutput_deploymentType                                    smithy.SchemaExtensions
-	eDeleteDbBackupOutput_kmsKeyId                                          smithy.SchemaExtensions
-	eDeleteDbBackupOutput_clusterConfiguration                              smithy.SchemaExtensions
-	eDeleteDbBackupOutput_deploymentConfiguration                           smithy.SchemaExtensions
-	eDeleteDbBackupOutput_dbParameterGroupId                                smithy.SchemaExtensions
-	eDeleteDbBackupOutput_dbInstanceType                                    smithy.SchemaExtensions
-	eDeleteDbBackupOutput_logDeliveryConfiguration                          smithy.SchemaExtensions
-	eDeleteDbBackupOutput_failoverMode                                      smithy.SchemaExtensions
-	eDeleteDbBackupOutput_dbStorageType                                     smithy.SchemaExtensions
-	eDeleteDbBackupOutput_allocatedStorage                                  smithy.SchemaExtensions
-	eDeleteDbBackupOutput_vpcSubnetIds                                      smithy.SchemaExtensions
-	eDeleteDbBackupOutput_vpcSecurityGroupIds                               smithy.SchemaExtensions
-	eDeleteDbBackupOutput_publiclyAccessible                                smithy.SchemaExtensions
-	eDeleteDbBackupOutput_port                                              smithy.SchemaExtensions
-	eDeleteDbBackupOutput_networkType                                       smithy.SchemaExtensions
-	eDeleteDbBackupOutput_influxAuthParametersSecretArn                     smithy.SchemaExtensions
-	eDeleteDbBackupOutput_maintenanceSchedule                               smithy.SchemaExtensions
-	eDeleteDbClusterInput                                                   smithy.SchemaExtensions
-	eDeleteDbClusterInput_dbClusterId                                       smithy.SchemaExtensions
-	eDeleteDbClusterInput_retainAutomatedBackups                            smithy.SchemaExtensions
-	eDeleteDbClusterOutput                                                  smithy.SchemaExtensions
-	eDeleteDbClusterOutput_dbClusterStatus                                  smithy.SchemaExtensions
-	eDeleteDbInstanceInput                                                  smithy.SchemaExtensions
-	eDeleteDbInstanceInput_identifier                                       smithy.SchemaExtensions
-	eDeleteDbInstanceInput_retainAutomatedBackups                           smithy.SchemaExtensions
-	eDeleteDbInstanceOutput                                                 smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_id                                              smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_name                                            smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_arn                                             smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_status                                          smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_endpoint                                        smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_port                                            smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_networkType                                     smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_dbInstanceType                                  smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_dbStorageType                                   smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_allocatedStorage                                smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_deploymentType                                  smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_vpcSubnetIds                                    smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_publiclyAccessible                              smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_vpcSecurityGroupIds                             smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_dbParameterGroupIdentifier                      smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_availabilityZone                                smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_secondaryAvailabilityZone                       smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_logDeliveryConfiguration                        smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_influxAuthParametersSecretArn                   smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_dbClusterId                                     smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_instanceMode                                    smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_instanceModes                                   smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_maintenanceSchedule                             smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_lastMaintenanceTime                             smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_nextMaintenanceTime                             smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_dbBackupConfigurations                          smithy.SchemaExtensions
-	eDeleteDbInstanceOutput_kmsKeyId                                        smithy.SchemaExtensions
-	eGetDbBackupInput                                                       smithy.SchemaExtensions
-	eGetDbBackupInput_identifier                                            smithy.SchemaExtensions
-	eGetDbBackupOutput                                                      smithy.SchemaExtensions
-	eGetDbBackupOutput_id                                                   smithy.SchemaExtensions
-	eGetDbBackupOutput_name                                                 smithy.SchemaExtensions
-	eGetDbBackupOutput_arn                                                  smithy.SchemaExtensions
-	eGetDbBackupOutput_status                                               smithy.SchemaExtensions
-	eGetDbBackupOutput_createdAt                                            smithy.SchemaExtensions
-	eGetDbBackupOutput_expiresAfter                                         smithy.SchemaExtensions
-	eGetDbBackupOutput_dbResourceId                                         smithy.SchemaExtensions
-	eGetDbBackupOutput_type                                                 smithy.SchemaExtensions
-	eGetDbBackupOutput_engineType                                           smithy.SchemaExtensions
-	eGetDbBackupOutput_deploymentType                                       smithy.SchemaExtensions
-	eGetDbBackupOutput_kmsKeyId                                             smithy.SchemaExtensions
-	eGetDbBackupOutput_clusterConfiguration                                 smithy.SchemaExtensions
-	eGetDbBackupOutput_deploymentConfiguration                              smithy.SchemaExtensions
-	eGetDbBackupOutput_dbParameterGroupId                                   smithy.SchemaExtensions
-	eGetDbBackupOutput_dbInstanceType                                       smithy.SchemaExtensions
-	eGetDbBackupOutput_logDeliveryConfiguration                             smithy.SchemaExtensions
-	eGetDbBackupOutput_failoverMode                                         smithy.SchemaExtensions
-	eGetDbBackupOutput_dbStorageType                                        smithy.SchemaExtensions
-	eGetDbBackupOutput_allocatedStorage                                     smithy.SchemaExtensions
-	eGetDbBackupOutput_vpcSubnetIds                                         smithy.SchemaExtensions
-	eGetDbBackupOutput_vpcSecurityGroupIds                                  smithy.SchemaExtensions
-	eGetDbBackupOutput_publiclyAccessible                                   smithy.SchemaExtensions
-	eGetDbBackupOutput_port                                                 smithy.SchemaExtensions
-	eGetDbBackupOutput_networkType                                          smithy.SchemaExtensions
-	eGetDbBackupOutput_influxAuthParametersSecretArn                        smithy.SchemaExtensions
-	eGetDbBackupOutput_maintenanceSchedule                                  smithy.SchemaExtensions
-	eGetDbClusterInput                                                      smithy.SchemaExtensions
-	eGetDbClusterInput_dbClusterId                                          smithy.SchemaExtensions
-	eGetDbClusterOutput                                                     smithy.SchemaExtensions
-	eGetDbClusterOutput_id                                                  smithy.SchemaExtensions
-	eGetDbClusterOutput_name                                                smithy.SchemaExtensions
-	eGetDbClusterOutput_arn                                                 smithy.SchemaExtensions
-	eGetDbClusterOutput_status                                              smithy.SchemaExtensions
-	eGetDbClusterOutput_endpoint                                            smithy.SchemaExtensions
-	eGetDbClusterOutput_readerEndpoint                                      smithy.SchemaExtensions
-	eGetDbClusterOutput_port                                                smithy.SchemaExtensions
-	eGetDbClusterOutput_deploymentType                                      smithy.SchemaExtensions
-	eGetDbClusterOutput_dbInstanceType                                      smithy.SchemaExtensions
-	eGetDbClusterOutput_networkType                                         smithy.SchemaExtensions
-	eGetDbClusterOutput_dbStorageType                                       smithy.SchemaExtensions
-	eGetDbClusterOutput_allocatedStorage                                    smithy.SchemaExtensions
-	eGetDbClusterOutput_engineType                                          smithy.SchemaExtensions
-	eGetDbClusterOutput_publiclyAccessible                                  smithy.SchemaExtensions
-	eGetDbClusterOutput_dbParameterGroupIdentifier                          smithy.SchemaExtensions
-	eGetDbClusterOutput_effectiveDbParameterGroupIdentifier                 smithy.SchemaExtensions
-	eGetDbClusterOutput_logDeliveryConfiguration                            smithy.SchemaExtensions
-	eGetDbClusterOutput_maintenanceSchedule                                 smithy.SchemaExtensions
-	eGetDbClusterOutput_lastMaintenanceTime                                 smithy.SchemaExtensions
-	eGetDbClusterOutput_nextMaintenanceTime                                 smithy.SchemaExtensions
-	eGetDbClusterOutput_influxAuthParametersSecretArn                       smithy.SchemaExtensions
-	eGetDbClusterOutput_vpcSubnetIds                                        smithy.SchemaExtensions
-	eGetDbClusterOutput_vpcSecurityGroupIds                                 smithy.SchemaExtensions
-	eGetDbClusterOutput_failoverMode                                        smithy.SchemaExtensions
-	eGetDbClusterOutput_clusterConfiguration                                smithy.SchemaExtensions
-	eGetDbClusterOutput_deploymentConfiguration                             smithy.SchemaExtensions
-	eGetDbClusterOutput_dbBackupConfigurations                              smithy.SchemaExtensions
-	eGetDbClusterOutput_kmsKeyId                                            smithy.SchemaExtensions
-	eGetDbInstanceInput                                                     smithy.SchemaExtensions
-	eGetDbInstanceInput_identifier                                          smithy.SchemaExtensions
-	eGetDbInstanceOutput                                                    smithy.SchemaExtensions
-	eGetDbInstanceOutput_id                                                 smithy.SchemaExtensions
-	eGetDbInstanceOutput_name                                               smithy.SchemaExtensions
-	eGetDbInstanceOutput_arn                                                smithy.SchemaExtensions
-	eGetDbInstanceOutput_status                                             smithy.SchemaExtensions
-	eGetDbInstanceOutput_endpoint                                           smithy.SchemaExtensions
-	eGetDbInstanceOutput_port                                               smithy.SchemaExtensions
-	eGetDbInstanceOutput_networkType                                        smithy.SchemaExtensions
-	eGetDbInstanceOutput_dbInstanceType                                     smithy.SchemaExtensions
-	eGetDbInstanceOutput_dbStorageType                                      smithy.SchemaExtensions
-	eGetDbInstanceOutput_allocatedStorage                                   smithy.SchemaExtensions
-	eGetDbInstanceOutput_deploymentType                                     smithy.SchemaExtensions
-	eGetDbInstanceOutput_vpcSubnetIds                                       smithy.SchemaExtensions
-	eGetDbInstanceOutput_publiclyAccessible                                 smithy.SchemaExtensions
-	eGetDbInstanceOutput_vpcSecurityGroupIds                                smithy.SchemaExtensions
-	eGetDbInstanceOutput_dbParameterGroupIdentifier                         smithy.SchemaExtensions
-	eGetDbInstanceOutput_availabilityZone                                   smithy.SchemaExtensions
-	eGetDbInstanceOutput_secondaryAvailabilityZone                          smithy.SchemaExtensions
-	eGetDbInstanceOutput_logDeliveryConfiguration                           smithy.SchemaExtensions
-	eGetDbInstanceOutput_influxAuthParametersSecretArn                      smithy.SchemaExtensions
-	eGetDbInstanceOutput_dbClusterId                                        smithy.SchemaExtensions
-	eGetDbInstanceOutput_instanceMode                                       smithy.SchemaExtensions
-	eGetDbInstanceOutput_instanceModes                                      smithy.SchemaExtensions
-	eGetDbInstanceOutput_maintenanceSchedule                                smithy.SchemaExtensions
-	eGetDbInstanceOutput_lastMaintenanceTime                                smithy.SchemaExtensions
-	eGetDbInstanceOutput_nextMaintenanceTime                                smithy.SchemaExtensions
-	eGetDbInstanceOutput_dbBackupConfigurations                             smithy.SchemaExtensions
-	eGetDbInstanceOutput_kmsKeyId                                           smithy.SchemaExtensions
-	eGetDbParameterGroupInput                                               smithy.SchemaExtensions
-	eGetDbParameterGroupInput_identifier                                    smithy.SchemaExtensions
-	eGetDbParameterGroupOutput                                              smithy.SchemaExtensions
-	eGetDbParameterGroupOutput_id                                           smithy.SchemaExtensions
-	eGetDbParameterGroupOutput_name                                         smithy.SchemaExtensions
-	eGetDbParameterGroupOutput_arn                                          smithy.SchemaExtensions
-	eGetDbParameterGroupOutput_description                                  smithy.SchemaExtensions
-	eGetDbParameterGroupOutput_parameters                                   smithy.SchemaExtensions
-	eListDbBackupsInput                                                     smithy.SchemaExtensions
-	eListDbBackupsInput_dbResourceId                                        smithy.SchemaExtensions
-	eListDbBackupsInput_nextToken                                           smithy.SchemaExtensions
-	eListDbBackupsInput_maxResults                                          smithy.SchemaExtensions
-	eListDbBackupsOutput                                                    smithy.SchemaExtensions
-	eListDbBackupsOutput_items                                              smithy.SchemaExtensions
-	eListDbBackupsOutput_nextToken                                          smithy.SchemaExtensions
-	eListDbClustersInput                                                    smithy.SchemaExtensions
-	eListDbClustersInput_nextToken                                          smithy.SchemaExtensions
-	eListDbClustersInput_maxResults                                         smithy.SchemaExtensions
-	eListDbClustersOutput                                                   smithy.SchemaExtensions
-	eListDbClustersOutput_items                                             smithy.SchemaExtensions
-	eListDbClustersOutput_nextToken                                         smithy.SchemaExtensions
-	eListDbInstancesForClusterInput                                         smithy.SchemaExtensions
-	eListDbInstancesForClusterInput_dbClusterId                             smithy.SchemaExtensions
-	eListDbInstancesForClusterInput_nextToken                               smithy.SchemaExtensions
-	eListDbInstancesForClusterInput_maxResults                              smithy.SchemaExtensions
-	eListDbInstancesForClusterOutput                                        smithy.SchemaExtensions
-	eListDbInstancesForClusterOutput_items                                  smithy.SchemaExtensions
-	eListDbInstancesForClusterOutput_nextToken                              smithy.SchemaExtensions
-	eListDbInstancesInput                                                   smithy.SchemaExtensions
-	eListDbInstancesInput_nextToken                                         smithy.SchemaExtensions
-	eListDbInstancesInput_maxResults                                        smithy.SchemaExtensions
-	eListDbInstancesOutput                                                  smithy.SchemaExtensions
-	eListDbInstancesOutput_items                                            smithy.SchemaExtensions
-	eListDbInstancesOutput_nextToken                                        smithy.SchemaExtensions
-	eListDbParameterGroupsInput                                             smithy.SchemaExtensions
-	eListDbParameterGroupsInput_nextToken                                   smithy.SchemaExtensions
-	eListDbParameterGroupsInput_maxResults                                  smithy.SchemaExtensions
-	eListDbParameterGroupsOutput                                            smithy.SchemaExtensions
-	eListDbParameterGroupsOutput_items                                      smithy.SchemaExtensions
-	eListDbParameterGroupsOutput_nextToken                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest                                             smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                 smithy.SchemaExtensions
-	eListTagsForResourceResponse                                            smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                       smithy.SchemaExtensions
-	eRebootDbClusterInput                                                   smithy.SchemaExtensions
-	eRebootDbClusterInput_dbClusterId                                       smithy.SchemaExtensions
-	eRebootDbClusterInput_instanceIds                                       smithy.SchemaExtensions
-	eRebootDbClusterOutput                                                  smithy.SchemaExtensions
-	eRebootDbClusterOutput_dbClusterStatus                                  smithy.SchemaExtensions
-	eRebootDbInstanceInput                                                  smithy.SchemaExtensions
-	eRebootDbInstanceInput_identifier                                       smithy.SchemaExtensions
-	eRebootDbInstanceOutput                                                 smithy.SchemaExtensions
-	eRebootDbInstanceOutput_id                                              smithy.SchemaExtensions
-	eRebootDbInstanceOutput_name                                            smithy.SchemaExtensions
-	eRebootDbInstanceOutput_arn                                             smithy.SchemaExtensions
-	eRebootDbInstanceOutput_status                                          smithy.SchemaExtensions
-	eRebootDbInstanceOutput_endpoint                                        smithy.SchemaExtensions
-	eRebootDbInstanceOutput_port                                            smithy.SchemaExtensions
-	eRebootDbInstanceOutput_networkType                                     smithy.SchemaExtensions
-	eRebootDbInstanceOutput_dbInstanceType                                  smithy.SchemaExtensions
-	eRebootDbInstanceOutput_dbStorageType                                   smithy.SchemaExtensions
-	eRebootDbInstanceOutput_allocatedStorage                                smithy.SchemaExtensions
-	eRebootDbInstanceOutput_deploymentType                                  smithy.SchemaExtensions
-	eRebootDbInstanceOutput_vpcSubnetIds                                    smithy.SchemaExtensions
-	eRebootDbInstanceOutput_publiclyAccessible                              smithy.SchemaExtensions
-	eRebootDbInstanceOutput_vpcSecurityGroupIds                             smithy.SchemaExtensions
-	eRebootDbInstanceOutput_dbParameterGroupIdentifier                      smithy.SchemaExtensions
-	eRebootDbInstanceOutput_availabilityZone                                smithy.SchemaExtensions
-	eRebootDbInstanceOutput_secondaryAvailabilityZone                       smithy.SchemaExtensions
-	eRebootDbInstanceOutput_logDeliveryConfiguration                        smithy.SchemaExtensions
-	eRebootDbInstanceOutput_influxAuthParametersSecretArn                   smithy.SchemaExtensions
-	eRebootDbInstanceOutput_dbClusterId                                     smithy.SchemaExtensions
-	eRebootDbInstanceOutput_instanceMode                                    smithy.SchemaExtensions
-	eRebootDbInstanceOutput_instanceModes                                   smithy.SchemaExtensions
-	eRebootDbInstanceOutput_maintenanceSchedule                             smithy.SchemaExtensions
-	eRebootDbInstanceOutput_lastMaintenanceTime                             smithy.SchemaExtensions
-	eRebootDbInstanceOutput_nextMaintenanceTime                             smithy.SchemaExtensions
-	eRebootDbInstanceOutput_dbBackupConfigurations                          smithy.SchemaExtensions
-	eRebootDbInstanceOutput_kmsKeyId                                        smithy.SchemaExtensions
-	eRestoreFromDbBackupInput                                               smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_name                                          smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_dbBackupId                                    smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_restoreToTime                                 smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_restoreMode                                   smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_vpcSubnetIds                                  smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_vpcSecurityGroupIds                           smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_publiclyAccessible                            smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_logDeliveryConfiguration                      smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_maintenanceSchedule                           smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_tags                                          smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_port                                          smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_networkType                                   smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_deploymentType                                smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_dbBackupConfigurations                        smithy.SchemaExtensions
-	eRestoreFromDbBackupInput_kmsKeyId                                      smithy.SchemaExtensions
-	eRestoreFromDbBackupOutput                                              smithy.SchemaExtensions
-	eRestoreFromDbBackupOutput_restoredDbResourceId                         smithy.SchemaExtensions
-	eRestoreFromDbBackupOutput_restoreStatus                                smithy.SchemaExtensions
-	eRestoreFromDbBackupOutput_resourceType                                 smithy.SchemaExtensions
-	eRestoreFromDbBackupOutput_engineType                                   smithy.SchemaExtensions
-	eRestoreFromDbBackupOutput_deploymentType                               smithy.SchemaExtensions
-	eTagResourceRequest                                                     smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                         smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                smithy.SchemaExtensions
-	eUntagResourceRequest                                                   smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                       smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                           smithy.SchemaExtensions
-	eUpdateDbClusterInput                                                   smithy.SchemaExtensions
-	eUpdateDbClusterInput_dbClusterId                                       smithy.SchemaExtensions
-	eUpdateDbClusterInput_logDeliveryConfiguration                          smithy.SchemaExtensions
-	eUpdateDbClusterInput_dbParameterGroupIdentifier                        smithy.SchemaExtensions
-	eUpdateDbClusterInput_port                                              smithy.SchemaExtensions
-	eUpdateDbClusterInput_dbInstanceType                                    smithy.SchemaExtensions
-	eUpdateDbClusterInput_deploymentConfiguration                           smithy.SchemaExtensions
-	eUpdateDbClusterInput_failoverMode                                      smithy.SchemaExtensions
-	eUpdateDbClusterInput_maintenanceSchedule                               smithy.SchemaExtensions
-	eUpdateDbClusterInput_dbBackupConfigurations                            smithy.SchemaExtensions
-	eUpdateDbClusterOutput                                                  smithy.SchemaExtensions
-	eUpdateDbClusterOutput_dbClusterStatus                                  smithy.SchemaExtensions
-	eUpdateDbInstanceInput                                                  smithy.SchemaExtensions
-	eUpdateDbInstanceInput_identifier                                       smithy.SchemaExtensions
-	eUpdateDbInstanceInput_logDeliveryConfiguration                         smithy.SchemaExtensions
-	eUpdateDbInstanceInput_dbParameterGroupIdentifier                       smithy.SchemaExtensions
-	eUpdateDbInstanceInput_port                                             smithy.SchemaExtensions
-	eUpdateDbInstanceInput_dbInstanceType                                   smithy.SchemaExtensions
-	eUpdateDbInstanceInput_deploymentType                                   smithy.SchemaExtensions
-	eUpdateDbInstanceInput_dbStorageType                                    smithy.SchemaExtensions
-	eUpdateDbInstanceInput_allocatedStorage                                 smithy.SchemaExtensions
-	eUpdateDbInstanceInput_maintenanceSchedule                              smithy.SchemaExtensions
-	eUpdateDbInstanceInput_dbBackupConfigurations                           smithy.SchemaExtensions
-	eUpdateDbInstanceOutput                                                 smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_id                                              smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_name                                            smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_arn                                             smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_status                                          smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_endpoint                                        smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_port                                            smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_networkType                                     smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_dbInstanceType                                  smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_dbStorageType                                   smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_allocatedStorage                                smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_deploymentType                                  smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_vpcSubnetIds                                    smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_publiclyAccessible                              smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_vpcSecurityGroupIds                             smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_dbParameterGroupIdentifier                      smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_availabilityZone                                smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_secondaryAvailabilityZone                       smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_logDeliveryConfiguration                        smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_influxAuthParametersSecretArn                   smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_dbClusterId                                     smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_instanceMode                                    smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_instanceModes                                   smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_maintenanceSchedule                             smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_lastMaintenanceTime                             smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_nextMaintenanceTime                             smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_dbBackupConfigurations                          smithy.SchemaExtensions
-	eUpdateDbInstanceOutput_kmsKeyId                                        smithy.SchemaExtensions
+const ns = "com.amazonaws.timestreaminfluxdb"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateDbBackup                              = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "CreateDbBackup"}
-	iCreateDbCluster                             = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "CreateDbCluster"}
-	iCreateDbInstance                            = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "CreateDbInstance"}
-	iCreateDbParameterGroup                      = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "CreateDbParameterGroup"}
-	iDeleteDbBackup                              = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DeleteDbBackup"}
-	iDeleteDbCluster                             = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DeleteDbCluster"}
-	iDeleteDbInstance                            = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DeleteDbInstance"}
-	iGetDbBackup                                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "GetDbBackup"}
-	iGetDbCluster                                = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "GetDbCluster"}
-	iGetDbInstance                               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "GetDbInstance"}
-	iGetDbParameterGroup                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "GetDbParameterGroup"}
-	iListDbBackups                               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbBackups"}
-	iListDbClusters                              = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbClusters"}
-	iListDbInstances                             = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbInstances"}
-	iListDbInstancesForCluster                   = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbInstancesForCluster"}
-	iListDbParameterGroups                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbParameterGroups"}
-	iListTagsForResource                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListTagsForResource"}
-	iRebootDbCluster                             = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RebootDbCluster"}
-	iRebootDbInstance                            = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RebootDbInstance"}
-	iRestoreFromDbBackup                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RestoreFromDbBackup"}
-	iTagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "TagResource"}
-	iUntagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "UntagResource"}
-	iUpdateDbCluster                             = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "UpdateDbCluster"}
-	iUpdateDbInstance                            = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "UpdateDbInstance"}
-	i_AmazonTimestreamInfluxDB                   = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "AmazonTimestreamInfluxDB"}
-	iAccessDeniedException                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "AccessDeniedException"}
-	i_AllocatedStorage                           = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "AllocatedStorage"}
-	i_Arn                                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "Arn"}
-	i_AutomatedBackupRetentionDays               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "AutomatedBackupRetentionDays"}
-	iAutomatedDbBackupType                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "AutomatedDbBackupType"}
-	i_AwsCronSchedule                            = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "AwsCronSchedule"}
-	i_Bucket                                     = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "Bucket"}
-	iClusterConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ClusterConfiguration"}
-	iClusterDeploymentType                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ClusterDeploymentType"}
-	iClusterStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ClusterStatus"}
-	iConflictException                           = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ConflictException"}
-	iDataFusionRuntimeType                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DataFusionRuntimeType"}
-	i_Date                                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "Date"}
-	iDbBackupConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbBackupConfiguration"}
-	i_DbBackupConfigurationInputList             = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbBackupConfigurationInputList"}
-	iDbBackupConfigurationOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbBackupConfigurationOutput"}
-	i_DbBackupConfigurationOutputList            = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbBackupConfigurationOutputList"}
-	i_DbBackupId                                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbBackupId"}
-	i_DbBackupName                               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbBackupName"}
-	iDbBackupStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbBackupStatus"}
-	iDbBackupSummary                             = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbBackupSummary"}
-	i_DbBackupSummaryList                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbBackupSummaryList"}
-	iDbBackupType                                = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbBackupType"}
-	i_DbClusterId                                = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbClusterId"}
-	i_DbClusterName                              = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbClusterName"}
-	iDbClusterSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbClusterSummary"}
-	i_DbClusterSummaryList                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbClusterSummaryList"}
-	iDbInstanceForClusterSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbInstanceForClusterSummary"}
-	i_DbInstanceForClusterSummaryList            = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbInstanceForClusterSummaryList"}
-	i_DbInstanceId                               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbInstanceId"}
-	i_DbInstanceIdentifier                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbInstanceIdentifier"}
-	i_DbInstanceIdList                           = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbInstanceIdList"}
-	i_DbInstanceName                             = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbInstanceName"}
-	iDbInstanceSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbInstanceSummary"}
-	i_DbInstanceSummaryList                      = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbInstanceSummaryList"}
-	iDbInstanceType                              = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbInstanceType"}
-	i_DbParameterGroupId                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbParameterGroupId"}
-	i_DbParameterGroupIdentifier                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbParameterGroupIdentifier"}
-	i_DbParameterGroupName                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbParameterGroupName"}
-	iDbParameterGroupSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbParameterGroupSummary"}
-	i_DbParameterGroupSummaryList                = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbParameterGroupSummaryList"}
-	i_DbResourceId                               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbResourceId"}
-	i_DbResourceName                             = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbResourceName"}
-	iDbStorageType                               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DbStorageType"}
-	iDeploymentConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DeploymentConfiguration"}
-	iDeploymentType                              = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DeploymentType"}
-	iDuration                                    = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "Duration"}
-	iDurationType                                = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DurationType"}
-	iEngineType                                  = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "EngineType"}
-	iFailoverMode                                = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "FailoverMode"}
-	i_IanaTimezone                               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "IanaTimezone"}
-	iInfluxDBv2Parameters                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "InfluxDBv2Parameters"}
-	iInfluxDBv3CoreParameters                    = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "InfluxDBv3CoreParameters"}
-	iInfluxDBv3EnterpriseDeploymentConfiguration = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "InfluxDBv3EnterpriseDeploymentConfiguration"}
-	iInfluxDBv3EnterpriseParameters              = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "InfluxDBv3EnterpriseParameters"}
-	iInstanceMode                                = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "InstanceMode"}
-	i_InstanceModeList                           = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "InstanceModeList"}
-	iInternalServerException                     = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "InternalServerException"}
-	i_KmsKeyId                                   = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "KmsKeyId"}
-	iLogDeliveryConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "LogDeliveryConfiguration"}
-	iLogFormats                                  = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "LogFormats"}
-	iLogLevel                                    = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "LogLevel"}
-	iMaintenanceSchedule                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "MaintenanceSchedule"}
-	i_MaintenanceWindow                          = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "MaintenanceWindow"}
-	i_MaxResults                                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "MaxResults"}
-	iNetworkType                                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "NetworkType"}
-	i_NextToken                                  = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "NextToken"}
-	iNodeGroup                                   = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "NodeGroup"}
-	i_NodeGroupList                              = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "NodeGroupList"}
-	i_Organization                               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "Organization"}
-	iParameters                                  = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "Parameters"}
-	i_Password                                   = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "Password"}
-	iPercentOrAbsoluteLong                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "PercentOrAbsoluteLong"}
-	i_PluginRepositorySecretArn                  = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "PluginRepositorySecretArn"}
-	i_Port                                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "Port"}
-	i_RequestTagMap                              = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RequestTagMap"}
-	iResourceDeploymentType                      = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ResourceDeploymentType"}
-	iResourceNotFoundException                   = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ResourceNotFoundException"}
-	iResourceType                                = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ResourceType"}
-	i_ResponseTagMap                             = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ResponseTagMap"}
-	iRestoreMode                                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RestoreMode"}
-	iRestoreStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RestoreStatus"}
-	i_RetentionDays                              = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RetentionDays"}
-	iS3Configuration                             = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "S3Configuration"}
-	iServiceQuotaExceededException               = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ServiceQuotaExceededException"}
-	iStatus                                      = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "Status"}
-	i_TagKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "TagKey"}
-	i_TagKeys                                    = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "TagKeys"}
-	i_TagValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "TagValue"}
-	iThrottlingException                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ThrottlingException"}
-	iTracingType                                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "TracingType"}
-	i_Username                                   = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "Username"}
-	iValidationException                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ValidationException"}
-	iValidationExceptionReason                   = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ValidationExceptionReason"}
-	i_VpcSecurityGroupId                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "VpcSecurityGroupId"}
-	i_VpcSecurityGroupIdList                     = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "VpcSecurityGroupIdList"}
-	i_VpcSubnetId                                = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "VpcSubnetId"}
-	i_VpcSubnetIdList                            = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "VpcSubnetIdList"}
-	iCreateDbBackupInput                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "CreateDbBackupInput"}
-	iCreateDbBackupOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "CreateDbBackupOutput"}
-	iCreateDbClusterInput                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "CreateDbClusterInput"}
-	iCreateDbClusterOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "CreateDbClusterOutput"}
-	iCreateDbInstanceInput                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "CreateDbInstanceInput"}
-	iCreateDbInstanceOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "CreateDbInstanceOutput"}
-	iCreateDbParameterGroupInput                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "CreateDbParameterGroupInput"}
-	iCreateDbParameterGroupOutput                = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "CreateDbParameterGroupOutput"}
-	iDeleteDbBackupInput                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DeleteDbBackupInput"}
-	iDeleteDbBackupOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DeleteDbBackupOutput"}
-	iDeleteDbClusterInput                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DeleteDbClusterInput"}
-	iDeleteDbClusterOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DeleteDbClusterOutput"}
-	iDeleteDbInstanceInput                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DeleteDbInstanceInput"}
-	iDeleteDbInstanceOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "DeleteDbInstanceOutput"}
-	iGetDbBackupInput                            = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "GetDbBackupInput"}
-	iGetDbBackupOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "GetDbBackupOutput"}
-	iGetDbClusterInput                           = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "GetDbClusterInput"}
-	iGetDbClusterOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "GetDbClusterOutput"}
-	iGetDbInstanceInput                          = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "GetDbInstanceInput"}
-	iGetDbInstanceOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "GetDbInstanceOutput"}
-	iGetDbParameterGroupInput                    = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "GetDbParameterGroupInput"}
-	iGetDbParameterGroupOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "GetDbParameterGroupOutput"}
-	iListDbBackupsInput                          = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbBackupsInput"}
-	iListDbBackupsOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbBackupsOutput"}
-	iListDbClustersInput                         = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbClustersInput"}
-	iListDbClustersOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbClustersOutput"}
-	iListDbInstancesForClusterInput              = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbInstancesForClusterInput"}
-	iListDbInstancesForClusterOutput             = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbInstancesForClusterOutput"}
-	iListDbInstancesInput                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbInstancesInput"}
-	iListDbInstancesOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbInstancesOutput"}
-	iListDbParameterGroupsInput                  = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbParameterGroupsInput"}
-	iListDbParameterGroupsOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListDbParameterGroupsOutput"}
-	iListTagsForResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "ListTagsForResourceResponse"}
-	iRebootDbClusterInput                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RebootDbClusterInput"}
-	iRebootDbClusterOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RebootDbClusterOutput"}
-	iRebootDbInstanceInput                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RebootDbInstanceInput"}
-	iRebootDbInstanceOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RebootDbInstanceOutput"}
-	iRestoreFromDbBackupInput                    = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RestoreFromDbBackupInput"}
-	iRestoreFromDbBackupOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "RestoreFromDbBackupOutput"}
-	iTagResourceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "TagResourceRequest"}
-	iUntagResourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "UntagResourceRequest"}
-	iUpdateDbClusterInput                        = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "UpdateDbClusterInput"}
-	iUpdateDbClusterOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "UpdateDbClusterOutput"}
-	iUpdateDbInstanceInput                       = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "UpdateDbInstanceInput"}
-	iUpdateDbInstanceOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.timestreaminfluxdb", Name: "UpdateDbInstanceOutput"}
-	pString                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pTimestamp                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pLong                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pFloat                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Float"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAutomatedDbBackupType = smithy.SchemaMembers{List: []*smithy.Schema{&sAutomatedDbBackupType_HOURLY, &sAutomatedDbBackupType_DAILY, &sAutomatedDbBackupType_WEEKLY, &sAutomatedDbBackupType_MONTHLY, &sAutomatedDbBackupType_CUSTOM_SCHEDULE, &sAutomatedDbBackupType_CONTINUOUS}}
-var mClusterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterConfiguration_ingestQueryInstances, &sClusterConfiguration_queryOnlyInstances, &sClusterConfiguration_dedicatedCompactor}}
-var mClusterDeploymentType = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterDeploymentType_MULTI_NODE_READ_REPLICAS}}
-var mClusterStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterStatus_CREATING, &sClusterStatus_UPDATING, &sClusterStatus_DELETING, &sClusterStatus_AVAILABLE, &sClusterStatus_FAILED, &sClusterStatus_DELETED, &sClusterStatus_MAINTENANCE, &sClusterStatus_UPDATING_INSTANCE_TYPE, &sClusterStatus_REBOOTING, &sClusterStatus_REBOOT_FAILED, &sClusterStatus_PARTIALLY_AVAILABLE, &sClusterStatus_RESTORING, &sClusterStatus_RESTORE_FAILED}, Hash: &hClusterStatus}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mDataFusionRuntimeType = smithy.SchemaMembers{List: []*smithy.Schema{&sDataFusionRuntimeType_MULTI_THREAD, &sDataFusionRuntimeType_MULTI_THREAD_ALT}}
-var mDbBackupConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDbBackupConfiguration_type, &sDbBackupConfiguration_retentionDays, &sDbBackupConfiguration_enabled, &sDbBackupConfiguration_customSchedule}}
-var m_DbBackupConfigurationInputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DbBackupConfigurationInputList_member}}
-var mDbBackupConfigurationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDbBackupConfigurationOutput_type, &sDbBackupConfigurationOutput_retentionDays, &sDbBackupConfigurationOutput_enabled, &sDbBackupConfigurationOutput_customSchedule, &sDbBackupConfigurationOutput_nextAutomatedBackupTime}}
-var m_DbBackupConfigurationOutputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DbBackupConfigurationOutputList_member}}
-var mDbBackupStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDbBackupStatus_IN_PROGRESS, &sDbBackupStatus_COMPLETED, &sDbBackupStatus_FAILED, &sDbBackupStatus_DELETING, &sDbBackupStatus_DELETED}}
-var mDbBackupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDbBackupSummary_id, &sDbBackupSummary_name, &sDbBackupSummary_arn, &sDbBackupSummary_status, &sDbBackupSummary_createdAt, &sDbBackupSummary_expiresAfter, &sDbBackupSummary_dbResourceId, &sDbBackupSummary_type, &sDbBackupSummary_engineType, &sDbBackupSummary_deploymentType, &sDbBackupSummary_kmsKeyId}, Hash: &hDbBackupSummary}
-var m_DbBackupSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DbBackupSummaryList_member}}
-var mDbBackupType = smithy.SchemaMembers{List: []*smithy.Schema{&sDbBackupType_HOURLY, &sDbBackupType_DAILY, &sDbBackupType_WEEKLY, &sDbBackupType_MONTHLY, &sDbBackupType_CUSTOM_SCHEDULE, &sDbBackupType_ON_DEMAND, &sDbBackupType_CONTINUOUS}}
-var mDbClusterSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDbClusterSummary_id, &sDbClusterSummary_name, &sDbClusterSummary_arn, &sDbClusterSummary_status, &sDbClusterSummary_endpoint, &sDbClusterSummary_readerEndpoint, &sDbClusterSummary_port, &sDbClusterSummary_deploymentType, &sDbClusterSummary_dbInstanceType, &sDbClusterSummary_networkType, &sDbClusterSummary_dbStorageType, &sDbClusterSummary_allocatedStorage, &sDbClusterSummary_engineType}, Hash: &hDbClusterSummary}
-var m_DbClusterSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DbClusterSummaryList_member}}
-var mDbInstanceForClusterSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDbInstanceForClusterSummary_id, &sDbInstanceForClusterSummary_name, &sDbInstanceForClusterSummary_arn, &sDbInstanceForClusterSummary_status, &sDbInstanceForClusterSummary_endpoint, &sDbInstanceForClusterSummary_port, &sDbInstanceForClusterSummary_networkType, &sDbInstanceForClusterSummary_dbInstanceType, &sDbInstanceForClusterSummary_dbStorageType, &sDbInstanceForClusterSummary_allocatedStorage, &sDbInstanceForClusterSummary_deploymentType, &sDbInstanceForClusterSummary_instanceMode, &sDbInstanceForClusterSummary_instanceModes}, Hash: &hDbInstanceForClusterSummary}
-var m_DbInstanceForClusterSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DbInstanceForClusterSummaryList_member}}
-var m_DbInstanceIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DbInstanceIdList_member}}
-var mDbInstanceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDbInstanceSummary_id, &sDbInstanceSummary_name, &sDbInstanceSummary_arn, &sDbInstanceSummary_status, &sDbInstanceSummary_endpoint, &sDbInstanceSummary_port, &sDbInstanceSummary_networkType, &sDbInstanceSummary_dbInstanceType, &sDbInstanceSummary_dbStorageType, &sDbInstanceSummary_allocatedStorage, &sDbInstanceSummary_deploymentType}, Hash: &hDbInstanceSummary}
-var m_DbInstanceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DbInstanceSummaryList_member}}
-var mDbInstanceType = smithy.SchemaMembers{List: []*smithy.Schema{&sDbInstanceType_DB_INFLUX_MEDIUM, &sDbInstanceType_DB_INFLUX_LARGE, &sDbInstanceType_DB_INFLUX_XLARGE, &sDbInstanceType_DB_INFLUX_2XLARGE, &sDbInstanceType_DB_INFLUX_4XLARGE, &sDbInstanceType_DB_INFLUX_8XLARGE, &sDbInstanceType_DB_INFLUX_12XLARGE, &sDbInstanceType_DB_INFLUX_16XLARGE, &sDbInstanceType_DB_INFLUX_24XLARGE}, Hash: &hDbInstanceType}
-var mDbParameterGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDbParameterGroupSummary_id, &sDbParameterGroupSummary_name, &sDbParameterGroupSummary_arn, &sDbParameterGroupSummary_description}}
-var m_DbParameterGroupSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DbParameterGroupSummaryList_member}}
-var mDbStorageType = smithy.SchemaMembers{List: []*smithy.Schema{&sDbStorageType_INFLUX_IO_INCLUDED_T1, &sDbStorageType_INFLUX_IO_INCLUDED_T2, &sDbStorageType_INFLUX_IO_INCLUDED_T3}}
-var mDeploymentConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentConfiguration_InfluxDBv3Enterprise}}
-var mDeploymentType = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentType_SINGLE_AZ, &sDeploymentType_WITH_MULTIAZ_STANDBY}}
-var mDuration = smithy.SchemaMembers{List: []*smithy.Schema{&sDuration_durationType, &sDuration_value}}
-var mDurationType = smithy.SchemaMembers{List: []*smithy.Schema{&sDurationType_HOURS, &sDurationType_MINUTES, &sDurationType_SECONDS, &sDurationType_MILLISECONDS, &sDurationType_DAYS}}
-var mEngineType = smithy.SchemaMembers{List: []*smithy.Schema{&sEngineType_INFLUXDB_V2, &sEngineType_INFLUXDB_V3_CORE, &sEngineType_INFLUXDB_V3_ENTERPRISE}}
-var mFailoverMode = smithy.SchemaMembers{List: []*smithy.Schema{&sFailoverMode_AUTOMATIC, &sFailoverMode_NO_FAILOVER}}
-var mInfluxDBv2Parameters = smithy.SchemaMembers{List: []*smithy.Schema{&sInfluxDBv2Parameters_fluxLogEnabled, &sInfluxDBv2Parameters_logLevel, &sInfluxDBv2Parameters_noTasks, &sInfluxDBv2Parameters_queryConcurrency, &sInfluxDBv2Parameters_queryQueueSize, &sInfluxDBv2Parameters_tracingType, &sInfluxDBv2Parameters_metricsDisabled, &sInfluxDBv2Parameters_httpIdleTimeout, &sInfluxDBv2Parameters_httpReadHeaderTimeout, &sInfluxDBv2Parameters_httpReadTimeout, &sInfluxDBv2Parameters_httpWriteTimeout, &sInfluxDBv2Parameters_influxqlMaxSelectBuckets, &sInfluxDBv2Parameters_influxqlMaxSelectPoint, &sInfluxDBv2Parameters_influxqlMaxSelectSeries, &sInfluxDBv2Parameters_pprofDisabled, &sInfluxDBv2Parameters_queryInitialMemoryBytes, &sInfluxDBv2Parameters_queryMaxMemoryBytes, &sInfluxDBv2Parameters_queryMemoryBytes, &sInfluxDBv2Parameters_sessionLength, &sInfluxDBv2Parameters_sessionRenewDisabled, &sInfluxDBv2Parameters_storageCacheMaxMemorySize, &sInfluxDBv2Parameters_storageCacheSnapshotMemorySize, &sInfluxDBv2Parameters_storageCacheSnapshotWriteColdDuration, &sInfluxDBv2Parameters_storageCompactFullWriteColdDuration, &sInfluxDBv2Parameters_storageCompactThroughputBurst, &sInfluxDBv2Parameters_storageMaxConcurrentCompactions, &sInfluxDBv2Parameters_storageMaxIndexLogFileSize, &sInfluxDBv2Parameters_storageNoValidateFieldSize, &sInfluxDBv2Parameters_storageRetentionCheckInterval, &sInfluxDBv2Parameters_storageSeriesFileMaxConcurrentSnapshotCompactions, &sInfluxDBv2Parameters_storageSeriesIdSetCacheSize, &sInfluxDBv2Parameters_storageWalMaxConcurrentWrites, &sInfluxDBv2Parameters_storageWalMaxWriteDelay, &sInfluxDBv2Parameters_uiDisabled}, Hash: &hInfluxDBv2Parameters}
-var mInfluxDBv3CoreParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sInfluxDBv3CoreParameters_queryFileLimit, &sInfluxDBv3CoreParameters_queryLogSize, &sInfluxDBv3CoreParameters_logFilter, &sInfluxDBv3CoreParameters_logFormat, &sInfluxDBv3CoreParameters_dataFusionNumThreads, &sInfluxDBv3CoreParameters_dataFusionRuntimeType, &sInfluxDBv3CoreParameters_dataFusionRuntimeDisableLifoSlot, &sInfluxDBv3CoreParameters_dataFusionRuntimeEventInterval, &sInfluxDBv3CoreParameters_dataFusionRuntimeGlobalQueueInterval, &sInfluxDBv3CoreParameters_dataFusionRuntimeMaxBlockingThreads, &sInfluxDBv3CoreParameters_dataFusionRuntimeMaxIoEventsPerTick, &sInfluxDBv3CoreParameters_dataFusionRuntimeThreadKeepAlive, &sInfluxDBv3CoreParameters_dataFusionRuntimeThreadPriority, &sInfluxDBv3CoreParameters_dataFusionMaxParquetFanout, &sInfluxDBv3CoreParameters_dataFusionUseCachedParquetLoader, &sInfluxDBv3CoreParameters_dataFusionConfig, &sInfluxDBv3CoreParameters_maxHttpRequestSize, &sInfluxDBv3CoreParameters_forceSnapshotMemThreshold, &sInfluxDBv3CoreParameters_walSnapshotSize, &sInfluxDBv3CoreParameters_walMaxWriteBufferSize, &sInfluxDBv3CoreParameters_snapshottedWalFilesToKeep, &sInfluxDBv3CoreParameters_preemptiveCacheAge, &sInfluxDBv3CoreParameters_parquetMemCachePrunePercentage, &sInfluxDBv3CoreParameters_parquetMemCachePruneInterval, &sInfluxDBv3CoreParameters_disableParquetMemCache, &sInfluxDBv3CoreParameters_parquetMemCacheQueryPathDuration, &sInfluxDBv3CoreParameters_lastCacheEvictionInterval, &sInfluxDBv3CoreParameters_distinctCacheEvictionInterval, &sInfluxDBv3CoreParameters_gen1Duration, &sInfluxDBv3CoreParameters_execMemPoolBytes, &sInfluxDBv3CoreParameters_parquetMemCacheSize, &sInfluxDBv3CoreParameters_walReplayFailOnError, &sInfluxDBv3CoreParameters_walReplayConcurrencyLimit, &sInfluxDBv3CoreParameters_tableIndexCacheMaxEntries, &sInfluxDBv3CoreParameters_tableIndexCacheConcurrencyLimit, &sInfluxDBv3CoreParameters_gen1LookbackDuration, &sInfluxDBv3CoreParameters_retentionCheckInterval, &sInfluxDBv3CoreParameters_deleteGracePeriod, &sInfluxDBv3CoreParameters_hardDeleteDefaultDuration, &sInfluxDBv3CoreParameters_pluginRepositoryUrl, &sInfluxDBv3CoreParameters_pluginRepositorySecretArn}, Hash: &hInfluxDBv3CoreParameters}
-var mInfluxDBv3EnterpriseDeploymentConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInfluxDBv3EnterpriseDeploymentConfiguration_nodeGroups}}
-var mInfluxDBv3EnterpriseParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sInfluxDBv3EnterpriseParameters_queryFileLimit, &sInfluxDBv3EnterpriseParameters_queryLogSize, &sInfluxDBv3EnterpriseParameters_logFilter, &sInfluxDBv3EnterpriseParameters_logFormat, &sInfluxDBv3EnterpriseParameters_dataFusionNumThreads, &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeType, &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeDisableLifoSlot, &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeEventInterval, &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeGlobalQueueInterval, &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxBlockingThreads, &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxIoEventsPerTick, &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadKeepAlive, &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadPriority, &sInfluxDBv3EnterpriseParameters_dataFusionMaxParquetFanout, &sInfluxDBv3EnterpriseParameters_dataFusionUseCachedParquetLoader, &sInfluxDBv3EnterpriseParameters_dataFusionConfig, &sInfluxDBv3EnterpriseParameters_maxHttpRequestSize, &sInfluxDBv3EnterpriseParameters_forceSnapshotMemThreshold, &sInfluxDBv3EnterpriseParameters_walSnapshotSize, &sInfluxDBv3EnterpriseParameters_walMaxWriteBufferSize, &sInfluxDBv3EnterpriseParameters_snapshottedWalFilesToKeep, &sInfluxDBv3EnterpriseParameters_preemptiveCacheAge, &sInfluxDBv3EnterpriseParameters_parquetMemCachePrunePercentage, &sInfluxDBv3EnterpriseParameters_parquetMemCachePruneInterval, &sInfluxDBv3EnterpriseParameters_disableParquetMemCache, &sInfluxDBv3EnterpriseParameters_parquetMemCacheQueryPathDuration, &sInfluxDBv3EnterpriseParameters_lastCacheEvictionInterval, &sInfluxDBv3EnterpriseParameters_distinctCacheEvictionInterval, &sInfluxDBv3EnterpriseParameters_gen1Duration, &sInfluxDBv3EnterpriseParameters_execMemPoolBytes, &sInfluxDBv3EnterpriseParameters_parquetMemCacheSize, &sInfluxDBv3EnterpriseParameters_walReplayFailOnError, &sInfluxDBv3EnterpriseParameters_walReplayConcurrencyLimit, &sInfluxDBv3EnterpriseParameters_tableIndexCacheMaxEntries, &sInfluxDBv3EnterpriseParameters_tableIndexCacheConcurrencyLimit, &sInfluxDBv3EnterpriseParameters_gen1LookbackDuration, &sInfluxDBv3EnterpriseParameters_retentionCheckInterval, &sInfluxDBv3EnterpriseParameters_deleteGracePeriod, &sInfluxDBv3EnterpriseParameters_hardDeleteDefaultDuration, &sInfluxDBv3EnterpriseParameters_pluginRepositoryUrl, &sInfluxDBv3EnterpriseParameters_pluginRepositorySecretArn, &sInfluxDBv3EnterpriseParameters_ingestQueryInstances, &sInfluxDBv3EnterpriseParameters_queryOnlyInstances, &sInfluxDBv3EnterpriseParameters_dedicatedCompactor, &sInfluxDBv3EnterpriseParameters_compactionRowLimit, &sInfluxDBv3EnterpriseParameters_compactionMaxNumFilesPerPlan, &sInfluxDBv3EnterpriseParameters_compactionGen2Duration, &sInfluxDBv3EnterpriseParameters_compactionMultipliers, &sInfluxDBv3EnterpriseParameters_compactionCleanupWait, &sInfluxDBv3EnterpriseParameters_compactionCheckInterval, &sInfluxDBv3EnterpriseParameters_lastValueCacheDisableFromHistory, &sInfluxDBv3EnterpriseParameters_distinctValueCacheDisableFromHistory, &sInfluxDBv3EnterpriseParameters_replicationInterval, &sInfluxDBv3EnterpriseParameters_catalogSyncInterval, &sInfluxDBv3EnterpriseParameters_upgradePachaTree, &sInfluxDBv3EnterpriseParameters_walBufferSize, &sInfluxDBv3EnterpriseParameters_snapshotSize, &sInfluxDBv3EnterpriseParameters_snapshotDuration}, Hash: &hInfluxDBv3EnterpriseParameters}
-var mInstanceMode = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceMode_PRIMARY, &sInstanceMode_STANDBY, &sInstanceMode_REPLICA, &sInstanceMode_INGEST, &sInstanceMode_QUERY, &sInstanceMode_COMPACT, &sInstanceMode_PROCESS}}
-var m_InstanceModeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceModeList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLogDeliveryConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLogDeliveryConfiguration_s3Configuration}}
-var mLogFormats = smithy.SchemaMembers{List: []*smithy.Schema{&sLogFormats_FULL}}
-var mLogLevel = smithy.SchemaMembers{List: []*smithy.Schema{&sLogLevel_DEBUG, &sLogLevel_INFO, &sLogLevel_ERROR}}
-var mMaintenanceSchedule = smithy.SchemaMembers{List: []*smithy.Schema{&sMaintenanceSchedule_timezone, &sMaintenanceSchedule_preferredMaintenanceWindow}}
-var mNetworkType = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkType_IPV4, &sNetworkType_DUAL}}
-var mNodeGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sNodeGroup_instanceModes, &sNodeGroup_instanceType, &sNodeGroup_count}}
-var m_NodeGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NodeGroupList_member}}
-var mParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sParameters_InfluxDBv2, &sParameters_InfluxDBv3Core, &sParameters_InfluxDBv3Enterprise}}
-var mPercentOrAbsoluteLong = smithy.SchemaMembers{List: []*smithy.Schema{&sPercentOrAbsoluteLong_percent, &sPercentOrAbsoluteLong_absolute}}
-var m_RequestTagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_RequestTagMap_key, &s_RequestTagMap_value}}
-var mResourceDeploymentType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceDeploymentType_SINGLE_AZ, &sResourceDeploymentType_WITH_MULTIAZ_STANDBY, &sResourceDeploymentType_MULTI_NODE_READ_REPLICAS}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_DB_INSTANCE, &sResourceType_DB_CLUSTER}}
-var m_ResponseTagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResponseTagMap_key, &s_ResponseTagMap_value}}
-var mRestoreMode = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreMode_NEW_RESOURCE, &sRestoreMode_REPLACE_EXISTING}}
-var mRestoreStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreStatus_RESTORING}}
-var mS3Configuration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Configuration_bucketName, &sS3Configuration_enabled}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStatus_CREATING, &sStatus_AVAILABLE, &sStatus_DELETING, &sStatus_MODIFYING, &sStatus_UPDATING, &sStatus_DELETED, &sStatus_FAILED, &sStatus_UPDATING_DEPLOYMENT_TYPE, &sStatus_UPDATING_INSTANCE_TYPE, &sStatus_MAINTENANCE, &sStatus_REBOOTING, &sStatus_REBOOT_FAILED, &sStatus_RESTORING, &sStatus_RESTORE_FAILED}, Hash: &hStatus}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mTracingType = smithy.SchemaMembers{List: []*smithy.Schema{&sTracingType_LOG, &sTracingType_JAEGER, &sTracingType_DISABLED}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
-var m_VpcSecurityGroupIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VpcSecurityGroupIdList_member}}
-var m_VpcSubnetIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VpcSubnetIdList_member}}
-var mCreateDbBackupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDbBackupInput_name, &sCreateDbBackupInput_dbResourceId, &sCreateDbBackupInput_retentionDays, &sCreateDbBackupInput_tags}}
-var mCreateDbBackupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDbBackupOutput_id, &sCreateDbBackupOutput_name, &sCreateDbBackupOutput_arn, &sCreateDbBackupOutput_status, &sCreateDbBackupOutput_createdAt, &sCreateDbBackupOutput_expiresAfter, &sCreateDbBackupOutput_dbResourceId, &sCreateDbBackupOutput_type, &sCreateDbBackupOutput_engineType, &sCreateDbBackupOutput_deploymentType, &sCreateDbBackupOutput_kmsKeyId, &sCreateDbBackupOutput_clusterConfiguration, &sCreateDbBackupOutput_deploymentConfiguration, &sCreateDbBackupOutput_dbParameterGroupId, &sCreateDbBackupOutput_dbInstanceType, &sCreateDbBackupOutput_logDeliveryConfiguration, &sCreateDbBackupOutput_failoverMode, &sCreateDbBackupOutput_dbStorageType, &sCreateDbBackupOutput_allocatedStorage, &sCreateDbBackupOutput_vpcSubnetIds, &sCreateDbBackupOutput_vpcSecurityGroupIds, &sCreateDbBackupOutput_publiclyAccessible, &sCreateDbBackupOutput_port, &sCreateDbBackupOutput_networkType, &sCreateDbBackupOutput_influxAuthParametersSecretArn, &sCreateDbBackupOutput_maintenanceSchedule}, Hash: &hCreateDbBackupOutput}
-var mCreateDbClusterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDbClusterInput_name, &sCreateDbClusterInput_username, &sCreateDbClusterInput_password, &sCreateDbClusterInput_organization, &sCreateDbClusterInput_bucket, &sCreateDbClusterInput_port, &sCreateDbClusterInput_dbParameterGroupIdentifier, &sCreateDbClusterInput_dbInstanceType, &sCreateDbClusterInput_dbStorageType, &sCreateDbClusterInput_allocatedStorage, &sCreateDbClusterInput_networkType, &sCreateDbClusterInput_publiclyAccessible, &sCreateDbClusterInput_vpcSubnetIds, &sCreateDbClusterInput_vpcSecurityGroupIds, &sCreateDbClusterInput_deploymentType, &sCreateDbClusterInput_deploymentConfiguration, &sCreateDbClusterInput_failoverMode, &sCreateDbClusterInput_logDeliveryConfiguration, &sCreateDbClusterInput_maintenanceSchedule, &sCreateDbClusterInput_dbBackupConfigurations, &sCreateDbClusterInput_kmsKeyId, &sCreateDbClusterInput_tags}, Hash: &hCreateDbClusterInput}
-var mCreateDbClusterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDbClusterOutput_dbClusterId, &sCreateDbClusterOutput_dbClusterStatus}}
-var mCreateDbInstanceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDbInstanceInput_name, &sCreateDbInstanceInput_username, &sCreateDbInstanceInput_password, &sCreateDbInstanceInput_organization, &sCreateDbInstanceInput_bucket, &sCreateDbInstanceInput_dbInstanceType, &sCreateDbInstanceInput_vpcSubnetIds, &sCreateDbInstanceInput_vpcSecurityGroupIds, &sCreateDbInstanceInput_publiclyAccessible, &sCreateDbInstanceInput_dbStorageType, &sCreateDbInstanceInput_allocatedStorage, &sCreateDbInstanceInput_dbParameterGroupIdentifier, &sCreateDbInstanceInput_deploymentType, &sCreateDbInstanceInput_logDeliveryConfiguration, &sCreateDbInstanceInput_maintenanceSchedule, &sCreateDbInstanceInput_tags, &sCreateDbInstanceInput_port, &sCreateDbInstanceInput_networkType, &sCreateDbInstanceInput_dbBackupConfigurations, &sCreateDbInstanceInput_kmsKeyId}, Hash: &hCreateDbInstanceInput}
-var mCreateDbInstanceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDbInstanceOutput_id, &sCreateDbInstanceOutput_name, &sCreateDbInstanceOutput_arn, &sCreateDbInstanceOutput_status, &sCreateDbInstanceOutput_endpoint, &sCreateDbInstanceOutput_port, &sCreateDbInstanceOutput_networkType, &sCreateDbInstanceOutput_dbInstanceType, &sCreateDbInstanceOutput_dbStorageType, &sCreateDbInstanceOutput_allocatedStorage, &sCreateDbInstanceOutput_deploymentType, &sCreateDbInstanceOutput_vpcSubnetIds, &sCreateDbInstanceOutput_publiclyAccessible, &sCreateDbInstanceOutput_vpcSecurityGroupIds, &sCreateDbInstanceOutput_dbParameterGroupIdentifier, &sCreateDbInstanceOutput_availabilityZone, &sCreateDbInstanceOutput_secondaryAvailabilityZone, &sCreateDbInstanceOutput_logDeliveryConfiguration, &sCreateDbInstanceOutput_influxAuthParametersSecretArn, &sCreateDbInstanceOutput_dbClusterId, &sCreateDbInstanceOutput_instanceMode, &sCreateDbInstanceOutput_instanceModes, &sCreateDbInstanceOutput_maintenanceSchedule, &sCreateDbInstanceOutput_lastMaintenanceTime, &sCreateDbInstanceOutput_nextMaintenanceTime, &sCreateDbInstanceOutput_dbBackupConfigurations, &sCreateDbInstanceOutput_kmsKeyId}, Hash: &hCreateDbInstanceOutput}
-var mCreateDbParameterGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDbParameterGroupInput_name, &sCreateDbParameterGroupInput_description, &sCreateDbParameterGroupInput_parameters, &sCreateDbParameterGroupInput_tags}}
-var mCreateDbParameterGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDbParameterGroupOutput_id, &sCreateDbParameterGroupOutput_name, &sCreateDbParameterGroupOutput_arn, &sCreateDbParameterGroupOutput_description, &sCreateDbParameterGroupOutput_parameters}}
-var mDeleteDbBackupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDbBackupInput_identifier}}
-var mDeleteDbBackupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDbBackupOutput_id, &sDeleteDbBackupOutput_name, &sDeleteDbBackupOutput_arn, &sDeleteDbBackupOutput_status, &sDeleteDbBackupOutput_createdAt, &sDeleteDbBackupOutput_expiresAfter, &sDeleteDbBackupOutput_dbResourceId, &sDeleteDbBackupOutput_type, &sDeleteDbBackupOutput_engineType, &sDeleteDbBackupOutput_deploymentType, &sDeleteDbBackupOutput_kmsKeyId, &sDeleteDbBackupOutput_clusterConfiguration, &sDeleteDbBackupOutput_deploymentConfiguration, &sDeleteDbBackupOutput_dbParameterGroupId, &sDeleteDbBackupOutput_dbInstanceType, &sDeleteDbBackupOutput_logDeliveryConfiguration, &sDeleteDbBackupOutput_failoverMode, &sDeleteDbBackupOutput_dbStorageType, &sDeleteDbBackupOutput_allocatedStorage, &sDeleteDbBackupOutput_vpcSubnetIds, &sDeleteDbBackupOutput_vpcSecurityGroupIds, &sDeleteDbBackupOutput_publiclyAccessible, &sDeleteDbBackupOutput_port, &sDeleteDbBackupOutput_networkType, &sDeleteDbBackupOutput_influxAuthParametersSecretArn, &sDeleteDbBackupOutput_maintenanceSchedule}, Hash: &hDeleteDbBackupOutput}
-var mDeleteDbClusterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDbClusterInput_dbClusterId, &sDeleteDbClusterInput_retainAutomatedBackups}}
-var mDeleteDbClusterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDbClusterOutput_dbClusterStatus}}
-var mDeleteDbInstanceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDbInstanceInput_identifier, &sDeleteDbInstanceInput_retainAutomatedBackups}}
-var mDeleteDbInstanceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDbInstanceOutput_id, &sDeleteDbInstanceOutput_name, &sDeleteDbInstanceOutput_arn, &sDeleteDbInstanceOutput_status, &sDeleteDbInstanceOutput_endpoint, &sDeleteDbInstanceOutput_port, &sDeleteDbInstanceOutput_networkType, &sDeleteDbInstanceOutput_dbInstanceType, &sDeleteDbInstanceOutput_dbStorageType, &sDeleteDbInstanceOutput_allocatedStorage, &sDeleteDbInstanceOutput_deploymentType, &sDeleteDbInstanceOutput_vpcSubnetIds, &sDeleteDbInstanceOutput_publiclyAccessible, &sDeleteDbInstanceOutput_vpcSecurityGroupIds, &sDeleteDbInstanceOutput_dbParameterGroupIdentifier, &sDeleteDbInstanceOutput_availabilityZone, &sDeleteDbInstanceOutput_secondaryAvailabilityZone, &sDeleteDbInstanceOutput_logDeliveryConfiguration, &sDeleteDbInstanceOutput_influxAuthParametersSecretArn, &sDeleteDbInstanceOutput_dbClusterId, &sDeleteDbInstanceOutput_instanceMode, &sDeleteDbInstanceOutput_instanceModes, &sDeleteDbInstanceOutput_maintenanceSchedule, &sDeleteDbInstanceOutput_lastMaintenanceTime, &sDeleteDbInstanceOutput_nextMaintenanceTime, &sDeleteDbInstanceOutput_dbBackupConfigurations, &sDeleteDbInstanceOutput_kmsKeyId}, Hash: &hDeleteDbInstanceOutput}
-var mGetDbBackupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDbBackupInput_identifier}}
-var mGetDbBackupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDbBackupOutput_id, &sGetDbBackupOutput_name, &sGetDbBackupOutput_arn, &sGetDbBackupOutput_status, &sGetDbBackupOutput_createdAt, &sGetDbBackupOutput_expiresAfter, &sGetDbBackupOutput_dbResourceId, &sGetDbBackupOutput_type, &sGetDbBackupOutput_engineType, &sGetDbBackupOutput_deploymentType, &sGetDbBackupOutput_kmsKeyId, &sGetDbBackupOutput_clusterConfiguration, &sGetDbBackupOutput_deploymentConfiguration, &sGetDbBackupOutput_dbParameterGroupId, &sGetDbBackupOutput_dbInstanceType, &sGetDbBackupOutput_logDeliveryConfiguration, &sGetDbBackupOutput_failoverMode, &sGetDbBackupOutput_dbStorageType, &sGetDbBackupOutput_allocatedStorage, &sGetDbBackupOutput_vpcSubnetIds, &sGetDbBackupOutput_vpcSecurityGroupIds, &sGetDbBackupOutput_publiclyAccessible, &sGetDbBackupOutput_port, &sGetDbBackupOutput_networkType, &sGetDbBackupOutput_influxAuthParametersSecretArn, &sGetDbBackupOutput_maintenanceSchedule}, Hash: &hGetDbBackupOutput}
-var mGetDbClusterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDbClusterInput_dbClusterId}}
-var mGetDbClusterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDbClusterOutput_id, &sGetDbClusterOutput_name, &sGetDbClusterOutput_arn, &sGetDbClusterOutput_status, &sGetDbClusterOutput_endpoint, &sGetDbClusterOutput_readerEndpoint, &sGetDbClusterOutput_port, &sGetDbClusterOutput_deploymentType, &sGetDbClusterOutput_dbInstanceType, &sGetDbClusterOutput_networkType, &sGetDbClusterOutput_dbStorageType, &sGetDbClusterOutput_allocatedStorage, &sGetDbClusterOutput_engineType, &sGetDbClusterOutput_publiclyAccessible, &sGetDbClusterOutput_dbParameterGroupIdentifier, &sGetDbClusterOutput_effectiveDbParameterGroupIdentifier, &sGetDbClusterOutput_logDeliveryConfiguration, &sGetDbClusterOutput_maintenanceSchedule, &sGetDbClusterOutput_lastMaintenanceTime, &sGetDbClusterOutput_nextMaintenanceTime, &sGetDbClusterOutput_influxAuthParametersSecretArn, &sGetDbClusterOutput_vpcSubnetIds, &sGetDbClusterOutput_vpcSecurityGroupIds, &sGetDbClusterOutput_failoverMode, &sGetDbClusterOutput_clusterConfiguration, &sGetDbClusterOutput_deploymentConfiguration, &sGetDbClusterOutput_dbBackupConfigurations, &sGetDbClusterOutput_kmsKeyId}, Hash: &hGetDbClusterOutput}
-var mGetDbInstanceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDbInstanceInput_identifier}}
-var mGetDbInstanceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDbInstanceOutput_id, &sGetDbInstanceOutput_name, &sGetDbInstanceOutput_arn, &sGetDbInstanceOutput_status, &sGetDbInstanceOutput_endpoint, &sGetDbInstanceOutput_port, &sGetDbInstanceOutput_networkType, &sGetDbInstanceOutput_dbInstanceType, &sGetDbInstanceOutput_dbStorageType, &sGetDbInstanceOutput_allocatedStorage, &sGetDbInstanceOutput_deploymentType, &sGetDbInstanceOutput_vpcSubnetIds, &sGetDbInstanceOutput_publiclyAccessible, &sGetDbInstanceOutput_vpcSecurityGroupIds, &sGetDbInstanceOutput_dbParameterGroupIdentifier, &sGetDbInstanceOutput_availabilityZone, &sGetDbInstanceOutput_secondaryAvailabilityZone, &sGetDbInstanceOutput_logDeliveryConfiguration, &sGetDbInstanceOutput_influxAuthParametersSecretArn, &sGetDbInstanceOutput_dbClusterId, &sGetDbInstanceOutput_instanceMode, &sGetDbInstanceOutput_instanceModes, &sGetDbInstanceOutput_maintenanceSchedule, &sGetDbInstanceOutput_lastMaintenanceTime, &sGetDbInstanceOutput_nextMaintenanceTime, &sGetDbInstanceOutput_dbBackupConfigurations, &sGetDbInstanceOutput_kmsKeyId}, Hash: &hGetDbInstanceOutput}
-var mGetDbParameterGroupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDbParameterGroupInput_identifier}}
-var mGetDbParameterGroupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDbParameterGroupOutput_id, &sGetDbParameterGroupOutput_name, &sGetDbParameterGroupOutput_arn, &sGetDbParameterGroupOutput_description, &sGetDbParameterGroupOutput_parameters}}
-var mListDbBackupsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDbBackupsInput_dbResourceId, &sListDbBackupsInput_nextToken, &sListDbBackupsInput_maxResults}}
-var mListDbBackupsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDbBackupsOutput_items, &sListDbBackupsOutput_nextToken}}
-var mListDbClustersInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDbClustersInput_nextToken, &sListDbClustersInput_maxResults}}
-var mListDbClustersOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDbClustersOutput_items, &sListDbClustersOutput_nextToken}}
-var mListDbInstancesForClusterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDbInstancesForClusterInput_dbClusterId, &sListDbInstancesForClusterInput_nextToken, &sListDbInstancesForClusterInput_maxResults}}
-var mListDbInstancesForClusterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDbInstancesForClusterOutput_items, &sListDbInstancesForClusterOutput_nextToken}}
-var mListDbInstancesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDbInstancesInput_nextToken, &sListDbInstancesInput_maxResults}}
-var mListDbInstancesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDbInstancesOutput_items, &sListDbInstancesOutput_nextToken}}
-var mListDbParameterGroupsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDbParameterGroupsInput_nextToken, &sListDbParameterGroupsInput_maxResults}}
-var mListDbParameterGroupsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDbParameterGroupsOutput_items, &sListDbParameterGroupsOutput_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mRebootDbClusterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRebootDbClusterInput_dbClusterId, &sRebootDbClusterInput_instanceIds}}
-var mRebootDbClusterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRebootDbClusterOutput_dbClusterStatus}}
-var mRebootDbInstanceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRebootDbInstanceInput_identifier}}
-var mRebootDbInstanceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRebootDbInstanceOutput_id, &sRebootDbInstanceOutput_name, &sRebootDbInstanceOutput_arn, &sRebootDbInstanceOutput_status, &sRebootDbInstanceOutput_endpoint, &sRebootDbInstanceOutput_port, &sRebootDbInstanceOutput_networkType, &sRebootDbInstanceOutput_dbInstanceType, &sRebootDbInstanceOutput_dbStorageType, &sRebootDbInstanceOutput_allocatedStorage, &sRebootDbInstanceOutput_deploymentType, &sRebootDbInstanceOutput_vpcSubnetIds, &sRebootDbInstanceOutput_publiclyAccessible, &sRebootDbInstanceOutput_vpcSecurityGroupIds, &sRebootDbInstanceOutput_dbParameterGroupIdentifier, &sRebootDbInstanceOutput_availabilityZone, &sRebootDbInstanceOutput_secondaryAvailabilityZone, &sRebootDbInstanceOutput_logDeliveryConfiguration, &sRebootDbInstanceOutput_influxAuthParametersSecretArn, &sRebootDbInstanceOutput_dbClusterId, &sRebootDbInstanceOutput_instanceMode, &sRebootDbInstanceOutput_instanceModes, &sRebootDbInstanceOutput_maintenanceSchedule, &sRebootDbInstanceOutput_lastMaintenanceTime, &sRebootDbInstanceOutput_nextMaintenanceTime, &sRebootDbInstanceOutput_dbBackupConfigurations, &sRebootDbInstanceOutput_kmsKeyId}, Hash: &hRebootDbInstanceOutput}
-var mRestoreFromDbBackupInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreFromDbBackupInput_name, &sRestoreFromDbBackupInput_dbBackupId, &sRestoreFromDbBackupInput_restoreToTime, &sRestoreFromDbBackupInput_restoreMode, &sRestoreFromDbBackupInput_vpcSubnetIds, &sRestoreFromDbBackupInput_vpcSecurityGroupIds, &sRestoreFromDbBackupInput_publiclyAccessible, &sRestoreFromDbBackupInput_logDeliveryConfiguration, &sRestoreFromDbBackupInput_maintenanceSchedule, &sRestoreFromDbBackupInput_tags, &sRestoreFromDbBackupInput_port, &sRestoreFromDbBackupInput_networkType, &sRestoreFromDbBackupInput_deploymentType, &sRestoreFromDbBackupInput_dbBackupConfigurations, &sRestoreFromDbBackupInput_kmsKeyId}, Hash: &hRestoreFromDbBackupInput}
-var mRestoreFromDbBackupOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreFromDbBackupOutput_restoredDbResourceId, &sRestoreFromDbBackupOutput_restoreStatus, &sRestoreFromDbBackupOutput_resourceType, &sRestoreFromDbBackupOutput_engineType, &sRestoreFromDbBackupOutput_deploymentType}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateDbClusterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDbClusterInput_dbClusterId, &sUpdateDbClusterInput_logDeliveryConfiguration, &sUpdateDbClusterInput_dbParameterGroupIdentifier, &sUpdateDbClusterInput_port, &sUpdateDbClusterInput_dbInstanceType, &sUpdateDbClusterInput_deploymentConfiguration, &sUpdateDbClusterInput_failoverMode, &sUpdateDbClusterInput_maintenanceSchedule, &sUpdateDbClusterInput_dbBackupConfigurations}, Hash: &hUpdateDbClusterInput}
-var mUpdateDbClusterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDbClusterOutput_dbClusterStatus}}
-var mUpdateDbInstanceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDbInstanceInput_identifier, &sUpdateDbInstanceInput_logDeliveryConfiguration, &sUpdateDbInstanceInput_dbParameterGroupIdentifier, &sUpdateDbInstanceInput_port, &sUpdateDbInstanceInput_dbInstanceType, &sUpdateDbInstanceInput_deploymentType, &sUpdateDbInstanceInput_dbStorageType, &sUpdateDbInstanceInput_allocatedStorage, &sUpdateDbInstanceInput_maintenanceSchedule, &sUpdateDbInstanceInput_dbBackupConfigurations}, Hash: &hUpdateDbInstanceInput}
-var mUpdateDbInstanceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDbInstanceOutput_id, &sUpdateDbInstanceOutput_name, &sUpdateDbInstanceOutput_arn, &sUpdateDbInstanceOutput_status, &sUpdateDbInstanceOutput_endpoint, &sUpdateDbInstanceOutput_port, &sUpdateDbInstanceOutput_networkType, &sUpdateDbInstanceOutput_dbInstanceType, &sUpdateDbInstanceOutput_dbStorageType, &sUpdateDbInstanceOutput_allocatedStorage, &sUpdateDbInstanceOutput_deploymentType, &sUpdateDbInstanceOutput_vpcSubnetIds, &sUpdateDbInstanceOutput_publiclyAccessible, &sUpdateDbInstanceOutput_vpcSecurityGroupIds, &sUpdateDbInstanceOutput_dbParameterGroupIdentifier, &sUpdateDbInstanceOutput_availabilityZone, &sUpdateDbInstanceOutput_secondaryAvailabilityZone, &sUpdateDbInstanceOutput_logDeliveryConfiguration, &sUpdateDbInstanceOutput_influxAuthParametersSecretArn, &sUpdateDbInstanceOutput_dbClusterId, &sUpdateDbInstanceOutput_instanceMode, &sUpdateDbInstanceOutput_instanceModes, &sUpdateDbInstanceOutput_maintenanceSchedule, &sUpdateDbInstanceOutput_lastMaintenanceTime, &sUpdateDbInstanceOutput_nextMaintenanceTime, &sUpdateDbInstanceOutput_dbBackupConfigurations, &sUpdateDbInstanceOutput_kmsKeyId}, Hash: &hUpdateDbInstanceOutput}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hClusterStatus = smithy.MemberHash{Seed: 1, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eVSEL,
+	e6xtD,
+	ek8PL,
+	e3kXp,
+	epoxa,
+	eWO5u,
+	ecHla,
+	eFaDw,
+	ehxIX,
+	egRFm,
+	eMbJV,
+	edcmv,
+	e4Eno,
+	eqMei,
+	ewjgc,
+	ewDMm,
+	eM9Sf,
+	eZise,
+	eU0E1,
+	eCSnu,
+	eTF9d,
+	edZFM,
+	egsCl,
+	e4Jh5,
+	ePk5h,
+	erhKV, eeVOu,
+	ewMQk,
+	ec9eP,
+	eWbNy,
+	etAaE, e9elm, eijgK, ef8av, ewd0p, eHMmX, ei0tw,
+	e2zT9,
+	eMGay,
+	eDplq, elyvx, eEvgG, ety4n,
+	eKBo7, e4vK3,
+	eJYuu, eImXu, eJb6Q, eev1Y, eNggX, ewyWw, ecTSX, euCz3, eNdOa, e1NeE, eBsgr, emd6e, elwsN, el6So,
+	erXRE, eXdI4, euFRI, erLQn,
+	eTIzh, eq0Kc, e4vsZ,
+	eLagr,
+	eqx9R, euvOh, elUMJ, eqc3w, egL1K,
+	eTH4o, eiHue,
+	eVXUb, eJIfj, eUFUk, e7XhE, eefd6, eYsUK,
+	eBADF, eVqxs,
+	eywBb,
+	eoEis,
+	eJpjD, epBPT, ewqLZ, eQyIf, e1pZl, eGZsW,
+	ermLF, eM2qD, eMGxN, eOFYW, euQ9I, ej1m7, eLyH4, eBVG4, exCCH, ekHtq, ecpBI, enssl,
+	eC2f2, ev8x8,
+	e0YWd, ea6IF, e5LgO, epm0Q, eB9xv, espue, e6V9P, ebkjf,
+	eY35j,
+	eqxro,
+	ebUVG, eG8B7, eNQxF, ew64W, ef5Y4, ek2x4, emhck, epXy7, edW35, ebnya, e4Ly5, enXCI, eDsYL, ecwKK,
+	eH1bn, evXid,
+	eFJCp, e93PC, e6c3Y, e5Ulg, eIQQ7, edOfq, egU6Z, eq3C5, esTUG, e0jps, e3mb8, edRTE, e0N1x, ebEPH,
+	ebjaM, eKZX7,
+	eFByh,
+	eQ3e6,
+	e48A9, eyPn4,
+	ennCA,
+	e6dUv, eX2HU, eY3x1, eoPHH, eHSBs, eQfy9, eZatw, e9jLc, ebPlL, eNV6v, eeAgv, eVrGy,
+	echl9, egGGw,
+	emeKo, eQbwj, e8Lle, eo8bE, eCNTE, e9OZ6, eIO92, eCdgi, eNE7Y, eBEnU,
+	eDxrE,
+	eClTt,
+	eAwhj,
+	esfDH, eM9D8, eLEJl, eLH5A, eDopb,
+	ecI57, e5HM5,
+	e4Ek4,
+	ethuB,
+	e1pPw, eScBL, eDZMv, evhr1,
+	e6RCV, eRPx8,
+	e1MY9, eIsts, ed915,
+	e1XJ7, e9IFB, edEzx,
+	eP7Rh, eBkhM, eIgPc, ecz5o, ePk9n, e19mG,
+	e52ON, eHzKp, ebpWf, e6XLo,
+	eZmue, eb2Qq, eRNF3,
+	ej4GD,
+	eVCca, e66Z8, egdVd, ewCXY, eJexy, eVbMw, e53jT, ecfzC, eaWOB, enWct, eBohc, exopd, eDSM2, evPNF, ecqBb, ecxZn, eEEPy, e3bTW, e3lr4, eUX1e, eGRlx, et3Ex, eBcrP, eJ7R1, e9XRO, ewuvT, e2jeS, eoAzb, eZg8k, ewpLx, eXeXH, eIFQI, e7I3c, eY8ra, eZocK,
+	et0kQ, eQahs, ehHwB, evAaq, egkEn, eM0cn, eESDo, eddlT, eKQ3q, e8ypj, eZC03, eixiX, emSad, ek0bE, eUssr, e6Oly, eMUaR, ezTK9, erJ3T, ez2JO, eVOWt, eIEAH, eSyT2, ep591, eVJQC, erqth, e2y3s, eLsc6, eznh6, eWvpR, eC7zt, eTFGf, eZFs5, eCpAb, elEoq, ej8g1, enprJ, er0b4, eYTDH, eB7MM, ekkMi, e9rz4,
+	ea26m, eVrsU,
+	eoAku, eW56p, er9Io, eSMo7, eTShK, eeINz, eAwk9, eR9Yo, e9Gf1, eb0b9, eHwR3, eE079, eyLov, etaX3, eMbAm, eWgM0, eYXVM, eLkW3, eNn2f, ekA82, eEpp4, eNXO7, ef2s6, ekuU3, eclnl, eba6I, eb0pq, erwlz, eF301, evREh, eFJvq, epcBx, e9vcB, eIAE8, eEBWb, eFhvx, e9z8J, e6JkY, eqQ0G, e3hN6, eYCKY, eHW0h, eRPxa, eO4N2, ecGXI, ejrWA, ezZ5E, eTGxD, enzwz, ecY4g, eDBkv, eN2Ar, ehOLK, e68pi, eeuoj, ehHN4, ebN4s, eH0qN, eLUdt,
+	esmwE, ekYWC, eKF05, eDy6E, elFqY, e1m2n, efaaD, eVhnS,
+	eka24, eZ7W1,
+	ew1MU, eFXmQ,
+	eKbe2,
+	eeRlf, er6lu,
+	ewocR, efsdU,
+	eEq02, eNeR2, ePEIy, epGBv,
+	eFmG4, ebKcO, e7PbI,
+	evF49,
+	eXYwW,
+	eK960, eZAI1, eOQsZ,
+	eEW8R,
+	e1HGu, eNvq4, ehHE4, eu1ci,
+	e9bYJ, e3nGq,
+	e4MKL,
+	ekmjC, eAiiI, ew5XJ, e4e26,
+	ek0cx,
+	eOjJE, eYTCE, eINs3,
+	ecEj2,
+	eG7Zg,
+	eJUSk, eZjEO, ecPON,
+	eZiUB, etjnU, ewVm8, eCmfl,
+	evunP, ezfzD, eZmpz, eG52Y,
+	e7i0o, ebZmC, e9mxC,
+	eyRe7, epRf6, ep0ZT,
+	eeAs1, eUkiI, e8DMY,
+	er05v, e7DIi,
+	eie14,
+	eMRnk, ebIWF, euXRc,
+	e0a0b, eqpX5,
+	ec8Ol, eux75, ecMQE, eMV68, eRW9T, e3GSM, e1GwS, efTdt, efgka, e581M, eeavC, eKi3J, eO3Ac, eThh0, eJBPl,
+	enU9A,
+	eZ7sN, eliN7,
+	eH8rv,
+	eOkKV, eJb8b, ezMF9,
+	eufU0, etC2k, eIhov, e3lzc,
+	eDHqJ,
+	eOfYK, eCVAt, epjkU,
+	eKUWJ, eY0BF, eaUct,
+	e5uzV,
+	eo4ap, e3oQA,
+	e6nWk,
+	e40yA, eAga7,
+	eWepn, ekWon, efxXU, eHTZo, ePfZ4,
+	eH6Vw, eMUkp, e1XeI, esEKq, eYnS0, eAzyx, e852O, eYOJX, ehfVw, eELmx, edfd9, ezxzo, enwof, eGQ4J, egEb7, eL6L2, ehjhe, e99o5, eNUra, eHsxb, euO0H, eitol, eifTe, eNQzn, etFGW, eNXVg, ergiZ,
+	eGSdi, eIyJF, eEPgt, ecyFg, edOxA, erIeo, e5Drf, exMXn, e1GDK, eTzIk, eyPhH, eiqgO, eWPYU, ef2zY, euGK8, eVWoM, eJNr7, eVnXs, eL2Te, eg716, evHSv, eeWQS, eI8dV,
+	e3zNH, eb9fo, e7Q0V,
+	esjf6, eLYSl, eEXFR, elEjX, eTdxA, eD4Dg, e9NPO, eyAy7, eVSYX, e4EsN, egDqd, eH2E9, eXP9S, e55JP, eaoPo, eSOSZ, eTnxO, ejQXt, et7Bb, ejpzv, e0aYA,
+	eCO2j, enyW3, eyCPZ, eK5of, el7xM, eNKyh, eZnKa, e65Es, eG3FI, eI8AN, e0gBY, eKJDS, eYpbF, ekrPl, evsEU, eb1Kc, eIsGq, eDjB7, ep6H7, eLWOb, e5mui, esBGm, eKUoK, eLV2d, etICM, eXPwZ, e8BpA, ecvaB,
+	eox81, e2kCI, eJANz, eAnCF, eoqIL,
+	eSXax, ecvMY, ejq6R, e0g3l, eBb5u, eU76D,
+	exsrb, eBpgv,
+	einwA, ed3Ak, eqrp2, esQgn, e0JsQ, etZSr, efPy4, eUsw5, eSzy8, eryrm, eoWAt, et96X, ena4T, eT2e8, e1tFt, eZfTm, eV9gU, eBUQZ, eSyZH, eQX9s, ed6tj, eGiO4, erLtj, esJIg, eW8le, egiao, eQHjZ,
+	edBiU, eRMU8, eTI0Q,
+	eWHHn, ehOtB,
+	eiEXT, erlKM, eVhQO,
+	e7aK4, eymPA, eQcnK, eedgc, eK48G, eid0e, eWpNI, e1AmY, ef4Vf, eQO4B, eM6op, evOsy, eDuBf, ezfN9, et1OP, eOXXN, eZmJG, eFvEP, ej2qU, eGWd0, e23aI, etHDj, eYGXN, eBLIW, e8EEm, e2I2r, e7Etc, eSSsA,
+	e4BFW, eDkny,
+	eLBh5, eSmDi, epS2b, ej2UG, eCcqR, epcOD, ekoKl, emTjp, er4Qd, etPAf, eCwgv, eGkMS, e3oYc, eojB0, evFv0, ejAqQ, e9G5K, ezQu3, eolrU, eRyWx, eU4NQ, ejCaM, etXYg, epqe3, e0sjT, ek7QO, eYfUL,
+	eTb68, emhy9,
+	eYknX, eeSx0, emfxR, eyA62, eqpEn, e1gXQ, ewOCm, e3ad7, eIBnH, eM9un, eNPNQ, ewppw, eUXLg, eFV8j, eaSbD, esLkD, eedkG, eBpws, eyeYT, ej5yf, emnLz, eAtq6, eIex1, eEFxe, e4mYh, eS8MO, eFuSo, e1ckN, eahZC,
+	eZw5e, eMLih,
+	eR4K9, eV2xv, eV7AE, ePmYR, ej5HT, e0Etz, elyUc, eVbCJ, eo8nH, e1ilI, ew68i, efItD, ejc72, eGd1p, enXRZ, e65wq, elgj4, eFfl0, eGixT, eBc7e, eO6Yh, efwue, eFIXr, eZBIL, e2nXH, e6Grf, eBcLk, eSlGh,
+	eFfHm, esKz3,
+	eYIKE, eiYeG, eKPd2, eWCWG, e1Fha, euoZf,
+	eXk2k, es7Kw, e1Aj2, elA1e,
+	eMgmG, eMVAH, eJGJ9,
+	eAWb9, eNZcg, eAwRa,
+	e691u, eY1WC, ewrKH,
+	eHyH4, eaRtI, eCtcZ, eEPAM,
+	eeZkK, ehKGT, ev3R5,
+	eQTMu, eG2Ww, egoLA,
+	eiNJO, eeOGE, e3BTo,
+	eL5JH, eHZin, e0S5r,
+	eQn2f, eR7tn, e01BL,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	edt6N, egzQT, enoB9,
+	eKpA2, eOfMB,
+	e8Efy, emUpm,
+	eTYfh, e4lpL, eJCKK, epIUs, ejyOQ, eQhSS, ejy7t, eGfl7, erN2z, eNvGe, eq0BK, eqU7r, eDxLT, eyL6E, eZkzP, ewoJH, eVib6, eh8UO, emPZi, eC9Wb, eON6c, emGIv, entr2, e1JYM, epiHT, e15ky, ezAxZ, ejOmA,
+	eGZ7r, ebs6o, eaV3m, e7GLm, eut3w, exGBk, eyrJI, eZvHi, em9Q4, eGpte, eyGhA, edV65, e8A1h, eXFbg, eGLwA, eH1N2,
+	eL9Wr, etHwl, ejjPb, ePinu, eZZZB, e8N9r,
+	eHpCO, eyYnI, eTwZT,
+	eHL0K, e0qZ7, e38Ee,
+	eved1, eZAsb, evlyi, e05Ws, eLzky, eBUv9, ev0SH, e8WFA, e1JSm, elMFp,
+	eqTQ7, ePORI,
+	ekHHD, e78MZ, ewHYl, eJSDM, eSFkY, eWo4X, emspf, ew2Ti, eByoW, ekDln, etsB9,
+	e9xL5, e68jS, eQVz1, eGiH1, emqFG, esVKF, ezefB, eWq1W, ee7hG, evrC7, eV3vK, eOQwG, eUXvJ, e0tko, eEXUW, eJz4N, es79M, ezNRo, e8VLK, euWft, e5x66, erWME, eHqE4, eN5qt, ehtJF, e5Vr8, eH0G4, ejntF smithy.SchemaExtensions
+
+var iVSEL = n("CreateDbBackup")
+var i6xtD = n("CreateDbCluster")
+var ik8PL = n("CreateDbInstance")
+var i3kXp = n("CreateDbParameterGroup")
+var ipoxa = n("DeleteDbBackup")
+var iWO5u = n("DeleteDbCluster")
+var icHla = n("DeleteDbInstance")
+var iFaDw = n("GetDbBackup")
+var ihxIX = n("GetDbCluster")
+var igRFm = n("GetDbInstance")
+var iMbJV = n("GetDbParameterGroup")
+var idcmv = n("ListDbBackups")
+var i4Eno = n("ListDbClusters")
+var iqMei = n("ListDbInstances")
+var iwjgc = n("ListDbInstancesForCluster")
+var iwDMm = n("ListDbParameterGroups")
+var iM9Sf = n("ListTagsForResource")
+var iZise = n("RebootDbCluster")
+var iU0E1 = n("RebootDbInstance")
+var iCSnu = n("RestoreFromDbBackup")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var igsCl = n("UpdateDbCluster")
+var i4Jh5 = n("UpdateDbInstance")
+var iPk5h = n("AmazonTimestreamInfluxDB")
+var irhKV = n("AccessDeniedException")
+var iwMQk = n("AllocatedStorage")
+var ic9eP = n("Arn")
+var iWbNy = n("AutomatedBackupRetentionDays")
+var itAaE = n("AutomatedDbBackupType")
+var i2zT9 = n("AwsCronSchedule")
+var iMGay = n("Bucket")
+var iDplq = n("ClusterConfiguration")
+var iKBo7 = n("ClusterDeploymentType")
+var iJYuu = n("ClusterStatus")
+var irXRE = n("ConflictException")
+var iTIzh = n("DataFusionRuntimeType")
+var iLagr = n("Date")
+var iqx9R = n("DbBackupConfiguration")
+var iTH4o = n("DbBackupConfigurationInputList")
+var iVXUb = n("DbBackupConfigurationOutput")
+var iBADF = n("DbBackupConfigurationOutputList")
+var iywBb = n("DbBackupId")
+var ioEis = n("DbBackupName")
+var iJpjD = n("DbBackupStatus")
+var irmLF = n("DbBackupSummary")
+var iC2f2 = n("DbBackupSummaryList")
+var i0YWd = n("DbBackupType")
+var iY35j = n("DbClusterId")
+var iqxro = n("DbClusterName")
+var ibUVG = n("DbClusterSummary")
+var iH1bn = n("DbClusterSummaryList")
+var iFJCp = n("DbInstanceForClusterSummary")
+var ibjaM = n("DbInstanceForClusterSummaryList")
+var iFByh = n("DbInstanceId")
+var iQ3e6 = n("DbInstanceIdentifier")
+var i48A9 = n("DbInstanceIdList")
+var innCA = n("DbInstanceName")
+var i6dUv = n("DbInstanceSummary")
+var ichl9 = n("DbInstanceSummaryList")
+var imeKo = n("DbInstanceType")
+var iDxrE = n("DbParameterGroupId")
+var iClTt = n("DbParameterGroupIdentifier")
+var iAwhj = n("DbParameterGroupName")
+var isfDH = n("DbParameterGroupSummary")
+var icI57 = n("DbParameterGroupSummaryList")
+var i4Ek4 = n("DbResourceId")
+var ithuB = n("DbResourceName")
+var i1pPw = n("DbStorageType")
+var i6RCV = n("DeploymentConfiguration")
+var i1MY9 = n("DeploymentType")
+var i1XJ7 = n("Duration")
+var iP7Rh = n("DurationType")
+var i52ON = n("EngineType")
+var iZmue = n("FailoverMode")
+var ij4GD = n("IanaTimezone")
+var iVCca = n("InfluxDBv2Parameters")
+var it0kQ = n("InfluxDBv3CoreParameters")
+var ia26m = n("InfluxDBv3EnterpriseDeploymentConfiguration")
+var ioAku = n("InfluxDBv3EnterpriseParameters")
+var ismwE = n("InstanceMode")
+var ika24 = n("InstanceModeList")
+var iw1MU = n("InternalServerException")
+var iKbe2 = n("KmsKeyId")
+var ieRlf = n("LogDeliveryConfiguration")
+var iwocR = n("LogFormats")
+var iEq02 = n("LogLevel")
+var iFmG4 = n("MaintenanceSchedule")
+var ivF49 = n("MaintenanceWindow")
+var iXYwW = n("MaxResults")
+var iK960 = n("NetworkType")
+var iEW8R = n("NextToken")
+var i1HGu = n("NodeGroup")
+var i9bYJ = n("NodeGroupList")
+var i4MKL = n("Organization")
+var ikmjC = n("Parameters")
+var ik0cx = n("Password")
+var iOjJE = n("PercentOrAbsoluteLong")
+var icEj2 = n("PluginRepositorySecretArn")
+var iG7Zg = n("Port")
+var iJUSk = n("RequestTagMap")
+var iZiUB = n("ResourceDeploymentType")
+var ivunP = n("ResourceNotFoundException")
+var i7i0o = n("ResourceType")
+var iyRe7 = n("ResponseTagMap")
+var ieAs1 = n("RestoreMode")
+var ir05v = n("RestoreStatus")
+var iie14 = n("RetentionDays")
+var iMRnk = n("S3Configuration")
+var i0a0b = n("ServiceQuotaExceededException")
+var ic8Ol = n("Status")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iufU0 = n("TracingType")
+var iDHqJ = n("Username")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var i5uzV = n("VpcSecurityGroupId")
+var io4ap = n("VpcSecurityGroupIdList")
+var i6nWk = n("VpcSubnetId")
+var i40yA = n("VpcSubnetIdList")
+var iWepn = n("CreateDbBackupInput")
+var iH6Vw = n("CreateDbBackupOutput")
+var iGSdi = n("CreateDbClusterInput")
+var i3zNH = n("CreateDbClusterOutput")
+var isjf6 = n("CreateDbInstanceInput")
+var iCO2j = n("CreateDbInstanceOutput")
+var iox81 = n("CreateDbParameterGroupInput")
+var iSXax = n("CreateDbParameterGroupOutput")
+var ixsrb = n("DeleteDbBackupInput")
+var iinwA = n("DeleteDbBackupOutput")
+var idBiU = n("DeleteDbClusterInput")
+var iWHHn = n("DeleteDbClusterOutput")
+var iiEXT = n("DeleteDbInstanceInput")
+var i7aK4 = n("DeleteDbInstanceOutput")
+var i4BFW = n("GetDbBackupInput")
+var iLBh5 = n("GetDbBackupOutput")
+var iTb68 = n("GetDbClusterInput")
+var iYknX = n("GetDbClusterOutput")
+var iZw5e = n("GetDbInstanceInput")
+var iR4K9 = n("GetDbInstanceOutput")
+var iFfHm = n("GetDbParameterGroupInput")
+var iYIKE = n("GetDbParameterGroupOutput")
+var iXk2k = n("ListDbBackupsInput")
+var iMgmG = n("ListDbBackupsOutput")
+var iAWb9 = n("ListDbClustersInput")
+var i691u = n("ListDbClustersOutput")
+var iHyH4 = n("ListDbInstancesForClusterInput")
+var ieZkK = n("ListDbInstancesForClusterOutput")
+var iQTMu = n("ListDbInstancesInput")
+var iiNJO = n("ListDbInstancesOutput")
+var iL5JH = n("ListDbParameterGroupsInput")
+var iQn2f = n("ListDbParameterGroupsOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var idt6N = n("RebootDbClusterInput")
+var iKpA2 = n("RebootDbClusterOutput")
+var i8Efy = n("RebootDbInstanceInput")
+var iTYfh = n("RebootDbInstanceOutput")
+var iGZ7r = n("RestoreFromDbBackupInput")
+var iL9Wr = n("RestoreFromDbBackupOutput")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var ived1 = n("UpdateDbClusterInput")
+var iqTQ7 = n("UpdateDbClusterOutput")
+var ikHHD = n("UpdateDbInstanceInput")
+var i9xL5 = n("UpdateDbInstanceOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pTimestamp = p("Timestamp")
+var pLong = p("Long")
+var pFloat = p("Float")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+
+var mrhKV = l(&seVOu)
+var mtAaE = l(&s9elm, &sijgK, &sf8av, &swd0p, &sHMmX, &si0tw)
+var mDplq = l(&slyvx, &sEvgG, &sty4n)
+var mKBo7 = l(&s4vK3)
+var mJYuu = lh(&hJYuu, &sImXu, &sJb6Q, &sev1Y, &sNggX, &swyWw, &scTSX, &suCz3, &sNdOa, &s1NeE, &sBsgr, &smd6e, &slwsN, &sl6So)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mTIzh = l(&sq0Kc, &s4vsZ)
+var mqx9R = l(&suvOh, &slUMJ, &sqc3w, &sgL1K)
+var mTH4o = l(&siHue)
+var mVXUb = l(&sJIfj, &sUFUk, &s7XhE, &sefd6, &sYsUK)
+var mBADF = l(&sVqxs)
+var mJpjD = l(&spBPT, &swqLZ, &sQyIf, &s1pZl, &sGZsW)
+var mrmLF = lh(&hrmLF, &sM2qD, &sMGxN, &sOFYW, &suQ9I, &sj1m7, &sLyH4, &sBVG4, &sxCCH, &skHtq, &scpBI, &snssl)
+var mC2f2 = l(&sv8x8)
+var m0YWd = l(&sa6IF, &s5LgO, &spm0Q, &sB9xv, &sspue, &s6V9P, &sbkjf)
+var mbUVG = lh(&hbUVG, &sG8B7, &sNQxF, &sw64W, &sf5Y4, &sk2x4, &smhck, &spXy7, &sdW35, &sbnya, &s4Ly5, &snXCI, &sDsYL, &scwKK)
+var mH1bn = l(&svXid)
+var mFJCp = lh(&hFJCp, &s93PC, &s6c3Y, &s5Ulg, &sIQQ7, &sdOfq, &sgU6Z, &sq3C5, &ssTUG, &s0jps, &s3mb8, &sdRTE, &s0N1x, &sbEPH)
+var mbjaM = l(&sKZX7)
+var m48A9 = l(&syPn4)
+var m6dUv = lh(&h6dUv, &sX2HU, &sY3x1, &soPHH, &sHSBs, &sQfy9, &sZatw, &s9jLc, &sbPlL, &sNV6v, &seAgv, &sVrGy)
+var mchl9 = l(&sgGGw)
+var mmeKo = lh(&hmeKo, &sQbwj, &s8Lle, &so8bE, &sCNTE, &s9OZ6, &sIO92, &sCdgi, &sNE7Y, &sBEnU)
+var msfDH = l(&sM9D8, &sLEJl, &sLH5A, &sDopb)
+var mcI57 = l(&s5HM5)
+var m1pPw = l(&sScBL, &sDZMv, &svhr1)
+var m6RCV = l(&sRPx8)
+var m1MY9 = l(&sIsts, &sd915)
+var m1XJ7 = l(&s9IFB, &sdEzx)
+var mP7Rh = l(&sBkhM, &sIgPc, &scz5o, &sPk9n, &s19mG)
+var m52ON = l(&sHzKp, &sbpWf, &s6XLo)
+var mZmue = l(&sb2Qq, &sRNF3)
+var mVCca = lh(&hVCca, &s66Z8, &sgdVd, &swCXY, &sJexy, &sVbMw, &s53jT, &scfzC, &saWOB, &snWct, &sBohc, &sxopd, &sDSM2, &svPNF, &scqBb, &scxZn, &sEEPy, &s3bTW, &s3lr4, &sUX1e, &sGRlx, &st3Ex, &sBcrP, &sJ7R1, &s9XRO, &swuvT, &s2jeS, &soAzb, &sZg8k, &swpLx, &sXeXH, &sIFQI, &s7I3c, &sY8ra, &sZocK)
+var mt0kQ = lh(&ht0kQ, &sQahs, &shHwB, &svAaq, &sgkEn, &sM0cn, &sESDo, &sddlT, &sKQ3q, &s8ypj, &sZC03, &sixiX, &smSad, &sk0bE, &sUssr, &s6Oly, &sMUaR, &szTK9, &srJ3T, &sz2JO, &sVOWt, &sIEAH, &sSyT2, &sp591, &sVJQC, &srqth, &s2y3s, &sLsc6, &sznh6, &sWvpR, &sC7zt, &sTFGf, &sZFs5, &sCpAb, &slEoq, &sj8g1, &snprJ, &sr0b4, &sYTDH, &sB7MM, &skkMi, &s9rz4)
+var ma26m = l(&sVrsU)
+var moAku = lh(&hoAku, &sW56p, &sr9Io, &sSMo7, &sTShK, &seINz, &sAwk9, &sR9Yo, &s9Gf1, &sb0b9, &sHwR3, &sE079, &syLov, &staX3, &sMbAm, &sWgM0, &sYXVM, &sLkW3, &sNn2f, &skA82, &sEpp4, &sNXO7, &sf2s6, &skuU3, &sclnl, &sba6I, &sb0pq, &srwlz, &sF301, &svREh, &sFJvq, &spcBx, &s9vcB, &sIAE8, &sEBWb, &sFhvx, &s9z8J, &s6JkY, &sqQ0G, &s3hN6, &sYCKY, &sHW0h, &sRPxa, &sO4N2, &scGXI, &sjrWA, &szZ5E, &sTGxD, &snzwz, &scY4g, &sDBkv, &sN2Ar, &shOLK, &s68pi, &seuoj, &shHN4, &sbN4s, &sH0qN, &sLUdt)
+var msmwE = l(&skYWC, &sKF05, &sDy6E, &slFqY, &s1m2n, &sfaaD, &sVhnS)
+var mka24 = l(&sZ7W1)
+var mw1MU = l(&sFXmQ)
+var meRlf = l(&sr6lu)
+var mwocR = l(&sfsdU)
+var mEq02 = l(&sNeR2, &sPEIy, &spGBv)
+var mFmG4 = l(&sbKcO, &s7PbI)
+var mK960 = l(&sZAI1, &sOQsZ)
+var m1HGu = l(&sNvq4, &shHE4, &su1ci)
+var m9bYJ = l(&s3nGq)
+var mkmjC = l(&sAiiI, &sw5XJ, &s4e26)
+var mOjJE = l(&sYTCE, &sINs3)
+var mJUSk = l(&sZjEO, &scPON)
+var mZiUB = l(&stjnU, &swVm8, &sCmfl)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var m7i0o = l(&sbZmC, &s9mxC)
+var myRe7 = l(&spRf6, &sp0ZT)
+var meAs1 = l(&sUkiI, &s8DMY)
+var mr05v = l(&s7DIi)
+var mMRnk = l(&sbIWF, &suXRc)
+var m0a0b = l(&sqpX5)
+var mc8Ol = lh(&hc8Ol, &sux75, &scMQE, &sMV68, &sRW9T, &s3GSM, &s1GwS, &sfTdt, &sfgka, &s581M, &seavC, &sKi3J, &sO3Ac, &sThh0, &sJBPl)
+var mZ7sN = l(&sliN7)
+var mOkKV = l(&sJb8b, &szMF9)
+var mufU0 = l(&stC2k, &sIhov, &s3lzc)
+var mOfYK = l(&sCVAt, &spjkU)
+var mKUWJ = l(&sY0BF, &saUct)
+var mo4ap = l(&s3oQA)
+var m40yA = l(&sAga7)
+var mWepn = l(&skWon, &sfxXU, &sHTZo, &sPfZ4)
+var mH6Vw = lh(&hH6Vw, &sMUkp, &s1XeI, &ssEKq, &sYnS0, &sAzyx, &s852O, &sYOJX, &shfVw, &sELmx, &sdfd9, &szxzo, &snwof, &sGQ4J, &sgEb7, &sL6L2, &shjhe, &s99o5, &sNUra, &sHsxb, &suO0H, &sitol, &sifTe, &sNQzn, &stFGW, &sNXVg, &srgiZ)
+var mGSdi = lh(&hGSdi, &sIyJF, &sEPgt, &scyFg, &sdOxA, &srIeo, &s5Drf, &sxMXn, &s1GDK, &sTzIk, &syPhH, &siqgO, &sWPYU, &sf2zY, &suGK8, &sVWoM, &sJNr7, &sVnXs, &sL2Te, &sg716, &svHSv, &seWQS, &sI8dV)
+var m3zNH = l(&sb9fo, &s7Q0V)
+var msjf6 = lh(&hsjf6, &sLYSl, &sEXFR, &slEjX, &sTdxA, &sD4Dg, &s9NPO, &syAy7, &sVSYX, &s4EsN, &sgDqd, &sH2E9, &sXP9S, &s55JP, &saoPo, &sSOSZ, &sTnxO, &sjQXt, &st7Bb, &sjpzv, &s0aYA)
+var mCO2j = lh(&hCO2j, &snyW3, &syCPZ, &sK5of, &sl7xM, &sNKyh, &sZnKa, &s65Es, &sG3FI, &sI8AN, &s0gBY, &sKJDS, &sYpbF, &skrPl, &svsEU, &sb1Kc, &sIsGq, &sDjB7, &sp6H7, &sLWOb, &s5mui, &ssBGm, &sKUoK, &sLV2d, &stICM, &sXPwZ, &s8BpA, &scvaB)
+var mox81 = l(&s2kCI, &sJANz, &sAnCF, &soqIL)
+var mSXax = l(&scvMY, &sjq6R, &s0g3l, &sBb5u, &sU76D)
+var mxsrb = l(&sBpgv)
+var minwA = lh(&hinwA, &sd3Ak, &sqrp2, &ssQgn, &s0JsQ, &stZSr, &sfPy4, &sUsw5, &sSzy8, &sryrm, &soWAt, &st96X, &sna4T, &sT2e8, &s1tFt, &sZfTm, &sV9gU, &sBUQZ, &sSyZH, &sQX9s, &sd6tj, &sGiO4, &srLtj, &ssJIg, &sW8le, &sgiao, &sQHjZ)
+var mdBiU = l(&sRMU8, &sTI0Q)
+var mWHHn = l(&shOtB)
+var miEXT = l(&srlKM, &sVhQO)
+var m7aK4 = lh(&h7aK4, &symPA, &sQcnK, &sedgc, &sK48G, &sid0e, &sWpNI, &s1AmY, &sf4Vf, &sQO4B, &sM6op, &svOsy, &sDuBf, &szfN9, &st1OP, &sOXXN, &sZmJG, &sFvEP, &sj2qU, &sGWd0, &s23aI, &stHDj, &sYGXN, &sBLIW, &s8EEm, &s2I2r, &s7Etc, &sSSsA)
+var m4BFW = l(&sDkny)
+var mLBh5 = lh(&hLBh5, &sSmDi, &spS2b, &sj2UG, &sCcqR, &spcOD, &skoKl, &smTjp, &sr4Qd, &stPAf, &sCwgv, &sGkMS, &s3oYc, &sojB0, &svFv0, &sjAqQ, &s9G5K, &szQu3, &solrU, &sRyWx, &sU4NQ, &sjCaM, &stXYg, &spqe3, &s0sjT, &sk7QO, &sYfUL)
+var mTb68 = l(&smhy9)
+var mYknX = lh(&hYknX, &seSx0, &smfxR, &syA62, &sqpEn, &s1gXQ, &swOCm, &s3ad7, &sIBnH, &sM9un, &sNPNQ, &swppw, &sUXLg, &sFV8j, &saSbD, &ssLkD, &sedkG, &sBpws, &syeYT, &sj5yf, &smnLz, &sAtq6, &sIex1, &sEFxe, &s4mYh, &sS8MO, &sFuSo, &s1ckN, &sahZC)
+var mZw5e = l(&sMLih)
+var mR4K9 = lh(&hR4K9, &sV2xv, &sV7AE, &sPmYR, &sj5HT, &s0Etz, &slyUc, &sVbCJ, &so8nH, &s1ilI, &sw68i, &sfItD, &sjc72, &sGd1p, &snXRZ, &s65wq, &slgj4, &sFfl0, &sGixT, &sBc7e, &sO6Yh, &sfwue, &sFIXr, &sZBIL, &s2nXH, &s6Grf, &sBcLk, &sSlGh)
+var mFfHm = l(&ssKz3)
+var mYIKE = l(&siYeG, &sKPd2, &sWCWG, &s1Fha, &suoZf)
+var mXk2k = l(&ss7Kw, &s1Aj2, &slA1e)
+var mMgmG = l(&sMVAH, &sJGJ9)
+var mAWb9 = l(&sNZcg, &sAwRa)
+var m691u = l(&sY1WC, &swrKH)
+var mHyH4 = l(&saRtI, &sCtcZ, &sEPAM)
+var meZkK = l(&shKGT, &sv3R5)
+var mQTMu = l(&sG2Ww, &sgoLA)
+var miNJO = l(&seOGE, &s3BTo)
+var mL5JH = l(&sHZin, &s0S5r)
+var mQn2f = l(&sR7tn, &s01BL)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mdt6N = l(&sgzQT, &snoB9)
+var mKpA2 = l(&sOfMB)
+var m8Efy = l(&smUpm)
+var mTYfh = lh(&hTYfh, &s4lpL, &sJCKK, &spIUs, &sjyOQ, &sQhSS, &sjy7t, &sGfl7, &srN2z, &sNvGe, &sq0BK, &sqU7r, &sDxLT, &syL6E, &sZkzP, &swoJH, &sVib6, &sh8UO, &smPZi, &sC9Wb, &sON6c, &smGIv, &sntr2, &s1JYM, &spiHT, &s15ky, &szAxZ, &sjOmA)
+var mGZ7r = lh(&hGZ7r, &sbs6o, &saV3m, &s7GLm, &sut3w, &sxGBk, &syrJI, &sZvHi, &sm9Q4, &sGpte, &syGhA, &sdV65, &s8A1h, &sXFbg, &sGLwA, &sH1N2)
+var mL9Wr = l(&stHwl, &sjjPb, &sPinu, &sZZZB, &s8N9r)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mved1 = lh(&hved1, &sZAsb, &svlyi, &s05Ws, &sLzky, &sBUv9, &sv0SH, &s8WFA, &s1JSm, &slMFp)
+var mqTQ7 = l(&sPORI)
+var mkHHD = lh(&hkHHD, &s78MZ, &swHYl, &sJSDM, &sSFkY, &sWo4X, &smspf, &sw2Ti, &sByoW, &skDln, &stsB9)
+var m9xL5 = lh(&h9xL5, &s68jS, &sQVz1, &sGiH1, &smqFG, &ssVKF, &szefB, &sWq1W, &se7hG, &svrC7, &sV3vK, &sOQwG, &sUXvJ, &s0tko, &sEXUW, &sJz4N, &ss79M, &szNRo, &s8VLK, &suWft, &s5x66, &srWME, &sHqE4, &sN5qt, &shtJF, &s5Vr8, &sH0G4, &sjntF)
+
+var hJYuu = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	12, 0, 3, 0, 5, 0, 0, 0, 0, 8, 0, 0, 0, 0, 6, 7, 4, 0, 0, 0, 0, 13, 11, 2,
 	0, 0, 0, 1, 10, 0, 9, 0,
 }}
-var hDbBackupSummary = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hrmLF = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 0, 0, 1, 0, 11, 0, 0, 2, 0, 0, 0, 3, 0, 6, 5, 0, 0, 0, 0, 0, 9,
 	0, 7, 10, 0, 0, 8, 4, 0,
 }}
-var hDbClusterSummary = smithy.MemberHash{Seed: 101, Slots: []uint16{
+var hbUVG = smithy.MemberHash{Seed: 101, Slots: []uint16{
 	4, 0, 0, 0, 7, 13, 0, 0, 0, 0, 1, 2, 12, 0, 0, 9, 0, 8, 0, 0, 0, 3, 0, 0,
 	0, 0, 5, 6, 10, 0, 11, 0,
 }}
-var hDbInstanceForClusterSummary = smithy.MemberHash{Seed: 24, Slots: []uint16{
+var hFJCp = smithy.MemberHash{Seed: 24, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 3, 7, 0, 0, 2, 10, 0, 0, 0, 12, 0, 0, 4, 0, 0, 0,
 	0, 11, 13, 1, 6, 5, 9, 8,
 }}
-var hDbInstanceSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h6dUv = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 1, 0, 0, 0, 0, 2, 0, 0, 0, 10, 0, 0, 0, 0, 11, 5, 6, 0, 0, 8, 9, 4, 0,
 	0, 0, 0, 7, 0, 0, 0, 0,
 }}
-var hDbInstanceType = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hmeKo = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 4, 0, 0, 3, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 1, 0, 0,
 	2, 0, 0, 6, 0, 9, 5, 0,
 }}
-var hInfluxDBv2Parameters = smithy.MemberHash{Seed: 221, Slots: []uint16{
+var hVCca = smithy.MemberHash{Seed: 221, Slots: []uint16{
 	0, 33, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0,
 	0, 11, 0, 30, 0, 0, 0, 18, 20, 29, 0, 26, 0, 32, 0, 0, 0, 0, 14, 13, 0, 0, 0, 0,
 	27, 0, 0, 0, 6, 0, 0, 0, 0, 0, 31, 0, 22, 0, 0, 25, 0, 0, 0, 19, 0, 5, 0, 0,
@@ -1242,7 +545,7 @@ var hInfluxDBv2Parameters = smithy.MemberHash{Seed: 221, Slots: []uint16{
 	0, 0, 1, 0, 16, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 17, 0, 0, 28, 0, 12, 0,
 }}
-var hInfluxDBv3CoreParameters = smithy.MemberHash{Seed: 792, Slots: []uint16{
+var ht0kQ = smithy.MemberHash{Seed: 792, Slots: []uint16{
 	2, 14, 35, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 36, 0, 3, 16, 0,
 	0, 0, 0, 0, 0, 17, 0, 0, 13, 0, 0, 0, 0, 0, 23, 0, 30, 0, 20, 0, 0, 22, 28, 0,
 	0, 0, 26, 41, 5, 27, 0, 0, 15, 0, 25, 0, 0, 39, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0,
@@ -1250,7 +553,7 @@ var hInfluxDBv3CoreParameters = smithy.MemberHash{Seed: 792, Slots: []uint16{
 	19, 0, 0, 10, 0, 0, 40, 0, 34, 0, 11, 38, 0, 0, 0, 0, 0, 24, 0, 0, 8, 12, 37, 0,
 	0, 0, 0, 0, 0, 31, 0, 0,
 }}
-var hInfluxDBv3EnterpriseParameters = smithy.MemberHash{Seed: 641, Slots: []uint16{
+var hoAku = smithy.MemberHash{Seed: 641, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34, 0, 3, 0, 52, 19, 0, 40, 47, 0, 0, 0, 0, 20,
 	0, 0, 0, 32, 0, 0, 17, 0, 0, 0, 5, 0, 23, 0, 0, 39, 0, 0, 0, 0, 0, 0, 0, 0,
 	58, 0, 0, 0, 31, 50, 0, 0, 0, 0, 0, 0, 42, 0, 0, 0, 0, 18, 0, 53, 0, 0, 0, 0,
@@ -1263,2038 +566,2038 @@ var hInfluxDBv3EnterpriseParameters = smithy.MemberHash{Seed: 641, Slots: []uint
 	0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 12, 35, 0, 0, 0, 0, 0, 0, 14, 28, 0,
 	37, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0,
 }}
-var hStatus = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hc8Ol = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 11, 0, 0, 9, 0, 5, 0, 0, 0, 0, 7, 0, 0, 8, 0, 3, 0, 2, 0, 0, 4, 6, 0,
 	12, 10, 0, 13, 1, 0, 0, 14,
 }}
-var hCreateDbBackupOutput = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hH6Vw = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 11, 0, 0, 0, 0, 21, 0, 0, 6, 0, 24, 0, 14, 3, 0, 17, 0, 0, 9, 0, 0, 2, 5,
 	10, 0, 22, 0, 8, 19, 0, 0, 0, 25, 0, 13, 0, 0, 0, 12, 0, 26, 0, 0, 0, 0, 0, 16,
 	0, 23, 0, 18, 0, 4, 0, 0, 15, 0, 20, 7, 0, 1, 0, 0,
 }}
-var hCreateDbClusterInput = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hGSdi = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	7, 21, 0, 0, 4, 0, 14, 0, 0, 0, 0, 11, 5, 0, 0, 0, 17, 0, 0, 0, 3, 0, 1, 0,
 	15, 2, 12, 0, 0, 10, 22, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 19, 0, 0, 0, 0, 0, 18,
 	0, 6, 0, 9, 0, 0, 0, 0, 8, 0, 13, 0, 0, 0, 20, 0,
 }}
-var hCreateDbInstanceInput = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hsjf6 = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	12, 20, 0, 0, 4, 0, 8, 0, 0, 0, 0, 18, 5, 0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 0,
 	13, 2, 9, 0, 0, 11, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 14,
 	0, 17, 0, 10, 0, 0, 0, 0, 6, 0, 7, 0, 0, 0, 19, 0,
 }}
-var hCreateDbInstanceOutput = smithy.MemberHash{Seed: 1435, Slots: []uint16{
+var hCO2j = smithy.MemberHash{Seed: 1435, Slots: []uint16{
 	0, 12, 20, 17, 0, 16, 0, 14, 25, 11, 0, 9, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 26,
 	0, 0, 21, 18, 0, 27, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 7, 0, 15,
 	19, 10, 13, 0, 0, 0, 5, 0, 3, 22, 0, 0, 8, 24, 2, 0,
 }}
-var hDeleteDbBackupOutput = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hinwA = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 11, 0, 0, 0, 0, 21, 0, 0, 6, 0, 24, 0, 14, 3, 0, 17, 0, 0, 9, 0, 0, 2, 5,
 	10, 0, 22, 0, 8, 19, 0, 0, 0, 25, 0, 13, 0, 0, 0, 12, 0, 26, 0, 0, 0, 0, 0, 16,
 	0, 23, 0, 18, 0, 4, 0, 0, 15, 0, 20, 7, 0, 1, 0, 0,
 }}
-var hDeleteDbInstanceOutput = smithy.MemberHash{Seed: 1435, Slots: []uint16{
+var h7aK4 = smithy.MemberHash{Seed: 1435, Slots: []uint16{
 	0, 12, 20, 17, 0, 16, 0, 14, 25, 11, 0, 9, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 26,
 	0, 0, 21, 18, 0, 27, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 7, 0, 15,
 	19, 10, 13, 0, 0, 0, 5, 0, 3, 22, 0, 0, 8, 24, 2, 0,
 }}
-var hGetDbBackupOutput = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hLBh5 = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 11, 0, 0, 0, 0, 21, 0, 0, 6, 0, 24, 0, 14, 3, 0, 17, 0, 0, 9, 0, 0, 2, 5,
 	10, 0, 22, 0, 8, 19, 0, 0, 0, 25, 0, 13, 0, 0, 0, 12, 0, 26, 0, 0, 0, 0, 0, 16,
 	0, 23, 0, 18, 0, 4, 0, 0, 15, 0, 20, 7, 0, 1, 0, 0,
 }}
-var hGetDbClusterOutput = smithy.MemberHash{Seed: 1875, Slots: []uint16{
+var hYknX = smithy.MemberHash{Seed: 1875, Slots: []uint16{
 	12, 27, 0, 0, 6, 11, 0, 0, 0, 16, 13, 4, 0, 0, 0, 0, 0, 5, 0, 15, 0, 2, 3, 9,
 	26, 22, 0, 0, 0, 0, 0, 1, 0, 17, 0, 0, 0, 0, 21, 0, 0, 25, 14, 0, 18, 10, 0, 0,
 	0, 28, 20, 7, 19, 0, 0, 0, 23, 0, 0, 0, 24, 8, 0, 0,
 }}
-var hGetDbInstanceOutput = smithy.MemberHash{Seed: 1435, Slots: []uint16{
+var hR4K9 = smithy.MemberHash{Seed: 1435, Slots: []uint16{
 	0, 12, 20, 17, 0, 16, 0, 14, 25, 11, 0, 9, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 26,
 	0, 0, 21, 18, 0, 27, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 7, 0, 15,
 	19, 10, 13, 0, 0, 0, 5, 0, 3, 22, 0, 0, 8, 24, 2, 0,
 }}
-var hRebootDbInstanceOutput = smithy.MemberHash{Seed: 1435, Slots: []uint16{
+var hTYfh = smithy.MemberHash{Seed: 1435, Slots: []uint16{
 	0, 12, 20, 17, 0, 16, 0, 14, 25, 11, 0, 9, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 26,
 	0, 0, 21, 18, 0, 27, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 7, 0, 15,
 	19, 10, 13, 0, 0, 0, 5, 0, 3, 22, 0, 0, 8, 24, 2, 0,
 }}
-var hRestoreFromDbBackupInput = smithy.MemberHash{Seed: 54, Slots: []uint16{
+var hGZ7r = smithy.MemberHash{Seed: 54, Slots: []uint16{
 	8, 0, 9, 0, 0, 0, 0, 3, 5, 7, 10, 0, 1, 0, 6, 0, 11, 0, 0, 0, 0, 0, 14, 13,
 	12, 0, 0, 4, 0, 2, 0, 15,
 }}
-var hUpdateDbClusterInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hved1 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 5, 1, 0, 0, 0, 0, 0, 7, 0, 0, 0, 6, 0, 9, 4, 0, 0, 0, 2, 0, 0, 0,
 	8, 0, 0, 0, 3, 0, 0, 0,
 }}
-var hUpdateDbInstanceInput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hkHHD = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	6, 10, 0, 0, 0, 0, 0, 4, 8, 0, 7, 2, 0, 0, 0, 0, 3, 0, 5, 0, 0, 0, 0, 0,
 	0, 0, 1, 0, 0, 0, 9, 0,
 }}
-var hUpdateDbInstanceOutput = smithy.MemberHash{Seed: 1435, Slots: []uint16{
+var h9xL5 = smithy.MemberHash{Seed: 1435, Slots: []uint16{
 	0, 12, 20, 17, 0, 16, 0, 14, 25, 11, 0, 9, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 26,
 	0, 0, 21, 18, 0, 27, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 7, 0, 15,
 	19, 10, 13, 0, 0, 0, 5, 0, 3, 22, 0, 0, 8, 24, 2, 0,
 }}
 
-var sCreateDbBackup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDbBackup, Type: smithy.ShapeTypeOperation, Ext: &eCreateDbBackup})
-var sCreateDbCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDbCluster, Type: smithy.ShapeTypeOperation, Ext: &eCreateDbCluster})
-var sCreateDbInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDbInstance, Type: smithy.ShapeTypeOperation, Ext: &eCreateDbInstance})
-var sCreateDbParameterGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDbParameterGroup, Type: smithy.ShapeTypeOperation, Ext: &eCreateDbParameterGroup})
-var sDeleteDbBackup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDbBackup, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDbBackup})
-var sDeleteDbCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDbCluster, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDbCluster})
-var sDeleteDbInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDbInstance, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDbInstance})
-var sGetDbBackup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDbBackup, Type: smithy.ShapeTypeOperation, Ext: &eGetDbBackup})
-var sGetDbCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDbCluster, Type: smithy.ShapeTypeOperation, Ext: &eGetDbCluster})
-var sGetDbInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDbInstance, Type: smithy.ShapeTypeOperation, Ext: &eGetDbInstance})
-var sGetDbParameterGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDbParameterGroup, Type: smithy.ShapeTypeOperation, Ext: &eGetDbParameterGroup})
-var sListDbBackups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbBackups, Type: smithy.ShapeTypeOperation, Ext: &eListDbBackups})
-var sListDbClusters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbClusters, Type: smithy.ShapeTypeOperation, Ext: &eListDbClusters})
-var sListDbInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbInstances, Type: smithy.ShapeTypeOperation, Ext: &eListDbInstances})
-var sListDbInstancesForCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbInstancesForCluster, Type: smithy.ShapeTypeOperation, Ext: &eListDbInstancesForCluster})
-var sListDbParameterGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbParameterGroups, Type: smithy.ShapeTypeOperation, Ext: &eListDbParameterGroups})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRebootDbCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRebootDbCluster, Type: smithy.ShapeTypeOperation, Ext: &eRebootDbCluster})
-var sRebootDbInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRebootDbInstance, Type: smithy.ShapeTypeOperation, Ext: &eRebootDbInstance})
-var sRestoreFromDbBackup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreFromDbBackup, Type: smithy.ShapeTypeOperation, Ext: &eRestoreFromDbBackup})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateDbCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDbCluster, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDbCluster})
-var sUpdateDbInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDbInstance, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDbInstance})
-var s_AmazonTimestreamInfluxDB = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonTimestreamInfluxDB, Type: smithy.ShapeTypeService, Ext: &e_AmazonTimestreamInfluxDB})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AllocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &e_AllocatedStorage})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AutomatedBackupRetentionDays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutomatedBackupRetentionDays, Type: smithy.ShapeTypeInteger, Ext: &e_AutomatedBackupRetentionDays})
-var sAutomatedDbBackupType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutomatedDbBackupType, Members: &mAutomatedDbBackupType, Type: smithy.ShapeTypeEnum, Ext: &eAutomatedDbBackupType})
-var sAutomatedDbBackupType_HOURLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOURLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedDbBackupType_HOURLY})
-var sAutomatedDbBackupType_DAILY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedDbBackupType_DAILY})
-var sAutomatedDbBackupType_WEEKLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEEKLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedDbBackupType_WEEKLY})
-var sAutomatedDbBackupType_MONTHLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedDbBackupType_MONTHLY})
-var sAutomatedDbBackupType_CUSTOM_SCHEDULE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM_SCHEDULE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedDbBackupType_CUSTOM_SCHEDULE})
-var sAutomatedDbBackupType_CONTINUOUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTINUOUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomatedDbBackupType_CONTINUOUS})
-var s_AwsCronSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsCronSchedule, Type: smithy.ShapeTypeString, Ext: &e_AwsCronSchedule})
-var s_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Bucket, Type: smithy.ShapeTypeString, Ext: &e_Bucket})
-var sClusterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterConfiguration, Members: &mClusterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eClusterConfiguration})
-var sClusterConfiguration_ingestQueryInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestQueryInstances", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eClusterConfiguration_ingestQueryInstances})
-var sClusterConfiguration_queryOnlyInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryOnlyInstances", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eClusterConfiguration_queryOnlyInstances})
-var sClusterConfiguration_dedicatedCompactor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dedicatedCompactor", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eClusterConfiguration_dedicatedCompactor})
-var sClusterDeploymentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterDeploymentType, Members: &mClusterDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eClusterDeploymentType})
-var sClusterDeploymentType_MULTI_NODE_READ_REPLICAS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTI_NODE_READ_REPLICAS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterDeploymentType_MULTI_NODE_READ_REPLICAS})
-var sClusterStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterStatus, Members: &mClusterStatus, Type: smithy.ShapeTypeEnum, Ext: &eClusterStatus})
-var sClusterStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_CREATING})
-var sClusterStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_UPDATING})
-var sClusterStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_DELETING})
-var sClusterStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_AVAILABLE})
-var sClusterStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_FAILED})
-var sClusterStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_DELETED})
-var sClusterStatus_MAINTENANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAINTENANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_MAINTENANCE})
-var sClusterStatus_UPDATING_INSTANCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING_INSTANCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_UPDATING_INSTANCE_TYPE})
-var sClusterStatus_REBOOTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REBOOTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_REBOOTING})
-var sClusterStatus_REBOOT_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REBOOT_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_REBOOT_FAILED})
-var sClusterStatus_PARTIALLY_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTIALLY_AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_PARTIALLY_AVAILABLE})
-var sClusterStatus_RESTORING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESTORING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_RESTORING})
-var sClusterStatus_RESTORE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESTORE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_RESTORE_FAILED})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sDataFusionRuntimeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataFusionRuntimeType, Members: &mDataFusionRuntimeType, Type: smithy.ShapeTypeEnum, Ext: &eDataFusionRuntimeType})
-var sDataFusionRuntimeType_MULTI_THREAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTI_THREAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataFusionRuntimeType_MULTI_THREAD})
-var sDataFusionRuntimeType_MULTI_THREAD_ALT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTI_THREAD_ALT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataFusionRuntimeType_MULTI_THREAD_ALT})
-var s_Date = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Date, Type: smithy.ShapeTypeString, Ext: &e_Date})
-var sDbBackupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDbBackupConfiguration, Members: &mDbBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupConfiguration})
-var sDbBackupConfiguration_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iAutomatedDbBackupType, Members: &mAutomatedDbBackupType, Type: smithy.ShapeTypeEnum, Ext: &eDbBackupConfiguration_type})
-var sDbBackupConfiguration_retentionDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retentionDays", ID: &i_AutomatedBackupRetentionDays, Type: smithy.ShapeTypeInteger, Ext: &eDbBackupConfiguration_retentionDays})
-var sDbBackupConfiguration_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDbBackupConfiguration_enabled})
-var sDbBackupConfiguration_customSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customSchedule", ID: &i_AwsCronSchedule, Type: smithy.ShapeTypeString, Ext: &eDbBackupConfiguration_customSchedule})
-var s_DbBackupConfigurationInputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbBackupConfigurationInputList, Members: &m_DbBackupConfigurationInputList, Type: smithy.ShapeTypeList, Ext: &e_DbBackupConfigurationInputList})
-var s_DbBackupConfigurationInputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDbBackupConfiguration, Members: &mDbBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_DbBackupConfigurationInputList_member})
-var sDbBackupConfigurationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDbBackupConfigurationOutput, Members: &mDbBackupConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupConfigurationOutput})
-var sDbBackupConfigurationOutput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iAutomatedDbBackupType, Members: &mAutomatedDbBackupType, Type: smithy.ShapeTypeEnum, Ext: &eDbBackupConfigurationOutput_type})
-var sDbBackupConfigurationOutput_retentionDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retentionDays", ID: &i_AutomatedBackupRetentionDays, Type: smithy.ShapeTypeInteger, Ext: &eDbBackupConfigurationOutput_retentionDays})
-var sDbBackupConfigurationOutput_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDbBackupConfigurationOutput_enabled})
-var sDbBackupConfigurationOutput_customSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customSchedule", ID: &i_AwsCronSchedule, Type: smithy.ShapeTypeString, Ext: &eDbBackupConfigurationOutput_customSchedule})
-var sDbBackupConfigurationOutput_nextAutomatedBackupTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextAutomatedBackupTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eDbBackupConfigurationOutput_nextAutomatedBackupTime})
-var s_DbBackupConfigurationOutputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbBackupConfigurationOutputList, Members: &m_DbBackupConfigurationOutputList, Type: smithy.ShapeTypeList, Ext: &e_DbBackupConfigurationOutputList})
-var s_DbBackupConfigurationOutputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDbBackupConfigurationOutput, Members: &mDbBackupConfigurationOutput, Type: smithy.ShapeTypeStructure, Ext: &e_DbBackupConfigurationOutputList_member})
-var s_DbBackupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbBackupId, Type: smithy.ShapeTypeString, Ext: &e_DbBackupId})
-var s_DbBackupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbBackupName, Type: smithy.ShapeTypeString, Ext: &e_DbBackupName})
-var sDbBackupStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDbBackupStatus, Members: &mDbBackupStatus, Type: smithy.ShapeTypeEnum, Ext: &eDbBackupStatus})
-var sDbBackupStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupStatus_IN_PROGRESS})
-var sDbBackupStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupStatus_COMPLETED})
-var sDbBackupStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupStatus_FAILED})
-var sDbBackupStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupStatus_DELETING})
-var sDbBackupStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupStatus_DELETED})
-var sDbBackupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDbBackupSummary, Members: &mDbBackupSummary, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupSummary})
-var sDbBackupSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbBackupId, Type: smithy.ShapeTypeString, Ext: &eDbBackupSummary_id})
-var sDbBackupSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbBackupName, Type: smithy.ShapeTypeString, Ext: &eDbBackupSummary_name})
-var sDbBackupSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDbBackupSummary_arn})
-var sDbBackupSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDbBackupStatus, Members: &mDbBackupStatus, Type: smithy.ShapeTypeEnum, Ext: &eDbBackupSummary_status})
-var sDbBackupSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eDbBackupSummary_createdAt})
-var sDbBackupSummary_expiresAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAfter", ID: &i_Date, Type: smithy.ShapeTypeString, Ext: &eDbBackupSummary_expiresAfter})
-var sDbBackupSummary_dbResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbResourceId", ID: &i_DbResourceId, Type: smithy.ShapeTypeString, Ext: &eDbBackupSummary_dbResourceId})
-var sDbBackupSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iDbBackupType, Members: &mDbBackupType, Type: smithy.ShapeTypeEnum, Ext: &eDbBackupSummary_type})
-var sDbBackupSummary_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &iEngineType, Members: &mEngineType, Type: smithy.ShapeTypeEnum, Ext: &eDbBackupSummary_engineType})
-var sDbBackupSummary_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iResourceDeploymentType, Members: &mResourceDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eDbBackupSummary_deploymentType})
-var sDbBackupSummary_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eDbBackupSummary_kmsKeyId})
-var s_DbBackupSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbBackupSummaryList, Members: &m_DbBackupSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DbBackupSummaryList})
-var s_DbBackupSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDbBackupSummary, Members: &mDbBackupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DbBackupSummaryList_member})
-var sDbBackupType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDbBackupType, Members: &mDbBackupType, Type: smithy.ShapeTypeEnum, Ext: &eDbBackupType})
-var sDbBackupType_HOURLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOURLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupType_HOURLY})
-var sDbBackupType_DAILY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupType_DAILY})
-var sDbBackupType_WEEKLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEEKLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupType_WEEKLY})
-var sDbBackupType_MONTHLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupType_MONTHLY})
-var sDbBackupType_CUSTOM_SCHEDULE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM_SCHEDULE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupType_CUSTOM_SCHEDULE})
-var sDbBackupType_ON_DEMAND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON_DEMAND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupType_ON_DEMAND})
-var sDbBackupType_CONTINUOUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTINUOUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbBackupType_CONTINUOUS})
-var s_DbClusterId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &e_DbClusterId})
-var s_DbClusterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbClusterName, Type: smithy.ShapeTypeString, Ext: &e_DbClusterName})
-var sDbClusterSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDbClusterSummary, Members: &mDbClusterSummary, Type: smithy.ShapeTypeStructure, Ext: &eDbClusterSummary})
-var sDbClusterSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eDbClusterSummary_id})
-var sDbClusterSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbClusterName, Type: smithy.ShapeTypeString, Ext: &eDbClusterSummary_name})
-var sDbClusterSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDbClusterSummary_arn})
-var sDbClusterSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iClusterStatus, Members: &mClusterStatus, Type: smithy.ShapeTypeEnum, Ext: &eDbClusterSummary_status})
-var sDbClusterSummary_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDbClusterSummary_endpoint})
-var sDbClusterSummary_readerEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readerEndpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDbClusterSummary_readerEndpoint})
-var sDbClusterSummary_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eDbClusterSummary_port})
-var sDbClusterSummary_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iClusterDeploymentType, Members: &mClusterDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eDbClusterSummary_deploymentType})
-var sDbClusterSummary_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eDbClusterSummary_dbInstanceType})
-var sDbClusterSummary_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eDbClusterSummary_networkType})
-var sDbClusterSummary_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eDbClusterSummary_dbStorageType})
-var sDbClusterSummary_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eDbClusterSummary_allocatedStorage})
-var sDbClusterSummary_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &iEngineType, Members: &mEngineType, Type: smithy.ShapeTypeEnum, Ext: &eDbClusterSummary_engineType})
-var s_DbClusterSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbClusterSummaryList, Members: &m_DbClusterSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DbClusterSummaryList})
-var s_DbClusterSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDbClusterSummary, Members: &mDbClusterSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DbClusterSummaryList_member})
-var sDbInstanceForClusterSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDbInstanceForClusterSummary, Members: &mDbInstanceForClusterSummary, Type: smithy.ShapeTypeStructure, Ext: &eDbInstanceForClusterSummary})
-var sDbInstanceForClusterSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbInstanceId, Type: smithy.ShapeTypeString, Ext: &eDbInstanceForClusterSummary_id})
-var sDbInstanceForClusterSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbInstanceName, Type: smithy.ShapeTypeString, Ext: &eDbInstanceForClusterSummary_name})
-var sDbInstanceForClusterSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDbInstanceForClusterSummary_arn})
-var sDbInstanceForClusterSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eDbInstanceForClusterSummary_status})
-var sDbInstanceForClusterSummary_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDbInstanceForClusterSummary_endpoint})
-var sDbInstanceForClusterSummary_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eDbInstanceForClusterSummary_port})
-var sDbInstanceForClusterSummary_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eDbInstanceForClusterSummary_networkType})
-var sDbInstanceForClusterSummary_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eDbInstanceForClusterSummary_dbInstanceType})
-var sDbInstanceForClusterSummary_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eDbInstanceForClusterSummary_dbStorageType})
-var sDbInstanceForClusterSummary_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eDbInstanceForClusterSummary_allocatedStorage})
-var sDbInstanceForClusterSummary_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iDeploymentType, Members: &mDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eDbInstanceForClusterSummary_deploymentType})
-var sDbInstanceForClusterSummary_instanceMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceMode", ID: &iInstanceMode, Members: &mInstanceMode, Type: smithy.ShapeTypeEnum, Ext: &eDbInstanceForClusterSummary_instanceMode})
-var sDbInstanceForClusterSummary_instanceModes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceModes", ID: &i_InstanceModeList, Members: &m_InstanceModeList, Type: smithy.ShapeTypeList, Ext: &eDbInstanceForClusterSummary_instanceModes})
-var s_DbInstanceForClusterSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbInstanceForClusterSummaryList, Members: &m_DbInstanceForClusterSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DbInstanceForClusterSummaryList})
-var s_DbInstanceForClusterSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDbInstanceForClusterSummary, Members: &mDbInstanceForClusterSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DbInstanceForClusterSummaryList_member})
-var s_DbInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbInstanceId, Type: smithy.ShapeTypeString, Ext: &e_DbInstanceId})
-var s_DbInstanceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbInstanceIdentifier, Type: smithy.ShapeTypeString, Ext: &e_DbInstanceIdentifier})
-var s_DbInstanceIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbInstanceIdList, Members: &m_DbInstanceIdList, Type: smithy.ShapeTypeList, Ext: &e_DbInstanceIdList})
-var s_DbInstanceIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DbInstanceId, Type: smithy.ShapeTypeString, Ext: &e_DbInstanceIdList_member})
-var s_DbInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbInstanceName, Type: smithy.ShapeTypeString, Ext: &e_DbInstanceName})
-var sDbInstanceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDbInstanceSummary, Members: &mDbInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &eDbInstanceSummary})
-var sDbInstanceSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbInstanceId, Type: smithy.ShapeTypeString, Ext: &eDbInstanceSummary_id})
-var sDbInstanceSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbInstanceName, Type: smithy.ShapeTypeString, Ext: &eDbInstanceSummary_name})
-var sDbInstanceSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDbInstanceSummary_arn})
-var sDbInstanceSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eDbInstanceSummary_status})
-var sDbInstanceSummary_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDbInstanceSummary_endpoint})
-var sDbInstanceSummary_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eDbInstanceSummary_port})
-var sDbInstanceSummary_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eDbInstanceSummary_networkType})
-var sDbInstanceSummary_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eDbInstanceSummary_dbInstanceType})
-var sDbInstanceSummary_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eDbInstanceSummary_dbStorageType})
-var sDbInstanceSummary_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eDbInstanceSummary_allocatedStorage})
-var sDbInstanceSummary_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iDeploymentType, Members: &mDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eDbInstanceSummary_deploymentType})
-var s_DbInstanceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbInstanceSummaryList, Members: &m_DbInstanceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DbInstanceSummaryList})
-var s_DbInstanceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDbInstanceSummary, Members: &mDbInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DbInstanceSummaryList_member})
-var sDbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eDbInstanceType})
-var sDbInstanceType_DB_INFLUX_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB_INFLUX_MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbInstanceType_DB_INFLUX_MEDIUM})
-var sDbInstanceType_DB_INFLUX_LARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB_INFLUX_LARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbInstanceType_DB_INFLUX_LARGE})
-var sDbInstanceType_DB_INFLUX_XLARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB_INFLUX_XLARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbInstanceType_DB_INFLUX_XLARGE})
-var sDbInstanceType_DB_INFLUX_2XLARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB_INFLUX_2XLARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbInstanceType_DB_INFLUX_2XLARGE})
-var sDbInstanceType_DB_INFLUX_4XLARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB_INFLUX_4XLARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbInstanceType_DB_INFLUX_4XLARGE})
-var sDbInstanceType_DB_INFLUX_8XLARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB_INFLUX_8XLARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbInstanceType_DB_INFLUX_8XLARGE})
-var sDbInstanceType_DB_INFLUX_12XLARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB_INFLUX_12XLARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbInstanceType_DB_INFLUX_12XLARGE})
-var sDbInstanceType_DB_INFLUX_16XLARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB_INFLUX_16XLARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbInstanceType_DB_INFLUX_16XLARGE})
-var sDbInstanceType_DB_INFLUX_24XLARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB_INFLUX_24XLARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbInstanceType_DB_INFLUX_24XLARGE})
-var s_DbParameterGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbParameterGroupId, Type: smithy.ShapeTypeString, Ext: &e_DbParameterGroupId})
-var s_DbParameterGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &e_DbParameterGroupIdentifier})
-var s_DbParameterGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbParameterGroupName, Type: smithy.ShapeTypeString, Ext: &e_DbParameterGroupName})
-var sDbParameterGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDbParameterGroupSummary, Members: &mDbParameterGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &eDbParameterGroupSummary})
-var sDbParameterGroupSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbParameterGroupId, Type: smithy.ShapeTypeString, Ext: &eDbParameterGroupSummary_id})
-var sDbParameterGroupSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbParameterGroupName, Type: smithy.ShapeTypeString, Ext: &eDbParameterGroupSummary_name})
-var sDbParameterGroupSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDbParameterGroupSummary_arn})
-var sDbParameterGroupSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDbParameterGroupSummary_description})
-var s_DbParameterGroupSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbParameterGroupSummaryList, Members: &m_DbParameterGroupSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DbParameterGroupSummaryList})
-var s_DbParameterGroupSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDbParameterGroupSummary, Members: &mDbParameterGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DbParameterGroupSummaryList_member})
-var s_DbResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbResourceId, Type: smithy.ShapeTypeString, Ext: &e_DbResourceId})
-var s_DbResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbResourceName, Type: smithy.ShapeTypeString, Ext: &e_DbResourceName})
-var sDbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eDbStorageType})
-var sDbStorageType_INFLUX_IO_INCLUDED_T1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFLUX_IO_INCLUDED_T1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbStorageType_INFLUX_IO_INCLUDED_T1})
-var sDbStorageType_INFLUX_IO_INCLUDED_T2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFLUX_IO_INCLUDED_T2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbStorageType_INFLUX_IO_INCLUDED_T2})
-var sDbStorageType_INFLUX_IO_INCLUDED_T3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFLUX_IO_INCLUDED_T3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDbStorageType_INFLUX_IO_INCLUDED_T3})
-var sDeploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eDeploymentConfiguration})
-var sDeploymentConfiguration_InfluxDBv3Enterprise = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InfluxDBv3Enterprise", ID: &iInfluxDBv3EnterpriseDeploymentConfiguration, Members: &mInfluxDBv3EnterpriseDeploymentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentConfiguration_InfluxDBv3Enterprise})
-var sDeploymentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentType, Members: &mDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eDeploymentType})
-var sDeploymentType_SINGLE_AZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_AZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentType_SINGLE_AZ})
-var sDeploymentType_WITH_MULTIAZ_STANDBY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WITH_MULTIAZ_STANDBY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentType_WITH_MULTIAZ_STANDBY})
-var sDuration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eDuration})
-var sDuration_durationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationType", ID: &iDurationType, Members: &mDurationType, Type: smithy.ShapeTypeEnum, Ext: &eDuration_durationType})
-var sDuration_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eDuration_value})
-var sDurationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDurationType, Members: &mDurationType, Type: smithy.ShapeTypeEnum, Ext: &eDurationType})
-var sDurationType_HOURS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOURS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDurationType_HOURS})
-var sDurationType_MINUTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MINUTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDurationType_MINUTES})
-var sDurationType_SECONDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECONDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDurationType_SECONDS})
-var sDurationType_MILLISECONDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MILLISECONDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDurationType_MILLISECONDS})
-var sDurationType_DAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDurationType_DAYS})
-var sEngineType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEngineType, Members: &mEngineType, Type: smithy.ShapeTypeEnum, Ext: &eEngineType})
-var sEngineType_INFLUXDB_V2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFLUXDB_V2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEngineType_INFLUXDB_V2})
-var sEngineType_INFLUXDB_V3_CORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFLUXDB_V3_CORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEngineType_INFLUXDB_V3_CORE})
-var sEngineType_INFLUXDB_V3_ENTERPRISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFLUXDB_V3_ENTERPRISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEngineType_INFLUXDB_V3_ENTERPRISE})
-var sFailoverMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailoverMode, Members: &mFailoverMode, Type: smithy.ShapeTypeEnum, Ext: &eFailoverMode})
-var sFailoverMode_AUTOMATIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOMATIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailoverMode_AUTOMATIC})
-var sFailoverMode_NO_FAILOVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_FAILOVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailoverMode_NO_FAILOVER})
-var s_IanaTimezone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IanaTimezone, Type: smithy.ShapeTypeString, Ext: &e_IanaTimezone})
-var sInfluxDBv2Parameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInfluxDBv2Parameters, Members: &mInfluxDBv2Parameters, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv2Parameters})
-var sInfluxDBv2Parameters_fluxLogEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fluxLogEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv2Parameters_fluxLogEnabled})
-var sInfluxDBv2Parameters_logLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logLevel", ID: &iLogLevel, Members: &mLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eInfluxDBv2Parameters_logLevel})
-var sInfluxDBv2Parameters_noTasks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "noTasks", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv2Parameters_noTasks})
-var sInfluxDBv2Parameters_queryConcurrency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryConcurrency", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv2Parameters_queryConcurrency})
-var sInfluxDBv2Parameters_queryQueueSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryQueueSize", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv2Parameters_queryQueueSize})
-var sInfluxDBv2Parameters_tracingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tracingType", ID: &iTracingType, Members: &mTracingType, Type: smithy.ShapeTypeEnum, Ext: &eInfluxDBv2Parameters_tracingType})
-var sInfluxDBv2Parameters_metricsDisabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricsDisabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv2Parameters_metricsDisabled})
-var sInfluxDBv2Parameters_httpIdleTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "httpIdleTimeout", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv2Parameters_httpIdleTimeout})
-var sInfluxDBv2Parameters_httpReadHeaderTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "httpReadHeaderTimeout", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv2Parameters_httpReadHeaderTimeout})
-var sInfluxDBv2Parameters_httpReadTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "httpReadTimeout", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv2Parameters_httpReadTimeout})
-var sInfluxDBv2Parameters_httpWriteTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "httpWriteTimeout", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv2Parameters_httpWriteTimeout})
-var sInfluxDBv2Parameters_influxqlMaxSelectBuckets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "influxqlMaxSelectBuckets", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv2Parameters_influxqlMaxSelectBuckets})
-var sInfluxDBv2Parameters_influxqlMaxSelectPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "influxqlMaxSelectPoint", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv2Parameters_influxqlMaxSelectPoint})
-var sInfluxDBv2Parameters_influxqlMaxSelectSeries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "influxqlMaxSelectSeries", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv2Parameters_influxqlMaxSelectSeries})
-var sInfluxDBv2Parameters_pprofDisabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pprofDisabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv2Parameters_pprofDisabled})
-var sInfluxDBv2Parameters_queryInitialMemoryBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryInitialMemoryBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv2Parameters_queryInitialMemoryBytes})
-var sInfluxDBv2Parameters_queryMaxMemoryBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryMaxMemoryBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv2Parameters_queryMaxMemoryBytes})
-var sInfluxDBv2Parameters_queryMemoryBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryMemoryBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv2Parameters_queryMemoryBytes})
-var sInfluxDBv2Parameters_sessionLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionLength", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv2Parameters_sessionLength})
-var sInfluxDBv2Parameters_sessionRenewDisabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionRenewDisabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv2Parameters_sessionRenewDisabled})
-var sInfluxDBv2Parameters_storageCacheMaxMemorySize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageCacheMaxMemorySize", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv2Parameters_storageCacheMaxMemorySize})
-var sInfluxDBv2Parameters_storageCacheSnapshotMemorySize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageCacheSnapshotMemorySize", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv2Parameters_storageCacheSnapshotMemorySize})
-var sInfluxDBv2Parameters_storageCacheSnapshotWriteColdDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageCacheSnapshotWriteColdDuration", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv2Parameters_storageCacheSnapshotWriteColdDuration})
-var sInfluxDBv2Parameters_storageCompactFullWriteColdDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageCompactFullWriteColdDuration", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv2Parameters_storageCompactFullWriteColdDuration})
-var sInfluxDBv2Parameters_storageCompactThroughputBurst = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageCompactThroughputBurst", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv2Parameters_storageCompactThroughputBurst})
-var sInfluxDBv2Parameters_storageMaxConcurrentCompactions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageMaxConcurrentCompactions", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv2Parameters_storageMaxConcurrentCompactions})
-var sInfluxDBv2Parameters_storageMaxIndexLogFileSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageMaxIndexLogFileSize", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv2Parameters_storageMaxIndexLogFileSize})
-var sInfluxDBv2Parameters_storageNoValidateFieldSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageNoValidateFieldSize", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv2Parameters_storageNoValidateFieldSize})
-var sInfluxDBv2Parameters_storageRetentionCheckInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageRetentionCheckInterval", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv2Parameters_storageRetentionCheckInterval})
-var sInfluxDBv2Parameters_storageSeriesFileMaxConcurrentSnapshotCompactions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageSeriesFileMaxConcurrentSnapshotCompactions", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv2Parameters_storageSeriesFileMaxConcurrentSnapshotCompactions})
-var sInfluxDBv2Parameters_storageSeriesIdSetCacheSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageSeriesIdSetCacheSize", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv2Parameters_storageSeriesIdSetCacheSize})
-var sInfluxDBv2Parameters_storageWalMaxConcurrentWrites = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageWalMaxConcurrentWrites", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv2Parameters_storageWalMaxConcurrentWrites})
-var sInfluxDBv2Parameters_storageWalMaxWriteDelay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageWalMaxWriteDelay", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv2Parameters_storageWalMaxWriteDelay})
-var sInfluxDBv2Parameters_uiDisabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uiDisabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv2Parameters_uiDisabled})
-var sInfluxDBv3CoreParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInfluxDBv3CoreParameters, Members: &mInfluxDBv3CoreParameters, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3CoreParameters})
-var sInfluxDBv3CoreParameters_queryFileLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryFileLimit", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_queryFileLimit})
-var sInfluxDBv3CoreParameters_queryLogSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryLogSize", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_queryLogSize})
-var sInfluxDBv3CoreParameters_logFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logFilter", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInfluxDBv3CoreParameters_logFilter})
-var sInfluxDBv3CoreParameters_logFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logFormat", ID: &iLogFormats, Members: &mLogFormats, Type: smithy.ShapeTypeEnum, Ext: &eInfluxDBv3CoreParameters_logFormat})
-var sInfluxDBv3CoreParameters_dataFusionNumThreads = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionNumThreads", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_dataFusionNumThreads})
-var sInfluxDBv3CoreParameters_dataFusionRuntimeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeType", ID: &iDataFusionRuntimeType, Members: &mDataFusionRuntimeType, Type: smithy.ShapeTypeEnum, Ext: &eInfluxDBv3CoreParameters_dataFusionRuntimeType})
-var sInfluxDBv3CoreParameters_dataFusionRuntimeDisableLifoSlot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeDisableLifoSlot", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv3CoreParameters_dataFusionRuntimeDisableLifoSlot})
-var sInfluxDBv3CoreParameters_dataFusionRuntimeEventInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeEventInterval", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_dataFusionRuntimeEventInterval})
-var sInfluxDBv3CoreParameters_dataFusionRuntimeGlobalQueueInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeGlobalQueueInterval", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_dataFusionRuntimeGlobalQueueInterval})
-var sInfluxDBv3CoreParameters_dataFusionRuntimeMaxBlockingThreads = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeMaxBlockingThreads", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_dataFusionRuntimeMaxBlockingThreads})
-var sInfluxDBv3CoreParameters_dataFusionRuntimeMaxIoEventsPerTick = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeMaxIoEventsPerTick", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_dataFusionRuntimeMaxIoEventsPerTick})
-var sInfluxDBv3CoreParameters_dataFusionRuntimeThreadKeepAlive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeThreadKeepAlive", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3CoreParameters_dataFusionRuntimeThreadKeepAlive})
-var sInfluxDBv3CoreParameters_dataFusionRuntimeThreadPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeThreadPriority", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_dataFusionRuntimeThreadPriority})
-var sInfluxDBv3CoreParameters_dataFusionMaxParquetFanout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionMaxParquetFanout", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_dataFusionMaxParquetFanout})
-var sInfluxDBv3CoreParameters_dataFusionUseCachedParquetLoader = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionUseCachedParquetLoader", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv3CoreParameters_dataFusionUseCachedParquetLoader})
-var sInfluxDBv3CoreParameters_dataFusionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionConfig", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInfluxDBv3CoreParameters_dataFusionConfig})
-var sInfluxDBv3CoreParameters_maxHttpRequestSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxHttpRequestSize", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv3CoreParameters_maxHttpRequestSize})
-var sInfluxDBv3CoreParameters_forceSnapshotMemThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forceSnapshotMemThreshold", ID: &iPercentOrAbsoluteLong, Members: &mPercentOrAbsoluteLong, Type: smithy.ShapeTypeUnion, Ext: &eInfluxDBv3CoreParameters_forceSnapshotMemThreshold})
-var sInfluxDBv3CoreParameters_walSnapshotSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "walSnapshotSize", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_walSnapshotSize})
-var sInfluxDBv3CoreParameters_walMaxWriteBufferSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "walMaxWriteBufferSize", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_walMaxWriteBufferSize})
-var sInfluxDBv3CoreParameters_snapshottedWalFilesToKeep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshottedWalFilesToKeep", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_snapshottedWalFilesToKeep})
-var sInfluxDBv3CoreParameters_preemptiveCacheAge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preemptiveCacheAge", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3CoreParameters_preemptiveCacheAge})
-var sInfluxDBv3CoreParameters_parquetMemCachePrunePercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parquetMemCachePrunePercentage", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eInfluxDBv3CoreParameters_parquetMemCachePrunePercentage})
-var sInfluxDBv3CoreParameters_parquetMemCachePruneInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parquetMemCachePruneInterval", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3CoreParameters_parquetMemCachePruneInterval})
-var sInfluxDBv3CoreParameters_disableParquetMemCache = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disableParquetMemCache", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv3CoreParameters_disableParquetMemCache})
-var sInfluxDBv3CoreParameters_parquetMemCacheQueryPathDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parquetMemCacheQueryPathDuration", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3CoreParameters_parquetMemCacheQueryPathDuration})
-var sInfluxDBv3CoreParameters_lastCacheEvictionInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastCacheEvictionInterval", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3CoreParameters_lastCacheEvictionInterval})
-var sInfluxDBv3CoreParameters_distinctCacheEvictionInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "distinctCacheEvictionInterval", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3CoreParameters_distinctCacheEvictionInterval})
-var sInfluxDBv3CoreParameters_gen1Duration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen1Duration", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3CoreParameters_gen1Duration})
-var sInfluxDBv3CoreParameters_execMemPoolBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "execMemPoolBytes", ID: &iPercentOrAbsoluteLong, Members: &mPercentOrAbsoluteLong, Type: smithy.ShapeTypeUnion, Ext: &eInfluxDBv3CoreParameters_execMemPoolBytes})
-var sInfluxDBv3CoreParameters_parquetMemCacheSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parquetMemCacheSize", ID: &iPercentOrAbsoluteLong, Members: &mPercentOrAbsoluteLong, Type: smithy.ShapeTypeUnion, Ext: &eInfluxDBv3CoreParameters_parquetMemCacheSize})
-var sInfluxDBv3CoreParameters_walReplayFailOnError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "walReplayFailOnError", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv3CoreParameters_walReplayFailOnError})
-var sInfluxDBv3CoreParameters_walReplayConcurrencyLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "walReplayConcurrencyLimit", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_walReplayConcurrencyLimit})
-var sInfluxDBv3CoreParameters_tableIndexCacheMaxEntries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableIndexCacheMaxEntries", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_tableIndexCacheMaxEntries})
-var sInfluxDBv3CoreParameters_tableIndexCacheConcurrencyLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableIndexCacheConcurrencyLimit", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3CoreParameters_tableIndexCacheConcurrencyLimit})
-var sInfluxDBv3CoreParameters_gen1LookbackDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen1LookbackDuration", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3CoreParameters_gen1LookbackDuration})
-var sInfluxDBv3CoreParameters_retentionCheckInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retentionCheckInterval", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3CoreParameters_retentionCheckInterval})
-var sInfluxDBv3CoreParameters_deleteGracePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteGracePeriod", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3CoreParameters_deleteGracePeriod})
-var sInfluxDBv3CoreParameters_hardDeleteDefaultDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hardDeleteDefaultDuration", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3CoreParameters_hardDeleteDefaultDuration})
-var sInfluxDBv3CoreParameters_pluginRepositoryUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pluginRepositoryUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInfluxDBv3CoreParameters_pluginRepositoryUrl})
-var sInfluxDBv3CoreParameters_pluginRepositorySecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pluginRepositorySecretArn", ID: &i_PluginRepositorySecretArn, Type: smithy.ShapeTypeString, Ext: &eInfluxDBv3CoreParameters_pluginRepositorySecretArn})
-var sInfluxDBv3EnterpriseDeploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInfluxDBv3EnterpriseDeploymentConfiguration, Members: &mInfluxDBv3EnterpriseDeploymentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseDeploymentConfiguration})
-var sInfluxDBv3EnterpriseDeploymentConfiguration_nodeGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nodeGroups", ID: &i_NodeGroupList, Members: &m_NodeGroupList, Type: smithy.ShapeTypeList, Ext: &eInfluxDBv3EnterpriseDeploymentConfiguration_nodeGroups})
-var sInfluxDBv3EnterpriseParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInfluxDBv3EnterpriseParameters, Members: &mInfluxDBv3EnterpriseParameters, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters})
-var sInfluxDBv3EnterpriseParameters_queryFileLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryFileLimit", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_queryFileLimit})
-var sInfluxDBv3EnterpriseParameters_queryLogSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryLogSize", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_queryLogSize})
-var sInfluxDBv3EnterpriseParameters_logFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logFilter", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInfluxDBv3EnterpriseParameters_logFilter})
-var sInfluxDBv3EnterpriseParameters_logFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logFormat", ID: &iLogFormats, Members: &mLogFormats, Type: smithy.ShapeTypeEnum, Ext: &eInfluxDBv3EnterpriseParameters_logFormat})
-var sInfluxDBv3EnterpriseParameters_dataFusionNumThreads = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionNumThreads", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_dataFusionNumThreads})
-var sInfluxDBv3EnterpriseParameters_dataFusionRuntimeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeType", ID: &iDataFusionRuntimeType, Members: &mDataFusionRuntimeType, Type: smithy.ShapeTypeEnum, Ext: &eInfluxDBv3EnterpriseParameters_dataFusionRuntimeType})
-var sInfluxDBv3EnterpriseParameters_dataFusionRuntimeDisableLifoSlot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeDisableLifoSlot", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv3EnterpriseParameters_dataFusionRuntimeDisableLifoSlot})
-var sInfluxDBv3EnterpriseParameters_dataFusionRuntimeEventInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeEventInterval", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_dataFusionRuntimeEventInterval})
-var sInfluxDBv3EnterpriseParameters_dataFusionRuntimeGlobalQueueInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeGlobalQueueInterval", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_dataFusionRuntimeGlobalQueueInterval})
-var sInfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxBlockingThreads = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeMaxBlockingThreads", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxBlockingThreads})
-var sInfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxIoEventsPerTick = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeMaxIoEventsPerTick", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxIoEventsPerTick})
-var sInfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadKeepAlive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeThreadKeepAlive", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadKeepAlive})
-var sInfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadPriority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionRuntimeThreadPriority", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadPriority})
-var sInfluxDBv3EnterpriseParameters_dataFusionMaxParquetFanout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionMaxParquetFanout", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_dataFusionMaxParquetFanout})
-var sInfluxDBv3EnterpriseParameters_dataFusionUseCachedParquetLoader = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionUseCachedParquetLoader", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv3EnterpriseParameters_dataFusionUseCachedParquetLoader})
-var sInfluxDBv3EnterpriseParameters_dataFusionConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataFusionConfig", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInfluxDBv3EnterpriseParameters_dataFusionConfig})
-var sInfluxDBv3EnterpriseParameters_maxHttpRequestSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxHttpRequestSize", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv3EnterpriseParameters_maxHttpRequestSize})
-var sInfluxDBv3EnterpriseParameters_forceSnapshotMemThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forceSnapshotMemThreshold", ID: &iPercentOrAbsoluteLong, Members: &mPercentOrAbsoluteLong, Type: smithy.ShapeTypeUnion, Ext: &eInfluxDBv3EnterpriseParameters_forceSnapshotMemThreshold})
-var sInfluxDBv3EnterpriseParameters_walSnapshotSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "walSnapshotSize", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_walSnapshotSize})
-var sInfluxDBv3EnterpriseParameters_walMaxWriteBufferSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "walMaxWriteBufferSize", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_walMaxWriteBufferSize})
-var sInfluxDBv3EnterpriseParameters_snapshottedWalFilesToKeep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshottedWalFilesToKeep", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_snapshottedWalFilesToKeep})
-var sInfluxDBv3EnterpriseParameters_preemptiveCacheAge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preemptiveCacheAge", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_preemptiveCacheAge})
-var sInfluxDBv3EnterpriseParameters_parquetMemCachePrunePercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parquetMemCachePrunePercentage", ID: &pFloat, Type: smithy.ShapeTypeFloat, Ext: &eInfluxDBv3EnterpriseParameters_parquetMemCachePrunePercentage})
-var sInfluxDBv3EnterpriseParameters_parquetMemCachePruneInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parquetMemCachePruneInterval", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_parquetMemCachePruneInterval})
-var sInfluxDBv3EnterpriseParameters_disableParquetMemCache = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disableParquetMemCache", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv3EnterpriseParameters_disableParquetMemCache})
-var sInfluxDBv3EnterpriseParameters_parquetMemCacheQueryPathDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parquetMemCacheQueryPathDuration", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_parquetMemCacheQueryPathDuration})
-var sInfluxDBv3EnterpriseParameters_lastCacheEvictionInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastCacheEvictionInterval", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_lastCacheEvictionInterval})
-var sInfluxDBv3EnterpriseParameters_distinctCacheEvictionInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "distinctCacheEvictionInterval", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_distinctCacheEvictionInterval})
-var sInfluxDBv3EnterpriseParameters_gen1Duration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen1Duration", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_gen1Duration})
-var sInfluxDBv3EnterpriseParameters_execMemPoolBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "execMemPoolBytes", ID: &iPercentOrAbsoluteLong, Members: &mPercentOrAbsoluteLong, Type: smithy.ShapeTypeUnion, Ext: &eInfluxDBv3EnterpriseParameters_execMemPoolBytes})
-var sInfluxDBv3EnterpriseParameters_parquetMemCacheSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parquetMemCacheSize", ID: &iPercentOrAbsoluteLong, Members: &mPercentOrAbsoluteLong, Type: smithy.ShapeTypeUnion, Ext: &eInfluxDBv3EnterpriseParameters_parquetMemCacheSize})
-var sInfluxDBv3EnterpriseParameters_walReplayFailOnError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "walReplayFailOnError", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv3EnterpriseParameters_walReplayFailOnError})
-var sInfluxDBv3EnterpriseParameters_walReplayConcurrencyLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "walReplayConcurrencyLimit", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_walReplayConcurrencyLimit})
-var sInfluxDBv3EnterpriseParameters_tableIndexCacheMaxEntries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableIndexCacheMaxEntries", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_tableIndexCacheMaxEntries})
-var sInfluxDBv3EnterpriseParameters_tableIndexCacheConcurrencyLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableIndexCacheConcurrencyLimit", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_tableIndexCacheConcurrencyLimit})
-var sInfluxDBv3EnterpriseParameters_gen1LookbackDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gen1LookbackDuration", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_gen1LookbackDuration})
-var sInfluxDBv3EnterpriseParameters_retentionCheckInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retentionCheckInterval", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_retentionCheckInterval})
-var sInfluxDBv3EnterpriseParameters_deleteGracePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteGracePeriod", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_deleteGracePeriod})
-var sInfluxDBv3EnterpriseParameters_hardDeleteDefaultDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hardDeleteDefaultDuration", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_hardDeleteDefaultDuration})
-var sInfluxDBv3EnterpriseParameters_pluginRepositoryUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pluginRepositoryUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInfluxDBv3EnterpriseParameters_pluginRepositoryUrl})
-var sInfluxDBv3EnterpriseParameters_pluginRepositorySecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pluginRepositorySecretArn", ID: &i_PluginRepositorySecretArn, Type: smithy.ShapeTypeString, Ext: &eInfluxDBv3EnterpriseParameters_pluginRepositorySecretArn})
-var sInfluxDBv3EnterpriseParameters_ingestQueryInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestQueryInstances", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_ingestQueryInstances})
-var sInfluxDBv3EnterpriseParameters_queryOnlyInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryOnlyInstances", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_queryOnlyInstances})
-var sInfluxDBv3EnterpriseParameters_dedicatedCompactor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dedicatedCompactor", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv3EnterpriseParameters_dedicatedCompactor})
-var sInfluxDBv3EnterpriseParameters_compactionRowLimit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compactionRowLimit", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_compactionRowLimit})
-var sInfluxDBv3EnterpriseParameters_compactionMaxNumFilesPerPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compactionMaxNumFilesPerPlan", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInfluxDBv3EnterpriseParameters_compactionMaxNumFilesPerPlan})
-var sInfluxDBv3EnterpriseParameters_compactionGen2Duration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compactionGen2Duration", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_compactionGen2Duration})
-var sInfluxDBv3EnterpriseParameters_compactionMultipliers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compactionMultipliers", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInfluxDBv3EnterpriseParameters_compactionMultipliers})
-var sInfluxDBv3EnterpriseParameters_compactionCleanupWait = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compactionCleanupWait", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_compactionCleanupWait})
-var sInfluxDBv3EnterpriseParameters_compactionCheckInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compactionCheckInterval", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_compactionCheckInterval})
-var sInfluxDBv3EnterpriseParameters_lastValueCacheDisableFromHistory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastValueCacheDisableFromHistory", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv3EnterpriseParameters_lastValueCacheDisableFromHistory})
-var sInfluxDBv3EnterpriseParameters_distinctValueCacheDisableFromHistory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "distinctValueCacheDisableFromHistory", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv3EnterpriseParameters_distinctValueCacheDisableFromHistory})
-var sInfluxDBv3EnterpriseParameters_replicationInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationInterval", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_replicationInterval})
-var sInfluxDBv3EnterpriseParameters_catalogSyncInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalogSyncInterval", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_catalogSyncInterval})
-var sInfluxDBv3EnterpriseParameters_upgradePachaTree = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upgradePachaTree", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInfluxDBv3EnterpriseParameters_upgradePachaTree})
-var sInfluxDBv3EnterpriseParameters_walBufferSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "walBufferSize", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eInfluxDBv3EnterpriseParameters_walBufferSize})
-var sInfluxDBv3EnterpriseParameters_snapshotSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotSize", ID: &iPercentOrAbsoluteLong, Members: &mPercentOrAbsoluteLong, Type: smithy.ShapeTypeUnion, Ext: &eInfluxDBv3EnterpriseParameters_snapshotSize})
-var sInfluxDBv3EnterpriseParameters_snapshotDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotDuration", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eInfluxDBv3EnterpriseParameters_snapshotDuration})
-var sInstanceMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceMode, Members: &mInstanceMode, Type: smithy.ShapeTypeEnum, Ext: &eInstanceMode})
-var sInstanceMode_PRIMARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIMARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMode_PRIMARY})
-var sInstanceMode_STANDBY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDBY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMode_STANDBY})
-var sInstanceMode_REPLICA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLICA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMode_REPLICA})
-var sInstanceMode_INGEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INGEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMode_INGEST})
-var sInstanceMode_QUERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMode_QUERY})
-var sInstanceMode_COMPACT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPACT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMode_COMPACT})
-var sInstanceMode_PROCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMode_PROCESS})
-var s_InstanceModeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceModeList, Members: &m_InstanceModeList, Type: smithy.ShapeTypeList, Ext: &e_InstanceModeList})
-var s_InstanceModeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstanceMode, Members: &mInstanceMode, Type: smithy.ShapeTypeEnum, Ext: &e_InstanceModeList_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyId})
-var sLogDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLogDeliveryConfiguration})
-var sLogDeliveryConfiguration_s3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Configuration", ID: &iS3Configuration, Members: &mS3Configuration, Type: smithy.ShapeTypeStructure, Ext: &eLogDeliveryConfiguration_s3Configuration})
-var sLogFormats = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogFormats, Members: &mLogFormats, Type: smithy.ShapeTypeEnum, Ext: &eLogFormats})
-var sLogFormats_FULL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogFormats_FULL})
-var sLogLevel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogLevel, Members: &mLogLevel, Type: smithy.ShapeTypeEnum, Ext: &eLogLevel})
-var sLogLevel_DEBUG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEBUG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogLevel_DEBUG})
-var sLogLevel_INFO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogLevel_INFO})
-var sLogLevel_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogLevel_ERROR})
-var sMaintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eMaintenanceSchedule})
-var sMaintenanceSchedule_timezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timezone", ID: &i_IanaTimezone, Type: smithy.ShapeTypeString, Ext: &eMaintenanceSchedule_timezone})
-var sMaintenanceSchedule_preferredMaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredMaintenanceWindow", ID: &i_MaintenanceWindow, Type: smithy.ShapeTypeString, Ext: &eMaintenanceSchedule_preferredMaintenanceWindow})
-var s_MaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaintenanceWindow, Type: smithy.ShapeTypeString, Ext: &e_MaintenanceWindow})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sNetworkType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eNetworkType})
-var sNetworkType_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_IPV4})
-var sNetworkType_DUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_DUAL})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNodeGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNodeGroup, Members: &mNodeGroup, Type: smithy.ShapeTypeStructure, Ext: &eNodeGroup})
-var sNodeGroup_instanceModes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceModes", ID: &i_InstanceModeList, Members: &m_InstanceModeList, Type: smithy.ShapeTypeList, Ext: &eNodeGroup_instanceModes})
-var sNodeGroup_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eNodeGroup_instanceType})
-var sNodeGroup_count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "count", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eNodeGroup_count})
-var s_NodeGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NodeGroupList, Members: &m_NodeGroupList, Type: smithy.ShapeTypeList, Ext: &e_NodeGroupList})
-var s_NodeGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNodeGroup, Members: &mNodeGroup, Type: smithy.ShapeTypeStructure, Ext: &e_NodeGroupList_member})
-var s_Organization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Organization, Type: smithy.ShapeTypeString, Ext: &e_Organization})
-var sParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameters, Members: &mParameters, Type: smithy.ShapeTypeUnion, Ext: &eParameters})
-var sParameters_InfluxDBv2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InfluxDBv2", ID: &iInfluxDBv2Parameters, Members: &mInfluxDBv2Parameters, Type: smithy.ShapeTypeStructure, Ext: &eParameters_InfluxDBv2})
-var sParameters_InfluxDBv3Core = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InfluxDBv3Core", ID: &iInfluxDBv3CoreParameters, Members: &mInfluxDBv3CoreParameters, Type: smithy.ShapeTypeStructure, Ext: &eParameters_InfluxDBv3Core})
-var sParameters_InfluxDBv3Enterprise = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InfluxDBv3Enterprise", ID: &iInfluxDBv3EnterpriseParameters, Members: &mInfluxDBv3EnterpriseParameters, Type: smithy.ShapeTypeStructure, Ext: &eParameters_InfluxDBv3Enterprise})
-var s_Password = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Password, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_Password})
-var sPercentOrAbsoluteLong = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPercentOrAbsoluteLong, Members: &mPercentOrAbsoluteLong, Type: smithy.ShapeTypeUnion, Ext: &ePercentOrAbsoluteLong})
-var sPercentOrAbsoluteLong_percent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "percent", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePercentOrAbsoluteLong_percent})
-var sPercentOrAbsoluteLong_absolute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "absolute", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &ePercentOrAbsoluteLong_absolute})
-var s_PluginRepositorySecretArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PluginRepositorySecretArn, Type: smithy.ShapeTypeString, Ext: &e_PluginRepositorySecretArn})
-var s_Port = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &e_Port})
-var s_RequestTagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestTagMap, Members: &m_RequestTagMap, Type: smithy.ShapeTypeMap, Ext: &e_RequestTagMap})
-var s_RequestTagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_RequestTagMap_key})
-var s_RequestTagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_RequestTagMap_value})
-var sResourceDeploymentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceDeploymentType, Members: &mResourceDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eResourceDeploymentType})
-var sResourceDeploymentType_SINGLE_AZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_AZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceDeploymentType_SINGLE_AZ})
-var sResourceDeploymentType_WITH_MULTIAZ_STANDBY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WITH_MULTIAZ_STANDBY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceDeploymentType_WITH_MULTIAZ_STANDBY})
-var sResourceDeploymentType_MULTI_NODE_READ_REPLICAS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MULTI_NODE_READ_REPLICAS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceDeploymentType_MULTI_NODE_READ_REPLICAS})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_DB_INSTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB_INSTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_DB_INSTANCE})
-var sResourceType_DB_CLUSTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DB_CLUSTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_DB_CLUSTER})
-var s_ResponseTagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponseTagMap, Members: &m_ResponseTagMap, Type: smithy.ShapeTypeMap, Ext: &e_ResponseTagMap})
-var s_ResponseTagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_ResponseTagMap_key})
-var s_ResponseTagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_ResponseTagMap_value})
-var sRestoreMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreMode, Members: &mRestoreMode, Type: smithy.ShapeTypeEnum, Ext: &eRestoreMode})
-var sRestoreMode_NEW_RESOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEW_RESOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRestoreMode_NEW_RESOURCE})
-var sRestoreMode_REPLACE_EXISTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLACE_EXISTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRestoreMode_REPLACE_EXISTING})
-var sRestoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreStatus, Members: &mRestoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eRestoreStatus})
-var sRestoreStatus_RESTORING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESTORING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRestoreStatus_RESTORING})
-var s_RetentionDays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetentionDays, Type: smithy.ShapeTypeInteger, Ext: &e_RetentionDays})
-var sS3Configuration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Configuration, Members: &mS3Configuration, Type: smithy.ShapeTypeStructure, Ext: &eS3Configuration})
-var sS3Configuration_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3Configuration_bucketName})
-var sS3Configuration_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eS3Configuration_enabled})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStatus})
-var sStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_CREATING})
-var sStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_AVAILABLE})
-var sStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_DELETING})
-var sStatus_MODIFYING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODIFYING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_MODIFYING})
-var sStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_UPDATING})
-var sStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_DELETED})
-var sStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_FAILED})
-var sStatus_UPDATING_DEPLOYMENT_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING_DEPLOYMENT_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_UPDATING_DEPLOYMENT_TYPE})
-var sStatus_UPDATING_INSTANCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING_INSTANCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_UPDATING_INSTANCE_TYPE})
-var sStatus_MAINTENANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAINTENANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_MAINTENANCE})
-var sStatus_REBOOTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REBOOTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_REBOOTING})
-var sStatus_REBOOT_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REBOOT_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_REBOOT_FAILED})
-var sStatus_RESTORING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESTORING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_RESTORING})
-var sStatus_RESTORE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESTORE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_RESTORE_FAILED})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t8, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sTracingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTracingType, Members: &mTracingType, Type: smithy.ShapeTypeEnum, Ext: &eTracingType})
-var sTracingType_LOG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTracingType_LOG})
-var sTracingType_JAEGER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JAEGER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTracingType_JAEGER})
-var sTracingType_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTracingType_DISABLED})
-var s_Username = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Username, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_Username})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var s_VpcSecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcSecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_VpcSecurityGroupId})
-var s_VpcSecurityGroupIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &e_VpcSecurityGroupIdList})
-var s_VpcSecurityGroupIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_VpcSecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_VpcSecurityGroupIdList_member})
-var s_VpcSubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcSubnetId, Type: smithy.ShapeTypeString, Ext: &e_VpcSubnetId})
-var s_VpcSubnetIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &e_VpcSubnetIdList})
-var s_VpcSubnetIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_VpcSubnetId, Type: smithy.ShapeTypeString, Ext: &e_VpcSubnetIdList_member})
-var sCreateDbBackupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDbBackupInput, Members: &mCreateDbBackupInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbBackupInput})
-var sCreateDbBackupInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbBackupName, Type: smithy.ShapeTypeString, Ext: &eCreateDbBackupInput_name})
-var sCreateDbBackupInput_dbResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbResourceId", ID: &i_DbResourceId, Type: smithy.ShapeTypeString, Ext: &eCreateDbBackupInput_dbResourceId})
-var sCreateDbBackupInput_retentionDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retentionDays", ID: &i_RetentionDays, Type: smithy.ShapeTypeInteger, Ext: &eCreateDbBackupInput_retentionDays})
-var sCreateDbBackupInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_RequestTagMap, Members: &m_RequestTagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDbBackupInput_tags})
-var sCreateDbBackupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDbBackupOutput, Members: &mCreateDbBackupOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbBackupOutput})
-var sCreateDbBackupOutput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbBackupId, Type: smithy.ShapeTypeString, Ext: &eCreateDbBackupOutput_id})
-var sCreateDbBackupOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbBackupName, Type: smithy.ShapeTypeString, Ext: &eCreateDbBackupOutput_name})
-var sCreateDbBackupOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDbBackupOutput_arn})
-var sCreateDbBackupOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDbBackupStatus, Members: &mDbBackupStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbBackupOutput_status})
-var sCreateDbBackupOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDbBackupOutput_createdAt})
-var sCreateDbBackupOutput_expiresAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAfter", ID: &i_Date, Type: smithy.ShapeTypeString, Ext: &eCreateDbBackupOutput_expiresAfter})
-var sCreateDbBackupOutput_dbResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbResourceId", ID: &i_DbResourceId, Type: smithy.ShapeTypeString, Ext: &eCreateDbBackupOutput_dbResourceId})
-var sCreateDbBackupOutput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iDbBackupType, Members: &mDbBackupType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbBackupOutput_type})
-var sCreateDbBackupOutput_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &iEngineType, Members: &mEngineType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbBackupOutput_engineType})
-var sCreateDbBackupOutput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iResourceDeploymentType, Members: &mResourceDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbBackupOutput_deploymentType})
-var sCreateDbBackupOutput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateDbBackupOutput_kmsKeyId})
-var sCreateDbBackupOutput_clusterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterConfiguration", ID: &iClusterConfiguration, Members: &mClusterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbBackupOutput_clusterConfiguration})
-var sCreateDbBackupOutput_deploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentConfiguration", ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateDbBackupOutput_deploymentConfiguration})
-var sCreateDbBackupOutput_dbParameterGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupId", ID: &i_DbParameterGroupId, Type: smithy.ShapeTypeString, Ext: &eCreateDbBackupOutput_dbParameterGroupId})
-var sCreateDbBackupOutput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbBackupOutput_dbInstanceType})
-var sCreateDbBackupOutput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbBackupOutput_logDeliveryConfiguration})
-var sCreateDbBackupOutput_failoverMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverMode", ID: &iFailoverMode, Members: &mFailoverMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbBackupOutput_failoverMode})
-var sCreateDbBackupOutput_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbBackupOutput_dbStorageType})
-var sCreateDbBackupOutput_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eCreateDbBackupOutput_allocatedStorage})
-var sCreateDbBackupOutput_vpcSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSubnetIds", ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &eCreateDbBackupOutput_vpcSubnetIds})
-var sCreateDbBackupOutput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eCreateDbBackupOutput_vpcSecurityGroupIds})
-var sCreateDbBackupOutput_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDbBackupOutput_publiclyAccessible})
-var sCreateDbBackupOutput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateDbBackupOutput_port})
-var sCreateDbBackupOutput_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbBackupOutput_networkType})
-var sCreateDbBackupOutput_influxAuthParametersSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "influxAuthParametersSecretArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateDbBackupOutput_influxAuthParametersSecretArn})
-var sCreateDbBackupOutput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbBackupOutput_maintenanceSchedule})
-var sCreateDbClusterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDbClusterInput, Members: &mCreateDbClusterInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbClusterInput})
-var sCreateDbClusterInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbClusterName, Type: smithy.ShapeTypeString, Ext: &eCreateDbClusterInput_name})
-var sCreateDbClusterInput_username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "username", ID: &i_Username, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &eCreateDbClusterInput_username})
-var sCreateDbClusterInput_password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "password", ID: &i_Password, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &eCreateDbClusterInput_password})
-var sCreateDbClusterInput_organization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organization", ID: &i_Organization, Type: smithy.ShapeTypeString, Ext: &eCreateDbClusterInput_organization})
-var sCreateDbClusterInput_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_Bucket, Type: smithy.ShapeTypeString, Ext: &eCreateDbClusterInput_bucket})
-var sCreateDbClusterInput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eCreateDbClusterInput_port})
-var sCreateDbClusterInput_dbParameterGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupIdentifier", ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateDbClusterInput_dbParameterGroupIdentifier})
-var sCreateDbClusterInput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbClusterInput_dbInstanceType})
-var sCreateDbClusterInput_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbClusterInput_dbStorageType})
-var sCreateDbClusterInput_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eCreateDbClusterInput_allocatedStorage})
-var sCreateDbClusterInput_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbClusterInput_networkType})
-var sCreateDbClusterInput_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDbClusterInput_publiclyAccessible})
-var sCreateDbClusterInput_vpcSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSubnetIds", ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &eCreateDbClusterInput_vpcSubnetIds})
-var sCreateDbClusterInput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eCreateDbClusterInput_vpcSecurityGroupIds})
-var sCreateDbClusterInput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iClusterDeploymentType, Members: &mClusterDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbClusterInput_deploymentType})
-var sCreateDbClusterInput_deploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentConfiguration", ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateDbClusterInput_deploymentConfiguration})
-var sCreateDbClusterInput_failoverMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverMode", ID: &iFailoverMode, Members: &mFailoverMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbClusterInput_failoverMode})
-var sCreateDbClusterInput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbClusterInput_logDeliveryConfiguration})
-var sCreateDbClusterInput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbClusterInput_maintenanceSchedule})
-var sCreateDbClusterInput_dbBackupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbBackupConfigurations", ID: &i_DbBackupConfigurationInputList, Members: &m_DbBackupConfigurationInputList, Type: smithy.ShapeTypeList, Ext: &eCreateDbClusterInput_dbBackupConfigurations})
-var sCreateDbClusterInput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateDbClusterInput_kmsKeyId})
-var sCreateDbClusterInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_RequestTagMap, Members: &m_RequestTagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDbClusterInput_tags})
-var sCreateDbClusterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDbClusterOutput, Members: &mCreateDbClusterOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbClusterOutput})
-var sCreateDbClusterOutput_dbClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterId", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eCreateDbClusterOutput_dbClusterId})
-var sCreateDbClusterOutput_dbClusterStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterStatus", ID: &iClusterStatus, Members: &mClusterStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbClusterOutput_dbClusterStatus})
-var sCreateDbInstanceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDbInstanceInput, Members: &mCreateDbInstanceInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbInstanceInput})
-var sCreateDbInstanceInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbInstanceName, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceInput_name})
-var sCreateDbInstanceInput_username = smithy.NewStaticSchema(smithy.StaticSchema{Member: "username", ID: &i_Username, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceInput_username})
-var sCreateDbInstanceInput_password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "password", ID: &i_Password, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceInput_password})
-var sCreateDbInstanceInput_organization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organization", ID: &i_Organization, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceInput_organization})
-var sCreateDbInstanceInput_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_Bucket, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceInput_bucket})
-var sCreateDbInstanceInput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbInstanceInput_dbInstanceType})
-var sCreateDbInstanceInput_vpcSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSubnetIds", ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &eCreateDbInstanceInput_vpcSubnetIds})
-var sCreateDbInstanceInput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eCreateDbInstanceInput_vpcSecurityGroupIds})
-var sCreateDbInstanceInput_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDbInstanceInput_publiclyAccessible})
-var sCreateDbInstanceInput_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbInstanceInput_dbStorageType})
-var sCreateDbInstanceInput_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eCreateDbInstanceInput_allocatedStorage})
-var sCreateDbInstanceInput_dbParameterGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupIdentifier", ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceInput_dbParameterGroupIdentifier})
-var sCreateDbInstanceInput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iDeploymentType, Members: &mDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbInstanceInput_deploymentType})
-var sCreateDbInstanceInput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbInstanceInput_logDeliveryConfiguration})
-var sCreateDbInstanceInput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbInstanceInput_maintenanceSchedule})
-var sCreateDbInstanceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_RequestTagMap, Members: &m_RequestTagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDbInstanceInput_tags})
-var sCreateDbInstanceInput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eCreateDbInstanceInput_port})
-var sCreateDbInstanceInput_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbInstanceInput_networkType})
-var sCreateDbInstanceInput_dbBackupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbBackupConfigurations", ID: &i_DbBackupConfigurationInputList, Members: &m_DbBackupConfigurationInputList, Type: smithy.ShapeTypeList, Ext: &eCreateDbInstanceInput_dbBackupConfigurations})
-var sCreateDbInstanceInput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceInput_kmsKeyId})
-var sCreateDbInstanceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDbInstanceOutput, Members: &mCreateDbInstanceOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbInstanceOutput})
-var sCreateDbInstanceOutput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbInstanceId, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceOutput_id})
-var sCreateDbInstanceOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbInstanceName, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceOutput_name})
-var sCreateDbInstanceOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceOutput_arn})
-var sCreateDbInstanceOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbInstanceOutput_status})
-var sCreateDbInstanceOutput_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceOutput_endpoint})
-var sCreateDbInstanceOutput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eCreateDbInstanceOutput_port})
-var sCreateDbInstanceOutput_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbInstanceOutput_networkType})
-var sCreateDbInstanceOutput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbInstanceOutput_dbInstanceType})
-var sCreateDbInstanceOutput_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbInstanceOutput_dbStorageType})
-var sCreateDbInstanceOutput_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eCreateDbInstanceOutput_allocatedStorage})
-var sCreateDbInstanceOutput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iDeploymentType, Members: &mDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbInstanceOutput_deploymentType})
-var sCreateDbInstanceOutput_vpcSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSubnetIds", ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &eCreateDbInstanceOutput_vpcSubnetIds})
-var sCreateDbInstanceOutput_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDbInstanceOutput_publiclyAccessible})
-var sCreateDbInstanceOutput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eCreateDbInstanceOutput_vpcSecurityGroupIds})
-var sCreateDbInstanceOutput_dbParameterGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupIdentifier", ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceOutput_dbParameterGroupIdentifier})
-var sCreateDbInstanceOutput_availabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZone", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceOutput_availabilityZone})
-var sCreateDbInstanceOutput_secondaryAvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryAvailabilityZone", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceOutput_secondaryAvailabilityZone})
-var sCreateDbInstanceOutput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbInstanceOutput_logDeliveryConfiguration})
-var sCreateDbInstanceOutput_influxAuthParametersSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "influxAuthParametersSecretArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceOutput_influxAuthParametersSecretArn})
-var sCreateDbInstanceOutput_dbClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterId", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceOutput_dbClusterId})
-var sCreateDbInstanceOutput_instanceMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceMode", ID: &iInstanceMode, Members: &mInstanceMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateDbInstanceOutput_instanceMode})
-var sCreateDbInstanceOutput_instanceModes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceModes", ID: &i_InstanceModeList, Members: &m_InstanceModeList, Type: smithy.ShapeTypeList, Ext: &eCreateDbInstanceOutput_instanceModes})
-var sCreateDbInstanceOutput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbInstanceOutput_maintenanceSchedule})
-var sCreateDbInstanceOutput_lastMaintenanceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastMaintenanceTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDbInstanceOutput_lastMaintenanceTime})
-var sCreateDbInstanceOutput_nextMaintenanceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextMaintenanceTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateDbInstanceOutput_nextMaintenanceTime})
-var sCreateDbInstanceOutput_dbBackupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbBackupConfigurations", ID: &i_DbBackupConfigurationOutputList, Members: &m_DbBackupConfigurationOutputList, Type: smithy.ShapeTypeList, Ext: &eCreateDbInstanceOutput_dbBackupConfigurations})
-var sCreateDbInstanceOutput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateDbInstanceOutput_kmsKeyId})
-var sCreateDbParameterGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDbParameterGroupInput, Members: &mCreateDbParameterGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbParameterGroupInput})
-var sCreateDbParameterGroupInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbParameterGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateDbParameterGroupInput_name})
-var sCreateDbParameterGroupInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateDbParameterGroupInput_description})
-var sCreateDbParameterGroupInput_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &iParameters, Members: &mParameters, Type: smithy.ShapeTypeUnion, Ext: &eCreateDbParameterGroupInput_parameters})
-var sCreateDbParameterGroupInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_RequestTagMap, Members: &m_RequestTagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDbParameterGroupInput_tags})
-var sCreateDbParameterGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDbParameterGroupOutput, Members: &mCreateDbParameterGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateDbParameterGroupOutput})
-var sCreateDbParameterGroupOutput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbParameterGroupId, Type: smithy.ShapeTypeString, Ext: &eCreateDbParameterGroupOutput_id})
-var sCreateDbParameterGroupOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbParameterGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateDbParameterGroupOutput_name})
-var sCreateDbParameterGroupOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDbParameterGroupOutput_arn})
-var sCreateDbParameterGroupOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateDbParameterGroupOutput_description})
-var sCreateDbParameterGroupOutput_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &iParameters, Members: &mParameters, Type: smithy.ShapeTypeUnion, Ext: &eCreateDbParameterGroupOutput_parameters})
-var sDeleteDbBackupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDbBackupInput, Members: &mDeleteDbBackupInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDbBackupInput})
-var sDeleteDbBackupInput_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_DbBackupId, Type: smithy.ShapeTypeString, Ext: &eDeleteDbBackupInput_identifier})
-var sDeleteDbBackupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDbBackupOutput, Members: &mDeleteDbBackupOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDbBackupOutput})
-var sDeleteDbBackupOutput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbBackupId, Type: smithy.ShapeTypeString, Ext: &eDeleteDbBackupOutput_id})
-var sDeleteDbBackupOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbBackupName, Type: smithy.ShapeTypeString, Ext: &eDeleteDbBackupOutput_name})
-var sDeleteDbBackupOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteDbBackupOutput_arn})
-var sDeleteDbBackupOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDbBackupStatus, Members: &mDbBackupStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbBackupOutput_status})
-var sDeleteDbBackupOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eDeleteDbBackupOutput_createdAt})
-var sDeleteDbBackupOutput_expiresAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAfter", ID: &i_Date, Type: smithy.ShapeTypeString, Ext: &eDeleteDbBackupOutput_expiresAfter})
-var sDeleteDbBackupOutput_dbResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbResourceId", ID: &i_DbResourceId, Type: smithy.ShapeTypeString, Ext: &eDeleteDbBackupOutput_dbResourceId})
-var sDeleteDbBackupOutput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iDbBackupType, Members: &mDbBackupType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbBackupOutput_type})
-var sDeleteDbBackupOutput_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &iEngineType, Members: &mEngineType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbBackupOutput_engineType})
-var sDeleteDbBackupOutput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iResourceDeploymentType, Members: &mResourceDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbBackupOutput_deploymentType})
-var sDeleteDbBackupOutput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eDeleteDbBackupOutput_kmsKeyId})
-var sDeleteDbBackupOutput_clusterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterConfiguration", ID: &iClusterConfiguration, Members: &mClusterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDbBackupOutput_clusterConfiguration})
-var sDeleteDbBackupOutput_deploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentConfiguration", ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eDeleteDbBackupOutput_deploymentConfiguration})
-var sDeleteDbBackupOutput_dbParameterGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupId", ID: &i_DbParameterGroupId, Type: smithy.ShapeTypeString, Ext: &eDeleteDbBackupOutput_dbParameterGroupId})
-var sDeleteDbBackupOutput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbBackupOutput_dbInstanceType})
-var sDeleteDbBackupOutput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDbBackupOutput_logDeliveryConfiguration})
-var sDeleteDbBackupOutput_failoverMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverMode", ID: &iFailoverMode, Members: &mFailoverMode, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbBackupOutput_failoverMode})
-var sDeleteDbBackupOutput_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbBackupOutput_dbStorageType})
-var sDeleteDbBackupOutput_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eDeleteDbBackupOutput_allocatedStorage})
-var sDeleteDbBackupOutput_vpcSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSubnetIds", ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &eDeleteDbBackupOutput_vpcSubnetIds})
-var sDeleteDbBackupOutput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eDeleteDbBackupOutput_vpcSecurityGroupIds})
-var sDeleteDbBackupOutput_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteDbBackupOutput_publiclyAccessible})
-var sDeleteDbBackupOutput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eDeleteDbBackupOutput_port})
-var sDeleteDbBackupOutput_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbBackupOutput_networkType})
-var sDeleteDbBackupOutput_influxAuthParametersSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "influxAuthParametersSecretArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteDbBackupOutput_influxAuthParametersSecretArn})
-var sDeleteDbBackupOutput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDbBackupOutput_maintenanceSchedule})
-var sDeleteDbClusterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDbClusterInput, Members: &mDeleteDbClusterInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDbClusterInput})
-var sDeleteDbClusterInput_dbClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterId", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eDeleteDbClusterInput_dbClusterId})
-var sDeleteDbClusterInput_retainAutomatedBackups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retainAutomatedBackups", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteDbClusterInput_retainAutomatedBackups})
-var sDeleteDbClusterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDbClusterOutput, Members: &mDeleteDbClusterOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDbClusterOutput})
-var sDeleteDbClusterOutput_dbClusterStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterStatus", ID: &iClusterStatus, Members: &mClusterStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbClusterOutput_dbClusterStatus})
-var sDeleteDbInstanceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDbInstanceInput, Members: &mDeleteDbInstanceInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDbInstanceInput})
-var sDeleteDbInstanceInput_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_DbInstanceIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteDbInstanceInput_identifier})
-var sDeleteDbInstanceInput_retainAutomatedBackups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retainAutomatedBackups", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteDbInstanceInput_retainAutomatedBackups})
-var sDeleteDbInstanceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDbInstanceOutput, Members: &mDeleteDbInstanceOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDbInstanceOutput})
-var sDeleteDbInstanceOutput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbInstanceId, Type: smithy.ShapeTypeString, Ext: &eDeleteDbInstanceOutput_id})
-var sDeleteDbInstanceOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbInstanceName, Type: smithy.ShapeTypeString, Ext: &eDeleteDbInstanceOutput_name})
-var sDeleteDbInstanceOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteDbInstanceOutput_arn})
-var sDeleteDbInstanceOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbInstanceOutput_status})
-var sDeleteDbInstanceOutput_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteDbInstanceOutput_endpoint})
-var sDeleteDbInstanceOutput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eDeleteDbInstanceOutput_port})
-var sDeleteDbInstanceOutput_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbInstanceOutput_networkType})
-var sDeleteDbInstanceOutput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbInstanceOutput_dbInstanceType})
-var sDeleteDbInstanceOutput_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbInstanceOutput_dbStorageType})
-var sDeleteDbInstanceOutput_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eDeleteDbInstanceOutput_allocatedStorage})
-var sDeleteDbInstanceOutput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iDeploymentType, Members: &mDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbInstanceOutput_deploymentType})
-var sDeleteDbInstanceOutput_vpcSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSubnetIds", ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &eDeleteDbInstanceOutput_vpcSubnetIds})
-var sDeleteDbInstanceOutput_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteDbInstanceOutput_publiclyAccessible})
-var sDeleteDbInstanceOutput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eDeleteDbInstanceOutput_vpcSecurityGroupIds})
-var sDeleteDbInstanceOutput_dbParameterGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupIdentifier", ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteDbInstanceOutput_dbParameterGroupIdentifier})
-var sDeleteDbInstanceOutput_availabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZone", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteDbInstanceOutput_availabilityZone})
-var sDeleteDbInstanceOutput_secondaryAvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryAvailabilityZone", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteDbInstanceOutput_secondaryAvailabilityZone})
-var sDeleteDbInstanceOutput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDbInstanceOutput_logDeliveryConfiguration})
-var sDeleteDbInstanceOutput_influxAuthParametersSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "influxAuthParametersSecretArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteDbInstanceOutput_influxAuthParametersSecretArn})
-var sDeleteDbInstanceOutput_dbClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterId", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eDeleteDbInstanceOutput_dbClusterId})
-var sDeleteDbInstanceOutput_instanceMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceMode", ID: &iInstanceMode, Members: &mInstanceMode, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDbInstanceOutput_instanceMode})
-var sDeleteDbInstanceOutput_instanceModes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceModes", ID: &i_InstanceModeList, Members: &m_InstanceModeList, Type: smithy.ShapeTypeList, Ext: &eDeleteDbInstanceOutput_instanceModes})
-var sDeleteDbInstanceOutput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDbInstanceOutput_maintenanceSchedule})
-var sDeleteDbInstanceOutput_lastMaintenanceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastMaintenanceTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eDeleteDbInstanceOutput_lastMaintenanceTime})
-var sDeleteDbInstanceOutput_nextMaintenanceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextMaintenanceTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eDeleteDbInstanceOutput_nextMaintenanceTime})
-var sDeleteDbInstanceOutput_dbBackupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbBackupConfigurations", ID: &i_DbBackupConfigurationOutputList, Members: &m_DbBackupConfigurationOutputList, Type: smithy.ShapeTypeList, Ext: &eDeleteDbInstanceOutput_dbBackupConfigurations})
-var sDeleteDbInstanceOutput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eDeleteDbInstanceOutput_kmsKeyId})
-var sGetDbBackupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDbBackupInput, Members: &mGetDbBackupInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDbBackupInput})
-var sGetDbBackupInput_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_DbBackupId, Type: smithy.ShapeTypeString, Ext: &eGetDbBackupInput_identifier})
-var sGetDbBackupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDbBackupOutput, Members: &mGetDbBackupOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDbBackupOutput})
-var sGetDbBackupOutput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbBackupId, Type: smithy.ShapeTypeString, Ext: &eGetDbBackupOutput_id})
-var sGetDbBackupOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbBackupName, Type: smithy.ShapeTypeString, Ext: &eGetDbBackupOutput_name})
-var sGetDbBackupOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetDbBackupOutput_arn})
-var sGetDbBackupOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDbBackupStatus, Members: &mDbBackupStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDbBackupOutput_status})
-var sGetDbBackupOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDbBackupOutput_createdAt})
-var sGetDbBackupOutput_expiresAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAfter", ID: &i_Date, Type: smithy.ShapeTypeString, Ext: &eGetDbBackupOutput_expiresAfter})
-var sGetDbBackupOutput_dbResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbResourceId", ID: &i_DbResourceId, Type: smithy.ShapeTypeString, Ext: &eGetDbBackupOutput_dbResourceId})
-var sGetDbBackupOutput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iDbBackupType, Members: &mDbBackupType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbBackupOutput_type})
-var sGetDbBackupOutput_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &iEngineType, Members: &mEngineType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbBackupOutput_engineType})
-var sGetDbBackupOutput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iResourceDeploymentType, Members: &mResourceDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbBackupOutput_deploymentType})
-var sGetDbBackupOutput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eGetDbBackupOutput_kmsKeyId})
-var sGetDbBackupOutput_clusterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterConfiguration", ID: &iClusterConfiguration, Members: &mClusterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetDbBackupOutput_clusterConfiguration})
-var sGetDbBackupOutput_deploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentConfiguration", ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetDbBackupOutput_deploymentConfiguration})
-var sGetDbBackupOutput_dbParameterGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupId", ID: &i_DbParameterGroupId, Type: smithy.ShapeTypeString, Ext: &eGetDbBackupOutput_dbParameterGroupId})
-var sGetDbBackupOutput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbBackupOutput_dbInstanceType})
-var sGetDbBackupOutput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetDbBackupOutput_logDeliveryConfiguration})
-var sGetDbBackupOutput_failoverMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverMode", ID: &iFailoverMode, Members: &mFailoverMode, Type: smithy.ShapeTypeEnum, Ext: &eGetDbBackupOutput_failoverMode})
-var sGetDbBackupOutput_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbBackupOutput_dbStorageType})
-var sGetDbBackupOutput_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eGetDbBackupOutput_allocatedStorage})
-var sGetDbBackupOutput_vpcSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSubnetIds", ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &eGetDbBackupOutput_vpcSubnetIds})
-var sGetDbBackupOutput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eGetDbBackupOutput_vpcSecurityGroupIds})
-var sGetDbBackupOutput_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetDbBackupOutput_publiclyAccessible})
-var sGetDbBackupOutput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetDbBackupOutput_port})
-var sGetDbBackupOutput_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbBackupOutput_networkType})
-var sGetDbBackupOutput_influxAuthParametersSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "influxAuthParametersSecretArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDbBackupOutput_influxAuthParametersSecretArn})
-var sGetDbBackupOutput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eGetDbBackupOutput_maintenanceSchedule})
-var sGetDbClusterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDbClusterInput, Members: &mGetDbClusterInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDbClusterInput})
-var sGetDbClusterInput_dbClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterId", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eGetDbClusterInput_dbClusterId})
-var sGetDbClusterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDbClusterOutput, Members: &mGetDbClusterOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDbClusterOutput})
-var sGetDbClusterOutput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eGetDbClusterOutput_id})
-var sGetDbClusterOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbClusterName, Type: smithy.ShapeTypeString, Ext: &eGetDbClusterOutput_name})
-var sGetDbClusterOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetDbClusterOutput_arn})
-var sGetDbClusterOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iClusterStatus, Members: &mClusterStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDbClusterOutput_status})
-var sGetDbClusterOutput_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDbClusterOutput_endpoint})
-var sGetDbClusterOutput_readerEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readerEndpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDbClusterOutput_readerEndpoint})
-var sGetDbClusterOutput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eGetDbClusterOutput_port})
-var sGetDbClusterOutput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iClusterDeploymentType, Members: &mClusterDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbClusterOutput_deploymentType})
-var sGetDbClusterOutput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbClusterOutput_dbInstanceType})
-var sGetDbClusterOutput_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbClusterOutput_networkType})
-var sGetDbClusterOutput_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbClusterOutput_dbStorageType})
-var sGetDbClusterOutput_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eGetDbClusterOutput_allocatedStorage})
-var sGetDbClusterOutput_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &iEngineType, Members: &mEngineType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbClusterOutput_engineType})
-var sGetDbClusterOutput_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetDbClusterOutput_publiclyAccessible})
-var sGetDbClusterOutput_dbParameterGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupIdentifier", ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetDbClusterOutput_dbParameterGroupIdentifier})
-var sGetDbClusterOutput_effectiveDbParameterGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveDbParameterGroupIdentifier", ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetDbClusterOutput_effectiveDbParameterGroupIdentifier})
-var sGetDbClusterOutput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetDbClusterOutput_logDeliveryConfiguration})
-var sGetDbClusterOutput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eGetDbClusterOutput_maintenanceSchedule})
-var sGetDbClusterOutput_lastMaintenanceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastMaintenanceTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDbClusterOutput_lastMaintenanceTime})
-var sGetDbClusterOutput_nextMaintenanceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextMaintenanceTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDbClusterOutput_nextMaintenanceTime})
-var sGetDbClusterOutput_influxAuthParametersSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "influxAuthParametersSecretArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDbClusterOutput_influxAuthParametersSecretArn})
-var sGetDbClusterOutput_vpcSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSubnetIds", ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &eGetDbClusterOutput_vpcSubnetIds})
-var sGetDbClusterOutput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eGetDbClusterOutput_vpcSecurityGroupIds})
-var sGetDbClusterOutput_failoverMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverMode", ID: &iFailoverMode, Members: &mFailoverMode, Type: smithy.ShapeTypeEnum, Ext: &eGetDbClusterOutput_failoverMode})
-var sGetDbClusterOutput_clusterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterConfiguration", ID: &iClusterConfiguration, Members: &mClusterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetDbClusterOutput_clusterConfiguration})
-var sGetDbClusterOutput_deploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentConfiguration", ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetDbClusterOutput_deploymentConfiguration})
-var sGetDbClusterOutput_dbBackupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbBackupConfigurations", ID: &i_DbBackupConfigurationOutputList, Members: &m_DbBackupConfigurationOutputList, Type: smithy.ShapeTypeList, Ext: &eGetDbClusterOutput_dbBackupConfigurations})
-var sGetDbClusterOutput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eGetDbClusterOutput_kmsKeyId})
-var sGetDbInstanceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDbInstanceInput, Members: &mGetDbInstanceInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDbInstanceInput})
-var sGetDbInstanceInput_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_DbInstanceIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetDbInstanceInput_identifier})
-var sGetDbInstanceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDbInstanceOutput, Members: &mGetDbInstanceOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDbInstanceOutput})
-var sGetDbInstanceOutput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbInstanceId, Type: smithy.ShapeTypeString, Ext: &eGetDbInstanceOutput_id})
-var sGetDbInstanceOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbInstanceName, Type: smithy.ShapeTypeString, Ext: &eGetDbInstanceOutput_name})
-var sGetDbInstanceOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetDbInstanceOutput_arn})
-var sGetDbInstanceOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDbInstanceOutput_status})
-var sGetDbInstanceOutput_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDbInstanceOutput_endpoint})
-var sGetDbInstanceOutput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eGetDbInstanceOutput_port})
-var sGetDbInstanceOutput_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbInstanceOutput_networkType})
-var sGetDbInstanceOutput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbInstanceOutput_dbInstanceType})
-var sGetDbInstanceOutput_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbInstanceOutput_dbStorageType})
-var sGetDbInstanceOutput_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eGetDbInstanceOutput_allocatedStorage})
-var sGetDbInstanceOutput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iDeploymentType, Members: &mDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eGetDbInstanceOutput_deploymentType})
-var sGetDbInstanceOutput_vpcSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSubnetIds", ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &eGetDbInstanceOutput_vpcSubnetIds})
-var sGetDbInstanceOutput_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetDbInstanceOutput_publiclyAccessible})
-var sGetDbInstanceOutput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eGetDbInstanceOutput_vpcSecurityGroupIds})
-var sGetDbInstanceOutput_dbParameterGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupIdentifier", ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetDbInstanceOutput_dbParameterGroupIdentifier})
-var sGetDbInstanceOutput_availabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZone", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDbInstanceOutput_availabilityZone})
-var sGetDbInstanceOutput_secondaryAvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryAvailabilityZone", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDbInstanceOutput_secondaryAvailabilityZone})
-var sGetDbInstanceOutput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetDbInstanceOutput_logDeliveryConfiguration})
-var sGetDbInstanceOutput_influxAuthParametersSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "influxAuthParametersSecretArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDbInstanceOutput_influxAuthParametersSecretArn})
-var sGetDbInstanceOutput_dbClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterId", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eGetDbInstanceOutput_dbClusterId})
-var sGetDbInstanceOutput_instanceMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceMode", ID: &iInstanceMode, Members: &mInstanceMode, Type: smithy.ShapeTypeEnum, Ext: &eGetDbInstanceOutput_instanceMode})
-var sGetDbInstanceOutput_instanceModes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceModes", ID: &i_InstanceModeList, Members: &m_InstanceModeList, Type: smithy.ShapeTypeList, Ext: &eGetDbInstanceOutput_instanceModes})
-var sGetDbInstanceOutput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eGetDbInstanceOutput_maintenanceSchedule})
-var sGetDbInstanceOutput_lastMaintenanceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastMaintenanceTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDbInstanceOutput_lastMaintenanceTime})
-var sGetDbInstanceOutput_nextMaintenanceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextMaintenanceTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDbInstanceOutput_nextMaintenanceTime})
-var sGetDbInstanceOutput_dbBackupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbBackupConfigurations", ID: &i_DbBackupConfigurationOutputList, Members: &m_DbBackupConfigurationOutputList, Type: smithy.ShapeTypeList, Ext: &eGetDbInstanceOutput_dbBackupConfigurations})
-var sGetDbInstanceOutput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eGetDbInstanceOutput_kmsKeyId})
-var sGetDbParameterGroupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDbParameterGroupInput, Members: &mGetDbParameterGroupInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDbParameterGroupInput})
-var sGetDbParameterGroupInput_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetDbParameterGroupInput_identifier})
-var sGetDbParameterGroupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDbParameterGroupOutput, Members: &mGetDbParameterGroupOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDbParameterGroupOutput})
-var sGetDbParameterGroupOutput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbParameterGroupId, Type: smithy.ShapeTypeString, Ext: &eGetDbParameterGroupOutput_id})
-var sGetDbParameterGroupOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbParameterGroupName, Type: smithy.ShapeTypeString, Ext: &eGetDbParameterGroupOutput_name})
-var sGetDbParameterGroupOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetDbParameterGroupOutput_arn})
-var sGetDbParameterGroupOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDbParameterGroupOutput_description})
-var sGetDbParameterGroupOutput_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &iParameters, Members: &mParameters, Type: smithy.ShapeTypeUnion, Ext: &eGetDbParameterGroupOutput_parameters})
-var sListDbBackupsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbBackupsInput, Members: &mListDbBackupsInput, Type: smithy.ShapeTypeStructure, Ext: &eListDbBackupsInput})
-var sListDbBackupsInput_dbResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbResourceId", ID: &i_DbResourceId, Type: smithy.ShapeTypeString, Ext: &eListDbBackupsInput_dbResourceId})
-var sListDbBackupsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDbBackupsInput_nextToken})
-var sListDbBackupsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDbBackupsInput_maxResults})
-var sListDbBackupsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbBackupsOutput, Members: &mListDbBackupsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDbBackupsOutput})
-var sListDbBackupsOutput_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_DbBackupSummaryList, Members: &m_DbBackupSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDbBackupsOutput_items})
-var sListDbBackupsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDbBackupsOutput_nextToken})
-var sListDbClustersInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbClustersInput, Members: &mListDbClustersInput, Type: smithy.ShapeTypeStructure, Ext: &eListDbClustersInput})
-var sListDbClustersInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDbClustersInput_nextToken})
-var sListDbClustersInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDbClustersInput_maxResults})
-var sListDbClustersOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbClustersOutput, Members: &mListDbClustersOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDbClustersOutput})
-var sListDbClustersOutput_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_DbClusterSummaryList, Members: &m_DbClusterSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDbClustersOutput_items})
-var sListDbClustersOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDbClustersOutput_nextToken})
-var sListDbInstancesForClusterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbInstancesForClusterInput, Members: &mListDbInstancesForClusterInput, Type: smithy.ShapeTypeStructure, Ext: &eListDbInstancesForClusterInput})
-var sListDbInstancesForClusterInput_dbClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterId", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eListDbInstancesForClusterInput_dbClusterId})
-var sListDbInstancesForClusterInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDbInstancesForClusterInput_nextToken})
-var sListDbInstancesForClusterInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDbInstancesForClusterInput_maxResults})
-var sListDbInstancesForClusterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbInstancesForClusterOutput, Members: &mListDbInstancesForClusterOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDbInstancesForClusterOutput})
-var sListDbInstancesForClusterOutput_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_DbInstanceForClusterSummaryList, Members: &m_DbInstanceForClusterSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDbInstancesForClusterOutput_items})
-var sListDbInstancesForClusterOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDbInstancesForClusterOutput_nextToken})
-var sListDbInstancesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbInstancesInput, Members: &mListDbInstancesInput, Type: smithy.ShapeTypeStructure, Ext: &eListDbInstancesInput})
-var sListDbInstancesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDbInstancesInput_nextToken})
-var sListDbInstancesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDbInstancesInput_maxResults})
-var sListDbInstancesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbInstancesOutput, Members: &mListDbInstancesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDbInstancesOutput})
-var sListDbInstancesOutput_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_DbInstanceSummaryList, Members: &m_DbInstanceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDbInstancesOutput_items})
-var sListDbInstancesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDbInstancesOutput_nextToken})
-var sListDbParameterGroupsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbParameterGroupsInput, Members: &mListDbParameterGroupsInput, Type: smithy.ShapeTypeStructure, Ext: &eListDbParameterGroupsInput})
-var sListDbParameterGroupsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDbParameterGroupsInput_nextToken})
-var sListDbParameterGroupsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDbParameterGroupsInput_maxResults})
-var sListDbParameterGroupsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDbParameterGroupsOutput, Members: &mListDbParameterGroupsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDbParameterGroupsOutput})
-var sListDbParameterGroupsOutput_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_DbParameterGroupSummaryList, Members: &m_DbParameterGroupSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDbParameterGroupsOutput_items})
-var sListDbParameterGroupsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDbParameterGroupsOutput_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_ResponseTagMap, Members: &m_ResponseTagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sRebootDbClusterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRebootDbClusterInput, Members: &mRebootDbClusterInput, Type: smithy.ShapeTypeStructure, Ext: &eRebootDbClusterInput})
-var sRebootDbClusterInput_dbClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterId", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eRebootDbClusterInput_dbClusterId})
-var sRebootDbClusterInput_instanceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceIds", ID: &i_DbInstanceIdList, Members: &m_DbInstanceIdList, Type: smithy.ShapeTypeList, Ext: &eRebootDbClusterInput_instanceIds})
-var sRebootDbClusterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRebootDbClusterOutput, Members: &mRebootDbClusterOutput, Type: smithy.ShapeTypeStructure, Ext: &eRebootDbClusterOutput})
-var sRebootDbClusterOutput_dbClusterStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterStatus", ID: &iClusterStatus, Members: &mClusterStatus, Type: smithy.ShapeTypeEnum, Ext: &eRebootDbClusterOutput_dbClusterStatus})
-var sRebootDbInstanceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRebootDbInstanceInput, Members: &mRebootDbInstanceInput, Type: smithy.ShapeTypeStructure, Ext: &eRebootDbInstanceInput})
-var sRebootDbInstanceInput_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_DbInstanceIdentifier, Type: smithy.ShapeTypeString, Ext: &eRebootDbInstanceInput_identifier})
-var sRebootDbInstanceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRebootDbInstanceOutput, Members: &mRebootDbInstanceOutput, Type: smithy.ShapeTypeStructure, Ext: &eRebootDbInstanceOutput})
-var sRebootDbInstanceOutput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbInstanceId, Type: smithy.ShapeTypeString, Ext: &eRebootDbInstanceOutput_id})
-var sRebootDbInstanceOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbInstanceName, Type: smithy.ShapeTypeString, Ext: &eRebootDbInstanceOutput_name})
-var sRebootDbInstanceOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRebootDbInstanceOutput_arn})
-var sRebootDbInstanceOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eRebootDbInstanceOutput_status})
-var sRebootDbInstanceOutput_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRebootDbInstanceOutput_endpoint})
-var sRebootDbInstanceOutput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eRebootDbInstanceOutput_port})
-var sRebootDbInstanceOutput_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eRebootDbInstanceOutput_networkType})
-var sRebootDbInstanceOutput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eRebootDbInstanceOutput_dbInstanceType})
-var sRebootDbInstanceOutput_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eRebootDbInstanceOutput_dbStorageType})
-var sRebootDbInstanceOutput_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eRebootDbInstanceOutput_allocatedStorage})
-var sRebootDbInstanceOutput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iDeploymentType, Members: &mDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eRebootDbInstanceOutput_deploymentType})
-var sRebootDbInstanceOutput_vpcSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSubnetIds", ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &eRebootDbInstanceOutput_vpcSubnetIds})
-var sRebootDbInstanceOutput_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eRebootDbInstanceOutput_publiclyAccessible})
-var sRebootDbInstanceOutput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eRebootDbInstanceOutput_vpcSecurityGroupIds})
-var sRebootDbInstanceOutput_dbParameterGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupIdentifier", ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eRebootDbInstanceOutput_dbParameterGroupIdentifier})
-var sRebootDbInstanceOutput_availabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZone", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRebootDbInstanceOutput_availabilityZone})
-var sRebootDbInstanceOutput_secondaryAvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryAvailabilityZone", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRebootDbInstanceOutput_secondaryAvailabilityZone})
-var sRebootDbInstanceOutput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRebootDbInstanceOutput_logDeliveryConfiguration})
-var sRebootDbInstanceOutput_influxAuthParametersSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "influxAuthParametersSecretArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRebootDbInstanceOutput_influxAuthParametersSecretArn})
-var sRebootDbInstanceOutput_dbClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterId", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eRebootDbInstanceOutput_dbClusterId})
-var sRebootDbInstanceOutput_instanceMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceMode", ID: &iInstanceMode, Members: &mInstanceMode, Type: smithy.ShapeTypeEnum, Ext: &eRebootDbInstanceOutput_instanceMode})
-var sRebootDbInstanceOutput_instanceModes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceModes", ID: &i_InstanceModeList, Members: &m_InstanceModeList, Type: smithy.ShapeTypeList, Ext: &eRebootDbInstanceOutput_instanceModes})
-var sRebootDbInstanceOutput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eRebootDbInstanceOutput_maintenanceSchedule})
-var sRebootDbInstanceOutput_lastMaintenanceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastMaintenanceTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eRebootDbInstanceOutput_lastMaintenanceTime})
-var sRebootDbInstanceOutput_nextMaintenanceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextMaintenanceTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eRebootDbInstanceOutput_nextMaintenanceTime})
-var sRebootDbInstanceOutput_dbBackupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbBackupConfigurations", ID: &i_DbBackupConfigurationOutputList, Members: &m_DbBackupConfigurationOutputList, Type: smithy.ShapeTypeList, Ext: &eRebootDbInstanceOutput_dbBackupConfigurations})
-var sRebootDbInstanceOutput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eRebootDbInstanceOutput_kmsKeyId})
-var sRestoreFromDbBackupInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreFromDbBackupInput, Members: &mRestoreFromDbBackupInput, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFromDbBackupInput})
-var sRestoreFromDbBackupInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbResourceName, Type: smithy.ShapeTypeString, Ext: &eRestoreFromDbBackupInput_name})
-var sRestoreFromDbBackupInput_dbBackupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbBackupId", ID: &i_DbBackupId, Type: smithy.ShapeTypeString, Ext: &eRestoreFromDbBackupInput_dbBackupId})
-var sRestoreFromDbBackupInput_restoreToTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restoreToTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eRestoreFromDbBackupInput_restoreToTime})
-var sRestoreFromDbBackupInput_restoreMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restoreMode", ID: &iRestoreMode, Members: &mRestoreMode, Type: smithy.ShapeTypeEnum, Ext: &eRestoreFromDbBackupInput_restoreMode})
-var sRestoreFromDbBackupInput_vpcSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSubnetIds", ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &eRestoreFromDbBackupInput_vpcSubnetIds})
-var sRestoreFromDbBackupInput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eRestoreFromDbBackupInput_vpcSecurityGroupIds})
-var sRestoreFromDbBackupInput_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eRestoreFromDbBackupInput_publiclyAccessible})
-var sRestoreFromDbBackupInput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFromDbBackupInput_logDeliveryConfiguration})
-var sRestoreFromDbBackupInput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFromDbBackupInput_maintenanceSchedule})
-var sRestoreFromDbBackupInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_RequestTagMap, Members: &m_RequestTagMap, Type: smithy.ShapeTypeMap, Ext: &eRestoreFromDbBackupInput_tags})
-var sRestoreFromDbBackupInput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eRestoreFromDbBackupInput_port})
-var sRestoreFromDbBackupInput_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eRestoreFromDbBackupInput_networkType})
-var sRestoreFromDbBackupInput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iResourceDeploymentType, Members: &mResourceDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eRestoreFromDbBackupInput_deploymentType})
-var sRestoreFromDbBackupInput_dbBackupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbBackupConfigurations", ID: &i_DbBackupConfigurationInputList, Members: &m_DbBackupConfigurationInputList, Type: smithy.ShapeTypeList, Ext: &eRestoreFromDbBackupInput_dbBackupConfigurations})
-var sRestoreFromDbBackupInput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eRestoreFromDbBackupInput_kmsKeyId})
-var sRestoreFromDbBackupOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreFromDbBackupOutput, Members: &mRestoreFromDbBackupOutput, Type: smithy.ShapeTypeStructure, Ext: &eRestoreFromDbBackupOutput})
-var sRestoreFromDbBackupOutput_restoredDbResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restoredDbResourceId", ID: &i_DbResourceId, Type: smithy.ShapeTypeString, Ext: &eRestoreFromDbBackupOutput_restoredDbResourceId})
-var sRestoreFromDbBackupOutput_restoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restoreStatus", ID: &iRestoreStatus, Members: &mRestoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eRestoreFromDbBackupOutput_restoreStatus})
-var sRestoreFromDbBackupOutput_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eRestoreFromDbBackupOutput_resourceType})
-var sRestoreFromDbBackupOutput_engineType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engineType", ID: &iEngineType, Members: &mEngineType, Type: smithy.ShapeTypeEnum, Ext: &eRestoreFromDbBackupOutput_engineType})
-var sRestoreFromDbBackupOutput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iResourceDeploymentType, Members: &mResourceDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eRestoreFromDbBackupOutput_deploymentType})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_RequestTagMap, Members: &m_RequestTagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUpdateDbClusterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDbClusterInput, Members: &mUpdateDbClusterInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDbClusterInput})
-var sUpdateDbClusterInput_dbClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterId", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eUpdateDbClusterInput_dbClusterId})
-var sUpdateDbClusterInput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDbClusterInput_logDeliveryConfiguration})
-var sUpdateDbClusterInput_dbParameterGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupIdentifier", ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateDbClusterInput_dbParameterGroupIdentifier})
-var sUpdateDbClusterInput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eUpdateDbClusterInput_port})
-var sUpdateDbClusterInput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDbClusterInput_dbInstanceType})
-var sUpdateDbClusterInput_deploymentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentConfiguration", ID: &iDeploymentConfiguration, Members: &mDeploymentConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateDbClusterInput_deploymentConfiguration})
-var sUpdateDbClusterInput_failoverMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverMode", ID: &iFailoverMode, Members: &mFailoverMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDbClusterInput_failoverMode})
-var sUpdateDbClusterInput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDbClusterInput_maintenanceSchedule})
-var sUpdateDbClusterInput_dbBackupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbBackupConfigurations", ID: &i_DbBackupConfigurationInputList, Members: &m_DbBackupConfigurationInputList, Type: smithy.ShapeTypeList, Ext: &eUpdateDbClusterInput_dbBackupConfigurations})
-var sUpdateDbClusterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDbClusterOutput, Members: &mUpdateDbClusterOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDbClusterOutput})
-var sUpdateDbClusterOutput_dbClusterStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterStatus", ID: &iClusterStatus, Members: &mClusterStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDbClusterOutput_dbClusterStatus})
-var sUpdateDbInstanceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDbInstanceInput, Members: &mUpdateDbInstanceInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDbInstanceInput})
-var sUpdateDbInstanceInput_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_DbInstanceIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateDbInstanceInput_identifier})
-var sUpdateDbInstanceInput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDbInstanceInput_logDeliveryConfiguration})
-var sUpdateDbInstanceInput_dbParameterGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupIdentifier", ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateDbInstanceInput_dbParameterGroupIdentifier})
-var sUpdateDbInstanceInput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eUpdateDbInstanceInput_port})
-var sUpdateDbInstanceInput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDbInstanceInput_dbInstanceType})
-var sUpdateDbInstanceInput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iDeploymentType, Members: &mDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDbInstanceInput_deploymentType})
-var sUpdateDbInstanceInput_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDbInstanceInput_dbStorageType})
-var sUpdateDbInstanceInput_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eUpdateDbInstanceInput_allocatedStorage})
-var sUpdateDbInstanceInput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDbInstanceInput_maintenanceSchedule})
-var sUpdateDbInstanceInput_dbBackupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbBackupConfigurations", ID: &i_DbBackupConfigurationInputList, Members: &m_DbBackupConfigurationInputList, Type: smithy.ShapeTypeList, Ext: &eUpdateDbInstanceInput_dbBackupConfigurations})
-var sUpdateDbInstanceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDbInstanceOutput, Members: &mUpdateDbInstanceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDbInstanceOutput})
-var sUpdateDbInstanceOutput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DbInstanceId, Type: smithy.ShapeTypeString, Ext: &eUpdateDbInstanceOutput_id})
-var sUpdateDbInstanceOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DbInstanceName, Type: smithy.ShapeTypeString, Ext: &eUpdateDbInstanceOutput_name})
-var sUpdateDbInstanceOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateDbInstanceOutput_arn})
-var sUpdateDbInstanceOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDbInstanceOutput_status})
-var sUpdateDbInstanceOutput_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateDbInstanceOutput_endpoint})
-var sUpdateDbInstanceOutput_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eUpdateDbInstanceOutput_port})
-var sUpdateDbInstanceOutput_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDbInstanceOutput_networkType})
-var sUpdateDbInstanceOutput_dbInstanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceType", ID: &iDbInstanceType, Members: &mDbInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDbInstanceOutput_dbInstanceType})
-var sUpdateDbInstanceOutput_dbStorageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbStorageType", ID: &iDbStorageType, Members: &mDbStorageType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDbInstanceOutput_dbStorageType})
-var sUpdateDbInstanceOutput_allocatedStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorage", ID: &i_AllocatedStorage, Type: smithy.ShapeTypeInteger, Ext: &eUpdateDbInstanceOutput_allocatedStorage})
-var sUpdateDbInstanceOutput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &iDeploymentType, Members: &mDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDbInstanceOutput_deploymentType})
-var sUpdateDbInstanceOutput_vpcSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSubnetIds", ID: &i_VpcSubnetIdList, Members: &m_VpcSubnetIdList, Type: smithy.ShapeTypeList, Ext: &eUpdateDbInstanceOutput_vpcSubnetIds})
-var sUpdateDbInstanceOutput_publiclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publiclyAccessible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDbInstanceOutput_publiclyAccessible})
-var sUpdateDbInstanceOutput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_VpcSecurityGroupIdList, Members: &m_VpcSecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eUpdateDbInstanceOutput_vpcSecurityGroupIds})
-var sUpdateDbInstanceOutput_dbParameterGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbParameterGroupIdentifier", ID: &i_DbParameterGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateDbInstanceOutput_dbParameterGroupIdentifier})
-var sUpdateDbInstanceOutput_availabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZone", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateDbInstanceOutput_availabilityZone})
-var sUpdateDbInstanceOutput_secondaryAvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secondaryAvailabilityZone", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateDbInstanceOutput_secondaryAvailabilityZone})
-var sUpdateDbInstanceOutput_logDeliveryConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logDeliveryConfiguration", ID: &iLogDeliveryConfiguration, Members: &mLogDeliveryConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDbInstanceOutput_logDeliveryConfiguration})
-var sUpdateDbInstanceOutput_influxAuthParametersSecretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "influxAuthParametersSecretArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateDbInstanceOutput_influxAuthParametersSecretArn})
-var sUpdateDbInstanceOutput_dbClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterId", ID: &i_DbClusterId, Type: smithy.ShapeTypeString, Ext: &eUpdateDbInstanceOutput_dbClusterId})
-var sUpdateDbInstanceOutput_instanceMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceMode", ID: &iInstanceMode, Members: &mInstanceMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateDbInstanceOutput_instanceMode})
-var sUpdateDbInstanceOutput_instanceModes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceModes", ID: &i_InstanceModeList, Members: &m_InstanceModeList, Type: smithy.ShapeTypeList, Ext: &eUpdateDbInstanceOutput_instanceModes})
-var sUpdateDbInstanceOutput_maintenanceSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maintenanceSchedule", ID: &iMaintenanceSchedule, Members: &mMaintenanceSchedule, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDbInstanceOutput_maintenanceSchedule})
-var sUpdateDbInstanceOutput_lastMaintenanceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastMaintenanceTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateDbInstanceOutput_lastMaintenanceTime})
-var sUpdateDbInstanceOutput_nextMaintenanceTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextMaintenanceTime", ID: &pTimestamp, Traits: &t2, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateDbInstanceOutput_nextMaintenanceTime})
-var sUpdateDbInstanceOutput_dbBackupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbBackupConfigurations", ID: &i_DbBackupConfigurationOutputList, Members: &m_DbBackupConfigurationOutputList, Type: smithy.ShapeTypeList, Ext: &eUpdateDbInstanceOutput_dbBackupConfigurations})
-var sUpdateDbInstanceOutput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eUpdateDbInstanceOutput_kmsKeyId})
-
-var CreateDbBackup = &sCreateDbBackup
-
-var CreateDbCluster = &sCreateDbCluster
-
-var CreateDbInstance = &sCreateDbInstance
-
-var CreateDbParameterGroup = &sCreateDbParameterGroup
-
-var DeleteDbBackup = &sDeleteDbBackup
-
-var DeleteDbCluster = &sDeleteDbCluster
-
-var DeleteDbInstance = &sDeleteDbInstance
-
-var GetDbBackup = &sGetDbBackup
-
-var GetDbCluster = &sGetDbCluster
-
-var GetDbInstance = &sGetDbInstance
-
-var GetDbParameterGroup = &sGetDbParameterGroup
-
-var ListDbBackups = &sListDbBackups
-
-var ListDbClusters = &sListDbClusters
-
-var ListDbInstances = &sListDbInstances
-
-var ListDbInstancesForCluster = &sListDbInstancesForCluster
-
-var ListDbParameterGroups = &sListDbParameterGroups
-
-var ListTagsForResource = &sListTagsForResource
-
-var RebootDbCluster = &sRebootDbCluster
-
-var RebootDbInstance = &sRebootDbInstance
-
-var RestoreFromDbBackup = &sRestoreFromDbBackup
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateDbCluster = &sUpdateDbCluster
-
-var UpdateDbInstance = &sUpdateDbInstance
-
-var _AmazonTimestreamInfluxDB = &s_AmazonTimestreamInfluxDB
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AllocatedStorage = &s_AllocatedStorage
-
-var _Arn = &s_Arn
-
-var _AutomatedBackupRetentionDays = &s_AutomatedBackupRetentionDays
-
-var AutomatedDbBackupType = &sAutomatedDbBackupType
-var AutomatedDbBackupType_HOURLY = &sAutomatedDbBackupType_HOURLY
-var AutomatedDbBackupType_DAILY = &sAutomatedDbBackupType_DAILY
-var AutomatedDbBackupType_WEEKLY = &sAutomatedDbBackupType_WEEKLY
-var AutomatedDbBackupType_MONTHLY = &sAutomatedDbBackupType_MONTHLY
-var AutomatedDbBackupType_CUSTOM_SCHEDULE = &sAutomatedDbBackupType_CUSTOM_SCHEDULE
-var AutomatedDbBackupType_CONTINUOUS = &sAutomatedDbBackupType_CONTINUOUS
-
-var _AwsCronSchedule = &s_AwsCronSchedule
-
-var _Bucket = &s_Bucket
-
-var ClusterConfiguration = &sClusterConfiguration
-var ClusterConfiguration_ingestQueryInstances = &sClusterConfiguration_ingestQueryInstances
-var ClusterConfiguration_queryOnlyInstances = &sClusterConfiguration_queryOnlyInstances
-var ClusterConfiguration_dedicatedCompactor = &sClusterConfiguration_dedicatedCompactor
-
-var ClusterDeploymentType = &sClusterDeploymentType
-var ClusterDeploymentType_MULTI_NODE_READ_REPLICAS = &sClusterDeploymentType_MULTI_NODE_READ_REPLICAS
-
-var ClusterStatus = &sClusterStatus
-var ClusterStatus_CREATING = &sClusterStatus_CREATING
-var ClusterStatus_UPDATING = &sClusterStatus_UPDATING
-var ClusterStatus_DELETING = &sClusterStatus_DELETING
-var ClusterStatus_AVAILABLE = &sClusterStatus_AVAILABLE
-var ClusterStatus_FAILED = &sClusterStatus_FAILED
-var ClusterStatus_DELETED = &sClusterStatus_DELETED
-var ClusterStatus_MAINTENANCE = &sClusterStatus_MAINTENANCE
-var ClusterStatus_UPDATING_INSTANCE_TYPE = &sClusterStatus_UPDATING_INSTANCE_TYPE
-var ClusterStatus_REBOOTING = &sClusterStatus_REBOOTING
-var ClusterStatus_REBOOT_FAILED = &sClusterStatus_REBOOT_FAILED
-var ClusterStatus_PARTIALLY_AVAILABLE = &sClusterStatus_PARTIALLY_AVAILABLE
-var ClusterStatus_RESTORING = &sClusterStatus_RESTORING
-var ClusterStatus_RESTORE_FAILED = &sClusterStatus_RESTORE_FAILED
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var DataFusionRuntimeType = &sDataFusionRuntimeType
-var DataFusionRuntimeType_MULTI_THREAD = &sDataFusionRuntimeType_MULTI_THREAD
-var DataFusionRuntimeType_MULTI_THREAD_ALT = &sDataFusionRuntimeType_MULTI_THREAD_ALT
-
-var _Date = &s_Date
-
-var DbBackupConfiguration = &sDbBackupConfiguration
-var DbBackupConfiguration_type = &sDbBackupConfiguration_type
-var DbBackupConfiguration_retentionDays = &sDbBackupConfiguration_retentionDays
-var DbBackupConfiguration_enabled = &sDbBackupConfiguration_enabled
-var DbBackupConfiguration_customSchedule = &sDbBackupConfiguration_customSchedule
-
-var _DbBackupConfigurationInputList = &s_DbBackupConfigurationInputList
-var _DbBackupConfigurationInputList_member = &s_DbBackupConfigurationInputList_member
-
-var DbBackupConfigurationOutput = &sDbBackupConfigurationOutput
-var DbBackupConfigurationOutput_type = &sDbBackupConfigurationOutput_type
-var DbBackupConfigurationOutput_retentionDays = &sDbBackupConfigurationOutput_retentionDays
-var DbBackupConfigurationOutput_enabled = &sDbBackupConfigurationOutput_enabled
-var DbBackupConfigurationOutput_customSchedule = &sDbBackupConfigurationOutput_customSchedule
-var DbBackupConfigurationOutput_nextAutomatedBackupTime = &sDbBackupConfigurationOutput_nextAutomatedBackupTime
-
-var _DbBackupConfigurationOutputList = &s_DbBackupConfigurationOutputList
-var _DbBackupConfigurationOutputList_member = &s_DbBackupConfigurationOutputList_member
-
-var _DbBackupId = &s_DbBackupId
-
-var _DbBackupName = &s_DbBackupName
-
-var DbBackupStatus = &sDbBackupStatus
-var DbBackupStatus_IN_PROGRESS = &sDbBackupStatus_IN_PROGRESS
-var DbBackupStatus_COMPLETED = &sDbBackupStatus_COMPLETED
-var DbBackupStatus_FAILED = &sDbBackupStatus_FAILED
-var DbBackupStatus_DELETING = &sDbBackupStatus_DELETING
-var DbBackupStatus_DELETED = &sDbBackupStatus_DELETED
-
-var DbBackupSummary = &sDbBackupSummary
-var DbBackupSummary_id = &sDbBackupSummary_id
-var DbBackupSummary_name = &sDbBackupSummary_name
-var DbBackupSummary_arn = &sDbBackupSummary_arn
-var DbBackupSummary_status = &sDbBackupSummary_status
-var DbBackupSummary_createdAt = &sDbBackupSummary_createdAt
-var DbBackupSummary_expiresAfter = &sDbBackupSummary_expiresAfter
-var DbBackupSummary_dbResourceId = &sDbBackupSummary_dbResourceId
-var DbBackupSummary_type = &sDbBackupSummary_type
-var DbBackupSummary_engineType = &sDbBackupSummary_engineType
-var DbBackupSummary_deploymentType = &sDbBackupSummary_deploymentType
-var DbBackupSummary_kmsKeyId = &sDbBackupSummary_kmsKeyId
-
-var _DbBackupSummaryList = &s_DbBackupSummaryList
-var _DbBackupSummaryList_member = &s_DbBackupSummaryList_member
-
-var DbBackupType = &sDbBackupType
-var DbBackupType_HOURLY = &sDbBackupType_HOURLY
-var DbBackupType_DAILY = &sDbBackupType_DAILY
-var DbBackupType_WEEKLY = &sDbBackupType_WEEKLY
-var DbBackupType_MONTHLY = &sDbBackupType_MONTHLY
-var DbBackupType_CUSTOM_SCHEDULE = &sDbBackupType_CUSTOM_SCHEDULE
-var DbBackupType_ON_DEMAND = &sDbBackupType_ON_DEMAND
-var DbBackupType_CONTINUOUS = &sDbBackupType_CONTINUOUS
-
-var _DbClusterId = &s_DbClusterId
-
-var _DbClusterName = &s_DbClusterName
-
-var DbClusterSummary = &sDbClusterSummary
-var DbClusterSummary_id = &sDbClusterSummary_id
-var DbClusterSummary_name = &sDbClusterSummary_name
-var DbClusterSummary_arn = &sDbClusterSummary_arn
-var DbClusterSummary_status = &sDbClusterSummary_status
-var DbClusterSummary_endpoint = &sDbClusterSummary_endpoint
-var DbClusterSummary_readerEndpoint = &sDbClusterSummary_readerEndpoint
-var DbClusterSummary_port = &sDbClusterSummary_port
-var DbClusterSummary_deploymentType = &sDbClusterSummary_deploymentType
-var DbClusterSummary_dbInstanceType = &sDbClusterSummary_dbInstanceType
-var DbClusterSummary_networkType = &sDbClusterSummary_networkType
-var DbClusterSummary_dbStorageType = &sDbClusterSummary_dbStorageType
-var DbClusterSummary_allocatedStorage = &sDbClusterSummary_allocatedStorage
-var DbClusterSummary_engineType = &sDbClusterSummary_engineType
-
-var _DbClusterSummaryList = &s_DbClusterSummaryList
-var _DbClusterSummaryList_member = &s_DbClusterSummaryList_member
-
-var DbInstanceForClusterSummary = &sDbInstanceForClusterSummary
-var DbInstanceForClusterSummary_id = &sDbInstanceForClusterSummary_id
-var DbInstanceForClusterSummary_name = &sDbInstanceForClusterSummary_name
-var DbInstanceForClusterSummary_arn = &sDbInstanceForClusterSummary_arn
-var DbInstanceForClusterSummary_status = &sDbInstanceForClusterSummary_status
-var DbInstanceForClusterSummary_endpoint = &sDbInstanceForClusterSummary_endpoint
-var DbInstanceForClusterSummary_port = &sDbInstanceForClusterSummary_port
-var DbInstanceForClusterSummary_networkType = &sDbInstanceForClusterSummary_networkType
-var DbInstanceForClusterSummary_dbInstanceType = &sDbInstanceForClusterSummary_dbInstanceType
-var DbInstanceForClusterSummary_dbStorageType = &sDbInstanceForClusterSummary_dbStorageType
-var DbInstanceForClusterSummary_allocatedStorage = &sDbInstanceForClusterSummary_allocatedStorage
-var DbInstanceForClusterSummary_deploymentType = &sDbInstanceForClusterSummary_deploymentType
-var DbInstanceForClusterSummary_instanceMode = &sDbInstanceForClusterSummary_instanceMode
-var DbInstanceForClusterSummary_instanceModes = &sDbInstanceForClusterSummary_instanceModes
-
-var _DbInstanceForClusterSummaryList = &s_DbInstanceForClusterSummaryList
-var _DbInstanceForClusterSummaryList_member = &s_DbInstanceForClusterSummaryList_member
-
-var _DbInstanceId = &s_DbInstanceId
-
-var _DbInstanceIdentifier = &s_DbInstanceIdentifier
-
-var _DbInstanceIdList = &s_DbInstanceIdList
-var _DbInstanceIdList_member = &s_DbInstanceIdList_member
-
-var _DbInstanceName = &s_DbInstanceName
-
-var DbInstanceSummary = &sDbInstanceSummary
-var DbInstanceSummary_id = &sDbInstanceSummary_id
-var DbInstanceSummary_name = &sDbInstanceSummary_name
-var DbInstanceSummary_arn = &sDbInstanceSummary_arn
-var DbInstanceSummary_status = &sDbInstanceSummary_status
-var DbInstanceSummary_endpoint = &sDbInstanceSummary_endpoint
-var DbInstanceSummary_port = &sDbInstanceSummary_port
-var DbInstanceSummary_networkType = &sDbInstanceSummary_networkType
-var DbInstanceSummary_dbInstanceType = &sDbInstanceSummary_dbInstanceType
-var DbInstanceSummary_dbStorageType = &sDbInstanceSummary_dbStorageType
-var DbInstanceSummary_allocatedStorage = &sDbInstanceSummary_allocatedStorage
-var DbInstanceSummary_deploymentType = &sDbInstanceSummary_deploymentType
-
-var _DbInstanceSummaryList = &s_DbInstanceSummaryList
-var _DbInstanceSummaryList_member = &s_DbInstanceSummaryList_member
-
-var DbInstanceType = &sDbInstanceType
-var DbInstanceType_DB_INFLUX_MEDIUM = &sDbInstanceType_DB_INFLUX_MEDIUM
-var DbInstanceType_DB_INFLUX_LARGE = &sDbInstanceType_DB_INFLUX_LARGE
-var DbInstanceType_DB_INFLUX_XLARGE = &sDbInstanceType_DB_INFLUX_XLARGE
-var DbInstanceType_DB_INFLUX_2XLARGE = &sDbInstanceType_DB_INFLUX_2XLARGE
-var DbInstanceType_DB_INFLUX_4XLARGE = &sDbInstanceType_DB_INFLUX_4XLARGE
-var DbInstanceType_DB_INFLUX_8XLARGE = &sDbInstanceType_DB_INFLUX_8XLARGE
-var DbInstanceType_DB_INFLUX_12XLARGE = &sDbInstanceType_DB_INFLUX_12XLARGE
-var DbInstanceType_DB_INFLUX_16XLARGE = &sDbInstanceType_DB_INFLUX_16XLARGE
-var DbInstanceType_DB_INFLUX_24XLARGE = &sDbInstanceType_DB_INFLUX_24XLARGE
-
-var _DbParameterGroupId = &s_DbParameterGroupId
-
-var _DbParameterGroupIdentifier = &s_DbParameterGroupIdentifier
-
-var _DbParameterGroupName = &s_DbParameterGroupName
-
-var DbParameterGroupSummary = &sDbParameterGroupSummary
-var DbParameterGroupSummary_id = &sDbParameterGroupSummary_id
-var DbParameterGroupSummary_name = &sDbParameterGroupSummary_name
-var DbParameterGroupSummary_arn = &sDbParameterGroupSummary_arn
-var DbParameterGroupSummary_description = &sDbParameterGroupSummary_description
-
-var _DbParameterGroupSummaryList = &s_DbParameterGroupSummaryList
-var _DbParameterGroupSummaryList_member = &s_DbParameterGroupSummaryList_member
-
-var _DbResourceId = &s_DbResourceId
-
-var _DbResourceName = &s_DbResourceName
-
-var DbStorageType = &sDbStorageType
-var DbStorageType_INFLUX_IO_INCLUDED_T1 = &sDbStorageType_INFLUX_IO_INCLUDED_T1
-var DbStorageType_INFLUX_IO_INCLUDED_T2 = &sDbStorageType_INFLUX_IO_INCLUDED_T2
-var DbStorageType_INFLUX_IO_INCLUDED_T3 = &sDbStorageType_INFLUX_IO_INCLUDED_T3
-
-var DeploymentConfiguration = &sDeploymentConfiguration
-var DeploymentConfiguration_InfluxDBv3Enterprise = &sDeploymentConfiguration_InfluxDBv3Enterprise
-
-var DeploymentType = &sDeploymentType
-var DeploymentType_SINGLE_AZ = &sDeploymentType_SINGLE_AZ
-var DeploymentType_WITH_MULTIAZ_STANDBY = &sDeploymentType_WITH_MULTIAZ_STANDBY
-
-var Duration = &sDuration
-var Duration_durationType = &sDuration_durationType
-var Duration_value = &sDuration_value
-
-var DurationType = &sDurationType
-var DurationType_HOURS = &sDurationType_HOURS
-var DurationType_MINUTES = &sDurationType_MINUTES
-var DurationType_SECONDS = &sDurationType_SECONDS
-var DurationType_MILLISECONDS = &sDurationType_MILLISECONDS
-var DurationType_DAYS = &sDurationType_DAYS
-
-var EngineType = &sEngineType
-var EngineType_INFLUXDB_V2 = &sEngineType_INFLUXDB_V2
-var EngineType_INFLUXDB_V3_CORE = &sEngineType_INFLUXDB_V3_CORE
-var EngineType_INFLUXDB_V3_ENTERPRISE = &sEngineType_INFLUXDB_V3_ENTERPRISE
-
-var FailoverMode = &sFailoverMode
-var FailoverMode_AUTOMATIC = &sFailoverMode_AUTOMATIC
-var FailoverMode_NO_FAILOVER = &sFailoverMode_NO_FAILOVER
-
-var _IanaTimezone = &s_IanaTimezone
-
-var InfluxDBv2Parameters = &sInfluxDBv2Parameters
-var InfluxDBv2Parameters_fluxLogEnabled = &sInfluxDBv2Parameters_fluxLogEnabled
-var InfluxDBv2Parameters_logLevel = &sInfluxDBv2Parameters_logLevel
-var InfluxDBv2Parameters_noTasks = &sInfluxDBv2Parameters_noTasks
-var InfluxDBv2Parameters_queryConcurrency = &sInfluxDBv2Parameters_queryConcurrency
-var InfluxDBv2Parameters_queryQueueSize = &sInfluxDBv2Parameters_queryQueueSize
-var InfluxDBv2Parameters_tracingType = &sInfluxDBv2Parameters_tracingType
-var InfluxDBv2Parameters_metricsDisabled = &sInfluxDBv2Parameters_metricsDisabled
-var InfluxDBv2Parameters_httpIdleTimeout = &sInfluxDBv2Parameters_httpIdleTimeout
-var InfluxDBv2Parameters_httpReadHeaderTimeout = &sInfluxDBv2Parameters_httpReadHeaderTimeout
-var InfluxDBv2Parameters_httpReadTimeout = &sInfluxDBv2Parameters_httpReadTimeout
-var InfluxDBv2Parameters_httpWriteTimeout = &sInfluxDBv2Parameters_httpWriteTimeout
-var InfluxDBv2Parameters_influxqlMaxSelectBuckets = &sInfluxDBv2Parameters_influxqlMaxSelectBuckets
-var InfluxDBv2Parameters_influxqlMaxSelectPoint = &sInfluxDBv2Parameters_influxqlMaxSelectPoint
-var InfluxDBv2Parameters_influxqlMaxSelectSeries = &sInfluxDBv2Parameters_influxqlMaxSelectSeries
-var InfluxDBv2Parameters_pprofDisabled = &sInfluxDBv2Parameters_pprofDisabled
-var InfluxDBv2Parameters_queryInitialMemoryBytes = &sInfluxDBv2Parameters_queryInitialMemoryBytes
-var InfluxDBv2Parameters_queryMaxMemoryBytes = &sInfluxDBv2Parameters_queryMaxMemoryBytes
-var InfluxDBv2Parameters_queryMemoryBytes = &sInfluxDBv2Parameters_queryMemoryBytes
-var InfluxDBv2Parameters_sessionLength = &sInfluxDBv2Parameters_sessionLength
-var InfluxDBv2Parameters_sessionRenewDisabled = &sInfluxDBv2Parameters_sessionRenewDisabled
-var InfluxDBv2Parameters_storageCacheMaxMemorySize = &sInfluxDBv2Parameters_storageCacheMaxMemorySize
-var InfluxDBv2Parameters_storageCacheSnapshotMemorySize = &sInfluxDBv2Parameters_storageCacheSnapshotMemorySize
-var InfluxDBv2Parameters_storageCacheSnapshotWriteColdDuration = &sInfluxDBv2Parameters_storageCacheSnapshotWriteColdDuration
-var InfluxDBv2Parameters_storageCompactFullWriteColdDuration = &sInfluxDBv2Parameters_storageCompactFullWriteColdDuration
-var InfluxDBv2Parameters_storageCompactThroughputBurst = &sInfluxDBv2Parameters_storageCompactThroughputBurst
-var InfluxDBv2Parameters_storageMaxConcurrentCompactions = &sInfluxDBv2Parameters_storageMaxConcurrentCompactions
-var InfluxDBv2Parameters_storageMaxIndexLogFileSize = &sInfluxDBv2Parameters_storageMaxIndexLogFileSize
-var InfluxDBv2Parameters_storageNoValidateFieldSize = &sInfluxDBv2Parameters_storageNoValidateFieldSize
-var InfluxDBv2Parameters_storageRetentionCheckInterval = &sInfluxDBv2Parameters_storageRetentionCheckInterval
-var InfluxDBv2Parameters_storageSeriesFileMaxConcurrentSnapshotCompactions = &sInfluxDBv2Parameters_storageSeriesFileMaxConcurrentSnapshotCompactions
-var InfluxDBv2Parameters_storageSeriesIdSetCacheSize = &sInfluxDBv2Parameters_storageSeriesIdSetCacheSize
-var InfluxDBv2Parameters_storageWalMaxConcurrentWrites = &sInfluxDBv2Parameters_storageWalMaxConcurrentWrites
-var InfluxDBv2Parameters_storageWalMaxWriteDelay = &sInfluxDBv2Parameters_storageWalMaxWriteDelay
-var InfluxDBv2Parameters_uiDisabled = &sInfluxDBv2Parameters_uiDisabled
-
-var InfluxDBv3CoreParameters = &sInfluxDBv3CoreParameters
-var InfluxDBv3CoreParameters_queryFileLimit = &sInfluxDBv3CoreParameters_queryFileLimit
-var InfluxDBv3CoreParameters_queryLogSize = &sInfluxDBv3CoreParameters_queryLogSize
-var InfluxDBv3CoreParameters_logFilter = &sInfluxDBv3CoreParameters_logFilter
-var InfluxDBv3CoreParameters_logFormat = &sInfluxDBv3CoreParameters_logFormat
-var InfluxDBv3CoreParameters_dataFusionNumThreads = &sInfluxDBv3CoreParameters_dataFusionNumThreads
-var InfluxDBv3CoreParameters_dataFusionRuntimeType = &sInfluxDBv3CoreParameters_dataFusionRuntimeType
-var InfluxDBv3CoreParameters_dataFusionRuntimeDisableLifoSlot = &sInfluxDBv3CoreParameters_dataFusionRuntimeDisableLifoSlot
-var InfluxDBv3CoreParameters_dataFusionRuntimeEventInterval = &sInfluxDBv3CoreParameters_dataFusionRuntimeEventInterval
-var InfluxDBv3CoreParameters_dataFusionRuntimeGlobalQueueInterval = &sInfluxDBv3CoreParameters_dataFusionRuntimeGlobalQueueInterval
-var InfluxDBv3CoreParameters_dataFusionRuntimeMaxBlockingThreads = &sInfluxDBv3CoreParameters_dataFusionRuntimeMaxBlockingThreads
-var InfluxDBv3CoreParameters_dataFusionRuntimeMaxIoEventsPerTick = &sInfluxDBv3CoreParameters_dataFusionRuntimeMaxIoEventsPerTick
-var InfluxDBv3CoreParameters_dataFusionRuntimeThreadKeepAlive = &sInfluxDBv3CoreParameters_dataFusionRuntimeThreadKeepAlive
-var InfluxDBv3CoreParameters_dataFusionRuntimeThreadPriority = &sInfluxDBv3CoreParameters_dataFusionRuntimeThreadPriority
-var InfluxDBv3CoreParameters_dataFusionMaxParquetFanout = &sInfluxDBv3CoreParameters_dataFusionMaxParquetFanout
-var InfluxDBv3CoreParameters_dataFusionUseCachedParquetLoader = &sInfluxDBv3CoreParameters_dataFusionUseCachedParquetLoader
-var InfluxDBv3CoreParameters_dataFusionConfig = &sInfluxDBv3CoreParameters_dataFusionConfig
-var InfluxDBv3CoreParameters_maxHttpRequestSize = &sInfluxDBv3CoreParameters_maxHttpRequestSize
-var InfluxDBv3CoreParameters_forceSnapshotMemThreshold = &sInfluxDBv3CoreParameters_forceSnapshotMemThreshold
-var InfluxDBv3CoreParameters_walSnapshotSize = &sInfluxDBv3CoreParameters_walSnapshotSize
-var InfluxDBv3CoreParameters_walMaxWriteBufferSize = &sInfluxDBv3CoreParameters_walMaxWriteBufferSize
-var InfluxDBv3CoreParameters_snapshottedWalFilesToKeep = &sInfluxDBv3CoreParameters_snapshottedWalFilesToKeep
-var InfluxDBv3CoreParameters_preemptiveCacheAge = &sInfluxDBv3CoreParameters_preemptiveCacheAge
-var InfluxDBv3CoreParameters_parquetMemCachePrunePercentage = &sInfluxDBv3CoreParameters_parquetMemCachePrunePercentage
-var InfluxDBv3CoreParameters_parquetMemCachePruneInterval = &sInfluxDBv3CoreParameters_parquetMemCachePruneInterval
-var InfluxDBv3CoreParameters_disableParquetMemCache = &sInfluxDBv3CoreParameters_disableParquetMemCache
-var InfluxDBv3CoreParameters_parquetMemCacheQueryPathDuration = &sInfluxDBv3CoreParameters_parquetMemCacheQueryPathDuration
-var InfluxDBv3CoreParameters_lastCacheEvictionInterval = &sInfluxDBv3CoreParameters_lastCacheEvictionInterval
-var InfluxDBv3CoreParameters_distinctCacheEvictionInterval = &sInfluxDBv3CoreParameters_distinctCacheEvictionInterval
-var InfluxDBv3CoreParameters_gen1Duration = &sInfluxDBv3CoreParameters_gen1Duration
-var InfluxDBv3CoreParameters_execMemPoolBytes = &sInfluxDBv3CoreParameters_execMemPoolBytes
-var InfluxDBv3CoreParameters_parquetMemCacheSize = &sInfluxDBv3CoreParameters_parquetMemCacheSize
-var InfluxDBv3CoreParameters_walReplayFailOnError = &sInfluxDBv3CoreParameters_walReplayFailOnError
-var InfluxDBv3CoreParameters_walReplayConcurrencyLimit = &sInfluxDBv3CoreParameters_walReplayConcurrencyLimit
-var InfluxDBv3CoreParameters_tableIndexCacheMaxEntries = &sInfluxDBv3CoreParameters_tableIndexCacheMaxEntries
-var InfluxDBv3CoreParameters_tableIndexCacheConcurrencyLimit = &sInfluxDBv3CoreParameters_tableIndexCacheConcurrencyLimit
-var InfluxDBv3CoreParameters_gen1LookbackDuration = &sInfluxDBv3CoreParameters_gen1LookbackDuration
-var InfluxDBv3CoreParameters_retentionCheckInterval = &sInfluxDBv3CoreParameters_retentionCheckInterval
-var InfluxDBv3CoreParameters_deleteGracePeriod = &sInfluxDBv3CoreParameters_deleteGracePeriod
-var InfluxDBv3CoreParameters_hardDeleteDefaultDuration = &sInfluxDBv3CoreParameters_hardDeleteDefaultDuration
-var InfluxDBv3CoreParameters_pluginRepositoryUrl = &sInfluxDBv3CoreParameters_pluginRepositoryUrl
-var InfluxDBv3CoreParameters_pluginRepositorySecretArn = &sInfluxDBv3CoreParameters_pluginRepositorySecretArn
-
-var InfluxDBv3EnterpriseDeploymentConfiguration = &sInfluxDBv3EnterpriseDeploymentConfiguration
-var InfluxDBv3EnterpriseDeploymentConfiguration_nodeGroups = &sInfluxDBv3EnterpriseDeploymentConfiguration_nodeGroups
-
-var InfluxDBv3EnterpriseParameters = &sInfluxDBv3EnterpriseParameters
-var InfluxDBv3EnterpriseParameters_queryFileLimit = &sInfluxDBv3EnterpriseParameters_queryFileLimit
-var InfluxDBv3EnterpriseParameters_queryLogSize = &sInfluxDBv3EnterpriseParameters_queryLogSize
-var InfluxDBv3EnterpriseParameters_logFilter = &sInfluxDBv3EnterpriseParameters_logFilter
-var InfluxDBv3EnterpriseParameters_logFormat = &sInfluxDBv3EnterpriseParameters_logFormat
-var InfluxDBv3EnterpriseParameters_dataFusionNumThreads = &sInfluxDBv3EnterpriseParameters_dataFusionNumThreads
-var InfluxDBv3EnterpriseParameters_dataFusionRuntimeType = &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeType
-var InfluxDBv3EnterpriseParameters_dataFusionRuntimeDisableLifoSlot = &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeDisableLifoSlot
-var InfluxDBv3EnterpriseParameters_dataFusionRuntimeEventInterval = &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeEventInterval
-var InfluxDBv3EnterpriseParameters_dataFusionRuntimeGlobalQueueInterval = &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeGlobalQueueInterval
-var InfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxBlockingThreads = &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxBlockingThreads
-var InfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxIoEventsPerTick = &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxIoEventsPerTick
-var InfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadKeepAlive = &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadKeepAlive
-var InfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadPriority = &sInfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadPriority
-var InfluxDBv3EnterpriseParameters_dataFusionMaxParquetFanout = &sInfluxDBv3EnterpriseParameters_dataFusionMaxParquetFanout
-var InfluxDBv3EnterpriseParameters_dataFusionUseCachedParquetLoader = &sInfluxDBv3EnterpriseParameters_dataFusionUseCachedParquetLoader
-var InfluxDBv3EnterpriseParameters_dataFusionConfig = &sInfluxDBv3EnterpriseParameters_dataFusionConfig
-var InfluxDBv3EnterpriseParameters_maxHttpRequestSize = &sInfluxDBv3EnterpriseParameters_maxHttpRequestSize
-var InfluxDBv3EnterpriseParameters_forceSnapshotMemThreshold = &sInfluxDBv3EnterpriseParameters_forceSnapshotMemThreshold
-var InfluxDBv3EnterpriseParameters_walSnapshotSize = &sInfluxDBv3EnterpriseParameters_walSnapshotSize
-var InfluxDBv3EnterpriseParameters_walMaxWriteBufferSize = &sInfluxDBv3EnterpriseParameters_walMaxWriteBufferSize
-var InfluxDBv3EnterpriseParameters_snapshottedWalFilesToKeep = &sInfluxDBv3EnterpriseParameters_snapshottedWalFilesToKeep
-var InfluxDBv3EnterpriseParameters_preemptiveCacheAge = &sInfluxDBv3EnterpriseParameters_preemptiveCacheAge
-var InfluxDBv3EnterpriseParameters_parquetMemCachePrunePercentage = &sInfluxDBv3EnterpriseParameters_parquetMemCachePrunePercentage
-var InfluxDBv3EnterpriseParameters_parquetMemCachePruneInterval = &sInfluxDBv3EnterpriseParameters_parquetMemCachePruneInterval
-var InfluxDBv3EnterpriseParameters_disableParquetMemCache = &sInfluxDBv3EnterpriseParameters_disableParquetMemCache
-var InfluxDBv3EnterpriseParameters_parquetMemCacheQueryPathDuration = &sInfluxDBv3EnterpriseParameters_parquetMemCacheQueryPathDuration
-var InfluxDBv3EnterpriseParameters_lastCacheEvictionInterval = &sInfluxDBv3EnterpriseParameters_lastCacheEvictionInterval
-var InfluxDBv3EnterpriseParameters_distinctCacheEvictionInterval = &sInfluxDBv3EnterpriseParameters_distinctCacheEvictionInterval
-var InfluxDBv3EnterpriseParameters_gen1Duration = &sInfluxDBv3EnterpriseParameters_gen1Duration
-var InfluxDBv3EnterpriseParameters_execMemPoolBytes = &sInfluxDBv3EnterpriseParameters_execMemPoolBytes
-var InfluxDBv3EnterpriseParameters_parquetMemCacheSize = &sInfluxDBv3EnterpriseParameters_parquetMemCacheSize
-var InfluxDBv3EnterpriseParameters_walReplayFailOnError = &sInfluxDBv3EnterpriseParameters_walReplayFailOnError
-var InfluxDBv3EnterpriseParameters_walReplayConcurrencyLimit = &sInfluxDBv3EnterpriseParameters_walReplayConcurrencyLimit
-var InfluxDBv3EnterpriseParameters_tableIndexCacheMaxEntries = &sInfluxDBv3EnterpriseParameters_tableIndexCacheMaxEntries
-var InfluxDBv3EnterpriseParameters_tableIndexCacheConcurrencyLimit = &sInfluxDBv3EnterpriseParameters_tableIndexCacheConcurrencyLimit
-var InfluxDBv3EnterpriseParameters_gen1LookbackDuration = &sInfluxDBv3EnterpriseParameters_gen1LookbackDuration
-var InfluxDBv3EnterpriseParameters_retentionCheckInterval = &sInfluxDBv3EnterpriseParameters_retentionCheckInterval
-var InfluxDBv3EnterpriseParameters_deleteGracePeriod = &sInfluxDBv3EnterpriseParameters_deleteGracePeriod
-var InfluxDBv3EnterpriseParameters_hardDeleteDefaultDuration = &sInfluxDBv3EnterpriseParameters_hardDeleteDefaultDuration
-var InfluxDBv3EnterpriseParameters_pluginRepositoryUrl = &sInfluxDBv3EnterpriseParameters_pluginRepositoryUrl
-var InfluxDBv3EnterpriseParameters_pluginRepositorySecretArn = &sInfluxDBv3EnterpriseParameters_pluginRepositorySecretArn
-var InfluxDBv3EnterpriseParameters_ingestQueryInstances = &sInfluxDBv3EnterpriseParameters_ingestQueryInstances
-var InfluxDBv3EnterpriseParameters_queryOnlyInstances = &sInfluxDBv3EnterpriseParameters_queryOnlyInstances
-var InfluxDBv3EnterpriseParameters_dedicatedCompactor = &sInfluxDBv3EnterpriseParameters_dedicatedCompactor
-var InfluxDBv3EnterpriseParameters_compactionRowLimit = &sInfluxDBv3EnterpriseParameters_compactionRowLimit
-var InfluxDBv3EnterpriseParameters_compactionMaxNumFilesPerPlan = &sInfluxDBv3EnterpriseParameters_compactionMaxNumFilesPerPlan
-var InfluxDBv3EnterpriseParameters_compactionGen2Duration = &sInfluxDBv3EnterpriseParameters_compactionGen2Duration
-var InfluxDBv3EnterpriseParameters_compactionMultipliers = &sInfluxDBv3EnterpriseParameters_compactionMultipliers
-var InfluxDBv3EnterpriseParameters_compactionCleanupWait = &sInfluxDBv3EnterpriseParameters_compactionCleanupWait
-var InfluxDBv3EnterpriseParameters_compactionCheckInterval = &sInfluxDBv3EnterpriseParameters_compactionCheckInterval
-var InfluxDBv3EnterpriseParameters_lastValueCacheDisableFromHistory = &sInfluxDBv3EnterpriseParameters_lastValueCacheDisableFromHistory
-var InfluxDBv3EnterpriseParameters_distinctValueCacheDisableFromHistory = &sInfluxDBv3EnterpriseParameters_distinctValueCacheDisableFromHistory
-var InfluxDBv3EnterpriseParameters_replicationInterval = &sInfluxDBv3EnterpriseParameters_replicationInterval
-var InfluxDBv3EnterpriseParameters_catalogSyncInterval = &sInfluxDBv3EnterpriseParameters_catalogSyncInterval
-var InfluxDBv3EnterpriseParameters_upgradePachaTree = &sInfluxDBv3EnterpriseParameters_upgradePachaTree
-var InfluxDBv3EnterpriseParameters_walBufferSize = &sInfluxDBv3EnterpriseParameters_walBufferSize
-var InfluxDBv3EnterpriseParameters_snapshotSize = &sInfluxDBv3EnterpriseParameters_snapshotSize
-var InfluxDBv3EnterpriseParameters_snapshotDuration = &sInfluxDBv3EnterpriseParameters_snapshotDuration
-
-var InstanceMode = &sInstanceMode
-var InstanceMode_PRIMARY = &sInstanceMode_PRIMARY
-var InstanceMode_STANDBY = &sInstanceMode_STANDBY
-var InstanceMode_REPLICA = &sInstanceMode_REPLICA
-var InstanceMode_INGEST = &sInstanceMode_INGEST
-var InstanceMode_QUERY = &sInstanceMode_QUERY
-var InstanceMode_COMPACT = &sInstanceMode_COMPACT
-var InstanceMode_PROCESS = &sInstanceMode_PROCESS
-
-var _InstanceModeList = &s_InstanceModeList
-var _InstanceModeList_member = &s_InstanceModeList_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _KmsKeyId = &s_KmsKeyId
-
-var LogDeliveryConfiguration = &sLogDeliveryConfiguration
-var LogDeliveryConfiguration_s3Configuration = &sLogDeliveryConfiguration_s3Configuration
-
-var LogFormats = &sLogFormats
-var LogFormats_FULL = &sLogFormats_FULL
-
-var LogLevel = &sLogLevel
-var LogLevel_DEBUG = &sLogLevel_DEBUG
-var LogLevel_INFO = &sLogLevel_INFO
-var LogLevel_ERROR = &sLogLevel_ERROR
-
-var MaintenanceSchedule = &sMaintenanceSchedule
-var MaintenanceSchedule_timezone = &sMaintenanceSchedule_timezone
-var MaintenanceSchedule_preferredMaintenanceWindow = &sMaintenanceSchedule_preferredMaintenanceWindow
-
-var _MaintenanceWindow = &s_MaintenanceWindow
-
-var _MaxResults = &s_MaxResults
-
-var NetworkType = &sNetworkType
-var NetworkType_IPV4 = &sNetworkType_IPV4
-var NetworkType_DUAL = &sNetworkType_DUAL
-
-var _NextToken = &s_NextToken
-
-var NodeGroup = &sNodeGroup
-var NodeGroup_instanceModes = &sNodeGroup_instanceModes
-var NodeGroup_instanceType = &sNodeGroup_instanceType
-var NodeGroup_count = &sNodeGroup_count
-
-var _NodeGroupList = &s_NodeGroupList
-var _NodeGroupList_member = &s_NodeGroupList_member
-
-var _Organization = &s_Organization
-
-var Parameters = &sParameters
-var Parameters_InfluxDBv2 = &sParameters_InfluxDBv2
-var Parameters_InfluxDBv3Core = &sParameters_InfluxDBv3Core
-var Parameters_InfluxDBv3Enterprise = &sParameters_InfluxDBv3Enterprise
-
-var _Password = &s_Password
-
-var PercentOrAbsoluteLong = &sPercentOrAbsoluteLong
-var PercentOrAbsoluteLong_percent = &sPercentOrAbsoluteLong_percent
-var PercentOrAbsoluteLong_absolute = &sPercentOrAbsoluteLong_absolute
-
-var _PluginRepositorySecretArn = &s_PluginRepositorySecretArn
-
-var _Port = &s_Port
-
-var _RequestTagMap = &s_RequestTagMap
-var _RequestTagMap_key = &s_RequestTagMap_key
-var _RequestTagMap_value = &s_RequestTagMap_value
-
-var ResourceDeploymentType = &sResourceDeploymentType
-var ResourceDeploymentType_SINGLE_AZ = &sResourceDeploymentType_SINGLE_AZ
-var ResourceDeploymentType_WITH_MULTIAZ_STANDBY = &sResourceDeploymentType_WITH_MULTIAZ_STANDBY
-var ResourceDeploymentType_MULTI_NODE_READ_REPLICAS = &sResourceDeploymentType_MULTI_NODE_READ_REPLICAS
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var ResourceType = &sResourceType
-var ResourceType_DB_INSTANCE = &sResourceType_DB_INSTANCE
-var ResourceType_DB_CLUSTER = &sResourceType_DB_CLUSTER
-
-var _ResponseTagMap = &s_ResponseTagMap
-var _ResponseTagMap_key = &s_ResponseTagMap_key
-var _ResponseTagMap_value = &s_ResponseTagMap_value
-
-var RestoreMode = &sRestoreMode
-var RestoreMode_NEW_RESOURCE = &sRestoreMode_NEW_RESOURCE
-var RestoreMode_REPLACE_EXISTING = &sRestoreMode_REPLACE_EXISTING
-
-var RestoreStatus = &sRestoreStatus
-var RestoreStatus_RESTORING = &sRestoreStatus_RESTORING
-
-var _RetentionDays = &s_RetentionDays
-
-var S3Configuration = &sS3Configuration
-var S3Configuration_bucketName = &sS3Configuration_bucketName
-var S3Configuration_enabled = &sS3Configuration_enabled
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var Status = &sStatus
-var Status_CREATING = &sStatus_CREATING
-var Status_AVAILABLE = &sStatus_AVAILABLE
-var Status_DELETING = &sStatus_DELETING
-var Status_MODIFYING = &sStatus_MODIFYING
-var Status_UPDATING = &sStatus_UPDATING
-var Status_DELETED = &sStatus_DELETED
-var Status_FAILED = &sStatus_FAILED
-var Status_UPDATING_DEPLOYMENT_TYPE = &sStatus_UPDATING_DEPLOYMENT_TYPE
-var Status_UPDATING_INSTANCE_TYPE = &sStatus_UPDATING_INSTANCE_TYPE
-var Status_MAINTENANCE = &sStatus_MAINTENANCE
-var Status_REBOOTING = &sStatus_REBOOTING
-var Status_REBOOT_FAILED = &sStatus_REBOOT_FAILED
-var Status_RESTORING = &sStatus_RESTORING
-var Status_RESTORE_FAILED = &sStatus_RESTORE_FAILED
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var TracingType = &sTracingType
-var TracingType_LOG = &sTracingType_LOG
-var TracingType_JAEGER = &sTracingType_JAEGER
-var TracingType_DISABLED = &sTracingType_DISABLED
-
-var _Username = &s_Username
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var _VpcSecurityGroupId = &s_VpcSecurityGroupId
-
-var _VpcSecurityGroupIdList = &s_VpcSecurityGroupIdList
-var _VpcSecurityGroupIdList_member = &s_VpcSecurityGroupIdList_member
-
-var _VpcSubnetId = &s_VpcSubnetId
-
-var _VpcSubnetIdList = &s_VpcSubnetIdList
-var _VpcSubnetIdList_member = &s_VpcSubnetIdList_member
-
-var CreateDbBackupInput = &sCreateDbBackupInput
-var CreateDbBackupInput_name = &sCreateDbBackupInput_name
-var CreateDbBackupInput_dbResourceId = &sCreateDbBackupInput_dbResourceId
-var CreateDbBackupInput_retentionDays = &sCreateDbBackupInput_retentionDays
-var CreateDbBackupInput_tags = &sCreateDbBackupInput_tags
-
-var CreateDbBackupOutput = &sCreateDbBackupOutput
-var CreateDbBackupOutput_id = &sCreateDbBackupOutput_id
-var CreateDbBackupOutput_name = &sCreateDbBackupOutput_name
-var CreateDbBackupOutput_arn = &sCreateDbBackupOutput_arn
-var CreateDbBackupOutput_status = &sCreateDbBackupOutput_status
-var CreateDbBackupOutput_createdAt = &sCreateDbBackupOutput_createdAt
-var CreateDbBackupOutput_expiresAfter = &sCreateDbBackupOutput_expiresAfter
-var CreateDbBackupOutput_dbResourceId = &sCreateDbBackupOutput_dbResourceId
-var CreateDbBackupOutput_type = &sCreateDbBackupOutput_type
-var CreateDbBackupOutput_engineType = &sCreateDbBackupOutput_engineType
-var CreateDbBackupOutput_deploymentType = &sCreateDbBackupOutput_deploymentType
-var CreateDbBackupOutput_kmsKeyId = &sCreateDbBackupOutput_kmsKeyId
-var CreateDbBackupOutput_clusterConfiguration = &sCreateDbBackupOutput_clusterConfiguration
-var CreateDbBackupOutput_deploymentConfiguration = &sCreateDbBackupOutput_deploymentConfiguration
-var CreateDbBackupOutput_dbParameterGroupId = &sCreateDbBackupOutput_dbParameterGroupId
-var CreateDbBackupOutput_dbInstanceType = &sCreateDbBackupOutput_dbInstanceType
-var CreateDbBackupOutput_logDeliveryConfiguration = &sCreateDbBackupOutput_logDeliveryConfiguration
-var CreateDbBackupOutput_failoverMode = &sCreateDbBackupOutput_failoverMode
-var CreateDbBackupOutput_dbStorageType = &sCreateDbBackupOutput_dbStorageType
-var CreateDbBackupOutput_allocatedStorage = &sCreateDbBackupOutput_allocatedStorage
-var CreateDbBackupOutput_vpcSubnetIds = &sCreateDbBackupOutput_vpcSubnetIds
-var CreateDbBackupOutput_vpcSecurityGroupIds = &sCreateDbBackupOutput_vpcSecurityGroupIds
-var CreateDbBackupOutput_publiclyAccessible = &sCreateDbBackupOutput_publiclyAccessible
-var CreateDbBackupOutput_port = &sCreateDbBackupOutput_port
-var CreateDbBackupOutput_networkType = &sCreateDbBackupOutput_networkType
-var CreateDbBackupOutput_influxAuthParametersSecretArn = &sCreateDbBackupOutput_influxAuthParametersSecretArn
-var CreateDbBackupOutput_maintenanceSchedule = &sCreateDbBackupOutput_maintenanceSchedule
-
-var CreateDbClusterInput = &sCreateDbClusterInput
-var CreateDbClusterInput_name = &sCreateDbClusterInput_name
-var CreateDbClusterInput_username = &sCreateDbClusterInput_username
-var CreateDbClusterInput_password = &sCreateDbClusterInput_password
-var CreateDbClusterInput_organization = &sCreateDbClusterInput_organization
-var CreateDbClusterInput_bucket = &sCreateDbClusterInput_bucket
-var CreateDbClusterInput_port = &sCreateDbClusterInput_port
-var CreateDbClusterInput_dbParameterGroupIdentifier = &sCreateDbClusterInput_dbParameterGroupIdentifier
-var CreateDbClusterInput_dbInstanceType = &sCreateDbClusterInput_dbInstanceType
-var CreateDbClusterInput_dbStorageType = &sCreateDbClusterInput_dbStorageType
-var CreateDbClusterInput_allocatedStorage = &sCreateDbClusterInput_allocatedStorage
-var CreateDbClusterInput_networkType = &sCreateDbClusterInput_networkType
-var CreateDbClusterInput_publiclyAccessible = &sCreateDbClusterInput_publiclyAccessible
-var CreateDbClusterInput_vpcSubnetIds = &sCreateDbClusterInput_vpcSubnetIds
-var CreateDbClusterInput_vpcSecurityGroupIds = &sCreateDbClusterInput_vpcSecurityGroupIds
-var CreateDbClusterInput_deploymentType = &sCreateDbClusterInput_deploymentType
-var CreateDbClusterInput_deploymentConfiguration = &sCreateDbClusterInput_deploymentConfiguration
-var CreateDbClusterInput_failoverMode = &sCreateDbClusterInput_failoverMode
-var CreateDbClusterInput_logDeliveryConfiguration = &sCreateDbClusterInput_logDeliveryConfiguration
-var CreateDbClusterInput_maintenanceSchedule = &sCreateDbClusterInput_maintenanceSchedule
-var CreateDbClusterInput_dbBackupConfigurations = &sCreateDbClusterInput_dbBackupConfigurations
-var CreateDbClusterInput_kmsKeyId = &sCreateDbClusterInput_kmsKeyId
-var CreateDbClusterInput_tags = &sCreateDbClusterInput_tags
-
-var CreateDbClusterOutput = &sCreateDbClusterOutput
-var CreateDbClusterOutput_dbClusterId = &sCreateDbClusterOutput_dbClusterId
-var CreateDbClusterOutput_dbClusterStatus = &sCreateDbClusterOutput_dbClusterStatus
-
-var CreateDbInstanceInput = &sCreateDbInstanceInput
-var CreateDbInstanceInput_name = &sCreateDbInstanceInput_name
-var CreateDbInstanceInput_username = &sCreateDbInstanceInput_username
-var CreateDbInstanceInput_password = &sCreateDbInstanceInput_password
-var CreateDbInstanceInput_organization = &sCreateDbInstanceInput_organization
-var CreateDbInstanceInput_bucket = &sCreateDbInstanceInput_bucket
-var CreateDbInstanceInput_dbInstanceType = &sCreateDbInstanceInput_dbInstanceType
-var CreateDbInstanceInput_vpcSubnetIds = &sCreateDbInstanceInput_vpcSubnetIds
-var CreateDbInstanceInput_vpcSecurityGroupIds = &sCreateDbInstanceInput_vpcSecurityGroupIds
-var CreateDbInstanceInput_publiclyAccessible = &sCreateDbInstanceInput_publiclyAccessible
-var CreateDbInstanceInput_dbStorageType = &sCreateDbInstanceInput_dbStorageType
-var CreateDbInstanceInput_allocatedStorage = &sCreateDbInstanceInput_allocatedStorage
-var CreateDbInstanceInput_dbParameterGroupIdentifier = &sCreateDbInstanceInput_dbParameterGroupIdentifier
-var CreateDbInstanceInput_deploymentType = &sCreateDbInstanceInput_deploymentType
-var CreateDbInstanceInput_logDeliveryConfiguration = &sCreateDbInstanceInput_logDeliveryConfiguration
-var CreateDbInstanceInput_maintenanceSchedule = &sCreateDbInstanceInput_maintenanceSchedule
-var CreateDbInstanceInput_tags = &sCreateDbInstanceInput_tags
-var CreateDbInstanceInput_port = &sCreateDbInstanceInput_port
-var CreateDbInstanceInput_networkType = &sCreateDbInstanceInput_networkType
-var CreateDbInstanceInput_dbBackupConfigurations = &sCreateDbInstanceInput_dbBackupConfigurations
-var CreateDbInstanceInput_kmsKeyId = &sCreateDbInstanceInput_kmsKeyId
-
-var CreateDbInstanceOutput = &sCreateDbInstanceOutput
-var CreateDbInstanceOutput_id = &sCreateDbInstanceOutput_id
-var CreateDbInstanceOutput_name = &sCreateDbInstanceOutput_name
-var CreateDbInstanceOutput_arn = &sCreateDbInstanceOutput_arn
-var CreateDbInstanceOutput_status = &sCreateDbInstanceOutput_status
-var CreateDbInstanceOutput_endpoint = &sCreateDbInstanceOutput_endpoint
-var CreateDbInstanceOutput_port = &sCreateDbInstanceOutput_port
-var CreateDbInstanceOutput_networkType = &sCreateDbInstanceOutput_networkType
-var CreateDbInstanceOutput_dbInstanceType = &sCreateDbInstanceOutput_dbInstanceType
-var CreateDbInstanceOutput_dbStorageType = &sCreateDbInstanceOutput_dbStorageType
-var CreateDbInstanceOutput_allocatedStorage = &sCreateDbInstanceOutput_allocatedStorage
-var CreateDbInstanceOutput_deploymentType = &sCreateDbInstanceOutput_deploymentType
-var CreateDbInstanceOutput_vpcSubnetIds = &sCreateDbInstanceOutput_vpcSubnetIds
-var CreateDbInstanceOutput_publiclyAccessible = &sCreateDbInstanceOutput_publiclyAccessible
-var CreateDbInstanceOutput_vpcSecurityGroupIds = &sCreateDbInstanceOutput_vpcSecurityGroupIds
-var CreateDbInstanceOutput_dbParameterGroupIdentifier = &sCreateDbInstanceOutput_dbParameterGroupIdentifier
-var CreateDbInstanceOutput_availabilityZone = &sCreateDbInstanceOutput_availabilityZone
-var CreateDbInstanceOutput_secondaryAvailabilityZone = &sCreateDbInstanceOutput_secondaryAvailabilityZone
-var CreateDbInstanceOutput_logDeliveryConfiguration = &sCreateDbInstanceOutput_logDeliveryConfiguration
-var CreateDbInstanceOutput_influxAuthParametersSecretArn = &sCreateDbInstanceOutput_influxAuthParametersSecretArn
-var CreateDbInstanceOutput_dbClusterId = &sCreateDbInstanceOutput_dbClusterId
-var CreateDbInstanceOutput_instanceMode = &sCreateDbInstanceOutput_instanceMode
-var CreateDbInstanceOutput_instanceModes = &sCreateDbInstanceOutput_instanceModes
-var CreateDbInstanceOutput_maintenanceSchedule = &sCreateDbInstanceOutput_maintenanceSchedule
-var CreateDbInstanceOutput_lastMaintenanceTime = &sCreateDbInstanceOutput_lastMaintenanceTime
-var CreateDbInstanceOutput_nextMaintenanceTime = &sCreateDbInstanceOutput_nextMaintenanceTime
-var CreateDbInstanceOutput_dbBackupConfigurations = &sCreateDbInstanceOutput_dbBackupConfigurations
-var CreateDbInstanceOutput_kmsKeyId = &sCreateDbInstanceOutput_kmsKeyId
-
-var CreateDbParameterGroupInput = &sCreateDbParameterGroupInput
-var CreateDbParameterGroupInput_name = &sCreateDbParameterGroupInput_name
-var CreateDbParameterGroupInput_description = &sCreateDbParameterGroupInput_description
-var CreateDbParameterGroupInput_parameters = &sCreateDbParameterGroupInput_parameters
-var CreateDbParameterGroupInput_tags = &sCreateDbParameterGroupInput_tags
-
-var CreateDbParameterGroupOutput = &sCreateDbParameterGroupOutput
-var CreateDbParameterGroupOutput_id = &sCreateDbParameterGroupOutput_id
-var CreateDbParameterGroupOutput_name = &sCreateDbParameterGroupOutput_name
-var CreateDbParameterGroupOutput_arn = &sCreateDbParameterGroupOutput_arn
-var CreateDbParameterGroupOutput_description = &sCreateDbParameterGroupOutput_description
-var CreateDbParameterGroupOutput_parameters = &sCreateDbParameterGroupOutput_parameters
-
-var DeleteDbBackupInput = &sDeleteDbBackupInput
-var DeleteDbBackupInput_identifier = &sDeleteDbBackupInput_identifier
-
-var DeleteDbBackupOutput = &sDeleteDbBackupOutput
-var DeleteDbBackupOutput_id = &sDeleteDbBackupOutput_id
-var DeleteDbBackupOutput_name = &sDeleteDbBackupOutput_name
-var DeleteDbBackupOutput_arn = &sDeleteDbBackupOutput_arn
-var DeleteDbBackupOutput_status = &sDeleteDbBackupOutput_status
-var DeleteDbBackupOutput_createdAt = &sDeleteDbBackupOutput_createdAt
-var DeleteDbBackupOutput_expiresAfter = &sDeleteDbBackupOutput_expiresAfter
-var DeleteDbBackupOutput_dbResourceId = &sDeleteDbBackupOutput_dbResourceId
-var DeleteDbBackupOutput_type = &sDeleteDbBackupOutput_type
-var DeleteDbBackupOutput_engineType = &sDeleteDbBackupOutput_engineType
-var DeleteDbBackupOutput_deploymentType = &sDeleteDbBackupOutput_deploymentType
-var DeleteDbBackupOutput_kmsKeyId = &sDeleteDbBackupOutput_kmsKeyId
-var DeleteDbBackupOutput_clusterConfiguration = &sDeleteDbBackupOutput_clusterConfiguration
-var DeleteDbBackupOutput_deploymentConfiguration = &sDeleteDbBackupOutput_deploymentConfiguration
-var DeleteDbBackupOutput_dbParameterGroupId = &sDeleteDbBackupOutput_dbParameterGroupId
-var DeleteDbBackupOutput_dbInstanceType = &sDeleteDbBackupOutput_dbInstanceType
-var DeleteDbBackupOutput_logDeliveryConfiguration = &sDeleteDbBackupOutput_logDeliveryConfiguration
-var DeleteDbBackupOutput_failoverMode = &sDeleteDbBackupOutput_failoverMode
-var DeleteDbBackupOutput_dbStorageType = &sDeleteDbBackupOutput_dbStorageType
-var DeleteDbBackupOutput_allocatedStorage = &sDeleteDbBackupOutput_allocatedStorage
-var DeleteDbBackupOutput_vpcSubnetIds = &sDeleteDbBackupOutput_vpcSubnetIds
-var DeleteDbBackupOutput_vpcSecurityGroupIds = &sDeleteDbBackupOutput_vpcSecurityGroupIds
-var DeleteDbBackupOutput_publiclyAccessible = &sDeleteDbBackupOutput_publiclyAccessible
-var DeleteDbBackupOutput_port = &sDeleteDbBackupOutput_port
-var DeleteDbBackupOutput_networkType = &sDeleteDbBackupOutput_networkType
-var DeleteDbBackupOutput_influxAuthParametersSecretArn = &sDeleteDbBackupOutput_influxAuthParametersSecretArn
-var DeleteDbBackupOutput_maintenanceSchedule = &sDeleteDbBackupOutput_maintenanceSchedule
-
-var DeleteDbClusterInput = &sDeleteDbClusterInput
-var DeleteDbClusterInput_dbClusterId = &sDeleteDbClusterInput_dbClusterId
-var DeleteDbClusterInput_retainAutomatedBackups = &sDeleteDbClusterInput_retainAutomatedBackups
-
-var DeleteDbClusterOutput = &sDeleteDbClusterOutput
-var DeleteDbClusterOutput_dbClusterStatus = &sDeleteDbClusterOutput_dbClusterStatus
-
-var DeleteDbInstanceInput = &sDeleteDbInstanceInput
-var DeleteDbInstanceInput_identifier = &sDeleteDbInstanceInput_identifier
-var DeleteDbInstanceInput_retainAutomatedBackups = &sDeleteDbInstanceInput_retainAutomatedBackups
-
-var DeleteDbInstanceOutput = &sDeleteDbInstanceOutput
-var DeleteDbInstanceOutput_id = &sDeleteDbInstanceOutput_id
-var DeleteDbInstanceOutput_name = &sDeleteDbInstanceOutput_name
-var DeleteDbInstanceOutput_arn = &sDeleteDbInstanceOutput_arn
-var DeleteDbInstanceOutput_status = &sDeleteDbInstanceOutput_status
-var DeleteDbInstanceOutput_endpoint = &sDeleteDbInstanceOutput_endpoint
-var DeleteDbInstanceOutput_port = &sDeleteDbInstanceOutput_port
-var DeleteDbInstanceOutput_networkType = &sDeleteDbInstanceOutput_networkType
-var DeleteDbInstanceOutput_dbInstanceType = &sDeleteDbInstanceOutput_dbInstanceType
-var DeleteDbInstanceOutput_dbStorageType = &sDeleteDbInstanceOutput_dbStorageType
-var DeleteDbInstanceOutput_allocatedStorage = &sDeleteDbInstanceOutput_allocatedStorage
-var DeleteDbInstanceOutput_deploymentType = &sDeleteDbInstanceOutput_deploymentType
-var DeleteDbInstanceOutput_vpcSubnetIds = &sDeleteDbInstanceOutput_vpcSubnetIds
-var DeleteDbInstanceOutput_publiclyAccessible = &sDeleteDbInstanceOutput_publiclyAccessible
-var DeleteDbInstanceOutput_vpcSecurityGroupIds = &sDeleteDbInstanceOutput_vpcSecurityGroupIds
-var DeleteDbInstanceOutput_dbParameterGroupIdentifier = &sDeleteDbInstanceOutput_dbParameterGroupIdentifier
-var DeleteDbInstanceOutput_availabilityZone = &sDeleteDbInstanceOutput_availabilityZone
-var DeleteDbInstanceOutput_secondaryAvailabilityZone = &sDeleteDbInstanceOutput_secondaryAvailabilityZone
-var DeleteDbInstanceOutput_logDeliveryConfiguration = &sDeleteDbInstanceOutput_logDeliveryConfiguration
-var DeleteDbInstanceOutput_influxAuthParametersSecretArn = &sDeleteDbInstanceOutput_influxAuthParametersSecretArn
-var DeleteDbInstanceOutput_dbClusterId = &sDeleteDbInstanceOutput_dbClusterId
-var DeleteDbInstanceOutput_instanceMode = &sDeleteDbInstanceOutput_instanceMode
-var DeleteDbInstanceOutput_instanceModes = &sDeleteDbInstanceOutput_instanceModes
-var DeleteDbInstanceOutput_maintenanceSchedule = &sDeleteDbInstanceOutput_maintenanceSchedule
-var DeleteDbInstanceOutput_lastMaintenanceTime = &sDeleteDbInstanceOutput_lastMaintenanceTime
-var DeleteDbInstanceOutput_nextMaintenanceTime = &sDeleteDbInstanceOutput_nextMaintenanceTime
-var DeleteDbInstanceOutput_dbBackupConfigurations = &sDeleteDbInstanceOutput_dbBackupConfigurations
-var DeleteDbInstanceOutput_kmsKeyId = &sDeleteDbInstanceOutput_kmsKeyId
-
-var GetDbBackupInput = &sGetDbBackupInput
-var GetDbBackupInput_identifier = &sGetDbBackupInput_identifier
-
-var GetDbBackupOutput = &sGetDbBackupOutput
-var GetDbBackupOutput_id = &sGetDbBackupOutput_id
-var GetDbBackupOutput_name = &sGetDbBackupOutput_name
-var GetDbBackupOutput_arn = &sGetDbBackupOutput_arn
-var GetDbBackupOutput_status = &sGetDbBackupOutput_status
-var GetDbBackupOutput_createdAt = &sGetDbBackupOutput_createdAt
-var GetDbBackupOutput_expiresAfter = &sGetDbBackupOutput_expiresAfter
-var GetDbBackupOutput_dbResourceId = &sGetDbBackupOutput_dbResourceId
-var GetDbBackupOutput_type = &sGetDbBackupOutput_type
-var GetDbBackupOutput_engineType = &sGetDbBackupOutput_engineType
-var GetDbBackupOutput_deploymentType = &sGetDbBackupOutput_deploymentType
-var GetDbBackupOutput_kmsKeyId = &sGetDbBackupOutput_kmsKeyId
-var GetDbBackupOutput_clusterConfiguration = &sGetDbBackupOutput_clusterConfiguration
-var GetDbBackupOutput_deploymentConfiguration = &sGetDbBackupOutput_deploymentConfiguration
-var GetDbBackupOutput_dbParameterGroupId = &sGetDbBackupOutput_dbParameterGroupId
-var GetDbBackupOutput_dbInstanceType = &sGetDbBackupOutput_dbInstanceType
-var GetDbBackupOutput_logDeliveryConfiguration = &sGetDbBackupOutput_logDeliveryConfiguration
-var GetDbBackupOutput_failoverMode = &sGetDbBackupOutput_failoverMode
-var GetDbBackupOutput_dbStorageType = &sGetDbBackupOutput_dbStorageType
-var GetDbBackupOutput_allocatedStorage = &sGetDbBackupOutput_allocatedStorage
-var GetDbBackupOutput_vpcSubnetIds = &sGetDbBackupOutput_vpcSubnetIds
-var GetDbBackupOutput_vpcSecurityGroupIds = &sGetDbBackupOutput_vpcSecurityGroupIds
-var GetDbBackupOutput_publiclyAccessible = &sGetDbBackupOutput_publiclyAccessible
-var GetDbBackupOutput_port = &sGetDbBackupOutput_port
-var GetDbBackupOutput_networkType = &sGetDbBackupOutput_networkType
-var GetDbBackupOutput_influxAuthParametersSecretArn = &sGetDbBackupOutput_influxAuthParametersSecretArn
-var GetDbBackupOutput_maintenanceSchedule = &sGetDbBackupOutput_maintenanceSchedule
-
-var GetDbClusterInput = &sGetDbClusterInput
-var GetDbClusterInput_dbClusterId = &sGetDbClusterInput_dbClusterId
-
-var GetDbClusterOutput = &sGetDbClusterOutput
-var GetDbClusterOutput_id = &sGetDbClusterOutput_id
-var GetDbClusterOutput_name = &sGetDbClusterOutput_name
-var GetDbClusterOutput_arn = &sGetDbClusterOutput_arn
-var GetDbClusterOutput_status = &sGetDbClusterOutput_status
-var GetDbClusterOutput_endpoint = &sGetDbClusterOutput_endpoint
-var GetDbClusterOutput_readerEndpoint = &sGetDbClusterOutput_readerEndpoint
-var GetDbClusterOutput_port = &sGetDbClusterOutput_port
-var GetDbClusterOutput_deploymentType = &sGetDbClusterOutput_deploymentType
-var GetDbClusterOutput_dbInstanceType = &sGetDbClusterOutput_dbInstanceType
-var GetDbClusterOutput_networkType = &sGetDbClusterOutput_networkType
-var GetDbClusterOutput_dbStorageType = &sGetDbClusterOutput_dbStorageType
-var GetDbClusterOutput_allocatedStorage = &sGetDbClusterOutput_allocatedStorage
-var GetDbClusterOutput_engineType = &sGetDbClusterOutput_engineType
-var GetDbClusterOutput_publiclyAccessible = &sGetDbClusterOutput_publiclyAccessible
-var GetDbClusterOutput_dbParameterGroupIdentifier = &sGetDbClusterOutput_dbParameterGroupIdentifier
-var GetDbClusterOutput_effectiveDbParameterGroupIdentifier = &sGetDbClusterOutput_effectiveDbParameterGroupIdentifier
-var GetDbClusterOutput_logDeliveryConfiguration = &sGetDbClusterOutput_logDeliveryConfiguration
-var GetDbClusterOutput_maintenanceSchedule = &sGetDbClusterOutput_maintenanceSchedule
-var GetDbClusterOutput_lastMaintenanceTime = &sGetDbClusterOutput_lastMaintenanceTime
-var GetDbClusterOutput_nextMaintenanceTime = &sGetDbClusterOutput_nextMaintenanceTime
-var GetDbClusterOutput_influxAuthParametersSecretArn = &sGetDbClusterOutput_influxAuthParametersSecretArn
-var GetDbClusterOutput_vpcSubnetIds = &sGetDbClusterOutput_vpcSubnetIds
-var GetDbClusterOutput_vpcSecurityGroupIds = &sGetDbClusterOutput_vpcSecurityGroupIds
-var GetDbClusterOutput_failoverMode = &sGetDbClusterOutput_failoverMode
-var GetDbClusterOutput_clusterConfiguration = &sGetDbClusterOutput_clusterConfiguration
-var GetDbClusterOutput_deploymentConfiguration = &sGetDbClusterOutput_deploymentConfiguration
-var GetDbClusterOutput_dbBackupConfigurations = &sGetDbClusterOutput_dbBackupConfigurations
-var GetDbClusterOutput_kmsKeyId = &sGetDbClusterOutput_kmsKeyId
-
-var GetDbInstanceInput = &sGetDbInstanceInput
-var GetDbInstanceInput_identifier = &sGetDbInstanceInput_identifier
-
-var GetDbInstanceOutput = &sGetDbInstanceOutput
-var GetDbInstanceOutput_id = &sGetDbInstanceOutput_id
-var GetDbInstanceOutput_name = &sGetDbInstanceOutput_name
-var GetDbInstanceOutput_arn = &sGetDbInstanceOutput_arn
-var GetDbInstanceOutput_status = &sGetDbInstanceOutput_status
-var GetDbInstanceOutput_endpoint = &sGetDbInstanceOutput_endpoint
-var GetDbInstanceOutput_port = &sGetDbInstanceOutput_port
-var GetDbInstanceOutput_networkType = &sGetDbInstanceOutput_networkType
-var GetDbInstanceOutput_dbInstanceType = &sGetDbInstanceOutput_dbInstanceType
-var GetDbInstanceOutput_dbStorageType = &sGetDbInstanceOutput_dbStorageType
-var GetDbInstanceOutput_allocatedStorage = &sGetDbInstanceOutput_allocatedStorage
-var GetDbInstanceOutput_deploymentType = &sGetDbInstanceOutput_deploymentType
-var GetDbInstanceOutput_vpcSubnetIds = &sGetDbInstanceOutput_vpcSubnetIds
-var GetDbInstanceOutput_publiclyAccessible = &sGetDbInstanceOutput_publiclyAccessible
-var GetDbInstanceOutput_vpcSecurityGroupIds = &sGetDbInstanceOutput_vpcSecurityGroupIds
-var GetDbInstanceOutput_dbParameterGroupIdentifier = &sGetDbInstanceOutput_dbParameterGroupIdentifier
-var GetDbInstanceOutput_availabilityZone = &sGetDbInstanceOutput_availabilityZone
-var GetDbInstanceOutput_secondaryAvailabilityZone = &sGetDbInstanceOutput_secondaryAvailabilityZone
-var GetDbInstanceOutput_logDeliveryConfiguration = &sGetDbInstanceOutput_logDeliveryConfiguration
-var GetDbInstanceOutput_influxAuthParametersSecretArn = &sGetDbInstanceOutput_influxAuthParametersSecretArn
-var GetDbInstanceOutput_dbClusterId = &sGetDbInstanceOutput_dbClusterId
-var GetDbInstanceOutput_instanceMode = &sGetDbInstanceOutput_instanceMode
-var GetDbInstanceOutput_instanceModes = &sGetDbInstanceOutput_instanceModes
-var GetDbInstanceOutput_maintenanceSchedule = &sGetDbInstanceOutput_maintenanceSchedule
-var GetDbInstanceOutput_lastMaintenanceTime = &sGetDbInstanceOutput_lastMaintenanceTime
-var GetDbInstanceOutput_nextMaintenanceTime = &sGetDbInstanceOutput_nextMaintenanceTime
-var GetDbInstanceOutput_dbBackupConfigurations = &sGetDbInstanceOutput_dbBackupConfigurations
-var GetDbInstanceOutput_kmsKeyId = &sGetDbInstanceOutput_kmsKeyId
-
-var GetDbParameterGroupInput = &sGetDbParameterGroupInput
-var GetDbParameterGroupInput_identifier = &sGetDbParameterGroupInput_identifier
-
-var GetDbParameterGroupOutput = &sGetDbParameterGroupOutput
-var GetDbParameterGroupOutput_id = &sGetDbParameterGroupOutput_id
-var GetDbParameterGroupOutput_name = &sGetDbParameterGroupOutput_name
-var GetDbParameterGroupOutput_arn = &sGetDbParameterGroupOutput_arn
-var GetDbParameterGroupOutput_description = &sGetDbParameterGroupOutput_description
-var GetDbParameterGroupOutput_parameters = &sGetDbParameterGroupOutput_parameters
-
-var ListDbBackupsInput = &sListDbBackupsInput
-var ListDbBackupsInput_dbResourceId = &sListDbBackupsInput_dbResourceId
-var ListDbBackupsInput_nextToken = &sListDbBackupsInput_nextToken
-var ListDbBackupsInput_maxResults = &sListDbBackupsInput_maxResults
-
-var ListDbBackupsOutput = &sListDbBackupsOutput
-var ListDbBackupsOutput_items = &sListDbBackupsOutput_items
-var ListDbBackupsOutput_nextToken = &sListDbBackupsOutput_nextToken
-
-var ListDbClustersInput = &sListDbClustersInput
-var ListDbClustersInput_nextToken = &sListDbClustersInput_nextToken
-var ListDbClustersInput_maxResults = &sListDbClustersInput_maxResults
-
-var ListDbClustersOutput = &sListDbClustersOutput
-var ListDbClustersOutput_items = &sListDbClustersOutput_items
-var ListDbClustersOutput_nextToken = &sListDbClustersOutput_nextToken
-
-var ListDbInstancesForClusterInput = &sListDbInstancesForClusterInput
-var ListDbInstancesForClusterInput_dbClusterId = &sListDbInstancesForClusterInput_dbClusterId
-var ListDbInstancesForClusterInput_nextToken = &sListDbInstancesForClusterInput_nextToken
-var ListDbInstancesForClusterInput_maxResults = &sListDbInstancesForClusterInput_maxResults
-
-var ListDbInstancesForClusterOutput = &sListDbInstancesForClusterOutput
-var ListDbInstancesForClusterOutput_items = &sListDbInstancesForClusterOutput_items
-var ListDbInstancesForClusterOutput_nextToken = &sListDbInstancesForClusterOutput_nextToken
-
-var ListDbInstancesInput = &sListDbInstancesInput
-var ListDbInstancesInput_nextToken = &sListDbInstancesInput_nextToken
-var ListDbInstancesInput_maxResults = &sListDbInstancesInput_maxResults
-
-var ListDbInstancesOutput = &sListDbInstancesOutput
-var ListDbInstancesOutput_items = &sListDbInstancesOutput_items
-var ListDbInstancesOutput_nextToken = &sListDbInstancesOutput_nextToken
-
-var ListDbParameterGroupsInput = &sListDbParameterGroupsInput
-var ListDbParameterGroupsInput_nextToken = &sListDbParameterGroupsInput_nextToken
-var ListDbParameterGroupsInput_maxResults = &sListDbParameterGroupsInput_maxResults
-
-var ListDbParameterGroupsOutput = &sListDbParameterGroupsOutput
-var ListDbParameterGroupsOutput_items = &sListDbParameterGroupsOutput_items
-var ListDbParameterGroupsOutput_nextToken = &sListDbParameterGroupsOutput_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var RebootDbClusterInput = &sRebootDbClusterInput
-var RebootDbClusterInput_dbClusterId = &sRebootDbClusterInput_dbClusterId
-var RebootDbClusterInput_instanceIds = &sRebootDbClusterInput_instanceIds
-
-var RebootDbClusterOutput = &sRebootDbClusterOutput
-var RebootDbClusterOutput_dbClusterStatus = &sRebootDbClusterOutput_dbClusterStatus
-
-var RebootDbInstanceInput = &sRebootDbInstanceInput
-var RebootDbInstanceInput_identifier = &sRebootDbInstanceInput_identifier
-
-var RebootDbInstanceOutput = &sRebootDbInstanceOutput
-var RebootDbInstanceOutput_id = &sRebootDbInstanceOutput_id
-var RebootDbInstanceOutput_name = &sRebootDbInstanceOutput_name
-var RebootDbInstanceOutput_arn = &sRebootDbInstanceOutput_arn
-var RebootDbInstanceOutput_status = &sRebootDbInstanceOutput_status
-var RebootDbInstanceOutput_endpoint = &sRebootDbInstanceOutput_endpoint
-var RebootDbInstanceOutput_port = &sRebootDbInstanceOutput_port
-var RebootDbInstanceOutput_networkType = &sRebootDbInstanceOutput_networkType
-var RebootDbInstanceOutput_dbInstanceType = &sRebootDbInstanceOutput_dbInstanceType
-var RebootDbInstanceOutput_dbStorageType = &sRebootDbInstanceOutput_dbStorageType
-var RebootDbInstanceOutput_allocatedStorage = &sRebootDbInstanceOutput_allocatedStorage
-var RebootDbInstanceOutput_deploymentType = &sRebootDbInstanceOutput_deploymentType
-var RebootDbInstanceOutput_vpcSubnetIds = &sRebootDbInstanceOutput_vpcSubnetIds
-var RebootDbInstanceOutput_publiclyAccessible = &sRebootDbInstanceOutput_publiclyAccessible
-var RebootDbInstanceOutput_vpcSecurityGroupIds = &sRebootDbInstanceOutput_vpcSecurityGroupIds
-var RebootDbInstanceOutput_dbParameterGroupIdentifier = &sRebootDbInstanceOutput_dbParameterGroupIdentifier
-var RebootDbInstanceOutput_availabilityZone = &sRebootDbInstanceOutput_availabilityZone
-var RebootDbInstanceOutput_secondaryAvailabilityZone = &sRebootDbInstanceOutput_secondaryAvailabilityZone
-var RebootDbInstanceOutput_logDeliveryConfiguration = &sRebootDbInstanceOutput_logDeliveryConfiguration
-var RebootDbInstanceOutput_influxAuthParametersSecretArn = &sRebootDbInstanceOutput_influxAuthParametersSecretArn
-var RebootDbInstanceOutput_dbClusterId = &sRebootDbInstanceOutput_dbClusterId
-var RebootDbInstanceOutput_instanceMode = &sRebootDbInstanceOutput_instanceMode
-var RebootDbInstanceOutput_instanceModes = &sRebootDbInstanceOutput_instanceModes
-var RebootDbInstanceOutput_maintenanceSchedule = &sRebootDbInstanceOutput_maintenanceSchedule
-var RebootDbInstanceOutput_lastMaintenanceTime = &sRebootDbInstanceOutput_lastMaintenanceTime
-var RebootDbInstanceOutput_nextMaintenanceTime = &sRebootDbInstanceOutput_nextMaintenanceTime
-var RebootDbInstanceOutput_dbBackupConfigurations = &sRebootDbInstanceOutput_dbBackupConfigurations
-var RebootDbInstanceOutput_kmsKeyId = &sRebootDbInstanceOutput_kmsKeyId
-
-var RestoreFromDbBackupInput = &sRestoreFromDbBackupInput
-var RestoreFromDbBackupInput_name = &sRestoreFromDbBackupInput_name
-var RestoreFromDbBackupInput_dbBackupId = &sRestoreFromDbBackupInput_dbBackupId
-var RestoreFromDbBackupInput_restoreToTime = &sRestoreFromDbBackupInput_restoreToTime
-var RestoreFromDbBackupInput_restoreMode = &sRestoreFromDbBackupInput_restoreMode
-var RestoreFromDbBackupInput_vpcSubnetIds = &sRestoreFromDbBackupInput_vpcSubnetIds
-var RestoreFromDbBackupInput_vpcSecurityGroupIds = &sRestoreFromDbBackupInput_vpcSecurityGroupIds
-var RestoreFromDbBackupInput_publiclyAccessible = &sRestoreFromDbBackupInput_publiclyAccessible
-var RestoreFromDbBackupInput_logDeliveryConfiguration = &sRestoreFromDbBackupInput_logDeliveryConfiguration
-var RestoreFromDbBackupInput_maintenanceSchedule = &sRestoreFromDbBackupInput_maintenanceSchedule
-var RestoreFromDbBackupInput_tags = &sRestoreFromDbBackupInput_tags
-var RestoreFromDbBackupInput_port = &sRestoreFromDbBackupInput_port
-var RestoreFromDbBackupInput_networkType = &sRestoreFromDbBackupInput_networkType
-var RestoreFromDbBackupInput_deploymentType = &sRestoreFromDbBackupInput_deploymentType
-var RestoreFromDbBackupInput_dbBackupConfigurations = &sRestoreFromDbBackupInput_dbBackupConfigurations
-var RestoreFromDbBackupInput_kmsKeyId = &sRestoreFromDbBackupInput_kmsKeyId
-
-var RestoreFromDbBackupOutput = &sRestoreFromDbBackupOutput
-var RestoreFromDbBackupOutput_restoredDbResourceId = &sRestoreFromDbBackupOutput_restoredDbResourceId
-var RestoreFromDbBackupOutput_restoreStatus = &sRestoreFromDbBackupOutput_restoreStatus
-var RestoreFromDbBackupOutput_resourceType = &sRestoreFromDbBackupOutput_resourceType
-var RestoreFromDbBackupOutput_engineType = &sRestoreFromDbBackupOutput_engineType
-var RestoreFromDbBackupOutput_deploymentType = &sRestoreFromDbBackupOutput_deploymentType
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UpdateDbClusterInput = &sUpdateDbClusterInput
-var UpdateDbClusterInput_dbClusterId = &sUpdateDbClusterInput_dbClusterId
-var UpdateDbClusterInput_logDeliveryConfiguration = &sUpdateDbClusterInput_logDeliveryConfiguration
-var UpdateDbClusterInput_dbParameterGroupIdentifier = &sUpdateDbClusterInput_dbParameterGroupIdentifier
-var UpdateDbClusterInput_port = &sUpdateDbClusterInput_port
-var UpdateDbClusterInput_dbInstanceType = &sUpdateDbClusterInput_dbInstanceType
-var UpdateDbClusterInput_deploymentConfiguration = &sUpdateDbClusterInput_deploymentConfiguration
-var UpdateDbClusterInput_failoverMode = &sUpdateDbClusterInput_failoverMode
-var UpdateDbClusterInput_maintenanceSchedule = &sUpdateDbClusterInput_maintenanceSchedule
-var UpdateDbClusterInput_dbBackupConfigurations = &sUpdateDbClusterInput_dbBackupConfigurations
-
-var UpdateDbClusterOutput = &sUpdateDbClusterOutput
-var UpdateDbClusterOutput_dbClusterStatus = &sUpdateDbClusterOutput_dbClusterStatus
-
-var UpdateDbInstanceInput = &sUpdateDbInstanceInput
-var UpdateDbInstanceInput_identifier = &sUpdateDbInstanceInput_identifier
-var UpdateDbInstanceInput_logDeliveryConfiguration = &sUpdateDbInstanceInput_logDeliveryConfiguration
-var UpdateDbInstanceInput_dbParameterGroupIdentifier = &sUpdateDbInstanceInput_dbParameterGroupIdentifier
-var UpdateDbInstanceInput_port = &sUpdateDbInstanceInput_port
-var UpdateDbInstanceInput_dbInstanceType = &sUpdateDbInstanceInput_dbInstanceType
-var UpdateDbInstanceInput_deploymentType = &sUpdateDbInstanceInput_deploymentType
-var UpdateDbInstanceInput_dbStorageType = &sUpdateDbInstanceInput_dbStorageType
-var UpdateDbInstanceInput_allocatedStorage = &sUpdateDbInstanceInput_allocatedStorage
-var UpdateDbInstanceInput_maintenanceSchedule = &sUpdateDbInstanceInput_maintenanceSchedule
-var UpdateDbInstanceInput_dbBackupConfigurations = &sUpdateDbInstanceInput_dbBackupConfigurations
-
-var UpdateDbInstanceOutput = &sUpdateDbInstanceOutput
-var UpdateDbInstanceOutput_id = &sUpdateDbInstanceOutput_id
-var UpdateDbInstanceOutput_name = &sUpdateDbInstanceOutput_name
-var UpdateDbInstanceOutput_arn = &sUpdateDbInstanceOutput_arn
-var UpdateDbInstanceOutput_status = &sUpdateDbInstanceOutput_status
-var UpdateDbInstanceOutput_endpoint = &sUpdateDbInstanceOutput_endpoint
-var UpdateDbInstanceOutput_port = &sUpdateDbInstanceOutput_port
-var UpdateDbInstanceOutput_networkType = &sUpdateDbInstanceOutput_networkType
-var UpdateDbInstanceOutput_dbInstanceType = &sUpdateDbInstanceOutput_dbInstanceType
-var UpdateDbInstanceOutput_dbStorageType = &sUpdateDbInstanceOutput_dbStorageType
-var UpdateDbInstanceOutput_allocatedStorage = &sUpdateDbInstanceOutput_allocatedStorage
-var UpdateDbInstanceOutput_deploymentType = &sUpdateDbInstanceOutput_deploymentType
-var UpdateDbInstanceOutput_vpcSubnetIds = &sUpdateDbInstanceOutput_vpcSubnetIds
-var UpdateDbInstanceOutput_publiclyAccessible = &sUpdateDbInstanceOutput_publiclyAccessible
-var UpdateDbInstanceOutput_vpcSecurityGroupIds = &sUpdateDbInstanceOutput_vpcSecurityGroupIds
-var UpdateDbInstanceOutput_dbParameterGroupIdentifier = &sUpdateDbInstanceOutput_dbParameterGroupIdentifier
-var UpdateDbInstanceOutput_availabilityZone = &sUpdateDbInstanceOutput_availabilityZone
-var UpdateDbInstanceOutput_secondaryAvailabilityZone = &sUpdateDbInstanceOutput_secondaryAvailabilityZone
-var UpdateDbInstanceOutput_logDeliveryConfiguration = &sUpdateDbInstanceOutput_logDeliveryConfiguration
-var UpdateDbInstanceOutput_influxAuthParametersSecretArn = &sUpdateDbInstanceOutput_influxAuthParametersSecretArn
-var UpdateDbInstanceOutput_dbClusterId = &sUpdateDbInstanceOutput_dbClusterId
-var UpdateDbInstanceOutput_instanceMode = &sUpdateDbInstanceOutput_instanceMode
-var UpdateDbInstanceOutput_instanceModes = &sUpdateDbInstanceOutput_instanceModes
-var UpdateDbInstanceOutput_maintenanceSchedule = &sUpdateDbInstanceOutput_maintenanceSchedule
-var UpdateDbInstanceOutput_lastMaintenanceTime = &sUpdateDbInstanceOutput_lastMaintenanceTime
-var UpdateDbInstanceOutput_nextMaintenanceTime = &sUpdateDbInstanceOutput_nextMaintenanceTime
-var UpdateDbInstanceOutput_dbBackupConfigurations = &sUpdateDbInstanceOutput_dbBackupConfigurations
-var UpdateDbInstanceOutput_kmsKeyId = &sUpdateDbInstanceOutput_kmsKeyId
-
-var AmazonTimestreamInfluxDB = &smithy.ServiceSchema{Schema: &s_AmazonTimestreamInfluxDB, Version: "2023-01-27"}
+var sVSEL = s(&iVSEL, nil, nil, kO, &eVSEL)
+var s6xtD = s(&i6xtD, nil, nil, kO, &e6xtD)
+var sk8PL = s(&ik8PL, nil, nil, kO, &ek8PL)
+var s3kXp = s(&i3kXp, nil, nil, kO, &e3kXp)
+var spoxa = s(&ipoxa, nil, nil, kO, &epoxa)
+var sWO5u = s(&iWO5u, nil, nil, kO, &eWO5u)
+var scHla = s(&icHla, nil, nil, kO, &ecHla)
+var sFaDw = s(&iFaDw, nil, nil, kO, &eFaDw)
+var shxIX = s(&ihxIX, nil, nil, kO, &ehxIX)
+var sgRFm = s(&igRFm, nil, nil, kO, &egRFm)
+var sMbJV = s(&iMbJV, nil, nil, kO, &eMbJV)
+var sdcmv = s(&idcmv, nil, nil, kO, &edcmv)
+var s4Eno = s(&i4Eno, nil, nil, kO, &e4Eno)
+var sqMei = s(&iqMei, nil, nil, kO, &eqMei)
+var swjgc = s(&iwjgc, nil, nil, kO, &ewjgc)
+var swDMm = s(&iwDMm, nil, nil, kO, &ewDMm)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sZise = s(&iZise, nil, nil, kO, &eZise)
+var sU0E1 = s(&iU0E1, nil, nil, kO, &eU0E1)
+var sCSnu = s(&iCSnu, nil, nil, kO, &eCSnu)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sgsCl = s(&igsCl, nil, nil, kO, &egsCl)
+var s4Jh5 = s(&i4Jh5, nil, nil, kO, &e4Jh5)
+var sPk5h = s(&iPk5h, nil, nil, kV, &ePk5h)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var swMQk = s(&iwMQk, nil, nil, ki, &ewMQk)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sWbNy = s(&iWbNy, nil, nil, ki, &eWbNy)
+var stAaE = s(&itAaE, &mtAaE, nil, ke, &etAaE)
+var s9elm = f("HOURLY", &pUnit, nil, nil, kT, &e9elm)
+var sijgK = f("DAILY", &pUnit, nil, nil, kT, &eijgK)
+var sf8av = f("WEEKLY", &pUnit, nil, nil, kT, &ef8av)
+var swd0p = f("MONTHLY", &pUnit, nil, nil, kT, &ewd0p)
+var sHMmX = f("CUSTOM_SCHEDULE", &pUnit, nil, nil, kT, &eHMmX)
+var si0tw = f("CONTINUOUS", &pUnit, nil, nil, kT, &ei0tw)
+var s2zT9 = s(&i2zT9, nil, nil, ks, &e2zT9)
+var sMGay = s(&iMGay, nil, nil, ks, &eMGay)
+var sDplq = s(&iDplq, &mDplq, nil, kT, &eDplq)
+var slyvx = f("ingestQueryInstances", &pInteger, nil, nil, ki, &elyvx)
+var sEvgG = f("queryOnlyInstances", &pInteger, nil, nil, ki, &eEvgG)
+var sty4n = f("dedicatedCompactor", &pBoolean, nil, nil, kz, &ety4n)
+var sKBo7 = s(&iKBo7, &mKBo7, nil, ke, &eKBo7)
+var s4vK3 = f("MULTI_NODE_READ_REPLICAS", &pUnit, nil, nil, kT, &e4vK3)
+var sJYuu = s(&iJYuu, &mJYuu, nil, ke, &eJYuu)
+var sImXu = f("CREATING", &pUnit, nil, nil, kT, &eImXu)
+var sJb6Q = f("UPDATING", &pUnit, nil, nil, kT, &eJb6Q)
+var sev1Y = f("DELETING", &pUnit, nil, nil, kT, &eev1Y)
+var sNggX = f("AVAILABLE", &pUnit, nil, nil, kT, &eNggX)
+var swyWw = f("FAILED", &pUnit, nil, nil, kT, &ewyWw)
+var scTSX = f("DELETED", &pUnit, nil, nil, kT, &ecTSX)
+var suCz3 = f("MAINTENANCE", &pUnit, nil, nil, kT, &euCz3)
+var sNdOa = f("UPDATING_INSTANCE_TYPE", &pUnit, nil, nil, kT, &eNdOa)
+var s1NeE = f("REBOOTING", &pUnit, nil, nil, kT, &e1NeE)
+var sBsgr = f("REBOOT_FAILED", &pUnit, nil, nil, kT, &eBsgr)
+var smd6e = f("PARTIALLY_AVAILABLE", &pUnit, nil, nil, kT, &emd6e)
+var slwsN = f("RESTORING", &pUnit, nil, nil, kT, &elwsN)
+var sl6So = f("RESTORE_FAILED", &pUnit, nil, nil, kT, &el6So)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sTIzh = s(&iTIzh, &mTIzh, nil, ke, &eTIzh)
+var sq0Kc = f("MULTI_THREAD", &pUnit, nil, nil, kT, &eq0Kc)
+var s4vsZ = f("MULTI_THREAD_ALT", &pUnit, nil, nil, kT, &e4vsZ)
+var sLagr = s(&iLagr, nil, nil, ks, &eLagr)
+var sqx9R = s(&iqx9R, &mqx9R, nil, kT, &eqx9R)
+var suvOh = f("type", &itAaE, &mtAaE, nil, ke, &euvOh)
+var slUMJ = f("retentionDays", &iWbNy, nil, nil, ki, &elUMJ)
+var sqc3w = f("enabled", &pBoolean, nil, nil, kz, &eqc3w)
+var sgL1K = f("customSchedule", &i2zT9, nil, nil, ks, &egL1K)
+var sTH4o = s(&iTH4o, &mTH4o, nil, kL, &eTH4o)
+var siHue = f("member", &iqx9R, &mqx9R, nil, kT, &eiHue)
+var sVXUb = s(&iVXUb, &mVXUb, nil, kT, &eVXUb)
+var sJIfj = f("type", &itAaE, &mtAaE, nil, ke, &eJIfj)
+var sUFUk = f("retentionDays", &iWbNy, nil, nil, ki, &eUFUk)
+var s7XhE = f("enabled", &pBoolean, nil, nil, kz, &e7XhE)
+var sefd6 = f("customSchedule", &i2zT9, nil, nil, ks, &eefd6)
+var sYsUK = f("nextAutomatedBackupTime", &pTimestamp, nil, &t3, kt, &eYsUK)
+var sBADF = s(&iBADF, &mBADF, nil, kL, &eBADF)
+var sVqxs = f("member", &iVXUb, &mVXUb, nil, kT, &eVqxs)
+var sywBb = s(&iywBb, nil, nil, ks, &eywBb)
+var soEis = s(&ioEis, nil, nil, ks, &eoEis)
+var sJpjD = s(&iJpjD, &mJpjD, nil, ke, &eJpjD)
+var spBPT = f("IN_PROGRESS", &pUnit, nil, nil, kT, &epBPT)
+var swqLZ = f("COMPLETED", &pUnit, nil, nil, kT, &ewqLZ)
+var sQyIf = f("FAILED", &pUnit, nil, nil, kT, &eQyIf)
+var s1pZl = f("DELETING", &pUnit, nil, nil, kT, &e1pZl)
+var sGZsW = f("DELETED", &pUnit, nil, nil, kT, &eGZsW)
+var srmLF = s(&irmLF, &mrmLF, nil, kT, &ermLF)
+var sM2qD = f("id", &iywBb, nil, nil, ks, &eM2qD)
+var sMGxN = f("name", &ioEis, nil, nil, ks, &eMGxN)
+var sOFYW = f("arn", &ic9eP, nil, nil, ks, &eOFYW)
+var suQ9I = f("status", &iJpjD, &mJpjD, nil, ke, &euQ9I)
+var sj1m7 = f("createdAt", &pTimestamp, nil, &t3, kt, &ej1m7)
+var sLyH4 = f("expiresAfter", &iLagr, nil, nil, ks, &eLyH4)
+var sBVG4 = f("dbResourceId", &i4Ek4, nil, nil, ks, &eBVG4)
+var sxCCH = f("type", &i0YWd, &m0YWd, nil, ke, &exCCH)
+var skHtq = f("engineType", &i52ON, &m52ON, nil, ke, &ekHtq)
+var scpBI = f("deploymentType", &iZiUB, &mZiUB, nil, ke, &ecpBI)
+var snssl = f("kmsKeyId", &iKbe2, nil, nil, ks, &enssl)
+var sC2f2 = s(&iC2f2, &mC2f2, nil, kL, &eC2f2)
+var sv8x8 = f("member", &irmLF, &mrmLF, nil, kT, &ev8x8)
+var s0YWd = s(&i0YWd, &m0YWd, nil, ke, &e0YWd)
+var sa6IF = f("HOURLY", &pUnit, nil, nil, kT, &ea6IF)
+var s5LgO = f("DAILY", &pUnit, nil, nil, kT, &e5LgO)
+var spm0Q = f("WEEKLY", &pUnit, nil, nil, kT, &epm0Q)
+var sB9xv = f("MONTHLY", &pUnit, nil, nil, kT, &eB9xv)
+var sspue = f("CUSTOM_SCHEDULE", &pUnit, nil, nil, kT, &espue)
+var s6V9P = f("ON_DEMAND", &pUnit, nil, nil, kT, &e6V9P)
+var sbkjf = f("CONTINUOUS", &pUnit, nil, nil, kT, &ebkjf)
+var sY35j = s(&iY35j, nil, nil, ks, &eY35j)
+var sqxro = s(&iqxro, nil, nil, ks, &eqxro)
+var sbUVG = s(&ibUVG, &mbUVG, nil, kT, &ebUVG)
+var sG8B7 = f("id", &iY35j, nil, nil, ks, &eG8B7)
+var sNQxF = f("name", &iqxro, nil, nil, ks, &eNQxF)
+var sw64W = f("arn", &ic9eP, nil, nil, ks, &ew64W)
+var sf5Y4 = f("status", &iJYuu, &mJYuu, nil, ke, &ef5Y4)
+var sk2x4 = f("endpoint", &pString, nil, nil, ks, &ek2x4)
+var smhck = f("readerEndpoint", &pString, nil, nil, ks, &emhck)
+var spXy7 = f("port", &iG7Zg, nil, nil, ki, &epXy7)
+var sdW35 = f("deploymentType", &iKBo7, &mKBo7, nil, ke, &edW35)
+var sbnya = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &ebnya)
+var s4Ly5 = f("networkType", &iK960, &mK960, nil, ke, &e4Ly5)
+var snXCI = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &enXCI)
+var sDsYL = f("allocatedStorage", &iwMQk, nil, nil, ki, &eDsYL)
+var scwKK = f("engineType", &i52ON, &m52ON, nil, ke, &ecwKK)
+var sH1bn = s(&iH1bn, &mH1bn, nil, kL, &eH1bn)
+var svXid = f("member", &ibUVG, &mbUVG, nil, kT, &evXid)
+var sFJCp = s(&iFJCp, &mFJCp, nil, kT, &eFJCp)
+var s93PC = f("id", &iFByh, nil, nil, ks, &e93PC)
+var s6c3Y = f("name", &innCA, nil, nil, ks, &e6c3Y)
+var s5Ulg = f("arn", &ic9eP, nil, nil, ks, &e5Ulg)
+var sIQQ7 = f("status", &ic8Ol, &mc8Ol, nil, ke, &eIQQ7)
+var sdOfq = f("endpoint", &pString, nil, nil, ks, &edOfq)
+var sgU6Z = f("port", &iG7Zg, nil, nil, ki, &egU6Z)
+var sq3C5 = f("networkType", &iK960, &mK960, nil, ke, &eq3C5)
+var ssTUG = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &esTUG)
+var s0jps = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &e0jps)
+var s3mb8 = f("allocatedStorage", &iwMQk, nil, nil, ki, &e3mb8)
+var sdRTE = f("deploymentType", &i1MY9, &m1MY9, nil, ke, &edRTE)
+var s0N1x = f("instanceMode", &ismwE, &msmwE, nil, ke, &e0N1x)
+var sbEPH = f("instanceModes", &ika24, &mka24, nil, kL, &ebEPH)
+var sbjaM = s(&ibjaM, &mbjaM, nil, kL, &ebjaM)
+var sKZX7 = f("member", &iFJCp, &mFJCp, nil, kT, &eKZX7)
+var sFByh = s(&iFByh, nil, nil, ks, &eFByh)
+var sQ3e6 = s(&iQ3e6, nil, nil, ks, &eQ3e6)
+var s48A9 = s(&i48A9, &m48A9, nil, kL, &e48A9)
+var syPn4 = f("member", &iFByh, nil, nil, ks, &eyPn4)
+var snnCA = s(&innCA, nil, nil, ks, &ennCA)
+var s6dUv = s(&i6dUv, &m6dUv, nil, kT, &e6dUv)
+var sX2HU = f("id", &iFByh, nil, nil, ks, &eX2HU)
+var sY3x1 = f("name", &innCA, nil, nil, ks, &eY3x1)
+var soPHH = f("arn", &ic9eP, nil, nil, ks, &eoPHH)
+var sHSBs = f("status", &ic8Ol, &mc8Ol, nil, ke, &eHSBs)
+var sQfy9 = f("endpoint", &pString, nil, nil, ks, &eQfy9)
+var sZatw = f("port", &iG7Zg, nil, nil, ki, &eZatw)
+var s9jLc = f("networkType", &iK960, &mK960, nil, ke, &e9jLc)
+var sbPlL = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &ebPlL)
+var sNV6v = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &eNV6v)
+var seAgv = f("allocatedStorage", &iwMQk, nil, nil, ki, &eeAgv)
+var sVrGy = f("deploymentType", &i1MY9, &m1MY9, nil, ke, &eVrGy)
+var schl9 = s(&ichl9, &mchl9, nil, kL, &echl9)
+var sgGGw = f("member", &i6dUv, &m6dUv, nil, kT, &egGGw)
+var smeKo = s(&imeKo, &mmeKo, nil, ke, &emeKo)
+var sQbwj = f("DB_INFLUX_MEDIUM", &pUnit, nil, nil, kT, &eQbwj)
+var s8Lle = f("DB_INFLUX_LARGE", &pUnit, nil, nil, kT, &e8Lle)
+var so8bE = f("DB_INFLUX_XLARGE", &pUnit, nil, nil, kT, &eo8bE)
+var sCNTE = f("DB_INFLUX_2XLARGE", &pUnit, nil, nil, kT, &eCNTE)
+var s9OZ6 = f("DB_INFLUX_4XLARGE", &pUnit, nil, nil, kT, &e9OZ6)
+var sIO92 = f("DB_INFLUX_8XLARGE", &pUnit, nil, nil, kT, &eIO92)
+var sCdgi = f("DB_INFLUX_12XLARGE", &pUnit, nil, nil, kT, &eCdgi)
+var sNE7Y = f("DB_INFLUX_16XLARGE", &pUnit, nil, nil, kT, &eNE7Y)
+var sBEnU = f("DB_INFLUX_24XLARGE", &pUnit, nil, nil, kT, &eBEnU)
+var sDxrE = s(&iDxrE, nil, nil, ks, &eDxrE)
+var sClTt = s(&iClTt, nil, nil, ks, &eClTt)
+var sAwhj = s(&iAwhj, nil, nil, ks, &eAwhj)
+var ssfDH = s(&isfDH, &msfDH, nil, kT, &esfDH)
+var sM9D8 = f("id", &iDxrE, nil, nil, ks, &eM9D8)
+var sLEJl = f("name", &iAwhj, nil, nil, ks, &eLEJl)
+var sLH5A = f("arn", &ic9eP, nil, nil, ks, &eLH5A)
+var sDopb = f("description", &pString, nil, nil, ks, &eDopb)
+var scI57 = s(&icI57, &mcI57, nil, kL, &ecI57)
+var s5HM5 = f("member", &isfDH, &msfDH, nil, kT, &e5HM5)
+var s4Ek4 = s(&i4Ek4, nil, nil, ks, &e4Ek4)
+var sthuB = s(&ithuB, nil, nil, ks, &ethuB)
+var s1pPw = s(&i1pPw, &m1pPw, nil, ke, &e1pPw)
+var sScBL = f("INFLUX_IO_INCLUDED_T1", &pUnit, nil, nil, kT, &eScBL)
+var sDZMv = f("INFLUX_IO_INCLUDED_T2", &pUnit, nil, nil, kT, &eDZMv)
+var svhr1 = f("INFLUX_IO_INCLUDED_T3", &pUnit, nil, nil, kT, &evhr1)
+var s6RCV = s(&i6RCV, &m6RCV, nil, kU, &e6RCV)
+var sRPx8 = f("InfluxDBv3Enterprise", &ia26m, &ma26m, nil, kT, &eRPx8)
+var s1MY9 = s(&i1MY9, &m1MY9, nil, ke, &e1MY9)
+var sIsts = f("SINGLE_AZ", &pUnit, nil, nil, kT, &eIsts)
+var sd915 = f("WITH_MULTIAZ_STANDBY", &pUnit, nil, nil, kT, &ed915)
+var s1XJ7 = s(&i1XJ7, &m1XJ7, nil, kT, &e1XJ7)
+var s9IFB = f("durationType", &iP7Rh, &mP7Rh, nil, ke, &e9IFB)
+var sdEzx = f("value", &pLong, nil, nil, kl, &edEzx)
+var sP7Rh = s(&iP7Rh, &mP7Rh, nil, ke, &eP7Rh)
+var sBkhM = f("HOURS", &pUnit, nil, nil, kT, &eBkhM)
+var sIgPc = f("MINUTES", &pUnit, nil, nil, kT, &eIgPc)
+var scz5o = f("SECONDS", &pUnit, nil, nil, kT, &ecz5o)
+var sPk9n = f("MILLISECONDS", &pUnit, nil, nil, kT, &ePk9n)
+var s19mG = f("DAYS", &pUnit, nil, nil, kT, &e19mG)
+var s52ON = s(&i52ON, &m52ON, nil, ke, &e52ON)
+var sHzKp = f("INFLUXDB_V2", &pUnit, nil, nil, kT, &eHzKp)
+var sbpWf = f("INFLUXDB_V3_CORE", &pUnit, nil, nil, kT, &ebpWf)
+var s6XLo = f("INFLUXDB_V3_ENTERPRISE", &pUnit, nil, nil, kT, &e6XLo)
+var sZmue = s(&iZmue, &mZmue, nil, ke, &eZmue)
+var sb2Qq = f("AUTOMATIC", &pUnit, nil, nil, kT, &eb2Qq)
+var sRNF3 = f("NO_FAILOVER", &pUnit, nil, nil, kT, &eRNF3)
+var sj4GD = s(&ij4GD, nil, nil, ks, &ej4GD)
+var sVCca = s(&iVCca, &mVCca, nil, kT, &eVCca)
+var s66Z8 = f("fluxLogEnabled", &pBoolean, nil, nil, kz, &e66Z8)
+var sgdVd = f("logLevel", &iEq02, &mEq02, nil, ke, &egdVd)
+var swCXY = f("noTasks", &pBoolean, nil, nil, kz, &ewCXY)
+var sJexy = f("queryConcurrency", &pInteger, nil, nil, ki, &eJexy)
+var sVbMw = f("queryQueueSize", &pInteger, nil, nil, ki, &eVbMw)
+var s53jT = f("tracingType", &iufU0, &mufU0, nil, ke, &e53jT)
+var scfzC = f("metricsDisabled", &pBoolean, nil, nil, kz, &ecfzC)
+var saWOB = f("httpIdleTimeout", &i1XJ7, &m1XJ7, nil, kT, &eaWOB)
+var snWct = f("httpReadHeaderTimeout", &i1XJ7, &m1XJ7, nil, kT, &enWct)
+var sBohc = f("httpReadTimeout", &i1XJ7, &m1XJ7, nil, kT, &eBohc)
+var sxopd = f("httpWriteTimeout", &i1XJ7, &m1XJ7, nil, kT, &exopd)
+var sDSM2 = f("influxqlMaxSelectBuckets", &pLong, nil, nil, kl, &eDSM2)
+var svPNF = f("influxqlMaxSelectPoint", &pLong, nil, nil, kl, &evPNF)
+var scqBb = f("influxqlMaxSelectSeries", &pLong, nil, nil, kl, &ecqBb)
+var scxZn = f("pprofDisabled", &pBoolean, nil, nil, kz, &ecxZn)
+var sEEPy = f("queryInitialMemoryBytes", &pLong, nil, nil, kl, &eEEPy)
+var s3bTW = f("queryMaxMemoryBytes", &pLong, nil, nil, kl, &e3bTW)
+var s3lr4 = f("queryMemoryBytes", &pLong, nil, nil, kl, &e3lr4)
+var sUX1e = f("sessionLength", &pInteger, nil, nil, ki, &eUX1e)
+var sGRlx = f("sessionRenewDisabled", &pBoolean, nil, nil, kz, &eGRlx)
+var st3Ex = f("storageCacheMaxMemorySize", &pLong, nil, nil, kl, &et3Ex)
+var sBcrP = f("storageCacheSnapshotMemorySize", &pLong, nil, nil, kl, &eBcrP)
+var sJ7R1 = f("storageCacheSnapshotWriteColdDuration", &i1XJ7, &m1XJ7, nil, kT, &eJ7R1)
+var s9XRO = f("storageCompactFullWriteColdDuration", &i1XJ7, &m1XJ7, nil, kT, &e9XRO)
+var swuvT = f("storageCompactThroughputBurst", &pLong, nil, nil, kl, &ewuvT)
+var s2jeS = f("storageMaxConcurrentCompactions", &pInteger, nil, nil, ki, &e2jeS)
+var soAzb = f("storageMaxIndexLogFileSize", &pLong, nil, nil, kl, &eoAzb)
+var sZg8k = f("storageNoValidateFieldSize", &pBoolean, nil, nil, kz, &eZg8k)
+var swpLx = f("storageRetentionCheckInterval", &i1XJ7, &m1XJ7, nil, kT, &ewpLx)
+var sXeXH = f("storageSeriesFileMaxConcurrentSnapshotCompactions", &pInteger, nil, nil, ki, &eXeXH)
+var sIFQI = f("storageSeriesIdSetCacheSize", &pLong, nil, nil, kl, &eIFQI)
+var s7I3c = f("storageWalMaxConcurrentWrites", &pInteger, nil, nil, ki, &e7I3c)
+var sY8ra = f("storageWalMaxWriteDelay", &i1XJ7, &m1XJ7, nil, kT, &eY8ra)
+var sZocK = f("uiDisabled", &pBoolean, nil, nil, kz, &eZocK)
+var st0kQ = s(&it0kQ, &mt0kQ, nil, kT, &et0kQ)
+var sQahs = f("queryFileLimit", &pInteger, nil, nil, ki, &eQahs)
+var shHwB = f("queryLogSize", &pInteger, nil, nil, ki, &ehHwB)
+var svAaq = f("logFilter", &pString, nil, nil, ks, &evAaq)
+var sgkEn = f("logFormat", &iwocR, &mwocR, nil, ke, &egkEn)
+var sM0cn = f("dataFusionNumThreads", &pInteger, nil, nil, ki, &eM0cn)
+var sESDo = f("dataFusionRuntimeType", &iTIzh, &mTIzh, nil, ke, &eESDo)
+var sddlT = f("dataFusionRuntimeDisableLifoSlot", &pBoolean, nil, nil, kz, &eddlT)
+var sKQ3q = f("dataFusionRuntimeEventInterval", &pInteger, nil, nil, ki, &eKQ3q)
+var s8ypj = f("dataFusionRuntimeGlobalQueueInterval", &pInteger, nil, nil, ki, &e8ypj)
+var sZC03 = f("dataFusionRuntimeMaxBlockingThreads", &pInteger, nil, nil, ki, &eZC03)
+var sixiX = f("dataFusionRuntimeMaxIoEventsPerTick", &pInteger, nil, nil, ki, &eixiX)
+var smSad = f("dataFusionRuntimeThreadKeepAlive", &i1XJ7, &m1XJ7, nil, kT, &emSad)
+var sk0bE = f("dataFusionRuntimeThreadPriority", &pInteger, nil, nil, ki, &ek0bE)
+var sUssr = f("dataFusionMaxParquetFanout", &pInteger, nil, nil, ki, &eUssr)
+var s6Oly = f("dataFusionUseCachedParquetLoader", &pBoolean, nil, nil, kz, &e6Oly)
+var sMUaR = f("dataFusionConfig", &pString, nil, nil, ks, &eMUaR)
+var szTK9 = f("maxHttpRequestSize", &pLong, nil, nil, kl, &ezTK9)
+var srJ3T = f("forceSnapshotMemThreshold", &iOjJE, &mOjJE, nil, kU, &erJ3T)
+var sz2JO = f("walSnapshotSize", &pInteger, nil, nil, ki, &ez2JO)
+var sVOWt = f("walMaxWriteBufferSize", &pInteger, nil, nil, ki, &eVOWt)
+var sIEAH = f("snapshottedWalFilesToKeep", &pInteger, nil, nil, ki, &eIEAH)
+var sSyT2 = f("preemptiveCacheAge", &i1XJ7, &m1XJ7, nil, kT, &eSyT2)
+var sp591 = f("parquetMemCachePrunePercentage", &pFloat, nil, nil, kf, &ep591)
+var sVJQC = f("parquetMemCachePruneInterval", &i1XJ7, &m1XJ7, nil, kT, &eVJQC)
+var srqth = f("disableParquetMemCache", &pBoolean, nil, nil, kz, &erqth)
+var s2y3s = f("parquetMemCacheQueryPathDuration", &i1XJ7, &m1XJ7, nil, kT, &e2y3s)
+var sLsc6 = f("lastCacheEvictionInterval", &i1XJ7, &m1XJ7, nil, kT, &eLsc6)
+var sznh6 = f("distinctCacheEvictionInterval", &i1XJ7, &m1XJ7, nil, kT, &eznh6)
+var sWvpR = f("gen1Duration", &i1XJ7, &m1XJ7, nil, kT, &eWvpR)
+var sC7zt = f("execMemPoolBytes", &iOjJE, &mOjJE, nil, kU, &eC7zt)
+var sTFGf = f("parquetMemCacheSize", &iOjJE, &mOjJE, nil, kU, &eTFGf)
+var sZFs5 = f("walReplayFailOnError", &pBoolean, nil, nil, kz, &eZFs5)
+var sCpAb = f("walReplayConcurrencyLimit", &pInteger, nil, nil, ki, &eCpAb)
+var slEoq = f("tableIndexCacheMaxEntries", &pInteger, nil, nil, ki, &elEoq)
+var sj8g1 = f("tableIndexCacheConcurrencyLimit", &pInteger, nil, nil, ki, &ej8g1)
+var snprJ = f("gen1LookbackDuration", &i1XJ7, &m1XJ7, nil, kT, &enprJ)
+var sr0b4 = f("retentionCheckInterval", &i1XJ7, &m1XJ7, nil, kT, &er0b4)
+var sYTDH = f("deleteGracePeriod", &i1XJ7, &m1XJ7, nil, kT, &eYTDH)
+var sB7MM = f("hardDeleteDefaultDuration", &i1XJ7, &m1XJ7, nil, kT, &eB7MM)
+var skkMi = f("pluginRepositoryUrl", &pString, nil, nil, ks, &ekkMi)
+var s9rz4 = f("pluginRepositorySecretArn", &icEj2, nil, nil, ks, &e9rz4)
+var sa26m = s(&ia26m, &ma26m, nil, kT, &ea26m)
+var sVrsU = f("nodeGroups", &i9bYJ, &m9bYJ, nil, kL, &eVrsU)
+var soAku = s(&ioAku, &moAku, nil, kT, &eoAku)
+var sW56p = f("queryFileLimit", &pInteger, nil, nil, ki, &eW56p)
+var sr9Io = f("queryLogSize", &pInteger, nil, nil, ki, &er9Io)
+var sSMo7 = f("logFilter", &pString, nil, nil, ks, &eSMo7)
+var sTShK = f("logFormat", &iwocR, &mwocR, nil, ke, &eTShK)
+var seINz = f("dataFusionNumThreads", &pInteger, nil, nil, ki, &eeINz)
+var sAwk9 = f("dataFusionRuntimeType", &iTIzh, &mTIzh, nil, ke, &eAwk9)
+var sR9Yo = f("dataFusionRuntimeDisableLifoSlot", &pBoolean, nil, nil, kz, &eR9Yo)
+var s9Gf1 = f("dataFusionRuntimeEventInterval", &pInteger, nil, nil, ki, &e9Gf1)
+var sb0b9 = f("dataFusionRuntimeGlobalQueueInterval", &pInteger, nil, nil, ki, &eb0b9)
+var sHwR3 = f("dataFusionRuntimeMaxBlockingThreads", &pInteger, nil, nil, ki, &eHwR3)
+var sE079 = f("dataFusionRuntimeMaxIoEventsPerTick", &pInteger, nil, nil, ki, &eE079)
+var syLov = f("dataFusionRuntimeThreadKeepAlive", &i1XJ7, &m1XJ7, nil, kT, &eyLov)
+var staX3 = f("dataFusionRuntimeThreadPriority", &pInteger, nil, nil, ki, &etaX3)
+var sMbAm = f("dataFusionMaxParquetFanout", &pInteger, nil, nil, ki, &eMbAm)
+var sWgM0 = f("dataFusionUseCachedParquetLoader", &pBoolean, nil, nil, kz, &eWgM0)
+var sYXVM = f("dataFusionConfig", &pString, nil, nil, ks, &eYXVM)
+var sLkW3 = f("maxHttpRequestSize", &pLong, nil, nil, kl, &eLkW3)
+var sNn2f = f("forceSnapshotMemThreshold", &iOjJE, &mOjJE, nil, kU, &eNn2f)
+var skA82 = f("walSnapshotSize", &pInteger, nil, nil, ki, &ekA82)
+var sEpp4 = f("walMaxWriteBufferSize", &pInteger, nil, nil, ki, &eEpp4)
+var sNXO7 = f("snapshottedWalFilesToKeep", &pInteger, nil, nil, ki, &eNXO7)
+var sf2s6 = f("preemptiveCacheAge", &i1XJ7, &m1XJ7, nil, kT, &ef2s6)
+var skuU3 = f("parquetMemCachePrunePercentage", &pFloat, nil, nil, kf, &ekuU3)
+var sclnl = f("parquetMemCachePruneInterval", &i1XJ7, &m1XJ7, nil, kT, &eclnl)
+var sba6I = f("disableParquetMemCache", &pBoolean, nil, nil, kz, &eba6I)
+var sb0pq = f("parquetMemCacheQueryPathDuration", &i1XJ7, &m1XJ7, nil, kT, &eb0pq)
+var srwlz = f("lastCacheEvictionInterval", &i1XJ7, &m1XJ7, nil, kT, &erwlz)
+var sF301 = f("distinctCacheEvictionInterval", &i1XJ7, &m1XJ7, nil, kT, &eF301)
+var svREh = f("gen1Duration", &i1XJ7, &m1XJ7, nil, kT, &evREh)
+var sFJvq = f("execMemPoolBytes", &iOjJE, &mOjJE, nil, kU, &eFJvq)
+var spcBx = f("parquetMemCacheSize", &iOjJE, &mOjJE, nil, kU, &epcBx)
+var s9vcB = f("walReplayFailOnError", &pBoolean, nil, nil, kz, &e9vcB)
+var sIAE8 = f("walReplayConcurrencyLimit", &pInteger, nil, nil, ki, &eIAE8)
+var sEBWb = f("tableIndexCacheMaxEntries", &pInteger, nil, nil, ki, &eEBWb)
+var sFhvx = f("tableIndexCacheConcurrencyLimit", &pInteger, nil, nil, ki, &eFhvx)
+var s9z8J = f("gen1LookbackDuration", &i1XJ7, &m1XJ7, nil, kT, &e9z8J)
+var s6JkY = f("retentionCheckInterval", &i1XJ7, &m1XJ7, nil, kT, &e6JkY)
+var sqQ0G = f("deleteGracePeriod", &i1XJ7, &m1XJ7, nil, kT, &eqQ0G)
+var s3hN6 = f("hardDeleteDefaultDuration", &i1XJ7, &m1XJ7, nil, kT, &e3hN6)
+var sYCKY = f("pluginRepositoryUrl", &pString, nil, nil, ks, &eYCKY)
+var sHW0h = f("pluginRepositorySecretArn", &icEj2, nil, nil, ks, &eHW0h)
+var sRPxa = f("ingestQueryInstances", &pInteger, nil, nil, ki, &eRPxa)
+var sO4N2 = f("queryOnlyInstances", &pInteger, nil, nil, ki, &eO4N2)
+var scGXI = f("dedicatedCompactor", &pBoolean, nil, nil, kz, &ecGXI)
+var sjrWA = f("compactionRowLimit", &pInteger, nil, nil, ki, &ejrWA)
+var szZ5E = f("compactionMaxNumFilesPerPlan", &pInteger, nil, nil, ki, &ezZ5E)
+var sTGxD = f("compactionGen2Duration", &i1XJ7, &m1XJ7, nil, kT, &eTGxD)
+var snzwz = f("compactionMultipliers", &pString, nil, nil, ks, &enzwz)
+var scY4g = f("compactionCleanupWait", &i1XJ7, &m1XJ7, nil, kT, &ecY4g)
+var sDBkv = f("compactionCheckInterval", &i1XJ7, &m1XJ7, nil, kT, &eDBkv)
+var sN2Ar = f("lastValueCacheDisableFromHistory", &pBoolean, nil, nil, kz, &eN2Ar)
+var shOLK = f("distinctValueCacheDisableFromHistory", &pBoolean, nil, nil, kz, &ehOLK)
+var s68pi = f("replicationInterval", &i1XJ7, &m1XJ7, nil, kT, &e68pi)
+var seuoj = f("catalogSyncInterval", &i1XJ7, &m1XJ7, nil, kT, &eeuoj)
+var shHN4 = f("upgradePachaTree", &pBoolean, nil, nil, kz, &ehHN4)
+var sbN4s = f("walBufferSize", &pLong, nil, nil, kl, &ebN4s)
+var sH0qN = f("snapshotSize", &iOjJE, &mOjJE, nil, kU, &eH0qN)
+var sLUdt = f("snapshotDuration", &i1XJ7, &m1XJ7, nil, kT, &eLUdt)
+var ssmwE = s(&ismwE, &msmwE, nil, ke, &esmwE)
+var skYWC = f("PRIMARY", &pUnit, nil, nil, kT, &ekYWC)
+var sKF05 = f("STANDBY", &pUnit, nil, nil, kT, &eKF05)
+var sDy6E = f("REPLICA", &pUnit, nil, nil, kT, &eDy6E)
+var slFqY = f("INGEST", &pUnit, nil, nil, kT, &elFqY)
+var s1m2n = f("QUERY", &pUnit, nil, nil, kT, &e1m2n)
+var sfaaD = f("COMPACT", &pUnit, nil, nil, kT, &efaaD)
+var sVhnS = f("PROCESS", &pUnit, nil, nil, kT, &eVhnS)
+var ska24 = s(&ika24, &mka24, nil, kL, &eka24)
+var sZ7W1 = f("member", &ismwE, &msmwE, nil, ke, &eZ7W1)
+var sw1MU = s(&iw1MU, &mw1MU, &t4, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var seRlf = s(&ieRlf, &meRlf, nil, kT, &eeRlf)
+var sr6lu = f("s3Configuration", &iMRnk, &mMRnk, nil, kT, &er6lu)
+var swocR = s(&iwocR, &mwocR, nil, ke, &ewocR)
+var sfsdU = f("FULL", &pUnit, nil, nil, kT, &efsdU)
+var sEq02 = s(&iEq02, &mEq02, nil, ke, &eEq02)
+var sNeR2 = f("DEBUG", &pUnit, nil, nil, kT, &eNeR2)
+var sPEIy = f("INFO", &pUnit, nil, nil, kT, &ePEIy)
+var spGBv = f("ERROR", &pUnit, nil, nil, kT, &epGBv)
+var sFmG4 = s(&iFmG4, &mFmG4, nil, kT, &eFmG4)
+var sbKcO = f("timezone", &ij4GD, nil, nil, ks, &ebKcO)
+var s7PbI = f("preferredMaintenanceWindow", &ivF49, nil, nil, ks, &e7PbI)
+var svF49 = s(&ivF49, nil, nil, ks, &evF49)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sK960 = s(&iK960, &mK960, nil, ke, &eK960)
+var sZAI1 = f("IPV4", &pUnit, nil, nil, kT, &eZAI1)
+var sOQsZ = f("DUAL", &pUnit, nil, nil, kT, &eOQsZ)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s1HGu = s(&i1HGu, &m1HGu, nil, kT, &e1HGu)
+var sNvq4 = f("instanceModes", &ika24, &mka24, nil, kL, &eNvq4)
+var shHE4 = f("instanceType", &imeKo, &mmeKo, nil, ke, &ehHE4)
+var su1ci = f("count", &pInteger, nil, nil, ki, &eu1ci)
+var s9bYJ = s(&i9bYJ, &m9bYJ, nil, kL, &e9bYJ)
+var s3nGq = f("member", &i1HGu, &m1HGu, nil, kT, &e3nGq)
+var s4MKL = s(&i4MKL, nil, nil, ks, &e4MKL)
+var skmjC = s(&ikmjC, &mkmjC, nil, kU, &ekmjC)
+var sAiiI = f("InfluxDBv2", &iVCca, &mVCca, nil, kT, &eAiiI)
+var sw5XJ = f("InfluxDBv3Core", &it0kQ, &mt0kQ, nil, kT, &ew5XJ)
+var s4e26 = f("InfluxDBv3Enterprise", &ioAku, &moAku, nil, kT, &e4e26)
+var sk0cx = s(&ik0cx, nil, &t5, ks, &ek0cx)
+var sOjJE = s(&iOjJE, &mOjJE, nil, kU, &eOjJE)
+var sYTCE = f("percent", &pString, nil, nil, ks, &eYTCE)
+var sINs3 = f("absolute", &pLong, nil, nil, kl, &eINs3)
+var scEj2 = s(&icEj2, nil, nil, ks, &ecEj2)
+var sG7Zg = s(&iG7Zg, nil, nil, ki, &eG7Zg)
+var sJUSk = s(&iJUSk, &mJUSk, nil, kM, &eJUSk)
+var sZjEO = f("key", &inU9A, nil, nil, ks, &eZjEO)
+var scPON = f("value", &iH8rv, nil, nil, ks, &ecPON)
+var sZiUB = s(&iZiUB, &mZiUB, nil, ke, &eZiUB)
+var stjnU = f("SINGLE_AZ", &pUnit, nil, nil, kT, &etjnU)
+var swVm8 = f("WITH_MULTIAZ_STANDBY", &pUnit, nil, nil, kT, &ewVm8)
+var sCmfl = f("MULTI_NODE_READ_REPLICAS", &pUnit, nil, nil, kT, &eCmfl)
+var svunP = s(&ivunP, &mvunP, &t6, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sbZmC = f("DB_INSTANCE", &pUnit, nil, nil, kT, &ebZmC)
+var s9mxC = f("DB_CLUSTER", &pUnit, nil, nil, kT, &e9mxC)
+var syRe7 = s(&iyRe7, &myRe7, nil, kM, &eyRe7)
+var spRf6 = f("key", &inU9A, nil, nil, ks, &epRf6)
+var sp0ZT = f("value", &iH8rv, nil, nil, ks, &ep0ZT)
+var seAs1 = s(&ieAs1, &meAs1, nil, ke, &eeAs1)
+var sUkiI = f("NEW_RESOURCE", &pUnit, nil, nil, kT, &eUkiI)
+var s8DMY = f("REPLACE_EXISTING", &pUnit, nil, nil, kT, &e8DMY)
+var sr05v = s(&ir05v, &mr05v, nil, ke, &er05v)
+var s7DIi = f("RESTORING", &pUnit, nil, nil, kT, &e7DIi)
+var sie14 = s(&iie14, nil, nil, ki, &eie14)
+var sMRnk = s(&iMRnk, &mMRnk, nil, kT, &eMRnk)
+var sbIWF = f("bucketName", &pString, nil, nil, ks, &ebIWF)
+var suXRc = f("enabled", &pBoolean, nil, nil, kz, &euXRc)
+var s0a0b = s(&i0a0b, &m0a0b, &t7, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sux75 = f("CREATING", &pUnit, nil, nil, kT, &eux75)
+var scMQE = f("AVAILABLE", &pUnit, nil, nil, kT, &ecMQE)
+var sMV68 = f("DELETING", &pUnit, nil, nil, kT, &eMV68)
+var sRW9T = f("MODIFYING", &pUnit, nil, nil, kT, &eRW9T)
+var s3GSM = f("UPDATING", &pUnit, nil, nil, kT, &e3GSM)
+var s1GwS = f("DELETED", &pUnit, nil, nil, kT, &e1GwS)
+var sfTdt = f("FAILED", &pUnit, nil, nil, kT, &efTdt)
+var sfgka = f("UPDATING_DEPLOYMENT_TYPE", &pUnit, nil, nil, kT, &efgka)
+var s581M = f("UPDATING_INSTANCE_TYPE", &pUnit, nil, nil, kT, &e581M)
+var seavC = f("MAINTENANCE", &pUnit, nil, nil, kT, &eeavC)
+var sKi3J = f("REBOOTING", &pUnit, nil, nil, kT, &eKi3J)
+var sO3Ac = f("REBOOT_FAILED", &pUnit, nil, nil, kT, &eO3Ac)
+var sThh0 = f("RESTORING", &pUnit, nil, nil, kT, &eThh0)
+var sJBPl = f("RESTORE_FAILED", &pUnit, nil, nil, kT, &eJBPl)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t8, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t9, ki, &ezMF9)
+var sufU0 = s(&iufU0, &mufU0, nil, ke, &eufU0)
+var stC2k = f("LOG", &pUnit, nil, nil, kT, &etC2k)
+var sIhov = f("JAEGER", &pUnit, nil, nil, kT, &eIhov)
+var s3lzc = f("DISABLED", &pUnit, nil, nil, kT, &e3lzc)
+var sDHqJ = s(&iDHqJ, nil, &t5, ks, &eDHqJ)
+var sOfYK = s(&iOfYK, &mOfYK, &t10, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var s5uzV = s(&i5uzV, nil, nil, ks, &e5uzV)
+var so4ap = s(&io4ap, &mo4ap, nil, kL, &eo4ap)
+var s3oQA = f("member", &i5uzV, nil, nil, ks, &e3oQA)
+var s6nWk = s(&i6nWk, nil, nil, ks, &e6nWk)
+var s40yA = s(&i40yA, &m40yA, nil, kL, &e40yA)
+var sAga7 = f("member", &i6nWk, nil, nil, ks, &eAga7)
+var sWepn = s(&iWepn, &mWepn, nil, kT, &eWepn)
+var skWon = f("name", &ioEis, nil, nil, ks, &ekWon)
+var sfxXU = f("dbResourceId", &i4Ek4, nil, nil, ks, &efxXU)
+var sHTZo = f("retentionDays", &iie14, nil, nil, ki, &eHTZo)
+var sPfZ4 = f("tags", &iJUSk, &mJUSk, nil, kM, &ePfZ4)
+var sH6Vw = s(&iH6Vw, &mH6Vw, nil, kT, &eH6Vw)
+var sMUkp = f("id", &iywBb, nil, nil, ks, &eMUkp)
+var s1XeI = f("name", &ioEis, nil, nil, ks, &e1XeI)
+var ssEKq = f("arn", &ic9eP, nil, nil, ks, &esEKq)
+var sYnS0 = f("status", &iJpjD, &mJpjD, nil, ke, &eYnS0)
+var sAzyx = f("createdAt", &pTimestamp, nil, &t3, kt, &eAzyx)
+var s852O = f("expiresAfter", &iLagr, nil, nil, ks, &e852O)
+var sYOJX = f("dbResourceId", &i4Ek4, nil, nil, ks, &eYOJX)
+var shfVw = f("type", &i0YWd, &m0YWd, nil, ke, &ehfVw)
+var sELmx = f("engineType", &i52ON, &m52ON, nil, ke, &eELmx)
+var sdfd9 = f("deploymentType", &iZiUB, &mZiUB, nil, ke, &edfd9)
+var szxzo = f("kmsKeyId", &iKbe2, nil, nil, ks, &ezxzo)
+var snwof = f("clusterConfiguration", &iDplq, &mDplq, nil, kT, &enwof)
+var sGQ4J = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kU, &eGQ4J)
+var sgEb7 = f("dbParameterGroupId", &iDxrE, nil, nil, ks, &egEb7)
+var sL6L2 = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &eL6L2)
+var shjhe = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &ehjhe)
+var s99o5 = f("failoverMode", &iZmue, &mZmue, nil, ke, &e99o5)
+var sNUra = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &eNUra)
+var sHsxb = f("allocatedStorage", &iwMQk, nil, nil, ki, &eHsxb)
+var suO0H = f("vpcSubnetIds", &i40yA, &m40yA, nil, kL, &euO0H)
+var sitol = f("vpcSecurityGroupIds", &io4ap, &mo4ap, nil, kL, &eitol)
+var sifTe = f("publiclyAccessible", &pBoolean, nil, nil, kz, &eifTe)
+var sNQzn = f("port", &pInteger, nil, nil, ki, &eNQzn)
+var stFGW = f("networkType", &iK960, &mK960, nil, ke, &etFGW)
+var sNXVg = f("influxAuthParametersSecretArn", &pString, nil, nil, ks, &eNXVg)
+var srgiZ = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &ergiZ)
+var sGSdi = s(&iGSdi, &mGSdi, nil, kT, &eGSdi)
+var sIyJF = f("name", &iqxro, nil, nil, ks, &eIyJF)
+var sEPgt = f("username", &iDHqJ, nil, &t11, ks, &eEPgt)
+var scyFg = f("password", &ik0cx, nil, &t11, ks, &ecyFg)
+var sdOxA = f("organization", &i4MKL, nil, nil, ks, &edOxA)
+var srIeo = f("bucket", &iMGay, nil, nil, ks, &erIeo)
+var s5Drf = f("port", &iG7Zg, nil, nil, ki, &e5Drf)
+var sxMXn = f("dbParameterGroupIdentifier", &iClTt, nil, nil, ks, &exMXn)
+var s1GDK = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &e1GDK)
+var sTzIk = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &eTzIk)
+var syPhH = f("allocatedStorage", &iwMQk, nil, nil, ki, &eyPhH)
+var siqgO = f("networkType", &iK960, &mK960, nil, ke, &eiqgO)
+var sWPYU = f("publiclyAccessible", &pBoolean, nil, nil, kz, &eWPYU)
+var sf2zY = f("vpcSubnetIds", &i40yA, &m40yA, nil, kL, &ef2zY)
+var suGK8 = f("vpcSecurityGroupIds", &io4ap, &mo4ap, nil, kL, &euGK8)
+var sVWoM = f("deploymentType", &iKBo7, &mKBo7, nil, ke, &eVWoM)
+var sJNr7 = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kU, &eJNr7)
+var sVnXs = f("failoverMode", &iZmue, &mZmue, nil, ke, &eVnXs)
+var sL2Te = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &eL2Te)
+var sg716 = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &eg716)
+var svHSv = f("dbBackupConfigurations", &iTH4o, &mTH4o, nil, kL, &evHSv)
+var seWQS = f("kmsKeyId", &iKbe2, nil, nil, ks, &eeWQS)
+var sI8dV = f("tags", &iJUSk, &mJUSk, nil, kM, &eI8dV)
+var s3zNH = s(&i3zNH, &m3zNH, nil, kT, &e3zNH)
+var sb9fo = f("dbClusterId", &iY35j, nil, nil, ks, &eb9fo)
+var s7Q0V = f("dbClusterStatus", &iJYuu, &mJYuu, nil, ke, &e7Q0V)
+var ssjf6 = s(&isjf6, &msjf6, nil, kT, &esjf6)
+var sLYSl = f("name", &innCA, nil, nil, ks, &eLYSl)
+var sEXFR = f("username", &iDHqJ, nil, &t11, ks, &eEXFR)
+var slEjX = f("password", &ik0cx, nil, &t11, ks, &elEjX)
+var sTdxA = f("organization", &i4MKL, nil, nil, ks, &eTdxA)
+var sD4Dg = f("bucket", &iMGay, nil, nil, ks, &eD4Dg)
+var s9NPO = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &e9NPO)
+var syAy7 = f("vpcSubnetIds", &i40yA, &m40yA, nil, kL, &eyAy7)
+var sVSYX = f("vpcSecurityGroupIds", &io4ap, &mo4ap, nil, kL, &eVSYX)
+var s4EsN = f("publiclyAccessible", &pBoolean, nil, nil, kz, &e4EsN)
+var sgDqd = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &egDqd)
+var sH2E9 = f("allocatedStorage", &iwMQk, nil, nil, ki, &eH2E9)
+var sXP9S = f("dbParameterGroupIdentifier", &iClTt, nil, nil, ks, &eXP9S)
+var s55JP = f("deploymentType", &i1MY9, &m1MY9, nil, ke, &e55JP)
+var saoPo = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &eaoPo)
+var sSOSZ = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &eSOSZ)
+var sTnxO = f("tags", &iJUSk, &mJUSk, nil, kM, &eTnxO)
+var sjQXt = f("port", &iG7Zg, nil, nil, ki, &ejQXt)
+var st7Bb = f("networkType", &iK960, &mK960, nil, ke, &et7Bb)
+var sjpzv = f("dbBackupConfigurations", &iTH4o, &mTH4o, nil, kL, &ejpzv)
+var s0aYA = f("kmsKeyId", &iKbe2, nil, nil, ks, &e0aYA)
+var sCO2j = s(&iCO2j, &mCO2j, nil, kT, &eCO2j)
+var snyW3 = f("id", &iFByh, nil, nil, ks, &enyW3)
+var syCPZ = f("name", &innCA, nil, nil, ks, &eyCPZ)
+var sK5of = f("arn", &ic9eP, nil, nil, ks, &eK5of)
+var sl7xM = f("status", &ic8Ol, &mc8Ol, nil, ke, &el7xM)
+var sNKyh = f("endpoint", &pString, nil, nil, ks, &eNKyh)
+var sZnKa = f("port", &iG7Zg, nil, nil, ki, &eZnKa)
+var s65Es = f("networkType", &iK960, &mK960, nil, ke, &e65Es)
+var sG3FI = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &eG3FI)
+var sI8AN = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &eI8AN)
+var s0gBY = f("allocatedStorage", &iwMQk, nil, nil, ki, &e0gBY)
+var sKJDS = f("deploymentType", &i1MY9, &m1MY9, nil, ke, &eKJDS)
+var sYpbF = f("vpcSubnetIds", &i40yA, &m40yA, nil, kL, &eYpbF)
+var skrPl = f("publiclyAccessible", &pBoolean, nil, nil, kz, &ekrPl)
+var svsEU = f("vpcSecurityGroupIds", &io4ap, &mo4ap, nil, kL, &evsEU)
+var sb1Kc = f("dbParameterGroupIdentifier", &iClTt, nil, nil, ks, &eb1Kc)
+var sIsGq = f("availabilityZone", &pString, nil, nil, ks, &eIsGq)
+var sDjB7 = f("secondaryAvailabilityZone", &pString, nil, nil, ks, &eDjB7)
+var sp6H7 = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &ep6H7)
+var sLWOb = f("influxAuthParametersSecretArn", &pString, nil, nil, ks, &eLWOb)
+var s5mui = f("dbClusterId", &iY35j, nil, nil, ks, &e5mui)
+var ssBGm = f("instanceMode", &ismwE, &msmwE, nil, ke, &esBGm)
+var sKUoK = f("instanceModes", &ika24, &mka24, nil, kL, &eKUoK)
+var sLV2d = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &eLV2d)
+var stICM = f("lastMaintenanceTime", &pTimestamp, nil, &t3, kt, &etICM)
+var sXPwZ = f("nextMaintenanceTime", &pTimestamp, nil, &t3, kt, &eXPwZ)
+var s8BpA = f("dbBackupConfigurations", &iBADF, &mBADF, nil, kL, &e8BpA)
+var scvaB = f("kmsKeyId", &iKbe2, nil, nil, ks, &ecvaB)
+var sox81 = s(&iox81, &mox81, nil, kT, &eox81)
+var s2kCI = f("name", &iAwhj, nil, nil, ks, &e2kCI)
+var sJANz = f("description", &pString, nil, nil, ks, &eJANz)
+var sAnCF = f("parameters", &ikmjC, &mkmjC, nil, kU, &eAnCF)
+var soqIL = f("tags", &iJUSk, &mJUSk, nil, kM, &eoqIL)
+var sSXax = s(&iSXax, &mSXax, nil, kT, &eSXax)
+var scvMY = f("id", &iDxrE, nil, nil, ks, &ecvMY)
+var sjq6R = f("name", &iAwhj, nil, nil, ks, &ejq6R)
+var s0g3l = f("arn", &ic9eP, nil, nil, ks, &e0g3l)
+var sBb5u = f("description", &pString, nil, nil, ks, &eBb5u)
+var sU76D = f("parameters", &ikmjC, &mkmjC, nil, kU, &eU76D)
+var sxsrb = s(&ixsrb, &mxsrb, nil, kT, &exsrb)
+var sBpgv = f("identifier", &iywBb, nil, nil, ks, &eBpgv)
+var sinwA = s(&iinwA, &minwA, nil, kT, &einwA)
+var sd3Ak = f("id", &iywBb, nil, nil, ks, &ed3Ak)
+var sqrp2 = f("name", &ioEis, nil, nil, ks, &eqrp2)
+var ssQgn = f("arn", &ic9eP, nil, nil, ks, &esQgn)
+var s0JsQ = f("status", &iJpjD, &mJpjD, nil, ke, &e0JsQ)
+var stZSr = f("createdAt", &pTimestamp, nil, &t3, kt, &etZSr)
+var sfPy4 = f("expiresAfter", &iLagr, nil, nil, ks, &efPy4)
+var sUsw5 = f("dbResourceId", &i4Ek4, nil, nil, ks, &eUsw5)
+var sSzy8 = f("type", &i0YWd, &m0YWd, nil, ke, &eSzy8)
+var sryrm = f("engineType", &i52ON, &m52ON, nil, ke, &eryrm)
+var soWAt = f("deploymentType", &iZiUB, &mZiUB, nil, ke, &eoWAt)
+var st96X = f("kmsKeyId", &iKbe2, nil, nil, ks, &et96X)
+var sna4T = f("clusterConfiguration", &iDplq, &mDplq, nil, kT, &ena4T)
+var sT2e8 = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kU, &eT2e8)
+var s1tFt = f("dbParameterGroupId", &iDxrE, nil, nil, ks, &e1tFt)
+var sZfTm = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &eZfTm)
+var sV9gU = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &eV9gU)
+var sBUQZ = f("failoverMode", &iZmue, &mZmue, nil, ke, &eBUQZ)
+var sSyZH = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &eSyZH)
+var sQX9s = f("allocatedStorage", &iwMQk, nil, nil, ki, &eQX9s)
+var sd6tj = f("vpcSubnetIds", &i40yA, &m40yA, nil, kL, &ed6tj)
+var sGiO4 = f("vpcSecurityGroupIds", &io4ap, &mo4ap, nil, kL, &eGiO4)
+var srLtj = f("publiclyAccessible", &pBoolean, nil, nil, kz, &erLtj)
+var ssJIg = f("port", &pInteger, nil, nil, ki, &esJIg)
+var sW8le = f("networkType", &iK960, &mK960, nil, ke, &eW8le)
+var sgiao = f("influxAuthParametersSecretArn", &pString, nil, nil, ks, &egiao)
+var sQHjZ = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &eQHjZ)
+var sdBiU = s(&idBiU, &mdBiU, nil, kT, &edBiU)
+var sRMU8 = f("dbClusterId", &iY35j, nil, nil, ks, &eRMU8)
+var sTI0Q = f("retainAutomatedBackups", &pBoolean, nil, nil, kz, &eTI0Q)
+var sWHHn = s(&iWHHn, &mWHHn, nil, kT, &eWHHn)
+var shOtB = f("dbClusterStatus", &iJYuu, &mJYuu, nil, ke, &ehOtB)
+var siEXT = s(&iiEXT, &miEXT, nil, kT, &eiEXT)
+var srlKM = f("identifier", &iQ3e6, nil, nil, ks, &erlKM)
+var sVhQO = f("retainAutomatedBackups", &pBoolean, nil, nil, kz, &eVhQO)
+var s7aK4 = s(&i7aK4, &m7aK4, nil, kT, &e7aK4)
+var symPA = f("id", &iFByh, nil, nil, ks, &eymPA)
+var sQcnK = f("name", &innCA, nil, nil, ks, &eQcnK)
+var sedgc = f("arn", &ic9eP, nil, nil, ks, &eedgc)
+var sK48G = f("status", &ic8Ol, &mc8Ol, nil, ke, &eK48G)
+var sid0e = f("endpoint", &pString, nil, nil, ks, &eid0e)
+var sWpNI = f("port", &iG7Zg, nil, nil, ki, &eWpNI)
+var s1AmY = f("networkType", &iK960, &mK960, nil, ke, &e1AmY)
+var sf4Vf = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &ef4Vf)
+var sQO4B = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &eQO4B)
+var sM6op = f("allocatedStorage", &iwMQk, nil, nil, ki, &eM6op)
+var svOsy = f("deploymentType", &i1MY9, &m1MY9, nil, ke, &evOsy)
+var sDuBf = f("vpcSubnetIds", &i40yA, &m40yA, nil, kL, &eDuBf)
+var szfN9 = f("publiclyAccessible", &pBoolean, nil, nil, kz, &ezfN9)
+var st1OP = f("vpcSecurityGroupIds", &io4ap, &mo4ap, nil, kL, &et1OP)
+var sOXXN = f("dbParameterGroupIdentifier", &iClTt, nil, nil, ks, &eOXXN)
+var sZmJG = f("availabilityZone", &pString, nil, nil, ks, &eZmJG)
+var sFvEP = f("secondaryAvailabilityZone", &pString, nil, nil, ks, &eFvEP)
+var sj2qU = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &ej2qU)
+var sGWd0 = f("influxAuthParametersSecretArn", &pString, nil, nil, ks, &eGWd0)
+var s23aI = f("dbClusterId", &iY35j, nil, nil, ks, &e23aI)
+var stHDj = f("instanceMode", &ismwE, &msmwE, nil, ke, &etHDj)
+var sYGXN = f("instanceModes", &ika24, &mka24, nil, kL, &eYGXN)
+var sBLIW = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &eBLIW)
+var s8EEm = f("lastMaintenanceTime", &pTimestamp, nil, &t3, kt, &e8EEm)
+var s2I2r = f("nextMaintenanceTime", &pTimestamp, nil, &t3, kt, &e2I2r)
+var s7Etc = f("dbBackupConfigurations", &iBADF, &mBADF, nil, kL, &e7Etc)
+var sSSsA = f("kmsKeyId", &iKbe2, nil, nil, ks, &eSSsA)
+var s4BFW = s(&i4BFW, &m4BFW, nil, kT, &e4BFW)
+var sDkny = f("identifier", &iywBb, nil, nil, ks, &eDkny)
+var sLBh5 = s(&iLBh5, &mLBh5, nil, kT, &eLBh5)
+var sSmDi = f("id", &iywBb, nil, nil, ks, &eSmDi)
+var spS2b = f("name", &ioEis, nil, nil, ks, &epS2b)
+var sj2UG = f("arn", &ic9eP, nil, nil, ks, &ej2UG)
+var sCcqR = f("status", &iJpjD, &mJpjD, nil, ke, &eCcqR)
+var spcOD = f("createdAt", &pTimestamp, nil, &t3, kt, &epcOD)
+var skoKl = f("expiresAfter", &iLagr, nil, nil, ks, &ekoKl)
+var smTjp = f("dbResourceId", &i4Ek4, nil, nil, ks, &emTjp)
+var sr4Qd = f("type", &i0YWd, &m0YWd, nil, ke, &er4Qd)
+var stPAf = f("engineType", &i52ON, &m52ON, nil, ke, &etPAf)
+var sCwgv = f("deploymentType", &iZiUB, &mZiUB, nil, ke, &eCwgv)
+var sGkMS = f("kmsKeyId", &iKbe2, nil, nil, ks, &eGkMS)
+var s3oYc = f("clusterConfiguration", &iDplq, &mDplq, nil, kT, &e3oYc)
+var sojB0 = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kU, &eojB0)
+var svFv0 = f("dbParameterGroupId", &iDxrE, nil, nil, ks, &evFv0)
+var sjAqQ = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &ejAqQ)
+var s9G5K = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &e9G5K)
+var szQu3 = f("failoverMode", &iZmue, &mZmue, nil, ke, &ezQu3)
+var solrU = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &eolrU)
+var sRyWx = f("allocatedStorage", &iwMQk, nil, nil, ki, &eRyWx)
+var sU4NQ = f("vpcSubnetIds", &i40yA, &m40yA, nil, kL, &eU4NQ)
+var sjCaM = f("vpcSecurityGroupIds", &io4ap, &mo4ap, nil, kL, &ejCaM)
+var stXYg = f("publiclyAccessible", &pBoolean, nil, nil, kz, &etXYg)
+var spqe3 = f("port", &pInteger, nil, nil, ki, &epqe3)
+var s0sjT = f("networkType", &iK960, &mK960, nil, ke, &e0sjT)
+var sk7QO = f("influxAuthParametersSecretArn", &pString, nil, nil, ks, &ek7QO)
+var sYfUL = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &eYfUL)
+var sTb68 = s(&iTb68, &mTb68, nil, kT, &eTb68)
+var smhy9 = f("dbClusterId", &iY35j, nil, nil, ks, &emhy9)
+var sYknX = s(&iYknX, &mYknX, nil, kT, &eYknX)
+var seSx0 = f("id", &iY35j, nil, nil, ks, &eeSx0)
+var smfxR = f("name", &iqxro, nil, nil, ks, &emfxR)
+var syA62 = f("arn", &ic9eP, nil, nil, ks, &eyA62)
+var sqpEn = f("status", &iJYuu, &mJYuu, nil, ke, &eqpEn)
+var s1gXQ = f("endpoint", &pString, nil, nil, ks, &e1gXQ)
+var swOCm = f("readerEndpoint", &pString, nil, nil, ks, &ewOCm)
+var s3ad7 = f("port", &iG7Zg, nil, nil, ki, &e3ad7)
+var sIBnH = f("deploymentType", &iKBo7, &mKBo7, nil, ke, &eIBnH)
+var sM9un = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &eM9un)
+var sNPNQ = f("networkType", &iK960, &mK960, nil, ke, &eNPNQ)
+var swppw = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &ewppw)
+var sUXLg = f("allocatedStorage", &iwMQk, nil, nil, ki, &eUXLg)
+var sFV8j = f("engineType", &i52ON, &m52ON, nil, ke, &eFV8j)
+var saSbD = f("publiclyAccessible", &pBoolean, nil, nil, kz, &eaSbD)
+var ssLkD = f("dbParameterGroupIdentifier", &iClTt, nil, nil, ks, &esLkD)
+var sedkG = f("effectiveDbParameterGroupIdentifier", &iClTt, nil, nil, ks, &eedkG)
+var sBpws = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &eBpws)
+var syeYT = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &eyeYT)
+var sj5yf = f("lastMaintenanceTime", &pTimestamp, nil, &t3, kt, &ej5yf)
+var smnLz = f("nextMaintenanceTime", &pTimestamp, nil, &t3, kt, &emnLz)
+var sAtq6 = f("influxAuthParametersSecretArn", &pString, nil, nil, ks, &eAtq6)
+var sIex1 = f("vpcSubnetIds", &i40yA, &m40yA, nil, kL, &eIex1)
+var sEFxe = f("vpcSecurityGroupIds", &io4ap, &mo4ap, nil, kL, &eEFxe)
+var s4mYh = f("failoverMode", &iZmue, &mZmue, nil, ke, &e4mYh)
+var sS8MO = f("clusterConfiguration", &iDplq, &mDplq, nil, kT, &eS8MO)
+var sFuSo = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kU, &eFuSo)
+var s1ckN = f("dbBackupConfigurations", &iBADF, &mBADF, nil, kL, &e1ckN)
+var sahZC = f("kmsKeyId", &iKbe2, nil, nil, ks, &eahZC)
+var sZw5e = s(&iZw5e, &mZw5e, nil, kT, &eZw5e)
+var sMLih = f("identifier", &iQ3e6, nil, nil, ks, &eMLih)
+var sR4K9 = s(&iR4K9, &mR4K9, nil, kT, &eR4K9)
+var sV2xv = f("id", &iFByh, nil, nil, ks, &eV2xv)
+var sV7AE = f("name", &innCA, nil, nil, ks, &eV7AE)
+var sPmYR = f("arn", &ic9eP, nil, nil, ks, &ePmYR)
+var sj5HT = f("status", &ic8Ol, &mc8Ol, nil, ke, &ej5HT)
+var s0Etz = f("endpoint", &pString, nil, nil, ks, &e0Etz)
+var slyUc = f("port", &iG7Zg, nil, nil, ki, &elyUc)
+var sVbCJ = f("networkType", &iK960, &mK960, nil, ke, &eVbCJ)
+var so8nH = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &eo8nH)
+var s1ilI = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &e1ilI)
+var sw68i = f("allocatedStorage", &iwMQk, nil, nil, ki, &ew68i)
+var sfItD = f("deploymentType", &i1MY9, &m1MY9, nil, ke, &efItD)
+var sjc72 = f("vpcSubnetIds", &i40yA, &m40yA, nil, kL, &ejc72)
+var sGd1p = f("publiclyAccessible", &pBoolean, nil, nil, kz, &eGd1p)
+var snXRZ = f("vpcSecurityGroupIds", &io4ap, &mo4ap, nil, kL, &enXRZ)
+var s65wq = f("dbParameterGroupIdentifier", &iClTt, nil, nil, ks, &e65wq)
+var slgj4 = f("availabilityZone", &pString, nil, nil, ks, &elgj4)
+var sFfl0 = f("secondaryAvailabilityZone", &pString, nil, nil, ks, &eFfl0)
+var sGixT = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &eGixT)
+var sBc7e = f("influxAuthParametersSecretArn", &pString, nil, nil, ks, &eBc7e)
+var sO6Yh = f("dbClusterId", &iY35j, nil, nil, ks, &eO6Yh)
+var sfwue = f("instanceMode", &ismwE, &msmwE, nil, ke, &efwue)
+var sFIXr = f("instanceModes", &ika24, &mka24, nil, kL, &eFIXr)
+var sZBIL = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &eZBIL)
+var s2nXH = f("lastMaintenanceTime", &pTimestamp, nil, &t3, kt, &e2nXH)
+var s6Grf = f("nextMaintenanceTime", &pTimestamp, nil, &t3, kt, &e6Grf)
+var sBcLk = f("dbBackupConfigurations", &iBADF, &mBADF, nil, kL, &eBcLk)
+var sSlGh = f("kmsKeyId", &iKbe2, nil, nil, ks, &eSlGh)
+var sFfHm = s(&iFfHm, &mFfHm, nil, kT, &eFfHm)
+var ssKz3 = f("identifier", &iClTt, nil, nil, ks, &esKz3)
+var sYIKE = s(&iYIKE, &mYIKE, nil, kT, &eYIKE)
+var siYeG = f("id", &iDxrE, nil, nil, ks, &eiYeG)
+var sKPd2 = f("name", &iAwhj, nil, nil, ks, &eKPd2)
+var sWCWG = f("arn", &ic9eP, nil, nil, ks, &eWCWG)
+var s1Fha = f("description", &pString, nil, nil, ks, &e1Fha)
+var suoZf = f("parameters", &ikmjC, &mkmjC, nil, kU, &euoZf)
+var sXk2k = s(&iXk2k, &mXk2k, nil, kT, &eXk2k)
+var ss7Kw = f("dbResourceId", &i4Ek4, nil, nil, ks, &es7Kw)
+var s1Aj2 = f("nextToken", &iEW8R, nil, nil, ks, &e1Aj2)
+var slA1e = f("maxResults", &iXYwW, nil, nil, ki, &elA1e)
+var sMgmG = s(&iMgmG, &mMgmG, nil, kT, &eMgmG)
+var sMVAH = f("items", &iC2f2, &mC2f2, nil, kL, &eMVAH)
+var sJGJ9 = f("nextToken", &iEW8R, nil, nil, ks, &eJGJ9)
+var sAWb9 = s(&iAWb9, &mAWb9, nil, kT, &eAWb9)
+var sNZcg = f("nextToken", &iEW8R, nil, nil, ks, &eNZcg)
+var sAwRa = f("maxResults", &iXYwW, nil, nil, ki, &eAwRa)
+var s691u = s(&i691u, &m691u, nil, kT, &e691u)
+var sY1WC = f("items", &iH1bn, &mH1bn, nil, kL, &eY1WC)
+var swrKH = f("nextToken", &iEW8R, nil, nil, ks, &ewrKH)
+var sHyH4 = s(&iHyH4, &mHyH4, nil, kT, &eHyH4)
+var saRtI = f("dbClusterId", &iY35j, nil, nil, ks, &eaRtI)
+var sCtcZ = f("nextToken", &iEW8R, nil, nil, ks, &eCtcZ)
+var sEPAM = f("maxResults", &iXYwW, nil, nil, ki, &eEPAM)
+var seZkK = s(&ieZkK, &meZkK, nil, kT, &eeZkK)
+var shKGT = f("items", &ibjaM, &mbjaM, nil, kL, &ehKGT)
+var sv3R5 = f("nextToken", &iEW8R, nil, nil, ks, &ev3R5)
+var sQTMu = s(&iQTMu, &mQTMu, nil, kT, &eQTMu)
+var sG2Ww = f("nextToken", &iEW8R, nil, nil, ks, &eG2Ww)
+var sgoLA = f("maxResults", &iXYwW, nil, nil, ki, &egoLA)
+var siNJO = s(&iiNJO, &miNJO, nil, kT, &eiNJO)
+var seOGE = f("items", &ichl9, &mchl9, nil, kL, &eeOGE)
+var s3BTo = f("nextToken", &iEW8R, nil, nil, ks, &e3BTo)
+var sL5JH = s(&iL5JH, &mL5JH, nil, kT, &eL5JH)
+var sHZin = f("nextToken", &iEW8R, nil, nil, ks, &eHZin)
+var s0S5r = f("maxResults", &iXYwW, nil, nil, ki, &e0S5r)
+var sQn2f = s(&iQn2f, &mQn2f, nil, kT, &eQn2f)
+var sR7tn = f("items", &icI57, &mcI57, nil, kL, &eR7tn)
+var s01BL = f("nextToken", &iEW8R, nil, nil, ks, &e01BL)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iyRe7, &myRe7, nil, kM, &eHWdi)
+var sdt6N = s(&idt6N, &mdt6N, nil, kT, &edt6N)
+var sgzQT = f("dbClusterId", &iY35j, nil, nil, ks, &egzQT)
+var snoB9 = f("instanceIds", &i48A9, &m48A9, nil, kL, &enoB9)
+var sKpA2 = s(&iKpA2, &mKpA2, nil, kT, &eKpA2)
+var sOfMB = f("dbClusterStatus", &iJYuu, &mJYuu, nil, ke, &eOfMB)
+var s8Efy = s(&i8Efy, &m8Efy, nil, kT, &e8Efy)
+var smUpm = f("identifier", &iQ3e6, nil, nil, ks, &emUpm)
+var sTYfh = s(&iTYfh, &mTYfh, nil, kT, &eTYfh)
+var s4lpL = f("id", &iFByh, nil, nil, ks, &e4lpL)
+var sJCKK = f("name", &innCA, nil, nil, ks, &eJCKK)
+var spIUs = f("arn", &ic9eP, nil, nil, ks, &epIUs)
+var sjyOQ = f("status", &ic8Ol, &mc8Ol, nil, ke, &ejyOQ)
+var sQhSS = f("endpoint", &pString, nil, nil, ks, &eQhSS)
+var sjy7t = f("port", &iG7Zg, nil, nil, ki, &ejy7t)
+var sGfl7 = f("networkType", &iK960, &mK960, nil, ke, &eGfl7)
+var srN2z = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &erN2z)
+var sNvGe = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &eNvGe)
+var sq0BK = f("allocatedStorage", &iwMQk, nil, nil, ki, &eq0BK)
+var sqU7r = f("deploymentType", &i1MY9, &m1MY9, nil, ke, &eqU7r)
+var sDxLT = f("vpcSubnetIds", &i40yA, &m40yA, nil, kL, &eDxLT)
+var syL6E = f("publiclyAccessible", &pBoolean, nil, nil, kz, &eyL6E)
+var sZkzP = f("vpcSecurityGroupIds", &io4ap, &mo4ap, nil, kL, &eZkzP)
+var swoJH = f("dbParameterGroupIdentifier", &iClTt, nil, nil, ks, &ewoJH)
+var sVib6 = f("availabilityZone", &pString, nil, nil, ks, &eVib6)
+var sh8UO = f("secondaryAvailabilityZone", &pString, nil, nil, ks, &eh8UO)
+var smPZi = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &emPZi)
+var sC9Wb = f("influxAuthParametersSecretArn", &pString, nil, nil, ks, &eC9Wb)
+var sON6c = f("dbClusterId", &iY35j, nil, nil, ks, &eON6c)
+var smGIv = f("instanceMode", &ismwE, &msmwE, nil, ke, &emGIv)
+var sntr2 = f("instanceModes", &ika24, &mka24, nil, kL, &entr2)
+var s1JYM = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &e1JYM)
+var spiHT = f("lastMaintenanceTime", &pTimestamp, nil, &t3, kt, &epiHT)
+var s15ky = f("nextMaintenanceTime", &pTimestamp, nil, &t3, kt, &e15ky)
+var szAxZ = f("dbBackupConfigurations", &iBADF, &mBADF, nil, kL, &ezAxZ)
+var sjOmA = f("kmsKeyId", &iKbe2, nil, nil, ks, &ejOmA)
+var sGZ7r = s(&iGZ7r, &mGZ7r, nil, kT, &eGZ7r)
+var sbs6o = f("name", &ithuB, nil, nil, ks, &ebs6o)
+var saV3m = f("dbBackupId", &iywBb, nil, nil, ks, &eaV3m)
+var s7GLm = f("restoreToTime", &pTimestamp, nil, &t3, kt, &e7GLm)
+var sut3w = f("restoreMode", &ieAs1, &meAs1, nil, ke, &eut3w)
+var sxGBk = f("vpcSubnetIds", &i40yA, &m40yA, nil, kL, &exGBk)
+var syrJI = f("vpcSecurityGroupIds", &io4ap, &mo4ap, nil, kL, &eyrJI)
+var sZvHi = f("publiclyAccessible", &pBoolean, nil, nil, kz, &eZvHi)
+var sm9Q4 = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &em9Q4)
+var sGpte = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &eGpte)
+var syGhA = f("tags", &iJUSk, &mJUSk, nil, kM, &eyGhA)
+var sdV65 = f("port", &iG7Zg, nil, nil, ki, &edV65)
+var s8A1h = f("networkType", &iK960, &mK960, nil, ke, &e8A1h)
+var sXFbg = f("deploymentType", &iZiUB, &mZiUB, nil, ke, &eXFbg)
+var sGLwA = f("dbBackupConfigurations", &iTH4o, &mTH4o, nil, kL, &eGLwA)
+var sH1N2 = f("kmsKeyId", &iKbe2, nil, nil, ks, &eH1N2)
+var sL9Wr = s(&iL9Wr, &mL9Wr, nil, kT, &eL9Wr)
+var stHwl = f("restoredDbResourceId", &i4Ek4, nil, nil, ks, &etHwl)
+var sjjPb = f("restoreStatus", &ir05v, &mr05v, nil, ke, &ejjPb)
+var sPinu = f("resourceType", &i7i0o, &m7i0o, nil, ke, &ePinu)
+var sZZZB = f("engineType", &i52ON, &m52ON, nil, ke, &eZZZB)
+var s8N9r = f("deploymentType", &iZiUB, &mZiUB, nil, ke, &e8N9r)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &iJUSk, &mJUSk, nil, kM, &eTwZT)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, &t12, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, nil, kL, &e38Ee)
+var sved1 = s(&ived1, &mved1, nil, kT, &eved1)
+var sZAsb = f("dbClusterId", &iY35j, nil, nil, ks, &eZAsb)
+var svlyi = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &evlyi)
+var s05Ws = f("dbParameterGroupIdentifier", &iClTt, nil, nil, ks, &e05Ws)
+var sLzky = f("port", &iG7Zg, nil, nil, ki, &eLzky)
+var sBUv9 = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &eBUv9)
+var sv0SH = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kU, &ev0SH)
+var s8WFA = f("failoverMode", &iZmue, &mZmue, nil, ke, &e8WFA)
+var s1JSm = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &e1JSm)
+var slMFp = f("dbBackupConfigurations", &iTH4o, &mTH4o, nil, kL, &elMFp)
+var sqTQ7 = s(&iqTQ7, &mqTQ7, nil, kT, &eqTQ7)
+var sPORI = f("dbClusterStatus", &iJYuu, &mJYuu, nil, ke, &ePORI)
+var skHHD = s(&ikHHD, &mkHHD, nil, kT, &ekHHD)
+var s78MZ = f("identifier", &iQ3e6, nil, nil, ks, &e78MZ)
+var swHYl = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &ewHYl)
+var sJSDM = f("dbParameterGroupIdentifier", &iClTt, nil, nil, ks, &eJSDM)
+var sSFkY = f("port", &iG7Zg, nil, nil, ki, &eSFkY)
+var sWo4X = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &eWo4X)
+var smspf = f("deploymentType", &i1MY9, &m1MY9, nil, ke, &emspf)
+var sw2Ti = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &ew2Ti)
+var sByoW = f("allocatedStorage", &iwMQk, nil, nil, ki, &eByoW)
+var skDln = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &ekDln)
+var stsB9 = f("dbBackupConfigurations", &iTH4o, &mTH4o, nil, kL, &etsB9)
+var s9xL5 = s(&i9xL5, &m9xL5, nil, kT, &e9xL5)
+var s68jS = f("id", &iFByh, nil, nil, ks, &e68jS)
+var sQVz1 = f("name", &innCA, nil, nil, ks, &eQVz1)
+var sGiH1 = f("arn", &ic9eP, nil, nil, ks, &eGiH1)
+var smqFG = f("status", &ic8Ol, &mc8Ol, nil, ke, &emqFG)
+var ssVKF = f("endpoint", &pString, nil, nil, ks, &esVKF)
+var szefB = f("port", &iG7Zg, nil, nil, ki, &ezefB)
+var sWq1W = f("networkType", &iK960, &mK960, nil, ke, &eWq1W)
+var se7hG = f("dbInstanceType", &imeKo, &mmeKo, nil, ke, &ee7hG)
+var svrC7 = f("dbStorageType", &i1pPw, &m1pPw, nil, ke, &evrC7)
+var sV3vK = f("allocatedStorage", &iwMQk, nil, nil, ki, &eV3vK)
+var sOQwG = f("deploymentType", &i1MY9, &m1MY9, nil, ke, &eOQwG)
+var sUXvJ = f("vpcSubnetIds", &i40yA, &m40yA, nil, kL, &eUXvJ)
+var s0tko = f("publiclyAccessible", &pBoolean, nil, nil, kz, &e0tko)
+var sEXUW = f("vpcSecurityGroupIds", &io4ap, &mo4ap, nil, kL, &eEXUW)
+var sJz4N = f("dbParameterGroupIdentifier", &iClTt, nil, nil, ks, &eJz4N)
+var ss79M = f("availabilityZone", &pString, nil, nil, ks, &es79M)
+var szNRo = f("secondaryAvailabilityZone", &pString, nil, nil, ks, &ezNRo)
+var s8VLK = f("logDeliveryConfiguration", &ieRlf, &meRlf, nil, kT, &e8VLK)
+var suWft = f("influxAuthParametersSecretArn", &pString, nil, nil, ks, &euWft)
+var s5x66 = f("dbClusterId", &iY35j, nil, nil, ks, &e5x66)
+var srWME = f("instanceMode", &ismwE, &msmwE, nil, ke, &erWME)
+var sHqE4 = f("instanceModes", &ika24, &mka24, nil, kL, &eHqE4)
+var sN5qt = f("maintenanceSchedule", &iFmG4, &mFmG4, nil, kT, &eN5qt)
+var shtJF = f("lastMaintenanceTime", &pTimestamp, nil, &t3, kt, &ehtJF)
+var s5Vr8 = f("nextMaintenanceTime", &pTimestamp, nil, &t3, kt, &e5Vr8)
+var sH0G4 = f("dbBackupConfigurations", &iBADF, &mBADF, nil, kL, &eH0G4)
+var sjntF = f("kmsKeyId", &iKbe2, nil, nil, ks, &ejntF)
+
+var CreateDbBackup = &sVSEL
+
+var CreateDbCluster = &s6xtD
+
+var CreateDbInstance = &sk8PL
+
+var CreateDbParameterGroup = &s3kXp
+
+var DeleteDbBackup = &spoxa
+
+var DeleteDbCluster = &sWO5u
+
+var DeleteDbInstance = &scHla
+
+var GetDbBackup = &sFaDw
+
+var GetDbCluster = &shxIX
+
+var GetDbInstance = &sgRFm
+
+var GetDbParameterGroup = &sMbJV
+
+var ListDbBackups = &sdcmv
+
+var ListDbClusters = &s4Eno
+
+var ListDbInstances = &sqMei
+
+var ListDbInstancesForCluster = &swjgc
+
+var ListDbParameterGroups = &swDMm
+
+var ListTagsForResource = &sM9Sf
+
+var RebootDbCluster = &sZise
+
+var RebootDbInstance = &sU0E1
+
+var RestoreFromDbBackup = &sCSnu
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDbCluster = &sgsCl
+
+var UpdateDbInstance = &s4Jh5
+
+var _AmazonTimestreamInfluxDB = &sPk5h
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AllocatedStorage = &swMQk
+
+var _Arn = &sc9eP
+
+var _AutomatedBackupRetentionDays = &sWbNy
+
+var AutomatedDbBackupType = &stAaE
+var AutomatedDbBackupType_HOURLY = &s9elm
+var AutomatedDbBackupType_DAILY = &sijgK
+var AutomatedDbBackupType_WEEKLY = &sf8av
+var AutomatedDbBackupType_MONTHLY = &swd0p
+var AutomatedDbBackupType_CUSTOM_SCHEDULE = &sHMmX
+var AutomatedDbBackupType_CONTINUOUS = &si0tw
+
+var _AwsCronSchedule = &s2zT9
+
+var _Bucket = &sMGay
+
+var ClusterConfiguration = &sDplq
+var ClusterConfiguration_ingestQueryInstances = &slyvx
+var ClusterConfiguration_queryOnlyInstances = &sEvgG
+var ClusterConfiguration_dedicatedCompactor = &sty4n
+
+var ClusterDeploymentType = &sKBo7
+var ClusterDeploymentType_MULTI_NODE_READ_REPLICAS = &s4vK3
+
+var ClusterStatus = &sJYuu
+var ClusterStatus_CREATING = &sImXu
+var ClusterStatus_UPDATING = &sJb6Q
+var ClusterStatus_DELETING = &sev1Y
+var ClusterStatus_AVAILABLE = &sNggX
+var ClusterStatus_FAILED = &swyWw
+var ClusterStatus_DELETED = &scTSX
+var ClusterStatus_MAINTENANCE = &suCz3
+var ClusterStatus_UPDATING_INSTANCE_TYPE = &sNdOa
+var ClusterStatus_REBOOTING = &s1NeE
+var ClusterStatus_REBOOT_FAILED = &sBsgr
+var ClusterStatus_PARTIALLY_AVAILABLE = &smd6e
+var ClusterStatus_RESTORING = &slwsN
+var ClusterStatus_RESTORE_FAILED = &sl6So
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var DataFusionRuntimeType = &sTIzh
+var DataFusionRuntimeType_MULTI_THREAD = &sq0Kc
+var DataFusionRuntimeType_MULTI_THREAD_ALT = &s4vsZ
+
+var _Date = &sLagr
+
+var DbBackupConfiguration = &sqx9R
+var DbBackupConfiguration_type = &suvOh
+var DbBackupConfiguration_retentionDays = &slUMJ
+var DbBackupConfiguration_enabled = &sqc3w
+var DbBackupConfiguration_customSchedule = &sgL1K
+
+var _DbBackupConfigurationInputList = &sTH4o
+var _DbBackupConfigurationInputList_member = &siHue
+
+var DbBackupConfigurationOutput = &sVXUb
+var DbBackupConfigurationOutput_type = &sJIfj
+var DbBackupConfigurationOutput_retentionDays = &sUFUk
+var DbBackupConfigurationOutput_enabled = &s7XhE
+var DbBackupConfigurationOutput_customSchedule = &sefd6
+var DbBackupConfigurationOutput_nextAutomatedBackupTime = &sYsUK
+
+var _DbBackupConfigurationOutputList = &sBADF
+var _DbBackupConfigurationOutputList_member = &sVqxs
+
+var _DbBackupId = &sywBb
+
+var _DbBackupName = &soEis
+
+var DbBackupStatus = &sJpjD
+var DbBackupStatus_IN_PROGRESS = &spBPT
+var DbBackupStatus_COMPLETED = &swqLZ
+var DbBackupStatus_FAILED = &sQyIf
+var DbBackupStatus_DELETING = &s1pZl
+var DbBackupStatus_DELETED = &sGZsW
+
+var DbBackupSummary = &srmLF
+var DbBackupSummary_id = &sM2qD
+var DbBackupSummary_name = &sMGxN
+var DbBackupSummary_arn = &sOFYW
+var DbBackupSummary_status = &suQ9I
+var DbBackupSummary_createdAt = &sj1m7
+var DbBackupSummary_expiresAfter = &sLyH4
+var DbBackupSummary_dbResourceId = &sBVG4
+var DbBackupSummary_type = &sxCCH
+var DbBackupSummary_engineType = &skHtq
+var DbBackupSummary_deploymentType = &scpBI
+var DbBackupSummary_kmsKeyId = &snssl
+
+var _DbBackupSummaryList = &sC2f2
+var _DbBackupSummaryList_member = &sv8x8
+
+var DbBackupType = &s0YWd
+var DbBackupType_HOURLY = &sa6IF
+var DbBackupType_DAILY = &s5LgO
+var DbBackupType_WEEKLY = &spm0Q
+var DbBackupType_MONTHLY = &sB9xv
+var DbBackupType_CUSTOM_SCHEDULE = &sspue
+var DbBackupType_ON_DEMAND = &s6V9P
+var DbBackupType_CONTINUOUS = &sbkjf
+
+var _DbClusterId = &sY35j
+
+var _DbClusterName = &sqxro
+
+var DbClusterSummary = &sbUVG
+var DbClusterSummary_id = &sG8B7
+var DbClusterSummary_name = &sNQxF
+var DbClusterSummary_arn = &sw64W
+var DbClusterSummary_status = &sf5Y4
+var DbClusterSummary_endpoint = &sk2x4
+var DbClusterSummary_readerEndpoint = &smhck
+var DbClusterSummary_port = &spXy7
+var DbClusterSummary_deploymentType = &sdW35
+var DbClusterSummary_dbInstanceType = &sbnya
+var DbClusterSummary_networkType = &s4Ly5
+var DbClusterSummary_dbStorageType = &snXCI
+var DbClusterSummary_allocatedStorage = &sDsYL
+var DbClusterSummary_engineType = &scwKK
+
+var _DbClusterSummaryList = &sH1bn
+var _DbClusterSummaryList_member = &svXid
+
+var DbInstanceForClusterSummary = &sFJCp
+var DbInstanceForClusterSummary_id = &s93PC
+var DbInstanceForClusterSummary_name = &s6c3Y
+var DbInstanceForClusterSummary_arn = &s5Ulg
+var DbInstanceForClusterSummary_status = &sIQQ7
+var DbInstanceForClusterSummary_endpoint = &sdOfq
+var DbInstanceForClusterSummary_port = &sgU6Z
+var DbInstanceForClusterSummary_networkType = &sq3C5
+var DbInstanceForClusterSummary_dbInstanceType = &ssTUG
+var DbInstanceForClusterSummary_dbStorageType = &s0jps
+var DbInstanceForClusterSummary_allocatedStorage = &s3mb8
+var DbInstanceForClusterSummary_deploymentType = &sdRTE
+var DbInstanceForClusterSummary_instanceMode = &s0N1x
+var DbInstanceForClusterSummary_instanceModes = &sbEPH
+
+var _DbInstanceForClusterSummaryList = &sbjaM
+var _DbInstanceForClusterSummaryList_member = &sKZX7
+
+var _DbInstanceId = &sFByh
+
+var _DbInstanceIdentifier = &sQ3e6
+
+var _DbInstanceIdList = &s48A9
+var _DbInstanceIdList_member = &syPn4
+
+var _DbInstanceName = &snnCA
+
+var DbInstanceSummary = &s6dUv
+var DbInstanceSummary_id = &sX2HU
+var DbInstanceSummary_name = &sY3x1
+var DbInstanceSummary_arn = &soPHH
+var DbInstanceSummary_status = &sHSBs
+var DbInstanceSummary_endpoint = &sQfy9
+var DbInstanceSummary_port = &sZatw
+var DbInstanceSummary_networkType = &s9jLc
+var DbInstanceSummary_dbInstanceType = &sbPlL
+var DbInstanceSummary_dbStorageType = &sNV6v
+var DbInstanceSummary_allocatedStorage = &seAgv
+var DbInstanceSummary_deploymentType = &sVrGy
+
+var _DbInstanceSummaryList = &schl9
+var _DbInstanceSummaryList_member = &sgGGw
+
+var DbInstanceType = &smeKo
+var DbInstanceType_DB_INFLUX_MEDIUM = &sQbwj
+var DbInstanceType_DB_INFLUX_LARGE = &s8Lle
+var DbInstanceType_DB_INFLUX_XLARGE = &so8bE
+var DbInstanceType_DB_INFLUX_2XLARGE = &sCNTE
+var DbInstanceType_DB_INFLUX_4XLARGE = &s9OZ6
+var DbInstanceType_DB_INFLUX_8XLARGE = &sIO92
+var DbInstanceType_DB_INFLUX_12XLARGE = &sCdgi
+var DbInstanceType_DB_INFLUX_16XLARGE = &sNE7Y
+var DbInstanceType_DB_INFLUX_24XLARGE = &sBEnU
+
+var _DbParameterGroupId = &sDxrE
+
+var _DbParameterGroupIdentifier = &sClTt
+
+var _DbParameterGroupName = &sAwhj
+
+var DbParameterGroupSummary = &ssfDH
+var DbParameterGroupSummary_id = &sM9D8
+var DbParameterGroupSummary_name = &sLEJl
+var DbParameterGroupSummary_arn = &sLH5A
+var DbParameterGroupSummary_description = &sDopb
+
+var _DbParameterGroupSummaryList = &scI57
+var _DbParameterGroupSummaryList_member = &s5HM5
+
+var _DbResourceId = &s4Ek4
+
+var _DbResourceName = &sthuB
+
+var DbStorageType = &s1pPw
+var DbStorageType_INFLUX_IO_INCLUDED_T1 = &sScBL
+var DbStorageType_INFLUX_IO_INCLUDED_T2 = &sDZMv
+var DbStorageType_INFLUX_IO_INCLUDED_T3 = &svhr1
+
+var DeploymentConfiguration = &s6RCV
+var DeploymentConfiguration_InfluxDBv3Enterprise = &sRPx8
+
+var DeploymentType = &s1MY9
+var DeploymentType_SINGLE_AZ = &sIsts
+var DeploymentType_WITH_MULTIAZ_STANDBY = &sd915
+
+var Duration = &s1XJ7
+var Duration_durationType = &s9IFB
+var Duration_value = &sdEzx
+
+var DurationType = &sP7Rh
+var DurationType_HOURS = &sBkhM
+var DurationType_MINUTES = &sIgPc
+var DurationType_SECONDS = &scz5o
+var DurationType_MILLISECONDS = &sPk9n
+var DurationType_DAYS = &s19mG
+
+var EngineType = &s52ON
+var EngineType_INFLUXDB_V2 = &sHzKp
+var EngineType_INFLUXDB_V3_CORE = &sbpWf
+var EngineType_INFLUXDB_V3_ENTERPRISE = &s6XLo
+
+var FailoverMode = &sZmue
+var FailoverMode_AUTOMATIC = &sb2Qq
+var FailoverMode_NO_FAILOVER = &sRNF3
+
+var _IanaTimezone = &sj4GD
+
+var InfluxDBv2Parameters = &sVCca
+var InfluxDBv2Parameters_fluxLogEnabled = &s66Z8
+var InfluxDBv2Parameters_logLevel = &sgdVd
+var InfluxDBv2Parameters_noTasks = &swCXY
+var InfluxDBv2Parameters_queryConcurrency = &sJexy
+var InfluxDBv2Parameters_queryQueueSize = &sVbMw
+var InfluxDBv2Parameters_tracingType = &s53jT
+var InfluxDBv2Parameters_metricsDisabled = &scfzC
+var InfluxDBv2Parameters_httpIdleTimeout = &saWOB
+var InfluxDBv2Parameters_httpReadHeaderTimeout = &snWct
+var InfluxDBv2Parameters_httpReadTimeout = &sBohc
+var InfluxDBv2Parameters_httpWriteTimeout = &sxopd
+var InfluxDBv2Parameters_influxqlMaxSelectBuckets = &sDSM2
+var InfluxDBv2Parameters_influxqlMaxSelectPoint = &svPNF
+var InfluxDBv2Parameters_influxqlMaxSelectSeries = &scqBb
+var InfluxDBv2Parameters_pprofDisabled = &scxZn
+var InfluxDBv2Parameters_queryInitialMemoryBytes = &sEEPy
+var InfluxDBv2Parameters_queryMaxMemoryBytes = &s3bTW
+var InfluxDBv2Parameters_queryMemoryBytes = &s3lr4
+var InfluxDBv2Parameters_sessionLength = &sUX1e
+var InfluxDBv2Parameters_sessionRenewDisabled = &sGRlx
+var InfluxDBv2Parameters_storageCacheMaxMemorySize = &st3Ex
+var InfluxDBv2Parameters_storageCacheSnapshotMemorySize = &sBcrP
+var InfluxDBv2Parameters_storageCacheSnapshotWriteColdDuration = &sJ7R1
+var InfluxDBv2Parameters_storageCompactFullWriteColdDuration = &s9XRO
+var InfluxDBv2Parameters_storageCompactThroughputBurst = &swuvT
+var InfluxDBv2Parameters_storageMaxConcurrentCompactions = &s2jeS
+var InfluxDBv2Parameters_storageMaxIndexLogFileSize = &soAzb
+var InfluxDBv2Parameters_storageNoValidateFieldSize = &sZg8k
+var InfluxDBv2Parameters_storageRetentionCheckInterval = &swpLx
+var InfluxDBv2Parameters_storageSeriesFileMaxConcurrentSnapshotCompactions = &sXeXH
+var InfluxDBv2Parameters_storageSeriesIdSetCacheSize = &sIFQI
+var InfluxDBv2Parameters_storageWalMaxConcurrentWrites = &s7I3c
+var InfluxDBv2Parameters_storageWalMaxWriteDelay = &sY8ra
+var InfluxDBv2Parameters_uiDisabled = &sZocK
+
+var InfluxDBv3CoreParameters = &st0kQ
+var InfluxDBv3CoreParameters_queryFileLimit = &sQahs
+var InfluxDBv3CoreParameters_queryLogSize = &shHwB
+var InfluxDBv3CoreParameters_logFilter = &svAaq
+var InfluxDBv3CoreParameters_logFormat = &sgkEn
+var InfluxDBv3CoreParameters_dataFusionNumThreads = &sM0cn
+var InfluxDBv3CoreParameters_dataFusionRuntimeType = &sESDo
+var InfluxDBv3CoreParameters_dataFusionRuntimeDisableLifoSlot = &sddlT
+var InfluxDBv3CoreParameters_dataFusionRuntimeEventInterval = &sKQ3q
+var InfluxDBv3CoreParameters_dataFusionRuntimeGlobalQueueInterval = &s8ypj
+var InfluxDBv3CoreParameters_dataFusionRuntimeMaxBlockingThreads = &sZC03
+var InfluxDBv3CoreParameters_dataFusionRuntimeMaxIoEventsPerTick = &sixiX
+var InfluxDBv3CoreParameters_dataFusionRuntimeThreadKeepAlive = &smSad
+var InfluxDBv3CoreParameters_dataFusionRuntimeThreadPriority = &sk0bE
+var InfluxDBv3CoreParameters_dataFusionMaxParquetFanout = &sUssr
+var InfluxDBv3CoreParameters_dataFusionUseCachedParquetLoader = &s6Oly
+var InfluxDBv3CoreParameters_dataFusionConfig = &sMUaR
+var InfluxDBv3CoreParameters_maxHttpRequestSize = &szTK9
+var InfluxDBv3CoreParameters_forceSnapshotMemThreshold = &srJ3T
+var InfluxDBv3CoreParameters_walSnapshotSize = &sz2JO
+var InfluxDBv3CoreParameters_walMaxWriteBufferSize = &sVOWt
+var InfluxDBv3CoreParameters_snapshottedWalFilesToKeep = &sIEAH
+var InfluxDBv3CoreParameters_preemptiveCacheAge = &sSyT2
+var InfluxDBv3CoreParameters_parquetMemCachePrunePercentage = &sp591
+var InfluxDBv3CoreParameters_parquetMemCachePruneInterval = &sVJQC
+var InfluxDBv3CoreParameters_disableParquetMemCache = &srqth
+var InfluxDBv3CoreParameters_parquetMemCacheQueryPathDuration = &s2y3s
+var InfluxDBv3CoreParameters_lastCacheEvictionInterval = &sLsc6
+var InfluxDBv3CoreParameters_distinctCacheEvictionInterval = &sznh6
+var InfluxDBv3CoreParameters_gen1Duration = &sWvpR
+var InfluxDBv3CoreParameters_execMemPoolBytes = &sC7zt
+var InfluxDBv3CoreParameters_parquetMemCacheSize = &sTFGf
+var InfluxDBv3CoreParameters_walReplayFailOnError = &sZFs5
+var InfluxDBv3CoreParameters_walReplayConcurrencyLimit = &sCpAb
+var InfluxDBv3CoreParameters_tableIndexCacheMaxEntries = &slEoq
+var InfluxDBv3CoreParameters_tableIndexCacheConcurrencyLimit = &sj8g1
+var InfluxDBv3CoreParameters_gen1LookbackDuration = &snprJ
+var InfluxDBv3CoreParameters_retentionCheckInterval = &sr0b4
+var InfluxDBv3CoreParameters_deleteGracePeriod = &sYTDH
+var InfluxDBv3CoreParameters_hardDeleteDefaultDuration = &sB7MM
+var InfluxDBv3CoreParameters_pluginRepositoryUrl = &skkMi
+var InfluxDBv3CoreParameters_pluginRepositorySecretArn = &s9rz4
+
+var InfluxDBv3EnterpriseDeploymentConfiguration = &sa26m
+var InfluxDBv3EnterpriseDeploymentConfiguration_nodeGroups = &sVrsU
+
+var InfluxDBv3EnterpriseParameters = &soAku
+var InfluxDBv3EnterpriseParameters_queryFileLimit = &sW56p
+var InfluxDBv3EnterpriseParameters_queryLogSize = &sr9Io
+var InfluxDBv3EnterpriseParameters_logFilter = &sSMo7
+var InfluxDBv3EnterpriseParameters_logFormat = &sTShK
+var InfluxDBv3EnterpriseParameters_dataFusionNumThreads = &seINz
+var InfluxDBv3EnterpriseParameters_dataFusionRuntimeType = &sAwk9
+var InfluxDBv3EnterpriseParameters_dataFusionRuntimeDisableLifoSlot = &sR9Yo
+var InfluxDBv3EnterpriseParameters_dataFusionRuntimeEventInterval = &s9Gf1
+var InfluxDBv3EnterpriseParameters_dataFusionRuntimeGlobalQueueInterval = &sb0b9
+var InfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxBlockingThreads = &sHwR3
+var InfluxDBv3EnterpriseParameters_dataFusionRuntimeMaxIoEventsPerTick = &sE079
+var InfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadKeepAlive = &syLov
+var InfluxDBv3EnterpriseParameters_dataFusionRuntimeThreadPriority = &staX3
+var InfluxDBv3EnterpriseParameters_dataFusionMaxParquetFanout = &sMbAm
+var InfluxDBv3EnterpriseParameters_dataFusionUseCachedParquetLoader = &sWgM0
+var InfluxDBv3EnterpriseParameters_dataFusionConfig = &sYXVM
+var InfluxDBv3EnterpriseParameters_maxHttpRequestSize = &sLkW3
+var InfluxDBv3EnterpriseParameters_forceSnapshotMemThreshold = &sNn2f
+var InfluxDBv3EnterpriseParameters_walSnapshotSize = &skA82
+var InfluxDBv3EnterpriseParameters_walMaxWriteBufferSize = &sEpp4
+var InfluxDBv3EnterpriseParameters_snapshottedWalFilesToKeep = &sNXO7
+var InfluxDBv3EnterpriseParameters_preemptiveCacheAge = &sf2s6
+var InfluxDBv3EnterpriseParameters_parquetMemCachePrunePercentage = &skuU3
+var InfluxDBv3EnterpriseParameters_parquetMemCachePruneInterval = &sclnl
+var InfluxDBv3EnterpriseParameters_disableParquetMemCache = &sba6I
+var InfluxDBv3EnterpriseParameters_parquetMemCacheQueryPathDuration = &sb0pq
+var InfluxDBv3EnterpriseParameters_lastCacheEvictionInterval = &srwlz
+var InfluxDBv3EnterpriseParameters_distinctCacheEvictionInterval = &sF301
+var InfluxDBv3EnterpriseParameters_gen1Duration = &svREh
+var InfluxDBv3EnterpriseParameters_execMemPoolBytes = &sFJvq
+var InfluxDBv3EnterpriseParameters_parquetMemCacheSize = &spcBx
+var InfluxDBv3EnterpriseParameters_walReplayFailOnError = &s9vcB
+var InfluxDBv3EnterpriseParameters_walReplayConcurrencyLimit = &sIAE8
+var InfluxDBv3EnterpriseParameters_tableIndexCacheMaxEntries = &sEBWb
+var InfluxDBv3EnterpriseParameters_tableIndexCacheConcurrencyLimit = &sFhvx
+var InfluxDBv3EnterpriseParameters_gen1LookbackDuration = &s9z8J
+var InfluxDBv3EnterpriseParameters_retentionCheckInterval = &s6JkY
+var InfluxDBv3EnterpriseParameters_deleteGracePeriod = &sqQ0G
+var InfluxDBv3EnterpriseParameters_hardDeleteDefaultDuration = &s3hN6
+var InfluxDBv3EnterpriseParameters_pluginRepositoryUrl = &sYCKY
+var InfluxDBv3EnterpriseParameters_pluginRepositorySecretArn = &sHW0h
+var InfluxDBv3EnterpriseParameters_ingestQueryInstances = &sRPxa
+var InfluxDBv3EnterpriseParameters_queryOnlyInstances = &sO4N2
+var InfluxDBv3EnterpriseParameters_dedicatedCompactor = &scGXI
+var InfluxDBv3EnterpriseParameters_compactionRowLimit = &sjrWA
+var InfluxDBv3EnterpriseParameters_compactionMaxNumFilesPerPlan = &szZ5E
+var InfluxDBv3EnterpriseParameters_compactionGen2Duration = &sTGxD
+var InfluxDBv3EnterpriseParameters_compactionMultipliers = &snzwz
+var InfluxDBv3EnterpriseParameters_compactionCleanupWait = &scY4g
+var InfluxDBv3EnterpriseParameters_compactionCheckInterval = &sDBkv
+var InfluxDBv3EnterpriseParameters_lastValueCacheDisableFromHistory = &sN2Ar
+var InfluxDBv3EnterpriseParameters_distinctValueCacheDisableFromHistory = &shOLK
+var InfluxDBv3EnterpriseParameters_replicationInterval = &s68pi
+var InfluxDBv3EnterpriseParameters_catalogSyncInterval = &seuoj
+var InfluxDBv3EnterpriseParameters_upgradePachaTree = &shHN4
+var InfluxDBv3EnterpriseParameters_walBufferSize = &sbN4s
+var InfluxDBv3EnterpriseParameters_snapshotSize = &sH0qN
+var InfluxDBv3EnterpriseParameters_snapshotDuration = &sLUdt
+
+var InstanceMode = &ssmwE
+var InstanceMode_PRIMARY = &skYWC
+var InstanceMode_STANDBY = &sKF05
+var InstanceMode_REPLICA = &sDy6E
+var InstanceMode_INGEST = &slFqY
+var InstanceMode_QUERY = &s1m2n
+var InstanceMode_COMPACT = &sfaaD
+var InstanceMode_PROCESS = &sVhnS
+
+var _InstanceModeList = &ska24
+var _InstanceModeList_member = &sZ7W1
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _KmsKeyId = &sKbe2
+
+var LogDeliveryConfiguration = &seRlf
+var LogDeliveryConfiguration_s3Configuration = &sr6lu
+
+var LogFormats = &swocR
+var LogFormats_FULL = &sfsdU
+
+var LogLevel = &sEq02
+var LogLevel_DEBUG = &sNeR2
+var LogLevel_INFO = &sPEIy
+var LogLevel_ERROR = &spGBv
+
+var MaintenanceSchedule = &sFmG4
+var MaintenanceSchedule_timezone = &sbKcO
+var MaintenanceSchedule_preferredMaintenanceWindow = &s7PbI
+
+var _MaintenanceWindow = &svF49
+
+var _MaxResults = &sXYwW
+
+var NetworkType = &sK960
+var NetworkType_IPV4 = &sZAI1
+var NetworkType_DUAL = &sOQsZ
+
+var _NextToken = &sEW8R
+
+var NodeGroup = &s1HGu
+var NodeGroup_instanceModes = &sNvq4
+var NodeGroup_instanceType = &shHE4
+var NodeGroup_count = &su1ci
+
+var _NodeGroupList = &s9bYJ
+var _NodeGroupList_member = &s3nGq
+
+var _Organization = &s4MKL
+
+var Parameters = &skmjC
+var Parameters_InfluxDBv2 = &sAiiI
+var Parameters_InfluxDBv3Core = &sw5XJ
+var Parameters_InfluxDBv3Enterprise = &s4e26
+
+var _Password = &sk0cx
+
+var PercentOrAbsoluteLong = &sOjJE
+var PercentOrAbsoluteLong_percent = &sYTCE
+var PercentOrAbsoluteLong_absolute = &sINs3
+
+var _PluginRepositorySecretArn = &scEj2
+
+var _Port = &sG7Zg
+
+var _RequestTagMap = &sJUSk
+var _RequestTagMap_key = &sZjEO
+var _RequestTagMap_value = &scPON
+
+var ResourceDeploymentType = &sZiUB
+var ResourceDeploymentType_SINGLE_AZ = &stjnU
+var ResourceDeploymentType_WITH_MULTIAZ_STANDBY = &swVm8
+var ResourceDeploymentType_MULTI_NODE_READ_REPLICAS = &sCmfl
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ResourceType = &s7i0o
+var ResourceType_DB_INSTANCE = &sbZmC
+var ResourceType_DB_CLUSTER = &s9mxC
+
+var _ResponseTagMap = &syRe7
+var _ResponseTagMap_key = &spRf6
+var _ResponseTagMap_value = &sp0ZT
+
+var RestoreMode = &seAs1
+var RestoreMode_NEW_RESOURCE = &sUkiI
+var RestoreMode_REPLACE_EXISTING = &s8DMY
+
+var RestoreStatus = &sr05v
+var RestoreStatus_RESTORING = &s7DIi
+
+var _RetentionDays = &sie14
+
+var S3Configuration = &sMRnk
+var S3Configuration_bucketName = &sbIWF
+var S3Configuration_enabled = &suXRc
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var Status = &sc8Ol
+var Status_CREATING = &sux75
+var Status_AVAILABLE = &scMQE
+var Status_DELETING = &sMV68
+var Status_MODIFYING = &sRW9T
+var Status_UPDATING = &s3GSM
+var Status_DELETED = &s1GwS
+var Status_FAILED = &sfTdt
+var Status_UPDATING_DEPLOYMENT_TYPE = &sfgka
+var Status_UPDATING_INSTANCE_TYPE = &s581M
+var Status_MAINTENANCE = &seavC
+var Status_REBOOTING = &sKi3J
+var Status_REBOOT_FAILED = &sO3Ac
+var Status_RESTORING = &sThh0
+var Status_RESTORE_FAILED = &sJBPl
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var TracingType = &sufU0
+var TracingType_LOG = &stC2k
+var TracingType_JAEGER = &sIhov
+var TracingType_DISABLED = &s3lzc
+
+var _Username = &sDHqJ
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var _VpcSecurityGroupId = &s5uzV
+
+var _VpcSecurityGroupIdList = &so4ap
+var _VpcSecurityGroupIdList_member = &s3oQA
+
+var _VpcSubnetId = &s6nWk
+
+var _VpcSubnetIdList = &s40yA
+var _VpcSubnetIdList_member = &sAga7
+
+var CreateDbBackupInput = &sWepn
+var CreateDbBackupInput_name = &skWon
+var CreateDbBackupInput_dbResourceId = &sfxXU
+var CreateDbBackupInput_retentionDays = &sHTZo
+var CreateDbBackupInput_tags = &sPfZ4
+
+var CreateDbBackupOutput = &sH6Vw
+var CreateDbBackupOutput_id = &sMUkp
+var CreateDbBackupOutput_name = &s1XeI
+var CreateDbBackupOutput_arn = &ssEKq
+var CreateDbBackupOutput_status = &sYnS0
+var CreateDbBackupOutput_createdAt = &sAzyx
+var CreateDbBackupOutput_expiresAfter = &s852O
+var CreateDbBackupOutput_dbResourceId = &sYOJX
+var CreateDbBackupOutput_type = &shfVw
+var CreateDbBackupOutput_engineType = &sELmx
+var CreateDbBackupOutput_deploymentType = &sdfd9
+var CreateDbBackupOutput_kmsKeyId = &szxzo
+var CreateDbBackupOutput_clusterConfiguration = &snwof
+var CreateDbBackupOutput_deploymentConfiguration = &sGQ4J
+var CreateDbBackupOutput_dbParameterGroupId = &sgEb7
+var CreateDbBackupOutput_dbInstanceType = &sL6L2
+var CreateDbBackupOutput_logDeliveryConfiguration = &shjhe
+var CreateDbBackupOutput_failoverMode = &s99o5
+var CreateDbBackupOutput_dbStorageType = &sNUra
+var CreateDbBackupOutput_allocatedStorage = &sHsxb
+var CreateDbBackupOutput_vpcSubnetIds = &suO0H
+var CreateDbBackupOutput_vpcSecurityGroupIds = &sitol
+var CreateDbBackupOutput_publiclyAccessible = &sifTe
+var CreateDbBackupOutput_port = &sNQzn
+var CreateDbBackupOutput_networkType = &stFGW
+var CreateDbBackupOutput_influxAuthParametersSecretArn = &sNXVg
+var CreateDbBackupOutput_maintenanceSchedule = &srgiZ
+
+var CreateDbClusterInput = &sGSdi
+var CreateDbClusterInput_name = &sIyJF
+var CreateDbClusterInput_username = &sEPgt
+var CreateDbClusterInput_password = &scyFg
+var CreateDbClusterInput_organization = &sdOxA
+var CreateDbClusterInput_bucket = &srIeo
+var CreateDbClusterInput_port = &s5Drf
+var CreateDbClusterInput_dbParameterGroupIdentifier = &sxMXn
+var CreateDbClusterInput_dbInstanceType = &s1GDK
+var CreateDbClusterInput_dbStorageType = &sTzIk
+var CreateDbClusterInput_allocatedStorage = &syPhH
+var CreateDbClusterInput_networkType = &siqgO
+var CreateDbClusterInput_publiclyAccessible = &sWPYU
+var CreateDbClusterInput_vpcSubnetIds = &sf2zY
+var CreateDbClusterInput_vpcSecurityGroupIds = &suGK8
+var CreateDbClusterInput_deploymentType = &sVWoM
+var CreateDbClusterInput_deploymentConfiguration = &sJNr7
+var CreateDbClusterInput_failoverMode = &sVnXs
+var CreateDbClusterInput_logDeliveryConfiguration = &sL2Te
+var CreateDbClusterInput_maintenanceSchedule = &sg716
+var CreateDbClusterInput_dbBackupConfigurations = &svHSv
+var CreateDbClusterInput_kmsKeyId = &seWQS
+var CreateDbClusterInput_tags = &sI8dV
+
+var CreateDbClusterOutput = &s3zNH
+var CreateDbClusterOutput_dbClusterId = &sb9fo
+var CreateDbClusterOutput_dbClusterStatus = &s7Q0V
+
+var CreateDbInstanceInput = &ssjf6
+var CreateDbInstanceInput_name = &sLYSl
+var CreateDbInstanceInput_username = &sEXFR
+var CreateDbInstanceInput_password = &slEjX
+var CreateDbInstanceInput_organization = &sTdxA
+var CreateDbInstanceInput_bucket = &sD4Dg
+var CreateDbInstanceInput_dbInstanceType = &s9NPO
+var CreateDbInstanceInput_vpcSubnetIds = &syAy7
+var CreateDbInstanceInput_vpcSecurityGroupIds = &sVSYX
+var CreateDbInstanceInput_publiclyAccessible = &s4EsN
+var CreateDbInstanceInput_dbStorageType = &sgDqd
+var CreateDbInstanceInput_allocatedStorage = &sH2E9
+var CreateDbInstanceInput_dbParameterGroupIdentifier = &sXP9S
+var CreateDbInstanceInput_deploymentType = &s55JP
+var CreateDbInstanceInput_logDeliveryConfiguration = &saoPo
+var CreateDbInstanceInput_maintenanceSchedule = &sSOSZ
+var CreateDbInstanceInput_tags = &sTnxO
+var CreateDbInstanceInput_port = &sjQXt
+var CreateDbInstanceInput_networkType = &st7Bb
+var CreateDbInstanceInput_dbBackupConfigurations = &sjpzv
+var CreateDbInstanceInput_kmsKeyId = &s0aYA
+
+var CreateDbInstanceOutput = &sCO2j
+var CreateDbInstanceOutput_id = &snyW3
+var CreateDbInstanceOutput_name = &syCPZ
+var CreateDbInstanceOutput_arn = &sK5of
+var CreateDbInstanceOutput_status = &sl7xM
+var CreateDbInstanceOutput_endpoint = &sNKyh
+var CreateDbInstanceOutput_port = &sZnKa
+var CreateDbInstanceOutput_networkType = &s65Es
+var CreateDbInstanceOutput_dbInstanceType = &sG3FI
+var CreateDbInstanceOutput_dbStorageType = &sI8AN
+var CreateDbInstanceOutput_allocatedStorage = &s0gBY
+var CreateDbInstanceOutput_deploymentType = &sKJDS
+var CreateDbInstanceOutput_vpcSubnetIds = &sYpbF
+var CreateDbInstanceOutput_publiclyAccessible = &skrPl
+var CreateDbInstanceOutput_vpcSecurityGroupIds = &svsEU
+var CreateDbInstanceOutput_dbParameterGroupIdentifier = &sb1Kc
+var CreateDbInstanceOutput_availabilityZone = &sIsGq
+var CreateDbInstanceOutput_secondaryAvailabilityZone = &sDjB7
+var CreateDbInstanceOutput_logDeliveryConfiguration = &sp6H7
+var CreateDbInstanceOutput_influxAuthParametersSecretArn = &sLWOb
+var CreateDbInstanceOutput_dbClusterId = &s5mui
+var CreateDbInstanceOutput_instanceMode = &ssBGm
+var CreateDbInstanceOutput_instanceModes = &sKUoK
+var CreateDbInstanceOutput_maintenanceSchedule = &sLV2d
+var CreateDbInstanceOutput_lastMaintenanceTime = &stICM
+var CreateDbInstanceOutput_nextMaintenanceTime = &sXPwZ
+var CreateDbInstanceOutput_dbBackupConfigurations = &s8BpA
+var CreateDbInstanceOutput_kmsKeyId = &scvaB
+
+var CreateDbParameterGroupInput = &sox81
+var CreateDbParameterGroupInput_name = &s2kCI
+var CreateDbParameterGroupInput_description = &sJANz
+var CreateDbParameterGroupInput_parameters = &sAnCF
+var CreateDbParameterGroupInput_tags = &soqIL
+
+var CreateDbParameterGroupOutput = &sSXax
+var CreateDbParameterGroupOutput_id = &scvMY
+var CreateDbParameterGroupOutput_name = &sjq6R
+var CreateDbParameterGroupOutput_arn = &s0g3l
+var CreateDbParameterGroupOutput_description = &sBb5u
+var CreateDbParameterGroupOutput_parameters = &sU76D
+
+var DeleteDbBackupInput = &sxsrb
+var DeleteDbBackupInput_identifier = &sBpgv
+
+var DeleteDbBackupOutput = &sinwA
+var DeleteDbBackupOutput_id = &sd3Ak
+var DeleteDbBackupOutput_name = &sqrp2
+var DeleteDbBackupOutput_arn = &ssQgn
+var DeleteDbBackupOutput_status = &s0JsQ
+var DeleteDbBackupOutput_createdAt = &stZSr
+var DeleteDbBackupOutput_expiresAfter = &sfPy4
+var DeleteDbBackupOutput_dbResourceId = &sUsw5
+var DeleteDbBackupOutput_type = &sSzy8
+var DeleteDbBackupOutput_engineType = &sryrm
+var DeleteDbBackupOutput_deploymentType = &soWAt
+var DeleteDbBackupOutput_kmsKeyId = &st96X
+var DeleteDbBackupOutput_clusterConfiguration = &sna4T
+var DeleteDbBackupOutput_deploymentConfiguration = &sT2e8
+var DeleteDbBackupOutput_dbParameterGroupId = &s1tFt
+var DeleteDbBackupOutput_dbInstanceType = &sZfTm
+var DeleteDbBackupOutput_logDeliveryConfiguration = &sV9gU
+var DeleteDbBackupOutput_failoverMode = &sBUQZ
+var DeleteDbBackupOutput_dbStorageType = &sSyZH
+var DeleteDbBackupOutput_allocatedStorage = &sQX9s
+var DeleteDbBackupOutput_vpcSubnetIds = &sd6tj
+var DeleteDbBackupOutput_vpcSecurityGroupIds = &sGiO4
+var DeleteDbBackupOutput_publiclyAccessible = &srLtj
+var DeleteDbBackupOutput_port = &ssJIg
+var DeleteDbBackupOutput_networkType = &sW8le
+var DeleteDbBackupOutput_influxAuthParametersSecretArn = &sgiao
+var DeleteDbBackupOutput_maintenanceSchedule = &sQHjZ
+
+var DeleteDbClusterInput = &sdBiU
+var DeleteDbClusterInput_dbClusterId = &sRMU8
+var DeleteDbClusterInput_retainAutomatedBackups = &sTI0Q
+
+var DeleteDbClusterOutput = &sWHHn
+var DeleteDbClusterOutput_dbClusterStatus = &shOtB
+
+var DeleteDbInstanceInput = &siEXT
+var DeleteDbInstanceInput_identifier = &srlKM
+var DeleteDbInstanceInput_retainAutomatedBackups = &sVhQO
+
+var DeleteDbInstanceOutput = &s7aK4
+var DeleteDbInstanceOutput_id = &symPA
+var DeleteDbInstanceOutput_name = &sQcnK
+var DeleteDbInstanceOutput_arn = &sedgc
+var DeleteDbInstanceOutput_status = &sK48G
+var DeleteDbInstanceOutput_endpoint = &sid0e
+var DeleteDbInstanceOutput_port = &sWpNI
+var DeleteDbInstanceOutput_networkType = &s1AmY
+var DeleteDbInstanceOutput_dbInstanceType = &sf4Vf
+var DeleteDbInstanceOutput_dbStorageType = &sQO4B
+var DeleteDbInstanceOutput_allocatedStorage = &sM6op
+var DeleteDbInstanceOutput_deploymentType = &svOsy
+var DeleteDbInstanceOutput_vpcSubnetIds = &sDuBf
+var DeleteDbInstanceOutput_publiclyAccessible = &szfN9
+var DeleteDbInstanceOutput_vpcSecurityGroupIds = &st1OP
+var DeleteDbInstanceOutput_dbParameterGroupIdentifier = &sOXXN
+var DeleteDbInstanceOutput_availabilityZone = &sZmJG
+var DeleteDbInstanceOutput_secondaryAvailabilityZone = &sFvEP
+var DeleteDbInstanceOutput_logDeliveryConfiguration = &sj2qU
+var DeleteDbInstanceOutput_influxAuthParametersSecretArn = &sGWd0
+var DeleteDbInstanceOutput_dbClusterId = &s23aI
+var DeleteDbInstanceOutput_instanceMode = &stHDj
+var DeleteDbInstanceOutput_instanceModes = &sYGXN
+var DeleteDbInstanceOutput_maintenanceSchedule = &sBLIW
+var DeleteDbInstanceOutput_lastMaintenanceTime = &s8EEm
+var DeleteDbInstanceOutput_nextMaintenanceTime = &s2I2r
+var DeleteDbInstanceOutput_dbBackupConfigurations = &s7Etc
+var DeleteDbInstanceOutput_kmsKeyId = &sSSsA
+
+var GetDbBackupInput = &s4BFW
+var GetDbBackupInput_identifier = &sDkny
+
+var GetDbBackupOutput = &sLBh5
+var GetDbBackupOutput_id = &sSmDi
+var GetDbBackupOutput_name = &spS2b
+var GetDbBackupOutput_arn = &sj2UG
+var GetDbBackupOutput_status = &sCcqR
+var GetDbBackupOutput_createdAt = &spcOD
+var GetDbBackupOutput_expiresAfter = &skoKl
+var GetDbBackupOutput_dbResourceId = &smTjp
+var GetDbBackupOutput_type = &sr4Qd
+var GetDbBackupOutput_engineType = &stPAf
+var GetDbBackupOutput_deploymentType = &sCwgv
+var GetDbBackupOutput_kmsKeyId = &sGkMS
+var GetDbBackupOutput_clusterConfiguration = &s3oYc
+var GetDbBackupOutput_deploymentConfiguration = &sojB0
+var GetDbBackupOutput_dbParameterGroupId = &svFv0
+var GetDbBackupOutput_dbInstanceType = &sjAqQ
+var GetDbBackupOutput_logDeliveryConfiguration = &s9G5K
+var GetDbBackupOutput_failoverMode = &szQu3
+var GetDbBackupOutput_dbStorageType = &solrU
+var GetDbBackupOutput_allocatedStorage = &sRyWx
+var GetDbBackupOutput_vpcSubnetIds = &sU4NQ
+var GetDbBackupOutput_vpcSecurityGroupIds = &sjCaM
+var GetDbBackupOutput_publiclyAccessible = &stXYg
+var GetDbBackupOutput_port = &spqe3
+var GetDbBackupOutput_networkType = &s0sjT
+var GetDbBackupOutput_influxAuthParametersSecretArn = &sk7QO
+var GetDbBackupOutput_maintenanceSchedule = &sYfUL
+
+var GetDbClusterInput = &sTb68
+var GetDbClusterInput_dbClusterId = &smhy9
+
+var GetDbClusterOutput = &sYknX
+var GetDbClusterOutput_id = &seSx0
+var GetDbClusterOutput_name = &smfxR
+var GetDbClusterOutput_arn = &syA62
+var GetDbClusterOutput_status = &sqpEn
+var GetDbClusterOutput_endpoint = &s1gXQ
+var GetDbClusterOutput_readerEndpoint = &swOCm
+var GetDbClusterOutput_port = &s3ad7
+var GetDbClusterOutput_deploymentType = &sIBnH
+var GetDbClusterOutput_dbInstanceType = &sM9un
+var GetDbClusterOutput_networkType = &sNPNQ
+var GetDbClusterOutput_dbStorageType = &swppw
+var GetDbClusterOutput_allocatedStorage = &sUXLg
+var GetDbClusterOutput_engineType = &sFV8j
+var GetDbClusterOutput_publiclyAccessible = &saSbD
+var GetDbClusterOutput_dbParameterGroupIdentifier = &ssLkD
+var GetDbClusterOutput_effectiveDbParameterGroupIdentifier = &sedkG
+var GetDbClusterOutput_logDeliveryConfiguration = &sBpws
+var GetDbClusterOutput_maintenanceSchedule = &syeYT
+var GetDbClusterOutput_lastMaintenanceTime = &sj5yf
+var GetDbClusterOutput_nextMaintenanceTime = &smnLz
+var GetDbClusterOutput_influxAuthParametersSecretArn = &sAtq6
+var GetDbClusterOutput_vpcSubnetIds = &sIex1
+var GetDbClusterOutput_vpcSecurityGroupIds = &sEFxe
+var GetDbClusterOutput_failoverMode = &s4mYh
+var GetDbClusterOutput_clusterConfiguration = &sS8MO
+var GetDbClusterOutput_deploymentConfiguration = &sFuSo
+var GetDbClusterOutput_dbBackupConfigurations = &s1ckN
+var GetDbClusterOutput_kmsKeyId = &sahZC
+
+var GetDbInstanceInput = &sZw5e
+var GetDbInstanceInput_identifier = &sMLih
+
+var GetDbInstanceOutput = &sR4K9
+var GetDbInstanceOutput_id = &sV2xv
+var GetDbInstanceOutput_name = &sV7AE
+var GetDbInstanceOutput_arn = &sPmYR
+var GetDbInstanceOutput_status = &sj5HT
+var GetDbInstanceOutput_endpoint = &s0Etz
+var GetDbInstanceOutput_port = &slyUc
+var GetDbInstanceOutput_networkType = &sVbCJ
+var GetDbInstanceOutput_dbInstanceType = &so8nH
+var GetDbInstanceOutput_dbStorageType = &s1ilI
+var GetDbInstanceOutput_allocatedStorage = &sw68i
+var GetDbInstanceOutput_deploymentType = &sfItD
+var GetDbInstanceOutput_vpcSubnetIds = &sjc72
+var GetDbInstanceOutput_publiclyAccessible = &sGd1p
+var GetDbInstanceOutput_vpcSecurityGroupIds = &snXRZ
+var GetDbInstanceOutput_dbParameterGroupIdentifier = &s65wq
+var GetDbInstanceOutput_availabilityZone = &slgj4
+var GetDbInstanceOutput_secondaryAvailabilityZone = &sFfl0
+var GetDbInstanceOutput_logDeliveryConfiguration = &sGixT
+var GetDbInstanceOutput_influxAuthParametersSecretArn = &sBc7e
+var GetDbInstanceOutput_dbClusterId = &sO6Yh
+var GetDbInstanceOutput_instanceMode = &sfwue
+var GetDbInstanceOutput_instanceModes = &sFIXr
+var GetDbInstanceOutput_maintenanceSchedule = &sZBIL
+var GetDbInstanceOutput_lastMaintenanceTime = &s2nXH
+var GetDbInstanceOutput_nextMaintenanceTime = &s6Grf
+var GetDbInstanceOutput_dbBackupConfigurations = &sBcLk
+var GetDbInstanceOutput_kmsKeyId = &sSlGh
+
+var GetDbParameterGroupInput = &sFfHm
+var GetDbParameterGroupInput_identifier = &ssKz3
+
+var GetDbParameterGroupOutput = &sYIKE
+var GetDbParameterGroupOutput_id = &siYeG
+var GetDbParameterGroupOutput_name = &sKPd2
+var GetDbParameterGroupOutput_arn = &sWCWG
+var GetDbParameterGroupOutput_description = &s1Fha
+var GetDbParameterGroupOutput_parameters = &suoZf
+
+var ListDbBackupsInput = &sXk2k
+var ListDbBackupsInput_dbResourceId = &ss7Kw
+var ListDbBackupsInput_nextToken = &s1Aj2
+var ListDbBackupsInput_maxResults = &slA1e
+
+var ListDbBackupsOutput = &sMgmG
+var ListDbBackupsOutput_items = &sMVAH
+var ListDbBackupsOutput_nextToken = &sJGJ9
+
+var ListDbClustersInput = &sAWb9
+var ListDbClustersInput_nextToken = &sNZcg
+var ListDbClustersInput_maxResults = &sAwRa
+
+var ListDbClustersOutput = &s691u
+var ListDbClustersOutput_items = &sY1WC
+var ListDbClustersOutput_nextToken = &swrKH
+
+var ListDbInstancesForClusterInput = &sHyH4
+var ListDbInstancesForClusterInput_dbClusterId = &saRtI
+var ListDbInstancesForClusterInput_nextToken = &sCtcZ
+var ListDbInstancesForClusterInput_maxResults = &sEPAM
+
+var ListDbInstancesForClusterOutput = &seZkK
+var ListDbInstancesForClusterOutput_items = &shKGT
+var ListDbInstancesForClusterOutput_nextToken = &sv3R5
+
+var ListDbInstancesInput = &sQTMu
+var ListDbInstancesInput_nextToken = &sG2Ww
+var ListDbInstancesInput_maxResults = &sgoLA
+
+var ListDbInstancesOutput = &siNJO
+var ListDbInstancesOutput_items = &seOGE
+var ListDbInstancesOutput_nextToken = &s3BTo
+
+var ListDbParameterGroupsInput = &sL5JH
+var ListDbParameterGroupsInput_nextToken = &sHZin
+var ListDbParameterGroupsInput_maxResults = &s0S5r
+
+var ListDbParameterGroupsOutput = &sQn2f
+var ListDbParameterGroupsOutput_items = &sR7tn
+var ListDbParameterGroupsOutput_nextToken = &s01BL
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RebootDbClusterInput = &sdt6N
+var RebootDbClusterInput_dbClusterId = &sgzQT
+var RebootDbClusterInput_instanceIds = &snoB9
+
+var RebootDbClusterOutput = &sKpA2
+var RebootDbClusterOutput_dbClusterStatus = &sOfMB
+
+var RebootDbInstanceInput = &s8Efy
+var RebootDbInstanceInput_identifier = &smUpm
+
+var RebootDbInstanceOutput = &sTYfh
+var RebootDbInstanceOutput_id = &s4lpL
+var RebootDbInstanceOutput_name = &sJCKK
+var RebootDbInstanceOutput_arn = &spIUs
+var RebootDbInstanceOutput_status = &sjyOQ
+var RebootDbInstanceOutput_endpoint = &sQhSS
+var RebootDbInstanceOutput_port = &sjy7t
+var RebootDbInstanceOutput_networkType = &sGfl7
+var RebootDbInstanceOutput_dbInstanceType = &srN2z
+var RebootDbInstanceOutput_dbStorageType = &sNvGe
+var RebootDbInstanceOutput_allocatedStorage = &sq0BK
+var RebootDbInstanceOutput_deploymentType = &sqU7r
+var RebootDbInstanceOutput_vpcSubnetIds = &sDxLT
+var RebootDbInstanceOutput_publiclyAccessible = &syL6E
+var RebootDbInstanceOutput_vpcSecurityGroupIds = &sZkzP
+var RebootDbInstanceOutput_dbParameterGroupIdentifier = &swoJH
+var RebootDbInstanceOutput_availabilityZone = &sVib6
+var RebootDbInstanceOutput_secondaryAvailabilityZone = &sh8UO
+var RebootDbInstanceOutput_logDeliveryConfiguration = &smPZi
+var RebootDbInstanceOutput_influxAuthParametersSecretArn = &sC9Wb
+var RebootDbInstanceOutput_dbClusterId = &sON6c
+var RebootDbInstanceOutput_instanceMode = &smGIv
+var RebootDbInstanceOutput_instanceModes = &sntr2
+var RebootDbInstanceOutput_maintenanceSchedule = &s1JYM
+var RebootDbInstanceOutput_lastMaintenanceTime = &spiHT
+var RebootDbInstanceOutput_nextMaintenanceTime = &s15ky
+var RebootDbInstanceOutput_dbBackupConfigurations = &szAxZ
+var RebootDbInstanceOutput_kmsKeyId = &sjOmA
+
+var RestoreFromDbBackupInput = &sGZ7r
+var RestoreFromDbBackupInput_name = &sbs6o
+var RestoreFromDbBackupInput_dbBackupId = &saV3m
+var RestoreFromDbBackupInput_restoreToTime = &s7GLm
+var RestoreFromDbBackupInput_restoreMode = &sut3w
+var RestoreFromDbBackupInput_vpcSubnetIds = &sxGBk
+var RestoreFromDbBackupInput_vpcSecurityGroupIds = &syrJI
+var RestoreFromDbBackupInput_publiclyAccessible = &sZvHi
+var RestoreFromDbBackupInput_logDeliveryConfiguration = &sm9Q4
+var RestoreFromDbBackupInput_maintenanceSchedule = &sGpte
+var RestoreFromDbBackupInput_tags = &syGhA
+var RestoreFromDbBackupInput_port = &sdV65
+var RestoreFromDbBackupInput_networkType = &s8A1h
+var RestoreFromDbBackupInput_deploymentType = &sXFbg
+var RestoreFromDbBackupInput_dbBackupConfigurations = &sGLwA
+var RestoreFromDbBackupInput_kmsKeyId = &sH1N2
+
+var RestoreFromDbBackupOutput = &sL9Wr
+var RestoreFromDbBackupOutput_restoredDbResourceId = &stHwl
+var RestoreFromDbBackupOutput_restoreStatus = &sjjPb
+var RestoreFromDbBackupOutput_resourceType = &sPinu
+var RestoreFromDbBackupOutput_engineType = &sZZZB
+var RestoreFromDbBackupOutput_deploymentType = &s8N9r
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UpdateDbClusterInput = &sved1
+var UpdateDbClusterInput_dbClusterId = &sZAsb
+var UpdateDbClusterInput_logDeliveryConfiguration = &svlyi
+var UpdateDbClusterInput_dbParameterGroupIdentifier = &s05Ws
+var UpdateDbClusterInput_port = &sLzky
+var UpdateDbClusterInput_dbInstanceType = &sBUv9
+var UpdateDbClusterInput_deploymentConfiguration = &sv0SH
+var UpdateDbClusterInput_failoverMode = &s8WFA
+var UpdateDbClusterInput_maintenanceSchedule = &s1JSm
+var UpdateDbClusterInput_dbBackupConfigurations = &slMFp
+
+var UpdateDbClusterOutput = &sqTQ7
+var UpdateDbClusterOutput_dbClusterStatus = &sPORI
+
+var UpdateDbInstanceInput = &skHHD
+var UpdateDbInstanceInput_identifier = &s78MZ
+var UpdateDbInstanceInput_logDeliveryConfiguration = &swHYl
+var UpdateDbInstanceInput_dbParameterGroupIdentifier = &sJSDM
+var UpdateDbInstanceInput_port = &sSFkY
+var UpdateDbInstanceInput_dbInstanceType = &sWo4X
+var UpdateDbInstanceInput_deploymentType = &smspf
+var UpdateDbInstanceInput_dbStorageType = &sw2Ti
+var UpdateDbInstanceInput_allocatedStorage = &sByoW
+var UpdateDbInstanceInput_maintenanceSchedule = &skDln
+var UpdateDbInstanceInput_dbBackupConfigurations = &stsB9
+
+var UpdateDbInstanceOutput = &s9xL5
+var UpdateDbInstanceOutput_id = &s68jS
+var UpdateDbInstanceOutput_name = &sQVz1
+var UpdateDbInstanceOutput_arn = &sGiH1
+var UpdateDbInstanceOutput_status = &smqFG
+var UpdateDbInstanceOutput_endpoint = &ssVKF
+var UpdateDbInstanceOutput_port = &szefB
+var UpdateDbInstanceOutput_networkType = &sWq1W
+var UpdateDbInstanceOutput_dbInstanceType = &se7hG
+var UpdateDbInstanceOutput_dbStorageType = &svrC7
+var UpdateDbInstanceOutput_allocatedStorage = &sV3vK
+var UpdateDbInstanceOutput_deploymentType = &sOQwG
+var UpdateDbInstanceOutput_vpcSubnetIds = &sUXvJ
+var UpdateDbInstanceOutput_publiclyAccessible = &s0tko
+var UpdateDbInstanceOutput_vpcSecurityGroupIds = &sEXUW
+var UpdateDbInstanceOutput_dbParameterGroupIdentifier = &sJz4N
+var UpdateDbInstanceOutput_availabilityZone = &ss79M
+var UpdateDbInstanceOutput_secondaryAvailabilityZone = &szNRo
+var UpdateDbInstanceOutput_logDeliveryConfiguration = &s8VLK
+var UpdateDbInstanceOutput_influxAuthParametersSecretArn = &suWft
+var UpdateDbInstanceOutput_dbClusterId = &s5x66
+var UpdateDbInstanceOutput_instanceMode = &srWME
+var UpdateDbInstanceOutput_instanceModes = &sHqE4
+var UpdateDbInstanceOutput_maintenanceSchedule = &sN5qt
+var UpdateDbInstanceOutput_lastMaintenanceTime = &shtJF
+var UpdateDbInstanceOutput_nextMaintenanceTime = &s5Vr8
+var UpdateDbInstanceOutput_dbBackupConfigurations = &sH0G4
+var UpdateDbInstanceOutput_kmsKeyId = &sjntF
+
+var AmazonTimestreamInfluxDB = &smithy.ServiceSchema{Schema: &sPk5h, Version: "2023-01-27"}

@@ -7,226 +7,223 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetEntitlements                                  smithy.SchemaExtensions
-	e_AWSMPEntitlementService                         smithy.SchemaExtensions
-	e_Boolean                                         smithy.SchemaExtensions
-	e_Double                                          smithy.SchemaExtensions
-	eEntitlement                                      smithy.SchemaExtensions
-	eEntitlement_ProductCode                          smithy.SchemaExtensions
-	eEntitlement_Dimension                            smithy.SchemaExtensions
-	eEntitlement_CustomerIdentifier                   smithy.SchemaExtensions
-	eEntitlement_CustomerAWSAccountId                 smithy.SchemaExtensions
-	eEntitlement_Value                                smithy.SchemaExtensions
-	eEntitlement_ExpirationDate                       smithy.SchemaExtensions
-	eEntitlement_LicenseArn                           smithy.SchemaExtensions
-	e_EntitlementList                                 smithy.SchemaExtensions
-	e_EntitlementList_member                          smithy.SchemaExtensions
-	eEntitlementValue                                 smithy.SchemaExtensions
-	eEntitlementValue_IntegerValue                    smithy.SchemaExtensions
-	eEntitlementValue_DoubleValue                     smithy.SchemaExtensions
-	eEntitlementValue_BooleanValue                    smithy.SchemaExtensions
-	eEntitlementValue_StringValue                     smithy.SchemaExtensions
-	e_ErrorMessage                                    smithy.SchemaExtensions
-	e_FilterValue                                     smithy.SchemaExtensions
-	e_FilterValueList                                 smithy.SchemaExtensions
-	e_FilterValueList_member                          smithy.SchemaExtensions
-	eGetEntitlementFilterName                         smithy.SchemaExtensions
-	eGetEntitlementFilterName_CUSTOMER_IDENTIFIER     smithy.SchemaExtensions
-	eGetEntitlementFilterName_DIMENSION               smithy.SchemaExtensions
-	eGetEntitlementFilterName_CUSTOMER_AWS_ACCOUNT_ID smithy.SchemaExtensions
-	eGetEntitlementFilterName_LICENSE_ARN             smithy.SchemaExtensions
-	e_GetEntitlementFilters                           smithy.SchemaExtensions
-	e_GetEntitlementFilters_key                       smithy.SchemaExtensions
-	e_GetEntitlementFilters_value                     smithy.SchemaExtensions
-	e_Integer                                         smithy.SchemaExtensions
-	eInternalServiceErrorException                    smithy.SchemaExtensions
-	eInternalServiceErrorException_message            smithy.SchemaExtensions
-	eInvalidParameterException                        smithy.SchemaExtensions
-	eInvalidParameterException_message                smithy.SchemaExtensions
-	e_NonEmptyString                                  smithy.SchemaExtensions
-	e_PageSizeInteger                                 smithy.SchemaExtensions
-	e_ProductCode                                     smithy.SchemaExtensions
-	e_String                                          smithy.SchemaExtensions
-	eThrottlingException                              smithy.SchemaExtensions
-	eThrottlingException_message                      smithy.SchemaExtensions
-	e_Timestamp                                       smithy.SchemaExtensions
-	eGetEntitlementsRequest                           smithy.SchemaExtensions
-	eGetEntitlementsRequest_ProductCode               smithy.SchemaExtensions
-	eGetEntitlementsRequest_Filter                    smithy.SchemaExtensions
-	eGetEntitlementsRequest_NextToken                 smithy.SchemaExtensions
-	eGetEntitlementsRequest_MaxResults                smithy.SchemaExtensions
-	eGetEntitlementsResult                            smithy.SchemaExtensions
-	eGetEntitlementsResult_Entitlements               smithy.SchemaExtensions
-	eGetEntitlementsResult_NextToken                  smithy.SchemaExtensions
+const ns = "com.amazonaws.marketplaceentitlementservice"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iGetEntitlements               = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "GetEntitlements"}
-	i_AWSMPEntitlementService      = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "AWSMPEntitlementService"}
-	i_Boolean                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "Boolean"}
-	i_Double                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "Double"}
-	iEntitlement                   = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "Entitlement"}
-	i_EntitlementList              = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "EntitlementList"}
-	iEntitlementValue              = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "EntitlementValue"}
-	i_ErrorMessage                 = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "ErrorMessage"}
-	i_FilterValue                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "FilterValue"}
-	i_FilterValueList              = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "FilterValueList"}
-	iGetEntitlementFilterName      = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "GetEntitlementFilterName"}
-	i_GetEntitlementFilters        = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "GetEntitlementFilters"}
-	i_Integer                      = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "Integer"}
-	iInternalServiceErrorException = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "InternalServiceErrorException"}
-	iInvalidParameterException     = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "InvalidParameterException"}
-	i_NonEmptyString               = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "NonEmptyString"}
-	i_PageSizeInteger              = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "PageSizeInteger"}
-	i_ProductCode                  = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "ProductCode"}
-	i_String                       = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "String"}
-	iThrottlingException           = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "ThrottlingException"}
-	i_Timestamp                    = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "Timestamp"}
-	iGetEntitlementsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "GetEntitlementsRequest"}
-	iGetEntitlementsResult         = smithy.ShapeName{Namespace: "com.amazonaws.marketplaceentitlementservice", Name: "GetEntitlementsResult"}
-	pUnit                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mEntitlement = smithy.SchemaMembers{List: []*smithy.Schema{&sEntitlement_ProductCode, &sEntitlement_Dimension, &sEntitlement_CustomerIdentifier, &sEntitlement_CustomerAWSAccountId, &sEntitlement_Value, &sEntitlement_ExpirationDate, &sEntitlement_LicenseArn}}
-var m_EntitlementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntitlementList_member}}
-var mEntitlementValue = smithy.SchemaMembers{List: []*smithy.Schema{&sEntitlementValue_IntegerValue, &sEntitlementValue_DoubleValue, &sEntitlementValue_BooleanValue, &sEntitlementValue_StringValue}}
-var m_FilterValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterValueList_member}}
-var mGetEntitlementFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEntitlementFilterName_CUSTOMER_IDENTIFIER, &sGetEntitlementFilterName_DIMENSION, &sGetEntitlementFilterName_CUSTOMER_AWS_ACCOUNT_ID, &sGetEntitlementFilterName_LICENSE_ARN}}
-var m_GetEntitlementFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_GetEntitlementFilters_key, &s_GetEntitlementFilters_value}}
-var mInternalServiceErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceErrorException_message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_message}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mGetEntitlementsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEntitlementsRequest_ProductCode, &sGetEntitlementsRequest_Filter, &sGetEntitlementsRequest_NextToken, &sGetEntitlementsRequest_MaxResults}}
-var mGetEntitlementsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEntitlementsResult_Entitlements, &sGetEntitlementsResult_NextToken}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var sGetEntitlements = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntitlements, Type: smithy.ShapeTypeOperation, Ext: &eGetEntitlements})
-var s_AWSMPEntitlementService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSMPEntitlementService, Type: smithy.ShapeTypeService, Ext: &e_AWSMPEntitlementService})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_Double = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &e_Double})
-var sEntitlement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntitlement, Members: &mEntitlement, Type: smithy.ShapeTypeStructure, Ext: &eEntitlement})
-var sEntitlement_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductCode", ID: &i_ProductCode, Type: smithy.ShapeTypeString, Ext: &eEntitlement_ProductCode})
-var sEntitlement_Dimension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimension", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eEntitlement_Dimension})
-var sEntitlement_CustomerIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerIdentifier", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eEntitlement_CustomerIdentifier})
-var sEntitlement_CustomerAWSAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerAWSAccountId", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eEntitlement_CustomerAWSAccountId})
-var sEntitlement_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &iEntitlementValue, Members: &mEntitlementValue, Type: smithy.ShapeTypeStructure, Ext: &eEntitlement_Value})
-var sEntitlement_ExpirationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEntitlement_ExpirationDate})
-var sEntitlement_LicenseArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEntitlement_LicenseArn})
-var s_EntitlementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntitlementList, Members: &m_EntitlementList, Type: smithy.ShapeTypeList, Ext: &e_EntitlementList})
-var s_EntitlementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEntitlement, Members: &mEntitlement, Type: smithy.ShapeTypeStructure, Ext: &e_EntitlementList_member})
-var sEntitlementValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntitlementValue, Members: &mEntitlementValue, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementValue})
-var sEntitlementValue_IntegerValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntegerValue", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eEntitlementValue_IntegerValue})
-var sEntitlementValue_DoubleValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DoubleValue", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eEntitlementValue_DoubleValue})
-var sEntitlementValue_BooleanValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BooleanValue", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eEntitlementValue_BooleanValue})
-var sEntitlementValue_StringValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StringValue", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEntitlementValue_StringValue})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_FilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValue})
-var s_FilterValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValueList, Members: &m_FilterValueList, Type: smithy.ShapeTypeList, Ext: &e_FilterValueList})
-var s_FilterValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValueList_member})
-var sGetEntitlementFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntitlementFilterName, Members: &mGetEntitlementFilterName, Type: smithy.ShapeTypeEnum, Ext: &eGetEntitlementFilterName})
-var sGetEntitlementFilterName_CUSTOMER_IDENTIFIER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_IDENTIFIER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitlementFilterName_CUSTOMER_IDENTIFIER})
-var sGetEntitlementFilterName_DIMENSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DIMENSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitlementFilterName_DIMENSION})
-var sGetEntitlementFilterName_CUSTOMER_AWS_ACCOUNT_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_AWS_ACCOUNT_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitlementFilterName_CUSTOMER_AWS_ACCOUNT_ID})
-var sGetEntitlementFilterName_LICENSE_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LICENSE_ARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitlementFilterName_LICENSE_ARN})
-var s_GetEntitlementFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetEntitlementFilters, Members: &m_GetEntitlementFilters, Type: smithy.ShapeTypeMap, Ext: &e_GetEntitlementFilters})
-var s_GetEntitlementFilters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iGetEntitlementFilterName, Members: &mGetEntitlementFilterName, Type: smithy.ShapeTypeEnum, Ext: &e_GetEntitlementFilters_key})
-var s_GetEntitlementFilters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_FilterValueList, Members: &m_FilterValueList, Type: smithy.ShapeTypeList, Ext: &e_GetEntitlementFilters_value})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServiceErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceErrorException, Members: &mInternalServiceErrorException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceErrorException})
-var sInternalServiceErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServiceErrorException_message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_message})
-var s_NonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString})
-var s_PageSizeInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageSizeInteger, Type: smithy.ShapeTypeInteger, Ext: &e_PageSizeInteger})
-var s_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductCode, Type: smithy.ShapeTypeString, Ext: &e_ProductCode})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sGetEntitlementsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntitlementsRequest, Members: &mGetEntitlementsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitlementsRequest})
-var sGetEntitlementsRequest_ProductCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProductCode", ID: &i_ProductCode, Type: smithy.ShapeTypeString, Ext: &eGetEntitlementsRequest_ProductCode})
-var sGetEntitlementsRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &i_GetEntitlementFilters, Members: &m_GetEntitlementFilters, Type: smithy.ShapeTypeMap, Ext: &eGetEntitlementsRequest_Filter})
-var sGetEntitlementsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetEntitlementsRequest_NextToken})
-var sGetEntitlementsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_PageSizeInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetEntitlementsRequest_MaxResults})
-var sGetEntitlementsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntitlementsResult, Members: &mGetEntitlementsResult, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitlementsResult})
-var sGetEntitlementsResult_Entitlements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entitlements", ID: &i_EntitlementList, Members: &m_EntitlementList, Type: smithy.ShapeTypeList, Ext: &eGetEntitlementsResult_Entitlements})
-var sGetEntitlementsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eGetEntitlementsResult_NextToken})
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
 
-var GetEntitlements = &sGetEntitlements
+var eOoXQ,
+	eDZ8r,
+	eQ92R,
+	ey7ad,
+	e1h5i, e5mPD, eTRIy, eCF2b, eZCNR, eSgoU, enzlp, eOpf2,
+	epq7c, eQZlG,
+	eJ2Cm, eASlS, ekvFM, eN1hR, eq1ZS,
+	euPT3,
+	eRotc,
+	ePBpc, e4atd,
+	eXk60, eauhJ, eZfG1, eTpWG, e6TtQ,
+	eaaUN, eindP, e4bNn,
+	eaffA,
+	eoRfl, eFVzU,
+	eYGNY, e0pch,
+	e5PaG,
+	eCdbo,
+	e5VXx,
+	eLdlk,
+	eOkKV, eJb8b,
+	enIVj,
+	eKMmw, e5KBh, eUzpp, eGvDv, eJ9To,
+	edesv, ewGm8, efSqm smithy.SchemaExtensions
 
-var _AWSMPEntitlementService = &s_AWSMPEntitlementService
+var iOoXQ = n("GetEntitlements")
+var iDZ8r = n("AWSMPEntitlementService")
+var iQ92R = n("Boolean")
+var iy7ad = n("Double")
+var i1h5i = n("Entitlement")
+var ipq7c = n("EntitlementList")
+var iJ2Cm = n("EntitlementValue")
+var iuPT3 = n("ErrorMessage")
+var iRotc = n("FilterValue")
+var iPBpc = n("FilterValueList")
+var iXk60 = n("GetEntitlementFilterName")
+var iaaUN = n("GetEntitlementFilters")
+var iaffA = n("Integer")
+var ioRfl = n("InternalServiceErrorException")
+var iYGNY = n("InvalidParameterException")
+var i5PaG = n("NonEmptyString")
+var iCdbo = n("PageSizeInteger")
+var i5VXx = n("ProductCode")
+var iLdlk = n("String")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iKMmw = n("GetEntitlementsRequest")
+var idesv = n("GetEntitlementsResult")
+var pUnit = p("Unit")
 
-var _Boolean = &s_Boolean
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
 
-var _Double = &s_Double
+var m1h5i = l(&s5mPD, &sTRIy, &sCF2b, &sZCNR, &sSgoU, &snzlp, &sOpf2)
+var mpq7c = l(&sQZlG)
+var mJ2Cm = l(&sASlS, &skvFM, &sN1hR, &sq1ZS)
+var mPBpc = l(&s4atd)
+var mXk60 = l(&sauhJ, &sZfG1, &sTpWG, &s6TtQ)
+var maaUN = l(&sindP, &s4bNn)
+var moRfl = l(&sFVzU)
+var mYGNY = l(&s0pch)
+var mOkKV = l(&sJb8b)
+var mKMmw = l(&s5KBh, &sUzpp, &sGvDv, &sJ9To)
+var mdesv = l(&swGm8, &sfSqm)
 
-var Entitlement = &sEntitlement
-var Entitlement_ProductCode = &sEntitlement_ProductCode
-var Entitlement_Dimension = &sEntitlement_Dimension
-var Entitlement_CustomerIdentifier = &sEntitlement_CustomerIdentifier
-var Entitlement_CustomerAWSAccountId = &sEntitlement_CustomerAWSAccountId
-var Entitlement_Value = &sEntitlement_Value
-var Entitlement_ExpirationDate = &sEntitlement_ExpirationDate
-var Entitlement_LicenseArn = &sEntitlement_LicenseArn
+var sOoXQ = s(&iOoXQ, nil, nil, kO, &eOoXQ)
+var sDZ8r = s(&iDZ8r, nil, nil, kV, &eDZ8r)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var s1h5i = s(&i1h5i, &m1h5i, nil, kT, &e1h5i)
+var s5mPD = f("ProductCode", &i5VXx, nil, nil, ks, &e5mPD)
+var sTRIy = f("Dimension", &i5PaG, nil, nil, ks, &eTRIy)
+var sCF2b = f("CustomerIdentifier", &i5PaG, nil, nil, ks, &eCF2b)
+var sZCNR = f("CustomerAWSAccountId", &i5PaG, nil, nil, ks, &eZCNR)
+var sSgoU = f("Value", &iJ2Cm, &mJ2Cm, nil, kT, &eSgoU)
+var snzlp = f("ExpirationDate", &inIVj, nil, nil, kt, &enzlp)
+var sOpf2 = f("LicenseArn", &iLdlk, nil, nil, ks, &eOpf2)
+var spq7c = s(&ipq7c, &mpq7c, nil, kL, &epq7c)
+var sQZlG = f("member", &i1h5i, &m1h5i, nil, kT, &eQZlG)
+var sJ2Cm = s(&iJ2Cm, &mJ2Cm, nil, kT, &eJ2Cm)
+var sASlS = f("IntegerValue", &iaffA, nil, nil, ki, &eASlS)
+var skvFM = f("DoubleValue", &iy7ad, nil, nil, kx, &ekvFM)
+var sN1hR = f("BooleanValue", &iQ92R, nil, nil, kz, &eN1hR)
+var sq1ZS = f("StringValue", &iLdlk, nil, nil, ks, &eq1ZS)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sPBpc = s(&iPBpc, &mPBpc, nil, kL, &ePBpc)
+var s4atd = f("member", &iRotc, nil, nil, ks, &e4atd)
+var sXk60 = s(&iXk60, &mXk60, nil, ke, &eXk60)
+var sauhJ = f("CUSTOMER_IDENTIFIER", &pUnit, nil, nil, kT, &eauhJ)
+var sZfG1 = f("DIMENSION", &pUnit, nil, nil, kT, &eZfG1)
+var sTpWG = f("CUSTOMER_AWS_ACCOUNT_ID", &pUnit, nil, nil, kT, &eTpWG)
+var s6TtQ = f("LICENSE_ARN", &pUnit, nil, nil, kT, &e6TtQ)
+var saaUN = s(&iaaUN, &maaUN, nil, kM, &eaaUN)
+var sindP = f("key", &iXk60, &mXk60, nil, ke, &eindP)
+var s4bNn = f("value", &iPBpc, &mPBpc, nil, kL, &e4bNn)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var soRfl = s(&ioRfl, &moRfl, &t1, kT, &eoRfl)
+var sFVzU = f("message", &iuPT3, nil, nil, ks, &eFVzU)
+var sYGNY = s(&iYGNY, &mYGNY, &t2, kT, &eYGNY)
+var s0pch = f("message", &iuPT3, nil, nil, ks, &e0pch)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var sCdbo = s(&iCdbo, nil, nil, ki, &eCdbo)
+var s5VXx = s(&i5VXx, nil, nil, ks, &e5VXx)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sOkKV = s(&iOkKV, &mOkKV, &t2, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sKMmw = s(&iKMmw, &mKMmw, nil, kT, &eKMmw)
+var s5KBh = f("ProductCode", &i5VXx, nil, nil, ks, &e5KBh)
+var sUzpp = f("Filter", &iaaUN, &maaUN, nil, kM, &eUzpp)
+var sGvDv = f("NextToken", &i5PaG, nil, nil, ks, &eGvDv)
+var sJ9To = f("MaxResults", &iCdbo, nil, nil, ki, &eJ9To)
+var sdesv = s(&idesv, &mdesv, nil, kT, &edesv)
+var swGm8 = f("Entitlements", &ipq7c, &mpq7c, nil, kL, &ewGm8)
+var sfSqm = f("NextToken", &i5PaG, nil, nil, ks, &efSqm)
 
-var _EntitlementList = &s_EntitlementList
-var _EntitlementList_member = &s_EntitlementList_member
+var GetEntitlements = &sOoXQ
 
-var EntitlementValue = &sEntitlementValue
-var EntitlementValue_IntegerValue = &sEntitlementValue_IntegerValue
-var EntitlementValue_DoubleValue = &sEntitlementValue_DoubleValue
-var EntitlementValue_BooleanValue = &sEntitlementValue_BooleanValue
-var EntitlementValue_StringValue = &sEntitlementValue_StringValue
+var _AWSMPEntitlementService = &sDZ8r
 
-var _ErrorMessage = &s_ErrorMessage
+var _Boolean = &sQ92R
 
-var _FilterValue = &s_FilterValue
+var _Double = &sy7ad
 
-var _FilterValueList = &s_FilterValueList
-var _FilterValueList_member = &s_FilterValueList_member
+var Entitlement = &s1h5i
+var Entitlement_ProductCode = &s5mPD
+var Entitlement_Dimension = &sTRIy
+var Entitlement_CustomerIdentifier = &sCF2b
+var Entitlement_CustomerAWSAccountId = &sZCNR
+var Entitlement_Value = &sSgoU
+var Entitlement_ExpirationDate = &snzlp
+var Entitlement_LicenseArn = &sOpf2
 
-var GetEntitlementFilterName = &sGetEntitlementFilterName
-var GetEntitlementFilterName_CUSTOMER_IDENTIFIER = &sGetEntitlementFilterName_CUSTOMER_IDENTIFIER
-var GetEntitlementFilterName_DIMENSION = &sGetEntitlementFilterName_DIMENSION
-var GetEntitlementFilterName_CUSTOMER_AWS_ACCOUNT_ID = &sGetEntitlementFilterName_CUSTOMER_AWS_ACCOUNT_ID
-var GetEntitlementFilterName_LICENSE_ARN = &sGetEntitlementFilterName_LICENSE_ARN
+var _EntitlementList = &spq7c
+var _EntitlementList_member = &sQZlG
 
-var _GetEntitlementFilters = &s_GetEntitlementFilters
-var _GetEntitlementFilters_key = &s_GetEntitlementFilters_key
-var _GetEntitlementFilters_value = &s_GetEntitlementFilters_value
+var EntitlementValue = &sJ2Cm
+var EntitlementValue_IntegerValue = &sASlS
+var EntitlementValue_DoubleValue = &skvFM
+var EntitlementValue_BooleanValue = &sN1hR
+var EntitlementValue_StringValue = &sq1ZS
 
-var _Integer = &s_Integer
+var _ErrorMessage = &suPT3
 
-var InternalServiceErrorException = &sInternalServiceErrorException
-var InternalServiceErrorException_message = &sInternalServiceErrorException_message
+var _FilterValue = &sRotc
 
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_message = &sInvalidParameterException_message
+var _FilterValueList = &sPBpc
+var _FilterValueList_member = &s4atd
 
-var _NonEmptyString = &s_NonEmptyString
+var GetEntitlementFilterName = &sXk60
+var GetEntitlementFilterName_CUSTOMER_IDENTIFIER = &sauhJ
+var GetEntitlementFilterName_DIMENSION = &sZfG1
+var GetEntitlementFilterName_CUSTOMER_AWS_ACCOUNT_ID = &sTpWG
+var GetEntitlementFilterName_LICENSE_ARN = &s6TtQ
 
-var _PageSizeInteger = &s_PageSizeInteger
+var _GetEntitlementFilters = &saaUN
+var _GetEntitlementFilters_key = &sindP
+var _GetEntitlementFilters_value = &s4bNn
 
-var _ProductCode = &s_ProductCode
+var _Integer = &saffA
 
-var _String = &s_String
+var InternalServiceErrorException = &soRfl
+var InternalServiceErrorException_message = &sFVzU
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
 
-var _Timestamp = &s_Timestamp
+var _NonEmptyString = &s5PaG
 
-var GetEntitlementsRequest = &sGetEntitlementsRequest
-var GetEntitlementsRequest_ProductCode = &sGetEntitlementsRequest_ProductCode
-var GetEntitlementsRequest_Filter = &sGetEntitlementsRequest_Filter
-var GetEntitlementsRequest_NextToken = &sGetEntitlementsRequest_NextToken
-var GetEntitlementsRequest_MaxResults = &sGetEntitlementsRequest_MaxResults
+var _PageSizeInteger = &sCdbo
 
-var GetEntitlementsResult = &sGetEntitlementsResult
-var GetEntitlementsResult_Entitlements = &sGetEntitlementsResult_Entitlements
-var GetEntitlementsResult_NextToken = &sGetEntitlementsResult_NextToken
+var _ProductCode = &s5VXx
 
-var AWSMPEntitlementService = &smithy.ServiceSchema{Schema: &s_AWSMPEntitlementService, Version: "2017-01-11"}
+var _String = &sLdlk
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _Timestamp = &snIVj
+
+var GetEntitlementsRequest = &sKMmw
+var GetEntitlementsRequest_ProductCode = &s5KBh
+var GetEntitlementsRequest_Filter = &sUzpp
+var GetEntitlementsRequest_NextToken = &sGvDv
+var GetEntitlementsRequest_MaxResults = &sJ9To
+
+var GetEntitlementsResult = &sdesv
+var GetEntitlementsResult_Entitlements = &swGm8
+var GetEntitlementsResult_NextToken = &sfSqm
+
+var AWSMPEntitlementService = &smithy.ServiceSchema{Schema: &sDZ8r, Version: "2017-01-11"}

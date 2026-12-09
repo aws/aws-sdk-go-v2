@@ -7,1271 +7,1134 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateCluster                                              smithy.SchemaExtensions
-	eCreateControlPanel                                         smithy.SchemaExtensions
-	eCreateRoutingControl                                       smithy.SchemaExtensions
-	eCreateSafetyRule                                           smithy.SchemaExtensions
-	eDeleteCluster                                              smithy.SchemaExtensions
-	eDeleteControlPanel                                         smithy.SchemaExtensions
-	eDeleteRoutingControl                                       smithy.SchemaExtensions
-	eDeleteSafetyRule                                           smithy.SchemaExtensions
-	eDescribeCluster                                            smithy.SchemaExtensions
-	eDescribeControlPanel                                       smithy.SchemaExtensions
-	eDescribeRoutingControl                                     smithy.SchemaExtensions
-	eDescribeSafetyRule                                         smithy.SchemaExtensions
-	eGetResourcePolicy                                          smithy.SchemaExtensions
-	eListAssociatedRoute53HealthChecks                          smithy.SchemaExtensions
-	eListClusters                                               smithy.SchemaExtensions
-	eListControlPanels                                          smithy.SchemaExtensions
-	eListRoutingControls                                        smithy.SchemaExtensions
-	eListSafetyRules                                            smithy.SchemaExtensions
-	eListTagsForResource                                        smithy.SchemaExtensions
-	eTagResource                                                smithy.SchemaExtensions
-	eUntagResource                                              smithy.SchemaExtensions
-	eUpdateCluster                                              smithy.SchemaExtensions
-	eUpdateControlPanel                                         smithy.SchemaExtensions
-	eUpdateRoutingControl                                       smithy.SchemaExtensions
-	eUpdateSafetyRule                                           smithy.SchemaExtensions
-	e_Route53RecoveryControlConfig                              smithy.SchemaExtensions
-	e___boolean                                                 smithy.SchemaExtensions
-	e___integer                                                 smithy.SchemaExtensions
-	e___listOf__string                                          smithy.SchemaExtensions
-	e___listOf__string_member                                   smithy.SchemaExtensions
-	e___listOf__stringMax36PatternS                             smithy.SchemaExtensions
-	e___listOf__stringMax36PatternS_member                      smithy.SchemaExtensions
-	e___listOf__stringMin1Max256PatternAZaZ09                   smithy.SchemaExtensions
-	e___listOf__stringMin1Max256PatternAZaZ09_member            smithy.SchemaExtensions
-	e___listOfCluster                                           smithy.SchemaExtensions
-	e___listOfCluster_member                                    smithy.SchemaExtensions
-	e___listOfClusterEndpoint                                   smithy.SchemaExtensions
-	e___listOfClusterEndpoint_member                            smithy.SchemaExtensions
-	e___listOfControlPanel                                      smithy.SchemaExtensions
-	e___listOfControlPanel_member                               smithy.SchemaExtensions
-	e___listOfRoutingControl                                    smithy.SchemaExtensions
-	e___listOfRoutingControl_member                             smithy.SchemaExtensions
-	e___listOfRule                                              smithy.SchemaExtensions
-	e___listOfRule_member                                       smithy.SchemaExtensions
-	e___mapOf__stringMin0Max256PatternS                         smithy.SchemaExtensions
-	e___mapOf__stringMin0Max256PatternS_key                     smithy.SchemaExtensions
-	e___mapOf__stringMin0Max256PatternS_value                   smithy.SchemaExtensions
-	e___policy                                                  smithy.SchemaExtensions
-	e___string                                                  smithy.SchemaExtensions
-	e___stringMax36PatternS                                     smithy.SchemaExtensions
-	e___stringMin0Max256PatternS                                smithy.SchemaExtensions
-	e___stringMin12Max12PatternD12                              smithy.SchemaExtensions
-	e___stringMin1Max128PatternAZaZ09                           smithy.SchemaExtensions
-	e___stringMin1Max256PatternAZaZ09                           smithy.SchemaExtensions
-	e___stringMin1Max32PatternS                                 smithy.SchemaExtensions
-	e___stringMin1Max64PatternS                                 smithy.SchemaExtensions
-	e___stringMin1Max8096PatternS                               smithy.SchemaExtensions
-	eAccessDeniedException                                      smithy.SchemaExtensions
-	eAccessDeniedException_Message                              smithy.SchemaExtensions
-	eAssertionRule                                              smithy.SchemaExtensions
-	eAssertionRule_AssertedControls                             smithy.SchemaExtensions
-	eAssertionRule_ControlPanelArn                              smithy.SchemaExtensions
-	eAssertionRule_Name                                         smithy.SchemaExtensions
-	eAssertionRule_RuleConfig                                   smithy.SchemaExtensions
-	eAssertionRule_SafetyRuleArn                                smithy.SchemaExtensions
-	eAssertionRule_Status                                       smithy.SchemaExtensions
-	eAssertionRule_WaitPeriodMs                                 smithy.SchemaExtensions
-	eAssertionRule_Owner                                        smithy.SchemaExtensions
-	eAssertionRuleUpdate                                        smithy.SchemaExtensions
-	eAssertionRuleUpdate_Name                                   smithy.SchemaExtensions
-	eAssertionRuleUpdate_SafetyRuleArn                          smithy.SchemaExtensions
-	eAssertionRuleUpdate_WaitPeriodMs                           smithy.SchemaExtensions
-	eCluster                                                    smithy.SchemaExtensions
-	eCluster_ClusterArn                                         smithy.SchemaExtensions
-	eCluster_ClusterEndpoints                                   smithy.SchemaExtensions
-	eCluster_Name                                               smithy.SchemaExtensions
-	eCluster_Status                                             smithy.SchemaExtensions
-	eCluster_Owner                                              smithy.SchemaExtensions
-	eCluster_NetworkType                                        smithy.SchemaExtensions
-	eClusterEndpoint                                            smithy.SchemaExtensions
-	eClusterEndpoint_Endpoint                                   smithy.SchemaExtensions
-	eClusterEndpoint_Region                                     smithy.SchemaExtensions
-	eConflictException                                          smithy.SchemaExtensions
-	eConflictException_Message                                  smithy.SchemaExtensions
-	eControlPanel                                               smithy.SchemaExtensions
-	eControlPanel_ClusterArn                                    smithy.SchemaExtensions
-	eControlPanel_ControlPanelArn                               smithy.SchemaExtensions
-	eControlPanel_DefaultControlPanel                           smithy.SchemaExtensions
-	eControlPanel_Name                                          smithy.SchemaExtensions
-	eControlPanel_RoutingControlCount                           smithy.SchemaExtensions
-	eControlPanel_Status                                        smithy.SchemaExtensions
-	eControlPanel_Owner                                         smithy.SchemaExtensions
-	eGatingRule                                                 smithy.SchemaExtensions
-	eGatingRule_ControlPanelArn                                 smithy.SchemaExtensions
-	eGatingRule_GatingControls                                  smithy.SchemaExtensions
-	eGatingRule_Name                                            smithy.SchemaExtensions
-	eGatingRule_RuleConfig                                      smithy.SchemaExtensions
-	eGatingRule_SafetyRuleArn                                   smithy.SchemaExtensions
-	eGatingRule_Status                                          smithy.SchemaExtensions
-	eGatingRule_TargetControls                                  smithy.SchemaExtensions
-	eGatingRule_WaitPeriodMs                                    smithy.SchemaExtensions
-	eGatingRule_Owner                                           smithy.SchemaExtensions
-	eGatingRuleUpdate                                           smithy.SchemaExtensions
-	eGatingRuleUpdate_Name                                      smithy.SchemaExtensions
-	eGatingRuleUpdate_SafetyRuleArn                             smithy.SchemaExtensions
-	eGatingRuleUpdate_WaitPeriodMs                              smithy.SchemaExtensions
-	eInternalServerException                                    smithy.SchemaExtensions
-	eInternalServerException_Message                            smithy.SchemaExtensions
-	e_MaxResults                                                smithy.SchemaExtensions
-	eNetworkType                                                smithy.SchemaExtensions
-	eNetworkType_IPV4                                           smithy.SchemaExtensions
-	eNetworkType_DUALSTACK                                      smithy.SchemaExtensions
-	eNewAssertionRule                                           smithy.SchemaExtensions
-	eNewAssertionRule_AssertedControls                          smithy.SchemaExtensions
-	eNewAssertionRule_ControlPanelArn                           smithy.SchemaExtensions
-	eNewAssertionRule_Name                                      smithy.SchemaExtensions
-	eNewAssertionRule_RuleConfig                                smithy.SchemaExtensions
-	eNewAssertionRule_WaitPeriodMs                              smithy.SchemaExtensions
-	eNewGatingRule                                              smithy.SchemaExtensions
-	eNewGatingRule_ControlPanelArn                              smithy.SchemaExtensions
-	eNewGatingRule_GatingControls                               smithy.SchemaExtensions
-	eNewGatingRule_Name                                         smithy.SchemaExtensions
-	eNewGatingRule_RuleConfig                                   smithy.SchemaExtensions
-	eNewGatingRule_TargetControls                               smithy.SchemaExtensions
-	eNewGatingRule_WaitPeriodMs                                 smithy.SchemaExtensions
-	eResourceNotFoundException                                  smithy.SchemaExtensions
-	eResourceNotFoundException_Message                          smithy.SchemaExtensions
-	eRoutingControl                                             smithy.SchemaExtensions
-	eRoutingControl_ControlPanelArn                             smithy.SchemaExtensions
-	eRoutingControl_Name                                        smithy.SchemaExtensions
-	eRoutingControl_RoutingControlArn                           smithy.SchemaExtensions
-	eRoutingControl_Status                                      smithy.SchemaExtensions
-	eRoutingControl_Owner                                       smithy.SchemaExtensions
-	eRule                                                       smithy.SchemaExtensions
-	eRule_ASSERTION                                             smithy.SchemaExtensions
-	eRule_GATING                                                smithy.SchemaExtensions
-	eRuleConfig                                                 smithy.SchemaExtensions
-	eRuleConfig_Inverted                                        smithy.SchemaExtensions
-	eRuleConfig_Threshold                                       smithy.SchemaExtensions
-	eRuleConfig_Type                                            smithy.SchemaExtensions
-	eRuleType                                                   smithy.SchemaExtensions
-	eRuleType_ATLEAST                                           smithy.SchemaExtensions
-	eRuleType_AND                                               smithy.SchemaExtensions
-	eRuleType_OR                                                smithy.SchemaExtensions
-	eServiceQuotaExceededException                              smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                      smithy.SchemaExtensions
-	eStatus                                                     smithy.SchemaExtensions
-	eStatus_PENDING                                             smithy.SchemaExtensions
-	eStatus_DEPLOYED                                            smithy.SchemaExtensions
-	eStatus_PENDING_DELETION                                    smithy.SchemaExtensions
-	eThrottlingException                                        smithy.SchemaExtensions
-	eThrottlingException_Message                                smithy.SchemaExtensions
-	eValidationException                                        smithy.SchemaExtensions
-	eValidationException_Message                                smithy.SchemaExtensions
-	eCreateClusterRequest                                       smithy.SchemaExtensions
-	eCreateClusterRequest_ClientToken                           smithy.SchemaExtensions
-	eCreateClusterRequest_ClusterName                           smithy.SchemaExtensions
-	eCreateClusterRequest_Tags                                  smithy.SchemaExtensions
-	eCreateClusterRequest_NetworkType                           smithy.SchemaExtensions
-	eCreateClusterResponse                                      smithy.SchemaExtensions
-	eCreateClusterResponse_Cluster                              smithy.SchemaExtensions
-	eCreateControlPanelRequest                                  smithy.SchemaExtensions
-	eCreateControlPanelRequest_ClientToken                      smithy.SchemaExtensions
-	eCreateControlPanelRequest_ClusterArn                       smithy.SchemaExtensions
-	eCreateControlPanelRequest_ControlPanelName                 smithy.SchemaExtensions
-	eCreateControlPanelRequest_Tags                             smithy.SchemaExtensions
-	eCreateControlPanelResponse                                 smithy.SchemaExtensions
-	eCreateControlPanelResponse_ControlPanel                    smithy.SchemaExtensions
-	eCreateRoutingControlRequest                                smithy.SchemaExtensions
-	eCreateRoutingControlRequest_ClientToken                    smithy.SchemaExtensions
-	eCreateRoutingControlRequest_ClusterArn                     smithy.SchemaExtensions
-	eCreateRoutingControlRequest_ControlPanelArn                smithy.SchemaExtensions
-	eCreateRoutingControlRequest_RoutingControlName             smithy.SchemaExtensions
-	eCreateRoutingControlResponse                               smithy.SchemaExtensions
-	eCreateRoutingControlResponse_RoutingControl                smithy.SchemaExtensions
-	eCreateSafetyRuleRequest                                    smithy.SchemaExtensions
-	eCreateSafetyRuleRequest_AssertionRule                      smithy.SchemaExtensions
-	eCreateSafetyRuleRequest_ClientToken                        smithy.SchemaExtensions
-	eCreateSafetyRuleRequest_GatingRule                         smithy.SchemaExtensions
-	eCreateSafetyRuleRequest_Tags                               smithy.SchemaExtensions
-	eCreateSafetyRuleResponse                                   smithy.SchemaExtensions
-	eCreateSafetyRuleResponse_AssertionRule                     smithy.SchemaExtensions
-	eCreateSafetyRuleResponse_GatingRule                        smithy.SchemaExtensions
-	eDeleteClusterRequest                                       smithy.SchemaExtensions
-	eDeleteClusterRequest_ClusterArn                            smithy.SchemaExtensions
-	eDeleteClusterResponse                                      smithy.SchemaExtensions
-	eDeleteControlPanelRequest                                  smithy.SchemaExtensions
-	eDeleteControlPanelRequest_ControlPanelArn                  smithy.SchemaExtensions
-	eDeleteControlPanelResponse                                 smithy.SchemaExtensions
-	eDeleteRoutingControlRequest                                smithy.SchemaExtensions
-	eDeleteRoutingControlRequest_RoutingControlArn              smithy.SchemaExtensions
-	eDeleteRoutingControlResponse                               smithy.SchemaExtensions
-	eDeleteSafetyRuleRequest                                    smithy.SchemaExtensions
-	eDeleteSafetyRuleRequest_SafetyRuleArn                      smithy.SchemaExtensions
-	eDeleteSafetyRuleResponse                                   smithy.SchemaExtensions
-	eDescribeClusterRequest                                     smithy.SchemaExtensions
-	eDescribeClusterRequest_ClusterArn                          smithy.SchemaExtensions
-	eDescribeClusterResponse                                    smithy.SchemaExtensions
-	eDescribeClusterResponse_Cluster                            smithy.SchemaExtensions
-	eDescribeControlPanelRequest                                smithy.SchemaExtensions
-	eDescribeControlPanelRequest_ControlPanelArn                smithy.SchemaExtensions
-	eDescribeControlPanelResponse                               smithy.SchemaExtensions
-	eDescribeControlPanelResponse_ControlPanel                  smithy.SchemaExtensions
-	eDescribeRoutingControlRequest                              smithy.SchemaExtensions
-	eDescribeRoutingControlRequest_RoutingControlArn            smithy.SchemaExtensions
-	eDescribeRoutingControlResponse                             smithy.SchemaExtensions
-	eDescribeRoutingControlResponse_RoutingControl              smithy.SchemaExtensions
-	eDescribeSafetyRuleRequest                                  smithy.SchemaExtensions
-	eDescribeSafetyRuleRequest_SafetyRuleArn                    smithy.SchemaExtensions
-	eDescribeSafetyRuleResponse                                 smithy.SchemaExtensions
-	eDescribeSafetyRuleResponse_AssertionRule                   smithy.SchemaExtensions
-	eDescribeSafetyRuleResponse_GatingRule                      smithy.SchemaExtensions
-	eGetResourcePolicyRequest                                   smithy.SchemaExtensions
-	eGetResourcePolicyRequest_ResourceArn                       smithy.SchemaExtensions
-	eGetResourcePolicyResponse                                  smithy.SchemaExtensions
-	eGetResourcePolicyResponse_Policy                           smithy.SchemaExtensions
-	eListAssociatedRoute53HealthChecksRequest                   smithy.SchemaExtensions
-	eListAssociatedRoute53HealthChecksRequest_MaxResults        smithy.SchemaExtensions
-	eListAssociatedRoute53HealthChecksRequest_NextToken         smithy.SchemaExtensions
-	eListAssociatedRoute53HealthChecksRequest_RoutingControlArn smithy.SchemaExtensions
-	eListAssociatedRoute53HealthChecksResponse                  smithy.SchemaExtensions
-	eListAssociatedRoute53HealthChecksResponse_HealthCheckIds   smithy.SchemaExtensions
-	eListAssociatedRoute53HealthChecksResponse_NextToken        smithy.SchemaExtensions
-	eListClustersRequest                                        smithy.SchemaExtensions
-	eListClustersRequest_MaxResults                             smithy.SchemaExtensions
-	eListClustersRequest_NextToken                              smithy.SchemaExtensions
-	eListClustersResponse                                       smithy.SchemaExtensions
-	eListClustersResponse_Clusters                              smithy.SchemaExtensions
-	eListClustersResponse_NextToken                             smithy.SchemaExtensions
-	eListControlPanelsRequest                                   smithy.SchemaExtensions
-	eListControlPanelsRequest_ClusterArn                        smithy.SchemaExtensions
-	eListControlPanelsRequest_MaxResults                        smithy.SchemaExtensions
-	eListControlPanelsRequest_NextToken                         smithy.SchemaExtensions
-	eListControlPanelsResponse                                  smithy.SchemaExtensions
-	eListControlPanelsResponse_ControlPanels                    smithy.SchemaExtensions
-	eListControlPanelsResponse_NextToken                        smithy.SchemaExtensions
-	eListRoutingControlsRequest                                 smithy.SchemaExtensions
-	eListRoutingControlsRequest_ControlPanelArn                 smithy.SchemaExtensions
-	eListRoutingControlsRequest_MaxResults                      smithy.SchemaExtensions
-	eListRoutingControlsRequest_NextToken                       smithy.SchemaExtensions
-	eListRoutingControlsResponse                                smithy.SchemaExtensions
-	eListRoutingControlsResponse_NextToken                      smithy.SchemaExtensions
-	eListRoutingControlsResponse_RoutingControls                smithy.SchemaExtensions
-	eListSafetyRulesRequest                                     smithy.SchemaExtensions
-	eListSafetyRulesRequest_ControlPanelArn                     smithy.SchemaExtensions
-	eListSafetyRulesRequest_MaxResults                          smithy.SchemaExtensions
-	eListSafetyRulesRequest_NextToken                           smithy.SchemaExtensions
-	eListSafetyRulesResponse                                    smithy.SchemaExtensions
-	eListSafetyRulesResponse_NextToken                          smithy.SchemaExtensions
-	eListSafetyRulesResponse_SafetyRules                        smithy.SchemaExtensions
-	eListTagsForResourceRequest                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                     smithy.SchemaExtensions
-	eListTagsForResourceResponse                                smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                           smithy.SchemaExtensions
-	eTagResourceRequest                                         smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                             smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                    smithy.SchemaExtensions
-	eTagResourceResponse                                        smithy.SchemaExtensions
-	eUntagResourceRequest                                       smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                           smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                               smithy.SchemaExtensions
-	eUntagResourceResponse                                      smithy.SchemaExtensions
-	eUpdateClusterRequest                                       smithy.SchemaExtensions
-	eUpdateClusterRequest_ClusterArn                            smithy.SchemaExtensions
-	eUpdateClusterRequest_NetworkType                           smithy.SchemaExtensions
-	eUpdateClusterResponse                                      smithy.SchemaExtensions
-	eUpdateClusterResponse_Cluster                              smithy.SchemaExtensions
-	eUpdateControlPanelRequest                                  smithy.SchemaExtensions
-	eUpdateControlPanelRequest_ControlPanelArn                  smithy.SchemaExtensions
-	eUpdateControlPanelRequest_ControlPanelName                 smithy.SchemaExtensions
-	eUpdateControlPanelResponse                                 smithy.SchemaExtensions
-	eUpdateControlPanelResponse_ControlPanel                    smithy.SchemaExtensions
-	eUpdateRoutingControlRequest                                smithy.SchemaExtensions
-	eUpdateRoutingControlRequest_RoutingControlArn              smithy.SchemaExtensions
-	eUpdateRoutingControlRequest_RoutingControlName             smithy.SchemaExtensions
-	eUpdateRoutingControlResponse                               smithy.SchemaExtensions
-	eUpdateRoutingControlResponse_RoutingControl                smithy.SchemaExtensions
-	eUpdateSafetyRuleRequest                                    smithy.SchemaExtensions
-	eUpdateSafetyRuleRequest_AssertionRuleUpdate                smithy.SchemaExtensions
-	eUpdateSafetyRuleRequest_GatingRuleUpdate                   smithy.SchemaExtensions
-	eUpdateSafetyRuleResponse                                   smithy.SchemaExtensions
-	eUpdateSafetyRuleResponse_AssertionRule                     smithy.SchemaExtensions
-	eUpdateSafetyRuleResponse_GatingRule                        smithy.SchemaExtensions
+const ns = "com.amazonaws.route53recoverycontrolconfig"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iCreateCluster                             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "CreateCluster"}
-	iCreateControlPanel                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "CreateControlPanel"}
-	iCreateRoutingControl                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "CreateRoutingControl"}
-	iCreateSafetyRule                          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "CreateSafetyRule"}
-	iDeleteCluster                             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DeleteCluster"}
-	iDeleteControlPanel                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DeleteControlPanel"}
-	iDeleteRoutingControl                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DeleteRoutingControl"}
-	iDeleteSafetyRule                          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DeleteSafetyRule"}
-	iDescribeCluster                           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DescribeCluster"}
-	iDescribeControlPanel                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DescribeControlPanel"}
-	iDescribeRoutingControl                    = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DescribeRoutingControl"}
-	iDescribeSafetyRule                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DescribeSafetyRule"}
-	iGetResourcePolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "GetResourcePolicy"}
-	iListAssociatedRoute53HealthChecks         = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListAssociatedRoute53HealthChecks"}
-	iListClusters                              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListClusters"}
-	iListControlPanels                         = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListControlPanels"}
-	iListRoutingControls                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListRoutingControls"}
-	iListSafetyRules                           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListSafetyRules"}
-	iListTagsForResource                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListTagsForResource"}
-	iTagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "TagResource"}
-	iUntagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UntagResource"}
-	iUpdateCluster                             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UpdateCluster"}
-	iUpdateControlPanel                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UpdateControlPanel"}
-	iUpdateRoutingControl                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UpdateRoutingControl"}
-	iUpdateSafetyRule                          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UpdateSafetyRule"}
-	i_Route53RecoveryControlConfig             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "Route53RecoveryControlConfig"}
-	i___boolean                                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__boolean"}
-	i___integer                                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__integer"}
-	i___listOf__string                         = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__listOf__string"}
-	i___listOf__stringMax36PatternS            = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__listOf__stringMax36PatternS"}
-	i___listOf__stringMin1Max256PatternAZaZ09  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__listOf__stringMin1Max256PatternAZaZ09"}
-	i___listOfCluster                          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__listOfCluster"}
-	i___listOfClusterEndpoint                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__listOfClusterEndpoint"}
-	i___listOfControlPanel                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__listOfControlPanel"}
-	i___listOfRoutingControl                   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__listOfRoutingControl"}
-	i___listOfRule                             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__listOfRule"}
-	i___mapOf__stringMin0Max256PatternS        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__mapOf__stringMin0Max256PatternS"}
-	i___policy                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__policy"}
-	i___string                                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__string"}
-	i___stringMax36PatternS                    = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__stringMax36PatternS"}
-	i___stringMin0Max256PatternS               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__stringMin0Max256PatternS"}
-	i___stringMin12Max12PatternD12             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__stringMin12Max12PatternD12"}
-	i___stringMin1Max128PatternAZaZ09          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__stringMin1Max128PatternAZaZ09"}
-	i___stringMin1Max256PatternAZaZ09          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__stringMin1Max256PatternAZaZ09"}
-	i___stringMin1Max32PatternS                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__stringMin1Max32PatternS"}
-	i___stringMin1Max64PatternS                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__stringMin1Max64PatternS"}
-	i___stringMin1Max8096PatternS              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "__stringMin1Max8096PatternS"}
-	iAccessDeniedException                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "AccessDeniedException"}
-	iAssertionRule                             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "AssertionRule"}
-	iAssertionRuleUpdate                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "AssertionRuleUpdate"}
-	iCluster                                   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "Cluster"}
-	iClusterEndpoint                           = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ClusterEndpoint"}
-	iConflictException                         = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ConflictException"}
-	iControlPanel                              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ControlPanel"}
-	iGatingRule                                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "GatingRule"}
-	iGatingRuleUpdate                          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "GatingRuleUpdate"}
-	iInternalServerException                   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "InternalServerException"}
-	i_MaxResults                               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "MaxResults"}
-	iNetworkType                               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "NetworkType"}
-	iNewAssertionRule                          = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "NewAssertionRule"}
-	iNewGatingRule                             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "NewGatingRule"}
-	iResourceNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ResourceNotFoundException"}
-	iRoutingControl                            = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "RoutingControl"}
-	iRule                                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "Rule"}
-	iRuleConfig                                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "RuleConfig"}
-	iRuleType                                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "RuleType"}
-	iServiceQuotaExceededException             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ServiceQuotaExceededException"}
-	iStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "Status"}
-	iThrottlingException                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ThrottlingException"}
-	iValidationException                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ValidationException"}
-	iCreateClusterRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "CreateClusterRequest"}
-	iCreateClusterResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "CreateClusterResponse"}
-	iCreateControlPanelRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "CreateControlPanelRequest"}
-	iCreateControlPanelResponse                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "CreateControlPanelResponse"}
-	iCreateRoutingControlRequest               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "CreateRoutingControlRequest"}
-	iCreateRoutingControlResponse              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "CreateRoutingControlResponse"}
-	iCreateSafetyRuleRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "CreateSafetyRuleRequest"}
-	iCreateSafetyRuleResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "CreateSafetyRuleResponse"}
-	iDeleteClusterRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DeleteClusterRequest"}
-	iDeleteClusterResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DeleteClusterResponse"}
-	iDeleteControlPanelRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DeleteControlPanelRequest"}
-	iDeleteControlPanelResponse                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DeleteControlPanelResponse"}
-	iDeleteRoutingControlRequest               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DeleteRoutingControlRequest"}
-	iDeleteRoutingControlResponse              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DeleteRoutingControlResponse"}
-	iDeleteSafetyRuleRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DeleteSafetyRuleRequest"}
-	iDeleteSafetyRuleResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DeleteSafetyRuleResponse"}
-	iDescribeClusterRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DescribeClusterRequest"}
-	iDescribeClusterResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DescribeClusterResponse"}
-	iDescribeControlPanelRequest               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DescribeControlPanelRequest"}
-	iDescribeControlPanelResponse              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DescribeControlPanelResponse"}
-	iDescribeRoutingControlRequest             = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DescribeRoutingControlRequest"}
-	iDescribeRoutingControlResponse            = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DescribeRoutingControlResponse"}
-	iDescribeSafetyRuleRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DescribeSafetyRuleRequest"}
-	iDescribeSafetyRuleResponse                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "DescribeSafetyRuleResponse"}
-	iGetResourcePolicyRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "GetResourcePolicyRequest"}
-	iGetResourcePolicyResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "GetResourcePolicyResponse"}
-	iListAssociatedRoute53HealthChecksRequest  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListAssociatedRoute53HealthChecksRequest"}
-	iListAssociatedRoute53HealthChecksResponse = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListAssociatedRoute53HealthChecksResponse"}
-	iListClustersRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListClustersRequest"}
-	iListClustersResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListClustersResponse"}
-	iListControlPanelsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListControlPanelsRequest"}
-	iListControlPanelsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListControlPanelsResponse"}
-	iListRoutingControlsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListRoutingControlsRequest"}
-	iListRoutingControlsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListRoutingControlsResponse"}
-	iListSafetyRulesRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListSafetyRulesRequest"}
-	iListSafetyRulesResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListSafetyRulesResponse"}
-	iListTagsForResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "ListTagsForResourceResponse"}
-	iTagResourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "TagResourceRequest"}
-	iTagResourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "TagResourceResponse"}
-	iUntagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UntagResourceResponse"}
-	iUpdateClusterRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UpdateClusterRequest"}
-	iUpdateClusterResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UpdateClusterResponse"}
-	iUpdateControlPanelRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UpdateControlPanelRequest"}
-	iUpdateControlPanelResponse                = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UpdateControlPanelResponse"}
-	iUpdateRoutingControlRequest               = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UpdateRoutingControlRequest"}
-	iUpdateRoutingControlResponse              = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UpdateRoutingControlResponse"}
-	iUpdateSafetyRuleRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UpdateSafetyRuleRequest"}
-	iUpdateSafetyRuleResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.route53recoverycontrolconfig", Name: "UpdateSafetyRuleResponse"}
-	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/cluster",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ey86I,
+	eVAqG,
+	erxNl,
+	ewV16,
+	ei9AT,
+	e5uxX,
+	e2OUG,
+	eqJUO,
+	etCXn,
+	eRoP2,
+	eX6IJ,
+	eJCEp,
+	ebnaL,
+	eG1pi,
+	eJ7zQ,
+	eT0cl,
+	eUNnT,
+	eF8De,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	eBCUA,
+	eqF7F,
+	ebk1l,
+	elwmi,
+	ecFwg,
+	ezBjx,
+	eJ8LX,
+	eBfkx, e9UHn,
+	eaYJI, edr3j,
+	eNTK9, e8LFN,
+	eIkC9, eyG1L,
+	ehV2n, eRSKn,
+	ersvR, e1mB6,
+	enJiA, e2u3W,
+	eMdJS, edXkO,
+	e9ZbR, eaCcj, e0hZy,
+	eiq69,
+	eoC68,
+	ereNT,
+	eLnA5,
+	eTyET,
+	epc3Q,
+	ek2fo,
+	eRTiB,
+	eBaWy,
+	eLUwK,
+	erhKV, exSnA,
+	ezY1J, earE0, eVQnb, eYhtv, eBKQx, ewXKv, e8Rui, eokvu, esZK9,
+	ePyav, e57wl, eEsHJ, eNpAp,
+	eHpqn, erOyO, eFPS1, e4jVq, eXMEE, eiwKS, euBEj,
+	ePkrr, eA3jG, eMj9j,
+	erXRE, eNc7w,
+	e0c7S, e4o7M, ezn86, e2IUJ, eBuVF, exiFQ, e7tlA, eKDil,
+	e4Oku, eqWDa, eJ4KF, eMjYu, edoE7, efAbO, eT4Rr, esSht, e5lLn, eHP50,
+	ecGwI, eNG0o, eW21C, eucf6,
+	ew1MU, evx6u,
+	eXYwW,
+	eK960, eZAI1, eSSKW,
+	eLXl2, esTTy, eVZUD, ehcsW, ecJgM, eBEvi,
+	ey7ZY, eDpGa, eKOP2, ey8GR, erd7g, eSSUe, e2RTG,
+	evunP, eYgrR,
+	enG5K, ea4G1, eW2GO, eWbhs, eGWxj, eacWr,
+	eBU3s, e0lXq, eJoCy,
+	eJ9lv, eOuFc, eWRj6, eSiPY,
+	eHlDO, eLNik, etnEO, eh06x,
+	e0a0b, eCqnO,
+	ec8Ol, eIajc, eTgjU, eXkuK,
+	eOkKV, emGb8,
+	eOfYK, ed9Ix,
+	eHT4F, e69Yn, eY3bF, eLyKr, eswlK,
+	eMhX0, eu8Tx,
+	e7H6b, e2dcI, elx8t, eqNgN, e9fvz,
+	eTB1h, ekbT9,
+	eQGQs, ebqMM, eTwo8, eykMa, e5kxn,
+	eyw4D, ec3x0,
+	exFI4, ewkTL, eUEpK, em783, e4rHY,
+	elplu, elUxv, eBDhQ,
+	eDwKL, e9AJc,
+	e7C1S,
+	elNQ8, eQq4G,
+	epWUQ,
+	ed3Nh, e3Uap,
+	eC3zJ,
+	e8X5m, eXubV,
+	erSIU,
+	eFTYm, em566,
+	eDh07, efeWi,
+	edOGz, ewwPr,
+	e8Wsk, e49Na,
+	eQj5G, e5nXx,
+	e1hm4, eQvxD,
+	e2nZ9, eeYXz,
+	eEX0i, eFjRg, eX4zb,
+	eibBv, escNp,
+	ePhhM, etb1S,
+	eqLYk, eTfYw, es8As, eVGcs,
+	exonp, eXUBa, e1v0A,
+	eErBI, ez59q, eBrfw,
+	ejb7S, eNiYy, eyE7M,
+	eNhvW, eGSvY, eSFQn, eann9,
+	e0FFA, e5Puk, e1Nyv,
+	evoDK, e6FXH, eDexp, eM5fq,
+	esgcT, ejaD2, e2WNV,
+	eefWt, eJRgX, eHdKB, ebn79,
+	e0pNG, ejrF9, e0qKG,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	epK94, epXeD, ekII2,
+	e9i2C, ei2Uz,
+	etTi2, eUZJz, egEpp,
+	eEDba, ebtlG,
+	eKwiv, eliEO, e7APP,
+	e7TC5, eIdjK,
+	ecTOe, eUCvE, ep0YX,
+	eLl6a, epWNR, eXeYf smithy.SchemaExtensions
+
+var iy86I = n("CreateCluster")
+var iVAqG = n("CreateControlPanel")
+var irxNl = n("CreateRoutingControl")
+var iwV16 = n("CreateSafetyRule")
+var ii9AT = n("DeleteCluster")
+var i5uxX = n("DeleteControlPanel")
+var i2OUG = n("DeleteRoutingControl")
+var iqJUO = n("DeleteSafetyRule")
+var itCXn = n("DescribeCluster")
+var iRoP2 = n("DescribeControlPanel")
+var iX6IJ = n("DescribeRoutingControl")
+var iJCEp = n("DescribeSafetyRule")
+var ibnaL = n("GetResourcePolicy")
+var iG1pi = n("ListAssociatedRoute53HealthChecks")
+var iJ7zQ = n("ListClusters")
+var iT0cl = n("ListControlPanels")
+var iUNnT = n("ListRoutingControls")
+var iF8De = n("ListSafetyRules")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iBCUA = n("UpdateCluster")
+var iqF7F = n("UpdateControlPanel")
+var ibk1l = n("UpdateRoutingControl")
+var ilwmi = n("UpdateSafetyRule")
+var icFwg = n("Route53RecoveryControlConfig")
+var izBjx = n("__boolean")
+var iJ8LX = n("__integer")
+var iBfkx = n("__listOf__string")
+var iaYJI = n("__listOf__stringMax36PatternS")
+var iNTK9 = n("__listOf__stringMin1Max256PatternAZaZ09")
+var iIkC9 = n("__listOfCluster")
+var ihV2n = n("__listOfClusterEndpoint")
+var irsvR = n("__listOfControlPanel")
+var inJiA = n("__listOfRoutingControl")
+var iMdJS = n("__listOfRule")
+var i9ZbR = n("__mapOf__stringMin0Max256PatternS")
+var iiq69 = n("__policy")
+var ioC68 = n("__string")
+var ireNT = n("__stringMax36PatternS")
+var iLnA5 = n("__stringMin0Max256PatternS")
+var iTyET = n("__stringMin12Max12PatternD12")
+var ipc3Q = n("__stringMin1Max128PatternAZaZ09")
+var ik2fo = n("__stringMin1Max256PatternAZaZ09")
+var iRTiB = n("__stringMin1Max32PatternS")
+var iBaWy = n("__stringMin1Max64PatternS")
+var iLUwK = n("__stringMin1Max8096PatternS")
+var irhKV = n("AccessDeniedException")
+var izY1J = n("AssertionRule")
+var iPyav = n("AssertionRuleUpdate")
+var iHpqn = n("Cluster")
+var iPkrr = n("ClusterEndpoint")
+var irXRE = n("ConflictException")
+var i0c7S = n("ControlPanel")
+var i4Oku = n("GatingRule")
+var icGwI = n("GatingRuleUpdate")
+var iw1MU = n("InternalServerException")
+var iXYwW = n("MaxResults")
+var iK960 = n("NetworkType")
+var iLXl2 = n("NewAssertionRule")
+var iy7ZY = n("NewGatingRule")
+var ivunP = n("ResourceNotFoundException")
+var inG5K = n("RoutingControl")
+var iBU3s = n("Rule")
+var iJ9lv = n("RuleConfig")
+var iHlDO = n("RuleType")
+var i0a0b = n("ServiceQuotaExceededException")
+var ic8Ol = n("Status")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iHT4F = n("CreateClusterRequest")
+var iMhX0 = n("CreateClusterResponse")
+var i7H6b = n("CreateControlPanelRequest")
+var iTB1h = n("CreateControlPanelResponse")
+var iQGQs = n("CreateRoutingControlRequest")
+var iyw4D = n("CreateRoutingControlResponse")
+var ixFI4 = n("CreateSafetyRuleRequest")
+var ilplu = n("CreateSafetyRuleResponse")
+var iDwKL = n("DeleteClusterRequest")
+var i7C1S = n("DeleteClusterResponse")
+var ilNQ8 = n("DeleteControlPanelRequest")
+var ipWUQ = n("DeleteControlPanelResponse")
+var id3Nh = n("DeleteRoutingControlRequest")
+var iC3zJ = n("DeleteRoutingControlResponse")
+var i8X5m = n("DeleteSafetyRuleRequest")
+var irSIU = n("DeleteSafetyRuleResponse")
+var iFTYm = n("DescribeClusterRequest")
+var iDh07 = n("DescribeClusterResponse")
+var idOGz = n("DescribeControlPanelRequest")
+var i8Wsk = n("DescribeControlPanelResponse")
+var iQj5G = n("DescribeRoutingControlRequest")
+var i1hm4 = n("DescribeRoutingControlResponse")
+var i2nZ9 = n("DescribeSafetyRuleRequest")
+var iEX0i = n("DescribeSafetyRuleResponse")
+var iibBv = n("GetResourcePolicyRequest")
+var iPhhM = n("GetResourcePolicyResponse")
+var iqLYk = n("ListAssociatedRoute53HealthChecksRequest")
+var ixonp = n("ListAssociatedRoute53HealthChecksResponse")
+var iErBI = n("ListClustersRequest")
+var ijb7S = n("ListClustersResponse")
+var iNhvW = n("ListControlPanelsRequest")
+var i0FFA = n("ListControlPanelsResponse")
+var ivoDK = n("ListRoutingControlsRequest")
+var isgcT = n("ListRoutingControlsResponse")
+var iefWt = n("ListSafetyRulesRequest")
+var i0pNG = n("ListSafetyRulesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ipK94 = n("UpdateClusterRequest")
+var i9i2C = n("UpdateClusterResponse")
+var itTi2 = n("UpdateControlPanelRequest")
+var iEDba = n("UpdateControlPanelResponse")
+var iKwiv = n("UpdateRoutingControlRequest")
+var i7TC5 = n("UpdateRoutingControlResponse")
+var icTOe = n("UpdateSafetyRuleRequest")
+var iLl6a = n("UpdateSafetyRuleResponse")
+var pUnit = p("Unit")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/controlpanel",
+	URI:  "/cluster",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/routingcontrol",
-	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/safetyrule",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/cluster/{ClusterArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/controlpanel/{ControlPanelArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/routingcontrol/{RoutingControlArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/safetyrule/{SafetyRuleArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/cluster/{ClusterArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/controlpanel/{ControlPanelArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/routingcontrol/{RoutingControlArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/safetyrule/{SafetyRuleArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resourcePolicy/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/routingcontrol/{RoutingControlArn}/associatedRoute53HealthChecks",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/cluster",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/controlpanels",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/controlpanel/{ControlPanelArn}/routingcontrols",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/controlpanel/{ControlPanelArn}/safetyrules",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/cluster",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/controlpanel",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/routingcontrol",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/safetyrule",
 	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ClusterArn"}}, DirectMask: 0x10}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/cluster/{ClusterArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/controlpanel/{ControlPanelArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/routingcontrol/{RoutingControlArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/safetyrule/{SafetyRuleArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/cluster/{ClusterArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/controlpanel/{ControlPanelArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/routingcontrol/{RoutingControlArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/safetyrule/{SafetyRuleArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resourcePolicy/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/routingcontrol/{RoutingControlArn}/associatedRoute53HealthChecks",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/cluster",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/controlpanels",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/controlpanel/{ControlPanelArn}/routingcontrols",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/controlpanel/{ControlPanelArn}/safetyrules",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/cluster",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/controlpanel",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/routingcontrol",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/safetyrule",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ClusterArn"}}, DirectMask: 0x10}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TagKeys"}}, DirectMask: 0x10}
 
-var m___listOf__string = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOf__string_member}}
-var m___listOf__stringMax36PatternS = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOf__stringMax36PatternS_member}}
-var m___listOf__stringMin1Max256PatternAZaZ09 = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOf__stringMin1Max256PatternAZaZ09_member}}
-var m___listOfCluster = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfCluster_member}}
-var m___listOfClusterEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfClusterEndpoint_member}}
-var m___listOfControlPanel = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfControlPanel_member}}
-var m___listOfRoutingControl = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfRoutingControl_member}}
-var m___listOfRule = smithy.SchemaMembers{List: []*smithy.Schema{&s___listOfRule_member}}
-var m___mapOf__stringMin0Max256PatternS = smithy.SchemaMembers{List: []*smithy.Schema{&s___mapOf__stringMin0Max256PatternS_key, &s___mapOf__stringMin0Max256PatternS_value}}
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAssertionRule = smithy.SchemaMembers{List: []*smithy.Schema{&sAssertionRule_AssertedControls, &sAssertionRule_ControlPanelArn, &sAssertionRule_Name, &sAssertionRule_RuleConfig, &sAssertionRule_SafetyRuleArn, &sAssertionRule_Status, &sAssertionRule_WaitPeriodMs, &sAssertionRule_Owner}}
-var mAssertionRuleUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sAssertionRuleUpdate_Name, &sAssertionRuleUpdate_SafetyRuleArn, &sAssertionRuleUpdate_WaitPeriodMs}}
-var mCluster = smithy.SchemaMembers{List: []*smithy.Schema{&sCluster_ClusterArn, &sCluster_ClusterEndpoints, &sCluster_Name, &sCluster_Status, &sCluster_Owner, &sCluster_NetworkType}}
-var mClusterEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterEndpoint_Endpoint, &sClusterEndpoint_Region}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mControlPanel = smithy.SchemaMembers{List: []*smithy.Schema{&sControlPanel_ClusterArn, &sControlPanel_ControlPanelArn, &sControlPanel_DefaultControlPanel, &sControlPanel_Name, &sControlPanel_RoutingControlCount, &sControlPanel_Status, &sControlPanel_Owner}}
-var mGatingRule = smithy.SchemaMembers{List: []*smithy.Schema{&sGatingRule_ControlPanelArn, &sGatingRule_GatingControls, &sGatingRule_Name, &sGatingRule_RuleConfig, &sGatingRule_SafetyRuleArn, &sGatingRule_Status, &sGatingRule_TargetControls, &sGatingRule_WaitPeriodMs, &sGatingRule_Owner}, Hash: &hGatingRule}
-var mGatingRuleUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sGatingRuleUpdate_Name, &sGatingRuleUpdate_SafetyRuleArn, &sGatingRuleUpdate_WaitPeriodMs}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mNetworkType = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkType_IPV4, &sNetworkType_DUALSTACK}}
-var mNewAssertionRule = smithy.SchemaMembers{List: []*smithy.Schema{&sNewAssertionRule_AssertedControls, &sNewAssertionRule_ControlPanelArn, &sNewAssertionRule_Name, &sNewAssertionRule_RuleConfig, &sNewAssertionRule_WaitPeriodMs}}
-var mNewGatingRule = smithy.SchemaMembers{List: []*smithy.Schema{&sNewGatingRule_ControlPanelArn, &sNewGatingRule_GatingControls, &sNewGatingRule_Name, &sNewGatingRule_RuleConfig, &sNewGatingRule_TargetControls, &sNewGatingRule_WaitPeriodMs}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mRoutingControl = smithy.SchemaMembers{List: []*smithy.Schema{&sRoutingControl_ControlPanelArn, &sRoutingControl_Name, &sRoutingControl_RoutingControlArn, &sRoutingControl_Status, &sRoutingControl_Owner}}
-var mRule = smithy.SchemaMembers{List: []*smithy.Schema{&sRule_ASSERTION, &sRule_GATING}}
-var mRuleConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleConfig_Inverted, &sRuleConfig_Threshold, &sRuleConfig_Type}}
-var mRuleType = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleType_ATLEAST, &sRuleType_AND, &sRuleType_OR}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStatus_PENDING, &sStatus_DEPLOYED, &sStatus_PENDING_DELETION}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mCreateClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateClusterRequest_ClientToken, &sCreateClusterRequest_ClusterName, &sCreateClusterRequest_Tags, &sCreateClusterRequest_NetworkType}}
-var mCreateClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateClusterResponse_Cluster}}
-var mCreateControlPanelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateControlPanelRequest_ClientToken, &sCreateControlPanelRequest_ClusterArn, &sCreateControlPanelRequest_ControlPanelName, &sCreateControlPanelRequest_Tags}}
-var mCreateControlPanelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateControlPanelResponse_ControlPanel}}
-var mCreateRoutingControlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRoutingControlRequest_ClientToken, &sCreateRoutingControlRequest_ClusterArn, &sCreateRoutingControlRequest_ControlPanelArn, &sCreateRoutingControlRequest_RoutingControlName}}
-var mCreateRoutingControlResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRoutingControlResponse_RoutingControl}}
-var mCreateSafetyRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSafetyRuleRequest_AssertionRule, &sCreateSafetyRuleRequest_ClientToken, &sCreateSafetyRuleRequest_GatingRule, &sCreateSafetyRuleRequest_Tags}}
-var mCreateSafetyRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSafetyRuleResponse_AssertionRule, &sCreateSafetyRuleResponse_GatingRule}}
-var mDeleteClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteClusterRequest_ClusterArn}}
-var mDeleteControlPanelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteControlPanelRequest_ControlPanelArn}}
-var mDeleteRoutingControlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRoutingControlRequest_RoutingControlArn}}
-var mDeleteSafetyRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSafetyRuleRequest_SafetyRuleArn}}
-var mDescribeClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeClusterRequest_ClusterArn}}
-var mDescribeClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeClusterResponse_Cluster}}
-var mDescribeControlPanelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeControlPanelRequest_ControlPanelArn}}
-var mDescribeControlPanelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeControlPanelResponse_ControlPanel}}
-var mDescribeRoutingControlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRoutingControlRequest_RoutingControlArn}}
-var mDescribeRoutingControlResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRoutingControlResponse_RoutingControl}}
-var mDescribeSafetyRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSafetyRuleRequest_SafetyRuleArn}}
-var mDescribeSafetyRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSafetyRuleResponse_AssertionRule, &sDescribeSafetyRuleResponse_GatingRule}}
-var mGetResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyRequest_ResourceArn}}
-var mGetResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyResponse_Policy}}
-var mListAssociatedRoute53HealthChecksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAssociatedRoute53HealthChecksRequest_MaxResults, &sListAssociatedRoute53HealthChecksRequest_NextToken, &sListAssociatedRoute53HealthChecksRequest_RoutingControlArn}}
-var mListAssociatedRoute53HealthChecksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAssociatedRoute53HealthChecksResponse_HealthCheckIds, &sListAssociatedRoute53HealthChecksResponse_NextToken}}
-var mListClustersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListClustersRequest_MaxResults, &sListClustersRequest_NextToken}}
-var mListClustersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListClustersResponse_Clusters, &sListClustersResponse_NextToken}}
-var mListControlPanelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListControlPanelsRequest_ClusterArn, &sListControlPanelsRequest_MaxResults, &sListControlPanelsRequest_NextToken}}
-var mListControlPanelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListControlPanelsResponse_ControlPanels, &sListControlPanelsResponse_NextToken}}
-var mListRoutingControlsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRoutingControlsRequest_ControlPanelArn, &sListRoutingControlsRequest_MaxResults, &sListRoutingControlsRequest_NextToken}}
-var mListRoutingControlsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRoutingControlsResponse_NextToken, &sListRoutingControlsResponse_RoutingControls}}
-var mListSafetyRulesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSafetyRulesRequest_ControlPanelArn, &sListSafetyRulesRequest_MaxResults, &sListSafetyRulesRequest_NextToken}}
-var mListSafetyRulesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSafetyRulesResponse_NextToken, &sListSafetyRulesResponse_SafetyRules}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateClusterRequest_ClusterArn, &sUpdateClusterRequest_NetworkType}}
-var mUpdateClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateClusterResponse_Cluster}}
-var mUpdateControlPanelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateControlPanelRequest_ControlPanelArn, &sUpdateControlPanelRequest_ControlPanelName}}
-var mUpdateControlPanelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateControlPanelResponse_ControlPanel}}
-var mUpdateRoutingControlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRoutingControlRequest_RoutingControlArn, &sUpdateRoutingControlRequest_RoutingControlName}}
-var mUpdateRoutingControlResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRoutingControlResponse_RoutingControl}}
-var mUpdateSafetyRuleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSafetyRuleRequest_AssertionRuleUpdate, &sUpdateSafetyRuleRequest_GatingRuleUpdate}}
-var mUpdateSafetyRuleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSafetyRuleResponse_AssertionRule, &sUpdateSafetyRuleResponse_GatingRule}}
+var mBfkx = l(&s9UHn)
+var maYJI = l(&sdr3j)
+var mNTK9 = l(&s8LFN)
+var mIkC9 = l(&syG1L)
+var mhV2n = l(&sRSKn)
+var mrsvR = l(&s1mB6)
+var mnJiA = l(&s2u3W)
+var mMdJS = l(&sdXkO)
+var m9ZbR = l(&saCcj, &s0hZy)
+var mrhKV = l(&sxSnA)
+var mzY1J = l(&sarE0, &sVQnb, &sYhtv, &sBKQx, &swXKv, &s8Rui, &sokvu, &ssZK9)
+var mPyav = l(&s57wl, &sEsHJ, &sNpAp)
+var mHpqn = l(&srOyO, &sFPS1, &s4jVq, &sXMEE, &siwKS, &suBEj)
+var mPkrr = l(&sA3jG, &sMj9j)
+var mrXRE = l(&sNc7w)
+var m0c7S = l(&s4o7M, &szn86, &s2IUJ, &sBuVF, &sxiFQ, &s7tlA, &sKDil)
+var m4Oku = lh(&h4Oku, &sqWDa, &sJ4KF, &sMjYu, &sdoE7, &sfAbO, &sT4Rr, &ssSht, &s5lLn, &sHP50)
+var mcGwI = l(&sNG0o, &sW21C, &sucf6)
+var mw1MU = l(&svx6u)
+var mK960 = l(&sZAI1, &sSSKW)
+var mLXl2 = l(&ssTTy, &sVZUD, &shcsW, &scJgM, &sBEvi)
+var my7ZY = l(&sDpGa, &sKOP2, &sy8GR, &srd7g, &sSSUe, &s2RTG)
+var mvunP = l(&sYgrR)
+var mnG5K = l(&sa4G1, &sW2GO, &sWbhs, &sGWxj, &sacWr)
+var mBU3s = l(&s0lXq, &sJoCy)
+var mJ9lv = l(&sOuFc, &sWRj6, &sSiPY)
+var mHlDO = l(&sLNik, &stnEO, &sh06x)
+var m0a0b = l(&sCqnO)
+var mc8Ol = l(&sIajc, &sTgjU, &sXkuK)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix)
+var mHT4F = l(&s69Yn, &sY3bF, &sLyKr, &sswlK)
+var mMhX0 = l(&su8Tx)
+var m7H6b = l(&s2dcI, &slx8t, &sqNgN, &s9fvz)
+var mTB1h = l(&skbT9)
+var mQGQs = l(&sbqMM, &sTwo8, &sykMa, &s5kxn)
+var myw4D = l(&sc3x0)
+var mxFI4 = l(&swkTL, &sUEpK, &sm783, &s4rHY)
+var mlplu = l(&slUxv, &sBDhQ)
+var mDwKL = l(&s9AJc)
+var mlNQ8 = l(&sQq4G)
+var md3Nh = l(&s3Uap)
+var m8X5m = l(&sXubV)
+var mFTYm = l(&sm566)
+var mDh07 = l(&sfeWi)
+var mdOGz = l(&swwPr)
+var m8Wsk = l(&s49Na)
+var mQj5G = l(&s5nXx)
+var m1hm4 = l(&sQvxD)
+var m2nZ9 = l(&seYXz)
+var mEX0i = l(&sFjRg, &sX4zb)
+var mibBv = l(&sscNp)
+var mPhhM = l(&stb1S)
+var mqLYk = l(&sTfYw, &ss8As, &sVGcs)
+var mxonp = l(&sXUBa, &s1v0A)
+var mErBI = l(&sz59q, &sBrfw)
+var mjb7S = l(&sNiYy, &syE7M)
+var mNhvW = l(&sGSvY, &sSFQn, &sann9)
+var m0FFA = l(&s5Puk, &s1Nyv)
+var mvoDK = l(&s6FXH, &sDexp, &sM5fq)
+var msgcT = l(&sjaD2, &s2WNV)
+var mefWt = l(&sJRgX, &sHdKB, &sbn79)
+var m0pNG = l(&sjrF9, &s0qKG)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mpK94 = l(&spXeD, &skII2)
+var m9i2C = l(&si2Uz)
+var mtTi2 = l(&sUZJz, &sgEpp)
+var mEDba = l(&sbtlG)
+var mKwiv = l(&sliEO, &s7APP)
+var m7TC5 = l(&sIdjK)
+var mcTOe = l(&sUCvE, &sp0YX)
+var mLl6a = l(&spWNR, &sXeYf)
 
-var hGatingRule = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h4Oku = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	2, 0, 0, 0, 3, 5, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 1, 9, 0, 0, 0, 4, 0, 0,
 	0, 0, 0, 0, 8, 0, 7, 0,
 }}
 
-var sCreateCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCluster, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateCluster})
-var sCreateControlPanel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateControlPanel, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateControlPanel})
-var sCreateRoutingControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoutingControl, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateRoutingControl})
-var sCreateSafetyRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSafetyRule, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateSafetyRule})
-var sDeleteCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCluster, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCluster})
-var sDeleteControlPanel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteControlPanel, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteControlPanel})
-var sDeleteRoutingControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRoutingControl, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRoutingControl})
-var sDeleteSafetyRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSafetyRule, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSafetyRule})
-var sDescribeCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCluster, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCluster})
-var sDescribeControlPanel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeControlPanel, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDescribeControlPanel})
-var sDescribeRoutingControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRoutingControl, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRoutingControl})
-var sDescribeSafetyRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSafetyRule, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSafetyRule})
-var sGetResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicy, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetResourcePolicy})
-var sListAssociatedRoute53HealthChecks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssociatedRoute53HealthChecks, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListAssociatedRoute53HealthChecks})
-var sListClusters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClusters, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListClusters})
-var sListControlPanels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListControlPanels, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListControlPanels})
-var sListRoutingControls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoutingControls, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListRoutingControls})
-var sListSafetyRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSafetyRules, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListSafetyRules})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCluster, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCluster})
-var sUpdateControlPanel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateControlPanel, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eUpdateControlPanel})
-var sUpdateRoutingControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoutingControl, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRoutingControl})
-var sUpdateSafetyRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSafetyRule, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSafetyRule})
-var s_Route53RecoveryControlConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Route53RecoveryControlConfig, Type: smithy.ShapeTypeService, Ext: &e_Route53RecoveryControlConfig})
-var s___boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &e___boolean})
-var s___integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___integer, Type: smithy.ShapeTypeInteger, Ext: &e___integer})
-var s___listOf__string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOf__string, Members: &m___listOf__string, Type: smithy.ShapeTypeList, Ext: &e___listOf__string})
-var s___listOf__string_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e___listOf__string_member})
-var s___listOf__stringMax36PatternS = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOf__stringMax36PatternS, Members: &m___listOf__stringMax36PatternS, Type: smithy.ShapeTypeList, Ext: &e___listOf__stringMax36PatternS})
-var s___listOf__stringMax36PatternS_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i___stringMax36PatternS, Type: smithy.ShapeTypeString, Ext: &e___listOf__stringMax36PatternS_member})
-var s___listOf__stringMin1Max256PatternAZaZ09 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOf__stringMin1Max256PatternAZaZ09, Members: &m___listOf__stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeList, Ext: &e___listOf__stringMin1Max256PatternAZaZ09})
-var s___listOf__stringMin1Max256PatternAZaZ09_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &e___listOf__stringMin1Max256PatternAZaZ09_member})
-var s___listOfCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfCluster, Members: &m___listOfCluster, Type: smithy.ShapeTypeList, Ext: &e___listOfCluster})
-var s___listOfCluster_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &e___listOfCluster_member})
-var s___listOfClusterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfClusterEndpoint, Members: &m___listOfClusterEndpoint, Type: smithy.ShapeTypeList, Ext: &e___listOfClusterEndpoint})
-var s___listOfClusterEndpoint_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iClusterEndpoint, Members: &mClusterEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e___listOfClusterEndpoint_member})
-var s___listOfControlPanel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfControlPanel, Members: &m___listOfControlPanel, Type: smithy.ShapeTypeList, Ext: &e___listOfControlPanel})
-var s___listOfControlPanel_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iControlPanel, Members: &mControlPanel, Type: smithy.ShapeTypeStructure, Ext: &e___listOfControlPanel_member})
-var s___listOfRoutingControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfRoutingControl, Members: &m___listOfRoutingControl, Type: smithy.ShapeTypeList, Ext: &e___listOfRoutingControl})
-var s___listOfRoutingControl_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRoutingControl, Members: &mRoutingControl, Type: smithy.ShapeTypeStructure, Ext: &e___listOfRoutingControl_member})
-var s___listOfRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___listOfRule, Members: &m___listOfRule, Type: smithy.ShapeTypeList, Ext: &e___listOfRule})
-var s___listOfRule_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &e___listOfRule_member})
-var s___mapOf__stringMin0Max256PatternS = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___mapOf__stringMin0Max256PatternS, Members: &m___mapOf__stringMin0Max256PatternS, Type: smithy.ShapeTypeMap, Ext: &e___mapOf__stringMin0Max256PatternS})
-var s___mapOf__stringMin0Max256PatternS_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e___mapOf__stringMin0Max256PatternS_key})
-var s___mapOf__stringMin0Max256PatternS_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i___stringMin0Max256PatternS, Type: smithy.ShapeTypeString, Ext: &e___mapOf__stringMin0Max256PatternS_value})
-var s___policy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___policy, Type: smithy.ShapeTypeString, Ext: &e___policy})
-var s___string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e___string})
-var s___stringMax36PatternS = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMax36PatternS, Type: smithy.ShapeTypeString, Ext: &e___stringMax36PatternS})
-var s___stringMin0Max256PatternS = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMin0Max256PatternS, Type: smithy.ShapeTypeString, Ext: &e___stringMin0Max256PatternS})
-var s___stringMin12Max12PatternD12 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMin12Max12PatternD12, Type: smithy.ShapeTypeString, Ext: &e___stringMin12Max12PatternD12})
-var s___stringMin1Max128PatternAZaZ09 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMin1Max128PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &e___stringMin1Max128PatternAZaZ09})
-var s___stringMin1Max256PatternAZaZ09 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &e___stringMin1Max256PatternAZaZ09})
-var s___stringMin1Max32PatternS = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMin1Max32PatternS, Type: smithy.ShapeTypeString, Ext: &e___stringMin1Max32PatternS})
-var s___stringMin1Max64PatternS = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &e___stringMin1Max64PatternS})
-var s___stringMin1Max8096PatternS = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___stringMin1Max8096PatternS, Type: smithy.ShapeTypeString, Ext: &e___stringMin1Max8096PatternS})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAssertionRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssertionRule, Members: &mAssertionRule, Type: smithy.ShapeTypeStructure, Ext: &eAssertionRule})
-var sAssertionRule_AssertedControls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssertedControls", ID: &i___listOf__stringMin1Max256PatternAZaZ09, Members: &m___listOf__stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeList, Ext: &eAssertionRule_AssertedControls})
-var sAssertionRule_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eAssertionRule_ControlPanelArn})
-var sAssertionRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eAssertionRule_Name})
-var sAssertionRule_RuleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleConfig", ID: &iRuleConfig, Members: &mRuleConfig, Type: smithy.ShapeTypeStructure, Ext: &eAssertionRule_RuleConfig})
-var sAssertionRule_SafetyRuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SafetyRuleArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eAssertionRule_SafetyRuleArn})
-var sAssertionRule_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eAssertionRule_Status})
-var sAssertionRule_WaitPeriodMs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaitPeriodMs", ID: &i___integer, Type: smithy.ShapeTypeInteger, Ext: &eAssertionRule_WaitPeriodMs})
-var sAssertionRule_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i___stringMin12Max12PatternD12, Type: smithy.ShapeTypeString, Ext: &eAssertionRule_Owner})
-var sAssertionRuleUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssertionRuleUpdate, Members: &mAssertionRuleUpdate, Type: smithy.ShapeTypeStructure, Ext: &eAssertionRuleUpdate})
-var sAssertionRuleUpdate_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eAssertionRuleUpdate_Name})
-var sAssertionRuleUpdate_SafetyRuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SafetyRuleArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eAssertionRuleUpdate_SafetyRuleArn})
-var sAssertionRuleUpdate_WaitPeriodMs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaitPeriodMs", ID: &i___integer, Type: smithy.ShapeTypeInteger, Ext: &eAssertionRuleUpdate_WaitPeriodMs})
-var sCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eCluster})
-var sCluster_ClusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eCluster_ClusterArn})
-var sCluster_ClusterEndpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterEndpoints", ID: &i___listOfClusterEndpoint, Members: &m___listOfClusterEndpoint, Type: smithy.ShapeTypeList, Ext: &eCluster_ClusterEndpoints})
-var sCluster_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eCluster_Name})
-var sCluster_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eCluster_Status})
-var sCluster_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i___stringMin12Max12PatternD12, Type: smithy.ShapeTypeString, Ext: &eCluster_Owner})
-var sCluster_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCluster_NetworkType})
-var sClusterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterEndpoint, Members: &mClusterEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eClusterEndpoint})
-var sClusterEndpoint_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i___stringMin1Max128PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eClusterEndpoint_Endpoint})
-var sClusterEndpoint_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i___stringMin1Max32PatternS, Type: smithy.ShapeTypeString, Ext: &eClusterEndpoint_Region})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sControlPanel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iControlPanel, Members: &mControlPanel, Type: smithy.ShapeTypeStructure, Ext: &eControlPanel})
-var sControlPanel_ClusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eControlPanel_ClusterArn})
-var sControlPanel_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eControlPanel_ControlPanelArn})
-var sControlPanel_DefaultControlPanel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultControlPanel", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eControlPanel_DefaultControlPanel})
-var sControlPanel_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eControlPanel_Name})
-var sControlPanel_RoutingControlCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlCount", ID: &i___integer, Type: smithy.ShapeTypeInteger, Ext: &eControlPanel_RoutingControlCount})
-var sControlPanel_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eControlPanel_Status})
-var sControlPanel_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i___stringMin12Max12PatternD12, Type: smithy.ShapeTypeString, Ext: &eControlPanel_Owner})
-var sGatingRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGatingRule, Members: &mGatingRule, Type: smithy.ShapeTypeStructure, Ext: &eGatingRule})
-var sGatingRule_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eGatingRule_ControlPanelArn})
-var sGatingRule_GatingControls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatingControls", ID: &i___listOf__stringMin1Max256PatternAZaZ09, Members: &m___listOf__stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeList, Ext: &eGatingRule_GatingControls})
-var sGatingRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eGatingRule_Name})
-var sGatingRule_RuleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleConfig", ID: &iRuleConfig, Members: &mRuleConfig, Type: smithy.ShapeTypeStructure, Ext: &eGatingRule_RuleConfig})
-var sGatingRule_SafetyRuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SafetyRuleArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eGatingRule_SafetyRuleArn})
-var sGatingRule_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eGatingRule_Status})
-var sGatingRule_TargetControls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetControls", ID: &i___listOf__stringMin1Max256PatternAZaZ09, Members: &m___listOf__stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeList, Ext: &eGatingRule_TargetControls})
-var sGatingRule_WaitPeriodMs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaitPeriodMs", ID: &i___integer, Type: smithy.ShapeTypeInteger, Ext: &eGatingRule_WaitPeriodMs})
-var sGatingRule_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i___stringMin12Max12PatternD12, Type: smithy.ShapeTypeString, Ext: &eGatingRule_Owner})
-var sGatingRuleUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGatingRuleUpdate, Members: &mGatingRuleUpdate, Type: smithy.ShapeTypeStructure, Ext: &eGatingRuleUpdate})
-var sGatingRuleUpdate_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eGatingRuleUpdate_Name})
-var sGatingRuleUpdate_SafetyRuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SafetyRuleArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eGatingRuleUpdate_SafetyRuleArn})
-var sGatingRuleUpdate_WaitPeriodMs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaitPeriodMs", ID: &i___integer, Type: smithy.ShapeTypeInteger, Ext: &eGatingRuleUpdate_WaitPeriodMs})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sNetworkType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eNetworkType})
-var sNetworkType_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_IPV4})
-var sNetworkType_DUALSTACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUALSTACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_DUALSTACK})
-var sNewAssertionRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNewAssertionRule, Members: &mNewAssertionRule, Type: smithy.ShapeTypeStructure, Ext: &eNewAssertionRule})
-var sNewAssertionRule_AssertedControls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssertedControls", ID: &i___listOf__stringMin1Max256PatternAZaZ09, Members: &m___listOf__stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeList, Ext: &eNewAssertionRule_AssertedControls})
-var sNewAssertionRule_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eNewAssertionRule_ControlPanelArn})
-var sNewAssertionRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eNewAssertionRule_Name})
-var sNewAssertionRule_RuleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleConfig", ID: &iRuleConfig, Members: &mRuleConfig, Type: smithy.ShapeTypeStructure, Ext: &eNewAssertionRule_RuleConfig})
-var sNewAssertionRule_WaitPeriodMs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaitPeriodMs", ID: &i___integer, Type: smithy.ShapeTypeInteger, Ext: &eNewAssertionRule_WaitPeriodMs})
-var sNewGatingRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNewGatingRule, Members: &mNewGatingRule, Type: smithy.ShapeTypeStructure, Ext: &eNewGatingRule})
-var sNewGatingRule_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eNewGatingRule_ControlPanelArn})
-var sNewGatingRule_GatingControls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatingControls", ID: &i___listOf__stringMin1Max256PatternAZaZ09, Members: &m___listOf__stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeList, Ext: &eNewGatingRule_GatingControls})
-var sNewGatingRule_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eNewGatingRule_Name})
-var sNewGatingRule_RuleConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleConfig", ID: &iRuleConfig, Members: &mRuleConfig, Type: smithy.ShapeTypeStructure, Ext: &eNewGatingRule_RuleConfig})
-var sNewGatingRule_TargetControls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetControls", ID: &i___listOf__stringMin1Max256PatternAZaZ09, Members: &m___listOf__stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeList, Ext: &eNewGatingRule_TargetControls})
-var sNewGatingRule_WaitPeriodMs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WaitPeriodMs", ID: &i___integer, Type: smithy.ShapeTypeInteger, Ext: &eNewGatingRule_WaitPeriodMs})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sRoutingControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoutingControl, Members: &mRoutingControl, Type: smithy.ShapeTypeStructure, Ext: &eRoutingControl})
-var sRoutingControl_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eRoutingControl_ControlPanelArn})
-var sRoutingControl_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eRoutingControl_Name})
-var sRoutingControl_RoutingControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eRoutingControl_RoutingControlArn})
-var sRoutingControl_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eRoutingControl_Status})
-var sRoutingControl_Owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Owner", ID: &i___stringMin12Max12PatternD12, Type: smithy.ShapeTypeString, Ext: &eRoutingControl_Owner})
-var sRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &eRule})
-var sRule_ASSERTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSERTION", ID: &iAssertionRule, Members: &mAssertionRule, Type: smithy.ShapeTypeStructure, Ext: &eRule_ASSERTION})
-var sRule_GATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GATING", ID: &iGatingRule, Members: &mGatingRule, Type: smithy.ShapeTypeStructure, Ext: &eRule_GATING})
-var sRuleConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleConfig, Members: &mRuleConfig, Type: smithy.ShapeTypeStructure, Ext: &eRuleConfig})
-var sRuleConfig_Inverted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Inverted", ID: &i___boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRuleConfig_Inverted})
-var sRuleConfig_Threshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Threshold", ID: &i___integer, Type: smithy.ShapeTypeInteger, Ext: &eRuleConfig_Threshold})
-var sRuleConfig_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eRuleConfig_Type})
-var sRuleType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleType, Members: &mRuleType, Type: smithy.ShapeTypeEnum, Ext: &eRuleType})
-var sRuleType_ATLEAST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ATLEAST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleType_ATLEAST})
-var sRuleType_AND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleType_AND})
-var sRuleType_OR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleType_OR})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStatus})
-var sStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_PENDING})
-var sStatus_DEPLOYED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPLOYED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_DEPLOYED})
-var sStatus_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_PENDING_DELETION})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i___string, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sCreateClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterRequest, Members: &mCreateClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterRequest})
-var sCreateClusterRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_ClientToken})
-var sCreateClusterRequest_ClusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterName", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_ClusterName})
-var sCreateClusterRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i___mapOf__stringMin0Max256PatternS, Members: &m___mapOf__stringMin0Max256PatternS, Type: smithy.ShapeTypeMap, Ext: &eCreateClusterRequest_Tags})
-var sCreateClusterRequest_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCreateClusterRequest_NetworkType})
-var sCreateClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterResponse, Members: &mCreateClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterResponse})
-var sCreateClusterResponse_Cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterResponse_Cluster})
-var sCreateControlPanelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateControlPanelRequest, Members: &mCreateControlPanelRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateControlPanelRequest})
-var sCreateControlPanelRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eCreateControlPanelRequest_ClientToken})
-var sCreateControlPanelRequest_ClusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eCreateControlPanelRequest_ClusterArn})
-var sCreateControlPanelRequest_ControlPanelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelName", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eCreateControlPanelRequest_ControlPanelName})
-var sCreateControlPanelRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i___mapOf__stringMin0Max256PatternS, Members: &m___mapOf__stringMin0Max256PatternS, Type: smithy.ShapeTypeMap, Ext: &eCreateControlPanelRequest_Tags})
-var sCreateControlPanelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateControlPanelResponse, Members: &mCreateControlPanelResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateControlPanelResponse})
-var sCreateControlPanelResponse_ControlPanel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanel", ID: &iControlPanel, Members: &mControlPanel, Type: smithy.ShapeTypeStructure, Ext: &eCreateControlPanelResponse_ControlPanel})
-var sCreateRoutingControlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoutingControlRequest, Members: &mCreateRoutingControlRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoutingControlRequest})
-var sCreateRoutingControlRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eCreateRoutingControlRequest_ClientToken})
-var sCreateRoutingControlRequest_ClusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eCreateRoutingControlRequest_ClusterArn})
-var sCreateRoutingControlRequest_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eCreateRoutingControlRequest_ControlPanelArn})
-var sCreateRoutingControlRequest_RoutingControlName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlName", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eCreateRoutingControlRequest_RoutingControlName})
-var sCreateRoutingControlResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoutingControlResponse, Members: &mCreateRoutingControlResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoutingControlResponse})
-var sCreateRoutingControlResponse_RoutingControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControl", ID: &iRoutingControl, Members: &mRoutingControl, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoutingControlResponse_RoutingControl})
-var sCreateSafetyRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSafetyRuleRequest, Members: &mCreateSafetyRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSafetyRuleRequest})
-var sCreateSafetyRuleRequest_AssertionRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssertionRule", ID: &iNewAssertionRule, Members: &mNewAssertionRule, Type: smithy.ShapeTypeStructure, Ext: &eCreateSafetyRuleRequest_AssertionRule})
-var sCreateSafetyRuleRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eCreateSafetyRuleRequest_ClientToken})
-var sCreateSafetyRuleRequest_GatingRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatingRule", ID: &iNewGatingRule, Members: &mNewGatingRule, Type: smithy.ShapeTypeStructure, Ext: &eCreateSafetyRuleRequest_GatingRule})
-var sCreateSafetyRuleRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i___mapOf__stringMin0Max256PatternS, Members: &m___mapOf__stringMin0Max256PatternS, Type: smithy.ShapeTypeMap, Ext: &eCreateSafetyRuleRequest_Tags})
-var sCreateSafetyRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSafetyRuleResponse, Members: &mCreateSafetyRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSafetyRuleResponse})
-var sCreateSafetyRuleResponse_AssertionRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssertionRule", ID: &iAssertionRule, Members: &mAssertionRule, Type: smithy.ShapeTypeStructure, Ext: &eCreateSafetyRuleResponse_AssertionRule})
-var sCreateSafetyRuleResponse_GatingRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatingRule", ID: &iGatingRule, Members: &mGatingRule, Type: smithy.ShapeTypeStructure, Ext: &eCreateSafetyRuleResponse_GatingRule})
-var sDeleteClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterRequest, Members: &mDeleteClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterRequest})
-var sDeleteClusterRequest_ClusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDeleteClusterRequest_ClusterArn})
-var sDeleteClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterResponse})
-var sDeleteControlPanelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteControlPanelRequest, Members: &mDeleteControlPanelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteControlPanelRequest})
-var sDeleteControlPanelRequest_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDeleteControlPanelRequest_ControlPanelArn})
-var sDeleteControlPanelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteControlPanelResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteControlPanelResponse})
-var sDeleteRoutingControlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRoutingControlRequest, Members: &mDeleteRoutingControlRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRoutingControlRequest})
-var sDeleteRoutingControlRequest_RoutingControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDeleteRoutingControlRequest_RoutingControlArn})
-var sDeleteRoutingControlResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRoutingControlResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRoutingControlResponse})
-var sDeleteSafetyRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSafetyRuleRequest, Members: &mDeleteSafetyRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSafetyRuleRequest})
-var sDeleteSafetyRuleRequest_SafetyRuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SafetyRuleArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDeleteSafetyRuleRequest_SafetyRuleArn})
-var sDeleteSafetyRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSafetyRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSafetyRuleResponse})
-var sDescribeClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeClusterRequest, Members: &mDescribeClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeClusterRequest})
-var sDescribeClusterRequest_ClusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDescribeClusterRequest_ClusterArn})
-var sDescribeClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeClusterResponse, Members: &mDescribeClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeClusterResponse})
-var sDescribeClusterResponse_Cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eDescribeClusterResponse_Cluster})
-var sDescribeControlPanelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeControlPanelRequest, Members: &mDescribeControlPanelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeControlPanelRequest})
-var sDescribeControlPanelRequest_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDescribeControlPanelRequest_ControlPanelArn})
-var sDescribeControlPanelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeControlPanelResponse, Members: &mDescribeControlPanelResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeControlPanelResponse})
-var sDescribeControlPanelResponse_ControlPanel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanel", ID: &iControlPanel, Members: &mControlPanel, Type: smithy.ShapeTypeStructure, Ext: &eDescribeControlPanelResponse_ControlPanel})
-var sDescribeRoutingControlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRoutingControlRequest, Members: &mDescribeRoutingControlRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRoutingControlRequest})
-var sDescribeRoutingControlRequest_RoutingControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDescribeRoutingControlRequest_RoutingControlArn})
-var sDescribeRoutingControlResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRoutingControlResponse, Members: &mDescribeRoutingControlResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRoutingControlResponse})
-var sDescribeRoutingControlResponse_RoutingControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControl", ID: &iRoutingControl, Members: &mRoutingControl, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRoutingControlResponse_RoutingControl})
-var sDescribeSafetyRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSafetyRuleRequest, Members: &mDescribeSafetyRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSafetyRuleRequest})
-var sDescribeSafetyRuleRequest_SafetyRuleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SafetyRuleArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDescribeSafetyRuleRequest_SafetyRuleArn})
-var sDescribeSafetyRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSafetyRuleResponse, Members: &mDescribeSafetyRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSafetyRuleResponse})
-var sDescribeSafetyRuleResponse_AssertionRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssertionRule", ID: &iAssertionRule, Members: &mAssertionRule, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSafetyRuleResponse_AssertionRule})
-var sDescribeSafetyRuleResponse_GatingRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatingRule", ID: &iGatingRule, Members: &mGatingRule, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSafetyRuleResponse_GatingRule})
-var sGetResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyRequest, Members: &mGetResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyRequest})
-var sGetResourcePolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyRequest_ResourceArn})
-var sGetResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyResponse, Members: &mGetResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyResponse})
-var sGetResourcePolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i___policy, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_Policy})
-var sListAssociatedRoute53HealthChecksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssociatedRoute53HealthChecksRequest, Members: &mListAssociatedRoute53HealthChecksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAssociatedRoute53HealthChecksRequest})
-var sListAssociatedRoute53HealthChecksRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eListAssociatedRoute53HealthChecksRequest_MaxResults})
-var sListAssociatedRoute53HealthChecksRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListAssociatedRoute53HealthChecksRequest_NextToken})
-var sListAssociatedRoute53HealthChecksRequest_RoutingControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListAssociatedRoute53HealthChecksRequest_RoutingControlArn})
-var sListAssociatedRoute53HealthChecksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssociatedRoute53HealthChecksResponse, Members: &mListAssociatedRoute53HealthChecksResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAssociatedRoute53HealthChecksResponse})
-var sListAssociatedRoute53HealthChecksResponse_HealthCheckIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckIds", ID: &i___listOf__stringMax36PatternS, Members: &m___listOf__stringMax36PatternS, Type: smithy.ShapeTypeList, Ext: &eListAssociatedRoute53HealthChecksResponse_HealthCheckIds})
-var sListAssociatedRoute53HealthChecksResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___stringMin1Max8096PatternS, Type: smithy.ShapeTypeString, Ext: &eListAssociatedRoute53HealthChecksResponse_NextToken})
-var sListClustersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClustersRequest, Members: &mListClustersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListClustersRequest})
-var sListClustersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eListClustersRequest_MaxResults})
-var sListClustersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListClustersRequest_NextToken})
-var sListClustersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClustersResponse, Members: &mListClustersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListClustersResponse})
-var sListClustersResponse_Clusters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Clusters", ID: &i___listOfCluster, Members: &m___listOfCluster, Type: smithy.ShapeTypeList, Ext: &eListClustersResponse_Clusters})
-var sListClustersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___stringMin1Max8096PatternS, Type: smithy.ShapeTypeString, Ext: &eListClustersResponse_NextToken})
-var sListControlPanelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListControlPanelsRequest, Members: &mListControlPanelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListControlPanelsRequest})
-var sListControlPanelsRequest_ClusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterArn", ID: &i___string, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListControlPanelsRequest_ClusterArn})
-var sListControlPanelsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eListControlPanelsRequest_MaxResults})
-var sListControlPanelsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListControlPanelsRequest_NextToken})
-var sListControlPanelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListControlPanelsResponse, Members: &mListControlPanelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListControlPanelsResponse})
-var sListControlPanelsResponse_ControlPanels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanels", ID: &i___listOfControlPanel, Members: &m___listOfControlPanel, Type: smithy.ShapeTypeList, Ext: &eListControlPanelsResponse_ControlPanels})
-var sListControlPanelsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___stringMin1Max8096PatternS, Type: smithy.ShapeTypeString, Ext: &eListControlPanelsResponse_NextToken})
-var sListRoutingControlsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoutingControlsRequest, Members: &mListRoutingControlsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRoutingControlsRequest})
-var sListRoutingControlsRequest_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListRoutingControlsRequest_ControlPanelArn})
-var sListRoutingControlsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eListRoutingControlsRequest_MaxResults})
-var sListRoutingControlsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListRoutingControlsRequest_NextToken})
-var sListRoutingControlsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoutingControlsResponse, Members: &mListRoutingControlsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRoutingControlsResponse})
-var sListRoutingControlsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___stringMin1Max8096PatternS, Type: smithy.ShapeTypeString, Ext: &eListRoutingControlsResponse_NextToken})
-var sListRoutingControlsResponse_RoutingControls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControls", ID: &i___listOfRoutingControl, Members: &m___listOfRoutingControl, Type: smithy.ShapeTypeList, Ext: &eListRoutingControlsResponse_RoutingControls})
-var sListSafetyRulesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSafetyRulesRequest, Members: &mListSafetyRulesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSafetyRulesRequest})
-var sListSafetyRulesRequest_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListSafetyRulesRequest_ControlPanelArn})
-var sListSafetyRulesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eListSafetyRulesRequest_MaxResults})
-var sListSafetyRulesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListSafetyRulesRequest_NextToken})
-var sListSafetyRulesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSafetyRulesResponse, Members: &mListSafetyRulesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSafetyRulesResponse})
-var sListSafetyRulesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___stringMin1Max8096PatternS, Type: smithy.ShapeTypeString, Ext: &eListSafetyRulesResponse_NextToken})
-var sListSafetyRulesResponse_SafetyRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SafetyRules", ID: &i___listOfRule, Members: &m___listOfRule, Type: smithy.ShapeTypeList, Ext: &eListSafetyRulesResponse_SafetyRules})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i___mapOf__stringMin0Max256PatternS, Members: &m___mapOf__stringMin0Max256PatternS, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i___mapOf__stringMin0Max256PatternS, Members: &m___mapOf__stringMin0Max256PatternS, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i___string, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i___listOf__string, Members: &m___listOf__string, Traits: &t37, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateClusterRequest, Members: &mUpdateClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterRequest})
-var sUpdateClusterRequest_ClusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterRequest_ClusterArn})
-var sUpdateClusterRequest_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateClusterRequest_NetworkType})
-var sUpdateClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateClusterResponse, Members: &mUpdateClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterResponse})
-var sUpdateClusterResponse_Cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterResponse_Cluster})
-var sUpdateControlPanelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateControlPanelRequest, Members: &mUpdateControlPanelRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateControlPanelRequest})
-var sUpdateControlPanelRequest_ControlPanelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eUpdateControlPanelRequest_ControlPanelArn})
-var sUpdateControlPanelRequest_ControlPanelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanelName", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eUpdateControlPanelRequest_ControlPanelName})
-var sUpdateControlPanelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateControlPanelResponse, Members: &mUpdateControlPanelResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateControlPanelResponse})
-var sUpdateControlPanelResponse_ControlPanel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlPanel", ID: &iControlPanel, Members: &mControlPanel, Type: smithy.ShapeTypeStructure, Ext: &eUpdateControlPanelResponse_ControlPanel})
-var sUpdateRoutingControlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoutingControlRequest, Members: &mUpdateRoutingControlRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoutingControlRequest})
-var sUpdateRoutingControlRequest_RoutingControlArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlArn", ID: &i___stringMin1Max256PatternAZaZ09, Type: smithy.ShapeTypeString, Ext: &eUpdateRoutingControlRequest_RoutingControlArn})
-var sUpdateRoutingControlRequest_RoutingControlName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControlName", ID: &i___stringMin1Max64PatternS, Type: smithy.ShapeTypeString, Ext: &eUpdateRoutingControlRequest_RoutingControlName})
-var sUpdateRoutingControlResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoutingControlResponse, Members: &mUpdateRoutingControlResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoutingControlResponse})
-var sUpdateRoutingControlResponse_RoutingControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingControl", ID: &iRoutingControl, Members: &mRoutingControl, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoutingControlResponse_RoutingControl})
-var sUpdateSafetyRuleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSafetyRuleRequest, Members: &mUpdateSafetyRuleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSafetyRuleRequest})
-var sUpdateSafetyRuleRequest_AssertionRuleUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssertionRuleUpdate", ID: &iAssertionRuleUpdate, Members: &mAssertionRuleUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSafetyRuleRequest_AssertionRuleUpdate})
-var sUpdateSafetyRuleRequest_GatingRuleUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatingRuleUpdate", ID: &iGatingRuleUpdate, Members: &mGatingRuleUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSafetyRuleRequest_GatingRuleUpdate})
-var sUpdateSafetyRuleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSafetyRuleResponse, Members: &mUpdateSafetyRuleResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSafetyRuleResponse})
-var sUpdateSafetyRuleResponse_AssertionRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssertionRule", ID: &iAssertionRule, Members: &mAssertionRule, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSafetyRuleResponse_AssertionRule})
-var sUpdateSafetyRuleResponse_GatingRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatingRule", ID: &iGatingRule, Members: &mGatingRule, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSafetyRuleResponse_GatingRule})
-
-var CreateCluster = &sCreateCluster
-
-var CreateControlPanel = &sCreateControlPanel
-
-var CreateRoutingControl = &sCreateRoutingControl
-
-var CreateSafetyRule = &sCreateSafetyRule
-
-var DeleteCluster = &sDeleteCluster
-
-var DeleteControlPanel = &sDeleteControlPanel
-
-var DeleteRoutingControl = &sDeleteRoutingControl
-
-var DeleteSafetyRule = &sDeleteSafetyRule
-
-var DescribeCluster = &sDescribeCluster
-
-var DescribeControlPanel = &sDescribeControlPanel
-
-var DescribeRoutingControl = &sDescribeRoutingControl
-
-var DescribeSafetyRule = &sDescribeSafetyRule
-
-var GetResourcePolicy = &sGetResourcePolicy
-
-var ListAssociatedRoute53HealthChecks = &sListAssociatedRoute53HealthChecks
-
-var ListClusters = &sListClusters
-
-var ListControlPanels = &sListControlPanels
-
-var ListRoutingControls = &sListRoutingControls
-
-var ListSafetyRules = &sListSafetyRules
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateCluster = &sUpdateCluster
-
-var UpdateControlPanel = &sUpdateControlPanel
-
-var UpdateRoutingControl = &sUpdateRoutingControl
-
-var UpdateSafetyRule = &sUpdateSafetyRule
-
-var _Route53RecoveryControlConfig = &s_Route53RecoveryControlConfig
-
-var ___boolean = &s___boolean
-
-var ___integer = &s___integer
-
-var ___listOf__string = &s___listOf__string
-var ___listOf__string_member = &s___listOf__string_member
-
-var ___listOf__stringMax36PatternS = &s___listOf__stringMax36PatternS
-var ___listOf__stringMax36PatternS_member = &s___listOf__stringMax36PatternS_member
-
-var ___listOf__stringMin1Max256PatternAZaZ09 = &s___listOf__stringMin1Max256PatternAZaZ09
-var ___listOf__stringMin1Max256PatternAZaZ09_member = &s___listOf__stringMin1Max256PatternAZaZ09_member
-
-var ___listOfCluster = &s___listOfCluster
-var ___listOfCluster_member = &s___listOfCluster_member
-
-var ___listOfClusterEndpoint = &s___listOfClusterEndpoint
-var ___listOfClusterEndpoint_member = &s___listOfClusterEndpoint_member
-
-var ___listOfControlPanel = &s___listOfControlPanel
-var ___listOfControlPanel_member = &s___listOfControlPanel_member
-
-var ___listOfRoutingControl = &s___listOfRoutingControl
-var ___listOfRoutingControl_member = &s___listOfRoutingControl_member
-
-var ___listOfRule = &s___listOfRule
-var ___listOfRule_member = &s___listOfRule_member
-
-var ___mapOf__stringMin0Max256PatternS = &s___mapOf__stringMin0Max256PatternS
-var ___mapOf__stringMin0Max256PatternS_key = &s___mapOf__stringMin0Max256PatternS_key
-var ___mapOf__stringMin0Max256PatternS_value = &s___mapOf__stringMin0Max256PatternS_value
-
-var ___policy = &s___policy
-
-var ___string = &s___string
-
-var ___stringMax36PatternS = &s___stringMax36PatternS
-
-var ___stringMin0Max256PatternS = &s___stringMin0Max256PatternS
-
-var ___stringMin12Max12PatternD12 = &s___stringMin12Max12PatternD12
-
-var ___stringMin1Max128PatternAZaZ09 = &s___stringMin1Max128PatternAZaZ09
-
-var ___stringMin1Max256PatternAZaZ09 = &s___stringMin1Max256PatternAZaZ09
-
-var ___stringMin1Max32PatternS = &s___stringMin1Max32PatternS
-
-var ___stringMin1Max64PatternS = &s___stringMin1Max64PatternS
-
-var ___stringMin1Max8096PatternS = &s___stringMin1Max8096PatternS
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AssertionRule = &sAssertionRule
-var AssertionRule_AssertedControls = &sAssertionRule_AssertedControls
-var AssertionRule_ControlPanelArn = &sAssertionRule_ControlPanelArn
-var AssertionRule_Name = &sAssertionRule_Name
-var AssertionRule_RuleConfig = &sAssertionRule_RuleConfig
-var AssertionRule_SafetyRuleArn = &sAssertionRule_SafetyRuleArn
-var AssertionRule_Status = &sAssertionRule_Status
-var AssertionRule_WaitPeriodMs = &sAssertionRule_WaitPeriodMs
-var AssertionRule_Owner = &sAssertionRule_Owner
-
-var AssertionRuleUpdate = &sAssertionRuleUpdate
-var AssertionRuleUpdate_Name = &sAssertionRuleUpdate_Name
-var AssertionRuleUpdate_SafetyRuleArn = &sAssertionRuleUpdate_SafetyRuleArn
-var AssertionRuleUpdate_WaitPeriodMs = &sAssertionRuleUpdate_WaitPeriodMs
-
-var Cluster = &sCluster
-var Cluster_ClusterArn = &sCluster_ClusterArn
-var Cluster_ClusterEndpoints = &sCluster_ClusterEndpoints
-var Cluster_Name = &sCluster_Name
-var Cluster_Status = &sCluster_Status
-var Cluster_Owner = &sCluster_Owner
-var Cluster_NetworkType = &sCluster_NetworkType
-
-var ClusterEndpoint = &sClusterEndpoint
-var ClusterEndpoint_Endpoint = &sClusterEndpoint_Endpoint
-var ClusterEndpoint_Region = &sClusterEndpoint_Region
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var ControlPanel = &sControlPanel
-var ControlPanel_ClusterArn = &sControlPanel_ClusterArn
-var ControlPanel_ControlPanelArn = &sControlPanel_ControlPanelArn
-var ControlPanel_DefaultControlPanel = &sControlPanel_DefaultControlPanel
-var ControlPanel_Name = &sControlPanel_Name
-var ControlPanel_RoutingControlCount = &sControlPanel_RoutingControlCount
-var ControlPanel_Status = &sControlPanel_Status
-var ControlPanel_Owner = &sControlPanel_Owner
-
-var GatingRule = &sGatingRule
-var GatingRule_ControlPanelArn = &sGatingRule_ControlPanelArn
-var GatingRule_GatingControls = &sGatingRule_GatingControls
-var GatingRule_Name = &sGatingRule_Name
-var GatingRule_RuleConfig = &sGatingRule_RuleConfig
-var GatingRule_SafetyRuleArn = &sGatingRule_SafetyRuleArn
-var GatingRule_Status = &sGatingRule_Status
-var GatingRule_TargetControls = &sGatingRule_TargetControls
-var GatingRule_WaitPeriodMs = &sGatingRule_WaitPeriodMs
-var GatingRule_Owner = &sGatingRule_Owner
-
-var GatingRuleUpdate = &sGatingRuleUpdate
-var GatingRuleUpdate_Name = &sGatingRuleUpdate_Name
-var GatingRuleUpdate_SafetyRuleArn = &sGatingRuleUpdate_SafetyRuleArn
-var GatingRuleUpdate_WaitPeriodMs = &sGatingRuleUpdate_WaitPeriodMs
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var _MaxResults = &s_MaxResults
-
-var NetworkType = &sNetworkType
-var NetworkType_IPV4 = &sNetworkType_IPV4
-var NetworkType_DUALSTACK = &sNetworkType_DUALSTACK
-
-var NewAssertionRule = &sNewAssertionRule
-var NewAssertionRule_AssertedControls = &sNewAssertionRule_AssertedControls
-var NewAssertionRule_ControlPanelArn = &sNewAssertionRule_ControlPanelArn
-var NewAssertionRule_Name = &sNewAssertionRule_Name
-var NewAssertionRule_RuleConfig = &sNewAssertionRule_RuleConfig
-var NewAssertionRule_WaitPeriodMs = &sNewAssertionRule_WaitPeriodMs
-
-var NewGatingRule = &sNewGatingRule
-var NewGatingRule_ControlPanelArn = &sNewGatingRule_ControlPanelArn
-var NewGatingRule_GatingControls = &sNewGatingRule_GatingControls
-var NewGatingRule_Name = &sNewGatingRule_Name
-var NewGatingRule_RuleConfig = &sNewGatingRule_RuleConfig
-var NewGatingRule_TargetControls = &sNewGatingRule_TargetControls
-var NewGatingRule_WaitPeriodMs = &sNewGatingRule_WaitPeriodMs
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var RoutingControl = &sRoutingControl
-var RoutingControl_ControlPanelArn = &sRoutingControl_ControlPanelArn
-var RoutingControl_Name = &sRoutingControl_Name
-var RoutingControl_RoutingControlArn = &sRoutingControl_RoutingControlArn
-var RoutingControl_Status = &sRoutingControl_Status
-var RoutingControl_Owner = &sRoutingControl_Owner
-
-var Rule = &sRule
-var Rule_ASSERTION = &sRule_ASSERTION
-var Rule_GATING = &sRule_GATING
-
-var RuleConfig = &sRuleConfig
-var RuleConfig_Inverted = &sRuleConfig_Inverted
-var RuleConfig_Threshold = &sRuleConfig_Threshold
-var RuleConfig_Type = &sRuleConfig_Type
-
-var RuleType = &sRuleType
-var RuleType_ATLEAST = &sRuleType_ATLEAST
-var RuleType_AND = &sRuleType_AND
-var RuleType_OR = &sRuleType_OR
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var Status = &sStatus
-var Status_PENDING = &sStatus_PENDING
-var Status_DEPLOYED = &sStatus_DEPLOYED
-var Status_PENDING_DELETION = &sStatus_PENDING_DELETION
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var CreateClusterRequest = &sCreateClusterRequest
-var CreateClusterRequest_ClientToken = &sCreateClusterRequest_ClientToken
-var CreateClusterRequest_ClusterName = &sCreateClusterRequest_ClusterName
-var CreateClusterRequest_Tags = &sCreateClusterRequest_Tags
-var CreateClusterRequest_NetworkType = &sCreateClusterRequest_NetworkType
-
-var CreateClusterResponse = &sCreateClusterResponse
-var CreateClusterResponse_Cluster = &sCreateClusterResponse_Cluster
-
-var CreateControlPanelRequest = &sCreateControlPanelRequest
-var CreateControlPanelRequest_ClientToken = &sCreateControlPanelRequest_ClientToken
-var CreateControlPanelRequest_ClusterArn = &sCreateControlPanelRequest_ClusterArn
-var CreateControlPanelRequest_ControlPanelName = &sCreateControlPanelRequest_ControlPanelName
-var CreateControlPanelRequest_Tags = &sCreateControlPanelRequest_Tags
-
-var CreateControlPanelResponse = &sCreateControlPanelResponse
-var CreateControlPanelResponse_ControlPanel = &sCreateControlPanelResponse_ControlPanel
-
-var CreateRoutingControlRequest = &sCreateRoutingControlRequest
-var CreateRoutingControlRequest_ClientToken = &sCreateRoutingControlRequest_ClientToken
-var CreateRoutingControlRequest_ClusterArn = &sCreateRoutingControlRequest_ClusterArn
-var CreateRoutingControlRequest_ControlPanelArn = &sCreateRoutingControlRequest_ControlPanelArn
-var CreateRoutingControlRequest_RoutingControlName = &sCreateRoutingControlRequest_RoutingControlName
-
-var CreateRoutingControlResponse = &sCreateRoutingControlResponse
-var CreateRoutingControlResponse_RoutingControl = &sCreateRoutingControlResponse_RoutingControl
-
-var CreateSafetyRuleRequest = &sCreateSafetyRuleRequest
-var CreateSafetyRuleRequest_AssertionRule = &sCreateSafetyRuleRequest_AssertionRule
-var CreateSafetyRuleRequest_ClientToken = &sCreateSafetyRuleRequest_ClientToken
-var CreateSafetyRuleRequest_GatingRule = &sCreateSafetyRuleRequest_GatingRule
-var CreateSafetyRuleRequest_Tags = &sCreateSafetyRuleRequest_Tags
-
-var CreateSafetyRuleResponse = &sCreateSafetyRuleResponse
-var CreateSafetyRuleResponse_AssertionRule = &sCreateSafetyRuleResponse_AssertionRule
-var CreateSafetyRuleResponse_GatingRule = &sCreateSafetyRuleResponse_GatingRule
-
-var DeleteClusterRequest = &sDeleteClusterRequest
-var DeleteClusterRequest_ClusterArn = &sDeleteClusterRequest_ClusterArn
-
-var DeleteClusterResponse = &sDeleteClusterResponse
-
-var DeleteControlPanelRequest = &sDeleteControlPanelRequest
-var DeleteControlPanelRequest_ControlPanelArn = &sDeleteControlPanelRequest_ControlPanelArn
-
-var DeleteControlPanelResponse = &sDeleteControlPanelResponse
-
-var DeleteRoutingControlRequest = &sDeleteRoutingControlRequest
-var DeleteRoutingControlRequest_RoutingControlArn = &sDeleteRoutingControlRequest_RoutingControlArn
-
-var DeleteRoutingControlResponse = &sDeleteRoutingControlResponse
-
-var DeleteSafetyRuleRequest = &sDeleteSafetyRuleRequest
-var DeleteSafetyRuleRequest_SafetyRuleArn = &sDeleteSafetyRuleRequest_SafetyRuleArn
-
-var DeleteSafetyRuleResponse = &sDeleteSafetyRuleResponse
-
-var DescribeClusterRequest = &sDescribeClusterRequest
-var DescribeClusterRequest_ClusterArn = &sDescribeClusterRequest_ClusterArn
-
-var DescribeClusterResponse = &sDescribeClusterResponse
-var DescribeClusterResponse_Cluster = &sDescribeClusterResponse_Cluster
-
-var DescribeControlPanelRequest = &sDescribeControlPanelRequest
-var DescribeControlPanelRequest_ControlPanelArn = &sDescribeControlPanelRequest_ControlPanelArn
-
-var DescribeControlPanelResponse = &sDescribeControlPanelResponse
-var DescribeControlPanelResponse_ControlPanel = &sDescribeControlPanelResponse_ControlPanel
-
-var DescribeRoutingControlRequest = &sDescribeRoutingControlRequest
-var DescribeRoutingControlRequest_RoutingControlArn = &sDescribeRoutingControlRequest_RoutingControlArn
-
-var DescribeRoutingControlResponse = &sDescribeRoutingControlResponse
-var DescribeRoutingControlResponse_RoutingControl = &sDescribeRoutingControlResponse_RoutingControl
-
-var DescribeSafetyRuleRequest = &sDescribeSafetyRuleRequest
-var DescribeSafetyRuleRequest_SafetyRuleArn = &sDescribeSafetyRuleRequest_SafetyRuleArn
-
-var DescribeSafetyRuleResponse = &sDescribeSafetyRuleResponse
-var DescribeSafetyRuleResponse_AssertionRule = &sDescribeSafetyRuleResponse_AssertionRule
-var DescribeSafetyRuleResponse_GatingRule = &sDescribeSafetyRuleResponse_GatingRule
-
-var GetResourcePolicyRequest = &sGetResourcePolicyRequest
-var GetResourcePolicyRequest_ResourceArn = &sGetResourcePolicyRequest_ResourceArn
-
-var GetResourcePolicyResponse = &sGetResourcePolicyResponse
-var GetResourcePolicyResponse_Policy = &sGetResourcePolicyResponse_Policy
-
-var ListAssociatedRoute53HealthChecksRequest = &sListAssociatedRoute53HealthChecksRequest
-var ListAssociatedRoute53HealthChecksRequest_MaxResults = &sListAssociatedRoute53HealthChecksRequest_MaxResults
-var ListAssociatedRoute53HealthChecksRequest_NextToken = &sListAssociatedRoute53HealthChecksRequest_NextToken
-var ListAssociatedRoute53HealthChecksRequest_RoutingControlArn = &sListAssociatedRoute53HealthChecksRequest_RoutingControlArn
-
-var ListAssociatedRoute53HealthChecksResponse = &sListAssociatedRoute53HealthChecksResponse
-var ListAssociatedRoute53HealthChecksResponse_HealthCheckIds = &sListAssociatedRoute53HealthChecksResponse_HealthCheckIds
-var ListAssociatedRoute53HealthChecksResponse_NextToken = &sListAssociatedRoute53HealthChecksResponse_NextToken
-
-var ListClustersRequest = &sListClustersRequest
-var ListClustersRequest_MaxResults = &sListClustersRequest_MaxResults
-var ListClustersRequest_NextToken = &sListClustersRequest_NextToken
-
-var ListClustersResponse = &sListClustersResponse
-var ListClustersResponse_Clusters = &sListClustersResponse_Clusters
-var ListClustersResponse_NextToken = &sListClustersResponse_NextToken
-
-var ListControlPanelsRequest = &sListControlPanelsRequest
-var ListControlPanelsRequest_ClusterArn = &sListControlPanelsRequest_ClusterArn
-var ListControlPanelsRequest_MaxResults = &sListControlPanelsRequest_MaxResults
-var ListControlPanelsRequest_NextToken = &sListControlPanelsRequest_NextToken
-
-var ListControlPanelsResponse = &sListControlPanelsResponse
-var ListControlPanelsResponse_ControlPanels = &sListControlPanelsResponse_ControlPanels
-var ListControlPanelsResponse_NextToken = &sListControlPanelsResponse_NextToken
-
-var ListRoutingControlsRequest = &sListRoutingControlsRequest
-var ListRoutingControlsRequest_ControlPanelArn = &sListRoutingControlsRequest_ControlPanelArn
-var ListRoutingControlsRequest_MaxResults = &sListRoutingControlsRequest_MaxResults
-var ListRoutingControlsRequest_NextToken = &sListRoutingControlsRequest_NextToken
-
-var ListRoutingControlsResponse = &sListRoutingControlsResponse
-var ListRoutingControlsResponse_NextToken = &sListRoutingControlsResponse_NextToken
-var ListRoutingControlsResponse_RoutingControls = &sListRoutingControlsResponse_RoutingControls
-
-var ListSafetyRulesRequest = &sListSafetyRulesRequest
-var ListSafetyRulesRequest_ControlPanelArn = &sListSafetyRulesRequest_ControlPanelArn
-var ListSafetyRulesRequest_MaxResults = &sListSafetyRulesRequest_MaxResults
-var ListSafetyRulesRequest_NextToken = &sListSafetyRulesRequest_NextToken
-
-var ListSafetyRulesResponse = &sListSafetyRulesResponse
-var ListSafetyRulesResponse_NextToken = &sListSafetyRulesResponse_NextToken
-var ListSafetyRulesResponse_SafetyRules = &sListSafetyRulesResponse_SafetyRules
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateClusterRequest = &sUpdateClusterRequest
-var UpdateClusterRequest_ClusterArn = &sUpdateClusterRequest_ClusterArn
-var UpdateClusterRequest_NetworkType = &sUpdateClusterRequest_NetworkType
-
-var UpdateClusterResponse = &sUpdateClusterResponse
-var UpdateClusterResponse_Cluster = &sUpdateClusterResponse_Cluster
-
-var UpdateControlPanelRequest = &sUpdateControlPanelRequest
-var UpdateControlPanelRequest_ControlPanelArn = &sUpdateControlPanelRequest_ControlPanelArn
-var UpdateControlPanelRequest_ControlPanelName = &sUpdateControlPanelRequest_ControlPanelName
-
-var UpdateControlPanelResponse = &sUpdateControlPanelResponse
-var UpdateControlPanelResponse_ControlPanel = &sUpdateControlPanelResponse_ControlPanel
-
-var UpdateRoutingControlRequest = &sUpdateRoutingControlRequest
-var UpdateRoutingControlRequest_RoutingControlArn = &sUpdateRoutingControlRequest_RoutingControlArn
-var UpdateRoutingControlRequest_RoutingControlName = &sUpdateRoutingControlRequest_RoutingControlName
-
-var UpdateRoutingControlResponse = &sUpdateRoutingControlResponse
-var UpdateRoutingControlResponse_RoutingControl = &sUpdateRoutingControlResponse_RoutingControl
-
-var UpdateSafetyRuleRequest = &sUpdateSafetyRuleRequest
-var UpdateSafetyRuleRequest_AssertionRuleUpdate = &sUpdateSafetyRuleRequest_AssertionRuleUpdate
-var UpdateSafetyRuleRequest_GatingRuleUpdate = &sUpdateSafetyRuleRequest_GatingRuleUpdate
-
-var UpdateSafetyRuleResponse = &sUpdateSafetyRuleResponse
-var UpdateSafetyRuleResponse_AssertionRule = &sUpdateSafetyRuleResponse_AssertionRule
-var UpdateSafetyRuleResponse_GatingRule = &sUpdateSafetyRuleResponse_GatingRule
-
-var Route53RecoveryControlConfig = &smithy.ServiceSchema{Schema: &s_Route53RecoveryControlConfig, Version: "2020-11-02"}
+var sy86I = s(&iy86I, nil, &t1, kO, &ey86I)
+var sVAqG = s(&iVAqG, nil, &t2, kO, &eVAqG)
+var srxNl = s(&irxNl, nil, &t3, kO, &erxNl)
+var swV16 = s(&iwV16, nil, &t4, kO, &ewV16)
+var si9AT = s(&ii9AT, nil, &t5, kO, &ei9AT)
+var s5uxX = s(&i5uxX, nil, &t6, kO, &e5uxX)
+var s2OUG = s(&i2OUG, nil, &t7, kO, &e2OUG)
+var sqJUO = s(&iqJUO, nil, &t8, kO, &eqJUO)
+var stCXn = s(&itCXn, nil, &t9, kO, &etCXn)
+var sRoP2 = s(&iRoP2, nil, &t10, kO, &eRoP2)
+var sX6IJ = s(&iX6IJ, nil, &t11, kO, &eX6IJ)
+var sJCEp = s(&iJCEp, nil, &t12, kO, &eJCEp)
+var sbnaL = s(&ibnaL, nil, &t13, kO, &ebnaL)
+var sG1pi = s(&iG1pi, nil, &t14, kO, &eG1pi)
+var sJ7zQ = s(&iJ7zQ, nil, &t15, kO, &eJ7zQ)
+var sT0cl = s(&iT0cl, nil, &t16, kO, &eT0cl)
+var sUNnT = s(&iUNnT, nil, &t17, kO, &eUNnT)
+var sF8De = s(&iF8De, nil, &t18, kO, &eF8De)
+var sM9Sf = s(&iM9Sf, nil, &t19, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t20, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t21, kO, &edZFM)
+var sBCUA = s(&iBCUA, nil, &t22, kO, &eBCUA)
+var sqF7F = s(&iqF7F, nil, &t23, kO, &eqF7F)
+var sbk1l = s(&ibk1l, nil, &t24, kO, &ebk1l)
+var slwmi = s(&ilwmi, nil, &t25, kO, &elwmi)
+var scFwg = s(&icFwg, nil, nil, kV, &ecFwg)
+var szBjx = s(&izBjx, nil, nil, kz, &ezBjx)
+var sJ8LX = s(&iJ8LX, nil, nil, ki, &eJ8LX)
+var sBfkx = s(&iBfkx, &mBfkx, nil, kL, &eBfkx)
+var s9UHn = f("member", &ioC68, nil, nil, ks, &e9UHn)
+var saYJI = s(&iaYJI, &maYJI, nil, kL, &eaYJI)
+var sdr3j = f("member", &ireNT, nil, nil, ks, &edr3j)
+var sNTK9 = s(&iNTK9, &mNTK9, nil, kL, &eNTK9)
+var s8LFN = f("member", &ik2fo, nil, nil, ks, &e8LFN)
+var sIkC9 = s(&iIkC9, &mIkC9, nil, kL, &eIkC9)
+var syG1L = f("member", &iHpqn, &mHpqn, nil, kT, &eyG1L)
+var shV2n = s(&ihV2n, &mhV2n, nil, kL, &ehV2n)
+var sRSKn = f("member", &iPkrr, &mPkrr, nil, kT, &eRSKn)
+var srsvR = s(&irsvR, &mrsvR, nil, kL, &ersvR)
+var s1mB6 = f("member", &i0c7S, &m0c7S, nil, kT, &e1mB6)
+var snJiA = s(&inJiA, &mnJiA, nil, kL, &enJiA)
+var s2u3W = f("member", &inG5K, &mnG5K, nil, kT, &e2u3W)
+var sMdJS = s(&iMdJS, &mMdJS, nil, kL, &eMdJS)
+var sdXkO = f("member", &iBU3s, &mBU3s, nil, kT, &edXkO)
+var s9ZbR = s(&i9ZbR, &m9ZbR, nil, kM, &e9ZbR)
+var saCcj = f("key", &ioC68, nil, nil, ks, &eaCcj)
+var s0hZy = f("value", &iLnA5, nil, nil, ks, &e0hZy)
+var siq69 = s(&iiq69, nil, nil, ks, &eiq69)
+var soC68 = s(&ioC68, nil, nil, ks, &eoC68)
+var sreNT = s(&ireNT, nil, nil, ks, &ereNT)
+var sLnA5 = s(&iLnA5, nil, nil, ks, &eLnA5)
+var sTyET = s(&iTyET, nil, nil, ks, &eTyET)
+var spc3Q = s(&ipc3Q, nil, nil, ks, &epc3Q)
+var sk2fo = s(&ik2fo, nil, nil, ks, &ek2fo)
+var sRTiB = s(&iRTiB, nil, nil, ks, &eRTiB)
+var sBaWy = s(&iBaWy, nil, nil, ks, &eBaWy)
+var sLUwK = s(&iLUwK, nil, nil, ks, &eLUwK)
+var srhKV = s(&irhKV, &mrhKV, &t26, kT, &erhKV)
+var sxSnA = f("Message", &ioC68, nil, &t27, ks, &exSnA)
+var szY1J = s(&izY1J, &mzY1J, nil, kT, &ezY1J)
+var sarE0 = f("AssertedControls", &iNTK9, &mNTK9, nil, kL, &earE0)
+var sVQnb = f("ControlPanelArn", &ik2fo, nil, nil, ks, &eVQnb)
+var sYhtv = f("Name", &iBaWy, nil, nil, ks, &eYhtv)
+var sBKQx = f("RuleConfig", &iJ9lv, &mJ9lv, nil, kT, &eBKQx)
+var swXKv = f("SafetyRuleArn", &ik2fo, nil, nil, ks, &ewXKv)
+var s8Rui = f("Status", &ic8Ol, &mc8Ol, nil, ke, &e8Rui)
+var sokvu = f("WaitPeriodMs", &iJ8LX, nil, nil, ki, &eokvu)
+var ssZK9 = f("Owner", &iTyET, nil, nil, ks, &esZK9)
+var sPyav = s(&iPyav, &mPyav, nil, kT, &ePyav)
+var s57wl = f("Name", &iBaWy, nil, nil, ks, &e57wl)
+var sEsHJ = f("SafetyRuleArn", &ik2fo, nil, nil, ks, &eEsHJ)
+var sNpAp = f("WaitPeriodMs", &iJ8LX, nil, nil, ki, &eNpAp)
+var sHpqn = s(&iHpqn, &mHpqn, nil, kT, &eHpqn)
+var srOyO = f("ClusterArn", &ik2fo, nil, nil, ks, &erOyO)
+var sFPS1 = f("ClusterEndpoints", &ihV2n, &mhV2n, nil, kL, &eFPS1)
+var s4jVq = f("Name", &iBaWy, nil, nil, ks, &e4jVq)
+var sXMEE = f("Status", &ic8Ol, &mc8Ol, nil, ke, &eXMEE)
+var siwKS = f("Owner", &iTyET, nil, nil, ks, &eiwKS)
+var suBEj = f("NetworkType", &iK960, &mK960, nil, ke, &euBEj)
+var sPkrr = s(&iPkrr, &mPkrr, nil, kT, &ePkrr)
+var sA3jG = f("Endpoint", &ipc3Q, nil, nil, ks, &eA3jG)
+var sMj9j = f("Region", &iRTiB, nil, nil, ks, &eMj9j)
+var srXRE = s(&irXRE, &mrXRE, &t28, kT, &erXRE)
+var sNc7w = f("Message", &ioC68, nil, &t27, ks, &eNc7w)
+var s0c7S = s(&i0c7S, &m0c7S, nil, kT, &e0c7S)
+var s4o7M = f("ClusterArn", &ik2fo, nil, nil, ks, &e4o7M)
+var szn86 = f("ControlPanelArn", &ik2fo, nil, nil, ks, &ezn86)
+var s2IUJ = f("DefaultControlPanel", &izBjx, nil, nil, kz, &e2IUJ)
+var sBuVF = f("Name", &iBaWy, nil, nil, ks, &eBuVF)
+var sxiFQ = f("RoutingControlCount", &iJ8LX, nil, nil, ki, &exiFQ)
+var s7tlA = f("Status", &ic8Ol, &mc8Ol, nil, ke, &e7tlA)
+var sKDil = f("Owner", &iTyET, nil, nil, ks, &eKDil)
+var s4Oku = s(&i4Oku, &m4Oku, nil, kT, &e4Oku)
+var sqWDa = f("ControlPanelArn", &ik2fo, nil, nil, ks, &eqWDa)
+var sJ4KF = f("GatingControls", &iNTK9, &mNTK9, nil, kL, &eJ4KF)
+var sMjYu = f("Name", &iBaWy, nil, nil, ks, &eMjYu)
+var sdoE7 = f("RuleConfig", &iJ9lv, &mJ9lv, nil, kT, &edoE7)
+var sfAbO = f("SafetyRuleArn", &ik2fo, nil, nil, ks, &efAbO)
+var sT4Rr = f("Status", &ic8Ol, &mc8Ol, nil, ke, &eT4Rr)
+var ssSht = f("TargetControls", &iNTK9, &mNTK9, nil, kL, &esSht)
+var s5lLn = f("WaitPeriodMs", &iJ8LX, nil, nil, ki, &e5lLn)
+var sHP50 = f("Owner", &iTyET, nil, nil, ks, &eHP50)
+var scGwI = s(&icGwI, &mcGwI, nil, kT, &ecGwI)
+var sNG0o = f("Name", &iBaWy, nil, nil, ks, &eNG0o)
+var sW21C = f("SafetyRuleArn", &ik2fo, nil, nil, ks, &eW21C)
+var sucf6 = f("WaitPeriodMs", &iJ8LX, nil, nil, ki, &eucf6)
+var sw1MU = s(&iw1MU, &mw1MU, &t29, kT, &ew1MU)
+var svx6u = f("Message", &ioC68, nil, &t27, ks, &evx6u)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sK960 = s(&iK960, &mK960, nil, ke, &eK960)
+var sZAI1 = f("IPV4", &pUnit, nil, nil, kT, &eZAI1)
+var sSSKW = f("DUALSTACK", &pUnit, nil, nil, kT, &eSSKW)
+var sLXl2 = s(&iLXl2, &mLXl2, nil, kT, &eLXl2)
+var ssTTy = f("AssertedControls", &iNTK9, &mNTK9, nil, kL, &esTTy)
+var sVZUD = f("ControlPanelArn", &ik2fo, nil, nil, ks, &eVZUD)
+var shcsW = f("Name", &iBaWy, nil, nil, ks, &ehcsW)
+var scJgM = f("RuleConfig", &iJ9lv, &mJ9lv, nil, kT, &ecJgM)
+var sBEvi = f("WaitPeriodMs", &iJ8LX, nil, nil, ki, &eBEvi)
+var sy7ZY = s(&iy7ZY, &my7ZY, nil, kT, &ey7ZY)
+var sDpGa = f("ControlPanelArn", &ik2fo, nil, nil, ks, &eDpGa)
+var sKOP2 = f("GatingControls", &iNTK9, &mNTK9, nil, kL, &eKOP2)
+var sy8GR = f("Name", &iBaWy, nil, nil, ks, &ey8GR)
+var srd7g = f("RuleConfig", &iJ9lv, &mJ9lv, nil, kT, &erd7g)
+var sSSUe = f("TargetControls", &iNTK9, &mNTK9, nil, kL, &eSSUe)
+var s2RTG = f("WaitPeriodMs", &iJ8LX, nil, nil, ki, &e2RTG)
+var svunP = s(&ivunP, &mvunP, &t30, kT, &evunP)
+var sYgrR = f("Message", &ioC68, nil, &t27, ks, &eYgrR)
+var snG5K = s(&inG5K, &mnG5K, nil, kT, &enG5K)
+var sa4G1 = f("ControlPanelArn", &ik2fo, nil, nil, ks, &ea4G1)
+var sW2GO = f("Name", &iBaWy, nil, nil, ks, &eW2GO)
+var sWbhs = f("RoutingControlArn", &ik2fo, nil, nil, ks, &eWbhs)
+var sGWxj = f("Status", &ic8Ol, &mc8Ol, nil, ke, &eGWxj)
+var sacWr = f("Owner", &iTyET, nil, nil, ks, &eacWr)
+var sBU3s = s(&iBU3s, &mBU3s, nil, kT, &eBU3s)
+var s0lXq = f("ASSERTION", &izY1J, &mzY1J, nil, kT, &e0lXq)
+var sJoCy = f("GATING", &i4Oku, &m4Oku, nil, kT, &eJoCy)
+var sJ9lv = s(&iJ9lv, &mJ9lv, nil, kT, &eJ9lv)
+var sOuFc = f("Inverted", &izBjx, nil, nil, kz, &eOuFc)
+var sWRj6 = f("Threshold", &iJ8LX, nil, nil, ki, &eWRj6)
+var sSiPY = f("Type", &iHlDO, &mHlDO, nil, ke, &eSiPY)
+var sHlDO = s(&iHlDO, &mHlDO, nil, ke, &eHlDO)
+var sLNik = f("ATLEAST", &pUnit, nil, nil, kT, &eLNik)
+var stnEO = f("AND", &pUnit, nil, nil, kT, &etnEO)
+var sh06x = f("OR", &pUnit, nil, nil, kT, &eh06x)
+var s0a0b = s(&i0a0b, &m0a0b, &t31, kT, &e0a0b)
+var sCqnO = f("Message", &ioC68, nil, &t27, ks, &eCqnO)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sIajc = f("PENDING", &pUnit, nil, nil, kT, &eIajc)
+var sTgjU = f("DEPLOYED", &pUnit, nil, nil, kT, &eTgjU)
+var sXkuK = f("PENDING_DELETION", &pUnit, nil, nil, kT, &eXkuK)
+var sOkKV = s(&iOkKV, &mOkKV, &t32, kT, &eOkKV)
+var smGb8 = f("Message", &ioC68, nil, &t27, ks, &emGb8)
+var sOfYK = s(&iOfYK, &mOfYK, &t33, kT, &eOfYK)
+var sd9Ix = f("Message", &ioC68, nil, &t27, ks, &ed9Ix)
+var sHT4F = s(&iHT4F, &mHT4F, nil, kT, &eHT4F)
+var s69Yn = f("ClientToken", &iBaWy, nil, nil, ks, &e69Yn)
+var sY3bF = f("ClusterName", &iBaWy, nil, nil, ks, &eY3bF)
+var sLyKr = f("Tags", &i9ZbR, &m9ZbR, nil, kM, &eLyKr)
+var sswlK = f("NetworkType", &iK960, &mK960, nil, ke, &eswlK)
+var sMhX0 = s(&iMhX0, &mMhX0, nil, kT, &eMhX0)
+var su8Tx = f("Cluster", &iHpqn, &mHpqn, nil, kT, &eu8Tx)
+var s7H6b = s(&i7H6b, &m7H6b, nil, kT, &e7H6b)
+var s2dcI = f("ClientToken", &iBaWy, nil, nil, ks, &e2dcI)
+var slx8t = f("ClusterArn", &ik2fo, nil, nil, ks, &elx8t)
+var sqNgN = f("ControlPanelName", &iBaWy, nil, nil, ks, &eqNgN)
+var s9fvz = f("Tags", &i9ZbR, &m9ZbR, nil, kM, &e9fvz)
+var sTB1h = s(&iTB1h, &mTB1h, nil, kT, &eTB1h)
+var skbT9 = f("ControlPanel", &i0c7S, &m0c7S, nil, kT, &ekbT9)
+var sQGQs = s(&iQGQs, &mQGQs, nil, kT, &eQGQs)
+var sbqMM = f("ClientToken", &iBaWy, nil, nil, ks, &ebqMM)
+var sTwo8 = f("ClusterArn", &ik2fo, nil, nil, ks, &eTwo8)
+var sykMa = f("ControlPanelArn", &ik2fo, nil, nil, ks, &eykMa)
+var s5kxn = f("RoutingControlName", &iBaWy, nil, nil, ks, &e5kxn)
+var syw4D = s(&iyw4D, &myw4D, nil, kT, &eyw4D)
+var sc3x0 = f("RoutingControl", &inG5K, &mnG5K, nil, kT, &ec3x0)
+var sxFI4 = s(&ixFI4, &mxFI4, nil, kT, &exFI4)
+var swkTL = f("AssertionRule", &iLXl2, &mLXl2, nil, kT, &ewkTL)
+var sUEpK = f("ClientToken", &iBaWy, nil, nil, ks, &eUEpK)
+var sm783 = f("GatingRule", &iy7ZY, &my7ZY, nil, kT, &em783)
+var s4rHY = f("Tags", &i9ZbR, &m9ZbR, nil, kM, &e4rHY)
+var slplu = s(&ilplu, &mlplu, nil, kT, &elplu)
+var slUxv = f("AssertionRule", &izY1J, &mzY1J, nil, kT, &elUxv)
+var sBDhQ = f("GatingRule", &i4Oku, &m4Oku, nil, kT, &eBDhQ)
+var sDwKL = s(&iDwKL, &mDwKL, nil, kT, &eDwKL)
+var s9AJc = f("ClusterArn", &ioC68, nil, &t34, ks, &e9AJc)
+var s7C1S = s(&i7C1S, nil, nil, kT, &e7C1S)
+var slNQ8 = s(&ilNQ8, &mlNQ8, nil, kT, &elNQ8)
+var sQq4G = f("ControlPanelArn", &ioC68, nil, &t34, ks, &eQq4G)
+var spWUQ = s(&ipWUQ, nil, nil, kT, &epWUQ)
+var sd3Nh = s(&id3Nh, &md3Nh, nil, kT, &ed3Nh)
+var s3Uap = f("RoutingControlArn", &ioC68, nil, &t34, ks, &e3Uap)
+var sC3zJ = s(&iC3zJ, nil, nil, kT, &eC3zJ)
+var s8X5m = s(&i8X5m, &m8X5m, nil, kT, &e8X5m)
+var sXubV = f("SafetyRuleArn", &ioC68, nil, &t34, ks, &eXubV)
+var srSIU = s(&irSIU, nil, nil, kT, &erSIU)
+var sFTYm = s(&iFTYm, &mFTYm, nil, kT, &eFTYm)
+var sm566 = f("ClusterArn", &ioC68, nil, &t34, ks, &em566)
+var sDh07 = s(&iDh07, &mDh07, nil, kT, &eDh07)
+var sfeWi = f("Cluster", &iHpqn, &mHpqn, nil, kT, &efeWi)
+var sdOGz = s(&idOGz, &mdOGz, nil, kT, &edOGz)
+var swwPr = f("ControlPanelArn", &ioC68, nil, &t34, ks, &ewwPr)
+var s8Wsk = s(&i8Wsk, &m8Wsk, nil, kT, &e8Wsk)
+var s49Na = f("ControlPanel", &i0c7S, &m0c7S, nil, kT, &e49Na)
+var sQj5G = s(&iQj5G, &mQj5G, nil, kT, &eQj5G)
+var s5nXx = f("RoutingControlArn", &ioC68, nil, &t34, ks, &e5nXx)
+var s1hm4 = s(&i1hm4, &m1hm4, nil, kT, &e1hm4)
+var sQvxD = f("RoutingControl", &inG5K, &mnG5K, nil, kT, &eQvxD)
+var s2nZ9 = s(&i2nZ9, &m2nZ9, nil, kT, &e2nZ9)
+var seYXz = f("SafetyRuleArn", &ioC68, nil, &t34, ks, &eeYXz)
+var sEX0i = s(&iEX0i, &mEX0i, nil, kT, &eEX0i)
+var sFjRg = f("AssertionRule", &izY1J, &mzY1J, nil, kT, &eFjRg)
+var sX4zb = f("GatingRule", &i4Oku, &m4Oku, nil, kT, &eX4zb)
+var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
+var sscNp = f("ResourceArn", &ioC68, nil, &t34, ks, &escNp)
+var sPhhM = s(&iPhhM, &mPhhM, nil, kT, &ePhhM)
+var stb1S = f("Policy", &iiq69, nil, nil, ks, &etb1S)
+var sqLYk = s(&iqLYk, &mqLYk, nil, kT, &eqLYk)
+var sTfYw = f("MaxResults", &iXYwW, nil, &t35, ki, &eTfYw)
+var ss8As = f("NextToken", &ioC68, nil, &t36, ks, &es8As)
+var sVGcs = f("RoutingControlArn", &ioC68, nil, &t34, ks, &eVGcs)
+var sxonp = s(&ixonp, &mxonp, nil, kT, &exonp)
+var sXUBa = f("HealthCheckIds", &iaYJI, &maYJI, nil, kL, &eXUBa)
+var s1v0A = f("NextToken", &iLUwK, nil, nil, ks, &e1v0A)
+var sErBI = s(&iErBI, &mErBI, nil, kT, &eErBI)
+var sz59q = f("MaxResults", &iXYwW, nil, &t35, ki, &ez59q)
+var sBrfw = f("NextToken", &ioC68, nil, &t36, ks, &eBrfw)
+var sjb7S = s(&ijb7S, &mjb7S, nil, kT, &ejb7S)
+var sNiYy = f("Clusters", &iIkC9, &mIkC9, nil, kL, &eNiYy)
+var syE7M = f("NextToken", &iLUwK, nil, nil, ks, &eyE7M)
+var sNhvW = s(&iNhvW, &mNhvW, nil, kT, &eNhvW)
+var sGSvY = f("ClusterArn", &ioC68, nil, &t37, ks, &eGSvY)
+var sSFQn = f("MaxResults", &iXYwW, nil, &t35, ki, &eSFQn)
+var sann9 = f("NextToken", &ioC68, nil, &t36, ks, &eann9)
+var s0FFA = s(&i0FFA, &m0FFA, nil, kT, &e0FFA)
+var s5Puk = f("ControlPanels", &irsvR, &mrsvR, nil, kL, &e5Puk)
+var s1Nyv = f("NextToken", &iLUwK, nil, nil, ks, &e1Nyv)
+var svoDK = s(&ivoDK, &mvoDK, nil, kT, &evoDK)
+var s6FXH = f("ControlPanelArn", &ioC68, nil, &t34, ks, &e6FXH)
+var sDexp = f("MaxResults", &iXYwW, nil, &t35, ki, &eDexp)
+var sM5fq = f("NextToken", &ioC68, nil, &t36, ks, &eM5fq)
+var ssgcT = s(&isgcT, &msgcT, nil, kT, &esgcT)
+var sjaD2 = f("NextToken", &iLUwK, nil, nil, ks, &ejaD2)
+var s2WNV = f("RoutingControls", &inJiA, &mnJiA, nil, kL, &e2WNV)
+var sefWt = s(&iefWt, &mefWt, nil, kT, &eefWt)
+var sJRgX = f("ControlPanelArn", &ioC68, nil, &t34, ks, &eJRgX)
+var sHdKB = f("MaxResults", &iXYwW, nil, &t35, ki, &eHdKB)
+var sbn79 = f("NextToken", &ioC68, nil, &t36, ks, &ebn79)
+var s0pNG = s(&i0pNG, &m0pNG, nil, kT, &e0pNG)
+var sjrF9 = f("NextToken", &iLUwK, nil, nil, ks, &ejrF9)
+var s0qKG = f("SafetyRules", &iMdJS, &mMdJS, nil, kL, &e0qKG)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ioC68, nil, &t34, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i9ZbR, &m9ZbR, nil, kM, &eXaSM)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ioC68, nil, &t34, ks, &eRXzc)
+var seLaW = f("Tags", &i9ZbR, &m9ZbR, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ioC68, nil, &t34, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iBfkx, &mBfkx, &t38, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var spK94 = s(&ipK94, &mpK94, nil, kT, &epK94)
+var spXeD = f("ClusterArn", &ik2fo, nil, nil, ks, &epXeD)
+var skII2 = f("NetworkType", &iK960, &mK960, nil, ke, &ekII2)
+var s9i2C = s(&i9i2C, &m9i2C, nil, kT, &e9i2C)
+var si2Uz = f("Cluster", &iHpqn, &mHpqn, nil, kT, &ei2Uz)
+var stTi2 = s(&itTi2, &mtTi2, nil, kT, &etTi2)
+var sUZJz = f("ControlPanelArn", &ik2fo, nil, nil, ks, &eUZJz)
+var sgEpp = f("ControlPanelName", &iBaWy, nil, nil, ks, &egEpp)
+var sEDba = s(&iEDba, &mEDba, nil, kT, &eEDba)
+var sbtlG = f("ControlPanel", &i0c7S, &m0c7S, nil, kT, &ebtlG)
+var sKwiv = s(&iKwiv, &mKwiv, nil, kT, &eKwiv)
+var sliEO = f("RoutingControlArn", &ik2fo, nil, nil, ks, &eliEO)
+var s7APP = f("RoutingControlName", &iBaWy, nil, nil, ks, &e7APP)
+var s7TC5 = s(&i7TC5, &m7TC5, nil, kT, &e7TC5)
+var sIdjK = f("RoutingControl", &inG5K, &mnG5K, nil, kT, &eIdjK)
+var scTOe = s(&icTOe, &mcTOe, nil, kT, &ecTOe)
+var sUCvE = f("AssertionRuleUpdate", &iPyav, &mPyav, nil, kT, &eUCvE)
+var sp0YX = f("GatingRuleUpdate", &icGwI, &mcGwI, nil, kT, &ep0YX)
+var sLl6a = s(&iLl6a, &mLl6a, nil, kT, &eLl6a)
+var spWNR = f("AssertionRule", &izY1J, &mzY1J, nil, kT, &epWNR)
+var sXeYf = f("GatingRule", &i4Oku, &m4Oku, nil, kT, &eXeYf)
+
+var CreateCluster = &sy86I
+
+var CreateControlPanel = &sVAqG
+
+var CreateRoutingControl = &srxNl
+
+var CreateSafetyRule = &swV16
+
+var DeleteCluster = &si9AT
+
+var DeleteControlPanel = &s5uxX
+
+var DeleteRoutingControl = &s2OUG
+
+var DeleteSafetyRule = &sqJUO
+
+var DescribeCluster = &stCXn
+
+var DescribeControlPanel = &sRoP2
+
+var DescribeRoutingControl = &sX6IJ
+
+var DescribeSafetyRule = &sJCEp
+
+var GetResourcePolicy = &sbnaL
+
+var ListAssociatedRoute53HealthChecks = &sG1pi
+
+var ListClusters = &sJ7zQ
+
+var ListControlPanels = &sT0cl
+
+var ListRoutingControls = &sUNnT
+
+var ListSafetyRules = &sF8De
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateCluster = &sBCUA
+
+var UpdateControlPanel = &sqF7F
+
+var UpdateRoutingControl = &sbk1l
+
+var UpdateSafetyRule = &slwmi
+
+var _Route53RecoveryControlConfig = &scFwg
+
+var ___boolean = &szBjx
+
+var ___integer = &sJ8LX
+
+var ___listOf__string = &sBfkx
+var ___listOf__string_member = &s9UHn
+
+var ___listOf__stringMax36PatternS = &saYJI
+var ___listOf__stringMax36PatternS_member = &sdr3j
+
+var ___listOf__stringMin1Max256PatternAZaZ09 = &sNTK9
+var ___listOf__stringMin1Max256PatternAZaZ09_member = &s8LFN
+
+var ___listOfCluster = &sIkC9
+var ___listOfCluster_member = &syG1L
+
+var ___listOfClusterEndpoint = &shV2n
+var ___listOfClusterEndpoint_member = &sRSKn
+
+var ___listOfControlPanel = &srsvR
+var ___listOfControlPanel_member = &s1mB6
+
+var ___listOfRoutingControl = &snJiA
+var ___listOfRoutingControl_member = &s2u3W
+
+var ___listOfRule = &sMdJS
+var ___listOfRule_member = &sdXkO
+
+var ___mapOf__stringMin0Max256PatternS = &s9ZbR
+var ___mapOf__stringMin0Max256PatternS_key = &saCcj
+var ___mapOf__stringMin0Max256PatternS_value = &s0hZy
+
+var ___policy = &siq69
+
+var ___string = &soC68
+
+var ___stringMax36PatternS = &sreNT
+
+var ___stringMin0Max256PatternS = &sLnA5
+
+var ___stringMin12Max12PatternD12 = &sTyET
+
+var ___stringMin1Max128PatternAZaZ09 = &spc3Q
+
+var ___stringMin1Max256PatternAZaZ09 = &sk2fo
+
+var ___stringMin1Max32PatternS = &sRTiB
+
+var ___stringMin1Max64PatternS = &sBaWy
+
+var ___stringMin1Max8096PatternS = &sLUwK
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AssertionRule = &szY1J
+var AssertionRule_AssertedControls = &sarE0
+var AssertionRule_ControlPanelArn = &sVQnb
+var AssertionRule_Name = &sYhtv
+var AssertionRule_RuleConfig = &sBKQx
+var AssertionRule_SafetyRuleArn = &swXKv
+var AssertionRule_Status = &s8Rui
+var AssertionRule_WaitPeriodMs = &sokvu
+var AssertionRule_Owner = &ssZK9
+
+var AssertionRuleUpdate = &sPyav
+var AssertionRuleUpdate_Name = &s57wl
+var AssertionRuleUpdate_SafetyRuleArn = &sEsHJ
+var AssertionRuleUpdate_WaitPeriodMs = &sNpAp
+
+var Cluster = &sHpqn
+var Cluster_ClusterArn = &srOyO
+var Cluster_ClusterEndpoints = &sFPS1
+var Cluster_Name = &s4jVq
+var Cluster_Status = &sXMEE
+var Cluster_Owner = &siwKS
+var Cluster_NetworkType = &suBEj
+
+var ClusterEndpoint = &sPkrr
+var ClusterEndpoint_Endpoint = &sA3jG
+var ClusterEndpoint_Region = &sMj9j
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ControlPanel = &s0c7S
+var ControlPanel_ClusterArn = &s4o7M
+var ControlPanel_ControlPanelArn = &szn86
+var ControlPanel_DefaultControlPanel = &s2IUJ
+var ControlPanel_Name = &sBuVF
+var ControlPanel_RoutingControlCount = &sxiFQ
+var ControlPanel_Status = &s7tlA
+var ControlPanel_Owner = &sKDil
+
+var GatingRule = &s4Oku
+var GatingRule_ControlPanelArn = &sqWDa
+var GatingRule_GatingControls = &sJ4KF
+var GatingRule_Name = &sMjYu
+var GatingRule_RuleConfig = &sdoE7
+var GatingRule_SafetyRuleArn = &sfAbO
+var GatingRule_Status = &sT4Rr
+var GatingRule_TargetControls = &ssSht
+var GatingRule_WaitPeriodMs = &s5lLn
+var GatingRule_Owner = &sHP50
+
+var GatingRuleUpdate = &scGwI
+var GatingRuleUpdate_Name = &sNG0o
+var GatingRuleUpdate_SafetyRuleArn = &sW21C
+var GatingRuleUpdate_WaitPeriodMs = &sucf6
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _MaxResults = &sXYwW
+
+var NetworkType = &sK960
+var NetworkType_IPV4 = &sZAI1
+var NetworkType_DUALSTACK = &sSSKW
+
+var NewAssertionRule = &sLXl2
+var NewAssertionRule_AssertedControls = &ssTTy
+var NewAssertionRule_ControlPanelArn = &sVZUD
+var NewAssertionRule_Name = &shcsW
+var NewAssertionRule_RuleConfig = &scJgM
+var NewAssertionRule_WaitPeriodMs = &sBEvi
+
+var NewGatingRule = &sy7ZY
+var NewGatingRule_ControlPanelArn = &sDpGa
+var NewGatingRule_GatingControls = &sKOP2
+var NewGatingRule_Name = &sy8GR
+var NewGatingRule_RuleConfig = &srd7g
+var NewGatingRule_TargetControls = &sSSUe
+var NewGatingRule_WaitPeriodMs = &s2RTG
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var RoutingControl = &snG5K
+var RoutingControl_ControlPanelArn = &sa4G1
+var RoutingControl_Name = &sW2GO
+var RoutingControl_RoutingControlArn = &sWbhs
+var RoutingControl_Status = &sGWxj
+var RoutingControl_Owner = &sacWr
+
+var Rule = &sBU3s
+var Rule_ASSERTION = &s0lXq
+var Rule_GATING = &sJoCy
+
+var RuleConfig = &sJ9lv
+var RuleConfig_Inverted = &sOuFc
+var RuleConfig_Threshold = &sWRj6
+var RuleConfig_Type = &sSiPY
+
+var RuleType = &sHlDO
+var RuleType_ATLEAST = &sLNik
+var RuleType_AND = &stnEO
+var RuleType_OR = &sh06x
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var Status = &sc8Ol
+var Status_PENDING = &sIajc
+var Status_DEPLOYED = &sTgjU
+var Status_PENDING_DELETION = &sXkuK
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var CreateClusterRequest = &sHT4F
+var CreateClusterRequest_ClientToken = &s69Yn
+var CreateClusterRequest_ClusterName = &sY3bF
+var CreateClusterRequest_Tags = &sLyKr
+var CreateClusterRequest_NetworkType = &sswlK
+
+var CreateClusterResponse = &sMhX0
+var CreateClusterResponse_Cluster = &su8Tx
+
+var CreateControlPanelRequest = &s7H6b
+var CreateControlPanelRequest_ClientToken = &s2dcI
+var CreateControlPanelRequest_ClusterArn = &slx8t
+var CreateControlPanelRequest_ControlPanelName = &sqNgN
+var CreateControlPanelRequest_Tags = &s9fvz
+
+var CreateControlPanelResponse = &sTB1h
+var CreateControlPanelResponse_ControlPanel = &skbT9
+
+var CreateRoutingControlRequest = &sQGQs
+var CreateRoutingControlRequest_ClientToken = &sbqMM
+var CreateRoutingControlRequest_ClusterArn = &sTwo8
+var CreateRoutingControlRequest_ControlPanelArn = &sykMa
+var CreateRoutingControlRequest_RoutingControlName = &s5kxn
+
+var CreateRoutingControlResponse = &syw4D
+var CreateRoutingControlResponse_RoutingControl = &sc3x0
+
+var CreateSafetyRuleRequest = &sxFI4
+var CreateSafetyRuleRequest_AssertionRule = &swkTL
+var CreateSafetyRuleRequest_ClientToken = &sUEpK
+var CreateSafetyRuleRequest_GatingRule = &sm783
+var CreateSafetyRuleRequest_Tags = &s4rHY
+
+var CreateSafetyRuleResponse = &slplu
+var CreateSafetyRuleResponse_AssertionRule = &slUxv
+var CreateSafetyRuleResponse_GatingRule = &sBDhQ
+
+var DeleteClusterRequest = &sDwKL
+var DeleteClusterRequest_ClusterArn = &s9AJc
+
+var DeleteClusterResponse = &s7C1S
+
+var DeleteControlPanelRequest = &slNQ8
+var DeleteControlPanelRequest_ControlPanelArn = &sQq4G
+
+var DeleteControlPanelResponse = &spWUQ
+
+var DeleteRoutingControlRequest = &sd3Nh
+var DeleteRoutingControlRequest_RoutingControlArn = &s3Uap
+
+var DeleteRoutingControlResponse = &sC3zJ
+
+var DeleteSafetyRuleRequest = &s8X5m
+var DeleteSafetyRuleRequest_SafetyRuleArn = &sXubV
+
+var DeleteSafetyRuleResponse = &srSIU
+
+var DescribeClusterRequest = &sFTYm
+var DescribeClusterRequest_ClusterArn = &sm566
+
+var DescribeClusterResponse = &sDh07
+var DescribeClusterResponse_Cluster = &sfeWi
+
+var DescribeControlPanelRequest = &sdOGz
+var DescribeControlPanelRequest_ControlPanelArn = &swwPr
+
+var DescribeControlPanelResponse = &s8Wsk
+var DescribeControlPanelResponse_ControlPanel = &s49Na
+
+var DescribeRoutingControlRequest = &sQj5G
+var DescribeRoutingControlRequest_RoutingControlArn = &s5nXx
+
+var DescribeRoutingControlResponse = &s1hm4
+var DescribeRoutingControlResponse_RoutingControl = &sQvxD
+
+var DescribeSafetyRuleRequest = &s2nZ9
+var DescribeSafetyRuleRequest_SafetyRuleArn = &seYXz
+
+var DescribeSafetyRuleResponse = &sEX0i
+var DescribeSafetyRuleResponse_AssertionRule = &sFjRg
+var DescribeSafetyRuleResponse_GatingRule = &sX4zb
+
+var GetResourcePolicyRequest = &sibBv
+var GetResourcePolicyRequest_ResourceArn = &sscNp
+
+var GetResourcePolicyResponse = &sPhhM
+var GetResourcePolicyResponse_Policy = &stb1S
+
+var ListAssociatedRoute53HealthChecksRequest = &sqLYk
+var ListAssociatedRoute53HealthChecksRequest_MaxResults = &sTfYw
+var ListAssociatedRoute53HealthChecksRequest_NextToken = &ss8As
+var ListAssociatedRoute53HealthChecksRequest_RoutingControlArn = &sVGcs
+
+var ListAssociatedRoute53HealthChecksResponse = &sxonp
+var ListAssociatedRoute53HealthChecksResponse_HealthCheckIds = &sXUBa
+var ListAssociatedRoute53HealthChecksResponse_NextToken = &s1v0A
+
+var ListClustersRequest = &sErBI
+var ListClustersRequest_MaxResults = &sz59q
+var ListClustersRequest_NextToken = &sBrfw
+
+var ListClustersResponse = &sjb7S
+var ListClustersResponse_Clusters = &sNiYy
+var ListClustersResponse_NextToken = &syE7M
+
+var ListControlPanelsRequest = &sNhvW
+var ListControlPanelsRequest_ClusterArn = &sGSvY
+var ListControlPanelsRequest_MaxResults = &sSFQn
+var ListControlPanelsRequest_NextToken = &sann9
+
+var ListControlPanelsResponse = &s0FFA
+var ListControlPanelsResponse_ControlPanels = &s5Puk
+var ListControlPanelsResponse_NextToken = &s1Nyv
+
+var ListRoutingControlsRequest = &svoDK
+var ListRoutingControlsRequest_ControlPanelArn = &s6FXH
+var ListRoutingControlsRequest_MaxResults = &sDexp
+var ListRoutingControlsRequest_NextToken = &sM5fq
+
+var ListRoutingControlsResponse = &ssgcT
+var ListRoutingControlsResponse_NextToken = &sjaD2
+var ListRoutingControlsResponse_RoutingControls = &s2WNV
+
+var ListSafetyRulesRequest = &sefWt
+var ListSafetyRulesRequest_ControlPanelArn = &sJRgX
+var ListSafetyRulesRequest_MaxResults = &sHdKB
+var ListSafetyRulesRequest_NextToken = &sbn79
+
+var ListSafetyRulesResponse = &s0pNG
+var ListSafetyRulesResponse_NextToken = &sjrF9
+var ListSafetyRulesResponse_SafetyRules = &s0qKG
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateClusterRequest = &spK94
+var UpdateClusterRequest_ClusterArn = &spXeD
+var UpdateClusterRequest_NetworkType = &skII2
+
+var UpdateClusterResponse = &s9i2C
+var UpdateClusterResponse_Cluster = &si2Uz
+
+var UpdateControlPanelRequest = &stTi2
+var UpdateControlPanelRequest_ControlPanelArn = &sUZJz
+var UpdateControlPanelRequest_ControlPanelName = &sgEpp
+
+var UpdateControlPanelResponse = &sEDba
+var UpdateControlPanelResponse_ControlPanel = &sbtlG
+
+var UpdateRoutingControlRequest = &sKwiv
+var UpdateRoutingControlRequest_RoutingControlArn = &sliEO
+var UpdateRoutingControlRequest_RoutingControlName = &s7APP
+
+var UpdateRoutingControlResponse = &s7TC5
+var UpdateRoutingControlResponse_RoutingControl = &sIdjK
+
+var UpdateSafetyRuleRequest = &scTOe
+var UpdateSafetyRuleRequest_AssertionRuleUpdate = &sUCvE
+var UpdateSafetyRuleRequest_GatingRuleUpdate = &sp0YX
+
+var UpdateSafetyRuleResponse = &sLl6a
+var UpdateSafetyRuleResponse_AssertionRule = &spWNR
+var UpdateSafetyRuleResponse_GatingRule = &sXeYf
+
+var Route53RecoveryControlConfig = &smithy.ServiceSchema{Schema: &scFwg, Version: "2020-11-02"}

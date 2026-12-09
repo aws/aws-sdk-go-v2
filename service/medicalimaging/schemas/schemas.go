@@ -7,1809 +7,1551 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCopyImageSet                                                smithy.SchemaExtensions
-	eCreateDatastore                                             smithy.SchemaExtensions
-	eDeleteDatastore                                             smithy.SchemaExtensions
-	eDeleteImageSet                                              smithy.SchemaExtensions
-	eGetDatastore                                                smithy.SchemaExtensions
-	eGetDICOMImportJob                                           smithy.SchemaExtensions
-	eGetImageFrame                                               smithy.SchemaExtensions
-	eGetImageSet                                                 smithy.SchemaExtensions
-	eGetImageSetMetadata                                         smithy.SchemaExtensions
-	eListDatastores                                              smithy.SchemaExtensions
-	eListDICOMImportJobs                                         smithy.SchemaExtensions
-	eListImageSetVersions                                        smithy.SchemaExtensions
-	eListTagsForResource                                         smithy.SchemaExtensions
-	eSearchImageSets                                             smithy.SchemaExtensions
-	eStartDICOMImportJob                                         smithy.SchemaExtensions
-	eTagResource                                                 smithy.SchemaExtensions
-	eUntagResource                                               smithy.SchemaExtensions
-	eUpdateImageSetMetadata                                      smithy.SchemaExtensions
-	e_AHIGatewayService                                          smithy.SchemaExtensions
-	eAccessDeniedException                                       smithy.SchemaExtensions
-	eAccessDeniedException_message                               smithy.SchemaExtensions
-	e_Arn                                                        smithy.SchemaExtensions
-	e_AwsAccountId                                               smithy.SchemaExtensions
-	eBadRequestException                                         smithy.SchemaExtensions
-	eBadRequestException_message                                 smithy.SchemaExtensions
-	e_ClientToken                                                smithy.SchemaExtensions
-	eConflictException                                           smithy.SchemaExtensions
-	eConflictException_message                                   smithy.SchemaExtensions
-	e_CopiableAttributes                                         smithy.SchemaExtensions
-	eCopyDestinationImageSet                                     smithy.SchemaExtensions
-	eCopyDestinationImageSet_imageSetId                          smithy.SchemaExtensions
-	eCopyDestinationImageSet_latestVersionId                     smithy.SchemaExtensions
-	eCopyDestinationImageSetProperties                           smithy.SchemaExtensions
-	eCopyDestinationImageSetProperties_imageSetId                smithy.SchemaExtensions
-	eCopyDestinationImageSetProperties_latestVersionId           smithy.SchemaExtensions
-	eCopyDestinationImageSetProperties_imageSetState             smithy.SchemaExtensions
-	eCopyDestinationImageSetProperties_imageSetWorkflowStatus    smithy.SchemaExtensions
-	eCopyDestinationImageSetProperties_createdAt                 smithy.SchemaExtensions
-	eCopyDestinationImageSetProperties_updatedAt                 smithy.SchemaExtensions
-	eCopyDestinationImageSetProperties_imageSetArn               smithy.SchemaExtensions
-	eCopyImageSetInformation                                     smithy.SchemaExtensions
-	eCopyImageSetInformation_sourceImageSet                      smithy.SchemaExtensions
-	eCopyImageSetInformation_destinationImageSet                 smithy.SchemaExtensions
-	eCopySourceImageSetInformation                               smithy.SchemaExtensions
-	eCopySourceImageSetInformation_latestVersionId               smithy.SchemaExtensions
-	eCopySourceImageSetInformation_DICOMCopies                   smithy.SchemaExtensions
-	eCopySourceImageSetProperties                                smithy.SchemaExtensions
-	eCopySourceImageSetProperties_imageSetId                     smithy.SchemaExtensions
-	eCopySourceImageSetProperties_latestVersionId                smithy.SchemaExtensions
-	eCopySourceImageSetProperties_imageSetState                  smithy.SchemaExtensions
-	eCopySourceImageSetProperties_imageSetWorkflowStatus         smithy.SchemaExtensions
-	eCopySourceImageSetProperties_createdAt                      smithy.SchemaExtensions
-	eCopySourceImageSetProperties_updatedAt                      smithy.SchemaExtensions
-	eCopySourceImageSetProperties_imageSetArn                    smithy.SchemaExtensions
-	e_DatastoreId                                                smithy.SchemaExtensions
-	e_DatastoreName                                              smithy.SchemaExtensions
-	eDatastoreProperties                                         smithy.SchemaExtensions
-	eDatastoreProperties_datastoreId                             smithy.SchemaExtensions
-	eDatastoreProperties_datastoreName                           smithy.SchemaExtensions
-	eDatastoreProperties_datastoreStatus                         smithy.SchemaExtensions
-	eDatastoreProperties_kmsKeyArn                               smithy.SchemaExtensions
-	eDatastoreProperties_lambdaAuthorizerArn                     smithy.SchemaExtensions
-	eDatastoreProperties_losslessStorageFormat                   smithy.SchemaExtensions
-	eDatastoreProperties_datastoreArn                            smithy.SchemaExtensions
-	eDatastoreProperties_createdAt                               smithy.SchemaExtensions
-	eDatastoreProperties_updatedAt                               smithy.SchemaExtensions
-	eDatastoreStatus                                             smithy.SchemaExtensions
-	eDatastoreStatus_CREATING                                    smithy.SchemaExtensions
-	eDatastoreStatus_CREATE_FAILED                               smithy.SchemaExtensions
-	eDatastoreStatus_ACTIVE                                      smithy.SchemaExtensions
-	eDatastoreStatus_DELETING                                    smithy.SchemaExtensions
-	eDatastoreStatus_DELETED                                     smithy.SchemaExtensions
-	e_DatastoreSummaries                                         smithy.SchemaExtensions
-	e_DatastoreSummaries_member                                  smithy.SchemaExtensions
-	eDatastoreSummary                                            smithy.SchemaExtensions
-	eDatastoreSummary_datastoreId                                smithy.SchemaExtensions
-	eDatastoreSummary_datastoreName                              smithy.SchemaExtensions
-	eDatastoreSummary_datastoreStatus                            smithy.SchemaExtensions
-	eDatastoreSummary_datastoreArn                               smithy.SchemaExtensions
-	eDatastoreSummary_createdAt                                  smithy.SchemaExtensions
-	eDatastoreSummary_updatedAt                                  smithy.SchemaExtensions
-	e_Date                                                       smithy.SchemaExtensions
-	e_DICOMAccessionNumber                                       smithy.SchemaExtensions
-	e_DICOMAttribute                                             smithy.SchemaExtensions
-	eDICOMImportJobProperties                                    smithy.SchemaExtensions
-	eDICOMImportJobProperties_jobId                              smithy.SchemaExtensions
-	eDICOMImportJobProperties_jobName                            smithy.SchemaExtensions
-	eDICOMImportJobProperties_jobStatus                          smithy.SchemaExtensions
-	eDICOMImportJobProperties_datastoreId                        smithy.SchemaExtensions
-	eDICOMImportJobProperties_dataAccessRoleArn                  smithy.SchemaExtensions
-	eDICOMImportJobProperties_endedAt                            smithy.SchemaExtensions
-	eDICOMImportJobProperties_submittedAt                        smithy.SchemaExtensions
-	eDICOMImportJobProperties_inputS3Uri                         smithy.SchemaExtensions
-	eDICOMImportJobProperties_outputS3Uri                        smithy.SchemaExtensions
-	eDICOMImportJobProperties_message                            smithy.SchemaExtensions
-	eDICOMImportJobProperties_importConfiguration                smithy.SchemaExtensions
-	e_DICOMImportJobSummaries                                    smithy.SchemaExtensions
-	e_DICOMImportJobSummaries_member                             smithy.SchemaExtensions
-	eDICOMImportJobSummary                                       smithy.SchemaExtensions
-	eDICOMImportJobSummary_jobId                                 smithy.SchemaExtensions
-	eDICOMImportJobSummary_jobName                               smithy.SchemaExtensions
-	eDICOMImportJobSummary_jobStatus                             smithy.SchemaExtensions
-	eDICOMImportJobSummary_datastoreId                           smithy.SchemaExtensions
-	eDICOMImportJobSummary_dataAccessRoleArn                     smithy.SchemaExtensions
-	eDICOMImportJobSummary_endedAt                               smithy.SchemaExtensions
-	eDICOMImportJobSummary_submittedAt                           smithy.SchemaExtensions
-	eDICOMImportJobSummary_message                               smithy.SchemaExtensions
-	eDicomJsonMetadataImportConfiguration                        smithy.SchemaExtensions
-	eDicomJsonMetadataImportConfiguration_dicomMetadataMappings  smithy.SchemaExtensions
-	eDicomMetadataMapping                                        smithy.SchemaExtensions
-	eDicomMetadataMapping_studyInstanceUID                       smithy.SchemaExtensions
-	eDicomMetadataMapping_seriesInstanceUID                      smithy.SchemaExtensions
-	eDicomMetadataMapping_metadataFilePath                       smithy.SchemaExtensions
-	e_DicomMetadataMappings                                      smithy.SchemaExtensions
-	e_DicomMetadataMappings_member                               smithy.SchemaExtensions
-	e_DICOMNumberOfStudyRelatedInstances                         smithy.SchemaExtensions
-	e_DICOMNumberOfStudyRelatedSeries                            smithy.SchemaExtensions
-	e_DICOMPatientBirthDate                                      smithy.SchemaExtensions
-	e_DICOMPatientId                                             smithy.SchemaExtensions
-	e_DICOMPatientName                                           smithy.SchemaExtensions
-	e_DICOMPatientSex                                            smithy.SchemaExtensions
-	e_DICOMSeriesBodyPart                                        smithy.SchemaExtensions
-	e_DICOMSeriesInstanceUID                                     smithy.SchemaExtensions
-	e_DICOMSeriesModality                                        smithy.SchemaExtensions
-	e_DICOMSeriesNumber                                          smithy.SchemaExtensions
-	e_DICOMStudyDate                                             smithy.SchemaExtensions
-	eDICOMStudyDateAndTime                                       smithy.SchemaExtensions
-	eDICOMStudyDateAndTime_DICOMStudyDate                        smithy.SchemaExtensions
-	eDICOMStudyDateAndTime_DICOMStudyTime                        smithy.SchemaExtensions
-	e_DICOMStudyDescription                                      smithy.SchemaExtensions
-	e_DICOMStudyId                                               smithy.SchemaExtensions
-	e_DICOMStudyInstanceUID                                      smithy.SchemaExtensions
-	e_DICOMStudyTime                                             smithy.SchemaExtensions
-	eDICOMTags                                                   smithy.SchemaExtensions
-	eDICOMTags_DICOMPatientId                                    smithy.SchemaExtensions
-	eDICOMTags_DICOMPatientName                                  smithy.SchemaExtensions
-	eDICOMTags_DICOMPatientBirthDate                             smithy.SchemaExtensions
-	eDICOMTags_DICOMPatientSex                                   smithy.SchemaExtensions
-	eDICOMTags_DICOMStudyInstanceUID                             smithy.SchemaExtensions
-	eDICOMTags_DICOMStudyId                                      smithy.SchemaExtensions
-	eDICOMTags_DICOMStudyDescription                             smithy.SchemaExtensions
-	eDICOMTags_DICOMNumberOfStudyRelatedSeries                   smithy.SchemaExtensions
-	eDICOMTags_DICOMNumberOfStudyRelatedInstances                smithy.SchemaExtensions
-	eDICOMTags_DICOMAccessionNumber                              smithy.SchemaExtensions
-	eDICOMTags_DICOMSeriesInstanceUID                            smithy.SchemaExtensions
-	eDICOMTags_DICOMSeriesModality                               smithy.SchemaExtensions
-	eDICOMTags_DICOMSeriesBodyPart                               smithy.SchemaExtensions
-	eDICOMTags_DICOMSeriesNumber                                 smithy.SchemaExtensions
-	eDICOMTags_DICOMStudyDate                                    smithy.SchemaExtensions
-	eDICOMTags_DICOMStudyTime                                    smithy.SchemaExtensions
-	eDICOMUpdates                                                smithy.SchemaExtensions
-	eDICOMUpdates_removableAttributes                            smithy.SchemaExtensions
-	eDICOMUpdates_updatableAttributes                            smithy.SchemaExtensions
-	e_ImageFrameId                                               smithy.SchemaExtensions
-	eImageFrameInformation                                       smithy.SchemaExtensions
-	eImageFrameInformation_imageFrameId                          smithy.SchemaExtensions
-	e_ImageSetExternalVersionId                                  smithy.SchemaExtensions
-	e_ImageSetId                                                 smithy.SchemaExtensions
-	e_ImageSetMetadataBlob                                       smithy.SchemaExtensions
-	eImageSetProperties                                          smithy.SchemaExtensions
-	eImageSetProperties_imageSetId                               smithy.SchemaExtensions
-	eImageSetProperties_versionId                                smithy.SchemaExtensions
-	eImageSetProperties_imageSetState                            smithy.SchemaExtensions
-	eImageSetProperties_ImageSetWorkflowStatus                   smithy.SchemaExtensions
-	eImageSetProperties_createdAt                                smithy.SchemaExtensions
-	eImageSetProperties_updatedAt                                smithy.SchemaExtensions
-	eImageSetProperties_deletedAt                                smithy.SchemaExtensions
-	eImageSetProperties_message                                  smithy.SchemaExtensions
-	eImageSetProperties_overrides                                smithy.SchemaExtensions
-	eImageSetProperties_isPrimary                                smithy.SchemaExtensions
-	e_ImageSetPropertiesList                                     smithy.SchemaExtensions
-	e_ImageSetPropertiesList_member                              smithy.SchemaExtensions
-	e_ImageSetsMetadataSummaries                                 smithy.SchemaExtensions
-	e_ImageSetsMetadataSummaries_member                          smithy.SchemaExtensions
-	eImageSetsMetadataSummary                                    smithy.SchemaExtensions
-	eImageSetsMetadataSummary_imageSetId                         smithy.SchemaExtensions
-	eImageSetsMetadataSummary_version                            smithy.SchemaExtensions
-	eImageSetsMetadataSummary_createdAt                          smithy.SchemaExtensions
-	eImageSetsMetadataSummary_updatedAt                          smithy.SchemaExtensions
-	eImageSetsMetadataSummary_lastAccessedAt                     smithy.SchemaExtensions
-	eImageSetsMetadataSummary_storageTier                        smithy.SchemaExtensions
-	eImageSetsMetadataSummary_DICOMTags                          smithy.SchemaExtensions
-	eImageSetsMetadataSummary_isPrimary                          smithy.SchemaExtensions
-	eImageSetState                                               smithy.SchemaExtensions
-	eImageSetState_ACTIVE                                        smithy.SchemaExtensions
-	eImageSetState_LOCKED                                        smithy.SchemaExtensions
-	eImageSetState_DELETED                                       smithy.SchemaExtensions
-	eImageSetWorkflowStatus                                      smithy.SchemaExtensions
-	eImageSetWorkflowStatus_CREATED                              smithy.SchemaExtensions
-	eImageSetWorkflowStatus_COPIED                               smithy.SchemaExtensions
-	eImageSetWorkflowStatus_COPYING                              smithy.SchemaExtensions
-	eImageSetWorkflowStatus_COPYING_WITH_READ_ONLY_ACCESS        smithy.SchemaExtensions
-	eImageSetWorkflowStatus_COPY_FAILED                          smithy.SchemaExtensions
-	eImageSetWorkflowStatus_UPDATING                             smithy.SchemaExtensions
-	eImageSetWorkflowStatus_UPDATING_FOR_STUDY_CONSISTENCY       smithy.SchemaExtensions
-	eImageSetWorkflowStatus_UPDATED                              smithy.SchemaExtensions
-	eImageSetWorkflowStatus_UPDATE_FAILED                        smithy.SchemaExtensions
-	eImageSetWorkflowStatus_DELETING                             smithy.SchemaExtensions
-	eImageSetWorkflowStatus_DELETED                              smithy.SchemaExtensions
-	eImageSetWorkflowStatus_IMPORTING                            smithy.SchemaExtensions
-	eImageSetWorkflowStatus_IMPORTED                             smithy.SchemaExtensions
-	eImageSetWorkflowStatus_IMPORT_FAILED                        smithy.SchemaExtensions
-	eImportConfiguration                                         smithy.SchemaExtensions
-	eImportConfiguration_dicomJsonMetadataImportConfiguration    smithy.SchemaExtensions
-	eInternalServerException                                     smithy.SchemaExtensions
-	eInternalServerException_message                             smithy.SchemaExtensions
-	e_JobId                                                      smithy.SchemaExtensions
-	e_JobName                                                    smithy.SchemaExtensions
-	eJobStatus                                                   smithy.SchemaExtensions
-	eJobStatus_SUBMITTED                                         smithy.SchemaExtensions
-	eJobStatus_IN_PROGRESS                                       smithy.SchemaExtensions
-	eJobStatus_COMPLETED                                         smithy.SchemaExtensions
-	eJobStatus_FAILED                                            smithy.SchemaExtensions
-	e_KmsKeyArn                                                  smithy.SchemaExtensions
-	e_LambdaArn                                                  smithy.SchemaExtensions
-	eLosslessStorageFormat                                       smithy.SchemaExtensions
-	eLosslessStorageFormat_HTJ2K                                 smithy.SchemaExtensions
-	eLosslessStorageFormat_JPEG_2000_LOSSLESS                    smithy.SchemaExtensions
-	e_Message                                                    smithy.SchemaExtensions
-	eMetadataCopies                                              smithy.SchemaExtensions
-	eMetadataCopies_copiableAttributes                           smithy.SchemaExtensions
-	e_MetadataFilePath                                           smithy.SchemaExtensions
-	eMetadataUpdates                                             smithy.SchemaExtensions
-	eMetadataUpdates_DICOMUpdates                                smithy.SchemaExtensions
-	eMetadataUpdates_revertToVersionId                           smithy.SchemaExtensions
-	e_NextToken                                                  smithy.SchemaExtensions
-	eNotAcceptableException                                      smithy.SchemaExtensions
-	eNotAcceptableException_message                              smithy.SchemaExtensions
-	eOperator                                                    smithy.SchemaExtensions
-	eOperator_EQUAL                                              smithy.SchemaExtensions
-	eOperator_BETWEEN                                            smithy.SchemaExtensions
-	eOverrides                                                   smithy.SchemaExtensions
-	eOverrides_forced                                            smithy.SchemaExtensions
-	e_PayloadBlob                                                smithy.SchemaExtensions
-	eResourceNotFoundException                                   smithy.SchemaExtensions
-	eResourceNotFoundException_message                           smithy.SchemaExtensions
-	e_RoleArn                                                    smithy.SchemaExtensions
-	e_S3Uri                                                      smithy.SchemaExtensions
-	eSearchByAttributeValue                                      smithy.SchemaExtensions
-	eSearchByAttributeValue_DICOMPatientId                       smithy.SchemaExtensions
-	eSearchByAttributeValue_DICOMAccessionNumber                 smithy.SchemaExtensions
-	eSearchByAttributeValue_DICOMStudyId                         smithy.SchemaExtensions
-	eSearchByAttributeValue_DICOMStudyInstanceUID                smithy.SchemaExtensions
-	eSearchByAttributeValue_DICOMSeriesInstanceUID               smithy.SchemaExtensions
-	eSearchByAttributeValue_createdAt                            smithy.SchemaExtensions
-	eSearchByAttributeValue_updatedAt                            smithy.SchemaExtensions
-	eSearchByAttributeValue_DICOMStudyDateAndTime                smithy.SchemaExtensions
-	eSearchByAttributeValue_isPrimary                            smithy.SchemaExtensions
-	e_SearchByAttributeValues                                    smithy.SchemaExtensions
-	e_SearchByAttributeValues_member                             smithy.SchemaExtensions
-	eSearchCriteria                                              smithy.SchemaExtensions
-	eSearchCriteria_filters                                      smithy.SchemaExtensions
-	eSearchCriteria_sort                                         smithy.SchemaExtensions
-	eSearchFilter                                                smithy.SchemaExtensions
-	eSearchFilter_values                                         smithy.SchemaExtensions
-	eSearchFilter_operator                                       smithy.SchemaExtensions
-	e_SearchFilters                                              smithy.SchemaExtensions
-	e_SearchFilters_member                                       smithy.SchemaExtensions
-	eServiceQuotaExceededException                               smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                       smithy.SchemaExtensions
-	eSort                                                        smithy.SchemaExtensions
-	eSort_sortOrder                                              smithy.SchemaExtensions
-	eSort_sortField                                              smithy.SchemaExtensions
-	eSortField                                                   smithy.SchemaExtensions
-	eSortField_updatedAt                                         smithy.SchemaExtensions
-	eSortField_createdAt                                         smithy.SchemaExtensions
-	eSortField_DICOMStudyDateAndTime                             smithy.SchemaExtensions
-	eSortOrder                                                   smithy.SchemaExtensions
-	eSortOrder_ASC                                               smithy.SchemaExtensions
-	eSortOrder_DESC                                              smithy.SchemaExtensions
-	eStorageTier                                                 smithy.SchemaExtensions
-	eStorageTier_FREQUENT_ACCESS                                 smithy.SchemaExtensions
-	eStorageTier_ARCHIVE_INSTANT_ACCESS                          smithy.SchemaExtensions
-	e_TagKey                                                     smithy.SchemaExtensions
-	e_TagKeyList                                                 smithy.SchemaExtensions
-	e_TagKeyList_member                                          smithy.SchemaExtensions
-	e_TagMap                                                     smithy.SchemaExtensions
-	e_TagMap_key                                                 smithy.SchemaExtensions
-	e_TagMap_value                                               smithy.SchemaExtensions
-	e_TagValue                                                   smithy.SchemaExtensions
-	eThrottlingException                                         smithy.SchemaExtensions
-	eThrottlingException_message                                 smithy.SchemaExtensions
-	eValidationException                                         smithy.SchemaExtensions
-	eValidationException_message                                 smithy.SchemaExtensions
-	eCopyImageSetRequest                                         smithy.SchemaExtensions
-	eCopyImageSetRequest_datastoreId                             smithy.SchemaExtensions
-	eCopyImageSetRequest_sourceImageSetId                        smithy.SchemaExtensions
-	eCopyImageSetRequest_copyImageSetInformation                 smithy.SchemaExtensions
-	eCopyImageSetRequest_force                                   smithy.SchemaExtensions
-	eCopyImageSetRequest_promoteToPrimary                        smithy.SchemaExtensions
-	eCopyImageSetResponse                                        smithy.SchemaExtensions
-	eCopyImageSetResponse_datastoreId                            smithy.SchemaExtensions
-	eCopyImageSetResponse_sourceImageSetProperties               smithy.SchemaExtensions
-	eCopyImageSetResponse_destinationImageSetProperties          smithy.SchemaExtensions
-	eCreateDatastoreRequest                                      smithy.SchemaExtensions
-	eCreateDatastoreRequest_datastoreName                        smithy.SchemaExtensions
-	eCreateDatastoreRequest_clientToken                          smithy.SchemaExtensions
-	eCreateDatastoreRequest_tags                                 smithy.SchemaExtensions
-	eCreateDatastoreRequest_kmsKeyArn                            smithy.SchemaExtensions
-	eCreateDatastoreRequest_lambdaAuthorizerArn                  smithy.SchemaExtensions
-	eCreateDatastoreRequest_losslessStorageFormat                smithy.SchemaExtensions
-	eCreateDatastoreResponse                                     smithy.SchemaExtensions
-	eCreateDatastoreResponse_datastoreId                         smithy.SchemaExtensions
-	eCreateDatastoreResponse_datastoreStatus                     smithy.SchemaExtensions
-	eDeleteDatastoreRequest                                      smithy.SchemaExtensions
-	eDeleteDatastoreRequest_datastoreId                          smithy.SchemaExtensions
-	eDeleteDatastoreResponse                                     smithy.SchemaExtensions
-	eDeleteDatastoreResponse_datastoreId                         smithy.SchemaExtensions
-	eDeleteDatastoreResponse_datastoreStatus                     smithy.SchemaExtensions
-	eDeleteImageSetRequest                                       smithy.SchemaExtensions
-	eDeleteImageSetRequest_datastoreId                           smithy.SchemaExtensions
-	eDeleteImageSetRequest_imageSetId                            smithy.SchemaExtensions
-	eDeleteImageSetResponse                                      smithy.SchemaExtensions
-	eDeleteImageSetResponse_datastoreId                          smithy.SchemaExtensions
-	eDeleteImageSetResponse_imageSetId                           smithy.SchemaExtensions
-	eDeleteImageSetResponse_imageSetState                        smithy.SchemaExtensions
-	eDeleteImageSetResponse_imageSetWorkflowStatus               smithy.SchemaExtensions
-	eGetDatastoreRequest                                         smithy.SchemaExtensions
-	eGetDatastoreRequest_datastoreId                             smithy.SchemaExtensions
-	eGetDatastoreResponse                                        smithy.SchemaExtensions
-	eGetDatastoreResponse_datastoreProperties                    smithy.SchemaExtensions
-	eGetDICOMImportJobRequest                                    smithy.SchemaExtensions
-	eGetDICOMImportJobRequest_datastoreId                        smithy.SchemaExtensions
-	eGetDICOMImportJobRequest_jobId                              smithy.SchemaExtensions
-	eGetDICOMImportJobResponse                                   smithy.SchemaExtensions
-	eGetDICOMImportJobResponse_jobProperties                     smithy.SchemaExtensions
-	eGetImageFrameRequest                                        smithy.SchemaExtensions
-	eGetImageFrameRequest_datastoreId                            smithy.SchemaExtensions
-	eGetImageFrameRequest_imageSetId                             smithy.SchemaExtensions
-	eGetImageFrameRequest_imageFrameInformation                  smithy.SchemaExtensions
-	eGetImageFrameResponse                                       smithy.SchemaExtensions
-	eGetImageFrameResponse_imageFrameBlob                        smithy.SchemaExtensions
-	eGetImageFrameResponse_contentType                           smithy.SchemaExtensions
-	eGetImageSetRequest                                          smithy.SchemaExtensions
-	eGetImageSetRequest_datastoreId                              smithy.SchemaExtensions
-	eGetImageSetRequest_imageSetId                               smithy.SchemaExtensions
-	eGetImageSetRequest_versionId                                smithy.SchemaExtensions
-	eGetImageSetMetadataRequest                                  smithy.SchemaExtensions
-	eGetImageSetMetadataRequest_datastoreId                      smithy.SchemaExtensions
-	eGetImageSetMetadataRequest_imageSetId                       smithy.SchemaExtensions
-	eGetImageSetMetadataRequest_versionId                        smithy.SchemaExtensions
-	eGetImageSetMetadataResponse                                 smithy.SchemaExtensions
-	eGetImageSetMetadataResponse_imageSetMetadataBlob            smithy.SchemaExtensions
-	eGetImageSetMetadataResponse_contentType                     smithy.SchemaExtensions
-	eGetImageSetMetadataResponse_contentEncoding                 smithy.SchemaExtensions
-	eGetImageSetResponse                                         smithy.SchemaExtensions
-	eGetImageSetResponse_datastoreId                             smithy.SchemaExtensions
-	eGetImageSetResponse_imageSetId                              smithy.SchemaExtensions
-	eGetImageSetResponse_versionId                               smithy.SchemaExtensions
-	eGetImageSetResponse_imageSetState                           smithy.SchemaExtensions
-	eGetImageSetResponse_imageSetWorkflowStatus                  smithy.SchemaExtensions
-	eGetImageSetResponse_createdAt                               smithy.SchemaExtensions
-	eGetImageSetResponse_updatedAt                               smithy.SchemaExtensions
-	eGetImageSetResponse_deletedAt                               smithy.SchemaExtensions
-	eGetImageSetResponse_message                                 smithy.SchemaExtensions
-	eGetImageSetResponse_imageSetArn                             smithy.SchemaExtensions
-	eGetImageSetResponse_overrides                               smithy.SchemaExtensions
-	eGetImageSetResponse_isPrimary                               smithy.SchemaExtensions
-	eGetImageSetResponse_lastAccessedAt                          smithy.SchemaExtensions
-	eGetImageSetResponse_storageTier                             smithy.SchemaExtensions
-	eListDatastoresRequest                                       smithy.SchemaExtensions
-	eListDatastoresRequest_datastoreStatus                       smithy.SchemaExtensions
-	eListDatastoresRequest_nextToken                             smithy.SchemaExtensions
-	eListDatastoresRequest_maxResults                            smithy.SchemaExtensions
-	eListDatastoresResponse                                      smithy.SchemaExtensions
-	eListDatastoresResponse_datastoreSummaries                   smithy.SchemaExtensions
-	eListDatastoresResponse_nextToken                            smithy.SchemaExtensions
-	eListDICOMImportJobsRequest                                  smithy.SchemaExtensions
-	eListDICOMImportJobsRequest_datastoreId                      smithy.SchemaExtensions
-	eListDICOMImportJobsRequest_jobStatus                        smithy.SchemaExtensions
-	eListDICOMImportJobsRequest_nextToken                        smithy.SchemaExtensions
-	eListDICOMImportJobsRequest_maxResults                       smithy.SchemaExtensions
-	eListDICOMImportJobsResponse                                 smithy.SchemaExtensions
-	eListDICOMImportJobsResponse_jobSummaries                    smithy.SchemaExtensions
-	eListDICOMImportJobsResponse_nextToken                       smithy.SchemaExtensions
-	eListImageSetVersionsRequest                                 smithy.SchemaExtensions
-	eListImageSetVersionsRequest_datastoreId                     smithy.SchemaExtensions
-	eListImageSetVersionsRequest_imageSetId                      smithy.SchemaExtensions
-	eListImageSetVersionsRequest_nextToken                       smithy.SchemaExtensions
-	eListImageSetVersionsRequest_maxResults                      smithy.SchemaExtensions
-	eListImageSetVersionsResponse                                smithy.SchemaExtensions
-	eListImageSetVersionsResponse_imageSetPropertiesList         smithy.SchemaExtensions
-	eListImageSetVersionsResponse_nextToken                      smithy.SchemaExtensions
-	eListTagsForResourceRequest                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                      smithy.SchemaExtensions
-	eListTagsForResourceResponse                                 smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                            smithy.SchemaExtensions
-	eSearchImageSetsRequest                                      smithy.SchemaExtensions
-	eSearchImageSetsRequest_datastoreId                          smithy.SchemaExtensions
-	eSearchImageSetsRequest_searchCriteria                       smithy.SchemaExtensions
-	eSearchImageSetsRequest_maxResults                           smithy.SchemaExtensions
-	eSearchImageSetsRequest_nextToken                            smithy.SchemaExtensions
-	eSearchImageSetsResponse                                     smithy.SchemaExtensions
-	eSearchImageSetsResponse_imageSetsMetadataSummaries          smithy.SchemaExtensions
-	eSearchImageSetsResponse_sort                                smithy.SchemaExtensions
-	eSearchImageSetsResponse_nextToken                           smithy.SchemaExtensions
-	eStartDICOMImportJobRequest                                  smithy.SchemaExtensions
-	eStartDICOMImportJobRequest_jobName                          smithy.SchemaExtensions
-	eStartDICOMImportJobRequest_dataAccessRoleArn                smithy.SchemaExtensions
-	eStartDICOMImportJobRequest_clientToken                      smithy.SchemaExtensions
-	eStartDICOMImportJobRequest_datastoreId                      smithy.SchemaExtensions
-	eStartDICOMImportJobRequest_inputS3Uri                       smithy.SchemaExtensions
-	eStartDICOMImportJobRequest_outputS3Uri                      smithy.SchemaExtensions
-	eStartDICOMImportJobRequest_inputOwnerAccountId              smithy.SchemaExtensions
-	eStartDICOMImportJobRequest_importConfiguration              smithy.SchemaExtensions
-	eStartDICOMImportJobResponse                                 smithy.SchemaExtensions
-	eStartDICOMImportJobResponse_datastoreId                     smithy.SchemaExtensions
-	eStartDICOMImportJobResponse_jobId                           smithy.SchemaExtensions
-	eStartDICOMImportJobResponse_jobStatus                       smithy.SchemaExtensions
-	eStartDICOMImportJobResponse_submittedAt                     smithy.SchemaExtensions
-	eTagResourceRequest                                          smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                              smithy.SchemaExtensions
-	eTagResourceRequest_tags                                     smithy.SchemaExtensions
-	eTagResourceResponse                                         smithy.SchemaExtensions
-	eUntagResourceRequest                                        smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                            smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                smithy.SchemaExtensions
-	eUntagResourceResponse                                       smithy.SchemaExtensions
-	eUpdateImageSetMetadataRequest                               smithy.SchemaExtensions
-	eUpdateImageSetMetadataRequest_datastoreId                   smithy.SchemaExtensions
-	eUpdateImageSetMetadataRequest_imageSetId                    smithy.SchemaExtensions
-	eUpdateImageSetMetadataRequest_latestVersionId               smithy.SchemaExtensions
-	eUpdateImageSetMetadataRequest_force                         smithy.SchemaExtensions
-	eUpdateImageSetMetadataRequest_includeStudyImageSets         smithy.SchemaExtensions
-	eUpdateImageSetMetadataRequest_updateImageSetMetadataUpdates smithy.SchemaExtensions
-	eUpdateImageSetMetadataResponse                              smithy.SchemaExtensions
-	eUpdateImageSetMetadataResponse_datastoreId                  smithy.SchemaExtensions
-	eUpdateImageSetMetadataResponse_imageSetId                   smithy.SchemaExtensions
-	eUpdateImageSetMetadataResponse_latestVersionId              smithy.SchemaExtensions
-	eUpdateImageSetMetadataResponse_imageSetState                smithy.SchemaExtensions
-	eUpdateImageSetMetadataResponse_imageSetWorkflowStatus       smithy.SchemaExtensions
-	eUpdateImageSetMetadataResponse_createdAt                    smithy.SchemaExtensions
-	eUpdateImageSetMetadataResponse_updatedAt                    smithy.SchemaExtensions
-	eUpdateImageSetMetadataResponse_message                      smithy.SchemaExtensions
+const ns = "com.amazonaws.medicalimaging"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCopyImageSet                         = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "CopyImageSet"}
-	iCreateDatastore                      = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "CreateDatastore"}
-	iDeleteDatastore                      = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DeleteDatastore"}
-	iDeleteImageSet                       = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DeleteImageSet"}
-	iGetDatastore                         = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetDatastore"}
-	iGetDICOMImportJob                    = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetDICOMImportJob"}
-	iGetImageFrame                        = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetImageFrame"}
-	iGetImageSet                          = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetImageSet"}
-	iGetImageSetMetadata                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetImageSetMetadata"}
-	iListDatastores                       = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ListDatastores"}
-	iListDICOMImportJobs                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ListDICOMImportJobs"}
-	iListImageSetVersions                 = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ListImageSetVersions"}
-	iListTagsForResource                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ListTagsForResource"}
-	iSearchImageSets                      = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "SearchImageSets"}
-	iStartDICOMImportJob                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "StartDICOMImportJob"}
-	iTagResource                          = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "TagResource"}
-	iUntagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "UntagResource"}
-	iUpdateImageSetMetadata               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "UpdateImageSetMetadata"}
-	i_AHIGatewayService                   = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "AHIGatewayService"}
-	iAccessDeniedException                = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "AccessDeniedException"}
-	i_Arn                                 = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "Arn"}
-	i_AwsAccountId                        = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "AwsAccountId"}
-	iBadRequestException                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "BadRequestException"}
-	i_ClientToken                         = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ClientToken"}
-	iConflictException                    = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ConflictException"}
-	i_CopiableAttributes                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "CopiableAttributes"}
-	iCopyDestinationImageSet              = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "CopyDestinationImageSet"}
-	iCopyDestinationImageSetProperties    = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "CopyDestinationImageSetProperties"}
-	iCopyImageSetInformation              = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "CopyImageSetInformation"}
-	iCopySourceImageSetInformation        = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "CopySourceImageSetInformation"}
-	iCopySourceImageSetProperties         = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "CopySourceImageSetProperties"}
-	i_DatastoreId                         = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DatastoreId"}
-	i_DatastoreName                       = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DatastoreName"}
-	iDatastoreProperties                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DatastoreProperties"}
-	iDatastoreStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DatastoreStatus"}
-	i_DatastoreSummaries                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DatastoreSummaries"}
-	iDatastoreSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DatastoreSummary"}
-	i_Date                                = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "Date"}
-	i_DICOMAccessionNumber                = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMAccessionNumber"}
-	i_DICOMAttribute                      = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMAttribute"}
-	iDICOMImportJobProperties             = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMImportJobProperties"}
-	i_DICOMImportJobSummaries             = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMImportJobSummaries"}
-	iDICOMImportJobSummary                = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMImportJobSummary"}
-	iDicomJsonMetadataImportConfiguration = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DicomJsonMetadataImportConfiguration"}
-	iDicomMetadataMapping                 = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DicomMetadataMapping"}
-	i_DicomMetadataMappings               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DicomMetadataMappings"}
-	i_DICOMNumberOfStudyRelatedInstances  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMNumberOfStudyRelatedInstances"}
-	i_DICOMNumberOfStudyRelatedSeries     = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMNumberOfStudyRelatedSeries"}
-	i_DICOMPatientBirthDate               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMPatientBirthDate"}
-	i_DICOMPatientId                      = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMPatientId"}
-	i_DICOMPatientName                    = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMPatientName"}
-	i_DICOMPatientSex                     = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMPatientSex"}
-	i_DICOMSeriesBodyPart                 = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMSeriesBodyPart"}
-	i_DICOMSeriesInstanceUID              = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMSeriesInstanceUID"}
-	i_DICOMSeriesModality                 = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMSeriesModality"}
-	i_DICOMSeriesNumber                   = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMSeriesNumber"}
-	i_DICOMStudyDate                      = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMStudyDate"}
-	iDICOMStudyDateAndTime                = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMStudyDateAndTime"}
-	i_DICOMStudyDescription               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMStudyDescription"}
-	i_DICOMStudyId                        = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMStudyId"}
-	i_DICOMStudyInstanceUID               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMStudyInstanceUID"}
-	i_DICOMStudyTime                      = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMStudyTime"}
-	iDICOMTags                            = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMTags"}
-	iDICOMUpdates                         = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DICOMUpdates"}
-	i_ImageFrameId                        = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ImageFrameId"}
-	iImageFrameInformation                = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ImageFrameInformation"}
-	i_ImageSetExternalVersionId           = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ImageSetExternalVersionId"}
-	i_ImageSetId                          = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ImageSetId"}
-	i_ImageSetMetadataBlob                = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ImageSetMetadataBlob"}
-	iImageSetProperties                   = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ImageSetProperties"}
-	i_ImageSetPropertiesList              = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ImageSetPropertiesList"}
-	i_ImageSetsMetadataSummaries          = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ImageSetsMetadataSummaries"}
-	iImageSetsMetadataSummary             = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ImageSetsMetadataSummary"}
-	iImageSetState                        = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ImageSetState"}
-	iImageSetWorkflowStatus               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ImageSetWorkflowStatus"}
-	iImportConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ImportConfiguration"}
-	iInternalServerException              = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "InternalServerException"}
-	i_JobId                               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "JobId"}
-	i_JobName                             = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "JobName"}
-	iJobStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "JobStatus"}
-	i_KmsKeyArn                           = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "KmsKeyArn"}
-	i_LambdaArn                           = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "LambdaArn"}
-	iLosslessStorageFormat                = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "LosslessStorageFormat"}
-	i_Message                             = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "Message"}
-	iMetadataCopies                       = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "MetadataCopies"}
-	i_MetadataFilePath                    = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "MetadataFilePath"}
-	iMetadataUpdates                      = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "MetadataUpdates"}
-	i_NextToken                           = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "NextToken"}
-	iNotAcceptableException               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "NotAcceptableException"}
-	iOperator                             = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "Operator"}
-	iOverrides                            = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "Overrides"}
-	i_PayloadBlob                         = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "PayloadBlob"}
-	iResourceNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ResourceNotFoundException"}
-	i_RoleArn                             = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "RoleArn"}
-	i_S3Uri                               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "S3Uri"}
-	iSearchByAttributeValue               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "SearchByAttributeValue"}
-	i_SearchByAttributeValues             = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "SearchByAttributeValues"}
-	iSearchCriteria                       = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "SearchCriteria"}
-	iSearchFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "SearchFilter"}
-	i_SearchFilters                       = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "SearchFilters"}
-	iServiceQuotaExceededException        = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ServiceQuotaExceededException"}
-	iSort                                 = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "Sort"}
-	iSortField                            = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "SortField"}
-	iSortOrder                            = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "SortOrder"}
-	iStorageTier                          = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "StorageTier"}
-	i_TagKey                              = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "TagKey"}
-	i_TagKeyList                          = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "TagKeyList"}
-	i_TagMap                              = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "TagMap"}
-	i_TagValue                            = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "TagValue"}
-	iThrottlingException                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ThrottlingException"}
-	iValidationException                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ValidationException"}
-	iCopyImageSetRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "CopyImageSetRequest"}
-	iCopyImageSetResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "CopyImageSetResponse"}
-	iCreateDatastoreRequest               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "CreateDatastoreRequest"}
-	iCreateDatastoreResponse              = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "CreateDatastoreResponse"}
-	iDeleteDatastoreRequest               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DeleteDatastoreRequest"}
-	iDeleteDatastoreResponse              = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DeleteDatastoreResponse"}
-	iDeleteImageSetRequest                = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DeleteImageSetRequest"}
-	iDeleteImageSetResponse               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "DeleteImageSetResponse"}
-	iGetDatastoreRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetDatastoreRequest"}
-	iGetDatastoreResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetDatastoreResponse"}
-	iGetDICOMImportJobRequest             = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetDICOMImportJobRequest"}
-	iGetDICOMImportJobResponse            = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetDICOMImportJobResponse"}
-	iGetImageFrameRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetImageFrameRequest"}
-	iGetImageFrameResponse                = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetImageFrameResponse"}
-	iGetImageSetRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetImageSetRequest"}
-	iGetImageSetMetadataRequest           = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetImageSetMetadataRequest"}
-	iGetImageSetMetadataResponse          = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetImageSetMetadataResponse"}
-	iGetImageSetResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "GetImageSetResponse"}
-	iListDatastoresRequest                = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ListDatastoresRequest"}
-	iListDatastoresResponse               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ListDatastoresResponse"}
-	iListDICOMImportJobsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ListDICOMImportJobsRequest"}
-	iListDICOMImportJobsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ListDICOMImportJobsResponse"}
-	iListImageSetVersionsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ListImageSetVersionsRequest"}
-	iListImageSetVersionsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ListImageSetVersionsResponse"}
-	iListTagsForResourceRequest           = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse          = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "ListTagsForResourceResponse"}
-	iSearchImageSetsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "SearchImageSetsRequest"}
-	iSearchImageSetsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "SearchImageSetsResponse"}
-	iStartDICOMImportJobRequest           = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "StartDICOMImportJobRequest"}
-	iStartDICOMImportJobResponse          = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "StartDICOMImportJobResponse"}
-	iTagResourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "TagResourceRequest"}
-	iTagResourceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "TagResourceResponse"}
-	iUntagResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "UntagResourceResponse"}
-	iUpdateImageSetMetadataRequest        = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "UpdateImageSetMetadataRequest"}
-	iUpdateImageSetMetadataResponse       = smithy.ShapeName{Namespace: "com.amazonaws.medicalimaging", Name: "UpdateImageSetMetadataResponse"}
-	pString                               = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBoolean                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pInteger                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eu9Pc,
+	e0g9C,
+	eiBM1,
+	eXI9d,
+	eQNNW,
+	eU25n,
+	eXv0u,
+	etaxe,
+	eafMY,
+	eYJEc,
+	eyzok,
+	eNzJ9,
+	eM9Sf,
+	e5Nxo,
+	eZZQF,
+	eTF9d,
+	edZFM,
+	ef7UO,
+	ervUC,
+	erhKV, eeVOu,
+	ec9eP,
+	e4vtH,
+	efMKj, e1v8B,
+	eMQq9,
+	erXRE, eXdI4,
+	eP2Pe,
+	eePPq, eXuV3, ee5iX,
+	e9bbf, eL1zL, e797u, emsZH, elvzm, e1nju, eVivW, eVOWu,
+	elRGn, e1wLi, e8hLg,
+	el9x6, eqWY7, efgQd,
+	eLAjc, eUWge, eaHAm, ezDXR, eewqb, eT2eo, eFMFQ, esAfH,
+	e9ZqH,
+	ekGoe,
+	e1zd1, e9qQ4, eOdVy, eAKoF, elGbL, eBaAo, evwUK, eOthQ, eq4sG, eX5xc,
+	eCBcJ, e0HX8, egDbN, eC68y, eFB6a, eLjR3,
+	eLaBG, ejL05,
+	etLV4, egz6B, eujlj, e4MJU, ep7mq, ey78s, ekn6X,
+	eLagr,
+	e28gi,
+	eTLa3,
+	emAut, eMspS, eEg5w, e4og5, eevLi, eeM7U, eAXvM, ecxjQ, evxb7, eyuJJ, eN7rW, eW6zw,
+	euXIv, e6mNO,
+	eqfdn, ejF3r, eVOUE, eHNMw, est5s, enCvI, eVX1k, ei7PN, eZye8,
+	eD74Y, eImWR,
+	eRm5d, e28ZT, eldaM, evirH,
+	eUR8b, eQ4a4,
+	e71Ul,
+	e5rSd,
+	eWaG1,
+	eMptL,
+	eVFYi,
+	eBVkG,
+	ekZnZ,
+	euYY6,
+	eot2L,
+	eMt9n,
+	ejjuy,
+	eXYxp, eraOM, eD88L,
+	eyTqU,
+	eUaoK,
+	eZ4zw,
+	e1xsP,
+	ePTdO, elUGx, ezNTu, eiK8h, eNQul, eDPhs, edMXp, eRmE2, e2epO, eRRsq, epC10, eNoWe, elfKD, e5BK7, eLz9E, eNgsD, eVOfV,
+	eDS1X, ebIRf, ekeiP,
+	e7mEG,
+	e2zLc, eMN0r,
+	esIZ9,
+	e4qXK,
+	eqd5O,
+	es0Pp, emMn8, eVSZf, elWKC, e77ZP, eHWDr, eSXY9, e9NzX, ejZnF, ec5aY, e5rdn,
+	eVgyc, eCJGj,
+	euukD, eLDGX,
+	ebg6D, eVFM4, e75jb, eYzzQ, eqxjH, evrH1, eBYXl, eQMFZ, ehvDu,
+	eug6y, eCWVg, eCWTw, eSJmw,
+	eRq4G, eQmHh, e1Lz7, eaAZ0, eQBfs, emvLL, eo4jI, ezLv9, eLlAj, eW9SH, evKcS, eBxKH, ek9kd, eyyL6, ei2GQ,
+	epApx, eerP9,
+	ew1MU, eFXmQ,
+	e00Ac,
+	ez9PM,
+	euDlJ, euHLS, ezV1b, ex2aP, eVHJ7,
+	eNyb9,
+	eFToF,
+	eqFgE, eec5E, eTDK5,
+	eJJJN,
+	eGaiP, eQ5ad,
+	e4bKm,
+	eBDSq, e537B, eO4IH,
+	eEW8R,
+	esPyY, ekleU,
+	eTQcV, eyJCV, extWX,
+	eeN0f, evIEK,
+	erRPK,
+	evunP, ezfzD,
+	eRsV6,
+	eo8vO,
+	ejLcV, eYpiA, e1q9G, etkyc, eXclX, exKJL, eLrsJ, eSgoS, e4nLm, eCrzP,
+	eiICE, e0IWz,
+	e5xr1, eIqni, eYWp2,
+	eBfqS, ekszK, elOlr,
+	ew05m, e2yEx,
+	e0a0b, eqpX5,
+	epXPs, ePH8a, ehgno,
+	epQUL, etPXs, ep2n5, e8e4h,
+	eUAS0, eP1y3, eaJgr,
+	ewokd, eg5wK, e8ulv,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt,
+	eEZva, eWY8O, efMpg, ej70Z, etQwj, e1FCf,
+	ebQaM, evHY6, expeK, e1IYy,
+	evMbH, eywGb, eswKI, ecwXO, eIg7o, eTX7W, eXA1x,
+	eMkXQ, exv9n, eb8JX,
+	egPtp, eS8Lm,
+	e1D1q, eYf0k, em86F,
+	efgFb, ehDws, eZQS6,
+	eokWb, eyCVX, eervU, ePnIT, eoWXA,
+	e5i7B, eg7CO,
+	eA1lz, ez50j,
+	e0ada, e07GF, eDLy6,
+	eEzX2, e8tvZ,
+	elSJ9, euI50, ehyKz, e57v3,
+	eR718, eoOA2, ew7S9,
+	e5ucV, eNJqU, eTvSO, elPBG,
+	eEbjl, eFlt9, ePgCw, eyrpb,
+	erNOG, eYJ78, eFbMB, eaD2j,
+	eDfnB, eL4hh, ewgq8, eJYht, etd9r, eqYsb, eHx7Z, eEMFN, eRwjJ, eRFN5, eRZ8u, eMaNZ, eue6f, ewgXp, eCVBY,
+	eEITk, eLBTT, eaDhI, eI7Kx,
+	eBd2u, eT15z, ekA5i,
+	eJb6I, eGmiU, evmUR, eDDZF, eMv94,
+	eMPw6, eVXbl, e0htU,
+	ejU6C, eQBpm, e5cVl, eO3IV, eevAM,
+	elFKd, ey0dR, ejzuc,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eqZU6, eMw3c, e8GJj, envYF, e0vHq,
+	eSTji, eTRN5, ehrza, etL5u,
+	ep77u, ealfL, eq5xz, eNDBl, eXFc1, e0vaJ, e5wfY, eTOOC, eggS1,
+	ex0j2, emeGt, eCBHv, eRB4X, enUZk,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eNaeX, eYZmr, eSyXt, eAcA8, eNVoe, exJlx, eXewy,
+	eOTfx, eolpg, eNg8w, ehSl6, euaL0, eiJpI, epveA, eOSic, etUeM smithy.SchemaExtensions
+
+var iu9Pc = n("CopyImageSet")
+var i0g9C = n("CreateDatastore")
+var iiBM1 = n("DeleteDatastore")
+var iXI9d = n("DeleteImageSet")
+var iQNNW = n("GetDatastore")
+var iU25n = n("GetDICOMImportJob")
+var iXv0u = n("GetImageFrame")
+var itaxe = n("GetImageSet")
+var iafMY = n("GetImageSetMetadata")
+var iYJEc = n("ListDatastores")
+var iyzok = n("ListDICOMImportJobs")
+var iNzJ9 = n("ListImageSetVersions")
+var iM9Sf = n("ListTagsForResource")
+var i5Nxo = n("SearchImageSets")
+var iZZQF = n("StartDICOMImportJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var if7UO = n("UpdateImageSetMetadata")
+var irvUC = n("AHIGatewayService")
+var irhKV = n("AccessDeniedException")
+var ic9eP = n("Arn")
+var i4vtH = n("AwsAccountId")
+var ifMKj = n("BadRequestException")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var iP2Pe = n("CopiableAttributes")
+var iePPq = n("CopyDestinationImageSet")
+var i9bbf = n("CopyDestinationImageSetProperties")
+var ilRGn = n("CopyImageSetInformation")
+var il9x6 = n("CopySourceImageSetInformation")
+var iLAjc = n("CopySourceImageSetProperties")
+var i9ZqH = n("DatastoreId")
+var ikGoe = n("DatastoreName")
+var i1zd1 = n("DatastoreProperties")
+var iCBcJ = n("DatastoreStatus")
+var iLaBG = n("DatastoreSummaries")
+var itLV4 = n("DatastoreSummary")
+var iLagr = n("Date")
+var i28gi = n("DICOMAccessionNumber")
+var iTLa3 = n("DICOMAttribute")
+var imAut = n("DICOMImportJobProperties")
+var iuXIv = n("DICOMImportJobSummaries")
+var iqfdn = n("DICOMImportJobSummary")
+var iD74Y = n("DicomJsonMetadataImportConfiguration")
+var iRm5d = n("DicomMetadataMapping")
+var iUR8b = n("DicomMetadataMappings")
+var i71Ul = n("DICOMNumberOfStudyRelatedInstances")
+var i5rSd = n("DICOMNumberOfStudyRelatedSeries")
+var iWaG1 = n("DICOMPatientBirthDate")
+var iMptL = n("DICOMPatientId")
+var iVFYi = n("DICOMPatientName")
+var iBVkG = n("DICOMPatientSex")
+var ikZnZ = n("DICOMSeriesBodyPart")
+var iuYY6 = n("DICOMSeriesInstanceUID")
+var iot2L = n("DICOMSeriesModality")
+var iMt9n = n("DICOMSeriesNumber")
+var ijjuy = n("DICOMStudyDate")
+var iXYxp = n("DICOMStudyDateAndTime")
+var iyTqU = n("DICOMStudyDescription")
+var iUaoK = n("DICOMStudyId")
+var iZ4zw = n("DICOMStudyInstanceUID")
+var i1xsP = n("DICOMStudyTime")
+var iPTdO = n("DICOMTags")
+var iDS1X = n("DICOMUpdates")
+var i7mEG = n("ImageFrameId")
+var i2zLc = n("ImageFrameInformation")
+var isIZ9 = n("ImageSetExternalVersionId")
+var i4qXK = n("ImageSetId")
+var iqd5O = n("ImageSetMetadataBlob")
+var is0Pp = n("ImageSetProperties")
+var iVgyc = n("ImageSetPropertiesList")
+var iuukD = n("ImageSetsMetadataSummaries")
+var ibg6D = n("ImageSetsMetadataSummary")
+var iug6y = n("ImageSetState")
+var iRq4G = n("ImageSetWorkflowStatus")
+var ipApx = n("ImportConfiguration")
+var iw1MU = n("InternalServerException")
+var i00Ac = n("JobId")
+var iz9PM = n("JobName")
+var iuDlJ = n("JobStatus")
+var iNyb9 = n("KmsKeyArn")
+var iFToF = n("LambdaArn")
+var iqFgE = n("LosslessStorageFormat")
+var iJJJN = n("Message")
+var iGaiP = n("MetadataCopies")
+var i4bKm = n("MetadataFilePath")
+var iBDSq = n("MetadataUpdates")
+var iEW8R = n("NextToken")
+var isPyY = n("NotAcceptableException")
+var iTQcV = n("Operator")
+var ieN0f = n("Overrides")
+var irRPK = n("PayloadBlob")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var io8vO = n("S3Uri")
+var ijLcV = n("SearchByAttributeValue")
+var iiICE = n("SearchByAttributeValues")
+var i5xr1 = n("SearchCriteria")
+var iBfqS = n("SearchFilter")
+var iw05m = n("SearchFilters")
+var i0a0b = n("ServiceQuotaExceededException")
+var ipXPs = n("Sort")
+var ipQUL = n("SortField")
+var iUAS0 = n("SortOrder")
+var iwokd = n("StorageTier")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iEZva = n("CopyImageSetRequest")
+var ibQaM = n("CopyImageSetResponse")
+var ivMbH = n("CreateDatastoreRequest")
+var iMkXQ = n("CreateDatastoreResponse")
+var igPtp = n("DeleteDatastoreRequest")
+var i1D1q = n("DeleteDatastoreResponse")
+var ifgFb = n("DeleteImageSetRequest")
+var iokWb = n("DeleteImageSetResponse")
+var i5i7B = n("GetDatastoreRequest")
+var iA1lz = n("GetDatastoreResponse")
+var i0ada = n("GetDICOMImportJobRequest")
+var iEzX2 = n("GetDICOMImportJobResponse")
+var ilSJ9 = n("GetImageFrameRequest")
+var iR718 = n("GetImageFrameResponse")
+var i5ucV = n("GetImageSetRequest")
+var iEbjl = n("GetImageSetMetadataRequest")
+var irNOG = n("GetImageSetMetadataResponse")
+var iDfnB = n("GetImageSetResponse")
+var iEITk = n("ListDatastoresRequest")
+var iBd2u = n("ListDatastoresResponse")
+var iJb6I = n("ListDICOMImportJobsRequest")
+var iMPw6 = n("ListDICOMImportJobsResponse")
+var ijU6C = n("ListImageSetVersionsRequest")
+var ilFKd = n("ListImageSetVersionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iqZU6 = n("SearchImageSetsRequest")
+var iSTji = n("SearchImageSetsResponse")
+var ip77u = n("StartDICOMImportJobRequest")
+var ix0j2 = n("StartDICOMImportJobResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iNaeX = n("UpdateImageSetMetadataRequest")
+var iOTfx = n("UpdateImageSetMetadataResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/datastore/{datastoreId}/imageSet/{sourceImageSetId}/copyImageSet",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/datastore",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/datastore/{datastoreId}",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/datastore/{datastoreId}/imageSet/{imageSetId}/deleteImageSet",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/datastore/{datastoreId}",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/getDICOMImportJob/datastore/{datastoreId}/job/{jobId}",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/datastore/{datastoreId}/imageSet/{imageSetId}/getImageFrame",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/datastore/{datastoreId}/imageSet/{imageSetId}/getImageSet",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/datastore/{datastoreId}/imageSet/{imageSetId}/getImageSetMetadata",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/datastore",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/listDICOMImportJobs/datastore/{datastoreId}",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/datastore/{datastoreId}/imageSet/{imageSetId}/listImageSetVersions",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/datastore/{datastoreId}/searchImageSets",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/startDICOMImportJob/datastore/{datastoreId}",
+	URI:  "/datastore/{datastoreId}/searchImageSets",
 	Code: 200}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/startDICOMImportJob/datastore/{datastoreId}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/datastore/{datastoreId}/imageSet/{imageSetId}/updateImageSetMetadata",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 406}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "force"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "promoteToPrimary"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version"}}, DirectMask: 0x10}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Encoding"}}, DirectMask: 0x80}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "datastoreStatus"}}, DirectMask: 0x10}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobStatus"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "latestVersion"}}, DirectMask: 0x10}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeStudyImageSets"}}, DirectMask: 0x10}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 406}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "force"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "promoteToPrimary"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Encoding"}}, DirectMask: 0x80}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "datastoreStatus"}}, DirectMask: 0x10}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobStatus"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "latestVersion"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeStudyImageSets"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mCopyDestinationImageSet = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyDestinationImageSet_imageSetId, &sCopyDestinationImageSet_latestVersionId}}
-var mCopyDestinationImageSetProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyDestinationImageSetProperties_imageSetId, &sCopyDestinationImageSetProperties_latestVersionId, &sCopyDestinationImageSetProperties_imageSetState, &sCopyDestinationImageSetProperties_imageSetWorkflowStatus, &sCopyDestinationImageSetProperties_createdAt, &sCopyDestinationImageSetProperties_updatedAt, &sCopyDestinationImageSetProperties_imageSetArn}}
-var mCopyImageSetInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyImageSetInformation_sourceImageSet, &sCopyImageSetInformation_destinationImageSet}}
-var mCopySourceImageSetInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sCopySourceImageSetInformation_latestVersionId, &sCopySourceImageSetInformation_DICOMCopies}}
-var mCopySourceImageSetProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sCopySourceImageSetProperties_imageSetId, &sCopySourceImageSetProperties_latestVersionId, &sCopySourceImageSetProperties_imageSetState, &sCopySourceImageSetProperties_imageSetWorkflowStatus, &sCopySourceImageSetProperties_createdAt, &sCopySourceImageSetProperties_updatedAt, &sCopySourceImageSetProperties_imageSetArn}}
-var mDatastoreProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sDatastoreProperties_datastoreId, &sDatastoreProperties_datastoreName, &sDatastoreProperties_datastoreStatus, &sDatastoreProperties_kmsKeyArn, &sDatastoreProperties_lambdaAuthorizerArn, &sDatastoreProperties_losslessStorageFormat, &sDatastoreProperties_datastoreArn, &sDatastoreProperties_createdAt, &sDatastoreProperties_updatedAt}, Hash: &hDatastoreProperties}
-var mDatastoreStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDatastoreStatus_CREATING, &sDatastoreStatus_CREATE_FAILED, &sDatastoreStatus_ACTIVE, &sDatastoreStatus_DELETING, &sDatastoreStatus_DELETED}}
-var m_DatastoreSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatastoreSummaries_member}}
-var mDatastoreSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDatastoreSummary_datastoreId, &sDatastoreSummary_datastoreName, &sDatastoreSummary_datastoreStatus, &sDatastoreSummary_datastoreArn, &sDatastoreSummary_createdAt, &sDatastoreSummary_updatedAt}}
-var mDICOMImportJobProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sDICOMImportJobProperties_jobId, &sDICOMImportJobProperties_jobName, &sDICOMImportJobProperties_jobStatus, &sDICOMImportJobProperties_datastoreId, &sDICOMImportJobProperties_dataAccessRoleArn, &sDICOMImportJobProperties_endedAt, &sDICOMImportJobProperties_submittedAt, &sDICOMImportJobProperties_inputS3Uri, &sDICOMImportJobProperties_outputS3Uri, &sDICOMImportJobProperties_message, &sDICOMImportJobProperties_importConfiguration}, Hash: &hDICOMImportJobProperties}
-var m_DICOMImportJobSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_DICOMImportJobSummaries_member}}
-var mDICOMImportJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDICOMImportJobSummary_jobId, &sDICOMImportJobSummary_jobName, &sDICOMImportJobSummary_jobStatus, &sDICOMImportJobSummary_datastoreId, &sDICOMImportJobSummary_dataAccessRoleArn, &sDICOMImportJobSummary_endedAt, &sDICOMImportJobSummary_submittedAt, &sDICOMImportJobSummary_message}}
-var mDicomJsonMetadataImportConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDicomJsonMetadataImportConfiguration_dicomMetadataMappings}}
-var mDicomMetadataMapping = smithy.SchemaMembers{List: []*smithy.Schema{&sDicomMetadataMapping_studyInstanceUID, &sDicomMetadataMapping_seriesInstanceUID, &sDicomMetadataMapping_metadataFilePath}}
-var m_DicomMetadataMappings = smithy.SchemaMembers{List: []*smithy.Schema{&s_DicomMetadataMappings_member}}
-var mDICOMStudyDateAndTime = smithy.SchemaMembers{List: []*smithy.Schema{&sDICOMStudyDateAndTime_DICOMStudyDate, &sDICOMStudyDateAndTime_DICOMStudyTime}}
-var mDICOMTags = smithy.SchemaMembers{List: []*smithy.Schema{&sDICOMTags_DICOMPatientId, &sDICOMTags_DICOMPatientName, &sDICOMTags_DICOMPatientBirthDate, &sDICOMTags_DICOMPatientSex, &sDICOMTags_DICOMStudyInstanceUID, &sDICOMTags_DICOMStudyId, &sDICOMTags_DICOMStudyDescription, &sDICOMTags_DICOMNumberOfStudyRelatedSeries, &sDICOMTags_DICOMNumberOfStudyRelatedInstances, &sDICOMTags_DICOMAccessionNumber, &sDICOMTags_DICOMSeriesInstanceUID, &sDICOMTags_DICOMSeriesModality, &sDICOMTags_DICOMSeriesBodyPart, &sDICOMTags_DICOMSeriesNumber, &sDICOMTags_DICOMStudyDate, &sDICOMTags_DICOMStudyTime}, Hash: &hDICOMTags}
-var mDICOMUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&sDICOMUpdates_removableAttributes, &sDICOMUpdates_updatableAttributes}}
-var mImageFrameInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sImageFrameInformation_imageFrameId}}
-var mImageSetProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sImageSetProperties_imageSetId, &sImageSetProperties_versionId, &sImageSetProperties_imageSetState, &sImageSetProperties_ImageSetWorkflowStatus, &sImageSetProperties_createdAt, &sImageSetProperties_updatedAt, &sImageSetProperties_deletedAt, &sImageSetProperties_message, &sImageSetProperties_overrides, &sImageSetProperties_isPrimary}, Hash: &hImageSetProperties}
-var m_ImageSetPropertiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageSetPropertiesList_member}}
-var m_ImageSetsMetadataSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageSetsMetadataSummaries_member}}
-var mImageSetsMetadataSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sImageSetsMetadataSummary_imageSetId, &sImageSetsMetadataSummary_version, &sImageSetsMetadataSummary_createdAt, &sImageSetsMetadataSummary_updatedAt, &sImageSetsMetadataSummary_lastAccessedAt, &sImageSetsMetadataSummary_storageTier, &sImageSetsMetadataSummary_DICOMTags, &sImageSetsMetadataSummary_isPrimary}}
-var mImageSetState = smithy.SchemaMembers{List: []*smithy.Schema{&sImageSetState_ACTIVE, &sImageSetState_LOCKED, &sImageSetState_DELETED}}
-var mImageSetWorkflowStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sImageSetWorkflowStatus_CREATED, &sImageSetWorkflowStatus_COPIED, &sImageSetWorkflowStatus_COPYING, &sImageSetWorkflowStatus_COPYING_WITH_READ_ONLY_ACCESS, &sImageSetWorkflowStatus_COPY_FAILED, &sImageSetWorkflowStatus_UPDATING, &sImageSetWorkflowStatus_UPDATING_FOR_STUDY_CONSISTENCY, &sImageSetWorkflowStatus_UPDATED, &sImageSetWorkflowStatus_UPDATE_FAILED, &sImageSetWorkflowStatus_DELETING, &sImageSetWorkflowStatus_DELETED, &sImageSetWorkflowStatus_IMPORTING, &sImageSetWorkflowStatus_IMPORTED, &sImageSetWorkflowStatus_IMPORT_FAILED}, Hash: &hImageSetWorkflowStatus}
-var mImportConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sImportConfiguration_dicomJsonMetadataImportConfiguration}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sJobStatus_SUBMITTED, &sJobStatus_IN_PROGRESS, &sJobStatus_COMPLETED, &sJobStatus_FAILED}}
-var mLosslessStorageFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sLosslessStorageFormat_HTJ2K, &sLosslessStorageFormat_JPEG_2000_LOSSLESS}}
-var mMetadataCopies = smithy.SchemaMembers{List: []*smithy.Schema{&sMetadataCopies_copiableAttributes}}
-var mMetadataUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&sMetadataUpdates_DICOMUpdates, &sMetadataUpdates_revertToVersionId}}
-var mNotAcceptableException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotAcceptableException_message}}
-var mOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sOperator_EQUAL, &sOperator_BETWEEN}}
-var mOverrides = smithy.SchemaMembers{List: []*smithy.Schema{&sOverrides_forced}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mSearchByAttributeValue = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchByAttributeValue_DICOMPatientId, &sSearchByAttributeValue_DICOMAccessionNumber, &sSearchByAttributeValue_DICOMStudyId, &sSearchByAttributeValue_DICOMStudyInstanceUID, &sSearchByAttributeValue_DICOMSeriesInstanceUID, &sSearchByAttributeValue_createdAt, &sSearchByAttributeValue_updatedAt, &sSearchByAttributeValue_DICOMStudyDateAndTime, &sSearchByAttributeValue_isPrimary}, Hash: &hSearchByAttributeValue}
-var m_SearchByAttributeValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchByAttributeValues_member}}
-var mSearchCriteria = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchCriteria_filters, &sSearchCriteria_sort}}
-var mSearchFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchFilter_values, &sSearchFilter_operator}}
-var m_SearchFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchFilters_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mSort = smithy.SchemaMembers{List: []*smithy.Schema{&sSort_sortOrder, &sSort_sortField}}
-var mSortField = smithy.SchemaMembers{List: []*smithy.Schema{&sSortField_updatedAt, &sSortField_createdAt, &sSortField_DICOMStudyDateAndTime}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASC, &sSortOrder_DESC}}
-var mStorageTier = smithy.SchemaMembers{List: []*smithy.Schema{&sStorageTier_FREQUENT_ACCESS, &sStorageTier_ARCHIVE_INSTANT_ACCESS}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCopyImageSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyImageSetRequest_datastoreId, &sCopyImageSetRequest_sourceImageSetId, &sCopyImageSetRequest_copyImageSetInformation, &sCopyImageSetRequest_force, &sCopyImageSetRequest_promoteToPrimary}}
-var mCopyImageSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyImageSetResponse_datastoreId, &sCopyImageSetResponse_sourceImageSetProperties, &sCopyImageSetResponse_destinationImageSetProperties}}
-var mCreateDatastoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatastoreRequest_datastoreName, &sCreateDatastoreRequest_clientToken, &sCreateDatastoreRequest_tags, &sCreateDatastoreRequest_kmsKeyArn, &sCreateDatastoreRequest_lambdaAuthorizerArn, &sCreateDatastoreRequest_losslessStorageFormat}}
-var mCreateDatastoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDatastoreResponse_datastoreId, &sCreateDatastoreResponse_datastoreStatus}}
-var mDeleteDatastoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDatastoreRequest_datastoreId}}
-var mDeleteDatastoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDatastoreResponse_datastoreId, &sDeleteDatastoreResponse_datastoreStatus}}
-var mDeleteImageSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteImageSetRequest_datastoreId, &sDeleteImageSetRequest_imageSetId}}
-var mDeleteImageSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteImageSetResponse_datastoreId, &sDeleteImageSetResponse_imageSetId, &sDeleteImageSetResponse_imageSetState, &sDeleteImageSetResponse_imageSetWorkflowStatus}}
-var mGetDatastoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDatastoreRequest_datastoreId}}
-var mGetDatastoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDatastoreResponse_datastoreProperties}}
-var mGetDICOMImportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDICOMImportJobRequest_datastoreId, &sGetDICOMImportJobRequest_jobId}}
-var mGetDICOMImportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDICOMImportJobResponse_jobProperties}}
-var mGetImageFrameRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImageFrameRequest_datastoreId, &sGetImageFrameRequest_imageSetId, &sGetImageFrameRequest_imageFrameInformation}}
-var mGetImageFrameResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImageFrameResponse_imageFrameBlob, &sGetImageFrameResponse_contentType}}
-var mGetImageSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImageSetRequest_datastoreId, &sGetImageSetRequest_imageSetId, &sGetImageSetRequest_versionId}}
-var mGetImageSetMetadataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImageSetMetadataRequest_datastoreId, &sGetImageSetMetadataRequest_imageSetId, &sGetImageSetMetadataRequest_versionId}}
-var mGetImageSetMetadataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImageSetMetadataResponse_imageSetMetadataBlob, &sGetImageSetMetadataResponse_contentType, &sGetImageSetMetadataResponse_contentEncoding}}
-var mGetImageSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImageSetResponse_datastoreId, &sGetImageSetResponse_imageSetId, &sGetImageSetResponse_versionId, &sGetImageSetResponse_imageSetState, &sGetImageSetResponse_imageSetWorkflowStatus, &sGetImageSetResponse_createdAt, &sGetImageSetResponse_updatedAt, &sGetImageSetResponse_deletedAt, &sGetImageSetResponse_message, &sGetImageSetResponse_imageSetArn, &sGetImageSetResponse_overrides, &sGetImageSetResponse_isPrimary, &sGetImageSetResponse_lastAccessedAt, &sGetImageSetResponse_storageTier}, Hash: &hGetImageSetResponse}
-var mListDatastoresRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatastoresRequest_datastoreStatus, &sListDatastoresRequest_nextToken, &sListDatastoresRequest_maxResults}}
-var mListDatastoresResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDatastoresResponse_datastoreSummaries, &sListDatastoresResponse_nextToken}}
-var mListDICOMImportJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDICOMImportJobsRequest_datastoreId, &sListDICOMImportJobsRequest_jobStatus, &sListDICOMImportJobsRequest_nextToken, &sListDICOMImportJobsRequest_maxResults}}
-var mListDICOMImportJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDICOMImportJobsResponse_jobSummaries, &sListDICOMImportJobsResponse_nextToken}}
-var mListImageSetVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListImageSetVersionsRequest_datastoreId, &sListImageSetVersionsRequest_imageSetId, &sListImageSetVersionsRequest_nextToken, &sListImageSetVersionsRequest_maxResults}}
-var mListImageSetVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListImageSetVersionsResponse_imageSetPropertiesList, &sListImageSetVersionsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mSearchImageSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchImageSetsRequest_datastoreId, &sSearchImageSetsRequest_searchCriteria, &sSearchImageSetsRequest_maxResults, &sSearchImageSetsRequest_nextToken}}
-var mSearchImageSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchImageSetsResponse_imageSetsMetadataSummaries, &sSearchImageSetsResponse_sort, &sSearchImageSetsResponse_nextToken}}
-var mStartDICOMImportJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDICOMImportJobRequest_jobName, &sStartDICOMImportJobRequest_dataAccessRoleArn, &sStartDICOMImportJobRequest_clientToken, &sStartDICOMImportJobRequest_datastoreId, &sStartDICOMImportJobRequest_inputS3Uri, &sStartDICOMImportJobRequest_outputS3Uri, &sStartDICOMImportJobRequest_inputOwnerAccountId, &sStartDICOMImportJobRequest_importConfiguration}}
-var mStartDICOMImportJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDICOMImportJobResponse_datastoreId, &sStartDICOMImportJobResponse_jobId, &sStartDICOMImportJobResponse_jobStatus, &sStartDICOMImportJobResponse_submittedAt}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateImageSetMetadataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateImageSetMetadataRequest_datastoreId, &sUpdateImageSetMetadataRequest_imageSetId, &sUpdateImageSetMetadataRequest_latestVersionId, &sUpdateImageSetMetadataRequest_force, &sUpdateImageSetMetadataRequest_includeStudyImageSets, &sUpdateImageSetMetadataRequest_updateImageSetMetadataUpdates}}
-var mUpdateImageSetMetadataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateImageSetMetadataResponse_datastoreId, &sUpdateImageSetMetadataResponse_imageSetId, &sUpdateImageSetMetadataResponse_latestVersionId, &sUpdateImageSetMetadataResponse_imageSetState, &sUpdateImageSetMetadataResponse_imageSetWorkflowStatus, &sUpdateImageSetMetadataResponse_createdAt, &sUpdateImageSetMetadataResponse_updatedAt, &sUpdateImageSetMetadataResponse_message}}
+var mrhKV = l(&seVOu)
+var mfMKj = l(&s1v8B)
+var mrXRE = l(&sXdI4)
+var mePPq = l(&sXuV3, &se5iX)
+var m9bbf = l(&sL1zL, &s797u, &smsZH, &slvzm, &s1nju, &sVivW, &sVOWu)
+var mlRGn = l(&s1wLi, &s8hLg)
+var ml9x6 = l(&sqWY7, &sfgQd)
+var mLAjc = l(&sUWge, &saHAm, &szDXR, &sewqb, &sT2eo, &sFMFQ, &ssAfH)
+var m1zd1 = lh(&h1zd1, &s9qQ4, &sOdVy, &sAKoF, &slGbL, &sBaAo, &svwUK, &sOthQ, &sq4sG, &sX5xc)
+var mCBcJ = l(&s0HX8, &sgDbN, &sC68y, &sFB6a, &sLjR3)
+var mLaBG = l(&sjL05)
+var mtLV4 = l(&sgz6B, &sujlj, &s4MJU, &sp7mq, &sy78s, &skn6X)
+var mmAut = lh(&hmAut, &sMspS, &sEg5w, &s4og5, &sevLi, &seM7U, &sAXvM, &scxjQ, &svxb7, &syuJJ, &sN7rW, &sW6zw)
+var muXIv = l(&s6mNO)
+var mqfdn = l(&sjF3r, &sVOUE, &sHNMw, &sst5s, &snCvI, &sVX1k, &si7PN, &sZye8)
+var mD74Y = l(&sImWR)
+var mRm5d = l(&s28ZT, &sldaM, &svirH)
+var mUR8b = l(&sQ4a4)
+var mXYxp = l(&sraOM, &sD88L)
+var mPTdO = lh(&hPTdO, &slUGx, &szNTu, &siK8h, &sNQul, &sDPhs, &sdMXp, &sRmE2, &s2epO, &sRRsq, &spC10, &sNoWe, &slfKD, &s5BK7, &sLz9E, &sNgsD, &sVOfV)
+var mDS1X = l(&sbIRf, &skeiP)
+var m2zLc = l(&sMN0r)
+var ms0Pp = lh(&hs0Pp, &smMn8, &sVSZf, &slWKC, &s77ZP, &sHWDr, &sSXY9, &s9NzX, &sjZnF, &sc5aY, &s5rdn)
+var mVgyc = l(&sCJGj)
+var muukD = l(&sLDGX)
+var mbg6D = l(&sVFM4, &s75jb, &sYzzQ, &sqxjH, &svrH1, &sBYXl, &sQMFZ, &shvDu)
+var mug6y = l(&sCWVg, &sCWTw, &sSJmw)
+var mRq4G = lh(&hRq4G, &sQmHh, &s1Lz7, &saAZ0, &sQBfs, &smvLL, &so4jI, &szLv9, &sLlAj, &sW9SH, &svKcS, &sBxKH, &sk9kd, &syyL6, &si2GQ)
+var mpApx = l(&serP9)
+var mw1MU = l(&sFXmQ)
+var muDlJ = l(&suHLS, &szV1b, &sx2aP, &sVHJ7)
+var mqFgE = l(&sec5E, &sTDK5)
+var mGaiP = l(&sQ5ad)
+var mBDSq = l(&s537B, &sO4IH)
+var msPyY = l(&skleU)
+var mTQcV = l(&syJCV, &sxtWX)
+var meN0f = l(&svIEK)
+var mvunP = l(&szfzD)
+var mjLcV = lh(&hjLcV, &sYpiA, &s1q9G, &stkyc, &sXclX, &sxKJL, &sLrsJ, &sSgoS, &s4nLm, &sCrzP)
+var miICE = l(&s0IWz)
+var m5xr1 = l(&sIqni, &sYWp2)
+var mBfqS = l(&skszK, &slOlr)
+var mw05m = l(&s2yEx)
+var m0a0b = l(&sqpX5)
+var mpXPs = l(&sPH8a, &shgno)
+var mpQUL = l(&stPXs, &sp2n5, &s8e4h)
+var mUAS0 = l(&sP1y3, &saJgr)
+var mwokd = l(&sg5wK, &s8ulv)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt)
+var mEZva = l(&sWY8O, &sfMpg, &sj70Z, &stQwj, &s1FCf)
+var mbQaM = l(&svHY6, &sxpeK, &s1IYy)
+var mvMbH = l(&sywGb, &sswKI, &scwXO, &sIg7o, &sTX7W, &sXA1x)
+var mMkXQ = l(&sxv9n, &sb8JX)
+var mgPtp = l(&sS8Lm)
+var m1D1q = l(&sYf0k, &sm86F)
+var mfgFb = l(&shDws, &sZQS6)
+var mokWb = l(&syCVX, &servU, &sPnIT, &soWXA)
+var m5i7B = l(&sg7CO)
+var mA1lz = l(&sz50j)
+var m0ada = l(&s07GF, &sDLy6)
+var mEzX2 = l(&s8tvZ)
+var mlSJ9 = l(&suI50, &shyKz, &s57v3)
+var mR718 = l(&soOA2, &sw7S9)
+var m5ucV = l(&sNJqU, &sTvSO, &slPBG)
+var mEbjl = l(&sFlt9, &sPgCw, &syrpb)
+var mrNOG = l(&sYJ78, &sFbMB, &saD2j)
+var mDfnB = lh(&hDfnB, &sL4hh, &swgq8, &sJYht, &std9r, &sqYsb, &sHx7Z, &sEMFN, &sRwjJ, &sRFN5, &sRZ8u, &sMaNZ, &sue6f, &swgXp, &sCVBY)
+var mEITk = l(&sLBTT, &saDhI, &sI7Kx)
+var mBd2u = l(&sT15z, &skA5i)
+var mJb6I = l(&sGmiU, &svmUR, &sDDZF, &sMv94)
+var mMPw6 = l(&sVXbl, &s0htU)
+var mjU6C = l(&sQBpm, &s5cVl, &sO3IV, &sevAM)
+var mlFKd = l(&sy0dR, &sjzuc)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mqZU6 = l(&sMw3c, &s8GJj, &snvYF, &s0vHq)
+var mSTji = l(&sTRN5, &shrza, &stL5u)
+var mp77u = l(&salfL, &sq5xz, &sNDBl, &sXFc1, &s0vaJ, &s5wfY, &sTOOC, &sggS1)
+var mx0j2 = l(&smeGt, &sCBHv, &sRB4X, &snUZk)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mNaeX = l(&sYZmr, &sSyXt, &sAcA8, &sNVoe, &sxJlx, &sXewy)
+var mOTfx = l(&solpg, &sNg8w, &shSl6, &suaL0, &siJpI, &spveA, &sOSic, &stUeM)
 
-var hDatastoreProperties = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h1zd1 = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 0, 2, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 8, 0, 3, 0, 0, 0, 0, 6,
 	0, 7, 0, 0, 0, 9, 4, 0,
 }}
-var hDICOMImportJobProperties = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hmAut = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 10, 5, 0, 6, 2, 0, 0, 0, 0, 9, 1, 0, 0, 0,
 	0, 4, 0, 11, 8, 0, 3, 0,
 }}
-var hDICOMTags = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var hPTdO = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	0, 0, 4, 0, 1, 0, 0, 0, 0, 0, 0, 0, 6, 13, 7, 0, 11, 0, 0, 2, 12, 3, 10, 15,
 	0, 16, 9, 8, 0, 14, 0, 5,
 }}
-var hImageSetProperties = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hs0Pp = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 4, 6, 8, 0, 0, 3, 0, 0, 1, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 7, 0, 0, 2, 10, 9,
 }}
-var hImageSetWorkflowStatus = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hRq4G = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 10, 5, 4, 0, 12, 0, 0, 14, 0, 0, 13, 11, 6, 0,
 	7, 0, 0, 9, 2, 0, 8, 3,
 }}
-var hSearchByAttributeValue = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hjLcV = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 5, 8, 0, 4, 2, 0, 6, 0, 0, 7, 0, 9, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 3, 1, 0, 0,
 }}
-var hGetImageSetResponse = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hDfnB = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 0, 3, 12, 0, 0, 0, 9, 5, 0, 0, 10, 13, 0, 0, 0, 7, 0, 2, 6, 11, 14, 0, 8,
 	0, 4, 1, 0, 0, 0, 0, 0,
 }}
 
-var sCopyImageSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyImageSet, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCopyImageSet})
-var sCreateDatastore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatastore, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateDatastore})
-var sDeleteDatastore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDatastore, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDatastore})
-var sDeleteImageSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteImageSet, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteImageSet})
-var sGetDatastore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDatastore, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetDatastore})
-var sGetDICOMImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDICOMImportJob, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetDICOMImportJob})
-var sGetImageFrame = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImageFrame, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetImageFrame})
-var sGetImageSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImageSet, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetImageSet})
-var sGetImageSetMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImageSetMetadata, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetImageSetMetadata})
-var sListDatastores = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatastores, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListDatastores})
-var sListDICOMImportJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDICOMImportJobs, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListDICOMImportJobs})
-var sListImageSetVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImageSetVersions, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListImageSetVersions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sSearchImageSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchImageSets, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eSearchImageSets})
-var sStartDICOMImportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDICOMImportJob, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eStartDICOMImportJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateImageSetMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateImageSetMetadata, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eUpdateImageSetMetadata})
-var s_AHIGatewayService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AHIGatewayService, Type: smithy.ShapeTypeService, Ext: &e_AHIGatewayService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountId})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_message})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_CopiableAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CopiableAttributes, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_CopiableAttributes})
-var sCopyDestinationImageSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyDestinationImageSet, Members: &mCopyDestinationImageSet, Type: smithy.ShapeTypeStructure, Ext: &eCopyDestinationImageSet})
-var sCopyDestinationImageSet_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Type: smithy.ShapeTypeString, Ext: &eCopyDestinationImageSet_imageSetId})
-var sCopyDestinationImageSet_latestVersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestVersionId", ID: &i_ImageSetExternalVersionId, Type: smithy.ShapeTypeString, Ext: &eCopyDestinationImageSet_latestVersionId})
-var sCopyDestinationImageSetProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyDestinationImageSetProperties, Members: &mCopyDestinationImageSetProperties, Type: smithy.ShapeTypeStructure, Ext: &eCopyDestinationImageSetProperties})
-var sCopyDestinationImageSetProperties_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Type: smithy.ShapeTypeString, Ext: &eCopyDestinationImageSetProperties_imageSetId})
-var sCopyDestinationImageSetProperties_latestVersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestVersionId", ID: &i_ImageSetExternalVersionId, Type: smithy.ShapeTypeString, Ext: &eCopyDestinationImageSetProperties_latestVersionId})
-var sCopyDestinationImageSetProperties_imageSetState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetState", ID: &iImageSetState, Members: &mImageSetState, Type: smithy.ShapeTypeEnum, Ext: &eCopyDestinationImageSetProperties_imageSetState})
-var sCopyDestinationImageSetProperties_imageSetWorkflowStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetWorkflowStatus", ID: &iImageSetWorkflowStatus, Members: &mImageSetWorkflowStatus, Type: smithy.ShapeTypeEnum, Ext: &eCopyDestinationImageSetProperties_imageSetWorkflowStatus})
-var sCopyDestinationImageSetProperties_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCopyDestinationImageSetProperties_createdAt})
-var sCopyDestinationImageSetProperties_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCopyDestinationImageSetProperties_updatedAt})
-var sCopyDestinationImageSetProperties_imageSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCopyDestinationImageSetProperties_imageSetArn})
-var sCopyImageSetInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyImageSetInformation, Members: &mCopyImageSetInformation, Type: smithy.ShapeTypeStructure, Ext: &eCopyImageSetInformation})
-var sCopyImageSetInformation_sourceImageSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceImageSet", ID: &iCopySourceImageSetInformation, Members: &mCopySourceImageSetInformation, Type: smithy.ShapeTypeStructure, Ext: &eCopyImageSetInformation_sourceImageSet})
-var sCopyImageSetInformation_destinationImageSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationImageSet", ID: &iCopyDestinationImageSet, Members: &mCopyDestinationImageSet, Type: smithy.ShapeTypeStructure, Ext: &eCopyImageSetInformation_destinationImageSet})
-var sCopySourceImageSetInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopySourceImageSetInformation, Members: &mCopySourceImageSetInformation, Type: smithy.ShapeTypeStructure, Ext: &eCopySourceImageSetInformation})
-var sCopySourceImageSetInformation_latestVersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestVersionId", ID: &i_ImageSetExternalVersionId, Type: smithy.ShapeTypeString, Ext: &eCopySourceImageSetInformation_latestVersionId})
-var sCopySourceImageSetInformation_DICOMCopies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMCopies", ID: &iMetadataCopies, Members: &mMetadataCopies, Type: smithy.ShapeTypeStructure, Ext: &eCopySourceImageSetInformation_DICOMCopies})
-var sCopySourceImageSetProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopySourceImageSetProperties, Members: &mCopySourceImageSetProperties, Type: smithy.ShapeTypeStructure, Ext: &eCopySourceImageSetProperties})
-var sCopySourceImageSetProperties_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Type: smithy.ShapeTypeString, Ext: &eCopySourceImageSetProperties_imageSetId})
-var sCopySourceImageSetProperties_latestVersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestVersionId", ID: &i_ImageSetExternalVersionId, Type: smithy.ShapeTypeString, Ext: &eCopySourceImageSetProperties_latestVersionId})
-var sCopySourceImageSetProperties_imageSetState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetState", ID: &iImageSetState, Members: &mImageSetState, Type: smithy.ShapeTypeEnum, Ext: &eCopySourceImageSetProperties_imageSetState})
-var sCopySourceImageSetProperties_imageSetWorkflowStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetWorkflowStatus", ID: &iImageSetWorkflowStatus, Members: &mImageSetWorkflowStatus, Type: smithy.ShapeTypeEnum, Ext: &eCopySourceImageSetProperties_imageSetWorkflowStatus})
-var sCopySourceImageSetProperties_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCopySourceImageSetProperties_createdAt})
-var sCopySourceImageSetProperties_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eCopySourceImageSetProperties_updatedAt})
-var sCopySourceImageSetProperties_imageSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCopySourceImageSetProperties_imageSetArn})
-var s_DatastoreId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &e_DatastoreId})
-var s_DatastoreName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatastoreName, Type: smithy.ShapeTypeString, Ext: &e_DatastoreName})
-var sDatastoreProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatastoreProperties, Members: &mDatastoreProperties, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreProperties})
-var sDatastoreProperties_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eDatastoreProperties_datastoreId})
-var sDatastoreProperties_datastoreName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreName", ID: &i_DatastoreName, Type: smithy.ShapeTypeString, Ext: &eDatastoreProperties_datastoreName})
-var sDatastoreProperties_datastoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreStatus", ID: &iDatastoreStatus, Members: &mDatastoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eDatastoreProperties_datastoreStatus})
-var sDatastoreProperties_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eDatastoreProperties_kmsKeyArn})
-var sDatastoreProperties_lambdaAuthorizerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaAuthorizerArn", ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &eDatastoreProperties_lambdaAuthorizerArn})
-var sDatastoreProperties_losslessStorageFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "losslessStorageFormat", ID: &iLosslessStorageFormat, Members: &mLosslessStorageFormat, Type: smithy.ShapeTypeEnum, Ext: &eDatastoreProperties_losslessStorageFormat})
-var sDatastoreProperties_datastoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatastoreProperties_datastoreArn})
-var sDatastoreProperties_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatastoreProperties_createdAt})
-var sDatastoreProperties_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatastoreProperties_updatedAt})
-var sDatastoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatastoreStatus, Members: &mDatastoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eDatastoreStatus})
-var sDatastoreStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreStatus_CREATING})
-var sDatastoreStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreStatus_CREATE_FAILED})
-var sDatastoreStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreStatus_ACTIVE})
-var sDatastoreStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreStatus_DELETING})
-var sDatastoreStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreStatus_DELETED})
-var s_DatastoreSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatastoreSummaries, Members: &m_DatastoreSummaries, Type: smithy.ShapeTypeList, Ext: &e_DatastoreSummaries})
-var s_DatastoreSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatastoreSummary, Members: &mDatastoreSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DatastoreSummaries_member})
-var sDatastoreSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatastoreSummary, Members: &mDatastoreSummary, Type: smithy.ShapeTypeStructure, Ext: &eDatastoreSummary})
-var sDatastoreSummary_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eDatastoreSummary_datastoreId})
-var sDatastoreSummary_datastoreName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreName", ID: &i_DatastoreName, Type: smithy.ShapeTypeString, Ext: &eDatastoreSummary_datastoreName})
-var sDatastoreSummary_datastoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreStatus", ID: &iDatastoreStatus, Members: &mDatastoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eDatastoreSummary_datastoreStatus})
-var sDatastoreSummary_datastoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDatastoreSummary_datastoreArn})
-var sDatastoreSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatastoreSummary_createdAt})
-var sDatastoreSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDatastoreSummary_updatedAt})
-var s_Date = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &e_Date})
-var s_DICOMAccessionNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMAccessionNumber, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMAccessionNumber})
-var s_DICOMAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMAttribute, Traits: &t21, Type: smithy.ShapeTypeBlob, Ext: &e_DICOMAttribute})
-var sDICOMImportJobProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDICOMImportJobProperties, Members: &mDICOMImportJobProperties, Type: smithy.ShapeTypeStructure, Ext: &eDICOMImportJobProperties})
-var sDICOMImportJobProperties_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eDICOMImportJobProperties_jobId})
-var sDICOMImportJobProperties_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eDICOMImportJobProperties_jobName})
-var sDICOMImportJobProperties_jobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eDICOMImportJobProperties_jobStatus})
-var sDICOMImportJobProperties_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eDICOMImportJobProperties_datastoreId})
-var sDICOMImportJobProperties_dataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataAccessRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eDICOMImportJobProperties_dataAccessRoleArn})
-var sDICOMImportJobProperties_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDICOMImportJobProperties_endedAt})
-var sDICOMImportJobProperties_submittedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submittedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDICOMImportJobProperties_submittedAt})
-var sDICOMImportJobProperties_inputS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputS3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eDICOMImportJobProperties_inputS3Uri})
-var sDICOMImportJobProperties_outputS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eDICOMImportJobProperties_outputS3Uri})
-var sDICOMImportJobProperties_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eDICOMImportJobProperties_message})
-var sDICOMImportJobProperties_importConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importConfiguration", ID: &iImportConfiguration, Members: &mImportConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eDICOMImportJobProperties_importConfiguration})
-var s_DICOMImportJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMImportJobSummaries, Members: &m_DICOMImportJobSummaries, Type: smithy.ShapeTypeList, Ext: &e_DICOMImportJobSummaries})
-var s_DICOMImportJobSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDICOMImportJobSummary, Members: &mDICOMImportJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DICOMImportJobSummaries_member})
-var sDICOMImportJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDICOMImportJobSummary, Members: &mDICOMImportJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eDICOMImportJobSummary})
-var sDICOMImportJobSummary_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eDICOMImportJobSummary_jobId})
-var sDICOMImportJobSummary_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eDICOMImportJobSummary_jobName})
-var sDICOMImportJobSummary_jobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eDICOMImportJobSummary_jobStatus})
-var sDICOMImportJobSummary_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eDICOMImportJobSummary_datastoreId})
-var sDICOMImportJobSummary_dataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataAccessRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eDICOMImportJobSummary_dataAccessRoleArn})
-var sDICOMImportJobSummary_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDICOMImportJobSummary_endedAt})
-var sDICOMImportJobSummary_submittedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submittedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDICOMImportJobSummary_submittedAt})
-var sDICOMImportJobSummary_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eDICOMImportJobSummary_message})
-var sDicomJsonMetadataImportConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDicomJsonMetadataImportConfiguration, Members: &mDicomJsonMetadataImportConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDicomJsonMetadataImportConfiguration})
-var sDicomJsonMetadataImportConfiguration_dicomMetadataMappings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dicomMetadataMappings", ID: &i_DicomMetadataMappings, Members: &m_DicomMetadataMappings, Type: smithy.ShapeTypeList, Ext: &eDicomJsonMetadataImportConfiguration_dicomMetadataMappings})
-var sDicomMetadataMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDicomMetadataMapping, Members: &mDicomMetadataMapping, Type: smithy.ShapeTypeStructure, Ext: &eDicomMetadataMapping})
-var sDicomMetadataMapping_studyInstanceUID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "studyInstanceUID", ID: &i_DICOMStudyInstanceUID, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDicomMetadataMapping_studyInstanceUID})
-var sDicomMetadataMapping_seriesInstanceUID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "seriesInstanceUID", ID: &i_DICOMSeriesInstanceUID, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDicomMetadataMapping_seriesInstanceUID})
-var sDicomMetadataMapping_metadataFilePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadataFilePath", ID: &i_MetadataFilePath, Type: smithy.ShapeTypeString, Ext: &eDicomMetadataMapping_metadataFilePath})
-var s_DicomMetadataMappings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DicomMetadataMappings, Members: &m_DicomMetadataMappings, Type: smithy.ShapeTypeList, Ext: &e_DicomMetadataMappings})
-var s_DicomMetadataMappings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDicomMetadataMapping, Members: &mDicomMetadataMapping, Type: smithy.ShapeTypeStructure, Ext: &e_DicomMetadataMappings_member})
-var s_DICOMNumberOfStudyRelatedInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMNumberOfStudyRelatedInstances, Type: smithy.ShapeTypeInteger, Ext: &e_DICOMNumberOfStudyRelatedInstances})
-var s_DICOMNumberOfStudyRelatedSeries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMNumberOfStudyRelatedSeries, Type: smithy.ShapeTypeInteger, Ext: &e_DICOMNumberOfStudyRelatedSeries})
-var s_DICOMPatientBirthDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMPatientBirthDate, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMPatientBirthDate})
-var s_DICOMPatientId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMPatientId, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMPatientId})
-var s_DICOMPatientName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMPatientName, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMPatientName})
-var s_DICOMPatientSex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMPatientSex, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMPatientSex})
-var s_DICOMSeriesBodyPart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMSeriesBodyPart, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMSeriesBodyPart})
-var s_DICOMSeriesInstanceUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMSeriesInstanceUID, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMSeriesInstanceUID})
-var s_DICOMSeriesModality = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMSeriesModality, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMSeriesModality})
-var s_DICOMSeriesNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMSeriesNumber, Traits: &t21, Type: smithy.ShapeTypeInteger, Ext: &e_DICOMSeriesNumber})
-var s_DICOMStudyDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMStudyDate, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMStudyDate})
-var sDICOMStudyDateAndTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDICOMStudyDateAndTime, Members: &mDICOMStudyDateAndTime, Type: smithy.ShapeTypeStructure, Ext: &eDICOMStudyDateAndTime})
-var sDICOMStudyDateAndTime_DICOMStudyDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMStudyDate", ID: &i_DICOMStudyDate, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMStudyDateAndTime_DICOMStudyDate})
-var sDICOMStudyDateAndTime_DICOMStudyTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMStudyTime", ID: &i_DICOMStudyTime, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMStudyDateAndTime_DICOMStudyTime})
-var s_DICOMStudyDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMStudyDescription, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMStudyDescription})
-var s_DICOMStudyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMStudyId, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMStudyId})
-var s_DICOMStudyInstanceUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMStudyInstanceUID, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMStudyInstanceUID})
-var s_DICOMStudyTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DICOMStudyTime, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_DICOMStudyTime})
-var sDICOMTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDICOMTags, Members: &mDICOMTags, Type: smithy.ShapeTypeStructure, Ext: &eDICOMTags})
-var sDICOMTags_DICOMPatientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMPatientId", ID: &i_DICOMPatientId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMPatientId})
-var sDICOMTags_DICOMPatientName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMPatientName", ID: &i_DICOMPatientName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMPatientName})
-var sDICOMTags_DICOMPatientBirthDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMPatientBirthDate", ID: &i_DICOMPatientBirthDate, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMPatientBirthDate})
-var sDICOMTags_DICOMPatientSex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMPatientSex", ID: &i_DICOMPatientSex, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMPatientSex})
-var sDICOMTags_DICOMStudyInstanceUID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMStudyInstanceUID", ID: &i_DICOMStudyInstanceUID, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMStudyInstanceUID})
-var sDICOMTags_DICOMStudyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMStudyId", ID: &i_DICOMStudyId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMStudyId})
-var sDICOMTags_DICOMStudyDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMStudyDescription", ID: &i_DICOMStudyDescription, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMStudyDescription})
-var sDICOMTags_DICOMNumberOfStudyRelatedSeries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMNumberOfStudyRelatedSeries", ID: &i_DICOMNumberOfStudyRelatedSeries, Type: smithy.ShapeTypeInteger, Ext: &eDICOMTags_DICOMNumberOfStudyRelatedSeries})
-var sDICOMTags_DICOMNumberOfStudyRelatedInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMNumberOfStudyRelatedInstances", ID: &i_DICOMNumberOfStudyRelatedInstances, Type: smithy.ShapeTypeInteger, Ext: &eDICOMTags_DICOMNumberOfStudyRelatedInstances})
-var sDICOMTags_DICOMAccessionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMAccessionNumber", ID: &i_DICOMAccessionNumber, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMAccessionNumber})
-var sDICOMTags_DICOMSeriesInstanceUID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMSeriesInstanceUID", ID: &i_DICOMSeriesInstanceUID, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMSeriesInstanceUID})
-var sDICOMTags_DICOMSeriesModality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMSeriesModality", ID: &i_DICOMSeriesModality, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMSeriesModality})
-var sDICOMTags_DICOMSeriesBodyPart = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMSeriesBodyPart", ID: &i_DICOMSeriesBodyPart, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMSeriesBodyPart})
-var sDICOMTags_DICOMSeriesNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMSeriesNumber", ID: &i_DICOMSeriesNumber, Traits: &t22, Type: smithy.ShapeTypeInteger, Ext: &eDICOMTags_DICOMSeriesNumber})
-var sDICOMTags_DICOMStudyDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMStudyDate", ID: &i_DICOMStudyDate, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMStudyDate})
-var sDICOMTags_DICOMStudyTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMStudyTime", ID: &i_DICOMStudyTime, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eDICOMTags_DICOMStudyTime})
-var sDICOMUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDICOMUpdates, Members: &mDICOMUpdates, Type: smithy.ShapeTypeStructure, Ext: &eDICOMUpdates})
-var sDICOMUpdates_removableAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "removableAttributes", ID: &i_DICOMAttribute, Traits: &t22, Type: smithy.ShapeTypeBlob, Ext: &eDICOMUpdates_removableAttributes})
-var sDICOMUpdates_updatableAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatableAttributes", ID: &i_DICOMAttribute, Traits: &t22, Type: smithy.ShapeTypeBlob, Ext: &eDICOMUpdates_updatableAttributes})
-var s_ImageFrameId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageFrameId, Type: smithy.ShapeTypeString, Ext: &e_ImageFrameId})
-var sImageFrameInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageFrameInformation, Members: &mImageFrameInformation, Type: smithy.ShapeTypeStructure, Ext: &eImageFrameInformation})
-var sImageFrameInformation_imageFrameId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageFrameId", ID: &i_ImageFrameId, Type: smithy.ShapeTypeString, Ext: &eImageFrameInformation_imageFrameId})
-var s_ImageSetExternalVersionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageSetExternalVersionId, Type: smithy.ShapeTypeString, Ext: &e_ImageSetExternalVersionId})
-var s_ImageSetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageSetId, Type: smithy.ShapeTypeString, Ext: &e_ImageSetId})
-var s_ImageSetMetadataBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageSetMetadataBlob, Traits: &t23, Type: smithy.ShapeTypeBlob, Ext: &e_ImageSetMetadataBlob})
-var sImageSetProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageSetProperties, Members: &mImageSetProperties, Type: smithy.ShapeTypeStructure, Ext: &eImageSetProperties})
-var sImageSetProperties_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Type: smithy.ShapeTypeString, Ext: &eImageSetProperties_imageSetId})
-var sImageSetProperties_versionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionId", ID: &i_ImageSetExternalVersionId, Type: smithy.ShapeTypeString, Ext: &eImageSetProperties_versionId})
-var sImageSetProperties_imageSetState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetState", ID: &iImageSetState, Members: &mImageSetState, Type: smithy.ShapeTypeEnum, Ext: &eImageSetProperties_imageSetState})
-var sImageSetProperties_ImageSetWorkflowStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageSetWorkflowStatus", ID: &iImageSetWorkflowStatus, Members: &mImageSetWorkflowStatus, Type: smithy.ShapeTypeEnum, Ext: &eImageSetProperties_ImageSetWorkflowStatus})
-var sImageSetProperties_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eImageSetProperties_createdAt})
-var sImageSetProperties_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eImageSetProperties_updatedAt})
-var sImageSetProperties_deletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eImageSetProperties_deletedAt})
-var sImageSetProperties_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eImageSetProperties_message})
-var sImageSetProperties_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &iOverrides, Members: &mOverrides, Type: smithy.ShapeTypeStructure, Ext: &eImageSetProperties_overrides})
-var sImageSetProperties_isPrimary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPrimary", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eImageSetProperties_isPrimary})
-var s_ImageSetPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageSetPropertiesList, Members: &m_ImageSetPropertiesList, Type: smithy.ShapeTypeList, Ext: &e_ImageSetPropertiesList})
-var s_ImageSetPropertiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImageSetProperties, Members: &mImageSetProperties, Type: smithy.ShapeTypeStructure, Ext: &e_ImageSetPropertiesList_member})
-var s_ImageSetsMetadataSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageSetsMetadataSummaries, Members: &m_ImageSetsMetadataSummaries, Type: smithy.ShapeTypeList, Ext: &e_ImageSetsMetadataSummaries})
-var s_ImageSetsMetadataSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImageSetsMetadataSummary, Members: &mImageSetsMetadataSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ImageSetsMetadataSummaries_member})
-var sImageSetsMetadataSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageSetsMetadataSummary, Members: &mImageSetsMetadataSummary, Type: smithy.ShapeTypeStructure, Ext: &eImageSetsMetadataSummary})
-var sImageSetsMetadataSummary_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Type: smithy.ShapeTypeString, Ext: &eImageSetsMetadataSummary_imageSetId})
-var sImageSetsMetadataSummary_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eImageSetsMetadataSummary_version})
-var sImageSetsMetadataSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eImageSetsMetadataSummary_createdAt})
-var sImageSetsMetadataSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eImageSetsMetadataSummary_updatedAt})
-var sImageSetsMetadataSummary_lastAccessedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAccessedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eImageSetsMetadataSummary_lastAccessedAt})
-var sImageSetsMetadataSummary_storageTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageTier", ID: &iStorageTier, Members: &mStorageTier, Type: smithy.ShapeTypeEnum, Ext: &eImageSetsMetadataSummary_storageTier})
-var sImageSetsMetadataSummary_DICOMTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMTags", ID: &iDICOMTags, Members: &mDICOMTags, Type: smithy.ShapeTypeStructure, Ext: &eImageSetsMetadataSummary_DICOMTags})
-var sImageSetsMetadataSummary_isPrimary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPrimary", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eImageSetsMetadataSummary_isPrimary})
-var sImageSetState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageSetState, Members: &mImageSetState, Type: smithy.ShapeTypeEnum, Ext: &eImageSetState})
-var sImageSetState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetState_ACTIVE})
-var sImageSetState_LOCKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetState_LOCKED})
-var sImageSetState_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetState_DELETED})
-var sImageSetWorkflowStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageSetWorkflowStatus, Members: &mImageSetWorkflowStatus, Type: smithy.ShapeTypeEnum, Ext: &eImageSetWorkflowStatus})
-var sImageSetWorkflowStatus_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_CREATED})
-var sImageSetWorkflowStatus_COPIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COPIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_COPIED})
-var sImageSetWorkflowStatus_COPYING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COPYING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_COPYING})
-var sImageSetWorkflowStatus_COPYING_WITH_READ_ONLY_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COPYING_WITH_READ_ONLY_ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_COPYING_WITH_READ_ONLY_ACCESS})
-var sImageSetWorkflowStatus_COPY_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COPY_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_COPY_FAILED})
-var sImageSetWorkflowStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_UPDATING})
-var sImageSetWorkflowStatus_UPDATING_FOR_STUDY_CONSISTENCY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING_FOR_STUDY_CONSISTENCY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_UPDATING_FOR_STUDY_CONSISTENCY})
-var sImageSetWorkflowStatus_UPDATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_UPDATED})
-var sImageSetWorkflowStatus_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_UPDATE_FAILED})
-var sImageSetWorkflowStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_DELETING})
-var sImageSetWorkflowStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_DELETED})
-var sImageSetWorkflowStatus_IMPORTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_IMPORTING})
-var sImageSetWorkflowStatus_IMPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_IMPORTED})
-var sImageSetWorkflowStatus_IMPORT_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORT_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSetWorkflowStatus_IMPORT_FAILED})
-var sImportConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportConfiguration, Members: &mImportConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eImportConfiguration})
-var sImportConfiguration_dicomJsonMetadataImportConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dicomJsonMetadataImportConfiguration", ID: &iDicomJsonMetadataImportConfiguration, Members: &mDicomJsonMetadataImportConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eImportConfiguration_dicomJsonMetadataImportConfiguration})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_JobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &e_JobId})
-var s_JobName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &e_JobName})
-var sJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eJobStatus})
-var sJobStatus_SUBMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_SUBMITTED})
-var sJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_IN_PROGRESS})
-var sJobStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_COMPLETED})
-var sJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_FAILED})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_LambdaArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &e_LambdaArn})
-var sLosslessStorageFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLosslessStorageFormat, Members: &mLosslessStorageFormat, Type: smithy.ShapeTypeEnum, Ext: &eLosslessStorageFormat})
-var sLosslessStorageFormat_HTJ2K = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTJ2K", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLosslessStorageFormat_HTJ2K})
-var sLosslessStorageFormat_JPEG_2000_LOSSLESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JPEG_2000_LOSSLESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLosslessStorageFormat_JPEG_2000_LOSSLESS})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var sMetadataCopies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetadataCopies, Members: &mMetadataCopies, Type: smithy.ShapeTypeStructure, Ext: &eMetadataCopies})
-var sMetadataCopies_copiableAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copiableAttributes", ID: &i_CopiableAttributes, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eMetadataCopies_copiableAttributes})
-var s_MetadataFilePath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetadataFilePath, Type: smithy.ShapeTypeString, Ext: &e_MetadataFilePath})
-var sMetadataUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetadataUpdates, Members: &mMetadataUpdates, Type: smithy.ShapeTypeUnion, Ext: &eMetadataUpdates})
-var sMetadataUpdates_DICOMUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMUpdates", ID: &iDICOMUpdates, Members: &mDICOMUpdates, Type: smithy.ShapeTypeStructure, Ext: &eMetadataUpdates_DICOMUpdates})
-var sMetadataUpdates_revertToVersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revertToVersionId", ID: &i_ImageSetExternalVersionId, Type: smithy.ShapeTypeString, Ext: &eMetadataUpdates_revertToVersionId})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNotAcceptableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotAcceptableException, Members: &mNotAcceptableException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eNotAcceptableException})
-var sNotAcceptableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNotAcceptableException_message})
-var sOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperator, Members: &mOperator, Type: smithy.ShapeTypeEnum, Ext: &eOperator})
-var sOperator_EQUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_EQUAL})
-var sOperator_BETWEEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BETWEEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_BETWEEN})
-var sOverrides = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOverrides, Members: &mOverrides, Type: smithy.ShapeTypeStructure, Ext: &eOverrides})
-var sOverrides_forced = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forced", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eOverrides_forced})
-var s_PayloadBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PayloadBlob, Traits: &t23, Type: smithy.ShapeTypeBlob, Ext: &e_PayloadBlob})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var s_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &e_S3Uri})
-var sSearchByAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchByAttributeValue, Members: &mSearchByAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eSearchByAttributeValue})
-var sSearchByAttributeValue_DICOMPatientId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMPatientId", ID: &i_DICOMPatientId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eSearchByAttributeValue_DICOMPatientId})
-var sSearchByAttributeValue_DICOMAccessionNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMAccessionNumber", ID: &i_DICOMAccessionNumber, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eSearchByAttributeValue_DICOMAccessionNumber})
-var sSearchByAttributeValue_DICOMStudyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMStudyId", ID: &i_DICOMStudyId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eSearchByAttributeValue_DICOMStudyId})
-var sSearchByAttributeValue_DICOMStudyInstanceUID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMStudyInstanceUID", ID: &i_DICOMStudyInstanceUID, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eSearchByAttributeValue_DICOMStudyInstanceUID})
-var sSearchByAttributeValue_DICOMSeriesInstanceUID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMSeriesInstanceUID", ID: &i_DICOMSeriesInstanceUID, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eSearchByAttributeValue_DICOMSeriesInstanceUID})
-var sSearchByAttributeValue_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSearchByAttributeValue_createdAt})
-var sSearchByAttributeValue_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSearchByAttributeValue_updatedAt})
-var sSearchByAttributeValue_DICOMStudyDateAndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMStudyDateAndTime", ID: &iDICOMStudyDateAndTime, Members: &mDICOMStudyDateAndTime, Type: smithy.ShapeTypeStructure, Ext: &eSearchByAttributeValue_DICOMStudyDateAndTime})
-var sSearchByAttributeValue_isPrimary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPrimary", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSearchByAttributeValue_isPrimary})
-var s_SearchByAttributeValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchByAttributeValues, Members: &m_SearchByAttributeValues, Type: smithy.ShapeTypeList, Ext: &e_SearchByAttributeValues})
-var s_SearchByAttributeValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchByAttributeValue, Members: &mSearchByAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &e_SearchByAttributeValues_member})
-var sSearchCriteria = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchCriteria, Members: &mSearchCriteria, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eSearchCriteria})
-var sSearchCriteria_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SearchFilters, Members: &m_SearchFilters, Type: smithy.ShapeTypeList, Ext: &eSearchCriteria_filters})
-var sSearchCriteria_sort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sort", ID: &iSort, Members: &mSort, Type: smithy.ShapeTypeStructure, Ext: &eSearchCriteria_sort})
-var sSearchFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchFilter, Members: &mSearchFilter, Type: smithy.ShapeTypeStructure, Ext: &eSearchFilter})
-var sSearchFilter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_SearchByAttributeValues, Members: &m_SearchByAttributeValues, Type: smithy.ShapeTypeList, Ext: &eSearchFilter_values})
-var sSearchFilter_operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operator", ID: &iOperator, Members: &mOperator, Type: smithy.ShapeTypeEnum, Ext: &eSearchFilter_operator})
-var s_SearchFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchFilters, Members: &m_SearchFilters, Type: smithy.ShapeTypeList, Ext: &e_SearchFilters})
-var s_SearchFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchFilter, Members: &mSearchFilter, Type: smithy.ShapeTypeStructure, Ext: &e_SearchFilters_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sSort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSort, Members: &mSort, Type: smithy.ShapeTypeStructure, Ext: &eSort})
-var sSort_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSort_sortOrder})
-var sSort_sortField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortField", ID: &iSortField, Members: &mSortField, Type: smithy.ShapeTypeEnum, Ext: &eSort_sortField})
-var sSortField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortField, Members: &mSortField, Type: smithy.ShapeTypeEnum, Ext: &eSortField})
-var sSortField_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortField_updatedAt})
-var sSortField_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortField_createdAt})
-var sSortField_DICOMStudyDateAndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICOMStudyDateAndTime", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortField_DICOMStudyDateAndTime})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASC})
-var sSortOrder_DESC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESC})
-var sStorageTier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStorageTier, Members: &mStorageTier, Type: smithy.ShapeTypeEnum, Ext: &eStorageTier})
-var sStorageTier_FREQUENT_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FREQUENT_ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStorageTier_FREQUENT_ACCESS})
-var sStorageTier_ARCHIVE_INSTANT_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARCHIVE_INSTANT_ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStorageTier_ARCHIVE_INSTANT_ACCESS})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sCopyImageSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyImageSetRequest, Members: &mCopyImageSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCopyImageSetRequest})
-var sCopyImageSetRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCopyImageSetRequest_datastoreId})
-var sCopyImageSetRequest_sourceImageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceImageSetId", ID: &i_ImageSetId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCopyImageSetRequest_sourceImageSetId})
-var sCopyImageSetRequest_copyImageSetInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copyImageSetInformation", ID: &iCopyImageSetInformation, Members: &mCopyImageSetInformation, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eCopyImageSetRequest_copyImageSetInformation})
-var sCopyImageSetRequest_force = smithy.NewStaticSchema(smithy.StaticSchema{Member: "force", ID: &pBoolean, Traits: &t31, Type: smithy.ShapeTypeBoolean, Ext: &eCopyImageSetRequest_force})
-var sCopyImageSetRequest_promoteToPrimary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "promoteToPrimary", ID: &pBoolean, Traits: &t32, Type: smithy.ShapeTypeBoolean, Ext: &eCopyImageSetRequest_promoteToPrimary})
-var sCopyImageSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyImageSetResponse, Members: &mCopyImageSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCopyImageSetResponse})
-var sCopyImageSetResponse_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eCopyImageSetResponse_datastoreId})
-var sCopyImageSetResponse_sourceImageSetProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceImageSetProperties", ID: &iCopySourceImageSetProperties, Members: &mCopySourceImageSetProperties, Type: smithy.ShapeTypeStructure, Ext: &eCopyImageSetResponse_sourceImageSetProperties})
-var sCopyImageSetResponse_destinationImageSetProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationImageSetProperties", ID: &iCopyDestinationImageSetProperties, Members: &mCopyDestinationImageSetProperties, Type: smithy.ShapeTypeStructure, Ext: &eCopyImageSetResponse_destinationImageSetProperties})
-var sCreateDatastoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatastoreRequest, Members: &mCreateDatastoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatastoreRequest})
-var sCreateDatastoreRequest_datastoreName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreName", ID: &i_DatastoreName, Type: smithy.ShapeTypeString, Ext: &eCreateDatastoreRequest_datastoreName})
-var sCreateDatastoreRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateDatastoreRequest_clientToken})
-var sCreateDatastoreRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDatastoreRequest_tags})
-var sCreateDatastoreRequest_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateDatastoreRequest_kmsKeyArn})
-var sCreateDatastoreRequest_lambdaAuthorizerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaAuthorizerArn", ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &eCreateDatastoreRequest_lambdaAuthorizerArn})
-var sCreateDatastoreRequest_losslessStorageFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "losslessStorageFormat", ID: &iLosslessStorageFormat, Members: &mLosslessStorageFormat, Type: smithy.ShapeTypeEnum, Ext: &eCreateDatastoreRequest_losslessStorageFormat})
-var sCreateDatastoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDatastoreResponse, Members: &mCreateDatastoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateDatastoreResponse})
-var sCreateDatastoreResponse_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eCreateDatastoreResponse_datastoreId})
-var sCreateDatastoreResponse_datastoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreStatus", ID: &iDatastoreStatus, Members: &mDatastoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateDatastoreResponse_datastoreStatus})
-var sDeleteDatastoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDatastoreRequest, Members: &mDeleteDatastoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDatastoreRequest})
-var sDeleteDatastoreRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eDeleteDatastoreRequest_datastoreId})
-var sDeleteDatastoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDatastoreResponse, Members: &mDeleteDatastoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDatastoreResponse})
-var sDeleteDatastoreResponse_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eDeleteDatastoreResponse_datastoreId})
-var sDeleteDatastoreResponse_datastoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreStatus", ID: &iDatastoreStatus, Members: &mDatastoreStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteDatastoreResponse_datastoreStatus})
-var sDeleteImageSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteImageSetRequest, Members: &mDeleteImageSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteImageSetRequest})
-var sDeleteImageSetRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eDeleteImageSetRequest_datastoreId})
-var sDeleteImageSetRequest_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eDeleteImageSetRequest_imageSetId})
-var sDeleteImageSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteImageSetResponse, Members: &mDeleteImageSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteImageSetResponse})
-var sDeleteImageSetResponse_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eDeleteImageSetResponse_datastoreId})
-var sDeleteImageSetResponse_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Type: smithy.ShapeTypeString, Ext: &eDeleteImageSetResponse_imageSetId})
-var sDeleteImageSetResponse_imageSetState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetState", ID: &iImageSetState, Members: &mImageSetState, Type: smithy.ShapeTypeEnum, Ext: &eDeleteImageSetResponse_imageSetState})
-var sDeleteImageSetResponse_imageSetWorkflowStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetWorkflowStatus", ID: &iImageSetWorkflowStatus, Members: &mImageSetWorkflowStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteImageSetResponse_imageSetWorkflowStatus})
-var sGetDatastoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDatastoreRequest, Members: &mGetDatastoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDatastoreRequest})
-var sGetDatastoreRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetDatastoreRequest_datastoreId})
-var sGetDatastoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDatastoreResponse, Members: &mGetDatastoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDatastoreResponse})
-var sGetDatastoreResponse_datastoreProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreProperties", ID: &iDatastoreProperties, Members: &mDatastoreProperties, Type: smithy.ShapeTypeStructure, Ext: &eGetDatastoreResponse_datastoreProperties})
-var sGetDICOMImportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDICOMImportJobRequest, Members: &mGetDICOMImportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDICOMImportJobRequest})
-var sGetDICOMImportJobRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetDICOMImportJobRequest_datastoreId})
-var sGetDICOMImportJobRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetDICOMImportJobRequest_jobId})
-var sGetDICOMImportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDICOMImportJobResponse, Members: &mGetDICOMImportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDICOMImportJobResponse})
-var sGetDICOMImportJobResponse_jobProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobProperties", ID: &iDICOMImportJobProperties, Members: &mDICOMImportJobProperties, Type: smithy.ShapeTypeStructure, Ext: &eGetDICOMImportJobResponse_jobProperties})
-var sGetImageFrameRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImageFrameRequest, Members: &mGetImageFrameRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetImageFrameRequest})
-var sGetImageFrameRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetImageFrameRequest_datastoreId})
-var sGetImageFrameRequest_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetImageFrameRequest_imageSetId})
-var sGetImageFrameRequest_imageFrameInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageFrameInformation", ID: &iImageFrameInformation, Members: &mImageFrameInformation, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eGetImageFrameRequest_imageFrameInformation})
-var sGetImageFrameResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImageFrameResponse, Members: &mGetImageFrameResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetImageFrameResponse})
-var sGetImageFrameResponse_imageFrameBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageFrameBlob", ID: &i_PayloadBlob, Traits: &t33, Type: smithy.ShapeTypeBlob, Ext: &eGetImageFrameResponse_imageFrameBlob})
-var sGetImageFrameResponse_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &pString, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetImageFrameResponse_contentType})
-var sGetImageSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImageSetRequest, Members: &mGetImageSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetImageSetRequest})
-var sGetImageSetRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetImageSetRequest_datastoreId})
-var sGetImageSetRequest_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetImageSetRequest_imageSetId})
-var sGetImageSetRequest_versionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionId", ID: &i_ImageSetExternalVersionId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetImageSetRequest_versionId})
-var sGetImageSetMetadataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImageSetMetadataRequest, Members: &mGetImageSetMetadataRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetImageSetMetadataRequest})
-var sGetImageSetMetadataRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetImageSetMetadataRequest_datastoreId})
-var sGetImageSetMetadataRequest_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetImageSetMetadataRequest_imageSetId})
-var sGetImageSetMetadataRequest_versionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionId", ID: &i_ImageSetExternalVersionId, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetImageSetMetadataRequest_versionId})
-var sGetImageSetMetadataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImageSetMetadataResponse, Members: &mGetImageSetMetadataResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetImageSetMetadataResponse})
-var sGetImageSetMetadataResponse_imageSetMetadataBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetMetadataBlob", ID: &i_ImageSetMetadataBlob, Traits: &t33, Type: smithy.ShapeTypeBlob, Ext: &eGetImageSetMetadataResponse_imageSetMetadataBlob})
-var sGetImageSetMetadataResponse_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &pString, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetImageSetMetadataResponse_contentType})
-var sGetImageSetMetadataResponse_contentEncoding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentEncoding", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eGetImageSetMetadataResponse_contentEncoding})
-var sGetImageSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImageSetResponse, Members: &mGetImageSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetImageSetResponse})
-var sGetImageSetResponse_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eGetImageSetResponse_datastoreId})
-var sGetImageSetResponse_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Type: smithy.ShapeTypeString, Ext: &eGetImageSetResponse_imageSetId})
-var sGetImageSetResponse_versionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionId", ID: &i_ImageSetExternalVersionId, Type: smithy.ShapeTypeString, Ext: &eGetImageSetResponse_versionId})
-var sGetImageSetResponse_imageSetState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetState", ID: &iImageSetState, Members: &mImageSetState, Type: smithy.ShapeTypeEnum, Ext: &eGetImageSetResponse_imageSetState})
-var sGetImageSetResponse_imageSetWorkflowStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetWorkflowStatus", ID: &iImageSetWorkflowStatus, Members: &mImageSetWorkflowStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetImageSetResponse_imageSetWorkflowStatus})
-var sGetImageSetResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImageSetResponse_createdAt})
-var sGetImageSetResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImageSetResponse_updatedAt})
-var sGetImageSetResponse_deletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImageSetResponse_deletedAt})
-var sGetImageSetResponse_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eGetImageSetResponse_message})
-var sGetImageSetResponse_imageSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetImageSetResponse_imageSetArn})
-var sGetImageSetResponse_overrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overrides", ID: &iOverrides, Members: &mOverrides, Type: smithy.ShapeTypeStructure, Ext: &eGetImageSetResponse_overrides})
-var sGetImageSetResponse_isPrimary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isPrimary", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetImageSetResponse_isPrimary})
-var sGetImageSetResponse_lastAccessedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAccessedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImageSetResponse_lastAccessedAt})
-var sGetImageSetResponse_storageTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageTier", ID: &iStorageTier, Members: &mStorageTier, Type: smithy.ShapeTypeEnum, Ext: &eGetImageSetResponse_storageTier})
-var sListDatastoresRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatastoresRequest, Members: &mListDatastoresRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDatastoresRequest})
-var sListDatastoresRequest_datastoreStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreStatus", ID: &iDatastoreStatus, Members: &mDatastoreStatus, Traits: &t37, Type: smithy.ShapeTypeEnum, Ext: &eListDatastoresRequest_datastoreStatus})
-var sListDatastoresRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListDatastoresRequest_nextToken})
-var sListDatastoresRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListDatastoresRequest_maxResults})
-var sListDatastoresResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDatastoresResponse, Members: &mListDatastoresResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDatastoresResponse})
-var sListDatastoresResponse_datastoreSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreSummaries", ID: &i_DatastoreSummaries, Members: &m_DatastoreSummaries, Type: smithy.ShapeTypeList, Ext: &eListDatastoresResponse_datastoreSummaries})
-var sListDatastoresResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDatastoresResponse_nextToken})
-var sListDICOMImportJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDICOMImportJobsRequest, Members: &mListDICOMImportJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDICOMImportJobsRequest})
-var sListDICOMImportJobsRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListDICOMImportJobsRequest_datastoreId})
-var sListDICOMImportJobsRequest_jobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobStatus", ID: &iJobStatus, Members: &mJobStatus, Traits: &t40, Type: smithy.ShapeTypeEnum, Ext: &eListDICOMImportJobsRequest_jobStatus})
-var sListDICOMImportJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListDICOMImportJobsRequest_nextToken})
-var sListDICOMImportJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListDICOMImportJobsRequest_maxResults})
-var sListDICOMImportJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDICOMImportJobsResponse, Members: &mListDICOMImportJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDICOMImportJobsResponse})
-var sListDICOMImportJobsResponse_jobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobSummaries", ID: &i_DICOMImportJobSummaries, Members: &m_DICOMImportJobSummaries, Type: smithy.ShapeTypeList, Ext: &eListDICOMImportJobsResponse_jobSummaries})
-var sListDICOMImportJobsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDICOMImportJobsResponse_nextToken})
-var sListImageSetVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImageSetVersionsRequest, Members: &mListImageSetVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListImageSetVersionsRequest})
-var sListImageSetVersionsRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListImageSetVersionsRequest_datastoreId})
-var sListImageSetVersionsRequest_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListImageSetVersionsRequest_imageSetId})
-var sListImageSetVersionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eListImageSetVersionsRequest_nextToken})
-var sListImageSetVersionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eListImageSetVersionsRequest_maxResults})
-var sListImageSetVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListImageSetVersionsResponse, Members: &mListImageSetVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListImageSetVersionsResponse})
-var sListImageSetVersionsResponse_imageSetPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetPropertiesList", ID: &i_ImageSetPropertiesList, Members: &m_ImageSetPropertiesList, Type: smithy.ShapeTypeList, Ext: &eListImageSetVersionsResponse_imageSetPropertiesList})
-var sListImageSetVersionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListImageSetVersionsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sSearchImageSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchImageSetsRequest, Members: &mSearchImageSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchImageSetsRequest})
-var sSearchImageSetsRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eSearchImageSetsRequest_datastoreId})
-var sSearchImageSetsRequest_searchCriteria = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchCriteria", ID: &iSearchCriteria, Members: &mSearchCriteria, Traits: &t41, Type: smithy.ShapeTypeStructure, Ext: &eSearchImageSetsRequest_searchCriteria})
-var sSearchImageSetsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eSearchImageSetsRequest_maxResults})
-var sSearchImageSetsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eSearchImageSetsRequest_nextToken})
-var sSearchImageSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchImageSetsResponse, Members: &mSearchImageSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchImageSetsResponse})
-var sSearchImageSetsResponse_imageSetsMetadataSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetsMetadataSummaries", ID: &i_ImageSetsMetadataSummaries, Members: &m_ImageSetsMetadataSummaries, Type: smithy.ShapeTypeList, Ext: &eSearchImageSetsResponse_imageSetsMetadataSummaries})
-var sSearchImageSetsResponse_sort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sort", ID: &iSort, Members: &mSort, Type: smithy.ShapeTypeStructure, Ext: &eSearchImageSetsResponse_sort})
-var sSearchImageSetsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchImageSetsResponse_nextToken})
-var sStartDICOMImportJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDICOMImportJobRequest, Members: &mStartDICOMImportJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDICOMImportJobRequest})
-var sStartDICOMImportJobRequest_jobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobName", ID: &i_JobName, Type: smithy.ShapeTypeString, Ext: &eStartDICOMImportJobRequest_jobName})
-var sStartDICOMImportJobRequest_dataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataAccessRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eStartDICOMImportJobRequest_dataAccessRoleArn})
-var sStartDICOMImportJobRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartDICOMImportJobRequest_clientToken})
-var sStartDICOMImportJobRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eStartDICOMImportJobRequest_datastoreId})
-var sStartDICOMImportJobRequest_inputS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputS3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eStartDICOMImportJobRequest_inputS3Uri})
-var sStartDICOMImportJobRequest_outputS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eStartDICOMImportJobRequest_outputS3Uri})
-var sStartDICOMImportJobRequest_inputOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputOwnerAccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eStartDICOMImportJobRequest_inputOwnerAccountId})
-var sStartDICOMImportJobRequest_importConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importConfiguration", ID: &iImportConfiguration, Members: &mImportConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eStartDICOMImportJobRequest_importConfiguration})
-var sStartDICOMImportJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDICOMImportJobResponse, Members: &mStartDICOMImportJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartDICOMImportJobResponse})
-var sStartDICOMImportJobResponse_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eStartDICOMImportJobResponse_datastoreId})
-var sStartDICOMImportJobResponse_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartDICOMImportJobResponse_jobId})
-var sStartDICOMImportJobResponse_jobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartDICOMImportJobResponse_jobStatus})
-var sStartDICOMImportJobResponse_submittedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submittedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eStartDICOMImportJobResponse_submittedAt})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t42, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateImageSetMetadataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateImageSetMetadataRequest, Members: &mUpdateImageSetMetadataRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateImageSetMetadataRequest})
-var sUpdateImageSetMetadataRequest_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateImageSetMetadataRequest_datastoreId})
-var sUpdateImageSetMetadataRequest_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateImageSetMetadataRequest_imageSetId})
-var sUpdateImageSetMetadataRequest_latestVersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestVersionId", ID: &i_ImageSetExternalVersionId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eUpdateImageSetMetadataRequest_latestVersionId})
-var sUpdateImageSetMetadataRequest_force = smithy.NewStaticSchema(smithy.StaticSchema{Member: "force", ID: &pBoolean, Traits: &t31, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateImageSetMetadataRequest_force})
-var sUpdateImageSetMetadataRequest_includeStudyImageSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeStudyImageSets", ID: &pBoolean, Traits: &t44, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateImageSetMetadataRequest_includeStudyImageSets})
-var sUpdateImageSetMetadataRequest_updateImageSetMetadataUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateImageSetMetadataUpdates", ID: &iMetadataUpdates, Members: &mMetadataUpdates, Traits: &t30, Type: smithy.ShapeTypeUnion, Ext: &eUpdateImageSetMetadataRequest_updateImageSetMetadataUpdates})
-var sUpdateImageSetMetadataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateImageSetMetadataResponse, Members: &mUpdateImageSetMetadataResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateImageSetMetadataResponse})
-var sUpdateImageSetMetadataResponse_datastoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datastoreId", ID: &i_DatastoreId, Type: smithy.ShapeTypeString, Ext: &eUpdateImageSetMetadataResponse_datastoreId})
-var sUpdateImageSetMetadataResponse_imageSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetId", ID: &i_ImageSetId, Type: smithy.ShapeTypeString, Ext: &eUpdateImageSetMetadataResponse_imageSetId})
-var sUpdateImageSetMetadataResponse_latestVersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestVersionId", ID: &i_ImageSetExternalVersionId, Type: smithy.ShapeTypeString, Ext: &eUpdateImageSetMetadataResponse_latestVersionId})
-var sUpdateImageSetMetadataResponse_imageSetState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetState", ID: &iImageSetState, Members: &mImageSetState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateImageSetMetadataResponse_imageSetState})
-var sUpdateImageSetMetadataResponse_imageSetWorkflowStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageSetWorkflowStatus", ID: &iImageSetWorkflowStatus, Members: &mImageSetWorkflowStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateImageSetMetadataResponse_imageSetWorkflowStatus})
-var sUpdateImageSetMetadataResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateImageSetMetadataResponse_createdAt})
-var sUpdateImageSetMetadataResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateImageSetMetadataResponse_updatedAt})
-var sUpdateImageSetMetadataResponse_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eUpdateImageSetMetadataResponse_message})
-
-var CopyImageSet = &sCopyImageSet
-
-var CreateDatastore = &sCreateDatastore
-
-var DeleteDatastore = &sDeleteDatastore
-
-var DeleteImageSet = &sDeleteImageSet
-
-var GetDatastore = &sGetDatastore
-
-var GetDICOMImportJob = &sGetDICOMImportJob
-
-var GetImageFrame = &sGetImageFrame
-
-var GetImageSet = &sGetImageSet
-
-var GetImageSetMetadata = &sGetImageSetMetadata
-
-var ListDatastores = &sListDatastores
-
-var ListDICOMImportJobs = &sListDICOMImportJobs
-
-var ListImageSetVersions = &sListImageSetVersions
-
-var ListTagsForResource = &sListTagsForResource
-
-var SearchImageSets = &sSearchImageSets
-
-var StartDICOMImportJob = &sStartDICOMImportJob
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateImageSetMetadata = &sUpdateImageSetMetadata
-
-var _AHIGatewayService = &s_AHIGatewayService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _Arn = &s_Arn
-
-var _AwsAccountId = &s_AwsAccountId
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_message = &sBadRequestException_message
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var _CopiableAttributes = &s_CopiableAttributes
-
-var CopyDestinationImageSet = &sCopyDestinationImageSet
-var CopyDestinationImageSet_imageSetId = &sCopyDestinationImageSet_imageSetId
-var CopyDestinationImageSet_latestVersionId = &sCopyDestinationImageSet_latestVersionId
-
-var CopyDestinationImageSetProperties = &sCopyDestinationImageSetProperties
-var CopyDestinationImageSetProperties_imageSetId = &sCopyDestinationImageSetProperties_imageSetId
-var CopyDestinationImageSetProperties_latestVersionId = &sCopyDestinationImageSetProperties_latestVersionId
-var CopyDestinationImageSetProperties_imageSetState = &sCopyDestinationImageSetProperties_imageSetState
-var CopyDestinationImageSetProperties_imageSetWorkflowStatus = &sCopyDestinationImageSetProperties_imageSetWorkflowStatus
-var CopyDestinationImageSetProperties_createdAt = &sCopyDestinationImageSetProperties_createdAt
-var CopyDestinationImageSetProperties_updatedAt = &sCopyDestinationImageSetProperties_updatedAt
-var CopyDestinationImageSetProperties_imageSetArn = &sCopyDestinationImageSetProperties_imageSetArn
-
-var CopyImageSetInformation = &sCopyImageSetInformation
-var CopyImageSetInformation_sourceImageSet = &sCopyImageSetInformation_sourceImageSet
-var CopyImageSetInformation_destinationImageSet = &sCopyImageSetInformation_destinationImageSet
-
-var CopySourceImageSetInformation = &sCopySourceImageSetInformation
-var CopySourceImageSetInformation_latestVersionId = &sCopySourceImageSetInformation_latestVersionId
-var CopySourceImageSetInformation_DICOMCopies = &sCopySourceImageSetInformation_DICOMCopies
-
-var CopySourceImageSetProperties = &sCopySourceImageSetProperties
-var CopySourceImageSetProperties_imageSetId = &sCopySourceImageSetProperties_imageSetId
-var CopySourceImageSetProperties_latestVersionId = &sCopySourceImageSetProperties_latestVersionId
-var CopySourceImageSetProperties_imageSetState = &sCopySourceImageSetProperties_imageSetState
-var CopySourceImageSetProperties_imageSetWorkflowStatus = &sCopySourceImageSetProperties_imageSetWorkflowStatus
-var CopySourceImageSetProperties_createdAt = &sCopySourceImageSetProperties_createdAt
-var CopySourceImageSetProperties_updatedAt = &sCopySourceImageSetProperties_updatedAt
-var CopySourceImageSetProperties_imageSetArn = &sCopySourceImageSetProperties_imageSetArn
-
-var _DatastoreId = &s_DatastoreId
-
-var _DatastoreName = &s_DatastoreName
-
-var DatastoreProperties = &sDatastoreProperties
-var DatastoreProperties_datastoreId = &sDatastoreProperties_datastoreId
-var DatastoreProperties_datastoreName = &sDatastoreProperties_datastoreName
-var DatastoreProperties_datastoreStatus = &sDatastoreProperties_datastoreStatus
-var DatastoreProperties_kmsKeyArn = &sDatastoreProperties_kmsKeyArn
-var DatastoreProperties_lambdaAuthorizerArn = &sDatastoreProperties_lambdaAuthorizerArn
-var DatastoreProperties_losslessStorageFormat = &sDatastoreProperties_losslessStorageFormat
-var DatastoreProperties_datastoreArn = &sDatastoreProperties_datastoreArn
-var DatastoreProperties_createdAt = &sDatastoreProperties_createdAt
-var DatastoreProperties_updatedAt = &sDatastoreProperties_updatedAt
-
-var DatastoreStatus = &sDatastoreStatus
-var DatastoreStatus_CREATING = &sDatastoreStatus_CREATING
-var DatastoreStatus_CREATE_FAILED = &sDatastoreStatus_CREATE_FAILED
-var DatastoreStatus_ACTIVE = &sDatastoreStatus_ACTIVE
-var DatastoreStatus_DELETING = &sDatastoreStatus_DELETING
-var DatastoreStatus_DELETED = &sDatastoreStatus_DELETED
-
-var _DatastoreSummaries = &s_DatastoreSummaries
-var _DatastoreSummaries_member = &s_DatastoreSummaries_member
-
-var DatastoreSummary = &sDatastoreSummary
-var DatastoreSummary_datastoreId = &sDatastoreSummary_datastoreId
-var DatastoreSummary_datastoreName = &sDatastoreSummary_datastoreName
-var DatastoreSummary_datastoreStatus = &sDatastoreSummary_datastoreStatus
-var DatastoreSummary_datastoreArn = &sDatastoreSummary_datastoreArn
-var DatastoreSummary_createdAt = &sDatastoreSummary_createdAt
-var DatastoreSummary_updatedAt = &sDatastoreSummary_updatedAt
-
-var _Date = &s_Date
-
-var _DICOMAccessionNumber = &s_DICOMAccessionNumber
-
-var _DICOMAttribute = &s_DICOMAttribute
-
-var DICOMImportJobProperties = &sDICOMImportJobProperties
-var DICOMImportJobProperties_jobId = &sDICOMImportJobProperties_jobId
-var DICOMImportJobProperties_jobName = &sDICOMImportJobProperties_jobName
-var DICOMImportJobProperties_jobStatus = &sDICOMImportJobProperties_jobStatus
-var DICOMImportJobProperties_datastoreId = &sDICOMImportJobProperties_datastoreId
-var DICOMImportJobProperties_dataAccessRoleArn = &sDICOMImportJobProperties_dataAccessRoleArn
-var DICOMImportJobProperties_endedAt = &sDICOMImportJobProperties_endedAt
-var DICOMImportJobProperties_submittedAt = &sDICOMImportJobProperties_submittedAt
-var DICOMImportJobProperties_inputS3Uri = &sDICOMImportJobProperties_inputS3Uri
-var DICOMImportJobProperties_outputS3Uri = &sDICOMImportJobProperties_outputS3Uri
-var DICOMImportJobProperties_message = &sDICOMImportJobProperties_message
-var DICOMImportJobProperties_importConfiguration = &sDICOMImportJobProperties_importConfiguration
-
-var _DICOMImportJobSummaries = &s_DICOMImportJobSummaries
-var _DICOMImportJobSummaries_member = &s_DICOMImportJobSummaries_member
-
-var DICOMImportJobSummary = &sDICOMImportJobSummary
-var DICOMImportJobSummary_jobId = &sDICOMImportJobSummary_jobId
-var DICOMImportJobSummary_jobName = &sDICOMImportJobSummary_jobName
-var DICOMImportJobSummary_jobStatus = &sDICOMImportJobSummary_jobStatus
-var DICOMImportJobSummary_datastoreId = &sDICOMImportJobSummary_datastoreId
-var DICOMImportJobSummary_dataAccessRoleArn = &sDICOMImportJobSummary_dataAccessRoleArn
-var DICOMImportJobSummary_endedAt = &sDICOMImportJobSummary_endedAt
-var DICOMImportJobSummary_submittedAt = &sDICOMImportJobSummary_submittedAt
-var DICOMImportJobSummary_message = &sDICOMImportJobSummary_message
-
-var DicomJsonMetadataImportConfiguration = &sDicomJsonMetadataImportConfiguration
-var DicomJsonMetadataImportConfiguration_dicomMetadataMappings = &sDicomJsonMetadataImportConfiguration_dicomMetadataMappings
-
-var DicomMetadataMapping = &sDicomMetadataMapping
-var DicomMetadataMapping_studyInstanceUID = &sDicomMetadataMapping_studyInstanceUID
-var DicomMetadataMapping_seriesInstanceUID = &sDicomMetadataMapping_seriesInstanceUID
-var DicomMetadataMapping_metadataFilePath = &sDicomMetadataMapping_metadataFilePath
-
-var _DicomMetadataMappings = &s_DicomMetadataMappings
-var _DicomMetadataMappings_member = &s_DicomMetadataMappings_member
-
-var _DICOMNumberOfStudyRelatedInstances = &s_DICOMNumberOfStudyRelatedInstances
-
-var _DICOMNumberOfStudyRelatedSeries = &s_DICOMNumberOfStudyRelatedSeries
-
-var _DICOMPatientBirthDate = &s_DICOMPatientBirthDate
-
-var _DICOMPatientId = &s_DICOMPatientId
-
-var _DICOMPatientName = &s_DICOMPatientName
-
-var _DICOMPatientSex = &s_DICOMPatientSex
-
-var _DICOMSeriesBodyPart = &s_DICOMSeriesBodyPart
-
-var _DICOMSeriesInstanceUID = &s_DICOMSeriesInstanceUID
-
-var _DICOMSeriesModality = &s_DICOMSeriesModality
-
-var _DICOMSeriesNumber = &s_DICOMSeriesNumber
-
-var _DICOMStudyDate = &s_DICOMStudyDate
-
-var DICOMStudyDateAndTime = &sDICOMStudyDateAndTime
-var DICOMStudyDateAndTime_DICOMStudyDate = &sDICOMStudyDateAndTime_DICOMStudyDate
-var DICOMStudyDateAndTime_DICOMStudyTime = &sDICOMStudyDateAndTime_DICOMStudyTime
-
-var _DICOMStudyDescription = &s_DICOMStudyDescription
-
-var _DICOMStudyId = &s_DICOMStudyId
-
-var _DICOMStudyInstanceUID = &s_DICOMStudyInstanceUID
-
-var _DICOMStudyTime = &s_DICOMStudyTime
-
-var DICOMTags = &sDICOMTags
-var DICOMTags_DICOMPatientId = &sDICOMTags_DICOMPatientId
-var DICOMTags_DICOMPatientName = &sDICOMTags_DICOMPatientName
-var DICOMTags_DICOMPatientBirthDate = &sDICOMTags_DICOMPatientBirthDate
-var DICOMTags_DICOMPatientSex = &sDICOMTags_DICOMPatientSex
-var DICOMTags_DICOMStudyInstanceUID = &sDICOMTags_DICOMStudyInstanceUID
-var DICOMTags_DICOMStudyId = &sDICOMTags_DICOMStudyId
-var DICOMTags_DICOMStudyDescription = &sDICOMTags_DICOMStudyDescription
-var DICOMTags_DICOMNumberOfStudyRelatedSeries = &sDICOMTags_DICOMNumberOfStudyRelatedSeries
-var DICOMTags_DICOMNumberOfStudyRelatedInstances = &sDICOMTags_DICOMNumberOfStudyRelatedInstances
-var DICOMTags_DICOMAccessionNumber = &sDICOMTags_DICOMAccessionNumber
-var DICOMTags_DICOMSeriesInstanceUID = &sDICOMTags_DICOMSeriesInstanceUID
-var DICOMTags_DICOMSeriesModality = &sDICOMTags_DICOMSeriesModality
-var DICOMTags_DICOMSeriesBodyPart = &sDICOMTags_DICOMSeriesBodyPart
-var DICOMTags_DICOMSeriesNumber = &sDICOMTags_DICOMSeriesNumber
-var DICOMTags_DICOMStudyDate = &sDICOMTags_DICOMStudyDate
-var DICOMTags_DICOMStudyTime = &sDICOMTags_DICOMStudyTime
-
-var DICOMUpdates = &sDICOMUpdates
-var DICOMUpdates_removableAttributes = &sDICOMUpdates_removableAttributes
-var DICOMUpdates_updatableAttributes = &sDICOMUpdates_updatableAttributes
-
-var _ImageFrameId = &s_ImageFrameId
-
-var ImageFrameInformation = &sImageFrameInformation
-var ImageFrameInformation_imageFrameId = &sImageFrameInformation_imageFrameId
-
-var _ImageSetExternalVersionId = &s_ImageSetExternalVersionId
-
-var _ImageSetId = &s_ImageSetId
-
-var _ImageSetMetadataBlob = &s_ImageSetMetadataBlob
-
-var ImageSetProperties = &sImageSetProperties
-var ImageSetProperties_imageSetId = &sImageSetProperties_imageSetId
-var ImageSetProperties_versionId = &sImageSetProperties_versionId
-var ImageSetProperties_imageSetState = &sImageSetProperties_imageSetState
-var ImageSetProperties_ImageSetWorkflowStatus = &sImageSetProperties_ImageSetWorkflowStatus
-var ImageSetProperties_createdAt = &sImageSetProperties_createdAt
-var ImageSetProperties_updatedAt = &sImageSetProperties_updatedAt
-var ImageSetProperties_deletedAt = &sImageSetProperties_deletedAt
-var ImageSetProperties_message = &sImageSetProperties_message
-var ImageSetProperties_overrides = &sImageSetProperties_overrides
-var ImageSetProperties_isPrimary = &sImageSetProperties_isPrimary
-
-var _ImageSetPropertiesList = &s_ImageSetPropertiesList
-var _ImageSetPropertiesList_member = &s_ImageSetPropertiesList_member
-
-var _ImageSetsMetadataSummaries = &s_ImageSetsMetadataSummaries
-var _ImageSetsMetadataSummaries_member = &s_ImageSetsMetadataSummaries_member
-
-var ImageSetsMetadataSummary = &sImageSetsMetadataSummary
-var ImageSetsMetadataSummary_imageSetId = &sImageSetsMetadataSummary_imageSetId
-var ImageSetsMetadataSummary_version = &sImageSetsMetadataSummary_version
-var ImageSetsMetadataSummary_createdAt = &sImageSetsMetadataSummary_createdAt
-var ImageSetsMetadataSummary_updatedAt = &sImageSetsMetadataSummary_updatedAt
-var ImageSetsMetadataSummary_lastAccessedAt = &sImageSetsMetadataSummary_lastAccessedAt
-var ImageSetsMetadataSummary_storageTier = &sImageSetsMetadataSummary_storageTier
-var ImageSetsMetadataSummary_DICOMTags = &sImageSetsMetadataSummary_DICOMTags
-var ImageSetsMetadataSummary_isPrimary = &sImageSetsMetadataSummary_isPrimary
-
-var ImageSetState = &sImageSetState
-var ImageSetState_ACTIVE = &sImageSetState_ACTIVE
-var ImageSetState_LOCKED = &sImageSetState_LOCKED
-var ImageSetState_DELETED = &sImageSetState_DELETED
-
-var ImageSetWorkflowStatus = &sImageSetWorkflowStatus
-var ImageSetWorkflowStatus_CREATED = &sImageSetWorkflowStatus_CREATED
-var ImageSetWorkflowStatus_COPIED = &sImageSetWorkflowStatus_COPIED
-var ImageSetWorkflowStatus_COPYING = &sImageSetWorkflowStatus_COPYING
-var ImageSetWorkflowStatus_COPYING_WITH_READ_ONLY_ACCESS = &sImageSetWorkflowStatus_COPYING_WITH_READ_ONLY_ACCESS
-var ImageSetWorkflowStatus_COPY_FAILED = &sImageSetWorkflowStatus_COPY_FAILED
-var ImageSetWorkflowStatus_UPDATING = &sImageSetWorkflowStatus_UPDATING
-var ImageSetWorkflowStatus_UPDATING_FOR_STUDY_CONSISTENCY = &sImageSetWorkflowStatus_UPDATING_FOR_STUDY_CONSISTENCY
-var ImageSetWorkflowStatus_UPDATED = &sImageSetWorkflowStatus_UPDATED
-var ImageSetWorkflowStatus_UPDATE_FAILED = &sImageSetWorkflowStatus_UPDATE_FAILED
-var ImageSetWorkflowStatus_DELETING = &sImageSetWorkflowStatus_DELETING
-var ImageSetWorkflowStatus_DELETED = &sImageSetWorkflowStatus_DELETED
-var ImageSetWorkflowStatus_IMPORTING = &sImageSetWorkflowStatus_IMPORTING
-var ImageSetWorkflowStatus_IMPORTED = &sImageSetWorkflowStatus_IMPORTED
-var ImageSetWorkflowStatus_IMPORT_FAILED = &sImageSetWorkflowStatus_IMPORT_FAILED
-
-var ImportConfiguration = &sImportConfiguration
-var ImportConfiguration_dicomJsonMetadataImportConfiguration = &sImportConfiguration_dicomJsonMetadataImportConfiguration
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _JobId = &s_JobId
-
-var _JobName = &s_JobName
-
-var JobStatus = &sJobStatus
-var JobStatus_SUBMITTED = &sJobStatus_SUBMITTED
-var JobStatus_IN_PROGRESS = &sJobStatus_IN_PROGRESS
-var JobStatus_COMPLETED = &sJobStatus_COMPLETED
-var JobStatus_FAILED = &sJobStatus_FAILED
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _LambdaArn = &s_LambdaArn
-
-var LosslessStorageFormat = &sLosslessStorageFormat
-var LosslessStorageFormat_HTJ2K = &sLosslessStorageFormat_HTJ2K
-var LosslessStorageFormat_JPEG_2000_LOSSLESS = &sLosslessStorageFormat_JPEG_2000_LOSSLESS
-
-var _Message = &s_Message
-
-var MetadataCopies = &sMetadataCopies
-var MetadataCopies_copiableAttributes = &sMetadataCopies_copiableAttributes
-
-var _MetadataFilePath = &s_MetadataFilePath
-
-var MetadataUpdates = &sMetadataUpdates
-var MetadataUpdates_DICOMUpdates = &sMetadataUpdates_DICOMUpdates
-var MetadataUpdates_revertToVersionId = &sMetadataUpdates_revertToVersionId
-
-var _NextToken = &s_NextToken
-
-var NotAcceptableException = &sNotAcceptableException
-var NotAcceptableException_message = &sNotAcceptableException_message
-
-var Operator = &sOperator
-var Operator_EQUAL = &sOperator_EQUAL
-var Operator_BETWEEN = &sOperator_BETWEEN
-
-var Overrides = &sOverrides
-var Overrides_forced = &sOverrides_forced
-
-var _PayloadBlob = &s_PayloadBlob
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _RoleArn = &s_RoleArn
-
-var _S3Uri = &s_S3Uri
-
-var SearchByAttributeValue = &sSearchByAttributeValue
-var SearchByAttributeValue_DICOMPatientId = &sSearchByAttributeValue_DICOMPatientId
-var SearchByAttributeValue_DICOMAccessionNumber = &sSearchByAttributeValue_DICOMAccessionNumber
-var SearchByAttributeValue_DICOMStudyId = &sSearchByAttributeValue_DICOMStudyId
-var SearchByAttributeValue_DICOMStudyInstanceUID = &sSearchByAttributeValue_DICOMStudyInstanceUID
-var SearchByAttributeValue_DICOMSeriesInstanceUID = &sSearchByAttributeValue_DICOMSeriesInstanceUID
-var SearchByAttributeValue_createdAt = &sSearchByAttributeValue_createdAt
-var SearchByAttributeValue_updatedAt = &sSearchByAttributeValue_updatedAt
-var SearchByAttributeValue_DICOMStudyDateAndTime = &sSearchByAttributeValue_DICOMStudyDateAndTime
-var SearchByAttributeValue_isPrimary = &sSearchByAttributeValue_isPrimary
-
-var _SearchByAttributeValues = &s_SearchByAttributeValues
-var _SearchByAttributeValues_member = &s_SearchByAttributeValues_member
-
-var SearchCriteria = &sSearchCriteria
-var SearchCriteria_filters = &sSearchCriteria_filters
-var SearchCriteria_sort = &sSearchCriteria_sort
-
-var SearchFilter = &sSearchFilter
-var SearchFilter_values = &sSearchFilter_values
-var SearchFilter_operator = &sSearchFilter_operator
-
-var _SearchFilters = &s_SearchFilters
-var _SearchFilters_member = &s_SearchFilters_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var Sort = &sSort
-var Sort_sortOrder = &sSort_sortOrder
-var Sort_sortField = &sSort_sortField
-
-var SortField = &sSortField
-var SortField_updatedAt = &sSortField_updatedAt
-var SortField_createdAt = &sSortField_createdAt
-var SortField_DICOMStudyDateAndTime = &sSortField_DICOMStudyDateAndTime
-
-var SortOrder = &sSortOrder
-var SortOrder_ASC = &sSortOrder_ASC
-var SortOrder_DESC = &sSortOrder_DESC
-
-var StorageTier = &sStorageTier
-var StorageTier_FREQUENT_ACCESS = &sStorageTier_FREQUENT_ACCESS
-var StorageTier_ARCHIVE_INSTANT_ACCESS = &sStorageTier_ARCHIVE_INSTANT_ACCESS
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var CopyImageSetRequest = &sCopyImageSetRequest
-var CopyImageSetRequest_datastoreId = &sCopyImageSetRequest_datastoreId
-var CopyImageSetRequest_sourceImageSetId = &sCopyImageSetRequest_sourceImageSetId
-var CopyImageSetRequest_copyImageSetInformation = &sCopyImageSetRequest_copyImageSetInformation
-var CopyImageSetRequest_force = &sCopyImageSetRequest_force
-var CopyImageSetRequest_promoteToPrimary = &sCopyImageSetRequest_promoteToPrimary
-
-var CopyImageSetResponse = &sCopyImageSetResponse
-var CopyImageSetResponse_datastoreId = &sCopyImageSetResponse_datastoreId
-var CopyImageSetResponse_sourceImageSetProperties = &sCopyImageSetResponse_sourceImageSetProperties
-var CopyImageSetResponse_destinationImageSetProperties = &sCopyImageSetResponse_destinationImageSetProperties
-
-var CreateDatastoreRequest = &sCreateDatastoreRequest
-var CreateDatastoreRequest_datastoreName = &sCreateDatastoreRequest_datastoreName
-var CreateDatastoreRequest_clientToken = &sCreateDatastoreRequest_clientToken
-var CreateDatastoreRequest_tags = &sCreateDatastoreRequest_tags
-var CreateDatastoreRequest_kmsKeyArn = &sCreateDatastoreRequest_kmsKeyArn
-var CreateDatastoreRequest_lambdaAuthorizerArn = &sCreateDatastoreRequest_lambdaAuthorizerArn
-var CreateDatastoreRequest_losslessStorageFormat = &sCreateDatastoreRequest_losslessStorageFormat
-
-var CreateDatastoreResponse = &sCreateDatastoreResponse
-var CreateDatastoreResponse_datastoreId = &sCreateDatastoreResponse_datastoreId
-var CreateDatastoreResponse_datastoreStatus = &sCreateDatastoreResponse_datastoreStatus
-
-var DeleteDatastoreRequest = &sDeleteDatastoreRequest
-var DeleteDatastoreRequest_datastoreId = &sDeleteDatastoreRequest_datastoreId
-
-var DeleteDatastoreResponse = &sDeleteDatastoreResponse
-var DeleteDatastoreResponse_datastoreId = &sDeleteDatastoreResponse_datastoreId
-var DeleteDatastoreResponse_datastoreStatus = &sDeleteDatastoreResponse_datastoreStatus
-
-var DeleteImageSetRequest = &sDeleteImageSetRequest
-var DeleteImageSetRequest_datastoreId = &sDeleteImageSetRequest_datastoreId
-var DeleteImageSetRequest_imageSetId = &sDeleteImageSetRequest_imageSetId
-
-var DeleteImageSetResponse = &sDeleteImageSetResponse
-var DeleteImageSetResponse_datastoreId = &sDeleteImageSetResponse_datastoreId
-var DeleteImageSetResponse_imageSetId = &sDeleteImageSetResponse_imageSetId
-var DeleteImageSetResponse_imageSetState = &sDeleteImageSetResponse_imageSetState
-var DeleteImageSetResponse_imageSetWorkflowStatus = &sDeleteImageSetResponse_imageSetWorkflowStatus
-
-var GetDatastoreRequest = &sGetDatastoreRequest
-var GetDatastoreRequest_datastoreId = &sGetDatastoreRequest_datastoreId
-
-var GetDatastoreResponse = &sGetDatastoreResponse
-var GetDatastoreResponse_datastoreProperties = &sGetDatastoreResponse_datastoreProperties
-
-var GetDICOMImportJobRequest = &sGetDICOMImportJobRequest
-var GetDICOMImportJobRequest_datastoreId = &sGetDICOMImportJobRequest_datastoreId
-var GetDICOMImportJobRequest_jobId = &sGetDICOMImportJobRequest_jobId
-
-var GetDICOMImportJobResponse = &sGetDICOMImportJobResponse
-var GetDICOMImportJobResponse_jobProperties = &sGetDICOMImportJobResponse_jobProperties
-
-var GetImageFrameRequest = &sGetImageFrameRequest
-var GetImageFrameRequest_datastoreId = &sGetImageFrameRequest_datastoreId
-var GetImageFrameRequest_imageSetId = &sGetImageFrameRequest_imageSetId
-var GetImageFrameRequest_imageFrameInformation = &sGetImageFrameRequest_imageFrameInformation
-
-var GetImageFrameResponse = &sGetImageFrameResponse
-var GetImageFrameResponse_imageFrameBlob = &sGetImageFrameResponse_imageFrameBlob
-var GetImageFrameResponse_contentType = &sGetImageFrameResponse_contentType
-
-var GetImageSetRequest = &sGetImageSetRequest
-var GetImageSetRequest_datastoreId = &sGetImageSetRequest_datastoreId
-var GetImageSetRequest_imageSetId = &sGetImageSetRequest_imageSetId
-var GetImageSetRequest_versionId = &sGetImageSetRequest_versionId
-
-var GetImageSetMetadataRequest = &sGetImageSetMetadataRequest
-var GetImageSetMetadataRequest_datastoreId = &sGetImageSetMetadataRequest_datastoreId
-var GetImageSetMetadataRequest_imageSetId = &sGetImageSetMetadataRequest_imageSetId
-var GetImageSetMetadataRequest_versionId = &sGetImageSetMetadataRequest_versionId
-
-var GetImageSetMetadataResponse = &sGetImageSetMetadataResponse
-var GetImageSetMetadataResponse_imageSetMetadataBlob = &sGetImageSetMetadataResponse_imageSetMetadataBlob
-var GetImageSetMetadataResponse_contentType = &sGetImageSetMetadataResponse_contentType
-var GetImageSetMetadataResponse_contentEncoding = &sGetImageSetMetadataResponse_contentEncoding
-
-var GetImageSetResponse = &sGetImageSetResponse
-var GetImageSetResponse_datastoreId = &sGetImageSetResponse_datastoreId
-var GetImageSetResponse_imageSetId = &sGetImageSetResponse_imageSetId
-var GetImageSetResponse_versionId = &sGetImageSetResponse_versionId
-var GetImageSetResponse_imageSetState = &sGetImageSetResponse_imageSetState
-var GetImageSetResponse_imageSetWorkflowStatus = &sGetImageSetResponse_imageSetWorkflowStatus
-var GetImageSetResponse_createdAt = &sGetImageSetResponse_createdAt
-var GetImageSetResponse_updatedAt = &sGetImageSetResponse_updatedAt
-var GetImageSetResponse_deletedAt = &sGetImageSetResponse_deletedAt
-var GetImageSetResponse_message = &sGetImageSetResponse_message
-var GetImageSetResponse_imageSetArn = &sGetImageSetResponse_imageSetArn
-var GetImageSetResponse_overrides = &sGetImageSetResponse_overrides
-var GetImageSetResponse_isPrimary = &sGetImageSetResponse_isPrimary
-var GetImageSetResponse_lastAccessedAt = &sGetImageSetResponse_lastAccessedAt
-var GetImageSetResponse_storageTier = &sGetImageSetResponse_storageTier
-
-var ListDatastoresRequest = &sListDatastoresRequest
-var ListDatastoresRequest_datastoreStatus = &sListDatastoresRequest_datastoreStatus
-var ListDatastoresRequest_nextToken = &sListDatastoresRequest_nextToken
-var ListDatastoresRequest_maxResults = &sListDatastoresRequest_maxResults
-
-var ListDatastoresResponse = &sListDatastoresResponse
-var ListDatastoresResponse_datastoreSummaries = &sListDatastoresResponse_datastoreSummaries
-var ListDatastoresResponse_nextToken = &sListDatastoresResponse_nextToken
-
-var ListDICOMImportJobsRequest = &sListDICOMImportJobsRequest
-var ListDICOMImportJobsRequest_datastoreId = &sListDICOMImportJobsRequest_datastoreId
-var ListDICOMImportJobsRequest_jobStatus = &sListDICOMImportJobsRequest_jobStatus
-var ListDICOMImportJobsRequest_nextToken = &sListDICOMImportJobsRequest_nextToken
-var ListDICOMImportJobsRequest_maxResults = &sListDICOMImportJobsRequest_maxResults
-
-var ListDICOMImportJobsResponse = &sListDICOMImportJobsResponse
-var ListDICOMImportJobsResponse_jobSummaries = &sListDICOMImportJobsResponse_jobSummaries
-var ListDICOMImportJobsResponse_nextToken = &sListDICOMImportJobsResponse_nextToken
-
-var ListImageSetVersionsRequest = &sListImageSetVersionsRequest
-var ListImageSetVersionsRequest_datastoreId = &sListImageSetVersionsRequest_datastoreId
-var ListImageSetVersionsRequest_imageSetId = &sListImageSetVersionsRequest_imageSetId
-var ListImageSetVersionsRequest_nextToken = &sListImageSetVersionsRequest_nextToken
-var ListImageSetVersionsRequest_maxResults = &sListImageSetVersionsRequest_maxResults
-
-var ListImageSetVersionsResponse = &sListImageSetVersionsResponse
-var ListImageSetVersionsResponse_imageSetPropertiesList = &sListImageSetVersionsResponse_imageSetPropertiesList
-var ListImageSetVersionsResponse_nextToken = &sListImageSetVersionsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var SearchImageSetsRequest = &sSearchImageSetsRequest
-var SearchImageSetsRequest_datastoreId = &sSearchImageSetsRequest_datastoreId
-var SearchImageSetsRequest_searchCriteria = &sSearchImageSetsRequest_searchCriteria
-var SearchImageSetsRequest_maxResults = &sSearchImageSetsRequest_maxResults
-var SearchImageSetsRequest_nextToken = &sSearchImageSetsRequest_nextToken
-
-var SearchImageSetsResponse = &sSearchImageSetsResponse
-var SearchImageSetsResponse_imageSetsMetadataSummaries = &sSearchImageSetsResponse_imageSetsMetadataSummaries
-var SearchImageSetsResponse_sort = &sSearchImageSetsResponse_sort
-var SearchImageSetsResponse_nextToken = &sSearchImageSetsResponse_nextToken
-
-var StartDICOMImportJobRequest = &sStartDICOMImportJobRequest
-var StartDICOMImportJobRequest_jobName = &sStartDICOMImportJobRequest_jobName
-var StartDICOMImportJobRequest_dataAccessRoleArn = &sStartDICOMImportJobRequest_dataAccessRoleArn
-var StartDICOMImportJobRequest_clientToken = &sStartDICOMImportJobRequest_clientToken
-var StartDICOMImportJobRequest_datastoreId = &sStartDICOMImportJobRequest_datastoreId
-var StartDICOMImportJobRequest_inputS3Uri = &sStartDICOMImportJobRequest_inputS3Uri
-var StartDICOMImportJobRequest_outputS3Uri = &sStartDICOMImportJobRequest_outputS3Uri
-var StartDICOMImportJobRequest_inputOwnerAccountId = &sStartDICOMImportJobRequest_inputOwnerAccountId
-var StartDICOMImportJobRequest_importConfiguration = &sStartDICOMImportJobRequest_importConfiguration
-
-var StartDICOMImportJobResponse = &sStartDICOMImportJobResponse
-var StartDICOMImportJobResponse_datastoreId = &sStartDICOMImportJobResponse_datastoreId
-var StartDICOMImportJobResponse_jobId = &sStartDICOMImportJobResponse_jobId
-var StartDICOMImportJobResponse_jobStatus = &sStartDICOMImportJobResponse_jobStatus
-var StartDICOMImportJobResponse_submittedAt = &sStartDICOMImportJobResponse_submittedAt
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateImageSetMetadataRequest = &sUpdateImageSetMetadataRequest
-var UpdateImageSetMetadataRequest_datastoreId = &sUpdateImageSetMetadataRequest_datastoreId
-var UpdateImageSetMetadataRequest_imageSetId = &sUpdateImageSetMetadataRequest_imageSetId
-var UpdateImageSetMetadataRequest_latestVersionId = &sUpdateImageSetMetadataRequest_latestVersionId
-var UpdateImageSetMetadataRequest_force = &sUpdateImageSetMetadataRequest_force
-var UpdateImageSetMetadataRequest_includeStudyImageSets = &sUpdateImageSetMetadataRequest_includeStudyImageSets
-var UpdateImageSetMetadataRequest_updateImageSetMetadataUpdates = &sUpdateImageSetMetadataRequest_updateImageSetMetadataUpdates
-
-var UpdateImageSetMetadataResponse = &sUpdateImageSetMetadataResponse
-var UpdateImageSetMetadataResponse_datastoreId = &sUpdateImageSetMetadataResponse_datastoreId
-var UpdateImageSetMetadataResponse_imageSetId = &sUpdateImageSetMetadataResponse_imageSetId
-var UpdateImageSetMetadataResponse_latestVersionId = &sUpdateImageSetMetadataResponse_latestVersionId
-var UpdateImageSetMetadataResponse_imageSetState = &sUpdateImageSetMetadataResponse_imageSetState
-var UpdateImageSetMetadataResponse_imageSetWorkflowStatus = &sUpdateImageSetMetadataResponse_imageSetWorkflowStatus
-var UpdateImageSetMetadataResponse_createdAt = &sUpdateImageSetMetadataResponse_createdAt
-var UpdateImageSetMetadataResponse_updatedAt = &sUpdateImageSetMetadataResponse_updatedAt
-var UpdateImageSetMetadataResponse_message = &sUpdateImageSetMetadataResponse_message
-
-var AHIGatewayService = &smithy.ServiceSchema{Schema: &s_AHIGatewayService, Version: "2023-07-19"}
+var su9Pc = s(&iu9Pc, nil, &t1, kO, &eu9Pc)
+var s0g9C = s(&i0g9C, nil, &t2, kO, &e0g9C)
+var siBM1 = s(&iiBM1, nil, &t3, kO, &eiBM1)
+var sXI9d = s(&iXI9d, nil, &t4, kO, &eXI9d)
+var sQNNW = s(&iQNNW, nil, &t5, kO, &eQNNW)
+var sU25n = s(&iU25n, nil, &t6, kO, &eU25n)
+var sXv0u = s(&iXv0u, nil, &t7, kO, &eXv0u)
+var staxe = s(&itaxe, nil, &t8, kO, &etaxe)
+var safMY = s(&iafMY, nil, &t9, kO, &eafMY)
+var sYJEc = s(&iYJEc, nil, &t10, kO, &eYJEc)
+var syzok = s(&iyzok, nil, &t11, kO, &eyzok)
+var sNzJ9 = s(&iNzJ9, nil, &t12, kO, &eNzJ9)
+var sM9Sf = s(&iM9Sf, nil, &t13, kO, &eM9Sf)
+var s5Nxo = s(&i5Nxo, nil, &t14, kO, &e5Nxo)
+var sZZQF = s(&iZZQF, nil, &t15, kO, &eZZQF)
+var sTF9d = s(&iTF9d, nil, &t16, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t17, kO, &edZFM)
+var sf7UO = s(&if7UO, nil, &t18, kO, &ef7UO)
+var srvUC = s(&irvUC, nil, nil, kV, &ervUC)
+var srhKV = s(&irhKV, &mrhKV, &t19, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sfMKj = s(&ifMKj, &mfMKj, &t20, kT, &efMKj)
+var s1v8B = f("message", &pString, nil, nil, ks, &e1v8B)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t21, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sP2Pe = s(&iP2Pe, nil, &t22, ks, &eP2Pe)
+var sePPq = s(&iePPq, &mePPq, nil, kT, &eePPq)
+var sXuV3 = f("imageSetId", &i4qXK, nil, nil, ks, &eXuV3)
+var se5iX = f("latestVersionId", &isIZ9, nil, nil, ks, &ee5iX)
+var s9bbf = s(&i9bbf, &m9bbf, nil, kT, &e9bbf)
+var sL1zL = f("imageSetId", &i4qXK, nil, nil, ks, &eL1zL)
+var s797u = f("latestVersionId", &isIZ9, nil, nil, ks, &e797u)
+var smsZH = f("imageSetState", &iug6y, &mug6y, nil, ke, &emsZH)
+var slvzm = f("imageSetWorkflowStatus", &iRq4G, &mRq4G, nil, ke, &elvzm)
+var s1nju = f("createdAt", &iLagr, nil, nil, kt, &e1nju)
+var sVivW = f("updatedAt", &iLagr, nil, nil, kt, &eVivW)
+var sVOWu = f("imageSetArn", &ic9eP, nil, nil, ks, &eVOWu)
+var slRGn = s(&ilRGn, &mlRGn, nil, kT, &elRGn)
+var s1wLi = f("sourceImageSet", &il9x6, &ml9x6, nil, kT, &e1wLi)
+var s8hLg = f("destinationImageSet", &iePPq, &mePPq, nil, kT, &e8hLg)
+var sl9x6 = s(&il9x6, &ml9x6, nil, kT, &el9x6)
+var sqWY7 = f("latestVersionId", &isIZ9, nil, nil, ks, &eqWY7)
+var sfgQd = f("DICOMCopies", &iGaiP, &mGaiP, nil, kT, &efgQd)
+var sLAjc = s(&iLAjc, &mLAjc, nil, kT, &eLAjc)
+var sUWge = f("imageSetId", &i4qXK, nil, nil, ks, &eUWge)
+var saHAm = f("latestVersionId", &isIZ9, nil, nil, ks, &eaHAm)
+var szDXR = f("imageSetState", &iug6y, &mug6y, nil, ke, &ezDXR)
+var sewqb = f("imageSetWorkflowStatus", &iRq4G, &mRq4G, nil, ke, &eewqb)
+var sT2eo = f("createdAt", &iLagr, nil, nil, kt, &eT2eo)
+var sFMFQ = f("updatedAt", &iLagr, nil, nil, kt, &eFMFQ)
+var ssAfH = f("imageSetArn", &ic9eP, nil, nil, ks, &esAfH)
+var s9ZqH = s(&i9ZqH, nil, nil, ks, &e9ZqH)
+var skGoe = s(&ikGoe, nil, nil, ks, &ekGoe)
+var s1zd1 = s(&i1zd1, &m1zd1, nil, kT, &e1zd1)
+var s9qQ4 = f("datastoreId", &i9ZqH, nil, nil, ks, &e9qQ4)
+var sOdVy = f("datastoreName", &ikGoe, nil, nil, ks, &eOdVy)
+var sAKoF = f("datastoreStatus", &iCBcJ, &mCBcJ, nil, ke, &eAKoF)
+var slGbL = f("kmsKeyArn", &iNyb9, nil, nil, ks, &elGbL)
+var sBaAo = f("lambdaAuthorizerArn", &iFToF, nil, nil, ks, &eBaAo)
+var svwUK = f("losslessStorageFormat", &iqFgE, &mqFgE, nil, ke, &evwUK)
+var sOthQ = f("datastoreArn", &ic9eP, nil, nil, ks, &eOthQ)
+var sq4sG = f("createdAt", &iLagr, nil, nil, kt, &eq4sG)
+var sX5xc = f("updatedAt", &iLagr, nil, nil, kt, &eX5xc)
+var sCBcJ = s(&iCBcJ, &mCBcJ, nil, ke, &eCBcJ)
+var s0HX8 = f("CREATING", &pUnit, nil, nil, kT, &e0HX8)
+var sgDbN = f("CREATE_FAILED", &pUnit, nil, nil, kT, &egDbN)
+var sC68y = f("ACTIVE", &pUnit, nil, nil, kT, &eC68y)
+var sFB6a = f("DELETING", &pUnit, nil, nil, kT, &eFB6a)
+var sLjR3 = f("DELETED", &pUnit, nil, nil, kT, &eLjR3)
+var sLaBG = s(&iLaBG, &mLaBG, nil, kL, &eLaBG)
+var sjL05 = f("member", &itLV4, &mtLV4, nil, kT, &ejL05)
+var stLV4 = s(&itLV4, &mtLV4, nil, kT, &etLV4)
+var sgz6B = f("datastoreId", &i9ZqH, nil, nil, ks, &egz6B)
+var sujlj = f("datastoreName", &ikGoe, nil, nil, ks, &eujlj)
+var s4MJU = f("datastoreStatus", &iCBcJ, &mCBcJ, nil, ke, &e4MJU)
+var sp7mq = f("datastoreArn", &ic9eP, nil, nil, ks, &ep7mq)
+var sy78s = f("createdAt", &iLagr, nil, nil, kt, &ey78s)
+var skn6X = f("updatedAt", &iLagr, nil, nil, kt, &ekn6X)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var s28gi = s(&i28gi, nil, &t22, ks, &e28gi)
+var sTLa3 = s(&iTLa3, nil, &t22, kb, &eTLa3)
+var smAut = s(&imAut, &mmAut, nil, kT, &emAut)
+var sMspS = f("jobId", &i00Ac, nil, nil, ks, &eMspS)
+var sEg5w = f("jobName", &iz9PM, nil, nil, ks, &eEg5w)
+var s4og5 = f("jobStatus", &iuDlJ, &muDlJ, nil, ke, &e4og5)
+var sevLi = f("datastoreId", &i9ZqH, nil, nil, ks, &eevLi)
+var seM7U = f("dataAccessRoleArn", &iRsV6, nil, nil, ks, &eeM7U)
+var sAXvM = f("endedAt", &iLagr, nil, nil, kt, &eAXvM)
+var scxjQ = f("submittedAt", &iLagr, nil, nil, kt, &ecxjQ)
+var svxb7 = f("inputS3Uri", &io8vO, nil, nil, ks, &evxb7)
+var syuJJ = f("outputS3Uri", &io8vO, nil, nil, ks, &eyuJJ)
+var sN7rW = f("message", &iJJJN, nil, nil, ks, &eN7rW)
+var sW6zw = f("importConfiguration", &ipApx, &mpApx, nil, kU, &eW6zw)
+var suXIv = s(&iuXIv, &muXIv, nil, kL, &euXIv)
+var s6mNO = f("member", &iqfdn, &mqfdn, nil, kT, &e6mNO)
+var sqfdn = s(&iqfdn, &mqfdn, nil, kT, &eqfdn)
+var sjF3r = f("jobId", &i00Ac, nil, nil, ks, &ejF3r)
+var sVOUE = f("jobName", &iz9PM, nil, nil, ks, &eVOUE)
+var sHNMw = f("jobStatus", &iuDlJ, &muDlJ, nil, ke, &eHNMw)
+var sst5s = f("datastoreId", &i9ZqH, nil, nil, ks, &est5s)
+var snCvI = f("dataAccessRoleArn", &iRsV6, nil, nil, ks, &enCvI)
+var sVX1k = f("endedAt", &iLagr, nil, nil, kt, &eVX1k)
+var si7PN = f("submittedAt", &iLagr, nil, nil, kt, &ei7PN)
+var sZye8 = f("message", &iJJJN, nil, nil, ks, &eZye8)
+var sD74Y = s(&iD74Y, &mD74Y, nil, kT, &eD74Y)
+var sImWR = f("dicomMetadataMappings", &iUR8b, &mUR8b, nil, kL, &eImWR)
+var sRm5d = s(&iRm5d, &mRm5d, nil, kT, &eRm5d)
+var s28ZT = f("studyInstanceUID", &iZ4zw, nil, &t23, ks, &e28ZT)
+var sldaM = f("seriesInstanceUID", &iuYY6, nil, &t23, ks, &eldaM)
+var svirH = f("metadataFilePath", &i4bKm, nil, nil, ks, &evirH)
+var sUR8b = s(&iUR8b, &mUR8b, nil, kL, &eUR8b)
+var sQ4a4 = f("member", &iRm5d, &mRm5d, nil, kT, &eQ4a4)
+var s71Ul = s(&i71Ul, nil, nil, ki, &e71Ul)
+var s5rSd = s(&i5rSd, nil, nil, ki, &e5rSd)
+var sWaG1 = s(&iWaG1, nil, &t22, ks, &eWaG1)
+var sMptL = s(&iMptL, nil, &t22, ks, &eMptL)
+var sVFYi = s(&iVFYi, nil, &t22, ks, &eVFYi)
+var sBVkG = s(&iBVkG, nil, &t22, ks, &eBVkG)
+var skZnZ = s(&ikZnZ, nil, &t22, ks, &ekZnZ)
+var suYY6 = s(&iuYY6, nil, &t22, ks, &euYY6)
+var sot2L = s(&iot2L, nil, &t22, ks, &eot2L)
+var sMt9n = s(&iMt9n, nil, &t22, ki, &eMt9n)
+var sjjuy = s(&ijjuy, nil, &t22, ks, &ejjuy)
+var sXYxp = s(&iXYxp, &mXYxp, nil, kT, &eXYxp)
+var sraOM = f("DICOMStudyDate", &ijjuy, nil, &t23, ks, &eraOM)
+var sD88L = f("DICOMStudyTime", &i1xsP, nil, &t23, ks, &eD88L)
+var syTqU = s(&iyTqU, nil, &t22, ks, &eyTqU)
+var sUaoK = s(&iUaoK, nil, &t22, ks, &eUaoK)
+var sZ4zw = s(&iZ4zw, nil, &t22, ks, &eZ4zw)
+var s1xsP = s(&i1xsP, nil, &t22, ks, &e1xsP)
+var sPTdO = s(&iPTdO, &mPTdO, nil, kT, &ePTdO)
+var slUGx = f("DICOMPatientId", &iMptL, nil, &t23, ks, &elUGx)
+var szNTu = f("DICOMPatientName", &iVFYi, nil, &t23, ks, &ezNTu)
+var siK8h = f("DICOMPatientBirthDate", &iWaG1, nil, &t23, ks, &eiK8h)
+var sNQul = f("DICOMPatientSex", &iBVkG, nil, &t23, ks, &eNQul)
+var sDPhs = f("DICOMStudyInstanceUID", &iZ4zw, nil, &t23, ks, &eDPhs)
+var sdMXp = f("DICOMStudyId", &iUaoK, nil, &t23, ks, &edMXp)
+var sRmE2 = f("DICOMStudyDescription", &iyTqU, nil, &t23, ks, &eRmE2)
+var s2epO = f("DICOMNumberOfStudyRelatedSeries", &i5rSd, nil, nil, ki, &e2epO)
+var sRRsq = f("DICOMNumberOfStudyRelatedInstances", &i71Ul, nil, nil, ki, &eRRsq)
+var spC10 = f("DICOMAccessionNumber", &i28gi, nil, &t23, ks, &epC10)
+var sNoWe = f("DICOMSeriesInstanceUID", &iuYY6, nil, &t23, ks, &eNoWe)
+var slfKD = f("DICOMSeriesModality", &iot2L, nil, &t23, ks, &elfKD)
+var s5BK7 = f("DICOMSeriesBodyPart", &ikZnZ, nil, &t23, ks, &e5BK7)
+var sLz9E = f("DICOMSeriesNumber", &iMt9n, nil, &t23, ki, &eLz9E)
+var sNgsD = f("DICOMStudyDate", &ijjuy, nil, &t23, ks, &eNgsD)
+var sVOfV = f("DICOMStudyTime", &i1xsP, nil, &t23, ks, &eVOfV)
+var sDS1X = s(&iDS1X, &mDS1X, nil, kT, &eDS1X)
+var sbIRf = f("removableAttributes", &iTLa3, nil, &t23, kb, &ebIRf)
+var skeiP = f("updatableAttributes", &iTLa3, nil, &t23, kb, &ekeiP)
+var s7mEG = s(&i7mEG, nil, nil, ks, &e7mEG)
+var s2zLc = s(&i2zLc, &m2zLc, nil, kT, &e2zLc)
+var sMN0r = f("imageFrameId", &i7mEG, nil, nil, ks, &eMN0r)
+var ssIZ9 = s(&isIZ9, nil, nil, ks, &esIZ9)
+var s4qXK = s(&i4qXK, nil, nil, ks, &e4qXK)
+var sqd5O = s(&iqd5O, nil, &t24, kb, &eqd5O)
+var ss0Pp = s(&is0Pp, &ms0Pp, nil, kT, &es0Pp)
+var smMn8 = f("imageSetId", &i4qXK, nil, nil, ks, &emMn8)
+var sVSZf = f("versionId", &isIZ9, nil, nil, ks, &eVSZf)
+var slWKC = f("imageSetState", &iug6y, &mug6y, nil, ke, &elWKC)
+var s77ZP = f("ImageSetWorkflowStatus", &iRq4G, &mRq4G, nil, ke, &e77ZP)
+var sHWDr = f("createdAt", &iLagr, nil, nil, kt, &eHWDr)
+var sSXY9 = f("updatedAt", &iLagr, nil, nil, kt, &eSXY9)
+var s9NzX = f("deletedAt", &iLagr, nil, nil, kt, &e9NzX)
+var sjZnF = f("message", &iJJJN, nil, nil, ks, &ejZnF)
+var sc5aY = f("overrides", &ieN0f, &meN0f, nil, kT, &ec5aY)
+var s5rdn = f("isPrimary", &pBoolean, nil, nil, kz, &e5rdn)
+var sVgyc = s(&iVgyc, &mVgyc, nil, kL, &eVgyc)
+var sCJGj = f("member", &is0Pp, &ms0Pp, nil, kT, &eCJGj)
+var suukD = s(&iuukD, &muukD, nil, kL, &euukD)
+var sLDGX = f("member", &ibg6D, &mbg6D, nil, kT, &eLDGX)
+var sbg6D = s(&ibg6D, &mbg6D, nil, kT, &ebg6D)
+var sVFM4 = f("imageSetId", &i4qXK, nil, nil, ks, &eVFM4)
+var s75jb = f("version", &pInteger, nil, nil, ki, &e75jb)
+var sYzzQ = f("createdAt", &iLagr, nil, nil, kt, &eYzzQ)
+var sqxjH = f("updatedAt", &iLagr, nil, nil, kt, &eqxjH)
+var svrH1 = f("lastAccessedAt", &iLagr, nil, nil, kt, &evrH1)
+var sBYXl = f("storageTier", &iwokd, &mwokd, nil, ke, &eBYXl)
+var sQMFZ = f("DICOMTags", &iPTdO, &mPTdO, nil, kT, &eQMFZ)
+var shvDu = f("isPrimary", &pBoolean, nil, nil, kz, &ehvDu)
+var sug6y = s(&iug6y, &mug6y, nil, ke, &eug6y)
+var sCWVg = f("ACTIVE", &pUnit, nil, nil, kT, &eCWVg)
+var sCWTw = f("LOCKED", &pUnit, nil, nil, kT, &eCWTw)
+var sSJmw = f("DELETED", &pUnit, nil, nil, kT, &eSJmw)
+var sRq4G = s(&iRq4G, &mRq4G, nil, ke, &eRq4G)
+var sQmHh = f("CREATED", &pUnit, nil, nil, kT, &eQmHh)
+var s1Lz7 = f("COPIED", &pUnit, nil, nil, kT, &e1Lz7)
+var saAZ0 = f("COPYING", &pUnit, nil, nil, kT, &eaAZ0)
+var sQBfs = f("COPYING_WITH_READ_ONLY_ACCESS", &pUnit, nil, nil, kT, &eQBfs)
+var smvLL = f("COPY_FAILED", &pUnit, nil, nil, kT, &emvLL)
+var so4jI = f("UPDATING", &pUnit, nil, nil, kT, &eo4jI)
+var szLv9 = f("UPDATING_FOR_STUDY_CONSISTENCY", &pUnit, nil, nil, kT, &ezLv9)
+var sLlAj = f("UPDATED", &pUnit, nil, nil, kT, &eLlAj)
+var sW9SH = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eW9SH)
+var svKcS = f("DELETING", &pUnit, nil, nil, kT, &evKcS)
+var sBxKH = f("DELETED", &pUnit, nil, nil, kT, &eBxKH)
+var sk9kd = f("IMPORTING", &pUnit, nil, nil, kT, &ek9kd)
+var syyL6 = f("IMPORTED", &pUnit, nil, nil, kT, &eyyL6)
+var si2GQ = f("IMPORT_FAILED", &pUnit, nil, nil, kT, &ei2GQ)
+var spApx = s(&ipApx, &mpApx, nil, kU, &epApx)
+var serP9 = f("dicomJsonMetadataImportConfiguration", &iD74Y, &mD74Y, nil, kT, &eerP9)
+var sw1MU = s(&iw1MU, &mw1MU, &t25, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sz9PM = s(&iz9PM, nil, nil, ks, &ez9PM)
+var suDlJ = s(&iuDlJ, &muDlJ, nil, ke, &euDlJ)
+var suHLS = f("SUBMITTED", &pUnit, nil, nil, kT, &euHLS)
+var szV1b = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ezV1b)
+var sx2aP = f("COMPLETED", &pUnit, nil, nil, kT, &ex2aP)
+var sVHJ7 = f("FAILED", &pUnit, nil, nil, kT, &eVHJ7)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sFToF = s(&iFToF, nil, nil, ks, &eFToF)
+var sqFgE = s(&iqFgE, &mqFgE, nil, ke, &eqFgE)
+var sec5E = f("HTJ2K", &pUnit, nil, nil, kT, &eec5E)
+var sTDK5 = f("JPEG_2000_LOSSLESS", &pUnit, nil, nil, kT, &eTDK5)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sGaiP = s(&iGaiP, &mGaiP, nil, kT, &eGaiP)
+var sQ5ad = f("copiableAttributes", &iP2Pe, nil, &t23, ks, &eQ5ad)
+var s4bKm = s(&i4bKm, nil, nil, ks, &e4bKm)
+var sBDSq = s(&iBDSq, &mBDSq, nil, kU, &eBDSq)
+var s537B = f("DICOMUpdates", &iDS1X, &mDS1X, nil, kT, &e537B)
+var sO4IH = f("revertToVersionId", &isIZ9, nil, nil, ks, &eO4IH)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var ssPyY = s(&isPyY, &msPyY, &t26, kT, &esPyY)
+var skleU = f("message", &pString, nil, nil, ks, &ekleU)
+var sTQcV = s(&iTQcV, &mTQcV, nil, ke, &eTQcV)
+var syJCV = f("EQUAL", &pUnit, nil, nil, kT, &eyJCV)
+var sxtWX = f("BETWEEN", &pUnit, nil, nil, kT, &extWX)
+var seN0f = s(&ieN0f, &meN0f, nil, kT, &eeN0f)
+var svIEK = f("forced", &pBoolean, nil, nil, kz, &evIEK)
+var srRPK = s(&irRPK, nil, &t24, kb, &erRPK)
+var svunP = s(&ivunP, &mvunP, &t27, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
+var sjLcV = s(&ijLcV, &mjLcV, nil, kU, &ejLcV)
+var sYpiA = f("DICOMPatientId", &iMptL, nil, &t23, ks, &eYpiA)
+var s1q9G = f("DICOMAccessionNumber", &i28gi, nil, &t23, ks, &e1q9G)
+var stkyc = f("DICOMStudyId", &iUaoK, nil, &t23, ks, &etkyc)
+var sXclX = f("DICOMStudyInstanceUID", &iZ4zw, nil, &t23, ks, &eXclX)
+var sxKJL = f("DICOMSeriesInstanceUID", &iuYY6, nil, &t23, ks, &exKJL)
+var sLrsJ = f("createdAt", &iLagr, nil, nil, kt, &eLrsJ)
+var sSgoS = f("updatedAt", &iLagr, nil, nil, kt, &eSgoS)
+var s4nLm = f("DICOMStudyDateAndTime", &iXYxp, &mXYxp, nil, kT, &e4nLm)
+var sCrzP = f("isPrimary", &pBoolean, nil, nil, kz, &eCrzP)
+var siICE = s(&iiICE, &miICE, nil, kL, &eiICE)
+var s0IWz = f("member", &ijLcV, &mjLcV, nil, kU, &e0IWz)
+var s5xr1 = s(&i5xr1, &m5xr1, &t22, kT, &e5xr1)
+var sIqni = f("filters", &iw05m, &mw05m, nil, kL, &eIqni)
+var sYWp2 = f("sort", &ipXPs, &mpXPs, nil, kT, &eYWp2)
+var sBfqS = s(&iBfqS, &mBfqS, nil, kT, &eBfqS)
+var skszK = f("values", &iiICE, &miICE, nil, kL, &ekszK)
+var slOlr = f("operator", &iTQcV, &mTQcV, nil, ke, &elOlr)
+var sw05m = s(&iw05m, &mw05m, nil, kL, &ew05m)
+var s2yEx = f("member", &iBfqS, &mBfqS, nil, kT, &e2yEx)
+var s0a0b = s(&i0a0b, &m0a0b, &t28, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var spXPs = s(&ipXPs, &mpXPs, nil, kT, &epXPs)
+var sPH8a = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &ePH8a)
+var shgno = f("sortField", &ipQUL, &mpQUL, nil, ke, &ehgno)
+var spQUL = s(&ipQUL, &mpQUL, nil, ke, &epQUL)
+var stPXs = f("updatedAt", &pUnit, nil, nil, kT, &etPXs)
+var sp2n5 = f("createdAt", &pUnit, nil, nil, kT, &ep2n5)
+var s8e4h = f("DICOMStudyDateAndTime", &pUnit, nil, nil, kT, &e8e4h)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var sP1y3 = f("ASC", &pUnit, nil, nil, kT, &eP1y3)
+var saJgr = f("DESC", &pUnit, nil, nil, kT, &eaJgr)
+var swokd = s(&iwokd, &mwokd, nil, ke, &ewokd)
+var sg5wK = f("FREQUENT_ACCESS", &pUnit, nil, nil, kT, &eg5wK)
+var s8ulv = f("ARCHIVE_INSTANT_ACCESS", &pUnit, nil, nil, kT, &e8ulv)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t29, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t20, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sEZva = s(&iEZva, &mEZva, nil, kT, &eEZva)
+var sWY8O = f("datastoreId", &i9ZqH, nil, &t30, ks, &eWY8O)
+var sfMpg = f("sourceImageSetId", &i4qXK, nil, &t30, ks, &efMpg)
+var sj70Z = f("copyImageSetInformation", &ilRGn, &mlRGn, &t31, kT, &ej70Z)
+var stQwj = f("force", &pBoolean, nil, &t32, kz, &etQwj)
+var s1FCf = f("promoteToPrimary", &pBoolean, nil, &t33, kz, &e1FCf)
+var sbQaM = s(&ibQaM, &mbQaM, nil, kT, &ebQaM)
+var svHY6 = f("datastoreId", &i9ZqH, nil, nil, ks, &evHY6)
+var sxpeK = f("sourceImageSetProperties", &iLAjc, &mLAjc, nil, kT, &expeK)
+var s1IYy = f("destinationImageSetProperties", &i9bbf, &m9bbf, nil, kT, &e1IYy)
+var svMbH = s(&ivMbH, &mvMbH, nil, kT, &evMbH)
+var sywGb = f("datastoreName", &ikGoe, nil, nil, ks, &eywGb)
+var sswKI = f("clientToken", &iMQq9, nil, nil, ks, &eswKI)
+var scwXO = f("tags", &i3suJ, &m3suJ, nil, kM, &ecwXO)
+var sIg7o = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eIg7o)
+var sTX7W = f("lambdaAuthorizerArn", &iFToF, nil, nil, ks, &eTX7W)
+var sXA1x = f("losslessStorageFormat", &iqFgE, &mqFgE, nil, ke, &eXA1x)
+var sMkXQ = s(&iMkXQ, &mMkXQ, nil, kT, &eMkXQ)
+var sxv9n = f("datastoreId", &i9ZqH, nil, nil, ks, &exv9n)
+var sb8JX = f("datastoreStatus", &iCBcJ, &mCBcJ, nil, ke, &eb8JX)
+var sgPtp = s(&igPtp, &mgPtp, nil, kT, &egPtp)
+var sS8Lm = f("datastoreId", &i9ZqH, nil, &t30, ks, &eS8Lm)
+var s1D1q = s(&i1D1q, &m1D1q, nil, kT, &e1D1q)
+var sYf0k = f("datastoreId", &i9ZqH, nil, nil, ks, &eYf0k)
+var sm86F = f("datastoreStatus", &iCBcJ, &mCBcJ, nil, ke, &em86F)
+var sfgFb = s(&ifgFb, &mfgFb, nil, kT, &efgFb)
+var shDws = f("datastoreId", &i9ZqH, nil, &t30, ks, &ehDws)
+var sZQS6 = f("imageSetId", &i4qXK, nil, &t30, ks, &eZQS6)
+var sokWb = s(&iokWb, &mokWb, nil, kT, &eokWb)
+var syCVX = f("datastoreId", &i9ZqH, nil, nil, ks, &eyCVX)
+var servU = f("imageSetId", &i4qXK, nil, nil, ks, &eervU)
+var sPnIT = f("imageSetState", &iug6y, &mug6y, nil, ke, &ePnIT)
+var soWXA = f("imageSetWorkflowStatus", &iRq4G, &mRq4G, nil, ke, &eoWXA)
+var s5i7B = s(&i5i7B, &m5i7B, nil, kT, &e5i7B)
+var sg7CO = f("datastoreId", &i9ZqH, nil, &t30, ks, &eg7CO)
+var sA1lz = s(&iA1lz, &mA1lz, nil, kT, &eA1lz)
+var sz50j = f("datastoreProperties", &i1zd1, &m1zd1, nil, kT, &ez50j)
+var s0ada = s(&i0ada, &m0ada, nil, kT, &e0ada)
+var s07GF = f("datastoreId", &i9ZqH, nil, &t30, ks, &e07GF)
+var sDLy6 = f("jobId", &i00Ac, nil, &t30, ks, &eDLy6)
+var sEzX2 = s(&iEzX2, &mEzX2, nil, kT, &eEzX2)
+var s8tvZ = f("jobProperties", &imAut, &mmAut, nil, kT, &e8tvZ)
+var slSJ9 = s(&ilSJ9, &mlSJ9, nil, kT, &elSJ9)
+var suI50 = f("datastoreId", &i9ZqH, nil, &t30, ks, &euI50)
+var shyKz = f("imageSetId", &i4qXK, nil, &t30, ks, &ehyKz)
+var s57v3 = f("imageFrameInformation", &i2zLc, &m2zLc, &t31, kT, &e57v3)
+var sR718 = s(&iR718, &mR718, nil, kT, &eR718)
+var soOA2 = f("imageFrameBlob", &irRPK, nil, &t34, kb, &eoOA2)
+var sw7S9 = f("contentType", &pString, nil, &t35, ks, &ew7S9)
+var s5ucV = s(&i5ucV, &m5ucV, nil, kT, &e5ucV)
+var sNJqU = f("datastoreId", &i9ZqH, nil, &t30, ks, &eNJqU)
+var sTvSO = f("imageSetId", &i4qXK, nil, &t30, ks, &eTvSO)
+var slPBG = f("versionId", &isIZ9, nil, &t36, ks, &elPBG)
+var sEbjl = s(&iEbjl, &mEbjl, nil, kT, &eEbjl)
+var sFlt9 = f("datastoreId", &i9ZqH, nil, &t30, ks, &eFlt9)
+var sPgCw = f("imageSetId", &i4qXK, nil, &t30, ks, &ePgCw)
+var syrpb = f("versionId", &isIZ9, nil, &t36, ks, &eyrpb)
+var srNOG = s(&irNOG, &mrNOG, nil, kT, &erNOG)
+var sYJ78 = f("imageSetMetadataBlob", &iqd5O, nil, &t34, kb, &eYJ78)
+var sFbMB = f("contentType", &pString, nil, &t35, ks, &eFbMB)
+var saD2j = f("contentEncoding", &pString, nil, &t37, ks, &eaD2j)
+var sDfnB = s(&iDfnB, &mDfnB, nil, kT, &eDfnB)
+var sL4hh = f("datastoreId", &i9ZqH, nil, nil, ks, &eL4hh)
+var swgq8 = f("imageSetId", &i4qXK, nil, nil, ks, &ewgq8)
+var sJYht = f("versionId", &isIZ9, nil, nil, ks, &eJYht)
+var std9r = f("imageSetState", &iug6y, &mug6y, nil, ke, &etd9r)
+var sqYsb = f("imageSetWorkflowStatus", &iRq4G, &mRq4G, nil, ke, &eqYsb)
+var sHx7Z = f("createdAt", &iLagr, nil, nil, kt, &eHx7Z)
+var sEMFN = f("updatedAt", &iLagr, nil, nil, kt, &eEMFN)
+var sRwjJ = f("deletedAt", &iLagr, nil, nil, kt, &eRwjJ)
+var sRFN5 = f("message", &iJJJN, nil, nil, ks, &eRFN5)
+var sRZ8u = f("imageSetArn", &ic9eP, nil, nil, ks, &eRZ8u)
+var sMaNZ = f("overrides", &ieN0f, &meN0f, nil, kT, &eMaNZ)
+var sue6f = f("isPrimary", &pBoolean, nil, nil, kz, &eue6f)
+var swgXp = f("lastAccessedAt", &iLagr, nil, nil, kt, &ewgXp)
+var sCVBY = f("storageTier", &iwokd, &mwokd, nil, ke, &eCVBY)
+var sEITk = s(&iEITk, &mEITk, nil, kT, &eEITk)
+var sLBTT = f("datastoreStatus", &iCBcJ, &mCBcJ, &t38, ke, &eLBTT)
+var saDhI = f("nextToken", &iEW8R, nil, &t39, ks, &eaDhI)
+var sI7Kx = f("maxResults", &pInteger, nil, &t40, ki, &eI7Kx)
+var sBd2u = s(&iBd2u, &mBd2u, nil, kT, &eBd2u)
+var sT15z = f("datastoreSummaries", &iLaBG, &mLaBG, nil, kL, &eT15z)
+var skA5i = f("nextToken", &iEW8R, nil, nil, ks, &ekA5i)
+var sJb6I = s(&iJb6I, &mJb6I, nil, kT, &eJb6I)
+var sGmiU = f("datastoreId", &i9ZqH, nil, &t30, ks, &eGmiU)
+var svmUR = f("jobStatus", &iuDlJ, &muDlJ, &t41, ke, &evmUR)
+var sDDZF = f("nextToken", &iEW8R, nil, &t39, ks, &eDDZF)
+var sMv94 = f("maxResults", &pInteger, nil, &t40, ki, &eMv94)
+var sMPw6 = s(&iMPw6, &mMPw6, nil, kT, &eMPw6)
+var sVXbl = f("jobSummaries", &iuXIv, &muXIv, nil, kL, &eVXbl)
+var s0htU = f("nextToken", &iEW8R, nil, nil, ks, &e0htU)
+var sjU6C = s(&ijU6C, &mjU6C, nil, kT, &ejU6C)
+var sQBpm = f("datastoreId", &i9ZqH, nil, &t30, ks, &eQBpm)
+var s5cVl = f("imageSetId", &i4qXK, nil, &t30, ks, &e5cVl)
+var sO3IV = f("nextToken", &iEW8R, nil, &t39, ks, &eO3IV)
+var sevAM = f("maxResults", &pInteger, nil, &t40, ki, &eevAM)
+var slFKd = s(&ilFKd, &mlFKd, nil, kT, &elFKd)
+var sy0dR = f("imageSetPropertiesList", &iVgyc, &mVgyc, nil, kL, &ey0dR)
+var sjzuc = f("nextToken", &iEW8R, nil, nil, ks, &ejzuc)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, &t30, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sqZU6 = s(&iqZU6, &mqZU6, nil, kT, &eqZU6)
+var sMw3c = f("datastoreId", &i9ZqH, nil, &t30, ks, &eMw3c)
+var s8GJj = f("searchCriteria", &i5xr1, &m5xr1, &t42, kT, &e8GJj)
+var snvYF = f("maxResults", &pInteger, nil, &t40, ki, &envYF)
+var s0vHq = f("nextToken", &iEW8R, nil, &t39, ks, &e0vHq)
+var sSTji = s(&iSTji, &mSTji, nil, kT, &eSTji)
+var sTRN5 = f("imageSetsMetadataSummaries", &iuukD, &muukD, nil, kL, &eTRN5)
+var shrza = f("sort", &ipXPs, &mpXPs, nil, kT, &ehrza)
+var stL5u = f("nextToken", &iEW8R, nil, nil, ks, &etL5u)
+var sp77u = s(&ip77u, &mp77u, nil, kT, &ep77u)
+var salfL = f("jobName", &iz9PM, nil, nil, ks, &ealfL)
+var sq5xz = f("dataAccessRoleArn", &iRsV6, nil, nil, ks, &eq5xz)
+var sNDBl = f("clientToken", &iMQq9, nil, nil, ks, &eNDBl)
+var sXFc1 = f("datastoreId", &i9ZqH, nil, &t30, ks, &eXFc1)
+var s0vaJ = f("inputS3Uri", &io8vO, nil, nil, ks, &e0vaJ)
+var s5wfY = f("outputS3Uri", &io8vO, nil, nil, ks, &e5wfY)
+var sTOOC = f("inputOwnerAccountId", &i4vtH, nil, nil, ks, &eTOOC)
+var sggS1 = f("importConfiguration", &ipApx, &mpApx, nil, kU, &eggS1)
+var sx0j2 = s(&ix0j2, &mx0j2, nil, kT, &ex0j2)
+var smeGt = f("datastoreId", &i9ZqH, nil, nil, ks, &emeGt)
+var sCBHv = f("jobId", &i00Ac, nil, nil, ks, &eCBHv)
+var sRB4X = f("jobStatus", &iuDlJ, &muDlJ, nil, ke, &eRB4X)
+var snUZk = f("submittedAt", &iLagr, nil, nil, kt, &enUZk)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, &t30, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, &t30, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t43, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sNaeX = s(&iNaeX, &mNaeX, nil, kT, &eNaeX)
+var sYZmr = f("datastoreId", &i9ZqH, nil, &t30, ks, &eYZmr)
+var sSyXt = f("imageSetId", &i4qXK, nil, &t30, ks, &eSyXt)
+var sAcA8 = f("latestVersionId", &isIZ9, nil, &t44, ks, &eAcA8)
+var sNVoe = f("force", &pBoolean, nil, &t32, kz, &eNVoe)
+var sxJlx = f("includeStudyImageSets", &pBoolean, nil, &t45, kz, &exJlx)
+var sXewy = f("updateImageSetMetadataUpdates", &iBDSq, &mBDSq, &t31, kU, &eXewy)
+var sOTfx = s(&iOTfx, &mOTfx, nil, kT, &eOTfx)
+var solpg = f("datastoreId", &i9ZqH, nil, nil, ks, &eolpg)
+var sNg8w = f("imageSetId", &i4qXK, nil, nil, ks, &eNg8w)
+var shSl6 = f("latestVersionId", &isIZ9, nil, nil, ks, &ehSl6)
+var suaL0 = f("imageSetState", &iug6y, &mug6y, nil, ke, &euaL0)
+var siJpI = f("imageSetWorkflowStatus", &iRq4G, &mRq4G, nil, ke, &eiJpI)
+var spveA = f("createdAt", &iLagr, nil, nil, kt, &epveA)
+var sOSic = f("updatedAt", &iLagr, nil, nil, kt, &eOSic)
+var stUeM = f("message", &iJJJN, nil, nil, ks, &etUeM)
+
+var CopyImageSet = &su9Pc
+
+var CreateDatastore = &s0g9C
+
+var DeleteDatastore = &siBM1
+
+var DeleteImageSet = &sXI9d
+
+var GetDatastore = &sQNNW
+
+var GetDICOMImportJob = &sU25n
+
+var GetImageFrame = &sXv0u
+
+var GetImageSet = &staxe
+
+var GetImageSetMetadata = &safMY
+
+var ListDatastores = &sYJEc
+
+var ListDICOMImportJobs = &syzok
+
+var ListImageSetVersions = &sNzJ9
+
+var ListTagsForResource = &sM9Sf
+
+var SearchImageSets = &s5Nxo
+
+var StartDICOMImportJob = &sZZQF
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateImageSetMetadata = &sf7UO
+
+var _AHIGatewayService = &srvUC
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _Arn = &sc9eP
+
+var _AwsAccountId = &s4vtH
+
+var BadRequestException = &sfMKj
+var BadRequestException_message = &s1v8B
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _CopiableAttributes = &sP2Pe
+
+var CopyDestinationImageSet = &sePPq
+var CopyDestinationImageSet_imageSetId = &sXuV3
+var CopyDestinationImageSet_latestVersionId = &se5iX
+
+var CopyDestinationImageSetProperties = &s9bbf
+var CopyDestinationImageSetProperties_imageSetId = &sL1zL
+var CopyDestinationImageSetProperties_latestVersionId = &s797u
+var CopyDestinationImageSetProperties_imageSetState = &smsZH
+var CopyDestinationImageSetProperties_imageSetWorkflowStatus = &slvzm
+var CopyDestinationImageSetProperties_createdAt = &s1nju
+var CopyDestinationImageSetProperties_updatedAt = &sVivW
+var CopyDestinationImageSetProperties_imageSetArn = &sVOWu
+
+var CopyImageSetInformation = &slRGn
+var CopyImageSetInformation_sourceImageSet = &s1wLi
+var CopyImageSetInformation_destinationImageSet = &s8hLg
+
+var CopySourceImageSetInformation = &sl9x6
+var CopySourceImageSetInformation_latestVersionId = &sqWY7
+var CopySourceImageSetInformation_DICOMCopies = &sfgQd
+
+var CopySourceImageSetProperties = &sLAjc
+var CopySourceImageSetProperties_imageSetId = &sUWge
+var CopySourceImageSetProperties_latestVersionId = &saHAm
+var CopySourceImageSetProperties_imageSetState = &szDXR
+var CopySourceImageSetProperties_imageSetWorkflowStatus = &sewqb
+var CopySourceImageSetProperties_createdAt = &sT2eo
+var CopySourceImageSetProperties_updatedAt = &sFMFQ
+var CopySourceImageSetProperties_imageSetArn = &ssAfH
+
+var _DatastoreId = &s9ZqH
+
+var _DatastoreName = &skGoe
+
+var DatastoreProperties = &s1zd1
+var DatastoreProperties_datastoreId = &s9qQ4
+var DatastoreProperties_datastoreName = &sOdVy
+var DatastoreProperties_datastoreStatus = &sAKoF
+var DatastoreProperties_kmsKeyArn = &slGbL
+var DatastoreProperties_lambdaAuthorizerArn = &sBaAo
+var DatastoreProperties_losslessStorageFormat = &svwUK
+var DatastoreProperties_datastoreArn = &sOthQ
+var DatastoreProperties_createdAt = &sq4sG
+var DatastoreProperties_updatedAt = &sX5xc
+
+var DatastoreStatus = &sCBcJ
+var DatastoreStatus_CREATING = &s0HX8
+var DatastoreStatus_CREATE_FAILED = &sgDbN
+var DatastoreStatus_ACTIVE = &sC68y
+var DatastoreStatus_DELETING = &sFB6a
+var DatastoreStatus_DELETED = &sLjR3
+
+var _DatastoreSummaries = &sLaBG
+var _DatastoreSummaries_member = &sjL05
+
+var DatastoreSummary = &stLV4
+var DatastoreSummary_datastoreId = &sgz6B
+var DatastoreSummary_datastoreName = &sujlj
+var DatastoreSummary_datastoreStatus = &s4MJU
+var DatastoreSummary_datastoreArn = &sp7mq
+var DatastoreSummary_createdAt = &sy78s
+var DatastoreSummary_updatedAt = &skn6X
+
+var _Date = &sLagr
+
+var _DICOMAccessionNumber = &s28gi
+
+var _DICOMAttribute = &sTLa3
+
+var DICOMImportJobProperties = &smAut
+var DICOMImportJobProperties_jobId = &sMspS
+var DICOMImportJobProperties_jobName = &sEg5w
+var DICOMImportJobProperties_jobStatus = &s4og5
+var DICOMImportJobProperties_datastoreId = &sevLi
+var DICOMImportJobProperties_dataAccessRoleArn = &seM7U
+var DICOMImportJobProperties_endedAt = &sAXvM
+var DICOMImportJobProperties_submittedAt = &scxjQ
+var DICOMImportJobProperties_inputS3Uri = &svxb7
+var DICOMImportJobProperties_outputS3Uri = &syuJJ
+var DICOMImportJobProperties_message = &sN7rW
+var DICOMImportJobProperties_importConfiguration = &sW6zw
+
+var _DICOMImportJobSummaries = &suXIv
+var _DICOMImportJobSummaries_member = &s6mNO
+
+var DICOMImportJobSummary = &sqfdn
+var DICOMImportJobSummary_jobId = &sjF3r
+var DICOMImportJobSummary_jobName = &sVOUE
+var DICOMImportJobSummary_jobStatus = &sHNMw
+var DICOMImportJobSummary_datastoreId = &sst5s
+var DICOMImportJobSummary_dataAccessRoleArn = &snCvI
+var DICOMImportJobSummary_endedAt = &sVX1k
+var DICOMImportJobSummary_submittedAt = &si7PN
+var DICOMImportJobSummary_message = &sZye8
+
+var DicomJsonMetadataImportConfiguration = &sD74Y
+var DicomJsonMetadataImportConfiguration_dicomMetadataMappings = &sImWR
+
+var DicomMetadataMapping = &sRm5d
+var DicomMetadataMapping_studyInstanceUID = &s28ZT
+var DicomMetadataMapping_seriesInstanceUID = &sldaM
+var DicomMetadataMapping_metadataFilePath = &svirH
+
+var _DicomMetadataMappings = &sUR8b
+var _DicomMetadataMappings_member = &sQ4a4
+
+var _DICOMNumberOfStudyRelatedInstances = &s71Ul
+
+var _DICOMNumberOfStudyRelatedSeries = &s5rSd
+
+var _DICOMPatientBirthDate = &sWaG1
+
+var _DICOMPatientId = &sMptL
+
+var _DICOMPatientName = &sVFYi
+
+var _DICOMPatientSex = &sBVkG
+
+var _DICOMSeriesBodyPart = &skZnZ
+
+var _DICOMSeriesInstanceUID = &suYY6
+
+var _DICOMSeriesModality = &sot2L
+
+var _DICOMSeriesNumber = &sMt9n
+
+var _DICOMStudyDate = &sjjuy
+
+var DICOMStudyDateAndTime = &sXYxp
+var DICOMStudyDateAndTime_DICOMStudyDate = &sraOM
+var DICOMStudyDateAndTime_DICOMStudyTime = &sD88L
+
+var _DICOMStudyDescription = &syTqU
+
+var _DICOMStudyId = &sUaoK
+
+var _DICOMStudyInstanceUID = &sZ4zw
+
+var _DICOMStudyTime = &s1xsP
+
+var DICOMTags = &sPTdO
+var DICOMTags_DICOMPatientId = &slUGx
+var DICOMTags_DICOMPatientName = &szNTu
+var DICOMTags_DICOMPatientBirthDate = &siK8h
+var DICOMTags_DICOMPatientSex = &sNQul
+var DICOMTags_DICOMStudyInstanceUID = &sDPhs
+var DICOMTags_DICOMStudyId = &sdMXp
+var DICOMTags_DICOMStudyDescription = &sRmE2
+var DICOMTags_DICOMNumberOfStudyRelatedSeries = &s2epO
+var DICOMTags_DICOMNumberOfStudyRelatedInstances = &sRRsq
+var DICOMTags_DICOMAccessionNumber = &spC10
+var DICOMTags_DICOMSeriesInstanceUID = &sNoWe
+var DICOMTags_DICOMSeriesModality = &slfKD
+var DICOMTags_DICOMSeriesBodyPart = &s5BK7
+var DICOMTags_DICOMSeriesNumber = &sLz9E
+var DICOMTags_DICOMStudyDate = &sNgsD
+var DICOMTags_DICOMStudyTime = &sVOfV
+
+var DICOMUpdates = &sDS1X
+var DICOMUpdates_removableAttributes = &sbIRf
+var DICOMUpdates_updatableAttributes = &skeiP
+
+var _ImageFrameId = &s7mEG
+
+var ImageFrameInformation = &s2zLc
+var ImageFrameInformation_imageFrameId = &sMN0r
+
+var _ImageSetExternalVersionId = &ssIZ9
+
+var _ImageSetId = &s4qXK
+
+var _ImageSetMetadataBlob = &sqd5O
+
+var ImageSetProperties = &ss0Pp
+var ImageSetProperties_imageSetId = &smMn8
+var ImageSetProperties_versionId = &sVSZf
+var ImageSetProperties_imageSetState = &slWKC
+var ImageSetProperties_ImageSetWorkflowStatus = &s77ZP
+var ImageSetProperties_createdAt = &sHWDr
+var ImageSetProperties_updatedAt = &sSXY9
+var ImageSetProperties_deletedAt = &s9NzX
+var ImageSetProperties_message = &sjZnF
+var ImageSetProperties_overrides = &sc5aY
+var ImageSetProperties_isPrimary = &s5rdn
+
+var _ImageSetPropertiesList = &sVgyc
+var _ImageSetPropertiesList_member = &sCJGj
+
+var _ImageSetsMetadataSummaries = &suukD
+var _ImageSetsMetadataSummaries_member = &sLDGX
+
+var ImageSetsMetadataSummary = &sbg6D
+var ImageSetsMetadataSummary_imageSetId = &sVFM4
+var ImageSetsMetadataSummary_version = &s75jb
+var ImageSetsMetadataSummary_createdAt = &sYzzQ
+var ImageSetsMetadataSummary_updatedAt = &sqxjH
+var ImageSetsMetadataSummary_lastAccessedAt = &svrH1
+var ImageSetsMetadataSummary_storageTier = &sBYXl
+var ImageSetsMetadataSummary_DICOMTags = &sQMFZ
+var ImageSetsMetadataSummary_isPrimary = &shvDu
+
+var ImageSetState = &sug6y
+var ImageSetState_ACTIVE = &sCWVg
+var ImageSetState_LOCKED = &sCWTw
+var ImageSetState_DELETED = &sSJmw
+
+var ImageSetWorkflowStatus = &sRq4G
+var ImageSetWorkflowStatus_CREATED = &sQmHh
+var ImageSetWorkflowStatus_COPIED = &s1Lz7
+var ImageSetWorkflowStatus_COPYING = &saAZ0
+var ImageSetWorkflowStatus_COPYING_WITH_READ_ONLY_ACCESS = &sQBfs
+var ImageSetWorkflowStatus_COPY_FAILED = &smvLL
+var ImageSetWorkflowStatus_UPDATING = &so4jI
+var ImageSetWorkflowStatus_UPDATING_FOR_STUDY_CONSISTENCY = &szLv9
+var ImageSetWorkflowStatus_UPDATED = &sLlAj
+var ImageSetWorkflowStatus_UPDATE_FAILED = &sW9SH
+var ImageSetWorkflowStatus_DELETING = &svKcS
+var ImageSetWorkflowStatus_DELETED = &sBxKH
+var ImageSetWorkflowStatus_IMPORTING = &sk9kd
+var ImageSetWorkflowStatus_IMPORTED = &syyL6
+var ImageSetWorkflowStatus_IMPORT_FAILED = &si2GQ
+
+var ImportConfiguration = &spApx
+var ImportConfiguration_dicomJsonMetadataImportConfiguration = &serP9
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _JobId = &s00Ac
+
+var _JobName = &sz9PM
+
+var JobStatus = &suDlJ
+var JobStatus_SUBMITTED = &suHLS
+var JobStatus_IN_PROGRESS = &szV1b
+var JobStatus_COMPLETED = &sx2aP
+var JobStatus_FAILED = &sVHJ7
+
+var _KmsKeyArn = &sNyb9
+
+var _LambdaArn = &sFToF
+
+var LosslessStorageFormat = &sqFgE
+var LosslessStorageFormat_HTJ2K = &sec5E
+var LosslessStorageFormat_JPEG_2000_LOSSLESS = &sTDK5
+
+var _Message = &sJJJN
+
+var MetadataCopies = &sGaiP
+var MetadataCopies_copiableAttributes = &sQ5ad
+
+var _MetadataFilePath = &s4bKm
+
+var MetadataUpdates = &sBDSq
+var MetadataUpdates_DICOMUpdates = &s537B
+var MetadataUpdates_revertToVersionId = &sO4IH
+
+var _NextToken = &sEW8R
+
+var NotAcceptableException = &ssPyY
+var NotAcceptableException_message = &skleU
+
+var Operator = &sTQcV
+var Operator_EQUAL = &syJCV
+var Operator_BETWEEN = &sxtWX
+
+var Overrides = &seN0f
+var Overrides_forced = &svIEK
+
+var _PayloadBlob = &srRPK
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var _S3Uri = &so8vO
+
+var SearchByAttributeValue = &sjLcV
+var SearchByAttributeValue_DICOMPatientId = &sYpiA
+var SearchByAttributeValue_DICOMAccessionNumber = &s1q9G
+var SearchByAttributeValue_DICOMStudyId = &stkyc
+var SearchByAttributeValue_DICOMStudyInstanceUID = &sXclX
+var SearchByAttributeValue_DICOMSeriesInstanceUID = &sxKJL
+var SearchByAttributeValue_createdAt = &sLrsJ
+var SearchByAttributeValue_updatedAt = &sSgoS
+var SearchByAttributeValue_DICOMStudyDateAndTime = &s4nLm
+var SearchByAttributeValue_isPrimary = &sCrzP
+
+var _SearchByAttributeValues = &siICE
+var _SearchByAttributeValues_member = &s0IWz
+
+var SearchCriteria = &s5xr1
+var SearchCriteria_filters = &sIqni
+var SearchCriteria_sort = &sYWp2
+
+var SearchFilter = &sBfqS
+var SearchFilter_values = &skszK
+var SearchFilter_operator = &slOlr
+
+var _SearchFilters = &sw05m
+var _SearchFilters_member = &s2yEx
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var Sort = &spXPs
+var Sort_sortOrder = &sPH8a
+var Sort_sortField = &shgno
+
+var SortField = &spQUL
+var SortField_updatedAt = &stPXs
+var SortField_createdAt = &sp2n5
+var SortField_DICOMStudyDateAndTime = &s8e4h
+
+var SortOrder = &sUAS0
+var SortOrder_ASC = &sP1y3
+var SortOrder_DESC = &saJgr
+
+var StorageTier = &swokd
+var StorageTier_FREQUENT_ACCESS = &sg5wK
+var StorageTier_ARCHIVE_INSTANT_ACCESS = &s8ulv
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var CopyImageSetRequest = &sEZva
+var CopyImageSetRequest_datastoreId = &sWY8O
+var CopyImageSetRequest_sourceImageSetId = &sfMpg
+var CopyImageSetRequest_copyImageSetInformation = &sj70Z
+var CopyImageSetRequest_force = &stQwj
+var CopyImageSetRequest_promoteToPrimary = &s1FCf
+
+var CopyImageSetResponse = &sbQaM
+var CopyImageSetResponse_datastoreId = &svHY6
+var CopyImageSetResponse_sourceImageSetProperties = &sxpeK
+var CopyImageSetResponse_destinationImageSetProperties = &s1IYy
+
+var CreateDatastoreRequest = &svMbH
+var CreateDatastoreRequest_datastoreName = &sywGb
+var CreateDatastoreRequest_clientToken = &sswKI
+var CreateDatastoreRequest_tags = &scwXO
+var CreateDatastoreRequest_kmsKeyArn = &sIg7o
+var CreateDatastoreRequest_lambdaAuthorizerArn = &sTX7W
+var CreateDatastoreRequest_losslessStorageFormat = &sXA1x
+
+var CreateDatastoreResponse = &sMkXQ
+var CreateDatastoreResponse_datastoreId = &sxv9n
+var CreateDatastoreResponse_datastoreStatus = &sb8JX
+
+var DeleteDatastoreRequest = &sgPtp
+var DeleteDatastoreRequest_datastoreId = &sS8Lm
+
+var DeleteDatastoreResponse = &s1D1q
+var DeleteDatastoreResponse_datastoreId = &sYf0k
+var DeleteDatastoreResponse_datastoreStatus = &sm86F
+
+var DeleteImageSetRequest = &sfgFb
+var DeleteImageSetRequest_datastoreId = &shDws
+var DeleteImageSetRequest_imageSetId = &sZQS6
+
+var DeleteImageSetResponse = &sokWb
+var DeleteImageSetResponse_datastoreId = &syCVX
+var DeleteImageSetResponse_imageSetId = &servU
+var DeleteImageSetResponse_imageSetState = &sPnIT
+var DeleteImageSetResponse_imageSetWorkflowStatus = &soWXA
+
+var GetDatastoreRequest = &s5i7B
+var GetDatastoreRequest_datastoreId = &sg7CO
+
+var GetDatastoreResponse = &sA1lz
+var GetDatastoreResponse_datastoreProperties = &sz50j
+
+var GetDICOMImportJobRequest = &s0ada
+var GetDICOMImportJobRequest_datastoreId = &s07GF
+var GetDICOMImportJobRequest_jobId = &sDLy6
+
+var GetDICOMImportJobResponse = &sEzX2
+var GetDICOMImportJobResponse_jobProperties = &s8tvZ
+
+var GetImageFrameRequest = &slSJ9
+var GetImageFrameRequest_datastoreId = &suI50
+var GetImageFrameRequest_imageSetId = &shyKz
+var GetImageFrameRequest_imageFrameInformation = &s57v3
+
+var GetImageFrameResponse = &sR718
+var GetImageFrameResponse_imageFrameBlob = &soOA2
+var GetImageFrameResponse_contentType = &sw7S9
+
+var GetImageSetRequest = &s5ucV
+var GetImageSetRequest_datastoreId = &sNJqU
+var GetImageSetRequest_imageSetId = &sTvSO
+var GetImageSetRequest_versionId = &slPBG
+
+var GetImageSetMetadataRequest = &sEbjl
+var GetImageSetMetadataRequest_datastoreId = &sFlt9
+var GetImageSetMetadataRequest_imageSetId = &sPgCw
+var GetImageSetMetadataRequest_versionId = &syrpb
+
+var GetImageSetMetadataResponse = &srNOG
+var GetImageSetMetadataResponse_imageSetMetadataBlob = &sYJ78
+var GetImageSetMetadataResponse_contentType = &sFbMB
+var GetImageSetMetadataResponse_contentEncoding = &saD2j
+
+var GetImageSetResponse = &sDfnB
+var GetImageSetResponse_datastoreId = &sL4hh
+var GetImageSetResponse_imageSetId = &swgq8
+var GetImageSetResponse_versionId = &sJYht
+var GetImageSetResponse_imageSetState = &std9r
+var GetImageSetResponse_imageSetWorkflowStatus = &sqYsb
+var GetImageSetResponse_createdAt = &sHx7Z
+var GetImageSetResponse_updatedAt = &sEMFN
+var GetImageSetResponse_deletedAt = &sRwjJ
+var GetImageSetResponse_message = &sRFN5
+var GetImageSetResponse_imageSetArn = &sRZ8u
+var GetImageSetResponse_overrides = &sMaNZ
+var GetImageSetResponse_isPrimary = &sue6f
+var GetImageSetResponse_lastAccessedAt = &swgXp
+var GetImageSetResponse_storageTier = &sCVBY
+
+var ListDatastoresRequest = &sEITk
+var ListDatastoresRequest_datastoreStatus = &sLBTT
+var ListDatastoresRequest_nextToken = &saDhI
+var ListDatastoresRequest_maxResults = &sI7Kx
+
+var ListDatastoresResponse = &sBd2u
+var ListDatastoresResponse_datastoreSummaries = &sT15z
+var ListDatastoresResponse_nextToken = &skA5i
+
+var ListDICOMImportJobsRequest = &sJb6I
+var ListDICOMImportJobsRequest_datastoreId = &sGmiU
+var ListDICOMImportJobsRequest_jobStatus = &svmUR
+var ListDICOMImportJobsRequest_nextToken = &sDDZF
+var ListDICOMImportJobsRequest_maxResults = &sMv94
+
+var ListDICOMImportJobsResponse = &sMPw6
+var ListDICOMImportJobsResponse_jobSummaries = &sVXbl
+var ListDICOMImportJobsResponse_nextToken = &s0htU
+
+var ListImageSetVersionsRequest = &sjU6C
+var ListImageSetVersionsRequest_datastoreId = &sQBpm
+var ListImageSetVersionsRequest_imageSetId = &s5cVl
+var ListImageSetVersionsRequest_nextToken = &sO3IV
+var ListImageSetVersionsRequest_maxResults = &sevAM
+
+var ListImageSetVersionsResponse = &slFKd
+var ListImageSetVersionsResponse_imageSetPropertiesList = &sy0dR
+var ListImageSetVersionsResponse_nextToken = &sjzuc
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var SearchImageSetsRequest = &sqZU6
+var SearchImageSetsRequest_datastoreId = &sMw3c
+var SearchImageSetsRequest_searchCriteria = &s8GJj
+var SearchImageSetsRequest_maxResults = &snvYF
+var SearchImageSetsRequest_nextToken = &s0vHq
+
+var SearchImageSetsResponse = &sSTji
+var SearchImageSetsResponse_imageSetsMetadataSummaries = &sTRN5
+var SearchImageSetsResponse_sort = &shrza
+var SearchImageSetsResponse_nextToken = &stL5u
+
+var StartDICOMImportJobRequest = &sp77u
+var StartDICOMImportJobRequest_jobName = &salfL
+var StartDICOMImportJobRequest_dataAccessRoleArn = &sq5xz
+var StartDICOMImportJobRequest_clientToken = &sNDBl
+var StartDICOMImportJobRequest_datastoreId = &sXFc1
+var StartDICOMImportJobRequest_inputS3Uri = &s0vaJ
+var StartDICOMImportJobRequest_outputS3Uri = &s5wfY
+var StartDICOMImportJobRequest_inputOwnerAccountId = &sTOOC
+var StartDICOMImportJobRequest_importConfiguration = &sggS1
+
+var StartDICOMImportJobResponse = &sx0j2
+var StartDICOMImportJobResponse_datastoreId = &smeGt
+var StartDICOMImportJobResponse_jobId = &sCBHv
+var StartDICOMImportJobResponse_jobStatus = &sRB4X
+var StartDICOMImportJobResponse_submittedAt = &snUZk
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateImageSetMetadataRequest = &sNaeX
+var UpdateImageSetMetadataRequest_datastoreId = &sYZmr
+var UpdateImageSetMetadataRequest_imageSetId = &sSyXt
+var UpdateImageSetMetadataRequest_latestVersionId = &sAcA8
+var UpdateImageSetMetadataRequest_force = &sNVoe
+var UpdateImageSetMetadataRequest_includeStudyImageSets = &sxJlx
+var UpdateImageSetMetadataRequest_updateImageSetMetadataUpdates = &sXewy
+
+var UpdateImageSetMetadataResponse = &sOTfx
+var UpdateImageSetMetadataResponse_datastoreId = &solpg
+var UpdateImageSetMetadataResponse_imageSetId = &sNg8w
+var UpdateImageSetMetadataResponse_latestVersionId = &shSl6
+var UpdateImageSetMetadataResponse_imageSetState = &suaL0
+var UpdateImageSetMetadataResponse_imageSetWorkflowStatus = &siJpI
+var UpdateImageSetMetadataResponse_createdAt = &spveA
+var UpdateImageSetMetadataResponse_updatedAt = &sOSic
+var UpdateImageSetMetadataResponse_message = &stUeM
+
+var AHIGatewayService = &smithy.ServiceSchema{Schema: &srvUC, Version: "2023-07-19"}

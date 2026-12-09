@@ -7,790 +7,705 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateChallenge                                          smithy.SchemaExtensions
-	eCreateConnector                                          smithy.SchemaExtensions
-	eDeleteChallenge                                          smithy.SchemaExtensions
-	eDeleteConnector                                          smithy.SchemaExtensions
-	eGetChallengeMetadata                                     smithy.SchemaExtensions
-	eGetChallengePassword                                     smithy.SchemaExtensions
-	eGetConnector                                             smithy.SchemaExtensions
-	eListChallengeMetadata                                    smithy.SchemaExtensions
-	eListConnectors                                           smithy.SchemaExtensions
-	eListTagsForResource                                      smithy.SchemaExtensions
-	eTagResource                                              smithy.SchemaExtensions
-	eUntagResource                                            smithy.SchemaExtensions
-	e_PcaConnectorScep                                        smithy.SchemaExtensions
-	eAccessDeniedException                                    smithy.SchemaExtensions
-	eAccessDeniedException_Message                            smithy.SchemaExtensions
-	e_AzureApplicationId                                      smithy.SchemaExtensions
-	e_AzureDomain                                             smithy.SchemaExtensions
-	eBadRequestException                                      smithy.SchemaExtensions
-	eBadRequestException_Message                              smithy.SchemaExtensions
-	e_CertificateAuthorityArn                                 smithy.SchemaExtensions
-	eChallenge                                                smithy.SchemaExtensions
-	eChallenge_Arn                                            smithy.SchemaExtensions
-	eChallenge_ConnectorArn                                   smithy.SchemaExtensions
-	eChallenge_CreatedAt                                      smithy.SchemaExtensions
-	eChallenge_UpdatedAt                                      smithy.SchemaExtensions
-	eChallenge_Password                                       smithy.SchemaExtensions
-	e_ChallengeArn                                            smithy.SchemaExtensions
-	eChallengeMetadata                                        smithy.SchemaExtensions
-	eChallengeMetadata_Arn                                    smithy.SchemaExtensions
-	eChallengeMetadata_ConnectorArn                           smithy.SchemaExtensions
-	eChallengeMetadata_CreatedAt                              smithy.SchemaExtensions
-	eChallengeMetadata_UpdatedAt                              smithy.SchemaExtensions
-	e_ChallengeMetadataList                                   smithy.SchemaExtensions
-	e_ChallengeMetadataList_member                            smithy.SchemaExtensions
-	eChallengeMetadataSummary                                 smithy.SchemaExtensions
-	eChallengeMetadataSummary_Arn                             smithy.SchemaExtensions
-	eChallengeMetadataSummary_ConnectorArn                    smithy.SchemaExtensions
-	eChallengeMetadataSummary_CreatedAt                       smithy.SchemaExtensions
-	eChallengeMetadataSummary_UpdatedAt                       smithy.SchemaExtensions
-	e_ClientToken                                             smithy.SchemaExtensions
-	eConflictException                                        smithy.SchemaExtensions
-	eConflictException_Message                                smithy.SchemaExtensions
-	eConflictException_ResourceId                             smithy.SchemaExtensions
-	eConflictException_ResourceType                           smithy.SchemaExtensions
-	eConnector                                                smithy.SchemaExtensions
-	eConnector_Arn                                            smithy.SchemaExtensions
-	eConnector_CertificateAuthorityArn                        smithy.SchemaExtensions
-	eConnector_Type                                           smithy.SchemaExtensions
-	eConnector_MobileDeviceManagement                         smithy.SchemaExtensions
-	eConnector_OpenIdConfiguration                            smithy.SchemaExtensions
-	eConnector_Status                                         smithy.SchemaExtensions
-	eConnector_StatusReason                                   smithy.SchemaExtensions
-	eConnector_Endpoint                                       smithy.SchemaExtensions
-	eConnector_CreatedAt                                      smithy.SchemaExtensions
-	eConnector_UpdatedAt                                      smithy.SchemaExtensions
-	e_ConnectorArn                                            smithy.SchemaExtensions
-	e_ConnectorList                                           smithy.SchemaExtensions
-	e_ConnectorList_member                                    smithy.SchemaExtensions
-	eConnectorStatus                                          smithy.SchemaExtensions
-	eConnectorStatus_CREATING                                 smithy.SchemaExtensions
-	eConnectorStatus_ACTIVE                                   smithy.SchemaExtensions
-	eConnectorStatus_DELETING                                 smithy.SchemaExtensions
-	eConnectorStatus_FAILED                                   smithy.SchemaExtensions
-	eConnectorStatusReason                                    smithy.SchemaExtensions
-	eConnectorStatusReason_INTERNAL_FAILURE                   smithy.SchemaExtensions
-	eConnectorStatusReason_PRIVATECA_ACCESS_DENIED            smithy.SchemaExtensions
-	eConnectorStatusReason_PRIVATECA_INVALID_STATE            smithy.SchemaExtensions
-	eConnectorStatusReason_PRIVATECA_RESOURCE_NOT_FOUND       smithy.SchemaExtensions
-	eConnectorStatusReason_VPC_ENDPOINT_RESOURCE_NOT_FOUND    smithy.SchemaExtensions
-	eConnectorStatusReason_VPC_ENDPOINT_DNS_ENTRIES_NOT_FOUND smithy.SchemaExtensions
-	eConnectorSummary                                         smithy.SchemaExtensions
-	eConnectorSummary_Arn                                     smithy.SchemaExtensions
-	eConnectorSummary_CertificateAuthorityArn                 smithy.SchemaExtensions
-	eConnectorSummary_Type                                    smithy.SchemaExtensions
-	eConnectorSummary_MobileDeviceManagement                  smithy.SchemaExtensions
-	eConnectorSummary_OpenIdConfiguration                     smithy.SchemaExtensions
-	eConnectorSummary_Status                                  smithy.SchemaExtensions
-	eConnectorSummary_StatusReason                            smithy.SchemaExtensions
-	eConnectorSummary_Endpoint                                smithy.SchemaExtensions
-	eConnectorSummary_CreatedAt                               smithy.SchemaExtensions
-	eConnectorSummary_UpdatedAt                               smithy.SchemaExtensions
-	eConnectorType                                            smithy.SchemaExtensions
-	eConnectorType_GENERAL_PURPOSE                            smithy.SchemaExtensions
-	eConnectorType_INTUNE                                     smithy.SchemaExtensions
-	eInternalServerException                                  smithy.SchemaExtensions
-	eInternalServerException_Message                          smithy.SchemaExtensions
-	eIntuneConfiguration                                      smithy.SchemaExtensions
-	eIntuneConfiguration_AzureApplicationId                   smithy.SchemaExtensions
-	eIntuneConfiguration_Domain                               smithy.SchemaExtensions
-	e_MaxResults                                              smithy.SchemaExtensions
-	eMobileDeviceManagement                                   smithy.SchemaExtensions
-	eMobileDeviceManagement_Intune                            smithy.SchemaExtensions
-	e_NextToken                                               smithy.SchemaExtensions
-	eOpenIdConfiguration                                      smithy.SchemaExtensions
-	eOpenIdConfiguration_Issuer                               smithy.SchemaExtensions
-	eOpenIdConfiguration_Subject                              smithy.SchemaExtensions
-	eOpenIdConfiguration_Audience                             smithy.SchemaExtensions
-	eResourceNotFoundException                                smithy.SchemaExtensions
-	eResourceNotFoundException_Message                        smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceId                     smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceType                   smithy.SchemaExtensions
-	e_SensitiveString                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException                            smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                    smithy.SchemaExtensions
-	eServiceQuotaExceededException_ResourceType               smithy.SchemaExtensions
-	eServiceQuotaExceededException_ServiceCode                smithy.SchemaExtensions
-	eServiceQuotaExceededException_QuotaCode                  smithy.SchemaExtensions
-	e_TagKeyList                                              smithy.SchemaExtensions
-	e_TagKeyList_member                                       smithy.SchemaExtensions
-	e_Tags                                                    smithy.SchemaExtensions
-	e_Tags_key                                                smithy.SchemaExtensions
-	e_Tags_value                                              smithy.SchemaExtensions
-	eThrottlingException                                      smithy.SchemaExtensions
-	eThrottlingException_Message                              smithy.SchemaExtensions
-	eValidationException                                      smithy.SchemaExtensions
-	eValidationException_Message                              smithy.SchemaExtensions
-	eValidationException_Reason                               smithy.SchemaExtensions
-	eValidationExceptionReason                                smithy.SchemaExtensions
-	eValidationExceptionReason_CA_CERT_VALIDITY_TOO_SHORT     smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_CA_USAGE_MODE          smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_CONNECTOR_TYPE         smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_STATE                  smithy.SchemaExtensions
-	eValidationExceptionReason_NO_CLIENT_TOKEN                smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION              smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                          smithy.SchemaExtensions
-	e_VpcEndpointId                                           smithy.SchemaExtensions
-	eCreateChallengeRequest                                   smithy.SchemaExtensions
-	eCreateChallengeRequest_ConnectorArn                      smithy.SchemaExtensions
-	eCreateChallengeRequest_ClientToken                       smithy.SchemaExtensions
-	eCreateChallengeRequest_Tags                              smithy.SchemaExtensions
-	eCreateChallengeResponse                                  smithy.SchemaExtensions
-	eCreateChallengeResponse_Challenge                        smithy.SchemaExtensions
-	eCreateConnectorRequest                                   smithy.SchemaExtensions
-	eCreateConnectorRequest_CertificateAuthorityArn           smithy.SchemaExtensions
-	eCreateConnectorRequest_MobileDeviceManagement            smithy.SchemaExtensions
-	eCreateConnectorRequest_VpcEndpointId                     smithy.SchemaExtensions
-	eCreateConnectorRequest_ClientToken                       smithy.SchemaExtensions
-	eCreateConnectorRequest_Tags                              smithy.SchemaExtensions
-	eCreateConnectorResponse                                  smithy.SchemaExtensions
-	eCreateConnectorResponse_ConnectorArn                     smithy.SchemaExtensions
-	eDeleteChallengeRequest                                   smithy.SchemaExtensions
-	eDeleteChallengeRequest_ChallengeArn                      smithy.SchemaExtensions
-	eDeleteConnectorRequest                                   smithy.SchemaExtensions
-	eDeleteConnectorRequest_ConnectorArn                      smithy.SchemaExtensions
-	eGetChallengeMetadataRequest                              smithy.SchemaExtensions
-	eGetChallengeMetadataRequest_ChallengeArn                 smithy.SchemaExtensions
-	eGetChallengeMetadataResponse                             smithy.SchemaExtensions
-	eGetChallengeMetadataResponse_ChallengeMetadata           smithy.SchemaExtensions
-	eGetChallengePasswordRequest                              smithy.SchemaExtensions
-	eGetChallengePasswordRequest_ChallengeArn                 smithy.SchemaExtensions
-	eGetChallengePasswordResponse                             smithy.SchemaExtensions
-	eGetChallengePasswordResponse_Password                    smithy.SchemaExtensions
-	eGetConnectorRequest                                      smithy.SchemaExtensions
-	eGetConnectorRequest_ConnectorArn                         smithy.SchemaExtensions
-	eGetConnectorResponse                                     smithy.SchemaExtensions
-	eGetConnectorResponse_Connector                           smithy.SchemaExtensions
-	eListChallengeMetadataRequest                             smithy.SchemaExtensions
-	eListChallengeMetadataRequest_MaxResults                  smithy.SchemaExtensions
-	eListChallengeMetadataRequest_NextToken                   smithy.SchemaExtensions
-	eListChallengeMetadataRequest_ConnectorArn                smithy.SchemaExtensions
-	eListChallengeMetadataResponse                            smithy.SchemaExtensions
-	eListChallengeMetadataResponse_Challenges                 smithy.SchemaExtensions
-	eListChallengeMetadataResponse_NextToken                  smithy.SchemaExtensions
-	eListConnectorsRequest                                    smithy.SchemaExtensions
-	eListConnectorsRequest_MaxResults                         smithy.SchemaExtensions
-	eListConnectorsRequest_NextToken                          smithy.SchemaExtensions
-	eListConnectorsResponse                                   smithy.SchemaExtensions
-	eListConnectorsResponse_Connectors                        smithy.SchemaExtensions
-	eListConnectorsResponse_NextToken                         smithy.SchemaExtensions
-	eListTagsForResourceRequest                               smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                   smithy.SchemaExtensions
-	eListTagsForResourceResponse                              smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                         smithy.SchemaExtensions
-	eTagResourceRequest                                       smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                           smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                  smithy.SchemaExtensions
-	eUntagResourceRequest                                     smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                         smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                             smithy.SchemaExtensions
+const ns = "com.amazonaws.pcaconnectorscep"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateChallenge               = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "CreateChallenge"}
-	iCreateConnector               = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "CreateConnector"}
-	iDeleteChallenge               = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "DeleteChallenge"}
-	iDeleteConnector               = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "DeleteConnector"}
-	iGetChallengeMetadata          = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "GetChallengeMetadata"}
-	iGetChallengePassword          = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "GetChallengePassword"}
-	iGetConnector                  = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "GetConnector"}
-	iListChallengeMetadata         = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ListChallengeMetadata"}
-	iListConnectors                = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ListConnectors"}
-	iListTagsForResource           = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ListTagsForResource"}
-	iTagResource                   = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "TagResource"}
-	iUntagResource                 = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "UntagResource"}
-	i_PcaConnectorScep             = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "PcaConnectorScep"}
-	iAccessDeniedException         = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "AccessDeniedException"}
-	i_AzureApplicationId           = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "AzureApplicationId"}
-	i_AzureDomain                  = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "AzureDomain"}
-	iBadRequestException           = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "BadRequestException"}
-	i_CertificateAuthorityArn      = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "CertificateAuthorityArn"}
-	iChallenge                     = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "Challenge"}
-	i_ChallengeArn                 = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ChallengeArn"}
-	iChallengeMetadata             = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ChallengeMetadata"}
-	i_ChallengeMetadataList        = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ChallengeMetadataList"}
-	iChallengeMetadataSummary      = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ChallengeMetadataSummary"}
-	i_ClientToken                  = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ClientToken"}
-	iConflictException             = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ConflictException"}
-	iConnector                     = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "Connector"}
-	i_ConnectorArn                 = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ConnectorArn"}
-	i_ConnectorList                = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ConnectorList"}
-	iConnectorStatus               = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ConnectorStatus"}
-	iConnectorStatusReason         = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ConnectorStatusReason"}
-	iConnectorSummary              = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ConnectorSummary"}
-	iConnectorType                 = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ConnectorType"}
-	iInternalServerException       = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "InternalServerException"}
-	iIntuneConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "IntuneConfiguration"}
-	i_MaxResults                   = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "MaxResults"}
-	iMobileDeviceManagement        = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "MobileDeviceManagement"}
-	i_NextToken                    = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "NextToken"}
-	iOpenIdConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "OpenIdConfiguration"}
-	iResourceNotFoundException     = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ResourceNotFoundException"}
-	i_SensitiveString              = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "SensitiveString"}
-	iServiceQuotaExceededException = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ServiceQuotaExceededException"}
-	i_TagKeyList                   = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "TagKeyList"}
-	i_Tags                         = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "Tags"}
-	iThrottlingException           = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ThrottlingException"}
-	iValidationException           = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ValidationException"}
-	iValidationExceptionReason     = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ValidationExceptionReason"}
-	i_VpcEndpointId                = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "VpcEndpointId"}
-	iCreateChallengeRequest        = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "CreateChallengeRequest"}
-	iCreateChallengeResponse       = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "CreateChallengeResponse"}
-	iCreateConnectorRequest        = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "CreateConnectorRequest"}
-	iCreateConnectorResponse       = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "CreateConnectorResponse"}
-	iDeleteChallengeRequest        = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "DeleteChallengeRequest"}
-	iDeleteConnectorRequest        = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "DeleteConnectorRequest"}
-	iGetChallengeMetadataRequest   = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "GetChallengeMetadataRequest"}
-	iGetChallengeMetadataResponse  = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "GetChallengeMetadataResponse"}
-	iGetChallengePasswordRequest   = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "GetChallengePasswordRequest"}
-	iGetChallengePasswordResponse  = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "GetChallengePasswordResponse"}
-	iGetConnectorRequest           = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "GetConnectorRequest"}
-	iGetConnectorResponse          = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "GetConnectorResponse"}
-	iListChallengeMetadataRequest  = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ListChallengeMetadataRequest"}
-	iListChallengeMetadataResponse = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ListChallengeMetadataResponse"}
-	iListConnectorsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ListConnectorsRequest"}
-	iListConnectorsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ListConnectorsResponse"}
-	iListTagsForResourceRequest    = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse   = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "ListTagsForResourceResponse"}
-	iTagResourceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "TagResourceRequest"}
-	iUntagResourceRequest          = smithy.ShapeName{Namespace: "com.amazonaws.pcaconnectorscep", Name: "UntagResourceRequest"}
-	pString                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pUnit                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eHZZA,
+	eYCJg,
+	e0VHV,
+	eBRAA,
+	emU0w,
+	eaVRP,
+	eX3Ql,
+	eXJ8q,
+	eNE4n,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	ePT15,
+	erhKV, exSnA,
+	eHslh,
+	e6a70,
+	efMKj, eAEtf,
+	eouDr,
+	eWsxH, ew2Ov, ePQqm, eXH9l, e7hA9, eRx09,
+	er5T0,
+	eyNGL, eETbo, e1ATQ, eIQo2, ehhb3,
+	eBBFQ, e7w3W,
+	ex6qg, ecQ7I, e7dhV, eszDM, eXTdW,
+	eMQq9,
+	erXRE, eNc7w, eq6sr, eYDjQ,
+	epWVN, eLIG5, e9Vbd, ebnLy, erXLs, ebeGA, ezJ6f, ecqQV, ezI5Y, eqewk, ecGIr,
+	evTWl,
+	e7G5D, etxuD,
+	er3KC, eRt6G, eYu1K, ebHNx, e5AOx,
+	eBdkp, eo0kj, ed54E, ePXGE, ekpRr, evnu2, enoTC,
+	elCAX, eLnVw, eLzsY, ePJT8, ekYUE, eBaKG, ewLcX, eYQhv, eEuOS, ePScY, eoM7F,
+	e0aLJ, eeqLC, eH44C,
+	ew1MU, evx6u,
+	eJ80Z, eceNk, euJjX,
+	eXYwW,
+	eRoyO, ek7vP,
+	eEW8R,
+	eO24u, exnVm, efkz9, e4ucn,
+	evunP, eYgrR, ePVt0, ezgDS,
+	eoSOf,
+	e0a0b, eCqnO, eMaID, eXda2, ee66I,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eOkKV, emGb8,
+	eOfYK, ed9Ix, eD5fK,
+	eKUWJ, eCwvT, eUQjA, enOeJ, efHf4, escIy, eSppT, eaUct,
+	eFV0Q,
+	emnqh, em09T, eiZl7, eajF5,
+	e4WyD, eH2an,
+	einHW, eKquF, eHLHl, evdep, ep3Sn, eWbu9,
+	eXQs6, eJeur,
+	eEfqx, ej2T7,
+	e6JVq, eSCr9,
+	eJrcG, eodSw,
+	e11cz, e54Mt,
+	etytf, exGty,
+	ebXfB, elfdN,
+	eP97p, ephlf,
+	eqKcB, eNMej,
+	e6gLO, eDEBi, eS1Vn, eQXkI,
+	euY0S, eZA3x, evFa3,
+	eCuN3, etuQB, eUtfw,
+	eK2ce, eL1ve, eAjyK,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eHpCO, eRXzc, eeLaW,
+	eHL0K, etqNI, eK3Vp smithy.SchemaExtensions
+
+var iHZZA = n("CreateChallenge")
+var iYCJg = n("CreateConnector")
+var i0VHV = n("DeleteChallenge")
+var iBRAA = n("DeleteConnector")
+var imU0w = n("GetChallengeMetadata")
+var iaVRP = n("GetChallengePassword")
+var iX3Ql = n("GetConnector")
+var iXJ8q = n("ListChallengeMetadata")
+var iNE4n = n("ListConnectors")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iPT15 = n("PcaConnectorScep")
+var irhKV = n("AccessDeniedException")
+var iHslh = n("AzureApplicationId")
+var i6a70 = n("AzureDomain")
+var ifMKj = n("BadRequestException")
+var iouDr = n("CertificateAuthorityArn")
+var iWsxH = n("Challenge")
+var ir5T0 = n("ChallengeArn")
+var iyNGL = n("ChallengeMetadata")
+var iBBFQ = n("ChallengeMetadataList")
+var ix6qg = n("ChallengeMetadataSummary")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var ipWVN = n("Connector")
+var ivTWl = n("ConnectorArn")
+var i7G5D = n("ConnectorList")
+var ir3KC = n("ConnectorStatus")
+var iBdkp = n("ConnectorStatusReason")
+var ilCAX = n("ConnectorSummary")
+var i0aLJ = n("ConnectorType")
+var iw1MU = n("InternalServerException")
+var iJ80Z = n("IntuneConfiguration")
+var iXYwW = n("MaxResults")
+var iRoyO = n("MobileDeviceManagement")
+var iEW8R = n("NextToken")
+var iO24u = n("OpenIdConfiguration")
+var ivunP = n("ResourceNotFoundException")
+var ioSOf = n("SensitiveString")
+var i0a0b = n("ServiceQuotaExceededException")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var iFV0Q = n("VpcEndpointId")
+var imnqh = n("CreateChallengeRequest")
+var i4WyD = n("CreateChallengeResponse")
+var iinHW = n("CreateConnectorRequest")
+var iXQs6 = n("CreateConnectorResponse")
+var iEfqx = n("DeleteChallengeRequest")
+var i6JVq = n("DeleteConnectorRequest")
+var iJrcG = n("GetChallengeMetadataRequest")
+var i11cz = n("GetChallengeMetadataResponse")
+var itytf = n("GetChallengePasswordRequest")
+var ibXfB = n("GetChallengePasswordResponse")
+var iP97p = n("GetConnectorRequest")
+var iqKcB = n("GetConnectorResponse")
+var i6gLO = n("ListChallengeMetadataRequest")
+var iuY0S = n("ListChallengeMetadataResponse")
+var iCuN3 = n("ListConnectorsRequest")
+var iK2ce = n("ListConnectorsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/challenges",
 	Code: 202}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/connectors",
-	Code: 202}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/challenges/{ChallengeArn}",
 	Code: 202}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/challenges/{ChallengeArn}",
+	Code: 202}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/connectors/{ConnectorArn}",
 	Code: 202}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/challengeMetadata/{ChallengeArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/challengePasswords/{ChallengeArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/connectors/{ConnectorArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/challengeMetadata",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/connectors",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{ResourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{ResourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ConnectorArn"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ConnectorArn"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_Message}}
-var mChallenge = smithy.SchemaMembers{List: []*smithy.Schema{&sChallenge_Arn, &sChallenge_ConnectorArn, &sChallenge_CreatedAt, &sChallenge_UpdatedAt, &sChallenge_Password}}
-var mChallengeMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sChallengeMetadata_Arn, &sChallengeMetadata_ConnectorArn, &sChallengeMetadata_CreatedAt, &sChallengeMetadata_UpdatedAt}}
-var m_ChallengeMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChallengeMetadataList_member}}
-var mChallengeMetadataSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sChallengeMetadataSummary_Arn, &sChallengeMetadataSummary_ConnectorArn, &sChallengeMetadataSummary_CreatedAt, &sChallengeMetadataSummary_UpdatedAt}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_ResourceId, &sConflictException_ResourceType}}
-var mConnector = smithy.SchemaMembers{List: []*smithy.Schema{&sConnector_Arn, &sConnector_CertificateAuthorityArn, &sConnector_Type, &sConnector_MobileDeviceManagement, &sConnector_OpenIdConfiguration, &sConnector_Status, &sConnector_StatusReason, &sConnector_Endpoint, &sConnector_CreatedAt, &sConnector_UpdatedAt}, Hash: &hConnector}
-var m_ConnectorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConnectorList_member}}
-var mConnectorStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectorStatus_CREATING, &sConnectorStatus_ACTIVE, &sConnectorStatus_DELETING, &sConnectorStatus_FAILED}}
-var mConnectorStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectorStatusReason_INTERNAL_FAILURE, &sConnectorStatusReason_PRIVATECA_ACCESS_DENIED, &sConnectorStatusReason_PRIVATECA_INVALID_STATE, &sConnectorStatusReason_PRIVATECA_RESOURCE_NOT_FOUND, &sConnectorStatusReason_VPC_ENDPOINT_RESOURCE_NOT_FOUND, &sConnectorStatusReason_VPC_ENDPOINT_DNS_ENTRIES_NOT_FOUND}}
-var mConnectorSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectorSummary_Arn, &sConnectorSummary_CertificateAuthorityArn, &sConnectorSummary_Type, &sConnectorSummary_MobileDeviceManagement, &sConnectorSummary_OpenIdConfiguration, &sConnectorSummary_Status, &sConnectorSummary_StatusReason, &sConnectorSummary_Endpoint, &sConnectorSummary_CreatedAt, &sConnectorSummary_UpdatedAt}, Hash: &hConnectorSummary}
-var mConnectorType = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectorType_GENERAL_PURPOSE, &sConnectorType_INTUNE}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mIntuneConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIntuneConfiguration_AzureApplicationId, &sIntuneConfiguration_Domain}}
-var mMobileDeviceManagement = smithy.SchemaMembers{List: []*smithy.Schema{&sMobileDeviceManagement_Intune}}
-var mOpenIdConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sOpenIdConfiguration_Issuer, &sOpenIdConfiguration_Subject, &sOpenIdConfiguration_Audience}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceId, &sResourceNotFoundException_ResourceType}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_ResourceType, &sServiceQuotaExceededException_ServiceCode, &sServiceQuotaExceededException_QuotaCode}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_CA_CERT_VALIDITY_TOO_SHORT, &sValidationExceptionReason_INVALID_CA_USAGE_MODE, &sValidationExceptionReason_INVALID_CONNECTOR_TYPE, &sValidationExceptionReason_INVALID_STATE, &sValidationExceptionReason_NO_CLIENT_TOKEN, &sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_OTHER}}
-var mCreateChallengeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChallengeRequest_ConnectorArn, &sCreateChallengeRequest_ClientToken, &sCreateChallengeRequest_Tags}}
-var mCreateChallengeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChallengeResponse_Challenge}}
-var mCreateConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConnectorRequest_CertificateAuthorityArn, &sCreateConnectorRequest_MobileDeviceManagement, &sCreateConnectorRequest_VpcEndpointId, &sCreateConnectorRequest_ClientToken, &sCreateConnectorRequest_Tags}}
-var mCreateConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConnectorResponse_ConnectorArn}}
-var mDeleteChallengeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteChallengeRequest_ChallengeArn}}
-var mDeleteConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConnectorRequest_ConnectorArn}}
-var mGetChallengeMetadataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChallengeMetadataRequest_ChallengeArn}}
-var mGetChallengeMetadataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChallengeMetadataResponse_ChallengeMetadata}}
-var mGetChallengePasswordRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChallengePasswordRequest_ChallengeArn}}
-var mGetChallengePasswordResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChallengePasswordResponse_Password}}
-var mGetConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConnectorRequest_ConnectorArn}}
-var mGetConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConnectorResponse_Connector}}
-var mListChallengeMetadataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListChallengeMetadataRequest_MaxResults, &sListChallengeMetadataRequest_NextToken, &sListChallengeMetadataRequest_ConnectorArn}}
-var mListChallengeMetadataResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListChallengeMetadataResponse_Challenges, &sListChallengeMetadataResponse_NextToken}}
-var mListConnectorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListConnectorsRequest_MaxResults, &sListConnectorsRequest_NextToken}}
-var mListConnectorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListConnectorsResponse_Connectors, &sListConnectorsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
+var mrhKV = l(&sxSnA)
+var mfMKj = l(&sAEtf)
+var mWsxH = l(&sw2Ov, &sPQqm, &sXH9l, &s7hA9, &sRx09)
+var myNGL = l(&sETbo, &s1ATQ, &sIQo2, &shhb3)
+var mBBFQ = l(&s7w3W)
+var mx6qg = l(&scQ7I, &s7dhV, &sszDM, &sXTdW)
+var mrXRE = l(&sNc7w, &sq6sr, &sYDjQ)
+var mpWVN = lh(&hpWVN, &sLIG5, &s9Vbd, &sbnLy, &srXLs, &sbeGA, &szJ6f, &scqQV, &szI5Y, &sqewk, &scGIr)
+var m7G5D = l(&stxuD)
+var mr3KC = l(&sRt6G, &sYu1K, &sbHNx, &s5AOx)
+var mBdkp = l(&so0kj, &sd54E, &sPXGE, &skpRr, &svnu2, &snoTC)
+var mlCAX = lh(&hlCAX, &sLnVw, &sLzsY, &sPJT8, &skYUE, &sBaKG, &swLcX, &sYQhv, &sEuOS, &sPScY, &soM7F)
+var m0aLJ = l(&seqLC, &sH44C)
+var mw1MU = l(&svx6u)
+var mJ80Z = l(&sceNk, &suJjX)
+var mRoyO = l(&sk7vP)
+var mO24u = l(&sxnVm, &sfkz9, &s4ucn)
+var mvunP = l(&sYgrR, &sPVt0, &szgDS)
+var m0a0b = l(&sCqnO, &sMaID, &sXda2, &se66I)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix, &sD5fK)
+var mKUWJ = l(&sCwvT, &sUQjA, &snOeJ, &sfHf4, &sscIy, &sSppT, &saUct)
+var mmnqh = l(&sm09T, &siZl7, &sajF5)
+var m4WyD = l(&sH2an)
+var minHW = l(&sKquF, &sHLHl, &svdep, &sp3Sn, &sWbu9)
+var mXQs6 = l(&sJeur)
+var mEfqx = l(&sj2T7)
+var m6JVq = l(&sSCr9)
+var mJrcG = l(&sodSw)
+var m11cz = l(&s54Mt)
+var mtytf = l(&sxGty)
+var mbXfB = l(&slfdN)
+var mP97p = l(&sphlf)
+var mqKcB = l(&sNMej)
+var m6gLO = l(&sDEBi, &sS1Vn, &sQXkI)
+var muY0S = l(&sZA3x, &svFa3)
+var mCuN3 = l(&stuQB, &sUtfw)
+var mK2ce = l(&sL1ve, &sAjyK)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
 
-var hConnector = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hpWVN = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 10, 0, 4, 8, 0, 0, 0, 0, 5, 0, 0, 9, 2, 0, 0, 1, 7, 3, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hConnectorSummary = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hlCAX = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 10, 0, 4, 8, 0, 0, 0, 0, 5, 0, 0, 9, 2, 0, 0, 1, 7, 3, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 0, 0, 0, 0,
 }}
 
-var sCreateChallenge = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChallenge, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateChallenge})
-var sCreateConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConnector, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateConnector})
-var sDeleteChallenge = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChallenge, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteChallenge})
-var sDeleteConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnector, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteConnector})
-var sGetChallengeMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChallengeMetadata, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetChallengeMetadata})
-var sGetChallengePassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChallengePassword, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetChallengePassword})
-var sGetConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnector, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetConnector})
-var sListChallengeMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChallengeMetadata, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListChallengeMetadata})
-var sListConnectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConnectors, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListConnectors})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_PcaConnectorScep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PcaConnectorScep, Type: smithy.ShapeTypeService, Ext: &e_PcaConnectorScep})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_AzureApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AzureApplicationId, Type: smithy.ShapeTypeString, Ext: &e_AzureApplicationId})
-var s_AzureDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AzureDomain, Type: smithy.ShapeTypeString, Ext: &e_AzureDomain})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_Message})
-var s_CertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateAuthorityArn, Type: smithy.ShapeTypeString, Ext: &e_CertificateAuthorityArn})
-var sChallenge = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChallenge, Members: &mChallenge, Type: smithy.ShapeTypeStructure, Ext: &eChallenge})
-var sChallenge_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ChallengeArn, Type: smithy.ShapeTypeString, Ext: &eChallenge_Arn})
-var sChallenge_ConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorArn", ID: &i_ConnectorArn, Type: smithy.ShapeTypeString, Ext: &eChallenge_ConnectorArn})
-var sChallenge_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eChallenge_CreatedAt})
-var sChallenge_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eChallenge_UpdatedAt})
-var sChallenge_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_SensitiveString, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eChallenge_Password})
-var s_ChallengeArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChallengeArn, Type: smithy.ShapeTypeString, Ext: &e_ChallengeArn})
-var sChallengeMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChallengeMetadata, Members: &mChallengeMetadata, Type: smithy.ShapeTypeStructure, Ext: &eChallengeMetadata})
-var sChallengeMetadata_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ChallengeArn, Type: smithy.ShapeTypeString, Ext: &eChallengeMetadata_Arn})
-var sChallengeMetadata_ConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorArn", ID: &i_ConnectorArn, Type: smithy.ShapeTypeString, Ext: &eChallengeMetadata_ConnectorArn})
-var sChallengeMetadata_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eChallengeMetadata_CreatedAt})
-var sChallengeMetadata_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eChallengeMetadata_UpdatedAt})
-var s_ChallengeMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChallengeMetadataList, Members: &m_ChallengeMetadataList, Type: smithy.ShapeTypeList, Ext: &e_ChallengeMetadataList})
-var s_ChallengeMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChallengeMetadataSummary, Members: &mChallengeMetadataSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ChallengeMetadataList_member})
-var sChallengeMetadataSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChallengeMetadataSummary, Members: &mChallengeMetadataSummary, Type: smithy.ShapeTypeStructure, Ext: &eChallengeMetadataSummary})
-var sChallengeMetadataSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ChallengeArn, Type: smithy.ShapeTypeString, Ext: &eChallengeMetadataSummary_Arn})
-var sChallengeMetadataSummary_ConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorArn", ID: &i_ConnectorArn, Type: smithy.ShapeTypeString, Ext: &eChallengeMetadataSummary_ConnectorArn})
-var sChallengeMetadataSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eChallengeMetadataSummary_CreatedAt})
-var sChallengeMetadataSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eChallengeMetadataSummary_UpdatedAt})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConflictException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceId})
-var sConflictException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceType})
-var sConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnector, Members: &mConnector, Type: smithy.ShapeTypeStructure, Ext: &eConnector})
-var sConnector_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ConnectorArn, Type: smithy.ShapeTypeString, Ext: &eConnector_Arn})
-var sConnector_CertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthorityArn", ID: &i_CertificateAuthorityArn, Type: smithy.ShapeTypeString, Ext: &eConnector_CertificateAuthorityArn})
-var sConnector_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iConnectorType, Members: &mConnectorType, Type: smithy.ShapeTypeEnum, Ext: &eConnector_Type})
-var sConnector_MobileDeviceManagement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MobileDeviceManagement", ID: &iMobileDeviceManagement, Members: &mMobileDeviceManagement, Type: smithy.ShapeTypeUnion, Ext: &eConnector_MobileDeviceManagement})
-var sConnector_OpenIdConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenIdConfiguration", ID: &iOpenIdConfiguration, Members: &mOpenIdConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConnector_OpenIdConfiguration})
-var sConnector_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iConnectorStatus, Members: &mConnectorStatus, Type: smithy.ShapeTypeEnum, Ext: &eConnector_Status})
-var sConnector_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iConnectorStatusReason, Members: &mConnectorStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eConnector_StatusReason})
-var sConnector_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConnector_Endpoint})
-var sConnector_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eConnector_CreatedAt})
-var sConnector_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eConnector_UpdatedAt})
-var s_ConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorArn, Type: smithy.ShapeTypeString, Ext: &e_ConnectorArn})
-var s_ConnectorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectorList, Members: &m_ConnectorList, Type: smithy.ShapeTypeList, Ext: &e_ConnectorList})
-var s_ConnectorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConnectorSummary, Members: &mConnectorSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ConnectorList_member})
-var sConnectorStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectorStatus, Members: &mConnectorStatus, Type: smithy.ShapeTypeEnum, Ext: &eConnectorStatus})
-var sConnectorStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorStatus_CREATING})
-var sConnectorStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorStatus_ACTIVE})
-var sConnectorStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorStatus_DELETING})
-var sConnectorStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorStatus_FAILED})
-var sConnectorStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectorStatusReason, Members: &mConnectorStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eConnectorStatusReason})
-var sConnectorStatusReason_INTERNAL_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorStatusReason_INTERNAL_FAILURE})
-var sConnectorStatusReason_PRIVATECA_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATECA_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorStatusReason_PRIVATECA_ACCESS_DENIED})
-var sConnectorStatusReason_PRIVATECA_INVALID_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATECA_INVALID_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorStatusReason_PRIVATECA_INVALID_STATE})
-var sConnectorStatusReason_PRIVATECA_RESOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVATECA_RESOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorStatusReason_PRIVATECA_RESOURCE_NOT_FOUND})
-var sConnectorStatusReason_VPC_ENDPOINT_RESOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC_ENDPOINT_RESOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorStatusReason_VPC_ENDPOINT_RESOURCE_NOT_FOUND})
-var sConnectorStatusReason_VPC_ENDPOINT_DNS_ENTRIES_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC_ENDPOINT_DNS_ENTRIES_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorStatusReason_VPC_ENDPOINT_DNS_ENTRIES_NOT_FOUND})
-var sConnectorSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectorSummary, Members: &mConnectorSummary, Type: smithy.ShapeTypeStructure, Ext: &eConnectorSummary})
-var sConnectorSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ConnectorArn, Type: smithy.ShapeTypeString, Ext: &eConnectorSummary_Arn})
-var sConnectorSummary_CertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthorityArn", ID: &i_CertificateAuthorityArn, Type: smithy.ShapeTypeString, Ext: &eConnectorSummary_CertificateAuthorityArn})
-var sConnectorSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iConnectorType, Members: &mConnectorType, Type: smithy.ShapeTypeEnum, Ext: &eConnectorSummary_Type})
-var sConnectorSummary_MobileDeviceManagement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MobileDeviceManagement", ID: &iMobileDeviceManagement, Members: &mMobileDeviceManagement, Type: smithy.ShapeTypeUnion, Ext: &eConnectorSummary_MobileDeviceManagement})
-var sConnectorSummary_OpenIdConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OpenIdConfiguration", ID: &iOpenIdConfiguration, Members: &mOpenIdConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConnectorSummary_OpenIdConfiguration})
-var sConnectorSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iConnectorStatus, Members: &mConnectorStatus, Type: smithy.ShapeTypeEnum, Ext: &eConnectorSummary_Status})
-var sConnectorSummary_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &iConnectorStatusReason, Members: &mConnectorStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eConnectorSummary_StatusReason})
-var sConnectorSummary_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConnectorSummary_Endpoint})
-var sConnectorSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eConnectorSummary_CreatedAt})
-var sConnectorSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eConnectorSummary_UpdatedAt})
-var sConnectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectorType, Members: &mConnectorType, Type: smithy.ShapeTypeEnum, Ext: &eConnectorType})
-var sConnectorType_GENERAL_PURPOSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERAL_PURPOSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorType_GENERAL_PURPOSE})
-var sConnectorType_INTUNE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTUNE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectorType_INTUNE})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sIntuneConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntuneConfiguration, Members: &mIntuneConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIntuneConfiguration})
-var sIntuneConfiguration_AzureApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AzureApplicationId", ID: &i_AzureApplicationId, Type: smithy.ShapeTypeString, Ext: &eIntuneConfiguration_AzureApplicationId})
-var sIntuneConfiguration_Domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Domain", ID: &i_AzureDomain, Type: smithy.ShapeTypeString, Ext: &eIntuneConfiguration_Domain})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMobileDeviceManagement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMobileDeviceManagement, Members: &mMobileDeviceManagement, Type: smithy.ShapeTypeUnion, Ext: &eMobileDeviceManagement})
-var sMobileDeviceManagement_Intune = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Intune", ID: &iIntuneConfiguration, Members: &mIntuneConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMobileDeviceManagement_Intune})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sOpenIdConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpenIdConfiguration, Members: &mOpenIdConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eOpenIdConfiguration})
-var sOpenIdConfiguration_Issuer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Issuer", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenIdConfiguration_Issuer})
-var sOpenIdConfiguration_Subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subject", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenIdConfiguration_Subject})
-var sOpenIdConfiguration_Audience = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Audience", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenIdConfiguration_Audience})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
-var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
-var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceQuotaExceededException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceType})
-var sServiceQuotaExceededException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ServiceCode})
-var sServiceQuotaExceededException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_QuotaCode})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_CA_CERT_VALIDITY_TOO_SHORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_CERT_VALIDITY_TOO_SHORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CA_CERT_VALIDITY_TOO_SHORT})
-var sValidationExceptionReason_INVALID_CA_USAGE_MODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_CA_USAGE_MODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_CA_USAGE_MODE})
-var sValidationExceptionReason_INVALID_CONNECTOR_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_CONNECTOR_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_CONNECTOR_TYPE})
-var sValidationExceptionReason_INVALID_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_STATE})
-var sValidationExceptionReason_NO_CLIENT_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_CLIENT_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_NO_CLIENT_TOKEN})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var s_VpcEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &e_VpcEndpointId})
-var sCreateChallengeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChallengeRequest, Members: &mCreateChallengeRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateChallengeRequest})
-var sCreateChallengeRequest_ConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorArn", ID: &i_ConnectorArn, Type: smithy.ShapeTypeString, Ext: &eCreateChallengeRequest_ConnectorArn})
-var sCreateChallengeRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateChallengeRequest_ClientToken})
-var sCreateChallengeRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateChallengeRequest_Tags})
-var sCreateChallengeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChallengeResponse, Members: &mCreateChallengeResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateChallengeResponse})
-var sCreateChallengeResponse_Challenge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Challenge", ID: &iChallenge, Members: &mChallenge, Type: smithy.ShapeTypeStructure, Ext: &eCreateChallengeResponse_Challenge})
-var sCreateConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConnectorRequest, Members: &mCreateConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateConnectorRequest})
-var sCreateConnectorRequest_CertificateAuthorityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthorityArn", ID: &i_CertificateAuthorityArn, Type: smithy.ShapeTypeString, Ext: &eCreateConnectorRequest_CertificateAuthorityArn})
-var sCreateConnectorRequest_MobileDeviceManagement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MobileDeviceManagement", ID: &iMobileDeviceManagement, Members: &mMobileDeviceManagement, Type: smithy.ShapeTypeUnion, Ext: &eCreateConnectorRequest_MobileDeviceManagement})
-var sCreateConnectorRequest_VpcEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcEndpointId", ID: &i_VpcEndpointId, Type: smithy.ShapeTypeString, Ext: &eCreateConnectorRequest_VpcEndpointId})
-var sCreateConnectorRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateConnectorRequest_ClientToken})
-var sCreateConnectorRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateConnectorRequest_Tags})
-var sCreateConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConnectorResponse, Members: &mCreateConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateConnectorResponse})
-var sCreateConnectorResponse_ConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorArn", ID: &i_ConnectorArn, Type: smithy.ShapeTypeString, Ext: &eCreateConnectorResponse_ConnectorArn})
-var sDeleteChallengeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChallengeRequest, Members: &mDeleteChallengeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChallengeRequest})
-var sDeleteChallengeRequest_ChallengeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChallengeArn", ID: &i_ChallengeArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eDeleteChallengeRequest_ChallengeArn})
-var sDeleteConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectorRequest, Members: &mDeleteConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConnectorRequest})
-var sDeleteConnectorRequest_ConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorArn", ID: &i_ConnectorArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eDeleteConnectorRequest_ConnectorArn})
-var sGetChallengeMetadataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChallengeMetadataRequest, Members: &mGetChallengeMetadataRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetChallengeMetadataRequest})
-var sGetChallengeMetadataRequest_ChallengeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChallengeArn", ID: &i_ChallengeArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eGetChallengeMetadataRequest_ChallengeArn})
-var sGetChallengeMetadataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChallengeMetadataResponse, Members: &mGetChallengeMetadataResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetChallengeMetadataResponse})
-var sGetChallengeMetadataResponse_ChallengeMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChallengeMetadata", ID: &iChallengeMetadata, Members: &mChallengeMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetChallengeMetadataResponse_ChallengeMetadata})
-var sGetChallengePasswordRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChallengePasswordRequest, Members: &mGetChallengePasswordRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetChallengePasswordRequest})
-var sGetChallengePasswordRequest_ChallengeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChallengeArn", ID: &i_ChallengeArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eGetChallengePasswordRequest_ChallengeArn})
-var sGetChallengePasswordResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChallengePasswordResponse, Members: &mGetChallengePasswordResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetChallengePasswordResponse})
-var sGetChallengePasswordResponse_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_SensitiveString, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eGetChallengePasswordResponse_Password})
-var sGetConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectorRequest, Members: &mGetConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectorRequest})
-var sGetConnectorRequest_ConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorArn", ID: &i_ConnectorArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eGetConnectorRequest_ConnectorArn})
-var sGetConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConnectorResponse, Members: &mGetConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectorResponse})
-var sGetConnectorResponse_Connector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Connector", ID: &iConnector, Members: &mConnector, Type: smithy.ShapeTypeStructure, Ext: &eGetConnectorResponse_Connector})
-var sListChallengeMetadataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChallengeMetadataRequest, Members: &mListChallengeMetadataRequest, Type: smithy.ShapeTypeStructure, Ext: &eListChallengeMetadataRequest})
-var sListChallengeMetadataRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t22, Type: smithy.ShapeTypeInteger, Ext: &eListChallengeMetadataRequest_MaxResults})
-var sListChallengeMetadataRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListChallengeMetadataRequest_NextToken})
-var sListChallengeMetadataRequest_ConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectorArn", ID: &i_ConnectorArn, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListChallengeMetadataRequest_ConnectorArn})
-var sListChallengeMetadataResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChallengeMetadataResponse, Members: &mListChallengeMetadataResponse, Type: smithy.ShapeTypeStructure, Ext: &eListChallengeMetadataResponse})
-var sListChallengeMetadataResponse_Challenges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Challenges", ID: &i_ChallengeMetadataList, Members: &m_ChallengeMetadataList, Type: smithy.ShapeTypeList, Ext: &eListChallengeMetadataResponse_Challenges})
-var sListChallengeMetadataResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListChallengeMetadataResponse_NextToken})
-var sListConnectorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConnectorsRequest, Members: &mListConnectorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListConnectorsRequest})
-var sListConnectorsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t22, Type: smithy.ShapeTypeInteger, Ext: &eListConnectorsRequest_MaxResults})
-var sListConnectorsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListConnectorsRequest_NextToken})
-var sListConnectorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConnectorsResponse, Members: &mListConnectorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListConnectorsResponse})
-var sListConnectorsResponse_Connectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Connectors", ID: &i_ConnectorList, Members: &m_ConnectorList, Type: smithy.ShapeTypeList, Ext: &eListConnectorsResponse_Connectors})
-var sListConnectorsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListConnectorsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &pString, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &pString, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &pString, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t25, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-
-var CreateChallenge = &sCreateChallenge
-
-var CreateConnector = &sCreateConnector
-
-var DeleteChallenge = &sDeleteChallenge
-
-var DeleteConnector = &sDeleteConnector
-
-var GetChallengeMetadata = &sGetChallengeMetadata
-
-var GetChallengePassword = &sGetChallengePassword
-
-var GetConnector = &sGetConnector
-
-var ListChallengeMetadata = &sListChallengeMetadata
-
-var ListConnectors = &sListConnectors
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _PcaConnectorScep = &s_PcaConnectorScep
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _AzureApplicationId = &s_AzureApplicationId
-
-var _AzureDomain = &s_AzureDomain
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_Message = &sBadRequestException_Message
-
-var _CertificateAuthorityArn = &s_CertificateAuthorityArn
-
-var Challenge = &sChallenge
-var Challenge_Arn = &sChallenge_Arn
-var Challenge_ConnectorArn = &sChallenge_ConnectorArn
-var Challenge_CreatedAt = &sChallenge_CreatedAt
-var Challenge_UpdatedAt = &sChallenge_UpdatedAt
-var Challenge_Password = &sChallenge_Password
-
-var _ChallengeArn = &s_ChallengeArn
-
-var ChallengeMetadata = &sChallengeMetadata
-var ChallengeMetadata_Arn = &sChallengeMetadata_Arn
-var ChallengeMetadata_ConnectorArn = &sChallengeMetadata_ConnectorArn
-var ChallengeMetadata_CreatedAt = &sChallengeMetadata_CreatedAt
-var ChallengeMetadata_UpdatedAt = &sChallengeMetadata_UpdatedAt
-
-var _ChallengeMetadataList = &s_ChallengeMetadataList
-var _ChallengeMetadataList_member = &s_ChallengeMetadataList_member
-
-var ChallengeMetadataSummary = &sChallengeMetadataSummary
-var ChallengeMetadataSummary_Arn = &sChallengeMetadataSummary_Arn
-var ChallengeMetadataSummary_ConnectorArn = &sChallengeMetadataSummary_ConnectorArn
-var ChallengeMetadataSummary_CreatedAt = &sChallengeMetadataSummary_CreatedAt
-var ChallengeMetadataSummary_UpdatedAt = &sChallengeMetadataSummary_UpdatedAt
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-var ConflictException_ResourceId = &sConflictException_ResourceId
-var ConflictException_ResourceType = &sConflictException_ResourceType
-
-var Connector = &sConnector
-var Connector_Arn = &sConnector_Arn
-var Connector_CertificateAuthorityArn = &sConnector_CertificateAuthorityArn
-var Connector_Type = &sConnector_Type
-var Connector_MobileDeviceManagement = &sConnector_MobileDeviceManagement
-var Connector_OpenIdConfiguration = &sConnector_OpenIdConfiguration
-var Connector_Status = &sConnector_Status
-var Connector_StatusReason = &sConnector_StatusReason
-var Connector_Endpoint = &sConnector_Endpoint
-var Connector_CreatedAt = &sConnector_CreatedAt
-var Connector_UpdatedAt = &sConnector_UpdatedAt
-
-var _ConnectorArn = &s_ConnectorArn
-
-var _ConnectorList = &s_ConnectorList
-var _ConnectorList_member = &s_ConnectorList_member
-
-var ConnectorStatus = &sConnectorStatus
-var ConnectorStatus_CREATING = &sConnectorStatus_CREATING
-var ConnectorStatus_ACTIVE = &sConnectorStatus_ACTIVE
-var ConnectorStatus_DELETING = &sConnectorStatus_DELETING
-var ConnectorStatus_FAILED = &sConnectorStatus_FAILED
-
-var ConnectorStatusReason = &sConnectorStatusReason
-var ConnectorStatusReason_INTERNAL_FAILURE = &sConnectorStatusReason_INTERNAL_FAILURE
-var ConnectorStatusReason_PRIVATECA_ACCESS_DENIED = &sConnectorStatusReason_PRIVATECA_ACCESS_DENIED
-var ConnectorStatusReason_PRIVATECA_INVALID_STATE = &sConnectorStatusReason_PRIVATECA_INVALID_STATE
-var ConnectorStatusReason_PRIVATECA_RESOURCE_NOT_FOUND = &sConnectorStatusReason_PRIVATECA_RESOURCE_NOT_FOUND
-var ConnectorStatusReason_VPC_ENDPOINT_RESOURCE_NOT_FOUND = &sConnectorStatusReason_VPC_ENDPOINT_RESOURCE_NOT_FOUND
-var ConnectorStatusReason_VPC_ENDPOINT_DNS_ENTRIES_NOT_FOUND = &sConnectorStatusReason_VPC_ENDPOINT_DNS_ENTRIES_NOT_FOUND
-
-var ConnectorSummary = &sConnectorSummary
-var ConnectorSummary_Arn = &sConnectorSummary_Arn
-var ConnectorSummary_CertificateAuthorityArn = &sConnectorSummary_CertificateAuthorityArn
-var ConnectorSummary_Type = &sConnectorSummary_Type
-var ConnectorSummary_MobileDeviceManagement = &sConnectorSummary_MobileDeviceManagement
-var ConnectorSummary_OpenIdConfiguration = &sConnectorSummary_OpenIdConfiguration
-var ConnectorSummary_Status = &sConnectorSummary_Status
-var ConnectorSummary_StatusReason = &sConnectorSummary_StatusReason
-var ConnectorSummary_Endpoint = &sConnectorSummary_Endpoint
-var ConnectorSummary_CreatedAt = &sConnectorSummary_CreatedAt
-var ConnectorSummary_UpdatedAt = &sConnectorSummary_UpdatedAt
-
-var ConnectorType = &sConnectorType
-var ConnectorType_GENERAL_PURPOSE = &sConnectorType_GENERAL_PURPOSE
-var ConnectorType_INTUNE = &sConnectorType_INTUNE
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var IntuneConfiguration = &sIntuneConfiguration
-var IntuneConfiguration_AzureApplicationId = &sIntuneConfiguration_AzureApplicationId
-var IntuneConfiguration_Domain = &sIntuneConfiguration_Domain
-
-var _MaxResults = &s_MaxResults
-
-var MobileDeviceManagement = &sMobileDeviceManagement
-var MobileDeviceManagement_Intune = &sMobileDeviceManagement_Intune
-
-var _NextToken = &s_NextToken
-
-var OpenIdConfiguration = &sOpenIdConfiguration
-var OpenIdConfiguration_Issuer = &sOpenIdConfiguration_Issuer
-var OpenIdConfiguration_Subject = &sOpenIdConfiguration_Subject
-var OpenIdConfiguration_Audience = &sOpenIdConfiguration_Audience
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
-var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
-
-var _SensitiveString = &s_SensitiveString
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-var ServiceQuotaExceededException_ResourceType = &sServiceQuotaExceededException_ResourceType
-var ServiceQuotaExceededException_ServiceCode = &sServiceQuotaExceededException_ServiceCode
-var ServiceQuotaExceededException_QuotaCode = &sServiceQuotaExceededException_QuotaCode
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_CA_CERT_VALIDITY_TOO_SHORT = &sValidationExceptionReason_CA_CERT_VALIDITY_TOO_SHORT
-var ValidationExceptionReason_INVALID_CA_USAGE_MODE = &sValidationExceptionReason_INVALID_CA_USAGE_MODE
-var ValidationExceptionReason_INVALID_CONNECTOR_TYPE = &sValidationExceptionReason_INVALID_CONNECTOR_TYPE
-var ValidationExceptionReason_INVALID_STATE = &sValidationExceptionReason_INVALID_STATE
-var ValidationExceptionReason_NO_CLIENT_TOKEN = &sValidationExceptionReason_NO_CLIENT_TOKEN
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var _VpcEndpointId = &s_VpcEndpointId
-
-var CreateChallengeRequest = &sCreateChallengeRequest
-var CreateChallengeRequest_ConnectorArn = &sCreateChallengeRequest_ConnectorArn
-var CreateChallengeRequest_ClientToken = &sCreateChallengeRequest_ClientToken
-var CreateChallengeRequest_Tags = &sCreateChallengeRequest_Tags
-
-var CreateChallengeResponse = &sCreateChallengeResponse
-var CreateChallengeResponse_Challenge = &sCreateChallengeResponse_Challenge
-
-var CreateConnectorRequest = &sCreateConnectorRequest
-var CreateConnectorRequest_CertificateAuthorityArn = &sCreateConnectorRequest_CertificateAuthorityArn
-var CreateConnectorRequest_MobileDeviceManagement = &sCreateConnectorRequest_MobileDeviceManagement
-var CreateConnectorRequest_VpcEndpointId = &sCreateConnectorRequest_VpcEndpointId
-var CreateConnectorRequest_ClientToken = &sCreateConnectorRequest_ClientToken
-var CreateConnectorRequest_Tags = &sCreateConnectorRequest_Tags
-
-var CreateConnectorResponse = &sCreateConnectorResponse
-var CreateConnectorResponse_ConnectorArn = &sCreateConnectorResponse_ConnectorArn
-
-var DeleteChallengeRequest = &sDeleteChallengeRequest
-var DeleteChallengeRequest_ChallengeArn = &sDeleteChallengeRequest_ChallengeArn
-
-var DeleteConnectorRequest = &sDeleteConnectorRequest
-var DeleteConnectorRequest_ConnectorArn = &sDeleteConnectorRequest_ConnectorArn
-
-var GetChallengeMetadataRequest = &sGetChallengeMetadataRequest
-var GetChallengeMetadataRequest_ChallengeArn = &sGetChallengeMetadataRequest_ChallengeArn
-
-var GetChallengeMetadataResponse = &sGetChallengeMetadataResponse
-var GetChallengeMetadataResponse_ChallengeMetadata = &sGetChallengeMetadataResponse_ChallengeMetadata
-
-var GetChallengePasswordRequest = &sGetChallengePasswordRequest
-var GetChallengePasswordRequest_ChallengeArn = &sGetChallengePasswordRequest_ChallengeArn
-
-var GetChallengePasswordResponse = &sGetChallengePasswordResponse
-var GetChallengePasswordResponse_Password = &sGetChallengePasswordResponse_Password
-
-var GetConnectorRequest = &sGetConnectorRequest
-var GetConnectorRequest_ConnectorArn = &sGetConnectorRequest_ConnectorArn
-
-var GetConnectorResponse = &sGetConnectorResponse
-var GetConnectorResponse_Connector = &sGetConnectorResponse_Connector
-
-var ListChallengeMetadataRequest = &sListChallengeMetadataRequest
-var ListChallengeMetadataRequest_MaxResults = &sListChallengeMetadataRequest_MaxResults
-var ListChallengeMetadataRequest_NextToken = &sListChallengeMetadataRequest_NextToken
-var ListChallengeMetadataRequest_ConnectorArn = &sListChallengeMetadataRequest_ConnectorArn
-
-var ListChallengeMetadataResponse = &sListChallengeMetadataResponse
-var ListChallengeMetadataResponse_Challenges = &sListChallengeMetadataResponse_Challenges
-var ListChallengeMetadataResponse_NextToken = &sListChallengeMetadataResponse_NextToken
-
-var ListConnectorsRequest = &sListConnectorsRequest
-var ListConnectorsRequest_MaxResults = &sListConnectorsRequest_MaxResults
-var ListConnectorsRequest_NextToken = &sListConnectorsRequest_NextToken
-
-var ListConnectorsResponse = &sListConnectorsResponse
-var ListConnectorsResponse_Connectors = &sListConnectorsResponse_Connectors
-var ListConnectorsResponse_NextToken = &sListConnectorsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var PcaConnectorScep = &smithy.ServiceSchema{Schema: &s_PcaConnectorScep, Version: "2018-05-10"}
+var sHZZA = s(&iHZZA, nil, &t1, kO, &eHZZA)
+var sYCJg = s(&iYCJg, nil, &t2, kO, &eYCJg)
+var s0VHV = s(&i0VHV, nil, &t3, kO, &e0VHV)
+var sBRAA = s(&iBRAA, nil, &t4, kO, &eBRAA)
+var smU0w = s(&imU0w, nil, &t5, kO, &emU0w)
+var saVRP = s(&iaVRP, nil, &t6, kO, &eaVRP)
+var sX3Ql = s(&iX3Ql, nil, &t7, kO, &eX3Ql)
+var sXJ8q = s(&iXJ8q, nil, &t8, kO, &eXJ8q)
+var sNE4n = s(&iNE4n, nil, &t9, kO, &eNE4n)
+var sM9Sf = s(&iM9Sf, nil, &t10, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t11, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t12, kO, &edZFM)
+var sPT15 = s(&iPT15, nil, nil, kV, &ePT15)
+var srhKV = s(&irhKV, &mrhKV, &t13, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var sHslh = s(&iHslh, nil, nil, ks, &eHslh)
+var s6a70 = s(&i6a70, nil, nil, ks, &e6a70)
+var sfMKj = s(&ifMKj, &mfMKj, &t14, kT, &efMKj)
+var sAEtf = f("Message", &pString, nil, nil, ks, &eAEtf)
+var souDr = s(&iouDr, nil, nil, ks, &eouDr)
+var sWsxH = s(&iWsxH, &mWsxH, nil, kT, &eWsxH)
+var sw2Ov = f("Arn", &ir5T0, nil, nil, ks, &ew2Ov)
+var sPQqm = f("ConnectorArn", &ivTWl, nil, nil, ks, &ePQqm)
+var sXH9l = f("CreatedAt", &pTimestamp, nil, nil, kt, &eXH9l)
+var s7hA9 = f("UpdatedAt", &pTimestamp, nil, nil, kt, &e7hA9)
+var sRx09 = f("Password", &ioSOf, nil, &t15, ks, &eRx09)
+var sr5T0 = s(&ir5T0, nil, nil, ks, &er5T0)
+var syNGL = s(&iyNGL, &myNGL, nil, kT, &eyNGL)
+var sETbo = f("Arn", &ir5T0, nil, nil, ks, &eETbo)
+var s1ATQ = f("ConnectorArn", &ivTWl, nil, nil, ks, &e1ATQ)
+var sIQo2 = f("CreatedAt", &pTimestamp, nil, nil, kt, &eIQo2)
+var shhb3 = f("UpdatedAt", &pTimestamp, nil, nil, kt, &ehhb3)
+var sBBFQ = s(&iBBFQ, &mBBFQ, nil, kL, &eBBFQ)
+var s7w3W = f("member", &ix6qg, &mx6qg, nil, kT, &e7w3W)
+var sx6qg = s(&ix6qg, &mx6qg, nil, kT, &ex6qg)
+var scQ7I = f("Arn", &ir5T0, nil, nil, ks, &ecQ7I)
+var s7dhV = f("ConnectorArn", &ivTWl, nil, nil, ks, &e7dhV)
+var sszDM = f("CreatedAt", &pTimestamp, nil, nil, kt, &eszDM)
+var sXTdW = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eXTdW)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t16, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var sq6sr = f("ResourceId", &pString, nil, nil, ks, &eq6sr)
+var sYDjQ = f("ResourceType", &pString, nil, nil, ks, &eYDjQ)
+var spWVN = s(&ipWVN, &mpWVN, nil, kT, &epWVN)
+var sLIG5 = f("Arn", &ivTWl, nil, nil, ks, &eLIG5)
+var s9Vbd = f("CertificateAuthorityArn", &iouDr, nil, nil, ks, &e9Vbd)
+var sbnLy = f("Type", &i0aLJ, &m0aLJ, nil, ke, &ebnLy)
+var srXLs = f("MobileDeviceManagement", &iRoyO, &mRoyO, nil, kU, &erXLs)
+var sbeGA = f("OpenIdConfiguration", &iO24u, &mO24u, nil, kT, &ebeGA)
+var szJ6f = f("Status", &ir3KC, &mr3KC, nil, ke, &ezJ6f)
+var scqQV = f("StatusReason", &iBdkp, &mBdkp, nil, ke, &ecqQV)
+var szI5Y = f("Endpoint", &pString, nil, nil, ks, &ezI5Y)
+var sqewk = f("CreatedAt", &pTimestamp, nil, nil, kt, &eqewk)
+var scGIr = f("UpdatedAt", &pTimestamp, nil, nil, kt, &ecGIr)
+var svTWl = s(&ivTWl, nil, nil, ks, &evTWl)
+var s7G5D = s(&i7G5D, &m7G5D, nil, kL, &e7G5D)
+var stxuD = f("member", &ilCAX, &mlCAX, nil, kT, &etxuD)
+var sr3KC = s(&ir3KC, &mr3KC, nil, ke, &er3KC)
+var sRt6G = f("CREATING", &pUnit, nil, nil, kT, &eRt6G)
+var sYu1K = f("ACTIVE", &pUnit, nil, nil, kT, &eYu1K)
+var sbHNx = f("DELETING", &pUnit, nil, nil, kT, &ebHNx)
+var s5AOx = f("FAILED", &pUnit, nil, nil, kT, &e5AOx)
+var sBdkp = s(&iBdkp, &mBdkp, nil, ke, &eBdkp)
+var so0kj = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &eo0kj)
+var sd54E = f("PRIVATECA_ACCESS_DENIED", &pUnit, nil, nil, kT, &ed54E)
+var sPXGE = f("PRIVATECA_INVALID_STATE", &pUnit, nil, nil, kT, &ePXGE)
+var skpRr = f("PRIVATECA_RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &ekpRr)
+var svnu2 = f("VPC_ENDPOINT_RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &evnu2)
+var snoTC = f("VPC_ENDPOINT_DNS_ENTRIES_NOT_FOUND", &pUnit, nil, nil, kT, &enoTC)
+var slCAX = s(&ilCAX, &mlCAX, nil, kT, &elCAX)
+var sLnVw = f("Arn", &ivTWl, nil, nil, ks, &eLnVw)
+var sLzsY = f("CertificateAuthorityArn", &iouDr, nil, nil, ks, &eLzsY)
+var sPJT8 = f("Type", &i0aLJ, &m0aLJ, nil, ke, &ePJT8)
+var skYUE = f("MobileDeviceManagement", &iRoyO, &mRoyO, nil, kU, &ekYUE)
+var sBaKG = f("OpenIdConfiguration", &iO24u, &mO24u, nil, kT, &eBaKG)
+var swLcX = f("Status", &ir3KC, &mr3KC, nil, ke, &ewLcX)
+var sYQhv = f("StatusReason", &iBdkp, &mBdkp, nil, ke, &eYQhv)
+var sEuOS = f("Endpoint", &pString, nil, nil, ks, &eEuOS)
+var sPScY = f("CreatedAt", &pTimestamp, nil, nil, kt, &ePScY)
+var soM7F = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eoM7F)
+var s0aLJ = s(&i0aLJ, &m0aLJ, nil, ke, &e0aLJ)
+var seqLC = f("GENERAL_PURPOSE", &pUnit, nil, nil, kT, &eeqLC)
+var sH44C = f("INTUNE", &pUnit, nil, nil, kT, &eH44C)
+var sw1MU = s(&iw1MU, &mw1MU, &t17, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var sJ80Z = s(&iJ80Z, &mJ80Z, nil, kT, &eJ80Z)
+var sceNk = f("AzureApplicationId", &iHslh, nil, nil, ks, &eceNk)
+var suJjX = f("Domain", &i6a70, nil, nil, ks, &euJjX)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sRoyO = s(&iRoyO, &mRoyO, nil, kU, &eRoyO)
+var sk7vP = f("Intune", &iJ80Z, &mJ80Z, nil, kT, &ek7vP)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sO24u = s(&iO24u, &mO24u, nil, kT, &eO24u)
+var sxnVm = f("Issuer", &pString, nil, nil, ks, &exnVm)
+var sfkz9 = f("Subject", &pString, nil, nil, ks, &efkz9)
+var s4ucn = f("Audience", &pString, nil, nil, ks, &e4ucn)
+var svunP = s(&ivunP, &mvunP, &t18, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &pString, nil, nil, ks, &ePVt0)
+var szgDS = f("ResourceType", &pString, nil, nil, ks, &ezgDS)
+var soSOf = s(&ioSOf, nil, &t19, ks, &eoSOf)
+var s0a0b = s(&i0a0b, &m0a0b, &t20, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
+var sMaID = f("ResourceType", &pString, nil, nil, ks, &eMaID)
+var sXda2 = f("ServiceCode", &pString, nil, nil, ks, &eXda2)
+var se66I = f("QuotaCode", &pString, nil, nil, ks, &ee66I)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &pString, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &pString, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &pString, nil, nil, ks, &edVqP)
+var sOkKV = s(&iOkKV, &mOkKV, &t21, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var sOfYK = s(&iOfYK, &mOfYK, &t14, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sCwvT = f("CA_CERT_VALIDITY_TOO_SHORT", &pUnit, nil, nil, kT, &eCwvT)
+var sUQjA = f("INVALID_CA_USAGE_MODE", &pUnit, nil, nil, kT, &eUQjA)
+var snOeJ = f("INVALID_CONNECTOR_TYPE", &pUnit, nil, nil, kT, &enOeJ)
+var sfHf4 = f("INVALID_STATE", &pUnit, nil, nil, kT, &efHf4)
+var sscIy = f("NO_CLIENT_TOKEN", &pUnit, nil, nil, kT, &escIy)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sFV0Q = s(&iFV0Q, nil, nil, ks, &eFV0Q)
+var smnqh = s(&imnqh, &mmnqh, nil, kT, &emnqh)
+var sm09T = f("ConnectorArn", &ivTWl, nil, nil, ks, &em09T)
+var siZl7 = f("ClientToken", &iMQq9, nil, nil, ks, &eiZl7)
+var sajF5 = f("Tags", &ioKcR, &moKcR, nil, kM, &eajF5)
+var s4WyD = s(&i4WyD, &m4WyD, nil, kT, &e4WyD)
+var sH2an = f("Challenge", &iWsxH, &mWsxH, nil, kT, &eH2an)
+var sinHW = s(&iinHW, &minHW, nil, kT, &einHW)
+var sKquF = f("CertificateAuthorityArn", &iouDr, nil, nil, ks, &eKquF)
+var sHLHl = f("MobileDeviceManagement", &iRoyO, &mRoyO, nil, kU, &eHLHl)
+var svdep = f("VpcEndpointId", &iFV0Q, nil, nil, ks, &evdep)
+var sp3Sn = f("ClientToken", &iMQq9, nil, nil, ks, &ep3Sn)
+var sWbu9 = f("Tags", &ioKcR, &moKcR, nil, kM, &eWbu9)
+var sXQs6 = s(&iXQs6, &mXQs6, nil, kT, &eXQs6)
+var sJeur = f("ConnectorArn", &ivTWl, nil, nil, ks, &eJeur)
+var sEfqx = s(&iEfqx, &mEfqx, nil, kT, &eEfqx)
+var sj2T7 = f("ChallengeArn", &ir5T0, nil, &t22, ks, &ej2T7)
+var s6JVq = s(&i6JVq, &m6JVq, nil, kT, &e6JVq)
+var sSCr9 = f("ConnectorArn", &ivTWl, nil, &t22, ks, &eSCr9)
+var sJrcG = s(&iJrcG, &mJrcG, nil, kT, &eJrcG)
+var sodSw = f("ChallengeArn", &ir5T0, nil, &t22, ks, &eodSw)
+var s11cz = s(&i11cz, &m11cz, nil, kT, &e11cz)
+var s54Mt = f("ChallengeMetadata", &iyNGL, &myNGL, nil, kT, &e54Mt)
+var stytf = s(&itytf, &mtytf, nil, kT, &etytf)
+var sxGty = f("ChallengeArn", &ir5T0, nil, &t22, ks, &exGty)
+var sbXfB = s(&ibXfB, &mbXfB, nil, kT, &ebXfB)
+var slfdN = f("Password", &ioSOf, nil, &t15, ks, &elfdN)
+var sP97p = s(&iP97p, &mP97p, nil, kT, &eP97p)
+var sphlf = f("ConnectorArn", &ivTWl, nil, &t22, ks, &ephlf)
+var sqKcB = s(&iqKcB, &mqKcB, nil, kT, &eqKcB)
+var sNMej = f("Connector", &ipWVN, &mpWVN, nil, kT, &eNMej)
+var s6gLO = s(&i6gLO, &m6gLO, nil, kT, &e6gLO)
+var sDEBi = f("MaxResults", &iXYwW, nil, &t23, ki, &eDEBi)
+var sS1Vn = f("NextToken", &iEW8R, nil, &t24, ks, &eS1Vn)
+var sQXkI = f("ConnectorArn", &ivTWl, nil, &t25, ks, &eQXkI)
+var suY0S = s(&iuY0S, &muY0S, nil, kT, &euY0S)
+var sZA3x = f("Challenges", &iBBFQ, &mBBFQ, nil, kL, &eZA3x)
+var svFa3 = f("NextToken", &iEW8R, nil, nil, ks, &evFa3)
+var sCuN3 = s(&iCuN3, &mCuN3, nil, kT, &eCuN3)
+var stuQB = f("MaxResults", &iXYwW, nil, &t23, ki, &etuQB)
+var sUtfw = f("NextToken", &iEW8R, nil, &t24, ks, &eUtfw)
+var sK2ce = s(&iK2ce, &mK2ce, nil, kT, &eK2ce)
+var sL1ve = f("Connectors", &i7G5D, &m7G5D, nil, kL, &eL1ve)
+var sAjyK = f("NextToken", &iEW8R, nil, nil, ks, &eAjyK)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &pString, nil, &t22, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ioKcR, &moKcR, nil, kM, &eXaSM)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &pString, nil, &t22, ks, &eRXzc)
+var seLaW = f("Tags", &ioKcR, &moKcR, nil, kM, &eeLaW)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &pString, nil, &t22, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t26, kL, &eK3Vp)
+
+var CreateChallenge = &sHZZA
+
+var CreateConnector = &sYCJg
+
+var DeleteChallenge = &s0VHV
+
+var DeleteConnector = &sBRAA
+
+var GetChallengeMetadata = &smU0w
+
+var GetChallengePassword = &saVRP
+
+var GetConnector = &sX3Ql
+
+var ListChallengeMetadata = &sXJ8q
+
+var ListConnectors = &sNE4n
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _PcaConnectorScep = &sPT15
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AzureApplicationId = &sHslh
+
+var _AzureDomain = &s6a70
+
+var BadRequestException = &sfMKj
+var BadRequestException_Message = &sAEtf
+
+var _CertificateAuthorityArn = &souDr
+
+var Challenge = &sWsxH
+var Challenge_Arn = &sw2Ov
+var Challenge_ConnectorArn = &sPQqm
+var Challenge_CreatedAt = &sXH9l
+var Challenge_UpdatedAt = &s7hA9
+var Challenge_Password = &sRx09
+
+var _ChallengeArn = &sr5T0
+
+var ChallengeMetadata = &syNGL
+var ChallengeMetadata_Arn = &sETbo
+var ChallengeMetadata_ConnectorArn = &s1ATQ
+var ChallengeMetadata_CreatedAt = &sIQo2
+var ChallengeMetadata_UpdatedAt = &shhb3
+
+var _ChallengeMetadataList = &sBBFQ
+var _ChallengeMetadataList_member = &s7w3W
+
+var ChallengeMetadataSummary = &sx6qg
+var ChallengeMetadataSummary_Arn = &scQ7I
+var ChallengeMetadataSummary_ConnectorArn = &s7dhV
+var ChallengeMetadataSummary_CreatedAt = &sszDM
+var ChallengeMetadataSummary_UpdatedAt = &sXTdW
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ResourceId = &sq6sr
+var ConflictException_ResourceType = &sYDjQ
+
+var Connector = &spWVN
+var Connector_Arn = &sLIG5
+var Connector_CertificateAuthorityArn = &s9Vbd
+var Connector_Type = &sbnLy
+var Connector_MobileDeviceManagement = &srXLs
+var Connector_OpenIdConfiguration = &sbeGA
+var Connector_Status = &szJ6f
+var Connector_StatusReason = &scqQV
+var Connector_Endpoint = &szI5Y
+var Connector_CreatedAt = &sqewk
+var Connector_UpdatedAt = &scGIr
+
+var _ConnectorArn = &svTWl
+
+var _ConnectorList = &s7G5D
+var _ConnectorList_member = &stxuD
+
+var ConnectorStatus = &sr3KC
+var ConnectorStatus_CREATING = &sRt6G
+var ConnectorStatus_ACTIVE = &sYu1K
+var ConnectorStatus_DELETING = &sbHNx
+var ConnectorStatus_FAILED = &s5AOx
+
+var ConnectorStatusReason = &sBdkp
+var ConnectorStatusReason_INTERNAL_FAILURE = &so0kj
+var ConnectorStatusReason_PRIVATECA_ACCESS_DENIED = &sd54E
+var ConnectorStatusReason_PRIVATECA_INVALID_STATE = &sPXGE
+var ConnectorStatusReason_PRIVATECA_RESOURCE_NOT_FOUND = &skpRr
+var ConnectorStatusReason_VPC_ENDPOINT_RESOURCE_NOT_FOUND = &svnu2
+var ConnectorStatusReason_VPC_ENDPOINT_DNS_ENTRIES_NOT_FOUND = &snoTC
+
+var ConnectorSummary = &slCAX
+var ConnectorSummary_Arn = &sLnVw
+var ConnectorSummary_CertificateAuthorityArn = &sLzsY
+var ConnectorSummary_Type = &sPJT8
+var ConnectorSummary_MobileDeviceManagement = &skYUE
+var ConnectorSummary_OpenIdConfiguration = &sBaKG
+var ConnectorSummary_Status = &swLcX
+var ConnectorSummary_StatusReason = &sYQhv
+var ConnectorSummary_Endpoint = &sEuOS
+var ConnectorSummary_CreatedAt = &sPScY
+var ConnectorSummary_UpdatedAt = &soM7F
+
+var ConnectorType = &s0aLJ
+var ConnectorType_GENERAL_PURPOSE = &seqLC
+var ConnectorType_INTUNE = &sH44C
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var IntuneConfiguration = &sJ80Z
+var IntuneConfiguration_AzureApplicationId = &sceNk
+var IntuneConfiguration_Domain = &suJjX
+
+var _MaxResults = &sXYwW
+
+var MobileDeviceManagement = &sRoyO
+var MobileDeviceManagement_Intune = &sk7vP
+
+var _NextToken = &sEW8R
+
+var OpenIdConfiguration = &sO24u
+var OpenIdConfiguration_Issuer = &sxnVm
+var OpenIdConfiguration_Subject = &sfkz9
+var OpenIdConfiguration_Audience = &s4ucn
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var _SensitiveString = &soSOf
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_ResourceType = &sMaID
+var ServiceQuotaExceededException_ServiceCode = &sXda2
+var ServiceQuotaExceededException_QuotaCode = &se66I
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_CA_CERT_VALIDITY_TOO_SHORT = &sCwvT
+var ValidationExceptionReason_INVALID_CA_USAGE_MODE = &sUQjA
+var ValidationExceptionReason_INVALID_CONNECTOR_TYPE = &snOeJ
+var ValidationExceptionReason_INVALID_STATE = &sfHf4
+var ValidationExceptionReason_NO_CLIENT_TOKEN = &sscIy
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_OTHER = &saUct
+
+var _VpcEndpointId = &sFV0Q
+
+var CreateChallengeRequest = &smnqh
+var CreateChallengeRequest_ConnectorArn = &sm09T
+var CreateChallengeRequest_ClientToken = &siZl7
+var CreateChallengeRequest_Tags = &sajF5
+
+var CreateChallengeResponse = &s4WyD
+var CreateChallengeResponse_Challenge = &sH2an
+
+var CreateConnectorRequest = &sinHW
+var CreateConnectorRequest_CertificateAuthorityArn = &sKquF
+var CreateConnectorRequest_MobileDeviceManagement = &sHLHl
+var CreateConnectorRequest_VpcEndpointId = &svdep
+var CreateConnectorRequest_ClientToken = &sp3Sn
+var CreateConnectorRequest_Tags = &sWbu9
+
+var CreateConnectorResponse = &sXQs6
+var CreateConnectorResponse_ConnectorArn = &sJeur
+
+var DeleteChallengeRequest = &sEfqx
+var DeleteChallengeRequest_ChallengeArn = &sj2T7
+
+var DeleteConnectorRequest = &s6JVq
+var DeleteConnectorRequest_ConnectorArn = &sSCr9
+
+var GetChallengeMetadataRequest = &sJrcG
+var GetChallengeMetadataRequest_ChallengeArn = &sodSw
+
+var GetChallengeMetadataResponse = &s11cz
+var GetChallengeMetadataResponse_ChallengeMetadata = &s54Mt
+
+var GetChallengePasswordRequest = &stytf
+var GetChallengePasswordRequest_ChallengeArn = &sxGty
+
+var GetChallengePasswordResponse = &sbXfB
+var GetChallengePasswordResponse_Password = &slfdN
+
+var GetConnectorRequest = &sP97p
+var GetConnectorRequest_ConnectorArn = &sphlf
+
+var GetConnectorResponse = &sqKcB
+var GetConnectorResponse_Connector = &sNMej
+
+var ListChallengeMetadataRequest = &s6gLO
+var ListChallengeMetadataRequest_MaxResults = &sDEBi
+var ListChallengeMetadataRequest_NextToken = &sS1Vn
+var ListChallengeMetadataRequest_ConnectorArn = &sQXkI
+
+var ListChallengeMetadataResponse = &suY0S
+var ListChallengeMetadataResponse_Challenges = &sZA3x
+var ListChallengeMetadataResponse_NextToken = &svFa3
+
+var ListConnectorsRequest = &sCuN3
+var ListConnectorsRequest_MaxResults = &stuQB
+var ListConnectorsRequest_NextToken = &sUtfw
+
+var ListConnectorsResponse = &sK2ce
+var ListConnectorsResponse_Connectors = &sL1ve
+var ListConnectorsResponse_NextToken = &sAjyK
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var PcaConnectorScep = &smithy.ServiceSchema{Schema: &sPT15, Version: "2018-05-10"}

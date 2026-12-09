@@ -7,180 +7,177 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eScanSbom                                              smithy.SchemaExtensions
-	e_InspectorScan                                        smithy.SchemaExtensions
-	eAccessDeniedException                                 smithy.SchemaExtensions
-	eAccessDeniedException_message                         smithy.SchemaExtensions
-	eInternalServerException                               smithy.SchemaExtensions
-	eInternalServerException_message                       smithy.SchemaExtensions
-	eInternalServerException_reason                        smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds             smithy.SchemaExtensions
-	eInternalServerExceptionReason                         smithy.SchemaExtensions
-	eInternalServerExceptionReason_FAILED_TO_GENERATE_SBOM smithy.SchemaExtensions
-	eInternalServerExceptionReason_OTHER                   smithy.SchemaExtensions
-	eOutputFormat                                          smithy.SchemaExtensions
-	eOutputFormat_CYCLONE_DX_1_5                           smithy.SchemaExtensions
-	eOutputFormat_INSPECTOR                                smithy.SchemaExtensions
-	eOutputFormat_INSPECTOR_ALT                            smithy.SchemaExtensions
-	e_Sbom                                                 smithy.SchemaExtensions
-	eThrottlingException                                   smithy.SchemaExtensions
-	eThrottlingException_message                           smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                 smithy.SchemaExtensions
-	eValidationException                                   smithy.SchemaExtensions
-	eValidationException_message                           smithy.SchemaExtensions
-	eValidationException_reason                            smithy.SchemaExtensions
-	eValidationException_fields                            smithy.SchemaExtensions
-	eValidationExceptionField                              smithy.SchemaExtensions
-	eValidationExceptionField_name                         smithy.SchemaExtensions
-	eValidationExceptionField_message                      smithy.SchemaExtensions
-	e_ValidationExceptionFields                            smithy.SchemaExtensions
-	e_ValidationExceptionFields_member                     smithy.SchemaExtensions
-	eValidationExceptionReason                             smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION           smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED     smithy.SchemaExtensions
-	eValidationExceptionReason_UNSUPPORTED_SBOM_TYPE       smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                       smithy.SchemaExtensions
-	eScanSbomRequest                                       smithy.SchemaExtensions
-	eScanSbomRequest_sbom                                  smithy.SchemaExtensions
-	eScanSbomRequest_outputFormat                          smithy.SchemaExtensions
-	eScanSbomResponse                                      smithy.SchemaExtensions
-	eScanSbomResponse_sbom                                 smithy.SchemaExtensions
+const ns = "com.amazonaws.inspectorscan"
+
+const (
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iScanSbom                      = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "ScanSbom"}
-	i_InspectorScan                = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "InspectorScan"}
-	iAccessDeniedException         = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "AccessDeniedException"}
-	iInternalServerException       = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "InternalServerException"}
-	iInternalServerExceptionReason = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "InternalServerExceptionReason"}
-	iOutputFormat                  = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "OutputFormat"}
-	i_Sbom                         = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "Sbom"}
-	iThrottlingException           = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "ThrottlingException"}
-	iValidationException           = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "ValidationException"}
-	iValidationExceptionField      = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFields    = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "ValidationExceptionFields"}
-	iValidationExceptionReason     = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "ValidationExceptionReason"}
-	iScanSbomRequest               = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "ScanSbomRequest"}
-	iScanSbomResponse              = smithy.ShapeName{Namespace: "com.amazonaws.inspectorscan", Name: "ScanSbomResponse"}
-	pString                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pUnit                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eaZAd,
+	e3cJj,
+	erhKV, eeVOu,
+	ew1MU, eFXmQ, erxUU, eYgVK,
+	eXwBg, eIsGp, eIPvv,
+	efU9f, e8KDs, eGS4K, e8tWv,
+	eYg7Z,
+	eOkKV, eJb8b, ezMF9,
+	eOfYK, eCVAt, epjkU, eTDeQ,
+	eaupK, eAgyP, efV2R,
+	eZSIT, ecTtF,
+	eKUWJ, eSppT, e8IQy, eY0BF, ebD2u, eaUct,
+	eAFiU, emoFc, eyg8a,
+	eHiaq, e4S5Y smithy.SchemaExtensions
+
+var iaZAd = n("ScanSbom")
+var i3cJj = n("InspectorScan")
+var irhKV = n("AccessDeniedException")
+var iw1MU = n("InternalServerException")
+var iXwBg = n("InternalServerExceptionReason")
+var ifU9f = n("OutputFormat")
+var iYg7Z = n("Sbom")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iZSIT = n("ValidationExceptionFields")
+var iKUWJ = n("ValidationExceptionReason")
+var iAFiU = n("ScanSbomRequest")
+var iHiaq = n("ScanSbomResponse")
+var pString = p("String")
+var pInteger = p("Integer")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/scan/sbom",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_reason, &sInternalServerException_retryAfterSeconds}}
-var mInternalServerExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerExceptionReason_FAILED_TO_GENERATE_SBOM, &sInternalServerExceptionReason_OTHER}}
-var mOutputFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputFormat_CYCLONE_DX_1_5, &sOutputFormat_INSPECTOR, &sOutputFormat_INSPECTOR_ALT}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fields}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFields = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFields_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_UNSUPPORTED_SBOM_TYPE, &sValidationExceptionReason_OTHER}}
-var mScanSbomRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sScanSbomRequest_sbom, &sScanSbomRequest_outputFormat}}
-var mScanSbomResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sScanSbomResponse_sbom}}
+var mrhKV = l(&seVOu)
+var mw1MU = l(&sFXmQ, &srxUU, &sYgVK)
+var mXwBg = l(&sIsGp, &sIPvv)
+var mfU9f = l(&s8KDs, &sGS4K, &s8tWv)
+var mOkKV = l(&sJb8b, &szMF9)
+var mOfYK = l(&sCVAt, &spjkU, &sTDeQ)
+var maupK = l(&sAgyP, &sfV2R)
+var mZSIT = l(&scTtF)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &sbD2u, &saUct)
+var mAFiU = l(&smoFc, &syg8a)
+var mHiaq = l(&s4S5Y)
 
-var sScanSbom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanSbom, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eScanSbom})
-var s_InspectorScan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InspectorScan, Type: smithy.ShapeTypeService, Ext: &e_InspectorScan})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iInternalServerExceptionReason, Members: &mInternalServerExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eInternalServerException_reason})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t3, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var sInternalServerExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerExceptionReason, Members: &mInternalServerExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eInternalServerExceptionReason})
-var sInternalServerExceptionReason_FAILED_TO_GENERATE_SBOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_TO_GENERATE_SBOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerExceptionReason_FAILED_TO_GENERATE_SBOM})
-var sInternalServerExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerExceptionReason_OTHER})
-var sOutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputFormat, Members: &mOutputFormat, Type: smithy.ShapeTypeEnum, Ext: &eOutputFormat})
-var sOutputFormat_CYCLONE_DX_1_5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CYCLONE_DX_1_5", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat_CYCLONE_DX_1_5})
-var sOutputFormat_INSPECTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSPECTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat_INSPECTOR})
-var sOutputFormat_INSPECTOR_ALT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSPECTOR_ALT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat_INSPECTOR_ALT})
-var s_Sbom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Sbom, Type: smithy.ShapeTypeDocument, Ext: &e_Sbom})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t3, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_ValidationExceptionFields, Members: &m_ValidationExceptionFields, Type: smithy.ShapeTypeList, Ext: &eValidationException_fields})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFields, Members: &m_ValidationExceptionFields, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFields})
-var s_ValidationExceptionFields_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFields_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_UNSUPPORTED_SBOM_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_SBOM_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNSUPPORTED_SBOM_TYPE})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sScanSbomRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanSbomRequest, Members: &mScanSbomRequest, Type: smithy.ShapeTypeStructure, Ext: &eScanSbomRequest})
-var sScanSbomRequest_sbom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sbom", ID: &i_Sbom, Type: smithy.ShapeTypeDocument, Ext: &eScanSbomRequest_sbom})
-var sScanSbomRequest_outputFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputFormat", ID: &iOutputFormat, Members: &mOutputFormat, Type: smithy.ShapeTypeEnum, Ext: &eScanSbomRequest_outputFormat})
-var sScanSbomResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanSbomResponse, Members: &mScanSbomResponse, Type: smithy.ShapeTypeStructure, Ext: &eScanSbomResponse})
-var sScanSbomResponse_sbom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sbom", ID: &i_Sbom, Type: smithy.ShapeTypeDocument, Ext: &eScanSbomResponse_sbom})
+var saZAd = s(&iaZAd, nil, &t1, kO, &eaZAd)
+var s3cJj = s(&i3cJj, nil, nil, kV, &e3cJj)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sw1MU = s(&iw1MU, &mw1MU, &t3, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var srxUU = f("reason", &iXwBg, &mXwBg, nil, ke, &erxUU)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t4, ki, &eYgVK)
+var sXwBg = s(&iXwBg, &mXwBg, nil, ke, &eXwBg)
+var sIsGp = f("FAILED_TO_GENERATE_SBOM", &pUnit, nil, nil, kT, &eIsGp)
+var sIPvv = f("OTHER", &pUnit, nil, nil, kT, &eIPvv)
+var sfU9f = s(&ifU9f, &mfU9f, nil, ke, &efU9f)
+var s8KDs = f("CYCLONE_DX_1_5", &pUnit, nil, nil, kT, &e8KDs)
+var sGS4K = f("INSPECTOR", &pUnit, nil, nil, kT, &eGS4K)
+var s8tWv = f("INSPECTOR_ALT", &pUnit, nil, nil, kT, &e8tWv)
+var sYg7Z = s(&iYg7Z, nil, nil, kd, &eYg7Z)
+var sOkKV = s(&iOkKV, &mOkKV, &t5, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t4, ki, &ezMF9)
+var sOfYK = s(&iOfYK, &mOfYK, &t6, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sTDeQ = f("fields", &iZSIT, &mZSIT, nil, kL, &eTDeQ)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sZSIT = s(&iZSIT, &mZSIT, nil, kL, &eZSIT)
+var scTtF = f("member", &iaupK, &maupK, nil, kT, &ecTtF)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var sbD2u = f("UNSUPPORTED_SBOM_TYPE", &pUnit, nil, nil, kT, &ebD2u)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sAFiU = s(&iAFiU, &mAFiU, nil, kT, &eAFiU)
+var smoFc = f("sbom", &iYg7Z, nil, nil, kd, &emoFc)
+var syg8a = f("outputFormat", &ifU9f, &mfU9f, nil, ke, &eyg8a)
+var sHiaq = s(&iHiaq, &mHiaq, nil, kT, &eHiaq)
+var s4S5Y = f("sbom", &iYg7Z, nil, nil, kd, &e4S5Y)
 
-var ScanSbom = &sScanSbom
+var ScanSbom = &saZAd
 
-var _InspectorScan = &s_InspectorScan
+var _InspectorScan = &s3cJj
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_reason = &sInternalServerException_reason
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_reason = &srxUU
+var InternalServerException_retryAfterSeconds = &sYgVK
 
-var InternalServerExceptionReason = &sInternalServerExceptionReason
-var InternalServerExceptionReason_FAILED_TO_GENERATE_SBOM = &sInternalServerExceptionReason_FAILED_TO_GENERATE_SBOM
-var InternalServerExceptionReason_OTHER = &sInternalServerExceptionReason_OTHER
+var InternalServerExceptionReason = &sXwBg
+var InternalServerExceptionReason_FAILED_TO_GENERATE_SBOM = &sIsGp
+var InternalServerExceptionReason_OTHER = &sIPvv
 
-var OutputFormat = &sOutputFormat
-var OutputFormat_CYCLONE_DX_1_5 = &sOutputFormat_CYCLONE_DX_1_5
-var OutputFormat_INSPECTOR = &sOutputFormat_INSPECTOR
-var OutputFormat_INSPECTOR_ALT = &sOutputFormat_INSPECTOR_ALT
+var OutputFormat = &sfU9f
+var OutputFormat_CYCLONE_DX_1_5 = &s8KDs
+var OutputFormat_INSPECTOR = &sGS4K
+var OutputFormat_INSPECTOR_ALT = &s8tWv
 
-var _Sbom = &s_Sbom
+var _Sbom = &sYg7Z
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fields = &sValidationException_fields
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fields = &sTDeQ
 
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
 
-var _ValidationExceptionFields = &s_ValidationExceptionFields
-var _ValidationExceptionFields_member = &s_ValidationExceptionFields_member
+var _ValidationExceptionFields = &sZSIT
+var _ValidationExceptionFields_member = &scTtF
 
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_UNSUPPORTED_SBOM_TYPE = &sValidationExceptionReason_UNSUPPORTED_SBOM_TYPE
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_UNSUPPORTED_SBOM_TYPE = &sbD2u
+var ValidationExceptionReason_OTHER = &saUct
 
-var ScanSbomRequest = &sScanSbomRequest
-var ScanSbomRequest_sbom = &sScanSbomRequest_sbom
-var ScanSbomRequest_outputFormat = &sScanSbomRequest_outputFormat
+var ScanSbomRequest = &sAFiU
+var ScanSbomRequest_sbom = &smoFc
+var ScanSbomRequest_outputFormat = &syg8a
 
-var ScanSbomResponse = &sScanSbomResponse
-var ScanSbomResponse_sbom = &sScanSbomResponse_sbom
+var ScanSbomResponse = &sHiaq
+var ScanSbomResponse_sbom = &s4S5Y
 
-var InspectorScan = &smithy.ServiceSchema{Schema: &s_InspectorScan, Version: "2023-08-08"}
+var InspectorScan = &smithy.ServiceSchema{Schema: &s3cJj, Version: "2023-08-08"}

@@ -7,3035 +7,2601 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateApp                                                    smithy.SchemaExtensions
-	eCreateBackendEnvironment                                     smithy.SchemaExtensions
-	eCreateBranch                                                 smithy.SchemaExtensions
-	eCreateDeployment                                             smithy.SchemaExtensions
-	eCreateDomainAssociation                                      smithy.SchemaExtensions
-	eCreateWebhook                                                smithy.SchemaExtensions
-	eDeleteApp                                                    smithy.SchemaExtensions
-	eDeleteBackendEnvironment                                     smithy.SchemaExtensions
-	eDeleteBranch                                                 smithy.SchemaExtensions
-	eDeleteDomainAssociation                                      smithy.SchemaExtensions
-	eDeleteJob                                                    smithy.SchemaExtensions
-	eDeleteWebhook                                                smithy.SchemaExtensions
-	eGenerateAccessLogs                                           smithy.SchemaExtensions
-	eGetApp                                                       smithy.SchemaExtensions
-	eGetArtifactUrl                                               smithy.SchemaExtensions
-	eGetBackendEnvironment                                        smithy.SchemaExtensions
-	eGetBranch                                                    smithy.SchemaExtensions
-	eGetDomainAssociation                                         smithy.SchemaExtensions
-	eGetJob                                                       smithy.SchemaExtensions
-	eGetWebhook                                                   smithy.SchemaExtensions
-	eListApps                                                     smithy.SchemaExtensions
-	eListArtifacts                                                smithy.SchemaExtensions
-	eListBackendEnvironments                                      smithy.SchemaExtensions
-	eListBranches                                                 smithy.SchemaExtensions
-	eListDomainAssociations                                       smithy.SchemaExtensions
-	eListJobs                                                     smithy.SchemaExtensions
-	eListTagsForResource                                          smithy.SchemaExtensions
-	eListWebhooks                                                 smithy.SchemaExtensions
-	eStartDeployment                                              smithy.SchemaExtensions
-	eStartJob                                                     smithy.SchemaExtensions
-	eStopJob                                                      smithy.SchemaExtensions
-	eTagResource                                                  smithy.SchemaExtensions
-	eUntagResource                                                smithy.SchemaExtensions
-	eUpdateApp                                                    smithy.SchemaExtensions
-	eUpdateBranch                                                 smithy.SchemaExtensions
-	eUpdateDomainAssociation                                      smithy.SchemaExtensions
-	eUpdateWebhook                                                smithy.SchemaExtensions
-	e_Amplify                                                     smithy.SchemaExtensions
-	e_AccessToken                                                 smithy.SchemaExtensions
-	e_ActiveJobId                                                 smithy.SchemaExtensions
-	eApp                                                          smithy.SchemaExtensions
-	eApp_appId                                                    smithy.SchemaExtensions
-	eApp_appArn                                                   smithy.SchemaExtensions
-	eApp_name                                                     smithy.SchemaExtensions
-	eApp_tags                                                     smithy.SchemaExtensions
-	eApp_description                                              smithy.SchemaExtensions
-	eApp_repository                                               smithy.SchemaExtensions
-	eApp_platform                                                 smithy.SchemaExtensions
-	eApp_createTime                                               smithy.SchemaExtensions
-	eApp_updateTime                                               smithy.SchemaExtensions
-	eApp_computeRoleArn                                           smithy.SchemaExtensions
-	eApp_iamServiceRoleArn                                        smithy.SchemaExtensions
-	eApp_environmentVariables                                     smithy.SchemaExtensions
-	eApp_defaultDomain                                            smithy.SchemaExtensions
-	eApp_enableBranchAutoBuild                                    smithy.SchemaExtensions
-	eApp_enableBranchAutoDeletion                                 smithy.SchemaExtensions
-	eApp_enableBasicAuth                                          smithy.SchemaExtensions
-	eApp_basicAuthCredentials                                     smithy.SchemaExtensions
-	eApp_customRules                                              smithy.SchemaExtensions
-	eApp_productionBranch                                         smithy.SchemaExtensions
-	eApp_buildSpec                                                smithy.SchemaExtensions
-	eApp_customHeaders                                            smithy.SchemaExtensions
-	eApp_enableAutoBranchCreation                                 smithy.SchemaExtensions
-	eApp_autoBranchCreationPatterns                               smithy.SchemaExtensions
-	eApp_autoBranchCreationConfig                                 smithy.SchemaExtensions
-	eApp_repositoryCloneMethod                                    smithy.SchemaExtensions
-	eApp_cacheConfig                                              smithy.SchemaExtensions
-	eApp_webhookCreateTime                                        smithy.SchemaExtensions
-	eApp_wafConfiguration                                         smithy.SchemaExtensions
-	eApp_jobConfig                                                smithy.SchemaExtensions
-	e_AppArn                                                      smithy.SchemaExtensions
-	e_AppId                                                       smithy.SchemaExtensions
-	e_Apps                                                        smithy.SchemaExtensions
-	e_Apps_member                                                 smithy.SchemaExtensions
-	eArtifact                                                     smithy.SchemaExtensions
-	eArtifact_artifactFileName                                    smithy.SchemaExtensions
-	eArtifact_artifactId                                          smithy.SchemaExtensions
-	e_ArtifactFileName                                            smithy.SchemaExtensions
-	e_ArtifactId                                                  smithy.SchemaExtensions
-	e_Artifacts                                                   smithy.SchemaExtensions
-	e_Artifacts_member                                            smithy.SchemaExtensions
-	e_ArtifactsUrl                                                smithy.SchemaExtensions
-	e_ArtifactUrl                                                 smithy.SchemaExtensions
-	e_AssociatedResource                                          smithy.SchemaExtensions
-	e_AssociatedResources                                         smithy.SchemaExtensions
-	e_AssociatedResources_member                                  smithy.SchemaExtensions
-	eAutoBranchCreationConfig                                     smithy.SchemaExtensions
-	eAutoBranchCreationConfig_stage                               smithy.SchemaExtensions
-	eAutoBranchCreationConfig_framework                           smithy.SchemaExtensions
-	eAutoBranchCreationConfig_enableAutoBuild                     smithy.SchemaExtensions
-	eAutoBranchCreationConfig_environmentVariables                smithy.SchemaExtensions
-	eAutoBranchCreationConfig_basicAuthCredentials                smithy.SchemaExtensions
-	eAutoBranchCreationConfig_enableBasicAuth                     smithy.SchemaExtensions
-	eAutoBranchCreationConfig_enablePerformanceMode               smithy.SchemaExtensions
-	eAutoBranchCreationConfig_buildSpec                           smithy.SchemaExtensions
-	eAutoBranchCreationConfig_enablePullRequestPreview            smithy.SchemaExtensions
-	eAutoBranchCreationConfig_pullRequestEnvironmentName          smithy.SchemaExtensions
-	e_AutoBranchCreationPattern                                   smithy.SchemaExtensions
-	e_AutoBranchCreationPatterns                                  smithy.SchemaExtensions
-	e_AutoBranchCreationPatterns_member                           smithy.SchemaExtensions
-	e_AutoSubDomainCreationPattern                                smithy.SchemaExtensions
-	e_AutoSubDomainCreationPatterns                               smithy.SchemaExtensions
-	e_AutoSubDomainCreationPatterns_member                        smithy.SchemaExtensions
-	e_AutoSubDomainIAMRole                                        smithy.SchemaExtensions
-	eBackend                                                      smithy.SchemaExtensions
-	eBackend_stackArn                                             smithy.SchemaExtensions
-	eBackendEnvironment                                           smithy.SchemaExtensions
-	eBackendEnvironment_backendEnvironmentArn                     smithy.SchemaExtensions
-	eBackendEnvironment_environmentName                           smithy.SchemaExtensions
-	eBackendEnvironment_stackName                                 smithy.SchemaExtensions
-	eBackendEnvironment_deploymentArtifacts                       smithy.SchemaExtensions
-	eBackendEnvironment_createTime                                smithy.SchemaExtensions
-	eBackendEnvironment_updateTime                                smithy.SchemaExtensions
-	e_BackendEnvironmentArn                                       smithy.SchemaExtensions
-	e_BackendEnvironments                                         smithy.SchemaExtensions
-	e_BackendEnvironments_member                                  smithy.SchemaExtensions
-	eBadRequestException                                          smithy.SchemaExtensions
-	eBadRequestException_message                                  smithy.SchemaExtensions
-	e_BasicAuthCredentials                                        smithy.SchemaExtensions
-	eBranch                                                       smithy.SchemaExtensions
-	eBranch_branchArn                                             smithy.SchemaExtensions
-	eBranch_branchName                                            smithy.SchemaExtensions
-	eBranch_description                                           smithy.SchemaExtensions
-	eBranch_tags                                                  smithy.SchemaExtensions
-	eBranch_stage                                                 smithy.SchemaExtensions
-	eBranch_displayName                                           smithy.SchemaExtensions
-	eBranch_enableNotification                                    smithy.SchemaExtensions
-	eBranch_createTime                                            smithy.SchemaExtensions
-	eBranch_updateTime                                            smithy.SchemaExtensions
-	eBranch_environmentVariables                                  smithy.SchemaExtensions
-	eBranch_enableAutoBuild                                       smithy.SchemaExtensions
-	eBranch_enableSkewProtection                                  smithy.SchemaExtensions
-	eBranch_customDomains                                         smithy.SchemaExtensions
-	eBranch_framework                                             smithy.SchemaExtensions
-	eBranch_activeJobId                                           smithy.SchemaExtensions
-	eBranch_totalNumberOfJobs                                     smithy.SchemaExtensions
-	eBranch_enableBasicAuth                                       smithy.SchemaExtensions
-	eBranch_enablePerformanceMode                                 smithy.SchemaExtensions
-	eBranch_thumbnailUrl                                          smithy.SchemaExtensions
-	eBranch_basicAuthCredentials                                  smithy.SchemaExtensions
-	eBranch_buildSpec                                             smithy.SchemaExtensions
-	eBranch_ttl                                                   smithy.SchemaExtensions
-	eBranch_associatedResources                                   smithy.SchemaExtensions
-	eBranch_enablePullRequestPreview                              smithy.SchemaExtensions
-	eBranch_pullRequestEnvironmentName                            smithy.SchemaExtensions
-	eBranch_destinationBranch                                     smithy.SchemaExtensions
-	eBranch_sourceBranch                                          smithy.SchemaExtensions
-	eBranch_backendEnvironmentArn                                 smithy.SchemaExtensions
-	eBranch_backend                                               smithy.SchemaExtensions
-	eBranch_computeRoleArn                                        smithy.SchemaExtensions
-	e_BranchArn                                                   smithy.SchemaExtensions
-	e_Branches                                                    smithy.SchemaExtensions
-	e_Branches_member                                             smithy.SchemaExtensions
-	e_BranchName                                                  smithy.SchemaExtensions
-	eBuildComputeType                                             smithy.SchemaExtensions
-	eBuildComputeType_STANDARD_8GB                                smithy.SchemaExtensions
-	eBuildComputeType_LARGE_16GB                                  smithy.SchemaExtensions
-	eBuildComputeType_XLARGE_72GB                                 smithy.SchemaExtensions
-	e_BuildSpec                                                   smithy.SchemaExtensions
-	eCacheConfig                                                  smithy.SchemaExtensions
-	eCacheConfig_type                                             smithy.SchemaExtensions
-	eCacheConfigType                                              smithy.SchemaExtensions
-	eCacheConfigType_AMPLIFY_MANAGED                              smithy.SchemaExtensions
-	eCacheConfigType_AMPLIFY_MANAGED_NO_COOKIES                   smithy.SchemaExtensions
-	eCertificate                                                  smithy.SchemaExtensions
-	eCertificate_type                                             smithy.SchemaExtensions
-	eCertificate_customCertificateArn                             smithy.SchemaExtensions
-	eCertificate_certificateVerificationDNSRecord                 smithy.SchemaExtensions
-	e_CertificateArn                                              smithy.SchemaExtensions
-	eCertificateSettings                                          smithy.SchemaExtensions
-	eCertificateSettings_type                                     smithy.SchemaExtensions
-	eCertificateSettings_customCertificateArn                     smithy.SchemaExtensions
-	eCertificateType                                              smithy.SchemaExtensions
-	eCertificateType_AMPLIFY_MANAGED                              smithy.SchemaExtensions
-	eCertificateType_CUSTOM                                       smithy.SchemaExtensions
-	e_CertificateVerificationDNSRecord                            smithy.SchemaExtensions
-	e_Code                                                        smithy.SchemaExtensions
-	e_CommitId                                                    smithy.SchemaExtensions
-	e_CommitMessage                                               smithy.SchemaExtensions
-	e_CommitTime                                                  smithy.SchemaExtensions
-	e_ComputeRoleArn                                              smithy.SchemaExtensions
-	e_Condition                                                   smithy.SchemaExtensions
-	e_Context                                                     smithy.SchemaExtensions
-	e_CreateTime                                                  smithy.SchemaExtensions
-	e_CustomDomain                                                smithy.SchemaExtensions
-	e_CustomDomains                                               smithy.SchemaExtensions
-	e_CustomDomains_member                                        smithy.SchemaExtensions
-	e_CustomHeaders                                               smithy.SchemaExtensions
-	eCustomRule                                                   smithy.SchemaExtensions
-	eCustomRule_source                                            smithy.SchemaExtensions
-	eCustomRule_target                                            smithy.SchemaExtensions
-	eCustomRule_status                                            smithy.SchemaExtensions
-	eCustomRule_condition                                         smithy.SchemaExtensions
-	e_CustomRules                                                 smithy.SchemaExtensions
-	e_CustomRules_member                                          smithy.SchemaExtensions
-	e_DefaultDomain                                               smithy.SchemaExtensions
-	eDependentServiceFailureException                             smithy.SchemaExtensions
-	eDependentServiceFailureException_message                     smithy.SchemaExtensions
-	e_DeploymentArtifacts                                         smithy.SchemaExtensions
-	e_Description                                                 smithy.SchemaExtensions
-	e_DisplayName                                                 smithy.SchemaExtensions
-	e_DNSRecord                                                   smithy.SchemaExtensions
-	eDomainAssociation                                            smithy.SchemaExtensions
-	eDomainAssociation_domainAssociationArn                       smithy.SchemaExtensions
-	eDomainAssociation_domainName                                 smithy.SchemaExtensions
-	eDomainAssociation_enableAutoSubDomain                        smithy.SchemaExtensions
-	eDomainAssociation_autoSubDomainCreationPatterns              smithy.SchemaExtensions
-	eDomainAssociation_autoSubDomainIAMRole                       smithy.SchemaExtensions
-	eDomainAssociation_domainStatus                               smithy.SchemaExtensions
-	eDomainAssociation_updateStatus                               smithy.SchemaExtensions
-	eDomainAssociation_statusReason                               smithy.SchemaExtensions
-	eDomainAssociation_certificateVerificationDNSRecord           smithy.SchemaExtensions
-	eDomainAssociation_subDomains                                 smithy.SchemaExtensions
-	eDomainAssociation_certificate                                smithy.SchemaExtensions
-	e_DomainAssociationArn                                        smithy.SchemaExtensions
-	e_DomainAssociations                                          smithy.SchemaExtensions
-	e_DomainAssociations_member                                   smithy.SchemaExtensions
-	e_DomainName                                                  smithy.SchemaExtensions
-	e_DomainPrefix                                                smithy.SchemaExtensions
-	eDomainStatus                                                 smithy.SchemaExtensions
-	eDomainStatus_PENDING_VERIFICATION                            smithy.SchemaExtensions
-	eDomainStatus_IN_PROGRESS                                     smithy.SchemaExtensions
-	eDomainStatus_AVAILABLE                                       smithy.SchemaExtensions
-	eDomainStatus_IMPORTING_CUSTOM_CERTIFICATE                    smithy.SchemaExtensions
-	eDomainStatus_PENDING_DEPLOYMENT                              smithy.SchemaExtensions
-	eDomainStatus_AWAITING_APP_CNAME                              smithy.SchemaExtensions
-	eDomainStatus_FAILED                                          smithy.SchemaExtensions
-	eDomainStatus_CREATING                                        smithy.SchemaExtensions
-	eDomainStatus_REQUESTING_CERTIFICATE                          smithy.SchemaExtensions
-	eDomainStatus_UPDATING                                        smithy.SchemaExtensions
-	e_EnableAutoBranchCreation                                    smithy.SchemaExtensions
-	e_EnableAutoBuild                                             smithy.SchemaExtensions
-	e_EnableAutoSubDomain                                         smithy.SchemaExtensions
-	e_EnableBasicAuth                                             smithy.SchemaExtensions
-	e_EnableBranchAutoBuild                                       smithy.SchemaExtensions
-	e_EnableBranchAutoDeletion                                    smithy.SchemaExtensions
-	e_EnableNotification                                          smithy.SchemaExtensions
-	e_EnablePerformanceMode                                       smithy.SchemaExtensions
-	e_EnablePullRequestPreview                                    smithy.SchemaExtensions
-	e_EnableSkewProtection                                        smithy.SchemaExtensions
-	e_EndTime                                                     smithy.SchemaExtensions
-	e_EnvironmentName                                             smithy.SchemaExtensions
-	e_EnvironmentVariables                                        smithy.SchemaExtensions
-	e_EnvironmentVariables_key                                    smithy.SchemaExtensions
-	e_EnvironmentVariables_value                                  smithy.SchemaExtensions
-	e_EnvKey                                                      smithy.SchemaExtensions
-	e_EnvValue                                                    smithy.SchemaExtensions
-	e_ErrorMessage                                                smithy.SchemaExtensions
-	e_FileMap                                                     smithy.SchemaExtensions
-	e_FileMap_key                                                 smithy.SchemaExtensions
-	e_FileMap_value                                               smithy.SchemaExtensions
-	e_FileName                                                    smithy.SchemaExtensions
-	e_FileUploadUrls                                              smithy.SchemaExtensions
-	e_FileUploadUrls_key                                          smithy.SchemaExtensions
-	e_FileUploadUrls_value                                        smithy.SchemaExtensions
-	e_Framework                                                   smithy.SchemaExtensions
-	eInternalFailureException                                     smithy.SchemaExtensions
-	eInternalFailureException_message                             smithy.SchemaExtensions
-	eJob                                                          smithy.SchemaExtensions
-	eJob_summary                                                  smithy.SchemaExtensions
-	eJob_steps                                                    smithy.SchemaExtensions
-	e_JobArn                                                      smithy.SchemaExtensions
-	eJobConfig                                                    smithy.SchemaExtensions
-	eJobConfig_buildComputeType                                   smithy.SchemaExtensions
-	e_JobId                                                       smithy.SchemaExtensions
-	e_JobReason                                                   smithy.SchemaExtensions
-	eJobStatus                                                    smithy.SchemaExtensions
-	eJobStatus_CREATED                                            smithy.SchemaExtensions
-	eJobStatus_PENDING                                            smithy.SchemaExtensions
-	eJobStatus_PROVISIONING                                       smithy.SchemaExtensions
-	eJobStatus_RUNNING                                            smithy.SchemaExtensions
-	eJobStatus_FAILED                                             smithy.SchemaExtensions
-	eJobStatus_SUCCEED                                            smithy.SchemaExtensions
-	eJobStatus_CANCELLING                                         smithy.SchemaExtensions
-	eJobStatus_CANCELLED                                          smithy.SchemaExtensions
-	e_JobSummaries                                                smithy.SchemaExtensions
-	e_JobSummaries_member                                         smithy.SchemaExtensions
-	eJobSummary                                                   smithy.SchemaExtensions
-	eJobSummary_jobArn                                            smithy.SchemaExtensions
-	eJobSummary_jobId                                             smithy.SchemaExtensions
-	eJobSummary_commitId                                          smithy.SchemaExtensions
-	eJobSummary_commitMessage                                     smithy.SchemaExtensions
-	eJobSummary_commitTime                                        smithy.SchemaExtensions
-	eJobSummary_startTime                                         smithy.SchemaExtensions
-	eJobSummary_status                                            smithy.SchemaExtensions
-	eJobSummary_endTime                                           smithy.SchemaExtensions
-	eJobSummary_jobType                                           smithy.SchemaExtensions
-	eJobSummary_sourceUrl                                         smithy.SchemaExtensions
-	eJobSummary_sourceUrlType                                     smithy.SchemaExtensions
-	eJobType                                                      smithy.SchemaExtensions
-	eJobType_RELEASE                                              smithy.SchemaExtensions
-	eJobType_RETRY                                                smithy.SchemaExtensions
-	eJobType_MANUAL                                               smithy.SchemaExtensions
-	eJobType_WEB_HOOK                                             smithy.SchemaExtensions
-	e_LastDeployTime                                              smithy.SchemaExtensions
-	eLimitExceededException                                       smithy.SchemaExtensions
-	eLimitExceededException_message                               smithy.SchemaExtensions
-	e_LogUrl                                                      smithy.SchemaExtensions
-	e_MaxResults                                                  smithy.SchemaExtensions
-	e_MaxResultsForListApps                                       smithy.SchemaExtensions
-	e_MD5Hash                                                     smithy.SchemaExtensions
-	e_Name                                                        smithy.SchemaExtensions
-	e_NextToken                                                   smithy.SchemaExtensions
-	eNotFoundException                                            smithy.SchemaExtensions
-	eNotFoundException_message                                    smithy.SchemaExtensions
-	e_OauthToken                                                  smithy.SchemaExtensions
-	ePlatform                                                     smithy.SchemaExtensions
-	ePlatform_WEB                                                 smithy.SchemaExtensions
-	ePlatform_WEB_DYNAMIC                                         smithy.SchemaExtensions
-	ePlatform_WEB_COMPUTE                                         smithy.SchemaExtensions
-	eProductionBranch                                             smithy.SchemaExtensions
-	eProductionBranch_lastDeployTime                              smithy.SchemaExtensions
-	eProductionBranch_status                                      smithy.SchemaExtensions
-	eProductionBranch_thumbnailUrl                                smithy.SchemaExtensions
-	eProductionBranch_branchName                                  smithy.SchemaExtensions
-	e_PullRequestEnvironmentName                                  smithy.SchemaExtensions
-	e_Repository                                                  smithy.SchemaExtensions
-	eRepositoryCloneMethod                                        smithy.SchemaExtensions
-	eRepositoryCloneMethod_SSH                                    smithy.SchemaExtensions
-	eRepositoryCloneMethod_TOKEN                                  smithy.SchemaExtensions
-	eRepositoryCloneMethod_SIGV4                                  smithy.SchemaExtensions
-	e_ResourceArn                                                 smithy.SchemaExtensions
-	eResourceNotFoundException                                    smithy.SchemaExtensions
-	eResourceNotFoundException_code                               smithy.SchemaExtensions
-	eResourceNotFoundException_message                            smithy.SchemaExtensions
-	e_Screenshots                                                 smithy.SchemaExtensions
-	e_Screenshots_key                                             smithy.SchemaExtensions
-	e_Screenshots_value                                           smithy.SchemaExtensions
-	e_ServiceRoleArn                                              smithy.SchemaExtensions
-	e_Source                                                      smithy.SchemaExtensions
-	e_SourceUrl                                                   smithy.SchemaExtensions
-	eSourceUrlType                                                smithy.SchemaExtensions
-	eSourceUrlType_ZIP                                            smithy.SchemaExtensions
-	eSourceUrlType_BUCKET_PREFIX                                  smithy.SchemaExtensions
-	e_StackArn                                                    smithy.SchemaExtensions
-	e_StackName                                                   smithy.SchemaExtensions
-	eStage                                                        smithy.SchemaExtensions
-	eStage_PRODUCTION                                             smithy.SchemaExtensions
-	eStage_BETA                                                   smithy.SchemaExtensions
-	eStage_DEVELOPMENT                                            smithy.SchemaExtensions
-	eStage_EXPERIMENTAL                                           smithy.SchemaExtensions
-	eStage_PULL_REQUEST                                           smithy.SchemaExtensions
-	e_StartTime                                                   smithy.SchemaExtensions
-	e_Status                                                      smithy.SchemaExtensions
-	e_StatusReason                                                smithy.SchemaExtensions
-	eStep                                                         smithy.SchemaExtensions
-	eStep_stepName                                                smithy.SchemaExtensions
-	eStep_startTime                                               smithy.SchemaExtensions
-	eStep_status                                                  smithy.SchemaExtensions
-	eStep_endTime                                                 smithy.SchemaExtensions
-	eStep_logUrl                                                  smithy.SchemaExtensions
-	eStep_artifactsUrl                                            smithy.SchemaExtensions
-	eStep_testArtifactsUrl                                        smithy.SchemaExtensions
-	eStep_testConfigUrl                                           smithy.SchemaExtensions
-	eStep_screenshots                                             smithy.SchemaExtensions
-	eStep_statusReason                                            smithy.SchemaExtensions
-	eStep_context                                                 smithy.SchemaExtensions
-	e_StepName                                                    smithy.SchemaExtensions
-	e_Steps                                                       smithy.SchemaExtensions
-	e_Steps_member                                                smithy.SchemaExtensions
-	eSubDomain                                                    smithy.SchemaExtensions
-	eSubDomain_subDomainSetting                                   smithy.SchemaExtensions
-	eSubDomain_verified                                           smithy.SchemaExtensions
-	eSubDomain_dnsRecord                                          smithy.SchemaExtensions
-	e_SubDomains                                                  smithy.SchemaExtensions
-	e_SubDomains_member                                           smithy.SchemaExtensions
-	eSubDomainSetting                                             smithy.SchemaExtensions
-	eSubDomainSetting_prefix                                      smithy.SchemaExtensions
-	eSubDomainSetting_branchName                                  smithy.SchemaExtensions
-	e_SubDomainSettings                                           smithy.SchemaExtensions
-	e_SubDomainSettings_member                                    smithy.SchemaExtensions
-	e_TagKey                                                      smithy.SchemaExtensions
-	e_TagKeyList                                                  smithy.SchemaExtensions
-	e_TagKeyList_member                                           smithy.SchemaExtensions
-	e_TagMap                                                      smithy.SchemaExtensions
-	e_TagMap_key                                                  smithy.SchemaExtensions
-	e_TagMap_value                                                smithy.SchemaExtensions
-	e_TagValue                                                    smithy.SchemaExtensions
-	e_Target                                                      smithy.SchemaExtensions
-	e_TestArtifactsUrl                                            smithy.SchemaExtensions
-	e_TestConfigUrl                                               smithy.SchemaExtensions
-	e_ThumbnailName                                               smithy.SchemaExtensions
-	e_ThumbnailUrl                                                smithy.SchemaExtensions
-	e_TotalNumberOfJobs                                           smithy.SchemaExtensions
-	e_TTL                                                         smithy.SchemaExtensions
-	eUnauthorizedException                                        smithy.SchemaExtensions
-	eUnauthorizedException_message                                smithy.SchemaExtensions
-	eUpdateStatus                                                 smithy.SchemaExtensions
-	eUpdateStatus_REQUESTING_CERTIFICATE                          smithy.SchemaExtensions
-	eUpdateStatus_PENDING_VERIFICATION                            smithy.SchemaExtensions
-	eUpdateStatus_IMPORTING_CUSTOM_CERTIFICATE                    smithy.SchemaExtensions
-	eUpdateStatus_PENDING_DEPLOYMENT                              smithy.SchemaExtensions
-	eUpdateStatus_AWAITING_APP_CNAME                              smithy.SchemaExtensions
-	eUpdateStatus_UPDATE_COMPLETE                                 smithy.SchemaExtensions
-	eUpdateStatus_UPDATE_FAILED                                   smithy.SchemaExtensions
-	e_UpdateTime                                                  smithy.SchemaExtensions
-	e_UploadUrl                                                   smithy.SchemaExtensions
-	e_Verified                                                    smithy.SchemaExtensions
-	eWafConfiguration                                             smithy.SchemaExtensions
-	eWafConfiguration_webAclArn                                   smithy.SchemaExtensions
-	eWafConfiguration_wafStatus                                   smithy.SchemaExtensions
-	eWafConfiguration_statusReason                                smithy.SchemaExtensions
-	eWafStatus                                                    smithy.SchemaExtensions
-	eWafStatus_ASSOCIATING                                        smithy.SchemaExtensions
-	eWafStatus_ASSOCIATION_FAILED                                 smithy.SchemaExtensions
-	eWafStatus_ASSOCIATION_SUCCESS                                smithy.SchemaExtensions
-	eWafStatus_DISASSOCIATING                                     smithy.SchemaExtensions
-	eWafStatus_DISASSOCIATION_FAILED                              smithy.SchemaExtensions
-	e_WebAclArn                                                   smithy.SchemaExtensions
-	eWebhook                                                      smithy.SchemaExtensions
-	eWebhook_webhookArn                                           smithy.SchemaExtensions
-	eWebhook_webhookId                                            smithy.SchemaExtensions
-	eWebhook_webhookUrl                                           smithy.SchemaExtensions
-	eWebhook_appId                                                smithy.SchemaExtensions
-	eWebhook_branchName                                           smithy.SchemaExtensions
-	eWebhook_description                                          smithy.SchemaExtensions
-	eWebhook_createTime                                           smithy.SchemaExtensions
-	eWebhook_updateTime                                           smithy.SchemaExtensions
-	e_WebhookArn                                                  smithy.SchemaExtensions
-	e_webhookCreateTime                                           smithy.SchemaExtensions
-	e_WebhookId                                                   smithy.SchemaExtensions
-	e_Webhooks                                                    smithy.SchemaExtensions
-	e_Webhooks_member                                             smithy.SchemaExtensions
-	e_WebhookUrl                                                  smithy.SchemaExtensions
-	eCreateAppRequest                                             smithy.SchemaExtensions
-	eCreateAppRequest_name                                        smithy.SchemaExtensions
-	eCreateAppRequest_description                                 smithy.SchemaExtensions
-	eCreateAppRequest_repository                                  smithy.SchemaExtensions
-	eCreateAppRequest_platform                                    smithy.SchemaExtensions
-	eCreateAppRequest_computeRoleArn                              smithy.SchemaExtensions
-	eCreateAppRequest_iamServiceRoleArn                           smithy.SchemaExtensions
-	eCreateAppRequest_oauthToken                                  smithy.SchemaExtensions
-	eCreateAppRequest_accessToken                                 smithy.SchemaExtensions
-	eCreateAppRequest_environmentVariables                        smithy.SchemaExtensions
-	eCreateAppRequest_enableBranchAutoBuild                       smithy.SchemaExtensions
-	eCreateAppRequest_enableBranchAutoDeletion                    smithy.SchemaExtensions
-	eCreateAppRequest_enableBasicAuth                             smithy.SchemaExtensions
-	eCreateAppRequest_basicAuthCredentials                        smithy.SchemaExtensions
-	eCreateAppRequest_customRules                                 smithy.SchemaExtensions
-	eCreateAppRequest_tags                                        smithy.SchemaExtensions
-	eCreateAppRequest_buildSpec                                   smithy.SchemaExtensions
-	eCreateAppRequest_customHeaders                               smithy.SchemaExtensions
-	eCreateAppRequest_enableAutoBranchCreation                    smithy.SchemaExtensions
-	eCreateAppRequest_autoBranchCreationPatterns                  smithy.SchemaExtensions
-	eCreateAppRequest_autoBranchCreationConfig                    smithy.SchemaExtensions
-	eCreateAppRequest_jobConfig                                   smithy.SchemaExtensions
-	eCreateAppRequest_cacheConfig                                 smithy.SchemaExtensions
-	eCreateAppResult                                              smithy.SchemaExtensions
-	eCreateAppResult_app                                          smithy.SchemaExtensions
-	eCreateBackendEnvironmentRequest                              smithy.SchemaExtensions
-	eCreateBackendEnvironmentRequest_appId                        smithy.SchemaExtensions
-	eCreateBackendEnvironmentRequest_environmentName              smithy.SchemaExtensions
-	eCreateBackendEnvironmentRequest_stackName                    smithy.SchemaExtensions
-	eCreateBackendEnvironmentRequest_deploymentArtifacts          smithy.SchemaExtensions
-	eCreateBackendEnvironmentResult                               smithy.SchemaExtensions
-	eCreateBackendEnvironmentResult_backendEnvironment            smithy.SchemaExtensions
-	eCreateBranchRequest                                          smithy.SchemaExtensions
-	eCreateBranchRequest_appId                                    smithy.SchemaExtensions
-	eCreateBranchRequest_branchName                               smithy.SchemaExtensions
-	eCreateBranchRequest_description                              smithy.SchemaExtensions
-	eCreateBranchRequest_stage                                    smithy.SchemaExtensions
-	eCreateBranchRequest_framework                                smithy.SchemaExtensions
-	eCreateBranchRequest_enableNotification                       smithy.SchemaExtensions
-	eCreateBranchRequest_enableAutoBuild                          smithy.SchemaExtensions
-	eCreateBranchRequest_enableSkewProtection                     smithy.SchemaExtensions
-	eCreateBranchRequest_environmentVariables                     smithy.SchemaExtensions
-	eCreateBranchRequest_basicAuthCredentials                     smithy.SchemaExtensions
-	eCreateBranchRequest_enableBasicAuth                          smithy.SchemaExtensions
-	eCreateBranchRequest_enablePerformanceMode                    smithy.SchemaExtensions
-	eCreateBranchRequest_tags                                     smithy.SchemaExtensions
-	eCreateBranchRequest_buildSpec                                smithy.SchemaExtensions
-	eCreateBranchRequest_ttl                                      smithy.SchemaExtensions
-	eCreateBranchRequest_displayName                              smithy.SchemaExtensions
-	eCreateBranchRequest_enablePullRequestPreview                 smithy.SchemaExtensions
-	eCreateBranchRequest_pullRequestEnvironmentName               smithy.SchemaExtensions
-	eCreateBranchRequest_backendEnvironmentArn                    smithy.SchemaExtensions
-	eCreateBranchRequest_backend                                  smithy.SchemaExtensions
-	eCreateBranchRequest_computeRoleArn                           smithy.SchemaExtensions
-	eCreateBranchResult                                           smithy.SchemaExtensions
-	eCreateBranchResult_branch                                    smithy.SchemaExtensions
-	eCreateDeploymentRequest                                      smithy.SchemaExtensions
-	eCreateDeploymentRequest_appId                                smithy.SchemaExtensions
-	eCreateDeploymentRequest_branchName                           smithy.SchemaExtensions
-	eCreateDeploymentRequest_fileMap                              smithy.SchemaExtensions
-	eCreateDeploymentResult                                       smithy.SchemaExtensions
-	eCreateDeploymentResult_jobId                                 smithy.SchemaExtensions
-	eCreateDeploymentResult_fileUploadUrls                        smithy.SchemaExtensions
-	eCreateDeploymentResult_zipUploadUrl                          smithy.SchemaExtensions
-	eCreateDomainAssociationRequest                               smithy.SchemaExtensions
-	eCreateDomainAssociationRequest_appId                         smithy.SchemaExtensions
-	eCreateDomainAssociationRequest_domainName                    smithy.SchemaExtensions
-	eCreateDomainAssociationRequest_enableAutoSubDomain           smithy.SchemaExtensions
-	eCreateDomainAssociationRequest_subDomainSettings             smithy.SchemaExtensions
-	eCreateDomainAssociationRequest_autoSubDomainCreationPatterns smithy.SchemaExtensions
-	eCreateDomainAssociationRequest_autoSubDomainIAMRole          smithy.SchemaExtensions
-	eCreateDomainAssociationRequest_certificateSettings           smithy.SchemaExtensions
-	eCreateDomainAssociationResult                                smithy.SchemaExtensions
-	eCreateDomainAssociationResult_domainAssociation              smithy.SchemaExtensions
-	eCreateWebhookRequest                                         smithy.SchemaExtensions
-	eCreateWebhookRequest_appId                                   smithy.SchemaExtensions
-	eCreateWebhookRequest_branchName                              smithy.SchemaExtensions
-	eCreateWebhookRequest_description                             smithy.SchemaExtensions
-	eCreateWebhookResult                                          smithy.SchemaExtensions
-	eCreateWebhookResult_webhook                                  smithy.SchemaExtensions
-	eDeleteAppRequest                                             smithy.SchemaExtensions
-	eDeleteAppRequest_appId                                       smithy.SchemaExtensions
-	eDeleteAppResult                                              smithy.SchemaExtensions
-	eDeleteAppResult_app                                          smithy.SchemaExtensions
-	eDeleteBackendEnvironmentRequest                              smithy.SchemaExtensions
-	eDeleteBackendEnvironmentRequest_appId                        smithy.SchemaExtensions
-	eDeleteBackendEnvironmentRequest_environmentName              smithy.SchemaExtensions
-	eDeleteBackendEnvironmentResult                               smithy.SchemaExtensions
-	eDeleteBackendEnvironmentResult_backendEnvironment            smithy.SchemaExtensions
-	eDeleteBranchRequest                                          smithy.SchemaExtensions
-	eDeleteBranchRequest_appId                                    smithy.SchemaExtensions
-	eDeleteBranchRequest_branchName                               smithy.SchemaExtensions
-	eDeleteBranchResult                                           smithy.SchemaExtensions
-	eDeleteBranchResult_branch                                    smithy.SchemaExtensions
-	eDeleteDomainAssociationRequest                               smithy.SchemaExtensions
-	eDeleteDomainAssociationRequest_appId                         smithy.SchemaExtensions
-	eDeleteDomainAssociationRequest_domainName                    smithy.SchemaExtensions
-	eDeleteDomainAssociationResult                                smithy.SchemaExtensions
-	eDeleteDomainAssociationResult_domainAssociation              smithy.SchemaExtensions
-	eDeleteJobRequest                                             smithy.SchemaExtensions
-	eDeleteJobRequest_appId                                       smithy.SchemaExtensions
-	eDeleteJobRequest_branchName                                  smithy.SchemaExtensions
-	eDeleteJobRequest_jobId                                       smithy.SchemaExtensions
-	eDeleteJobResult                                              smithy.SchemaExtensions
-	eDeleteJobResult_jobSummary                                   smithy.SchemaExtensions
-	eDeleteWebhookRequest                                         smithy.SchemaExtensions
-	eDeleteWebhookRequest_webhookId                               smithy.SchemaExtensions
-	eDeleteWebhookResult                                          smithy.SchemaExtensions
-	eDeleteWebhookResult_webhook                                  smithy.SchemaExtensions
-	eGenerateAccessLogsRequest                                    smithy.SchemaExtensions
-	eGenerateAccessLogsRequest_startTime                          smithy.SchemaExtensions
-	eGenerateAccessLogsRequest_endTime                            smithy.SchemaExtensions
-	eGenerateAccessLogsRequest_domainName                         smithy.SchemaExtensions
-	eGenerateAccessLogsRequest_appId                              smithy.SchemaExtensions
-	eGenerateAccessLogsResult                                     smithy.SchemaExtensions
-	eGenerateAccessLogsResult_logUrl                              smithy.SchemaExtensions
-	eGetAppRequest                                                smithy.SchemaExtensions
-	eGetAppRequest_appId                                          smithy.SchemaExtensions
-	eGetAppResult                                                 smithy.SchemaExtensions
-	eGetAppResult_app                                             smithy.SchemaExtensions
-	eGetArtifactUrlRequest                                        smithy.SchemaExtensions
-	eGetArtifactUrlRequest_artifactId                             smithy.SchemaExtensions
-	eGetArtifactUrlResult                                         smithy.SchemaExtensions
-	eGetArtifactUrlResult_artifactId                              smithy.SchemaExtensions
-	eGetArtifactUrlResult_artifactUrl                             smithy.SchemaExtensions
-	eGetBackendEnvironmentRequest                                 smithy.SchemaExtensions
-	eGetBackendEnvironmentRequest_appId                           smithy.SchemaExtensions
-	eGetBackendEnvironmentRequest_environmentName                 smithy.SchemaExtensions
-	eGetBackendEnvironmentResult                                  smithy.SchemaExtensions
-	eGetBackendEnvironmentResult_backendEnvironment               smithy.SchemaExtensions
-	eGetBranchRequest                                             smithy.SchemaExtensions
-	eGetBranchRequest_appId                                       smithy.SchemaExtensions
-	eGetBranchRequest_branchName                                  smithy.SchemaExtensions
-	eGetBranchResult                                              smithy.SchemaExtensions
-	eGetBranchResult_branch                                       smithy.SchemaExtensions
-	eGetDomainAssociationRequest                                  smithy.SchemaExtensions
-	eGetDomainAssociationRequest_appId                            smithy.SchemaExtensions
-	eGetDomainAssociationRequest_domainName                       smithy.SchemaExtensions
-	eGetDomainAssociationResult                                   smithy.SchemaExtensions
-	eGetDomainAssociationResult_domainAssociation                 smithy.SchemaExtensions
-	eGetJobRequest                                                smithy.SchemaExtensions
-	eGetJobRequest_appId                                          smithy.SchemaExtensions
-	eGetJobRequest_branchName                                     smithy.SchemaExtensions
-	eGetJobRequest_jobId                                          smithy.SchemaExtensions
-	eGetJobResult                                                 smithy.SchemaExtensions
-	eGetJobResult_job                                             smithy.SchemaExtensions
-	eGetWebhookRequest                                            smithy.SchemaExtensions
-	eGetWebhookRequest_webhookId                                  smithy.SchemaExtensions
-	eGetWebhookResult                                             smithy.SchemaExtensions
-	eGetWebhookResult_webhook                                     smithy.SchemaExtensions
-	eListAppsRequest                                              smithy.SchemaExtensions
-	eListAppsRequest_nextToken                                    smithy.SchemaExtensions
-	eListAppsRequest_maxResults                                   smithy.SchemaExtensions
-	eListAppsResult                                               smithy.SchemaExtensions
-	eListAppsResult_apps                                          smithy.SchemaExtensions
-	eListAppsResult_nextToken                                     smithy.SchemaExtensions
-	eListArtifactsRequest                                         smithy.SchemaExtensions
-	eListArtifactsRequest_appId                                   smithy.SchemaExtensions
-	eListArtifactsRequest_branchName                              smithy.SchemaExtensions
-	eListArtifactsRequest_jobId                                   smithy.SchemaExtensions
-	eListArtifactsRequest_nextToken                               smithy.SchemaExtensions
-	eListArtifactsRequest_maxResults                              smithy.SchemaExtensions
-	eListArtifactsResult                                          smithy.SchemaExtensions
-	eListArtifactsResult_artifacts                                smithy.SchemaExtensions
-	eListArtifactsResult_nextToken                                smithy.SchemaExtensions
-	eListBackendEnvironmentsRequest                               smithy.SchemaExtensions
-	eListBackendEnvironmentsRequest_appId                         smithy.SchemaExtensions
-	eListBackendEnvironmentsRequest_environmentName               smithy.SchemaExtensions
-	eListBackendEnvironmentsRequest_nextToken                     smithy.SchemaExtensions
-	eListBackendEnvironmentsRequest_maxResults                    smithy.SchemaExtensions
-	eListBackendEnvironmentsResult                                smithy.SchemaExtensions
-	eListBackendEnvironmentsResult_backendEnvironments            smithy.SchemaExtensions
-	eListBackendEnvironmentsResult_nextToken                      smithy.SchemaExtensions
-	eListBranchesRequest                                          smithy.SchemaExtensions
-	eListBranchesRequest_appId                                    smithy.SchemaExtensions
-	eListBranchesRequest_nextToken                                smithy.SchemaExtensions
-	eListBranchesRequest_maxResults                               smithy.SchemaExtensions
-	eListBranchesResult                                           smithy.SchemaExtensions
-	eListBranchesResult_branches                                  smithy.SchemaExtensions
-	eListBranchesResult_nextToken                                 smithy.SchemaExtensions
-	eListDomainAssociationsRequest                                smithy.SchemaExtensions
-	eListDomainAssociationsRequest_appId                          smithy.SchemaExtensions
-	eListDomainAssociationsRequest_nextToken                      smithy.SchemaExtensions
-	eListDomainAssociationsRequest_maxResults                     smithy.SchemaExtensions
-	eListDomainAssociationsResult                                 smithy.SchemaExtensions
-	eListDomainAssociationsResult_domainAssociations              smithy.SchemaExtensions
-	eListDomainAssociationsResult_nextToken                       smithy.SchemaExtensions
-	eListJobsRequest                                              smithy.SchemaExtensions
-	eListJobsRequest_appId                                        smithy.SchemaExtensions
-	eListJobsRequest_branchName                                   smithy.SchemaExtensions
-	eListJobsRequest_nextToken                                    smithy.SchemaExtensions
-	eListJobsRequest_maxResults                                   smithy.SchemaExtensions
-	eListJobsResult                                               smithy.SchemaExtensions
-	eListJobsResult_jobSummaries                                  smithy.SchemaExtensions
-	eListJobsResult_nextToken                                     smithy.SchemaExtensions
-	eListTagsForResourceRequest                                   smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                       smithy.SchemaExtensions
-	eListTagsForResourceResponse                                  smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                             smithy.SchemaExtensions
-	eListWebhooksRequest                                          smithy.SchemaExtensions
-	eListWebhooksRequest_appId                                    smithy.SchemaExtensions
-	eListWebhooksRequest_nextToken                                smithy.SchemaExtensions
-	eListWebhooksRequest_maxResults                               smithy.SchemaExtensions
-	eListWebhooksResult                                           smithy.SchemaExtensions
-	eListWebhooksResult_webhooks                                  smithy.SchemaExtensions
-	eListWebhooksResult_nextToken                                 smithy.SchemaExtensions
-	eStartDeploymentRequest                                       smithy.SchemaExtensions
-	eStartDeploymentRequest_appId                                 smithy.SchemaExtensions
-	eStartDeploymentRequest_branchName                            smithy.SchemaExtensions
-	eStartDeploymentRequest_jobId                                 smithy.SchemaExtensions
-	eStartDeploymentRequest_sourceUrl                             smithy.SchemaExtensions
-	eStartDeploymentRequest_sourceUrlType                         smithy.SchemaExtensions
-	eStartDeploymentResult                                        smithy.SchemaExtensions
-	eStartDeploymentResult_jobSummary                             smithy.SchemaExtensions
-	eStartJobRequest                                              smithy.SchemaExtensions
-	eStartJobRequest_appId                                        smithy.SchemaExtensions
-	eStartJobRequest_branchName                                   smithy.SchemaExtensions
-	eStartJobRequest_jobId                                        smithy.SchemaExtensions
-	eStartJobRequest_jobType                                      smithy.SchemaExtensions
-	eStartJobRequest_jobReason                                    smithy.SchemaExtensions
-	eStartJobRequest_commitId                                     smithy.SchemaExtensions
-	eStartJobRequest_commitMessage                                smithy.SchemaExtensions
-	eStartJobRequest_commitTime                                   smithy.SchemaExtensions
-	eStartJobResult                                               smithy.SchemaExtensions
-	eStartJobResult_jobSummary                                    smithy.SchemaExtensions
-	eStopJobRequest                                               smithy.SchemaExtensions
-	eStopJobRequest_appId                                         smithy.SchemaExtensions
-	eStopJobRequest_branchName                                    smithy.SchemaExtensions
-	eStopJobRequest_jobId                                         smithy.SchemaExtensions
-	eStopJobResult                                                smithy.SchemaExtensions
-	eStopJobResult_jobSummary                                     smithy.SchemaExtensions
-	eTagResourceRequest                                           smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                               smithy.SchemaExtensions
-	eTagResourceRequest_tags                                      smithy.SchemaExtensions
-	eTagResourceResponse                                          smithy.SchemaExtensions
-	eUntagResourceRequest                                         smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                             smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                 smithy.SchemaExtensions
-	eUntagResourceResponse                                        smithy.SchemaExtensions
-	eUpdateAppRequest                                             smithy.SchemaExtensions
-	eUpdateAppRequest_appId                                       smithy.SchemaExtensions
-	eUpdateAppRequest_name                                        smithy.SchemaExtensions
-	eUpdateAppRequest_description                                 smithy.SchemaExtensions
-	eUpdateAppRequest_platform                                    smithy.SchemaExtensions
-	eUpdateAppRequest_computeRoleArn                              smithy.SchemaExtensions
-	eUpdateAppRequest_iamServiceRoleArn                           smithy.SchemaExtensions
-	eUpdateAppRequest_environmentVariables                        smithy.SchemaExtensions
-	eUpdateAppRequest_enableBranchAutoBuild                       smithy.SchemaExtensions
-	eUpdateAppRequest_enableBranchAutoDeletion                    smithy.SchemaExtensions
-	eUpdateAppRequest_enableBasicAuth                             smithy.SchemaExtensions
-	eUpdateAppRequest_basicAuthCredentials                        smithy.SchemaExtensions
-	eUpdateAppRequest_customRules                                 smithy.SchemaExtensions
-	eUpdateAppRequest_buildSpec                                   smithy.SchemaExtensions
-	eUpdateAppRequest_customHeaders                               smithy.SchemaExtensions
-	eUpdateAppRequest_enableAutoBranchCreation                    smithy.SchemaExtensions
-	eUpdateAppRequest_autoBranchCreationPatterns                  smithy.SchemaExtensions
-	eUpdateAppRequest_autoBranchCreationConfig                    smithy.SchemaExtensions
-	eUpdateAppRequest_repository                                  smithy.SchemaExtensions
-	eUpdateAppRequest_oauthToken                                  smithy.SchemaExtensions
-	eUpdateAppRequest_accessToken                                 smithy.SchemaExtensions
-	eUpdateAppRequest_jobConfig                                   smithy.SchemaExtensions
-	eUpdateAppRequest_cacheConfig                                 smithy.SchemaExtensions
-	eUpdateAppResult                                              smithy.SchemaExtensions
-	eUpdateAppResult_app                                          smithy.SchemaExtensions
-	eUpdateBranchRequest                                          smithy.SchemaExtensions
-	eUpdateBranchRequest_appId                                    smithy.SchemaExtensions
-	eUpdateBranchRequest_branchName                               smithy.SchemaExtensions
-	eUpdateBranchRequest_description                              smithy.SchemaExtensions
-	eUpdateBranchRequest_framework                                smithy.SchemaExtensions
-	eUpdateBranchRequest_stage                                    smithy.SchemaExtensions
-	eUpdateBranchRequest_enableNotification                       smithy.SchemaExtensions
-	eUpdateBranchRequest_enableAutoBuild                          smithy.SchemaExtensions
-	eUpdateBranchRequest_enableSkewProtection                     smithy.SchemaExtensions
-	eUpdateBranchRequest_environmentVariables                     smithy.SchemaExtensions
-	eUpdateBranchRequest_basicAuthCredentials                     smithy.SchemaExtensions
-	eUpdateBranchRequest_enableBasicAuth                          smithy.SchemaExtensions
-	eUpdateBranchRequest_enablePerformanceMode                    smithy.SchemaExtensions
-	eUpdateBranchRequest_buildSpec                                smithy.SchemaExtensions
-	eUpdateBranchRequest_ttl                                      smithy.SchemaExtensions
-	eUpdateBranchRequest_displayName                              smithy.SchemaExtensions
-	eUpdateBranchRequest_enablePullRequestPreview                 smithy.SchemaExtensions
-	eUpdateBranchRequest_pullRequestEnvironmentName               smithy.SchemaExtensions
-	eUpdateBranchRequest_backendEnvironmentArn                    smithy.SchemaExtensions
-	eUpdateBranchRequest_backend                                  smithy.SchemaExtensions
-	eUpdateBranchRequest_computeRoleArn                           smithy.SchemaExtensions
-	eUpdateBranchResult                                           smithy.SchemaExtensions
-	eUpdateBranchResult_branch                                    smithy.SchemaExtensions
-	eUpdateDomainAssociationRequest                               smithy.SchemaExtensions
-	eUpdateDomainAssociationRequest_appId                         smithy.SchemaExtensions
-	eUpdateDomainAssociationRequest_domainName                    smithy.SchemaExtensions
-	eUpdateDomainAssociationRequest_enableAutoSubDomain           smithy.SchemaExtensions
-	eUpdateDomainAssociationRequest_subDomainSettings             smithy.SchemaExtensions
-	eUpdateDomainAssociationRequest_autoSubDomainCreationPatterns smithy.SchemaExtensions
-	eUpdateDomainAssociationRequest_autoSubDomainIAMRole          smithy.SchemaExtensions
-	eUpdateDomainAssociationRequest_certificateSettings           smithy.SchemaExtensions
-	eUpdateDomainAssociationResult                                smithy.SchemaExtensions
-	eUpdateDomainAssociationResult_domainAssociation              smithy.SchemaExtensions
-	eUpdateWebhookRequest                                         smithy.SchemaExtensions
-	eUpdateWebhookRequest_webhookId                               smithy.SchemaExtensions
-	eUpdateWebhookRequest_branchName                              smithy.SchemaExtensions
-	eUpdateWebhookRequest_description                             smithy.SchemaExtensions
-	eUpdateWebhookResult                                          smithy.SchemaExtensions
-	eUpdateWebhookResult_webhook                                  smithy.SchemaExtensions
+const ns = "com.amazonaws.amplify"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateApp                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateApp"}
-	iCreateBackendEnvironment          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateBackendEnvironment"}
-	iCreateBranch                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateBranch"}
-	iCreateDeployment                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateDeployment"}
-	iCreateDomainAssociation           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateDomainAssociation"}
-	iCreateWebhook                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateWebhook"}
-	iDeleteApp                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteApp"}
-	iDeleteBackendEnvironment          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteBackendEnvironment"}
-	iDeleteBranch                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteBranch"}
-	iDeleteDomainAssociation           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteDomainAssociation"}
-	iDeleteJob                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteJob"}
-	iDeleteWebhook                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteWebhook"}
-	iGenerateAccessLogs                = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GenerateAccessLogs"}
-	iGetApp                            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetApp"}
-	iGetArtifactUrl                    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetArtifactUrl"}
-	iGetBackendEnvironment             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetBackendEnvironment"}
-	iGetBranch                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetBranch"}
-	iGetDomainAssociation              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetDomainAssociation"}
-	iGetJob                            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetJob"}
-	iGetWebhook                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetWebhook"}
-	iListApps                          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListApps"}
-	iListArtifacts                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListArtifacts"}
-	iListBackendEnvironments           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListBackendEnvironments"}
-	iListBranches                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListBranches"}
-	iListDomainAssociations            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListDomainAssociations"}
-	iListJobs                          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListJobs"}
-	iListTagsForResource               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListTagsForResource"}
-	iListWebhooks                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListWebhooks"}
-	iStartDeployment                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StartDeployment"}
-	iStartJob                          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StartJob"}
-	iStopJob                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StopJob"}
-	iTagResource                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "TagResource"}
-	iUntagResource                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UntagResource"}
-	iUpdateApp                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateApp"}
-	iUpdateBranch                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateBranch"}
-	iUpdateDomainAssociation           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateDomainAssociation"}
-	iUpdateWebhook                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateWebhook"}
-	i_Amplify                          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Amplify"}
-	i_AccessToken                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "AccessToken"}
-	i_ActiveJobId                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ActiveJobId"}
-	iApp                               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "App"}
-	i_AppArn                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "AppArn"}
-	i_AppId                            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "AppId"}
-	i_Apps                             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Apps"}
-	iArtifact                          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Artifact"}
-	i_ArtifactFileName                 = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ArtifactFileName"}
-	i_ArtifactId                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ArtifactId"}
-	i_Artifacts                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Artifacts"}
-	i_ArtifactsUrl                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ArtifactsUrl"}
-	i_ArtifactUrl                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ArtifactUrl"}
-	i_AssociatedResource               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "AssociatedResource"}
-	i_AssociatedResources              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "AssociatedResources"}
-	iAutoBranchCreationConfig          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "AutoBranchCreationConfig"}
-	i_AutoBranchCreationPattern        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "AutoBranchCreationPattern"}
-	i_AutoBranchCreationPatterns       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "AutoBranchCreationPatterns"}
-	i_AutoSubDomainCreationPattern     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "AutoSubDomainCreationPattern"}
-	i_AutoSubDomainCreationPatterns    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "AutoSubDomainCreationPatterns"}
-	i_AutoSubDomainIAMRole             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "AutoSubDomainIAMRole"}
-	iBackend                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Backend"}
-	iBackendEnvironment                = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "BackendEnvironment"}
-	i_BackendEnvironmentArn            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "BackendEnvironmentArn"}
-	i_BackendEnvironments              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "BackendEnvironments"}
-	iBadRequestException               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "BadRequestException"}
-	i_BasicAuthCredentials             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "BasicAuthCredentials"}
-	iBranch                            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Branch"}
-	i_BranchArn                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "BranchArn"}
-	i_Branches                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Branches"}
-	i_BranchName                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "BranchName"}
-	iBuildComputeType                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "BuildComputeType"}
-	i_BuildSpec                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "BuildSpec"}
-	iCacheConfig                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CacheConfig"}
-	iCacheConfigType                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CacheConfigType"}
-	iCertificate                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Certificate"}
-	i_CertificateArn                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CertificateArn"}
-	iCertificateSettings               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CertificateSettings"}
-	iCertificateType                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CertificateType"}
-	i_CertificateVerificationDNSRecord = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CertificateVerificationDNSRecord"}
-	i_Code                             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Code"}
-	i_CommitId                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CommitId"}
-	i_CommitMessage                    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CommitMessage"}
-	i_CommitTime                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CommitTime"}
-	i_ComputeRoleArn                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ComputeRoleArn"}
-	i_Condition                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Condition"}
-	i_Context                          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Context"}
-	i_CreateTime                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateTime"}
-	i_CustomDomain                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CustomDomain"}
-	i_CustomDomains                    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CustomDomains"}
-	i_CustomHeaders                    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CustomHeaders"}
-	iCustomRule                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CustomRule"}
-	i_CustomRules                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CustomRules"}
-	i_DefaultDomain                    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DefaultDomain"}
-	iDependentServiceFailureException  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DependentServiceFailureException"}
-	i_DeploymentArtifacts              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeploymentArtifacts"}
-	i_Description                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Description"}
-	i_DisplayName                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DisplayName"}
-	i_DNSRecord                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DNSRecord"}
-	iDomainAssociation                 = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DomainAssociation"}
-	i_DomainAssociationArn             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DomainAssociationArn"}
-	i_DomainAssociations               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DomainAssociations"}
-	i_DomainName                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DomainName"}
-	i_DomainPrefix                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DomainPrefix"}
-	iDomainStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DomainStatus"}
-	i_EnableAutoBranchCreation         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnableAutoBranchCreation"}
-	i_EnableAutoBuild                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnableAutoBuild"}
-	i_EnableAutoSubDomain              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnableAutoSubDomain"}
-	i_EnableBasicAuth                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnableBasicAuth"}
-	i_EnableBranchAutoBuild            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnableBranchAutoBuild"}
-	i_EnableBranchAutoDeletion         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnableBranchAutoDeletion"}
-	i_EnableNotification               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnableNotification"}
-	i_EnablePerformanceMode            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnablePerformanceMode"}
-	i_EnablePullRequestPreview         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnablePullRequestPreview"}
-	i_EnableSkewProtection             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnableSkewProtection"}
-	i_EndTime                          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EndTime"}
-	i_EnvironmentName                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnvironmentName"}
-	i_EnvironmentVariables             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnvironmentVariables"}
-	i_EnvKey                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnvKey"}
-	i_EnvValue                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "EnvValue"}
-	i_ErrorMessage                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ErrorMessage"}
-	i_FileMap                          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "FileMap"}
-	i_FileName                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "FileName"}
-	i_FileUploadUrls                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "FileUploadUrls"}
-	i_Framework                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Framework"}
-	iInternalFailureException          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "InternalFailureException"}
-	iJob                               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Job"}
-	i_JobArn                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "JobArn"}
-	iJobConfig                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "JobConfig"}
-	i_JobId                            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "JobId"}
-	i_JobReason                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "JobReason"}
-	iJobStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "JobStatus"}
-	i_JobSummaries                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "JobSummaries"}
-	iJobSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "JobSummary"}
-	iJobType                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "JobType"}
-	i_LastDeployTime                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "LastDeployTime"}
-	iLimitExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "LimitExceededException"}
-	i_LogUrl                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "LogUrl"}
-	i_MaxResults                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "MaxResults"}
-	i_MaxResultsForListApps            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "MaxResultsForListApps"}
-	i_MD5Hash                          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "MD5Hash"}
-	i_Name                             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Name"}
-	i_NextToken                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "NextToken"}
-	iNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "NotFoundException"}
-	i_OauthToken                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "OauthToken"}
-	iPlatform                          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Platform"}
-	iProductionBranch                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ProductionBranch"}
-	i_PullRequestEnvironmentName       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "PullRequestEnvironmentName"}
-	i_Repository                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Repository"}
-	iRepositoryCloneMethod             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "RepositoryCloneMethod"}
-	i_ResourceArn                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ResourceArn"}
-	iResourceNotFoundException         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ResourceNotFoundException"}
-	i_Screenshots                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Screenshots"}
-	i_ServiceRoleArn                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ServiceRoleArn"}
-	i_Source                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Source"}
-	i_SourceUrl                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "SourceUrl"}
-	iSourceUrlType                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "SourceUrlType"}
-	i_StackArn                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StackArn"}
-	i_StackName                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StackName"}
-	iStage                             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Stage"}
-	i_StartTime                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StartTime"}
-	i_Status                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Status"}
-	i_StatusReason                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StatusReason"}
-	iStep                              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Step"}
-	i_StepName                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StepName"}
-	i_Steps                            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Steps"}
-	iSubDomain                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "SubDomain"}
-	i_SubDomains                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "SubDomains"}
-	iSubDomainSetting                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "SubDomainSetting"}
-	i_SubDomainSettings                = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "SubDomainSettings"}
-	i_TagKey                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "TagKey"}
-	i_TagKeyList                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "TagKeyList"}
-	i_TagMap                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "TagMap"}
-	i_TagValue                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "TagValue"}
-	i_Target                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Target"}
-	i_TestArtifactsUrl                 = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "TestArtifactsUrl"}
-	i_TestConfigUrl                    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "TestConfigUrl"}
-	i_ThumbnailName                    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ThumbnailName"}
-	i_ThumbnailUrl                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ThumbnailUrl"}
-	i_TotalNumberOfJobs                = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "TotalNumberOfJobs"}
-	i_TTL                              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "TTL"}
-	iUnauthorizedException             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UnauthorizedException"}
-	iUpdateStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateStatus"}
-	i_UpdateTime                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateTime"}
-	i_UploadUrl                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UploadUrl"}
-	i_Verified                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Verified"}
-	iWafConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "WafConfiguration"}
-	iWafStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "WafStatus"}
-	i_WebAclArn                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "WebAclArn"}
-	iWebhook                           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Webhook"}
-	i_WebhookArn                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "WebhookArn"}
-	i_webhookCreateTime                = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "webhookCreateTime"}
-	i_WebhookId                        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "WebhookId"}
-	i_Webhooks                         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "Webhooks"}
-	i_WebhookUrl                       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "WebhookUrl"}
-	iCreateAppRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateAppRequest"}
-	iCreateAppResult                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateAppResult"}
-	iCreateBackendEnvironmentRequest   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateBackendEnvironmentRequest"}
-	iCreateBackendEnvironmentResult    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateBackendEnvironmentResult"}
-	iCreateBranchRequest               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateBranchRequest"}
-	iCreateBranchResult                = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateBranchResult"}
-	iCreateDeploymentRequest           = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateDeploymentRequest"}
-	iCreateDeploymentResult            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateDeploymentResult"}
-	iCreateDomainAssociationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateDomainAssociationRequest"}
-	iCreateDomainAssociationResult     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateDomainAssociationResult"}
-	iCreateWebhookRequest              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateWebhookRequest"}
-	iCreateWebhookResult               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "CreateWebhookResult"}
-	iDeleteAppRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteAppRequest"}
-	iDeleteAppResult                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteAppResult"}
-	iDeleteBackendEnvironmentRequest   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteBackendEnvironmentRequest"}
-	iDeleteBackendEnvironmentResult    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteBackendEnvironmentResult"}
-	iDeleteBranchRequest               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteBranchRequest"}
-	iDeleteBranchResult                = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteBranchResult"}
-	iDeleteDomainAssociationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteDomainAssociationRequest"}
-	iDeleteDomainAssociationResult     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteDomainAssociationResult"}
-	iDeleteJobRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteJobRequest"}
-	iDeleteJobResult                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteJobResult"}
-	iDeleteWebhookRequest              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteWebhookRequest"}
-	iDeleteWebhookResult               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "DeleteWebhookResult"}
-	iGenerateAccessLogsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GenerateAccessLogsRequest"}
-	iGenerateAccessLogsResult          = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GenerateAccessLogsResult"}
-	iGetAppRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetAppRequest"}
-	iGetAppResult                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetAppResult"}
-	iGetArtifactUrlRequest             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetArtifactUrlRequest"}
-	iGetArtifactUrlResult              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetArtifactUrlResult"}
-	iGetBackendEnvironmentRequest      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetBackendEnvironmentRequest"}
-	iGetBackendEnvironmentResult       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetBackendEnvironmentResult"}
-	iGetBranchRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetBranchRequest"}
-	iGetBranchResult                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetBranchResult"}
-	iGetDomainAssociationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetDomainAssociationRequest"}
-	iGetDomainAssociationResult        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetDomainAssociationResult"}
-	iGetJobRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetJobRequest"}
-	iGetJobResult                      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetJobResult"}
-	iGetWebhookRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetWebhookRequest"}
-	iGetWebhookResult                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "GetWebhookResult"}
-	iListAppsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListAppsRequest"}
-	iListAppsResult                    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListAppsResult"}
-	iListArtifactsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListArtifactsRequest"}
-	iListArtifactsResult               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListArtifactsResult"}
-	iListBackendEnvironmentsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListBackendEnvironmentsRequest"}
-	iListBackendEnvironmentsResult     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListBackendEnvironmentsResult"}
-	iListBranchesRequest               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListBranchesRequest"}
-	iListBranchesResult                = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListBranchesResult"}
-	iListDomainAssociationsRequest     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListDomainAssociationsRequest"}
-	iListDomainAssociationsResult      = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListDomainAssociationsResult"}
-	iListJobsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListJobsRequest"}
-	iListJobsResult                    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListJobsResult"}
-	iListTagsForResourceRequest        = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse       = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListTagsForResourceResponse"}
-	iListWebhooksRequest               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListWebhooksRequest"}
-	iListWebhooksResult                = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "ListWebhooksResult"}
-	iStartDeploymentRequest            = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StartDeploymentRequest"}
-	iStartDeploymentResult             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StartDeploymentResult"}
-	iStartJobRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StartJobRequest"}
-	iStartJobResult                    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StartJobResult"}
-	iStopJobRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StopJobRequest"}
-	iStopJobResult                     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "StopJobResult"}
-	iTagResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "TagResourceRequest"}
-	iTagResourceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "TagResourceResponse"}
-	iUntagResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UntagResourceRequest"}
-	iUntagResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UntagResourceResponse"}
-	iUpdateAppRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateAppRequest"}
-	iUpdateAppResult                   = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateAppResult"}
-	iUpdateBranchRequest               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateBranchRequest"}
-	iUpdateBranchResult                = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateBranchResult"}
-	iUpdateDomainAssociationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateDomainAssociationRequest"}
-	iUpdateDomainAssociationResult     = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateDomainAssociationResult"}
-	iUpdateWebhookRequest              = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateWebhookRequest"}
-	iUpdateWebhookResult               = smithy.ShapeName{Namespace: "com.amazonaws.amplify", Name: "UpdateWebhookResult"}
-	pUnit                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/apps",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eVXRk,
+	e4nay,
+	e2U6v,
+	eDay4,
+	eTmLU,
+	etKkP,
+	edy5w,
+	eBiPj,
+	eTxQs,
+	eNymi,
+	eOWAU,
+	eVzUv,
+	ejasj,
+	eIN7E,
+	eJNND,
+	eC11K,
+	eoa9b,
+	eMKcD,
+	ep1Pl,
+	eDiQw,
+	eoCHN,
+	eyEWf,
+	ebKS7,
+	ef5dt,
+	eeqeR,
+	eveWg,
+	eM9Sf,
+	e4v8q,
+	ekH4s,
+	e4V6r,
+	eHz41,
+	eTF9d,
+	edZFM,
+	eeHux,
+	e9CoO,
+	eLgUx,
+	e5DCM,
+	eb64q,
+	eRyem,
+	eZ1Ju,
+	eFB7e, eQAJ9, eguNL, eed75, eyrwB, et2Uv, eqR63, eF1q6, e2gSZ, ezwQb, egrAC, emh4G, eXCpz, evevH, eSKo5, emoqN, ed6o1, e5a5W, eBtsM, eOzjC, e6P3l, egtx9, ej5yQ, eKJcd, efPpj, eOikQ, eMWZw, eDVao, ecJri, ek7ul,
+	evBkB,
+	eXcEn,
+	eizmw, eB7QP,
+	e9BY0, ekcMY, e70rC,
+	e9BCb,
+	e7KvU,
+	edeAe, eMYZa,
+	e8drt,
+	eiAdJ,
+	epUCl,
+	ep4PP, egtWZ,
+	eJ6Xv, eMgb3, eHgm3, exhxh, eJ27p, eaGSj, eJsKP, eQeXM, eQp66, e9bTj, ey2n7,
+	eLIfb,
+	eXQ0f, enOqc,
+	e7aRT,
+	exx8I, es7RE,
+	eoSib,
+	eODq0, eqYeO,
+	e1pFP, eBRfs, ePhEh, esJak, edDnE, ewBGW, eeHDa,
+	evycO,
+	eTOQf, eEp6c,
+	efMKj, e1v8B,
+	en5eT,
+	eyx8V, eQ1rh, eiNSQ, ewNTV, eAvSk, e0ClJ, etuHL, ehg51, eZ4vN, eQYsC, exWgm, e9afq, eYddY, eHd22, eisoX, eKqgC, e1MQ6, eXOKj, eJ6v9, eerZZ, eIipU, ec7uD, eSEE3, etWCm, e2iMA, exTnQ, eUBgT, ecb4l, eCuIq, eFULL, euUOy,
+	eZSTX,
+	eXHQm, e5faN,
+	eaOVx,
+	e94aa, exgqc, eb8aT, ethhz,
+	eN4qn,
+	eXTfL, etl1y,
+	elioD, eqVjb, ee5pr,
+	e0cLm, emlQO, eJfLB, e8xQY,
+	eWrKr,
+	e599v, en4Re, eeF2Y,
+	eApBQ, eV53l, e4p6v,
+	eC1Jq,
+	e77U8,
+	eVqY6,
+	e7Z22,
+	er5tw,
+	ewsnR,
+	emZgI,
+	eAs7N,
+	e7n06,
+	e8Pdz,
+	eozWN, etOIt,
+	eCvCC,
+	exek3, eWt9A, eYV4l, eHbDw, ecaCY,
+	eoT1E, ejb6X,
+	encnD,
+	ewchm, enL3x,
+	eVO7O,
+	eaKgY,
+	eKtJd,
+	ebFAy,
+	eKsVC, erfIc, ep0yK, erY0c, eTFcb, emMOx, e61Bt, eF5Ei, eGOkx, eZ6m8, ehYdF, eFX1o,
+	eDqNe,
+	el90h, ePUwO,
+	evlIr,
+	eZpAl,
+	e1DPe, emmoZ, evKVv, ejeqL, e0YKV, eeeaJ, eLjvv, eOJBX, eWaYj, eQrKj, evlDT,
+	eMVOy,
+	eX1Fj,
+	e2r23,
+	elLgu,
+	eoOHc,
+	eiq1I,
+	eMSDy,
+	eMAhb,
+	eiWEl,
+	eu8Uh,
+	eq966,
+	eGJ2L,
+	efwZK, elIut, eXpMg,
+	ejOwJ,
+	eNkV1,
+	euPT3,
+	e0WeK, eOnIQ, e6653,
+	eSqm9,
+	eg7xZ, ejpTz, evrT5,
+	eGYwF,
+	eOYX5, eL8CD,
+	eLr36, epfB6, e7I7A,
+	eEBX0,
+	ekj3Q, e74NS,
+	e00Ac,
+	enMos,
+	euDlJ, e4e08, eiukB, eEbxb, eByrN, eVHJ7, eD993, e5a3C, e5tf7,
+	e9LIc, eXp1I,
+	ed2x4, e8kSG, e6Ev1, eJffX, epsML, eeuC9, eJ1mx, e6ZDF, exIlx, eOPaL, eC1wV, eP4yD,
+	e1YPv, eBnhn, e9dfg, eRhdh, eNPOE,
+	eqxnS,
+	eeC8n, ejZ9s,
+	eF14W,
+	eXYwW,
+	eiRKI,
+	erCdy,
+	eLDAO,
+	eEW8R,
+	eoXX2, eQXVR,
+	e6Agm,
+	ewEgH, ecmRC, e0uiC, eEWpd,
+	e0inK, efPcg, eadh6, eGuEe, eyS2k,
+	eTIwJ,
+	enXKd,
+	eACyk, e75O9, ejhlf, eb9fq,
+	eL3Ec,
+	evunP, eupZF, ezfzD,
+	eFgDt, eMHSC, epEMt,
+	eydOL,
+	eaOad,
+	eHIGP,
+	es5ZH, ewTj4, eihbV,
+	eB66f,
+	erQMd,
+	ewlS6, eY8pL, exRXA, e2bfr, eP2f1, ewZ3D,
+	eGYCb,
+	eMUhg,
+	eFQg1,
+	eqqgm, evT0L, eLeVv, e6mr8, eqOM1, eUKRG, eXYct, e1oqy, eCZQp, eip2o, eaLAZ, e67QY,
+	e2D9i,
+	eyszd, eF80P,
+	e2Ze4, eYVNe, e2qno, ePXjm,
+	e3kk4, eOTl1,
+	e9ILd, e6luo, ejFhE,
+	eqsKK, efLFd,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eh94q,
+	enBGp,
+	e0p1B,
+	e9jyJ,
+	ep9RO,
+	e5OhN,
+	eO9D8,
+	eZNCy, e0Bcp,
+	eESWe, esB5A, e9N5Z, etOmq, esJKL, e6JWH, eA4WK, e88E7,
+	ekr58,
+	e5oAs,
+	eqP4Y,
+	eYA3i, e3pbu, emNMg, ebhCN,
+	e7FAs, e4nnb, ePrfP, eRsV1, elaDo, ezfXt,
+	eWa2V,
+	ejmoK, eOwHC, efbmt, euF3C, exwOK, ebL5R, eYSrK, eDIgV, eInrT,
+	eYGLH,
+	eWfls,
+	ekIuY,
+	e7n42, eoy7t,
+	eIHps,
+	e4FQL, ea5A5, ebdd7, e1orZ, eTDY2, e1e9o, eBgir, eZdt3, eBq1w, e4yBi, e1nC9, eZbRK, etYL9, eLXL1, e0jMb, eNqHH, e3Jw5, e7Jub, ecUxT, eQMiK, eeTlv, eteFj, eK6zi,
+	er58D, eoalV,
+	e7TQD, eXXpv, eSYv3, enkaW, eCPv9,
+	eYvp7, eV3EF,
+	eUKfr, euEJ5, ed9uU, eh3mp, e9cAW, e6T8u, e6BjA, eVgh6, ePg9r, erS88, e1jBQ, eN4Z2, eUrVI, eDX0H, e9zeh, e5OEN, eHIyj, ef6fr, elzkC, eBYPh, ecgK8, etj8o,
+	eZby0, eIonq,
+	eyzqx, ewx0S, eBrsm, eqGUe,
+	e2esN, ehDpt, eJ6N1, eUkAr,
+	eGxWz, ezCov, eQ6Lp, eNuIy, ehfcN, eXH69, e0J9D, ebmEM,
+	eBPOE, erI8z,
+	eO16w, eryBC, ekEao, eAtgx,
+	ePJxZ, e2l0h,
+	e0XPw, eSnb4,
+	e73zx, esgYM,
+	etP1g, e8y5c, emx3U,
+	easPJ, eBRbW,
+	efRW8, ewkeR, e3YSd,
+	epoA2, eTiLp,
+	eMJDx, eKDwW, ePZqw,
+	ek9Xn, ef688,
+	eC6SA, eaUv7, eXsnG, en6Dt,
+	eIW3r, eDkBA,
+	e4YDn, e63ID,
+	eXwT6, eBFBr,
+	eozRk, eR1yt, efjMJ, esWFY, eu96D,
+	e8sNd, eeM9B,
+	eLbca, eqD7B,
+	emaRz, eJUCG,
+	eaxiU, eJAGC,
+	eBqkj, e9db3, e0rf9,
+	e0B2X, eRU1R, eqICq,
+	e0XWZ, ev4bO,
+	ecKeK, egtvx, ef06O,
+	eEPJQ, e4aZe,
+	eN7gi, eBY4K, enOXj,
+	epnVQ, ebKj2,
+	eHXw2, e5Prh, eDNdc, eE7uo,
+	eAYH0, eNHdc,
+	exyCO, e0OTk,
+	egTIs, exCSR,
+	e9ldX, eHc8N, eeThd,
+	eIdQA, eF1o4, epDKO,
+	eZD4o, ePf0i, eIes1, eAMx5, evJXk, eQDIO,
+	eybqO, eg0sX, edTbX,
+	enFuD, egyNv, ebW8z, eEeu4, eSah1,
+	ebinr, eMAXB, e7zzJ,
+	eLrLo, eTbqD, e5Gxb, ewUWN,
+	elVth, eKSq1, ecK0U,
+	e2eMJ, eUsmw, eGyxr, eNb8O,
+	eMksv, eUJGK, emnR1,
+	e0pNG, ehFZg, e3B4w, eQlPM, eAMEt,
+	eNsVP, eUMtQ, eUJFk,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	e71l1, envbL, eFxwo, elPt9,
+	ecRek, e2huw, euXtX,
+	ezzOK, eOrDY, e3VvE, eM6uy, ey69O, eZNTU,
+	eZfmJ, eZtF2,
+	eSFWx, erDAA, evryy, eqsjT, eXYQe, eXCcr, eNyOS, e1Rrd, e95xu,
+	erBR6, eAPQl,
+	ek7yW, eVXJH, e2uhj, eE0ex,
+	esI4L, em3qL,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	e2dtg, e3GtT, eA96y, epcRG, egNMR, eA1DY, emnIF, eqls2, eJTFl, eAV3h, eON0W, e3Q8R, esM5c, emffJ, eX8MO, eAR1k, eU6XV, eeY99, eTj1y, eneLP, exDxj, e1klq, e4uMG,
+	evMKL, eEEVB,
+	eXzlT, eS96r, eBxgM, eUYYR, eBDVZ, eKzyQ, eDgLs, eIGOe, eS3TF, eU4SK, eqDY1, ekZn0, evZhR, eJl0b, eIqZF, eyZau, eEMvc, eYncK, esrmb, eRQC5, e1EHE,
+	e0SbV, eTg9W,
+	e32Q2, eQ9ta, eTTqF, eBldM, eYzJr, ethEz, e2FS9, ewgJl,
+	egSLW, evGhq,
+	ew8O9, eCSaj, ekm1r, eyU6V,
+	e03QP, ey8Za smithy.SchemaExtensions
+
+var iVXRk = n("CreateApp")
+var i4nay = n("CreateBackendEnvironment")
+var i2U6v = n("CreateBranch")
+var iDay4 = n("CreateDeployment")
+var iTmLU = n("CreateDomainAssociation")
+var itKkP = n("CreateWebhook")
+var idy5w = n("DeleteApp")
+var iBiPj = n("DeleteBackendEnvironment")
+var iTxQs = n("DeleteBranch")
+var iNymi = n("DeleteDomainAssociation")
+var iOWAU = n("DeleteJob")
+var iVzUv = n("DeleteWebhook")
+var ijasj = n("GenerateAccessLogs")
+var iIN7E = n("GetApp")
+var iJNND = n("GetArtifactUrl")
+var iC11K = n("GetBackendEnvironment")
+var ioa9b = n("GetBranch")
+var iMKcD = n("GetDomainAssociation")
+var ip1Pl = n("GetJob")
+var iDiQw = n("GetWebhook")
+var ioCHN = n("ListApps")
+var iyEWf = n("ListArtifacts")
+var ibKS7 = n("ListBackendEnvironments")
+var if5dt = n("ListBranches")
+var ieqeR = n("ListDomainAssociations")
+var iveWg = n("ListJobs")
+var iM9Sf = n("ListTagsForResource")
+var i4v8q = n("ListWebhooks")
+var ikH4s = n("StartDeployment")
+var i4V6r = n("StartJob")
+var iHz41 = n("StopJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ieHux = n("UpdateApp")
+var i9CoO = n("UpdateBranch")
+var iLgUx = n("UpdateDomainAssociation")
+var i5DCM = n("UpdateWebhook")
+var ib64q = n("Amplify")
+var iRyem = n("AccessToken")
+var iZ1Ju = n("ActiveJobId")
+var iFB7e = n("App")
+var ivBkB = n("AppArn")
+var iXcEn = n("AppId")
+var iizmw = n("Apps")
+var i9BY0 = n("Artifact")
+var i9BCb = n("ArtifactFileName")
+var i7KvU = n("ArtifactId")
+var ideAe = n("Artifacts")
+var i8drt = n("ArtifactsUrl")
+var iiAdJ = n("ArtifactUrl")
+var ipUCl = n("AssociatedResource")
+var ip4PP = n("AssociatedResources")
+var iJ6Xv = n("AutoBranchCreationConfig")
+var iLIfb = n("AutoBranchCreationPattern")
+var iXQ0f = n("AutoBranchCreationPatterns")
+var i7aRT = n("AutoSubDomainCreationPattern")
+var ixx8I = n("AutoSubDomainCreationPatterns")
+var ioSib = n("AutoSubDomainIAMRole")
+var iODq0 = n("Backend")
+var i1pFP = n("BackendEnvironment")
+var ivycO = n("BackendEnvironmentArn")
+var iTOQf = n("BackendEnvironments")
+var ifMKj = n("BadRequestException")
+var in5eT = n("BasicAuthCredentials")
+var iyx8V = n("Branch")
+var iZSTX = n("BranchArn")
+var iXHQm = n("Branches")
+var iaOVx = n("BranchName")
+var i94aa = n("BuildComputeType")
+var iN4qn = n("BuildSpec")
+var iXTfL = n("CacheConfig")
+var ilioD = n("CacheConfigType")
+var i0cLm = n("Certificate")
+var iWrKr = n("CertificateArn")
+var i599v = n("CertificateSettings")
+var iApBQ = n("CertificateType")
+var iC1Jq = n("CertificateVerificationDNSRecord")
+var i77U8 = n("Code")
+var iVqY6 = n("CommitId")
+var i7Z22 = n("CommitMessage")
+var ir5tw = n("CommitTime")
+var iwsnR = n("ComputeRoleArn")
+var imZgI = n("Condition")
+var iAs7N = n("Context")
+var i7n06 = n("CreateTime")
+var i8Pdz = n("CustomDomain")
+var iozWN = n("CustomDomains")
+var iCvCC = n("CustomHeaders")
+var ixek3 = n("CustomRule")
+var ioT1E = n("CustomRules")
+var incnD = n("DefaultDomain")
+var iwchm = n("DependentServiceFailureException")
+var iVO7O = n("DeploymentArtifacts")
+var iaKgY = n("Description")
+var iKtJd = n("DisplayName")
+var ibFAy = n("DNSRecord")
+var iKsVC = n("DomainAssociation")
+var iDqNe = n("DomainAssociationArn")
+var il90h = n("DomainAssociations")
+var ivlIr = n("DomainName")
+var iZpAl = n("DomainPrefix")
+var i1DPe = n("DomainStatus")
+var iMVOy = n("EnableAutoBranchCreation")
+var iX1Fj = n("EnableAutoBuild")
+var i2r23 = n("EnableAutoSubDomain")
+var ilLgu = n("EnableBasicAuth")
+var ioOHc = n("EnableBranchAutoBuild")
+var iiq1I = n("EnableBranchAutoDeletion")
+var iMSDy = n("EnableNotification")
+var iMAhb = n("EnablePerformanceMode")
+var iiWEl = n("EnablePullRequestPreview")
+var iu8Uh = n("EnableSkewProtection")
+var iq966 = n("EndTime")
+var iGJ2L = n("EnvironmentName")
+var ifwZK = n("EnvironmentVariables")
+var ijOwJ = n("EnvKey")
+var iNkV1 = n("EnvValue")
+var iuPT3 = n("ErrorMessage")
+var i0WeK = n("FileMap")
+var iSqm9 = n("FileName")
+var ig7xZ = n("FileUploadUrls")
+var iGYwF = n("Framework")
+var iOYX5 = n("InternalFailureException")
+var iLr36 = n("Job")
+var iEBX0 = n("JobArn")
+var ikj3Q = n("JobConfig")
+var i00Ac = n("JobId")
+var inMos = n("JobReason")
+var iuDlJ = n("JobStatus")
+var i9LIc = n("JobSummaries")
+var id2x4 = n("JobSummary")
+var i1YPv = n("JobType")
+var iqxnS = n("LastDeployTime")
+var ieC8n = n("LimitExceededException")
+var iF14W = n("LogUrl")
+var iXYwW = n("MaxResults")
+var iiRKI = n("MaxResultsForListApps")
+var irCdy = n("MD5Hash")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var ioXX2 = n("NotFoundException")
+var i6Agm = n("OauthToken")
+var iwEgH = n("Platform")
+var i0inK = n("ProductionBranch")
+var iTIwJ = n("PullRequestEnvironmentName")
+var inXKd = n("Repository")
+var iACyk = n("RepositoryCloneMethod")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var iFgDt = n("Screenshots")
+var iydOL = n("ServiceRoleArn")
+var iaOad = n("Source")
+var iHIGP = n("SourceUrl")
+var is5ZH = n("SourceUrlType")
+var iB66f = n("StackArn")
+var irQMd = n("StackName")
+var iwlS6 = n("Stage")
+var iGYCb = n("StartTime")
+var iMUhg = n("Status")
+var iFQg1 = n("StatusReason")
+var iqqgm = n("Step")
+var i2D9i = n("StepName")
+var iyszd = n("Steps")
+var i2Ze4 = n("SubDomain")
+var i3kk4 = n("SubDomains")
+var i9ILd = n("SubDomainSetting")
+var iqsKK = n("SubDomainSettings")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var ih94q = n("Target")
+var inBGp = n("TestArtifactsUrl")
+var i0p1B = n("TestConfigUrl")
+var i9jyJ = n("ThumbnailName")
+var ip9RO = n("ThumbnailUrl")
+var i5OhN = n("TotalNumberOfJobs")
+var iO9D8 = n("TTL")
+var iZNCy = n("UnauthorizedException")
+var iESWe = n("UpdateStatus")
+var ikr58 = n("UpdateTime")
+var i5oAs = n("UploadUrl")
+var iqP4Y = n("Verified")
+var iYA3i = n("WafConfiguration")
+var i7FAs = n("WafStatus")
+var iWa2V = n("WebAclArn")
+var ijmoK = n("Webhook")
+var iYGLH = n("WebhookArn")
+var iWfls = n("webhookCreateTime")
+var ikIuY = n("WebhookId")
+var i7n42 = n("Webhooks")
+var iIHps = n("WebhookUrl")
+var i4FQL = n("CreateAppRequest")
+var ir58D = n("CreateAppResult")
+var i7TQD = n("CreateBackendEnvironmentRequest")
+var iYvp7 = n("CreateBackendEnvironmentResult")
+var iUKfr = n("CreateBranchRequest")
+var iZby0 = n("CreateBranchResult")
+var iyzqx = n("CreateDeploymentRequest")
+var i2esN = n("CreateDeploymentResult")
+var iGxWz = n("CreateDomainAssociationRequest")
+var iBPOE = n("CreateDomainAssociationResult")
+var iO16w = n("CreateWebhookRequest")
+var iPJxZ = n("CreateWebhookResult")
+var i0XPw = n("DeleteAppRequest")
+var i73zx = n("DeleteAppResult")
+var itP1g = n("DeleteBackendEnvironmentRequest")
+var iasPJ = n("DeleteBackendEnvironmentResult")
+var ifRW8 = n("DeleteBranchRequest")
+var ipoA2 = n("DeleteBranchResult")
+var iMJDx = n("DeleteDomainAssociationRequest")
+var ik9Xn = n("DeleteDomainAssociationResult")
+var iC6SA = n("DeleteJobRequest")
+var iIW3r = n("DeleteJobResult")
+var i4YDn = n("DeleteWebhookRequest")
+var iXwT6 = n("DeleteWebhookResult")
+var iozRk = n("GenerateAccessLogsRequest")
+var i8sNd = n("GenerateAccessLogsResult")
+var iLbca = n("GetAppRequest")
+var imaRz = n("GetAppResult")
+var iaxiU = n("GetArtifactUrlRequest")
+var iBqkj = n("GetArtifactUrlResult")
+var i0B2X = n("GetBackendEnvironmentRequest")
+var i0XWZ = n("GetBackendEnvironmentResult")
+var icKeK = n("GetBranchRequest")
+var iEPJQ = n("GetBranchResult")
+var iN7gi = n("GetDomainAssociationRequest")
+var ipnVQ = n("GetDomainAssociationResult")
+var iHXw2 = n("GetJobRequest")
+var iAYH0 = n("GetJobResult")
+var ixyCO = n("GetWebhookRequest")
+var igTIs = n("GetWebhookResult")
+var i9ldX = n("ListAppsRequest")
+var iIdQA = n("ListAppsResult")
+var iZD4o = n("ListArtifactsRequest")
+var iybqO = n("ListArtifactsResult")
+var inFuD = n("ListBackendEnvironmentsRequest")
+var ibinr = n("ListBackendEnvironmentsResult")
+var iLrLo = n("ListBranchesRequest")
+var ilVth = n("ListBranchesResult")
+var i2eMJ = n("ListDomainAssociationsRequest")
+var iMksv = n("ListDomainAssociationsResult")
+var i0pNG = n("ListJobsRequest")
+var iNsVP = n("ListJobsResult")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i71l1 = n("ListWebhooksRequest")
+var icRek = n("ListWebhooksResult")
+var izzOK = n("StartDeploymentRequest")
+var iZfmJ = n("StartDeploymentResult")
+var iSFWx = n("StartJobRequest")
+var irBR6 = n("StartJobResult")
+var ik7yW = n("StopJobRequest")
+var isI4L = n("StopJobResult")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i2dtg = n("UpdateAppRequest")
+var ivMKL = n("UpdateAppResult")
+var iXzlT = n("UpdateBranchRequest")
+var i0SbV = n("UpdateBranchResult")
+var i32Q2 = n("UpdateDomainAssociationRequest")
+var igSLW = n("UpdateDomainAssociationResult")
+var iw8O9 = n("UpdateWebhookRequest")
+var i03QP = n("UpdateWebhookResult")
+var pUnit = p("Unit")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/apps/{appId}/backendenvironments",
+	URI:  "/apps",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/apps/{appId}/branches",
-	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/apps/{appId}/branches/{branchName}/deployments",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/apps/{appId}/domains",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/apps/{appId}/webhooks",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/apps/{appId}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/apps/{appId}/backendenvironments/{environmentName}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/apps/{appId}/branches/{branchName}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/apps/{appId}/domains/{domainName}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/apps/{appId}/branches/{branchName}/jobs/{jobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/webhooks/{webhookId}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/apps/{appId}/accesslogs",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/apps/{appId}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/artifacts/{artifactId}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/apps/{appId}/backendenvironments/{environmentName}",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/apps/{appId}/branches/{branchName}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/apps/{appId}/domains/{domainName}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/apps/{appId}/branches/{branchName}/jobs/{jobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/webhooks/{webhookId}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/apps",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/apps/{appId}/branches/{branchName}/jobs/{jobId}/artifacts",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/backendenvironments",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/branches",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/apps/{appId}/branches/{branchName}/deployments",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/domains",
 	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/apps/{appId}/branches/{branchName}/jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/webhooks",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/apps/{appId}/branches/{branchName}/deployments/start",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/apps/{appId}/branches/{branchName}/jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/apps/{appId}/branches/{branchName}/jobs/{jobId}/stop",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/apps/{appId}",
 	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/apps/{appId}/backendenvironments/{environmentName}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/apps/{appId}/branches/{branchName}",
 	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/apps/{appId}/domains/{domainName}",
 	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/apps/{appId}/branches/{branchName}/jobs/{jobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/webhooks/{webhookId}",
 	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://amplify.amazonaws.com"}}, DirectMask: 0x8000}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "environmentName"}}, DirectMask: 0x10}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/apps/{appId}/accesslogs",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/apps/{appId}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/artifacts/{artifactId}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/apps/{appId}/backendenvironments/{environmentName}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/apps/{appId}/branches/{branchName}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/apps/{appId}/domains/{domainName}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/apps/{appId}/branches/{branchName}/jobs/{jobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/webhooks/{webhookId}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/apps",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/apps/{appId}/branches/{branchName}/jobs/{jobId}/artifacts",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/apps/{appId}/backendenvironments",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/apps/{appId}/branches",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/apps/{appId}/domains",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/apps/{appId}/branches/{branchName}/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/apps/{appId}/webhooks",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/apps/{appId}/branches/{branchName}/deployments/start",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/apps/{appId}/branches/{branchName}/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/apps/{appId}/branches/{branchName}/jobs/{jobId}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/apps/{appId}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/apps/{appId}/branches/{branchName}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/apps/{appId}/domains/{domainName}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/webhooks/{webhookId}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://amplify.amazonaws.com"}}, DirectMask: 0x8000}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "environmentName"}}, DirectMask: 0x10}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mApp = smithy.SchemaMembers{List: []*smithy.Schema{&sApp_appId, &sApp_appArn, &sApp_name, &sApp_tags, &sApp_description, &sApp_repository, &sApp_platform, &sApp_createTime, &sApp_updateTime, &sApp_computeRoleArn, &sApp_iamServiceRoleArn, &sApp_environmentVariables, &sApp_defaultDomain, &sApp_enableBranchAutoBuild, &sApp_enableBranchAutoDeletion, &sApp_enableBasicAuth, &sApp_basicAuthCredentials, &sApp_customRules, &sApp_productionBranch, &sApp_buildSpec, &sApp_customHeaders, &sApp_enableAutoBranchCreation, &sApp_autoBranchCreationPatterns, &sApp_autoBranchCreationConfig, &sApp_repositoryCloneMethod, &sApp_cacheConfig, &sApp_webhookCreateTime, &sApp_wafConfiguration, &sApp_jobConfig}, Hash: &hApp}
-var m_Apps = smithy.SchemaMembers{List: []*smithy.Schema{&s_Apps_member}}
-var mArtifact = smithy.SchemaMembers{List: []*smithy.Schema{&sArtifact_artifactFileName, &sArtifact_artifactId}}
-var m_Artifacts = smithy.SchemaMembers{List: []*smithy.Schema{&s_Artifacts_member}}
-var m_AssociatedResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociatedResources_member}}
-var mAutoBranchCreationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoBranchCreationConfig_stage, &sAutoBranchCreationConfig_framework, &sAutoBranchCreationConfig_enableAutoBuild, &sAutoBranchCreationConfig_environmentVariables, &sAutoBranchCreationConfig_basicAuthCredentials, &sAutoBranchCreationConfig_enableBasicAuth, &sAutoBranchCreationConfig_enablePerformanceMode, &sAutoBranchCreationConfig_buildSpec, &sAutoBranchCreationConfig_enablePullRequestPreview, &sAutoBranchCreationConfig_pullRequestEnvironmentName}, Hash: &hAutoBranchCreationConfig}
-var m_AutoBranchCreationPatterns = smithy.SchemaMembers{List: []*smithy.Schema{&s_AutoBranchCreationPatterns_member}}
-var m_AutoSubDomainCreationPatterns = smithy.SchemaMembers{List: []*smithy.Schema{&s_AutoSubDomainCreationPatterns_member}}
-var mBackend = smithy.SchemaMembers{List: []*smithy.Schema{&sBackend_stackArn}}
-var mBackendEnvironment = smithy.SchemaMembers{List: []*smithy.Schema{&sBackendEnvironment_backendEnvironmentArn, &sBackendEnvironment_environmentName, &sBackendEnvironment_stackName, &sBackendEnvironment_deploymentArtifacts, &sBackendEnvironment_createTime, &sBackendEnvironment_updateTime}}
-var m_BackendEnvironments = smithy.SchemaMembers{List: []*smithy.Schema{&s_BackendEnvironments_member}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_message}}
-var mBranch = smithy.SchemaMembers{List: []*smithy.Schema{&sBranch_branchArn, &sBranch_branchName, &sBranch_description, &sBranch_tags, &sBranch_stage, &sBranch_displayName, &sBranch_enableNotification, &sBranch_createTime, &sBranch_updateTime, &sBranch_environmentVariables, &sBranch_enableAutoBuild, &sBranch_enableSkewProtection, &sBranch_customDomains, &sBranch_framework, &sBranch_activeJobId, &sBranch_totalNumberOfJobs, &sBranch_enableBasicAuth, &sBranch_enablePerformanceMode, &sBranch_thumbnailUrl, &sBranch_basicAuthCredentials, &sBranch_buildSpec, &sBranch_ttl, &sBranch_associatedResources, &sBranch_enablePullRequestPreview, &sBranch_pullRequestEnvironmentName, &sBranch_destinationBranch, &sBranch_sourceBranch, &sBranch_backendEnvironmentArn, &sBranch_backend, &sBranch_computeRoleArn}, Hash: &hBranch}
-var m_Branches = smithy.SchemaMembers{List: []*smithy.Schema{&s_Branches_member}}
-var mBuildComputeType = smithy.SchemaMembers{List: []*smithy.Schema{&sBuildComputeType_STANDARD_8GB, &sBuildComputeType_LARGE_16GB, &sBuildComputeType_XLARGE_72GB}}
-var mCacheConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCacheConfig_type}}
-var mCacheConfigType = smithy.SchemaMembers{List: []*smithy.Schema{&sCacheConfigType_AMPLIFY_MANAGED, &sCacheConfigType_AMPLIFY_MANAGED_NO_COOKIES}}
-var mCertificate = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificate_type, &sCertificate_customCertificateArn, &sCertificate_certificateVerificationDNSRecord}}
-var mCertificateSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateSettings_type, &sCertificateSettings_customCertificateArn}}
-var mCertificateType = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateType_AMPLIFY_MANAGED, &sCertificateType_CUSTOM}}
-var m_CustomDomains = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomDomains_member}}
-var mCustomRule = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomRule_source, &sCustomRule_target, &sCustomRule_status, &sCustomRule_condition}}
-var m_CustomRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomRules_member}}
-var mDependentServiceFailureException = smithy.SchemaMembers{List: []*smithy.Schema{&sDependentServiceFailureException_message}}
-var mDomainAssociation = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainAssociation_domainAssociationArn, &sDomainAssociation_domainName, &sDomainAssociation_enableAutoSubDomain, &sDomainAssociation_autoSubDomainCreationPatterns, &sDomainAssociation_autoSubDomainIAMRole, &sDomainAssociation_domainStatus, &sDomainAssociation_updateStatus, &sDomainAssociation_statusReason, &sDomainAssociation_certificateVerificationDNSRecord, &sDomainAssociation_subDomains, &sDomainAssociation_certificate}, Hash: &hDomainAssociation}
-var m_DomainAssociations = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainAssociations_member}}
-var mDomainStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainStatus_PENDING_VERIFICATION, &sDomainStatus_IN_PROGRESS, &sDomainStatus_AVAILABLE, &sDomainStatus_IMPORTING_CUSTOM_CERTIFICATE, &sDomainStatus_PENDING_DEPLOYMENT, &sDomainStatus_AWAITING_APP_CNAME, &sDomainStatus_FAILED, &sDomainStatus_CREATING, &sDomainStatus_REQUESTING_CERTIFICATE, &sDomainStatus_UPDATING}, Hash: &hDomainStatus}
-var m_EnvironmentVariables = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentVariables_key, &s_EnvironmentVariables_value}}
-var m_FileMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileMap_key, &s_FileMap_value}}
-var m_FileUploadUrls = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileUploadUrls_key, &s_FileUploadUrls_value}}
-var mInternalFailureException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalFailureException_message}}
-var mJob = smithy.SchemaMembers{List: []*smithy.Schema{&sJob_summary, &sJob_steps}}
-var mJobConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sJobConfig_buildComputeType}}
-var mJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sJobStatus_CREATED, &sJobStatus_PENDING, &sJobStatus_PROVISIONING, &sJobStatus_RUNNING, &sJobStatus_FAILED, &sJobStatus_SUCCEED, &sJobStatus_CANCELLING, &sJobStatus_CANCELLED}}
-var m_JobSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobSummaries_member}}
-var mJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sJobSummary_jobArn, &sJobSummary_jobId, &sJobSummary_commitId, &sJobSummary_commitMessage, &sJobSummary_commitTime, &sJobSummary_startTime, &sJobSummary_status, &sJobSummary_endTime, &sJobSummary_jobType, &sJobSummary_sourceUrl, &sJobSummary_sourceUrlType}, Hash: &hJobSummary}
-var mJobType = smithy.SchemaMembers{List: []*smithy.Schema{&sJobType_RELEASE, &sJobType_RETRY, &sJobType_MANUAL, &sJobType_WEB_HOOK}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_message}}
-var mPlatform = smithy.SchemaMembers{List: []*smithy.Schema{&sPlatform_WEB, &sPlatform_WEB_DYNAMIC, &sPlatform_WEB_COMPUTE}}
-var mProductionBranch = smithy.SchemaMembers{List: []*smithy.Schema{&sProductionBranch_lastDeployTime, &sProductionBranch_status, &sProductionBranch_thumbnailUrl, &sProductionBranch_branchName}}
-var mRepositoryCloneMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryCloneMethod_SSH, &sRepositoryCloneMethod_TOKEN, &sRepositoryCloneMethod_SIGV4}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_code, &sResourceNotFoundException_message}}
-var m_Screenshots = smithy.SchemaMembers{List: []*smithy.Schema{&s_Screenshots_key, &s_Screenshots_value}}
-var mSourceUrlType = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceUrlType_ZIP, &sSourceUrlType_BUCKET_PREFIX}}
-var mStage = smithy.SchemaMembers{List: []*smithy.Schema{&sStage_PRODUCTION, &sStage_BETA, &sStage_DEVELOPMENT, &sStage_EXPERIMENTAL, &sStage_PULL_REQUEST}}
-var mStep = smithy.SchemaMembers{List: []*smithy.Schema{&sStep_stepName, &sStep_startTime, &sStep_status, &sStep_endTime, &sStep_logUrl, &sStep_artifactsUrl, &sStep_testArtifactsUrl, &sStep_testConfigUrl, &sStep_screenshots, &sStep_statusReason, &sStep_context}, Hash: &hStep}
-var m_Steps = smithy.SchemaMembers{List: []*smithy.Schema{&s_Steps_member}}
-var mSubDomain = smithy.SchemaMembers{List: []*smithy.Schema{&sSubDomain_subDomainSetting, &sSubDomain_verified, &sSubDomain_dnsRecord}}
-var m_SubDomains = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubDomains_member}}
-var mSubDomainSetting = smithy.SchemaMembers{List: []*smithy.Schema{&sSubDomainSetting_prefix, &sSubDomainSetting_branchName}}
-var m_SubDomainSettings = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubDomainSettings_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mUnauthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedException_message}}
-var mUpdateStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateStatus_REQUESTING_CERTIFICATE, &sUpdateStatus_PENDING_VERIFICATION, &sUpdateStatus_IMPORTING_CUSTOM_CERTIFICATE, &sUpdateStatus_PENDING_DEPLOYMENT, &sUpdateStatus_AWAITING_APP_CNAME, &sUpdateStatus_UPDATE_COMPLETE, &sUpdateStatus_UPDATE_FAILED}}
-var mWafConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sWafConfiguration_webAclArn, &sWafConfiguration_wafStatus, &sWafConfiguration_statusReason}}
-var mWafStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sWafStatus_ASSOCIATING, &sWafStatus_ASSOCIATION_FAILED, &sWafStatus_ASSOCIATION_SUCCESS, &sWafStatus_DISASSOCIATING, &sWafStatus_DISASSOCIATION_FAILED}}
-var mWebhook = smithy.SchemaMembers{List: []*smithy.Schema{&sWebhook_webhookArn, &sWebhook_webhookId, &sWebhook_webhookUrl, &sWebhook_appId, &sWebhook_branchName, &sWebhook_description, &sWebhook_createTime, &sWebhook_updateTime}}
-var m_Webhooks = smithy.SchemaMembers{List: []*smithy.Schema{&s_Webhooks_member}}
-var mCreateAppRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppRequest_name, &sCreateAppRequest_description, &sCreateAppRequest_repository, &sCreateAppRequest_platform, &sCreateAppRequest_computeRoleArn, &sCreateAppRequest_iamServiceRoleArn, &sCreateAppRequest_oauthToken, &sCreateAppRequest_accessToken, &sCreateAppRequest_environmentVariables, &sCreateAppRequest_enableBranchAutoBuild, &sCreateAppRequest_enableBranchAutoDeletion, &sCreateAppRequest_enableBasicAuth, &sCreateAppRequest_basicAuthCredentials, &sCreateAppRequest_customRules, &sCreateAppRequest_tags, &sCreateAppRequest_buildSpec, &sCreateAppRequest_customHeaders, &sCreateAppRequest_enableAutoBranchCreation, &sCreateAppRequest_autoBranchCreationPatterns, &sCreateAppRequest_autoBranchCreationConfig, &sCreateAppRequest_jobConfig, &sCreateAppRequest_cacheConfig}, Hash: &hCreateAppRequest}
-var mCreateAppResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppResult_app}}
-var mCreateBackendEnvironmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendEnvironmentRequest_appId, &sCreateBackendEnvironmentRequest_environmentName, &sCreateBackendEnvironmentRequest_stackName, &sCreateBackendEnvironmentRequest_deploymentArtifacts}}
-var mCreateBackendEnvironmentResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBackendEnvironmentResult_backendEnvironment}}
-var mCreateBranchRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBranchRequest_appId, &sCreateBranchRequest_branchName, &sCreateBranchRequest_description, &sCreateBranchRequest_stage, &sCreateBranchRequest_framework, &sCreateBranchRequest_enableNotification, &sCreateBranchRequest_enableAutoBuild, &sCreateBranchRequest_enableSkewProtection, &sCreateBranchRequest_environmentVariables, &sCreateBranchRequest_basicAuthCredentials, &sCreateBranchRequest_enableBasicAuth, &sCreateBranchRequest_enablePerformanceMode, &sCreateBranchRequest_tags, &sCreateBranchRequest_buildSpec, &sCreateBranchRequest_ttl, &sCreateBranchRequest_displayName, &sCreateBranchRequest_enablePullRequestPreview, &sCreateBranchRequest_pullRequestEnvironmentName, &sCreateBranchRequest_backendEnvironmentArn, &sCreateBranchRequest_backend, &sCreateBranchRequest_computeRoleArn}, Hash: &hCreateBranchRequest}
-var mCreateBranchResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBranchResult_branch}}
-var mCreateDeploymentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDeploymentRequest_appId, &sCreateDeploymentRequest_branchName, &sCreateDeploymentRequest_fileMap}}
-var mCreateDeploymentResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDeploymentResult_jobId, &sCreateDeploymentResult_fileUploadUrls, &sCreateDeploymentResult_zipUploadUrl}}
-var mCreateDomainAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDomainAssociationRequest_appId, &sCreateDomainAssociationRequest_domainName, &sCreateDomainAssociationRequest_enableAutoSubDomain, &sCreateDomainAssociationRequest_subDomainSettings, &sCreateDomainAssociationRequest_autoSubDomainCreationPatterns, &sCreateDomainAssociationRequest_autoSubDomainIAMRole, &sCreateDomainAssociationRequest_certificateSettings}}
-var mCreateDomainAssociationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDomainAssociationResult_domainAssociation}}
-var mCreateWebhookRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebhookRequest_appId, &sCreateWebhookRequest_branchName, &sCreateWebhookRequest_description}}
-var mCreateWebhookResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateWebhookResult_webhook}}
-var mDeleteAppRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAppRequest_appId}}
-var mDeleteAppResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAppResult_app}}
-var mDeleteBackendEnvironmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBackendEnvironmentRequest_appId, &sDeleteBackendEnvironmentRequest_environmentName}}
-var mDeleteBackendEnvironmentResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBackendEnvironmentResult_backendEnvironment}}
-var mDeleteBranchRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBranchRequest_appId, &sDeleteBranchRequest_branchName}}
-var mDeleteBranchResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBranchResult_branch}}
-var mDeleteDomainAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDomainAssociationRequest_appId, &sDeleteDomainAssociationRequest_domainName}}
-var mDeleteDomainAssociationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDomainAssociationResult_domainAssociation}}
-var mDeleteJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteJobRequest_appId, &sDeleteJobRequest_branchName, &sDeleteJobRequest_jobId}}
-var mDeleteJobResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteJobResult_jobSummary}}
-var mDeleteWebhookRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWebhookRequest_webhookId}}
-var mDeleteWebhookResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteWebhookResult_webhook}}
-var mGenerateAccessLogsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateAccessLogsRequest_startTime, &sGenerateAccessLogsRequest_endTime, &sGenerateAccessLogsRequest_domainName, &sGenerateAccessLogsRequest_appId}}
-var mGenerateAccessLogsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateAccessLogsResult_logUrl}}
-var mGetAppRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppRequest_appId}}
-var mGetAppResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppResult_app}}
-var mGetArtifactUrlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArtifactUrlRequest_artifactId}}
-var mGetArtifactUrlResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetArtifactUrlResult_artifactId, &sGetArtifactUrlResult_artifactUrl}}
-var mGetBackendEnvironmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendEnvironmentRequest_appId, &sGetBackendEnvironmentRequest_environmentName}}
-var mGetBackendEnvironmentResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBackendEnvironmentResult_backendEnvironment}}
-var mGetBranchRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBranchRequest_appId, &sGetBranchRequest_branchName}}
-var mGetBranchResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBranchResult_branch}}
-var mGetDomainAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainAssociationRequest_appId, &sGetDomainAssociationRequest_domainName}}
-var mGetDomainAssociationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainAssociationResult_domainAssociation}}
-var mGetJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobRequest_appId, &sGetJobRequest_branchName, &sGetJobRequest_jobId}}
-var mGetJobResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobResult_job}}
-var mGetWebhookRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWebhookRequest_webhookId}}
-var mGetWebhookResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetWebhookResult_webhook}}
-var mListAppsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppsRequest_nextToken, &sListAppsRequest_maxResults}}
-var mListAppsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppsResult_apps, &sListAppsResult_nextToken}}
-var mListArtifactsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListArtifactsRequest_appId, &sListArtifactsRequest_branchName, &sListArtifactsRequest_jobId, &sListArtifactsRequest_nextToken, &sListArtifactsRequest_maxResults}}
-var mListArtifactsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListArtifactsResult_artifacts, &sListArtifactsResult_nextToken}}
-var mListBackendEnvironmentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListBackendEnvironmentsRequest_appId, &sListBackendEnvironmentsRequest_environmentName, &sListBackendEnvironmentsRequest_nextToken, &sListBackendEnvironmentsRequest_maxResults}}
-var mListBackendEnvironmentsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListBackendEnvironmentsResult_backendEnvironments, &sListBackendEnvironmentsResult_nextToken}}
-var mListBranchesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListBranchesRequest_appId, &sListBranchesRequest_nextToken, &sListBranchesRequest_maxResults}}
-var mListBranchesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListBranchesResult_branches, &sListBranchesResult_nextToken}}
-var mListDomainAssociationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainAssociationsRequest_appId, &sListDomainAssociationsRequest_nextToken, &sListDomainAssociationsRequest_maxResults}}
-var mListDomainAssociationsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainAssociationsResult_domainAssociations, &sListDomainAssociationsResult_nextToken}}
-var mListJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobsRequest_appId, &sListJobsRequest_branchName, &sListJobsRequest_nextToken, &sListJobsRequest_maxResults}}
-var mListJobsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobsResult_jobSummaries, &sListJobsResult_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mListWebhooksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListWebhooksRequest_appId, &sListWebhooksRequest_nextToken, &sListWebhooksRequest_maxResults}}
-var mListWebhooksResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListWebhooksResult_webhooks, &sListWebhooksResult_nextToken}}
-var mStartDeploymentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDeploymentRequest_appId, &sStartDeploymentRequest_branchName, &sStartDeploymentRequest_jobId, &sStartDeploymentRequest_sourceUrl, &sStartDeploymentRequest_sourceUrlType}}
-var mStartDeploymentResult = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDeploymentResult_jobSummary}}
-var mStartJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartJobRequest_appId, &sStartJobRequest_branchName, &sStartJobRequest_jobId, &sStartJobRequest_jobType, &sStartJobRequest_jobReason, &sStartJobRequest_commitId, &sStartJobRequest_commitMessage, &sStartJobRequest_commitTime}}
-var mStartJobResult = smithy.SchemaMembers{List: []*smithy.Schema{&sStartJobResult_jobSummary}}
-var mStopJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopJobRequest_appId, &sStopJobRequest_branchName, &sStopJobRequest_jobId}}
-var mStopJobResult = smithy.SchemaMembers{List: []*smithy.Schema{&sStopJobResult_jobSummary}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateAppRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAppRequest_appId, &sUpdateAppRequest_name, &sUpdateAppRequest_description, &sUpdateAppRequest_platform, &sUpdateAppRequest_computeRoleArn, &sUpdateAppRequest_iamServiceRoleArn, &sUpdateAppRequest_environmentVariables, &sUpdateAppRequest_enableBranchAutoBuild, &sUpdateAppRequest_enableBranchAutoDeletion, &sUpdateAppRequest_enableBasicAuth, &sUpdateAppRequest_basicAuthCredentials, &sUpdateAppRequest_customRules, &sUpdateAppRequest_buildSpec, &sUpdateAppRequest_customHeaders, &sUpdateAppRequest_enableAutoBranchCreation, &sUpdateAppRequest_autoBranchCreationPatterns, &sUpdateAppRequest_autoBranchCreationConfig, &sUpdateAppRequest_repository, &sUpdateAppRequest_oauthToken, &sUpdateAppRequest_accessToken, &sUpdateAppRequest_jobConfig, &sUpdateAppRequest_cacheConfig}, Hash: &hUpdateAppRequest}
-var mUpdateAppResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAppResult_app}}
-var mUpdateBranchRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBranchRequest_appId, &sUpdateBranchRequest_branchName, &sUpdateBranchRequest_description, &sUpdateBranchRequest_framework, &sUpdateBranchRequest_stage, &sUpdateBranchRequest_enableNotification, &sUpdateBranchRequest_enableAutoBuild, &sUpdateBranchRequest_enableSkewProtection, &sUpdateBranchRequest_environmentVariables, &sUpdateBranchRequest_basicAuthCredentials, &sUpdateBranchRequest_enableBasicAuth, &sUpdateBranchRequest_enablePerformanceMode, &sUpdateBranchRequest_buildSpec, &sUpdateBranchRequest_ttl, &sUpdateBranchRequest_displayName, &sUpdateBranchRequest_enablePullRequestPreview, &sUpdateBranchRequest_pullRequestEnvironmentName, &sUpdateBranchRequest_backendEnvironmentArn, &sUpdateBranchRequest_backend, &sUpdateBranchRequest_computeRoleArn}, Hash: &hUpdateBranchRequest}
-var mUpdateBranchResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBranchResult_branch}}
-var mUpdateDomainAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDomainAssociationRequest_appId, &sUpdateDomainAssociationRequest_domainName, &sUpdateDomainAssociationRequest_enableAutoSubDomain, &sUpdateDomainAssociationRequest_subDomainSettings, &sUpdateDomainAssociationRequest_autoSubDomainCreationPatterns, &sUpdateDomainAssociationRequest_autoSubDomainIAMRole, &sUpdateDomainAssociationRequest_certificateSettings}}
-var mUpdateDomainAssociationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDomainAssociationResult_domainAssociation}}
-var mUpdateWebhookRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWebhookRequest_webhookId, &sUpdateWebhookRequest_branchName, &sUpdateWebhookRequest_description}}
-var mUpdateWebhookResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateWebhookResult_webhook}}
+var mFB7e = lh(&hFB7e, &sQAJ9, &sguNL, &sed75, &syrwB, &st2Uv, &sqR63, &sF1q6, &s2gSZ, &szwQb, &sgrAC, &smh4G, &sXCpz, &svevH, &sSKo5, &smoqN, &sd6o1, &s5a5W, &sBtsM, &sOzjC, &s6P3l, &sgtx9, &sj5yQ, &sKJcd, &sfPpj, &sOikQ, &sMWZw, &sDVao, &scJri, &sk7ul)
+var mizmw = l(&sB7QP)
+var m9BY0 = l(&skcMY, &s70rC)
+var mdeAe = l(&sMYZa)
+var mp4PP = l(&sgtWZ)
+var mJ6Xv = lh(&hJ6Xv, &sMgb3, &sHgm3, &sxhxh, &sJ27p, &saGSj, &sJsKP, &sQeXM, &sQp66, &s9bTj, &sy2n7)
+var mXQ0f = l(&snOqc)
+var mxx8I = l(&ss7RE)
+var mODq0 = l(&sqYeO)
+var m1pFP = l(&sBRfs, &sPhEh, &ssJak, &sdDnE, &swBGW, &seHDa)
+var mTOQf = l(&sEp6c)
+var mfMKj = l(&s1v8B)
+var myx8V = lh(&hyx8V, &sQ1rh, &siNSQ, &swNTV, &sAvSk, &s0ClJ, &stuHL, &shg51, &sZ4vN, &sQYsC, &sxWgm, &s9afq, &sYddY, &sHd22, &sisoX, &sKqgC, &s1MQ6, &sXOKj, &sJ6v9, &serZZ, &sIipU, &sc7uD, &sSEE3, &stWCm, &s2iMA, &sxTnQ, &sUBgT, &scb4l, &sCuIq, &sFULL, &suUOy)
+var mXHQm = l(&s5faN)
+var m94aa = l(&sxgqc, &sb8aT, &sthhz)
+var mXTfL = l(&stl1y)
+var mlioD = l(&sqVjb, &se5pr)
+var m0cLm = l(&smlQO, &sJfLB, &s8xQY)
+var m599v = l(&sn4Re, &seF2Y)
+var mApBQ = l(&sV53l, &s4p6v)
+var mozWN = l(&stOIt)
+var mxek3 = l(&sWt9A, &sYV4l, &sHbDw, &scaCY)
+var moT1E = l(&sjb6X)
+var mwchm = l(&snL3x)
+var mKsVC = lh(&hKsVC, &srfIc, &sp0yK, &srY0c, &sTFcb, &smMOx, &s61Bt, &sF5Ei, &sGOkx, &sZ6m8, &shYdF, &sFX1o)
+var ml90h = l(&sPUwO)
+var m1DPe = lh(&h1DPe, &smmoZ, &svKVv, &sjeqL, &s0YKV, &seeaJ, &sLjvv, &sOJBX, &sWaYj, &sQrKj, &svlDT)
+var mfwZK = l(&slIut, &sXpMg)
+var m0WeK = l(&sOnIQ, &s6653)
+var mg7xZ = l(&sjpTz, &svrT5)
+var mOYX5 = l(&sL8CD)
+var mLr36 = l(&spfB6, &s7I7A)
+var mkj3Q = l(&s74NS)
+var muDlJ = l(&s4e08, &siukB, &sEbxb, &sByrN, &sVHJ7, &sD993, &s5a3C, &s5tf7)
+var m9LIc = l(&sXp1I)
+var md2x4 = lh(&hd2x4, &s8kSG, &s6Ev1, &sJffX, &spsML, &seuC9, &sJ1mx, &s6ZDF, &sxIlx, &sOPaL, &sC1wV, &sP4yD)
+var m1YPv = l(&sBnhn, &s9dfg, &sRhdh, &sNPOE)
+var meC8n = l(&sjZ9s)
+var moXX2 = l(&sQXVR)
+var mwEgH = l(&scmRC, &s0uiC, &sEWpd)
+var m0inK = l(&sfPcg, &sadh6, &sGuEe, &syS2k)
+var mACyk = l(&s75O9, &sjhlf, &sb9fq)
+var mvunP = l(&supZF, &szfzD)
+var mFgDt = l(&sMHSC, &spEMt)
+var ms5ZH = l(&swTj4, &sihbV)
+var mwlS6 = l(&sY8pL, &sxRXA, &s2bfr, &sP2f1, &swZ3D)
+var mqqgm = lh(&hqqgm, &svT0L, &sLeVv, &s6mr8, &sqOM1, &sUKRG, &sXYct, &s1oqy, &sCZQp, &sip2o, &saLAZ, &s67QY)
+var myszd = l(&sF80P)
+var m2Ze4 = l(&sYVNe, &s2qno, &sPXjm)
+var m3kk4 = l(&sOTl1)
+var m9ILd = l(&s6luo, &sjFhE)
+var mqsKK = l(&sfLFd)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mZNCy = l(&s0Bcp)
+var mESWe = l(&ssB5A, &s9N5Z, &stOmq, &ssJKL, &s6JWH, &sA4WK, &s88E7)
+var mYA3i = l(&s3pbu, &smNMg, &sbhCN)
+var m7FAs = l(&s4nnb, &sPrfP, &sRsV1, &slaDo, &szfXt)
+var mjmoK = l(&sOwHC, &sfbmt, &suF3C, &sxwOK, &sbL5R, &sYSrK, &sDIgV, &sInrT)
+var m7n42 = l(&soy7t)
+var m4FQL = lh(&h4FQL, &sa5A5, &sbdd7, &s1orZ, &sTDY2, &s1e9o, &sBgir, &sZdt3, &sBq1w, &s4yBi, &s1nC9, &sZbRK, &stYL9, &sLXL1, &s0jMb, &sNqHH, &s3Jw5, &s7Jub, &scUxT, &sQMiK, &seTlv, &steFj, &sK6zi)
+var mr58D = l(&soalV)
+var m7TQD = l(&sXXpv, &sSYv3, &snkaW, &sCPv9)
+var mYvp7 = l(&sV3EF)
+var mUKfr = lh(&hUKfr, &suEJ5, &sd9uU, &sh3mp, &s9cAW, &s6T8u, &s6BjA, &sVgh6, &sPg9r, &srS88, &s1jBQ, &sN4Z2, &sUrVI, &sDX0H, &s9zeh, &s5OEN, &sHIyj, &sf6fr, &slzkC, &sBYPh, &scgK8, &stj8o)
+var mZby0 = l(&sIonq)
+var myzqx = l(&swx0S, &sBrsm, &sqGUe)
+var m2esN = l(&shDpt, &sJ6N1, &sUkAr)
+var mGxWz = l(&szCov, &sQ6Lp, &sNuIy, &shfcN, &sXH69, &s0J9D, &sbmEM)
+var mBPOE = l(&srI8z)
+var mO16w = l(&sryBC, &skEao, &sAtgx)
+var mPJxZ = l(&s2l0h)
+var m0XPw = l(&sSnb4)
+var m73zx = l(&ssgYM)
+var mtP1g = l(&s8y5c, &smx3U)
+var masPJ = l(&sBRbW)
+var mfRW8 = l(&swkeR, &s3YSd)
+var mpoA2 = l(&sTiLp)
+var mMJDx = l(&sKDwW, &sPZqw)
+var mk9Xn = l(&sf688)
+var mC6SA = l(&saUv7, &sXsnG, &sn6Dt)
+var mIW3r = l(&sDkBA)
+var m4YDn = l(&s63ID)
+var mXwT6 = l(&sBFBr)
+var mozRk = l(&sR1yt, &sfjMJ, &ssWFY, &su96D)
+var m8sNd = l(&seM9B)
+var mLbca = l(&sqD7B)
+var mmaRz = l(&sJUCG)
+var maxiU = l(&sJAGC)
+var mBqkj = l(&s9db3, &s0rf9)
+var m0B2X = l(&sRU1R, &sqICq)
+var m0XWZ = l(&sv4bO)
+var mcKeK = l(&sgtvx, &sf06O)
+var mEPJQ = l(&s4aZe)
+var mN7gi = l(&sBY4K, &snOXj)
+var mpnVQ = l(&sbKj2)
+var mHXw2 = l(&s5Prh, &sDNdc, &sE7uo)
+var mAYH0 = l(&sNHdc)
+var mxyCO = l(&s0OTk)
+var mgTIs = l(&sxCSR)
+var m9ldX = l(&sHc8N, &seThd)
+var mIdQA = l(&sF1o4, &spDKO)
+var mZD4o = l(&sPf0i, &sIes1, &sAMx5, &svJXk, &sQDIO)
+var mybqO = l(&sg0sX, &sdTbX)
+var mnFuD = l(&sgyNv, &sbW8z, &sEeu4, &sSah1)
+var mbinr = l(&sMAXB, &s7zzJ)
+var mLrLo = l(&sTbqD, &s5Gxb, &swUWN)
+var mlVth = l(&sKSq1, &scK0U)
+var m2eMJ = l(&sUsmw, &sGyxr, &sNb8O)
+var mMksv = l(&sUJGK, &smnR1)
+var m0pNG = l(&shFZg, &s3B4w, &sQlPM, &sAMEt)
+var mNsVP = l(&sUMtQ, &sUJFk)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var m71l1 = l(&snvbL, &sFxwo, &slPt9)
+var mcRek = l(&s2huw, &suXtX)
+var mzzOK = l(&sOrDY, &s3VvE, &sM6uy, &sy69O, &sZNTU)
+var mZfmJ = l(&sZtF2)
+var mSFWx = l(&srDAA, &svryy, &sqsjT, &sXYQe, &sXCcr, &sNyOS, &s1Rrd, &s95xu)
+var mrBR6 = l(&sAPQl)
+var mk7yW = l(&sVXJH, &s2uhj, &sE0ex)
+var msI4L = l(&sm3qL)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var m2dtg = lh(&h2dtg, &s3GtT, &sA96y, &spcRG, &sgNMR, &sA1DY, &smnIF, &sqls2, &sJTFl, &sAV3h, &sON0W, &s3Q8R, &ssM5c, &smffJ, &sX8MO, &sAR1k, &sU6XV, &seY99, &sTj1y, &sneLP, &sxDxj, &s1klq, &s4uMG)
+var mvMKL = l(&sEEVB)
+var mXzlT = lh(&hXzlT, &sS96r, &sBxgM, &sUYYR, &sBDVZ, &sKzyQ, &sDgLs, &sIGOe, &sS3TF, &sU4SK, &sqDY1, &skZn0, &svZhR, &sJl0b, &sIqZF, &syZau, &sEMvc, &sYncK, &ssrmb, &sRQC5, &s1EHE)
+var m0SbV = l(&sTg9W)
+var m32Q2 = l(&sQ9ta, &sTTqF, &sBldM, &sYzJr, &sthEz, &s2FS9, &swgJl)
+var mgSLW = l(&svGhq)
+var mw8O9 = l(&sCSaj, &skm1r, &syU6V)
+var m03QP = l(&sy8Za)
 
-var hApp = smithy.MemberHash{Seed: 508, Slots: []uint16{
+var hFB7e = smithy.MemberHash{Seed: 508, Slots: []uint16{
 	4, 8, 0, 0, 0, 0, 29, 12, 0, 0, 13, 0, 24, 0, 0, 0, 5, 0, 0, 0, 22, 0, 0, 23,
 	6, 0, 7, 19, 0, 20, 0, 0, 0, 15, 17, 18, 21, 27, 0, 0, 0, 0, 0, 10, 25, 11, 16, 0,
 	0, 14, 3, 0, 26, 2, 1, 0, 0, 0, 28, 0, 0, 0, 9, 0,
 }}
-var hAutoBranchCreationConfig = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hJ6Xv = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 5, 0, 0, 8, 0, 0, 0, 9, 0, 0, 0, 0, 0, 10, 0, 0, 1, 0, 4, 7, 6, 0,
 	0, 0, 0, 3, 2, 0, 0, 0,
 }}
-var hBranch = smithy.MemberHash{Seed: 3549, Slots: []uint16{
+var hyx8V = smithy.MemberHash{Seed: 3549, Slots: []uint16{
 	0, 8, 16, 5, 0, 23, 17, 0, 0, 0, 0, 0, 0, 13, 0, 18, 25, 11, 27, 29, 0, 0, 0, 0,
 	7, 1, 20, 0, 28, 0, 6, 30, 19, 4, 15, 0, 21, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 10,
 	0, 9, 26, 12, 0, 0, 0, 0, 0, 24, 0, 0, 0, 3, 14, 2,
 }}
-var hDomainAssociation = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hKsVC = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	9, 0, 0, 0, 0, 7, 2, 3, 10, 0, 0, 0, 0, 0, 0, 0, 5, 0, 6, 0, 0, 0, 0, 8,
 	0, 0, 0, 4, 0, 1, 0, 11,
 }}
-var hDomainStatus = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var h1DPe = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 5, 4, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 7, 6, 0, 2, 0, 0, 0, 8, 3, 0,
 	0, 0, 0, 0, 1, 0, 0, 9,
 }}
-var hJobSummary = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hd2x4 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 10, 0, 0, 0, 9, 0, 0, 0, 0, 8, 0, 0, 5, 0, 0, 1, 0, 7, 0, 0, 0, 6, 0,
 	3, 2, 0, 4, 0, 11, 0, 0,
 }}
-var hStep = smithy.MemberHash{Seed: 24, Slots: []uint16{
+var hqqgm = smithy.MemberHash{Seed: 24, Slots: []uint16{
 	8, 11, 10, 9, 6, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 0, 0, 0, 3, 0, 0, 0,
 	0, 5, 0, 2, 0, 0, 4, 0,
 }}
-var hCreateAppRequest = smithy.MemberHash{Seed: 91, Slots: []uint16{
+var h4FQL = smithy.MemberHash{Seed: 91, Slots: []uint16{
 	0, 9, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 7, 18, 0, 10, 0, 0, 8, 5, 0, 0, 14, 20,
 	4, 0, 0, 0, 22, 19, 12, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 2, 0, 0, 0,
 	16, 17, 0, 21, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 3,
 }}
-var hCreateBranchRequest = smithy.MemberHash{Seed: 32, Slots: []uint16{
+var hUKfr = smithy.MemberHash{Seed: 32, Slots: []uint16{
 	14, 0, 0, 0, 3, 20, 0, 0, 0, 2, 0, 13, 0, 0, 0, 8, 9, 0, 0, 0, 0, 0, 0, 0,
 	19, 0, 5, 0, 0, 0, 21, 0, 0, 17, 0, 0, 0, 0, 0, 12, 0, 0, 0, 7, 0, 0, 0, 15,
 	0, 0, 0, 0, 11, 0, 18, 10, 0, 0, 1, 4, 6, 16, 0, 0,
 }}
-var hUpdateAppRequest = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var h2dtg = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	0, 0, 10, 0, 0, 0, 0, 0, 3, 0, 18, 4, 0, 0, 0, 0, 21, 0, 19, 13, 12, 0, 0, 6,
 	0, 0, 8, 2, 7, 0, 0, 16, 0, 0, 20, 0, 15, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0,
 	0, 0, 9, 0, 17, 0, 0, 14, 0, 0, 22, 5, 0, 0, 1, 0,
 }}
-var hUpdateBranchRequest = smithy.MemberHash{Seed: 32, Slots: []uint16{
+var hXzlT = smithy.MemberHash{Seed: 32, Slots: []uint16{
 	13, 0, 0, 0, 3, 19, 0, 0, 0, 2, 0, 0, 0, 0, 0, 8, 9, 0, 0, 0, 0, 0, 0, 0,
 	18, 0, 4, 0, 0, 0, 20, 0, 0, 16, 0, 0, 0, 0, 0, 12, 0, 0, 0, 7, 0, 0, 0, 14,
 	0, 0, 0, 0, 11, 0, 17, 10, 0, 0, 1, 5, 6, 15, 0, 0,
 }}
 
-var sCreateApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApp, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateApp})
-var sCreateBackendEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendEnvironment, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateBackendEnvironment})
-var sCreateBranch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBranch, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateBranch})
-var sCreateDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeployment, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateDeployment})
-var sCreateDomainAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDomainAssociation, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateDomainAssociation})
-var sCreateWebhook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebhook, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateWebhook})
-var sDeleteApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApp, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApp})
-var sDeleteBackendEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendEnvironment, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBackendEnvironment})
-var sDeleteBranch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBranch, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBranch})
-var sDeleteDomainAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainAssociation, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDomainAssociation})
-var sDeleteJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteJob, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteJob})
-var sDeleteWebhook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebhook, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteWebhook})
-var sGenerateAccessLogs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateAccessLogs, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGenerateAccessLogs})
-var sGetApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApp, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetApp})
-var sGetArtifactUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArtifactUrl, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetArtifactUrl})
-var sGetBackendEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendEnvironment, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetBackendEnvironment})
-var sGetBranch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBranch, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetBranch})
-var sGetDomainAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainAssociation, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetDomainAssociation})
-var sGetJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJob, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetJob})
-var sGetWebhook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebhook, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetWebhook})
-var sListApps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApps, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListApps})
-var sListArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArtifacts, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListArtifacts})
-var sListBackendEnvironments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBackendEnvironments, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListBackendEnvironments})
-var sListBranches = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBranches, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListBranches})
-var sListDomainAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainAssociations, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListDomainAssociations})
-var sListJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobs, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListJobs})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListWebhooks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebhooks, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eListWebhooks})
-var sStartDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeployment, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eStartDeployment})
-var sStartJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartJob, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eStartJob})
-var sStopJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopJob, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eStopJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApp, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eUpdateApp})
-var sUpdateBranch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBranch, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBranch})
-var sUpdateDomainAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainAssociation, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDomainAssociation})
-var sUpdateWebhook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWebhook, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eUpdateWebhook})
-var s_Amplify = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Amplify, Traits: &t37, Type: smithy.ShapeTypeService, Ext: &e_Amplify})
-var s_AccessToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessToken, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &e_AccessToken})
-var s_ActiveJobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActiveJobId, Type: smithy.ShapeTypeString, Ext: &e_ActiveJobId})
-var sApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApp, Members: &mApp, Type: smithy.ShapeTypeStructure, Ext: &eApp})
-var sApp_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eApp_appId})
-var sApp_appArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appArn", ID: &i_AppArn, Type: smithy.ShapeTypeString, Ext: &eApp_appArn})
-var sApp_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eApp_name})
-var sApp_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eApp_tags})
-var sApp_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eApp_description})
-var sApp_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_Repository, Type: smithy.ShapeTypeString, Ext: &eApp_repository})
-var sApp_platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &eApp_platform})
-var sApp_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &i_CreateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eApp_createTime})
-var sApp_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_UpdateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eApp_updateTime})
-var sApp_computeRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeRoleArn", ID: &i_ComputeRoleArn, Type: smithy.ShapeTypeString, Ext: &eApp_computeRoleArn})
-var sApp_iamServiceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamServiceRoleArn", ID: &i_ServiceRoleArn, Type: smithy.ShapeTypeString, Ext: &eApp_iamServiceRoleArn})
-var sApp_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eApp_environmentVariables})
-var sApp_defaultDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDomain", ID: &i_DefaultDomain, Type: smithy.ShapeTypeString, Ext: &eApp_defaultDomain})
-var sApp_enableBranchAutoBuild = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBranchAutoBuild", ID: &i_EnableBranchAutoBuild, Type: smithy.ShapeTypeBoolean, Ext: &eApp_enableBranchAutoBuild})
-var sApp_enableBranchAutoDeletion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBranchAutoDeletion", ID: &i_EnableBranchAutoDeletion, Type: smithy.ShapeTypeBoolean, Ext: &eApp_enableBranchAutoDeletion})
-var sApp_enableBasicAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBasicAuth", ID: &i_EnableBasicAuth, Type: smithy.ShapeTypeBoolean, Ext: &eApp_enableBasicAuth})
-var sApp_basicAuthCredentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "basicAuthCredentials", ID: &i_BasicAuthCredentials, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eApp_basicAuthCredentials})
-var sApp_customRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRules", ID: &i_CustomRules, Members: &m_CustomRules, Type: smithy.ShapeTypeList, Ext: &eApp_customRules})
-var sApp_productionBranch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productionBranch", ID: &iProductionBranch, Members: &mProductionBranch, Type: smithy.ShapeTypeStructure, Ext: &eApp_productionBranch})
-var sApp_buildSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildSpec", ID: &i_BuildSpec, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eApp_buildSpec})
-var sApp_customHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customHeaders", ID: &i_CustomHeaders, Type: smithy.ShapeTypeString, Ext: &eApp_customHeaders})
-var sApp_enableAutoBranchCreation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableAutoBranchCreation", ID: &i_EnableAutoBranchCreation, Type: smithy.ShapeTypeBoolean, Ext: &eApp_enableAutoBranchCreation})
-var sApp_autoBranchCreationPatterns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoBranchCreationPatterns", ID: &i_AutoBranchCreationPatterns, Members: &m_AutoBranchCreationPatterns, Type: smithy.ShapeTypeList, Ext: &eApp_autoBranchCreationPatterns})
-var sApp_autoBranchCreationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoBranchCreationConfig", ID: &iAutoBranchCreationConfig, Members: &mAutoBranchCreationConfig, Type: smithy.ShapeTypeStructure, Ext: &eApp_autoBranchCreationConfig})
-var sApp_repositoryCloneMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryCloneMethod", ID: &iRepositoryCloneMethod, Members: &mRepositoryCloneMethod, Type: smithy.ShapeTypeEnum, Ext: &eApp_repositoryCloneMethod})
-var sApp_cacheConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheConfig", ID: &iCacheConfig, Members: &mCacheConfig, Type: smithy.ShapeTypeStructure, Ext: &eApp_cacheConfig})
-var sApp_webhookCreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhookCreateTime", ID: &i_webhookCreateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eApp_webhookCreateTime})
-var sApp_wafConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wafConfiguration", ID: &iWafConfiguration, Members: &mWafConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eApp_wafConfiguration})
-var sApp_jobConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobConfig", ID: &iJobConfig, Members: &mJobConfig, Type: smithy.ShapeTypeStructure, Ext: &eApp_jobConfig})
-var s_AppArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppArn, Type: smithy.ShapeTypeString, Ext: &e_AppArn})
-var s_AppId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &e_AppId})
-var s_Apps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Apps, Members: &m_Apps, Type: smithy.ShapeTypeList, Ext: &e_Apps})
-var s_Apps_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApp, Members: &mApp, Type: smithy.ShapeTypeStructure, Ext: &e_Apps_member})
-var sArtifact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArtifact, Members: &mArtifact, Type: smithy.ShapeTypeStructure, Ext: &eArtifact})
-var sArtifact_artifactFileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactFileName", ID: &i_ArtifactFileName, Type: smithy.ShapeTypeString, Ext: &eArtifact_artifactFileName})
-var sArtifact_artifactId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactId", ID: &i_ArtifactId, Type: smithy.ShapeTypeString, Ext: &eArtifact_artifactId})
-var s_ArtifactFileName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArtifactFileName, Type: smithy.ShapeTypeString, Ext: &e_ArtifactFileName})
-var s_ArtifactId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArtifactId, Type: smithy.ShapeTypeString, Ext: &e_ArtifactId})
-var s_Artifacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Artifacts, Members: &m_Artifacts, Type: smithy.ShapeTypeList, Ext: &e_Artifacts})
-var s_Artifacts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iArtifact, Members: &mArtifact, Type: smithy.ShapeTypeStructure, Ext: &e_Artifacts_member})
-var s_ArtifactsUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArtifactsUrl, Type: smithy.ShapeTypeString, Ext: &e_ArtifactsUrl})
-var s_ArtifactUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArtifactUrl, Type: smithy.ShapeTypeString, Ext: &e_ArtifactUrl})
-var s_AssociatedResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedResource, Type: smithy.ShapeTypeString, Ext: &e_AssociatedResource})
-var s_AssociatedResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedResources, Members: &m_AssociatedResources, Type: smithy.ShapeTypeList, Ext: &e_AssociatedResources})
-var s_AssociatedResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AssociatedResource, Type: smithy.ShapeTypeString, Ext: &e_AssociatedResources_member})
-var sAutoBranchCreationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoBranchCreationConfig, Members: &mAutoBranchCreationConfig, Type: smithy.ShapeTypeStructure, Ext: &eAutoBranchCreationConfig})
-var sAutoBranchCreationConfig_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iStage, Members: &mStage, Type: smithy.ShapeTypeEnum, Ext: &eAutoBranchCreationConfig_stage})
-var sAutoBranchCreationConfig_framework = smithy.NewStaticSchema(smithy.StaticSchema{Member: "framework", ID: &i_Framework, Type: smithy.ShapeTypeString, Ext: &eAutoBranchCreationConfig_framework})
-var sAutoBranchCreationConfig_enableAutoBuild = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableAutoBuild", ID: &i_EnableAutoBuild, Type: smithy.ShapeTypeBoolean, Ext: &eAutoBranchCreationConfig_enableAutoBuild})
-var sAutoBranchCreationConfig_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eAutoBranchCreationConfig_environmentVariables})
-var sAutoBranchCreationConfig_basicAuthCredentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "basicAuthCredentials", ID: &i_BasicAuthCredentials, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eAutoBranchCreationConfig_basicAuthCredentials})
-var sAutoBranchCreationConfig_enableBasicAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBasicAuth", ID: &i_EnableBasicAuth, Type: smithy.ShapeTypeBoolean, Ext: &eAutoBranchCreationConfig_enableBasicAuth})
-var sAutoBranchCreationConfig_enablePerformanceMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enablePerformanceMode", ID: &i_EnablePerformanceMode, Type: smithy.ShapeTypeBoolean, Ext: &eAutoBranchCreationConfig_enablePerformanceMode})
-var sAutoBranchCreationConfig_buildSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildSpec", ID: &i_BuildSpec, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eAutoBranchCreationConfig_buildSpec})
-var sAutoBranchCreationConfig_enablePullRequestPreview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enablePullRequestPreview", ID: &i_EnablePullRequestPreview, Type: smithy.ShapeTypeBoolean, Ext: &eAutoBranchCreationConfig_enablePullRequestPreview})
-var sAutoBranchCreationConfig_pullRequestEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pullRequestEnvironmentName", ID: &i_PullRequestEnvironmentName, Type: smithy.ShapeTypeString, Ext: &eAutoBranchCreationConfig_pullRequestEnvironmentName})
-var s_AutoBranchCreationPattern = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoBranchCreationPattern, Type: smithy.ShapeTypeString, Ext: &e_AutoBranchCreationPattern})
-var s_AutoBranchCreationPatterns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoBranchCreationPatterns, Members: &m_AutoBranchCreationPatterns, Type: smithy.ShapeTypeList, Ext: &e_AutoBranchCreationPatterns})
-var s_AutoBranchCreationPatterns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AutoBranchCreationPattern, Type: smithy.ShapeTypeString, Ext: &e_AutoBranchCreationPatterns_member})
-var s_AutoSubDomainCreationPattern = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoSubDomainCreationPattern, Type: smithy.ShapeTypeString, Ext: &e_AutoSubDomainCreationPattern})
-var s_AutoSubDomainCreationPatterns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoSubDomainCreationPatterns, Members: &m_AutoSubDomainCreationPatterns, Type: smithy.ShapeTypeList, Ext: &e_AutoSubDomainCreationPatterns})
-var s_AutoSubDomainCreationPatterns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AutoSubDomainCreationPattern, Type: smithy.ShapeTypeString, Ext: &e_AutoSubDomainCreationPatterns_member})
-var s_AutoSubDomainIAMRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoSubDomainIAMRole, Type: smithy.ShapeTypeString, Ext: &e_AutoSubDomainIAMRole})
-var sBackend = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackend, Members: &mBackend, Type: smithy.ShapeTypeStructure, Ext: &eBackend})
-var sBackend_stackArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stackArn", ID: &i_StackArn, Type: smithy.ShapeTypeString, Ext: &eBackend_stackArn})
-var sBackendEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackendEnvironment, Members: &mBackendEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eBackendEnvironment})
-var sBackendEnvironment_backendEnvironmentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backendEnvironmentArn", ID: &i_BackendEnvironmentArn, Type: smithy.ShapeTypeString, Ext: &eBackendEnvironment_backendEnvironmentArn})
-var sBackendEnvironment_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_EnvironmentName, Type: smithy.ShapeTypeString, Ext: &eBackendEnvironment_environmentName})
-var sBackendEnvironment_stackName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stackName", ID: &i_StackName, Type: smithy.ShapeTypeString, Ext: &eBackendEnvironment_stackName})
-var sBackendEnvironment_deploymentArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentArtifacts", ID: &i_DeploymentArtifacts, Type: smithy.ShapeTypeString, Ext: &eBackendEnvironment_deploymentArtifacts})
-var sBackendEnvironment_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &i_CreateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eBackendEnvironment_createTime})
-var sBackendEnvironment_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_UpdateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eBackendEnvironment_updateTime})
-var s_BackendEnvironmentArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BackendEnvironmentArn, Type: smithy.ShapeTypeString, Ext: &e_BackendEnvironmentArn})
-var s_BackendEnvironments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BackendEnvironments, Members: &m_BackendEnvironments, Type: smithy.ShapeTypeList, Ext: &e_BackendEnvironments})
-var s_BackendEnvironments_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBackendEnvironment, Members: &mBackendEnvironment, Type: smithy.ShapeTypeStructure, Ext: &e_BackendEnvironments_member})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_message})
-var s_BasicAuthCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BasicAuthCredentials, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &e_BasicAuthCredentials})
-var sBranch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBranch, Members: &mBranch, Type: smithy.ShapeTypeStructure, Ext: &eBranch})
-var sBranch_branchArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchArn", ID: &i_BranchArn, Type: smithy.ShapeTypeString, Ext: &eBranch_branchArn})
-var sBranch_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &eBranch_branchName})
-var sBranch_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eBranch_description})
-var sBranch_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eBranch_tags})
-var sBranch_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iStage, Members: &mStage, Type: smithy.ShapeTypeEnum, Ext: &eBranch_stage})
-var sBranch_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eBranch_displayName})
-var sBranch_enableNotification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableNotification", ID: &i_EnableNotification, Type: smithy.ShapeTypeBoolean, Ext: &eBranch_enableNotification})
-var sBranch_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &i_CreateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eBranch_createTime})
-var sBranch_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_UpdateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eBranch_updateTime})
-var sBranch_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eBranch_environmentVariables})
-var sBranch_enableAutoBuild = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableAutoBuild", ID: &i_EnableAutoBuild, Type: smithy.ShapeTypeBoolean, Ext: &eBranch_enableAutoBuild})
-var sBranch_enableSkewProtection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableSkewProtection", ID: &i_EnableSkewProtection, Type: smithy.ShapeTypeBoolean, Ext: &eBranch_enableSkewProtection})
-var sBranch_customDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customDomains", ID: &i_CustomDomains, Members: &m_CustomDomains, Type: smithy.ShapeTypeList, Ext: &eBranch_customDomains})
-var sBranch_framework = smithy.NewStaticSchema(smithy.StaticSchema{Member: "framework", ID: &i_Framework, Type: smithy.ShapeTypeString, Ext: &eBranch_framework})
-var sBranch_activeJobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeJobId", ID: &i_ActiveJobId, Type: smithy.ShapeTypeString, Ext: &eBranch_activeJobId})
-var sBranch_totalNumberOfJobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalNumberOfJobs", ID: &i_TotalNumberOfJobs, Type: smithy.ShapeTypeString, Ext: &eBranch_totalNumberOfJobs})
-var sBranch_enableBasicAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBasicAuth", ID: &i_EnableBasicAuth, Type: smithy.ShapeTypeBoolean, Ext: &eBranch_enableBasicAuth})
-var sBranch_enablePerformanceMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enablePerformanceMode", ID: &i_EnablePerformanceMode, Type: smithy.ShapeTypeBoolean, Ext: &eBranch_enablePerformanceMode})
-var sBranch_thumbnailUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thumbnailUrl", ID: &i_ThumbnailUrl, Type: smithy.ShapeTypeString, Ext: &eBranch_thumbnailUrl})
-var sBranch_basicAuthCredentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "basicAuthCredentials", ID: &i_BasicAuthCredentials, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eBranch_basicAuthCredentials})
-var sBranch_buildSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildSpec", ID: &i_BuildSpec, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eBranch_buildSpec})
-var sBranch_ttl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ttl", ID: &i_TTL, Type: smithy.ShapeTypeString, Ext: &eBranch_ttl})
-var sBranch_associatedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedResources", ID: &i_AssociatedResources, Members: &m_AssociatedResources, Type: smithy.ShapeTypeList, Ext: &eBranch_associatedResources})
-var sBranch_enablePullRequestPreview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enablePullRequestPreview", ID: &i_EnablePullRequestPreview, Type: smithy.ShapeTypeBoolean, Ext: &eBranch_enablePullRequestPreview})
-var sBranch_pullRequestEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pullRequestEnvironmentName", ID: &i_PullRequestEnvironmentName, Type: smithy.ShapeTypeString, Ext: &eBranch_pullRequestEnvironmentName})
-var sBranch_destinationBranch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationBranch", ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &eBranch_destinationBranch})
-var sBranch_sourceBranch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceBranch", ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &eBranch_sourceBranch})
-var sBranch_backendEnvironmentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backendEnvironmentArn", ID: &i_BackendEnvironmentArn, Type: smithy.ShapeTypeString, Ext: &eBranch_backendEnvironmentArn})
-var sBranch_backend = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backend", ID: &iBackend, Members: &mBackend, Type: smithy.ShapeTypeStructure, Ext: &eBranch_backend})
-var sBranch_computeRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeRoleArn", ID: &i_ComputeRoleArn, Type: smithy.ShapeTypeString, Ext: &eBranch_computeRoleArn})
-var s_BranchArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BranchArn, Type: smithy.ShapeTypeString, Ext: &e_BranchArn})
-var s_Branches = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Branches, Members: &m_Branches, Type: smithy.ShapeTypeList, Ext: &e_Branches})
-var s_Branches_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBranch, Members: &mBranch, Type: smithy.ShapeTypeStructure, Ext: &e_Branches_member})
-var s_BranchName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &e_BranchName})
-var sBuildComputeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuildComputeType, Members: &mBuildComputeType, Type: smithy.ShapeTypeEnum, Ext: &eBuildComputeType})
-var sBuildComputeType_STANDARD_8GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD_8GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildComputeType_STANDARD_8GB})
-var sBuildComputeType_LARGE_16GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LARGE_16GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildComputeType_LARGE_16GB})
-var sBuildComputeType_XLARGE_72GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XLARGE_72GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBuildComputeType_XLARGE_72GB})
-var s_BuildSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildSpec, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &e_BuildSpec})
-var sCacheConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCacheConfig, Members: &mCacheConfig, Type: smithy.ShapeTypeStructure, Ext: &eCacheConfig})
-var sCacheConfig_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCacheConfigType, Members: &mCacheConfigType, Type: smithy.ShapeTypeEnum, Ext: &eCacheConfig_type})
-var sCacheConfigType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCacheConfigType, Members: &mCacheConfigType, Type: smithy.ShapeTypeEnum, Ext: &eCacheConfigType})
-var sCacheConfigType_AMPLIFY_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMPLIFY_MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheConfigType_AMPLIFY_MANAGED})
-var sCacheConfigType_AMPLIFY_MANAGED_NO_COOKIES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMPLIFY_MANAGED_NO_COOKIES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheConfigType_AMPLIFY_MANAGED_NO_COOKIES})
-var sCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificate, Members: &mCertificate, Type: smithy.ShapeTypeStructure, Ext: &eCertificate})
-var sCertificate_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCertificateType, Members: &mCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eCertificate_type})
-var sCertificate_customCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customCertificateArn", ID: &i_CertificateArn, Type: smithy.ShapeTypeString, Ext: &eCertificate_customCertificateArn})
-var sCertificate_certificateVerificationDNSRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateVerificationDNSRecord", ID: &i_CertificateVerificationDNSRecord, Type: smithy.ShapeTypeString, Ext: &eCertificate_certificateVerificationDNSRecord})
-var s_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateArn, Type: smithy.ShapeTypeString, Ext: &e_CertificateArn})
-var sCertificateSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateSettings, Members: &mCertificateSettings, Type: smithy.ShapeTypeStructure, Ext: &eCertificateSettings})
-var sCertificateSettings_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCertificateType, Members: &mCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eCertificateSettings_type})
-var sCertificateSettings_customCertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customCertificateArn", ID: &i_CertificateArn, Type: smithy.ShapeTypeString, Ext: &eCertificateSettings_customCertificateArn})
-var sCertificateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateType, Members: &mCertificateType, Type: smithy.ShapeTypeEnum, Ext: &eCertificateType})
-var sCertificateType_AMPLIFY_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMPLIFY_MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateType_AMPLIFY_MANAGED})
-var sCertificateType_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateType_CUSTOM})
-var s_CertificateVerificationDNSRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateVerificationDNSRecord, Type: smithy.ShapeTypeString, Ext: &e_CertificateVerificationDNSRecord})
-var s_Code = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Code, Type: smithy.ShapeTypeString, Ext: &e_Code})
-var s_CommitId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommitId, Type: smithy.ShapeTypeString, Ext: &e_CommitId})
-var s_CommitMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommitMessage, Type: smithy.ShapeTypeString, Ext: &e_CommitMessage})
-var s_CommitTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommitTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_CommitTime})
-var s_ComputeRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComputeRoleArn, Type: smithy.ShapeTypeString, Ext: &e_ComputeRoleArn})
-var s_Condition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Condition, Type: smithy.ShapeTypeString, Ext: &e_Condition})
-var s_Context = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Context, Type: smithy.ShapeTypeString, Ext: &e_Context})
-var s_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreateTime})
-var s_CustomDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomDomain, Type: smithy.ShapeTypeString, Ext: &e_CustomDomain})
-var s_CustomDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomDomains, Members: &m_CustomDomains, Type: smithy.ShapeTypeList, Ext: &e_CustomDomains})
-var s_CustomDomains_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CustomDomain, Type: smithy.ShapeTypeString, Ext: &e_CustomDomains_member})
-var s_CustomHeaders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomHeaders, Type: smithy.ShapeTypeString, Ext: &e_CustomHeaders})
-var sCustomRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomRule, Members: &mCustomRule, Type: smithy.ShapeTypeStructure, Ext: &eCustomRule})
-var sCustomRule_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &eCustomRule_source})
-var sCustomRule_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &i_Target, Type: smithy.ShapeTypeString, Ext: &eCustomRule_target})
-var sCustomRule_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eCustomRule_status})
-var sCustomRule_condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "condition", ID: &i_Condition, Type: smithy.ShapeTypeString, Ext: &eCustomRule_condition})
-var s_CustomRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomRules, Members: &m_CustomRules, Type: smithy.ShapeTypeList, Ext: &e_CustomRules})
-var s_CustomRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCustomRule, Members: &mCustomRule, Type: smithy.ShapeTypeStructure, Ext: &e_CustomRules_member})
-var s_DefaultDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefaultDomain, Type: smithy.ShapeTypeString, Ext: &e_DefaultDomain})
-var sDependentServiceFailureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDependentServiceFailureException, Members: &mDependentServiceFailureException, Traits: &t41, Type: smithy.ShapeTypeStructure, Ext: &eDependentServiceFailureException})
-var sDependentServiceFailureException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDependentServiceFailureException_message})
-var s_DeploymentArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentArtifacts, Type: smithy.ShapeTypeString, Ext: &e_DeploymentArtifacts})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &e_DisplayName})
-var s_DNSRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DNSRecord, Type: smithy.ShapeTypeString, Ext: &e_DNSRecord})
-var sDomainAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainAssociation, Members: &mDomainAssociation, Type: smithy.ShapeTypeStructure, Ext: &eDomainAssociation})
-var sDomainAssociation_domainAssociationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainAssociationArn", ID: &i_DomainAssociationArn, Type: smithy.ShapeTypeString, Ext: &eDomainAssociation_domainAssociationArn})
-var sDomainAssociation_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDomainAssociation_domainName})
-var sDomainAssociation_enableAutoSubDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableAutoSubDomain", ID: &i_EnableAutoSubDomain, Type: smithy.ShapeTypeBoolean, Ext: &eDomainAssociation_enableAutoSubDomain})
-var sDomainAssociation_autoSubDomainCreationPatterns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoSubDomainCreationPatterns", ID: &i_AutoSubDomainCreationPatterns, Members: &m_AutoSubDomainCreationPatterns, Type: smithy.ShapeTypeList, Ext: &eDomainAssociation_autoSubDomainCreationPatterns})
-var sDomainAssociation_autoSubDomainIAMRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoSubDomainIAMRole", ID: &i_AutoSubDomainIAMRole, Type: smithy.ShapeTypeString, Ext: &eDomainAssociation_autoSubDomainIAMRole})
-var sDomainAssociation_domainStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainStatus", ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainAssociation_domainStatus})
-var sDomainAssociation_updateStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateStatus", ID: &iUpdateStatus, Members: &mUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainAssociation_updateStatus})
-var sDomainAssociation_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &eDomainAssociation_statusReason})
-var sDomainAssociation_certificateVerificationDNSRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateVerificationDNSRecord", ID: &i_CertificateVerificationDNSRecord, Type: smithy.ShapeTypeString, Ext: &eDomainAssociation_certificateVerificationDNSRecord})
-var sDomainAssociation_subDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subDomains", ID: &i_SubDomains, Members: &m_SubDomains, Type: smithy.ShapeTypeList, Ext: &eDomainAssociation_subDomains})
-var sDomainAssociation_certificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificate", ID: &iCertificate, Members: &mCertificate, Type: smithy.ShapeTypeStructure, Ext: &eDomainAssociation_certificate})
-var s_DomainAssociationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainAssociationArn, Type: smithy.ShapeTypeString, Ext: &e_DomainAssociationArn})
-var s_DomainAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainAssociations, Members: &m_DomainAssociations, Type: smithy.ShapeTypeList, Ext: &e_DomainAssociations})
-var s_DomainAssociations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainAssociation, Members: &mDomainAssociation, Type: smithy.ShapeTypeStructure, Ext: &e_DomainAssociations_member})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var s_DomainPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainPrefix, Type: smithy.ShapeTypeString, Ext: &e_DomainPrefix})
-var sDomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainStatus})
-var sDomainStatus_PENDING_VERIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_VERIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_PENDING_VERIFICATION})
-var sDomainStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_IN_PROGRESS})
-var sDomainStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_AVAILABLE})
-var sDomainStatus_IMPORTING_CUSTOM_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORTING_CUSTOM_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_IMPORTING_CUSTOM_CERTIFICATE})
-var sDomainStatus_PENDING_DEPLOYMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DEPLOYMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_PENDING_DEPLOYMENT})
-var sDomainStatus_AWAITING_APP_CNAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWAITING_APP_CNAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_AWAITING_APP_CNAME})
-var sDomainStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_FAILED})
-var sDomainStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_CREATING})
-var sDomainStatus_REQUESTING_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUESTING_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_REQUESTING_CERTIFICATE})
-var sDomainStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_UPDATING})
-var s_EnableAutoBranchCreation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableAutoBranchCreation, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableAutoBranchCreation})
-var s_EnableAutoBuild = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableAutoBuild, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableAutoBuild})
-var s_EnableAutoSubDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableAutoSubDomain, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableAutoSubDomain})
-var s_EnableBasicAuth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableBasicAuth, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableBasicAuth})
-var s_EnableBranchAutoBuild = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableBranchAutoBuild, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableBranchAutoBuild})
-var s_EnableBranchAutoDeletion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableBranchAutoDeletion, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableBranchAutoDeletion})
-var s_EnableNotification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableNotification, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableNotification})
-var s_EnablePerformanceMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnablePerformanceMode, Type: smithy.ShapeTypeBoolean, Ext: &e_EnablePerformanceMode})
-var s_EnablePullRequestPreview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnablePullRequestPreview, Type: smithy.ShapeTypeBoolean, Ext: &e_EnablePullRequestPreview})
-var s_EnableSkewProtection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnableSkewProtection, Type: smithy.ShapeTypeBoolean, Ext: &e_EnableSkewProtection})
-var s_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_EndTime})
-var s_EnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentName, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentName})
-var s_EnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &e_EnvironmentVariables})
-var s_EnvironmentVariables_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EnvKey, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentVariables_key})
-var s_EnvironmentVariables_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EnvValue, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentVariables_value})
-var s_EnvKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvKey, Type: smithy.ShapeTypeString, Ext: &e_EnvKey})
-var s_EnvValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvValue, Type: smithy.ShapeTypeString, Ext: &e_EnvValue})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_FileMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileMap, Members: &m_FileMap, Type: smithy.ShapeTypeMap, Ext: &e_FileMap})
-var s_FileMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_FileName, Type: smithy.ShapeTypeString, Ext: &e_FileMap_key})
-var s_FileMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_MD5Hash, Type: smithy.ShapeTypeString, Ext: &e_FileMap_value})
-var s_FileName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileName, Type: smithy.ShapeTypeString, Ext: &e_FileName})
-var s_FileUploadUrls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileUploadUrls, Members: &m_FileUploadUrls, Type: smithy.ShapeTypeMap, Ext: &e_FileUploadUrls})
-var s_FileUploadUrls_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_FileName, Type: smithy.ShapeTypeString, Ext: &e_FileUploadUrls_key})
-var s_FileUploadUrls_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_UploadUrl, Type: smithy.ShapeTypeString, Ext: &e_FileUploadUrls_value})
-var s_Framework = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Framework, Type: smithy.ShapeTypeString, Ext: &e_Framework})
-var sInternalFailureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalFailureException, Members: &mInternalFailureException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eInternalFailureException})
-var sInternalFailureException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalFailureException_message})
-var sJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJob, Members: &mJob, Type: smithy.ShapeTypeStructure, Ext: &eJob})
-var sJob_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eJob_summary})
-var sJob_steps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "steps", ID: &i_Steps, Members: &m_Steps, Type: smithy.ShapeTypeList, Ext: &eJob_steps})
-var s_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &e_JobArn})
-var sJobConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobConfig, Members: &mJobConfig, Type: smithy.ShapeTypeStructure, Ext: &eJobConfig})
-var sJobConfig_buildComputeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildComputeType", ID: &iBuildComputeType, Members: &mBuildComputeType, Type: smithy.ShapeTypeEnum, Ext: &eJobConfig_buildComputeType})
-var s_JobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &e_JobId})
-var s_JobReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobReason, Type: smithy.ShapeTypeString, Ext: &e_JobReason})
-var sJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eJobStatus})
-var sJobStatus_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_CREATED})
-var sJobStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_PENDING})
-var sJobStatus_PROVISIONING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVISIONING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_PROVISIONING})
-var sJobStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_RUNNING})
-var sJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_FAILED})
-var sJobStatus_SUCCEED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_SUCCEED})
-var sJobStatus_CANCELLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_CANCELLING})
-var sJobStatus_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_CANCELLED})
-var s_JobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobSummaries, Members: &m_JobSummaries, Type: smithy.ShapeTypeList, Ext: &e_JobSummaries})
-var s_JobSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_JobSummaries_member})
-var sJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eJobSummary})
-var sJobSummary_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eJobSummary_jobArn})
-var sJobSummary_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eJobSummary_jobId})
-var sJobSummary_commitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commitId", ID: &i_CommitId, Type: smithy.ShapeTypeString, Ext: &eJobSummary_commitId})
-var sJobSummary_commitMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commitMessage", ID: &i_CommitMessage, Type: smithy.ShapeTypeString, Ext: &eJobSummary_commitMessage})
-var sJobSummary_commitTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commitTime", ID: &i_CommitTime, Type: smithy.ShapeTypeTimestamp, Ext: &eJobSummary_commitTime})
-var sJobSummary_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eJobSummary_startTime})
-var sJobSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eJobSummary_status})
-var sJobSummary_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_EndTime, Type: smithy.ShapeTypeTimestamp, Ext: &eJobSummary_endTime})
-var sJobSummary_jobType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobType", ID: &iJobType, Members: &mJobType, Type: smithy.ShapeTypeEnum, Ext: &eJobSummary_jobType})
-var sJobSummary_sourceUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceUrl", ID: &i_SourceUrl, Type: smithy.ShapeTypeString, Ext: &eJobSummary_sourceUrl})
-var sJobSummary_sourceUrlType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceUrlType", ID: &iSourceUrlType, Members: &mSourceUrlType, Type: smithy.ShapeTypeEnum, Ext: &eJobSummary_sourceUrlType})
-var sJobType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobType, Members: &mJobType, Type: smithy.ShapeTypeEnum, Ext: &eJobType})
-var sJobType_RELEASE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RELEASE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobType_RELEASE})
-var sJobType_RETRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobType_RETRY})
-var sJobType_MANUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobType_MANUAL})
-var sJobType_WEB_HOOK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEB_HOOK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobType_WEB_HOOK})
-var s_LastDeployTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastDeployTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_LastDeployTime})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_LogUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogUrl, Type: smithy.ShapeTypeString, Ext: &e_LogUrl})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MaxResultsForListApps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResultsForListApps, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResultsForListApps})
-var s_MD5Hash = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MD5Hash, Type: smithy.ShapeTypeString, Ext: &e_MD5Hash})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_message})
-var s_OauthToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OauthToken, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &e_OauthToken})
-var sPlatform = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &ePlatform})
-var sPlatform_WEB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatform_WEB})
-var sPlatform_WEB_DYNAMIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEB_DYNAMIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatform_WEB_DYNAMIC})
-var sPlatform_WEB_COMPUTE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEB_COMPUTE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatform_WEB_COMPUTE})
-var sProductionBranch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProductionBranch, Members: &mProductionBranch, Type: smithy.ShapeTypeStructure, Ext: &eProductionBranch})
-var sProductionBranch_lastDeployTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeployTime", ID: &i_LastDeployTime, Type: smithy.ShapeTypeTimestamp, Ext: &eProductionBranch_lastDeployTime})
-var sProductionBranch_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eProductionBranch_status})
-var sProductionBranch_thumbnailUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thumbnailUrl", ID: &i_ThumbnailUrl, Type: smithy.ShapeTypeString, Ext: &eProductionBranch_thumbnailUrl})
-var sProductionBranch_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &eProductionBranch_branchName})
-var s_PullRequestEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PullRequestEnvironmentName, Type: smithy.ShapeTypeString, Ext: &e_PullRequestEnvironmentName})
-var s_Repository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Repository, Type: smithy.ShapeTypeString, Ext: &e_Repository})
-var sRepositoryCloneMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryCloneMethod, Members: &mRepositoryCloneMethod, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryCloneMethod})
-var sRepositoryCloneMethod_SSH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryCloneMethod_SSH})
-var sRepositoryCloneMethod_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryCloneMethod_TOKEN})
-var sRepositoryCloneMethod_SIGV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIGV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryCloneMethod_SIGV4})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_Code, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_code})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_Screenshots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Screenshots, Members: &m_Screenshots, Type: smithy.ShapeTypeMap, Ext: &e_Screenshots})
-var s_Screenshots_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ThumbnailName, Type: smithy.ShapeTypeString, Ext: &e_Screenshots_key})
-var s_Screenshots_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ThumbnailUrl, Type: smithy.ShapeTypeString, Ext: &e_Screenshots_value})
-var s_ServiceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceRoleArn, Type: smithy.ShapeTypeString, Ext: &e_ServiceRoleArn})
-var s_Source = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Source, Type: smithy.ShapeTypeString, Ext: &e_Source})
-var s_SourceUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceUrl, Type: smithy.ShapeTypeString, Ext: &e_SourceUrl})
-var sSourceUrlType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceUrlType, Members: &mSourceUrlType, Type: smithy.ShapeTypeEnum, Ext: &eSourceUrlType})
-var sSourceUrlType_ZIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceUrlType_ZIP})
-var sSourceUrlType_BUCKET_PREFIX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUCKET_PREFIX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceUrlType_BUCKET_PREFIX})
-var s_StackArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StackArn, Type: smithy.ShapeTypeString, Ext: &e_StackArn})
-var s_StackName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StackName, Type: smithy.ShapeTypeString, Ext: &e_StackName})
-var sStage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStage, Members: &mStage, Type: smithy.ShapeTypeEnum, Ext: &eStage})
-var sStage_PRODUCTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStage_PRODUCTION})
-var sStage_BETA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BETA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStage_BETA})
-var sStage_DEVELOPMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVELOPMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStage_DEVELOPMENT})
-var sStage_EXPERIMENTAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPERIMENTAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStage_EXPERIMENTAL})
-var sStage_PULL_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PULL_REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStage_PULL_REQUEST})
-var s_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_StartTime})
-var s_Status = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &e_Status})
-var s_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &e_StatusReason})
-var sStep = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStep, Members: &mStep, Type: smithy.ShapeTypeStructure, Ext: &eStep})
-var sStep_stepName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stepName", ID: &i_StepName, Type: smithy.ShapeTypeString, Ext: &eStep_stepName})
-var sStep_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eStep_startTime})
-var sStep_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eStep_status})
-var sStep_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_EndTime, Type: smithy.ShapeTypeTimestamp, Ext: &eStep_endTime})
-var sStep_logUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logUrl", ID: &i_LogUrl, Type: smithy.ShapeTypeString, Ext: &eStep_logUrl})
-var sStep_artifactsUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactsUrl", ID: &i_ArtifactsUrl, Type: smithy.ShapeTypeString, Ext: &eStep_artifactsUrl})
-var sStep_testArtifactsUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testArtifactsUrl", ID: &i_TestArtifactsUrl, Type: smithy.ShapeTypeString, Ext: &eStep_testArtifactsUrl})
-var sStep_testConfigUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testConfigUrl", ID: &i_TestConfigUrl, Type: smithy.ShapeTypeString, Ext: &eStep_testConfigUrl})
-var sStep_screenshots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "screenshots", ID: &i_Screenshots, Members: &m_Screenshots, Type: smithy.ShapeTypeMap, Ext: &eStep_screenshots})
-var sStep_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &eStep_statusReason})
-var sStep_context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "context", ID: &i_Context, Type: smithy.ShapeTypeString, Ext: &eStep_context})
-var s_StepName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StepName, Type: smithy.ShapeTypeString, Ext: &e_StepName})
-var s_Steps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Steps, Members: &m_Steps, Type: smithy.ShapeTypeList, Ext: &e_Steps})
-var s_Steps_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStep, Members: &mStep, Type: smithy.ShapeTypeStructure, Ext: &e_Steps_member})
-var sSubDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubDomain, Members: &mSubDomain, Type: smithy.ShapeTypeStructure, Ext: &eSubDomain})
-var sSubDomain_subDomainSetting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subDomainSetting", ID: &iSubDomainSetting, Members: &mSubDomainSetting, Type: smithy.ShapeTypeStructure, Ext: &eSubDomain_subDomainSetting})
-var sSubDomain_verified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "verified", ID: &i_Verified, Type: smithy.ShapeTypeBoolean, Ext: &eSubDomain_verified})
-var sSubDomain_dnsRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dnsRecord", ID: &i_DNSRecord, Type: smithy.ShapeTypeString, Ext: &eSubDomain_dnsRecord})
-var s_SubDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubDomains, Members: &m_SubDomains, Type: smithy.ShapeTypeList, Ext: &e_SubDomains})
-var s_SubDomains_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubDomain, Members: &mSubDomain, Type: smithy.ShapeTypeStructure, Ext: &e_SubDomains_member})
-var sSubDomainSetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubDomainSetting, Members: &mSubDomainSetting, Type: smithy.ShapeTypeStructure, Ext: &eSubDomainSetting})
-var sSubDomainSetting_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_DomainPrefix, Type: smithy.ShapeTypeString, Ext: &eSubDomainSetting_prefix})
-var sSubDomainSetting_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &eSubDomainSetting_branchName})
-var s_SubDomainSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubDomainSettings, Members: &m_SubDomainSettings, Type: smithy.ShapeTypeList, Ext: &e_SubDomainSettings})
-var s_SubDomainSettings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubDomainSetting, Members: &mSubDomainSetting, Type: smithy.ShapeTypeStructure, Ext: &e_SubDomainSettings_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_Target = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Target, Type: smithy.ShapeTypeString, Ext: &e_Target})
-var s_TestArtifactsUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestArtifactsUrl, Type: smithy.ShapeTypeString, Ext: &e_TestArtifactsUrl})
-var s_TestConfigUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestConfigUrl, Type: smithy.ShapeTypeString, Ext: &e_TestConfigUrl})
-var s_ThumbnailName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThumbnailName, Type: smithy.ShapeTypeString, Ext: &e_ThumbnailName})
-var s_ThumbnailUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThumbnailUrl, Type: smithy.ShapeTypeString, Ext: &e_ThumbnailUrl})
-var s_TotalNumberOfJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TotalNumberOfJobs, Type: smithy.ShapeTypeString, Ext: &e_TotalNumberOfJobs})
-var s_TTL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TTL, Type: smithy.ShapeTypeString, Ext: &e_TTL})
-var sUnauthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedException, Members: &mUnauthorizedException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedException})
-var sUnauthorizedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedException_message})
-var sUpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateStatus, Members: &mUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateStatus})
-var sUpdateStatus_REQUESTING_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUESTING_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_REQUESTING_CERTIFICATE})
-var sUpdateStatus_PENDING_VERIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_VERIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_PENDING_VERIFICATION})
-var sUpdateStatus_IMPORTING_CUSTOM_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORTING_CUSTOM_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_IMPORTING_CUSTOM_CERTIFICATE})
-var sUpdateStatus_PENDING_DEPLOYMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DEPLOYMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_PENDING_DEPLOYMENT})
-var sUpdateStatus_AWAITING_APP_CNAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWAITING_APP_CNAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_AWAITING_APP_CNAME})
-var sUpdateStatus_UPDATE_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_UPDATE_COMPLETE})
-var sUpdateStatus_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateStatus_UPDATE_FAILED})
-var s_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_UpdateTime})
-var s_UploadUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UploadUrl, Type: smithy.ShapeTypeString, Ext: &e_UploadUrl})
-var s_Verified = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Verified, Type: smithy.ShapeTypeBoolean, Ext: &e_Verified})
-var sWafConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWafConfiguration, Members: &mWafConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWafConfiguration})
-var sWafConfiguration_webAclArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webAclArn", ID: &i_WebAclArn, Type: smithy.ShapeTypeString, Ext: &eWafConfiguration_webAclArn})
-var sWafConfiguration_wafStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "wafStatus", ID: &iWafStatus, Members: &mWafStatus, Type: smithy.ShapeTypeEnum, Ext: &eWafConfiguration_wafStatus})
-var sWafConfiguration_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &i_StatusReason, Type: smithy.ShapeTypeString, Ext: &eWafConfiguration_statusReason})
-var sWafStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWafStatus, Members: &mWafStatus, Type: smithy.ShapeTypeEnum, Ext: &eWafStatus})
-var sWafStatus_ASSOCIATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafStatus_ASSOCIATING})
-var sWafStatus_ASSOCIATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafStatus_ASSOCIATION_FAILED})
-var sWafStatus_ASSOCIATION_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATION_SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafStatus_ASSOCIATION_SUCCESS})
-var sWafStatus_DISASSOCIATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISASSOCIATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafStatus_DISASSOCIATING})
-var sWafStatus_DISASSOCIATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISASSOCIATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWafStatus_DISASSOCIATION_FAILED})
-var s_WebAclArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WebAclArn, Type: smithy.ShapeTypeString, Ext: &e_WebAclArn})
-var sWebhook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWebhook, Members: &mWebhook, Type: smithy.ShapeTypeStructure, Ext: &eWebhook})
-var sWebhook_webhookArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhookArn", ID: &i_WebhookArn, Type: smithy.ShapeTypeString, Ext: &eWebhook_webhookArn})
-var sWebhook_webhookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhookId", ID: &i_WebhookId, Type: smithy.ShapeTypeString, Ext: &eWebhook_webhookId})
-var sWebhook_webhookUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhookUrl", ID: &i_WebhookUrl, Type: smithy.ShapeTypeString, Ext: &eWebhook_webhookUrl})
-var sWebhook_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eWebhook_appId})
-var sWebhook_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &eWebhook_branchName})
-var sWebhook_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eWebhook_description})
-var sWebhook_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &i_CreateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eWebhook_createTime})
-var sWebhook_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_UpdateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eWebhook_updateTime})
-var s_WebhookArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WebhookArn, Type: smithy.ShapeTypeString, Ext: &e_WebhookArn})
-var s_webhookCreateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_webhookCreateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_webhookCreateTime})
-var s_WebhookId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WebhookId, Type: smithy.ShapeTypeString, Ext: &e_WebhookId})
-var s_Webhooks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Webhooks, Members: &m_Webhooks, Type: smithy.ShapeTypeList, Ext: &e_Webhooks})
-var s_Webhooks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWebhook, Members: &mWebhook, Type: smithy.ShapeTypeStructure, Ext: &e_Webhooks_member})
-var s_WebhookUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WebhookUrl, Type: smithy.ShapeTypeString, Ext: &e_WebhookUrl})
-var sCreateAppRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppRequest, Members: &mCreateAppRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppRequest})
-var sCreateAppRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_name})
-var sCreateAppRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_description})
-var sCreateAppRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_Repository, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_repository})
-var sCreateAppRequest_platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &eCreateAppRequest_platform})
-var sCreateAppRequest_computeRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeRoleArn", ID: &i_ComputeRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_computeRoleArn})
-var sCreateAppRequest_iamServiceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamServiceRoleArn", ID: &i_ServiceRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_iamServiceRoleArn})
-var sCreateAppRequest_oauthToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthToken", ID: &i_OauthToken, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_oauthToken})
-var sCreateAppRequest_accessToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessToken", ID: &i_AccessToken, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_accessToken})
-var sCreateAppRequest_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eCreateAppRequest_environmentVariables})
-var sCreateAppRequest_enableBranchAutoBuild = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBranchAutoBuild", ID: &i_EnableBranchAutoBuild, Type: smithy.ShapeTypeBoolean, Ext: &eCreateAppRequest_enableBranchAutoBuild})
-var sCreateAppRequest_enableBranchAutoDeletion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBranchAutoDeletion", ID: &i_EnableBranchAutoDeletion, Type: smithy.ShapeTypeBoolean, Ext: &eCreateAppRequest_enableBranchAutoDeletion})
-var sCreateAppRequest_enableBasicAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBasicAuth", ID: &i_EnableBasicAuth, Type: smithy.ShapeTypeBoolean, Ext: &eCreateAppRequest_enableBasicAuth})
-var sCreateAppRequest_basicAuthCredentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "basicAuthCredentials", ID: &i_BasicAuthCredentials, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_basicAuthCredentials})
-var sCreateAppRequest_customRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRules", ID: &i_CustomRules, Members: &m_CustomRules, Type: smithy.ShapeTypeList, Ext: &eCreateAppRequest_customRules})
-var sCreateAppRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateAppRequest_tags})
-var sCreateAppRequest_buildSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildSpec", ID: &i_BuildSpec, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_buildSpec})
-var sCreateAppRequest_customHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customHeaders", ID: &i_CustomHeaders, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_customHeaders})
-var sCreateAppRequest_enableAutoBranchCreation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableAutoBranchCreation", ID: &i_EnableAutoBranchCreation, Type: smithy.ShapeTypeBoolean, Ext: &eCreateAppRequest_enableAutoBranchCreation})
-var sCreateAppRequest_autoBranchCreationPatterns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoBranchCreationPatterns", ID: &i_AutoBranchCreationPatterns, Members: &m_AutoBranchCreationPatterns, Type: smithy.ShapeTypeList, Ext: &eCreateAppRequest_autoBranchCreationPatterns})
-var sCreateAppRequest_autoBranchCreationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoBranchCreationConfig", ID: &iAutoBranchCreationConfig, Members: &mAutoBranchCreationConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppRequest_autoBranchCreationConfig})
-var sCreateAppRequest_jobConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobConfig", ID: &iJobConfig, Members: &mJobConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppRequest_jobConfig})
-var sCreateAppRequest_cacheConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheConfig", ID: &iCacheConfig, Members: &mCacheConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppRequest_cacheConfig})
-var sCreateAppResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppResult, Members: &mCreateAppResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppResult})
-var sCreateAppResult_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &iApp, Members: &mApp, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppResult_app})
-var sCreateBackendEnvironmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendEnvironmentRequest, Members: &mCreateBackendEnvironmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendEnvironmentRequest})
-var sCreateBackendEnvironmentRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateBackendEnvironmentRequest_appId})
-var sCreateBackendEnvironmentRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_EnvironmentName, Type: smithy.ShapeTypeString, Ext: &eCreateBackendEnvironmentRequest_environmentName})
-var sCreateBackendEnvironmentRequest_stackName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stackName", ID: &i_StackName, Type: smithy.ShapeTypeString, Ext: &eCreateBackendEnvironmentRequest_stackName})
-var sCreateBackendEnvironmentRequest_deploymentArtifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentArtifacts", ID: &i_DeploymentArtifacts, Type: smithy.ShapeTypeString, Ext: &eCreateBackendEnvironmentRequest_deploymentArtifacts})
-var sCreateBackendEnvironmentResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBackendEnvironmentResult, Members: &mCreateBackendEnvironmentResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendEnvironmentResult})
-var sCreateBackendEnvironmentResult_backendEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backendEnvironment", ID: &iBackendEnvironment, Members: &mBackendEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eCreateBackendEnvironmentResult_backendEnvironment})
-var sCreateBranchRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBranchRequest, Members: &mCreateBranchRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBranchRequest})
-var sCreateBranchRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateBranchRequest_appId})
-var sCreateBranchRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &eCreateBranchRequest_branchName})
-var sCreateBranchRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateBranchRequest_description})
-var sCreateBranchRequest_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iStage, Members: &mStage, Type: smithy.ShapeTypeEnum, Ext: &eCreateBranchRequest_stage})
-var sCreateBranchRequest_framework = smithy.NewStaticSchema(smithy.StaticSchema{Member: "framework", ID: &i_Framework, Type: smithy.ShapeTypeString, Ext: &eCreateBranchRequest_framework})
-var sCreateBranchRequest_enableNotification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableNotification", ID: &i_EnableNotification, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBranchRequest_enableNotification})
-var sCreateBranchRequest_enableAutoBuild = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableAutoBuild", ID: &i_EnableAutoBuild, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBranchRequest_enableAutoBuild})
-var sCreateBranchRequest_enableSkewProtection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableSkewProtection", ID: &i_EnableSkewProtection, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBranchRequest_enableSkewProtection})
-var sCreateBranchRequest_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eCreateBranchRequest_environmentVariables})
-var sCreateBranchRequest_basicAuthCredentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "basicAuthCredentials", ID: &i_BasicAuthCredentials, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateBranchRequest_basicAuthCredentials})
-var sCreateBranchRequest_enableBasicAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBasicAuth", ID: &i_EnableBasicAuth, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBranchRequest_enableBasicAuth})
-var sCreateBranchRequest_enablePerformanceMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enablePerformanceMode", ID: &i_EnablePerformanceMode, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBranchRequest_enablePerformanceMode})
-var sCreateBranchRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateBranchRequest_tags})
-var sCreateBranchRequest_buildSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildSpec", ID: &i_BuildSpec, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateBranchRequest_buildSpec})
-var sCreateBranchRequest_ttl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ttl", ID: &i_TTL, Type: smithy.ShapeTypeString, Ext: &eCreateBranchRequest_ttl})
-var sCreateBranchRequest_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eCreateBranchRequest_displayName})
-var sCreateBranchRequest_enablePullRequestPreview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enablePullRequestPreview", ID: &i_EnablePullRequestPreview, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBranchRequest_enablePullRequestPreview})
-var sCreateBranchRequest_pullRequestEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pullRequestEnvironmentName", ID: &i_PullRequestEnvironmentName, Type: smithy.ShapeTypeString, Ext: &eCreateBranchRequest_pullRequestEnvironmentName})
-var sCreateBranchRequest_backendEnvironmentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backendEnvironmentArn", ID: &i_BackendEnvironmentArn, Type: smithy.ShapeTypeString, Ext: &eCreateBranchRequest_backendEnvironmentArn})
-var sCreateBranchRequest_backend = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backend", ID: &iBackend, Members: &mBackend, Type: smithy.ShapeTypeStructure, Ext: &eCreateBranchRequest_backend})
-var sCreateBranchRequest_computeRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeRoleArn", ID: &i_ComputeRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateBranchRequest_computeRoleArn})
-var sCreateBranchResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBranchResult, Members: &mCreateBranchResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateBranchResult})
-var sCreateBranchResult_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &iBranch, Members: &mBranch, Type: smithy.ShapeTypeStructure, Ext: &eCreateBranchResult_branch})
-var sCreateDeploymentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeploymentRequest, Members: &mCreateDeploymentRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeploymentRequest})
-var sCreateDeploymentRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentRequest_appId})
-var sCreateDeploymentRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentRequest_branchName})
-var sCreateDeploymentRequest_fileMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileMap", ID: &i_FileMap, Members: &m_FileMap, Type: smithy.ShapeTypeMap, Ext: &eCreateDeploymentRequest_fileMap})
-var sCreateDeploymentResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDeploymentResult, Members: &mCreateDeploymentResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateDeploymentResult})
-var sCreateDeploymentResult_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentResult_jobId})
-var sCreateDeploymentResult_fileUploadUrls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileUploadUrls", ID: &i_FileUploadUrls, Members: &m_FileUploadUrls, Type: smithy.ShapeTypeMap, Ext: &eCreateDeploymentResult_fileUploadUrls})
-var sCreateDeploymentResult_zipUploadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zipUploadUrl", ID: &i_UploadUrl, Type: smithy.ShapeTypeString, Ext: &eCreateDeploymentResult_zipUploadUrl})
-var sCreateDomainAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDomainAssociationRequest, Members: &mCreateDomainAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainAssociationRequest})
-var sCreateDomainAssociationRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateDomainAssociationRequest_appId})
-var sCreateDomainAssociationRequest_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCreateDomainAssociationRequest_domainName})
-var sCreateDomainAssociationRequest_enableAutoSubDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableAutoSubDomain", ID: &i_EnableAutoSubDomain, Type: smithy.ShapeTypeBoolean, Ext: &eCreateDomainAssociationRequest_enableAutoSubDomain})
-var sCreateDomainAssociationRequest_subDomainSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subDomainSettings", ID: &i_SubDomainSettings, Members: &m_SubDomainSettings, Type: smithy.ShapeTypeList, Ext: &eCreateDomainAssociationRequest_subDomainSettings})
-var sCreateDomainAssociationRequest_autoSubDomainCreationPatterns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoSubDomainCreationPatterns", ID: &i_AutoSubDomainCreationPatterns, Members: &m_AutoSubDomainCreationPatterns, Type: smithy.ShapeTypeList, Ext: &eCreateDomainAssociationRequest_autoSubDomainCreationPatterns})
-var sCreateDomainAssociationRequest_autoSubDomainIAMRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoSubDomainIAMRole", ID: &i_AutoSubDomainIAMRole, Type: smithy.ShapeTypeString, Ext: &eCreateDomainAssociationRequest_autoSubDomainIAMRole})
-var sCreateDomainAssociationRequest_certificateSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateSettings", ID: &iCertificateSettings, Members: &mCertificateSettings, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainAssociationRequest_certificateSettings})
-var sCreateDomainAssociationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDomainAssociationResult, Members: &mCreateDomainAssociationResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainAssociationResult})
-var sCreateDomainAssociationResult_domainAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainAssociation", ID: &iDomainAssociation, Members: &mDomainAssociation, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainAssociationResult_domainAssociation})
-var sCreateWebhookRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebhookRequest, Members: &mCreateWebhookRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebhookRequest})
-var sCreateWebhookRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eCreateWebhookRequest_appId})
-var sCreateWebhookRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &eCreateWebhookRequest_branchName})
-var sCreateWebhookRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateWebhookRequest_description})
-var sCreateWebhookResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateWebhookResult, Members: &mCreateWebhookResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebhookResult})
-var sCreateWebhookResult_webhook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhook", ID: &iWebhook, Members: &mWebhook, Type: smithy.ShapeTypeStructure, Ext: &eCreateWebhookResult_webhook})
-var sDeleteAppRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppRequest, Members: &mDeleteAppRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAppRequest})
-var sDeleteAppRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteAppRequest_appId})
-var sDeleteAppResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppResult, Members: &mDeleteAppResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAppResult})
-var sDeleteAppResult_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &iApp, Members: &mApp, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAppResult_app})
-var sDeleteBackendEnvironmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendEnvironmentRequest, Members: &mDeleteBackendEnvironmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackendEnvironmentRequest})
-var sDeleteBackendEnvironmentRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendEnvironmentRequest_appId})
-var sDeleteBackendEnvironmentRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_EnvironmentName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteBackendEnvironmentRequest_environmentName})
-var sDeleteBackendEnvironmentResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBackendEnvironmentResult, Members: &mDeleteBackendEnvironmentResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackendEnvironmentResult})
-var sDeleteBackendEnvironmentResult_backendEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backendEnvironment", ID: &iBackendEnvironment, Members: &mBackendEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBackendEnvironmentResult_backendEnvironment})
-var sDeleteBranchRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBranchRequest, Members: &mDeleteBranchRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBranchRequest})
-var sDeleteBranchRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteBranchRequest_appId})
-var sDeleteBranchRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteBranchRequest_branchName})
-var sDeleteBranchResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBranchResult, Members: &mDeleteBranchResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBranchResult})
-var sDeleteBranchResult_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &iBranch, Members: &mBranch, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBranchResult_branch})
-var sDeleteDomainAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainAssociationRequest, Members: &mDeleteDomainAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainAssociationRequest})
-var sDeleteDomainAssociationRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainAssociationRequest_appId})
-var sDeleteDomainAssociationRequest_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainAssociationRequest_domainName})
-var sDeleteDomainAssociationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainAssociationResult, Members: &mDeleteDomainAssociationResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainAssociationResult})
-var sDeleteDomainAssociationResult_domainAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainAssociation", ID: &iDomainAssociation, Members: &mDomainAssociation, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainAssociationResult_domainAssociation})
-var sDeleteJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteJobRequest, Members: &mDeleteJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteJobRequest})
-var sDeleteJobRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteJobRequest_appId})
-var sDeleteJobRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteJobRequest_branchName})
-var sDeleteJobRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteJobRequest_jobId})
-var sDeleteJobResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteJobResult, Members: &mDeleteJobResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteJobResult})
-var sDeleteJobResult_jobSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobSummary", ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eDeleteJobResult_jobSummary})
-var sDeleteWebhookRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebhookRequest, Members: &mDeleteWebhookRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWebhookRequest})
-var sDeleteWebhookRequest_webhookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhookId", ID: &i_WebhookId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteWebhookRequest_webhookId})
-var sDeleteWebhookResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteWebhookResult, Members: &mDeleteWebhookResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWebhookResult})
-var sDeleteWebhookResult_webhook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhook", ID: &iWebhook, Members: &mWebhook, Type: smithy.ShapeTypeStructure, Ext: &eDeleteWebhookResult_webhook})
-var sGenerateAccessLogsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateAccessLogsRequest, Members: &mGenerateAccessLogsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateAccessLogsRequest})
-var sGenerateAccessLogsRequest_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StartTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGenerateAccessLogsRequest_startTime})
-var sGenerateAccessLogsRequest_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_EndTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGenerateAccessLogsRequest_endTime})
-var sGenerateAccessLogsRequest_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGenerateAccessLogsRequest_domainName})
-var sGenerateAccessLogsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGenerateAccessLogsRequest_appId})
-var sGenerateAccessLogsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateAccessLogsResult, Members: &mGenerateAccessLogsResult, Type: smithy.ShapeTypeStructure, Ext: &eGenerateAccessLogsResult})
-var sGenerateAccessLogsResult_logUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logUrl", ID: &i_LogUrl, Type: smithy.ShapeTypeString, Ext: &eGenerateAccessLogsResult_logUrl})
-var sGetAppRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppRequest, Members: &mGetAppRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAppRequest})
-var sGetAppRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetAppRequest_appId})
-var sGetAppResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppResult, Members: &mGetAppResult, Type: smithy.ShapeTypeStructure, Ext: &eGetAppResult})
-var sGetAppResult_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &iApp, Members: &mApp, Type: smithy.ShapeTypeStructure, Ext: &eGetAppResult_app})
-var sGetArtifactUrlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArtifactUrlRequest, Members: &mGetArtifactUrlRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetArtifactUrlRequest})
-var sGetArtifactUrlRequest_artifactId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactId", ID: &i_ArtifactId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetArtifactUrlRequest_artifactId})
-var sGetArtifactUrlResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetArtifactUrlResult, Members: &mGetArtifactUrlResult, Type: smithy.ShapeTypeStructure, Ext: &eGetArtifactUrlResult})
-var sGetArtifactUrlResult_artifactId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactId", ID: &i_ArtifactId, Type: smithy.ShapeTypeString, Ext: &eGetArtifactUrlResult_artifactId})
-var sGetArtifactUrlResult_artifactUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifactUrl", ID: &i_ArtifactUrl, Type: smithy.ShapeTypeString, Ext: &eGetArtifactUrlResult_artifactUrl})
-var sGetBackendEnvironmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendEnvironmentRequest, Members: &mGetBackendEnvironmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendEnvironmentRequest})
-var sGetBackendEnvironmentRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetBackendEnvironmentRequest_appId})
-var sGetBackendEnvironmentRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_EnvironmentName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetBackendEnvironmentRequest_environmentName})
-var sGetBackendEnvironmentResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBackendEnvironmentResult, Members: &mGetBackendEnvironmentResult, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendEnvironmentResult})
-var sGetBackendEnvironmentResult_backendEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backendEnvironment", ID: &iBackendEnvironment, Members: &mBackendEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eGetBackendEnvironmentResult_backendEnvironment})
-var sGetBranchRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBranchRequest, Members: &mGetBranchRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBranchRequest})
-var sGetBranchRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetBranchRequest_appId})
-var sGetBranchRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetBranchRequest_branchName})
-var sGetBranchResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBranchResult, Members: &mGetBranchResult, Type: smithy.ShapeTypeStructure, Ext: &eGetBranchResult})
-var sGetBranchResult_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &iBranch, Members: &mBranch, Type: smithy.ShapeTypeStructure, Ext: &eGetBranchResult_branch})
-var sGetDomainAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainAssociationRequest, Members: &mGetDomainAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainAssociationRequest})
-var sGetDomainAssociationRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetDomainAssociationRequest_appId})
-var sGetDomainAssociationRequest_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetDomainAssociationRequest_domainName})
-var sGetDomainAssociationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainAssociationResult, Members: &mGetDomainAssociationResult, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainAssociationResult})
-var sGetDomainAssociationResult_domainAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainAssociation", ID: &iDomainAssociation, Members: &mDomainAssociation, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainAssociationResult_domainAssociation})
-var sGetJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobRequest, Members: &mGetJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetJobRequest})
-var sGetJobRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetJobRequest_appId})
-var sGetJobRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetJobRequest_branchName})
-var sGetJobRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetJobRequest_jobId})
-var sGetJobResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobResult, Members: &mGetJobResult, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResult})
-var sGetJobResult_job = smithy.NewStaticSchema(smithy.StaticSchema{Member: "job", ID: &iJob, Members: &mJob, Type: smithy.ShapeTypeStructure, Ext: &eGetJobResult_job})
-var sGetWebhookRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebhookRequest, Members: &mGetWebhookRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetWebhookRequest})
-var sGetWebhookRequest_webhookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhookId", ID: &i_WebhookId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetWebhookRequest_webhookId})
-var sGetWebhookResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetWebhookResult, Members: &mGetWebhookResult, Type: smithy.ShapeTypeStructure, Ext: &eGetWebhookResult})
-var sGetWebhookResult_webhook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhook", ID: &iWebhook, Members: &mWebhook, Type: smithy.ShapeTypeStructure, Ext: &eGetWebhookResult_webhook})
-var sListAppsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppsRequest, Members: &mListAppsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAppsRequest})
-var sListAppsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListAppsRequest_nextToken})
-var sListAppsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResultsForListApps, Traits: &t48, Type: smithy.ShapeTypeInteger, Ext: &eListAppsRequest_maxResults})
-var sListAppsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppsResult, Members: &mListAppsResult, Type: smithy.ShapeTypeStructure, Ext: &eListAppsResult})
-var sListAppsResult_apps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apps", ID: &i_Apps, Members: &m_Apps, Type: smithy.ShapeTypeList, Ext: &eListAppsResult_apps})
-var sListAppsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAppsResult_nextToken})
-var sListArtifactsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArtifactsRequest, Members: &mListArtifactsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListArtifactsRequest})
-var sListArtifactsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListArtifactsRequest_appId})
-var sListArtifactsRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListArtifactsRequest_branchName})
-var sListArtifactsRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListArtifactsRequest_jobId})
-var sListArtifactsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListArtifactsRequest_nextToken})
-var sListArtifactsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t48, Type: smithy.ShapeTypeInteger, Ext: &eListArtifactsRequest_maxResults})
-var sListArtifactsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListArtifactsResult, Members: &mListArtifactsResult, Type: smithy.ShapeTypeStructure, Ext: &eListArtifactsResult})
-var sListArtifactsResult_artifacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifacts", ID: &i_Artifacts, Members: &m_Artifacts, Type: smithy.ShapeTypeList, Ext: &eListArtifactsResult_artifacts})
-var sListArtifactsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListArtifactsResult_nextToken})
-var sListBackendEnvironmentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBackendEnvironmentsRequest, Members: &mListBackendEnvironmentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListBackendEnvironmentsRequest})
-var sListBackendEnvironmentsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListBackendEnvironmentsRequest_appId})
-var sListBackendEnvironmentsRequest_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_EnvironmentName, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListBackendEnvironmentsRequest_environmentName})
-var sListBackendEnvironmentsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListBackendEnvironmentsRequest_nextToken})
-var sListBackendEnvironmentsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t48, Type: smithy.ShapeTypeInteger, Ext: &eListBackendEnvironmentsRequest_maxResults})
-var sListBackendEnvironmentsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBackendEnvironmentsResult, Members: &mListBackendEnvironmentsResult, Type: smithy.ShapeTypeStructure, Ext: &eListBackendEnvironmentsResult})
-var sListBackendEnvironmentsResult_backendEnvironments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backendEnvironments", ID: &i_BackendEnvironments, Members: &m_BackendEnvironments, Type: smithy.ShapeTypeList, Ext: &eListBackendEnvironmentsResult_backendEnvironments})
-var sListBackendEnvironmentsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListBackendEnvironmentsResult_nextToken})
-var sListBranchesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBranchesRequest, Members: &mListBranchesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListBranchesRequest})
-var sListBranchesRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListBranchesRequest_appId})
-var sListBranchesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListBranchesRequest_nextToken})
-var sListBranchesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t48, Type: smithy.ShapeTypeInteger, Ext: &eListBranchesRequest_maxResults})
-var sListBranchesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBranchesResult, Members: &mListBranchesResult, Type: smithy.ShapeTypeStructure, Ext: &eListBranchesResult})
-var sListBranchesResult_branches = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branches", ID: &i_Branches, Members: &m_Branches, Type: smithy.ShapeTypeList, Ext: &eListBranchesResult_branches})
-var sListBranchesResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListBranchesResult_nextToken})
-var sListDomainAssociationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainAssociationsRequest, Members: &mListDomainAssociationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDomainAssociationsRequest})
-var sListDomainAssociationsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListDomainAssociationsRequest_appId})
-var sListDomainAssociationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListDomainAssociationsRequest_nextToken})
-var sListDomainAssociationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t48, Type: smithy.ShapeTypeInteger, Ext: &eListDomainAssociationsRequest_maxResults})
-var sListDomainAssociationsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainAssociationsResult, Members: &mListDomainAssociationsResult, Type: smithy.ShapeTypeStructure, Ext: &eListDomainAssociationsResult})
-var sListDomainAssociationsResult_domainAssociations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainAssociations", ID: &i_DomainAssociations, Members: &m_DomainAssociations, Type: smithy.ShapeTypeList, Ext: &eListDomainAssociationsResult_domainAssociations})
-var sListDomainAssociationsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDomainAssociationsResult_nextToken})
-var sListJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobsRequest, Members: &mListJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListJobsRequest})
-var sListJobsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListJobsRequest_appId})
-var sListJobsRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListJobsRequest_branchName})
-var sListJobsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListJobsRequest_nextToken})
-var sListJobsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t48, Type: smithy.ShapeTypeInteger, Ext: &eListJobsRequest_maxResults})
-var sListJobsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobsResult, Members: &mListJobsResult, Type: smithy.ShapeTypeStructure, Ext: &eListJobsResult})
-var sListJobsResult_jobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobSummaries", ID: &i_JobSummaries, Members: &m_JobSummaries, Type: smithy.ShapeTypeList, Ext: &eListJobsResult_jobSummaries})
-var sListJobsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListJobsResult_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sListWebhooksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebhooksRequest, Members: &mListWebhooksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListWebhooksRequest})
-var sListWebhooksRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListWebhooksRequest_appId})
-var sListWebhooksRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListWebhooksRequest_nextToken})
-var sListWebhooksRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t48, Type: smithy.ShapeTypeInteger, Ext: &eListWebhooksRequest_maxResults})
-var sListWebhooksResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListWebhooksResult, Members: &mListWebhooksResult, Type: smithy.ShapeTypeStructure, Ext: &eListWebhooksResult})
-var sListWebhooksResult_webhooks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhooks", ID: &i_Webhooks, Members: &m_Webhooks, Type: smithy.ShapeTypeList, Ext: &eListWebhooksResult_webhooks})
-var sListWebhooksResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListWebhooksResult_nextToken})
-var sStartDeploymentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeploymentRequest, Members: &mStartDeploymentRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDeploymentRequest})
-var sStartDeploymentRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eStartDeploymentRequest_appId})
-var sStartDeploymentRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eStartDeploymentRequest_branchName})
-var sStartDeploymentRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartDeploymentRequest_jobId})
-var sStartDeploymentRequest_sourceUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceUrl", ID: &i_SourceUrl, Type: smithy.ShapeTypeString, Ext: &eStartDeploymentRequest_sourceUrl})
-var sStartDeploymentRequest_sourceUrlType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceUrlType", ID: &iSourceUrlType, Members: &mSourceUrlType, Type: smithy.ShapeTypeEnum, Ext: &eStartDeploymentRequest_sourceUrlType})
-var sStartDeploymentResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeploymentResult, Members: &mStartDeploymentResult, Type: smithy.ShapeTypeStructure, Ext: &eStartDeploymentResult})
-var sStartDeploymentResult_jobSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobSummary", ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eStartDeploymentResult_jobSummary})
-var sStartJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartJobRequest, Members: &mStartJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartJobRequest})
-var sStartJobRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eStartJobRequest_appId})
-var sStartJobRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eStartJobRequest_branchName})
-var sStartJobRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartJobRequest_jobId})
-var sStartJobRequest_jobType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobType", ID: &iJobType, Members: &mJobType, Type: smithy.ShapeTypeEnum, Ext: &eStartJobRequest_jobType})
-var sStartJobRequest_jobReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobReason", ID: &i_JobReason, Type: smithy.ShapeTypeString, Ext: &eStartJobRequest_jobReason})
-var sStartJobRequest_commitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commitId", ID: &i_CommitId, Type: smithy.ShapeTypeString, Ext: &eStartJobRequest_commitId})
-var sStartJobRequest_commitMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commitMessage", ID: &i_CommitMessage, Type: smithy.ShapeTypeString, Ext: &eStartJobRequest_commitMessage})
-var sStartJobRequest_commitTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commitTime", ID: &i_CommitTime, Type: smithy.ShapeTypeTimestamp, Ext: &eStartJobRequest_commitTime})
-var sStartJobResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartJobResult, Members: &mStartJobResult, Type: smithy.ShapeTypeStructure, Ext: &eStartJobResult})
-var sStartJobResult_jobSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobSummary", ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eStartJobResult_jobSummary})
-var sStopJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopJobRequest, Members: &mStopJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopJobRequest})
-var sStopJobRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eStopJobRequest_appId})
-var sStopJobRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eStopJobRequest_branchName})
-var sStopJobRequest_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eStopJobRequest_jobId})
-var sStopJobResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopJobResult, Members: &mStopJobResult, Type: smithy.ShapeTypeStructure, Ext: &eStopJobResult})
-var sStopJobResult_jobSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobSummary", ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eStopJobResult_jobSummary})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t50, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateAppRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppRequest, Members: &mUpdateAppRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppRequest})
-var sUpdateAppRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_appId})
-var sUpdateAppRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_name})
-var sUpdateAppRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_description})
-var sUpdateAppRequest_platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAppRequest_platform})
-var sUpdateAppRequest_computeRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeRoleArn", ID: &i_ComputeRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_computeRoleArn})
-var sUpdateAppRequest_iamServiceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamServiceRoleArn", ID: &i_ServiceRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_iamServiceRoleArn})
-var sUpdateAppRequest_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eUpdateAppRequest_environmentVariables})
-var sUpdateAppRequest_enableBranchAutoBuild = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBranchAutoBuild", ID: &i_EnableAutoBuild, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateAppRequest_enableBranchAutoBuild})
-var sUpdateAppRequest_enableBranchAutoDeletion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBranchAutoDeletion", ID: &i_EnableBranchAutoDeletion, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateAppRequest_enableBranchAutoDeletion})
-var sUpdateAppRequest_enableBasicAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBasicAuth", ID: &i_EnableBasicAuth, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateAppRequest_enableBasicAuth})
-var sUpdateAppRequest_basicAuthCredentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "basicAuthCredentials", ID: &i_BasicAuthCredentials, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_basicAuthCredentials})
-var sUpdateAppRequest_customRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customRules", ID: &i_CustomRules, Members: &m_CustomRules, Type: smithy.ShapeTypeList, Ext: &eUpdateAppRequest_customRules})
-var sUpdateAppRequest_buildSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildSpec", ID: &i_BuildSpec, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_buildSpec})
-var sUpdateAppRequest_customHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customHeaders", ID: &i_CustomHeaders, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_customHeaders})
-var sUpdateAppRequest_enableAutoBranchCreation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableAutoBranchCreation", ID: &i_EnableAutoBranchCreation, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateAppRequest_enableAutoBranchCreation})
-var sUpdateAppRequest_autoBranchCreationPatterns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoBranchCreationPatterns", ID: &i_AutoBranchCreationPatterns, Members: &m_AutoBranchCreationPatterns, Type: smithy.ShapeTypeList, Ext: &eUpdateAppRequest_autoBranchCreationPatterns})
-var sUpdateAppRequest_autoBranchCreationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoBranchCreationConfig", ID: &iAutoBranchCreationConfig, Members: &mAutoBranchCreationConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppRequest_autoBranchCreationConfig})
-var sUpdateAppRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_Repository, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_repository})
-var sUpdateAppRequest_oauthToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oauthToken", ID: &i_OauthToken, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_oauthToken})
-var sUpdateAppRequest_accessToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessToken", ID: &i_AccessToken, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_accessToken})
-var sUpdateAppRequest_jobConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobConfig", ID: &iJobConfig, Members: &mJobConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppRequest_jobConfig})
-var sUpdateAppRequest_cacheConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheConfig", ID: &iCacheConfig, Members: &mCacheConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppRequest_cacheConfig})
-var sUpdateAppResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppResult, Members: &mUpdateAppResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppResult})
-var sUpdateAppResult_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &iApp, Members: &mApp, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppResult_app})
-var sUpdateBranchRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBranchRequest, Members: &mUpdateBranchRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBranchRequest})
-var sUpdateBranchRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateBranchRequest_appId})
-var sUpdateBranchRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateBranchRequest_branchName})
-var sUpdateBranchRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateBranchRequest_description})
-var sUpdateBranchRequest_framework = smithy.NewStaticSchema(smithy.StaticSchema{Member: "framework", ID: &i_Framework, Type: smithy.ShapeTypeString, Ext: &eUpdateBranchRequest_framework})
-var sUpdateBranchRequest_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iStage, Members: &mStage, Type: smithy.ShapeTypeEnum, Ext: &eUpdateBranchRequest_stage})
-var sUpdateBranchRequest_enableNotification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableNotification", ID: &i_EnableNotification, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateBranchRequest_enableNotification})
-var sUpdateBranchRequest_enableAutoBuild = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableAutoBuild", ID: &i_EnableAutoBuild, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateBranchRequest_enableAutoBuild})
-var sUpdateBranchRequest_enableSkewProtection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableSkewProtection", ID: &i_EnableSkewProtection, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateBranchRequest_enableSkewProtection})
-var sUpdateBranchRequest_environmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentVariables", ID: &i_EnvironmentVariables, Members: &m_EnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eUpdateBranchRequest_environmentVariables})
-var sUpdateBranchRequest_basicAuthCredentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "basicAuthCredentials", ID: &i_BasicAuthCredentials, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateBranchRequest_basicAuthCredentials})
-var sUpdateBranchRequest_enableBasicAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableBasicAuth", ID: &i_EnableBasicAuth, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateBranchRequest_enableBasicAuth})
-var sUpdateBranchRequest_enablePerformanceMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enablePerformanceMode", ID: &i_EnablePerformanceMode, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateBranchRequest_enablePerformanceMode})
-var sUpdateBranchRequest_buildSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "buildSpec", ID: &i_BuildSpec, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUpdateBranchRequest_buildSpec})
-var sUpdateBranchRequest_ttl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ttl", ID: &i_TTL, Type: smithy.ShapeTypeString, Ext: &eUpdateBranchRequest_ttl})
-var sUpdateBranchRequest_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eUpdateBranchRequest_displayName})
-var sUpdateBranchRequest_enablePullRequestPreview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enablePullRequestPreview", ID: &i_EnablePullRequestPreview, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateBranchRequest_enablePullRequestPreview})
-var sUpdateBranchRequest_pullRequestEnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pullRequestEnvironmentName", ID: &i_PullRequestEnvironmentName, Type: smithy.ShapeTypeString, Ext: &eUpdateBranchRequest_pullRequestEnvironmentName})
-var sUpdateBranchRequest_backendEnvironmentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backendEnvironmentArn", ID: &i_BackendEnvironmentArn, Type: smithy.ShapeTypeString, Ext: &eUpdateBranchRequest_backendEnvironmentArn})
-var sUpdateBranchRequest_backend = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backend", ID: &iBackend, Members: &mBackend, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBranchRequest_backend})
-var sUpdateBranchRequest_computeRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeRoleArn", ID: &i_ComputeRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateBranchRequest_computeRoleArn})
-var sUpdateBranchResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBranchResult, Members: &mUpdateBranchResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBranchResult})
-var sUpdateBranchResult_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &iBranch, Members: &mBranch, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBranchResult_branch})
-var sUpdateDomainAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainAssociationRequest, Members: &mUpdateDomainAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainAssociationRequest})
-var sUpdateDomainAssociationRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateDomainAssociationRequest_appId})
-var sUpdateDomainAssociationRequest_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateDomainAssociationRequest_domainName})
-var sUpdateDomainAssociationRequest_enableAutoSubDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableAutoSubDomain", ID: &i_EnableAutoSubDomain, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDomainAssociationRequest_enableAutoSubDomain})
-var sUpdateDomainAssociationRequest_subDomainSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subDomainSettings", ID: &i_SubDomainSettings, Members: &m_SubDomainSettings, Type: smithy.ShapeTypeList, Ext: &eUpdateDomainAssociationRequest_subDomainSettings})
-var sUpdateDomainAssociationRequest_autoSubDomainCreationPatterns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoSubDomainCreationPatterns", ID: &i_AutoSubDomainCreationPatterns, Members: &m_AutoSubDomainCreationPatterns, Type: smithy.ShapeTypeList, Ext: &eUpdateDomainAssociationRequest_autoSubDomainCreationPatterns})
-var sUpdateDomainAssociationRequest_autoSubDomainIAMRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoSubDomainIAMRole", ID: &i_AutoSubDomainIAMRole, Type: smithy.ShapeTypeString, Ext: &eUpdateDomainAssociationRequest_autoSubDomainIAMRole})
-var sUpdateDomainAssociationRequest_certificateSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateSettings", ID: &iCertificateSettings, Members: &mCertificateSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainAssociationRequest_certificateSettings})
-var sUpdateDomainAssociationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDomainAssociationResult, Members: &mUpdateDomainAssociationResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainAssociationResult})
-var sUpdateDomainAssociationResult_domainAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainAssociation", ID: &iDomainAssociation, Members: &mDomainAssociation, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDomainAssociationResult_domainAssociation})
-var sUpdateWebhookRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWebhookRequest, Members: &mUpdateWebhookRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebhookRequest})
-var sUpdateWebhookRequest_webhookId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhookId", ID: &i_WebhookId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateWebhookRequest_webhookId})
-var sUpdateWebhookRequest_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_BranchName, Type: smithy.ShapeTypeString, Ext: &eUpdateWebhookRequest_branchName})
-var sUpdateWebhookRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateWebhookRequest_description})
-var sUpdateWebhookResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateWebhookResult, Members: &mUpdateWebhookResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebhookResult})
-var sUpdateWebhookResult_webhook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "webhook", ID: &iWebhook, Members: &mWebhook, Type: smithy.ShapeTypeStructure, Ext: &eUpdateWebhookResult_webhook})
-
-var CreateApp = &sCreateApp
-
-var CreateBackendEnvironment = &sCreateBackendEnvironment
-
-var CreateBranch = &sCreateBranch
-
-var CreateDeployment = &sCreateDeployment
-
-var CreateDomainAssociation = &sCreateDomainAssociation
-
-var CreateWebhook = &sCreateWebhook
-
-var DeleteApp = &sDeleteApp
-
-var DeleteBackendEnvironment = &sDeleteBackendEnvironment
-
-var DeleteBranch = &sDeleteBranch
-
-var DeleteDomainAssociation = &sDeleteDomainAssociation
-
-var DeleteJob = &sDeleteJob
-
-var DeleteWebhook = &sDeleteWebhook
-
-var GenerateAccessLogs = &sGenerateAccessLogs
-
-var GetApp = &sGetApp
-
-var GetArtifactUrl = &sGetArtifactUrl
-
-var GetBackendEnvironment = &sGetBackendEnvironment
-
-var GetBranch = &sGetBranch
-
-var GetDomainAssociation = &sGetDomainAssociation
-
-var GetJob = &sGetJob
-
-var GetWebhook = &sGetWebhook
-
-var ListApps = &sListApps
-
-var ListArtifacts = &sListArtifacts
-
-var ListBackendEnvironments = &sListBackendEnvironments
-
-var ListBranches = &sListBranches
-
-var ListDomainAssociations = &sListDomainAssociations
-
-var ListJobs = &sListJobs
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListWebhooks = &sListWebhooks
-
-var StartDeployment = &sStartDeployment
-
-var StartJob = &sStartJob
-
-var StopJob = &sStopJob
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateApp = &sUpdateApp
-
-var UpdateBranch = &sUpdateBranch
-
-var UpdateDomainAssociation = &sUpdateDomainAssociation
-
-var UpdateWebhook = &sUpdateWebhook
-
-var _Amplify = &s_Amplify
-
-var _AccessToken = &s_AccessToken
-
-var _ActiveJobId = &s_ActiveJobId
-
-var App = &sApp
-var App_appId = &sApp_appId
-var App_appArn = &sApp_appArn
-var App_name = &sApp_name
-var App_tags = &sApp_tags
-var App_description = &sApp_description
-var App_repository = &sApp_repository
-var App_platform = &sApp_platform
-var App_createTime = &sApp_createTime
-var App_updateTime = &sApp_updateTime
-var App_computeRoleArn = &sApp_computeRoleArn
-var App_iamServiceRoleArn = &sApp_iamServiceRoleArn
-var App_environmentVariables = &sApp_environmentVariables
-var App_defaultDomain = &sApp_defaultDomain
-var App_enableBranchAutoBuild = &sApp_enableBranchAutoBuild
-var App_enableBranchAutoDeletion = &sApp_enableBranchAutoDeletion
-var App_enableBasicAuth = &sApp_enableBasicAuth
-var App_basicAuthCredentials = &sApp_basicAuthCredentials
-var App_customRules = &sApp_customRules
-var App_productionBranch = &sApp_productionBranch
-var App_buildSpec = &sApp_buildSpec
-var App_customHeaders = &sApp_customHeaders
-var App_enableAutoBranchCreation = &sApp_enableAutoBranchCreation
-var App_autoBranchCreationPatterns = &sApp_autoBranchCreationPatterns
-var App_autoBranchCreationConfig = &sApp_autoBranchCreationConfig
-var App_repositoryCloneMethod = &sApp_repositoryCloneMethod
-var App_cacheConfig = &sApp_cacheConfig
-var App_webhookCreateTime = &sApp_webhookCreateTime
-var App_wafConfiguration = &sApp_wafConfiguration
-var App_jobConfig = &sApp_jobConfig
-
-var _AppArn = &s_AppArn
-
-var _AppId = &s_AppId
-
-var _Apps = &s_Apps
-var _Apps_member = &s_Apps_member
-
-var Artifact = &sArtifact
-var Artifact_artifactFileName = &sArtifact_artifactFileName
-var Artifact_artifactId = &sArtifact_artifactId
-
-var _ArtifactFileName = &s_ArtifactFileName
-
-var _ArtifactId = &s_ArtifactId
-
-var _Artifacts = &s_Artifacts
-var _Artifacts_member = &s_Artifacts_member
-
-var _ArtifactsUrl = &s_ArtifactsUrl
-
-var _ArtifactUrl = &s_ArtifactUrl
-
-var _AssociatedResource = &s_AssociatedResource
-
-var _AssociatedResources = &s_AssociatedResources
-var _AssociatedResources_member = &s_AssociatedResources_member
-
-var AutoBranchCreationConfig = &sAutoBranchCreationConfig
-var AutoBranchCreationConfig_stage = &sAutoBranchCreationConfig_stage
-var AutoBranchCreationConfig_framework = &sAutoBranchCreationConfig_framework
-var AutoBranchCreationConfig_enableAutoBuild = &sAutoBranchCreationConfig_enableAutoBuild
-var AutoBranchCreationConfig_environmentVariables = &sAutoBranchCreationConfig_environmentVariables
-var AutoBranchCreationConfig_basicAuthCredentials = &sAutoBranchCreationConfig_basicAuthCredentials
-var AutoBranchCreationConfig_enableBasicAuth = &sAutoBranchCreationConfig_enableBasicAuth
-var AutoBranchCreationConfig_enablePerformanceMode = &sAutoBranchCreationConfig_enablePerformanceMode
-var AutoBranchCreationConfig_buildSpec = &sAutoBranchCreationConfig_buildSpec
-var AutoBranchCreationConfig_enablePullRequestPreview = &sAutoBranchCreationConfig_enablePullRequestPreview
-var AutoBranchCreationConfig_pullRequestEnvironmentName = &sAutoBranchCreationConfig_pullRequestEnvironmentName
-
-var _AutoBranchCreationPattern = &s_AutoBranchCreationPattern
-
-var _AutoBranchCreationPatterns = &s_AutoBranchCreationPatterns
-var _AutoBranchCreationPatterns_member = &s_AutoBranchCreationPatterns_member
-
-var _AutoSubDomainCreationPattern = &s_AutoSubDomainCreationPattern
-
-var _AutoSubDomainCreationPatterns = &s_AutoSubDomainCreationPatterns
-var _AutoSubDomainCreationPatterns_member = &s_AutoSubDomainCreationPatterns_member
-
-var _AutoSubDomainIAMRole = &s_AutoSubDomainIAMRole
-
-var Backend = &sBackend
-var Backend_stackArn = &sBackend_stackArn
-
-var BackendEnvironment = &sBackendEnvironment
-var BackendEnvironment_backendEnvironmentArn = &sBackendEnvironment_backendEnvironmentArn
-var BackendEnvironment_environmentName = &sBackendEnvironment_environmentName
-var BackendEnvironment_stackName = &sBackendEnvironment_stackName
-var BackendEnvironment_deploymentArtifacts = &sBackendEnvironment_deploymentArtifacts
-var BackendEnvironment_createTime = &sBackendEnvironment_createTime
-var BackendEnvironment_updateTime = &sBackendEnvironment_updateTime
-
-var _BackendEnvironmentArn = &s_BackendEnvironmentArn
-
-var _BackendEnvironments = &s_BackendEnvironments
-var _BackendEnvironments_member = &s_BackendEnvironments_member
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_message = &sBadRequestException_message
-
-var _BasicAuthCredentials = &s_BasicAuthCredentials
-
-var Branch = &sBranch
-var Branch_branchArn = &sBranch_branchArn
-var Branch_branchName = &sBranch_branchName
-var Branch_description = &sBranch_description
-var Branch_tags = &sBranch_tags
-var Branch_stage = &sBranch_stage
-var Branch_displayName = &sBranch_displayName
-var Branch_enableNotification = &sBranch_enableNotification
-var Branch_createTime = &sBranch_createTime
-var Branch_updateTime = &sBranch_updateTime
-var Branch_environmentVariables = &sBranch_environmentVariables
-var Branch_enableAutoBuild = &sBranch_enableAutoBuild
-var Branch_enableSkewProtection = &sBranch_enableSkewProtection
-var Branch_customDomains = &sBranch_customDomains
-var Branch_framework = &sBranch_framework
-var Branch_activeJobId = &sBranch_activeJobId
-var Branch_totalNumberOfJobs = &sBranch_totalNumberOfJobs
-var Branch_enableBasicAuth = &sBranch_enableBasicAuth
-var Branch_enablePerformanceMode = &sBranch_enablePerformanceMode
-var Branch_thumbnailUrl = &sBranch_thumbnailUrl
-var Branch_basicAuthCredentials = &sBranch_basicAuthCredentials
-var Branch_buildSpec = &sBranch_buildSpec
-var Branch_ttl = &sBranch_ttl
-var Branch_associatedResources = &sBranch_associatedResources
-var Branch_enablePullRequestPreview = &sBranch_enablePullRequestPreview
-var Branch_pullRequestEnvironmentName = &sBranch_pullRequestEnvironmentName
-var Branch_destinationBranch = &sBranch_destinationBranch
-var Branch_sourceBranch = &sBranch_sourceBranch
-var Branch_backendEnvironmentArn = &sBranch_backendEnvironmentArn
-var Branch_backend = &sBranch_backend
-var Branch_computeRoleArn = &sBranch_computeRoleArn
-
-var _BranchArn = &s_BranchArn
-
-var _Branches = &s_Branches
-var _Branches_member = &s_Branches_member
-
-var _BranchName = &s_BranchName
-
-var BuildComputeType = &sBuildComputeType
-var BuildComputeType_STANDARD_8GB = &sBuildComputeType_STANDARD_8GB
-var BuildComputeType_LARGE_16GB = &sBuildComputeType_LARGE_16GB
-var BuildComputeType_XLARGE_72GB = &sBuildComputeType_XLARGE_72GB
-
-var _BuildSpec = &s_BuildSpec
-
-var CacheConfig = &sCacheConfig
-var CacheConfig_type = &sCacheConfig_type
-
-var CacheConfigType = &sCacheConfigType
-var CacheConfigType_AMPLIFY_MANAGED = &sCacheConfigType_AMPLIFY_MANAGED
-var CacheConfigType_AMPLIFY_MANAGED_NO_COOKIES = &sCacheConfigType_AMPLIFY_MANAGED_NO_COOKIES
-
-var Certificate = &sCertificate
-var Certificate_type = &sCertificate_type
-var Certificate_customCertificateArn = &sCertificate_customCertificateArn
-var Certificate_certificateVerificationDNSRecord = &sCertificate_certificateVerificationDNSRecord
-
-var _CertificateArn = &s_CertificateArn
-
-var CertificateSettings = &sCertificateSettings
-var CertificateSettings_type = &sCertificateSettings_type
-var CertificateSettings_customCertificateArn = &sCertificateSettings_customCertificateArn
-
-var CertificateType = &sCertificateType
-var CertificateType_AMPLIFY_MANAGED = &sCertificateType_AMPLIFY_MANAGED
-var CertificateType_CUSTOM = &sCertificateType_CUSTOM
-
-var _CertificateVerificationDNSRecord = &s_CertificateVerificationDNSRecord
-
-var _Code = &s_Code
-
-var _CommitId = &s_CommitId
-
-var _CommitMessage = &s_CommitMessage
-
-var _CommitTime = &s_CommitTime
-
-var _ComputeRoleArn = &s_ComputeRoleArn
-
-var _Condition = &s_Condition
-
-var _Context = &s_Context
-
-var _CreateTime = &s_CreateTime
-
-var _CustomDomain = &s_CustomDomain
-
-var _CustomDomains = &s_CustomDomains
-var _CustomDomains_member = &s_CustomDomains_member
-
-var _CustomHeaders = &s_CustomHeaders
-
-var CustomRule = &sCustomRule
-var CustomRule_source = &sCustomRule_source
-var CustomRule_target = &sCustomRule_target
-var CustomRule_status = &sCustomRule_status
-var CustomRule_condition = &sCustomRule_condition
-
-var _CustomRules = &s_CustomRules
-var _CustomRules_member = &s_CustomRules_member
-
-var _DefaultDomain = &s_DefaultDomain
-
-var DependentServiceFailureException = &sDependentServiceFailureException
-var DependentServiceFailureException_message = &sDependentServiceFailureException_message
-
-var _DeploymentArtifacts = &s_DeploymentArtifacts
-
-var _Description = &s_Description
-
-var _DisplayName = &s_DisplayName
-
-var _DNSRecord = &s_DNSRecord
-
-var DomainAssociation = &sDomainAssociation
-var DomainAssociation_domainAssociationArn = &sDomainAssociation_domainAssociationArn
-var DomainAssociation_domainName = &sDomainAssociation_domainName
-var DomainAssociation_enableAutoSubDomain = &sDomainAssociation_enableAutoSubDomain
-var DomainAssociation_autoSubDomainCreationPatterns = &sDomainAssociation_autoSubDomainCreationPatterns
-var DomainAssociation_autoSubDomainIAMRole = &sDomainAssociation_autoSubDomainIAMRole
-var DomainAssociation_domainStatus = &sDomainAssociation_domainStatus
-var DomainAssociation_updateStatus = &sDomainAssociation_updateStatus
-var DomainAssociation_statusReason = &sDomainAssociation_statusReason
-var DomainAssociation_certificateVerificationDNSRecord = &sDomainAssociation_certificateVerificationDNSRecord
-var DomainAssociation_subDomains = &sDomainAssociation_subDomains
-var DomainAssociation_certificate = &sDomainAssociation_certificate
-
-var _DomainAssociationArn = &s_DomainAssociationArn
-
-var _DomainAssociations = &s_DomainAssociations
-var _DomainAssociations_member = &s_DomainAssociations_member
-
-var _DomainName = &s_DomainName
-
-var _DomainPrefix = &s_DomainPrefix
-
-var DomainStatus = &sDomainStatus
-var DomainStatus_PENDING_VERIFICATION = &sDomainStatus_PENDING_VERIFICATION
-var DomainStatus_IN_PROGRESS = &sDomainStatus_IN_PROGRESS
-var DomainStatus_AVAILABLE = &sDomainStatus_AVAILABLE
-var DomainStatus_IMPORTING_CUSTOM_CERTIFICATE = &sDomainStatus_IMPORTING_CUSTOM_CERTIFICATE
-var DomainStatus_PENDING_DEPLOYMENT = &sDomainStatus_PENDING_DEPLOYMENT
-var DomainStatus_AWAITING_APP_CNAME = &sDomainStatus_AWAITING_APP_CNAME
-var DomainStatus_FAILED = &sDomainStatus_FAILED
-var DomainStatus_CREATING = &sDomainStatus_CREATING
-var DomainStatus_REQUESTING_CERTIFICATE = &sDomainStatus_REQUESTING_CERTIFICATE
-var DomainStatus_UPDATING = &sDomainStatus_UPDATING
-
-var _EnableAutoBranchCreation = &s_EnableAutoBranchCreation
-
-var _EnableAutoBuild = &s_EnableAutoBuild
-
-var _EnableAutoSubDomain = &s_EnableAutoSubDomain
-
-var _EnableBasicAuth = &s_EnableBasicAuth
-
-var _EnableBranchAutoBuild = &s_EnableBranchAutoBuild
-
-var _EnableBranchAutoDeletion = &s_EnableBranchAutoDeletion
-
-var _EnableNotification = &s_EnableNotification
-
-var _EnablePerformanceMode = &s_EnablePerformanceMode
-
-var _EnablePullRequestPreview = &s_EnablePullRequestPreview
-
-var _EnableSkewProtection = &s_EnableSkewProtection
-
-var _EndTime = &s_EndTime
-
-var _EnvironmentName = &s_EnvironmentName
-
-var _EnvironmentVariables = &s_EnvironmentVariables
-var _EnvironmentVariables_key = &s_EnvironmentVariables_key
-var _EnvironmentVariables_value = &s_EnvironmentVariables_value
-
-var _EnvKey = &s_EnvKey
-
-var _EnvValue = &s_EnvValue
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _FileMap = &s_FileMap
-var _FileMap_key = &s_FileMap_key
-var _FileMap_value = &s_FileMap_value
-
-var _FileName = &s_FileName
-
-var _FileUploadUrls = &s_FileUploadUrls
-var _FileUploadUrls_key = &s_FileUploadUrls_key
-var _FileUploadUrls_value = &s_FileUploadUrls_value
-
-var _Framework = &s_Framework
-
-var InternalFailureException = &sInternalFailureException
-var InternalFailureException_message = &sInternalFailureException_message
-
-var Job = &sJob
-var Job_summary = &sJob_summary
-var Job_steps = &sJob_steps
-
-var _JobArn = &s_JobArn
-
-var JobConfig = &sJobConfig
-var JobConfig_buildComputeType = &sJobConfig_buildComputeType
-
-var _JobId = &s_JobId
-
-var _JobReason = &s_JobReason
-
-var JobStatus = &sJobStatus
-var JobStatus_CREATED = &sJobStatus_CREATED
-var JobStatus_PENDING = &sJobStatus_PENDING
-var JobStatus_PROVISIONING = &sJobStatus_PROVISIONING
-var JobStatus_RUNNING = &sJobStatus_RUNNING
-var JobStatus_FAILED = &sJobStatus_FAILED
-var JobStatus_SUCCEED = &sJobStatus_SUCCEED
-var JobStatus_CANCELLING = &sJobStatus_CANCELLING
-var JobStatus_CANCELLED = &sJobStatus_CANCELLED
-
-var _JobSummaries = &s_JobSummaries
-var _JobSummaries_member = &s_JobSummaries_member
-
-var JobSummary = &sJobSummary
-var JobSummary_jobArn = &sJobSummary_jobArn
-var JobSummary_jobId = &sJobSummary_jobId
-var JobSummary_commitId = &sJobSummary_commitId
-var JobSummary_commitMessage = &sJobSummary_commitMessage
-var JobSummary_commitTime = &sJobSummary_commitTime
-var JobSummary_startTime = &sJobSummary_startTime
-var JobSummary_status = &sJobSummary_status
-var JobSummary_endTime = &sJobSummary_endTime
-var JobSummary_jobType = &sJobSummary_jobType
-var JobSummary_sourceUrl = &sJobSummary_sourceUrl
-var JobSummary_sourceUrlType = &sJobSummary_sourceUrlType
-
-var JobType = &sJobType
-var JobType_RELEASE = &sJobType_RELEASE
-var JobType_RETRY = &sJobType_RETRY
-var JobType_MANUAL = &sJobType_MANUAL
-var JobType_WEB_HOOK = &sJobType_WEB_HOOK
-
-var _LastDeployTime = &s_LastDeployTime
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _LogUrl = &s_LogUrl
-
-var _MaxResults = &s_MaxResults
-
-var _MaxResultsForListApps = &s_MaxResultsForListApps
-
-var _MD5Hash = &s_MD5Hash
-
-var _Name = &s_Name
-
-var _NextToken = &s_NextToken
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_message = &sNotFoundException_message
-
-var _OauthToken = &s_OauthToken
-
-var Platform = &sPlatform
-var Platform_WEB = &sPlatform_WEB
-var Platform_WEB_DYNAMIC = &sPlatform_WEB_DYNAMIC
-var Platform_WEB_COMPUTE = &sPlatform_WEB_COMPUTE
-
-var ProductionBranch = &sProductionBranch
-var ProductionBranch_lastDeployTime = &sProductionBranch_lastDeployTime
-var ProductionBranch_status = &sProductionBranch_status
-var ProductionBranch_thumbnailUrl = &sProductionBranch_thumbnailUrl
-var ProductionBranch_branchName = &sProductionBranch_branchName
-
-var _PullRequestEnvironmentName = &s_PullRequestEnvironmentName
-
-var _Repository = &s_Repository
-
-var RepositoryCloneMethod = &sRepositoryCloneMethod
-var RepositoryCloneMethod_SSH = &sRepositoryCloneMethod_SSH
-var RepositoryCloneMethod_TOKEN = &sRepositoryCloneMethod_TOKEN
-var RepositoryCloneMethod_SIGV4 = &sRepositoryCloneMethod_SIGV4
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_code = &sResourceNotFoundException_code
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _Screenshots = &s_Screenshots
-var _Screenshots_key = &s_Screenshots_key
-var _Screenshots_value = &s_Screenshots_value
-
-var _ServiceRoleArn = &s_ServiceRoleArn
-
-var _Source = &s_Source
-
-var _SourceUrl = &s_SourceUrl
-
-var SourceUrlType = &sSourceUrlType
-var SourceUrlType_ZIP = &sSourceUrlType_ZIP
-var SourceUrlType_BUCKET_PREFIX = &sSourceUrlType_BUCKET_PREFIX
-
-var _StackArn = &s_StackArn
-
-var _StackName = &s_StackName
-
-var Stage = &sStage
-var Stage_PRODUCTION = &sStage_PRODUCTION
-var Stage_BETA = &sStage_BETA
-var Stage_DEVELOPMENT = &sStage_DEVELOPMENT
-var Stage_EXPERIMENTAL = &sStage_EXPERIMENTAL
-var Stage_PULL_REQUEST = &sStage_PULL_REQUEST
-
-var _StartTime = &s_StartTime
-
-var _Status = &s_Status
-
-var _StatusReason = &s_StatusReason
-
-var Step = &sStep
-var Step_stepName = &sStep_stepName
-var Step_startTime = &sStep_startTime
-var Step_status = &sStep_status
-var Step_endTime = &sStep_endTime
-var Step_logUrl = &sStep_logUrl
-var Step_artifactsUrl = &sStep_artifactsUrl
-var Step_testArtifactsUrl = &sStep_testArtifactsUrl
-var Step_testConfigUrl = &sStep_testConfigUrl
-var Step_screenshots = &sStep_screenshots
-var Step_statusReason = &sStep_statusReason
-var Step_context = &sStep_context
-
-var _StepName = &s_StepName
-
-var _Steps = &s_Steps
-var _Steps_member = &s_Steps_member
-
-var SubDomain = &sSubDomain
-var SubDomain_subDomainSetting = &sSubDomain_subDomainSetting
-var SubDomain_verified = &sSubDomain_verified
-var SubDomain_dnsRecord = &sSubDomain_dnsRecord
-
-var _SubDomains = &s_SubDomains
-var _SubDomains_member = &s_SubDomains_member
-
-var SubDomainSetting = &sSubDomainSetting
-var SubDomainSetting_prefix = &sSubDomainSetting_prefix
-var SubDomainSetting_branchName = &sSubDomainSetting_branchName
-
-var _SubDomainSettings = &s_SubDomainSettings
-var _SubDomainSettings_member = &s_SubDomainSettings_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var _Target = &s_Target
-
-var _TestArtifactsUrl = &s_TestArtifactsUrl
-
-var _TestConfigUrl = &s_TestConfigUrl
-
-var _ThumbnailName = &s_ThumbnailName
-
-var _ThumbnailUrl = &s_ThumbnailUrl
-
-var _TotalNumberOfJobs = &s_TotalNumberOfJobs
-
-var _TTL = &s_TTL
-
-var UnauthorizedException = &sUnauthorizedException
-var UnauthorizedException_message = &sUnauthorizedException_message
-
-var UpdateStatus = &sUpdateStatus
-var UpdateStatus_REQUESTING_CERTIFICATE = &sUpdateStatus_REQUESTING_CERTIFICATE
-var UpdateStatus_PENDING_VERIFICATION = &sUpdateStatus_PENDING_VERIFICATION
-var UpdateStatus_IMPORTING_CUSTOM_CERTIFICATE = &sUpdateStatus_IMPORTING_CUSTOM_CERTIFICATE
-var UpdateStatus_PENDING_DEPLOYMENT = &sUpdateStatus_PENDING_DEPLOYMENT
-var UpdateStatus_AWAITING_APP_CNAME = &sUpdateStatus_AWAITING_APP_CNAME
-var UpdateStatus_UPDATE_COMPLETE = &sUpdateStatus_UPDATE_COMPLETE
-var UpdateStatus_UPDATE_FAILED = &sUpdateStatus_UPDATE_FAILED
-
-var _UpdateTime = &s_UpdateTime
-
-var _UploadUrl = &s_UploadUrl
-
-var _Verified = &s_Verified
-
-var WafConfiguration = &sWafConfiguration
-var WafConfiguration_webAclArn = &sWafConfiguration_webAclArn
-var WafConfiguration_wafStatus = &sWafConfiguration_wafStatus
-var WafConfiguration_statusReason = &sWafConfiguration_statusReason
-
-var WafStatus = &sWafStatus
-var WafStatus_ASSOCIATING = &sWafStatus_ASSOCIATING
-var WafStatus_ASSOCIATION_FAILED = &sWafStatus_ASSOCIATION_FAILED
-var WafStatus_ASSOCIATION_SUCCESS = &sWafStatus_ASSOCIATION_SUCCESS
-var WafStatus_DISASSOCIATING = &sWafStatus_DISASSOCIATING
-var WafStatus_DISASSOCIATION_FAILED = &sWafStatus_DISASSOCIATION_FAILED
-
-var _WebAclArn = &s_WebAclArn
-
-var Webhook = &sWebhook
-var Webhook_webhookArn = &sWebhook_webhookArn
-var Webhook_webhookId = &sWebhook_webhookId
-var Webhook_webhookUrl = &sWebhook_webhookUrl
-var Webhook_appId = &sWebhook_appId
-var Webhook_branchName = &sWebhook_branchName
-var Webhook_description = &sWebhook_description
-var Webhook_createTime = &sWebhook_createTime
-var Webhook_updateTime = &sWebhook_updateTime
-
-var _WebhookArn = &s_WebhookArn
-
-var _webhookCreateTime = &s_webhookCreateTime
-
-var _WebhookId = &s_WebhookId
-
-var _Webhooks = &s_Webhooks
-var _Webhooks_member = &s_Webhooks_member
-
-var _WebhookUrl = &s_WebhookUrl
-
-var CreateAppRequest = &sCreateAppRequest
-var CreateAppRequest_name = &sCreateAppRequest_name
-var CreateAppRequest_description = &sCreateAppRequest_description
-var CreateAppRequest_repository = &sCreateAppRequest_repository
-var CreateAppRequest_platform = &sCreateAppRequest_platform
-var CreateAppRequest_computeRoleArn = &sCreateAppRequest_computeRoleArn
-var CreateAppRequest_iamServiceRoleArn = &sCreateAppRequest_iamServiceRoleArn
-var CreateAppRequest_oauthToken = &sCreateAppRequest_oauthToken
-var CreateAppRequest_accessToken = &sCreateAppRequest_accessToken
-var CreateAppRequest_environmentVariables = &sCreateAppRequest_environmentVariables
-var CreateAppRequest_enableBranchAutoBuild = &sCreateAppRequest_enableBranchAutoBuild
-var CreateAppRequest_enableBranchAutoDeletion = &sCreateAppRequest_enableBranchAutoDeletion
-var CreateAppRequest_enableBasicAuth = &sCreateAppRequest_enableBasicAuth
-var CreateAppRequest_basicAuthCredentials = &sCreateAppRequest_basicAuthCredentials
-var CreateAppRequest_customRules = &sCreateAppRequest_customRules
-var CreateAppRequest_tags = &sCreateAppRequest_tags
-var CreateAppRequest_buildSpec = &sCreateAppRequest_buildSpec
-var CreateAppRequest_customHeaders = &sCreateAppRequest_customHeaders
-var CreateAppRequest_enableAutoBranchCreation = &sCreateAppRequest_enableAutoBranchCreation
-var CreateAppRequest_autoBranchCreationPatterns = &sCreateAppRequest_autoBranchCreationPatterns
-var CreateAppRequest_autoBranchCreationConfig = &sCreateAppRequest_autoBranchCreationConfig
-var CreateAppRequest_jobConfig = &sCreateAppRequest_jobConfig
-var CreateAppRequest_cacheConfig = &sCreateAppRequest_cacheConfig
-
-var CreateAppResult = &sCreateAppResult
-var CreateAppResult_app = &sCreateAppResult_app
-
-var CreateBackendEnvironmentRequest = &sCreateBackendEnvironmentRequest
-var CreateBackendEnvironmentRequest_appId = &sCreateBackendEnvironmentRequest_appId
-var CreateBackendEnvironmentRequest_environmentName = &sCreateBackendEnvironmentRequest_environmentName
-var CreateBackendEnvironmentRequest_stackName = &sCreateBackendEnvironmentRequest_stackName
-var CreateBackendEnvironmentRequest_deploymentArtifacts = &sCreateBackendEnvironmentRequest_deploymentArtifacts
-
-var CreateBackendEnvironmentResult = &sCreateBackendEnvironmentResult
-var CreateBackendEnvironmentResult_backendEnvironment = &sCreateBackendEnvironmentResult_backendEnvironment
-
-var CreateBranchRequest = &sCreateBranchRequest
-var CreateBranchRequest_appId = &sCreateBranchRequest_appId
-var CreateBranchRequest_branchName = &sCreateBranchRequest_branchName
-var CreateBranchRequest_description = &sCreateBranchRequest_description
-var CreateBranchRequest_stage = &sCreateBranchRequest_stage
-var CreateBranchRequest_framework = &sCreateBranchRequest_framework
-var CreateBranchRequest_enableNotification = &sCreateBranchRequest_enableNotification
-var CreateBranchRequest_enableAutoBuild = &sCreateBranchRequest_enableAutoBuild
-var CreateBranchRequest_enableSkewProtection = &sCreateBranchRequest_enableSkewProtection
-var CreateBranchRequest_environmentVariables = &sCreateBranchRequest_environmentVariables
-var CreateBranchRequest_basicAuthCredentials = &sCreateBranchRequest_basicAuthCredentials
-var CreateBranchRequest_enableBasicAuth = &sCreateBranchRequest_enableBasicAuth
-var CreateBranchRequest_enablePerformanceMode = &sCreateBranchRequest_enablePerformanceMode
-var CreateBranchRequest_tags = &sCreateBranchRequest_tags
-var CreateBranchRequest_buildSpec = &sCreateBranchRequest_buildSpec
-var CreateBranchRequest_ttl = &sCreateBranchRequest_ttl
-var CreateBranchRequest_displayName = &sCreateBranchRequest_displayName
-var CreateBranchRequest_enablePullRequestPreview = &sCreateBranchRequest_enablePullRequestPreview
-var CreateBranchRequest_pullRequestEnvironmentName = &sCreateBranchRequest_pullRequestEnvironmentName
-var CreateBranchRequest_backendEnvironmentArn = &sCreateBranchRequest_backendEnvironmentArn
-var CreateBranchRequest_backend = &sCreateBranchRequest_backend
-var CreateBranchRequest_computeRoleArn = &sCreateBranchRequest_computeRoleArn
-
-var CreateBranchResult = &sCreateBranchResult
-var CreateBranchResult_branch = &sCreateBranchResult_branch
-
-var CreateDeploymentRequest = &sCreateDeploymentRequest
-var CreateDeploymentRequest_appId = &sCreateDeploymentRequest_appId
-var CreateDeploymentRequest_branchName = &sCreateDeploymentRequest_branchName
-var CreateDeploymentRequest_fileMap = &sCreateDeploymentRequest_fileMap
-
-var CreateDeploymentResult = &sCreateDeploymentResult
-var CreateDeploymentResult_jobId = &sCreateDeploymentResult_jobId
-var CreateDeploymentResult_fileUploadUrls = &sCreateDeploymentResult_fileUploadUrls
-var CreateDeploymentResult_zipUploadUrl = &sCreateDeploymentResult_zipUploadUrl
-
-var CreateDomainAssociationRequest = &sCreateDomainAssociationRequest
-var CreateDomainAssociationRequest_appId = &sCreateDomainAssociationRequest_appId
-var CreateDomainAssociationRequest_domainName = &sCreateDomainAssociationRequest_domainName
-var CreateDomainAssociationRequest_enableAutoSubDomain = &sCreateDomainAssociationRequest_enableAutoSubDomain
-var CreateDomainAssociationRequest_subDomainSettings = &sCreateDomainAssociationRequest_subDomainSettings
-var CreateDomainAssociationRequest_autoSubDomainCreationPatterns = &sCreateDomainAssociationRequest_autoSubDomainCreationPatterns
-var CreateDomainAssociationRequest_autoSubDomainIAMRole = &sCreateDomainAssociationRequest_autoSubDomainIAMRole
-var CreateDomainAssociationRequest_certificateSettings = &sCreateDomainAssociationRequest_certificateSettings
-
-var CreateDomainAssociationResult = &sCreateDomainAssociationResult
-var CreateDomainAssociationResult_domainAssociation = &sCreateDomainAssociationResult_domainAssociation
-
-var CreateWebhookRequest = &sCreateWebhookRequest
-var CreateWebhookRequest_appId = &sCreateWebhookRequest_appId
-var CreateWebhookRequest_branchName = &sCreateWebhookRequest_branchName
-var CreateWebhookRequest_description = &sCreateWebhookRequest_description
-
-var CreateWebhookResult = &sCreateWebhookResult
-var CreateWebhookResult_webhook = &sCreateWebhookResult_webhook
-
-var DeleteAppRequest = &sDeleteAppRequest
-var DeleteAppRequest_appId = &sDeleteAppRequest_appId
-
-var DeleteAppResult = &sDeleteAppResult
-var DeleteAppResult_app = &sDeleteAppResult_app
-
-var DeleteBackendEnvironmentRequest = &sDeleteBackendEnvironmentRequest
-var DeleteBackendEnvironmentRequest_appId = &sDeleteBackendEnvironmentRequest_appId
-var DeleteBackendEnvironmentRequest_environmentName = &sDeleteBackendEnvironmentRequest_environmentName
-
-var DeleteBackendEnvironmentResult = &sDeleteBackendEnvironmentResult
-var DeleteBackendEnvironmentResult_backendEnvironment = &sDeleteBackendEnvironmentResult_backendEnvironment
-
-var DeleteBranchRequest = &sDeleteBranchRequest
-var DeleteBranchRequest_appId = &sDeleteBranchRequest_appId
-var DeleteBranchRequest_branchName = &sDeleteBranchRequest_branchName
-
-var DeleteBranchResult = &sDeleteBranchResult
-var DeleteBranchResult_branch = &sDeleteBranchResult_branch
-
-var DeleteDomainAssociationRequest = &sDeleteDomainAssociationRequest
-var DeleteDomainAssociationRequest_appId = &sDeleteDomainAssociationRequest_appId
-var DeleteDomainAssociationRequest_domainName = &sDeleteDomainAssociationRequest_domainName
-
-var DeleteDomainAssociationResult = &sDeleteDomainAssociationResult
-var DeleteDomainAssociationResult_domainAssociation = &sDeleteDomainAssociationResult_domainAssociation
-
-var DeleteJobRequest = &sDeleteJobRequest
-var DeleteJobRequest_appId = &sDeleteJobRequest_appId
-var DeleteJobRequest_branchName = &sDeleteJobRequest_branchName
-var DeleteJobRequest_jobId = &sDeleteJobRequest_jobId
-
-var DeleteJobResult = &sDeleteJobResult
-var DeleteJobResult_jobSummary = &sDeleteJobResult_jobSummary
-
-var DeleteWebhookRequest = &sDeleteWebhookRequest
-var DeleteWebhookRequest_webhookId = &sDeleteWebhookRequest_webhookId
-
-var DeleteWebhookResult = &sDeleteWebhookResult
-var DeleteWebhookResult_webhook = &sDeleteWebhookResult_webhook
-
-var GenerateAccessLogsRequest = &sGenerateAccessLogsRequest
-var GenerateAccessLogsRequest_startTime = &sGenerateAccessLogsRequest_startTime
-var GenerateAccessLogsRequest_endTime = &sGenerateAccessLogsRequest_endTime
-var GenerateAccessLogsRequest_domainName = &sGenerateAccessLogsRequest_domainName
-var GenerateAccessLogsRequest_appId = &sGenerateAccessLogsRequest_appId
-
-var GenerateAccessLogsResult = &sGenerateAccessLogsResult
-var GenerateAccessLogsResult_logUrl = &sGenerateAccessLogsResult_logUrl
-
-var GetAppRequest = &sGetAppRequest
-var GetAppRequest_appId = &sGetAppRequest_appId
-
-var GetAppResult = &sGetAppResult
-var GetAppResult_app = &sGetAppResult_app
-
-var GetArtifactUrlRequest = &sGetArtifactUrlRequest
-var GetArtifactUrlRequest_artifactId = &sGetArtifactUrlRequest_artifactId
-
-var GetArtifactUrlResult = &sGetArtifactUrlResult
-var GetArtifactUrlResult_artifactId = &sGetArtifactUrlResult_artifactId
-var GetArtifactUrlResult_artifactUrl = &sGetArtifactUrlResult_artifactUrl
-
-var GetBackendEnvironmentRequest = &sGetBackendEnvironmentRequest
-var GetBackendEnvironmentRequest_appId = &sGetBackendEnvironmentRequest_appId
-var GetBackendEnvironmentRequest_environmentName = &sGetBackendEnvironmentRequest_environmentName
-
-var GetBackendEnvironmentResult = &sGetBackendEnvironmentResult
-var GetBackendEnvironmentResult_backendEnvironment = &sGetBackendEnvironmentResult_backendEnvironment
-
-var GetBranchRequest = &sGetBranchRequest
-var GetBranchRequest_appId = &sGetBranchRequest_appId
-var GetBranchRequest_branchName = &sGetBranchRequest_branchName
-
-var GetBranchResult = &sGetBranchResult
-var GetBranchResult_branch = &sGetBranchResult_branch
-
-var GetDomainAssociationRequest = &sGetDomainAssociationRequest
-var GetDomainAssociationRequest_appId = &sGetDomainAssociationRequest_appId
-var GetDomainAssociationRequest_domainName = &sGetDomainAssociationRequest_domainName
-
-var GetDomainAssociationResult = &sGetDomainAssociationResult
-var GetDomainAssociationResult_domainAssociation = &sGetDomainAssociationResult_domainAssociation
-
-var GetJobRequest = &sGetJobRequest
-var GetJobRequest_appId = &sGetJobRequest_appId
-var GetJobRequest_branchName = &sGetJobRequest_branchName
-var GetJobRequest_jobId = &sGetJobRequest_jobId
-
-var GetJobResult = &sGetJobResult
-var GetJobResult_job = &sGetJobResult_job
-
-var GetWebhookRequest = &sGetWebhookRequest
-var GetWebhookRequest_webhookId = &sGetWebhookRequest_webhookId
-
-var GetWebhookResult = &sGetWebhookResult
-var GetWebhookResult_webhook = &sGetWebhookResult_webhook
-
-var ListAppsRequest = &sListAppsRequest
-var ListAppsRequest_nextToken = &sListAppsRequest_nextToken
-var ListAppsRequest_maxResults = &sListAppsRequest_maxResults
-
-var ListAppsResult = &sListAppsResult
-var ListAppsResult_apps = &sListAppsResult_apps
-var ListAppsResult_nextToken = &sListAppsResult_nextToken
-
-var ListArtifactsRequest = &sListArtifactsRequest
-var ListArtifactsRequest_appId = &sListArtifactsRequest_appId
-var ListArtifactsRequest_branchName = &sListArtifactsRequest_branchName
-var ListArtifactsRequest_jobId = &sListArtifactsRequest_jobId
-var ListArtifactsRequest_nextToken = &sListArtifactsRequest_nextToken
-var ListArtifactsRequest_maxResults = &sListArtifactsRequest_maxResults
-
-var ListArtifactsResult = &sListArtifactsResult
-var ListArtifactsResult_artifacts = &sListArtifactsResult_artifacts
-var ListArtifactsResult_nextToken = &sListArtifactsResult_nextToken
-
-var ListBackendEnvironmentsRequest = &sListBackendEnvironmentsRequest
-var ListBackendEnvironmentsRequest_appId = &sListBackendEnvironmentsRequest_appId
-var ListBackendEnvironmentsRequest_environmentName = &sListBackendEnvironmentsRequest_environmentName
-var ListBackendEnvironmentsRequest_nextToken = &sListBackendEnvironmentsRequest_nextToken
-var ListBackendEnvironmentsRequest_maxResults = &sListBackendEnvironmentsRequest_maxResults
-
-var ListBackendEnvironmentsResult = &sListBackendEnvironmentsResult
-var ListBackendEnvironmentsResult_backendEnvironments = &sListBackendEnvironmentsResult_backendEnvironments
-var ListBackendEnvironmentsResult_nextToken = &sListBackendEnvironmentsResult_nextToken
-
-var ListBranchesRequest = &sListBranchesRequest
-var ListBranchesRequest_appId = &sListBranchesRequest_appId
-var ListBranchesRequest_nextToken = &sListBranchesRequest_nextToken
-var ListBranchesRequest_maxResults = &sListBranchesRequest_maxResults
-
-var ListBranchesResult = &sListBranchesResult
-var ListBranchesResult_branches = &sListBranchesResult_branches
-var ListBranchesResult_nextToken = &sListBranchesResult_nextToken
-
-var ListDomainAssociationsRequest = &sListDomainAssociationsRequest
-var ListDomainAssociationsRequest_appId = &sListDomainAssociationsRequest_appId
-var ListDomainAssociationsRequest_nextToken = &sListDomainAssociationsRequest_nextToken
-var ListDomainAssociationsRequest_maxResults = &sListDomainAssociationsRequest_maxResults
-
-var ListDomainAssociationsResult = &sListDomainAssociationsResult
-var ListDomainAssociationsResult_domainAssociations = &sListDomainAssociationsResult_domainAssociations
-var ListDomainAssociationsResult_nextToken = &sListDomainAssociationsResult_nextToken
-
-var ListJobsRequest = &sListJobsRequest
-var ListJobsRequest_appId = &sListJobsRequest_appId
-var ListJobsRequest_branchName = &sListJobsRequest_branchName
-var ListJobsRequest_nextToken = &sListJobsRequest_nextToken
-var ListJobsRequest_maxResults = &sListJobsRequest_maxResults
-
-var ListJobsResult = &sListJobsResult
-var ListJobsResult_jobSummaries = &sListJobsResult_jobSummaries
-var ListJobsResult_nextToken = &sListJobsResult_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var ListWebhooksRequest = &sListWebhooksRequest
-var ListWebhooksRequest_appId = &sListWebhooksRequest_appId
-var ListWebhooksRequest_nextToken = &sListWebhooksRequest_nextToken
-var ListWebhooksRequest_maxResults = &sListWebhooksRequest_maxResults
-
-var ListWebhooksResult = &sListWebhooksResult
-var ListWebhooksResult_webhooks = &sListWebhooksResult_webhooks
-var ListWebhooksResult_nextToken = &sListWebhooksResult_nextToken
-
-var StartDeploymentRequest = &sStartDeploymentRequest
-var StartDeploymentRequest_appId = &sStartDeploymentRequest_appId
-var StartDeploymentRequest_branchName = &sStartDeploymentRequest_branchName
-var StartDeploymentRequest_jobId = &sStartDeploymentRequest_jobId
-var StartDeploymentRequest_sourceUrl = &sStartDeploymentRequest_sourceUrl
-var StartDeploymentRequest_sourceUrlType = &sStartDeploymentRequest_sourceUrlType
-
-var StartDeploymentResult = &sStartDeploymentResult
-var StartDeploymentResult_jobSummary = &sStartDeploymentResult_jobSummary
-
-var StartJobRequest = &sStartJobRequest
-var StartJobRequest_appId = &sStartJobRequest_appId
-var StartJobRequest_branchName = &sStartJobRequest_branchName
-var StartJobRequest_jobId = &sStartJobRequest_jobId
-var StartJobRequest_jobType = &sStartJobRequest_jobType
-var StartJobRequest_jobReason = &sStartJobRequest_jobReason
-var StartJobRequest_commitId = &sStartJobRequest_commitId
-var StartJobRequest_commitMessage = &sStartJobRequest_commitMessage
-var StartJobRequest_commitTime = &sStartJobRequest_commitTime
-
-var StartJobResult = &sStartJobResult
-var StartJobResult_jobSummary = &sStartJobResult_jobSummary
-
-var StopJobRequest = &sStopJobRequest
-var StopJobRequest_appId = &sStopJobRequest_appId
-var StopJobRequest_branchName = &sStopJobRequest_branchName
-var StopJobRequest_jobId = &sStopJobRequest_jobId
-
-var StopJobResult = &sStopJobResult
-var StopJobResult_jobSummary = &sStopJobResult_jobSummary
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateAppRequest = &sUpdateAppRequest
-var UpdateAppRequest_appId = &sUpdateAppRequest_appId
-var UpdateAppRequest_name = &sUpdateAppRequest_name
-var UpdateAppRequest_description = &sUpdateAppRequest_description
-var UpdateAppRequest_platform = &sUpdateAppRequest_platform
-var UpdateAppRequest_computeRoleArn = &sUpdateAppRequest_computeRoleArn
-var UpdateAppRequest_iamServiceRoleArn = &sUpdateAppRequest_iamServiceRoleArn
-var UpdateAppRequest_environmentVariables = &sUpdateAppRequest_environmentVariables
-var UpdateAppRequest_enableBranchAutoBuild = &sUpdateAppRequest_enableBranchAutoBuild
-var UpdateAppRequest_enableBranchAutoDeletion = &sUpdateAppRequest_enableBranchAutoDeletion
-var UpdateAppRequest_enableBasicAuth = &sUpdateAppRequest_enableBasicAuth
-var UpdateAppRequest_basicAuthCredentials = &sUpdateAppRequest_basicAuthCredentials
-var UpdateAppRequest_customRules = &sUpdateAppRequest_customRules
-var UpdateAppRequest_buildSpec = &sUpdateAppRequest_buildSpec
-var UpdateAppRequest_customHeaders = &sUpdateAppRequest_customHeaders
-var UpdateAppRequest_enableAutoBranchCreation = &sUpdateAppRequest_enableAutoBranchCreation
-var UpdateAppRequest_autoBranchCreationPatterns = &sUpdateAppRequest_autoBranchCreationPatterns
-var UpdateAppRequest_autoBranchCreationConfig = &sUpdateAppRequest_autoBranchCreationConfig
-var UpdateAppRequest_repository = &sUpdateAppRequest_repository
-var UpdateAppRequest_oauthToken = &sUpdateAppRequest_oauthToken
-var UpdateAppRequest_accessToken = &sUpdateAppRequest_accessToken
-var UpdateAppRequest_jobConfig = &sUpdateAppRequest_jobConfig
-var UpdateAppRequest_cacheConfig = &sUpdateAppRequest_cacheConfig
-
-var UpdateAppResult = &sUpdateAppResult
-var UpdateAppResult_app = &sUpdateAppResult_app
-
-var UpdateBranchRequest = &sUpdateBranchRequest
-var UpdateBranchRequest_appId = &sUpdateBranchRequest_appId
-var UpdateBranchRequest_branchName = &sUpdateBranchRequest_branchName
-var UpdateBranchRequest_description = &sUpdateBranchRequest_description
-var UpdateBranchRequest_framework = &sUpdateBranchRequest_framework
-var UpdateBranchRequest_stage = &sUpdateBranchRequest_stage
-var UpdateBranchRequest_enableNotification = &sUpdateBranchRequest_enableNotification
-var UpdateBranchRequest_enableAutoBuild = &sUpdateBranchRequest_enableAutoBuild
-var UpdateBranchRequest_enableSkewProtection = &sUpdateBranchRequest_enableSkewProtection
-var UpdateBranchRequest_environmentVariables = &sUpdateBranchRequest_environmentVariables
-var UpdateBranchRequest_basicAuthCredentials = &sUpdateBranchRequest_basicAuthCredentials
-var UpdateBranchRequest_enableBasicAuth = &sUpdateBranchRequest_enableBasicAuth
-var UpdateBranchRequest_enablePerformanceMode = &sUpdateBranchRequest_enablePerformanceMode
-var UpdateBranchRequest_buildSpec = &sUpdateBranchRequest_buildSpec
-var UpdateBranchRequest_ttl = &sUpdateBranchRequest_ttl
-var UpdateBranchRequest_displayName = &sUpdateBranchRequest_displayName
-var UpdateBranchRequest_enablePullRequestPreview = &sUpdateBranchRequest_enablePullRequestPreview
-var UpdateBranchRequest_pullRequestEnvironmentName = &sUpdateBranchRequest_pullRequestEnvironmentName
-var UpdateBranchRequest_backendEnvironmentArn = &sUpdateBranchRequest_backendEnvironmentArn
-var UpdateBranchRequest_backend = &sUpdateBranchRequest_backend
-var UpdateBranchRequest_computeRoleArn = &sUpdateBranchRequest_computeRoleArn
-
-var UpdateBranchResult = &sUpdateBranchResult
-var UpdateBranchResult_branch = &sUpdateBranchResult_branch
-
-var UpdateDomainAssociationRequest = &sUpdateDomainAssociationRequest
-var UpdateDomainAssociationRequest_appId = &sUpdateDomainAssociationRequest_appId
-var UpdateDomainAssociationRequest_domainName = &sUpdateDomainAssociationRequest_domainName
-var UpdateDomainAssociationRequest_enableAutoSubDomain = &sUpdateDomainAssociationRequest_enableAutoSubDomain
-var UpdateDomainAssociationRequest_subDomainSettings = &sUpdateDomainAssociationRequest_subDomainSettings
-var UpdateDomainAssociationRequest_autoSubDomainCreationPatterns = &sUpdateDomainAssociationRequest_autoSubDomainCreationPatterns
-var UpdateDomainAssociationRequest_autoSubDomainIAMRole = &sUpdateDomainAssociationRequest_autoSubDomainIAMRole
-var UpdateDomainAssociationRequest_certificateSettings = &sUpdateDomainAssociationRequest_certificateSettings
-
-var UpdateDomainAssociationResult = &sUpdateDomainAssociationResult
-var UpdateDomainAssociationResult_domainAssociation = &sUpdateDomainAssociationResult_domainAssociation
-
-var UpdateWebhookRequest = &sUpdateWebhookRequest
-var UpdateWebhookRequest_webhookId = &sUpdateWebhookRequest_webhookId
-var UpdateWebhookRequest_branchName = &sUpdateWebhookRequest_branchName
-var UpdateWebhookRequest_description = &sUpdateWebhookRequest_description
-
-var UpdateWebhookResult = &sUpdateWebhookResult
-var UpdateWebhookResult_webhook = &sUpdateWebhookResult_webhook
-
-var Amplify = &smithy.ServiceSchema{Schema: &s_Amplify, Version: "2017-07-25"}
+var sVXRk = s(&iVXRk, nil, &t1, kO, &eVXRk)
+var s4nay = s(&i4nay, nil, &t2, kO, &e4nay)
+var s2U6v = s(&i2U6v, nil, &t3, kO, &e2U6v)
+var sDay4 = s(&iDay4, nil, &t4, kO, &eDay4)
+var sTmLU = s(&iTmLU, nil, &t5, kO, &eTmLU)
+var stKkP = s(&itKkP, nil, &t6, kO, &etKkP)
+var sdy5w = s(&idy5w, nil, &t7, kO, &edy5w)
+var sBiPj = s(&iBiPj, nil, &t8, kO, &eBiPj)
+var sTxQs = s(&iTxQs, nil, &t9, kO, &eTxQs)
+var sNymi = s(&iNymi, nil, &t10, kO, &eNymi)
+var sOWAU = s(&iOWAU, nil, &t11, kO, &eOWAU)
+var sVzUv = s(&iVzUv, nil, &t12, kO, &eVzUv)
+var sjasj = s(&ijasj, nil, &t13, kO, &ejasj)
+var sIN7E = s(&iIN7E, nil, &t14, kO, &eIN7E)
+var sJNND = s(&iJNND, nil, &t15, kO, &eJNND)
+var sC11K = s(&iC11K, nil, &t16, kO, &eC11K)
+var soa9b = s(&ioa9b, nil, &t17, kO, &eoa9b)
+var sMKcD = s(&iMKcD, nil, &t18, kO, &eMKcD)
+var sp1Pl = s(&ip1Pl, nil, &t19, kO, &ep1Pl)
+var sDiQw = s(&iDiQw, nil, &t20, kO, &eDiQw)
+var soCHN = s(&ioCHN, nil, &t21, kO, &eoCHN)
+var syEWf = s(&iyEWf, nil, &t22, kO, &eyEWf)
+var sbKS7 = s(&ibKS7, nil, &t23, kO, &ebKS7)
+var sf5dt = s(&if5dt, nil, &t24, kO, &ef5dt)
+var seqeR = s(&ieqeR, nil, &t25, kO, &eeqeR)
+var sveWg = s(&iveWg, nil, &t26, kO, &eveWg)
+var sM9Sf = s(&iM9Sf, nil, &t27, kO, &eM9Sf)
+var s4v8q = s(&i4v8q, nil, &t28, kO, &e4v8q)
+var skH4s = s(&ikH4s, nil, &t29, kO, &ekH4s)
+var s4V6r = s(&i4V6r, nil, &t30, kO, &e4V6r)
+var sHz41 = s(&iHz41, nil, &t31, kO, &eHz41)
+var sTF9d = s(&iTF9d, nil, &t32, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t33, kO, &edZFM)
+var seHux = s(&ieHux, nil, &t34, kO, &eeHux)
+var s9CoO = s(&i9CoO, nil, &t35, kO, &e9CoO)
+var sLgUx = s(&iLgUx, nil, &t36, kO, &eLgUx)
+var s5DCM = s(&i5DCM, nil, &t37, kO, &e5DCM)
+var sb64q = s(&ib64q, nil, &t38, kV, &eb64q)
+var sRyem = s(&iRyem, nil, &t39, ks, &eRyem)
+var sZ1Ju = s(&iZ1Ju, nil, nil, ks, &eZ1Ju)
+var sFB7e = s(&iFB7e, &mFB7e, nil, kT, &eFB7e)
+var sQAJ9 = f("appId", &iXcEn, nil, nil, ks, &eQAJ9)
+var sguNL = f("appArn", &ivBkB, nil, nil, ks, &eguNL)
+var sed75 = f("name", &iLDAO, nil, nil, ks, &eed75)
+var syrwB = f("tags", &i3suJ, &m3suJ, nil, kM, &eyrwB)
+var st2Uv = f("description", &iaKgY, nil, nil, ks, &et2Uv)
+var sqR63 = f("repository", &inXKd, nil, nil, ks, &eqR63)
+var sF1q6 = f("platform", &iwEgH, &mwEgH, nil, ke, &eF1q6)
+var s2gSZ = f("createTime", &i7n06, nil, nil, kt, &e2gSZ)
+var szwQb = f("updateTime", &ikr58, nil, nil, kt, &ezwQb)
+var sgrAC = f("computeRoleArn", &iwsnR, nil, nil, ks, &egrAC)
+var smh4G = f("iamServiceRoleArn", &iydOL, nil, nil, ks, &emh4G)
+var sXCpz = f("environmentVariables", &ifwZK, &mfwZK, nil, kM, &eXCpz)
+var svevH = f("defaultDomain", &incnD, nil, nil, ks, &evevH)
+var sSKo5 = f("enableBranchAutoBuild", &ioOHc, nil, nil, kz, &eSKo5)
+var smoqN = f("enableBranchAutoDeletion", &iiq1I, nil, nil, kz, &emoqN)
+var sd6o1 = f("enableBasicAuth", &ilLgu, nil, nil, kz, &ed6o1)
+var s5a5W = f("basicAuthCredentials", &in5eT, nil, &t40, ks, &e5a5W)
+var sBtsM = f("customRules", &ioT1E, &moT1E, nil, kL, &eBtsM)
+var sOzjC = f("productionBranch", &i0inK, &m0inK, nil, kT, &eOzjC)
+var s6P3l = f("buildSpec", &iN4qn, nil, &t40, ks, &e6P3l)
+var sgtx9 = f("customHeaders", &iCvCC, nil, nil, ks, &egtx9)
+var sj5yQ = f("enableAutoBranchCreation", &iMVOy, nil, nil, kz, &ej5yQ)
+var sKJcd = f("autoBranchCreationPatterns", &iXQ0f, &mXQ0f, nil, kL, &eKJcd)
+var sfPpj = f("autoBranchCreationConfig", &iJ6Xv, &mJ6Xv, nil, kT, &efPpj)
+var sOikQ = f("repositoryCloneMethod", &iACyk, &mACyk, nil, ke, &eOikQ)
+var sMWZw = f("cacheConfig", &iXTfL, &mXTfL, nil, kT, &eMWZw)
+var sDVao = f("webhookCreateTime", &iWfls, nil, nil, kt, &eDVao)
+var scJri = f("wafConfiguration", &iYA3i, &mYA3i, nil, kT, &ecJri)
+var sk7ul = f("jobConfig", &ikj3Q, &mkj3Q, nil, kT, &ek7ul)
+var svBkB = s(&ivBkB, nil, nil, ks, &evBkB)
+var sXcEn = s(&iXcEn, nil, nil, ks, &eXcEn)
+var sizmw = s(&iizmw, &mizmw, nil, kL, &eizmw)
+var sB7QP = f("member", &iFB7e, &mFB7e, nil, kT, &eB7QP)
+var s9BY0 = s(&i9BY0, &m9BY0, nil, kT, &e9BY0)
+var skcMY = f("artifactFileName", &i9BCb, nil, nil, ks, &ekcMY)
+var s70rC = f("artifactId", &i7KvU, nil, nil, ks, &e70rC)
+var s9BCb = s(&i9BCb, nil, nil, ks, &e9BCb)
+var s7KvU = s(&i7KvU, nil, nil, ks, &e7KvU)
+var sdeAe = s(&ideAe, &mdeAe, nil, kL, &edeAe)
+var sMYZa = f("member", &i9BY0, &m9BY0, nil, kT, &eMYZa)
+var s8drt = s(&i8drt, nil, nil, ks, &e8drt)
+var siAdJ = s(&iiAdJ, nil, nil, ks, &eiAdJ)
+var spUCl = s(&ipUCl, nil, nil, ks, &epUCl)
+var sp4PP = s(&ip4PP, &mp4PP, nil, kL, &ep4PP)
+var sgtWZ = f("member", &ipUCl, nil, nil, ks, &egtWZ)
+var sJ6Xv = s(&iJ6Xv, &mJ6Xv, nil, kT, &eJ6Xv)
+var sMgb3 = f("stage", &iwlS6, &mwlS6, nil, ke, &eMgb3)
+var sHgm3 = f("framework", &iGYwF, nil, nil, ks, &eHgm3)
+var sxhxh = f("enableAutoBuild", &iX1Fj, nil, nil, kz, &exhxh)
+var sJ27p = f("environmentVariables", &ifwZK, &mfwZK, nil, kM, &eJ27p)
+var saGSj = f("basicAuthCredentials", &in5eT, nil, &t40, ks, &eaGSj)
+var sJsKP = f("enableBasicAuth", &ilLgu, nil, nil, kz, &eJsKP)
+var sQeXM = f("enablePerformanceMode", &iMAhb, nil, nil, kz, &eQeXM)
+var sQp66 = f("buildSpec", &iN4qn, nil, &t40, ks, &eQp66)
+var s9bTj = f("enablePullRequestPreview", &iiWEl, nil, nil, kz, &e9bTj)
+var sy2n7 = f("pullRequestEnvironmentName", &iTIwJ, nil, nil, ks, &ey2n7)
+var sLIfb = s(&iLIfb, nil, nil, ks, &eLIfb)
+var sXQ0f = s(&iXQ0f, &mXQ0f, nil, kL, &eXQ0f)
+var snOqc = f("member", &iLIfb, nil, nil, ks, &enOqc)
+var s7aRT = s(&i7aRT, nil, nil, ks, &e7aRT)
+var sxx8I = s(&ixx8I, &mxx8I, nil, kL, &exx8I)
+var ss7RE = f("member", &i7aRT, nil, nil, ks, &es7RE)
+var soSib = s(&ioSib, nil, nil, ks, &eoSib)
+var sODq0 = s(&iODq0, &mODq0, nil, kT, &eODq0)
+var sqYeO = f("stackArn", &iB66f, nil, nil, ks, &eqYeO)
+var s1pFP = s(&i1pFP, &m1pFP, nil, kT, &e1pFP)
+var sBRfs = f("backendEnvironmentArn", &ivycO, nil, nil, ks, &eBRfs)
+var sPhEh = f("environmentName", &iGJ2L, nil, nil, ks, &ePhEh)
+var ssJak = f("stackName", &irQMd, nil, nil, ks, &esJak)
+var sdDnE = f("deploymentArtifacts", &iVO7O, nil, nil, ks, &edDnE)
+var swBGW = f("createTime", &i7n06, nil, nil, kt, &ewBGW)
+var seHDa = f("updateTime", &ikr58, nil, nil, kt, &eeHDa)
+var svycO = s(&ivycO, nil, nil, ks, &evycO)
+var sTOQf = s(&iTOQf, &mTOQf, nil, kL, &eTOQf)
+var sEp6c = f("member", &i1pFP, &m1pFP, nil, kT, &eEp6c)
+var sfMKj = s(&ifMKj, &mfMKj, &t41, kT, &efMKj)
+var s1v8B = f("message", &iuPT3, nil, nil, ks, &e1v8B)
+var sn5eT = s(&in5eT, nil, &t39, ks, &en5eT)
+var syx8V = s(&iyx8V, &myx8V, nil, kT, &eyx8V)
+var sQ1rh = f("branchArn", &iZSTX, nil, nil, ks, &eQ1rh)
+var siNSQ = f("branchName", &iaOVx, nil, nil, ks, &eiNSQ)
+var swNTV = f("description", &iaKgY, nil, nil, ks, &ewNTV)
+var sAvSk = f("tags", &i3suJ, &m3suJ, nil, kM, &eAvSk)
+var s0ClJ = f("stage", &iwlS6, &mwlS6, nil, ke, &e0ClJ)
+var stuHL = f("displayName", &iKtJd, nil, nil, ks, &etuHL)
+var shg51 = f("enableNotification", &iMSDy, nil, nil, kz, &ehg51)
+var sZ4vN = f("createTime", &i7n06, nil, nil, kt, &eZ4vN)
+var sQYsC = f("updateTime", &ikr58, nil, nil, kt, &eQYsC)
+var sxWgm = f("environmentVariables", &ifwZK, &mfwZK, nil, kM, &exWgm)
+var s9afq = f("enableAutoBuild", &iX1Fj, nil, nil, kz, &e9afq)
+var sYddY = f("enableSkewProtection", &iu8Uh, nil, nil, kz, &eYddY)
+var sHd22 = f("customDomains", &iozWN, &mozWN, nil, kL, &eHd22)
+var sisoX = f("framework", &iGYwF, nil, nil, ks, &eisoX)
+var sKqgC = f("activeJobId", &iZ1Ju, nil, nil, ks, &eKqgC)
+var s1MQ6 = f("totalNumberOfJobs", &i5OhN, nil, nil, ks, &e1MQ6)
+var sXOKj = f("enableBasicAuth", &ilLgu, nil, nil, kz, &eXOKj)
+var sJ6v9 = f("enablePerformanceMode", &iMAhb, nil, nil, kz, &eJ6v9)
+var serZZ = f("thumbnailUrl", &ip9RO, nil, nil, ks, &eerZZ)
+var sIipU = f("basicAuthCredentials", &in5eT, nil, &t40, ks, &eIipU)
+var sc7uD = f("buildSpec", &iN4qn, nil, &t40, ks, &ec7uD)
+var sSEE3 = f("ttl", &iO9D8, nil, nil, ks, &eSEE3)
+var stWCm = f("associatedResources", &ip4PP, &mp4PP, nil, kL, &etWCm)
+var s2iMA = f("enablePullRequestPreview", &iiWEl, nil, nil, kz, &e2iMA)
+var sxTnQ = f("pullRequestEnvironmentName", &iTIwJ, nil, nil, ks, &exTnQ)
+var sUBgT = f("destinationBranch", &iaOVx, nil, nil, ks, &eUBgT)
+var scb4l = f("sourceBranch", &iaOVx, nil, nil, ks, &ecb4l)
+var sCuIq = f("backendEnvironmentArn", &ivycO, nil, nil, ks, &eCuIq)
+var sFULL = f("backend", &iODq0, &mODq0, nil, kT, &eFULL)
+var suUOy = f("computeRoleArn", &iwsnR, nil, nil, ks, &euUOy)
+var sZSTX = s(&iZSTX, nil, nil, ks, &eZSTX)
+var sXHQm = s(&iXHQm, &mXHQm, nil, kL, &eXHQm)
+var s5faN = f("member", &iyx8V, &myx8V, nil, kT, &e5faN)
+var saOVx = s(&iaOVx, nil, nil, ks, &eaOVx)
+var s94aa = s(&i94aa, &m94aa, nil, ke, &e94aa)
+var sxgqc = f("STANDARD_8GB", &pUnit, nil, nil, kT, &exgqc)
+var sb8aT = f("LARGE_16GB", &pUnit, nil, nil, kT, &eb8aT)
+var sthhz = f("XLARGE_72GB", &pUnit, nil, nil, kT, &ethhz)
+var sN4qn = s(&iN4qn, nil, &t39, ks, &eN4qn)
+var sXTfL = s(&iXTfL, &mXTfL, nil, kT, &eXTfL)
+var stl1y = f("type", &ilioD, &mlioD, nil, ke, &etl1y)
+var slioD = s(&ilioD, &mlioD, nil, ke, &elioD)
+var sqVjb = f("AMPLIFY_MANAGED", &pUnit, nil, nil, kT, &eqVjb)
+var se5pr = f("AMPLIFY_MANAGED_NO_COOKIES", &pUnit, nil, nil, kT, &ee5pr)
+var s0cLm = s(&i0cLm, &m0cLm, nil, kT, &e0cLm)
+var smlQO = f("type", &iApBQ, &mApBQ, nil, ke, &emlQO)
+var sJfLB = f("customCertificateArn", &iWrKr, nil, nil, ks, &eJfLB)
+var s8xQY = f("certificateVerificationDNSRecord", &iC1Jq, nil, nil, ks, &e8xQY)
+var sWrKr = s(&iWrKr, nil, nil, ks, &eWrKr)
+var s599v = s(&i599v, &m599v, nil, kT, &e599v)
+var sn4Re = f("type", &iApBQ, &mApBQ, nil, ke, &en4Re)
+var seF2Y = f("customCertificateArn", &iWrKr, nil, nil, ks, &eeF2Y)
+var sApBQ = s(&iApBQ, &mApBQ, nil, ke, &eApBQ)
+var sV53l = f("AMPLIFY_MANAGED", &pUnit, nil, nil, kT, &eV53l)
+var s4p6v = f("CUSTOM", &pUnit, nil, nil, kT, &e4p6v)
+var sC1Jq = s(&iC1Jq, nil, nil, ks, &eC1Jq)
+var s77U8 = s(&i77U8, nil, nil, ks, &e77U8)
+var sVqY6 = s(&iVqY6, nil, nil, ks, &eVqY6)
+var s7Z22 = s(&i7Z22, nil, nil, ks, &e7Z22)
+var sr5tw = s(&ir5tw, nil, nil, kt, &er5tw)
+var swsnR = s(&iwsnR, nil, nil, ks, &ewsnR)
+var smZgI = s(&imZgI, nil, nil, ks, &emZgI)
+var sAs7N = s(&iAs7N, nil, nil, ks, &eAs7N)
+var s7n06 = s(&i7n06, nil, nil, kt, &e7n06)
+var s8Pdz = s(&i8Pdz, nil, nil, ks, &e8Pdz)
+var sozWN = s(&iozWN, &mozWN, nil, kL, &eozWN)
+var stOIt = f("member", &i8Pdz, nil, nil, ks, &etOIt)
+var sCvCC = s(&iCvCC, nil, nil, ks, &eCvCC)
+var sxek3 = s(&ixek3, &mxek3, nil, kT, &exek3)
+var sWt9A = f("source", &iaOad, nil, nil, ks, &eWt9A)
+var sYV4l = f("target", &ih94q, nil, nil, ks, &eYV4l)
+var sHbDw = f("status", &iMUhg, nil, nil, ks, &eHbDw)
+var scaCY = f("condition", &imZgI, nil, nil, ks, &ecaCY)
+var soT1E = s(&ioT1E, &moT1E, nil, kL, &eoT1E)
+var sjb6X = f("member", &ixek3, &mxek3, nil, kT, &ejb6X)
+var sncnD = s(&incnD, nil, nil, ks, &encnD)
+var swchm = s(&iwchm, &mwchm, &t42, kT, &ewchm)
+var snL3x = f("message", &iuPT3, nil, nil, ks, &enL3x)
+var sVO7O = s(&iVO7O, nil, nil, ks, &eVO7O)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sKtJd = s(&iKtJd, nil, nil, ks, &eKtJd)
+var sbFAy = s(&ibFAy, nil, nil, ks, &ebFAy)
+var sKsVC = s(&iKsVC, &mKsVC, nil, kT, &eKsVC)
+var srfIc = f("domainAssociationArn", &iDqNe, nil, nil, ks, &erfIc)
+var sp0yK = f("domainName", &ivlIr, nil, nil, ks, &ep0yK)
+var srY0c = f("enableAutoSubDomain", &i2r23, nil, nil, kz, &erY0c)
+var sTFcb = f("autoSubDomainCreationPatterns", &ixx8I, &mxx8I, nil, kL, &eTFcb)
+var smMOx = f("autoSubDomainIAMRole", &ioSib, nil, nil, ks, &emMOx)
+var s61Bt = f("domainStatus", &i1DPe, &m1DPe, nil, ke, &e61Bt)
+var sF5Ei = f("updateStatus", &iESWe, &mESWe, nil, ke, &eF5Ei)
+var sGOkx = f("statusReason", &iFQg1, nil, nil, ks, &eGOkx)
+var sZ6m8 = f("certificateVerificationDNSRecord", &iC1Jq, nil, nil, ks, &eZ6m8)
+var shYdF = f("subDomains", &i3kk4, &m3kk4, nil, kL, &ehYdF)
+var sFX1o = f("certificate", &i0cLm, &m0cLm, nil, kT, &eFX1o)
+var sDqNe = s(&iDqNe, nil, nil, ks, &eDqNe)
+var sl90h = s(&il90h, &ml90h, nil, kL, &el90h)
+var sPUwO = f("member", &iKsVC, &mKsVC, nil, kT, &ePUwO)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var sZpAl = s(&iZpAl, nil, nil, ks, &eZpAl)
+var s1DPe = s(&i1DPe, &m1DPe, nil, ke, &e1DPe)
+var smmoZ = f("PENDING_VERIFICATION", &pUnit, nil, nil, kT, &emmoZ)
+var svKVv = f("IN_PROGRESS", &pUnit, nil, nil, kT, &evKVv)
+var sjeqL = f("AVAILABLE", &pUnit, nil, nil, kT, &ejeqL)
+var s0YKV = f("IMPORTING_CUSTOM_CERTIFICATE", &pUnit, nil, nil, kT, &e0YKV)
+var seeaJ = f("PENDING_DEPLOYMENT", &pUnit, nil, nil, kT, &eeeaJ)
+var sLjvv = f("AWAITING_APP_CNAME", &pUnit, nil, nil, kT, &eLjvv)
+var sOJBX = f("FAILED", &pUnit, nil, nil, kT, &eOJBX)
+var sWaYj = f("CREATING", &pUnit, nil, nil, kT, &eWaYj)
+var sQrKj = f("REQUESTING_CERTIFICATE", &pUnit, nil, nil, kT, &eQrKj)
+var svlDT = f("UPDATING", &pUnit, nil, nil, kT, &evlDT)
+var sMVOy = s(&iMVOy, nil, nil, kz, &eMVOy)
+var sX1Fj = s(&iX1Fj, nil, nil, kz, &eX1Fj)
+var s2r23 = s(&i2r23, nil, nil, kz, &e2r23)
+var slLgu = s(&ilLgu, nil, nil, kz, &elLgu)
+var soOHc = s(&ioOHc, nil, nil, kz, &eoOHc)
+var siq1I = s(&iiq1I, nil, nil, kz, &eiq1I)
+var sMSDy = s(&iMSDy, nil, nil, kz, &eMSDy)
+var sMAhb = s(&iMAhb, nil, nil, kz, &eMAhb)
+var siWEl = s(&iiWEl, nil, nil, kz, &eiWEl)
+var su8Uh = s(&iu8Uh, nil, nil, kz, &eu8Uh)
+var sq966 = s(&iq966, nil, nil, kt, &eq966)
+var sGJ2L = s(&iGJ2L, nil, nil, ks, &eGJ2L)
+var sfwZK = s(&ifwZK, &mfwZK, nil, kM, &efwZK)
+var slIut = f("key", &ijOwJ, nil, nil, ks, &elIut)
+var sXpMg = f("value", &iNkV1, nil, nil, ks, &eXpMg)
+var sjOwJ = s(&ijOwJ, nil, nil, ks, &ejOwJ)
+var sNkV1 = s(&iNkV1, nil, nil, ks, &eNkV1)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s0WeK = s(&i0WeK, &m0WeK, nil, kM, &e0WeK)
+var sOnIQ = f("key", &iSqm9, nil, nil, ks, &eOnIQ)
+var s6653 = f("value", &irCdy, nil, nil, ks, &e6653)
+var sSqm9 = s(&iSqm9, nil, nil, ks, &eSqm9)
+var sg7xZ = s(&ig7xZ, &mg7xZ, nil, kM, &eg7xZ)
+var sjpTz = f("key", &iSqm9, nil, nil, ks, &ejpTz)
+var svrT5 = f("value", &i5oAs, nil, nil, ks, &evrT5)
+var sGYwF = s(&iGYwF, nil, nil, ks, &eGYwF)
+var sOYX5 = s(&iOYX5, &mOYX5, &t43, kT, &eOYX5)
+var sL8CD = f("message", &iuPT3, nil, nil, ks, &eL8CD)
+var sLr36 = s(&iLr36, &mLr36, nil, kT, &eLr36)
+var spfB6 = f("summary", &id2x4, &md2x4, nil, kT, &epfB6)
+var s7I7A = f("steps", &iyszd, &myszd, nil, kL, &e7I7A)
+var sEBX0 = s(&iEBX0, nil, nil, ks, &eEBX0)
+var skj3Q = s(&ikj3Q, &mkj3Q, nil, kT, &ekj3Q)
+var s74NS = f("buildComputeType", &i94aa, &m94aa, nil, ke, &e74NS)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var snMos = s(&inMos, nil, nil, ks, &enMos)
+var suDlJ = s(&iuDlJ, &muDlJ, nil, ke, &euDlJ)
+var s4e08 = f("CREATED", &pUnit, nil, nil, kT, &e4e08)
+var siukB = f("PENDING", &pUnit, nil, nil, kT, &eiukB)
+var sEbxb = f("PROVISIONING", &pUnit, nil, nil, kT, &eEbxb)
+var sByrN = f("RUNNING", &pUnit, nil, nil, kT, &eByrN)
+var sVHJ7 = f("FAILED", &pUnit, nil, nil, kT, &eVHJ7)
+var sD993 = f("SUCCEED", &pUnit, nil, nil, kT, &eD993)
+var s5a3C = f("CANCELLING", &pUnit, nil, nil, kT, &e5a3C)
+var s5tf7 = f("CANCELLED", &pUnit, nil, nil, kT, &e5tf7)
+var s9LIc = s(&i9LIc, &m9LIc, nil, kL, &e9LIc)
+var sXp1I = f("member", &id2x4, &md2x4, nil, kT, &eXp1I)
+var sd2x4 = s(&id2x4, &md2x4, nil, kT, &ed2x4)
+var s8kSG = f("jobArn", &iEBX0, nil, nil, ks, &e8kSG)
+var s6Ev1 = f("jobId", &i00Ac, nil, nil, ks, &e6Ev1)
+var sJffX = f("commitId", &iVqY6, nil, nil, ks, &eJffX)
+var spsML = f("commitMessage", &i7Z22, nil, nil, ks, &epsML)
+var seuC9 = f("commitTime", &ir5tw, nil, nil, kt, &eeuC9)
+var sJ1mx = f("startTime", &iGYCb, nil, nil, kt, &eJ1mx)
+var s6ZDF = f("status", &iuDlJ, &muDlJ, nil, ke, &e6ZDF)
+var sxIlx = f("endTime", &iq966, nil, nil, kt, &exIlx)
+var sOPaL = f("jobType", &i1YPv, &m1YPv, nil, ke, &eOPaL)
+var sC1wV = f("sourceUrl", &iHIGP, nil, nil, ks, &eC1wV)
+var sP4yD = f("sourceUrlType", &is5ZH, &ms5ZH, nil, ke, &eP4yD)
+var s1YPv = s(&i1YPv, &m1YPv, nil, ke, &e1YPv)
+var sBnhn = f("RELEASE", &pUnit, nil, nil, kT, &eBnhn)
+var s9dfg = f("RETRY", &pUnit, nil, nil, kT, &e9dfg)
+var sRhdh = f("MANUAL", &pUnit, nil, nil, kT, &eRhdh)
+var sNPOE = f("WEB_HOOK", &pUnit, nil, nil, kT, &eNPOE)
+var sqxnS = s(&iqxnS, nil, nil, kt, &eqxnS)
+var seC8n = s(&ieC8n, &meC8n, &t44, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var sF14W = s(&iF14W, nil, nil, ks, &eF14W)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var siRKI = s(&iiRKI, nil, nil, ki, &eiRKI)
+var srCdy = s(&irCdy, nil, nil, ks, &erCdy)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var soXX2 = s(&ioXX2, &moXX2, &t45, kT, &eoXX2)
+var sQXVR = f("message", &iuPT3, nil, nil, ks, &eQXVR)
+var s6Agm = s(&i6Agm, nil, &t39, ks, &e6Agm)
+var swEgH = s(&iwEgH, &mwEgH, nil, ke, &ewEgH)
+var scmRC = f("WEB", &pUnit, nil, nil, kT, &ecmRC)
+var s0uiC = f("WEB_DYNAMIC", &pUnit, nil, nil, kT, &e0uiC)
+var sEWpd = f("WEB_COMPUTE", &pUnit, nil, nil, kT, &eEWpd)
+var s0inK = s(&i0inK, &m0inK, nil, kT, &e0inK)
+var sfPcg = f("lastDeployTime", &iqxnS, nil, nil, kt, &efPcg)
+var sadh6 = f("status", &iMUhg, nil, nil, ks, &eadh6)
+var sGuEe = f("thumbnailUrl", &ip9RO, nil, nil, ks, &eGuEe)
+var syS2k = f("branchName", &iaOVx, nil, nil, ks, &eyS2k)
+var sTIwJ = s(&iTIwJ, nil, nil, ks, &eTIwJ)
+var snXKd = s(&inXKd, nil, nil, ks, &enXKd)
+var sACyk = s(&iACyk, &mACyk, nil, ke, &eACyk)
+var s75O9 = f("SSH", &pUnit, nil, nil, kT, &e75O9)
+var sjhlf = f("TOKEN", &pUnit, nil, nil, kT, &ejhlf)
+var sb9fq = f("SIGV4", &pUnit, nil, nil, kT, &eb9fq)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t45, kT, &evunP)
+var supZF = f("code", &i77U8, nil, nil, ks, &eupZF)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sFgDt = s(&iFgDt, &mFgDt, nil, kM, &eFgDt)
+var sMHSC = f("key", &i9jyJ, nil, nil, ks, &eMHSC)
+var spEMt = f("value", &ip9RO, nil, nil, ks, &epEMt)
+var sydOL = s(&iydOL, nil, nil, ks, &eydOL)
+var saOad = s(&iaOad, nil, nil, ks, &eaOad)
+var sHIGP = s(&iHIGP, nil, nil, ks, &eHIGP)
+var ss5ZH = s(&is5ZH, &ms5ZH, nil, ke, &es5ZH)
+var swTj4 = f("ZIP", &pUnit, nil, nil, kT, &ewTj4)
+var sihbV = f("BUCKET_PREFIX", &pUnit, nil, nil, kT, &eihbV)
+var sB66f = s(&iB66f, nil, nil, ks, &eB66f)
+var srQMd = s(&irQMd, nil, nil, ks, &erQMd)
+var swlS6 = s(&iwlS6, &mwlS6, nil, ke, &ewlS6)
+var sY8pL = f("PRODUCTION", &pUnit, nil, nil, kT, &eY8pL)
+var sxRXA = f("BETA", &pUnit, nil, nil, kT, &exRXA)
+var s2bfr = f("DEVELOPMENT", &pUnit, nil, nil, kT, &e2bfr)
+var sP2f1 = f("EXPERIMENTAL", &pUnit, nil, nil, kT, &eP2f1)
+var swZ3D = f("PULL_REQUEST", &pUnit, nil, nil, kT, &ewZ3D)
+var sGYCb = s(&iGYCb, nil, nil, kt, &eGYCb)
+var sMUhg = s(&iMUhg, nil, nil, ks, &eMUhg)
+var sFQg1 = s(&iFQg1, nil, nil, ks, &eFQg1)
+var sqqgm = s(&iqqgm, &mqqgm, nil, kT, &eqqgm)
+var svT0L = f("stepName", &i2D9i, nil, nil, ks, &evT0L)
+var sLeVv = f("startTime", &iGYCb, nil, nil, kt, &eLeVv)
+var s6mr8 = f("status", &iuDlJ, &muDlJ, nil, ke, &e6mr8)
+var sqOM1 = f("endTime", &iq966, nil, nil, kt, &eqOM1)
+var sUKRG = f("logUrl", &iF14W, nil, nil, ks, &eUKRG)
+var sXYct = f("artifactsUrl", &i8drt, nil, nil, ks, &eXYct)
+var s1oqy = f("testArtifactsUrl", &inBGp, nil, nil, ks, &e1oqy)
+var sCZQp = f("testConfigUrl", &i0p1B, nil, nil, ks, &eCZQp)
+var sip2o = f("screenshots", &iFgDt, &mFgDt, nil, kM, &eip2o)
+var saLAZ = f("statusReason", &iFQg1, nil, nil, ks, &eaLAZ)
+var s67QY = f("context", &iAs7N, nil, nil, ks, &e67QY)
+var s2D9i = s(&i2D9i, nil, nil, ks, &e2D9i)
+var syszd = s(&iyszd, &myszd, nil, kL, &eyszd)
+var sF80P = f("member", &iqqgm, &mqqgm, nil, kT, &eF80P)
+var s2Ze4 = s(&i2Ze4, &m2Ze4, nil, kT, &e2Ze4)
+var sYVNe = f("subDomainSetting", &i9ILd, &m9ILd, nil, kT, &eYVNe)
+var s2qno = f("verified", &iqP4Y, nil, nil, kz, &e2qno)
+var sPXjm = f("dnsRecord", &ibFAy, nil, nil, ks, &ePXjm)
+var s3kk4 = s(&i3kk4, &m3kk4, nil, kL, &e3kk4)
+var sOTl1 = f("member", &i2Ze4, &m2Ze4, nil, kT, &eOTl1)
+var s9ILd = s(&i9ILd, &m9ILd, nil, kT, &e9ILd)
+var s6luo = f("prefix", &iZpAl, nil, nil, ks, &e6luo)
+var sjFhE = f("branchName", &iaOVx, nil, nil, ks, &ejFhE)
+var sqsKK = s(&iqsKK, &mqsKK, nil, kL, &eqsKK)
+var sfLFd = f("member", &i9ILd, &m9ILd, nil, kT, &efLFd)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sh94q = s(&ih94q, nil, nil, ks, &eh94q)
+var snBGp = s(&inBGp, nil, nil, ks, &enBGp)
+var s0p1B = s(&i0p1B, nil, nil, ks, &e0p1B)
+var s9jyJ = s(&i9jyJ, nil, nil, ks, &e9jyJ)
+var sp9RO = s(&ip9RO, nil, nil, ks, &ep9RO)
+var s5OhN = s(&i5OhN, nil, nil, ks, &e5OhN)
+var sO9D8 = s(&iO9D8, nil, nil, ks, &eO9D8)
+var sZNCy = s(&iZNCy, &mZNCy, &t46, kT, &eZNCy)
+var s0Bcp = f("message", &iuPT3, nil, nil, ks, &e0Bcp)
+var sESWe = s(&iESWe, &mESWe, nil, ke, &eESWe)
+var ssB5A = f("REQUESTING_CERTIFICATE", &pUnit, nil, nil, kT, &esB5A)
+var s9N5Z = f("PENDING_VERIFICATION", &pUnit, nil, nil, kT, &e9N5Z)
+var stOmq = f("IMPORTING_CUSTOM_CERTIFICATE", &pUnit, nil, nil, kT, &etOmq)
+var ssJKL = f("PENDING_DEPLOYMENT", &pUnit, nil, nil, kT, &esJKL)
+var s6JWH = f("AWAITING_APP_CNAME", &pUnit, nil, nil, kT, &e6JWH)
+var sA4WK = f("UPDATE_COMPLETE", &pUnit, nil, nil, kT, &eA4WK)
+var s88E7 = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &e88E7)
+var skr58 = s(&ikr58, nil, nil, kt, &ekr58)
+var s5oAs = s(&i5oAs, nil, nil, ks, &e5oAs)
+var sqP4Y = s(&iqP4Y, nil, nil, kz, &eqP4Y)
+var sYA3i = s(&iYA3i, &mYA3i, nil, kT, &eYA3i)
+var s3pbu = f("webAclArn", &iWa2V, nil, nil, ks, &e3pbu)
+var smNMg = f("wafStatus", &i7FAs, &m7FAs, nil, ke, &emNMg)
+var sbhCN = f("statusReason", &iFQg1, nil, nil, ks, &ebhCN)
+var s7FAs = s(&i7FAs, &m7FAs, nil, ke, &e7FAs)
+var s4nnb = f("ASSOCIATING", &pUnit, nil, nil, kT, &e4nnb)
+var sPrfP = f("ASSOCIATION_FAILED", &pUnit, nil, nil, kT, &ePrfP)
+var sRsV1 = f("ASSOCIATION_SUCCESS", &pUnit, nil, nil, kT, &eRsV1)
+var slaDo = f("DISASSOCIATING", &pUnit, nil, nil, kT, &elaDo)
+var szfXt = f("DISASSOCIATION_FAILED", &pUnit, nil, nil, kT, &ezfXt)
+var sWa2V = s(&iWa2V, nil, nil, ks, &eWa2V)
+var sjmoK = s(&ijmoK, &mjmoK, nil, kT, &ejmoK)
+var sOwHC = f("webhookArn", &iYGLH, nil, nil, ks, &eOwHC)
+var sfbmt = f("webhookId", &ikIuY, nil, nil, ks, &efbmt)
+var suF3C = f("webhookUrl", &iIHps, nil, nil, ks, &euF3C)
+var sxwOK = f("appId", &iXcEn, nil, nil, ks, &exwOK)
+var sbL5R = f("branchName", &iaOVx, nil, nil, ks, &ebL5R)
+var sYSrK = f("description", &iaKgY, nil, nil, ks, &eYSrK)
+var sDIgV = f("createTime", &i7n06, nil, nil, kt, &eDIgV)
+var sInrT = f("updateTime", &ikr58, nil, nil, kt, &eInrT)
+var sYGLH = s(&iYGLH, nil, nil, ks, &eYGLH)
+var sWfls = s(&iWfls, nil, nil, kt, &eWfls)
+var skIuY = s(&ikIuY, nil, nil, ks, &ekIuY)
+var s7n42 = s(&i7n42, &m7n42, nil, kL, &e7n42)
+var soy7t = f("member", &ijmoK, &mjmoK, nil, kT, &eoy7t)
+var sIHps = s(&iIHps, nil, nil, ks, &eIHps)
+var s4FQL = s(&i4FQL, &m4FQL, nil, kT, &e4FQL)
+var sa5A5 = f("name", &iLDAO, nil, nil, ks, &ea5A5)
+var sbdd7 = f("description", &iaKgY, nil, nil, ks, &ebdd7)
+var s1orZ = f("repository", &inXKd, nil, nil, ks, &e1orZ)
+var sTDY2 = f("platform", &iwEgH, &mwEgH, nil, ke, &eTDY2)
+var s1e9o = f("computeRoleArn", &iwsnR, nil, nil, ks, &e1e9o)
+var sBgir = f("iamServiceRoleArn", &iydOL, nil, nil, ks, &eBgir)
+var sZdt3 = f("oauthToken", &i6Agm, nil, &t40, ks, &eZdt3)
+var sBq1w = f("accessToken", &iRyem, nil, &t40, ks, &eBq1w)
+var s4yBi = f("environmentVariables", &ifwZK, &mfwZK, nil, kM, &e4yBi)
+var s1nC9 = f("enableBranchAutoBuild", &ioOHc, nil, nil, kz, &e1nC9)
+var sZbRK = f("enableBranchAutoDeletion", &iiq1I, nil, nil, kz, &eZbRK)
+var stYL9 = f("enableBasicAuth", &ilLgu, nil, nil, kz, &etYL9)
+var sLXL1 = f("basicAuthCredentials", &in5eT, nil, &t40, ks, &eLXL1)
+var s0jMb = f("customRules", &ioT1E, &moT1E, nil, kL, &e0jMb)
+var sNqHH = f("tags", &i3suJ, &m3suJ, nil, kM, &eNqHH)
+var s3Jw5 = f("buildSpec", &iN4qn, nil, &t40, ks, &e3Jw5)
+var s7Jub = f("customHeaders", &iCvCC, nil, nil, ks, &e7Jub)
+var scUxT = f("enableAutoBranchCreation", &iMVOy, nil, nil, kz, &ecUxT)
+var sQMiK = f("autoBranchCreationPatterns", &iXQ0f, &mXQ0f, nil, kL, &eQMiK)
+var seTlv = f("autoBranchCreationConfig", &iJ6Xv, &mJ6Xv, nil, kT, &eeTlv)
+var steFj = f("jobConfig", &ikj3Q, &mkj3Q, nil, kT, &eteFj)
+var sK6zi = f("cacheConfig", &iXTfL, &mXTfL, nil, kT, &eK6zi)
+var sr58D = s(&ir58D, &mr58D, nil, kT, &er58D)
+var soalV = f("app", &iFB7e, &mFB7e, nil, kT, &eoalV)
+var s7TQD = s(&i7TQD, &m7TQD, nil, kT, &e7TQD)
+var sXXpv = f("appId", &iXcEn, nil, &t47, ks, &eXXpv)
+var sSYv3 = f("environmentName", &iGJ2L, nil, nil, ks, &eSYv3)
+var snkaW = f("stackName", &irQMd, nil, nil, ks, &enkaW)
+var sCPv9 = f("deploymentArtifacts", &iVO7O, nil, nil, ks, &eCPv9)
+var sYvp7 = s(&iYvp7, &mYvp7, nil, kT, &eYvp7)
+var sV3EF = f("backendEnvironment", &i1pFP, &m1pFP, nil, kT, &eV3EF)
+var sUKfr = s(&iUKfr, &mUKfr, nil, kT, &eUKfr)
+var suEJ5 = f("appId", &iXcEn, nil, &t47, ks, &euEJ5)
+var sd9uU = f("branchName", &iaOVx, nil, nil, ks, &ed9uU)
+var sh3mp = f("description", &iaKgY, nil, nil, ks, &eh3mp)
+var s9cAW = f("stage", &iwlS6, &mwlS6, nil, ke, &e9cAW)
+var s6T8u = f("framework", &iGYwF, nil, nil, ks, &e6T8u)
+var s6BjA = f("enableNotification", &iMSDy, nil, nil, kz, &e6BjA)
+var sVgh6 = f("enableAutoBuild", &iX1Fj, nil, nil, kz, &eVgh6)
+var sPg9r = f("enableSkewProtection", &iu8Uh, nil, nil, kz, &ePg9r)
+var srS88 = f("environmentVariables", &ifwZK, &mfwZK, nil, kM, &erS88)
+var s1jBQ = f("basicAuthCredentials", &in5eT, nil, &t40, ks, &e1jBQ)
+var sN4Z2 = f("enableBasicAuth", &ilLgu, nil, nil, kz, &eN4Z2)
+var sUrVI = f("enablePerformanceMode", &iMAhb, nil, nil, kz, &eUrVI)
+var sDX0H = f("tags", &i3suJ, &m3suJ, nil, kM, &eDX0H)
+var s9zeh = f("buildSpec", &iN4qn, nil, &t40, ks, &e9zeh)
+var s5OEN = f("ttl", &iO9D8, nil, nil, ks, &e5OEN)
+var sHIyj = f("displayName", &iKtJd, nil, nil, ks, &eHIyj)
+var sf6fr = f("enablePullRequestPreview", &iiWEl, nil, nil, kz, &ef6fr)
+var slzkC = f("pullRequestEnvironmentName", &iTIwJ, nil, nil, ks, &elzkC)
+var sBYPh = f("backendEnvironmentArn", &ivycO, nil, nil, ks, &eBYPh)
+var scgK8 = f("backend", &iODq0, &mODq0, nil, kT, &ecgK8)
+var stj8o = f("computeRoleArn", &iwsnR, nil, nil, ks, &etj8o)
+var sZby0 = s(&iZby0, &mZby0, nil, kT, &eZby0)
+var sIonq = f("branch", &iyx8V, &myx8V, nil, kT, &eIonq)
+var syzqx = s(&iyzqx, &myzqx, nil, kT, &eyzqx)
+var swx0S = f("appId", &iXcEn, nil, &t47, ks, &ewx0S)
+var sBrsm = f("branchName", &iaOVx, nil, &t47, ks, &eBrsm)
+var sqGUe = f("fileMap", &i0WeK, &m0WeK, nil, kM, &eqGUe)
+var s2esN = s(&i2esN, &m2esN, nil, kT, &e2esN)
+var shDpt = f("jobId", &i00Ac, nil, nil, ks, &ehDpt)
+var sJ6N1 = f("fileUploadUrls", &ig7xZ, &mg7xZ, nil, kM, &eJ6N1)
+var sUkAr = f("zipUploadUrl", &i5oAs, nil, nil, ks, &eUkAr)
+var sGxWz = s(&iGxWz, &mGxWz, nil, kT, &eGxWz)
+var szCov = f("appId", &iXcEn, nil, &t47, ks, &ezCov)
+var sQ6Lp = f("domainName", &ivlIr, nil, nil, ks, &eQ6Lp)
+var sNuIy = f("enableAutoSubDomain", &i2r23, nil, nil, kz, &eNuIy)
+var shfcN = f("subDomainSettings", &iqsKK, &mqsKK, nil, kL, &ehfcN)
+var sXH69 = f("autoSubDomainCreationPatterns", &ixx8I, &mxx8I, nil, kL, &eXH69)
+var s0J9D = f("autoSubDomainIAMRole", &ioSib, nil, nil, ks, &e0J9D)
+var sbmEM = f("certificateSettings", &i599v, &m599v, nil, kT, &ebmEM)
+var sBPOE = s(&iBPOE, &mBPOE, nil, kT, &eBPOE)
+var srI8z = f("domainAssociation", &iKsVC, &mKsVC, nil, kT, &erI8z)
+var sO16w = s(&iO16w, &mO16w, nil, kT, &eO16w)
+var sryBC = f("appId", &iXcEn, nil, &t47, ks, &eryBC)
+var skEao = f("branchName", &iaOVx, nil, nil, ks, &ekEao)
+var sAtgx = f("description", &iaKgY, nil, nil, ks, &eAtgx)
+var sPJxZ = s(&iPJxZ, &mPJxZ, nil, kT, &ePJxZ)
+var s2l0h = f("webhook", &ijmoK, &mjmoK, nil, kT, &e2l0h)
+var s0XPw = s(&i0XPw, &m0XPw, nil, kT, &e0XPw)
+var sSnb4 = f("appId", &iXcEn, nil, &t47, ks, &eSnb4)
+var s73zx = s(&i73zx, &m73zx, nil, kT, &e73zx)
+var ssgYM = f("app", &iFB7e, &mFB7e, nil, kT, &esgYM)
+var stP1g = s(&itP1g, &mtP1g, nil, kT, &etP1g)
+var s8y5c = f("appId", &iXcEn, nil, &t47, ks, &e8y5c)
+var smx3U = f("environmentName", &iGJ2L, nil, &t47, ks, &emx3U)
+var sasPJ = s(&iasPJ, &masPJ, nil, kT, &easPJ)
+var sBRbW = f("backendEnvironment", &i1pFP, &m1pFP, nil, kT, &eBRbW)
+var sfRW8 = s(&ifRW8, &mfRW8, nil, kT, &efRW8)
+var swkeR = f("appId", &iXcEn, nil, &t47, ks, &ewkeR)
+var s3YSd = f("branchName", &iaOVx, nil, &t47, ks, &e3YSd)
+var spoA2 = s(&ipoA2, &mpoA2, nil, kT, &epoA2)
+var sTiLp = f("branch", &iyx8V, &myx8V, nil, kT, &eTiLp)
+var sMJDx = s(&iMJDx, &mMJDx, nil, kT, &eMJDx)
+var sKDwW = f("appId", &iXcEn, nil, &t47, ks, &eKDwW)
+var sPZqw = f("domainName", &ivlIr, nil, &t47, ks, &ePZqw)
+var sk9Xn = s(&ik9Xn, &mk9Xn, nil, kT, &ek9Xn)
+var sf688 = f("domainAssociation", &iKsVC, &mKsVC, nil, kT, &ef688)
+var sC6SA = s(&iC6SA, &mC6SA, nil, kT, &eC6SA)
+var saUv7 = f("appId", &iXcEn, nil, &t47, ks, &eaUv7)
+var sXsnG = f("branchName", &iaOVx, nil, &t47, ks, &eXsnG)
+var sn6Dt = f("jobId", &i00Ac, nil, &t47, ks, &en6Dt)
+var sIW3r = s(&iIW3r, &mIW3r, nil, kT, &eIW3r)
+var sDkBA = f("jobSummary", &id2x4, &md2x4, nil, kT, &eDkBA)
+var s4YDn = s(&i4YDn, &m4YDn, nil, kT, &e4YDn)
+var s63ID = f("webhookId", &ikIuY, nil, &t47, ks, &e63ID)
+var sXwT6 = s(&iXwT6, &mXwT6, nil, kT, &eXwT6)
+var sBFBr = f("webhook", &ijmoK, &mjmoK, nil, kT, &eBFBr)
+var sozRk = s(&iozRk, &mozRk, nil, kT, &eozRk)
+var sR1yt = f("startTime", &iGYCb, nil, nil, kt, &eR1yt)
+var sfjMJ = f("endTime", &iq966, nil, nil, kt, &efjMJ)
+var ssWFY = f("domainName", &ivlIr, nil, nil, ks, &esWFY)
+var su96D = f("appId", &iXcEn, nil, &t47, ks, &eu96D)
+var s8sNd = s(&i8sNd, &m8sNd, nil, kT, &e8sNd)
+var seM9B = f("logUrl", &iF14W, nil, nil, ks, &eeM9B)
+var sLbca = s(&iLbca, &mLbca, nil, kT, &eLbca)
+var sqD7B = f("appId", &iXcEn, nil, &t47, ks, &eqD7B)
+var smaRz = s(&imaRz, &mmaRz, nil, kT, &emaRz)
+var sJUCG = f("app", &iFB7e, &mFB7e, nil, kT, &eJUCG)
+var saxiU = s(&iaxiU, &maxiU, nil, kT, &eaxiU)
+var sJAGC = f("artifactId", &i7KvU, nil, &t47, ks, &eJAGC)
+var sBqkj = s(&iBqkj, &mBqkj, nil, kT, &eBqkj)
+var s9db3 = f("artifactId", &i7KvU, nil, nil, ks, &e9db3)
+var s0rf9 = f("artifactUrl", &iiAdJ, nil, nil, ks, &e0rf9)
+var s0B2X = s(&i0B2X, &m0B2X, nil, kT, &e0B2X)
+var sRU1R = f("appId", &iXcEn, nil, &t47, ks, &eRU1R)
+var sqICq = f("environmentName", &iGJ2L, nil, &t47, ks, &eqICq)
+var s0XWZ = s(&i0XWZ, &m0XWZ, nil, kT, &e0XWZ)
+var sv4bO = f("backendEnvironment", &i1pFP, &m1pFP, nil, kT, &ev4bO)
+var scKeK = s(&icKeK, &mcKeK, nil, kT, &ecKeK)
+var sgtvx = f("appId", &iXcEn, nil, &t47, ks, &egtvx)
+var sf06O = f("branchName", &iaOVx, nil, &t47, ks, &ef06O)
+var sEPJQ = s(&iEPJQ, &mEPJQ, nil, kT, &eEPJQ)
+var s4aZe = f("branch", &iyx8V, &myx8V, nil, kT, &e4aZe)
+var sN7gi = s(&iN7gi, &mN7gi, nil, kT, &eN7gi)
+var sBY4K = f("appId", &iXcEn, nil, &t47, ks, &eBY4K)
+var snOXj = f("domainName", &ivlIr, nil, &t47, ks, &enOXj)
+var spnVQ = s(&ipnVQ, &mpnVQ, nil, kT, &epnVQ)
+var sbKj2 = f("domainAssociation", &iKsVC, &mKsVC, nil, kT, &ebKj2)
+var sHXw2 = s(&iHXw2, &mHXw2, nil, kT, &eHXw2)
+var s5Prh = f("appId", &iXcEn, nil, &t47, ks, &e5Prh)
+var sDNdc = f("branchName", &iaOVx, nil, &t47, ks, &eDNdc)
+var sE7uo = f("jobId", &i00Ac, nil, &t47, ks, &eE7uo)
+var sAYH0 = s(&iAYH0, &mAYH0, nil, kT, &eAYH0)
+var sNHdc = f("job", &iLr36, &mLr36, nil, kT, &eNHdc)
+var sxyCO = s(&ixyCO, &mxyCO, nil, kT, &exyCO)
+var s0OTk = f("webhookId", &ikIuY, nil, &t47, ks, &e0OTk)
+var sgTIs = s(&igTIs, &mgTIs, nil, kT, &egTIs)
+var sxCSR = f("webhook", &ijmoK, &mjmoK, nil, kT, &exCSR)
+var s9ldX = s(&i9ldX, &m9ldX, nil, kT, &e9ldX)
+var sHc8N = f("nextToken", &iEW8R, nil, &t48, ks, &eHc8N)
+var seThd = f("maxResults", &iiRKI, nil, &t49, ki, &eeThd)
+var sIdQA = s(&iIdQA, &mIdQA, nil, kT, &eIdQA)
+var sF1o4 = f("apps", &iizmw, &mizmw, nil, kL, &eF1o4)
+var spDKO = f("nextToken", &iEW8R, nil, nil, ks, &epDKO)
+var sZD4o = s(&iZD4o, &mZD4o, nil, kT, &eZD4o)
+var sPf0i = f("appId", &iXcEn, nil, &t47, ks, &ePf0i)
+var sIes1 = f("branchName", &iaOVx, nil, &t47, ks, &eIes1)
+var sAMx5 = f("jobId", &i00Ac, nil, &t47, ks, &eAMx5)
+var svJXk = f("nextToken", &iEW8R, nil, &t48, ks, &evJXk)
+var sQDIO = f("maxResults", &iXYwW, nil, &t49, ki, &eQDIO)
+var sybqO = s(&iybqO, &mybqO, nil, kT, &eybqO)
+var sg0sX = f("artifacts", &ideAe, &mdeAe, nil, kL, &eg0sX)
+var sdTbX = f("nextToken", &iEW8R, nil, nil, ks, &edTbX)
+var snFuD = s(&inFuD, &mnFuD, nil, kT, &enFuD)
+var sgyNv = f("appId", &iXcEn, nil, &t47, ks, &egyNv)
+var sbW8z = f("environmentName", &iGJ2L, nil, &t50, ks, &ebW8z)
+var sEeu4 = f("nextToken", &iEW8R, nil, &t48, ks, &eEeu4)
+var sSah1 = f("maxResults", &iXYwW, nil, &t49, ki, &eSah1)
+var sbinr = s(&ibinr, &mbinr, nil, kT, &ebinr)
+var sMAXB = f("backendEnvironments", &iTOQf, &mTOQf, nil, kL, &eMAXB)
+var s7zzJ = f("nextToken", &iEW8R, nil, nil, ks, &e7zzJ)
+var sLrLo = s(&iLrLo, &mLrLo, nil, kT, &eLrLo)
+var sTbqD = f("appId", &iXcEn, nil, &t47, ks, &eTbqD)
+var s5Gxb = f("nextToken", &iEW8R, nil, &t48, ks, &e5Gxb)
+var swUWN = f("maxResults", &iXYwW, nil, &t49, ki, &ewUWN)
+var slVth = s(&ilVth, &mlVth, nil, kT, &elVth)
+var sKSq1 = f("branches", &iXHQm, &mXHQm, nil, kL, &eKSq1)
+var scK0U = f("nextToken", &iEW8R, nil, nil, ks, &ecK0U)
+var s2eMJ = s(&i2eMJ, &m2eMJ, nil, kT, &e2eMJ)
+var sUsmw = f("appId", &iXcEn, nil, &t47, ks, &eUsmw)
+var sGyxr = f("nextToken", &iEW8R, nil, &t48, ks, &eGyxr)
+var sNb8O = f("maxResults", &iXYwW, nil, &t49, ki, &eNb8O)
+var sMksv = s(&iMksv, &mMksv, nil, kT, &eMksv)
+var sUJGK = f("domainAssociations", &il90h, &ml90h, nil, kL, &eUJGK)
+var smnR1 = f("nextToken", &iEW8R, nil, nil, ks, &emnR1)
+var s0pNG = s(&i0pNG, &m0pNG, nil, kT, &e0pNG)
+var shFZg = f("appId", &iXcEn, nil, &t47, ks, &ehFZg)
+var s3B4w = f("branchName", &iaOVx, nil, &t47, ks, &e3B4w)
+var sQlPM = f("nextToken", &iEW8R, nil, &t48, ks, &eQlPM)
+var sAMEt = f("maxResults", &iXYwW, nil, &t49, ki, &eAMEt)
+var sNsVP = s(&iNsVP, &mNsVP, nil, kT, &eNsVP)
+var sUMtQ = f("jobSummaries", &i9LIc, &m9LIc, nil, kL, &eUMtQ)
+var sUJFk = f("nextToken", &iEW8R, nil, nil, ks, &eUJFk)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iL3Ec, nil, &t47, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var s71l1 = s(&i71l1, &m71l1, nil, kT, &e71l1)
+var snvbL = f("appId", &iXcEn, nil, &t47, ks, &envbL)
+var sFxwo = f("nextToken", &iEW8R, nil, &t48, ks, &eFxwo)
+var slPt9 = f("maxResults", &iXYwW, nil, &t49, ki, &elPt9)
+var scRek = s(&icRek, &mcRek, nil, kT, &ecRek)
+var s2huw = f("webhooks", &i7n42, &m7n42, nil, kL, &e2huw)
+var suXtX = f("nextToken", &iEW8R, nil, nil, ks, &euXtX)
+var szzOK = s(&izzOK, &mzzOK, nil, kT, &ezzOK)
+var sOrDY = f("appId", &iXcEn, nil, &t47, ks, &eOrDY)
+var s3VvE = f("branchName", &iaOVx, nil, &t47, ks, &e3VvE)
+var sM6uy = f("jobId", &i00Ac, nil, nil, ks, &eM6uy)
+var sy69O = f("sourceUrl", &iHIGP, nil, nil, ks, &ey69O)
+var sZNTU = f("sourceUrlType", &is5ZH, &ms5ZH, nil, ke, &eZNTU)
+var sZfmJ = s(&iZfmJ, &mZfmJ, nil, kT, &eZfmJ)
+var sZtF2 = f("jobSummary", &id2x4, &md2x4, nil, kT, &eZtF2)
+var sSFWx = s(&iSFWx, &mSFWx, nil, kT, &eSFWx)
+var srDAA = f("appId", &iXcEn, nil, &t47, ks, &erDAA)
+var svryy = f("branchName", &iaOVx, nil, &t47, ks, &evryy)
+var sqsjT = f("jobId", &i00Ac, nil, nil, ks, &eqsjT)
+var sXYQe = f("jobType", &i1YPv, &m1YPv, nil, ke, &eXYQe)
+var sXCcr = f("jobReason", &inMos, nil, nil, ks, &eXCcr)
+var sNyOS = f("commitId", &iVqY6, nil, nil, ks, &eNyOS)
+var s1Rrd = f("commitMessage", &i7Z22, nil, nil, ks, &e1Rrd)
+var s95xu = f("commitTime", &ir5tw, nil, nil, kt, &e95xu)
+var srBR6 = s(&irBR6, &mrBR6, nil, kT, &erBR6)
+var sAPQl = f("jobSummary", &id2x4, &md2x4, nil, kT, &eAPQl)
+var sk7yW = s(&ik7yW, &mk7yW, nil, kT, &ek7yW)
+var sVXJH = f("appId", &iXcEn, nil, &t47, ks, &eVXJH)
+var s2uhj = f("branchName", &iaOVx, nil, &t47, ks, &e2uhj)
+var sE0ex = f("jobId", &i00Ac, nil, &t47, ks, &eE0ex)
+var ssI4L = s(&isI4L, &msI4L, nil, kT, &esI4L)
+var sm3qL = f("jobSummary", &id2x4, &md2x4, nil, kT, &em3qL)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iL3Ec, nil, &t47, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iL3Ec, nil, &t47, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t51, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s2dtg = s(&i2dtg, &m2dtg, nil, kT, &e2dtg)
+var s3GtT = f("appId", &iXcEn, nil, &t47, ks, &e3GtT)
+var sA96y = f("name", &iLDAO, nil, nil, ks, &eA96y)
+var spcRG = f("description", &iaKgY, nil, nil, ks, &epcRG)
+var sgNMR = f("platform", &iwEgH, &mwEgH, nil, ke, &egNMR)
+var sA1DY = f("computeRoleArn", &iwsnR, nil, nil, ks, &eA1DY)
+var smnIF = f("iamServiceRoleArn", &iydOL, nil, nil, ks, &emnIF)
+var sqls2 = f("environmentVariables", &ifwZK, &mfwZK, nil, kM, &eqls2)
+var sJTFl = f("enableBranchAutoBuild", &iX1Fj, nil, nil, kz, &eJTFl)
+var sAV3h = f("enableBranchAutoDeletion", &iiq1I, nil, nil, kz, &eAV3h)
+var sON0W = f("enableBasicAuth", &ilLgu, nil, nil, kz, &eON0W)
+var s3Q8R = f("basicAuthCredentials", &in5eT, nil, &t40, ks, &e3Q8R)
+var ssM5c = f("customRules", &ioT1E, &moT1E, nil, kL, &esM5c)
+var smffJ = f("buildSpec", &iN4qn, nil, &t40, ks, &emffJ)
+var sX8MO = f("customHeaders", &iCvCC, nil, nil, ks, &eX8MO)
+var sAR1k = f("enableAutoBranchCreation", &iMVOy, nil, nil, kz, &eAR1k)
+var sU6XV = f("autoBranchCreationPatterns", &iXQ0f, &mXQ0f, nil, kL, &eU6XV)
+var seY99 = f("autoBranchCreationConfig", &iJ6Xv, &mJ6Xv, nil, kT, &eeY99)
+var sTj1y = f("repository", &inXKd, nil, nil, ks, &eTj1y)
+var sneLP = f("oauthToken", &i6Agm, nil, &t40, ks, &eneLP)
+var sxDxj = f("accessToken", &iRyem, nil, &t40, ks, &exDxj)
+var s1klq = f("jobConfig", &ikj3Q, &mkj3Q, nil, kT, &e1klq)
+var s4uMG = f("cacheConfig", &iXTfL, &mXTfL, nil, kT, &e4uMG)
+var svMKL = s(&ivMKL, &mvMKL, nil, kT, &evMKL)
+var sEEVB = f("app", &iFB7e, &mFB7e, nil, kT, &eEEVB)
+var sXzlT = s(&iXzlT, &mXzlT, nil, kT, &eXzlT)
+var sS96r = f("appId", &iXcEn, nil, &t47, ks, &eS96r)
+var sBxgM = f("branchName", &iaOVx, nil, &t47, ks, &eBxgM)
+var sUYYR = f("description", &iaKgY, nil, nil, ks, &eUYYR)
+var sBDVZ = f("framework", &iGYwF, nil, nil, ks, &eBDVZ)
+var sKzyQ = f("stage", &iwlS6, &mwlS6, nil, ke, &eKzyQ)
+var sDgLs = f("enableNotification", &iMSDy, nil, nil, kz, &eDgLs)
+var sIGOe = f("enableAutoBuild", &iX1Fj, nil, nil, kz, &eIGOe)
+var sS3TF = f("enableSkewProtection", &iu8Uh, nil, nil, kz, &eS3TF)
+var sU4SK = f("environmentVariables", &ifwZK, &mfwZK, nil, kM, &eU4SK)
+var sqDY1 = f("basicAuthCredentials", &in5eT, nil, &t40, ks, &eqDY1)
+var skZn0 = f("enableBasicAuth", &ilLgu, nil, nil, kz, &ekZn0)
+var svZhR = f("enablePerformanceMode", &iMAhb, nil, nil, kz, &evZhR)
+var sJl0b = f("buildSpec", &iN4qn, nil, &t40, ks, &eJl0b)
+var sIqZF = f("ttl", &iO9D8, nil, nil, ks, &eIqZF)
+var syZau = f("displayName", &iKtJd, nil, nil, ks, &eyZau)
+var sEMvc = f("enablePullRequestPreview", &iiWEl, nil, nil, kz, &eEMvc)
+var sYncK = f("pullRequestEnvironmentName", &iTIwJ, nil, nil, ks, &eYncK)
+var ssrmb = f("backendEnvironmentArn", &ivycO, nil, nil, ks, &esrmb)
+var sRQC5 = f("backend", &iODq0, &mODq0, nil, kT, &eRQC5)
+var s1EHE = f("computeRoleArn", &iwsnR, nil, nil, ks, &e1EHE)
+var s0SbV = s(&i0SbV, &m0SbV, nil, kT, &e0SbV)
+var sTg9W = f("branch", &iyx8V, &myx8V, nil, kT, &eTg9W)
+var s32Q2 = s(&i32Q2, &m32Q2, nil, kT, &e32Q2)
+var sQ9ta = f("appId", &iXcEn, nil, &t47, ks, &eQ9ta)
+var sTTqF = f("domainName", &ivlIr, nil, &t47, ks, &eTTqF)
+var sBldM = f("enableAutoSubDomain", &i2r23, nil, nil, kz, &eBldM)
+var sYzJr = f("subDomainSettings", &iqsKK, &mqsKK, nil, kL, &eYzJr)
+var sthEz = f("autoSubDomainCreationPatterns", &ixx8I, &mxx8I, nil, kL, &ethEz)
+var s2FS9 = f("autoSubDomainIAMRole", &ioSib, nil, nil, ks, &e2FS9)
+var swgJl = f("certificateSettings", &i599v, &m599v, nil, kT, &ewgJl)
+var sgSLW = s(&igSLW, &mgSLW, nil, kT, &egSLW)
+var svGhq = f("domainAssociation", &iKsVC, &mKsVC, nil, kT, &evGhq)
+var sw8O9 = s(&iw8O9, &mw8O9, nil, kT, &ew8O9)
+var sCSaj = f("webhookId", &ikIuY, nil, &t47, ks, &eCSaj)
+var skm1r = f("branchName", &iaOVx, nil, nil, ks, &ekm1r)
+var syU6V = f("description", &iaKgY, nil, nil, ks, &eyU6V)
+var s03QP = s(&i03QP, &m03QP, nil, kT, &e03QP)
+var sy8Za = f("webhook", &ijmoK, &mjmoK, nil, kT, &ey8Za)
+
+var CreateApp = &sVXRk
+
+var CreateBackendEnvironment = &s4nay
+
+var CreateBranch = &s2U6v
+
+var CreateDeployment = &sDay4
+
+var CreateDomainAssociation = &sTmLU
+
+var CreateWebhook = &stKkP
+
+var DeleteApp = &sdy5w
+
+var DeleteBackendEnvironment = &sBiPj
+
+var DeleteBranch = &sTxQs
+
+var DeleteDomainAssociation = &sNymi
+
+var DeleteJob = &sOWAU
+
+var DeleteWebhook = &sVzUv
+
+var GenerateAccessLogs = &sjasj
+
+var GetApp = &sIN7E
+
+var GetArtifactUrl = &sJNND
+
+var GetBackendEnvironment = &sC11K
+
+var GetBranch = &soa9b
+
+var GetDomainAssociation = &sMKcD
+
+var GetJob = &sp1Pl
+
+var GetWebhook = &sDiQw
+
+var ListApps = &soCHN
+
+var ListArtifacts = &syEWf
+
+var ListBackendEnvironments = &sbKS7
+
+var ListBranches = &sf5dt
+
+var ListDomainAssociations = &seqeR
+
+var ListJobs = &sveWg
+
+var ListTagsForResource = &sM9Sf
+
+var ListWebhooks = &s4v8q
+
+var StartDeployment = &skH4s
+
+var StartJob = &s4V6r
+
+var StopJob = &sHz41
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateApp = &seHux
+
+var UpdateBranch = &s9CoO
+
+var UpdateDomainAssociation = &sLgUx
+
+var UpdateWebhook = &s5DCM
+
+var _Amplify = &sb64q
+
+var _AccessToken = &sRyem
+
+var _ActiveJobId = &sZ1Ju
+
+var App = &sFB7e
+var App_appId = &sQAJ9
+var App_appArn = &sguNL
+var App_name = &sed75
+var App_tags = &syrwB
+var App_description = &st2Uv
+var App_repository = &sqR63
+var App_platform = &sF1q6
+var App_createTime = &s2gSZ
+var App_updateTime = &szwQb
+var App_computeRoleArn = &sgrAC
+var App_iamServiceRoleArn = &smh4G
+var App_environmentVariables = &sXCpz
+var App_defaultDomain = &svevH
+var App_enableBranchAutoBuild = &sSKo5
+var App_enableBranchAutoDeletion = &smoqN
+var App_enableBasicAuth = &sd6o1
+var App_basicAuthCredentials = &s5a5W
+var App_customRules = &sBtsM
+var App_productionBranch = &sOzjC
+var App_buildSpec = &s6P3l
+var App_customHeaders = &sgtx9
+var App_enableAutoBranchCreation = &sj5yQ
+var App_autoBranchCreationPatterns = &sKJcd
+var App_autoBranchCreationConfig = &sfPpj
+var App_repositoryCloneMethod = &sOikQ
+var App_cacheConfig = &sMWZw
+var App_webhookCreateTime = &sDVao
+var App_wafConfiguration = &scJri
+var App_jobConfig = &sk7ul
+
+var _AppArn = &svBkB
+
+var _AppId = &sXcEn
+
+var _Apps = &sizmw
+var _Apps_member = &sB7QP
+
+var Artifact = &s9BY0
+var Artifact_artifactFileName = &skcMY
+var Artifact_artifactId = &s70rC
+
+var _ArtifactFileName = &s9BCb
+
+var _ArtifactId = &s7KvU
+
+var _Artifacts = &sdeAe
+var _Artifacts_member = &sMYZa
+
+var _ArtifactsUrl = &s8drt
+
+var _ArtifactUrl = &siAdJ
+
+var _AssociatedResource = &spUCl
+
+var _AssociatedResources = &sp4PP
+var _AssociatedResources_member = &sgtWZ
+
+var AutoBranchCreationConfig = &sJ6Xv
+var AutoBranchCreationConfig_stage = &sMgb3
+var AutoBranchCreationConfig_framework = &sHgm3
+var AutoBranchCreationConfig_enableAutoBuild = &sxhxh
+var AutoBranchCreationConfig_environmentVariables = &sJ27p
+var AutoBranchCreationConfig_basicAuthCredentials = &saGSj
+var AutoBranchCreationConfig_enableBasicAuth = &sJsKP
+var AutoBranchCreationConfig_enablePerformanceMode = &sQeXM
+var AutoBranchCreationConfig_buildSpec = &sQp66
+var AutoBranchCreationConfig_enablePullRequestPreview = &s9bTj
+var AutoBranchCreationConfig_pullRequestEnvironmentName = &sy2n7
+
+var _AutoBranchCreationPattern = &sLIfb
+
+var _AutoBranchCreationPatterns = &sXQ0f
+var _AutoBranchCreationPatterns_member = &snOqc
+
+var _AutoSubDomainCreationPattern = &s7aRT
+
+var _AutoSubDomainCreationPatterns = &sxx8I
+var _AutoSubDomainCreationPatterns_member = &ss7RE
+
+var _AutoSubDomainIAMRole = &soSib
+
+var Backend = &sODq0
+var Backend_stackArn = &sqYeO
+
+var BackendEnvironment = &s1pFP
+var BackendEnvironment_backendEnvironmentArn = &sBRfs
+var BackendEnvironment_environmentName = &sPhEh
+var BackendEnvironment_stackName = &ssJak
+var BackendEnvironment_deploymentArtifacts = &sdDnE
+var BackendEnvironment_createTime = &swBGW
+var BackendEnvironment_updateTime = &seHDa
+
+var _BackendEnvironmentArn = &svycO
+
+var _BackendEnvironments = &sTOQf
+var _BackendEnvironments_member = &sEp6c
+
+var BadRequestException = &sfMKj
+var BadRequestException_message = &s1v8B
+
+var _BasicAuthCredentials = &sn5eT
+
+var Branch = &syx8V
+var Branch_branchArn = &sQ1rh
+var Branch_branchName = &siNSQ
+var Branch_description = &swNTV
+var Branch_tags = &sAvSk
+var Branch_stage = &s0ClJ
+var Branch_displayName = &stuHL
+var Branch_enableNotification = &shg51
+var Branch_createTime = &sZ4vN
+var Branch_updateTime = &sQYsC
+var Branch_environmentVariables = &sxWgm
+var Branch_enableAutoBuild = &s9afq
+var Branch_enableSkewProtection = &sYddY
+var Branch_customDomains = &sHd22
+var Branch_framework = &sisoX
+var Branch_activeJobId = &sKqgC
+var Branch_totalNumberOfJobs = &s1MQ6
+var Branch_enableBasicAuth = &sXOKj
+var Branch_enablePerformanceMode = &sJ6v9
+var Branch_thumbnailUrl = &serZZ
+var Branch_basicAuthCredentials = &sIipU
+var Branch_buildSpec = &sc7uD
+var Branch_ttl = &sSEE3
+var Branch_associatedResources = &stWCm
+var Branch_enablePullRequestPreview = &s2iMA
+var Branch_pullRequestEnvironmentName = &sxTnQ
+var Branch_destinationBranch = &sUBgT
+var Branch_sourceBranch = &scb4l
+var Branch_backendEnvironmentArn = &sCuIq
+var Branch_backend = &sFULL
+var Branch_computeRoleArn = &suUOy
+
+var _BranchArn = &sZSTX
+
+var _Branches = &sXHQm
+var _Branches_member = &s5faN
+
+var _BranchName = &saOVx
+
+var BuildComputeType = &s94aa
+var BuildComputeType_STANDARD_8GB = &sxgqc
+var BuildComputeType_LARGE_16GB = &sb8aT
+var BuildComputeType_XLARGE_72GB = &sthhz
+
+var _BuildSpec = &sN4qn
+
+var CacheConfig = &sXTfL
+var CacheConfig_type = &stl1y
+
+var CacheConfigType = &slioD
+var CacheConfigType_AMPLIFY_MANAGED = &sqVjb
+var CacheConfigType_AMPLIFY_MANAGED_NO_COOKIES = &se5pr
+
+var Certificate = &s0cLm
+var Certificate_type = &smlQO
+var Certificate_customCertificateArn = &sJfLB
+var Certificate_certificateVerificationDNSRecord = &s8xQY
+
+var _CertificateArn = &sWrKr
+
+var CertificateSettings = &s599v
+var CertificateSettings_type = &sn4Re
+var CertificateSettings_customCertificateArn = &seF2Y
+
+var CertificateType = &sApBQ
+var CertificateType_AMPLIFY_MANAGED = &sV53l
+var CertificateType_CUSTOM = &s4p6v
+
+var _CertificateVerificationDNSRecord = &sC1Jq
+
+var _Code = &s77U8
+
+var _CommitId = &sVqY6
+
+var _CommitMessage = &s7Z22
+
+var _CommitTime = &sr5tw
+
+var _ComputeRoleArn = &swsnR
+
+var _Condition = &smZgI
+
+var _Context = &sAs7N
+
+var _CreateTime = &s7n06
+
+var _CustomDomain = &s8Pdz
+
+var _CustomDomains = &sozWN
+var _CustomDomains_member = &stOIt
+
+var _CustomHeaders = &sCvCC
+
+var CustomRule = &sxek3
+var CustomRule_source = &sWt9A
+var CustomRule_target = &sYV4l
+var CustomRule_status = &sHbDw
+var CustomRule_condition = &scaCY
+
+var _CustomRules = &soT1E
+var _CustomRules_member = &sjb6X
+
+var _DefaultDomain = &sncnD
+
+var DependentServiceFailureException = &swchm
+var DependentServiceFailureException_message = &snL3x
+
+var _DeploymentArtifacts = &sVO7O
+
+var _Description = &saKgY
+
+var _DisplayName = &sKtJd
+
+var _DNSRecord = &sbFAy
+
+var DomainAssociation = &sKsVC
+var DomainAssociation_domainAssociationArn = &srfIc
+var DomainAssociation_domainName = &sp0yK
+var DomainAssociation_enableAutoSubDomain = &srY0c
+var DomainAssociation_autoSubDomainCreationPatterns = &sTFcb
+var DomainAssociation_autoSubDomainIAMRole = &smMOx
+var DomainAssociation_domainStatus = &s61Bt
+var DomainAssociation_updateStatus = &sF5Ei
+var DomainAssociation_statusReason = &sGOkx
+var DomainAssociation_certificateVerificationDNSRecord = &sZ6m8
+var DomainAssociation_subDomains = &shYdF
+var DomainAssociation_certificate = &sFX1o
+
+var _DomainAssociationArn = &sDqNe
+
+var _DomainAssociations = &sl90h
+var _DomainAssociations_member = &sPUwO
+
+var _DomainName = &svlIr
+
+var _DomainPrefix = &sZpAl
+
+var DomainStatus = &s1DPe
+var DomainStatus_PENDING_VERIFICATION = &smmoZ
+var DomainStatus_IN_PROGRESS = &svKVv
+var DomainStatus_AVAILABLE = &sjeqL
+var DomainStatus_IMPORTING_CUSTOM_CERTIFICATE = &s0YKV
+var DomainStatus_PENDING_DEPLOYMENT = &seeaJ
+var DomainStatus_AWAITING_APP_CNAME = &sLjvv
+var DomainStatus_FAILED = &sOJBX
+var DomainStatus_CREATING = &sWaYj
+var DomainStatus_REQUESTING_CERTIFICATE = &sQrKj
+var DomainStatus_UPDATING = &svlDT
+
+var _EnableAutoBranchCreation = &sMVOy
+
+var _EnableAutoBuild = &sX1Fj
+
+var _EnableAutoSubDomain = &s2r23
+
+var _EnableBasicAuth = &slLgu
+
+var _EnableBranchAutoBuild = &soOHc
+
+var _EnableBranchAutoDeletion = &siq1I
+
+var _EnableNotification = &sMSDy
+
+var _EnablePerformanceMode = &sMAhb
+
+var _EnablePullRequestPreview = &siWEl
+
+var _EnableSkewProtection = &su8Uh
+
+var _EndTime = &sq966
+
+var _EnvironmentName = &sGJ2L
+
+var _EnvironmentVariables = &sfwZK
+var _EnvironmentVariables_key = &slIut
+var _EnvironmentVariables_value = &sXpMg
+
+var _EnvKey = &sjOwJ
+
+var _EnvValue = &sNkV1
+
+var _ErrorMessage = &suPT3
+
+var _FileMap = &s0WeK
+var _FileMap_key = &sOnIQ
+var _FileMap_value = &s6653
+
+var _FileName = &sSqm9
+
+var _FileUploadUrls = &sg7xZ
+var _FileUploadUrls_key = &sjpTz
+var _FileUploadUrls_value = &svrT5
+
+var _Framework = &sGYwF
+
+var InternalFailureException = &sOYX5
+var InternalFailureException_message = &sL8CD
+
+var Job = &sLr36
+var Job_summary = &spfB6
+var Job_steps = &s7I7A
+
+var _JobArn = &sEBX0
+
+var JobConfig = &skj3Q
+var JobConfig_buildComputeType = &s74NS
+
+var _JobId = &s00Ac
+
+var _JobReason = &snMos
+
+var JobStatus = &suDlJ
+var JobStatus_CREATED = &s4e08
+var JobStatus_PENDING = &siukB
+var JobStatus_PROVISIONING = &sEbxb
+var JobStatus_RUNNING = &sByrN
+var JobStatus_FAILED = &sVHJ7
+var JobStatus_SUCCEED = &sD993
+var JobStatus_CANCELLING = &s5a3C
+var JobStatus_CANCELLED = &s5tf7
+
+var _JobSummaries = &s9LIc
+var _JobSummaries_member = &sXp1I
+
+var JobSummary = &sd2x4
+var JobSummary_jobArn = &s8kSG
+var JobSummary_jobId = &s6Ev1
+var JobSummary_commitId = &sJffX
+var JobSummary_commitMessage = &spsML
+var JobSummary_commitTime = &seuC9
+var JobSummary_startTime = &sJ1mx
+var JobSummary_status = &s6ZDF
+var JobSummary_endTime = &sxIlx
+var JobSummary_jobType = &sOPaL
+var JobSummary_sourceUrl = &sC1wV
+var JobSummary_sourceUrlType = &sP4yD
+
+var JobType = &s1YPv
+var JobType_RELEASE = &sBnhn
+var JobType_RETRY = &s9dfg
+var JobType_MANUAL = &sRhdh
+var JobType_WEB_HOOK = &sNPOE
+
+var _LastDeployTime = &sqxnS
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _LogUrl = &sF14W
+
+var _MaxResults = &sXYwW
+
+var _MaxResultsForListApps = &siRKI
+
+var _MD5Hash = &srCdy
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
+
+var _OauthToken = &s6Agm
+
+var Platform = &swEgH
+var Platform_WEB = &scmRC
+var Platform_WEB_DYNAMIC = &s0uiC
+var Platform_WEB_COMPUTE = &sEWpd
+
+var ProductionBranch = &s0inK
+var ProductionBranch_lastDeployTime = &sfPcg
+var ProductionBranch_status = &sadh6
+var ProductionBranch_thumbnailUrl = &sGuEe
+var ProductionBranch_branchName = &syS2k
+
+var _PullRequestEnvironmentName = &sTIwJ
+
+var _Repository = &snXKd
+
+var RepositoryCloneMethod = &sACyk
+var RepositoryCloneMethod_SSH = &s75O9
+var RepositoryCloneMethod_TOKEN = &sjhlf
+var RepositoryCloneMethod_SIGV4 = &sb9fq
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_code = &supZF
+var ResourceNotFoundException_message = &szfzD
+
+var _Screenshots = &sFgDt
+var _Screenshots_key = &sMHSC
+var _Screenshots_value = &spEMt
+
+var _ServiceRoleArn = &sydOL
+
+var _Source = &saOad
+
+var _SourceUrl = &sHIGP
+
+var SourceUrlType = &ss5ZH
+var SourceUrlType_ZIP = &swTj4
+var SourceUrlType_BUCKET_PREFIX = &sihbV
+
+var _StackArn = &sB66f
+
+var _StackName = &srQMd
+
+var Stage = &swlS6
+var Stage_PRODUCTION = &sY8pL
+var Stage_BETA = &sxRXA
+var Stage_DEVELOPMENT = &s2bfr
+var Stage_EXPERIMENTAL = &sP2f1
+var Stage_PULL_REQUEST = &swZ3D
+
+var _StartTime = &sGYCb
+
+var _Status = &sMUhg
+
+var _StatusReason = &sFQg1
+
+var Step = &sqqgm
+var Step_stepName = &svT0L
+var Step_startTime = &sLeVv
+var Step_status = &s6mr8
+var Step_endTime = &sqOM1
+var Step_logUrl = &sUKRG
+var Step_artifactsUrl = &sXYct
+var Step_testArtifactsUrl = &s1oqy
+var Step_testConfigUrl = &sCZQp
+var Step_screenshots = &sip2o
+var Step_statusReason = &saLAZ
+var Step_context = &s67QY
+
+var _StepName = &s2D9i
+
+var _Steps = &syszd
+var _Steps_member = &sF80P
+
+var SubDomain = &s2Ze4
+var SubDomain_subDomainSetting = &sYVNe
+var SubDomain_verified = &s2qno
+var SubDomain_dnsRecord = &sPXjm
+
+var _SubDomains = &s3kk4
+var _SubDomains_member = &sOTl1
+
+var SubDomainSetting = &s9ILd
+var SubDomainSetting_prefix = &s6luo
+var SubDomainSetting_branchName = &sjFhE
+
+var _SubDomainSettings = &sqsKK
+var _SubDomainSettings_member = &sfLFd
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _Target = &sh94q
+
+var _TestArtifactsUrl = &snBGp
+
+var _TestConfigUrl = &s0p1B
+
+var _ThumbnailName = &s9jyJ
+
+var _ThumbnailUrl = &sp9RO
+
+var _TotalNumberOfJobs = &s5OhN
+
+var _TTL = &sO9D8
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_message = &s0Bcp
+
+var UpdateStatus = &sESWe
+var UpdateStatus_REQUESTING_CERTIFICATE = &ssB5A
+var UpdateStatus_PENDING_VERIFICATION = &s9N5Z
+var UpdateStatus_IMPORTING_CUSTOM_CERTIFICATE = &stOmq
+var UpdateStatus_PENDING_DEPLOYMENT = &ssJKL
+var UpdateStatus_AWAITING_APP_CNAME = &s6JWH
+var UpdateStatus_UPDATE_COMPLETE = &sA4WK
+var UpdateStatus_UPDATE_FAILED = &s88E7
+
+var _UpdateTime = &skr58
+
+var _UploadUrl = &s5oAs
+
+var _Verified = &sqP4Y
+
+var WafConfiguration = &sYA3i
+var WafConfiguration_webAclArn = &s3pbu
+var WafConfiguration_wafStatus = &smNMg
+var WafConfiguration_statusReason = &sbhCN
+
+var WafStatus = &s7FAs
+var WafStatus_ASSOCIATING = &s4nnb
+var WafStatus_ASSOCIATION_FAILED = &sPrfP
+var WafStatus_ASSOCIATION_SUCCESS = &sRsV1
+var WafStatus_DISASSOCIATING = &slaDo
+var WafStatus_DISASSOCIATION_FAILED = &szfXt
+
+var _WebAclArn = &sWa2V
+
+var Webhook = &sjmoK
+var Webhook_webhookArn = &sOwHC
+var Webhook_webhookId = &sfbmt
+var Webhook_webhookUrl = &suF3C
+var Webhook_appId = &sxwOK
+var Webhook_branchName = &sbL5R
+var Webhook_description = &sYSrK
+var Webhook_createTime = &sDIgV
+var Webhook_updateTime = &sInrT
+
+var _WebhookArn = &sYGLH
+
+var _webhookCreateTime = &sWfls
+
+var _WebhookId = &skIuY
+
+var _Webhooks = &s7n42
+var _Webhooks_member = &soy7t
+
+var _WebhookUrl = &sIHps
+
+var CreateAppRequest = &s4FQL
+var CreateAppRequest_name = &sa5A5
+var CreateAppRequest_description = &sbdd7
+var CreateAppRequest_repository = &s1orZ
+var CreateAppRequest_platform = &sTDY2
+var CreateAppRequest_computeRoleArn = &s1e9o
+var CreateAppRequest_iamServiceRoleArn = &sBgir
+var CreateAppRequest_oauthToken = &sZdt3
+var CreateAppRequest_accessToken = &sBq1w
+var CreateAppRequest_environmentVariables = &s4yBi
+var CreateAppRequest_enableBranchAutoBuild = &s1nC9
+var CreateAppRequest_enableBranchAutoDeletion = &sZbRK
+var CreateAppRequest_enableBasicAuth = &stYL9
+var CreateAppRequest_basicAuthCredentials = &sLXL1
+var CreateAppRequest_customRules = &s0jMb
+var CreateAppRequest_tags = &sNqHH
+var CreateAppRequest_buildSpec = &s3Jw5
+var CreateAppRequest_customHeaders = &s7Jub
+var CreateAppRequest_enableAutoBranchCreation = &scUxT
+var CreateAppRequest_autoBranchCreationPatterns = &sQMiK
+var CreateAppRequest_autoBranchCreationConfig = &seTlv
+var CreateAppRequest_jobConfig = &steFj
+var CreateAppRequest_cacheConfig = &sK6zi
+
+var CreateAppResult = &sr58D
+var CreateAppResult_app = &soalV
+
+var CreateBackendEnvironmentRequest = &s7TQD
+var CreateBackendEnvironmentRequest_appId = &sXXpv
+var CreateBackendEnvironmentRequest_environmentName = &sSYv3
+var CreateBackendEnvironmentRequest_stackName = &snkaW
+var CreateBackendEnvironmentRequest_deploymentArtifacts = &sCPv9
+
+var CreateBackendEnvironmentResult = &sYvp7
+var CreateBackendEnvironmentResult_backendEnvironment = &sV3EF
+
+var CreateBranchRequest = &sUKfr
+var CreateBranchRequest_appId = &suEJ5
+var CreateBranchRequest_branchName = &sd9uU
+var CreateBranchRequest_description = &sh3mp
+var CreateBranchRequest_stage = &s9cAW
+var CreateBranchRequest_framework = &s6T8u
+var CreateBranchRequest_enableNotification = &s6BjA
+var CreateBranchRequest_enableAutoBuild = &sVgh6
+var CreateBranchRequest_enableSkewProtection = &sPg9r
+var CreateBranchRequest_environmentVariables = &srS88
+var CreateBranchRequest_basicAuthCredentials = &s1jBQ
+var CreateBranchRequest_enableBasicAuth = &sN4Z2
+var CreateBranchRequest_enablePerformanceMode = &sUrVI
+var CreateBranchRequest_tags = &sDX0H
+var CreateBranchRequest_buildSpec = &s9zeh
+var CreateBranchRequest_ttl = &s5OEN
+var CreateBranchRequest_displayName = &sHIyj
+var CreateBranchRequest_enablePullRequestPreview = &sf6fr
+var CreateBranchRequest_pullRequestEnvironmentName = &slzkC
+var CreateBranchRequest_backendEnvironmentArn = &sBYPh
+var CreateBranchRequest_backend = &scgK8
+var CreateBranchRequest_computeRoleArn = &stj8o
+
+var CreateBranchResult = &sZby0
+var CreateBranchResult_branch = &sIonq
+
+var CreateDeploymentRequest = &syzqx
+var CreateDeploymentRequest_appId = &swx0S
+var CreateDeploymentRequest_branchName = &sBrsm
+var CreateDeploymentRequest_fileMap = &sqGUe
+
+var CreateDeploymentResult = &s2esN
+var CreateDeploymentResult_jobId = &shDpt
+var CreateDeploymentResult_fileUploadUrls = &sJ6N1
+var CreateDeploymentResult_zipUploadUrl = &sUkAr
+
+var CreateDomainAssociationRequest = &sGxWz
+var CreateDomainAssociationRequest_appId = &szCov
+var CreateDomainAssociationRequest_domainName = &sQ6Lp
+var CreateDomainAssociationRequest_enableAutoSubDomain = &sNuIy
+var CreateDomainAssociationRequest_subDomainSettings = &shfcN
+var CreateDomainAssociationRequest_autoSubDomainCreationPatterns = &sXH69
+var CreateDomainAssociationRequest_autoSubDomainIAMRole = &s0J9D
+var CreateDomainAssociationRequest_certificateSettings = &sbmEM
+
+var CreateDomainAssociationResult = &sBPOE
+var CreateDomainAssociationResult_domainAssociation = &srI8z
+
+var CreateWebhookRequest = &sO16w
+var CreateWebhookRequest_appId = &sryBC
+var CreateWebhookRequest_branchName = &skEao
+var CreateWebhookRequest_description = &sAtgx
+
+var CreateWebhookResult = &sPJxZ
+var CreateWebhookResult_webhook = &s2l0h
+
+var DeleteAppRequest = &s0XPw
+var DeleteAppRequest_appId = &sSnb4
+
+var DeleteAppResult = &s73zx
+var DeleteAppResult_app = &ssgYM
+
+var DeleteBackendEnvironmentRequest = &stP1g
+var DeleteBackendEnvironmentRequest_appId = &s8y5c
+var DeleteBackendEnvironmentRequest_environmentName = &smx3U
+
+var DeleteBackendEnvironmentResult = &sasPJ
+var DeleteBackendEnvironmentResult_backendEnvironment = &sBRbW
+
+var DeleteBranchRequest = &sfRW8
+var DeleteBranchRequest_appId = &swkeR
+var DeleteBranchRequest_branchName = &s3YSd
+
+var DeleteBranchResult = &spoA2
+var DeleteBranchResult_branch = &sTiLp
+
+var DeleteDomainAssociationRequest = &sMJDx
+var DeleteDomainAssociationRequest_appId = &sKDwW
+var DeleteDomainAssociationRequest_domainName = &sPZqw
+
+var DeleteDomainAssociationResult = &sk9Xn
+var DeleteDomainAssociationResult_domainAssociation = &sf688
+
+var DeleteJobRequest = &sC6SA
+var DeleteJobRequest_appId = &saUv7
+var DeleteJobRequest_branchName = &sXsnG
+var DeleteJobRequest_jobId = &sn6Dt
+
+var DeleteJobResult = &sIW3r
+var DeleteJobResult_jobSummary = &sDkBA
+
+var DeleteWebhookRequest = &s4YDn
+var DeleteWebhookRequest_webhookId = &s63ID
+
+var DeleteWebhookResult = &sXwT6
+var DeleteWebhookResult_webhook = &sBFBr
+
+var GenerateAccessLogsRequest = &sozRk
+var GenerateAccessLogsRequest_startTime = &sR1yt
+var GenerateAccessLogsRequest_endTime = &sfjMJ
+var GenerateAccessLogsRequest_domainName = &ssWFY
+var GenerateAccessLogsRequest_appId = &su96D
+
+var GenerateAccessLogsResult = &s8sNd
+var GenerateAccessLogsResult_logUrl = &seM9B
+
+var GetAppRequest = &sLbca
+var GetAppRequest_appId = &sqD7B
+
+var GetAppResult = &smaRz
+var GetAppResult_app = &sJUCG
+
+var GetArtifactUrlRequest = &saxiU
+var GetArtifactUrlRequest_artifactId = &sJAGC
+
+var GetArtifactUrlResult = &sBqkj
+var GetArtifactUrlResult_artifactId = &s9db3
+var GetArtifactUrlResult_artifactUrl = &s0rf9
+
+var GetBackendEnvironmentRequest = &s0B2X
+var GetBackendEnvironmentRequest_appId = &sRU1R
+var GetBackendEnvironmentRequest_environmentName = &sqICq
+
+var GetBackendEnvironmentResult = &s0XWZ
+var GetBackendEnvironmentResult_backendEnvironment = &sv4bO
+
+var GetBranchRequest = &scKeK
+var GetBranchRequest_appId = &sgtvx
+var GetBranchRequest_branchName = &sf06O
+
+var GetBranchResult = &sEPJQ
+var GetBranchResult_branch = &s4aZe
+
+var GetDomainAssociationRequest = &sN7gi
+var GetDomainAssociationRequest_appId = &sBY4K
+var GetDomainAssociationRequest_domainName = &snOXj
+
+var GetDomainAssociationResult = &spnVQ
+var GetDomainAssociationResult_domainAssociation = &sbKj2
+
+var GetJobRequest = &sHXw2
+var GetJobRequest_appId = &s5Prh
+var GetJobRequest_branchName = &sDNdc
+var GetJobRequest_jobId = &sE7uo
+
+var GetJobResult = &sAYH0
+var GetJobResult_job = &sNHdc
+
+var GetWebhookRequest = &sxyCO
+var GetWebhookRequest_webhookId = &s0OTk
+
+var GetWebhookResult = &sgTIs
+var GetWebhookResult_webhook = &sxCSR
+
+var ListAppsRequest = &s9ldX
+var ListAppsRequest_nextToken = &sHc8N
+var ListAppsRequest_maxResults = &seThd
+
+var ListAppsResult = &sIdQA
+var ListAppsResult_apps = &sF1o4
+var ListAppsResult_nextToken = &spDKO
+
+var ListArtifactsRequest = &sZD4o
+var ListArtifactsRequest_appId = &sPf0i
+var ListArtifactsRequest_branchName = &sIes1
+var ListArtifactsRequest_jobId = &sAMx5
+var ListArtifactsRequest_nextToken = &svJXk
+var ListArtifactsRequest_maxResults = &sQDIO
+
+var ListArtifactsResult = &sybqO
+var ListArtifactsResult_artifacts = &sg0sX
+var ListArtifactsResult_nextToken = &sdTbX
+
+var ListBackendEnvironmentsRequest = &snFuD
+var ListBackendEnvironmentsRequest_appId = &sgyNv
+var ListBackendEnvironmentsRequest_environmentName = &sbW8z
+var ListBackendEnvironmentsRequest_nextToken = &sEeu4
+var ListBackendEnvironmentsRequest_maxResults = &sSah1
+
+var ListBackendEnvironmentsResult = &sbinr
+var ListBackendEnvironmentsResult_backendEnvironments = &sMAXB
+var ListBackendEnvironmentsResult_nextToken = &s7zzJ
+
+var ListBranchesRequest = &sLrLo
+var ListBranchesRequest_appId = &sTbqD
+var ListBranchesRequest_nextToken = &s5Gxb
+var ListBranchesRequest_maxResults = &swUWN
+
+var ListBranchesResult = &slVth
+var ListBranchesResult_branches = &sKSq1
+var ListBranchesResult_nextToken = &scK0U
+
+var ListDomainAssociationsRequest = &s2eMJ
+var ListDomainAssociationsRequest_appId = &sUsmw
+var ListDomainAssociationsRequest_nextToken = &sGyxr
+var ListDomainAssociationsRequest_maxResults = &sNb8O
+
+var ListDomainAssociationsResult = &sMksv
+var ListDomainAssociationsResult_domainAssociations = &sUJGK
+var ListDomainAssociationsResult_nextToken = &smnR1
+
+var ListJobsRequest = &s0pNG
+var ListJobsRequest_appId = &shFZg
+var ListJobsRequest_branchName = &s3B4w
+var ListJobsRequest_nextToken = &sQlPM
+var ListJobsRequest_maxResults = &sAMEt
+
+var ListJobsResult = &sNsVP
+var ListJobsResult_jobSummaries = &sUMtQ
+var ListJobsResult_nextToken = &sUJFk
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListWebhooksRequest = &s71l1
+var ListWebhooksRequest_appId = &snvbL
+var ListWebhooksRequest_nextToken = &sFxwo
+var ListWebhooksRequest_maxResults = &slPt9
+
+var ListWebhooksResult = &scRek
+var ListWebhooksResult_webhooks = &s2huw
+var ListWebhooksResult_nextToken = &suXtX
+
+var StartDeploymentRequest = &szzOK
+var StartDeploymentRequest_appId = &sOrDY
+var StartDeploymentRequest_branchName = &s3VvE
+var StartDeploymentRequest_jobId = &sM6uy
+var StartDeploymentRequest_sourceUrl = &sy69O
+var StartDeploymentRequest_sourceUrlType = &sZNTU
+
+var StartDeploymentResult = &sZfmJ
+var StartDeploymentResult_jobSummary = &sZtF2
+
+var StartJobRequest = &sSFWx
+var StartJobRequest_appId = &srDAA
+var StartJobRequest_branchName = &svryy
+var StartJobRequest_jobId = &sqsjT
+var StartJobRequest_jobType = &sXYQe
+var StartJobRequest_jobReason = &sXCcr
+var StartJobRequest_commitId = &sNyOS
+var StartJobRequest_commitMessage = &s1Rrd
+var StartJobRequest_commitTime = &s95xu
+
+var StartJobResult = &srBR6
+var StartJobResult_jobSummary = &sAPQl
+
+var StopJobRequest = &sk7yW
+var StopJobRequest_appId = &sVXJH
+var StopJobRequest_branchName = &s2uhj
+var StopJobRequest_jobId = &sE0ex
+
+var StopJobResult = &ssI4L
+var StopJobResult_jobSummary = &sm3qL
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAppRequest = &s2dtg
+var UpdateAppRequest_appId = &s3GtT
+var UpdateAppRequest_name = &sA96y
+var UpdateAppRequest_description = &spcRG
+var UpdateAppRequest_platform = &sgNMR
+var UpdateAppRequest_computeRoleArn = &sA1DY
+var UpdateAppRequest_iamServiceRoleArn = &smnIF
+var UpdateAppRequest_environmentVariables = &sqls2
+var UpdateAppRequest_enableBranchAutoBuild = &sJTFl
+var UpdateAppRequest_enableBranchAutoDeletion = &sAV3h
+var UpdateAppRequest_enableBasicAuth = &sON0W
+var UpdateAppRequest_basicAuthCredentials = &s3Q8R
+var UpdateAppRequest_customRules = &ssM5c
+var UpdateAppRequest_buildSpec = &smffJ
+var UpdateAppRequest_customHeaders = &sX8MO
+var UpdateAppRequest_enableAutoBranchCreation = &sAR1k
+var UpdateAppRequest_autoBranchCreationPatterns = &sU6XV
+var UpdateAppRequest_autoBranchCreationConfig = &seY99
+var UpdateAppRequest_repository = &sTj1y
+var UpdateAppRequest_oauthToken = &sneLP
+var UpdateAppRequest_accessToken = &sxDxj
+var UpdateAppRequest_jobConfig = &s1klq
+var UpdateAppRequest_cacheConfig = &s4uMG
+
+var UpdateAppResult = &svMKL
+var UpdateAppResult_app = &sEEVB
+
+var UpdateBranchRequest = &sXzlT
+var UpdateBranchRequest_appId = &sS96r
+var UpdateBranchRequest_branchName = &sBxgM
+var UpdateBranchRequest_description = &sUYYR
+var UpdateBranchRequest_framework = &sBDVZ
+var UpdateBranchRequest_stage = &sKzyQ
+var UpdateBranchRequest_enableNotification = &sDgLs
+var UpdateBranchRequest_enableAutoBuild = &sIGOe
+var UpdateBranchRequest_enableSkewProtection = &sS3TF
+var UpdateBranchRequest_environmentVariables = &sU4SK
+var UpdateBranchRequest_basicAuthCredentials = &sqDY1
+var UpdateBranchRequest_enableBasicAuth = &skZn0
+var UpdateBranchRequest_enablePerformanceMode = &svZhR
+var UpdateBranchRequest_buildSpec = &sJl0b
+var UpdateBranchRequest_ttl = &sIqZF
+var UpdateBranchRequest_displayName = &syZau
+var UpdateBranchRequest_enablePullRequestPreview = &sEMvc
+var UpdateBranchRequest_pullRequestEnvironmentName = &sYncK
+var UpdateBranchRequest_backendEnvironmentArn = &ssrmb
+var UpdateBranchRequest_backend = &sRQC5
+var UpdateBranchRequest_computeRoleArn = &s1EHE
+
+var UpdateBranchResult = &s0SbV
+var UpdateBranchResult_branch = &sTg9W
+
+var UpdateDomainAssociationRequest = &s32Q2
+var UpdateDomainAssociationRequest_appId = &sQ9ta
+var UpdateDomainAssociationRequest_domainName = &sTTqF
+var UpdateDomainAssociationRequest_enableAutoSubDomain = &sBldM
+var UpdateDomainAssociationRequest_subDomainSettings = &sYzJr
+var UpdateDomainAssociationRequest_autoSubDomainCreationPatterns = &sthEz
+var UpdateDomainAssociationRequest_autoSubDomainIAMRole = &s2FS9
+var UpdateDomainAssociationRequest_certificateSettings = &swgJl
+
+var UpdateDomainAssociationResult = &sgSLW
+var UpdateDomainAssociationResult_domainAssociation = &svGhq
+
+var UpdateWebhookRequest = &sw8O9
+var UpdateWebhookRequest_webhookId = &sCSaj
+var UpdateWebhookRequest_branchName = &skm1r
+var UpdateWebhookRequest_description = &syU6V
+
+var UpdateWebhookResult = &s03QP
+var UpdateWebhookResult_webhook = &sy8Za
+
+var Amplify = &smithy.ServiceSchema{Schema: &sb64q, Version: "2017-07-25"}

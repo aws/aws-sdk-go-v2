@@ -7,1606 +7,1399 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateCluster                                         smithy.SchemaExtensions
-	eCreateParameterGroup                                  smithy.SchemaExtensions
-	eCreateSubnetGroup                                     smithy.SchemaExtensions
-	eDecreaseReplicationFactor                             smithy.SchemaExtensions
-	eDeleteCluster                                         smithy.SchemaExtensions
-	eDeleteParameterGroup                                  smithy.SchemaExtensions
-	eDeleteSubnetGroup                                     smithy.SchemaExtensions
-	eDescribeClusters                                      smithy.SchemaExtensions
-	eDescribeDefaultParameters                             smithy.SchemaExtensions
-	eDescribeEvents                                        smithy.SchemaExtensions
-	eDescribeParameterGroups                               smithy.SchemaExtensions
-	eDescribeParameters                                    smithy.SchemaExtensions
-	eDescribeSubnetGroups                                  smithy.SchemaExtensions
-	eIncreaseReplicationFactor                             smithy.SchemaExtensions
-	eListTags                                              smithy.SchemaExtensions
-	eRebootNode                                            smithy.SchemaExtensions
-	eTagResource                                           smithy.SchemaExtensions
-	eUntagResource                                         smithy.SchemaExtensions
-	eUpdateCluster                                         smithy.SchemaExtensions
-	eUpdateParameterGroup                                  smithy.SchemaExtensions
-	eUpdateSubnetGroup                                     smithy.SchemaExtensions
-	e_AmazonDAXV3                                          smithy.SchemaExtensions
-	e_AvailabilityZoneList                                 smithy.SchemaExtensions
-	e_AvailabilityZoneList_member                          smithy.SchemaExtensions
-	e_AwsQueryErrorMessage                                 smithy.SchemaExtensions
-	eChangeType                                            smithy.SchemaExtensions
-	eChangeType_IMMEDIATE                                  smithy.SchemaExtensions
-	eChangeType_REQUIRES_REBOOT                            smithy.SchemaExtensions
-	eCluster                                               smithy.SchemaExtensions
-	eCluster_ClusterName                                   smithy.SchemaExtensions
-	eCluster_Description                                   smithy.SchemaExtensions
-	eCluster_ClusterArn                                    smithy.SchemaExtensions
-	eCluster_TotalNodes                                    smithy.SchemaExtensions
-	eCluster_ActiveNodes                                   smithy.SchemaExtensions
-	eCluster_NodeType                                      smithy.SchemaExtensions
-	eCluster_Status                                        smithy.SchemaExtensions
-	eCluster_ClusterDiscoveryEndpoint                      smithy.SchemaExtensions
-	eCluster_NodeIdsToRemove                               smithy.SchemaExtensions
-	eCluster_Nodes                                         smithy.SchemaExtensions
-	eCluster_PreferredMaintenanceWindow                    smithy.SchemaExtensions
-	eCluster_NotificationConfiguration                     smithy.SchemaExtensions
-	eCluster_SubnetGroup                                   smithy.SchemaExtensions
-	eCluster_SecurityGroups                                smithy.SchemaExtensions
-	eCluster_IamRoleArn                                    smithy.SchemaExtensions
-	eCluster_ParameterGroup                                smithy.SchemaExtensions
-	eCluster_SSEDescription                                smithy.SchemaExtensions
-	eCluster_ClusterEndpointEncryptionType                 smithy.SchemaExtensions
-	eCluster_NetworkType                                   smithy.SchemaExtensions
-	eClusterAlreadyExistsFault                             smithy.SchemaExtensions
-	eClusterAlreadyExistsFault_message                     smithy.SchemaExtensions
-	eClusterEndpointEncryptionType                         smithy.SchemaExtensions
-	eClusterEndpointEncryptionType_NONE                    smithy.SchemaExtensions
-	eClusterEndpointEncryptionType_TLS                     smithy.SchemaExtensions
-	e_ClusterList                                          smithy.SchemaExtensions
-	e_ClusterList_member                                   smithy.SchemaExtensions
-	e_ClusterNameList                                      smithy.SchemaExtensions
-	e_ClusterNameList_member                               smithy.SchemaExtensions
-	eClusterNotFoundFault                                  smithy.SchemaExtensions
-	eClusterNotFoundFault_message                          smithy.SchemaExtensions
-	eClusterQuotaForCustomerExceededFault                  smithy.SchemaExtensions
-	eClusterQuotaForCustomerExceededFault_message          smithy.SchemaExtensions
-	eEndpoint                                              smithy.SchemaExtensions
-	eEndpoint_Address                                      smithy.SchemaExtensions
-	eEndpoint_Port                                         smithy.SchemaExtensions
-	eEndpoint_URL                                          smithy.SchemaExtensions
-	eEvent                                                 smithy.SchemaExtensions
-	eEvent_SourceName                                      smithy.SchemaExtensions
-	eEvent_SourceType                                      smithy.SchemaExtensions
-	eEvent_Message                                         smithy.SchemaExtensions
-	eEvent_Date                                            smithy.SchemaExtensions
-	e_EventList                                            smithy.SchemaExtensions
-	e_EventList_member                                     smithy.SchemaExtensions
-	e_ExceptionMessage                                     smithy.SchemaExtensions
-	eInsufficientClusterCapacityFault                      smithy.SchemaExtensions
-	eInsufficientClusterCapacityFault_message              smithy.SchemaExtensions
-	e_Integer                                              smithy.SchemaExtensions
-	e_IntegerOptional                                      smithy.SchemaExtensions
-	eInvalidARNFault                                       smithy.SchemaExtensions
-	eInvalidARNFault_message                               smithy.SchemaExtensions
-	eInvalidClusterStateFault                              smithy.SchemaExtensions
-	eInvalidClusterStateFault_message                      smithy.SchemaExtensions
-	eInvalidParameterCombinationException                  smithy.SchemaExtensions
-	eInvalidParameterCombinationException_message          smithy.SchemaExtensions
-	eInvalidParameterGroupStateFault                       smithy.SchemaExtensions
-	eInvalidParameterGroupStateFault_message               smithy.SchemaExtensions
-	eInvalidParameterValueException                        smithy.SchemaExtensions
-	eInvalidParameterValueException_message                smithy.SchemaExtensions
-	eInvalidSubnet                                         smithy.SchemaExtensions
-	eInvalidSubnet_message                                 smithy.SchemaExtensions
-	eInvalidVPCNetworkStateFault                           smithy.SchemaExtensions
-	eInvalidVPCNetworkStateFault_message                   smithy.SchemaExtensions
-	eIsModifiable                                          smithy.SchemaExtensions
-	eIsModifiable_TRUE                                     smithy.SchemaExtensions
-	eIsModifiable_FALSE                                    smithy.SchemaExtensions
-	eIsModifiable_CONDITIONAL                              smithy.SchemaExtensions
-	e_KeyList                                              smithy.SchemaExtensions
-	e_KeyList_member                                       smithy.SchemaExtensions
-	eNetworkType                                           smithy.SchemaExtensions
-	eNetworkType_IPV4                                      smithy.SchemaExtensions
-	eNetworkType_IPV6                                      smithy.SchemaExtensions
-	eNetworkType_DUAL_STACK                                smithy.SchemaExtensions
-	e_NetworkTypeList                                      smithy.SchemaExtensions
-	e_NetworkTypeList_member                               smithy.SchemaExtensions
-	eNode                                                  smithy.SchemaExtensions
-	eNode_NodeId                                           smithy.SchemaExtensions
-	eNode_Endpoint                                         smithy.SchemaExtensions
-	eNode_NodeCreateTime                                   smithy.SchemaExtensions
-	eNode_AvailabilityZone                                 smithy.SchemaExtensions
-	eNode_NodeStatus                                       smithy.SchemaExtensions
-	eNode_ParameterGroupStatus                             smithy.SchemaExtensions
-	e_NodeIdentifierList                                   smithy.SchemaExtensions
-	e_NodeIdentifierList_member                            smithy.SchemaExtensions
-	e_NodeList                                             smithy.SchemaExtensions
-	e_NodeList_member                                      smithy.SchemaExtensions
-	eNodeNotFoundFault                                     smithy.SchemaExtensions
-	eNodeNotFoundFault_message                             smithy.SchemaExtensions
-	eNodeQuotaForClusterExceededFault                      smithy.SchemaExtensions
-	eNodeQuotaForClusterExceededFault_message              smithy.SchemaExtensions
-	eNodeQuotaForCustomerExceededFault                     smithy.SchemaExtensions
-	eNodeQuotaForCustomerExceededFault_message             smithy.SchemaExtensions
-	eNodeTypeSpecificValue                                 smithy.SchemaExtensions
-	eNodeTypeSpecificValue_NodeType                        smithy.SchemaExtensions
-	eNodeTypeSpecificValue_Value                           smithy.SchemaExtensions
-	e_NodeTypeSpecificValueList                            smithy.SchemaExtensions
-	e_NodeTypeSpecificValueList_member                     smithy.SchemaExtensions
-	eNotificationConfiguration                             smithy.SchemaExtensions
-	eNotificationConfiguration_TopicArn                    smithy.SchemaExtensions
-	eNotificationConfiguration_TopicStatus                 smithy.SchemaExtensions
-	eParameter                                             smithy.SchemaExtensions
-	eParameter_ParameterName                               smithy.SchemaExtensions
-	eParameter_ParameterType                               smithy.SchemaExtensions
-	eParameter_ParameterValue                              smithy.SchemaExtensions
-	eParameter_NodeTypeSpecificValues                      smithy.SchemaExtensions
-	eParameter_Description                                 smithy.SchemaExtensions
-	eParameter_Source                                      smithy.SchemaExtensions
-	eParameter_DataType                                    smithy.SchemaExtensions
-	eParameter_AllowedValues                               smithy.SchemaExtensions
-	eParameter_IsModifiable                                smithy.SchemaExtensions
-	eParameter_ChangeType                                  smithy.SchemaExtensions
-	eParameterGroup                                        smithy.SchemaExtensions
-	eParameterGroup_ParameterGroupName                     smithy.SchemaExtensions
-	eParameterGroup_Description                            smithy.SchemaExtensions
-	eParameterGroupAlreadyExistsFault                      smithy.SchemaExtensions
-	eParameterGroupAlreadyExistsFault_message              smithy.SchemaExtensions
-	e_ParameterGroupList                                   smithy.SchemaExtensions
-	e_ParameterGroupList_member                            smithy.SchemaExtensions
-	e_ParameterGroupNameList                               smithy.SchemaExtensions
-	e_ParameterGroupNameList_member                        smithy.SchemaExtensions
-	eParameterGroupNotFoundFault                           smithy.SchemaExtensions
-	eParameterGroupNotFoundFault_message                   smithy.SchemaExtensions
-	eParameterGroupQuotaExceededFault                      smithy.SchemaExtensions
-	eParameterGroupQuotaExceededFault_message              smithy.SchemaExtensions
-	eParameterGroupStatus                                  smithy.SchemaExtensions
-	eParameterGroupStatus_ParameterGroupName               smithy.SchemaExtensions
-	eParameterGroupStatus_ParameterApplyStatus             smithy.SchemaExtensions
-	eParameterGroupStatus_NodeIdsToReboot                  smithy.SchemaExtensions
-	e_ParameterList                                        smithy.SchemaExtensions
-	e_ParameterList_member                                 smithy.SchemaExtensions
-	eParameterNameValue                                    smithy.SchemaExtensions
-	eParameterNameValue_ParameterName                      smithy.SchemaExtensions
-	eParameterNameValue_ParameterValue                     smithy.SchemaExtensions
-	e_ParameterNameValueList                               smithy.SchemaExtensions
-	e_ParameterNameValueList_member                        smithy.SchemaExtensions
-	eParameterType                                         smithy.SchemaExtensions
-	eParameterType_DEFAULT                                 smithy.SchemaExtensions
-	eParameterType_NODE_TYPE_SPECIFIC                      smithy.SchemaExtensions
-	e_SecurityGroupIdentifierList                          smithy.SchemaExtensions
-	e_SecurityGroupIdentifierList_member                   smithy.SchemaExtensions
-	eSecurityGroupMembership                               smithy.SchemaExtensions
-	eSecurityGroupMembership_SecurityGroupIdentifier       smithy.SchemaExtensions
-	eSecurityGroupMembership_Status                        smithy.SchemaExtensions
-	e_SecurityGroupMembershipList                          smithy.SchemaExtensions
-	e_SecurityGroupMembershipList_member                   smithy.SchemaExtensions
-	eServiceLinkedRoleNotFoundFault                        smithy.SchemaExtensions
-	eServiceLinkedRoleNotFoundFault_message                smithy.SchemaExtensions
-	eServiceQuotaExceededException                         smithy.SchemaExtensions
-	eSourceType                                            smithy.SchemaExtensions
-	eSourceType_CLUSTER                                    smithy.SchemaExtensions
-	eSourceType_PARAMETER_GROUP                            smithy.SchemaExtensions
-	eSourceType_SUBNET_GROUP                               smithy.SchemaExtensions
-	eSSEDescription                                        smithy.SchemaExtensions
-	eSSEDescription_Status                                 smithy.SchemaExtensions
-	e_SSEEnabled                                           smithy.SchemaExtensions
-	eSSESpecification                                      smithy.SchemaExtensions
-	eSSESpecification_Enabled                              smithy.SchemaExtensions
-	eSSEStatus                                             smithy.SchemaExtensions
-	eSSEStatus_ENABLING                                    smithy.SchemaExtensions
-	eSSEStatus_ENABLED                                     smithy.SchemaExtensions
-	eSSEStatus_DISABLING                                   smithy.SchemaExtensions
-	eSSEStatus_DISABLED                                    smithy.SchemaExtensions
-	e_String                                               smithy.SchemaExtensions
-	eSubnet                                                smithy.SchemaExtensions
-	eSubnet_SubnetIdentifier                               smithy.SchemaExtensions
-	eSubnet_SubnetAvailabilityZone                         smithy.SchemaExtensions
-	eSubnet_SupportedNetworkTypes                          smithy.SchemaExtensions
-	eSubnetGroup                                           smithy.SchemaExtensions
-	eSubnetGroup_SubnetGroupName                           smithy.SchemaExtensions
-	eSubnetGroup_Description                               smithy.SchemaExtensions
-	eSubnetGroup_VpcId                                     smithy.SchemaExtensions
-	eSubnetGroup_Subnets                                   smithy.SchemaExtensions
-	eSubnetGroup_SupportedNetworkTypes                     smithy.SchemaExtensions
-	eSubnetGroupAlreadyExistsFault                         smithy.SchemaExtensions
-	eSubnetGroupAlreadyExistsFault_message                 smithy.SchemaExtensions
-	eSubnetGroupInUseFault                                 smithy.SchemaExtensions
-	eSubnetGroupInUseFault_message                         smithy.SchemaExtensions
-	e_SubnetGroupList                                      smithy.SchemaExtensions
-	e_SubnetGroupList_member                               smithy.SchemaExtensions
-	e_SubnetGroupNameList                                  smithy.SchemaExtensions
-	e_SubnetGroupNameList_member                           smithy.SchemaExtensions
-	eSubnetGroupNotFoundFault                              smithy.SchemaExtensions
-	eSubnetGroupNotFoundFault_message                      smithy.SchemaExtensions
-	eSubnetGroupQuotaExceededFault                         smithy.SchemaExtensions
-	eSubnetGroupQuotaExceededFault_message                 smithy.SchemaExtensions
-	e_SubnetIdentifierList                                 smithy.SchemaExtensions
-	e_SubnetIdentifierList_member                          smithy.SchemaExtensions
-	eSubnetInUse                                           smithy.SchemaExtensions
-	eSubnetInUse_message                                   smithy.SchemaExtensions
-	e_SubnetList                                           smithy.SchemaExtensions
-	e_SubnetList_member                                    smithy.SchemaExtensions
-	eSubnetNotAllowedFault                                 smithy.SchemaExtensions
-	eSubnetNotAllowedFault_message                         smithy.SchemaExtensions
-	eSubnetQuotaExceededFault                              smithy.SchemaExtensions
-	eSubnetQuotaExceededFault_message                      smithy.SchemaExtensions
-	eTag                                                   smithy.SchemaExtensions
-	eTag_Key                                               smithy.SchemaExtensions
-	eTag_Value                                             smithy.SchemaExtensions
-	e_TagList                                              smithy.SchemaExtensions
-	e_TagList_member                                       smithy.SchemaExtensions
-	eTagNotFoundFault                                      smithy.SchemaExtensions
-	eTagNotFoundFault_message                              smithy.SchemaExtensions
-	eTagQuotaPerResourceExceeded                           smithy.SchemaExtensions
-	eTagQuotaPerResourceExceeded_message                   smithy.SchemaExtensions
-	e_TStamp                                               smithy.SchemaExtensions
-	eCreateClusterRequest                                  smithy.SchemaExtensions
-	eCreateClusterRequest_ClusterName                      smithy.SchemaExtensions
-	eCreateClusterRequest_NodeType                         smithy.SchemaExtensions
-	eCreateClusterRequest_Description                      smithy.SchemaExtensions
-	eCreateClusterRequest_ReplicationFactor                smithy.SchemaExtensions
-	eCreateClusterRequest_AvailabilityZones                smithy.SchemaExtensions
-	eCreateClusterRequest_SubnetGroupName                  smithy.SchemaExtensions
-	eCreateClusterRequest_SecurityGroupIds                 smithy.SchemaExtensions
-	eCreateClusterRequest_PreferredMaintenanceWindow       smithy.SchemaExtensions
-	eCreateClusterRequest_NotificationTopicArn             smithy.SchemaExtensions
-	eCreateClusterRequest_IamRoleArn                       smithy.SchemaExtensions
-	eCreateClusterRequest_ParameterGroupName               smithy.SchemaExtensions
-	eCreateClusterRequest_Tags                             smithy.SchemaExtensions
-	eCreateClusterRequest_SSESpecification                 smithy.SchemaExtensions
-	eCreateClusterRequest_ClusterEndpointEncryptionType    smithy.SchemaExtensions
-	eCreateClusterRequest_NetworkType                      smithy.SchemaExtensions
-	eCreateClusterResponse                                 smithy.SchemaExtensions
-	eCreateClusterResponse_Cluster                         smithy.SchemaExtensions
-	eCreateParameterGroupRequest                           smithy.SchemaExtensions
-	eCreateParameterGroupRequest_ParameterGroupName        smithy.SchemaExtensions
-	eCreateParameterGroupRequest_Description               smithy.SchemaExtensions
-	eCreateParameterGroupResponse                          smithy.SchemaExtensions
-	eCreateParameterGroupResponse_ParameterGroup           smithy.SchemaExtensions
-	eCreateSubnetGroupRequest                              smithy.SchemaExtensions
-	eCreateSubnetGroupRequest_SubnetGroupName              smithy.SchemaExtensions
-	eCreateSubnetGroupRequest_Description                  smithy.SchemaExtensions
-	eCreateSubnetGroupRequest_SubnetIds                    smithy.SchemaExtensions
-	eCreateSubnetGroupResponse                             smithy.SchemaExtensions
-	eCreateSubnetGroupResponse_SubnetGroup                 smithy.SchemaExtensions
-	eDecreaseReplicationFactorRequest                      smithy.SchemaExtensions
-	eDecreaseReplicationFactorRequest_ClusterName          smithy.SchemaExtensions
-	eDecreaseReplicationFactorRequest_NewReplicationFactor smithy.SchemaExtensions
-	eDecreaseReplicationFactorRequest_AvailabilityZones    smithy.SchemaExtensions
-	eDecreaseReplicationFactorRequest_NodeIdsToRemove      smithy.SchemaExtensions
-	eDecreaseReplicationFactorResponse                     smithy.SchemaExtensions
-	eDecreaseReplicationFactorResponse_Cluster             smithy.SchemaExtensions
-	eDeleteClusterRequest                                  smithy.SchemaExtensions
-	eDeleteClusterRequest_ClusterName                      smithy.SchemaExtensions
-	eDeleteClusterResponse                                 smithy.SchemaExtensions
-	eDeleteClusterResponse_Cluster                         smithy.SchemaExtensions
-	eDeleteParameterGroupRequest                           smithy.SchemaExtensions
-	eDeleteParameterGroupRequest_ParameterGroupName        smithy.SchemaExtensions
-	eDeleteParameterGroupResponse                          smithy.SchemaExtensions
-	eDeleteParameterGroupResponse_DeletionMessage          smithy.SchemaExtensions
-	eDeleteSubnetGroupRequest                              smithy.SchemaExtensions
-	eDeleteSubnetGroupRequest_SubnetGroupName              smithy.SchemaExtensions
-	eDeleteSubnetGroupResponse                             smithy.SchemaExtensions
-	eDeleteSubnetGroupResponse_DeletionMessage             smithy.SchemaExtensions
-	eDescribeClustersRequest                               smithy.SchemaExtensions
-	eDescribeClustersRequest_ClusterNames                  smithy.SchemaExtensions
-	eDescribeClustersRequest_MaxResults                    smithy.SchemaExtensions
-	eDescribeClustersRequest_NextToken                     smithy.SchemaExtensions
-	eDescribeClustersResponse                              smithy.SchemaExtensions
-	eDescribeClustersResponse_NextToken                    smithy.SchemaExtensions
-	eDescribeClustersResponse_Clusters                     smithy.SchemaExtensions
-	eDescribeDefaultParametersRequest                      smithy.SchemaExtensions
-	eDescribeDefaultParametersRequest_MaxResults           smithy.SchemaExtensions
-	eDescribeDefaultParametersRequest_NextToken            smithy.SchemaExtensions
-	eDescribeDefaultParametersResponse                     smithy.SchemaExtensions
-	eDescribeDefaultParametersResponse_NextToken           smithy.SchemaExtensions
-	eDescribeDefaultParametersResponse_Parameters          smithy.SchemaExtensions
-	eDescribeEventsRequest                                 smithy.SchemaExtensions
-	eDescribeEventsRequest_SourceName                      smithy.SchemaExtensions
-	eDescribeEventsRequest_SourceType                      smithy.SchemaExtensions
-	eDescribeEventsRequest_StartTime                       smithy.SchemaExtensions
-	eDescribeEventsRequest_EndTime                         smithy.SchemaExtensions
-	eDescribeEventsRequest_Duration                        smithy.SchemaExtensions
-	eDescribeEventsRequest_MaxResults                      smithy.SchemaExtensions
-	eDescribeEventsRequest_NextToken                       smithy.SchemaExtensions
-	eDescribeEventsResponse                                smithy.SchemaExtensions
-	eDescribeEventsResponse_NextToken                      smithy.SchemaExtensions
-	eDescribeEventsResponse_Events                         smithy.SchemaExtensions
-	eDescribeParameterGroupsRequest                        smithy.SchemaExtensions
-	eDescribeParameterGroupsRequest_ParameterGroupNames    smithy.SchemaExtensions
-	eDescribeParameterGroupsRequest_MaxResults             smithy.SchemaExtensions
-	eDescribeParameterGroupsRequest_NextToken              smithy.SchemaExtensions
-	eDescribeParameterGroupsResponse                       smithy.SchemaExtensions
-	eDescribeParameterGroupsResponse_NextToken             smithy.SchemaExtensions
-	eDescribeParameterGroupsResponse_ParameterGroups       smithy.SchemaExtensions
-	eDescribeParametersRequest                             smithy.SchemaExtensions
-	eDescribeParametersRequest_ParameterGroupName          smithy.SchemaExtensions
-	eDescribeParametersRequest_Source                      smithy.SchemaExtensions
-	eDescribeParametersRequest_MaxResults                  smithy.SchemaExtensions
-	eDescribeParametersRequest_NextToken                   smithy.SchemaExtensions
-	eDescribeParametersResponse                            smithy.SchemaExtensions
-	eDescribeParametersResponse_NextToken                  smithy.SchemaExtensions
-	eDescribeParametersResponse_Parameters                 smithy.SchemaExtensions
-	eDescribeSubnetGroupsRequest                           smithy.SchemaExtensions
-	eDescribeSubnetGroupsRequest_SubnetGroupNames          smithy.SchemaExtensions
-	eDescribeSubnetGroupsRequest_MaxResults                smithy.SchemaExtensions
-	eDescribeSubnetGroupsRequest_NextToken                 smithy.SchemaExtensions
-	eDescribeSubnetGroupsResponse                          smithy.SchemaExtensions
-	eDescribeSubnetGroupsResponse_NextToken                smithy.SchemaExtensions
-	eDescribeSubnetGroupsResponse_SubnetGroups             smithy.SchemaExtensions
-	eIncreaseReplicationFactorRequest                      smithy.SchemaExtensions
-	eIncreaseReplicationFactorRequest_ClusterName          smithy.SchemaExtensions
-	eIncreaseReplicationFactorRequest_NewReplicationFactor smithy.SchemaExtensions
-	eIncreaseReplicationFactorRequest_AvailabilityZones    smithy.SchemaExtensions
-	eIncreaseReplicationFactorResponse                     smithy.SchemaExtensions
-	eIncreaseReplicationFactorResponse_Cluster             smithy.SchemaExtensions
-	eListTagsRequest                                       smithy.SchemaExtensions
-	eListTagsRequest_ResourceName                          smithy.SchemaExtensions
-	eListTagsRequest_NextToken                             smithy.SchemaExtensions
-	eListTagsResponse                                      smithy.SchemaExtensions
-	eListTagsResponse_Tags                                 smithy.SchemaExtensions
-	eListTagsResponse_NextToken                            smithy.SchemaExtensions
-	eRebootNodeRequest                                     smithy.SchemaExtensions
-	eRebootNodeRequest_ClusterName                         smithy.SchemaExtensions
-	eRebootNodeRequest_NodeId                              smithy.SchemaExtensions
-	eRebootNodeResponse                                    smithy.SchemaExtensions
-	eRebootNodeResponse_Cluster                            smithy.SchemaExtensions
-	eTagResourceRequest                                    smithy.SchemaExtensions
-	eTagResourceRequest_ResourceName                       smithy.SchemaExtensions
-	eTagResourceRequest_Tags                               smithy.SchemaExtensions
-	eTagResourceResponse                                   smithy.SchemaExtensions
-	eTagResourceResponse_Tags                              smithy.SchemaExtensions
-	eUntagResourceRequest                                  smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceName                     smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                          smithy.SchemaExtensions
-	eUntagResourceResponse                                 smithy.SchemaExtensions
-	eUntagResourceResponse_Tags                            smithy.SchemaExtensions
-	eUpdateClusterRequest                                  smithy.SchemaExtensions
-	eUpdateClusterRequest_ClusterName                      smithy.SchemaExtensions
-	eUpdateClusterRequest_Description                      smithy.SchemaExtensions
-	eUpdateClusterRequest_PreferredMaintenanceWindow       smithy.SchemaExtensions
-	eUpdateClusterRequest_NotificationTopicArn             smithy.SchemaExtensions
-	eUpdateClusterRequest_NotificationTopicStatus          smithy.SchemaExtensions
-	eUpdateClusterRequest_ParameterGroupName               smithy.SchemaExtensions
-	eUpdateClusterRequest_SecurityGroupIds                 smithy.SchemaExtensions
-	eUpdateClusterResponse                                 smithy.SchemaExtensions
-	eUpdateClusterResponse_Cluster                         smithy.SchemaExtensions
-	eUpdateParameterGroupRequest                           smithy.SchemaExtensions
-	eUpdateParameterGroupRequest_ParameterGroupName        smithy.SchemaExtensions
-	eUpdateParameterGroupRequest_ParameterNameValues       smithy.SchemaExtensions
-	eUpdateParameterGroupResponse                          smithy.SchemaExtensions
-	eUpdateParameterGroupResponse_ParameterGroup           smithy.SchemaExtensions
-	eUpdateSubnetGroupRequest                              smithy.SchemaExtensions
-	eUpdateSubnetGroupRequest_SubnetGroupName              smithy.SchemaExtensions
-	eUpdateSubnetGroupRequest_Description                  smithy.SchemaExtensions
-	eUpdateSubnetGroupRequest_SubnetIds                    smithy.SchemaExtensions
-	eUpdateSubnetGroupResponse                             smithy.SchemaExtensions
-	eUpdateSubnetGroupResponse_SubnetGroup                 smithy.SchemaExtensions
+const ns = "com.amazonaws.dax"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateCluster                        = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "CreateCluster"}
-	iCreateParameterGroup                 = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "CreateParameterGroup"}
-	iCreateSubnetGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "CreateSubnetGroup"}
-	iDecreaseReplicationFactor            = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DecreaseReplicationFactor"}
-	iDeleteCluster                        = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DeleteCluster"}
-	iDeleteParameterGroup                 = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DeleteParameterGroup"}
-	iDeleteSubnetGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DeleteSubnetGroup"}
-	iDescribeClusters                     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeClusters"}
-	iDescribeDefaultParameters            = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeDefaultParameters"}
-	iDescribeEvents                       = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeEvents"}
-	iDescribeParameterGroups              = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeParameterGroups"}
-	iDescribeParameters                   = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeParameters"}
-	iDescribeSubnetGroups                 = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeSubnetGroups"}
-	iIncreaseReplicationFactor            = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "IncreaseReplicationFactor"}
-	iListTags                             = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ListTags"}
-	iRebootNode                           = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "RebootNode"}
-	iTagResource                          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "TagResource"}
-	iUntagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "UntagResource"}
-	iUpdateCluster                        = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "UpdateCluster"}
-	iUpdateParameterGroup                 = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "UpdateParameterGroup"}
-	iUpdateSubnetGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "UpdateSubnetGroup"}
-	i_AmazonDAXV3                         = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "AmazonDAXV3"}
-	i_AvailabilityZoneList                = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "AvailabilityZoneList"}
-	i_AwsQueryErrorMessage                = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "AwsQueryErrorMessage"}
-	iChangeType                           = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ChangeType"}
-	iCluster                              = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "Cluster"}
-	iClusterAlreadyExistsFault            = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ClusterAlreadyExistsFault"}
-	iClusterEndpointEncryptionType        = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ClusterEndpointEncryptionType"}
-	i_ClusterList                         = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ClusterList"}
-	i_ClusterNameList                     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ClusterNameList"}
-	iClusterNotFoundFault                 = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ClusterNotFoundFault"}
-	iClusterQuotaForCustomerExceededFault = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ClusterQuotaForCustomerExceededFault"}
-	iEndpoint                             = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "Endpoint"}
-	iEvent                                = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "Event"}
-	i_EventList                           = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "EventList"}
-	i_ExceptionMessage                    = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ExceptionMessage"}
-	iInsufficientClusterCapacityFault     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "InsufficientClusterCapacityFault"}
-	i_Integer                             = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "Integer"}
-	i_IntegerOptional                     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "IntegerOptional"}
-	iInvalidARNFault                      = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "InvalidARNFault"}
-	iInvalidClusterStateFault             = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "InvalidClusterStateFault"}
-	iInvalidParameterCombinationException = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "InvalidParameterCombinationException"}
-	iInvalidParameterGroupStateFault      = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "InvalidParameterGroupStateFault"}
-	iInvalidParameterValueException       = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "InvalidParameterValueException"}
-	iInvalidSubnet                        = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "InvalidSubnet"}
-	iInvalidVPCNetworkStateFault          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "InvalidVPCNetworkStateFault"}
-	iIsModifiable                         = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "IsModifiable"}
-	i_KeyList                             = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "KeyList"}
-	iNetworkType                          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "NetworkType"}
-	i_NetworkTypeList                     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "NetworkTypeList"}
-	iNode                                 = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "Node"}
-	i_NodeIdentifierList                  = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "NodeIdentifierList"}
-	i_NodeList                            = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "NodeList"}
-	iNodeNotFoundFault                    = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "NodeNotFoundFault"}
-	iNodeQuotaForClusterExceededFault     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "NodeQuotaForClusterExceededFault"}
-	iNodeQuotaForCustomerExceededFault    = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "NodeQuotaForCustomerExceededFault"}
-	iNodeTypeSpecificValue                = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "NodeTypeSpecificValue"}
-	i_NodeTypeSpecificValueList           = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "NodeTypeSpecificValueList"}
-	iNotificationConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "NotificationConfiguration"}
-	iParameter                            = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "Parameter"}
-	iParameterGroup                       = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ParameterGroup"}
-	iParameterGroupAlreadyExistsFault     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ParameterGroupAlreadyExistsFault"}
-	i_ParameterGroupList                  = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ParameterGroupList"}
-	i_ParameterGroupNameList              = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ParameterGroupNameList"}
-	iParameterGroupNotFoundFault          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ParameterGroupNotFoundFault"}
-	iParameterGroupQuotaExceededFault     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ParameterGroupQuotaExceededFault"}
-	iParameterGroupStatus                 = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ParameterGroupStatus"}
-	i_ParameterList                       = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ParameterList"}
-	iParameterNameValue                   = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ParameterNameValue"}
-	i_ParameterNameValueList              = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ParameterNameValueList"}
-	iParameterType                        = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ParameterType"}
-	i_SecurityGroupIdentifierList         = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SecurityGroupIdentifierList"}
-	iSecurityGroupMembership              = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SecurityGroupMembership"}
-	i_SecurityGroupMembershipList         = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SecurityGroupMembershipList"}
-	iServiceLinkedRoleNotFoundFault       = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ServiceLinkedRoleNotFoundFault"}
-	iServiceQuotaExceededException        = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ServiceQuotaExceededException"}
-	iSourceType                           = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SourceType"}
-	iSSEDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SSEDescription"}
-	i_SSEEnabled                          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SSEEnabled"}
-	iSSESpecification                     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SSESpecification"}
-	iSSEStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SSEStatus"}
-	i_String                              = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "String"}
-	iSubnet                               = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "Subnet"}
-	iSubnetGroup                          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SubnetGroup"}
-	iSubnetGroupAlreadyExistsFault        = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SubnetGroupAlreadyExistsFault"}
-	iSubnetGroupInUseFault                = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SubnetGroupInUseFault"}
-	i_SubnetGroupList                     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SubnetGroupList"}
-	i_SubnetGroupNameList                 = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SubnetGroupNameList"}
-	iSubnetGroupNotFoundFault             = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SubnetGroupNotFoundFault"}
-	iSubnetGroupQuotaExceededFault        = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SubnetGroupQuotaExceededFault"}
-	i_SubnetIdentifierList                = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SubnetIdentifierList"}
-	iSubnetInUse                          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SubnetInUse"}
-	i_SubnetList                          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SubnetList"}
-	iSubnetNotAllowedFault                = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SubnetNotAllowedFault"}
-	iSubnetQuotaExceededFault             = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "SubnetQuotaExceededFault"}
-	iTag                                  = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "Tag"}
-	i_TagList                             = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "TagList"}
-	iTagNotFoundFault                     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "TagNotFoundFault"}
-	iTagQuotaPerResourceExceeded          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "TagQuotaPerResourceExceeded"}
-	i_TStamp                              = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "TStamp"}
-	iCreateClusterRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "CreateClusterRequest"}
-	iCreateClusterResponse                = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "CreateClusterResponse"}
-	iCreateParameterGroupRequest          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "CreateParameterGroupRequest"}
-	iCreateParameterGroupResponse         = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "CreateParameterGroupResponse"}
-	iCreateSubnetGroupRequest             = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "CreateSubnetGroupRequest"}
-	iCreateSubnetGroupResponse            = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "CreateSubnetGroupResponse"}
-	iDecreaseReplicationFactorRequest     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DecreaseReplicationFactorRequest"}
-	iDecreaseReplicationFactorResponse    = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DecreaseReplicationFactorResponse"}
-	iDeleteClusterRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DeleteClusterRequest"}
-	iDeleteClusterResponse                = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DeleteClusterResponse"}
-	iDeleteParameterGroupRequest          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DeleteParameterGroupRequest"}
-	iDeleteParameterGroupResponse         = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DeleteParameterGroupResponse"}
-	iDeleteSubnetGroupRequest             = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DeleteSubnetGroupRequest"}
-	iDeleteSubnetGroupResponse            = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DeleteSubnetGroupResponse"}
-	iDescribeClustersRequest              = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeClustersRequest"}
-	iDescribeClustersResponse             = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeClustersResponse"}
-	iDescribeDefaultParametersRequest     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeDefaultParametersRequest"}
-	iDescribeDefaultParametersResponse    = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeDefaultParametersResponse"}
-	iDescribeEventsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeEventsRequest"}
-	iDescribeEventsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeEventsResponse"}
-	iDescribeParameterGroupsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeParameterGroupsRequest"}
-	iDescribeParameterGroupsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeParameterGroupsResponse"}
-	iDescribeParametersRequest            = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeParametersRequest"}
-	iDescribeParametersResponse           = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeParametersResponse"}
-	iDescribeSubnetGroupsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeSubnetGroupsRequest"}
-	iDescribeSubnetGroupsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "DescribeSubnetGroupsResponse"}
-	iIncreaseReplicationFactorRequest     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "IncreaseReplicationFactorRequest"}
-	iIncreaseReplicationFactorResponse    = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "IncreaseReplicationFactorResponse"}
-	iListTagsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ListTagsRequest"}
-	iListTagsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "ListTagsResponse"}
-	iRebootNodeRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "RebootNodeRequest"}
-	iRebootNodeResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "RebootNodeResponse"}
-	iTagResourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "TagResourceRequest"}
-	iTagResourceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "TagResourceResponse"}
-	iUntagResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "UntagResourceResponse"}
-	iUpdateClusterRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "UpdateClusterRequest"}
-	iUpdateClusterResponse                = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "UpdateClusterResponse"}
-	iUpdateParameterGroupRequest          = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "UpdateParameterGroupRequest"}
-	iUpdateParameterGroupResponse         = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "UpdateParameterGroupResponse"}
-	iUpdateSubnetGroupRequest             = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "UpdateSubnetGroupRequest"}
-	iUpdateSubnetGroupResponse            = smithy.ShapeName{Namespace: "com.amazonaws.dax", Name: "UpdateSubnetGroupResponse"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://dax.amazonaws.com/doc/2017-04-19/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ClusterAlreadyExists",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ey86I,
+	eWAyb,
+	eW2gR,
+	ebr0n,
+	ei9AT,
+	eqS6b,
+	eMLkQ,
+	e6Wg3,
+	eyd7M,
+	eWtj3,
+	escwj,
+	evEzS,
+	eVhBx,
+	egNmG,
+	eBNHD,
+	ekkOe,
+	eTF9d,
+	edZFM,
+	eBCUA,
+	eRbn8,
+	eco52,
+	ebVr0,
+	efiTh, eIK6h,
+	e6Nht,
+	eZe3p, eRGdI, eJnwG,
+	eHpqn, eautD, ejjRB, erOyO, e1dAk, eKIEr, epj10, eXMEE, e8dMn, ezjOz, eONLS, er7Au, efsKY, edsHC, ehrE9, epHKS, eJzQD, eyj1G, eMxWz, euBEj,
+	elf6x, exrMF,
+	ebzN5, enTDg, eTebK,
+	ejBpM, e2uNq,
+	exrRu, ewSu7,
+	e20CQ, e0vhR,
+	eGwPH, e4Iae,
+	ei5Yq, eHDiy, eJUJ7, eW7j3,
+	eo44t, epoZf, elnjb, ePuJv, exUd5,
+	erinv, eBhAA,
+	e9iqi,
+	etok5, e1U8r,
+	eaffA,
+	eTNVW,
+	eoYOA, eosWS,
+	euzm5, elb5s,
+	ekXOq, eELPa,
+	eWmIq, eQfhH,
+	eKsSt, ebwJ7,
+	eIWRM, e8Tas,
+	eeRIY, eJT01,
+	enwDE, eqirH, etblm, e4yG9,
+	e7tu7, ejgF5,
+	eK960, eZAI1, ew53F, eqmZy,
+	eUrRg, eiRMZ,
+	ebhnx, eTDPA, er9Hg, eKM4x, eSbak, eWvhv, eY64o,
+	ejzRH, eU4rk,
+	evpk8, eaFtA,
+	eylOr, eg79q,
+	ehrmU, e16Gi,
+	eQXoX, eni7y,
+	eJojw, eKjLj, eDHRp,
+	eCCfr, eC9cc,
+	eRe31, ejMTZ, eYca4,
+	ev6mh, ePEfg, eo9fI, eWCBk, eF1PE, eDf3G, eL5a5, efp8A, e4rsi, e1jai, eDPa8,
+	e5CHy, eeNMw, epjFh,
+	ehLXf, evqkg,
+	eDSp9, e4p6v,
+	eEH8j, esAgA,
+	ekngX, e8mvG,
+	eYlMX, enHEm,
+	ekeOQ, eXU2O, efYz7, el9uk,
+	evB2M, eDGen,
+	eN9UK, eFk2M, egPG9,
+	ePsvb, ef3Rm,
+	eHSYt, ehD8a, e0KjQ,
+	eteGU, e2Oy6,
+	ehUng, eZzK9, ei2fx,
+	eTnSP, e5Tos,
+	eVcVB, eZpVZ,
+	e0a0b,
+	ecspI, eUQ8C, eB9yZ, eVUYR,
+	eiaef, enjq4,
+	eAhFJ,
+	ePcQK, euOle,
+	e4dbg, engHU, eN7K1, eMq6L, emYTy,
+	eLdlk,
+	eqVrB, ep0bT, em3wa, eGEsc,
+	eiO9x, e6utV, ep8uk, eas3I, efXbh, eA2hn,
+	eEshj, eJO0B,
+	ehWBr, ekIi8,
+	e7CeH, ex4Oy,
+	e739E, eOfHC,
+	ehYrs, eY9v3,
+	eDfZj, ePaED,
+	e2MKg, eGkBH,
+	eevKs, eWUAe,
+	exUEK, ey9lW,
+	eDZWV, eI3EY,
+	eH0CB, e0h9t,
+	e40B7, etmIz, eevSQ,
+	evT8A, euvtv,
+	eHSdM, ekN6R,
+	eeY1k, eV1rY,
+	esF5I,
+	eHT4F, eY3bF, eRK40, eegBW, eSome, eC6Z9, eWICz, e1hGi, eejjH, eJ95C, eUwI8, e51vU, eLyKr, eC87D, e6y1G, eswlK,
+	eMhX0, eu8Tx,
+	eZkds, eg6mn, eSGhQ,
+	eAelY, e5jYF,
+	eijVf, eL8eo, ef69B, eE86e,
+	e2ZSU, eskA6,
+	eh3Fr, eyHfD, elSGu, eNH76, eNMfG,
+	eMnng, eb86J,
+	eDwKL, eTkYl,
+	e7C1S, eosCg,
+	eVMdK, elgQE,
+	enFk1, eOscJ,
+	ecC3W, ekSrX,
+	epqHG, ekrpy,
+	eKC20, eGBv2, e3uWY, eogUT,
+	eNHhX, esAHU, e4wRI,
+	eJD7A, eNWo0, eadUW,
+	eDqB8, esnSN, ePAf9,
+	eeVeg, eSyd8, eYiPn, eKSoR, eb4pu, eZIhy, eNBt0, eqaoM,
+	eEFFy, eBSQu, eBipO,
+	eElCk, elDuL, e1PU9, e5mdv,
+	etFLO, e3cHV, eJTrZ,
+	eCNVf, eyFcT, euhLW, eFv7t, ekIax,
+	enNYm, eV7g8, e2mBV,
+	el6zP, e6E3x, eYdql, eD83X,
+	euIwW, eeDXJ, e38I9,
+	eTnVx, eZ5in, e6Idr, eyDDl,
+	eag4H, eHNOy,
+	epODk, egRKG, efXaP,
+	exbUj, eAtX6, eRFbF,
+	ePx0z, elnFU, esiy8,
+	e5Qln, e9po6,
+	eHpCO, ej5ih, eeLaW,
+	euaLD, e3Sqy,
+	eHL0K, etpT0, eK3Vp,
+	eR4oi, eraln,
+	epK94, eRTHW, eFOtI, essZM, eS47y, eYMpP, e5Aqi, e9QPX,
+	e9i2C, ei2Uz,
+	e6YjH, ezbSW, en2Gb,
+	esDWa, eFK0Z,
+	ehO3M, ebyf5, e1vHh, esi0C,
+	e8h2E, eL0b3 smithy.SchemaExtensions
+
+var iy86I = n("CreateCluster")
+var iWAyb = n("CreateParameterGroup")
+var iW2gR = n("CreateSubnetGroup")
+var ibr0n = n("DecreaseReplicationFactor")
+var ii9AT = n("DeleteCluster")
+var iqS6b = n("DeleteParameterGroup")
+var iMLkQ = n("DeleteSubnetGroup")
+var i6Wg3 = n("DescribeClusters")
+var iyd7M = n("DescribeDefaultParameters")
+var iWtj3 = n("DescribeEvents")
+var iscwj = n("DescribeParameterGroups")
+var ivEzS = n("DescribeParameters")
+var iVhBx = n("DescribeSubnetGroups")
+var igNmG = n("IncreaseReplicationFactor")
+var iBNHD = n("ListTags")
+var ikkOe = n("RebootNode")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iBCUA = n("UpdateCluster")
+var iRbn8 = n("UpdateParameterGroup")
+var ico52 = n("UpdateSubnetGroup")
+var ibVr0 = n("AmazonDAXV3")
+var ifiTh = n("AvailabilityZoneList")
+var i6Nht = n("AwsQueryErrorMessage")
+var iZe3p = n("ChangeType")
+var iHpqn = n("Cluster")
+var ilf6x = n("ClusterAlreadyExistsFault")
+var ibzN5 = n("ClusterEndpointEncryptionType")
+var ijBpM = n("ClusterList")
+var ixrRu = n("ClusterNameList")
+var i20CQ = n("ClusterNotFoundFault")
+var iGwPH = n("ClusterQuotaForCustomerExceededFault")
+var ii5Yq = n("Endpoint")
+var io44t = n("Event")
+var irinv = n("EventList")
+var i9iqi = n("ExceptionMessage")
+var itok5 = n("InsufficientClusterCapacityFault")
+var iaffA = n("Integer")
+var iTNVW = n("IntegerOptional")
+var ioYOA = n("InvalidARNFault")
+var iuzm5 = n("InvalidClusterStateFault")
+var ikXOq = n("InvalidParameterCombinationException")
+var iWmIq = n("InvalidParameterGroupStateFault")
+var iKsSt = n("InvalidParameterValueException")
+var iIWRM = n("InvalidSubnet")
+var ieRIY = n("InvalidVPCNetworkStateFault")
+var inwDE = n("IsModifiable")
+var i7tu7 = n("KeyList")
+var iK960 = n("NetworkType")
+var iUrRg = n("NetworkTypeList")
+var ibhnx = n("Node")
+var ijzRH = n("NodeIdentifierList")
+var ivpk8 = n("NodeList")
+var iylOr = n("NodeNotFoundFault")
+var ihrmU = n("NodeQuotaForClusterExceededFault")
+var iQXoX = n("NodeQuotaForCustomerExceededFault")
+var iJojw = n("NodeTypeSpecificValue")
+var iCCfr = n("NodeTypeSpecificValueList")
+var iRe31 = n("NotificationConfiguration")
+var iv6mh = n("Parameter")
+var i5CHy = n("ParameterGroup")
+var ihLXf = n("ParameterGroupAlreadyExistsFault")
+var iDSp9 = n("ParameterGroupList")
+var iEH8j = n("ParameterGroupNameList")
+var ikngX = n("ParameterGroupNotFoundFault")
+var iYlMX = n("ParameterGroupQuotaExceededFault")
+var ikeOQ = n("ParameterGroupStatus")
+var ivB2M = n("ParameterList")
+var iN9UK = n("ParameterNameValue")
+var iPsvb = n("ParameterNameValueList")
+var iHSYt = n("ParameterType")
+var iteGU = n("SecurityGroupIdentifierList")
+var ihUng = n("SecurityGroupMembership")
+var iTnSP = n("SecurityGroupMembershipList")
+var iVcVB = n("ServiceLinkedRoleNotFoundFault")
+var i0a0b = n("ServiceQuotaExceededException")
+var icspI = n("SourceType")
+var iiaef = n("SSEDescription")
+var iAhFJ = n("SSEEnabled")
+var iPcQK = n("SSESpecification")
+var i4dbg = n("SSEStatus")
+var iLdlk = n("String")
+var iqVrB = n("Subnet")
+var iiO9x = n("SubnetGroup")
+var iEshj = n("SubnetGroupAlreadyExistsFault")
+var ihWBr = n("SubnetGroupInUseFault")
+var i7CeH = n("SubnetGroupList")
+var i739E = n("SubnetGroupNameList")
+var ihYrs = n("SubnetGroupNotFoundFault")
+var iDfZj = n("SubnetGroupQuotaExceededFault")
+var i2MKg = n("SubnetIdentifierList")
+var ievKs = n("SubnetInUse")
+var ixUEK = n("SubnetList")
+var iDZWV = n("SubnetNotAllowedFault")
+var iH0CB = n("SubnetQuotaExceededFault")
+var i40B7 = n("Tag")
+var ivT8A = n("TagList")
+var iHSdM = n("TagNotFoundFault")
+var ieY1k = n("TagQuotaPerResourceExceeded")
+var isF5I = n("TStamp")
+var iHT4F = n("CreateClusterRequest")
+var iMhX0 = n("CreateClusterResponse")
+var iZkds = n("CreateParameterGroupRequest")
+var iAelY = n("CreateParameterGroupResponse")
+var iijVf = n("CreateSubnetGroupRequest")
+var i2ZSU = n("CreateSubnetGroupResponse")
+var ih3Fr = n("DecreaseReplicationFactorRequest")
+var iMnng = n("DecreaseReplicationFactorResponse")
+var iDwKL = n("DeleteClusterRequest")
+var i7C1S = n("DeleteClusterResponse")
+var iVMdK = n("DeleteParameterGroupRequest")
+var inFk1 = n("DeleteParameterGroupResponse")
+var icC3W = n("DeleteSubnetGroupRequest")
+var ipqHG = n("DeleteSubnetGroupResponse")
+var iKC20 = n("DescribeClustersRequest")
+var iNHhX = n("DescribeClustersResponse")
+var iJD7A = n("DescribeDefaultParametersRequest")
+var iDqB8 = n("DescribeDefaultParametersResponse")
+var ieVeg = n("DescribeEventsRequest")
+var iEFFy = n("DescribeEventsResponse")
+var iElCk = n("DescribeParameterGroupsRequest")
+var itFLO = n("DescribeParameterGroupsResponse")
+var iCNVf = n("DescribeParametersRequest")
+var inNYm = n("DescribeParametersResponse")
+var il6zP = n("DescribeSubnetGroupsRequest")
+var iuIwW = n("DescribeSubnetGroupsResponse")
+var iTnVx = n("IncreaseReplicationFactorRequest")
+var iag4H = n("IncreaseReplicationFactorResponse")
+var ipODk = n("ListTagsRequest")
+var ixbUj = n("ListTagsResponse")
+var iPx0z = n("RebootNodeRequest")
+var i5Qln = n("RebootNodeResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ipK94 = n("UpdateClusterRequest")
+var i9i2C = n("UpdateClusterResponse")
+var i6YjH = n("UpdateParameterGroupRequest")
+var isDWa = n("UpdateParameterGroupResponse")
+var ihO3M = n("UpdateSubnetGroupRequest")
+var i8h2E = n("UpdateSubnetGroupResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://dax.amazonaws.com/doc/2017-04-19/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ClusterAlreadyExists",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ClusterNotFound",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ClusterNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ClusterQuotaForCustomerExceeded",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ClusterQuotaForCustomerExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientClusterCapacity",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientClusterCapacity",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidARN",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidARN",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidClusterState",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidClusterState",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterCombination",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterCombination",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterGroupState",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterGroupState",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterValue",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterValue",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSubnet",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSubnet",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidVPCNetworkStateFault",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidVPCNetworkStateFault",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NodeNotFound",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NodeNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NodeQuotaForClusterExceeded",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NodeQuotaForClusterExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NodeQuotaForCustomerExceeded",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NodeQuotaForCustomerExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ParameterGroupAlreadyExists",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ParameterGroupAlreadyExists",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ParameterGroupNotFound",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ParameterGroupNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ParameterGroupQuotaExceeded",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ParameterGroupQuotaExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceLinkedRoleNotFoundFault",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceLinkedRoleNotFoundFault",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceQuotaExceeded",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceQuotaExceeded",
 	StatusCode: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetGroupAlreadyExists",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetGroupAlreadyExists",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetGroupInUse",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetGroupInUse",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetGroupNotFoundFault",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetGroupNotFoundFault",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetGroupQuotaExceeded",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetGroupQuotaExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetInUse",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetInUse",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetNotAllowedFault",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetNotAllowedFault",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetQuotaExceededFault",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetQuotaExceededFault",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagNotFound",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagNotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagQuotaPerResourceExceeded",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagQuotaPerResourceExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
-var m_AvailabilityZoneList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AvailabilityZoneList_member}}
-var mChangeType = smithy.SchemaMembers{List: []*smithy.Schema{&sChangeType_IMMEDIATE, &sChangeType_REQUIRES_REBOOT}}
-var mCluster = smithy.SchemaMembers{List: []*smithy.Schema{&sCluster_ClusterName, &sCluster_Description, &sCluster_ClusterArn, &sCluster_TotalNodes, &sCluster_ActiveNodes, &sCluster_NodeType, &sCluster_Status, &sCluster_ClusterDiscoveryEndpoint, &sCluster_NodeIdsToRemove, &sCluster_Nodes, &sCluster_PreferredMaintenanceWindow, &sCluster_NotificationConfiguration, &sCluster_SubnetGroup, &sCluster_SecurityGroups, &sCluster_IamRoleArn, &sCluster_ParameterGroup, &sCluster_SSEDescription, &sCluster_ClusterEndpointEncryptionType, &sCluster_NetworkType}, Hash: &hCluster}
-var mClusterAlreadyExistsFault = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterAlreadyExistsFault_message}}
-var mClusterEndpointEncryptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterEndpointEncryptionType_NONE, &sClusterEndpointEncryptionType_TLS}}
-var m_ClusterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ClusterList_member}}
-var m_ClusterNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ClusterNameList_member}}
-var mClusterNotFoundFault = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterNotFoundFault_message}}
-var mClusterQuotaForCustomerExceededFault = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterQuotaForCustomerExceededFault_message}}
-var mEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpoint_Address, &sEndpoint_Port, &sEndpoint_URL}}
-var mEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sEvent_SourceName, &sEvent_SourceType, &sEvent_Message, &sEvent_Date}}
-var m_EventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventList_member}}
-var mInsufficientClusterCapacityFault = smithy.SchemaMembers{List: []*smithy.Schema{&sInsufficientClusterCapacityFault_message}}
-var mInvalidARNFault = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidARNFault_message}}
-var mInvalidClusterStateFault = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidClusterStateFault_message}}
-var mInvalidParameterCombinationException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterCombinationException_message}}
-var mInvalidParameterGroupStateFault = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterGroupStateFault_message}}
-var mInvalidParameterValueException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterValueException_message}}
-var mInvalidSubnet = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSubnet_message}}
-var mInvalidVPCNetworkStateFault = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidVPCNetworkStateFault_message}}
-var mIsModifiable = smithy.SchemaMembers{List: []*smithy.Schema{&sIsModifiable_TRUE, &sIsModifiable_FALSE, &sIsModifiable_CONDITIONAL}}
-var m_KeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_KeyList_member}}
-var mNetworkType = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkType_IPV4, &sNetworkType_IPV6, &sNetworkType_DUAL_STACK}}
-var m_NetworkTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NetworkTypeList_member}}
-var mNode = smithy.SchemaMembers{List: []*smithy.Schema{&sNode_NodeId, &sNode_Endpoint, &sNode_NodeCreateTime, &sNode_AvailabilityZone, &sNode_NodeStatus, &sNode_ParameterGroupStatus}}
-var m_NodeIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NodeIdentifierList_member}}
-var m_NodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NodeList_member}}
-var mNodeNotFoundFault = smithy.SchemaMembers{List: []*smithy.Schema{&sNodeNotFoundFault_message}}
-var mNodeQuotaForClusterExceededFault = smithy.SchemaMembers{List: []*smithy.Schema{&sNodeQuotaForClusterExceededFault_message}}
-var mNodeQuotaForCustomerExceededFault = smithy.SchemaMembers{List: []*smithy.Schema{&sNodeQuotaForCustomerExceededFault_message}}
-var mNodeTypeSpecificValue = smithy.SchemaMembers{List: []*smithy.Schema{&sNodeTypeSpecificValue_NodeType, &sNodeTypeSpecificValue_Value}}
-var m_NodeTypeSpecificValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NodeTypeSpecificValueList_member}}
-var mNotificationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationConfiguration_TopicArn, &sNotificationConfiguration_TopicStatus}}
-var mParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sParameter_ParameterName, &sParameter_ParameterType, &sParameter_ParameterValue, &sParameter_NodeTypeSpecificValues, &sParameter_Description, &sParameter_Source, &sParameter_DataType, &sParameter_AllowedValues, &sParameter_IsModifiable, &sParameter_ChangeType}, Hash: &hParameter}
-var mParameterGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterGroup_ParameterGroupName, &sParameterGroup_Description}}
-var mParameterGroupAlreadyExistsFault = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterGroupAlreadyExistsFault_message}}
-var m_ParameterGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParameterGroupList_member}}
-var m_ParameterGroupNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParameterGroupNameList_member}}
-var mParameterGroupNotFoundFault = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterGroupNotFoundFault_message}}
-var mParameterGroupQuotaExceededFault = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterGroupQuotaExceededFault_message}}
-var mParameterGroupStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterGroupStatus_ParameterGroupName, &sParameterGroupStatus_ParameterApplyStatus, &sParameterGroupStatus_NodeIdsToReboot}}
-var m_ParameterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParameterList_member}}
-var mParameterNameValue = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterNameValue_ParameterName, &sParameterNameValue_ParameterValue}}
-var m_ParameterNameValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ParameterNameValueList_member}}
-var mParameterType = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterType_DEFAULT, &sParameterType_NODE_TYPE_SPECIFIC}}
-var m_SecurityGroupIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupIdentifierList_member}}
-var mSecurityGroupMembership = smithy.SchemaMembers{List: []*smithy.Schema{&sSecurityGroupMembership_SecurityGroupIdentifier, &sSecurityGroupMembership_Status}}
-var m_SecurityGroupMembershipList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupMembershipList_member}}
-var mServiceLinkedRoleNotFoundFault = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceLinkedRoleNotFoundFault_message}}
-var mSourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceType_CLUSTER, &sSourceType_PARAMETER_GROUP, &sSourceType_SUBNET_GROUP}}
-var mSSEDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sSSEDescription_Status}}
-var mSSESpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sSSESpecification_Enabled}}
-var mSSEStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSSEStatus_ENABLING, &sSSEStatus_ENABLED, &sSSEStatus_DISABLING, &sSSEStatus_DISABLED}}
-var mSubnet = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnet_SubnetIdentifier, &sSubnet_SubnetAvailabilityZone, &sSubnet_SupportedNetworkTypes}}
-var mSubnetGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetGroup_SubnetGroupName, &sSubnetGroup_Description, &sSubnetGroup_VpcId, &sSubnetGroup_Subnets, &sSubnetGroup_SupportedNetworkTypes}}
-var mSubnetGroupAlreadyExistsFault = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetGroupAlreadyExistsFault_message}}
-var mSubnetGroupInUseFault = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetGroupInUseFault_message}}
-var m_SubnetGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetGroupList_member}}
-var m_SubnetGroupNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetGroupNameList_member}}
-var mSubnetGroupNotFoundFault = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetGroupNotFoundFault_message}}
-var mSubnetGroupQuotaExceededFault = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetGroupQuotaExceededFault_message}}
-var m_SubnetIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetIdentifierList_member}}
-var mSubnetInUse = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetInUse_message}}
-var m_SubnetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetList_member}}
-var mSubnetNotAllowedFault = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetNotAllowedFault_message}}
-var mSubnetQuotaExceededFault = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetQuotaExceededFault_message}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTagNotFoundFault = smithy.SchemaMembers{List: []*smithy.Schema{&sTagNotFoundFault_message}}
-var mTagQuotaPerResourceExceeded = smithy.SchemaMembers{List: []*smithy.Schema{&sTagQuotaPerResourceExceeded_message}}
-var mCreateClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateClusterRequest_ClusterName, &sCreateClusterRequest_NodeType, &sCreateClusterRequest_Description, &sCreateClusterRequest_ReplicationFactor, &sCreateClusterRequest_AvailabilityZones, &sCreateClusterRequest_SubnetGroupName, &sCreateClusterRequest_SecurityGroupIds, &sCreateClusterRequest_PreferredMaintenanceWindow, &sCreateClusterRequest_NotificationTopicArn, &sCreateClusterRequest_IamRoleArn, &sCreateClusterRequest_ParameterGroupName, &sCreateClusterRequest_Tags, &sCreateClusterRequest_SSESpecification, &sCreateClusterRequest_ClusterEndpointEncryptionType, &sCreateClusterRequest_NetworkType}, Hash: &hCreateClusterRequest}
-var mCreateClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateClusterResponse_Cluster}}
-var mCreateParameterGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateParameterGroupRequest_ParameterGroupName, &sCreateParameterGroupRequest_Description}}
-var mCreateParameterGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateParameterGroupResponse_ParameterGroup}}
-var mCreateSubnetGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSubnetGroupRequest_SubnetGroupName, &sCreateSubnetGroupRequest_Description, &sCreateSubnetGroupRequest_SubnetIds}}
-var mCreateSubnetGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSubnetGroupResponse_SubnetGroup}}
-var mDecreaseReplicationFactorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDecreaseReplicationFactorRequest_ClusterName, &sDecreaseReplicationFactorRequest_NewReplicationFactor, &sDecreaseReplicationFactorRequest_AvailabilityZones, &sDecreaseReplicationFactorRequest_NodeIdsToRemove}}
-var mDecreaseReplicationFactorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDecreaseReplicationFactorResponse_Cluster}}
-var mDeleteClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteClusterRequest_ClusterName}}
-var mDeleteClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteClusterResponse_Cluster}}
-var mDeleteParameterGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteParameterGroupRequest_ParameterGroupName}}
-var mDeleteParameterGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteParameterGroupResponse_DeletionMessage}}
-var mDeleteSubnetGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSubnetGroupRequest_SubnetGroupName}}
-var mDeleteSubnetGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSubnetGroupResponse_DeletionMessage}}
-var mDescribeClustersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeClustersRequest_ClusterNames, &sDescribeClustersRequest_MaxResults, &sDescribeClustersRequest_NextToken}}
-var mDescribeClustersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeClustersResponse_NextToken, &sDescribeClustersResponse_Clusters}}
-var mDescribeDefaultParametersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDefaultParametersRequest_MaxResults, &sDescribeDefaultParametersRequest_NextToken}}
-var mDescribeDefaultParametersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDefaultParametersResponse_NextToken, &sDescribeDefaultParametersResponse_Parameters}}
-var mDescribeEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventsRequest_SourceName, &sDescribeEventsRequest_SourceType, &sDescribeEventsRequest_StartTime, &sDescribeEventsRequest_EndTime, &sDescribeEventsRequest_Duration, &sDescribeEventsRequest_MaxResults, &sDescribeEventsRequest_NextToken}}
-var mDescribeEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEventsResponse_NextToken, &sDescribeEventsResponse_Events}}
-var mDescribeParameterGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeParameterGroupsRequest_ParameterGroupNames, &sDescribeParameterGroupsRequest_MaxResults, &sDescribeParameterGroupsRequest_NextToken}}
-var mDescribeParameterGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeParameterGroupsResponse_NextToken, &sDescribeParameterGroupsResponse_ParameterGroups}}
-var mDescribeParametersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeParametersRequest_ParameterGroupName, &sDescribeParametersRequest_Source, &sDescribeParametersRequest_MaxResults, &sDescribeParametersRequest_NextToken}}
-var mDescribeParametersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeParametersResponse_NextToken, &sDescribeParametersResponse_Parameters}}
-var mDescribeSubnetGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSubnetGroupsRequest_SubnetGroupNames, &sDescribeSubnetGroupsRequest_MaxResults, &sDescribeSubnetGroupsRequest_NextToken}}
-var mDescribeSubnetGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSubnetGroupsResponse_NextToken, &sDescribeSubnetGroupsResponse_SubnetGroups}}
-var mIncreaseReplicationFactorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sIncreaseReplicationFactorRequest_ClusterName, &sIncreaseReplicationFactorRequest_NewReplicationFactor, &sIncreaseReplicationFactorRequest_AvailabilityZones}}
-var mIncreaseReplicationFactorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sIncreaseReplicationFactorResponse_Cluster}}
-var mListTagsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsRequest_ResourceName, &sListTagsRequest_NextToken}}
-var mListTagsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsResponse_Tags, &sListTagsResponse_NextToken}}
-var mRebootNodeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRebootNodeRequest_ClusterName, &sRebootNodeRequest_NodeId}}
-var mRebootNodeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRebootNodeResponse_Cluster}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceName, &sTagResourceRequest_Tags}}
-var mTagResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceResponse_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceName, &sUntagResourceRequest_TagKeys}}
-var mUntagResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceResponse_Tags}}
-var mUpdateClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateClusterRequest_ClusterName, &sUpdateClusterRequest_Description, &sUpdateClusterRequest_PreferredMaintenanceWindow, &sUpdateClusterRequest_NotificationTopicArn, &sUpdateClusterRequest_NotificationTopicStatus, &sUpdateClusterRequest_ParameterGroupName, &sUpdateClusterRequest_SecurityGroupIds}}
-var mUpdateClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateClusterResponse_Cluster}}
-var mUpdateParameterGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateParameterGroupRequest_ParameterGroupName, &sUpdateParameterGroupRequest_ParameterNameValues}}
-var mUpdateParameterGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateParameterGroupResponse_ParameterGroup}}
-var mUpdateSubnetGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSubnetGroupRequest_SubnetGroupName, &sUpdateSubnetGroupRequest_Description, &sUpdateSubnetGroupRequest_SubnetIds}}
-var mUpdateSubnetGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSubnetGroupResponse_SubnetGroup}}
+var mfiTh = l(&sIK6h)
+var mZe3p = l(&sRGdI, &sJnwG)
+var mHpqn = lh(&hHpqn, &sautD, &sjjRB, &srOyO, &s1dAk, &sKIEr, &spj10, &sXMEE, &s8dMn, &szjOz, &sONLS, &sr7Au, &sfsKY, &sdsHC, &shrE9, &spHKS, &sJzQD, &syj1G, &sMxWz, &suBEj)
+var mlf6x = l(&sxrMF)
+var mbzN5 = l(&snTDg, &sTebK)
+var mjBpM = l(&s2uNq)
+var mxrRu = l(&swSu7)
+var m20CQ = l(&s0vhR)
+var mGwPH = l(&s4Iae)
+var mi5Yq = l(&sHDiy, &sJUJ7, &sW7j3)
+var mo44t = l(&spoZf, &slnjb, &sPuJv, &sxUd5)
+var mrinv = l(&sBhAA)
+var mtok5 = l(&s1U8r)
+var moYOA = l(&sosWS)
+var muzm5 = l(&slb5s)
+var mkXOq = l(&sELPa)
+var mWmIq = l(&sQfhH)
+var mKsSt = l(&sbwJ7)
+var mIWRM = l(&s8Tas)
+var meRIY = l(&sJT01)
+var mnwDE = l(&sqirH, &stblm, &s4yG9)
+var m7tu7 = l(&sjgF5)
+var mK960 = l(&sZAI1, &sw53F, &sqmZy)
+var mUrRg = l(&siRMZ)
+var mbhnx = l(&sTDPA, &sr9Hg, &sKM4x, &sSbak, &sWvhv, &sY64o)
+var mjzRH = l(&sU4rk)
+var mvpk8 = l(&saFtA)
+var mylOr = l(&sg79q)
+var mhrmU = l(&s16Gi)
+var mQXoX = l(&sni7y)
+var mJojw = l(&sKjLj, &sDHRp)
+var mCCfr = l(&sC9cc)
+var mRe31 = l(&sjMTZ, &sYca4)
+var mv6mh = lh(&hv6mh, &sPEfg, &so9fI, &sWCBk, &sF1PE, &sDf3G, &sL5a5, &sfp8A, &s4rsi, &s1jai, &sDPa8)
+var m5CHy = l(&seNMw, &spjFh)
+var mhLXf = l(&svqkg)
+var mDSp9 = l(&s4p6v)
+var mEH8j = l(&ssAgA)
+var mkngX = l(&s8mvG)
+var mYlMX = l(&snHEm)
+var mkeOQ = l(&sXU2O, &sfYz7, &sl9uk)
+var mvB2M = l(&sDGen)
+var mN9UK = l(&sFk2M, &sgPG9)
+var mPsvb = l(&sf3Rm)
+var mHSYt = l(&shD8a, &s0KjQ)
+var mteGU = l(&s2Oy6)
+var mhUng = l(&sZzK9, &si2fx)
+var mTnSP = l(&s5Tos)
+var mVcVB = l(&sZpVZ)
+var mcspI = l(&sUQ8C, &sB9yZ, &sVUYR)
+var miaef = l(&snjq4)
+var mPcQK = l(&suOle)
+var m4dbg = l(&sngHU, &sN7K1, &sMq6L, &smYTy)
+var mqVrB = l(&sp0bT, &sm3wa, &sGEsc)
+var miO9x = l(&s6utV, &sp8uk, &sas3I, &sfXbh, &sA2hn)
+var mEshj = l(&sJO0B)
+var mhWBr = l(&skIi8)
+var m7CeH = l(&sx4Oy)
+var m739E = l(&sOfHC)
+var mhYrs = l(&sY9v3)
+var mDfZj = l(&sPaED)
+var m2MKg = l(&sGkBH)
+var mevKs = l(&sWUAe)
+var mxUEK = l(&sy9lW)
+var mDZWV = l(&sI3EY)
+var mH0CB = l(&s0h9t)
+var m40B7 = l(&stmIz, &sevSQ)
+var mvT8A = l(&suvtv)
+var mHSdM = l(&skN6R)
+var meY1k = l(&sV1rY)
+var mHT4F = lh(&hHT4F, &sY3bF, &sRK40, &segBW, &sSome, &sC6Z9, &sWICz, &s1hGi, &sejjH, &sJ95C, &sUwI8, &s51vU, &sLyKr, &sC87D, &s6y1G, &sswlK)
+var mMhX0 = l(&su8Tx)
+var mZkds = l(&sg6mn, &sSGhQ)
+var mAelY = l(&s5jYF)
+var mijVf = l(&sL8eo, &sf69B, &sE86e)
+var m2ZSU = l(&sskA6)
+var mh3Fr = l(&syHfD, &slSGu, &sNH76, &sNMfG)
+var mMnng = l(&sb86J)
+var mDwKL = l(&sTkYl)
+var m7C1S = l(&sosCg)
+var mVMdK = l(&slgQE)
+var mnFk1 = l(&sOscJ)
+var mcC3W = l(&skSrX)
+var mpqHG = l(&skrpy)
+var mKC20 = l(&sGBv2, &s3uWY, &sogUT)
+var mNHhX = l(&ssAHU, &s4wRI)
+var mJD7A = l(&sNWo0, &sadUW)
+var mDqB8 = l(&ssnSN, &sPAf9)
+var meVeg = l(&sSyd8, &sYiPn, &sKSoR, &sb4pu, &sZIhy, &sNBt0, &sqaoM)
+var mEFFy = l(&sBSQu, &sBipO)
+var mElCk = l(&slDuL, &s1PU9, &s5mdv)
+var mtFLO = l(&s3cHV, &sJTrZ)
+var mCNVf = l(&syFcT, &suhLW, &sFv7t, &skIax)
+var mnNYm = l(&sV7g8, &s2mBV)
+var ml6zP = l(&s6E3x, &sYdql, &sD83X)
+var muIwW = l(&seDXJ, &s38I9)
+var mTnVx = l(&sZ5in, &s6Idr, &syDDl)
+var mag4H = l(&sHNOy)
+var mpODk = l(&sgRKG, &sfXaP)
+var mxbUj = l(&sAtX6, &sRFbF)
+var mPx0z = l(&slnFU, &ssiy8)
+var m5Qln = l(&s9po6)
+var mHpCO = l(&sj5ih, &seLaW)
+var muaLD = l(&s3Sqy)
+var mHL0K = l(&stpT0, &sK3Vp)
+var mR4oi = l(&sraln)
+var mpK94 = l(&sRTHW, &sFOtI, &sssZM, &sS47y, &sYMpP, &s5Aqi, &s9QPX)
+var m9i2C = l(&si2Uz)
+var m6YjH = l(&szbSW, &sn2Gb)
+var msDWa = l(&sFK0Z)
+var mhO3M = l(&sbyf5, &s1vHh, &ssi0C)
+var m8h2E = l(&sL0b3)
 
-var hCluster = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hHpqn = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	6, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 17, 0, 0, 7, 0, 0,
 	0, 0, 0, 0, 3, 8, 10, 11, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 5, 4, 0, 9,
 	0, 0, 1, 0, 0, 0, 0, 0, 0, 12, 0, 14, 13, 0, 19, 18,
 }}
-var hParameter = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hv6mh = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 8, 0, 0, 5, 0, 0, 9, 3, 0, 0, 1, 0, 0, 6, 0, 0, 7, 0, 10, 0, 2, 0,
 	0, 0, 0, 0, 4, 0, 0, 0,
 }}
-var hCreateClusterRequest = smithy.MemberHash{Seed: 58, Slots: []uint16{
+var hHT4F = smithy.MemberHash{Seed: 58, Slots: []uint16{
 	12, 0, 0, 0, 11, 9, 0, 0, 5, 0, 0, 13, 0, 0, 6, 7, 14, 0, 0, 0, 0, 8, 4, 0,
 	3, 0, 0, 1, 2, 15, 10, 0,
 }}
 
-var sCreateCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCluster, Type: smithy.ShapeTypeOperation, Ext: &eCreateCluster})
-var sCreateParameterGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateParameterGroup, Type: smithy.ShapeTypeOperation, Ext: &eCreateParameterGroup})
-var sCreateSubnetGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubnetGroup, Type: smithy.ShapeTypeOperation, Ext: &eCreateSubnetGroup})
-var sDecreaseReplicationFactor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecreaseReplicationFactor, Type: smithy.ShapeTypeOperation, Ext: &eDecreaseReplicationFactor})
-var sDeleteCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCluster, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCluster})
-var sDeleteParameterGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteParameterGroup, Type: smithy.ShapeTypeOperation, Ext: &eDeleteParameterGroup})
-var sDeleteSubnetGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSubnetGroup, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSubnetGroup})
-var sDescribeClusters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeClusters, Type: smithy.ShapeTypeOperation, Ext: &eDescribeClusters})
-var sDescribeDefaultParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDefaultParameters, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDefaultParameters})
-var sDescribeEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEvents, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEvents})
-var sDescribeParameterGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeParameterGroups, Type: smithy.ShapeTypeOperation, Ext: &eDescribeParameterGroups})
-var sDescribeParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeParameters, Type: smithy.ShapeTypeOperation, Ext: &eDescribeParameters})
-var sDescribeSubnetGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSubnetGroups, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSubnetGroups})
-var sIncreaseReplicationFactor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncreaseReplicationFactor, Type: smithy.ShapeTypeOperation, Ext: &eIncreaseReplicationFactor})
-var sListTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTags, Type: smithy.ShapeTypeOperation, Ext: &eListTags})
-var sRebootNode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRebootNode, Type: smithy.ShapeTypeOperation, Ext: &eRebootNode})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCluster, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCluster})
-var sUpdateParameterGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateParameterGroup, Type: smithy.ShapeTypeOperation, Ext: &eUpdateParameterGroup})
-var sUpdateSubnetGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSubnetGroup, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSubnetGroup})
-var s_AmazonDAXV3 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonDAXV3, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_AmazonDAXV3})
-var s_AvailabilityZoneList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZoneList, Members: &m_AvailabilityZoneList, Type: smithy.ShapeTypeList, Ext: &e_AvailabilityZoneList})
-var s_AvailabilityZoneList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZoneList_member})
-var s_AwsQueryErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsQueryErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_AwsQueryErrorMessage})
-var sChangeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChangeType, Members: &mChangeType, Type: smithy.ShapeTypeEnum, Ext: &eChangeType})
-var sChangeType_IMMEDIATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMMEDIATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChangeType_IMMEDIATE})
-var sChangeType_REQUIRES_REBOOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRES_REBOOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChangeType_REQUIRES_REBOOT})
-var sCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eCluster})
-var sCluster_ClusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCluster_ClusterName})
-var sCluster_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCluster_Description})
-var sCluster_ClusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCluster_ClusterArn})
-var sCluster_TotalNodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalNodes", ID: &i_IntegerOptional, Type: smithy.ShapeTypeInteger, Ext: &eCluster_TotalNodes})
-var sCluster_ActiveNodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveNodes", ID: &i_IntegerOptional, Type: smithy.ShapeTypeInteger, Ext: &eCluster_ActiveNodes})
-var sCluster_NodeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCluster_NodeType})
-var sCluster_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCluster_Status})
-var sCluster_ClusterDiscoveryEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterDiscoveryEndpoint", ID: &iEndpoint, Members: &mEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eCluster_ClusterDiscoveryEndpoint})
-var sCluster_NodeIdsToRemove = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeIdsToRemove", ID: &i_NodeIdentifierList, Members: &m_NodeIdentifierList, Type: smithy.ShapeTypeList, Ext: &eCluster_NodeIdsToRemove})
-var sCluster_Nodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Nodes", ID: &i_NodeList, Members: &m_NodeList, Type: smithy.ShapeTypeList, Ext: &eCluster_Nodes})
-var sCluster_PreferredMaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreferredMaintenanceWindow", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCluster_PreferredMaintenanceWindow})
-var sCluster_NotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationConfiguration", ID: &iNotificationConfiguration, Members: &mNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCluster_NotificationConfiguration})
-var sCluster_SubnetGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetGroup", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCluster_SubnetGroup})
-var sCluster_SecurityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroups", ID: &i_SecurityGroupMembershipList, Members: &m_SecurityGroupMembershipList, Type: smithy.ShapeTypeList, Ext: &eCluster_SecurityGroups})
-var sCluster_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCluster_IamRoleArn})
-var sCluster_ParameterGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroup", ID: &iParameterGroupStatus, Members: &mParameterGroupStatus, Type: smithy.ShapeTypeStructure, Ext: &eCluster_ParameterGroup})
-var sCluster_SSEDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSEDescription", ID: &iSSEDescription, Members: &mSSEDescription, Type: smithy.ShapeTypeStructure, Ext: &eCluster_SSEDescription})
-var sCluster_ClusterEndpointEncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterEndpointEncryptionType", ID: &iClusterEndpointEncryptionType, Members: &mClusterEndpointEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eCluster_ClusterEndpointEncryptionType})
-var sCluster_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCluster_NetworkType})
-var sClusterAlreadyExistsFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterAlreadyExistsFault, Members: &mClusterAlreadyExistsFault, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eClusterAlreadyExistsFault})
-var sClusterAlreadyExistsFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eClusterAlreadyExistsFault_message})
-var sClusterEndpointEncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterEndpointEncryptionType, Members: &mClusterEndpointEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eClusterEndpointEncryptionType})
-var sClusterEndpointEncryptionType_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterEndpointEncryptionType_NONE})
-var sClusterEndpointEncryptionType_TLS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TLS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterEndpointEncryptionType_TLS})
-var s_ClusterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterList, Members: &m_ClusterList, Type: smithy.ShapeTypeList, Ext: &e_ClusterList})
-var s_ClusterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &e_ClusterList_member})
-var s_ClusterNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterNameList, Members: &m_ClusterNameList, Type: smithy.ShapeTypeList, Ext: &e_ClusterNameList})
-var s_ClusterNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ClusterNameList_member})
-var sClusterNotFoundFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterNotFoundFault, Members: &mClusterNotFoundFault, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eClusterNotFoundFault})
-var sClusterNotFoundFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eClusterNotFoundFault_message})
-var sClusterQuotaForCustomerExceededFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterQuotaForCustomerExceededFault, Members: &mClusterQuotaForCustomerExceededFault, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eClusterQuotaForCustomerExceededFault})
-var sClusterQuotaForCustomerExceededFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eClusterQuotaForCustomerExceededFault_message})
-var sEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpoint, Members: &mEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eEndpoint})
-var sEndpoint_Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Address", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEndpoint_Address})
-var sEndpoint_Port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Port", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eEndpoint_Port})
-var sEndpoint_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEndpoint_URL})
-var sEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eEvent})
-var sEvent_SourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEvent_SourceName})
-var sEvent_SourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceType", ID: &iSourceType, Members: &mSourceType, Type: smithy.ShapeTypeEnum, Ext: &eEvent_SourceType})
-var sEvent_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEvent_Message})
-var sEvent_Date = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Date", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEvent_Date})
-var s_EventList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventList, Members: &m_EventList, Type: smithy.ShapeTypeList, Ext: &e_EventList})
-var s_EventList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &e_EventList_member})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var sInsufficientClusterCapacityFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsufficientClusterCapacityFault, Members: &mInsufficientClusterCapacityFault, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInsufficientClusterCapacityFault})
-var sInsufficientClusterCapacityFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInsufficientClusterCapacityFault_message})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var s_IntegerOptional = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerOptional, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerOptional})
-var sInvalidARNFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidARNFault, Members: &mInvalidARNFault, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eInvalidARNFault})
-var sInvalidARNFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidARNFault_message})
-var sInvalidClusterStateFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidClusterStateFault, Members: &mInvalidClusterStateFault, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eInvalidClusterStateFault})
-var sInvalidClusterStateFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidClusterStateFault_message})
-var sInvalidParameterCombinationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterCombinationException, Members: &mInvalidParameterCombinationException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterCombinationException})
-var sInvalidParameterCombinationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_AwsQueryErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterCombinationException_message})
-var sInvalidParameterGroupStateFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterGroupStateFault, Members: &mInvalidParameterGroupStateFault, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterGroupStateFault})
-var sInvalidParameterGroupStateFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterGroupStateFault_message})
-var sInvalidParameterValueException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterValueException, Members: &mInvalidParameterValueException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterValueException})
-var sInvalidParameterValueException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_AwsQueryErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterValueException_message})
-var sInvalidSubnet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSubnet, Members: &mInvalidSubnet, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSubnet})
-var sInvalidSubnet_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidSubnet_message})
-var sInvalidVPCNetworkStateFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidVPCNetworkStateFault, Members: &mInvalidVPCNetworkStateFault, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eInvalidVPCNetworkStateFault})
-var sInvalidVPCNetworkStateFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidVPCNetworkStateFault_message})
-var sIsModifiable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIsModifiable, Members: &mIsModifiable, Type: smithy.ShapeTypeEnum, Ext: &eIsModifiable})
-var sIsModifiable_TRUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIsModifiable_TRUE})
-var sIsModifiable_FALSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FALSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIsModifiable_FALSE})
-var sIsModifiable_CONDITIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONDITIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIsModifiable_CONDITIONAL})
-var s_KeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyList, Members: &m_KeyList, Type: smithy.ShapeTypeList, Ext: &e_KeyList})
-var s_KeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_KeyList_member})
-var sNetworkType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eNetworkType})
-var sNetworkType_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_IPV4})
-var sNetworkType_IPV6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV6", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_IPV6})
-var sNetworkType_DUAL_STACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUAL_STACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_DUAL_STACK})
-var s_NetworkTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkTypeList, Members: &m_NetworkTypeList, Type: smithy.ShapeTypeList, Ext: &e_NetworkTypeList})
-var s_NetworkTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &e_NetworkTypeList_member})
-var sNode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNode, Members: &mNode, Type: smithy.ShapeTypeStructure, Ext: &eNode})
-var sNode_NodeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNode_NodeId})
-var sNode_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &iEndpoint, Members: &mEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eNode_Endpoint})
-var sNode_NodeCreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeCreateTime", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eNode_NodeCreateTime})
-var sNode_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZone", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNode_AvailabilityZone})
-var sNode_NodeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeStatus", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNode_NodeStatus})
-var sNode_ParameterGroupStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroupStatus", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNode_ParameterGroupStatus})
-var s_NodeIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NodeIdentifierList, Members: &m_NodeIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_NodeIdentifierList})
-var s_NodeIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_NodeIdentifierList_member})
-var s_NodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NodeList, Members: &m_NodeList, Type: smithy.ShapeTypeList, Ext: &e_NodeList})
-var s_NodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNode, Members: &mNode, Type: smithy.ShapeTypeStructure, Ext: &e_NodeList_member})
-var sNodeNotFoundFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNodeNotFoundFault, Members: &mNodeNotFoundFault, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eNodeNotFoundFault})
-var sNodeNotFoundFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eNodeNotFoundFault_message})
-var sNodeQuotaForClusterExceededFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNodeQuotaForClusterExceededFault, Members: &mNodeQuotaForClusterExceededFault, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eNodeQuotaForClusterExceededFault})
-var sNodeQuotaForClusterExceededFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eNodeQuotaForClusterExceededFault_message})
-var sNodeQuotaForCustomerExceededFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNodeQuotaForCustomerExceededFault, Members: &mNodeQuotaForCustomerExceededFault, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eNodeQuotaForCustomerExceededFault})
-var sNodeQuotaForCustomerExceededFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eNodeQuotaForCustomerExceededFault_message})
-var sNodeTypeSpecificValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNodeTypeSpecificValue, Members: &mNodeTypeSpecificValue, Type: smithy.ShapeTypeStructure, Ext: &eNodeTypeSpecificValue})
-var sNodeTypeSpecificValue_NodeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNodeTypeSpecificValue_NodeType})
-var sNodeTypeSpecificValue_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNodeTypeSpecificValue_Value})
-var s_NodeTypeSpecificValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NodeTypeSpecificValueList, Members: &m_NodeTypeSpecificValueList, Type: smithy.ShapeTypeList, Ext: &e_NodeTypeSpecificValueList})
-var s_NodeTypeSpecificValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNodeTypeSpecificValue, Members: &mNodeTypeSpecificValue, Type: smithy.ShapeTypeStructure, Ext: &e_NodeTypeSpecificValueList_member})
-var sNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationConfiguration, Members: &mNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNotificationConfiguration})
-var sNotificationConfiguration_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotificationConfiguration_TopicArn})
-var sNotificationConfiguration_TopicStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicStatus", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotificationConfiguration_TopicStatus})
-var sParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameter, Members: &mParameter, Type: smithy.ShapeTypeStructure, Ext: &eParameter})
-var sParameter_ParameterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameter_ParameterName})
-var sParameter_ParameterType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterType", ID: &iParameterType, Members: &mParameterType, Type: smithy.ShapeTypeEnum, Ext: &eParameter_ParameterType})
-var sParameter_ParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterValue", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameter_ParameterValue})
-var sParameter_NodeTypeSpecificValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeTypeSpecificValues", ID: &i_NodeTypeSpecificValueList, Members: &m_NodeTypeSpecificValueList, Type: smithy.ShapeTypeList, Ext: &eParameter_NodeTypeSpecificValues})
-var sParameter_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameter_Description})
-var sParameter_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameter_Source})
-var sParameter_DataType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameter_DataType})
-var sParameter_AllowedValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowedValues", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameter_AllowedValues})
-var sParameter_IsModifiable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsModifiable", ID: &iIsModifiable, Members: &mIsModifiable, Type: smithy.ShapeTypeEnum, Ext: &eParameter_IsModifiable})
-var sParameter_ChangeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeType", ID: &iChangeType, Members: &mChangeType, Type: smithy.ShapeTypeEnum, Ext: &eParameter_ChangeType})
-var sParameterGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterGroup, Members: &mParameterGroup, Type: smithy.ShapeTypeStructure, Ext: &eParameterGroup})
-var sParameterGroup_ParameterGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameterGroup_ParameterGroupName})
-var sParameterGroup_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameterGroup_Description})
-var sParameterGroupAlreadyExistsFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterGroupAlreadyExistsFault, Members: &mParameterGroupAlreadyExistsFault, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eParameterGroupAlreadyExistsFault})
-var sParameterGroupAlreadyExistsFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eParameterGroupAlreadyExistsFault_message})
-var s_ParameterGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterGroupList, Members: &m_ParameterGroupList, Type: smithy.ShapeTypeList, Ext: &e_ParameterGroupList})
-var s_ParameterGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParameterGroup, Members: &mParameterGroup, Type: smithy.ShapeTypeStructure, Ext: &e_ParameterGroupList_member})
-var s_ParameterGroupNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterGroupNameList, Members: &m_ParameterGroupNameList, Type: smithy.ShapeTypeList, Ext: &e_ParameterGroupNameList})
-var s_ParameterGroupNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ParameterGroupNameList_member})
-var sParameterGroupNotFoundFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterGroupNotFoundFault, Members: &mParameterGroupNotFoundFault, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eParameterGroupNotFoundFault})
-var sParameterGroupNotFoundFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eParameterGroupNotFoundFault_message})
-var sParameterGroupQuotaExceededFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterGroupQuotaExceededFault, Members: &mParameterGroupQuotaExceededFault, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eParameterGroupQuotaExceededFault})
-var sParameterGroupQuotaExceededFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eParameterGroupQuotaExceededFault_message})
-var sParameterGroupStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterGroupStatus, Members: &mParameterGroupStatus, Type: smithy.ShapeTypeStructure, Ext: &eParameterGroupStatus})
-var sParameterGroupStatus_ParameterGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameterGroupStatus_ParameterGroupName})
-var sParameterGroupStatus_ParameterApplyStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterApplyStatus", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameterGroupStatus_ParameterApplyStatus})
-var sParameterGroupStatus_NodeIdsToReboot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeIdsToReboot", ID: &i_NodeIdentifierList, Members: &m_NodeIdentifierList, Type: smithy.ShapeTypeList, Ext: &eParameterGroupStatus_NodeIdsToReboot})
-var s_ParameterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterList, Members: &m_ParameterList, Type: smithy.ShapeTypeList, Ext: &e_ParameterList})
-var s_ParameterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParameter, Members: &mParameter, Type: smithy.ShapeTypeStructure, Ext: &e_ParameterList_member})
-var sParameterNameValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterNameValue, Members: &mParameterNameValue, Type: smithy.ShapeTypeStructure, Ext: &eParameterNameValue})
-var sParameterNameValue_ParameterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameterNameValue_ParameterName})
-var sParameterNameValue_ParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterValue", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eParameterNameValue_ParameterValue})
-var s_ParameterNameValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterNameValueList, Members: &m_ParameterNameValueList, Type: smithy.ShapeTypeList, Ext: &e_ParameterNameValueList})
-var s_ParameterNameValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParameterNameValue, Members: &mParameterNameValue, Type: smithy.ShapeTypeStructure, Ext: &e_ParameterNameValueList_member})
-var sParameterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParameterType, Members: &mParameterType, Type: smithy.ShapeTypeEnum, Ext: &eParameterType})
-var sParameterType_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterType_DEFAULT})
-var sParameterType_NODE_TYPE_SPECIFIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NODE_TYPE_SPECIFIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParameterType_NODE_TYPE_SPECIFIC})
-var s_SecurityGroupIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupIdentifierList, Members: &m_SecurityGroupIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupIdentifierList})
-var s_SecurityGroupIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupIdentifierList_member})
-var sSecurityGroupMembership = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecurityGroupMembership, Members: &mSecurityGroupMembership, Type: smithy.ShapeTypeStructure, Ext: &eSecurityGroupMembership})
-var sSecurityGroupMembership_SecurityGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupIdentifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSecurityGroupMembership_SecurityGroupIdentifier})
-var sSecurityGroupMembership_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSecurityGroupMembership_Status})
-var s_SecurityGroupMembershipList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupMembershipList, Members: &m_SecurityGroupMembershipList, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupMembershipList})
-var s_SecurityGroupMembershipList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSecurityGroupMembership, Members: &mSecurityGroupMembership, Type: smithy.ShapeTypeStructure, Ext: &e_SecurityGroupMembershipList_member})
-var sServiceLinkedRoleNotFoundFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceLinkedRoleNotFoundFault, Members: &mServiceLinkedRoleNotFoundFault, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eServiceLinkedRoleNotFoundFault})
-var sServiceLinkedRoleNotFoundFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eServiceLinkedRoleNotFoundFault_message})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sSourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceType, Members: &mSourceType, Type: smithy.ShapeTypeEnum, Ext: &eSourceType})
-var sSourceType_CLUSTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLUSTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceType_CLUSTER})
-var sSourceType_PARAMETER_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARAMETER_GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceType_PARAMETER_GROUP})
-var sSourceType_SUBNET_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBNET_GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceType_SUBNET_GROUP})
-var sSSEDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSSEDescription, Members: &mSSEDescription, Type: smithy.ShapeTypeStructure, Ext: &eSSEDescription})
-var sSSEDescription_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSSEStatus, Members: &mSSEStatus, Type: smithy.ShapeTypeEnum, Ext: &eSSEDescription_Status})
-var s_SSEEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SSEEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_SSEEnabled})
-var sSSESpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSSESpecification, Members: &mSSESpecification, Type: smithy.ShapeTypeStructure, Ext: &eSSESpecification})
-var sSSESpecification_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_SSEEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eSSESpecification_Enabled})
-var sSSEStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSSEStatus, Members: &mSSEStatus, Type: smithy.ShapeTypeEnum, Ext: &eSSEStatus})
-var sSSEStatus_ENABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSSEStatus_ENABLING})
-var sSSEStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSSEStatus_ENABLED})
-var sSSEStatus_DISABLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSSEStatus_DISABLING})
-var sSSEStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSSEStatus_DISABLED})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sSubnet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnet, Members: &mSubnet, Type: smithy.ShapeTypeStructure, Ext: &eSubnet})
-var sSubnet_SubnetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIdentifier", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSubnet_SubnetIdentifier})
-var sSubnet_SubnetAvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetAvailabilityZone", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSubnet_SubnetAvailabilityZone})
-var sSubnet_SupportedNetworkTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupportedNetworkTypes", ID: &i_NetworkTypeList, Members: &m_NetworkTypeList, Type: smithy.ShapeTypeList, Ext: &eSubnet_SupportedNetworkTypes})
-var sSubnetGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetGroup, Members: &mSubnetGroup, Type: smithy.ShapeTypeStructure, Ext: &eSubnetGroup})
-var sSubnetGroup_SubnetGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSubnetGroup_SubnetGroupName})
-var sSubnetGroup_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSubnetGroup_Description})
-var sSubnetGroup_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSubnetGroup_VpcId})
-var sSubnetGroup_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subnets", ID: &i_SubnetList, Members: &m_SubnetList, Type: smithy.ShapeTypeList, Ext: &eSubnetGroup_Subnets})
-var sSubnetGroup_SupportedNetworkTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupportedNetworkTypes", ID: &i_NetworkTypeList, Members: &m_NetworkTypeList, Type: smithy.ShapeTypeList, Ext: &eSubnetGroup_SupportedNetworkTypes})
-var sSubnetGroupAlreadyExistsFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetGroupAlreadyExistsFault, Members: &mSubnetGroupAlreadyExistsFault, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eSubnetGroupAlreadyExistsFault})
-var sSubnetGroupAlreadyExistsFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSubnetGroupAlreadyExistsFault_message})
-var sSubnetGroupInUseFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetGroupInUseFault, Members: &mSubnetGroupInUseFault, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eSubnetGroupInUseFault})
-var sSubnetGroupInUseFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSubnetGroupInUseFault_message})
-var s_SubnetGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetGroupList, Members: &m_SubnetGroupList, Type: smithy.ShapeTypeList, Ext: &e_SubnetGroupList})
-var s_SubnetGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubnetGroup, Members: &mSubnetGroup, Type: smithy.ShapeTypeStructure, Ext: &e_SubnetGroupList_member})
-var s_SubnetGroupNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetGroupNameList, Members: &m_SubnetGroupNameList, Type: smithy.ShapeTypeList, Ext: &e_SubnetGroupNameList})
-var s_SubnetGroupNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_SubnetGroupNameList_member})
-var sSubnetGroupNotFoundFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetGroupNotFoundFault, Members: &mSubnetGroupNotFoundFault, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eSubnetGroupNotFoundFault})
-var sSubnetGroupNotFoundFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSubnetGroupNotFoundFault_message})
-var sSubnetGroupQuotaExceededFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetGroupQuotaExceededFault, Members: &mSubnetGroupQuotaExceededFault, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eSubnetGroupQuotaExceededFault})
-var sSubnetGroupQuotaExceededFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSubnetGroupQuotaExceededFault_message})
-var s_SubnetIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetIdentifierList, Members: &m_SubnetIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_SubnetIdentifierList})
-var s_SubnetIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_SubnetIdentifierList_member})
-var sSubnetInUse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetInUse, Members: &mSubnetInUse, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eSubnetInUse})
-var sSubnetInUse_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSubnetInUse_message})
-var s_SubnetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetList, Members: &m_SubnetList, Type: smithy.ShapeTypeList, Ext: &e_SubnetList})
-var s_SubnetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubnet, Members: &mSubnet, Type: smithy.ShapeTypeStructure, Ext: &e_SubnetList_member})
-var sSubnetNotAllowedFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetNotAllowedFault, Members: &mSubnetNotAllowedFault, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eSubnetNotAllowedFault})
-var sSubnetNotAllowedFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSubnetNotAllowedFault_message})
-var sSubnetQuotaExceededFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetQuotaExceededFault, Members: &mSubnetQuotaExceededFault, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eSubnetQuotaExceededFault})
-var sSubnetQuotaExceededFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSubnetQuotaExceededFault_message})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var sTagNotFoundFault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagNotFoundFault, Members: &mTagNotFoundFault, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eTagNotFoundFault})
-var sTagNotFoundFault_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eTagNotFoundFault_message})
-var sTagQuotaPerResourceExceeded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagQuotaPerResourceExceeded, Members: &mTagQuotaPerResourceExceeded, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eTagQuotaPerResourceExceeded})
-var sTagQuotaPerResourceExceeded_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eTagQuotaPerResourceExceeded_message})
-var s_TStamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_TStamp})
-var sCreateClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterRequest, Members: &mCreateClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterRequest})
-var sCreateClusterRequest_ClusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_ClusterName})
-var sCreateClusterRequest_NodeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_NodeType})
-var sCreateClusterRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_Description})
-var sCreateClusterRequest_ReplicationFactor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicationFactor", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eCreateClusterRequest_ReplicationFactor})
-var sCreateClusterRequest_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZones", ID: &i_AvailabilityZoneList, Members: &m_AvailabilityZoneList, Type: smithy.ShapeTypeList, Ext: &eCreateClusterRequest_AvailabilityZones})
-var sCreateClusterRequest_SubnetGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_SubnetGroupName})
-var sCreateClusterRequest_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupIds", ID: &i_SecurityGroupIdentifierList, Members: &m_SecurityGroupIdentifierList, Type: smithy.ShapeTypeList, Ext: &eCreateClusterRequest_SecurityGroupIds})
-var sCreateClusterRequest_PreferredMaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreferredMaintenanceWindow", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_PreferredMaintenanceWindow})
-var sCreateClusterRequest_NotificationTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationTopicArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_NotificationTopicArn})
-var sCreateClusterRequest_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_IamRoleArn})
-var sCreateClusterRequest_ParameterGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_ParameterGroupName})
-var sCreateClusterRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateClusterRequest_Tags})
-var sCreateClusterRequest_SSESpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSESpecification", ID: &iSSESpecification, Members: &mSSESpecification, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterRequest_SSESpecification})
-var sCreateClusterRequest_ClusterEndpointEncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterEndpointEncryptionType", ID: &iClusterEndpointEncryptionType, Members: &mClusterEndpointEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eCreateClusterRequest_ClusterEndpointEncryptionType})
-var sCreateClusterRequest_NetworkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eCreateClusterRequest_NetworkType})
-var sCreateClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterResponse, Members: &mCreateClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterResponse})
-var sCreateClusterResponse_Cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterResponse_Cluster})
-var sCreateParameterGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateParameterGroupRequest, Members: &mCreateParameterGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateParameterGroupRequest})
-var sCreateParameterGroupRequest_ParameterGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateParameterGroupRequest_ParameterGroupName})
-var sCreateParameterGroupRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateParameterGroupRequest_Description})
-var sCreateParameterGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateParameterGroupResponse, Members: &mCreateParameterGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateParameterGroupResponse})
-var sCreateParameterGroupResponse_ParameterGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroup", ID: &iParameterGroup, Members: &mParameterGroup, Type: smithy.ShapeTypeStructure, Ext: &eCreateParameterGroupResponse_ParameterGroup})
-var sCreateSubnetGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubnetGroupRequest, Members: &mCreateSubnetGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubnetGroupRequest})
-var sCreateSubnetGroupRequest_SubnetGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateSubnetGroupRequest_SubnetGroupName})
-var sCreateSubnetGroupRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateSubnetGroupRequest_Description})
-var sCreateSubnetGroupRequest_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIds", ID: &i_SubnetIdentifierList, Members: &m_SubnetIdentifierList, Type: smithy.ShapeTypeList, Ext: &eCreateSubnetGroupRequest_SubnetIds})
-var sCreateSubnetGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubnetGroupResponse, Members: &mCreateSubnetGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubnetGroupResponse})
-var sCreateSubnetGroupResponse_SubnetGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetGroup", ID: &iSubnetGroup, Members: &mSubnetGroup, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubnetGroupResponse_SubnetGroup})
-var sDecreaseReplicationFactorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecreaseReplicationFactorRequest, Members: &mDecreaseReplicationFactorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDecreaseReplicationFactorRequest})
-var sDecreaseReplicationFactorRequest_ClusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDecreaseReplicationFactorRequest_ClusterName})
-var sDecreaseReplicationFactorRequest_NewReplicationFactor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewReplicationFactor", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDecreaseReplicationFactorRequest_NewReplicationFactor})
-var sDecreaseReplicationFactorRequest_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZones", ID: &i_AvailabilityZoneList, Members: &m_AvailabilityZoneList, Type: smithy.ShapeTypeList, Ext: &eDecreaseReplicationFactorRequest_AvailabilityZones})
-var sDecreaseReplicationFactorRequest_NodeIdsToRemove = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeIdsToRemove", ID: &i_NodeIdentifierList, Members: &m_NodeIdentifierList, Type: smithy.ShapeTypeList, Ext: &eDecreaseReplicationFactorRequest_NodeIdsToRemove})
-var sDecreaseReplicationFactorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecreaseReplicationFactorResponse, Members: &mDecreaseReplicationFactorResponse, Type: smithy.ShapeTypeStructure, Ext: &eDecreaseReplicationFactorResponse})
-var sDecreaseReplicationFactorResponse_Cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eDecreaseReplicationFactorResponse_Cluster})
-var sDeleteClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterRequest, Members: &mDeleteClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterRequest})
-var sDeleteClusterRequest_ClusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeleteClusterRequest_ClusterName})
-var sDeleteClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterResponse, Members: &mDeleteClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterResponse})
-var sDeleteClusterResponse_Cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterResponse_Cluster})
-var sDeleteParameterGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteParameterGroupRequest, Members: &mDeleteParameterGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteParameterGroupRequest})
-var sDeleteParameterGroupRequest_ParameterGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeleteParameterGroupRequest_ParameterGroupName})
-var sDeleteParameterGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteParameterGroupResponse, Members: &mDeleteParameterGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteParameterGroupResponse})
-var sDeleteParameterGroupResponse_DeletionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletionMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeleteParameterGroupResponse_DeletionMessage})
-var sDeleteSubnetGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSubnetGroupRequest, Members: &mDeleteSubnetGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSubnetGroupRequest})
-var sDeleteSubnetGroupRequest_SubnetGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeleteSubnetGroupRequest_SubnetGroupName})
-var sDeleteSubnetGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSubnetGroupResponse, Members: &mDeleteSubnetGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSubnetGroupResponse})
-var sDeleteSubnetGroupResponse_DeletionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletionMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeleteSubnetGroupResponse_DeletionMessage})
-var sDescribeClustersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeClustersRequest, Members: &mDescribeClustersRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeClustersRequest})
-var sDescribeClustersRequest_ClusterNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterNames", ID: &i_ClusterNameList, Members: &m_ClusterNameList, Type: smithy.ShapeTypeList, Ext: &eDescribeClustersRequest_ClusterNames})
-var sDescribeClustersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_IntegerOptional, Type: smithy.ShapeTypeInteger, Ext: &eDescribeClustersRequest_MaxResults})
-var sDescribeClustersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeClustersRequest_NextToken})
-var sDescribeClustersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeClustersResponse, Members: &mDescribeClustersResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeClustersResponse})
-var sDescribeClustersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeClustersResponse_NextToken})
-var sDescribeClustersResponse_Clusters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Clusters", ID: &i_ClusterList, Members: &m_ClusterList, Type: smithy.ShapeTypeList, Ext: &eDescribeClustersResponse_Clusters})
-var sDescribeDefaultParametersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDefaultParametersRequest, Members: &mDescribeDefaultParametersRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDefaultParametersRequest})
-var sDescribeDefaultParametersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_IntegerOptional, Type: smithy.ShapeTypeInteger, Ext: &eDescribeDefaultParametersRequest_MaxResults})
-var sDescribeDefaultParametersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeDefaultParametersRequest_NextToken})
-var sDescribeDefaultParametersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDefaultParametersResponse, Members: &mDescribeDefaultParametersResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDefaultParametersResponse})
-var sDescribeDefaultParametersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeDefaultParametersResponse_NextToken})
-var sDescribeDefaultParametersResponse_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_ParameterList, Members: &m_ParameterList, Type: smithy.ShapeTypeList, Ext: &eDescribeDefaultParametersResponse_Parameters})
-var sDescribeEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventsRequest, Members: &mDescribeEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventsRequest})
-var sDescribeEventsRequest_SourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeEventsRequest_SourceName})
-var sDescribeEventsRequest_SourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceType", ID: &iSourceType, Members: &mSourceType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeEventsRequest_SourceType})
-var sDescribeEventsRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeEventsRequest_StartTime})
-var sDescribeEventsRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_TStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeEventsRequest_EndTime})
-var sDescribeEventsRequest_Duration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Duration", ID: &i_IntegerOptional, Type: smithy.ShapeTypeInteger, Ext: &eDescribeEventsRequest_Duration})
-var sDescribeEventsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_IntegerOptional, Type: smithy.ShapeTypeInteger, Ext: &eDescribeEventsRequest_MaxResults})
-var sDescribeEventsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeEventsRequest_NextToken})
-var sDescribeEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEventsResponse, Members: &mDescribeEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEventsResponse})
-var sDescribeEventsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeEventsResponse_NextToken})
-var sDescribeEventsResponse_Events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Events", ID: &i_EventList, Members: &m_EventList, Type: smithy.ShapeTypeList, Ext: &eDescribeEventsResponse_Events})
-var sDescribeParameterGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeParameterGroupsRequest, Members: &mDescribeParameterGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeParameterGroupsRequest})
-var sDescribeParameterGroupsRequest_ParameterGroupNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroupNames", ID: &i_ParameterGroupNameList, Members: &m_ParameterGroupNameList, Type: smithy.ShapeTypeList, Ext: &eDescribeParameterGroupsRequest_ParameterGroupNames})
-var sDescribeParameterGroupsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_IntegerOptional, Type: smithy.ShapeTypeInteger, Ext: &eDescribeParameterGroupsRequest_MaxResults})
-var sDescribeParameterGroupsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeParameterGroupsRequest_NextToken})
-var sDescribeParameterGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeParameterGroupsResponse, Members: &mDescribeParameterGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeParameterGroupsResponse})
-var sDescribeParameterGroupsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeParameterGroupsResponse_NextToken})
-var sDescribeParameterGroupsResponse_ParameterGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroups", ID: &i_ParameterGroupList, Members: &m_ParameterGroupList, Type: smithy.ShapeTypeList, Ext: &eDescribeParameterGroupsResponse_ParameterGroups})
-var sDescribeParametersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeParametersRequest, Members: &mDescribeParametersRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeParametersRequest})
-var sDescribeParametersRequest_ParameterGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeParametersRequest_ParameterGroupName})
-var sDescribeParametersRequest_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeParametersRequest_Source})
-var sDescribeParametersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_IntegerOptional, Type: smithy.ShapeTypeInteger, Ext: &eDescribeParametersRequest_MaxResults})
-var sDescribeParametersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeParametersRequest_NextToken})
-var sDescribeParametersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeParametersResponse, Members: &mDescribeParametersResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeParametersResponse})
-var sDescribeParametersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeParametersResponse_NextToken})
-var sDescribeParametersResponse_Parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parameters", ID: &i_ParameterList, Members: &m_ParameterList, Type: smithy.ShapeTypeList, Ext: &eDescribeParametersResponse_Parameters})
-var sDescribeSubnetGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSubnetGroupsRequest, Members: &mDescribeSubnetGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSubnetGroupsRequest})
-var sDescribeSubnetGroupsRequest_SubnetGroupNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetGroupNames", ID: &i_SubnetGroupNameList, Members: &m_SubnetGroupNameList, Type: smithy.ShapeTypeList, Ext: &eDescribeSubnetGroupsRequest_SubnetGroupNames})
-var sDescribeSubnetGroupsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_IntegerOptional, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSubnetGroupsRequest_MaxResults})
-var sDescribeSubnetGroupsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeSubnetGroupsRequest_NextToken})
-var sDescribeSubnetGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSubnetGroupsResponse, Members: &mDescribeSubnetGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSubnetGroupsResponse})
-var sDescribeSubnetGroupsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeSubnetGroupsResponse_NextToken})
-var sDescribeSubnetGroupsResponse_SubnetGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetGroups", ID: &i_SubnetGroupList, Members: &m_SubnetGroupList, Type: smithy.ShapeTypeList, Ext: &eDescribeSubnetGroupsResponse_SubnetGroups})
-var sIncreaseReplicationFactorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncreaseReplicationFactorRequest, Members: &mIncreaseReplicationFactorRequest, Type: smithy.ShapeTypeStructure, Ext: &eIncreaseReplicationFactorRequest})
-var sIncreaseReplicationFactorRequest_ClusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIncreaseReplicationFactorRequest_ClusterName})
-var sIncreaseReplicationFactorRequest_NewReplicationFactor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewReplicationFactor", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eIncreaseReplicationFactorRequest_NewReplicationFactor})
-var sIncreaseReplicationFactorRequest_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZones", ID: &i_AvailabilityZoneList, Members: &m_AvailabilityZoneList, Type: smithy.ShapeTypeList, Ext: &eIncreaseReplicationFactorRequest_AvailabilityZones})
-var sIncreaseReplicationFactorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncreaseReplicationFactorResponse, Members: &mIncreaseReplicationFactorResponse, Type: smithy.ShapeTypeStructure, Ext: &eIncreaseReplicationFactorResponse})
-var sIncreaseReplicationFactorResponse_Cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eIncreaseReplicationFactorResponse_Cluster})
-var sListTagsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsRequest, Members: &mListTagsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsRequest})
-var sListTagsRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTagsRequest_ResourceName})
-var sListTagsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTagsRequest_NextToken})
-var sListTagsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsResponse, Members: &mListTagsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsResponse})
-var sListTagsResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsResponse_Tags})
-var sListTagsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListTagsResponse_NextToken})
-var sRebootNodeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRebootNodeRequest, Members: &mRebootNodeRequest, Type: smithy.ShapeTypeStructure, Ext: &eRebootNodeRequest})
-var sRebootNodeRequest_ClusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRebootNodeRequest_ClusterName})
-var sRebootNodeRequest_NodeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eRebootNodeRequest_NodeId})
-var sRebootNodeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRebootNodeResponse, Members: &mRebootNodeResponse, Type: smithy.ShapeTypeStructure, Ext: &eRebootNodeResponse})
-var sRebootNodeResponse_Cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eRebootNodeResponse_Cluster})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceName})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Members: &mTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sTagResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceResponse_Tags})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceName})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_KeyList, Members: &m_KeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Members: &mUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUntagResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceResponse_Tags})
-var sUpdateClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateClusterRequest, Members: &mUpdateClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterRequest})
-var sUpdateClusterRequest_ClusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterRequest_ClusterName})
-var sUpdateClusterRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterRequest_Description})
-var sUpdateClusterRequest_PreferredMaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreferredMaintenanceWindow", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterRequest_PreferredMaintenanceWindow})
-var sUpdateClusterRequest_NotificationTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationTopicArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterRequest_NotificationTopicArn})
-var sUpdateClusterRequest_NotificationTopicStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationTopicStatus", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterRequest_NotificationTopicStatus})
-var sUpdateClusterRequest_ParameterGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterRequest_ParameterGroupName})
-var sUpdateClusterRequest_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupIds", ID: &i_SecurityGroupIdentifierList, Members: &m_SecurityGroupIdentifierList, Type: smithy.ShapeTypeList, Ext: &eUpdateClusterRequest_SecurityGroupIds})
-var sUpdateClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateClusterResponse, Members: &mUpdateClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterResponse})
-var sUpdateClusterResponse_Cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterResponse_Cluster})
-var sUpdateParameterGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateParameterGroupRequest, Members: &mUpdateParameterGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateParameterGroupRequest})
-var sUpdateParameterGroupRequest_ParameterGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateParameterGroupRequest_ParameterGroupName})
-var sUpdateParameterGroupRequest_ParameterNameValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterNameValues", ID: &i_ParameterNameValueList, Members: &m_ParameterNameValueList, Type: smithy.ShapeTypeList, Ext: &eUpdateParameterGroupRequest_ParameterNameValues})
-var sUpdateParameterGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateParameterGroupResponse, Members: &mUpdateParameterGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateParameterGroupResponse})
-var sUpdateParameterGroupResponse_ParameterGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParameterGroup", ID: &iParameterGroup, Members: &mParameterGroup, Type: smithy.ShapeTypeStructure, Ext: &eUpdateParameterGroupResponse_ParameterGroup})
-var sUpdateSubnetGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSubnetGroupRequest, Members: &mUpdateSubnetGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSubnetGroupRequest})
-var sUpdateSubnetGroupRequest_SubnetGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetGroupName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateSubnetGroupRequest_SubnetGroupName})
-var sUpdateSubnetGroupRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateSubnetGroupRequest_Description})
-var sUpdateSubnetGroupRequest_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIds", ID: &i_SubnetIdentifierList, Members: &m_SubnetIdentifierList, Type: smithy.ShapeTypeList, Ext: &eUpdateSubnetGroupRequest_SubnetIds})
-var sUpdateSubnetGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSubnetGroupResponse, Members: &mUpdateSubnetGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSubnetGroupResponse})
-var sUpdateSubnetGroupResponse_SubnetGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetGroup", ID: &iSubnetGroup, Members: &mSubnetGroup, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSubnetGroupResponse_SubnetGroup})
-
-var CreateCluster = &sCreateCluster
-
-var CreateParameterGroup = &sCreateParameterGroup
-
-var CreateSubnetGroup = &sCreateSubnetGroup
-
-var DecreaseReplicationFactor = &sDecreaseReplicationFactor
-
-var DeleteCluster = &sDeleteCluster
-
-var DeleteParameterGroup = &sDeleteParameterGroup
-
-var DeleteSubnetGroup = &sDeleteSubnetGroup
-
-var DescribeClusters = &sDescribeClusters
-
-var DescribeDefaultParameters = &sDescribeDefaultParameters
-
-var DescribeEvents = &sDescribeEvents
-
-var DescribeParameterGroups = &sDescribeParameterGroups
-
-var DescribeParameters = &sDescribeParameters
-
-var DescribeSubnetGroups = &sDescribeSubnetGroups
-
-var IncreaseReplicationFactor = &sIncreaseReplicationFactor
-
-var ListTags = &sListTags
-
-var RebootNode = &sRebootNode
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateCluster = &sUpdateCluster
-
-var UpdateParameterGroup = &sUpdateParameterGroup
-
-var UpdateSubnetGroup = &sUpdateSubnetGroup
-
-var _AmazonDAXV3 = &s_AmazonDAXV3
-
-var _AvailabilityZoneList = &s_AvailabilityZoneList
-var _AvailabilityZoneList_member = &s_AvailabilityZoneList_member
-
-var _AwsQueryErrorMessage = &s_AwsQueryErrorMessage
-
-var ChangeType = &sChangeType
-var ChangeType_IMMEDIATE = &sChangeType_IMMEDIATE
-var ChangeType_REQUIRES_REBOOT = &sChangeType_REQUIRES_REBOOT
-
-var Cluster = &sCluster
-var Cluster_ClusterName = &sCluster_ClusterName
-var Cluster_Description = &sCluster_Description
-var Cluster_ClusterArn = &sCluster_ClusterArn
-var Cluster_TotalNodes = &sCluster_TotalNodes
-var Cluster_ActiveNodes = &sCluster_ActiveNodes
-var Cluster_NodeType = &sCluster_NodeType
-var Cluster_Status = &sCluster_Status
-var Cluster_ClusterDiscoveryEndpoint = &sCluster_ClusterDiscoveryEndpoint
-var Cluster_NodeIdsToRemove = &sCluster_NodeIdsToRemove
-var Cluster_Nodes = &sCluster_Nodes
-var Cluster_PreferredMaintenanceWindow = &sCluster_PreferredMaintenanceWindow
-var Cluster_NotificationConfiguration = &sCluster_NotificationConfiguration
-var Cluster_SubnetGroup = &sCluster_SubnetGroup
-var Cluster_SecurityGroups = &sCluster_SecurityGroups
-var Cluster_IamRoleArn = &sCluster_IamRoleArn
-var Cluster_ParameterGroup = &sCluster_ParameterGroup
-var Cluster_SSEDescription = &sCluster_SSEDescription
-var Cluster_ClusterEndpointEncryptionType = &sCluster_ClusterEndpointEncryptionType
-var Cluster_NetworkType = &sCluster_NetworkType
-
-var ClusterAlreadyExistsFault = &sClusterAlreadyExistsFault
-var ClusterAlreadyExistsFault_message = &sClusterAlreadyExistsFault_message
-
-var ClusterEndpointEncryptionType = &sClusterEndpointEncryptionType
-var ClusterEndpointEncryptionType_NONE = &sClusterEndpointEncryptionType_NONE
-var ClusterEndpointEncryptionType_TLS = &sClusterEndpointEncryptionType_TLS
-
-var _ClusterList = &s_ClusterList
-var _ClusterList_member = &s_ClusterList_member
-
-var _ClusterNameList = &s_ClusterNameList
-var _ClusterNameList_member = &s_ClusterNameList_member
-
-var ClusterNotFoundFault = &sClusterNotFoundFault
-var ClusterNotFoundFault_message = &sClusterNotFoundFault_message
-
-var ClusterQuotaForCustomerExceededFault = &sClusterQuotaForCustomerExceededFault
-var ClusterQuotaForCustomerExceededFault_message = &sClusterQuotaForCustomerExceededFault_message
-
-var Endpoint = &sEndpoint
-var Endpoint_Address = &sEndpoint_Address
-var Endpoint_Port = &sEndpoint_Port
-var Endpoint_URL = &sEndpoint_URL
-
-var Event = &sEvent
-var Event_SourceName = &sEvent_SourceName
-var Event_SourceType = &sEvent_SourceType
-var Event_Message = &sEvent_Message
-var Event_Date = &sEvent_Date
-
-var _EventList = &s_EventList
-var _EventList_member = &s_EventList_member
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var InsufficientClusterCapacityFault = &sInsufficientClusterCapacityFault
-var InsufficientClusterCapacityFault_message = &sInsufficientClusterCapacityFault_message
-
-var _Integer = &s_Integer
-
-var _IntegerOptional = &s_IntegerOptional
-
-var InvalidARNFault = &sInvalidARNFault
-var InvalidARNFault_message = &sInvalidARNFault_message
-
-var InvalidClusterStateFault = &sInvalidClusterStateFault
-var InvalidClusterStateFault_message = &sInvalidClusterStateFault_message
-
-var InvalidParameterCombinationException = &sInvalidParameterCombinationException
-var InvalidParameterCombinationException_message = &sInvalidParameterCombinationException_message
-
-var InvalidParameterGroupStateFault = &sInvalidParameterGroupStateFault
-var InvalidParameterGroupStateFault_message = &sInvalidParameterGroupStateFault_message
-
-var InvalidParameterValueException = &sInvalidParameterValueException
-var InvalidParameterValueException_message = &sInvalidParameterValueException_message
-
-var InvalidSubnet = &sInvalidSubnet
-var InvalidSubnet_message = &sInvalidSubnet_message
-
-var InvalidVPCNetworkStateFault = &sInvalidVPCNetworkStateFault
-var InvalidVPCNetworkStateFault_message = &sInvalidVPCNetworkStateFault_message
-
-var IsModifiable = &sIsModifiable
-var IsModifiable_TRUE = &sIsModifiable_TRUE
-var IsModifiable_FALSE = &sIsModifiable_FALSE
-var IsModifiable_CONDITIONAL = &sIsModifiable_CONDITIONAL
-
-var _KeyList = &s_KeyList
-var _KeyList_member = &s_KeyList_member
-
-var NetworkType = &sNetworkType
-var NetworkType_IPV4 = &sNetworkType_IPV4
-var NetworkType_IPV6 = &sNetworkType_IPV6
-var NetworkType_DUAL_STACK = &sNetworkType_DUAL_STACK
-
-var _NetworkTypeList = &s_NetworkTypeList
-var _NetworkTypeList_member = &s_NetworkTypeList_member
-
-var Node = &sNode
-var Node_NodeId = &sNode_NodeId
-var Node_Endpoint = &sNode_Endpoint
-var Node_NodeCreateTime = &sNode_NodeCreateTime
-var Node_AvailabilityZone = &sNode_AvailabilityZone
-var Node_NodeStatus = &sNode_NodeStatus
-var Node_ParameterGroupStatus = &sNode_ParameterGroupStatus
-
-var _NodeIdentifierList = &s_NodeIdentifierList
-var _NodeIdentifierList_member = &s_NodeIdentifierList_member
-
-var _NodeList = &s_NodeList
-var _NodeList_member = &s_NodeList_member
-
-var NodeNotFoundFault = &sNodeNotFoundFault
-var NodeNotFoundFault_message = &sNodeNotFoundFault_message
-
-var NodeQuotaForClusterExceededFault = &sNodeQuotaForClusterExceededFault
-var NodeQuotaForClusterExceededFault_message = &sNodeQuotaForClusterExceededFault_message
-
-var NodeQuotaForCustomerExceededFault = &sNodeQuotaForCustomerExceededFault
-var NodeQuotaForCustomerExceededFault_message = &sNodeQuotaForCustomerExceededFault_message
-
-var NodeTypeSpecificValue = &sNodeTypeSpecificValue
-var NodeTypeSpecificValue_NodeType = &sNodeTypeSpecificValue_NodeType
-var NodeTypeSpecificValue_Value = &sNodeTypeSpecificValue_Value
-
-var _NodeTypeSpecificValueList = &s_NodeTypeSpecificValueList
-var _NodeTypeSpecificValueList_member = &s_NodeTypeSpecificValueList_member
-
-var NotificationConfiguration = &sNotificationConfiguration
-var NotificationConfiguration_TopicArn = &sNotificationConfiguration_TopicArn
-var NotificationConfiguration_TopicStatus = &sNotificationConfiguration_TopicStatus
-
-var Parameter = &sParameter
-var Parameter_ParameterName = &sParameter_ParameterName
-var Parameter_ParameterType = &sParameter_ParameterType
-var Parameter_ParameterValue = &sParameter_ParameterValue
-var Parameter_NodeTypeSpecificValues = &sParameter_NodeTypeSpecificValues
-var Parameter_Description = &sParameter_Description
-var Parameter_Source = &sParameter_Source
-var Parameter_DataType = &sParameter_DataType
-var Parameter_AllowedValues = &sParameter_AllowedValues
-var Parameter_IsModifiable = &sParameter_IsModifiable
-var Parameter_ChangeType = &sParameter_ChangeType
-
-var ParameterGroup = &sParameterGroup
-var ParameterGroup_ParameterGroupName = &sParameterGroup_ParameterGroupName
-var ParameterGroup_Description = &sParameterGroup_Description
-
-var ParameterGroupAlreadyExistsFault = &sParameterGroupAlreadyExistsFault
-var ParameterGroupAlreadyExistsFault_message = &sParameterGroupAlreadyExistsFault_message
-
-var _ParameterGroupList = &s_ParameterGroupList
-var _ParameterGroupList_member = &s_ParameterGroupList_member
-
-var _ParameterGroupNameList = &s_ParameterGroupNameList
-var _ParameterGroupNameList_member = &s_ParameterGroupNameList_member
-
-var ParameterGroupNotFoundFault = &sParameterGroupNotFoundFault
-var ParameterGroupNotFoundFault_message = &sParameterGroupNotFoundFault_message
-
-var ParameterGroupQuotaExceededFault = &sParameterGroupQuotaExceededFault
-var ParameterGroupQuotaExceededFault_message = &sParameterGroupQuotaExceededFault_message
-
-var ParameterGroupStatus = &sParameterGroupStatus
-var ParameterGroupStatus_ParameterGroupName = &sParameterGroupStatus_ParameterGroupName
-var ParameterGroupStatus_ParameterApplyStatus = &sParameterGroupStatus_ParameterApplyStatus
-var ParameterGroupStatus_NodeIdsToReboot = &sParameterGroupStatus_NodeIdsToReboot
-
-var _ParameterList = &s_ParameterList
-var _ParameterList_member = &s_ParameterList_member
-
-var ParameterNameValue = &sParameterNameValue
-var ParameterNameValue_ParameterName = &sParameterNameValue_ParameterName
-var ParameterNameValue_ParameterValue = &sParameterNameValue_ParameterValue
-
-var _ParameterNameValueList = &s_ParameterNameValueList
-var _ParameterNameValueList_member = &s_ParameterNameValueList_member
-
-var ParameterType = &sParameterType
-var ParameterType_DEFAULT = &sParameterType_DEFAULT
-var ParameterType_NODE_TYPE_SPECIFIC = &sParameterType_NODE_TYPE_SPECIFIC
-
-var _SecurityGroupIdentifierList = &s_SecurityGroupIdentifierList
-var _SecurityGroupIdentifierList_member = &s_SecurityGroupIdentifierList_member
-
-var SecurityGroupMembership = &sSecurityGroupMembership
-var SecurityGroupMembership_SecurityGroupIdentifier = &sSecurityGroupMembership_SecurityGroupIdentifier
-var SecurityGroupMembership_Status = &sSecurityGroupMembership_Status
-
-var _SecurityGroupMembershipList = &s_SecurityGroupMembershipList
-var _SecurityGroupMembershipList_member = &s_SecurityGroupMembershipList_member
-
-var ServiceLinkedRoleNotFoundFault = &sServiceLinkedRoleNotFoundFault
-var ServiceLinkedRoleNotFoundFault_message = &sServiceLinkedRoleNotFoundFault_message
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-
-var SourceType = &sSourceType
-var SourceType_CLUSTER = &sSourceType_CLUSTER
-var SourceType_PARAMETER_GROUP = &sSourceType_PARAMETER_GROUP
-var SourceType_SUBNET_GROUP = &sSourceType_SUBNET_GROUP
-
-var SSEDescription = &sSSEDescription
-var SSEDescription_Status = &sSSEDescription_Status
-
-var _SSEEnabled = &s_SSEEnabled
-
-var SSESpecification = &sSSESpecification
-var SSESpecification_Enabled = &sSSESpecification_Enabled
-
-var SSEStatus = &sSSEStatus
-var SSEStatus_ENABLING = &sSSEStatus_ENABLING
-var SSEStatus_ENABLED = &sSSEStatus_ENABLED
-var SSEStatus_DISABLING = &sSSEStatus_DISABLING
-var SSEStatus_DISABLED = &sSSEStatus_DISABLED
-
-var _String = &s_String
-
-var Subnet = &sSubnet
-var Subnet_SubnetIdentifier = &sSubnet_SubnetIdentifier
-var Subnet_SubnetAvailabilityZone = &sSubnet_SubnetAvailabilityZone
-var Subnet_SupportedNetworkTypes = &sSubnet_SupportedNetworkTypes
-
-var SubnetGroup = &sSubnetGroup
-var SubnetGroup_SubnetGroupName = &sSubnetGroup_SubnetGroupName
-var SubnetGroup_Description = &sSubnetGroup_Description
-var SubnetGroup_VpcId = &sSubnetGroup_VpcId
-var SubnetGroup_Subnets = &sSubnetGroup_Subnets
-var SubnetGroup_SupportedNetworkTypes = &sSubnetGroup_SupportedNetworkTypes
-
-var SubnetGroupAlreadyExistsFault = &sSubnetGroupAlreadyExistsFault
-var SubnetGroupAlreadyExistsFault_message = &sSubnetGroupAlreadyExistsFault_message
-
-var SubnetGroupInUseFault = &sSubnetGroupInUseFault
-var SubnetGroupInUseFault_message = &sSubnetGroupInUseFault_message
-
-var _SubnetGroupList = &s_SubnetGroupList
-var _SubnetGroupList_member = &s_SubnetGroupList_member
-
-var _SubnetGroupNameList = &s_SubnetGroupNameList
-var _SubnetGroupNameList_member = &s_SubnetGroupNameList_member
-
-var SubnetGroupNotFoundFault = &sSubnetGroupNotFoundFault
-var SubnetGroupNotFoundFault_message = &sSubnetGroupNotFoundFault_message
-
-var SubnetGroupQuotaExceededFault = &sSubnetGroupQuotaExceededFault
-var SubnetGroupQuotaExceededFault_message = &sSubnetGroupQuotaExceededFault_message
-
-var _SubnetIdentifierList = &s_SubnetIdentifierList
-var _SubnetIdentifierList_member = &s_SubnetIdentifierList_member
-
-var SubnetInUse = &sSubnetInUse
-var SubnetInUse_message = &sSubnetInUse_message
-
-var _SubnetList = &s_SubnetList
-var _SubnetList_member = &s_SubnetList_member
-
-var SubnetNotAllowedFault = &sSubnetNotAllowedFault
-var SubnetNotAllowedFault_message = &sSubnetNotAllowedFault_message
-
-var SubnetQuotaExceededFault = &sSubnetQuotaExceededFault
-var SubnetQuotaExceededFault_message = &sSubnetQuotaExceededFault_message
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var TagNotFoundFault = &sTagNotFoundFault
-var TagNotFoundFault_message = &sTagNotFoundFault_message
-
-var TagQuotaPerResourceExceeded = &sTagQuotaPerResourceExceeded
-var TagQuotaPerResourceExceeded_message = &sTagQuotaPerResourceExceeded_message
-
-var _TStamp = &s_TStamp
-
-var CreateClusterRequest = &sCreateClusterRequest
-var CreateClusterRequest_ClusterName = &sCreateClusterRequest_ClusterName
-var CreateClusterRequest_NodeType = &sCreateClusterRequest_NodeType
-var CreateClusterRequest_Description = &sCreateClusterRequest_Description
-var CreateClusterRequest_ReplicationFactor = &sCreateClusterRequest_ReplicationFactor
-var CreateClusterRequest_AvailabilityZones = &sCreateClusterRequest_AvailabilityZones
-var CreateClusterRequest_SubnetGroupName = &sCreateClusterRequest_SubnetGroupName
-var CreateClusterRequest_SecurityGroupIds = &sCreateClusterRequest_SecurityGroupIds
-var CreateClusterRequest_PreferredMaintenanceWindow = &sCreateClusterRequest_PreferredMaintenanceWindow
-var CreateClusterRequest_NotificationTopicArn = &sCreateClusterRequest_NotificationTopicArn
-var CreateClusterRequest_IamRoleArn = &sCreateClusterRequest_IamRoleArn
-var CreateClusterRequest_ParameterGroupName = &sCreateClusterRequest_ParameterGroupName
-var CreateClusterRequest_Tags = &sCreateClusterRequest_Tags
-var CreateClusterRequest_SSESpecification = &sCreateClusterRequest_SSESpecification
-var CreateClusterRequest_ClusterEndpointEncryptionType = &sCreateClusterRequest_ClusterEndpointEncryptionType
-var CreateClusterRequest_NetworkType = &sCreateClusterRequest_NetworkType
-
-var CreateClusterResponse = &sCreateClusterResponse
-var CreateClusterResponse_Cluster = &sCreateClusterResponse_Cluster
-
-var CreateParameterGroupRequest = &sCreateParameterGroupRequest
-var CreateParameterGroupRequest_ParameterGroupName = &sCreateParameterGroupRequest_ParameterGroupName
-var CreateParameterGroupRequest_Description = &sCreateParameterGroupRequest_Description
-
-var CreateParameterGroupResponse = &sCreateParameterGroupResponse
-var CreateParameterGroupResponse_ParameterGroup = &sCreateParameterGroupResponse_ParameterGroup
-
-var CreateSubnetGroupRequest = &sCreateSubnetGroupRequest
-var CreateSubnetGroupRequest_SubnetGroupName = &sCreateSubnetGroupRequest_SubnetGroupName
-var CreateSubnetGroupRequest_Description = &sCreateSubnetGroupRequest_Description
-var CreateSubnetGroupRequest_SubnetIds = &sCreateSubnetGroupRequest_SubnetIds
-
-var CreateSubnetGroupResponse = &sCreateSubnetGroupResponse
-var CreateSubnetGroupResponse_SubnetGroup = &sCreateSubnetGroupResponse_SubnetGroup
-
-var DecreaseReplicationFactorRequest = &sDecreaseReplicationFactorRequest
-var DecreaseReplicationFactorRequest_ClusterName = &sDecreaseReplicationFactorRequest_ClusterName
-var DecreaseReplicationFactorRequest_NewReplicationFactor = &sDecreaseReplicationFactorRequest_NewReplicationFactor
-var DecreaseReplicationFactorRequest_AvailabilityZones = &sDecreaseReplicationFactorRequest_AvailabilityZones
-var DecreaseReplicationFactorRequest_NodeIdsToRemove = &sDecreaseReplicationFactorRequest_NodeIdsToRemove
-
-var DecreaseReplicationFactorResponse = &sDecreaseReplicationFactorResponse
-var DecreaseReplicationFactorResponse_Cluster = &sDecreaseReplicationFactorResponse_Cluster
-
-var DeleteClusterRequest = &sDeleteClusterRequest
-var DeleteClusterRequest_ClusterName = &sDeleteClusterRequest_ClusterName
-
-var DeleteClusterResponse = &sDeleteClusterResponse
-var DeleteClusterResponse_Cluster = &sDeleteClusterResponse_Cluster
-
-var DeleteParameterGroupRequest = &sDeleteParameterGroupRequest
-var DeleteParameterGroupRequest_ParameterGroupName = &sDeleteParameterGroupRequest_ParameterGroupName
-
-var DeleteParameterGroupResponse = &sDeleteParameterGroupResponse
-var DeleteParameterGroupResponse_DeletionMessage = &sDeleteParameterGroupResponse_DeletionMessage
-
-var DeleteSubnetGroupRequest = &sDeleteSubnetGroupRequest
-var DeleteSubnetGroupRequest_SubnetGroupName = &sDeleteSubnetGroupRequest_SubnetGroupName
-
-var DeleteSubnetGroupResponse = &sDeleteSubnetGroupResponse
-var DeleteSubnetGroupResponse_DeletionMessage = &sDeleteSubnetGroupResponse_DeletionMessage
-
-var DescribeClustersRequest = &sDescribeClustersRequest
-var DescribeClustersRequest_ClusterNames = &sDescribeClustersRequest_ClusterNames
-var DescribeClustersRequest_MaxResults = &sDescribeClustersRequest_MaxResults
-var DescribeClustersRequest_NextToken = &sDescribeClustersRequest_NextToken
-
-var DescribeClustersResponse = &sDescribeClustersResponse
-var DescribeClustersResponse_NextToken = &sDescribeClustersResponse_NextToken
-var DescribeClustersResponse_Clusters = &sDescribeClustersResponse_Clusters
-
-var DescribeDefaultParametersRequest = &sDescribeDefaultParametersRequest
-var DescribeDefaultParametersRequest_MaxResults = &sDescribeDefaultParametersRequest_MaxResults
-var DescribeDefaultParametersRequest_NextToken = &sDescribeDefaultParametersRequest_NextToken
-
-var DescribeDefaultParametersResponse = &sDescribeDefaultParametersResponse
-var DescribeDefaultParametersResponse_NextToken = &sDescribeDefaultParametersResponse_NextToken
-var DescribeDefaultParametersResponse_Parameters = &sDescribeDefaultParametersResponse_Parameters
-
-var DescribeEventsRequest = &sDescribeEventsRequest
-var DescribeEventsRequest_SourceName = &sDescribeEventsRequest_SourceName
-var DescribeEventsRequest_SourceType = &sDescribeEventsRequest_SourceType
-var DescribeEventsRequest_StartTime = &sDescribeEventsRequest_StartTime
-var DescribeEventsRequest_EndTime = &sDescribeEventsRequest_EndTime
-var DescribeEventsRequest_Duration = &sDescribeEventsRequest_Duration
-var DescribeEventsRequest_MaxResults = &sDescribeEventsRequest_MaxResults
-var DescribeEventsRequest_NextToken = &sDescribeEventsRequest_NextToken
-
-var DescribeEventsResponse = &sDescribeEventsResponse
-var DescribeEventsResponse_NextToken = &sDescribeEventsResponse_NextToken
-var DescribeEventsResponse_Events = &sDescribeEventsResponse_Events
-
-var DescribeParameterGroupsRequest = &sDescribeParameterGroupsRequest
-var DescribeParameterGroupsRequest_ParameterGroupNames = &sDescribeParameterGroupsRequest_ParameterGroupNames
-var DescribeParameterGroupsRequest_MaxResults = &sDescribeParameterGroupsRequest_MaxResults
-var DescribeParameterGroupsRequest_NextToken = &sDescribeParameterGroupsRequest_NextToken
-
-var DescribeParameterGroupsResponse = &sDescribeParameterGroupsResponse
-var DescribeParameterGroupsResponse_NextToken = &sDescribeParameterGroupsResponse_NextToken
-var DescribeParameterGroupsResponse_ParameterGroups = &sDescribeParameterGroupsResponse_ParameterGroups
-
-var DescribeParametersRequest = &sDescribeParametersRequest
-var DescribeParametersRequest_ParameterGroupName = &sDescribeParametersRequest_ParameterGroupName
-var DescribeParametersRequest_Source = &sDescribeParametersRequest_Source
-var DescribeParametersRequest_MaxResults = &sDescribeParametersRequest_MaxResults
-var DescribeParametersRequest_NextToken = &sDescribeParametersRequest_NextToken
-
-var DescribeParametersResponse = &sDescribeParametersResponse
-var DescribeParametersResponse_NextToken = &sDescribeParametersResponse_NextToken
-var DescribeParametersResponse_Parameters = &sDescribeParametersResponse_Parameters
-
-var DescribeSubnetGroupsRequest = &sDescribeSubnetGroupsRequest
-var DescribeSubnetGroupsRequest_SubnetGroupNames = &sDescribeSubnetGroupsRequest_SubnetGroupNames
-var DescribeSubnetGroupsRequest_MaxResults = &sDescribeSubnetGroupsRequest_MaxResults
-var DescribeSubnetGroupsRequest_NextToken = &sDescribeSubnetGroupsRequest_NextToken
-
-var DescribeSubnetGroupsResponse = &sDescribeSubnetGroupsResponse
-var DescribeSubnetGroupsResponse_NextToken = &sDescribeSubnetGroupsResponse_NextToken
-var DescribeSubnetGroupsResponse_SubnetGroups = &sDescribeSubnetGroupsResponse_SubnetGroups
-
-var IncreaseReplicationFactorRequest = &sIncreaseReplicationFactorRequest
-var IncreaseReplicationFactorRequest_ClusterName = &sIncreaseReplicationFactorRequest_ClusterName
-var IncreaseReplicationFactorRequest_NewReplicationFactor = &sIncreaseReplicationFactorRequest_NewReplicationFactor
-var IncreaseReplicationFactorRequest_AvailabilityZones = &sIncreaseReplicationFactorRequest_AvailabilityZones
-
-var IncreaseReplicationFactorResponse = &sIncreaseReplicationFactorResponse
-var IncreaseReplicationFactorResponse_Cluster = &sIncreaseReplicationFactorResponse_Cluster
-
-var ListTagsRequest = &sListTagsRequest
-var ListTagsRequest_ResourceName = &sListTagsRequest_ResourceName
-var ListTagsRequest_NextToken = &sListTagsRequest_NextToken
-
-var ListTagsResponse = &sListTagsResponse
-var ListTagsResponse_Tags = &sListTagsResponse_Tags
-var ListTagsResponse_NextToken = &sListTagsResponse_NextToken
-
-var RebootNodeRequest = &sRebootNodeRequest
-var RebootNodeRequest_ClusterName = &sRebootNodeRequest_ClusterName
-var RebootNodeRequest_NodeId = &sRebootNodeRequest_NodeId
-
-var RebootNodeResponse = &sRebootNodeResponse
-var RebootNodeResponse_Cluster = &sRebootNodeResponse_Cluster
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceName = &sTagResourceRequest_ResourceName
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-var TagResourceResponse_Tags = &sTagResourceResponse_Tags
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceName = &sUntagResourceRequest_ResourceName
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-var UntagResourceResponse_Tags = &sUntagResourceResponse_Tags
-
-var UpdateClusterRequest = &sUpdateClusterRequest
-var UpdateClusterRequest_ClusterName = &sUpdateClusterRequest_ClusterName
-var UpdateClusterRequest_Description = &sUpdateClusterRequest_Description
-var UpdateClusterRequest_PreferredMaintenanceWindow = &sUpdateClusterRequest_PreferredMaintenanceWindow
-var UpdateClusterRequest_NotificationTopicArn = &sUpdateClusterRequest_NotificationTopicArn
-var UpdateClusterRequest_NotificationTopicStatus = &sUpdateClusterRequest_NotificationTopicStatus
-var UpdateClusterRequest_ParameterGroupName = &sUpdateClusterRequest_ParameterGroupName
-var UpdateClusterRequest_SecurityGroupIds = &sUpdateClusterRequest_SecurityGroupIds
-
-var UpdateClusterResponse = &sUpdateClusterResponse
-var UpdateClusterResponse_Cluster = &sUpdateClusterResponse_Cluster
-
-var UpdateParameterGroupRequest = &sUpdateParameterGroupRequest
-var UpdateParameterGroupRequest_ParameterGroupName = &sUpdateParameterGroupRequest_ParameterGroupName
-var UpdateParameterGroupRequest_ParameterNameValues = &sUpdateParameterGroupRequest_ParameterNameValues
-
-var UpdateParameterGroupResponse = &sUpdateParameterGroupResponse
-var UpdateParameterGroupResponse_ParameterGroup = &sUpdateParameterGroupResponse_ParameterGroup
-
-var UpdateSubnetGroupRequest = &sUpdateSubnetGroupRequest
-var UpdateSubnetGroupRequest_SubnetGroupName = &sUpdateSubnetGroupRequest_SubnetGroupName
-var UpdateSubnetGroupRequest_Description = &sUpdateSubnetGroupRequest_Description
-var UpdateSubnetGroupRequest_SubnetIds = &sUpdateSubnetGroupRequest_SubnetIds
-
-var UpdateSubnetGroupResponse = &sUpdateSubnetGroupResponse
-var UpdateSubnetGroupResponse_SubnetGroup = &sUpdateSubnetGroupResponse_SubnetGroup
-
-var AmazonDAXV3 = &smithy.ServiceSchema{Schema: &s_AmazonDAXV3, Version: "2017-04-19"}
+var sy86I = s(&iy86I, nil, nil, kO, &ey86I)
+var sWAyb = s(&iWAyb, nil, nil, kO, &eWAyb)
+var sW2gR = s(&iW2gR, nil, nil, kO, &eW2gR)
+var sbr0n = s(&ibr0n, nil, nil, kO, &ebr0n)
+var si9AT = s(&ii9AT, nil, nil, kO, &ei9AT)
+var sqS6b = s(&iqS6b, nil, nil, kO, &eqS6b)
+var sMLkQ = s(&iMLkQ, nil, nil, kO, &eMLkQ)
+var s6Wg3 = s(&i6Wg3, nil, nil, kO, &e6Wg3)
+var syd7M = s(&iyd7M, nil, nil, kO, &eyd7M)
+var sWtj3 = s(&iWtj3, nil, nil, kO, &eWtj3)
+var sscwj = s(&iscwj, nil, nil, kO, &escwj)
+var svEzS = s(&ivEzS, nil, nil, kO, &evEzS)
+var sVhBx = s(&iVhBx, nil, nil, kO, &eVhBx)
+var sgNmG = s(&igNmG, nil, nil, kO, &egNmG)
+var sBNHD = s(&iBNHD, nil, nil, kO, &eBNHD)
+var skkOe = s(&ikkOe, nil, nil, kO, &ekkOe)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sBCUA = s(&iBCUA, nil, nil, kO, &eBCUA)
+var sRbn8 = s(&iRbn8, nil, nil, kO, &eRbn8)
+var sco52 = s(&ico52, nil, nil, kO, &eco52)
+var sbVr0 = s(&ibVr0, nil, &t1, kV, &ebVr0)
+var sfiTh = s(&ifiTh, &mfiTh, nil, kL, &efiTh)
+var sIK6h = f("member", &iLdlk, nil, nil, ks, &eIK6h)
+var s6Nht = s(&i6Nht, nil, nil, ks, &e6Nht)
+var sZe3p = s(&iZe3p, &mZe3p, nil, ke, &eZe3p)
+var sRGdI = f("IMMEDIATE", &pUnit, nil, nil, kT, &eRGdI)
+var sJnwG = f("REQUIRES_REBOOT", &pUnit, nil, nil, kT, &eJnwG)
+var sHpqn = s(&iHpqn, &mHpqn, nil, kT, &eHpqn)
+var sautD = f("ClusterName", &iLdlk, nil, nil, ks, &eautD)
+var sjjRB = f("Description", &iLdlk, nil, nil, ks, &ejjRB)
+var srOyO = f("ClusterArn", &iLdlk, nil, nil, ks, &erOyO)
+var s1dAk = f("TotalNodes", &iTNVW, nil, nil, ki, &e1dAk)
+var sKIEr = f("ActiveNodes", &iTNVW, nil, nil, ki, &eKIEr)
+var spj10 = f("NodeType", &iLdlk, nil, nil, ks, &epj10)
+var sXMEE = f("Status", &iLdlk, nil, nil, ks, &eXMEE)
+var s8dMn = f("ClusterDiscoveryEndpoint", &ii5Yq, &mi5Yq, nil, kT, &e8dMn)
+var szjOz = f("NodeIdsToRemove", &ijzRH, &mjzRH, nil, kL, &ezjOz)
+var sONLS = f("Nodes", &ivpk8, &mvpk8, nil, kL, &eONLS)
+var sr7Au = f("PreferredMaintenanceWindow", &iLdlk, nil, nil, ks, &er7Au)
+var sfsKY = f("NotificationConfiguration", &iRe31, &mRe31, nil, kT, &efsKY)
+var sdsHC = f("SubnetGroup", &iLdlk, nil, nil, ks, &edsHC)
+var shrE9 = f("SecurityGroups", &iTnSP, &mTnSP, nil, kL, &ehrE9)
+var spHKS = f("IamRoleArn", &iLdlk, nil, nil, ks, &epHKS)
+var sJzQD = f("ParameterGroup", &ikeOQ, &mkeOQ, nil, kT, &eJzQD)
+var syj1G = f("SSEDescription", &iiaef, &miaef, nil, kT, &eyj1G)
+var sMxWz = f("ClusterEndpointEncryptionType", &ibzN5, &mbzN5, nil, ke, &eMxWz)
+var suBEj = f("NetworkType", &iK960, &mK960, nil, ke, &euBEj)
+var slf6x = s(&ilf6x, &mlf6x, &t2, kT, &elf6x)
+var sxrMF = f("message", &i9iqi, nil, nil, ks, &exrMF)
+var sbzN5 = s(&ibzN5, &mbzN5, nil, ke, &ebzN5)
+var snTDg = f("NONE", &pUnit, nil, nil, kT, &enTDg)
+var sTebK = f("TLS", &pUnit, nil, nil, kT, &eTebK)
+var sjBpM = s(&ijBpM, &mjBpM, nil, kL, &ejBpM)
+var s2uNq = f("member", &iHpqn, &mHpqn, nil, kT, &e2uNq)
+var sxrRu = s(&ixrRu, &mxrRu, nil, kL, &exrRu)
+var swSu7 = f("member", &iLdlk, nil, nil, ks, &ewSu7)
+var s20CQ = s(&i20CQ, &m20CQ, &t3, kT, &e20CQ)
+var s0vhR = f("message", &i9iqi, nil, nil, ks, &e0vhR)
+var sGwPH = s(&iGwPH, &mGwPH, &t4, kT, &eGwPH)
+var s4Iae = f("message", &i9iqi, nil, nil, ks, &e4Iae)
+var si5Yq = s(&ii5Yq, &mi5Yq, nil, kT, &ei5Yq)
+var sHDiy = f("Address", &iLdlk, nil, nil, ks, &eHDiy)
+var sJUJ7 = f("Port", &iaffA, nil, nil, ki, &eJUJ7)
+var sW7j3 = f("URL", &iLdlk, nil, nil, ks, &eW7j3)
+var so44t = s(&io44t, &mo44t, nil, kT, &eo44t)
+var spoZf = f("SourceName", &iLdlk, nil, nil, ks, &epoZf)
+var slnjb = f("SourceType", &icspI, &mcspI, nil, ke, &elnjb)
+var sPuJv = f("Message", &iLdlk, nil, nil, ks, &ePuJv)
+var sxUd5 = f("Date", &isF5I, nil, nil, kt, &exUd5)
+var srinv = s(&irinv, &mrinv, nil, kL, &erinv)
+var sBhAA = f("member", &io44t, &mo44t, nil, kT, &eBhAA)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var stok5 = s(&itok5, &mtok5, &t5, kT, &etok5)
+var s1U8r = f("message", &i9iqi, nil, nil, ks, &e1U8r)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sTNVW = s(&iTNVW, nil, nil, ki, &eTNVW)
+var soYOA = s(&ioYOA, &moYOA, &t6, kT, &eoYOA)
+var sosWS = f("message", &i9iqi, nil, nil, ks, &eosWS)
+var suzm5 = s(&iuzm5, &muzm5, &t7, kT, &euzm5)
+var slb5s = f("message", &i9iqi, nil, nil, ks, &elb5s)
+var skXOq = s(&ikXOq, &mkXOq, &t8, kT, &ekXOq)
+var sELPa = f("message", &i6Nht, nil, nil, ks, &eELPa)
+var sWmIq = s(&iWmIq, &mWmIq, &t9, kT, &eWmIq)
+var sQfhH = f("message", &i9iqi, nil, nil, ks, &eQfhH)
+var sKsSt = s(&iKsSt, &mKsSt, &t10, kT, &eKsSt)
+var sbwJ7 = f("message", &i6Nht, nil, nil, ks, &ebwJ7)
+var sIWRM = s(&iIWRM, &mIWRM, &t11, kT, &eIWRM)
+var s8Tas = f("message", &i9iqi, nil, nil, ks, &e8Tas)
+var seRIY = s(&ieRIY, &meRIY, &t12, kT, &eeRIY)
+var sJT01 = f("message", &i9iqi, nil, nil, ks, &eJT01)
+var snwDE = s(&inwDE, &mnwDE, nil, ke, &enwDE)
+var sqirH = f("TRUE", &pUnit, nil, nil, kT, &eqirH)
+var stblm = f("FALSE", &pUnit, nil, nil, kT, &etblm)
+var s4yG9 = f("CONDITIONAL", &pUnit, nil, nil, kT, &e4yG9)
+var s7tu7 = s(&i7tu7, &m7tu7, nil, kL, &e7tu7)
+var sjgF5 = f("member", &iLdlk, nil, nil, ks, &ejgF5)
+var sK960 = s(&iK960, &mK960, nil, ke, &eK960)
+var sZAI1 = f("IPV4", &pUnit, nil, nil, kT, &eZAI1)
+var sw53F = f("IPV6", &pUnit, nil, nil, kT, &ew53F)
+var sqmZy = f("DUAL_STACK", &pUnit, nil, nil, kT, &eqmZy)
+var sUrRg = s(&iUrRg, &mUrRg, nil, kL, &eUrRg)
+var siRMZ = f("member", &iK960, &mK960, nil, ke, &eiRMZ)
+var sbhnx = s(&ibhnx, &mbhnx, nil, kT, &ebhnx)
+var sTDPA = f("NodeId", &iLdlk, nil, nil, ks, &eTDPA)
+var sr9Hg = f("Endpoint", &ii5Yq, &mi5Yq, nil, kT, &er9Hg)
+var sKM4x = f("NodeCreateTime", &isF5I, nil, nil, kt, &eKM4x)
+var sSbak = f("AvailabilityZone", &iLdlk, nil, nil, ks, &eSbak)
+var sWvhv = f("NodeStatus", &iLdlk, nil, nil, ks, &eWvhv)
+var sY64o = f("ParameterGroupStatus", &iLdlk, nil, nil, ks, &eY64o)
+var sjzRH = s(&ijzRH, &mjzRH, nil, kL, &ejzRH)
+var sU4rk = f("member", &iLdlk, nil, nil, ks, &eU4rk)
+var svpk8 = s(&ivpk8, &mvpk8, nil, kL, &evpk8)
+var saFtA = f("member", &ibhnx, &mbhnx, nil, kT, &eaFtA)
+var sylOr = s(&iylOr, &mylOr, &t13, kT, &eylOr)
+var sg79q = f("message", &i9iqi, nil, nil, ks, &eg79q)
+var shrmU = s(&ihrmU, &mhrmU, &t14, kT, &ehrmU)
+var s16Gi = f("message", &i9iqi, nil, nil, ks, &e16Gi)
+var sQXoX = s(&iQXoX, &mQXoX, &t15, kT, &eQXoX)
+var sni7y = f("message", &i9iqi, nil, nil, ks, &eni7y)
+var sJojw = s(&iJojw, &mJojw, nil, kT, &eJojw)
+var sKjLj = f("NodeType", &iLdlk, nil, nil, ks, &eKjLj)
+var sDHRp = f("Value", &iLdlk, nil, nil, ks, &eDHRp)
+var sCCfr = s(&iCCfr, &mCCfr, nil, kL, &eCCfr)
+var sC9cc = f("member", &iJojw, &mJojw, nil, kT, &eC9cc)
+var sRe31 = s(&iRe31, &mRe31, nil, kT, &eRe31)
+var sjMTZ = f("TopicArn", &iLdlk, nil, nil, ks, &ejMTZ)
+var sYca4 = f("TopicStatus", &iLdlk, nil, nil, ks, &eYca4)
+var sv6mh = s(&iv6mh, &mv6mh, nil, kT, &ev6mh)
+var sPEfg = f("ParameterName", &iLdlk, nil, nil, ks, &ePEfg)
+var so9fI = f("ParameterType", &iHSYt, &mHSYt, nil, ke, &eo9fI)
+var sWCBk = f("ParameterValue", &iLdlk, nil, nil, ks, &eWCBk)
+var sF1PE = f("NodeTypeSpecificValues", &iCCfr, &mCCfr, nil, kL, &eF1PE)
+var sDf3G = f("Description", &iLdlk, nil, nil, ks, &eDf3G)
+var sL5a5 = f("Source", &iLdlk, nil, nil, ks, &eL5a5)
+var sfp8A = f("DataType", &iLdlk, nil, nil, ks, &efp8A)
+var s4rsi = f("AllowedValues", &iLdlk, nil, nil, ks, &e4rsi)
+var s1jai = f("IsModifiable", &inwDE, &mnwDE, nil, ke, &e1jai)
+var sDPa8 = f("ChangeType", &iZe3p, &mZe3p, nil, ke, &eDPa8)
+var s5CHy = s(&i5CHy, &m5CHy, nil, kT, &e5CHy)
+var seNMw = f("ParameterGroupName", &iLdlk, nil, nil, ks, &eeNMw)
+var spjFh = f("Description", &iLdlk, nil, nil, ks, &epjFh)
+var shLXf = s(&ihLXf, &mhLXf, &t16, kT, &ehLXf)
+var svqkg = f("message", &i9iqi, nil, nil, ks, &evqkg)
+var sDSp9 = s(&iDSp9, &mDSp9, nil, kL, &eDSp9)
+var s4p6v = f("member", &i5CHy, &m5CHy, nil, kT, &e4p6v)
+var sEH8j = s(&iEH8j, &mEH8j, nil, kL, &eEH8j)
+var ssAgA = f("member", &iLdlk, nil, nil, ks, &esAgA)
+var skngX = s(&ikngX, &mkngX, &t17, kT, &ekngX)
+var s8mvG = f("message", &i9iqi, nil, nil, ks, &e8mvG)
+var sYlMX = s(&iYlMX, &mYlMX, &t18, kT, &eYlMX)
+var snHEm = f("message", &i9iqi, nil, nil, ks, &enHEm)
+var skeOQ = s(&ikeOQ, &mkeOQ, nil, kT, &ekeOQ)
+var sXU2O = f("ParameterGroupName", &iLdlk, nil, nil, ks, &eXU2O)
+var sfYz7 = f("ParameterApplyStatus", &iLdlk, nil, nil, ks, &efYz7)
+var sl9uk = f("NodeIdsToReboot", &ijzRH, &mjzRH, nil, kL, &el9uk)
+var svB2M = s(&ivB2M, &mvB2M, nil, kL, &evB2M)
+var sDGen = f("member", &iv6mh, &mv6mh, nil, kT, &eDGen)
+var sN9UK = s(&iN9UK, &mN9UK, nil, kT, &eN9UK)
+var sFk2M = f("ParameterName", &iLdlk, nil, nil, ks, &eFk2M)
+var sgPG9 = f("ParameterValue", &iLdlk, nil, nil, ks, &egPG9)
+var sPsvb = s(&iPsvb, &mPsvb, nil, kL, &ePsvb)
+var sf3Rm = f("member", &iN9UK, &mN9UK, nil, kT, &ef3Rm)
+var sHSYt = s(&iHSYt, &mHSYt, nil, ke, &eHSYt)
+var shD8a = f("DEFAULT", &pUnit, nil, nil, kT, &ehD8a)
+var s0KjQ = f("NODE_TYPE_SPECIFIC", &pUnit, nil, nil, kT, &e0KjQ)
+var steGU = s(&iteGU, &mteGU, nil, kL, &eteGU)
+var s2Oy6 = f("member", &iLdlk, nil, nil, ks, &e2Oy6)
+var shUng = s(&ihUng, &mhUng, nil, kT, &ehUng)
+var sZzK9 = f("SecurityGroupIdentifier", &iLdlk, nil, nil, ks, &eZzK9)
+var si2fx = f("Status", &iLdlk, nil, nil, ks, &ei2fx)
+var sTnSP = s(&iTnSP, &mTnSP, nil, kL, &eTnSP)
+var s5Tos = f("member", &ihUng, &mhUng, nil, kT, &e5Tos)
+var sVcVB = s(&iVcVB, &mVcVB, &t19, kT, &eVcVB)
+var sZpVZ = f("message", &i9iqi, nil, nil, ks, &eZpVZ)
+var s0a0b = s(&i0a0b, nil, &t20, kT, &e0a0b)
+var scspI = s(&icspI, &mcspI, nil, ke, &ecspI)
+var sUQ8C = f("CLUSTER", &pUnit, nil, nil, kT, &eUQ8C)
+var sB9yZ = f("PARAMETER_GROUP", &pUnit, nil, nil, kT, &eB9yZ)
+var sVUYR = f("SUBNET_GROUP", &pUnit, nil, nil, kT, &eVUYR)
+var siaef = s(&iiaef, &miaef, nil, kT, &eiaef)
+var snjq4 = f("Status", &i4dbg, &m4dbg, nil, ke, &enjq4)
+var sAhFJ = s(&iAhFJ, nil, nil, kz, &eAhFJ)
+var sPcQK = s(&iPcQK, &mPcQK, nil, kT, &ePcQK)
+var suOle = f("Enabled", &iAhFJ, nil, nil, kz, &euOle)
+var s4dbg = s(&i4dbg, &m4dbg, nil, ke, &e4dbg)
+var sngHU = f("ENABLING", &pUnit, nil, nil, kT, &engHU)
+var sN7K1 = f("ENABLED", &pUnit, nil, nil, kT, &eN7K1)
+var sMq6L = f("DISABLING", &pUnit, nil, nil, kT, &eMq6L)
+var smYTy = f("DISABLED", &pUnit, nil, nil, kT, &emYTy)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sqVrB = s(&iqVrB, &mqVrB, nil, kT, &eqVrB)
+var sp0bT = f("SubnetIdentifier", &iLdlk, nil, nil, ks, &ep0bT)
+var sm3wa = f("SubnetAvailabilityZone", &iLdlk, nil, nil, ks, &em3wa)
+var sGEsc = f("SupportedNetworkTypes", &iUrRg, &mUrRg, nil, kL, &eGEsc)
+var siO9x = s(&iiO9x, &miO9x, nil, kT, &eiO9x)
+var s6utV = f("SubnetGroupName", &iLdlk, nil, nil, ks, &e6utV)
+var sp8uk = f("Description", &iLdlk, nil, nil, ks, &ep8uk)
+var sas3I = f("VpcId", &iLdlk, nil, nil, ks, &eas3I)
+var sfXbh = f("Subnets", &ixUEK, &mxUEK, nil, kL, &efXbh)
+var sA2hn = f("SupportedNetworkTypes", &iUrRg, &mUrRg, nil, kL, &eA2hn)
+var sEshj = s(&iEshj, &mEshj, &t21, kT, &eEshj)
+var sJO0B = f("message", &i9iqi, nil, nil, ks, &eJO0B)
+var shWBr = s(&ihWBr, &mhWBr, &t22, kT, &ehWBr)
+var skIi8 = f("message", &i9iqi, nil, nil, ks, &ekIi8)
+var s7CeH = s(&i7CeH, &m7CeH, nil, kL, &e7CeH)
+var sx4Oy = f("member", &iiO9x, &miO9x, nil, kT, &ex4Oy)
+var s739E = s(&i739E, &m739E, nil, kL, &e739E)
+var sOfHC = f("member", &iLdlk, nil, nil, ks, &eOfHC)
+var shYrs = s(&ihYrs, &mhYrs, &t23, kT, &ehYrs)
+var sY9v3 = f("message", &i9iqi, nil, nil, ks, &eY9v3)
+var sDfZj = s(&iDfZj, &mDfZj, &t24, kT, &eDfZj)
+var sPaED = f("message", &i9iqi, nil, nil, ks, &ePaED)
+var s2MKg = s(&i2MKg, &m2MKg, nil, kL, &e2MKg)
+var sGkBH = f("member", &iLdlk, nil, nil, ks, &eGkBH)
+var sevKs = s(&ievKs, &mevKs, &t25, kT, &eevKs)
+var sWUAe = f("message", &i9iqi, nil, nil, ks, &eWUAe)
+var sxUEK = s(&ixUEK, &mxUEK, nil, kL, &exUEK)
+var sy9lW = f("member", &iqVrB, &mqVrB, nil, kT, &ey9lW)
+var sDZWV = s(&iDZWV, &mDZWV, &t26, kT, &eDZWV)
+var sI3EY = f("message", &i9iqi, nil, nil, ks, &eI3EY)
+var sH0CB = s(&iH0CB, &mH0CB, &t27, kT, &eH0CB)
+var s0h9t = f("message", &i9iqi, nil, nil, ks, &e0h9t)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &iLdlk, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iLdlk, nil, nil, ks, &eevSQ)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sHSdM = s(&iHSdM, &mHSdM, &t28, kT, &eHSdM)
+var skN6R = f("message", &i9iqi, nil, nil, ks, &ekN6R)
+var seY1k = s(&ieY1k, &meY1k, &t29, kT, &eeY1k)
+var sV1rY = f("message", &i9iqi, nil, nil, ks, &eV1rY)
+var ssF5I = s(&isF5I, nil, nil, kt, &esF5I)
+var sHT4F = s(&iHT4F, &mHT4F, nil, kT, &eHT4F)
+var sY3bF = f("ClusterName", &iLdlk, nil, nil, ks, &eY3bF)
+var sRK40 = f("NodeType", &iLdlk, nil, nil, ks, &eRK40)
+var segBW = f("Description", &iLdlk, nil, nil, ks, &eegBW)
+var sSome = f("ReplicationFactor", &iaffA, nil, nil, ki, &eSome)
+var sC6Z9 = f("AvailabilityZones", &ifiTh, &mfiTh, nil, kL, &eC6Z9)
+var sWICz = f("SubnetGroupName", &iLdlk, nil, nil, ks, &eWICz)
+var s1hGi = f("SecurityGroupIds", &iteGU, &mteGU, nil, kL, &e1hGi)
+var sejjH = f("PreferredMaintenanceWindow", &iLdlk, nil, nil, ks, &eejjH)
+var sJ95C = f("NotificationTopicArn", &iLdlk, nil, nil, ks, &eJ95C)
+var sUwI8 = f("IamRoleArn", &iLdlk, nil, nil, ks, &eUwI8)
+var s51vU = f("ParameterGroupName", &iLdlk, nil, nil, ks, &e51vU)
+var sLyKr = f("Tags", &ivT8A, &mvT8A, nil, kL, &eLyKr)
+var sC87D = f("SSESpecification", &iPcQK, &mPcQK, nil, kT, &eC87D)
+var s6y1G = f("ClusterEndpointEncryptionType", &ibzN5, &mbzN5, nil, ke, &e6y1G)
+var sswlK = f("NetworkType", &iK960, &mK960, nil, ke, &eswlK)
+var sMhX0 = s(&iMhX0, &mMhX0, nil, kT, &eMhX0)
+var su8Tx = f("Cluster", &iHpqn, &mHpqn, nil, kT, &eu8Tx)
+var sZkds = s(&iZkds, &mZkds, nil, kT, &eZkds)
+var sg6mn = f("ParameterGroupName", &iLdlk, nil, nil, ks, &eg6mn)
+var sSGhQ = f("Description", &iLdlk, nil, nil, ks, &eSGhQ)
+var sAelY = s(&iAelY, &mAelY, nil, kT, &eAelY)
+var s5jYF = f("ParameterGroup", &i5CHy, &m5CHy, nil, kT, &e5jYF)
+var sijVf = s(&iijVf, &mijVf, nil, kT, &eijVf)
+var sL8eo = f("SubnetGroupName", &iLdlk, nil, nil, ks, &eL8eo)
+var sf69B = f("Description", &iLdlk, nil, nil, ks, &ef69B)
+var sE86e = f("SubnetIds", &i2MKg, &m2MKg, nil, kL, &eE86e)
+var s2ZSU = s(&i2ZSU, &m2ZSU, nil, kT, &e2ZSU)
+var sskA6 = f("SubnetGroup", &iiO9x, &miO9x, nil, kT, &eskA6)
+var sh3Fr = s(&ih3Fr, &mh3Fr, nil, kT, &eh3Fr)
+var syHfD = f("ClusterName", &iLdlk, nil, nil, ks, &eyHfD)
+var slSGu = f("NewReplicationFactor", &iaffA, nil, nil, ki, &elSGu)
+var sNH76 = f("AvailabilityZones", &ifiTh, &mfiTh, nil, kL, &eNH76)
+var sNMfG = f("NodeIdsToRemove", &ijzRH, &mjzRH, nil, kL, &eNMfG)
+var sMnng = s(&iMnng, &mMnng, nil, kT, &eMnng)
+var sb86J = f("Cluster", &iHpqn, &mHpqn, nil, kT, &eb86J)
+var sDwKL = s(&iDwKL, &mDwKL, nil, kT, &eDwKL)
+var sTkYl = f("ClusterName", &iLdlk, nil, nil, ks, &eTkYl)
+var s7C1S = s(&i7C1S, &m7C1S, nil, kT, &e7C1S)
+var sosCg = f("Cluster", &iHpqn, &mHpqn, nil, kT, &eosCg)
+var sVMdK = s(&iVMdK, &mVMdK, nil, kT, &eVMdK)
+var slgQE = f("ParameterGroupName", &iLdlk, nil, nil, ks, &elgQE)
+var snFk1 = s(&inFk1, &mnFk1, nil, kT, &enFk1)
+var sOscJ = f("DeletionMessage", &iLdlk, nil, nil, ks, &eOscJ)
+var scC3W = s(&icC3W, &mcC3W, nil, kT, &ecC3W)
+var skSrX = f("SubnetGroupName", &iLdlk, nil, nil, ks, &ekSrX)
+var spqHG = s(&ipqHG, &mpqHG, nil, kT, &epqHG)
+var skrpy = f("DeletionMessage", &iLdlk, nil, nil, ks, &ekrpy)
+var sKC20 = s(&iKC20, &mKC20, nil, kT, &eKC20)
+var sGBv2 = f("ClusterNames", &ixrRu, &mxrRu, nil, kL, &eGBv2)
+var s3uWY = f("MaxResults", &iTNVW, nil, nil, ki, &e3uWY)
+var sogUT = f("NextToken", &iLdlk, nil, nil, ks, &eogUT)
+var sNHhX = s(&iNHhX, &mNHhX, nil, kT, &eNHhX)
+var ssAHU = f("NextToken", &iLdlk, nil, nil, ks, &esAHU)
+var s4wRI = f("Clusters", &ijBpM, &mjBpM, nil, kL, &e4wRI)
+var sJD7A = s(&iJD7A, &mJD7A, nil, kT, &eJD7A)
+var sNWo0 = f("MaxResults", &iTNVW, nil, nil, ki, &eNWo0)
+var sadUW = f("NextToken", &iLdlk, nil, nil, ks, &eadUW)
+var sDqB8 = s(&iDqB8, &mDqB8, nil, kT, &eDqB8)
+var ssnSN = f("NextToken", &iLdlk, nil, nil, ks, &esnSN)
+var sPAf9 = f("Parameters", &ivB2M, &mvB2M, nil, kL, &ePAf9)
+var seVeg = s(&ieVeg, &meVeg, nil, kT, &eeVeg)
+var sSyd8 = f("SourceName", &iLdlk, nil, nil, ks, &eSyd8)
+var sYiPn = f("SourceType", &icspI, &mcspI, nil, ke, &eYiPn)
+var sKSoR = f("StartTime", &isF5I, nil, nil, kt, &eKSoR)
+var sb4pu = f("EndTime", &isF5I, nil, nil, kt, &eb4pu)
+var sZIhy = f("Duration", &iTNVW, nil, nil, ki, &eZIhy)
+var sNBt0 = f("MaxResults", &iTNVW, nil, nil, ki, &eNBt0)
+var sqaoM = f("NextToken", &iLdlk, nil, nil, ks, &eqaoM)
+var sEFFy = s(&iEFFy, &mEFFy, nil, kT, &eEFFy)
+var sBSQu = f("NextToken", &iLdlk, nil, nil, ks, &eBSQu)
+var sBipO = f("Events", &irinv, &mrinv, nil, kL, &eBipO)
+var sElCk = s(&iElCk, &mElCk, nil, kT, &eElCk)
+var slDuL = f("ParameterGroupNames", &iEH8j, &mEH8j, nil, kL, &elDuL)
+var s1PU9 = f("MaxResults", &iTNVW, nil, nil, ki, &e1PU9)
+var s5mdv = f("NextToken", &iLdlk, nil, nil, ks, &e5mdv)
+var stFLO = s(&itFLO, &mtFLO, nil, kT, &etFLO)
+var s3cHV = f("NextToken", &iLdlk, nil, nil, ks, &e3cHV)
+var sJTrZ = f("ParameterGroups", &iDSp9, &mDSp9, nil, kL, &eJTrZ)
+var sCNVf = s(&iCNVf, &mCNVf, nil, kT, &eCNVf)
+var syFcT = f("ParameterGroupName", &iLdlk, nil, nil, ks, &eyFcT)
+var suhLW = f("Source", &iLdlk, nil, nil, ks, &euhLW)
+var sFv7t = f("MaxResults", &iTNVW, nil, nil, ki, &eFv7t)
+var skIax = f("NextToken", &iLdlk, nil, nil, ks, &ekIax)
+var snNYm = s(&inNYm, &mnNYm, nil, kT, &enNYm)
+var sV7g8 = f("NextToken", &iLdlk, nil, nil, ks, &eV7g8)
+var s2mBV = f("Parameters", &ivB2M, &mvB2M, nil, kL, &e2mBV)
+var sl6zP = s(&il6zP, &ml6zP, nil, kT, &el6zP)
+var s6E3x = f("SubnetGroupNames", &i739E, &m739E, nil, kL, &e6E3x)
+var sYdql = f("MaxResults", &iTNVW, nil, nil, ki, &eYdql)
+var sD83X = f("NextToken", &iLdlk, nil, nil, ks, &eD83X)
+var suIwW = s(&iuIwW, &muIwW, nil, kT, &euIwW)
+var seDXJ = f("NextToken", &iLdlk, nil, nil, ks, &eeDXJ)
+var s38I9 = f("SubnetGroups", &i7CeH, &m7CeH, nil, kL, &e38I9)
+var sTnVx = s(&iTnVx, &mTnVx, nil, kT, &eTnVx)
+var sZ5in = f("ClusterName", &iLdlk, nil, nil, ks, &eZ5in)
+var s6Idr = f("NewReplicationFactor", &iaffA, nil, nil, ki, &e6Idr)
+var syDDl = f("AvailabilityZones", &ifiTh, &mfiTh, nil, kL, &eyDDl)
+var sag4H = s(&iag4H, &mag4H, nil, kT, &eag4H)
+var sHNOy = f("Cluster", &iHpqn, &mHpqn, nil, kT, &eHNOy)
+var spODk = s(&ipODk, &mpODk, nil, kT, &epODk)
+var sgRKG = f("ResourceName", &iLdlk, nil, nil, ks, &egRKG)
+var sfXaP = f("NextToken", &iLdlk, nil, nil, ks, &efXaP)
+var sxbUj = s(&ixbUj, &mxbUj, nil, kT, &exbUj)
+var sAtX6 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eAtX6)
+var sRFbF = f("NextToken", &iLdlk, nil, nil, ks, &eRFbF)
+var sPx0z = s(&iPx0z, &mPx0z, nil, kT, &ePx0z)
+var slnFU = f("ClusterName", &iLdlk, nil, nil, ks, &elnFU)
+var ssiy8 = f("NodeId", &iLdlk, nil, nil, ks, &esiy8)
+var s5Qln = s(&i5Qln, &m5Qln, nil, kT, &e5Qln)
+var s9po6 = f("Cluster", &iHpqn, &mHpqn, nil, kT, &e9po6)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sj5ih = f("ResourceName", &iLdlk, nil, nil, ks, &ej5ih)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, &muaLD, nil, kT, &euaLD)
+var s3Sqy = f("Tags", &ivT8A, &mvT8A, nil, kL, &e3Sqy)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stpT0 = f("ResourceName", &iLdlk, nil, nil, ks, &etpT0)
+var sK3Vp = f("TagKeys", &i7tu7, &m7tu7, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, &mR4oi, nil, kT, &eR4oi)
+var sraln = f("Tags", &ivT8A, &mvT8A, nil, kL, &eraln)
+var spK94 = s(&ipK94, &mpK94, nil, kT, &epK94)
+var sRTHW = f("ClusterName", &iLdlk, nil, nil, ks, &eRTHW)
+var sFOtI = f("Description", &iLdlk, nil, nil, ks, &eFOtI)
+var sssZM = f("PreferredMaintenanceWindow", &iLdlk, nil, nil, ks, &essZM)
+var sS47y = f("NotificationTopicArn", &iLdlk, nil, nil, ks, &eS47y)
+var sYMpP = f("NotificationTopicStatus", &iLdlk, nil, nil, ks, &eYMpP)
+var s5Aqi = f("ParameterGroupName", &iLdlk, nil, nil, ks, &e5Aqi)
+var s9QPX = f("SecurityGroupIds", &iteGU, &mteGU, nil, kL, &e9QPX)
+var s9i2C = s(&i9i2C, &m9i2C, nil, kT, &e9i2C)
+var si2Uz = f("Cluster", &iHpqn, &mHpqn, nil, kT, &ei2Uz)
+var s6YjH = s(&i6YjH, &m6YjH, nil, kT, &e6YjH)
+var szbSW = f("ParameterGroupName", &iLdlk, nil, nil, ks, &ezbSW)
+var sn2Gb = f("ParameterNameValues", &iPsvb, &mPsvb, nil, kL, &en2Gb)
+var ssDWa = s(&isDWa, &msDWa, nil, kT, &esDWa)
+var sFK0Z = f("ParameterGroup", &i5CHy, &m5CHy, nil, kT, &eFK0Z)
+var shO3M = s(&ihO3M, &mhO3M, nil, kT, &ehO3M)
+var sbyf5 = f("SubnetGroupName", &iLdlk, nil, nil, ks, &ebyf5)
+var s1vHh = f("Description", &iLdlk, nil, nil, ks, &e1vHh)
+var ssi0C = f("SubnetIds", &i2MKg, &m2MKg, nil, kL, &esi0C)
+var s8h2E = s(&i8h2E, &m8h2E, nil, kT, &e8h2E)
+var sL0b3 = f("SubnetGroup", &iiO9x, &miO9x, nil, kT, &eL0b3)
+
+var CreateCluster = &sy86I
+
+var CreateParameterGroup = &sWAyb
+
+var CreateSubnetGroup = &sW2gR
+
+var DecreaseReplicationFactor = &sbr0n
+
+var DeleteCluster = &si9AT
+
+var DeleteParameterGroup = &sqS6b
+
+var DeleteSubnetGroup = &sMLkQ
+
+var DescribeClusters = &s6Wg3
+
+var DescribeDefaultParameters = &syd7M
+
+var DescribeEvents = &sWtj3
+
+var DescribeParameterGroups = &sscwj
+
+var DescribeParameters = &svEzS
+
+var DescribeSubnetGroups = &sVhBx
+
+var IncreaseReplicationFactor = &sgNmG
+
+var ListTags = &sBNHD
+
+var RebootNode = &skkOe
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateCluster = &sBCUA
+
+var UpdateParameterGroup = &sRbn8
+
+var UpdateSubnetGroup = &sco52
+
+var _AmazonDAXV3 = &sbVr0
+
+var _AvailabilityZoneList = &sfiTh
+var _AvailabilityZoneList_member = &sIK6h
+
+var _AwsQueryErrorMessage = &s6Nht
+
+var ChangeType = &sZe3p
+var ChangeType_IMMEDIATE = &sRGdI
+var ChangeType_REQUIRES_REBOOT = &sJnwG
+
+var Cluster = &sHpqn
+var Cluster_ClusterName = &sautD
+var Cluster_Description = &sjjRB
+var Cluster_ClusterArn = &srOyO
+var Cluster_TotalNodes = &s1dAk
+var Cluster_ActiveNodes = &sKIEr
+var Cluster_NodeType = &spj10
+var Cluster_Status = &sXMEE
+var Cluster_ClusterDiscoveryEndpoint = &s8dMn
+var Cluster_NodeIdsToRemove = &szjOz
+var Cluster_Nodes = &sONLS
+var Cluster_PreferredMaintenanceWindow = &sr7Au
+var Cluster_NotificationConfiguration = &sfsKY
+var Cluster_SubnetGroup = &sdsHC
+var Cluster_SecurityGroups = &shrE9
+var Cluster_IamRoleArn = &spHKS
+var Cluster_ParameterGroup = &sJzQD
+var Cluster_SSEDescription = &syj1G
+var Cluster_ClusterEndpointEncryptionType = &sMxWz
+var Cluster_NetworkType = &suBEj
+
+var ClusterAlreadyExistsFault = &slf6x
+var ClusterAlreadyExistsFault_message = &sxrMF
+
+var ClusterEndpointEncryptionType = &sbzN5
+var ClusterEndpointEncryptionType_NONE = &snTDg
+var ClusterEndpointEncryptionType_TLS = &sTebK
+
+var _ClusterList = &sjBpM
+var _ClusterList_member = &s2uNq
+
+var _ClusterNameList = &sxrRu
+var _ClusterNameList_member = &swSu7
+
+var ClusterNotFoundFault = &s20CQ
+var ClusterNotFoundFault_message = &s0vhR
+
+var ClusterQuotaForCustomerExceededFault = &sGwPH
+var ClusterQuotaForCustomerExceededFault_message = &s4Iae
+
+var Endpoint = &si5Yq
+var Endpoint_Address = &sHDiy
+var Endpoint_Port = &sJUJ7
+var Endpoint_URL = &sW7j3
+
+var Event = &so44t
+var Event_SourceName = &spoZf
+var Event_SourceType = &slnjb
+var Event_Message = &sPuJv
+var Event_Date = &sxUd5
+
+var _EventList = &srinv
+var _EventList_member = &sBhAA
+
+var _ExceptionMessage = &s9iqi
+
+var InsufficientClusterCapacityFault = &stok5
+var InsufficientClusterCapacityFault_message = &s1U8r
+
+var _Integer = &saffA
+
+var _IntegerOptional = &sTNVW
+
+var InvalidARNFault = &soYOA
+var InvalidARNFault_message = &sosWS
+
+var InvalidClusterStateFault = &suzm5
+var InvalidClusterStateFault_message = &slb5s
+
+var InvalidParameterCombinationException = &skXOq
+var InvalidParameterCombinationException_message = &sELPa
+
+var InvalidParameterGroupStateFault = &sWmIq
+var InvalidParameterGroupStateFault_message = &sQfhH
+
+var InvalidParameterValueException = &sKsSt
+var InvalidParameterValueException_message = &sbwJ7
+
+var InvalidSubnet = &sIWRM
+var InvalidSubnet_message = &s8Tas
+
+var InvalidVPCNetworkStateFault = &seRIY
+var InvalidVPCNetworkStateFault_message = &sJT01
+
+var IsModifiable = &snwDE
+var IsModifiable_TRUE = &sqirH
+var IsModifiable_FALSE = &stblm
+var IsModifiable_CONDITIONAL = &s4yG9
+
+var _KeyList = &s7tu7
+var _KeyList_member = &sjgF5
+
+var NetworkType = &sK960
+var NetworkType_IPV4 = &sZAI1
+var NetworkType_IPV6 = &sw53F
+var NetworkType_DUAL_STACK = &sqmZy
+
+var _NetworkTypeList = &sUrRg
+var _NetworkTypeList_member = &siRMZ
+
+var Node = &sbhnx
+var Node_NodeId = &sTDPA
+var Node_Endpoint = &sr9Hg
+var Node_NodeCreateTime = &sKM4x
+var Node_AvailabilityZone = &sSbak
+var Node_NodeStatus = &sWvhv
+var Node_ParameterGroupStatus = &sY64o
+
+var _NodeIdentifierList = &sjzRH
+var _NodeIdentifierList_member = &sU4rk
+
+var _NodeList = &svpk8
+var _NodeList_member = &saFtA
+
+var NodeNotFoundFault = &sylOr
+var NodeNotFoundFault_message = &sg79q
+
+var NodeQuotaForClusterExceededFault = &shrmU
+var NodeQuotaForClusterExceededFault_message = &s16Gi
+
+var NodeQuotaForCustomerExceededFault = &sQXoX
+var NodeQuotaForCustomerExceededFault_message = &sni7y
+
+var NodeTypeSpecificValue = &sJojw
+var NodeTypeSpecificValue_NodeType = &sKjLj
+var NodeTypeSpecificValue_Value = &sDHRp
+
+var _NodeTypeSpecificValueList = &sCCfr
+var _NodeTypeSpecificValueList_member = &sC9cc
+
+var NotificationConfiguration = &sRe31
+var NotificationConfiguration_TopicArn = &sjMTZ
+var NotificationConfiguration_TopicStatus = &sYca4
+
+var Parameter = &sv6mh
+var Parameter_ParameterName = &sPEfg
+var Parameter_ParameterType = &so9fI
+var Parameter_ParameterValue = &sWCBk
+var Parameter_NodeTypeSpecificValues = &sF1PE
+var Parameter_Description = &sDf3G
+var Parameter_Source = &sL5a5
+var Parameter_DataType = &sfp8A
+var Parameter_AllowedValues = &s4rsi
+var Parameter_IsModifiable = &s1jai
+var Parameter_ChangeType = &sDPa8
+
+var ParameterGroup = &s5CHy
+var ParameterGroup_ParameterGroupName = &seNMw
+var ParameterGroup_Description = &spjFh
+
+var ParameterGroupAlreadyExistsFault = &shLXf
+var ParameterGroupAlreadyExistsFault_message = &svqkg
+
+var _ParameterGroupList = &sDSp9
+var _ParameterGroupList_member = &s4p6v
+
+var _ParameterGroupNameList = &sEH8j
+var _ParameterGroupNameList_member = &ssAgA
+
+var ParameterGroupNotFoundFault = &skngX
+var ParameterGroupNotFoundFault_message = &s8mvG
+
+var ParameterGroupQuotaExceededFault = &sYlMX
+var ParameterGroupQuotaExceededFault_message = &snHEm
+
+var ParameterGroupStatus = &skeOQ
+var ParameterGroupStatus_ParameterGroupName = &sXU2O
+var ParameterGroupStatus_ParameterApplyStatus = &sfYz7
+var ParameterGroupStatus_NodeIdsToReboot = &sl9uk
+
+var _ParameterList = &svB2M
+var _ParameterList_member = &sDGen
+
+var ParameterNameValue = &sN9UK
+var ParameterNameValue_ParameterName = &sFk2M
+var ParameterNameValue_ParameterValue = &sgPG9
+
+var _ParameterNameValueList = &sPsvb
+var _ParameterNameValueList_member = &sf3Rm
+
+var ParameterType = &sHSYt
+var ParameterType_DEFAULT = &shD8a
+var ParameterType_NODE_TYPE_SPECIFIC = &s0KjQ
+
+var _SecurityGroupIdentifierList = &steGU
+var _SecurityGroupIdentifierList_member = &s2Oy6
+
+var SecurityGroupMembership = &shUng
+var SecurityGroupMembership_SecurityGroupIdentifier = &sZzK9
+var SecurityGroupMembership_Status = &si2fx
+
+var _SecurityGroupMembershipList = &sTnSP
+var _SecurityGroupMembershipList_member = &s5Tos
+
+var ServiceLinkedRoleNotFoundFault = &sVcVB
+var ServiceLinkedRoleNotFoundFault_message = &sZpVZ
+
+var ServiceQuotaExceededException = &s0a0b
+
+var SourceType = &scspI
+var SourceType_CLUSTER = &sUQ8C
+var SourceType_PARAMETER_GROUP = &sB9yZ
+var SourceType_SUBNET_GROUP = &sVUYR
+
+var SSEDescription = &siaef
+var SSEDescription_Status = &snjq4
+
+var _SSEEnabled = &sAhFJ
+
+var SSESpecification = &sPcQK
+var SSESpecification_Enabled = &suOle
+
+var SSEStatus = &s4dbg
+var SSEStatus_ENABLING = &sngHU
+var SSEStatus_ENABLED = &sN7K1
+var SSEStatus_DISABLING = &sMq6L
+var SSEStatus_DISABLED = &smYTy
+
+var _String = &sLdlk
+
+var Subnet = &sqVrB
+var Subnet_SubnetIdentifier = &sp0bT
+var Subnet_SubnetAvailabilityZone = &sm3wa
+var Subnet_SupportedNetworkTypes = &sGEsc
+
+var SubnetGroup = &siO9x
+var SubnetGroup_SubnetGroupName = &s6utV
+var SubnetGroup_Description = &sp8uk
+var SubnetGroup_VpcId = &sas3I
+var SubnetGroup_Subnets = &sfXbh
+var SubnetGroup_SupportedNetworkTypes = &sA2hn
+
+var SubnetGroupAlreadyExistsFault = &sEshj
+var SubnetGroupAlreadyExistsFault_message = &sJO0B
+
+var SubnetGroupInUseFault = &shWBr
+var SubnetGroupInUseFault_message = &skIi8
+
+var _SubnetGroupList = &s7CeH
+var _SubnetGroupList_member = &sx4Oy
+
+var _SubnetGroupNameList = &s739E
+var _SubnetGroupNameList_member = &sOfHC
+
+var SubnetGroupNotFoundFault = &shYrs
+var SubnetGroupNotFoundFault_message = &sY9v3
+
+var SubnetGroupQuotaExceededFault = &sDfZj
+var SubnetGroupQuotaExceededFault_message = &sPaED
+
+var _SubnetIdentifierList = &s2MKg
+var _SubnetIdentifierList_member = &sGkBH
+
+var SubnetInUse = &sevKs
+var SubnetInUse_message = &sWUAe
+
+var _SubnetList = &sxUEK
+var _SubnetList_member = &sy9lW
+
+var SubnetNotAllowedFault = &sDZWV
+var SubnetNotAllowedFault_message = &sI3EY
+
+var SubnetQuotaExceededFault = &sH0CB
+var SubnetQuotaExceededFault_message = &s0h9t
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TagNotFoundFault = &sHSdM
+var TagNotFoundFault_message = &skN6R
+
+var TagQuotaPerResourceExceeded = &seY1k
+var TagQuotaPerResourceExceeded_message = &sV1rY
+
+var _TStamp = &ssF5I
+
+var CreateClusterRequest = &sHT4F
+var CreateClusterRequest_ClusterName = &sY3bF
+var CreateClusterRequest_NodeType = &sRK40
+var CreateClusterRequest_Description = &segBW
+var CreateClusterRequest_ReplicationFactor = &sSome
+var CreateClusterRequest_AvailabilityZones = &sC6Z9
+var CreateClusterRequest_SubnetGroupName = &sWICz
+var CreateClusterRequest_SecurityGroupIds = &s1hGi
+var CreateClusterRequest_PreferredMaintenanceWindow = &sejjH
+var CreateClusterRequest_NotificationTopicArn = &sJ95C
+var CreateClusterRequest_IamRoleArn = &sUwI8
+var CreateClusterRequest_ParameterGroupName = &s51vU
+var CreateClusterRequest_Tags = &sLyKr
+var CreateClusterRequest_SSESpecification = &sC87D
+var CreateClusterRequest_ClusterEndpointEncryptionType = &s6y1G
+var CreateClusterRequest_NetworkType = &sswlK
+
+var CreateClusterResponse = &sMhX0
+var CreateClusterResponse_Cluster = &su8Tx
+
+var CreateParameterGroupRequest = &sZkds
+var CreateParameterGroupRequest_ParameterGroupName = &sg6mn
+var CreateParameterGroupRequest_Description = &sSGhQ
+
+var CreateParameterGroupResponse = &sAelY
+var CreateParameterGroupResponse_ParameterGroup = &s5jYF
+
+var CreateSubnetGroupRequest = &sijVf
+var CreateSubnetGroupRequest_SubnetGroupName = &sL8eo
+var CreateSubnetGroupRequest_Description = &sf69B
+var CreateSubnetGroupRequest_SubnetIds = &sE86e
+
+var CreateSubnetGroupResponse = &s2ZSU
+var CreateSubnetGroupResponse_SubnetGroup = &sskA6
+
+var DecreaseReplicationFactorRequest = &sh3Fr
+var DecreaseReplicationFactorRequest_ClusterName = &syHfD
+var DecreaseReplicationFactorRequest_NewReplicationFactor = &slSGu
+var DecreaseReplicationFactorRequest_AvailabilityZones = &sNH76
+var DecreaseReplicationFactorRequest_NodeIdsToRemove = &sNMfG
+
+var DecreaseReplicationFactorResponse = &sMnng
+var DecreaseReplicationFactorResponse_Cluster = &sb86J
+
+var DeleteClusterRequest = &sDwKL
+var DeleteClusterRequest_ClusterName = &sTkYl
+
+var DeleteClusterResponse = &s7C1S
+var DeleteClusterResponse_Cluster = &sosCg
+
+var DeleteParameterGroupRequest = &sVMdK
+var DeleteParameterGroupRequest_ParameterGroupName = &slgQE
+
+var DeleteParameterGroupResponse = &snFk1
+var DeleteParameterGroupResponse_DeletionMessage = &sOscJ
+
+var DeleteSubnetGroupRequest = &scC3W
+var DeleteSubnetGroupRequest_SubnetGroupName = &skSrX
+
+var DeleteSubnetGroupResponse = &spqHG
+var DeleteSubnetGroupResponse_DeletionMessage = &skrpy
+
+var DescribeClustersRequest = &sKC20
+var DescribeClustersRequest_ClusterNames = &sGBv2
+var DescribeClustersRequest_MaxResults = &s3uWY
+var DescribeClustersRequest_NextToken = &sogUT
+
+var DescribeClustersResponse = &sNHhX
+var DescribeClustersResponse_NextToken = &ssAHU
+var DescribeClustersResponse_Clusters = &s4wRI
+
+var DescribeDefaultParametersRequest = &sJD7A
+var DescribeDefaultParametersRequest_MaxResults = &sNWo0
+var DescribeDefaultParametersRequest_NextToken = &sadUW
+
+var DescribeDefaultParametersResponse = &sDqB8
+var DescribeDefaultParametersResponse_NextToken = &ssnSN
+var DescribeDefaultParametersResponse_Parameters = &sPAf9
+
+var DescribeEventsRequest = &seVeg
+var DescribeEventsRequest_SourceName = &sSyd8
+var DescribeEventsRequest_SourceType = &sYiPn
+var DescribeEventsRequest_StartTime = &sKSoR
+var DescribeEventsRequest_EndTime = &sb4pu
+var DescribeEventsRequest_Duration = &sZIhy
+var DescribeEventsRequest_MaxResults = &sNBt0
+var DescribeEventsRequest_NextToken = &sqaoM
+
+var DescribeEventsResponse = &sEFFy
+var DescribeEventsResponse_NextToken = &sBSQu
+var DescribeEventsResponse_Events = &sBipO
+
+var DescribeParameterGroupsRequest = &sElCk
+var DescribeParameterGroupsRequest_ParameterGroupNames = &slDuL
+var DescribeParameterGroupsRequest_MaxResults = &s1PU9
+var DescribeParameterGroupsRequest_NextToken = &s5mdv
+
+var DescribeParameterGroupsResponse = &stFLO
+var DescribeParameterGroupsResponse_NextToken = &s3cHV
+var DescribeParameterGroupsResponse_ParameterGroups = &sJTrZ
+
+var DescribeParametersRequest = &sCNVf
+var DescribeParametersRequest_ParameterGroupName = &syFcT
+var DescribeParametersRequest_Source = &suhLW
+var DescribeParametersRequest_MaxResults = &sFv7t
+var DescribeParametersRequest_NextToken = &skIax
+
+var DescribeParametersResponse = &snNYm
+var DescribeParametersResponse_NextToken = &sV7g8
+var DescribeParametersResponse_Parameters = &s2mBV
+
+var DescribeSubnetGroupsRequest = &sl6zP
+var DescribeSubnetGroupsRequest_SubnetGroupNames = &s6E3x
+var DescribeSubnetGroupsRequest_MaxResults = &sYdql
+var DescribeSubnetGroupsRequest_NextToken = &sD83X
+
+var DescribeSubnetGroupsResponse = &suIwW
+var DescribeSubnetGroupsResponse_NextToken = &seDXJ
+var DescribeSubnetGroupsResponse_SubnetGroups = &s38I9
+
+var IncreaseReplicationFactorRequest = &sTnVx
+var IncreaseReplicationFactorRequest_ClusterName = &sZ5in
+var IncreaseReplicationFactorRequest_NewReplicationFactor = &s6Idr
+var IncreaseReplicationFactorRequest_AvailabilityZones = &syDDl
+
+var IncreaseReplicationFactorResponse = &sag4H
+var IncreaseReplicationFactorResponse_Cluster = &sHNOy
+
+var ListTagsRequest = &spODk
+var ListTagsRequest_ResourceName = &sgRKG
+var ListTagsRequest_NextToken = &sfXaP
+
+var ListTagsResponse = &sxbUj
+var ListTagsResponse_Tags = &sAtX6
+var ListTagsResponse_NextToken = &sRFbF
+
+var RebootNodeRequest = &sPx0z
+var RebootNodeRequest_ClusterName = &slnFU
+var RebootNodeRequest_NodeId = &ssiy8
+
+var RebootNodeResponse = &s5Qln
+var RebootNodeResponse_Cluster = &s9po6
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceName = &sj5ih
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+var TagResourceResponse_Tags = &s3Sqy
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceName = &stpT0
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+var UntagResourceResponse_Tags = &sraln
+
+var UpdateClusterRequest = &spK94
+var UpdateClusterRequest_ClusterName = &sRTHW
+var UpdateClusterRequest_Description = &sFOtI
+var UpdateClusterRequest_PreferredMaintenanceWindow = &sssZM
+var UpdateClusterRequest_NotificationTopicArn = &sS47y
+var UpdateClusterRequest_NotificationTopicStatus = &sYMpP
+var UpdateClusterRequest_ParameterGroupName = &s5Aqi
+var UpdateClusterRequest_SecurityGroupIds = &s9QPX
+
+var UpdateClusterResponse = &s9i2C
+var UpdateClusterResponse_Cluster = &si2Uz
+
+var UpdateParameterGroupRequest = &s6YjH
+var UpdateParameterGroupRequest_ParameterGroupName = &szbSW
+var UpdateParameterGroupRequest_ParameterNameValues = &sn2Gb
+
+var UpdateParameterGroupResponse = &ssDWa
+var UpdateParameterGroupResponse_ParameterGroup = &sFK0Z
+
+var UpdateSubnetGroupRequest = &shO3M
+var UpdateSubnetGroupRequest_SubnetGroupName = &sbyf5
+var UpdateSubnetGroupRequest_Description = &s1vHh
+var UpdateSubnetGroupRequest_SubnetIds = &ssi0C
+
+var UpdateSubnetGroupResponse = &s8h2E
+var UpdateSubnetGroupResponse_SubnetGroup = &sL0b3
+
+var AmazonDAXV3 = &smithy.ServiceSchema{Schema: &sbVr0, Version: "2017-04-19"}

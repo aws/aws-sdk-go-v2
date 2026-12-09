@@ -7,1516 +7,1256 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchUpdateRecommendationResourceExclusion                                                          smithy.SchemaExtensions
-	eGetOrganizationRecommendation                                                                       smithy.SchemaExtensions
-	eGetRecommendation                                                                                   smithy.SchemaExtensions
-	eListChecks                                                                                          smithy.SchemaExtensions
-	eListOrganizationRecommendationAccounts                                                              smithy.SchemaExtensions
-	eListOrganizationRecommendationResources                                                             smithy.SchemaExtensions
-	eListOrganizationRecommendations                                                                     smithy.SchemaExtensions
-	eListRecommendationResources                                                                         smithy.SchemaExtensions
-	eListRecommendations                                                                                 smithy.SchemaExtensions
-	eListRecommendationsForResource                                                                      smithy.SchemaExtensions
-	eUpdateOrganizationRecommendationLifecycle                                                           smithy.SchemaExtensions
-	eUpdateRecommendationLifecycle                                                                       smithy.SchemaExtensions
-	e_TrustedAdvisor                                                                                     smithy.SchemaExtensions
-	eAccessDeniedException                                                                               smithy.SchemaExtensions
-	eAccessDeniedException_message                                                                       smithy.SchemaExtensions
-	e_AccountId                                                                                          smithy.SchemaExtensions
-	e_AccountRecommendationArn                                                                           smithy.SchemaExtensions
-	e_AccountRecommendationIdentifier                                                                    smithy.SchemaExtensions
-	eAccountRecommendationLifecycleSummary                                                               smithy.SchemaExtensions
-	eAccountRecommendationLifecycleSummary_accountId                                                     smithy.SchemaExtensions
-	eAccountRecommendationLifecycleSummary_accountRecommendationArn                                      smithy.SchemaExtensions
-	eAccountRecommendationLifecycleSummary_lifecycleStage                                                smithy.SchemaExtensions
-	eAccountRecommendationLifecycleSummary_updatedOnBehalfOf                                             smithy.SchemaExtensions
-	eAccountRecommendationLifecycleSummary_updatedOnBehalfOfJobTitle                                     smithy.SchemaExtensions
-	eAccountRecommendationLifecycleSummary_updateReason                                                  smithy.SchemaExtensions
-	eAccountRecommendationLifecycleSummary_updateReasonCode                                              smithy.SchemaExtensions
-	eAccountRecommendationLifecycleSummary_lastUpdatedAt                                                 smithy.SchemaExtensions
-	e_AccountRecommendationLifecycleSummaryList                                                          smithy.SchemaExtensions
-	e_AccountRecommendationLifecycleSummaryList_member                                                   smithy.SchemaExtensions
-	e_AwsResourceArn                                                                                     smithy.SchemaExtensions
-	e_CheckArn                                                                                           smithy.SchemaExtensions
-	e_CheckIdentifier                                                                                    smithy.SchemaExtensions
-	eCheckSummary                                                                                        smithy.SchemaExtensions
-	eCheckSummary_id                                                                                     smithy.SchemaExtensions
-	eCheckSummary_arn                                                                                    smithy.SchemaExtensions
-	eCheckSummary_name                                                                                   smithy.SchemaExtensions
-	eCheckSummary_description                                                                            smithy.SchemaExtensions
-	eCheckSummary_pillars                                                                                smithy.SchemaExtensions
-	eCheckSummary_awsServices                                                                            smithy.SchemaExtensions
-	eCheckSummary_source                                                                                 smithy.SchemaExtensions
-	eCheckSummary_metadata                                                                               smithy.SchemaExtensions
-	eCheckSummary_resourceArnQueryable                                                                   smithy.SchemaExtensions
-	eCheckSummary_awsResourceTypes                                                                       smithy.SchemaExtensions
-	eCheckSummary_checkGranularity                                                                       smithy.SchemaExtensions
-	eCheckSummary_recommendationId                                                                       smithy.SchemaExtensions
-	e_CheckSummaryList                                                                                   smithy.SchemaExtensions
-	e_CheckSummaryList_member                                                                            smithy.SchemaExtensions
-	eConflictException                                                                                   smithy.SchemaExtensions
-	eConflictException_message                                                                           smithy.SchemaExtensions
-	eExclusionStatus                                                                                     smithy.SchemaExtensions
-	eExclusionStatus_EXCLUDED                                                                            smithy.SchemaExtensions
-	eExclusionStatus_INCLUDED                                                                            smithy.SchemaExtensions
-	eInternalServerException                                                                             smithy.SchemaExtensions
-	eInternalServerException_message                                                                     smithy.SchemaExtensions
-	eOrganizationRecommendation                                                                          smithy.SchemaExtensions
-	eOrganizationRecommendation_id                                                                       smithy.SchemaExtensions
-	eOrganizationRecommendation_type                                                                     smithy.SchemaExtensions
-	eOrganizationRecommendation_checkArn                                                                 smithy.SchemaExtensions
-	eOrganizationRecommendation_status                                                                   smithy.SchemaExtensions
-	eOrganizationRecommendation_lifecycleStage                                                           smithy.SchemaExtensions
-	eOrganizationRecommendation_pillars                                                                  smithy.SchemaExtensions
-	eOrganizationRecommendation_source                                                                   smithy.SchemaExtensions
-	eOrganizationRecommendation_awsServices                                                              smithy.SchemaExtensions
-	eOrganizationRecommendation_name                                                                     smithy.SchemaExtensions
-	eOrganizationRecommendation_resourcesAggregates                                                      smithy.SchemaExtensions
-	eOrganizationRecommendation_pillarSpecificAggregates                                                 smithy.SchemaExtensions
-	eOrganizationRecommendation_createdAt                                                                smithy.SchemaExtensions
-	eOrganizationRecommendation_lastUpdatedAt                                                            smithy.SchemaExtensions
-	eOrganizationRecommendation_arn                                                                      smithy.SchemaExtensions
-	eOrganizationRecommendation_description                                                              smithy.SchemaExtensions
-	eOrganizationRecommendation_createdBy                                                                smithy.SchemaExtensions
-	eOrganizationRecommendation_updatedOnBehalfOf                                                        smithy.SchemaExtensions
-	eOrganizationRecommendation_updatedOnBehalfOfJobTitle                                                smithy.SchemaExtensions
-	eOrganizationRecommendation_updateReason                                                             smithy.SchemaExtensions
-	eOrganizationRecommendation_updateReasonCode                                                         smithy.SchemaExtensions
-	eOrganizationRecommendation_resolvedAt                                                               smithy.SchemaExtensions
-	e_OrganizationRecommendationArn                                                                      smithy.SchemaExtensions
-	e_OrganizationRecommendationIdentifier                                                               smithy.SchemaExtensions
-	eOrganizationRecommendationResourceSummary                                                           smithy.SchemaExtensions
-	eOrganizationRecommendationResourceSummary_id                                                        smithy.SchemaExtensions
-	eOrganizationRecommendationResourceSummary_arn                                                       smithy.SchemaExtensions
-	eOrganizationRecommendationResourceSummary_awsResourceId                                             smithy.SchemaExtensions
-	eOrganizationRecommendationResourceSummary_regionCode                                                smithy.SchemaExtensions
-	eOrganizationRecommendationResourceSummary_status                                                    smithy.SchemaExtensions
-	eOrganizationRecommendationResourceSummary_metadata                                                  smithy.SchemaExtensions
-	eOrganizationRecommendationResourceSummary_lastUpdatedAt                                             smithy.SchemaExtensions
-	eOrganizationRecommendationResourceSummary_exclusionStatus                                           smithy.SchemaExtensions
-	eOrganizationRecommendationResourceSummary_accountId                                                 smithy.SchemaExtensions
-	eOrganizationRecommendationResourceSummary_recommendationArn                                         smithy.SchemaExtensions
-	e_OrganizationRecommendationResourceSummaryList                                                      smithy.SchemaExtensions
-	e_OrganizationRecommendationResourceSummaryList_member                                               smithy.SchemaExtensions
-	eOrganizationRecommendationSummary                                                                   smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_id                                                                smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_type                                                              smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_checkArn                                                          smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_status                                                            smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_lifecycleStage                                                    smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_pillars                                                           smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_source                                                            smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_awsServices                                                       smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_name                                                              smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_resourcesAggregates                                               smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_pillarSpecificAggregates                                          smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_createdAt                                                         smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_lastUpdatedAt                                                     smithy.SchemaExtensions
-	eOrganizationRecommendationSummary_arn                                                               smithy.SchemaExtensions
-	e_OrganizationRecommendationSummaryList                                                              smithy.SchemaExtensions
-	e_OrganizationRecommendationSummaryList_member                                                       smithy.SchemaExtensions
-	eRecommendation                                                                                      smithy.SchemaExtensions
-	eRecommendation_id                                                                                   smithy.SchemaExtensions
-	eRecommendation_type                                                                                 smithy.SchemaExtensions
-	eRecommendation_checkArn                                                                             smithy.SchemaExtensions
-	eRecommendation_status                                                                               smithy.SchemaExtensions
-	eRecommendation_lifecycleStage                                                                       smithy.SchemaExtensions
-	eRecommendation_pillars                                                                              smithy.SchemaExtensions
-	eRecommendation_source                                                                               smithy.SchemaExtensions
-	eRecommendation_awsServices                                                                          smithy.SchemaExtensions
-	eRecommendation_name                                                                                 smithy.SchemaExtensions
-	eRecommendation_resourcesAggregates                                                                  smithy.SchemaExtensions
-	eRecommendation_pillarSpecificAggregates                                                             smithy.SchemaExtensions
-	eRecommendation_createdAt                                                                            smithy.SchemaExtensions
-	eRecommendation_lastUpdatedAt                                                                        smithy.SchemaExtensions
-	eRecommendation_arn                                                                                  smithy.SchemaExtensions
-	eRecommendation_statusReason                                                                         smithy.SchemaExtensions
-	eRecommendation_description                                                                          smithy.SchemaExtensions
-	eRecommendation_createdBy                                                                            smithy.SchemaExtensions
-	eRecommendation_updatedOnBehalfOf                                                                    smithy.SchemaExtensions
-	eRecommendation_updatedOnBehalfOfJobTitle                                                            smithy.SchemaExtensions
-	eRecommendation_updateReason                                                                         smithy.SchemaExtensions
-	eRecommendation_updateReasonCode                                                                     smithy.SchemaExtensions
-	eRecommendation_resolvedAt                                                                           smithy.SchemaExtensions
-	e_RecommendationAwsService                                                                           smithy.SchemaExtensions
-	e_RecommendationAwsServiceList                                                                       smithy.SchemaExtensions
-	e_RecommendationAwsServiceList_member                                                                smithy.SchemaExtensions
-	eRecommendationCostOptimizingAggregates                                                              smithy.SchemaExtensions
-	eRecommendationCostOptimizingAggregates_estimatedMonthlySavings                                      smithy.SchemaExtensions
-	eRecommendationCostOptimizingAggregates_estimatedPercentMonthlySavings                               smithy.SchemaExtensions
-	eRecommendationForResourceSummary                                                                    smithy.SchemaExtensions
-	eRecommendationForResourceSummary_checkArn                                                           smithy.SchemaExtensions
-	eRecommendationForResourceSummary_recommendationArn                                                  smithy.SchemaExtensions
-	eRecommendationForResourceSummary_awsResourceArn                                                     smithy.SchemaExtensions
-	eRecommendationForResourceSummary_status                                                             smithy.SchemaExtensions
-	eRecommendationForResourceSummary_lastUpdatedAt                                                      smithy.SchemaExtensions
-	eRecommendationForResourceSummary_exclusionStatus                                                    smithy.SchemaExtensions
-	eRecommendationForResourceSummary_metadata                                                           smithy.SchemaExtensions
-	eRecommendationForResourceSummary_pillars                                                            smithy.SchemaExtensions
-	e_RecommendationForResourceSummaryList                                                               smithy.SchemaExtensions
-	e_RecommendationForResourceSummaryList_member                                                        smithy.SchemaExtensions
-	eRecommendationLanguage                                                                              smithy.SchemaExtensions
-	eRecommendationLanguage_ENGLISH                                                                      smithy.SchemaExtensions
-	eRecommendationLanguage_JAPANESE                                                                     smithy.SchemaExtensions
-	eRecommendationLanguage_CHINESE                                                                      smithy.SchemaExtensions
-	eRecommendationLanguage_FRENCH                                                                       smithy.SchemaExtensions
-	eRecommendationLanguage_GERMAN                                                                       smithy.SchemaExtensions
-	eRecommendationLanguage_KOREAN                                                                       smithy.SchemaExtensions
-	eRecommendationLanguage_TRADITIONAL_CHINESE                                                          smithy.SchemaExtensions
-	eRecommendationLanguage_ITALIAN                                                                      smithy.SchemaExtensions
-	eRecommendationLanguage_SPANISH                                                                      smithy.SchemaExtensions
-	eRecommendationLanguage_BRAZILIAN_PORTUGUESE                                                         smithy.SchemaExtensions
-	eRecommendationLanguage_BAHASA_INDONESIA                                                             smithy.SchemaExtensions
-	eRecommendationLifecycleStage                                                                        smithy.SchemaExtensions
-	eRecommendationLifecycleStage_IN_PROGRESS                                                            smithy.SchemaExtensions
-	eRecommendationLifecycleStage_PENDING_RESPONSE                                                       smithy.SchemaExtensions
-	eRecommendationLifecycleStage_DISMISSED                                                              smithy.SchemaExtensions
-	eRecommendationLifecycleStage_RESOLVED                                                               smithy.SchemaExtensions
-	eRecommendationPillar                                                                                smithy.SchemaExtensions
-	eRecommendationPillar_COST_OPTIMIZING                                                                smithy.SchemaExtensions
-	eRecommendationPillar_PERFORMANCE                                                                    smithy.SchemaExtensions
-	eRecommendationPillar_SECURITY                                                                       smithy.SchemaExtensions
-	eRecommendationPillar_SERVICE_LIMITS                                                                 smithy.SchemaExtensions
-	eRecommendationPillar_FAULT_TOLERANCE                                                                smithy.SchemaExtensions
-	eRecommendationPillar_OPERATIONAL_EXCELLENCE                                                         smithy.SchemaExtensions
-	e_RecommendationPillarList                                                                           smithy.SchemaExtensions
-	e_RecommendationPillarList_member                                                                    smithy.SchemaExtensions
-	eRecommendationPillarSpecificAggregates                                                              smithy.SchemaExtensions
-	eRecommendationPillarSpecificAggregates_costOptimizing                                               smithy.SchemaExtensions
-	e_RecommendationRegionCode                                                                           smithy.SchemaExtensions
-	e_RecommendationResourceArn                                                                          smithy.SchemaExtensions
-	eRecommendationResourceExclusion                                                                     smithy.SchemaExtensions
-	eRecommendationResourceExclusion_arn                                                                 smithy.SchemaExtensions
-	eRecommendationResourceExclusion_isExcluded                                                          smithy.SchemaExtensions
-	e_RecommendationResourceExclusionList                                                                smithy.SchemaExtensions
-	e_RecommendationResourceExclusionList_member                                                         smithy.SchemaExtensions
-	eRecommendationResourcesAggregates                                                                   smithy.SchemaExtensions
-	eRecommendationResourcesAggregates_okCount                                                           smithy.SchemaExtensions
-	eRecommendationResourcesAggregates_warningCount                                                      smithy.SchemaExtensions
-	eRecommendationResourcesAggregates_errorCount                                                        smithy.SchemaExtensions
-	eRecommendationResourcesAggregates_excludedCount                                                     smithy.SchemaExtensions
-	eRecommendationResourceSummary                                                                       smithy.SchemaExtensions
-	eRecommendationResourceSummary_id                                                                    smithy.SchemaExtensions
-	eRecommendationResourceSummary_arn                                                                   smithy.SchemaExtensions
-	eRecommendationResourceSummary_awsResourceId                                                         smithy.SchemaExtensions
-	eRecommendationResourceSummary_regionCode                                                            smithy.SchemaExtensions
-	eRecommendationResourceSummary_status                                                                smithy.SchemaExtensions
-	eRecommendationResourceSummary_metadata                                                              smithy.SchemaExtensions
-	eRecommendationResourceSummary_lastUpdatedAt                                                         smithy.SchemaExtensions
-	eRecommendationResourceSummary_exclusionStatus                                                       smithy.SchemaExtensions
-	eRecommendationResourceSummary_recommendationArn                                                     smithy.SchemaExtensions
-	e_RecommendationResourceSummaryList                                                                  smithy.SchemaExtensions
-	e_RecommendationResourceSummaryList_member                                                           smithy.SchemaExtensions
-	eRecommendationSource                                                                                smithy.SchemaExtensions
-	eRecommendationSource_AWS_CONFIG                                                                     smithy.SchemaExtensions
-	eRecommendationSource_COMPUTE_OPTIMIZER                                                              smithy.SchemaExtensions
-	eRecommendationSource_COST_EXPLORER                                                                  smithy.SchemaExtensions
-	eRecommendationSource_LSE                                                                            smithy.SchemaExtensions
-	eRecommendationSource_MANUAL                                                                         smithy.SchemaExtensions
-	eRecommendationSource_PSE                                                                            smithy.SchemaExtensions
-	eRecommendationSource_RDS                                                                            smithy.SchemaExtensions
-	eRecommendationSource_RESILIENCE                                                                     smithy.SchemaExtensions
-	eRecommendationSource_RESILIENCE_HUB                                                                 smithy.SchemaExtensions
-	eRecommendationSource_SECURITY_HUB                                                                   smithy.SchemaExtensions
-	eRecommendationSource_STIR                                                                           smithy.SchemaExtensions
-	eRecommendationSource_TA_CHECK                                                                       smithy.SchemaExtensions
-	eRecommendationSource_WELL_ARCHITECTED                                                               smithy.SchemaExtensions
-	eRecommendationSource_COST_OPTIMIZATION_HUB                                                          smithy.SchemaExtensions
-	eRecommendationStatus                                                                                smithy.SchemaExtensions
-	eRecommendationStatus_OK                                                                             smithy.SchemaExtensions
-	eRecommendationStatus_WARNING                                                                        smithy.SchemaExtensions
-	eRecommendationStatus_ERROR                                                                          smithy.SchemaExtensions
-	eRecommendationSummary                                                                               smithy.SchemaExtensions
-	eRecommendationSummary_id                                                                            smithy.SchemaExtensions
-	eRecommendationSummary_type                                                                          smithy.SchemaExtensions
-	eRecommendationSummary_checkArn                                                                      smithy.SchemaExtensions
-	eRecommendationSummary_status                                                                        smithy.SchemaExtensions
-	eRecommendationSummary_lifecycleStage                                                                smithy.SchemaExtensions
-	eRecommendationSummary_pillars                                                                       smithy.SchemaExtensions
-	eRecommendationSummary_source                                                                        smithy.SchemaExtensions
-	eRecommendationSummary_awsServices                                                                   smithy.SchemaExtensions
-	eRecommendationSummary_name                                                                          smithy.SchemaExtensions
-	eRecommendationSummary_resourcesAggregates                                                           smithy.SchemaExtensions
-	eRecommendationSummary_pillarSpecificAggregates                                                      smithy.SchemaExtensions
-	eRecommendationSummary_createdAt                                                                     smithy.SchemaExtensions
-	eRecommendationSummary_lastUpdatedAt                                                                 smithy.SchemaExtensions
-	eRecommendationSummary_arn                                                                           smithy.SchemaExtensions
-	eRecommendationSummary_statusReason                                                                  smithy.SchemaExtensions
-	e_RecommendationSummaryList                                                                          smithy.SchemaExtensions
-	e_RecommendationSummaryList_member                                                                   smithy.SchemaExtensions
-	eRecommendationType                                                                                  smithy.SchemaExtensions
-	eRecommendationType_STANDARD                                                                         smithy.SchemaExtensions
-	eRecommendationType_PRIORITY                                                                         smithy.SchemaExtensions
-	e_RecommendationUpdateReason                                                                         smithy.SchemaExtensions
-	eResourceNotFoundException                                                                           smithy.SchemaExtensions
-	eResourceNotFoundException_message                                                                   smithy.SchemaExtensions
-	eResourceStatus                                                                                      smithy.SchemaExtensions
-	eResourceStatus_OK                                                                                   smithy.SchemaExtensions
-	eResourceStatus_WARNING                                                                              smithy.SchemaExtensions
-	eResourceStatus_ERROR                                                                                smithy.SchemaExtensions
-	eStatusReason                                                                                        smithy.SchemaExtensions
-	eStatusReason_NO_DATA_OK                                                                             smithy.SchemaExtensions
-	e_StringList                                                                                         smithy.SchemaExtensions
-	e_StringList_member                                                                                  smithy.SchemaExtensions
-	e_StringMap                                                                                          smithy.SchemaExtensions
-	e_StringMap_key                                                                                      smithy.SchemaExtensions
-	e_StringMap_value                                                                                    smithy.SchemaExtensions
-	eThrottlingException                                                                                 smithy.SchemaExtensions
-	eThrottlingException_message                                                                         smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStage                                                                  smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStage_PENDING_RESPONSE                                                 smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStage_IN_PROGRESS                                                      smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStage_DISMISSED                                                        smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStage_RESOLVED                                                         smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStageReasonCode                                                        smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStageReasonCode_NON_CRITICAL_ACCOUNT                                   smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStageReasonCode_TEMPORARY_ACCOUNT                                      smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStageReasonCode_VALID_BUSINESS_CASE                                    smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStageReasonCode_OTHER_METHODS_AVAILABLE                                smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStageReasonCode_LOW_PRIORITY                                           smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStageReasonCode_NOT_APPLICABLE                                         smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleStageReasonCode_OTHER                                                  smithy.SchemaExtensions
-	eUpdateRecommendationResourceExclusionError                                                          smithy.SchemaExtensions
-	eUpdateRecommendationResourceExclusionError_arn                                                      smithy.SchemaExtensions
-	eUpdateRecommendationResourceExclusionError_errorCode                                                smithy.SchemaExtensions
-	eUpdateRecommendationResourceExclusionError_errorMessage                                             smithy.SchemaExtensions
-	e_UpdateRecommendationResourceExclusionErrorList                                                     smithy.SchemaExtensions
-	e_UpdateRecommendationResourceExclusionErrorList_member                                              smithy.SchemaExtensions
-	eValidationException                                                                                 smithy.SchemaExtensions
-	eValidationException_message                                                                         smithy.SchemaExtensions
-	eBatchUpdateRecommendationResourceExclusionRequest                                                   smithy.SchemaExtensions
-	eBatchUpdateRecommendationResourceExclusionRequest_recommendationResourceExclusions                  smithy.SchemaExtensions
-	eBatchUpdateRecommendationResourceExclusionResponse                                                  smithy.SchemaExtensions
-	eBatchUpdateRecommendationResourceExclusionResponse_batchUpdateRecommendationResourceExclusionErrors smithy.SchemaExtensions
-	eGetOrganizationRecommendationRequest                                                                smithy.SchemaExtensions
-	eGetOrganizationRecommendationRequest_organizationRecommendationIdentifier                           smithy.SchemaExtensions
-	eGetOrganizationRecommendationResponse                                                               smithy.SchemaExtensions
-	eGetOrganizationRecommendationResponse_organizationRecommendation                                    smithy.SchemaExtensions
-	eGetRecommendationRequest                                                                            smithy.SchemaExtensions
-	eGetRecommendationRequest_recommendationIdentifier                                                   smithy.SchemaExtensions
-	eGetRecommendationRequest_language                                                                   smithy.SchemaExtensions
-	eGetRecommendationResponse                                                                           smithy.SchemaExtensions
-	eGetRecommendationResponse_recommendation                                                            smithy.SchemaExtensions
-	eListChecksRequest                                                                                   smithy.SchemaExtensions
-	eListChecksRequest_nextToken                                                                         smithy.SchemaExtensions
-	eListChecksRequest_maxResults                                                                        smithy.SchemaExtensions
-	eListChecksRequest_pillar                                                                            smithy.SchemaExtensions
-	eListChecksRequest_awsService                                                                        smithy.SchemaExtensions
-	eListChecksRequest_source                                                                            smithy.SchemaExtensions
-	eListChecksRequest_language                                                                          smithy.SchemaExtensions
-	eListChecksResponse                                                                                  smithy.SchemaExtensions
-	eListChecksResponse_nextToken                                                                        smithy.SchemaExtensions
-	eListChecksResponse_checkSummaries                                                                   smithy.SchemaExtensions
-	eListOrganizationRecommendationAccountsRequest                                                       smithy.SchemaExtensions
-	eListOrganizationRecommendationAccountsRequest_nextToken                                             smithy.SchemaExtensions
-	eListOrganizationRecommendationAccountsRequest_maxResults                                            smithy.SchemaExtensions
-	eListOrganizationRecommendationAccountsRequest_organizationRecommendationIdentifier                  smithy.SchemaExtensions
-	eListOrganizationRecommendationAccountsRequest_affectedAccountId                                     smithy.SchemaExtensions
-	eListOrganizationRecommendationAccountsResponse                                                      smithy.SchemaExtensions
-	eListOrganizationRecommendationAccountsResponse_nextToken                                            smithy.SchemaExtensions
-	eListOrganizationRecommendationAccountsResponse_accountRecommendationLifecycleSummaries              smithy.SchemaExtensions
-	eListOrganizationRecommendationResourcesRequest                                                      smithy.SchemaExtensions
-	eListOrganizationRecommendationResourcesRequest_nextToken                                            smithy.SchemaExtensions
-	eListOrganizationRecommendationResourcesRequest_maxResults                                           smithy.SchemaExtensions
-	eListOrganizationRecommendationResourcesRequest_status                                               smithy.SchemaExtensions
-	eListOrganizationRecommendationResourcesRequest_exclusionStatus                                      smithy.SchemaExtensions
-	eListOrganizationRecommendationResourcesRequest_regionCode                                           smithy.SchemaExtensions
-	eListOrganizationRecommendationResourcesRequest_organizationRecommendationIdentifier                 smithy.SchemaExtensions
-	eListOrganizationRecommendationResourcesRequest_affectedAccountId                                    smithy.SchemaExtensions
-	eListOrganizationRecommendationResourcesResponse                                                     smithy.SchemaExtensions
-	eListOrganizationRecommendationResourcesResponse_nextToken                                           smithy.SchemaExtensions
-	eListOrganizationRecommendationResourcesResponse_organizationRecommendationResourceSummaries         smithy.SchemaExtensions
-	eListOrganizationRecommendationsRequest                                                              smithy.SchemaExtensions
-	eListOrganizationRecommendationsRequest_nextToken                                                    smithy.SchemaExtensions
-	eListOrganizationRecommendationsRequest_maxResults                                                   smithy.SchemaExtensions
-	eListOrganizationRecommendationsRequest_type                                                         smithy.SchemaExtensions
-	eListOrganizationRecommendationsRequest_status                                                       smithy.SchemaExtensions
-	eListOrganizationRecommendationsRequest_pillar                                                       smithy.SchemaExtensions
-	eListOrganizationRecommendationsRequest_awsService                                                   smithy.SchemaExtensions
-	eListOrganizationRecommendationsRequest_source                                                       smithy.SchemaExtensions
-	eListOrganizationRecommendationsRequest_checkIdentifier                                              smithy.SchemaExtensions
-	eListOrganizationRecommendationsRequest_afterLastUpdatedAt                                           smithy.SchemaExtensions
-	eListOrganizationRecommendationsRequest_beforeLastUpdatedAt                                          smithy.SchemaExtensions
-	eListOrganizationRecommendationsResponse                                                             smithy.SchemaExtensions
-	eListOrganizationRecommendationsResponse_nextToken                                                   smithy.SchemaExtensions
-	eListOrganizationRecommendationsResponse_organizationRecommendationSummaries                         smithy.SchemaExtensions
-	eListRecommendationResourcesRequest                                                                  smithy.SchemaExtensions
-	eListRecommendationResourcesRequest_nextToken                                                        smithy.SchemaExtensions
-	eListRecommendationResourcesRequest_maxResults                                                       smithy.SchemaExtensions
-	eListRecommendationResourcesRequest_status                                                           smithy.SchemaExtensions
-	eListRecommendationResourcesRequest_exclusionStatus                                                  smithy.SchemaExtensions
-	eListRecommendationResourcesRequest_regionCode                                                       smithy.SchemaExtensions
-	eListRecommendationResourcesRequest_recommendationIdentifier                                         smithy.SchemaExtensions
-	eListRecommendationResourcesRequest_language                                                         smithy.SchemaExtensions
-	eListRecommendationResourcesResponse                                                                 smithy.SchemaExtensions
-	eListRecommendationResourcesResponse_nextToken                                                       smithy.SchemaExtensions
-	eListRecommendationResourcesResponse_recommendationResourceSummaries                                 smithy.SchemaExtensions
-	eListRecommendationsForResourceRequest                                                               smithy.SchemaExtensions
-	eListRecommendationsForResourceRequest_nextToken                                                     smithy.SchemaExtensions
-	eListRecommendationsForResourceRequest_maxResults                                                    smithy.SchemaExtensions
-	eListRecommendationsForResourceRequest_awsResourceArn                                                smithy.SchemaExtensions
-	eListRecommendationsForResourceRequest_pillar                                                        smithy.SchemaExtensions
-	eListRecommendationsForResourceRequest_status                                                        smithy.SchemaExtensions
-	eListRecommendationsForResourceRequest_checkArn                                                      smithy.SchemaExtensions
-	eListRecommendationsForResourceRequest_language                                                      smithy.SchemaExtensions
-	eListRecommendationsForResourceResponse                                                              smithy.SchemaExtensions
-	eListRecommendationsForResourceResponse_nextToken                                                    smithy.SchemaExtensions
-	eListRecommendationsForResourceResponse_recommendationForResourceSummaries                           smithy.SchemaExtensions
-	eListRecommendationsRequest                                                                          smithy.SchemaExtensions
-	eListRecommendationsRequest_nextToken                                                                smithy.SchemaExtensions
-	eListRecommendationsRequest_maxResults                                                               smithy.SchemaExtensions
-	eListRecommendationsRequest_type                                                                     smithy.SchemaExtensions
-	eListRecommendationsRequest_status                                                                   smithy.SchemaExtensions
-	eListRecommendationsRequest_pillar                                                                   smithy.SchemaExtensions
-	eListRecommendationsRequest_awsService                                                               smithy.SchemaExtensions
-	eListRecommendationsRequest_source                                                                   smithy.SchemaExtensions
-	eListRecommendationsRequest_checkIdentifier                                                          smithy.SchemaExtensions
-	eListRecommendationsRequest_afterLastUpdatedAt                                                       smithy.SchemaExtensions
-	eListRecommendationsRequest_beforeLastUpdatedAt                                                      smithy.SchemaExtensions
-	eListRecommendationsRequest_language                                                                 smithy.SchemaExtensions
-	eListRecommendationsResponse                                                                         smithy.SchemaExtensions
-	eListRecommendationsResponse_nextToken                                                               smithy.SchemaExtensions
-	eListRecommendationsResponse_recommendationSummaries                                                 smithy.SchemaExtensions
-	eUpdateOrganizationRecommendationLifecycleRequest                                                    smithy.SchemaExtensions
-	eUpdateOrganizationRecommendationLifecycleRequest_lifecycleStage                                     smithy.SchemaExtensions
-	eUpdateOrganizationRecommendationLifecycleRequest_updateReason                                       smithy.SchemaExtensions
-	eUpdateOrganizationRecommendationLifecycleRequest_updateReasonCode                                   smithy.SchemaExtensions
-	eUpdateOrganizationRecommendationLifecycleRequest_organizationRecommendationIdentifier               smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleRequest                                                                smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleRequest_lifecycleStage                                                 smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleRequest_updateReason                                                   smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleRequest_updateReasonCode                                               smithy.SchemaExtensions
-	eUpdateRecommendationLifecycleRequest_recommendationIdentifier                                       smithy.SchemaExtensions
+const ns = "com.amazonaws.trustedadvisor"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBatchUpdateRecommendationResourceExclusion         = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "BatchUpdateRecommendationResourceExclusion"}
-	iGetOrganizationRecommendation                      = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "GetOrganizationRecommendation"}
-	iGetRecommendation                                  = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "GetRecommendation"}
-	iListChecks                                         = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListChecks"}
-	iListOrganizationRecommendationAccounts             = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListOrganizationRecommendationAccounts"}
-	iListOrganizationRecommendationResources            = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListOrganizationRecommendationResources"}
-	iListOrganizationRecommendations                    = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListOrganizationRecommendations"}
-	iListRecommendationResources                        = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListRecommendationResources"}
-	iListRecommendations                                = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListRecommendations"}
-	iListRecommendationsForResource                     = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListRecommendationsForResource"}
-	iUpdateOrganizationRecommendationLifecycle          = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "UpdateOrganizationRecommendationLifecycle"}
-	iUpdateRecommendationLifecycle                      = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "UpdateRecommendationLifecycle"}
-	i_TrustedAdvisor                                    = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "TrustedAdvisor"}
-	iAccessDeniedException                              = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "AccessDeniedException"}
-	i_AccountId                                         = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "AccountId"}
-	i_AccountRecommendationArn                          = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "AccountRecommendationArn"}
-	i_AccountRecommendationIdentifier                   = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "AccountRecommendationIdentifier"}
-	iAccountRecommendationLifecycleSummary              = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "AccountRecommendationLifecycleSummary"}
-	i_AccountRecommendationLifecycleSummaryList         = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "AccountRecommendationLifecycleSummaryList"}
-	i_AwsResourceArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "AwsResourceArn"}
-	i_CheckArn                                          = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "CheckArn"}
-	i_CheckIdentifier                                   = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "CheckIdentifier"}
-	iCheckSummary                                       = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "CheckSummary"}
-	i_CheckSummaryList                                  = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "CheckSummaryList"}
-	iConflictException                                  = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ConflictException"}
-	iExclusionStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ExclusionStatus"}
-	iInternalServerException                            = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "InternalServerException"}
-	iOrganizationRecommendation                         = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "OrganizationRecommendation"}
-	i_OrganizationRecommendationArn                     = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "OrganizationRecommendationArn"}
-	i_OrganizationRecommendationIdentifier              = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "OrganizationRecommendationIdentifier"}
-	iOrganizationRecommendationResourceSummary          = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "OrganizationRecommendationResourceSummary"}
-	i_OrganizationRecommendationResourceSummaryList     = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "OrganizationRecommendationResourceSummaryList"}
-	iOrganizationRecommendationSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "OrganizationRecommendationSummary"}
-	i_OrganizationRecommendationSummaryList             = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "OrganizationRecommendationSummaryList"}
-	iRecommendation                                     = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "Recommendation"}
-	i_RecommendationAwsService                          = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationAwsService"}
-	i_RecommendationAwsServiceList                      = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationAwsServiceList"}
-	iRecommendationCostOptimizingAggregates             = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationCostOptimizingAggregates"}
-	iRecommendationForResourceSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationForResourceSummary"}
-	i_RecommendationForResourceSummaryList              = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationForResourceSummaryList"}
-	iRecommendationLanguage                             = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationLanguage"}
-	iRecommendationLifecycleStage                       = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationLifecycleStage"}
-	iRecommendationPillar                               = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationPillar"}
-	i_RecommendationPillarList                          = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationPillarList"}
-	iRecommendationPillarSpecificAggregates             = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationPillarSpecificAggregates"}
-	i_RecommendationRegionCode                          = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationRegionCode"}
-	i_RecommendationResourceArn                         = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationResourceArn"}
-	iRecommendationResourceExclusion                    = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationResourceExclusion"}
-	i_RecommendationResourceExclusionList               = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationResourceExclusionList"}
-	iRecommendationResourcesAggregates                  = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationResourcesAggregates"}
-	iRecommendationResourceSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationResourceSummary"}
-	i_RecommendationResourceSummaryList                 = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationResourceSummaryList"}
-	iRecommendationSource                               = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationSource"}
-	iRecommendationStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationStatus"}
-	iRecommendationSummary                              = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationSummary"}
-	i_RecommendationSummaryList                         = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationSummaryList"}
-	iRecommendationType                                 = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationType"}
-	i_RecommendationUpdateReason                        = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "RecommendationUpdateReason"}
-	iResourceNotFoundException                          = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ResourceNotFoundException"}
-	iResourceStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ResourceStatus"}
-	iStatusReason                                       = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "StatusReason"}
-	i_StringList                                        = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "StringList"}
-	i_StringMap                                         = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "StringMap"}
-	iThrottlingException                                = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ThrottlingException"}
-	iUpdateRecommendationLifecycleStage                 = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "UpdateRecommendationLifecycleStage"}
-	iUpdateRecommendationLifecycleStageReasonCode       = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "UpdateRecommendationLifecycleStageReasonCode"}
-	iUpdateRecommendationResourceExclusionError         = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "UpdateRecommendationResourceExclusionError"}
-	i_UpdateRecommendationResourceExclusionErrorList    = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "UpdateRecommendationResourceExclusionErrorList"}
-	iValidationException                                = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ValidationException"}
-	iBatchUpdateRecommendationResourceExclusionRequest  = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "BatchUpdateRecommendationResourceExclusionRequest"}
-	iBatchUpdateRecommendationResourceExclusionResponse = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "BatchUpdateRecommendationResourceExclusionResponse"}
-	iGetOrganizationRecommendationRequest               = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "GetOrganizationRecommendationRequest"}
-	iGetOrganizationRecommendationResponse              = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "GetOrganizationRecommendationResponse"}
-	iGetRecommendationRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "GetRecommendationRequest"}
-	iGetRecommendationResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "GetRecommendationResponse"}
-	iListChecksRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListChecksRequest"}
-	iListChecksResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListChecksResponse"}
-	iListOrganizationRecommendationAccountsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListOrganizationRecommendationAccountsRequest"}
-	iListOrganizationRecommendationAccountsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListOrganizationRecommendationAccountsResponse"}
-	iListOrganizationRecommendationResourcesRequest     = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListOrganizationRecommendationResourcesRequest"}
-	iListOrganizationRecommendationResourcesResponse    = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListOrganizationRecommendationResourcesResponse"}
-	iListOrganizationRecommendationsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListOrganizationRecommendationsRequest"}
-	iListOrganizationRecommendationsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListOrganizationRecommendationsResponse"}
-	iListRecommendationResourcesRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListRecommendationResourcesRequest"}
-	iListRecommendationResourcesResponse                = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListRecommendationResourcesResponse"}
-	iListRecommendationsForResourceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListRecommendationsForResourceRequest"}
-	iListRecommendationsForResourceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListRecommendationsForResourceResponse"}
-	iListRecommendationsRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListRecommendationsRequest"}
-	iListRecommendationsResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "ListRecommendationsResponse"}
-	iUpdateOrganizationRecommendationLifecycleRequest   = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "UpdateOrganizationRecommendationLifecycleRequest"}
-	iUpdateRecommendationLifecycleRequest               = smithy.ShapeName{Namespace: "com.amazonaws.trustedadvisor", Name: "UpdateRecommendationLifecycleRequest"}
-	pString                                             = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBoolean                                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pUnit                                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pDouble                                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pLong                                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pInteger                                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eo7NT,
+	ePSM0,
+	ejDdW,
+	exI5K,
+	eDYZV,
+	e7Wsx,
+	eOiRH,
+	eyVlE,
+	eMRc5,
+	em92x,
+	egB7f,
+	e48UD,
+	e8mon,
+	erhKV, eeVOu,
+	eB6R6,
+	e7SaO,
+	ezmCx,
+	e0jER, eZFjC, emhIR, eVPup, ej5gl, ewT1A, exygt, ebH01, e4oGc,
+	eURVR, eokJe,
+	eNqWO,
+	eXLtn,
+	eaupU,
+	ef3E4, emJxU, ebCMp, e48pc, eZ8CH, erZDC, eRwzg, eErkr, eVig1, er7R1, eNizF, eOLJF, emYcU,
+	eqafa, emxzC,
+	erXRE, eXdI4,
+	etiZ1, er7yU, eyPHK,
+	ew1MU, eFXmQ,
+	eMX5Y, eeyL3, ehOJM, eNWGk, eovss, eWJt5, ewsQT, ehe5d, e8Ozg, ey6hf, esU2U, ebYsO, eII4c, eZQIm, er14u, eTBcp, eB2Re, ePNrS, e5nro, eusKk, eVu5O, eFUpI,
+	eF6mN,
+	elkKq,
+	eCObL, eT28k, epW33, ep9ZM, eJ2JL, ekS1T, e746H, egwhP, eZhoE, e6MCo, ejfTH,
+	eBBi4, ehVSd,
+	eFmZB, eQNn7, ezlia, eSsrm, eegFg, eX4PH, e4ScU, eu27L, e6ef3, ekZn0, erNLU, eJ2Nl, eYMIK, e5tHg, ewBuD,
+	evVb9, ezC7f,
+	eQRQl, efcL4, epD34, erboN, ewjX1, e3xfB, e4c9C, edw7T, eDHYQ, eFaxW, eFzOo, eSIBU, e35Wp, ecgzw, eyjk4, excQT, eJ4MB, eR9qL, eJH3G, eQwHk, eos6R, efai5, er8Qa,
+	el7uh,
+	elgyJ, eLjFP,
+	epUVa, eu1Eg, eDcdj,
+	eUF5w, euGgA, ejnaN, ejEwY, eXC41, enToW, e806I, eSjkX, eT4HT,
+	eH073, eyCIc,
+	en5cr, eesEa, ew23F, etMwZ, eLdkz, eaLxn, eGP7t, evmTS, eW0ha, exqNO, e1g2C, eGlHZ,
+	e28ql, eeaDN, e9mC7, eq6wX, eEvB4,
+	e1076, e0StS, e1ip8, eUtJV, e2unY, eacjl, eDT2L,
+	eOx0l, efqFV,
+	eTVb5, e2DfM,
+	eHh9F,
+	eYfQo,
+	emeM3, e8aeY, ebmPq,
+	eKt3C, eVbPY,
+	edlAT, elVUd, enjp5, eR4TG, ewAa5,
+	eklLM, eJ3Vi, ePXKo, eclUA, eBZ4Z, eSQun, egiDt, eRYjt, eQvsp, e4F3L,
+	eN8Mw, eyesf,
+	ezXJR, eRpcB, emdnU, eKAYT, eyciX, eu70X, eLAAb, ehVJ0, ernQJ, eKTzM, e6vWF, eTumG, ee2zX, eEtwi, ei3hN,
+	eAfzS, eENTL, eB3Aw, eamXR,
+	es4Cq, eRjRr, e0feX, eCcTB, ePd2Z, e7IUu, eB91Y, eFvJF, ezz4t, eAgEA, eix5t, eCajN, eTVIe, e2Zno, eGW1T, e1QKt,
+	eCMkD, exdpQ,
+	egAdY, e7OJ7, eCHG2,
+	eCFIl,
+	evunP, ezfzD,
+	eG4rh, efrGn, eMpL5, ez1ul,
+	e6WvQ, eRAM4,
+	e8AwC, eC1Gl,
+	e5fqj, eitSt, eSF18,
+	eOkKV, eJb8b,
+	eUjeL, eqwtr, evZb6, ednpp, e8Q7Q,
+	eEDWh, evDFv, eaKzx, eU3Bj, eA2df, eG8EM, eK2Vm, ewHk0,
+	ei2xM, ehhe8, e3Yot, elnfb,
+	e0pCv, ewF46,
+	eOfYK, eCVAt,
+	exIhl, ecsrA,
+	efiPn, ew9o5,
+	e1KhB, eyoTB,
+	eu6Pt, e0oFJ,
+	e50nL, ekY1v, eJh1n,
+	eutPF, e9XX9,
+	eTd7z, eQlAi, e0t1w, eUxP7, ePe4k, eVCQ9, e48Wj,
+	eXI4B, eaWva, eBqyh,
+	eyWIq, euFtB, ekDf7, eRMmh, elOWs,
+	emIx5, esJ7X, eg7PE,
+	ellEB, e1nNu, e0NVT, eJMz6, eVZx6, eC9yR, elaXi, e0AN4,
+	eWHBP, ezVpb, eV4QB,
+	ePvpz, e7qJN, e30d1, eFtsE, eAzOf, e24vb, eCDAD, ehPdq, eyYJm, e7ANl, e7Ny5,
+	eZPSD, e3vZq, eCEnS,
+	e1P70, ecLho, eHAV5, eUE5j, eVaJi, eiL7G, eAdbo, ewsG7,
+	ekDGR, eS3mo, estl2,
+	e2MDm, eyiwE, ext2Y, eMuH1, esTpr, e8JMP, ew6VS, eboMZ,
+	eAJ1i, epC4c, eZZ9V,
+	eH7b7, eIBTI, etwPT, e0zyB, eybMq, eu7Ho, e2qg2, eUOyw, eEHQj, efJWd, e7d0K, eNKjF,
+	end0R, emoFg, ejFkC,
+	epKE2, eiNfR, eQ814, eMMtX, eFCvi,
+	erYfT, e6uuk, exJre, esDCn, eyzcz smithy.SchemaExtensions
+
+var io7NT = n("BatchUpdateRecommendationResourceExclusion")
+var iPSM0 = n("GetOrganizationRecommendation")
+var ijDdW = n("GetRecommendation")
+var ixI5K = n("ListChecks")
+var iDYZV = n("ListOrganizationRecommendationAccounts")
+var i7Wsx = n("ListOrganizationRecommendationResources")
+var iOiRH = n("ListOrganizationRecommendations")
+var iyVlE = n("ListRecommendationResources")
+var iMRc5 = n("ListRecommendations")
+var im92x = n("ListRecommendationsForResource")
+var igB7f = n("UpdateOrganizationRecommendationLifecycle")
+var i48UD = n("UpdateRecommendationLifecycle")
+var i8mon = n("TrustedAdvisor")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var i7SaO = n("AccountRecommendationArn")
+var izmCx = n("AccountRecommendationIdentifier")
+var i0jER = n("AccountRecommendationLifecycleSummary")
+var iURVR = n("AccountRecommendationLifecycleSummaryList")
+var iNqWO = n("AwsResourceArn")
+var iXLtn = n("CheckArn")
+var iaupU = n("CheckIdentifier")
+var if3E4 = n("CheckSummary")
+var iqafa = n("CheckSummaryList")
+var irXRE = n("ConflictException")
+var itiZ1 = n("ExclusionStatus")
+var iw1MU = n("InternalServerException")
+var iMX5Y = n("OrganizationRecommendation")
+var iF6mN = n("OrganizationRecommendationArn")
+var ilkKq = n("OrganizationRecommendationIdentifier")
+var iCObL = n("OrganizationRecommendationResourceSummary")
+var iBBi4 = n("OrganizationRecommendationResourceSummaryList")
+var iFmZB = n("OrganizationRecommendationSummary")
+var ivVb9 = n("OrganizationRecommendationSummaryList")
+var iQRQl = n("Recommendation")
+var il7uh = n("RecommendationAwsService")
+var ilgyJ = n("RecommendationAwsServiceList")
+var ipUVa = n("RecommendationCostOptimizingAggregates")
+var iUF5w = n("RecommendationForResourceSummary")
+var iH073 = n("RecommendationForResourceSummaryList")
+var in5cr = n("RecommendationLanguage")
+var i28ql = n("RecommendationLifecycleStage")
+var i1076 = n("RecommendationPillar")
+var iOx0l = n("RecommendationPillarList")
+var iTVb5 = n("RecommendationPillarSpecificAggregates")
+var iHh9F = n("RecommendationRegionCode")
+var iYfQo = n("RecommendationResourceArn")
+var imeM3 = n("RecommendationResourceExclusion")
+var iKt3C = n("RecommendationResourceExclusionList")
+var idlAT = n("RecommendationResourcesAggregates")
+var iklLM = n("RecommendationResourceSummary")
+var iN8Mw = n("RecommendationResourceSummaryList")
+var izXJR = n("RecommendationSource")
+var iAfzS = n("RecommendationStatus")
+var is4Cq = n("RecommendationSummary")
+var iCMkD = n("RecommendationSummaryList")
+var igAdY = n("RecommendationType")
+var iCFIl = n("RecommendationUpdateReason")
+var ivunP = n("ResourceNotFoundException")
+var iG4rh = n("ResourceStatus")
+var i6WvQ = n("StatusReason")
+var i8AwC = n("StringList")
+var i5fqj = n("StringMap")
+var iOkKV = n("ThrottlingException")
+var iUjeL = n("UpdateRecommendationLifecycleStage")
+var iEDWh = n("UpdateRecommendationLifecycleStageReasonCode")
+var ii2xM = n("UpdateRecommendationResourceExclusionError")
+var i0pCv = n("UpdateRecommendationResourceExclusionErrorList")
+var iOfYK = n("ValidationException")
+var ixIhl = n("BatchUpdateRecommendationResourceExclusionRequest")
+var ifiPn = n("BatchUpdateRecommendationResourceExclusionResponse")
+var i1KhB = n("GetOrganizationRecommendationRequest")
+var iu6Pt = n("GetOrganizationRecommendationResponse")
+var i50nL = n("GetRecommendationRequest")
+var iutPF = n("GetRecommendationResponse")
+var iTd7z = n("ListChecksRequest")
+var iXI4B = n("ListChecksResponse")
+var iyWIq = n("ListOrganizationRecommendationAccountsRequest")
+var imIx5 = n("ListOrganizationRecommendationAccountsResponse")
+var illEB = n("ListOrganizationRecommendationResourcesRequest")
+var iWHBP = n("ListOrganizationRecommendationResourcesResponse")
+var iPvpz = n("ListOrganizationRecommendationsRequest")
+var iZPSD = n("ListOrganizationRecommendationsResponse")
+var i1P70 = n("ListRecommendationResourcesRequest")
+var ikDGR = n("ListRecommendationResourcesResponse")
+var i2MDm = n("ListRecommendationsForResourceRequest")
+var iAJ1i = n("ListRecommendationsForResourceResponse")
+var iH7b7 = n("ListRecommendationsRequest")
+var ind0R = n("ListRecommendationsResponse")
+var ipKE2 = n("UpdateOrganizationRecommendationLifecycleRequest")
+var irYfT = n("UpdateRecommendationLifecycleRequest")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pBoolean = p("Boolean")
+var pUnit = p("Unit")
+var pDouble = p("Double")
+var pLong = p("Long")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/v1/batch-update-recommendation-resource-exclusion",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/organization-recommendations/{organizationRecommendationIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/recommendations/{recommendationIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/checks",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/organization-recommendations/{organizationRecommendationIdentifier}/accounts",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/organization-recommendations/{organizationRecommendationIdentifier}/resources",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/organization-recommendations",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/recommendations/{recommendationIdentifier}/resources",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/recommendations",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/recommendations-for-resource/{awsResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/v1/organization-recommendations/{organizationRecommendationIdentifier}/lifecycle",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/v1/recommendations/{recommendationIdentifier}/lifecycle",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "language"}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pillar"}}, DirectMask: 0x10}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "awsService"}}, DirectMask: 0x10}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "source"}}, DirectMask: 0x10}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "affectedAccountId"}}, DirectMask: 0x10}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "exclusionStatus"}}, DirectMask: 0x10}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "regionCode"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "checkIdentifier"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "afterLastUpdatedAt"}}, DirectMask: 0x10}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "beforeLastUpdatedAt"}}, DirectMask: 0x10}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "checkArn"}}, DirectMask: 0x10}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "language"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pillar"}}, DirectMask: 0x10}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "awsService"}}, DirectMask: 0x10}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "source"}}, DirectMask: 0x10}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "affectedAccountId"}}, DirectMask: 0x10}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "exclusionStatus"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "regionCode"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "checkIdentifier"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "afterLastUpdatedAt"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "beforeLastUpdatedAt"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "checkArn"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAccountRecommendationLifecycleSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountRecommendationLifecycleSummary_accountId, &sAccountRecommendationLifecycleSummary_accountRecommendationArn, &sAccountRecommendationLifecycleSummary_lifecycleStage, &sAccountRecommendationLifecycleSummary_updatedOnBehalfOf, &sAccountRecommendationLifecycleSummary_updatedOnBehalfOfJobTitle, &sAccountRecommendationLifecycleSummary_updateReason, &sAccountRecommendationLifecycleSummary_updateReasonCode, &sAccountRecommendationLifecycleSummary_lastUpdatedAt}}
-var m_AccountRecommendationLifecycleSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountRecommendationLifecycleSummaryList_member}}
-var mCheckSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckSummary_id, &sCheckSummary_arn, &sCheckSummary_name, &sCheckSummary_description, &sCheckSummary_pillars, &sCheckSummary_awsServices, &sCheckSummary_source, &sCheckSummary_metadata, &sCheckSummary_resourceArnQueryable, &sCheckSummary_awsResourceTypes, &sCheckSummary_checkGranularity, &sCheckSummary_recommendationId}, Hash: &hCheckSummary}
-var m_CheckSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CheckSummaryList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mExclusionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sExclusionStatus_EXCLUDED, &sExclusionStatus_INCLUDED}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mOrganizationRecommendation = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationRecommendation_id, &sOrganizationRecommendation_type, &sOrganizationRecommendation_checkArn, &sOrganizationRecommendation_status, &sOrganizationRecommendation_lifecycleStage, &sOrganizationRecommendation_pillars, &sOrganizationRecommendation_source, &sOrganizationRecommendation_awsServices, &sOrganizationRecommendation_name, &sOrganizationRecommendation_resourcesAggregates, &sOrganizationRecommendation_pillarSpecificAggregates, &sOrganizationRecommendation_createdAt, &sOrganizationRecommendation_lastUpdatedAt, &sOrganizationRecommendation_arn, &sOrganizationRecommendation_description, &sOrganizationRecommendation_createdBy, &sOrganizationRecommendation_updatedOnBehalfOf, &sOrganizationRecommendation_updatedOnBehalfOfJobTitle, &sOrganizationRecommendation_updateReason, &sOrganizationRecommendation_updateReasonCode, &sOrganizationRecommendation_resolvedAt}, Hash: &hOrganizationRecommendation}
-var mOrganizationRecommendationResourceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationRecommendationResourceSummary_id, &sOrganizationRecommendationResourceSummary_arn, &sOrganizationRecommendationResourceSummary_awsResourceId, &sOrganizationRecommendationResourceSummary_regionCode, &sOrganizationRecommendationResourceSummary_status, &sOrganizationRecommendationResourceSummary_metadata, &sOrganizationRecommendationResourceSummary_lastUpdatedAt, &sOrganizationRecommendationResourceSummary_exclusionStatus, &sOrganizationRecommendationResourceSummary_accountId, &sOrganizationRecommendationResourceSummary_recommendationArn}, Hash: &hOrganizationRecommendationResourceSummary}
-var m_OrganizationRecommendationResourceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationRecommendationResourceSummaryList_member}}
-var mOrganizationRecommendationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationRecommendationSummary_id, &sOrganizationRecommendationSummary_type, &sOrganizationRecommendationSummary_checkArn, &sOrganizationRecommendationSummary_status, &sOrganizationRecommendationSummary_lifecycleStage, &sOrganizationRecommendationSummary_pillars, &sOrganizationRecommendationSummary_source, &sOrganizationRecommendationSummary_awsServices, &sOrganizationRecommendationSummary_name, &sOrganizationRecommendationSummary_resourcesAggregates, &sOrganizationRecommendationSummary_pillarSpecificAggregates, &sOrganizationRecommendationSummary_createdAt, &sOrganizationRecommendationSummary_lastUpdatedAt, &sOrganizationRecommendationSummary_arn}, Hash: &hOrganizationRecommendationSummary}
-var m_OrganizationRecommendationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationRecommendationSummaryList_member}}
-var mRecommendation = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendation_id, &sRecommendation_type, &sRecommendation_checkArn, &sRecommendation_status, &sRecommendation_lifecycleStage, &sRecommendation_pillars, &sRecommendation_source, &sRecommendation_awsServices, &sRecommendation_name, &sRecommendation_resourcesAggregates, &sRecommendation_pillarSpecificAggregates, &sRecommendation_createdAt, &sRecommendation_lastUpdatedAt, &sRecommendation_arn, &sRecommendation_statusReason, &sRecommendation_description, &sRecommendation_createdBy, &sRecommendation_updatedOnBehalfOf, &sRecommendation_updatedOnBehalfOfJobTitle, &sRecommendation_updateReason, &sRecommendation_updateReasonCode, &sRecommendation_resolvedAt}, Hash: &hRecommendation}
-var m_RecommendationAwsServiceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationAwsServiceList_member}}
-var mRecommendationCostOptimizingAggregates = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationCostOptimizingAggregates_estimatedMonthlySavings, &sRecommendationCostOptimizingAggregates_estimatedPercentMonthlySavings}}
-var mRecommendationForResourceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationForResourceSummary_checkArn, &sRecommendationForResourceSummary_recommendationArn, &sRecommendationForResourceSummary_awsResourceArn, &sRecommendationForResourceSummary_status, &sRecommendationForResourceSummary_lastUpdatedAt, &sRecommendationForResourceSummary_exclusionStatus, &sRecommendationForResourceSummary_metadata, &sRecommendationForResourceSummary_pillars}}
-var m_RecommendationForResourceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationForResourceSummaryList_member}}
-var mRecommendationLanguage = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationLanguage_ENGLISH, &sRecommendationLanguage_JAPANESE, &sRecommendationLanguage_CHINESE, &sRecommendationLanguage_FRENCH, &sRecommendationLanguage_GERMAN, &sRecommendationLanguage_KOREAN, &sRecommendationLanguage_TRADITIONAL_CHINESE, &sRecommendationLanguage_ITALIAN, &sRecommendationLanguage_SPANISH, &sRecommendationLanguage_BRAZILIAN_PORTUGUESE, &sRecommendationLanguage_BAHASA_INDONESIA}, Hash: &hRecommendationLanguage}
-var mRecommendationLifecycleStage = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationLifecycleStage_IN_PROGRESS, &sRecommendationLifecycleStage_PENDING_RESPONSE, &sRecommendationLifecycleStage_DISMISSED, &sRecommendationLifecycleStage_RESOLVED}}
-var mRecommendationPillar = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationPillar_COST_OPTIMIZING, &sRecommendationPillar_PERFORMANCE, &sRecommendationPillar_SECURITY, &sRecommendationPillar_SERVICE_LIMITS, &sRecommendationPillar_FAULT_TOLERANCE, &sRecommendationPillar_OPERATIONAL_EXCELLENCE}}
-var m_RecommendationPillarList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationPillarList_member}}
-var mRecommendationPillarSpecificAggregates = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationPillarSpecificAggregates_costOptimizing}}
-var mRecommendationResourceExclusion = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationResourceExclusion_arn, &sRecommendationResourceExclusion_isExcluded}}
-var m_RecommendationResourceExclusionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationResourceExclusionList_member}}
-var mRecommendationResourcesAggregates = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationResourcesAggregates_okCount, &sRecommendationResourcesAggregates_warningCount, &sRecommendationResourcesAggregates_errorCount, &sRecommendationResourcesAggregates_excludedCount}}
-var mRecommendationResourceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationResourceSummary_id, &sRecommendationResourceSummary_arn, &sRecommendationResourceSummary_awsResourceId, &sRecommendationResourceSummary_regionCode, &sRecommendationResourceSummary_status, &sRecommendationResourceSummary_metadata, &sRecommendationResourceSummary_lastUpdatedAt, &sRecommendationResourceSummary_exclusionStatus, &sRecommendationResourceSummary_recommendationArn}, Hash: &hRecommendationResourceSummary}
-var m_RecommendationResourceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationResourceSummaryList_member}}
-var mRecommendationSource = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationSource_AWS_CONFIG, &sRecommendationSource_COMPUTE_OPTIMIZER, &sRecommendationSource_COST_EXPLORER, &sRecommendationSource_LSE, &sRecommendationSource_MANUAL, &sRecommendationSource_PSE, &sRecommendationSource_RDS, &sRecommendationSource_RESILIENCE, &sRecommendationSource_RESILIENCE_HUB, &sRecommendationSource_SECURITY_HUB, &sRecommendationSource_STIR, &sRecommendationSource_TA_CHECK, &sRecommendationSource_WELL_ARCHITECTED, &sRecommendationSource_COST_OPTIMIZATION_HUB}, Hash: &hRecommendationSource}
-var mRecommendationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationStatus_OK, &sRecommendationStatus_WARNING, &sRecommendationStatus_ERROR}}
-var mRecommendationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationSummary_id, &sRecommendationSummary_type, &sRecommendationSummary_checkArn, &sRecommendationSummary_status, &sRecommendationSummary_lifecycleStage, &sRecommendationSummary_pillars, &sRecommendationSummary_source, &sRecommendationSummary_awsServices, &sRecommendationSummary_name, &sRecommendationSummary_resourcesAggregates, &sRecommendationSummary_pillarSpecificAggregates, &sRecommendationSummary_createdAt, &sRecommendationSummary_lastUpdatedAt, &sRecommendationSummary_arn, &sRecommendationSummary_statusReason}, Hash: &hRecommendationSummary}
-var m_RecommendationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationSummaryList_member}}
-var mRecommendationType = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationType_STANDARD, &sRecommendationType_PRIORITY}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mResourceStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceStatus_OK, &sResourceStatus_WARNING, &sResourceStatus_ERROR}}
-var mStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sStatusReason_NO_DATA_OK}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var m_StringMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringMap_key, &s_StringMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mUpdateRecommendationLifecycleStage = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecommendationLifecycleStage_PENDING_RESPONSE, &sUpdateRecommendationLifecycleStage_IN_PROGRESS, &sUpdateRecommendationLifecycleStage_DISMISSED, &sUpdateRecommendationLifecycleStage_RESOLVED}}
-var mUpdateRecommendationLifecycleStageReasonCode = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecommendationLifecycleStageReasonCode_NON_CRITICAL_ACCOUNT, &sUpdateRecommendationLifecycleStageReasonCode_TEMPORARY_ACCOUNT, &sUpdateRecommendationLifecycleStageReasonCode_VALID_BUSINESS_CASE, &sUpdateRecommendationLifecycleStageReasonCode_OTHER_METHODS_AVAILABLE, &sUpdateRecommendationLifecycleStageReasonCode_LOW_PRIORITY, &sUpdateRecommendationLifecycleStageReasonCode_NOT_APPLICABLE, &sUpdateRecommendationLifecycleStageReasonCode_OTHER}}
-var mUpdateRecommendationResourceExclusionError = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecommendationResourceExclusionError_arn, &sUpdateRecommendationResourceExclusionError_errorCode, &sUpdateRecommendationResourceExclusionError_errorMessage}}
-var m_UpdateRecommendationResourceExclusionErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateRecommendationResourceExclusionErrorList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mBatchUpdateRecommendationResourceExclusionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdateRecommendationResourceExclusionRequest_recommendationResourceExclusions}}
-var mBatchUpdateRecommendationResourceExclusionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdateRecommendationResourceExclusionResponse_batchUpdateRecommendationResourceExclusionErrors}}
-var mGetOrganizationRecommendationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOrganizationRecommendationRequest_organizationRecommendationIdentifier}}
-var mGetOrganizationRecommendationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOrganizationRecommendationResponse_organizationRecommendation}}
-var mGetRecommendationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecommendationRequest_recommendationIdentifier, &sGetRecommendationRequest_language}}
-var mGetRecommendationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecommendationResponse_recommendation}}
-var mListChecksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListChecksRequest_nextToken, &sListChecksRequest_maxResults, &sListChecksRequest_pillar, &sListChecksRequest_awsService, &sListChecksRequest_source, &sListChecksRequest_language}}
-var mListChecksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListChecksResponse_nextToken, &sListChecksResponse_checkSummaries}}
-var mListOrganizationRecommendationAccountsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationRecommendationAccountsRequest_nextToken, &sListOrganizationRecommendationAccountsRequest_maxResults, &sListOrganizationRecommendationAccountsRequest_organizationRecommendationIdentifier, &sListOrganizationRecommendationAccountsRequest_affectedAccountId}}
-var mListOrganizationRecommendationAccountsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationRecommendationAccountsResponse_nextToken, &sListOrganizationRecommendationAccountsResponse_accountRecommendationLifecycleSummaries}}
-var mListOrganizationRecommendationResourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationRecommendationResourcesRequest_nextToken, &sListOrganizationRecommendationResourcesRequest_maxResults, &sListOrganizationRecommendationResourcesRequest_status, &sListOrganizationRecommendationResourcesRequest_exclusionStatus, &sListOrganizationRecommendationResourcesRequest_regionCode, &sListOrganizationRecommendationResourcesRequest_organizationRecommendationIdentifier, &sListOrganizationRecommendationResourcesRequest_affectedAccountId}}
-var mListOrganizationRecommendationResourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationRecommendationResourcesResponse_nextToken, &sListOrganizationRecommendationResourcesResponse_organizationRecommendationResourceSummaries}}
-var mListOrganizationRecommendationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationRecommendationsRequest_nextToken, &sListOrganizationRecommendationsRequest_maxResults, &sListOrganizationRecommendationsRequest_type, &sListOrganizationRecommendationsRequest_status, &sListOrganizationRecommendationsRequest_pillar, &sListOrganizationRecommendationsRequest_awsService, &sListOrganizationRecommendationsRequest_source, &sListOrganizationRecommendationsRequest_checkIdentifier, &sListOrganizationRecommendationsRequest_afterLastUpdatedAt, &sListOrganizationRecommendationsRequest_beforeLastUpdatedAt}, Hash: &hListOrganizationRecommendationsRequest}
-var mListOrganizationRecommendationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationRecommendationsResponse_nextToken, &sListOrganizationRecommendationsResponse_organizationRecommendationSummaries}}
-var mListRecommendationResourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationResourcesRequest_nextToken, &sListRecommendationResourcesRequest_maxResults, &sListRecommendationResourcesRequest_status, &sListRecommendationResourcesRequest_exclusionStatus, &sListRecommendationResourcesRequest_regionCode, &sListRecommendationResourcesRequest_recommendationIdentifier, &sListRecommendationResourcesRequest_language}}
-var mListRecommendationResourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationResourcesResponse_nextToken, &sListRecommendationResourcesResponse_recommendationResourceSummaries}}
-var mListRecommendationsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationsForResourceRequest_nextToken, &sListRecommendationsForResourceRequest_maxResults, &sListRecommendationsForResourceRequest_awsResourceArn, &sListRecommendationsForResourceRequest_pillar, &sListRecommendationsForResourceRequest_status, &sListRecommendationsForResourceRequest_checkArn, &sListRecommendationsForResourceRequest_language}}
-var mListRecommendationsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationsForResourceResponse_nextToken, &sListRecommendationsForResourceResponse_recommendationForResourceSummaries}}
-var mListRecommendationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationsRequest_nextToken, &sListRecommendationsRequest_maxResults, &sListRecommendationsRequest_type, &sListRecommendationsRequest_status, &sListRecommendationsRequest_pillar, &sListRecommendationsRequest_awsService, &sListRecommendationsRequest_source, &sListRecommendationsRequest_checkIdentifier, &sListRecommendationsRequest_afterLastUpdatedAt, &sListRecommendationsRequest_beforeLastUpdatedAt, &sListRecommendationsRequest_language}, Hash: &hListRecommendationsRequest}
-var mListRecommendationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationsResponse_nextToken, &sListRecommendationsResponse_recommendationSummaries}}
-var mUpdateOrganizationRecommendationLifecycleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateOrganizationRecommendationLifecycleRequest_lifecycleStage, &sUpdateOrganizationRecommendationLifecycleRequest_updateReason, &sUpdateOrganizationRecommendationLifecycleRequest_updateReasonCode, &sUpdateOrganizationRecommendationLifecycleRequest_organizationRecommendationIdentifier}}
-var mUpdateRecommendationLifecycleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRecommendationLifecycleRequest_lifecycleStage, &sUpdateRecommendationLifecycleRequest_updateReason, &sUpdateRecommendationLifecycleRequest_updateReasonCode, &sUpdateRecommendationLifecycleRequest_recommendationIdentifier}}
+var mrhKV = l(&seVOu)
+var m0jER = l(&sZFjC, &smhIR, &sVPup, &sj5gl, &swT1A, &sxygt, &sbH01, &s4oGc)
+var mURVR = l(&sokJe)
+var mf3E4 = lh(&hf3E4, &smJxU, &sbCMp, &s48pc, &sZ8CH, &srZDC, &sRwzg, &sErkr, &sVig1, &sr7R1, &sNizF, &sOLJF, &smYcU)
+var mqafa = l(&smxzC)
+var mrXRE = l(&sXdI4)
+var mtiZ1 = l(&sr7yU, &syPHK)
+var mw1MU = l(&sFXmQ)
+var mMX5Y = lh(&hMX5Y, &seyL3, &shOJM, &sNWGk, &sovss, &sWJt5, &swsQT, &she5d, &s8Ozg, &sy6hf, &ssU2U, &sbYsO, &sII4c, &sZQIm, &sr14u, &sTBcp, &sB2Re, &sPNrS, &s5nro, &susKk, &sVu5O, &sFUpI)
+var mCObL = lh(&hCObL, &sT28k, &spW33, &sp9ZM, &sJ2JL, &skS1T, &s746H, &sgwhP, &sZhoE, &s6MCo, &sjfTH)
+var mBBi4 = l(&shVSd)
+var mFmZB = lh(&hFmZB, &sQNn7, &szlia, &sSsrm, &segFg, &sX4PH, &s4ScU, &su27L, &s6ef3, &skZn0, &srNLU, &sJ2Nl, &sYMIK, &s5tHg, &swBuD)
+var mvVb9 = l(&szC7f)
+var mQRQl = lh(&hQRQl, &sfcL4, &spD34, &srboN, &swjX1, &s3xfB, &s4c9C, &sdw7T, &sDHYQ, &sFaxW, &sFzOo, &sSIBU, &s35Wp, &scgzw, &syjk4, &sxcQT, &sJ4MB, &sR9qL, &sJH3G, &sQwHk, &sos6R, &sfai5, &sr8Qa)
+var mlgyJ = l(&sLjFP)
+var mpUVa = l(&su1Eg, &sDcdj)
+var mUF5w = l(&suGgA, &sjnaN, &sjEwY, &sXC41, &snToW, &s806I, &sSjkX, &sT4HT)
+var mH073 = l(&syCIc)
+var mn5cr = lh(&hn5cr, &sesEa, &sw23F, &stMwZ, &sLdkz, &saLxn, &sGP7t, &svmTS, &sW0ha, &sxqNO, &s1g2C, &sGlHZ)
+var m28ql = l(&seaDN, &s9mC7, &sq6wX, &sEvB4)
+var m1076 = l(&s0StS, &s1ip8, &sUtJV, &s2unY, &sacjl, &sDT2L)
+var mOx0l = l(&sfqFV)
+var mTVb5 = l(&s2DfM)
+var mmeM3 = l(&s8aeY, &sbmPq)
+var mKt3C = l(&sVbPY)
+var mdlAT = l(&slVUd, &snjp5, &sR4TG, &swAa5)
+var mklLM = lh(&hklLM, &sJ3Vi, &sPXKo, &sclUA, &sBZ4Z, &sSQun, &sgiDt, &sRYjt, &sQvsp, &s4F3L)
+var mN8Mw = l(&syesf)
+var mzXJR = lh(&hzXJR, &sRpcB, &smdnU, &sKAYT, &syciX, &su70X, &sLAAb, &shVJ0, &srnQJ, &sKTzM, &s6vWF, &sTumG, &se2zX, &sEtwi, &si3hN)
+var mAfzS = l(&sENTL, &sB3Aw, &samXR)
+var ms4Cq = lh(&hs4Cq, &sRjRr, &s0feX, &sCcTB, &sPd2Z, &s7IUu, &sB91Y, &sFvJF, &szz4t, &sAgEA, &six5t, &sCajN, &sTVIe, &s2Zno, &sGW1T, &s1QKt)
+var mCMkD = l(&sxdpQ)
+var mgAdY = l(&s7OJ7, &sCHG2)
+var mvunP = l(&szfzD)
+var mG4rh = l(&sfrGn, &sMpL5, &sz1ul)
+var m6WvQ = l(&sRAM4)
+var m8AwC = l(&sC1Gl)
+var m5fqj = l(&sitSt, &sSF18)
+var mOkKV = l(&sJb8b)
+var mUjeL = l(&sqwtr, &svZb6, &sdnpp, &s8Q7Q)
+var mEDWh = l(&svDFv, &saKzx, &sU3Bj, &sA2df, &sG8EM, &sK2Vm, &swHk0)
+var mi2xM = l(&shhe8, &s3Yot, &slnfb)
+var m0pCv = l(&swF46)
+var mOfYK = l(&sCVAt)
+var mxIhl = l(&scsrA)
+var mfiPn = l(&sw9o5)
+var m1KhB = l(&syoTB)
+var mu6Pt = l(&s0oFJ)
+var m50nL = l(&skY1v, &sJh1n)
+var mutPF = l(&s9XX9)
+var mTd7z = l(&sQlAi, &s0t1w, &sUxP7, &sPe4k, &sVCQ9, &s48Wj)
+var mXI4B = l(&saWva, &sBqyh)
+var myWIq = l(&suFtB, &skDf7, &sRMmh, &slOWs)
+var mmIx5 = l(&ssJ7X, &sg7PE)
+var mllEB = l(&s1nNu, &s0NVT, &sJMz6, &sVZx6, &sC9yR, &slaXi, &s0AN4)
+var mWHBP = l(&szVpb, &sV4QB)
+var mPvpz = lh(&hPvpz, &s7qJN, &s30d1, &sFtsE, &sAzOf, &s24vb, &sCDAD, &shPdq, &syYJm, &s7ANl, &s7Ny5)
+var mZPSD = l(&s3vZq, &sCEnS)
+var m1P70 = l(&scLho, &sHAV5, &sUE5j, &sVaJi, &siL7G, &sAdbo, &swsG7)
+var mkDGR = l(&sS3mo, &sstl2)
+var m2MDm = l(&syiwE, &sxt2Y, &sMuH1, &ssTpr, &s8JMP, &sw6VS, &sboMZ)
+var mAJ1i = l(&spC4c, &sZZ9V)
+var mH7b7 = lh(&hH7b7, &sIBTI, &stwPT, &s0zyB, &sybMq, &su7Ho, &s2qg2, &sUOyw, &sEHQj, &sfJWd, &s7d0K, &sNKjF)
+var mnd0R = l(&smoFg, &sjFkC)
+var mpKE2 = l(&siNfR, &sQ814, &sMMtX, &sFCvi)
+var mrYfT = l(&s6uuk, &sxJre, &ssDCn, &syzcz)
 
-var hCheckSummary = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hf3E4 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	2, 9, 0, 3, 0, 0, 0, 0, 0, 5, 0, 12, 0, 4, 1, 0, 6, 0, 0, 0, 0, 10, 11, 0,
 	0, 7, 0, 0, 0, 8, 0, 0,
 }}
-var hOrganizationRecommendation = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hMX5Y = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 20, 0, 0, 0, 0, 5, 0, 0, 0, 0, 9, 12, 0, 0, 14, 0, 21, 1, 19, 0, 0, 0, 0,
 	7, 18, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 11, 10, 0, 0, 13, 0, 0, 0, 6, 0, 0, 0,
 	0, 4, 0, 0, 0, 2, 0, 3, 0, 0, 15, 0, 0, 0, 16, 8,
 }}
-var hOrganizationRecommendationResourceSummary = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hCObL = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 2, 0, 0, 0, 8, 5, 0, 0, 3, 0, 0, 10, 4, 0, 0, 0, 0, 0, 0, 0, 6, 9,
 	0, 0, 7, 0, 0, 1, 0, 0,
 }}
-var hOrganizationRecommendationSummary = smithy.MemberHash{Seed: 64, Slots: []uint16{
+var hFmZB = smithy.MemberHash{Seed: 64, Slots: []uint16{
 	12, 0, 0, 4, 0, 6, 5, 3, 2, 11, 0, 0, 0, 8, 1, 0, 0, 0, 0, 0, 10, 0, 0, 0,
 	14, 13, 7, 0, 0, 0, 0, 9,
 }}
-var hRecommendation = smithy.MemberHash{Seed: 40, Slots: []uint16{
+var hQRQl = smithy.MemberHash{Seed: 40, Slots: []uint16{
 	17, 10, 0, 11, 22, 0, 0, 8, 0, 2, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 15, 0,
 	0, 0, 6, 0, 0, 0, 0, 0, 20, 7, 13, 0, 0, 0, 18, 0, 0, 1, 4, 16, 0, 3, 0, 0,
 	0, 0, 14, 19, 0, 12, 9, 0, 0, 0, 0, 5, 0, 0, 0, 0,
 }}
-var hRecommendationLanguage = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hn5cr = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 8, 0, 0, 0, 3, 0, 10, 7, 5, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 6,
 	4, 1, 0, 0, 9, 11, 0, 0,
 }}
-var hRecommendationResourceSummary = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hklLM = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 2, 0, 0, 0, 8, 5, 0, 0, 3, 0, 0, 9, 4, 0, 0, 0, 0, 0, 0, 0, 6, 0,
 	0, 0, 7, 0, 0, 1, 0, 0,
 }}
-var hRecommendationSource = smithy.MemberHash{Seed: 26, Slots: []uint16{
+var hzXJR = smithy.MemberHash{Seed: 26, Slots: []uint16{
 	0, 3, 0, 10, 8, 0, 0, 0, 1, 7, 13, 0, 0, 0, 14, 9, 0, 0, 0, 2, 0, 0, 11, 0,
 	12, 0, 4, 0, 6, 5, 0, 0,
 }}
-var hRecommendationSummary = smithy.MemberHash{Seed: 64, Slots: []uint16{
+var hs4Cq = smithy.MemberHash{Seed: 64, Slots: []uint16{
 	12, 0, 0, 4, 0, 6, 5, 3, 2, 11, 0, 0, 0, 8, 1, 0, 0, 0, 0, 0, 10, 15, 0, 0,
 	14, 13, 7, 0, 0, 0, 0, 9,
 }}
-var hListOrganizationRecommendationsRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hPvpz = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 9, 0, 5, 0, 0, 0, 0, 4, 0, 0, 0, 7, 0, 3, 0, 6, 0, 0, 0, 0, 0, 8,
 	1, 0, 0, 0, 0, 0, 2, 10,
 }}
-var hListRecommendationsRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hH7b7 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 9, 0, 5, 0, 0, 0, 0, 4, 0, 0, 0, 7, 0, 3, 0, 6, 0, 0, 0, 0, 0, 8,
 	1, 0, 0, 0, 0, 11, 2, 10,
 }}
 
-var sBatchUpdateRecommendationResourceExclusion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateRecommendationResourceExclusion, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eBatchUpdateRecommendationResourceExclusion})
-var sGetOrganizationRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOrganizationRecommendation, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetOrganizationRecommendation})
-var sGetRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecommendation, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetRecommendation})
-var sListChecks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChecks, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eListChecks})
-var sListOrganizationRecommendationAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationRecommendationAccounts, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eListOrganizationRecommendationAccounts})
-var sListOrganizationRecommendationResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationRecommendationResources, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListOrganizationRecommendationResources})
-var sListOrganizationRecommendations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationRecommendations, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListOrganizationRecommendations})
-var sListRecommendationResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationResources, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListRecommendationResources})
-var sListRecommendations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendations, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListRecommendations})
-var sListRecommendationsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationsForResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListRecommendationsForResource})
-var sUpdateOrganizationRecommendationLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOrganizationRecommendationLifecycle, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eUpdateOrganizationRecommendationLifecycle})
-var sUpdateRecommendationLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecommendationLifecycle, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRecommendationLifecycle})
-var s_TrustedAdvisor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustedAdvisor, Type: smithy.ShapeTypeService, Ext: &e_TrustedAdvisor})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AccountRecommendationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountRecommendationArn, Type: smithy.ShapeTypeString, Ext: &e_AccountRecommendationArn})
-var s_AccountRecommendationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountRecommendationIdentifier, Type: smithy.ShapeTypeString, Ext: &e_AccountRecommendationIdentifier})
-var sAccountRecommendationLifecycleSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountRecommendationLifecycleSummary, Members: &mAccountRecommendationLifecycleSummary, Type: smithy.ShapeTypeStructure, Ext: &eAccountRecommendationLifecycleSummary})
-var sAccountRecommendationLifecycleSummary_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eAccountRecommendationLifecycleSummary_accountId})
-var sAccountRecommendationLifecycleSummary_accountRecommendationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountRecommendationArn", ID: &i_AccountRecommendationArn, Type: smithy.ShapeTypeString, Ext: &eAccountRecommendationLifecycleSummary_accountRecommendationArn})
-var sAccountRecommendationLifecycleSummary_lifecycleStage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecycleStage", ID: &iRecommendationLifecycleStage, Members: &mRecommendationLifecycleStage, Type: smithy.ShapeTypeEnum, Ext: &eAccountRecommendationLifecycleSummary_lifecycleStage})
-var sAccountRecommendationLifecycleSummary_updatedOnBehalfOf = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedOnBehalfOf", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccountRecommendationLifecycleSummary_updatedOnBehalfOf})
-var sAccountRecommendationLifecycleSummary_updatedOnBehalfOfJobTitle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedOnBehalfOfJobTitle", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccountRecommendationLifecycleSummary_updatedOnBehalfOfJobTitle})
-var sAccountRecommendationLifecycleSummary_updateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateReason", ID: &i_RecommendationUpdateReason, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eAccountRecommendationLifecycleSummary_updateReason})
-var sAccountRecommendationLifecycleSummary_updateReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateReasonCode", ID: &iUpdateRecommendationLifecycleStageReasonCode, Members: &mUpdateRecommendationLifecycleStageReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eAccountRecommendationLifecycleSummary_updateReasonCode})
-var sAccountRecommendationLifecycleSummary_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eAccountRecommendationLifecycleSummary_lastUpdatedAt})
-var s_AccountRecommendationLifecycleSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountRecommendationLifecycleSummaryList, Members: &m_AccountRecommendationLifecycleSummaryList, Type: smithy.ShapeTypeList, Ext: &e_AccountRecommendationLifecycleSummaryList})
-var s_AccountRecommendationLifecycleSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountRecommendationLifecycleSummary, Members: &mAccountRecommendationLifecycleSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AccountRecommendationLifecycleSummaryList_member})
-var s_AwsResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsResourceArn, Type: smithy.ShapeTypeString, Ext: &e_AwsResourceArn})
-var s_CheckArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CheckArn, Type: smithy.ShapeTypeString, Ext: &e_CheckArn})
-var s_CheckIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CheckIdentifier, Type: smithy.ShapeTypeString, Ext: &e_CheckIdentifier})
-var sCheckSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckSummary, Members: &mCheckSummary, Type: smithy.ShapeTypeStructure, Ext: &eCheckSummary})
-var sCheckSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCheckSummary_id})
-var sCheckSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_CheckArn, Type: smithy.ShapeTypeString, Ext: &eCheckSummary_arn})
-var sCheckSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCheckSummary_name})
-var sCheckSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCheckSummary_description})
-var sCheckSummary_pillars = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillars", ID: &i_RecommendationPillarList, Members: &m_RecommendationPillarList, Type: smithy.ShapeTypeList, Ext: &eCheckSummary_pillars})
-var sCheckSummary_awsServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsServices", ID: &i_RecommendationAwsServiceList, Members: &m_RecommendationAwsServiceList, Type: smithy.ShapeTypeList, Ext: &eCheckSummary_awsServices})
-var sCheckSummary_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iRecommendationSource, Members: &mRecommendationSource, Type: smithy.ShapeTypeEnum, Ext: &eCheckSummary_source})
-var sCheckSummary_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &eCheckSummary_metadata})
-var sCheckSummary_resourceArnQueryable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArnQueryable", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCheckSummary_resourceArnQueryable})
-var sCheckSummary_awsResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsResourceTypes", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eCheckSummary_awsResourceTypes})
-var sCheckSummary_checkGranularity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkGranularity", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCheckSummary_checkGranularity})
-var sCheckSummary_recommendationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCheckSummary_recommendationId})
-var s_CheckSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CheckSummaryList, Members: &m_CheckSummaryList, Type: smithy.ShapeTypeList, Ext: &e_CheckSummaryList})
-var s_CheckSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCheckSummary, Members: &mCheckSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CheckSummaryList_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sExclusionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExclusionStatus, Members: &mExclusionStatus, Type: smithy.ShapeTypeEnum, Ext: &eExclusionStatus})
-var sExclusionStatus_EXCLUDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXCLUDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExclusionStatus_EXCLUDED})
-var sExclusionStatus_INCLUDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCLUDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExclusionStatus_INCLUDED})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sOrganizationRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationRecommendation, Members: &mOrganizationRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationRecommendation})
-var sOrganizationRecommendation_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendation_id})
-var sOrganizationRecommendation_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iRecommendationType, Members: &mRecommendationType, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationRecommendation_type})
-var sOrganizationRecommendation_checkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendation_checkArn})
-var sOrganizationRecommendation_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRecommendationStatus, Members: &mRecommendationStatus, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationRecommendation_status})
-var sOrganizationRecommendation_lifecycleStage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecycleStage", ID: &iRecommendationLifecycleStage, Members: &mRecommendationLifecycleStage, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationRecommendation_lifecycleStage})
-var sOrganizationRecommendation_pillars = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillars", ID: &i_RecommendationPillarList, Members: &m_RecommendationPillarList, Type: smithy.ShapeTypeList, Ext: &eOrganizationRecommendation_pillars})
-var sOrganizationRecommendation_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iRecommendationSource, Members: &mRecommendationSource, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationRecommendation_source})
-var sOrganizationRecommendation_awsServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsServices", ID: &i_RecommendationAwsServiceList, Members: &m_RecommendationAwsServiceList, Type: smithy.ShapeTypeList, Ext: &eOrganizationRecommendation_awsServices})
-var sOrganizationRecommendation_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendation_name})
-var sOrganizationRecommendation_resourcesAggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesAggregates", ID: &iRecommendationResourcesAggregates, Members: &mRecommendationResourcesAggregates, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationRecommendation_resourcesAggregates})
-var sOrganizationRecommendation_pillarSpecificAggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillarSpecificAggregates", ID: &iRecommendationPillarSpecificAggregates, Members: &mRecommendationPillarSpecificAggregates, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationRecommendation_pillarSpecificAggregates})
-var sOrganizationRecommendation_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eOrganizationRecommendation_createdAt})
-var sOrganizationRecommendation_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eOrganizationRecommendation_lastUpdatedAt})
-var sOrganizationRecommendation_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_OrganizationRecommendationArn, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendation_arn})
-var sOrganizationRecommendation_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendation_description})
-var sOrganizationRecommendation_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendation_createdBy})
-var sOrganizationRecommendation_updatedOnBehalfOf = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedOnBehalfOf", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendation_updatedOnBehalfOf})
-var sOrganizationRecommendation_updatedOnBehalfOfJobTitle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedOnBehalfOfJobTitle", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendation_updatedOnBehalfOfJobTitle})
-var sOrganizationRecommendation_updateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateReason", ID: &i_RecommendationUpdateReason, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendation_updateReason})
-var sOrganizationRecommendation_updateReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateReasonCode", ID: &iUpdateRecommendationLifecycleStageReasonCode, Members: &mUpdateRecommendationLifecycleStageReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationRecommendation_updateReasonCode})
-var sOrganizationRecommendation_resolvedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eOrganizationRecommendation_resolvedAt})
-var s_OrganizationRecommendationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationRecommendationArn, Type: smithy.ShapeTypeString, Ext: &e_OrganizationRecommendationArn})
-var s_OrganizationRecommendationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationRecommendationIdentifier, Type: smithy.ShapeTypeString, Ext: &e_OrganizationRecommendationIdentifier})
-var sOrganizationRecommendationResourceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationRecommendationResourceSummary, Members: &mOrganizationRecommendationResourceSummary, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationRecommendationResourceSummary})
-var sOrganizationRecommendationResourceSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendationResourceSummary_id})
-var sOrganizationRecommendationResourceSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RecommendationResourceArn, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendationResourceSummary_arn})
-var sOrganizationRecommendationResourceSummary_awsResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendationResourceSummary_awsResourceId})
-var sOrganizationRecommendationResourceSummary_regionCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regionCode", ID: &i_RecommendationRegionCode, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendationResourceSummary_regionCode})
-var sOrganizationRecommendationResourceSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iResourceStatus, Members: &mResourceStatus, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationRecommendationResourceSummary_status})
-var sOrganizationRecommendationResourceSummary_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &eOrganizationRecommendationResourceSummary_metadata})
-var sOrganizationRecommendationResourceSummary_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eOrganizationRecommendationResourceSummary_lastUpdatedAt})
-var sOrganizationRecommendationResourceSummary_exclusionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exclusionStatus", ID: &iExclusionStatus, Members: &mExclusionStatus, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationRecommendationResourceSummary_exclusionStatus})
-var sOrganizationRecommendationResourceSummary_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendationResourceSummary_accountId})
-var sOrganizationRecommendationResourceSummary_recommendationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationArn", ID: &i_OrganizationRecommendationArn, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendationResourceSummary_recommendationArn})
-var s_OrganizationRecommendationResourceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationRecommendationResourceSummaryList, Members: &m_OrganizationRecommendationResourceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationRecommendationResourceSummaryList})
-var s_OrganizationRecommendationResourceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationRecommendationResourceSummary, Members: &mOrganizationRecommendationResourceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationRecommendationResourceSummaryList_member})
-var sOrganizationRecommendationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationRecommendationSummary, Members: &mOrganizationRecommendationSummary, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationRecommendationSummary})
-var sOrganizationRecommendationSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendationSummary_id})
-var sOrganizationRecommendationSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iRecommendationType, Members: &mRecommendationType, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationRecommendationSummary_type})
-var sOrganizationRecommendationSummary_checkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendationSummary_checkArn})
-var sOrganizationRecommendationSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRecommendationStatus, Members: &mRecommendationStatus, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationRecommendationSummary_status})
-var sOrganizationRecommendationSummary_lifecycleStage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecycleStage", ID: &iRecommendationLifecycleStage, Members: &mRecommendationLifecycleStage, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationRecommendationSummary_lifecycleStage})
-var sOrganizationRecommendationSummary_pillars = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillars", ID: &i_RecommendationPillarList, Members: &m_RecommendationPillarList, Type: smithy.ShapeTypeList, Ext: &eOrganizationRecommendationSummary_pillars})
-var sOrganizationRecommendationSummary_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iRecommendationSource, Members: &mRecommendationSource, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationRecommendationSummary_source})
-var sOrganizationRecommendationSummary_awsServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsServices", ID: &i_RecommendationAwsServiceList, Members: &m_RecommendationAwsServiceList, Type: smithy.ShapeTypeList, Ext: &eOrganizationRecommendationSummary_awsServices})
-var sOrganizationRecommendationSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendationSummary_name})
-var sOrganizationRecommendationSummary_resourcesAggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesAggregates", ID: &iRecommendationResourcesAggregates, Members: &mRecommendationResourcesAggregates, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationRecommendationSummary_resourcesAggregates})
-var sOrganizationRecommendationSummary_pillarSpecificAggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillarSpecificAggregates", ID: &iRecommendationPillarSpecificAggregates, Members: &mRecommendationPillarSpecificAggregates, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationRecommendationSummary_pillarSpecificAggregates})
-var sOrganizationRecommendationSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eOrganizationRecommendationSummary_createdAt})
-var sOrganizationRecommendationSummary_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eOrganizationRecommendationSummary_lastUpdatedAt})
-var sOrganizationRecommendationSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_OrganizationRecommendationArn, Type: smithy.ShapeTypeString, Ext: &eOrganizationRecommendationSummary_arn})
-var s_OrganizationRecommendationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationRecommendationSummaryList, Members: &m_OrganizationRecommendationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_OrganizationRecommendationSummaryList})
-var s_OrganizationRecommendationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationRecommendationSummary, Members: &mOrganizationRecommendationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationRecommendationSummaryList_member})
-var sRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendation, Members: &mRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eRecommendation})
-var sRecommendation_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_id})
-var sRecommendation_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iRecommendationType, Members: &mRecommendationType, Type: smithy.ShapeTypeEnum, Ext: &eRecommendation_type})
-var sRecommendation_checkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_checkArn})
-var sRecommendation_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRecommendationStatus, Members: &mRecommendationStatus, Type: smithy.ShapeTypeEnum, Ext: &eRecommendation_status})
-var sRecommendation_lifecycleStage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecycleStage", ID: &iRecommendationLifecycleStage, Members: &mRecommendationLifecycleStage, Type: smithy.ShapeTypeEnum, Ext: &eRecommendation_lifecycleStage})
-var sRecommendation_pillars = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillars", ID: &i_RecommendationPillarList, Members: &m_RecommendationPillarList, Type: smithy.ShapeTypeList, Ext: &eRecommendation_pillars})
-var sRecommendation_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iRecommendationSource, Members: &mRecommendationSource, Type: smithy.ShapeTypeEnum, Ext: &eRecommendation_source})
-var sRecommendation_awsServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsServices", ID: &i_RecommendationAwsServiceList, Members: &m_RecommendationAwsServiceList, Type: smithy.ShapeTypeList, Ext: &eRecommendation_awsServices})
-var sRecommendation_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_name})
-var sRecommendation_resourcesAggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesAggregates", ID: &iRecommendationResourcesAggregates, Members: &mRecommendationResourcesAggregates, Type: smithy.ShapeTypeStructure, Ext: &eRecommendation_resourcesAggregates})
-var sRecommendation_pillarSpecificAggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillarSpecificAggregates", ID: &iRecommendationPillarSpecificAggregates, Members: &mRecommendationPillarSpecificAggregates, Type: smithy.ShapeTypeStructure, Ext: &eRecommendation_pillarSpecificAggregates})
-var sRecommendation_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommendation_createdAt})
-var sRecommendation_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommendation_lastUpdatedAt})
-var sRecommendation_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AccountRecommendationArn, Type: smithy.ShapeTypeString, Ext: &eRecommendation_arn})
-var sRecommendation_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &iStatusReason, Members: &mStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eRecommendation_statusReason})
-var sRecommendation_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_description})
-var sRecommendation_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_createdBy})
-var sRecommendation_updatedOnBehalfOf = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedOnBehalfOf", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_updatedOnBehalfOf})
-var sRecommendation_updatedOnBehalfOfJobTitle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedOnBehalfOfJobTitle", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_updatedOnBehalfOfJobTitle})
-var sRecommendation_updateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateReason", ID: &i_RecommendationUpdateReason, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eRecommendation_updateReason})
-var sRecommendation_updateReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateReasonCode", ID: &iUpdateRecommendationLifecycleStageReasonCode, Members: &mUpdateRecommendationLifecycleStageReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eRecommendation_updateReasonCode})
-var sRecommendation_resolvedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommendation_resolvedAt})
-var s_RecommendationAwsService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationAwsService, Type: smithy.ShapeTypeString, Ext: &e_RecommendationAwsService})
-var s_RecommendationAwsServiceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationAwsServiceList, Members: &m_RecommendationAwsServiceList, Type: smithy.ShapeTypeList, Ext: &e_RecommendationAwsServiceList})
-var s_RecommendationAwsServiceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RecommendationAwsService, Type: smithy.ShapeTypeString, Ext: &e_RecommendationAwsServiceList_member})
-var sRecommendationCostOptimizingAggregates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationCostOptimizingAggregates, Members: &mRecommendationCostOptimizingAggregates, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationCostOptimizingAggregates})
-var sRecommendationCostOptimizingAggregates_estimatedMonthlySavings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedMonthlySavings", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRecommendationCostOptimizingAggregates_estimatedMonthlySavings})
-var sRecommendationCostOptimizingAggregates_estimatedPercentMonthlySavings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedPercentMonthlySavings", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRecommendationCostOptimizingAggregates_estimatedPercentMonthlySavings})
-var sRecommendationForResourceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationForResourceSummary, Members: &mRecommendationForResourceSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationForResourceSummary})
-var sRecommendationForResourceSummary_checkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkArn", ID: &i_CheckArn, Type: smithy.ShapeTypeString, Ext: &eRecommendationForResourceSummary_checkArn})
-var sRecommendationForResourceSummary_recommendationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationArn", ID: &i_AccountRecommendationArn, Type: smithy.ShapeTypeString, Ext: &eRecommendationForResourceSummary_recommendationArn})
-var sRecommendationForResourceSummary_awsResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsResourceArn", ID: &i_AwsResourceArn, Type: smithy.ShapeTypeString, Ext: &eRecommendationForResourceSummary_awsResourceArn})
-var sRecommendationForResourceSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iResourceStatus, Members: &mResourceStatus, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationForResourceSummary_status})
-var sRecommendationForResourceSummary_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommendationForResourceSummary_lastUpdatedAt})
-var sRecommendationForResourceSummary_exclusionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exclusionStatus", ID: &iExclusionStatus, Members: &mExclusionStatus, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationForResourceSummary_exclusionStatus})
-var sRecommendationForResourceSummary_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &eRecommendationForResourceSummary_metadata})
-var sRecommendationForResourceSummary_pillars = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillars", ID: &i_RecommendationPillarList, Members: &m_RecommendationPillarList, Type: smithy.ShapeTypeList, Ext: &eRecommendationForResourceSummary_pillars})
-var s_RecommendationForResourceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationForResourceSummaryList, Members: &m_RecommendationForResourceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RecommendationForResourceSummaryList})
-var s_RecommendationForResourceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationForResourceSummary, Members: &mRecommendationForResourceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationForResourceSummaryList_member})
-var sRecommendationLanguage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationLanguage, Members: &mRecommendationLanguage, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationLanguage})
-var sRecommendationLanguage_ENGLISH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENGLISH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLanguage_ENGLISH})
-var sRecommendationLanguage_JAPANESE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JAPANESE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLanguage_JAPANESE})
-var sRecommendationLanguage_CHINESE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHINESE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLanguage_CHINESE})
-var sRecommendationLanguage_FRENCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FRENCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLanguage_FRENCH})
-var sRecommendationLanguage_GERMAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GERMAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLanguage_GERMAN})
-var sRecommendationLanguage_KOREAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KOREAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLanguage_KOREAN})
-var sRecommendationLanguage_TRADITIONAL_CHINESE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRADITIONAL_CHINESE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLanguage_TRADITIONAL_CHINESE})
-var sRecommendationLanguage_ITALIAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ITALIAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLanguage_ITALIAN})
-var sRecommendationLanguage_SPANISH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPANISH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLanguage_SPANISH})
-var sRecommendationLanguage_BRAZILIAN_PORTUGUESE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BRAZILIAN_PORTUGUESE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLanguage_BRAZILIAN_PORTUGUESE})
-var sRecommendationLanguage_BAHASA_INDONESIA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BAHASA_INDONESIA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLanguage_BAHASA_INDONESIA})
-var sRecommendationLifecycleStage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationLifecycleStage, Members: &mRecommendationLifecycleStage, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationLifecycleStage})
-var sRecommendationLifecycleStage_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLifecycleStage_IN_PROGRESS})
-var sRecommendationLifecycleStage_PENDING_RESPONSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_RESPONSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLifecycleStage_PENDING_RESPONSE})
-var sRecommendationLifecycleStage_DISMISSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISMISSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLifecycleStage_DISMISSED})
-var sRecommendationLifecycleStage_RESOLVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOLVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationLifecycleStage_RESOLVED})
-var sRecommendationPillar = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationPillar, Members: &mRecommendationPillar, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationPillar})
-var sRecommendationPillar_COST_OPTIMIZING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COST_OPTIMIZING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationPillar_COST_OPTIMIZING})
-var sRecommendationPillar_PERFORMANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERFORMANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationPillar_PERFORMANCE})
-var sRecommendationPillar_SECURITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationPillar_SECURITY})
-var sRecommendationPillar_SERVICE_LIMITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_LIMITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationPillar_SERVICE_LIMITS})
-var sRecommendationPillar_FAULT_TOLERANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAULT_TOLERANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationPillar_FAULT_TOLERANCE})
-var sRecommendationPillar_OPERATIONAL_EXCELLENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATIONAL_EXCELLENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationPillar_OPERATIONAL_EXCELLENCE})
-var s_RecommendationPillarList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationPillarList, Members: &m_RecommendationPillarList, Type: smithy.ShapeTypeList, Ext: &e_RecommendationPillarList})
-var s_RecommendationPillarList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationPillar, Members: &mRecommendationPillar, Type: smithy.ShapeTypeEnum, Ext: &e_RecommendationPillarList_member})
-var sRecommendationPillarSpecificAggregates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationPillarSpecificAggregates, Members: &mRecommendationPillarSpecificAggregates, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationPillarSpecificAggregates})
-var sRecommendationPillarSpecificAggregates_costOptimizing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costOptimizing", ID: &iRecommendationCostOptimizingAggregates, Members: &mRecommendationCostOptimizingAggregates, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationPillarSpecificAggregates_costOptimizing})
-var s_RecommendationRegionCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationRegionCode, Type: smithy.ShapeTypeString, Ext: &e_RecommendationRegionCode})
-var s_RecommendationResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationResourceArn, Type: smithy.ShapeTypeString, Ext: &e_RecommendationResourceArn})
-var sRecommendationResourceExclusion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationResourceExclusion, Members: &mRecommendationResourceExclusion, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationResourceExclusion})
-var sRecommendationResourceExclusion_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RecommendationResourceArn, Type: smithy.ShapeTypeString, Ext: &eRecommendationResourceExclusion_arn})
-var sRecommendationResourceExclusion_isExcluded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isExcluded", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eRecommendationResourceExclusion_isExcluded})
-var s_RecommendationResourceExclusionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationResourceExclusionList, Members: &m_RecommendationResourceExclusionList, Type: smithy.ShapeTypeList, Ext: &e_RecommendationResourceExclusionList})
-var s_RecommendationResourceExclusionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationResourceExclusion, Members: &mRecommendationResourceExclusion, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationResourceExclusionList_member})
-var sRecommendationResourcesAggregates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationResourcesAggregates, Members: &mRecommendationResourcesAggregates, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationResourcesAggregates})
-var sRecommendationResourcesAggregates_okCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "okCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eRecommendationResourcesAggregates_okCount})
-var sRecommendationResourcesAggregates_warningCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "warningCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eRecommendationResourcesAggregates_warningCount})
-var sRecommendationResourcesAggregates_errorCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eRecommendationResourcesAggregates_errorCount})
-var sRecommendationResourcesAggregates_excludedCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "excludedCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eRecommendationResourcesAggregates_excludedCount})
-var sRecommendationResourceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationResourceSummary, Members: &mRecommendationResourceSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationResourceSummary})
-var sRecommendationResourceSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendationResourceSummary_id})
-var sRecommendationResourceSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RecommendationResourceArn, Type: smithy.ShapeTypeString, Ext: &eRecommendationResourceSummary_arn})
-var sRecommendationResourceSummary_awsResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendationResourceSummary_awsResourceId})
-var sRecommendationResourceSummary_regionCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regionCode", ID: &i_RecommendationRegionCode, Type: smithy.ShapeTypeString, Ext: &eRecommendationResourceSummary_regionCode})
-var sRecommendationResourceSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iResourceStatus, Members: &mResourceStatus, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationResourceSummary_status})
-var sRecommendationResourceSummary_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &eRecommendationResourceSummary_metadata})
-var sRecommendationResourceSummary_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommendationResourceSummary_lastUpdatedAt})
-var sRecommendationResourceSummary_exclusionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exclusionStatus", ID: &iExclusionStatus, Members: &mExclusionStatus, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationResourceSummary_exclusionStatus})
-var sRecommendationResourceSummary_recommendationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationArn", ID: &i_AccountRecommendationArn, Type: smithy.ShapeTypeString, Ext: &eRecommendationResourceSummary_recommendationArn})
-var s_RecommendationResourceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationResourceSummaryList, Members: &m_RecommendationResourceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RecommendationResourceSummaryList})
-var s_RecommendationResourceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationResourceSummary, Members: &mRecommendationResourceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationResourceSummaryList_member})
-var sRecommendationSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationSource, Members: &mRecommendationSource, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationSource})
-var sRecommendationSource_AWS_CONFIG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_CONFIG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_AWS_CONFIG})
-var sRecommendationSource_COMPUTE_OPTIMIZER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPUTE_OPTIMIZER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_COMPUTE_OPTIMIZER})
-var sRecommendationSource_COST_EXPLORER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COST_EXPLORER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_COST_EXPLORER})
-var sRecommendationSource_LSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_LSE})
-var sRecommendationSource_MANUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_MANUAL})
-var sRecommendationSource_PSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_PSE})
-var sRecommendationSource_RDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_RDS})
-var sRecommendationSource_RESILIENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESILIENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_RESILIENCE})
-var sRecommendationSource_RESILIENCE_HUB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESILIENCE_HUB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_RESILIENCE_HUB})
-var sRecommendationSource_SECURITY_HUB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY_HUB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_SECURITY_HUB})
-var sRecommendationSource_STIR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STIR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_STIR})
-var sRecommendationSource_TA_CHECK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TA_CHECK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_TA_CHECK})
-var sRecommendationSource_WELL_ARCHITECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WELL_ARCHITECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_WELL_ARCHITECTED})
-var sRecommendationSource_COST_OPTIMIZATION_HUB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COST_OPTIMIZATION_HUB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSource_COST_OPTIMIZATION_HUB})
-var sRecommendationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationStatus, Members: &mRecommendationStatus, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationStatus})
-var sRecommendationStatus_OK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationStatus_OK})
-var sRecommendationStatus_WARNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WARNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationStatus_WARNING})
-var sRecommendationStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationStatus_ERROR})
-var sRecommendationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationSummary, Members: &mRecommendationSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSummary})
-var sRecommendationSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendationSummary_id})
-var sRecommendationSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iRecommendationType, Members: &mRecommendationType, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationSummary_type})
-var sRecommendationSummary_checkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendationSummary_checkArn})
-var sRecommendationSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRecommendationStatus, Members: &mRecommendationStatus, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationSummary_status})
-var sRecommendationSummary_lifecycleStage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecycleStage", ID: &iRecommendationLifecycleStage, Members: &mRecommendationLifecycleStage, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationSummary_lifecycleStage})
-var sRecommendationSummary_pillars = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillars", ID: &i_RecommendationPillarList, Members: &m_RecommendationPillarList, Type: smithy.ShapeTypeList, Ext: &eRecommendationSummary_pillars})
-var sRecommendationSummary_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iRecommendationSource, Members: &mRecommendationSource, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationSummary_source})
-var sRecommendationSummary_awsServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsServices", ID: &i_RecommendationAwsServiceList, Members: &m_RecommendationAwsServiceList, Type: smithy.ShapeTypeList, Ext: &eRecommendationSummary_awsServices})
-var sRecommendationSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendationSummary_name})
-var sRecommendationSummary_resourcesAggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesAggregates", ID: &iRecommendationResourcesAggregates, Members: &mRecommendationResourcesAggregates, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSummary_resourcesAggregates})
-var sRecommendationSummary_pillarSpecificAggregates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillarSpecificAggregates", ID: &iRecommendationPillarSpecificAggregates, Members: &mRecommendationPillarSpecificAggregates, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSummary_pillarSpecificAggregates})
-var sRecommendationSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommendationSummary_createdAt})
-var sRecommendationSummary_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &pTimestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommendationSummary_lastUpdatedAt})
-var sRecommendationSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AccountRecommendationArn, Type: smithy.ShapeTypeString, Ext: &eRecommendationSummary_arn})
-var sRecommendationSummary_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &iStatusReason, Members: &mStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationSummary_statusReason})
-var s_RecommendationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationSummaryList, Members: &m_RecommendationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RecommendationSummaryList})
-var s_RecommendationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationSummary, Members: &mRecommendationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationSummaryList_member})
-var sRecommendationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationType, Members: &mRecommendationType, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationType})
-var sRecommendationType_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationType_STANDARD})
-var sRecommendationType_PRIORITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIORITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationType_PRIORITY})
-var s_RecommendationUpdateReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationUpdateReason, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_RecommendationUpdateReason})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceStatus, Members: &mResourceStatus, Type: smithy.ShapeTypeEnum, Ext: &eResourceStatus})
-var sResourceStatus_OK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceStatus_OK})
-var sResourceStatus_WARNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WARNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceStatus_WARNING})
-var sResourceStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceStatus_ERROR})
-var sStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatusReason, Members: &mStatusReason, Type: smithy.ShapeTypeEnum, Ext: &eStatusReason})
-var sStatusReason_NO_DATA_OK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_DATA_OK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusReason_NO_DATA_OK})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_StringMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringMap, Members: &m_StringMap, Type: smithy.ShapeTypeMap, Ext: &e_StringMap})
-var s_StringMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringMap_key})
-var s_StringMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringMap_value})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sUpdateRecommendationLifecycleStage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecommendationLifecycleStage, Members: &mUpdateRecommendationLifecycleStage, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRecommendationLifecycleStage})
-var sUpdateRecommendationLifecycleStage_PENDING_RESPONSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_RESPONSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationLifecycleStage_PENDING_RESPONSE})
-var sUpdateRecommendationLifecycleStage_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationLifecycleStage_IN_PROGRESS})
-var sUpdateRecommendationLifecycleStage_DISMISSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISMISSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationLifecycleStage_DISMISSED})
-var sUpdateRecommendationLifecycleStage_RESOLVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOLVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationLifecycleStage_RESOLVED})
-var sUpdateRecommendationLifecycleStageReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecommendationLifecycleStageReasonCode, Members: &mUpdateRecommendationLifecycleStageReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRecommendationLifecycleStageReasonCode})
-var sUpdateRecommendationLifecycleStageReasonCode_NON_CRITICAL_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_CRITICAL_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationLifecycleStageReasonCode_NON_CRITICAL_ACCOUNT})
-var sUpdateRecommendationLifecycleStageReasonCode_TEMPORARY_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEMPORARY_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationLifecycleStageReasonCode_TEMPORARY_ACCOUNT})
-var sUpdateRecommendationLifecycleStageReasonCode_VALID_BUSINESS_CASE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALID_BUSINESS_CASE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationLifecycleStageReasonCode_VALID_BUSINESS_CASE})
-var sUpdateRecommendationLifecycleStageReasonCode_OTHER_METHODS_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER_METHODS_AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationLifecycleStageReasonCode_OTHER_METHODS_AVAILABLE})
-var sUpdateRecommendationLifecycleStageReasonCode_LOW_PRIORITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW_PRIORITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationLifecycleStageReasonCode_LOW_PRIORITY})
-var sUpdateRecommendationLifecycleStageReasonCode_NOT_APPLICABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_APPLICABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationLifecycleStageReasonCode_NOT_APPLICABLE})
-var sUpdateRecommendationLifecycleStageReasonCode_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationLifecycleStageReasonCode_OTHER})
-var sUpdateRecommendationResourceExclusionError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecommendationResourceExclusionError, Members: &mUpdateRecommendationResourceExclusionError, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationResourceExclusionError})
-var sUpdateRecommendationResourceExclusionError_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RecommendationResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRecommendationResourceExclusionError_arn})
-var sUpdateRecommendationResourceExclusionError_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateRecommendationResourceExclusionError_errorCode})
-var sUpdateRecommendationResourceExclusionError_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateRecommendationResourceExclusionError_errorMessage})
-var s_UpdateRecommendationResourceExclusionErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateRecommendationResourceExclusionErrorList, Members: &m_UpdateRecommendationResourceExclusionErrorList, Type: smithy.ShapeTypeList, Ext: &e_UpdateRecommendationResourceExclusionErrorList})
-var s_UpdateRecommendationResourceExclusionErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdateRecommendationResourceExclusionError, Members: &mUpdateRecommendationResourceExclusionError, Type: smithy.ShapeTypeStructure, Ext: &e_UpdateRecommendationResourceExclusionErrorList_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sBatchUpdateRecommendationResourceExclusionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateRecommendationResourceExclusionRequest, Members: &mBatchUpdateRecommendationResourceExclusionRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateRecommendationResourceExclusionRequest})
-var sBatchUpdateRecommendationResourceExclusionRequest_recommendationResourceExclusions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationResourceExclusions", ID: &i_RecommendationResourceExclusionList, Members: &m_RecommendationResourceExclusionList, Type: smithy.ShapeTypeList, Ext: &eBatchUpdateRecommendationResourceExclusionRequest_recommendationResourceExclusions})
-var sBatchUpdateRecommendationResourceExclusionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateRecommendationResourceExclusionResponse, Members: &mBatchUpdateRecommendationResourceExclusionResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateRecommendationResourceExclusionResponse})
-var sBatchUpdateRecommendationResourceExclusionResponse_batchUpdateRecommendationResourceExclusionErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "batchUpdateRecommendationResourceExclusionErrors", ID: &i_UpdateRecommendationResourceExclusionErrorList, Members: &m_UpdateRecommendationResourceExclusionErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchUpdateRecommendationResourceExclusionResponse_batchUpdateRecommendationResourceExclusionErrors})
-var sGetOrganizationRecommendationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOrganizationRecommendationRequest, Members: &mGetOrganizationRecommendationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetOrganizationRecommendationRequest})
-var sGetOrganizationRecommendationRequest_organizationRecommendationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationRecommendationIdentifier", ID: &i_OrganizationRecommendationIdentifier, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eGetOrganizationRecommendationRequest_organizationRecommendationIdentifier})
-var sGetOrganizationRecommendationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOrganizationRecommendationResponse, Members: &mGetOrganizationRecommendationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetOrganizationRecommendationResponse})
-var sGetOrganizationRecommendationResponse_organizationRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationRecommendation", ID: &iOrganizationRecommendation, Members: &mOrganizationRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eGetOrganizationRecommendationResponse_organizationRecommendation})
-var sGetRecommendationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecommendationRequest, Members: &mGetRecommendationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRecommendationRequest})
-var sGetRecommendationRequest_recommendationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationIdentifier", ID: &i_AccountRecommendationIdentifier, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eGetRecommendationRequest_recommendationIdentifier})
-var sGetRecommendationRequest_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &iRecommendationLanguage, Members: &mRecommendationLanguage, Traits: &t22, Type: smithy.ShapeTypeEnum, Ext: &eGetRecommendationRequest_language})
-var sGetRecommendationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecommendationResponse, Members: &mGetRecommendationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRecommendationResponse})
-var sGetRecommendationResponse_recommendation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendation", ID: &iRecommendation, Members: &mRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eGetRecommendationResponse_recommendation})
-var sListChecksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChecksRequest, Members: &mListChecksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListChecksRequest})
-var sListChecksRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListChecksRequest_nextToken})
-var sListChecksRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eListChecksRequest_maxResults})
-var sListChecksRequest_pillar = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillar", ID: &iRecommendationPillar, Members: &mRecommendationPillar, Traits: &t25, Type: smithy.ShapeTypeEnum, Ext: &eListChecksRequest_pillar})
-var sListChecksRequest_awsService = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsService", ID: &i_RecommendationAwsService, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eListChecksRequest_awsService})
-var sListChecksRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iRecommendationSource, Members: &mRecommendationSource, Traits: &t27, Type: smithy.ShapeTypeEnum, Ext: &eListChecksRequest_source})
-var sListChecksRequest_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &iRecommendationLanguage, Members: &mRecommendationLanguage, Traits: &t22, Type: smithy.ShapeTypeEnum, Ext: &eListChecksRequest_language})
-var sListChecksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChecksResponse, Members: &mListChecksResponse, Type: smithy.ShapeTypeStructure, Ext: &eListChecksResponse})
-var sListChecksResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListChecksResponse_nextToken})
-var sListChecksResponse_checkSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkSummaries", ID: &i_CheckSummaryList, Members: &m_CheckSummaryList, Type: smithy.ShapeTypeList, Ext: &eListChecksResponse_checkSummaries})
-var sListOrganizationRecommendationAccountsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationRecommendationAccountsRequest, Members: &mListOrganizationRecommendationAccountsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationRecommendationAccountsRequest})
-var sListOrganizationRecommendationAccountsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationAccountsRequest_nextToken})
-var sListOrganizationRecommendationAccountsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eListOrganizationRecommendationAccountsRequest_maxResults})
-var sListOrganizationRecommendationAccountsRequest_organizationRecommendationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationRecommendationIdentifier", ID: &i_OrganizationRecommendationIdentifier, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationAccountsRequest_organizationRecommendationIdentifier})
-var sListOrganizationRecommendationAccountsRequest_affectedAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "affectedAccountId", ID: &i_AccountId, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationAccountsRequest_affectedAccountId})
-var sListOrganizationRecommendationAccountsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationRecommendationAccountsResponse, Members: &mListOrganizationRecommendationAccountsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationRecommendationAccountsResponse})
-var sListOrganizationRecommendationAccountsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationAccountsResponse_nextToken})
-var sListOrganizationRecommendationAccountsResponse_accountRecommendationLifecycleSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountRecommendationLifecycleSummaries", ID: &i_AccountRecommendationLifecycleSummaryList, Members: &m_AccountRecommendationLifecycleSummaryList, Type: smithy.ShapeTypeList, Ext: &eListOrganizationRecommendationAccountsResponse_accountRecommendationLifecycleSummaries})
-var sListOrganizationRecommendationResourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationRecommendationResourcesRequest, Members: &mListOrganizationRecommendationResourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationRecommendationResourcesRequest})
-var sListOrganizationRecommendationResourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationResourcesRequest_nextToken})
-var sListOrganizationRecommendationResourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eListOrganizationRecommendationResourcesRequest_maxResults})
-var sListOrganizationRecommendationResourcesRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iResourceStatus, Members: &mResourceStatus, Traits: &t29, Type: smithy.ShapeTypeEnum, Ext: &eListOrganizationRecommendationResourcesRequest_status})
-var sListOrganizationRecommendationResourcesRequest_exclusionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exclusionStatus", ID: &iExclusionStatus, Members: &mExclusionStatus, Traits: &t30, Type: smithy.ShapeTypeEnum, Ext: &eListOrganizationRecommendationResourcesRequest_exclusionStatus})
-var sListOrganizationRecommendationResourcesRequest_regionCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regionCode", ID: &pString, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationResourcesRequest_regionCode})
-var sListOrganizationRecommendationResourcesRequest_organizationRecommendationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationRecommendationIdentifier", ID: &i_OrganizationRecommendationIdentifier, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationResourcesRequest_organizationRecommendationIdentifier})
-var sListOrganizationRecommendationResourcesRequest_affectedAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "affectedAccountId", ID: &i_AccountId, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationResourcesRequest_affectedAccountId})
-var sListOrganizationRecommendationResourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationRecommendationResourcesResponse, Members: &mListOrganizationRecommendationResourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationRecommendationResourcesResponse})
-var sListOrganizationRecommendationResourcesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationResourcesResponse_nextToken})
-var sListOrganizationRecommendationResourcesResponse_organizationRecommendationResourceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationRecommendationResourceSummaries", ID: &i_OrganizationRecommendationResourceSummaryList, Members: &m_OrganizationRecommendationResourceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListOrganizationRecommendationResourcesResponse_organizationRecommendationResourceSummaries})
-var sListOrganizationRecommendationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationRecommendationsRequest, Members: &mListOrganizationRecommendationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationRecommendationsRequest})
-var sListOrganizationRecommendationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationsRequest_nextToken})
-var sListOrganizationRecommendationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eListOrganizationRecommendationsRequest_maxResults})
-var sListOrganizationRecommendationsRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iRecommendationType, Members: &mRecommendationType, Traits: &t32, Type: smithy.ShapeTypeEnum, Ext: &eListOrganizationRecommendationsRequest_type})
-var sListOrganizationRecommendationsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRecommendationStatus, Members: &mRecommendationStatus, Traits: &t29, Type: smithy.ShapeTypeEnum, Ext: &eListOrganizationRecommendationsRequest_status})
-var sListOrganizationRecommendationsRequest_pillar = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillar", ID: &iRecommendationPillar, Members: &mRecommendationPillar, Traits: &t25, Type: smithy.ShapeTypeEnum, Ext: &eListOrganizationRecommendationsRequest_pillar})
-var sListOrganizationRecommendationsRequest_awsService = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsService", ID: &i_RecommendationAwsService, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationsRequest_awsService})
-var sListOrganizationRecommendationsRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iRecommendationSource, Members: &mRecommendationSource, Traits: &t27, Type: smithy.ShapeTypeEnum, Ext: &eListOrganizationRecommendationsRequest_source})
-var sListOrganizationRecommendationsRequest_checkIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkIdentifier", ID: &i_CheckIdentifier, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationsRequest_checkIdentifier})
-var sListOrganizationRecommendationsRequest_afterLastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "afterLastUpdatedAt", ID: &pTimestamp, Traits: &t34, Type: smithy.ShapeTypeTimestamp, Ext: &eListOrganizationRecommendationsRequest_afterLastUpdatedAt})
-var sListOrganizationRecommendationsRequest_beforeLastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "beforeLastUpdatedAt", ID: &pTimestamp, Traits: &t35, Type: smithy.ShapeTypeTimestamp, Ext: &eListOrganizationRecommendationsRequest_beforeLastUpdatedAt})
-var sListOrganizationRecommendationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationRecommendationsResponse, Members: &mListOrganizationRecommendationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationRecommendationsResponse})
-var sListOrganizationRecommendationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListOrganizationRecommendationsResponse_nextToken})
-var sListOrganizationRecommendationsResponse_organizationRecommendationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationRecommendationSummaries", ID: &i_OrganizationRecommendationSummaryList, Members: &m_OrganizationRecommendationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListOrganizationRecommendationsResponse_organizationRecommendationSummaries})
-var sListRecommendationResourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationResourcesRequest, Members: &mListRecommendationResourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationResourcesRequest})
-var sListRecommendationResourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListRecommendationResourcesRequest_nextToken})
-var sListRecommendationResourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eListRecommendationResourcesRequest_maxResults})
-var sListRecommendationResourcesRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iResourceStatus, Members: &mResourceStatus, Traits: &t29, Type: smithy.ShapeTypeEnum, Ext: &eListRecommendationResourcesRequest_status})
-var sListRecommendationResourcesRequest_exclusionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exclusionStatus", ID: &iExclusionStatus, Members: &mExclusionStatus, Traits: &t30, Type: smithy.ShapeTypeEnum, Ext: &eListRecommendationResourcesRequest_exclusionStatus})
-var sListRecommendationResourcesRequest_regionCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regionCode", ID: &pString, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListRecommendationResourcesRequest_regionCode})
-var sListRecommendationResourcesRequest_recommendationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationIdentifier", ID: &i_AccountRecommendationIdentifier, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eListRecommendationResourcesRequest_recommendationIdentifier})
-var sListRecommendationResourcesRequest_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &iRecommendationLanguage, Members: &mRecommendationLanguage, Traits: &t22, Type: smithy.ShapeTypeEnum, Ext: &eListRecommendationResourcesRequest_language})
-var sListRecommendationResourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationResourcesResponse, Members: &mListRecommendationResourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationResourcesResponse})
-var sListRecommendationResourcesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRecommendationResourcesResponse_nextToken})
-var sListRecommendationResourcesResponse_recommendationResourceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationResourceSummaries", ID: &i_RecommendationResourceSummaryList, Members: &m_RecommendationResourceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRecommendationResourcesResponse_recommendationResourceSummaries})
-var sListRecommendationsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationsForResourceRequest, Members: &mListRecommendationsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationsForResourceRequest})
-var sListRecommendationsForResourceRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsForResourceRequest_nextToken})
-var sListRecommendationsForResourceRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eListRecommendationsForResourceRequest_maxResults})
-var sListRecommendationsForResourceRequest_awsResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsResourceArn", ID: &i_AwsResourceArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsForResourceRequest_awsResourceArn})
-var sListRecommendationsForResourceRequest_pillar = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillar", ID: &iRecommendationPillar, Members: &mRecommendationPillar, Traits: &t25, Type: smithy.ShapeTypeEnum, Ext: &eListRecommendationsForResourceRequest_pillar})
-var sListRecommendationsForResourceRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iResourceStatus, Members: &mResourceStatus, Traits: &t29, Type: smithy.ShapeTypeEnum, Ext: &eListRecommendationsForResourceRequest_status})
-var sListRecommendationsForResourceRequest_checkArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkArn", ID: &i_CheckArn, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsForResourceRequest_checkArn})
-var sListRecommendationsForResourceRequest_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &iRecommendationLanguage, Members: &mRecommendationLanguage, Traits: &t22, Type: smithy.ShapeTypeEnum, Ext: &eListRecommendationsForResourceRequest_language})
-var sListRecommendationsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationsForResourceResponse, Members: &mListRecommendationsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationsForResourceResponse})
-var sListRecommendationsForResourceResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsForResourceResponse_nextToken})
-var sListRecommendationsForResourceResponse_recommendationForResourceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationForResourceSummaries", ID: &i_RecommendationForResourceSummaryList, Members: &m_RecommendationForResourceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRecommendationsForResourceResponse_recommendationForResourceSummaries})
-var sListRecommendationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationsRequest, Members: &mListRecommendationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationsRequest})
-var sListRecommendationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsRequest_nextToken})
-var sListRecommendationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eListRecommendationsRequest_maxResults})
-var sListRecommendationsRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iRecommendationType, Members: &mRecommendationType, Traits: &t32, Type: smithy.ShapeTypeEnum, Ext: &eListRecommendationsRequest_type})
-var sListRecommendationsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRecommendationStatus, Members: &mRecommendationStatus, Traits: &t29, Type: smithy.ShapeTypeEnum, Ext: &eListRecommendationsRequest_status})
-var sListRecommendationsRequest_pillar = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pillar", ID: &iRecommendationPillar, Members: &mRecommendationPillar, Traits: &t25, Type: smithy.ShapeTypeEnum, Ext: &eListRecommendationsRequest_pillar})
-var sListRecommendationsRequest_awsService = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsService", ID: &i_RecommendationAwsService, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsRequest_awsService})
-var sListRecommendationsRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iRecommendationSource, Members: &mRecommendationSource, Traits: &t27, Type: smithy.ShapeTypeEnum, Ext: &eListRecommendationsRequest_source})
-var sListRecommendationsRequest_checkIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkIdentifier", ID: &i_CheckIdentifier, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsRequest_checkIdentifier})
-var sListRecommendationsRequest_afterLastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "afterLastUpdatedAt", ID: &pTimestamp, Traits: &t34, Type: smithy.ShapeTypeTimestamp, Ext: &eListRecommendationsRequest_afterLastUpdatedAt})
-var sListRecommendationsRequest_beforeLastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "beforeLastUpdatedAt", ID: &pTimestamp, Traits: &t35, Type: smithy.ShapeTypeTimestamp, Ext: &eListRecommendationsRequest_beforeLastUpdatedAt})
-var sListRecommendationsRequest_language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "language", ID: &iRecommendationLanguage, Members: &mRecommendationLanguage, Traits: &t22, Type: smithy.ShapeTypeEnum, Ext: &eListRecommendationsRequest_language})
-var sListRecommendationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationsResponse, Members: &mListRecommendationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationsResponse})
-var sListRecommendationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsResponse_nextToken})
-var sListRecommendationsResponse_recommendationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationSummaries", ID: &i_RecommendationSummaryList, Members: &m_RecommendationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListRecommendationsResponse_recommendationSummaries})
-var sUpdateOrganizationRecommendationLifecycleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOrganizationRecommendationLifecycleRequest, Members: &mUpdateOrganizationRecommendationLifecycleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOrganizationRecommendationLifecycleRequest})
-var sUpdateOrganizationRecommendationLifecycleRequest_lifecycleStage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecycleStage", ID: &iUpdateRecommendationLifecycleStage, Members: &mUpdateRecommendationLifecycleStage, Type: smithy.ShapeTypeEnum, Ext: &eUpdateOrganizationRecommendationLifecycleRequest_lifecycleStage})
-var sUpdateOrganizationRecommendationLifecycleRequest_updateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateReason", ID: &i_RecommendationUpdateReason, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eUpdateOrganizationRecommendationLifecycleRequest_updateReason})
-var sUpdateOrganizationRecommendationLifecycleRequest_updateReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateReasonCode", ID: &iUpdateRecommendationLifecycleStageReasonCode, Members: &mUpdateRecommendationLifecycleStageReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateOrganizationRecommendationLifecycleRequest_updateReasonCode})
-var sUpdateOrganizationRecommendationLifecycleRequest_organizationRecommendationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationRecommendationIdentifier", ID: &i_OrganizationRecommendationIdentifier, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eUpdateOrganizationRecommendationLifecycleRequest_organizationRecommendationIdentifier})
-var sUpdateRecommendationLifecycleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRecommendationLifecycleRequest, Members: &mUpdateRecommendationLifecycleRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRecommendationLifecycleRequest})
-var sUpdateRecommendationLifecycleRequest_lifecycleStage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lifecycleStage", ID: &iUpdateRecommendationLifecycleStage, Members: &mUpdateRecommendationLifecycleStage, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRecommendationLifecycleRequest_lifecycleStage})
-var sUpdateRecommendationLifecycleRequest_updateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateReason", ID: &i_RecommendationUpdateReason, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eUpdateRecommendationLifecycleRequest_updateReason})
-var sUpdateRecommendationLifecycleRequest_updateReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateReasonCode", ID: &iUpdateRecommendationLifecycleStageReasonCode, Members: &mUpdateRecommendationLifecycleStageReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRecommendationLifecycleRequest_updateReasonCode})
-var sUpdateRecommendationLifecycleRequest_recommendationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationIdentifier", ID: &i_AccountRecommendationIdentifier, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eUpdateRecommendationLifecycleRequest_recommendationIdentifier})
-
-var BatchUpdateRecommendationResourceExclusion = &sBatchUpdateRecommendationResourceExclusion
-
-var GetOrganizationRecommendation = &sGetOrganizationRecommendation
-
-var GetRecommendation = &sGetRecommendation
-
-var ListChecks = &sListChecks
-
-var ListOrganizationRecommendationAccounts = &sListOrganizationRecommendationAccounts
-
-var ListOrganizationRecommendationResources = &sListOrganizationRecommendationResources
-
-var ListOrganizationRecommendations = &sListOrganizationRecommendations
-
-var ListRecommendationResources = &sListRecommendationResources
-
-var ListRecommendations = &sListRecommendations
-
-var ListRecommendationsForResource = &sListRecommendationsForResource
-
-var UpdateOrganizationRecommendationLifecycle = &sUpdateOrganizationRecommendationLifecycle
-
-var UpdateRecommendationLifecycle = &sUpdateRecommendationLifecycle
-
-var _TrustedAdvisor = &s_TrustedAdvisor
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AccountId = &s_AccountId
-
-var _AccountRecommendationArn = &s_AccountRecommendationArn
-
-var _AccountRecommendationIdentifier = &s_AccountRecommendationIdentifier
-
-var AccountRecommendationLifecycleSummary = &sAccountRecommendationLifecycleSummary
-var AccountRecommendationLifecycleSummary_accountId = &sAccountRecommendationLifecycleSummary_accountId
-var AccountRecommendationLifecycleSummary_accountRecommendationArn = &sAccountRecommendationLifecycleSummary_accountRecommendationArn
-var AccountRecommendationLifecycleSummary_lifecycleStage = &sAccountRecommendationLifecycleSummary_lifecycleStage
-var AccountRecommendationLifecycleSummary_updatedOnBehalfOf = &sAccountRecommendationLifecycleSummary_updatedOnBehalfOf
-var AccountRecommendationLifecycleSummary_updatedOnBehalfOfJobTitle = &sAccountRecommendationLifecycleSummary_updatedOnBehalfOfJobTitle
-var AccountRecommendationLifecycleSummary_updateReason = &sAccountRecommendationLifecycleSummary_updateReason
-var AccountRecommendationLifecycleSummary_updateReasonCode = &sAccountRecommendationLifecycleSummary_updateReasonCode
-var AccountRecommendationLifecycleSummary_lastUpdatedAt = &sAccountRecommendationLifecycleSummary_lastUpdatedAt
-
-var _AccountRecommendationLifecycleSummaryList = &s_AccountRecommendationLifecycleSummaryList
-var _AccountRecommendationLifecycleSummaryList_member = &s_AccountRecommendationLifecycleSummaryList_member
-
-var _AwsResourceArn = &s_AwsResourceArn
-
-var _CheckArn = &s_CheckArn
-
-var _CheckIdentifier = &s_CheckIdentifier
-
-var CheckSummary = &sCheckSummary
-var CheckSummary_id = &sCheckSummary_id
-var CheckSummary_arn = &sCheckSummary_arn
-var CheckSummary_name = &sCheckSummary_name
-var CheckSummary_description = &sCheckSummary_description
-var CheckSummary_pillars = &sCheckSummary_pillars
-var CheckSummary_awsServices = &sCheckSummary_awsServices
-var CheckSummary_source = &sCheckSummary_source
-var CheckSummary_metadata = &sCheckSummary_metadata
-var CheckSummary_resourceArnQueryable = &sCheckSummary_resourceArnQueryable
-var CheckSummary_awsResourceTypes = &sCheckSummary_awsResourceTypes
-var CheckSummary_checkGranularity = &sCheckSummary_checkGranularity
-var CheckSummary_recommendationId = &sCheckSummary_recommendationId
-
-var _CheckSummaryList = &s_CheckSummaryList
-var _CheckSummaryList_member = &s_CheckSummaryList_member
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var ExclusionStatus = &sExclusionStatus
-var ExclusionStatus_EXCLUDED = &sExclusionStatus_EXCLUDED
-var ExclusionStatus_INCLUDED = &sExclusionStatus_INCLUDED
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var OrganizationRecommendation = &sOrganizationRecommendation
-var OrganizationRecommendation_id = &sOrganizationRecommendation_id
-var OrganizationRecommendation_type = &sOrganizationRecommendation_type
-var OrganizationRecommendation_checkArn = &sOrganizationRecommendation_checkArn
-var OrganizationRecommendation_status = &sOrganizationRecommendation_status
-var OrganizationRecommendation_lifecycleStage = &sOrganizationRecommendation_lifecycleStage
-var OrganizationRecommendation_pillars = &sOrganizationRecommendation_pillars
-var OrganizationRecommendation_source = &sOrganizationRecommendation_source
-var OrganizationRecommendation_awsServices = &sOrganizationRecommendation_awsServices
-var OrganizationRecommendation_name = &sOrganizationRecommendation_name
-var OrganizationRecommendation_resourcesAggregates = &sOrganizationRecommendation_resourcesAggregates
-var OrganizationRecommendation_pillarSpecificAggregates = &sOrganizationRecommendation_pillarSpecificAggregates
-var OrganizationRecommendation_createdAt = &sOrganizationRecommendation_createdAt
-var OrganizationRecommendation_lastUpdatedAt = &sOrganizationRecommendation_lastUpdatedAt
-var OrganizationRecommendation_arn = &sOrganizationRecommendation_arn
-var OrganizationRecommendation_description = &sOrganizationRecommendation_description
-var OrganizationRecommendation_createdBy = &sOrganizationRecommendation_createdBy
-var OrganizationRecommendation_updatedOnBehalfOf = &sOrganizationRecommendation_updatedOnBehalfOf
-var OrganizationRecommendation_updatedOnBehalfOfJobTitle = &sOrganizationRecommendation_updatedOnBehalfOfJobTitle
-var OrganizationRecommendation_updateReason = &sOrganizationRecommendation_updateReason
-var OrganizationRecommendation_updateReasonCode = &sOrganizationRecommendation_updateReasonCode
-var OrganizationRecommendation_resolvedAt = &sOrganizationRecommendation_resolvedAt
-
-var _OrganizationRecommendationArn = &s_OrganizationRecommendationArn
-
-var _OrganizationRecommendationIdentifier = &s_OrganizationRecommendationIdentifier
-
-var OrganizationRecommendationResourceSummary = &sOrganizationRecommendationResourceSummary
-var OrganizationRecommendationResourceSummary_id = &sOrganizationRecommendationResourceSummary_id
-var OrganizationRecommendationResourceSummary_arn = &sOrganizationRecommendationResourceSummary_arn
-var OrganizationRecommendationResourceSummary_awsResourceId = &sOrganizationRecommendationResourceSummary_awsResourceId
-var OrganizationRecommendationResourceSummary_regionCode = &sOrganizationRecommendationResourceSummary_regionCode
-var OrganizationRecommendationResourceSummary_status = &sOrganizationRecommendationResourceSummary_status
-var OrganizationRecommendationResourceSummary_metadata = &sOrganizationRecommendationResourceSummary_metadata
-var OrganizationRecommendationResourceSummary_lastUpdatedAt = &sOrganizationRecommendationResourceSummary_lastUpdatedAt
-var OrganizationRecommendationResourceSummary_exclusionStatus = &sOrganizationRecommendationResourceSummary_exclusionStatus
-var OrganizationRecommendationResourceSummary_accountId = &sOrganizationRecommendationResourceSummary_accountId
-var OrganizationRecommendationResourceSummary_recommendationArn = &sOrganizationRecommendationResourceSummary_recommendationArn
-
-var _OrganizationRecommendationResourceSummaryList = &s_OrganizationRecommendationResourceSummaryList
-var _OrganizationRecommendationResourceSummaryList_member = &s_OrganizationRecommendationResourceSummaryList_member
-
-var OrganizationRecommendationSummary = &sOrganizationRecommendationSummary
-var OrganizationRecommendationSummary_id = &sOrganizationRecommendationSummary_id
-var OrganizationRecommendationSummary_type = &sOrganizationRecommendationSummary_type
-var OrganizationRecommendationSummary_checkArn = &sOrganizationRecommendationSummary_checkArn
-var OrganizationRecommendationSummary_status = &sOrganizationRecommendationSummary_status
-var OrganizationRecommendationSummary_lifecycleStage = &sOrganizationRecommendationSummary_lifecycleStage
-var OrganizationRecommendationSummary_pillars = &sOrganizationRecommendationSummary_pillars
-var OrganizationRecommendationSummary_source = &sOrganizationRecommendationSummary_source
-var OrganizationRecommendationSummary_awsServices = &sOrganizationRecommendationSummary_awsServices
-var OrganizationRecommendationSummary_name = &sOrganizationRecommendationSummary_name
-var OrganizationRecommendationSummary_resourcesAggregates = &sOrganizationRecommendationSummary_resourcesAggregates
-var OrganizationRecommendationSummary_pillarSpecificAggregates = &sOrganizationRecommendationSummary_pillarSpecificAggregates
-var OrganizationRecommendationSummary_createdAt = &sOrganizationRecommendationSummary_createdAt
-var OrganizationRecommendationSummary_lastUpdatedAt = &sOrganizationRecommendationSummary_lastUpdatedAt
-var OrganizationRecommendationSummary_arn = &sOrganizationRecommendationSummary_arn
-
-var _OrganizationRecommendationSummaryList = &s_OrganizationRecommendationSummaryList
-var _OrganizationRecommendationSummaryList_member = &s_OrganizationRecommendationSummaryList_member
-
-var Recommendation = &sRecommendation
-var Recommendation_id = &sRecommendation_id
-var Recommendation_type = &sRecommendation_type
-var Recommendation_checkArn = &sRecommendation_checkArn
-var Recommendation_status = &sRecommendation_status
-var Recommendation_lifecycleStage = &sRecommendation_lifecycleStage
-var Recommendation_pillars = &sRecommendation_pillars
-var Recommendation_source = &sRecommendation_source
-var Recommendation_awsServices = &sRecommendation_awsServices
-var Recommendation_name = &sRecommendation_name
-var Recommendation_resourcesAggregates = &sRecommendation_resourcesAggregates
-var Recommendation_pillarSpecificAggregates = &sRecommendation_pillarSpecificAggregates
-var Recommendation_createdAt = &sRecommendation_createdAt
-var Recommendation_lastUpdatedAt = &sRecommendation_lastUpdatedAt
-var Recommendation_arn = &sRecommendation_arn
-var Recommendation_statusReason = &sRecommendation_statusReason
-var Recommendation_description = &sRecommendation_description
-var Recommendation_createdBy = &sRecommendation_createdBy
-var Recommendation_updatedOnBehalfOf = &sRecommendation_updatedOnBehalfOf
-var Recommendation_updatedOnBehalfOfJobTitle = &sRecommendation_updatedOnBehalfOfJobTitle
-var Recommendation_updateReason = &sRecommendation_updateReason
-var Recommendation_updateReasonCode = &sRecommendation_updateReasonCode
-var Recommendation_resolvedAt = &sRecommendation_resolvedAt
-
-var _RecommendationAwsService = &s_RecommendationAwsService
-
-var _RecommendationAwsServiceList = &s_RecommendationAwsServiceList
-var _RecommendationAwsServiceList_member = &s_RecommendationAwsServiceList_member
-
-var RecommendationCostOptimizingAggregates = &sRecommendationCostOptimizingAggregates
-var RecommendationCostOptimizingAggregates_estimatedMonthlySavings = &sRecommendationCostOptimizingAggregates_estimatedMonthlySavings
-var RecommendationCostOptimizingAggregates_estimatedPercentMonthlySavings = &sRecommendationCostOptimizingAggregates_estimatedPercentMonthlySavings
-
-var RecommendationForResourceSummary = &sRecommendationForResourceSummary
-var RecommendationForResourceSummary_checkArn = &sRecommendationForResourceSummary_checkArn
-var RecommendationForResourceSummary_recommendationArn = &sRecommendationForResourceSummary_recommendationArn
-var RecommendationForResourceSummary_awsResourceArn = &sRecommendationForResourceSummary_awsResourceArn
-var RecommendationForResourceSummary_status = &sRecommendationForResourceSummary_status
-var RecommendationForResourceSummary_lastUpdatedAt = &sRecommendationForResourceSummary_lastUpdatedAt
-var RecommendationForResourceSummary_exclusionStatus = &sRecommendationForResourceSummary_exclusionStatus
-var RecommendationForResourceSummary_metadata = &sRecommendationForResourceSummary_metadata
-var RecommendationForResourceSummary_pillars = &sRecommendationForResourceSummary_pillars
-
-var _RecommendationForResourceSummaryList = &s_RecommendationForResourceSummaryList
-var _RecommendationForResourceSummaryList_member = &s_RecommendationForResourceSummaryList_member
-
-var RecommendationLanguage = &sRecommendationLanguage
-var RecommendationLanguage_ENGLISH = &sRecommendationLanguage_ENGLISH
-var RecommendationLanguage_JAPANESE = &sRecommendationLanguage_JAPANESE
-var RecommendationLanguage_CHINESE = &sRecommendationLanguage_CHINESE
-var RecommendationLanguage_FRENCH = &sRecommendationLanguage_FRENCH
-var RecommendationLanguage_GERMAN = &sRecommendationLanguage_GERMAN
-var RecommendationLanguage_KOREAN = &sRecommendationLanguage_KOREAN
-var RecommendationLanguage_TRADITIONAL_CHINESE = &sRecommendationLanguage_TRADITIONAL_CHINESE
-var RecommendationLanguage_ITALIAN = &sRecommendationLanguage_ITALIAN
-var RecommendationLanguage_SPANISH = &sRecommendationLanguage_SPANISH
-var RecommendationLanguage_BRAZILIAN_PORTUGUESE = &sRecommendationLanguage_BRAZILIAN_PORTUGUESE
-var RecommendationLanguage_BAHASA_INDONESIA = &sRecommendationLanguage_BAHASA_INDONESIA
-
-var RecommendationLifecycleStage = &sRecommendationLifecycleStage
-var RecommendationLifecycleStage_IN_PROGRESS = &sRecommendationLifecycleStage_IN_PROGRESS
-var RecommendationLifecycleStage_PENDING_RESPONSE = &sRecommendationLifecycleStage_PENDING_RESPONSE
-var RecommendationLifecycleStage_DISMISSED = &sRecommendationLifecycleStage_DISMISSED
-var RecommendationLifecycleStage_RESOLVED = &sRecommendationLifecycleStage_RESOLVED
-
-var RecommendationPillar = &sRecommendationPillar
-var RecommendationPillar_COST_OPTIMIZING = &sRecommendationPillar_COST_OPTIMIZING
-var RecommendationPillar_PERFORMANCE = &sRecommendationPillar_PERFORMANCE
-var RecommendationPillar_SECURITY = &sRecommendationPillar_SECURITY
-var RecommendationPillar_SERVICE_LIMITS = &sRecommendationPillar_SERVICE_LIMITS
-var RecommendationPillar_FAULT_TOLERANCE = &sRecommendationPillar_FAULT_TOLERANCE
-var RecommendationPillar_OPERATIONAL_EXCELLENCE = &sRecommendationPillar_OPERATIONAL_EXCELLENCE
-
-var _RecommendationPillarList = &s_RecommendationPillarList
-var _RecommendationPillarList_member = &s_RecommendationPillarList_member
-
-var RecommendationPillarSpecificAggregates = &sRecommendationPillarSpecificAggregates
-var RecommendationPillarSpecificAggregates_costOptimizing = &sRecommendationPillarSpecificAggregates_costOptimizing
-
-var _RecommendationRegionCode = &s_RecommendationRegionCode
-
-var _RecommendationResourceArn = &s_RecommendationResourceArn
-
-var RecommendationResourceExclusion = &sRecommendationResourceExclusion
-var RecommendationResourceExclusion_arn = &sRecommendationResourceExclusion_arn
-var RecommendationResourceExclusion_isExcluded = &sRecommendationResourceExclusion_isExcluded
-
-var _RecommendationResourceExclusionList = &s_RecommendationResourceExclusionList
-var _RecommendationResourceExclusionList_member = &s_RecommendationResourceExclusionList_member
-
-var RecommendationResourcesAggregates = &sRecommendationResourcesAggregates
-var RecommendationResourcesAggregates_okCount = &sRecommendationResourcesAggregates_okCount
-var RecommendationResourcesAggregates_warningCount = &sRecommendationResourcesAggregates_warningCount
-var RecommendationResourcesAggregates_errorCount = &sRecommendationResourcesAggregates_errorCount
-var RecommendationResourcesAggregates_excludedCount = &sRecommendationResourcesAggregates_excludedCount
-
-var RecommendationResourceSummary = &sRecommendationResourceSummary
-var RecommendationResourceSummary_id = &sRecommendationResourceSummary_id
-var RecommendationResourceSummary_arn = &sRecommendationResourceSummary_arn
-var RecommendationResourceSummary_awsResourceId = &sRecommendationResourceSummary_awsResourceId
-var RecommendationResourceSummary_regionCode = &sRecommendationResourceSummary_regionCode
-var RecommendationResourceSummary_status = &sRecommendationResourceSummary_status
-var RecommendationResourceSummary_metadata = &sRecommendationResourceSummary_metadata
-var RecommendationResourceSummary_lastUpdatedAt = &sRecommendationResourceSummary_lastUpdatedAt
-var RecommendationResourceSummary_exclusionStatus = &sRecommendationResourceSummary_exclusionStatus
-var RecommendationResourceSummary_recommendationArn = &sRecommendationResourceSummary_recommendationArn
-
-var _RecommendationResourceSummaryList = &s_RecommendationResourceSummaryList
-var _RecommendationResourceSummaryList_member = &s_RecommendationResourceSummaryList_member
-
-var RecommendationSource = &sRecommendationSource
-var RecommendationSource_AWS_CONFIG = &sRecommendationSource_AWS_CONFIG
-var RecommendationSource_COMPUTE_OPTIMIZER = &sRecommendationSource_COMPUTE_OPTIMIZER
-var RecommendationSource_COST_EXPLORER = &sRecommendationSource_COST_EXPLORER
-var RecommendationSource_LSE = &sRecommendationSource_LSE
-var RecommendationSource_MANUAL = &sRecommendationSource_MANUAL
-var RecommendationSource_PSE = &sRecommendationSource_PSE
-var RecommendationSource_RDS = &sRecommendationSource_RDS
-var RecommendationSource_RESILIENCE = &sRecommendationSource_RESILIENCE
-var RecommendationSource_RESILIENCE_HUB = &sRecommendationSource_RESILIENCE_HUB
-var RecommendationSource_SECURITY_HUB = &sRecommendationSource_SECURITY_HUB
-var RecommendationSource_STIR = &sRecommendationSource_STIR
-var RecommendationSource_TA_CHECK = &sRecommendationSource_TA_CHECK
-var RecommendationSource_WELL_ARCHITECTED = &sRecommendationSource_WELL_ARCHITECTED
-var RecommendationSource_COST_OPTIMIZATION_HUB = &sRecommendationSource_COST_OPTIMIZATION_HUB
-
-var RecommendationStatus = &sRecommendationStatus
-var RecommendationStatus_OK = &sRecommendationStatus_OK
-var RecommendationStatus_WARNING = &sRecommendationStatus_WARNING
-var RecommendationStatus_ERROR = &sRecommendationStatus_ERROR
-
-var RecommendationSummary = &sRecommendationSummary
-var RecommendationSummary_id = &sRecommendationSummary_id
-var RecommendationSummary_type = &sRecommendationSummary_type
-var RecommendationSummary_checkArn = &sRecommendationSummary_checkArn
-var RecommendationSummary_status = &sRecommendationSummary_status
-var RecommendationSummary_lifecycleStage = &sRecommendationSummary_lifecycleStage
-var RecommendationSummary_pillars = &sRecommendationSummary_pillars
-var RecommendationSummary_source = &sRecommendationSummary_source
-var RecommendationSummary_awsServices = &sRecommendationSummary_awsServices
-var RecommendationSummary_name = &sRecommendationSummary_name
-var RecommendationSummary_resourcesAggregates = &sRecommendationSummary_resourcesAggregates
-var RecommendationSummary_pillarSpecificAggregates = &sRecommendationSummary_pillarSpecificAggregates
-var RecommendationSummary_createdAt = &sRecommendationSummary_createdAt
-var RecommendationSummary_lastUpdatedAt = &sRecommendationSummary_lastUpdatedAt
-var RecommendationSummary_arn = &sRecommendationSummary_arn
-var RecommendationSummary_statusReason = &sRecommendationSummary_statusReason
-
-var _RecommendationSummaryList = &s_RecommendationSummaryList
-var _RecommendationSummaryList_member = &s_RecommendationSummaryList_member
-
-var RecommendationType = &sRecommendationType
-var RecommendationType_STANDARD = &sRecommendationType_STANDARD
-var RecommendationType_PRIORITY = &sRecommendationType_PRIORITY
-
-var _RecommendationUpdateReason = &s_RecommendationUpdateReason
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var ResourceStatus = &sResourceStatus
-var ResourceStatus_OK = &sResourceStatus_OK
-var ResourceStatus_WARNING = &sResourceStatus_WARNING
-var ResourceStatus_ERROR = &sResourceStatus_ERROR
-
-var StatusReason = &sStatusReason
-var StatusReason_NO_DATA_OK = &sStatusReason_NO_DATA_OK
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var _StringMap = &s_StringMap
-var _StringMap_key = &s_StringMap_key
-var _StringMap_value = &s_StringMap_value
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var UpdateRecommendationLifecycleStage = &sUpdateRecommendationLifecycleStage
-var UpdateRecommendationLifecycleStage_PENDING_RESPONSE = &sUpdateRecommendationLifecycleStage_PENDING_RESPONSE
-var UpdateRecommendationLifecycleStage_IN_PROGRESS = &sUpdateRecommendationLifecycleStage_IN_PROGRESS
-var UpdateRecommendationLifecycleStage_DISMISSED = &sUpdateRecommendationLifecycleStage_DISMISSED
-var UpdateRecommendationLifecycleStage_RESOLVED = &sUpdateRecommendationLifecycleStage_RESOLVED
-
-var UpdateRecommendationLifecycleStageReasonCode = &sUpdateRecommendationLifecycleStageReasonCode
-var UpdateRecommendationLifecycleStageReasonCode_NON_CRITICAL_ACCOUNT = &sUpdateRecommendationLifecycleStageReasonCode_NON_CRITICAL_ACCOUNT
-var UpdateRecommendationLifecycleStageReasonCode_TEMPORARY_ACCOUNT = &sUpdateRecommendationLifecycleStageReasonCode_TEMPORARY_ACCOUNT
-var UpdateRecommendationLifecycleStageReasonCode_VALID_BUSINESS_CASE = &sUpdateRecommendationLifecycleStageReasonCode_VALID_BUSINESS_CASE
-var UpdateRecommendationLifecycleStageReasonCode_OTHER_METHODS_AVAILABLE = &sUpdateRecommendationLifecycleStageReasonCode_OTHER_METHODS_AVAILABLE
-var UpdateRecommendationLifecycleStageReasonCode_LOW_PRIORITY = &sUpdateRecommendationLifecycleStageReasonCode_LOW_PRIORITY
-var UpdateRecommendationLifecycleStageReasonCode_NOT_APPLICABLE = &sUpdateRecommendationLifecycleStageReasonCode_NOT_APPLICABLE
-var UpdateRecommendationLifecycleStageReasonCode_OTHER = &sUpdateRecommendationLifecycleStageReasonCode_OTHER
-
-var UpdateRecommendationResourceExclusionError = &sUpdateRecommendationResourceExclusionError
-var UpdateRecommendationResourceExclusionError_arn = &sUpdateRecommendationResourceExclusionError_arn
-var UpdateRecommendationResourceExclusionError_errorCode = &sUpdateRecommendationResourceExclusionError_errorCode
-var UpdateRecommendationResourceExclusionError_errorMessage = &sUpdateRecommendationResourceExclusionError_errorMessage
-
-var _UpdateRecommendationResourceExclusionErrorList = &s_UpdateRecommendationResourceExclusionErrorList
-var _UpdateRecommendationResourceExclusionErrorList_member = &s_UpdateRecommendationResourceExclusionErrorList_member
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var BatchUpdateRecommendationResourceExclusionRequest = &sBatchUpdateRecommendationResourceExclusionRequest
-var BatchUpdateRecommendationResourceExclusionRequest_recommendationResourceExclusions = &sBatchUpdateRecommendationResourceExclusionRequest_recommendationResourceExclusions
-
-var BatchUpdateRecommendationResourceExclusionResponse = &sBatchUpdateRecommendationResourceExclusionResponse
-var BatchUpdateRecommendationResourceExclusionResponse_batchUpdateRecommendationResourceExclusionErrors = &sBatchUpdateRecommendationResourceExclusionResponse_batchUpdateRecommendationResourceExclusionErrors
-
-var GetOrganizationRecommendationRequest = &sGetOrganizationRecommendationRequest
-var GetOrganizationRecommendationRequest_organizationRecommendationIdentifier = &sGetOrganizationRecommendationRequest_organizationRecommendationIdentifier
-
-var GetOrganizationRecommendationResponse = &sGetOrganizationRecommendationResponse
-var GetOrganizationRecommendationResponse_organizationRecommendation = &sGetOrganizationRecommendationResponse_organizationRecommendation
-
-var GetRecommendationRequest = &sGetRecommendationRequest
-var GetRecommendationRequest_recommendationIdentifier = &sGetRecommendationRequest_recommendationIdentifier
-var GetRecommendationRequest_language = &sGetRecommendationRequest_language
-
-var GetRecommendationResponse = &sGetRecommendationResponse
-var GetRecommendationResponse_recommendation = &sGetRecommendationResponse_recommendation
-
-var ListChecksRequest = &sListChecksRequest
-var ListChecksRequest_nextToken = &sListChecksRequest_nextToken
-var ListChecksRequest_maxResults = &sListChecksRequest_maxResults
-var ListChecksRequest_pillar = &sListChecksRequest_pillar
-var ListChecksRequest_awsService = &sListChecksRequest_awsService
-var ListChecksRequest_source = &sListChecksRequest_source
-var ListChecksRequest_language = &sListChecksRequest_language
-
-var ListChecksResponse = &sListChecksResponse
-var ListChecksResponse_nextToken = &sListChecksResponse_nextToken
-var ListChecksResponse_checkSummaries = &sListChecksResponse_checkSummaries
-
-var ListOrganizationRecommendationAccountsRequest = &sListOrganizationRecommendationAccountsRequest
-var ListOrganizationRecommendationAccountsRequest_nextToken = &sListOrganizationRecommendationAccountsRequest_nextToken
-var ListOrganizationRecommendationAccountsRequest_maxResults = &sListOrganizationRecommendationAccountsRequest_maxResults
-var ListOrganizationRecommendationAccountsRequest_organizationRecommendationIdentifier = &sListOrganizationRecommendationAccountsRequest_organizationRecommendationIdentifier
-var ListOrganizationRecommendationAccountsRequest_affectedAccountId = &sListOrganizationRecommendationAccountsRequest_affectedAccountId
-
-var ListOrganizationRecommendationAccountsResponse = &sListOrganizationRecommendationAccountsResponse
-var ListOrganizationRecommendationAccountsResponse_nextToken = &sListOrganizationRecommendationAccountsResponse_nextToken
-var ListOrganizationRecommendationAccountsResponse_accountRecommendationLifecycleSummaries = &sListOrganizationRecommendationAccountsResponse_accountRecommendationLifecycleSummaries
-
-var ListOrganizationRecommendationResourcesRequest = &sListOrganizationRecommendationResourcesRequest
-var ListOrganizationRecommendationResourcesRequest_nextToken = &sListOrganizationRecommendationResourcesRequest_nextToken
-var ListOrganizationRecommendationResourcesRequest_maxResults = &sListOrganizationRecommendationResourcesRequest_maxResults
-var ListOrganizationRecommendationResourcesRequest_status = &sListOrganizationRecommendationResourcesRequest_status
-var ListOrganizationRecommendationResourcesRequest_exclusionStatus = &sListOrganizationRecommendationResourcesRequest_exclusionStatus
-var ListOrganizationRecommendationResourcesRequest_regionCode = &sListOrganizationRecommendationResourcesRequest_regionCode
-var ListOrganizationRecommendationResourcesRequest_organizationRecommendationIdentifier = &sListOrganizationRecommendationResourcesRequest_organizationRecommendationIdentifier
-var ListOrganizationRecommendationResourcesRequest_affectedAccountId = &sListOrganizationRecommendationResourcesRequest_affectedAccountId
-
-var ListOrganizationRecommendationResourcesResponse = &sListOrganizationRecommendationResourcesResponse
-var ListOrganizationRecommendationResourcesResponse_nextToken = &sListOrganizationRecommendationResourcesResponse_nextToken
-var ListOrganizationRecommendationResourcesResponse_organizationRecommendationResourceSummaries = &sListOrganizationRecommendationResourcesResponse_organizationRecommendationResourceSummaries
-
-var ListOrganizationRecommendationsRequest = &sListOrganizationRecommendationsRequest
-var ListOrganizationRecommendationsRequest_nextToken = &sListOrganizationRecommendationsRequest_nextToken
-var ListOrganizationRecommendationsRequest_maxResults = &sListOrganizationRecommendationsRequest_maxResults
-var ListOrganizationRecommendationsRequest_type = &sListOrganizationRecommendationsRequest_type
-var ListOrganizationRecommendationsRequest_status = &sListOrganizationRecommendationsRequest_status
-var ListOrganizationRecommendationsRequest_pillar = &sListOrganizationRecommendationsRequest_pillar
-var ListOrganizationRecommendationsRequest_awsService = &sListOrganizationRecommendationsRequest_awsService
-var ListOrganizationRecommendationsRequest_source = &sListOrganizationRecommendationsRequest_source
-var ListOrganizationRecommendationsRequest_checkIdentifier = &sListOrganizationRecommendationsRequest_checkIdentifier
-var ListOrganizationRecommendationsRequest_afterLastUpdatedAt = &sListOrganizationRecommendationsRequest_afterLastUpdatedAt
-var ListOrganizationRecommendationsRequest_beforeLastUpdatedAt = &sListOrganizationRecommendationsRequest_beforeLastUpdatedAt
-
-var ListOrganizationRecommendationsResponse = &sListOrganizationRecommendationsResponse
-var ListOrganizationRecommendationsResponse_nextToken = &sListOrganizationRecommendationsResponse_nextToken
-var ListOrganizationRecommendationsResponse_organizationRecommendationSummaries = &sListOrganizationRecommendationsResponse_organizationRecommendationSummaries
-
-var ListRecommendationResourcesRequest = &sListRecommendationResourcesRequest
-var ListRecommendationResourcesRequest_nextToken = &sListRecommendationResourcesRequest_nextToken
-var ListRecommendationResourcesRequest_maxResults = &sListRecommendationResourcesRequest_maxResults
-var ListRecommendationResourcesRequest_status = &sListRecommendationResourcesRequest_status
-var ListRecommendationResourcesRequest_exclusionStatus = &sListRecommendationResourcesRequest_exclusionStatus
-var ListRecommendationResourcesRequest_regionCode = &sListRecommendationResourcesRequest_regionCode
-var ListRecommendationResourcesRequest_recommendationIdentifier = &sListRecommendationResourcesRequest_recommendationIdentifier
-var ListRecommendationResourcesRequest_language = &sListRecommendationResourcesRequest_language
-
-var ListRecommendationResourcesResponse = &sListRecommendationResourcesResponse
-var ListRecommendationResourcesResponse_nextToken = &sListRecommendationResourcesResponse_nextToken
-var ListRecommendationResourcesResponse_recommendationResourceSummaries = &sListRecommendationResourcesResponse_recommendationResourceSummaries
-
-var ListRecommendationsForResourceRequest = &sListRecommendationsForResourceRequest
-var ListRecommendationsForResourceRequest_nextToken = &sListRecommendationsForResourceRequest_nextToken
-var ListRecommendationsForResourceRequest_maxResults = &sListRecommendationsForResourceRequest_maxResults
-var ListRecommendationsForResourceRequest_awsResourceArn = &sListRecommendationsForResourceRequest_awsResourceArn
-var ListRecommendationsForResourceRequest_pillar = &sListRecommendationsForResourceRequest_pillar
-var ListRecommendationsForResourceRequest_status = &sListRecommendationsForResourceRequest_status
-var ListRecommendationsForResourceRequest_checkArn = &sListRecommendationsForResourceRequest_checkArn
-var ListRecommendationsForResourceRequest_language = &sListRecommendationsForResourceRequest_language
-
-var ListRecommendationsForResourceResponse = &sListRecommendationsForResourceResponse
-var ListRecommendationsForResourceResponse_nextToken = &sListRecommendationsForResourceResponse_nextToken
-var ListRecommendationsForResourceResponse_recommendationForResourceSummaries = &sListRecommendationsForResourceResponse_recommendationForResourceSummaries
-
-var ListRecommendationsRequest = &sListRecommendationsRequest
-var ListRecommendationsRequest_nextToken = &sListRecommendationsRequest_nextToken
-var ListRecommendationsRequest_maxResults = &sListRecommendationsRequest_maxResults
-var ListRecommendationsRequest_type = &sListRecommendationsRequest_type
-var ListRecommendationsRequest_status = &sListRecommendationsRequest_status
-var ListRecommendationsRequest_pillar = &sListRecommendationsRequest_pillar
-var ListRecommendationsRequest_awsService = &sListRecommendationsRequest_awsService
-var ListRecommendationsRequest_source = &sListRecommendationsRequest_source
-var ListRecommendationsRequest_checkIdentifier = &sListRecommendationsRequest_checkIdentifier
-var ListRecommendationsRequest_afterLastUpdatedAt = &sListRecommendationsRequest_afterLastUpdatedAt
-var ListRecommendationsRequest_beforeLastUpdatedAt = &sListRecommendationsRequest_beforeLastUpdatedAt
-var ListRecommendationsRequest_language = &sListRecommendationsRequest_language
-
-var ListRecommendationsResponse = &sListRecommendationsResponse
-var ListRecommendationsResponse_nextToken = &sListRecommendationsResponse_nextToken
-var ListRecommendationsResponse_recommendationSummaries = &sListRecommendationsResponse_recommendationSummaries
-
-var UpdateOrganizationRecommendationLifecycleRequest = &sUpdateOrganizationRecommendationLifecycleRequest
-var UpdateOrganizationRecommendationLifecycleRequest_lifecycleStage = &sUpdateOrganizationRecommendationLifecycleRequest_lifecycleStage
-var UpdateOrganizationRecommendationLifecycleRequest_updateReason = &sUpdateOrganizationRecommendationLifecycleRequest_updateReason
-var UpdateOrganizationRecommendationLifecycleRequest_updateReasonCode = &sUpdateOrganizationRecommendationLifecycleRequest_updateReasonCode
-var UpdateOrganizationRecommendationLifecycleRequest_organizationRecommendationIdentifier = &sUpdateOrganizationRecommendationLifecycleRequest_organizationRecommendationIdentifier
-
-var UpdateRecommendationLifecycleRequest = &sUpdateRecommendationLifecycleRequest
-var UpdateRecommendationLifecycleRequest_lifecycleStage = &sUpdateRecommendationLifecycleRequest_lifecycleStage
-var UpdateRecommendationLifecycleRequest_updateReason = &sUpdateRecommendationLifecycleRequest_updateReason
-var UpdateRecommendationLifecycleRequest_updateReasonCode = &sUpdateRecommendationLifecycleRequest_updateReasonCode
-var UpdateRecommendationLifecycleRequest_recommendationIdentifier = &sUpdateRecommendationLifecycleRequest_recommendationIdentifier
-
-var TrustedAdvisor = &smithy.ServiceSchema{Schema: &s_TrustedAdvisor, Version: "2022-09-15"}
+var so7NT = s(&io7NT, nil, &t1, kO, &eo7NT)
+var sPSM0 = s(&iPSM0, nil, &t2, kO, &ePSM0)
+var sjDdW = s(&ijDdW, nil, &t3, kO, &ejDdW)
+var sxI5K = s(&ixI5K, nil, &t4, kO, &exI5K)
+var sDYZV = s(&iDYZV, nil, &t5, kO, &eDYZV)
+var s7Wsx = s(&i7Wsx, nil, &t6, kO, &e7Wsx)
+var sOiRH = s(&iOiRH, nil, &t7, kO, &eOiRH)
+var syVlE = s(&iyVlE, nil, &t8, kO, &eyVlE)
+var sMRc5 = s(&iMRc5, nil, &t9, kO, &eMRc5)
+var sm92x = s(&im92x, nil, &t10, kO, &em92x)
+var sgB7f = s(&igB7f, nil, &t11, kO, &egB7f)
+var s48UD = s(&i48UD, nil, &t12, kO, &e48UD)
+var s8mon = s(&i8mon, nil, nil, kV, &e8mon)
+var srhKV = s(&irhKV, &mrhKV, &t13, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var s7SaO = s(&i7SaO, nil, nil, ks, &e7SaO)
+var szmCx = s(&izmCx, nil, nil, ks, &ezmCx)
+var s0jER = s(&i0jER, &m0jER, nil, kT, &e0jER)
+var sZFjC = f("accountId", &iB6R6, nil, nil, ks, &eZFjC)
+var smhIR = f("accountRecommendationArn", &i7SaO, nil, nil, ks, &emhIR)
+var sVPup = f("lifecycleStage", &i28ql, &m28ql, nil, ke, &eVPup)
+var sj5gl = f("updatedOnBehalfOf", &pString, nil, nil, ks, &ej5gl)
+var swT1A = f("updatedOnBehalfOfJobTitle", &pString, nil, nil, ks, &ewT1A)
+var sxygt = f("updateReason", &iCFIl, nil, &t14, ks, &exygt)
+var sbH01 = f("updateReasonCode", &iEDWh, &mEDWh, nil, ke, &ebH01)
+var s4oGc = f("lastUpdatedAt", &pTimestamp, nil, &t15, kt, &e4oGc)
+var sURVR = s(&iURVR, &mURVR, nil, kL, &eURVR)
+var sokJe = f("member", &i0jER, &m0jER, nil, kT, &eokJe)
+var sNqWO = s(&iNqWO, nil, nil, ks, &eNqWO)
+var sXLtn = s(&iXLtn, nil, nil, ks, &eXLtn)
+var saupU = s(&iaupU, nil, nil, ks, &eaupU)
+var sf3E4 = s(&if3E4, &mf3E4, nil, kT, &ef3E4)
+var smJxU = f("id", &pString, nil, nil, ks, &emJxU)
+var sbCMp = f("arn", &iXLtn, nil, nil, ks, &ebCMp)
+var s48pc = f("name", &pString, nil, nil, ks, &e48pc)
+var sZ8CH = f("description", &pString, nil, nil, ks, &eZ8CH)
+var srZDC = f("pillars", &iOx0l, &mOx0l, nil, kL, &erZDC)
+var sRwzg = f("awsServices", &ilgyJ, &mlgyJ, nil, kL, &eRwzg)
+var sErkr = f("source", &izXJR, &mzXJR, nil, ke, &eErkr)
+var sVig1 = f("metadata", &i5fqj, &m5fqj, nil, kM, &eVig1)
+var sr7R1 = f("resourceArnQueryable", &pBoolean, nil, nil, kz, &er7R1)
+var sNizF = f("awsResourceTypes", &i8AwC, &m8AwC, nil, kL, &eNizF)
+var sOLJF = f("checkGranularity", &pString, nil, nil, ks, &eOLJF)
+var smYcU = f("recommendationId", &pString, nil, nil, ks, &emYcU)
+var sqafa = s(&iqafa, &mqafa, nil, kL, &eqafa)
+var smxzC = f("member", &if3E4, &mf3E4, nil, kT, &emxzC)
+var srXRE = s(&irXRE, &mrXRE, &t16, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var stiZ1 = s(&itiZ1, &mtiZ1, nil, ke, &etiZ1)
+var sr7yU = f("EXCLUDED", &pUnit, nil, nil, kT, &er7yU)
+var syPHK = f("INCLUDED", &pUnit, nil, nil, kT, &eyPHK)
+var sw1MU = s(&iw1MU, &mw1MU, &t17, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sMX5Y = s(&iMX5Y, &mMX5Y, nil, kT, &eMX5Y)
+var seyL3 = f("id", &pString, nil, nil, ks, &eeyL3)
+var shOJM = f("type", &igAdY, &mgAdY, nil, ke, &ehOJM)
+var sNWGk = f("checkArn", &pString, nil, nil, ks, &eNWGk)
+var sovss = f("status", &iAfzS, &mAfzS, nil, ke, &eovss)
+var sWJt5 = f("lifecycleStage", &i28ql, &m28ql, nil, ke, &eWJt5)
+var swsQT = f("pillars", &iOx0l, &mOx0l, nil, kL, &ewsQT)
+var she5d = f("source", &izXJR, &mzXJR, nil, ke, &ehe5d)
+var s8Ozg = f("awsServices", &ilgyJ, &mlgyJ, nil, kL, &e8Ozg)
+var sy6hf = f("name", &pString, nil, nil, ks, &ey6hf)
+var ssU2U = f("resourcesAggregates", &idlAT, &mdlAT, nil, kT, &esU2U)
+var sbYsO = f("pillarSpecificAggregates", &iTVb5, &mTVb5, nil, kT, &ebYsO)
+var sII4c = f("createdAt", &pTimestamp, nil, &t15, kt, &eII4c)
+var sZQIm = f("lastUpdatedAt", &pTimestamp, nil, &t15, kt, &eZQIm)
+var sr14u = f("arn", &iF6mN, nil, nil, ks, &er14u)
+var sTBcp = f("description", &pString, nil, nil, ks, &eTBcp)
+var sB2Re = f("createdBy", &pString, nil, nil, ks, &eB2Re)
+var sPNrS = f("updatedOnBehalfOf", &pString, nil, nil, ks, &ePNrS)
+var s5nro = f("updatedOnBehalfOfJobTitle", &pString, nil, nil, ks, &e5nro)
+var susKk = f("updateReason", &iCFIl, nil, &t14, ks, &eusKk)
+var sVu5O = f("updateReasonCode", &iEDWh, &mEDWh, nil, ke, &eVu5O)
+var sFUpI = f("resolvedAt", &pTimestamp, nil, &t15, kt, &eFUpI)
+var sF6mN = s(&iF6mN, nil, nil, ks, &eF6mN)
+var slkKq = s(&ilkKq, nil, nil, ks, &elkKq)
+var sCObL = s(&iCObL, &mCObL, nil, kT, &eCObL)
+var sT28k = f("id", &pString, nil, nil, ks, &eT28k)
+var spW33 = f("arn", &iYfQo, nil, nil, ks, &epW33)
+var sp9ZM = f("awsResourceId", &pString, nil, nil, ks, &ep9ZM)
+var sJ2JL = f("regionCode", &iHh9F, nil, nil, ks, &eJ2JL)
+var skS1T = f("status", &iG4rh, &mG4rh, nil, ke, &ekS1T)
+var s746H = f("metadata", &i5fqj, &m5fqj, nil, kM, &e746H)
+var sgwhP = f("lastUpdatedAt", &pTimestamp, nil, &t15, kt, &egwhP)
+var sZhoE = f("exclusionStatus", &itiZ1, &mtiZ1, nil, ke, &eZhoE)
+var s6MCo = f("accountId", &iB6R6, nil, nil, ks, &e6MCo)
+var sjfTH = f("recommendationArn", &iF6mN, nil, nil, ks, &ejfTH)
+var sBBi4 = s(&iBBi4, &mBBi4, nil, kL, &eBBi4)
+var shVSd = f("member", &iCObL, &mCObL, nil, kT, &ehVSd)
+var sFmZB = s(&iFmZB, &mFmZB, nil, kT, &eFmZB)
+var sQNn7 = f("id", &pString, nil, nil, ks, &eQNn7)
+var szlia = f("type", &igAdY, &mgAdY, nil, ke, &ezlia)
+var sSsrm = f("checkArn", &pString, nil, nil, ks, &eSsrm)
+var segFg = f("status", &iAfzS, &mAfzS, nil, ke, &eegFg)
+var sX4PH = f("lifecycleStage", &i28ql, &m28ql, nil, ke, &eX4PH)
+var s4ScU = f("pillars", &iOx0l, &mOx0l, nil, kL, &e4ScU)
+var su27L = f("source", &izXJR, &mzXJR, nil, ke, &eu27L)
+var s6ef3 = f("awsServices", &ilgyJ, &mlgyJ, nil, kL, &e6ef3)
+var skZn0 = f("name", &pString, nil, nil, ks, &ekZn0)
+var srNLU = f("resourcesAggregates", &idlAT, &mdlAT, nil, kT, &erNLU)
+var sJ2Nl = f("pillarSpecificAggregates", &iTVb5, &mTVb5, nil, kT, &eJ2Nl)
+var sYMIK = f("createdAt", &pTimestamp, nil, &t15, kt, &eYMIK)
+var s5tHg = f("lastUpdatedAt", &pTimestamp, nil, &t15, kt, &e5tHg)
+var swBuD = f("arn", &iF6mN, nil, nil, ks, &ewBuD)
+var svVb9 = s(&ivVb9, &mvVb9, nil, kL, &evVb9)
+var szC7f = f("member", &iFmZB, &mFmZB, nil, kT, &ezC7f)
+var sQRQl = s(&iQRQl, &mQRQl, nil, kT, &eQRQl)
+var sfcL4 = f("id", &pString, nil, nil, ks, &efcL4)
+var spD34 = f("type", &igAdY, &mgAdY, nil, ke, &epD34)
+var srboN = f("checkArn", &pString, nil, nil, ks, &erboN)
+var swjX1 = f("status", &iAfzS, &mAfzS, nil, ke, &ewjX1)
+var s3xfB = f("lifecycleStage", &i28ql, &m28ql, nil, ke, &e3xfB)
+var s4c9C = f("pillars", &iOx0l, &mOx0l, nil, kL, &e4c9C)
+var sdw7T = f("source", &izXJR, &mzXJR, nil, ke, &edw7T)
+var sDHYQ = f("awsServices", &ilgyJ, &mlgyJ, nil, kL, &eDHYQ)
+var sFaxW = f("name", &pString, nil, nil, ks, &eFaxW)
+var sFzOo = f("resourcesAggregates", &idlAT, &mdlAT, nil, kT, &eFzOo)
+var sSIBU = f("pillarSpecificAggregates", &iTVb5, &mTVb5, nil, kT, &eSIBU)
+var s35Wp = f("createdAt", &pTimestamp, nil, &t15, kt, &e35Wp)
+var scgzw = f("lastUpdatedAt", &pTimestamp, nil, &t15, kt, &ecgzw)
+var syjk4 = f("arn", &i7SaO, nil, nil, ks, &eyjk4)
+var sxcQT = f("statusReason", &i6WvQ, &m6WvQ, nil, ke, &excQT)
+var sJ4MB = f("description", &pString, nil, nil, ks, &eJ4MB)
+var sR9qL = f("createdBy", &pString, nil, nil, ks, &eR9qL)
+var sJH3G = f("updatedOnBehalfOf", &pString, nil, nil, ks, &eJH3G)
+var sQwHk = f("updatedOnBehalfOfJobTitle", &pString, nil, nil, ks, &eQwHk)
+var sos6R = f("updateReason", &iCFIl, nil, &t14, ks, &eos6R)
+var sfai5 = f("updateReasonCode", &iEDWh, &mEDWh, nil, ke, &efai5)
+var sr8Qa = f("resolvedAt", &pTimestamp, nil, &t15, kt, &er8Qa)
+var sl7uh = s(&il7uh, nil, nil, ks, &el7uh)
+var slgyJ = s(&ilgyJ, &mlgyJ, nil, kL, &elgyJ)
+var sLjFP = f("member", &il7uh, nil, nil, ks, &eLjFP)
+var spUVa = s(&ipUVa, &mpUVa, nil, kT, &epUVa)
+var su1Eg = f("estimatedMonthlySavings", &pDouble, nil, nil, kx, &eu1Eg)
+var sDcdj = f("estimatedPercentMonthlySavings", &pDouble, nil, nil, kx, &eDcdj)
+var sUF5w = s(&iUF5w, &mUF5w, nil, kT, &eUF5w)
+var suGgA = f("checkArn", &iXLtn, nil, nil, ks, &euGgA)
+var sjnaN = f("recommendationArn", &i7SaO, nil, nil, ks, &ejnaN)
+var sjEwY = f("awsResourceArn", &iNqWO, nil, nil, ks, &ejEwY)
+var sXC41 = f("status", &iG4rh, &mG4rh, nil, ke, &eXC41)
+var snToW = f("lastUpdatedAt", &pTimestamp, nil, &t15, kt, &enToW)
+var s806I = f("exclusionStatus", &itiZ1, &mtiZ1, nil, ke, &e806I)
+var sSjkX = f("metadata", &i5fqj, &m5fqj, nil, kM, &eSjkX)
+var sT4HT = f("pillars", &iOx0l, &mOx0l, nil, kL, &eT4HT)
+var sH073 = s(&iH073, &mH073, nil, kL, &eH073)
+var syCIc = f("member", &iUF5w, &mUF5w, nil, kT, &eyCIc)
+var sn5cr = s(&in5cr, &mn5cr, nil, ke, &en5cr)
+var sesEa = f("ENGLISH", &pUnit, nil, nil, kT, &eesEa)
+var sw23F = f("JAPANESE", &pUnit, nil, nil, kT, &ew23F)
+var stMwZ = f("CHINESE", &pUnit, nil, nil, kT, &etMwZ)
+var sLdkz = f("FRENCH", &pUnit, nil, nil, kT, &eLdkz)
+var saLxn = f("GERMAN", &pUnit, nil, nil, kT, &eaLxn)
+var sGP7t = f("KOREAN", &pUnit, nil, nil, kT, &eGP7t)
+var svmTS = f("TRADITIONAL_CHINESE", &pUnit, nil, nil, kT, &evmTS)
+var sW0ha = f("ITALIAN", &pUnit, nil, nil, kT, &eW0ha)
+var sxqNO = f("SPANISH", &pUnit, nil, nil, kT, &exqNO)
+var s1g2C = f("BRAZILIAN_PORTUGUESE", &pUnit, nil, nil, kT, &e1g2C)
+var sGlHZ = f("BAHASA_INDONESIA", &pUnit, nil, nil, kT, &eGlHZ)
+var s28ql = s(&i28ql, &m28ql, nil, ke, &e28ql)
+var seaDN = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eeaDN)
+var s9mC7 = f("PENDING_RESPONSE", &pUnit, nil, nil, kT, &e9mC7)
+var sq6wX = f("DISMISSED", &pUnit, nil, nil, kT, &eq6wX)
+var sEvB4 = f("RESOLVED", &pUnit, nil, nil, kT, &eEvB4)
+var s1076 = s(&i1076, &m1076, nil, ke, &e1076)
+var s0StS = f("COST_OPTIMIZING", &pUnit, nil, nil, kT, &e0StS)
+var s1ip8 = f("PERFORMANCE", &pUnit, nil, nil, kT, &e1ip8)
+var sUtJV = f("SECURITY", &pUnit, nil, nil, kT, &eUtJV)
+var s2unY = f("SERVICE_LIMITS", &pUnit, nil, nil, kT, &e2unY)
+var sacjl = f("FAULT_TOLERANCE", &pUnit, nil, nil, kT, &eacjl)
+var sDT2L = f("OPERATIONAL_EXCELLENCE", &pUnit, nil, nil, kT, &eDT2L)
+var sOx0l = s(&iOx0l, &mOx0l, nil, kL, &eOx0l)
+var sfqFV = f("member", &i1076, &m1076, nil, ke, &efqFV)
+var sTVb5 = s(&iTVb5, &mTVb5, nil, kT, &eTVb5)
+var s2DfM = f("costOptimizing", &ipUVa, &mpUVa, nil, kT, &e2DfM)
+var sHh9F = s(&iHh9F, nil, nil, ks, &eHh9F)
+var sYfQo = s(&iYfQo, nil, nil, ks, &eYfQo)
+var smeM3 = s(&imeM3, &mmeM3, nil, kT, &emeM3)
+var s8aeY = f("arn", &iYfQo, nil, nil, ks, &e8aeY)
+var sbmPq = f("isExcluded", &pBoolean, nil, nil, kz, &ebmPq)
+var sKt3C = s(&iKt3C, &mKt3C, nil, kL, &eKt3C)
+var sVbPY = f("member", &imeM3, &mmeM3, nil, kT, &eVbPY)
+var sdlAT = s(&idlAT, &mdlAT, nil, kT, &edlAT)
+var slVUd = f("okCount", &pLong, nil, nil, kl, &elVUd)
+var snjp5 = f("warningCount", &pLong, nil, nil, kl, &enjp5)
+var sR4TG = f("errorCount", &pLong, nil, nil, kl, &eR4TG)
+var swAa5 = f("excludedCount", &pLong, nil, nil, kl, &ewAa5)
+var sklLM = s(&iklLM, &mklLM, nil, kT, &eklLM)
+var sJ3Vi = f("id", &pString, nil, nil, ks, &eJ3Vi)
+var sPXKo = f("arn", &iYfQo, nil, nil, ks, &ePXKo)
+var sclUA = f("awsResourceId", &pString, nil, nil, ks, &eclUA)
+var sBZ4Z = f("regionCode", &iHh9F, nil, nil, ks, &eBZ4Z)
+var sSQun = f("status", &iG4rh, &mG4rh, nil, ke, &eSQun)
+var sgiDt = f("metadata", &i5fqj, &m5fqj, nil, kM, &egiDt)
+var sRYjt = f("lastUpdatedAt", &pTimestamp, nil, &t15, kt, &eRYjt)
+var sQvsp = f("exclusionStatus", &itiZ1, &mtiZ1, nil, ke, &eQvsp)
+var s4F3L = f("recommendationArn", &i7SaO, nil, nil, ks, &e4F3L)
+var sN8Mw = s(&iN8Mw, &mN8Mw, nil, kL, &eN8Mw)
+var syesf = f("member", &iklLM, &mklLM, nil, kT, &eyesf)
+var szXJR = s(&izXJR, &mzXJR, nil, ke, &ezXJR)
+var sRpcB = f("AWS_CONFIG", &pUnit, nil, nil, kT, &eRpcB)
+var smdnU = f("COMPUTE_OPTIMIZER", &pUnit, nil, nil, kT, &emdnU)
+var sKAYT = f("COST_EXPLORER", &pUnit, nil, nil, kT, &eKAYT)
+var syciX = f("LSE", &pUnit, nil, nil, kT, &eyciX)
+var su70X = f("MANUAL", &pUnit, nil, nil, kT, &eu70X)
+var sLAAb = f("PSE", &pUnit, nil, nil, kT, &eLAAb)
+var shVJ0 = f("RDS", &pUnit, nil, nil, kT, &ehVJ0)
+var srnQJ = f("RESILIENCE", &pUnit, nil, nil, kT, &ernQJ)
+var sKTzM = f("RESILIENCE_HUB", &pUnit, nil, nil, kT, &eKTzM)
+var s6vWF = f("SECURITY_HUB", &pUnit, nil, nil, kT, &e6vWF)
+var sTumG = f("STIR", &pUnit, nil, nil, kT, &eTumG)
+var se2zX = f("TA_CHECK", &pUnit, nil, nil, kT, &ee2zX)
+var sEtwi = f("WELL_ARCHITECTED", &pUnit, nil, nil, kT, &eEtwi)
+var si3hN = f("COST_OPTIMIZATION_HUB", &pUnit, nil, nil, kT, &ei3hN)
+var sAfzS = s(&iAfzS, &mAfzS, nil, ke, &eAfzS)
+var sENTL = f("OK", &pUnit, nil, nil, kT, &eENTL)
+var sB3Aw = f("WARNING", &pUnit, nil, nil, kT, &eB3Aw)
+var samXR = f("ERROR", &pUnit, nil, nil, kT, &eamXR)
+var ss4Cq = s(&is4Cq, &ms4Cq, nil, kT, &es4Cq)
+var sRjRr = f("id", &pString, nil, nil, ks, &eRjRr)
+var s0feX = f("type", &igAdY, &mgAdY, nil, ke, &e0feX)
+var sCcTB = f("checkArn", &pString, nil, nil, ks, &eCcTB)
+var sPd2Z = f("status", &iAfzS, &mAfzS, nil, ke, &ePd2Z)
+var s7IUu = f("lifecycleStage", &i28ql, &m28ql, nil, ke, &e7IUu)
+var sB91Y = f("pillars", &iOx0l, &mOx0l, nil, kL, &eB91Y)
+var sFvJF = f("source", &izXJR, &mzXJR, nil, ke, &eFvJF)
+var szz4t = f("awsServices", &ilgyJ, &mlgyJ, nil, kL, &ezz4t)
+var sAgEA = f("name", &pString, nil, nil, ks, &eAgEA)
+var six5t = f("resourcesAggregates", &idlAT, &mdlAT, nil, kT, &eix5t)
+var sCajN = f("pillarSpecificAggregates", &iTVb5, &mTVb5, nil, kT, &eCajN)
+var sTVIe = f("createdAt", &pTimestamp, nil, &t15, kt, &eTVIe)
+var s2Zno = f("lastUpdatedAt", &pTimestamp, nil, &t15, kt, &e2Zno)
+var sGW1T = f("arn", &i7SaO, nil, nil, ks, &eGW1T)
+var s1QKt = f("statusReason", &i6WvQ, &m6WvQ, nil, ke, &e1QKt)
+var sCMkD = s(&iCMkD, &mCMkD, nil, kL, &eCMkD)
+var sxdpQ = f("member", &is4Cq, &ms4Cq, nil, kT, &exdpQ)
+var sgAdY = s(&igAdY, &mgAdY, nil, ke, &egAdY)
+var s7OJ7 = f("STANDARD", &pUnit, nil, nil, kT, &e7OJ7)
+var sCHG2 = f("PRIORITY", &pUnit, nil, nil, kT, &eCHG2)
+var sCFIl = s(&iCFIl, nil, &t18, ks, &eCFIl)
+var svunP = s(&ivunP, &mvunP, &t19, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sG4rh = s(&iG4rh, &mG4rh, nil, ke, &eG4rh)
+var sfrGn = f("OK", &pUnit, nil, nil, kT, &efrGn)
+var sMpL5 = f("WARNING", &pUnit, nil, nil, kT, &eMpL5)
+var sz1ul = f("ERROR", &pUnit, nil, nil, kT, &ez1ul)
+var s6WvQ = s(&i6WvQ, &m6WvQ, nil, ke, &e6WvQ)
+var sRAM4 = f("NO_DATA_OK", &pUnit, nil, nil, kT, &eRAM4)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var s5fqj = s(&i5fqj, &m5fqj, nil, kM, &e5fqj)
+var sitSt = f("key", &pString, nil, nil, ks, &eitSt)
+var sSF18 = f("value", &pString, nil, nil, ks, &eSF18)
+var sOkKV = s(&iOkKV, &mOkKV, &t20, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sUjeL = s(&iUjeL, &mUjeL, nil, ke, &eUjeL)
+var sqwtr = f("PENDING_RESPONSE", &pUnit, nil, nil, kT, &eqwtr)
+var svZb6 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &evZb6)
+var sdnpp = f("DISMISSED", &pUnit, nil, nil, kT, &ednpp)
+var s8Q7Q = f("RESOLVED", &pUnit, nil, nil, kT, &e8Q7Q)
+var sEDWh = s(&iEDWh, &mEDWh, nil, ke, &eEDWh)
+var svDFv = f("NON_CRITICAL_ACCOUNT", &pUnit, nil, nil, kT, &evDFv)
+var saKzx = f("TEMPORARY_ACCOUNT", &pUnit, nil, nil, kT, &eaKzx)
+var sU3Bj = f("VALID_BUSINESS_CASE", &pUnit, nil, nil, kT, &eU3Bj)
+var sA2df = f("OTHER_METHODS_AVAILABLE", &pUnit, nil, nil, kT, &eA2df)
+var sG8EM = f("LOW_PRIORITY", &pUnit, nil, nil, kT, &eG8EM)
+var sK2Vm = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &eK2Vm)
+var swHk0 = f("OTHER", &pUnit, nil, nil, kT, &ewHk0)
+var si2xM = s(&ii2xM, &mi2xM, nil, kT, &ei2xM)
+var shhe8 = f("arn", &iYfQo, nil, nil, ks, &ehhe8)
+var s3Yot = f("errorCode", &pString, nil, nil, ks, &e3Yot)
+var slnfb = f("errorMessage", &pString, nil, nil, ks, &elnfb)
+var s0pCv = s(&i0pCv, &m0pCv, nil, kL, &e0pCv)
+var swF46 = f("member", &ii2xM, &mi2xM, nil, kT, &ewF46)
+var sOfYK = s(&iOfYK, &mOfYK, &t21, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sxIhl = s(&ixIhl, &mxIhl, nil, kT, &exIhl)
+var scsrA = f("recommendationResourceExclusions", &iKt3C, &mKt3C, nil, kL, &ecsrA)
+var sfiPn = s(&ifiPn, &mfiPn, nil, kT, &efiPn)
+var sw9o5 = f("batchUpdateRecommendationResourceExclusionErrors", &i0pCv, &m0pCv, nil, kL, &ew9o5)
+var s1KhB = s(&i1KhB, &m1KhB, nil, kT, &e1KhB)
+var syoTB = f("organizationRecommendationIdentifier", &ilkKq, nil, &t22, ks, &eyoTB)
+var su6Pt = s(&iu6Pt, &mu6Pt, nil, kT, &eu6Pt)
+var s0oFJ = f("organizationRecommendation", &iMX5Y, &mMX5Y, nil, kT, &e0oFJ)
+var s50nL = s(&i50nL, &m50nL, nil, kT, &e50nL)
+var skY1v = f("recommendationIdentifier", &izmCx, nil, &t22, ks, &ekY1v)
+var sJh1n = f("language", &in5cr, &mn5cr, &t23, ke, &eJh1n)
+var sutPF = s(&iutPF, &mutPF, nil, kT, &eutPF)
+var s9XX9 = f("recommendation", &iQRQl, &mQRQl, nil, kT, &e9XX9)
+var sTd7z = s(&iTd7z, &mTd7z, nil, kT, &eTd7z)
+var sQlAi = f("nextToken", &pString, nil, &t24, ks, &eQlAi)
+var s0t1w = f("maxResults", &pInteger, nil, &t25, ki, &e0t1w)
+var sUxP7 = f("pillar", &i1076, &m1076, &t26, ke, &eUxP7)
+var sPe4k = f("awsService", &il7uh, nil, &t27, ks, &ePe4k)
+var sVCQ9 = f("source", &izXJR, &mzXJR, &t28, ke, &eVCQ9)
+var s48Wj = f("language", &in5cr, &mn5cr, &t23, ke, &e48Wj)
+var sXI4B = s(&iXI4B, &mXI4B, nil, kT, &eXI4B)
+var saWva = f("nextToken", &pString, nil, nil, ks, &eaWva)
+var sBqyh = f("checkSummaries", &iqafa, &mqafa, nil, kL, &eBqyh)
+var syWIq = s(&iyWIq, &myWIq, nil, kT, &eyWIq)
+var suFtB = f("nextToken", &pString, nil, &t24, ks, &euFtB)
+var skDf7 = f("maxResults", &pInteger, nil, &t25, ki, &ekDf7)
+var sRMmh = f("organizationRecommendationIdentifier", &ilkKq, nil, &t22, ks, &eRMmh)
+var slOWs = f("affectedAccountId", &iB6R6, nil, &t29, ks, &elOWs)
+var smIx5 = s(&imIx5, &mmIx5, nil, kT, &emIx5)
+var ssJ7X = f("nextToken", &pString, nil, nil, ks, &esJ7X)
+var sg7PE = f("accountRecommendationLifecycleSummaries", &iURVR, &mURVR, nil, kL, &eg7PE)
+var sllEB = s(&illEB, &mllEB, nil, kT, &ellEB)
+var s1nNu = f("nextToken", &pString, nil, &t24, ks, &e1nNu)
+var s0NVT = f("maxResults", &pInteger, nil, &t25, ki, &e0NVT)
+var sJMz6 = f("status", &iG4rh, &mG4rh, &t30, ke, &eJMz6)
+var sVZx6 = f("exclusionStatus", &itiZ1, &mtiZ1, &t31, ke, &eVZx6)
+var sC9yR = f("regionCode", &pString, nil, &t32, ks, &eC9yR)
+var slaXi = f("organizationRecommendationIdentifier", &ilkKq, nil, &t22, ks, &elaXi)
+var s0AN4 = f("affectedAccountId", &iB6R6, nil, &t29, ks, &e0AN4)
+var sWHBP = s(&iWHBP, &mWHBP, nil, kT, &eWHBP)
+var szVpb = f("nextToken", &pString, nil, nil, ks, &ezVpb)
+var sV4QB = f("organizationRecommendationResourceSummaries", &iBBi4, &mBBi4, nil, kL, &eV4QB)
+var sPvpz = s(&iPvpz, &mPvpz, nil, kT, &ePvpz)
+var s7qJN = f("nextToken", &pString, nil, &t24, ks, &e7qJN)
+var s30d1 = f("maxResults", &pInteger, nil, &t25, ki, &e30d1)
+var sFtsE = f("type", &igAdY, &mgAdY, &t33, ke, &eFtsE)
+var sAzOf = f("status", &iAfzS, &mAfzS, &t30, ke, &eAzOf)
+var s24vb = f("pillar", &i1076, &m1076, &t26, ke, &e24vb)
+var sCDAD = f("awsService", &il7uh, nil, &t27, ks, &eCDAD)
+var shPdq = f("source", &izXJR, &mzXJR, &t28, ke, &ehPdq)
+var syYJm = f("checkIdentifier", &iaupU, nil, &t34, ks, &eyYJm)
+var s7ANl = f("afterLastUpdatedAt", &pTimestamp, nil, &t35, kt, &e7ANl)
+var s7Ny5 = f("beforeLastUpdatedAt", &pTimestamp, nil, &t36, kt, &e7Ny5)
+var sZPSD = s(&iZPSD, &mZPSD, nil, kT, &eZPSD)
+var s3vZq = f("nextToken", &pString, nil, nil, ks, &e3vZq)
+var sCEnS = f("organizationRecommendationSummaries", &ivVb9, &mvVb9, nil, kL, &eCEnS)
+var s1P70 = s(&i1P70, &m1P70, nil, kT, &e1P70)
+var scLho = f("nextToken", &pString, nil, &t24, ks, &ecLho)
+var sHAV5 = f("maxResults", &pInteger, nil, &t25, ki, &eHAV5)
+var sUE5j = f("status", &iG4rh, &mG4rh, &t30, ke, &eUE5j)
+var sVaJi = f("exclusionStatus", &itiZ1, &mtiZ1, &t31, ke, &eVaJi)
+var siL7G = f("regionCode", &pString, nil, &t32, ks, &eiL7G)
+var sAdbo = f("recommendationIdentifier", &izmCx, nil, &t22, ks, &eAdbo)
+var swsG7 = f("language", &in5cr, &mn5cr, &t23, ke, &ewsG7)
+var skDGR = s(&ikDGR, &mkDGR, nil, kT, &ekDGR)
+var sS3mo = f("nextToken", &pString, nil, nil, ks, &eS3mo)
+var sstl2 = f("recommendationResourceSummaries", &iN8Mw, &mN8Mw, nil, kL, &estl2)
+var s2MDm = s(&i2MDm, &m2MDm, nil, kT, &e2MDm)
+var syiwE = f("nextToken", &pString, nil, &t24, ks, &eyiwE)
+var sxt2Y = f("maxResults", &pInteger, nil, &t25, ki, &ext2Y)
+var sMuH1 = f("awsResourceArn", &iNqWO, nil, &t22, ks, &eMuH1)
+var ssTpr = f("pillar", &i1076, &m1076, &t26, ke, &esTpr)
+var s8JMP = f("status", &iG4rh, &mG4rh, &t30, ke, &e8JMP)
+var sw6VS = f("checkArn", &iXLtn, nil, &t37, ks, &ew6VS)
+var sboMZ = f("language", &in5cr, &mn5cr, &t23, ke, &eboMZ)
+var sAJ1i = s(&iAJ1i, &mAJ1i, nil, kT, &eAJ1i)
+var spC4c = f("nextToken", &pString, nil, nil, ks, &epC4c)
+var sZZ9V = f("recommendationForResourceSummaries", &iH073, &mH073, nil, kL, &eZZ9V)
+var sH7b7 = s(&iH7b7, &mH7b7, nil, kT, &eH7b7)
+var sIBTI = f("nextToken", &pString, nil, &t24, ks, &eIBTI)
+var stwPT = f("maxResults", &pInteger, nil, &t25, ki, &etwPT)
+var s0zyB = f("type", &igAdY, &mgAdY, &t33, ke, &e0zyB)
+var sybMq = f("status", &iAfzS, &mAfzS, &t30, ke, &eybMq)
+var su7Ho = f("pillar", &i1076, &m1076, &t26, ke, &eu7Ho)
+var s2qg2 = f("awsService", &il7uh, nil, &t27, ks, &e2qg2)
+var sUOyw = f("source", &izXJR, &mzXJR, &t28, ke, &eUOyw)
+var sEHQj = f("checkIdentifier", &iaupU, nil, &t34, ks, &eEHQj)
+var sfJWd = f("afterLastUpdatedAt", &pTimestamp, nil, &t35, kt, &efJWd)
+var s7d0K = f("beforeLastUpdatedAt", &pTimestamp, nil, &t36, kt, &e7d0K)
+var sNKjF = f("language", &in5cr, &mn5cr, &t23, ke, &eNKjF)
+var snd0R = s(&ind0R, &mnd0R, nil, kT, &end0R)
+var smoFg = f("nextToken", &pString, nil, nil, ks, &emoFg)
+var sjFkC = f("recommendationSummaries", &iCMkD, &mCMkD, nil, kL, &ejFkC)
+var spKE2 = s(&ipKE2, &mpKE2, nil, kT, &epKE2)
+var siNfR = f("lifecycleStage", &iUjeL, &mUjeL, nil, ke, &eiNfR)
+var sQ814 = f("updateReason", &iCFIl, nil, &t14, ks, &eQ814)
+var sMMtX = f("updateReasonCode", &iEDWh, &mEDWh, nil, ke, &eMMtX)
+var sFCvi = f("organizationRecommendationIdentifier", &ilkKq, nil, &t22, ks, &eFCvi)
+var srYfT = s(&irYfT, &mrYfT, nil, kT, &erYfT)
+var s6uuk = f("lifecycleStage", &iUjeL, &mUjeL, nil, ke, &e6uuk)
+var sxJre = f("updateReason", &iCFIl, nil, &t14, ks, &exJre)
+var ssDCn = f("updateReasonCode", &iEDWh, &mEDWh, nil, ke, &esDCn)
+var syzcz = f("recommendationIdentifier", &izmCx, nil, &t22, ks, &eyzcz)
+
+var BatchUpdateRecommendationResourceExclusion = &so7NT
+
+var GetOrganizationRecommendation = &sPSM0
+
+var GetRecommendation = &sjDdW
+
+var ListChecks = &sxI5K
+
+var ListOrganizationRecommendationAccounts = &sDYZV
+
+var ListOrganizationRecommendationResources = &s7Wsx
+
+var ListOrganizationRecommendations = &sOiRH
+
+var ListRecommendationResources = &syVlE
+
+var ListRecommendations = &sMRc5
+
+var ListRecommendationsForResource = &sm92x
+
+var UpdateOrganizationRecommendationLifecycle = &sgB7f
+
+var UpdateRecommendationLifecycle = &s48UD
+
+var _TrustedAdvisor = &s8mon
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccountId = &sB6R6
+
+var _AccountRecommendationArn = &s7SaO
+
+var _AccountRecommendationIdentifier = &szmCx
+
+var AccountRecommendationLifecycleSummary = &s0jER
+var AccountRecommendationLifecycleSummary_accountId = &sZFjC
+var AccountRecommendationLifecycleSummary_accountRecommendationArn = &smhIR
+var AccountRecommendationLifecycleSummary_lifecycleStage = &sVPup
+var AccountRecommendationLifecycleSummary_updatedOnBehalfOf = &sj5gl
+var AccountRecommendationLifecycleSummary_updatedOnBehalfOfJobTitle = &swT1A
+var AccountRecommendationLifecycleSummary_updateReason = &sxygt
+var AccountRecommendationLifecycleSummary_updateReasonCode = &sbH01
+var AccountRecommendationLifecycleSummary_lastUpdatedAt = &s4oGc
+
+var _AccountRecommendationLifecycleSummaryList = &sURVR
+var _AccountRecommendationLifecycleSummaryList_member = &sokJe
+
+var _AwsResourceArn = &sNqWO
+
+var _CheckArn = &sXLtn
+
+var _CheckIdentifier = &saupU
+
+var CheckSummary = &sf3E4
+var CheckSummary_id = &smJxU
+var CheckSummary_arn = &sbCMp
+var CheckSummary_name = &s48pc
+var CheckSummary_description = &sZ8CH
+var CheckSummary_pillars = &srZDC
+var CheckSummary_awsServices = &sRwzg
+var CheckSummary_source = &sErkr
+var CheckSummary_metadata = &sVig1
+var CheckSummary_resourceArnQueryable = &sr7R1
+var CheckSummary_awsResourceTypes = &sNizF
+var CheckSummary_checkGranularity = &sOLJF
+var CheckSummary_recommendationId = &smYcU
+
+var _CheckSummaryList = &sqafa
+var _CheckSummaryList_member = &smxzC
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var ExclusionStatus = &stiZ1
+var ExclusionStatus_EXCLUDED = &sr7yU
+var ExclusionStatus_INCLUDED = &syPHK
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var OrganizationRecommendation = &sMX5Y
+var OrganizationRecommendation_id = &seyL3
+var OrganizationRecommendation_type = &shOJM
+var OrganizationRecommendation_checkArn = &sNWGk
+var OrganizationRecommendation_status = &sovss
+var OrganizationRecommendation_lifecycleStage = &sWJt5
+var OrganizationRecommendation_pillars = &swsQT
+var OrganizationRecommendation_source = &she5d
+var OrganizationRecommendation_awsServices = &s8Ozg
+var OrganizationRecommendation_name = &sy6hf
+var OrganizationRecommendation_resourcesAggregates = &ssU2U
+var OrganizationRecommendation_pillarSpecificAggregates = &sbYsO
+var OrganizationRecommendation_createdAt = &sII4c
+var OrganizationRecommendation_lastUpdatedAt = &sZQIm
+var OrganizationRecommendation_arn = &sr14u
+var OrganizationRecommendation_description = &sTBcp
+var OrganizationRecommendation_createdBy = &sB2Re
+var OrganizationRecommendation_updatedOnBehalfOf = &sPNrS
+var OrganizationRecommendation_updatedOnBehalfOfJobTitle = &s5nro
+var OrganizationRecommendation_updateReason = &susKk
+var OrganizationRecommendation_updateReasonCode = &sVu5O
+var OrganizationRecommendation_resolvedAt = &sFUpI
+
+var _OrganizationRecommendationArn = &sF6mN
+
+var _OrganizationRecommendationIdentifier = &slkKq
+
+var OrganizationRecommendationResourceSummary = &sCObL
+var OrganizationRecommendationResourceSummary_id = &sT28k
+var OrganizationRecommendationResourceSummary_arn = &spW33
+var OrganizationRecommendationResourceSummary_awsResourceId = &sp9ZM
+var OrganizationRecommendationResourceSummary_regionCode = &sJ2JL
+var OrganizationRecommendationResourceSummary_status = &skS1T
+var OrganizationRecommendationResourceSummary_metadata = &s746H
+var OrganizationRecommendationResourceSummary_lastUpdatedAt = &sgwhP
+var OrganizationRecommendationResourceSummary_exclusionStatus = &sZhoE
+var OrganizationRecommendationResourceSummary_accountId = &s6MCo
+var OrganizationRecommendationResourceSummary_recommendationArn = &sjfTH
+
+var _OrganizationRecommendationResourceSummaryList = &sBBi4
+var _OrganizationRecommendationResourceSummaryList_member = &shVSd
+
+var OrganizationRecommendationSummary = &sFmZB
+var OrganizationRecommendationSummary_id = &sQNn7
+var OrganizationRecommendationSummary_type = &szlia
+var OrganizationRecommendationSummary_checkArn = &sSsrm
+var OrganizationRecommendationSummary_status = &segFg
+var OrganizationRecommendationSummary_lifecycleStage = &sX4PH
+var OrganizationRecommendationSummary_pillars = &s4ScU
+var OrganizationRecommendationSummary_source = &su27L
+var OrganizationRecommendationSummary_awsServices = &s6ef3
+var OrganizationRecommendationSummary_name = &skZn0
+var OrganizationRecommendationSummary_resourcesAggregates = &srNLU
+var OrganizationRecommendationSummary_pillarSpecificAggregates = &sJ2Nl
+var OrganizationRecommendationSummary_createdAt = &sYMIK
+var OrganizationRecommendationSummary_lastUpdatedAt = &s5tHg
+var OrganizationRecommendationSummary_arn = &swBuD
+
+var _OrganizationRecommendationSummaryList = &svVb9
+var _OrganizationRecommendationSummaryList_member = &szC7f
+
+var Recommendation = &sQRQl
+var Recommendation_id = &sfcL4
+var Recommendation_type = &spD34
+var Recommendation_checkArn = &srboN
+var Recommendation_status = &swjX1
+var Recommendation_lifecycleStage = &s3xfB
+var Recommendation_pillars = &s4c9C
+var Recommendation_source = &sdw7T
+var Recommendation_awsServices = &sDHYQ
+var Recommendation_name = &sFaxW
+var Recommendation_resourcesAggregates = &sFzOo
+var Recommendation_pillarSpecificAggregates = &sSIBU
+var Recommendation_createdAt = &s35Wp
+var Recommendation_lastUpdatedAt = &scgzw
+var Recommendation_arn = &syjk4
+var Recommendation_statusReason = &sxcQT
+var Recommendation_description = &sJ4MB
+var Recommendation_createdBy = &sR9qL
+var Recommendation_updatedOnBehalfOf = &sJH3G
+var Recommendation_updatedOnBehalfOfJobTitle = &sQwHk
+var Recommendation_updateReason = &sos6R
+var Recommendation_updateReasonCode = &sfai5
+var Recommendation_resolvedAt = &sr8Qa
+
+var _RecommendationAwsService = &sl7uh
+
+var _RecommendationAwsServiceList = &slgyJ
+var _RecommendationAwsServiceList_member = &sLjFP
+
+var RecommendationCostOptimizingAggregates = &spUVa
+var RecommendationCostOptimizingAggregates_estimatedMonthlySavings = &su1Eg
+var RecommendationCostOptimizingAggregates_estimatedPercentMonthlySavings = &sDcdj
+
+var RecommendationForResourceSummary = &sUF5w
+var RecommendationForResourceSummary_checkArn = &suGgA
+var RecommendationForResourceSummary_recommendationArn = &sjnaN
+var RecommendationForResourceSummary_awsResourceArn = &sjEwY
+var RecommendationForResourceSummary_status = &sXC41
+var RecommendationForResourceSummary_lastUpdatedAt = &snToW
+var RecommendationForResourceSummary_exclusionStatus = &s806I
+var RecommendationForResourceSummary_metadata = &sSjkX
+var RecommendationForResourceSummary_pillars = &sT4HT
+
+var _RecommendationForResourceSummaryList = &sH073
+var _RecommendationForResourceSummaryList_member = &syCIc
+
+var RecommendationLanguage = &sn5cr
+var RecommendationLanguage_ENGLISH = &sesEa
+var RecommendationLanguage_JAPANESE = &sw23F
+var RecommendationLanguage_CHINESE = &stMwZ
+var RecommendationLanguage_FRENCH = &sLdkz
+var RecommendationLanguage_GERMAN = &saLxn
+var RecommendationLanguage_KOREAN = &sGP7t
+var RecommendationLanguage_TRADITIONAL_CHINESE = &svmTS
+var RecommendationLanguage_ITALIAN = &sW0ha
+var RecommendationLanguage_SPANISH = &sxqNO
+var RecommendationLanguage_BRAZILIAN_PORTUGUESE = &s1g2C
+var RecommendationLanguage_BAHASA_INDONESIA = &sGlHZ
+
+var RecommendationLifecycleStage = &s28ql
+var RecommendationLifecycleStage_IN_PROGRESS = &seaDN
+var RecommendationLifecycleStage_PENDING_RESPONSE = &s9mC7
+var RecommendationLifecycleStage_DISMISSED = &sq6wX
+var RecommendationLifecycleStage_RESOLVED = &sEvB4
+
+var RecommendationPillar = &s1076
+var RecommendationPillar_COST_OPTIMIZING = &s0StS
+var RecommendationPillar_PERFORMANCE = &s1ip8
+var RecommendationPillar_SECURITY = &sUtJV
+var RecommendationPillar_SERVICE_LIMITS = &s2unY
+var RecommendationPillar_FAULT_TOLERANCE = &sacjl
+var RecommendationPillar_OPERATIONAL_EXCELLENCE = &sDT2L
+
+var _RecommendationPillarList = &sOx0l
+var _RecommendationPillarList_member = &sfqFV
+
+var RecommendationPillarSpecificAggregates = &sTVb5
+var RecommendationPillarSpecificAggregates_costOptimizing = &s2DfM
+
+var _RecommendationRegionCode = &sHh9F
+
+var _RecommendationResourceArn = &sYfQo
+
+var RecommendationResourceExclusion = &smeM3
+var RecommendationResourceExclusion_arn = &s8aeY
+var RecommendationResourceExclusion_isExcluded = &sbmPq
+
+var _RecommendationResourceExclusionList = &sKt3C
+var _RecommendationResourceExclusionList_member = &sVbPY
+
+var RecommendationResourcesAggregates = &sdlAT
+var RecommendationResourcesAggregates_okCount = &slVUd
+var RecommendationResourcesAggregates_warningCount = &snjp5
+var RecommendationResourcesAggregates_errorCount = &sR4TG
+var RecommendationResourcesAggregates_excludedCount = &swAa5
+
+var RecommendationResourceSummary = &sklLM
+var RecommendationResourceSummary_id = &sJ3Vi
+var RecommendationResourceSummary_arn = &sPXKo
+var RecommendationResourceSummary_awsResourceId = &sclUA
+var RecommendationResourceSummary_regionCode = &sBZ4Z
+var RecommendationResourceSummary_status = &sSQun
+var RecommendationResourceSummary_metadata = &sgiDt
+var RecommendationResourceSummary_lastUpdatedAt = &sRYjt
+var RecommendationResourceSummary_exclusionStatus = &sQvsp
+var RecommendationResourceSummary_recommendationArn = &s4F3L
+
+var _RecommendationResourceSummaryList = &sN8Mw
+var _RecommendationResourceSummaryList_member = &syesf
+
+var RecommendationSource = &szXJR
+var RecommendationSource_AWS_CONFIG = &sRpcB
+var RecommendationSource_COMPUTE_OPTIMIZER = &smdnU
+var RecommendationSource_COST_EXPLORER = &sKAYT
+var RecommendationSource_LSE = &syciX
+var RecommendationSource_MANUAL = &su70X
+var RecommendationSource_PSE = &sLAAb
+var RecommendationSource_RDS = &shVJ0
+var RecommendationSource_RESILIENCE = &srnQJ
+var RecommendationSource_RESILIENCE_HUB = &sKTzM
+var RecommendationSource_SECURITY_HUB = &s6vWF
+var RecommendationSource_STIR = &sTumG
+var RecommendationSource_TA_CHECK = &se2zX
+var RecommendationSource_WELL_ARCHITECTED = &sEtwi
+var RecommendationSource_COST_OPTIMIZATION_HUB = &si3hN
+
+var RecommendationStatus = &sAfzS
+var RecommendationStatus_OK = &sENTL
+var RecommendationStatus_WARNING = &sB3Aw
+var RecommendationStatus_ERROR = &samXR
+
+var RecommendationSummary = &ss4Cq
+var RecommendationSummary_id = &sRjRr
+var RecommendationSummary_type = &s0feX
+var RecommendationSummary_checkArn = &sCcTB
+var RecommendationSummary_status = &sPd2Z
+var RecommendationSummary_lifecycleStage = &s7IUu
+var RecommendationSummary_pillars = &sB91Y
+var RecommendationSummary_source = &sFvJF
+var RecommendationSummary_awsServices = &szz4t
+var RecommendationSummary_name = &sAgEA
+var RecommendationSummary_resourcesAggregates = &six5t
+var RecommendationSummary_pillarSpecificAggregates = &sCajN
+var RecommendationSummary_createdAt = &sTVIe
+var RecommendationSummary_lastUpdatedAt = &s2Zno
+var RecommendationSummary_arn = &sGW1T
+var RecommendationSummary_statusReason = &s1QKt
+
+var _RecommendationSummaryList = &sCMkD
+var _RecommendationSummaryList_member = &sxdpQ
+
+var RecommendationType = &sgAdY
+var RecommendationType_STANDARD = &s7OJ7
+var RecommendationType_PRIORITY = &sCHG2
+
+var _RecommendationUpdateReason = &sCFIl
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ResourceStatus = &sG4rh
+var ResourceStatus_OK = &sfrGn
+var ResourceStatus_WARNING = &sMpL5
+var ResourceStatus_ERROR = &sz1ul
+
+var StatusReason = &s6WvQ
+var StatusReason_NO_DATA_OK = &sRAM4
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _StringMap = &s5fqj
+var _StringMap_key = &sitSt
+var _StringMap_value = &sSF18
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var UpdateRecommendationLifecycleStage = &sUjeL
+var UpdateRecommendationLifecycleStage_PENDING_RESPONSE = &sqwtr
+var UpdateRecommendationLifecycleStage_IN_PROGRESS = &svZb6
+var UpdateRecommendationLifecycleStage_DISMISSED = &sdnpp
+var UpdateRecommendationLifecycleStage_RESOLVED = &s8Q7Q
+
+var UpdateRecommendationLifecycleStageReasonCode = &sEDWh
+var UpdateRecommendationLifecycleStageReasonCode_NON_CRITICAL_ACCOUNT = &svDFv
+var UpdateRecommendationLifecycleStageReasonCode_TEMPORARY_ACCOUNT = &saKzx
+var UpdateRecommendationLifecycleStageReasonCode_VALID_BUSINESS_CASE = &sU3Bj
+var UpdateRecommendationLifecycleStageReasonCode_OTHER_METHODS_AVAILABLE = &sA2df
+var UpdateRecommendationLifecycleStageReasonCode_LOW_PRIORITY = &sG8EM
+var UpdateRecommendationLifecycleStageReasonCode_NOT_APPLICABLE = &sK2Vm
+var UpdateRecommendationLifecycleStageReasonCode_OTHER = &swHk0
+
+var UpdateRecommendationResourceExclusionError = &si2xM
+var UpdateRecommendationResourceExclusionError_arn = &shhe8
+var UpdateRecommendationResourceExclusionError_errorCode = &s3Yot
+var UpdateRecommendationResourceExclusionError_errorMessage = &slnfb
+
+var _UpdateRecommendationResourceExclusionErrorList = &s0pCv
+var _UpdateRecommendationResourceExclusionErrorList_member = &swF46
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var BatchUpdateRecommendationResourceExclusionRequest = &sxIhl
+var BatchUpdateRecommendationResourceExclusionRequest_recommendationResourceExclusions = &scsrA
+
+var BatchUpdateRecommendationResourceExclusionResponse = &sfiPn
+var BatchUpdateRecommendationResourceExclusionResponse_batchUpdateRecommendationResourceExclusionErrors = &sw9o5
+
+var GetOrganizationRecommendationRequest = &s1KhB
+var GetOrganizationRecommendationRequest_organizationRecommendationIdentifier = &syoTB
+
+var GetOrganizationRecommendationResponse = &su6Pt
+var GetOrganizationRecommendationResponse_organizationRecommendation = &s0oFJ
+
+var GetRecommendationRequest = &s50nL
+var GetRecommendationRequest_recommendationIdentifier = &skY1v
+var GetRecommendationRequest_language = &sJh1n
+
+var GetRecommendationResponse = &sutPF
+var GetRecommendationResponse_recommendation = &s9XX9
+
+var ListChecksRequest = &sTd7z
+var ListChecksRequest_nextToken = &sQlAi
+var ListChecksRequest_maxResults = &s0t1w
+var ListChecksRequest_pillar = &sUxP7
+var ListChecksRequest_awsService = &sPe4k
+var ListChecksRequest_source = &sVCQ9
+var ListChecksRequest_language = &s48Wj
+
+var ListChecksResponse = &sXI4B
+var ListChecksResponse_nextToken = &saWva
+var ListChecksResponse_checkSummaries = &sBqyh
+
+var ListOrganizationRecommendationAccountsRequest = &syWIq
+var ListOrganizationRecommendationAccountsRequest_nextToken = &suFtB
+var ListOrganizationRecommendationAccountsRequest_maxResults = &skDf7
+var ListOrganizationRecommendationAccountsRequest_organizationRecommendationIdentifier = &sRMmh
+var ListOrganizationRecommendationAccountsRequest_affectedAccountId = &slOWs
+
+var ListOrganizationRecommendationAccountsResponse = &smIx5
+var ListOrganizationRecommendationAccountsResponse_nextToken = &ssJ7X
+var ListOrganizationRecommendationAccountsResponse_accountRecommendationLifecycleSummaries = &sg7PE
+
+var ListOrganizationRecommendationResourcesRequest = &sllEB
+var ListOrganizationRecommendationResourcesRequest_nextToken = &s1nNu
+var ListOrganizationRecommendationResourcesRequest_maxResults = &s0NVT
+var ListOrganizationRecommendationResourcesRequest_status = &sJMz6
+var ListOrganizationRecommendationResourcesRequest_exclusionStatus = &sVZx6
+var ListOrganizationRecommendationResourcesRequest_regionCode = &sC9yR
+var ListOrganizationRecommendationResourcesRequest_organizationRecommendationIdentifier = &slaXi
+var ListOrganizationRecommendationResourcesRequest_affectedAccountId = &s0AN4
+
+var ListOrganizationRecommendationResourcesResponse = &sWHBP
+var ListOrganizationRecommendationResourcesResponse_nextToken = &szVpb
+var ListOrganizationRecommendationResourcesResponse_organizationRecommendationResourceSummaries = &sV4QB
+
+var ListOrganizationRecommendationsRequest = &sPvpz
+var ListOrganizationRecommendationsRequest_nextToken = &s7qJN
+var ListOrganizationRecommendationsRequest_maxResults = &s30d1
+var ListOrganizationRecommendationsRequest_type = &sFtsE
+var ListOrganizationRecommendationsRequest_status = &sAzOf
+var ListOrganizationRecommendationsRequest_pillar = &s24vb
+var ListOrganizationRecommendationsRequest_awsService = &sCDAD
+var ListOrganizationRecommendationsRequest_source = &shPdq
+var ListOrganizationRecommendationsRequest_checkIdentifier = &syYJm
+var ListOrganizationRecommendationsRequest_afterLastUpdatedAt = &s7ANl
+var ListOrganizationRecommendationsRequest_beforeLastUpdatedAt = &s7Ny5
+
+var ListOrganizationRecommendationsResponse = &sZPSD
+var ListOrganizationRecommendationsResponse_nextToken = &s3vZq
+var ListOrganizationRecommendationsResponse_organizationRecommendationSummaries = &sCEnS
+
+var ListRecommendationResourcesRequest = &s1P70
+var ListRecommendationResourcesRequest_nextToken = &scLho
+var ListRecommendationResourcesRequest_maxResults = &sHAV5
+var ListRecommendationResourcesRequest_status = &sUE5j
+var ListRecommendationResourcesRequest_exclusionStatus = &sVaJi
+var ListRecommendationResourcesRequest_regionCode = &siL7G
+var ListRecommendationResourcesRequest_recommendationIdentifier = &sAdbo
+var ListRecommendationResourcesRequest_language = &swsG7
+
+var ListRecommendationResourcesResponse = &skDGR
+var ListRecommendationResourcesResponse_nextToken = &sS3mo
+var ListRecommendationResourcesResponse_recommendationResourceSummaries = &sstl2
+
+var ListRecommendationsForResourceRequest = &s2MDm
+var ListRecommendationsForResourceRequest_nextToken = &syiwE
+var ListRecommendationsForResourceRequest_maxResults = &sxt2Y
+var ListRecommendationsForResourceRequest_awsResourceArn = &sMuH1
+var ListRecommendationsForResourceRequest_pillar = &ssTpr
+var ListRecommendationsForResourceRequest_status = &s8JMP
+var ListRecommendationsForResourceRequest_checkArn = &sw6VS
+var ListRecommendationsForResourceRequest_language = &sboMZ
+
+var ListRecommendationsForResourceResponse = &sAJ1i
+var ListRecommendationsForResourceResponse_nextToken = &spC4c
+var ListRecommendationsForResourceResponse_recommendationForResourceSummaries = &sZZ9V
+
+var ListRecommendationsRequest = &sH7b7
+var ListRecommendationsRequest_nextToken = &sIBTI
+var ListRecommendationsRequest_maxResults = &stwPT
+var ListRecommendationsRequest_type = &s0zyB
+var ListRecommendationsRequest_status = &sybMq
+var ListRecommendationsRequest_pillar = &su7Ho
+var ListRecommendationsRequest_awsService = &s2qg2
+var ListRecommendationsRequest_source = &sUOyw
+var ListRecommendationsRequest_checkIdentifier = &sEHQj
+var ListRecommendationsRequest_afterLastUpdatedAt = &sfJWd
+var ListRecommendationsRequest_beforeLastUpdatedAt = &s7d0K
+var ListRecommendationsRequest_language = &sNKjF
+
+var ListRecommendationsResponse = &snd0R
+var ListRecommendationsResponse_nextToken = &smoFg
+var ListRecommendationsResponse_recommendationSummaries = &sjFkC
+
+var UpdateOrganizationRecommendationLifecycleRequest = &spKE2
+var UpdateOrganizationRecommendationLifecycleRequest_lifecycleStage = &siNfR
+var UpdateOrganizationRecommendationLifecycleRequest_updateReason = &sQ814
+var UpdateOrganizationRecommendationLifecycleRequest_updateReasonCode = &sMMtX
+var UpdateOrganizationRecommendationLifecycleRequest_organizationRecommendationIdentifier = &sFCvi
+
+var UpdateRecommendationLifecycleRequest = &srYfT
+var UpdateRecommendationLifecycleRequest_lifecycleStage = &s6uuk
+var UpdateRecommendationLifecycleRequest_updateReason = &sxJre
+var UpdateRecommendationLifecycleRequest_updateReasonCode = &ssDCn
+var UpdateRecommendationLifecycleRequest_recommendationIdentifier = &syzcz
+
+var TrustedAdvisor = &smithy.ServiceSchema{Schema: &s8mon, Version: "2022-09-15"}

@@ -7,2547 +7,2151 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAcceptChannelHandshake                                                                  smithy.SchemaExtensions
-	eCancelChannelContract                                                                   smithy.SchemaExtensions
-	eCancelChannelHandshake                                                                  smithy.SchemaExtensions
-	eCreateChannelContract                                                                   smithy.SchemaExtensions
-	eCreateChannelHandshake                                                                  smithy.SchemaExtensions
-	eCreateProgramManagementAccount                                                          smithy.SchemaExtensions
-	eCreateRelationship                                                                      smithy.SchemaExtensions
-	eDeleteProgramManagementAccount                                                          smithy.SchemaExtensions
-	eDeleteRelationship                                                                      smithy.SchemaExtensions
-	eGetChannelContract                                                                      smithy.SchemaExtensions
-	eGetRelationship                                                                         smithy.SchemaExtensions
-	eListChannelContracts                                                                    smithy.SchemaExtensions
-	eListChannelHandshakes                                                                   smithy.SchemaExtensions
-	eListProgramManagementAccounts                                                           smithy.SchemaExtensions
-	eListRelationships                                                                       smithy.SchemaExtensions
-	eListTagsForResource                                                                     smithy.SchemaExtensions
-	eRejectChannelHandshake                                                                  smithy.SchemaExtensions
-	eTagResource                                                                             smithy.SchemaExtensions
-	eUntagResource                                                                           smithy.SchemaExtensions
-	eUpdateProgramManagementAccount                                                          smithy.SchemaExtensions
-	eUpdateRelationship                                                                      smithy.SchemaExtensions
-	e_PartnerCentralChannel                                                                  smithy.SchemaExtensions
-	eAcceptChannelHandshakeDetail                                                            smithy.SchemaExtensions
-	eAcceptChannelHandshakeDetail_id                                                         smithy.SchemaExtensions
-	eAcceptChannelHandshakeDetail_arn                                                        smithy.SchemaExtensions
-	eAcceptChannelHandshakeDetail_status                                                     smithy.SchemaExtensions
-	eAccessDeniedException                                                                   smithy.SchemaExtensions
-	eAccessDeniedException_message                                                           smithy.SchemaExtensions
-	eAccessDeniedException_reason                                                            smithy.SchemaExtensions
-	e_AccountId                                                                              smithy.SchemaExtensions
-	e_AccountIdList                                                                          smithy.SchemaExtensions
-	e_AccountIdList_member                                                                   smithy.SchemaExtensions
-	eAccountScope                                                                            smithy.SchemaExtensions
-	eAccountScope_ENTIRE_ORGANIZATION                                                        smithy.SchemaExtensions
-	eAccountScope_SPECIFIC_MEMBER_ACCOUNTS                                                   smithy.SchemaExtensions
-	eAddress                                                                                 smithy.SchemaExtensions
-	eAddress_city                                                                            smithy.SchemaExtensions
-	eAddress_stateOrRegion                                                                   smithy.SchemaExtensions
-	eAddress_postalCode                                                                      smithy.SchemaExtensions
-	eAddress_countryCode                                                                     smithy.SchemaExtensions
-	eAddress_addressLine                                                                     smithy.SchemaExtensions
-	eAddress_addressLine2                                                                    smithy.SchemaExtensions
-	e_AddressLine                                                                            smithy.SchemaExtensions
-	e_Arn                                                                                    smithy.SchemaExtensions
-	e_AssociatedResourceId                                                                   smithy.SchemaExtensions
-	e_AssociatedResourceIdentifier                                                           smithy.SchemaExtensions
-	e_AssociatedResourceIdentifierList                                                       smithy.SchemaExtensions
-	e_AssociatedResourceIdentifierList_member                                                smithy.SchemaExtensions
-	eAssociationType                                                                         smithy.SchemaExtensions
-	eAssociationType_DOWNSTREAM_SELLER                                                       smithy.SchemaExtensions
-	eAssociationType_END_CUSTOMER                                                            smithy.SchemaExtensions
-	eAssociationType_INTERNAL                                                                smithy.SchemaExtensions
-	eAssociationType_MANAGED_SERVICES_END_CUSTOMER                                           smithy.SchemaExtensions
-	e_AssociationTypeList                                                                    smithy.SchemaExtensions
-	e_AssociationTypeList_member                                                             smithy.SchemaExtensions
-	eCancelChannelContractDetail                                                             smithy.SchemaExtensions
-	eCancelChannelContractDetail_id                                                          smithy.SchemaExtensions
-	eCancelChannelContractDetail_arn                                                         smithy.SchemaExtensions
-	eCancelChannelContractDetail_status                                                      smithy.SchemaExtensions
-	eCancelChannelContractDetail_cancellationReason                                          smithy.SchemaExtensions
-	eCancelChannelHandshakeDetail                                                            smithy.SchemaExtensions
-	eCancelChannelHandshakeDetail_id                                                         smithy.SchemaExtensions
-	eCancelChannelHandshakeDetail_arn                                                        smithy.SchemaExtensions
-	eCancelChannelHandshakeDetail_status                                                     smithy.SchemaExtensions
-	e_CancellationReason                                                                     smithy.SchemaExtensions
-	e_Catalog                                                                                smithy.SchemaExtensions
-	eChannelContractDetail                                                                   smithy.SchemaExtensions
-	eChannelContractDetail_id                                                                smithy.SchemaExtensions
-	eChannelContractDetail_arn                                                               smithy.SchemaExtensions
-	eChannelContractDetail_catalog                                                           smithy.SchemaExtensions
-	eChannelContractDetail_contractType                                                      smithy.SchemaExtensions
-	eChannelContractDetail_status                                                            smithy.SchemaExtensions
-	eChannelContractDetail_createdAt                                                         smithy.SchemaExtensions
-	eChannelContractDetail_updatedAt                                                         smithy.SchemaExtensions
-	eChannelContractDetail_respondedAt                                                       smithy.SchemaExtensions
-	eChannelContractDetail_cancellationReason                                                smithy.SchemaExtensions
-	eChannelContractDetail_details                                                           smithy.SchemaExtensions
-	eChannelContractDetails                                                                  smithy.SchemaExtensions
-	eChannelContractDetails_managedServicesAttestationDetails                                smithy.SchemaExtensions
-	e_ChannelContractId                                                                      smithy.SchemaExtensions
-	e_ChannelContractIdentifier                                                              smithy.SchemaExtensions
-	e_ChannelContractLegalEntityName                                                         smithy.SchemaExtensions
-	e_ChannelContractLegalEntityNameFilterList                                               smithy.SchemaExtensions
-	e_ChannelContractLegalEntityNameFilterList_member                                        smithy.SchemaExtensions
-	eChannelContractPayload                                                                  smithy.SchemaExtensions
-	eChannelContractPayload_managedServicesAttestationPayload                                smithy.SchemaExtensions
-	e_ChannelContractSignatoryEmail                                                          smithy.SchemaExtensions
-	e_ChannelContractSignatoryName                                                           smithy.SchemaExtensions
-	eChannelContractStatus                                                                   smithy.SchemaExtensions
-	eChannelContractStatus_PENDING                                                           smithy.SchemaExtensions
-	eChannelContractStatus_ACCEPTED                                                          smithy.SchemaExtensions
-	eChannelContractStatus_EXPIRED                                                           smithy.SchemaExtensions
-	eChannelContractStatus_CANCELED                                                          smithy.SchemaExtensions
-	eChannelContractStatus_INACTIVE                                                          smithy.SchemaExtensions
-	e_ChannelContractStatusFilterList                                                        smithy.SchemaExtensions
-	e_ChannelContractStatusFilterList_member                                                 smithy.SchemaExtensions
-	e_ChannelContractSummaries                                                               smithy.SchemaExtensions
-	e_ChannelContractSummaries_member                                                        smithy.SchemaExtensions
-	eChannelContractSummary                                                                  smithy.SchemaExtensions
-	eChannelContractSummary_id                                                               smithy.SchemaExtensions
-	eChannelContractSummary_arn                                                              smithy.SchemaExtensions
-	eChannelContractSummary_catalog                                                          smithy.SchemaExtensions
-	eChannelContractSummary_contractType                                                     smithy.SchemaExtensions
-	eChannelContractSummary_status                                                           smithy.SchemaExtensions
-	eChannelContractSummary_createdAt                                                        smithy.SchemaExtensions
-	eChannelContractSummary_updatedAt                                                        smithy.SchemaExtensions
-	eChannelContractSummary_respondedAt                                                      smithy.SchemaExtensions
-	eChannelContractSummary_details                                                          smithy.SchemaExtensions
-	eChannelContractSummaryDetails                                                           smithy.SchemaExtensions
-	eChannelContractSummaryDetails_managedServicesAttestationDetails                         smithy.SchemaExtensions
-	eChannelContractType                                                                     smithy.SchemaExtensions
-	eChannelContractType_MANAGED_SERVICES_ATTESTATION                                        smithy.SchemaExtensions
-	e_ChannelHandshakeId                                                                     smithy.SchemaExtensions
-	e_ChannelHandshakeIdentifier                                                             smithy.SchemaExtensions
-	eChannelHandshakePayload                                                                 smithy.SchemaExtensions
-	eChannelHandshakePayload_startServicePeriodPayload                                       smithy.SchemaExtensions
-	eChannelHandshakePayload_revokeServicePeriodPayload                                      smithy.SchemaExtensions
-	e_ChannelHandshakeSummaries                                                              smithy.SchemaExtensions
-	e_ChannelHandshakeSummaries_member                                                       smithy.SchemaExtensions
-	eChannelHandshakeSummary                                                                 smithy.SchemaExtensions
-	eChannelHandshakeSummary_id                                                              smithy.SchemaExtensions
-	eChannelHandshakeSummary_arn                                                             smithy.SchemaExtensions
-	eChannelHandshakeSummary_catalog                                                         smithy.SchemaExtensions
-	eChannelHandshakeSummary_handshakeType                                                   smithy.SchemaExtensions
-	eChannelHandshakeSummary_ownerAccountId                                                  smithy.SchemaExtensions
-	eChannelHandshakeSummary_senderAccountId                                                 smithy.SchemaExtensions
-	eChannelHandshakeSummary_senderDisplayName                                               smithy.SchemaExtensions
-	eChannelHandshakeSummary_receiverAccountId                                               smithy.SchemaExtensions
-	eChannelHandshakeSummary_associatedResourceId                                            smithy.SchemaExtensions
-	eChannelHandshakeSummary_detail                                                          smithy.SchemaExtensions
-	eChannelHandshakeSummary_createdAt                                                       smithy.SchemaExtensions
-	eChannelHandshakeSummary_updatedAt                                                       smithy.SchemaExtensions
-	eChannelHandshakeSummary_status                                                          smithy.SchemaExtensions
-	e_City                                                                                   smithy.SchemaExtensions
-	e_ClientToken                                                                            smithy.SchemaExtensions
-	eConflictException                                                                       smithy.SchemaExtensions
-	eConflictException_message                                                               smithy.SchemaExtensions
-	eConflictException_resourceId                                                            smithy.SchemaExtensions
-	eConflictException_resourceType                                                          smithy.SchemaExtensions
-	e_CountryCode                                                                            smithy.SchemaExtensions
-	eCoverage                                                                                smithy.SchemaExtensions
-	eCoverage_ENTIRE_ORGANIZATION                                                            smithy.SchemaExtensions
-	eCoverage_MANAGEMENT_ACCOUNT_ONLY                                                        smithy.SchemaExtensions
-	eCreateChannelContractDetail                                                             smithy.SchemaExtensions
-	eCreateChannelContractDetail_id                                                          smithy.SchemaExtensions
-	eCreateChannelContractDetail_arn                                                         smithy.SchemaExtensions
-	eCreateChannelHandshakeDetail                                                            smithy.SchemaExtensions
-	eCreateChannelHandshakeDetail_id                                                         smithy.SchemaExtensions
-	eCreateChannelHandshakeDetail_arn                                                        smithy.SchemaExtensions
-	eCreateProgramManagementAccountDetail                                                    smithy.SchemaExtensions
-	eCreateProgramManagementAccountDetail_id                                                 smithy.SchemaExtensions
-	eCreateProgramManagementAccountDetail_arn                                                smithy.SchemaExtensions
-	eCreateRelationshipDetail                                                                smithy.SchemaExtensions
-	eCreateRelationshipDetail_arn                                                            smithy.SchemaExtensions
-	eCreateRelationshipDetail_id                                                             smithy.SchemaExtensions
-	e_DateTime                                                                               smithy.SchemaExtensions
-	eHandshakeDetail                                                                         smithy.SchemaExtensions
-	eHandshakeDetail_startServicePeriodHandshakeDetail                                       smithy.SchemaExtensions
-	eHandshakeDetail_revokeServicePeriodHandshakeDetail                                      smithy.SchemaExtensions
-	eHandshakeDetail_programManagementAccountHandshakeDetail                                 smithy.SchemaExtensions
-	eHandshakeStatus                                                                         smithy.SchemaExtensions
-	eHandshakeStatus_PENDING                                                                 smithy.SchemaExtensions
-	eHandshakeStatus_ACCEPTED                                                                smithy.SchemaExtensions
-	eHandshakeStatus_REJECTED                                                                smithy.SchemaExtensions
-	eHandshakeStatus_CANCELED                                                                smithy.SchemaExtensions
-	eHandshakeStatus_EXPIRED                                                                 smithy.SchemaExtensions
-	e_HandshakeStatusList                                                                    smithy.SchemaExtensions
-	e_HandshakeStatusList_member                                                             smithy.SchemaExtensions
-	eHandshakeType                                                                           smithy.SchemaExtensions
-	eHandshakeType_START_SERVICE_PERIOD                                                      smithy.SchemaExtensions
-	eHandshakeType_REVOKE_SERVICE_PERIOD                                                     smithy.SchemaExtensions
-	eHandshakeType_PROGRAM_MANAGEMENT_ACCOUNT                                                smithy.SchemaExtensions
-	eInternalServerException                                                                 smithy.SchemaExtensions
-	eInternalServerException_message                                                         smithy.SchemaExtensions
-	eListChannelContractsTypeFilters                                                         smithy.SchemaExtensions
-	eListChannelContractsTypeFilters_managedServicesAttestationTypeFilters                   smithy.SchemaExtensions
-	eListChannelContractsTypeSort                                                            smithy.SchemaExtensions
-	eListChannelContractsTypeSort_managedServicesAttestationTypeSort                         smithy.SchemaExtensions
-	eListChannelHandshakesTypeFilters                                                        smithy.SchemaExtensions
-	eListChannelHandshakesTypeFilters_startServicePeriodTypeFilters                          smithy.SchemaExtensions
-	eListChannelHandshakesTypeFilters_revokeServicePeriodTypeFilters                         smithy.SchemaExtensions
-	eListChannelHandshakesTypeFilters_programManagementAccountTypeFilters                    smithy.SchemaExtensions
-	eListChannelHandshakesTypeSort                                                           smithy.SchemaExtensions
-	eListChannelHandshakesTypeSort_startServicePeriodTypeSort                                smithy.SchemaExtensions
-	eListChannelHandshakesTypeSort_revokeServicePeriodTypeSort                               smithy.SchemaExtensions
-	eListChannelHandshakesTypeSort_programManagementAccountTypeSort                          smithy.SchemaExtensions
-	eListProgramManagementAccountsSortBase                                                   smithy.SchemaExtensions
-	eListProgramManagementAccountsSortBase_sortOrder                                         smithy.SchemaExtensions
-	eListProgramManagementAccountsSortBase_sortBy                                            smithy.SchemaExtensions
-	eListProgramManagementAccountsSortName                                                   smithy.SchemaExtensions
-	eListProgramManagementAccountsSortName_UPDATED_AT                                        smithy.SchemaExtensions
-	eListRelationshipsSortBase                                                               smithy.SchemaExtensions
-	eListRelationshipsSortBase_sortOrder                                                     smithy.SchemaExtensions
-	eListRelationshipsSortBase_sortBy                                                        smithy.SchemaExtensions
-	eListRelationshipsSortName                                                               smithy.SchemaExtensions
-	eListRelationshipsSortName_UPDATED_AT                                                    smithy.SchemaExtensions
-	eManagedServicesAttestationDetails                                                       smithy.SchemaExtensions
-	eManagedServicesAttestationDetails_legalEntityName                                       smithy.SchemaExtensions
-	eManagedServicesAttestationDetails_relationshipIdentifier                                smithy.SchemaExtensions
-	eManagedServicesAttestationDetails_programManagementAccountIdentifier                    smithy.SchemaExtensions
-	eManagedServicesAttestationDetails_memberAccountIds                                      smithy.SchemaExtensions
-	eManagedServicesAttestationDetails_endDate                                               smithy.SchemaExtensions
-	eManagedServicesAttestationDetails_supportedServices                                     smithy.SchemaExtensions
-	eManagedServicesAttestationDetails_signatoryName                                         smithy.SchemaExtensions
-	eManagedServicesAttestationDetails_signatoryEmail                                        smithy.SchemaExtensions
-	eManagedServicesAttestationDetails_legalEntityAddress                                    smithy.SchemaExtensions
-	eManagedServicesAttestationPayload                                                       smithy.SchemaExtensions
-	eManagedServicesAttestationPayload_legalEntityName                                       smithy.SchemaExtensions
-	eManagedServicesAttestationPayload_relationshipIdentifier                                smithy.SchemaExtensions
-	eManagedServicesAttestationPayload_programManagementAccountIdentifier                    smithy.SchemaExtensions
-	eManagedServicesAttestationPayload_memberAccountIds                                      smithy.SchemaExtensions
-	eManagedServicesAttestationPayload_endDate                                               smithy.SchemaExtensions
-	eManagedServicesAttestationPayload_supportedServices                                     smithy.SchemaExtensions
-	eManagedServicesAttestationPayload_legalEntityAddress                                    smithy.SchemaExtensions
-	eManagedServicesAttestationPayload_signatoryName                                         smithy.SchemaExtensions
-	eManagedServicesAttestationPayload_signatoryEmail                                        smithy.SchemaExtensions
-	eManagedServicesAttestationSummaryDetails                                                smithy.SchemaExtensions
-	eManagedServicesAttestationSummaryDetails_legalEntityName                                smithy.SchemaExtensions
-	eManagedServicesAttestationSummaryDetails_relationshipIdentifier                         smithy.SchemaExtensions
-	eManagedServicesAttestationSummaryDetails_programManagementAccountIdentifier             smithy.SchemaExtensions
-	eManagedServicesAttestationSummaryDetails_memberAccountIds                               smithy.SchemaExtensions
-	eManagedServicesAttestationSummaryDetails_endDate                                        smithy.SchemaExtensions
-	eManagedServicesAttestationSummaryDetails_supportedServices                              smithy.SchemaExtensions
-	eManagedServicesAttestationTypeFilters                                                   smithy.SchemaExtensions
-	eManagedServicesAttestationTypeFilters_relationshipIdentifiers                           smithy.SchemaExtensions
-	eManagedServicesAttestationTypeFilters_legalEntityNames                                  smithy.SchemaExtensions
-	eManagedServicesAttestationTypeSort                                                      smithy.SchemaExtensions
-	eManagedServicesAttestationTypeSort_sortOrder                                            smithy.SchemaExtensions
-	eManagedServicesAttestationTypeSort_sortBy                                               smithy.SchemaExtensions
-	eManagedServicesAttestationTypeSortName                                                  smithy.SchemaExtensions
-	eManagedServicesAttestationTypeSortName_UPDATED_AT                                       smithy.SchemaExtensions
-	eManagedServicesSupportedService                                                         smithy.SchemaExtensions
-	eManagedServicesSupportedService_MONITORING                                              smithy.SchemaExtensions
-	eManagedServicesSupportedService_PATCHING                                                smithy.SchemaExtensions
-	eManagedServicesSupportedService_SECURITY                                                smithy.SchemaExtensions
-	eManagedServicesSupportedService_BACKUP_AND_DISASTER_RECOVERY                            smithy.SchemaExtensions
-	eManagedServicesSupportedService_FINANCIAL_OPERATIONS                                    smithy.SchemaExtensions
-	eManagedServicesSupportedService_INFRASTRUCTURE_AS_CODE_AND_AUTOMATION                   smithy.SchemaExtensions
-	eManagedServicesSupportedService_WELL_ARCHITECTED                                        smithy.SchemaExtensions
-	eManagedServicesSupportedService_ARTIFICIAL_INTELLIGENCE_AND_MACHINE_LEARNING_OPERATIONS smithy.SchemaExtensions
-	e_ManagedServicesSupportedServiceList                                                    smithy.SchemaExtensions
-	e_ManagedServicesSupportedServiceList_member                                             smithy.SchemaExtensions
-	e_MemberAccountIdList                                                                    smithy.SchemaExtensions
-	e_MemberAccountIdList_member                                                             smithy.SchemaExtensions
-	e_MinimumNoticeDays                                                                      smithy.SchemaExtensions
-	e_NextToken                                                                              smithy.SchemaExtensions
-	e_Note                                                                                   smithy.SchemaExtensions
-	eParticipantType                                                                         smithy.SchemaExtensions
-	eParticipantType_SENDER                                                                  smithy.SchemaExtensions
-	eParticipantType_RECEIVER                                                                smithy.SchemaExtensions
-	ePartnerLedSupport                                                                       smithy.SchemaExtensions
-	ePartnerLedSupport_coverage                                                              smithy.SchemaExtensions
-	ePartnerLedSupport_provider                                                              smithy.SchemaExtensions
-	ePartnerLedSupport_tamLocation                                                           smithy.SchemaExtensions
-	e_PartnerProfileDisplayName                                                              smithy.SchemaExtensions
-	e_PostalCode                                                                             smithy.SchemaExtensions
-	eProgram                                                                                 smithy.SchemaExtensions
-	eProgram_SOLUTION_PROVIDER                                                               smithy.SchemaExtensions
-	eProgram_DISTRIBUTION                                                                    smithy.SchemaExtensions
-	eProgram_DISTRIBUTION_SELLER                                                             smithy.SchemaExtensions
-	eProgram_MANAGED_SERVICES_PROVIDER                                                       smithy.SchemaExtensions
-	e_ProgramList                                                                            smithy.SchemaExtensions
-	e_ProgramList_member                                                                     smithy.SchemaExtensions
-	e_ProgramManagementAccountDisplayName                                                    smithy.SchemaExtensions
-	e_ProgramManagementAccountDisplayNameList                                                smithy.SchemaExtensions
-	e_ProgramManagementAccountDisplayNameList_member                                         smithy.SchemaExtensions
-	eProgramManagementAccountHandshakeDetail                                                 smithy.SchemaExtensions
-	eProgramManagementAccountHandshakeDetail_program                                         smithy.SchemaExtensions
-	e_ProgramManagementAccountId                                                             smithy.SchemaExtensions
-	e_ProgramManagementAccountIdentifier                                                     smithy.SchemaExtensions
-	e_ProgramManagementAccountIdentifierList                                                 smithy.SchemaExtensions
-	e_ProgramManagementAccountIdentifierList_member                                          smithy.SchemaExtensions
-	eProgramManagementAccountStatus                                                          smithy.SchemaExtensions
-	eProgramManagementAccountStatus_PENDING                                                  smithy.SchemaExtensions
-	eProgramManagementAccountStatus_ACTIVE                                                   smithy.SchemaExtensions
-	eProgramManagementAccountStatus_INACTIVE                                                 smithy.SchemaExtensions
-	e_ProgramManagementAccountStatusList                                                     smithy.SchemaExtensions
-	e_ProgramManagementAccountStatusList_member                                              smithy.SchemaExtensions
-	e_ProgramManagementAccountSummaries                                                      smithy.SchemaExtensions
-	e_ProgramManagementAccountSummaries_member                                               smithy.SchemaExtensions
-	eProgramManagementAccountSummary                                                         smithy.SchemaExtensions
-	eProgramManagementAccountSummary_id                                                      smithy.SchemaExtensions
-	eProgramManagementAccountSummary_revision                                                smithy.SchemaExtensions
-	eProgramManagementAccountSummary_catalog                                                 smithy.SchemaExtensions
-	eProgramManagementAccountSummary_program                                                 smithy.SchemaExtensions
-	eProgramManagementAccountSummary_displayName                                             smithy.SchemaExtensions
-	eProgramManagementAccountSummary_accountId                                               smithy.SchemaExtensions
-	eProgramManagementAccountSummary_arn                                                     smithy.SchemaExtensions
-	eProgramManagementAccountSummary_createdAt                                               smithy.SchemaExtensions
-	eProgramManagementAccountSummary_updatedAt                                               smithy.SchemaExtensions
-	eProgramManagementAccountSummary_startDate                                               smithy.SchemaExtensions
-	eProgramManagementAccountSummary_status                                                  smithy.SchemaExtensions
-	eProgramManagementAccountSummary_type                                                    smithy.SchemaExtensions
-	eProgramManagementAccountType                                                            smithy.SchemaExtensions
-	eProgramManagementAccountType_RESALE_BILLING_TRANSFER                                    smithy.SchemaExtensions
-	eProgramManagementAccountType_MANAGED_SERVICES                                           smithy.SchemaExtensions
-	eProgramManagementAccountTypeFilters                                                     smithy.SchemaExtensions
-	eProgramManagementAccountTypeFilters_programs                                            smithy.SchemaExtensions
-	eProgramManagementAccountTypeSort                                                        smithy.SchemaExtensions
-	eProgramManagementAccountTypeSort_sortOrder                                              smithy.SchemaExtensions
-	eProgramManagementAccountTypeSort_sortBy                                                 smithy.SchemaExtensions
-	eProgramManagementAccountTypeSortName                                                    smithy.SchemaExtensions
-	eProgramManagementAccountTypeSortName_UPDATED_AT                                         smithy.SchemaExtensions
-	eProvider                                                                                smithy.SchemaExtensions
-	eProvider_DISTRIBUTOR                                                                    smithy.SchemaExtensions
-	eProvider_DISTRIBUTION_SELLER                                                            smithy.SchemaExtensions
-	eRejectChannelHandshakeDetail                                                            smithy.SchemaExtensions
-	eRejectChannelHandshakeDetail_id                                                         smithy.SchemaExtensions
-	eRejectChannelHandshakeDetail_arn                                                        smithy.SchemaExtensions
-	eRejectChannelHandshakeDetail_status                                                     smithy.SchemaExtensions
-	eRelationshipDetail                                                                      smithy.SchemaExtensions
-	eRelationshipDetail_arn                                                                  smithy.SchemaExtensions
-	eRelationshipDetail_id                                                                   smithy.SchemaExtensions
-	eRelationshipDetail_revision                                                             smithy.SchemaExtensions
-	eRelationshipDetail_catalog                                                              smithy.SchemaExtensions
-	eRelationshipDetail_associationType                                                      smithy.SchemaExtensions
-	eRelationshipDetail_programManagementAccountId                                           smithy.SchemaExtensions
-	eRelationshipDetail_associatedAccountId                                                  smithy.SchemaExtensions
-	eRelationshipDetail_displayName                                                          smithy.SchemaExtensions
-	eRelationshipDetail_resaleAccountModel                                                   smithy.SchemaExtensions
-	eRelationshipDetail_sector                                                               smithy.SchemaExtensions
-	eRelationshipDetail_accountScope                                                         smithy.SchemaExtensions
-	eRelationshipDetail_channelContractId                                                    smithy.SchemaExtensions
-	eRelationshipDetail_createdAt                                                            smithy.SchemaExtensions
-	eRelationshipDetail_updatedAt                                                            smithy.SchemaExtensions
-	eRelationshipDetail_startDate                                                            smithy.SchemaExtensions
-	eRelationshipDetail_endDate                                                              smithy.SchemaExtensions
-	e_RelationshipDisplayName                                                                smithy.SchemaExtensions
-	e_RelationshipDisplayNameList                                                            smithy.SchemaExtensions
-	e_RelationshipDisplayNameList_member                                                     smithy.SchemaExtensions
-	e_RelationshipId                                                                         smithy.SchemaExtensions
-	e_RelationshipIdentifier                                                                 smithy.SchemaExtensions
-	e_RelationshipIdentifierFilterList                                                       smithy.SchemaExtensions
-	e_RelationshipIdentifierFilterList_member                                                smithy.SchemaExtensions
-	e_RelationshipSummaries                                                                  smithy.SchemaExtensions
-	e_RelationshipSummaries_member                                                           smithy.SchemaExtensions
-	eRelationshipSummary                                                                     smithy.SchemaExtensions
-	eRelationshipSummary_arn                                                                 smithy.SchemaExtensions
-	eRelationshipSummary_id                                                                  smithy.SchemaExtensions
-	eRelationshipSummary_revision                                                            smithy.SchemaExtensions
-	eRelationshipSummary_catalog                                                             smithy.SchemaExtensions
-	eRelationshipSummary_associationType                                                     smithy.SchemaExtensions
-	eRelationshipSummary_programManagementAccountId                                          smithy.SchemaExtensions
-	eRelationshipSummary_associatedAccountId                                                 smithy.SchemaExtensions
-	eRelationshipSummary_displayName                                                         smithy.SchemaExtensions
-	eRelationshipSummary_sector                                                              smithy.SchemaExtensions
-	eRelationshipSummary_createdAt                                                           smithy.SchemaExtensions
-	eRelationshipSummary_updatedAt                                                           smithy.SchemaExtensions
-	eRelationshipSummary_startDate                                                           smithy.SchemaExtensions
-	eResaleAccountModel                                                                      smithy.SchemaExtensions
-	eResaleAccountModel_DISTRIBUTOR                                                          smithy.SchemaExtensions
-	eResaleAccountModel_END_CUSTOMER                                                         smithy.SchemaExtensions
-	eResaleAccountModel_SOLUTION_PROVIDER                                                    smithy.SchemaExtensions
-	eResoldEnterprise                                                                        smithy.SchemaExtensions
-	eResoldEnterprise_coverage                                                               smithy.SchemaExtensions
-	eResoldEnterprise_tamLocation                                                            smithy.SchemaExtensions
-	eResoldEnterprise_chargeAccountId                                                        smithy.SchemaExtensions
-	eResoldUnifiedOperations                                                                 smithy.SchemaExtensions
-	eResoldUnifiedOperations_coverage                                                        smithy.SchemaExtensions
-	eResoldUnifiedOperations_tamLocation                                                     smithy.SchemaExtensions
-	eResoldUnifiedOperations_chargeAccountId                                                 smithy.SchemaExtensions
-	eResourceNotFoundException                                                               smithy.SchemaExtensions
-	eResourceNotFoundException_message                                                       smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                                    smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                                                  smithy.SchemaExtensions
-	e_Revision                                                                               smithy.SchemaExtensions
-	eRevokeServicePeriodHandshakeDetail                                                      smithy.SchemaExtensions
-	eRevokeServicePeriodHandshakeDetail_note                                                 smithy.SchemaExtensions
-	eRevokeServicePeriodHandshakeDetail_servicePeriodType                                    smithy.SchemaExtensions
-	eRevokeServicePeriodHandshakeDetail_minimumNoticeDays                                    smithy.SchemaExtensions
-	eRevokeServicePeriodHandshakeDetail_startDate                                            smithy.SchemaExtensions
-	eRevokeServicePeriodHandshakeDetail_endDate                                              smithy.SchemaExtensions
-	eRevokeServicePeriodPayload                                                              smithy.SchemaExtensions
-	eRevokeServicePeriodPayload_programManagementAccountIdentifier                           smithy.SchemaExtensions
-	eRevokeServicePeriodPayload_note                                                         smithy.SchemaExtensions
-	eRevokeServicePeriodTypeFilters                                                          smithy.SchemaExtensions
-	eRevokeServicePeriodTypeFilters_servicePeriodTypes                                       smithy.SchemaExtensions
-	eRevokeServicePeriodTypeSort                                                             smithy.SchemaExtensions
-	eRevokeServicePeriodTypeSort_sortOrder                                                   smithy.SchemaExtensions
-	eRevokeServicePeriodTypeSort_sortBy                                                      smithy.SchemaExtensions
-	eRevokeServicePeriodTypeSortName                                                         smithy.SchemaExtensions
-	eRevokeServicePeriodTypeSortName_UPDATED_AT                                              smithy.SchemaExtensions
-	eSector                                                                                  smithy.SchemaExtensions
-	eSector_COMMERCIAL                                                                       smithy.SchemaExtensions
-	eSector_GOVERNMENT                                                                       smithy.SchemaExtensions
-	eSector_GOVERNMENT_EXCEPTION                                                             smithy.SchemaExtensions
-	eServicePeriodType                                                                       smithy.SchemaExtensions
-	eServicePeriodType_MINIMUM_NOTICE_PERIOD                                                 smithy.SchemaExtensions
-	eServicePeriodType_FIXED_COMMITMENT_PERIOD                                               smithy.SchemaExtensions
-	e_ServicePeriodTypeList                                                                  smithy.SchemaExtensions
-	e_ServicePeriodTypeList_member                                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                                                smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                                              smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                                                 smithy.SchemaExtensions
-	eSortOrder                                                                               smithy.SchemaExtensions
-	eSortOrder_ASCENDING                                                                     smithy.SchemaExtensions
-	eSortOrder_DESCENDING                                                                    smithy.SchemaExtensions
-	eStartServicePeriodHandshakeDetail                                                       smithy.SchemaExtensions
-	eStartServicePeriodHandshakeDetail_note                                                  smithy.SchemaExtensions
-	eStartServicePeriodHandshakeDetail_servicePeriodType                                     smithy.SchemaExtensions
-	eStartServicePeriodHandshakeDetail_minimumNoticeDays                                     smithy.SchemaExtensions
-	eStartServicePeriodHandshakeDetail_startDate                                             smithy.SchemaExtensions
-	eStartServicePeriodHandshakeDetail_endDate                                               smithy.SchemaExtensions
-	eStartServicePeriodPayload                                                               smithy.SchemaExtensions
-	eStartServicePeriodPayload_programManagementAccountIdentifier                            smithy.SchemaExtensions
-	eStartServicePeriodPayload_note                                                          smithy.SchemaExtensions
-	eStartServicePeriodPayload_servicePeriodType                                             smithy.SchemaExtensions
-	eStartServicePeriodPayload_minimumNoticeDays                                             smithy.SchemaExtensions
-	eStartServicePeriodPayload_endDate                                                       smithy.SchemaExtensions
-	eStartServicePeriodTypeFilters                                                           smithy.SchemaExtensions
-	eStartServicePeriodTypeFilters_servicePeriodTypes                                        smithy.SchemaExtensions
-	eStartServicePeriodTypeSort                                                              smithy.SchemaExtensions
-	eStartServicePeriodTypeSort_sortOrder                                                    smithy.SchemaExtensions
-	eStartServicePeriodTypeSort_sortBy                                                       smithy.SchemaExtensions
-	eStartServicePeriodTypeSortName                                                          smithy.SchemaExtensions
-	eStartServicePeriodTypeSortName_UPDATED_AT                                               smithy.SchemaExtensions
-	e_StateOrRegion                                                                          smithy.SchemaExtensions
-	eSupportPlan                                                                             smithy.SchemaExtensions
-	eSupportPlan_resoldEnterprise                                                            smithy.SchemaExtensions
-	eSupportPlan_partnerLedSupport                                                           smithy.SchemaExtensions
-	eSupportPlan_resoldUnifiedOperations                                                     smithy.SchemaExtensions
-	eTag                                                                                     smithy.SchemaExtensions
-	eTag_key                                                                                 smithy.SchemaExtensions
-	eTag_value                                                                               smithy.SchemaExtensions
-	e_TaggableArn                                                                            smithy.SchemaExtensions
-	e_TagKey                                                                                 smithy.SchemaExtensions
-	e_TagKeyList                                                                             smithy.SchemaExtensions
-	e_TagKeyList_member                                                                      smithy.SchemaExtensions
-	e_TagList                                                                                smithy.SchemaExtensions
-	e_TagList_member                                                                         smithy.SchemaExtensions
-	e_TagValue                                                                               smithy.SchemaExtensions
-	eThrottlingException                                                                     smithy.SchemaExtensions
-	eThrottlingException_message                                                             smithy.SchemaExtensions
-	eThrottlingException_serviceCode                                                         smithy.SchemaExtensions
-	eThrottlingException_quotaCode                                                           smithy.SchemaExtensions
-	eUpdateProgramManagementAccountDetail                                                    smithy.SchemaExtensions
-	eUpdateProgramManagementAccountDetail_id                                                 smithy.SchemaExtensions
-	eUpdateProgramManagementAccountDetail_arn                                                smithy.SchemaExtensions
-	eUpdateProgramManagementAccountDetail_revision                                           smithy.SchemaExtensions
-	eUpdateProgramManagementAccountDetail_displayName                                        smithy.SchemaExtensions
-	eUpdateRelationshipDetail                                                                smithy.SchemaExtensions
-	eUpdateRelationshipDetail_arn                                                            smithy.SchemaExtensions
-	eUpdateRelationshipDetail_id                                                             smithy.SchemaExtensions
-	eUpdateRelationshipDetail_revision                                                       smithy.SchemaExtensions
-	eUpdateRelationshipDetail_displayName                                                    smithy.SchemaExtensions
-	eValidationException                                                                     smithy.SchemaExtensions
-	eValidationException_message                                                             smithy.SchemaExtensions
-	eValidationException_reason                                                              smithy.SchemaExtensions
-	eValidationException_fieldList                                                           smithy.SchemaExtensions
-	eValidationExceptionField                                                                smithy.SchemaExtensions
-	eValidationExceptionField_name                                                           smithy.SchemaExtensions
-	eValidationExceptionField_code                                                           smithy.SchemaExtensions
-	eValidationExceptionField_message                                                        smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                                           smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                                    smithy.SchemaExtensions
-	eValidationExceptionReason                                                               smithy.SchemaExtensions
-	eValidationExceptionReason_REQUEST_VALIDATION_FAILED                                     smithy.SchemaExtensions
-	eValidationExceptionReason_BUSINESS_VALIDATION_FAILED                                    smithy.SchemaExtensions
-	eAcceptChannelHandshakeRequest                                                           smithy.SchemaExtensions
-	eAcceptChannelHandshakeRequest_catalog                                                   smithy.SchemaExtensions
-	eAcceptChannelHandshakeRequest_identifier                                                smithy.SchemaExtensions
-	eAcceptChannelHandshakeResponse                                                          smithy.SchemaExtensions
-	eAcceptChannelHandshakeResponse_channelHandshakeDetail                                   smithy.SchemaExtensions
-	eCancelChannelContractRequest                                                            smithy.SchemaExtensions
-	eCancelChannelContractRequest_catalog                                                    smithy.SchemaExtensions
-	eCancelChannelContractRequest_identifier                                                 smithy.SchemaExtensions
-	eCancelChannelContractRequest_reason                                                     smithy.SchemaExtensions
-	eCancelChannelContractRequest_clientToken                                                smithy.SchemaExtensions
-	eCancelChannelContractResponse                                                           smithy.SchemaExtensions
-	eCancelChannelContractResponse_channelContractDetail                                     smithy.SchemaExtensions
-	eCancelChannelHandshakeRequest                                                           smithy.SchemaExtensions
-	eCancelChannelHandshakeRequest_catalog                                                   smithy.SchemaExtensions
-	eCancelChannelHandshakeRequest_identifier                                                smithy.SchemaExtensions
-	eCancelChannelHandshakeResponse                                                          smithy.SchemaExtensions
-	eCancelChannelHandshakeResponse_channelHandshakeDetail                                   smithy.SchemaExtensions
-	eCreateChannelContractRequest                                                            smithy.SchemaExtensions
-	eCreateChannelContractRequest_contractType                                               smithy.SchemaExtensions
-	eCreateChannelContractRequest_catalog                                                    smithy.SchemaExtensions
-	eCreateChannelContractRequest_payload                                                    smithy.SchemaExtensions
-	eCreateChannelContractRequest_clientToken                                                smithy.SchemaExtensions
-	eCreateChannelContractRequest_tags                                                       smithy.SchemaExtensions
-	eCreateChannelContractResponse                                                           smithy.SchemaExtensions
-	eCreateChannelContractResponse_channelContractDetail                                     smithy.SchemaExtensions
-	eCreateChannelHandshakeRequest                                                           smithy.SchemaExtensions
-	eCreateChannelHandshakeRequest_handshakeType                                             smithy.SchemaExtensions
-	eCreateChannelHandshakeRequest_catalog                                                   smithy.SchemaExtensions
-	eCreateChannelHandshakeRequest_associatedResourceIdentifier                              smithy.SchemaExtensions
-	eCreateChannelHandshakeRequest_payload                                                   smithy.SchemaExtensions
-	eCreateChannelHandshakeRequest_clientToken                                               smithy.SchemaExtensions
-	eCreateChannelHandshakeRequest_tags                                                      smithy.SchemaExtensions
-	eCreateChannelHandshakeResponse                                                          smithy.SchemaExtensions
-	eCreateChannelHandshakeResponse_channelHandshakeDetail                                   smithy.SchemaExtensions
-	eCreateProgramManagementAccountRequest                                                   smithy.SchemaExtensions
-	eCreateProgramManagementAccountRequest_catalog                                           smithy.SchemaExtensions
-	eCreateProgramManagementAccountRequest_program                                           smithy.SchemaExtensions
-	eCreateProgramManagementAccountRequest_displayName                                       smithy.SchemaExtensions
-	eCreateProgramManagementAccountRequest_accountId                                         smithy.SchemaExtensions
-	eCreateProgramManagementAccountRequest_clientToken                                       smithy.SchemaExtensions
-	eCreateProgramManagementAccountRequest_tags                                              smithy.SchemaExtensions
-	eCreateProgramManagementAccountRequest_type                                              smithy.SchemaExtensions
-	eCreateProgramManagementAccountResponse                                                  smithy.SchemaExtensions
-	eCreateProgramManagementAccountResponse_programManagementAccountDetail                   smithy.SchemaExtensions
-	eCreateRelationshipRequest                                                               smithy.SchemaExtensions
-	eCreateRelationshipRequest_catalog                                                       smithy.SchemaExtensions
-	eCreateRelationshipRequest_associationType                                               smithy.SchemaExtensions
-	eCreateRelationshipRequest_programManagementAccountIdentifier                            smithy.SchemaExtensions
-	eCreateRelationshipRequest_associatedAccountId                                           smithy.SchemaExtensions
-	eCreateRelationshipRequest_displayName                                                   smithy.SchemaExtensions
-	eCreateRelationshipRequest_resaleAccountModel                                            smithy.SchemaExtensions
-	eCreateRelationshipRequest_sector                                                        smithy.SchemaExtensions
-	eCreateRelationshipRequest_clientToken                                                   smithy.SchemaExtensions
-	eCreateRelationshipRequest_tags                                                          smithy.SchemaExtensions
-	eCreateRelationshipRequest_requestedSupportPlan                                          smithy.SchemaExtensions
-	eCreateRelationshipRequest_accountScope                                                  smithy.SchemaExtensions
-	eCreateRelationshipRequest_startDate                                                     smithy.SchemaExtensions
-	eCreateRelationshipResponse                                                              smithy.SchemaExtensions
-	eCreateRelationshipResponse_relationshipDetail                                           smithy.SchemaExtensions
-	eDeleteProgramManagementAccountRequest                                                   smithy.SchemaExtensions
-	eDeleteProgramManagementAccountRequest_catalog                                           smithy.SchemaExtensions
-	eDeleteProgramManagementAccountRequest_identifier                                        smithy.SchemaExtensions
-	eDeleteProgramManagementAccountRequest_clientToken                                       smithy.SchemaExtensions
-	eDeleteProgramManagementAccountResponse                                                  smithy.SchemaExtensions
-	eDeleteRelationshipRequest                                                               smithy.SchemaExtensions
-	eDeleteRelationshipRequest_catalog                                                       smithy.SchemaExtensions
-	eDeleteRelationshipRequest_identifier                                                    smithy.SchemaExtensions
-	eDeleteRelationshipRequest_programManagementAccountIdentifier                            smithy.SchemaExtensions
-	eDeleteRelationshipRequest_clientToken                                                   smithy.SchemaExtensions
-	eDeleteRelationshipResponse                                                              smithy.SchemaExtensions
-	eGetChannelContractRequest                                                               smithy.SchemaExtensions
-	eGetChannelContractRequest_catalog                                                       smithy.SchemaExtensions
-	eGetChannelContractRequest_identifier                                                    smithy.SchemaExtensions
-	eGetChannelContractResponse                                                              smithy.SchemaExtensions
-	eGetChannelContractResponse_channelContractDetail                                        smithy.SchemaExtensions
-	eGetRelationshipRequest                                                                  smithy.SchemaExtensions
-	eGetRelationshipRequest_catalog                                                          smithy.SchemaExtensions
-	eGetRelationshipRequest_programManagementAccountIdentifier                               smithy.SchemaExtensions
-	eGetRelationshipRequest_identifier                                                       smithy.SchemaExtensions
-	eGetRelationshipResponse                                                                 smithy.SchemaExtensions
-	eGetRelationshipResponse_relationshipDetail                                              smithy.SchemaExtensions
-	eListChannelContractsRequest                                                             smithy.SchemaExtensions
-	eListChannelContractsRequest_catalog                                                     smithy.SchemaExtensions
-	eListChannelContractsRequest_contractType                                                smithy.SchemaExtensions
-	eListChannelContractsRequest_statuses                                                    smithy.SchemaExtensions
-	eListChannelContractsRequest_contractTypeFilters                                         smithy.SchemaExtensions
-	eListChannelContractsRequest_contractTypeSort                                            smithy.SchemaExtensions
-	eListChannelContractsRequest_maxResults                                                  smithy.SchemaExtensions
-	eListChannelContractsRequest_nextToken                                                   smithy.SchemaExtensions
-	eListChannelContractsResponse                                                            smithy.SchemaExtensions
-	eListChannelContractsResponse_items                                                      smithy.SchemaExtensions
-	eListChannelContractsResponse_nextToken                                                  smithy.SchemaExtensions
-	eListChannelHandshakesRequest                                                            smithy.SchemaExtensions
-	eListChannelHandshakesRequest_handshakeType                                              smithy.SchemaExtensions
-	eListChannelHandshakesRequest_catalog                                                    smithy.SchemaExtensions
-	eListChannelHandshakesRequest_participantType                                            smithy.SchemaExtensions
-	eListChannelHandshakesRequest_maxResults                                                 smithy.SchemaExtensions
-	eListChannelHandshakesRequest_statuses                                                   smithy.SchemaExtensions
-	eListChannelHandshakesRequest_associatedResourceIdentifiers                              smithy.SchemaExtensions
-	eListChannelHandshakesRequest_handshakeTypeFilters                                       smithy.SchemaExtensions
-	eListChannelHandshakesRequest_handshakeTypeSort                                          smithy.SchemaExtensions
-	eListChannelHandshakesRequest_nextToken                                                  smithy.SchemaExtensions
-	eListChannelHandshakesResponse                                                           smithy.SchemaExtensions
-	eListChannelHandshakesResponse_items                                                     smithy.SchemaExtensions
-	eListChannelHandshakesResponse_nextToken                                                 smithy.SchemaExtensions
-	eListProgramManagementAccountsRequest                                                    smithy.SchemaExtensions
-	eListProgramManagementAccountsRequest_catalog                                            smithy.SchemaExtensions
-	eListProgramManagementAccountsRequest_maxResults                                         smithy.SchemaExtensions
-	eListProgramManagementAccountsRequest_displayNames                                       smithy.SchemaExtensions
-	eListProgramManagementAccountsRequest_programs                                           smithy.SchemaExtensions
-	eListProgramManagementAccountsRequest_accountIds                                         smithy.SchemaExtensions
-	eListProgramManagementAccountsRequest_statuses                                           smithy.SchemaExtensions
-	eListProgramManagementAccountsRequest_sort                                               smithy.SchemaExtensions
-	eListProgramManagementAccountsRequest_nextToken                                          smithy.SchemaExtensions
-	eListProgramManagementAccountsRequest_type                                               smithy.SchemaExtensions
-	eListProgramManagementAccountsResponse                                                   smithy.SchemaExtensions
-	eListProgramManagementAccountsResponse_items                                             smithy.SchemaExtensions
-	eListProgramManagementAccountsResponse_nextToken                                         smithy.SchemaExtensions
-	eListRelationshipsRequest                                                                smithy.SchemaExtensions
-	eListRelationshipsRequest_catalog                                                        smithy.SchemaExtensions
-	eListRelationshipsRequest_maxResults                                                     smithy.SchemaExtensions
-	eListRelationshipsRequest_associatedAccountIds                                           smithy.SchemaExtensions
-	eListRelationshipsRequest_associationTypes                                               smithy.SchemaExtensions
-	eListRelationshipsRequest_displayNames                                                   smithy.SchemaExtensions
-	eListRelationshipsRequest_programManagementAccountIdentifiers                            smithy.SchemaExtensions
-	eListRelationshipsRequest_sort                                                           smithy.SchemaExtensions
-	eListRelationshipsRequest_nextToken                                                      smithy.SchemaExtensions
-	eListRelationshipsResponse                                                               smithy.SchemaExtensions
-	eListRelationshipsResponse_items                                                         smithy.SchemaExtensions
-	eListRelationshipsResponse_nextToken                                                     smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                              smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                                  smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                             smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                                        smithy.SchemaExtensions
-	eRejectChannelHandshakeRequest                                                           smithy.SchemaExtensions
-	eRejectChannelHandshakeRequest_catalog                                                   smithy.SchemaExtensions
-	eRejectChannelHandshakeRequest_identifier                                                smithy.SchemaExtensions
-	eRejectChannelHandshakeResponse                                                          smithy.SchemaExtensions
-	eRejectChannelHandshakeResponse_channelHandshakeDetail                                   smithy.SchemaExtensions
-	eTagResourceRequest                                                                      smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                                          smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                                 smithy.SchemaExtensions
-	eTagResourceResponse                                                                     smithy.SchemaExtensions
-	eUntagResourceRequest                                                                    smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                                        smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                                            smithy.SchemaExtensions
-	eUntagResourceResponse                                                                   smithy.SchemaExtensions
-	eUpdateProgramManagementAccountRequest                                                   smithy.SchemaExtensions
-	eUpdateProgramManagementAccountRequest_catalog                                           smithy.SchemaExtensions
-	eUpdateProgramManagementAccountRequest_identifier                                        smithy.SchemaExtensions
-	eUpdateProgramManagementAccountRequest_revision                                          smithy.SchemaExtensions
-	eUpdateProgramManagementAccountRequest_displayName                                       smithy.SchemaExtensions
-	eUpdateProgramManagementAccountResponse                                                  smithy.SchemaExtensions
-	eUpdateProgramManagementAccountResponse_programManagementAccountDetail                   smithy.SchemaExtensions
-	eUpdateRelationshipRequest                                                               smithy.SchemaExtensions
-	eUpdateRelationshipRequest_catalog                                                       smithy.SchemaExtensions
-	eUpdateRelationshipRequest_identifier                                                    smithy.SchemaExtensions
-	eUpdateRelationshipRequest_programManagementAccountIdentifier                            smithy.SchemaExtensions
-	eUpdateRelationshipRequest_revision                                                      smithy.SchemaExtensions
-	eUpdateRelationshipRequest_displayName                                                   smithy.SchemaExtensions
-	eUpdateRelationshipRequest_requestedSupportPlan                                          smithy.SchemaExtensions
-	eUpdateRelationshipResponse                                                              smithy.SchemaExtensions
-	eUpdateRelationshipResponse_relationshipDetail                                           smithy.SchemaExtensions
+const ns = "com.amazonaws.partnercentralchannel"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAcceptChannelHandshake                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AcceptChannelHandshake"}
-	iCancelChannelContract                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CancelChannelContract"}
-	iCancelChannelHandshake                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CancelChannelHandshake"}
-	iCreateChannelContract                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateChannelContract"}
-	iCreateChannelHandshake                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateChannelHandshake"}
-	iCreateProgramManagementAccount            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateProgramManagementAccount"}
-	iCreateRelationship                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateRelationship"}
-	iDeleteProgramManagementAccount            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "DeleteProgramManagementAccount"}
-	iDeleteRelationship                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "DeleteRelationship"}
-	iGetChannelContract                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "GetChannelContract"}
-	iGetRelationship                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "GetRelationship"}
-	iListChannelContracts                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListChannelContracts"}
-	iListChannelHandshakes                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListChannelHandshakes"}
-	iListProgramManagementAccounts             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListProgramManagementAccounts"}
-	iListRelationships                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListRelationships"}
-	iListTagsForResource                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListTagsForResource"}
-	iRejectChannelHandshake                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RejectChannelHandshake"}
-	iTagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "TagResource"}
-	iUntagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "UntagResource"}
-	iUpdateProgramManagementAccount            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "UpdateProgramManagementAccount"}
-	iUpdateRelationship                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "UpdateRelationship"}
-	i_PartnerCentralChannel                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "PartnerCentralChannel"}
-	iAcceptChannelHandshakeDetail              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AcceptChannelHandshakeDetail"}
-	iAccessDeniedException                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AccessDeniedException"}
-	i_AccountId                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AccountId"}
-	i_AccountIdList                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AccountIdList"}
-	iAccountScope                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AccountScope"}
-	iAddress                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "Address"}
-	i_AddressLine                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AddressLine"}
-	i_Arn                                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "Arn"}
-	i_AssociatedResourceId                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AssociatedResourceId"}
-	i_AssociatedResourceIdentifier             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AssociatedResourceIdentifier"}
-	i_AssociatedResourceIdentifierList         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AssociatedResourceIdentifierList"}
-	iAssociationType                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AssociationType"}
-	i_AssociationTypeList                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AssociationTypeList"}
-	iCancelChannelContractDetail               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CancelChannelContractDetail"}
-	iCancelChannelHandshakeDetail              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CancelChannelHandshakeDetail"}
-	i_CancellationReason                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CancellationReason"}
-	i_Catalog                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "Catalog"}
-	iChannelContractDetail                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractDetail"}
-	iChannelContractDetails                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractDetails"}
-	i_ChannelContractId                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractId"}
-	i_ChannelContractIdentifier                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractIdentifier"}
-	i_ChannelContractLegalEntityName           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractLegalEntityName"}
-	i_ChannelContractLegalEntityNameFilterList = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractLegalEntityNameFilterList"}
-	iChannelContractPayload                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractPayload"}
-	i_ChannelContractSignatoryEmail            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractSignatoryEmail"}
-	i_ChannelContractSignatoryName             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractSignatoryName"}
-	iChannelContractStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractStatus"}
-	i_ChannelContractStatusFilterList          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractStatusFilterList"}
-	i_ChannelContractSummaries                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractSummaries"}
-	iChannelContractSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractSummary"}
-	iChannelContractSummaryDetails             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractSummaryDetails"}
-	iChannelContractType                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelContractType"}
-	i_ChannelHandshakeId                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelHandshakeId"}
-	i_ChannelHandshakeIdentifier               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelHandshakeIdentifier"}
-	iChannelHandshakePayload                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelHandshakePayload"}
-	i_ChannelHandshakeSummaries                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelHandshakeSummaries"}
-	iChannelHandshakeSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ChannelHandshakeSummary"}
-	i_City                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "City"}
-	i_ClientToken                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ClientToken"}
-	iConflictException                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ConflictException"}
-	i_CountryCode                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CountryCode"}
-	iCoverage                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "Coverage"}
-	iCreateChannelContractDetail               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateChannelContractDetail"}
-	iCreateChannelHandshakeDetail              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateChannelHandshakeDetail"}
-	iCreateProgramManagementAccountDetail      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateProgramManagementAccountDetail"}
-	iCreateRelationshipDetail                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateRelationshipDetail"}
-	i_DateTime                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "DateTime"}
-	iHandshakeDetail                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "HandshakeDetail"}
-	iHandshakeStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "HandshakeStatus"}
-	i_HandshakeStatusList                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "HandshakeStatusList"}
-	iHandshakeType                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "HandshakeType"}
-	iInternalServerException                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "InternalServerException"}
-	iListChannelContractsTypeFilters           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListChannelContractsTypeFilters"}
-	iListChannelContractsTypeSort              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListChannelContractsTypeSort"}
-	iListChannelHandshakesTypeFilters          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListChannelHandshakesTypeFilters"}
-	iListChannelHandshakesTypeSort             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListChannelHandshakesTypeSort"}
-	iListProgramManagementAccountsSortBase     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListProgramManagementAccountsSortBase"}
-	iListProgramManagementAccountsSortName     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListProgramManagementAccountsSortName"}
-	iListRelationshipsSortBase                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListRelationshipsSortBase"}
-	iListRelationshipsSortName                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListRelationshipsSortName"}
-	iManagedServicesAttestationDetails         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ManagedServicesAttestationDetails"}
-	iManagedServicesAttestationPayload         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ManagedServicesAttestationPayload"}
-	iManagedServicesAttestationSummaryDetails  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ManagedServicesAttestationSummaryDetails"}
-	iManagedServicesAttestationTypeFilters     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ManagedServicesAttestationTypeFilters"}
-	iManagedServicesAttestationTypeSort        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ManagedServicesAttestationTypeSort"}
-	iManagedServicesAttestationTypeSortName    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ManagedServicesAttestationTypeSortName"}
-	iManagedServicesSupportedService           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ManagedServicesSupportedService"}
-	i_ManagedServicesSupportedServiceList      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ManagedServicesSupportedServiceList"}
-	i_MemberAccountIdList                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "MemberAccountIdList"}
-	i_MinimumNoticeDays                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "MinimumNoticeDays"}
-	i_NextToken                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "NextToken"}
-	i_Note                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "Note"}
-	iParticipantType                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ParticipantType"}
-	iPartnerLedSupport                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "PartnerLedSupport"}
-	i_PartnerProfileDisplayName                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "PartnerProfileDisplayName"}
-	i_PostalCode                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "PostalCode"}
-	iProgram                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "Program"}
-	i_ProgramList                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramList"}
-	i_ProgramManagementAccountDisplayName      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountDisplayName"}
-	i_ProgramManagementAccountDisplayNameList  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountDisplayNameList"}
-	iProgramManagementAccountHandshakeDetail   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountHandshakeDetail"}
-	i_ProgramManagementAccountId               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountId"}
-	i_ProgramManagementAccountIdentifier       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountIdentifier"}
-	i_ProgramManagementAccountIdentifierList   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountIdentifierList"}
-	iProgramManagementAccountStatus            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountStatus"}
-	i_ProgramManagementAccountStatusList       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountStatusList"}
-	i_ProgramManagementAccountSummaries        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountSummaries"}
-	iProgramManagementAccountSummary           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountSummary"}
-	iProgramManagementAccountType              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountType"}
-	iProgramManagementAccountTypeFilters       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountTypeFilters"}
-	iProgramManagementAccountTypeSort          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountTypeSort"}
-	iProgramManagementAccountTypeSortName      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ProgramManagementAccountTypeSortName"}
-	iProvider                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "Provider"}
-	iRejectChannelHandshakeDetail              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RejectChannelHandshakeDetail"}
-	iRelationshipDetail                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RelationshipDetail"}
-	i_RelationshipDisplayName                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RelationshipDisplayName"}
-	i_RelationshipDisplayNameList              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RelationshipDisplayNameList"}
-	i_RelationshipId                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RelationshipId"}
-	i_RelationshipIdentifier                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RelationshipIdentifier"}
-	i_RelationshipIdentifierFilterList         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RelationshipIdentifierFilterList"}
-	i_RelationshipSummaries                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RelationshipSummaries"}
-	iRelationshipSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RelationshipSummary"}
-	iResaleAccountModel                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ResaleAccountModel"}
-	iResoldEnterprise                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ResoldEnterprise"}
-	iResoldUnifiedOperations                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ResoldUnifiedOperations"}
-	iResourceNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ResourceNotFoundException"}
-	i_Revision                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "Revision"}
-	iRevokeServicePeriodHandshakeDetail        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RevokeServicePeriodHandshakeDetail"}
-	iRevokeServicePeriodPayload                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RevokeServicePeriodPayload"}
-	iRevokeServicePeriodTypeFilters            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RevokeServicePeriodTypeFilters"}
-	iRevokeServicePeriodTypeSort               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RevokeServicePeriodTypeSort"}
-	iRevokeServicePeriodTypeSortName           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RevokeServicePeriodTypeSortName"}
-	iSector                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "Sector"}
-	iServicePeriodType                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ServicePeriodType"}
-	i_ServicePeriodTypeList                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ServicePeriodTypeList"}
-	iServiceQuotaExceededException             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ServiceQuotaExceededException"}
-	iSortOrder                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "SortOrder"}
-	iStartServicePeriodHandshakeDetail         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "StartServicePeriodHandshakeDetail"}
-	iStartServicePeriodPayload                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "StartServicePeriodPayload"}
-	iStartServicePeriodTypeFilters             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "StartServicePeriodTypeFilters"}
-	iStartServicePeriodTypeSort                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "StartServicePeriodTypeSort"}
-	iStartServicePeriodTypeSortName            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "StartServicePeriodTypeSortName"}
-	i_StateOrRegion                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "StateOrRegion"}
-	iSupportPlan                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "SupportPlan"}
-	iTag                                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "Tag"}
-	i_TaggableArn                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "TaggableArn"}
-	i_TagKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "TagKey"}
-	i_TagKeyList                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "TagKeyList"}
-	i_TagList                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "TagList"}
-	i_TagValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "TagValue"}
-	iThrottlingException                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ThrottlingException"}
-	iUpdateProgramManagementAccountDetail      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "UpdateProgramManagementAccountDetail"}
-	iUpdateRelationshipDetail                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "UpdateRelationshipDetail"}
-	iValidationException                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ValidationException"}
-	iValidationExceptionField                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ValidationExceptionReason"}
-	iAcceptChannelHandshakeRequest             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AcceptChannelHandshakeRequest"}
-	iAcceptChannelHandshakeResponse            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "AcceptChannelHandshakeResponse"}
-	iCancelChannelContractRequest              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CancelChannelContractRequest"}
-	iCancelChannelContractResponse             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CancelChannelContractResponse"}
-	iCancelChannelHandshakeRequest             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CancelChannelHandshakeRequest"}
-	iCancelChannelHandshakeResponse            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CancelChannelHandshakeResponse"}
-	iCreateChannelContractRequest              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateChannelContractRequest"}
-	iCreateChannelContractResponse             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateChannelContractResponse"}
-	iCreateChannelHandshakeRequest             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateChannelHandshakeRequest"}
-	iCreateChannelHandshakeResponse            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateChannelHandshakeResponse"}
-	iCreateProgramManagementAccountRequest     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateProgramManagementAccountRequest"}
-	iCreateProgramManagementAccountResponse    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateProgramManagementAccountResponse"}
-	iCreateRelationshipRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateRelationshipRequest"}
-	iCreateRelationshipResponse                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "CreateRelationshipResponse"}
-	iDeleteProgramManagementAccountRequest     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "DeleteProgramManagementAccountRequest"}
-	iDeleteProgramManagementAccountResponse    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "DeleteProgramManagementAccountResponse"}
-	iDeleteRelationshipRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "DeleteRelationshipRequest"}
-	iDeleteRelationshipResponse                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "DeleteRelationshipResponse"}
-	iGetChannelContractRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "GetChannelContractRequest"}
-	iGetChannelContractResponse                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "GetChannelContractResponse"}
-	iGetRelationshipRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "GetRelationshipRequest"}
-	iGetRelationshipResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "GetRelationshipResponse"}
-	iListChannelContractsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListChannelContractsRequest"}
-	iListChannelContractsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListChannelContractsResponse"}
-	iListChannelHandshakesRequest              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListChannelHandshakesRequest"}
-	iListChannelHandshakesResponse             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListChannelHandshakesResponse"}
-	iListProgramManagementAccountsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListProgramManagementAccountsRequest"}
-	iListProgramManagementAccountsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListProgramManagementAccountsResponse"}
-	iListRelationshipsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListRelationshipsRequest"}
-	iListRelationshipsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListRelationshipsResponse"}
-	iListTagsForResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "ListTagsForResourceResponse"}
-	iRejectChannelHandshakeRequest             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RejectChannelHandshakeRequest"}
-	iRejectChannelHandshakeResponse            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "RejectChannelHandshakeResponse"}
-	iTagResourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "TagResourceRequest"}
-	iTagResourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "TagResourceResponse"}
-	iUntagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "UntagResourceResponse"}
-	iUpdateProgramManagementAccountRequest     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "UpdateProgramManagementAccountRequest"}
-	iUpdateProgramManagementAccountResponse    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "UpdateProgramManagementAccountResponse"}
-	iUpdateRelationshipRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "UpdateRelationshipRequest"}
-	iUpdateRelationshipResponse                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralchannel", Name: "UpdateRelationshipResponse"}
-	pString                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eKEf6,
+	e7JFy,
+	eWxip,
+	e6rvR,
+	epIfe,
+	e1Quv,
+	eyN0Z,
+	elYYh,
+	eOkOa,
+	emMi5,
+	eLT18,
+	eOyaP,
+	esz8B,
+	eI9QN,
+	eGb1C,
+	eM9Sf,
+	e7cMg,
+	eTF9d,
+	edZFM,
+	etRjv,
+	eAAL3,
+	eqDLr,
+	emarC, ekE7r, eQYyC, ebw88,
+	erhKV, eeVOu, eJlvb,
+	eB6R6,
+	ee5n1, e9Uku,
+	eMev1, eeT8t, eXXGx,
+	eghYo, e9lZB, eWQwL, eluvN, eNlgt, ezbQi, eZHzd,
+	eoEIw,
+	ec9eP,
+	eB9Hp,
+	e36Qa,
+	e8RW8, eGW1Y,
+	enmOR, eAwdB, ejFho, eG9Vr, eDGY7,
+	eqpqh, edmyG,
+	eDmSj, elbjR, eV1Qc, egfYz, eLnAZ,
+	ehYfp, eRXYx, eKTkp, ejVJq,
+	eRbxw,
+	eefW5,
+	e5dRa, erpYf, evKLd, eGc8o, e0vCL, e7JDd, e7dpd, ezUeD, eoipX, e1n05, eDegb,
+	euTuz, e9XVR,
+	eytHa,
+	eLOh3,
+	e0E23,
+	epcXn, eh2UF,
+	eGcYI, ewAwc,
+	edqUK,
+	eXCjd,
+	exInv, eumeM, eaeOj, eDwO3, e06wN, eLkZM,
+	eScEf, edvl6,
+	eQVhp, eWjV6,
+	e6okY, eRCrK, e5ZPL, ebNgS, e1cwf, edkjP, e7n9F, ecM2y, eXju4, ebDk9,
+	e0oKV, emyxz,
+	eKxkQ, e24eo,
+	eFdmo,
+	eWgtc,
+	e6mJ9, eWVjX, edf8J,
+	ec1ps, e5maf,
+	e2Fx2, ehOVn, eOLvx, e7HT5, eAtJr, eG9Qk, exNq5, eratU, eoSIY, ea39n, erhHY, eFtLn, eMLbL, ewWa8,
+	eJWCp,
+	eMQq9,
+	erXRE, eXdI4, euFRI, erLQn,
+	eMJqC,
+	emeGh, eNCBu, egygJ,
+	ebrLk, et4y2, epn7o,
+	epbMM, ecdbB, eyQcK,
+	eR656, e3hlz, eXQEl,
+	etuSP, edJQz, eGADj,
+	eQBxG,
+	eHZRT, eo8o4, e4ibT, eCq0m,
+	eLetL, eWT9G, e0kep, ewjty, em85K, elHp6,
+	eYLPi, ee9ft,
+	eoSxJ, eWyIf, ewPxE, evlBy,
+	ew1MU, eFXmQ,
+	ejoR5, ejLpd,
+	ev687, eLsMH,
+	eGoMC, ep2r7, eqA2R, ezo9O,
+	eWl0N, eRd2f, eBt2W, e0Okp,
+	eXNYJ, eBlaI, eIEWK,
+	ejUYg, eOpOd,
+	eKlxL, eivFb, eDgAY,
+	eiw4j, eAFJn,
+	eSenL, eIXOO, e11be, erzMv, ecL6q, e5BRN, eAjye, esEIe, eTEhs, eaequ,
+	eRF2B, exQhj, eaFHa, eSUvc, eFJte, eVNlT, ehB9B, eqLsE, eLIUs, egkvM,
+	eB6zg, e1hBZ, e78UQ, e9w5i, eqX3v, eW558, eZdYc,
+	eeReR, eLo7v, eEpCe,
+	e61nB, epnPu, eKJhX,
+	ebM7w, eQQl0,
+	ejCi3, ej4A8, eHIn7, efNk0, eFwMN, eRlCy, eHSbM, et0GM, eUaYL,
+	eIZ7B, eWagY,
+	e0qhS, eetjG,
+	e4UEd,
+	eEW8R,
+	ekHeZ,
+	eX0ys, eS0F3, emDZ7,
+	ehXGv, enN4Q, e75Qt, eZrzs,
+	eXeCI,
+	edzxD,
+	eCbxU, exjkq, e9bf8, eHwFS, e1lni,
+	ePi63, erZ0n,
+	enq2q,
+	eRbP2, ecj0j,
+	emQzs, eH9Ms,
+	eYgqo,
+	eyC1a,
+	eL5Ol, emUC4,
+	eGOEq, e7coI, eS1TT, eVpPw,
+	eT79s, epUa0,
+	efEfp, eZHWZ,
+	eWgqc, eUImC, eQZ2N, e4t0A, elyFx, elCUy, eJWG8, eYIGs, eOaSL, e0rIp, elQso, eECvR, ebJ6o,
+	eolri, ehkDb, eVfTi,
+	eNbuY, eazFc,
+	ec8eo, ea3Fi, e9Ril,
+	eDRG6, eLGyS,
+	eDMMn, eJKCz, eMB0h,
+	enqjJ, eJa3p, eLvSR, eqb2w,
+	eezHR, eEEB3, ePWtP, eJG13, e0KOp, evdFX, e2faN, eHua0, eE0PX, eKqJb, eILV6, eUxaj, eJZHW, evQzs, eONMc, eDEKp, eHAET,
+	ejTlK,
+	eCoEd, eFgNO,
+	edFEY,
+	esDdQ,
+	eKL6M, e7yN3,
+	evWwU, eaeSF,
+	e9oyM, eGfzv, e9wnV, eOlU4, erNXG, eGWuZ, eJXjx, et7zr, exwJd, eQRjj, ei5ZF, eqx2Q, eVrcp,
+	eBPda, eWwkq, eRNbB, eKDKy,
+	eUBAF, eeVB9, eWbjY, eKUTn,
+	eAsvF, e0qDI, esWQY, eBjAC,
+	evunP, ezfzD, eZmpz, eG52Y,
+	e9bDr,
+	e5Fu5, eYME8, ePhIR, eYndK, emvgb, efNkd,
+	eeNyE, eply2, eF5IC,
+	el0tF, e60Y8,
+	e8aEP, elGXa, ej3ft,
+	e49qR, esVCj,
+	epJSo, eKlxP, ehiYk, ecoo9,
+	eNcdJ, euFVm, ekSW5,
+	eFmDy, ewGBd,
+	e0a0b, eqpX5, ee4zS, es6ug, eIfFT,
+	eUAS0, e3j2g, eDAXC,
+	e8kle, e95KL, exjgk, e9H4l, eSXCB, eWNrX,
+	envdR, eSfdL, eB5qq, ercef, e3Nj7, eefYh,
+	e1tmc, eZo86,
+	ekmWb, eaJOo, eTAX1,
+	eUKzi, ehkQ1,
+	eIxTl,
+	eyacI, em66T, eVgGr, eAoxh,
+	e40B7, e0SLl, eLq6I,
+	e1CE1,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, eJb8b, e5seQ, egRGk,
+	eY6ZU, eEIYt, eZLzN, ehsFZ, e4yoC,
+	etP72, egC5p, eGczq, eydCN, eECCf,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, exVio, efV2R,
+	ein10, efRly,
+	eKUWJ, e5cno, ehOBy,
+	et7nW, e9ZFl, eyYbE,
+	e3GA5, eQuR6,
+	el6yP, eQcvv, efRS5, eccas, e1h7s,
+	edIY6, eY5WU,
+	euUh8, eo35c, eK2OM,
+	e3SOP, ebsrL,
+	eogd8, eSwm7, ee1SW, elCW9, eyt9X, edwJt,
+	eFg3b, ebnKA,
+	euW1O, ek6RW, e8goC, eEzCS, es8Ky, eB4LB, eXXFs,
+	ePvSy, ev0gs,
+	eOjoz, eJfQg, exfWG, eWnYW, ekgoG, ez1yx, ecjpD, ezlyP,
+	erYFe, e8g2l,
+	etej6, e1rE3, e5oCb, eWZJI, eUZqP, evwAc, eZHuj, ebQo7, erzsO, erhbs, efwDM, ewfjQ, eXPDH,
+	ePwMI, eRfxz,
+	ewUdp, eYjyK, eD3Xt, e54H4,
+	eCONg,
+	ecsr8, eWw4y, e76CL, eGpDa, eRQDU,
+	eNcHN,
+	eWJer, euW00, e8m2p,
+	eB16x, eClBc,
+	eU35P, eRU3f, eKxoh, e0aPy,
+	eiaaU, edIjx,
+	eEBkH, eb8IK, e3rNh, eJc5x, eLTPy, ekCiJ, es4Rf, eVaAf,
+	earJC, eAe4h, eoa6N,
+	eBh4X, eSvxl, eiZQx, eHnpV, era9H, egySR, ey7Cz, eRelR, eW2dJ, eGKFA,
+	e87Wy, e9yh4, eTB3f,
+	eCnfD, exCl1, eKWPZ, ePBD3, e7ghB, eP1QF, eU8yU, eKWCp, eMaXc, eKVB3,
+	eoP2n, eptvE, e7J8a,
+	ePUuP, ekLtU, evDBl, eOLnl, eyxAq, eSKAM, eJCI0, eDQTo, eAq5v,
+	e4HBa, eLcjc, ejNjD,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	ej7b1, eZ19u, eiuLH,
+	ey7Zy, e54Bc,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	erZmS, e8wGU, ervPI, eBeQW, ewrFM,
+	eKuSc, eFWNZ,
+	eDC4h, e8RMi, eYIzX, ethRK, eSsUC, eWj1J, e0SdC,
+	eq63G, else2 smithy.SchemaExtensions
+
+var iKEf6 = n("AcceptChannelHandshake")
+var i7JFy = n("CancelChannelContract")
+var iWxip = n("CancelChannelHandshake")
+var i6rvR = n("CreateChannelContract")
+var ipIfe = n("CreateChannelHandshake")
+var i1Quv = n("CreateProgramManagementAccount")
+var iyN0Z = n("CreateRelationship")
+var ilYYh = n("DeleteProgramManagementAccount")
+var iOkOa = n("DeleteRelationship")
+var imMi5 = n("GetChannelContract")
+var iLT18 = n("GetRelationship")
+var iOyaP = n("ListChannelContracts")
+var isz8B = n("ListChannelHandshakes")
+var iI9QN = n("ListProgramManagementAccounts")
+var iGb1C = n("ListRelationships")
+var iM9Sf = n("ListTagsForResource")
+var i7cMg = n("RejectChannelHandshake")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var itRjv = n("UpdateProgramManagementAccount")
+var iAAL3 = n("UpdateRelationship")
+var iqDLr = n("PartnerCentralChannel")
+var imarC = n("AcceptChannelHandshakeDetail")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var ie5n1 = n("AccountIdList")
+var iMev1 = n("AccountScope")
+var ighYo = n("Address")
+var ioEIw = n("AddressLine")
+var ic9eP = n("Arn")
+var iB9Hp = n("AssociatedResourceId")
+var i36Qa = n("AssociatedResourceIdentifier")
+var i8RW8 = n("AssociatedResourceIdentifierList")
+var inmOR = n("AssociationType")
+var iqpqh = n("AssociationTypeList")
+var iDmSj = n("CancelChannelContractDetail")
+var ihYfp = n("CancelChannelHandshakeDetail")
+var iRbxw = n("CancellationReason")
+var iefW5 = n("Catalog")
+var i5dRa = n("ChannelContractDetail")
+var iuTuz = n("ChannelContractDetails")
+var iytHa = n("ChannelContractId")
+var iLOh3 = n("ChannelContractIdentifier")
+var i0E23 = n("ChannelContractLegalEntityName")
+var ipcXn = n("ChannelContractLegalEntityNameFilterList")
+var iGcYI = n("ChannelContractPayload")
+var idqUK = n("ChannelContractSignatoryEmail")
+var iXCjd = n("ChannelContractSignatoryName")
+var ixInv = n("ChannelContractStatus")
+var iScEf = n("ChannelContractStatusFilterList")
+var iQVhp = n("ChannelContractSummaries")
+var i6okY = n("ChannelContractSummary")
+var i0oKV = n("ChannelContractSummaryDetails")
+var iKxkQ = n("ChannelContractType")
+var iFdmo = n("ChannelHandshakeId")
+var iWgtc = n("ChannelHandshakeIdentifier")
+var i6mJ9 = n("ChannelHandshakePayload")
+var ic1ps = n("ChannelHandshakeSummaries")
+var i2Fx2 = n("ChannelHandshakeSummary")
+var iJWCp = n("City")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var iMJqC = n("CountryCode")
+var imeGh = n("Coverage")
+var ibrLk = n("CreateChannelContractDetail")
+var ipbMM = n("CreateChannelHandshakeDetail")
+var iR656 = n("CreateProgramManagementAccountDetail")
+var ituSP = n("CreateRelationshipDetail")
+var iQBxG = n("DateTime")
+var iHZRT = n("HandshakeDetail")
+var iLetL = n("HandshakeStatus")
+var iYLPi = n("HandshakeStatusList")
+var ioSxJ = n("HandshakeType")
+var iw1MU = n("InternalServerException")
+var ijoR5 = n("ListChannelContractsTypeFilters")
+var iv687 = n("ListChannelContractsTypeSort")
+var iGoMC = n("ListChannelHandshakesTypeFilters")
+var iWl0N = n("ListChannelHandshakesTypeSort")
+var iXNYJ = n("ListProgramManagementAccountsSortBase")
+var ijUYg = n("ListProgramManagementAccountsSortName")
+var iKlxL = n("ListRelationshipsSortBase")
+var iiw4j = n("ListRelationshipsSortName")
+var iSenL = n("ManagedServicesAttestationDetails")
+var iRF2B = n("ManagedServicesAttestationPayload")
+var iB6zg = n("ManagedServicesAttestationSummaryDetails")
+var ieReR = n("ManagedServicesAttestationTypeFilters")
+var i61nB = n("ManagedServicesAttestationTypeSort")
+var ibM7w = n("ManagedServicesAttestationTypeSortName")
+var ijCi3 = n("ManagedServicesSupportedService")
+var iIZ7B = n("ManagedServicesSupportedServiceList")
+var i0qhS = n("MemberAccountIdList")
+var i4UEd = n("MinimumNoticeDays")
+var iEW8R = n("NextToken")
+var ikHeZ = n("Note")
+var iX0ys = n("ParticipantType")
+var ihXGv = n("PartnerLedSupport")
+var iXeCI = n("PartnerProfileDisplayName")
+var idzxD = n("PostalCode")
+var iCbxU = n("Program")
+var iPi63 = n("ProgramList")
+var inq2q = n("ProgramManagementAccountDisplayName")
+var iRbP2 = n("ProgramManagementAccountDisplayNameList")
+var imQzs = n("ProgramManagementAccountHandshakeDetail")
+var iYgqo = n("ProgramManagementAccountId")
+var iyC1a = n("ProgramManagementAccountIdentifier")
+var iL5Ol = n("ProgramManagementAccountIdentifierList")
+var iGOEq = n("ProgramManagementAccountStatus")
+var iT79s = n("ProgramManagementAccountStatusList")
+var ifEfp = n("ProgramManagementAccountSummaries")
+var iWgqc = n("ProgramManagementAccountSummary")
+var iolri = n("ProgramManagementAccountType")
+var iNbuY = n("ProgramManagementAccountTypeFilters")
+var ic8eo = n("ProgramManagementAccountTypeSort")
+var iDRG6 = n("ProgramManagementAccountTypeSortName")
+var iDMMn = n("Provider")
+var inqjJ = n("RejectChannelHandshakeDetail")
+var iezHR = n("RelationshipDetail")
+var ijTlK = n("RelationshipDisplayName")
+var iCoEd = n("RelationshipDisplayNameList")
+var idFEY = n("RelationshipId")
+var isDdQ = n("RelationshipIdentifier")
+var iKL6M = n("RelationshipIdentifierFilterList")
+var ivWwU = n("RelationshipSummaries")
+var i9oyM = n("RelationshipSummary")
+var iBPda = n("ResaleAccountModel")
+var iUBAF = n("ResoldEnterprise")
+var iAsvF = n("ResoldUnifiedOperations")
+var ivunP = n("ResourceNotFoundException")
+var i9bDr = n("Revision")
+var i5Fu5 = n("RevokeServicePeriodHandshakeDetail")
+var ieNyE = n("RevokeServicePeriodPayload")
+var il0tF = n("RevokeServicePeriodTypeFilters")
+var i8aEP = n("RevokeServicePeriodTypeSort")
+var i49qR = n("RevokeServicePeriodTypeSortName")
+var ipJSo = n("Sector")
+var iNcdJ = n("ServicePeriodType")
+var iFmDy = n("ServicePeriodTypeList")
+var i0a0b = n("ServiceQuotaExceededException")
+var iUAS0 = n("SortOrder")
+var i8kle = n("StartServicePeriodHandshakeDetail")
+var invdR = n("StartServicePeriodPayload")
+var i1tmc = n("StartServicePeriodTypeFilters")
+var ikmWb = n("StartServicePeriodTypeSort")
+var iUKzi = n("StartServicePeriodTypeSortName")
+var iIxTl = n("StateOrRegion")
+var iyacI = n("SupportPlan")
+var i40B7 = n("Tag")
+var i1CE1 = n("TaggableArn")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iY6ZU = n("UpdateProgramManagementAccountDetail")
+var itP72 = n("UpdateRelationshipDetail")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var it7nW = n("AcceptChannelHandshakeRequest")
+var i3GA5 = n("AcceptChannelHandshakeResponse")
+var il6yP = n("CancelChannelContractRequest")
+var idIY6 = n("CancelChannelContractResponse")
+var iuUh8 = n("CancelChannelHandshakeRequest")
+var i3SOP = n("CancelChannelHandshakeResponse")
+var iogd8 = n("CreateChannelContractRequest")
+var iFg3b = n("CreateChannelContractResponse")
+var iuW1O = n("CreateChannelHandshakeRequest")
+var iPvSy = n("CreateChannelHandshakeResponse")
+var iOjoz = n("CreateProgramManagementAccountRequest")
+var irYFe = n("CreateProgramManagementAccountResponse")
+var itej6 = n("CreateRelationshipRequest")
+var iPwMI = n("CreateRelationshipResponse")
+var iwUdp = n("DeleteProgramManagementAccountRequest")
+var iCONg = n("DeleteProgramManagementAccountResponse")
+var icsr8 = n("DeleteRelationshipRequest")
+var iNcHN = n("DeleteRelationshipResponse")
+var iWJer = n("GetChannelContractRequest")
+var iB16x = n("GetChannelContractResponse")
+var iU35P = n("GetRelationshipRequest")
+var iiaaU = n("GetRelationshipResponse")
+var iEBkH = n("ListChannelContractsRequest")
+var iarJC = n("ListChannelContractsResponse")
+var iBh4X = n("ListChannelHandshakesRequest")
+var i87Wy = n("ListChannelHandshakesResponse")
+var iCnfD = n("ListProgramManagementAccountsRequest")
+var ioP2n = n("ListProgramManagementAccountsResponse")
+var iPUuP = n("ListRelationshipsRequest")
+var i4HBa = n("ListRelationshipsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ij7b1 = n("RejectChannelHandshakeRequest")
+var iy7Zy = n("RejectChannelHandshakeResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var irZmS = n("UpdateProgramManagementAccountRequest")
+var iKuSc = n("UpdateProgramManagementAccountResponse")
+var iDC4h = n("UpdateRelationshipRequest")
+var iq63G = n("UpdateRelationshipResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/AcceptChannelHandshake",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CancelChannelContract",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CancelChannelHandshake",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateChannelContract",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateChannelHandshake",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateProgramManagementAccount",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateRelationship",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteProgramManagementAccount",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteRelationship",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetChannelContract",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetRelationship",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListChannelContracts",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListChannelHandshakes",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListProgramManagementAccounts",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListRelationships",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListTagsForResource",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/RejectChannelHandshake",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/TagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UntagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateProgramManagementAccount",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateRelationship",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAcceptChannelHandshakeDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptChannelHandshakeDetail_id, &sAcceptChannelHandshakeDetail_arn, &sAcceptChannelHandshakeDetail_status}}
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message, &sAccessDeniedException_reason}}
-var m_AccountIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountIdList_member}}
-var mAccountScope = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountScope_ENTIRE_ORGANIZATION, &sAccountScope_SPECIFIC_MEMBER_ACCOUNTS}}
-var mAddress = smithy.SchemaMembers{List: []*smithy.Schema{&sAddress_city, &sAddress_stateOrRegion, &sAddress_postalCode, &sAddress_countryCode, &sAddress_addressLine, &sAddress_addressLine2}}
-var m_AssociatedResourceIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociatedResourceIdentifierList_member}}
-var mAssociationType = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociationType_DOWNSTREAM_SELLER, &sAssociationType_END_CUSTOMER, &sAssociationType_INTERNAL, &sAssociationType_MANAGED_SERVICES_END_CUSTOMER}}
-var m_AssociationTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociationTypeList_member}}
-var mCancelChannelContractDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelChannelContractDetail_id, &sCancelChannelContractDetail_arn, &sCancelChannelContractDetail_status, &sCancelChannelContractDetail_cancellationReason}}
-var mCancelChannelHandshakeDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelChannelHandshakeDetail_id, &sCancelChannelHandshakeDetail_arn, &sCancelChannelHandshakeDetail_status}}
-var mChannelContractDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelContractDetail_id, &sChannelContractDetail_arn, &sChannelContractDetail_catalog, &sChannelContractDetail_contractType, &sChannelContractDetail_status, &sChannelContractDetail_createdAt, &sChannelContractDetail_updatedAt, &sChannelContractDetail_respondedAt, &sChannelContractDetail_cancellationReason, &sChannelContractDetail_details}, Hash: &hChannelContractDetail}
-var mChannelContractDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelContractDetails_managedServicesAttestationDetails}}
-var m_ChannelContractLegalEntityNameFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelContractLegalEntityNameFilterList_member}}
-var mChannelContractPayload = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelContractPayload_managedServicesAttestationPayload}}
-var mChannelContractStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelContractStatus_PENDING, &sChannelContractStatus_ACCEPTED, &sChannelContractStatus_EXPIRED, &sChannelContractStatus_CANCELED, &sChannelContractStatus_INACTIVE}}
-var m_ChannelContractStatusFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelContractStatusFilterList_member}}
-var m_ChannelContractSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelContractSummaries_member}}
-var mChannelContractSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelContractSummary_id, &sChannelContractSummary_arn, &sChannelContractSummary_catalog, &sChannelContractSummary_contractType, &sChannelContractSummary_status, &sChannelContractSummary_createdAt, &sChannelContractSummary_updatedAt, &sChannelContractSummary_respondedAt, &sChannelContractSummary_details}, Hash: &hChannelContractSummary}
-var mChannelContractSummaryDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelContractSummaryDetails_managedServicesAttestationDetails}}
-var mChannelContractType = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelContractType_MANAGED_SERVICES_ATTESTATION}}
-var mChannelHandshakePayload = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelHandshakePayload_startServicePeriodPayload, &sChannelHandshakePayload_revokeServicePeriodPayload}}
-var m_ChannelHandshakeSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelHandshakeSummaries_member}}
-var mChannelHandshakeSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelHandshakeSummary_id, &sChannelHandshakeSummary_arn, &sChannelHandshakeSummary_catalog, &sChannelHandshakeSummary_handshakeType, &sChannelHandshakeSummary_ownerAccountId, &sChannelHandshakeSummary_senderAccountId, &sChannelHandshakeSummary_senderDisplayName, &sChannelHandshakeSummary_receiverAccountId, &sChannelHandshakeSummary_associatedResourceId, &sChannelHandshakeSummary_detail, &sChannelHandshakeSummary_createdAt, &sChannelHandshakeSummary_updatedAt, &sChannelHandshakeSummary_status}, Hash: &hChannelHandshakeSummary}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mCoverage = smithy.SchemaMembers{List: []*smithy.Schema{&sCoverage_ENTIRE_ORGANIZATION, &sCoverage_MANAGEMENT_ACCOUNT_ONLY}}
-var mCreateChannelContractDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelContractDetail_id, &sCreateChannelContractDetail_arn}}
-var mCreateChannelHandshakeDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelHandshakeDetail_id, &sCreateChannelHandshakeDetail_arn}}
-var mCreateProgramManagementAccountDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProgramManagementAccountDetail_id, &sCreateProgramManagementAccountDetail_arn}}
-var mCreateRelationshipDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRelationshipDetail_arn, &sCreateRelationshipDetail_id}}
-var mHandshakeDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakeDetail_startServicePeriodHandshakeDetail, &sHandshakeDetail_revokeServicePeriodHandshakeDetail, &sHandshakeDetail_programManagementAccountHandshakeDetail}}
-var mHandshakeStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakeStatus_PENDING, &sHandshakeStatus_ACCEPTED, &sHandshakeStatus_REJECTED, &sHandshakeStatus_CANCELED, &sHandshakeStatus_EXPIRED}}
-var m_HandshakeStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HandshakeStatusList_member}}
-var mHandshakeType = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakeType_START_SERVICE_PERIOD, &sHandshakeType_REVOKE_SERVICE_PERIOD, &sHandshakeType_PROGRAM_MANAGEMENT_ACCOUNT}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mListChannelContractsTypeFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelContractsTypeFilters_managedServicesAttestationTypeFilters}}
-var mListChannelContractsTypeSort = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelContractsTypeSort_managedServicesAttestationTypeSort}}
-var mListChannelHandshakesTypeFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelHandshakesTypeFilters_startServicePeriodTypeFilters, &sListChannelHandshakesTypeFilters_revokeServicePeriodTypeFilters, &sListChannelHandshakesTypeFilters_programManagementAccountTypeFilters}}
-var mListChannelHandshakesTypeSort = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelHandshakesTypeSort_startServicePeriodTypeSort, &sListChannelHandshakesTypeSort_revokeServicePeriodTypeSort, &sListChannelHandshakesTypeSort_programManagementAccountTypeSort}}
-var mListProgramManagementAccountsSortBase = smithy.SchemaMembers{List: []*smithy.Schema{&sListProgramManagementAccountsSortBase_sortOrder, &sListProgramManagementAccountsSortBase_sortBy}}
-var mListProgramManagementAccountsSortName = smithy.SchemaMembers{List: []*smithy.Schema{&sListProgramManagementAccountsSortName_UPDATED_AT}}
-var mListRelationshipsSortBase = smithy.SchemaMembers{List: []*smithy.Schema{&sListRelationshipsSortBase_sortOrder, &sListRelationshipsSortBase_sortBy}}
-var mListRelationshipsSortName = smithy.SchemaMembers{List: []*smithy.Schema{&sListRelationshipsSortName_UPDATED_AT}}
-var mManagedServicesAttestationDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedServicesAttestationDetails_legalEntityName, &sManagedServicesAttestationDetails_relationshipIdentifier, &sManagedServicesAttestationDetails_programManagementAccountIdentifier, &sManagedServicesAttestationDetails_memberAccountIds, &sManagedServicesAttestationDetails_endDate, &sManagedServicesAttestationDetails_supportedServices, &sManagedServicesAttestationDetails_signatoryName, &sManagedServicesAttestationDetails_signatoryEmail, &sManagedServicesAttestationDetails_legalEntityAddress}, Hash: &hManagedServicesAttestationDetails}
-var mManagedServicesAttestationPayload = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedServicesAttestationPayload_legalEntityName, &sManagedServicesAttestationPayload_relationshipIdentifier, &sManagedServicesAttestationPayload_programManagementAccountIdentifier, &sManagedServicesAttestationPayload_memberAccountIds, &sManagedServicesAttestationPayload_endDate, &sManagedServicesAttestationPayload_supportedServices, &sManagedServicesAttestationPayload_legalEntityAddress, &sManagedServicesAttestationPayload_signatoryName, &sManagedServicesAttestationPayload_signatoryEmail}, Hash: &hManagedServicesAttestationPayload}
-var mManagedServicesAttestationSummaryDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedServicesAttestationSummaryDetails_legalEntityName, &sManagedServicesAttestationSummaryDetails_relationshipIdentifier, &sManagedServicesAttestationSummaryDetails_programManagementAccountIdentifier, &sManagedServicesAttestationSummaryDetails_memberAccountIds, &sManagedServicesAttestationSummaryDetails_endDate, &sManagedServicesAttestationSummaryDetails_supportedServices}}
-var mManagedServicesAttestationTypeFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedServicesAttestationTypeFilters_relationshipIdentifiers, &sManagedServicesAttestationTypeFilters_legalEntityNames}}
-var mManagedServicesAttestationTypeSort = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedServicesAttestationTypeSort_sortOrder, &sManagedServicesAttestationTypeSort_sortBy}}
-var mManagedServicesAttestationTypeSortName = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedServicesAttestationTypeSortName_UPDATED_AT}}
-var mManagedServicesSupportedService = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedServicesSupportedService_MONITORING, &sManagedServicesSupportedService_PATCHING, &sManagedServicesSupportedService_SECURITY, &sManagedServicesSupportedService_BACKUP_AND_DISASTER_RECOVERY, &sManagedServicesSupportedService_FINANCIAL_OPERATIONS, &sManagedServicesSupportedService_INFRASTRUCTURE_AS_CODE_AND_AUTOMATION, &sManagedServicesSupportedService_WELL_ARCHITECTED, &sManagedServicesSupportedService_ARTIFICIAL_INTELLIGENCE_AND_MACHINE_LEARNING_OPERATIONS}}
-var m_ManagedServicesSupportedServiceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ManagedServicesSupportedServiceList_member}}
-var m_MemberAccountIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MemberAccountIdList_member}}
-var mParticipantType = smithy.SchemaMembers{List: []*smithy.Schema{&sParticipantType_SENDER, &sParticipantType_RECEIVER}}
-var mPartnerLedSupport = smithy.SchemaMembers{List: []*smithy.Schema{&sPartnerLedSupport_coverage, &sPartnerLedSupport_provider, &sPartnerLedSupport_tamLocation}}
-var mProgram = smithy.SchemaMembers{List: []*smithy.Schema{&sProgram_SOLUTION_PROVIDER, &sProgram_DISTRIBUTION, &sProgram_DISTRIBUTION_SELLER, &sProgram_MANAGED_SERVICES_PROVIDER}}
-var m_ProgramList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProgramList_member}}
-var m_ProgramManagementAccountDisplayNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProgramManagementAccountDisplayNameList_member}}
-var mProgramManagementAccountHandshakeDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sProgramManagementAccountHandshakeDetail_program}}
-var m_ProgramManagementAccountIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProgramManagementAccountIdentifierList_member}}
-var mProgramManagementAccountStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProgramManagementAccountStatus_PENDING, &sProgramManagementAccountStatus_ACTIVE, &sProgramManagementAccountStatus_INACTIVE}}
-var m_ProgramManagementAccountStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProgramManagementAccountStatusList_member}}
-var m_ProgramManagementAccountSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProgramManagementAccountSummaries_member}}
-var mProgramManagementAccountSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProgramManagementAccountSummary_id, &sProgramManagementAccountSummary_revision, &sProgramManagementAccountSummary_catalog, &sProgramManagementAccountSummary_program, &sProgramManagementAccountSummary_displayName, &sProgramManagementAccountSummary_accountId, &sProgramManagementAccountSummary_arn, &sProgramManagementAccountSummary_createdAt, &sProgramManagementAccountSummary_updatedAt, &sProgramManagementAccountSummary_startDate, &sProgramManagementAccountSummary_status, &sProgramManagementAccountSummary_type}, Hash: &hProgramManagementAccountSummary}
-var mProgramManagementAccountType = smithy.SchemaMembers{List: []*smithy.Schema{&sProgramManagementAccountType_RESALE_BILLING_TRANSFER, &sProgramManagementAccountType_MANAGED_SERVICES}}
-var mProgramManagementAccountTypeFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sProgramManagementAccountTypeFilters_programs}}
-var mProgramManagementAccountTypeSort = smithy.SchemaMembers{List: []*smithy.Schema{&sProgramManagementAccountTypeSort_sortOrder, &sProgramManagementAccountTypeSort_sortBy}}
-var mProgramManagementAccountTypeSortName = smithy.SchemaMembers{List: []*smithy.Schema{&sProgramManagementAccountTypeSortName_UPDATED_AT}}
-var mProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sProvider_DISTRIBUTOR, &sProvider_DISTRIBUTION_SELLER}}
-var mRejectChannelHandshakeDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectChannelHandshakeDetail_id, &sRejectChannelHandshakeDetail_arn, &sRejectChannelHandshakeDetail_status}}
-var mRelationshipDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sRelationshipDetail_arn, &sRelationshipDetail_id, &sRelationshipDetail_revision, &sRelationshipDetail_catalog, &sRelationshipDetail_associationType, &sRelationshipDetail_programManagementAccountId, &sRelationshipDetail_associatedAccountId, &sRelationshipDetail_displayName, &sRelationshipDetail_resaleAccountModel, &sRelationshipDetail_sector, &sRelationshipDetail_accountScope, &sRelationshipDetail_channelContractId, &sRelationshipDetail_createdAt, &sRelationshipDetail_updatedAt, &sRelationshipDetail_startDate, &sRelationshipDetail_endDate}, Hash: &hRelationshipDetail}
-var m_RelationshipDisplayNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RelationshipDisplayNameList_member}}
-var m_RelationshipIdentifierFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RelationshipIdentifierFilterList_member}}
-var m_RelationshipSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_RelationshipSummaries_member}}
-var mRelationshipSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRelationshipSummary_arn, &sRelationshipSummary_id, &sRelationshipSummary_revision, &sRelationshipSummary_catalog, &sRelationshipSummary_associationType, &sRelationshipSummary_programManagementAccountId, &sRelationshipSummary_associatedAccountId, &sRelationshipSummary_displayName, &sRelationshipSummary_sector, &sRelationshipSummary_createdAt, &sRelationshipSummary_updatedAt, &sRelationshipSummary_startDate}, Hash: &hRelationshipSummary}
-var mResaleAccountModel = smithy.SchemaMembers{List: []*smithy.Schema{&sResaleAccountModel_DISTRIBUTOR, &sResaleAccountModel_END_CUSTOMER, &sResaleAccountModel_SOLUTION_PROVIDER}}
-var mResoldEnterprise = smithy.SchemaMembers{List: []*smithy.Schema{&sResoldEnterprise_coverage, &sResoldEnterprise_tamLocation, &sResoldEnterprise_chargeAccountId}}
-var mResoldUnifiedOperations = smithy.SchemaMembers{List: []*smithy.Schema{&sResoldUnifiedOperations_coverage, &sResoldUnifiedOperations_tamLocation, &sResoldUnifiedOperations_chargeAccountId}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mRevokeServicePeriodHandshakeDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeServicePeriodHandshakeDetail_note, &sRevokeServicePeriodHandshakeDetail_servicePeriodType, &sRevokeServicePeriodHandshakeDetail_minimumNoticeDays, &sRevokeServicePeriodHandshakeDetail_startDate, &sRevokeServicePeriodHandshakeDetail_endDate}}
-var mRevokeServicePeriodPayload = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeServicePeriodPayload_programManagementAccountIdentifier, &sRevokeServicePeriodPayload_note}}
-var mRevokeServicePeriodTypeFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeServicePeriodTypeFilters_servicePeriodTypes}}
-var mRevokeServicePeriodTypeSort = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeServicePeriodTypeSort_sortOrder, &sRevokeServicePeriodTypeSort_sortBy}}
-var mRevokeServicePeriodTypeSortName = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeServicePeriodTypeSortName_UPDATED_AT}}
-var mSector = smithy.SchemaMembers{List: []*smithy.Schema{&sSector_COMMERCIAL, &sSector_GOVERNMENT, &sSector_GOVERNMENT_EXCEPTION}}
-var mServicePeriodType = smithy.SchemaMembers{List: []*smithy.Schema{&sServicePeriodType_MINIMUM_NOTICE_PERIOD, &sServicePeriodType_FIXED_COMMITMENT_PERIOD}}
-var m_ServicePeriodTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServicePeriodTypeList_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_quotaCode}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASCENDING, &sSortOrder_DESCENDING}}
-var mStartServicePeriodHandshakeDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sStartServicePeriodHandshakeDetail_note, &sStartServicePeriodHandshakeDetail_servicePeriodType, &sStartServicePeriodHandshakeDetail_minimumNoticeDays, &sStartServicePeriodHandshakeDetail_startDate, &sStartServicePeriodHandshakeDetail_endDate}}
-var mStartServicePeriodPayload = smithy.SchemaMembers{List: []*smithy.Schema{&sStartServicePeriodPayload_programManagementAccountIdentifier, &sStartServicePeriodPayload_note, &sStartServicePeriodPayload_servicePeriodType, &sStartServicePeriodPayload_minimumNoticeDays, &sStartServicePeriodPayload_endDate}}
-var mStartServicePeriodTypeFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sStartServicePeriodTypeFilters_servicePeriodTypes}}
-var mStartServicePeriodTypeSort = smithy.SchemaMembers{List: []*smithy.Schema{&sStartServicePeriodTypeSort_sortOrder, &sStartServicePeriodTypeSort_sortBy}}
-var mStartServicePeriodTypeSortName = smithy.SchemaMembers{List: []*smithy.Schema{&sStartServicePeriodTypeSortName_UPDATED_AT}}
-var mSupportPlan = smithy.SchemaMembers{List: []*smithy.Schema{&sSupportPlan_resoldEnterprise, &sSupportPlan_partnerLedSupport, &sSupportPlan_resoldUnifiedOperations}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode}}
-var mUpdateProgramManagementAccountDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProgramManagementAccountDetail_id, &sUpdateProgramManagementAccountDetail_arn, &sUpdateProgramManagementAccountDetail_revision, &sUpdateProgramManagementAccountDetail_displayName}}
-var mUpdateRelationshipDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRelationshipDetail_arn, &sUpdateRelationshipDetail_id, &sUpdateRelationshipDetail_revision, &sUpdateRelationshipDetail_displayName}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_code, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_REQUEST_VALIDATION_FAILED, &sValidationExceptionReason_BUSINESS_VALIDATION_FAILED}}
-var mAcceptChannelHandshakeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptChannelHandshakeRequest_catalog, &sAcceptChannelHandshakeRequest_identifier}}
-var mAcceptChannelHandshakeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptChannelHandshakeResponse_channelHandshakeDetail}}
-var mCancelChannelContractRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelChannelContractRequest_catalog, &sCancelChannelContractRequest_identifier, &sCancelChannelContractRequest_reason, &sCancelChannelContractRequest_clientToken}}
-var mCancelChannelContractResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelChannelContractResponse_channelContractDetail}}
-var mCancelChannelHandshakeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelChannelHandshakeRequest_catalog, &sCancelChannelHandshakeRequest_identifier}}
-var mCancelChannelHandshakeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelChannelHandshakeResponse_channelHandshakeDetail}}
-var mCreateChannelContractRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelContractRequest_contractType, &sCreateChannelContractRequest_catalog, &sCreateChannelContractRequest_payload, &sCreateChannelContractRequest_clientToken, &sCreateChannelContractRequest_tags}}
-var mCreateChannelContractResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelContractResponse_channelContractDetail}}
-var mCreateChannelHandshakeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelHandshakeRequest_handshakeType, &sCreateChannelHandshakeRequest_catalog, &sCreateChannelHandshakeRequest_associatedResourceIdentifier, &sCreateChannelHandshakeRequest_payload, &sCreateChannelHandshakeRequest_clientToken, &sCreateChannelHandshakeRequest_tags}}
-var mCreateChannelHandshakeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelHandshakeResponse_channelHandshakeDetail}}
-var mCreateProgramManagementAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProgramManagementAccountRequest_catalog, &sCreateProgramManagementAccountRequest_program, &sCreateProgramManagementAccountRequest_displayName, &sCreateProgramManagementAccountRequest_accountId, &sCreateProgramManagementAccountRequest_clientToken, &sCreateProgramManagementAccountRequest_tags, &sCreateProgramManagementAccountRequest_type}}
-var mCreateProgramManagementAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProgramManagementAccountResponse_programManagementAccountDetail}}
-var mCreateRelationshipRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRelationshipRequest_catalog, &sCreateRelationshipRequest_associationType, &sCreateRelationshipRequest_programManagementAccountIdentifier, &sCreateRelationshipRequest_associatedAccountId, &sCreateRelationshipRequest_displayName, &sCreateRelationshipRequest_resaleAccountModel, &sCreateRelationshipRequest_sector, &sCreateRelationshipRequest_clientToken, &sCreateRelationshipRequest_tags, &sCreateRelationshipRequest_requestedSupportPlan, &sCreateRelationshipRequest_accountScope, &sCreateRelationshipRequest_startDate}, Hash: &hCreateRelationshipRequest}
-var mCreateRelationshipResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRelationshipResponse_relationshipDetail}}
-var mDeleteProgramManagementAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProgramManagementAccountRequest_catalog, &sDeleteProgramManagementAccountRequest_identifier, &sDeleteProgramManagementAccountRequest_clientToken}}
-var mDeleteRelationshipRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRelationshipRequest_catalog, &sDeleteRelationshipRequest_identifier, &sDeleteRelationshipRequest_programManagementAccountIdentifier, &sDeleteRelationshipRequest_clientToken}}
-var mGetChannelContractRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelContractRequest_catalog, &sGetChannelContractRequest_identifier}}
-var mGetChannelContractResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelContractResponse_channelContractDetail}}
-var mGetRelationshipRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRelationshipRequest_catalog, &sGetRelationshipRequest_programManagementAccountIdentifier, &sGetRelationshipRequest_identifier}}
-var mGetRelationshipResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRelationshipResponse_relationshipDetail}}
-var mListChannelContractsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelContractsRequest_catalog, &sListChannelContractsRequest_contractType, &sListChannelContractsRequest_statuses, &sListChannelContractsRequest_contractTypeFilters, &sListChannelContractsRequest_contractTypeSort, &sListChannelContractsRequest_maxResults, &sListChannelContractsRequest_nextToken}}
-var mListChannelContractsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelContractsResponse_items, &sListChannelContractsResponse_nextToken}}
-var mListChannelHandshakesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelHandshakesRequest_handshakeType, &sListChannelHandshakesRequest_catalog, &sListChannelHandshakesRequest_participantType, &sListChannelHandshakesRequest_maxResults, &sListChannelHandshakesRequest_statuses, &sListChannelHandshakesRequest_associatedResourceIdentifiers, &sListChannelHandshakesRequest_handshakeTypeFilters, &sListChannelHandshakesRequest_handshakeTypeSort, &sListChannelHandshakesRequest_nextToken}, Hash: &hListChannelHandshakesRequest}
-var mListChannelHandshakesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelHandshakesResponse_items, &sListChannelHandshakesResponse_nextToken}}
-var mListProgramManagementAccountsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProgramManagementAccountsRequest_catalog, &sListProgramManagementAccountsRequest_maxResults, &sListProgramManagementAccountsRequest_displayNames, &sListProgramManagementAccountsRequest_programs, &sListProgramManagementAccountsRequest_accountIds, &sListProgramManagementAccountsRequest_statuses, &sListProgramManagementAccountsRequest_sort, &sListProgramManagementAccountsRequest_nextToken, &sListProgramManagementAccountsRequest_type}, Hash: &hListProgramManagementAccountsRequest}
-var mListProgramManagementAccountsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProgramManagementAccountsResponse_items, &sListProgramManagementAccountsResponse_nextToken}}
-var mListRelationshipsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRelationshipsRequest_catalog, &sListRelationshipsRequest_maxResults, &sListRelationshipsRequest_associatedAccountIds, &sListRelationshipsRequest_associationTypes, &sListRelationshipsRequest_displayNames, &sListRelationshipsRequest_programManagementAccountIdentifiers, &sListRelationshipsRequest_sort, &sListRelationshipsRequest_nextToken}}
-var mListRelationshipsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRelationshipsResponse_items, &sListRelationshipsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mRejectChannelHandshakeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectChannelHandshakeRequest_catalog, &sRejectChannelHandshakeRequest_identifier}}
-var mRejectChannelHandshakeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectChannelHandshakeResponse_channelHandshakeDetail}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateProgramManagementAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProgramManagementAccountRequest_catalog, &sUpdateProgramManagementAccountRequest_identifier, &sUpdateProgramManagementAccountRequest_revision, &sUpdateProgramManagementAccountRequest_displayName}}
-var mUpdateProgramManagementAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProgramManagementAccountResponse_programManagementAccountDetail}}
-var mUpdateRelationshipRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRelationshipRequest_catalog, &sUpdateRelationshipRequest_identifier, &sUpdateRelationshipRequest_programManagementAccountIdentifier, &sUpdateRelationshipRequest_revision, &sUpdateRelationshipRequest_displayName, &sUpdateRelationshipRequest_requestedSupportPlan}}
-var mUpdateRelationshipResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRelationshipResponse_relationshipDetail}}
+var mmarC = l(&skE7r, &sQYyC, &sbw88)
+var mrhKV = l(&seVOu, &sJlvb)
+var me5n1 = l(&s9Uku)
+var mMev1 = l(&seT8t, &sXXGx)
+var mghYo = l(&s9lZB, &sWQwL, &sluvN, &sNlgt, &szbQi, &sZHzd)
+var m8RW8 = l(&sGW1Y)
+var mnmOR = l(&sAwdB, &sjFho, &sG9Vr, &sDGY7)
+var mqpqh = l(&sdmyG)
+var mDmSj = l(&slbjR, &sV1Qc, &sgfYz, &sLnAZ)
+var mhYfp = l(&sRXYx, &sKTkp, &sjVJq)
+var m5dRa = lh(&h5dRa, &srpYf, &svKLd, &sGc8o, &s0vCL, &s7JDd, &s7dpd, &szUeD, &soipX, &s1n05, &sDegb)
+var muTuz = l(&s9XVR)
+var mpcXn = l(&sh2UF)
+var mGcYI = l(&swAwc)
+var mxInv = l(&sumeM, &saeOj, &sDwO3, &s06wN, &sLkZM)
+var mScEf = l(&sdvl6)
+var mQVhp = l(&sWjV6)
+var m6okY = lh(&h6okY, &sRCrK, &s5ZPL, &sbNgS, &s1cwf, &sdkjP, &s7n9F, &scM2y, &sXju4, &sbDk9)
+var m0oKV = l(&smyxz)
+var mKxkQ = l(&s24eo)
+var m6mJ9 = l(&sWVjX, &sdf8J)
+var mc1ps = l(&s5maf)
+var m2Fx2 = lh(&h2Fx2, &shOVn, &sOLvx, &s7HT5, &sAtJr, &sG9Qk, &sxNq5, &sratU, &soSIY, &sa39n, &srhHY, &sFtLn, &sMLbL, &swWa8)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mmeGh = l(&sNCBu, &sgygJ)
+var mbrLk = l(&st4y2, &spn7o)
+var mpbMM = l(&scdbB, &syQcK)
+var mR656 = l(&s3hlz, &sXQEl)
+var mtuSP = l(&sdJQz, &sGADj)
+var mHZRT = l(&so8o4, &s4ibT, &sCq0m)
+var mLetL = l(&sWT9G, &s0kep, &swjty, &sm85K, &slHp6)
+var mYLPi = l(&se9ft)
+var moSxJ = l(&sWyIf, &swPxE, &svlBy)
+var mw1MU = l(&sFXmQ)
+var mjoR5 = l(&sjLpd)
+var mv687 = l(&sLsMH)
+var mGoMC = l(&sp2r7, &sqA2R, &szo9O)
+var mWl0N = l(&sRd2f, &sBt2W, &s0Okp)
+var mXNYJ = l(&sBlaI, &sIEWK)
+var mjUYg = l(&sOpOd)
+var mKlxL = l(&sivFb, &sDgAY)
+var miw4j = l(&sAFJn)
+var mSenL = lh(&hSenL, &sIXOO, &s11be, &srzMv, &scL6q, &s5BRN, &sAjye, &ssEIe, &sTEhs, &saequ)
+var mRF2B = lh(&hRF2B, &sxQhj, &saFHa, &sSUvc, &sFJte, &sVNlT, &shB9B, &sqLsE, &sLIUs, &sgkvM)
+var mB6zg = l(&s1hBZ, &s78UQ, &s9w5i, &sqX3v, &sW558, &sZdYc)
+var meReR = l(&sLo7v, &sEpCe)
+var m61nB = l(&spnPu, &sKJhX)
+var mbM7w = l(&sQQl0)
+var mjCi3 = l(&sj4A8, &sHIn7, &sfNk0, &sFwMN, &sRlCy, &sHSbM, &st0GM, &sUaYL)
+var mIZ7B = l(&sWagY)
+var m0qhS = l(&setjG)
+var mX0ys = l(&sS0F3, &smDZ7)
+var mhXGv = l(&snN4Q, &s75Qt, &sZrzs)
+var mCbxU = l(&sxjkq, &s9bf8, &sHwFS, &s1lni)
+var mPi63 = l(&srZ0n)
+var mRbP2 = l(&scj0j)
+var mmQzs = l(&sH9Ms)
+var mL5Ol = l(&smUC4)
+var mGOEq = l(&s7coI, &sS1TT, &sVpPw)
+var mT79s = l(&spUa0)
+var mfEfp = l(&sZHWZ)
+var mWgqc = lh(&hWgqc, &sUImC, &sQZ2N, &s4t0A, &slyFx, &slCUy, &sJWG8, &sYIGs, &sOaSL, &s0rIp, &slQso, &sECvR, &sbJ6o)
+var molri = l(&shkDb, &sVfTi)
+var mNbuY = l(&sazFc)
+var mc8eo = l(&sa3Fi, &s9Ril)
+var mDRG6 = l(&sLGyS)
+var mDMMn = l(&sJKCz, &sMB0h)
+var mnqjJ = l(&sJa3p, &sLvSR, &sqb2w)
+var mezHR = lh(&hezHR, &sEEB3, &sPWtP, &sJG13, &s0KOp, &svdFX, &s2faN, &sHua0, &sE0PX, &sKqJb, &sILV6, &sUxaj, &sJZHW, &svQzs, &sONMc, &sDEKp, &sHAET)
+var mCoEd = l(&sFgNO)
+var mKL6M = l(&s7yN3)
+var mvWwU = l(&saeSF)
+var m9oyM = lh(&h9oyM, &sGfzv, &s9wnV, &sOlU4, &srNXG, &sGWuZ, &sJXjx, &st7zr, &sxwJd, &sQRjj, &si5ZF, &sqx2Q, &sVrcp)
+var mBPda = l(&sWwkq, &sRNbB, &sKDKy)
+var mUBAF = l(&seVB9, &sWbjY, &sKUTn)
+var mAsvF = l(&s0qDI, &ssWQY, &sBjAC)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var m5Fu5 = l(&sYME8, &sPhIR, &sYndK, &smvgb, &sfNkd)
+var meNyE = l(&sply2, &sF5IC)
+var ml0tF = l(&s60Y8)
+var m8aEP = l(&slGXa, &sj3ft)
+var m49qR = l(&ssVCj)
+var mpJSo = l(&sKlxP, &shiYk, &scoo9)
+var mNcdJ = l(&suFVm, &skSW5)
+var mFmDy = l(&swGBd)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &sIfFT)
+var mUAS0 = l(&s3j2g, &sDAXC)
+var m8kle = l(&s95KL, &sxjgk, &s9H4l, &sSXCB, &sWNrX)
+var mnvdR = l(&sSfdL, &sB5qq, &srcef, &s3Nj7, &sefYh)
+var m1tmc = l(&sZo86)
+var mkmWb = l(&saJOo, &sTAX1)
+var mUKzi = l(&shkQ1)
+var myacI = l(&sm66T, &sVgGr, &sAoxh)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk)
+var mY6ZU = l(&sEIYt, &sZLzN, &shsFZ, &s4yoC)
+var mtP72 = l(&sgC5p, &sGczq, &sydCN, &sECCf)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sxVio, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&s5cno, &shOBy)
+var mt7nW = l(&s9ZFl, &syYbE)
+var m3GA5 = l(&sQuR6)
+var ml6yP = l(&sQcvv, &sfRS5, &sccas, &s1h7s)
+var mdIY6 = l(&sY5WU)
+var muUh8 = l(&so35c, &sK2OM)
+var m3SOP = l(&sbsrL)
+var mogd8 = l(&sSwm7, &se1SW, &slCW9, &syt9X, &sdwJt)
+var mFg3b = l(&sbnKA)
+var muW1O = l(&sk6RW, &s8goC, &sEzCS, &ss8Ky, &sB4LB, &sXXFs)
+var mPvSy = l(&sv0gs)
+var mOjoz = l(&sJfQg, &sxfWG, &sWnYW, &skgoG, &sz1yx, &scjpD, &szlyP)
+var mrYFe = l(&s8g2l)
+var mtej6 = lh(&htej6, &s1rE3, &s5oCb, &sWZJI, &sUZqP, &svwAc, &sZHuj, &sbQo7, &srzsO, &srhbs, &sfwDM, &swfjQ, &sXPDH)
+var mPwMI = l(&sRfxz)
+var mwUdp = l(&sYjyK, &sD3Xt, &s54H4)
+var mcsr8 = l(&sWw4y, &s76CL, &sGpDa, &sRQDU)
+var mWJer = l(&suW00, &s8m2p)
+var mB16x = l(&sClBc)
+var mU35P = l(&sRU3f, &sKxoh, &s0aPy)
+var miaaU = l(&sdIjx)
+var mEBkH = l(&sb8IK, &s3rNh, &sJc5x, &sLTPy, &skCiJ, &ss4Rf, &sVaAf)
+var marJC = l(&sAe4h, &soa6N)
+var mBh4X = lh(&hBh4X, &sSvxl, &siZQx, &sHnpV, &sra9H, &sgySR, &sy7Cz, &sRelR, &sW2dJ, &sGKFA)
+var m87Wy = l(&s9yh4, &sTB3f)
+var mCnfD = lh(&hCnfD, &sxCl1, &sKWPZ, &sPBD3, &s7ghB, &sP1QF, &sU8yU, &sKWCp, &sMaXc, &sKVB3)
+var moP2n = l(&sptvE, &s7J8a)
+var mPUuP = l(&skLtU, &svDBl, &sOLnl, &syxAq, &sSKAM, &sJCI0, &sDQTo, &sAq5v)
+var m4HBa = l(&sLcjc, &sjNjD)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mj7b1 = l(&sZ19u, &siuLH)
+var my7Zy = l(&s54Bc)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mrZmS = l(&s8wGU, &srvPI, &sBeQW, &swrFM)
+var mKuSc = l(&sFWNZ)
+var mDC4h = l(&s8RMi, &sYIzX, &sthRK, &sSsUC, &sWj1J, &s0SdC)
+var mq63G = l(&slse2)
 
-var hChannelContractDetail = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h5dRa = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 2, 0, 8, 5, 0, 0, 0, 10, 0, 9, 0, 0, 0, 0, 0, 6, 0, 0, 4, 0, 0, 0, 3,
 	0, 0, 0, 0, 0, 7, 1, 0,
 }}
-var hChannelContractSummary = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h6okY = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 2, 0, 0, 4, 0, 0, 0, 0, 0, 9, 0, 0, 5, 0, 8, 0, 0, 0, 3, 1, 0, 0, 0,
 	0, 0, 6, 0, 0, 0, 0, 7,
 }}
-var hChannelHandshakeSummary = smithy.MemberHash{Seed: 17, Slots: []uint16{
+var h2Fx2 = smithy.MemberHash{Seed: 17, Slots: []uint16{
 	0, 5, 0, 9, 10, 8, 0, 12, 0, 0, 7, 1, 0, 0, 0, 6, 0, 11, 3, 0, 4, 0, 0, 0,
 	0, 0, 2, 0, 13, 0, 0, 0,
 }}
-var hManagedServicesAttestationDetails = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hSenL = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	5, 6, 0, 0, 0, 0, 8, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0,
 	0, 0, 9, 3, 7, 1, 0, 0,
 }}
-var hManagedServicesAttestationPayload = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hRF2B = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	5, 6, 0, 0, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0,
 	0, 0, 7, 3, 8, 1, 0, 0,
 }}
-var hProgramManagementAccountSummary = smithy.MemberHash{Seed: 21, Slots: []uint16{
+var hWgqc = smithy.MemberHash{Seed: 21, Slots: []uint16{
 	0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 9, 3, 8, 0, 1, 10, 2, 0, 0, 0, 4, 0,
 	5, 12, 0, 7, 0, 0, 0, 0,
 }}
-var hRelationshipDetail = smithy.MemberHash{Seed: 83, Slots: []uint16{
+var hezHR = smithy.MemberHash{Seed: 83, Slots: []uint16{
 	8, 4, 0, 0, 5, 14, 11, 6, 0, 0, 0, 0, 3, 0, 0, 13, 0, 10, 15, 0, 12, 0, 0, 1,
 	9, 7, 2, 0, 0, 16, 0, 0,
 }}
-var hRelationshipSummary = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var h9oyM = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	3, 0, 1, 0, 0, 0, 0, 8, 0, 0, 0, 10, 0, 9, 11, 5, 0, 4, 12, 7, 0, 0, 0, 0,
 	0, 0, 6, 0, 0, 2, 0, 0,
 }}
-var hCreateRelationshipRequest = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var htej6 = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 1, 5, 10, 7, 0, 0, 3, 0, 0, 12, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 11, 0, 9,
 	4, 6, 0, 2, 0, 0, 0, 0,
 }}
-var hListChannelHandshakesRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hBh4X = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 2, 0, 0, 3, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 5, 0, 0, 0, 8,
 	0, 0, 0, 9, 0, 0, 7, 6,
 }}
-var hListProgramManagementAccountsRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hCnfD = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 1, 6, 0, 0, 0, 9, 0, 0, 0, 7, 0, 0, 0, 0,
 	8, 0, 4, 0, 0, 3, 2, 0,
 }}
 
-var sAcceptChannelHandshake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptChannelHandshake, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAcceptChannelHandshake})
-var sCancelChannelContract = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelChannelContract, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCancelChannelContract})
-var sCancelChannelHandshake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelChannelHandshake, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCancelChannelHandshake})
-var sCreateChannelContract = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelContract, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateChannelContract})
-var sCreateChannelHandshake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelHandshake, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateChannelHandshake})
-var sCreateProgramManagementAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProgramManagementAccount, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateProgramManagementAccount})
-var sCreateRelationship = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRelationship, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateRelationship})
-var sDeleteProgramManagementAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProgramManagementAccount, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProgramManagementAccount})
-var sDeleteRelationship = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRelationship, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRelationship})
-var sGetChannelContract = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelContract, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetChannelContract})
-var sGetRelationship = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRelationship, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetRelationship})
-var sListChannelContracts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelContracts, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListChannelContracts})
-var sListChannelHandshakes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelHandshakes, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListChannelHandshakes})
-var sListProgramManagementAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProgramManagementAccounts, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListProgramManagementAccounts})
-var sListRelationships = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRelationships, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListRelationships})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRejectChannelHandshake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectChannelHandshake, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eRejectChannelHandshake})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateProgramManagementAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProgramManagementAccount, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProgramManagementAccount})
-var sUpdateRelationship = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRelationship, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRelationship})
-var s_PartnerCentralChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartnerCentralChannel, Type: smithy.ShapeTypeService, Ext: &e_PartnerCentralChannel})
-var sAcceptChannelHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptChannelHandshakeDetail, Members: &mAcceptChannelHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eAcceptChannelHandshakeDetail})
-var sAcceptChannelHandshakeDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ChannelHandshakeId, Type: smithy.ShapeTypeString, Ext: &eAcceptChannelHandshakeDetail_id})
-var sAcceptChannelHandshakeDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAcceptChannelHandshakeDetail_arn})
-var sAcceptChannelHandshakeDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iHandshakeStatus, Members: &mHandshakeStatus, Type: smithy.ShapeTypeEnum, Ext: &eAcceptChannelHandshakeDetail_status})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccessDeniedException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_reason})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AccountIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &e_AccountIdList})
-var s_AccountIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountIdList_member})
-var sAccountScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountScope, Members: &mAccountScope, Type: smithy.ShapeTypeEnum, Ext: &eAccountScope})
-var sAccountScope_ENTIRE_ORGANIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENTIRE_ORGANIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountScope_ENTIRE_ORGANIZATION})
-var sAccountScope_SPECIFIC_MEMBER_ACCOUNTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPECIFIC_MEMBER_ACCOUNTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountScope_SPECIFIC_MEMBER_ACCOUNTS})
-var sAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddress, Members: &mAddress, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eAddress})
-var sAddress_city = smithy.NewStaticSchema(smithy.StaticSchema{Member: "city", ID: &i_City, Type: smithy.ShapeTypeString, Ext: &eAddress_city})
-var sAddress_stateOrRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateOrRegion", ID: &i_StateOrRegion, Type: smithy.ShapeTypeString, Ext: &eAddress_stateOrRegion})
-var sAddress_postalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postalCode", ID: &i_PostalCode, Type: smithy.ShapeTypeString, Ext: &eAddress_postalCode})
-var sAddress_countryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "countryCode", ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &eAddress_countryCode})
-var sAddress_addressLine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addressLine", ID: &i_AddressLine, Type: smithy.ShapeTypeString, Ext: &eAddress_addressLine})
-var sAddress_addressLine2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addressLine2", ID: &i_AddressLine, Type: smithy.ShapeTypeString, Ext: &eAddress_addressLine2})
-var s_AddressLine = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressLine, Type: smithy.ShapeTypeString, Ext: &e_AddressLine})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AssociatedResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedResourceId, Type: smithy.ShapeTypeString, Ext: &e_AssociatedResourceId})
-var s_AssociatedResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &e_AssociatedResourceIdentifier})
-var s_AssociatedResourceIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedResourceIdentifierList, Members: &m_AssociatedResourceIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_AssociatedResourceIdentifierList})
-var s_AssociatedResourceIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AssociatedResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &e_AssociatedResourceIdentifierList_member})
-var sAssociationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociationType, Members: &mAssociationType, Type: smithy.ShapeTypeEnum, Ext: &eAssociationType})
-var sAssociationType_DOWNSTREAM_SELLER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOWNSTREAM_SELLER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssociationType_DOWNSTREAM_SELLER})
-var sAssociationType_END_CUSTOMER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "END_CUSTOMER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssociationType_END_CUSTOMER})
-var sAssociationType_INTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssociationType_INTERNAL})
-var sAssociationType_MANAGED_SERVICES_END_CUSTOMER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED_SERVICES_END_CUSTOMER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssociationType_MANAGED_SERVICES_END_CUSTOMER})
-var s_AssociationTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociationTypeList, Members: &m_AssociationTypeList, Type: smithy.ShapeTypeList, Ext: &e_AssociationTypeList})
-var s_AssociationTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssociationType, Members: &mAssociationType, Type: smithy.ShapeTypeEnum, Ext: &e_AssociationTypeList_member})
-var sCancelChannelContractDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelChannelContractDetail, Members: &mCancelChannelContractDetail, Type: smithy.ShapeTypeStructure, Ext: &eCancelChannelContractDetail})
-var sCancelChannelContractDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ChannelContractId, Type: smithy.ShapeTypeString, Ext: &eCancelChannelContractDetail_id})
-var sCancelChannelContractDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCancelChannelContractDetail_arn})
-var sCancelChannelContractDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iChannelContractStatus, Members: &mChannelContractStatus, Type: smithy.ShapeTypeEnum, Ext: &eCancelChannelContractDetail_status})
-var sCancelChannelContractDetail_cancellationReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancellationReason", ID: &i_CancellationReason, Type: smithy.ShapeTypeString, Ext: &eCancelChannelContractDetail_cancellationReason})
-var sCancelChannelHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelChannelHandshakeDetail, Members: &mCancelChannelHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eCancelChannelHandshakeDetail})
-var sCancelChannelHandshakeDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ChannelHandshakeId, Type: smithy.ShapeTypeString, Ext: &eCancelChannelHandshakeDetail_id})
-var sCancelChannelHandshakeDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCancelChannelHandshakeDetail_arn})
-var sCancelChannelHandshakeDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iHandshakeStatus, Members: &mHandshakeStatus, Type: smithy.ShapeTypeEnum, Ext: &eCancelChannelHandshakeDetail_status})
-var s_CancellationReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CancellationReason, Type: smithy.ShapeTypeString, Ext: &e_CancellationReason})
-var s_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &e_Catalog})
-var sChannelContractDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelContractDetail, Members: &mChannelContractDetail, Type: smithy.ShapeTypeStructure, Ext: &eChannelContractDetail})
-var sChannelContractDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ChannelContractId, Type: smithy.ShapeTypeString, Ext: &eChannelContractDetail_id})
-var sChannelContractDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eChannelContractDetail_arn})
-var sChannelContractDetail_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eChannelContractDetail_catalog})
-var sChannelContractDetail_contractType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contractType", ID: &iChannelContractType, Members: &mChannelContractType, Type: smithy.ShapeTypeEnum, Ext: &eChannelContractDetail_contractType})
-var sChannelContractDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iChannelContractStatus, Members: &mChannelContractStatus, Type: smithy.ShapeTypeEnum, Ext: &eChannelContractDetail_status})
-var sChannelContractDetail_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelContractDetail_createdAt})
-var sChannelContractDetail_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelContractDetail_updatedAt})
-var sChannelContractDetail_respondedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "respondedAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelContractDetail_respondedAt})
-var sChannelContractDetail_cancellationReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancellationReason", ID: &i_CancellationReason, Type: smithy.ShapeTypeString, Ext: &eChannelContractDetail_cancellationReason})
-var sChannelContractDetail_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &iChannelContractDetails, Members: &mChannelContractDetails, Type: smithy.ShapeTypeUnion, Ext: &eChannelContractDetail_details})
-var sChannelContractDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelContractDetails, Members: &mChannelContractDetails, Type: smithy.ShapeTypeUnion, Ext: &eChannelContractDetails})
-var sChannelContractDetails_managedServicesAttestationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedServicesAttestationDetails", ID: &iManagedServicesAttestationDetails, Members: &mManagedServicesAttestationDetails, Type: smithy.ShapeTypeStructure, Ext: &eChannelContractDetails_managedServicesAttestationDetails})
-var s_ChannelContractId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelContractId, Type: smithy.ShapeTypeString, Ext: &e_ChannelContractId})
-var s_ChannelContractIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelContractIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ChannelContractIdentifier})
-var s_ChannelContractLegalEntityName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelContractLegalEntityName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_ChannelContractLegalEntityName})
-var s_ChannelContractLegalEntityNameFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelContractLegalEntityNameFilterList, Members: &m_ChannelContractLegalEntityNameFilterList, Type: smithy.ShapeTypeList, Ext: &e_ChannelContractLegalEntityNameFilterList})
-var s_ChannelContractLegalEntityNameFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ChannelContractLegalEntityName, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_ChannelContractLegalEntityNameFilterList_member})
-var sChannelContractPayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelContractPayload, Members: &mChannelContractPayload, Type: smithy.ShapeTypeUnion, Ext: &eChannelContractPayload})
-var sChannelContractPayload_managedServicesAttestationPayload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedServicesAttestationPayload", ID: &iManagedServicesAttestationPayload, Members: &mManagedServicesAttestationPayload, Type: smithy.ShapeTypeStructure, Ext: &eChannelContractPayload_managedServicesAttestationPayload})
-var s_ChannelContractSignatoryEmail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelContractSignatoryEmail, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_ChannelContractSignatoryEmail})
-var s_ChannelContractSignatoryName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelContractSignatoryName, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_ChannelContractSignatoryName})
-var sChannelContractStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelContractStatus, Members: &mChannelContractStatus, Type: smithy.ShapeTypeEnum, Ext: &eChannelContractStatus})
-var sChannelContractStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelContractStatus_PENDING})
-var sChannelContractStatus_ACCEPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCEPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelContractStatus_ACCEPTED})
-var sChannelContractStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelContractStatus_EXPIRED})
-var sChannelContractStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelContractStatus_CANCELED})
-var sChannelContractStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelContractStatus_INACTIVE})
-var s_ChannelContractStatusFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelContractStatusFilterList, Members: &m_ChannelContractStatusFilterList, Type: smithy.ShapeTypeList, Ext: &e_ChannelContractStatusFilterList})
-var s_ChannelContractStatusFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannelContractStatus, Members: &mChannelContractStatus, Type: smithy.ShapeTypeEnum, Ext: &e_ChannelContractStatusFilterList_member})
-var s_ChannelContractSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelContractSummaries, Members: &m_ChannelContractSummaries, Type: smithy.ShapeTypeList, Ext: &e_ChannelContractSummaries})
-var s_ChannelContractSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannelContractSummary, Members: &mChannelContractSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ChannelContractSummaries_member})
-var sChannelContractSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelContractSummary, Members: &mChannelContractSummary, Type: smithy.ShapeTypeStructure, Ext: &eChannelContractSummary})
-var sChannelContractSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ChannelContractId, Type: smithy.ShapeTypeString, Ext: &eChannelContractSummary_id})
-var sChannelContractSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eChannelContractSummary_arn})
-var sChannelContractSummary_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eChannelContractSummary_catalog})
-var sChannelContractSummary_contractType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contractType", ID: &iChannelContractType, Members: &mChannelContractType, Type: smithy.ShapeTypeEnum, Ext: &eChannelContractSummary_contractType})
-var sChannelContractSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iChannelContractStatus, Members: &mChannelContractStatus, Type: smithy.ShapeTypeEnum, Ext: &eChannelContractSummary_status})
-var sChannelContractSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelContractSummary_createdAt})
-var sChannelContractSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelContractSummary_updatedAt})
-var sChannelContractSummary_respondedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "respondedAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelContractSummary_respondedAt})
-var sChannelContractSummary_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &iChannelContractSummaryDetails, Members: &mChannelContractSummaryDetails, Type: smithy.ShapeTypeUnion, Ext: &eChannelContractSummary_details})
-var sChannelContractSummaryDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelContractSummaryDetails, Members: &mChannelContractSummaryDetails, Type: smithy.ShapeTypeUnion, Ext: &eChannelContractSummaryDetails})
-var sChannelContractSummaryDetails_managedServicesAttestationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedServicesAttestationDetails", ID: &iManagedServicesAttestationSummaryDetails, Members: &mManagedServicesAttestationSummaryDetails, Type: smithy.ShapeTypeStructure, Ext: &eChannelContractSummaryDetails_managedServicesAttestationDetails})
-var sChannelContractType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelContractType, Members: &mChannelContractType, Type: smithy.ShapeTypeEnum, Ext: &eChannelContractType})
-var sChannelContractType_MANAGED_SERVICES_ATTESTATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED_SERVICES_ATTESTATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelContractType_MANAGED_SERVICES_ATTESTATION})
-var s_ChannelHandshakeId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelHandshakeId, Type: smithy.ShapeTypeString, Ext: &e_ChannelHandshakeId})
-var s_ChannelHandshakeIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelHandshakeIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ChannelHandshakeIdentifier})
-var sChannelHandshakePayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelHandshakePayload, Members: &mChannelHandshakePayload, Type: smithy.ShapeTypeUnion, Ext: &eChannelHandshakePayload})
-var sChannelHandshakePayload_startServicePeriodPayload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startServicePeriodPayload", ID: &iStartServicePeriodPayload, Members: &mStartServicePeriodPayload, Type: smithy.ShapeTypeStructure, Ext: &eChannelHandshakePayload_startServicePeriodPayload})
-var sChannelHandshakePayload_revokeServicePeriodPayload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revokeServicePeriodPayload", ID: &iRevokeServicePeriodPayload, Members: &mRevokeServicePeriodPayload, Type: smithy.ShapeTypeStructure, Ext: &eChannelHandshakePayload_revokeServicePeriodPayload})
-var s_ChannelHandshakeSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelHandshakeSummaries, Members: &m_ChannelHandshakeSummaries, Type: smithy.ShapeTypeList, Ext: &e_ChannelHandshakeSummaries})
-var s_ChannelHandshakeSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannelHandshakeSummary, Members: &mChannelHandshakeSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ChannelHandshakeSummaries_member})
-var sChannelHandshakeSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelHandshakeSummary, Members: &mChannelHandshakeSummary, Type: smithy.ShapeTypeStructure, Ext: &eChannelHandshakeSummary})
-var sChannelHandshakeSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ChannelHandshakeId, Type: smithy.ShapeTypeString, Ext: &eChannelHandshakeSummary_id})
-var sChannelHandshakeSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eChannelHandshakeSummary_arn})
-var sChannelHandshakeSummary_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eChannelHandshakeSummary_catalog})
-var sChannelHandshakeSummary_handshakeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "handshakeType", ID: &iHandshakeType, Members: &mHandshakeType, Type: smithy.ShapeTypeEnum, Ext: &eChannelHandshakeSummary_handshakeType})
-var sChannelHandshakeSummary_ownerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ownerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eChannelHandshakeSummary_ownerAccountId})
-var sChannelHandshakeSummary_senderAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "senderAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eChannelHandshakeSummary_senderAccountId})
-var sChannelHandshakeSummary_senderDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "senderDisplayName", ID: &i_PartnerProfileDisplayName, Type: smithy.ShapeTypeString, Ext: &eChannelHandshakeSummary_senderDisplayName})
-var sChannelHandshakeSummary_receiverAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "receiverAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eChannelHandshakeSummary_receiverAccountId})
-var sChannelHandshakeSummary_associatedResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedResourceId", ID: &i_AssociatedResourceId, Type: smithy.ShapeTypeString, Ext: &eChannelHandshakeSummary_associatedResourceId})
-var sChannelHandshakeSummary_detail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detail", ID: &iHandshakeDetail, Members: &mHandshakeDetail, Type: smithy.ShapeTypeUnion, Ext: &eChannelHandshakeSummary_detail})
-var sChannelHandshakeSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelHandshakeSummary_createdAt})
-var sChannelHandshakeSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eChannelHandshakeSummary_updatedAt})
-var sChannelHandshakeSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iHandshakeStatus, Members: &mHandshakeStatus, Type: smithy.ShapeTypeEnum, Ext: &eChannelHandshakeSummary_status})
-var s_City = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_City, Type: smithy.ShapeTypeString, Ext: &e_City})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var s_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &e_CountryCode})
-var sCoverage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCoverage, Members: &mCoverage, Type: smithy.ShapeTypeEnum, Ext: &eCoverage})
-var sCoverage_ENTIRE_ORGANIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENTIRE_ORGANIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCoverage_ENTIRE_ORGANIZATION})
-var sCoverage_MANAGEMENT_ACCOUNT_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGEMENT_ACCOUNT_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCoverage_MANAGEMENT_ACCOUNT_ONLY})
-var sCreateChannelContractDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelContractDetail, Members: &mCreateChannelContractDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelContractDetail})
-var sCreateChannelContractDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ChannelContractId, Type: smithy.ShapeTypeString, Ext: &eCreateChannelContractDetail_id})
-var sCreateChannelContractDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateChannelContractDetail_arn})
-var sCreateChannelHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelHandshakeDetail, Members: &mCreateChannelHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelHandshakeDetail})
-var sCreateChannelHandshakeDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ChannelHandshakeId, Type: smithy.ShapeTypeString, Ext: &eCreateChannelHandshakeDetail_id})
-var sCreateChannelHandshakeDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateChannelHandshakeDetail_arn})
-var sCreateProgramManagementAccountDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProgramManagementAccountDetail, Members: &mCreateProgramManagementAccountDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateProgramManagementAccountDetail})
-var sCreateProgramManagementAccountDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ProgramManagementAccountId, Type: smithy.ShapeTypeString, Ext: &eCreateProgramManagementAccountDetail_id})
-var sCreateProgramManagementAccountDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateProgramManagementAccountDetail_arn})
-var sCreateRelationshipDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRelationshipDetail, Members: &mCreateRelationshipDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateRelationshipDetail})
-var sCreateRelationshipDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateRelationshipDetail_arn})
-var sCreateRelationshipDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_RelationshipId, Type: smithy.ShapeTypeString, Ext: &eCreateRelationshipDetail_id})
-var s_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTime, Traits: &t26, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTime})
-var sHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakeDetail, Members: &mHandshakeDetail, Type: smithy.ShapeTypeUnion, Ext: &eHandshakeDetail})
-var sHandshakeDetail_startServicePeriodHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startServicePeriodHandshakeDetail", ID: &iStartServicePeriodHandshakeDetail, Members: &mStartServicePeriodHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeDetail_startServicePeriodHandshakeDetail})
-var sHandshakeDetail_revokeServicePeriodHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revokeServicePeriodHandshakeDetail", ID: &iRevokeServicePeriodHandshakeDetail, Members: &mRevokeServicePeriodHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeDetail_revokeServicePeriodHandshakeDetail})
-var sHandshakeDetail_programManagementAccountHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountHandshakeDetail", ID: &iProgramManagementAccountHandshakeDetail, Members: &mProgramManagementAccountHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeDetail_programManagementAccountHandshakeDetail})
-var sHandshakeStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakeStatus, Members: &mHandshakeStatus, Type: smithy.ShapeTypeEnum, Ext: &eHandshakeStatus})
-var sHandshakeStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeStatus_PENDING})
-var sHandshakeStatus_ACCEPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCEPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeStatus_ACCEPTED})
-var sHandshakeStatus_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeStatus_REJECTED})
-var sHandshakeStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeStatus_CANCELED})
-var sHandshakeStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeStatus_EXPIRED})
-var s_HandshakeStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HandshakeStatusList, Members: &m_HandshakeStatusList, Type: smithy.ShapeTypeList, Ext: &e_HandshakeStatusList})
-var s_HandshakeStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHandshakeStatus, Members: &mHandshakeStatus, Type: smithy.ShapeTypeEnum, Ext: &e_HandshakeStatusList_member})
-var sHandshakeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakeType, Members: &mHandshakeType, Type: smithy.ShapeTypeEnum, Ext: &eHandshakeType})
-var sHandshakeType_START_SERVICE_PERIOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_SERVICE_PERIOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeType_START_SERVICE_PERIOD})
-var sHandshakeType_REVOKE_SERVICE_PERIOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVOKE_SERVICE_PERIOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeType_REVOKE_SERVICE_PERIOD})
-var sHandshakeType_PROGRAM_MANAGEMENT_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROGRAM_MANAGEMENT_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeType_PROGRAM_MANAGEMENT_ACCOUNT})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sListChannelContractsTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelContractsTypeFilters, Members: &mListChannelContractsTypeFilters, Type: smithy.ShapeTypeUnion, Ext: &eListChannelContractsTypeFilters})
-var sListChannelContractsTypeFilters_managedServicesAttestationTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedServicesAttestationTypeFilters", ID: &iManagedServicesAttestationTypeFilters, Members: &mManagedServicesAttestationTypeFilters, Type: smithy.ShapeTypeStructure, Ext: &eListChannelContractsTypeFilters_managedServicesAttestationTypeFilters})
-var sListChannelContractsTypeSort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelContractsTypeSort, Members: &mListChannelContractsTypeSort, Type: smithy.ShapeTypeUnion, Ext: &eListChannelContractsTypeSort})
-var sListChannelContractsTypeSort_managedServicesAttestationTypeSort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedServicesAttestationTypeSort", ID: &iManagedServicesAttestationTypeSort, Members: &mManagedServicesAttestationTypeSort, Type: smithy.ShapeTypeStructure, Ext: &eListChannelContractsTypeSort_managedServicesAttestationTypeSort})
-var sListChannelHandshakesTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelHandshakesTypeFilters, Members: &mListChannelHandshakesTypeFilters, Type: smithy.ShapeTypeUnion, Ext: &eListChannelHandshakesTypeFilters})
-var sListChannelHandshakesTypeFilters_startServicePeriodTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startServicePeriodTypeFilters", ID: &iStartServicePeriodTypeFilters, Members: &mStartServicePeriodTypeFilters, Type: smithy.ShapeTypeStructure, Ext: &eListChannelHandshakesTypeFilters_startServicePeriodTypeFilters})
-var sListChannelHandshakesTypeFilters_revokeServicePeriodTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revokeServicePeriodTypeFilters", ID: &iRevokeServicePeriodTypeFilters, Members: &mRevokeServicePeriodTypeFilters, Type: smithy.ShapeTypeStructure, Ext: &eListChannelHandshakesTypeFilters_revokeServicePeriodTypeFilters})
-var sListChannelHandshakesTypeFilters_programManagementAccountTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountTypeFilters", ID: &iProgramManagementAccountTypeFilters, Members: &mProgramManagementAccountTypeFilters, Type: smithy.ShapeTypeStructure, Ext: &eListChannelHandshakesTypeFilters_programManagementAccountTypeFilters})
-var sListChannelHandshakesTypeSort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelHandshakesTypeSort, Members: &mListChannelHandshakesTypeSort, Type: smithy.ShapeTypeUnion, Ext: &eListChannelHandshakesTypeSort})
-var sListChannelHandshakesTypeSort_startServicePeriodTypeSort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startServicePeriodTypeSort", ID: &iStartServicePeriodTypeSort, Members: &mStartServicePeriodTypeSort, Type: smithy.ShapeTypeStructure, Ext: &eListChannelHandshakesTypeSort_startServicePeriodTypeSort})
-var sListChannelHandshakesTypeSort_revokeServicePeriodTypeSort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revokeServicePeriodTypeSort", ID: &iRevokeServicePeriodTypeSort, Members: &mRevokeServicePeriodTypeSort, Type: smithy.ShapeTypeStructure, Ext: &eListChannelHandshakesTypeSort_revokeServicePeriodTypeSort})
-var sListChannelHandshakesTypeSort_programManagementAccountTypeSort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountTypeSort", ID: &iProgramManagementAccountTypeSort, Members: &mProgramManagementAccountTypeSort, Type: smithy.ShapeTypeStructure, Ext: &eListChannelHandshakesTypeSort_programManagementAccountTypeSort})
-var sListProgramManagementAccountsSortBase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProgramManagementAccountsSortBase, Members: &mListProgramManagementAccountsSortBase, Type: smithy.ShapeTypeStructure, Ext: &eListProgramManagementAccountsSortBase})
-var sListProgramManagementAccountsSortBase_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListProgramManagementAccountsSortBase_sortOrder})
-var sListProgramManagementAccountsSortBase_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iListProgramManagementAccountsSortName, Members: &mListProgramManagementAccountsSortName, Type: smithy.ShapeTypeEnum, Ext: &eListProgramManagementAccountsSortBase_sortBy})
-var sListProgramManagementAccountsSortName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProgramManagementAccountsSortName, Members: &mListProgramManagementAccountsSortName, Type: smithy.ShapeTypeEnum, Ext: &eListProgramManagementAccountsSortName})
-var sListProgramManagementAccountsSortName_UPDATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListProgramManagementAccountsSortName_UPDATED_AT})
-var sListRelationshipsSortBase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRelationshipsSortBase, Members: &mListRelationshipsSortBase, Type: smithy.ShapeTypeStructure, Ext: &eListRelationshipsSortBase})
-var sListRelationshipsSortBase_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListRelationshipsSortBase_sortOrder})
-var sListRelationshipsSortBase_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iListRelationshipsSortName, Members: &mListRelationshipsSortName, Type: smithy.ShapeTypeEnum, Ext: &eListRelationshipsSortBase_sortBy})
-var sListRelationshipsSortName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRelationshipsSortName, Members: &mListRelationshipsSortName, Type: smithy.ShapeTypeEnum, Ext: &eListRelationshipsSortName})
-var sListRelationshipsSortName_UPDATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eListRelationshipsSortName_UPDATED_AT})
-var sManagedServicesAttestationDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedServicesAttestationDetails, Members: &mManagedServicesAttestationDetails, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesAttestationDetails})
-var sManagedServicesAttestationDetails_legalEntityName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalEntityName", ID: &i_ChannelContractLegalEntityName, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationDetails_legalEntityName})
-var sManagedServicesAttestationDetails_relationshipIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relationshipIdentifier", ID: &i_RelationshipIdentifier, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationDetails_relationshipIdentifier})
-var sManagedServicesAttestationDetails_programManagementAccountIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountIdentifier", ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationDetails_programManagementAccountIdentifier})
-var sManagedServicesAttestationDetails_memberAccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memberAccountIds", ID: &i_MemberAccountIdList, Members: &m_MemberAccountIdList, Type: smithy.ShapeTypeList, Ext: &eManagedServicesAttestationDetails_memberAccountIds})
-var sManagedServicesAttestationDetails_endDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedServicesAttestationDetails_endDate})
-var sManagedServicesAttestationDetails_supportedServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedServices", ID: &i_ManagedServicesSupportedServiceList, Members: &m_ManagedServicesSupportedServiceList, Type: smithy.ShapeTypeList, Ext: &eManagedServicesAttestationDetails_supportedServices})
-var sManagedServicesAttestationDetails_signatoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatoryName", ID: &i_ChannelContractSignatoryName, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationDetails_signatoryName})
-var sManagedServicesAttestationDetails_signatoryEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatoryEmail", ID: &i_ChannelContractSignatoryEmail, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationDetails_signatoryEmail})
-var sManagedServicesAttestationDetails_legalEntityAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalEntityAddress", ID: &iAddress, Members: &mAddress, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesAttestationDetails_legalEntityAddress})
-var sManagedServicesAttestationPayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedServicesAttestationPayload, Members: &mManagedServicesAttestationPayload, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesAttestationPayload})
-var sManagedServicesAttestationPayload_legalEntityName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalEntityName", ID: &i_ChannelContractLegalEntityName, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationPayload_legalEntityName})
-var sManagedServicesAttestationPayload_relationshipIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relationshipIdentifier", ID: &i_RelationshipIdentifier, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationPayload_relationshipIdentifier})
-var sManagedServicesAttestationPayload_programManagementAccountIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountIdentifier", ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationPayload_programManagementAccountIdentifier})
-var sManagedServicesAttestationPayload_memberAccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memberAccountIds", ID: &i_MemberAccountIdList, Members: &m_MemberAccountIdList, Type: smithy.ShapeTypeList, Ext: &eManagedServicesAttestationPayload_memberAccountIds})
-var sManagedServicesAttestationPayload_endDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedServicesAttestationPayload_endDate})
-var sManagedServicesAttestationPayload_supportedServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedServices", ID: &i_ManagedServicesSupportedServiceList, Members: &m_ManagedServicesSupportedServiceList, Type: smithy.ShapeTypeList, Ext: &eManagedServicesAttestationPayload_supportedServices})
-var sManagedServicesAttestationPayload_legalEntityAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalEntityAddress", ID: &iAddress, Members: &mAddress, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesAttestationPayload_legalEntityAddress})
-var sManagedServicesAttestationPayload_signatoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatoryName", ID: &i_ChannelContractSignatoryName, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationPayload_signatoryName})
-var sManagedServicesAttestationPayload_signatoryEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatoryEmail", ID: &i_ChannelContractSignatoryEmail, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationPayload_signatoryEmail})
-var sManagedServicesAttestationSummaryDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedServicesAttestationSummaryDetails, Members: &mManagedServicesAttestationSummaryDetails, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesAttestationSummaryDetails})
-var sManagedServicesAttestationSummaryDetails_legalEntityName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalEntityName", ID: &i_ChannelContractLegalEntityName, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationSummaryDetails_legalEntityName})
-var sManagedServicesAttestationSummaryDetails_relationshipIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relationshipIdentifier", ID: &i_RelationshipIdentifier, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationSummaryDetails_relationshipIdentifier})
-var sManagedServicesAttestationSummaryDetails_programManagementAccountIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountIdentifier", ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &eManagedServicesAttestationSummaryDetails_programManagementAccountIdentifier})
-var sManagedServicesAttestationSummaryDetails_memberAccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memberAccountIds", ID: &i_MemberAccountIdList, Members: &m_MemberAccountIdList, Type: smithy.ShapeTypeList, Ext: &eManagedServicesAttestationSummaryDetails_memberAccountIds})
-var sManagedServicesAttestationSummaryDetails_endDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eManagedServicesAttestationSummaryDetails_endDate})
-var sManagedServicesAttestationSummaryDetails_supportedServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedServices", ID: &i_ManagedServicesSupportedServiceList, Members: &m_ManagedServicesSupportedServiceList, Type: smithy.ShapeTypeList, Ext: &eManagedServicesAttestationSummaryDetails_supportedServices})
-var sManagedServicesAttestationTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedServicesAttestationTypeFilters, Members: &mManagedServicesAttestationTypeFilters, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesAttestationTypeFilters})
-var sManagedServicesAttestationTypeFilters_relationshipIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relationshipIdentifiers", ID: &i_RelationshipIdentifierFilterList, Members: &m_RelationshipIdentifierFilterList, Type: smithy.ShapeTypeList, Ext: &eManagedServicesAttestationTypeFilters_relationshipIdentifiers})
-var sManagedServicesAttestationTypeFilters_legalEntityNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalEntityNames", ID: &i_ChannelContractLegalEntityNameFilterList, Members: &m_ChannelContractLegalEntityNameFilterList, Type: smithy.ShapeTypeList, Ext: &eManagedServicesAttestationTypeFilters_legalEntityNames})
-var sManagedServicesAttestationTypeSort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedServicesAttestationTypeSort, Members: &mManagedServicesAttestationTypeSort, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesAttestationTypeSort})
-var sManagedServicesAttestationTypeSort_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eManagedServicesAttestationTypeSort_sortOrder})
-var sManagedServicesAttestationTypeSort_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iManagedServicesAttestationTypeSortName, Members: &mManagedServicesAttestationTypeSortName, Type: smithy.ShapeTypeEnum, Ext: &eManagedServicesAttestationTypeSort_sortBy})
-var sManagedServicesAttestationTypeSortName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedServicesAttestationTypeSortName, Members: &mManagedServicesAttestationTypeSortName, Type: smithy.ShapeTypeEnum, Ext: &eManagedServicesAttestationTypeSortName})
-var sManagedServicesAttestationTypeSortName_UPDATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesAttestationTypeSortName_UPDATED_AT})
-var sManagedServicesSupportedService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedServicesSupportedService, Members: &mManagedServicesSupportedService, Type: smithy.ShapeTypeEnum, Ext: &eManagedServicesSupportedService})
-var sManagedServicesSupportedService_MONITORING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONITORING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesSupportedService_MONITORING})
-var sManagedServicesSupportedService_PATCHING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PATCHING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesSupportedService_PATCHING})
-var sManagedServicesSupportedService_SECURITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesSupportedService_SECURITY})
-var sManagedServicesSupportedService_BACKUP_AND_DISASTER_RECOVERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BACKUP_AND_DISASTER_RECOVERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesSupportedService_BACKUP_AND_DISASTER_RECOVERY})
-var sManagedServicesSupportedService_FINANCIAL_OPERATIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FINANCIAL_OPERATIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesSupportedService_FINANCIAL_OPERATIONS})
-var sManagedServicesSupportedService_INFRASTRUCTURE_AS_CODE_AND_AUTOMATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFRASTRUCTURE_AS_CODE_AND_AUTOMATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesSupportedService_INFRASTRUCTURE_AS_CODE_AND_AUTOMATION})
-var sManagedServicesSupportedService_WELL_ARCHITECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WELL_ARCHITECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesSupportedService_WELL_ARCHITECTED})
-var sManagedServicesSupportedService_ARTIFICIAL_INTELLIGENCE_AND_MACHINE_LEARNING_OPERATIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARTIFICIAL_INTELLIGENCE_AND_MACHINE_LEARNING_OPERATIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eManagedServicesSupportedService_ARTIFICIAL_INTELLIGENCE_AND_MACHINE_LEARNING_OPERATIONS})
-var s_ManagedServicesSupportedServiceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedServicesSupportedServiceList, Members: &m_ManagedServicesSupportedServiceList, Type: smithy.ShapeTypeList, Ext: &e_ManagedServicesSupportedServiceList})
-var s_ManagedServicesSupportedServiceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iManagedServicesSupportedService, Members: &mManagedServicesSupportedService, Type: smithy.ShapeTypeEnum, Ext: &e_ManagedServicesSupportedServiceList_member})
-var s_MemberAccountIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemberAccountIdList, Members: &m_MemberAccountIdList, Type: smithy.ShapeTypeList, Ext: &e_MemberAccountIdList})
-var s_MemberAccountIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_MemberAccountIdList_member})
-var s_MinimumNoticeDays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MinimumNoticeDays, Type: smithy.ShapeTypeString, Ext: &e_MinimumNoticeDays})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_Note = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Note, Type: smithy.ShapeTypeString, Ext: &e_Note})
-var sParticipantType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParticipantType, Members: &mParticipantType, Type: smithy.ShapeTypeEnum, Ext: &eParticipantType})
-var sParticipantType_SENDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParticipantType_SENDER})
-var sParticipantType_RECEIVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECEIVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParticipantType_RECEIVER})
-var sPartnerLedSupport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPartnerLedSupport, Members: &mPartnerLedSupport, Type: smithy.ShapeTypeStructure, Ext: &ePartnerLedSupport})
-var sPartnerLedSupport_coverage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "coverage", ID: &iCoverage, Members: &mCoverage, Type: smithy.ShapeTypeEnum, Ext: &ePartnerLedSupport_coverage})
-var sPartnerLedSupport_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &iProvider, Members: &mProvider, Type: smithy.ShapeTypeEnum, Ext: &ePartnerLedSupport_provider})
-var sPartnerLedSupport_tamLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tamLocation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePartnerLedSupport_tamLocation})
-var s_PartnerProfileDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartnerProfileDisplayName, Type: smithy.ShapeTypeString, Ext: &e_PartnerProfileDisplayName})
-var s_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PostalCode, Type: smithy.ShapeTypeString, Ext: &e_PostalCode})
-var sProgram = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProgram, Members: &mProgram, Type: smithy.ShapeTypeEnum, Ext: &eProgram})
-var sProgram_SOLUTION_PROVIDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOLUTION_PROVIDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProgram_SOLUTION_PROVIDER})
-var sProgram_DISTRIBUTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProgram_DISTRIBUTION})
-var sProgram_DISTRIBUTION_SELLER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTION_SELLER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProgram_DISTRIBUTION_SELLER})
-var sProgram_MANAGED_SERVICES_PROVIDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED_SERVICES_PROVIDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProgram_MANAGED_SERVICES_PROVIDER})
-var s_ProgramList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProgramList, Members: &m_ProgramList, Type: smithy.ShapeTypeList, Ext: &e_ProgramList})
-var s_ProgramList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProgram, Members: &mProgram, Type: smithy.ShapeTypeEnum, Ext: &e_ProgramList_member})
-var s_ProgramManagementAccountDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProgramManagementAccountDisplayName, Type: smithy.ShapeTypeString, Ext: &e_ProgramManagementAccountDisplayName})
-var s_ProgramManagementAccountDisplayNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProgramManagementAccountDisplayNameList, Members: &m_ProgramManagementAccountDisplayNameList, Type: smithy.ShapeTypeList, Ext: &e_ProgramManagementAccountDisplayNameList})
-var s_ProgramManagementAccountDisplayNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ProgramManagementAccountDisplayName, Type: smithy.ShapeTypeString, Ext: &e_ProgramManagementAccountDisplayNameList_member})
-var sProgramManagementAccountHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProgramManagementAccountHandshakeDetail, Members: &mProgramManagementAccountHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eProgramManagementAccountHandshakeDetail})
-var sProgramManagementAccountHandshakeDetail_program = smithy.NewStaticSchema(smithy.StaticSchema{Member: "program", ID: &iProgram, Members: &mProgram, Type: smithy.ShapeTypeEnum, Ext: &eProgramManagementAccountHandshakeDetail_program})
-var s_ProgramManagementAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProgramManagementAccountId, Type: smithy.ShapeTypeString, Ext: &e_ProgramManagementAccountId})
-var s_ProgramManagementAccountIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ProgramManagementAccountIdentifier})
-var s_ProgramManagementAccountIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProgramManagementAccountIdentifierList, Members: &m_ProgramManagementAccountIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_ProgramManagementAccountIdentifierList})
-var s_ProgramManagementAccountIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ProgramManagementAccountIdentifierList_member})
-var sProgramManagementAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProgramManagementAccountStatus, Members: &mProgramManagementAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eProgramManagementAccountStatus})
-var sProgramManagementAccountStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProgramManagementAccountStatus_PENDING})
-var sProgramManagementAccountStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProgramManagementAccountStatus_ACTIVE})
-var sProgramManagementAccountStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProgramManagementAccountStatus_INACTIVE})
-var s_ProgramManagementAccountStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProgramManagementAccountStatusList, Members: &m_ProgramManagementAccountStatusList, Type: smithy.ShapeTypeList, Ext: &e_ProgramManagementAccountStatusList})
-var s_ProgramManagementAccountStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProgramManagementAccountStatus, Members: &mProgramManagementAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &e_ProgramManagementAccountStatusList_member})
-var s_ProgramManagementAccountSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProgramManagementAccountSummaries, Members: &m_ProgramManagementAccountSummaries, Type: smithy.ShapeTypeList, Ext: &e_ProgramManagementAccountSummaries})
-var s_ProgramManagementAccountSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProgramManagementAccountSummary, Members: &mProgramManagementAccountSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProgramManagementAccountSummaries_member})
-var sProgramManagementAccountSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProgramManagementAccountSummary, Members: &mProgramManagementAccountSummary, Type: smithy.ShapeTypeStructure, Ext: &eProgramManagementAccountSummary})
-var sProgramManagementAccountSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ProgramManagementAccountId, Type: smithy.ShapeTypeString, Ext: &eProgramManagementAccountSummary_id})
-var sProgramManagementAccountSummary_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &i_Revision, Type: smithy.ShapeTypeString, Ext: &eProgramManagementAccountSummary_revision})
-var sProgramManagementAccountSummary_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eProgramManagementAccountSummary_catalog})
-var sProgramManagementAccountSummary_program = smithy.NewStaticSchema(smithy.StaticSchema{Member: "program", ID: &iProgram, Members: &mProgram, Type: smithy.ShapeTypeEnum, Ext: &eProgramManagementAccountSummary_program})
-var sProgramManagementAccountSummary_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ProgramManagementAccountDisplayName, Type: smithy.ShapeTypeString, Ext: &eProgramManagementAccountSummary_displayName})
-var sProgramManagementAccountSummary_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eProgramManagementAccountSummary_accountId})
-var sProgramManagementAccountSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eProgramManagementAccountSummary_arn})
-var sProgramManagementAccountSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eProgramManagementAccountSummary_createdAt})
-var sProgramManagementAccountSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eProgramManagementAccountSummary_updatedAt})
-var sProgramManagementAccountSummary_startDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eProgramManagementAccountSummary_startDate})
-var sProgramManagementAccountSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProgramManagementAccountStatus, Members: &mProgramManagementAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eProgramManagementAccountSummary_status})
-var sProgramManagementAccountSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iProgramManagementAccountType, Members: &mProgramManagementAccountType, Type: smithy.ShapeTypeEnum, Ext: &eProgramManagementAccountSummary_type})
-var sProgramManagementAccountType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProgramManagementAccountType, Members: &mProgramManagementAccountType, Type: smithy.ShapeTypeEnum, Ext: &eProgramManagementAccountType})
-var sProgramManagementAccountType_RESALE_BILLING_TRANSFER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESALE_BILLING_TRANSFER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProgramManagementAccountType_RESALE_BILLING_TRANSFER})
-var sProgramManagementAccountType_MANAGED_SERVICES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED_SERVICES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProgramManagementAccountType_MANAGED_SERVICES})
-var sProgramManagementAccountTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProgramManagementAccountTypeFilters, Members: &mProgramManagementAccountTypeFilters, Type: smithy.ShapeTypeStructure, Ext: &eProgramManagementAccountTypeFilters})
-var sProgramManagementAccountTypeFilters_programs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programs", ID: &i_ProgramList, Members: &m_ProgramList, Type: smithy.ShapeTypeList, Ext: &eProgramManagementAccountTypeFilters_programs})
-var sProgramManagementAccountTypeSort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProgramManagementAccountTypeSort, Members: &mProgramManagementAccountTypeSort, Type: smithy.ShapeTypeStructure, Ext: &eProgramManagementAccountTypeSort})
-var sProgramManagementAccountTypeSort_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eProgramManagementAccountTypeSort_sortOrder})
-var sProgramManagementAccountTypeSort_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iProgramManagementAccountTypeSortName, Members: &mProgramManagementAccountTypeSortName, Type: smithy.ShapeTypeEnum, Ext: &eProgramManagementAccountTypeSort_sortBy})
-var sProgramManagementAccountTypeSortName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProgramManagementAccountTypeSortName, Members: &mProgramManagementAccountTypeSortName, Type: smithy.ShapeTypeEnum, Ext: &eProgramManagementAccountTypeSortName})
-var sProgramManagementAccountTypeSortName_UPDATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProgramManagementAccountTypeSortName_UPDATED_AT})
-var sProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvider, Members: &mProvider, Type: smithy.ShapeTypeEnum, Ext: &eProvider})
-var sProvider_DISTRIBUTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvider_DISTRIBUTOR})
-var sProvider_DISTRIBUTION_SELLER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTION_SELLER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvider_DISTRIBUTION_SELLER})
-var sRejectChannelHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectChannelHandshakeDetail, Members: &mRejectChannelHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eRejectChannelHandshakeDetail})
-var sRejectChannelHandshakeDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ChannelHandshakeId, Type: smithy.ShapeTypeString, Ext: &eRejectChannelHandshakeDetail_id})
-var sRejectChannelHandshakeDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRejectChannelHandshakeDetail_arn})
-var sRejectChannelHandshakeDetail_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iHandshakeStatus, Members: &mHandshakeStatus, Type: smithy.ShapeTypeEnum, Ext: &eRejectChannelHandshakeDetail_status})
-var sRelationshipDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelationshipDetail, Members: &mRelationshipDetail, Type: smithy.ShapeTypeStructure, Ext: &eRelationshipDetail})
-var sRelationshipDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRelationshipDetail_arn})
-var sRelationshipDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_RelationshipId, Type: smithy.ShapeTypeString, Ext: &eRelationshipDetail_id})
-var sRelationshipDetail_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &i_Revision, Type: smithy.ShapeTypeString, Ext: &eRelationshipDetail_revision})
-var sRelationshipDetail_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eRelationshipDetail_catalog})
-var sRelationshipDetail_associationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associationType", ID: &iAssociationType, Members: &mAssociationType, Type: smithy.ShapeTypeEnum, Ext: &eRelationshipDetail_associationType})
-var sRelationshipDetail_programManagementAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountId", ID: &i_ProgramManagementAccountId, Type: smithy.ShapeTypeString, Ext: &eRelationshipDetail_programManagementAccountId})
-var sRelationshipDetail_associatedAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRelationshipDetail_associatedAccountId})
-var sRelationshipDetail_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_RelationshipDisplayName, Type: smithy.ShapeTypeString, Ext: &eRelationshipDetail_displayName})
-var sRelationshipDetail_resaleAccountModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resaleAccountModel", ID: &iResaleAccountModel, Members: &mResaleAccountModel, Type: smithy.ShapeTypeEnum, Ext: &eRelationshipDetail_resaleAccountModel})
-var sRelationshipDetail_sector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sector", ID: &iSector, Members: &mSector, Type: smithy.ShapeTypeEnum, Ext: &eRelationshipDetail_sector})
-var sRelationshipDetail_accountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountScope", ID: &iAccountScope, Members: &mAccountScope, Type: smithy.ShapeTypeEnum, Ext: &eRelationshipDetail_accountScope})
-var sRelationshipDetail_channelContractId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelContractId", ID: &i_ChannelContractId, Type: smithy.ShapeTypeString, Ext: &eRelationshipDetail_channelContractId})
-var sRelationshipDetail_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eRelationshipDetail_createdAt})
-var sRelationshipDetail_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eRelationshipDetail_updatedAt})
-var sRelationshipDetail_startDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eRelationshipDetail_startDate})
-var sRelationshipDetail_endDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eRelationshipDetail_endDate})
-var s_RelationshipDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelationshipDisplayName, Type: smithy.ShapeTypeString, Ext: &e_RelationshipDisplayName})
-var s_RelationshipDisplayNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelationshipDisplayNameList, Members: &m_RelationshipDisplayNameList, Type: smithy.ShapeTypeList, Ext: &e_RelationshipDisplayNameList})
-var s_RelationshipDisplayNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RelationshipDisplayName, Type: smithy.ShapeTypeString, Ext: &e_RelationshipDisplayNameList_member})
-var s_RelationshipId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelationshipId, Type: smithy.ShapeTypeString, Ext: &e_RelationshipId})
-var s_RelationshipIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelationshipIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RelationshipIdentifier})
-var s_RelationshipIdentifierFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelationshipIdentifierFilterList, Members: &m_RelationshipIdentifierFilterList, Type: smithy.ShapeTypeList, Ext: &e_RelationshipIdentifierFilterList})
-var s_RelationshipIdentifierFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RelationshipIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RelationshipIdentifierFilterList_member})
-var s_RelationshipSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelationshipSummaries, Members: &m_RelationshipSummaries, Type: smithy.ShapeTypeList, Ext: &e_RelationshipSummaries})
-var s_RelationshipSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRelationshipSummary, Members: &mRelationshipSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RelationshipSummaries_member})
-var sRelationshipSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelationshipSummary, Members: &mRelationshipSummary, Type: smithy.ShapeTypeStructure, Ext: &eRelationshipSummary})
-var sRelationshipSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRelationshipSummary_arn})
-var sRelationshipSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_RelationshipId, Type: smithy.ShapeTypeString, Ext: &eRelationshipSummary_id})
-var sRelationshipSummary_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &i_Revision, Type: smithy.ShapeTypeString, Ext: &eRelationshipSummary_revision})
-var sRelationshipSummary_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eRelationshipSummary_catalog})
-var sRelationshipSummary_associationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associationType", ID: &iAssociationType, Members: &mAssociationType, Type: smithy.ShapeTypeEnum, Ext: &eRelationshipSummary_associationType})
-var sRelationshipSummary_programManagementAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountId", ID: &i_ProgramManagementAccountId, Type: smithy.ShapeTypeString, Ext: &eRelationshipSummary_programManagementAccountId})
-var sRelationshipSummary_associatedAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRelationshipSummary_associatedAccountId})
-var sRelationshipSummary_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_RelationshipDisplayName, Type: smithy.ShapeTypeString, Ext: &eRelationshipSummary_displayName})
-var sRelationshipSummary_sector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sector", ID: &iSector, Members: &mSector, Type: smithy.ShapeTypeEnum, Ext: &eRelationshipSummary_sector})
-var sRelationshipSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eRelationshipSummary_createdAt})
-var sRelationshipSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eRelationshipSummary_updatedAt})
-var sRelationshipSummary_startDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eRelationshipSummary_startDate})
-var sResaleAccountModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResaleAccountModel, Members: &mResaleAccountModel, Type: smithy.ShapeTypeEnum, Ext: &eResaleAccountModel})
-var sResaleAccountModel_DISTRIBUTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISTRIBUTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResaleAccountModel_DISTRIBUTOR})
-var sResaleAccountModel_END_CUSTOMER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "END_CUSTOMER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResaleAccountModel_END_CUSTOMER})
-var sResaleAccountModel_SOLUTION_PROVIDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOLUTION_PROVIDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResaleAccountModel_SOLUTION_PROVIDER})
-var sResoldEnterprise = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResoldEnterprise, Members: &mResoldEnterprise, Type: smithy.ShapeTypeStructure, Ext: &eResoldEnterprise})
-var sResoldEnterprise_coverage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "coverage", ID: &iCoverage, Members: &mCoverage, Type: smithy.ShapeTypeEnum, Ext: &eResoldEnterprise_coverage})
-var sResoldEnterprise_tamLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tamLocation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResoldEnterprise_tamLocation})
-var sResoldEnterprise_chargeAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chargeAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eResoldEnterprise_chargeAccountId})
-var sResoldUnifiedOperations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResoldUnifiedOperations, Members: &mResoldUnifiedOperations, Type: smithy.ShapeTypeStructure, Ext: &eResoldUnifiedOperations})
-var sResoldUnifiedOperations_coverage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "coverage", ID: &iCoverage, Members: &mCoverage, Type: smithy.ShapeTypeEnum, Ext: &eResoldUnifiedOperations_coverage})
-var sResoldUnifiedOperations_tamLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tamLocation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResoldUnifiedOperations_tamLocation})
-var sResoldUnifiedOperations_chargeAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chargeAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eResoldUnifiedOperations_chargeAccountId})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_Revision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Revision, Type: smithy.ShapeTypeString, Ext: &e_Revision})
-var sRevokeServicePeriodHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeServicePeriodHandshakeDetail, Members: &mRevokeServicePeriodHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eRevokeServicePeriodHandshakeDetail})
-var sRevokeServicePeriodHandshakeDetail_note = smithy.NewStaticSchema(smithy.StaticSchema{Member: "note", ID: &i_Note, Type: smithy.ShapeTypeString, Ext: &eRevokeServicePeriodHandshakeDetail_note})
-var sRevokeServicePeriodHandshakeDetail_servicePeriodType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "servicePeriodType", ID: &iServicePeriodType, Members: &mServicePeriodType, Type: smithy.ShapeTypeEnum, Ext: &eRevokeServicePeriodHandshakeDetail_servicePeriodType})
-var sRevokeServicePeriodHandshakeDetail_minimumNoticeDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minimumNoticeDays", ID: &i_MinimumNoticeDays, Type: smithy.ShapeTypeString, Ext: &eRevokeServicePeriodHandshakeDetail_minimumNoticeDays})
-var sRevokeServicePeriodHandshakeDetail_startDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eRevokeServicePeriodHandshakeDetail_startDate})
-var sRevokeServicePeriodHandshakeDetail_endDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eRevokeServicePeriodHandshakeDetail_endDate})
-var sRevokeServicePeriodPayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeServicePeriodPayload, Members: &mRevokeServicePeriodPayload, Type: smithy.ShapeTypeStructure, Ext: &eRevokeServicePeriodPayload})
-var sRevokeServicePeriodPayload_programManagementAccountIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountIdentifier", ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &eRevokeServicePeriodPayload_programManagementAccountIdentifier})
-var sRevokeServicePeriodPayload_note = smithy.NewStaticSchema(smithy.StaticSchema{Member: "note", ID: &i_Note, Type: smithy.ShapeTypeString, Ext: &eRevokeServicePeriodPayload_note})
-var sRevokeServicePeriodTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeServicePeriodTypeFilters, Members: &mRevokeServicePeriodTypeFilters, Type: smithy.ShapeTypeStructure, Ext: &eRevokeServicePeriodTypeFilters})
-var sRevokeServicePeriodTypeFilters_servicePeriodTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "servicePeriodTypes", ID: &i_ServicePeriodTypeList, Members: &m_ServicePeriodTypeList, Type: smithy.ShapeTypeList, Ext: &eRevokeServicePeriodTypeFilters_servicePeriodTypes})
-var sRevokeServicePeriodTypeSort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeServicePeriodTypeSort, Members: &mRevokeServicePeriodTypeSort, Type: smithy.ShapeTypeStructure, Ext: &eRevokeServicePeriodTypeSort})
-var sRevokeServicePeriodTypeSort_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eRevokeServicePeriodTypeSort_sortOrder})
-var sRevokeServicePeriodTypeSort_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iRevokeServicePeriodTypeSortName, Members: &mRevokeServicePeriodTypeSortName, Type: smithy.ShapeTypeEnum, Ext: &eRevokeServicePeriodTypeSort_sortBy})
-var sRevokeServicePeriodTypeSortName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeServicePeriodTypeSortName, Members: &mRevokeServicePeriodTypeSortName, Type: smithy.ShapeTypeEnum, Ext: &eRevokeServicePeriodTypeSortName})
-var sRevokeServicePeriodTypeSortName_UPDATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevokeServicePeriodTypeSortName_UPDATED_AT})
-var sSector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSector, Members: &mSector, Type: smithy.ShapeTypeEnum, Ext: &eSector})
-var sSector_COMMERCIAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMMERCIAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSector_COMMERCIAL})
-var sSector_GOVERNMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GOVERNMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSector_GOVERNMENT})
-var sSector_GOVERNMENT_EXCEPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GOVERNMENT_EXCEPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSector_GOVERNMENT_EXCEPTION})
-var sServicePeriodType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServicePeriodType, Members: &mServicePeriodType, Type: smithy.ShapeTypeEnum, Ext: &eServicePeriodType})
-var sServicePeriodType_MINIMUM_NOTICE_PERIOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MINIMUM_NOTICE_PERIOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServicePeriodType_MINIMUM_NOTICE_PERIOD})
-var sServicePeriodType_FIXED_COMMITMENT_PERIOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIXED_COMMITMENT_PERIOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServicePeriodType_FIXED_COMMITMENT_PERIOD})
-var s_ServicePeriodTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServicePeriodTypeList, Members: &m_ServicePeriodTypeList, Type: smithy.ShapeTypeList, Ext: &e_ServicePeriodTypeList})
-var s_ServicePeriodTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServicePeriodType, Members: &mServicePeriodType, Type: smithy.ShapeTypeEnum, Ext: &e_ServicePeriodTypeList_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASCENDING})
-var sSortOrder_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESCENDING})
-var sStartServicePeriodHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartServicePeriodHandshakeDetail, Members: &mStartServicePeriodHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eStartServicePeriodHandshakeDetail})
-var sStartServicePeriodHandshakeDetail_note = smithy.NewStaticSchema(smithy.StaticSchema{Member: "note", ID: &i_Note, Type: smithy.ShapeTypeString, Ext: &eStartServicePeriodHandshakeDetail_note})
-var sStartServicePeriodHandshakeDetail_servicePeriodType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "servicePeriodType", ID: &iServicePeriodType, Members: &mServicePeriodType, Type: smithy.ShapeTypeEnum, Ext: &eStartServicePeriodHandshakeDetail_servicePeriodType})
-var sStartServicePeriodHandshakeDetail_minimumNoticeDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minimumNoticeDays", ID: &i_MinimumNoticeDays, Type: smithy.ShapeTypeString, Ext: &eStartServicePeriodHandshakeDetail_minimumNoticeDays})
-var sStartServicePeriodHandshakeDetail_startDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eStartServicePeriodHandshakeDetail_startDate})
-var sStartServicePeriodHandshakeDetail_endDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eStartServicePeriodHandshakeDetail_endDate})
-var sStartServicePeriodPayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartServicePeriodPayload, Members: &mStartServicePeriodPayload, Type: smithy.ShapeTypeStructure, Ext: &eStartServicePeriodPayload})
-var sStartServicePeriodPayload_programManagementAccountIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountIdentifier", ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &eStartServicePeriodPayload_programManagementAccountIdentifier})
-var sStartServicePeriodPayload_note = smithy.NewStaticSchema(smithy.StaticSchema{Member: "note", ID: &i_Note, Type: smithy.ShapeTypeString, Ext: &eStartServicePeriodPayload_note})
-var sStartServicePeriodPayload_servicePeriodType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "servicePeriodType", ID: &iServicePeriodType, Members: &mServicePeriodType, Type: smithy.ShapeTypeEnum, Ext: &eStartServicePeriodPayload_servicePeriodType})
-var sStartServicePeriodPayload_minimumNoticeDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minimumNoticeDays", ID: &i_MinimumNoticeDays, Type: smithy.ShapeTypeString, Ext: &eStartServicePeriodPayload_minimumNoticeDays})
-var sStartServicePeriodPayload_endDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eStartServicePeriodPayload_endDate})
-var sStartServicePeriodTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartServicePeriodTypeFilters, Members: &mStartServicePeriodTypeFilters, Type: smithy.ShapeTypeStructure, Ext: &eStartServicePeriodTypeFilters})
-var sStartServicePeriodTypeFilters_servicePeriodTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "servicePeriodTypes", ID: &i_ServicePeriodTypeList, Members: &m_ServicePeriodTypeList, Type: smithy.ShapeTypeList, Ext: &eStartServicePeriodTypeFilters_servicePeriodTypes})
-var sStartServicePeriodTypeSort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartServicePeriodTypeSort, Members: &mStartServicePeriodTypeSort, Type: smithy.ShapeTypeStructure, Ext: &eStartServicePeriodTypeSort})
-var sStartServicePeriodTypeSort_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eStartServicePeriodTypeSort_sortOrder})
-var sStartServicePeriodTypeSort_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iStartServicePeriodTypeSortName, Members: &mStartServicePeriodTypeSortName, Type: smithy.ShapeTypeEnum, Ext: &eStartServicePeriodTypeSort_sortBy})
-var sStartServicePeriodTypeSortName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartServicePeriodTypeSortName, Members: &mStartServicePeriodTypeSortName, Type: smithy.ShapeTypeEnum, Ext: &eStartServicePeriodTypeSortName})
-var sStartServicePeriodTypeSortName_UPDATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStartServicePeriodTypeSortName_UPDATED_AT})
-var s_StateOrRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StateOrRegion, Type: smithy.ShapeTypeString, Ext: &e_StateOrRegion})
-var sSupportPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSupportPlan, Members: &mSupportPlan, Type: smithy.ShapeTypeUnion, Ext: &eSupportPlan})
-var sSupportPlan_resoldEnterprise = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resoldEnterprise", ID: &iResoldEnterprise, Members: &mResoldEnterprise, Type: smithy.ShapeTypeStructure, Ext: &eSupportPlan_resoldEnterprise})
-var sSupportPlan_partnerLedSupport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partnerLedSupport", ID: &iPartnerLedSupport, Members: &mPartnerLedSupport, Type: smithy.ShapeTypeStructure, Ext: &eSupportPlan_partnerLedSupport})
-var sSupportPlan_resoldUnifiedOperations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resoldUnifiedOperations", ID: &iResoldUnifiedOperations, Members: &mResoldUnifiedOperations, Type: smithy.ShapeTypeStructure, Ext: &eSupportPlan_resoldUnifiedOperations})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TaggableArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaggableArn, Type: smithy.ShapeTypeString, Ext: &e_TaggableArn})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sUpdateProgramManagementAccountDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProgramManagementAccountDetail, Members: &mUpdateProgramManagementAccountDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProgramManagementAccountDetail})
-var sUpdateProgramManagementAccountDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ProgramManagementAccountId, Type: smithy.ShapeTypeString, Ext: &eUpdateProgramManagementAccountDetail_id})
-var sUpdateProgramManagementAccountDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateProgramManagementAccountDetail_arn})
-var sUpdateProgramManagementAccountDetail_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &i_Revision, Type: smithy.ShapeTypeString, Ext: &eUpdateProgramManagementAccountDetail_revision})
-var sUpdateProgramManagementAccountDetail_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ProgramManagementAccountDisplayName, Type: smithy.ShapeTypeString, Ext: &eUpdateProgramManagementAccountDetail_displayName})
-var sUpdateRelationshipDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRelationshipDetail, Members: &mUpdateRelationshipDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRelationshipDetail})
-var sUpdateRelationshipDetail_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateRelationshipDetail_arn})
-var sUpdateRelationshipDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_RelationshipId, Type: smithy.ShapeTypeString, Ext: &eUpdateRelationshipDetail_id})
-var sUpdateRelationshipDetail_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &i_Revision, Type: smithy.ShapeTypeString, Ext: &eUpdateRelationshipDetail_revision})
-var sUpdateRelationshipDetail_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_RelationshipDisplayName, Type: smithy.ShapeTypeString, Ext: &eUpdateRelationshipDetail_displayName})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_code})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_REQUEST_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_REQUEST_VALIDATION_FAILED})
-var sValidationExceptionReason_BUSINESS_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSINESS_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_BUSINESS_VALIDATION_FAILED})
-var sAcceptChannelHandshakeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptChannelHandshakeRequest, Members: &mAcceptChannelHandshakeRequest, Type: smithy.ShapeTypeStructure, Ext: &eAcceptChannelHandshakeRequest})
-var sAcceptChannelHandshakeRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eAcceptChannelHandshakeRequest_catalog})
-var sAcceptChannelHandshakeRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ChannelHandshakeIdentifier, Type: smithy.ShapeTypeString, Ext: &eAcceptChannelHandshakeRequest_identifier})
-var sAcceptChannelHandshakeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptChannelHandshakeResponse, Members: &mAcceptChannelHandshakeResponse, Type: smithy.ShapeTypeStructure, Ext: &eAcceptChannelHandshakeResponse})
-var sAcceptChannelHandshakeResponse_channelHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelHandshakeDetail", ID: &iAcceptChannelHandshakeDetail, Members: &mAcceptChannelHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eAcceptChannelHandshakeResponse_channelHandshakeDetail})
-var sCancelChannelContractRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelChannelContractRequest, Members: &mCancelChannelContractRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelChannelContractRequest})
-var sCancelChannelContractRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eCancelChannelContractRequest_catalog})
-var sCancelChannelContractRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ChannelContractIdentifier, Type: smithy.ShapeTypeString, Ext: &eCancelChannelContractRequest_identifier})
-var sCancelChannelContractRequest_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_CancellationReason, Type: smithy.ShapeTypeString, Ext: &eCancelChannelContractRequest_reason})
-var sCancelChannelContractRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCancelChannelContractRequest_clientToken})
-var sCancelChannelContractResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelChannelContractResponse, Members: &mCancelChannelContractResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelChannelContractResponse})
-var sCancelChannelContractResponse_channelContractDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelContractDetail", ID: &iCancelChannelContractDetail, Members: &mCancelChannelContractDetail, Type: smithy.ShapeTypeStructure, Ext: &eCancelChannelContractResponse_channelContractDetail})
-var sCancelChannelHandshakeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelChannelHandshakeRequest, Members: &mCancelChannelHandshakeRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelChannelHandshakeRequest})
-var sCancelChannelHandshakeRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eCancelChannelHandshakeRequest_catalog})
-var sCancelChannelHandshakeRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ChannelHandshakeIdentifier, Type: smithy.ShapeTypeString, Ext: &eCancelChannelHandshakeRequest_identifier})
-var sCancelChannelHandshakeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelChannelHandshakeResponse, Members: &mCancelChannelHandshakeResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelChannelHandshakeResponse})
-var sCancelChannelHandshakeResponse_channelHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelHandshakeDetail", ID: &iCancelChannelHandshakeDetail, Members: &mCancelChannelHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eCancelChannelHandshakeResponse_channelHandshakeDetail})
-var sCreateChannelContractRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelContractRequest, Members: &mCreateChannelContractRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelContractRequest})
-var sCreateChannelContractRequest_contractType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contractType", ID: &iChannelContractType, Members: &mChannelContractType, Type: smithy.ShapeTypeEnum, Ext: &eCreateChannelContractRequest_contractType})
-var sCreateChannelContractRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eCreateChannelContractRequest_catalog})
-var sCreateChannelContractRequest_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &iChannelContractPayload, Members: &mChannelContractPayload, Type: smithy.ShapeTypeUnion, Ext: &eCreateChannelContractRequest_payload})
-var sCreateChannelContractRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateChannelContractRequest_clientToken})
-var sCreateChannelContractRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateChannelContractRequest_tags})
-var sCreateChannelContractResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelContractResponse, Members: &mCreateChannelContractResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelContractResponse})
-var sCreateChannelContractResponse_channelContractDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelContractDetail", ID: &iCreateChannelContractDetail, Members: &mCreateChannelContractDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelContractResponse_channelContractDetail})
-var sCreateChannelHandshakeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelHandshakeRequest, Members: &mCreateChannelHandshakeRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelHandshakeRequest})
-var sCreateChannelHandshakeRequest_handshakeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "handshakeType", ID: &iHandshakeType, Members: &mHandshakeType, Type: smithy.ShapeTypeEnum, Ext: &eCreateChannelHandshakeRequest_handshakeType})
-var sCreateChannelHandshakeRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eCreateChannelHandshakeRequest_catalog})
-var sCreateChannelHandshakeRequest_associatedResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedResourceIdentifier", ID: &i_AssociatedResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateChannelHandshakeRequest_associatedResourceIdentifier})
-var sCreateChannelHandshakeRequest_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &iChannelHandshakePayload, Members: &mChannelHandshakePayload, Type: smithy.ShapeTypeUnion, Ext: &eCreateChannelHandshakeRequest_payload})
-var sCreateChannelHandshakeRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateChannelHandshakeRequest_clientToken})
-var sCreateChannelHandshakeRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateChannelHandshakeRequest_tags})
-var sCreateChannelHandshakeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelHandshakeResponse, Members: &mCreateChannelHandshakeResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelHandshakeResponse})
-var sCreateChannelHandshakeResponse_channelHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelHandshakeDetail", ID: &iCreateChannelHandshakeDetail, Members: &mCreateChannelHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelHandshakeResponse_channelHandshakeDetail})
-var sCreateProgramManagementAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProgramManagementAccountRequest, Members: &mCreateProgramManagementAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProgramManagementAccountRequest})
-var sCreateProgramManagementAccountRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eCreateProgramManagementAccountRequest_catalog})
-var sCreateProgramManagementAccountRequest_program = smithy.NewStaticSchema(smithy.StaticSchema{Member: "program", ID: &iProgram, Members: &mProgram, Type: smithy.ShapeTypeEnum, Ext: &eCreateProgramManagementAccountRequest_program})
-var sCreateProgramManagementAccountRequest_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ProgramManagementAccountDisplayName, Type: smithy.ShapeTypeString, Ext: &eCreateProgramManagementAccountRequest_displayName})
-var sCreateProgramManagementAccountRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCreateProgramManagementAccountRequest_accountId})
-var sCreateProgramManagementAccountRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateProgramManagementAccountRequest_clientToken})
-var sCreateProgramManagementAccountRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateProgramManagementAccountRequest_tags})
-var sCreateProgramManagementAccountRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iProgramManagementAccountType, Members: &mProgramManagementAccountType, Type: smithy.ShapeTypeEnum, Ext: &eCreateProgramManagementAccountRequest_type})
-var sCreateProgramManagementAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProgramManagementAccountResponse, Members: &mCreateProgramManagementAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProgramManagementAccountResponse})
-var sCreateProgramManagementAccountResponse_programManagementAccountDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountDetail", ID: &iCreateProgramManagementAccountDetail, Members: &mCreateProgramManagementAccountDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateProgramManagementAccountResponse_programManagementAccountDetail})
-var sCreateRelationshipRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRelationshipRequest, Members: &mCreateRelationshipRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRelationshipRequest})
-var sCreateRelationshipRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eCreateRelationshipRequest_catalog})
-var sCreateRelationshipRequest_associationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associationType", ID: &iAssociationType, Members: &mAssociationType, Type: smithy.ShapeTypeEnum, Ext: &eCreateRelationshipRequest_associationType})
-var sCreateRelationshipRequest_programManagementAccountIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountIdentifier", ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateRelationshipRequest_programManagementAccountIdentifier})
-var sCreateRelationshipRequest_associatedAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCreateRelationshipRequest_associatedAccountId})
-var sCreateRelationshipRequest_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_RelationshipDisplayName, Type: smithy.ShapeTypeString, Ext: &eCreateRelationshipRequest_displayName})
-var sCreateRelationshipRequest_resaleAccountModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resaleAccountModel", ID: &iResaleAccountModel, Members: &mResaleAccountModel, Type: smithy.ShapeTypeEnum, Ext: &eCreateRelationshipRequest_resaleAccountModel})
-var sCreateRelationshipRequest_sector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sector", ID: &iSector, Members: &mSector, Type: smithy.ShapeTypeEnum, Ext: &eCreateRelationshipRequest_sector})
-var sCreateRelationshipRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateRelationshipRequest_clientToken})
-var sCreateRelationshipRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRelationshipRequest_tags})
-var sCreateRelationshipRequest_requestedSupportPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestedSupportPlan", ID: &iSupportPlan, Members: &mSupportPlan, Type: smithy.ShapeTypeUnion, Ext: &eCreateRelationshipRequest_requestedSupportPlan})
-var sCreateRelationshipRequest_accountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountScope", ID: &iAccountScope, Members: &mAccountScope, Type: smithy.ShapeTypeEnum, Ext: &eCreateRelationshipRequest_accountScope})
-var sCreateRelationshipRequest_startDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startDate", ID: &i_DateTime, Traits: &t23, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRelationshipRequest_startDate})
-var sCreateRelationshipResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRelationshipResponse, Members: &mCreateRelationshipResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRelationshipResponse})
-var sCreateRelationshipResponse_relationshipDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relationshipDetail", ID: &iCreateRelationshipDetail, Members: &mCreateRelationshipDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateRelationshipResponse_relationshipDetail})
-var sDeleteProgramManagementAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProgramManagementAccountRequest, Members: &mDeleteProgramManagementAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProgramManagementAccountRequest})
-var sDeleteProgramManagementAccountRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eDeleteProgramManagementAccountRequest_catalog})
-var sDeleteProgramManagementAccountRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteProgramManagementAccountRequest_identifier})
-var sDeleteProgramManagementAccountRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteProgramManagementAccountRequest_clientToken})
-var sDeleteProgramManagementAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProgramManagementAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProgramManagementAccountResponse})
-var sDeleteRelationshipRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRelationshipRequest, Members: &mDeleteRelationshipRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRelationshipRequest})
-var sDeleteRelationshipRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eDeleteRelationshipRequest_catalog})
-var sDeleteRelationshipRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_RelationshipIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteRelationshipRequest_identifier})
-var sDeleteRelationshipRequest_programManagementAccountIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountIdentifier", ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteRelationshipRequest_programManagementAccountIdentifier})
-var sDeleteRelationshipRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteRelationshipRequest_clientToken})
-var sDeleteRelationshipResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRelationshipResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRelationshipResponse})
-var sGetChannelContractRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelContractRequest, Members: &mGetChannelContractRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelContractRequest})
-var sGetChannelContractRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eGetChannelContractRequest_catalog})
-var sGetChannelContractRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ChannelContractIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetChannelContractRequest_identifier})
-var sGetChannelContractResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelContractResponse, Members: &mGetChannelContractResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelContractResponse})
-var sGetChannelContractResponse_channelContractDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelContractDetail", ID: &iChannelContractDetail, Members: &mChannelContractDetail, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelContractResponse_channelContractDetail})
-var sGetRelationshipRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRelationshipRequest, Members: &mGetRelationshipRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRelationshipRequest})
-var sGetRelationshipRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eGetRelationshipRequest_catalog})
-var sGetRelationshipRequest_programManagementAccountIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountIdentifier", ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetRelationshipRequest_programManagementAccountIdentifier})
-var sGetRelationshipRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_RelationshipIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetRelationshipRequest_identifier})
-var sGetRelationshipResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRelationshipResponse, Members: &mGetRelationshipResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRelationshipResponse})
-var sGetRelationshipResponse_relationshipDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relationshipDetail", ID: &iRelationshipDetail, Members: &mRelationshipDetail, Type: smithy.ShapeTypeStructure, Ext: &eGetRelationshipResponse_relationshipDetail})
-var sListChannelContractsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelContractsRequest, Members: &mListChannelContractsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListChannelContractsRequest})
-var sListChannelContractsRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eListChannelContractsRequest_catalog})
-var sListChannelContractsRequest_contractType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contractType", ID: &iChannelContractType, Members: &mChannelContractType, Type: smithy.ShapeTypeEnum, Ext: &eListChannelContractsRequest_contractType})
-var sListChannelContractsRequest_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_ChannelContractStatusFilterList, Members: &m_ChannelContractStatusFilterList, Type: smithy.ShapeTypeList, Ext: &eListChannelContractsRequest_statuses})
-var sListChannelContractsRequest_contractTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contractTypeFilters", ID: &iListChannelContractsTypeFilters, Members: &mListChannelContractsTypeFilters, Type: smithy.ShapeTypeUnion, Ext: &eListChannelContractsRequest_contractTypeFilters})
-var sListChannelContractsRequest_contractTypeSort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contractTypeSort", ID: &iListChannelContractsTypeSort, Members: &mListChannelContractsTypeSort, Type: smithy.ShapeTypeUnion, Ext: &eListChannelContractsRequest_contractTypeSort})
-var sListChannelContractsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListChannelContractsRequest_maxResults})
-var sListChannelContractsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListChannelContractsRequest_nextToken})
-var sListChannelContractsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelContractsResponse, Members: &mListChannelContractsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListChannelContractsResponse})
-var sListChannelContractsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ChannelContractSummaries, Members: &m_ChannelContractSummaries, Type: smithy.ShapeTypeList, Ext: &eListChannelContractsResponse_items})
-var sListChannelContractsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListChannelContractsResponse_nextToken})
-var sListChannelHandshakesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelHandshakesRequest, Members: &mListChannelHandshakesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListChannelHandshakesRequest})
-var sListChannelHandshakesRequest_handshakeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "handshakeType", ID: &iHandshakeType, Members: &mHandshakeType, Type: smithy.ShapeTypeEnum, Ext: &eListChannelHandshakesRequest_handshakeType})
-var sListChannelHandshakesRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eListChannelHandshakesRequest_catalog})
-var sListChannelHandshakesRequest_participantType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "participantType", ID: &iParticipantType, Members: &mParticipantType, Type: smithy.ShapeTypeEnum, Ext: &eListChannelHandshakesRequest_participantType})
-var sListChannelHandshakesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListChannelHandshakesRequest_maxResults})
-var sListChannelHandshakesRequest_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_HandshakeStatusList, Members: &m_HandshakeStatusList, Type: smithy.ShapeTypeList, Ext: &eListChannelHandshakesRequest_statuses})
-var sListChannelHandshakesRequest_associatedResourceIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedResourceIdentifiers", ID: &i_AssociatedResourceIdentifierList, Members: &m_AssociatedResourceIdentifierList, Type: smithy.ShapeTypeList, Ext: &eListChannelHandshakesRequest_associatedResourceIdentifiers})
-var sListChannelHandshakesRequest_handshakeTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "handshakeTypeFilters", ID: &iListChannelHandshakesTypeFilters, Members: &mListChannelHandshakesTypeFilters, Type: smithy.ShapeTypeUnion, Ext: &eListChannelHandshakesRequest_handshakeTypeFilters})
-var sListChannelHandshakesRequest_handshakeTypeSort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "handshakeTypeSort", ID: &iListChannelHandshakesTypeSort, Members: &mListChannelHandshakesTypeSort, Type: smithy.ShapeTypeUnion, Ext: &eListChannelHandshakesRequest_handshakeTypeSort})
-var sListChannelHandshakesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListChannelHandshakesRequest_nextToken})
-var sListChannelHandshakesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelHandshakesResponse, Members: &mListChannelHandshakesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListChannelHandshakesResponse})
-var sListChannelHandshakesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ChannelHandshakeSummaries, Members: &m_ChannelHandshakeSummaries, Type: smithy.ShapeTypeList, Ext: &eListChannelHandshakesResponse_items})
-var sListChannelHandshakesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListChannelHandshakesResponse_nextToken})
-var sListProgramManagementAccountsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProgramManagementAccountsRequest, Members: &mListProgramManagementAccountsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProgramManagementAccountsRequest})
-var sListProgramManagementAccountsRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eListProgramManagementAccountsRequest_catalog})
-var sListProgramManagementAccountsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListProgramManagementAccountsRequest_maxResults})
-var sListProgramManagementAccountsRequest_displayNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayNames", ID: &i_ProgramManagementAccountDisplayNameList, Members: &m_ProgramManagementAccountDisplayNameList, Type: smithy.ShapeTypeList, Ext: &eListProgramManagementAccountsRequest_displayNames})
-var sListProgramManagementAccountsRequest_programs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programs", ID: &i_ProgramList, Members: &m_ProgramList, Type: smithy.ShapeTypeList, Ext: &eListProgramManagementAccountsRequest_programs})
-var sListProgramManagementAccountsRequest_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &eListProgramManagementAccountsRequest_accountIds})
-var sListProgramManagementAccountsRequest_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_ProgramManagementAccountStatusList, Members: &m_ProgramManagementAccountStatusList, Type: smithy.ShapeTypeList, Ext: &eListProgramManagementAccountsRequest_statuses})
-var sListProgramManagementAccountsRequest_sort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sort", ID: &iListProgramManagementAccountsSortBase, Members: &mListProgramManagementAccountsSortBase, Type: smithy.ShapeTypeStructure, Ext: &eListProgramManagementAccountsRequest_sort})
-var sListProgramManagementAccountsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProgramManagementAccountsRequest_nextToken})
-var sListProgramManagementAccountsRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iProgramManagementAccountType, Members: &mProgramManagementAccountType, Type: smithy.ShapeTypeEnum, Ext: &eListProgramManagementAccountsRequest_type})
-var sListProgramManagementAccountsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProgramManagementAccountsResponse, Members: &mListProgramManagementAccountsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProgramManagementAccountsResponse})
-var sListProgramManagementAccountsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ProgramManagementAccountSummaries, Members: &m_ProgramManagementAccountSummaries, Type: smithy.ShapeTypeList, Ext: &eListProgramManagementAccountsResponse_items})
-var sListProgramManagementAccountsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProgramManagementAccountsResponse_nextToken})
-var sListRelationshipsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRelationshipsRequest, Members: &mListRelationshipsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRelationshipsRequest})
-var sListRelationshipsRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eListRelationshipsRequest_catalog})
-var sListRelationshipsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListRelationshipsRequest_maxResults})
-var sListRelationshipsRequest_associatedAccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedAccountIds", ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &eListRelationshipsRequest_associatedAccountIds})
-var sListRelationshipsRequest_associationTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associationTypes", ID: &i_AssociationTypeList, Members: &m_AssociationTypeList, Type: smithy.ShapeTypeList, Ext: &eListRelationshipsRequest_associationTypes})
-var sListRelationshipsRequest_displayNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayNames", ID: &i_RelationshipDisplayNameList, Members: &m_RelationshipDisplayNameList, Type: smithy.ShapeTypeList, Ext: &eListRelationshipsRequest_displayNames})
-var sListRelationshipsRequest_programManagementAccountIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountIdentifiers", ID: &i_ProgramManagementAccountIdentifierList, Members: &m_ProgramManagementAccountIdentifierList, Type: smithy.ShapeTypeList, Ext: &eListRelationshipsRequest_programManagementAccountIdentifiers})
-var sListRelationshipsRequest_sort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sort", ID: &iListRelationshipsSortBase, Members: &mListRelationshipsSortBase, Type: smithy.ShapeTypeStructure, Ext: &eListRelationshipsRequest_sort})
-var sListRelationshipsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRelationshipsRequest_nextToken})
-var sListRelationshipsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRelationshipsResponse, Members: &mListRelationshipsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRelationshipsResponse})
-var sListRelationshipsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_RelationshipSummaries, Members: &m_RelationshipSummaries, Type: smithy.ShapeTypeList, Ext: &eListRelationshipsResponse_items})
-var sListRelationshipsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRelationshipsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_TaggableArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sRejectChannelHandshakeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectChannelHandshakeRequest, Members: &mRejectChannelHandshakeRequest, Type: smithy.ShapeTypeStructure, Ext: &eRejectChannelHandshakeRequest})
-var sRejectChannelHandshakeRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eRejectChannelHandshakeRequest_catalog})
-var sRejectChannelHandshakeRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ChannelHandshakeIdentifier, Type: smithy.ShapeTypeString, Ext: &eRejectChannelHandshakeRequest_identifier})
-var sRejectChannelHandshakeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectChannelHandshakeResponse, Members: &mRejectChannelHandshakeResponse, Type: smithy.ShapeTypeStructure, Ext: &eRejectChannelHandshakeResponse})
-var sRejectChannelHandshakeResponse_channelHandshakeDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelHandshakeDetail", ID: &iRejectChannelHandshakeDetail, Members: &mRejectChannelHandshakeDetail, Type: smithy.ShapeTypeStructure, Ext: &eRejectChannelHandshakeResponse_channelHandshakeDetail})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_TaggableArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_TaggableArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateProgramManagementAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProgramManagementAccountRequest, Members: &mUpdateProgramManagementAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProgramManagementAccountRequest})
-var sUpdateProgramManagementAccountRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eUpdateProgramManagementAccountRequest_catalog})
-var sUpdateProgramManagementAccountRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateProgramManagementAccountRequest_identifier})
-var sUpdateProgramManagementAccountRequest_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &i_Revision, Type: smithy.ShapeTypeString, Ext: &eUpdateProgramManagementAccountRequest_revision})
-var sUpdateProgramManagementAccountRequest_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ProgramManagementAccountDisplayName, Type: smithy.ShapeTypeString, Ext: &eUpdateProgramManagementAccountRequest_displayName})
-var sUpdateProgramManagementAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProgramManagementAccountResponse, Members: &mUpdateProgramManagementAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProgramManagementAccountResponse})
-var sUpdateProgramManagementAccountResponse_programManagementAccountDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountDetail", ID: &iUpdateProgramManagementAccountDetail, Members: &mUpdateProgramManagementAccountDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProgramManagementAccountResponse_programManagementAccountDetail})
-var sUpdateRelationshipRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRelationshipRequest, Members: &mUpdateRelationshipRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRelationshipRequest})
-var sUpdateRelationshipRequest_catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "catalog", ID: &i_Catalog, Type: smithy.ShapeTypeString, Ext: &eUpdateRelationshipRequest_catalog})
-var sUpdateRelationshipRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_RelationshipIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateRelationshipRequest_identifier})
-var sUpdateRelationshipRequest_programManagementAccountIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programManagementAccountIdentifier", ID: &i_ProgramManagementAccountIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateRelationshipRequest_programManagementAccountIdentifier})
-var sUpdateRelationshipRequest_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &i_Revision, Type: smithy.ShapeTypeString, Ext: &eUpdateRelationshipRequest_revision})
-var sUpdateRelationshipRequest_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_RelationshipDisplayName, Type: smithy.ShapeTypeString, Ext: &eUpdateRelationshipRequest_displayName})
-var sUpdateRelationshipRequest_requestedSupportPlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestedSupportPlan", ID: &iSupportPlan, Members: &mSupportPlan, Type: smithy.ShapeTypeUnion, Ext: &eUpdateRelationshipRequest_requestedSupportPlan})
-var sUpdateRelationshipResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRelationshipResponse, Members: &mUpdateRelationshipResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRelationshipResponse})
-var sUpdateRelationshipResponse_relationshipDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relationshipDetail", ID: &iUpdateRelationshipDetail, Members: &mUpdateRelationshipDetail, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRelationshipResponse_relationshipDetail})
-
-var AcceptChannelHandshake = &sAcceptChannelHandshake
-
-var CancelChannelContract = &sCancelChannelContract
-
-var CancelChannelHandshake = &sCancelChannelHandshake
-
-var CreateChannelContract = &sCreateChannelContract
-
-var CreateChannelHandshake = &sCreateChannelHandshake
-
-var CreateProgramManagementAccount = &sCreateProgramManagementAccount
-
-var CreateRelationship = &sCreateRelationship
-
-var DeleteProgramManagementAccount = &sDeleteProgramManagementAccount
-
-var DeleteRelationship = &sDeleteRelationship
-
-var GetChannelContract = &sGetChannelContract
-
-var GetRelationship = &sGetRelationship
-
-var ListChannelContracts = &sListChannelContracts
-
-var ListChannelHandshakes = &sListChannelHandshakes
-
-var ListProgramManagementAccounts = &sListProgramManagementAccounts
-
-var ListRelationships = &sListRelationships
-
-var ListTagsForResource = &sListTagsForResource
-
-var RejectChannelHandshake = &sRejectChannelHandshake
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateProgramManagementAccount = &sUpdateProgramManagementAccount
-
-var UpdateRelationship = &sUpdateRelationship
-
-var _PartnerCentralChannel = &s_PartnerCentralChannel
-
-var AcceptChannelHandshakeDetail = &sAcceptChannelHandshakeDetail
-var AcceptChannelHandshakeDetail_id = &sAcceptChannelHandshakeDetail_id
-var AcceptChannelHandshakeDetail_arn = &sAcceptChannelHandshakeDetail_arn
-var AcceptChannelHandshakeDetail_status = &sAcceptChannelHandshakeDetail_status
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-var AccessDeniedException_reason = &sAccessDeniedException_reason
-
-var _AccountId = &s_AccountId
-
-var _AccountIdList = &s_AccountIdList
-var _AccountIdList_member = &s_AccountIdList_member
-
-var AccountScope = &sAccountScope
-var AccountScope_ENTIRE_ORGANIZATION = &sAccountScope_ENTIRE_ORGANIZATION
-var AccountScope_SPECIFIC_MEMBER_ACCOUNTS = &sAccountScope_SPECIFIC_MEMBER_ACCOUNTS
-
-var Address = &sAddress
-var Address_city = &sAddress_city
-var Address_stateOrRegion = &sAddress_stateOrRegion
-var Address_postalCode = &sAddress_postalCode
-var Address_countryCode = &sAddress_countryCode
-var Address_addressLine = &sAddress_addressLine
-var Address_addressLine2 = &sAddress_addressLine2
-
-var _AddressLine = &s_AddressLine
-
-var _Arn = &s_Arn
-
-var _AssociatedResourceId = &s_AssociatedResourceId
-
-var _AssociatedResourceIdentifier = &s_AssociatedResourceIdentifier
-
-var _AssociatedResourceIdentifierList = &s_AssociatedResourceIdentifierList
-var _AssociatedResourceIdentifierList_member = &s_AssociatedResourceIdentifierList_member
-
-var AssociationType = &sAssociationType
-var AssociationType_DOWNSTREAM_SELLER = &sAssociationType_DOWNSTREAM_SELLER
-var AssociationType_END_CUSTOMER = &sAssociationType_END_CUSTOMER
-var AssociationType_INTERNAL = &sAssociationType_INTERNAL
-var AssociationType_MANAGED_SERVICES_END_CUSTOMER = &sAssociationType_MANAGED_SERVICES_END_CUSTOMER
-
-var _AssociationTypeList = &s_AssociationTypeList
-var _AssociationTypeList_member = &s_AssociationTypeList_member
-
-var CancelChannelContractDetail = &sCancelChannelContractDetail
-var CancelChannelContractDetail_id = &sCancelChannelContractDetail_id
-var CancelChannelContractDetail_arn = &sCancelChannelContractDetail_arn
-var CancelChannelContractDetail_status = &sCancelChannelContractDetail_status
-var CancelChannelContractDetail_cancellationReason = &sCancelChannelContractDetail_cancellationReason
-
-var CancelChannelHandshakeDetail = &sCancelChannelHandshakeDetail
-var CancelChannelHandshakeDetail_id = &sCancelChannelHandshakeDetail_id
-var CancelChannelHandshakeDetail_arn = &sCancelChannelHandshakeDetail_arn
-var CancelChannelHandshakeDetail_status = &sCancelChannelHandshakeDetail_status
-
-var _CancellationReason = &s_CancellationReason
-
-var _Catalog = &s_Catalog
-
-var ChannelContractDetail = &sChannelContractDetail
-var ChannelContractDetail_id = &sChannelContractDetail_id
-var ChannelContractDetail_arn = &sChannelContractDetail_arn
-var ChannelContractDetail_catalog = &sChannelContractDetail_catalog
-var ChannelContractDetail_contractType = &sChannelContractDetail_contractType
-var ChannelContractDetail_status = &sChannelContractDetail_status
-var ChannelContractDetail_createdAt = &sChannelContractDetail_createdAt
-var ChannelContractDetail_updatedAt = &sChannelContractDetail_updatedAt
-var ChannelContractDetail_respondedAt = &sChannelContractDetail_respondedAt
-var ChannelContractDetail_cancellationReason = &sChannelContractDetail_cancellationReason
-var ChannelContractDetail_details = &sChannelContractDetail_details
-
-var ChannelContractDetails = &sChannelContractDetails
-var ChannelContractDetails_managedServicesAttestationDetails = &sChannelContractDetails_managedServicesAttestationDetails
-
-var _ChannelContractId = &s_ChannelContractId
-
-var _ChannelContractIdentifier = &s_ChannelContractIdentifier
-
-var _ChannelContractLegalEntityName = &s_ChannelContractLegalEntityName
-
-var _ChannelContractLegalEntityNameFilterList = &s_ChannelContractLegalEntityNameFilterList
-var _ChannelContractLegalEntityNameFilterList_member = &s_ChannelContractLegalEntityNameFilterList_member
-
-var ChannelContractPayload = &sChannelContractPayload
-var ChannelContractPayload_managedServicesAttestationPayload = &sChannelContractPayload_managedServicesAttestationPayload
-
-var _ChannelContractSignatoryEmail = &s_ChannelContractSignatoryEmail
-
-var _ChannelContractSignatoryName = &s_ChannelContractSignatoryName
-
-var ChannelContractStatus = &sChannelContractStatus
-var ChannelContractStatus_PENDING = &sChannelContractStatus_PENDING
-var ChannelContractStatus_ACCEPTED = &sChannelContractStatus_ACCEPTED
-var ChannelContractStatus_EXPIRED = &sChannelContractStatus_EXPIRED
-var ChannelContractStatus_CANCELED = &sChannelContractStatus_CANCELED
-var ChannelContractStatus_INACTIVE = &sChannelContractStatus_INACTIVE
-
-var _ChannelContractStatusFilterList = &s_ChannelContractStatusFilterList
-var _ChannelContractStatusFilterList_member = &s_ChannelContractStatusFilterList_member
-
-var _ChannelContractSummaries = &s_ChannelContractSummaries
-var _ChannelContractSummaries_member = &s_ChannelContractSummaries_member
-
-var ChannelContractSummary = &sChannelContractSummary
-var ChannelContractSummary_id = &sChannelContractSummary_id
-var ChannelContractSummary_arn = &sChannelContractSummary_arn
-var ChannelContractSummary_catalog = &sChannelContractSummary_catalog
-var ChannelContractSummary_contractType = &sChannelContractSummary_contractType
-var ChannelContractSummary_status = &sChannelContractSummary_status
-var ChannelContractSummary_createdAt = &sChannelContractSummary_createdAt
-var ChannelContractSummary_updatedAt = &sChannelContractSummary_updatedAt
-var ChannelContractSummary_respondedAt = &sChannelContractSummary_respondedAt
-var ChannelContractSummary_details = &sChannelContractSummary_details
-
-var ChannelContractSummaryDetails = &sChannelContractSummaryDetails
-var ChannelContractSummaryDetails_managedServicesAttestationDetails = &sChannelContractSummaryDetails_managedServicesAttestationDetails
-
-var ChannelContractType = &sChannelContractType
-var ChannelContractType_MANAGED_SERVICES_ATTESTATION = &sChannelContractType_MANAGED_SERVICES_ATTESTATION
-
-var _ChannelHandshakeId = &s_ChannelHandshakeId
-
-var _ChannelHandshakeIdentifier = &s_ChannelHandshakeIdentifier
-
-var ChannelHandshakePayload = &sChannelHandshakePayload
-var ChannelHandshakePayload_startServicePeriodPayload = &sChannelHandshakePayload_startServicePeriodPayload
-var ChannelHandshakePayload_revokeServicePeriodPayload = &sChannelHandshakePayload_revokeServicePeriodPayload
-
-var _ChannelHandshakeSummaries = &s_ChannelHandshakeSummaries
-var _ChannelHandshakeSummaries_member = &s_ChannelHandshakeSummaries_member
-
-var ChannelHandshakeSummary = &sChannelHandshakeSummary
-var ChannelHandshakeSummary_id = &sChannelHandshakeSummary_id
-var ChannelHandshakeSummary_arn = &sChannelHandshakeSummary_arn
-var ChannelHandshakeSummary_catalog = &sChannelHandshakeSummary_catalog
-var ChannelHandshakeSummary_handshakeType = &sChannelHandshakeSummary_handshakeType
-var ChannelHandshakeSummary_ownerAccountId = &sChannelHandshakeSummary_ownerAccountId
-var ChannelHandshakeSummary_senderAccountId = &sChannelHandshakeSummary_senderAccountId
-var ChannelHandshakeSummary_senderDisplayName = &sChannelHandshakeSummary_senderDisplayName
-var ChannelHandshakeSummary_receiverAccountId = &sChannelHandshakeSummary_receiverAccountId
-var ChannelHandshakeSummary_associatedResourceId = &sChannelHandshakeSummary_associatedResourceId
-var ChannelHandshakeSummary_detail = &sChannelHandshakeSummary_detail
-var ChannelHandshakeSummary_createdAt = &sChannelHandshakeSummary_createdAt
-var ChannelHandshakeSummary_updatedAt = &sChannelHandshakeSummary_updatedAt
-var ChannelHandshakeSummary_status = &sChannelHandshakeSummary_status
-
-var _City = &s_City
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var _CountryCode = &s_CountryCode
-
-var Coverage = &sCoverage
-var Coverage_ENTIRE_ORGANIZATION = &sCoverage_ENTIRE_ORGANIZATION
-var Coverage_MANAGEMENT_ACCOUNT_ONLY = &sCoverage_MANAGEMENT_ACCOUNT_ONLY
-
-var CreateChannelContractDetail = &sCreateChannelContractDetail
-var CreateChannelContractDetail_id = &sCreateChannelContractDetail_id
-var CreateChannelContractDetail_arn = &sCreateChannelContractDetail_arn
-
-var CreateChannelHandshakeDetail = &sCreateChannelHandshakeDetail
-var CreateChannelHandshakeDetail_id = &sCreateChannelHandshakeDetail_id
-var CreateChannelHandshakeDetail_arn = &sCreateChannelHandshakeDetail_arn
-
-var CreateProgramManagementAccountDetail = &sCreateProgramManagementAccountDetail
-var CreateProgramManagementAccountDetail_id = &sCreateProgramManagementAccountDetail_id
-var CreateProgramManagementAccountDetail_arn = &sCreateProgramManagementAccountDetail_arn
-
-var CreateRelationshipDetail = &sCreateRelationshipDetail
-var CreateRelationshipDetail_arn = &sCreateRelationshipDetail_arn
-var CreateRelationshipDetail_id = &sCreateRelationshipDetail_id
-
-var _DateTime = &s_DateTime
-
-var HandshakeDetail = &sHandshakeDetail
-var HandshakeDetail_startServicePeriodHandshakeDetail = &sHandshakeDetail_startServicePeriodHandshakeDetail
-var HandshakeDetail_revokeServicePeriodHandshakeDetail = &sHandshakeDetail_revokeServicePeriodHandshakeDetail
-var HandshakeDetail_programManagementAccountHandshakeDetail = &sHandshakeDetail_programManagementAccountHandshakeDetail
-
-var HandshakeStatus = &sHandshakeStatus
-var HandshakeStatus_PENDING = &sHandshakeStatus_PENDING
-var HandshakeStatus_ACCEPTED = &sHandshakeStatus_ACCEPTED
-var HandshakeStatus_REJECTED = &sHandshakeStatus_REJECTED
-var HandshakeStatus_CANCELED = &sHandshakeStatus_CANCELED
-var HandshakeStatus_EXPIRED = &sHandshakeStatus_EXPIRED
-
-var _HandshakeStatusList = &s_HandshakeStatusList
-var _HandshakeStatusList_member = &s_HandshakeStatusList_member
-
-var HandshakeType = &sHandshakeType
-var HandshakeType_START_SERVICE_PERIOD = &sHandshakeType_START_SERVICE_PERIOD
-var HandshakeType_REVOKE_SERVICE_PERIOD = &sHandshakeType_REVOKE_SERVICE_PERIOD
-var HandshakeType_PROGRAM_MANAGEMENT_ACCOUNT = &sHandshakeType_PROGRAM_MANAGEMENT_ACCOUNT
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var ListChannelContractsTypeFilters = &sListChannelContractsTypeFilters
-var ListChannelContractsTypeFilters_managedServicesAttestationTypeFilters = &sListChannelContractsTypeFilters_managedServicesAttestationTypeFilters
-
-var ListChannelContractsTypeSort = &sListChannelContractsTypeSort
-var ListChannelContractsTypeSort_managedServicesAttestationTypeSort = &sListChannelContractsTypeSort_managedServicesAttestationTypeSort
-
-var ListChannelHandshakesTypeFilters = &sListChannelHandshakesTypeFilters
-var ListChannelHandshakesTypeFilters_startServicePeriodTypeFilters = &sListChannelHandshakesTypeFilters_startServicePeriodTypeFilters
-var ListChannelHandshakesTypeFilters_revokeServicePeriodTypeFilters = &sListChannelHandshakesTypeFilters_revokeServicePeriodTypeFilters
-var ListChannelHandshakesTypeFilters_programManagementAccountTypeFilters = &sListChannelHandshakesTypeFilters_programManagementAccountTypeFilters
-
-var ListChannelHandshakesTypeSort = &sListChannelHandshakesTypeSort
-var ListChannelHandshakesTypeSort_startServicePeriodTypeSort = &sListChannelHandshakesTypeSort_startServicePeriodTypeSort
-var ListChannelHandshakesTypeSort_revokeServicePeriodTypeSort = &sListChannelHandshakesTypeSort_revokeServicePeriodTypeSort
-var ListChannelHandshakesTypeSort_programManagementAccountTypeSort = &sListChannelHandshakesTypeSort_programManagementAccountTypeSort
-
-var ListProgramManagementAccountsSortBase = &sListProgramManagementAccountsSortBase
-var ListProgramManagementAccountsSortBase_sortOrder = &sListProgramManagementAccountsSortBase_sortOrder
-var ListProgramManagementAccountsSortBase_sortBy = &sListProgramManagementAccountsSortBase_sortBy
-
-var ListProgramManagementAccountsSortName = &sListProgramManagementAccountsSortName
-var ListProgramManagementAccountsSortName_UPDATED_AT = &sListProgramManagementAccountsSortName_UPDATED_AT
-
-var ListRelationshipsSortBase = &sListRelationshipsSortBase
-var ListRelationshipsSortBase_sortOrder = &sListRelationshipsSortBase_sortOrder
-var ListRelationshipsSortBase_sortBy = &sListRelationshipsSortBase_sortBy
-
-var ListRelationshipsSortName = &sListRelationshipsSortName
-var ListRelationshipsSortName_UPDATED_AT = &sListRelationshipsSortName_UPDATED_AT
-
-var ManagedServicesAttestationDetails = &sManagedServicesAttestationDetails
-var ManagedServicesAttestationDetails_legalEntityName = &sManagedServicesAttestationDetails_legalEntityName
-var ManagedServicesAttestationDetails_relationshipIdentifier = &sManagedServicesAttestationDetails_relationshipIdentifier
-var ManagedServicesAttestationDetails_programManagementAccountIdentifier = &sManagedServicesAttestationDetails_programManagementAccountIdentifier
-var ManagedServicesAttestationDetails_memberAccountIds = &sManagedServicesAttestationDetails_memberAccountIds
-var ManagedServicesAttestationDetails_endDate = &sManagedServicesAttestationDetails_endDate
-var ManagedServicesAttestationDetails_supportedServices = &sManagedServicesAttestationDetails_supportedServices
-var ManagedServicesAttestationDetails_signatoryName = &sManagedServicesAttestationDetails_signatoryName
-var ManagedServicesAttestationDetails_signatoryEmail = &sManagedServicesAttestationDetails_signatoryEmail
-var ManagedServicesAttestationDetails_legalEntityAddress = &sManagedServicesAttestationDetails_legalEntityAddress
-
-var ManagedServicesAttestationPayload = &sManagedServicesAttestationPayload
-var ManagedServicesAttestationPayload_legalEntityName = &sManagedServicesAttestationPayload_legalEntityName
-var ManagedServicesAttestationPayload_relationshipIdentifier = &sManagedServicesAttestationPayload_relationshipIdentifier
-var ManagedServicesAttestationPayload_programManagementAccountIdentifier = &sManagedServicesAttestationPayload_programManagementAccountIdentifier
-var ManagedServicesAttestationPayload_memberAccountIds = &sManagedServicesAttestationPayload_memberAccountIds
-var ManagedServicesAttestationPayload_endDate = &sManagedServicesAttestationPayload_endDate
-var ManagedServicesAttestationPayload_supportedServices = &sManagedServicesAttestationPayload_supportedServices
-var ManagedServicesAttestationPayload_legalEntityAddress = &sManagedServicesAttestationPayload_legalEntityAddress
-var ManagedServicesAttestationPayload_signatoryName = &sManagedServicesAttestationPayload_signatoryName
-var ManagedServicesAttestationPayload_signatoryEmail = &sManagedServicesAttestationPayload_signatoryEmail
-
-var ManagedServicesAttestationSummaryDetails = &sManagedServicesAttestationSummaryDetails
-var ManagedServicesAttestationSummaryDetails_legalEntityName = &sManagedServicesAttestationSummaryDetails_legalEntityName
-var ManagedServicesAttestationSummaryDetails_relationshipIdentifier = &sManagedServicesAttestationSummaryDetails_relationshipIdentifier
-var ManagedServicesAttestationSummaryDetails_programManagementAccountIdentifier = &sManagedServicesAttestationSummaryDetails_programManagementAccountIdentifier
-var ManagedServicesAttestationSummaryDetails_memberAccountIds = &sManagedServicesAttestationSummaryDetails_memberAccountIds
-var ManagedServicesAttestationSummaryDetails_endDate = &sManagedServicesAttestationSummaryDetails_endDate
-var ManagedServicesAttestationSummaryDetails_supportedServices = &sManagedServicesAttestationSummaryDetails_supportedServices
-
-var ManagedServicesAttestationTypeFilters = &sManagedServicesAttestationTypeFilters
-var ManagedServicesAttestationTypeFilters_relationshipIdentifiers = &sManagedServicesAttestationTypeFilters_relationshipIdentifiers
-var ManagedServicesAttestationTypeFilters_legalEntityNames = &sManagedServicesAttestationTypeFilters_legalEntityNames
-
-var ManagedServicesAttestationTypeSort = &sManagedServicesAttestationTypeSort
-var ManagedServicesAttestationTypeSort_sortOrder = &sManagedServicesAttestationTypeSort_sortOrder
-var ManagedServicesAttestationTypeSort_sortBy = &sManagedServicesAttestationTypeSort_sortBy
-
-var ManagedServicesAttestationTypeSortName = &sManagedServicesAttestationTypeSortName
-var ManagedServicesAttestationTypeSortName_UPDATED_AT = &sManagedServicesAttestationTypeSortName_UPDATED_AT
-
-var ManagedServicesSupportedService = &sManagedServicesSupportedService
-var ManagedServicesSupportedService_MONITORING = &sManagedServicesSupportedService_MONITORING
-var ManagedServicesSupportedService_PATCHING = &sManagedServicesSupportedService_PATCHING
-var ManagedServicesSupportedService_SECURITY = &sManagedServicesSupportedService_SECURITY
-var ManagedServicesSupportedService_BACKUP_AND_DISASTER_RECOVERY = &sManagedServicesSupportedService_BACKUP_AND_DISASTER_RECOVERY
-var ManagedServicesSupportedService_FINANCIAL_OPERATIONS = &sManagedServicesSupportedService_FINANCIAL_OPERATIONS
-var ManagedServicesSupportedService_INFRASTRUCTURE_AS_CODE_AND_AUTOMATION = &sManagedServicesSupportedService_INFRASTRUCTURE_AS_CODE_AND_AUTOMATION
-var ManagedServicesSupportedService_WELL_ARCHITECTED = &sManagedServicesSupportedService_WELL_ARCHITECTED
-var ManagedServicesSupportedService_ARTIFICIAL_INTELLIGENCE_AND_MACHINE_LEARNING_OPERATIONS = &sManagedServicesSupportedService_ARTIFICIAL_INTELLIGENCE_AND_MACHINE_LEARNING_OPERATIONS
-
-var _ManagedServicesSupportedServiceList = &s_ManagedServicesSupportedServiceList
-var _ManagedServicesSupportedServiceList_member = &s_ManagedServicesSupportedServiceList_member
-
-var _MemberAccountIdList = &s_MemberAccountIdList
-var _MemberAccountIdList_member = &s_MemberAccountIdList_member
-
-var _MinimumNoticeDays = &s_MinimumNoticeDays
-
-var _NextToken = &s_NextToken
-
-var _Note = &s_Note
-
-var ParticipantType = &sParticipantType
-var ParticipantType_SENDER = &sParticipantType_SENDER
-var ParticipantType_RECEIVER = &sParticipantType_RECEIVER
-
-var PartnerLedSupport = &sPartnerLedSupport
-var PartnerLedSupport_coverage = &sPartnerLedSupport_coverage
-var PartnerLedSupport_provider = &sPartnerLedSupport_provider
-var PartnerLedSupport_tamLocation = &sPartnerLedSupport_tamLocation
-
-var _PartnerProfileDisplayName = &s_PartnerProfileDisplayName
-
-var _PostalCode = &s_PostalCode
-
-var Program = &sProgram
-var Program_SOLUTION_PROVIDER = &sProgram_SOLUTION_PROVIDER
-var Program_DISTRIBUTION = &sProgram_DISTRIBUTION
-var Program_DISTRIBUTION_SELLER = &sProgram_DISTRIBUTION_SELLER
-var Program_MANAGED_SERVICES_PROVIDER = &sProgram_MANAGED_SERVICES_PROVIDER
-
-var _ProgramList = &s_ProgramList
-var _ProgramList_member = &s_ProgramList_member
-
-var _ProgramManagementAccountDisplayName = &s_ProgramManagementAccountDisplayName
-
-var _ProgramManagementAccountDisplayNameList = &s_ProgramManagementAccountDisplayNameList
-var _ProgramManagementAccountDisplayNameList_member = &s_ProgramManagementAccountDisplayNameList_member
-
-var ProgramManagementAccountHandshakeDetail = &sProgramManagementAccountHandshakeDetail
-var ProgramManagementAccountHandshakeDetail_program = &sProgramManagementAccountHandshakeDetail_program
-
-var _ProgramManagementAccountId = &s_ProgramManagementAccountId
-
-var _ProgramManagementAccountIdentifier = &s_ProgramManagementAccountIdentifier
-
-var _ProgramManagementAccountIdentifierList = &s_ProgramManagementAccountIdentifierList
-var _ProgramManagementAccountIdentifierList_member = &s_ProgramManagementAccountIdentifierList_member
-
-var ProgramManagementAccountStatus = &sProgramManagementAccountStatus
-var ProgramManagementAccountStatus_PENDING = &sProgramManagementAccountStatus_PENDING
-var ProgramManagementAccountStatus_ACTIVE = &sProgramManagementAccountStatus_ACTIVE
-var ProgramManagementAccountStatus_INACTIVE = &sProgramManagementAccountStatus_INACTIVE
-
-var _ProgramManagementAccountStatusList = &s_ProgramManagementAccountStatusList
-var _ProgramManagementAccountStatusList_member = &s_ProgramManagementAccountStatusList_member
-
-var _ProgramManagementAccountSummaries = &s_ProgramManagementAccountSummaries
-var _ProgramManagementAccountSummaries_member = &s_ProgramManagementAccountSummaries_member
-
-var ProgramManagementAccountSummary = &sProgramManagementAccountSummary
-var ProgramManagementAccountSummary_id = &sProgramManagementAccountSummary_id
-var ProgramManagementAccountSummary_revision = &sProgramManagementAccountSummary_revision
-var ProgramManagementAccountSummary_catalog = &sProgramManagementAccountSummary_catalog
-var ProgramManagementAccountSummary_program = &sProgramManagementAccountSummary_program
-var ProgramManagementAccountSummary_displayName = &sProgramManagementAccountSummary_displayName
-var ProgramManagementAccountSummary_accountId = &sProgramManagementAccountSummary_accountId
-var ProgramManagementAccountSummary_arn = &sProgramManagementAccountSummary_arn
-var ProgramManagementAccountSummary_createdAt = &sProgramManagementAccountSummary_createdAt
-var ProgramManagementAccountSummary_updatedAt = &sProgramManagementAccountSummary_updatedAt
-var ProgramManagementAccountSummary_startDate = &sProgramManagementAccountSummary_startDate
-var ProgramManagementAccountSummary_status = &sProgramManagementAccountSummary_status
-var ProgramManagementAccountSummary_type = &sProgramManagementAccountSummary_type
-
-var ProgramManagementAccountType = &sProgramManagementAccountType
-var ProgramManagementAccountType_RESALE_BILLING_TRANSFER = &sProgramManagementAccountType_RESALE_BILLING_TRANSFER
-var ProgramManagementAccountType_MANAGED_SERVICES = &sProgramManagementAccountType_MANAGED_SERVICES
-
-var ProgramManagementAccountTypeFilters = &sProgramManagementAccountTypeFilters
-var ProgramManagementAccountTypeFilters_programs = &sProgramManagementAccountTypeFilters_programs
-
-var ProgramManagementAccountTypeSort = &sProgramManagementAccountTypeSort
-var ProgramManagementAccountTypeSort_sortOrder = &sProgramManagementAccountTypeSort_sortOrder
-var ProgramManagementAccountTypeSort_sortBy = &sProgramManagementAccountTypeSort_sortBy
-
-var ProgramManagementAccountTypeSortName = &sProgramManagementAccountTypeSortName
-var ProgramManagementAccountTypeSortName_UPDATED_AT = &sProgramManagementAccountTypeSortName_UPDATED_AT
-
-var Provider = &sProvider
-var Provider_DISTRIBUTOR = &sProvider_DISTRIBUTOR
-var Provider_DISTRIBUTION_SELLER = &sProvider_DISTRIBUTION_SELLER
-
-var RejectChannelHandshakeDetail = &sRejectChannelHandshakeDetail
-var RejectChannelHandshakeDetail_id = &sRejectChannelHandshakeDetail_id
-var RejectChannelHandshakeDetail_arn = &sRejectChannelHandshakeDetail_arn
-var RejectChannelHandshakeDetail_status = &sRejectChannelHandshakeDetail_status
-
-var RelationshipDetail = &sRelationshipDetail
-var RelationshipDetail_arn = &sRelationshipDetail_arn
-var RelationshipDetail_id = &sRelationshipDetail_id
-var RelationshipDetail_revision = &sRelationshipDetail_revision
-var RelationshipDetail_catalog = &sRelationshipDetail_catalog
-var RelationshipDetail_associationType = &sRelationshipDetail_associationType
-var RelationshipDetail_programManagementAccountId = &sRelationshipDetail_programManagementAccountId
-var RelationshipDetail_associatedAccountId = &sRelationshipDetail_associatedAccountId
-var RelationshipDetail_displayName = &sRelationshipDetail_displayName
-var RelationshipDetail_resaleAccountModel = &sRelationshipDetail_resaleAccountModel
-var RelationshipDetail_sector = &sRelationshipDetail_sector
-var RelationshipDetail_accountScope = &sRelationshipDetail_accountScope
-var RelationshipDetail_channelContractId = &sRelationshipDetail_channelContractId
-var RelationshipDetail_createdAt = &sRelationshipDetail_createdAt
-var RelationshipDetail_updatedAt = &sRelationshipDetail_updatedAt
-var RelationshipDetail_startDate = &sRelationshipDetail_startDate
-var RelationshipDetail_endDate = &sRelationshipDetail_endDate
-
-var _RelationshipDisplayName = &s_RelationshipDisplayName
-
-var _RelationshipDisplayNameList = &s_RelationshipDisplayNameList
-var _RelationshipDisplayNameList_member = &s_RelationshipDisplayNameList_member
-
-var _RelationshipId = &s_RelationshipId
-
-var _RelationshipIdentifier = &s_RelationshipIdentifier
-
-var _RelationshipIdentifierFilterList = &s_RelationshipIdentifierFilterList
-var _RelationshipIdentifierFilterList_member = &s_RelationshipIdentifierFilterList_member
-
-var _RelationshipSummaries = &s_RelationshipSummaries
-var _RelationshipSummaries_member = &s_RelationshipSummaries_member
-
-var RelationshipSummary = &sRelationshipSummary
-var RelationshipSummary_arn = &sRelationshipSummary_arn
-var RelationshipSummary_id = &sRelationshipSummary_id
-var RelationshipSummary_revision = &sRelationshipSummary_revision
-var RelationshipSummary_catalog = &sRelationshipSummary_catalog
-var RelationshipSummary_associationType = &sRelationshipSummary_associationType
-var RelationshipSummary_programManagementAccountId = &sRelationshipSummary_programManagementAccountId
-var RelationshipSummary_associatedAccountId = &sRelationshipSummary_associatedAccountId
-var RelationshipSummary_displayName = &sRelationshipSummary_displayName
-var RelationshipSummary_sector = &sRelationshipSummary_sector
-var RelationshipSummary_createdAt = &sRelationshipSummary_createdAt
-var RelationshipSummary_updatedAt = &sRelationshipSummary_updatedAt
-var RelationshipSummary_startDate = &sRelationshipSummary_startDate
-
-var ResaleAccountModel = &sResaleAccountModel
-var ResaleAccountModel_DISTRIBUTOR = &sResaleAccountModel_DISTRIBUTOR
-var ResaleAccountModel_END_CUSTOMER = &sResaleAccountModel_END_CUSTOMER
-var ResaleAccountModel_SOLUTION_PROVIDER = &sResaleAccountModel_SOLUTION_PROVIDER
-
-var ResoldEnterprise = &sResoldEnterprise
-var ResoldEnterprise_coverage = &sResoldEnterprise_coverage
-var ResoldEnterprise_tamLocation = &sResoldEnterprise_tamLocation
-var ResoldEnterprise_chargeAccountId = &sResoldEnterprise_chargeAccountId
-
-var ResoldUnifiedOperations = &sResoldUnifiedOperations
-var ResoldUnifiedOperations_coverage = &sResoldUnifiedOperations_coverage
-var ResoldUnifiedOperations_tamLocation = &sResoldUnifiedOperations_tamLocation
-var ResoldUnifiedOperations_chargeAccountId = &sResoldUnifiedOperations_chargeAccountId
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var _Revision = &s_Revision
-
-var RevokeServicePeriodHandshakeDetail = &sRevokeServicePeriodHandshakeDetail
-var RevokeServicePeriodHandshakeDetail_note = &sRevokeServicePeriodHandshakeDetail_note
-var RevokeServicePeriodHandshakeDetail_servicePeriodType = &sRevokeServicePeriodHandshakeDetail_servicePeriodType
-var RevokeServicePeriodHandshakeDetail_minimumNoticeDays = &sRevokeServicePeriodHandshakeDetail_minimumNoticeDays
-var RevokeServicePeriodHandshakeDetail_startDate = &sRevokeServicePeriodHandshakeDetail_startDate
-var RevokeServicePeriodHandshakeDetail_endDate = &sRevokeServicePeriodHandshakeDetail_endDate
-
-var RevokeServicePeriodPayload = &sRevokeServicePeriodPayload
-var RevokeServicePeriodPayload_programManagementAccountIdentifier = &sRevokeServicePeriodPayload_programManagementAccountIdentifier
-var RevokeServicePeriodPayload_note = &sRevokeServicePeriodPayload_note
-
-var RevokeServicePeriodTypeFilters = &sRevokeServicePeriodTypeFilters
-var RevokeServicePeriodTypeFilters_servicePeriodTypes = &sRevokeServicePeriodTypeFilters_servicePeriodTypes
-
-var RevokeServicePeriodTypeSort = &sRevokeServicePeriodTypeSort
-var RevokeServicePeriodTypeSort_sortOrder = &sRevokeServicePeriodTypeSort_sortOrder
-var RevokeServicePeriodTypeSort_sortBy = &sRevokeServicePeriodTypeSort_sortBy
-
-var RevokeServicePeriodTypeSortName = &sRevokeServicePeriodTypeSortName
-var RevokeServicePeriodTypeSortName_UPDATED_AT = &sRevokeServicePeriodTypeSortName_UPDATED_AT
-
-var Sector = &sSector
-var Sector_COMMERCIAL = &sSector_COMMERCIAL
-var Sector_GOVERNMENT = &sSector_GOVERNMENT
-var Sector_GOVERNMENT_EXCEPTION = &sSector_GOVERNMENT_EXCEPTION
-
-var ServicePeriodType = &sServicePeriodType
-var ServicePeriodType_MINIMUM_NOTICE_PERIOD = &sServicePeriodType_MINIMUM_NOTICE_PERIOD
-var ServicePeriodType_FIXED_COMMITMENT_PERIOD = &sServicePeriodType_FIXED_COMMITMENT_PERIOD
-
-var _ServicePeriodTypeList = &s_ServicePeriodTypeList
-var _ServicePeriodTypeList_member = &s_ServicePeriodTypeList_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var SortOrder = &sSortOrder
-var SortOrder_ASCENDING = &sSortOrder_ASCENDING
-var SortOrder_DESCENDING = &sSortOrder_DESCENDING
-
-var StartServicePeriodHandshakeDetail = &sStartServicePeriodHandshakeDetail
-var StartServicePeriodHandshakeDetail_note = &sStartServicePeriodHandshakeDetail_note
-var StartServicePeriodHandshakeDetail_servicePeriodType = &sStartServicePeriodHandshakeDetail_servicePeriodType
-var StartServicePeriodHandshakeDetail_minimumNoticeDays = &sStartServicePeriodHandshakeDetail_minimumNoticeDays
-var StartServicePeriodHandshakeDetail_startDate = &sStartServicePeriodHandshakeDetail_startDate
-var StartServicePeriodHandshakeDetail_endDate = &sStartServicePeriodHandshakeDetail_endDate
-
-var StartServicePeriodPayload = &sStartServicePeriodPayload
-var StartServicePeriodPayload_programManagementAccountIdentifier = &sStartServicePeriodPayload_programManagementAccountIdentifier
-var StartServicePeriodPayload_note = &sStartServicePeriodPayload_note
-var StartServicePeriodPayload_servicePeriodType = &sStartServicePeriodPayload_servicePeriodType
-var StartServicePeriodPayload_minimumNoticeDays = &sStartServicePeriodPayload_minimumNoticeDays
-var StartServicePeriodPayload_endDate = &sStartServicePeriodPayload_endDate
-
-var StartServicePeriodTypeFilters = &sStartServicePeriodTypeFilters
-var StartServicePeriodTypeFilters_servicePeriodTypes = &sStartServicePeriodTypeFilters_servicePeriodTypes
-
-var StartServicePeriodTypeSort = &sStartServicePeriodTypeSort
-var StartServicePeriodTypeSort_sortOrder = &sStartServicePeriodTypeSort_sortOrder
-var StartServicePeriodTypeSort_sortBy = &sStartServicePeriodTypeSort_sortBy
-
-var StartServicePeriodTypeSortName = &sStartServicePeriodTypeSortName
-var StartServicePeriodTypeSortName_UPDATED_AT = &sStartServicePeriodTypeSortName_UPDATED_AT
-
-var _StateOrRegion = &s_StateOrRegion
-
-var SupportPlan = &sSupportPlan
-var SupportPlan_resoldEnterprise = &sSupportPlan_resoldEnterprise
-var SupportPlan_partnerLedSupport = &sSupportPlan_partnerLedSupport
-var SupportPlan_resoldUnifiedOperations = &sSupportPlan_resoldUnifiedOperations
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TaggableArn = &s_TaggableArn
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-
-var UpdateProgramManagementAccountDetail = &sUpdateProgramManagementAccountDetail
-var UpdateProgramManagementAccountDetail_id = &sUpdateProgramManagementAccountDetail_id
-var UpdateProgramManagementAccountDetail_arn = &sUpdateProgramManagementAccountDetail_arn
-var UpdateProgramManagementAccountDetail_revision = &sUpdateProgramManagementAccountDetail_revision
-var UpdateProgramManagementAccountDetail_displayName = &sUpdateProgramManagementAccountDetail_displayName
-
-var UpdateRelationshipDetail = &sUpdateRelationshipDetail
-var UpdateRelationshipDetail_arn = &sUpdateRelationshipDetail_arn
-var UpdateRelationshipDetail_id = &sUpdateRelationshipDetail_id
-var UpdateRelationshipDetail_revision = &sUpdateRelationshipDetail_revision
-var UpdateRelationshipDetail_displayName = &sUpdateRelationshipDetail_displayName
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_code = &sValidationExceptionField_code
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_REQUEST_VALIDATION_FAILED = &sValidationExceptionReason_REQUEST_VALIDATION_FAILED
-var ValidationExceptionReason_BUSINESS_VALIDATION_FAILED = &sValidationExceptionReason_BUSINESS_VALIDATION_FAILED
-
-var AcceptChannelHandshakeRequest = &sAcceptChannelHandshakeRequest
-var AcceptChannelHandshakeRequest_catalog = &sAcceptChannelHandshakeRequest_catalog
-var AcceptChannelHandshakeRequest_identifier = &sAcceptChannelHandshakeRequest_identifier
-
-var AcceptChannelHandshakeResponse = &sAcceptChannelHandshakeResponse
-var AcceptChannelHandshakeResponse_channelHandshakeDetail = &sAcceptChannelHandshakeResponse_channelHandshakeDetail
-
-var CancelChannelContractRequest = &sCancelChannelContractRequest
-var CancelChannelContractRequest_catalog = &sCancelChannelContractRequest_catalog
-var CancelChannelContractRequest_identifier = &sCancelChannelContractRequest_identifier
-var CancelChannelContractRequest_reason = &sCancelChannelContractRequest_reason
-var CancelChannelContractRequest_clientToken = &sCancelChannelContractRequest_clientToken
-
-var CancelChannelContractResponse = &sCancelChannelContractResponse
-var CancelChannelContractResponse_channelContractDetail = &sCancelChannelContractResponse_channelContractDetail
-
-var CancelChannelHandshakeRequest = &sCancelChannelHandshakeRequest
-var CancelChannelHandshakeRequest_catalog = &sCancelChannelHandshakeRequest_catalog
-var CancelChannelHandshakeRequest_identifier = &sCancelChannelHandshakeRequest_identifier
-
-var CancelChannelHandshakeResponse = &sCancelChannelHandshakeResponse
-var CancelChannelHandshakeResponse_channelHandshakeDetail = &sCancelChannelHandshakeResponse_channelHandshakeDetail
-
-var CreateChannelContractRequest = &sCreateChannelContractRequest
-var CreateChannelContractRequest_contractType = &sCreateChannelContractRequest_contractType
-var CreateChannelContractRequest_catalog = &sCreateChannelContractRequest_catalog
-var CreateChannelContractRequest_payload = &sCreateChannelContractRequest_payload
-var CreateChannelContractRequest_clientToken = &sCreateChannelContractRequest_clientToken
-var CreateChannelContractRequest_tags = &sCreateChannelContractRequest_tags
-
-var CreateChannelContractResponse = &sCreateChannelContractResponse
-var CreateChannelContractResponse_channelContractDetail = &sCreateChannelContractResponse_channelContractDetail
-
-var CreateChannelHandshakeRequest = &sCreateChannelHandshakeRequest
-var CreateChannelHandshakeRequest_handshakeType = &sCreateChannelHandshakeRequest_handshakeType
-var CreateChannelHandshakeRequest_catalog = &sCreateChannelHandshakeRequest_catalog
-var CreateChannelHandshakeRequest_associatedResourceIdentifier = &sCreateChannelHandshakeRequest_associatedResourceIdentifier
-var CreateChannelHandshakeRequest_payload = &sCreateChannelHandshakeRequest_payload
-var CreateChannelHandshakeRequest_clientToken = &sCreateChannelHandshakeRequest_clientToken
-var CreateChannelHandshakeRequest_tags = &sCreateChannelHandshakeRequest_tags
-
-var CreateChannelHandshakeResponse = &sCreateChannelHandshakeResponse
-var CreateChannelHandshakeResponse_channelHandshakeDetail = &sCreateChannelHandshakeResponse_channelHandshakeDetail
-
-var CreateProgramManagementAccountRequest = &sCreateProgramManagementAccountRequest
-var CreateProgramManagementAccountRequest_catalog = &sCreateProgramManagementAccountRequest_catalog
-var CreateProgramManagementAccountRequest_program = &sCreateProgramManagementAccountRequest_program
-var CreateProgramManagementAccountRequest_displayName = &sCreateProgramManagementAccountRequest_displayName
-var CreateProgramManagementAccountRequest_accountId = &sCreateProgramManagementAccountRequest_accountId
-var CreateProgramManagementAccountRequest_clientToken = &sCreateProgramManagementAccountRequest_clientToken
-var CreateProgramManagementAccountRequest_tags = &sCreateProgramManagementAccountRequest_tags
-var CreateProgramManagementAccountRequest_type = &sCreateProgramManagementAccountRequest_type
-
-var CreateProgramManagementAccountResponse = &sCreateProgramManagementAccountResponse
-var CreateProgramManagementAccountResponse_programManagementAccountDetail = &sCreateProgramManagementAccountResponse_programManagementAccountDetail
-
-var CreateRelationshipRequest = &sCreateRelationshipRequest
-var CreateRelationshipRequest_catalog = &sCreateRelationshipRequest_catalog
-var CreateRelationshipRequest_associationType = &sCreateRelationshipRequest_associationType
-var CreateRelationshipRequest_programManagementAccountIdentifier = &sCreateRelationshipRequest_programManagementAccountIdentifier
-var CreateRelationshipRequest_associatedAccountId = &sCreateRelationshipRequest_associatedAccountId
-var CreateRelationshipRequest_displayName = &sCreateRelationshipRequest_displayName
-var CreateRelationshipRequest_resaleAccountModel = &sCreateRelationshipRequest_resaleAccountModel
-var CreateRelationshipRequest_sector = &sCreateRelationshipRequest_sector
-var CreateRelationshipRequest_clientToken = &sCreateRelationshipRequest_clientToken
-var CreateRelationshipRequest_tags = &sCreateRelationshipRequest_tags
-var CreateRelationshipRequest_requestedSupportPlan = &sCreateRelationshipRequest_requestedSupportPlan
-var CreateRelationshipRequest_accountScope = &sCreateRelationshipRequest_accountScope
-var CreateRelationshipRequest_startDate = &sCreateRelationshipRequest_startDate
-
-var CreateRelationshipResponse = &sCreateRelationshipResponse
-var CreateRelationshipResponse_relationshipDetail = &sCreateRelationshipResponse_relationshipDetail
-
-var DeleteProgramManagementAccountRequest = &sDeleteProgramManagementAccountRequest
-var DeleteProgramManagementAccountRequest_catalog = &sDeleteProgramManagementAccountRequest_catalog
-var DeleteProgramManagementAccountRequest_identifier = &sDeleteProgramManagementAccountRequest_identifier
-var DeleteProgramManagementAccountRequest_clientToken = &sDeleteProgramManagementAccountRequest_clientToken
-
-var DeleteProgramManagementAccountResponse = &sDeleteProgramManagementAccountResponse
-
-var DeleteRelationshipRequest = &sDeleteRelationshipRequest
-var DeleteRelationshipRequest_catalog = &sDeleteRelationshipRequest_catalog
-var DeleteRelationshipRequest_identifier = &sDeleteRelationshipRequest_identifier
-var DeleteRelationshipRequest_programManagementAccountIdentifier = &sDeleteRelationshipRequest_programManagementAccountIdentifier
-var DeleteRelationshipRequest_clientToken = &sDeleteRelationshipRequest_clientToken
-
-var DeleteRelationshipResponse = &sDeleteRelationshipResponse
-
-var GetChannelContractRequest = &sGetChannelContractRequest
-var GetChannelContractRequest_catalog = &sGetChannelContractRequest_catalog
-var GetChannelContractRequest_identifier = &sGetChannelContractRequest_identifier
-
-var GetChannelContractResponse = &sGetChannelContractResponse
-var GetChannelContractResponse_channelContractDetail = &sGetChannelContractResponse_channelContractDetail
-
-var GetRelationshipRequest = &sGetRelationshipRequest
-var GetRelationshipRequest_catalog = &sGetRelationshipRequest_catalog
-var GetRelationshipRequest_programManagementAccountIdentifier = &sGetRelationshipRequest_programManagementAccountIdentifier
-var GetRelationshipRequest_identifier = &sGetRelationshipRequest_identifier
-
-var GetRelationshipResponse = &sGetRelationshipResponse
-var GetRelationshipResponse_relationshipDetail = &sGetRelationshipResponse_relationshipDetail
-
-var ListChannelContractsRequest = &sListChannelContractsRequest
-var ListChannelContractsRequest_catalog = &sListChannelContractsRequest_catalog
-var ListChannelContractsRequest_contractType = &sListChannelContractsRequest_contractType
-var ListChannelContractsRequest_statuses = &sListChannelContractsRequest_statuses
-var ListChannelContractsRequest_contractTypeFilters = &sListChannelContractsRequest_contractTypeFilters
-var ListChannelContractsRequest_contractTypeSort = &sListChannelContractsRequest_contractTypeSort
-var ListChannelContractsRequest_maxResults = &sListChannelContractsRequest_maxResults
-var ListChannelContractsRequest_nextToken = &sListChannelContractsRequest_nextToken
-
-var ListChannelContractsResponse = &sListChannelContractsResponse
-var ListChannelContractsResponse_items = &sListChannelContractsResponse_items
-var ListChannelContractsResponse_nextToken = &sListChannelContractsResponse_nextToken
-
-var ListChannelHandshakesRequest = &sListChannelHandshakesRequest
-var ListChannelHandshakesRequest_handshakeType = &sListChannelHandshakesRequest_handshakeType
-var ListChannelHandshakesRequest_catalog = &sListChannelHandshakesRequest_catalog
-var ListChannelHandshakesRequest_participantType = &sListChannelHandshakesRequest_participantType
-var ListChannelHandshakesRequest_maxResults = &sListChannelHandshakesRequest_maxResults
-var ListChannelHandshakesRequest_statuses = &sListChannelHandshakesRequest_statuses
-var ListChannelHandshakesRequest_associatedResourceIdentifiers = &sListChannelHandshakesRequest_associatedResourceIdentifiers
-var ListChannelHandshakesRequest_handshakeTypeFilters = &sListChannelHandshakesRequest_handshakeTypeFilters
-var ListChannelHandshakesRequest_handshakeTypeSort = &sListChannelHandshakesRequest_handshakeTypeSort
-var ListChannelHandshakesRequest_nextToken = &sListChannelHandshakesRequest_nextToken
-
-var ListChannelHandshakesResponse = &sListChannelHandshakesResponse
-var ListChannelHandshakesResponse_items = &sListChannelHandshakesResponse_items
-var ListChannelHandshakesResponse_nextToken = &sListChannelHandshakesResponse_nextToken
-
-var ListProgramManagementAccountsRequest = &sListProgramManagementAccountsRequest
-var ListProgramManagementAccountsRequest_catalog = &sListProgramManagementAccountsRequest_catalog
-var ListProgramManagementAccountsRequest_maxResults = &sListProgramManagementAccountsRequest_maxResults
-var ListProgramManagementAccountsRequest_displayNames = &sListProgramManagementAccountsRequest_displayNames
-var ListProgramManagementAccountsRequest_programs = &sListProgramManagementAccountsRequest_programs
-var ListProgramManagementAccountsRequest_accountIds = &sListProgramManagementAccountsRequest_accountIds
-var ListProgramManagementAccountsRequest_statuses = &sListProgramManagementAccountsRequest_statuses
-var ListProgramManagementAccountsRequest_sort = &sListProgramManagementAccountsRequest_sort
-var ListProgramManagementAccountsRequest_nextToken = &sListProgramManagementAccountsRequest_nextToken
-var ListProgramManagementAccountsRequest_type = &sListProgramManagementAccountsRequest_type
-
-var ListProgramManagementAccountsResponse = &sListProgramManagementAccountsResponse
-var ListProgramManagementAccountsResponse_items = &sListProgramManagementAccountsResponse_items
-var ListProgramManagementAccountsResponse_nextToken = &sListProgramManagementAccountsResponse_nextToken
-
-var ListRelationshipsRequest = &sListRelationshipsRequest
-var ListRelationshipsRequest_catalog = &sListRelationshipsRequest_catalog
-var ListRelationshipsRequest_maxResults = &sListRelationshipsRequest_maxResults
-var ListRelationshipsRequest_associatedAccountIds = &sListRelationshipsRequest_associatedAccountIds
-var ListRelationshipsRequest_associationTypes = &sListRelationshipsRequest_associationTypes
-var ListRelationshipsRequest_displayNames = &sListRelationshipsRequest_displayNames
-var ListRelationshipsRequest_programManagementAccountIdentifiers = &sListRelationshipsRequest_programManagementAccountIdentifiers
-var ListRelationshipsRequest_sort = &sListRelationshipsRequest_sort
-var ListRelationshipsRequest_nextToken = &sListRelationshipsRequest_nextToken
-
-var ListRelationshipsResponse = &sListRelationshipsResponse
-var ListRelationshipsResponse_items = &sListRelationshipsResponse_items
-var ListRelationshipsResponse_nextToken = &sListRelationshipsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var RejectChannelHandshakeRequest = &sRejectChannelHandshakeRequest
-var RejectChannelHandshakeRequest_catalog = &sRejectChannelHandshakeRequest_catalog
-var RejectChannelHandshakeRequest_identifier = &sRejectChannelHandshakeRequest_identifier
-
-var RejectChannelHandshakeResponse = &sRejectChannelHandshakeResponse
-var RejectChannelHandshakeResponse_channelHandshakeDetail = &sRejectChannelHandshakeResponse_channelHandshakeDetail
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateProgramManagementAccountRequest = &sUpdateProgramManagementAccountRequest
-var UpdateProgramManagementAccountRequest_catalog = &sUpdateProgramManagementAccountRequest_catalog
-var UpdateProgramManagementAccountRequest_identifier = &sUpdateProgramManagementAccountRequest_identifier
-var UpdateProgramManagementAccountRequest_revision = &sUpdateProgramManagementAccountRequest_revision
-var UpdateProgramManagementAccountRequest_displayName = &sUpdateProgramManagementAccountRequest_displayName
-
-var UpdateProgramManagementAccountResponse = &sUpdateProgramManagementAccountResponse
-var UpdateProgramManagementAccountResponse_programManagementAccountDetail = &sUpdateProgramManagementAccountResponse_programManagementAccountDetail
-
-var UpdateRelationshipRequest = &sUpdateRelationshipRequest
-var UpdateRelationshipRequest_catalog = &sUpdateRelationshipRequest_catalog
-var UpdateRelationshipRequest_identifier = &sUpdateRelationshipRequest_identifier
-var UpdateRelationshipRequest_programManagementAccountIdentifier = &sUpdateRelationshipRequest_programManagementAccountIdentifier
-var UpdateRelationshipRequest_revision = &sUpdateRelationshipRequest_revision
-var UpdateRelationshipRequest_displayName = &sUpdateRelationshipRequest_displayName
-var UpdateRelationshipRequest_requestedSupportPlan = &sUpdateRelationshipRequest_requestedSupportPlan
-
-var UpdateRelationshipResponse = &sUpdateRelationshipResponse
-var UpdateRelationshipResponse_relationshipDetail = &sUpdateRelationshipResponse_relationshipDetail
-
-var PartnerCentralChannel = &smithy.ServiceSchema{Schema: &s_PartnerCentralChannel, Version: "2024-03-18"}
+var sKEf6 = s(&iKEf6, nil, &t1, kO, &eKEf6)
+var s7JFy = s(&i7JFy, nil, &t2, kO, &e7JFy)
+var sWxip = s(&iWxip, nil, &t3, kO, &eWxip)
+var s6rvR = s(&i6rvR, nil, &t4, kO, &e6rvR)
+var spIfe = s(&ipIfe, nil, &t5, kO, &epIfe)
+var s1Quv = s(&i1Quv, nil, &t6, kO, &e1Quv)
+var syN0Z = s(&iyN0Z, nil, &t7, kO, &eyN0Z)
+var slYYh = s(&ilYYh, nil, &t8, kO, &elYYh)
+var sOkOa = s(&iOkOa, nil, &t9, kO, &eOkOa)
+var smMi5 = s(&imMi5, nil, &t10, kO, &emMi5)
+var sLT18 = s(&iLT18, nil, &t11, kO, &eLT18)
+var sOyaP = s(&iOyaP, nil, &t12, kO, &eOyaP)
+var ssz8B = s(&isz8B, nil, &t13, kO, &esz8B)
+var sI9QN = s(&iI9QN, nil, &t14, kO, &eI9QN)
+var sGb1C = s(&iGb1C, nil, &t15, kO, &eGb1C)
+var sM9Sf = s(&iM9Sf, nil, &t16, kO, &eM9Sf)
+var s7cMg = s(&i7cMg, nil, &t17, kO, &e7cMg)
+var sTF9d = s(&iTF9d, nil, &t18, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t19, kO, &edZFM)
+var stRjv = s(&itRjv, nil, &t20, kO, &etRjv)
+var sAAL3 = s(&iAAL3, nil, &t21, kO, &eAAL3)
+var sqDLr = s(&iqDLr, nil, nil, kV, &eqDLr)
+var smarC = s(&imarC, &mmarC, nil, kT, &emarC)
+var skE7r = f("id", &iFdmo, nil, nil, ks, &ekE7r)
+var sQYyC = f("arn", &ic9eP, nil, nil, ks, &eQYyC)
+var sbw88 = f("status", &iLetL, &mLetL, nil, ke, &ebw88)
+var srhKV = s(&irhKV, &mrhKV, &t22, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sJlvb = f("reason", &pString, nil, nil, ks, &eJlvb)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &iB6R6, nil, nil, ks, &e9Uku)
+var sMev1 = s(&iMev1, &mMev1, nil, ke, &eMev1)
+var seT8t = f("ENTIRE_ORGANIZATION", &pUnit, nil, nil, kT, &eeT8t)
+var sXXGx = f("SPECIFIC_MEMBER_ACCOUNTS", &pUnit, nil, nil, kT, &eXXGx)
+var sghYo = s(&ighYo, &mghYo, &t23, kT, &eghYo)
+var s9lZB = f("city", &iJWCp, nil, nil, ks, &e9lZB)
+var sWQwL = f("stateOrRegion", &iIxTl, nil, nil, ks, &eWQwL)
+var sluvN = f("postalCode", &idzxD, nil, nil, ks, &eluvN)
+var sNlgt = f("countryCode", &iMJqC, nil, nil, ks, &eNlgt)
+var szbQi = f("addressLine", &ioEIw, nil, nil, ks, &ezbQi)
+var sZHzd = f("addressLine2", &ioEIw, nil, nil, ks, &eZHzd)
+var soEIw = s(&ioEIw, nil, nil, ks, &eoEIw)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sB9Hp = s(&iB9Hp, nil, nil, ks, &eB9Hp)
+var s36Qa = s(&i36Qa, nil, nil, ks, &e36Qa)
+var s8RW8 = s(&i8RW8, &m8RW8, nil, kL, &e8RW8)
+var sGW1Y = f("member", &i36Qa, nil, nil, ks, &eGW1Y)
+var snmOR = s(&inmOR, &mnmOR, nil, ke, &enmOR)
+var sAwdB = f("DOWNSTREAM_SELLER", &pUnit, nil, nil, kT, &eAwdB)
+var sjFho = f("END_CUSTOMER", &pUnit, nil, nil, kT, &ejFho)
+var sG9Vr = f("INTERNAL", &pUnit, nil, nil, kT, &eG9Vr)
+var sDGY7 = f("MANAGED_SERVICES_END_CUSTOMER", &pUnit, nil, nil, kT, &eDGY7)
+var sqpqh = s(&iqpqh, &mqpqh, nil, kL, &eqpqh)
+var sdmyG = f("member", &inmOR, &mnmOR, nil, ke, &edmyG)
+var sDmSj = s(&iDmSj, &mDmSj, nil, kT, &eDmSj)
+var slbjR = f("id", &iytHa, nil, nil, ks, &elbjR)
+var sV1Qc = f("arn", &ic9eP, nil, nil, ks, &eV1Qc)
+var sgfYz = f("status", &ixInv, &mxInv, nil, ke, &egfYz)
+var sLnAZ = f("cancellationReason", &iRbxw, nil, nil, ks, &eLnAZ)
+var shYfp = s(&ihYfp, &mhYfp, nil, kT, &ehYfp)
+var sRXYx = f("id", &iFdmo, nil, nil, ks, &eRXYx)
+var sKTkp = f("arn", &ic9eP, nil, nil, ks, &eKTkp)
+var sjVJq = f("status", &iLetL, &mLetL, nil, ke, &ejVJq)
+var sRbxw = s(&iRbxw, nil, nil, ks, &eRbxw)
+var sefW5 = s(&iefW5, nil, nil, ks, &eefW5)
+var s5dRa = s(&i5dRa, &m5dRa, nil, kT, &e5dRa)
+var srpYf = f("id", &iytHa, nil, nil, ks, &erpYf)
+var svKLd = f("arn", &ic9eP, nil, nil, ks, &evKLd)
+var sGc8o = f("catalog", &iefW5, nil, nil, ks, &eGc8o)
+var s0vCL = f("contractType", &iKxkQ, &mKxkQ, nil, ke, &e0vCL)
+var s7JDd = f("status", &ixInv, &mxInv, nil, ke, &e7JDd)
+var s7dpd = f("createdAt", &iQBxG, nil, &t24, kt, &e7dpd)
+var szUeD = f("updatedAt", &iQBxG, nil, &t24, kt, &ezUeD)
+var soipX = f("respondedAt", &iQBxG, nil, &t24, kt, &eoipX)
+var s1n05 = f("cancellationReason", &iRbxw, nil, nil, ks, &e1n05)
+var sDegb = f("details", &iuTuz, &muTuz, nil, kU, &eDegb)
+var suTuz = s(&iuTuz, &muTuz, nil, kU, &euTuz)
+var s9XVR = f("managedServicesAttestationDetails", &iSenL, &mSenL, nil, kT, &e9XVR)
+var sytHa = s(&iytHa, nil, nil, ks, &eytHa)
+var sLOh3 = s(&iLOh3, nil, nil, ks, &eLOh3)
+var s0E23 = s(&i0E23, nil, &t23, ks, &e0E23)
+var spcXn = s(&ipcXn, &mpcXn, nil, kL, &epcXn)
+var sh2UF = f("member", &i0E23, nil, &t25, ks, &eh2UF)
+var sGcYI = s(&iGcYI, &mGcYI, nil, kU, &eGcYI)
+var swAwc = f("managedServicesAttestationPayload", &iRF2B, &mRF2B, nil, kT, &ewAwc)
+var sdqUK = s(&idqUK, nil, &t23, ks, &edqUK)
+var sXCjd = s(&iXCjd, nil, &t23, ks, &eXCjd)
+var sxInv = s(&ixInv, &mxInv, nil, ke, &exInv)
+var sumeM = f("PENDING", &pUnit, nil, nil, kT, &eumeM)
+var saeOj = f("ACCEPTED", &pUnit, nil, nil, kT, &eaeOj)
+var sDwO3 = f("EXPIRED", &pUnit, nil, nil, kT, &eDwO3)
+var s06wN = f("CANCELED", &pUnit, nil, nil, kT, &e06wN)
+var sLkZM = f("INACTIVE", &pUnit, nil, nil, kT, &eLkZM)
+var sScEf = s(&iScEf, &mScEf, nil, kL, &eScEf)
+var sdvl6 = f("member", &ixInv, &mxInv, nil, ke, &edvl6)
+var sQVhp = s(&iQVhp, &mQVhp, nil, kL, &eQVhp)
+var sWjV6 = f("member", &i6okY, &m6okY, nil, kT, &eWjV6)
+var s6okY = s(&i6okY, &m6okY, nil, kT, &e6okY)
+var sRCrK = f("id", &iytHa, nil, nil, ks, &eRCrK)
+var s5ZPL = f("arn", &ic9eP, nil, nil, ks, &e5ZPL)
+var sbNgS = f("catalog", &iefW5, nil, nil, ks, &ebNgS)
+var s1cwf = f("contractType", &iKxkQ, &mKxkQ, nil, ke, &e1cwf)
+var sdkjP = f("status", &ixInv, &mxInv, nil, ke, &edkjP)
+var s7n9F = f("createdAt", &iQBxG, nil, &t24, kt, &e7n9F)
+var scM2y = f("updatedAt", &iQBxG, nil, &t24, kt, &ecM2y)
+var sXju4 = f("respondedAt", &iQBxG, nil, &t24, kt, &eXju4)
+var sbDk9 = f("details", &i0oKV, &m0oKV, nil, kU, &ebDk9)
+var s0oKV = s(&i0oKV, &m0oKV, nil, kU, &e0oKV)
+var smyxz = f("managedServicesAttestationDetails", &iB6zg, &mB6zg, nil, kT, &emyxz)
+var sKxkQ = s(&iKxkQ, &mKxkQ, nil, ke, &eKxkQ)
+var s24eo = f("MANAGED_SERVICES_ATTESTATION", &pUnit, nil, nil, kT, &e24eo)
+var sFdmo = s(&iFdmo, nil, nil, ks, &eFdmo)
+var sWgtc = s(&iWgtc, nil, nil, ks, &eWgtc)
+var s6mJ9 = s(&i6mJ9, &m6mJ9, nil, kU, &e6mJ9)
+var sWVjX = f("startServicePeriodPayload", &invdR, &mnvdR, nil, kT, &eWVjX)
+var sdf8J = f("revokeServicePeriodPayload", &ieNyE, &meNyE, nil, kT, &edf8J)
+var sc1ps = s(&ic1ps, &mc1ps, nil, kL, &ec1ps)
+var s5maf = f("member", &i2Fx2, &m2Fx2, nil, kT, &e5maf)
+var s2Fx2 = s(&i2Fx2, &m2Fx2, nil, kT, &e2Fx2)
+var shOVn = f("id", &iFdmo, nil, nil, ks, &ehOVn)
+var sOLvx = f("arn", &ic9eP, nil, nil, ks, &eOLvx)
+var s7HT5 = f("catalog", &iefW5, nil, nil, ks, &e7HT5)
+var sAtJr = f("handshakeType", &ioSxJ, &moSxJ, nil, ke, &eAtJr)
+var sG9Qk = f("ownerAccountId", &iB6R6, nil, nil, ks, &eG9Qk)
+var sxNq5 = f("senderAccountId", &iB6R6, nil, nil, ks, &exNq5)
+var sratU = f("senderDisplayName", &iXeCI, nil, nil, ks, &eratU)
+var soSIY = f("receiverAccountId", &iB6R6, nil, nil, ks, &eoSIY)
+var sa39n = f("associatedResourceId", &iB9Hp, nil, nil, ks, &ea39n)
+var srhHY = f("detail", &iHZRT, &mHZRT, nil, kU, &erhHY)
+var sFtLn = f("createdAt", &iQBxG, nil, &t24, kt, &eFtLn)
+var sMLbL = f("updatedAt", &iQBxG, nil, &t24, kt, &eMLbL)
+var swWa8 = f("status", &iLetL, &mLetL, nil, ke, &ewWa8)
+var sJWCp = s(&iJWCp, nil, nil, ks, &eJWCp)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t26, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sMJqC = s(&iMJqC, nil, nil, ks, &eMJqC)
+var smeGh = s(&imeGh, &mmeGh, nil, ke, &emeGh)
+var sNCBu = f("ENTIRE_ORGANIZATION", &pUnit, nil, nil, kT, &eNCBu)
+var sgygJ = f("MANAGEMENT_ACCOUNT_ONLY", &pUnit, nil, nil, kT, &egygJ)
+var sbrLk = s(&ibrLk, &mbrLk, nil, kT, &ebrLk)
+var st4y2 = f("id", &iytHa, nil, nil, ks, &et4y2)
+var spn7o = f("arn", &ic9eP, nil, nil, ks, &epn7o)
+var spbMM = s(&ipbMM, &mpbMM, nil, kT, &epbMM)
+var scdbB = f("id", &iFdmo, nil, nil, ks, &ecdbB)
+var syQcK = f("arn", &ic9eP, nil, nil, ks, &eyQcK)
+var sR656 = s(&iR656, &mR656, nil, kT, &eR656)
+var s3hlz = f("id", &iYgqo, nil, nil, ks, &e3hlz)
+var sXQEl = f("arn", &ic9eP, nil, nil, ks, &eXQEl)
+var stuSP = s(&ituSP, &mtuSP, nil, kT, &etuSP)
+var sdJQz = f("arn", &ic9eP, nil, nil, ks, &edJQz)
+var sGADj = f("id", &idFEY, nil, nil, ks, &eGADj)
+var sQBxG = s(&iQBxG, nil, &t27, kt, &eQBxG)
+var sHZRT = s(&iHZRT, &mHZRT, nil, kU, &eHZRT)
+var so8o4 = f("startServicePeriodHandshakeDetail", &i8kle, &m8kle, nil, kT, &eo8o4)
+var s4ibT = f("revokeServicePeriodHandshakeDetail", &i5Fu5, &m5Fu5, nil, kT, &e4ibT)
+var sCq0m = f("programManagementAccountHandshakeDetail", &imQzs, &mmQzs, nil, kT, &eCq0m)
+var sLetL = s(&iLetL, &mLetL, nil, ke, &eLetL)
+var sWT9G = f("PENDING", &pUnit, nil, nil, kT, &eWT9G)
+var s0kep = f("ACCEPTED", &pUnit, nil, nil, kT, &e0kep)
+var swjty = f("REJECTED", &pUnit, nil, nil, kT, &ewjty)
+var sm85K = f("CANCELED", &pUnit, nil, nil, kT, &em85K)
+var slHp6 = f("EXPIRED", &pUnit, nil, nil, kT, &elHp6)
+var sYLPi = s(&iYLPi, &mYLPi, nil, kL, &eYLPi)
+var se9ft = f("member", &iLetL, &mLetL, nil, ke, &ee9ft)
+var soSxJ = s(&ioSxJ, &moSxJ, nil, ke, &eoSxJ)
+var sWyIf = f("START_SERVICE_PERIOD", &pUnit, nil, nil, kT, &eWyIf)
+var swPxE = f("REVOKE_SERVICE_PERIOD", &pUnit, nil, nil, kT, &ewPxE)
+var svlBy = f("PROGRAM_MANAGEMENT_ACCOUNT", &pUnit, nil, nil, kT, &evlBy)
+var sw1MU = s(&iw1MU, &mw1MU, &t28, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sjoR5 = s(&ijoR5, &mjoR5, nil, kU, &ejoR5)
+var sjLpd = f("managedServicesAttestationTypeFilters", &ieReR, &meReR, nil, kT, &ejLpd)
+var sv687 = s(&iv687, &mv687, nil, kU, &ev687)
+var sLsMH = f("managedServicesAttestationTypeSort", &i61nB, &m61nB, nil, kT, &eLsMH)
+var sGoMC = s(&iGoMC, &mGoMC, nil, kU, &eGoMC)
+var sp2r7 = f("startServicePeriodTypeFilters", &i1tmc, &m1tmc, nil, kT, &ep2r7)
+var sqA2R = f("revokeServicePeriodTypeFilters", &il0tF, &ml0tF, nil, kT, &eqA2R)
+var szo9O = f("programManagementAccountTypeFilters", &iNbuY, &mNbuY, nil, kT, &ezo9O)
+var sWl0N = s(&iWl0N, &mWl0N, nil, kU, &eWl0N)
+var sRd2f = f("startServicePeriodTypeSort", &ikmWb, &mkmWb, nil, kT, &eRd2f)
+var sBt2W = f("revokeServicePeriodTypeSort", &i8aEP, &m8aEP, nil, kT, &eBt2W)
+var s0Okp = f("programManagementAccountTypeSort", &ic8eo, &mc8eo, nil, kT, &e0Okp)
+var sXNYJ = s(&iXNYJ, &mXNYJ, nil, kT, &eXNYJ)
+var sBlaI = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &eBlaI)
+var sIEWK = f("sortBy", &ijUYg, &mjUYg, nil, ke, &eIEWK)
+var sjUYg = s(&ijUYg, &mjUYg, nil, ke, &ejUYg)
+var sOpOd = f("UPDATED_AT", &pUnit, nil, nil, kT, &eOpOd)
+var sKlxL = s(&iKlxL, &mKlxL, nil, kT, &eKlxL)
+var sivFb = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &eivFb)
+var sDgAY = f("sortBy", &iiw4j, &miw4j, nil, ke, &eDgAY)
+var siw4j = s(&iiw4j, &miw4j, nil, ke, &eiw4j)
+var sAFJn = f("UPDATED_AT", &pUnit, nil, nil, kT, &eAFJn)
+var sSenL = s(&iSenL, &mSenL, nil, kT, &eSenL)
+var sIXOO = f("legalEntityName", &i0E23, nil, &t25, ks, &eIXOO)
+var s11be = f("relationshipIdentifier", &isDdQ, nil, nil, ks, &e11be)
+var srzMv = f("programManagementAccountIdentifier", &iyC1a, nil, nil, ks, &erzMv)
+var scL6q = f("memberAccountIds", &i0qhS, &m0qhS, nil, kL, &ecL6q)
+var s5BRN = f("endDate", &iQBxG, nil, &t24, kt, &e5BRN)
+var sAjye = f("supportedServices", &iIZ7B, &mIZ7B, nil, kL, &eAjye)
+var ssEIe = f("signatoryName", &iXCjd, nil, &t25, ks, &esEIe)
+var sTEhs = f("signatoryEmail", &idqUK, nil, &t25, ks, &eTEhs)
+var saequ = f("legalEntityAddress", &ighYo, &mghYo, &t25, kT, &eaequ)
+var sRF2B = s(&iRF2B, &mRF2B, nil, kT, &eRF2B)
+var sxQhj = f("legalEntityName", &i0E23, nil, &t25, ks, &exQhj)
+var saFHa = f("relationshipIdentifier", &isDdQ, nil, nil, ks, &eaFHa)
+var sSUvc = f("programManagementAccountIdentifier", &iyC1a, nil, nil, ks, &eSUvc)
+var sFJte = f("memberAccountIds", &i0qhS, &m0qhS, nil, kL, &eFJte)
+var sVNlT = f("endDate", &iQBxG, nil, &t24, kt, &eVNlT)
+var shB9B = f("supportedServices", &iIZ7B, &mIZ7B, nil, kL, &ehB9B)
+var sqLsE = f("legalEntityAddress", &ighYo, &mghYo, &t25, kT, &eqLsE)
+var sLIUs = f("signatoryName", &iXCjd, nil, &t25, ks, &eLIUs)
+var sgkvM = f("signatoryEmail", &idqUK, nil, &t25, ks, &egkvM)
+var sB6zg = s(&iB6zg, &mB6zg, nil, kT, &eB6zg)
+var s1hBZ = f("legalEntityName", &i0E23, nil, &t25, ks, &e1hBZ)
+var s78UQ = f("relationshipIdentifier", &isDdQ, nil, nil, ks, &e78UQ)
+var s9w5i = f("programManagementAccountIdentifier", &iyC1a, nil, nil, ks, &e9w5i)
+var sqX3v = f("memberAccountIds", &i0qhS, &m0qhS, nil, kL, &eqX3v)
+var sW558 = f("endDate", &iQBxG, nil, &t24, kt, &eW558)
+var sZdYc = f("supportedServices", &iIZ7B, &mIZ7B, nil, kL, &eZdYc)
+var seReR = s(&ieReR, &meReR, nil, kT, &eeReR)
+var sLo7v = f("relationshipIdentifiers", &iKL6M, &mKL6M, nil, kL, &eLo7v)
+var sEpCe = f("legalEntityNames", &ipcXn, &mpcXn, nil, kL, &eEpCe)
+var s61nB = s(&i61nB, &m61nB, nil, kT, &e61nB)
+var spnPu = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &epnPu)
+var sKJhX = f("sortBy", &ibM7w, &mbM7w, nil, ke, &eKJhX)
+var sbM7w = s(&ibM7w, &mbM7w, nil, ke, &ebM7w)
+var sQQl0 = f("UPDATED_AT", &pUnit, nil, nil, kT, &eQQl0)
+var sjCi3 = s(&ijCi3, &mjCi3, nil, ke, &ejCi3)
+var sj4A8 = f("MONITORING", &pUnit, nil, nil, kT, &ej4A8)
+var sHIn7 = f("PATCHING", &pUnit, nil, nil, kT, &eHIn7)
+var sfNk0 = f("SECURITY", &pUnit, nil, nil, kT, &efNk0)
+var sFwMN = f("BACKUP_AND_DISASTER_RECOVERY", &pUnit, nil, nil, kT, &eFwMN)
+var sRlCy = f("FINANCIAL_OPERATIONS", &pUnit, nil, nil, kT, &eRlCy)
+var sHSbM = f("INFRASTRUCTURE_AS_CODE_AND_AUTOMATION", &pUnit, nil, nil, kT, &eHSbM)
+var st0GM = f("WELL_ARCHITECTED", &pUnit, nil, nil, kT, &et0GM)
+var sUaYL = f("ARTIFICIAL_INTELLIGENCE_AND_MACHINE_LEARNING_OPERATIONS", &pUnit, nil, nil, kT, &eUaYL)
+var sIZ7B = s(&iIZ7B, &mIZ7B, nil, kL, &eIZ7B)
+var sWagY = f("member", &ijCi3, &mjCi3, nil, ke, &eWagY)
+var s0qhS = s(&i0qhS, &m0qhS, nil, kL, &e0qhS)
+var setjG = f("member", &iB6R6, nil, nil, ks, &eetjG)
+var s4UEd = s(&i4UEd, nil, nil, ks, &e4UEd)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var skHeZ = s(&ikHeZ, nil, nil, ks, &ekHeZ)
+var sX0ys = s(&iX0ys, &mX0ys, nil, ke, &eX0ys)
+var sS0F3 = f("SENDER", &pUnit, nil, nil, kT, &eS0F3)
+var smDZ7 = f("RECEIVER", &pUnit, nil, nil, kT, &emDZ7)
+var shXGv = s(&ihXGv, &mhXGv, nil, kT, &ehXGv)
+var snN4Q = f("coverage", &imeGh, &mmeGh, nil, ke, &enN4Q)
+var s75Qt = f("provider", &iDMMn, &mDMMn, nil, ke, &e75Qt)
+var sZrzs = f("tamLocation", &pString, nil, nil, ks, &eZrzs)
+var sXeCI = s(&iXeCI, nil, nil, ks, &eXeCI)
+var sdzxD = s(&idzxD, nil, nil, ks, &edzxD)
+var sCbxU = s(&iCbxU, &mCbxU, nil, ke, &eCbxU)
+var sxjkq = f("SOLUTION_PROVIDER", &pUnit, nil, nil, kT, &exjkq)
+var s9bf8 = f("DISTRIBUTION", &pUnit, nil, nil, kT, &e9bf8)
+var sHwFS = f("DISTRIBUTION_SELLER", &pUnit, nil, nil, kT, &eHwFS)
+var s1lni = f("MANAGED_SERVICES_PROVIDER", &pUnit, nil, nil, kT, &e1lni)
+var sPi63 = s(&iPi63, &mPi63, nil, kL, &ePi63)
+var srZ0n = f("member", &iCbxU, &mCbxU, nil, ke, &erZ0n)
+var snq2q = s(&inq2q, nil, nil, ks, &enq2q)
+var sRbP2 = s(&iRbP2, &mRbP2, nil, kL, &eRbP2)
+var scj0j = f("member", &inq2q, nil, nil, ks, &ecj0j)
+var smQzs = s(&imQzs, &mmQzs, nil, kT, &emQzs)
+var sH9Ms = f("program", &iCbxU, &mCbxU, nil, ke, &eH9Ms)
+var sYgqo = s(&iYgqo, nil, nil, ks, &eYgqo)
+var syC1a = s(&iyC1a, nil, nil, ks, &eyC1a)
+var sL5Ol = s(&iL5Ol, &mL5Ol, nil, kL, &eL5Ol)
+var smUC4 = f("member", &iyC1a, nil, nil, ks, &emUC4)
+var sGOEq = s(&iGOEq, &mGOEq, nil, ke, &eGOEq)
+var s7coI = f("PENDING", &pUnit, nil, nil, kT, &e7coI)
+var sS1TT = f("ACTIVE", &pUnit, nil, nil, kT, &eS1TT)
+var sVpPw = f("INACTIVE", &pUnit, nil, nil, kT, &eVpPw)
+var sT79s = s(&iT79s, &mT79s, nil, kL, &eT79s)
+var spUa0 = f("member", &iGOEq, &mGOEq, nil, ke, &epUa0)
+var sfEfp = s(&ifEfp, &mfEfp, nil, kL, &efEfp)
+var sZHWZ = f("member", &iWgqc, &mWgqc, nil, kT, &eZHWZ)
+var sWgqc = s(&iWgqc, &mWgqc, nil, kT, &eWgqc)
+var sUImC = f("id", &iYgqo, nil, nil, ks, &eUImC)
+var sQZ2N = f("revision", &i9bDr, nil, nil, ks, &eQZ2N)
+var s4t0A = f("catalog", &iefW5, nil, nil, ks, &e4t0A)
+var slyFx = f("program", &iCbxU, &mCbxU, nil, ke, &elyFx)
+var slCUy = f("displayName", &inq2q, nil, nil, ks, &elCUy)
+var sJWG8 = f("accountId", &iB6R6, nil, nil, ks, &eJWG8)
+var sYIGs = f("arn", &ic9eP, nil, nil, ks, &eYIGs)
+var sOaSL = f("createdAt", &iQBxG, nil, &t24, kt, &eOaSL)
+var s0rIp = f("updatedAt", &iQBxG, nil, &t24, kt, &e0rIp)
+var slQso = f("startDate", &iQBxG, nil, &t24, kt, &elQso)
+var sECvR = f("status", &iGOEq, &mGOEq, nil, ke, &eECvR)
+var sbJ6o = f("type", &iolri, &molri, nil, ke, &ebJ6o)
+var solri = s(&iolri, &molri, nil, ke, &eolri)
+var shkDb = f("RESALE_BILLING_TRANSFER", &pUnit, nil, nil, kT, &ehkDb)
+var sVfTi = f("MANAGED_SERVICES", &pUnit, nil, nil, kT, &eVfTi)
+var sNbuY = s(&iNbuY, &mNbuY, nil, kT, &eNbuY)
+var sazFc = f("programs", &iPi63, &mPi63, nil, kL, &eazFc)
+var sc8eo = s(&ic8eo, &mc8eo, nil, kT, &ec8eo)
+var sa3Fi = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &ea3Fi)
+var s9Ril = f("sortBy", &iDRG6, &mDRG6, nil, ke, &e9Ril)
+var sDRG6 = s(&iDRG6, &mDRG6, nil, ke, &eDRG6)
+var sLGyS = f("UPDATED_AT", &pUnit, nil, nil, kT, &eLGyS)
+var sDMMn = s(&iDMMn, &mDMMn, nil, ke, &eDMMn)
+var sJKCz = f("DISTRIBUTOR", &pUnit, nil, nil, kT, &eJKCz)
+var sMB0h = f("DISTRIBUTION_SELLER", &pUnit, nil, nil, kT, &eMB0h)
+var snqjJ = s(&inqjJ, &mnqjJ, nil, kT, &enqjJ)
+var sJa3p = f("id", &iFdmo, nil, nil, ks, &eJa3p)
+var sLvSR = f("arn", &ic9eP, nil, nil, ks, &eLvSR)
+var sqb2w = f("status", &iLetL, &mLetL, nil, ke, &eqb2w)
+var sezHR = s(&iezHR, &mezHR, nil, kT, &eezHR)
+var sEEB3 = f("arn", &ic9eP, nil, nil, ks, &eEEB3)
+var sPWtP = f("id", &idFEY, nil, nil, ks, &ePWtP)
+var sJG13 = f("revision", &i9bDr, nil, nil, ks, &eJG13)
+var s0KOp = f("catalog", &iefW5, nil, nil, ks, &e0KOp)
+var svdFX = f("associationType", &inmOR, &mnmOR, nil, ke, &evdFX)
+var s2faN = f("programManagementAccountId", &iYgqo, nil, nil, ks, &e2faN)
+var sHua0 = f("associatedAccountId", &iB6R6, nil, nil, ks, &eHua0)
+var sE0PX = f("displayName", &ijTlK, nil, nil, ks, &eE0PX)
+var sKqJb = f("resaleAccountModel", &iBPda, &mBPda, nil, ke, &eKqJb)
+var sILV6 = f("sector", &ipJSo, &mpJSo, nil, ke, &eILV6)
+var sUxaj = f("accountScope", &iMev1, &mMev1, nil, ke, &eUxaj)
+var sJZHW = f("channelContractId", &iytHa, nil, nil, ks, &eJZHW)
+var svQzs = f("createdAt", &iQBxG, nil, &t24, kt, &evQzs)
+var sONMc = f("updatedAt", &iQBxG, nil, &t24, kt, &eONMc)
+var sDEKp = f("startDate", &iQBxG, nil, &t24, kt, &eDEKp)
+var sHAET = f("endDate", &iQBxG, nil, &t24, kt, &eHAET)
+var sjTlK = s(&ijTlK, nil, nil, ks, &ejTlK)
+var sCoEd = s(&iCoEd, &mCoEd, nil, kL, &eCoEd)
+var sFgNO = f("member", &ijTlK, nil, nil, ks, &eFgNO)
+var sdFEY = s(&idFEY, nil, nil, ks, &edFEY)
+var ssDdQ = s(&isDdQ, nil, nil, ks, &esDdQ)
+var sKL6M = s(&iKL6M, &mKL6M, nil, kL, &eKL6M)
+var s7yN3 = f("member", &isDdQ, nil, nil, ks, &e7yN3)
+var svWwU = s(&ivWwU, &mvWwU, nil, kL, &evWwU)
+var saeSF = f("member", &i9oyM, &m9oyM, nil, kT, &eaeSF)
+var s9oyM = s(&i9oyM, &m9oyM, nil, kT, &e9oyM)
+var sGfzv = f("arn", &ic9eP, nil, nil, ks, &eGfzv)
+var s9wnV = f("id", &idFEY, nil, nil, ks, &e9wnV)
+var sOlU4 = f("revision", &i9bDr, nil, nil, ks, &eOlU4)
+var srNXG = f("catalog", &iefW5, nil, nil, ks, &erNXG)
+var sGWuZ = f("associationType", &inmOR, &mnmOR, nil, ke, &eGWuZ)
+var sJXjx = f("programManagementAccountId", &iYgqo, nil, nil, ks, &eJXjx)
+var st7zr = f("associatedAccountId", &iB6R6, nil, nil, ks, &et7zr)
+var sxwJd = f("displayName", &ijTlK, nil, nil, ks, &exwJd)
+var sQRjj = f("sector", &ipJSo, &mpJSo, nil, ke, &eQRjj)
+var si5ZF = f("createdAt", &iQBxG, nil, &t24, kt, &ei5ZF)
+var sqx2Q = f("updatedAt", &iQBxG, nil, &t24, kt, &eqx2Q)
+var sVrcp = f("startDate", &iQBxG, nil, &t24, kt, &eVrcp)
+var sBPda = s(&iBPda, &mBPda, nil, ke, &eBPda)
+var sWwkq = f("DISTRIBUTOR", &pUnit, nil, nil, kT, &eWwkq)
+var sRNbB = f("END_CUSTOMER", &pUnit, nil, nil, kT, &eRNbB)
+var sKDKy = f("SOLUTION_PROVIDER", &pUnit, nil, nil, kT, &eKDKy)
+var sUBAF = s(&iUBAF, &mUBAF, nil, kT, &eUBAF)
+var seVB9 = f("coverage", &imeGh, &mmeGh, nil, ke, &eeVB9)
+var sWbjY = f("tamLocation", &pString, nil, nil, ks, &eWbjY)
+var sKUTn = f("chargeAccountId", &iB6R6, nil, nil, ks, &eKUTn)
+var sAsvF = s(&iAsvF, &mAsvF, nil, kT, &eAsvF)
+var s0qDI = f("coverage", &imeGh, &mmeGh, nil, ke, &e0qDI)
+var ssWQY = f("tamLocation", &pString, nil, nil, ks, &esWQY)
+var sBjAC = f("chargeAccountId", &iB6R6, nil, nil, ks, &eBjAC)
+var svunP = s(&ivunP, &mvunP, &t29, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var s9bDr = s(&i9bDr, nil, nil, ks, &e9bDr)
+var s5Fu5 = s(&i5Fu5, &m5Fu5, nil, kT, &e5Fu5)
+var sYME8 = f("note", &ikHeZ, nil, nil, ks, &eYME8)
+var sPhIR = f("servicePeriodType", &iNcdJ, &mNcdJ, nil, ke, &ePhIR)
+var sYndK = f("minimumNoticeDays", &i4UEd, nil, nil, ks, &eYndK)
+var smvgb = f("startDate", &iQBxG, nil, &t24, kt, &emvgb)
+var sfNkd = f("endDate", &iQBxG, nil, &t24, kt, &efNkd)
+var seNyE = s(&ieNyE, &meNyE, nil, kT, &eeNyE)
+var sply2 = f("programManagementAccountIdentifier", &iyC1a, nil, nil, ks, &eply2)
+var sF5IC = f("note", &ikHeZ, nil, nil, ks, &eF5IC)
+var sl0tF = s(&il0tF, &ml0tF, nil, kT, &el0tF)
+var s60Y8 = f("servicePeriodTypes", &iFmDy, &mFmDy, nil, kL, &e60Y8)
+var s8aEP = s(&i8aEP, &m8aEP, nil, kT, &e8aEP)
+var slGXa = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &elGXa)
+var sj3ft = f("sortBy", &i49qR, &m49qR, nil, ke, &ej3ft)
+var s49qR = s(&i49qR, &m49qR, nil, ke, &e49qR)
+var ssVCj = f("UPDATED_AT", &pUnit, nil, nil, kT, &esVCj)
+var spJSo = s(&ipJSo, &mpJSo, nil, ke, &epJSo)
+var sKlxP = f("COMMERCIAL", &pUnit, nil, nil, kT, &eKlxP)
+var shiYk = f("GOVERNMENT", &pUnit, nil, nil, kT, &ehiYk)
+var scoo9 = f("GOVERNMENT_EXCEPTION", &pUnit, nil, nil, kT, &ecoo9)
+var sNcdJ = s(&iNcdJ, &mNcdJ, nil, ke, &eNcdJ)
+var suFVm = f("MINIMUM_NOTICE_PERIOD", &pUnit, nil, nil, kT, &euFVm)
+var skSW5 = f("FIXED_COMMITMENT_PERIOD", &pUnit, nil, nil, kT, &ekSW5)
+var sFmDy = s(&iFmDy, &mFmDy, nil, kL, &eFmDy)
+var swGBd = f("member", &iNcdJ, &mNcdJ, nil, ke, &ewGBd)
+var s0a0b = s(&i0a0b, &m0a0b, &t30, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
+var s8kle = s(&i8kle, &m8kle, nil, kT, &e8kle)
+var s95KL = f("note", &ikHeZ, nil, nil, ks, &e95KL)
+var sxjgk = f("servicePeriodType", &iNcdJ, &mNcdJ, nil, ke, &exjgk)
+var s9H4l = f("minimumNoticeDays", &i4UEd, nil, nil, ks, &e9H4l)
+var sSXCB = f("startDate", &iQBxG, nil, &t24, kt, &eSXCB)
+var sWNrX = f("endDate", &iQBxG, nil, &t24, kt, &eWNrX)
+var snvdR = s(&invdR, &mnvdR, nil, kT, &envdR)
+var sSfdL = f("programManagementAccountIdentifier", &iyC1a, nil, nil, ks, &eSfdL)
+var sB5qq = f("note", &ikHeZ, nil, nil, ks, &eB5qq)
+var srcef = f("servicePeriodType", &iNcdJ, &mNcdJ, nil, ke, &ercef)
+var s3Nj7 = f("minimumNoticeDays", &i4UEd, nil, nil, ks, &e3Nj7)
+var sefYh = f("endDate", &iQBxG, nil, &t24, kt, &eefYh)
+var s1tmc = s(&i1tmc, &m1tmc, nil, kT, &e1tmc)
+var sZo86 = f("servicePeriodTypes", &iFmDy, &mFmDy, nil, kL, &eZo86)
+var skmWb = s(&ikmWb, &mkmWb, nil, kT, &ekmWb)
+var saJOo = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &eaJOo)
+var sTAX1 = f("sortBy", &iUKzi, &mUKzi, nil, ke, &eTAX1)
+var sUKzi = s(&iUKzi, &mUKzi, nil, ke, &eUKzi)
+var shkQ1 = f("UPDATED_AT", &pUnit, nil, nil, kT, &ehkQ1)
+var sIxTl = s(&iIxTl, nil, nil, ks, &eIxTl)
+var syacI = s(&iyacI, &myacI, nil, kU, &eyacI)
+var sm66T = f("resoldEnterprise", &iUBAF, &mUBAF, nil, kT, &em66T)
+var sVgGr = f("partnerLedSupport", &ihXGv, &mhXGv, nil, kT, &eVgGr)
+var sAoxh = f("resoldUnifiedOperations", &iAsvF, &mAsvF, nil, kT, &eAoxh)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var s1CE1 = s(&i1CE1, nil, nil, ks, &e1CE1)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t31, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var sY6ZU = s(&iY6ZU, &mY6ZU, nil, kT, &eY6ZU)
+var sEIYt = f("id", &iYgqo, nil, nil, ks, &eEIYt)
+var sZLzN = f("arn", &ic9eP, nil, nil, ks, &eZLzN)
+var shsFZ = f("revision", &i9bDr, nil, nil, ks, &ehsFZ)
+var s4yoC = f("displayName", &inq2q, nil, nil, ks, &e4yoC)
+var stP72 = s(&itP72, &mtP72, nil, kT, &etP72)
+var sgC5p = f("arn", &ic9eP, nil, nil, ks, &egC5p)
+var sGczq = f("id", &idFEY, nil, nil, ks, &eGczq)
+var sydCN = f("revision", &i9bDr, nil, nil, ks, &eydCN)
+var sECCf = f("displayName", &ijTlK, nil, nil, ks, &eECCf)
+var sOfYK = s(&iOfYK, &mOfYK, &t32, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sxVio = f("code", &pString, nil, nil, ks, &exVio)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var s5cno = f("REQUEST_VALIDATION_FAILED", &pUnit, nil, nil, kT, &e5cno)
+var shOBy = f("BUSINESS_VALIDATION_FAILED", &pUnit, nil, nil, kT, &ehOBy)
+var st7nW = s(&it7nW, &mt7nW, nil, kT, &et7nW)
+var s9ZFl = f("catalog", &iefW5, nil, nil, ks, &e9ZFl)
+var syYbE = f("identifier", &iWgtc, nil, nil, ks, &eyYbE)
+var s3GA5 = s(&i3GA5, &m3GA5, nil, kT, &e3GA5)
+var sQuR6 = f("channelHandshakeDetail", &imarC, &mmarC, nil, kT, &eQuR6)
+var sl6yP = s(&il6yP, &ml6yP, nil, kT, &el6yP)
+var sQcvv = f("catalog", &iefW5, nil, nil, ks, &eQcvv)
+var sfRS5 = f("identifier", &iLOh3, nil, nil, ks, &efRS5)
+var sccas = f("reason", &iRbxw, nil, nil, ks, &eccas)
+var s1h7s = f("clientToken", &iMQq9, nil, nil, ks, &e1h7s)
+var sdIY6 = s(&idIY6, &mdIY6, nil, kT, &edIY6)
+var sY5WU = f("channelContractDetail", &iDmSj, &mDmSj, nil, kT, &eY5WU)
+var suUh8 = s(&iuUh8, &muUh8, nil, kT, &euUh8)
+var so35c = f("catalog", &iefW5, nil, nil, ks, &eo35c)
+var sK2OM = f("identifier", &iWgtc, nil, nil, ks, &eK2OM)
+var s3SOP = s(&i3SOP, &m3SOP, nil, kT, &e3SOP)
+var sbsrL = f("channelHandshakeDetail", &ihYfp, &mhYfp, nil, kT, &ebsrL)
+var sogd8 = s(&iogd8, &mogd8, nil, kT, &eogd8)
+var sSwm7 = f("contractType", &iKxkQ, &mKxkQ, nil, ke, &eSwm7)
+var se1SW = f("catalog", &iefW5, nil, nil, ks, &ee1SW)
+var slCW9 = f("payload", &iGcYI, &mGcYI, nil, kU, &elCW9)
+var syt9X = f("clientToken", &iMQq9, nil, nil, ks, &eyt9X)
+var sdwJt = f("tags", &ivT8A, &mvT8A, nil, kL, &edwJt)
+var sFg3b = s(&iFg3b, &mFg3b, nil, kT, &eFg3b)
+var sbnKA = f("channelContractDetail", &ibrLk, &mbrLk, nil, kT, &ebnKA)
+var suW1O = s(&iuW1O, &muW1O, nil, kT, &euW1O)
+var sk6RW = f("handshakeType", &ioSxJ, &moSxJ, nil, ke, &ek6RW)
+var s8goC = f("catalog", &iefW5, nil, nil, ks, &e8goC)
+var sEzCS = f("associatedResourceIdentifier", &i36Qa, nil, nil, ks, &eEzCS)
+var ss8Ky = f("payload", &i6mJ9, &m6mJ9, nil, kU, &es8Ky)
+var sB4LB = f("clientToken", &iMQq9, nil, nil, ks, &eB4LB)
+var sXXFs = f("tags", &ivT8A, &mvT8A, nil, kL, &eXXFs)
+var sPvSy = s(&iPvSy, &mPvSy, nil, kT, &ePvSy)
+var sv0gs = f("channelHandshakeDetail", &ipbMM, &mpbMM, nil, kT, &ev0gs)
+var sOjoz = s(&iOjoz, &mOjoz, nil, kT, &eOjoz)
+var sJfQg = f("catalog", &iefW5, nil, nil, ks, &eJfQg)
+var sxfWG = f("program", &iCbxU, &mCbxU, nil, ke, &exfWG)
+var sWnYW = f("displayName", &inq2q, nil, nil, ks, &eWnYW)
+var skgoG = f("accountId", &iB6R6, nil, nil, ks, &ekgoG)
+var sz1yx = f("clientToken", &iMQq9, nil, nil, ks, &ez1yx)
+var scjpD = f("tags", &ivT8A, &mvT8A, nil, kL, &ecjpD)
+var szlyP = f("type", &iolri, &molri, nil, ke, &ezlyP)
+var srYFe = s(&irYFe, &mrYFe, nil, kT, &erYFe)
+var s8g2l = f("programManagementAccountDetail", &iR656, &mR656, nil, kT, &e8g2l)
+var stej6 = s(&itej6, &mtej6, nil, kT, &etej6)
+var s1rE3 = f("catalog", &iefW5, nil, nil, ks, &e1rE3)
+var s5oCb = f("associationType", &inmOR, &mnmOR, nil, ke, &e5oCb)
+var sWZJI = f("programManagementAccountIdentifier", &iyC1a, nil, nil, ks, &eWZJI)
+var sUZqP = f("associatedAccountId", &iB6R6, nil, nil, ks, &eUZqP)
+var svwAc = f("displayName", &ijTlK, nil, nil, ks, &evwAc)
+var sZHuj = f("resaleAccountModel", &iBPda, &mBPda, nil, ke, &eZHuj)
+var sbQo7 = f("sector", &ipJSo, &mpJSo, nil, ke, &ebQo7)
+var srzsO = f("clientToken", &iMQq9, nil, nil, ks, &erzsO)
+var srhbs = f("tags", &ivT8A, &mvT8A, nil, kL, &erhbs)
+var sfwDM = f("requestedSupportPlan", &iyacI, &myacI, nil, kU, &efwDM)
+var swfjQ = f("accountScope", &iMev1, &mMev1, nil, ke, &ewfjQ)
+var sXPDH = f("startDate", &iQBxG, nil, &t24, kt, &eXPDH)
+var sPwMI = s(&iPwMI, &mPwMI, nil, kT, &ePwMI)
+var sRfxz = f("relationshipDetail", &ituSP, &mtuSP, nil, kT, &eRfxz)
+var swUdp = s(&iwUdp, &mwUdp, nil, kT, &ewUdp)
+var sYjyK = f("catalog", &iefW5, nil, nil, ks, &eYjyK)
+var sD3Xt = f("identifier", &iyC1a, nil, nil, ks, &eD3Xt)
+var s54H4 = f("clientToken", &iMQq9, nil, nil, ks, &e54H4)
+var sCONg = s(&iCONg, nil, nil, kT, &eCONg)
+var scsr8 = s(&icsr8, &mcsr8, nil, kT, &ecsr8)
+var sWw4y = f("catalog", &iefW5, nil, nil, ks, &eWw4y)
+var s76CL = f("identifier", &isDdQ, nil, nil, ks, &e76CL)
+var sGpDa = f("programManagementAccountIdentifier", &iyC1a, nil, nil, ks, &eGpDa)
+var sRQDU = f("clientToken", &iMQq9, nil, nil, ks, &eRQDU)
+var sNcHN = s(&iNcHN, nil, nil, kT, &eNcHN)
+var sWJer = s(&iWJer, &mWJer, nil, kT, &eWJer)
+var suW00 = f("catalog", &iefW5, nil, nil, ks, &euW00)
+var s8m2p = f("identifier", &iLOh3, nil, nil, ks, &e8m2p)
+var sB16x = s(&iB16x, &mB16x, nil, kT, &eB16x)
+var sClBc = f("channelContractDetail", &i5dRa, &m5dRa, nil, kT, &eClBc)
+var sU35P = s(&iU35P, &mU35P, nil, kT, &eU35P)
+var sRU3f = f("catalog", &iefW5, nil, nil, ks, &eRU3f)
+var sKxoh = f("programManagementAccountIdentifier", &iyC1a, nil, nil, ks, &eKxoh)
+var s0aPy = f("identifier", &isDdQ, nil, nil, ks, &e0aPy)
+var siaaU = s(&iiaaU, &miaaU, nil, kT, &eiaaU)
+var sdIjx = f("relationshipDetail", &iezHR, &mezHR, nil, kT, &edIjx)
+var sEBkH = s(&iEBkH, &mEBkH, nil, kT, &eEBkH)
+var sb8IK = f("catalog", &iefW5, nil, nil, ks, &eb8IK)
+var s3rNh = f("contractType", &iKxkQ, &mKxkQ, nil, ke, &e3rNh)
+var sJc5x = f("statuses", &iScEf, &mScEf, nil, kL, &eJc5x)
+var sLTPy = f("contractTypeFilters", &ijoR5, &mjoR5, nil, kU, &eLTPy)
+var skCiJ = f("contractTypeSort", &iv687, &mv687, nil, kU, &ekCiJ)
+var ss4Rf = f("maxResults", &pInteger, nil, nil, ki, &es4Rf)
+var sVaAf = f("nextToken", &iEW8R, nil, nil, ks, &eVaAf)
+var sarJC = s(&iarJC, &marJC, nil, kT, &earJC)
+var sAe4h = f("items", &iQVhp, &mQVhp, nil, kL, &eAe4h)
+var soa6N = f("nextToken", &iEW8R, nil, nil, ks, &eoa6N)
+var sBh4X = s(&iBh4X, &mBh4X, nil, kT, &eBh4X)
+var sSvxl = f("handshakeType", &ioSxJ, &moSxJ, nil, ke, &eSvxl)
+var siZQx = f("catalog", &iefW5, nil, nil, ks, &eiZQx)
+var sHnpV = f("participantType", &iX0ys, &mX0ys, nil, ke, &eHnpV)
+var sra9H = f("maxResults", &pInteger, nil, nil, ki, &era9H)
+var sgySR = f("statuses", &iYLPi, &mYLPi, nil, kL, &egySR)
+var sy7Cz = f("associatedResourceIdentifiers", &i8RW8, &m8RW8, nil, kL, &ey7Cz)
+var sRelR = f("handshakeTypeFilters", &iGoMC, &mGoMC, nil, kU, &eRelR)
+var sW2dJ = f("handshakeTypeSort", &iWl0N, &mWl0N, nil, kU, &eW2dJ)
+var sGKFA = f("nextToken", &iEW8R, nil, nil, ks, &eGKFA)
+var s87Wy = s(&i87Wy, &m87Wy, nil, kT, &e87Wy)
+var s9yh4 = f("items", &ic1ps, &mc1ps, nil, kL, &e9yh4)
+var sTB3f = f("nextToken", &iEW8R, nil, nil, ks, &eTB3f)
+var sCnfD = s(&iCnfD, &mCnfD, nil, kT, &eCnfD)
+var sxCl1 = f("catalog", &iefW5, nil, nil, ks, &exCl1)
+var sKWPZ = f("maxResults", &pInteger, nil, nil, ki, &eKWPZ)
+var sPBD3 = f("displayNames", &iRbP2, &mRbP2, nil, kL, &ePBD3)
+var s7ghB = f("programs", &iPi63, &mPi63, nil, kL, &e7ghB)
+var sP1QF = f("accountIds", &ie5n1, &me5n1, nil, kL, &eP1QF)
+var sU8yU = f("statuses", &iT79s, &mT79s, nil, kL, &eU8yU)
+var sKWCp = f("sort", &iXNYJ, &mXNYJ, nil, kT, &eKWCp)
+var sMaXc = f("nextToken", &iEW8R, nil, nil, ks, &eMaXc)
+var sKVB3 = f("type", &iolri, &molri, nil, ke, &eKVB3)
+var soP2n = s(&ioP2n, &moP2n, nil, kT, &eoP2n)
+var sptvE = f("items", &ifEfp, &mfEfp, nil, kL, &eptvE)
+var s7J8a = f("nextToken", &iEW8R, nil, nil, ks, &e7J8a)
+var sPUuP = s(&iPUuP, &mPUuP, nil, kT, &ePUuP)
+var skLtU = f("catalog", &iefW5, nil, nil, ks, &ekLtU)
+var svDBl = f("maxResults", &pInteger, nil, nil, ki, &evDBl)
+var sOLnl = f("associatedAccountIds", &ie5n1, &me5n1, nil, kL, &eOLnl)
+var syxAq = f("associationTypes", &iqpqh, &mqpqh, nil, kL, &eyxAq)
+var sSKAM = f("displayNames", &iCoEd, &mCoEd, nil, kL, &eSKAM)
+var sJCI0 = f("programManagementAccountIdentifiers", &iL5Ol, &mL5Ol, nil, kL, &eJCI0)
+var sDQTo = f("sort", &iKlxL, &mKlxL, nil, kT, &eDQTo)
+var sAq5v = f("nextToken", &iEW8R, nil, nil, ks, &eAq5v)
+var s4HBa = s(&i4HBa, &m4HBa, nil, kT, &e4HBa)
+var sLcjc = f("items", &ivWwU, &mvWwU, nil, kL, &eLcjc)
+var sjNjD = f("nextToken", &iEW8R, nil, nil, ks, &ejNjD)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &i1CE1, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var sj7b1 = s(&ij7b1, &mj7b1, nil, kT, &ej7b1)
+var sZ19u = f("catalog", &iefW5, nil, nil, ks, &eZ19u)
+var siuLH = f("identifier", &iWgtc, nil, nil, ks, &eiuLH)
+var sy7Zy = s(&iy7Zy, &my7Zy, nil, kT, &ey7Zy)
+var s54Bc = f("channelHandshakeDetail", &inqjJ, &mnqjJ, nil, kT, &e54Bc)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &i1CE1, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &i1CE1, nil, nil, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var srZmS = s(&irZmS, &mrZmS, nil, kT, &erZmS)
+var s8wGU = f("catalog", &iefW5, nil, nil, ks, &e8wGU)
+var srvPI = f("identifier", &iyC1a, nil, nil, ks, &ervPI)
+var sBeQW = f("revision", &i9bDr, nil, nil, ks, &eBeQW)
+var swrFM = f("displayName", &inq2q, nil, nil, ks, &ewrFM)
+var sKuSc = s(&iKuSc, &mKuSc, nil, kT, &eKuSc)
+var sFWNZ = f("programManagementAccountDetail", &iY6ZU, &mY6ZU, nil, kT, &eFWNZ)
+var sDC4h = s(&iDC4h, &mDC4h, nil, kT, &eDC4h)
+var s8RMi = f("catalog", &iefW5, nil, nil, ks, &e8RMi)
+var sYIzX = f("identifier", &isDdQ, nil, nil, ks, &eYIzX)
+var sthRK = f("programManagementAccountIdentifier", &iyC1a, nil, nil, ks, &ethRK)
+var sSsUC = f("revision", &i9bDr, nil, nil, ks, &eSsUC)
+var sWj1J = f("displayName", &ijTlK, nil, nil, ks, &eWj1J)
+var s0SdC = f("requestedSupportPlan", &iyacI, &myacI, nil, kU, &e0SdC)
+var sq63G = s(&iq63G, &mq63G, nil, kT, &eq63G)
+var slse2 = f("relationshipDetail", &itP72, &mtP72, nil, kT, &else2)
+
+var AcceptChannelHandshake = &sKEf6
+
+var CancelChannelContract = &s7JFy
+
+var CancelChannelHandshake = &sWxip
+
+var CreateChannelContract = &s6rvR
+
+var CreateChannelHandshake = &spIfe
+
+var CreateProgramManagementAccount = &s1Quv
+
+var CreateRelationship = &syN0Z
+
+var DeleteProgramManagementAccount = &slYYh
+
+var DeleteRelationship = &sOkOa
+
+var GetChannelContract = &smMi5
+
+var GetRelationship = &sLT18
+
+var ListChannelContracts = &sOyaP
+
+var ListChannelHandshakes = &ssz8B
+
+var ListProgramManagementAccounts = &sI9QN
+
+var ListRelationships = &sGb1C
+
+var ListTagsForResource = &sM9Sf
+
+var RejectChannelHandshake = &s7cMg
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateProgramManagementAccount = &stRjv
+
+var UpdateRelationship = &sAAL3
+
+var _PartnerCentralChannel = &sqDLr
+
+var AcceptChannelHandshakeDetail = &smarC
+var AcceptChannelHandshakeDetail_id = &skE7r
+var AcceptChannelHandshakeDetail_arn = &sQYyC
+var AcceptChannelHandshakeDetail_status = &sbw88
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+var AccessDeniedException_reason = &sJlvb
+
+var _AccountId = &sB6R6
+
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
+
+var AccountScope = &sMev1
+var AccountScope_ENTIRE_ORGANIZATION = &seT8t
+var AccountScope_SPECIFIC_MEMBER_ACCOUNTS = &sXXGx
+
+var Address = &sghYo
+var Address_city = &s9lZB
+var Address_stateOrRegion = &sWQwL
+var Address_postalCode = &sluvN
+var Address_countryCode = &sNlgt
+var Address_addressLine = &szbQi
+var Address_addressLine2 = &sZHzd
+
+var _AddressLine = &soEIw
+
+var _Arn = &sc9eP
+
+var _AssociatedResourceId = &sB9Hp
+
+var _AssociatedResourceIdentifier = &s36Qa
+
+var _AssociatedResourceIdentifierList = &s8RW8
+var _AssociatedResourceIdentifierList_member = &sGW1Y
+
+var AssociationType = &snmOR
+var AssociationType_DOWNSTREAM_SELLER = &sAwdB
+var AssociationType_END_CUSTOMER = &sjFho
+var AssociationType_INTERNAL = &sG9Vr
+var AssociationType_MANAGED_SERVICES_END_CUSTOMER = &sDGY7
+
+var _AssociationTypeList = &sqpqh
+var _AssociationTypeList_member = &sdmyG
+
+var CancelChannelContractDetail = &sDmSj
+var CancelChannelContractDetail_id = &slbjR
+var CancelChannelContractDetail_arn = &sV1Qc
+var CancelChannelContractDetail_status = &sgfYz
+var CancelChannelContractDetail_cancellationReason = &sLnAZ
+
+var CancelChannelHandshakeDetail = &shYfp
+var CancelChannelHandshakeDetail_id = &sRXYx
+var CancelChannelHandshakeDetail_arn = &sKTkp
+var CancelChannelHandshakeDetail_status = &sjVJq
+
+var _CancellationReason = &sRbxw
+
+var _Catalog = &sefW5
+
+var ChannelContractDetail = &s5dRa
+var ChannelContractDetail_id = &srpYf
+var ChannelContractDetail_arn = &svKLd
+var ChannelContractDetail_catalog = &sGc8o
+var ChannelContractDetail_contractType = &s0vCL
+var ChannelContractDetail_status = &s7JDd
+var ChannelContractDetail_createdAt = &s7dpd
+var ChannelContractDetail_updatedAt = &szUeD
+var ChannelContractDetail_respondedAt = &soipX
+var ChannelContractDetail_cancellationReason = &s1n05
+var ChannelContractDetail_details = &sDegb
+
+var ChannelContractDetails = &suTuz
+var ChannelContractDetails_managedServicesAttestationDetails = &s9XVR
+
+var _ChannelContractId = &sytHa
+
+var _ChannelContractIdentifier = &sLOh3
+
+var _ChannelContractLegalEntityName = &s0E23
+
+var _ChannelContractLegalEntityNameFilterList = &spcXn
+var _ChannelContractLegalEntityNameFilterList_member = &sh2UF
+
+var ChannelContractPayload = &sGcYI
+var ChannelContractPayload_managedServicesAttestationPayload = &swAwc
+
+var _ChannelContractSignatoryEmail = &sdqUK
+
+var _ChannelContractSignatoryName = &sXCjd
+
+var ChannelContractStatus = &sxInv
+var ChannelContractStatus_PENDING = &sumeM
+var ChannelContractStatus_ACCEPTED = &saeOj
+var ChannelContractStatus_EXPIRED = &sDwO3
+var ChannelContractStatus_CANCELED = &s06wN
+var ChannelContractStatus_INACTIVE = &sLkZM
+
+var _ChannelContractStatusFilterList = &sScEf
+var _ChannelContractStatusFilterList_member = &sdvl6
+
+var _ChannelContractSummaries = &sQVhp
+var _ChannelContractSummaries_member = &sWjV6
+
+var ChannelContractSummary = &s6okY
+var ChannelContractSummary_id = &sRCrK
+var ChannelContractSummary_arn = &s5ZPL
+var ChannelContractSummary_catalog = &sbNgS
+var ChannelContractSummary_contractType = &s1cwf
+var ChannelContractSummary_status = &sdkjP
+var ChannelContractSummary_createdAt = &s7n9F
+var ChannelContractSummary_updatedAt = &scM2y
+var ChannelContractSummary_respondedAt = &sXju4
+var ChannelContractSummary_details = &sbDk9
+
+var ChannelContractSummaryDetails = &s0oKV
+var ChannelContractSummaryDetails_managedServicesAttestationDetails = &smyxz
+
+var ChannelContractType = &sKxkQ
+var ChannelContractType_MANAGED_SERVICES_ATTESTATION = &s24eo
+
+var _ChannelHandshakeId = &sFdmo
+
+var _ChannelHandshakeIdentifier = &sWgtc
+
+var ChannelHandshakePayload = &s6mJ9
+var ChannelHandshakePayload_startServicePeriodPayload = &sWVjX
+var ChannelHandshakePayload_revokeServicePeriodPayload = &sdf8J
+
+var _ChannelHandshakeSummaries = &sc1ps
+var _ChannelHandshakeSummaries_member = &s5maf
+
+var ChannelHandshakeSummary = &s2Fx2
+var ChannelHandshakeSummary_id = &shOVn
+var ChannelHandshakeSummary_arn = &sOLvx
+var ChannelHandshakeSummary_catalog = &s7HT5
+var ChannelHandshakeSummary_handshakeType = &sAtJr
+var ChannelHandshakeSummary_ownerAccountId = &sG9Qk
+var ChannelHandshakeSummary_senderAccountId = &sxNq5
+var ChannelHandshakeSummary_senderDisplayName = &sratU
+var ChannelHandshakeSummary_receiverAccountId = &soSIY
+var ChannelHandshakeSummary_associatedResourceId = &sa39n
+var ChannelHandshakeSummary_detail = &srhHY
+var ChannelHandshakeSummary_createdAt = &sFtLn
+var ChannelHandshakeSummary_updatedAt = &sMLbL
+var ChannelHandshakeSummary_status = &swWa8
+
+var _City = &sJWCp
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _CountryCode = &sMJqC
+
+var Coverage = &smeGh
+var Coverage_ENTIRE_ORGANIZATION = &sNCBu
+var Coverage_MANAGEMENT_ACCOUNT_ONLY = &sgygJ
+
+var CreateChannelContractDetail = &sbrLk
+var CreateChannelContractDetail_id = &st4y2
+var CreateChannelContractDetail_arn = &spn7o
+
+var CreateChannelHandshakeDetail = &spbMM
+var CreateChannelHandshakeDetail_id = &scdbB
+var CreateChannelHandshakeDetail_arn = &syQcK
+
+var CreateProgramManagementAccountDetail = &sR656
+var CreateProgramManagementAccountDetail_id = &s3hlz
+var CreateProgramManagementAccountDetail_arn = &sXQEl
+
+var CreateRelationshipDetail = &stuSP
+var CreateRelationshipDetail_arn = &sdJQz
+var CreateRelationshipDetail_id = &sGADj
+
+var _DateTime = &sQBxG
+
+var HandshakeDetail = &sHZRT
+var HandshakeDetail_startServicePeriodHandshakeDetail = &so8o4
+var HandshakeDetail_revokeServicePeriodHandshakeDetail = &s4ibT
+var HandshakeDetail_programManagementAccountHandshakeDetail = &sCq0m
+
+var HandshakeStatus = &sLetL
+var HandshakeStatus_PENDING = &sWT9G
+var HandshakeStatus_ACCEPTED = &s0kep
+var HandshakeStatus_REJECTED = &swjty
+var HandshakeStatus_CANCELED = &sm85K
+var HandshakeStatus_EXPIRED = &slHp6
+
+var _HandshakeStatusList = &sYLPi
+var _HandshakeStatusList_member = &se9ft
+
+var HandshakeType = &soSxJ
+var HandshakeType_START_SERVICE_PERIOD = &sWyIf
+var HandshakeType_REVOKE_SERVICE_PERIOD = &swPxE
+var HandshakeType_PROGRAM_MANAGEMENT_ACCOUNT = &svlBy
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var ListChannelContractsTypeFilters = &sjoR5
+var ListChannelContractsTypeFilters_managedServicesAttestationTypeFilters = &sjLpd
+
+var ListChannelContractsTypeSort = &sv687
+var ListChannelContractsTypeSort_managedServicesAttestationTypeSort = &sLsMH
+
+var ListChannelHandshakesTypeFilters = &sGoMC
+var ListChannelHandshakesTypeFilters_startServicePeriodTypeFilters = &sp2r7
+var ListChannelHandshakesTypeFilters_revokeServicePeriodTypeFilters = &sqA2R
+var ListChannelHandshakesTypeFilters_programManagementAccountTypeFilters = &szo9O
+
+var ListChannelHandshakesTypeSort = &sWl0N
+var ListChannelHandshakesTypeSort_startServicePeriodTypeSort = &sRd2f
+var ListChannelHandshakesTypeSort_revokeServicePeriodTypeSort = &sBt2W
+var ListChannelHandshakesTypeSort_programManagementAccountTypeSort = &s0Okp
+
+var ListProgramManagementAccountsSortBase = &sXNYJ
+var ListProgramManagementAccountsSortBase_sortOrder = &sBlaI
+var ListProgramManagementAccountsSortBase_sortBy = &sIEWK
+
+var ListProgramManagementAccountsSortName = &sjUYg
+var ListProgramManagementAccountsSortName_UPDATED_AT = &sOpOd
+
+var ListRelationshipsSortBase = &sKlxL
+var ListRelationshipsSortBase_sortOrder = &sivFb
+var ListRelationshipsSortBase_sortBy = &sDgAY
+
+var ListRelationshipsSortName = &siw4j
+var ListRelationshipsSortName_UPDATED_AT = &sAFJn
+
+var ManagedServicesAttestationDetails = &sSenL
+var ManagedServicesAttestationDetails_legalEntityName = &sIXOO
+var ManagedServicesAttestationDetails_relationshipIdentifier = &s11be
+var ManagedServicesAttestationDetails_programManagementAccountIdentifier = &srzMv
+var ManagedServicesAttestationDetails_memberAccountIds = &scL6q
+var ManagedServicesAttestationDetails_endDate = &s5BRN
+var ManagedServicesAttestationDetails_supportedServices = &sAjye
+var ManagedServicesAttestationDetails_signatoryName = &ssEIe
+var ManagedServicesAttestationDetails_signatoryEmail = &sTEhs
+var ManagedServicesAttestationDetails_legalEntityAddress = &saequ
+
+var ManagedServicesAttestationPayload = &sRF2B
+var ManagedServicesAttestationPayload_legalEntityName = &sxQhj
+var ManagedServicesAttestationPayload_relationshipIdentifier = &saFHa
+var ManagedServicesAttestationPayload_programManagementAccountIdentifier = &sSUvc
+var ManagedServicesAttestationPayload_memberAccountIds = &sFJte
+var ManagedServicesAttestationPayload_endDate = &sVNlT
+var ManagedServicesAttestationPayload_supportedServices = &shB9B
+var ManagedServicesAttestationPayload_legalEntityAddress = &sqLsE
+var ManagedServicesAttestationPayload_signatoryName = &sLIUs
+var ManagedServicesAttestationPayload_signatoryEmail = &sgkvM
+
+var ManagedServicesAttestationSummaryDetails = &sB6zg
+var ManagedServicesAttestationSummaryDetails_legalEntityName = &s1hBZ
+var ManagedServicesAttestationSummaryDetails_relationshipIdentifier = &s78UQ
+var ManagedServicesAttestationSummaryDetails_programManagementAccountIdentifier = &s9w5i
+var ManagedServicesAttestationSummaryDetails_memberAccountIds = &sqX3v
+var ManagedServicesAttestationSummaryDetails_endDate = &sW558
+var ManagedServicesAttestationSummaryDetails_supportedServices = &sZdYc
+
+var ManagedServicesAttestationTypeFilters = &seReR
+var ManagedServicesAttestationTypeFilters_relationshipIdentifiers = &sLo7v
+var ManagedServicesAttestationTypeFilters_legalEntityNames = &sEpCe
+
+var ManagedServicesAttestationTypeSort = &s61nB
+var ManagedServicesAttestationTypeSort_sortOrder = &spnPu
+var ManagedServicesAttestationTypeSort_sortBy = &sKJhX
+
+var ManagedServicesAttestationTypeSortName = &sbM7w
+var ManagedServicesAttestationTypeSortName_UPDATED_AT = &sQQl0
+
+var ManagedServicesSupportedService = &sjCi3
+var ManagedServicesSupportedService_MONITORING = &sj4A8
+var ManagedServicesSupportedService_PATCHING = &sHIn7
+var ManagedServicesSupportedService_SECURITY = &sfNk0
+var ManagedServicesSupportedService_BACKUP_AND_DISASTER_RECOVERY = &sFwMN
+var ManagedServicesSupportedService_FINANCIAL_OPERATIONS = &sRlCy
+var ManagedServicesSupportedService_INFRASTRUCTURE_AS_CODE_AND_AUTOMATION = &sHSbM
+var ManagedServicesSupportedService_WELL_ARCHITECTED = &st0GM
+var ManagedServicesSupportedService_ARTIFICIAL_INTELLIGENCE_AND_MACHINE_LEARNING_OPERATIONS = &sUaYL
+
+var _ManagedServicesSupportedServiceList = &sIZ7B
+var _ManagedServicesSupportedServiceList_member = &sWagY
+
+var _MemberAccountIdList = &s0qhS
+var _MemberAccountIdList_member = &setjG
+
+var _MinimumNoticeDays = &s4UEd
+
+var _NextToken = &sEW8R
+
+var _Note = &skHeZ
+
+var ParticipantType = &sX0ys
+var ParticipantType_SENDER = &sS0F3
+var ParticipantType_RECEIVER = &smDZ7
+
+var PartnerLedSupport = &shXGv
+var PartnerLedSupport_coverage = &snN4Q
+var PartnerLedSupport_provider = &s75Qt
+var PartnerLedSupport_tamLocation = &sZrzs
+
+var _PartnerProfileDisplayName = &sXeCI
+
+var _PostalCode = &sdzxD
+
+var Program = &sCbxU
+var Program_SOLUTION_PROVIDER = &sxjkq
+var Program_DISTRIBUTION = &s9bf8
+var Program_DISTRIBUTION_SELLER = &sHwFS
+var Program_MANAGED_SERVICES_PROVIDER = &s1lni
+
+var _ProgramList = &sPi63
+var _ProgramList_member = &srZ0n
+
+var _ProgramManagementAccountDisplayName = &snq2q
+
+var _ProgramManagementAccountDisplayNameList = &sRbP2
+var _ProgramManagementAccountDisplayNameList_member = &scj0j
+
+var ProgramManagementAccountHandshakeDetail = &smQzs
+var ProgramManagementAccountHandshakeDetail_program = &sH9Ms
+
+var _ProgramManagementAccountId = &sYgqo
+
+var _ProgramManagementAccountIdentifier = &syC1a
+
+var _ProgramManagementAccountIdentifierList = &sL5Ol
+var _ProgramManagementAccountIdentifierList_member = &smUC4
+
+var ProgramManagementAccountStatus = &sGOEq
+var ProgramManagementAccountStatus_PENDING = &s7coI
+var ProgramManagementAccountStatus_ACTIVE = &sS1TT
+var ProgramManagementAccountStatus_INACTIVE = &sVpPw
+
+var _ProgramManagementAccountStatusList = &sT79s
+var _ProgramManagementAccountStatusList_member = &spUa0
+
+var _ProgramManagementAccountSummaries = &sfEfp
+var _ProgramManagementAccountSummaries_member = &sZHWZ
+
+var ProgramManagementAccountSummary = &sWgqc
+var ProgramManagementAccountSummary_id = &sUImC
+var ProgramManagementAccountSummary_revision = &sQZ2N
+var ProgramManagementAccountSummary_catalog = &s4t0A
+var ProgramManagementAccountSummary_program = &slyFx
+var ProgramManagementAccountSummary_displayName = &slCUy
+var ProgramManagementAccountSummary_accountId = &sJWG8
+var ProgramManagementAccountSummary_arn = &sYIGs
+var ProgramManagementAccountSummary_createdAt = &sOaSL
+var ProgramManagementAccountSummary_updatedAt = &s0rIp
+var ProgramManagementAccountSummary_startDate = &slQso
+var ProgramManagementAccountSummary_status = &sECvR
+var ProgramManagementAccountSummary_type = &sbJ6o
+
+var ProgramManagementAccountType = &solri
+var ProgramManagementAccountType_RESALE_BILLING_TRANSFER = &shkDb
+var ProgramManagementAccountType_MANAGED_SERVICES = &sVfTi
+
+var ProgramManagementAccountTypeFilters = &sNbuY
+var ProgramManagementAccountTypeFilters_programs = &sazFc
+
+var ProgramManagementAccountTypeSort = &sc8eo
+var ProgramManagementAccountTypeSort_sortOrder = &sa3Fi
+var ProgramManagementAccountTypeSort_sortBy = &s9Ril
+
+var ProgramManagementAccountTypeSortName = &sDRG6
+var ProgramManagementAccountTypeSortName_UPDATED_AT = &sLGyS
+
+var Provider = &sDMMn
+var Provider_DISTRIBUTOR = &sJKCz
+var Provider_DISTRIBUTION_SELLER = &sMB0h
+
+var RejectChannelHandshakeDetail = &snqjJ
+var RejectChannelHandshakeDetail_id = &sJa3p
+var RejectChannelHandshakeDetail_arn = &sLvSR
+var RejectChannelHandshakeDetail_status = &sqb2w
+
+var RelationshipDetail = &sezHR
+var RelationshipDetail_arn = &sEEB3
+var RelationshipDetail_id = &sPWtP
+var RelationshipDetail_revision = &sJG13
+var RelationshipDetail_catalog = &s0KOp
+var RelationshipDetail_associationType = &svdFX
+var RelationshipDetail_programManagementAccountId = &s2faN
+var RelationshipDetail_associatedAccountId = &sHua0
+var RelationshipDetail_displayName = &sE0PX
+var RelationshipDetail_resaleAccountModel = &sKqJb
+var RelationshipDetail_sector = &sILV6
+var RelationshipDetail_accountScope = &sUxaj
+var RelationshipDetail_channelContractId = &sJZHW
+var RelationshipDetail_createdAt = &svQzs
+var RelationshipDetail_updatedAt = &sONMc
+var RelationshipDetail_startDate = &sDEKp
+var RelationshipDetail_endDate = &sHAET
+
+var _RelationshipDisplayName = &sjTlK
+
+var _RelationshipDisplayNameList = &sCoEd
+var _RelationshipDisplayNameList_member = &sFgNO
+
+var _RelationshipId = &sdFEY
+
+var _RelationshipIdentifier = &ssDdQ
+
+var _RelationshipIdentifierFilterList = &sKL6M
+var _RelationshipIdentifierFilterList_member = &s7yN3
+
+var _RelationshipSummaries = &svWwU
+var _RelationshipSummaries_member = &saeSF
+
+var RelationshipSummary = &s9oyM
+var RelationshipSummary_arn = &sGfzv
+var RelationshipSummary_id = &s9wnV
+var RelationshipSummary_revision = &sOlU4
+var RelationshipSummary_catalog = &srNXG
+var RelationshipSummary_associationType = &sGWuZ
+var RelationshipSummary_programManagementAccountId = &sJXjx
+var RelationshipSummary_associatedAccountId = &st7zr
+var RelationshipSummary_displayName = &sxwJd
+var RelationshipSummary_sector = &sQRjj
+var RelationshipSummary_createdAt = &si5ZF
+var RelationshipSummary_updatedAt = &sqx2Q
+var RelationshipSummary_startDate = &sVrcp
+
+var ResaleAccountModel = &sBPda
+var ResaleAccountModel_DISTRIBUTOR = &sWwkq
+var ResaleAccountModel_END_CUSTOMER = &sRNbB
+var ResaleAccountModel_SOLUTION_PROVIDER = &sKDKy
+
+var ResoldEnterprise = &sUBAF
+var ResoldEnterprise_coverage = &seVB9
+var ResoldEnterprise_tamLocation = &sWbjY
+var ResoldEnterprise_chargeAccountId = &sKUTn
+
+var ResoldUnifiedOperations = &sAsvF
+var ResoldUnifiedOperations_coverage = &s0qDI
+var ResoldUnifiedOperations_tamLocation = &ssWQY
+var ResoldUnifiedOperations_chargeAccountId = &sBjAC
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _Revision = &s9bDr
+
+var RevokeServicePeriodHandshakeDetail = &s5Fu5
+var RevokeServicePeriodHandshakeDetail_note = &sYME8
+var RevokeServicePeriodHandshakeDetail_servicePeriodType = &sPhIR
+var RevokeServicePeriodHandshakeDetail_minimumNoticeDays = &sYndK
+var RevokeServicePeriodHandshakeDetail_startDate = &smvgb
+var RevokeServicePeriodHandshakeDetail_endDate = &sfNkd
+
+var RevokeServicePeriodPayload = &seNyE
+var RevokeServicePeriodPayload_programManagementAccountIdentifier = &sply2
+var RevokeServicePeriodPayload_note = &sF5IC
+
+var RevokeServicePeriodTypeFilters = &sl0tF
+var RevokeServicePeriodTypeFilters_servicePeriodTypes = &s60Y8
+
+var RevokeServicePeriodTypeSort = &s8aEP
+var RevokeServicePeriodTypeSort_sortOrder = &slGXa
+var RevokeServicePeriodTypeSort_sortBy = &sj3ft
+
+var RevokeServicePeriodTypeSortName = &s49qR
+var RevokeServicePeriodTypeSortName_UPDATED_AT = &ssVCj
+
+var Sector = &spJSo
+var Sector_COMMERCIAL = &sKlxP
+var Sector_GOVERNMENT = &shiYk
+var Sector_GOVERNMENT_EXCEPTION = &scoo9
+
+var ServicePeriodType = &sNcdJ
+var ServicePeriodType_MINIMUM_NOTICE_PERIOD = &suFVm
+var ServicePeriodType_FIXED_COMMITMENT_PERIOD = &skSW5
+
+var _ServicePeriodTypeList = &sFmDy
+var _ServicePeriodTypeList_member = &swGBd
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
+
+var StartServicePeriodHandshakeDetail = &s8kle
+var StartServicePeriodHandshakeDetail_note = &s95KL
+var StartServicePeriodHandshakeDetail_servicePeriodType = &sxjgk
+var StartServicePeriodHandshakeDetail_minimumNoticeDays = &s9H4l
+var StartServicePeriodHandshakeDetail_startDate = &sSXCB
+var StartServicePeriodHandshakeDetail_endDate = &sWNrX
+
+var StartServicePeriodPayload = &snvdR
+var StartServicePeriodPayload_programManagementAccountIdentifier = &sSfdL
+var StartServicePeriodPayload_note = &sB5qq
+var StartServicePeriodPayload_servicePeriodType = &srcef
+var StartServicePeriodPayload_minimumNoticeDays = &s3Nj7
+var StartServicePeriodPayload_endDate = &sefYh
+
+var StartServicePeriodTypeFilters = &s1tmc
+var StartServicePeriodTypeFilters_servicePeriodTypes = &sZo86
+
+var StartServicePeriodTypeSort = &skmWb
+var StartServicePeriodTypeSort_sortOrder = &saJOo
+var StartServicePeriodTypeSort_sortBy = &sTAX1
+
+var StartServicePeriodTypeSortName = &sUKzi
+var StartServicePeriodTypeSortName_UPDATED_AT = &shkQ1
+
+var _StateOrRegion = &sIxTl
+
+var SupportPlan = &syacI
+var SupportPlan_resoldEnterprise = &sm66T
+var SupportPlan_partnerLedSupport = &sVgGr
+var SupportPlan_resoldUnifiedOperations = &sAoxh
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TaggableArn = &s1CE1
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+
+var UpdateProgramManagementAccountDetail = &sY6ZU
+var UpdateProgramManagementAccountDetail_id = &sEIYt
+var UpdateProgramManagementAccountDetail_arn = &sZLzN
+var UpdateProgramManagementAccountDetail_revision = &shsFZ
+var UpdateProgramManagementAccountDetail_displayName = &s4yoC
+
+var UpdateRelationshipDetail = &stP72
+var UpdateRelationshipDetail_arn = &sgC5p
+var UpdateRelationshipDetail_id = &sGczq
+var UpdateRelationshipDetail_revision = &sydCN
+var UpdateRelationshipDetail_displayName = &sECCf
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_code = &sxVio
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_REQUEST_VALIDATION_FAILED = &s5cno
+var ValidationExceptionReason_BUSINESS_VALIDATION_FAILED = &shOBy
+
+var AcceptChannelHandshakeRequest = &st7nW
+var AcceptChannelHandshakeRequest_catalog = &s9ZFl
+var AcceptChannelHandshakeRequest_identifier = &syYbE
+
+var AcceptChannelHandshakeResponse = &s3GA5
+var AcceptChannelHandshakeResponse_channelHandshakeDetail = &sQuR6
+
+var CancelChannelContractRequest = &sl6yP
+var CancelChannelContractRequest_catalog = &sQcvv
+var CancelChannelContractRequest_identifier = &sfRS5
+var CancelChannelContractRequest_reason = &sccas
+var CancelChannelContractRequest_clientToken = &s1h7s
+
+var CancelChannelContractResponse = &sdIY6
+var CancelChannelContractResponse_channelContractDetail = &sY5WU
+
+var CancelChannelHandshakeRequest = &suUh8
+var CancelChannelHandshakeRequest_catalog = &so35c
+var CancelChannelHandshakeRequest_identifier = &sK2OM
+
+var CancelChannelHandshakeResponse = &s3SOP
+var CancelChannelHandshakeResponse_channelHandshakeDetail = &sbsrL
+
+var CreateChannelContractRequest = &sogd8
+var CreateChannelContractRequest_contractType = &sSwm7
+var CreateChannelContractRequest_catalog = &se1SW
+var CreateChannelContractRequest_payload = &slCW9
+var CreateChannelContractRequest_clientToken = &syt9X
+var CreateChannelContractRequest_tags = &sdwJt
+
+var CreateChannelContractResponse = &sFg3b
+var CreateChannelContractResponse_channelContractDetail = &sbnKA
+
+var CreateChannelHandshakeRequest = &suW1O
+var CreateChannelHandshakeRequest_handshakeType = &sk6RW
+var CreateChannelHandshakeRequest_catalog = &s8goC
+var CreateChannelHandshakeRequest_associatedResourceIdentifier = &sEzCS
+var CreateChannelHandshakeRequest_payload = &ss8Ky
+var CreateChannelHandshakeRequest_clientToken = &sB4LB
+var CreateChannelHandshakeRequest_tags = &sXXFs
+
+var CreateChannelHandshakeResponse = &sPvSy
+var CreateChannelHandshakeResponse_channelHandshakeDetail = &sv0gs
+
+var CreateProgramManagementAccountRequest = &sOjoz
+var CreateProgramManagementAccountRequest_catalog = &sJfQg
+var CreateProgramManagementAccountRequest_program = &sxfWG
+var CreateProgramManagementAccountRequest_displayName = &sWnYW
+var CreateProgramManagementAccountRequest_accountId = &skgoG
+var CreateProgramManagementAccountRequest_clientToken = &sz1yx
+var CreateProgramManagementAccountRequest_tags = &scjpD
+var CreateProgramManagementAccountRequest_type = &szlyP
+
+var CreateProgramManagementAccountResponse = &srYFe
+var CreateProgramManagementAccountResponse_programManagementAccountDetail = &s8g2l
+
+var CreateRelationshipRequest = &stej6
+var CreateRelationshipRequest_catalog = &s1rE3
+var CreateRelationshipRequest_associationType = &s5oCb
+var CreateRelationshipRequest_programManagementAccountIdentifier = &sWZJI
+var CreateRelationshipRequest_associatedAccountId = &sUZqP
+var CreateRelationshipRequest_displayName = &svwAc
+var CreateRelationshipRequest_resaleAccountModel = &sZHuj
+var CreateRelationshipRequest_sector = &sbQo7
+var CreateRelationshipRequest_clientToken = &srzsO
+var CreateRelationshipRequest_tags = &srhbs
+var CreateRelationshipRequest_requestedSupportPlan = &sfwDM
+var CreateRelationshipRequest_accountScope = &swfjQ
+var CreateRelationshipRequest_startDate = &sXPDH
+
+var CreateRelationshipResponse = &sPwMI
+var CreateRelationshipResponse_relationshipDetail = &sRfxz
+
+var DeleteProgramManagementAccountRequest = &swUdp
+var DeleteProgramManagementAccountRequest_catalog = &sYjyK
+var DeleteProgramManagementAccountRequest_identifier = &sD3Xt
+var DeleteProgramManagementAccountRequest_clientToken = &s54H4
+
+var DeleteProgramManagementAccountResponse = &sCONg
+
+var DeleteRelationshipRequest = &scsr8
+var DeleteRelationshipRequest_catalog = &sWw4y
+var DeleteRelationshipRequest_identifier = &s76CL
+var DeleteRelationshipRequest_programManagementAccountIdentifier = &sGpDa
+var DeleteRelationshipRequest_clientToken = &sRQDU
+
+var DeleteRelationshipResponse = &sNcHN
+
+var GetChannelContractRequest = &sWJer
+var GetChannelContractRequest_catalog = &suW00
+var GetChannelContractRequest_identifier = &s8m2p
+
+var GetChannelContractResponse = &sB16x
+var GetChannelContractResponse_channelContractDetail = &sClBc
+
+var GetRelationshipRequest = &sU35P
+var GetRelationshipRequest_catalog = &sRU3f
+var GetRelationshipRequest_programManagementAccountIdentifier = &sKxoh
+var GetRelationshipRequest_identifier = &s0aPy
+
+var GetRelationshipResponse = &siaaU
+var GetRelationshipResponse_relationshipDetail = &sdIjx
+
+var ListChannelContractsRequest = &sEBkH
+var ListChannelContractsRequest_catalog = &sb8IK
+var ListChannelContractsRequest_contractType = &s3rNh
+var ListChannelContractsRequest_statuses = &sJc5x
+var ListChannelContractsRequest_contractTypeFilters = &sLTPy
+var ListChannelContractsRequest_contractTypeSort = &skCiJ
+var ListChannelContractsRequest_maxResults = &ss4Rf
+var ListChannelContractsRequest_nextToken = &sVaAf
+
+var ListChannelContractsResponse = &sarJC
+var ListChannelContractsResponse_items = &sAe4h
+var ListChannelContractsResponse_nextToken = &soa6N
+
+var ListChannelHandshakesRequest = &sBh4X
+var ListChannelHandshakesRequest_handshakeType = &sSvxl
+var ListChannelHandshakesRequest_catalog = &siZQx
+var ListChannelHandshakesRequest_participantType = &sHnpV
+var ListChannelHandshakesRequest_maxResults = &sra9H
+var ListChannelHandshakesRequest_statuses = &sgySR
+var ListChannelHandshakesRequest_associatedResourceIdentifiers = &sy7Cz
+var ListChannelHandshakesRequest_handshakeTypeFilters = &sRelR
+var ListChannelHandshakesRequest_handshakeTypeSort = &sW2dJ
+var ListChannelHandshakesRequest_nextToken = &sGKFA
+
+var ListChannelHandshakesResponse = &s87Wy
+var ListChannelHandshakesResponse_items = &s9yh4
+var ListChannelHandshakesResponse_nextToken = &sTB3f
+
+var ListProgramManagementAccountsRequest = &sCnfD
+var ListProgramManagementAccountsRequest_catalog = &sxCl1
+var ListProgramManagementAccountsRequest_maxResults = &sKWPZ
+var ListProgramManagementAccountsRequest_displayNames = &sPBD3
+var ListProgramManagementAccountsRequest_programs = &s7ghB
+var ListProgramManagementAccountsRequest_accountIds = &sP1QF
+var ListProgramManagementAccountsRequest_statuses = &sU8yU
+var ListProgramManagementAccountsRequest_sort = &sKWCp
+var ListProgramManagementAccountsRequest_nextToken = &sMaXc
+var ListProgramManagementAccountsRequest_type = &sKVB3
+
+var ListProgramManagementAccountsResponse = &soP2n
+var ListProgramManagementAccountsResponse_items = &sptvE
+var ListProgramManagementAccountsResponse_nextToken = &s7J8a
+
+var ListRelationshipsRequest = &sPUuP
+var ListRelationshipsRequest_catalog = &skLtU
+var ListRelationshipsRequest_maxResults = &svDBl
+var ListRelationshipsRequest_associatedAccountIds = &sOLnl
+var ListRelationshipsRequest_associationTypes = &syxAq
+var ListRelationshipsRequest_displayNames = &sSKAM
+var ListRelationshipsRequest_programManagementAccountIdentifiers = &sJCI0
+var ListRelationshipsRequest_sort = &sDQTo
+var ListRelationshipsRequest_nextToken = &sAq5v
+
+var ListRelationshipsResponse = &s4HBa
+var ListRelationshipsResponse_items = &sLcjc
+var ListRelationshipsResponse_nextToken = &sjNjD
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RejectChannelHandshakeRequest = &sj7b1
+var RejectChannelHandshakeRequest_catalog = &sZ19u
+var RejectChannelHandshakeRequest_identifier = &siuLH
+
+var RejectChannelHandshakeResponse = &sy7Zy
+var RejectChannelHandshakeResponse_channelHandshakeDetail = &s54Bc
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateProgramManagementAccountRequest = &srZmS
+var UpdateProgramManagementAccountRequest_catalog = &s8wGU
+var UpdateProgramManagementAccountRequest_identifier = &srvPI
+var UpdateProgramManagementAccountRequest_revision = &sBeQW
+var UpdateProgramManagementAccountRequest_displayName = &swrFM
+
+var UpdateProgramManagementAccountResponse = &sKuSc
+var UpdateProgramManagementAccountResponse_programManagementAccountDetail = &sFWNZ
+
+var UpdateRelationshipRequest = &sDC4h
+var UpdateRelationshipRequest_catalog = &s8RMi
+var UpdateRelationshipRequest_identifier = &sYIzX
+var UpdateRelationshipRequest_programManagementAccountIdentifier = &sthRK
+var UpdateRelationshipRequest_revision = &sSsUC
+var UpdateRelationshipRequest_displayName = &sWj1J
+var UpdateRelationshipRequest_requestedSupportPlan = &s0SdC
+
+var UpdateRelationshipResponse = &sq63G
+var UpdateRelationshipResponse_relationshipDetail = &slse2
+
+var PartnerCentralChannel = &smithy.ServiceSchema{Schema: &sqDLr, Version: "2024-03-18"}

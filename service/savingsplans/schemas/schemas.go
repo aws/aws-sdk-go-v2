@@ -7,1518 +7,1287 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateSavingsPlan                                                  smithy.SchemaExtensions
-	eDeleteQueuedSavingsPlan                                            smithy.SchemaExtensions
-	eDescribeSavingsPlanRates                                           smithy.SchemaExtensions
-	eDescribeSavingsPlans                                               smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRates                                  smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferings                                      smithy.SchemaExtensions
-	eListTagsForResource                                                smithy.SchemaExtensions
-	eReturnSavingsPlan                                                  smithy.SchemaExtensions
-	eTagResource                                                        smithy.SchemaExtensions
-	eUntagResource                                                      smithy.SchemaExtensions
-	e_AWSSavingsPlan                                                    smithy.SchemaExtensions
-	e_Amount                                                            smithy.SchemaExtensions
-	e_ClientToken                                                       smithy.SchemaExtensions
-	eCurrencyCode                                                       smithy.SchemaExtensions
-	eCurrencyCode_CNY                                                   smithy.SchemaExtensions
-	eCurrencyCode_USD                                                   smithy.SchemaExtensions
-	eCurrencyCode_EUR                                                   smithy.SchemaExtensions
-	e_CurrencyList                                                      smithy.SchemaExtensions
-	e_CurrencyList_member                                               smithy.SchemaExtensions
-	e_DateTime                                                          smithy.SchemaExtensions
-	e_DurationsList                                                     smithy.SchemaExtensions
-	e_DurationsList_member                                              smithy.SchemaExtensions
-	e_EC2InstanceFamily                                                 smithy.SchemaExtensions
-	e_FilterValuesList                                                  smithy.SchemaExtensions
-	e_FilterValuesList_member                                           smithy.SchemaExtensions
-	eInternalServerException                                            smithy.SchemaExtensions
-	eInternalServerException_message                                    smithy.SchemaExtensions
-	e_JsonSafeFilterValueString                                         smithy.SchemaExtensions
-	e_ListOfStrings                                                     smithy.SchemaExtensions
-	e_ListOfStrings_member                                              smithy.SchemaExtensions
-	e_MaxResults                                                        smithy.SchemaExtensions
-	e_PageSize                                                          smithy.SchemaExtensions
-	e_PaginationToken                                                   smithy.SchemaExtensions
-	eParentSavingsPlanOffering                                          smithy.SchemaExtensions
-	eParentSavingsPlanOffering_offeringId                               smithy.SchemaExtensions
-	eParentSavingsPlanOffering_paymentOption                            smithy.SchemaExtensions
-	eParentSavingsPlanOffering_planType                                 smithy.SchemaExtensions
-	eParentSavingsPlanOffering_durationSeconds                          smithy.SchemaExtensions
-	eParentSavingsPlanOffering_currency                                 smithy.SchemaExtensions
-	eParentSavingsPlanOffering_planDescription                          smithy.SchemaExtensions
-	e_Region                                                            smithy.SchemaExtensions
-	eResourceNotFoundException                                          smithy.SchemaExtensions
-	eResourceNotFoundException_message                                  smithy.SchemaExtensions
-	eSavingsPlan                                                        smithy.SchemaExtensions
-	eSavingsPlan_offeringId                                             smithy.SchemaExtensions
-	eSavingsPlan_savingsPlanId                                          smithy.SchemaExtensions
-	eSavingsPlan_savingsPlanArn                                         smithy.SchemaExtensions
-	eSavingsPlan_description                                            smithy.SchemaExtensions
-	eSavingsPlan_start                                                  smithy.SchemaExtensions
-	eSavingsPlan_end                                                    smithy.SchemaExtensions
-	eSavingsPlan_state                                                  smithy.SchemaExtensions
-	eSavingsPlan_region                                                 smithy.SchemaExtensions
-	eSavingsPlan_ec2InstanceFamily                                      smithy.SchemaExtensions
-	eSavingsPlan_savingsPlanType                                        smithy.SchemaExtensions
-	eSavingsPlan_paymentOption                                          smithy.SchemaExtensions
-	eSavingsPlan_productTypes                                           smithy.SchemaExtensions
-	eSavingsPlan_currency                                               smithy.SchemaExtensions
-	eSavingsPlan_commitment                                             smithy.SchemaExtensions
-	eSavingsPlan_upfrontPaymentAmount                                   smithy.SchemaExtensions
-	eSavingsPlan_recurringPaymentAmount                                 smithy.SchemaExtensions
-	eSavingsPlan_termDurationInSeconds                                  smithy.SchemaExtensions
-	eSavingsPlan_tags                                                   smithy.SchemaExtensions
-	eSavingsPlan_returnableUntil                                        smithy.SchemaExtensions
-	e_SavingsPlanArn                                                    smithy.SchemaExtensions
-	e_SavingsPlanArnList                                                smithy.SchemaExtensions
-	e_SavingsPlanArnList_member                                         smithy.SchemaExtensions
-	e_SavingsPlanDescription                                            smithy.SchemaExtensions
-	e_SavingsPlanDescriptionsList                                       smithy.SchemaExtensions
-	e_SavingsPlanDescriptionsList_member                                smithy.SchemaExtensions
-	eSavingsPlanFilter                                                  smithy.SchemaExtensions
-	eSavingsPlanFilter_name                                             smithy.SchemaExtensions
-	eSavingsPlanFilter_values                                           smithy.SchemaExtensions
-	e_SavingsPlanFilterList                                             smithy.SchemaExtensions
-	e_SavingsPlanFilterList_member                                      smithy.SchemaExtensions
-	e_SavingsPlanId                                                     smithy.SchemaExtensions
-	e_SavingsPlanIdList                                                 smithy.SchemaExtensions
-	e_SavingsPlanIdList_member                                          smithy.SchemaExtensions
-	e_SavingsPlanList                                                   smithy.SchemaExtensions
-	e_SavingsPlanList_member                                            smithy.SchemaExtensions
-	eSavingsPlanOffering                                                smithy.SchemaExtensions
-	eSavingsPlanOffering_offeringId                                     smithy.SchemaExtensions
-	eSavingsPlanOffering_productTypes                                   smithy.SchemaExtensions
-	eSavingsPlanOffering_planType                                       smithy.SchemaExtensions
-	eSavingsPlanOffering_description                                    smithy.SchemaExtensions
-	eSavingsPlanOffering_paymentOption                                  smithy.SchemaExtensions
-	eSavingsPlanOffering_durationSeconds                                smithy.SchemaExtensions
-	eSavingsPlanOffering_currency                                       smithy.SchemaExtensions
-	eSavingsPlanOffering_serviceCode                                    smithy.SchemaExtensions
-	eSavingsPlanOffering_usageType                                      smithy.SchemaExtensions
-	eSavingsPlanOffering_operation                                      smithy.SchemaExtensions
-	eSavingsPlanOffering_properties                                     smithy.SchemaExtensions
-	eSavingsPlanOfferingFilterAttribute                                 smithy.SchemaExtensions
-	eSavingsPlanOfferingFilterAttribute_region                          smithy.SchemaExtensions
-	eSavingsPlanOfferingFilterAttribute_instanceFamily                  smithy.SchemaExtensions
-	eSavingsPlanOfferingFilterElement                                   smithy.SchemaExtensions
-	eSavingsPlanOfferingFilterElement_name                              smithy.SchemaExtensions
-	eSavingsPlanOfferingFilterElement_values                            smithy.SchemaExtensions
-	e_SavingsPlanOfferingFiltersList                                    smithy.SchemaExtensions
-	e_SavingsPlanOfferingFiltersList_member                             smithy.SchemaExtensions
-	e_SavingsPlanOfferingId                                             smithy.SchemaExtensions
-	eSavingsPlanOfferingProperty                                        smithy.SchemaExtensions
-	eSavingsPlanOfferingProperty_name                                   smithy.SchemaExtensions
-	eSavingsPlanOfferingProperty_value                                  smithy.SchemaExtensions
-	eSavingsPlanOfferingPropertyKey                                     smithy.SchemaExtensions
-	eSavingsPlanOfferingPropertyKey_REGION                              smithy.SchemaExtensions
-	eSavingsPlanOfferingPropertyKey_INSTANCE_FAMILY                     smithy.SchemaExtensions
-	e_SavingsPlanOfferingPropertyList                                   smithy.SchemaExtensions
-	e_SavingsPlanOfferingPropertyList_member                            smithy.SchemaExtensions
-	eSavingsPlanOfferingRate                                            smithy.SchemaExtensions
-	eSavingsPlanOfferingRate_savingsPlanOffering                        smithy.SchemaExtensions
-	eSavingsPlanOfferingRate_rate                                       smithy.SchemaExtensions
-	eSavingsPlanOfferingRate_unit                                       smithy.SchemaExtensions
-	eSavingsPlanOfferingRate_productType                                smithy.SchemaExtensions
-	eSavingsPlanOfferingRate_serviceCode                                smithy.SchemaExtensions
-	eSavingsPlanOfferingRate_usageType                                  smithy.SchemaExtensions
-	eSavingsPlanOfferingRate_operation                                  smithy.SchemaExtensions
-	eSavingsPlanOfferingRate_properties                                 smithy.SchemaExtensions
-	eSavingsPlanOfferingRateFilterElement                               smithy.SchemaExtensions
-	eSavingsPlanOfferingRateFilterElement_name                          smithy.SchemaExtensions
-	eSavingsPlanOfferingRateFilterElement_values                        smithy.SchemaExtensions
-	e_SavingsPlanOfferingRateFiltersList                                smithy.SchemaExtensions
-	e_SavingsPlanOfferingRateFiltersList_member                         smithy.SchemaExtensions
-	eSavingsPlanOfferingRateProperty                                    smithy.SchemaExtensions
-	eSavingsPlanOfferingRateProperty_name                               smithy.SchemaExtensions
-	eSavingsPlanOfferingRateProperty_value                              smithy.SchemaExtensions
-	e_SavingsPlanOfferingRatePropertyList                               smithy.SchemaExtensions
-	e_SavingsPlanOfferingRatePropertyList_member                        smithy.SchemaExtensions
-	e_SavingsPlanOfferingRatesList                                      smithy.SchemaExtensions
-	e_SavingsPlanOfferingRatesList_member                               smithy.SchemaExtensions
-	e_SavingsPlanOfferingsList                                          smithy.SchemaExtensions
-	e_SavingsPlanOfferingsList_member                                   smithy.SchemaExtensions
-	e_SavingsPlanOperation                                              smithy.SchemaExtensions
-	e_SavingsPlanOperationList                                          smithy.SchemaExtensions
-	e_SavingsPlanOperationList_member                                   smithy.SchemaExtensions
-	eSavingsPlanPaymentOption                                           smithy.SchemaExtensions
-	eSavingsPlanPaymentOption_ALL_UPFRONT                               smithy.SchemaExtensions
-	eSavingsPlanPaymentOption_PARTIAL_UPFRONT                           smithy.SchemaExtensions
-	eSavingsPlanPaymentOption_NO_UPFRONT                                smithy.SchemaExtensions
-	e_SavingsPlanPaymentOptionList                                      smithy.SchemaExtensions
-	e_SavingsPlanPaymentOptionList_member                               smithy.SchemaExtensions
-	eSavingsPlanProductType                                             smithy.SchemaExtensions
-	eSavingsPlanProductType_EC2                                         smithy.SchemaExtensions
-	eSavingsPlanProductType_FARGATE                                     smithy.SchemaExtensions
-	eSavingsPlanProductType_LAMBDA                                      smithy.SchemaExtensions
-	eSavingsPlanProductType_SAGEMAKER                                   smithy.SchemaExtensions
-	eSavingsPlanProductType_RDS                                         smithy.SchemaExtensions
-	eSavingsPlanProductType_DSQL                                        smithy.SchemaExtensions
-	eSavingsPlanProductType_DYNAMODB                                    smithy.SchemaExtensions
-	eSavingsPlanProductType_ELASTICACHE                                 smithy.SchemaExtensions
-	eSavingsPlanProductType_DOCDB                                       smithy.SchemaExtensions
-	eSavingsPlanProductType_NEPTUNE                                     smithy.SchemaExtensions
-	eSavingsPlanProductType_TIMESTREAM                                  smithy.SchemaExtensions
-	eSavingsPlanProductType_KEYSPACES                                   smithy.SchemaExtensions
-	eSavingsPlanProductType_DMS                                         smithy.SchemaExtensions
-	eSavingsPlanProductType_OPENSEARCH                                  smithy.SchemaExtensions
-	e_SavingsPlanProductTypeList                                        smithy.SchemaExtensions
-	e_SavingsPlanProductTypeList_member                                 smithy.SchemaExtensions
-	eSavingsPlanRate                                                    smithy.SchemaExtensions
-	eSavingsPlanRate_rate                                               smithy.SchemaExtensions
-	eSavingsPlanRate_currency                                           smithy.SchemaExtensions
-	eSavingsPlanRate_unit                                               smithy.SchemaExtensions
-	eSavingsPlanRate_productType                                        smithy.SchemaExtensions
-	eSavingsPlanRate_serviceCode                                        smithy.SchemaExtensions
-	eSavingsPlanRate_usageType                                          smithy.SchemaExtensions
-	eSavingsPlanRate_operation                                          smithy.SchemaExtensions
-	eSavingsPlanRate_properties                                         smithy.SchemaExtensions
-	eSavingsPlanRateFilter                                              smithy.SchemaExtensions
-	eSavingsPlanRateFilter_name                                         smithy.SchemaExtensions
-	eSavingsPlanRateFilter_values                                       smithy.SchemaExtensions
-	eSavingsPlanRateFilterAttribute                                     smithy.SchemaExtensions
-	eSavingsPlanRateFilterAttribute_REGION                              smithy.SchemaExtensions
-	eSavingsPlanRateFilterAttribute_INSTANCE_FAMILY                     smithy.SchemaExtensions
-	eSavingsPlanRateFilterAttribute_INSTANCE_TYPE                       smithy.SchemaExtensions
-	eSavingsPlanRateFilterAttribute_PRODUCT_DESCRIPTION                 smithy.SchemaExtensions
-	eSavingsPlanRateFilterAttribute_TENANCY                             smithy.SchemaExtensions
-	eSavingsPlanRateFilterAttribute_PRODUCT_ID                          smithy.SchemaExtensions
-	e_SavingsPlanRateFilterList                                         smithy.SchemaExtensions
-	e_SavingsPlanRateFilterList_member                                  smithy.SchemaExtensions
-	eSavingsPlanRateFilterName                                          smithy.SchemaExtensions
-	eSavingsPlanRateFilterName_REGION                                   smithy.SchemaExtensions
-	eSavingsPlanRateFilterName_INSTANCE_TYPE                            smithy.SchemaExtensions
-	eSavingsPlanRateFilterName_PRODUCT_DESCRIPTION                      smithy.SchemaExtensions
-	eSavingsPlanRateFilterName_TENANCY                                  smithy.SchemaExtensions
-	eSavingsPlanRateFilterName_PRODUCT_TYPE                             smithy.SchemaExtensions
-	eSavingsPlanRateFilterName_SERVICE_CODE                             smithy.SchemaExtensions
-	eSavingsPlanRateFilterName_USAGE_TYPE                               smithy.SchemaExtensions
-	eSavingsPlanRateFilterName_OPERATION                                smithy.SchemaExtensions
-	e_SavingsPlanRateList                                               smithy.SchemaExtensions
-	e_SavingsPlanRateList_member                                        smithy.SchemaExtensions
-	e_SavingsPlanRateOperation                                          smithy.SchemaExtensions
-	e_SavingsPlanRateOperationList                                      smithy.SchemaExtensions
-	e_SavingsPlanRateOperationList_member                               smithy.SchemaExtensions
-	e_SavingsPlanRatePricePerUnit                                       smithy.SchemaExtensions
-	eSavingsPlanRateProperty                                            smithy.SchemaExtensions
-	eSavingsPlanRateProperty_name                                       smithy.SchemaExtensions
-	eSavingsPlanRateProperty_value                                      smithy.SchemaExtensions
-	eSavingsPlanRatePropertyKey                                         smithy.SchemaExtensions
-	eSavingsPlanRatePropertyKey_REGION                                  smithy.SchemaExtensions
-	eSavingsPlanRatePropertyKey_INSTANCE_TYPE                           smithy.SchemaExtensions
-	eSavingsPlanRatePropertyKey_INSTANCE_FAMILY                         smithy.SchemaExtensions
-	eSavingsPlanRatePropertyKey_PRODUCT_DESCRIPTION                     smithy.SchemaExtensions
-	eSavingsPlanRatePropertyKey_TENANCY                                 smithy.SchemaExtensions
-	e_SavingsPlanRatePropertyList                                       smithy.SchemaExtensions
-	e_SavingsPlanRatePropertyList_member                                smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode                                         smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_EC2                                     smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_FARGATE                                 smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_FARGATE_EKS                             smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_LAMBDA                                  smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_SAGEMAKER                               smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_RDS                                     smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_AURORA                                  smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_DYNAMODB                                smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_ELASTICACHE                             smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_DOCDB                                   smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_NEPTUNE                                 smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_TIMESTREAM                              smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_MCS                                     smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_DMS                                     smithy.SchemaExtensions
-	eSavingsPlanRateServiceCode_ES                                      smithy.SchemaExtensions
-	e_SavingsPlanRateServiceCodeList                                    smithy.SchemaExtensions
-	e_SavingsPlanRateServiceCodeList_member                             smithy.SchemaExtensions
-	eSavingsPlanRateUnit                                                smithy.SchemaExtensions
-	eSavingsPlanRateUnit_HOURS                                          smithy.SchemaExtensions
-	eSavingsPlanRateUnit_LAMBDA_GB_SECOND                               smithy.SchemaExtensions
-	eSavingsPlanRateUnit_REQUEST                                        smithy.SchemaExtensions
-	eSavingsPlanRateUnit_ACU_HR                                         smithy.SchemaExtensions
-	eSavingsPlanRateUnit_READ_REQUEST_UNITS                             smithy.SchemaExtensions
-	eSavingsPlanRateUnit_WRITE_REQUEST_UNITS                            smithy.SchemaExtensions
-	eSavingsPlanRateUnit_READ_CAPACITY_UNIT_HRS                         smithy.SchemaExtensions
-	eSavingsPlanRateUnit_WRITE_CAPACITY_UNIT_HRS                        smithy.SchemaExtensions
-	eSavingsPlanRateUnit_REPLICATED_WRITE_REQUEST_UNITS                 smithy.SchemaExtensions
-	eSavingsPlanRateUnit_REPLICATED_WRITE_CAPACITY_UNIT_HRS             smithy.SchemaExtensions
-	eSavingsPlanRateUnit_GB_HOURS                                       smithy.SchemaExtensions
-	eSavingsPlanRateUnit_DPU                                            smithy.SchemaExtensions
-	eSavingsPlanRateUnit_ELASTI_CACHE_PROCESSING_UNIT                   smithy.SchemaExtensions
-	eSavingsPlanRateUnit_DCU_HR                                         smithy.SchemaExtensions
-	eSavingsPlanRateUnit_NCU_HR                                         smithy.SchemaExtensions
-	eSavingsPlanRateUnit_OCU_HRS                                        smithy.SchemaExtensions
-	eSavingsPlanRateUnit_JOBS                                           smithy.SchemaExtensions
-	e_SavingsPlanRateUsageType                                          smithy.SchemaExtensions
-	e_SavingsPlanRateUsageTypeList                                      smithy.SchemaExtensions
-	e_SavingsPlanRateUsageTypeList_member                               smithy.SchemaExtensions
-	e_SavingsPlansDuration                                              smithy.SchemaExtensions
-	e_SavingsPlanServiceCode                                            smithy.SchemaExtensions
-	e_SavingsPlanServiceCodeList                                        smithy.SchemaExtensions
-	e_SavingsPlanServiceCodeList_member                                 smithy.SchemaExtensions
-	eSavingsPlansFilterName                                             smithy.SchemaExtensions
-	eSavingsPlansFilterName_REGION                                      smithy.SchemaExtensions
-	eSavingsPlansFilterName_EC2_INSTANCE_FAMILY                         smithy.SchemaExtensions
-	eSavingsPlansFilterName_COMMITMENT                                  smithy.SchemaExtensions
-	eSavingsPlansFilterName_UPFRONT                                     smithy.SchemaExtensions
-	eSavingsPlansFilterName_TERM                                        smithy.SchemaExtensions
-	eSavingsPlansFilterName_SAVINGS_PLAN_TYPE                           smithy.SchemaExtensions
-	eSavingsPlansFilterName_PAYMENT_OPTION                              smithy.SchemaExtensions
-	eSavingsPlansFilterName_START                                       smithy.SchemaExtensions
-	eSavingsPlansFilterName_END                                         smithy.SchemaExtensions
-	eSavingsPlansFilterName_INSTANCE_FAMILY                             smithy.SchemaExtensions
-	eSavingsPlanState                                                   smithy.SchemaExtensions
-	eSavingsPlanState_PAYMENT_PENDING                                   smithy.SchemaExtensions
-	eSavingsPlanState_PAYMENT_FAILED                                    smithy.SchemaExtensions
-	eSavingsPlanState_ACTIVE                                            smithy.SchemaExtensions
-	eSavingsPlanState_RETIRED                                           smithy.SchemaExtensions
-	eSavingsPlanState_QUEUED                                            smithy.SchemaExtensions
-	eSavingsPlanState_QUEUED_DELETED                                    smithy.SchemaExtensions
-	eSavingsPlanState_PENDING_RETURN                                    smithy.SchemaExtensions
-	eSavingsPlanState_RETURNED                                          smithy.SchemaExtensions
-	e_SavingsPlanStateList                                              smithy.SchemaExtensions
-	e_SavingsPlanStateList_member                                       smithy.SchemaExtensions
-	eSavingsPlanType                                                    smithy.SchemaExtensions
-	eSavingsPlanType_COMPUTE                                            smithy.SchemaExtensions
-	eSavingsPlanType_EC2_INSTANCE                                       smithy.SchemaExtensions
-	eSavingsPlanType_SAGEMAKER                                          smithy.SchemaExtensions
-	eSavingsPlanType_DATABASE                                           smithy.SchemaExtensions
-	e_SavingsPlanTypeList                                               smithy.SchemaExtensions
-	e_SavingsPlanTypeList_member                                        smithy.SchemaExtensions
-	e_SavingsPlanUsageType                                              smithy.SchemaExtensions
-	e_SavingsPlanUsageTypeList                                          smithy.SchemaExtensions
-	e_SavingsPlanUsageTypeList_member                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException                                      smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                              smithy.SchemaExtensions
-	e_String                                                            smithy.SchemaExtensions
-	e_TagKey                                                            smithy.SchemaExtensions
-	e_TagKeyList                                                        smithy.SchemaExtensions
-	e_TagKeyList_member                                                 smithy.SchemaExtensions
-	e_TagMap                                                            smithy.SchemaExtensions
-	e_TagMap_key                                                        smithy.SchemaExtensions
-	e_TagMap_value                                                      smithy.SchemaExtensions
-	e_TagValue                                                          smithy.SchemaExtensions
-	e_TermDurationInSeconds                                             smithy.SchemaExtensions
-	e_UUID                                                              smithy.SchemaExtensions
-	e_UUIDs                                                             smithy.SchemaExtensions
-	e_UUIDs_member                                                      smithy.SchemaExtensions
-	eValidationException                                                smithy.SchemaExtensions
-	eValidationException_message                                        smithy.SchemaExtensions
-	eCreateSavingsPlanRequest                                           smithy.SchemaExtensions
-	eCreateSavingsPlanRequest_savingsPlanOfferingId                     smithy.SchemaExtensions
-	eCreateSavingsPlanRequest_commitment                                smithy.SchemaExtensions
-	eCreateSavingsPlanRequest_upfrontPaymentAmount                      smithy.SchemaExtensions
-	eCreateSavingsPlanRequest_purchaseTime                              smithy.SchemaExtensions
-	eCreateSavingsPlanRequest_clientToken                               smithy.SchemaExtensions
-	eCreateSavingsPlanRequest_tags                                      smithy.SchemaExtensions
-	eCreateSavingsPlanResponse                                          smithy.SchemaExtensions
-	eCreateSavingsPlanResponse_savingsPlanId                            smithy.SchemaExtensions
-	eDeleteQueuedSavingsPlanRequest                                     smithy.SchemaExtensions
-	eDeleteQueuedSavingsPlanRequest_savingsPlanId                       smithy.SchemaExtensions
-	eDeleteQueuedSavingsPlanResponse                                    smithy.SchemaExtensions
-	eDescribeSavingsPlanRatesRequest                                    smithy.SchemaExtensions
-	eDescribeSavingsPlanRatesRequest_savingsPlanId                      smithy.SchemaExtensions
-	eDescribeSavingsPlanRatesRequest_filters                            smithy.SchemaExtensions
-	eDescribeSavingsPlanRatesRequest_nextToken                          smithy.SchemaExtensions
-	eDescribeSavingsPlanRatesRequest_maxResults                         smithy.SchemaExtensions
-	eDescribeSavingsPlanRatesResponse                                   smithy.SchemaExtensions
-	eDescribeSavingsPlanRatesResponse_savingsPlanId                     smithy.SchemaExtensions
-	eDescribeSavingsPlanRatesResponse_searchResults                     smithy.SchemaExtensions
-	eDescribeSavingsPlanRatesResponse_nextToken                         smithy.SchemaExtensions
-	eDescribeSavingsPlansRequest                                        smithy.SchemaExtensions
-	eDescribeSavingsPlansRequest_savingsPlanArns                        smithy.SchemaExtensions
-	eDescribeSavingsPlansRequest_savingsPlanIds                         smithy.SchemaExtensions
-	eDescribeSavingsPlansRequest_nextToken                              smithy.SchemaExtensions
-	eDescribeSavingsPlansRequest_maxResults                             smithy.SchemaExtensions
-	eDescribeSavingsPlansRequest_states                                 smithy.SchemaExtensions
-	eDescribeSavingsPlansRequest_filters                                smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesRequest                           smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesRequest_savingsPlanOfferingIds    smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesRequest_savingsPlanPaymentOptions smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesRequest_savingsPlanTypes          smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesRequest_products                  smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesRequest_serviceCodes              smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesRequest_usageTypes                smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesRequest_operations                smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesRequest_filters                   smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesRequest_nextToken                 smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesRequest_maxResults                smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesResponse                          smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesResponse_searchResults            smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingRatesResponse_nextToken                smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest                               smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_offeringIds                   smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_paymentOptions                smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_productType                   smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_planTypes                     smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_durations                     smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_currencies                    smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_descriptions                  smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_serviceCodes                  smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_usageTypes                    smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_operations                    smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_filters                       smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_nextToken                     smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsRequest_maxResults                    smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsResponse                              smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsResponse_searchResults                smithy.SchemaExtensions
-	eDescribeSavingsPlansOfferingsResponse_nextToken                    smithy.SchemaExtensions
-	eDescribeSavingsPlansResponse                                       smithy.SchemaExtensions
-	eDescribeSavingsPlansResponse_savingsPlans                          smithy.SchemaExtensions
-	eDescribeSavingsPlansResponse_nextToken                             smithy.SchemaExtensions
-	eListTagsForResourceRequest                                         smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                             smithy.SchemaExtensions
-	eListTagsForResourceResponse                                        smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                   smithy.SchemaExtensions
-	eReturnSavingsPlanRequest                                           smithy.SchemaExtensions
-	eReturnSavingsPlanRequest_savingsPlanId                             smithy.SchemaExtensions
-	eReturnSavingsPlanRequest_clientToken                               smithy.SchemaExtensions
-	eReturnSavingsPlanResponse                                          smithy.SchemaExtensions
-	eReturnSavingsPlanResponse_savingsPlanId                            smithy.SchemaExtensions
-	eTagResourceRequest                                                 smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                     smithy.SchemaExtensions
-	eTagResourceRequest_tags                                            smithy.SchemaExtensions
-	eTagResourceResponse                                                smithy.SchemaExtensions
-	eUntagResourceRequest                                               smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                   smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                       smithy.SchemaExtensions
-	eUntagResourceResponse                                              smithy.SchemaExtensions
+const ns = "com.amazonaws.savingsplans"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateSavingsPlan                         = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "CreateSavingsPlan"}
-	iDeleteQueuedSavingsPlan                   = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DeleteQueuedSavingsPlan"}
-	iDescribeSavingsPlanRates                  = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DescribeSavingsPlanRates"}
-	iDescribeSavingsPlans                      = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DescribeSavingsPlans"}
-	iDescribeSavingsPlansOfferingRates         = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DescribeSavingsPlansOfferingRates"}
-	iDescribeSavingsPlansOfferings             = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DescribeSavingsPlansOfferings"}
-	iListTagsForResource                       = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "ListTagsForResource"}
-	iReturnSavingsPlan                         = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "ReturnSavingsPlan"}
-	iTagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "TagResource"}
-	iUntagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "UntagResource"}
-	i_AWSSavingsPlan                           = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "AWSSavingsPlan"}
-	i_Amount                                   = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "Amount"}
-	i_ClientToken                              = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "ClientToken"}
-	iCurrencyCode                              = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "CurrencyCode"}
-	i_CurrencyList                             = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "CurrencyList"}
-	i_DateTime                                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DateTime"}
-	i_DurationsList                            = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DurationsList"}
-	i_EC2InstanceFamily                        = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "EC2InstanceFamily"}
-	i_FilterValuesList                         = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "FilterValuesList"}
-	iInternalServerException                   = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "InternalServerException"}
-	i_JsonSafeFilterValueString                = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "JsonSafeFilterValueString"}
-	i_ListOfStrings                            = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "ListOfStrings"}
-	i_MaxResults                               = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "MaxResults"}
-	i_PageSize                                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "PageSize"}
-	i_PaginationToken                          = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "PaginationToken"}
-	iParentSavingsPlanOffering                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "ParentSavingsPlanOffering"}
-	i_Region                                   = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "Region"}
-	iResourceNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "ResourceNotFoundException"}
-	iSavingsPlan                               = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlan"}
-	i_SavingsPlanArn                           = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanArn"}
-	i_SavingsPlanArnList                       = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanArnList"}
-	i_SavingsPlanDescription                   = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanDescription"}
-	i_SavingsPlanDescriptionsList              = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanDescriptionsList"}
-	iSavingsPlanFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanFilter"}
-	i_SavingsPlanFilterList                    = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanFilterList"}
-	i_SavingsPlanId                            = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanId"}
-	i_SavingsPlanIdList                        = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanIdList"}
-	i_SavingsPlanList                          = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanList"}
-	iSavingsPlanOffering                       = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOffering"}
-	iSavingsPlanOfferingFilterAttribute        = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingFilterAttribute"}
-	iSavingsPlanOfferingFilterElement          = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingFilterElement"}
-	i_SavingsPlanOfferingFiltersList           = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingFiltersList"}
-	i_SavingsPlanOfferingId                    = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingId"}
-	iSavingsPlanOfferingProperty               = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingProperty"}
-	iSavingsPlanOfferingPropertyKey            = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingPropertyKey"}
-	i_SavingsPlanOfferingPropertyList          = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingPropertyList"}
-	iSavingsPlanOfferingRate                   = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingRate"}
-	iSavingsPlanOfferingRateFilterElement      = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingRateFilterElement"}
-	i_SavingsPlanOfferingRateFiltersList       = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingRateFiltersList"}
-	iSavingsPlanOfferingRateProperty           = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingRateProperty"}
-	i_SavingsPlanOfferingRatePropertyList      = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingRatePropertyList"}
-	i_SavingsPlanOfferingRatesList             = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingRatesList"}
-	i_SavingsPlanOfferingsList                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOfferingsList"}
-	i_SavingsPlanOperation                     = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOperation"}
-	i_SavingsPlanOperationList                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanOperationList"}
-	iSavingsPlanPaymentOption                  = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanPaymentOption"}
-	i_SavingsPlanPaymentOptionList             = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanPaymentOptionList"}
-	iSavingsPlanProductType                    = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanProductType"}
-	i_SavingsPlanProductTypeList               = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanProductTypeList"}
-	iSavingsPlanRate                           = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRate"}
-	iSavingsPlanRateFilter                     = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateFilter"}
-	iSavingsPlanRateFilterAttribute            = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateFilterAttribute"}
-	i_SavingsPlanRateFilterList                = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateFilterList"}
-	iSavingsPlanRateFilterName                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateFilterName"}
-	i_SavingsPlanRateList                      = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateList"}
-	i_SavingsPlanRateOperation                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateOperation"}
-	i_SavingsPlanRateOperationList             = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateOperationList"}
-	i_SavingsPlanRatePricePerUnit              = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRatePricePerUnit"}
-	iSavingsPlanRateProperty                   = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateProperty"}
-	iSavingsPlanRatePropertyKey                = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRatePropertyKey"}
-	i_SavingsPlanRatePropertyList              = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRatePropertyList"}
-	iSavingsPlanRateServiceCode                = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateServiceCode"}
-	i_SavingsPlanRateServiceCodeList           = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateServiceCodeList"}
-	iSavingsPlanRateUnit                       = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateUnit"}
-	i_SavingsPlanRateUsageType                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateUsageType"}
-	i_SavingsPlanRateUsageTypeList             = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanRateUsageTypeList"}
-	i_SavingsPlansDuration                     = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlansDuration"}
-	i_SavingsPlanServiceCode                   = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanServiceCode"}
-	i_SavingsPlanServiceCodeList               = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanServiceCodeList"}
-	iSavingsPlansFilterName                    = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlansFilterName"}
-	iSavingsPlanState                          = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanState"}
-	i_SavingsPlanStateList                     = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanStateList"}
-	iSavingsPlanType                           = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanType"}
-	i_SavingsPlanTypeList                      = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanTypeList"}
-	i_SavingsPlanUsageType                     = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanUsageType"}
-	i_SavingsPlanUsageTypeList                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "SavingsPlanUsageTypeList"}
-	iServiceQuotaExceededException             = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "ServiceQuotaExceededException"}
-	i_String                                   = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "String"}
-	i_TagKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "TagKey"}
-	i_TagKeyList                               = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "TagKeyList"}
-	i_TagMap                                   = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "TagMap"}
-	i_TagValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "TagValue"}
-	i_TermDurationInSeconds                    = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "TermDurationInSeconds"}
-	i_UUID                                     = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "UUID"}
-	i_UUIDs                                    = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "UUIDs"}
-	iValidationException                       = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "ValidationException"}
-	iCreateSavingsPlanRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "CreateSavingsPlanRequest"}
-	iCreateSavingsPlanResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "CreateSavingsPlanResponse"}
-	iDeleteQueuedSavingsPlanRequest            = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DeleteQueuedSavingsPlanRequest"}
-	iDeleteQueuedSavingsPlanResponse           = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DeleteQueuedSavingsPlanResponse"}
-	iDescribeSavingsPlanRatesRequest           = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DescribeSavingsPlanRatesRequest"}
-	iDescribeSavingsPlanRatesResponse          = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DescribeSavingsPlanRatesResponse"}
-	iDescribeSavingsPlansRequest               = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DescribeSavingsPlansRequest"}
-	iDescribeSavingsPlansOfferingRatesRequest  = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DescribeSavingsPlansOfferingRatesRequest"}
-	iDescribeSavingsPlansOfferingRatesResponse = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DescribeSavingsPlansOfferingRatesResponse"}
-	iDescribeSavingsPlansOfferingsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DescribeSavingsPlansOfferingsRequest"}
-	iDescribeSavingsPlansOfferingsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DescribeSavingsPlansOfferingsResponse"}
-	iDescribeSavingsPlansResponse              = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "DescribeSavingsPlansResponse"}
-	iListTagsForResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "ListTagsForResourceResponse"}
-	iReturnSavingsPlanRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "ReturnSavingsPlanRequest"}
-	iReturnSavingsPlanResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "ReturnSavingsPlanResponse"}
-	iTagResourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "TagResourceRequest"}
-	iTagResourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "TagResourceResponse"}
-	iUntagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.savingsplans", Name: "UntagResourceResponse"}
-	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e6Az9,
+	eGAh0,
+	eeGd1,
+	eLr8q,
+	ey0by,
+	esWeE,
+	eM9Sf,
+	er1E9,
+	eTF9d,
+	edZFM,
+	eAPWA,
+	e4NS2,
+	eMQq9,
+	eFV2L, ey79F, eSgwr, eYoCm,
+	e1M6Z, eGmm8,
+	eQBxG,
+	esC5u, e97tA,
+	eaRMb,
+	e2MV6, e6cUw,
+	ew1MU, eFXmQ,
+	eumff,
+	eQZo4, eITkh,
+	eXYwW,
+	e8Rgu,
+	eMfLZ,
+	erpGX, eTGYh, en173, ewC5V, eP8nO, ewENJ, efBKP,
+	esvEb,
+	evunP, ezfzD,
+	eAuDi, e0tTp, eyErv, eElTb, e0RpW, eYekW, ed8DB, eSjgz, e9ogL, e4Two, eNMVA, eo8fE, eb7ht, eG2Wr, eD604, eEo9N, eqI2y, eXtF9, edPaD, e8Y7p,
+	eSjOE,
+	eDj8j, edhln,
+	eSeOp,
+	eLN8u, eQ9mX,
+	e78Wy, eN44S, euCI5,
+	eRYvI, eznxq,
+	eSpLy,
+	eRTrr, eGK89,
+	evd69, ezwBd,
+	eSbsN, eHRQu, eV67r, eJdUY, eBPyj, ezPXE, eGkIi, eET5T, ebVwR, e1xo1, eyy0K, ehJI7,
+	eMN1F, eXuJp, eTclk,
+	eC4Rv, ewvfg, efgLW,
+	eOcle, edVIe,
+	eBBN9,
+	eUzj6, eOhC5, eWbot,
+	evK44, ebDLH, e2BgY,
+	elwJY, e0ZkK,
+	eKd1q, elC88, exNLb, e9qLF, e2l4s, eHEXi, eMkTQ, eeWQn, e8rZN,
+	eu9cM, egBFf, eQRRP,
+	eLEIw, esu3k,
+	eXqO2, eFr8q, edpG5,
+	eoIBG, e15tE,
+	eujcy, e74f9,
+	eueTS, eD9L0,
+	eLGJO,
+	eiPEW, eF0lM,
+	e9fqD, e4ntN, eupi8, eFjTt,
+	eBbRY, eD439,
+	e74BA, elgkI, e86zF, eIIRd, eSSOs, e24uk, eLzBi, enVPa, eTWHn, e4v6O, e5RQ0, eRTuU, eGKZA, ee071, eQXDp,
+	eU4CT, elfKT,
+	e2kfs, e0rJ6, ez1Dn, epnMI, eVr2r, ev00R, eD2pt, e5n6I, eNg2x,
+	eyV3P, elsDV, eIElH,
+	edRQe, eL9Cx, eH5ls, e939S, e2T5F, eidJi, egNar,
+	eSRgM, etIop,
+	eJrHp, eKPYZ, e4XgC, eTgMV, ejxV0, eCOpo, eL42D, eRXql, eemmh,
+	exEtG, eyu2s,
+	e5KRC,
+	eGiDp, eGJpp,
+	exW2N,
+	eOzZL, eOdcO, eJIWH,
+	eDho8, extkm, ezEYU, e1vTy, efsR2, ezyg3,
+	etktv, eVLSQ,
+	eMijf, eqT6K, eVhN9, e7RgJ, e57TT, eNGS0, e1rdu, eyVWY, e43zD, e6grc, eVXdL, ecb2n, eaPmC, eBZsF, eToDG, ePzYF,
+	ejGk0, eOxZz,
+	eWDcN, e0s5a, eMXuO, eFEEG, eF8fk, eCgnB, evp5p, eRo5b, eTFdG, eoit4, eqtk3, epdbc, e7acg, ec56k, eBNZY, eRM88, eLQEA, ep6uC,
+	eB9ui,
+	ePxLL, eoGOj,
+	eaGlK,
+	eEPqJ,
+	e7DoK, eKFax,
+	eJv1U, eGjA4, eCiVQ, eoeDS, e5Oas, elTch, epTpD, eCZkP, eXitG, eLKjx, eEsGc,
+	e8Ftr, eIqr1, eWV7J, e0kp9, eFRZP, em73s, eUy8j, eWRuQ, ey8PR,
+	e9r22, eEbkz,
+	eQiuA, ezSZk, eHTnw, eKUoK, eDS06,
+	eeXD5, eUNnF,
+	e7W7l,
+	ed9mx, ewAoK,
+	e0a0b, eqpX5,
+	eLdlk,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eqzOa,
+	eInXU,
+	eK52T, ehAAF,
+	eOfYK, eCVAt,
+	ejwvO, eG401, eASss, eddVz, eCfbK, ekrBG, egLtW,
+	esYtE, eYdBe,
+	eD0MU, e7s4D,
+	e0wUG,
+	e490s, ePRas, eNzqp, eeTvb, eFqIt,
+	eTlUg, eh1tv, eYPnx, eJVy1,
+	eHsvy, ewYMI, esu4P, eKM7I, ebelS, e8iGO, elXXH,
+	eg0XQ, eyf32, eZMY0, eiyad, epV1L, eur9z, e6BhE, eDxds, eKdvI, eRRjt, eQN2b,
+	ecqMu, etAjY, e1Fq2,
+	eMTEe, eUYxD, ePG4N, exQNf, e2mCq, eMSb3, e7cgP, eVgGg, eEbIR, eWR5n, ejLzT, exPrL, ernLN, eMgRK,
+	e1Rol, eD53A, ey3ng,
+	e8Zvk, etl90, ernwL,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	euUs4, eCW6W, eARYV,
+	ev7X4, esXoA,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi smithy.SchemaExtensions
+
+var i6Az9 = n("CreateSavingsPlan")
+var iGAh0 = n("DeleteQueuedSavingsPlan")
+var ieGd1 = n("DescribeSavingsPlanRates")
+var iLr8q = n("DescribeSavingsPlans")
+var iy0by = n("DescribeSavingsPlansOfferingRates")
+var isWeE = n("DescribeSavingsPlansOfferings")
+var iM9Sf = n("ListTagsForResource")
+var ir1E9 = n("ReturnSavingsPlan")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iAPWA = n("AWSSavingsPlan")
+var i4NS2 = n("Amount")
+var iMQq9 = n("ClientToken")
+var iFV2L = n("CurrencyCode")
+var i1M6Z = n("CurrencyList")
+var iQBxG = n("DateTime")
+var isC5u = n("DurationsList")
+var iaRMb = n("EC2InstanceFamily")
+var i2MV6 = n("FilterValuesList")
+var iw1MU = n("InternalServerException")
+var iumff = n("JsonSafeFilterValueString")
+var iQZo4 = n("ListOfStrings")
+var iXYwW = n("MaxResults")
+var i8Rgu = n("PageSize")
+var iMfLZ = n("PaginationToken")
+var irpGX = n("ParentSavingsPlanOffering")
+var isvEb = n("Region")
+var ivunP = n("ResourceNotFoundException")
+var iAuDi = n("SavingsPlan")
+var iSjOE = n("SavingsPlanArn")
+var iDj8j = n("SavingsPlanArnList")
+var iSeOp = n("SavingsPlanDescription")
+var iLN8u = n("SavingsPlanDescriptionsList")
+var i78Wy = n("SavingsPlanFilter")
+var iRYvI = n("SavingsPlanFilterList")
+var iSpLy = n("SavingsPlanId")
+var iRTrr = n("SavingsPlanIdList")
+var ivd69 = n("SavingsPlanList")
+var iSbsN = n("SavingsPlanOffering")
+var iMN1F = n("SavingsPlanOfferingFilterAttribute")
+var iC4Rv = n("SavingsPlanOfferingFilterElement")
+var iOcle = n("SavingsPlanOfferingFiltersList")
+var iBBN9 = n("SavingsPlanOfferingId")
+var iUzj6 = n("SavingsPlanOfferingProperty")
+var ivK44 = n("SavingsPlanOfferingPropertyKey")
+var ilwJY = n("SavingsPlanOfferingPropertyList")
+var iKd1q = n("SavingsPlanOfferingRate")
+var iu9cM = n("SavingsPlanOfferingRateFilterElement")
+var iLEIw = n("SavingsPlanOfferingRateFiltersList")
+var iXqO2 = n("SavingsPlanOfferingRateProperty")
+var ioIBG = n("SavingsPlanOfferingRatePropertyList")
+var iujcy = n("SavingsPlanOfferingRatesList")
+var iueTS = n("SavingsPlanOfferingsList")
+var iLGJO = n("SavingsPlanOperation")
+var iiPEW = n("SavingsPlanOperationList")
+var i9fqD = n("SavingsPlanPaymentOption")
+var iBbRY = n("SavingsPlanPaymentOptionList")
+var i74BA = n("SavingsPlanProductType")
+var iU4CT = n("SavingsPlanProductTypeList")
+var i2kfs = n("SavingsPlanRate")
+var iyV3P = n("SavingsPlanRateFilter")
+var idRQe = n("SavingsPlanRateFilterAttribute")
+var iSRgM = n("SavingsPlanRateFilterList")
+var iJrHp = n("SavingsPlanRateFilterName")
+var ixEtG = n("SavingsPlanRateList")
+var i5KRC = n("SavingsPlanRateOperation")
+var iGiDp = n("SavingsPlanRateOperationList")
+var ixW2N = n("SavingsPlanRatePricePerUnit")
+var iOzZL = n("SavingsPlanRateProperty")
+var iDho8 = n("SavingsPlanRatePropertyKey")
+var itktv = n("SavingsPlanRatePropertyList")
+var iMijf = n("SavingsPlanRateServiceCode")
+var ijGk0 = n("SavingsPlanRateServiceCodeList")
+var iWDcN = n("SavingsPlanRateUnit")
+var iB9ui = n("SavingsPlanRateUsageType")
+var iPxLL = n("SavingsPlanRateUsageTypeList")
+var iaGlK = n("SavingsPlansDuration")
+var iEPqJ = n("SavingsPlanServiceCode")
+var i7DoK = n("SavingsPlanServiceCodeList")
+var iJv1U = n("SavingsPlansFilterName")
+var i8Ftr = n("SavingsPlanState")
+var i9r22 = n("SavingsPlanStateList")
+var iQiuA = n("SavingsPlanType")
+var ieXD5 = n("SavingsPlanTypeList")
+var i7W7l = n("SavingsPlanUsageType")
+var id9mx = n("SavingsPlanUsageTypeList")
+var i0a0b = n("ServiceQuotaExceededException")
+var iLdlk = n("String")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iqzOa = n("TermDurationInSeconds")
+var iInXU = n("UUID")
+var iK52T = n("UUIDs")
+var iOfYK = n("ValidationException")
+var ijwvO = n("CreateSavingsPlanRequest")
+var isYtE = n("CreateSavingsPlanResponse")
+var iD0MU = n("DeleteQueuedSavingsPlanRequest")
+var i0wUG = n("DeleteQueuedSavingsPlanResponse")
+var i490s = n("DescribeSavingsPlanRatesRequest")
+var iTlUg = n("DescribeSavingsPlanRatesResponse")
+var iHsvy = n("DescribeSavingsPlansRequest")
+var ig0XQ = n("DescribeSavingsPlansOfferingRatesRequest")
+var icqMu = n("DescribeSavingsPlansOfferingRatesResponse")
+var iMTEe = n("DescribeSavingsPlansOfferingsRequest")
+var i1Rol = n("DescribeSavingsPlansOfferingsResponse")
+var i8Zvk = n("DescribeSavingsPlansResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iuUs4 = n("ReturnSavingsPlanRequest")
+var iv7X4 = n("ReturnSavingsPlanResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateSavingsPlan",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteQueuedSavingsPlan",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeSavingsPlanRates",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeSavingsPlans",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeSavingsPlansOfferingRates",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeSavingsPlansOfferings",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListTagsForResource",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ReturnSavingsPlan",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/TagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UntagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServerException",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServerException",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceQuotaExceededException",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceQuotaExceededException",
 	StatusCode: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationException",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
-var mCurrencyCode = smithy.SchemaMembers{List: []*smithy.Schema{&sCurrencyCode_CNY, &sCurrencyCode_USD, &sCurrencyCode_EUR}}
-var m_CurrencyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CurrencyList_member}}
-var m_DurationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DurationsList_member}}
-var m_FilterValuesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterValuesList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var m_ListOfStrings = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfStrings_member}}
-var mParentSavingsPlanOffering = smithy.SchemaMembers{List: []*smithy.Schema{&sParentSavingsPlanOffering_offeringId, &sParentSavingsPlanOffering_paymentOption, &sParentSavingsPlanOffering_planType, &sParentSavingsPlanOffering_durationSeconds, &sParentSavingsPlanOffering_currency, &sParentSavingsPlanOffering_planDescription}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mSavingsPlan = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlan_offeringId, &sSavingsPlan_savingsPlanId, &sSavingsPlan_savingsPlanArn, &sSavingsPlan_description, &sSavingsPlan_start, &sSavingsPlan_end, &sSavingsPlan_state, &sSavingsPlan_region, &sSavingsPlan_ec2InstanceFamily, &sSavingsPlan_savingsPlanType, &sSavingsPlan_paymentOption, &sSavingsPlan_productTypes, &sSavingsPlan_currency, &sSavingsPlan_commitment, &sSavingsPlan_upfrontPaymentAmount, &sSavingsPlan_recurringPaymentAmount, &sSavingsPlan_termDurationInSeconds, &sSavingsPlan_tags, &sSavingsPlan_returnableUntil}, Hash: &hSavingsPlan}
-var m_SavingsPlanArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanArnList_member}}
-var m_SavingsPlanDescriptionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanDescriptionsList_member}}
-var mSavingsPlanFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanFilter_name, &sSavingsPlanFilter_values}}
-var m_SavingsPlanFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanFilterList_member}}
-var m_SavingsPlanIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanIdList_member}}
-var m_SavingsPlanList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanList_member}}
-var mSavingsPlanOffering = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanOffering_offeringId, &sSavingsPlanOffering_productTypes, &sSavingsPlanOffering_planType, &sSavingsPlanOffering_description, &sSavingsPlanOffering_paymentOption, &sSavingsPlanOffering_durationSeconds, &sSavingsPlanOffering_currency, &sSavingsPlanOffering_serviceCode, &sSavingsPlanOffering_usageType, &sSavingsPlanOffering_operation, &sSavingsPlanOffering_properties}, Hash: &hSavingsPlanOffering}
-var mSavingsPlanOfferingFilterAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanOfferingFilterAttribute_region, &sSavingsPlanOfferingFilterAttribute_instanceFamily}}
-var mSavingsPlanOfferingFilterElement = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanOfferingFilterElement_name, &sSavingsPlanOfferingFilterElement_values}}
-var m_SavingsPlanOfferingFiltersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanOfferingFiltersList_member}}
-var mSavingsPlanOfferingProperty = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanOfferingProperty_name, &sSavingsPlanOfferingProperty_value}}
-var mSavingsPlanOfferingPropertyKey = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanOfferingPropertyKey_REGION, &sSavingsPlanOfferingPropertyKey_INSTANCE_FAMILY}}
-var m_SavingsPlanOfferingPropertyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanOfferingPropertyList_member}}
-var mSavingsPlanOfferingRate = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanOfferingRate_savingsPlanOffering, &sSavingsPlanOfferingRate_rate, &sSavingsPlanOfferingRate_unit, &sSavingsPlanOfferingRate_productType, &sSavingsPlanOfferingRate_serviceCode, &sSavingsPlanOfferingRate_usageType, &sSavingsPlanOfferingRate_operation, &sSavingsPlanOfferingRate_properties}}
-var mSavingsPlanOfferingRateFilterElement = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanOfferingRateFilterElement_name, &sSavingsPlanOfferingRateFilterElement_values}}
-var m_SavingsPlanOfferingRateFiltersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanOfferingRateFiltersList_member}}
-var mSavingsPlanOfferingRateProperty = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanOfferingRateProperty_name, &sSavingsPlanOfferingRateProperty_value}}
-var m_SavingsPlanOfferingRatePropertyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanOfferingRatePropertyList_member}}
-var m_SavingsPlanOfferingRatesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanOfferingRatesList_member}}
-var m_SavingsPlanOfferingsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanOfferingsList_member}}
-var m_SavingsPlanOperationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanOperationList_member}}
-var mSavingsPlanPaymentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanPaymentOption_ALL_UPFRONT, &sSavingsPlanPaymentOption_PARTIAL_UPFRONT, &sSavingsPlanPaymentOption_NO_UPFRONT}}
-var m_SavingsPlanPaymentOptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanPaymentOptionList_member}}
-var mSavingsPlanProductType = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanProductType_EC2, &sSavingsPlanProductType_FARGATE, &sSavingsPlanProductType_LAMBDA, &sSavingsPlanProductType_SAGEMAKER, &sSavingsPlanProductType_RDS, &sSavingsPlanProductType_DSQL, &sSavingsPlanProductType_DYNAMODB, &sSavingsPlanProductType_ELASTICACHE, &sSavingsPlanProductType_DOCDB, &sSavingsPlanProductType_NEPTUNE, &sSavingsPlanProductType_TIMESTREAM, &sSavingsPlanProductType_KEYSPACES, &sSavingsPlanProductType_DMS, &sSavingsPlanProductType_OPENSEARCH}, Hash: &hSavingsPlanProductType}
-var m_SavingsPlanProductTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanProductTypeList_member}}
-var mSavingsPlanRate = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanRate_rate, &sSavingsPlanRate_currency, &sSavingsPlanRate_unit, &sSavingsPlanRate_productType, &sSavingsPlanRate_serviceCode, &sSavingsPlanRate_usageType, &sSavingsPlanRate_operation, &sSavingsPlanRate_properties}}
-var mSavingsPlanRateFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanRateFilter_name, &sSavingsPlanRateFilter_values}}
-var mSavingsPlanRateFilterAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanRateFilterAttribute_REGION, &sSavingsPlanRateFilterAttribute_INSTANCE_FAMILY, &sSavingsPlanRateFilterAttribute_INSTANCE_TYPE, &sSavingsPlanRateFilterAttribute_PRODUCT_DESCRIPTION, &sSavingsPlanRateFilterAttribute_TENANCY, &sSavingsPlanRateFilterAttribute_PRODUCT_ID}}
-var m_SavingsPlanRateFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanRateFilterList_member}}
-var mSavingsPlanRateFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanRateFilterName_REGION, &sSavingsPlanRateFilterName_INSTANCE_TYPE, &sSavingsPlanRateFilterName_PRODUCT_DESCRIPTION, &sSavingsPlanRateFilterName_TENANCY, &sSavingsPlanRateFilterName_PRODUCT_TYPE, &sSavingsPlanRateFilterName_SERVICE_CODE, &sSavingsPlanRateFilterName_USAGE_TYPE, &sSavingsPlanRateFilterName_OPERATION}}
-var m_SavingsPlanRateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanRateList_member}}
-var m_SavingsPlanRateOperationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanRateOperationList_member}}
-var mSavingsPlanRateProperty = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanRateProperty_name, &sSavingsPlanRateProperty_value}}
-var mSavingsPlanRatePropertyKey = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanRatePropertyKey_REGION, &sSavingsPlanRatePropertyKey_INSTANCE_TYPE, &sSavingsPlanRatePropertyKey_INSTANCE_FAMILY, &sSavingsPlanRatePropertyKey_PRODUCT_DESCRIPTION, &sSavingsPlanRatePropertyKey_TENANCY}}
-var m_SavingsPlanRatePropertyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanRatePropertyList_member}}
-var mSavingsPlanRateServiceCode = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanRateServiceCode_EC2, &sSavingsPlanRateServiceCode_FARGATE, &sSavingsPlanRateServiceCode_FARGATE_EKS, &sSavingsPlanRateServiceCode_LAMBDA, &sSavingsPlanRateServiceCode_SAGEMAKER, &sSavingsPlanRateServiceCode_RDS, &sSavingsPlanRateServiceCode_AURORA, &sSavingsPlanRateServiceCode_DYNAMODB, &sSavingsPlanRateServiceCode_ELASTICACHE, &sSavingsPlanRateServiceCode_DOCDB, &sSavingsPlanRateServiceCode_NEPTUNE, &sSavingsPlanRateServiceCode_TIMESTREAM, &sSavingsPlanRateServiceCode_MCS, &sSavingsPlanRateServiceCode_DMS, &sSavingsPlanRateServiceCode_ES}, Hash: &hSavingsPlanRateServiceCode}
-var m_SavingsPlanRateServiceCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanRateServiceCodeList_member}}
-var mSavingsPlanRateUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanRateUnit_HOURS, &sSavingsPlanRateUnit_LAMBDA_GB_SECOND, &sSavingsPlanRateUnit_REQUEST, &sSavingsPlanRateUnit_ACU_HR, &sSavingsPlanRateUnit_READ_REQUEST_UNITS, &sSavingsPlanRateUnit_WRITE_REQUEST_UNITS, &sSavingsPlanRateUnit_READ_CAPACITY_UNIT_HRS, &sSavingsPlanRateUnit_WRITE_CAPACITY_UNIT_HRS, &sSavingsPlanRateUnit_REPLICATED_WRITE_REQUEST_UNITS, &sSavingsPlanRateUnit_REPLICATED_WRITE_CAPACITY_UNIT_HRS, &sSavingsPlanRateUnit_GB_HOURS, &sSavingsPlanRateUnit_DPU, &sSavingsPlanRateUnit_ELASTI_CACHE_PROCESSING_UNIT, &sSavingsPlanRateUnit_DCU_HR, &sSavingsPlanRateUnit_NCU_HR, &sSavingsPlanRateUnit_OCU_HRS, &sSavingsPlanRateUnit_JOBS}, Hash: &hSavingsPlanRateUnit}
-var m_SavingsPlanRateUsageTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanRateUsageTypeList_member}}
-var m_SavingsPlanServiceCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanServiceCodeList_member}}
-var mSavingsPlansFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlansFilterName_REGION, &sSavingsPlansFilterName_EC2_INSTANCE_FAMILY, &sSavingsPlansFilterName_COMMITMENT, &sSavingsPlansFilterName_UPFRONT, &sSavingsPlansFilterName_TERM, &sSavingsPlansFilterName_SAVINGS_PLAN_TYPE, &sSavingsPlansFilterName_PAYMENT_OPTION, &sSavingsPlansFilterName_START, &sSavingsPlansFilterName_END, &sSavingsPlansFilterName_INSTANCE_FAMILY}, Hash: &hSavingsPlansFilterName}
-var mSavingsPlanState = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanState_PAYMENT_PENDING, &sSavingsPlanState_PAYMENT_FAILED, &sSavingsPlanState_ACTIVE, &sSavingsPlanState_RETIRED, &sSavingsPlanState_QUEUED, &sSavingsPlanState_QUEUED_DELETED, &sSavingsPlanState_PENDING_RETURN, &sSavingsPlanState_RETURNED}}
-var m_SavingsPlanStateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanStateList_member}}
-var mSavingsPlanType = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlanType_COMPUTE, &sSavingsPlanType_EC2_INSTANCE, &sSavingsPlanType_SAGEMAKER, &sSavingsPlanType_DATABASE}}
-var m_SavingsPlanTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanTypeList_member}}
-var m_SavingsPlanUsageTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SavingsPlanUsageTypeList_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var m_UUIDs = smithy.SchemaMembers{List: []*smithy.Schema{&s_UUIDs_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCreateSavingsPlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSavingsPlanRequest_savingsPlanOfferingId, &sCreateSavingsPlanRequest_commitment, &sCreateSavingsPlanRequest_upfrontPaymentAmount, &sCreateSavingsPlanRequest_purchaseTime, &sCreateSavingsPlanRequest_clientToken, &sCreateSavingsPlanRequest_tags}}
-var mCreateSavingsPlanResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSavingsPlanResponse_savingsPlanId}}
-var mDeleteQueuedSavingsPlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteQueuedSavingsPlanRequest_savingsPlanId}}
-var mDescribeSavingsPlanRatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSavingsPlanRatesRequest_savingsPlanId, &sDescribeSavingsPlanRatesRequest_filters, &sDescribeSavingsPlanRatesRequest_nextToken, &sDescribeSavingsPlanRatesRequest_maxResults}}
-var mDescribeSavingsPlanRatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSavingsPlanRatesResponse_savingsPlanId, &sDescribeSavingsPlanRatesResponse_searchResults, &sDescribeSavingsPlanRatesResponse_nextToken}}
-var mDescribeSavingsPlansRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSavingsPlansRequest_savingsPlanArns, &sDescribeSavingsPlansRequest_savingsPlanIds, &sDescribeSavingsPlansRequest_nextToken, &sDescribeSavingsPlansRequest_maxResults, &sDescribeSavingsPlansRequest_states, &sDescribeSavingsPlansRequest_filters}}
-var mDescribeSavingsPlansOfferingRatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSavingsPlansOfferingRatesRequest_savingsPlanOfferingIds, &sDescribeSavingsPlansOfferingRatesRequest_savingsPlanPaymentOptions, &sDescribeSavingsPlansOfferingRatesRequest_savingsPlanTypes, &sDescribeSavingsPlansOfferingRatesRequest_products, &sDescribeSavingsPlansOfferingRatesRequest_serviceCodes, &sDescribeSavingsPlansOfferingRatesRequest_usageTypes, &sDescribeSavingsPlansOfferingRatesRequest_operations, &sDescribeSavingsPlansOfferingRatesRequest_filters, &sDescribeSavingsPlansOfferingRatesRequest_nextToken, &sDescribeSavingsPlansOfferingRatesRequest_maxResults}, Hash: &hDescribeSavingsPlansOfferingRatesRequest}
-var mDescribeSavingsPlansOfferingRatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSavingsPlansOfferingRatesResponse_searchResults, &sDescribeSavingsPlansOfferingRatesResponse_nextToken}}
-var mDescribeSavingsPlansOfferingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSavingsPlansOfferingsRequest_offeringIds, &sDescribeSavingsPlansOfferingsRequest_paymentOptions, &sDescribeSavingsPlansOfferingsRequest_productType, &sDescribeSavingsPlansOfferingsRequest_planTypes, &sDescribeSavingsPlansOfferingsRequest_durations, &sDescribeSavingsPlansOfferingsRequest_currencies, &sDescribeSavingsPlansOfferingsRequest_descriptions, &sDescribeSavingsPlansOfferingsRequest_serviceCodes, &sDescribeSavingsPlansOfferingsRequest_usageTypes, &sDescribeSavingsPlansOfferingsRequest_operations, &sDescribeSavingsPlansOfferingsRequest_filters, &sDescribeSavingsPlansOfferingsRequest_nextToken, &sDescribeSavingsPlansOfferingsRequest_maxResults}, Hash: &hDescribeSavingsPlansOfferingsRequest}
-var mDescribeSavingsPlansOfferingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSavingsPlansOfferingsResponse_searchResults, &sDescribeSavingsPlansOfferingsResponse_nextToken}}
-var mDescribeSavingsPlansResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSavingsPlansResponse_savingsPlans, &sDescribeSavingsPlansResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mReturnSavingsPlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sReturnSavingsPlanRequest_savingsPlanId, &sReturnSavingsPlanRequest_clientToken}}
-var mReturnSavingsPlanResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sReturnSavingsPlanResponse_savingsPlanId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
+var mFV2L = l(&sy79F, &sSgwr, &sYoCm)
+var m1M6Z = l(&sGmm8)
+var msC5u = l(&s97tA)
+var m2MV6 = l(&s6cUw)
+var mw1MU = l(&sFXmQ)
+var mQZo4 = l(&sITkh)
+var mrpGX = l(&sTGYh, &sn173, &swC5V, &sP8nO, &swENJ, &sfBKP)
+var mvunP = l(&szfzD)
+var mAuDi = lh(&hAuDi, &s0tTp, &syErv, &sElTb, &s0RpW, &sYekW, &sd8DB, &sSjgz, &s9ogL, &s4Two, &sNMVA, &so8fE, &sb7ht, &sG2Wr, &sD604, &sEo9N, &sqI2y, &sXtF9, &sdPaD, &s8Y7p)
+var mDj8j = l(&sdhln)
+var mLN8u = l(&sQ9mX)
+var m78Wy = l(&sN44S, &suCI5)
+var mRYvI = l(&sznxq)
+var mRTrr = l(&sGK89)
+var mvd69 = l(&szwBd)
+var mSbsN = lh(&hSbsN, &sHRQu, &sV67r, &sJdUY, &sBPyj, &szPXE, &sGkIi, &sET5T, &sbVwR, &s1xo1, &syy0K, &shJI7)
+var mMN1F = l(&sXuJp, &sTclk)
+var mC4Rv = l(&swvfg, &sfgLW)
+var mOcle = l(&sdVIe)
+var mUzj6 = l(&sOhC5, &sWbot)
+var mvK44 = l(&sbDLH, &s2BgY)
+var mlwJY = l(&s0ZkK)
+var mKd1q = l(&slC88, &sxNLb, &s9qLF, &s2l4s, &sHEXi, &sMkTQ, &seWQn, &s8rZN)
+var mu9cM = l(&sgBFf, &sQRRP)
+var mLEIw = l(&ssu3k)
+var mXqO2 = l(&sFr8q, &sdpG5)
+var moIBG = l(&s15tE)
+var mujcy = l(&s74f9)
+var mueTS = l(&sD9L0)
+var miPEW = l(&sF0lM)
+var m9fqD = l(&s4ntN, &supi8, &sFjTt)
+var mBbRY = l(&sD439)
+var m74BA = lh(&h74BA, &slgkI, &s86zF, &sIIRd, &sSSOs, &s24uk, &sLzBi, &snVPa, &sTWHn, &s4v6O, &s5RQ0, &sRTuU, &sGKZA, &se071, &sQXDp)
+var mU4CT = l(&slfKT)
+var m2kfs = l(&s0rJ6, &sz1Dn, &spnMI, &sVr2r, &sv00R, &sD2pt, &s5n6I, &sNg2x)
+var myV3P = l(&slsDV, &sIElH)
+var mdRQe = l(&sL9Cx, &sH5ls, &s939S, &s2T5F, &sidJi, &sgNar)
+var mSRgM = l(&stIop)
+var mJrHp = l(&sKPYZ, &s4XgC, &sTgMV, &sjxV0, &sCOpo, &sL42D, &sRXql, &semmh)
+var mxEtG = l(&syu2s)
+var mGiDp = l(&sGJpp)
+var mOzZL = l(&sOdcO, &sJIWH)
+var mDho8 = l(&sxtkm, &szEYU, &s1vTy, &sfsR2, &szyg3)
+var mtktv = l(&sVLSQ)
+var mMijf = lh(&hMijf, &sqT6K, &sVhN9, &s7RgJ, &s57TT, &sNGS0, &s1rdu, &syVWY, &s43zD, &s6grc, &sVXdL, &scb2n, &saPmC, &sBZsF, &sToDG, &sPzYF)
+var mjGk0 = l(&sOxZz)
+var mWDcN = lh(&hWDcN, &s0s5a, &sMXuO, &sFEEG, &sF8fk, &sCgnB, &svp5p, &sRo5b, &sTFdG, &soit4, &sqtk3, &spdbc, &s7acg, &sc56k, &sBNZY, &sRM88, &sLQEA, &sp6uC)
+var mPxLL = l(&soGOj)
+var m7DoK = l(&sKFax)
+var mJv1U = lh(&hJv1U, &sGjA4, &sCiVQ, &soeDS, &s5Oas, &slTch, &spTpD, &sCZkP, &sXitG, &sLKjx, &sEsGc)
+var m8Ftr = l(&sIqr1, &sWV7J, &s0kp9, &sFRZP, &sm73s, &sUy8j, &sWRuQ, &sy8PR)
+var m9r22 = l(&sEbkz)
+var mQiuA = l(&szSZk, &sHTnw, &sKUoK, &sDS06)
+var meXD5 = l(&sUNnF)
+var md9mx = l(&swAoK)
+var m0a0b = l(&sqpX5)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mK52T = l(&shAAF)
+var mOfYK = l(&sCVAt)
+var mjwvO = l(&sG401, &sASss, &sddVz, &sCfbK, &skrBG, &sgLtW)
+var msYtE = l(&sYdBe)
+var mD0MU = l(&s7s4D)
+var m490s = l(&sPRas, &sNzqp, &seTvb, &sFqIt)
+var mTlUg = l(&sh1tv, &sYPnx, &sJVy1)
+var mHsvy = l(&swYMI, &ssu4P, &sKM7I, &sbelS, &s8iGO, &slXXH)
+var mg0XQ = lh(&hg0XQ, &syf32, &sZMY0, &siyad, &spV1L, &sur9z, &s6BhE, &sDxds, &sKdvI, &sRRjt, &sQN2b)
+var mcqMu = l(&stAjY, &s1Fq2)
+var mMTEe = lh(&hMTEe, &sUYxD, &sPG4N, &sxQNf, &s2mCq, &sMSb3, &s7cgP, &sVgGg, &sEbIR, &sWR5n, &sjLzT, &sxPrL, &srnLN, &sMgRK)
+var m1Rol = l(&sD53A, &sy3ng)
+var m8Zvk = l(&stl90, &srnwL)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var muUs4 = l(&sCW6W, &sARYV)
+var mv7X4 = l(&ssXoA)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
 
-var hSavingsPlan = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hAuDi = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	14, 6, 0, 0, 0, 0, 3, 0, 0, 7, 2, 0, 4, 9, 17, 15, 0, 16, 0, 0, 0, 10, 0, 0,
 	0, 0, 0, 0, 1, 0, 0, 12, 0, 19, 0, 0, 0, 0, 8, 11, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 13, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 18, 0,
 }}
-var hSavingsPlanOffering = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hSbsN = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 6, 0, 0, 0, 9, 0, 4, 0, 0, 0, 0, 0, 0, 0, 3, 11, 5, 0, 0, 7,
 	10, 0, 1, 0, 0, 0, 8, 2,
 }}
-var hSavingsPlanProductType = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var h74BA = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	4, 0, 7, 0, 0, 11, 0, 0, 13, 0, 0, 3, 0, 1, 0, 0, 14, 0, 8, 6, 0, 0, 10, 12,
 	5, 0, 0, 0, 2, 9, 0, 0,
 }}
-var hSavingsPlanRateServiceCode = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hMijf = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	5, 15, 8, 0, 3, 12, 0, 0, 14, 0, 7, 4, 0, 1, 0, 0, 0, 0, 9, 0, 0, 0, 11, 0,
 	6, 13, 0, 0, 2, 10, 0, 0,
 }}
-var hSavingsPlanRateUnit = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hWDcN = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 6, 0, 3, 14, 0, 1, 7, 0, 0, 0, 0, 0, 0, 17, 0, 11, 0, 12, 0, 0, 8, 0, 5,
 	0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0,
 	0, 0, 2, 0, 0, 0, 0, 9, 0, 13, 0, 0, 0, 0, 16, 0,
 }}
-var hSavingsPlansFilterName = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hJv1U = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 9, 0, 4, 0, 3, 0, 0, 0, 0, 8, 6, 0, 0, 1, 2, 0, 7, 0, 0, 0, 0, 0, 0,
 	5, 10, 0, 0, 0, 0, 0, 0,
 }}
-var hDescribeSavingsPlansOfferingRatesRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hg0XQ = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 8, 0, 0, 3, 0, 10, 2, 0, 0, 0, 0, 0, 0, 5, 7, 4, 1, 6, 0, 0,
 	0, 0, 0, 9, 0, 0, 0, 0,
 }}
-var hDescribeSavingsPlansOfferingsRequest = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hMTEe = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 11, 0, 0, 10, 5, 1, 0, 0, 0, 0, 0, 3, 0, 9, 0, 4, 8, 0, 0, 0, 0, 6, 0,
 	0, 2, 13, 0, 12, 7, 0, 0,
 }}
 
-var sCreateSavingsPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSavingsPlan, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateSavingsPlan})
-var sDeleteQueuedSavingsPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQueuedSavingsPlan, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteQueuedSavingsPlan})
-var sDescribeSavingsPlanRates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSavingsPlanRates, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSavingsPlanRates})
-var sDescribeSavingsPlans = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSavingsPlans, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSavingsPlans})
-var sDescribeSavingsPlansOfferingRates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSavingsPlansOfferingRates, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSavingsPlansOfferingRates})
-var sDescribeSavingsPlansOfferings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSavingsPlansOfferings, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSavingsPlansOfferings})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sReturnSavingsPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReturnSavingsPlan, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eReturnSavingsPlan})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_AWSSavingsPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSSavingsPlan, Type: smithy.ShapeTypeService, Ext: &e_AWSSavingsPlan})
-var s_Amount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Amount, Type: smithy.ShapeTypeString, Ext: &e_Amount})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sCurrencyCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCurrencyCode, Members: &mCurrencyCode, Type: smithy.ShapeTypeEnum, Ext: &eCurrencyCode})
-var sCurrencyCode_CNY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CNY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_CNY})
-var sCurrencyCode_USD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_USD})
-var sCurrencyCode_EUR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EUR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_EUR})
-var s_CurrencyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CurrencyList, Members: &m_CurrencyList, Type: smithy.ShapeTypeList, Ext: &e_CurrencyList})
-var s_CurrencyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCurrencyCode, Members: &mCurrencyCode, Type: smithy.ShapeTypeEnum, Ext: &e_CurrencyList_member})
-var s_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTime})
-var s_DurationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DurationsList, Members: &m_DurationsList, Type: smithy.ShapeTypeList, Ext: &e_DurationsList})
-var s_DurationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SavingsPlansDuration, Type: smithy.ShapeTypeLong, Ext: &e_DurationsList_member})
-var s_EC2InstanceFamily = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EC2InstanceFamily, Type: smithy.ShapeTypeString, Ext: &e_EC2InstanceFamily})
-var s_FilterValuesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValuesList, Members: &m_FilterValuesList, Type: smithy.ShapeTypeList, Ext: &e_FilterValuesList})
-var s_FilterValuesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_JsonSafeFilterValueString, Type: smithy.ShapeTypeString, Ext: &e_FilterValuesList_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_JsonSafeFilterValueString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JsonSafeFilterValueString, Type: smithy.ShapeTypeString, Ext: &e_JsonSafeFilterValueString})
-var s_ListOfStrings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfStrings, Members: &m_ListOfStrings, Type: smithy.ShapeTypeList, Ext: &e_ListOfStrings})
-var s_ListOfStrings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ListOfStrings_member})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &e_PageSize})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sParentSavingsPlanOffering = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParentSavingsPlanOffering, Members: &mParentSavingsPlanOffering, Type: smithy.ShapeTypeStructure, Ext: &eParentSavingsPlanOffering})
-var sParentSavingsPlanOffering_offeringId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offeringId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eParentSavingsPlanOffering_offeringId})
-var sParentSavingsPlanOffering_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &iSavingsPlanPaymentOption, Members: &mSavingsPlanPaymentOption, Type: smithy.ShapeTypeEnum, Ext: &eParentSavingsPlanOffering_paymentOption})
-var sParentSavingsPlanOffering_planType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planType", ID: &iSavingsPlanType, Members: &mSavingsPlanType, Type: smithy.ShapeTypeEnum, Ext: &eParentSavingsPlanOffering_planType})
-var sParentSavingsPlanOffering_durationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationSeconds", ID: &i_SavingsPlansDuration, Type: smithy.ShapeTypeLong, Ext: &eParentSavingsPlanOffering_durationSeconds})
-var sParentSavingsPlanOffering_currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currency", ID: &iCurrencyCode, Members: &mCurrencyCode, Type: smithy.ShapeTypeEnum, Ext: &eParentSavingsPlanOffering_currency})
-var sParentSavingsPlanOffering_planDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planDescription", ID: &i_SavingsPlanDescription, Type: smithy.ShapeTypeString, Ext: &eParentSavingsPlanOffering_planDescription})
-var s_Region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_Region})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sSavingsPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlan, Members: &mSavingsPlan, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlan})
-var sSavingsPlan_offeringId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offeringId", ID: &i_SavingsPlanOfferingId, Type: smithy.ShapeTypeString, Ext: &eSavingsPlan_offeringId})
-var sSavingsPlan_savingsPlanId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanId", ID: &i_SavingsPlanId, Type: smithy.ShapeTypeString, Ext: &eSavingsPlan_savingsPlanId})
-var sSavingsPlan_savingsPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanArn", ID: &i_SavingsPlanArn, Type: smithy.ShapeTypeString, Ext: &eSavingsPlan_savingsPlanArn})
-var sSavingsPlan_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSavingsPlan_description})
-var sSavingsPlan_start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "start", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSavingsPlan_start})
-var sSavingsPlan_end = smithy.NewStaticSchema(smithy.StaticSchema{Member: "end", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSavingsPlan_end})
-var sSavingsPlan_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iSavingsPlanState, Members: &mSavingsPlanState, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlan_state})
-var sSavingsPlan_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eSavingsPlan_region})
-var sSavingsPlan_ec2InstanceFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ec2InstanceFamily", ID: &i_EC2InstanceFamily, Type: smithy.ShapeTypeString, Ext: &eSavingsPlan_ec2InstanceFamily})
-var sSavingsPlan_savingsPlanType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanType", ID: &iSavingsPlanType, Members: &mSavingsPlanType, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlan_savingsPlanType})
-var sSavingsPlan_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &iSavingsPlanPaymentOption, Members: &mSavingsPlanPaymentOption, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlan_paymentOption})
-var sSavingsPlan_productTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productTypes", ID: &i_SavingsPlanProductTypeList, Members: &m_SavingsPlanProductTypeList, Type: smithy.ShapeTypeList, Ext: &eSavingsPlan_productTypes})
-var sSavingsPlan_currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currency", ID: &iCurrencyCode, Members: &mCurrencyCode, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlan_currency})
-var sSavingsPlan_commitment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commitment", ID: &i_Amount, Type: smithy.ShapeTypeString, Ext: &eSavingsPlan_commitment})
-var sSavingsPlan_upfrontPaymentAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upfrontPaymentAmount", ID: &i_Amount, Type: smithy.ShapeTypeString, Ext: &eSavingsPlan_upfrontPaymentAmount})
-var sSavingsPlan_recurringPaymentAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recurringPaymentAmount", ID: &i_Amount, Type: smithy.ShapeTypeString, Ext: &eSavingsPlan_recurringPaymentAmount})
-var sSavingsPlan_termDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "termDurationInSeconds", ID: &i_TermDurationInSeconds, Type: smithy.ShapeTypeLong, Ext: &eSavingsPlan_termDurationInSeconds})
-var sSavingsPlan_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eSavingsPlan_tags})
-var sSavingsPlan_returnableUntil = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnableUntil", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSavingsPlan_returnableUntil})
-var s_SavingsPlanArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanArn, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanArn})
-var s_SavingsPlanArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanArnList, Members: &m_SavingsPlanArnList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanArnList})
-var s_SavingsPlanArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SavingsPlanArn, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanArnList_member})
-var s_SavingsPlanDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanDescription, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanDescription})
-var s_SavingsPlanDescriptionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanDescriptionsList, Members: &m_SavingsPlanDescriptionsList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanDescriptionsList})
-var s_SavingsPlanDescriptionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SavingsPlanDescription, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanDescriptionsList_member})
-var sSavingsPlanFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanFilter, Members: &mSavingsPlanFilter, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanFilter})
-var sSavingsPlanFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &iSavingsPlansFilterName, Members: &mSavingsPlansFilterName, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanFilter_name})
-var sSavingsPlanFilter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_ListOfStrings, Members: &m_ListOfStrings, Type: smithy.ShapeTypeList, Ext: &eSavingsPlanFilter_values})
-var s_SavingsPlanFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanFilterList, Members: &m_SavingsPlanFilterList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanFilterList})
-var s_SavingsPlanFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanFilter, Members: &mSavingsPlanFilter, Type: smithy.ShapeTypeStructure, Ext: &e_SavingsPlanFilterList_member})
-var s_SavingsPlanId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanId, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanId})
-var s_SavingsPlanIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanIdList, Members: &m_SavingsPlanIdList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanIdList})
-var s_SavingsPlanIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SavingsPlanId, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanIdList_member})
-var s_SavingsPlanList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanList, Members: &m_SavingsPlanList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanList})
-var s_SavingsPlanList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlan, Members: &mSavingsPlan, Type: smithy.ShapeTypeStructure, Ext: &e_SavingsPlanList_member})
-var sSavingsPlanOffering = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanOffering, Members: &mSavingsPlanOffering, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanOffering})
-var sSavingsPlanOffering_offeringId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offeringId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanOffering_offeringId})
-var sSavingsPlanOffering_productTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productTypes", ID: &i_SavingsPlanProductTypeList, Members: &m_SavingsPlanProductTypeList, Type: smithy.ShapeTypeList, Ext: &eSavingsPlanOffering_productTypes})
-var sSavingsPlanOffering_planType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planType", ID: &iSavingsPlanType, Members: &mSavingsPlanType, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanOffering_planType})
-var sSavingsPlanOffering_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_SavingsPlanDescription, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanOffering_description})
-var sSavingsPlanOffering_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &iSavingsPlanPaymentOption, Members: &mSavingsPlanPaymentOption, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanOffering_paymentOption})
-var sSavingsPlanOffering_durationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationSeconds", ID: &i_SavingsPlansDuration, Type: smithy.ShapeTypeLong, Ext: &eSavingsPlanOffering_durationSeconds})
-var sSavingsPlanOffering_currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currency", ID: &iCurrencyCode, Members: &mCurrencyCode, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanOffering_currency})
-var sSavingsPlanOffering_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_SavingsPlanServiceCode, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanOffering_serviceCode})
-var sSavingsPlanOffering_usageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageType", ID: &i_SavingsPlanUsageType, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanOffering_usageType})
-var sSavingsPlanOffering_operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operation", ID: &i_SavingsPlanOperation, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanOffering_operation})
-var sSavingsPlanOffering_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_SavingsPlanOfferingPropertyList, Members: &m_SavingsPlanOfferingPropertyList, Type: smithy.ShapeTypeList, Ext: &eSavingsPlanOffering_properties})
-var sSavingsPlanOfferingFilterAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanOfferingFilterAttribute, Members: &mSavingsPlanOfferingFilterAttribute, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanOfferingFilterAttribute})
-var sSavingsPlanOfferingFilterAttribute_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanOfferingFilterAttribute_region})
-var sSavingsPlanOfferingFilterAttribute_instanceFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceFamily", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanOfferingFilterAttribute_instanceFamily})
-var sSavingsPlanOfferingFilterElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanOfferingFilterElement, Members: &mSavingsPlanOfferingFilterElement, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanOfferingFilterElement})
-var sSavingsPlanOfferingFilterElement_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &iSavingsPlanOfferingFilterAttribute, Members: &mSavingsPlanOfferingFilterAttribute, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanOfferingFilterElement_name})
-var sSavingsPlanOfferingFilterElement_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_FilterValuesList, Members: &m_FilterValuesList, Type: smithy.ShapeTypeList, Ext: &eSavingsPlanOfferingFilterElement_values})
-var s_SavingsPlanOfferingFiltersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanOfferingFiltersList, Members: &m_SavingsPlanOfferingFiltersList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanOfferingFiltersList})
-var s_SavingsPlanOfferingFiltersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanOfferingFilterElement, Members: &mSavingsPlanOfferingFilterElement, Type: smithy.ShapeTypeStructure, Ext: &e_SavingsPlanOfferingFiltersList_member})
-var s_SavingsPlanOfferingId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanOfferingId, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanOfferingId})
-var sSavingsPlanOfferingProperty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanOfferingProperty, Members: &mSavingsPlanOfferingProperty, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanOfferingProperty})
-var sSavingsPlanOfferingProperty_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &iSavingsPlanOfferingPropertyKey, Members: &mSavingsPlanOfferingPropertyKey, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanOfferingProperty_name})
-var sSavingsPlanOfferingProperty_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_JsonSafeFilterValueString, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanOfferingProperty_value})
-var sSavingsPlanOfferingPropertyKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanOfferingPropertyKey, Members: &mSavingsPlanOfferingPropertyKey, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanOfferingPropertyKey})
-var sSavingsPlanOfferingPropertyKey_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanOfferingPropertyKey_REGION})
-var sSavingsPlanOfferingPropertyKey_INSTANCE_FAMILY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTANCE_FAMILY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanOfferingPropertyKey_INSTANCE_FAMILY})
-var s_SavingsPlanOfferingPropertyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanOfferingPropertyList, Members: &m_SavingsPlanOfferingPropertyList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanOfferingPropertyList})
-var s_SavingsPlanOfferingPropertyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanOfferingProperty, Members: &mSavingsPlanOfferingProperty, Type: smithy.ShapeTypeStructure, Ext: &e_SavingsPlanOfferingPropertyList_member})
-var sSavingsPlanOfferingRate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanOfferingRate, Members: &mSavingsPlanOfferingRate, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanOfferingRate})
-var sSavingsPlanOfferingRate_savingsPlanOffering = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanOffering", ID: &iParentSavingsPlanOffering, Members: &mParentSavingsPlanOffering, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanOfferingRate_savingsPlanOffering})
-var sSavingsPlanOfferingRate_rate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rate", ID: &i_SavingsPlanRatePricePerUnit, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanOfferingRate_rate})
-var sSavingsPlanOfferingRate_unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unit", ID: &iSavingsPlanRateUnit, Members: &mSavingsPlanRateUnit, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanOfferingRate_unit})
-var sSavingsPlanOfferingRate_productType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productType", ID: &iSavingsPlanProductType, Members: &mSavingsPlanProductType, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanOfferingRate_productType})
-var sSavingsPlanOfferingRate_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &iSavingsPlanRateServiceCode, Members: &mSavingsPlanRateServiceCode, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanOfferingRate_serviceCode})
-var sSavingsPlanOfferingRate_usageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageType", ID: &i_SavingsPlanRateUsageType, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanOfferingRate_usageType})
-var sSavingsPlanOfferingRate_operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operation", ID: &i_SavingsPlanRateOperation, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanOfferingRate_operation})
-var sSavingsPlanOfferingRate_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_SavingsPlanOfferingRatePropertyList, Members: &m_SavingsPlanOfferingRatePropertyList, Type: smithy.ShapeTypeList, Ext: &eSavingsPlanOfferingRate_properties})
-var sSavingsPlanOfferingRateFilterElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanOfferingRateFilterElement, Members: &mSavingsPlanOfferingRateFilterElement, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanOfferingRateFilterElement})
-var sSavingsPlanOfferingRateFilterElement_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &iSavingsPlanRateFilterAttribute, Members: &mSavingsPlanRateFilterAttribute, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanOfferingRateFilterElement_name})
-var sSavingsPlanOfferingRateFilterElement_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_FilterValuesList, Members: &m_FilterValuesList, Type: smithy.ShapeTypeList, Ext: &eSavingsPlanOfferingRateFilterElement_values})
-var s_SavingsPlanOfferingRateFiltersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanOfferingRateFiltersList, Members: &m_SavingsPlanOfferingRateFiltersList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanOfferingRateFiltersList})
-var s_SavingsPlanOfferingRateFiltersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanOfferingRateFilterElement, Members: &mSavingsPlanOfferingRateFilterElement, Type: smithy.ShapeTypeStructure, Ext: &e_SavingsPlanOfferingRateFiltersList_member})
-var sSavingsPlanOfferingRateProperty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanOfferingRateProperty, Members: &mSavingsPlanOfferingRateProperty, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanOfferingRateProperty})
-var sSavingsPlanOfferingRateProperty_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_JsonSafeFilterValueString, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanOfferingRateProperty_name})
-var sSavingsPlanOfferingRateProperty_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_JsonSafeFilterValueString, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanOfferingRateProperty_value})
-var s_SavingsPlanOfferingRatePropertyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanOfferingRatePropertyList, Members: &m_SavingsPlanOfferingRatePropertyList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanOfferingRatePropertyList})
-var s_SavingsPlanOfferingRatePropertyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanOfferingRateProperty, Members: &mSavingsPlanOfferingRateProperty, Type: smithy.ShapeTypeStructure, Ext: &e_SavingsPlanOfferingRatePropertyList_member})
-var s_SavingsPlanOfferingRatesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanOfferingRatesList, Members: &m_SavingsPlanOfferingRatesList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanOfferingRatesList})
-var s_SavingsPlanOfferingRatesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanOfferingRate, Members: &mSavingsPlanOfferingRate, Type: smithy.ShapeTypeStructure, Ext: &e_SavingsPlanOfferingRatesList_member})
-var s_SavingsPlanOfferingsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanOfferingsList, Members: &m_SavingsPlanOfferingsList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanOfferingsList})
-var s_SavingsPlanOfferingsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanOffering, Members: &mSavingsPlanOffering, Type: smithy.ShapeTypeStructure, Ext: &e_SavingsPlanOfferingsList_member})
-var s_SavingsPlanOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanOperation, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanOperation})
-var s_SavingsPlanOperationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanOperationList, Members: &m_SavingsPlanOperationList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanOperationList})
-var s_SavingsPlanOperationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SavingsPlanOperation, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanOperationList_member})
-var sSavingsPlanPaymentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanPaymentOption, Members: &mSavingsPlanPaymentOption, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanPaymentOption})
-var sSavingsPlanPaymentOption_ALL_UPFRONT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL_UPFRONT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanPaymentOption_ALL_UPFRONT})
-var sSavingsPlanPaymentOption_PARTIAL_UPFRONT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTIAL_UPFRONT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanPaymentOption_PARTIAL_UPFRONT})
-var sSavingsPlanPaymentOption_NO_UPFRONT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_UPFRONT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanPaymentOption_NO_UPFRONT})
-var s_SavingsPlanPaymentOptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanPaymentOptionList, Members: &m_SavingsPlanPaymentOptionList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanPaymentOptionList})
-var s_SavingsPlanPaymentOptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanPaymentOption, Members: &mSavingsPlanPaymentOption, Type: smithy.ShapeTypeEnum, Ext: &e_SavingsPlanPaymentOptionList_member})
-var sSavingsPlanProductType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanProductType, Members: &mSavingsPlanProductType, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanProductType})
-var sSavingsPlanProductType_EC2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_EC2})
-var sSavingsPlanProductType_FARGATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FARGATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_FARGATE})
-var sSavingsPlanProductType_LAMBDA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_LAMBDA})
-var sSavingsPlanProductType_SAGEMAKER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAGEMAKER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_SAGEMAKER})
-var sSavingsPlanProductType_RDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_RDS})
-var sSavingsPlanProductType_DSQL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DSQL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_DSQL})
-var sSavingsPlanProductType_DYNAMODB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DYNAMODB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_DYNAMODB})
-var sSavingsPlanProductType_ELASTICACHE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTICACHE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_ELASTICACHE})
-var sSavingsPlanProductType_DOCDB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCDB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_DOCDB})
-var sSavingsPlanProductType_NEPTUNE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEPTUNE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_NEPTUNE})
-var sSavingsPlanProductType_TIMESTREAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMESTREAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_TIMESTREAM})
-var sSavingsPlanProductType_KEYSPACES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEYSPACES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_KEYSPACES})
-var sSavingsPlanProductType_DMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_DMS})
-var sSavingsPlanProductType_OPENSEARCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPENSEARCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanProductType_OPENSEARCH})
-var s_SavingsPlanProductTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanProductTypeList, Members: &m_SavingsPlanProductTypeList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanProductTypeList})
-var s_SavingsPlanProductTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanProductType, Members: &mSavingsPlanProductType, Type: smithy.ShapeTypeEnum, Ext: &e_SavingsPlanProductTypeList_member})
-var sSavingsPlanRate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanRate, Members: &mSavingsPlanRate, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRate})
-var sSavingsPlanRate_rate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rate", ID: &i_Amount, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanRate_rate})
-var sSavingsPlanRate_currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currency", ID: &iCurrencyCode, Members: &mCurrencyCode, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanRate_currency})
-var sSavingsPlanRate_unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unit", ID: &iSavingsPlanRateUnit, Members: &mSavingsPlanRateUnit, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanRate_unit})
-var sSavingsPlanRate_productType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productType", ID: &iSavingsPlanProductType, Members: &mSavingsPlanProductType, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanRate_productType})
-var sSavingsPlanRate_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &iSavingsPlanRateServiceCode, Members: &mSavingsPlanRateServiceCode, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanRate_serviceCode})
-var sSavingsPlanRate_usageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageType", ID: &i_SavingsPlanRateUsageType, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanRate_usageType})
-var sSavingsPlanRate_operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operation", ID: &i_SavingsPlanRateOperation, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanRate_operation})
-var sSavingsPlanRate_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_SavingsPlanRatePropertyList, Members: &m_SavingsPlanRatePropertyList, Type: smithy.ShapeTypeList, Ext: &eSavingsPlanRate_properties})
-var sSavingsPlanRateFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanRateFilter, Members: &mSavingsPlanRateFilter, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilter})
-var sSavingsPlanRateFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &iSavingsPlanRateFilterName, Members: &mSavingsPlanRateFilterName, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanRateFilter_name})
-var sSavingsPlanRateFilter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_ListOfStrings, Members: &m_ListOfStrings, Type: smithy.ShapeTypeList, Ext: &eSavingsPlanRateFilter_values})
-var sSavingsPlanRateFilterAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanRateFilterAttribute, Members: &mSavingsPlanRateFilterAttribute, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanRateFilterAttribute})
-var sSavingsPlanRateFilterAttribute_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterAttribute_REGION})
-var sSavingsPlanRateFilterAttribute_INSTANCE_FAMILY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTANCE_FAMILY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterAttribute_INSTANCE_FAMILY})
-var sSavingsPlanRateFilterAttribute_INSTANCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTANCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterAttribute_INSTANCE_TYPE})
-var sSavingsPlanRateFilterAttribute_PRODUCT_DESCRIPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCT_DESCRIPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterAttribute_PRODUCT_DESCRIPTION})
-var sSavingsPlanRateFilterAttribute_TENANCY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TENANCY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterAttribute_TENANCY})
-var sSavingsPlanRateFilterAttribute_PRODUCT_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCT_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterAttribute_PRODUCT_ID})
-var s_SavingsPlanRateFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanRateFilterList, Members: &m_SavingsPlanRateFilterList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanRateFilterList})
-var s_SavingsPlanRateFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanRateFilter, Members: &mSavingsPlanRateFilter, Type: smithy.ShapeTypeStructure, Ext: &e_SavingsPlanRateFilterList_member})
-var sSavingsPlanRateFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanRateFilterName, Members: &mSavingsPlanRateFilterName, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanRateFilterName})
-var sSavingsPlanRateFilterName_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterName_REGION})
-var sSavingsPlanRateFilterName_INSTANCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTANCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterName_INSTANCE_TYPE})
-var sSavingsPlanRateFilterName_PRODUCT_DESCRIPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCT_DESCRIPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterName_PRODUCT_DESCRIPTION})
-var sSavingsPlanRateFilterName_TENANCY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TENANCY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterName_TENANCY})
-var sSavingsPlanRateFilterName_PRODUCT_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCT_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterName_PRODUCT_TYPE})
-var sSavingsPlanRateFilterName_SERVICE_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterName_SERVICE_CODE})
-var sSavingsPlanRateFilterName_USAGE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USAGE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterName_USAGE_TYPE})
-var sSavingsPlanRateFilterName_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateFilterName_OPERATION})
-var s_SavingsPlanRateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanRateList, Members: &m_SavingsPlanRateList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanRateList})
-var s_SavingsPlanRateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanRate, Members: &mSavingsPlanRate, Type: smithy.ShapeTypeStructure, Ext: &e_SavingsPlanRateList_member})
-var s_SavingsPlanRateOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanRateOperation, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanRateOperation})
-var s_SavingsPlanRateOperationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanRateOperationList, Members: &m_SavingsPlanRateOperationList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanRateOperationList})
-var s_SavingsPlanRateOperationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SavingsPlanRateOperation, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanRateOperationList_member})
-var s_SavingsPlanRatePricePerUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanRatePricePerUnit, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanRatePricePerUnit})
-var sSavingsPlanRateProperty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanRateProperty, Members: &mSavingsPlanRateProperty, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateProperty})
-var sSavingsPlanRateProperty_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &iSavingsPlanRatePropertyKey, Members: &mSavingsPlanRatePropertyKey, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanRateProperty_name})
-var sSavingsPlanRateProperty_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_JsonSafeFilterValueString, Type: smithy.ShapeTypeString, Ext: &eSavingsPlanRateProperty_value})
-var sSavingsPlanRatePropertyKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanRatePropertyKey, Members: &mSavingsPlanRatePropertyKey, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanRatePropertyKey})
-var sSavingsPlanRatePropertyKey_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRatePropertyKey_REGION})
-var sSavingsPlanRatePropertyKey_INSTANCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTANCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRatePropertyKey_INSTANCE_TYPE})
-var sSavingsPlanRatePropertyKey_INSTANCE_FAMILY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTANCE_FAMILY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRatePropertyKey_INSTANCE_FAMILY})
-var sSavingsPlanRatePropertyKey_PRODUCT_DESCRIPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCT_DESCRIPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRatePropertyKey_PRODUCT_DESCRIPTION})
-var sSavingsPlanRatePropertyKey_TENANCY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TENANCY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRatePropertyKey_TENANCY})
-var s_SavingsPlanRatePropertyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanRatePropertyList, Members: &m_SavingsPlanRatePropertyList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanRatePropertyList})
-var s_SavingsPlanRatePropertyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanRateProperty, Members: &mSavingsPlanRateProperty, Type: smithy.ShapeTypeStructure, Ext: &e_SavingsPlanRatePropertyList_member})
-var sSavingsPlanRateServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanRateServiceCode, Members: &mSavingsPlanRateServiceCode, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanRateServiceCode})
-var sSavingsPlanRateServiceCode_EC2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_EC2})
-var sSavingsPlanRateServiceCode_FARGATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FARGATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_FARGATE})
-var sSavingsPlanRateServiceCode_FARGATE_EKS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FARGATE_EKS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_FARGATE_EKS})
-var sSavingsPlanRateServiceCode_LAMBDA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_LAMBDA})
-var sSavingsPlanRateServiceCode_SAGEMAKER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAGEMAKER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_SAGEMAKER})
-var sSavingsPlanRateServiceCode_RDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_RDS})
-var sSavingsPlanRateServiceCode_AURORA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AURORA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_AURORA})
-var sSavingsPlanRateServiceCode_DYNAMODB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DYNAMODB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_DYNAMODB})
-var sSavingsPlanRateServiceCode_ELASTICACHE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTICACHE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_ELASTICACHE})
-var sSavingsPlanRateServiceCode_DOCDB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCDB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_DOCDB})
-var sSavingsPlanRateServiceCode_NEPTUNE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEPTUNE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_NEPTUNE})
-var sSavingsPlanRateServiceCode_TIMESTREAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMESTREAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_TIMESTREAM})
-var sSavingsPlanRateServiceCode_MCS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MCS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_MCS})
-var sSavingsPlanRateServiceCode_DMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_DMS})
-var sSavingsPlanRateServiceCode_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateServiceCode_ES})
-var s_SavingsPlanRateServiceCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanRateServiceCodeList, Members: &m_SavingsPlanRateServiceCodeList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanRateServiceCodeList})
-var s_SavingsPlanRateServiceCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanRateServiceCode, Members: &mSavingsPlanRateServiceCode, Type: smithy.ShapeTypeEnum, Ext: &e_SavingsPlanRateServiceCodeList_member})
-var sSavingsPlanRateUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanRateUnit, Members: &mSavingsPlanRateUnit, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanRateUnit})
-var sSavingsPlanRateUnit_HOURS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOURS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_HOURS})
-var sSavingsPlanRateUnit_LAMBDA_GB_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA_GB_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_LAMBDA_GB_SECOND})
-var sSavingsPlanRateUnit_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_REQUEST})
-var sSavingsPlanRateUnit_ACU_HR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACU_HR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_ACU_HR})
-var sSavingsPlanRateUnit_READ_REQUEST_UNITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ_REQUEST_UNITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_READ_REQUEST_UNITS})
-var sSavingsPlanRateUnit_WRITE_REQUEST_UNITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WRITE_REQUEST_UNITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_WRITE_REQUEST_UNITS})
-var sSavingsPlanRateUnit_READ_CAPACITY_UNIT_HRS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ_CAPACITY_UNIT_HRS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_READ_CAPACITY_UNIT_HRS})
-var sSavingsPlanRateUnit_WRITE_CAPACITY_UNIT_HRS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WRITE_CAPACITY_UNIT_HRS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_WRITE_CAPACITY_UNIT_HRS})
-var sSavingsPlanRateUnit_REPLICATED_WRITE_REQUEST_UNITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLICATED_WRITE_REQUEST_UNITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_REPLICATED_WRITE_REQUEST_UNITS})
-var sSavingsPlanRateUnit_REPLICATED_WRITE_CAPACITY_UNIT_HRS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLICATED_WRITE_CAPACITY_UNIT_HRS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_REPLICATED_WRITE_CAPACITY_UNIT_HRS})
-var sSavingsPlanRateUnit_GB_HOURS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GB_HOURS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_GB_HOURS})
-var sSavingsPlanRateUnit_DPU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DPU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_DPU})
-var sSavingsPlanRateUnit_ELASTI_CACHE_PROCESSING_UNIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTI_CACHE_PROCESSING_UNIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_ELASTI_CACHE_PROCESSING_UNIT})
-var sSavingsPlanRateUnit_DCU_HR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DCU_HR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_DCU_HR})
-var sSavingsPlanRateUnit_NCU_HR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NCU_HR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_NCU_HR})
-var sSavingsPlanRateUnit_OCU_HRS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OCU_HRS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_OCU_HRS})
-var sSavingsPlanRateUnit_JOBS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JOBS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanRateUnit_JOBS})
-var s_SavingsPlanRateUsageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanRateUsageType, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanRateUsageType})
-var s_SavingsPlanRateUsageTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanRateUsageTypeList, Members: &m_SavingsPlanRateUsageTypeList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanRateUsageTypeList})
-var s_SavingsPlanRateUsageTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SavingsPlanRateUsageType, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanRateUsageTypeList_member})
-var s_SavingsPlansDuration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlansDuration, Type: smithy.ShapeTypeLong, Ext: &e_SavingsPlansDuration})
-var s_SavingsPlanServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanServiceCode, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanServiceCode})
-var s_SavingsPlanServiceCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanServiceCodeList, Members: &m_SavingsPlanServiceCodeList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanServiceCodeList})
-var s_SavingsPlanServiceCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SavingsPlanServiceCode, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanServiceCodeList_member})
-var sSavingsPlansFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlansFilterName, Members: &mSavingsPlansFilterName, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlansFilterName})
-var sSavingsPlansFilterName_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansFilterName_REGION})
-var sSavingsPlansFilterName_EC2_INSTANCE_FAMILY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2_INSTANCE_FAMILY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansFilterName_EC2_INSTANCE_FAMILY})
-var sSavingsPlansFilterName_COMMITMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMMITMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansFilterName_COMMITMENT})
-var sSavingsPlansFilterName_UPFRONT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPFRONT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansFilterName_UPFRONT})
-var sSavingsPlansFilterName_TERM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansFilterName_TERM})
-var sSavingsPlansFilterName_SAVINGS_PLAN_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAVINGS_PLAN_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansFilterName_SAVINGS_PLAN_TYPE})
-var sSavingsPlansFilterName_PAYMENT_OPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAYMENT_OPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansFilterName_PAYMENT_OPTION})
-var sSavingsPlansFilterName_START = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansFilterName_START})
-var sSavingsPlansFilterName_END = smithy.NewStaticSchema(smithy.StaticSchema{Member: "END", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansFilterName_END})
-var sSavingsPlansFilterName_INSTANCE_FAMILY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSTANCE_FAMILY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansFilterName_INSTANCE_FAMILY})
-var sSavingsPlanState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanState, Members: &mSavingsPlanState, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanState})
-var sSavingsPlanState_PAYMENT_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAYMENT_PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanState_PAYMENT_PENDING})
-var sSavingsPlanState_PAYMENT_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAYMENT_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanState_PAYMENT_FAILED})
-var sSavingsPlanState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanState_ACTIVE})
-var sSavingsPlanState_RETIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanState_RETIRED})
-var sSavingsPlanState_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanState_QUEUED})
-var sSavingsPlanState_QUEUED_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED_DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanState_QUEUED_DELETED})
-var sSavingsPlanState_PENDING_RETURN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_RETURN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanState_PENDING_RETURN})
-var sSavingsPlanState_RETURNED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETURNED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanState_RETURNED})
-var s_SavingsPlanStateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanStateList, Members: &m_SavingsPlanStateList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanStateList})
-var s_SavingsPlanStateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanState, Members: &mSavingsPlanState, Type: smithy.ShapeTypeEnum, Ext: &e_SavingsPlanStateList_member})
-var sSavingsPlanType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlanType, Members: &mSavingsPlanType, Type: smithy.ShapeTypeEnum, Ext: &eSavingsPlanType})
-var sSavingsPlanType_COMPUTE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPUTE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanType_COMPUTE})
-var sSavingsPlanType_EC2_INSTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2_INSTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanType_EC2_INSTANCE})
-var sSavingsPlanType_SAGEMAKER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAGEMAKER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanType_SAGEMAKER})
-var sSavingsPlanType_DATABASE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATABASE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlanType_DATABASE})
-var s_SavingsPlanTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanTypeList, Members: &m_SavingsPlanTypeList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanTypeList})
-var s_SavingsPlanTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSavingsPlanType, Members: &mSavingsPlanType, Type: smithy.ShapeTypeEnum, Ext: &e_SavingsPlanTypeList_member})
-var s_SavingsPlanUsageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanUsageType, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanUsageType})
-var s_SavingsPlanUsageTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SavingsPlanUsageTypeList, Members: &m_SavingsPlanUsageTypeList, Type: smithy.ShapeTypeList, Ext: &e_SavingsPlanUsageTypeList})
-var s_SavingsPlanUsageTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SavingsPlanUsageType, Type: smithy.ShapeTypeString, Ext: &e_SavingsPlanUsageTypeList_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TermDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TermDurationInSeconds, Type: smithy.ShapeTypeLong, Ext: &e_TermDurationInSeconds})
-var s_UUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_UUID})
-var s_UUIDs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUIDs, Members: &m_UUIDs, Type: smithy.ShapeTypeList, Ext: &e_UUIDs})
-var s_UUIDs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_UUIDs_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sCreateSavingsPlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSavingsPlanRequest, Members: &mCreateSavingsPlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSavingsPlanRequest})
-var sCreateSavingsPlanRequest_savingsPlanOfferingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanOfferingId", ID: &i_SavingsPlanOfferingId, Type: smithy.ShapeTypeString, Ext: &eCreateSavingsPlanRequest_savingsPlanOfferingId})
-var sCreateSavingsPlanRequest_commitment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "commitment", ID: &i_Amount, Type: smithy.ShapeTypeString, Ext: &eCreateSavingsPlanRequest_commitment})
-var sCreateSavingsPlanRequest_upfrontPaymentAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upfrontPaymentAmount", ID: &i_Amount, Type: smithy.ShapeTypeString, Ext: &eCreateSavingsPlanRequest_upfrontPaymentAmount})
-var sCreateSavingsPlanRequest_purchaseTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "purchaseTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateSavingsPlanRequest_purchaseTime})
-var sCreateSavingsPlanRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateSavingsPlanRequest_clientToken})
-var sCreateSavingsPlanRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateSavingsPlanRequest_tags})
-var sCreateSavingsPlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSavingsPlanResponse, Members: &mCreateSavingsPlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSavingsPlanResponse})
-var sCreateSavingsPlanResponse_savingsPlanId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanId", ID: &i_SavingsPlanId, Type: smithy.ShapeTypeString, Ext: &eCreateSavingsPlanResponse_savingsPlanId})
-var sDeleteQueuedSavingsPlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQueuedSavingsPlanRequest, Members: &mDeleteQueuedSavingsPlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteQueuedSavingsPlanRequest})
-var sDeleteQueuedSavingsPlanRequest_savingsPlanId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanId", ID: &i_SavingsPlanId, Type: smithy.ShapeTypeString, Ext: &eDeleteQueuedSavingsPlanRequest_savingsPlanId})
-var sDeleteQueuedSavingsPlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQueuedSavingsPlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteQueuedSavingsPlanResponse})
-var sDescribeSavingsPlanRatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSavingsPlanRatesRequest, Members: &mDescribeSavingsPlanRatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSavingsPlanRatesRequest})
-var sDescribeSavingsPlanRatesRequest_savingsPlanId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanId", ID: &i_SavingsPlanId, Type: smithy.ShapeTypeString, Ext: &eDescribeSavingsPlanRatesRequest_savingsPlanId})
-var sDescribeSavingsPlanRatesRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SavingsPlanRateFilterList, Members: &m_SavingsPlanRateFilterList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlanRatesRequest_filters})
-var sDescribeSavingsPlanRatesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSavingsPlanRatesRequest_nextToken})
-var sDescribeSavingsPlanRatesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSavingsPlanRatesRequest_maxResults})
-var sDescribeSavingsPlanRatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSavingsPlanRatesResponse, Members: &mDescribeSavingsPlanRatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSavingsPlanRatesResponse})
-var sDescribeSavingsPlanRatesResponse_savingsPlanId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanId", ID: &i_SavingsPlanId, Type: smithy.ShapeTypeString, Ext: &eDescribeSavingsPlanRatesResponse_savingsPlanId})
-var sDescribeSavingsPlanRatesResponse_searchResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchResults", ID: &i_SavingsPlanRateList, Members: &m_SavingsPlanRateList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlanRatesResponse_searchResults})
-var sDescribeSavingsPlanRatesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSavingsPlanRatesResponse_nextToken})
-var sDescribeSavingsPlansRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSavingsPlansRequest, Members: &mDescribeSavingsPlansRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSavingsPlansRequest})
-var sDescribeSavingsPlansRequest_savingsPlanArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanArns", ID: &i_SavingsPlanArnList, Members: &m_SavingsPlanArnList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansRequest_savingsPlanArns})
-var sDescribeSavingsPlansRequest_savingsPlanIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanIds", ID: &i_SavingsPlanIdList, Members: &m_SavingsPlanIdList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansRequest_savingsPlanIds})
-var sDescribeSavingsPlansRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSavingsPlansRequest_nextToken})
-var sDescribeSavingsPlansRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSavingsPlansRequest_maxResults})
-var sDescribeSavingsPlansRequest_states = smithy.NewStaticSchema(smithy.StaticSchema{Member: "states", ID: &i_SavingsPlanStateList, Members: &m_SavingsPlanStateList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansRequest_states})
-var sDescribeSavingsPlansRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SavingsPlanFilterList, Members: &m_SavingsPlanFilterList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansRequest_filters})
-var sDescribeSavingsPlansOfferingRatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSavingsPlansOfferingRatesRequest, Members: &mDescribeSavingsPlansOfferingRatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSavingsPlansOfferingRatesRequest})
-var sDescribeSavingsPlansOfferingRatesRequest_savingsPlanOfferingIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanOfferingIds", ID: &i_UUIDs, Members: &m_UUIDs, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingRatesRequest_savingsPlanOfferingIds})
-var sDescribeSavingsPlansOfferingRatesRequest_savingsPlanPaymentOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanPaymentOptions", ID: &i_SavingsPlanPaymentOptionList, Members: &m_SavingsPlanPaymentOptionList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingRatesRequest_savingsPlanPaymentOptions})
-var sDescribeSavingsPlansOfferingRatesRequest_savingsPlanTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanTypes", ID: &i_SavingsPlanTypeList, Members: &m_SavingsPlanTypeList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingRatesRequest_savingsPlanTypes})
-var sDescribeSavingsPlansOfferingRatesRequest_products = smithy.NewStaticSchema(smithy.StaticSchema{Member: "products", ID: &i_SavingsPlanProductTypeList, Members: &m_SavingsPlanProductTypeList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingRatesRequest_products})
-var sDescribeSavingsPlansOfferingRatesRequest_serviceCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCodes", ID: &i_SavingsPlanRateServiceCodeList, Members: &m_SavingsPlanRateServiceCodeList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingRatesRequest_serviceCodes})
-var sDescribeSavingsPlansOfferingRatesRequest_usageTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageTypes", ID: &i_SavingsPlanRateUsageTypeList, Members: &m_SavingsPlanRateUsageTypeList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingRatesRequest_usageTypes})
-var sDescribeSavingsPlansOfferingRatesRequest_operations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operations", ID: &i_SavingsPlanRateOperationList, Members: &m_SavingsPlanRateOperationList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingRatesRequest_operations})
-var sDescribeSavingsPlansOfferingRatesRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SavingsPlanOfferingRateFiltersList, Members: &m_SavingsPlanOfferingRateFiltersList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingRatesRequest_filters})
-var sDescribeSavingsPlansOfferingRatesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSavingsPlansOfferingRatesRequest_nextToken})
-var sDescribeSavingsPlansOfferingRatesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSavingsPlansOfferingRatesRequest_maxResults})
-var sDescribeSavingsPlansOfferingRatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSavingsPlansOfferingRatesResponse, Members: &mDescribeSavingsPlansOfferingRatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSavingsPlansOfferingRatesResponse})
-var sDescribeSavingsPlansOfferingRatesResponse_searchResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchResults", ID: &i_SavingsPlanOfferingRatesList, Members: &m_SavingsPlanOfferingRatesList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingRatesResponse_searchResults})
-var sDescribeSavingsPlansOfferingRatesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSavingsPlansOfferingRatesResponse_nextToken})
-var sDescribeSavingsPlansOfferingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSavingsPlansOfferingsRequest, Members: &mDescribeSavingsPlansOfferingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSavingsPlansOfferingsRequest})
-var sDescribeSavingsPlansOfferingsRequest_offeringIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offeringIds", ID: &i_UUIDs, Members: &m_UUIDs, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingsRequest_offeringIds})
-var sDescribeSavingsPlansOfferingsRequest_paymentOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOptions", ID: &i_SavingsPlanPaymentOptionList, Members: &m_SavingsPlanPaymentOptionList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingsRequest_paymentOptions})
-var sDescribeSavingsPlansOfferingsRequest_productType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productType", ID: &iSavingsPlanProductType, Members: &mSavingsPlanProductType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeSavingsPlansOfferingsRequest_productType})
-var sDescribeSavingsPlansOfferingsRequest_planTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planTypes", ID: &i_SavingsPlanTypeList, Members: &m_SavingsPlanTypeList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingsRequest_planTypes})
-var sDescribeSavingsPlansOfferingsRequest_durations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durations", ID: &i_DurationsList, Members: &m_DurationsList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingsRequest_durations})
-var sDescribeSavingsPlansOfferingsRequest_currencies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencies", ID: &i_CurrencyList, Members: &m_CurrencyList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingsRequest_currencies})
-var sDescribeSavingsPlansOfferingsRequest_descriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "descriptions", ID: &i_SavingsPlanDescriptionsList, Members: &m_SavingsPlanDescriptionsList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingsRequest_descriptions})
-var sDescribeSavingsPlansOfferingsRequest_serviceCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCodes", ID: &i_SavingsPlanServiceCodeList, Members: &m_SavingsPlanServiceCodeList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingsRequest_serviceCodes})
-var sDescribeSavingsPlansOfferingsRequest_usageTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageTypes", ID: &i_SavingsPlanUsageTypeList, Members: &m_SavingsPlanUsageTypeList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingsRequest_usageTypes})
-var sDescribeSavingsPlansOfferingsRequest_operations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operations", ID: &i_SavingsPlanOperationList, Members: &m_SavingsPlanOperationList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingsRequest_operations})
-var sDescribeSavingsPlansOfferingsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SavingsPlanOfferingFiltersList, Members: &m_SavingsPlanOfferingFiltersList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingsRequest_filters})
-var sDescribeSavingsPlansOfferingsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSavingsPlansOfferingsRequest_nextToken})
-var sDescribeSavingsPlansOfferingsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSavingsPlansOfferingsRequest_maxResults})
-var sDescribeSavingsPlansOfferingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSavingsPlansOfferingsResponse, Members: &mDescribeSavingsPlansOfferingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSavingsPlansOfferingsResponse})
-var sDescribeSavingsPlansOfferingsResponse_searchResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchResults", ID: &i_SavingsPlanOfferingsList, Members: &m_SavingsPlanOfferingsList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansOfferingsResponse_searchResults})
-var sDescribeSavingsPlansOfferingsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSavingsPlansOfferingsResponse_nextToken})
-var sDescribeSavingsPlansResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSavingsPlansResponse, Members: &mDescribeSavingsPlansResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSavingsPlansResponse})
-var sDescribeSavingsPlansResponse_savingsPlans = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlans", ID: &i_SavingsPlanList, Members: &m_SavingsPlanList, Type: smithy.ShapeTypeList, Ext: &eDescribeSavingsPlansResponse_savingsPlans})
-var sDescribeSavingsPlansResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eDescribeSavingsPlansResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_SavingsPlanArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sReturnSavingsPlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReturnSavingsPlanRequest, Members: &mReturnSavingsPlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eReturnSavingsPlanRequest})
-var sReturnSavingsPlanRequest_savingsPlanId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanId", ID: &i_SavingsPlanId, Type: smithy.ShapeTypeString, Ext: &eReturnSavingsPlanRequest_savingsPlanId})
-var sReturnSavingsPlanRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eReturnSavingsPlanRequest_clientToken})
-var sReturnSavingsPlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReturnSavingsPlanResponse, Members: &mReturnSavingsPlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eReturnSavingsPlanResponse})
-var sReturnSavingsPlanResponse_savingsPlanId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlanId", ID: &i_SavingsPlanId, Type: smithy.ShapeTypeString, Ext: &eReturnSavingsPlanResponse_savingsPlanId})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_SavingsPlanArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_SavingsPlanArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-
-var CreateSavingsPlan = &sCreateSavingsPlan
-
-var DeleteQueuedSavingsPlan = &sDeleteQueuedSavingsPlan
-
-var DescribeSavingsPlanRates = &sDescribeSavingsPlanRates
-
-var DescribeSavingsPlans = &sDescribeSavingsPlans
-
-var DescribeSavingsPlansOfferingRates = &sDescribeSavingsPlansOfferingRates
-
-var DescribeSavingsPlansOfferings = &sDescribeSavingsPlansOfferings
-
-var ListTagsForResource = &sListTagsForResource
-
-var ReturnSavingsPlan = &sReturnSavingsPlan
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _AWSSavingsPlan = &s_AWSSavingsPlan
-
-var _Amount = &s_Amount
-
-var _ClientToken = &s_ClientToken
-
-var CurrencyCode = &sCurrencyCode
-var CurrencyCode_CNY = &sCurrencyCode_CNY
-var CurrencyCode_USD = &sCurrencyCode_USD
-var CurrencyCode_EUR = &sCurrencyCode_EUR
-
-var _CurrencyList = &s_CurrencyList
-var _CurrencyList_member = &s_CurrencyList_member
-
-var _DateTime = &s_DateTime
-
-var _DurationsList = &s_DurationsList
-var _DurationsList_member = &s_DurationsList_member
-
-var _EC2InstanceFamily = &s_EC2InstanceFamily
-
-var _FilterValuesList = &s_FilterValuesList
-var _FilterValuesList_member = &s_FilterValuesList_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _JsonSafeFilterValueString = &s_JsonSafeFilterValueString
-
-var _ListOfStrings = &s_ListOfStrings
-var _ListOfStrings_member = &s_ListOfStrings_member
-
-var _MaxResults = &s_MaxResults
-
-var _PageSize = &s_PageSize
-
-var _PaginationToken = &s_PaginationToken
-
-var ParentSavingsPlanOffering = &sParentSavingsPlanOffering
-var ParentSavingsPlanOffering_offeringId = &sParentSavingsPlanOffering_offeringId
-var ParentSavingsPlanOffering_paymentOption = &sParentSavingsPlanOffering_paymentOption
-var ParentSavingsPlanOffering_planType = &sParentSavingsPlanOffering_planType
-var ParentSavingsPlanOffering_durationSeconds = &sParentSavingsPlanOffering_durationSeconds
-var ParentSavingsPlanOffering_currency = &sParentSavingsPlanOffering_currency
-var ParentSavingsPlanOffering_planDescription = &sParentSavingsPlanOffering_planDescription
-
-var _Region = &s_Region
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var SavingsPlan = &sSavingsPlan
-var SavingsPlan_offeringId = &sSavingsPlan_offeringId
-var SavingsPlan_savingsPlanId = &sSavingsPlan_savingsPlanId
-var SavingsPlan_savingsPlanArn = &sSavingsPlan_savingsPlanArn
-var SavingsPlan_description = &sSavingsPlan_description
-var SavingsPlan_start = &sSavingsPlan_start
-var SavingsPlan_end = &sSavingsPlan_end
-var SavingsPlan_state = &sSavingsPlan_state
-var SavingsPlan_region = &sSavingsPlan_region
-var SavingsPlan_ec2InstanceFamily = &sSavingsPlan_ec2InstanceFamily
-var SavingsPlan_savingsPlanType = &sSavingsPlan_savingsPlanType
-var SavingsPlan_paymentOption = &sSavingsPlan_paymentOption
-var SavingsPlan_productTypes = &sSavingsPlan_productTypes
-var SavingsPlan_currency = &sSavingsPlan_currency
-var SavingsPlan_commitment = &sSavingsPlan_commitment
-var SavingsPlan_upfrontPaymentAmount = &sSavingsPlan_upfrontPaymentAmount
-var SavingsPlan_recurringPaymentAmount = &sSavingsPlan_recurringPaymentAmount
-var SavingsPlan_termDurationInSeconds = &sSavingsPlan_termDurationInSeconds
-var SavingsPlan_tags = &sSavingsPlan_tags
-var SavingsPlan_returnableUntil = &sSavingsPlan_returnableUntil
-
-var _SavingsPlanArn = &s_SavingsPlanArn
-
-var _SavingsPlanArnList = &s_SavingsPlanArnList
-var _SavingsPlanArnList_member = &s_SavingsPlanArnList_member
-
-var _SavingsPlanDescription = &s_SavingsPlanDescription
-
-var _SavingsPlanDescriptionsList = &s_SavingsPlanDescriptionsList
-var _SavingsPlanDescriptionsList_member = &s_SavingsPlanDescriptionsList_member
-
-var SavingsPlanFilter = &sSavingsPlanFilter
-var SavingsPlanFilter_name = &sSavingsPlanFilter_name
-var SavingsPlanFilter_values = &sSavingsPlanFilter_values
-
-var _SavingsPlanFilterList = &s_SavingsPlanFilterList
-var _SavingsPlanFilterList_member = &s_SavingsPlanFilterList_member
-
-var _SavingsPlanId = &s_SavingsPlanId
-
-var _SavingsPlanIdList = &s_SavingsPlanIdList
-var _SavingsPlanIdList_member = &s_SavingsPlanIdList_member
-
-var _SavingsPlanList = &s_SavingsPlanList
-var _SavingsPlanList_member = &s_SavingsPlanList_member
-
-var SavingsPlanOffering = &sSavingsPlanOffering
-var SavingsPlanOffering_offeringId = &sSavingsPlanOffering_offeringId
-var SavingsPlanOffering_productTypes = &sSavingsPlanOffering_productTypes
-var SavingsPlanOffering_planType = &sSavingsPlanOffering_planType
-var SavingsPlanOffering_description = &sSavingsPlanOffering_description
-var SavingsPlanOffering_paymentOption = &sSavingsPlanOffering_paymentOption
-var SavingsPlanOffering_durationSeconds = &sSavingsPlanOffering_durationSeconds
-var SavingsPlanOffering_currency = &sSavingsPlanOffering_currency
-var SavingsPlanOffering_serviceCode = &sSavingsPlanOffering_serviceCode
-var SavingsPlanOffering_usageType = &sSavingsPlanOffering_usageType
-var SavingsPlanOffering_operation = &sSavingsPlanOffering_operation
-var SavingsPlanOffering_properties = &sSavingsPlanOffering_properties
-
-var SavingsPlanOfferingFilterAttribute = &sSavingsPlanOfferingFilterAttribute
-var SavingsPlanOfferingFilterAttribute_region = &sSavingsPlanOfferingFilterAttribute_region
-var SavingsPlanOfferingFilterAttribute_instanceFamily = &sSavingsPlanOfferingFilterAttribute_instanceFamily
-
-var SavingsPlanOfferingFilterElement = &sSavingsPlanOfferingFilterElement
-var SavingsPlanOfferingFilterElement_name = &sSavingsPlanOfferingFilterElement_name
-var SavingsPlanOfferingFilterElement_values = &sSavingsPlanOfferingFilterElement_values
-
-var _SavingsPlanOfferingFiltersList = &s_SavingsPlanOfferingFiltersList
-var _SavingsPlanOfferingFiltersList_member = &s_SavingsPlanOfferingFiltersList_member
-
-var _SavingsPlanOfferingId = &s_SavingsPlanOfferingId
-
-var SavingsPlanOfferingProperty = &sSavingsPlanOfferingProperty
-var SavingsPlanOfferingProperty_name = &sSavingsPlanOfferingProperty_name
-var SavingsPlanOfferingProperty_value = &sSavingsPlanOfferingProperty_value
-
-var SavingsPlanOfferingPropertyKey = &sSavingsPlanOfferingPropertyKey
-var SavingsPlanOfferingPropertyKey_REGION = &sSavingsPlanOfferingPropertyKey_REGION
-var SavingsPlanOfferingPropertyKey_INSTANCE_FAMILY = &sSavingsPlanOfferingPropertyKey_INSTANCE_FAMILY
-
-var _SavingsPlanOfferingPropertyList = &s_SavingsPlanOfferingPropertyList
-var _SavingsPlanOfferingPropertyList_member = &s_SavingsPlanOfferingPropertyList_member
-
-var SavingsPlanOfferingRate = &sSavingsPlanOfferingRate
-var SavingsPlanOfferingRate_savingsPlanOffering = &sSavingsPlanOfferingRate_savingsPlanOffering
-var SavingsPlanOfferingRate_rate = &sSavingsPlanOfferingRate_rate
-var SavingsPlanOfferingRate_unit = &sSavingsPlanOfferingRate_unit
-var SavingsPlanOfferingRate_productType = &sSavingsPlanOfferingRate_productType
-var SavingsPlanOfferingRate_serviceCode = &sSavingsPlanOfferingRate_serviceCode
-var SavingsPlanOfferingRate_usageType = &sSavingsPlanOfferingRate_usageType
-var SavingsPlanOfferingRate_operation = &sSavingsPlanOfferingRate_operation
-var SavingsPlanOfferingRate_properties = &sSavingsPlanOfferingRate_properties
-
-var SavingsPlanOfferingRateFilterElement = &sSavingsPlanOfferingRateFilterElement
-var SavingsPlanOfferingRateFilterElement_name = &sSavingsPlanOfferingRateFilterElement_name
-var SavingsPlanOfferingRateFilterElement_values = &sSavingsPlanOfferingRateFilterElement_values
-
-var _SavingsPlanOfferingRateFiltersList = &s_SavingsPlanOfferingRateFiltersList
-var _SavingsPlanOfferingRateFiltersList_member = &s_SavingsPlanOfferingRateFiltersList_member
-
-var SavingsPlanOfferingRateProperty = &sSavingsPlanOfferingRateProperty
-var SavingsPlanOfferingRateProperty_name = &sSavingsPlanOfferingRateProperty_name
-var SavingsPlanOfferingRateProperty_value = &sSavingsPlanOfferingRateProperty_value
-
-var _SavingsPlanOfferingRatePropertyList = &s_SavingsPlanOfferingRatePropertyList
-var _SavingsPlanOfferingRatePropertyList_member = &s_SavingsPlanOfferingRatePropertyList_member
-
-var _SavingsPlanOfferingRatesList = &s_SavingsPlanOfferingRatesList
-var _SavingsPlanOfferingRatesList_member = &s_SavingsPlanOfferingRatesList_member
-
-var _SavingsPlanOfferingsList = &s_SavingsPlanOfferingsList
-var _SavingsPlanOfferingsList_member = &s_SavingsPlanOfferingsList_member
-
-var _SavingsPlanOperation = &s_SavingsPlanOperation
-
-var _SavingsPlanOperationList = &s_SavingsPlanOperationList
-var _SavingsPlanOperationList_member = &s_SavingsPlanOperationList_member
-
-var SavingsPlanPaymentOption = &sSavingsPlanPaymentOption
-var SavingsPlanPaymentOption_ALL_UPFRONT = &sSavingsPlanPaymentOption_ALL_UPFRONT
-var SavingsPlanPaymentOption_PARTIAL_UPFRONT = &sSavingsPlanPaymentOption_PARTIAL_UPFRONT
-var SavingsPlanPaymentOption_NO_UPFRONT = &sSavingsPlanPaymentOption_NO_UPFRONT
-
-var _SavingsPlanPaymentOptionList = &s_SavingsPlanPaymentOptionList
-var _SavingsPlanPaymentOptionList_member = &s_SavingsPlanPaymentOptionList_member
-
-var SavingsPlanProductType = &sSavingsPlanProductType
-var SavingsPlanProductType_EC2 = &sSavingsPlanProductType_EC2
-var SavingsPlanProductType_FARGATE = &sSavingsPlanProductType_FARGATE
-var SavingsPlanProductType_LAMBDA = &sSavingsPlanProductType_LAMBDA
-var SavingsPlanProductType_SAGEMAKER = &sSavingsPlanProductType_SAGEMAKER
-var SavingsPlanProductType_RDS = &sSavingsPlanProductType_RDS
-var SavingsPlanProductType_DSQL = &sSavingsPlanProductType_DSQL
-var SavingsPlanProductType_DYNAMODB = &sSavingsPlanProductType_DYNAMODB
-var SavingsPlanProductType_ELASTICACHE = &sSavingsPlanProductType_ELASTICACHE
-var SavingsPlanProductType_DOCDB = &sSavingsPlanProductType_DOCDB
-var SavingsPlanProductType_NEPTUNE = &sSavingsPlanProductType_NEPTUNE
-var SavingsPlanProductType_TIMESTREAM = &sSavingsPlanProductType_TIMESTREAM
-var SavingsPlanProductType_KEYSPACES = &sSavingsPlanProductType_KEYSPACES
-var SavingsPlanProductType_DMS = &sSavingsPlanProductType_DMS
-var SavingsPlanProductType_OPENSEARCH = &sSavingsPlanProductType_OPENSEARCH
-
-var _SavingsPlanProductTypeList = &s_SavingsPlanProductTypeList
-var _SavingsPlanProductTypeList_member = &s_SavingsPlanProductTypeList_member
-
-var SavingsPlanRate = &sSavingsPlanRate
-var SavingsPlanRate_rate = &sSavingsPlanRate_rate
-var SavingsPlanRate_currency = &sSavingsPlanRate_currency
-var SavingsPlanRate_unit = &sSavingsPlanRate_unit
-var SavingsPlanRate_productType = &sSavingsPlanRate_productType
-var SavingsPlanRate_serviceCode = &sSavingsPlanRate_serviceCode
-var SavingsPlanRate_usageType = &sSavingsPlanRate_usageType
-var SavingsPlanRate_operation = &sSavingsPlanRate_operation
-var SavingsPlanRate_properties = &sSavingsPlanRate_properties
-
-var SavingsPlanRateFilter = &sSavingsPlanRateFilter
-var SavingsPlanRateFilter_name = &sSavingsPlanRateFilter_name
-var SavingsPlanRateFilter_values = &sSavingsPlanRateFilter_values
-
-var SavingsPlanRateFilterAttribute = &sSavingsPlanRateFilterAttribute
-var SavingsPlanRateFilterAttribute_REGION = &sSavingsPlanRateFilterAttribute_REGION
-var SavingsPlanRateFilterAttribute_INSTANCE_FAMILY = &sSavingsPlanRateFilterAttribute_INSTANCE_FAMILY
-var SavingsPlanRateFilterAttribute_INSTANCE_TYPE = &sSavingsPlanRateFilterAttribute_INSTANCE_TYPE
-var SavingsPlanRateFilterAttribute_PRODUCT_DESCRIPTION = &sSavingsPlanRateFilterAttribute_PRODUCT_DESCRIPTION
-var SavingsPlanRateFilterAttribute_TENANCY = &sSavingsPlanRateFilterAttribute_TENANCY
-var SavingsPlanRateFilterAttribute_PRODUCT_ID = &sSavingsPlanRateFilterAttribute_PRODUCT_ID
-
-var _SavingsPlanRateFilterList = &s_SavingsPlanRateFilterList
-var _SavingsPlanRateFilterList_member = &s_SavingsPlanRateFilterList_member
-
-var SavingsPlanRateFilterName = &sSavingsPlanRateFilterName
-var SavingsPlanRateFilterName_REGION = &sSavingsPlanRateFilterName_REGION
-var SavingsPlanRateFilterName_INSTANCE_TYPE = &sSavingsPlanRateFilterName_INSTANCE_TYPE
-var SavingsPlanRateFilterName_PRODUCT_DESCRIPTION = &sSavingsPlanRateFilterName_PRODUCT_DESCRIPTION
-var SavingsPlanRateFilterName_TENANCY = &sSavingsPlanRateFilterName_TENANCY
-var SavingsPlanRateFilterName_PRODUCT_TYPE = &sSavingsPlanRateFilterName_PRODUCT_TYPE
-var SavingsPlanRateFilterName_SERVICE_CODE = &sSavingsPlanRateFilterName_SERVICE_CODE
-var SavingsPlanRateFilterName_USAGE_TYPE = &sSavingsPlanRateFilterName_USAGE_TYPE
-var SavingsPlanRateFilterName_OPERATION = &sSavingsPlanRateFilterName_OPERATION
-
-var _SavingsPlanRateList = &s_SavingsPlanRateList
-var _SavingsPlanRateList_member = &s_SavingsPlanRateList_member
-
-var _SavingsPlanRateOperation = &s_SavingsPlanRateOperation
-
-var _SavingsPlanRateOperationList = &s_SavingsPlanRateOperationList
-var _SavingsPlanRateOperationList_member = &s_SavingsPlanRateOperationList_member
-
-var _SavingsPlanRatePricePerUnit = &s_SavingsPlanRatePricePerUnit
-
-var SavingsPlanRateProperty = &sSavingsPlanRateProperty
-var SavingsPlanRateProperty_name = &sSavingsPlanRateProperty_name
-var SavingsPlanRateProperty_value = &sSavingsPlanRateProperty_value
-
-var SavingsPlanRatePropertyKey = &sSavingsPlanRatePropertyKey
-var SavingsPlanRatePropertyKey_REGION = &sSavingsPlanRatePropertyKey_REGION
-var SavingsPlanRatePropertyKey_INSTANCE_TYPE = &sSavingsPlanRatePropertyKey_INSTANCE_TYPE
-var SavingsPlanRatePropertyKey_INSTANCE_FAMILY = &sSavingsPlanRatePropertyKey_INSTANCE_FAMILY
-var SavingsPlanRatePropertyKey_PRODUCT_DESCRIPTION = &sSavingsPlanRatePropertyKey_PRODUCT_DESCRIPTION
-var SavingsPlanRatePropertyKey_TENANCY = &sSavingsPlanRatePropertyKey_TENANCY
-
-var _SavingsPlanRatePropertyList = &s_SavingsPlanRatePropertyList
-var _SavingsPlanRatePropertyList_member = &s_SavingsPlanRatePropertyList_member
-
-var SavingsPlanRateServiceCode = &sSavingsPlanRateServiceCode
-var SavingsPlanRateServiceCode_EC2 = &sSavingsPlanRateServiceCode_EC2
-var SavingsPlanRateServiceCode_FARGATE = &sSavingsPlanRateServiceCode_FARGATE
-var SavingsPlanRateServiceCode_FARGATE_EKS = &sSavingsPlanRateServiceCode_FARGATE_EKS
-var SavingsPlanRateServiceCode_LAMBDA = &sSavingsPlanRateServiceCode_LAMBDA
-var SavingsPlanRateServiceCode_SAGEMAKER = &sSavingsPlanRateServiceCode_SAGEMAKER
-var SavingsPlanRateServiceCode_RDS = &sSavingsPlanRateServiceCode_RDS
-var SavingsPlanRateServiceCode_AURORA = &sSavingsPlanRateServiceCode_AURORA
-var SavingsPlanRateServiceCode_DYNAMODB = &sSavingsPlanRateServiceCode_DYNAMODB
-var SavingsPlanRateServiceCode_ELASTICACHE = &sSavingsPlanRateServiceCode_ELASTICACHE
-var SavingsPlanRateServiceCode_DOCDB = &sSavingsPlanRateServiceCode_DOCDB
-var SavingsPlanRateServiceCode_NEPTUNE = &sSavingsPlanRateServiceCode_NEPTUNE
-var SavingsPlanRateServiceCode_TIMESTREAM = &sSavingsPlanRateServiceCode_TIMESTREAM
-var SavingsPlanRateServiceCode_MCS = &sSavingsPlanRateServiceCode_MCS
-var SavingsPlanRateServiceCode_DMS = &sSavingsPlanRateServiceCode_DMS
-var SavingsPlanRateServiceCode_ES = &sSavingsPlanRateServiceCode_ES
-
-var _SavingsPlanRateServiceCodeList = &s_SavingsPlanRateServiceCodeList
-var _SavingsPlanRateServiceCodeList_member = &s_SavingsPlanRateServiceCodeList_member
-
-var SavingsPlanRateUnit = &sSavingsPlanRateUnit
-var SavingsPlanRateUnit_HOURS = &sSavingsPlanRateUnit_HOURS
-var SavingsPlanRateUnit_LAMBDA_GB_SECOND = &sSavingsPlanRateUnit_LAMBDA_GB_SECOND
-var SavingsPlanRateUnit_REQUEST = &sSavingsPlanRateUnit_REQUEST
-var SavingsPlanRateUnit_ACU_HR = &sSavingsPlanRateUnit_ACU_HR
-var SavingsPlanRateUnit_READ_REQUEST_UNITS = &sSavingsPlanRateUnit_READ_REQUEST_UNITS
-var SavingsPlanRateUnit_WRITE_REQUEST_UNITS = &sSavingsPlanRateUnit_WRITE_REQUEST_UNITS
-var SavingsPlanRateUnit_READ_CAPACITY_UNIT_HRS = &sSavingsPlanRateUnit_READ_CAPACITY_UNIT_HRS
-var SavingsPlanRateUnit_WRITE_CAPACITY_UNIT_HRS = &sSavingsPlanRateUnit_WRITE_CAPACITY_UNIT_HRS
-var SavingsPlanRateUnit_REPLICATED_WRITE_REQUEST_UNITS = &sSavingsPlanRateUnit_REPLICATED_WRITE_REQUEST_UNITS
-var SavingsPlanRateUnit_REPLICATED_WRITE_CAPACITY_UNIT_HRS = &sSavingsPlanRateUnit_REPLICATED_WRITE_CAPACITY_UNIT_HRS
-var SavingsPlanRateUnit_GB_HOURS = &sSavingsPlanRateUnit_GB_HOURS
-var SavingsPlanRateUnit_DPU = &sSavingsPlanRateUnit_DPU
-var SavingsPlanRateUnit_ELASTI_CACHE_PROCESSING_UNIT = &sSavingsPlanRateUnit_ELASTI_CACHE_PROCESSING_UNIT
-var SavingsPlanRateUnit_DCU_HR = &sSavingsPlanRateUnit_DCU_HR
-var SavingsPlanRateUnit_NCU_HR = &sSavingsPlanRateUnit_NCU_HR
-var SavingsPlanRateUnit_OCU_HRS = &sSavingsPlanRateUnit_OCU_HRS
-var SavingsPlanRateUnit_JOBS = &sSavingsPlanRateUnit_JOBS
-
-var _SavingsPlanRateUsageType = &s_SavingsPlanRateUsageType
-
-var _SavingsPlanRateUsageTypeList = &s_SavingsPlanRateUsageTypeList
-var _SavingsPlanRateUsageTypeList_member = &s_SavingsPlanRateUsageTypeList_member
-
-var _SavingsPlansDuration = &s_SavingsPlansDuration
-
-var _SavingsPlanServiceCode = &s_SavingsPlanServiceCode
-
-var _SavingsPlanServiceCodeList = &s_SavingsPlanServiceCodeList
-var _SavingsPlanServiceCodeList_member = &s_SavingsPlanServiceCodeList_member
-
-var SavingsPlansFilterName = &sSavingsPlansFilterName
-var SavingsPlansFilterName_REGION = &sSavingsPlansFilterName_REGION
-var SavingsPlansFilterName_EC2_INSTANCE_FAMILY = &sSavingsPlansFilterName_EC2_INSTANCE_FAMILY
-var SavingsPlansFilterName_COMMITMENT = &sSavingsPlansFilterName_COMMITMENT
-var SavingsPlansFilterName_UPFRONT = &sSavingsPlansFilterName_UPFRONT
-var SavingsPlansFilterName_TERM = &sSavingsPlansFilterName_TERM
-var SavingsPlansFilterName_SAVINGS_PLAN_TYPE = &sSavingsPlansFilterName_SAVINGS_PLAN_TYPE
-var SavingsPlansFilterName_PAYMENT_OPTION = &sSavingsPlansFilterName_PAYMENT_OPTION
-var SavingsPlansFilterName_START = &sSavingsPlansFilterName_START
-var SavingsPlansFilterName_END = &sSavingsPlansFilterName_END
-var SavingsPlansFilterName_INSTANCE_FAMILY = &sSavingsPlansFilterName_INSTANCE_FAMILY
-
-var SavingsPlanState = &sSavingsPlanState
-var SavingsPlanState_PAYMENT_PENDING = &sSavingsPlanState_PAYMENT_PENDING
-var SavingsPlanState_PAYMENT_FAILED = &sSavingsPlanState_PAYMENT_FAILED
-var SavingsPlanState_ACTIVE = &sSavingsPlanState_ACTIVE
-var SavingsPlanState_RETIRED = &sSavingsPlanState_RETIRED
-var SavingsPlanState_QUEUED = &sSavingsPlanState_QUEUED
-var SavingsPlanState_QUEUED_DELETED = &sSavingsPlanState_QUEUED_DELETED
-var SavingsPlanState_PENDING_RETURN = &sSavingsPlanState_PENDING_RETURN
-var SavingsPlanState_RETURNED = &sSavingsPlanState_RETURNED
-
-var _SavingsPlanStateList = &s_SavingsPlanStateList
-var _SavingsPlanStateList_member = &s_SavingsPlanStateList_member
-
-var SavingsPlanType = &sSavingsPlanType
-var SavingsPlanType_COMPUTE = &sSavingsPlanType_COMPUTE
-var SavingsPlanType_EC2_INSTANCE = &sSavingsPlanType_EC2_INSTANCE
-var SavingsPlanType_SAGEMAKER = &sSavingsPlanType_SAGEMAKER
-var SavingsPlanType_DATABASE = &sSavingsPlanType_DATABASE
-
-var _SavingsPlanTypeList = &s_SavingsPlanTypeList
-var _SavingsPlanTypeList_member = &s_SavingsPlanTypeList_member
-
-var _SavingsPlanUsageType = &s_SavingsPlanUsageType
-
-var _SavingsPlanUsageTypeList = &s_SavingsPlanUsageTypeList
-var _SavingsPlanUsageTypeList_member = &s_SavingsPlanUsageTypeList_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var _String = &s_String
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var _TermDurationInSeconds = &s_TermDurationInSeconds
-
-var _UUID = &s_UUID
-
-var _UUIDs = &s_UUIDs
-var _UUIDs_member = &s_UUIDs_member
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var CreateSavingsPlanRequest = &sCreateSavingsPlanRequest
-var CreateSavingsPlanRequest_savingsPlanOfferingId = &sCreateSavingsPlanRequest_savingsPlanOfferingId
-var CreateSavingsPlanRequest_commitment = &sCreateSavingsPlanRequest_commitment
-var CreateSavingsPlanRequest_upfrontPaymentAmount = &sCreateSavingsPlanRequest_upfrontPaymentAmount
-var CreateSavingsPlanRequest_purchaseTime = &sCreateSavingsPlanRequest_purchaseTime
-var CreateSavingsPlanRequest_clientToken = &sCreateSavingsPlanRequest_clientToken
-var CreateSavingsPlanRequest_tags = &sCreateSavingsPlanRequest_tags
-
-var CreateSavingsPlanResponse = &sCreateSavingsPlanResponse
-var CreateSavingsPlanResponse_savingsPlanId = &sCreateSavingsPlanResponse_savingsPlanId
-
-var DeleteQueuedSavingsPlanRequest = &sDeleteQueuedSavingsPlanRequest
-var DeleteQueuedSavingsPlanRequest_savingsPlanId = &sDeleteQueuedSavingsPlanRequest_savingsPlanId
-
-var DeleteQueuedSavingsPlanResponse = &sDeleteQueuedSavingsPlanResponse
-
-var DescribeSavingsPlanRatesRequest = &sDescribeSavingsPlanRatesRequest
-var DescribeSavingsPlanRatesRequest_savingsPlanId = &sDescribeSavingsPlanRatesRequest_savingsPlanId
-var DescribeSavingsPlanRatesRequest_filters = &sDescribeSavingsPlanRatesRequest_filters
-var DescribeSavingsPlanRatesRequest_nextToken = &sDescribeSavingsPlanRatesRequest_nextToken
-var DescribeSavingsPlanRatesRequest_maxResults = &sDescribeSavingsPlanRatesRequest_maxResults
-
-var DescribeSavingsPlanRatesResponse = &sDescribeSavingsPlanRatesResponse
-var DescribeSavingsPlanRatesResponse_savingsPlanId = &sDescribeSavingsPlanRatesResponse_savingsPlanId
-var DescribeSavingsPlanRatesResponse_searchResults = &sDescribeSavingsPlanRatesResponse_searchResults
-var DescribeSavingsPlanRatesResponse_nextToken = &sDescribeSavingsPlanRatesResponse_nextToken
-
-var DescribeSavingsPlansRequest = &sDescribeSavingsPlansRequest
-var DescribeSavingsPlansRequest_savingsPlanArns = &sDescribeSavingsPlansRequest_savingsPlanArns
-var DescribeSavingsPlansRequest_savingsPlanIds = &sDescribeSavingsPlansRequest_savingsPlanIds
-var DescribeSavingsPlansRequest_nextToken = &sDescribeSavingsPlansRequest_nextToken
-var DescribeSavingsPlansRequest_maxResults = &sDescribeSavingsPlansRequest_maxResults
-var DescribeSavingsPlansRequest_states = &sDescribeSavingsPlansRequest_states
-var DescribeSavingsPlansRequest_filters = &sDescribeSavingsPlansRequest_filters
-
-var DescribeSavingsPlansOfferingRatesRequest = &sDescribeSavingsPlansOfferingRatesRequest
-var DescribeSavingsPlansOfferingRatesRequest_savingsPlanOfferingIds = &sDescribeSavingsPlansOfferingRatesRequest_savingsPlanOfferingIds
-var DescribeSavingsPlansOfferingRatesRequest_savingsPlanPaymentOptions = &sDescribeSavingsPlansOfferingRatesRequest_savingsPlanPaymentOptions
-var DescribeSavingsPlansOfferingRatesRequest_savingsPlanTypes = &sDescribeSavingsPlansOfferingRatesRequest_savingsPlanTypes
-var DescribeSavingsPlansOfferingRatesRequest_products = &sDescribeSavingsPlansOfferingRatesRequest_products
-var DescribeSavingsPlansOfferingRatesRequest_serviceCodes = &sDescribeSavingsPlansOfferingRatesRequest_serviceCodes
-var DescribeSavingsPlansOfferingRatesRequest_usageTypes = &sDescribeSavingsPlansOfferingRatesRequest_usageTypes
-var DescribeSavingsPlansOfferingRatesRequest_operations = &sDescribeSavingsPlansOfferingRatesRequest_operations
-var DescribeSavingsPlansOfferingRatesRequest_filters = &sDescribeSavingsPlansOfferingRatesRequest_filters
-var DescribeSavingsPlansOfferingRatesRequest_nextToken = &sDescribeSavingsPlansOfferingRatesRequest_nextToken
-var DescribeSavingsPlansOfferingRatesRequest_maxResults = &sDescribeSavingsPlansOfferingRatesRequest_maxResults
-
-var DescribeSavingsPlansOfferingRatesResponse = &sDescribeSavingsPlansOfferingRatesResponse
-var DescribeSavingsPlansOfferingRatesResponse_searchResults = &sDescribeSavingsPlansOfferingRatesResponse_searchResults
-var DescribeSavingsPlansOfferingRatesResponse_nextToken = &sDescribeSavingsPlansOfferingRatesResponse_nextToken
-
-var DescribeSavingsPlansOfferingsRequest = &sDescribeSavingsPlansOfferingsRequest
-var DescribeSavingsPlansOfferingsRequest_offeringIds = &sDescribeSavingsPlansOfferingsRequest_offeringIds
-var DescribeSavingsPlansOfferingsRequest_paymentOptions = &sDescribeSavingsPlansOfferingsRequest_paymentOptions
-var DescribeSavingsPlansOfferingsRequest_productType = &sDescribeSavingsPlansOfferingsRequest_productType
-var DescribeSavingsPlansOfferingsRequest_planTypes = &sDescribeSavingsPlansOfferingsRequest_planTypes
-var DescribeSavingsPlansOfferingsRequest_durations = &sDescribeSavingsPlansOfferingsRequest_durations
-var DescribeSavingsPlansOfferingsRequest_currencies = &sDescribeSavingsPlansOfferingsRequest_currencies
-var DescribeSavingsPlansOfferingsRequest_descriptions = &sDescribeSavingsPlansOfferingsRequest_descriptions
-var DescribeSavingsPlansOfferingsRequest_serviceCodes = &sDescribeSavingsPlansOfferingsRequest_serviceCodes
-var DescribeSavingsPlansOfferingsRequest_usageTypes = &sDescribeSavingsPlansOfferingsRequest_usageTypes
-var DescribeSavingsPlansOfferingsRequest_operations = &sDescribeSavingsPlansOfferingsRequest_operations
-var DescribeSavingsPlansOfferingsRequest_filters = &sDescribeSavingsPlansOfferingsRequest_filters
-var DescribeSavingsPlansOfferingsRequest_nextToken = &sDescribeSavingsPlansOfferingsRequest_nextToken
-var DescribeSavingsPlansOfferingsRequest_maxResults = &sDescribeSavingsPlansOfferingsRequest_maxResults
-
-var DescribeSavingsPlansOfferingsResponse = &sDescribeSavingsPlansOfferingsResponse
-var DescribeSavingsPlansOfferingsResponse_searchResults = &sDescribeSavingsPlansOfferingsResponse_searchResults
-var DescribeSavingsPlansOfferingsResponse_nextToken = &sDescribeSavingsPlansOfferingsResponse_nextToken
-
-var DescribeSavingsPlansResponse = &sDescribeSavingsPlansResponse
-var DescribeSavingsPlansResponse_savingsPlans = &sDescribeSavingsPlansResponse_savingsPlans
-var DescribeSavingsPlansResponse_nextToken = &sDescribeSavingsPlansResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var ReturnSavingsPlanRequest = &sReturnSavingsPlanRequest
-var ReturnSavingsPlanRequest_savingsPlanId = &sReturnSavingsPlanRequest_savingsPlanId
-var ReturnSavingsPlanRequest_clientToken = &sReturnSavingsPlanRequest_clientToken
-
-var ReturnSavingsPlanResponse = &sReturnSavingsPlanResponse
-var ReturnSavingsPlanResponse_savingsPlanId = &sReturnSavingsPlanResponse_savingsPlanId
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var AWSSavingsPlan = &smithy.ServiceSchema{Schema: &s_AWSSavingsPlan, Version: "2019-06-28"}
+var s6Az9 = s(&i6Az9, nil, &t1, kO, &e6Az9)
+var sGAh0 = s(&iGAh0, nil, &t2, kO, &eGAh0)
+var seGd1 = s(&ieGd1, nil, &t3, kO, &eeGd1)
+var sLr8q = s(&iLr8q, nil, &t4, kO, &eLr8q)
+var sy0by = s(&iy0by, nil, &t5, kO, &ey0by)
+var ssWeE = s(&isWeE, nil, &t6, kO, &esWeE)
+var sM9Sf = s(&iM9Sf, nil, &t7, kO, &eM9Sf)
+var sr1E9 = s(&ir1E9, nil, &t8, kO, &er1E9)
+var sTF9d = s(&iTF9d, nil, &t9, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t10, kO, &edZFM)
+var sAPWA = s(&iAPWA, nil, nil, kV, &eAPWA)
+var s4NS2 = s(&i4NS2, nil, nil, ks, &e4NS2)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sFV2L = s(&iFV2L, &mFV2L, nil, ke, &eFV2L)
+var sy79F = f("CNY", &pUnit, nil, nil, kT, &ey79F)
+var sSgwr = f("USD", &pUnit, nil, nil, kT, &eSgwr)
+var sYoCm = f("EUR", &pUnit, nil, nil, kT, &eYoCm)
+var s1M6Z = s(&i1M6Z, &m1M6Z, nil, kL, &e1M6Z)
+var sGmm8 = f("member", &iFV2L, &mFV2L, nil, ke, &eGmm8)
+var sQBxG = s(&iQBxG, nil, nil, kt, &eQBxG)
+var ssC5u = s(&isC5u, &msC5u, nil, kL, &esC5u)
+var s97tA = f("member", &iaGlK, nil, nil, kl, &e97tA)
+var saRMb = s(&iaRMb, nil, nil, ks, &eaRMb)
+var s2MV6 = s(&i2MV6, &m2MV6, nil, kL, &e2MV6)
+var s6cUw = f("member", &iumff, nil, nil, ks, &e6cUw)
+var sw1MU = s(&iw1MU, &mw1MU, &t11, kT, &ew1MU)
+var sFXmQ = f("message", &iLdlk, nil, nil, ks, &eFXmQ)
+var sumff = s(&iumff, nil, nil, ks, &eumff)
+var sQZo4 = s(&iQZo4, &mQZo4, nil, kL, &eQZo4)
+var sITkh = f("member", &iLdlk, nil, nil, ks, &eITkh)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s8Rgu = s(&i8Rgu, nil, nil, ki, &e8Rgu)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var srpGX = s(&irpGX, &mrpGX, nil, kT, &erpGX)
+var sTGYh = f("offeringId", &iInXU, nil, nil, ks, &eTGYh)
+var sn173 = f("paymentOption", &i9fqD, &m9fqD, nil, ke, &en173)
+var swC5V = f("planType", &iQiuA, &mQiuA, nil, ke, &ewC5V)
+var sP8nO = f("durationSeconds", &iaGlK, nil, nil, kl, &eP8nO)
+var swENJ = f("currency", &iFV2L, &mFV2L, nil, ke, &ewENJ)
+var sfBKP = f("planDescription", &iSeOp, nil, nil, ks, &efBKP)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var svunP = s(&ivunP, &mvunP, &t12, kT, &evunP)
+var szfzD = f("message", &iLdlk, nil, nil, ks, &ezfzD)
+var sAuDi = s(&iAuDi, &mAuDi, nil, kT, &eAuDi)
+var s0tTp = f("offeringId", &iBBN9, nil, nil, ks, &e0tTp)
+var syErv = f("savingsPlanId", &iSpLy, nil, nil, ks, &eyErv)
+var sElTb = f("savingsPlanArn", &iSjOE, nil, nil, ks, &eElTb)
+var s0RpW = f("description", &iLdlk, nil, nil, ks, &e0RpW)
+var sYekW = f("start", &iLdlk, nil, nil, ks, &eYekW)
+var sd8DB = f("end", &iLdlk, nil, nil, ks, &ed8DB)
+var sSjgz = f("state", &i8Ftr, &m8Ftr, nil, ke, &eSjgz)
+var s9ogL = f("region", &isvEb, nil, nil, ks, &e9ogL)
+var s4Two = f("ec2InstanceFamily", &iaRMb, nil, nil, ks, &e4Two)
+var sNMVA = f("savingsPlanType", &iQiuA, &mQiuA, nil, ke, &eNMVA)
+var so8fE = f("paymentOption", &i9fqD, &m9fqD, nil, ke, &eo8fE)
+var sb7ht = f("productTypes", &iU4CT, &mU4CT, nil, kL, &eb7ht)
+var sG2Wr = f("currency", &iFV2L, &mFV2L, nil, ke, &eG2Wr)
+var sD604 = f("commitment", &i4NS2, nil, nil, ks, &eD604)
+var sEo9N = f("upfrontPaymentAmount", &i4NS2, nil, nil, ks, &eEo9N)
+var sqI2y = f("recurringPaymentAmount", &i4NS2, nil, nil, ks, &eqI2y)
+var sXtF9 = f("termDurationInSeconds", &iqzOa, nil, nil, kl, &eXtF9)
+var sdPaD = f("tags", &i3suJ, &m3suJ, nil, kM, &edPaD)
+var s8Y7p = f("returnableUntil", &iLdlk, nil, nil, ks, &e8Y7p)
+var sSjOE = s(&iSjOE, nil, nil, ks, &eSjOE)
+var sDj8j = s(&iDj8j, &mDj8j, nil, kL, &eDj8j)
+var sdhln = f("member", &iSjOE, nil, nil, ks, &edhln)
+var sSeOp = s(&iSeOp, nil, nil, ks, &eSeOp)
+var sLN8u = s(&iLN8u, &mLN8u, nil, kL, &eLN8u)
+var sQ9mX = f("member", &iSeOp, nil, nil, ks, &eQ9mX)
+var s78Wy = s(&i78Wy, &m78Wy, nil, kT, &e78Wy)
+var sN44S = f("name", &iJv1U, &mJv1U, nil, ke, &eN44S)
+var suCI5 = f("values", &iQZo4, &mQZo4, nil, kL, &euCI5)
+var sRYvI = s(&iRYvI, &mRYvI, nil, kL, &eRYvI)
+var sznxq = f("member", &i78Wy, &m78Wy, nil, kT, &eznxq)
+var sSpLy = s(&iSpLy, nil, nil, ks, &eSpLy)
+var sRTrr = s(&iRTrr, &mRTrr, nil, kL, &eRTrr)
+var sGK89 = f("member", &iSpLy, nil, nil, ks, &eGK89)
+var svd69 = s(&ivd69, &mvd69, nil, kL, &evd69)
+var szwBd = f("member", &iAuDi, &mAuDi, nil, kT, &ezwBd)
+var sSbsN = s(&iSbsN, &mSbsN, nil, kT, &eSbsN)
+var sHRQu = f("offeringId", &iInXU, nil, nil, ks, &eHRQu)
+var sV67r = f("productTypes", &iU4CT, &mU4CT, nil, kL, &eV67r)
+var sJdUY = f("planType", &iQiuA, &mQiuA, nil, ke, &eJdUY)
+var sBPyj = f("description", &iSeOp, nil, nil, ks, &eBPyj)
+var szPXE = f("paymentOption", &i9fqD, &m9fqD, nil, ke, &ezPXE)
+var sGkIi = f("durationSeconds", &iaGlK, nil, nil, kl, &eGkIi)
+var sET5T = f("currency", &iFV2L, &mFV2L, nil, ke, &eET5T)
+var sbVwR = f("serviceCode", &iEPqJ, nil, nil, ks, &ebVwR)
+var s1xo1 = f("usageType", &i7W7l, nil, nil, ks, &e1xo1)
+var syy0K = f("operation", &iLGJO, nil, nil, ks, &eyy0K)
+var shJI7 = f("properties", &ilwJY, &mlwJY, nil, kL, &ehJI7)
+var sMN1F = s(&iMN1F, &mMN1F, nil, ke, &eMN1F)
+var sXuJp = f("region", &pUnit, nil, nil, kT, &eXuJp)
+var sTclk = f("instanceFamily", &pUnit, nil, nil, kT, &eTclk)
+var sC4Rv = s(&iC4Rv, &mC4Rv, nil, kT, &eC4Rv)
+var swvfg = f("name", &iMN1F, &mMN1F, nil, ke, &ewvfg)
+var sfgLW = f("values", &i2MV6, &m2MV6, nil, kL, &efgLW)
+var sOcle = s(&iOcle, &mOcle, nil, kL, &eOcle)
+var sdVIe = f("member", &iC4Rv, &mC4Rv, nil, kT, &edVIe)
+var sBBN9 = s(&iBBN9, nil, nil, ks, &eBBN9)
+var sUzj6 = s(&iUzj6, &mUzj6, nil, kT, &eUzj6)
+var sOhC5 = f("name", &ivK44, &mvK44, nil, ke, &eOhC5)
+var sWbot = f("value", &iumff, nil, nil, ks, &eWbot)
+var svK44 = s(&ivK44, &mvK44, nil, ke, &evK44)
+var sbDLH = f("REGION", &pUnit, nil, nil, kT, &ebDLH)
+var s2BgY = f("INSTANCE_FAMILY", &pUnit, nil, nil, kT, &e2BgY)
+var slwJY = s(&ilwJY, &mlwJY, nil, kL, &elwJY)
+var s0ZkK = f("member", &iUzj6, &mUzj6, nil, kT, &e0ZkK)
+var sKd1q = s(&iKd1q, &mKd1q, nil, kT, &eKd1q)
+var slC88 = f("savingsPlanOffering", &irpGX, &mrpGX, nil, kT, &elC88)
+var sxNLb = f("rate", &ixW2N, nil, nil, ks, &exNLb)
+var s9qLF = f("unit", &iWDcN, &mWDcN, nil, ke, &e9qLF)
+var s2l4s = f("productType", &i74BA, &m74BA, nil, ke, &e2l4s)
+var sHEXi = f("serviceCode", &iMijf, &mMijf, nil, ke, &eHEXi)
+var sMkTQ = f("usageType", &iB9ui, nil, nil, ks, &eMkTQ)
+var seWQn = f("operation", &i5KRC, nil, nil, ks, &eeWQn)
+var s8rZN = f("properties", &ioIBG, &moIBG, nil, kL, &e8rZN)
+var su9cM = s(&iu9cM, &mu9cM, nil, kT, &eu9cM)
+var sgBFf = f("name", &idRQe, &mdRQe, nil, ke, &egBFf)
+var sQRRP = f("values", &i2MV6, &m2MV6, nil, kL, &eQRRP)
+var sLEIw = s(&iLEIw, &mLEIw, nil, kL, &eLEIw)
+var ssu3k = f("member", &iu9cM, &mu9cM, nil, kT, &esu3k)
+var sXqO2 = s(&iXqO2, &mXqO2, nil, kT, &eXqO2)
+var sFr8q = f("name", &iumff, nil, nil, ks, &eFr8q)
+var sdpG5 = f("value", &iumff, nil, nil, ks, &edpG5)
+var soIBG = s(&ioIBG, &moIBG, nil, kL, &eoIBG)
+var s15tE = f("member", &iXqO2, &mXqO2, nil, kT, &e15tE)
+var sujcy = s(&iujcy, &mujcy, nil, kL, &eujcy)
+var s74f9 = f("member", &iKd1q, &mKd1q, nil, kT, &e74f9)
+var sueTS = s(&iueTS, &mueTS, nil, kL, &eueTS)
+var sD9L0 = f("member", &iSbsN, &mSbsN, nil, kT, &eD9L0)
+var sLGJO = s(&iLGJO, nil, nil, ks, &eLGJO)
+var siPEW = s(&iiPEW, &miPEW, nil, kL, &eiPEW)
+var sF0lM = f("member", &iLGJO, nil, nil, ks, &eF0lM)
+var s9fqD = s(&i9fqD, &m9fqD, nil, ke, &e9fqD)
+var s4ntN = f("ALL_UPFRONT", &pUnit, nil, nil, kT, &e4ntN)
+var supi8 = f("PARTIAL_UPFRONT", &pUnit, nil, nil, kT, &eupi8)
+var sFjTt = f("NO_UPFRONT", &pUnit, nil, nil, kT, &eFjTt)
+var sBbRY = s(&iBbRY, &mBbRY, nil, kL, &eBbRY)
+var sD439 = f("member", &i9fqD, &m9fqD, nil, ke, &eD439)
+var s74BA = s(&i74BA, &m74BA, nil, ke, &e74BA)
+var slgkI = f("EC2", &pUnit, nil, nil, kT, &elgkI)
+var s86zF = f("FARGATE", &pUnit, nil, nil, kT, &e86zF)
+var sIIRd = f("LAMBDA", &pUnit, nil, nil, kT, &eIIRd)
+var sSSOs = f("SAGEMAKER", &pUnit, nil, nil, kT, &eSSOs)
+var s24uk = f("RDS", &pUnit, nil, nil, kT, &e24uk)
+var sLzBi = f("DSQL", &pUnit, nil, nil, kT, &eLzBi)
+var snVPa = f("DYNAMODB", &pUnit, nil, nil, kT, &enVPa)
+var sTWHn = f("ELASTICACHE", &pUnit, nil, nil, kT, &eTWHn)
+var s4v6O = f("DOCDB", &pUnit, nil, nil, kT, &e4v6O)
+var s5RQ0 = f("NEPTUNE", &pUnit, nil, nil, kT, &e5RQ0)
+var sRTuU = f("TIMESTREAM", &pUnit, nil, nil, kT, &eRTuU)
+var sGKZA = f("KEYSPACES", &pUnit, nil, nil, kT, &eGKZA)
+var se071 = f("DMS", &pUnit, nil, nil, kT, &ee071)
+var sQXDp = f("OPENSEARCH", &pUnit, nil, nil, kT, &eQXDp)
+var sU4CT = s(&iU4CT, &mU4CT, nil, kL, &eU4CT)
+var slfKT = f("member", &i74BA, &m74BA, nil, ke, &elfKT)
+var s2kfs = s(&i2kfs, &m2kfs, nil, kT, &e2kfs)
+var s0rJ6 = f("rate", &i4NS2, nil, nil, ks, &e0rJ6)
+var sz1Dn = f("currency", &iFV2L, &mFV2L, nil, ke, &ez1Dn)
+var spnMI = f("unit", &iWDcN, &mWDcN, nil, ke, &epnMI)
+var sVr2r = f("productType", &i74BA, &m74BA, nil, ke, &eVr2r)
+var sv00R = f("serviceCode", &iMijf, &mMijf, nil, ke, &ev00R)
+var sD2pt = f("usageType", &iB9ui, nil, nil, ks, &eD2pt)
+var s5n6I = f("operation", &i5KRC, nil, nil, ks, &e5n6I)
+var sNg2x = f("properties", &itktv, &mtktv, nil, kL, &eNg2x)
+var syV3P = s(&iyV3P, &myV3P, nil, kT, &eyV3P)
+var slsDV = f("name", &iJrHp, &mJrHp, nil, ke, &elsDV)
+var sIElH = f("values", &iQZo4, &mQZo4, nil, kL, &eIElH)
+var sdRQe = s(&idRQe, &mdRQe, nil, ke, &edRQe)
+var sL9Cx = f("REGION", &pUnit, nil, nil, kT, &eL9Cx)
+var sH5ls = f("INSTANCE_FAMILY", &pUnit, nil, nil, kT, &eH5ls)
+var s939S = f("INSTANCE_TYPE", &pUnit, nil, nil, kT, &e939S)
+var s2T5F = f("PRODUCT_DESCRIPTION", &pUnit, nil, nil, kT, &e2T5F)
+var sidJi = f("TENANCY", &pUnit, nil, nil, kT, &eidJi)
+var sgNar = f("PRODUCT_ID", &pUnit, nil, nil, kT, &egNar)
+var sSRgM = s(&iSRgM, &mSRgM, nil, kL, &eSRgM)
+var stIop = f("member", &iyV3P, &myV3P, nil, kT, &etIop)
+var sJrHp = s(&iJrHp, &mJrHp, nil, ke, &eJrHp)
+var sKPYZ = f("REGION", &pUnit, nil, nil, kT, &eKPYZ)
+var s4XgC = f("INSTANCE_TYPE", &pUnit, nil, nil, kT, &e4XgC)
+var sTgMV = f("PRODUCT_DESCRIPTION", &pUnit, nil, nil, kT, &eTgMV)
+var sjxV0 = f("TENANCY", &pUnit, nil, nil, kT, &ejxV0)
+var sCOpo = f("PRODUCT_TYPE", &pUnit, nil, nil, kT, &eCOpo)
+var sL42D = f("SERVICE_CODE", &pUnit, nil, nil, kT, &eL42D)
+var sRXql = f("USAGE_TYPE", &pUnit, nil, nil, kT, &eRXql)
+var semmh = f("OPERATION", &pUnit, nil, nil, kT, &eemmh)
+var sxEtG = s(&ixEtG, &mxEtG, nil, kL, &exEtG)
+var syu2s = f("member", &i2kfs, &m2kfs, nil, kT, &eyu2s)
+var s5KRC = s(&i5KRC, nil, nil, ks, &e5KRC)
+var sGiDp = s(&iGiDp, &mGiDp, nil, kL, &eGiDp)
+var sGJpp = f("member", &i5KRC, nil, nil, ks, &eGJpp)
+var sxW2N = s(&ixW2N, nil, nil, ks, &exW2N)
+var sOzZL = s(&iOzZL, &mOzZL, nil, kT, &eOzZL)
+var sOdcO = f("name", &iDho8, &mDho8, nil, ke, &eOdcO)
+var sJIWH = f("value", &iumff, nil, nil, ks, &eJIWH)
+var sDho8 = s(&iDho8, &mDho8, nil, ke, &eDho8)
+var sxtkm = f("REGION", &pUnit, nil, nil, kT, &extkm)
+var szEYU = f("INSTANCE_TYPE", &pUnit, nil, nil, kT, &ezEYU)
+var s1vTy = f("INSTANCE_FAMILY", &pUnit, nil, nil, kT, &e1vTy)
+var sfsR2 = f("PRODUCT_DESCRIPTION", &pUnit, nil, nil, kT, &efsR2)
+var szyg3 = f("TENANCY", &pUnit, nil, nil, kT, &ezyg3)
+var stktv = s(&itktv, &mtktv, nil, kL, &etktv)
+var sVLSQ = f("member", &iOzZL, &mOzZL, nil, kT, &eVLSQ)
+var sMijf = s(&iMijf, &mMijf, nil, ke, &eMijf)
+var sqT6K = f("EC2", &pUnit, nil, nil, kT, &eqT6K)
+var sVhN9 = f("FARGATE", &pUnit, nil, nil, kT, &eVhN9)
+var s7RgJ = f("FARGATE_EKS", &pUnit, nil, nil, kT, &e7RgJ)
+var s57TT = f("LAMBDA", &pUnit, nil, nil, kT, &e57TT)
+var sNGS0 = f("SAGEMAKER", &pUnit, nil, nil, kT, &eNGS0)
+var s1rdu = f("RDS", &pUnit, nil, nil, kT, &e1rdu)
+var syVWY = f("AURORA", &pUnit, nil, nil, kT, &eyVWY)
+var s43zD = f("DYNAMODB", &pUnit, nil, nil, kT, &e43zD)
+var s6grc = f("ELASTICACHE", &pUnit, nil, nil, kT, &e6grc)
+var sVXdL = f("DOCDB", &pUnit, nil, nil, kT, &eVXdL)
+var scb2n = f("NEPTUNE", &pUnit, nil, nil, kT, &ecb2n)
+var saPmC = f("TIMESTREAM", &pUnit, nil, nil, kT, &eaPmC)
+var sBZsF = f("MCS", &pUnit, nil, nil, kT, &eBZsF)
+var sToDG = f("DMS", &pUnit, nil, nil, kT, &eToDG)
+var sPzYF = f("ES", &pUnit, nil, nil, kT, &ePzYF)
+var sjGk0 = s(&ijGk0, &mjGk0, nil, kL, &ejGk0)
+var sOxZz = f("member", &iMijf, &mMijf, nil, ke, &eOxZz)
+var sWDcN = s(&iWDcN, &mWDcN, nil, ke, &eWDcN)
+var s0s5a = f("HOURS", &pUnit, nil, nil, kT, &e0s5a)
+var sMXuO = f("LAMBDA_GB_SECOND", &pUnit, nil, nil, kT, &eMXuO)
+var sFEEG = f("REQUEST", &pUnit, nil, nil, kT, &eFEEG)
+var sF8fk = f("ACU_HR", &pUnit, nil, nil, kT, &eF8fk)
+var sCgnB = f("READ_REQUEST_UNITS", &pUnit, nil, nil, kT, &eCgnB)
+var svp5p = f("WRITE_REQUEST_UNITS", &pUnit, nil, nil, kT, &evp5p)
+var sRo5b = f("READ_CAPACITY_UNIT_HRS", &pUnit, nil, nil, kT, &eRo5b)
+var sTFdG = f("WRITE_CAPACITY_UNIT_HRS", &pUnit, nil, nil, kT, &eTFdG)
+var soit4 = f("REPLICATED_WRITE_REQUEST_UNITS", &pUnit, nil, nil, kT, &eoit4)
+var sqtk3 = f("REPLICATED_WRITE_CAPACITY_UNIT_HRS", &pUnit, nil, nil, kT, &eqtk3)
+var spdbc = f("GB_HOURS", &pUnit, nil, nil, kT, &epdbc)
+var s7acg = f("DPU", &pUnit, nil, nil, kT, &e7acg)
+var sc56k = f("ELASTI_CACHE_PROCESSING_UNIT", &pUnit, nil, nil, kT, &ec56k)
+var sBNZY = f("DCU_HR", &pUnit, nil, nil, kT, &eBNZY)
+var sRM88 = f("NCU_HR", &pUnit, nil, nil, kT, &eRM88)
+var sLQEA = f("OCU_HRS", &pUnit, nil, nil, kT, &eLQEA)
+var sp6uC = f("JOBS", &pUnit, nil, nil, kT, &ep6uC)
+var sB9ui = s(&iB9ui, nil, nil, ks, &eB9ui)
+var sPxLL = s(&iPxLL, &mPxLL, nil, kL, &ePxLL)
+var soGOj = f("member", &iB9ui, nil, nil, ks, &eoGOj)
+var saGlK = s(&iaGlK, nil, nil, kl, &eaGlK)
+var sEPqJ = s(&iEPqJ, nil, nil, ks, &eEPqJ)
+var s7DoK = s(&i7DoK, &m7DoK, nil, kL, &e7DoK)
+var sKFax = f("member", &iEPqJ, nil, nil, ks, &eKFax)
+var sJv1U = s(&iJv1U, &mJv1U, nil, ke, &eJv1U)
+var sGjA4 = f("REGION", &pUnit, nil, nil, kT, &eGjA4)
+var sCiVQ = f("EC2_INSTANCE_FAMILY", &pUnit, nil, nil, kT, &eCiVQ)
+var soeDS = f("COMMITMENT", &pUnit, nil, nil, kT, &eoeDS)
+var s5Oas = f("UPFRONT", &pUnit, nil, nil, kT, &e5Oas)
+var slTch = f("TERM", &pUnit, nil, nil, kT, &elTch)
+var spTpD = f("SAVINGS_PLAN_TYPE", &pUnit, nil, nil, kT, &epTpD)
+var sCZkP = f("PAYMENT_OPTION", &pUnit, nil, nil, kT, &eCZkP)
+var sXitG = f("START", &pUnit, nil, nil, kT, &eXitG)
+var sLKjx = f("END", &pUnit, nil, nil, kT, &eLKjx)
+var sEsGc = f("INSTANCE_FAMILY", &pUnit, nil, nil, kT, &eEsGc)
+var s8Ftr = s(&i8Ftr, &m8Ftr, nil, ke, &e8Ftr)
+var sIqr1 = f("PAYMENT_PENDING", &pUnit, nil, nil, kT, &eIqr1)
+var sWV7J = f("PAYMENT_FAILED", &pUnit, nil, nil, kT, &eWV7J)
+var s0kp9 = f("ACTIVE", &pUnit, nil, nil, kT, &e0kp9)
+var sFRZP = f("RETIRED", &pUnit, nil, nil, kT, &eFRZP)
+var sm73s = f("QUEUED", &pUnit, nil, nil, kT, &em73s)
+var sUy8j = f("QUEUED_DELETED", &pUnit, nil, nil, kT, &eUy8j)
+var sWRuQ = f("PENDING_RETURN", &pUnit, nil, nil, kT, &eWRuQ)
+var sy8PR = f("RETURNED", &pUnit, nil, nil, kT, &ey8PR)
+var s9r22 = s(&i9r22, &m9r22, nil, kL, &e9r22)
+var sEbkz = f("member", &i8Ftr, &m8Ftr, nil, ke, &eEbkz)
+var sQiuA = s(&iQiuA, &mQiuA, nil, ke, &eQiuA)
+var szSZk = f("COMPUTE", &pUnit, nil, nil, kT, &ezSZk)
+var sHTnw = f("EC2_INSTANCE", &pUnit, nil, nil, kT, &eHTnw)
+var sKUoK = f("SAGEMAKER", &pUnit, nil, nil, kT, &eKUoK)
+var sDS06 = f("DATABASE", &pUnit, nil, nil, kT, &eDS06)
+var seXD5 = s(&ieXD5, &meXD5, nil, kL, &eeXD5)
+var sUNnF = f("member", &iQiuA, &mQiuA, nil, ke, &eUNnF)
+var s7W7l = s(&i7W7l, nil, nil, ks, &e7W7l)
+var sd9mx = s(&id9mx, &md9mx, nil, kL, &ed9mx)
+var swAoK = f("member", &i7W7l, nil, nil, ks, &ewAoK)
+var s0a0b = s(&i0a0b, &m0a0b, &t13, kT, &e0a0b)
+var sqpX5 = f("message", &iLdlk, nil, nil, ks, &eqpX5)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sqzOa = s(&iqzOa, nil, nil, kl, &eqzOa)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sK52T = s(&iK52T, &mK52T, nil, kL, &eK52T)
+var shAAF = f("member", &iInXU, nil, nil, ks, &ehAAF)
+var sOfYK = s(&iOfYK, &mOfYK, &t14, kT, &eOfYK)
+var sCVAt = f("message", &iLdlk, nil, nil, ks, &eCVAt)
+var sjwvO = s(&ijwvO, &mjwvO, nil, kT, &ejwvO)
+var sG401 = f("savingsPlanOfferingId", &iBBN9, nil, nil, ks, &eG401)
+var sASss = f("commitment", &i4NS2, nil, nil, ks, &eASss)
+var sddVz = f("upfrontPaymentAmount", &i4NS2, nil, nil, ks, &eddVz)
+var sCfbK = f("purchaseTime", &iQBxG, nil, nil, kt, &eCfbK)
+var skrBG = f("clientToken", &iMQq9, nil, nil, ks, &ekrBG)
+var sgLtW = f("tags", &i3suJ, &m3suJ, nil, kM, &egLtW)
+var ssYtE = s(&isYtE, &msYtE, nil, kT, &esYtE)
+var sYdBe = f("savingsPlanId", &iSpLy, nil, nil, ks, &eYdBe)
+var sD0MU = s(&iD0MU, &mD0MU, nil, kT, &eD0MU)
+var s7s4D = f("savingsPlanId", &iSpLy, nil, nil, ks, &e7s4D)
+var s0wUG = s(&i0wUG, nil, nil, kT, &e0wUG)
+var s490s = s(&i490s, &m490s, nil, kT, &e490s)
+var sPRas = f("savingsPlanId", &iSpLy, nil, nil, ks, &ePRas)
+var sNzqp = f("filters", &iSRgM, &mSRgM, nil, kL, &eNzqp)
+var seTvb = f("nextToken", &iMfLZ, nil, nil, ks, &eeTvb)
+var sFqIt = f("maxResults", &iXYwW, nil, nil, ki, &eFqIt)
+var sTlUg = s(&iTlUg, &mTlUg, nil, kT, &eTlUg)
+var sh1tv = f("savingsPlanId", &iSpLy, nil, nil, ks, &eh1tv)
+var sYPnx = f("searchResults", &ixEtG, &mxEtG, nil, kL, &eYPnx)
+var sJVy1 = f("nextToken", &iMfLZ, nil, nil, ks, &eJVy1)
+var sHsvy = s(&iHsvy, &mHsvy, nil, kT, &eHsvy)
+var swYMI = f("savingsPlanArns", &iDj8j, &mDj8j, nil, kL, &ewYMI)
+var ssu4P = f("savingsPlanIds", &iRTrr, &mRTrr, nil, kL, &esu4P)
+var sKM7I = f("nextToken", &iMfLZ, nil, nil, ks, &eKM7I)
+var sbelS = f("maxResults", &iXYwW, nil, nil, ki, &ebelS)
+var s8iGO = f("states", &i9r22, &m9r22, nil, kL, &e8iGO)
+var slXXH = f("filters", &iRYvI, &mRYvI, nil, kL, &elXXH)
+var sg0XQ = s(&ig0XQ, &mg0XQ, nil, kT, &eg0XQ)
+var syf32 = f("savingsPlanOfferingIds", &iK52T, &mK52T, nil, kL, &eyf32)
+var sZMY0 = f("savingsPlanPaymentOptions", &iBbRY, &mBbRY, nil, kL, &eZMY0)
+var siyad = f("savingsPlanTypes", &ieXD5, &meXD5, nil, kL, &eiyad)
+var spV1L = f("products", &iU4CT, &mU4CT, nil, kL, &epV1L)
+var sur9z = f("serviceCodes", &ijGk0, &mjGk0, nil, kL, &eur9z)
+var s6BhE = f("usageTypes", &iPxLL, &mPxLL, nil, kL, &e6BhE)
+var sDxds = f("operations", &iGiDp, &mGiDp, nil, kL, &eDxds)
+var sKdvI = f("filters", &iLEIw, &mLEIw, nil, kL, &eKdvI)
+var sRRjt = f("nextToken", &iMfLZ, nil, nil, ks, &eRRjt)
+var sQN2b = f("maxResults", &i8Rgu, nil, nil, ki, &eQN2b)
+var scqMu = s(&icqMu, &mcqMu, nil, kT, &ecqMu)
+var stAjY = f("searchResults", &iujcy, &mujcy, nil, kL, &etAjY)
+var s1Fq2 = f("nextToken", &iMfLZ, nil, nil, ks, &e1Fq2)
+var sMTEe = s(&iMTEe, &mMTEe, nil, kT, &eMTEe)
+var sUYxD = f("offeringIds", &iK52T, &mK52T, nil, kL, &eUYxD)
+var sPG4N = f("paymentOptions", &iBbRY, &mBbRY, nil, kL, &ePG4N)
+var sxQNf = f("productType", &i74BA, &m74BA, nil, ke, &exQNf)
+var s2mCq = f("planTypes", &ieXD5, &meXD5, nil, kL, &e2mCq)
+var sMSb3 = f("durations", &isC5u, &msC5u, nil, kL, &eMSb3)
+var s7cgP = f("currencies", &i1M6Z, &m1M6Z, nil, kL, &e7cgP)
+var sVgGg = f("descriptions", &iLN8u, &mLN8u, nil, kL, &eVgGg)
+var sEbIR = f("serviceCodes", &i7DoK, &m7DoK, nil, kL, &eEbIR)
+var sWR5n = f("usageTypes", &id9mx, &md9mx, nil, kL, &eWR5n)
+var sjLzT = f("operations", &iiPEW, &miPEW, nil, kL, &ejLzT)
+var sxPrL = f("filters", &iOcle, &mOcle, nil, kL, &exPrL)
+var srnLN = f("nextToken", &iMfLZ, nil, nil, ks, &ernLN)
+var sMgRK = f("maxResults", &i8Rgu, nil, nil, ki, &eMgRK)
+var s1Rol = s(&i1Rol, &m1Rol, nil, kT, &e1Rol)
+var sD53A = f("searchResults", &iueTS, &mueTS, nil, kL, &eD53A)
+var sy3ng = f("nextToken", &iMfLZ, nil, nil, ks, &ey3ng)
+var s8Zvk = s(&i8Zvk, &m8Zvk, nil, kT, &e8Zvk)
+var stl90 = f("savingsPlans", &ivd69, &mvd69, nil, kL, &etl90)
+var srnwL = f("nextToken", &iMfLZ, nil, nil, ks, &ernwL)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iSjOE, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var suUs4 = s(&iuUs4, &muUs4, nil, kT, &euUs4)
+var sCW6W = f("savingsPlanId", &iSpLy, nil, nil, ks, &eCW6W)
+var sARYV = f("clientToken", &iMQq9, nil, nil, ks, &eARYV)
+var sv7X4 = s(&iv7X4, &mv7X4, nil, kT, &ev7X4)
+var ssXoA = f("savingsPlanId", &iSpLy, nil, nil, ks, &esXoA)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iSjOE, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iSjOE, nil, nil, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var CreateSavingsPlan = &s6Az9
+
+var DeleteQueuedSavingsPlan = &sGAh0
+
+var DescribeSavingsPlanRates = &seGd1
+
+var DescribeSavingsPlans = &sLr8q
+
+var DescribeSavingsPlansOfferingRates = &sy0by
+
+var DescribeSavingsPlansOfferings = &ssWeE
+
+var ListTagsForResource = &sM9Sf
+
+var ReturnSavingsPlan = &sr1E9
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _AWSSavingsPlan = &sAPWA
+
+var _Amount = &s4NS2
+
+var _ClientToken = &sMQq9
+
+var CurrencyCode = &sFV2L
+var CurrencyCode_CNY = &sy79F
+var CurrencyCode_USD = &sSgwr
+var CurrencyCode_EUR = &sYoCm
+
+var _CurrencyList = &s1M6Z
+var _CurrencyList_member = &sGmm8
+
+var _DateTime = &sQBxG
+
+var _DurationsList = &ssC5u
+var _DurationsList_member = &s97tA
+
+var _EC2InstanceFamily = &saRMb
+
+var _FilterValuesList = &s2MV6
+var _FilterValuesList_member = &s6cUw
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _JsonSafeFilterValueString = &sumff
+
+var _ListOfStrings = &sQZo4
+var _ListOfStrings_member = &sITkh
+
+var _MaxResults = &sXYwW
+
+var _PageSize = &s8Rgu
+
+var _PaginationToken = &sMfLZ
+
+var ParentSavingsPlanOffering = &srpGX
+var ParentSavingsPlanOffering_offeringId = &sTGYh
+var ParentSavingsPlanOffering_paymentOption = &sn173
+var ParentSavingsPlanOffering_planType = &swC5V
+var ParentSavingsPlanOffering_durationSeconds = &sP8nO
+var ParentSavingsPlanOffering_currency = &swENJ
+var ParentSavingsPlanOffering_planDescription = &sfBKP
+
+var _Region = &ssvEb
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var SavingsPlan = &sAuDi
+var SavingsPlan_offeringId = &s0tTp
+var SavingsPlan_savingsPlanId = &syErv
+var SavingsPlan_savingsPlanArn = &sElTb
+var SavingsPlan_description = &s0RpW
+var SavingsPlan_start = &sYekW
+var SavingsPlan_end = &sd8DB
+var SavingsPlan_state = &sSjgz
+var SavingsPlan_region = &s9ogL
+var SavingsPlan_ec2InstanceFamily = &s4Two
+var SavingsPlan_savingsPlanType = &sNMVA
+var SavingsPlan_paymentOption = &so8fE
+var SavingsPlan_productTypes = &sb7ht
+var SavingsPlan_currency = &sG2Wr
+var SavingsPlan_commitment = &sD604
+var SavingsPlan_upfrontPaymentAmount = &sEo9N
+var SavingsPlan_recurringPaymentAmount = &sqI2y
+var SavingsPlan_termDurationInSeconds = &sXtF9
+var SavingsPlan_tags = &sdPaD
+var SavingsPlan_returnableUntil = &s8Y7p
+
+var _SavingsPlanArn = &sSjOE
+
+var _SavingsPlanArnList = &sDj8j
+var _SavingsPlanArnList_member = &sdhln
+
+var _SavingsPlanDescription = &sSeOp
+
+var _SavingsPlanDescriptionsList = &sLN8u
+var _SavingsPlanDescriptionsList_member = &sQ9mX
+
+var SavingsPlanFilter = &s78Wy
+var SavingsPlanFilter_name = &sN44S
+var SavingsPlanFilter_values = &suCI5
+
+var _SavingsPlanFilterList = &sRYvI
+var _SavingsPlanFilterList_member = &sznxq
+
+var _SavingsPlanId = &sSpLy
+
+var _SavingsPlanIdList = &sRTrr
+var _SavingsPlanIdList_member = &sGK89
+
+var _SavingsPlanList = &svd69
+var _SavingsPlanList_member = &szwBd
+
+var SavingsPlanOffering = &sSbsN
+var SavingsPlanOffering_offeringId = &sHRQu
+var SavingsPlanOffering_productTypes = &sV67r
+var SavingsPlanOffering_planType = &sJdUY
+var SavingsPlanOffering_description = &sBPyj
+var SavingsPlanOffering_paymentOption = &szPXE
+var SavingsPlanOffering_durationSeconds = &sGkIi
+var SavingsPlanOffering_currency = &sET5T
+var SavingsPlanOffering_serviceCode = &sbVwR
+var SavingsPlanOffering_usageType = &s1xo1
+var SavingsPlanOffering_operation = &syy0K
+var SavingsPlanOffering_properties = &shJI7
+
+var SavingsPlanOfferingFilterAttribute = &sMN1F
+var SavingsPlanOfferingFilterAttribute_region = &sXuJp
+var SavingsPlanOfferingFilterAttribute_instanceFamily = &sTclk
+
+var SavingsPlanOfferingFilterElement = &sC4Rv
+var SavingsPlanOfferingFilterElement_name = &swvfg
+var SavingsPlanOfferingFilterElement_values = &sfgLW
+
+var _SavingsPlanOfferingFiltersList = &sOcle
+var _SavingsPlanOfferingFiltersList_member = &sdVIe
+
+var _SavingsPlanOfferingId = &sBBN9
+
+var SavingsPlanOfferingProperty = &sUzj6
+var SavingsPlanOfferingProperty_name = &sOhC5
+var SavingsPlanOfferingProperty_value = &sWbot
+
+var SavingsPlanOfferingPropertyKey = &svK44
+var SavingsPlanOfferingPropertyKey_REGION = &sbDLH
+var SavingsPlanOfferingPropertyKey_INSTANCE_FAMILY = &s2BgY
+
+var _SavingsPlanOfferingPropertyList = &slwJY
+var _SavingsPlanOfferingPropertyList_member = &s0ZkK
+
+var SavingsPlanOfferingRate = &sKd1q
+var SavingsPlanOfferingRate_savingsPlanOffering = &slC88
+var SavingsPlanOfferingRate_rate = &sxNLb
+var SavingsPlanOfferingRate_unit = &s9qLF
+var SavingsPlanOfferingRate_productType = &s2l4s
+var SavingsPlanOfferingRate_serviceCode = &sHEXi
+var SavingsPlanOfferingRate_usageType = &sMkTQ
+var SavingsPlanOfferingRate_operation = &seWQn
+var SavingsPlanOfferingRate_properties = &s8rZN
+
+var SavingsPlanOfferingRateFilterElement = &su9cM
+var SavingsPlanOfferingRateFilterElement_name = &sgBFf
+var SavingsPlanOfferingRateFilterElement_values = &sQRRP
+
+var _SavingsPlanOfferingRateFiltersList = &sLEIw
+var _SavingsPlanOfferingRateFiltersList_member = &ssu3k
+
+var SavingsPlanOfferingRateProperty = &sXqO2
+var SavingsPlanOfferingRateProperty_name = &sFr8q
+var SavingsPlanOfferingRateProperty_value = &sdpG5
+
+var _SavingsPlanOfferingRatePropertyList = &soIBG
+var _SavingsPlanOfferingRatePropertyList_member = &s15tE
+
+var _SavingsPlanOfferingRatesList = &sujcy
+var _SavingsPlanOfferingRatesList_member = &s74f9
+
+var _SavingsPlanOfferingsList = &sueTS
+var _SavingsPlanOfferingsList_member = &sD9L0
+
+var _SavingsPlanOperation = &sLGJO
+
+var _SavingsPlanOperationList = &siPEW
+var _SavingsPlanOperationList_member = &sF0lM
+
+var SavingsPlanPaymentOption = &s9fqD
+var SavingsPlanPaymentOption_ALL_UPFRONT = &s4ntN
+var SavingsPlanPaymentOption_PARTIAL_UPFRONT = &supi8
+var SavingsPlanPaymentOption_NO_UPFRONT = &sFjTt
+
+var _SavingsPlanPaymentOptionList = &sBbRY
+var _SavingsPlanPaymentOptionList_member = &sD439
+
+var SavingsPlanProductType = &s74BA
+var SavingsPlanProductType_EC2 = &slgkI
+var SavingsPlanProductType_FARGATE = &s86zF
+var SavingsPlanProductType_LAMBDA = &sIIRd
+var SavingsPlanProductType_SAGEMAKER = &sSSOs
+var SavingsPlanProductType_RDS = &s24uk
+var SavingsPlanProductType_DSQL = &sLzBi
+var SavingsPlanProductType_DYNAMODB = &snVPa
+var SavingsPlanProductType_ELASTICACHE = &sTWHn
+var SavingsPlanProductType_DOCDB = &s4v6O
+var SavingsPlanProductType_NEPTUNE = &s5RQ0
+var SavingsPlanProductType_TIMESTREAM = &sRTuU
+var SavingsPlanProductType_KEYSPACES = &sGKZA
+var SavingsPlanProductType_DMS = &se071
+var SavingsPlanProductType_OPENSEARCH = &sQXDp
+
+var _SavingsPlanProductTypeList = &sU4CT
+var _SavingsPlanProductTypeList_member = &slfKT
+
+var SavingsPlanRate = &s2kfs
+var SavingsPlanRate_rate = &s0rJ6
+var SavingsPlanRate_currency = &sz1Dn
+var SavingsPlanRate_unit = &spnMI
+var SavingsPlanRate_productType = &sVr2r
+var SavingsPlanRate_serviceCode = &sv00R
+var SavingsPlanRate_usageType = &sD2pt
+var SavingsPlanRate_operation = &s5n6I
+var SavingsPlanRate_properties = &sNg2x
+
+var SavingsPlanRateFilter = &syV3P
+var SavingsPlanRateFilter_name = &slsDV
+var SavingsPlanRateFilter_values = &sIElH
+
+var SavingsPlanRateFilterAttribute = &sdRQe
+var SavingsPlanRateFilterAttribute_REGION = &sL9Cx
+var SavingsPlanRateFilterAttribute_INSTANCE_FAMILY = &sH5ls
+var SavingsPlanRateFilterAttribute_INSTANCE_TYPE = &s939S
+var SavingsPlanRateFilterAttribute_PRODUCT_DESCRIPTION = &s2T5F
+var SavingsPlanRateFilterAttribute_TENANCY = &sidJi
+var SavingsPlanRateFilterAttribute_PRODUCT_ID = &sgNar
+
+var _SavingsPlanRateFilterList = &sSRgM
+var _SavingsPlanRateFilterList_member = &stIop
+
+var SavingsPlanRateFilterName = &sJrHp
+var SavingsPlanRateFilterName_REGION = &sKPYZ
+var SavingsPlanRateFilterName_INSTANCE_TYPE = &s4XgC
+var SavingsPlanRateFilterName_PRODUCT_DESCRIPTION = &sTgMV
+var SavingsPlanRateFilterName_TENANCY = &sjxV0
+var SavingsPlanRateFilterName_PRODUCT_TYPE = &sCOpo
+var SavingsPlanRateFilterName_SERVICE_CODE = &sL42D
+var SavingsPlanRateFilterName_USAGE_TYPE = &sRXql
+var SavingsPlanRateFilterName_OPERATION = &semmh
+
+var _SavingsPlanRateList = &sxEtG
+var _SavingsPlanRateList_member = &syu2s
+
+var _SavingsPlanRateOperation = &s5KRC
+
+var _SavingsPlanRateOperationList = &sGiDp
+var _SavingsPlanRateOperationList_member = &sGJpp
+
+var _SavingsPlanRatePricePerUnit = &sxW2N
+
+var SavingsPlanRateProperty = &sOzZL
+var SavingsPlanRateProperty_name = &sOdcO
+var SavingsPlanRateProperty_value = &sJIWH
+
+var SavingsPlanRatePropertyKey = &sDho8
+var SavingsPlanRatePropertyKey_REGION = &sxtkm
+var SavingsPlanRatePropertyKey_INSTANCE_TYPE = &szEYU
+var SavingsPlanRatePropertyKey_INSTANCE_FAMILY = &s1vTy
+var SavingsPlanRatePropertyKey_PRODUCT_DESCRIPTION = &sfsR2
+var SavingsPlanRatePropertyKey_TENANCY = &szyg3
+
+var _SavingsPlanRatePropertyList = &stktv
+var _SavingsPlanRatePropertyList_member = &sVLSQ
+
+var SavingsPlanRateServiceCode = &sMijf
+var SavingsPlanRateServiceCode_EC2 = &sqT6K
+var SavingsPlanRateServiceCode_FARGATE = &sVhN9
+var SavingsPlanRateServiceCode_FARGATE_EKS = &s7RgJ
+var SavingsPlanRateServiceCode_LAMBDA = &s57TT
+var SavingsPlanRateServiceCode_SAGEMAKER = &sNGS0
+var SavingsPlanRateServiceCode_RDS = &s1rdu
+var SavingsPlanRateServiceCode_AURORA = &syVWY
+var SavingsPlanRateServiceCode_DYNAMODB = &s43zD
+var SavingsPlanRateServiceCode_ELASTICACHE = &s6grc
+var SavingsPlanRateServiceCode_DOCDB = &sVXdL
+var SavingsPlanRateServiceCode_NEPTUNE = &scb2n
+var SavingsPlanRateServiceCode_TIMESTREAM = &saPmC
+var SavingsPlanRateServiceCode_MCS = &sBZsF
+var SavingsPlanRateServiceCode_DMS = &sToDG
+var SavingsPlanRateServiceCode_ES = &sPzYF
+
+var _SavingsPlanRateServiceCodeList = &sjGk0
+var _SavingsPlanRateServiceCodeList_member = &sOxZz
+
+var SavingsPlanRateUnit = &sWDcN
+var SavingsPlanRateUnit_HOURS = &s0s5a
+var SavingsPlanRateUnit_LAMBDA_GB_SECOND = &sMXuO
+var SavingsPlanRateUnit_REQUEST = &sFEEG
+var SavingsPlanRateUnit_ACU_HR = &sF8fk
+var SavingsPlanRateUnit_READ_REQUEST_UNITS = &sCgnB
+var SavingsPlanRateUnit_WRITE_REQUEST_UNITS = &svp5p
+var SavingsPlanRateUnit_READ_CAPACITY_UNIT_HRS = &sRo5b
+var SavingsPlanRateUnit_WRITE_CAPACITY_UNIT_HRS = &sTFdG
+var SavingsPlanRateUnit_REPLICATED_WRITE_REQUEST_UNITS = &soit4
+var SavingsPlanRateUnit_REPLICATED_WRITE_CAPACITY_UNIT_HRS = &sqtk3
+var SavingsPlanRateUnit_GB_HOURS = &spdbc
+var SavingsPlanRateUnit_DPU = &s7acg
+var SavingsPlanRateUnit_ELASTI_CACHE_PROCESSING_UNIT = &sc56k
+var SavingsPlanRateUnit_DCU_HR = &sBNZY
+var SavingsPlanRateUnit_NCU_HR = &sRM88
+var SavingsPlanRateUnit_OCU_HRS = &sLQEA
+var SavingsPlanRateUnit_JOBS = &sp6uC
+
+var _SavingsPlanRateUsageType = &sB9ui
+
+var _SavingsPlanRateUsageTypeList = &sPxLL
+var _SavingsPlanRateUsageTypeList_member = &soGOj
+
+var _SavingsPlansDuration = &saGlK
+
+var _SavingsPlanServiceCode = &sEPqJ
+
+var _SavingsPlanServiceCodeList = &s7DoK
+var _SavingsPlanServiceCodeList_member = &sKFax
+
+var SavingsPlansFilterName = &sJv1U
+var SavingsPlansFilterName_REGION = &sGjA4
+var SavingsPlansFilterName_EC2_INSTANCE_FAMILY = &sCiVQ
+var SavingsPlansFilterName_COMMITMENT = &soeDS
+var SavingsPlansFilterName_UPFRONT = &s5Oas
+var SavingsPlansFilterName_TERM = &slTch
+var SavingsPlansFilterName_SAVINGS_PLAN_TYPE = &spTpD
+var SavingsPlansFilterName_PAYMENT_OPTION = &sCZkP
+var SavingsPlansFilterName_START = &sXitG
+var SavingsPlansFilterName_END = &sLKjx
+var SavingsPlansFilterName_INSTANCE_FAMILY = &sEsGc
+
+var SavingsPlanState = &s8Ftr
+var SavingsPlanState_PAYMENT_PENDING = &sIqr1
+var SavingsPlanState_PAYMENT_FAILED = &sWV7J
+var SavingsPlanState_ACTIVE = &s0kp9
+var SavingsPlanState_RETIRED = &sFRZP
+var SavingsPlanState_QUEUED = &sm73s
+var SavingsPlanState_QUEUED_DELETED = &sUy8j
+var SavingsPlanState_PENDING_RETURN = &sWRuQ
+var SavingsPlanState_RETURNED = &sy8PR
+
+var _SavingsPlanStateList = &s9r22
+var _SavingsPlanStateList_member = &sEbkz
+
+var SavingsPlanType = &sQiuA
+var SavingsPlanType_COMPUTE = &szSZk
+var SavingsPlanType_EC2_INSTANCE = &sHTnw
+var SavingsPlanType_SAGEMAKER = &sKUoK
+var SavingsPlanType_DATABASE = &sDS06
+
+var _SavingsPlanTypeList = &seXD5
+var _SavingsPlanTypeList_member = &sUNnF
+
+var _SavingsPlanUsageType = &s7W7l
+
+var _SavingsPlanUsageTypeList = &sd9mx
+var _SavingsPlanUsageTypeList_member = &swAoK
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _String = &sLdlk
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _TermDurationInSeconds = &sqzOa
+
+var _UUID = &sInXU
+
+var _UUIDs = &sK52T
+var _UUIDs_member = &shAAF
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var CreateSavingsPlanRequest = &sjwvO
+var CreateSavingsPlanRequest_savingsPlanOfferingId = &sG401
+var CreateSavingsPlanRequest_commitment = &sASss
+var CreateSavingsPlanRequest_upfrontPaymentAmount = &sddVz
+var CreateSavingsPlanRequest_purchaseTime = &sCfbK
+var CreateSavingsPlanRequest_clientToken = &skrBG
+var CreateSavingsPlanRequest_tags = &sgLtW
+
+var CreateSavingsPlanResponse = &ssYtE
+var CreateSavingsPlanResponse_savingsPlanId = &sYdBe
+
+var DeleteQueuedSavingsPlanRequest = &sD0MU
+var DeleteQueuedSavingsPlanRequest_savingsPlanId = &s7s4D
+
+var DeleteQueuedSavingsPlanResponse = &s0wUG
+
+var DescribeSavingsPlanRatesRequest = &s490s
+var DescribeSavingsPlanRatesRequest_savingsPlanId = &sPRas
+var DescribeSavingsPlanRatesRequest_filters = &sNzqp
+var DescribeSavingsPlanRatesRequest_nextToken = &seTvb
+var DescribeSavingsPlanRatesRequest_maxResults = &sFqIt
+
+var DescribeSavingsPlanRatesResponse = &sTlUg
+var DescribeSavingsPlanRatesResponse_savingsPlanId = &sh1tv
+var DescribeSavingsPlanRatesResponse_searchResults = &sYPnx
+var DescribeSavingsPlanRatesResponse_nextToken = &sJVy1
+
+var DescribeSavingsPlansRequest = &sHsvy
+var DescribeSavingsPlansRequest_savingsPlanArns = &swYMI
+var DescribeSavingsPlansRequest_savingsPlanIds = &ssu4P
+var DescribeSavingsPlansRequest_nextToken = &sKM7I
+var DescribeSavingsPlansRequest_maxResults = &sbelS
+var DescribeSavingsPlansRequest_states = &s8iGO
+var DescribeSavingsPlansRequest_filters = &slXXH
+
+var DescribeSavingsPlansOfferingRatesRequest = &sg0XQ
+var DescribeSavingsPlansOfferingRatesRequest_savingsPlanOfferingIds = &syf32
+var DescribeSavingsPlansOfferingRatesRequest_savingsPlanPaymentOptions = &sZMY0
+var DescribeSavingsPlansOfferingRatesRequest_savingsPlanTypes = &siyad
+var DescribeSavingsPlansOfferingRatesRequest_products = &spV1L
+var DescribeSavingsPlansOfferingRatesRequest_serviceCodes = &sur9z
+var DescribeSavingsPlansOfferingRatesRequest_usageTypes = &s6BhE
+var DescribeSavingsPlansOfferingRatesRequest_operations = &sDxds
+var DescribeSavingsPlansOfferingRatesRequest_filters = &sKdvI
+var DescribeSavingsPlansOfferingRatesRequest_nextToken = &sRRjt
+var DescribeSavingsPlansOfferingRatesRequest_maxResults = &sQN2b
+
+var DescribeSavingsPlansOfferingRatesResponse = &scqMu
+var DescribeSavingsPlansOfferingRatesResponse_searchResults = &stAjY
+var DescribeSavingsPlansOfferingRatesResponse_nextToken = &s1Fq2
+
+var DescribeSavingsPlansOfferingsRequest = &sMTEe
+var DescribeSavingsPlansOfferingsRequest_offeringIds = &sUYxD
+var DescribeSavingsPlansOfferingsRequest_paymentOptions = &sPG4N
+var DescribeSavingsPlansOfferingsRequest_productType = &sxQNf
+var DescribeSavingsPlansOfferingsRequest_planTypes = &s2mCq
+var DescribeSavingsPlansOfferingsRequest_durations = &sMSb3
+var DescribeSavingsPlansOfferingsRequest_currencies = &s7cgP
+var DescribeSavingsPlansOfferingsRequest_descriptions = &sVgGg
+var DescribeSavingsPlansOfferingsRequest_serviceCodes = &sEbIR
+var DescribeSavingsPlansOfferingsRequest_usageTypes = &sWR5n
+var DescribeSavingsPlansOfferingsRequest_operations = &sjLzT
+var DescribeSavingsPlansOfferingsRequest_filters = &sxPrL
+var DescribeSavingsPlansOfferingsRequest_nextToken = &srnLN
+var DescribeSavingsPlansOfferingsRequest_maxResults = &sMgRK
+
+var DescribeSavingsPlansOfferingsResponse = &s1Rol
+var DescribeSavingsPlansOfferingsResponse_searchResults = &sD53A
+var DescribeSavingsPlansOfferingsResponse_nextToken = &sy3ng
+
+var DescribeSavingsPlansResponse = &s8Zvk
+var DescribeSavingsPlansResponse_savingsPlans = &stl90
+var DescribeSavingsPlansResponse_nextToken = &srnwL
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ReturnSavingsPlanRequest = &suUs4
+var ReturnSavingsPlanRequest_savingsPlanId = &sCW6W
+var ReturnSavingsPlanRequest_clientToken = &sARYV
+
+var ReturnSavingsPlanResponse = &sv7X4
+var ReturnSavingsPlanResponse_savingsPlanId = &ssXoA
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var AWSSavingsPlan = &smithy.ServiceSchema{Schema: &sAPWA, Version: "2019-06-28"}

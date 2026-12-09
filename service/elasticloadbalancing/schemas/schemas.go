@@ -7,1891 +7,1700 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddTags                                                       smithy.SchemaExtensions
-	eApplySecurityGroupsToLoadBalancer                             smithy.SchemaExtensions
-	eAttachLoadBalancerToSubnets                                   smithy.SchemaExtensions
-	eConfigureHealthCheck                                          smithy.SchemaExtensions
-	eCreateAppCookieStickinessPolicy                               smithy.SchemaExtensions
-	eCreateLBCookieStickinessPolicy                                smithy.SchemaExtensions
-	eCreateLoadBalancer                                            smithy.SchemaExtensions
-	eCreateLoadBalancerListeners                                   smithy.SchemaExtensions
-	eCreateLoadBalancerPolicy                                      smithy.SchemaExtensions
-	eDeleteLoadBalancer                                            smithy.SchemaExtensions
-	eDeleteLoadBalancerListeners                                   smithy.SchemaExtensions
-	eDeleteLoadBalancerPolicy                                      smithy.SchemaExtensions
-	eDeregisterInstancesFromLoadBalancer                           smithy.SchemaExtensions
-	eDescribeAccountLimits                                         smithy.SchemaExtensions
-	eDescribeInstanceHealth                                        smithy.SchemaExtensions
-	eDescribeLoadBalancerAttributes                                smithy.SchemaExtensions
-	eDescribeLoadBalancerPolicies                                  smithy.SchemaExtensions
-	eDescribeLoadBalancerPolicyTypes                               smithy.SchemaExtensions
-	eDescribeLoadBalancers                                         smithy.SchemaExtensions
-	eDescribeTags                                                  smithy.SchemaExtensions
-	eDetachLoadBalancerFromSubnets                                 smithy.SchemaExtensions
-	eDisableAvailabilityZonesForLoadBalancer                       smithy.SchemaExtensions
-	eEnableAvailabilityZonesForLoadBalancer                        smithy.SchemaExtensions
-	eModifyLoadBalancerAttributes                                  smithy.SchemaExtensions
-	eRegisterInstancesWithLoadBalancer                             smithy.SchemaExtensions
-	eRemoveTags                                                    smithy.SchemaExtensions
-	eSetLoadBalancerListenerSSLCertificate                         smithy.SchemaExtensions
-	eSetLoadBalancerPoliciesForBackendServer                       smithy.SchemaExtensions
-	eSetLoadBalancerPoliciesOfListener                             smithy.SchemaExtensions
-	e_ElasticLoadBalancing_v7                                      smithy.SchemaExtensions
-	eAccessLog                                                     smithy.SchemaExtensions
-	eAccessLog_Enabled                                             smithy.SchemaExtensions
-	eAccessLog_S3BucketName                                        smithy.SchemaExtensions
-	eAccessLog_EmitInterval                                        smithy.SchemaExtensions
-	eAccessLog_S3BucketPrefix                                      smithy.SchemaExtensions
-	e_AccessLogEnabled                                             smithy.SchemaExtensions
-	e_AccessLogInterval                                            smithy.SchemaExtensions
-	e_AccessLogPrefix                                              smithy.SchemaExtensions
-	e_AccessPointName                                              smithy.SchemaExtensions
-	eAccessPointNotFoundException                                  smithy.SchemaExtensions
-	eAccessPointNotFoundException_Message                          smithy.SchemaExtensions
-	e_AccessPointPort                                              smithy.SchemaExtensions
-	eAdditionalAttribute                                           smithy.SchemaExtensions
-	eAdditionalAttribute_Key                                       smithy.SchemaExtensions
-	eAdditionalAttribute_Value                                     smithy.SchemaExtensions
-	e_AdditionalAttributeKey                                       smithy.SchemaExtensions
-	e_AdditionalAttributes                                         smithy.SchemaExtensions
-	e_AdditionalAttributes_member                                  smithy.SchemaExtensions
-	e_AdditionalAttributeValue                                     smithy.SchemaExtensions
-	e_AppCookieStickinessPolicies                                  smithy.SchemaExtensions
-	e_AppCookieStickinessPolicies_member                           smithy.SchemaExtensions
-	eAppCookieStickinessPolicy                                     smithy.SchemaExtensions
-	eAppCookieStickinessPolicy_PolicyName                          smithy.SchemaExtensions
-	eAppCookieStickinessPolicy_CookieName                          smithy.SchemaExtensions
-	e_AttributeName                                                smithy.SchemaExtensions
-	e_AttributeType                                                smithy.SchemaExtensions
-	e_AttributeValue                                               smithy.SchemaExtensions
-	e_AvailabilityZone                                             smithy.SchemaExtensions
-	e_AvailabilityZones                                            smithy.SchemaExtensions
-	e_AvailabilityZones_member                                     smithy.SchemaExtensions
-	eBackendServerDescription                                      smithy.SchemaExtensions
-	eBackendServerDescription_InstancePort                         smithy.SchemaExtensions
-	eBackendServerDescription_PolicyNames                          smithy.SchemaExtensions
-	e_BackendServerDescriptions                                    smithy.SchemaExtensions
-	e_BackendServerDescriptions_member                             smithy.SchemaExtensions
-	e_Cardinality                                                  smithy.SchemaExtensions
-	eCertificateNotFoundException                                  smithy.SchemaExtensions
-	eCertificateNotFoundException_Message                          smithy.SchemaExtensions
-	eConnectionDraining                                            smithy.SchemaExtensions
-	eConnectionDraining_Enabled                                    smithy.SchemaExtensions
-	eConnectionDraining_Timeout                                    smithy.SchemaExtensions
-	e_ConnectionDrainingEnabled                                    smithy.SchemaExtensions
-	e_ConnectionDrainingTimeout                                    smithy.SchemaExtensions
-	eConnectionSettings                                            smithy.SchemaExtensions
-	eConnectionSettings_IdleTimeout                                smithy.SchemaExtensions
-	e_CookieExpirationPeriod                                       smithy.SchemaExtensions
-	e_CookieName                                                   smithy.SchemaExtensions
-	e_CreatedTime                                                  smithy.SchemaExtensions
-	eCrossZoneLoadBalancing                                        smithy.SchemaExtensions
-	eCrossZoneLoadBalancing_Enabled                                smithy.SchemaExtensions
-	e_CrossZoneLoadBalancingEnabled                                smithy.SchemaExtensions
-	e_DefaultValue                                                 smithy.SchemaExtensions
-	eDependencyThrottleException                                   smithy.SchemaExtensions
-	eDependencyThrottleException_Message                           smithy.SchemaExtensions
-	e_Description                                                  smithy.SchemaExtensions
-	e_DNSName                                                      smithy.SchemaExtensions
-	eDuplicateAccessPointNameException                             smithy.SchemaExtensions
-	eDuplicateAccessPointNameException_Message                     smithy.SchemaExtensions
-	eDuplicateListenerException                                    smithy.SchemaExtensions
-	eDuplicateListenerException_Message                            smithy.SchemaExtensions
-	eDuplicatePolicyNameException                                  smithy.SchemaExtensions
-	eDuplicatePolicyNameException_Message                          smithy.SchemaExtensions
-	eDuplicateTagKeysException                                     smithy.SchemaExtensions
-	eDuplicateTagKeysException_Message                             smithy.SchemaExtensions
-	e_EndPointPort                                                 smithy.SchemaExtensions
-	e_ErrorDescription                                             smithy.SchemaExtensions
-	eHealthCheck                                                   smithy.SchemaExtensions
-	eHealthCheck_Target                                            smithy.SchemaExtensions
-	eHealthCheck_Interval                                          smithy.SchemaExtensions
-	eHealthCheck_Timeout                                           smithy.SchemaExtensions
-	eHealthCheck_UnhealthyThreshold                                smithy.SchemaExtensions
-	eHealthCheck_HealthyThreshold                                  smithy.SchemaExtensions
-	e_HealthCheckInterval                                          smithy.SchemaExtensions
-	e_HealthCheckTarget                                            smithy.SchemaExtensions
-	e_HealthCheckTimeout                                           smithy.SchemaExtensions
-	e_HealthyThreshold                                             smithy.SchemaExtensions
-	e_IdleTimeout                                                  smithy.SchemaExtensions
-	eInstance                                                      smithy.SchemaExtensions
-	eInstance_InstanceId                                           smithy.SchemaExtensions
-	e_InstanceId                                                   smithy.SchemaExtensions
-	e_InstancePort                                                 smithy.SchemaExtensions
-	e_Instances                                                    smithy.SchemaExtensions
-	e_Instances_member                                             smithy.SchemaExtensions
-	eInstanceState                                                 smithy.SchemaExtensions
-	eInstanceState_InstanceId                                      smithy.SchemaExtensions
-	eInstanceState_State                                           smithy.SchemaExtensions
-	eInstanceState_ReasonCode                                      smithy.SchemaExtensions
-	eInstanceState_Description                                     smithy.SchemaExtensions
-	e_InstanceStates                                               smithy.SchemaExtensions
-	e_InstanceStates_member                                        smithy.SchemaExtensions
-	eInvalidConfigurationRequestException                          smithy.SchemaExtensions
-	eInvalidConfigurationRequestException_Message                  smithy.SchemaExtensions
-	eInvalidEndPointException                                      smithy.SchemaExtensions
-	eInvalidEndPointException_Message                              smithy.SchemaExtensions
-	eInvalidSchemeException                                        smithy.SchemaExtensions
-	eInvalidSchemeException_Message                                smithy.SchemaExtensions
-	eInvalidSecurityGroupException                                 smithy.SchemaExtensions
-	eInvalidSecurityGroupException_Message                         smithy.SchemaExtensions
-	eInvalidSubnetException                                        smithy.SchemaExtensions
-	eInvalidSubnetException_Message                                smithy.SchemaExtensions
-	e_LBCookieStickinessPolicies                                   smithy.SchemaExtensions
-	e_LBCookieStickinessPolicies_member                            smithy.SchemaExtensions
-	eLBCookieStickinessPolicy                                      smithy.SchemaExtensions
-	eLBCookieStickinessPolicy_PolicyName                           smithy.SchemaExtensions
-	eLBCookieStickinessPolicy_CookieExpirationPeriod               smithy.SchemaExtensions
-	eLimit                                                         smithy.SchemaExtensions
-	eLimit_Name                                                    smithy.SchemaExtensions
-	eLimit_Max                                                     smithy.SchemaExtensions
-	e_Limits                                                       smithy.SchemaExtensions
-	e_Limits_member                                                smithy.SchemaExtensions
-	eListener                                                      smithy.SchemaExtensions
-	eListener_Protocol                                             smithy.SchemaExtensions
-	eListener_LoadBalancerPort                                     smithy.SchemaExtensions
-	eListener_InstanceProtocol                                     smithy.SchemaExtensions
-	eListener_InstancePort                                         smithy.SchemaExtensions
-	eListener_SSLCertificateId                                     smithy.SchemaExtensions
-	eListenerDescription                                           smithy.SchemaExtensions
-	eListenerDescription_Listener                                  smithy.SchemaExtensions
-	eListenerDescription_PolicyNames                               smithy.SchemaExtensions
-	e_ListenerDescriptions                                         smithy.SchemaExtensions
-	e_ListenerDescriptions_member                                  smithy.SchemaExtensions
-	eListenerNotFoundException                                     smithy.SchemaExtensions
-	eListenerNotFoundException_Message                             smithy.SchemaExtensions
-	e_Listeners                                                    smithy.SchemaExtensions
-	e_Listeners_member                                             smithy.SchemaExtensions
-	eLoadBalancerAttributeNotFoundException                        smithy.SchemaExtensions
-	eLoadBalancerAttributeNotFoundException_Message                smithy.SchemaExtensions
-	eLoadBalancerAttributes                                        smithy.SchemaExtensions
-	eLoadBalancerAttributes_CrossZoneLoadBalancing                 smithy.SchemaExtensions
-	eLoadBalancerAttributes_AccessLog                              smithy.SchemaExtensions
-	eLoadBalancerAttributes_ConnectionDraining                     smithy.SchemaExtensions
-	eLoadBalancerAttributes_ConnectionSettings                     smithy.SchemaExtensions
-	eLoadBalancerAttributes_AdditionalAttributes                   smithy.SchemaExtensions
-	eLoadBalancerDescription                                       smithy.SchemaExtensions
-	eLoadBalancerDescription_LoadBalancerName                      smithy.SchemaExtensions
-	eLoadBalancerDescription_DNSName                               smithy.SchemaExtensions
-	eLoadBalancerDescription_CanonicalHostedZoneName               smithy.SchemaExtensions
-	eLoadBalancerDescription_CanonicalHostedZoneNameID             smithy.SchemaExtensions
-	eLoadBalancerDescription_ListenerDescriptions                  smithy.SchemaExtensions
-	eLoadBalancerDescription_Policies                              smithy.SchemaExtensions
-	eLoadBalancerDescription_BackendServerDescriptions             smithy.SchemaExtensions
-	eLoadBalancerDescription_AvailabilityZones                     smithy.SchemaExtensions
-	eLoadBalancerDescription_Subnets                               smithy.SchemaExtensions
-	eLoadBalancerDescription_VPCId                                 smithy.SchemaExtensions
-	eLoadBalancerDescription_Instances                             smithy.SchemaExtensions
-	eLoadBalancerDescription_HealthCheck                           smithy.SchemaExtensions
-	eLoadBalancerDescription_SourceSecurityGroup                   smithy.SchemaExtensions
-	eLoadBalancerDescription_SecurityGroups                        smithy.SchemaExtensions
-	eLoadBalancerDescription_CreatedTime                           smithy.SchemaExtensions
-	eLoadBalancerDescription_Scheme                                smithy.SchemaExtensions
-	e_LoadBalancerDescriptions                                     smithy.SchemaExtensions
-	e_LoadBalancerDescriptions_member                              smithy.SchemaExtensions
-	e_LoadBalancerNames                                            smithy.SchemaExtensions
-	e_LoadBalancerNames_member                                     smithy.SchemaExtensions
-	e_LoadBalancerNamesMax20                                       smithy.SchemaExtensions
-	e_LoadBalancerNamesMax20_member                                smithy.SchemaExtensions
-	e_LoadBalancerScheme                                           smithy.SchemaExtensions
-	e_Marker                                                       smithy.SchemaExtensions
-	e_Max                                                          smithy.SchemaExtensions
-	e_Name                                                         smithy.SchemaExtensions
-	eOperationNotPermittedException                                smithy.SchemaExtensions
-	eOperationNotPermittedException_Message                        smithy.SchemaExtensions
-	e_PageSize                                                     smithy.SchemaExtensions
-	ePolicies                                                      smithy.SchemaExtensions
-	ePolicies_AppCookieStickinessPolicies                          smithy.SchemaExtensions
-	ePolicies_LBCookieStickinessPolicies                           smithy.SchemaExtensions
-	ePolicies_OtherPolicies                                        smithy.SchemaExtensions
-	ePolicyAttribute                                               smithy.SchemaExtensions
-	ePolicyAttribute_AttributeName                                 smithy.SchemaExtensions
-	ePolicyAttribute_AttributeValue                                smithy.SchemaExtensions
-	ePolicyAttributeDescription                                    smithy.SchemaExtensions
-	ePolicyAttributeDescription_AttributeName                      smithy.SchemaExtensions
-	ePolicyAttributeDescription_AttributeValue                     smithy.SchemaExtensions
-	e_PolicyAttributeDescriptions                                  smithy.SchemaExtensions
-	e_PolicyAttributeDescriptions_member                           smithy.SchemaExtensions
-	e_PolicyAttributes                                             smithy.SchemaExtensions
-	e_PolicyAttributes_member                                      smithy.SchemaExtensions
-	ePolicyAttributeTypeDescription                                smithy.SchemaExtensions
-	ePolicyAttributeTypeDescription_AttributeName                  smithy.SchemaExtensions
-	ePolicyAttributeTypeDescription_AttributeType                  smithy.SchemaExtensions
-	ePolicyAttributeTypeDescription_Description                    smithy.SchemaExtensions
-	ePolicyAttributeTypeDescription_DefaultValue                   smithy.SchemaExtensions
-	ePolicyAttributeTypeDescription_Cardinality                    smithy.SchemaExtensions
-	e_PolicyAttributeTypeDescriptions                              smithy.SchemaExtensions
-	e_PolicyAttributeTypeDescriptions_member                       smithy.SchemaExtensions
-	ePolicyDescription                                             smithy.SchemaExtensions
-	ePolicyDescription_PolicyName                                  smithy.SchemaExtensions
-	ePolicyDescription_PolicyTypeName                              smithy.SchemaExtensions
-	ePolicyDescription_PolicyAttributeDescriptions                 smithy.SchemaExtensions
-	e_PolicyDescriptions                                           smithy.SchemaExtensions
-	e_PolicyDescriptions_member                                    smithy.SchemaExtensions
-	e_PolicyName                                                   smithy.SchemaExtensions
-	e_PolicyNames                                                  smithy.SchemaExtensions
-	e_PolicyNames_member                                           smithy.SchemaExtensions
-	ePolicyNotFoundException                                       smithy.SchemaExtensions
-	ePolicyNotFoundException_Message                               smithy.SchemaExtensions
-	ePolicyTypeDescription                                         smithy.SchemaExtensions
-	ePolicyTypeDescription_PolicyTypeName                          smithy.SchemaExtensions
-	ePolicyTypeDescription_Description                             smithy.SchemaExtensions
-	ePolicyTypeDescription_PolicyAttributeTypeDescriptions         smithy.SchemaExtensions
-	e_PolicyTypeDescriptions                                       smithy.SchemaExtensions
-	e_PolicyTypeDescriptions_member                                smithy.SchemaExtensions
-	e_PolicyTypeName                                               smithy.SchemaExtensions
-	e_PolicyTypeNames                                              smithy.SchemaExtensions
-	e_PolicyTypeNames_member                                       smithy.SchemaExtensions
-	ePolicyTypeNotFoundException                                   smithy.SchemaExtensions
-	ePolicyTypeNotFoundException_Message                           smithy.SchemaExtensions
-	e_Ports                                                        smithy.SchemaExtensions
-	e_Ports_member                                                 smithy.SchemaExtensions
-	e_Protocol                                                     smithy.SchemaExtensions
-	e_ReasonCode                                                   smithy.SchemaExtensions
-	e_S3BucketName                                                 smithy.SchemaExtensions
-	e_SecurityGroupId                                              smithy.SchemaExtensions
-	e_SecurityGroupName                                            smithy.SchemaExtensions
-	e_SecurityGroupOwnerAlias                                      smithy.SchemaExtensions
-	e_SecurityGroups                                               smithy.SchemaExtensions
-	e_SecurityGroups_member                                        smithy.SchemaExtensions
-	eSourceSecurityGroup                                           smithy.SchemaExtensions
-	eSourceSecurityGroup_OwnerAlias                                smithy.SchemaExtensions
-	eSourceSecurityGroup_GroupName                                 smithy.SchemaExtensions
-	e_SSLCertificateId                                             smithy.SchemaExtensions
-	e_State                                                        smithy.SchemaExtensions
-	e_SubnetId                                                     smithy.SchemaExtensions
-	eSubnetNotFoundException                                       smithy.SchemaExtensions
-	eSubnetNotFoundException_Message                               smithy.SchemaExtensions
-	e_Subnets                                                      smithy.SchemaExtensions
-	e_Subnets_member                                               smithy.SchemaExtensions
-	eTag                                                           smithy.SchemaExtensions
-	eTag_Key                                                       smithy.SchemaExtensions
-	eTag_Value                                                     smithy.SchemaExtensions
-	eTagDescription                                                smithy.SchemaExtensions
-	eTagDescription_LoadBalancerName                               smithy.SchemaExtensions
-	eTagDescription_Tags                                           smithy.SchemaExtensions
-	e_TagDescriptions                                              smithy.SchemaExtensions
-	e_TagDescriptions_member                                       smithy.SchemaExtensions
-	e_TagKey                                                       smithy.SchemaExtensions
-	e_TagKeyList                                                   smithy.SchemaExtensions
-	e_TagKeyList_member                                            smithy.SchemaExtensions
-	eTagKeyOnly                                                    smithy.SchemaExtensions
-	eTagKeyOnly_Key                                                smithy.SchemaExtensions
-	e_TagList                                                      smithy.SchemaExtensions
-	e_TagList_member                                               smithy.SchemaExtensions
-	e_TagValue                                                     smithy.SchemaExtensions
-	eTooManyAccessPointsException                                  smithy.SchemaExtensions
-	eTooManyAccessPointsException_Message                          smithy.SchemaExtensions
-	eTooManyPoliciesException                                      smithy.SchemaExtensions
-	eTooManyPoliciesException_Message                              smithy.SchemaExtensions
-	eTooManyTagsException                                          smithy.SchemaExtensions
-	eTooManyTagsException_Message                                  smithy.SchemaExtensions
-	e_UnhealthyThreshold                                           smithy.SchemaExtensions
-	eUnsupportedProtocolException                                  smithy.SchemaExtensions
-	eUnsupportedProtocolException_Message                          smithy.SchemaExtensions
-	e_VPCId                                                        smithy.SchemaExtensions
-	eAddTagsInput                                                  smithy.SchemaExtensions
-	eAddTagsInput_LoadBalancerNames                                smithy.SchemaExtensions
-	eAddTagsInput_Tags                                             smithy.SchemaExtensions
-	eAddTagsOutput                                                 smithy.SchemaExtensions
-	eApplySecurityGroupsToLoadBalancerInput                        smithy.SchemaExtensions
-	eApplySecurityGroupsToLoadBalancerInput_LoadBalancerName       smithy.SchemaExtensions
-	eApplySecurityGroupsToLoadBalancerInput_SecurityGroups         smithy.SchemaExtensions
-	eApplySecurityGroupsToLoadBalancerOutput                       smithy.SchemaExtensions
-	eApplySecurityGroupsToLoadBalancerOutput_SecurityGroups        smithy.SchemaExtensions
-	eAttachLoadBalancerToSubnetsInput                              smithy.SchemaExtensions
-	eAttachLoadBalancerToSubnetsInput_LoadBalancerName             smithy.SchemaExtensions
-	eAttachLoadBalancerToSubnetsInput_Subnets                      smithy.SchemaExtensions
-	eAttachLoadBalancerToSubnetsOutput                             smithy.SchemaExtensions
-	eAttachLoadBalancerToSubnetsOutput_Subnets                     smithy.SchemaExtensions
-	eConfigureHealthCheckInput                                     smithy.SchemaExtensions
-	eConfigureHealthCheckInput_LoadBalancerName                    smithy.SchemaExtensions
-	eConfigureHealthCheckInput_HealthCheck                         smithy.SchemaExtensions
-	eConfigureHealthCheckOutput                                    smithy.SchemaExtensions
-	eConfigureHealthCheckOutput_HealthCheck                        smithy.SchemaExtensions
-	eCreateAppCookieStickinessPolicyInput                          smithy.SchemaExtensions
-	eCreateAppCookieStickinessPolicyInput_LoadBalancerName         smithy.SchemaExtensions
-	eCreateAppCookieStickinessPolicyInput_PolicyName               smithy.SchemaExtensions
-	eCreateAppCookieStickinessPolicyInput_CookieName               smithy.SchemaExtensions
-	eCreateAppCookieStickinessPolicyOutput                         smithy.SchemaExtensions
-	eCreateLBCookieStickinessPolicyInput                           smithy.SchemaExtensions
-	eCreateLBCookieStickinessPolicyInput_LoadBalancerName          smithy.SchemaExtensions
-	eCreateLBCookieStickinessPolicyInput_PolicyName                smithy.SchemaExtensions
-	eCreateLBCookieStickinessPolicyInput_CookieExpirationPeriod    smithy.SchemaExtensions
-	eCreateLBCookieStickinessPolicyOutput                          smithy.SchemaExtensions
-	eCreateAccessPointInput                                        smithy.SchemaExtensions
-	eCreateAccessPointInput_LoadBalancerName                       smithy.SchemaExtensions
-	eCreateAccessPointInput_Listeners                              smithy.SchemaExtensions
-	eCreateAccessPointInput_AvailabilityZones                      smithy.SchemaExtensions
-	eCreateAccessPointInput_Subnets                                smithy.SchemaExtensions
-	eCreateAccessPointInput_SecurityGroups                         smithy.SchemaExtensions
-	eCreateAccessPointInput_Scheme                                 smithy.SchemaExtensions
-	eCreateAccessPointInput_Tags                                   smithy.SchemaExtensions
-	eCreateLoadBalancerListenerInput                               smithy.SchemaExtensions
-	eCreateLoadBalancerListenerInput_LoadBalancerName              smithy.SchemaExtensions
-	eCreateLoadBalancerListenerInput_Listeners                     smithy.SchemaExtensions
-	eCreateLoadBalancerListenerOutput                              smithy.SchemaExtensions
-	eCreateAccessPointOutput                                       smithy.SchemaExtensions
-	eCreateAccessPointOutput_DNSName                               smithy.SchemaExtensions
-	eCreateLoadBalancerPolicyInput                                 smithy.SchemaExtensions
-	eCreateLoadBalancerPolicyInput_LoadBalancerName                smithy.SchemaExtensions
-	eCreateLoadBalancerPolicyInput_PolicyName                      smithy.SchemaExtensions
-	eCreateLoadBalancerPolicyInput_PolicyTypeName                  smithy.SchemaExtensions
-	eCreateLoadBalancerPolicyInput_PolicyAttributes                smithy.SchemaExtensions
-	eCreateLoadBalancerPolicyOutput                                smithy.SchemaExtensions
-	eDeleteAccessPointInput                                        smithy.SchemaExtensions
-	eDeleteAccessPointInput_LoadBalancerName                       smithy.SchemaExtensions
-	eDeleteLoadBalancerListenerInput                               smithy.SchemaExtensions
-	eDeleteLoadBalancerListenerInput_LoadBalancerName              smithy.SchemaExtensions
-	eDeleteLoadBalancerListenerInput_LoadBalancerPorts             smithy.SchemaExtensions
-	eDeleteLoadBalancerListenerOutput                              smithy.SchemaExtensions
-	eDeleteAccessPointOutput                                       smithy.SchemaExtensions
-	eDeleteLoadBalancerPolicyInput                                 smithy.SchemaExtensions
-	eDeleteLoadBalancerPolicyInput_LoadBalancerName                smithy.SchemaExtensions
-	eDeleteLoadBalancerPolicyInput_PolicyName                      smithy.SchemaExtensions
-	eDeleteLoadBalancerPolicyOutput                                smithy.SchemaExtensions
-	eDeregisterEndPointsInput                                      smithy.SchemaExtensions
-	eDeregisterEndPointsInput_LoadBalancerName                     smithy.SchemaExtensions
-	eDeregisterEndPointsInput_Instances                            smithy.SchemaExtensions
-	eDeregisterEndPointsOutput                                     smithy.SchemaExtensions
-	eDeregisterEndPointsOutput_Instances                           smithy.SchemaExtensions
-	eDescribeAccountLimitsInput                                    smithy.SchemaExtensions
-	eDescribeAccountLimitsInput_Marker                             smithy.SchemaExtensions
-	eDescribeAccountLimitsInput_PageSize                           smithy.SchemaExtensions
-	eDescribeAccountLimitsOutput                                   smithy.SchemaExtensions
-	eDescribeAccountLimitsOutput_Limits                            smithy.SchemaExtensions
-	eDescribeAccountLimitsOutput_NextMarker                        smithy.SchemaExtensions
-	eDescribeEndPointStateInput                                    smithy.SchemaExtensions
-	eDescribeEndPointStateInput_LoadBalancerName                   smithy.SchemaExtensions
-	eDescribeEndPointStateInput_Instances                          smithy.SchemaExtensions
-	eDescribeEndPointStateOutput                                   smithy.SchemaExtensions
-	eDescribeEndPointStateOutput_InstanceStates                    smithy.SchemaExtensions
-	eDescribeLoadBalancerAttributesInput                           smithy.SchemaExtensions
-	eDescribeLoadBalancerAttributesInput_LoadBalancerName          smithy.SchemaExtensions
-	eDescribeLoadBalancerAttributesOutput                          smithy.SchemaExtensions
-	eDescribeLoadBalancerAttributesOutput_LoadBalancerAttributes   smithy.SchemaExtensions
-	eDescribeLoadBalancerPoliciesInput                             smithy.SchemaExtensions
-	eDescribeLoadBalancerPoliciesInput_LoadBalancerName            smithy.SchemaExtensions
-	eDescribeLoadBalancerPoliciesInput_PolicyNames                 smithy.SchemaExtensions
-	eDescribeLoadBalancerPoliciesOutput                            smithy.SchemaExtensions
-	eDescribeLoadBalancerPoliciesOutput_PolicyDescriptions         smithy.SchemaExtensions
-	eDescribeLoadBalancerPolicyTypesInput                          smithy.SchemaExtensions
-	eDescribeLoadBalancerPolicyTypesInput_PolicyTypeNames          smithy.SchemaExtensions
-	eDescribeLoadBalancerPolicyTypesOutput                         smithy.SchemaExtensions
-	eDescribeLoadBalancerPolicyTypesOutput_PolicyTypeDescriptions  smithy.SchemaExtensions
-	eDescribeAccessPointsInput                                     smithy.SchemaExtensions
-	eDescribeAccessPointsInput_LoadBalancerNames                   smithy.SchemaExtensions
-	eDescribeAccessPointsInput_Marker                              smithy.SchemaExtensions
-	eDescribeAccessPointsInput_PageSize                            smithy.SchemaExtensions
-	eDescribeAccessPointsOutput                                    smithy.SchemaExtensions
-	eDescribeAccessPointsOutput_LoadBalancerDescriptions           smithy.SchemaExtensions
-	eDescribeAccessPointsOutput_NextMarker                         smithy.SchemaExtensions
-	eDescribeTagsInput                                             smithy.SchemaExtensions
-	eDescribeTagsInput_LoadBalancerNames                           smithy.SchemaExtensions
-	eDescribeTagsOutput                                            smithy.SchemaExtensions
-	eDescribeTagsOutput_TagDescriptions                            smithy.SchemaExtensions
-	eDetachLoadBalancerFromSubnetsInput                            smithy.SchemaExtensions
-	eDetachLoadBalancerFromSubnetsInput_LoadBalancerName           smithy.SchemaExtensions
-	eDetachLoadBalancerFromSubnetsInput_Subnets                    smithy.SchemaExtensions
-	eDetachLoadBalancerFromSubnetsOutput                           smithy.SchemaExtensions
-	eDetachLoadBalancerFromSubnetsOutput_Subnets                   smithy.SchemaExtensions
-	eRemoveAvailabilityZonesInput                                  smithy.SchemaExtensions
-	eRemoveAvailabilityZonesInput_LoadBalancerName                 smithy.SchemaExtensions
-	eRemoveAvailabilityZonesInput_AvailabilityZones                smithy.SchemaExtensions
-	eRemoveAvailabilityZonesOutput                                 smithy.SchemaExtensions
-	eRemoveAvailabilityZonesOutput_AvailabilityZones               smithy.SchemaExtensions
-	eAddAvailabilityZonesInput                                     smithy.SchemaExtensions
-	eAddAvailabilityZonesInput_LoadBalancerName                    smithy.SchemaExtensions
-	eAddAvailabilityZonesInput_AvailabilityZones                   smithy.SchemaExtensions
-	eAddAvailabilityZonesOutput                                    smithy.SchemaExtensions
-	eAddAvailabilityZonesOutput_AvailabilityZones                  smithy.SchemaExtensions
-	eModifyLoadBalancerAttributesInput                             smithy.SchemaExtensions
-	eModifyLoadBalancerAttributesInput_LoadBalancerName            smithy.SchemaExtensions
-	eModifyLoadBalancerAttributesInput_LoadBalancerAttributes      smithy.SchemaExtensions
-	eModifyLoadBalancerAttributesOutput                            smithy.SchemaExtensions
-	eModifyLoadBalancerAttributesOutput_LoadBalancerName           smithy.SchemaExtensions
-	eModifyLoadBalancerAttributesOutput_LoadBalancerAttributes     smithy.SchemaExtensions
-	eRegisterEndPointsInput                                        smithy.SchemaExtensions
-	eRegisterEndPointsInput_LoadBalancerName                       smithy.SchemaExtensions
-	eRegisterEndPointsInput_Instances                              smithy.SchemaExtensions
-	eRegisterEndPointsOutput                                       smithy.SchemaExtensions
-	eRegisterEndPointsOutput_Instances                             smithy.SchemaExtensions
-	eRemoveTagsInput                                               smithy.SchemaExtensions
-	eRemoveTagsInput_LoadBalancerNames                             smithy.SchemaExtensions
-	eRemoveTagsInput_Tags                                          smithy.SchemaExtensions
-	eRemoveTagsOutput                                              smithy.SchemaExtensions
-	eSetLoadBalancerListenerSSLCertificateInput                    smithy.SchemaExtensions
-	eSetLoadBalancerListenerSSLCertificateInput_LoadBalancerName   smithy.SchemaExtensions
-	eSetLoadBalancerListenerSSLCertificateInput_LoadBalancerPort   smithy.SchemaExtensions
-	eSetLoadBalancerListenerSSLCertificateInput_SSLCertificateId   smithy.SchemaExtensions
-	eSetLoadBalancerListenerSSLCertificateOutput                   smithy.SchemaExtensions
-	eSetLoadBalancerPoliciesForBackendServerInput                  smithy.SchemaExtensions
-	eSetLoadBalancerPoliciesForBackendServerInput_LoadBalancerName smithy.SchemaExtensions
-	eSetLoadBalancerPoliciesForBackendServerInput_InstancePort     smithy.SchemaExtensions
-	eSetLoadBalancerPoliciesForBackendServerInput_PolicyNames      smithy.SchemaExtensions
-	eSetLoadBalancerPoliciesForBackendServerOutput                 smithy.SchemaExtensions
-	eSetLoadBalancerPoliciesOfListenerInput                        smithy.SchemaExtensions
-	eSetLoadBalancerPoliciesOfListenerInput_LoadBalancerName       smithy.SchemaExtensions
-	eSetLoadBalancerPoliciesOfListenerInput_LoadBalancerPort       smithy.SchemaExtensions
-	eSetLoadBalancerPoliciesOfListenerInput_PolicyNames            smithy.SchemaExtensions
-	eSetLoadBalancerPoliciesOfListenerOutput                       smithy.SchemaExtensions
+const ns = "com.amazonaws.elasticloadbalancing"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAddTags                                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AddTags"}
-	iApplySecurityGroupsToLoadBalancer             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ApplySecurityGroupsToLoadBalancer"}
-	iAttachLoadBalancerToSubnets                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AttachLoadBalancerToSubnets"}
-	iConfigureHealthCheck                          = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ConfigureHealthCheck"}
-	iCreateAppCookieStickinessPolicy               = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateAppCookieStickinessPolicy"}
-	iCreateLBCookieStickinessPolicy                = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateLBCookieStickinessPolicy"}
-	iCreateLoadBalancer                            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateLoadBalancer"}
-	iCreateLoadBalancerListeners                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateLoadBalancerListeners"}
-	iCreateLoadBalancerPolicy                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateLoadBalancerPolicy"}
-	iDeleteLoadBalancer                            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DeleteLoadBalancer"}
-	iDeleteLoadBalancerListeners                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DeleteLoadBalancerListeners"}
-	iDeleteLoadBalancerPolicy                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DeleteLoadBalancerPolicy"}
-	iDeregisterInstancesFromLoadBalancer           = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DeregisterInstancesFromLoadBalancer"}
-	iDescribeAccountLimits                         = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeAccountLimits"}
-	iDescribeInstanceHealth                        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeInstanceHealth"}
-	iDescribeLoadBalancerAttributes                = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeLoadBalancerAttributes"}
-	iDescribeLoadBalancerPolicies                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeLoadBalancerPolicies"}
-	iDescribeLoadBalancerPolicyTypes               = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeLoadBalancerPolicyTypes"}
-	iDescribeLoadBalancers                         = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeLoadBalancers"}
-	iDescribeTags                                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeTags"}
-	iDetachLoadBalancerFromSubnets                 = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DetachLoadBalancerFromSubnets"}
-	iDisableAvailabilityZonesForLoadBalancer       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DisableAvailabilityZonesForLoadBalancer"}
-	iEnableAvailabilityZonesForLoadBalancer        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "EnableAvailabilityZonesForLoadBalancer"}
-	iModifyLoadBalancerAttributes                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ModifyLoadBalancerAttributes"}
-	iRegisterInstancesWithLoadBalancer             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "RegisterInstancesWithLoadBalancer"}
-	iRemoveTags                                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "RemoveTags"}
-	iSetLoadBalancerListenerSSLCertificate         = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SetLoadBalancerListenerSSLCertificate"}
-	iSetLoadBalancerPoliciesForBackendServer       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SetLoadBalancerPoliciesForBackendServer"}
-	iSetLoadBalancerPoliciesOfListener             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SetLoadBalancerPoliciesOfListener"}
-	i_ElasticLoadBalancing_v7                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ElasticLoadBalancing_v7"}
-	iAccessLog                                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AccessLog"}
-	i_AccessLogEnabled                             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AccessLogEnabled"}
-	i_AccessLogInterval                            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AccessLogInterval"}
-	i_AccessLogPrefix                              = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AccessLogPrefix"}
-	i_AccessPointName                              = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AccessPointName"}
-	iAccessPointNotFoundException                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AccessPointNotFoundException"}
-	i_AccessPointPort                              = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AccessPointPort"}
-	iAdditionalAttribute                           = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AdditionalAttribute"}
-	i_AdditionalAttributeKey                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AdditionalAttributeKey"}
-	i_AdditionalAttributes                         = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AdditionalAttributes"}
-	i_AdditionalAttributeValue                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AdditionalAttributeValue"}
-	i_AppCookieStickinessPolicies                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AppCookieStickinessPolicies"}
-	iAppCookieStickinessPolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AppCookieStickinessPolicy"}
-	i_AttributeName                                = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AttributeName"}
-	i_AttributeType                                = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AttributeType"}
-	i_AttributeValue                               = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AttributeValue"}
-	i_AvailabilityZone                             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AvailabilityZone"}
-	i_AvailabilityZones                            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AvailabilityZones"}
-	iBackendServerDescription                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "BackendServerDescription"}
-	i_BackendServerDescriptions                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "BackendServerDescriptions"}
-	i_Cardinality                                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Cardinality"}
-	iCertificateNotFoundException                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CertificateNotFoundException"}
-	iConnectionDraining                            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ConnectionDraining"}
-	i_ConnectionDrainingEnabled                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ConnectionDrainingEnabled"}
-	i_ConnectionDrainingTimeout                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ConnectionDrainingTimeout"}
-	iConnectionSettings                            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ConnectionSettings"}
-	i_CookieExpirationPeriod                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CookieExpirationPeriod"}
-	i_CookieName                                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CookieName"}
-	i_CreatedTime                                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreatedTime"}
-	iCrossZoneLoadBalancing                        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CrossZoneLoadBalancing"}
-	i_CrossZoneLoadBalancingEnabled                = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CrossZoneLoadBalancingEnabled"}
-	i_DefaultValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DefaultValue"}
-	iDependencyThrottleException                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DependencyThrottleException"}
-	i_Description                                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Description"}
-	i_DNSName                                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DNSName"}
-	iDuplicateAccessPointNameException             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DuplicateAccessPointNameException"}
-	iDuplicateListenerException                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DuplicateListenerException"}
-	iDuplicatePolicyNameException                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DuplicatePolicyNameException"}
-	iDuplicateTagKeysException                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DuplicateTagKeysException"}
-	i_EndPointPort                                 = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "EndPointPort"}
-	i_ErrorDescription                             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ErrorDescription"}
-	iHealthCheck                                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "HealthCheck"}
-	i_HealthCheckInterval                          = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "HealthCheckInterval"}
-	i_HealthCheckTarget                            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "HealthCheckTarget"}
-	i_HealthCheckTimeout                           = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "HealthCheckTimeout"}
-	i_HealthyThreshold                             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "HealthyThreshold"}
-	i_IdleTimeout                                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "IdleTimeout"}
-	iInstance                                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Instance"}
-	i_InstanceId                                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "InstanceId"}
-	i_InstancePort                                 = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "InstancePort"}
-	i_Instances                                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Instances"}
-	iInstanceState                                 = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "InstanceState"}
-	i_InstanceStates                               = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "InstanceStates"}
-	iInvalidConfigurationRequestException          = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "InvalidConfigurationRequestException"}
-	iInvalidEndPointException                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "InvalidEndPointException"}
-	iInvalidSchemeException                        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "InvalidSchemeException"}
-	iInvalidSecurityGroupException                 = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "InvalidSecurityGroupException"}
-	iInvalidSubnetException                        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "InvalidSubnetException"}
-	i_LBCookieStickinessPolicies                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "LBCookieStickinessPolicies"}
-	iLBCookieStickinessPolicy                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "LBCookieStickinessPolicy"}
-	iLimit                                         = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Limit"}
-	i_Limits                                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Limits"}
-	iListener                                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Listener"}
-	iListenerDescription                           = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ListenerDescription"}
-	i_ListenerDescriptions                         = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ListenerDescriptions"}
-	iListenerNotFoundException                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ListenerNotFoundException"}
-	i_Listeners                                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Listeners"}
-	iLoadBalancerAttributeNotFoundException        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "LoadBalancerAttributeNotFoundException"}
-	iLoadBalancerAttributes                        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "LoadBalancerAttributes"}
-	iLoadBalancerDescription                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "LoadBalancerDescription"}
-	i_LoadBalancerDescriptions                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "LoadBalancerDescriptions"}
-	i_LoadBalancerNames                            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "LoadBalancerNames"}
-	i_LoadBalancerNamesMax20                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "LoadBalancerNamesMax20"}
-	i_LoadBalancerScheme                           = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "LoadBalancerScheme"}
-	i_Marker                                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Marker"}
-	i_Max                                          = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Max"}
-	i_Name                                         = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Name"}
-	iOperationNotPermittedException                = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "OperationNotPermittedException"}
-	i_PageSize                                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PageSize"}
-	iPolicies                                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Policies"}
-	iPolicyAttribute                               = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyAttribute"}
-	iPolicyAttributeDescription                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyAttributeDescription"}
-	i_PolicyAttributeDescriptions                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyAttributeDescriptions"}
-	i_PolicyAttributes                             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyAttributes"}
-	iPolicyAttributeTypeDescription                = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyAttributeTypeDescription"}
-	i_PolicyAttributeTypeDescriptions              = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyAttributeTypeDescriptions"}
-	iPolicyDescription                             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyDescription"}
-	i_PolicyDescriptions                           = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyDescriptions"}
-	i_PolicyName                                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyName"}
-	i_PolicyNames                                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyNames"}
-	iPolicyNotFoundException                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyNotFoundException"}
-	iPolicyTypeDescription                         = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyTypeDescription"}
-	i_PolicyTypeDescriptions                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyTypeDescriptions"}
-	i_PolicyTypeName                               = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyTypeName"}
-	i_PolicyTypeNames                              = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyTypeNames"}
-	iPolicyTypeNotFoundException                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "PolicyTypeNotFoundException"}
-	i_Ports                                        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Ports"}
-	i_Protocol                                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Protocol"}
-	i_ReasonCode                                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ReasonCode"}
-	i_S3BucketName                                 = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "S3BucketName"}
-	i_SecurityGroupId                              = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SecurityGroupId"}
-	i_SecurityGroupName                            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SecurityGroupName"}
-	i_SecurityGroupOwnerAlias                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SecurityGroupOwnerAlias"}
-	i_SecurityGroups                               = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SecurityGroups"}
-	iSourceSecurityGroup                           = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SourceSecurityGroup"}
-	i_SSLCertificateId                             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SSLCertificateId"}
-	i_State                                        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "State"}
-	i_SubnetId                                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SubnetId"}
-	iSubnetNotFoundException                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SubnetNotFoundException"}
-	i_Subnets                                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Subnets"}
-	iTag                                           = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "Tag"}
-	iTagDescription                                = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "TagDescription"}
-	i_TagDescriptions                              = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "TagDescriptions"}
-	i_TagKey                                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "TagKey"}
-	i_TagKeyList                                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "TagKeyList"}
-	iTagKeyOnly                                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "TagKeyOnly"}
-	i_TagList                                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "TagList"}
-	i_TagValue                                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "TagValue"}
-	iTooManyAccessPointsException                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "TooManyAccessPointsException"}
-	iTooManyPoliciesException                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "TooManyPoliciesException"}
-	iTooManyTagsException                          = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "TooManyTagsException"}
-	i_UnhealthyThreshold                           = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "UnhealthyThreshold"}
-	iUnsupportedProtocolException                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "UnsupportedProtocolException"}
-	i_VPCId                                        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "VPCId"}
-	iAddTagsInput                                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AddTagsInput"}
-	iAddTagsOutput                                 = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AddTagsOutput"}
-	iApplySecurityGroupsToLoadBalancerInput        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ApplySecurityGroupsToLoadBalancerInput"}
-	iApplySecurityGroupsToLoadBalancerOutput       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ApplySecurityGroupsToLoadBalancerOutput"}
-	iAttachLoadBalancerToSubnetsInput              = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AttachLoadBalancerToSubnetsInput"}
-	iAttachLoadBalancerToSubnetsOutput             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AttachLoadBalancerToSubnetsOutput"}
-	iConfigureHealthCheckInput                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ConfigureHealthCheckInput"}
-	iConfigureHealthCheckOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ConfigureHealthCheckOutput"}
-	iCreateAppCookieStickinessPolicyInput          = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateAppCookieStickinessPolicyInput"}
-	iCreateAppCookieStickinessPolicyOutput         = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateAppCookieStickinessPolicyOutput"}
-	iCreateLBCookieStickinessPolicyInput           = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateLBCookieStickinessPolicyInput"}
-	iCreateLBCookieStickinessPolicyOutput          = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateLBCookieStickinessPolicyOutput"}
-	iCreateAccessPointInput                        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateAccessPointInput"}
-	iCreateLoadBalancerListenerInput               = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateLoadBalancerListenerInput"}
-	iCreateLoadBalancerListenerOutput              = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateLoadBalancerListenerOutput"}
-	iCreateAccessPointOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateAccessPointOutput"}
-	iCreateLoadBalancerPolicyInput                 = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateLoadBalancerPolicyInput"}
-	iCreateLoadBalancerPolicyOutput                = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "CreateLoadBalancerPolicyOutput"}
-	iDeleteAccessPointInput                        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DeleteAccessPointInput"}
-	iDeleteLoadBalancerListenerInput               = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DeleteLoadBalancerListenerInput"}
-	iDeleteLoadBalancerListenerOutput              = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DeleteLoadBalancerListenerOutput"}
-	iDeleteAccessPointOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DeleteAccessPointOutput"}
-	iDeleteLoadBalancerPolicyInput                 = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DeleteLoadBalancerPolicyInput"}
-	iDeleteLoadBalancerPolicyOutput                = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DeleteLoadBalancerPolicyOutput"}
-	iDeregisterEndPointsInput                      = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DeregisterEndPointsInput"}
-	iDeregisterEndPointsOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DeregisterEndPointsOutput"}
-	iDescribeAccountLimitsInput                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeAccountLimitsInput"}
-	iDescribeAccountLimitsOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeAccountLimitsOutput"}
-	iDescribeEndPointStateInput                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeEndPointStateInput"}
-	iDescribeEndPointStateOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeEndPointStateOutput"}
-	iDescribeLoadBalancerAttributesInput           = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeLoadBalancerAttributesInput"}
-	iDescribeLoadBalancerAttributesOutput          = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeLoadBalancerAttributesOutput"}
-	iDescribeLoadBalancerPoliciesInput             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeLoadBalancerPoliciesInput"}
-	iDescribeLoadBalancerPoliciesOutput            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeLoadBalancerPoliciesOutput"}
-	iDescribeLoadBalancerPolicyTypesInput          = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeLoadBalancerPolicyTypesInput"}
-	iDescribeLoadBalancerPolicyTypesOutput         = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeLoadBalancerPolicyTypesOutput"}
-	iDescribeAccessPointsInput                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeAccessPointsInput"}
-	iDescribeAccessPointsOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeAccessPointsOutput"}
-	iDescribeTagsInput                             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeTagsInput"}
-	iDescribeTagsOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DescribeTagsOutput"}
-	iDetachLoadBalancerFromSubnetsInput            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DetachLoadBalancerFromSubnetsInput"}
-	iDetachLoadBalancerFromSubnetsOutput           = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "DetachLoadBalancerFromSubnetsOutput"}
-	iRemoveAvailabilityZonesInput                  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "RemoveAvailabilityZonesInput"}
-	iRemoveAvailabilityZonesOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "RemoveAvailabilityZonesOutput"}
-	iAddAvailabilityZonesInput                     = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AddAvailabilityZonesInput"}
-	iAddAvailabilityZonesOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "AddAvailabilityZonesOutput"}
-	iModifyLoadBalancerAttributesInput             = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ModifyLoadBalancerAttributesInput"}
-	iModifyLoadBalancerAttributesOutput            = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "ModifyLoadBalancerAttributesOutput"}
-	iRegisterEndPointsInput                        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "RegisterEndPointsInput"}
-	iRegisterEndPointsOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "RegisterEndPointsOutput"}
-	iRemoveTagsInput                               = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "RemoveTagsInput"}
-	iRemoveTagsOutput                              = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "RemoveTagsOutput"}
-	iSetLoadBalancerListenerSSLCertificateInput    = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SetLoadBalancerListenerSSLCertificateInput"}
-	iSetLoadBalancerListenerSSLCertificateOutput   = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SetLoadBalancerListenerSSLCertificateOutput"}
-	iSetLoadBalancerPoliciesForBackendServerInput  = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SetLoadBalancerPoliciesForBackendServerInput"}
-	iSetLoadBalancerPoliciesForBackendServerOutput = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SetLoadBalancerPoliciesForBackendServerOutput"}
-	iSetLoadBalancerPoliciesOfListenerInput        = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SetLoadBalancerPoliciesOfListenerInput"}
-	iSetLoadBalancerPoliciesOfListenerOutput       = smithy.ShapeName{Namespace: "com.amazonaws.elasticloadbalancing", Name: "SetLoadBalancerPoliciesOfListenerOutput"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LoadBalancerNotFound",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eJ5jq,
+	eQbN4,
+	eo5eW,
+	eqSxy,
+	eXPGw,
+	e2vnp,
+	eBsdo,
+	eUOWC,
+	ezDWe,
+	eIsDW,
+	eYjgN,
+	e0vx7,
+	e3X6a,
+	eEVej,
+	eYAZ9,
+	eOIXP,
+	eZiFt,
+	eWzoP,
+	eyMp0,
+	eQSk7,
+	eeSI7,
+	efAOU,
+	eeUDk,
+	eqJgc,
+	ePfip,
+	eFwM0,
+	eEbJh,
+	eTmpc,
+	eUpRL,
+	eCHjZ,
+	evpnb, e1fBp, eoI7s, eD6cO, egmXj,
+	ecUCw,
+	emIis,
+	e59kU,
+	ejpwh,
+	eDzQL, ezb4A,
+	ek9pC,
+	eSZCY, eF3mm, eOTye,
+	eRAtc,
+	ezXNS, eEzBy,
+	ejoKH,
+	eoY9f, eepe0,
+	ejvSy, ejCMK, eRQwt,
+	eZPlI,
+	eeGAF,
+	ee00n,
+	e9WlG,
+	etdYk, efJJ5,
+	eBEHC, eSF9K, ec6Qh,
+	eRnnD, ef3T9,
+	eO9kC,
+	e86nx, eZMza,
+	eSO6m, e6DAq, ehbxi,
+	edQBb,
+	eRXRt,
+	es4kk, ecNqN,
+	eNvbd,
+	erDgj,
+	eSf2d,
+	eQYZ6, e2SwI,
+	eI8f0,
+	eTyG7,
+	eveNP, eqVEw,
+	eaKgY,
+	eLE4v,
+	e5Fr8, elr8P,
+	erCX8, e9itz,
+	eNGo0, erU4e,
+	e0P9U, eVbuq,
+	edehg,
+	eEE6P,
+	eXcwj, eMdAu, e5eMT, e478g, ercpq, ewSCc,
+	exEv8,
+	etHaS,
+	eyRBJ,
+	e2KRZ,
+	e7lT6,
+	ekKj0, e3GTK,
+	eIBhK,
+	eDAxg,
+	eDBck, eG0Xk,
+	eU9t0, eKEjK, eePUT, e81G0, ew6h5,
+	eHgjH, eYQjE,
+	eZzBN, eXvtx,
+	eReCj, eQY71,
+	eFGO6, ereNY,
+	eBQER, eLtcc,
+	eodR1, ej7YZ,
+	ef7MF, eqRwy,
+	eGMfk, ecVFU, edFbP,
+	etLOj, eS7Uj, edj7q,
+	eDWAh, esbjM,
+	e4c1m, eSdMs, e4tsG, eNDO8, eeIfR, epLQW,
+	eiBQa, epIah, elXWS,
+	e0qEi, eydHv,
+	eB0BR, eVfnd,
+	erk4k, eNF1J,
+	et75i, efhMe,
+	efryX, eulW8, eoTJg, e6OQi, eF4L7, egxLK,
+	eUpzA, e682t, e731y, ePT8W, ekp90, eiqXD, efnkf, e9a4l, enWXt, ez1tY, e4QI8, eqLpy, emBmV, elR4W, eS2EE, e6TTb, eq9V8,
+	elevO, e4z5C,
+	eUVlb, eZga3,
+	e3uMG, eK07E,
+	eEJrd,
+	ePJ8K,
+	e1Hpf,
+	eLDAO,
+	eKGPL, ev2kJ,
+	e8Rgu,
+	eckoW, ecBCT, epUZz, ePxBI,
+	epyHM, eeEW3, eWc3k,
+	eeS5E, eANdM, eLWyv,
+	e8amU, eyhtL,
+	eq0bt, eZNvQ,
+	eLaMU, etIWQ, e1Scf, en6MW, eDeFI, eNfWJ,
+	eHbq0, eyE7w,
+	euPTE, e0qj4, eQVe9, e06U8,
+	eBU6h, eQFA2,
+	e6xO3,
+	enVh8, eydFH,
+	eo1e8, eNYe0,
+	eGAy9, ecmi9, exLne, eu54t,
+	euHy4, elIBL,
+	ebtKG,
+	e0gnz, ekb26,
+	e1QFh, eURdx,
+	ecOR5, e8bj2,
+	eWM3Y,
+	eG2T0,
+	eoY9E,
+	eGTa8,
+	e4KD3,
+	eiroV,
+	ej8jz, eBhaC,
+	etu3h, efgwU, eeZyF,
+	eYqxe,
+	e6SLx,
+	epeDF,
+	enhfl, ekyrb,
+	eqL0A, eF8Yu,
+	e40B7, etmIz, eevSQ,
+	ejM1J, eWNFN, eyeQK,
+	e8RPg, evVHw,
+	enU9A,
+	eB7IJ, euv5f,
+	eWWyC, e0prE,
+	evT8A, euvtv,
+	eH8rv,
+	eyKDV, eF2TU,
+	eSzkU, efVU7,
+	eMPOC, e6tpU,
+	eK0RN,
+	eARFs, eDDMw,
+	e6u4j,
+	eoJaL, eivHm, ey8kr,
+	eH4Ro,
+	esyBp, eOahE, eXMEM,
+	efsRk, e9Idb,
+	etye5, eNUYN, eqCVK,
+	eQYPj, ecMPY,
+	eMRHy, eFCLJ, e4RtB,
+	ewtg9, ec9se,
+	eoAxV, eSHZe, e7ZAS, eDSB4,
+	eFMrE,
+	e2oq7, eZhE9, e7iD9, ePXBm,
+	etzlM,
+	eCVOV, eiiiY, eeeUn, e507R, eNvEF, exuIi, eV0qc, ec4Xt,
+	eGfof, eVoP7, eL0DN,
+	eyJoJ,
+	eyoAJ, eAsXp,
+	euIHJ, ei92B, eewdy, eGjS0, eKeLh,
+	eSMVT,
+	eu6re, eTJkk,
+	eP49V, euyUH, eD2XE,
+	eE3PT,
+	ewivS,
+	eT9Ig, e5xEf, eh8yR,
+	eSyLW,
+	ey4UL, eE7kj, eoshZ,
+	eN56n, eqtQp,
+	eQnEx, efp2z, eKVXv,
+	edU3k, ejJB4, edBMZ,
+	efI07, eR0fi, el6Zh,
+	eszAj, eIaM6,
+	euEtH, evmst,
+	ePt7C, eLCrA,
+	ecwOs, eTjrm, ehNpt,
+	et4cX, epVy7,
+	evpjh, eq8cm,
+	e8Fr5, effyo,
+	e8mIG, emALz, eS37g, ejneL,
+	erHSF, eO9eX, ePaur,
+	ey39U, evbhM,
+	e251Y, epn6Y,
+	e1rq4, epRke, elnNi,
+	ewaAu, eeCU0,
+	ePmQD, ecPQa, e0Uss,
+	e18rl, eSNnr,
+	enwci, eXdFH, epN0E,
+	ehZ2Z, ezuBK,
+	eJ6MT, eQ5Gb, e81Nr,
+	ekz7K, e4uN6, ezQZb,
+	e27A0, eph8q, ecoRd,
+	eKjog, eQmr6,
+	eN8Ok, erVJj, eAVhf,
+	eYDWz,
+	ePbeu, es3Z8, eG7m3, eij8H,
+	ezoAV,
+	ema37, emcjE, eEt1e, ee8U4,
+	ecXtu,
+	eIO3m, ew4Mt, epQOI, eCLom,
+	ePv6m smithy.SchemaExtensions
+
+var iJ5jq = n("AddTags")
+var iQbN4 = n("ApplySecurityGroupsToLoadBalancer")
+var io5eW = n("AttachLoadBalancerToSubnets")
+var iqSxy = n("ConfigureHealthCheck")
+var iXPGw = n("CreateAppCookieStickinessPolicy")
+var i2vnp = n("CreateLBCookieStickinessPolicy")
+var iBsdo = n("CreateLoadBalancer")
+var iUOWC = n("CreateLoadBalancerListeners")
+var izDWe = n("CreateLoadBalancerPolicy")
+var iIsDW = n("DeleteLoadBalancer")
+var iYjgN = n("DeleteLoadBalancerListeners")
+var i0vx7 = n("DeleteLoadBalancerPolicy")
+var i3X6a = n("DeregisterInstancesFromLoadBalancer")
+var iEVej = n("DescribeAccountLimits")
+var iYAZ9 = n("DescribeInstanceHealth")
+var iOIXP = n("DescribeLoadBalancerAttributes")
+var iZiFt = n("DescribeLoadBalancerPolicies")
+var iWzoP = n("DescribeLoadBalancerPolicyTypes")
+var iyMp0 = n("DescribeLoadBalancers")
+var iQSk7 = n("DescribeTags")
+var ieSI7 = n("DetachLoadBalancerFromSubnets")
+var ifAOU = n("DisableAvailabilityZonesForLoadBalancer")
+var ieUDk = n("EnableAvailabilityZonesForLoadBalancer")
+var iqJgc = n("ModifyLoadBalancerAttributes")
+var iPfip = n("RegisterInstancesWithLoadBalancer")
+var iFwM0 = n("RemoveTags")
+var iEbJh = n("SetLoadBalancerListenerSSLCertificate")
+var iTmpc = n("SetLoadBalancerPoliciesForBackendServer")
+var iUpRL = n("SetLoadBalancerPoliciesOfListener")
+var iCHjZ = n("ElasticLoadBalancing_v7")
+var ivpnb = n("AccessLog")
+var icUCw = n("AccessLogEnabled")
+var imIis = n("AccessLogInterval")
+var i59kU = n("AccessLogPrefix")
+var ijpwh = n("AccessPointName")
+var iDzQL = n("AccessPointNotFoundException")
+var ik9pC = n("AccessPointPort")
+var iSZCY = n("AdditionalAttribute")
+var iRAtc = n("AdditionalAttributeKey")
+var izXNS = n("AdditionalAttributes")
+var ijoKH = n("AdditionalAttributeValue")
+var ioY9f = n("AppCookieStickinessPolicies")
+var ijvSy = n("AppCookieStickinessPolicy")
+var iZPlI = n("AttributeName")
+var ieGAF = n("AttributeType")
+var ie00n = n("AttributeValue")
+var i9WlG = n("AvailabilityZone")
+var itdYk = n("AvailabilityZones")
+var iBEHC = n("BackendServerDescription")
+var iRnnD = n("BackendServerDescriptions")
+var iO9kC = n("Cardinality")
+var i86nx = n("CertificateNotFoundException")
+var iSO6m = n("ConnectionDraining")
+var idQBb = n("ConnectionDrainingEnabled")
+var iRXRt = n("ConnectionDrainingTimeout")
+var is4kk = n("ConnectionSettings")
+var iNvbd = n("CookieExpirationPeriod")
+var irDgj = n("CookieName")
+var iSf2d = n("CreatedTime")
+var iQYZ6 = n("CrossZoneLoadBalancing")
+var iI8f0 = n("CrossZoneLoadBalancingEnabled")
+var iTyG7 = n("DefaultValue")
+var iveNP = n("DependencyThrottleException")
+var iaKgY = n("Description")
+var iLE4v = n("DNSName")
+var i5Fr8 = n("DuplicateAccessPointNameException")
+var irCX8 = n("DuplicateListenerException")
+var iNGo0 = n("DuplicatePolicyNameException")
+var i0P9U = n("DuplicateTagKeysException")
+var idehg = n("EndPointPort")
+var iEE6P = n("ErrorDescription")
+var iXcwj = n("HealthCheck")
+var ixEv8 = n("HealthCheckInterval")
+var itHaS = n("HealthCheckTarget")
+var iyRBJ = n("HealthCheckTimeout")
+var i2KRZ = n("HealthyThreshold")
+var i7lT6 = n("IdleTimeout")
+var ikKj0 = n("Instance")
+var iIBhK = n("InstanceId")
+var iDAxg = n("InstancePort")
+var iDBck = n("Instances")
+var iU9t0 = n("InstanceState")
+var iHgjH = n("InstanceStates")
+var iZzBN = n("InvalidConfigurationRequestException")
+var iReCj = n("InvalidEndPointException")
+var iFGO6 = n("InvalidSchemeException")
+var iBQER = n("InvalidSecurityGroupException")
+var iodR1 = n("InvalidSubnetException")
+var if7MF = n("LBCookieStickinessPolicies")
+var iGMfk = n("LBCookieStickinessPolicy")
+var itLOj = n("Limit")
+var iDWAh = n("Limits")
+var i4c1m = n("Listener")
+var iiBQa = n("ListenerDescription")
+var i0qEi = n("ListenerDescriptions")
+var iB0BR = n("ListenerNotFoundException")
+var irk4k = n("Listeners")
+var it75i = n("LoadBalancerAttributeNotFoundException")
+var ifryX = n("LoadBalancerAttributes")
+var iUpzA = n("LoadBalancerDescription")
+var ilevO = n("LoadBalancerDescriptions")
+var iUVlb = n("LoadBalancerNames")
+var i3uMG = n("LoadBalancerNamesMax20")
+var iEJrd = n("LoadBalancerScheme")
+var iPJ8K = n("Marker")
+var i1Hpf = n("Max")
+var iLDAO = n("Name")
+var iKGPL = n("OperationNotPermittedException")
+var i8Rgu = n("PageSize")
+var ickoW = n("Policies")
+var ipyHM = n("PolicyAttribute")
+var ieS5E = n("PolicyAttributeDescription")
+var i8amU = n("PolicyAttributeDescriptions")
+var iq0bt = n("PolicyAttributes")
+var iLaMU = n("PolicyAttributeTypeDescription")
+var iHbq0 = n("PolicyAttributeTypeDescriptions")
+var iuPTE = n("PolicyDescription")
+var iBU6h = n("PolicyDescriptions")
+var i6xO3 = n("PolicyName")
+var inVh8 = n("PolicyNames")
+var io1e8 = n("PolicyNotFoundException")
+var iGAy9 = n("PolicyTypeDescription")
+var iuHy4 = n("PolicyTypeDescriptions")
+var ibtKG = n("PolicyTypeName")
+var i0gnz = n("PolicyTypeNames")
+var i1QFh = n("PolicyTypeNotFoundException")
+var icOR5 = n("Ports")
+var iWM3Y = n("Protocol")
+var iG2T0 = n("ReasonCode")
+var ioY9E = n("S3BucketName")
+var iGTa8 = n("SecurityGroupId")
+var i4KD3 = n("SecurityGroupName")
+var iiroV = n("SecurityGroupOwnerAlias")
+var ij8jz = n("SecurityGroups")
+var itu3h = n("SourceSecurityGroup")
+var iYqxe = n("SSLCertificateId")
+var i6SLx = n("State")
+var ipeDF = n("SubnetId")
+var inhfl = n("SubnetNotFoundException")
+var iqL0A = n("Subnets")
+var i40B7 = n("Tag")
+var ijM1J = n("TagDescription")
+var i8RPg = n("TagDescriptions")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var iWWyC = n("TagKeyOnly")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iyKDV = n("TooManyAccessPointsException")
+var iSzkU = n("TooManyPoliciesException")
+var iMPOC = n("TooManyTagsException")
+var iK0RN = n("UnhealthyThreshold")
+var iARFs = n("UnsupportedProtocolException")
+var i6u4j = n("VPCId")
+var ioJaL = n("AddTagsInput")
+var iH4Ro = n("AddTagsOutput")
+var isyBp = n("ApplySecurityGroupsToLoadBalancerInput")
+var ifsRk = n("ApplySecurityGroupsToLoadBalancerOutput")
+var itye5 = n("AttachLoadBalancerToSubnetsInput")
+var iQYPj = n("AttachLoadBalancerToSubnetsOutput")
+var iMRHy = n("ConfigureHealthCheckInput")
+var iwtg9 = n("ConfigureHealthCheckOutput")
+var ioAxV = n("CreateAppCookieStickinessPolicyInput")
+var iFMrE = n("CreateAppCookieStickinessPolicyOutput")
+var i2oq7 = n("CreateLBCookieStickinessPolicyInput")
+var itzlM = n("CreateLBCookieStickinessPolicyOutput")
+var iCVOV = n("CreateAccessPointInput")
+var iGfof = n("CreateLoadBalancerListenerInput")
+var iyJoJ = n("CreateLoadBalancerListenerOutput")
+var iyoAJ = n("CreateAccessPointOutput")
+var iuIHJ = n("CreateLoadBalancerPolicyInput")
+var iSMVT = n("CreateLoadBalancerPolicyOutput")
+var iu6re = n("DeleteAccessPointInput")
+var iP49V = n("DeleteLoadBalancerListenerInput")
+var iE3PT = n("DeleteLoadBalancerListenerOutput")
+var iwivS = n("DeleteAccessPointOutput")
+var iT9Ig = n("DeleteLoadBalancerPolicyInput")
+var iSyLW = n("DeleteLoadBalancerPolicyOutput")
+var iy4UL = n("DeregisterEndPointsInput")
+var iN56n = n("DeregisterEndPointsOutput")
+var iQnEx = n("DescribeAccountLimitsInput")
+var idU3k = n("DescribeAccountLimitsOutput")
+var ifI07 = n("DescribeEndPointStateInput")
+var iszAj = n("DescribeEndPointStateOutput")
+var iuEtH = n("DescribeLoadBalancerAttributesInput")
+var iPt7C = n("DescribeLoadBalancerAttributesOutput")
+var icwOs = n("DescribeLoadBalancerPoliciesInput")
+var it4cX = n("DescribeLoadBalancerPoliciesOutput")
+var ivpjh = n("DescribeLoadBalancerPolicyTypesInput")
+var i8Fr5 = n("DescribeLoadBalancerPolicyTypesOutput")
+var i8mIG = n("DescribeAccessPointsInput")
+var irHSF = n("DescribeAccessPointsOutput")
+var iy39U = n("DescribeTagsInput")
+var i251Y = n("DescribeTagsOutput")
+var i1rq4 = n("DetachLoadBalancerFromSubnetsInput")
+var iwaAu = n("DetachLoadBalancerFromSubnetsOutput")
+var iPmQD = n("RemoveAvailabilityZonesInput")
+var i18rl = n("RemoveAvailabilityZonesOutput")
+var inwci = n("AddAvailabilityZonesInput")
+var ihZ2Z = n("AddAvailabilityZonesOutput")
+var iJ6MT = n("ModifyLoadBalancerAttributesInput")
+var ikz7K = n("ModifyLoadBalancerAttributesOutput")
+var i27A0 = n("RegisterEndPointsInput")
+var iKjog = n("RegisterEndPointsOutput")
+var iN8Ok = n("RemoveTagsInput")
+var iYDWz = n("RemoveTagsOutput")
+var iPbeu = n("SetLoadBalancerListenerSSLCertificateInput")
+var izoAV = n("SetLoadBalancerListenerSSLCertificateOutput")
+var ima37 = n("SetLoadBalancerPoliciesForBackendServerInput")
+var icXtu = n("SetLoadBalancerPoliciesForBackendServerOutput")
+var iIO3m = n("SetLoadBalancerPoliciesOfListenerInput")
+var iPv6m = n("SetLoadBalancerPoliciesOfListenerOutput")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://elasticloadbalancing.amazonaws.com/doc/2012-06-01/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LoadBalancerNotFound",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CertificateNotFound",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CertificateNotFound",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DependencyThrottle",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DependencyThrottle",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DuplicateLoadBalancerName",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DuplicateLoadBalancerName",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DuplicateListener",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DuplicateListener",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DuplicatePolicyName",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DuplicatePolicyName",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DuplicateTagKeys",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DuplicateTagKeys",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidConfigurationRequest",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidConfigurationRequest",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidInstance",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidInstance",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidScheme",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidScheme",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSecurityGroup",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSecurityGroup",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSubnet",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSubnet",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ListenerNotFound",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ListenerNotFound",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LoadBalancerAttributeNotFound",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LoadBalancerAttributeNotFound",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "OperationNotPermitted",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "OperationNotPermitted",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "PolicyNotFound",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "PolicyNotFound",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "PolicyTypeNotFound",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "PolicyTypeNotFound",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetNotFound",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetNotFound",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TooManyLoadBalancers",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TooManyLoadBalancers",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TooManyPolicies",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TooManyPolicies",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TooManyTags",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TooManyTags",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UnsupportedProtocol",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UnsupportedProtocol",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
-var mAccessLog = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessLog_Enabled, &sAccessLog_S3BucketName, &sAccessLog_EmitInterval, &sAccessLog_S3BucketPrefix}}
-var mAccessPointNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessPointNotFoundException_Message}}
-var mAdditionalAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sAdditionalAttribute_Key, &sAdditionalAttribute_Value}}
-var m_AdditionalAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdditionalAttributes_member}}
-var m_AppCookieStickinessPolicies = smithy.SchemaMembers{List: []*smithy.Schema{&s_AppCookieStickinessPolicies_member}}
-var mAppCookieStickinessPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sAppCookieStickinessPolicy_PolicyName, &sAppCookieStickinessPolicy_CookieName}}
-var m_AvailabilityZones = smithy.SchemaMembers{List: []*smithy.Schema{&s_AvailabilityZones_member}}
-var mBackendServerDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sBackendServerDescription_InstancePort, &sBackendServerDescription_PolicyNames}}
-var m_BackendServerDescriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_BackendServerDescriptions_member}}
-var mCertificateNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateNotFoundException_Message}}
-var mConnectionDraining = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionDraining_Enabled, &sConnectionDraining_Timeout}}
-var mConnectionSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionSettings_IdleTimeout}}
-var mCrossZoneLoadBalancing = smithy.SchemaMembers{List: []*smithy.Schema{&sCrossZoneLoadBalancing_Enabled}}
-var mDependencyThrottleException = smithy.SchemaMembers{List: []*smithy.Schema{&sDependencyThrottleException_Message}}
-var mDuplicateAccessPointNameException = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicateAccessPointNameException_Message}}
-var mDuplicateListenerException = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicateListenerException_Message}}
-var mDuplicatePolicyNameException = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicatePolicyNameException_Message}}
-var mDuplicateTagKeysException = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicateTagKeysException_Message}}
-var mHealthCheck = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthCheck_Target, &sHealthCheck_Interval, &sHealthCheck_Timeout, &sHealthCheck_UnhealthyThreshold, &sHealthCheck_HealthyThreshold}}
-var mInstance = smithy.SchemaMembers{List: []*smithy.Schema{&sInstance_InstanceId}}
-var m_Instances = smithy.SchemaMembers{List: []*smithy.Schema{&s_Instances_member}}
-var mInstanceState = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceState_InstanceId, &sInstanceState_State, &sInstanceState_ReasonCode, &sInstanceState_Description}}
-var m_InstanceStates = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceStates_member}}
-var mInvalidConfigurationRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidConfigurationRequestException_Message}}
-var mInvalidEndPointException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidEndPointException_Message}}
-var mInvalidSchemeException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSchemeException_Message}}
-var mInvalidSecurityGroupException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSecurityGroupException_Message}}
-var mInvalidSubnetException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSubnetException_Message}}
-var m_LBCookieStickinessPolicies = smithy.SchemaMembers{List: []*smithy.Schema{&s_LBCookieStickinessPolicies_member}}
-var mLBCookieStickinessPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sLBCookieStickinessPolicy_PolicyName, &sLBCookieStickinessPolicy_CookieExpirationPeriod}}
-var mLimit = smithy.SchemaMembers{List: []*smithy.Schema{&sLimit_Name, &sLimit_Max}}
-var m_Limits = smithy.SchemaMembers{List: []*smithy.Schema{&s_Limits_member}}
-var mListener = smithy.SchemaMembers{List: []*smithy.Schema{&sListener_Protocol, &sListener_LoadBalancerPort, &sListener_InstanceProtocol, &sListener_InstancePort, &sListener_SSLCertificateId}}
-var mListenerDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sListenerDescription_Listener, &sListenerDescription_PolicyNames}}
-var m_ListenerDescriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListenerDescriptions_member}}
-var mListenerNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sListenerNotFoundException_Message}}
-var m_Listeners = smithy.SchemaMembers{List: []*smithy.Schema{&s_Listeners_member}}
-var mLoadBalancerAttributeNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sLoadBalancerAttributeNotFoundException_Message}}
-var mLoadBalancerAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sLoadBalancerAttributes_CrossZoneLoadBalancing, &sLoadBalancerAttributes_AccessLog, &sLoadBalancerAttributes_ConnectionDraining, &sLoadBalancerAttributes_ConnectionSettings, &sLoadBalancerAttributes_AdditionalAttributes}}
-var mLoadBalancerDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sLoadBalancerDescription_LoadBalancerName, &sLoadBalancerDescription_DNSName, &sLoadBalancerDescription_CanonicalHostedZoneName, &sLoadBalancerDescription_CanonicalHostedZoneNameID, &sLoadBalancerDescription_ListenerDescriptions, &sLoadBalancerDescription_Policies, &sLoadBalancerDescription_BackendServerDescriptions, &sLoadBalancerDescription_AvailabilityZones, &sLoadBalancerDescription_Subnets, &sLoadBalancerDescription_VPCId, &sLoadBalancerDescription_Instances, &sLoadBalancerDescription_HealthCheck, &sLoadBalancerDescription_SourceSecurityGroup, &sLoadBalancerDescription_SecurityGroups, &sLoadBalancerDescription_CreatedTime, &sLoadBalancerDescription_Scheme}, Hash: &hLoadBalancerDescription}
-var m_LoadBalancerDescriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_LoadBalancerDescriptions_member}}
-var m_LoadBalancerNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_LoadBalancerNames_member}}
-var m_LoadBalancerNamesMax20 = smithy.SchemaMembers{List: []*smithy.Schema{&s_LoadBalancerNamesMax20_member}}
-var mOperationNotPermittedException = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationNotPermittedException_Message}}
-var mPolicies = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicies_AppCookieStickinessPolicies, &sPolicies_LBCookieStickinessPolicies, &sPolicies_OtherPolicies}}
-var mPolicyAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyAttribute_AttributeName, &sPolicyAttribute_AttributeValue}}
-var mPolicyAttributeDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyAttributeDescription_AttributeName, &sPolicyAttributeDescription_AttributeValue}}
-var m_PolicyAttributeDescriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyAttributeDescriptions_member}}
-var m_PolicyAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyAttributes_member}}
-var mPolicyAttributeTypeDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyAttributeTypeDescription_AttributeName, &sPolicyAttributeTypeDescription_AttributeType, &sPolicyAttributeTypeDescription_Description, &sPolicyAttributeTypeDescription_DefaultValue, &sPolicyAttributeTypeDescription_Cardinality}}
-var m_PolicyAttributeTypeDescriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyAttributeTypeDescriptions_member}}
-var mPolicyDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyDescription_PolicyName, &sPolicyDescription_PolicyTypeName, &sPolicyDescription_PolicyAttributeDescriptions}}
-var m_PolicyDescriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyDescriptions_member}}
-var m_PolicyNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyNames_member}}
-var mPolicyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyNotFoundException_Message}}
-var mPolicyTypeDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyTypeDescription_PolicyTypeName, &sPolicyTypeDescription_Description, &sPolicyTypeDescription_PolicyAttributeTypeDescriptions}}
-var m_PolicyTypeDescriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyTypeDescriptions_member}}
-var m_PolicyTypeNames = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyTypeNames_member}}
-var mPolicyTypeNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyTypeNotFoundException_Message}}
-var m_Ports = smithy.SchemaMembers{List: []*smithy.Schema{&s_Ports_member}}
-var m_SecurityGroups = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroups_member}}
-var mSourceSecurityGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceSecurityGroup_OwnerAlias, &sSourceSecurityGroup_GroupName}}
-var mSubnetNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetNotFoundException_Message}}
-var m_Subnets = smithy.SchemaMembers{List: []*smithy.Schema{&s_Subnets_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var mTagDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sTagDescription_LoadBalancerName, &sTagDescription_Tags}}
-var m_TagDescriptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagDescriptions_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var mTagKeyOnly = smithy.SchemaMembers{List: []*smithy.Schema{&sTagKeyOnly_Key}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTooManyAccessPointsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyAccessPointsException_Message}}
-var mTooManyPoliciesException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyPoliciesException_Message}}
-var mTooManyTagsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsException_Message}}
-var mUnsupportedProtocolException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedProtocolException_Message}}
-var mAddTagsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddTagsInput_LoadBalancerNames, &sAddTagsInput_Tags}}
-var mApplySecurityGroupsToLoadBalancerInput = smithy.SchemaMembers{List: []*smithy.Schema{&sApplySecurityGroupsToLoadBalancerInput_LoadBalancerName, &sApplySecurityGroupsToLoadBalancerInput_SecurityGroups}}
-var mApplySecurityGroupsToLoadBalancerOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sApplySecurityGroupsToLoadBalancerOutput_SecurityGroups}}
-var mAttachLoadBalancerToSubnetsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachLoadBalancerToSubnetsInput_LoadBalancerName, &sAttachLoadBalancerToSubnetsInput_Subnets}}
-var mAttachLoadBalancerToSubnetsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachLoadBalancerToSubnetsOutput_Subnets}}
-var mConfigureHealthCheckInput = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigureHealthCheckInput_LoadBalancerName, &sConfigureHealthCheckInput_HealthCheck}}
-var mConfigureHealthCheckOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigureHealthCheckOutput_HealthCheck}}
-var mCreateAppCookieStickinessPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppCookieStickinessPolicyInput_LoadBalancerName, &sCreateAppCookieStickinessPolicyInput_PolicyName, &sCreateAppCookieStickinessPolicyInput_CookieName}}
-var mCreateLBCookieStickinessPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLBCookieStickinessPolicyInput_LoadBalancerName, &sCreateLBCookieStickinessPolicyInput_PolicyName, &sCreateLBCookieStickinessPolicyInput_CookieExpirationPeriod}}
-var mCreateAccessPointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccessPointInput_LoadBalancerName, &sCreateAccessPointInput_Listeners, &sCreateAccessPointInput_AvailabilityZones, &sCreateAccessPointInput_Subnets, &sCreateAccessPointInput_SecurityGroups, &sCreateAccessPointInput_Scheme, &sCreateAccessPointInput_Tags}}
-var mCreateLoadBalancerListenerInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLoadBalancerListenerInput_LoadBalancerName, &sCreateLoadBalancerListenerInput_Listeners}}
-var mCreateAccessPointOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccessPointOutput_DNSName}}
-var mCreateLoadBalancerPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLoadBalancerPolicyInput_LoadBalancerName, &sCreateLoadBalancerPolicyInput_PolicyName, &sCreateLoadBalancerPolicyInput_PolicyTypeName, &sCreateLoadBalancerPolicyInput_PolicyAttributes}}
-var mDeleteAccessPointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAccessPointInput_LoadBalancerName}}
-var mDeleteLoadBalancerListenerInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLoadBalancerListenerInput_LoadBalancerName, &sDeleteLoadBalancerListenerInput_LoadBalancerPorts}}
-var mDeleteLoadBalancerPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLoadBalancerPolicyInput_LoadBalancerName, &sDeleteLoadBalancerPolicyInput_PolicyName}}
-var mDeregisterEndPointsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterEndPointsInput_LoadBalancerName, &sDeregisterEndPointsInput_Instances}}
-var mDeregisterEndPointsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterEndPointsOutput_Instances}}
-var mDescribeAccountLimitsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccountLimitsInput_Marker, &sDescribeAccountLimitsInput_PageSize}}
-var mDescribeAccountLimitsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccountLimitsOutput_Limits, &sDescribeAccountLimitsOutput_NextMarker}}
-var mDescribeEndPointStateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEndPointStateInput_LoadBalancerName, &sDescribeEndPointStateInput_Instances}}
-var mDescribeEndPointStateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEndPointStateOutput_InstanceStates}}
-var mDescribeLoadBalancerAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLoadBalancerAttributesInput_LoadBalancerName}}
-var mDescribeLoadBalancerAttributesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLoadBalancerAttributesOutput_LoadBalancerAttributes}}
-var mDescribeLoadBalancerPoliciesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLoadBalancerPoliciesInput_LoadBalancerName, &sDescribeLoadBalancerPoliciesInput_PolicyNames}}
-var mDescribeLoadBalancerPoliciesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLoadBalancerPoliciesOutput_PolicyDescriptions}}
-var mDescribeLoadBalancerPolicyTypesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLoadBalancerPolicyTypesInput_PolicyTypeNames}}
-var mDescribeLoadBalancerPolicyTypesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLoadBalancerPolicyTypesOutput_PolicyTypeDescriptions}}
-var mDescribeAccessPointsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccessPointsInput_LoadBalancerNames, &sDescribeAccessPointsInput_Marker, &sDescribeAccessPointsInput_PageSize}}
-var mDescribeAccessPointsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccessPointsOutput_LoadBalancerDescriptions, &sDescribeAccessPointsOutput_NextMarker}}
-var mDescribeTagsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagsInput_LoadBalancerNames}}
-var mDescribeTagsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTagsOutput_TagDescriptions}}
-var mDetachLoadBalancerFromSubnetsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachLoadBalancerFromSubnetsInput_LoadBalancerName, &sDetachLoadBalancerFromSubnetsInput_Subnets}}
-var mDetachLoadBalancerFromSubnetsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachLoadBalancerFromSubnetsOutput_Subnets}}
-var mRemoveAvailabilityZonesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveAvailabilityZonesInput_LoadBalancerName, &sRemoveAvailabilityZonesInput_AvailabilityZones}}
-var mRemoveAvailabilityZonesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveAvailabilityZonesOutput_AvailabilityZones}}
-var mAddAvailabilityZonesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddAvailabilityZonesInput_LoadBalancerName, &sAddAvailabilityZonesInput_AvailabilityZones}}
-var mAddAvailabilityZonesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddAvailabilityZonesOutput_AvailabilityZones}}
-var mModifyLoadBalancerAttributesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sModifyLoadBalancerAttributesInput_LoadBalancerName, &sModifyLoadBalancerAttributesInput_LoadBalancerAttributes}}
-var mModifyLoadBalancerAttributesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sModifyLoadBalancerAttributesOutput_LoadBalancerName, &sModifyLoadBalancerAttributesOutput_LoadBalancerAttributes}}
-var mRegisterEndPointsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterEndPointsInput_LoadBalancerName, &sRegisterEndPointsInput_Instances}}
-var mRegisterEndPointsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterEndPointsOutput_Instances}}
-var mRemoveTagsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveTagsInput_LoadBalancerNames, &sRemoveTagsInput_Tags}}
-var mSetLoadBalancerListenerSSLCertificateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetLoadBalancerListenerSSLCertificateInput_LoadBalancerName, &sSetLoadBalancerListenerSSLCertificateInput_LoadBalancerPort, &sSetLoadBalancerListenerSSLCertificateInput_SSLCertificateId}}
-var mSetLoadBalancerPoliciesForBackendServerInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetLoadBalancerPoliciesForBackendServerInput_LoadBalancerName, &sSetLoadBalancerPoliciesForBackendServerInput_InstancePort, &sSetLoadBalancerPoliciesForBackendServerInput_PolicyNames}}
-var mSetLoadBalancerPoliciesOfListenerInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetLoadBalancerPoliciesOfListenerInput_LoadBalancerName, &sSetLoadBalancerPoliciesOfListenerInput_LoadBalancerPort, &sSetLoadBalancerPoliciesOfListenerInput_PolicyNames}}
+var mvpnb = l(&s1fBp, &soI7s, &sD6cO, &sgmXj)
+var mDzQL = l(&szb4A)
+var mSZCY = l(&sF3mm, &sOTye)
+var mzXNS = l(&sEzBy)
+var moY9f = l(&sepe0)
+var mjvSy = l(&sjCMK, &sRQwt)
+var mtdYk = l(&sfJJ5)
+var mBEHC = l(&sSF9K, &sc6Qh)
+var mRnnD = l(&sf3T9)
+var m86nx = l(&sZMza)
+var mSO6m = l(&s6DAq, &shbxi)
+var ms4kk = l(&scNqN)
+var mQYZ6 = l(&s2SwI)
+var mveNP = l(&sqVEw)
+var m5Fr8 = l(&slr8P)
+var mrCX8 = l(&s9itz)
+var mNGo0 = l(&srU4e)
+var m0P9U = l(&sVbuq)
+var mXcwj = l(&sMdAu, &s5eMT, &s478g, &srcpq, &swSCc)
+var mkKj0 = l(&s3GTK)
+var mDBck = l(&sG0Xk)
+var mU9t0 = l(&sKEjK, &sePUT, &s81G0, &sw6h5)
+var mHgjH = l(&sYQjE)
+var mZzBN = l(&sXvtx)
+var mReCj = l(&sQY71)
+var mFGO6 = l(&sreNY)
+var mBQER = l(&sLtcc)
+var modR1 = l(&sj7YZ)
+var mf7MF = l(&sqRwy)
+var mGMfk = l(&scVFU, &sdFbP)
+var mtLOj = l(&sS7Uj, &sdj7q)
+var mDWAh = l(&ssbjM)
+var m4c1m = l(&sSdMs, &s4tsG, &sNDO8, &seIfR, &spLQW)
+var miBQa = l(&spIah, &slXWS)
+var m0qEi = l(&sydHv)
+var mB0BR = l(&sVfnd)
+var mrk4k = l(&sNF1J)
+var mt75i = l(&sfhMe)
+var mfryX = l(&sulW8, &soTJg, &s6OQi, &sF4L7, &sgxLK)
+var mUpzA = lh(&hUpzA, &s682t, &s731y, &sPT8W, &skp90, &siqXD, &sfnkf, &s9a4l, &snWXt, &sz1tY, &s4QI8, &sqLpy, &smBmV, &slR4W, &sS2EE, &s6TTb, &sq9V8)
+var mlevO = l(&s4z5C)
+var mUVlb = l(&sZga3)
+var m3uMG = l(&sK07E)
+var mKGPL = l(&sv2kJ)
+var mckoW = l(&scBCT, &spUZz, &sPxBI)
+var mpyHM = l(&seEW3, &sWc3k)
+var meS5E = l(&sANdM, &sLWyv)
+var m8amU = l(&syhtL)
+var mq0bt = l(&sZNvQ)
+var mLaMU = l(&stIWQ, &s1Scf, &sn6MW, &sDeFI, &sNfWJ)
+var mHbq0 = l(&syE7w)
+var muPTE = l(&s0qj4, &sQVe9, &s06U8)
+var mBU6h = l(&sQFA2)
+var mnVh8 = l(&sydFH)
+var mo1e8 = l(&sNYe0)
+var mGAy9 = l(&scmi9, &sxLne, &su54t)
+var muHy4 = l(&slIBL)
+var m0gnz = l(&skb26)
+var m1QFh = l(&sURdx)
+var mcOR5 = l(&s8bj2)
+var mj8jz = l(&sBhaC)
+var mtu3h = l(&sfgwU, &seZyF)
+var mnhfl = l(&skyrb)
+var mqL0A = l(&sF8Yu)
+var m40B7 = l(&stmIz, &sevSQ)
+var mjM1J = l(&sWNFN, &syeQK)
+var m8RPg = l(&svVHw)
+var mB7IJ = l(&suv5f)
+var mWWyC = l(&s0prE)
+var mvT8A = l(&suvtv)
+var myKDV = l(&sF2TU)
+var mSzkU = l(&sfVU7)
+var mMPOC = l(&s6tpU)
+var mARFs = l(&sDDMw)
+var moJaL = l(&sivHm, &sy8kr)
+var msyBp = l(&sOahE, &sXMEM)
+var mfsRk = l(&s9Idb)
+var mtye5 = l(&sNUYN, &sqCVK)
+var mQYPj = l(&scMPY)
+var mMRHy = l(&sFCLJ, &s4RtB)
+var mwtg9 = l(&sc9se)
+var moAxV = l(&sSHZe, &s7ZAS, &sDSB4)
+var m2oq7 = l(&sZhE9, &s7iD9, &sPXBm)
+var mCVOV = l(&siiiY, &seeUn, &s507R, &sNvEF, &sxuIi, &sV0qc, &sc4Xt)
+var mGfof = l(&sVoP7, &sL0DN)
+var myoAJ = l(&sAsXp)
+var muIHJ = l(&si92B, &sewdy, &sGjS0, &sKeLh)
+var mu6re = l(&sTJkk)
+var mP49V = l(&suyUH, &sD2XE)
+var mT9Ig = l(&s5xEf, &sh8yR)
+var my4UL = l(&sE7kj, &soshZ)
+var mN56n = l(&sqtQp)
+var mQnEx = l(&sfp2z, &sKVXv)
+var mdU3k = l(&sjJB4, &sdBMZ)
+var mfI07 = l(&sR0fi, &sl6Zh)
+var mszAj = l(&sIaM6)
+var muEtH = l(&svmst)
+var mPt7C = l(&sLCrA)
+var mcwOs = l(&sTjrm, &shNpt)
+var mt4cX = l(&spVy7)
+var mvpjh = l(&sq8cm)
+var m8Fr5 = l(&sffyo)
+var m8mIG = l(&smALz, &sS37g, &sjneL)
+var mrHSF = l(&sO9eX, &sPaur)
+var my39U = l(&svbhM)
+var m251Y = l(&spn6Y)
+var m1rq4 = l(&spRke, &slnNi)
+var mwaAu = l(&seCU0)
+var mPmQD = l(&scPQa, &s0Uss)
+var m18rl = l(&sSNnr)
+var mnwci = l(&sXdFH, &spN0E)
+var mhZ2Z = l(&szuBK)
+var mJ6MT = l(&sQ5Gb, &s81Nr)
+var mkz7K = l(&s4uN6, &szQZb)
+var m27A0 = l(&sph8q, &scoRd)
+var mKjog = l(&sQmr6)
+var mN8Ok = l(&srVJj, &sAVhf)
+var mPbeu = l(&ss3Z8, &sG7m3, &sij8H)
+var mma37 = l(&smcjE, &sEt1e, &se8U4)
+var mIO3m = l(&sw4Mt, &spQOI, &sCLom)
 
-var hLoadBalancerDescription = smithy.MemberHash{Seed: 59, Slots: []uint16{
+var hUpzA = smithy.MemberHash{Seed: 59, Slots: []uint16{
 	5, 0, 0, 6, 0, 0, 0, 9, 0, 15, 2, 12, 14, 0, 4, 0, 0, 3, 0, 0, 13, 0, 0, 8,
 	0, 16, 10, 11, 0, 7, 0, 1,
 }}
 
-var sAddTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTags, Type: smithy.ShapeTypeOperation, Ext: &eAddTags})
-var sApplySecurityGroupsToLoadBalancer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplySecurityGroupsToLoadBalancer, Type: smithy.ShapeTypeOperation, Ext: &eApplySecurityGroupsToLoadBalancer})
-var sAttachLoadBalancerToSubnets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachLoadBalancerToSubnets, Type: smithy.ShapeTypeOperation, Ext: &eAttachLoadBalancerToSubnets})
-var sConfigureHealthCheck = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigureHealthCheck, Type: smithy.ShapeTypeOperation, Ext: &eConfigureHealthCheck})
-var sCreateAppCookieStickinessPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppCookieStickinessPolicy, Type: smithy.ShapeTypeOperation, Ext: &eCreateAppCookieStickinessPolicy})
-var sCreateLBCookieStickinessPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLBCookieStickinessPolicy, Type: smithy.ShapeTypeOperation, Ext: &eCreateLBCookieStickinessPolicy})
-var sCreateLoadBalancer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoadBalancer, Type: smithy.ShapeTypeOperation, Ext: &eCreateLoadBalancer})
-var sCreateLoadBalancerListeners = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoadBalancerListeners, Type: smithy.ShapeTypeOperation, Ext: &eCreateLoadBalancerListeners})
-var sCreateLoadBalancerPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoadBalancerPolicy, Type: smithy.ShapeTypeOperation, Ext: &eCreateLoadBalancerPolicy})
-var sDeleteLoadBalancer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoadBalancer, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLoadBalancer})
-var sDeleteLoadBalancerListeners = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoadBalancerListeners, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLoadBalancerListeners})
-var sDeleteLoadBalancerPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoadBalancerPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLoadBalancerPolicy})
-var sDeregisterInstancesFromLoadBalancer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterInstancesFromLoadBalancer, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterInstancesFromLoadBalancer})
-var sDescribeAccountLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountLimits, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAccountLimits})
-var sDescribeInstanceHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInstanceHealth, Type: smithy.ShapeTypeOperation, Ext: &eDescribeInstanceHealth})
-var sDescribeLoadBalancerAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoadBalancerAttributes, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLoadBalancerAttributes})
-var sDescribeLoadBalancerPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoadBalancerPolicies, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLoadBalancerPolicies})
-var sDescribeLoadBalancerPolicyTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoadBalancerPolicyTypes, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLoadBalancerPolicyTypes})
-var sDescribeLoadBalancers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoadBalancers, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLoadBalancers})
-var sDescribeTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTags, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTags})
-var sDetachLoadBalancerFromSubnets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachLoadBalancerFromSubnets, Type: smithy.ShapeTypeOperation, Ext: &eDetachLoadBalancerFromSubnets})
-var sDisableAvailabilityZonesForLoadBalancer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableAvailabilityZonesForLoadBalancer, Type: smithy.ShapeTypeOperation, Ext: &eDisableAvailabilityZonesForLoadBalancer})
-var sEnableAvailabilityZonesForLoadBalancer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableAvailabilityZonesForLoadBalancer, Type: smithy.ShapeTypeOperation, Ext: &eEnableAvailabilityZonesForLoadBalancer})
-var sModifyLoadBalancerAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyLoadBalancerAttributes, Type: smithy.ShapeTypeOperation, Ext: &eModifyLoadBalancerAttributes})
-var sRegisterInstancesWithLoadBalancer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterInstancesWithLoadBalancer, Type: smithy.ShapeTypeOperation, Ext: &eRegisterInstancesWithLoadBalancer})
-var sRemoveTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTags, Type: smithy.ShapeTypeOperation, Ext: &eRemoveTags})
-var sSetLoadBalancerListenerSSLCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetLoadBalancerListenerSSLCertificate, Type: smithy.ShapeTypeOperation, Ext: &eSetLoadBalancerListenerSSLCertificate})
-var sSetLoadBalancerPoliciesForBackendServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetLoadBalancerPoliciesForBackendServer, Type: smithy.ShapeTypeOperation, Ext: &eSetLoadBalancerPoliciesForBackendServer})
-var sSetLoadBalancerPoliciesOfListener = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetLoadBalancerPoliciesOfListener, Type: smithy.ShapeTypeOperation, Ext: &eSetLoadBalancerPoliciesOfListener})
-var s_ElasticLoadBalancing_v7 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ElasticLoadBalancing_v7, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_ElasticLoadBalancing_v7})
-var sAccessLog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessLog, Members: &mAccessLog, Type: smithy.ShapeTypeStructure, Ext: &eAccessLog})
-var sAccessLog_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_AccessLogEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eAccessLog_Enabled})
-var sAccessLog_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketName", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eAccessLog_S3BucketName})
-var sAccessLog_EmitInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmitInterval", ID: &i_AccessLogInterval, Type: smithy.ShapeTypeInteger, Ext: &eAccessLog_EmitInterval})
-var sAccessLog_S3BucketPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3BucketPrefix", ID: &i_AccessLogPrefix, Type: smithy.ShapeTypeString, Ext: &eAccessLog_S3BucketPrefix})
-var s_AccessLogEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessLogEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_AccessLogEnabled})
-var s_AccessLogInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessLogInterval, Type: smithy.ShapeTypeInteger, Ext: &e_AccessLogInterval})
-var s_AccessLogPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessLogPrefix, Type: smithy.ShapeTypeString, Ext: &e_AccessLogPrefix})
-var s_AccessPointName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &e_AccessPointName})
-var sAccessPointNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessPointNotFoundException, Members: &mAccessPointNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAccessPointNotFoundException})
-var sAccessPointNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eAccessPointNotFoundException_Message})
-var s_AccessPointPort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessPointPort, Type: smithy.ShapeTypeInteger, Ext: &e_AccessPointPort})
-var sAdditionalAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdditionalAttribute, Members: &mAdditionalAttribute, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalAttribute})
-var sAdditionalAttribute_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_AdditionalAttributeKey, Type: smithy.ShapeTypeString, Ext: &eAdditionalAttribute_Key})
-var sAdditionalAttribute_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_AdditionalAttributeValue, Type: smithy.ShapeTypeString, Ext: &eAdditionalAttribute_Value})
-var s_AdditionalAttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdditionalAttributeKey, Type: smithy.ShapeTypeString, Ext: &e_AdditionalAttributeKey})
-var s_AdditionalAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdditionalAttributes, Members: &m_AdditionalAttributes, Type: smithy.ShapeTypeList, Ext: &e_AdditionalAttributes})
-var s_AdditionalAttributes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdditionalAttribute, Members: &mAdditionalAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_AdditionalAttributes_member})
-var s_AdditionalAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdditionalAttributeValue, Type: smithy.ShapeTypeString, Ext: &e_AdditionalAttributeValue})
-var s_AppCookieStickinessPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppCookieStickinessPolicies, Members: &m_AppCookieStickinessPolicies, Type: smithy.ShapeTypeList, Ext: &e_AppCookieStickinessPolicies})
-var s_AppCookieStickinessPolicies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAppCookieStickinessPolicy, Members: &mAppCookieStickinessPolicy, Type: smithy.ShapeTypeStructure, Ext: &e_AppCookieStickinessPolicies_member})
-var sAppCookieStickinessPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppCookieStickinessPolicy, Members: &mAppCookieStickinessPolicy, Type: smithy.ShapeTypeStructure, Ext: &eAppCookieStickinessPolicy})
-var sAppCookieStickinessPolicy_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eAppCookieStickinessPolicy_PolicyName})
-var sAppCookieStickinessPolicy_CookieName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CookieName", ID: &i_CookieName, Type: smithy.ShapeTypeString, Ext: &eAppCookieStickinessPolicy_CookieName})
-var s_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_AttributeName})
-var s_AttributeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeType, Type: smithy.ShapeTypeString, Ext: &e_AttributeType})
-var s_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &e_AttributeValue})
-var s_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZone})
-var s_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZones, Members: &m_AvailabilityZones, Type: smithy.ShapeTypeList, Ext: &e_AvailabilityZones})
-var s_AvailabilityZones_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZones_member})
-var sBackendServerDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackendServerDescription, Members: &mBackendServerDescription, Type: smithy.ShapeTypeStructure, Ext: &eBackendServerDescription})
-var sBackendServerDescription_InstancePort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstancePort", ID: &i_InstancePort, Type: smithy.ShapeTypeInteger, Ext: &eBackendServerDescription_InstancePort})
-var sBackendServerDescription_PolicyNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyNames", ID: &i_PolicyNames, Members: &m_PolicyNames, Type: smithy.ShapeTypeList, Ext: &eBackendServerDescription_PolicyNames})
-var s_BackendServerDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BackendServerDescriptions, Members: &m_BackendServerDescriptions, Type: smithy.ShapeTypeList, Ext: &e_BackendServerDescriptions})
-var s_BackendServerDescriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBackendServerDescription, Members: &mBackendServerDescription, Type: smithy.ShapeTypeStructure, Ext: &e_BackendServerDescriptions_member})
-var s_Cardinality = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Cardinality, Type: smithy.ShapeTypeString, Ext: &e_Cardinality})
-var sCertificateNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateNotFoundException, Members: &mCertificateNotFoundException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eCertificateNotFoundException})
-var sCertificateNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eCertificateNotFoundException_Message})
-var sConnectionDraining = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionDraining, Members: &mConnectionDraining, Type: smithy.ShapeTypeStructure, Ext: &eConnectionDraining})
-var sConnectionDraining_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_ConnectionDrainingEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eConnectionDraining_Enabled})
-var sConnectionDraining_Timeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timeout", ID: &i_ConnectionDrainingTimeout, Type: smithy.ShapeTypeInteger, Ext: &eConnectionDraining_Timeout})
-var s_ConnectionDrainingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectionDrainingEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_ConnectionDrainingEnabled})
-var s_ConnectionDrainingTimeout = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectionDrainingTimeout, Type: smithy.ShapeTypeInteger, Ext: &e_ConnectionDrainingTimeout})
-var sConnectionSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionSettings, Members: &mConnectionSettings, Type: smithy.ShapeTypeStructure, Ext: &eConnectionSettings})
-var sConnectionSettings_IdleTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdleTimeout", ID: &i_IdleTimeout, Type: smithy.ShapeTypeInteger, Ext: &eConnectionSettings_IdleTimeout})
-var s_CookieExpirationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CookieExpirationPeriod, Type: smithy.ShapeTypeLong, Ext: &e_CookieExpirationPeriod})
-var s_CookieName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CookieName, Type: smithy.ShapeTypeString, Ext: &e_CookieName})
-var s_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreatedTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreatedTime})
-var sCrossZoneLoadBalancing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCrossZoneLoadBalancing, Members: &mCrossZoneLoadBalancing, Type: smithy.ShapeTypeStructure, Ext: &eCrossZoneLoadBalancing})
-var sCrossZoneLoadBalancing_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_CrossZoneLoadBalancingEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eCrossZoneLoadBalancing_Enabled})
-var s_CrossZoneLoadBalancingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CrossZoneLoadBalancingEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_CrossZoneLoadBalancingEnabled})
-var s_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DefaultValue, Type: smithy.ShapeTypeString, Ext: &e_DefaultValue})
-var sDependencyThrottleException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDependencyThrottleException, Members: &mDependencyThrottleException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eDependencyThrottleException})
-var sDependencyThrottleException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eDependencyThrottleException_Message})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_DNSName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DNSName, Type: smithy.ShapeTypeString, Ext: &e_DNSName})
-var sDuplicateAccessPointNameException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicateAccessPointNameException, Members: &mDuplicateAccessPointNameException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eDuplicateAccessPointNameException})
-var sDuplicateAccessPointNameException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eDuplicateAccessPointNameException_Message})
-var sDuplicateListenerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicateListenerException, Members: &mDuplicateListenerException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eDuplicateListenerException})
-var sDuplicateListenerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eDuplicateListenerException_Message})
-var sDuplicatePolicyNameException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicatePolicyNameException, Members: &mDuplicatePolicyNameException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eDuplicatePolicyNameException})
-var sDuplicatePolicyNameException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eDuplicatePolicyNameException_Message})
-var sDuplicateTagKeysException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicateTagKeysException, Members: &mDuplicateTagKeysException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eDuplicateTagKeysException})
-var sDuplicateTagKeysException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eDuplicateTagKeysException_Message})
-var s_EndPointPort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndPointPort, Type: smithy.ShapeTypeInteger, Ext: &e_EndPointPort})
-var s_ErrorDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &e_ErrorDescription})
-var sHealthCheck = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthCheck, Members: &mHealthCheck, Type: smithy.ShapeTypeStructure, Ext: &eHealthCheck})
-var sHealthCheck_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &i_HealthCheckTarget, Type: smithy.ShapeTypeString, Ext: &eHealthCheck_Target})
-var sHealthCheck_Interval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Interval", ID: &i_HealthCheckInterval, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheck_Interval})
-var sHealthCheck_Timeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timeout", ID: &i_HealthCheckTimeout, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheck_Timeout})
-var sHealthCheck_UnhealthyThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnhealthyThreshold", ID: &i_UnhealthyThreshold, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheck_UnhealthyThreshold})
-var sHealthCheck_HealthyThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthyThreshold", ID: &i_HealthyThreshold, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheck_HealthyThreshold})
-var s_HealthCheckInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthCheckInterval, Type: smithy.ShapeTypeInteger, Ext: &e_HealthCheckInterval})
-var s_HealthCheckTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthCheckTarget, Type: smithy.ShapeTypeString, Ext: &e_HealthCheckTarget})
-var s_HealthCheckTimeout = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthCheckTimeout, Type: smithy.ShapeTypeInteger, Ext: &e_HealthCheckTimeout})
-var s_HealthyThreshold = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthyThreshold, Type: smithy.ShapeTypeInteger, Ext: &e_HealthyThreshold})
-var s_IdleTimeout = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdleTimeout, Type: smithy.ShapeTypeInteger, Ext: &e_IdleTimeout})
-var sInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstance, Members: &mInstance, Type: smithy.ShapeTypeStructure, Ext: &eInstance})
-var sInstance_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eInstance_InstanceId})
-var s_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &e_InstanceId})
-var s_InstancePort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstancePort, Type: smithy.ShapeTypeInteger, Ext: &e_InstancePort})
-var s_Instances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Instances, Members: &m_Instances, Type: smithy.ShapeTypeList, Ext: &e_Instances})
-var s_Instances_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstance, Members: &mInstance, Type: smithy.ShapeTypeStructure, Ext: &e_Instances_member})
-var sInstanceState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceState, Members: &mInstanceState, Type: smithy.ShapeTypeStructure, Ext: &eInstanceState})
-var sInstanceState_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eInstanceState_InstanceId})
-var sInstanceState_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_State, Type: smithy.ShapeTypeString, Ext: &eInstanceState_State})
-var sInstanceState_ReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReasonCode", ID: &i_ReasonCode, Type: smithy.ShapeTypeString, Ext: &eInstanceState_ReasonCode})
-var sInstanceState_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eInstanceState_Description})
-var s_InstanceStates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceStates, Members: &m_InstanceStates, Type: smithy.ShapeTypeList, Ext: &e_InstanceStates})
-var s_InstanceStates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstanceState, Members: &mInstanceState, Type: smithy.ShapeTypeStructure, Ext: &e_InstanceStates_member})
-var sInvalidConfigurationRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidConfigurationRequestException, Members: &mInvalidConfigurationRequestException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eInvalidConfigurationRequestException})
-var sInvalidConfigurationRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eInvalidConfigurationRequestException_Message})
-var sInvalidEndPointException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidEndPointException, Members: &mInvalidEndPointException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eInvalidEndPointException})
-var sInvalidEndPointException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eInvalidEndPointException_Message})
-var sInvalidSchemeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSchemeException, Members: &mInvalidSchemeException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSchemeException})
-var sInvalidSchemeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eInvalidSchemeException_Message})
-var sInvalidSecurityGroupException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSecurityGroupException, Members: &mInvalidSecurityGroupException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSecurityGroupException})
-var sInvalidSecurityGroupException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eInvalidSecurityGroupException_Message})
-var sInvalidSubnetException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSubnetException, Members: &mInvalidSubnetException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSubnetException})
-var sInvalidSubnetException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eInvalidSubnetException_Message})
-var s_LBCookieStickinessPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LBCookieStickinessPolicies, Members: &m_LBCookieStickinessPolicies, Type: smithy.ShapeTypeList, Ext: &e_LBCookieStickinessPolicies})
-var s_LBCookieStickinessPolicies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLBCookieStickinessPolicy, Members: &mLBCookieStickinessPolicy, Type: smithy.ShapeTypeStructure, Ext: &e_LBCookieStickinessPolicies_member})
-var sLBCookieStickinessPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLBCookieStickinessPolicy, Members: &mLBCookieStickinessPolicy, Type: smithy.ShapeTypeStructure, Ext: &eLBCookieStickinessPolicy})
-var sLBCookieStickinessPolicy_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eLBCookieStickinessPolicy_PolicyName})
-var sLBCookieStickinessPolicy_CookieExpirationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CookieExpirationPeriod", ID: &i_CookieExpirationPeriod, Type: smithy.ShapeTypeLong, Ext: &eLBCookieStickinessPolicy_CookieExpirationPeriod})
-var sLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimit, Members: &mLimit, Type: smithy.ShapeTypeStructure, Ext: &eLimit})
-var sLimit_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eLimit_Name})
-var sLimit_Max = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Max", ID: &i_Max, Type: smithy.ShapeTypeString, Ext: &eLimit_Max})
-var s_Limits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Limits, Members: &m_Limits, Type: smithy.ShapeTypeList, Ext: &e_Limits})
-var s_Limits_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLimit, Members: &mLimit, Type: smithy.ShapeTypeStructure, Ext: &e_Limits_member})
-var sListener = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListener, Members: &mListener, Type: smithy.ShapeTypeStructure, Ext: &eListener})
-var sListener_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &i_Protocol, Type: smithy.ShapeTypeString, Ext: &eListener_Protocol})
-var sListener_LoadBalancerPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerPort", ID: &i_AccessPointPort, Type: smithy.ShapeTypeInteger, Ext: &eListener_LoadBalancerPort})
-var sListener_InstanceProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceProtocol", ID: &i_Protocol, Type: smithy.ShapeTypeString, Ext: &eListener_InstanceProtocol})
-var sListener_InstancePort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstancePort", ID: &i_InstancePort, Type: smithy.ShapeTypeInteger, Ext: &eListener_InstancePort})
-var sListener_SSLCertificateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSLCertificateId", ID: &i_SSLCertificateId, Type: smithy.ShapeTypeString, Ext: &eListener_SSLCertificateId})
-var sListenerDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListenerDescription, Members: &mListenerDescription, Type: smithy.ShapeTypeStructure, Ext: &eListenerDescription})
-var sListenerDescription_Listener = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Listener", ID: &iListener, Members: &mListener, Type: smithy.ShapeTypeStructure, Ext: &eListenerDescription_Listener})
-var sListenerDescription_PolicyNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyNames", ID: &i_PolicyNames, Members: &m_PolicyNames, Type: smithy.ShapeTypeList, Ext: &eListenerDescription_PolicyNames})
-var s_ListenerDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListenerDescriptions, Members: &m_ListenerDescriptions, Type: smithy.ShapeTypeList, Ext: &e_ListenerDescriptions})
-var s_ListenerDescriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListenerDescription, Members: &mListenerDescription, Type: smithy.ShapeTypeStructure, Ext: &e_ListenerDescriptions_member})
-var sListenerNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListenerNotFoundException, Members: &mListenerNotFoundException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eListenerNotFoundException})
-var sListenerNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eListenerNotFoundException_Message})
-var s_Listeners = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Listeners, Members: &m_Listeners, Type: smithy.ShapeTypeList, Ext: &e_Listeners})
-var s_Listeners_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListener, Members: &mListener, Type: smithy.ShapeTypeStructure, Ext: &e_Listeners_member})
-var sLoadBalancerAttributeNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoadBalancerAttributeNotFoundException, Members: &mLoadBalancerAttributeNotFoundException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eLoadBalancerAttributeNotFoundException})
-var sLoadBalancerAttributeNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eLoadBalancerAttributeNotFoundException_Message})
-var sLoadBalancerAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoadBalancerAttributes, Members: &mLoadBalancerAttributes, Type: smithy.ShapeTypeStructure, Ext: &eLoadBalancerAttributes})
-var sLoadBalancerAttributes_CrossZoneLoadBalancing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CrossZoneLoadBalancing", ID: &iCrossZoneLoadBalancing, Members: &mCrossZoneLoadBalancing, Type: smithy.ShapeTypeStructure, Ext: &eLoadBalancerAttributes_CrossZoneLoadBalancing})
-var sLoadBalancerAttributes_AccessLog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessLog", ID: &iAccessLog, Members: &mAccessLog, Type: smithy.ShapeTypeStructure, Ext: &eLoadBalancerAttributes_AccessLog})
-var sLoadBalancerAttributes_ConnectionDraining = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionDraining", ID: &iConnectionDraining, Members: &mConnectionDraining, Type: smithy.ShapeTypeStructure, Ext: &eLoadBalancerAttributes_ConnectionDraining})
-var sLoadBalancerAttributes_ConnectionSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionSettings", ID: &iConnectionSettings, Members: &mConnectionSettings, Type: smithy.ShapeTypeStructure, Ext: &eLoadBalancerAttributes_ConnectionSettings})
-var sLoadBalancerAttributes_AdditionalAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalAttributes", ID: &i_AdditionalAttributes, Members: &m_AdditionalAttributes, Type: smithy.ShapeTypeList, Ext: &eLoadBalancerAttributes_AdditionalAttributes})
-var sLoadBalancerDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoadBalancerDescription, Members: &mLoadBalancerDescription, Type: smithy.ShapeTypeStructure, Ext: &eLoadBalancerDescription})
-var sLoadBalancerDescription_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eLoadBalancerDescription_LoadBalancerName})
-var sLoadBalancerDescription_DNSName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNSName", ID: &i_DNSName, Type: smithy.ShapeTypeString, Ext: &eLoadBalancerDescription_DNSName})
-var sLoadBalancerDescription_CanonicalHostedZoneName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CanonicalHostedZoneName", ID: &i_DNSName, Type: smithy.ShapeTypeString, Ext: &eLoadBalancerDescription_CanonicalHostedZoneName})
-var sLoadBalancerDescription_CanonicalHostedZoneNameID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CanonicalHostedZoneNameID", ID: &i_DNSName, Type: smithy.ShapeTypeString, Ext: &eLoadBalancerDescription_CanonicalHostedZoneNameID})
-var sLoadBalancerDescription_ListenerDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ListenerDescriptions", ID: &i_ListenerDescriptions, Members: &m_ListenerDescriptions, Type: smithy.ShapeTypeList, Ext: &eLoadBalancerDescription_ListenerDescriptions})
-var sLoadBalancerDescription_Policies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policies", ID: &iPolicies, Members: &mPolicies, Type: smithy.ShapeTypeStructure, Ext: &eLoadBalancerDescription_Policies})
-var sLoadBalancerDescription_BackendServerDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackendServerDescriptions", ID: &i_BackendServerDescriptions, Members: &m_BackendServerDescriptions, Type: smithy.ShapeTypeList, Ext: &eLoadBalancerDescription_BackendServerDescriptions})
-var sLoadBalancerDescription_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZones", ID: &i_AvailabilityZones, Members: &m_AvailabilityZones, Type: smithy.ShapeTypeList, Ext: &eLoadBalancerDescription_AvailabilityZones})
-var sLoadBalancerDescription_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subnets", ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &eLoadBalancerDescription_Subnets})
-var sLoadBalancerDescription_VPCId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPCId", ID: &i_VPCId, Type: smithy.ShapeTypeString, Ext: &eLoadBalancerDescription_VPCId})
-var sLoadBalancerDescription_Instances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Instances", ID: &i_Instances, Members: &m_Instances, Type: smithy.ShapeTypeList, Ext: &eLoadBalancerDescription_Instances})
-var sLoadBalancerDescription_HealthCheck = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheck", ID: &iHealthCheck, Members: &mHealthCheck, Type: smithy.ShapeTypeStructure, Ext: &eLoadBalancerDescription_HealthCheck})
-var sLoadBalancerDescription_SourceSecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceSecurityGroup", ID: &iSourceSecurityGroup, Members: &mSourceSecurityGroup, Type: smithy.ShapeTypeStructure, Ext: &eLoadBalancerDescription_SourceSecurityGroup})
-var sLoadBalancerDescription_SecurityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroups", ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &eLoadBalancerDescription_SecurityGroups})
-var sLoadBalancerDescription_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_CreatedTime, Type: smithy.ShapeTypeTimestamp, Ext: &eLoadBalancerDescription_CreatedTime})
-var sLoadBalancerDescription_Scheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scheme", ID: &i_LoadBalancerScheme, Type: smithy.ShapeTypeString, Ext: &eLoadBalancerDescription_Scheme})
-var s_LoadBalancerDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoadBalancerDescriptions, Members: &m_LoadBalancerDescriptions, Type: smithy.ShapeTypeList, Ext: &e_LoadBalancerDescriptions})
-var s_LoadBalancerDescriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLoadBalancerDescription, Members: &mLoadBalancerDescription, Type: smithy.ShapeTypeStructure, Ext: &e_LoadBalancerDescriptions_member})
-var s_LoadBalancerNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoadBalancerNames, Members: &m_LoadBalancerNames, Type: smithy.ShapeTypeList, Ext: &e_LoadBalancerNames})
-var s_LoadBalancerNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &e_LoadBalancerNames_member})
-var s_LoadBalancerNamesMax20 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoadBalancerNamesMax20, Members: &m_LoadBalancerNamesMax20, Type: smithy.ShapeTypeList, Ext: &e_LoadBalancerNamesMax20})
-var s_LoadBalancerNamesMax20_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &e_LoadBalancerNamesMax20_member})
-var s_LoadBalancerScheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoadBalancerScheme, Type: smithy.ShapeTypeString, Ext: &e_LoadBalancerScheme})
-var s_Marker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &e_Marker})
-var s_Max = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Max, Type: smithy.ShapeTypeString, Ext: &e_Max})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var sOperationNotPermittedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationNotPermittedException, Members: &mOperationNotPermittedException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eOperationNotPermittedException})
-var sOperationNotPermittedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eOperationNotPermittedException_Message})
-var s_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &e_PageSize})
-var sPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicies, Members: &mPolicies, Type: smithy.ShapeTypeStructure, Ext: &ePolicies})
-var sPolicies_AppCookieStickinessPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppCookieStickinessPolicies", ID: &i_AppCookieStickinessPolicies, Members: &m_AppCookieStickinessPolicies, Type: smithy.ShapeTypeList, Ext: &ePolicies_AppCookieStickinessPolicies})
-var sPolicies_LBCookieStickinessPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LBCookieStickinessPolicies", ID: &i_LBCookieStickinessPolicies, Members: &m_LBCookieStickinessPolicies, Type: smithy.ShapeTypeList, Ext: &ePolicies_LBCookieStickinessPolicies})
-var sPolicies_OtherPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OtherPolicies", ID: &i_PolicyNames, Members: &m_PolicyNames, Type: smithy.ShapeTypeList, Ext: &ePolicies_OtherPolicies})
-var sPolicyAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyAttribute, Members: &mPolicyAttribute, Type: smithy.ShapeTypeStructure, Ext: &ePolicyAttribute})
-var sPolicyAttribute_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeName", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &ePolicyAttribute_AttributeName})
-var sPolicyAttribute_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeValue", ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &ePolicyAttribute_AttributeValue})
-var sPolicyAttributeDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyAttributeDescription, Members: &mPolicyAttributeDescription, Type: smithy.ShapeTypeStructure, Ext: &ePolicyAttributeDescription})
-var sPolicyAttributeDescription_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeName", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &ePolicyAttributeDescription_AttributeName})
-var sPolicyAttributeDescription_AttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeValue", ID: &i_AttributeValue, Type: smithy.ShapeTypeString, Ext: &ePolicyAttributeDescription_AttributeValue})
-var s_PolicyAttributeDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyAttributeDescriptions, Members: &m_PolicyAttributeDescriptions, Type: smithy.ShapeTypeList, Ext: &e_PolicyAttributeDescriptions})
-var s_PolicyAttributeDescriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyAttributeDescription, Members: &mPolicyAttributeDescription, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyAttributeDescriptions_member})
-var s_PolicyAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyAttributes, Members: &m_PolicyAttributes, Type: smithy.ShapeTypeList, Ext: &e_PolicyAttributes})
-var s_PolicyAttributes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyAttribute, Members: &mPolicyAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyAttributes_member})
-var sPolicyAttributeTypeDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyAttributeTypeDescription, Members: &mPolicyAttributeTypeDescription, Type: smithy.ShapeTypeStructure, Ext: &ePolicyAttributeTypeDescription})
-var sPolicyAttributeTypeDescription_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeName", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &ePolicyAttributeTypeDescription_AttributeName})
-var sPolicyAttributeTypeDescription_AttributeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeType", ID: &i_AttributeType, Type: smithy.ShapeTypeString, Ext: &ePolicyAttributeTypeDescription_AttributeType})
-var sPolicyAttributeTypeDescription_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePolicyAttributeTypeDescription_Description})
-var sPolicyAttributeTypeDescription_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &i_DefaultValue, Type: smithy.ShapeTypeString, Ext: &ePolicyAttributeTypeDescription_DefaultValue})
-var sPolicyAttributeTypeDescription_Cardinality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cardinality", ID: &i_Cardinality, Type: smithy.ShapeTypeString, Ext: &ePolicyAttributeTypeDescription_Cardinality})
-var s_PolicyAttributeTypeDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyAttributeTypeDescriptions, Members: &m_PolicyAttributeTypeDescriptions, Type: smithy.ShapeTypeList, Ext: &e_PolicyAttributeTypeDescriptions})
-var s_PolicyAttributeTypeDescriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyAttributeTypeDescription, Members: &mPolicyAttributeTypeDescription, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyAttributeTypeDescriptions_member})
-var sPolicyDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyDescription, Members: &mPolicyDescription, Type: smithy.ShapeTypeStructure, Ext: &ePolicyDescription})
-var sPolicyDescription_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &ePolicyDescription_PolicyName})
-var sPolicyDescription_PolicyTypeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyTypeName", ID: &i_PolicyTypeName, Type: smithy.ShapeTypeString, Ext: &ePolicyDescription_PolicyTypeName})
-var sPolicyDescription_PolicyAttributeDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyAttributeDescriptions", ID: &i_PolicyAttributeDescriptions, Members: &m_PolicyAttributeDescriptions, Type: smithy.ShapeTypeList, Ext: &ePolicyDescription_PolicyAttributeDescriptions})
-var s_PolicyDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDescriptions, Members: &m_PolicyDescriptions, Type: smithy.ShapeTypeList, Ext: &e_PolicyDescriptions})
-var s_PolicyDescriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyDescription, Members: &mPolicyDescription, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyDescriptions_member})
-var s_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &e_PolicyName})
-var s_PolicyNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyNames, Members: &m_PolicyNames, Type: smithy.ShapeTypeList, Ext: &e_PolicyNames})
-var s_PolicyNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &e_PolicyNames_member})
-var sPolicyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyNotFoundException, Members: &mPolicyNotFoundException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &ePolicyNotFoundException})
-var sPolicyNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &ePolicyNotFoundException_Message})
-var sPolicyTypeDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyTypeDescription, Members: &mPolicyTypeDescription, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTypeDescription})
-var sPolicyTypeDescription_PolicyTypeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyTypeName", ID: &i_PolicyTypeName, Type: smithy.ShapeTypeString, Ext: &ePolicyTypeDescription_PolicyTypeName})
-var sPolicyTypeDescription_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePolicyTypeDescription_Description})
-var sPolicyTypeDescription_PolicyAttributeTypeDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyAttributeTypeDescriptions", ID: &i_PolicyAttributeTypeDescriptions, Members: &m_PolicyAttributeTypeDescriptions, Type: smithy.ShapeTypeList, Ext: &ePolicyTypeDescription_PolicyAttributeTypeDescriptions})
-var s_PolicyTypeDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyTypeDescriptions, Members: &m_PolicyTypeDescriptions, Type: smithy.ShapeTypeList, Ext: &e_PolicyTypeDescriptions})
-var s_PolicyTypeDescriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyTypeDescription, Members: &mPolicyTypeDescription, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyTypeDescriptions_member})
-var s_PolicyTypeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyTypeName, Type: smithy.ShapeTypeString, Ext: &e_PolicyTypeName})
-var s_PolicyTypeNames = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyTypeNames, Members: &m_PolicyTypeNames, Type: smithy.ShapeTypeList, Ext: &e_PolicyTypeNames})
-var s_PolicyTypeNames_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PolicyTypeName, Type: smithy.ShapeTypeString, Ext: &e_PolicyTypeNames_member})
-var sPolicyTypeNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyTypeNotFoundException, Members: &mPolicyTypeNotFoundException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTypeNotFoundException})
-var sPolicyTypeNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &ePolicyTypeNotFoundException_Message})
-var s_Ports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ports, Members: &m_Ports, Type: smithy.ShapeTypeList, Ext: &e_Ports})
-var s_Ports_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccessPointPort, Type: smithy.ShapeTypeInteger, Ext: &e_Ports_member})
-var s_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Protocol, Type: smithy.ShapeTypeString, Ext: &e_Protocol})
-var s_ReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReasonCode, Type: smithy.ShapeTypeString, Ext: &e_ReasonCode})
-var s_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &e_S3BucketName})
-var s_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupId})
-var s_SecurityGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupName, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupName})
-var s_SecurityGroupOwnerAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupOwnerAlias, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupOwnerAlias})
-var s_SecurityGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroups})
-var s_SecurityGroups_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroups_member})
-var sSourceSecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceSecurityGroup, Members: &mSourceSecurityGroup, Type: smithy.ShapeTypeStructure, Ext: &eSourceSecurityGroup})
-var sSourceSecurityGroup_OwnerAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAlias", ID: &i_SecurityGroupOwnerAlias, Type: smithy.ShapeTypeString, Ext: &eSourceSecurityGroup_OwnerAlias})
-var sSourceSecurityGroup_GroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupName", ID: &i_SecurityGroupName, Type: smithy.ShapeTypeString, Ext: &eSourceSecurityGroup_GroupName})
-var s_SSLCertificateId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SSLCertificateId, Type: smithy.ShapeTypeString, Ext: &e_SSLCertificateId})
-var s_State = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_State, Type: smithy.ShapeTypeString, Ext: &e_State})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var sSubnetNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetNotFoundException, Members: &mSubnetNotFoundException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eSubnetNotFoundException})
-var sSubnetNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eSubnetNotFoundException_Message})
-var s_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &e_Subnets})
-var s_Subnets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_Subnets_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var sTagDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagDescription, Members: &mTagDescription, Type: smithy.ShapeTypeStructure, Ext: &eTagDescription})
-var sTagDescription_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eTagDescription_LoadBalancerName})
-var sTagDescription_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagDescription_Tags})
-var s_TagDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagDescriptions, Members: &m_TagDescriptions, Type: smithy.ShapeTypeList, Ext: &e_TagDescriptions})
-var s_TagDescriptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagDescription, Members: &mTagDescription, Type: smithy.ShapeTypeStructure, Ext: &e_TagDescriptions_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagKeyOnly, Members: &mTagKeyOnly, Type: smithy.ShapeTypeStructure, Ext: &e_TagKeyList_member})
-var sTagKeyOnly = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagKeyOnly, Members: &mTagKeyOnly, Type: smithy.ShapeTypeStructure, Ext: &eTagKeyOnly})
-var sTagKeyOnly_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTagKeyOnly_Key})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTooManyAccessPointsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyAccessPointsException, Members: &mTooManyAccessPointsException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eTooManyAccessPointsException})
-var sTooManyAccessPointsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eTooManyAccessPointsException_Message})
-var sTooManyPoliciesException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyPoliciesException, Members: &mTooManyPoliciesException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eTooManyPoliciesException})
-var sTooManyPoliciesException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eTooManyPoliciesException_Message})
-var sTooManyTagsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsException, Members: &mTooManyTagsException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsException})
-var sTooManyTagsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_Message})
-var s_UnhealthyThreshold = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnhealthyThreshold, Type: smithy.ShapeTypeInteger, Ext: &e_UnhealthyThreshold})
-var sUnsupportedProtocolException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedProtocolException, Members: &mUnsupportedProtocolException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedProtocolException})
-var sUnsupportedProtocolException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorDescription, Type: smithy.ShapeTypeString, Ext: &eUnsupportedProtocolException_Message})
-var s_VPCId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VPCId, Type: smithy.ShapeTypeString, Ext: &e_VPCId})
-var sAddTagsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsInput, Members: &mAddTagsInput, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsInput})
-var sAddTagsInput_LoadBalancerNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerNames", ID: &i_LoadBalancerNames, Members: &m_LoadBalancerNames, Type: smithy.ShapeTypeList, Ext: &eAddTagsInput_LoadBalancerNames})
-var sAddTagsInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eAddTagsInput_Tags})
-var sAddTagsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsOutput, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsOutput})
-var sApplySecurityGroupsToLoadBalancerInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplySecurityGroupsToLoadBalancerInput, Members: &mApplySecurityGroupsToLoadBalancerInput, Type: smithy.ShapeTypeStructure, Ext: &eApplySecurityGroupsToLoadBalancerInput})
-var sApplySecurityGroupsToLoadBalancerInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eApplySecurityGroupsToLoadBalancerInput_LoadBalancerName})
-var sApplySecurityGroupsToLoadBalancerInput_SecurityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroups", ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &eApplySecurityGroupsToLoadBalancerInput_SecurityGroups})
-var sApplySecurityGroupsToLoadBalancerOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplySecurityGroupsToLoadBalancerOutput, Members: &mApplySecurityGroupsToLoadBalancerOutput, Type: smithy.ShapeTypeStructure, Ext: &eApplySecurityGroupsToLoadBalancerOutput})
-var sApplySecurityGroupsToLoadBalancerOutput_SecurityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroups", ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &eApplySecurityGroupsToLoadBalancerOutput_SecurityGroups})
-var sAttachLoadBalancerToSubnetsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachLoadBalancerToSubnetsInput, Members: &mAttachLoadBalancerToSubnetsInput, Type: smithy.ShapeTypeStructure, Ext: &eAttachLoadBalancerToSubnetsInput})
-var sAttachLoadBalancerToSubnetsInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eAttachLoadBalancerToSubnetsInput_LoadBalancerName})
-var sAttachLoadBalancerToSubnetsInput_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subnets", ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &eAttachLoadBalancerToSubnetsInput_Subnets})
-var sAttachLoadBalancerToSubnetsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachLoadBalancerToSubnetsOutput, Members: &mAttachLoadBalancerToSubnetsOutput, Type: smithy.ShapeTypeStructure, Ext: &eAttachLoadBalancerToSubnetsOutput})
-var sAttachLoadBalancerToSubnetsOutput_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subnets", ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &eAttachLoadBalancerToSubnetsOutput_Subnets})
-var sConfigureHealthCheckInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigureHealthCheckInput, Members: &mConfigureHealthCheckInput, Type: smithy.ShapeTypeStructure, Ext: &eConfigureHealthCheckInput})
-var sConfigureHealthCheckInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eConfigureHealthCheckInput_LoadBalancerName})
-var sConfigureHealthCheckInput_HealthCheck = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheck", ID: &iHealthCheck, Members: &mHealthCheck, Type: smithy.ShapeTypeStructure, Ext: &eConfigureHealthCheckInput_HealthCheck})
-var sConfigureHealthCheckOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigureHealthCheckOutput, Members: &mConfigureHealthCheckOutput, Type: smithy.ShapeTypeStructure, Ext: &eConfigureHealthCheckOutput})
-var sConfigureHealthCheckOutput_HealthCheck = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheck", ID: &iHealthCheck, Members: &mHealthCheck, Type: smithy.ShapeTypeStructure, Ext: &eConfigureHealthCheckOutput_HealthCheck})
-var sCreateAppCookieStickinessPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppCookieStickinessPolicyInput, Members: &mCreateAppCookieStickinessPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppCookieStickinessPolicyInput})
-var sCreateAppCookieStickinessPolicyInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eCreateAppCookieStickinessPolicyInput_LoadBalancerName})
-var sCreateAppCookieStickinessPolicyInput_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eCreateAppCookieStickinessPolicyInput_PolicyName})
-var sCreateAppCookieStickinessPolicyInput_CookieName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CookieName", ID: &i_CookieName, Type: smithy.ShapeTypeString, Ext: &eCreateAppCookieStickinessPolicyInput_CookieName})
-var sCreateAppCookieStickinessPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppCookieStickinessPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppCookieStickinessPolicyOutput})
-var sCreateLBCookieStickinessPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLBCookieStickinessPolicyInput, Members: &mCreateLBCookieStickinessPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateLBCookieStickinessPolicyInput})
-var sCreateLBCookieStickinessPolicyInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eCreateLBCookieStickinessPolicyInput_LoadBalancerName})
-var sCreateLBCookieStickinessPolicyInput_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eCreateLBCookieStickinessPolicyInput_PolicyName})
-var sCreateLBCookieStickinessPolicyInput_CookieExpirationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CookieExpirationPeriod", ID: &i_CookieExpirationPeriod, Type: smithy.ShapeTypeLong, Ext: &eCreateLBCookieStickinessPolicyInput_CookieExpirationPeriod})
-var sCreateLBCookieStickinessPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLBCookieStickinessPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateLBCookieStickinessPolicyOutput})
-var sCreateAccessPointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccessPointInput, Members: &mCreateAccessPointInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPointInput})
-var sCreateAccessPointInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPointInput_LoadBalancerName})
-var sCreateAccessPointInput_Listeners = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Listeners", ID: &i_Listeners, Members: &m_Listeners, Type: smithy.ShapeTypeList, Ext: &eCreateAccessPointInput_Listeners})
-var sCreateAccessPointInput_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZones", ID: &i_AvailabilityZones, Members: &m_AvailabilityZones, Type: smithy.ShapeTypeList, Ext: &eCreateAccessPointInput_AvailabilityZones})
-var sCreateAccessPointInput_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subnets", ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &eCreateAccessPointInput_Subnets})
-var sCreateAccessPointInput_SecurityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroups", ID: &i_SecurityGroups, Members: &m_SecurityGroups, Type: smithy.ShapeTypeList, Ext: &eCreateAccessPointInput_SecurityGroups})
-var sCreateAccessPointInput_Scheme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scheme", ID: &i_LoadBalancerScheme, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPointInput_Scheme})
-var sCreateAccessPointInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAccessPointInput_Tags})
-var sCreateLoadBalancerListenerInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoadBalancerListenerInput, Members: &mCreateLoadBalancerListenerInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateLoadBalancerListenerInput})
-var sCreateLoadBalancerListenerInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eCreateLoadBalancerListenerInput_LoadBalancerName})
-var sCreateLoadBalancerListenerInput_Listeners = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Listeners", ID: &i_Listeners, Members: &m_Listeners, Type: smithy.ShapeTypeList, Ext: &eCreateLoadBalancerListenerInput_Listeners})
-var sCreateLoadBalancerListenerOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoadBalancerListenerOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateLoadBalancerListenerOutput})
-var sCreateAccessPointOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccessPointOutput, Members: &mCreateAccessPointOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccessPointOutput})
-var sCreateAccessPointOutput_DNSName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNSName", ID: &i_DNSName, Type: smithy.ShapeTypeString, Ext: &eCreateAccessPointOutput_DNSName})
-var sCreateLoadBalancerPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoadBalancerPolicyInput, Members: &mCreateLoadBalancerPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateLoadBalancerPolicyInput})
-var sCreateLoadBalancerPolicyInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eCreateLoadBalancerPolicyInput_LoadBalancerName})
-var sCreateLoadBalancerPolicyInput_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eCreateLoadBalancerPolicyInput_PolicyName})
-var sCreateLoadBalancerPolicyInput_PolicyTypeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyTypeName", ID: &i_PolicyTypeName, Type: smithy.ShapeTypeString, Ext: &eCreateLoadBalancerPolicyInput_PolicyTypeName})
-var sCreateLoadBalancerPolicyInput_PolicyAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyAttributes", ID: &i_PolicyAttributes, Members: &m_PolicyAttributes, Type: smithy.ShapeTypeList, Ext: &eCreateLoadBalancerPolicyInput_PolicyAttributes})
-var sCreateLoadBalancerPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoadBalancerPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateLoadBalancerPolicyOutput})
-var sDeleteAccessPointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccessPointInput, Members: &mDeleteAccessPointInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccessPointInput})
-var sDeleteAccessPointInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eDeleteAccessPointInput_LoadBalancerName})
-var sDeleteLoadBalancerListenerInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoadBalancerListenerInput, Members: &mDeleteLoadBalancerListenerInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLoadBalancerListenerInput})
-var sDeleteLoadBalancerListenerInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eDeleteLoadBalancerListenerInput_LoadBalancerName})
-var sDeleteLoadBalancerListenerInput_LoadBalancerPorts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerPorts", ID: &i_Ports, Members: &m_Ports, Type: smithy.ShapeTypeList, Ext: &eDeleteLoadBalancerListenerInput_LoadBalancerPorts})
-var sDeleteLoadBalancerListenerOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoadBalancerListenerOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLoadBalancerListenerOutput})
-var sDeleteAccessPointOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccessPointOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccessPointOutput})
-var sDeleteLoadBalancerPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoadBalancerPolicyInput, Members: &mDeleteLoadBalancerPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLoadBalancerPolicyInput})
-var sDeleteLoadBalancerPolicyInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eDeleteLoadBalancerPolicyInput_LoadBalancerName})
-var sDeleteLoadBalancerPolicyInput_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eDeleteLoadBalancerPolicyInput_PolicyName})
-var sDeleteLoadBalancerPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoadBalancerPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLoadBalancerPolicyOutput})
-var sDeregisterEndPointsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterEndPointsInput, Members: &mDeregisterEndPointsInput, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterEndPointsInput})
-var sDeregisterEndPointsInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eDeregisterEndPointsInput_LoadBalancerName})
-var sDeregisterEndPointsInput_Instances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Instances", ID: &i_Instances, Members: &m_Instances, Type: smithy.ShapeTypeList, Ext: &eDeregisterEndPointsInput_Instances})
-var sDeregisterEndPointsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterEndPointsOutput, Members: &mDeregisterEndPointsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterEndPointsOutput})
-var sDeregisterEndPointsOutput_Instances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Instances", ID: &i_Instances, Members: &m_Instances, Type: smithy.ShapeTypeList, Ext: &eDeregisterEndPointsOutput_Instances})
-var sDescribeAccountLimitsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountLimitsInput, Members: &mDescribeAccountLimitsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountLimitsInput})
-var sDescribeAccountLimitsInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eDescribeAccountLimitsInput_Marker})
-var sDescribeAccountLimitsInput_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAccountLimitsInput_PageSize})
-var sDescribeAccountLimitsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountLimitsOutput, Members: &mDescribeAccountLimitsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountLimitsOutput})
-var sDescribeAccountLimitsOutput_Limits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limits", ID: &i_Limits, Members: &m_Limits, Type: smithy.ShapeTypeList, Ext: &eDescribeAccountLimitsOutput_Limits})
-var sDescribeAccountLimitsOutput_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eDescribeAccountLimitsOutput_NextMarker})
-var sDescribeEndPointStateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEndPointStateInput, Members: &mDescribeEndPointStateInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEndPointStateInput})
-var sDescribeEndPointStateInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eDescribeEndPointStateInput_LoadBalancerName})
-var sDescribeEndPointStateInput_Instances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Instances", ID: &i_Instances, Members: &m_Instances, Type: smithy.ShapeTypeList, Ext: &eDescribeEndPointStateInput_Instances})
-var sDescribeEndPointStateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEndPointStateOutput, Members: &mDescribeEndPointStateOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEndPointStateOutput})
-var sDescribeEndPointStateOutput_InstanceStates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceStates", ID: &i_InstanceStates, Members: &m_InstanceStates, Type: smithy.ShapeTypeList, Ext: &eDescribeEndPointStateOutput_InstanceStates})
-var sDescribeLoadBalancerAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoadBalancerAttributesInput, Members: &mDescribeLoadBalancerAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLoadBalancerAttributesInput})
-var sDescribeLoadBalancerAttributesInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eDescribeLoadBalancerAttributesInput_LoadBalancerName})
-var sDescribeLoadBalancerAttributesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoadBalancerAttributesOutput, Members: &mDescribeLoadBalancerAttributesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLoadBalancerAttributesOutput})
-var sDescribeLoadBalancerAttributesOutput_LoadBalancerAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerAttributes", ID: &iLoadBalancerAttributes, Members: &mLoadBalancerAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLoadBalancerAttributesOutput_LoadBalancerAttributes})
-var sDescribeLoadBalancerPoliciesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoadBalancerPoliciesInput, Members: &mDescribeLoadBalancerPoliciesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLoadBalancerPoliciesInput})
-var sDescribeLoadBalancerPoliciesInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eDescribeLoadBalancerPoliciesInput_LoadBalancerName})
-var sDescribeLoadBalancerPoliciesInput_PolicyNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyNames", ID: &i_PolicyNames, Members: &m_PolicyNames, Type: smithy.ShapeTypeList, Ext: &eDescribeLoadBalancerPoliciesInput_PolicyNames})
-var sDescribeLoadBalancerPoliciesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoadBalancerPoliciesOutput, Members: &mDescribeLoadBalancerPoliciesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLoadBalancerPoliciesOutput})
-var sDescribeLoadBalancerPoliciesOutput_PolicyDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyDescriptions", ID: &i_PolicyDescriptions, Members: &m_PolicyDescriptions, Type: smithy.ShapeTypeList, Ext: &eDescribeLoadBalancerPoliciesOutput_PolicyDescriptions})
-var sDescribeLoadBalancerPolicyTypesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoadBalancerPolicyTypesInput, Members: &mDescribeLoadBalancerPolicyTypesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLoadBalancerPolicyTypesInput})
-var sDescribeLoadBalancerPolicyTypesInput_PolicyTypeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyTypeNames", ID: &i_PolicyTypeNames, Members: &m_PolicyTypeNames, Type: smithy.ShapeTypeList, Ext: &eDescribeLoadBalancerPolicyTypesInput_PolicyTypeNames})
-var sDescribeLoadBalancerPolicyTypesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLoadBalancerPolicyTypesOutput, Members: &mDescribeLoadBalancerPolicyTypesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLoadBalancerPolicyTypesOutput})
-var sDescribeLoadBalancerPolicyTypesOutput_PolicyTypeDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyTypeDescriptions", ID: &i_PolicyTypeDescriptions, Members: &m_PolicyTypeDescriptions, Type: smithy.ShapeTypeList, Ext: &eDescribeLoadBalancerPolicyTypesOutput_PolicyTypeDescriptions})
-var sDescribeAccessPointsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccessPointsInput, Members: &mDescribeAccessPointsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccessPointsInput})
-var sDescribeAccessPointsInput_LoadBalancerNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerNames", ID: &i_LoadBalancerNames, Members: &m_LoadBalancerNames, Type: smithy.ShapeTypeList, Ext: &eDescribeAccessPointsInput_LoadBalancerNames})
-var sDescribeAccessPointsInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eDescribeAccessPointsInput_Marker})
-var sDescribeAccessPointsInput_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i_PageSize, Type: smithy.ShapeTypeInteger, Ext: &eDescribeAccessPointsInput_PageSize})
-var sDescribeAccessPointsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccessPointsOutput, Members: &mDescribeAccessPointsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccessPointsOutput})
-var sDescribeAccessPointsOutput_LoadBalancerDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerDescriptions", ID: &i_LoadBalancerDescriptions, Members: &m_LoadBalancerDescriptions, Type: smithy.ShapeTypeList, Ext: &eDescribeAccessPointsOutput_LoadBalancerDescriptions})
-var sDescribeAccessPointsOutput_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eDescribeAccessPointsOutput_NextMarker})
-var sDescribeTagsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsInput, Members: &mDescribeTagsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagsInput})
-var sDescribeTagsInput_LoadBalancerNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerNames", ID: &i_LoadBalancerNamesMax20, Members: &m_LoadBalancerNamesMax20, Type: smithy.ShapeTypeList, Ext: &eDescribeTagsInput_LoadBalancerNames})
-var sDescribeTagsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTagsOutput, Members: &mDescribeTagsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTagsOutput})
-var sDescribeTagsOutput_TagDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagDescriptions", ID: &i_TagDescriptions, Members: &m_TagDescriptions, Type: smithy.ShapeTypeList, Ext: &eDescribeTagsOutput_TagDescriptions})
-var sDetachLoadBalancerFromSubnetsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachLoadBalancerFromSubnetsInput, Members: &mDetachLoadBalancerFromSubnetsInput, Type: smithy.ShapeTypeStructure, Ext: &eDetachLoadBalancerFromSubnetsInput})
-var sDetachLoadBalancerFromSubnetsInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eDetachLoadBalancerFromSubnetsInput_LoadBalancerName})
-var sDetachLoadBalancerFromSubnetsInput_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subnets", ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &eDetachLoadBalancerFromSubnetsInput_Subnets})
-var sDetachLoadBalancerFromSubnetsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachLoadBalancerFromSubnetsOutput, Members: &mDetachLoadBalancerFromSubnetsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDetachLoadBalancerFromSubnetsOutput})
-var sDetachLoadBalancerFromSubnetsOutput_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subnets", ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &eDetachLoadBalancerFromSubnetsOutput_Subnets})
-var sRemoveAvailabilityZonesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveAvailabilityZonesInput, Members: &mRemoveAvailabilityZonesInput, Type: smithy.ShapeTypeStructure, Ext: &eRemoveAvailabilityZonesInput})
-var sRemoveAvailabilityZonesInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eRemoveAvailabilityZonesInput_LoadBalancerName})
-var sRemoveAvailabilityZonesInput_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZones", ID: &i_AvailabilityZones, Members: &m_AvailabilityZones, Type: smithy.ShapeTypeList, Ext: &eRemoveAvailabilityZonesInput_AvailabilityZones})
-var sRemoveAvailabilityZonesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveAvailabilityZonesOutput, Members: &mRemoveAvailabilityZonesOutput, Type: smithy.ShapeTypeStructure, Ext: &eRemoveAvailabilityZonesOutput})
-var sRemoveAvailabilityZonesOutput_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZones", ID: &i_AvailabilityZones, Members: &m_AvailabilityZones, Type: smithy.ShapeTypeList, Ext: &eRemoveAvailabilityZonesOutput_AvailabilityZones})
-var sAddAvailabilityZonesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddAvailabilityZonesInput, Members: &mAddAvailabilityZonesInput, Type: smithy.ShapeTypeStructure, Ext: &eAddAvailabilityZonesInput})
-var sAddAvailabilityZonesInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eAddAvailabilityZonesInput_LoadBalancerName})
-var sAddAvailabilityZonesInput_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZones", ID: &i_AvailabilityZones, Members: &m_AvailabilityZones, Type: smithy.ShapeTypeList, Ext: &eAddAvailabilityZonesInput_AvailabilityZones})
-var sAddAvailabilityZonesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddAvailabilityZonesOutput, Members: &mAddAvailabilityZonesOutput, Type: smithy.ShapeTypeStructure, Ext: &eAddAvailabilityZonesOutput})
-var sAddAvailabilityZonesOutput_AvailabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityZones", ID: &i_AvailabilityZones, Members: &m_AvailabilityZones, Type: smithy.ShapeTypeList, Ext: &eAddAvailabilityZonesOutput_AvailabilityZones})
-var sModifyLoadBalancerAttributesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyLoadBalancerAttributesInput, Members: &mModifyLoadBalancerAttributesInput, Type: smithy.ShapeTypeStructure, Ext: &eModifyLoadBalancerAttributesInput})
-var sModifyLoadBalancerAttributesInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eModifyLoadBalancerAttributesInput_LoadBalancerName})
-var sModifyLoadBalancerAttributesInput_LoadBalancerAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerAttributes", ID: &iLoadBalancerAttributes, Members: &mLoadBalancerAttributes, Type: smithy.ShapeTypeStructure, Ext: &eModifyLoadBalancerAttributesInput_LoadBalancerAttributes})
-var sModifyLoadBalancerAttributesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModifyLoadBalancerAttributesOutput, Members: &mModifyLoadBalancerAttributesOutput, Type: smithy.ShapeTypeStructure, Ext: &eModifyLoadBalancerAttributesOutput})
-var sModifyLoadBalancerAttributesOutput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eModifyLoadBalancerAttributesOutput_LoadBalancerName})
-var sModifyLoadBalancerAttributesOutput_LoadBalancerAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerAttributes", ID: &iLoadBalancerAttributes, Members: &mLoadBalancerAttributes, Type: smithy.ShapeTypeStructure, Ext: &eModifyLoadBalancerAttributesOutput_LoadBalancerAttributes})
-var sRegisterEndPointsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterEndPointsInput, Members: &mRegisterEndPointsInput, Type: smithy.ShapeTypeStructure, Ext: &eRegisterEndPointsInput})
-var sRegisterEndPointsInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eRegisterEndPointsInput_LoadBalancerName})
-var sRegisterEndPointsInput_Instances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Instances", ID: &i_Instances, Members: &m_Instances, Type: smithy.ShapeTypeList, Ext: &eRegisterEndPointsInput_Instances})
-var sRegisterEndPointsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterEndPointsOutput, Members: &mRegisterEndPointsOutput, Type: smithy.ShapeTypeStructure, Ext: &eRegisterEndPointsOutput})
-var sRegisterEndPointsOutput_Instances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Instances", ID: &i_Instances, Members: &m_Instances, Type: smithy.ShapeTypeList, Ext: &eRegisterEndPointsOutput_Instances})
-var sRemoveTagsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsInput, Members: &mRemoveTagsInput, Type: smithy.ShapeTypeStructure, Ext: &eRemoveTagsInput})
-var sRemoveTagsInput_LoadBalancerNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerNames", ID: &i_LoadBalancerNames, Members: &m_LoadBalancerNames, Type: smithy.ShapeTypeList, Ext: &eRemoveTagsInput_LoadBalancerNames})
-var sRemoveTagsInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eRemoveTagsInput_Tags})
-var sRemoveTagsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsOutput, Type: smithy.ShapeTypeStructure, Ext: &eRemoveTagsOutput})
-var sSetLoadBalancerListenerSSLCertificateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetLoadBalancerListenerSSLCertificateInput, Members: &mSetLoadBalancerListenerSSLCertificateInput, Type: smithy.ShapeTypeStructure, Ext: &eSetLoadBalancerListenerSSLCertificateInput})
-var sSetLoadBalancerListenerSSLCertificateInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eSetLoadBalancerListenerSSLCertificateInput_LoadBalancerName})
-var sSetLoadBalancerListenerSSLCertificateInput_LoadBalancerPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerPort", ID: &i_AccessPointPort, Type: smithy.ShapeTypeInteger, Ext: &eSetLoadBalancerListenerSSLCertificateInput_LoadBalancerPort})
-var sSetLoadBalancerListenerSSLCertificateInput_SSLCertificateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSLCertificateId", ID: &i_SSLCertificateId, Type: smithy.ShapeTypeString, Ext: &eSetLoadBalancerListenerSSLCertificateInput_SSLCertificateId})
-var sSetLoadBalancerListenerSSLCertificateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetLoadBalancerListenerSSLCertificateOutput, Type: smithy.ShapeTypeStructure, Ext: &eSetLoadBalancerListenerSSLCertificateOutput})
-var sSetLoadBalancerPoliciesForBackendServerInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetLoadBalancerPoliciesForBackendServerInput, Members: &mSetLoadBalancerPoliciesForBackendServerInput, Type: smithy.ShapeTypeStructure, Ext: &eSetLoadBalancerPoliciesForBackendServerInput})
-var sSetLoadBalancerPoliciesForBackendServerInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eSetLoadBalancerPoliciesForBackendServerInput_LoadBalancerName})
-var sSetLoadBalancerPoliciesForBackendServerInput_InstancePort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstancePort", ID: &i_EndPointPort, Type: smithy.ShapeTypeInteger, Ext: &eSetLoadBalancerPoliciesForBackendServerInput_InstancePort})
-var sSetLoadBalancerPoliciesForBackendServerInput_PolicyNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyNames", ID: &i_PolicyNames, Members: &m_PolicyNames, Type: smithy.ShapeTypeList, Ext: &eSetLoadBalancerPoliciesForBackendServerInput_PolicyNames})
-var sSetLoadBalancerPoliciesForBackendServerOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetLoadBalancerPoliciesForBackendServerOutput, Type: smithy.ShapeTypeStructure, Ext: &eSetLoadBalancerPoliciesForBackendServerOutput})
-var sSetLoadBalancerPoliciesOfListenerInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetLoadBalancerPoliciesOfListenerInput, Members: &mSetLoadBalancerPoliciesOfListenerInput, Type: smithy.ShapeTypeStructure, Ext: &eSetLoadBalancerPoliciesOfListenerInput})
-var sSetLoadBalancerPoliciesOfListenerInput_LoadBalancerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerName", ID: &i_AccessPointName, Type: smithy.ShapeTypeString, Ext: &eSetLoadBalancerPoliciesOfListenerInput_LoadBalancerName})
-var sSetLoadBalancerPoliciesOfListenerInput_LoadBalancerPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LoadBalancerPort", ID: &i_AccessPointPort, Type: smithy.ShapeTypeInteger, Ext: &eSetLoadBalancerPoliciesOfListenerInput_LoadBalancerPort})
-var sSetLoadBalancerPoliciesOfListenerInput_PolicyNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyNames", ID: &i_PolicyNames, Members: &m_PolicyNames, Type: smithy.ShapeTypeList, Ext: &eSetLoadBalancerPoliciesOfListenerInput_PolicyNames})
-var sSetLoadBalancerPoliciesOfListenerOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetLoadBalancerPoliciesOfListenerOutput, Type: smithy.ShapeTypeStructure, Ext: &eSetLoadBalancerPoliciesOfListenerOutput})
-
-var AddTags = &sAddTags
-
-var ApplySecurityGroupsToLoadBalancer = &sApplySecurityGroupsToLoadBalancer
-
-var AttachLoadBalancerToSubnets = &sAttachLoadBalancerToSubnets
-
-var ConfigureHealthCheck = &sConfigureHealthCheck
-
-var CreateAppCookieStickinessPolicy = &sCreateAppCookieStickinessPolicy
-
-var CreateLBCookieStickinessPolicy = &sCreateLBCookieStickinessPolicy
-
-var CreateLoadBalancer = &sCreateLoadBalancer
-
-var CreateLoadBalancerListeners = &sCreateLoadBalancerListeners
-
-var CreateLoadBalancerPolicy = &sCreateLoadBalancerPolicy
-
-var DeleteLoadBalancer = &sDeleteLoadBalancer
-
-var DeleteLoadBalancerListeners = &sDeleteLoadBalancerListeners
-
-var DeleteLoadBalancerPolicy = &sDeleteLoadBalancerPolicy
-
-var DeregisterInstancesFromLoadBalancer = &sDeregisterInstancesFromLoadBalancer
-
-var DescribeAccountLimits = &sDescribeAccountLimits
-
-var DescribeInstanceHealth = &sDescribeInstanceHealth
-
-var DescribeLoadBalancerAttributes = &sDescribeLoadBalancerAttributes
-
-var DescribeLoadBalancerPolicies = &sDescribeLoadBalancerPolicies
-
-var DescribeLoadBalancerPolicyTypes = &sDescribeLoadBalancerPolicyTypes
-
-var DescribeLoadBalancers = &sDescribeLoadBalancers
-
-var DescribeTags = &sDescribeTags
-
-var DetachLoadBalancerFromSubnets = &sDetachLoadBalancerFromSubnets
-
-var DisableAvailabilityZonesForLoadBalancer = &sDisableAvailabilityZonesForLoadBalancer
-
-var EnableAvailabilityZonesForLoadBalancer = &sEnableAvailabilityZonesForLoadBalancer
-
-var ModifyLoadBalancerAttributes = &sModifyLoadBalancerAttributes
-
-var RegisterInstancesWithLoadBalancer = &sRegisterInstancesWithLoadBalancer
-
-var RemoveTags = &sRemoveTags
-
-var SetLoadBalancerListenerSSLCertificate = &sSetLoadBalancerListenerSSLCertificate
-
-var SetLoadBalancerPoliciesForBackendServer = &sSetLoadBalancerPoliciesForBackendServer
-
-var SetLoadBalancerPoliciesOfListener = &sSetLoadBalancerPoliciesOfListener
-
-var _ElasticLoadBalancing_v7 = &s_ElasticLoadBalancing_v7
-
-var AccessLog = &sAccessLog
-var AccessLog_Enabled = &sAccessLog_Enabled
-var AccessLog_S3BucketName = &sAccessLog_S3BucketName
-var AccessLog_EmitInterval = &sAccessLog_EmitInterval
-var AccessLog_S3BucketPrefix = &sAccessLog_S3BucketPrefix
-
-var _AccessLogEnabled = &s_AccessLogEnabled
-
-var _AccessLogInterval = &s_AccessLogInterval
-
-var _AccessLogPrefix = &s_AccessLogPrefix
-
-var _AccessPointName = &s_AccessPointName
-
-var AccessPointNotFoundException = &sAccessPointNotFoundException
-var AccessPointNotFoundException_Message = &sAccessPointNotFoundException_Message
-
-var _AccessPointPort = &s_AccessPointPort
-
-var AdditionalAttribute = &sAdditionalAttribute
-var AdditionalAttribute_Key = &sAdditionalAttribute_Key
-var AdditionalAttribute_Value = &sAdditionalAttribute_Value
-
-var _AdditionalAttributeKey = &s_AdditionalAttributeKey
-
-var _AdditionalAttributes = &s_AdditionalAttributes
-var _AdditionalAttributes_member = &s_AdditionalAttributes_member
-
-var _AdditionalAttributeValue = &s_AdditionalAttributeValue
-
-var _AppCookieStickinessPolicies = &s_AppCookieStickinessPolicies
-var _AppCookieStickinessPolicies_member = &s_AppCookieStickinessPolicies_member
-
-var AppCookieStickinessPolicy = &sAppCookieStickinessPolicy
-var AppCookieStickinessPolicy_PolicyName = &sAppCookieStickinessPolicy_PolicyName
-var AppCookieStickinessPolicy_CookieName = &sAppCookieStickinessPolicy_CookieName
-
-var _AttributeName = &s_AttributeName
-
-var _AttributeType = &s_AttributeType
-
-var _AttributeValue = &s_AttributeValue
-
-var _AvailabilityZone = &s_AvailabilityZone
-
-var _AvailabilityZones = &s_AvailabilityZones
-var _AvailabilityZones_member = &s_AvailabilityZones_member
-
-var BackendServerDescription = &sBackendServerDescription
-var BackendServerDescription_InstancePort = &sBackendServerDescription_InstancePort
-var BackendServerDescription_PolicyNames = &sBackendServerDescription_PolicyNames
-
-var _BackendServerDescriptions = &s_BackendServerDescriptions
-var _BackendServerDescriptions_member = &s_BackendServerDescriptions_member
-
-var _Cardinality = &s_Cardinality
-
-var CertificateNotFoundException = &sCertificateNotFoundException
-var CertificateNotFoundException_Message = &sCertificateNotFoundException_Message
-
-var ConnectionDraining = &sConnectionDraining
-var ConnectionDraining_Enabled = &sConnectionDraining_Enabled
-var ConnectionDraining_Timeout = &sConnectionDraining_Timeout
-
-var _ConnectionDrainingEnabled = &s_ConnectionDrainingEnabled
-
-var _ConnectionDrainingTimeout = &s_ConnectionDrainingTimeout
-
-var ConnectionSettings = &sConnectionSettings
-var ConnectionSettings_IdleTimeout = &sConnectionSettings_IdleTimeout
-
-var _CookieExpirationPeriod = &s_CookieExpirationPeriod
-
-var _CookieName = &s_CookieName
-
-var _CreatedTime = &s_CreatedTime
-
-var CrossZoneLoadBalancing = &sCrossZoneLoadBalancing
-var CrossZoneLoadBalancing_Enabled = &sCrossZoneLoadBalancing_Enabled
-
-var _CrossZoneLoadBalancingEnabled = &s_CrossZoneLoadBalancingEnabled
-
-var _DefaultValue = &s_DefaultValue
-
-var DependencyThrottleException = &sDependencyThrottleException
-var DependencyThrottleException_Message = &sDependencyThrottleException_Message
-
-var _Description = &s_Description
-
-var _DNSName = &s_DNSName
-
-var DuplicateAccessPointNameException = &sDuplicateAccessPointNameException
-var DuplicateAccessPointNameException_Message = &sDuplicateAccessPointNameException_Message
-
-var DuplicateListenerException = &sDuplicateListenerException
-var DuplicateListenerException_Message = &sDuplicateListenerException_Message
-
-var DuplicatePolicyNameException = &sDuplicatePolicyNameException
-var DuplicatePolicyNameException_Message = &sDuplicatePolicyNameException_Message
-
-var DuplicateTagKeysException = &sDuplicateTagKeysException
-var DuplicateTagKeysException_Message = &sDuplicateTagKeysException_Message
-
-var _EndPointPort = &s_EndPointPort
-
-var _ErrorDescription = &s_ErrorDescription
-
-var HealthCheck = &sHealthCheck
-var HealthCheck_Target = &sHealthCheck_Target
-var HealthCheck_Interval = &sHealthCheck_Interval
-var HealthCheck_Timeout = &sHealthCheck_Timeout
-var HealthCheck_UnhealthyThreshold = &sHealthCheck_UnhealthyThreshold
-var HealthCheck_HealthyThreshold = &sHealthCheck_HealthyThreshold
-
-var _HealthCheckInterval = &s_HealthCheckInterval
-
-var _HealthCheckTarget = &s_HealthCheckTarget
-
-var _HealthCheckTimeout = &s_HealthCheckTimeout
-
-var _HealthyThreshold = &s_HealthyThreshold
-
-var _IdleTimeout = &s_IdleTimeout
-
-var Instance = &sInstance
-var Instance_InstanceId = &sInstance_InstanceId
-
-var _InstanceId = &s_InstanceId
-
-var _InstancePort = &s_InstancePort
-
-var _Instances = &s_Instances
-var _Instances_member = &s_Instances_member
-
-var InstanceState = &sInstanceState
-var InstanceState_InstanceId = &sInstanceState_InstanceId
-var InstanceState_State = &sInstanceState_State
-var InstanceState_ReasonCode = &sInstanceState_ReasonCode
-var InstanceState_Description = &sInstanceState_Description
-
-var _InstanceStates = &s_InstanceStates
-var _InstanceStates_member = &s_InstanceStates_member
-
-var InvalidConfigurationRequestException = &sInvalidConfigurationRequestException
-var InvalidConfigurationRequestException_Message = &sInvalidConfigurationRequestException_Message
-
-var InvalidEndPointException = &sInvalidEndPointException
-var InvalidEndPointException_Message = &sInvalidEndPointException_Message
-
-var InvalidSchemeException = &sInvalidSchemeException
-var InvalidSchemeException_Message = &sInvalidSchemeException_Message
-
-var InvalidSecurityGroupException = &sInvalidSecurityGroupException
-var InvalidSecurityGroupException_Message = &sInvalidSecurityGroupException_Message
-
-var InvalidSubnetException = &sInvalidSubnetException
-var InvalidSubnetException_Message = &sInvalidSubnetException_Message
-
-var _LBCookieStickinessPolicies = &s_LBCookieStickinessPolicies
-var _LBCookieStickinessPolicies_member = &s_LBCookieStickinessPolicies_member
-
-var LBCookieStickinessPolicy = &sLBCookieStickinessPolicy
-var LBCookieStickinessPolicy_PolicyName = &sLBCookieStickinessPolicy_PolicyName
-var LBCookieStickinessPolicy_CookieExpirationPeriod = &sLBCookieStickinessPolicy_CookieExpirationPeriod
-
-var Limit = &sLimit
-var Limit_Name = &sLimit_Name
-var Limit_Max = &sLimit_Max
-
-var _Limits = &s_Limits
-var _Limits_member = &s_Limits_member
-
-var Listener = &sListener
-var Listener_Protocol = &sListener_Protocol
-var Listener_LoadBalancerPort = &sListener_LoadBalancerPort
-var Listener_InstanceProtocol = &sListener_InstanceProtocol
-var Listener_InstancePort = &sListener_InstancePort
-var Listener_SSLCertificateId = &sListener_SSLCertificateId
-
-var ListenerDescription = &sListenerDescription
-var ListenerDescription_Listener = &sListenerDescription_Listener
-var ListenerDescription_PolicyNames = &sListenerDescription_PolicyNames
-
-var _ListenerDescriptions = &s_ListenerDescriptions
-var _ListenerDescriptions_member = &s_ListenerDescriptions_member
-
-var ListenerNotFoundException = &sListenerNotFoundException
-var ListenerNotFoundException_Message = &sListenerNotFoundException_Message
-
-var _Listeners = &s_Listeners
-var _Listeners_member = &s_Listeners_member
-
-var LoadBalancerAttributeNotFoundException = &sLoadBalancerAttributeNotFoundException
-var LoadBalancerAttributeNotFoundException_Message = &sLoadBalancerAttributeNotFoundException_Message
-
-var LoadBalancerAttributes = &sLoadBalancerAttributes
-var LoadBalancerAttributes_CrossZoneLoadBalancing = &sLoadBalancerAttributes_CrossZoneLoadBalancing
-var LoadBalancerAttributes_AccessLog = &sLoadBalancerAttributes_AccessLog
-var LoadBalancerAttributes_ConnectionDraining = &sLoadBalancerAttributes_ConnectionDraining
-var LoadBalancerAttributes_ConnectionSettings = &sLoadBalancerAttributes_ConnectionSettings
-var LoadBalancerAttributes_AdditionalAttributes = &sLoadBalancerAttributes_AdditionalAttributes
-
-var LoadBalancerDescription = &sLoadBalancerDescription
-var LoadBalancerDescription_LoadBalancerName = &sLoadBalancerDescription_LoadBalancerName
-var LoadBalancerDescription_DNSName = &sLoadBalancerDescription_DNSName
-var LoadBalancerDescription_CanonicalHostedZoneName = &sLoadBalancerDescription_CanonicalHostedZoneName
-var LoadBalancerDescription_CanonicalHostedZoneNameID = &sLoadBalancerDescription_CanonicalHostedZoneNameID
-var LoadBalancerDescription_ListenerDescriptions = &sLoadBalancerDescription_ListenerDescriptions
-var LoadBalancerDescription_Policies = &sLoadBalancerDescription_Policies
-var LoadBalancerDescription_BackendServerDescriptions = &sLoadBalancerDescription_BackendServerDescriptions
-var LoadBalancerDescription_AvailabilityZones = &sLoadBalancerDescription_AvailabilityZones
-var LoadBalancerDescription_Subnets = &sLoadBalancerDescription_Subnets
-var LoadBalancerDescription_VPCId = &sLoadBalancerDescription_VPCId
-var LoadBalancerDescription_Instances = &sLoadBalancerDescription_Instances
-var LoadBalancerDescription_HealthCheck = &sLoadBalancerDescription_HealthCheck
-var LoadBalancerDescription_SourceSecurityGroup = &sLoadBalancerDescription_SourceSecurityGroup
-var LoadBalancerDescription_SecurityGroups = &sLoadBalancerDescription_SecurityGroups
-var LoadBalancerDescription_CreatedTime = &sLoadBalancerDescription_CreatedTime
-var LoadBalancerDescription_Scheme = &sLoadBalancerDescription_Scheme
-
-var _LoadBalancerDescriptions = &s_LoadBalancerDescriptions
-var _LoadBalancerDescriptions_member = &s_LoadBalancerDescriptions_member
-
-var _LoadBalancerNames = &s_LoadBalancerNames
-var _LoadBalancerNames_member = &s_LoadBalancerNames_member
-
-var _LoadBalancerNamesMax20 = &s_LoadBalancerNamesMax20
-var _LoadBalancerNamesMax20_member = &s_LoadBalancerNamesMax20_member
-
-var _LoadBalancerScheme = &s_LoadBalancerScheme
-
-var _Marker = &s_Marker
-
-var _Max = &s_Max
-
-var _Name = &s_Name
-
-var OperationNotPermittedException = &sOperationNotPermittedException
-var OperationNotPermittedException_Message = &sOperationNotPermittedException_Message
-
-var _PageSize = &s_PageSize
-
-var Policies = &sPolicies
-var Policies_AppCookieStickinessPolicies = &sPolicies_AppCookieStickinessPolicies
-var Policies_LBCookieStickinessPolicies = &sPolicies_LBCookieStickinessPolicies
-var Policies_OtherPolicies = &sPolicies_OtherPolicies
-
-var PolicyAttribute = &sPolicyAttribute
-var PolicyAttribute_AttributeName = &sPolicyAttribute_AttributeName
-var PolicyAttribute_AttributeValue = &sPolicyAttribute_AttributeValue
-
-var PolicyAttributeDescription = &sPolicyAttributeDescription
-var PolicyAttributeDescription_AttributeName = &sPolicyAttributeDescription_AttributeName
-var PolicyAttributeDescription_AttributeValue = &sPolicyAttributeDescription_AttributeValue
-
-var _PolicyAttributeDescriptions = &s_PolicyAttributeDescriptions
-var _PolicyAttributeDescriptions_member = &s_PolicyAttributeDescriptions_member
-
-var _PolicyAttributes = &s_PolicyAttributes
-var _PolicyAttributes_member = &s_PolicyAttributes_member
-
-var PolicyAttributeTypeDescription = &sPolicyAttributeTypeDescription
-var PolicyAttributeTypeDescription_AttributeName = &sPolicyAttributeTypeDescription_AttributeName
-var PolicyAttributeTypeDescription_AttributeType = &sPolicyAttributeTypeDescription_AttributeType
-var PolicyAttributeTypeDescription_Description = &sPolicyAttributeTypeDescription_Description
-var PolicyAttributeTypeDescription_DefaultValue = &sPolicyAttributeTypeDescription_DefaultValue
-var PolicyAttributeTypeDescription_Cardinality = &sPolicyAttributeTypeDescription_Cardinality
-
-var _PolicyAttributeTypeDescriptions = &s_PolicyAttributeTypeDescriptions
-var _PolicyAttributeTypeDescriptions_member = &s_PolicyAttributeTypeDescriptions_member
-
-var PolicyDescription = &sPolicyDescription
-var PolicyDescription_PolicyName = &sPolicyDescription_PolicyName
-var PolicyDescription_PolicyTypeName = &sPolicyDescription_PolicyTypeName
-var PolicyDescription_PolicyAttributeDescriptions = &sPolicyDescription_PolicyAttributeDescriptions
-
-var _PolicyDescriptions = &s_PolicyDescriptions
-var _PolicyDescriptions_member = &s_PolicyDescriptions_member
-
-var _PolicyName = &s_PolicyName
-
-var _PolicyNames = &s_PolicyNames
-var _PolicyNames_member = &s_PolicyNames_member
-
-var PolicyNotFoundException = &sPolicyNotFoundException
-var PolicyNotFoundException_Message = &sPolicyNotFoundException_Message
-
-var PolicyTypeDescription = &sPolicyTypeDescription
-var PolicyTypeDescription_PolicyTypeName = &sPolicyTypeDescription_PolicyTypeName
-var PolicyTypeDescription_Description = &sPolicyTypeDescription_Description
-var PolicyTypeDescription_PolicyAttributeTypeDescriptions = &sPolicyTypeDescription_PolicyAttributeTypeDescriptions
-
-var _PolicyTypeDescriptions = &s_PolicyTypeDescriptions
-var _PolicyTypeDescriptions_member = &s_PolicyTypeDescriptions_member
-
-var _PolicyTypeName = &s_PolicyTypeName
-
-var _PolicyTypeNames = &s_PolicyTypeNames
-var _PolicyTypeNames_member = &s_PolicyTypeNames_member
-
-var PolicyTypeNotFoundException = &sPolicyTypeNotFoundException
-var PolicyTypeNotFoundException_Message = &sPolicyTypeNotFoundException_Message
-
-var _Ports = &s_Ports
-var _Ports_member = &s_Ports_member
-
-var _Protocol = &s_Protocol
-
-var _ReasonCode = &s_ReasonCode
-
-var _S3BucketName = &s_S3BucketName
-
-var _SecurityGroupId = &s_SecurityGroupId
-
-var _SecurityGroupName = &s_SecurityGroupName
-
-var _SecurityGroupOwnerAlias = &s_SecurityGroupOwnerAlias
-
-var _SecurityGroups = &s_SecurityGroups
-var _SecurityGroups_member = &s_SecurityGroups_member
-
-var SourceSecurityGroup = &sSourceSecurityGroup
-var SourceSecurityGroup_OwnerAlias = &sSourceSecurityGroup_OwnerAlias
-var SourceSecurityGroup_GroupName = &sSourceSecurityGroup_GroupName
-
-var _SSLCertificateId = &s_SSLCertificateId
-
-var _State = &s_State
-
-var _SubnetId = &s_SubnetId
-
-var SubnetNotFoundException = &sSubnetNotFoundException
-var SubnetNotFoundException_Message = &sSubnetNotFoundException_Message
-
-var _Subnets = &s_Subnets
-var _Subnets_member = &s_Subnets_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var TagDescription = &sTagDescription
-var TagDescription_LoadBalancerName = &sTagDescription_LoadBalancerName
-var TagDescription_Tags = &sTagDescription_Tags
-
-var _TagDescriptions = &s_TagDescriptions
-var _TagDescriptions_member = &s_TagDescriptions_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var TagKeyOnly = &sTagKeyOnly
-var TagKeyOnly_Key = &sTagKeyOnly_Key
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var TooManyAccessPointsException = &sTooManyAccessPointsException
-var TooManyAccessPointsException_Message = &sTooManyAccessPointsException_Message
-
-var TooManyPoliciesException = &sTooManyPoliciesException
-var TooManyPoliciesException_Message = &sTooManyPoliciesException_Message
-
-var TooManyTagsException = &sTooManyTagsException
-var TooManyTagsException_Message = &sTooManyTagsException_Message
-
-var _UnhealthyThreshold = &s_UnhealthyThreshold
-
-var UnsupportedProtocolException = &sUnsupportedProtocolException
-var UnsupportedProtocolException_Message = &sUnsupportedProtocolException_Message
-
-var _VPCId = &s_VPCId
-
-var AddTagsInput = &sAddTagsInput
-var AddTagsInput_LoadBalancerNames = &sAddTagsInput_LoadBalancerNames
-var AddTagsInput_Tags = &sAddTagsInput_Tags
-
-var AddTagsOutput = &sAddTagsOutput
-
-var ApplySecurityGroupsToLoadBalancerInput = &sApplySecurityGroupsToLoadBalancerInput
-var ApplySecurityGroupsToLoadBalancerInput_LoadBalancerName = &sApplySecurityGroupsToLoadBalancerInput_LoadBalancerName
-var ApplySecurityGroupsToLoadBalancerInput_SecurityGroups = &sApplySecurityGroupsToLoadBalancerInput_SecurityGroups
-
-var ApplySecurityGroupsToLoadBalancerOutput = &sApplySecurityGroupsToLoadBalancerOutput
-var ApplySecurityGroupsToLoadBalancerOutput_SecurityGroups = &sApplySecurityGroupsToLoadBalancerOutput_SecurityGroups
-
-var AttachLoadBalancerToSubnetsInput = &sAttachLoadBalancerToSubnetsInput
-var AttachLoadBalancerToSubnetsInput_LoadBalancerName = &sAttachLoadBalancerToSubnetsInput_LoadBalancerName
-var AttachLoadBalancerToSubnetsInput_Subnets = &sAttachLoadBalancerToSubnetsInput_Subnets
-
-var AttachLoadBalancerToSubnetsOutput = &sAttachLoadBalancerToSubnetsOutput
-var AttachLoadBalancerToSubnetsOutput_Subnets = &sAttachLoadBalancerToSubnetsOutput_Subnets
-
-var ConfigureHealthCheckInput = &sConfigureHealthCheckInput
-var ConfigureHealthCheckInput_LoadBalancerName = &sConfigureHealthCheckInput_LoadBalancerName
-var ConfigureHealthCheckInput_HealthCheck = &sConfigureHealthCheckInput_HealthCheck
-
-var ConfigureHealthCheckOutput = &sConfigureHealthCheckOutput
-var ConfigureHealthCheckOutput_HealthCheck = &sConfigureHealthCheckOutput_HealthCheck
-
-var CreateAppCookieStickinessPolicyInput = &sCreateAppCookieStickinessPolicyInput
-var CreateAppCookieStickinessPolicyInput_LoadBalancerName = &sCreateAppCookieStickinessPolicyInput_LoadBalancerName
-var CreateAppCookieStickinessPolicyInput_PolicyName = &sCreateAppCookieStickinessPolicyInput_PolicyName
-var CreateAppCookieStickinessPolicyInput_CookieName = &sCreateAppCookieStickinessPolicyInput_CookieName
-
-var CreateAppCookieStickinessPolicyOutput = &sCreateAppCookieStickinessPolicyOutput
-
-var CreateLBCookieStickinessPolicyInput = &sCreateLBCookieStickinessPolicyInput
-var CreateLBCookieStickinessPolicyInput_LoadBalancerName = &sCreateLBCookieStickinessPolicyInput_LoadBalancerName
-var CreateLBCookieStickinessPolicyInput_PolicyName = &sCreateLBCookieStickinessPolicyInput_PolicyName
-var CreateLBCookieStickinessPolicyInput_CookieExpirationPeriod = &sCreateLBCookieStickinessPolicyInput_CookieExpirationPeriod
-
-var CreateLBCookieStickinessPolicyOutput = &sCreateLBCookieStickinessPolicyOutput
-
-var CreateAccessPointInput = &sCreateAccessPointInput
-var CreateAccessPointInput_LoadBalancerName = &sCreateAccessPointInput_LoadBalancerName
-var CreateAccessPointInput_Listeners = &sCreateAccessPointInput_Listeners
-var CreateAccessPointInput_AvailabilityZones = &sCreateAccessPointInput_AvailabilityZones
-var CreateAccessPointInput_Subnets = &sCreateAccessPointInput_Subnets
-var CreateAccessPointInput_SecurityGroups = &sCreateAccessPointInput_SecurityGroups
-var CreateAccessPointInput_Scheme = &sCreateAccessPointInput_Scheme
-var CreateAccessPointInput_Tags = &sCreateAccessPointInput_Tags
-
-var CreateLoadBalancerListenerInput = &sCreateLoadBalancerListenerInput
-var CreateLoadBalancerListenerInput_LoadBalancerName = &sCreateLoadBalancerListenerInput_LoadBalancerName
-var CreateLoadBalancerListenerInput_Listeners = &sCreateLoadBalancerListenerInput_Listeners
-
-var CreateLoadBalancerListenerOutput = &sCreateLoadBalancerListenerOutput
-
-var CreateAccessPointOutput = &sCreateAccessPointOutput
-var CreateAccessPointOutput_DNSName = &sCreateAccessPointOutput_DNSName
-
-var CreateLoadBalancerPolicyInput = &sCreateLoadBalancerPolicyInput
-var CreateLoadBalancerPolicyInput_LoadBalancerName = &sCreateLoadBalancerPolicyInput_LoadBalancerName
-var CreateLoadBalancerPolicyInput_PolicyName = &sCreateLoadBalancerPolicyInput_PolicyName
-var CreateLoadBalancerPolicyInput_PolicyTypeName = &sCreateLoadBalancerPolicyInput_PolicyTypeName
-var CreateLoadBalancerPolicyInput_PolicyAttributes = &sCreateLoadBalancerPolicyInput_PolicyAttributes
-
-var CreateLoadBalancerPolicyOutput = &sCreateLoadBalancerPolicyOutput
-
-var DeleteAccessPointInput = &sDeleteAccessPointInput
-var DeleteAccessPointInput_LoadBalancerName = &sDeleteAccessPointInput_LoadBalancerName
-
-var DeleteLoadBalancerListenerInput = &sDeleteLoadBalancerListenerInput
-var DeleteLoadBalancerListenerInput_LoadBalancerName = &sDeleteLoadBalancerListenerInput_LoadBalancerName
-var DeleteLoadBalancerListenerInput_LoadBalancerPorts = &sDeleteLoadBalancerListenerInput_LoadBalancerPorts
-
-var DeleteLoadBalancerListenerOutput = &sDeleteLoadBalancerListenerOutput
-
-var DeleteAccessPointOutput = &sDeleteAccessPointOutput
-
-var DeleteLoadBalancerPolicyInput = &sDeleteLoadBalancerPolicyInput
-var DeleteLoadBalancerPolicyInput_LoadBalancerName = &sDeleteLoadBalancerPolicyInput_LoadBalancerName
-var DeleteLoadBalancerPolicyInput_PolicyName = &sDeleteLoadBalancerPolicyInput_PolicyName
-
-var DeleteLoadBalancerPolicyOutput = &sDeleteLoadBalancerPolicyOutput
-
-var DeregisterEndPointsInput = &sDeregisterEndPointsInput
-var DeregisterEndPointsInput_LoadBalancerName = &sDeregisterEndPointsInput_LoadBalancerName
-var DeregisterEndPointsInput_Instances = &sDeregisterEndPointsInput_Instances
-
-var DeregisterEndPointsOutput = &sDeregisterEndPointsOutput
-var DeregisterEndPointsOutput_Instances = &sDeregisterEndPointsOutput_Instances
-
-var DescribeAccountLimitsInput = &sDescribeAccountLimitsInput
-var DescribeAccountLimitsInput_Marker = &sDescribeAccountLimitsInput_Marker
-var DescribeAccountLimitsInput_PageSize = &sDescribeAccountLimitsInput_PageSize
-
-var DescribeAccountLimitsOutput = &sDescribeAccountLimitsOutput
-var DescribeAccountLimitsOutput_Limits = &sDescribeAccountLimitsOutput_Limits
-var DescribeAccountLimitsOutput_NextMarker = &sDescribeAccountLimitsOutput_NextMarker
-
-var DescribeEndPointStateInput = &sDescribeEndPointStateInput
-var DescribeEndPointStateInput_LoadBalancerName = &sDescribeEndPointStateInput_LoadBalancerName
-var DescribeEndPointStateInput_Instances = &sDescribeEndPointStateInput_Instances
-
-var DescribeEndPointStateOutput = &sDescribeEndPointStateOutput
-var DescribeEndPointStateOutput_InstanceStates = &sDescribeEndPointStateOutput_InstanceStates
-
-var DescribeLoadBalancerAttributesInput = &sDescribeLoadBalancerAttributesInput
-var DescribeLoadBalancerAttributesInput_LoadBalancerName = &sDescribeLoadBalancerAttributesInput_LoadBalancerName
-
-var DescribeLoadBalancerAttributesOutput = &sDescribeLoadBalancerAttributesOutput
-var DescribeLoadBalancerAttributesOutput_LoadBalancerAttributes = &sDescribeLoadBalancerAttributesOutput_LoadBalancerAttributes
-
-var DescribeLoadBalancerPoliciesInput = &sDescribeLoadBalancerPoliciesInput
-var DescribeLoadBalancerPoliciesInput_LoadBalancerName = &sDescribeLoadBalancerPoliciesInput_LoadBalancerName
-var DescribeLoadBalancerPoliciesInput_PolicyNames = &sDescribeLoadBalancerPoliciesInput_PolicyNames
-
-var DescribeLoadBalancerPoliciesOutput = &sDescribeLoadBalancerPoliciesOutput
-var DescribeLoadBalancerPoliciesOutput_PolicyDescriptions = &sDescribeLoadBalancerPoliciesOutput_PolicyDescriptions
-
-var DescribeLoadBalancerPolicyTypesInput = &sDescribeLoadBalancerPolicyTypesInput
-var DescribeLoadBalancerPolicyTypesInput_PolicyTypeNames = &sDescribeLoadBalancerPolicyTypesInput_PolicyTypeNames
-
-var DescribeLoadBalancerPolicyTypesOutput = &sDescribeLoadBalancerPolicyTypesOutput
-var DescribeLoadBalancerPolicyTypesOutput_PolicyTypeDescriptions = &sDescribeLoadBalancerPolicyTypesOutput_PolicyTypeDescriptions
-
-var DescribeAccessPointsInput = &sDescribeAccessPointsInput
-var DescribeAccessPointsInput_LoadBalancerNames = &sDescribeAccessPointsInput_LoadBalancerNames
-var DescribeAccessPointsInput_Marker = &sDescribeAccessPointsInput_Marker
-var DescribeAccessPointsInput_PageSize = &sDescribeAccessPointsInput_PageSize
-
-var DescribeAccessPointsOutput = &sDescribeAccessPointsOutput
-var DescribeAccessPointsOutput_LoadBalancerDescriptions = &sDescribeAccessPointsOutput_LoadBalancerDescriptions
-var DescribeAccessPointsOutput_NextMarker = &sDescribeAccessPointsOutput_NextMarker
-
-var DescribeTagsInput = &sDescribeTagsInput
-var DescribeTagsInput_LoadBalancerNames = &sDescribeTagsInput_LoadBalancerNames
-
-var DescribeTagsOutput = &sDescribeTagsOutput
-var DescribeTagsOutput_TagDescriptions = &sDescribeTagsOutput_TagDescriptions
-
-var DetachLoadBalancerFromSubnetsInput = &sDetachLoadBalancerFromSubnetsInput
-var DetachLoadBalancerFromSubnetsInput_LoadBalancerName = &sDetachLoadBalancerFromSubnetsInput_LoadBalancerName
-var DetachLoadBalancerFromSubnetsInput_Subnets = &sDetachLoadBalancerFromSubnetsInput_Subnets
-
-var DetachLoadBalancerFromSubnetsOutput = &sDetachLoadBalancerFromSubnetsOutput
-var DetachLoadBalancerFromSubnetsOutput_Subnets = &sDetachLoadBalancerFromSubnetsOutput_Subnets
-
-var RemoveAvailabilityZonesInput = &sRemoveAvailabilityZonesInput
-var RemoveAvailabilityZonesInput_LoadBalancerName = &sRemoveAvailabilityZonesInput_LoadBalancerName
-var RemoveAvailabilityZonesInput_AvailabilityZones = &sRemoveAvailabilityZonesInput_AvailabilityZones
-
-var RemoveAvailabilityZonesOutput = &sRemoveAvailabilityZonesOutput
-var RemoveAvailabilityZonesOutput_AvailabilityZones = &sRemoveAvailabilityZonesOutput_AvailabilityZones
-
-var AddAvailabilityZonesInput = &sAddAvailabilityZonesInput
-var AddAvailabilityZonesInput_LoadBalancerName = &sAddAvailabilityZonesInput_LoadBalancerName
-var AddAvailabilityZonesInput_AvailabilityZones = &sAddAvailabilityZonesInput_AvailabilityZones
-
-var AddAvailabilityZonesOutput = &sAddAvailabilityZonesOutput
-var AddAvailabilityZonesOutput_AvailabilityZones = &sAddAvailabilityZonesOutput_AvailabilityZones
-
-var ModifyLoadBalancerAttributesInput = &sModifyLoadBalancerAttributesInput
-var ModifyLoadBalancerAttributesInput_LoadBalancerName = &sModifyLoadBalancerAttributesInput_LoadBalancerName
-var ModifyLoadBalancerAttributesInput_LoadBalancerAttributes = &sModifyLoadBalancerAttributesInput_LoadBalancerAttributes
-
-var ModifyLoadBalancerAttributesOutput = &sModifyLoadBalancerAttributesOutput
-var ModifyLoadBalancerAttributesOutput_LoadBalancerName = &sModifyLoadBalancerAttributesOutput_LoadBalancerName
-var ModifyLoadBalancerAttributesOutput_LoadBalancerAttributes = &sModifyLoadBalancerAttributesOutput_LoadBalancerAttributes
-
-var RegisterEndPointsInput = &sRegisterEndPointsInput
-var RegisterEndPointsInput_LoadBalancerName = &sRegisterEndPointsInput_LoadBalancerName
-var RegisterEndPointsInput_Instances = &sRegisterEndPointsInput_Instances
-
-var RegisterEndPointsOutput = &sRegisterEndPointsOutput
-var RegisterEndPointsOutput_Instances = &sRegisterEndPointsOutput_Instances
-
-var RemoveTagsInput = &sRemoveTagsInput
-var RemoveTagsInput_LoadBalancerNames = &sRemoveTagsInput_LoadBalancerNames
-var RemoveTagsInput_Tags = &sRemoveTagsInput_Tags
-
-var RemoveTagsOutput = &sRemoveTagsOutput
-
-var SetLoadBalancerListenerSSLCertificateInput = &sSetLoadBalancerListenerSSLCertificateInput
-var SetLoadBalancerListenerSSLCertificateInput_LoadBalancerName = &sSetLoadBalancerListenerSSLCertificateInput_LoadBalancerName
-var SetLoadBalancerListenerSSLCertificateInput_LoadBalancerPort = &sSetLoadBalancerListenerSSLCertificateInput_LoadBalancerPort
-var SetLoadBalancerListenerSSLCertificateInput_SSLCertificateId = &sSetLoadBalancerListenerSSLCertificateInput_SSLCertificateId
-
-var SetLoadBalancerListenerSSLCertificateOutput = &sSetLoadBalancerListenerSSLCertificateOutput
-
-var SetLoadBalancerPoliciesForBackendServerInput = &sSetLoadBalancerPoliciesForBackendServerInput
-var SetLoadBalancerPoliciesForBackendServerInput_LoadBalancerName = &sSetLoadBalancerPoliciesForBackendServerInput_LoadBalancerName
-var SetLoadBalancerPoliciesForBackendServerInput_InstancePort = &sSetLoadBalancerPoliciesForBackendServerInput_InstancePort
-var SetLoadBalancerPoliciesForBackendServerInput_PolicyNames = &sSetLoadBalancerPoliciesForBackendServerInput_PolicyNames
-
-var SetLoadBalancerPoliciesForBackendServerOutput = &sSetLoadBalancerPoliciesForBackendServerOutput
-
-var SetLoadBalancerPoliciesOfListenerInput = &sSetLoadBalancerPoliciesOfListenerInput
-var SetLoadBalancerPoliciesOfListenerInput_LoadBalancerName = &sSetLoadBalancerPoliciesOfListenerInput_LoadBalancerName
-var SetLoadBalancerPoliciesOfListenerInput_LoadBalancerPort = &sSetLoadBalancerPoliciesOfListenerInput_LoadBalancerPort
-var SetLoadBalancerPoliciesOfListenerInput_PolicyNames = &sSetLoadBalancerPoliciesOfListenerInput_PolicyNames
-
-var SetLoadBalancerPoliciesOfListenerOutput = &sSetLoadBalancerPoliciesOfListenerOutput
-
-var ElasticLoadBalancing_v7 = &smithy.ServiceSchema{Schema: &s_ElasticLoadBalancing_v7, Version: "2012-06-01"}
+var sJ5jq = s(&iJ5jq, nil, nil, kO, &eJ5jq)
+var sQbN4 = s(&iQbN4, nil, nil, kO, &eQbN4)
+var so5eW = s(&io5eW, nil, nil, kO, &eo5eW)
+var sqSxy = s(&iqSxy, nil, nil, kO, &eqSxy)
+var sXPGw = s(&iXPGw, nil, nil, kO, &eXPGw)
+var s2vnp = s(&i2vnp, nil, nil, kO, &e2vnp)
+var sBsdo = s(&iBsdo, nil, nil, kO, &eBsdo)
+var sUOWC = s(&iUOWC, nil, nil, kO, &eUOWC)
+var szDWe = s(&izDWe, nil, nil, kO, &ezDWe)
+var sIsDW = s(&iIsDW, nil, nil, kO, &eIsDW)
+var sYjgN = s(&iYjgN, nil, nil, kO, &eYjgN)
+var s0vx7 = s(&i0vx7, nil, nil, kO, &e0vx7)
+var s3X6a = s(&i3X6a, nil, nil, kO, &e3X6a)
+var sEVej = s(&iEVej, nil, nil, kO, &eEVej)
+var sYAZ9 = s(&iYAZ9, nil, nil, kO, &eYAZ9)
+var sOIXP = s(&iOIXP, nil, nil, kO, &eOIXP)
+var sZiFt = s(&iZiFt, nil, nil, kO, &eZiFt)
+var sWzoP = s(&iWzoP, nil, nil, kO, &eWzoP)
+var syMp0 = s(&iyMp0, nil, nil, kO, &eyMp0)
+var sQSk7 = s(&iQSk7, nil, nil, kO, &eQSk7)
+var seSI7 = s(&ieSI7, nil, nil, kO, &eeSI7)
+var sfAOU = s(&ifAOU, nil, nil, kO, &efAOU)
+var seUDk = s(&ieUDk, nil, nil, kO, &eeUDk)
+var sqJgc = s(&iqJgc, nil, nil, kO, &eqJgc)
+var sPfip = s(&iPfip, nil, nil, kO, &ePfip)
+var sFwM0 = s(&iFwM0, nil, nil, kO, &eFwM0)
+var sEbJh = s(&iEbJh, nil, nil, kO, &eEbJh)
+var sTmpc = s(&iTmpc, nil, nil, kO, &eTmpc)
+var sUpRL = s(&iUpRL, nil, nil, kO, &eUpRL)
+var sCHjZ = s(&iCHjZ, nil, &t1, kV, &eCHjZ)
+var svpnb = s(&ivpnb, &mvpnb, nil, kT, &evpnb)
+var s1fBp = f("Enabled", &icUCw, nil, nil, kz, &e1fBp)
+var soI7s = f("S3BucketName", &ioY9E, nil, nil, ks, &eoI7s)
+var sD6cO = f("EmitInterval", &imIis, nil, nil, ki, &eD6cO)
+var sgmXj = f("S3BucketPrefix", &i59kU, nil, nil, ks, &egmXj)
+var scUCw = s(&icUCw, nil, nil, kz, &ecUCw)
+var smIis = s(&imIis, nil, nil, ki, &emIis)
+var s59kU = s(&i59kU, nil, nil, ks, &e59kU)
+var sjpwh = s(&ijpwh, nil, nil, ks, &ejpwh)
+var sDzQL = s(&iDzQL, &mDzQL, &t2, kT, &eDzQL)
+var szb4A = f("Message", &iEE6P, nil, nil, ks, &ezb4A)
+var sk9pC = s(&ik9pC, nil, nil, ki, &ek9pC)
+var sSZCY = s(&iSZCY, &mSZCY, nil, kT, &eSZCY)
+var sF3mm = f("Key", &iRAtc, nil, nil, ks, &eF3mm)
+var sOTye = f("Value", &ijoKH, nil, nil, ks, &eOTye)
+var sRAtc = s(&iRAtc, nil, nil, ks, &eRAtc)
+var szXNS = s(&izXNS, &mzXNS, nil, kL, &ezXNS)
+var sEzBy = f("member", &iSZCY, &mSZCY, nil, kT, &eEzBy)
+var sjoKH = s(&ijoKH, nil, nil, ks, &ejoKH)
+var soY9f = s(&ioY9f, &moY9f, nil, kL, &eoY9f)
+var sepe0 = f("member", &ijvSy, &mjvSy, nil, kT, &eepe0)
+var sjvSy = s(&ijvSy, &mjvSy, nil, kT, &ejvSy)
+var sjCMK = f("PolicyName", &i6xO3, nil, nil, ks, &ejCMK)
+var sRQwt = f("CookieName", &irDgj, nil, nil, ks, &eRQwt)
+var sZPlI = s(&iZPlI, nil, nil, ks, &eZPlI)
+var seGAF = s(&ieGAF, nil, nil, ks, &eeGAF)
+var se00n = s(&ie00n, nil, nil, ks, &ee00n)
+var s9WlG = s(&i9WlG, nil, nil, ks, &e9WlG)
+var stdYk = s(&itdYk, &mtdYk, nil, kL, &etdYk)
+var sfJJ5 = f("member", &i9WlG, nil, nil, ks, &efJJ5)
+var sBEHC = s(&iBEHC, &mBEHC, nil, kT, &eBEHC)
+var sSF9K = f("InstancePort", &iDAxg, nil, nil, ki, &eSF9K)
+var sc6Qh = f("PolicyNames", &inVh8, &mnVh8, nil, kL, &ec6Qh)
+var sRnnD = s(&iRnnD, &mRnnD, nil, kL, &eRnnD)
+var sf3T9 = f("member", &iBEHC, &mBEHC, nil, kT, &ef3T9)
+var sO9kC = s(&iO9kC, nil, nil, ks, &eO9kC)
+var s86nx = s(&i86nx, &m86nx, &t3, kT, &e86nx)
+var sZMza = f("Message", &iEE6P, nil, nil, ks, &eZMza)
+var sSO6m = s(&iSO6m, &mSO6m, nil, kT, &eSO6m)
+var s6DAq = f("Enabled", &idQBb, nil, nil, kz, &e6DAq)
+var shbxi = f("Timeout", &iRXRt, nil, nil, ki, &ehbxi)
+var sdQBb = s(&idQBb, nil, nil, kz, &edQBb)
+var sRXRt = s(&iRXRt, nil, nil, ki, &eRXRt)
+var ss4kk = s(&is4kk, &ms4kk, nil, kT, &es4kk)
+var scNqN = f("IdleTimeout", &i7lT6, nil, nil, ki, &ecNqN)
+var sNvbd = s(&iNvbd, nil, nil, kl, &eNvbd)
+var srDgj = s(&irDgj, nil, nil, ks, &erDgj)
+var sSf2d = s(&iSf2d, nil, nil, kt, &eSf2d)
+var sQYZ6 = s(&iQYZ6, &mQYZ6, nil, kT, &eQYZ6)
+var s2SwI = f("Enabled", &iI8f0, nil, nil, kz, &e2SwI)
+var sI8f0 = s(&iI8f0, nil, nil, kz, &eI8f0)
+var sTyG7 = s(&iTyG7, nil, nil, ks, &eTyG7)
+var sveNP = s(&iveNP, &mveNP, &t4, kT, &eveNP)
+var sqVEw = f("Message", &iEE6P, nil, nil, ks, &eqVEw)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sLE4v = s(&iLE4v, nil, nil, ks, &eLE4v)
+var s5Fr8 = s(&i5Fr8, &m5Fr8, &t5, kT, &e5Fr8)
+var slr8P = f("Message", &iEE6P, nil, nil, ks, &elr8P)
+var srCX8 = s(&irCX8, &mrCX8, &t6, kT, &erCX8)
+var s9itz = f("Message", &iEE6P, nil, nil, ks, &e9itz)
+var sNGo0 = s(&iNGo0, &mNGo0, &t7, kT, &eNGo0)
+var srU4e = f("Message", &iEE6P, nil, nil, ks, &erU4e)
+var s0P9U = s(&i0P9U, &m0P9U, &t8, kT, &e0P9U)
+var sVbuq = f("Message", &iEE6P, nil, nil, ks, &eVbuq)
+var sdehg = s(&idehg, nil, nil, ki, &edehg)
+var sEE6P = s(&iEE6P, nil, nil, ks, &eEE6P)
+var sXcwj = s(&iXcwj, &mXcwj, nil, kT, &eXcwj)
+var sMdAu = f("Target", &itHaS, nil, nil, ks, &eMdAu)
+var s5eMT = f("Interval", &ixEv8, nil, nil, ki, &e5eMT)
+var s478g = f("Timeout", &iyRBJ, nil, nil, ki, &e478g)
+var srcpq = f("UnhealthyThreshold", &iK0RN, nil, nil, ki, &ercpq)
+var swSCc = f("HealthyThreshold", &i2KRZ, nil, nil, ki, &ewSCc)
+var sxEv8 = s(&ixEv8, nil, nil, ki, &exEv8)
+var stHaS = s(&itHaS, nil, nil, ks, &etHaS)
+var syRBJ = s(&iyRBJ, nil, nil, ki, &eyRBJ)
+var s2KRZ = s(&i2KRZ, nil, nil, ki, &e2KRZ)
+var s7lT6 = s(&i7lT6, nil, nil, ki, &e7lT6)
+var skKj0 = s(&ikKj0, &mkKj0, nil, kT, &ekKj0)
+var s3GTK = f("InstanceId", &iIBhK, nil, nil, ks, &e3GTK)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var sDAxg = s(&iDAxg, nil, nil, ki, &eDAxg)
+var sDBck = s(&iDBck, &mDBck, nil, kL, &eDBck)
+var sG0Xk = f("member", &ikKj0, &mkKj0, nil, kT, &eG0Xk)
+var sU9t0 = s(&iU9t0, &mU9t0, nil, kT, &eU9t0)
+var sKEjK = f("InstanceId", &iIBhK, nil, nil, ks, &eKEjK)
+var sePUT = f("State", &i6SLx, nil, nil, ks, &eePUT)
+var s81G0 = f("ReasonCode", &iG2T0, nil, nil, ks, &e81G0)
+var sw6h5 = f("Description", &iaKgY, nil, nil, ks, &ew6h5)
+var sHgjH = s(&iHgjH, &mHgjH, nil, kL, &eHgjH)
+var sYQjE = f("member", &iU9t0, &mU9t0, nil, kT, &eYQjE)
+var sZzBN = s(&iZzBN, &mZzBN, &t9, kT, &eZzBN)
+var sXvtx = f("Message", &iEE6P, nil, nil, ks, &eXvtx)
+var sReCj = s(&iReCj, &mReCj, &t10, kT, &eReCj)
+var sQY71 = f("Message", &iEE6P, nil, nil, ks, &eQY71)
+var sFGO6 = s(&iFGO6, &mFGO6, &t11, kT, &eFGO6)
+var sreNY = f("Message", &iEE6P, nil, nil, ks, &ereNY)
+var sBQER = s(&iBQER, &mBQER, &t12, kT, &eBQER)
+var sLtcc = f("Message", &iEE6P, nil, nil, ks, &eLtcc)
+var sodR1 = s(&iodR1, &modR1, &t13, kT, &eodR1)
+var sj7YZ = f("Message", &iEE6P, nil, nil, ks, &ej7YZ)
+var sf7MF = s(&if7MF, &mf7MF, nil, kL, &ef7MF)
+var sqRwy = f("member", &iGMfk, &mGMfk, nil, kT, &eqRwy)
+var sGMfk = s(&iGMfk, &mGMfk, nil, kT, &eGMfk)
+var scVFU = f("PolicyName", &i6xO3, nil, nil, ks, &ecVFU)
+var sdFbP = f("CookieExpirationPeriod", &iNvbd, nil, nil, kl, &edFbP)
+var stLOj = s(&itLOj, &mtLOj, nil, kT, &etLOj)
+var sS7Uj = f("Name", &iLDAO, nil, nil, ks, &eS7Uj)
+var sdj7q = f("Max", &i1Hpf, nil, nil, ks, &edj7q)
+var sDWAh = s(&iDWAh, &mDWAh, nil, kL, &eDWAh)
+var ssbjM = f("member", &itLOj, &mtLOj, nil, kT, &esbjM)
+var s4c1m = s(&i4c1m, &m4c1m, nil, kT, &e4c1m)
+var sSdMs = f("Protocol", &iWM3Y, nil, nil, ks, &eSdMs)
+var s4tsG = f("LoadBalancerPort", &ik9pC, nil, nil, ki, &e4tsG)
+var sNDO8 = f("InstanceProtocol", &iWM3Y, nil, nil, ks, &eNDO8)
+var seIfR = f("InstancePort", &iDAxg, nil, nil, ki, &eeIfR)
+var spLQW = f("SSLCertificateId", &iYqxe, nil, nil, ks, &epLQW)
+var siBQa = s(&iiBQa, &miBQa, nil, kT, &eiBQa)
+var spIah = f("Listener", &i4c1m, &m4c1m, nil, kT, &epIah)
+var slXWS = f("PolicyNames", &inVh8, &mnVh8, nil, kL, &elXWS)
+var s0qEi = s(&i0qEi, &m0qEi, nil, kL, &e0qEi)
+var sydHv = f("member", &iiBQa, &miBQa, nil, kT, &eydHv)
+var sB0BR = s(&iB0BR, &mB0BR, &t14, kT, &eB0BR)
+var sVfnd = f("Message", &iEE6P, nil, nil, ks, &eVfnd)
+var srk4k = s(&irk4k, &mrk4k, nil, kL, &erk4k)
+var sNF1J = f("member", &i4c1m, &m4c1m, nil, kT, &eNF1J)
+var st75i = s(&it75i, &mt75i, &t15, kT, &et75i)
+var sfhMe = f("Message", &iEE6P, nil, nil, ks, &efhMe)
+var sfryX = s(&ifryX, &mfryX, nil, kT, &efryX)
+var sulW8 = f("CrossZoneLoadBalancing", &iQYZ6, &mQYZ6, nil, kT, &eulW8)
+var soTJg = f("AccessLog", &ivpnb, &mvpnb, nil, kT, &eoTJg)
+var s6OQi = f("ConnectionDraining", &iSO6m, &mSO6m, nil, kT, &e6OQi)
+var sF4L7 = f("ConnectionSettings", &is4kk, &ms4kk, nil, kT, &eF4L7)
+var sgxLK = f("AdditionalAttributes", &izXNS, &mzXNS, nil, kL, &egxLK)
+var sUpzA = s(&iUpzA, &mUpzA, nil, kT, &eUpzA)
+var s682t = f("LoadBalancerName", &ijpwh, nil, nil, ks, &e682t)
+var s731y = f("DNSName", &iLE4v, nil, nil, ks, &e731y)
+var sPT8W = f("CanonicalHostedZoneName", &iLE4v, nil, nil, ks, &ePT8W)
+var skp90 = f("CanonicalHostedZoneNameID", &iLE4v, nil, nil, ks, &ekp90)
+var siqXD = f("ListenerDescriptions", &i0qEi, &m0qEi, nil, kL, &eiqXD)
+var sfnkf = f("Policies", &ickoW, &mckoW, nil, kT, &efnkf)
+var s9a4l = f("BackendServerDescriptions", &iRnnD, &mRnnD, nil, kL, &e9a4l)
+var snWXt = f("AvailabilityZones", &itdYk, &mtdYk, nil, kL, &enWXt)
+var sz1tY = f("Subnets", &iqL0A, &mqL0A, nil, kL, &ez1tY)
+var s4QI8 = f("VPCId", &i6u4j, nil, nil, ks, &e4QI8)
+var sqLpy = f("Instances", &iDBck, &mDBck, nil, kL, &eqLpy)
+var smBmV = f("HealthCheck", &iXcwj, &mXcwj, nil, kT, &emBmV)
+var slR4W = f("SourceSecurityGroup", &itu3h, &mtu3h, nil, kT, &elR4W)
+var sS2EE = f("SecurityGroups", &ij8jz, &mj8jz, nil, kL, &eS2EE)
+var s6TTb = f("CreatedTime", &iSf2d, nil, nil, kt, &e6TTb)
+var sq9V8 = f("Scheme", &iEJrd, nil, nil, ks, &eq9V8)
+var slevO = s(&ilevO, &mlevO, nil, kL, &elevO)
+var s4z5C = f("member", &iUpzA, &mUpzA, nil, kT, &e4z5C)
+var sUVlb = s(&iUVlb, &mUVlb, nil, kL, &eUVlb)
+var sZga3 = f("member", &ijpwh, nil, nil, ks, &eZga3)
+var s3uMG = s(&i3uMG, &m3uMG, nil, kL, &e3uMG)
+var sK07E = f("member", &ijpwh, nil, nil, ks, &eK07E)
+var sEJrd = s(&iEJrd, nil, nil, ks, &eEJrd)
+var sPJ8K = s(&iPJ8K, nil, nil, ks, &ePJ8K)
+var s1Hpf = s(&i1Hpf, nil, nil, ks, &e1Hpf)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sKGPL = s(&iKGPL, &mKGPL, &t16, kT, &eKGPL)
+var sv2kJ = f("Message", &iEE6P, nil, nil, ks, &ev2kJ)
+var s8Rgu = s(&i8Rgu, nil, nil, ki, &e8Rgu)
+var sckoW = s(&ickoW, &mckoW, nil, kT, &eckoW)
+var scBCT = f("AppCookieStickinessPolicies", &ioY9f, &moY9f, nil, kL, &ecBCT)
+var spUZz = f("LBCookieStickinessPolicies", &if7MF, &mf7MF, nil, kL, &epUZz)
+var sPxBI = f("OtherPolicies", &inVh8, &mnVh8, nil, kL, &ePxBI)
+var spyHM = s(&ipyHM, &mpyHM, nil, kT, &epyHM)
+var seEW3 = f("AttributeName", &iZPlI, nil, nil, ks, &eeEW3)
+var sWc3k = f("AttributeValue", &ie00n, nil, nil, ks, &eWc3k)
+var seS5E = s(&ieS5E, &meS5E, nil, kT, &eeS5E)
+var sANdM = f("AttributeName", &iZPlI, nil, nil, ks, &eANdM)
+var sLWyv = f("AttributeValue", &ie00n, nil, nil, ks, &eLWyv)
+var s8amU = s(&i8amU, &m8amU, nil, kL, &e8amU)
+var syhtL = f("member", &ieS5E, &meS5E, nil, kT, &eyhtL)
+var sq0bt = s(&iq0bt, &mq0bt, nil, kL, &eq0bt)
+var sZNvQ = f("member", &ipyHM, &mpyHM, nil, kT, &eZNvQ)
+var sLaMU = s(&iLaMU, &mLaMU, nil, kT, &eLaMU)
+var stIWQ = f("AttributeName", &iZPlI, nil, nil, ks, &etIWQ)
+var s1Scf = f("AttributeType", &ieGAF, nil, nil, ks, &e1Scf)
+var sn6MW = f("Description", &iaKgY, nil, nil, ks, &en6MW)
+var sDeFI = f("DefaultValue", &iTyG7, nil, nil, ks, &eDeFI)
+var sNfWJ = f("Cardinality", &iO9kC, nil, nil, ks, &eNfWJ)
+var sHbq0 = s(&iHbq0, &mHbq0, nil, kL, &eHbq0)
+var syE7w = f("member", &iLaMU, &mLaMU, nil, kT, &eyE7w)
+var suPTE = s(&iuPTE, &muPTE, nil, kT, &euPTE)
+var s0qj4 = f("PolicyName", &i6xO3, nil, nil, ks, &e0qj4)
+var sQVe9 = f("PolicyTypeName", &ibtKG, nil, nil, ks, &eQVe9)
+var s06U8 = f("PolicyAttributeDescriptions", &i8amU, &m8amU, nil, kL, &e06U8)
+var sBU6h = s(&iBU6h, &mBU6h, nil, kL, &eBU6h)
+var sQFA2 = f("member", &iuPTE, &muPTE, nil, kT, &eQFA2)
+var s6xO3 = s(&i6xO3, nil, nil, ks, &e6xO3)
+var snVh8 = s(&inVh8, &mnVh8, nil, kL, &enVh8)
+var sydFH = f("member", &i6xO3, nil, nil, ks, &eydFH)
+var so1e8 = s(&io1e8, &mo1e8, &t17, kT, &eo1e8)
+var sNYe0 = f("Message", &iEE6P, nil, nil, ks, &eNYe0)
+var sGAy9 = s(&iGAy9, &mGAy9, nil, kT, &eGAy9)
+var scmi9 = f("PolicyTypeName", &ibtKG, nil, nil, ks, &ecmi9)
+var sxLne = f("Description", &iaKgY, nil, nil, ks, &exLne)
+var su54t = f("PolicyAttributeTypeDescriptions", &iHbq0, &mHbq0, nil, kL, &eu54t)
+var suHy4 = s(&iuHy4, &muHy4, nil, kL, &euHy4)
+var slIBL = f("member", &iGAy9, &mGAy9, nil, kT, &elIBL)
+var sbtKG = s(&ibtKG, nil, nil, ks, &ebtKG)
+var s0gnz = s(&i0gnz, &m0gnz, nil, kL, &e0gnz)
+var skb26 = f("member", &ibtKG, nil, nil, ks, &ekb26)
+var s1QFh = s(&i1QFh, &m1QFh, &t18, kT, &e1QFh)
+var sURdx = f("Message", &iEE6P, nil, nil, ks, &eURdx)
+var scOR5 = s(&icOR5, &mcOR5, nil, kL, &ecOR5)
+var s8bj2 = f("member", &ik9pC, nil, nil, ki, &e8bj2)
+var sWM3Y = s(&iWM3Y, nil, nil, ks, &eWM3Y)
+var sG2T0 = s(&iG2T0, nil, nil, ks, &eG2T0)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var s4KD3 = s(&i4KD3, nil, nil, ks, &e4KD3)
+var siroV = s(&iiroV, nil, nil, ks, &eiroV)
+var sj8jz = s(&ij8jz, &mj8jz, nil, kL, &ej8jz)
+var sBhaC = f("member", &iGTa8, nil, nil, ks, &eBhaC)
+var stu3h = s(&itu3h, &mtu3h, nil, kT, &etu3h)
+var sfgwU = f("OwnerAlias", &iiroV, nil, nil, ks, &efgwU)
+var seZyF = f("GroupName", &i4KD3, nil, nil, ks, &eeZyF)
+var sYqxe = s(&iYqxe, nil, nil, ks, &eYqxe)
+var s6SLx = s(&i6SLx, nil, nil, ks, &e6SLx)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var snhfl = s(&inhfl, &mnhfl, &t19, kT, &enhfl)
+var skyrb = f("Message", &iEE6P, nil, nil, ks, &ekyrb)
+var sqL0A = s(&iqL0A, &mqL0A, nil, kL, &eqL0A)
+var sF8Yu = f("member", &ipeDF, nil, nil, ks, &eF8Yu)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var sjM1J = s(&ijM1J, &mjM1J, nil, kT, &ejM1J)
+var sWNFN = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eWNFN)
+var syeQK = f("Tags", &ivT8A, &mvT8A, nil, kL, &eyeQK)
+var s8RPg = s(&i8RPg, &m8RPg, nil, kL, &e8RPg)
+var svVHw = f("member", &ijM1J, &mjM1J, nil, kT, &evVHw)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &iWWyC, &mWWyC, nil, kT, &euv5f)
+var sWWyC = s(&iWWyC, &mWWyC, nil, kT, &eWWyC)
+var s0prE = f("Key", &inU9A, nil, nil, ks, &e0prE)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var syKDV = s(&iyKDV, &myKDV, &t20, kT, &eyKDV)
+var sF2TU = f("Message", &iEE6P, nil, nil, ks, &eF2TU)
+var sSzkU = s(&iSzkU, &mSzkU, &t21, kT, &eSzkU)
+var sfVU7 = f("Message", &iEE6P, nil, nil, ks, &efVU7)
+var sMPOC = s(&iMPOC, &mMPOC, &t22, kT, &eMPOC)
+var s6tpU = f("Message", &iEE6P, nil, nil, ks, &e6tpU)
+var sK0RN = s(&iK0RN, nil, nil, ki, &eK0RN)
+var sARFs = s(&iARFs, &mARFs, &t23, kT, &eARFs)
+var sDDMw = f("Message", &iEE6P, nil, nil, ks, &eDDMw)
+var s6u4j = s(&i6u4j, nil, nil, ks, &e6u4j)
+var soJaL = s(&ioJaL, &moJaL, nil, kT, &eoJaL)
+var sivHm = f("LoadBalancerNames", &iUVlb, &mUVlb, nil, kL, &eivHm)
+var sy8kr = f("Tags", &ivT8A, &mvT8A, nil, kL, &ey8kr)
+var sH4Ro = s(&iH4Ro, nil, nil, kT, &eH4Ro)
+var ssyBp = s(&isyBp, &msyBp, nil, kT, &esyBp)
+var sOahE = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eOahE)
+var sXMEM = f("SecurityGroups", &ij8jz, &mj8jz, nil, kL, &eXMEM)
+var sfsRk = s(&ifsRk, &mfsRk, nil, kT, &efsRk)
+var s9Idb = f("SecurityGroups", &ij8jz, &mj8jz, nil, kL, &e9Idb)
+var stye5 = s(&itye5, &mtye5, nil, kT, &etye5)
+var sNUYN = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eNUYN)
+var sqCVK = f("Subnets", &iqL0A, &mqL0A, nil, kL, &eqCVK)
+var sQYPj = s(&iQYPj, &mQYPj, nil, kT, &eQYPj)
+var scMPY = f("Subnets", &iqL0A, &mqL0A, nil, kL, &ecMPY)
+var sMRHy = s(&iMRHy, &mMRHy, nil, kT, &eMRHy)
+var sFCLJ = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eFCLJ)
+var s4RtB = f("HealthCheck", &iXcwj, &mXcwj, nil, kT, &e4RtB)
+var swtg9 = s(&iwtg9, &mwtg9, nil, kT, &ewtg9)
+var sc9se = f("HealthCheck", &iXcwj, &mXcwj, nil, kT, &ec9se)
+var soAxV = s(&ioAxV, &moAxV, nil, kT, &eoAxV)
+var sSHZe = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eSHZe)
+var s7ZAS = f("PolicyName", &i6xO3, nil, nil, ks, &e7ZAS)
+var sDSB4 = f("CookieName", &irDgj, nil, nil, ks, &eDSB4)
+var sFMrE = s(&iFMrE, nil, nil, kT, &eFMrE)
+var s2oq7 = s(&i2oq7, &m2oq7, nil, kT, &e2oq7)
+var sZhE9 = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eZhE9)
+var s7iD9 = f("PolicyName", &i6xO3, nil, nil, ks, &e7iD9)
+var sPXBm = f("CookieExpirationPeriod", &iNvbd, nil, nil, kl, &ePXBm)
+var stzlM = s(&itzlM, nil, nil, kT, &etzlM)
+var sCVOV = s(&iCVOV, &mCVOV, nil, kT, &eCVOV)
+var siiiY = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eiiiY)
+var seeUn = f("Listeners", &irk4k, &mrk4k, nil, kL, &eeeUn)
+var s507R = f("AvailabilityZones", &itdYk, &mtdYk, nil, kL, &e507R)
+var sNvEF = f("Subnets", &iqL0A, &mqL0A, nil, kL, &eNvEF)
+var sxuIi = f("SecurityGroups", &ij8jz, &mj8jz, nil, kL, &exuIi)
+var sV0qc = f("Scheme", &iEJrd, nil, nil, ks, &eV0qc)
+var sc4Xt = f("Tags", &ivT8A, &mvT8A, nil, kL, &ec4Xt)
+var sGfof = s(&iGfof, &mGfof, nil, kT, &eGfof)
+var sVoP7 = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eVoP7)
+var sL0DN = f("Listeners", &irk4k, &mrk4k, nil, kL, &eL0DN)
+var syJoJ = s(&iyJoJ, nil, nil, kT, &eyJoJ)
+var syoAJ = s(&iyoAJ, &myoAJ, nil, kT, &eyoAJ)
+var sAsXp = f("DNSName", &iLE4v, nil, nil, ks, &eAsXp)
+var suIHJ = s(&iuIHJ, &muIHJ, nil, kT, &euIHJ)
+var si92B = f("LoadBalancerName", &ijpwh, nil, nil, ks, &ei92B)
+var sewdy = f("PolicyName", &i6xO3, nil, nil, ks, &eewdy)
+var sGjS0 = f("PolicyTypeName", &ibtKG, nil, nil, ks, &eGjS0)
+var sKeLh = f("PolicyAttributes", &iq0bt, &mq0bt, nil, kL, &eKeLh)
+var sSMVT = s(&iSMVT, nil, nil, kT, &eSMVT)
+var su6re = s(&iu6re, &mu6re, nil, kT, &eu6re)
+var sTJkk = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eTJkk)
+var sP49V = s(&iP49V, &mP49V, nil, kT, &eP49V)
+var suyUH = f("LoadBalancerName", &ijpwh, nil, nil, ks, &euyUH)
+var sD2XE = f("LoadBalancerPorts", &icOR5, &mcOR5, nil, kL, &eD2XE)
+var sE3PT = s(&iE3PT, nil, nil, kT, &eE3PT)
+var swivS = s(&iwivS, nil, nil, kT, &ewivS)
+var sT9Ig = s(&iT9Ig, &mT9Ig, nil, kT, &eT9Ig)
+var s5xEf = f("LoadBalancerName", &ijpwh, nil, nil, ks, &e5xEf)
+var sh8yR = f("PolicyName", &i6xO3, nil, nil, ks, &eh8yR)
+var sSyLW = s(&iSyLW, nil, nil, kT, &eSyLW)
+var sy4UL = s(&iy4UL, &my4UL, nil, kT, &ey4UL)
+var sE7kj = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eE7kj)
+var soshZ = f("Instances", &iDBck, &mDBck, nil, kL, &eoshZ)
+var sN56n = s(&iN56n, &mN56n, nil, kT, &eN56n)
+var sqtQp = f("Instances", &iDBck, &mDBck, nil, kL, &eqtQp)
+var sQnEx = s(&iQnEx, &mQnEx, nil, kT, &eQnEx)
+var sfp2z = f("Marker", &iPJ8K, nil, nil, ks, &efp2z)
+var sKVXv = f("PageSize", &i8Rgu, nil, nil, ki, &eKVXv)
+var sdU3k = s(&idU3k, &mdU3k, nil, kT, &edU3k)
+var sjJB4 = f("Limits", &iDWAh, &mDWAh, nil, kL, &ejJB4)
+var sdBMZ = f("NextMarker", &iPJ8K, nil, nil, ks, &edBMZ)
+var sfI07 = s(&ifI07, &mfI07, nil, kT, &efI07)
+var sR0fi = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eR0fi)
+var sl6Zh = f("Instances", &iDBck, &mDBck, nil, kL, &el6Zh)
+var sszAj = s(&iszAj, &mszAj, nil, kT, &eszAj)
+var sIaM6 = f("InstanceStates", &iHgjH, &mHgjH, nil, kL, &eIaM6)
+var suEtH = s(&iuEtH, &muEtH, nil, kT, &euEtH)
+var svmst = f("LoadBalancerName", &ijpwh, nil, nil, ks, &evmst)
+var sPt7C = s(&iPt7C, &mPt7C, nil, kT, &ePt7C)
+var sLCrA = f("LoadBalancerAttributes", &ifryX, &mfryX, nil, kT, &eLCrA)
+var scwOs = s(&icwOs, &mcwOs, nil, kT, &ecwOs)
+var sTjrm = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eTjrm)
+var shNpt = f("PolicyNames", &inVh8, &mnVh8, nil, kL, &ehNpt)
+var st4cX = s(&it4cX, &mt4cX, nil, kT, &et4cX)
+var spVy7 = f("PolicyDescriptions", &iBU6h, &mBU6h, nil, kL, &epVy7)
+var svpjh = s(&ivpjh, &mvpjh, nil, kT, &evpjh)
+var sq8cm = f("PolicyTypeNames", &i0gnz, &m0gnz, nil, kL, &eq8cm)
+var s8Fr5 = s(&i8Fr5, &m8Fr5, nil, kT, &e8Fr5)
+var sffyo = f("PolicyTypeDescriptions", &iuHy4, &muHy4, nil, kL, &effyo)
+var s8mIG = s(&i8mIG, &m8mIG, nil, kT, &e8mIG)
+var smALz = f("LoadBalancerNames", &iUVlb, &mUVlb, nil, kL, &emALz)
+var sS37g = f("Marker", &iPJ8K, nil, nil, ks, &eS37g)
+var sjneL = f("PageSize", &i8Rgu, nil, nil, ki, &ejneL)
+var srHSF = s(&irHSF, &mrHSF, nil, kT, &erHSF)
+var sO9eX = f("LoadBalancerDescriptions", &ilevO, &mlevO, nil, kL, &eO9eX)
+var sPaur = f("NextMarker", &iPJ8K, nil, nil, ks, &ePaur)
+var sy39U = s(&iy39U, &my39U, nil, kT, &ey39U)
+var svbhM = f("LoadBalancerNames", &i3uMG, &m3uMG, nil, kL, &evbhM)
+var s251Y = s(&i251Y, &m251Y, nil, kT, &e251Y)
+var spn6Y = f("TagDescriptions", &i8RPg, &m8RPg, nil, kL, &epn6Y)
+var s1rq4 = s(&i1rq4, &m1rq4, nil, kT, &e1rq4)
+var spRke = f("LoadBalancerName", &ijpwh, nil, nil, ks, &epRke)
+var slnNi = f("Subnets", &iqL0A, &mqL0A, nil, kL, &elnNi)
+var swaAu = s(&iwaAu, &mwaAu, nil, kT, &ewaAu)
+var seCU0 = f("Subnets", &iqL0A, &mqL0A, nil, kL, &eeCU0)
+var sPmQD = s(&iPmQD, &mPmQD, nil, kT, &ePmQD)
+var scPQa = f("LoadBalancerName", &ijpwh, nil, nil, ks, &ecPQa)
+var s0Uss = f("AvailabilityZones", &itdYk, &mtdYk, nil, kL, &e0Uss)
+var s18rl = s(&i18rl, &m18rl, nil, kT, &e18rl)
+var sSNnr = f("AvailabilityZones", &itdYk, &mtdYk, nil, kL, &eSNnr)
+var snwci = s(&inwci, &mnwci, nil, kT, &enwci)
+var sXdFH = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eXdFH)
+var spN0E = f("AvailabilityZones", &itdYk, &mtdYk, nil, kL, &epN0E)
+var shZ2Z = s(&ihZ2Z, &mhZ2Z, nil, kT, &ehZ2Z)
+var szuBK = f("AvailabilityZones", &itdYk, &mtdYk, nil, kL, &ezuBK)
+var sJ6MT = s(&iJ6MT, &mJ6MT, nil, kT, &eJ6MT)
+var sQ5Gb = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eQ5Gb)
+var s81Nr = f("LoadBalancerAttributes", &ifryX, &mfryX, nil, kT, &e81Nr)
+var skz7K = s(&ikz7K, &mkz7K, nil, kT, &ekz7K)
+var s4uN6 = f("LoadBalancerName", &ijpwh, nil, nil, ks, &e4uN6)
+var szQZb = f("LoadBalancerAttributes", &ifryX, &mfryX, nil, kT, &ezQZb)
+var s27A0 = s(&i27A0, &m27A0, nil, kT, &e27A0)
+var sph8q = f("LoadBalancerName", &ijpwh, nil, nil, ks, &eph8q)
+var scoRd = f("Instances", &iDBck, &mDBck, nil, kL, &ecoRd)
+var sKjog = s(&iKjog, &mKjog, nil, kT, &eKjog)
+var sQmr6 = f("Instances", &iDBck, &mDBck, nil, kL, &eQmr6)
+var sN8Ok = s(&iN8Ok, &mN8Ok, nil, kT, &eN8Ok)
+var srVJj = f("LoadBalancerNames", &iUVlb, &mUVlb, nil, kL, &erVJj)
+var sAVhf = f("Tags", &iB7IJ, &mB7IJ, nil, kL, &eAVhf)
+var sYDWz = s(&iYDWz, nil, nil, kT, &eYDWz)
+var sPbeu = s(&iPbeu, &mPbeu, nil, kT, &ePbeu)
+var ss3Z8 = f("LoadBalancerName", &ijpwh, nil, nil, ks, &es3Z8)
+var sG7m3 = f("LoadBalancerPort", &ik9pC, nil, nil, ki, &eG7m3)
+var sij8H = f("SSLCertificateId", &iYqxe, nil, nil, ks, &eij8H)
+var szoAV = s(&izoAV, nil, nil, kT, &ezoAV)
+var sma37 = s(&ima37, &mma37, nil, kT, &ema37)
+var smcjE = f("LoadBalancerName", &ijpwh, nil, nil, ks, &emcjE)
+var sEt1e = f("InstancePort", &idehg, nil, nil, ki, &eEt1e)
+var se8U4 = f("PolicyNames", &inVh8, &mnVh8, nil, kL, &ee8U4)
+var scXtu = s(&icXtu, nil, nil, kT, &ecXtu)
+var sIO3m = s(&iIO3m, &mIO3m, nil, kT, &eIO3m)
+var sw4Mt = f("LoadBalancerName", &ijpwh, nil, nil, ks, &ew4Mt)
+var spQOI = f("LoadBalancerPort", &ik9pC, nil, nil, ki, &epQOI)
+var sCLom = f("PolicyNames", &inVh8, &mnVh8, nil, kL, &eCLom)
+var sPv6m = s(&iPv6m, nil, nil, kT, &ePv6m)
+
+var AddTags = &sJ5jq
+
+var ApplySecurityGroupsToLoadBalancer = &sQbN4
+
+var AttachLoadBalancerToSubnets = &so5eW
+
+var ConfigureHealthCheck = &sqSxy
+
+var CreateAppCookieStickinessPolicy = &sXPGw
+
+var CreateLBCookieStickinessPolicy = &s2vnp
+
+var CreateLoadBalancer = &sBsdo
+
+var CreateLoadBalancerListeners = &sUOWC
+
+var CreateLoadBalancerPolicy = &szDWe
+
+var DeleteLoadBalancer = &sIsDW
+
+var DeleteLoadBalancerListeners = &sYjgN
+
+var DeleteLoadBalancerPolicy = &s0vx7
+
+var DeregisterInstancesFromLoadBalancer = &s3X6a
+
+var DescribeAccountLimits = &sEVej
+
+var DescribeInstanceHealth = &sYAZ9
+
+var DescribeLoadBalancerAttributes = &sOIXP
+
+var DescribeLoadBalancerPolicies = &sZiFt
+
+var DescribeLoadBalancerPolicyTypes = &sWzoP
+
+var DescribeLoadBalancers = &syMp0
+
+var DescribeTags = &sQSk7
+
+var DetachLoadBalancerFromSubnets = &seSI7
+
+var DisableAvailabilityZonesForLoadBalancer = &sfAOU
+
+var EnableAvailabilityZonesForLoadBalancer = &seUDk
+
+var ModifyLoadBalancerAttributes = &sqJgc
+
+var RegisterInstancesWithLoadBalancer = &sPfip
+
+var RemoveTags = &sFwM0
+
+var SetLoadBalancerListenerSSLCertificate = &sEbJh
+
+var SetLoadBalancerPoliciesForBackendServer = &sTmpc
+
+var SetLoadBalancerPoliciesOfListener = &sUpRL
+
+var _ElasticLoadBalancing_v7 = &sCHjZ
+
+var AccessLog = &svpnb
+var AccessLog_Enabled = &s1fBp
+var AccessLog_S3BucketName = &soI7s
+var AccessLog_EmitInterval = &sD6cO
+var AccessLog_S3BucketPrefix = &sgmXj
+
+var _AccessLogEnabled = &scUCw
+
+var _AccessLogInterval = &smIis
+
+var _AccessLogPrefix = &s59kU
+
+var _AccessPointName = &sjpwh
+
+var AccessPointNotFoundException = &sDzQL
+var AccessPointNotFoundException_Message = &szb4A
+
+var _AccessPointPort = &sk9pC
+
+var AdditionalAttribute = &sSZCY
+var AdditionalAttribute_Key = &sF3mm
+var AdditionalAttribute_Value = &sOTye
+
+var _AdditionalAttributeKey = &sRAtc
+
+var _AdditionalAttributes = &szXNS
+var _AdditionalAttributes_member = &sEzBy
+
+var _AdditionalAttributeValue = &sjoKH
+
+var _AppCookieStickinessPolicies = &soY9f
+var _AppCookieStickinessPolicies_member = &sepe0
+
+var AppCookieStickinessPolicy = &sjvSy
+var AppCookieStickinessPolicy_PolicyName = &sjCMK
+var AppCookieStickinessPolicy_CookieName = &sRQwt
+
+var _AttributeName = &sZPlI
+
+var _AttributeType = &seGAF
+
+var _AttributeValue = &se00n
+
+var _AvailabilityZone = &s9WlG
+
+var _AvailabilityZones = &stdYk
+var _AvailabilityZones_member = &sfJJ5
+
+var BackendServerDescription = &sBEHC
+var BackendServerDescription_InstancePort = &sSF9K
+var BackendServerDescription_PolicyNames = &sc6Qh
+
+var _BackendServerDescriptions = &sRnnD
+var _BackendServerDescriptions_member = &sf3T9
+
+var _Cardinality = &sO9kC
+
+var CertificateNotFoundException = &s86nx
+var CertificateNotFoundException_Message = &sZMza
+
+var ConnectionDraining = &sSO6m
+var ConnectionDraining_Enabled = &s6DAq
+var ConnectionDraining_Timeout = &shbxi
+
+var _ConnectionDrainingEnabled = &sdQBb
+
+var _ConnectionDrainingTimeout = &sRXRt
+
+var ConnectionSettings = &ss4kk
+var ConnectionSettings_IdleTimeout = &scNqN
+
+var _CookieExpirationPeriod = &sNvbd
+
+var _CookieName = &srDgj
+
+var _CreatedTime = &sSf2d
+
+var CrossZoneLoadBalancing = &sQYZ6
+var CrossZoneLoadBalancing_Enabled = &s2SwI
+
+var _CrossZoneLoadBalancingEnabled = &sI8f0
+
+var _DefaultValue = &sTyG7
+
+var DependencyThrottleException = &sveNP
+var DependencyThrottleException_Message = &sqVEw
+
+var _Description = &saKgY
+
+var _DNSName = &sLE4v
+
+var DuplicateAccessPointNameException = &s5Fr8
+var DuplicateAccessPointNameException_Message = &slr8P
+
+var DuplicateListenerException = &srCX8
+var DuplicateListenerException_Message = &s9itz
+
+var DuplicatePolicyNameException = &sNGo0
+var DuplicatePolicyNameException_Message = &srU4e
+
+var DuplicateTagKeysException = &s0P9U
+var DuplicateTagKeysException_Message = &sVbuq
+
+var _EndPointPort = &sdehg
+
+var _ErrorDescription = &sEE6P
+
+var HealthCheck = &sXcwj
+var HealthCheck_Target = &sMdAu
+var HealthCheck_Interval = &s5eMT
+var HealthCheck_Timeout = &s478g
+var HealthCheck_UnhealthyThreshold = &srcpq
+var HealthCheck_HealthyThreshold = &swSCc
+
+var _HealthCheckInterval = &sxEv8
+
+var _HealthCheckTarget = &stHaS
+
+var _HealthCheckTimeout = &syRBJ
+
+var _HealthyThreshold = &s2KRZ
+
+var _IdleTimeout = &s7lT6
+
+var Instance = &skKj0
+var Instance_InstanceId = &s3GTK
+
+var _InstanceId = &sIBhK
+
+var _InstancePort = &sDAxg
+
+var _Instances = &sDBck
+var _Instances_member = &sG0Xk
+
+var InstanceState = &sU9t0
+var InstanceState_InstanceId = &sKEjK
+var InstanceState_State = &sePUT
+var InstanceState_ReasonCode = &s81G0
+var InstanceState_Description = &sw6h5
+
+var _InstanceStates = &sHgjH
+var _InstanceStates_member = &sYQjE
+
+var InvalidConfigurationRequestException = &sZzBN
+var InvalidConfigurationRequestException_Message = &sXvtx
+
+var InvalidEndPointException = &sReCj
+var InvalidEndPointException_Message = &sQY71
+
+var InvalidSchemeException = &sFGO6
+var InvalidSchemeException_Message = &sreNY
+
+var InvalidSecurityGroupException = &sBQER
+var InvalidSecurityGroupException_Message = &sLtcc
+
+var InvalidSubnetException = &sodR1
+var InvalidSubnetException_Message = &sj7YZ
+
+var _LBCookieStickinessPolicies = &sf7MF
+var _LBCookieStickinessPolicies_member = &sqRwy
+
+var LBCookieStickinessPolicy = &sGMfk
+var LBCookieStickinessPolicy_PolicyName = &scVFU
+var LBCookieStickinessPolicy_CookieExpirationPeriod = &sdFbP
+
+var Limit = &stLOj
+var Limit_Name = &sS7Uj
+var Limit_Max = &sdj7q
+
+var _Limits = &sDWAh
+var _Limits_member = &ssbjM
+
+var Listener = &s4c1m
+var Listener_Protocol = &sSdMs
+var Listener_LoadBalancerPort = &s4tsG
+var Listener_InstanceProtocol = &sNDO8
+var Listener_InstancePort = &seIfR
+var Listener_SSLCertificateId = &spLQW
+
+var ListenerDescription = &siBQa
+var ListenerDescription_Listener = &spIah
+var ListenerDescription_PolicyNames = &slXWS
+
+var _ListenerDescriptions = &s0qEi
+var _ListenerDescriptions_member = &sydHv
+
+var ListenerNotFoundException = &sB0BR
+var ListenerNotFoundException_Message = &sVfnd
+
+var _Listeners = &srk4k
+var _Listeners_member = &sNF1J
+
+var LoadBalancerAttributeNotFoundException = &st75i
+var LoadBalancerAttributeNotFoundException_Message = &sfhMe
+
+var LoadBalancerAttributes = &sfryX
+var LoadBalancerAttributes_CrossZoneLoadBalancing = &sulW8
+var LoadBalancerAttributes_AccessLog = &soTJg
+var LoadBalancerAttributes_ConnectionDraining = &s6OQi
+var LoadBalancerAttributes_ConnectionSettings = &sF4L7
+var LoadBalancerAttributes_AdditionalAttributes = &sgxLK
+
+var LoadBalancerDescription = &sUpzA
+var LoadBalancerDescription_LoadBalancerName = &s682t
+var LoadBalancerDescription_DNSName = &s731y
+var LoadBalancerDescription_CanonicalHostedZoneName = &sPT8W
+var LoadBalancerDescription_CanonicalHostedZoneNameID = &skp90
+var LoadBalancerDescription_ListenerDescriptions = &siqXD
+var LoadBalancerDescription_Policies = &sfnkf
+var LoadBalancerDescription_BackendServerDescriptions = &s9a4l
+var LoadBalancerDescription_AvailabilityZones = &snWXt
+var LoadBalancerDescription_Subnets = &sz1tY
+var LoadBalancerDescription_VPCId = &s4QI8
+var LoadBalancerDescription_Instances = &sqLpy
+var LoadBalancerDescription_HealthCheck = &smBmV
+var LoadBalancerDescription_SourceSecurityGroup = &slR4W
+var LoadBalancerDescription_SecurityGroups = &sS2EE
+var LoadBalancerDescription_CreatedTime = &s6TTb
+var LoadBalancerDescription_Scheme = &sq9V8
+
+var _LoadBalancerDescriptions = &slevO
+var _LoadBalancerDescriptions_member = &s4z5C
+
+var _LoadBalancerNames = &sUVlb
+var _LoadBalancerNames_member = &sZga3
+
+var _LoadBalancerNamesMax20 = &s3uMG
+var _LoadBalancerNamesMax20_member = &sK07E
+
+var _LoadBalancerScheme = &sEJrd
+
+var _Marker = &sPJ8K
+
+var _Max = &s1Hpf
+
+var _Name = &sLDAO
+
+var OperationNotPermittedException = &sKGPL
+var OperationNotPermittedException_Message = &sv2kJ
+
+var _PageSize = &s8Rgu
+
+var Policies = &sckoW
+var Policies_AppCookieStickinessPolicies = &scBCT
+var Policies_LBCookieStickinessPolicies = &spUZz
+var Policies_OtherPolicies = &sPxBI
+
+var PolicyAttribute = &spyHM
+var PolicyAttribute_AttributeName = &seEW3
+var PolicyAttribute_AttributeValue = &sWc3k
+
+var PolicyAttributeDescription = &seS5E
+var PolicyAttributeDescription_AttributeName = &sANdM
+var PolicyAttributeDescription_AttributeValue = &sLWyv
+
+var _PolicyAttributeDescriptions = &s8amU
+var _PolicyAttributeDescriptions_member = &syhtL
+
+var _PolicyAttributes = &sq0bt
+var _PolicyAttributes_member = &sZNvQ
+
+var PolicyAttributeTypeDescription = &sLaMU
+var PolicyAttributeTypeDescription_AttributeName = &stIWQ
+var PolicyAttributeTypeDescription_AttributeType = &s1Scf
+var PolicyAttributeTypeDescription_Description = &sn6MW
+var PolicyAttributeTypeDescription_DefaultValue = &sDeFI
+var PolicyAttributeTypeDescription_Cardinality = &sNfWJ
+
+var _PolicyAttributeTypeDescriptions = &sHbq0
+var _PolicyAttributeTypeDescriptions_member = &syE7w
+
+var PolicyDescription = &suPTE
+var PolicyDescription_PolicyName = &s0qj4
+var PolicyDescription_PolicyTypeName = &sQVe9
+var PolicyDescription_PolicyAttributeDescriptions = &s06U8
+
+var _PolicyDescriptions = &sBU6h
+var _PolicyDescriptions_member = &sQFA2
+
+var _PolicyName = &s6xO3
+
+var _PolicyNames = &snVh8
+var _PolicyNames_member = &sydFH
+
+var PolicyNotFoundException = &so1e8
+var PolicyNotFoundException_Message = &sNYe0
+
+var PolicyTypeDescription = &sGAy9
+var PolicyTypeDescription_PolicyTypeName = &scmi9
+var PolicyTypeDescription_Description = &sxLne
+var PolicyTypeDescription_PolicyAttributeTypeDescriptions = &su54t
+
+var _PolicyTypeDescriptions = &suHy4
+var _PolicyTypeDescriptions_member = &slIBL
+
+var _PolicyTypeName = &sbtKG
+
+var _PolicyTypeNames = &s0gnz
+var _PolicyTypeNames_member = &skb26
+
+var PolicyTypeNotFoundException = &s1QFh
+var PolicyTypeNotFoundException_Message = &sURdx
+
+var _Ports = &scOR5
+var _Ports_member = &s8bj2
+
+var _Protocol = &sWM3Y
+
+var _ReasonCode = &sG2T0
+
+var _S3BucketName = &soY9E
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupName = &s4KD3
+
+var _SecurityGroupOwnerAlias = &siroV
+
+var _SecurityGroups = &sj8jz
+var _SecurityGroups_member = &sBhaC
+
+var SourceSecurityGroup = &stu3h
+var SourceSecurityGroup_OwnerAlias = &sfgwU
+var SourceSecurityGroup_GroupName = &seZyF
+
+var _SSLCertificateId = &sYqxe
+
+var _State = &s6SLx
+
+var _SubnetId = &speDF
+
+var SubnetNotFoundException = &snhfl
+var SubnetNotFoundException_Message = &skyrb
+
+var _Subnets = &sqL0A
+var _Subnets_member = &sF8Yu
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var TagDescription = &sjM1J
+var TagDescription_LoadBalancerName = &sWNFN
+var TagDescription_Tags = &syeQK
+
+var _TagDescriptions = &s8RPg
+var _TagDescriptions_member = &svVHw
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var TagKeyOnly = &sWWyC
+var TagKeyOnly_Key = &s0prE
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TooManyAccessPointsException = &syKDV
+var TooManyAccessPointsException_Message = &sF2TU
+
+var TooManyPoliciesException = &sSzkU
+var TooManyPoliciesException_Message = &sfVU7
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_Message = &s6tpU
+
+var _UnhealthyThreshold = &sK0RN
+
+var UnsupportedProtocolException = &sARFs
+var UnsupportedProtocolException_Message = &sDDMw
+
+var _VPCId = &s6u4j
+
+var AddTagsInput = &soJaL
+var AddTagsInput_LoadBalancerNames = &sivHm
+var AddTagsInput_Tags = &sy8kr
+
+var AddTagsOutput = &sH4Ro
+
+var ApplySecurityGroupsToLoadBalancerInput = &ssyBp
+var ApplySecurityGroupsToLoadBalancerInput_LoadBalancerName = &sOahE
+var ApplySecurityGroupsToLoadBalancerInput_SecurityGroups = &sXMEM
+
+var ApplySecurityGroupsToLoadBalancerOutput = &sfsRk
+var ApplySecurityGroupsToLoadBalancerOutput_SecurityGroups = &s9Idb
+
+var AttachLoadBalancerToSubnetsInput = &stye5
+var AttachLoadBalancerToSubnetsInput_LoadBalancerName = &sNUYN
+var AttachLoadBalancerToSubnetsInput_Subnets = &sqCVK
+
+var AttachLoadBalancerToSubnetsOutput = &sQYPj
+var AttachLoadBalancerToSubnetsOutput_Subnets = &scMPY
+
+var ConfigureHealthCheckInput = &sMRHy
+var ConfigureHealthCheckInput_LoadBalancerName = &sFCLJ
+var ConfigureHealthCheckInput_HealthCheck = &s4RtB
+
+var ConfigureHealthCheckOutput = &swtg9
+var ConfigureHealthCheckOutput_HealthCheck = &sc9se
+
+var CreateAppCookieStickinessPolicyInput = &soAxV
+var CreateAppCookieStickinessPolicyInput_LoadBalancerName = &sSHZe
+var CreateAppCookieStickinessPolicyInput_PolicyName = &s7ZAS
+var CreateAppCookieStickinessPolicyInput_CookieName = &sDSB4
+
+var CreateAppCookieStickinessPolicyOutput = &sFMrE
+
+var CreateLBCookieStickinessPolicyInput = &s2oq7
+var CreateLBCookieStickinessPolicyInput_LoadBalancerName = &sZhE9
+var CreateLBCookieStickinessPolicyInput_PolicyName = &s7iD9
+var CreateLBCookieStickinessPolicyInput_CookieExpirationPeriod = &sPXBm
+
+var CreateLBCookieStickinessPolicyOutput = &stzlM
+
+var CreateAccessPointInput = &sCVOV
+var CreateAccessPointInput_LoadBalancerName = &siiiY
+var CreateAccessPointInput_Listeners = &seeUn
+var CreateAccessPointInput_AvailabilityZones = &s507R
+var CreateAccessPointInput_Subnets = &sNvEF
+var CreateAccessPointInput_SecurityGroups = &sxuIi
+var CreateAccessPointInput_Scheme = &sV0qc
+var CreateAccessPointInput_Tags = &sc4Xt
+
+var CreateLoadBalancerListenerInput = &sGfof
+var CreateLoadBalancerListenerInput_LoadBalancerName = &sVoP7
+var CreateLoadBalancerListenerInput_Listeners = &sL0DN
+
+var CreateLoadBalancerListenerOutput = &syJoJ
+
+var CreateAccessPointOutput = &syoAJ
+var CreateAccessPointOutput_DNSName = &sAsXp
+
+var CreateLoadBalancerPolicyInput = &suIHJ
+var CreateLoadBalancerPolicyInput_LoadBalancerName = &si92B
+var CreateLoadBalancerPolicyInput_PolicyName = &sewdy
+var CreateLoadBalancerPolicyInput_PolicyTypeName = &sGjS0
+var CreateLoadBalancerPolicyInput_PolicyAttributes = &sKeLh
+
+var CreateLoadBalancerPolicyOutput = &sSMVT
+
+var DeleteAccessPointInput = &su6re
+var DeleteAccessPointInput_LoadBalancerName = &sTJkk
+
+var DeleteLoadBalancerListenerInput = &sP49V
+var DeleteLoadBalancerListenerInput_LoadBalancerName = &suyUH
+var DeleteLoadBalancerListenerInput_LoadBalancerPorts = &sD2XE
+
+var DeleteLoadBalancerListenerOutput = &sE3PT
+
+var DeleteAccessPointOutput = &swivS
+
+var DeleteLoadBalancerPolicyInput = &sT9Ig
+var DeleteLoadBalancerPolicyInput_LoadBalancerName = &s5xEf
+var DeleteLoadBalancerPolicyInput_PolicyName = &sh8yR
+
+var DeleteLoadBalancerPolicyOutput = &sSyLW
+
+var DeregisterEndPointsInput = &sy4UL
+var DeregisterEndPointsInput_LoadBalancerName = &sE7kj
+var DeregisterEndPointsInput_Instances = &soshZ
+
+var DeregisterEndPointsOutput = &sN56n
+var DeregisterEndPointsOutput_Instances = &sqtQp
+
+var DescribeAccountLimitsInput = &sQnEx
+var DescribeAccountLimitsInput_Marker = &sfp2z
+var DescribeAccountLimitsInput_PageSize = &sKVXv
+
+var DescribeAccountLimitsOutput = &sdU3k
+var DescribeAccountLimitsOutput_Limits = &sjJB4
+var DescribeAccountLimitsOutput_NextMarker = &sdBMZ
+
+var DescribeEndPointStateInput = &sfI07
+var DescribeEndPointStateInput_LoadBalancerName = &sR0fi
+var DescribeEndPointStateInput_Instances = &sl6Zh
+
+var DescribeEndPointStateOutput = &sszAj
+var DescribeEndPointStateOutput_InstanceStates = &sIaM6
+
+var DescribeLoadBalancerAttributesInput = &suEtH
+var DescribeLoadBalancerAttributesInput_LoadBalancerName = &svmst
+
+var DescribeLoadBalancerAttributesOutput = &sPt7C
+var DescribeLoadBalancerAttributesOutput_LoadBalancerAttributes = &sLCrA
+
+var DescribeLoadBalancerPoliciesInput = &scwOs
+var DescribeLoadBalancerPoliciesInput_LoadBalancerName = &sTjrm
+var DescribeLoadBalancerPoliciesInput_PolicyNames = &shNpt
+
+var DescribeLoadBalancerPoliciesOutput = &st4cX
+var DescribeLoadBalancerPoliciesOutput_PolicyDescriptions = &spVy7
+
+var DescribeLoadBalancerPolicyTypesInput = &svpjh
+var DescribeLoadBalancerPolicyTypesInput_PolicyTypeNames = &sq8cm
+
+var DescribeLoadBalancerPolicyTypesOutput = &s8Fr5
+var DescribeLoadBalancerPolicyTypesOutput_PolicyTypeDescriptions = &sffyo
+
+var DescribeAccessPointsInput = &s8mIG
+var DescribeAccessPointsInput_LoadBalancerNames = &smALz
+var DescribeAccessPointsInput_Marker = &sS37g
+var DescribeAccessPointsInput_PageSize = &sjneL
+
+var DescribeAccessPointsOutput = &srHSF
+var DescribeAccessPointsOutput_LoadBalancerDescriptions = &sO9eX
+var DescribeAccessPointsOutput_NextMarker = &sPaur
+
+var DescribeTagsInput = &sy39U
+var DescribeTagsInput_LoadBalancerNames = &svbhM
+
+var DescribeTagsOutput = &s251Y
+var DescribeTagsOutput_TagDescriptions = &spn6Y
+
+var DetachLoadBalancerFromSubnetsInput = &s1rq4
+var DetachLoadBalancerFromSubnetsInput_LoadBalancerName = &spRke
+var DetachLoadBalancerFromSubnetsInput_Subnets = &slnNi
+
+var DetachLoadBalancerFromSubnetsOutput = &swaAu
+var DetachLoadBalancerFromSubnetsOutput_Subnets = &seCU0
+
+var RemoveAvailabilityZonesInput = &sPmQD
+var RemoveAvailabilityZonesInput_LoadBalancerName = &scPQa
+var RemoveAvailabilityZonesInput_AvailabilityZones = &s0Uss
+
+var RemoveAvailabilityZonesOutput = &s18rl
+var RemoveAvailabilityZonesOutput_AvailabilityZones = &sSNnr
+
+var AddAvailabilityZonesInput = &snwci
+var AddAvailabilityZonesInput_LoadBalancerName = &sXdFH
+var AddAvailabilityZonesInput_AvailabilityZones = &spN0E
+
+var AddAvailabilityZonesOutput = &shZ2Z
+var AddAvailabilityZonesOutput_AvailabilityZones = &szuBK
+
+var ModifyLoadBalancerAttributesInput = &sJ6MT
+var ModifyLoadBalancerAttributesInput_LoadBalancerName = &sQ5Gb
+var ModifyLoadBalancerAttributesInput_LoadBalancerAttributes = &s81Nr
+
+var ModifyLoadBalancerAttributesOutput = &skz7K
+var ModifyLoadBalancerAttributesOutput_LoadBalancerName = &s4uN6
+var ModifyLoadBalancerAttributesOutput_LoadBalancerAttributes = &szQZb
+
+var RegisterEndPointsInput = &s27A0
+var RegisterEndPointsInput_LoadBalancerName = &sph8q
+var RegisterEndPointsInput_Instances = &scoRd
+
+var RegisterEndPointsOutput = &sKjog
+var RegisterEndPointsOutput_Instances = &sQmr6
+
+var RemoveTagsInput = &sN8Ok
+var RemoveTagsInput_LoadBalancerNames = &srVJj
+var RemoveTagsInput_Tags = &sAVhf
+
+var RemoveTagsOutput = &sYDWz
+
+var SetLoadBalancerListenerSSLCertificateInput = &sPbeu
+var SetLoadBalancerListenerSSLCertificateInput_LoadBalancerName = &ss3Z8
+var SetLoadBalancerListenerSSLCertificateInput_LoadBalancerPort = &sG7m3
+var SetLoadBalancerListenerSSLCertificateInput_SSLCertificateId = &sij8H
+
+var SetLoadBalancerListenerSSLCertificateOutput = &szoAV
+
+var SetLoadBalancerPoliciesForBackendServerInput = &sma37
+var SetLoadBalancerPoliciesForBackendServerInput_LoadBalancerName = &smcjE
+var SetLoadBalancerPoliciesForBackendServerInput_InstancePort = &sEt1e
+var SetLoadBalancerPoliciesForBackendServerInput_PolicyNames = &se8U4
+
+var SetLoadBalancerPoliciesForBackendServerOutput = &scXtu
+
+var SetLoadBalancerPoliciesOfListenerInput = &sIO3m
+var SetLoadBalancerPoliciesOfListenerInput_LoadBalancerName = &sw4Mt
+var SetLoadBalancerPoliciesOfListenerInput_LoadBalancerPort = &spQOI
+var SetLoadBalancerPoliciesOfListenerInput_PolicyNames = &sCLom
+
+var SetLoadBalancerPoliciesOfListenerOutput = &sPv6m
+
+var ElasticLoadBalancing_v7 = &smithy.ServiceSchema{Schema: &sCHjZ, Version: "2012-06-01"}

@@ -7,2294 +7,1389 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eActivateGateway                                                          smithy.SchemaExtensions
-	eAddCache                                                                 smithy.SchemaExtensions
-	eAddTagsToResource                                                        smithy.SchemaExtensions
-	eAddUploadBuffer                                                          smithy.SchemaExtensions
-	eAddWorkingStorage                                                        smithy.SchemaExtensions
-	eAssignTapePool                                                           smithy.SchemaExtensions
-	eAssociateFileSystem                                                      smithy.SchemaExtensions
-	eAttachVolume                                                             smithy.SchemaExtensions
-	eCancelArchival                                                           smithy.SchemaExtensions
-	eCancelCacheReport                                                        smithy.SchemaExtensions
-	eCancelRetrieval                                                          smithy.SchemaExtensions
-	eCreateCachediSCSIVolume                                                  smithy.SchemaExtensions
-	eCreateNFSFileShare                                                       smithy.SchemaExtensions
-	eCreateSMBFileShare                                                       smithy.SchemaExtensions
-	eCreateSnapshot                                                           smithy.SchemaExtensions
-	eCreateSnapshotFromVolumeRecoveryPoint                                    smithy.SchemaExtensions
-	eCreateStorediSCSIVolume                                                  smithy.SchemaExtensions
-	eCreateTapePool                                                           smithy.SchemaExtensions
-	eCreateTapes                                                              smithy.SchemaExtensions
-	eCreateTapeWithBarcode                                                    smithy.SchemaExtensions
-	eDeleteAutomaticTapeCreationPolicy                                        smithy.SchemaExtensions
-	eDeleteBandwidthRateLimit                                                 smithy.SchemaExtensions
-	eDeleteCacheReport                                                        smithy.SchemaExtensions
-	eDeleteChapCredentials                                                    smithy.SchemaExtensions
-	eDeleteFileShare                                                          smithy.SchemaExtensions
-	eDeleteGateway                                                            smithy.SchemaExtensions
-	eDeleteSnapshotSchedule                                                   smithy.SchemaExtensions
-	eDeleteTape                                                               smithy.SchemaExtensions
-	eDeleteTapeArchive                                                        smithy.SchemaExtensions
-	eDeleteTapePool                                                           smithy.SchemaExtensions
-	eDeleteVolume                                                             smithy.SchemaExtensions
-	eDescribeAvailabilityMonitorTest                                          smithy.SchemaExtensions
-	eDescribeBandwidthRateLimit                                               smithy.SchemaExtensions
-	eDescribeBandwidthRateLimitSchedule                                       smithy.SchemaExtensions
-	eDescribeCache                                                            smithy.SchemaExtensions
-	eDescribeCachediSCSIVolumes                                               smithy.SchemaExtensions
-	eDescribeCacheReport                                                      smithy.SchemaExtensions
-	eDescribeChapCredentials                                                  smithy.SchemaExtensions
-	eDescribeFileSystemAssociations                                           smithy.SchemaExtensions
-	eDescribeGatewayInformation                                               smithy.SchemaExtensions
-	eDescribeMaintenanceStartTime                                             smithy.SchemaExtensions
-	eDescribeNFSFileShares                                                    smithy.SchemaExtensions
-	eDescribeSMBFileShares                                                    smithy.SchemaExtensions
-	eDescribeSMBSettings                                                      smithy.SchemaExtensions
-	eDescribeSnapshotSchedule                                                 smithy.SchemaExtensions
-	eDescribeStorediSCSIVolumes                                               smithy.SchemaExtensions
-	eDescribeTapeArchives                                                     smithy.SchemaExtensions
-	eDescribeTapeRecoveryPoints                                               smithy.SchemaExtensions
-	eDescribeTapes                                                            smithy.SchemaExtensions
-	eDescribeUploadBuffer                                                     smithy.SchemaExtensions
-	eDescribeVTLDevices                                                       smithy.SchemaExtensions
-	eDescribeWorkingStorage                                                   smithy.SchemaExtensions
-	eDetachVolume                                                             smithy.SchemaExtensions
-	eDisableGateway                                                           smithy.SchemaExtensions
-	eDisassociateFileSystem                                                   smithy.SchemaExtensions
-	eEvictFilesFailingUpload                                                  smithy.SchemaExtensions
-	eJoinDomain                                                               smithy.SchemaExtensions
-	eListAutomaticTapeCreationPolicies                                        smithy.SchemaExtensions
-	eListCacheReports                                                         smithy.SchemaExtensions
-	eListFileShares                                                           smithy.SchemaExtensions
-	eListFileSystemAssociations                                               smithy.SchemaExtensions
-	eListGateways                                                             smithy.SchemaExtensions
-	eListLocalDisks                                                           smithy.SchemaExtensions
-	eListTagsForResource                                                      smithy.SchemaExtensions
-	eListTapePools                                                            smithy.SchemaExtensions
-	eListTapes                                                                smithy.SchemaExtensions
-	eListVolumeInitiators                                                     smithy.SchemaExtensions
-	eListVolumeRecoveryPoints                                                 smithy.SchemaExtensions
-	eListVolumes                                                              smithy.SchemaExtensions
-	eNotifyWhenUploaded                                                       smithy.SchemaExtensions
-	eRefreshCache                                                             smithy.SchemaExtensions
-	eRemoveTagsFromResource                                                   smithy.SchemaExtensions
-	eResetCache                                                               smithy.SchemaExtensions
-	eRetrieveTapeArchive                                                      smithy.SchemaExtensions
-	eRetrieveTapeRecoveryPoint                                                smithy.SchemaExtensions
-	eSetLocalConsolePassword                                                  smithy.SchemaExtensions
-	eSetSMBGuestPassword                                                      smithy.SchemaExtensions
-	eShutdownGateway                                                          smithy.SchemaExtensions
-	eStartAvailabilityMonitorTest                                             smithy.SchemaExtensions
-	eStartCacheReport                                                         smithy.SchemaExtensions
-	eStartGateway                                                             smithy.SchemaExtensions
-	eUpdateAutomaticTapeCreationPolicy                                        smithy.SchemaExtensions
-	eUpdateBandwidthRateLimit                                                 smithy.SchemaExtensions
-	eUpdateBandwidthRateLimitSchedule                                         smithy.SchemaExtensions
-	eUpdateChapCredentials                                                    smithy.SchemaExtensions
-	eUpdateFileSystemAssociation                                              smithy.SchemaExtensions
-	eUpdateGatewayInformation                                                 smithy.SchemaExtensions
-	eUpdateGatewaySoftwareNow                                                 smithy.SchemaExtensions
-	eUpdateMaintenanceStartTime                                               smithy.SchemaExtensions
-	eUpdateNFSFileShare                                                       smithy.SchemaExtensions
-	eUpdateSMBFileShare                                                       smithy.SchemaExtensions
-	eUpdateSMBFileShareVisibility                                             smithy.SchemaExtensions
-	eUpdateSMBLdapsSettings                                                   smithy.SchemaExtensions
-	eUpdateSMBLocalGroups                                                     smithy.SchemaExtensions
-	eUpdateSMBSecurityStrategy                                                smithy.SchemaExtensions
-	eUpdateSnapshotSchedule                                                   smithy.SchemaExtensions
-	eUpdateVTLDeviceType                                                      smithy.SchemaExtensions
-	e_StorageGateway_20130630                                                 smithy.SchemaExtensions
-	e_ActivationKey                                                           smithy.SchemaExtensions
-	eActiveDirectoryStatus                                                    smithy.SchemaExtensions
-	eActiveDirectoryStatus_ACCESS_DENIED                                      smithy.SchemaExtensions
-	eActiveDirectoryStatus_DETACHED                                           smithy.SchemaExtensions
-	eActiveDirectoryStatus_JOINED                                             smithy.SchemaExtensions
-	eActiveDirectoryStatus_JOINING                                            smithy.SchemaExtensions
-	eActiveDirectoryStatus_NETWORK_ERROR                                      smithy.SchemaExtensions
-	eActiveDirectoryStatus_TIMEOUT                                            smithy.SchemaExtensions
-	eActiveDirectoryStatus_UNKNOWN_ERROR                                      smithy.SchemaExtensions
-	eActiveDirectoryStatus_INSUFFICIENT_PERMISSIONS                           smithy.SchemaExtensions
-	e_AuditDestinationARN                                                     smithy.SchemaExtensions
-	e_Authentication                                                          smithy.SchemaExtensions
-	eAutomaticTapeCreationPolicyInfo                                          smithy.SchemaExtensions
-	eAutomaticTapeCreationPolicyInfo_AutomaticTapeCreationRules               smithy.SchemaExtensions
-	eAutomaticTapeCreationPolicyInfo_GatewayARN                               smithy.SchemaExtensions
-	e_AutomaticTapeCreationPolicyInfos                                        smithy.SchemaExtensions
-	e_AutomaticTapeCreationPolicyInfos_member                                 smithy.SchemaExtensions
-	eAutomaticTapeCreationRule                                                smithy.SchemaExtensions
-	eAutomaticTapeCreationRule_TapeBarcodePrefix                              smithy.SchemaExtensions
-	eAutomaticTapeCreationRule_PoolId                                         smithy.SchemaExtensions
-	eAutomaticTapeCreationRule_TapeSizeInBytes                                smithy.SchemaExtensions
-	eAutomaticTapeCreationRule_MinimumNumTapes                                smithy.SchemaExtensions
-	eAutomaticTapeCreationRule_Worm                                           smithy.SchemaExtensions
-	e_AutomaticTapeCreationRules                                              smithy.SchemaExtensions
-	e_AutomaticTapeCreationRules_member                                       smithy.SchemaExtensions
-	eAutomaticUpdatePolicy                                                    smithy.SchemaExtensions
-	eAutomaticUpdatePolicy_ALL_VERSIONS                                       smithy.SchemaExtensions
-	eAutomaticUpdatePolicy_EMERGENCY_VERSIONS_ONLY                            smithy.SchemaExtensions
-	eAvailabilityMonitorTestStatus                                            smithy.SchemaExtensions
-	eAvailabilityMonitorTestStatus_COMPLETE                                   smithy.SchemaExtensions
-	eAvailabilityMonitorTestStatus_FAILED                                     smithy.SchemaExtensions
-	eAvailabilityMonitorTestStatus_PENDING                                    smithy.SchemaExtensions
-	e_BandwidthDownloadRateLimit                                              smithy.SchemaExtensions
-	eBandwidthRateLimitInterval                                               smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_StartHourOfDay                                smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_StartMinuteOfHour                             smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_EndHourOfDay                                  smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_EndMinuteOfHour                               smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_DaysOfWeek                                    smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec            smithy.SchemaExtensions
-	eBandwidthRateLimitInterval_AverageDownloadRateLimitInBitsPerSec          smithy.SchemaExtensions
-	e_BandwidthRateLimitIntervals                                             smithy.SchemaExtensions
-	e_BandwidthRateLimitIntervals_member                                      smithy.SchemaExtensions
-	e_BandwidthType                                                           smithy.SchemaExtensions
-	e_BandwidthUploadRateLimit                                                smithy.SchemaExtensions
-	e_Boolean                                                                 smithy.SchemaExtensions
-	e_Boolean2                                                                smithy.SchemaExtensions
-	eCacheAttributes                                                          smithy.SchemaExtensions
-	eCacheAttributes_CacheStaleTimeoutInSeconds                               smithy.SchemaExtensions
-	eCachediSCSIVolume                                                        smithy.SchemaExtensions
-	eCachediSCSIVolume_VolumeARN                                              smithy.SchemaExtensions
-	eCachediSCSIVolume_VolumeId                                               smithy.SchemaExtensions
-	eCachediSCSIVolume_VolumeType                                             smithy.SchemaExtensions
-	eCachediSCSIVolume_VolumeStatus                                           smithy.SchemaExtensions
-	eCachediSCSIVolume_VolumeAttachmentStatus                                 smithy.SchemaExtensions
-	eCachediSCSIVolume_VolumeSizeInBytes                                      smithy.SchemaExtensions
-	eCachediSCSIVolume_VolumeProgress                                         smithy.SchemaExtensions
-	eCachediSCSIVolume_SourceSnapshotId                                       smithy.SchemaExtensions
-	eCachediSCSIVolume_VolumeiSCSIAttributes                                  smithy.SchemaExtensions
-	eCachediSCSIVolume_CreatedDate                                            smithy.SchemaExtensions
-	eCachediSCSIVolume_VolumeUsedInBytes                                      smithy.SchemaExtensions
-	eCachediSCSIVolume_KMSKey                                                 smithy.SchemaExtensions
-	eCachediSCSIVolume_TargetName                                             smithy.SchemaExtensions
-	e_CachediSCSIVolumes                                                      smithy.SchemaExtensions
-	e_CachediSCSIVolumes_member                                               smithy.SchemaExtensions
-	e_CacheReportARN                                                          smithy.SchemaExtensions
-	eCacheReportFilter                                                        smithy.SchemaExtensions
-	eCacheReportFilter_Name                                                   smithy.SchemaExtensions
-	eCacheReportFilter_Values                                                 smithy.SchemaExtensions
-	e_CacheReportFilterList                                                   smithy.SchemaExtensions
-	e_CacheReportFilterList_member                                            smithy.SchemaExtensions
-	eCacheReportFilterName                                                    smithy.SchemaExtensions
-	eCacheReportFilterName_UploadState                                        smithy.SchemaExtensions
-	eCacheReportFilterName_UploadFailureReason                                smithy.SchemaExtensions
-	e_CacheReportFilterValue                                                  smithy.SchemaExtensions
-	e_CacheReportFilterValues                                                 smithy.SchemaExtensions
-	e_CacheReportFilterValues_member                                          smithy.SchemaExtensions
-	eCacheReportInfo                                                          smithy.SchemaExtensions
-	eCacheReportInfo_CacheReportARN                                           smithy.SchemaExtensions
-	eCacheReportInfo_CacheReportStatus                                        smithy.SchemaExtensions
-	eCacheReportInfo_ReportCompletionPercent                                  smithy.SchemaExtensions
-	eCacheReportInfo_EndTime                                                  smithy.SchemaExtensions
-	eCacheReportInfo_Role                                                     smithy.SchemaExtensions
-	eCacheReportInfo_FileShareARN                                             smithy.SchemaExtensions
-	eCacheReportInfo_LocationARN                                              smithy.SchemaExtensions
-	eCacheReportInfo_StartTime                                                smithy.SchemaExtensions
-	eCacheReportInfo_InclusionFilters                                         smithy.SchemaExtensions
-	eCacheReportInfo_ExclusionFilters                                         smithy.SchemaExtensions
-	eCacheReportInfo_ReportName                                               smithy.SchemaExtensions
-	eCacheReportInfo_Tags                                                     smithy.SchemaExtensions
-	e_CacheReportList                                                         smithy.SchemaExtensions
-	e_CacheReportList_member                                                  smithy.SchemaExtensions
-	e_CacheReportName                                                         smithy.SchemaExtensions
-	eCacheReportStatus                                                        smithy.SchemaExtensions
-	eCacheReportStatus_IN_PROGRESS                                            smithy.SchemaExtensions
-	eCacheReportStatus_COMPLETED                                              smithy.SchemaExtensions
-	eCacheReportStatus_CANCELED                                               smithy.SchemaExtensions
-	eCacheReportStatus_FAILED                                                 smithy.SchemaExtensions
-	eCacheReportStatus_ERROR                                                  smithy.SchemaExtensions
-	e_CacheStaleTimeoutInSeconds                                              smithy.SchemaExtensions
-	eCaseSensitivity                                                          smithy.SchemaExtensions
-	eCaseSensitivity_ClientSpecified                                          smithy.SchemaExtensions
-	eCaseSensitivity_CaseSensitive                                            smithy.SchemaExtensions
-	e_ChapCredentials                                                         smithy.SchemaExtensions
-	e_ChapCredentials_member                                                  smithy.SchemaExtensions
-	eChapInfo                                                                 smithy.SchemaExtensions
-	eChapInfo_TargetARN                                                       smithy.SchemaExtensions
-	eChapInfo_SecretToAuthenticateInitiator                                   smithy.SchemaExtensions
-	eChapInfo_InitiatorName                                                   smithy.SchemaExtensions
-	eChapInfo_SecretToAuthenticateTarget                                      smithy.SchemaExtensions
-	e_ChapSecret                                                              smithy.SchemaExtensions
-	e_ClientToken                                                             smithy.SchemaExtensions
-	e_CloudWatchLogGroupARN                                                   smithy.SchemaExtensions
-	e_CreatedDate                                                             smithy.SchemaExtensions
-	e_DayOfMonth                                                              smithy.SchemaExtensions
-	e_DayOfWeek                                                               smithy.SchemaExtensions
-	e_DaysOfWeek                                                              smithy.SchemaExtensions
-	e_DaysOfWeek_member                                                       smithy.SchemaExtensions
-	e_DeprecationDate                                                         smithy.SchemaExtensions
-	e_Description                                                             smithy.SchemaExtensions
-	eDeviceiSCSIAttributes                                                    smithy.SchemaExtensions
-	eDeviceiSCSIAttributes_TargetARN                                          smithy.SchemaExtensions
-	eDeviceiSCSIAttributes_NetworkInterfaceId                                 smithy.SchemaExtensions
-	eDeviceiSCSIAttributes_NetworkInterfacePort                               smithy.SchemaExtensions
-	eDeviceiSCSIAttributes_ChapEnabled                                        smithy.SchemaExtensions
-	e_DeviceType                                                              smithy.SchemaExtensions
-	eDisk                                                                     smithy.SchemaExtensions
-	eDisk_DiskId                                                              smithy.SchemaExtensions
-	eDisk_DiskPath                                                            smithy.SchemaExtensions
-	eDisk_DiskNode                                                            smithy.SchemaExtensions
-	eDisk_DiskStatus                                                          smithy.SchemaExtensions
-	eDisk_DiskSizeInBytes                                                     smithy.SchemaExtensions
-	eDisk_DiskAllocationType                                                  smithy.SchemaExtensions
-	eDisk_DiskAllocationResource                                              smithy.SchemaExtensions
-	eDisk_DiskAttributeList                                                   smithy.SchemaExtensions
-	e_DiskAllocationType                                                      smithy.SchemaExtensions
-	e_DiskAttribute                                                           smithy.SchemaExtensions
-	e_DiskAttributeList                                                       smithy.SchemaExtensions
-	e_DiskAttributeList_member                                                smithy.SchemaExtensions
-	e_DiskId                                                                  smithy.SchemaExtensions
-	e_DiskIds                                                                 smithy.SchemaExtensions
-	e_DiskIds_member                                                          smithy.SchemaExtensions
-	e_Disks                                                                   smithy.SchemaExtensions
-	e_Disks_member                                                            smithy.SchemaExtensions
-	e_DNSHostName                                                             smithy.SchemaExtensions
-	e_DomainName                                                              smithy.SchemaExtensions
-	e_DomainUserName                                                          smithy.SchemaExtensions
-	e_DomainUserPassword                                                      smithy.SchemaExtensions
-	e_double                                                                  smithy.SchemaExtensions
-	e_DoubleObject                                                            smithy.SchemaExtensions
-	e_Ec2InstanceId                                                           smithy.SchemaExtensions
-	e_Ec2InstanceRegion                                                       smithy.SchemaExtensions
-	eEncryptionType                                                           smithy.SchemaExtensions
-	eEncryptionType_SseS3                                                     smithy.SchemaExtensions
-	eEncryptionType_SseKms                                                    smithy.SchemaExtensions
-	eEncryptionType_DsseKms                                                   smithy.SchemaExtensions
-	eEndpointNetworkConfiguration                                             smithy.SchemaExtensions
-	eEndpointNetworkConfiguration_IpAddresses                                 smithy.SchemaExtensions
-	e_EndpointType                                                            smithy.SchemaExtensions
-	eErrorCode                                                                smithy.SchemaExtensions
-	eErrorCode_ActivationKeyExpired                                           smithy.SchemaExtensions
-	eErrorCode_ActivationKeyInvalid                                           smithy.SchemaExtensions
-	eErrorCode_ActivationKeyNotFound                                          smithy.SchemaExtensions
-	eErrorCode_GatewayInternalError                                           smithy.SchemaExtensions
-	eErrorCode_GatewayNotConnected                                            smithy.SchemaExtensions
-	eErrorCode_GatewayNotFound                                                smithy.SchemaExtensions
-	eErrorCode_GatewayProxyNetworkConnectionBusy                              smithy.SchemaExtensions
-	eErrorCode_AuthenticationFailure                                          smithy.SchemaExtensions
-	eErrorCode_BandwidthThrottleScheduleNotFound                              smithy.SchemaExtensions
-	eErrorCode_Blocked                                                        smithy.SchemaExtensions
-	eErrorCode_CannotExportSnapshot                                           smithy.SchemaExtensions
-	eErrorCode_ChapCredentialNotFound                                         smithy.SchemaExtensions
-	eErrorCode_DiskAlreadyAllocated                                           smithy.SchemaExtensions
-	eErrorCode_DiskDoesNotExist                                               smithy.SchemaExtensions
-	eErrorCode_DiskSizeGreaterThanVolumeMaxSize                               smithy.SchemaExtensions
-	eErrorCode_DiskSizeLessThanVolumeSize                                     smithy.SchemaExtensions
-	eErrorCode_DiskSizeNotGigAligned                                          smithy.SchemaExtensions
-	eErrorCode_DuplicateCertificateInfo                                       smithy.SchemaExtensions
-	eErrorCode_DuplicateSchedule                                              smithy.SchemaExtensions
-	eErrorCode_EndpointNotFound                                               smithy.SchemaExtensions
-	eErrorCode_IAMNotSupported                                                smithy.SchemaExtensions
-	eErrorCode_InitiatorInvalid                                               smithy.SchemaExtensions
-	eErrorCode_InitiatorNotFound                                              smithy.SchemaExtensions
-	eErrorCode_InternalError                                                  smithy.SchemaExtensions
-	eErrorCode_InvalidGateway                                                 smithy.SchemaExtensions
-	eErrorCode_InvalidEndpoint                                                smithy.SchemaExtensions
-	eErrorCode_InvalidParameters                                              smithy.SchemaExtensions
-	eErrorCode_InvalidSchedule                                                smithy.SchemaExtensions
-	eErrorCode_LocalStorageLimitExceeded                                      smithy.SchemaExtensions
-	eErrorCode_LunAlreadyAllocated_                                           smithy.SchemaExtensions
-	eErrorCode_LunInvalid                                                     smithy.SchemaExtensions
-	eErrorCode_JoinDomainInProgress                                           smithy.SchemaExtensions
-	eErrorCode_LdapsCertificateExpired                                        smithy.SchemaExtensions
-	eErrorCode_LdapsCertificateInvalid                                        smithy.SchemaExtensions
-	eErrorCode_LdapsCertificateNotFound                                       smithy.SchemaExtensions
-	eErrorCode_MaximumContentLengthExceeded                                   smithy.SchemaExtensions
-	eErrorCode_MaximumTapeCartridgeCountExceeded                              smithy.SchemaExtensions
-	eErrorCode_MaximumVolumeCountExceeded                                     smithy.SchemaExtensions
-	eErrorCode_NetworkConfigurationChanged                                    smithy.SchemaExtensions
-	eErrorCode_NoDisksAvailable                                               smithy.SchemaExtensions
-	eErrorCode_NotImplemented                                                 smithy.SchemaExtensions
-	eErrorCode_NotSupported                                                   smithy.SchemaExtensions
-	eErrorCode_OperationAborted                                               smithy.SchemaExtensions
-	eErrorCode_OutdatedGateway                                                smithy.SchemaExtensions
-	eErrorCode_ParametersNotImplemented                                       smithy.SchemaExtensions
-	eErrorCode_RegionInvalid                                                  smithy.SchemaExtensions
-	eErrorCode_RequestTimeout                                                 smithy.SchemaExtensions
-	eErrorCode_ServiceUnavailable                                             smithy.SchemaExtensions
-	eErrorCode_SnapshotDeleted                                                smithy.SchemaExtensions
-	eErrorCode_SnapshotIdInvalid                                              smithy.SchemaExtensions
-	eErrorCode_SnapshotInProgress                                             smithy.SchemaExtensions
-	eErrorCode_SnapshotNotFound                                               smithy.SchemaExtensions
-	eErrorCode_SnapshotScheduleNotFound                                       smithy.SchemaExtensions
-	eErrorCode_StagingAreaFull                                                smithy.SchemaExtensions
-	eErrorCode_StorageFailure                                                 smithy.SchemaExtensions
-	eErrorCode_TapeCartridgeNotFound                                          smithy.SchemaExtensions
-	eErrorCode_TargetAlreadyExists                                            smithy.SchemaExtensions
-	eErrorCode_TargetInvalid                                                  smithy.SchemaExtensions
-	eErrorCode_TargetNotFound                                                 smithy.SchemaExtensions
-	eErrorCode_UnauthorizedOperation                                          smithy.SchemaExtensions
-	eErrorCode_VolumeAlreadyExists                                            smithy.SchemaExtensions
-	eErrorCode_VolumeIdInvalid                                                smithy.SchemaExtensions
-	eErrorCode_VolumeInUse                                                    smithy.SchemaExtensions
-	eErrorCode_VolumeNotFound                                                 smithy.SchemaExtensions
-	eErrorCode_VolumeNotReady                                                 smithy.SchemaExtensions
-	e_errorDetails                                                            smithy.SchemaExtensions
-	e_errorDetails_key                                                        smithy.SchemaExtensions
-	e_errorDetails_value                                                      smithy.SchemaExtensions
-	e_FileShareARN                                                            smithy.SchemaExtensions
-	e_FileShareARNList                                                        smithy.SchemaExtensions
-	e_FileShareARNList_member                                                 smithy.SchemaExtensions
-	e_FileShareClientList                                                     smithy.SchemaExtensions
-	e_FileShareClientList_member                                              smithy.SchemaExtensions
-	e_FileShareId                                                             smithy.SchemaExtensions
-	eFileShareInfo                                                            smithy.SchemaExtensions
-	eFileShareInfo_FileShareType                                              smithy.SchemaExtensions
-	eFileShareInfo_FileShareARN                                               smithy.SchemaExtensions
-	eFileShareInfo_FileShareId                                                smithy.SchemaExtensions
-	eFileShareInfo_FileShareStatus                                            smithy.SchemaExtensions
-	eFileShareInfo_GatewayARN                                                 smithy.SchemaExtensions
-	e_FileShareInfoList                                                       smithy.SchemaExtensions
-	e_FileShareInfoList_member                                                smithy.SchemaExtensions
-	e_FileShareName                                                           smithy.SchemaExtensions
-	e_FileShareStatus                                                         smithy.SchemaExtensions
-	eFileShareType                                                            smithy.SchemaExtensions
-	eFileShareType_NFS                                                        smithy.SchemaExtensions
-	eFileShareType_SMB                                                        smithy.SchemaExtensions
-	e_FileSystemAssociationARN                                                smithy.SchemaExtensions
-	e_FileSystemAssociationARNList                                            smithy.SchemaExtensions
-	e_FileSystemAssociationARNList_member                                     smithy.SchemaExtensions
-	e_FileSystemAssociationId                                                 smithy.SchemaExtensions
-	eFileSystemAssociationInfo                                                smithy.SchemaExtensions
-	eFileSystemAssociationInfo_FileSystemAssociationARN                       smithy.SchemaExtensions
-	eFileSystemAssociationInfo_LocationARN                                    smithy.SchemaExtensions
-	eFileSystemAssociationInfo_FileSystemAssociationStatus                    smithy.SchemaExtensions
-	eFileSystemAssociationInfo_AuditDestinationARN                            smithy.SchemaExtensions
-	eFileSystemAssociationInfo_GatewayARN                                     smithy.SchemaExtensions
-	eFileSystemAssociationInfo_Tags                                           smithy.SchemaExtensions
-	eFileSystemAssociationInfo_CacheAttributes                                smithy.SchemaExtensions
-	eFileSystemAssociationInfo_EndpointNetworkConfiguration                   smithy.SchemaExtensions
-	eFileSystemAssociationInfo_FileSystemAssociationStatusDetails             smithy.SchemaExtensions
-	e_FileSystemAssociationInfoList                                           smithy.SchemaExtensions
-	e_FileSystemAssociationInfoList_member                                    smithy.SchemaExtensions
-	e_FileSystemAssociationStatus                                             smithy.SchemaExtensions
-	eFileSystemAssociationStatusDetail                                        smithy.SchemaExtensions
-	eFileSystemAssociationStatusDetail_ErrorCode                              smithy.SchemaExtensions
-	e_FileSystemAssociationStatusDetails                                      smithy.SchemaExtensions
-	e_FileSystemAssociationStatusDetails_member                               smithy.SchemaExtensions
-	eFileSystemAssociationSummary                                             smithy.SchemaExtensions
-	eFileSystemAssociationSummary_FileSystemAssociationId                     smithy.SchemaExtensions
-	eFileSystemAssociationSummary_FileSystemAssociationARN                    smithy.SchemaExtensions
-	eFileSystemAssociationSummary_FileSystemAssociationStatus                 smithy.SchemaExtensions
-	eFileSystemAssociationSummary_GatewayARN                                  smithy.SchemaExtensions
-	e_FileSystemAssociationSummaryList                                        smithy.SchemaExtensions
-	e_FileSystemAssociationSummaryList_member                                 smithy.SchemaExtensions
-	e_FileSystemAssociationSyncErrorCode                                      smithy.SchemaExtensions
-	e_FileSystemLocationARN                                                   smithy.SchemaExtensions
-	e_Folder                                                                  smithy.SchemaExtensions
-	e_FolderList                                                              smithy.SchemaExtensions
-	e_FolderList_member                                                       smithy.SchemaExtensions
-	e_GatewayARN                                                              smithy.SchemaExtensions
-	eGatewayCapacity                                                          smithy.SchemaExtensions
-	eGatewayCapacity_Small                                                    smithy.SchemaExtensions
-	eGatewayCapacity_Medium                                                   smithy.SchemaExtensions
-	eGatewayCapacity_Large                                                    smithy.SchemaExtensions
-	e_GatewayId                                                               smithy.SchemaExtensions
-	eGatewayInfo                                                              smithy.SchemaExtensions
-	eGatewayInfo_GatewayId                                                    smithy.SchemaExtensions
-	eGatewayInfo_GatewayARN                                                   smithy.SchemaExtensions
-	eGatewayInfo_GatewayType                                                  smithy.SchemaExtensions
-	eGatewayInfo_GatewayOperationalState                                      smithy.SchemaExtensions
-	eGatewayInfo_GatewayName                                                  smithy.SchemaExtensions
-	eGatewayInfo_Ec2InstanceId                                                smithy.SchemaExtensions
-	eGatewayInfo_Ec2InstanceRegion                                            smithy.SchemaExtensions
-	eGatewayInfo_HostEnvironment                                              smithy.SchemaExtensions
-	eGatewayInfo_HostEnvironmentId                                            smithy.SchemaExtensions
-	eGatewayInfo_DeprecationDate                                              smithy.SchemaExtensions
-	eGatewayInfo_SoftwareVersion                                              smithy.SchemaExtensions
-	e_GatewayName                                                             smithy.SchemaExtensions
-	e_GatewayNetworkInterfaces                                                smithy.SchemaExtensions
-	e_GatewayNetworkInterfaces_member                                         smithy.SchemaExtensions
-	e_GatewayOperationalState                                                 smithy.SchemaExtensions
-	e_Gateways                                                                smithy.SchemaExtensions
-	e_Gateways_member                                                         smithy.SchemaExtensions
-	e_GatewayState                                                            smithy.SchemaExtensions
-	e_GatewayTimezone                                                         smithy.SchemaExtensions
-	e_GatewayType                                                             smithy.SchemaExtensions
-	e_Host                                                                    smithy.SchemaExtensions
-	eHostEnvironment                                                          smithy.SchemaExtensions
-	eHostEnvironment_VMWARE                                                   smithy.SchemaExtensions
-	eHostEnvironment_HYPER_V                                                  smithy.SchemaExtensions
-	eHostEnvironment_EC2                                                      smithy.SchemaExtensions
-	eHostEnvironment_KVM                                                      smithy.SchemaExtensions
-	eHostEnvironment_OTHER                                                    smithy.SchemaExtensions
-	eHostEnvironment_SNOWBALL                                                 smithy.SchemaExtensions
-	e_HostEnvironmentId                                                       smithy.SchemaExtensions
-	e_Hosts                                                                   smithy.SchemaExtensions
-	e_Hosts_member                                                            smithy.SchemaExtensions
-	e_HourOfDay                                                               smithy.SchemaExtensions
-	e_Initiator                                                               smithy.SchemaExtensions
-	e_Initiators                                                              smithy.SchemaExtensions
-	e_Initiators_member                                                       smithy.SchemaExtensions
-	e_integer                                                                 smithy.SchemaExtensions
-	eInternalServerError                                                      smithy.SchemaExtensions
-	eInternalServerError_message                                              smithy.SchemaExtensions
-	eInternalServerError_error                                                smithy.SchemaExtensions
-	eInvalidGatewayRequestException                                           smithy.SchemaExtensions
-	eInvalidGatewayRequestException_message                                   smithy.SchemaExtensions
-	eInvalidGatewayRequestException_error                                     smithy.SchemaExtensions
-	e_IpAddressList                                                           smithy.SchemaExtensions
-	e_IpAddressList_member                                                    smithy.SchemaExtensions
-	e_IPV4Address                                                             smithy.SchemaExtensions
-	e_Ipv4OrIpv6AddressCIDR                                                   smithy.SchemaExtensions
-	e_IqnName                                                                 smithy.SchemaExtensions
-	e_KMSKey                                                                  smithy.SchemaExtensions
-	e_LastSoftwareUpdate                                                      smithy.SchemaExtensions
-	e_LdapsCaCertificateBundle                                                smithy.SchemaExtensions
-	eLdapTransport                                                            smithy.SchemaExtensions
-	eLdapTransport_LDAP                                                       smithy.SchemaExtensions
-	eLdapTransport_LDAPS                                                      smithy.SchemaExtensions
-	e_LocalConsolePassword                                                    smithy.SchemaExtensions
-	e_LocationARN                                                             smithy.SchemaExtensions
-	e_long                                                                    smithy.SchemaExtensions
-	e_Marker                                                                  smithy.SchemaExtensions
-	e_MediumChangerType                                                       smithy.SchemaExtensions
-	e_MinimumNumTapes                                                         smithy.SchemaExtensions
-	e_MinuteOfHour                                                            smithy.SchemaExtensions
-	eNetworkInterface                                                         smithy.SchemaExtensions
-	eNetworkInterface_Ipv4Address                                             smithy.SchemaExtensions
-	eNetworkInterface_MacAddress                                              smithy.SchemaExtensions
-	eNetworkInterface_Ipv6Address                                             smithy.SchemaExtensions
-	e_NetworkInterfaceId                                                      smithy.SchemaExtensions
-	e_NextUpdateAvailabilityDate                                              smithy.SchemaExtensions
-	eNFSFileShareDefaults                                                     smithy.SchemaExtensions
-	eNFSFileShareDefaults_FileMode                                            smithy.SchemaExtensions
-	eNFSFileShareDefaults_DirectoryMode                                       smithy.SchemaExtensions
-	eNFSFileShareDefaults_GroupId                                             smithy.SchemaExtensions
-	eNFSFileShareDefaults_OwnerId                                             smithy.SchemaExtensions
-	eNFSFileShareInfo                                                         smithy.SchemaExtensions
-	eNFSFileShareInfo_NFSFileShareDefaults                                    smithy.SchemaExtensions
-	eNFSFileShareInfo_FileShareARN                                            smithy.SchemaExtensions
-	eNFSFileShareInfo_FileShareId                                             smithy.SchemaExtensions
-	eNFSFileShareInfo_FileShareStatus                                         smithy.SchemaExtensions
-	eNFSFileShareInfo_GatewayARN                                              smithy.SchemaExtensions
-	eNFSFileShareInfo_EncryptionType                                          smithy.SchemaExtensions
-	eNFSFileShareInfo_KMSEncrypted                                            smithy.SchemaExtensions
-	eNFSFileShareInfo_KMSKey                                                  smithy.SchemaExtensions
-	eNFSFileShareInfo_Path                                                    smithy.SchemaExtensions
-	eNFSFileShareInfo_Role                                                    smithy.SchemaExtensions
-	eNFSFileShareInfo_LocationARN                                             smithy.SchemaExtensions
-	eNFSFileShareInfo_DefaultStorageClass                                     smithy.SchemaExtensions
-	eNFSFileShareInfo_ObjectACL                                               smithy.SchemaExtensions
-	eNFSFileShareInfo_ClientList                                              smithy.SchemaExtensions
-	eNFSFileShareInfo_Squash                                                  smithy.SchemaExtensions
-	eNFSFileShareInfo_ReadOnly                                                smithy.SchemaExtensions
-	eNFSFileShareInfo_GuessMIMETypeEnabled                                    smithy.SchemaExtensions
-	eNFSFileShareInfo_RequesterPays                                           smithy.SchemaExtensions
-	eNFSFileShareInfo_Tags                                                    smithy.SchemaExtensions
-	eNFSFileShareInfo_FileShareName                                           smithy.SchemaExtensions
-	eNFSFileShareInfo_CacheAttributes                                         smithy.SchemaExtensions
-	eNFSFileShareInfo_NotificationPolicy                                      smithy.SchemaExtensions
-	eNFSFileShareInfo_VPCEndpointDNSName                                      smithy.SchemaExtensions
-	eNFSFileShareInfo_BucketRegion                                            smithy.SchemaExtensions
-	eNFSFileShareInfo_AuditDestinationARN                                     smithy.SchemaExtensions
-	e_NFSFileShareInfoList                                                    smithy.SchemaExtensions
-	e_NFSFileShareInfoList_member                                             smithy.SchemaExtensions
-	e_NotificationId                                                          smithy.SchemaExtensions
-	e_NotificationPolicy                                                      smithy.SchemaExtensions
-	e_NumTapesToCreate                                                        smithy.SchemaExtensions
-	eObjectACL                                                                smithy.SchemaExtensions
-	eObjectACL_private                                                        smithy.SchemaExtensions
-	eObjectACL_public_read                                                    smithy.SchemaExtensions
-	eObjectACL_public_read_write                                              smithy.SchemaExtensions
-	eObjectACL_authenticated_read                                             smithy.SchemaExtensions
-	eObjectACL_bucket_owner_read                                              smithy.SchemaExtensions
-	eObjectACL_bucket_owner_full_control                                      smithy.SchemaExtensions
-	eObjectACL_aws_exec_read                                                  smithy.SchemaExtensions
-	e_OrganizationalUnit                                                      smithy.SchemaExtensions
-	e_Path                                                                    smithy.SchemaExtensions
-	e_PermissionId                                                            smithy.SchemaExtensions
-	e_PermissionMode                                                          smithy.SchemaExtensions
-	e_PoolARN                                                                 smithy.SchemaExtensions
-	e_PoolARNs                                                                smithy.SchemaExtensions
-	e_PoolARNs_member                                                         smithy.SchemaExtensions
-	e_PoolId                                                                  smithy.SchemaExtensions
-	ePoolInfo                                                                 smithy.SchemaExtensions
-	ePoolInfo_PoolARN                                                         smithy.SchemaExtensions
-	ePoolInfo_PoolName                                                        smithy.SchemaExtensions
-	ePoolInfo_StorageClass                                                    smithy.SchemaExtensions
-	ePoolInfo_RetentionLockType                                               smithy.SchemaExtensions
-	ePoolInfo_RetentionLockTimeInDays                                         smithy.SchemaExtensions
-	ePoolInfo_PoolStatus                                                      smithy.SchemaExtensions
-	e_PoolInfos                                                               smithy.SchemaExtensions
-	e_PoolInfos_member                                                        smithy.SchemaExtensions
-	e_PoolName                                                                smithy.SchemaExtensions
-	ePoolStatus                                                               smithy.SchemaExtensions
-	ePoolStatus_ACTIVE                                                        smithy.SchemaExtensions
-	ePoolStatus_DELETED                                                       smithy.SchemaExtensions
-	e_PositiveIntObject                                                       smithy.SchemaExtensions
-	e_RecurrenceInHours                                                       smithy.SchemaExtensions
-	e_RegionId                                                                smithy.SchemaExtensions
-	e_ReportCompletionPercent                                                 smithy.SchemaExtensions
-	e_ResourceARN                                                             smithy.SchemaExtensions
-	e_RetentionLockTimeInDays                                                 smithy.SchemaExtensions
-	eRetentionLockType                                                        smithy.SchemaExtensions
-	eRetentionLockType_COMPLIANCE                                             smithy.SchemaExtensions
-	eRetentionLockType_GOVERNANCE                                             smithy.SchemaExtensions
-	eRetentionLockType_NONE                                                   smithy.SchemaExtensions
-	e_Role                                                                    smithy.SchemaExtensions
-	eServiceUnavailableError                                                  smithy.SchemaExtensions
-	eServiceUnavailableError_message                                          smithy.SchemaExtensions
-	eServiceUnavailableError_error                                            smithy.SchemaExtensions
-	eSMBFileShareInfo                                                         smithy.SchemaExtensions
-	eSMBFileShareInfo_FileShareARN                                            smithy.SchemaExtensions
-	eSMBFileShareInfo_FileShareId                                             smithy.SchemaExtensions
-	eSMBFileShareInfo_FileShareStatus                                         smithy.SchemaExtensions
-	eSMBFileShareInfo_GatewayARN                                              smithy.SchemaExtensions
-	eSMBFileShareInfo_EncryptionType                                          smithy.SchemaExtensions
-	eSMBFileShareInfo_KMSEncrypted                                            smithy.SchemaExtensions
-	eSMBFileShareInfo_KMSKey                                                  smithy.SchemaExtensions
-	eSMBFileShareInfo_Path                                                    smithy.SchemaExtensions
-	eSMBFileShareInfo_Role                                                    smithy.SchemaExtensions
-	eSMBFileShareInfo_LocationARN                                             smithy.SchemaExtensions
-	eSMBFileShareInfo_DefaultStorageClass                                     smithy.SchemaExtensions
-	eSMBFileShareInfo_ObjectACL                                               smithy.SchemaExtensions
-	eSMBFileShareInfo_ReadOnly                                                smithy.SchemaExtensions
-	eSMBFileShareInfo_GuessMIMETypeEnabled                                    smithy.SchemaExtensions
-	eSMBFileShareInfo_RequesterPays                                           smithy.SchemaExtensions
-	eSMBFileShareInfo_SMBACLEnabled                                           smithy.SchemaExtensions
-	eSMBFileShareInfo_AccessBasedEnumeration                                  smithy.SchemaExtensions
-	eSMBFileShareInfo_AdminUserList                                           smithy.SchemaExtensions
-	eSMBFileShareInfo_ValidUserList                                           smithy.SchemaExtensions
-	eSMBFileShareInfo_InvalidUserList                                         smithy.SchemaExtensions
-	eSMBFileShareInfo_AuditDestinationARN                                     smithy.SchemaExtensions
-	eSMBFileShareInfo_Authentication                                          smithy.SchemaExtensions
-	eSMBFileShareInfo_CaseSensitivity                                         smithy.SchemaExtensions
-	eSMBFileShareInfo_Tags                                                    smithy.SchemaExtensions
-	eSMBFileShareInfo_FileShareName                                           smithy.SchemaExtensions
-	eSMBFileShareInfo_CacheAttributes                                         smithy.SchemaExtensions
-	eSMBFileShareInfo_NotificationPolicy                                      smithy.SchemaExtensions
-	eSMBFileShareInfo_VPCEndpointDNSName                                      smithy.SchemaExtensions
-	eSMBFileShareInfo_BucketRegion                                            smithy.SchemaExtensions
-	eSMBFileShareInfo_OplocksEnabled                                          smithy.SchemaExtensions
-	e_SMBFileShareInfoList                                                    smithy.SchemaExtensions
-	e_SMBFileShareInfoList_member                                             smithy.SchemaExtensions
-	e_SMBGuestPassword                                                        smithy.SchemaExtensions
-	eSMBLdapsCertificateInfo                                                  smithy.SchemaExtensions
-	eSMBLdapsCertificateInfo_CommonName                                       smithy.SchemaExtensions
-	eSMBLdapsCertificateInfo_Issuer                                           smithy.SchemaExtensions
-	eSMBLdapsCertificateInfo_ExpiresAt                                        smithy.SchemaExtensions
-	eSMBLdapsCertificateInfo_ImportedAt                                       smithy.SchemaExtensions
-	e_SMBLdapsCertificateInfoList                                             smithy.SchemaExtensions
-	e_SMBLdapsCertificateInfoList_member                                      smithy.SchemaExtensions
-	e_SMBLdapsCertificateName                                                 smithy.SchemaExtensions
-	eSMBLdapsSettings                                                         smithy.SchemaExtensions
-	eSMBLdapsSettings_Transport                                               smithy.SchemaExtensions
-	eSMBLdapsSettings_Certificates                                            smithy.SchemaExtensions
-	eSMBLocalGroups                                                           smithy.SchemaExtensions
-	eSMBLocalGroups_GatewayAdmins                                             smithy.SchemaExtensions
-	eSMBSecurityStrategy                                                      smithy.SchemaExtensions
-	eSMBSecurityStrategy_ClientSpecified                                      smithy.SchemaExtensions
-	eSMBSecurityStrategy_MandatorySigning                                     smithy.SchemaExtensions
-	eSMBSecurityStrategy_MandatoryEncryption                                  smithy.SchemaExtensions
-	eSMBSecurityStrategy_MandatoryEncryptionNoAes128                          smithy.SchemaExtensions
-	e_SnapshotDescription                                                     smithy.SchemaExtensions
-	e_SnapshotId                                                              smithy.SchemaExtensions
-	eSoftwareUpdatePreferences                                                smithy.SchemaExtensions
-	eSoftwareUpdatePreferences_AutomaticUpdatePolicy                          smithy.SchemaExtensions
-	e_SoftwareUpdatesEndDate                                                  smithy.SchemaExtensions
-	e_SoftwareVersion                                                         smithy.SchemaExtensions
-	e_Squash                                                                  smithy.SchemaExtensions
-	e_StorageClass                                                            smithy.SchemaExtensions
-	eStorageGatewayError                                                      smithy.SchemaExtensions
-	eStorageGatewayError_errorCode                                            smithy.SchemaExtensions
-	eStorageGatewayError_errorDetails                                         smithy.SchemaExtensions
-	eStorediSCSIVolume                                                        smithy.SchemaExtensions
-	eStorediSCSIVolume_VolumeARN                                              smithy.SchemaExtensions
-	eStorediSCSIVolume_VolumeId                                               smithy.SchemaExtensions
-	eStorediSCSIVolume_VolumeType                                             smithy.SchemaExtensions
-	eStorediSCSIVolume_VolumeStatus                                           smithy.SchemaExtensions
-	eStorediSCSIVolume_VolumeAttachmentStatus                                 smithy.SchemaExtensions
-	eStorediSCSIVolume_VolumeSizeInBytes                                      smithy.SchemaExtensions
-	eStorediSCSIVolume_VolumeProgress                                         smithy.SchemaExtensions
-	eStorediSCSIVolume_VolumeDiskId                                           smithy.SchemaExtensions
-	eStorediSCSIVolume_SourceSnapshotId                                       smithy.SchemaExtensions
-	eStorediSCSIVolume_PreservedExistingData                                  smithy.SchemaExtensions
-	eStorediSCSIVolume_VolumeiSCSIAttributes                                  smithy.SchemaExtensions
-	eStorediSCSIVolume_CreatedDate                                            smithy.SchemaExtensions
-	eStorediSCSIVolume_VolumeUsedInBytes                                      smithy.SchemaExtensions
-	eStorediSCSIVolume_KMSKey                                                 smithy.SchemaExtensions
-	eStorediSCSIVolume_TargetName                                             smithy.SchemaExtensions
-	e_StorediSCSIVolumes                                                      smithy.SchemaExtensions
-	e_StorediSCSIVolumes_member                                               smithy.SchemaExtensions
-	e_string                                                                  smithy.SchemaExtensions
-	e_SupportedGatewayCapacities                                              smithy.SchemaExtensions
-	e_SupportedGatewayCapacities_member                                       smithy.SchemaExtensions
-	eTag                                                                      smithy.SchemaExtensions
-	eTag_Key                                                                  smithy.SchemaExtensions
-	eTag_Value                                                                smithy.SchemaExtensions
-	e_TagKey                                                                  smithy.SchemaExtensions
-	e_TagKeys                                                                 smithy.SchemaExtensions
-	e_TagKeys_member                                                          smithy.SchemaExtensions
-	e_Tags                                                                    smithy.SchemaExtensions
-	e_Tags_member                                                             smithy.SchemaExtensions
-	e_TagValue                                                                smithy.SchemaExtensions
-	eTape                                                                     smithy.SchemaExtensions
-	eTape_TapeARN                                                             smithy.SchemaExtensions
-	eTape_TapeBarcode                                                         smithy.SchemaExtensions
-	eTape_TapeCreatedDate                                                     smithy.SchemaExtensions
-	eTape_TapeSizeInBytes                                                     smithy.SchemaExtensions
-	eTape_TapeStatus                                                          smithy.SchemaExtensions
-	eTape_VTLDevice                                                           smithy.SchemaExtensions
-	eTape_Progress                                                            smithy.SchemaExtensions
-	eTape_TapeUsedInBytes                                                     smithy.SchemaExtensions
-	eTape_KMSKey                                                              smithy.SchemaExtensions
-	eTape_PoolId                                                              smithy.SchemaExtensions
-	eTape_Worm                                                                smithy.SchemaExtensions
-	eTape_RetentionStartDate                                                  smithy.SchemaExtensions
-	eTape_PoolEntryDate                                                       smithy.SchemaExtensions
-	eTapeArchive                                                              smithy.SchemaExtensions
-	eTapeArchive_TapeARN                                                      smithy.SchemaExtensions
-	eTapeArchive_TapeBarcode                                                  smithy.SchemaExtensions
-	eTapeArchive_TapeCreatedDate                                              smithy.SchemaExtensions
-	eTapeArchive_TapeSizeInBytes                                              smithy.SchemaExtensions
-	eTapeArchive_CompletionTime                                               smithy.SchemaExtensions
-	eTapeArchive_RetrievedTo                                                  smithy.SchemaExtensions
-	eTapeArchive_TapeStatus                                                   smithy.SchemaExtensions
-	eTapeArchive_TapeUsedInBytes                                              smithy.SchemaExtensions
-	eTapeArchive_KMSKey                                                       smithy.SchemaExtensions
-	eTapeArchive_PoolId                                                       smithy.SchemaExtensions
-	eTapeArchive_Worm                                                         smithy.SchemaExtensions
-	eTapeArchive_RetentionStartDate                                           smithy.SchemaExtensions
-	eTapeArchive_PoolEntryDate                                                smithy.SchemaExtensions
-	e_TapeArchives                                                            smithy.SchemaExtensions
-	e_TapeArchives_member                                                     smithy.SchemaExtensions
-	e_TapeArchiveStatus                                                       smithy.SchemaExtensions
-	e_TapeARN                                                                 smithy.SchemaExtensions
-	e_TapeARNs                                                                smithy.SchemaExtensions
-	e_TapeARNs_member                                                         smithy.SchemaExtensions
-	e_TapeBarcode                                                             smithy.SchemaExtensions
-	e_TapeBarcodePrefix                                                       smithy.SchemaExtensions
-	e_TapeDriveType                                                           smithy.SchemaExtensions
-	eTapeInfo                                                                 smithy.SchemaExtensions
-	eTapeInfo_TapeARN                                                         smithy.SchemaExtensions
-	eTapeInfo_TapeBarcode                                                     smithy.SchemaExtensions
-	eTapeInfo_TapeSizeInBytes                                                 smithy.SchemaExtensions
-	eTapeInfo_TapeStatus                                                      smithy.SchemaExtensions
-	eTapeInfo_GatewayARN                                                      smithy.SchemaExtensions
-	eTapeInfo_PoolId                                                          smithy.SchemaExtensions
-	eTapeInfo_RetentionStartDate                                              smithy.SchemaExtensions
-	eTapeInfo_PoolEntryDate                                                   smithy.SchemaExtensions
-	e_TapeInfos                                                               smithy.SchemaExtensions
-	e_TapeInfos_member                                                        smithy.SchemaExtensions
-	eTapeRecoveryPointInfo                                                    smithy.SchemaExtensions
-	eTapeRecoveryPointInfo_TapeARN                                            smithy.SchemaExtensions
-	eTapeRecoveryPointInfo_TapeRecoveryPointTime                              smithy.SchemaExtensions
-	eTapeRecoveryPointInfo_TapeSizeInBytes                                    smithy.SchemaExtensions
-	eTapeRecoveryPointInfo_TapeStatus                                         smithy.SchemaExtensions
-	e_TapeRecoveryPointInfos                                                  smithy.SchemaExtensions
-	e_TapeRecoveryPointInfos_member                                           smithy.SchemaExtensions
-	e_TapeRecoveryPointStatus                                                 smithy.SchemaExtensions
-	e_Tapes                                                                   smithy.SchemaExtensions
-	e_Tapes_member                                                            smithy.SchemaExtensions
-	e_TapeSize                                                                smithy.SchemaExtensions
-	e_TapeStatus                                                              smithy.SchemaExtensions
-	eTapeStorageClass                                                         smithy.SchemaExtensions
-	eTapeStorageClass_DEEP_ARCHIVE                                            smithy.SchemaExtensions
-	eTapeStorageClass_GLACIER                                                 smithy.SchemaExtensions
-	e_TapeUsage                                                               smithy.SchemaExtensions
-	e_TargetARN                                                               smithy.SchemaExtensions
-	e_TargetName                                                              smithy.SchemaExtensions
-	e_TargetSoftwareVersion                                                   smithy.SchemaExtensions
-	e_Time                                                                    smithy.SchemaExtensions
-	e_TimeoutInSeconds                                                        smithy.SchemaExtensions
-	e_UserList                                                                smithy.SchemaExtensions
-	e_UserList_member                                                         smithy.SchemaExtensions
-	e_UserListUser                                                            smithy.SchemaExtensions
-	e_VolumeARN                                                               smithy.SchemaExtensions
-	e_VolumeARNs                                                              smithy.SchemaExtensions
-	e_VolumeARNs_member                                                       smithy.SchemaExtensions
-	e_VolumeAttachmentStatus                                                  smithy.SchemaExtensions
-	e_VolumeId                                                                smithy.SchemaExtensions
-	eVolumeInfo                                                               smithy.SchemaExtensions
-	eVolumeInfo_VolumeARN                                                     smithy.SchemaExtensions
-	eVolumeInfo_VolumeId                                                      smithy.SchemaExtensions
-	eVolumeInfo_GatewayARN                                                    smithy.SchemaExtensions
-	eVolumeInfo_GatewayId                                                     smithy.SchemaExtensions
-	eVolumeInfo_VolumeType                                                    smithy.SchemaExtensions
-	eVolumeInfo_VolumeSizeInBytes                                             smithy.SchemaExtensions
-	eVolumeInfo_VolumeAttachmentStatus                                        smithy.SchemaExtensions
-	e_VolumeInfos                                                             smithy.SchemaExtensions
-	e_VolumeInfos_member                                                      smithy.SchemaExtensions
-	eVolumeiSCSIAttributes                                                    smithy.SchemaExtensions
-	eVolumeiSCSIAttributes_TargetARN                                          smithy.SchemaExtensions
-	eVolumeiSCSIAttributes_NetworkInterfaceId                                 smithy.SchemaExtensions
-	eVolumeiSCSIAttributes_NetworkInterfacePort                               smithy.SchemaExtensions
-	eVolumeiSCSIAttributes_LunNumber                                          smithy.SchemaExtensions
-	eVolumeiSCSIAttributes_ChapEnabled                                        smithy.SchemaExtensions
-	eVolumeRecoveryPointInfo                                                  smithy.SchemaExtensions
-	eVolumeRecoveryPointInfo_VolumeARN                                        smithy.SchemaExtensions
-	eVolumeRecoveryPointInfo_VolumeSizeInBytes                                smithy.SchemaExtensions
-	eVolumeRecoveryPointInfo_VolumeUsageInBytes                               smithy.SchemaExtensions
-	eVolumeRecoveryPointInfo_VolumeRecoveryPointTime                          smithy.SchemaExtensions
-	e_VolumeRecoveryPointInfos                                                smithy.SchemaExtensions
-	e_VolumeRecoveryPointInfos_member                                         smithy.SchemaExtensions
-	e_VolumeStatus                                                            smithy.SchemaExtensions
-	e_VolumeType                                                              smithy.SchemaExtensions
-	e_VolumeUsedInBytes                                                       smithy.SchemaExtensions
-	eVTLDevice                                                                smithy.SchemaExtensions
-	eVTLDevice_VTLDeviceARN                                                   smithy.SchemaExtensions
-	eVTLDevice_VTLDeviceType                                                  smithy.SchemaExtensions
-	eVTLDevice_VTLDeviceVendor                                                smithy.SchemaExtensions
-	eVTLDevice_VTLDeviceProductIdentifier                                     smithy.SchemaExtensions
-	eVTLDevice_DeviceiSCSIAttributes                                          smithy.SchemaExtensions
-	e_VTLDeviceARN                                                            smithy.SchemaExtensions
-	e_VTLDeviceARNs                                                           smithy.SchemaExtensions
-	e_VTLDeviceARNs_member                                                    smithy.SchemaExtensions
-	e_VTLDeviceProductIdentifier                                              smithy.SchemaExtensions
-	e_VTLDevices                                                              smithy.SchemaExtensions
-	e_VTLDevices_member                                                       smithy.SchemaExtensions
-	e_VTLDeviceType                                                           smithy.SchemaExtensions
-	e_VTLDeviceVendor                                                         smithy.SchemaExtensions
-	eActivateGatewayInput                                                     smithy.SchemaExtensions
-	eActivateGatewayInput_ActivationKey                                       smithy.SchemaExtensions
-	eActivateGatewayInput_GatewayName                                         smithy.SchemaExtensions
-	eActivateGatewayInput_GatewayTimezone                                     smithy.SchemaExtensions
-	eActivateGatewayInput_GatewayRegion                                       smithy.SchemaExtensions
-	eActivateGatewayInput_GatewayType                                         smithy.SchemaExtensions
-	eActivateGatewayInput_TapeDriveType                                       smithy.SchemaExtensions
-	eActivateGatewayInput_MediumChangerType                                   smithy.SchemaExtensions
-	eActivateGatewayInput_Tags                                                smithy.SchemaExtensions
-	eActivateGatewayOutput                                                    smithy.SchemaExtensions
-	eActivateGatewayOutput_GatewayARN                                         smithy.SchemaExtensions
-	eAddCacheInput                                                            smithy.SchemaExtensions
-	eAddCacheInput_GatewayARN                                                 smithy.SchemaExtensions
-	eAddCacheInput_DiskIds                                                    smithy.SchemaExtensions
-	eAddCacheOutput                                                           smithy.SchemaExtensions
-	eAddCacheOutput_GatewayARN                                                smithy.SchemaExtensions
-	eAddTagsToResourceInput                                                   smithy.SchemaExtensions
-	eAddTagsToResourceInput_ResourceARN                                       smithy.SchemaExtensions
-	eAddTagsToResourceInput_Tags                                              smithy.SchemaExtensions
-	eAddTagsToResourceOutput                                                  smithy.SchemaExtensions
-	eAddTagsToResourceOutput_ResourceARN                                      smithy.SchemaExtensions
-	eAddUploadBufferInput                                                     smithy.SchemaExtensions
-	eAddUploadBufferInput_GatewayARN                                          smithy.SchemaExtensions
-	eAddUploadBufferInput_DiskIds                                             smithy.SchemaExtensions
-	eAddUploadBufferOutput                                                    smithy.SchemaExtensions
-	eAddUploadBufferOutput_GatewayARN                                         smithy.SchemaExtensions
-	eAddWorkingStorageInput                                                   smithy.SchemaExtensions
-	eAddWorkingStorageInput_GatewayARN                                        smithy.SchemaExtensions
-	eAddWorkingStorageInput_DiskIds                                           smithy.SchemaExtensions
-	eAddWorkingStorageOutput                                                  smithy.SchemaExtensions
-	eAddWorkingStorageOutput_GatewayARN                                       smithy.SchemaExtensions
-	eAssignTapePoolInput                                                      smithy.SchemaExtensions
-	eAssignTapePoolInput_TapeARN                                              smithy.SchemaExtensions
-	eAssignTapePoolInput_PoolId                                               smithy.SchemaExtensions
-	eAssignTapePoolInput_BypassGovernanceRetention                            smithy.SchemaExtensions
-	eAssignTapePoolOutput                                                     smithy.SchemaExtensions
-	eAssignTapePoolOutput_TapeARN                                             smithy.SchemaExtensions
-	eAssociateFileSystemInput                                                 smithy.SchemaExtensions
-	eAssociateFileSystemInput_UserName                                        smithy.SchemaExtensions
-	eAssociateFileSystemInput_Password                                        smithy.SchemaExtensions
-	eAssociateFileSystemInput_ClientToken                                     smithy.SchemaExtensions
-	eAssociateFileSystemInput_GatewayARN                                      smithy.SchemaExtensions
-	eAssociateFileSystemInput_LocationARN                                     smithy.SchemaExtensions
-	eAssociateFileSystemInput_Tags                                            smithy.SchemaExtensions
-	eAssociateFileSystemInput_AuditDestinationARN                             smithy.SchemaExtensions
-	eAssociateFileSystemInput_CacheAttributes                                 smithy.SchemaExtensions
-	eAssociateFileSystemInput_EndpointNetworkConfiguration                    smithy.SchemaExtensions
-	eAssociateFileSystemOutput                                                smithy.SchemaExtensions
-	eAssociateFileSystemOutput_FileSystemAssociationARN                       smithy.SchemaExtensions
-	eAttachVolumeInput                                                        smithy.SchemaExtensions
-	eAttachVolumeInput_GatewayARN                                             smithy.SchemaExtensions
-	eAttachVolumeInput_TargetName                                             smithy.SchemaExtensions
-	eAttachVolumeInput_VolumeARN                                              smithy.SchemaExtensions
-	eAttachVolumeInput_NetworkInterfaceId                                     smithy.SchemaExtensions
-	eAttachVolumeInput_DiskId                                                 smithy.SchemaExtensions
-	eAttachVolumeOutput                                                       smithy.SchemaExtensions
-	eAttachVolumeOutput_VolumeARN                                             smithy.SchemaExtensions
-	eAttachVolumeOutput_TargetARN                                             smithy.SchemaExtensions
-	eCancelArchivalInput                                                      smithy.SchemaExtensions
-	eCancelArchivalInput_GatewayARN                                           smithy.SchemaExtensions
-	eCancelArchivalInput_TapeARN                                              smithy.SchemaExtensions
-	eCancelArchivalOutput                                                     smithy.SchemaExtensions
-	eCancelArchivalOutput_TapeARN                                             smithy.SchemaExtensions
-	eCancelCacheReportInput                                                   smithy.SchemaExtensions
-	eCancelCacheReportInput_CacheReportARN                                    smithy.SchemaExtensions
-	eCancelCacheReportOutput                                                  smithy.SchemaExtensions
-	eCancelCacheReportOutput_CacheReportARN                                   smithy.SchemaExtensions
-	eCancelRetrievalInput                                                     smithy.SchemaExtensions
-	eCancelRetrievalInput_GatewayARN                                          smithy.SchemaExtensions
-	eCancelRetrievalInput_TapeARN                                             smithy.SchemaExtensions
-	eCancelRetrievalOutput                                                    smithy.SchemaExtensions
-	eCancelRetrievalOutput_TapeARN                                            smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeInput                                             smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeInput_GatewayARN                                  smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeInput_VolumeSizeInBytes                           smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeInput_SnapshotId                                  smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeInput_TargetName                                  smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeInput_SourceVolumeARN                             smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeInput_NetworkInterfaceId                          smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeInput_ClientToken                                 smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeInput_KMSEncrypted                                smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeInput_KMSKey                                      smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeInput_Tags                                        smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeOutput                                            smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeOutput_VolumeARN                                  smithy.SchemaExtensions
-	eCreateCachediSCSIVolumeOutput_TargetARN                                  smithy.SchemaExtensions
-	eCreateNFSFileShareInput                                                  smithy.SchemaExtensions
-	eCreateNFSFileShareInput_ClientToken                                      smithy.SchemaExtensions
-	eCreateNFSFileShareInput_NFSFileShareDefaults                             smithy.SchemaExtensions
-	eCreateNFSFileShareInput_GatewayARN                                       smithy.SchemaExtensions
-	eCreateNFSFileShareInput_EncryptionType                                   smithy.SchemaExtensions
-	eCreateNFSFileShareInput_KMSEncrypted                                     smithy.SchemaExtensions
-	eCreateNFSFileShareInput_KMSKey                                           smithy.SchemaExtensions
-	eCreateNFSFileShareInput_Role                                             smithy.SchemaExtensions
-	eCreateNFSFileShareInput_LocationARN                                      smithy.SchemaExtensions
-	eCreateNFSFileShareInput_DefaultStorageClass                              smithy.SchemaExtensions
-	eCreateNFSFileShareInput_ObjectACL                                        smithy.SchemaExtensions
-	eCreateNFSFileShareInput_ClientList                                       smithy.SchemaExtensions
-	eCreateNFSFileShareInput_Squash                                           smithy.SchemaExtensions
-	eCreateNFSFileShareInput_ReadOnly                                         smithy.SchemaExtensions
-	eCreateNFSFileShareInput_GuessMIMETypeEnabled                             smithy.SchemaExtensions
-	eCreateNFSFileShareInput_RequesterPays                                    smithy.SchemaExtensions
-	eCreateNFSFileShareInput_Tags                                             smithy.SchemaExtensions
-	eCreateNFSFileShareInput_FileShareName                                    smithy.SchemaExtensions
-	eCreateNFSFileShareInput_CacheAttributes                                  smithy.SchemaExtensions
-	eCreateNFSFileShareInput_NotificationPolicy                               smithy.SchemaExtensions
-	eCreateNFSFileShareInput_VPCEndpointDNSName                               smithy.SchemaExtensions
-	eCreateNFSFileShareInput_BucketRegion                                     smithy.SchemaExtensions
-	eCreateNFSFileShareInput_AuditDestinationARN                              smithy.SchemaExtensions
-	eCreateNFSFileShareOutput                                                 smithy.SchemaExtensions
-	eCreateNFSFileShareOutput_FileShareARN                                    smithy.SchemaExtensions
-	eCreateSMBFileShareInput                                                  smithy.SchemaExtensions
-	eCreateSMBFileShareInput_ClientToken                                      smithy.SchemaExtensions
-	eCreateSMBFileShareInput_GatewayARN                                       smithy.SchemaExtensions
-	eCreateSMBFileShareInput_EncryptionType                                   smithy.SchemaExtensions
-	eCreateSMBFileShareInput_KMSEncrypted                                     smithy.SchemaExtensions
-	eCreateSMBFileShareInput_KMSKey                                           smithy.SchemaExtensions
-	eCreateSMBFileShareInput_Role                                             smithy.SchemaExtensions
-	eCreateSMBFileShareInput_LocationARN                                      smithy.SchemaExtensions
-	eCreateSMBFileShareInput_DefaultStorageClass                              smithy.SchemaExtensions
-	eCreateSMBFileShareInput_ObjectACL                                        smithy.SchemaExtensions
-	eCreateSMBFileShareInput_ReadOnly                                         smithy.SchemaExtensions
-	eCreateSMBFileShareInput_GuessMIMETypeEnabled                             smithy.SchemaExtensions
-	eCreateSMBFileShareInput_RequesterPays                                    smithy.SchemaExtensions
-	eCreateSMBFileShareInput_SMBACLEnabled                                    smithy.SchemaExtensions
-	eCreateSMBFileShareInput_AccessBasedEnumeration                           smithy.SchemaExtensions
-	eCreateSMBFileShareInput_AdminUserList                                    smithy.SchemaExtensions
-	eCreateSMBFileShareInput_ValidUserList                                    smithy.SchemaExtensions
-	eCreateSMBFileShareInput_InvalidUserList                                  smithy.SchemaExtensions
-	eCreateSMBFileShareInput_AuditDestinationARN                              smithy.SchemaExtensions
-	eCreateSMBFileShareInput_Authentication                                   smithy.SchemaExtensions
-	eCreateSMBFileShareInput_CaseSensitivity                                  smithy.SchemaExtensions
-	eCreateSMBFileShareInput_Tags                                             smithy.SchemaExtensions
-	eCreateSMBFileShareInput_FileShareName                                    smithy.SchemaExtensions
-	eCreateSMBFileShareInput_CacheAttributes                                  smithy.SchemaExtensions
-	eCreateSMBFileShareInput_NotificationPolicy                               smithy.SchemaExtensions
-	eCreateSMBFileShareInput_VPCEndpointDNSName                               smithy.SchemaExtensions
-	eCreateSMBFileShareInput_BucketRegion                                     smithy.SchemaExtensions
-	eCreateSMBFileShareInput_OplocksEnabled                                   smithy.SchemaExtensions
-	eCreateSMBFileShareOutput                                                 smithy.SchemaExtensions
-	eCreateSMBFileShareOutput_FileShareARN                                    smithy.SchemaExtensions
-	eCreateSnapshotFromVolumeRecoveryPointInput                               smithy.SchemaExtensions
-	eCreateSnapshotFromVolumeRecoveryPointInput_VolumeARN                     smithy.SchemaExtensions
-	eCreateSnapshotFromVolumeRecoveryPointInput_SnapshotDescription           smithy.SchemaExtensions
-	eCreateSnapshotFromVolumeRecoveryPointInput_Tags                          smithy.SchemaExtensions
-	eCreateSnapshotFromVolumeRecoveryPointOutput                              smithy.SchemaExtensions
-	eCreateSnapshotFromVolumeRecoveryPointOutput_SnapshotId                   smithy.SchemaExtensions
-	eCreateSnapshotFromVolumeRecoveryPointOutput_VolumeARN                    smithy.SchemaExtensions
-	eCreateSnapshotFromVolumeRecoveryPointOutput_VolumeRecoveryPointTime      smithy.SchemaExtensions
-	eCreateSnapshotInput                                                      smithy.SchemaExtensions
-	eCreateSnapshotInput_VolumeARN                                            smithy.SchemaExtensions
-	eCreateSnapshotInput_SnapshotDescription                                  smithy.SchemaExtensions
-	eCreateSnapshotInput_Tags                                                 smithy.SchemaExtensions
-	eCreateSnapshotOutput                                                     smithy.SchemaExtensions
-	eCreateSnapshotOutput_VolumeARN                                           smithy.SchemaExtensions
-	eCreateSnapshotOutput_SnapshotId                                          smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeInput                                             smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeInput_GatewayARN                                  smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeInput_DiskId                                      smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeInput_SnapshotId                                  smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeInput_PreserveExistingData                        smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeInput_TargetName                                  smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeInput_NetworkInterfaceId                          smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeInput_KMSEncrypted                                smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeInput_KMSKey                                      smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeInput_Tags                                        smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeOutput                                            smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeOutput_VolumeARN                                  smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeOutput_VolumeSizeInBytes                          smithy.SchemaExtensions
-	eCreateStorediSCSIVolumeOutput_TargetARN                                  smithy.SchemaExtensions
-	eCreateTapePoolInput                                                      smithy.SchemaExtensions
-	eCreateTapePoolInput_PoolName                                             smithy.SchemaExtensions
-	eCreateTapePoolInput_StorageClass                                         smithy.SchemaExtensions
-	eCreateTapePoolInput_RetentionLockType                                    smithy.SchemaExtensions
-	eCreateTapePoolInput_RetentionLockTimeInDays                              smithy.SchemaExtensions
-	eCreateTapePoolInput_Tags                                                 smithy.SchemaExtensions
-	eCreateTapePoolOutput                                                     smithy.SchemaExtensions
-	eCreateTapePoolOutput_PoolARN                                             smithy.SchemaExtensions
-	eCreateTapesInput                                                         smithy.SchemaExtensions
-	eCreateTapesInput_GatewayARN                                              smithy.SchemaExtensions
-	eCreateTapesInput_TapeSizeInBytes                                         smithy.SchemaExtensions
-	eCreateTapesInput_ClientToken                                             smithy.SchemaExtensions
-	eCreateTapesInput_NumTapesToCreate                                        smithy.SchemaExtensions
-	eCreateTapesInput_TapeBarcodePrefix                                       smithy.SchemaExtensions
-	eCreateTapesInput_KMSEncrypted                                            smithy.SchemaExtensions
-	eCreateTapesInput_KMSKey                                                  smithy.SchemaExtensions
-	eCreateTapesInput_PoolId                                                  smithy.SchemaExtensions
-	eCreateTapesInput_Worm                                                    smithy.SchemaExtensions
-	eCreateTapesInput_Tags                                                    smithy.SchemaExtensions
-	eCreateTapesOutput                                                        smithy.SchemaExtensions
-	eCreateTapesOutput_TapeARNs                                               smithy.SchemaExtensions
-	eCreateTapeWithBarcodeInput                                               smithy.SchemaExtensions
-	eCreateTapeWithBarcodeInput_GatewayARN                                    smithy.SchemaExtensions
-	eCreateTapeWithBarcodeInput_TapeSizeInBytes                               smithy.SchemaExtensions
-	eCreateTapeWithBarcodeInput_TapeBarcode                                   smithy.SchemaExtensions
-	eCreateTapeWithBarcodeInput_KMSEncrypted                                  smithy.SchemaExtensions
-	eCreateTapeWithBarcodeInput_KMSKey                                        smithy.SchemaExtensions
-	eCreateTapeWithBarcodeInput_PoolId                                        smithy.SchemaExtensions
-	eCreateTapeWithBarcodeInput_Worm                                          smithy.SchemaExtensions
-	eCreateTapeWithBarcodeInput_Tags                                          smithy.SchemaExtensions
-	eCreateTapeWithBarcodeOutput                                              smithy.SchemaExtensions
-	eCreateTapeWithBarcodeOutput_TapeARN                                      smithy.SchemaExtensions
-	eDeleteAutomaticTapeCreationPolicyInput                                   smithy.SchemaExtensions
-	eDeleteAutomaticTapeCreationPolicyInput_GatewayARN                        smithy.SchemaExtensions
-	eDeleteAutomaticTapeCreationPolicyOutput                                  smithy.SchemaExtensions
-	eDeleteAutomaticTapeCreationPolicyOutput_GatewayARN                       smithy.SchemaExtensions
-	eDeleteBandwidthRateLimitInput                                            smithy.SchemaExtensions
-	eDeleteBandwidthRateLimitInput_GatewayARN                                 smithy.SchemaExtensions
-	eDeleteBandwidthRateLimitInput_BandwidthType                              smithy.SchemaExtensions
-	eDeleteBandwidthRateLimitOutput                                           smithy.SchemaExtensions
-	eDeleteBandwidthRateLimitOutput_GatewayARN                                smithy.SchemaExtensions
-	eDeleteCacheReportInput                                                   smithy.SchemaExtensions
-	eDeleteCacheReportInput_CacheReportARN                                    smithy.SchemaExtensions
-	eDeleteCacheReportOutput                                                  smithy.SchemaExtensions
-	eDeleteCacheReportOutput_CacheReportARN                                   smithy.SchemaExtensions
-	eDeleteChapCredentialsInput                                               smithy.SchemaExtensions
-	eDeleteChapCredentialsInput_TargetARN                                     smithy.SchemaExtensions
-	eDeleteChapCredentialsInput_InitiatorName                                 smithy.SchemaExtensions
-	eDeleteChapCredentialsOutput                                              smithy.SchemaExtensions
-	eDeleteChapCredentialsOutput_TargetARN                                    smithy.SchemaExtensions
-	eDeleteChapCredentialsOutput_InitiatorName                                smithy.SchemaExtensions
-	eDeleteFileShareInput                                                     smithy.SchemaExtensions
-	eDeleteFileShareInput_FileShareARN                                        smithy.SchemaExtensions
-	eDeleteFileShareInput_ForceDelete                                         smithy.SchemaExtensions
-	eDeleteFileShareOutput                                                    smithy.SchemaExtensions
-	eDeleteFileShareOutput_FileShareARN                                       smithy.SchemaExtensions
-	eDeleteGatewayInput                                                       smithy.SchemaExtensions
-	eDeleteGatewayInput_GatewayARN                                            smithy.SchemaExtensions
-	eDeleteGatewayOutput                                                      smithy.SchemaExtensions
-	eDeleteGatewayOutput_GatewayARN                                           smithy.SchemaExtensions
-	eDeleteSnapshotScheduleInput                                              smithy.SchemaExtensions
-	eDeleteSnapshotScheduleInput_VolumeARN                                    smithy.SchemaExtensions
-	eDeleteSnapshotScheduleOutput                                             smithy.SchemaExtensions
-	eDeleteSnapshotScheduleOutput_VolumeARN                                   smithy.SchemaExtensions
-	eDeleteTapeArchiveInput                                                   smithy.SchemaExtensions
-	eDeleteTapeArchiveInput_TapeARN                                           smithy.SchemaExtensions
-	eDeleteTapeArchiveInput_BypassGovernanceRetention                         smithy.SchemaExtensions
-	eDeleteTapeArchiveOutput                                                  smithy.SchemaExtensions
-	eDeleteTapeArchiveOutput_TapeARN                                          smithy.SchemaExtensions
-	eDeleteTapeInput                                                          smithy.SchemaExtensions
-	eDeleteTapeInput_GatewayARN                                               smithy.SchemaExtensions
-	eDeleteTapeInput_TapeARN                                                  smithy.SchemaExtensions
-	eDeleteTapeInput_BypassGovernanceRetention                                smithy.SchemaExtensions
-	eDeleteTapeOutput                                                         smithy.SchemaExtensions
-	eDeleteTapeOutput_TapeARN                                                 smithy.SchemaExtensions
-	eDeleteTapePoolInput                                                      smithy.SchemaExtensions
-	eDeleteTapePoolInput_PoolARN                                              smithy.SchemaExtensions
-	eDeleteTapePoolOutput                                                     smithy.SchemaExtensions
-	eDeleteTapePoolOutput_PoolARN                                             smithy.SchemaExtensions
-	eDeleteVolumeInput                                                        smithy.SchemaExtensions
-	eDeleteVolumeInput_VolumeARN                                              smithy.SchemaExtensions
-	eDeleteVolumeOutput                                                       smithy.SchemaExtensions
-	eDeleteVolumeOutput_VolumeARN                                             smithy.SchemaExtensions
-	eDescribeAvailabilityMonitorTestInput                                     smithy.SchemaExtensions
-	eDescribeAvailabilityMonitorTestInput_GatewayARN                          smithy.SchemaExtensions
-	eDescribeAvailabilityMonitorTestOutput                                    smithy.SchemaExtensions
-	eDescribeAvailabilityMonitorTestOutput_GatewayARN                         smithy.SchemaExtensions
-	eDescribeAvailabilityMonitorTestOutput_Status                             smithy.SchemaExtensions
-	eDescribeAvailabilityMonitorTestOutput_StartTime                          smithy.SchemaExtensions
-	eDescribeBandwidthRateLimitInput                                          smithy.SchemaExtensions
-	eDescribeBandwidthRateLimitInput_GatewayARN                               smithy.SchemaExtensions
-	eDescribeBandwidthRateLimitOutput                                         smithy.SchemaExtensions
-	eDescribeBandwidthRateLimitOutput_GatewayARN                              smithy.SchemaExtensions
-	eDescribeBandwidthRateLimitOutput_AverageUploadRateLimitInBitsPerSec      smithy.SchemaExtensions
-	eDescribeBandwidthRateLimitOutput_AverageDownloadRateLimitInBitsPerSec    smithy.SchemaExtensions
-	eDescribeBandwidthRateLimitScheduleInput                                  smithy.SchemaExtensions
-	eDescribeBandwidthRateLimitScheduleInput_GatewayARN                       smithy.SchemaExtensions
-	eDescribeBandwidthRateLimitScheduleOutput                                 smithy.SchemaExtensions
-	eDescribeBandwidthRateLimitScheduleOutput_GatewayARN                      smithy.SchemaExtensions
-	eDescribeBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals     smithy.SchemaExtensions
-	eDescribeCachediSCSIVolumesInput                                          smithy.SchemaExtensions
-	eDescribeCachediSCSIVolumesInput_VolumeARNs                               smithy.SchemaExtensions
-	eDescribeCachediSCSIVolumesOutput                                         smithy.SchemaExtensions
-	eDescribeCachediSCSIVolumesOutput_CachediSCSIVolumes                      smithy.SchemaExtensions
-	eDescribeCacheInput                                                       smithy.SchemaExtensions
-	eDescribeCacheInput_GatewayARN                                            smithy.SchemaExtensions
-	eDescribeCacheOutput                                                      smithy.SchemaExtensions
-	eDescribeCacheOutput_GatewayARN                                           smithy.SchemaExtensions
-	eDescribeCacheOutput_DiskIds                                              smithy.SchemaExtensions
-	eDescribeCacheOutput_CacheAllocatedInBytes                                smithy.SchemaExtensions
-	eDescribeCacheOutput_CacheUsedPercentage                                  smithy.SchemaExtensions
-	eDescribeCacheOutput_CacheDirtyPercentage                                 smithy.SchemaExtensions
-	eDescribeCacheOutput_CacheHitPercentage                                   smithy.SchemaExtensions
-	eDescribeCacheOutput_CacheMissPercentage                                  smithy.SchemaExtensions
-	eDescribeCacheReportInput                                                 smithy.SchemaExtensions
-	eDescribeCacheReportInput_CacheReportARN                                  smithy.SchemaExtensions
-	eDescribeCacheReportOutput                                                smithy.SchemaExtensions
-	eDescribeCacheReportOutput_CacheReportInfo                                smithy.SchemaExtensions
-	eDescribeChapCredentialsInput                                             smithy.SchemaExtensions
-	eDescribeChapCredentialsInput_TargetARN                                   smithy.SchemaExtensions
-	eDescribeChapCredentialsOutput                                            smithy.SchemaExtensions
-	eDescribeChapCredentialsOutput_ChapCredentials                            smithy.SchemaExtensions
-	eDescribeFileSystemAssociationsInput                                      smithy.SchemaExtensions
-	eDescribeFileSystemAssociationsInput_FileSystemAssociationARNList         smithy.SchemaExtensions
-	eDescribeFileSystemAssociationsOutput                                     smithy.SchemaExtensions
-	eDescribeFileSystemAssociationsOutput_FileSystemAssociationInfoList       smithy.SchemaExtensions
-	eDescribeGatewayInformationInput                                          smithy.SchemaExtensions
-	eDescribeGatewayInformationInput_GatewayARN                               smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput                                         smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_GatewayARN                              smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_GatewayId                               smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_GatewayName                             smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_GatewayTimezone                         smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_GatewayState                            smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_GatewayNetworkInterfaces                smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_GatewayType                             smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_NextUpdateAvailabilityDate              smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_LastSoftwareUpdate                      smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_Ec2InstanceId                           smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_Ec2InstanceRegion                       smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_Tags                                    smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_VPCEndpoint                             smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_CloudWatchLogGroupARN                   smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_HostEnvironment                         smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_EndpointType                            smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_SoftwareUpdatesEndDate                  smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_DeprecationDate                         smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_GatewayCapacity                         smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_SupportedGatewayCapacities              smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_HostEnvironmentId                       smithy.SchemaExtensions
-	eDescribeGatewayInformationOutput_SoftwareVersion                         smithy.SchemaExtensions
-	eDescribeMaintenanceStartTimeInput                                        smithy.SchemaExtensions
-	eDescribeMaintenanceStartTimeInput_GatewayARN                             smithy.SchemaExtensions
-	eDescribeMaintenanceStartTimeOutput                                       smithy.SchemaExtensions
-	eDescribeMaintenanceStartTimeOutput_GatewayARN                            smithy.SchemaExtensions
-	eDescribeMaintenanceStartTimeOutput_HourOfDay                             smithy.SchemaExtensions
-	eDescribeMaintenanceStartTimeOutput_MinuteOfHour                          smithy.SchemaExtensions
-	eDescribeMaintenanceStartTimeOutput_DayOfWeek                             smithy.SchemaExtensions
-	eDescribeMaintenanceStartTimeOutput_DayOfMonth                            smithy.SchemaExtensions
-	eDescribeMaintenanceStartTimeOutput_Timezone                              smithy.SchemaExtensions
-	eDescribeMaintenanceStartTimeOutput_SoftwareUpdatePreferences             smithy.SchemaExtensions
-	eDescribeNFSFileSharesInput                                               smithy.SchemaExtensions
-	eDescribeNFSFileSharesInput_FileShareARNList                              smithy.SchemaExtensions
-	eDescribeNFSFileSharesOutput                                              smithy.SchemaExtensions
-	eDescribeNFSFileSharesOutput_NFSFileShareInfoList                         smithy.SchemaExtensions
-	eDescribeSMBFileSharesInput                                               smithy.SchemaExtensions
-	eDescribeSMBFileSharesInput_FileShareARNList                              smithy.SchemaExtensions
-	eDescribeSMBFileSharesOutput                                              smithy.SchemaExtensions
-	eDescribeSMBFileSharesOutput_SMBFileShareInfoList                         smithy.SchemaExtensions
-	eDescribeSMBSettingsInput                                                 smithy.SchemaExtensions
-	eDescribeSMBSettingsInput_GatewayARN                                      smithy.SchemaExtensions
-	eDescribeSMBSettingsOutput                                                smithy.SchemaExtensions
-	eDescribeSMBSettingsOutput_GatewayARN                                     smithy.SchemaExtensions
-	eDescribeSMBSettingsOutput_DomainName                                     smithy.SchemaExtensions
-	eDescribeSMBSettingsOutput_ActiveDirectoryStatus                          smithy.SchemaExtensions
-	eDescribeSMBSettingsOutput_SMBGuestPasswordSet                            smithy.SchemaExtensions
-	eDescribeSMBSettingsOutput_SMBSecurityStrategy                            smithy.SchemaExtensions
-	eDescribeSMBSettingsOutput_FileSharesVisible                              smithy.SchemaExtensions
-	eDescribeSMBSettingsOutput_SMBLocalGroups                                 smithy.SchemaExtensions
-	eDescribeSMBSettingsOutput_SMBLdapsSettings                               smithy.SchemaExtensions
-	eDescribeSnapshotScheduleInput                                            smithy.SchemaExtensions
-	eDescribeSnapshotScheduleInput_VolumeARN                                  smithy.SchemaExtensions
-	eDescribeSnapshotScheduleOutput                                           smithy.SchemaExtensions
-	eDescribeSnapshotScheduleOutput_VolumeARN                                 smithy.SchemaExtensions
-	eDescribeSnapshotScheduleOutput_StartAt                                   smithy.SchemaExtensions
-	eDescribeSnapshotScheduleOutput_RecurrenceInHours                         smithy.SchemaExtensions
-	eDescribeSnapshotScheduleOutput_Description                               smithy.SchemaExtensions
-	eDescribeSnapshotScheduleOutput_Timezone                                  smithy.SchemaExtensions
-	eDescribeSnapshotScheduleOutput_Tags                                      smithy.SchemaExtensions
-	eDescribeStorediSCSIVolumesInput                                          smithy.SchemaExtensions
-	eDescribeStorediSCSIVolumesInput_VolumeARNs                               smithy.SchemaExtensions
-	eDescribeStorediSCSIVolumesOutput                                         smithy.SchemaExtensions
-	eDescribeStorediSCSIVolumesOutput_StorediSCSIVolumes                      smithy.SchemaExtensions
-	eDescribeTapeArchivesInput                                                smithy.SchemaExtensions
-	eDescribeTapeArchivesInput_TapeARNs                                       smithy.SchemaExtensions
-	eDescribeTapeArchivesInput_Marker                                         smithy.SchemaExtensions
-	eDescribeTapeArchivesInput_Limit                                          smithy.SchemaExtensions
-	eDescribeTapeArchivesOutput                                               smithy.SchemaExtensions
-	eDescribeTapeArchivesOutput_TapeArchives                                  smithy.SchemaExtensions
-	eDescribeTapeArchivesOutput_Marker                                        smithy.SchemaExtensions
-	eDescribeTapeRecoveryPointsInput                                          smithy.SchemaExtensions
-	eDescribeTapeRecoveryPointsInput_GatewayARN                               smithy.SchemaExtensions
-	eDescribeTapeRecoveryPointsInput_Marker                                   smithy.SchemaExtensions
-	eDescribeTapeRecoveryPointsInput_Limit                                    smithy.SchemaExtensions
-	eDescribeTapeRecoveryPointsOutput                                         smithy.SchemaExtensions
-	eDescribeTapeRecoveryPointsOutput_GatewayARN                              smithy.SchemaExtensions
-	eDescribeTapeRecoveryPointsOutput_TapeRecoveryPointInfos                  smithy.SchemaExtensions
-	eDescribeTapeRecoveryPointsOutput_Marker                                  smithy.SchemaExtensions
-	eDescribeTapesInput                                                       smithy.SchemaExtensions
-	eDescribeTapesInput_GatewayARN                                            smithy.SchemaExtensions
-	eDescribeTapesInput_TapeARNs                                              smithy.SchemaExtensions
-	eDescribeTapesInput_Marker                                                smithy.SchemaExtensions
-	eDescribeTapesInput_Limit                                                 smithy.SchemaExtensions
-	eDescribeTapesOutput                                                      smithy.SchemaExtensions
-	eDescribeTapesOutput_Tapes                                                smithy.SchemaExtensions
-	eDescribeTapesOutput_Marker                                               smithy.SchemaExtensions
-	eDescribeUploadBufferInput                                                smithy.SchemaExtensions
-	eDescribeUploadBufferInput_GatewayARN                                     smithy.SchemaExtensions
-	eDescribeUploadBufferOutput                                               smithy.SchemaExtensions
-	eDescribeUploadBufferOutput_GatewayARN                                    smithy.SchemaExtensions
-	eDescribeUploadBufferOutput_DiskIds                                       smithy.SchemaExtensions
-	eDescribeUploadBufferOutput_UploadBufferUsedInBytes                       smithy.SchemaExtensions
-	eDescribeUploadBufferOutput_UploadBufferAllocatedInBytes                  smithy.SchemaExtensions
-	eDescribeVTLDevicesInput                                                  smithy.SchemaExtensions
-	eDescribeVTLDevicesInput_GatewayARN                                       smithy.SchemaExtensions
-	eDescribeVTLDevicesInput_VTLDeviceARNs                                    smithy.SchemaExtensions
-	eDescribeVTLDevicesInput_Marker                                           smithy.SchemaExtensions
-	eDescribeVTLDevicesInput_Limit                                            smithy.SchemaExtensions
-	eDescribeVTLDevicesOutput                                                 smithy.SchemaExtensions
-	eDescribeVTLDevicesOutput_GatewayARN                                      smithy.SchemaExtensions
-	eDescribeVTLDevicesOutput_VTLDevices                                      smithy.SchemaExtensions
-	eDescribeVTLDevicesOutput_Marker                                          smithy.SchemaExtensions
-	eDescribeWorkingStorageInput                                              smithy.SchemaExtensions
-	eDescribeWorkingStorageInput_GatewayARN                                   smithy.SchemaExtensions
-	eDescribeWorkingStorageOutput                                             smithy.SchemaExtensions
-	eDescribeWorkingStorageOutput_GatewayARN                                  smithy.SchemaExtensions
-	eDescribeWorkingStorageOutput_DiskIds                                     smithy.SchemaExtensions
-	eDescribeWorkingStorageOutput_WorkingStorageUsedInBytes                   smithy.SchemaExtensions
-	eDescribeWorkingStorageOutput_WorkingStorageAllocatedInBytes              smithy.SchemaExtensions
-	eDetachVolumeInput                                                        smithy.SchemaExtensions
-	eDetachVolumeInput_VolumeARN                                              smithy.SchemaExtensions
-	eDetachVolumeInput_ForceDetach                                            smithy.SchemaExtensions
-	eDetachVolumeOutput                                                       smithy.SchemaExtensions
-	eDetachVolumeOutput_VolumeARN                                             smithy.SchemaExtensions
-	eDisableGatewayInput                                                      smithy.SchemaExtensions
-	eDisableGatewayInput_GatewayARN                                           smithy.SchemaExtensions
-	eDisableGatewayOutput                                                     smithy.SchemaExtensions
-	eDisableGatewayOutput_GatewayARN                                          smithy.SchemaExtensions
-	eDisassociateFileSystemInput                                              smithy.SchemaExtensions
-	eDisassociateFileSystemInput_FileSystemAssociationARN                     smithy.SchemaExtensions
-	eDisassociateFileSystemInput_ForceDelete                                  smithy.SchemaExtensions
-	eDisassociateFileSystemOutput                                             smithy.SchemaExtensions
-	eDisassociateFileSystemOutput_FileSystemAssociationARN                    smithy.SchemaExtensions
-	eEvictFilesFailingUploadInput                                             smithy.SchemaExtensions
-	eEvictFilesFailingUploadInput_FileShareARN                                smithy.SchemaExtensions
-	eEvictFilesFailingUploadInput_ForceRemove                                 smithy.SchemaExtensions
-	eEvictFilesFailingUploadOutput                                            smithy.SchemaExtensions
-	eEvictFilesFailingUploadOutput_NotificationId                             smithy.SchemaExtensions
-	eJoinDomainInput                                                          smithy.SchemaExtensions
-	eJoinDomainInput_GatewayARN                                               smithy.SchemaExtensions
-	eJoinDomainInput_DomainName                                               smithy.SchemaExtensions
-	eJoinDomainInput_OrganizationalUnit                                       smithy.SchemaExtensions
-	eJoinDomainInput_DomainControllers                                        smithy.SchemaExtensions
-	eJoinDomainInput_TimeoutInSeconds                                         smithy.SchemaExtensions
-	eJoinDomainInput_UserName                                                 smithy.SchemaExtensions
-	eJoinDomainInput_Password                                                 smithy.SchemaExtensions
-	eJoinDomainOutput                                                         smithy.SchemaExtensions
-	eJoinDomainOutput_GatewayARN                                              smithy.SchemaExtensions
-	eJoinDomainOutput_ActiveDirectoryStatus                                   smithy.SchemaExtensions
-	eListAutomaticTapeCreationPoliciesInput                                   smithy.SchemaExtensions
-	eListAutomaticTapeCreationPoliciesInput_GatewayARN                        smithy.SchemaExtensions
-	eListAutomaticTapeCreationPoliciesOutput                                  smithy.SchemaExtensions
-	eListAutomaticTapeCreationPoliciesOutput_AutomaticTapeCreationPolicyInfos smithy.SchemaExtensions
-	eListCacheReportsInput                                                    smithy.SchemaExtensions
-	eListCacheReportsInput_Marker                                             smithy.SchemaExtensions
-	eListCacheReportsOutput                                                   smithy.SchemaExtensions
-	eListCacheReportsOutput_CacheReportList                                   smithy.SchemaExtensions
-	eListCacheReportsOutput_Marker                                            smithy.SchemaExtensions
-	eListFileSharesInput                                                      smithy.SchemaExtensions
-	eListFileSharesInput_GatewayARN                                           smithy.SchemaExtensions
-	eListFileSharesInput_Limit                                                smithy.SchemaExtensions
-	eListFileSharesInput_Marker                                               smithy.SchemaExtensions
-	eListFileSharesOutput                                                     smithy.SchemaExtensions
-	eListFileSharesOutput_Marker                                              smithy.SchemaExtensions
-	eListFileSharesOutput_NextMarker                                          smithy.SchemaExtensions
-	eListFileSharesOutput_FileShareInfoList                                   smithy.SchemaExtensions
-	eListFileSystemAssociationsInput                                          smithy.SchemaExtensions
-	eListFileSystemAssociationsInput_GatewayARN                               smithy.SchemaExtensions
-	eListFileSystemAssociationsInput_Limit                                    smithy.SchemaExtensions
-	eListFileSystemAssociationsInput_Marker                                   smithy.SchemaExtensions
-	eListFileSystemAssociationsOutput                                         smithy.SchemaExtensions
-	eListFileSystemAssociationsOutput_Marker                                  smithy.SchemaExtensions
-	eListFileSystemAssociationsOutput_NextMarker                              smithy.SchemaExtensions
-	eListFileSystemAssociationsOutput_FileSystemAssociationSummaryList        smithy.SchemaExtensions
-	eListGatewaysInput                                                        smithy.SchemaExtensions
-	eListGatewaysInput_Marker                                                 smithy.SchemaExtensions
-	eListGatewaysInput_Limit                                                  smithy.SchemaExtensions
-	eListGatewaysOutput                                                       smithy.SchemaExtensions
-	eListGatewaysOutput_Gateways                                              smithy.SchemaExtensions
-	eListGatewaysOutput_Marker                                                smithy.SchemaExtensions
-	eListLocalDisksInput                                                      smithy.SchemaExtensions
-	eListLocalDisksInput_GatewayARN                                           smithy.SchemaExtensions
-	eListLocalDisksOutput                                                     smithy.SchemaExtensions
-	eListLocalDisksOutput_GatewayARN                                          smithy.SchemaExtensions
-	eListLocalDisksOutput_Disks                                               smithy.SchemaExtensions
-	eListTagsForResourceInput                                                 smithy.SchemaExtensions
-	eListTagsForResourceInput_ResourceARN                                     smithy.SchemaExtensions
-	eListTagsForResourceInput_Marker                                          smithy.SchemaExtensions
-	eListTagsForResourceInput_Limit                                           smithy.SchemaExtensions
-	eListTagsForResourceOutput                                                smithy.SchemaExtensions
-	eListTagsForResourceOutput_ResourceARN                                    smithy.SchemaExtensions
-	eListTagsForResourceOutput_Marker                                         smithy.SchemaExtensions
-	eListTagsForResourceOutput_Tags                                           smithy.SchemaExtensions
-	eListTapePoolsInput                                                       smithy.SchemaExtensions
-	eListTapePoolsInput_PoolARNs                                              smithy.SchemaExtensions
-	eListTapePoolsInput_Marker                                                smithy.SchemaExtensions
-	eListTapePoolsInput_Limit                                                 smithy.SchemaExtensions
-	eListTapePoolsOutput                                                      smithy.SchemaExtensions
-	eListTapePoolsOutput_PoolInfos                                            smithy.SchemaExtensions
-	eListTapePoolsOutput_Marker                                               smithy.SchemaExtensions
-	eListTapesInput                                                           smithy.SchemaExtensions
-	eListTapesInput_TapeARNs                                                  smithy.SchemaExtensions
-	eListTapesInput_Marker                                                    smithy.SchemaExtensions
-	eListTapesInput_Limit                                                     smithy.SchemaExtensions
-	eListTapesOutput                                                          smithy.SchemaExtensions
-	eListTapesOutput_TapeInfos                                                smithy.SchemaExtensions
-	eListTapesOutput_Marker                                                   smithy.SchemaExtensions
-	eListVolumeInitiatorsInput                                                smithy.SchemaExtensions
-	eListVolumeInitiatorsInput_VolumeARN                                      smithy.SchemaExtensions
-	eListVolumeInitiatorsOutput                                               smithy.SchemaExtensions
-	eListVolumeInitiatorsOutput_Initiators                                    smithy.SchemaExtensions
-	eListVolumeRecoveryPointsInput                                            smithy.SchemaExtensions
-	eListVolumeRecoveryPointsInput_GatewayARN                                 smithy.SchemaExtensions
-	eListVolumeRecoveryPointsOutput                                           smithy.SchemaExtensions
-	eListVolumeRecoveryPointsOutput_GatewayARN                                smithy.SchemaExtensions
-	eListVolumeRecoveryPointsOutput_VolumeRecoveryPointInfos                  smithy.SchemaExtensions
-	eListVolumesInput                                                         smithy.SchemaExtensions
-	eListVolumesInput_GatewayARN                                              smithy.SchemaExtensions
-	eListVolumesInput_Marker                                                  smithy.SchemaExtensions
-	eListVolumesInput_Limit                                                   smithy.SchemaExtensions
-	eListVolumesOutput                                                        smithy.SchemaExtensions
-	eListVolumesOutput_GatewayARN                                             smithy.SchemaExtensions
-	eListVolumesOutput_Marker                                                 smithy.SchemaExtensions
-	eListVolumesOutput_VolumeInfos                                            smithy.SchemaExtensions
-	eNotifyWhenUploadedInput                                                  smithy.SchemaExtensions
-	eNotifyWhenUploadedInput_FileShareARN                                     smithy.SchemaExtensions
-	eNotifyWhenUploadedOutput                                                 smithy.SchemaExtensions
-	eNotifyWhenUploadedOutput_FileShareARN                                    smithy.SchemaExtensions
-	eNotifyWhenUploadedOutput_NotificationId                                  smithy.SchemaExtensions
-	eRefreshCacheInput                                                        smithy.SchemaExtensions
-	eRefreshCacheInput_FileShareARN                                           smithy.SchemaExtensions
-	eRefreshCacheInput_FolderList                                             smithy.SchemaExtensions
-	eRefreshCacheInput_Recursive                                              smithy.SchemaExtensions
-	eRefreshCacheOutput                                                       smithy.SchemaExtensions
-	eRefreshCacheOutput_FileShareARN                                          smithy.SchemaExtensions
-	eRefreshCacheOutput_NotificationId                                        smithy.SchemaExtensions
-	eRemoveTagsFromResourceInput                                              smithy.SchemaExtensions
-	eRemoveTagsFromResourceInput_ResourceARN                                  smithy.SchemaExtensions
-	eRemoveTagsFromResourceInput_TagKeys                                      smithy.SchemaExtensions
-	eRemoveTagsFromResourceOutput                                             smithy.SchemaExtensions
-	eRemoveTagsFromResourceOutput_ResourceARN                                 smithy.SchemaExtensions
-	eResetCacheInput                                                          smithy.SchemaExtensions
-	eResetCacheInput_GatewayARN                                               smithy.SchemaExtensions
-	eResetCacheOutput                                                         smithy.SchemaExtensions
-	eResetCacheOutput_GatewayARN                                              smithy.SchemaExtensions
-	eRetrieveTapeArchiveInput                                                 smithy.SchemaExtensions
-	eRetrieveTapeArchiveInput_TapeARN                                         smithy.SchemaExtensions
-	eRetrieveTapeArchiveInput_GatewayARN                                      smithy.SchemaExtensions
-	eRetrieveTapeArchiveOutput                                                smithy.SchemaExtensions
-	eRetrieveTapeArchiveOutput_TapeARN                                        smithy.SchemaExtensions
-	eRetrieveTapeRecoveryPointInput                                           smithy.SchemaExtensions
-	eRetrieveTapeRecoveryPointInput_TapeARN                                   smithy.SchemaExtensions
-	eRetrieveTapeRecoveryPointInput_GatewayARN                                smithy.SchemaExtensions
-	eRetrieveTapeRecoveryPointOutput                                          smithy.SchemaExtensions
-	eRetrieveTapeRecoveryPointOutput_TapeARN                                  smithy.SchemaExtensions
-	eSetLocalConsolePasswordInput                                             smithy.SchemaExtensions
-	eSetLocalConsolePasswordInput_GatewayARN                                  smithy.SchemaExtensions
-	eSetLocalConsolePasswordInput_LocalConsolePassword                        smithy.SchemaExtensions
-	eSetLocalConsolePasswordOutput                                            smithy.SchemaExtensions
-	eSetLocalConsolePasswordOutput_GatewayARN                                 smithy.SchemaExtensions
-	eSetSMBGuestPasswordInput                                                 smithy.SchemaExtensions
-	eSetSMBGuestPasswordInput_GatewayARN                                      smithy.SchemaExtensions
-	eSetSMBGuestPasswordInput_Password                                        smithy.SchemaExtensions
-	eSetSMBGuestPasswordOutput                                                smithy.SchemaExtensions
-	eSetSMBGuestPasswordOutput_GatewayARN                                     smithy.SchemaExtensions
-	eShutdownGatewayInput                                                     smithy.SchemaExtensions
-	eShutdownGatewayInput_GatewayARN                                          smithy.SchemaExtensions
-	eShutdownGatewayOutput                                                    smithy.SchemaExtensions
-	eShutdownGatewayOutput_GatewayARN                                         smithy.SchemaExtensions
-	eStartAvailabilityMonitorTestInput                                        smithy.SchemaExtensions
-	eStartAvailabilityMonitorTestInput_GatewayARN                             smithy.SchemaExtensions
-	eStartAvailabilityMonitorTestOutput                                       smithy.SchemaExtensions
-	eStartAvailabilityMonitorTestOutput_GatewayARN                            smithy.SchemaExtensions
-	eStartCacheReportInput                                                    smithy.SchemaExtensions
-	eStartCacheReportInput_FileShareARN                                       smithy.SchemaExtensions
-	eStartCacheReportInput_Role                                               smithy.SchemaExtensions
-	eStartCacheReportInput_LocationARN                                        smithy.SchemaExtensions
-	eStartCacheReportInput_BucketRegion                                       smithy.SchemaExtensions
-	eStartCacheReportInput_VPCEndpointDNSName                                 smithy.SchemaExtensions
-	eStartCacheReportInput_InclusionFilters                                   smithy.SchemaExtensions
-	eStartCacheReportInput_ExclusionFilters                                   smithy.SchemaExtensions
-	eStartCacheReportInput_ClientToken                                        smithy.SchemaExtensions
-	eStartCacheReportInput_Tags                                               smithy.SchemaExtensions
-	eStartCacheReportOutput                                                   smithy.SchemaExtensions
-	eStartCacheReportOutput_CacheReportARN                                    smithy.SchemaExtensions
-	eStartGatewayInput                                                        smithy.SchemaExtensions
-	eStartGatewayInput_GatewayARN                                             smithy.SchemaExtensions
-	eStartGatewayOutput                                                       smithy.SchemaExtensions
-	eStartGatewayOutput_GatewayARN                                            smithy.SchemaExtensions
-	eUpdateAutomaticTapeCreationPolicyInput                                   smithy.SchemaExtensions
-	eUpdateAutomaticTapeCreationPolicyInput_AutomaticTapeCreationRules        smithy.SchemaExtensions
-	eUpdateAutomaticTapeCreationPolicyInput_GatewayARN                        smithy.SchemaExtensions
-	eUpdateAutomaticTapeCreationPolicyOutput                                  smithy.SchemaExtensions
-	eUpdateAutomaticTapeCreationPolicyOutput_GatewayARN                       smithy.SchemaExtensions
-	eUpdateBandwidthRateLimitInput                                            smithy.SchemaExtensions
-	eUpdateBandwidthRateLimitInput_GatewayARN                                 smithy.SchemaExtensions
-	eUpdateBandwidthRateLimitInput_AverageUploadRateLimitInBitsPerSec         smithy.SchemaExtensions
-	eUpdateBandwidthRateLimitInput_AverageDownloadRateLimitInBitsPerSec       smithy.SchemaExtensions
-	eUpdateBandwidthRateLimitOutput                                           smithy.SchemaExtensions
-	eUpdateBandwidthRateLimitOutput_GatewayARN                                smithy.SchemaExtensions
-	eUpdateBandwidthRateLimitScheduleInput                                    smithy.SchemaExtensions
-	eUpdateBandwidthRateLimitScheduleInput_GatewayARN                         smithy.SchemaExtensions
-	eUpdateBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals        smithy.SchemaExtensions
-	eUpdateBandwidthRateLimitScheduleOutput                                   smithy.SchemaExtensions
-	eUpdateBandwidthRateLimitScheduleOutput_GatewayARN                        smithy.SchemaExtensions
-	eUpdateChapCredentialsInput                                               smithy.SchemaExtensions
-	eUpdateChapCredentialsInput_TargetARN                                     smithy.SchemaExtensions
-	eUpdateChapCredentialsInput_SecretToAuthenticateInitiator                 smithy.SchemaExtensions
-	eUpdateChapCredentialsInput_InitiatorName                                 smithy.SchemaExtensions
-	eUpdateChapCredentialsInput_SecretToAuthenticateTarget                    smithy.SchemaExtensions
-	eUpdateChapCredentialsOutput                                              smithy.SchemaExtensions
-	eUpdateChapCredentialsOutput_TargetARN                                    smithy.SchemaExtensions
-	eUpdateChapCredentialsOutput_InitiatorName                                smithy.SchemaExtensions
-	eUpdateFileSystemAssociationInput                                         smithy.SchemaExtensions
-	eUpdateFileSystemAssociationInput_FileSystemAssociationARN                smithy.SchemaExtensions
-	eUpdateFileSystemAssociationInput_UserName                                smithy.SchemaExtensions
-	eUpdateFileSystemAssociationInput_Password                                smithy.SchemaExtensions
-	eUpdateFileSystemAssociationInput_AuditDestinationARN                     smithy.SchemaExtensions
-	eUpdateFileSystemAssociationInput_CacheAttributes                         smithy.SchemaExtensions
-	eUpdateFileSystemAssociationOutput                                        smithy.SchemaExtensions
-	eUpdateFileSystemAssociationOutput_FileSystemAssociationARN               smithy.SchemaExtensions
-	eUpdateGatewayInformationInput                                            smithy.SchemaExtensions
-	eUpdateGatewayInformationInput_GatewayARN                                 smithy.SchemaExtensions
-	eUpdateGatewayInformationInput_GatewayName                                smithy.SchemaExtensions
-	eUpdateGatewayInformationInput_GatewayTimezone                            smithy.SchemaExtensions
-	eUpdateGatewayInformationInput_CloudWatchLogGroupARN                      smithy.SchemaExtensions
-	eUpdateGatewayInformationInput_GatewayCapacity                            smithy.SchemaExtensions
-	eUpdateGatewayInformationOutput                                           smithy.SchemaExtensions
-	eUpdateGatewayInformationOutput_GatewayARN                                smithy.SchemaExtensions
-	eUpdateGatewayInformationOutput_GatewayName                               smithy.SchemaExtensions
-	eUpdateGatewaySoftwareNowInput                                            smithy.SchemaExtensions
-	eUpdateGatewaySoftwareNowInput_GatewayARN                                 smithy.SchemaExtensions
-	eUpdateGatewaySoftwareNowInput_TargetSoftwareVersion                      smithy.SchemaExtensions
-	eUpdateGatewaySoftwareNowOutput                                           smithy.SchemaExtensions
-	eUpdateGatewaySoftwareNowOutput_GatewayARN                                smithy.SchemaExtensions
-	eUpdateGatewaySoftwareNowOutput_TargetSoftwareVersion                     smithy.SchemaExtensions
-	eUpdateMaintenanceStartTimeInput                                          smithy.SchemaExtensions
-	eUpdateMaintenanceStartTimeInput_GatewayARN                               smithy.SchemaExtensions
-	eUpdateMaintenanceStartTimeInput_HourOfDay                                smithy.SchemaExtensions
-	eUpdateMaintenanceStartTimeInput_MinuteOfHour                             smithy.SchemaExtensions
-	eUpdateMaintenanceStartTimeInput_DayOfWeek                                smithy.SchemaExtensions
-	eUpdateMaintenanceStartTimeInput_DayOfMonth                               smithy.SchemaExtensions
-	eUpdateMaintenanceStartTimeInput_SoftwareUpdatePreferences                smithy.SchemaExtensions
-	eUpdateMaintenanceStartTimeOutput                                         smithy.SchemaExtensions
-	eUpdateMaintenanceStartTimeOutput_GatewayARN                              smithy.SchemaExtensions
-	eUpdateNFSFileShareInput                                                  smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_FileShareARN                                     smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_EncryptionType                                   smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_KMSEncrypted                                     smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_KMSKey                                           smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_NFSFileShareDefaults                             smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_DefaultStorageClass                              smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_ObjectACL                                        smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_ClientList                                       smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_Squash                                           smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_ReadOnly                                         smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_GuessMIMETypeEnabled                             smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_RequesterPays                                    smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_FileShareName                                    smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_CacheAttributes                                  smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_NotificationPolicy                               smithy.SchemaExtensions
-	eUpdateNFSFileShareInput_AuditDestinationARN                              smithy.SchemaExtensions
-	eUpdateNFSFileShareOutput                                                 smithy.SchemaExtensions
-	eUpdateNFSFileShareOutput_FileShareARN                                    smithy.SchemaExtensions
-	eUpdateSMBFileShareInput                                                  smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_FileShareARN                                     smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_EncryptionType                                   smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_KMSEncrypted                                     smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_KMSKey                                           smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_DefaultStorageClass                              smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_ObjectACL                                        smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_ReadOnly                                         smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_GuessMIMETypeEnabled                             smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_RequesterPays                                    smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_SMBACLEnabled                                    smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_AccessBasedEnumeration                           smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_AdminUserList                                    smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_ValidUserList                                    smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_InvalidUserList                                  smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_AuditDestinationARN                              smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_CaseSensitivity                                  smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_FileShareName                                    smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_CacheAttributes                                  smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_NotificationPolicy                               smithy.SchemaExtensions
-	eUpdateSMBFileShareInput_OplocksEnabled                                   smithy.SchemaExtensions
-	eUpdateSMBFileShareOutput                                                 smithy.SchemaExtensions
-	eUpdateSMBFileShareOutput_FileShareARN                                    smithy.SchemaExtensions
-	eUpdateSMBFileShareVisibilityInput                                        smithy.SchemaExtensions
-	eUpdateSMBFileShareVisibilityInput_GatewayARN                             smithy.SchemaExtensions
-	eUpdateSMBFileShareVisibilityInput_FileSharesVisible                      smithy.SchemaExtensions
-	eUpdateSMBFileShareVisibilityOutput                                       smithy.SchemaExtensions
-	eUpdateSMBFileShareVisibilityOutput_GatewayARN                            smithy.SchemaExtensions
-	eUpdateSMBLdapsSettingsInput                                              smithy.SchemaExtensions
-	eUpdateSMBLdapsSettingsInput_GatewayARN                                   smithy.SchemaExtensions
-	eUpdateSMBLdapsSettingsInput_Transport                                    smithy.SchemaExtensions
-	eUpdateSMBLdapsSettingsInput_LdapsCaCertificateBundle                     smithy.SchemaExtensions
-	eUpdateSMBLdapsSettingsOutput                                             smithy.SchemaExtensions
-	eUpdateSMBLdapsSettingsOutput_GatewayARN                                  smithy.SchemaExtensions
-	eUpdateSMBLocalGroupsInput                                                smithy.SchemaExtensions
-	eUpdateSMBLocalGroupsInput_GatewayARN                                     smithy.SchemaExtensions
-	eUpdateSMBLocalGroupsInput_SMBLocalGroups                                 smithy.SchemaExtensions
-	eUpdateSMBLocalGroupsOutput                                               smithy.SchemaExtensions
-	eUpdateSMBLocalGroupsOutput_GatewayARN                                    smithy.SchemaExtensions
-	eUpdateSMBSecurityStrategyInput                                           smithy.SchemaExtensions
-	eUpdateSMBSecurityStrategyInput_GatewayARN                                smithy.SchemaExtensions
-	eUpdateSMBSecurityStrategyInput_SMBSecurityStrategy                       smithy.SchemaExtensions
-	eUpdateSMBSecurityStrategyOutput                                          smithy.SchemaExtensions
-	eUpdateSMBSecurityStrategyOutput_GatewayARN                               smithy.SchemaExtensions
-	eUpdateSnapshotScheduleInput                                              smithy.SchemaExtensions
-	eUpdateSnapshotScheduleInput_VolumeARN                                    smithy.SchemaExtensions
-	eUpdateSnapshotScheduleInput_StartAt                                      smithy.SchemaExtensions
-	eUpdateSnapshotScheduleInput_RecurrenceInHours                            smithy.SchemaExtensions
-	eUpdateSnapshotScheduleInput_Description                                  smithy.SchemaExtensions
-	eUpdateSnapshotScheduleInput_Tags                                         smithy.SchemaExtensions
-	eUpdateSnapshotScheduleOutput                                             smithy.SchemaExtensions
-	eUpdateSnapshotScheduleOutput_VolumeARN                                   smithy.SchemaExtensions
-	eUpdateVTLDeviceTypeInput                                                 smithy.SchemaExtensions
-	eUpdateVTLDeviceTypeInput_VTLDeviceARN                                    smithy.SchemaExtensions
-	eUpdateVTLDeviceTypeInput_DeviceType                                      smithy.SchemaExtensions
-	eUpdateVTLDeviceTypeOutput                                                smithy.SchemaExtensions
-	eUpdateVTLDeviceTypeOutput_VTLDeviceARN                                   smithy.SchemaExtensions
+const ns = "com.amazonaws.storagegateway"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iActivateGateway                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ActivateGateway"}
-	iAddCache                                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AddCache"}
-	iAddTagsToResource                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AddTagsToResource"}
-	iAddUploadBuffer                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AddUploadBuffer"}
-	iAddWorkingStorage                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AddWorkingStorage"}
-	iAssignTapePool                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AssignTapePool"}
-	iAssociateFileSystem                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AssociateFileSystem"}
-	iAttachVolume                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AttachVolume"}
-	iCancelArchival                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CancelArchival"}
-	iCancelCacheReport                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CancelCacheReport"}
-	iCancelRetrieval                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CancelRetrieval"}
-	iCreateCachediSCSIVolume                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateCachediSCSIVolume"}
-	iCreateNFSFileShare                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateNFSFileShare"}
-	iCreateSMBFileShare                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateSMBFileShare"}
-	iCreateSnapshot                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateSnapshot"}
-	iCreateSnapshotFromVolumeRecoveryPoint       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateSnapshotFromVolumeRecoveryPoint"}
-	iCreateStorediSCSIVolume                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateStorediSCSIVolume"}
-	iCreateTapePool                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateTapePool"}
-	iCreateTapes                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateTapes"}
-	iCreateTapeWithBarcode                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateTapeWithBarcode"}
-	iDeleteAutomaticTapeCreationPolicy           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteAutomaticTapeCreationPolicy"}
-	iDeleteBandwidthRateLimit                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteBandwidthRateLimit"}
-	iDeleteCacheReport                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteCacheReport"}
-	iDeleteChapCredentials                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteChapCredentials"}
-	iDeleteFileShare                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteFileShare"}
-	iDeleteGateway                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteGateway"}
-	iDeleteSnapshotSchedule                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteSnapshotSchedule"}
-	iDeleteTape                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteTape"}
-	iDeleteTapeArchive                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteTapeArchive"}
-	iDeleteTapePool                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteTapePool"}
-	iDeleteVolume                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteVolume"}
-	iDescribeAvailabilityMonitorTest             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeAvailabilityMonitorTest"}
-	iDescribeBandwidthRateLimit                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeBandwidthRateLimit"}
-	iDescribeBandwidthRateLimitSchedule          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeBandwidthRateLimitSchedule"}
-	iDescribeCache                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeCache"}
-	iDescribeCachediSCSIVolumes                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeCachediSCSIVolumes"}
-	iDescribeCacheReport                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeCacheReport"}
-	iDescribeChapCredentials                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeChapCredentials"}
-	iDescribeFileSystemAssociations              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeFileSystemAssociations"}
-	iDescribeGatewayInformation                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeGatewayInformation"}
-	iDescribeMaintenanceStartTime                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeMaintenanceStartTime"}
-	iDescribeNFSFileShares                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeNFSFileShares"}
-	iDescribeSMBFileShares                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeSMBFileShares"}
-	iDescribeSMBSettings                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeSMBSettings"}
-	iDescribeSnapshotSchedule                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeSnapshotSchedule"}
-	iDescribeStorediSCSIVolumes                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeStorediSCSIVolumes"}
-	iDescribeTapeArchives                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeTapeArchives"}
-	iDescribeTapeRecoveryPoints                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeTapeRecoveryPoints"}
-	iDescribeTapes                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeTapes"}
-	iDescribeUploadBuffer                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeUploadBuffer"}
-	iDescribeVTLDevices                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeVTLDevices"}
-	iDescribeWorkingStorage                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeWorkingStorage"}
-	iDetachVolume                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DetachVolume"}
-	iDisableGateway                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DisableGateway"}
-	iDisassociateFileSystem                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DisassociateFileSystem"}
-	iEvictFilesFailingUpload                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "EvictFilesFailingUpload"}
-	iJoinDomain                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "JoinDomain"}
-	iListAutomaticTapeCreationPolicies           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListAutomaticTapeCreationPolicies"}
-	iListCacheReports                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListCacheReports"}
-	iListFileShares                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListFileShares"}
-	iListFileSystemAssociations                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListFileSystemAssociations"}
-	iListGateways                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListGateways"}
-	iListLocalDisks                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListLocalDisks"}
-	iListTagsForResource                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListTagsForResource"}
-	iListTapePools                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListTapePools"}
-	iListTapes                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListTapes"}
-	iListVolumeInitiators                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListVolumeInitiators"}
-	iListVolumeRecoveryPoints                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListVolumeRecoveryPoints"}
-	iListVolumes                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListVolumes"}
-	iNotifyWhenUploaded                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "NotifyWhenUploaded"}
-	iRefreshCache                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RefreshCache"}
-	iRemoveTagsFromResource                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RemoveTagsFromResource"}
-	iResetCache                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ResetCache"}
-	iRetrieveTapeArchive                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RetrieveTapeArchive"}
-	iRetrieveTapeRecoveryPoint                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RetrieveTapeRecoveryPoint"}
-	iSetLocalConsolePassword                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SetLocalConsolePassword"}
-	iSetSMBGuestPassword                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SetSMBGuestPassword"}
-	iShutdownGateway                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ShutdownGateway"}
-	iStartAvailabilityMonitorTest                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StartAvailabilityMonitorTest"}
-	iStartCacheReport                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StartCacheReport"}
-	iStartGateway                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StartGateway"}
-	iUpdateAutomaticTapeCreationPolicy           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateAutomaticTapeCreationPolicy"}
-	iUpdateBandwidthRateLimit                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateBandwidthRateLimit"}
-	iUpdateBandwidthRateLimitSchedule            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateBandwidthRateLimitSchedule"}
-	iUpdateChapCredentials                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateChapCredentials"}
-	iUpdateFileSystemAssociation                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateFileSystemAssociation"}
-	iUpdateGatewayInformation                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateGatewayInformation"}
-	iUpdateGatewaySoftwareNow                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateGatewaySoftwareNow"}
-	iUpdateMaintenanceStartTime                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateMaintenanceStartTime"}
-	iUpdateNFSFileShare                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateNFSFileShare"}
-	iUpdateSMBFileShare                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBFileShare"}
-	iUpdateSMBFileShareVisibility                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBFileShareVisibility"}
-	iUpdateSMBLdapsSettings                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBLdapsSettings"}
-	iUpdateSMBLocalGroups                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBLocalGroups"}
-	iUpdateSMBSecurityStrategy                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBSecurityStrategy"}
-	iUpdateSnapshotSchedule                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSnapshotSchedule"}
-	iUpdateVTLDeviceType                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateVTLDeviceType"}
-	i_StorageGateway_20130630                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StorageGateway_20130630"}
-	i_ActivationKey                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ActivationKey"}
-	iActiveDirectoryStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ActiveDirectoryStatus"}
-	i_AuditDestinationARN                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AuditDestinationARN"}
-	i_Authentication                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Authentication"}
-	iAutomaticTapeCreationPolicyInfo             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AutomaticTapeCreationPolicyInfo"}
-	i_AutomaticTapeCreationPolicyInfos           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AutomaticTapeCreationPolicyInfos"}
-	iAutomaticTapeCreationRule                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AutomaticTapeCreationRule"}
-	i_AutomaticTapeCreationRules                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AutomaticTapeCreationRules"}
-	iAutomaticUpdatePolicy                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AutomaticUpdatePolicy"}
-	iAvailabilityMonitorTestStatus               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AvailabilityMonitorTestStatus"}
-	i_BandwidthDownloadRateLimit                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "BandwidthDownloadRateLimit"}
-	iBandwidthRateLimitInterval                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "BandwidthRateLimitInterval"}
-	i_BandwidthRateLimitIntervals                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "BandwidthRateLimitIntervals"}
-	i_BandwidthType                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "BandwidthType"}
-	i_BandwidthUploadRateLimit                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "BandwidthUploadRateLimit"}
-	i_Boolean                                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Boolean"}
-	i_Boolean2                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Boolean2"}
-	iCacheAttributes                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CacheAttributes"}
-	iCachediSCSIVolume                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CachediSCSIVolume"}
-	i_CachediSCSIVolumes                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CachediSCSIVolumes"}
-	i_CacheReportARN                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CacheReportARN"}
-	iCacheReportFilter                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CacheReportFilter"}
-	i_CacheReportFilterList                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CacheReportFilterList"}
-	iCacheReportFilterName                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CacheReportFilterName"}
-	i_CacheReportFilterValue                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CacheReportFilterValue"}
-	i_CacheReportFilterValues                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CacheReportFilterValues"}
-	iCacheReportInfo                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CacheReportInfo"}
-	i_CacheReportList                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CacheReportList"}
-	i_CacheReportName                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CacheReportName"}
-	iCacheReportStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CacheReportStatus"}
-	i_CacheStaleTimeoutInSeconds                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CacheStaleTimeoutInSeconds"}
-	iCaseSensitivity                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CaseSensitivity"}
-	i_ChapCredentials                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ChapCredentials"}
-	iChapInfo                                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ChapInfo"}
-	i_ChapSecret                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ChapSecret"}
-	i_ClientToken                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ClientToken"}
-	i_CloudWatchLogGroupARN                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CloudWatchLogGroupARN"}
-	i_CreatedDate                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreatedDate"}
-	i_DayOfMonth                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DayOfMonth"}
-	i_DayOfWeek                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DayOfWeek"}
-	i_DaysOfWeek                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DaysOfWeek"}
-	i_DeprecationDate                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeprecationDate"}
-	i_Description                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Description"}
-	iDeviceiSCSIAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeviceiSCSIAttributes"}
-	i_DeviceType                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeviceType"}
-	iDisk                                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Disk"}
-	i_DiskAllocationType                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DiskAllocationType"}
-	i_DiskAttribute                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DiskAttribute"}
-	i_DiskAttributeList                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DiskAttributeList"}
-	i_DiskId                                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DiskId"}
-	i_DiskIds                                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DiskIds"}
-	i_Disks                                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Disks"}
-	i_DNSHostName                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DNSHostName"}
-	i_DomainName                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DomainName"}
-	i_DomainUserName                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DomainUserName"}
-	i_DomainUserPassword                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DomainUserPassword"}
-	i_double                                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "double"}
-	i_DoubleObject                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DoubleObject"}
-	i_Ec2InstanceId                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Ec2InstanceId"}
-	i_Ec2InstanceRegion                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Ec2InstanceRegion"}
-	iEncryptionType                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "EncryptionType"}
-	iEndpointNetworkConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "EndpointNetworkConfiguration"}
-	i_EndpointType                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "EndpointType"}
-	iErrorCode                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ErrorCode"}
-	i_errorDetails                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "errorDetails"}
-	i_FileShareARN                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileShareARN"}
-	i_FileShareARNList                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileShareARNList"}
-	i_FileShareClientList                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileShareClientList"}
-	i_FileShareId                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileShareId"}
-	iFileShareInfo                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileShareInfo"}
-	i_FileShareInfoList                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileShareInfoList"}
-	i_FileShareName                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileShareName"}
-	i_FileShareStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileShareStatus"}
-	iFileShareType                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileShareType"}
-	i_FileSystemAssociationARN                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileSystemAssociationARN"}
-	i_FileSystemAssociationARNList               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileSystemAssociationARNList"}
-	i_FileSystemAssociationId                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileSystemAssociationId"}
-	iFileSystemAssociationInfo                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileSystemAssociationInfo"}
-	i_FileSystemAssociationInfoList              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileSystemAssociationInfoList"}
-	i_FileSystemAssociationStatus                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileSystemAssociationStatus"}
-	iFileSystemAssociationStatusDetail           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileSystemAssociationStatusDetail"}
-	i_FileSystemAssociationStatusDetails         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileSystemAssociationStatusDetails"}
-	iFileSystemAssociationSummary                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileSystemAssociationSummary"}
-	i_FileSystemAssociationSummaryList           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileSystemAssociationSummaryList"}
-	i_FileSystemAssociationSyncErrorCode         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileSystemAssociationSyncErrorCode"}
-	i_FileSystemLocationARN                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FileSystemLocationARN"}
-	i_Folder                                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Folder"}
-	i_FolderList                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "FolderList"}
-	i_GatewayARN                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "GatewayARN"}
-	iGatewayCapacity                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "GatewayCapacity"}
-	i_GatewayId                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "GatewayId"}
-	iGatewayInfo                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "GatewayInfo"}
-	i_GatewayName                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "GatewayName"}
-	i_GatewayNetworkInterfaces                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "GatewayNetworkInterfaces"}
-	i_GatewayOperationalState                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "GatewayOperationalState"}
-	i_Gateways                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Gateways"}
-	i_GatewayState                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "GatewayState"}
-	i_GatewayTimezone                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "GatewayTimezone"}
-	i_GatewayType                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "GatewayType"}
-	i_Host                                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Host"}
-	iHostEnvironment                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "HostEnvironment"}
-	i_HostEnvironmentId                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "HostEnvironmentId"}
-	i_Hosts                                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Hosts"}
-	i_HourOfDay                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "HourOfDay"}
-	i_Initiator                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Initiator"}
-	i_Initiators                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Initiators"}
-	i_integer                                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "integer"}
-	iInternalServerError                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "InternalServerError"}
-	iInvalidGatewayRequestException              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "InvalidGatewayRequestException"}
-	i_IpAddressList                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "IpAddressList"}
-	i_IPV4Address                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "IPV4Address"}
-	i_Ipv4OrIpv6AddressCIDR                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Ipv4OrIpv6AddressCIDR"}
-	i_IqnName                                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "IqnName"}
-	i_KMSKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "KMSKey"}
-	i_LastSoftwareUpdate                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "LastSoftwareUpdate"}
-	i_LdapsCaCertificateBundle                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "LdapsCaCertificateBundle"}
-	iLdapTransport                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "LdapTransport"}
-	i_LocalConsolePassword                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "LocalConsolePassword"}
-	i_LocationARN                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "LocationARN"}
-	i_long                                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "long"}
-	i_Marker                                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Marker"}
-	i_MediumChangerType                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "MediumChangerType"}
-	i_MinimumNumTapes                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "MinimumNumTapes"}
-	i_MinuteOfHour                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "MinuteOfHour"}
-	iNetworkInterface                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "NetworkInterface"}
-	i_NetworkInterfaceId                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "NetworkInterfaceId"}
-	i_NextUpdateAvailabilityDate                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "NextUpdateAvailabilityDate"}
-	iNFSFileShareDefaults                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "NFSFileShareDefaults"}
-	iNFSFileShareInfo                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "NFSFileShareInfo"}
-	i_NFSFileShareInfoList                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "NFSFileShareInfoList"}
-	i_NotificationId                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "NotificationId"}
-	i_NotificationPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "NotificationPolicy"}
-	i_NumTapesToCreate                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "NumTapesToCreate"}
-	iObjectACL                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ObjectACL"}
-	i_OrganizationalUnit                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "OrganizationalUnit"}
-	i_Path                                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Path"}
-	i_PermissionId                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "PermissionId"}
-	i_PermissionMode                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "PermissionMode"}
-	i_PoolARN                                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "PoolARN"}
-	i_PoolARNs                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "PoolARNs"}
-	i_PoolId                                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "PoolId"}
-	iPoolInfo                                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "PoolInfo"}
-	i_PoolInfos                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "PoolInfos"}
-	i_PoolName                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "PoolName"}
-	iPoolStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "PoolStatus"}
-	i_PositiveIntObject                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "PositiveIntObject"}
-	i_RecurrenceInHours                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RecurrenceInHours"}
-	i_RegionId                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RegionId"}
-	i_ReportCompletionPercent                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ReportCompletionPercent"}
-	i_ResourceARN                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ResourceARN"}
-	i_RetentionLockTimeInDays                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RetentionLockTimeInDays"}
-	iRetentionLockType                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RetentionLockType"}
-	i_Role                                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Role"}
-	iServiceUnavailableError                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ServiceUnavailableError"}
-	iSMBFileShareInfo                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SMBFileShareInfo"}
-	i_SMBFileShareInfoList                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SMBFileShareInfoList"}
-	i_SMBGuestPassword                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SMBGuestPassword"}
-	iSMBLdapsCertificateInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SMBLdapsCertificateInfo"}
-	i_SMBLdapsCertificateInfoList                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SMBLdapsCertificateInfoList"}
-	i_SMBLdapsCertificateName                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SMBLdapsCertificateName"}
-	iSMBLdapsSettings                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SMBLdapsSettings"}
-	iSMBLocalGroups                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SMBLocalGroups"}
-	iSMBSecurityStrategy                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SMBSecurityStrategy"}
-	i_SnapshotDescription                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SnapshotDescription"}
-	i_SnapshotId                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SnapshotId"}
-	iSoftwareUpdatePreferences                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SoftwareUpdatePreferences"}
-	i_SoftwareUpdatesEndDate                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SoftwareUpdatesEndDate"}
-	i_SoftwareVersion                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SoftwareVersion"}
-	i_Squash                                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Squash"}
-	i_StorageClass                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StorageClass"}
-	iStorageGatewayError                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StorageGatewayError"}
-	iStorediSCSIVolume                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StorediSCSIVolume"}
-	i_StorediSCSIVolumes                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StorediSCSIVolumes"}
-	i_string                                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "string"}
-	i_SupportedGatewayCapacities                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SupportedGatewayCapacities"}
-	iTag                                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Tag"}
-	i_TagKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TagKey"}
-	i_TagKeys                                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TagKeys"}
-	i_Tags                                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Tags"}
-	i_TagValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TagValue"}
-	iTape                                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Tape"}
-	iTapeArchive                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeArchive"}
-	i_TapeArchives                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeArchives"}
-	i_TapeArchiveStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeArchiveStatus"}
-	i_TapeARN                                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeARN"}
-	i_TapeARNs                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeARNs"}
-	i_TapeBarcode                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeBarcode"}
-	i_TapeBarcodePrefix                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeBarcodePrefix"}
-	i_TapeDriveType                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeDriveType"}
-	iTapeInfo                                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeInfo"}
-	i_TapeInfos                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeInfos"}
-	iTapeRecoveryPointInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeRecoveryPointInfo"}
-	i_TapeRecoveryPointInfos                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeRecoveryPointInfos"}
-	i_TapeRecoveryPointStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeRecoveryPointStatus"}
-	i_Tapes                                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Tapes"}
-	i_TapeSize                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeSize"}
-	i_TapeStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeStatus"}
-	iTapeStorageClass                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeStorageClass"}
-	i_TapeUsage                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TapeUsage"}
-	i_TargetARN                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TargetARN"}
-	i_TargetName                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TargetName"}
-	i_TargetSoftwareVersion                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TargetSoftwareVersion"}
-	i_Time                                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "Time"}
-	i_TimeoutInSeconds                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "TimeoutInSeconds"}
-	i_UserList                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UserList"}
-	i_UserListUser                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UserListUser"}
-	i_VolumeARN                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VolumeARN"}
-	i_VolumeARNs                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VolumeARNs"}
-	i_VolumeAttachmentStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VolumeAttachmentStatus"}
-	i_VolumeId                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VolumeId"}
-	iVolumeInfo                                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VolumeInfo"}
-	i_VolumeInfos                                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VolumeInfos"}
-	iVolumeiSCSIAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VolumeiSCSIAttributes"}
-	iVolumeRecoveryPointInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VolumeRecoveryPointInfo"}
-	i_VolumeRecoveryPointInfos                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VolumeRecoveryPointInfos"}
-	i_VolumeStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VolumeStatus"}
-	i_VolumeType                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VolumeType"}
-	i_VolumeUsedInBytes                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VolumeUsedInBytes"}
-	iVTLDevice                                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VTLDevice"}
-	i_VTLDeviceARN                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VTLDeviceARN"}
-	i_VTLDeviceARNs                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VTLDeviceARNs"}
-	i_VTLDeviceProductIdentifier                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VTLDeviceProductIdentifier"}
-	i_VTLDevices                                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VTLDevices"}
-	i_VTLDeviceType                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VTLDeviceType"}
-	i_VTLDeviceVendor                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "VTLDeviceVendor"}
-	iActivateGatewayInput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ActivateGatewayInput"}
-	iActivateGatewayOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ActivateGatewayOutput"}
-	iAddCacheInput                               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AddCacheInput"}
-	iAddCacheOutput                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AddCacheOutput"}
-	iAddTagsToResourceInput                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AddTagsToResourceInput"}
-	iAddTagsToResourceOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AddTagsToResourceOutput"}
-	iAddUploadBufferInput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AddUploadBufferInput"}
-	iAddUploadBufferOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AddUploadBufferOutput"}
-	iAddWorkingStorageInput                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AddWorkingStorageInput"}
-	iAddWorkingStorageOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AddWorkingStorageOutput"}
-	iAssignTapePoolInput                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AssignTapePoolInput"}
-	iAssignTapePoolOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AssignTapePoolOutput"}
-	iAssociateFileSystemInput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AssociateFileSystemInput"}
-	iAssociateFileSystemOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AssociateFileSystemOutput"}
-	iAttachVolumeInput                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AttachVolumeInput"}
-	iAttachVolumeOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "AttachVolumeOutput"}
-	iCancelArchivalInput                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CancelArchivalInput"}
-	iCancelArchivalOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CancelArchivalOutput"}
-	iCancelCacheReportInput                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CancelCacheReportInput"}
-	iCancelCacheReportOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CancelCacheReportOutput"}
-	iCancelRetrievalInput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CancelRetrievalInput"}
-	iCancelRetrievalOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CancelRetrievalOutput"}
-	iCreateCachediSCSIVolumeInput                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateCachediSCSIVolumeInput"}
-	iCreateCachediSCSIVolumeOutput               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateCachediSCSIVolumeOutput"}
-	iCreateNFSFileShareInput                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateNFSFileShareInput"}
-	iCreateNFSFileShareOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateNFSFileShareOutput"}
-	iCreateSMBFileShareInput                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateSMBFileShareInput"}
-	iCreateSMBFileShareOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateSMBFileShareOutput"}
-	iCreateSnapshotFromVolumeRecoveryPointInput  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateSnapshotFromVolumeRecoveryPointInput"}
-	iCreateSnapshotFromVolumeRecoveryPointOutput = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateSnapshotFromVolumeRecoveryPointOutput"}
-	iCreateSnapshotInput                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateSnapshotInput"}
-	iCreateSnapshotOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateSnapshotOutput"}
-	iCreateStorediSCSIVolumeInput                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateStorediSCSIVolumeInput"}
-	iCreateStorediSCSIVolumeOutput               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateStorediSCSIVolumeOutput"}
-	iCreateTapePoolInput                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateTapePoolInput"}
-	iCreateTapePoolOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateTapePoolOutput"}
-	iCreateTapesInput                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateTapesInput"}
-	iCreateTapesOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateTapesOutput"}
-	iCreateTapeWithBarcodeInput                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateTapeWithBarcodeInput"}
-	iCreateTapeWithBarcodeOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "CreateTapeWithBarcodeOutput"}
-	iDeleteAutomaticTapeCreationPolicyInput      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteAutomaticTapeCreationPolicyInput"}
-	iDeleteAutomaticTapeCreationPolicyOutput     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteAutomaticTapeCreationPolicyOutput"}
-	iDeleteBandwidthRateLimitInput               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteBandwidthRateLimitInput"}
-	iDeleteBandwidthRateLimitOutput              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteBandwidthRateLimitOutput"}
-	iDeleteCacheReportInput                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteCacheReportInput"}
-	iDeleteCacheReportOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteCacheReportOutput"}
-	iDeleteChapCredentialsInput                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteChapCredentialsInput"}
-	iDeleteChapCredentialsOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteChapCredentialsOutput"}
-	iDeleteFileShareInput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteFileShareInput"}
-	iDeleteFileShareOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteFileShareOutput"}
-	iDeleteGatewayInput                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteGatewayInput"}
-	iDeleteGatewayOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteGatewayOutput"}
-	iDeleteSnapshotScheduleInput                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteSnapshotScheduleInput"}
-	iDeleteSnapshotScheduleOutput                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteSnapshotScheduleOutput"}
-	iDeleteTapeArchiveInput                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteTapeArchiveInput"}
-	iDeleteTapeArchiveOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteTapeArchiveOutput"}
-	iDeleteTapeInput                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteTapeInput"}
-	iDeleteTapeOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteTapeOutput"}
-	iDeleteTapePoolInput                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteTapePoolInput"}
-	iDeleteTapePoolOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteTapePoolOutput"}
-	iDeleteVolumeInput                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteVolumeInput"}
-	iDeleteVolumeOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DeleteVolumeOutput"}
-	iDescribeAvailabilityMonitorTestInput        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeAvailabilityMonitorTestInput"}
-	iDescribeAvailabilityMonitorTestOutput       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeAvailabilityMonitorTestOutput"}
-	iDescribeBandwidthRateLimitInput             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeBandwidthRateLimitInput"}
-	iDescribeBandwidthRateLimitOutput            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeBandwidthRateLimitOutput"}
-	iDescribeBandwidthRateLimitScheduleInput     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeBandwidthRateLimitScheduleInput"}
-	iDescribeBandwidthRateLimitScheduleOutput    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeBandwidthRateLimitScheduleOutput"}
-	iDescribeCachediSCSIVolumesInput             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeCachediSCSIVolumesInput"}
-	iDescribeCachediSCSIVolumesOutput            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeCachediSCSIVolumesOutput"}
-	iDescribeCacheInput                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeCacheInput"}
-	iDescribeCacheOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeCacheOutput"}
-	iDescribeCacheReportInput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeCacheReportInput"}
-	iDescribeCacheReportOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeCacheReportOutput"}
-	iDescribeChapCredentialsInput                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeChapCredentialsInput"}
-	iDescribeChapCredentialsOutput               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeChapCredentialsOutput"}
-	iDescribeFileSystemAssociationsInput         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeFileSystemAssociationsInput"}
-	iDescribeFileSystemAssociationsOutput        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeFileSystemAssociationsOutput"}
-	iDescribeGatewayInformationInput             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeGatewayInformationInput"}
-	iDescribeGatewayInformationOutput            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeGatewayInformationOutput"}
-	iDescribeMaintenanceStartTimeInput           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeMaintenanceStartTimeInput"}
-	iDescribeMaintenanceStartTimeOutput          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeMaintenanceStartTimeOutput"}
-	iDescribeNFSFileSharesInput                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeNFSFileSharesInput"}
-	iDescribeNFSFileSharesOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeNFSFileSharesOutput"}
-	iDescribeSMBFileSharesInput                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeSMBFileSharesInput"}
-	iDescribeSMBFileSharesOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeSMBFileSharesOutput"}
-	iDescribeSMBSettingsInput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeSMBSettingsInput"}
-	iDescribeSMBSettingsOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeSMBSettingsOutput"}
-	iDescribeSnapshotScheduleInput               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeSnapshotScheduleInput"}
-	iDescribeSnapshotScheduleOutput              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeSnapshotScheduleOutput"}
-	iDescribeStorediSCSIVolumesInput             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeStorediSCSIVolumesInput"}
-	iDescribeStorediSCSIVolumesOutput            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeStorediSCSIVolumesOutput"}
-	iDescribeTapeArchivesInput                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeTapeArchivesInput"}
-	iDescribeTapeArchivesOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeTapeArchivesOutput"}
-	iDescribeTapeRecoveryPointsInput             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeTapeRecoveryPointsInput"}
-	iDescribeTapeRecoveryPointsOutput            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeTapeRecoveryPointsOutput"}
-	iDescribeTapesInput                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeTapesInput"}
-	iDescribeTapesOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeTapesOutput"}
-	iDescribeUploadBufferInput                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeUploadBufferInput"}
-	iDescribeUploadBufferOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeUploadBufferOutput"}
-	iDescribeVTLDevicesInput                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeVTLDevicesInput"}
-	iDescribeVTLDevicesOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeVTLDevicesOutput"}
-	iDescribeWorkingStorageInput                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeWorkingStorageInput"}
-	iDescribeWorkingStorageOutput                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DescribeWorkingStorageOutput"}
-	iDetachVolumeInput                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DetachVolumeInput"}
-	iDetachVolumeOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DetachVolumeOutput"}
-	iDisableGatewayInput                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DisableGatewayInput"}
-	iDisableGatewayOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DisableGatewayOutput"}
-	iDisassociateFileSystemInput                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DisassociateFileSystemInput"}
-	iDisassociateFileSystemOutput                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "DisassociateFileSystemOutput"}
-	iEvictFilesFailingUploadInput                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "EvictFilesFailingUploadInput"}
-	iEvictFilesFailingUploadOutput               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "EvictFilesFailingUploadOutput"}
-	iJoinDomainInput                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "JoinDomainInput"}
-	iJoinDomainOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "JoinDomainOutput"}
-	iListAutomaticTapeCreationPoliciesInput      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListAutomaticTapeCreationPoliciesInput"}
-	iListAutomaticTapeCreationPoliciesOutput     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListAutomaticTapeCreationPoliciesOutput"}
-	iListCacheReportsInput                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListCacheReportsInput"}
-	iListCacheReportsOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListCacheReportsOutput"}
-	iListFileSharesInput                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListFileSharesInput"}
-	iListFileSharesOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListFileSharesOutput"}
-	iListFileSystemAssociationsInput             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListFileSystemAssociationsInput"}
-	iListFileSystemAssociationsOutput            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListFileSystemAssociationsOutput"}
-	iListGatewaysInput                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListGatewaysInput"}
-	iListGatewaysOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListGatewaysOutput"}
-	iListLocalDisksInput                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListLocalDisksInput"}
-	iListLocalDisksOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListLocalDisksOutput"}
-	iListTagsForResourceInput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListTagsForResourceOutput"}
-	iListTapePoolsInput                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListTapePoolsInput"}
-	iListTapePoolsOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListTapePoolsOutput"}
-	iListTapesInput                              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListTapesInput"}
-	iListTapesOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListTapesOutput"}
-	iListVolumeInitiatorsInput                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListVolumeInitiatorsInput"}
-	iListVolumeInitiatorsOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListVolumeInitiatorsOutput"}
-	iListVolumeRecoveryPointsInput               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListVolumeRecoveryPointsInput"}
-	iListVolumeRecoveryPointsOutput              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListVolumeRecoveryPointsOutput"}
-	iListVolumesInput                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListVolumesInput"}
-	iListVolumesOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ListVolumesOutput"}
-	iNotifyWhenUploadedInput                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "NotifyWhenUploadedInput"}
-	iNotifyWhenUploadedOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "NotifyWhenUploadedOutput"}
-	iRefreshCacheInput                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RefreshCacheInput"}
-	iRefreshCacheOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RefreshCacheOutput"}
-	iRemoveTagsFromResourceInput                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RemoveTagsFromResourceInput"}
-	iRemoveTagsFromResourceOutput                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RemoveTagsFromResourceOutput"}
-	iResetCacheInput                             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ResetCacheInput"}
-	iResetCacheOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ResetCacheOutput"}
-	iRetrieveTapeArchiveInput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RetrieveTapeArchiveInput"}
-	iRetrieveTapeArchiveOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RetrieveTapeArchiveOutput"}
-	iRetrieveTapeRecoveryPointInput              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RetrieveTapeRecoveryPointInput"}
-	iRetrieveTapeRecoveryPointOutput             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "RetrieveTapeRecoveryPointOutput"}
-	iSetLocalConsolePasswordInput                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SetLocalConsolePasswordInput"}
-	iSetLocalConsolePasswordOutput               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SetLocalConsolePasswordOutput"}
-	iSetSMBGuestPasswordInput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SetSMBGuestPasswordInput"}
-	iSetSMBGuestPasswordOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "SetSMBGuestPasswordOutput"}
-	iShutdownGatewayInput                        = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ShutdownGatewayInput"}
-	iShutdownGatewayOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "ShutdownGatewayOutput"}
-	iStartAvailabilityMonitorTestInput           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StartAvailabilityMonitorTestInput"}
-	iStartAvailabilityMonitorTestOutput          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StartAvailabilityMonitorTestOutput"}
-	iStartCacheReportInput                       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StartCacheReportInput"}
-	iStartCacheReportOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StartCacheReportOutput"}
-	iStartGatewayInput                           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StartGatewayInput"}
-	iStartGatewayOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "StartGatewayOutput"}
-	iUpdateAutomaticTapeCreationPolicyInput      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateAutomaticTapeCreationPolicyInput"}
-	iUpdateAutomaticTapeCreationPolicyOutput     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateAutomaticTapeCreationPolicyOutput"}
-	iUpdateBandwidthRateLimitInput               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateBandwidthRateLimitInput"}
-	iUpdateBandwidthRateLimitOutput              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateBandwidthRateLimitOutput"}
-	iUpdateBandwidthRateLimitScheduleInput       = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateBandwidthRateLimitScheduleInput"}
-	iUpdateBandwidthRateLimitScheduleOutput      = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateBandwidthRateLimitScheduleOutput"}
-	iUpdateChapCredentialsInput                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateChapCredentialsInput"}
-	iUpdateChapCredentialsOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateChapCredentialsOutput"}
-	iUpdateFileSystemAssociationInput            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateFileSystemAssociationInput"}
-	iUpdateFileSystemAssociationOutput           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateFileSystemAssociationOutput"}
-	iUpdateGatewayInformationInput               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateGatewayInformationInput"}
-	iUpdateGatewayInformationOutput              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateGatewayInformationOutput"}
-	iUpdateGatewaySoftwareNowInput               = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateGatewaySoftwareNowInput"}
-	iUpdateGatewaySoftwareNowOutput              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateGatewaySoftwareNowOutput"}
-	iUpdateMaintenanceStartTimeInput             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateMaintenanceStartTimeInput"}
-	iUpdateMaintenanceStartTimeOutput            = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateMaintenanceStartTimeOutput"}
-	iUpdateNFSFileShareInput                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateNFSFileShareInput"}
-	iUpdateNFSFileShareOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateNFSFileShareOutput"}
-	iUpdateSMBFileShareInput                     = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBFileShareInput"}
-	iUpdateSMBFileShareOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBFileShareOutput"}
-	iUpdateSMBFileShareVisibilityInput           = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBFileShareVisibilityInput"}
-	iUpdateSMBFileShareVisibilityOutput          = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBFileShareVisibilityOutput"}
-	iUpdateSMBLdapsSettingsInput                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBLdapsSettingsInput"}
-	iUpdateSMBLdapsSettingsOutput                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBLdapsSettingsOutput"}
-	iUpdateSMBLocalGroupsInput                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBLocalGroupsInput"}
-	iUpdateSMBLocalGroupsOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBLocalGroupsOutput"}
-	iUpdateSMBSecurityStrategyInput              = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBSecurityStrategyInput"}
-	iUpdateSMBSecurityStrategyOutput             = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSMBSecurityStrategyOutput"}
-	iUpdateSnapshotScheduleInput                 = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSnapshotScheduleInput"}
-	iUpdateSnapshotScheduleOutput                = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateSnapshotScheduleOutput"}
-	iUpdateVTLDeviceTypeInput                    = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateVTLDeviceTypeInput"}
-	iUpdateVTLDeviceTypeOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.storagegateway", Name: "UpdateVTLDeviceTypeOutput"}
-	pUnit                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://storagegateway.amazonaws.com/doc/2013-06-30"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mActiveDirectoryStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sActiveDirectoryStatus_ACCESS_DENIED, &sActiveDirectoryStatus_DETACHED, &sActiveDirectoryStatus_JOINED, &sActiveDirectoryStatus_JOINING, &sActiveDirectoryStatus_NETWORK_ERROR, &sActiveDirectoryStatus_TIMEOUT, &sActiveDirectoryStatus_UNKNOWN_ERROR, &sActiveDirectoryStatus_INSUFFICIENT_PERMISSIONS}}
-var mAutomaticTapeCreationPolicyInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sAutomaticTapeCreationPolicyInfo_AutomaticTapeCreationRules, &sAutomaticTapeCreationPolicyInfo_GatewayARN}}
-var m_AutomaticTapeCreationPolicyInfos = smithy.SchemaMembers{List: []*smithy.Schema{&s_AutomaticTapeCreationPolicyInfos_member}}
-var mAutomaticTapeCreationRule = smithy.SchemaMembers{List: []*smithy.Schema{&sAutomaticTapeCreationRule_TapeBarcodePrefix, &sAutomaticTapeCreationRule_PoolId, &sAutomaticTapeCreationRule_TapeSizeInBytes, &sAutomaticTapeCreationRule_MinimumNumTapes, &sAutomaticTapeCreationRule_Worm}}
-var m_AutomaticTapeCreationRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_AutomaticTapeCreationRules_member}}
-var mAutomaticUpdatePolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sAutomaticUpdatePolicy_ALL_VERSIONS, &sAutomaticUpdatePolicy_EMERGENCY_VERSIONS_ONLY}}
-var mAvailabilityMonitorTestStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAvailabilityMonitorTestStatus_COMPLETE, &sAvailabilityMonitorTestStatus_FAILED, &sAvailabilityMonitorTestStatus_PENDING}}
-var mBandwidthRateLimitInterval = smithy.SchemaMembers{List: []*smithy.Schema{&sBandwidthRateLimitInterval_StartHourOfDay, &sBandwidthRateLimitInterval_StartMinuteOfHour, &sBandwidthRateLimitInterval_EndHourOfDay, &sBandwidthRateLimitInterval_EndMinuteOfHour, &sBandwidthRateLimitInterval_DaysOfWeek, &sBandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec, &sBandwidthRateLimitInterval_AverageDownloadRateLimitInBitsPerSec}}
-var m_BandwidthRateLimitIntervals = smithy.SchemaMembers{List: []*smithy.Schema{&s_BandwidthRateLimitIntervals_member}}
-var mCacheAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sCacheAttributes_CacheStaleTimeoutInSeconds}}
-var mCachediSCSIVolume = smithy.SchemaMembers{List: []*smithy.Schema{&sCachediSCSIVolume_VolumeARN, &sCachediSCSIVolume_VolumeId, &sCachediSCSIVolume_VolumeType, &sCachediSCSIVolume_VolumeStatus, &sCachediSCSIVolume_VolumeAttachmentStatus, &sCachediSCSIVolume_VolumeSizeInBytes, &sCachediSCSIVolume_VolumeProgress, &sCachediSCSIVolume_SourceSnapshotId, &sCachediSCSIVolume_VolumeiSCSIAttributes, &sCachediSCSIVolume_CreatedDate, &sCachediSCSIVolume_VolumeUsedInBytes, &sCachediSCSIVolume_KMSKey, &sCachediSCSIVolume_TargetName}, Hash: &hCachediSCSIVolume}
-var m_CachediSCSIVolumes = smithy.SchemaMembers{List: []*smithy.Schema{&s_CachediSCSIVolumes_member}}
-var mCacheReportFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sCacheReportFilter_Name, &sCacheReportFilter_Values}}
-var m_CacheReportFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CacheReportFilterList_member}}
-var mCacheReportFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sCacheReportFilterName_UploadState, &sCacheReportFilterName_UploadFailureReason}}
-var m_CacheReportFilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_CacheReportFilterValues_member}}
-var mCacheReportInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sCacheReportInfo_CacheReportARN, &sCacheReportInfo_CacheReportStatus, &sCacheReportInfo_ReportCompletionPercent, &sCacheReportInfo_EndTime, &sCacheReportInfo_Role, &sCacheReportInfo_FileShareARN, &sCacheReportInfo_LocationARN, &sCacheReportInfo_StartTime, &sCacheReportInfo_InclusionFilters, &sCacheReportInfo_ExclusionFilters, &sCacheReportInfo_ReportName, &sCacheReportInfo_Tags}, Hash: &hCacheReportInfo}
-var m_CacheReportList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CacheReportList_member}}
-var mCacheReportStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCacheReportStatus_IN_PROGRESS, &sCacheReportStatus_COMPLETED, &sCacheReportStatus_CANCELED, &sCacheReportStatus_FAILED, &sCacheReportStatus_ERROR}}
-var mCaseSensitivity = smithy.SchemaMembers{List: []*smithy.Schema{&sCaseSensitivity_ClientSpecified, &sCaseSensitivity_CaseSensitive}}
-var m_ChapCredentials = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChapCredentials_member}}
-var mChapInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sChapInfo_TargetARN, &sChapInfo_SecretToAuthenticateInitiator, &sChapInfo_InitiatorName, &sChapInfo_SecretToAuthenticateTarget}}
-var m_DaysOfWeek = smithy.SchemaMembers{List: []*smithy.Schema{&s_DaysOfWeek_member}}
-var mDeviceiSCSIAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDeviceiSCSIAttributes_TargetARN, &sDeviceiSCSIAttributes_NetworkInterfaceId, &sDeviceiSCSIAttributes_NetworkInterfacePort, &sDeviceiSCSIAttributes_ChapEnabled}}
-var mDisk = smithy.SchemaMembers{List: []*smithy.Schema{&sDisk_DiskId, &sDisk_DiskPath, &sDisk_DiskNode, &sDisk_DiskStatus, &sDisk_DiskSizeInBytes, &sDisk_DiskAllocationType, &sDisk_DiskAllocationResource, &sDisk_DiskAttributeList}}
-var m_DiskAttributeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DiskAttributeList_member}}
-var m_DiskIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_DiskIds_member}}
-var m_Disks = smithy.SchemaMembers{List: []*smithy.Schema{&s_Disks_member}}
-var mEncryptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionType_SseS3, &sEncryptionType_SseKms, &sEncryptionType_DsseKms}}
-var mEndpointNetworkConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointNetworkConfiguration_IpAddresses}}
-var mErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorCode_ActivationKeyExpired, &sErrorCode_ActivationKeyInvalid, &sErrorCode_ActivationKeyNotFound, &sErrorCode_GatewayInternalError, &sErrorCode_GatewayNotConnected, &sErrorCode_GatewayNotFound, &sErrorCode_GatewayProxyNetworkConnectionBusy, &sErrorCode_AuthenticationFailure, &sErrorCode_BandwidthThrottleScheduleNotFound, &sErrorCode_Blocked, &sErrorCode_CannotExportSnapshot, &sErrorCode_ChapCredentialNotFound, &sErrorCode_DiskAlreadyAllocated, &sErrorCode_DiskDoesNotExist, &sErrorCode_DiskSizeGreaterThanVolumeMaxSize, &sErrorCode_DiskSizeLessThanVolumeSize, &sErrorCode_DiskSizeNotGigAligned, &sErrorCode_DuplicateCertificateInfo, &sErrorCode_DuplicateSchedule, &sErrorCode_EndpointNotFound, &sErrorCode_IAMNotSupported, &sErrorCode_InitiatorInvalid, &sErrorCode_InitiatorNotFound, &sErrorCode_InternalError, &sErrorCode_InvalidGateway, &sErrorCode_InvalidEndpoint, &sErrorCode_InvalidParameters, &sErrorCode_InvalidSchedule, &sErrorCode_LocalStorageLimitExceeded, &sErrorCode_LunAlreadyAllocated_, &sErrorCode_LunInvalid, &sErrorCode_JoinDomainInProgress, &sErrorCode_LdapsCertificateExpired, &sErrorCode_LdapsCertificateInvalid, &sErrorCode_LdapsCertificateNotFound, &sErrorCode_MaximumContentLengthExceeded, &sErrorCode_MaximumTapeCartridgeCountExceeded, &sErrorCode_MaximumVolumeCountExceeded, &sErrorCode_NetworkConfigurationChanged, &sErrorCode_NoDisksAvailable, &sErrorCode_NotImplemented, &sErrorCode_NotSupported, &sErrorCode_OperationAborted, &sErrorCode_OutdatedGateway, &sErrorCode_ParametersNotImplemented, &sErrorCode_RegionInvalid, &sErrorCode_RequestTimeout, &sErrorCode_ServiceUnavailable, &sErrorCode_SnapshotDeleted, &sErrorCode_SnapshotIdInvalid, &sErrorCode_SnapshotInProgress, &sErrorCode_SnapshotNotFound, &sErrorCode_SnapshotScheduleNotFound, &sErrorCode_StagingAreaFull, &sErrorCode_StorageFailure, &sErrorCode_TapeCartridgeNotFound, &sErrorCode_TargetAlreadyExists, &sErrorCode_TargetInvalid, &sErrorCode_TargetNotFound, &sErrorCode_UnauthorizedOperation, &sErrorCode_VolumeAlreadyExists, &sErrorCode_VolumeIdInvalid, &sErrorCode_VolumeInUse, &sErrorCode_VolumeNotFound, &sErrorCode_VolumeNotReady}, Hash: &hErrorCode}
-var m_errorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_errorDetails_key, &s_errorDetails_value}}
-var m_FileShareARNList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileShareARNList_member}}
-var m_FileShareClientList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileShareClientList_member}}
-var mFileShareInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sFileShareInfo_FileShareType, &sFileShareInfo_FileShareARN, &sFileShareInfo_FileShareId, &sFileShareInfo_FileShareStatus, &sFileShareInfo_GatewayARN}}
-var m_FileShareInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileShareInfoList_member}}
-var mFileShareType = smithy.SchemaMembers{List: []*smithy.Schema{&sFileShareType_NFS, &sFileShareType_SMB}}
-var m_FileSystemAssociationARNList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileSystemAssociationARNList_member}}
-var mFileSystemAssociationInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sFileSystemAssociationInfo_FileSystemAssociationARN, &sFileSystemAssociationInfo_LocationARN, &sFileSystemAssociationInfo_FileSystemAssociationStatus, &sFileSystemAssociationInfo_AuditDestinationARN, &sFileSystemAssociationInfo_GatewayARN, &sFileSystemAssociationInfo_Tags, &sFileSystemAssociationInfo_CacheAttributes, &sFileSystemAssociationInfo_EndpointNetworkConfiguration, &sFileSystemAssociationInfo_FileSystemAssociationStatusDetails}, Hash: &hFileSystemAssociationInfo}
-var m_FileSystemAssociationInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileSystemAssociationInfoList_member}}
-var mFileSystemAssociationStatusDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sFileSystemAssociationStatusDetail_ErrorCode}}
-var m_FileSystemAssociationStatusDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileSystemAssociationStatusDetails_member}}
-var mFileSystemAssociationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFileSystemAssociationSummary_FileSystemAssociationId, &sFileSystemAssociationSummary_FileSystemAssociationARN, &sFileSystemAssociationSummary_FileSystemAssociationStatus, &sFileSystemAssociationSummary_GatewayARN}}
-var m_FileSystemAssociationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileSystemAssociationSummaryList_member}}
-var m_FolderList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FolderList_member}}
-var mGatewayCapacity = smithy.SchemaMembers{List: []*smithy.Schema{&sGatewayCapacity_Small, &sGatewayCapacity_Medium, &sGatewayCapacity_Large}}
-var mGatewayInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sGatewayInfo_GatewayId, &sGatewayInfo_GatewayARN, &sGatewayInfo_GatewayType, &sGatewayInfo_GatewayOperationalState, &sGatewayInfo_GatewayName, &sGatewayInfo_Ec2InstanceId, &sGatewayInfo_Ec2InstanceRegion, &sGatewayInfo_HostEnvironment, &sGatewayInfo_HostEnvironmentId, &sGatewayInfo_DeprecationDate, &sGatewayInfo_SoftwareVersion}, Hash: &hGatewayInfo}
-var m_GatewayNetworkInterfaces = smithy.SchemaMembers{List: []*smithy.Schema{&s_GatewayNetworkInterfaces_member}}
-var m_Gateways = smithy.SchemaMembers{List: []*smithy.Schema{&s_Gateways_member}}
-var mHostEnvironment = smithy.SchemaMembers{List: []*smithy.Schema{&sHostEnvironment_VMWARE, &sHostEnvironment_HYPER_V, &sHostEnvironment_EC2, &sHostEnvironment_KVM, &sHostEnvironment_OTHER, &sHostEnvironment_SNOWBALL}}
-var m_Hosts = smithy.SchemaMembers{List: []*smithy.Schema{&s_Hosts_member}}
-var m_Initiators = smithy.SchemaMembers{List: []*smithy.Schema{&s_Initiators_member}}
-var mInternalServerError = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerError_message, &sInternalServerError_error}}
-var mInvalidGatewayRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidGatewayRequestException_message, &sInvalidGatewayRequestException_error}}
-var m_IpAddressList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IpAddressList_member}}
-var mLdapTransport = smithy.SchemaMembers{List: []*smithy.Schema{&sLdapTransport_LDAP, &sLdapTransport_LDAPS}}
-var mNetworkInterface = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkInterface_Ipv4Address, &sNetworkInterface_MacAddress, &sNetworkInterface_Ipv6Address}}
-var mNFSFileShareDefaults = smithy.SchemaMembers{List: []*smithy.Schema{&sNFSFileShareDefaults_FileMode, &sNFSFileShareDefaults_DirectoryMode, &sNFSFileShareDefaults_GroupId, &sNFSFileShareDefaults_OwnerId}}
-var mNFSFileShareInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sNFSFileShareInfo_NFSFileShareDefaults, &sNFSFileShareInfo_FileShareARN, &sNFSFileShareInfo_FileShareId, &sNFSFileShareInfo_FileShareStatus, &sNFSFileShareInfo_GatewayARN, &sNFSFileShareInfo_EncryptionType, &sNFSFileShareInfo_KMSEncrypted, &sNFSFileShareInfo_KMSKey, &sNFSFileShareInfo_Path, &sNFSFileShareInfo_Role, &sNFSFileShareInfo_LocationARN, &sNFSFileShareInfo_DefaultStorageClass, &sNFSFileShareInfo_ObjectACL, &sNFSFileShareInfo_ClientList, &sNFSFileShareInfo_Squash, &sNFSFileShareInfo_ReadOnly, &sNFSFileShareInfo_GuessMIMETypeEnabled, &sNFSFileShareInfo_RequesterPays, &sNFSFileShareInfo_Tags, &sNFSFileShareInfo_FileShareName, &sNFSFileShareInfo_CacheAttributes, &sNFSFileShareInfo_NotificationPolicy, &sNFSFileShareInfo_VPCEndpointDNSName, &sNFSFileShareInfo_BucketRegion, &sNFSFileShareInfo_AuditDestinationARN}, Hash: &hNFSFileShareInfo}
-var m_NFSFileShareInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NFSFileShareInfoList_member}}
-var mObjectACL = smithy.SchemaMembers{List: []*smithy.Schema{&sObjectACL_private, &sObjectACL_public_read, &sObjectACL_public_read_write, &sObjectACL_authenticated_read, &sObjectACL_bucket_owner_read, &sObjectACL_bucket_owner_full_control, &sObjectACL_aws_exec_read}}
-var m_PoolARNs = smithy.SchemaMembers{List: []*smithy.Schema{&s_PoolARNs_member}}
-var mPoolInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sPoolInfo_PoolARN, &sPoolInfo_PoolName, &sPoolInfo_StorageClass, &sPoolInfo_RetentionLockType, &sPoolInfo_RetentionLockTimeInDays, &sPoolInfo_PoolStatus}}
-var m_PoolInfos = smithy.SchemaMembers{List: []*smithy.Schema{&s_PoolInfos_member}}
-var mPoolStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPoolStatus_ACTIVE, &sPoolStatus_DELETED}}
-var mRetentionLockType = smithy.SchemaMembers{List: []*smithy.Schema{&sRetentionLockType_COMPLIANCE, &sRetentionLockType_GOVERNANCE, &sRetentionLockType_NONE}}
-var mServiceUnavailableError = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableError_message, &sServiceUnavailableError_error}}
-var mSMBFileShareInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sSMBFileShareInfo_FileShareARN, &sSMBFileShareInfo_FileShareId, &sSMBFileShareInfo_FileShareStatus, &sSMBFileShareInfo_GatewayARN, &sSMBFileShareInfo_EncryptionType, &sSMBFileShareInfo_KMSEncrypted, &sSMBFileShareInfo_KMSKey, &sSMBFileShareInfo_Path, &sSMBFileShareInfo_Role, &sSMBFileShareInfo_LocationARN, &sSMBFileShareInfo_DefaultStorageClass, &sSMBFileShareInfo_ObjectACL, &sSMBFileShareInfo_ReadOnly, &sSMBFileShareInfo_GuessMIMETypeEnabled, &sSMBFileShareInfo_RequesterPays, &sSMBFileShareInfo_SMBACLEnabled, &sSMBFileShareInfo_AccessBasedEnumeration, &sSMBFileShareInfo_AdminUserList, &sSMBFileShareInfo_ValidUserList, &sSMBFileShareInfo_InvalidUserList, &sSMBFileShareInfo_AuditDestinationARN, &sSMBFileShareInfo_Authentication, &sSMBFileShareInfo_CaseSensitivity, &sSMBFileShareInfo_Tags, &sSMBFileShareInfo_FileShareName, &sSMBFileShareInfo_CacheAttributes, &sSMBFileShareInfo_NotificationPolicy, &sSMBFileShareInfo_VPCEndpointDNSName, &sSMBFileShareInfo_BucketRegion, &sSMBFileShareInfo_OplocksEnabled}, Hash: &hSMBFileShareInfo}
-var m_SMBFileShareInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SMBFileShareInfoList_member}}
-var mSMBLdapsCertificateInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sSMBLdapsCertificateInfo_CommonName, &sSMBLdapsCertificateInfo_Issuer, &sSMBLdapsCertificateInfo_ExpiresAt, &sSMBLdapsCertificateInfo_ImportedAt}}
-var m_SMBLdapsCertificateInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SMBLdapsCertificateInfoList_member}}
-var mSMBLdapsSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sSMBLdapsSettings_Transport, &sSMBLdapsSettings_Certificates}}
-var mSMBLocalGroups = smithy.SchemaMembers{List: []*smithy.Schema{&sSMBLocalGroups_GatewayAdmins}}
-var mSMBSecurityStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sSMBSecurityStrategy_ClientSpecified, &sSMBSecurityStrategy_MandatorySigning, &sSMBSecurityStrategy_MandatoryEncryption, &sSMBSecurityStrategy_MandatoryEncryptionNoAes128}}
-var mSoftwareUpdatePreferences = smithy.SchemaMembers{List: []*smithy.Schema{&sSoftwareUpdatePreferences_AutomaticUpdatePolicy}}
-var mStorageGatewayError = smithy.SchemaMembers{List: []*smithy.Schema{&sStorageGatewayError_errorCode, &sStorageGatewayError_errorDetails}}
-var mStorediSCSIVolume = smithy.SchemaMembers{List: []*smithy.Schema{&sStorediSCSIVolume_VolumeARN, &sStorediSCSIVolume_VolumeId, &sStorediSCSIVolume_VolumeType, &sStorediSCSIVolume_VolumeStatus, &sStorediSCSIVolume_VolumeAttachmentStatus, &sStorediSCSIVolume_VolumeSizeInBytes, &sStorediSCSIVolume_VolumeProgress, &sStorediSCSIVolume_VolumeDiskId, &sStorediSCSIVolume_SourceSnapshotId, &sStorediSCSIVolume_PreservedExistingData, &sStorediSCSIVolume_VolumeiSCSIAttributes, &sStorediSCSIVolume_CreatedDate, &sStorediSCSIVolume_VolumeUsedInBytes, &sStorediSCSIVolume_KMSKey, &sStorediSCSIVolume_TargetName}, Hash: &hStorediSCSIVolume}
-var m_StorediSCSIVolumes = smithy.SchemaMembers{List: []*smithy.Schema{&s_StorediSCSIVolumes_member}}
-var m_SupportedGatewayCapacities = smithy.SchemaMembers{List: []*smithy.Schema{&s_SupportedGatewayCapacities_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_member}}
-var mTape = smithy.SchemaMembers{List: []*smithy.Schema{&sTape_TapeARN, &sTape_TapeBarcode, &sTape_TapeCreatedDate, &sTape_TapeSizeInBytes, &sTape_TapeStatus, &sTape_VTLDevice, &sTape_Progress, &sTape_TapeUsedInBytes, &sTape_KMSKey, &sTape_PoolId, &sTape_Worm, &sTape_RetentionStartDate, &sTape_PoolEntryDate}, Hash: &hTape}
-var mTapeArchive = smithy.SchemaMembers{List: []*smithy.Schema{&sTapeArchive_TapeARN, &sTapeArchive_TapeBarcode, &sTapeArchive_TapeCreatedDate, &sTapeArchive_TapeSizeInBytes, &sTapeArchive_CompletionTime, &sTapeArchive_RetrievedTo, &sTapeArchive_TapeStatus, &sTapeArchive_TapeUsedInBytes, &sTapeArchive_KMSKey, &sTapeArchive_PoolId, &sTapeArchive_Worm, &sTapeArchive_RetentionStartDate, &sTapeArchive_PoolEntryDate}, Hash: &hTapeArchive}
-var m_TapeArchives = smithy.SchemaMembers{List: []*smithy.Schema{&s_TapeArchives_member}}
-var m_TapeARNs = smithy.SchemaMembers{List: []*smithy.Schema{&s_TapeARNs_member}}
-var mTapeInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sTapeInfo_TapeARN, &sTapeInfo_TapeBarcode, &sTapeInfo_TapeSizeInBytes, &sTapeInfo_TapeStatus, &sTapeInfo_GatewayARN, &sTapeInfo_PoolId, &sTapeInfo_RetentionStartDate, &sTapeInfo_PoolEntryDate}}
-var m_TapeInfos = smithy.SchemaMembers{List: []*smithy.Schema{&s_TapeInfos_member}}
-var mTapeRecoveryPointInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sTapeRecoveryPointInfo_TapeARN, &sTapeRecoveryPointInfo_TapeRecoveryPointTime, &sTapeRecoveryPointInfo_TapeSizeInBytes, &sTapeRecoveryPointInfo_TapeStatus}}
-var m_TapeRecoveryPointInfos = smithy.SchemaMembers{List: []*smithy.Schema{&s_TapeRecoveryPointInfos_member}}
-var m_Tapes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tapes_member}}
-var mTapeStorageClass = smithy.SchemaMembers{List: []*smithy.Schema{&sTapeStorageClass_DEEP_ARCHIVE, &sTapeStorageClass_GLACIER}}
-var m_UserList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserList_member}}
-var m_VolumeARNs = smithy.SchemaMembers{List: []*smithy.Schema{&s_VolumeARNs_member}}
-var mVolumeInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sVolumeInfo_VolumeARN, &sVolumeInfo_VolumeId, &sVolumeInfo_GatewayARN, &sVolumeInfo_GatewayId, &sVolumeInfo_VolumeType, &sVolumeInfo_VolumeSizeInBytes, &sVolumeInfo_VolumeAttachmentStatus}}
-var m_VolumeInfos = smithy.SchemaMembers{List: []*smithy.Schema{&s_VolumeInfos_member}}
-var mVolumeiSCSIAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sVolumeiSCSIAttributes_TargetARN, &sVolumeiSCSIAttributes_NetworkInterfaceId, &sVolumeiSCSIAttributes_NetworkInterfacePort, &sVolumeiSCSIAttributes_LunNumber, &sVolumeiSCSIAttributes_ChapEnabled}}
-var mVolumeRecoveryPointInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sVolumeRecoveryPointInfo_VolumeARN, &sVolumeRecoveryPointInfo_VolumeSizeInBytes, &sVolumeRecoveryPointInfo_VolumeUsageInBytes, &sVolumeRecoveryPointInfo_VolumeRecoveryPointTime}}
-var m_VolumeRecoveryPointInfos = smithy.SchemaMembers{List: []*smithy.Schema{&s_VolumeRecoveryPointInfos_member}}
-var mVTLDevice = smithy.SchemaMembers{List: []*smithy.Schema{&sVTLDevice_VTLDeviceARN, &sVTLDevice_VTLDeviceType, &sVTLDevice_VTLDeviceVendor, &sVTLDevice_VTLDeviceProductIdentifier, &sVTLDevice_DeviceiSCSIAttributes}}
-var m_VTLDeviceARNs = smithy.SchemaMembers{List: []*smithy.Schema{&s_VTLDeviceARNs_member}}
-var m_VTLDevices = smithy.SchemaMembers{List: []*smithy.Schema{&s_VTLDevices_member}}
-var mActivateGatewayInput = smithy.SchemaMembers{List: []*smithy.Schema{&sActivateGatewayInput_ActivationKey, &sActivateGatewayInput_GatewayName, &sActivateGatewayInput_GatewayTimezone, &sActivateGatewayInput_GatewayRegion, &sActivateGatewayInput_GatewayType, &sActivateGatewayInput_TapeDriveType, &sActivateGatewayInput_MediumChangerType, &sActivateGatewayInput_Tags}}
-var mActivateGatewayOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sActivateGatewayOutput_GatewayARN}}
-var mAddCacheInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddCacheInput_GatewayARN, &sAddCacheInput_DiskIds}}
-var mAddCacheOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddCacheOutput_GatewayARN}}
-var mAddTagsToResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddTagsToResourceInput_ResourceARN, &sAddTagsToResourceInput_Tags}}
-var mAddTagsToResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddTagsToResourceOutput_ResourceARN}}
-var mAddUploadBufferInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddUploadBufferInput_GatewayARN, &sAddUploadBufferInput_DiskIds}}
-var mAddUploadBufferOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddUploadBufferOutput_GatewayARN}}
-var mAddWorkingStorageInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddWorkingStorageInput_GatewayARN, &sAddWorkingStorageInput_DiskIds}}
-var mAddWorkingStorageOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddWorkingStorageOutput_GatewayARN}}
-var mAssignTapePoolInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssignTapePoolInput_TapeARN, &sAssignTapePoolInput_PoolId, &sAssignTapePoolInput_BypassGovernanceRetention}}
-var mAssignTapePoolOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssignTapePoolOutput_TapeARN}}
-var mAssociateFileSystemInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateFileSystemInput_UserName, &sAssociateFileSystemInput_Password, &sAssociateFileSystemInput_ClientToken, &sAssociateFileSystemInput_GatewayARN, &sAssociateFileSystemInput_LocationARN, &sAssociateFileSystemInput_Tags, &sAssociateFileSystemInput_AuditDestinationARN, &sAssociateFileSystemInput_CacheAttributes, &sAssociateFileSystemInput_EndpointNetworkConfiguration}, Hash: &hAssociateFileSystemInput}
-var mAssociateFileSystemOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateFileSystemOutput_FileSystemAssociationARN}}
-var mAttachVolumeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachVolumeInput_GatewayARN, &sAttachVolumeInput_TargetName, &sAttachVolumeInput_VolumeARN, &sAttachVolumeInput_NetworkInterfaceId, &sAttachVolumeInput_DiskId}}
-var mAttachVolumeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachVolumeOutput_VolumeARN, &sAttachVolumeOutput_TargetARN}}
-var mCancelArchivalInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelArchivalInput_GatewayARN, &sCancelArchivalInput_TapeARN}}
-var mCancelArchivalOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelArchivalOutput_TapeARN}}
-var mCancelCacheReportInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelCacheReportInput_CacheReportARN}}
-var mCancelCacheReportOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelCacheReportOutput_CacheReportARN}}
-var mCancelRetrievalInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelRetrievalInput_GatewayARN, &sCancelRetrievalInput_TapeARN}}
-var mCancelRetrievalOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelRetrievalOutput_TapeARN}}
-var mCreateCachediSCSIVolumeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCachediSCSIVolumeInput_GatewayARN, &sCreateCachediSCSIVolumeInput_VolumeSizeInBytes, &sCreateCachediSCSIVolumeInput_SnapshotId, &sCreateCachediSCSIVolumeInput_TargetName, &sCreateCachediSCSIVolumeInput_SourceVolumeARN, &sCreateCachediSCSIVolumeInput_NetworkInterfaceId, &sCreateCachediSCSIVolumeInput_ClientToken, &sCreateCachediSCSIVolumeInput_KMSEncrypted, &sCreateCachediSCSIVolumeInput_KMSKey, &sCreateCachediSCSIVolumeInput_Tags}, Hash: &hCreateCachediSCSIVolumeInput}
-var mCreateCachediSCSIVolumeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCachediSCSIVolumeOutput_VolumeARN, &sCreateCachediSCSIVolumeOutput_TargetARN}}
-var mCreateNFSFileShareInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNFSFileShareInput_ClientToken, &sCreateNFSFileShareInput_NFSFileShareDefaults, &sCreateNFSFileShareInput_GatewayARN, &sCreateNFSFileShareInput_EncryptionType, &sCreateNFSFileShareInput_KMSEncrypted, &sCreateNFSFileShareInput_KMSKey, &sCreateNFSFileShareInput_Role, &sCreateNFSFileShareInput_LocationARN, &sCreateNFSFileShareInput_DefaultStorageClass, &sCreateNFSFileShareInput_ObjectACL, &sCreateNFSFileShareInput_ClientList, &sCreateNFSFileShareInput_Squash, &sCreateNFSFileShareInput_ReadOnly, &sCreateNFSFileShareInput_GuessMIMETypeEnabled, &sCreateNFSFileShareInput_RequesterPays, &sCreateNFSFileShareInput_Tags, &sCreateNFSFileShareInput_FileShareName, &sCreateNFSFileShareInput_CacheAttributes, &sCreateNFSFileShareInput_NotificationPolicy, &sCreateNFSFileShareInput_VPCEndpointDNSName, &sCreateNFSFileShareInput_BucketRegion, &sCreateNFSFileShareInput_AuditDestinationARN}, Hash: &hCreateNFSFileShareInput}
-var mCreateNFSFileShareOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNFSFileShareOutput_FileShareARN}}
-var mCreateSMBFileShareInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSMBFileShareInput_ClientToken, &sCreateSMBFileShareInput_GatewayARN, &sCreateSMBFileShareInput_EncryptionType, &sCreateSMBFileShareInput_KMSEncrypted, &sCreateSMBFileShareInput_KMSKey, &sCreateSMBFileShareInput_Role, &sCreateSMBFileShareInput_LocationARN, &sCreateSMBFileShareInput_DefaultStorageClass, &sCreateSMBFileShareInput_ObjectACL, &sCreateSMBFileShareInput_ReadOnly, &sCreateSMBFileShareInput_GuessMIMETypeEnabled, &sCreateSMBFileShareInput_RequesterPays, &sCreateSMBFileShareInput_SMBACLEnabled, &sCreateSMBFileShareInput_AccessBasedEnumeration, &sCreateSMBFileShareInput_AdminUserList, &sCreateSMBFileShareInput_ValidUserList, &sCreateSMBFileShareInput_InvalidUserList, &sCreateSMBFileShareInput_AuditDestinationARN, &sCreateSMBFileShareInput_Authentication, &sCreateSMBFileShareInput_CaseSensitivity, &sCreateSMBFileShareInput_Tags, &sCreateSMBFileShareInput_FileShareName, &sCreateSMBFileShareInput_CacheAttributes, &sCreateSMBFileShareInput_NotificationPolicy, &sCreateSMBFileShareInput_VPCEndpointDNSName, &sCreateSMBFileShareInput_BucketRegion, &sCreateSMBFileShareInput_OplocksEnabled}, Hash: &hCreateSMBFileShareInput}
-var mCreateSMBFileShareOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSMBFileShareOutput_FileShareARN}}
-var mCreateSnapshotFromVolumeRecoveryPointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSnapshotFromVolumeRecoveryPointInput_VolumeARN, &sCreateSnapshotFromVolumeRecoveryPointInput_SnapshotDescription, &sCreateSnapshotFromVolumeRecoveryPointInput_Tags}}
-var mCreateSnapshotFromVolumeRecoveryPointOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSnapshotFromVolumeRecoveryPointOutput_SnapshotId, &sCreateSnapshotFromVolumeRecoveryPointOutput_VolumeARN, &sCreateSnapshotFromVolumeRecoveryPointOutput_VolumeRecoveryPointTime}}
-var mCreateSnapshotInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSnapshotInput_VolumeARN, &sCreateSnapshotInput_SnapshotDescription, &sCreateSnapshotInput_Tags}}
-var mCreateSnapshotOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSnapshotOutput_VolumeARN, &sCreateSnapshotOutput_SnapshotId}}
-var mCreateStorediSCSIVolumeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStorediSCSIVolumeInput_GatewayARN, &sCreateStorediSCSIVolumeInput_DiskId, &sCreateStorediSCSIVolumeInput_SnapshotId, &sCreateStorediSCSIVolumeInput_PreserveExistingData, &sCreateStorediSCSIVolumeInput_TargetName, &sCreateStorediSCSIVolumeInput_NetworkInterfaceId, &sCreateStorediSCSIVolumeInput_KMSEncrypted, &sCreateStorediSCSIVolumeInput_KMSKey, &sCreateStorediSCSIVolumeInput_Tags}, Hash: &hCreateStorediSCSIVolumeInput}
-var mCreateStorediSCSIVolumeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStorediSCSIVolumeOutput_VolumeARN, &sCreateStorediSCSIVolumeOutput_VolumeSizeInBytes, &sCreateStorediSCSIVolumeOutput_TargetARN}}
-var mCreateTapePoolInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTapePoolInput_PoolName, &sCreateTapePoolInput_StorageClass, &sCreateTapePoolInput_RetentionLockType, &sCreateTapePoolInput_RetentionLockTimeInDays, &sCreateTapePoolInput_Tags}}
-var mCreateTapePoolOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTapePoolOutput_PoolARN}}
-var mCreateTapesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTapesInput_GatewayARN, &sCreateTapesInput_TapeSizeInBytes, &sCreateTapesInput_ClientToken, &sCreateTapesInput_NumTapesToCreate, &sCreateTapesInput_TapeBarcodePrefix, &sCreateTapesInput_KMSEncrypted, &sCreateTapesInput_KMSKey, &sCreateTapesInput_PoolId, &sCreateTapesInput_Worm, &sCreateTapesInput_Tags}, Hash: &hCreateTapesInput}
-var mCreateTapesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTapesOutput_TapeARNs}}
-var mCreateTapeWithBarcodeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTapeWithBarcodeInput_GatewayARN, &sCreateTapeWithBarcodeInput_TapeSizeInBytes, &sCreateTapeWithBarcodeInput_TapeBarcode, &sCreateTapeWithBarcodeInput_KMSEncrypted, &sCreateTapeWithBarcodeInput_KMSKey, &sCreateTapeWithBarcodeInput_PoolId, &sCreateTapeWithBarcodeInput_Worm, &sCreateTapeWithBarcodeInput_Tags}}
-var mCreateTapeWithBarcodeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTapeWithBarcodeOutput_TapeARN}}
-var mDeleteAutomaticTapeCreationPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAutomaticTapeCreationPolicyInput_GatewayARN}}
-var mDeleteAutomaticTapeCreationPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAutomaticTapeCreationPolicyOutput_GatewayARN}}
-var mDeleteBandwidthRateLimitInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBandwidthRateLimitInput_GatewayARN, &sDeleteBandwidthRateLimitInput_BandwidthType}}
-var mDeleteBandwidthRateLimitOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBandwidthRateLimitOutput_GatewayARN}}
-var mDeleteCacheReportInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCacheReportInput_CacheReportARN}}
-var mDeleteCacheReportOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCacheReportOutput_CacheReportARN}}
-var mDeleteChapCredentialsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteChapCredentialsInput_TargetARN, &sDeleteChapCredentialsInput_InitiatorName}}
-var mDeleteChapCredentialsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteChapCredentialsOutput_TargetARN, &sDeleteChapCredentialsOutput_InitiatorName}}
-var mDeleteFileShareInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFileShareInput_FileShareARN, &sDeleteFileShareInput_ForceDelete}}
-var mDeleteFileShareOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFileShareOutput_FileShareARN}}
-var mDeleteGatewayInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteGatewayInput_GatewayARN}}
-var mDeleteGatewayOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteGatewayOutput_GatewayARN}}
-var mDeleteSnapshotScheduleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSnapshotScheduleInput_VolumeARN}}
-var mDeleteSnapshotScheduleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSnapshotScheduleOutput_VolumeARN}}
-var mDeleteTapeArchiveInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTapeArchiveInput_TapeARN, &sDeleteTapeArchiveInput_BypassGovernanceRetention}}
-var mDeleteTapeArchiveOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTapeArchiveOutput_TapeARN}}
-var mDeleteTapeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTapeInput_GatewayARN, &sDeleteTapeInput_TapeARN, &sDeleteTapeInput_BypassGovernanceRetention}}
-var mDeleteTapeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTapeOutput_TapeARN}}
-var mDeleteTapePoolInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTapePoolInput_PoolARN}}
-var mDeleteTapePoolOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTapePoolOutput_PoolARN}}
-var mDeleteVolumeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVolumeInput_VolumeARN}}
-var mDeleteVolumeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVolumeOutput_VolumeARN}}
-var mDescribeAvailabilityMonitorTestInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAvailabilityMonitorTestInput_GatewayARN}}
-var mDescribeAvailabilityMonitorTestOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAvailabilityMonitorTestOutput_GatewayARN, &sDescribeAvailabilityMonitorTestOutput_Status, &sDescribeAvailabilityMonitorTestOutput_StartTime}}
-var mDescribeBandwidthRateLimitInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeBandwidthRateLimitInput_GatewayARN}}
-var mDescribeBandwidthRateLimitOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeBandwidthRateLimitOutput_GatewayARN, &sDescribeBandwidthRateLimitOutput_AverageUploadRateLimitInBitsPerSec, &sDescribeBandwidthRateLimitOutput_AverageDownloadRateLimitInBitsPerSec}}
-var mDescribeBandwidthRateLimitScheduleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeBandwidthRateLimitScheduleInput_GatewayARN}}
-var mDescribeBandwidthRateLimitScheduleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeBandwidthRateLimitScheduleOutput_GatewayARN, &sDescribeBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals}}
-var mDescribeCachediSCSIVolumesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCachediSCSIVolumesInput_VolumeARNs}}
-var mDescribeCachediSCSIVolumesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCachediSCSIVolumesOutput_CachediSCSIVolumes}}
-var mDescribeCacheInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCacheInput_GatewayARN}}
-var mDescribeCacheOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCacheOutput_GatewayARN, &sDescribeCacheOutput_DiskIds, &sDescribeCacheOutput_CacheAllocatedInBytes, &sDescribeCacheOutput_CacheUsedPercentage, &sDescribeCacheOutput_CacheDirtyPercentage, &sDescribeCacheOutput_CacheHitPercentage, &sDescribeCacheOutput_CacheMissPercentage}}
-var mDescribeCacheReportInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCacheReportInput_CacheReportARN}}
-var mDescribeCacheReportOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCacheReportOutput_CacheReportInfo}}
-var mDescribeChapCredentialsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeChapCredentialsInput_TargetARN}}
-var mDescribeChapCredentialsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeChapCredentialsOutput_ChapCredentials}}
-var mDescribeFileSystemAssociationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFileSystemAssociationsInput_FileSystemAssociationARNList}}
-var mDescribeFileSystemAssociationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeFileSystemAssociationsOutput_FileSystemAssociationInfoList}}
-var mDescribeGatewayInformationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeGatewayInformationInput_GatewayARN}}
-var mDescribeGatewayInformationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeGatewayInformationOutput_GatewayARN, &sDescribeGatewayInformationOutput_GatewayId, &sDescribeGatewayInformationOutput_GatewayName, &sDescribeGatewayInformationOutput_GatewayTimezone, &sDescribeGatewayInformationOutput_GatewayState, &sDescribeGatewayInformationOutput_GatewayNetworkInterfaces, &sDescribeGatewayInformationOutput_GatewayType, &sDescribeGatewayInformationOutput_NextUpdateAvailabilityDate, &sDescribeGatewayInformationOutput_LastSoftwareUpdate, &sDescribeGatewayInformationOutput_Ec2InstanceId, &sDescribeGatewayInformationOutput_Ec2InstanceRegion, &sDescribeGatewayInformationOutput_Tags, &sDescribeGatewayInformationOutput_VPCEndpoint, &sDescribeGatewayInformationOutput_CloudWatchLogGroupARN, &sDescribeGatewayInformationOutput_HostEnvironment, &sDescribeGatewayInformationOutput_EndpointType, &sDescribeGatewayInformationOutput_SoftwareUpdatesEndDate, &sDescribeGatewayInformationOutput_DeprecationDate, &sDescribeGatewayInformationOutput_GatewayCapacity, &sDescribeGatewayInformationOutput_SupportedGatewayCapacities, &sDescribeGatewayInformationOutput_HostEnvironmentId, &sDescribeGatewayInformationOutput_SoftwareVersion}, Hash: &hDescribeGatewayInformationOutput}
-var mDescribeMaintenanceStartTimeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMaintenanceStartTimeInput_GatewayARN}}
-var mDescribeMaintenanceStartTimeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeMaintenanceStartTimeOutput_GatewayARN, &sDescribeMaintenanceStartTimeOutput_HourOfDay, &sDescribeMaintenanceStartTimeOutput_MinuteOfHour, &sDescribeMaintenanceStartTimeOutput_DayOfWeek, &sDescribeMaintenanceStartTimeOutput_DayOfMonth, &sDescribeMaintenanceStartTimeOutput_Timezone, &sDescribeMaintenanceStartTimeOutput_SoftwareUpdatePreferences}}
-var mDescribeNFSFileSharesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeNFSFileSharesInput_FileShareARNList}}
-var mDescribeNFSFileSharesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeNFSFileSharesOutput_NFSFileShareInfoList}}
-var mDescribeSMBFileSharesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSMBFileSharesInput_FileShareARNList}}
-var mDescribeSMBFileSharesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSMBFileSharesOutput_SMBFileShareInfoList}}
-var mDescribeSMBSettingsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSMBSettingsInput_GatewayARN}}
-var mDescribeSMBSettingsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSMBSettingsOutput_GatewayARN, &sDescribeSMBSettingsOutput_DomainName, &sDescribeSMBSettingsOutput_ActiveDirectoryStatus, &sDescribeSMBSettingsOutput_SMBGuestPasswordSet, &sDescribeSMBSettingsOutput_SMBSecurityStrategy, &sDescribeSMBSettingsOutput_FileSharesVisible, &sDescribeSMBSettingsOutput_SMBLocalGroups, &sDescribeSMBSettingsOutput_SMBLdapsSettings}}
-var mDescribeSnapshotScheduleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSnapshotScheduleInput_VolumeARN}}
-var mDescribeSnapshotScheduleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSnapshotScheduleOutput_VolumeARN, &sDescribeSnapshotScheduleOutput_StartAt, &sDescribeSnapshotScheduleOutput_RecurrenceInHours, &sDescribeSnapshotScheduleOutput_Description, &sDescribeSnapshotScheduleOutput_Timezone, &sDescribeSnapshotScheduleOutput_Tags}}
-var mDescribeStorediSCSIVolumesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeStorediSCSIVolumesInput_VolumeARNs}}
-var mDescribeStorediSCSIVolumesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeStorediSCSIVolumesOutput_StorediSCSIVolumes}}
-var mDescribeTapeArchivesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTapeArchivesInput_TapeARNs, &sDescribeTapeArchivesInput_Marker, &sDescribeTapeArchivesInput_Limit}}
-var mDescribeTapeArchivesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTapeArchivesOutput_TapeArchives, &sDescribeTapeArchivesOutput_Marker}}
-var mDescribeTapeRecoveryPointsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTapeRecoveryPointsInput_GatewayARN, &sDescribeTapeRecoveryPointsInput_Marker, &sDescribeTapeRecoveryPointsInput_Limit}}
-var mDescribeTapeRecoveryPointsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTapeRecoveryPointsOutput_GatewayARN, &sDescribeTapeRecoveryPointsOutput_TapeRecoveryPointInfos, &sDescribeTapeRecoveryPointsOutput_Marker}}
-var mDescribeTapesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTapesInput_GatewayARN, &sDescribeTapesInput_TapeARNs, &sDescribeTapesInput_Marker, &sDescribeTapesInput_Limit}}
-var mDescribeTapesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTapesOutput_Tapes, &sDescribeTapesOutput_Marker}}
-var mDescribeUploadBufferInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeUploadBufferInput_GatewayARN}}
-var mDescribeUploadBufferOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeUploadBufferOutput_GatewayARN, &sDescribeUploadBufferOutput_DiskIds, &sDescribeUploadBufferOutput_UploadBufferUsedInBytes, &sDescribeUploadBufferOutput_UploadBufferAllocatedInBytes}}
-var mDescribeVTLDevicesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeVTLDevicesInput_GatewayARN, &sDescribeVTLDevicesInput_VTLDeviceARNs, &sDescribeVTLDevicesInput_Marker, &sDescribeVTLDevicesInput_Limit}}
-var mDescribeVTLDevicesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeVTLDevicesOutput_GatewayARN, &sDescribeVTLDevicesOutput_VTLDevices, &sDescribeVTLDevicesOutput_Marker}}
-var mDescribeWorkingStorageInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkingStorageInput_GatewayARN}}
-var mDescribeWorkingStorageOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeWorkingStorageOutput_GatewayARN, &sDescribeWorkingStorageOutput_DiskIds, &sDescribeWorkingStorageOutput_WorkingStorageUsedInBytes, &sDescribeWorkingStorageOutput_WorkingStorageAllocatedInBytes}}
-var mDetachVolumeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachVolumeInput_VolumeARN, &sDetachVolumeInput_ForceDetach}}
-var mDetachVolumeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachVolumeOutput_VolumeARN}}
-var mDisableGatewayInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableGatewayInput_GatewayARN}}
-var mDisableGatewayOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableGatewayOutput_GatewayARN}}
-var mDisassociateFileSystemInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateFileSystemInput_FileSystemAssociationARN, &sDisassociateFileSystemInput_ForceDelete}}
-var mDisassociateFileSystemOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateFileSystemOutput_FileSystemAssociationARN}}
-var mEvictFilesFailingUploadInput = smithy.SchemaMembers{List: []*smithy.Schema{&sEvictFilesFailingUploadInput_FileShareARN, &sEvictFilesFailingUploadInput_ForceRemove}}
-var mEvictFilesFailingUploadOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sEvictFilesFailingUploadOutput_NotificationId}}
-var mJoinDomainInput = smithy.SchemaMembers{List: []*smithy.Schema{&sJoinDomainInput_GatewayARN, &sJoinDomainInput_DomainName, &sJoinDomainInput_OrganizationalUnit, &sJoinDomainInput_DomainControllers, &sJoinDomainInput_TimeoutInSeconds, &sJoinDomainInput_UserName, &sJoinDomainInput_Password}}
-var mJoinDomainOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sJoinDomainOutput_GatewayARN, &sJoinDomainOutput_ActiveDirectoryStatus}}
-var mListAutomaticTapeCreationPoliciesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListAutomaticTapeCreationPoliciesInput_GatewayARN}}
-var mListAutomaticTapeCreationPoliciesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListAutomaticTapeCreationPoliciesOutput_AutomaticTapeCreationPolicyInfos}}
-var mListCacheReportsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListCacheReportsInput_Marker}}
-var mListCacheReportsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListCacheReportsOutput_CacheReportList, &sListCacheReportsOutput_Marker}}
-var mListFileSharesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListFileSharesInput_GatewayARN, &sListFileSharesInput_Limit, &sListFileSharesInput_Marker}}
-var mListFileSharesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListFileSharesOutput_Marker, &sListFileSharesOutput_NextMarker, &sListFileSharesOutput_FileShareInfoList}}
-var mListFileSystemAssociationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListFileSystemAssociationsInput_GatewayARN, &sListFileSystemAssociationsInput_Limit, &sListFileSystemAssociationsInput_Marker}}
-var mListFileSystemAssociationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListFileSystemAssociationsOutput_Marker, &sListFileSystemAssociationsOutput_NextMarker, &sListFileSystemAssociationsOutput_FileSystemAssociationSummaryList}}
-var mListGatewaysInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListGatewaysInput_Marker, &sListGatewaysInput_Limit}}
-var mListGatewaysOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListGatewaysOutput_Gateways, &sListGatewaysOutput_Marker}}
-var mListLocalDisksInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLocalDisksInput_GatewayARN}}
-var mListLocalDisksOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLocalDisksOutput_GatewayARN, &sListLocalDisksOutput_Disks}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_ResourceARN, &sListTagsForResourceInput_Marker, &sListTagsForResourceInput_Limit}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_ResourceARN, &sListTagsForResourceOutput_Marker, &sListTagsForResourceOutput_Tags}}
-var mListTapePoolsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTapePoolsInput_PoolARNs, &sListTapePoolsInput_Marker, &sListTapePoolsInput_Limit}}
-var mListTapePoolsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTapePoolsOutput_PoolInfos, &sListTapePoolsOutput_Marker}}
-var mListTapesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTapesInput_TapeARNs, &sListTapesInput_Marker, &sListTapesInput_Limit}}
-var mListTapesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTapesOutput_TapeInfos, &sListTapesOutput_Marker}}
-var mListVolumeInitiatorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVolumeInitiatorsInput_VolumeARN}}
-var mListVolumeInitiatorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVolumeInitiatorsOutput_Initiators}}
-var mListVolumeRecoveryPointsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVolumeRecoveryPointsInput_GatewayARN}}
-var mListVolumeRecoveryPointsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVolumeRecoveryPointsOutput_GatewayARN, &sListVolumeRecoveryPointsOutput_VolumeRecoveryPointInfos}}
-var mListVolumesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVolumesInput_GatewayARN, &sListVolumesInput_Marker, &sListVolumesInput_Limit}}
-var mListVolumesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVolumesOutput_GatewayARN, &sListVolumesOutput_Marker, &sListVolumesOutput_VolumeInfos}}
-var mNotifyWhenUploadedInput = smithy.SchemaMembers{List: []*smithy.Schema{&sNotifyWhenUploadedInput_FileShareARN}}
-var mNotifyWhenUploadedOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sNotifyWhenUploadedOutput_FileShareARN, &sNotifyWhenUploadedOutput_NotificationId}}
-var mRefreshCacheInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRefreshCacheInput_FileShareARN, &sRefreshCacheInput_FolderList, &sRefreshCacheInput_Recursive}}
-var mRefreshCacheOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRefreshCacheOutput_FileShareARN, &sRefreshCacheOutput_NotificationId}}
-var mRemoveTagsFromResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveTagsFromResourceInput_ResourceARN, &sRemoveTagsFromResourceInput_TagKeys}}
-var mRemoveTagsFromResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveTagsFromResourceOutput_ResourceARN}}
-var mResetCacheInput = smithy.SchemaMembers{List: []*smithy.Schema{&sResetCacheInput_GatewayARN}}
-var mResetCacheOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sResetCacheOutput_GatewayARN}}
-var mRetrieveTapeArchiveInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRetrieveTapeArchiveInput_TapeARN, &sRetrieveTapeArchiveInput_GatewayARN}}
-var mRetrieveTapeArchiveOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRetrieveTapeArchiveOutput_TapeARN}}
-var mRetrieveTapeRecoveryPointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRetrieveTapeRecoveryPointInput_TapeARN, &sRetrieveTapeRecoveryPointInput_GatewayARN}}
-var mRetrieveTapeRecoveryPointOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRetrieveTapeRecoveryPointOutput_TapeARN}}
-var mSetLocalConsolePasswordInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetLocalConsolePasswordInput_GatewayARN, &sSetLocalConsolePasswordInput_LocalConsolePassword}}
-var mSetLocalConsolePasswordOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetLocalConsolePasswordOutput_GatewayARN}}
-var mSetSMBGuestPasswordInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetSMBGuestPasswordInput_GatewayARN, &sSetSMBGuestPasswordInput_Password}}
-var mSetSMBGuestPasswordOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetSMBGuestPasswordOutput_GatewayARN}}
-var mShutdownGatewayInput = smithy.SchemaMembers{List: []*smithy.Schema{&sShutdownGatewayInput_GatewayARN}}
-var mShutdownGatewayOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sShutdownGatewayOutput_GatewayARN}}
-var mStartAvailabilityMonitorTestInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartAvailabilityMonitorTestInput_GatewayARN}}
-var mStartAvailabilityMonitorTestOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartAvailabilityMonitorTestOutput_GatewayARN}}
-var mStartCacheReportInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCacheReportInput_FileShareARN, &sStartCacheReportInput_Role, &sStartCacheReportInput_LocationARN, &sStartCacheReportInput_BucketRegion, &sStartCacheReportInput_VPCEndpointDNSName, &sStartCacheReportInput_InclusionFilters, &sStartCacheReportInput_ExclusionFilters, &sStartCacheReportInput_ClientToken, &sStartCacheReportInput_Tags}, Hash: &hStartCacheReportInput}
-var mStartCacheReportOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCacheReportOutput_CacheReportARN}}
-var mStartGatewayInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartGatewayInput_GatewayARN}}
-var mStartGatewayOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartGatewayOutput_GatewayARN}}
-var mUpdateAutomaticTapeCreationPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAutomaticTapeCreationPolicyInput_AutomaticTapeCreationRules, &sUpdateAutomaticTapeCreationPolicyInput_GatewayARN}}
-var mUpdateAutomaticTapeCreationPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAutomaticTapeCreationPolicyOutput_GatewayARN}}
-var mUpdateBandwidthRateLimitInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBandwidthRateLimitInput_GatewayARN, &sUpdateBandwidthRateLimitInput_AverageUploadRateLimitInBitsPerSec, &sUpdateBandwidthRateLimitInput_AverageDownloadRateLimitInBitsPerSec}}
-var mUpdateBandwidthRateLimitOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBandwidthRateLimitOutput_GatewayARN}}
-var mUpdateBandwidthRateLimitScheduleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBandwidthRateLimitScheduleInput_GatewayARN, &sUpdateBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals}}
-var mUpdateBandwidthRateLimitScheduleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBandwidthRateLimitScheduleOutput_GatewayARN}}
-var mUpdateChapCredentialsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChapCredentialsInput_TargetARN, &sUpdateChapCredentialsInput_SecretToAuthenticateInitiator, &sUpdateChapCredentialsInput_InitiatorName, &sUpdateChapCredentialsInput_SecretToAuthenticateTarget}}
-var mUpdateChapCredentialsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChapCredentialsOutput_TargetARN, &sUpdateChapCredentialsOutput_InitiatorName}}
-var mUpdateFileSystemAssociationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFileSystemAssociationInput_FileSystemAssociationARN, &sUpdateFileSystemAssociationInput_UserName, &sUpdateFileSystemAssociationInput_Password, &sUpdateFileSystemAssociationInput_AuditDestinationARN, &sUpdateFileSystemAssociationInput_CacheAttributes}}
-var mUpdateFileSystemAssociationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFileSystemAssociationOutput_FileSystemAssociationARN}}
-var mUpdateGatewayInformationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGatewayInformationInput_GatewayARN, &sUpdateGatewayInformationInput_GatewayName, &sUpdateGatewayInformationInput_GatewayTimezone, &sUpdateGatewayInformationInput_CloudWatchLogGroupARN, &sUpdateGatewayInformationInput_GatewayCapacity}}
-var mUpdateGatewayInformationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGatewayInformationOutput_GatewayARN, &sUpdateGatewayInformationOutput_GatewayName}}
-var mUpdateGatewaySoftwareNowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGatewaySoftwareNowInput_GatewayARN, &sUpdateGatewaySoftwareNowInput_TargetSoftwareVersion}}
-var mUpdateGatewaySoftwareNowOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateGatewaySoftwareNowOutput_GatewayARN, &sUpdateGatewaySoftwareNowOutput_TargetSoftwareVersion}}
-var mUpdateMaintenanceStartTimeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMaintenanceStartTimeInput_GatewayARN, &sUpdateMaintenanceStartTimeInput_HourOfDay, &sUpdateMaintenanceStartTimeInput_MinuteOfHour, &sUpdateMaintenanceStartTimeInput_DayOfWeek, &sUpdateMaintenanceStartTimeInput_DayOfMonth, &sUpdateMaintenanceStartTimeInput_SoftwareUpdatePreferences}}
-var mUpdateMaintenanceStartTimeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMaintenanceStartTimeOutput_GatewayARN}}
-var mUpdateNFSFileShareInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNFSFileShareInput_FileShareARN, &sUpdateNFSFileShareInput_EncryptionType, &sUpdateNFSFileShareInput_KMSEncrypted, &sUpdateNFSFileShareInput_KMSKey, &sUpdateNFSFileShareInput_NFSFileShareDefaults, &sUpdateNFSFileShareInput_DefaultStorageClass, &sUpdateNFSFileShareInput_ObjectACL, &sUpdateNFSFileShareInput_ClientList, &sUpdateNFSFileShareInput_Squash, &sUpdateNFSFileShareInput_ReadOnly, &sUpdateNFSFileShareInput_GuessMIMETypeEnabled, &sUpdateNFSFileShareInput_RequesterPays, &sUpdateNFSFileShareInput_FileShareName, &sUpdateNFSFileShareInput_CacheAttributes, &sUpdateNFSFileShareInput_NotificationPolicy, &sUpdateNFSFileShareInput_AuditDestinationARN}, Hash: &hUpdateNFSFileShareInput}
-var mUpdateNFSFileShareOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNFSFileShareOutput_FileShareARN}}
-var mUpdateSMBFileShareInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSMBFileShareInput_FileShareARN, &sUpdateSMBFileShareInput_EncryptionType, &sUpdateSMBFileShareInput_KMSEncrypted, &sUpdateSMBFileShareInput_KMSKey, &sUpdateSMBFileShareInput_DefaultStorageClass, &sUpdateSMBFileShareInput_ObjectACL, &sUpdateSMBFileShareInput_ReadOnly, &sUpdateSMBFileShareInput_GuessMIMETypeEnabled, &sUpdateSMBFileShareInput_RequesterPays, &sUpdateSMBFileShareInput_SMBACLEnabled, &sUpdateSMBFileShareInput_AccessBasedEnumeration, &sUpdateSMBFileShareInput_AdminUserList, &sUpdateSMBFileShareInput_ValidUserList, &sUpdateSMBFileShareInput_InvalidUserList, &sUpdateSMBFileShareInput_AuditDestinationARN, &sUpdateSMBFileShareInput_CaseSensitivity, &sUpdateSMBFileShareInput_FileShareName, &sUpdateSMBFileShareInput_CacheAttributes, &sUpdateSMBFileShareInput_NotificationPolicy, &sUpdateSMBFileShareInput_OplocksEnabled}, Hash: &hUpdateSMBFileShareInput}
-var mUpdateSMBFileShareOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSMBFileShareOutput_FileShareARN}}
-var mUpdateSMBFileShareVisibilityInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSMBFileShareVisibilityInput_GatewayARN, &sUpdateSMBFileShareVisibilityInput_FileSharesVisible}}
-var mUpdateSMBFileShareVisibilityOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSMBFileShareVisibilityOutput_GatewayARN}}
-var mUpdateSMBLdapsSettingsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSMBLdapsSettingsInput_GatewayARN, &sUpdateSMBLdapsSettingsInput_Transport, &sUpdateSMBLdapsSettingsInput_LdapsCaCertificateBundle}}
-var mUpdateSMBLdapsSettingsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSMBLdapsSettingsOutput_GatewayARN}}
-var mUpdateSMBLocalGroupsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSMBLocalGroupsInput_GatewayARN, &sUpdateSMBLocalGroupsInput_SMBLocalGroups}}
-var mUpdateSMBLocalGroupsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSMBLocalGroupsOutput_GatewayARN}}
-var mUpdateSMBSecurityStrategyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSMBSecurityStrategyInput_GatewayARN, &sUpdateSMBSecurityStrategyInput_SMBSecurityStrategy}}
-var mUpdateSMBSecurityStrategyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSMBSecurityStrategyOutput_GatewayARN}}
-var mUpdateSnapshotScheduleInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSnapshotScheduleInput_VolumeARN, &sUpdateSnapshotScheduleInput_StartAt, &sUpdateSnapshotScheduleInput_RecurrenceInHours, &sUpdateSnapshotScheduleInput_Description, &sUpdateSnapshotScheduleInput_Tags}}
-var mUpdateSnapshotScheduleOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSnapshotScheduleOutput_VolumeARN}}
-var mUpdateVTLDeviceTypeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVTLDeviceTypeInput_VTLDeviceARN, &sUpdateVTLDeviceTypeInput_DeviceType}}
-var mUpdateVTLDeviceTypeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVTLDeviceTypeOutput_VTLDeviceARN}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hCachediSCSIVolume = smithy.MemberHash{Seed: 3, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var exC0W,
+	e4X5A,
+	eFgki,
+	ec7xA,
+	eM1Lt,
+	ePUQ8,
+	evBDD,
+	eFlVi,
+	eUSms,
+	e6NUp,
+	eeYSa,
+	eNVoU,
+	eIQ3d,
+	e0zoo,
+	eJjzZ,
+	e8zJO,
+	eV30F,
+	emSuA,
+	e0hs7,
+	ev4fX,
+	eq79J,
+	e9XbS,
+	e9ZSS,
+	eRIJN,
+	eJBQX,
+	eDoWN,
+	eIRdO,
+	eVnSx,
+	eJpDh,
+	eaIv6,
+	ewk3N,
+	eAnfS,
+	expdh,
+	eib0S,
+	eEELg,
+	eoSYu,
+	eWjGA,
+	eUMQd,
+	eyMYS,
+	eByEB,
+	ej4qQ,
+	e3v6H,
+	e9nwx,
+	ecWWe,
+	e4yC3,
+	eQhsY,
+	eylYk,
+	exUdS,
+	erLic,
+	ejFdt,
+	esqUy,
+	ePBc4,
+	eqk0W,
+	eGq2X,
+	e1TpB,
+	enLw2,
+	eByir,
+	eDmba,
+	e6t42,
+	el9tj,
+	eCeYV,
+	eupte,
+	el5H2,
+	eM9Sf,
+	eOXJ4,
+	e4JWF,
+	eweJ5,
+	ehrZi,
+	e2G9P,
+	eADlc,
+	eBrgx,
+	e3MxE,
+	eS2Ub,
+	eyqS2,
+	e5xN1,
+	eHKfV,
+	eJCYG,
+	euoOz,
+	eAevB,
+	ea742,
+	evytJ,
+	en454,
+	e1UGu,
+	eJtBm,
+	euegP,
+	eDyZz,
+	eDLYu,
+	epWSc,
+	eWLd3,
+	enMpQ,
+	ePqIb,
+	eGG0d,
+	eBMiP,
+	eHExi,
+	eNWO1,
+	enoJO,
+	egNEb,
+	edEvA,
+	edNiZ,
+	ezn3j, eHNdU, eNc6c, eR7m4, e6yQv, ePOQ5, e1jQk, eAls4, eI4ot,
+	elFLg,
+	e6Ofs,
+	eWnCv, etZWn, eM2Jv,
+	eBHrF, eJxZ5,
+	e8hdp, eR0Hn, eFSEu, eBSJG, eIZ8F, e1Ed9,
+	e8STy, eTqL6,
+	ePtM6, e3i94, eRvQ8,
+	edVy4, e3rtR, ejrCj, eJxb8,
+	ePkiH,
+	eDNBc, e4E93, et0WN, eZ1U6, eJmEV, eEEQa, e4s8Z, eV7b0,
+	eYNJM, eaCSN,
+	eKht0,
+	eJlWv,
+	eQ92R,
+	e55Js,
+	eCzhE, e1Yke,
+	etLA6, enhWx, epniV, eh4FO, eWqMt, eTADt, ePtDO, eUn1N, eKQfl, eWVtW, evpyK, e60Kx, eKTrX, emzN2,
+	eppL5, e29Wk,
+	eb5Ac,
+	e94oG, ezmLt, ewIkE,
+	eYCpp, eyeRn,
+	eKk82, etzYG, ePC8j,
+	ezEM0,
+	esP5y, eEovk,
+	ebqR1, eLEXO, eKEOo, eeO4t, ek5ZV, ebEBY, e8e8k, e34Ss, eoPbn, els7J, e05Qg, elkNo, eOaEQ,
+	e1AGH, eA3qi,
+	eSh8m,
+	ea9d7, egrGh, embj4, e5gzn, e5mQT, eLrER,
+	eI0rT,
+	e0ANT, e1tGb, eBedD,
+	ehEWf, eJIVR,
+	eglKv, eVY0y, eKWUu, e9G8m, e7TIb,
+	e2RfJ,
+	eMQq9,
+	ez5GV,
+	ec7AD,
+	ehLl0,
+	eSzxP,
+	e7jDs, eSoAZ,
+	eRGoq,
+	eaKgY,
+	eTGlh, ebhgB, ehD7u, ewXgv, eJXM0,
+	eXXs2,
+	e5Z49, e5LEZ, eDQPu, eKdeV, eNXpO, epq9X, e8VKJ, eOTpD, edFzo,
+	eolYN,
+	eeg7R,
+	eiE0X, ewRi9,
+	esB5R,
+	eIBlK, enn8W,
+	eG7xR, eV0xM,
+	eiw0s,
+	evlIr,
+	ejobo,
+	eEUcq,
+	eSaLE,
+	eS5Cm,
+	eAj5p,
+	ewcBe,
+	eg8Uk, eCPCN, esRla, e6248,
+	eDndr, eNWEq,
+	ebeVk,
+	eqfQd, ew1uL, e6LIv, eOVal, eh0UX, eTTn5, erOZQ, eApYj, eNd7B, evWJb, eaG1O, eluYu, etwQV, e4Rzt, ee7II, eJQLQ, ezzvh, eeb4z, erRqe, ewjUu, e0D4r, eavUb, eAEkC, eocfP, e3g77, ejrNv, e7bov, eAdYU, edVwg, e2aTQ, e7cHP, esWRk, eL08d, e24XY, eAsCU, egDOU, eLP13, eTdh6, eTK8k, eBkOx, eOcz1, eAhOP, ehTDs, ewS8d, enB37, eFJS8, etpcH, eVcL7, ezvx5, eJp9k, ex97u, eWL7a, eJvKF, ejz86, eIc86, eVB6b, elLMZ, eH0qn, elTXx, e8B3F, exWts, eiU4G, eyvyV, eV4EP, eGrtw, eHxJj,
+	e0B2B, eYzMF, e3E4s,
+	eaJtd,
+	eyYRg, eDJzi,
+	ejxPk, euMRO,
+	ee19j,
+	egsWP, erYiv, e3u47, e7INB, eIK75, ecf1c,
+	e7o9s, euhbG,
+	eBBo3,
+	erRQg,
+	e3GCn, eLYpQ, eQxqO,
+	egmt6,
+	enUDn, ek01K,
+	eqW53,
+	eZ4fU, evlA3, eok4U, ek51F, eowLa, eLORB, enu7h, eU52i, eQYuR, eMMTL,
+	eVLol, eBDZl,
+	eP8fD,
+	em9NX, ePpFN,
+	e4HHT, ezuL5,
+	ecH9E, exKo4, e6Rsp, eEEFV, emrv8,
+	eHXEp, eMxiE,
+	e8O3f,
+	eyxh8,
+	eqc6N,
+	efZWc, eQMTr,
+	epeGL,
+	eMZKy, eNN68, ecVuc, eNuV2,
+	eILXb,
+	efoNV, eH9OD, e9L44, ej4pz, eGrhj, eBt92, eoDJf, eyHEz, egyQC, eVLrv, e14ge, eeqwu,
+	ebxsa,
+	eSNE3, evlbv,
+	e9SAX,
+	e7koH, eORnr,
+	eJEjh,
+	eOHla,
+	e8NzP,
+	eNw6I,
+	e6SCP, eydTp, eEm8h, etIXk, eg3aL, epwGG, exKaH,
+	e0Qpj,
+	etN3x, ekF6M,
+	eHTLy,
+	erQAq,
+	eefZc, eoYxn,
+	eEd6S,
+	ez2Rg, e0HNz, eEcOt,
+	eAdvW, e9mTo, ewOgH,
+	ejQu3, eAHMj,
+	eiJXs,
+	eP30P,
+	eo8cK,
+	esis7,
+	egUk1,
+	eQZQk,
+	eot4r, e1one, e5DyF,
+	erAp2,
+	eylUp,
+	ehHyw,
+	ePJ8K,
+	evyFw,
+	eybx7,
+	e4m6g,
+	ei8co, eGk3O, e5ady, elM6w,
+	egh5O,
+	etv2z,
+	eq7sS, eIlcL, e8nWT, euLHk, eIE1z,
+	e53Kf, elOlU, eOQ7N, e3ozP, eDPM6, eucbL, ekMUa, ea2GF, erNCJ, e7ZeR, ecr0U, ewikb, eaMoW, eeeyW, e6vi8, eFPmr, esGqc, e5a9Z, eoN0N, eF0Vd, eiIh6, eQAJI, eiyoH, eWFln, eyagt, eDryw,
+	e1ja2, edcQr,
+	eGDHb,
+	ezhEo,
+	e5WTp,
+	ezxmb, efmpw, exZEC, eqdeK, e1KpJ, eQiiE, edYAx, e1F79,
+	eoxxJ,
+	e4gAu,
+	e4E6D,
+	eIEAP,
+	eXMla,
+	eI0Mg, eu9lA,
+	eBs6C,
+	eD42d, eXjtZ, e1CCz, eBOFv, e3cAG, ekbMM, ebp1Z,
+	eWiyX, eqUdw,
+	eENRl,
+	eVxrk, epvuK, eR5Fb,
+	eZtoR,
+	eyDc4,
+	eqyN6,
+	eW6AH,
+	eOvvl,
+	exTfK,
+	eLAP9, epAIP, eswYm, eMKwa,
+	eNK8M,
+	eNGb3, eagyX, egpN4,
+	edJqE, elxX2, efiqC, eE5eR, eGd11, ewlcO, e4aj5, eVdHu, ecdIn, evJIS, eTGRu, eHJgY, exucC, eq6P2, e2Wqk, egZHc, eN7tt, e5yVA, elrM6, eRZxo, ewghG, eUaaY, ekcz7, errt2, ef1L0, elwjW, ecVhL, epfE9, eRvDy, e9KRs, efrRy,
+	eDLVQ, eLBzZ,
+	eDSU2,
+	ecFIV, eUXrD, ezLgN, eHU0t, eVypr,
+	eAm22, eMqyO,
+	eYWMD,
+	e0nI4, e9xWB, eos4m,
+	efjhF, e3MKR,
+	euc7z, eHkH3, eSpkG, eJAnf, ezlh4,
+	e1ZTR,
+	eTo43,
+	enR8v, eUqUR,
+	etdEZ,
+	e8plX,
+	euIwy,
+	er63e,
+	e2nXH, eJevp, eCuCV,
+	eL06p, eFFFO, evfh8, eFPYZ, eqBVP, eCC9W, eKOVs, erMbQ, esDZR, ejjmC, ezKsr, exRno, eAlvy, eQc3n, eQwYM, e8hGI,
+	eb8r6, ej4mf,
+	e3cUl,
+	em9b3, eYYzg,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, egBAt,
+	eH8rv,
+	e5Ijw, e8b4u, eleug, eqzKW, ezkit, eA8ar, e6yTG, eQm6g, ePhoC, etmJJ, evU90, e7ePm, eF14k, eIKiS,
+	eV3pv, ewFct, epAJu, eIFMc, esnZd, eGJqw, eNKF0, eIwnr, euyot, egFu3, eHkhA, epW70, eyNrO, emzg5,
+	eqTeR, e2JP6,
+	e9m3F,
+	e16g6,
+	eC9D8, eRttJ,
+	eR9fS,
+	eAY9t,
+	erSeO,
+	ebpwF, eiNqp, eEfYl, e18U6, ei0Bj, eUr4o, eahUW, ei0Rt, eN1MP,
+	e5uc6, eldEg,
+	eh12t, en0ky, eQBsG, ehfq5, eQiQl,
+	e5ivj, eM7qB,
+	ebtrC,
+	et0jE, esDZL,
+	edHc6,
+	evBFj,
+	ejPIW, eiF3z, eloiC,
+	ejZQ6,
+	eorBB,
+	eIqqO,
+	ej9vH,
+	elmv1,
+	eKfyX,
+	ePeUI, eqH6q,
+	e6Eql,
+	eu9uF,
+	ekFdj, eQ4wd,
+	e5hx3,
+	eGHAY,
+	eCTQm, eECbR, epJH5, etc0g, eVNCE, eJNQL, eEY1U, eorkM,
+	ezKFX, eRX6d,
+	eVMXj, eS8lE, erxpE, emOKt, e18Er, ecgdd,
+	eNtU1, eGlN4, exROK, eASXF, eDAMp,
+	eprdc, emR8K,
+	eDg8s,
+	eQ9Fg,
+	eP500,
+	eLFKC, eUSj0, eE0Qs, exmUe, ejbDh, e2To7,
+	eHwTC,
+	e4Y1f, eradN,
+	etnAG,
+	ezzFN, eDE46,
+	eZ6IV,
+	esZ7q,
+	ekWsD, eDIM1, e0agk, e5qoh, erxZZ, eNtYb, enbQl, e7LHc, evPiq,
+	eYFeC, e8lQJ,
+	ezCpR, ekMXC, ekzyh,
+	ecsiI, evlHy,
+	edjgt, e2aPx, e3Kug,
+	eiVJn, egRgF,
+	eMwH4, e9pT7, eUdjF,
+	eoiaD, e7z9q,
+	entO6, e318O, egrkf,
+	es2xW, eDtdh,
+	e0o7P, eoxvp, ebrSk, e4qsS,
+	eVYRF, e6O44,
+	eeJIY, eEAXv, ehrIB, errT5, ebwn0, eh48k, e3czD, eWZdy, eIWxX, e3A1P,
+	eCjDq, e2A1G,
+	ep3gg, eyKlG, ejsPh, eebg6, enTjU, eugXJ,
+	e6eUb, eywQi, elxzY,
+	eh3do, eYdKJ, eaSIA,
+	eOBJe, eObAb,
+	eon5I, eI8MV,
+	eeip8, enrox,
+	eSgb0, eL0oJ, eU4i6,
+	enoXP, elqZb,
+	eKil1, ehClA, eFYnh, es1zZ, e4Yr4, evuXn, e1x6Z, exAVl, eLGGw, eU8S3, egn3S,
+	eAbBY, eI1xJ, e7ruk,
+	e0ND6, eBIFF, e06De, eHjIS, erpca, eNzCe, eGUA3, eZ7BM, eqzON, egXEl, eIfpU, eQg7e, et6Th, ess6M, eyAh4, eC7gn, e79Dk, eybAT, eyKDo, e93Dz, emHcc, eXRzl, eZFXe,
+	efntg, eBBnS,
+	eDWuO, eT2wD, eQRZO, eri5R, eFqch, eEoXi, eq1mf, eyJ5L, eRwvv, eVWLH, e0KWQ, enPqV, eo50z, emXbk, eZLZs, eQ3vw, egcrS, e8msK, ekwHP, e7LjF, ewKvj, e7quT, eNUsc, ey4Ah, e8nKF, eGhfd, epOia, e3r6b,
+	eukiv, eiHHB,
+	ewFaS, ex3JQ, eZLRr, e72kf,
+	eVYC4, eLDla, e5n8I, eTDhv,
+	eI1b1, eevs4, eL2to, e3ClM,
+	eeANF, eCdiA, eH8R4,
+	eQitr, e9fm8, eqNSs, euWgi, eYukL, eLcpd, eKsQG, ewDLs, e8vav, emHfQ,
+	ek1Tj, ej8Qn, eUqHE, eAmeJ,
+	epqTH, eURyI, e10sG, eqKQs, ej278, eFKoj,
+	evVky, erOjw,
+	exrLR, eIxE5, eYSeU, ea3eS, el4RT, ekCOW, e04Db, eXs2O, eDju0, esxZA, e3tKx,
+	elIm2, eWtqP,
+	ejzRB, evIrr, eGl0Q, ezDh1, eYyIp, euvvr, eLXmh, ewJJB, elWOp,
+	ef8M2, eAJhp,
+	evKaa, eOPBG,
+	ekAwi, eIxkF,
+	epzQN, eDdWv, eTuAf,
+	eEGtU, e5EvR,
+	eSJ2V, eolLi,
+	eYXTt, erqNu,
+	eZcEk, evNPJ, eufGT,
+	e7U1J, eZwpI, eKitI,
+	e0Vvv, e1hdR, eaMGQ,
+	ecO8c, emZnk,
+	eULGm, eJrNw,
+	e4Dlm, emaT9,
+	ekyIn, ehmDU,
+	edkGg, e8ouu,
+	etqPb, ePvUf, eOkNT,
+	ecNzo, eCgGC,
+	eGFnk, e3nfw, eVvFV, eRsR6,
+	etnU6, e81A2,
+	e0rQ2, eWJPV,
+	e6hWz, evo1d,
+	e8eHB, eTqMD,
+	eKdni, exxZw,
+	e94ts, entRA,
+	eKb6k, elLla, edUO7, ekp50,
+	exwVq, eFHjN,
+	elHC1, eGyQ6, ewfZB, e5GAT,
+	eJRXe, eClYE,
+	e3e3d, eIBXO, eJC0I,
+	eNOuG, eXdip,
+	e5ids, eO8tL,
+	eHGP8, eT0PU,
+	eiRSe, eD3CL, ehCcy, eDlb0, ec0G4, eNwDN, eIVmL, e9EWX,
+	eYVxK, e2dtY,
+	ezVsg, elRNz,
+	eYfsH, ewdQL,
+	ec55T, exBCx,
+	eqaqa, eAa4k,
+	e94lu, efa8E,
+	eF6KE, euCy3,
+	e1gJI, eiJiT, eiIJl, eL5WB, eKiyw, edsyt, eI2kA, ezQWc, ed1Eu, eJ58W, ewomT, eov3k, erniO, eyB2g, egD0C, emcmE, exIcl, exVHl, eSXUK, ecdqb, eA7Ar, e121H, e6cR7,
+	e5Ael, eTpO8,
+	eHeGr, eCXur, eNXVU, eV7dV, e9SQv, eOAjb, e1tuW, em041,
+	ejlQb, eQGC3,
+	eM4sp, euhYh,
+	ev8Ow, elcfb,
+	eREDz, eYPXe,
+	eXZAx, epL5W,
+	e8Tti, eJopa, e2d2p, e8buy, ea1zK, eweCh, eDn0s, eNBl0, eMfEn,
+	eYf2l, e3nEX,
+	erzkW, ewQur, e6nPW, elZ6D, ewBPi, eVxX2, eHve1,
+	ejT8s, eDQeV,
+	ekIIY, eYkvQ,
+	eKVGc, eKgG4, ebe6N, eO7yO,
+	eCBPk, eKYFi, ecQGg,
+	eXEZ2, eGAxa, eK3k0, e8G9s,
+	ebF7Q, ex2sk, ekuQW, eeCqW,
+	e1Nws, e5bwf, e3c4n, euhsC, eLwUY,
+	eRMcM, emqM5, eRTVP,
+	etI8K, eHUcu,
+	e6TLA, ej9KZ, e7tXD, eTuDy, euv30,
+	ehrqW, eRtWO, eV6OM, eo01v, esR5h,
+	eZiay, eZuyw, e5Ygh, eym37,
+	eWTfK, eGUX6,
+	exey4, ejvkQ, eRcwQ, ec0PC, euH4s,
+	eyCJu, eD0He, eJ3DZ,
+	ekLcx, euWJV,
+	eBD1Y, eB5mX,
+	ekpVK, eBMTt,
+	eNwXy, emZJY, e2Sur,
+	eMwkX, eaGs4,
+	eQN8k, e3c7z, ephJD,
+	ej4xv, euX8R,
+	eVgFM, ekCZD, eZrIj, ef7F6, ebdsY, ePIvm, ePZW2, eEKU3,
+	exVkA, eFFJX, e2fQ0,
+	encJ5, eCsvb,
+	emWoe, eEqpW,
+	eEntl, eVFfR,
+	euD6v, eV74W, e0zVd,
+	edo18, efBQ8, e5V9w, eGMtv,
+	eLgBv, euIIR, esfBf, ejlzl,
+	ex4Js, eA1ZH, ePNvZ, ewQTL,
+	eZ0QK, eXpJ7, ehU5L, etBz5,
+	ehQsw, ey5QT, emGq9,
+	e0ib1, eiD4F, eKX7I,
+	eri3D, esNHz,
+	eHsDp, eyLBK, eVGYr,
+	eICp0, eILc1, eK1JR, eh7cY,
+	e1Zyj, e7vlg, eWSbU, ei1yv,
+	eYQ5a, eddaF, eDHK8, eyjKK,
+	e8tFw, eKZYy, e43jJ,
+	e4LfV, eRjVQ, ekUUA, etdK5,
+	elJjW, e9Wqu, eorSW,
+	eLpsn, ecsqi,
+	esA0z, eKYxl,
+	eGvrs, eTfio,
+	e5piU, eh0Pm, eIO1a,
+	eMiJD, eV8cY, e7vx6, e0SH6,
+	ebn61, e2oww, eIis2, eiF1W,
+	eMJLS, epwYg,
+	eZ1dr, eIoEY, eocpE,
+	eCN2L, eCWDl, eAZYS, eEjXV,
+	errBW, e0uXx, eA6lQ,
+	eqDu6, ebrsf, eo3ub,
+	e2BkI, e0gxp,
+	eMYKi, eji2L,
+	ebwkP, eXPjj,
+	edtX9, eWd5O, eV2Di,
+	e58zz, ewXET,
+	eW5Xm, esUhI, eu65d,
+	eoFnx, eJ7km,
+	eI2Tt, eCIL8, eGquY,
+	e06vG, eHJyY,
+	e36CC, eM0hP, ec9K8,
+	eDsSK, eeD4N,
+	eoy2d, e4HOi,
+	entnv, em4Bu,
+	exuR8, erZiN,
+	eGxfM, eJ489,
+	eDzfy, e52Do, e7oyj, epn2Y, eiXXW, eW8Bs, ekgcL, ev8v2, enBGB, eCe6n,
+	eXtSD, eO9y2,
+	e94Um, enU4B,
+	eb0O6, ex0HN,
+	ehW7L, ezdR0, e9cNZ,
+	eGLKZ, ek1ax,
+	eX4oX, evZ05, esD60, elOxz,
+	ezcL2, ejgz0,
+	edkyh, ezo8O, e62i5,
+	eA2U0, emUZL,
+	erTMb, emJwh, ePLl1, eQ2Ud, epKt2,
+	e6JoU, e290x, eUmSr,
+	eewSI, e3iJ8, eV4GQ, eFvx6, eeccb, ePDx3,
+	ePYPj, e9Kxa,
+	euGT3, ecuvy, eWnB0, eclcS, eXm9Z, e2sOA,
+	eIBGY, eIjrk, eCDei,
+	eb7Wh, eqYzh, eBdBM,
+	eORT5, e65q3, ecXYG,
+	euCIx, ejdhB, ewmyv, ePLNQ, eX2VL, eZ5JM, eQ9R7,
+	e6EuA, eMAbJ,
+	eaLD5, eohA3, ezXI2, eWu7O, eVGlh, e2wSM, e0kku, eICgd, ePntT, epdx7, eA1CK, eZnOj, e5luX, e5B6B, eUaXM, emz2J, exB1f,
+	e6nSu, eKrZP,
+	e1aeH, e22vQ, eqd8Z, evrhc, e8Up9, eUZKE, e2BwJ, ejmH0, eFxIx, e7eZN, eGr6e, epqqq, exmqm, etRDG, euLJk, eSbO9, eKlnx, eKUKg, ego9Y, ex2EI, evB5k,
+	eHXNy, eZa1T,
+	eULp0, e7fRZ, e6JR6,
+	e6u9C, eKYlj,
+	eOh7S, ehcrf, eNHBA, eHnTs,
+	e0pby, erwQQ,
+	e5Vbz, eMoQS, eT2Yu,
+	eSvkA, eUELF,
+	eUGYX, eI64a, eXuo3,
+	e499e, ejMoF,
+	ein7X, e7G3V, eqBPw, erQyM, e2V2m, eWmo3,
+	e5cqJ, e4x2N,
+	eFqFY, e3VNs, eKHlO,
+	eAL2s, eTQgW smithy.SchemaExtensions
+
+var ixC0W = n("ActivateGateway")
+var i4X5A = n("AddCache")
+var iFgki = n("AddTagsToResource")
+var ic7xA = n("AddUploadBuffer")
+var iM1Lt = n("AddWorkingStorage")
+var iPUQ8 = n("AssignTapePool")
+var ivBDD = n("AssociateFileSystem")
+var iFlVi = n("AttachVolume")
+var iUSms = n("CancelArchival")
+var i6NUp = n("CancelCacheReport")
+var ieYSa = n("CancelRetrieval")
+var iNVoU = n("CreateCachediSCSIVolume")
+var iIQ3d = n("CreateNFSFileShare")
+var i0zoo = n("CreateSMBFileShare")
+var iJjzZ = n("CreateSnapshot")
+var i8zJO = n("CreateSnapshotFromVolumeRecoveryPoint")
+var iV30F = n("CreateStorediSCSIVolume")
+var imSuA = n("CreateTapePool")
+var i0hs7 = n("CreateTapes")
+var iv4fX = n("CreateTapeWithBarcode")
+var iq79J = n("DeleteAutomaticTapeCreationPolicy")
+var i9XbS = n("DeleteBandwidthRateLimit")
+var i9ZSS = n("DeleteCacheReport")
+var iRIJN = n("DeleteChapCredentials")
+var iJBQX = n("DeleteFileShare")
+var iDoWN = n("DeleteGateway")
+var iIRdO = n("DeleteSnapshotSchedule")
+var iVnSx = n("DeleteTape")
+var iJpDh = n("DeleteTapeArchive")
+var iaIv6 = n("DeleteTapePool")
+var iwk3N = n("DeleteVolume")
+var iAnfS = n("DescribeAvailabilityMonitorTest")
+var ixpdh = n("DescribeBandwidthRateLimit")
+var iib0S = n("DescribeBandwidthRateLimitSchedule")
+var iEELg = n("DescribeCache")
+var ioSYu = n("DescribeCachediSCSIVolumes")
+var iWjGA = n("DescribeCacheReport")
+var iUMQd = n("DescribeChapCredentials")
+var iyMYS = n("DescribeFileSystemAssociations")
+var iByEB = n("DescribeGatewayInformation")
+var ij4qQ = n("DescribeMaintenanceStartTime")
+var i3v6H = n("DescribeNFSFileShares")
+var i9nwx = n("DescribeSMBFileShares")
+var icWWe = n("DescribeSMBSettings")
+var i4yC3 = n("DescribeSnapshotSchedule")
+var iQhsY = n("DescribeStorediSCSIVolumes")
+var iylYk = n("DescribeTapeArchives")
+var ixUdS = n("DescribeTapeRecoveryPoints")
+var irLic = n("DescribeTapes")
+var ijFdt = n("DescribeUploadBuffer")
+var isqUy = n("DescribeVTLDevices")
+var iPBc4 = n("DescribeWorkingStorage")
+var iqk0W = n("DetachVolume")
+var iGq2X = n("DisableGateway")
+var i1TpB = n("DisassociateFileSystem")
+var inLw2 = n("EvictFilesFailingUpload")
+var iByir = n("JoinDomain")
+var iDmba = n("ListAutomaticTapeCreationPolicies")
+var i6t42 = n("ListCacheReports")
+var il9tj = n("ListFileShares")
+var iCeYV = n("ListFileSystemAssociations")
+var iupte = n("ListGateways")
+var il5H2 = n("ListLocalDisks")
+var iM9Sf = n("ListTagsForResource")
+var iOXJ4 = n("ListTapePools")
+var i4JWF = n("ListTapes")
+var iweJ5 = n("ListVolumeInitiators")
+var ihrZi = n("ListVolumeRecoveryPoints")
+var i2G9P = n("ListVolumes")
+var iADlc = n("NotifyWhenUploaded")
+var iBrgx = n("RefreshCache")
+var i3MxE = n("RemoveTagsFromResource")
+var iS2Ub = n("ResetCache")
+var iyqS2 = n("RetrieveTapeArchive")
+var i5xN1 = n("RetrieveTapeRecoveryPoint")
+var iHKfV = n("SetLocalConsolePassword")
+var iJCYG = n("SetSMBGuestPassword")
+var iuoOz = n("ShutdownGateway")
+var iAevB = n("StartAvailabilityMonitorTest")
+var ia742 = n("StartCacheReport")
+var ivytJ = n("StartGateway")
+var in454 = n("UpdateAutomaticTapeCreationPolicy")
+var i1UGu = n("UpdateBandwidthRateLimit")
+var iJtBm = n("UpdateBandwidthRateLimitSchedule")
+var iuegP = n("UpdateChapCredentials")
+var iDyZz = n("UpdateFileSystemAssociation")
+var iDLYu = n("UpdateGatewayInformation")
+var ipWSc = n("UpdateGatewaySoftwareNow")
+var iWLd3 = n("UpdateMaintenanceStartTime")
+var inMpQ = n("UpdateNFSFileShare")
+var iPqIb = n("UpdateSMBFileShare")
+var iGG0d = n("UpdateSMBFileShareVisibility")
+var iBMiP = n("UpdateSMBLdapsSettings")
+var iHExi = n("UpdateSMBLocalGroups")
+var iNWO1 = n("UpdateSMBSecurityStrategy")
+var inoJO = n("UpdateSnapshotSchedule")
+var igNEb = n("UpdateVTLDeviceType")
+var idEvA = n("StorageGateway_20130630")
+var idNiZ = n("ActivationKey")
+var izn3j = n("ActiveDirectoryStatus")
+var ilFLg = n("AuditDestinationARN")
+var i6Ofs = n("Authentication")
+var iWnCv = n("AutomaticTapeCreationPolicyInfo")
+var iBHrF = n("AutomaticTapeCreationPolicyInfos")
+var i8hdp = n("AutomaticTapeCreationRule")
+var i8STy = n("AutomaticTapeCreationRules")
+var iPtM6 = n("AutomaticUpdatePolicy")
+var idVy4 = n("AvailabilityMonitorTestStatus")
+var iPkiH = n("BandwidthDownloadRateLimit")
+var iDNBc = n("BandwidthRateLimitInterval")
+var iYNJM = n("BandwidthRateLimitIntervals")
+var iKht0 = n("BandwidthType")
+var iJlWv = n("BandwidthUploadRateLimit")
+var iQ92R = n("Boolean")
+var i55Js = n("Boolean2")
+var iCzhE = n("CacheAttributes")
+var itLA6 = n("CachediSCSIVolume")
+var ippL5 = n("CachediSCSIVolumes")
+var ib5Ac = n("CacheReportARN")
+var i94oG = n("CacheReportFilter")
+var iYCpp = n("CacheReportFilterList")
+var iKk82 = n("CacheReportFilterName")
+var izEM0 = n("CacheReportFilterValue")
+var isP5y = n("CacheReportFilterValues")
+var ibqR1 = n("CacheReportInfo")
+var i1AGH = n("CacheReportList")
+var iSh8m = n("CacheReportName")
+var ia9d7 = n("CacheReportStatus")
+var iI0rT = n("CacheStaleTimeoutInSeconds")
+var i0ANT = n("CaseSensitivity")
+var ihEWf = n("ChapCredentials")
+var iglKv = n("ChapInfo")
+var i2RfJ = n("ChapSecret")
+var iMQq9 = n("ClientToken")
+var iz5GV = n("CloudWatchLogGroupARN")
+var ic7AD = n("CreatedDate")
+var ihLl0 = n("DayOfMonth")
+var iSzxP = n("DayOfWeek")
+var i7jDs = n("DaysOfWeek")
+var iRGoq = n("DeprecationDate")
+var iaKgY = n("Description")
+var iTGlh = n("DeviceiSCSIAttributes")
+var iXXs2 = n("DeviceType")
+var i5Z49 = n("Disk")
+var iolYN = n("DiskAllocationType")
+var ieg7R = n("DiskAttribute")
+var iiE0X = n("DiskAttributeList")
+var isB5R = n("DiskId")
+var iIBlK = n("DiskIds")
+var iG7xR = n("Disks")
+var iiw0s = n("DNSHostName")
+var ivlIr = n("DomainName")
+var ijobo = n("DomainUserName")
+var iEUcq = n("DomainUserPassword")
+var iSaLE = n("double")
+var iS5Cm = n("DoubleObject")
+var iAj5p = n("Ec2InstanceId")
+var iwcBe = n("Ec2InstanceRegion")
+var ig8Uk = n("EncryptionType")
+var iDndr = n("EndpointNetworkConfiguration")
+var ibeVk = n("EndpointType")
+var iqfQd = n("ErrorCode")
+var i0B2B = n("errorDetails")
+var iaJtd = n("FileShareARN")
+var iyYRg = n("FileShareARNList")
+var ijxPk = n("FileShareClientList")
+var ie19j = n("FileShareId")
+var igsWP = n("FileShareInfo")
+var i7o9s = n("FileShareInfoList")
+var iBBo3 = n("FileShareName")
+var irRQg = n("FileShareStatus")
+var i3GCn = n("FileShareType")
+var igmt6 = n("FileSystemAssociationARN")
+var inUDn = n("FileSystemAssociationARNList")
+var iqW53 = n("FileSystemAssociationId")
+var iZ4fU = n("FileSystemAssociationInfo")
+var iVLol = n("FileSystemAssociationInfoList")
+var iP8fD = n("FileSystemAssociationStatus")
+var im9NX = n("FileSystemAssociationStatusDetail")
+var i4HHT = n("FileSystemAssociationStatusDetails")
+var icH9E = n("FileSystemAssociationSummary")
+var iHXEp = n("FileSystemAssociationSummaryList")
+var i8O3f = n("FileSystemAssociationSyncErrorCode")
+var iyxh8 = n("FileSystemLocationARN")
+var iqc6N = n("Folder")
+var ifZWc = n("FolderList")
+var ipeGL = n("GatewayARN")
+var iMZKy = n("GatewayCapacity")
+var iILXb = n("GatewayId")
+var ifoNV = n("GatewayInfo")
+var ibxsa = n("GatewayName")
+var iSNE3 = n("GatewayNetworkInterfaces")
+var i9SAX = n("GatewayOperationalState")
+var i7koH = n("Gateways")
+var iJEjh = n("GatewayState")
+var iOHla = n("GatewayTimezone")
+var i8NzP = n("GatewayType")
+var iNw6I = n("Host")
+var i6SCP = n("HostEnvironment")
+var i0Qpj = n("HostEnvironmentId")
+var itN3x = n("Hosts")
+var iHTLy = n("HourOfDay")
+var irQAq = n("Initiator")
+var iefZc = n("Initiators")
+var iEd6S = n("integer")
+var iz2Rg = n("InternalServerError")
+var iAdvW = n("InvalidGatewayRequestException")
+var ijQu3 = n("IpAddressList")
+var iiJXs = n("IPV4Address")
+var iP30P = n("Ipv4OrIpv6AddressCIDR")
+var io8cK = n("IqnName")
+var isis7 = n("KMSKey")
+var igUk1 = n("LastSoftwareUpdate")
+var iQZQk = n("LdapsCaCertificateBundle")
+var iot4r = n("LdapTransport")
+var irAp2 = n("LocalConsolePassword")
+var iylUp = n("LocationARN")
+var ihHyw = n("long")
+var iPJ8K = n("Marker")
+var ivyFw = n("MediumChangerType")
+var iybx7 = n("MinimumNumTapes")
+var i4m6g = n("MinuteOfHour")
+var ii8co = n("NetworkInterface")
+var igh5O = n("NetworkInterfaceId")
+var itv2z = n("NextUpdateAvailabilityDate")
+var iq7sS = n("NFSFileShareDefaults")
+var i53Kf = n("NFSFileShareInfo")
+var i1ja2 = n("NFSFileShareInfoList")
+var iGDHb = n("NotificationId")
+var izhEo = n("NotificationPolicy")
+var i5WTp = n("NumTapesToCreate")
+var izxmb = n("ObjectACL")
+var ioxxJ = n("OrganizationalUnit")
+var i4gAu = n("Path")
+var i4E6D = n("PermissionId")
+var iIEAP = n("PermissionMode")
+var iXMla = n("PoolARN")
+var iI0Mg = n("PoolARNs")
+var iBs6C = n("PoolId")
+var iD42d = n("PoolInfo")
+var iWiyX = n("PoolInfos")
+var iENRl = n("PoolName")
+var iVxrk = n("PoolStatus")
+var iZtoR = n("PositiveIntObject")
+var iyDc4 = n("RecurrenceInHours")
+var iqyN6 = n("RegionId")
+var iW6AH = n("ReportCompletionPercent")
+var iOvvl = n("ResourceARN")
+var ixTfK = n("RetentionLockTimeInDays")
+var iLAP9 = n("RetentionLockType")
+var iNK8M = n("Role")
+var iNGb3 = n("ServiceUnavailableError")
+var idJqE = n("SMBFileShareInfo")
+var iDLVQ = n("SMBFileShareInfoList")
+var iDSU2 = n("SMBGuestPassword")
+var icFIV = n("SMBLdapsCertificateInfo")
+var iAm22 = n("SMBLdapsCertificateInfoList")
+var iYWMD = n("SMBLdapsCertificateName")
+var i0nI4 = n("SMBLdapsSettings")
+var ifjhF = n("SMBLocalGroups")
+var iuc7z = n("SMBSecurityStrategy")
+var i1ZTR = n("SnapshotDescription")
+var iTo43 = n("SnapshotId")
+var inR8v = n("SoftwareUpdatePreferences")
+var itdEZ = n("SoftwareUpdatesEndDate")
+var i8plX = n("SoftwareVersion")
+var iuIwy = n("Squash")
+var ir63e = n("StorageClass")
+var i2nXH = n("StorageGatewayError")
+var iL06p = n("StorediSCSIVolume")
+var ib8r6 = n("StorediSCSIVolumes")
+var i3cUl = n("string")
+var im9b3 = n("SupportedGatewayCapacities")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var i5Ijw = n("Tape")
+var iV3pv = n("TapeArchive")
+var iqTeR = n("TapeArchives")
+var i9m3F = n("TapeArchiveStatus")
+var i16g6 = n("TapeARN")
+var iC9D8 = n("TapeARNs")
+var iR9fS = n("TapeBarcode")
+var iAY9t = n("TapeBarcodePrefix")
+var irSeO = n("TapeDriveType")
+var ibpwF = n("TapeInfo")
+var i5uc6 = n("TapeInfos")
+var ih12t = n("TapeRecoveryPointInfo")
+var i5ivj = n("TapeRecoveryPointInfos")
+var ibtrC = n("TapeRecoveryPointStatus")
+var it0jE = n("Tapes")
+var idHc6 = n("TapeSize")
+var ivBFj = n("TapeStatus")
+var ijPIW = n("TapeStorageClass")
+var ijZQ6 = n("TapeUsage")
+var iorBB = n("TargetARN")
+var iIqqO = n("TargetName")
+var ij9vH = n("TargetSoftwareVersion")
+var ilmv1 = n("Time")
+var iKfyX = n("TimeoutInSeconds")
+var iPeUI = n("UserList")
+var i6Eql = n("UserListUser")
+var iu9uF = n("VolumeARN")
+var ikFdj = n("VolumeARNs")
+var i5hx3 = n("VolumeAttachmentStatus")
+var iGHAY = n("VolumeId")
+var iCTQm = n("VolumeInfo")
+var izKFX = n("VolumeInfos")
+var iVMXj = n("VolumeiSCSIAttributes")
+var iNtU1 = n("VolumeRecoveryPointInfo")
+var iprdc = n("VolumeRecoveryPointInfos")
+var iDg8s = n("VolumeStatus")
+var iQ9Fg = n("VolumeType")
+var iP500 = n("VolumeUsedInBytes")
+var iLFKC = n("VTLDevice")
+var iHwTC = n("VTLDeviceARN")
+var i4Y1f = n("VTLDeviceARNs")
+var itnAG = n("VTLDeviceProductIdentifier")
+var izzFN = n("VTLDevices")
+var iZ6IV = n("VTLDeviceType")
+var isZ7q = n("VTLDeviceVendor")
+var ikWsD = n("ActivateGatewayInput")
+var iYFeC = n("ActivateGatewayOutput")
+var izCpR = n("AddCacheInput")
+var icsiI = n("AddCacheOutput")
+var idjgt = n("AddTagsToResourceInput")
+var iiVJn = n("AddTagsToResourceOutput")
+var iMwH4 = n("AddUploadBufferInput")
+var ioiaD = n("AddUploadBufferOutput")
+var intO6 = n("AddWorkingStorageInput")
+var is2xW = n("AddWorkingStorageOutput")
+var i0o7P = n("AssignTapePoolInput")
+var iVYRF = n("AssignTapePoolOutput")
+var ieJIY = n("AssociateFileSystemInput")
+var iCjDq = n("AssociateFileSystemOutput")
+var ip3gg = n("AttachVolumeInput")
+var i6eUb = n("AttachVolumeOutput")
+var ih3do = n("CancelArchivalInput")
+var iOBJe = n("CancelArchivalOutput")
+var ion5I = n("CancelCacheReportInput")
+var ieip8 = n("CancelCacheReportOutput")
+var iSgb0 = n("CancelRetrievalInput")
+var inoXP = n("CancelRetrievalOutput")
+var iKil1 = n("CreateCachediSCSIVolumeInput")
+var iAbBY = n("CreateCachediSCSIVolumeOutput")
+var i0ND6 = n("CreateNFSFileShareInput")
+var ifntg = n("CreateNFSFileShareOutput")
+var iDWuO = n("CreateSMBFileShareInput")
+var iukiv = n("CreateSMBFileShareOutput")
+var iwFaS = n("CreateSnapshotFromVolumeRecoveryPointInput")
+var iVYC4 = n("CreateSnapshotFromVolumeRecoveryPointOutput")
+var iI1b1 = n("CreateSnapshotInput")
+var ieANF = n("CreateSnapshotOutput")
+var iQitr = n("CreateStorediSCSIVolumeInput")
+var ik1Tj = n("CreateStorediSCSIVolumeOutput")
+var ipqTH = n("CreateTapePoolInput")
+var ivVky = n("CreateTapePoolOutput")
+var ixrLR = n("CreateTapesInput")
+var ilIm2 = n("CreateTapesOutput")
+var ijzRB = n("CreateTapeWithBarcodeInput")
+var if8M2 = n("CreateTapeWithBarcodeOutput")
+var ivKaa = n("DeleteAutomaticTapeCreationPolicyInput")
+var ikAwi = n("DeleteAutomaticTapeCreationPolicyOutput")
+var ipzQN = n("DeleteBandwidthRateLimitInput")
+var iEGtU = n("DeleteBandwidthRateLimitOutput")
+var iSJ2V = n("DeleteCacheReportInput")
+var iYXTt = n("DeleteCacheReportOutput")
+var iZcEk = n("DeleteChapCredentialsInput")
+var i7U1J = n("DeleteChapCredentialsOutput")
+var i0Vvv = n("DeleteFileShareInput")
+var icO8c = n("DeleteFileShareOutput")
+var iULGm = n("DeleteGatewayInput")
+var i4Dlm = n("DeleteGatewayOutput")
+var ikyIn = n("DeleteSnapshotScheduleInput")
+var idkGg = n("DeleteSnapshotScheduleOutput")
+var itqPb = n("DeleteTapeArchiveInput")
+var icNzo = n("DeleteTapeArchiveOutput")
+var iGFnk = n("DeleteTapeInput")
+var itnU6 = n("DeleteTapeOutput")
+var i0rQ2 = n("DeleteTapePoolInput")
+var i6hWz = n("DeleteTapePoolOutput")
+var i8eHB = n("DeleteVolumeInput")
+var iKdni = n("DeleteVolumeOutput")
+var i94ts = n("DescribeAvailabilityMonitorTestInput")
+var iKb6k = n("DescribeAvailabilityMonitorTestOutput")
+var ixwVq = n("DescribeBandwidthRateLimitInput")
+var ilHC1 = n("DescribeBandwidthRateLimitOutput")
+var iJRXe = n("DescribeBandwidthRateLimitScheduleInput")
+var i3e3d = n("DescribeBandwidthRateLimitScheduleOutput")
+var iNOuG = n("DescribeCachediSCSIVolumesInput")
+var i5ids = n("DescribeCachediSCSIVolumesOutput")
+var iHGP8 = n("DescribeCacheInput")
+var iiRSe = n("DescribeCacheOutput")
+var iYVxK = n("DescribeCacheReportInput")
+var izVsg = n("DescribeCacheReportOutput")
+var iYfsH = n("DescribeChapCredentialsInput")
+var ic55T = n("DescribeChapCredentialsOutput")
+var iqaqa = n("DescribeFileSystemAssociationsInput")
+var i94lu = n("DescribeFileSystemAssociationsOutput")
+var iF6KE = n("DescribeGatewayInformationInput")
+var i1gJI = n("DescribeGatewayInformationOutput")
+var i5Ael = n("DescribeMaintenanceStartTimeInput")
+var iHeGr = n("DescribeMaintenanceStartTimeOutput")
+var ijlQb = n("DescribeNFSFileSharesInput")
+var iM4sp = n("DescribeNFSFileSharesOutput")
+var iv8Ow = n("DescribeSMBFileSharesInput")
+var iREDz = n("DescribeSMBFileSharesOutput")
+var iXZAx = n("DescribeSMBSettingsInput")
+var i8Tti = n("DescribeSMBSettingsOutput")
+var iYf2l = n("DescribeSnapshotScheduleInput")
+var irzkW = n("DescribeSnapshotScheduleOutput")
+var ijT8s = n("DescribeStorediSCSIVolumesInput")
+var ikIIY = n("DescribeStorediSCSIVolumesOutput")
+var iKVGc = n("DescribeTapeArchivesInput")
+var iCBPk = n("DescribeTapeArchivesOutput")
+var iXEZ2 = n("DescribeTapeRecoveryPointsInput")
+var ibF7Q = n("DescribeTapeRecoveryPointsOutput")
+var i1Nws = n("DescribeTapesInput")
+var iRMcM = n("DescribeTapesOutput")
+var itI8K = n("DescribeUploadBufferInput")
+var i6TLA = n("DescribeUploadBufferOutput")
+var ihrqW = n("DescribeVTLDevicesInput")
+var iZiay = n("DescribeVTLDevicesOutput")
+var iWTfK = n("DescribeWorkingStorageInput")
+var ixey4 = n("DescribeWorkingStorageOutput")
+var iyCJu = n("DetachVolumeInput")
+var ikLcx = n("DetachVolumeOutput")
+var iBD1Y = n("DisableGatewayInput")
+var ikpVK = n("DisableGatewayOutput")
+var iNwXy = n("DisassociateFileSystemInput")
+var iMwkX = n("DisassociateFileSystemOutput")
+var iQN8k = n("EvictFilesFailingUploadInput")
+var ij4xv = n("EvictFilesFailingUploadOutput")
+var iVgFM = n("JoinDomainInput")
+var ixVkA = n("JoinDomainOutput")
+var incJ5 = n("ListAutomaticTapeCreationPoliciesInput")
+var imWoe = n("ListAutomaticTapeCreationPoliciesOutput")
+var iEntl = n("ListCacheReportsInput")
+var iuD6v = n("ListCacheReportsOutput")
+var ido18 = n("ListFileSharesInput")
+var iLgBv = n("ListFileSharesOutput")
+var ix4Js = n("ListFileSystemAssociationsInput")
+var iZ0QK = n("ListFileSystemAssociationsOutput")
+var ihQsw = n("ListGatewaysInput")
+var i0ib1 = n("ListGatewaysOutput")
+var iri3D = n("ListLocalDisksInput")
+var iHsDp = n("ListLocalDisksOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iYQ5a = n("ListTapePoolsInput")
+var i8tFw = n("ListTapePoolsOutput")
+var i4LfV = n("ListTapesInput")
+var ilJjW = n("ListTapesOutput")
+var iLpsn = n("ListVolumeInitiatorsInput")
+var isA0z = n("ListVolumeInitiatorsOutput")
+var iGvrs = n("ListVolumeRecoveryPointsInput")
+var i5piU = n("ListVolumeRecoveryPointsOutput")
+var iMiJD = n("ListVolumesInput")
+var ibn61 = n("ListVolumesOutput")
+var iMJLS = n("NotifyWhenUploadedInput")
+var iZ1dr = n("NotifyWhenUploadedOutput")
+var iCN2L = n("RefreshCacheInput")
+var irrBW = n("RefreshCacheOutput")
+var iqDu6 = n("RemoveTagsFromResourceInput")
+var i2BkI = n("RemoveTagsFromResourceOutput")
+var iMYKi = n("ResetCacheInput")
+var ibwkP = n("ResetCacheOutput")
+var idtX9 = n("RetrieveTapeArchiveInput")
+var i58zz = n("RetrieveTapeArchiveOutput")
+var iW5Xm = n("RetrieveTapeRecoveryPointInput")
+var ioFnx = n("RetrieveTapeRecoveryPointOutput")
+var iI2Tt = n("SetLocalConsolePasswordInput")
+var i06vG = n("SetLocalConsolePasswordOutput")
+var i36CC = n("SetSMBGuestPasswordInput")
+var iDsSK = n("SetSMBGuestPasswordOutput")
+var ioy2d = n("ShutdownGatewayInput")
+var intnv = n("ShutdownGatewayOutput")
+var ixuR8 = n("StartAvailabilityMonitorTestInput")
+var iGxfM = n("StartAvailabilityMonitorTestOutput")
+var iDzfy = n("StartCacheReportInput")
+var iXtSD = n("StartCacheReportOutput")
+var i94Um = n("StartGatewayInput")
+var ib0O6 = n("StartGatewayOutput")
+var ihW7L = n("UpdateAutomaticTapeCreationPolicyInput")
+var iGLKZ = n("UpdateAutomaticTapeCreationPolicyOutput")
+var iX4oX = n("UpdateBandwidthRateLimitInput")
+var izcL2 = n("UpdateBandwidthRateLimitOutput")
+var idkyh = n("UpdateBandwidthRateLimitScheduleInput")
+var iA2U0 = n("UpdateBandwidthRateLimitScheduleOutput")
+var irTMb = n("UpdateChapCredentialsInput")
+var i6JoU = n("UpdateChapCredentialsOutput")
+var iewSI = n("UpdateFileSystemAssociationInput")
+var iPYPj = n("UpdateFileSystemAssociationOutput")
+var iuGT3 = n("UpdateGatewayInformationInput")
+var iIBGY = n("UpdateGatewayInformationOutput")
+var ib7Wh = n("UpdateGatewaySoftwareNowInput")
+var iORT5 = n("UpdateGatewaySoftwareNowOutput")
+var iuCIx = n("UpdateMaintenanceStartTimeInput")
+var i6EuA = n("UpdateMaintenanceStartTimeOutput")
+var iaLD5 = n("UpdateNFSFileShareInput")
+var i6nSu = n("UpdateNFSFileShareOutput")
+var i1aeH = n("UpdateSMBFileShareInput")
+var iHXNy = n("UpdateSMBFileShareOutput")
+var iULp0 = n("UpdateSMBFileShareVisibilityInput")
+var i6u9C = n("UpdateSMBFileShareVisibilityOutput")
+var iOh7S = n("UpdateSMBLdapsSettingsInput")
+var i0pby = n("UpdateSMBLdapsSettingsOutput")
+var i5Vbz = n("UpdateSMBLocalGroupsInput")
+var iSvkA = n("UpdateSMBLocalGroupsOutput")
+var iUGYX = n("UpdateSMBSecurityStrategyInput")
+var i499e = n("UpdateSMBSecurityStrategyOutput")
+var iin7X = n("UpdateSnapshotScheduleInput")
+var i5cqJ = n("UpdateSnapshotScheduleOutput")
+var iFqFY = n("UpdateVTLDeviceTypeInput")
+var iAL2s = n("UpdateVTLDeviceTypeOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://storagegateway.amazonaws.com/doc/2013-06-30"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+
+var mzn3j = l(&sHNdU, &sNc6c, &sR7m4, &s6yQv, &sPOQ5, &s1jQk, &sAls4, &sI4ot)
+var mWnCv = l(&stZWn, &sM2Jv)
+var mBHrF = l(&sJxZ5)
+var m8hdp = l(&sR0Hn, &sFSEu, &sBSJG, &sIZ8F, &s1Ed9)
+var m8STy = l(&sTqL6)
+var mPtM6 = l(&s3i94, &sRvQ8)
+var mdVy4 = l(&s3rtR, &sjrCj, &sJxb8)
+var mDNBc = l(&s4E93, &st0WN, &sZ1U6, &sJmEV, &sEEQa, &s4s8Z, &sV7b0)
+var mYNJM = l(&saCSN)
+var mCzhE = l(&s1Yke)
+var mtLA6 = lh(&htLA6, &snhWx, &spniV, &sh4FO, &sWqMt, &sTADt, &sPtDO, &sUn1N, &sKQfl, &sWVtW, &svpyK, &s60Kx, &sKTrX, &smzN2)
+var mppL5 = l(&s29Wk)
+var m94oG = l(&szmLt, &swIkE)
+var mYCpp = l(&syeRn)
+var mKk82 = l(&stzYG, &sPC8j)
+var msP5y = l(&sEovk)
+var mbqR1 = lh(&hbqR1, &sLEXO, &sKEOo, &seO4t, &sk5ZV, &sbEBY, &s8e8k, &s34Ss, &soPbn, &sls7J, &s05Qg, &slkNo, &sOaEQ)
+var m1AGH = l(&sA3qi)
+var ma9d7 = l(&sgrGh, &smbj4, &s5gzn, &s5mQT, &sLrER)
+var m0ANT = l(&s1tGb, &sBedD)
+var mhEWf = l(&sJIVR)
+var mglKv = l(&sVY0y, &sKWUu, &s9G8m, &s7TIb)
+var m7jDs = l(&sSoAZ)
+var mTGlh = l(&sbhgB, &shD7u, &swXgv, &sJXM0)
+var m5Z49 = l(&s5LEZ, &sDQPu, &sKdeV, &sNXpO, &spq9X, &s8VKJ, &sOTpD, &sdFzo)
+var miE0X = l(&swRi9)
+var mIBlK = l(&snn8W)
+var mG7xR = l(&sV0xM)
+var mg8Uk = l(&sCPCN, &ssRla, &s6248)
+var mDndr = l(&sNWEq)
+var mqfQd = lh(&hqfQd, &sw1uL, &s6LIv, &sOVal, &sh0UX, &sTTn5, &srOZQ, &sApYj, &sNd7B, &svWJb, &saG1O, &sluYu, &stwQV, &s4Rzt, &se7II, &sJQLQ, &szzvh, &seb4z, &srRqe, &swjUu, &s0D4r, &savUb, &sAEkC, &socfP, &s3g77, &sjrNv, &s7bov, &sAdYU, &sdVwg, &s2aTQ, &s7cHP, &ssWRk, &sL08d, &s24XY, &sAsCU, &sgDOU, &sLP13, &sTdh6, &sTK8k, &sBkOx, &sOcz1, &sAhOP, &shTDs, &swS8d, &snB37, &sFJS8, &stpcH, &sVcL7, &szvx5, &sJp9k, &sx97u, &sWL7a, &sJvKF, &sjz86, &sIc86, &sVB6b, &slLMZ, &sH0qn, &slTXx, &s8B3F, &sxWts, &siU4G, &syvyV, &sV4EP, &sGrtw, &sHxJj)
+var m0B2B = l(&sYzMF, &s3E4s)
+var myYRg = l(&sDJzi)
+var mjxPk = l(&suMRO)
+var mgsWP = l(&srYiv, &s3u47, &s7INB, &sIK75, &scf1c)
+var m7o9s = l(&suhbG)
+var m3GCn = l(&sLYpQ, &sQxqO)
+var mnUDn = l(&sk01K)
+var mZ4fU = lh(&hZ4fU, &svlA3, &sok4U, &sk51F, &sowLa, &sLORB, &snu7h, &sU52i, &sQYuR, &sMMTL)
+var mVLol = l(&sBDZl)
+var mm9NX = l(&sPpFN)
+var m4HHT = l(&szuL5)
+var mcH9E = l(&sxKo4, &s6Rsp, &sEEFV, &smrv8)
+var mHXEp = l(&sMxiE)
+var mfZWc = l(&sQMTr)
+var mMZKy = l(&sNN68, &scVuc, &sNuV2)
+var mfoNV = lh(&hfoNV, &sH9OD, &s9L44, &sj4pz, &sGrhj, &sBt92, &soDJf, &syHEz, &sgyQC, &sVLrv, &s14ge, &seqwu)
+var mSNE3 = l(&svlbv)
+var m7koH = l(&sORnr)
+var m6SCP = l(&sydTp, &sEm8h, &stIXk, &sg3aL, &spwGG, &sxKaH)
+var mtN3x = l(&skF6M)
+var mefZc = l(&soYxn)
+var mz2Rg = l(&s0HNz, &sEcOt)
+var mAdvW = l(&s9mTo, &swOgH)
+var mjQu3 = l(&sAHMj)
+var mot4r = l(&s1one, &s5DyF)
+var mi8co = l(&sGk3O, &s5ady, &slM6w)
+var mq7sS = l(&sIlcL, &s8nWT, &suLHk, &sIE1z)
+var m53Kf = lh(&h53Kf, &slOlU, &sOQ7N, &s3ozP, &sDPM6, &sucbL, &skMUa, &sa2GF, &srNCJ, &s7ZeR, &scr0U, &swikb, &saMoW, &seeyW, &s6vi8, &sFPmr, &ssGqc, &s5a9Z, &soN0N, &sF0Vd, &siIh6, &sQAJI, &siyoH, &sWFln, &syagt, &sDryw)
+var m1ja2 = l(&sdcQr)
+var mzxmb = l(&sfmpw, &sxZEC, &sqdeK, &s1KpJ, &sQiiE, &sdYAx, &s1F79)
+var mI0Mg = l(&su9lA)
+var mD42d = l(&sXjtZ, &s1CCz, &sBOFv, &s3cAG, &skbMM, &sbp1Z)
+var mWiyX = l(&sqUdw)
+var mVxrk = l(&spvuK, &sR5Fb)
+var mLAP9 = l(&spAIP, &sswYm, &sMKwa)
+var mNGb3 = l(&sagyX, &sgpN4)
+var mdJqE = lh(&hdJqE, &slxX2, &sfiqC, &sE5eR, &sGd11, &swlcO, &s4aj5, &sVdHu, &scdIn, &svJIS, &sTGRu, &sHJgY, &sxucC, &sq6P2, &s2Wqk, &sgZHc, &sN7tt, &s5yVA, &slrM6, &sRZxo, &swghG, &sUaaY, &skcz7, &srrt2, &sf1L0, &slwjW, &scVhL, &spfE9, &sRvDy, &s9KRs, &sfrRy)
+var mDLVQ = l(&sLBzZ)
+var mcFIV = l(&sUXrD, &szLgN, &sHU0t, &sVypr)
+var mAm22 = l(&sMqyO)
+var m0nI4 = l(&s9xWB, &sos4m)
+var mfjhF = l(&s3MKR)
+var muc7z = l(&sHkH3, &sSpkG, &sJAnf, &szlh4)
+var mnR8v = l(&sUqUR)
+var m2nXH = l(&sJevp, &sCuCV)
+var mL06p = lh(&hL06p, &sFFFO, &svfh8, &sFPYZ, &sqBVP, &sCC9W, &sKOVs, &srMbQ, &ssDZR, &sjjmC, &szKsr, &sxRno, &sAlvy, &sQc3n, &sQwYM, &s8hGI)
+var mb8r6 = l(&sj4mf)
+var mm9b3 = l(&sYYzg)
+var m40B7 = l(&stmIz, &sevSQ)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sgBAt)
+var m5Ijw = lh(&h5Ijw, &s8b4u, &sleug, &sqzKW, &szkit, &sA8ar, &s6yTG, &sQm6g, &sPhoC, &stmJJ, &svU90, &s7ePm, &sF14k, &sIKiS)
+var mV3pv = lh(&hV3pv, &swFct, &spAJu, &sIFMc, &ssnZd, &sGJqw, &sNKF0, &sIwnr, &suyot, &sgFu3, &sHkhA, &spW70, &syNrO, &smzg5)
+var mqTeR = l(&s2JP6)
+var mC9D8 = l(&sRttJ)
+var mbpwF = l(&siNqp, &sEfYl, &s18U6, &si0Bj, &sUr4o, &sahUW, &si0Rt, &sN1MP)
+var m5uc6 = l(&sldEg)
+var mh12t = l(&sn0ky, &sQBsG, &shfq5, &sQiQl)
+var m5ivj = l(&sM7qB)
+var mt0jE = l(&ssDZL)
+var mjPIW = l(&siF3z, &sloiC)
+var mPeUI = l(&sqH6q)
+var mkFdj = l(&sQ4wd)
+var mCTQm = l(&sECbR, &spJH5, &stc0g, &sVNCE, &sJNQL, &sEY1U, &sorkM)
+var mzKFX = l(&sRX6d)
+var mVMXj = l(&sS8lE, &srxpE, &smOKt, &s18Er, &scgdd)
+var mNtU1 = l(&sGlN4, &sxROK, &sASXF, &sDAMp)
+var mprdc = l(&smR8K)
+var mLFKC = l(&sUSj0, &sE0Qs, &sxmUe, &sjbDh, &s2To7)
+var m4Y1f = l(&sradN)
+var mzzFN = l(&sDE46)
+var mkWsD = l(&sDIM1, &s0agk, &s5qoh, &srxZZ, &sNtYb, &snbQl, &s7LHc, &svPiq)
+var mYFeC = l(&s8lQJ)
+var mzCpR = l(&skMXC, &skzyh)
+var mcsiI = l(&svlHy)
+var mdjgt = l(&s2aPx, &s3Kug)
+var miVJn = l(&sgRgF)
+var mMwH4 = l(&s9pT7, &sUdjF)
+var moiaD = l(&s7z9q)
+var mntO6 = l(&s318O, &sgrkf)
+var ms2xW = l(&sDtdh)
+var m0o7P = l(&soxvp, &sbrSk, &s4qsS)
+var mVYRF = l(&s6O44)
+var meJIY = lh(&heJIY, &sEAXv, &shrIB, &srrT5, &sbwn0, &sh48k, &s3czD, &sWZdy, &sIWxX, &s3A1P)
+var mCjDq = l(&s2A1G)
+var mp3gg = l(&syKlG, &sjsPh, &sebg6, &snTjU, &sugXJ)
+var m6eUb = l(&sywQi, &slxzY)
+var mh3do = l(&sYdKJ, &saSIA)
+var mOBJe = l(&sObAb)
+var mon5I = l(&sI8MV)
+var meip8 = l(&snrox)
+var mSgb0 = l(&sL0oJ, &sU4i6)
+var mnoXP = l(&slqZb)
+var mKil1 = lh(&hKil1, &shClA, &sFYnh, &ss1zZ, &s4Yr4, &svuXn, &s1x6Z, &sxAVl, &sLGGw, &sU8S3, &sgn3S)
+var mAbBY = l(&sI1xJ, &s7ruk)
+var m0ND6 = lh(&h0ND6, &sBIFF, &s06De, &sHjIS, &srpca, &sNzCe, &sGUA3, &sZ7BM, &sqzON, &sgXEl, &sIfpU, &sQg7e, &st6Th, &sss6M, &syAh4, &sC7gn, &s79Dk, &sybAT, &syKDo, &s93Dz, &smHcc, &sXRzl, &sZFXe)
+var mfntg = l(&sBBnS)
+var mDWuO = lh(&hDWuO, &sT2wD, &sQRZO, &sri5R, &sFqch, &sEoXi, &sq1mf, &syJ5L, &sRwvv, &sVWLH, &s0KWQ, &snPqV, &so50z, &smXbk, &sZLZs, &sQ3vw, &sgcrS, &s8msK, &skwHP, &s7LjF, &swKvj, &s7quT, &sNUsc, &sy4Ah, &s8nKF, &sGhfd, &spOia, &s3r6b)
+var mukiv = l(&siHHB)
+var mwFaS = l(&sx3JQ, &sZLRr, &s72kf)
+var mVYC4 = l(&sLDla, &s5n8I, &sTDhv)
+var mI1b1 = l(&sevs4, &sL2to, &s3ClM)
+var meANF = l(&sCdiA, &sH8R4)
+var mQitr = lh(&hQitr, &s9fm8, &sqNSs, &suWgi, &sYukL, &sLcpd, &sKsQG, &swDLs, &s8vav, &smHfQ)
+var mk1Tj = l(&sj8Qn, &sUqHE, &sAmeJ)
+var mpqTH = l(&sURyI, &s10sG, &sqKQs, &sj278, &sFKoj)
+var mvVky = l(&srOjw)
+var mxrLR = lh(&hxrLR, &sIxE5, &sYSeU, &sa3eS, &sl4RT, &skCOW, &s04Db, &sXs2O, &sDju0, &ssxZA, &s3tKx)
+var mlIm2 = l(&sWtqP)
+var mjzRB = l(&svIrr, &sGl0Q, &szDh1, &sYyIp, &suvvr, &sLXmh, &swJJB, &slWOp)
+var mf8M2 = l(&sAJhp)
+var mvKaa = l(&sOPBG)
+var mkAwi = l(&sIxkF)
+var mpzQN = l(&sDdWv, &sTuAf)
+var mEGtU = l(&s5EvR)
+var mSJ2V = l(&solLi)
+var mYXTt = l(&srqNu)
+var mZcEk = l(&svNPJ, &sufGT)
+var m7U1J = l(&sZwpI, &sKitI)
+var m0Vvv = l(&s1hdR, &saMGQ)
+var mcO8c = l(&smZnk)
+var mULGm = l(&sJrNw)
+var m4Dlm = l(&smaT9)
+var mkyIn = l(&shmDU)
+var mdkGg = l(&s8ouu)
+var mtqPb = l(&sPvUf, &sOkNT)
+var mcNzo = l(&sCgGC)
+var mGFnk = l(&s3nfw, &sVvFV, &sRsR6)
+var mtnU6 = l(&s81A2)
+var m0rQ2 = l(&sWJPV)
+var m6hWz = l(&svo1d)
+var m8eHB = l(&sTqMD)
+var mKdni = l(&sxxZw)
+var m94ts = l(&sntRA)
+var mKb6k = l(&slLla, &sdUO7, &skp50)
+var mxwVq = l(&sFHjN)
+var mlHC1 = l(&sGyQ6, &swfZB, &s5GAT)
+var mJRXe = l(&sClYE)
+var m3e3d = l(&sIBXO, &sJC0I)
+var mNOuG = l(&sXdip)
+var m5ids = l(&sO8tL)
+var mHGP8 = l(&sT0PU)
+var miRSe = l(&sD3CL, &shCcy, &sDlb0, &sc0G4, &sNwDN, &sIVmL, &s9EWX)
+var mYVxK = l(&s2dtY)
+var mzVsg = l(&slRNz)
+var mYfsH = l(&swdQL)
+var mc55T = l(&sxBCx)
+var mqaqa = l(&sAa4k)
+var m94lu = l(&sfa8E)
+var mF6KE = l(&suCy3)
+var m1gJI = lh(&h1gJI, &siJiT, &siIJl, &sL5WB, &sKiyw, &sdsyt, &sI2kA, &szQWc, &sd1Eu, &sJ58W, &swomT, &sov3k, &srniO, &syB2g, &sgD0C, &smcmE, &sxIcl, &sxVHl, &sSXUK, &scdqb, &sA7Ar, &s121H, &s6cR7)
+var m5Ael = l(&sTpO8)
+var mHeGr = l(&sCXur, &sNXVU, &sV7dV, &s9SQv, &sOAjb, &s1tuW, &sm041)
+var mjlQb = l(&sQGC3)
+var mM4sp = l(&suhYh)
+var mv8Ow = l(&slcfb)
+var mREDz = l(&sYPXe)
+var mXZAx = l(&spL5W)
+var m8Tti = l(&sJopa, &s2d2p, &s8buy, &sa1zK, &sweCh, &sDn0s, &sNBl0, &sMfEn)
+var mYf2l = l(&s3nEX)
+var mrzkW = l(&swQur, &s6nPW, &slZ6D, &swBPi, &sVxX2, &sHve1)
+var mjT8s = l(&sDQeV)
+var mkIIY = l(&sYkvQ)
+var mKVGc = l(&sKgG4, &sbe6N, &sO7yO)
+var mCBPk = l(&sKYFi, &scQGg)
+var mXEZ2 = l(&sGAxa, &sK3k0, &s8G9s)
+var mbF7Q = l(&sx2sk, &skuQW, &seCqW)
+var m1Nws = l(&s5bwf, &s3c4n, &suhsC, &sLwUY)
+var mRMcM = l(&smqM5, &sRTVP)
+var mtI8K = l(&sHUcu)
+var m6TLA = l(&sj9KZ, &s7tXD, &sTuDy, &suv30)
+var mhrqW = l(&sRtWO, &sV6OM, &so01v, &ssR5h)
+var mZiay = l(&sZuyw, &s5Ygh, &sym37)
+var mWTfK = l(&sGUX6)
+var mxey4 = l(&sjvkQ, &sRcwQ, &sc0PC, &suH4s)
+var myCJu = l(&sD0He, &sJ3DZ)
+var mkLcx = l(&suWJV)
+var mBD1Y = l(&sB5mX)
+var mkpVK = l(&sBMTt)
+var mNwXy = l(&smZJY, &s2Sur)
+var mMwkX = l(&saGs4)
+var mQN8k = l(&s3c7z, &sphJD)
+var mj4xv = l(&suX8R)
+var mVgFM = l(&skCZD, &sZrIj, &sf7F6, &sbdsY, &sPIvm, &sPZW2, &sEKU3)
+var mxVkA = l(&sFFJX, &s2fQ0)
+var mncJ5 = l(&sCsvb)
+var mmWoe = l(&sEqpW)
+var mEntl = l(&sVFfR)
+var muD6v = l(&sV74W, &s0zVd)
+var mdo18 = l(&sfBQ8, &s5V9w, &sGMtv)
+var mLgBv = l(&suIIR, &ssfBf, &sjlzl)
+var mx4Js = l(&sA1ZH, &sPNvZ, &swQTL)
+var mZ0QK = l(&sXpJ7, &shU5L, &stBz5)
+var mhQsw = l(&sy5QT, &smGq9)
+var m0ib1 = l(&siD4F, &sKX7I)
+var mri3D = l(&ssNHz)
+var mHsDp = l(&syLBK, &sVGYr)
+var mICp0 = l(&sILc1, &sK1JR, &sh7cY)
+var m1Zyj = l(&s7vlg, &sWSbU, &si1yv)
+var mYQ5a = l(&sddaF, &sDHK8, &syjKK)
+var m8tFw = l(&sKZYy, &s43jJ)
+var m4LfV = l(&sRjVQ, &skUUA, &stdK5)
+var mlJjW = l(&s9Wqu, &sorSW)
+var mLpsn = l(&scsqi)
+var msA0z = l(&sKYxl)
+var mGvrs = l(&sTfio)
+var m5piU = l(&sh0Pm, &sIO1a)
+var mMiJD = l(&sV8cY, &s7vx6, &s0SH6)
+var mbn61 = l(&s2oww, &sIis2, &siF1W)
+var mMJLS = l(&spwYg)
+var mZ1dr = l(&sIoEY, &socpE)
+var mCN2L = l(&sCWDl, &sAZYS, &sEjXV)
+var mrrBW = l(&s0uXx, &sA6lQ)
+var mqDu6 = l(&sbrsf, &so3ub)
+var m2BkI = l(&s0gxp)
+var mMYKi = l(&sji2L)
+var mbwkP = l(&sXPjj)
+var mdtX9 = l(&sWd5O, &sV2Di)
+var m58zz = l(&swXET)
+var mW5Xm = l(&ssUhI, &su65d)
+var moFnx = l(&sJ7km)
+var mI2Tt = l(&sCIL8, &sGquY)
+var m06vG = l(&sHJyY)
+var m36CC = l(&sM0hP, &sc9K8)
+var mDsSK = l(&seD4N)
+var moy2d = l(&s4HOi)
+var mntnv = l(&sm4Bu)
+var mxuR8 = l(&srZiN)
+var mGxfM = l(&sJ489)
+var mDzfy = lh(&hDzfy, &s52Do, &s7oyj, &spn2Y, &siXXW, &sW8Bs, &skgcL, &sv8v2, &snBGB, &sCe6n)
+var mXtSD = l(&sO9y2)
+var m94Um = l(&snU4B)
+var mb0O6 = l(&sx0HN)
+var mhW7L = l(&szdR0, &s9cNZ)
+var mGLKZ = l(&sk1ax)
+var mX4oX = l(&svZ05, &ssD60, &slOxz)
+var mzcL2 = l(&sjgz0)
+var mdkyh = l(&szo8O, &s62i5)
+var mA2U0 = l(&smUZL)
+var mrTMb = l(&smJwh, &sPLl1, &sQ2Ud, &spKt2)
+var m6JoU = l(&s290x, &sUmSr)
+var mewSI = l(&s3iJ8, &sV4GQ, &sFvx6, &seccb, &sPDx3)
+var mPYPj = l(&s9Kxa)
+var muGT3 = l(&scuvy, &sWnB0, &sclcS, &sXm9Z, &s2sOA)
+var mIBGY = l(&sIjrk, &sCDei)
+var mb7Wh = l(&sqYzh, &sBdBM)
+var mORT5 = l(&s65q3, &scXYG)
+var muCIx = l(&sjdhB, &swmyv, &sPLNQ, &sX2VL, &sZ5JM, &sQ9R7)
+var m6EuA = l(&sMAbJ)
+var maLD5 = lh(&haLD5, &sohA3, &szXI2, &sWu7O, &sVGlh, &s2wSM, &s0kku, &sICgd, &sPntT, &spdx7, &sA1CK, &sZnOj, &s5luX, &s5B6B, &sUaXM, &smz2J, &sxB1f)
+var m6nSu = l(&sKrZP)
+var m1aeH = lh(&h1aeH, &s22vQ, &sqd8Z, &svrhc, &s8Up9, &sUZKE, &s2BwJ, &sjmH0, &sFxIx, &s7eZN, &sGr6e, &spqqq, &sxmqm, &stRDG, &suLJk, &sSbO9, &sKlnx, &sKUKg, &sgo9Y, &sx2EI, &svB5k)
+var mHXNy = l(&sZa1T)
+var mULp0 = l(&s7fRZ, &s6JR6)
+var m6u9C = l(&sKYlj)
+var mOh7S = l(&shcrf, &sNHBA, &sHnTs)
+var m0pby = l(&srwQQ)
+var m5Vbz = l(&sMoQS, &sT2Yu)
+var mSvkA = l(&sUELF)
+var mUGYX = l(&sI64a, &sXuo3)
+var m499e = l(&sjMoF)
+var min7X = l(&s7G3V, &sqBPw, &srQyM, &s2V2m, &sWmo3)
+var m5cqJ = l(&s4x2N)
+var mFqFY = l(&s3VNs, &sKHlO)
+var mAL2s = l(&sTQgW)
+
+var htLA6 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 11, 6, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 4, 1, 0, 2, 0, 0, 0, 13, 0,
 	8, 0, 12, 0, 9, 5, 7, 3,
 }}
-var hCacheReportInfo = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hbqR1 = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	8, 0, 0, 0, 0, 0, 0, 10, 12, 0, 0, 0, 9, 3, 0, 1, 6, 0, 0, 0, 0, 5, 0, 2,
 	0, 0, 0, 7, 0, 0, 11, 4,
 }}
-var hErrorCode = smithy.MemberHash{Seed: 6143, Slots: []uint16{
+var hqfQd = smithy.MemberHash{Seed: 6143, Slots: []uint16{
 	0, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 52, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 56, 19, 0, 0, 0, 0, 0, 0, 0, 0, 53, 0, 6, 0, 51, 0, 0,
 	65, 0, 0, 48, 0, 0, 0, 0, 0, 55, 35, 7, 0, 64, 0, 0, 0, 0, 61, 0, 0, 0, 0, 0,
@@ -2307,3499 +1402,3499 @@ var hErrorCode = smithy.MemberHash{Seed: 6143, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 44, 0, 0, 0, 0,
 	0, 0, 0, 0, 14, 0, 63, 30, 49, 0, 0, 0, 0, 37, 9, 0,
 }}
-var hFileSystemAssociationInfo = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hZ4fU = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 1, 0, 0, 0, 0, 9, 0, 0, 7, 0, 4, 6, 0, 0, 3, 5, 0, 0, 0, 0, 0, 0,
 	2, 0, 0, 0, 0, 0, 8, 0,
 }}
-var hGatewayInfo = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hfoNV = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	11, 0, 0, 2, 0, 0, 0, 9, 0, 0, 0, 0, 0, 1, 0, 0, 4, 0, 0, 7, 3, 8, 10, 6,
 	0, 0, 0, 0, 0, 5, 0, 0,
 }}
-var hNFSFileShareInfo = smithy.MemberHash{Seed: 233, Slots: []uint16{
+var h53Kf = smithy.MemberHash{Seed: 233, Slots: []uint16{
 	0, 22, 0, 16, 0, 4, 0, 0, 0, 10, 0, 0, 0, 0, 14, 0, 8, 1, 0, 0, 6, 0, 0, 0,
 	23, 0, 0, 24, 0, 0, 0, 19, 0, 0, 18, 9, 0, 0, 20, 0, 21, 11, 25, 17, 0, 0, 0, 15,
 	2, 13, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 5, 7,
 }}
-var hSMBFileShareInfo = smithy.MemberHash{Seed: 1444, Slots: []uint16{
+var hdJqE = smithy.MemberHash{Seed: 1444, Slots: []uint16{
 	0, 8, 30, 0, 0, 0, 19, 0, 0, 5, 3, 0, 16, 29, 0, 0, 28, 26, 0, 0, 0, 18, 0, 15,
 	0, 0, 25, 6, 0, 0, 23, 0, 13, 17, 0, 0, 0, 12, 20, 14, 0, 0, 10, 2, 0, 4, 24, 0,
 	0, 0, 0, 1, 0, 0, 0, 11, 22, 7, 27, 0, 0, 9, 21, 0,
 }}
-var hStorediSCSIVolume = smithy.MemberHash{Seed: 62, Slots: []uint16{
+var hL06p = smithy.MemberHash{Seed: 62, Slots: []uint16{
 	9, 0, 0, 0, 0, 0, 7, 0, 0, 15, 0, 8, 10, 0, 0, 0, 13, 0, 4, 0, 0, 0, 0, 3,
 	2, 6, 11, 5, 0, 14, 12, 1,
 }}
-var hTape = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h5Ijw = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 0, 0, 0, 12, 2, 7, 0, 5, 0, 0, 0, 10, 0, 0, 0, 0, 9, 0, 3, 13, 0, 0, 8,
 	0, 0, 6, 0, 11, 0, 4, 0,
 }}
-var hTapeArchive = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hV3pv = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	10, 0, 13, 11, 0, 0, 0, 0, 0, 12, 3, 2, 0, 0, 0, 0, 0, 0, 8, 4, 0, 6, 1, 7,
 	0, 9, 0, 0, 0, 0, 5, 0,
 }}
-var hAssociateFileSystemInput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var heJIY = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 6, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 2, 0, 7, 0, 1, 0, 0, 0, 9, 0,
 	0, 0, 0, 0, 3, 0, 0, 8,
 }}
-var hCreateCachediSCSIVolumeInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hKil1 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 2, 8, 0, 0, 0, 0, 0, 0, 3, 5, 10, 0, 0, 4, 1, 0, 0, 0, 0, 7, 0,
 	6, 0, 0, 0, 0, 0, 0, 9,
 }}
-var hCreateNFSFileShareInput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h0ND6 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 7, 0, 0, 0, 13, 10, 0, 15, 0, 0, 0, 0, 0, 20, 11, 6, 0, 0, 0, 0, 0, 12,
 	0, 0, 0, 17, 0, 14, 0, 0, 0, 16, 8, 0, 0, 0, 0, 0, 0, 0, 0, 5, 3, 0, 19, 0,
 	22, 0, 21, 0, 0, 0, 4, 9, 0, 0, 0, 0, 1, 2, 0, 18,
 }}
-var hCreateSMBFileShareInput = smithy.MemberHash{Seed: 44, Slots: []uint16{
+var hDWuO = smithy.MemberHash{Seed: 44, Slots: []uint16{
 	0, 0, 0, 0, 0, 27, 24, 0, 0, 18, 2, 0, 0, 7, 0, 0, 0, 21, 0, 4, 11, 0, 25, 10,
 	12, 0, 0, 22, 0, 0, 0, 0, 13, 0, 5, 0, 0, 19, 3, 20, 0, 0, 8, 0, 23, 0, 0, 0,
 	16, 26, 0, 1, 0, 0, 14, 0, 15, 9, 0, 17, 0, 6, 0, 0,
 }}
-var hCreateStorediSCSIVolumeInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hQitr = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 3, 0, 9, 0, 2, 5, 1, 0, 0, 4, 0, 0, 0,
 	6, 0, 0, 0, 0, 0, 0, 8,
 }}
-var hCreateTapesInput = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hxrLR = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 7, 0, 0, 0, 8, 0, 9, 0, 0, 6, 5, 0, 10, 2, 0, 0, 0, 0, 0, 0, 0, 0,
 	1, 0, 0, 0, 3, 0, 0, 4,
 }}
-var hDescribeGatewayInformationOutput = smithy.MemberHash{Seed: 118, Slots: []uint16{
+var h1gJI = smithy.MemberHash{Seed: 118, Slots: []uint16{
 	0, 15, 0, 16, 0, 21, 0, 3, 0, 0, 11, 19, 0, 0, 0, 0, 0, 17, 0, 0, 6, 0, 12, 0,
 	1, 0, 0, 0, 14, 0, 0, 10, 22, 20, 0, 0, 0, 0, 0, 13, 0, 5, 0, 0, 9, 0, 2, 0,
 	7, 0, 0, 0, 0, 0, 0, 0, 0, 4, 18, 0, 0, 0, 0, 8,
 }}
-var hStartCacheReportInput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hDzfy = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 9, 0, 5, 8, 4, 3, 0, 0,
 	0, 0, 1, 0, 0, 7, 0, 2,
 }}
-var hUpdateNFSFileShareInput = smithy.MemberHash{Seed: 101, Slots: []uint16{
+var haLD5 = smithy.MemberHash{Seed: 101, Slots: []uint16{
 	3, 14, 0, 0, 0, 0, 9, 7, 0, 1, 15, 13, 8, 16, 0, 0, 0, 6, 0, 4, 2, 0, 0, 0,
 	10, 0, 0, 11, 12, 0, 0, 5,
 }}
-var hUpdateSMBFileShareInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h1aeH = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 3, 0, 2, 0, 0, 10, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 14,
 	19, 0, 0, 0, 5, 0, 7, 0, 0, 0, 0, 0, 0, 0, 6, 20, 13, 0, 18, 0, 0, 0, 1, 0,
 	0, 0, 0, 11, 8, 0, 0, 0, 0, 12, 16, 9, 0, 0, 0, 4,
 }}
 
-var sActivateGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateGateway, Type: smithy.ShapeTypeOperation, Ext: &eActivateGateway})
-var sAddCache = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddCache, Type: smithy.ShapeTypeOperation, Ext: &eAddCache})
-var sAddTagsToResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsToResource, Type: smithy.ShapeTypeOperation, Ext: &eAddTagsToResource})
-var sAddUploadBuffer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddUploadBuffer, Type: smithy.ShapeTypeOperation, Ext: &eAddUploadBuffer})
-var sAddWorkingStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddWorkingStorage, Type: smithy.ShapeTypeOperation, Ext: &eAddWorkingStorage})
-var sAssignTapePool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssignTapePool, Type: smithy.ShapeTypeOperation, Ext: &eAssignTapePool})
-var sAssociateFileSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateFileSystem, Type: smithy.ShapeTypeOperation, Ext: &eAssociateFileSystem})
-var sAttachVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachVolume, Type: smithy.ShapeTypeOperation, Ext: &eAttachVolume})
-var sCancelArchival = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelArchival, Type: smithy.ShapeTypeOperation, Ext: &eCancelArchival})
-var sCancelCacheReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelCacheReport, Type: smithy.ShapeTypeOperation, Ext: &eCancelCacheReport})
-var sCancelRetrieval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelRetrieval, Type: smithy.ShapeTypeOperation, Ext: &eCancelRetrieval})
-var sCreateCachediSCSIVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCachediSCSIVolume, Type: smithy.ShapeTypeOperation, Ext: &eCreateCachediSCSIVolume})
-var sCreateNFSFileShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNFSFileShare, Type: smithy.ShapeTypeOperation, Ext: &eCreateNFSFileShare})
-var sCreateSMBFileShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSMBFileShare, Type: smithy.ShapeTypeOperation, Ext: &eCreateSMBFileShare})
-var sCreateSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSnapshot, Type: smithy.ShapeTypeOperation, Ext: &eCreateSnapshot})
-var sCreateSnapshotFromVolumeRecoveryPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSnapshotFromVolumeRecoveryPoint, Type: smithy.ShapeTypeOperation, Ext: &eCreateSnapshotFromVolumeRecoveryPoint})
-var sCreateStorediSCSIVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStorediSCSIVolume, Type: smithy.ShapeTypeOperation, Ext: &eCreateStorediSCSIVolume})
-var sCreateTapePool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTapePool, Type: smithy.ShapeTypeOperation, Ext: &eCreateTapePool})
-var sCreateTapes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTapes, Type: smithy.ShapeTypeOperation, Ext: &eCreateTapes})
-var sCreateTapeWithBarcode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTapeWithBarcode, Type: smithy.ShapeTypeOperation, Ext: &eCreateTapeWithBarcode})
-var sDeleteAutomaticTapeCreationPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAutomaticTapeCreationPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAutomaticTapeCreationPolicy})
-var sDeleteBandwidthRateLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBandwidthRateLimit, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBandwidthRateLimit})
-var sDeleteCacheReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCacheReport, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCacheReport})
-var sDeleteChapCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChapCredentials, Type: smithy.ShapeTypeOperation, Ext: &eDeleteChapCredentials})
-var sDeleteFileShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFileShare, Type: smithy.ShapeTypeOperation, Ext: &eDeleteFileShare})
-var sDeleteGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGateway, Type: smithy.ShapeTypeOperation, Ext: &eDeleteGateway})
-var sDeleteSnapshotSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSnapshotSchedule, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSnapshotSchedule})
-var sDeleteTape = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTape, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTape})
-var sDeleteTapeArchive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTapeArchive, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTapeArchive})
-var sDeleteTapePool = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTapePool, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTapePool})
-var sDeleteVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVolume, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVolume})
-var sDescribeAvailabilityMonitorTest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAvailabilityMonitorTest, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAvailabilityMonitorTest})
-var sDescribeBandwidthRateLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBandwidthRateLimit, Type: smithy.ShapeTypeOperation, Ext: &eDescribeBandwidthRateLimit})
-var sDescribeBandwidthRateLimitSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBandwidthRateLimitSchedule, Type: smithy.ShapeTypeOperation, Ext: &eDescribeBandwidthRateLimitSchedule})
-var sDescribeCache = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCache, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCache})
-var sDescribeCachediSCSIVolumes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCachediSCSIVolumes, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCachediSCSIVolumes})
-var sDescribeCacheReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCacheReport, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCacheReport})
-var sDescribeChapCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeChapCredentials, Type: smithy.ShapeTypeOperation, Ext: &eDescribeChapCredentials})
-var sDescribeFileSystemAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFileSystemAssociations, Type: smithy.ShapeTypeOperation, Ext: &eDescribeFileSystemAssociations})
-var sDescribeGatewayInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGatewayInformation, Type: smithy.ShapeTypeOperation, Ext: &eDescribeGatewayInformation})
-var sDescribeMaintenanceStartTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMaintenanceStartTime, Type: smithy.ShapeTypeOperation, Ext: &eDescribeMaintenanceStartTime})
-var sDescribeNFSFileShares = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNFSFileShares, Type: smithy.ShapeTypeOperation, Ext: &eDescribeNFSFileShares})
-var sDescribeSMBFileShares = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSMBFileShares, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSMBFileShares})
-var sDescribeSMBSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSMBSettings, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSMBSettings})
-var sDescribeSnapshotSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSnapshotSchedule, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSnapshotSchedule})
-var sDescribeStorediSCSIVolumes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeStorediSCSIVolumes, Type: smithy.ShapeTypeOperation, Ext: &eDescribeStorediSCSIVolumes})
-var sDescribeTapeArchives = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTapeArchives, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTapeArchives})
-var sDescribeTapeRecoveryPoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTapeRecoveryPoints, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTapeRecoveryPoints})
-var sDescribeTapes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTapes, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTapes})
-var sDescribeUploadBuffer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUploadBuffer, Type: smithy.ShapeTypeOperation, Ext: &eDescribeUploadBuffer})
-var sDescribeVTLDevices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVTLDevices, Type: smithy.ShapeTypeOperation, Ext: &eDescribeVTLDevices})
-var sDescribeWorkingStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkingStorage, Type: smithy.ShapeTypeOperation, Ext: &eDescribeWorkingStorage})
-var sDetachVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachVolume, Type: smithy.ShapeTypeOperation, Ext: &eDetachVolume})
-var sDisableGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableGateway, Type: smithy.ShapeTypeOperation, Ext: &eDisableGateway})
-var sDisassociateFileSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateFileSystem, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateFileSystem})
-var sEvictFilesFailingUpload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvictFilesFailingUpload, Type: smithy.ShapeTypeOperation, Ext: &eEvictFilesFailingUpload})
-var sJoinDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJoinDomain, Type: smithy.ShapeTypeOperation, Ext: &eJoinDomain})
-var sListAutomaticTapeCreationPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAutomaticTapeCreationPolicies, Type: smithy.ShapeTypeOperation, Ext: &eListAutomaticTapeCreationPolicies})
-var sListCacheReports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCacheReports, Type: smithy.ShapeTypeOperation, Ext: &eListCacheReports})
-var sListFileShares = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFileShares, Type: smithy.ShapeTypeOperation, Ext: &eListFileShares})
-var sListFileSystemAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFileSystemAssociations, Type: smithy.ShapeTypeOperation, Ext: &eListFileSystemAssociations})
-var sListGateways = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGateways, Type: smithy.ShapeTypeOperation, Ext: &eListGateways})
-var sListLocalDisks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLocalDisks, Type: smithy.ShapeTypeOperation, Ext: &eListLocalDisks})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTapePools = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTapePools, Type: smithy.ShapeTypeOperation, Ext: &eListTapePools})
-var sListTapes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTapes, Type: smithy.ShapeTypeOperation, Ext: &eListTapes})
-var sListVolumeInitiators = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVolumeInitiators, Type: smithy.ShapeTypeOperation, Ext: &eListVolumeInitiators})
-var sListVolumeRecoveryPoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVolumeRecoveryPoints, Type: smithy.ShapeTypeOperation, Ext: &eListVolumeRecoveryPoints})
-var sListVolumes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVolumes, Type: smithy.ShapeTypeOperation, Ext: &eListVolumes})
-var sNotifyWhenUploaded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyWhenUploaded, Type: smithy.ShapeTypeOperation, Ext: &eNotifyWhenUploaded})
-var sRefreshCache = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshCache, Type: smithy.ShapeTypeOperation, Ext: &eRefreshCache})
-var sRemoveTagsFromResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsFromResource, Type: smithy.ShapeTypeOperation, Ext: &eRemoveTagsFromResource})
-var sResetCache = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetCache, Type: smithy.ShapeTypeOperation, Ext: &eResetCache})
-var sRetrieveTapeArchive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetrieveTapeArchive, Type: smithy.ShapeTypeOperation, Ext: &eRetrieveTapeArchive})
-var sRetrieveTapeRecoveryPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetrieveTapeRecoveryPoint, Type: smithy.ShapeTypeOperation, Ext: &eRetrieveTapeRecoveryPoint})
-var sSetLocalConsolePassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetLocalConsolePassword, Type: smithy.ShapeTypeOperation, Ext: &eSetLocalConsolePassword})
-var sSetSMBGuestPassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetSMBGuestPassword, Type: smithy.ShapeTypeOperation, Ext: &eSetSMBGuestPassword})
-var sShutdownGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShutdownGateway, Type: smithy.ShapeTypeOperation, Ext: &eShutdownGateway})
-var sStartAvailabilityMonitorTest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAvailabilityMonitorTest, Type: smithy.ShapeTypeOperation, Ext: &eStartAvailabilityMonitorTest})
-var sStartCacheReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCacheReport, Type: smithy.ShapeTypeOperation, Ext: &eStartCacheReport})
-var sStartGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartGateway, Type: smithy.ShapeTypeOperation, Ext: &eStartGateway})
-var sUpdateAutomaticTapeCreationPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAutomaticTapeCreationPolicy, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAutomaticTapeCreationPolicy})
-var sUpdateBandwidthRateLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBandwidthRateLimit, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBandwidthRateLimit})
-var sUpdateBandwidthRateLimitSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBandwidthRateLimitSchedule, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBandwidthRateLimitSchedule})
-var sUpdateChapCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChapCredentials, Type: smithy.ShapeTypeOperation, Ext: &eUpdateChapCredentials})
-var sUpdateFileSystemAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFileSystemAssociation, Type: smithy.ShapeTypeOperation, Ext: &eUpdateFileSystemAssociation})
-var sUpdateGatewayInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGatewayInformation, Type: smithy.ShapeTypeOperation, Ext: &eUpdateGatewayInformation})
-var sUpdateGatewaySoftwareNow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGatewaySoftwareNow, Type: smithy.ShapeTypeOperation, Ext: &eUpdateGatewaySoftwareNow})
-var sUpdateMaintenanceStartTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMaintenanceStartTime, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMaintenanceStartTime})
-var sUpdateNFSFileShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNFSFileShare, Type: smithy.ShapeTypeOperation, Ext: &eUpdateNFSFileShare})
-var sUpdateSMBFileShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBFileShare, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSMBFileShare})
-var sUpdateSMBFileShareVisibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBFileShareVisibility, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSMBFileShareVisibility})
-var sUpdateSMBLdapsSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBLdapsSettings, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSMBLdapsSettings})
-var sUpdateSMBLocalGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBLocalGroups, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSMBLocalGroups})
-var sUpdateSMBSecurityStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBSecurityStrategy, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSMBSecurityStrategy})
-var sUpdateSnapshotSchedule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSnapshotSchedule, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSnapshotSchedule})
-var sUpdateVTLDeviceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVTLDeviceType, Type: smithy.ShapeTypeOperation, Ext: &eUpdateVTLDeviceType})
-var s_StorageGateway_20130630 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StorageGateway_20130630, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_StorageGateway_20130630})
-var s_ActivationKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActivationKey, Type: smithy.ShapeTypeString, Ext: &e_ActivationKey})
-var sActiveDirectoryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActiveDirectoryStatus, Members: &mActiveDirectoryStatus, Type: smithy.ShapeTypeEnum, Ext: &eActiveDirectoryStatus})
-var sActiveDirectoryStatus_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActiveDirectoryStatus_ACCESS_DENIED})
-var sActiveDirectoryStatus_DETACHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DETACHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActiveDirectoryStatus_DETACHED})
-var sActiveDirectoryStatus_JOINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JOINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActiveDirectoryStatus_JOINED})
-var sActiveDirectoryStatus_JOINING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JOINING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActiveDirectoryStatus_JOINING})
-var sActiveDirectoryStatus_NETWORK_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NETWORK_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActiveDirectoryStatus_NETWORK_ERROR})
-var sActiveDirectoryStatus_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActiveDirectoryStatus_TIMEOUT})
-var sActiveDirectoryStatus_UNKNOWN_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActiveDirectoryStatus_UNKNOWN_ERROR})
-var sActiveDirectoryStatus_INSUFFICIENT_PERMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_PERMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActiveDirectoryStatus_INSUFFICIENT_PERMISSIONS})
-var s_AuditDestinationARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuditDestinationARN, Type: smithy.ShapeTypeString, Ext: &e_AuditDestinationARN})
-var s_Authentication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Authentication, Type: smithy.ShapeTypeString, Ext: &e_Authentication})
-var sAutomaticTapeCreationPolicyInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutomaticTapeCreationPolicyInfo, Members: &mAutomaticTapeCreationPolicyInfo, Type: smithy.ShapeTypeStructure, Ext: &eAutomaticTapeCreationPolicyInfo})
-var sAutomaticTapeCreationPolicyInfo_AutomaticTapeCreationRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutomaticTapeCreationRules", ID: &i_AutomaticTapeCreationRules, Members: &m_AutomaticTapeCreationRules, Type: smithy.ShapeTypeList, Ext: &eAutomaticTapeCreationPolicyInfo_AutomaticTapeCreationRules})
-var sAutomaticTapeCreationPolicyInfo_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eAutomaticTapeCreationPolicyInfo_GatewayARN})
-var s_AutomaticTapeCreationPolicyInfos = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutomaticTapeCreationPolicyInfos, Members: &m_AutomaticTapeCreationPolicyInfos, Type: smithy.ShapeTypeList, Ext: &e_AutomaticTapeCreationPolicyInfos})
-var s_AutomaticTapeCreationPolicyInfos_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAutomaticTapeCreationPolicyInfo, Members: &mAutomaticTapeCreationPolicyInfo, Type: smithy.ShapeTypeStructure, Ext: &e_AutomaticTapeCreationPolicyInfos_member})
-var sAutomaticTapeCreationRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutomaticTapeCreationRule, Members: &mAutomaticTapeCreationRule, Type: smithy.ShapeTypeStructure, Ext: &eAutomaticTapeCreationRule})
-var sAutomaticTapeCreationRule_TapeBarcodePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeBarcodePrefix", ID: &i_TapeBarcodePrefix, Type: smithy.ShapeTypeString, Ext: &eAutomaticTapeCreationRule_TapeBarcodePrefix})
-var sAutomaticTapeCreationRule_PoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolId", ID: &i_PoolId, Type: smithy.ShapeTypeString, Ext: &eAutomaticTapeCreationRule_PoolId})
-var sAutomaticTapeCreationRule_TapeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeSizeInBytes", ID: &i_TapeSize, Type: smithy.ShapeTypeLong, Ext: &eAutomaticTapeCreationRule_TapeSizeInBytes})
-var sAutomaticTapeCreationRule_MinimumNumTapes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinimumNumTapes", ID: &i_MinimumNumTapes, Type: smithy.ShapeTypeInteger, Ext: &eAutomaticTapeCreationRule_MinimumNumTapes})
-var sAutomaticTapeCreationRule_Worm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Worm", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eAutomaticTapeCreationRule_Worm})
-var s_AutomaticTapeCreationRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutomaticTapeCreationRules, Members: &m_AutomaticTapeCreationRules, Type: smithy.ShapeTypeList, Ext: &e_AutomaticTapeCreationRules})
-var s_AutomaticTapeCreationRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAutomaticTapeCreationRule, Members: &mAutomaticTapeCreationRule, Type: smithy.ShapeTypeStructure, Ext: &e_AutomaticTapeCreationRules_member})
-var sAutomaticUpdatePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutomaticUpdatePolicy, Members: &mAutomaticUpdatePolicy, Type: smithy.ShapeTypeEnum, Ext: &eAutomaticUpdatePolicy})
-var sAutomaticUpdatePolicy_ALL_VERSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL_VERSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomaticUpdatePolicy_ALL_VERSIONS})
-var sAutomaticUpdatePolicy_EMERGENCY_VERSIONS_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMERGENCY_VERSIONS_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomaticUpdatePolicy_EMERGENCY_VERSIONS_ONLY})
-var sAvailabilityMonitorTestStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAvailabilityMonitorTestStatus, Members: &mAvailabilityMonitorTestStatus, Type: smithy.ShapeTypeEnum, Ext: &eAvailabilityMonitorTestStatus})
-var sAvailabilityMonitorTestStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAvailabilityMonitorTestStatus_COMPLETE})
-var sAvailabilityMonitorTestStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAvailabilityMonitorTestStatus_FAILED})
-var sAvailabilityMonitorTestStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAvailabilityMonitorTestStatus_PENDING})
-var s_BandwidthDownloadRateLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BandwidthDownloadRateLimit, Type: smithy.ShapeTypeLong, Ext: &e_BandwidthDownloadRateLimit})
-var sBandwidthRateLimitInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBandwidthRateLimitInterval, Members: &mBandwidthRateLimitInterval, Type: smithy.ShapeTypeStructure, Ext: &eBandwidthRateLimitInterval})
-var sBandwidthRateLimitInterval_StartHourOfDay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartHourOfDay", ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &eBandwidthRateLimitInterval_StartHourOfDay})
-var sBandwidthRateLimitInterval_StartMinuteOfHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartMinuteOfHour", ID: &i_MinuteOfHour, Type: smithy.ShapeTypeInteger, Ext: &eBandwidthRateLimitInterval_StartMinuteOfHour})
-var sBandwidthRateLimitInterval_EndHourOfDay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndHourOfDay", ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &eBandwidthRateLimitInterval_EndHourOfDay})
-var sBandwidthRateLimitInterval_EndMinuteOfHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndMinuteOfHour", ID: &i_MinuteOfHour, Type: smithy.ShapeTypeInteger, Ext: &eBandwidthRateLimitInterval_EndMinuteOfHour})
-var sBandwidthRateLimitInterval_DaysOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DaysOfWeek", ID: &i_DaysOfWeek, Members: &m_DaysOfWeek, Type: smithy.ShapeTypeList, Ext: &eBandwidthRateLimitInterval_DaysOfWeek})
-var sBandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AverageUploadRateLimitInBitsPerSec", ID: &i_BandwidthUploadRateLimit, Type: smithy.ShapeTypeLong, Ext: &eBandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec})
-var sBandwidthRateLimitInterval_AverageDownloadRateLimitInBitsPerSec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AverageDownloadRateLimitInBitsPerSec", ID: &i_BandwidthDownloadRateLimit, Type: smithy.ShapeTypeLong, Ext: &eBandwidthRateLimitInterval_AverageDownloadRateLimitInBitsPerSec})
-var s_BandwidthRateLimitIntervals = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BandwidthRateLimitIntervals, Members: &m_BandwidthRateLimitIntervals, Type: smithy.ShapeTypeList, Ext: &e_BandwidthRateLimitIntervals})
-var s_BandwidthRateLimitIntervals_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBandwidthRateLimitInterval, Members: &mBandwidthRateLimitInterval, Type: smithy.ShapeTypeStructure, Ext: &e_BandwidthRateLimitIntervals_member})
-var s_BandwidthType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BandwidthType, Type: smithy.ShapeTypeString, Ext: &e_BandwidthType})
-var s_BandwidthUploadRateLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BandwidthUploadRateLimit, Type: smithy.ShapeTypeLong, Ext: &e_BandwidthUploadRateLimit})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_Boolean2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean2})
-var sCacheAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCacheAttributes, Members: &mCacheAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCacheAttributes})
-var sCacheAttributes_CacheStaleTimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheStaleTimeoutInSeconds", ID: &i_CacheStaleTimeoutInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eCacheAttributes_CacheStaleTimeoutInSeconds})
-var sCachediSCSIVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCachediSCSIVolume, Members: &mCachediSCSIVolume, Type: smithy.ShapeTypeStructure, Ext: &eCachediSCSIVolume})
-var sCachediSCSIVolume_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eCachediSCSIVolume_VolumeARN})
-var sCachediSCSIVolume_VolumeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeId", ID: &i_VolumeId, Type: smithy.ShapeTypeString, Ext: &eCachediSCSIVolume_VolumeId})
-var sCachediSCSIVolume_VolumeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeType", ID: &i_VolumeType, Type: smithy.ShapeTypeString, Ext: &eCachediSCSIVolume_VolumeType})
-var sCachediSCSIVolume_VolumeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeStatus", ID: &i_VolumeStatus, Type: smithy.ShapeTypeString, Ext: &eCachediSCSIVolume_VolumeStatus})
-var sCachediSCSIVolume_VolumeAttachmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeAttachmentStatus", ID: &i_VolumeAttachmentStatus, Type: smithy.ShapeTypeString, Ext: &eCachediSCSIVolume_VolumeAttachmentStatus})
-var sCachediSCSIVolume_VolumeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeSizeInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eCachediSCSIVolume_VolumeSizeInBytes})
-var sCachediSCSIVolume_VolumeProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeProgress", ID: &i_DoubleObject, Type: smithy.ShapeTypeDouble, Ext: &eCachediSCSIVolume_VolumeProgress})
-var sCachediSCSIVolume_SourceSnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceSnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eCachediSCSIVolume_SourceSnapshotId})
-var sCachediSCSIVolume_VolumeiSCSIAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeiSCSIAttributes", ID: &iVolumeiSCSIAttributes, Members: &mVolumeiSCSIAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCachediSCSIVolume_VolumeiSCSIAttributes})
-var sCachediSCSIVolume_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &i_CreatedDate, Type: smithy.ShapeTypeTimestamp, Ext: &eCachediSCSIVolume_CreatedDate})
-var sCachediSCSIVolume_VolumeUsedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeUsedInBytes", ID: &i_VolumeUsedInBytes, Type: smithy.ShapeTypeLong, Ext: &eCachediSCSIVolume_VolumeUsedInBytes})
-var sCachediSCSIVolume_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eCachediSCSIVolume_KMSKey})
-var sCachediSCSIVolume_TargetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetName", ID: &i_TargetName, Type: smithy.ShapeTypeString, Ext: &eCachediSCSIVolume_TargetName})
-var s_CachediSCSIVolumes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CachediSCSIVolumes, Members: &m_CachediSCSIVolumes, Type: smithy.ShapeTypeList, Ext: &e_CachediSCSIVolumes})
-var s_CachediSCSIVolumes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCachediSCSIVolume, Members: &mCachediSCSIVolume, Type: smithy.ShapeTypeStructure, Ext: &e_CachediSCSIVolumes_member})
-var s_CacheReportARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CacheReportARN, Type: smithy.ShapeTypeString, Ext: &e_CacheReportARN})
-var sCacheReportFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCacheReportFilter, Members: &mCacheReportFilter, Type: smithy.ShapeTypeStructure, Ext: &eCacheReportFilter})
-var sCacheReportFilter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &iCacheReportFilterName, Members: &mCacheReportFilterName, Type: smithy.ShapeTypeEnum, Ext: &eCacheReportFilter_Name})
-var sCacheReportFilter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_CacheReportFilterValues, Members: &m_CacheReportFilterValues, Type: smithy.ShapeTypeList, Ext: &eCacheReportFilter_Values})
-var s_CacheReportFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CacheReportFilterList, Members: &m_CacheReportFilterList, Type: smithy.ShapeTypeList, Ext: &e_CacheReportFilterList})
-var s_CacheReportFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCacheReportFilter, Members: &mCacheReportFilter, Type: smithy.ShapeTypeStructure, Ext: &e_CacheReportFilterList_member})
-var sCacheReportFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCacheReportFilterName, Members: &mCacheReportFilterName, Type: smithy.ShapeTypeEnum, Ext: &eCacheReportFilterName})
-var sCacheReportFilterName_UploadState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UploadState", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheReportFilterName_UploadState})
-var sCacheReportFilterName_UploadFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UploadFailureReason", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheReportFilterName_UploadFailureReason})
-var s_CacheReportFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CacheReportFilterValue, Type: smithy.ShapeTypeString, Ext: &e_CacheReportFilterValue})
-var s_CacheReportFilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CacheReportFilterValues, Members: &m_CacheReportFilterValues, Type: smithy.ShapeTypeList, Ext: &e_CacheReportFilterValues})
-var s_CacheReportFilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CacheReportFilterValue, Type: smithy.ShapeTypeString, Ext: &e_CacheReportFilterValues_member})
-var sCacheReportInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCacheReportInfo, Members: &mCacheReportInfo, Type: smithy.ShapeTypeStructure, Ext: &eCacheReportInfo})
-var sCacheReportInfo_CacheReportARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheReportARN", ID: &i_CacheReportARN, Type: smithy.ShapeTypeString, Ext: &eCacheReportInfo_CacheReportARN})
-var sCacheReportInfo_CacheReportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheReportStatus", ID: &iCacheReportStatus, Members: &mCacheReportStatus, Type: smithy.ShapeTypeEnum, Ext: &eCacheReportInfo_CacheReportStatus})
-var sCacheReportInfo_ReportCompletionPercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportCompletionPercent", ID: &i_ReportCompletionPercent, Type: smithy.ShapeTypeInteger, Ext: &eCacheReportInfo_ReportCompletionPercent})
-var sCacheReportInfo_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eCacheReportInfo_EndTime})
-var sCacheReportInfo_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &eCacheReportInfo_Role})
-var sCacheReportInfo_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eCacheReportInfo_FileShareARN})
-var sCacheReportInfo_LocationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationARN", ID: &i_LocationARN, Type: smithy.ShapeTypeString, Ext: &eCacheReportInfo_LocationARN})
-var sCacheReportInfo_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eCacheReportInfo_StartTime})
-var sCacheReportInfo_InclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InclusionFilters", ID: &i_CacheReportFilterList, Members: &m_CacheReportFilterList, Type: smithy.ShapeTypeList, Ext: &eCacheReportInfo_InclusionFilters})
-var sCacheReportInfo_ExclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExclusionFilters", ID: &i_CacheReportFilterList, Members: &m_CacheReportFilterList, Type: smithy.ShapeTypeList, Ext: &eCacheReportInfo_ExclusionFilters})
-var sCacheReportInfo_ReportName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportName", ID: &i_CacheReportName, Type: smithy.ShapeTypeString, Ext: &eCacheReportInfo_ReportName})
-var sCacheReportInfo_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCacheReportInfo_Tags})
-var s_CacheReportList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CacheReportList, Members: &m_CacheReportList, Type: smithy.ShapeTypeList, Ext: &e_CacheReportList})
-var s_CacheReportList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCacheReportInfo, Members: &mCacheReportInfo, Type: smithy.ShapeTypeStructure, Ext: &e_CacheReportList_member})
-var s_CacheReportName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CacheReportName, Type: smithy.ShapeTypeString, Ext: &e_CacheReportName})
-var sCacheReportStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCacheReportStatus, Members: &mCacheReportStatus, Type: smithy.ShapeTypeEnum, Ext: &eCacheReportStatus})
-var sCacheReportStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheReportStatus_IN_PROGRESS})
-var sCacheReportStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheReportStatus_COMPLETED})
-var sCacheReportStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheReportStatus_CANCELED})
-var sCacheReportStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheReportStatus_FAILED})
-var sCacheReportStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCacheReportStatus_ERROR})
-var s_CacheStaleTimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CacheStaleTimeoutInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_CacheStaleTimeoutInSeconds})
-var sCaseSensitivity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCaseSensitivity, Members: &mCaseSensitivity, Type: smithy.ShapeTypeEnum, Ext: &eCaseSensitivity})
-var sCaseSensitivity_ClientSpecified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientSpecified", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCaseSensitivity_ClientSpecified})
-var sCaseSensitivity_CaseSensitive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CaseSensitive", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCaseSensitivity_CaseSensitive})
-var s_ChapCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChapCredentials, Members: &m_ChapCredentials, Type: smithy.ShapeTypeList, Ext: &e_ChapCredentials})
-var s_ChapCredentials_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChapInfo, Members: &mChapInfo, Type: smithy.ShapeTypeStructure, Ext: &e_ChapCredentials_member})
-var sChapInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChapInfo, Members: &mChapInfo, Type: smithy.ShapeTypeStructure, Ext: &eChapInfo})
-var sChapInfo_TargetARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetARN", ID: &i_TargetARN, Type: smithy.ShapeTypeString, Ext: &eChapInfo_TargetARN})
-var sChapInfo_SecretToAuthenticateInitiator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretToAuthenticateInitiator", ID: &i_ChapSecret, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eChapInfo_SecretToAuthenticateInitiator})
-var sChapInfo_InitiatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiatorName", ID: &i_IqnName, Type: smithy.ShapeTypeString, Ext: &eChapInfo_InitiatorName})
-var sChapInfo_SecretToAuthenticateTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretToAuthenticateTarget", ID: &i_ChapSecret, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eChapInfo_SecretToAuthenticateTarget})
-var s_ChapSecret = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChapSecret, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_ChapSecret})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var s_CloudWatchLogGroupARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchLogGroupARN, Type: smithy.ShapeTypeString, Ext: &e_CloudWatchLogGroupARN})
-var s_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreatedDate, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreatedDate})
-var s_DayOfMonth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DayOfMonth, Type: smithy.ShapeTypeInteger, Ext: &e_DayOfMonth})
-var s_DayOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DayOfWeek, Type: smithy.ShapeTypeInteger, Ext: &e_DayOfWeek})
-var s_DaysOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DaysOfWeek, Members: &m_DaysOfWeek, Type: smithy.ShapeTypeList, Ext: &e_DaysOfWeek})
-var s_DaysOfWeek_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DayOfWeek, Type: smithy.ShapeTypeInteger, Ext: &e_DaysOfWeek_member})
-var s_DeprecationDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeprecationDate, Type: smithy.ShapeTypeString, Ext: &e_DeprecationDate})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var sDeviceiSCSIAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeviceiSCSIAttributes, Members: &mDeviceiSCSIAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDeviceiSCSIAttributes})
-var sDeviceiSCSIAttributes_TargetARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetARN", ID: &i_TargetARN, Type: smithy.ShapeTypeString, Ext: &eDeviceiSCSIAttributes_TargetARN})
-var sDeviceiSCSIAttributes_NetworkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkInterfaceId", ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &eDeviceiSCSIAttributes_NetworkInterfaceId})
-var sDeviceiSCSIAttributes_NetworkInterfacePort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkInterfacePort", ID: &i_integer, Type: smithy.ShapeTypeInteger, Ext: &eDeviceiSCSIAttributes_NetworkInterfacePort})
-var sDeviceiSCSIAttributes_ChapEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChapEnabled", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eDeviceiSCSIAttributes_ChapEnabled})
-var s_DeviceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceType, Type: smithy.ShapeTypeString, Ext: &e_DeviceType})
-var sDisk = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisk, Members: &mDisk, Type: smithy.ShapeTypeStructure, Ext: &eDisk})
-var sDisk_DiskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskId", ID: &i_DiskId, Type: smithy.ShapeTypeString, Ext: &eDisk_DiskId})
-var sDisk_DiskPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskPath", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDisk_DiskPath})
-var sDisk_DiskNode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskNode", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDisk_DiskNode})
-var sDisk_DiskStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskStatus", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDisk_DiskStatus})
-var sDisk_DiskSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskSizeInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDisk_DiskSizeInBytes})
-var sDisk_DiskAllocationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskAllocationType", ID: &i_DiskAllocationType, Type: smithy.ShapeTypeString, Ext: &eDisk_DiskAllocationType})
-var sDisk_DiskAllocationResource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskAllocationResource", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDisk_DiskAllocationResource})
-var sDisk_DiskAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskAttributeList", ID: &i_DiskAttributeList, Members: &m_DiskAttributeList, Type: smithy.ShapeTypeList, Ext: &eDisk_DiskAttributeList})
-var s_DiskAllocationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiskAllocationType, Type: smithy.ShapeTypeString, Ext: &e_DiskAllocationType})
-var s_DiskAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiskAttribute, Type: smithy.ShapeTypeString, Ext: &e_DiskAttribute})
-var s_DiskAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiskAttributeList, Members: &m_DiskAttributeList, Type: smithy.ShapeTypeList, Ext: &e_DiskAttributeList})
-var s_DiskAttributeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DiskAttribute, Type: smithy.ShapeTypeString, Ext: &e_DiskAttributeList_member})
-var s_DiskId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiskId, Type: smithy.ShapeTypeString, Ext: &e_DiskId})
-var s_DiskIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiskIds, Members: &m_DiskIds, Type: smithy.ShapeTypeList, Ext: &e_DiskIds})
-var s_DiskIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DiskId, Type: smithy.ShapeTypeString, Ext: &e_DiskIds_member})
-var s_Disks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Disks, Members: &m_Disks, Type: smithy.ShapeTypeList, Ext: &e_Disks})
-var s_Disks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDisk, Members: &mDisk, Type: smithy.ShapeTypeStructure, Ext: &e_Disks_member})
-var s_DNSHostName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DNSHostName, Type: smithy.ShapeTypeString, Ext: &e_DNSHostName})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var s_DomainUserName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainUserName, Type: smithy.ShapeTypeString, Ext: &e_DomainUserName})
-var s_DomainUserPassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainUserPassword, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_DomainUserPassword})
-var s_double = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_double, Type: smithy.ShapeTypeDouble, Ext: &e_double})
-var s_DoubleObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DoubleObject, Type: smithy.ShapeTypeDouble, Ext: &e_DoubleObject})
-var s_Ec2InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ec2InstanceId, Type: smithy.ShapeTypeString, Ext: &e_Ec2InstanceId})
-var s_Ec2InstanceRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ec2InstanceRegion, Type: smithy.ShapeTypeString, Ext: &e_Ec2InstanceRegion})
-var sEncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionType})
-var sEncryptionType_SseS3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SseS3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionType_SseS3})
-var sEncryptionType_SseKms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SseKms", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionType_SseKms})
-var sEncryptionType_DsseKms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DsseKms", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionType_DsseKms})
-var sEndpointNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointNetworkConfiguration, Members: &mEndpointNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEndpointNetworkConfiguration})
-var sEndpointNetworkConfiguration_IpAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpAddresses", ID: &i_IpAddressList, Members: &m_IpAddressList, Type: smithy.ShapeTypeList, Ext: &eEndpointNetworkConfiguration_IpAddresses})
-var s_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndpointType, Type: smithy.ShapeTypeString, Ext: &e_EndpointType})
-var sErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eErrorCode})
-var sErrorCode_ActivationKeyExpired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationKeyExpired", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_ActivationKeyExpired})
-var sErrorCode_ActivationKeyInvalid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationKeyInvalid", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_ActivationKeyInvalid})
-var sErrorCode_ActivationKeyNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationKeyNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_ActivationKeyNotFound})
-var sErrorCode_GatewayInternalError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayInternalError", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_GatewayInternalError})
-var sErrorCode_GatewayNotConnected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayNotConnected", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_GatewayNotConnected})
-var sErrorCode_GatewayNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_GatewayNotFound})
-var sErrorCode_GatewayProxyNetworkConnectionBusy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayProxyNetworkConnectionBusy", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_GatewayProxyNetworkConnectionBusy})
-var sErrorCode_AuthenticationFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationFailure", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_AuthenticationFailure})
-var sErrorCode_BandwidthThrottleScheduleNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BandwidthThrottleScheduleNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_BandwidthThrottleScheduleNotFound})
-var sErrorCode_Blocked = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blocked", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_Blocked})
-var sErrorCode_CannotExportSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CannotExportSnapshot", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_CannotExportSnapshot})
-var sErrorCode_ChapCredentialNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChapCredentialNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_ChapCredentialNotFound})
-var sErrorCode_DiskAlreadyAllocated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskAlreadyAllocated", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_DiskAlreadyAllocated})
-var sErrorCode_DiskDoesNotExist = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskDoesNotExist", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_DiskDoesNotExist})
-var sErrorCode_DiskSizeGreaterThanVolumeMaxSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskSizeGreaterThanVolumeMaxSize", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_DiskSizeGreaterThanVolumeMaxSize})
-var sErrorCode_DiskSizeLessThanVolumeSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskSizeLessThanVolumeSize", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_DiskSizeLessThanVolumeSize})
-var sErrorCode_DiskSizeNotGigAligned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskSizeNotGigAligned", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_DiskSizeNotGigAligned})
-var sErrorCode_DuplicateCertificateInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DuplicateCertificateInfo", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_DuplicateCertificateInfo})
-var sErrorCode_DuplicateSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DuplicateSchedule", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_DuplicateSchedule})
-var sErrorCode_EndpointNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_EndpointNotFound})
-var sErrorCode_IAMNotSupported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IAMNotSupported", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_IAMNotSupported})
-var sErrorCode_InitiatorInvalid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiatorInvalid", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_InitiatorInvalid})
-var sErrorCode_InitiatorNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiatorNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_InitiatorNotFound})
-var sErrorCode_InternalError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternalError", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_InternalError})
-var sErrorCode_InvalidGateway = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidGateway", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_InvalidGateway})
-var sErrorCode_InvalidEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidEndpoint", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_InvalidEndpoint})
-var sErrorCode_InvalidParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidParameters", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_InvalidParameters})
-var sErrorCode_InvalidSchedule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidSchedule", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_InvalidSchedule})
-var sErrorCode_LocalStorageLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocalStorageLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_LocalStorageLimitExceeded})
-var sErrorCode_LunAlreadyAllocated_ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LunAlreadyAllocated_", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_LunAlreadyAllocated_})
-var sErrorCode_LunInvalid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LunInvalid", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_LunInvalid})
-var sErrorCode_JoinDomainInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JoinDomainInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_JoinDomainInProgress})
-var sErrorCode_LdapsCertificateExpired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LdapsCertificateExpired", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_LdapsCertificateExpired})
-var sErrorCode_LdapsCertificateInvalid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LdapsCertificateInvalid", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_LdapsCertificateInvalid})
-var sErrorCode_LdapsCertificateNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LdapsCertificateNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_LdapsCertificateNotFound})
-var sErrorCode_MaximumContentLengthExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaximumContentLengthExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_MaximumContentLengthExceeded})
-var sErrorCode_MaximumTapeCartridgeCountExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaximumTapeCartridgeCountExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_MaximumTapeCartridgeCountExceeded})
-var sErrorCode_MaximumVolumeCountExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaximumVolumeCountExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_MaximumVolumeCountExceeded})
-var sErrorCode_NetworkConfigurationChanged = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfigurationChanged", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_NetworkConfigurationChanged})
-var sErrorCode_NoDisksAvailable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NoDisksAvailable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_NoDisksAvailable})
-var sErrorCode_NotImplemented = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotImplemented", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_NotImplemented})
-var sErrorCode_NotSupported = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotSupported", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_NotSupported})
-var sErrorCode_OperationAborted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationAborted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_OperationAborted})
-var sErrorCode_OutdatedGateway = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutdatedGateway", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_OutdatedGateway})
-var sErrorCode_ParametersNotImplemented = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParametersNotImplemented", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_ParametersNotImplemented})
-var sErrorCode_RegionInvalid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionInvalid", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_RegionInvalid})
-var sErrorCode_RequestTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestTimeout", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_RequestTimeout})
-var sErrorCode_ServiceUnavailable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceUnavailable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_ServiceUnavailable})
-var sErrorCode_SnapshotDeleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotDeleted", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_SnapshotDeleted})
-var sErrorCode_SnapshotIdInvalid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotIdInvalid", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_SnapshotIdInvalid})
-var sErrorCode_SnapshotInProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotInProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_SnapshotInProgress})
-var sErrorCode_SnapshotNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_SnapshotNotFound})
-var sErrorCode_SnapshotScheduleNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotScheduleNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_SnapshotScheduleNotFound})
-var sErrorCode_StagingAreaFull = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StagingAreaFull", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_StagingAreaFull})
-var sErrorCode_StorageFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageFailure", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_StorageFailure})
-var sErrorCode_TapeCartridgeNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeCartridgeNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_TapeCartridgeNotFound})
-var sErrorCode_TargetAlreadyExists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetAlreadyExists", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_TargetAlreadyExists})
-var sErrorCode_TargetInvalid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetInvalid", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_TargetInvalid})
-var sErrorCode_TargetNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_TargetNotFound})
-var sErrorCode_UnauthorizedOperation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnauthorizedOperation", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_UnauthorizedOperation})
-var sErrorCode_VolumeAlreadyExists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeAlreadyExists", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_VolumeAlreadyExists})
-var sErrorCode_VolumeIdInvalid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeIdInvalid", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_VolumeIdInvalid})
-var sErrorCode_VolumeInUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeInUse", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_VolumeInUse})
-var sErrorCode_VolumeNotFound = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeNotFound", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_VolumeNotFound})
-var sErrorCode_VolumeNotReady = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeNotReady", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_VolumeNotReady})
-var s_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorDetails, Members: &m_errorDetails, Type: smithy.ShapeTypeMap, Ext: &e_errorDetails})
-var s_errorDetails_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_errorDetails_key})
-var s_errorDetails_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_errorDetails_value})
-var s_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &e_FileShareARN})
-var s_FileShareARNList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileShareARNList, Members: &m_FileShareARNList, Type: smithy.ShapeTypeList, Ext: &e_FileShareARNList})
-var s_FileShareARNList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &e_FileShareARNList_member})
-var s_FileShareClientList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileShareClientList, Members: &m_FileShareClientList, Type: smithy.ShapeTypeList, Ext: &e_FileShareClientList})
-var s_FileShareClientList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Ipv4OrIpv6AddressCIDR, Type: smithy.ShapeTypeString, Ext: &e_FileShareClientList_member})
-var s_FileShareId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileShareId, Type: smithy.ShapeTypeString, Ext: &e_FileShareId})
-var sFileShareInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileShareInfo, Members: &mFileShareInfo, Type: smithy.ShapeTypeStructure, Ext: &eFileShareInfo})
-var sFileShareInfo_FileShareType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareType", ID: &iFileShareType, Members: &mFileShareType, Type: smithy.ShapeTypeEnum, Ext: &eFileShareInfo_FileShareType})
-var sFileShareInfo_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eFileShareInfo_FileShareARN})
-var sFileShareInfo_FileShareId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareId", ID: &i_FileShareId, Type: smithy.ShapeTypeString, Ext: &eFileShareInfo_FileShareId})
-var sFileShareInfo_FileShareStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareStatus", ID: &i_FileShareStatus, Type: smithy.ShapeTypeString, Ext: &eFileShareInfo_FileShareStatus})
-var sFileShareInfo_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eFileShareInfo_GatewayARN})
-var s_FileShareInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileShareInfoList, Members: &m_FileShareInfoList, Type: smithy.ShapeTypeList, Ext: &e_FileShareInfoList})
-var s_FileShareInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFileShareInfo, Members: &mFileShareInfo, Type: smithy.ShapeTypeStructure, Ext: &e_FileShareInfoList_member})
-var s_FileShareName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileShareName, Type: smithy.ShapeTypeString, Ext: &e_FileShareName})
-var s_FileShareStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileShareStatus, Type: smithy.ShapeTypeString, Ext: &e_FileShareStatus})
-var sFileShareType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileShareType, Members: &mFileShareType, Type: smithy.ShapeTypeEnum, Ext: &eFileShareType})
-var sFileShareType_NFS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileShareType_NFS})
-var sFileShareType_SMB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileShareType_SMB})
-var s_FileSystemAssociationARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSystemAssociationARN, Type: smithy.ShapeTypeString, Ext: &e_FileSystemAssociationARN})
-var s_FileSystemAssociationARNList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSystemAssociationARNList, Members: &m_FileSystemAssociationARNList, Type: smithy.ShapeTypeList, Ext: &e_FileSystemAssociationARNList})
-var s_FileSystemAssociationARNList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FileSystemAssociationARN, Type: smithy.ShapeTypeString, Ext: &e_FileSystemAssociationARNList_member})
-var s_FileSystemAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSystemAssociationId, Type: smithy.ShapeTypeString, Ext: &e_FileSystemAssociationId})
-var sFileSystemAssociationInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileSystemAssociationInfo, Members: &mFileSystemAssociationInfo, Type: smithy.ShapeTypeStructure, Ext: &eFileSystemAssociationInfo})
-var sFileSystemAssociationInfo_FileSystemAssociationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationARN", ID: &i_FileSystemAssociationARN, Type: smithy.ShapeTypeString, Ext: &eFileSystemAssociationInfo_FileSystemAssociationARN})
-var sFileSystemAssociationInfo_LocationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationARN", ID: &i_FileSystemLocationARN, Type: smithy.ShapeTypeString, Ext: &eFileSystemAssociationInfo_LocationARN})
-var sFileSystemAssociationInfo_FileSystemAssociationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationStatus", ID: &i_FileSystemAssociationStatus, Type: smithy.ShapeTypeString, Ext: &eFileSystemAssociationInfo_FileSystemAssociationStatus})
-var sFileSystemAssociationInfo_AuditDestinationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuditDestinationARN", ID: &i_AuditDestinationARN, Type: smithy.ShapeTypeString, Ext: &eFileSystemAssociationInfo_AuditDestinationARN})
-var sFileSystemAssociationInfo_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eFileSystemAssociationInfo_GatewayARN})
-var sFileSystemAssociationInfo_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eFileSystemAssociationInfo_Tags})
-var sFileSystemAssociationInfo_CacheAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheAttributes", ID: &iCacheAttributes, Members: &mCacheAttributes, Type: smithy.ShapeTypeStructure, Ext: &eFileSystemAssociationInfo_CacheAttributes})
-var sFileSystemAssociationInfo_EndpointNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointNetworkConfiguration", ID: &iEndpointNetworkConfiguration, Members: &mEndpointNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eFileSystemAssociationInfo_EndpointNetworkConfiguration})
-var sFileSystemAssociationInfo_FileSystemAssociationStatusDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationStatusDetails", ID: &i_FileSystemAssociationStatusDetails, Members: &m_FileSystemAssociationStatusDetails, Type: smithy.ShapeTypeList, Ext: &eFileSystemAssociationInfo_FileSystemAssociationStatusDetails})
-var s_FileSystemAssociationInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSystemAssociationInfoList, Members: &m_FileSystemAssociationInfoList, Type: smithy.ShapeTypeList, Ext: &e_FileSystemAssociationInfoList})
-var s_FileSystemAssociationInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFileSystemAssociationInfo, Members: &mFileSystemAssociationInfo, Type: smithy.ShapeTypeStructure, Ext: &e_FileSystemAssociationInfoList_member})
-var s_FileSystemAssociationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSystemAssociationStatus, Type: smithy.ShapeTypeString, Ext: &e_FileSystemAssociationStatus})
-var sFileSystemAssociationStatusDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileSystemAssociationStatusDetail, Members: &mFileSystemAssociationStatusDetail, Type: smithy.ShapeTypeStructure, Ext: &eFileSystemAssociationStatusDetail})
-var sFileSystemAssociationStatusDetail_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_FileSystemAssociationSyncErrorCode, Type: smithy.ShapeTypeString, Ext: &eFileSystemAssociationStatusDetail_ErrorCode})
-var s_FileSystemAssociationStatusDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSystemAssociationStatusDetails, Members: &m_FileSystemAssociationStatusDetails, Type: smithy.ShapeTypeList, Ext: &e_FileSystemAssociationStatusDetails})
-var s_FileSystemAssociationStatusDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFileSystemAssociationStatusDetail, Members: &mFileSystemAssociationStatusDetail, Type: smithy.ShapeTypeStructure, Ext: &e_FileSystemAssociationStatusDetails_member})
-var sFileSystemAssociationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileSystemAssociationSummary, Members: &mFileSystemAssociationSummary, Type: smithy.ShapeTypeStructure, Ext: &eFileSystemAssociationSummary})
-var sFileSystemAssociationSummary_FileSystemAssociationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationId", ID: &i_FileSystemAssociationId, Type: smithy.ShapeTypeString, Ext: &eFileSystemAssociationSummary_FileSystemAssociationId})
-var sFileSystemAssociationSummary_FileSystemAssociationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationARN", ID: &i_FileSystemAssociationARN, Type: smithy.ShapeTypeString, Ext: &eFileSystemAssociationSummary_FileSystemAssociationARN})
-var sFileSystemAssociationSummary_FileSystemAssociationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationStatus", ID: &i_FileSystemAssociationStatus, Type: smithy.ShapeTypeString, Ext: &eFileSystemAssociationSummary_FileSystemAssociationStatus})
-var sFileSystemAssociationSummary_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eFileSystemAssociationSummary_GatewayARN})
-var s_FileSystemAssociationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSystemAssociationSummaryList, Members: &m_FileSystemAssociationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_FileSystemAssociationSummaryList})
-var s_FileSystemAssociationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFileSystemAssociationSummary, Members: &mFileSystemAssociationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_FileSystemAssociationSummaryList_member})
-var s_FileSystemAssociationSyncErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSystemAssociationSyncErrorCode, Type: smithy.ShapeTypeString, Ext: &e_FileSystemAssociationSyncErrorCode})
-var s_FileSystemLocationARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileSystemLocationARN, Type: smithy.ShapeTypeString, Ext: &e_FileSystemLocationARN})
-var s_Folder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Folder, Type: smithy.ShapeTypeString, Ext: &e_Folder})
-var s_FolderList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FolderList, Members: &m_FolderList, Type: smithy.ShapeTypeList, Ext: &e_FolderList})
-var s_FolderList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Folder, Type: smithy.ShapeTypeString, Ext: &e_FolderList_member})
-var s_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &e_GatewayARN})
-var sGatewayCapacity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGatewayCapacity, Members: &mGatewayCapacity, Type: smithy.ShapeTypeEnum, Ext: &eGatewayCapacity})
-var sGatewayCapacity_Small = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Small", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGatewayCapacity_Small})
-var sGatewayCapacity_Medium = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Medium", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGatewayCapacity_Medium})
-var sGatewayCapacity_Large = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Large", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGatewayCapacity_Large})
-var s_GatewayId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &e_GatewayId})
-var sGatewayInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGatewayInfo, Members: &mGatewayInfo, Type: smithy.ShapeTypeStructure, Ext: &eGatewayInfo})
-var sGatewayInfo_GatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eGatewayInfo_GatewayId})
-var sGatewayInfo_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eGatewayInfo_GatewayARN})
-var sGatewayInfo_GatewayType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayType", ID: &i_GatewayType, Type: smithy.ShapeTypeString, Ext: &eGatewayInfo_GatewayType})
-var sGatewayInfo_GatewayOperationalState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayOperationalState", ID: &i_GatewayOperationalState, Type: smithy.ShapeTypeString, Ext: &eGatewayInfo_GatewayOperationalState})
-var sGatewayInfo_GatewayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayName", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGatewayInfo_GatewayName})
-var sGatewayInfo_Ec2InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ec2InstanceId", ID: &i_Ec2InstanceId, Type: smithy.ShapeTypeString, Ext: &eGatewayInfo_Ec2InstanceId})
-var sGatewayInfo_Ec2InstanceRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ec2InstanceRegion", ID: &i_Ec2InstanceRegion, Type: smithy.ShapeTypeString, Ext: &eGatewayInfo_Ec2InstanceRegion})
-var sGatewayInfo_HostEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostEnvironment", ID: &iHostEnvironment, Members: &mHostEnvironment, Type: smithy.ShapeTypeEnum, Ext: &eGatewayInfo_HostEnvironment})
-var sGatewayInfo_HostEnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostEnvironmentId", ID: &i_HostEnvironmentId, Type: smithy.ShapeTypeString, Ext: &eGatewayInfo_HostEnvironmentId})
-var sGatewayInfo_DeprecationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeprecationDate", ID: &i_DeprecationDate, Type: smithy.ShapeTypeString, Ext: &eGatewayInfo_DeprecationDate})
-var sGatewayInfo_SoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftwareVersion", ID: &i_SoftwareVersion, Type: smithy.ShapeTypeString, Ext: &eGatewayInfo_SoftwareVersion})
-var s_GatewayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayName, Type: smithy.ShapeTypeString, Ext: &e_GatewayName})
-var s_GatewayNetworkInterfaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayNetworkInterfaces, Members: &m_GatewayNetworkInterfaces, Type: smithy.ShapeTypeList, Ext: &e_GatewayNetworkInterfaces})
-var s_GatewayNetworkInterfaces_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNetworkInterface, Members: &mNetworkInterface, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &e_GatewayNetworkInterfaces_member})
-var s_GatewayOperationalState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayOperationalState, Type: smithy.ShapeTypeString, Ext: &e_GatewayOperationalState})
-var s_Gateways = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Gateways, Members: &m_Gateways, Type: smithy.ShapeTypeList, Ext: &e_Gateways})
-var s_Gateways_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGatewayInfo, Members: &mGatewayInfo, Type: smithy.ShapeTypeStructure, Ext: &e_Gateways_member})
-var s_GatewayState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayState, Type: smithy.ShapeTypeString, Ext: &e_GatewayState})
-var s_GatewayTimezone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayTimezone, Type: smithy.ShapeTypeString, Ext: &e_GatewayTimezone})
-var s_GatewayType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayType, Type: smithy.ShapeTypeString, Ext: &e_GatewayType})
-var s_Host = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Host, Type: smithy.ShapeTypeString, Ext: &e_Host})
-var sHostEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHostEnvironment, Members: &mHostEnvironment, Type: smithy.ShapeTypeEnum, Ext: &eHostEnvironment})
-var sHostEnvironment_VMWARE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VMWARE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHostEnvironment_VMWARE})
-var sHostEnvironment_HYPER_V = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HYPER_V", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHostEnvironment_HYPER_V})
-var sHostEnvironment_EC2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHostEnvironment_EC2})
-var sHostEnvironment_KVM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KVM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHostEnvironment_KVM})
-var sHostEnvironment_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHostEnvironment_OTHER})
-var sHostEnvironment_SNOWBALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNOWBALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHostEnvironment_SNOWBALL})
-var s_HostEnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HostEnvironmentId, Type: smithy.ShapeTypeString, Ext: &e_HostEnvironmentId})
-var s_Hosts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Hosts, Members: &m_Hosts, Type: smithy.ShapeTypeList, Ext: &e_Hosts})
-var s_Hosts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Host, Type: smithy.ShapeTypeString, Ext: &e_Hosts_member})
-var s_HourOfDay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &e_HourOfDay})
-var s_Initiator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Initiator, Type: smithy.ShapeTypeString, Ext: &e_Initiator})
-var s_Initiators = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Initiators, Members: &m_Initiators, Type: smithy.ShapeTypeList, Ext: &e_Initiators})
-var s_Initiators_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Initiator, Type: smithy.ShapeTypeString, Ext: &e_Initiators_member})
-var s_integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_integer, Type: smithy.ShapeTypeInteger, Ext: &e_integer})
-var sInternalServerError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerError, Members: &mInternalServerError, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerError})
-var sInternalServerError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInternalServerError_message})
-var sInternalServerError_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iStorageGatewayError, Members: &mStorageGatewayError, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerError_error})
-var sInvalidGatewayRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidGatewayRequestException, Members: &mInvalidGatewayRequestException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInvalidGatewayRequestException})
-var sInvalidGatewayRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInvalidGatewayRequestException_message})
-var sInvalidGatewayRequestException_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iStorageGatewayError, Members: &mStorageGatewayError, Type: smithy.ShapeTypeStructure, Ext: &eInvalidGatewayRequestException_error})
-var s_IpAddressList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpAddressList, Members: &m_IpAddressList, Type: smithy.ShapeTypeList, Ext: &e_IpAddressList})
-var s_IpAddressList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_IPV4Address, Type: smithy.ShapeTypeString, Ext: &e_IpAddressList_member})
-var s_IPV4Address = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IPV4Address, Type: smithy.ShapeTypeString, Ext: &e_IPV4Address})
-var s_Ipv4OrIpv6AddressCIDR = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv4OrIpv6AddressCIDR, Type: smithy.ShapeTypeString, Ext: &e_Ipv4OrIpv6AddressCIDR})
-var s_IqnName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IqnName, Type: smithy.ShapeTypeString, Ext: &e_IqnName})
-var s_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &e_KMSKey})
-var s_LastSoftwareUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastSoftwareUpdate, Type: smithy.ShapeTypeString, Ext: &e_LastSoftwareUpdate})
-var s_LdapsCaCertificateBundle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LdapsCaCertificateBundle, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_LdapsCaCertificateBundle})
-var sLdapTransport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLdapTransport, Members: &mLdapTransport, Type: smithy.ShapeTypeEnum, Ext: &eLdapTransport})
-var sLdapTransport_LDAP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LDAP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLdapTransport_LDAP})
-var sLdapTransport_LDAPS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LDAPS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLdapTransport_LDAPS})
-var s_LocalConsolePassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocalConsolePassword, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_LocalConsolePassword})
-var s_LocationARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocationARN, Type: smithy.ShapeTypeString, Ext: &e_LocationARN})
-var s_long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &e_long})
-var s_Marker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &e_Marker})
-var s_MediumChangerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediumChangerType, Type: smithy.ShapeTypeString, Ext: &e_MediumChangerType})
-var s_MinimumNumTapes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MinimumNumTapes, Type: smithy.ShapeTypeInteger, Ext: &e_MinimumNumTapes})
-var s_MinuteOfHour = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MinuteOfHour, Type: smithy.ShapeTypeInteger, Ext: &e_MinuteOfHour})
-var sNetworkInterface = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkInterface, Members: &mNetworkInterface, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eNetworkInterface})
-var sNetworkInterface_Ipv4Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv4Address", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eNetworkInterface_Ipv4Address})
-var sNetworkInterface_MacAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MacAddress", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eNetworkInterface_MacAddress})
-var sNetworkInterface_Ipv6Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv6Address", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eNetworkInterface_Ipv6Address})
-var s_NetworkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &e_NetworkInterfaceId})
-var s_NextUpdateAvailabilityDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextUpdateAvailabilityDate, Type: smithy.ShapeTypeString, Ext: &e_NextUpdateAvailabilityDate})
-var sNFSFileShareDefaults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNFSFileShareDefaults, Members: &mNFSFileShareDefaults, Type: smithy.ShapeTypeStructure, Ext: &eNFSFileShareDefaults})
-var sNFSFileShareDefaults_FileMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileMode", ID: &i_PermissionMode, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareDefaults_FileMode})
-var sNFSFileShareDefaults_DirectoryMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DirectoryMode", ID: &i_PermissionMode, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareDefaults_DirectoryMode})
-var sNFSFileShareDefaults_GroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupId", ID: &i_PermissionId, Type: smithy.ShapeTypeLong, Ext: &eNFSFileShareDefaults_GroupId})
-var sNFSFileShareDefaults_OwnerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerId", ID: &i_PermissionId, Type: smithy.ShapeTypeLong, Ext: &eNFSFileShareDefaults_OwnerId})
-var sNFSFileShareInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNFSFileShareInfo, Members: &mNFSFileShareInfo, Type: smithy.ShapeTypeStructure, Ext: &eNFSFileShareInfo})
-var sNFSFileShareInfo_NFSFileShareDefaults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFSFileShareDefaults", ID: &iNFSFileShareDefaults, Members: &mNFSFileShareDefaults, Type: smithy.ShapeTypeStructure, Ext: &eNFSFileShareInfo_NFSFileShareDefaults})
-var sNFSFileShareInfo_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_FileShareARN})
-var sNFSFileShareInfo_FileShareId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareId", ID: &i_FileShareId, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_FileShareId})
-var sNFSFileShareInfo_FileShareStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareStatus", ID: &i_FileShareStatus, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_FileShareStatus})
-var sNFSFileShareInfo_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_GatewayARN})
-var sNFSFileShareInfo_EncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eNFSFileShareInfo_EncryptionType})
-var sNFSFileShareInfo_KMSEncrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncrypted", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eNFSFileShareInfo_KMSEncrypted})
-var sNFSFileShareInfo_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_KMSKey})
-var sNFSFileShareInfo_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_Path})
-var sNFSFileShareInfo_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_Role})
-var sNFSFileShareInfo_LocationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationARN", ID: &i_LocationARN, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_LocationARN})
-var sNFSFileShareInfo_DefaultStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultStorageClass", ID: &i_StorageClass, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_DefaultStorageClass})
-var sNFSFileShareInfo_ObjectACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectACL", ID: &iObjectACL, Members: &mObjectACL, Type: smithy.ShapeTypeEnum, Ext: &eNFSFileShareInfo_ObjectACL})
-var sNFSFileShareInfo_ClientList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientList", ID: &i_FileShareClientList, Members: &m_FileShareClientList, Type: smithy.ShapeTypeList, Ext: &eNFSFileShareInfo_ClientList})
-var sNFSFileShareInfo_Squash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Squash", ID: &i_Squash, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_Squash})
-var sNFSFileShareInfo_ReadOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadOnly", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eNFSFileShareInfo_ReadOnly})
-var sNFSFileShareInfo_GuessMIMETypeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuessMIMETypeEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eNFSFileShareInfo_GuessMIMETypeEnabled})
-var sNFSFileShareInfo_RequesterPays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterPays", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eNFSFileShareInfo_RequesterPays})
-var sNFSFileShareInfo_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eNFSFileShareInfo_Tags})
-var sNFSFileShareInfo_FileShareName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareName", ID: &i_FileShareName, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_FileShareName})
-var sNFSFileShareInfo_CacheAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheAttributes", ID: &iCacheAttributes, Members: &mCacheAttributes, Type: smithy.ShapeTypeStructure, Ext: &eNFSFileShareInfo_CacheAttributes})
-var sNFSFileShareInfo_NotificationPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationPolicy", ID: &i_NotificationPolicy, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_NotificationPolicy})
-var sNFSFileShareInfo_VPCEndpointDNSName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPCEndpointDNSName", ID: &i_DNSHostName, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_VPCEndpointDNSName})
-var sNFSFileShareInfo_BucketRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketRegion", ID: &i_RegionId, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_BucketRegion})
-var sNFSFileShareInfo_AuditDestinationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuditDestinationARN", ID: &i_AuditDestinationARN, Type: smithy.ShapeTypeString, Ext: &eNFSFileShareInfo_AuditDestinationARN})
-var s_NFSFileShareInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NFSFileShareInfoList, Members: &m_NFSFileShareInfoList, Type: smithy.ShapeTypeList, Ext: &e_NFSFileShareInfoList})
-var s_NFSFileShareInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNFSFileShareInfo, Members: &mNFSFileShareInfo, Type: smithy.ShapeTypeStructure, Ext: &e_NFSFileShareInfoList_member})
-var s_NotificationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationId, Type: smithy.ShapeTypeString, Ext: &e_NotificationId})
-var s_NotificationPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationPolicy, Type: smithy.ShapeTypeString, Ext: &e_NotificationPolicy})
-var s_NumTapesToCreate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumTapesToCreate, Type: smithy.ShapeTypeInteger, Ext: &e_NumTapesToCreate})
-var sObjectACL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObjectACL, Members: &mObjectACL, Type: smithy.ShapeTypeEnum, Ext: &eObjectACL})
-var sObjectACL_private = smithy.NewStaticSchema(smithy.StaticSchema{Member: "private", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectACL_private})
-var sObjectACL_public_read = smithy.NewStaticSchema(smithy.StaticSchema{Member: "public_read", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectACL_public_read})
-var sObjectACL_public_read_write = smithy.NewStaticSchema(smithy.StaticSchema{Member: "public_read_write", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectACL_public_read_write})
-var sObjectACL_authenticated_read = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authenticated_read", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectACL_authenticated_read})
-var sObjectACL_bucket_owner_read = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket_owner_read", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectACL_bucket_owner_read})
-var sObjectACL_bucket_owner_full_control = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket_owner_full_control", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectACL_bucket_owner_full_control})
-var sObjectACL_aws_exec_read = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aws_exec_read", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObjectACL_aws_exec_read})
-var s_OrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnit, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnit})
-var s_Path = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &e_Path})
-var s_PermissionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionId, Type: smithy.ShapeTypeLong, Ext: &e_PermissionId})
-var s_PermissionMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionMode, Type: smithy.ShapeTypeString, Ext: &e_PermissionMode})
-var s_PoolARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PoolARN, Type: smithy.ShapeTypeString, Ext: &e_PoolARN})
-var s_PoolARNs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PoolARNs, Members: &m_PoolARNs, Type: smithy.ShapeTypeList, Ext: &e_PoolARNs})
-var s_PoolARNs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PoolARN, Type: smithy.ShapeTypeString, Ext: &e_PoolARNs_member})
-var s_PoolId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PoolId, Type: smithy.ShapeTypeString, Ext: &e_PoolId})
-var sPoolInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPoolInfo, Members: &mPoolInfo, Type: smithy.ShapeTypeStructure, Ext: &ePoolInfo})
-var sPoolInfo_PoolARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolARN", ID: &i_PoolARN, Type: smithy.ShapeTypeString, Ext: &ePoolInfo_PoolARN})
-var sPoolInfo_PoolName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolName", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &ePoolInfo_PoolName})
-var sPoolInfo_StorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageClass", ID: &iTapeStorageClass, Members: &mTapeStorageClass, Type: smithy.ShapeTypeEnum, Ext: &ePoolInfo_StorageClass})
-var sPoolInfo_RetentionLockType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionLockType", ID: &iRetentionLockType, Members: &mRetentionLockType, Type: smithy.ShapeTypeEnum, Ext: &ePoolInfo_RetentionLockType})
-var sPoolInfo_RetentionLockTimeInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionLockTimeInDays", ID: &i_RetentionLockTimeInDays, Type: smithy.ShapeTypeInteger, Ext: &ePoolInfo_RetentionLockTimeInDays})
-var sPoolInfo_PoolStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolStatus", ID: &iPoolStatus, Members: &mPoolStatus, Type: smithy.ShapeTypeEnum, Ext: &ePoolInfo_PoolStatus})
-var s_PoolInfos = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PoolInfos, Members: &m_PoolInfos, Type: smithy.ShapeTypeList, Ext: &e_PoolInfos})
-var s_PoolInfos_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPoolInfo, Members: &mPoolInfo, Type: smithy.ShapeTypeStructure, Ext: &e_PoolInfos_member})
-var s_PoolName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &e_PoolName})
-var sPoolStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPoolStatus, Members: &mPoolStatus, Type: smithy.ShapeTypeEnum, Ext: &ePoolStatus})
-var sPoolStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoolStatus_ACTIVE})
-var sPoolStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePoolStatus_DELETED})
-var s_PositiveIntObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &e_PositiveIntObject})
-var s_RecurrenceInHours = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecurrenceInHours, Type: smithy.ShapeTypeInteger, Ext: &e_RecurrenceInHours})
-var s_RegionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionId, Type: smithy.ShapeTypeString, Ext: &e_RegionId})
-var s_ReportCompletionPercent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportCompletionPercent, Type: smithy.ShapeTypeInteger, Ext: &e_ReportCompletionPercent})
-var s_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &e_ResourceARN})
-var s_RetentionLockTimeInDays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetentionLockTimeInDays, Type: smithy.ShapeTypeInteger, Ext: &e_RetentionLockTimeInDays})
-var sRetentionLockType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetentionLockType, Members: &mRetentionLockType, Type: smithy.ShapeTypeEnum, Ext: &eRetentionLockType})
-var sRetentionLockType_COMPLIANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLIANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionLockType_COMPLIANCE})
-var sRetentionLockType_GOVERNANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GOVERNANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionLockType_GOVERNANCE})
-var sRetentionLockType_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRetentionLockType_NONE})
-var s_Role = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &e_Role})
-var sServiceUnavailableError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableError, Members: &mServiceUnavailableError, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableError})
-var sServiceUnavailableError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableError_message})
-var sServiceUnavailableError_error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "error", ID: &iStorageGatewayError, Members: &mStorageGatewayError, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableError_error})
-var sSMBFileShareInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSMBFileShareInfo, Members: &mSMBFileShareInfo, Type: smithy.ShapeTypeStructure, Ext: &eSMBFileShareInfo})
-var sSMBFileShareInfo_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_FileShareARN})
-var sSMBFileShareInfo_FileShareId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareId", ID: &i_FileShareId, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_FileShareId})
-var sSMBFileShareInfo_FileShareStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareStatus", ID: &i_FileShareStatus, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_FileShareStatus})
-var sSMBFileShareInfo_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_GatewayARN})
-var sSMBFileShareInfo_EncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eSMBFileShareInfo_EncryptionType})
-var sSMBFileShareInfo_KMSEncrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncrypted", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eSMBFileShareInfo_KMSEncrypted})
-var sSMBFileShareInfo_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_KMSKey})
-var sSMBFileShareInfo_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_Path})
-var sSMBFileShareInfo_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_Role})
-var sSMBFileShareInfo_LocationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationARN", ID: &i_LocationARN, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_LocationARN})
-var sSMBFileShareInfo_DefaultStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultStorageClass", ID: &i_StorageClass, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_DefaultStorageClass})
-var sSMBFileShareInfo_ObjectACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectACL", ID: &iObjectACL, Members: &mObjectACL, Type: smithy.ShapeTypeEnum, Ext: &eSMBFileShareInfo_ObjectACL})
-var sSMBFileShareInfo_ReadOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadOnly", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSMBFileShareInfo_ReadOnly})
-var sSMBFileShareInfo_GuessMIMETypeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuessMIMETypeEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSMBFileShareInfo_GuessMIMETypeEnabled})
-var sSMBFileShareInfo_RequesterPays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterPays", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSMBFileShareInfo_RequesterPays})
-var sSMBFileShareInfo_SMBACLEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMBACLEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSMBFileShareInfo_SMBACLEnabled})
-var sSMBFileShareInfo_AccessBasedEnumeration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessBasedEnumeration", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSMBFileShareInfo_AccessBasedEnumeration})
-var sSMBFileShareInfo_AdminUserList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdminUserList", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eSMBFileShareInfo_AdminUserList})
-var sSMBFileShareInfo_ValidUserList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidUserList", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eSMBFileShareInfo_ValidUserList})
-var sSMBFileShareInfo_InvalidUserList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidUserList", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eSMBFileShareInfo_InvalidUserList})
-var sSMBFileShareInfo_AuditDestinationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuditDestinationARN", ID: &i_AuditDestinationARN, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_AuditDestinationARN})
-var sSMBFileShareInfo_Authentication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Authentication", ID: &i_Authentication, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_Authentication})
-var sSMBFileShareInfo_CaseSensitivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CaseSensitivity", ID: &iCaseSensitivity, Members: &mCaseSensitivity, Type: smithy.ShapeTypeEnum, Ext: &eSMBFileShareInfo_CaseSensitivity})
-var sSMBFileShareInfo_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eSMBFileShareInfo_Tags})
-var sSMBFileShareInfo_FileShareName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareName", ID: &i_FileShareName, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_FileShareName})
-var sSMBFileShareInfo_CacheAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheAttributes", ID: &iCacheAttributes, Members: &mCacheAttributes, Type: smithy.ShapeTypeStructure, Ext: &eSMBFileShareInfo_CacheAttributes})
-var sSMBFileShareInfo_NotificationPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationPolicy", ID: &i_NotificationPolicy, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_NotificationPolicy})
-var sSMBFileShareInfo_VPCEndpointDNSName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPCEndpointDNSName", ID: &i_DNSHostName, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_VPCEndpointDNSName})
-var sSMBFileShareInfo_BucketRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketRegion", ID: &i_RegionId, Type: smithy.ShapeTypeString, Ext: &eSMBFileShareInfo_BucketRegion})
-var sSMBFileShareInfo_OplocksEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OplocksEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSMBFileShareInfo_OplocksEnabled})
-var s_SMBFileShareInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SMBFileShareInfoList, Members: &m_SMBFileShareInfoList, Type: smithy.ShapeTypeList, Ext: &e_SMBFileShareInfoList})
-var s_SMBFileShareInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSMBFileShareInfo, Members: &mSMBFileShareInfo, Type: smithy.ShapeTypeStructure, Ext: &e_SMBFileShareInfoList_member})
-var s_SMBGuestPassword = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SMBGuestPassword, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SMBGuestPassword})
-var sSMBLdapsCertificateInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSMBLdapsCertificateInfo, Members: &mSMBLdapsCertificateInfo, Type: smithy.ShapeTypeStructure, Ext: &eSMBLdapsCertificateInfo})
-var sSMBLdapsCertificateInfo_CommonName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CommonName", ID: &i_SMBLdapsCertificateName, Type: smithy.ShapeTypeString, Ext: &eSMBLdapsCertificateInfo_CommonName})
-var sSMBLdapsCertificateInfo_Issuer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Issuer", ID: &i_SMBLdapsCertificateName, Type: smithy.ShapeTypeString, Ext: &eSMBLdapsCertificateInfo_Issuer})
-var sSMBLdapsCertificateInfo_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eSMBLdapsCertificateInfo_ExpiresAt})
-var sSMBLdapsCertificateInfo_ImportedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportedAt", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eSMBLdapsCertificateInfo_ImportedAt})
-var s_SMBLdapsCertificateInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SMBLdapsCertificateInfoList, Members: &m_SMBLdapsCertificateInfoList, Type: smithy.ShapeTypeList, Ext: &e_SMBLdapsCertificateInfoList})
-var s_SMBLdapsCertificateInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSMBLdapsCertificateInfo, Members: &mSMBLdapsCertificateInfo, Type: smithy.ShapeTypeStructure, Ext: &e_SMBLdapsCertificateInfoList_member})
-var s_SMBLdapsCertificateName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SMBLdapsCertificateName, Type: smithy.ShapeTypeString, Ext: &e_SMBLdapsCertificateName})
-var sSMBLdapsSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSMBLdapsSettings, Members: &mSMBLdapsSettings, Type: smithy.ShapeTypeStructure, Ext: &eSMBLdapsSettings})
-var sSMBLdapsSettings_Transport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transport", ID: &iLdapTransport, Members: &mLdapTransport, Type: smithy.ShapeTypeEnum, Ext: &eSMBLdapsSettings_Transport})
-var sSMBLdapsSettings_Certificates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Certificates", ID: &i_SMBLdapsCertificateInfoList, Members: &m_SMBLdapsCertificateInfoList, Type: smithy.ShapeTypeList, Ext: &eSMBLdapsSettings_Certificates})
-var sSMBLocalGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSMBLocalGroups, Members: &mSMBLocalGroups, Type: smithy.ShapeTypeStructure, Ext: &eSMBLocalGroups})
-var sSMBLocalGroups_GatewayAdmins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayAdmins", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eSMBLocalGroups_GatewayAdmins})
-var sSMBSecurityStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSMBSecurityStrategy, Members: &mSMBSecurityStrategy, Type: smithy.ShapeTypeEnum, Ext: &eSMBSecurityStrategy})
-var sSMBSecurityStrategy_ClientSpecified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientSpecified", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSMBSecurityStrategy_ClientSpecified})
-var sSMBSecurityStrategy_MandatorySigning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MandatorySigning", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSMBSecurityStrategy_MandatorySigning})
-var sSMBSecurityStrategy_MandatoryEncryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MandatoryEncryption", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSMBSecurityStrategy_MandatoryEncryption})
-var sSMBSecurityStrategy_MandatoryEncryptionNoAes128 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MandatoryEncryptionNoAes128", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSMBSecurityStrategy_MandatoryEncryptionNoAes128})
-var s_SnapshotDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnapshotDescription, Type: smithy.ShapeTypeString, Ext: &e_SnapshotDescription})
-var s_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &e_SnapshotId})
-var sSoftwareUpdatePreferences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSoftwareUpdatePreferences, Members: &mSoftwareUpdatePreferences, Type: smithy.ShapeTypeStructure, Ext: &eSoftwareUpdatePreferences})
-var sSoftwareUpdatePreferences_AutomaticUpdatePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutomaticUpdatePolicy", ID: &iAutomaticUpdatePolicy, Members: &mAutomaticUpdatePolicy, Type: smithy.ShapeTypeEnum, Ext: &eSoftwareUpdatePreferences_AutomaticUpdatePolicy})
-var s_SoftwareUpdatesEndDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SoftwareUpdatesEndDate, Type: smithy.ShapeTypeString, Ext: &e_SoftwareUpdatesEndDate})
-var s_SoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SoftwareVersion, Type: smithy.ShapeTypeString, Ext: &e_SoftwareVersion})
-var s_Squash = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Squash, Type: smithy.ShapeTypeString, Ext: &e_Squash})
-var s_StorageClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StorageClass, Type: smithy.ShapeTypeString, Ext: &e_StorageClass})
-var sStorageGatewayError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStorageGatewayError, Members: &mStorageGatewayError, Type: smithy.ShapeTypeStructure, Ext: &eStorageGatewayError})
-var sStorageGatewayError_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eStorageGatewayError_errorCode})
-var sStorageGatewayError_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &i_errorDetails, Members: &m_errorDetails, Type: smithy.ShapeTypeMap, Ext: &eStorageGatewayError_errorDetails})
-var sStorediSCSIVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStorediSCSIVolume, Members: &mStorediSCSIVolume, Type: smithy.ShapeTypeStructure, Ext: &eStorediSCSIVolume})
-var sStorediSCSIVolume_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eStorediSCSIVolume_VolumeARN})
-var sStorediSCSIVolume_VolumeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeId", ID: &i_VolumeId, Type: smithy.ShapeTypeString, Ext: &eStorediSCSIVolume_VolumeId})
-var sStorediSCSIVolume_VolumeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeType", ID: &i_VolumeType, Type: smithy.ShapeTypeString, Ext: &eStorediSCSIVolume_VolumeType})
-var sStorediSCSIVolume_VolumeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeStatus", ID: &i_VolumeStatus, Type: smithy.ShapeTypeString, Ext: &eStorediSCSIVolume_VolumeStatus})
-var sStorediSCSIVolume_VolumeAttachmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeAttachmentStatus", ID: &i_VolumeAttachmentStatus, Type: smithy.ShapeTypeString, Ext: &eStorediSCSIVolume_VolumeAttachmentStatus})
-var sStorediSCSIVolume_VolumeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeSizeInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eStorediSCSIVolume_VolumeSizeInBytes})
-var sStorediSCSIVolume_VolumeProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeProgress", ID: &i_DoubleObject, Type: smithy.ShapeTypeDouble, Ext: &eStorediSCSIVolume_VolumeProgress})
-var sStorediSCSIVolume_VolumeDiskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeDiskId", ID: &i_DiskId, Type: smithy.ShapeTypeString, Ext: &eStorediSCSIVolume_VolumeDiskId})
-var sStorediSCSIVolume_SourceSnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceSnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eStorediSCSIVolume_SourceSnapshotId})
-var sStorediSCSIVolume_PreservedExistingData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreservedExistingData", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eStorediSCSIVolume_PreservedExistingData})
-var sStorediSCSIVolume_VolumeiSCSIAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeiSCSIAttributes", ID: &iVolumeiSCSIAttributes, Members: &mVolumeiSCSIAttributes, Type: smithy.ShapeTypeStructure, Ext: &eStorediSCSIVolume_VolumeiSCSIAttributes})
-var sStorediSCSIVolume_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &i_CreatedDate, Type: smithy.ShapeTypeTimestamp, Ext: &eStorediSCSIVolume_CreatedDate})
-var sStorediSCSIVolume_VolumeUsedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeUsedInBytes", ID: &i_VolumeUsedInBytes, Type: smithy.ShapeTypeLong, Ext: &eStorediSCSIVolume_VolumeUsedInBytes})
-var sStorediSCSIVolume_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eStorediSCSIVolume_KMSKey})
-var sStorediSCSIVolume_TargetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetName", ID: &i_TargetName, Type: smithy.ShapeTypeString, Ext: &eStorediSCSIVolume_TargetName})
-var s_StorediSCSIVolumes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StorediSCSIVolumes, Members: &m_StorediSCSIVolumes, Type: smithy.ShapeTypeList, Ext: &e_StorediSCSIVolumes})
-var s_StorediSCSIVolumes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStorediSCSIVolume, Members: &mStorediSCSIVolume, Type: smithy.ShapeTypeStructure, Ext: &e_StorediSCSIVolumes_member})
-var s_string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_string})
-var s_SupportedGatewayCapacities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportedGatewayCapacities, Members: &m_SupportedGatewayCapacities, Type: smithy.ShapeTypeList, Ext: &e_SupportedGatewayCapacities})
-var s_SupportedGatewayCapacities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGatewayCapacity, Members: &mGatewayCapacity, Type: smithy.ShapeTypeEnum, Ext: &e_SupportedGatewayCapacities_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &e_Tags})
-var s_Tags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_Tags_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTape = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTape, Members: &mTape, Type: smithy.ShapeTypeStructure, Ext: &eTape})
-var sTape_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eTape_TapeARN})
-var sTape_TapeBarcode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeBarcode", ID: &i_TapeBarcode, Type: smithy.ShapeTypeString, Ext: &eTape_TapeBarcode})
-var sTape_TapeCreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeCreatedDate", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eTape_TapeCreatedDate})
-var sTape_TapeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeSizeInBytes", ID: &i_TapeSize, Type: smithy.ShapeTypeLong, Ext: &eTape_TapeSizeInBytes})
-var sTape_TapeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeStatus", ID: &i_TapeStatus, Type: smithy.ShapeTypeString, Ext: &eTape_TapeStatus})
-var sTape_VTLDevice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VTLDevice", ID: &i_VTLDeviceARN, Type: smithy.ShapeTypeString, Ext: &eTape_VTLDevice})
-var sTape_Progress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Progress", ID: &i_DoubleObject, Type: smithy.ShapeTypeDouble, Ext: &eTape_Progress})
-var sTape_TapeUsedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeUsedInBytes", ID: &i_TapeUsage, Type: smithy.ShapeTypeLong, Ext: &eTape_TapeUsedInBytes})
-var sTape_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eTape_KMSKey})
-var sTape_PoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolId", ID: &i_PoolId, Type: smithy.ShapeTypeString, Ext: &eTape_PoolId})
-var sTape_Worm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Worm", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eTape_Worm})
-var sTape_RetentionStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionStartDate", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eTape_RetentionStartDate})
-var sTape_PoolEntryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolEntryDate", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eTape_PoolEntryDate})
-var sTapeArchive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTapeArchive, Members: &mTapeArchive, Type: smithy.ShapeTypeStructure, Ext: &eTapeArchive})
-var sTapeArchive_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eTapeArchive_TapeARN})
-var sTapeArchive_TapeBarcode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeBarcode", ID: &i_TapeBarcode, Type: smithy.ShapeTypeString, Ext: &eTapeArchive_TapeBarcode})
-var sTapeArchive_TapeCreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeCreatedDate", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eTapeArchive_TapeCreatedDate})
-var sTapeArchive_TapeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeSizeInBytes", ID: &i_TapeSize, Type: smithy.ShapeTypeLong, Ext: &eTapeArchive_TapeSizeInBytes})
-var sTapeArchive_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eTapeArchive_CompletionTime})
-var sTapeArchive_RetrievedTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrievedTo", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eTapeArchive_RetrievedTo})
-var sTapeArchive_TapeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeStatus", ID: &i_TapeArchiveStatus, Type: smithy.ShapeTypeString, Ext: &eTapeArchive_TapeStatus})
-var sTapeArchive_TapeUsedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeUsedInBytes", ID: &i_TapeUsage, Type: smithy.ShapeTypeLong, Ext: &eTapeArchive_TapeUsedInBytes})
-var sTapeArchive_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eTapeArchive_KMSKey})
-var sTapeArchive_PoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolId", ID: &i_PoolId, Type: smithy.ShapeTypeString, Ext: &eTapeArchive_PoolId})
-var sTapeArchive_Worm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Worm", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eTapeArchive_Worm})
-var sTapeArchive_RetentionStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionStartDate", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eTapeArchive_RetentionStartDate})
-var sTapeArchive_PoolEntryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolEntryDate", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eTapeArchive_PoolEntryDate})
-var s_TapeArchives = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeArchives, Members: &m_TapeArchives, Type: smithy.ShapeTypeList, Ext: &e_TapeArchives})
-var s_TapeArchives_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTapeArchive, Members: &mTapeArchive, Type: smithy.ShapeTypeStructure, Ext: &e_TapeArchives_member})
-var s_TapeArchiveStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeArchiveStatus, Type: smithy.ShapeTypeString, Ext: &e_TapeArchiveStatus})
-var s_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &e_TapeARN})
-var s_TapeARNs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeARNs, Members: &m_TapeARNs, Type: smithy.ShapeTypeList, Ext: &e_TapeARNs})
-var s_TapeARNs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &e_TapeARNs_member})
-var s_TapeBarcode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeBarcode, Type: smithy.ShapeTypeString, Ext: &e_TapeBarcode})
-var s_TapeBarcodePrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeBarcodePrefix, Type: smithy.ShapeTypeString, Ext: &e_TapeBarcodePrefix})
-var s_TapeDriveType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeDriveType, Type: smithy.ShapeTypeString, Ext: &e_TapeDriveType})
-var sTapeInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTapeInfo, Members: &mTapeInfo, Type: smithy.ShapeTypeStructure, Ext: &eTapeInfo})
-var sTapeInfo_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eTapeInfo_TapeARN})
-var sTapeInfo_TapeBarcode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeBarcode", ID: &i_TapeBarcode, Type: smithy.ShapeTypeString, Ext: &eTapeInfo_TapeBarcode})
-var sTapeInfo_TapeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeSizeInBytes", ID: &i_TapeSize, Type: smithy.ShapeTypeLong, Ext: &eTapeInfo_TapeSizeInBytes})
-var sTapeInfo_TapeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeStatus", ID: &i_TapeStatus, Type: smithy.ShapeTypeString, Ext: &eTapeInfo_TapeStatus})
-var sTapeInfo_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eTapeInfo_GatewayARN})
-var sTapeInfo_PoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolId", ID: &i_PoolId, Type: smithy.ShapeTypeString, Ext: &eTapeInfo_PoolId})
-var sTapeInfo_RetentionStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionStartDate", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eTapeInfo_RetentionStartDate})
-var sTapeInfo_PoolEntryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolEntryDate", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eTapeInfo_PoolEntryDate})
-var s_TapeInfos = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeInfos, Members: &m_TapeInfos, Type: smithy.ShapeTypeList, Ext: &e_TapeInfos})
-var s_TapeInfos_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTapeInfo, Members: &mTapeInfo, Type: smithy.ShapeTypeStructure, Ext: &e_TapeInfos_member})
-var sTapeRecoveryPointInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTapeRecoveryPointInfo, Members: &mTapeRecoveryPointInfo, Type: smithy.ShapeTypeStructure, Ext: &eTapeRecoveryPointInfo})
-var sTapeRecoveryPointInfo_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eTapeRecoveryPointInfo_TapeARN})
-var sTapeRecoveryPointInfo_TapeRecoveryPointTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeRecoveryPointTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eTapeRecoveryPointInfo_TapeRecoveryPointTime})
-var sTapeRecoveryPointInfo_TapeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeSizeInBytes", ID: &i_TapeSize, Type: smithy.ShapeTypeLong, Ext: &eTapeRecoveryPointInfo_TapeSizeInBytes})
-var sTapeRecoveryPointInfo_TapeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeStatus", ID: &i_TapeRecoveryPointStatus, Type: smithy.ShapeTypeString, Ext: &eTapeRecoveryPointInfo_TapeStatus})
-var s_TapeRecoveryPointInfos = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeRecoveryPointInfos, Members: &m_TapeRecoveryPointInfos, Type: smithy.ShapeTypeList, Ext: &e_TapeRecoveryPointInfos})
-var s_TapeRecoveryPointInfos_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTapeRecoveryPointInfo, Members: &mTapeRecoveryPointInfo, Type: smithy.ShapeTypeStructure, Ext: &e_TapeRecoveryPointInfos_member})
-var s_TapeRecoveryPointStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeRecoveryPointStatus, Type: smithy.ShapeTypeString, Ext: &e_TapeRecoveryPointStatus})
-var s_Tapes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tapes, Members: &m_Tapes, Type: smithy.ShapeTypeList, Ext: &e_Tapes})
-var s_Tapes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTape, Members: &mTape, Type: smithy.ShapeTypeStructure, Ext: &e_Tapes_member})
-var s_TapeSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeSize, Type: smithy.ShapeTypeLong, Ext: &e_TapeSize})
-var s_TapeStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeStatus, Type: smithy.ShapeTypeString, Ext: &e_TapeStatus})
-var sTapeStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTapeStorageClass, Members: &mTapeStorageClass, Type: smithy.ShapeTypeEnum, Ext: &eTapeStorageClass})
-var sTapeStorageClass_DEEP_ARCHIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEEP_ARCHIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTapeStorageClass_DEEP_ARCHIVE})
-var sTapeStorageClass_GLACIER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GLACIER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTapeStorageClass_GLACIER})
-var s_TapeUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TapeUsage, Type: smithy.ShapeTypeLong, Ext: &e_TapeUsage})
-var s_TargetARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetARN, Type: smithy.ShapeTypeString, Ext: &e_TargetARN})
-var s_TargetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetName, Type: smithy.ShapeTypeString, Ext: &e_TargetName})
-var s_TargetSoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetSoftwareVersion, Type: smithy.ShapeTypeString, Ext: &e_TargetSoftwareVersion})
-var s_Time = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &e_Time})
-var s_TimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeoutInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_TimeoutInSeconds})
-var s_UserList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &e_UserList})
-var s_UserList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_UserListUser, Type: smithy.ShapeTypeString, Ext: &e_UserList_member})
-var s_UserListUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserListUser, Type: smithy.ShapeTypeString, Ext: &e_UserListUser})
-var s_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &e_VolumeARN})
-var s_VolumeARNs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeARNs, Members: &m_VolumeARNs, Type: smithy.ShapeTypeList, Ext: &e_VolumeARNs})
-var s_VolumeARNs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &e_VolumeARNs_member})
-var s_VolumeAttachmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeAttachmentStatus, Type: smithy.ShapeTypeString, Ext: &e_VolumeAttachmentStatus})
-var s_VolumeId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeId, Type: smithy.ShapeTypeString, Ext: &e_VolumeId})
-var sVolumeInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVolumeInfo, Members: &mVolumeInfo, Type: smithy.ShapeTypeStructure, Ext: &eVolumeInfo})
-var sVolumeInfo_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eVolumeInfo_VolumeARN})
-var sVolumeInfo_VolumeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeId", ID: &i_VolumeId, Type: smithy.ShapeTypeString, Ext: &eVolumeInfo_VolumeId})
-var sVolumeInfo_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eVolumeInfo_GatewayARN})
-var sVolumeInfo_GatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eVolumeInfo_GatewayId})
-var sVolumeInfo_VolumeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeType", ID: &i_VolumeType, Type: smithy.ShapeTypeString, Ext: &eVolumeInfo_VolumeType})
-var sVolumeInfo_VolumeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeSizeInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eVolumeInfo_VolumeSizeInBytes})
-var sVolumeInfo_VolumeAttachmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeAttachmentStatus", ID: &i_VolumeAttachmentStatus, Type: smithy.ShapeTypeString, Ext: &eVolumeInfo_VolumeAttachmentStatus})
-var s_VolumeInfos = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeInfos, Members: &m_VolumeInfos, Type: smithy.ShapeTypeList, Ext: &e_VolumeInfos})
-var s_VolumeInfos_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVolumeInfo, Members: &mVolumeInfo, Type: smithy.ShapeTypeStructure, Ext: &e_VolumeInfos_member})
-var sVolumeiSCSIAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVolumeiSCSIAttributes, Members: &mVolumeiSCSIAttributes, Type: smithy.ShapeTypeStructure, Ext: &eVolumeiSCSIAttributes})
-var sVolumeiSCSIAttributes_TargetARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetARN", ID: &i_TargetARN, Type: smithy.ShapeTypeString, Ext: &eVolumeiSCSIAttributes_TargetARN})
-var sVolumeiSCSIAttributes_NetworkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkInterfaceId", ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &eVolumeiSCSIAttributes_NetworkInterfaceId})
-var sVolumeiSCSIAttributes_NetworkInterfacePort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkInterfacePort", ID: &i_integer, Type: smithy.ShapeTypeInteger, Ext: &eVolumeiSCSIAttributes_NetworkInterfacePort})
-var sVolumeiSCSIAttributes_LunNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LunNumber", ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &eVolumeiSCSIAttributes_LunNumber})
-var sVolumeiSCSIAttributes_ChapEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChapEnabled", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eVolumeiSCSIAttributes_ChapEnabled})
-var sVolumeRecoveryPointInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVolumeRecoveryPointInfo, Members: &mVolumeRecoveryPointInfo, Type: smithy.ShapeTypeStructure, Ext: &eVolumeRecoveryPointInfo})
-var sVolumeRecoveryPointInfo_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eVolumeRecoveryPointInfo_VolumeARN})
-var sVolumeRecoveryPointInfo_VolumeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeSizeInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eVolumeRecoveryPointInfo_VolumeSizeInBytes})
-var sVolumeRecoveryPointInfo_VolumeUsageInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeUsageInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eVolumeRecoveryPointInfo_VolumeUsageInBytes})
-var sVolumeRecoveryPointInfo_VolumeRecoveryPointTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeRecoveryPointTime", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eVolumeRecoveryPointInfo_VolumeRecoveryPointTime})
-var s_VolumeRecoveryPointInfos = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeRecoveryPointInfos, Members: &m_VolumeRecoveryPointInfos, Type: smithy.ShapeTypeList, Ext: &e_VolumeRecoveryPointInfos})
-var s_VolumeRecoveryPointInfos_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVolumeRecoveryPointInfo, Members: &mVolumeRecoveryPointInfo, Type: smithy.ShapeTypeStructure, Ext: &e_VolumeRecoveryPointInfos_member})
-var s_VolumeStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeStatus, Type: smithy.ShapeTypeString, Ext: &e_VolumeStatus})
-var s_VolumeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeType, Type: smithy.ShapeTypeString, Ext: &e_VolumeType})
-var s_VolumeUsedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VolumeUsedInBytes, Type: smithy.ShapeTypeLong, Ext: &e_VolumeUsedInBytes})
-var sVTLDevice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVTLDevice, Members: &mVTLDevice, Type: smithy.ShapeTypeStructure, Ext: &eVTLDevice})
-var sVTLDevice_VTLDeviceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VTLDeviceARN", ID: &i_VTLDeviceARN, Type: smithy.ShapeTypeString, Ext: &eVTLDevice_VTLDeviceARN})
-var sVTLDevice_VTLDeviceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VTLDeviceType", ID: &i_VTLDeviceType, Type: smithy.ShapeTypeString, Ext: &eVTLDevice_VTLDeviceType})
-var sVTLDevice_VTLDeviceVendor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VTLDeviceVendor", ID: &i_VTLDeviceVendor, Type: smithy.ShapeTypeString, Ext: &eVTLDevice_VTLDeviceVendor})
-var sVTLDevice_VTLDeviceProductIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VTLDeviceProductIdentifier", ID: &i_VTLDeviceProductIdentifier, Type: smithy.ShapeTypeString, Ext: &eVTLDevice_VTLDeviceProductIdentifier})
-var sVTLDevice_DeviceiSCSIAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceiSCSIAttributes", ID: &iDeviceiSCSIAttributes, Members: &mDeviceiSCSIAttributes, Type: smithy.ShapeTypeStructure, Ext: &eVTLDevice_DeviceiSCSIAttributes})
-var s_VTLDeviceARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VTLDeviceARN, Type: smithy.ShapeTypeString, Ext: &e_VTLDeviceARN})
-var s_VTLDeviceARNs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VTLDeviceARNs, Members: &m_VTLDeviceARNs, Type: smithy.ShapeTypeList, Ext: &e_VTLDeviceARNs})
-var s_VTLDeviceARNs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_VTLDeviceARN, Type: smithy.ShapeTypeString, Ext: &e_VTLDeviceARNs_member})
-var s_VTLDeviceProductIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VTLDeviceProductIdentifier, Type: smithy.ShapeTypeString, Ext: &e_VTLDeviceProductIdentifier})
-var s_VTLDevices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VTLDevices, Members: &m_VTLDevices, Type: smithy.ShapeTypeList, Ext: &e_VTLDevices})
-var s_VTLDevices_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVTLDevice, Members: &mVTLDevice, Type: smithy.ShapeTypeStructure, Ext: &e_VTLDevices_member})
-var s_VTLDeviceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VTLDeviceType, Type: smithy.ShapeTypeString, Ext: &e_VTLDeviceType})
-var s_VTLDeviceVendor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VTLDeviceVendor, Type: smithy.ShapeTypeString, Ext: &e_VTLDeviceVendor})
-var sActivateGatewayInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateGatewayInput, Members: &mActivateGatewayInput, Type: smithy.ShapeTypeStructure, Ext: &eActivateGatewayInput})
-var sActivateGatewayInput_ActivationKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationKey", ID: &i_ActivationKey, Type: smithy.ShapeTypeString, Ext: &eActivateGatewayInput_ActivationKey})
-var sActivateGatewayInput_GatewayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayName", ID: &i_GatewayName, Type: smithy.ShapeTypeString, Ext: &eActivateGatewayInput_GatewayName})
-var sActivateGatewayInput_GatewayTimezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayTimezone", ID: &i_GatewayTimezone, Type: smithy.ShapeTypeString, Ext: &eActivateGatewayInput_GatewayTimezone})
-var sActivateGatewayInput_GatewayRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayRegion", ID: &i_RegionId, Type: smithy.ShapeTypeString, Ext: &eActivateGatewayInput_GatewayRegion})
-var sActivateGatewayInput_GatewayType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayType", ID: &i_GatewayType, Type: smithy.ShapeTypeString, Ext: &eActivateGatewayInput_GatewayType})
-var sActivateGatewayInput_TapeDriveType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeDriveType", ID: &i_TapeDriveType, Type: smithy.ShapeTypeString, Ext: &eActivateGatewayInput_TapeDriveType})
-var sActivateGatewayInput_MediumChangerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediumChangerType", ID: &i_MediumChangerType, Type: smithy.ShapeTypeString, Ext: &eActivateGatewayInput_MediumChangerType})
-var sActivateGatewayInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eActivateGatewayInput_Tags})
-var sActivateGatewayOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateGatewayOutput, Members: &mActivateGatewayOutput, Type: smithy.ShapeTypeStructure, Ext: &eActivateGatewayOutput})
-var sActivateGatewayOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eActivateGatewayOutput_GatewayARN})
-var sAddCacheInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddCacheInput, Members: &mAddCacheInput, Type: smithy.ShapeTypeStructure, Ext: &eAddCacheInput})
-var sAddCacheInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eAddCacheInput_GatewayARN})
-var sAddCacheInput_DiskIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskIds", ID: &i_DiskIds, Members: &m_DiskIds, Type: smithy.ShapeTypeList, Ext: &eAddCacheInput_DiskIds})
-var sAddCacheOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddCacheOutput, Members: &mAddCacheOutput, Type: smithy.ShapeTypeStructure, Ext: &eAddCacheOutput})
-var sAddCacheOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eAddCacheOutput_GatewayARN})
-var sAddTagsToResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsToResourceInput, Members: &mAddTagsToResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsToResourceInput})
-var sAddTagsToResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eAddTagsToResourceInput_ResourceARN})
-var sAddTagsToResourceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eAddTagsToResourceInput_Tags})
-var sAddTagsToResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsToResourceOutput, Members: &mAddTagsToResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsToResourceOutput})
-var sAddTagsToResourceOutput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eAddTagsToResourceOutput_ResourceARN})
-var sAddUploadBufferInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddUploadBufferInput, Members: &mAddUploadBufferInput, Type: smithy.ShapeTypeStructure, Ext: &eAddUploadBufferInput})
-var sAddUploadBufferInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eAddUploadBufferInput_GatewayARN})
-var sAddUploadBufferInput_DiskIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskIds", ID: &i_DiskIds, Members: &m_DiskIds, Type: smithy.ShapeTypeList, Ext: &eAddUploadBufferInput_DiskIds})
-var sAddUploadBufferOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddUploadBufferOutput, Members: &mAddUploadBufferOutput, Type: smithy.ShapeTypeStructure, Ext: &eAddUploadBufferOutput})
-var sAddUploadBufferOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eAddUploadBufferOutput_GatewayARN})
-var sAddWorkingStorageInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddWorkingStorageInput, Members: &mAddWorkingStorageInput, Type: smithy.ShapeTypeStructure, Ext: &eAddWorkingStorageInput})
-var sAddWorkingStorageInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eAddWorkingStorageInput_GatewayARN})
-var sAddWorkingStorageInput_DiskIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskIds", ID: &i_DiskIds, Members: &m_DiskIds, Type: smithy.ShapeTypeList, Ext: &eAddWorkingStorageInput_DiskIds})
-var sAddWorkingStorageOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddWorkingStorageOutput, Members: &mAddWorkingStorageOutput, Type: smithy.ShapeTypeStructure, Ext: &eAddWorkingStorageOutput})
-var sAddWorkingStorageOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eAddWorkingStorageOutput_GatewayARN})
-var sAssignTapePoolInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssignTapePoolInput, Members: &mAssignTapePoolInput, Type: smithy.ShapeTypeStructure, Ext: &eAssignTapePoolInput})
-var sAssignTapePoolInput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eAssignTapePoolInput_TapeARN})
-var sAssignTapePoolInput_PoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolId", ID: &i_PoolId, Type: smithy.ShapeTypeString, Ext: &eAssignTapePoolInput_PoolId})
-var sAssignTapePoolInput_BypassGovernanceRetention = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BypassGovernanceRetention", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eAssignTapePoolInput_BypassGovernanceRetention})
-var sAssignTapePoolOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssignTapePoolOutput, Members: &mAssignTapePoolOutput, Type: smithy.ShapeTypeStructure, Ext: &eAssignTapePoolOutput})
-var sAssignTapePoolOutput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eAssignTapePoolOutput_TapeARN})
-var sAssociateFileSystemInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateFileSystemInput, Members: &mAssociateFileSystemInput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateFileSystemInput})
-var sAssociateFileSystemInput_UserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserName", ID: &i_DomainUserName, Type: smithy.ShapeTypeString, Ext: &eAssociateFileSystemInput_UserName})
-var sAssociateFileSystemInput_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_DomainUserPassword, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eAssociateFileSystemInput_Password})
-var sAssociateFileSystemInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eAssociateFileSystemInput_ClientToken})
-var sAssociateFileSystemInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eAssociateFileSystemInput_GatewayARN})
-var sAssociateFileSystemInput_LocationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationARN", ID: &i_FileSystemLocationARN, Type: smithy.ShapeTypeString, Ext: &eAssociateFileSystemInput_LocationARN})
-var sAssociateFileSystemInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eAssociateFileSystemInput_Tags})
-var sAssociateFileSystemInput_AuditDestinationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuditDestinationARN", ID: &i_AuditDestinationARN, Type: smithy.ShapeTypeString, Ext: &eAssociateFileSystemInput_AuditDestinationARN})
-var sAssociateFileSystemInput_CacheAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheAttributes", ID: &iCacheAttributes, Members: &mCacheAttributes, Type: smithy.ShapeTypeStructure, Ext: &eAssociateFileSystemInput_CacheAttributes})
-var sAssociateFileSystemInput_EndpointNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointNetworkConfiguration", ID: &iEndpointNetworkConfiguration, Members: &mEndpointNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAssociateFileSystemInput_EndpointNetworkConfiguration})
-var sAssociateFileSystemOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateFileSystemOutput, Members: &mAssociateFileSystemOutput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateFileSystemOutput})
-var sAssociateFileSystemOutput_FileSystemAssociationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationARN", ID: &i_FileSystemAssociationARN, Type: smithy.ShapeTypeString, Ext: &eAssociateFileSystemOutput_FileSystemAssociationARN})
-var sAttachVolumeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachVolumeInput, Members: &mAttachVolumeInput, Type: smithy.ShapeTypeStructure, Ext: &eAttachVolumeInput})
-var sAttachVolumeInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eAttachVolumeInput_GatewayARN})
-var sAttachVolumeInput_TargetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetName", ID: &i_TargetName, Type: smithy.ShapeTypeString, Ext: &eAttachVolumeInput_TargetName})
-var sAttachVolumeInput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eAttachVolumeInput_VolumeARN})
-var sAttachVolumeInput_NetworkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkInterfaceId", ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &eAttachVolumeInput_NetworkInterfaceId})
-var sAttachVolumeInput_DiskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskId", ID: &i_DiskId, Type: smithy.ShapeTypeString, Ext: &eAttachVolumeInput_DiskId})
-var sAttachVolumeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachVolumeOutput, Members: &mAttachVolumeOutput, Type: smithy.ShapeTypeStructure, Ext: &eAttachVolumeOutput})
-var sAttachVolumeOutput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eAttachVolumeOutput_VolumeARN})
-var sAttachVolumeOutput_TargetARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetARN", ID: &i_TargetARN, Type: smithy.ShapeTypeString, Ext: &eAttachVolumeOutput_TargetARN})
-var sCancelArchivalInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelArchivalInput, Members: &mCancelArchivalInput, Type: smithy.ShapeTypeStructure, Ext: &eCancelArchivalInput})
-var sCancelArchivalInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eCancelArchivalInput_GatewayARN})
-var sCancelArchivalInput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eCancelArchivalInput_TapeARN})
-var sCancelArchivalOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelArchivalOutput, Members: &mCancelArchivalOutput, Type: smithy.ShapeTypeStructure, Ext: &eCancelArchivalOutput})
-var sCancelArchivalOutput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eCancelArchivalOutput_TapeARN})
-var sCancelCacheReportInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelCacheReportInput, Members: &mCancelCacheReportInput, Type: smithy.ShapeTypeStructure, Ext: &eCancelCacheReportInput})
-var sCancelCacheReportInput_CacheReportARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheReportARN", ID: &i_CacheReportARN, Type: smithy.ShapeTypeString, Ext: &eCancelCacheReportInput_CacheReportARN})
-var sCancelCacheReportOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelCacheReportOutput, Members: &mCancelCacheReportOutput, Type: smithy.ShapeTypeStructure, Ext: &eCancelCacheReportOutput})
-var sCancelCacheReportOutput_CacheReportARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheReportARN", ID: &i_CacheReportARN, Type: smithy.ShapeTypeString, Ext: &eCancelCacheReportOutput_CacheReportARN})
-var sCancelRetrievalInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelRetrievalInput, Members: &mCancelRetrievalInput, Type: smithy.ShapeTypeStructure, Ext: &eCancelRetrievalInput})
-var sCancelRetrievalInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eCancelRetrievalInput_GatewayARN})
-var sCancelRetrievalInput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eCancelRetrievalInput_TapeARN})
-var sCancelRetrievalOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelRetrievalOutput, Members: &mCancelRetrievalOutput, Type: smithy.ShapeTypeStructure, Ext: &eCancelRetrievalOutput})
-var sCancelRetrievalOutput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eCancelRetrievalOutput_TapeARN})
-var sCreateCachediSCSIVolumeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCachediSCSIVolumeInput, Members: &mCreateCachediSCSIVolumeInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateCachediSCSIVolumeInput})
-var sCreateCachediSCSIVolumeInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eCreateCachediSCSIVolumeInput_GatewayARN})
-var sCreateCachediSCSIVolumeInput_VolumeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeSizeInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eCreateCachediSCSIVolumeInput_VolumeSizeInBytes})
-var sCreateCachediSCSIVolumeInput_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eCreateCachediSCSIVolumeInput_SnapshotId})
-var sCreateCachediSCSIVolumeInput_TargetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetName", ID: &i_TargetName, Type: smithy.ShapeTypeString, Ext: &eCreateCachediSCSIVolumeInput_TargetName})
-var sCreateCachediSCSIVolumeInput_SourceVolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceVolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eCreateCachediSCSIVolumeInput_SourceVolumeARN})
-var sCreateCachediSCSIVolumeInput_NetworkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkInterfaceId", ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &eCreateCachediSCSIVolumeInput_NetworkInterfaceId})
-var sCreateCachediSCSIVolumeInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateCachediSCSIVolumeInput_ClientToken})
-var sCreateCachediSCSIVolumeInput_KMSEncrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncrypted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateCachediSCSIVolumeInput_KMSEncrypted})
-var sCreateCachediSCSIVolumeInput_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eCreateCachediSCSIVolumeInput_KMSKey})
-var sCreateCachediSCSIVolumeInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateCachediSCSIVolumeInput_Tags})
-var sCreateCachediSCSIVolumeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCachediSCSIVolumeOutput, Members: &mCreateCachediSCSIVolumeOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateCachediSCSIVolumeOutput})
-var sCreateCachediSCSIVolumeOutput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eCreateCachediSCSIVolumeOutput_VolumeARN})
-var sCreateCachediSCSIVolumeOutput_TargetARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetARN", ID: &i_TargetARN, Type: smithy.ShapeTypeString, Ext: &eCreateCachediSCSIVolumeOutput_TargetARN})
-var sCreateNFSFileShareInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNFSFileShareInput, Members: &mCreateNFSFileShareInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateNFSFileShareInput})
-var sCreateNFSFileShareInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareInput_ClientToken})
-var sCreateNFSFileShareInput_NFSFileShareDefaults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFSFileShareDefaults", ID: &iNFSFileShareDefaults, Members: &mNFSFileShareDefaults, Type: smithy.ShapeTypeStructure, Ext: &eCreateNFSFileShareInput_NFSFileShareDefaults})
-var sCreateNFSFileShareInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareInput_GatewayARN})
-var sCreateNFSFileShareInput_EncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eCreateNFSFileShareInput_EncryptionType})
-var sCreateNFSFileShareInput_KMSEncrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncrypted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateNFSFileShareInput_KMSEncrypted})
-var sCreateNFSFileShareInput_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareInput_KMSKey})
-var sCreateNFSFileShareInput_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareInput_Role})
-var sCreateNFSFileShareInput_LocationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationARN", ID: &i_LocationARN, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareInput_LocationARN})
-var sCreateNFSFileShareInput_DefaultStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultStorageClass", ID: &i_StorageClass, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareInput_DefaultStorageClass})
-var sCreateNFSFileShareInput_ObjectACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectACL", ID: &iObjectACL, Members: &mObjectACL, Type: smithy.ShapeTypeEnum, Ext: &eCreateNFSFileShareInput_ObjectACL})
-var sCreateNFSFileShareInput_ClientList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientList", ID: &i_FileShareClientList, Members: &m_FileShareClientList, Type: smithy.ShapeTypeList, Ext: &eCreateNFSFileShareInput_ClientList})
-var sCreateNFSFileShareInput_Squash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Squash", ID: &i_Squash, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareInput_Squash})
-var sCreateNFSFileShareInput_ReadOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadOnly", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateNFSFileShareInput_ReadOnly})
-var sCreateNFSFileShareInput_GuessMIMETypeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuessMIMETypeEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateNFSFileShareInput_GuessMIMETypeEnabled})
-var sCreateNFSFileShareInput_RequesterPays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterPays", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateNFSFileShareInput_RequesterPays})
-var sCreateNFSFileShareInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateNFSFileShareInput_Tags})
-var sCreateNFSFileShareInput_FileShareName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareName", ID: &i_FileShareName, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareInput_FileShareName})
-var sCreateNFSFileShareInput_CacheAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheAttributes", ID: &iCacheAttributes, Members: &mCacheAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCreateNFSFileShareInput_CacheAttributes})
-var sCreateNFSFileShareInput_NotificationPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationPolicy", ID: &i_NotificationPolicy, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareInput_NotificationPolicy})
-var sCreateNFSFileShareInput_VPCEndpointDNSName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPCEndpointDNSName", ID: &i_DNSHostName, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareInput_VPCEndpointDNSName})
-var sCreateNFSFileShareInput_BucketRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketRegion", ID: &i_RegionId, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareInput_BucketRegion})
-var sCreateNFSFileShareInput_AuditDestinationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuditDestinationARN", ID: &i_AuditDestinationARN, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareInput_AuditDestinationARN})
-var sCreateNFSFileShareOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNFSFileShareOutput, Members: &mCreateNFSFileShareOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateNFSFileShareOutput})
-var sCreateNFSFileShareOutput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eCreateNFSFileShareOutput_FileShareARN})
-var sCreateSMBFileShareInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSMBFileShareInput, Members: &mCreateSMBFileShareInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSMBFileShareInput})
-var sCreateSMBFileShareInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareInput_ClientToken})
-var sCreateSMBFileShareInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareInput_GatewayARN})
-var sCreateSMBFileShareInput_EncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eCreateSMBFileShareInput_EncryptionType})
-var sCreateSMBFileShareInput_KMSEncrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncrypted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSMBFileShareInput_KMSEncrypted})
-var sCreateSMBFileShareInput_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareInput_KMSKey})
-var sCreateSMBFileShareInput_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareInput_Role})
-var sCreateSMBFileShareInput_LocationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationARN", ID: &i_LocationARN, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareInput_LocationARN})
-var sCreateSMBFileShareInput_DefaultStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultStorageClass", ID: &i_StorageClass, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareInput_DefaultStorageClass})
-var sCreateSMBFileShareInput_ObjectACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectACL", ID: &iObjectACL, Members: &mObjectACL, Type: smithy.ShapeTypeEnum, Ext: &eCreateSMBFileShareInput_ObjectACL})
-var sCreateSMBFileShareInput_ReadOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadOnly", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSMBFileShareInput_ReadOnly})
-var sCreateSMBFileShareInput_GuessMIMETypeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuessMIMETypeEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSMBFileShareInput_GuessMIMETypeEnabled})
-var sCreateSMBFileShareInput_RequesterPays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterPays", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSMBFileShareInput_RequesterPays})
-var sCreateSMBFileShareInput_SMBACLEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMBACLEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSMBFileShareInput_SMBACLEnabled})
-var sCreateSMBFileShareInput_AccessBasedEnumeration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessBasedEnumeration", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSMBFileShareInput_AccessBasedEnumeration})
-var sCreateSMBFileShareInput_AdminUserList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdminUserList", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eCreateSMBFileShareInput_AdminUserList})
-var sCreateSMBFileShareInput_ValidUserList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidUserList", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eCreateSMBFileShareInput_ValidUserList})
-var sCreateSMBFileShareInput_InvalidUserList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidUserList", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eCreateSMBFileShareInput_InvalidUserList})
-var sCreateSMBFileShareInput_AuditDestinationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuditDestinationARN", ID: &i_AuditDestinationARN, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareInput_AuditDestinationARN})
-var sCreateSMBFileShareInput_Authentication = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Authentication", ID: &i_Authentication, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareInput_Authentication})
-var sCreateSMBFileShareInput_CaseSensitivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CaseSensitivity", ID: &iCaseSensitivity, Members: &mCaseSensitivity, Type: smithy.ShapeTypeEnum, Ext: &eCreateSMBFileShareInput_CaseSensitivity})
-var sCreateSMBFileShareInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateSMBFileShareInput_Tags})
-var sCreateSMBFileShareInput_FileShareName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareName", ID: &i_FileShareName, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareInput_FileShareName})
-var sCreateSMBFileShareInput_CacheAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheAttributes", ID: &iCacheAttributes, Members: &mCacheAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCreateSMBFileShareInput_CacheAttributes})
-var sCreateSMBFileShareInput_NotificationPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationPolicy", ID: &i_NotificationPolicy, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareInput_NotificationPolicy})
-var sCreateSMBFileShareInput_VPCEndpointDNSName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPCEndpointDNSName", ID: &i_DNSHostName, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareInput_VPCEndpointDNSName})
-var sCreateSMBFileShareInput_BucketRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketRegion", ID: &i_RegionId, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareInput_BucketRegion})
-var sCreateSMBFileShareInput_OplocksEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OplocksEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSMBFileShareInput_OplocksEnabled})
-var sCreateSMBFileShareOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSMBFileShareOutput, Members: &mCreateSMBFileShareOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSMBFileShareOutput})
-var sCreateSMBFileShareOutput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eCreateSMBFileShareOutput_FileShareARN})
-var sCreateSnapshotFromVolumeRecoveryPointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSnapshotFromVolumeRecoveryPointInput, Members: &mCreateSnapshotFromVolumeRecoveryPointInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSnapshotFromVolumeRecoveryPointInput})
-var sCreateSnapshotFromVolumeRecoveryPointInput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eCreateSnapshotFromVolumeRecoveryPointInput_VolumeARN})
-var sCreateSnapshotFromVolumeRecoveryPointInput_SnapshotDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotDescription", ID: &i_SnapshotDescription, Type: smithy.ShapeTypeString, Ext: &eCreateSnapshotFromVolumeRecoveryPointInput_SnapshotDescription})
-var sCreateSnapshotFromVolumeRecoveryPointInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateSnapshotFromVolumeRecoveryPointInput_Tags})
-var sCreateSnapshotFromVolumeRecoveryPointOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSnapshotFromVolumeRecoveryPointOutput, Members: &mCreateSnapshotFromVolumeRecoveryPointOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSnapshotFromVolumeRecoveryPointOutput})
-var sCreateSnapshotFromVolumeRecoveryPointOutput_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eCreateSnapshotFromVolumeRecoveryPointOutput_SnapshotId})
-var sCreateSnapshotFromVolumeRecoveryPointOutput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eCreateSnapshotFromVolumeRecoveryPointOutput_VolumeARN})
-var sCreateSnapshotFromVolumeRecoveryPointOutput_VolumeRecoveryPointTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeRecoveryPointTime", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eCreateSnapshotFromVolumeRecoveryPointOutput_VolumeRecoveryPointTime})
-var sCreateSnapshotInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSnapshotInput, Members: &mCreateSnapshotInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSnapshotInput})
-var sCreateSnapshotInput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eCreateSnapshotInput_VolumeARN})
-var sCreateSnapshotInput_SnapshotDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotDescription", ID: &i_SnapshotDescription, Type: smithy.ShapeTypeString, Ext: &eCreateSnapshotInput_SnapshotDescription})
-var sCreateSnapshotInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateSnapshotInput_Tags})
-var sCreateSnapshotOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSnapshotOutput, Members: &mCreateSnapshotOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSnapshotOutput})
-var sCreateSnapshotOutput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eCreateSnapshotOutput_VolumeARN})
-var sCreateSnapshotOutput_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eCreateSnapshotOutput_SnapshotId})
-var sCreateStorediSCSIVolumeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStorediSCSIVolumeInput, Members: &mCreateStorediSCSIVolumeInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateStorediSCSIVolumeInput})
-var sCreateStorediSCSIVolumeInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eCreateStorediSCSIVolumeInput_GatewayARN})
-var sCreateStorediSCSIVolumeInput_DiskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskId", ID: &i_DiskId, Type: smithy.ShapeTypeString, Ext: &eCreateStorediSCSIVolumeInput_DiskId})
-var sCreateStorediSCSIVolumeInput_SnapshotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnapshotId", ID: &i_SnapshotId, Type: smithy.ShapeTypeString, Ext: &eCreateStorediSCSIVolumeInput_SnapshotId})
-var sCreateStorediSCSIVolumeInput_PreserveExistingData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreserveExistingData", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eCreateStorediSCSIVolumeInput_PreserveExistingData})
-var sCreateStorediSCSIVolumeInput_TargetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetName", ID: &i_TargetName, Type: smithy.ShapeTypeString, Ext: &eCreateStorediSCSIVolumeInput_TargetName})
-var sCreateStorediSCSIVolumeInput_NetworkInterfaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkInterfaceId", ID: &i_NetworkInterfaceId, Type: smithy.ShapeTypeString, Ext: &eCreateStorediSCSIVolumeInput_NetworkInterfaceId})
-var sCreateStorediSCSIVolumeInput_KMSEncrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncrypted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateStorediSCSIVolumeInput_KMSEncrypted})
-var sCreateStorediSCSIVolumeInput_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eCreateStorediSCSIVolumeInput_KMSKey})
-var sCreateStorediSCSIVolumeInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateStorediSCSIVolumeInput_Tags})
-var sCreateStorediSCSIVolumeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStorediSCSIVolumeOutput, Members: &mCreateStorediSCSIVolumeOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateStorediSCSIVolumeOutput})
-var sCreateStorediSCSIVolumeOutput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eCreateStorediSCSIVolumeOutput_VolumeARN})
-var sCreateStorediSCSIVolumeOutput_VolumeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeSizeInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eCreateStorediSCSIVolumeOutput_VolumeSizeInBytes})
-var sCreateStorediSCSIVolumeOutput_TargetARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetARN", ID: &i_TargetARN, Type: smithy.ShapeTypeString, Ext: &eCreateStorediSCSIVolumeOutput_TargetARN})
-var sCreateTapePoolInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTapePoolInput, Members: &mCreateTapePoolInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTapePoolInput})
-var sCreateTapePoolInput_PoolName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolName", ID: &i_PoolName, Type: smithy.ShapeTypeString, Ext: &eCreateTapePoolInput_PoolName})
-var sCreateTapePoolInput_StorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageClass", ID: &iTapeStorageClass, Members: &mTapeStorageClass, Type: smithy.ShapeTypeEnum, Ext: &eCreateTapePoolInput_StorageClass})
-var sCreateTapePoolInput_RetentionLockType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionLockType", ID: &iRetentionLockType, Members: &mRetentionLockType, Type: smithy.ShapeTypeEnum, Ext: &eCreateTapePoolInput_RetentionLockType})
-var sCreateTapePoolInput_RetentionLockTimeInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetentionLockTimeInDays", ID: &i_RetentionLockTimeInDays, Type: smithy.ShapeTypeInteger, Ext: &eCreateTapePoolInput_RetentionLockTimeInDays})
-var sCreateTapePoolInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateTapePoolInput_Tags})
-var sCreateTapePoolOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTapePoolOutput, Members: &mCreateTapePoolOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTapePoolOutput})
-var sCreateTapePoolOutput_PoolARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolARN", ID: &i_PoolARN, Type: smithy.ShapeTypeString, Ext: &eCreateTapePoolOutput_PoolARN})
-var sCreateTapesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTapesInput, Members: &mCreateTapesInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTapesInput})
-var sCreateTapesInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eCreateTapesInput_GatewayARN})
-var sCreateTapesInput_TapeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeSizeInBytes", ID: &i_TapeSize, Type: smithy.ShapeTypeLong, Ext: &eCreateTapesInput_TapeSizeInBytes})
-var sCreateTapesInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateTapesInput_ClientToken})
-var sCreateTapesInput_NumTapesToCreate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumTapesToCreate", ID: &i_NumTapesToCreate, Type: smithy.ShapeTypeInteger, Ext: &eCreateTapesInput_NumTapesToCreate})
-var sCreateTapesInput_TapeBarcodePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeBarcodePrefix", ID: &i_TapeBarcodePrefix, Type: smithy.ShapeTypeString, Ext: &eCreateTapesInput_TapeBarcodePrefix})
-var sCreateTapesInput_KMSEncrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncrypted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTapesInput_KMSEncrypted})
-var sCreateTapesInput_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eCreateTapesInput_KMSKey})
-var sCreateTapesInput_PoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolId", ID: &i_PoolId, Type: smithy.ShapeTypeString, Ext: &eCreateTapesInput_PoolId})
-var sCreateTapesInput_Worm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Worm", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTapesInput_Worm})
-var sCreateTapesInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateTapesInput_Tags})
-var sCreateTapesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTapesOutput, Members: &mCreateTapesOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTapesOutput})
-var sCreateTapesOutput_TapeARNs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARNs", ID: &i_TapeARNs, Members: &m_TapeARNs, Type: smithy.ShapeTypeList, Ext: &eCreateTapesOutput_TapeARNs})
-var sCreateTapeWithBarcodeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTapeWithBarcodeInput, Members: &mCreateTapeWithBarcodeInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTapeWithBarcodeInput})
-var sCreateTapeWithBarcodeInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eCreateTapeWithBarcodeInput_GatewayARN})
-var sCreateTapeWithBarcodeInput_TapeSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeSizeInBytes", ID: &i_TapeSize, Type: smithy.ShapeTypeLong, Ext: &eCreateTapeWithBarcodeInput_TapeSizeInBytes})
-var sCreateTapeWithBarcodeInput_TapeBarcode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeBarcode", ID: &i_TapeBarcode, Type: smithy.ShapeTypeString, Ext: &eCreateTapeWithBarcodeInput_TapeBarcode})
-var sCreateTapeWithBarcodeInput_KMSEncrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncrypted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTapeWithBarcodeInput_KMSEncrypted})
-var sCreateTapeWithBarcodeInput_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eCreateTapeWithBarcodeInput_KMSKey})
-var sCreateTapeWithBarcodeInput_PoolId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolId", ID: &i_PoolId, Type: smithy.ShapeTypeString, Ext: &eCreateTapeWithBarcodeInput_PoolId})
-var sCreateTapeWithBarcodeInput_Worm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Worm", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eCreateTapeWithBarcodeInput_Worm})
-var sCreateTapeWithBarcodeInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateTapeWithBarcodeInput_Tags})
-var sCreateTapeWithBarcodeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTapeWithBarcodeOutput, Members: &mCreateTapeWithBarcodeOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTapeWithBarcodeOutput})
-var sCreateTapeWithBarcodeOutput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eCreateTapeWithBarcodeOutput_TapeARN})
-var sDeleteAutomaticTapeCreationPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAutomaticTapeCreationPolicyInput, Members: &mDeleteAutomaticTapeCreationPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAutomaticTapeCreationPolicyInput})
-var sDeleteAutomaticTapeCreationPolicyInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDeleteAutomaticTapeCreationPolicyInput_GatewayARN})
-var sDeleteAutomaticTapeCreationPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAutomaticTapeCreationPolicyOutput, Members: &mDeleteAutomaticTapeCreationPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAutomaticTapeCreationPolicyOutput})
-var sDeleteAutomaticTapeCreationPolicyOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDeleteAutomaticTapeCreationPolicyOutput_GatewayARN})
-var sDeleteBandwidthRateLimitInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBandwidthRateLimitInput, Members: &mDeleteBandwidthRateLimitInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBandwidthRateLimitInput})
-var sDeleteBandwidthRateLimitInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDeleteBandwidthRateLimitInput_GatewayARN})
-var sDeleteBandwidthRateLimitInput_BandwidthType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BandwidthType", ID: &i_BandwidthType, Type: smithy.ShapeTypeString, Ext: &eDeleteBandwidthRateLimitInput_BandwidthType})
-var sDeleteBandwidthRateLimitOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBandwidthRateLimitOutput, Members: &mDeleteBandwidthRateLimitOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBandwidthRateLimitOutput})
-var sDeleteBandwidthRateLimitOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDeleteBandwidthRateLimitOutput_GatewayARN})
-var sDeleteCacheReportInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCacheReportInput, Members: &mDeleteCacheReportInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCacheReportInput})
-var sDeleteCacheReportInput_CacheReportARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheReportARN", ID: &i_CacheReportARN, Type: smithy.ShapeTypeString, Ext: &eDeleteCacheReportInput_CacheReportARN})
-var sDeleteCacheReportOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCacheReportOutput, Members: &mDeleteCacheReportOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCacheReportOutput})
-var sDeleteCacheReportOutput_CacheReportARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheReportARN", ID: &i_CacheReportARN, Type: smithy.ShapeTypeString, Ext: &eDeleteCacheReportOutput_CacheReportARN})
-var sDeleteChapCredentialsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChapCredentialsInput, Members: &mDeleteChapCredentialsInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChapCredentialsInput})
-var sDeleteChapCredentialsInput_TargetARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetARN", ID: &i_TargetARN, Type: smithy.ShapeTypeString, Ext: &eDeleteChapCredentialsInput_TargetARN})
-var sDeleteChapCredentialsInput_InitiatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiatorName", ID: &i_IqnName, Type: smithy.ShapeTypeString, Ext: &eDeleteChapCredentialsInput_InitiatorName})
-var sDeleteChapCredentialsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChapCredentialsOutput, Members: &mDeleteChapCredentialsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChapCredentialsOutput})
-var sDeleteChapCredentialsOutput_TargetARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetARN", ID: &i_TargetARN, Type: smithy.ShapeTypeString, Ext: &eDeleteChapCredentialsOutput_TargetARN})
-var sDeleteChapCredentialsOutput_InitiatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiatorName", ID: &i_IqnName, Type: smithy.ShapeTypeString, Ext: &eDeleteChapCredentialsOutput_InitiatorName})
-var sDeleteFileShareInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFileShareInput, Members: &mDeleteFileShareInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFileShareInput})
-var sDeleteFileShareInput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eDeleteFileShareInput_FileShareARN})
-var sDeleteFileShareInput_ForceDelete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceDelete", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteFileShareInput_ForceDelete})
-var sDeleteFileShareOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFileShareOutput, Members: &mDeleteFileShareOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFileShareOutput})
-var sDeleteFileShareOutput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eDeleteFileShareOutput_FileShareARN})
-var sDeleteGatewayInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGatewayInput, Members: &mDeleteGatewayInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteGatewayInput})
-var sDeleteGatewayInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDeleteGatewayInput_GatewayARN})
-var sDeleteGatewayOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteGatewayOutput, Members: &mDeleteGatewayOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteGatewayOutput})
-var sDeleteGatewayOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDeleteGatewayOutput_GatewayARN})
-var sDeleteSnapshotScheduleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSnapshotScheduleInput, Members: &mDeleteSnapshotScheduleInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSnapshotScheduleInput})
-var sDeleteSnapshotScheduleInput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eDeleteSnapshotScheduleInput_VolumeARN})
-var sDeleteSnapshotScheduleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSnapshotScheduleOutput, Members: &mDeleteSnapshotScheduleOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSnapshotScheduleOutput})
-var sDeleteSnapshotScheduleOutput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eDeleteSnapshotScheduleOutput_VolumeARN})
-var sDeleteTapeArchiveInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTapeArchiveInput, Members: &mDeleteTapeArchiveInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTapeArchiveInput})
-var sDeleteTapeArchiveInput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eDeleteTapeArchiveInput_TapeARN})
-var sDeleteTapeArchiveInput_BypassGovernanceRetention = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BypassGovernanceRetention", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteTapeArchiveInput_BypassGovernanceRetention})
-var sDeleteTapeArchiveOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTapeArchiveOutput, Members: &mDeleteTapeArchiveOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTapeArchiveOutput})
-var sDeleteTapeArchiveOutput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eDeleteTapeArchiveOutput_TapeARN})
-var sDeleteTapeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTapeInput, Members: &mDeleteTapeInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTapeInput})
-var sDeleteTapeInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDeleteTapeInput_GatewayARN})
-var sDeleteTapeInput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eDeleteTapeInput_TapeARN})
-var sDeleteTapeInput_BypassGovernanceRetention = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BypassGovernanceRetention", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteTapeInput_BypassGovernanceRetention})
-var sDeleteTapeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTapeOutput, Members: &mDeleteTapeOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTapeOutput})
-var sDeleteTapeOutput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eDeleteTapeOutput_TapeARN})
-var sDeleteTapePoolInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTapePoolInput, Members: &mDeleteTapePoolInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTapePoolInput})
-var sDeleteTapePoolInput_PoolARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolARN", ID: &i_PoolARN, Type: smithy.ShapeTypeString, Ext: &eDeleteTapePoolInput_PoolARN})
-var sDeleteTapePoolOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTapePoolOutput, Members: &mDeleteTapePoolOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTapePoolOutput})
-var sDeleteTapePoolOutput_PoolARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolARN", ID: &i_PoolARN, Type: smithy.ShapeTypeString, Ext: &eDeleteTapePoolOutput_PoolARN})
-var sDeleteVolumeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVolumeInput, Members: &mDeleteVolumeInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVolumeInput})
-var sDeleteVolumeInput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eDeleteVolumeInput_VolumeARN})
-var sDeleteVolumeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVolumeOutput, Members: &mDeleteVolumeOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVolumeOutput})
-var sDeleteVolumeOutput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eDeleteVolumeOutput_VolumeARN})
-var sDescribeAvailabilityMonitorTestInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAvailabilityMonitorTestInput, Members: &mDescribeAvailabilityMonitorTestInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAvailabilityMonitorTestInput})
-var sDescribeAvailabilityMonitorTestInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeAvailabilityMonitorTestInput_GatewayARN})
-var sDescribeAvailabilityMonitorTestOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAvailabilityMonitorTestOutput, Members: &mDescribeAvailabilityMonitorTestOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAvailabilityMonitorTestOutput})
-var sDescribeAvailabilityMonitorTestOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeAvailabilityMonitorTestOutput_GatewayARN})
-var sDescribeAvailabilityMonitorTestOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAvailabilityMonitorTestStatus, Members: &mAvailabilityMonitorTestStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeAvailabilityMonitorTestOutput_Status})
-var sDescribeAvailabilityMonitorTestOutput_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Time, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeAvailabilityMonitorTestOutput_StartTime})
-var sDescribeBandwidthRateLimitInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBandwidthRateLimitInput, Members: &mDescribeBandwidthRateLimitInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBandwidthRateLimitInput})
-var sDescribeBandwidthRateLimitInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeBandwidthRateLimitInput_GatewayARN})
-var sDescribeBandwidthRateLimitOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBandwidthRateLimitOutput, Members: &mDescribeBandwidthRateLimitOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBandwidthRateLimitOutput})
-var sDescribeBandwidthRateLimitOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeBandwidthRateLimitOutput_GatewayARN})
-var sDescribeBandwidthRateLimitOutput_AverageUploadRateLimitInBitsPerSec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AverageUploadRateLimitInBitsPerSec", ID: &i_BandwidthUploadRateLimit, Type: smithy.ShapeTypeLong, Ext: &eDescribeBandwidthRateLimitOutput_AverageUploadRateLimitInBitsPerSec})
-var sDescribeBandwidthRateLimitOutput_AverageDownloadRateLimitInBitsPerSec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AverageDownloadRateLimitInBitsPerSec", ID: &i_BandwidthDownloadRateLimit, Type: smithy.ShapeTypeLong, Ext: &eDescribeBandwidthRateLimitOutput_AverageDownloadRateLimitInBitsPerSec})
-var sDescribeBandwidthRateLimitScheduleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBandwidthRateLimitScheduleInput, Members: &mDescribeBandwidthRateLimitScheduleInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBandwidthRateLimitScheduleInput})
-var sDescribeBandwidthRateLimitScheduleInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeBandwidthRateLimitScheduleInput_GatewayARN})
-var sDescribeBandwidthRateLimitScheduleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeBandwidthRateLimitScheduleOutput, Members: &mDescribeBandwidthRateLimitScheduleOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeBandwidthRateLimitScheduleOutput})
-var sDescribeBandwidthRateLimitScheduleOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeBandwidthRateLimitScheduleOutput_GatewayARN})
-var sDescribeBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BandwidthRateLimitIntervals", ID: &i_BandwidthRateLimitIntervals, Members: &m_BandwidthRateLimitIntervals, Type: smithy.ShapeTypeList, Ext: &eDescribeBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals})
-var sDescribeCachediSCSIVolumesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCachediSCSIVolumesInput, Members: &mDescribeCachediSCSIVolumesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCachediSCSIVolumesInput})
-var sDescribeCachediSCSIVolumesInput_VolumeARNs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARNs", ID: &i_VolumeARNs, Members: &m_VolumeARNs, Type: smithy.ShapeTypeList, Ext: &eDescribeCachediSCSIVolumesInput_VolumeARNs})
-var sDescribeCachediSCSIVolumesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCachediSCSIVolumesOutput, Members: &mDescribeCachediSCSIVolumesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCachediSCSIVolumesOutput})
-var sDescribeCachediSCSIVolumesOutput_CachediSCSIVolumes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CachediSCSIVolumes", ID: &i_CachediSCSIVolumes, Members: &m_CachediSCSIVolumes, Type: smithy.ShapeTypeList, Ext: &eDescribeCachediSCSIVolumesOutput_CachediSCSIVolumes})
-var sDescribeCacheInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCacheInput, Members: &mDescribeCacheInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCacheInput})
-var sDescribeCacheInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeCacheInput_GatewayARN})
-var sDescribeCacheOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCacheOutput, Members: &mDescribeCacheOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCacheOutput})
-var sDescribeCacheOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeCacheOutput_GatewayARN})
-var sDescribeCacheOutput_DiskIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskIds", ID: &i_DiskIds, Members: &m_DiskIds, Type: smithy.ShapeTypeList, Ext: &eDescribeCacheOutput_DiskIds})
-var sDescribeCacheOutput_CacheAllocatedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheAllocatedInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeCacheOutput_CacheAllocatedInBytes})
-var sDescribeCacheOutput_CacheUsedPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheUsedPercentage", ID: &i_double, Type: smithy.ShapeTypeDouble, Ext: &eDescribeCacheOutput_CacheUsedPercentage})
-var sDescribeCacheOutput_CacheDirtyPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheDirtyPercentage", ID: &i_double, Type: smithy.ShapeTypeDouble, Ext: &eDescribeCacheOutput_CacheDirtyPercentage})
-var sDescribeCacheOutput_CacheHitPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheHitPercentage", ID: &i_double, Type: smithy.ShapeTypeDouble, Ext: &eDescribeCacheOutput_CacheHitPercentage})
-var sDescribeCacheOutput_CacheMissPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheMissPercentage", ID: &i_double, Type: smithy.ShapeTypeDouble, Ext: &eDescribeCacheOutput_CacheMissPercentage})
-var sDescribeCacheReportInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCacheReportInput, Members: &mDescribeCacheReportInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCacheReportInput})
-var sDescribeCacheReportInput_CacheReportARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheReportARN", ID: &i_CacheReportARN, Type: smithy.ShapeTypeString, Ext: &eDescribeCacheReportInput_CacheReportARN})
-var sDescribeCacheReportOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCacheReportOutput, Members: &mDescribeCacheReportOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCacheReportOutput})
-var sDescribeCacheReportOutput_CacheReportInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheReportInfo", ID: &iCacheReportInfo, Members: &mCacheReportInfo, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCacheReportOutput_CacheReportInfo})
-var sDescribeChapCredentialsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeChapCredentialsInput, Members: &mDescribeChapCredentialsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeChapCredentialsInput})
-var sDescribeChapCredentialsInput_TargetARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetARN", ID: &i_TargetARN, Type: smithy.ShapeTypeString, Ext: &eDescribeChapCredentialsInput_TargetARN})
-var sDescribeChapCredentialsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeChapCredentialsOutput, Members: &mDescribeChapCredentialsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeChapCredentialsOutput})
-var sDescribeChapCredentialsOutput_ChapCredentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChapCredentials", ID: &i_ChapCredentials, Members: &m_ChapCredentials, Type: smithy.ShapeTypeList, Ext: &eDescribeChapCredentialsOutput_ChapCredentials})
-var sDescribeFileSystemAssociationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFileSystemAssociationsInput, Members: &mDescribeFileSystemAssociationsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFileSystemAssociationsInput})
-var sDescribeFileSystemAssociationsInput_FileSystemAssociationARNList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationARNList", ID: &i_FileSystemAssociationARNList, Members: &m_FileSystemAssociationARNList, Type: smithy.ShapeTypeList, Ext: &eDescribeFileSystemAssociationsInput_FileSystemAssociationARNList})
-var sDescribeFileSystemAssociationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeFileSystemAssociationsOutput, Members: &mDescribeFileSystemAssociationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeFileSystemAssociationsOutput})
-var sDescribeFileSystemAssociationsOutput_FileSystemAssociationInfoList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationInfoList", ID: &i_FileSystemAssociationInfoList, Members: &m_FileSystemAssociationInfoList, Type: smithy.ShapeTypeList, Ext: &eDescribeFileSystemAssociationsOutput_FileSystemAssociationInfoList})
-var sDescribeGatewayInformationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGatewayInformationInput, Members: &mDescribeGatewayInformationInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeGatewayInformationInput})
-var sDescribeGatewayInformationInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationInput_GatewayARN})
-var sDescribeGatewayInformationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeGatewayInformationOutput, Members: &mDescribeGatewayInformationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeGatewayInformationOutput})
-var sDescribeGatewayInformationOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_GatewayARN})
-var sDescribeGatewayInformationOutput_GatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayId", ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_GatewayId})
-var sDescribeGatewayInformationOutput_GatewayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayName", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_GatewayName})
-var sDescribeGatewayInformationOutput_GatewayTimezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayTimezone", ID: &i_GatewayTimezone, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_GatewayTimezone})
-var sDescribeGatewayInformationOutput_GatewayState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayState", ID: &i_GatewayState, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_GatewayState})
-var sDescribeGatewayInformationOutput_GatewayNetworkInterfaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayNetworkInterfaces", ID: &i_GatewayNetworkInterfaces, Members: &m_GatewayNetworkInterfaces, Type: smithy.ShapeTypeList, Ext: &eDescribeGatewayInformationOutput_GatewayNetworkInterfaces})
-var sDescribeGatewayInformationOutput_GatewayType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayType", ID: &i_GatewayType, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_GatewayType})
-var sDescribeGatewayInformationOutput_NextUpdateAvailabilityDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextUpdateAvailabilityDate", ID: &i_NextUpdateAvailabilityDate, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_NextUpdateAvailabilityDate})
-var sDescribeGatewayInformationOutput_LastSoftwareUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSoftwareUpdate", ID: &i_LastSoftwareUpdate, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_LastSoftwareUpdate})
-var sDescribeGatewayInformationOutput_Ec2InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ec2InstanceId", ID: &i_Ec2InstanceId, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_Ec2InstanceId})
-var sDescribeGatewayInformationOutput_Ec2InstanceRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ec2InstanceRegion", ID: &i_Ec2InstanceRegion, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_Ec2InstanceRegion})
-var sDescribeGatewayInformationOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eDescribeGatewayInformationOutput_Tags})
-var sDescribeGatewayInformationOutput_VPCEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPCEndpoint", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_VPCEndpoint})
-var sDescribeGatewayInformationOutput_CloudWatchLogGroupARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogGroupARN", ID: &i_CloudWatchLogGroupARN, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_CloudWatchLogGroupARN})
-var sDescribeGatewayInformationOutput_HostEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostEnvironment", ID: &iHostEnvironment, Members: &mHostEnvironment, Type: smithy.ShapeTypeEnum, Ext: &eDescribeGatewayInformationOutput_HostEnvironment})
-var sDescribeGatewayInformationOutput_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointType", ID: &i_EndpointType, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_EndpointType})
-var sDescribeGatewayInformationOutput_SoftwareUpdatesEndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftwareUpdatesEndDate", ID: &i_SoftwareUpdatesEndDate, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_SoftwareUpdatesEndDate})
-var sDescribeGatewayInformationOutput_DeprecationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeprecationDate", ID: &i_DeprecationDate, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_DeprecationDate})
-var sDescribeGatewayInformationOutput_GatewayCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayCapacity", ID: &iGatewayCapacity, Members: &mGatewayCapacity, Type: smithy.ShapeTypeEnum, Ext: &eDescribeGatewayInformationOutput_GatewayCapacity})
-var sDescribeGatewayInformationOutput_SupportedGatewayCapacities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SupportedGatewayCapacities", ID: &i_SupportedGatewayCapacities, Members: &m_SupportedGatewayCapacities, Type: smithy.ShapeTypeList, Ext: &eDescribeGatewayInformationOutput_SupportedGatewayCapacities})
-var sDescribeGatewayInformationOutput_HostEnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HostEnvironmentId", ID: &i_HostEnvironmentId, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_HostEnvironmentId})
-var sDescribeGatewayInformationOutput_SoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftwareVersion", ID: &i_SoftwareVersion, Type: smithy.ShapeTypeString, Ext: &eDescribeGatewayInformationOutput_SoftwareVersion})
-var sDescribeMaintenanceStartTimeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMaintenanceStartTimeInput, Members: &mDescribeMaintenanceStartTimeInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMaintenanceStartTimeInput})
-var sDescribeMaintenanceStartTimeInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeMaintenanceStartTimeInput_GatewayARN})
-var sDescribeMaintenanceStartTimeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeMaintenanceStartTimeOutput, Members: &mDescribeMaintenanceStartTimeOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMaintenanceStartTimeOutput})
-var sDescribeMaintenanceStartTimeOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeMaintenanceStartTimeOutput_GatewayARN})
-var sDescribeMaintenanceStartTimeOutput_HourOfDay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HourOfDay", ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &eDescribeMaintenanceStartTimeOutput_HourOfDay})
-var sDescribeMaintenanceStartTimeOutput_MinuteOfHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinuteOfHour", ID: &i_MinuteOfHour, Type: smithy.ShapeTypeInteger, Ext: &eDescribeMaintenanceStartTimeOutput_MinuteOfHour})
-var sDescribeMaintenanceStartTimeOutput_DayOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DayOfWeek", ID: &i_DayOfWeek, Type: smithy.ShapeTypeInteger, Ext: &eDescribeMaintenanceStartTimeOutput_DayOfWeek})
-var sDescribeMaintenanceStartTimeOutput_DayOfMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DayOfMonth", ID: &i_DayOfMonth, Type: smithy.ShapeTypeInteger, Ext: &eDescribeMaintenanceStartTimeOutput_DayOfMonth})
-var sDescribeMaintenanceStartTimeOutput_Timezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timezone", ID: &i_GatewayTimezone, Type: smithy.ShapeTypeString, Ext: &eDescribeMaintenanceStartTimeOutput_Timezone})
-var sDescribeMaintenanceStartTimeOutput_SoftwareUpdatePreferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftwareUpdatePreferences", ID: &iSoftwareUpdatePreferences, Members: &mSoftwareUpdatePreferences, Type: smithy.ShapeTypeStructure, Ext: &eDescribeMaintenanceStartTimeOutput_SoftwareUpdatePreferences})
-var sDescribeNFSFileSharesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNFSFileSharesInput, Members: &mDescribeNFSFileSharesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeNFSFileSharesInput})
-var sDescribeNFSFileSharesInput_FileShareARNList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARNList", ID: &i_FileShareARNList, Members: &m_FileShareARNList, Type: smithy.ShapeTypeList, Ext: &eDescribeNFSFileSharesInput_FileShareARNList})
-var sDescribeNFSFileSharesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeNFSFileSharesOutput, Members: &mDescribeNFSFileSharesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeNFSFileSharesOutput})
-var sDescribeNFSFileSharesOutput_NFSFileShareInfoList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFSFileShareInfoList", ID: &i_NFSFileShareInfoList, Members: &m_NFSFileShareInfoList, Type: smithy.ShapeTypeList, Ext: &eDescribeNFSFileSharesOutput_NFSFileShareInfoList})
-var sDescribeSMBFileSharesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSMBFileSharesInput, Members: &mDescribeSMBFileSharesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSMBFileSharesInput})
-var sDescribeSMBFileSharesInput_FileShareARNList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARNList", ID: &i_FileShareARNList, Members: &m_FileShareARNList, Type: smithy.ShapeTypeList, Ext: &eDescribeSMBFileSharesInput_FileShareARNList})
-var sDescribeSMBFileSharesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSMBFileSharesOutput, Members: &mDescribeSMBFileSharesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSMBFileSharesOutput})
-var sDescribeSMBFileSharesOutput_SMBFileShareInfoList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMBFileShareInfoList", ID: &i_SMBFileShareInfoList, Members: &m_SMBFileShareInfoList, Type: smithy.ShapeTypeList, Ext: &eDescribeSMBFileSharesOutput_SMBFileShareInfoList})
-var sDescribeSMBSettingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSMBSettingsInput, Members: &mDescribeSMBSettingsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSMBSettingsInput})
-var sDescribeSMBSettingsInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeSMBSettingsInput_GatewayARN})
-var sDescribeSMBSettingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSMBSettingsOutput, Members: &mDescribeSMBSettingsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSMBSettingsOutput})
-var sDescribeSMBSettingsOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeSMBSettingsOutput_GatewayARN})
-var sDescribeSMBSettingsOutput_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDescribeSMBSettingsOutput_DomainName})
-var sDescribeSMBSettingsOutput_ActiveDirectoryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveDirectoryStatus", ID: &iActiveDirectoryStatus, Members: &mActiveDirectoryStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeSMBSettingsOutput_ActiveDirectoryStatus})
-var sDescribeSMBSettingsOutput_SMBGuestPasswordSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMBGuestPasswordSet", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeSMBSettingsOutput_SMBGuestPasswordSet})
-var sDescribeSMBSettingsOutput_SMBSecurityStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMBSecurityStrategy", ID: &iSMBSecurityStrategy, Members: &mSMBSecurityStrategy, Type: smithy.ShapeTypeEnum, Ext: &eDescribeSMBSettingsOutput_SMBSecurityStrategy})
-var sDescribeSMBSettingsOutput_FileSharesVisible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSharesVisible", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeSMBSettingsOutput_FileSharesVisible})
-var sDescribeSMBSettingsOutput_SMBLocalGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMBLocalGroups", ID: &iSMBLocalGroups, Members: &mSMBLocalGroups, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSMBSettingsOutput_SMBLocalGroups})
-var sDescribeSMBSettingsOutput_SMBLdapsSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMBLdapsSettings", ID: &iSMBLdapsSettings, Members: &mSMBLdapsSettings, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSMBSettingsOutput_SMBLdapsSettings})
-var sDescribeSnapshotScheduleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSnapshotScheduleInput, Members: &mDescribeSnapshotScheduleInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSnapshotScheduleInput})
-var sDescribeSnapshotScheduleInput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eDescribeSnapshotScheduleInput_VolumeARN})
-var sDescribeSnapshotScheduleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSnapshotScheduleOutput, Members: &mDescribeSnapshotScheduleOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSnapshotScheduleOutput})
-var sDescribeSnapshotScheduleOutput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eDescribeSnapshotScheduleOutput_VolumeARN})
-var sDescribeSnapshotScheduleOutput_StartAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartAt", ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSnapshotScheduleOutput_StartAt})
-var sDescribeSnapshotScheduleOutput_RecurrenceInHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecurrenceInHours", ID: &i_RecurrenceInHours, Type: smithy.ShapeTypeInteger, Ext: &eDescribeSnapshotScheduleOutput_RecurrenceInHours})
-var sDescribeSnapshotScheduleOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eDescribeSnapshotScheduleOutput_Description})
-var sDescribeSnapshotScheduleOutput_Timezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timezone", ID: &i_GatewayTimezone, Type: smithy.ShapeTypeString, Ext: &eDescribeSnapshotScheduleOutput_Timezone})
-var sDescribeSnapshotScheduleOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eDescribeSnapshotScheduleOutput_Tags})
-var sDescribeStorediSCSIVolumesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeStorediSCSIVolumesInput, Members: &mDescribeStorediSCSIVolumesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeStorediSCSIVolumesInput})
-var sDescribeStorediSCSIVolumesInput_VolumeARNs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARNs", ID: &i_VolumeARNs, Members: &m_VolumeARNs, Type: smithy.ShapeTypeList, Ext: &eDescribeStorediSCSIVolumesInput_VolumeARNs})
-var sDescribeStorediSCSIVolumesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeStorediSCSIVolumesOutput, Members: &mDescribeStorediSCSIVolumesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeStorediSCSIVolumesOutput})
-var sDescribeStorediSCSIVolumesOutput_StorediSCSIVolumes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorediSCSIVolumes", ID: &i_StorediSCSIVolumes, Members: &m_StorediSCSIVolumes, Type: smithy.ShapeTypeList, Ext: &eDescribeStorediSCSIVolumesOutput_StorediSCSIVolumes})
-var sDescribeTapeArchivesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTapeArchivesInput, Members: &mDescribeTapeArchivesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTapeArchivesInput})
-var sDescribeTapeArchivesInput_TapeARNs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARNs", ID: &i_TapeARNs, Members: &m_TapeARNs, Type: smithy.ShapeTypeList, Ext: &eDescribeTapeArchivesInput_TapeARNs})
-var sDescribeTapeArchivesInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eDescribeTapeArchivesInput_Marker})
-var sDescribeTapeArchivesInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &eDescribeTapeArchivesInput_Limit})
-var sDescribeTapeArchivesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTapeArchivesOutput, Members: &mDescribeTapeArchivesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTapeArchivesOutput})
-var sDescribeTapeArchivesOutput_TapeArchives = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeArchives", ID: &i_TapeArchives, Members: &m_TapeArchives, Type: smithy.ShapeTypeList, Ext: &eDescribeTapeArchivesOutput_TapeArchives})
-var sDescribeTapeArchivesOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eDescribeTapeArchivesOutput_Marker})
-var sDescribeTapeRecoveryPointsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTapeRecoveryPointsInput, Members: &mDescribeTapeRecoveryPointsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTapeRecoveryPointsInput})
-var sDescribeTapeRecoveryPointsInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeTapeRecoveryPointsInput_GatewayARN})
-var sDescribeTapeRecoveryPointsInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eDescribeTapeRecoveryPointsInput_Marker})
-var sDescribeTapeRecoveryPointsInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &eDescribeTapeRecoveryPointsInput_Limit})
-var sDescribeTapeRecoveryPointsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTapeRecoveryPointsOutput, Members: &mDescribeTapeRecoveryPointsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTapeRecoveryPointsOutput})
-var sDescribeTapeRecoveryPointsOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeTapeRecoveryPointsOutput_GatewayARN})
-var sDescribeTapeRecoveryPointsOutput_TapeRecoveryPointInfos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeRecoveryPointInfos", ID: &i_TapeRecoveryPointInfos, Members: &m_TapeRecoveryPointInfos, Type: smithy.ShapeTypeList, Ext: &eDescribeTapeRecoveryPointsOutput_TapeRecoveryPointInfos})
-var sDescribeTapeRecoveryPointsOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eDescribeTapeRecoveryPointsOutput_Marker})
-var sDescribeTapesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTapesInput, Members: &mDescribeTapesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTapesInput})
-var sDescribeTapesInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeTapesInput_GatewayARN})
-var sDescribeTapesInput_TapeARNs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARNs", ID: &i_TapeARNs, Members: &m_TapeARNs, Type: smithy.ShapeTypeList, Ext: &eDescribeTapesInput_TapeARNs})
-var sDescribeTapesInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eDescribeTapesInput_Marker})
-var sDescribeTapesInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &eDescribeTapesInput_Limit})
-var sDescribeTapesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTapesOutput, Members: &mDescribeTapesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTapesOutput})
-var sDescribeTapesOutput_Tapes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tapes", ID: &i_Tapes, Members: &m_Tapes, Type: smithy.ShapeTypeList, Ext: &eDescribeTapesOutput_Tapes})
-var sDescribeTapesOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eDescribeTapesOutput_Marker})
-var sDescribeUploadBufferInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUploadBufferInput, Members: &mDescribeUploadBufferInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeUploadBufferInput})
-var sDescribeUploadBufferInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeUploadBufferInput_GatewayARN})
-var sDescribeUploadBufferOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeUploadBufferOutput, Members: &mDescribeUploadBufferOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeUploadBufferOutput})
-var sDescribeUploadBufferOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeUploadBufferOutput_GatewayARN})
-var sDescribeUploadBufferOutput_DiskIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskIds", ID: &i_DiskIds, Members: &m_DiskIds, Type: smithy.ShapeTypeList, Ext: &eDescribeUploadBufferOutput_DiskIds})
-var sDescribeUploadBufferOutput_UploadBufferUsedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UploadBufferUsedInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeUploadBufferOutput_UploadBufferUsedInBytes})
-var sDescribeUploadBufferOutput_UploadBufferAllocatedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UploadBufferAllocatedInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeUploadBufferOutput_UploadBufferAllocatedInBytes})
-var sDescribeVTLDevicesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVTLDevicesInput, Members: &mDescribeVTLDevicesInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeVTLDevicesInput})
-var sDescribeVTLDevicesInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeVTLDevicesInput_GatewayARN})
-var sDescribeVTLDevicesInput_VTLDeviceARNs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VTLDeviceARNs", ID: &i_VTLDeviceARNs, Members: &m_VTLDeviceARNs, Type: smithy.ShapeTypeList, Ext: &eDescribeVTLDevicesInput_VTLDeviceARNs})
-var sDescribeVTLDevicesInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eDescribeVTLDevicesInput_Marker})
-var sDescribeVTLDevicesInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &eDescribeVTLDevicesInput_Limit})
-var sDescribeVTLDevicesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVTLDevicesOutput, Members: &mDescribeVTLDevicesOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeVTLDevicesOutput})
-var sDescribeVTLDevicesOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeVTLDevicesOutput_GatewayARN})
-var sDescribeVTLDevicesOutput_VTLDevices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VTLDevices", ID: &i_VTLDevices, Members: &m_VTLDevices, Type: smithy.ShapeTypeList, Ext: &eDescribeVTLDevicesOutput_VTLDevices})
-var sDescribeVTLDevicesOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eDescribeVTLDevicesOutput_Marker})
-var sDescribeWorkingStorageInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkingStorageInput, Members: &mDescribeWorkingStorageInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkingStorageInput})
-var sDescribeWorkingStorageInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeWorkingStorageInput_GatewayARN})
-var sDescribeWorkingStorageOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeWorkingStorageOutput, Members: &mDescribeWorkingStorageOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeWorkingStorageOutput})
-var sDescribeWorkingStorageOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDescribeWorkingStorageOutput_GatewayARN})
-var sDescribeWorkingStorageOutput_DiskIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskIds", ID: &i_DiskIds, Members: &m_DiskIds, Type: smithy.ShapeTypeList, Ext: &eDescribeWorkingStorageOutput_DiskIds})
-var sDescribeWorkingStorageOutput_WorkingStorageUsedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkingStorageUsedInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeWorkingStorageOutput_WorkingStorageUsedInBytes})
-var sDescribeWorkingStorageOutput_WorkingStorageAllocatedInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WorkingStorageAllocatedInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeWorkingStorageOutput_WorkingStorageAllocatedInBytes})
-var sDetachVolumeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachVolumeInput, Members: &mDetachVolumeInput, Type: smithy.ShapeTypeStructure, Ext: &eDetachVolumeInput})
-var sDetachVolumeInput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eDetachVolumeInput_VolumeARN})
-var sDetachVolumeInput_ForceDetach = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceDetach", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDetachVolumeInput_ForceDetach})
-var sDetachVolumeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachVolumeOutput, Members: &mDetachVolumeOutput, Type: smithy.ShapeTypeStructure, Ext: &eDetachVolumeOutput})
-var sDetachVolumeOutput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eDetachVolumeOutput_VolumeARN})
-var sDisableGatewayInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableGatewayInput, Members: &mDisableGatewayInput, Type: smithy.ShapeTypeStructure, Ext: &eDisableGatewayInput})
-var sDisableGatewayInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDisableGatewayInput_GatewayARN})
-var sDisableGatewayOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableGatewayOutput, Members: &mDisableGatewayOutput, Type: smithy.ShapeTypeStructure, Ext: &eDisableGatewayOutput})
-var sDisableGatewayOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eDisableGatewayOutput_GatewayARN})
-var sDisassociateFileSystemInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateFileSystemInput, Members: &mDisassociateFileSystemInput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateFileSystemInput})
-var sDisassociateFileSystemInput_FileSystemAssociationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationARN", ID: &i_FileSystemAssociationARN, Type: smithy.ShapeTypeString, Ext: &eDisassociateFileSystemInput_FileSystemAssociationARN})
-var sDisassociateFileSystemInput_ForceDelete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceDelete", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eDisassociateFileSystemInput_ForceDelete})
-var sDisassociateFileSystemOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateFileSystemOutput, Members: &mDisassociateFileSystemOutput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateFileSystemOutput})
-var sDisassociateFileSystemOutput_FileSystemAssociationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationARN", ID: &i_FileSystemAssociationARN, Type: smithy.ShapeTypeString, Ext: &eDisassociateFileSystemOutput_FileSystemAssociationARN})
-var sEvictFilesFailingUploadInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvictFilesFailingUploadInput, Members: &mEvictFilesFailingUploadInput, Type: smithy.ShapeTypeStructure, Ext: &eEvictFilesFailingUploadInput})
-var sEvictFilesFailingUploadInput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eEvictFilesFailingUploadInput_FileShareARN})
-var sEvictFilesFailingUploadInput_ForceRemove = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ForceRemove", ID: &i_Boolean2, Type: smithy.ShapeTypeBoolean, Ext: &eEvictFilesFailingUploadInput_ForceRemove})
-var sEvictFilesFailingUploadOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvictFilesFailingUploadOutput, Members: &mEvictFilesFailingUploadOutput, Type: smithy.ShapeTypeStructure, Ext: &eEvictFilesFailingUploadOutput})
-var sEvictFilesFailingUploadOutput_NotificationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationId", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eEvictFilesFailingUploadOutput_NotificationId})
-var sJoinDomainInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJoinDomainInput, Members: &mJoinDomainInput, Type: smithy.ShapeTypeStructure, Ext: &eJoinDomainInput})
-var sJoinDomainInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eJoinDomainInput_GatewayARN})
-var sJoinDomainInput_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eJoinDomainInput_DomainName})
-var sJoinDomainInput_OrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnit", ID: &i_OrganizationalUnit, Type: smithy.ShapeTypeString, Ext: &eJoinDomainInput_OrganizationalUnit})
-var sJoinDomainInput_DomainControllers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainControllers", ID: &i_Hosts, Members: &m_Hosts, Type: smithy.ShapeTypeList, Ext: &eJoinDomainInput_DomainControllers})
-var sJoinDomainInput_TimeoutInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeoutInSeconds", ID: &i_TimeoutInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eJoinDomainInput_TimeoutInSeconds})
-var sJoinDomainInput_UserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserName", ID: &i_DomainUserName, Type: smithy.ShapeTypeString, Ext: &eJoinDomainInput_UserName})
-var sJoinDomainInput_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_DomainUserPassword, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eJoinDomainInput_Password})
-var sJoinDomainOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJoinDomainOutput, Members: &mJoinDomainOutput, Type: smithy.ShapeTypeStructure, Ext: &eJoinDomainOutput})
-var sJoinDomainOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eJoinDomainOutput_GatewayARN})
-var sJoinDomainOutput_ActiveDirectoryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveDirectoryStatus", ID: &iActiveDirectoryStatus, Members: &mActiveDirectoryStatus, Type: smithy.ShapeTypeEnum, Ext: &eJoinDomainOutput_ActiveDirectoryStatus})
-var sListAutomaticTapeCreationPoliciesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAutomaticTapeCreationPoliciesInput, Members: &mListAutomaticTapeCreationPoliciesInput, Type: smithy.ShapeTypeStructure, Ext: &eListAutomaticTapeCreationPoliciesInput})
-var sListAutomaticTapeCreationPoliciesInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eListAutomaticTapeCreationPoliciesInput_GatewayARN})
-var sListAutomaticTapeCreationPoliciesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAutomaticTapeCreationPoliciesOutput, Members: &mListAutomaticTapeCreationPoliciesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListAutomaticTapeCreationPoliciesOutput})
-var sListAutomaticTapeCreationPoliciesOutput_AutomaticTapeCreationPolicyInfos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutomaticTapeCreationPolicyInfos", ID: &i_AutomaticTapeCreationPolicyInfos, Members: &m_AutomaticTapeCreationPolicyInfos, Type: smithy.ShapeTypeList, Ext: &eListAutomaticTapeCreationPoliciesOutput_AutomaticTapeCreationPolicyInfos})
-var sListCacheReportsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCacheReportsInput, Members: &mListCacheReportsInput, Type: smithy.ShapeTypeStructure, Ext: &eListCacheReportsInput})
-var sListCacheReportsInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListCacheReportsInput_Marker})
-var sListCacheReportsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCacheReportsOutput, Members: &mListCacheReportsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListCacheReportsOutput})
-var sListCacheReportsOutput_CacheReportList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheReportList", ID: &i_CacheReportList, Members: &m_CacheReportList, Type: smithy.ShapeTypeList, Ext: &eListCacheReportsOutput_CacheReportList})
-var sListCacheReportsOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListCacheReportsOutput_Marker})
-var sListFileSharesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFileSharesInput, Members: &mListFileSharesInput, Type: smithy.ShapeTypeStructure, Ext: &eListFileSharesInput})
-var sListFileSharesInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eListFileSharesInput_GatewayARN})
-var sListFileSharesInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &eListFileSharesInput_Limit})
-var sListFileSharesInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListFileSharesInput_Marker})
-var sListFileSharesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFileSharesOutput, Members: &mListFileSharesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListFileSharesOutput})
-var sListFileSharesOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListFileSharesOutput_Marker})
-var sListFileSharesOutput_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListFileSharesOutput_NextMarker})
-var sListFileSharesOutput_FileShareInfoList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareInfoList", ID: &i_FileShareInfoList, Members: &m_FileShareInfoList, Type: smithy.ShapeTypeList, Ext: &eListFileSharesOutput_FileShareInfoList})
-var sListFileSystemAssociationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFileSystemAssociationsInput, Members: &mListFileSystemAssociationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListFileSystemAssociationsInput})
-var sListFileSystemAssociationsInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eListFileSystemAssociationsInput_GatewayARN})
-var sListFileSystemAssociationsInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &eListFileSystemAssociationsInput_Limit})
-var sListFileSystemAssociationsInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListFileSystemAssociationsInput_Marker})
-var sListFileSystemAssociationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFileSystemAssociationsOutput, Members: &mListFileSystemAssociationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListFileSystemAssociationsOutput})
-var sListFileSystemAssociationsOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListFileSystemAssociationsOutput_Marker})
-var sListFileSystemAssociationsOutput_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListFileSystemAssociationsOutput_NextMarker})
-var sListFileSystemAssociationsOutput_FileSystemAssociationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationSummaryList", ID: &i_FileSystemAssociationSummaryList, Members: &m_FileSystemAssociationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListFileSystemAssociationsOutput_FileSystemAssociationSummaryList})
-var sListGatewaysInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGatewaysInput, Members: &mListGatewaysInput, Type: smithy.ShapeTypeStructure, Ext: &eListGatewaysInput})
-var sListGatewaysInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListGatewaysInput_Marker})
-var sListGatewaysInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &eListGatewaysInput_Limit})
-var sListGatewaysOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGatewaysOutput, Members: &mListGatewaysOutput, Type: smithy.ShapeTypeStructure, Ext: &eListGatewaysOutput})
-var sListGatewaysOutput_Gateways = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Gateways", ID: &i_Gateways, Members: &m_Gateways, Type: smithy.ShapeTypeList, Ext: &eListGatewaysOutput_Gateways})
-var sListGatewaysOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListGatewaysOutput_Marker})
-var sListLocalDisksInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLocalDisksInput, Members: &mListLocalDisksInput, Type: smithy.ShapeTypeStructure, Ext: &eListLocalDisksInput})
-var sListLocalDisksInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eListLocalDisksInput_GatewayARN})
-var sListLocalDisksOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLocalDisksOutput, Members: &mListLocalDisksOutput, Type: smithy.ShapeTypeStructure, Ext: &eListLocalDisksOutput})
-var sListLocalDisksOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eListLocalDisksOutput_GatewayARN})
-var sListLocalDisksOutput_Disks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disks", ID: &i_Disks, Members: &m_Disks, Type: smithy.ShapeTypeList, Ext: &eListLocalDisksOutput_Disks})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_ResourceARN})
-var sListTagsForResourceInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_Marker})
-var sListTagsForResourceInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &eListTagsForResourceInput_Limit})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceOutput_ResourceARN})
-var sListTagsForResourceOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceOutput_Marker})
-var sListTagsForResourceOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceOutput_Tags})
-var sListTapePoolsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTapePoolsInput, Members: &mListTapePoolsInput, Type: smithy.ShapeTypeStructure, Ext: &eListTapePoolsInput})
-var sListTapePoolsInput_PoolARNs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolARNs", ID: &i_PoolARNs, Members: &m_PoolARNs, Type: smithy.ShapeTypeList, Ext: &eListTapePoolsInput_PoolARNs})
-var sListTapePoolsInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListTapePoolsInput_Marker})
-var sListTapePoolsInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &eListTapePoolsInput_Limit})
-var sListTapePoolsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTapePoolsOutput, Members: &mListTapePoolsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTapePoolsOutput})
-var sListTapePoolsOutput_PoolInfos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PoolInfos", ID: &i_PoolInfos, Members: &m_PoolInfos, Type: smithy.ShapeTypeList, Ext: &eListTapePoolsOutput_PoolInfos})
-var sListTapePoolsOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListTapePoolsOutput_Marker})
-var sListTapesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTapesInput, Members: &mListTapesInput, Type: smithy.ShapeTypeStructure, Ext: &eListTapesInput})
-var sListTapesInput_TapeARNs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARNs", ID: &i_TapeARNs, Members: &m_TapeARNs, Type: smithy.ShapeTypeList, Ext: &eListTapesInput_TapeARNs})
-var sListTapesInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListTapesInput_Marker})
-var sListTapesInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &eListTapesInput_Limit})
-var sListTapesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTapesOutput, Members: &mListTapesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTapesOutput})
-var sListTapesOutput_TapeInfos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeInfos", ID: &i_TapeInfos, Members: &m_TapeInfos, Type: smithy.ShapeTypeList, Ext: &eListTapesOutput_TapeInfos})
-var sListTapesOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListTapesOutput_Marker})
-var sListVolumeInitiatorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVolumeInitiatorsInput, Members: &mListVolumeInitiatorsInput, Type: smithy.ShapeTypeStructure, Ext: &eListVolumeInitiatorsInput})
-var sListVolumeInitiatorsInput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eListVolumeInitiatorsInput_VolumeARN})
-var sListVolumeInitiatorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVolumeInitiatorsOutput, Members: &mListVolumeInitiatorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListVolumeInitiatorsOutput})
-var sListVolumeInitiatorsOutput_Initiators = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Initiators", ID: &i_Initiators, Members: &m_Initiators, Type: smithy.ShapeTypeList, Ext: &eListVolumeInitiatorsOutput_Initiators})
-var sListVolumeRecoveryPointsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVolumeRecoveryPointsInput, Members: &mListVolumeRecoveryPointsInput, Type: smithy.ShapeTypeStructure, Ext: &eListVolumeRecoveryPointsInput})
-var sListVolumeRecoveryPointsInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eListVolumeRecoveryPointsInput_GatewayARN})
-var sListVolumeRecoveryPointsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVolumeRecoveryPointsOutput, Members: &mListVolumeRecoveryPointsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListVolumeRecoveryPointsOutput})
-var sListVolumeRecoveryPointsOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eListVolumeRecoveryPointsOutput_GatewayARN})
-var sListVolumeRecoveryPointsOutput_VolumeRecoveryPointInfos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeRecoveryPointInfos", ID: &i_VolumeRecoveryPointInfos, Members: &m_VolumeRecoveryPointInfos, Type: smithy.ShapeTypeList, Ext: &eListVolumeRecoveryPointsOutput_VolumeRecoveryPointInfos})
-var sListVolumesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVolumesInput, Members: &mListVolumesInput, Type: smithy.ShapeTypeStructure, Ext: &eListVolumesInput})
-var sListVolumesInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eListVolumesInput_GatewayARN})
-var sListVolumesInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListVolumesInput_Marker})
-var sListVolumesInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_PositiveIntObject, Type: smithy.ShapeTypeInteger, Ext: &eListVolumesInput_Limit})
-var sListVolumesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVolumesOutput, Members: &mListVolumesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListVolumesOutput})
-var sListVolumesOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eListVolumesOutput_GatewayARN})
-var sListVolumesOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_Marker, Type: smithy.ShapeTypeString, Ext: &eListVolumesOutput_Marker})
-var sListVolumesOutput_VolumeInfos = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeInfos", ID: &i_VolumeInfos, Members: &m_VolumeInfos, Type: smithy.ShapeTypeList, Ext: &eListVolumesOutput_VolumeInfos})
-var sNotifyWhenUploadedInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyWhenUploadedInput, Members: &mNotifyWhenUploadedInput, Type: smithy.ShapeTypeStructure, Ext: &eNotifyWhenUploadedInput})
-var sNotifyWhenUploadedInput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eNotifyWhenUploadedInput_FileShareARN})
-var sNotifyWhenUploadedOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyWhenUploadedOutput, Members: &mNotifyWhenUploadedOutput, Type: smithy.ShapeTypeStructure, Ext: &eNotifyWhenUploadedOutput})
-var sNotifyWhenUploadedOutput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eNotifyWhenUploadedOutput_FileShareARN})
-var sNotifyWhenUploadedOutput_NotificationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationId", ID: &i_NotificationId, Type: smithy.ShapeTypeString, Ext: &eNotifyWhenUploadedOutput_NotificationId})
-var sRefreshCacheInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshCacheInput, Members: &mRefreshCacheInput, Type: smithy.ShapeTypeStructure, Ext: &eRefreshCacheInput})
-var sRefreshCacheInput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eRefreshCacheInput_FileShareARN})
-var sRefreshCacheInput_FolderList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FolderList", ID: &i_FolderList, Members: &m_FolderList, Type: smithy.ShapeTypeList, Ext: &eRefreshCacheInput_FolderList})
-var sRefreshCacheInput_Recursive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recursive", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRefreshCacheInput_Recursive})
-var sRefreshCacheOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshCacheOutput, Members: &mRefreshCacheOutput, Type: smithy.ShapeTypeStructure, Ext: &eRefreshCacheOutput})
-var sRefreshCacheOutput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eRefreshCacheOutput_FileShareARN})
-var sRefreshCacheOutput_NotificationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationId", ID: &i_NotificationId, Type: smithy.ShapeTypeString, Ext: &eRefreshCacheOutput_NotificationId})
-var sRemoveTagsFromResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsFromResourceInput, Members: &mRemoveTagsFromResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eRemoveTagsFromResourceInput})
-var sRemoveTagsFromResourceInput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eRemoveTagsFromResourceInput_ResourceARN})
-var sRemoveTagsFromResourceInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &eRemoveTagsFromResourceInput_TagKeys})
-var sRemoveTagsFromResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsFromResourceOutput, Members: &mRemoveTagsFromResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eRemoveTagsFromResourceOutput})
-var sRemoveTagsFromResourceOutput_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eRemoveTagsFromResourceOutput_ResourceARN})
-var sResetCacheInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetCacheInput, Members: &mResetCacheInput, Type: smithy.ShapeTypeStructure, Ext: &eResetCacheInput})
-var sResetCacheInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eResetCacheInput_GatewayARN})
-var sResetCacheOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResetCacheOutput, Members: &mResetCacheOutput, Type: smithy.ShapeTypeStructure, Ext: &eResetCacheOutput})
-var sResetCacheOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eResetCacheOutput_GatewayARN})
-var sRetrieveTapeArchiveInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetrieveTapeArchiveInput, Members: &mRetrieveTapeArchiveInput, Type: smithy.ShapeTypeStructure, Ext: &eRetrieveTapeArchiveInput})
-var sRetrieveTapeArchiveInput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eRetrieveTapeArchiveInput_TapeARN})
-var sRetrieveTapeArchiveInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eRetrieveTapeArchiveInput_GatewayARN})
-var sRetrieveTapeArchiveOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetrieveTapeArchiveOutput, Members: &mRetrieveTapeArchiveOutput, Type: smithy.ShapeTypeStructure, Ext: &eRetrieveTapeArchiveOutput})
-var sRetrieveTapeArchiveOutput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eRetrieveTapeArchiveOutput_TapeARN})
-var sRetrieveTapeRecoveryPointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetrieveTapeRecoveryPointInput, Members: &mRetrieveTapeRecoveryPointInput, Type: smithy.ShapeTypeStructure, Ext: &eRetrieveTapeRecoveryPointInput})
-var sRetrieveTapeRecoveryPointInput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eRetrieveTapeRecoveryPointInput_TapeARN})
-var sRetrieveTapeRecoveryPointInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eRetrieveTapeRecoveryPointInput_GatewayARN})
-var sRetrieveTapeRecoveryPointOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetrieveTapeRecoveryPointOutput, Members: &mRetrieveTapeRecoveryPointOutput, Type: smithy.ShapeTypeStructure, Ext: &eRetrieveTapeRecoveryPointOutput})
-var sRetrieveTapeRecoveryPointOutput_TapeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TapeARN", ID: &i_TapeARN, Type: smithy.ShapeTypeString, Ext: &eRetrieveTapeRecoveryPointOutput_TapeARN})
-var sSetLocalConsolePasswordInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetLocalConsolePasswordInput, Members: &mSetLocalConsolePasswordInput, Type: smithy.ShapeTypeStructure, Ext: &eSetLocalConsolePasswordInput})
-var sSetLocalConsolePasswordInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eSetLocalConsolePasswordInput_GatewayARN})
-var sSetLocalConsolePasswordInput_LocalConsolePassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocalConsolePassword", ID: &i_LocalConsolePassword, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eSetLocalConsolePasswordInput_LocalConsolePassword})
-var sSetLocalConsolePasswordOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetLocalConsolePasswordOutput, Members: &mSetLocalConsolePasswordOutput, Type: smithy.ShapeTypeStructure, Ext: &eSetLocalConsolePasswordOutput})
-var sSetLocalConsolePasswordOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eSetLocalConsolePasswordOutput_GatewayARN})
-var sSetSMBGuestPasswordInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetSMBGuestPasswordInput, Members: &mSetSMBGuestPasswordInput, Type: smithy.ShapeTypeStructure, Ext: &eSetSMBGuestPasswordInput})
-var sSetSMBGuestPasswordInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eSetSMBGuestPasswordInput_GatewayARN})
-var sSetSMBGuestPasswordInput_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_SMBGuestPassword, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eSetSMBGuestPasswordInput_Password})
-var sSetSMBGuestPasswordOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetSMBGuestPasswordOutput, Members: &mSetSMBGuestPasswordOutput, Type: smithy.ShapeTypeStructure, Ext: &eSetSMBGuestPasswordOutput})
-var sSetSMBGuestPasswordOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eSetSMBGuestPasswordOutput_GatewayARN})
-var sShutdownGatewayInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShutdownGatewayInput, Members: &mShutdownGatewayInput, Type: smithy.ShapeTypeStructure, Ext: &eShutdownGatewayInput})
-var sShutdownGatewayInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eShutdownGatewayInput_GatewayARN})
-var sShutdownGatewayOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShutdownGatewayOutput, Members: &mShutdownGatewayOutput, Type: smithy.ShapeTypeStructure, Ext: &eShutdownGatewayOutput})
-var sShutdownGatewayOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eShutdownGatewayOutput_GatewayARN})
-var sStartAvailabilityMonitorTestInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAvailabilityMonitorTestInput, Members: &mStartAvailabilityMonitorTestInput, Type: smithy.ShapeTypeStructure, Ext: &eStartAvailabilityMonitorTestInput})
-var sStartAvailabilityMonitorTestInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eStartAvailabilityMonitorTestInput_GatewayARN})
-var sStartAvailabilityMonitorTestOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAvailabilityMonitorTestOutput, Members: &mStartAvailabilityMonitorTestOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartAvailabilityMonitorTestOutput})
-var sStartAvailabilityMonitorTestOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eStartAvailabilityMonitorTestOutput_GatewayARN})
-var sStartCacheReportInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCacheReportInput, Members: &mStartCacheReportInput, Type: smithy.ShapeTypeStructure, Ext: &eStartCacheReportInput})
-var sStartCacheReportInput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eStartCacheReportInput_FileShareARN})
-var sStartCacheReportInput_Role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Role", ID: &i_Role, Type: smithy.ShapeTypeString, Ext: &eStartCacheReportInput_Role})
-var sStartCacheReportInput_LocationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LocationARN", ID: &i_LocationARN, Type: smithy.ShapeTypeString, Ext: &eStartCacheReportInput_LocationARN})
-var sStartCacheReportInput_BucketRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketRegion", ID: &i_RegionId, Type: smithy.ShapeTypeString, Ext: &eStartCacheReportInput_BucketRegion})
-var sStartCacheReportInput_VPCEndpointDNSName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPCEndpointDNSName", ID: &i_DNSHostName, Type: smithy.ShapeTypeString, Ext: &eStartCacheReportInput_VPCEndpointDNSName})
-var sStartCacheReportInput_InclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InclusionFilters", ID: &i_CacheReportFilterList, Members: &m_CacheReportFilterList, Type: smithy.ShapeTypeList, Ext: &eStartCacheReportInput_InclusionFilters})
-var sStartCacheReportInput_ExclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExclusionFilters", ID: &i_CacheReportFilterList, Members: &m_CacheReportFilterList, Type: smithy.ShapeTypeList, Ext: &eStartCacheReportInput_ExclusionFilters})
-var sStartCacheReportInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartCacheReportInput_ClientToken})
-var sStartCacheReportInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eStartCacheReportInput_Tags})
-var sStartCacheReportOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCacheReportOutput, Members: &mStartCacheReportOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartCacheReportOutput})
-var sStartCacheReportOutput_CacheReportARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheReportARN", ID: &i_CacheReportARN, Type: smithy.ShapeTypeString, Ext: &eStartCacheReportOutput_CacheReportARN})
-var sStartGatewayInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartGatewayInput, Members: &mStartGatewayInput, Type: smithy.ShapeTypeStructure, Ext: &eStartGatewayInput})
-var sStartGatewayInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eStartGatewayInput_GatewayARN})
-var sStartGatewayOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartGatewayOutput, Members: &mStartGatewayOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartGatewayOutput})
-var sStartGatewayOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eStartGatewayOutput_GatewayARN})
-var sUpdateAutomaticTapeCreationPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAutomaticTapeCreationPolicyInput, Members: &mUpdateAutomaticTapeCreationPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAutomaticTapeCreationPolicyInput})
-var sUpdateAutomaticTapeCreationPolicyInput_AutomaticTapeCreationRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutomaticTapeCreationRules", ID: &i_AutomaticTapeCreationRules, Members: &m_AutomaticTapeCreationRules, Type: smithy.ShapeTypeList, Ext: &eUpdateAutomaticTapeCreationPolicyInput_AutomaticTapeCreationRules})
-var sUpdateAutomaticTapeCreationPolicyInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateAutomaticTapeCreationPolicyInput_GatewayARN})
-var sUpdateAutomaticTapeCreationPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAutomaticTapeCreationPolicyOutput, Members: &mUpdateAutomaticTapeCreationPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAutomaticTapeCreationPolicyOutput})
-var sUpdateAutomaticTapeCreationPolicyOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateAutomaticTapeCreationPolicyOutput_GatewayARN})
-var sUpdateBandwidthRateLimitInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBandwidthRateLimitInput, Members: &mUpdateBandwidthRateLimitInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBandwidthRateLimitInput})
-var sUpdateBandwidthRateLimitInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateBandwidthRateLimitInput_GatewayARN})
-var sUpdateBandwidthRateLimitInput_AverageUploadRateLimitInBitsPerSec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AverageUploadRateLimitInBitsPerSec", ID: &i_BandwidthUploadRateLimit, Type: smithy.ShapeTypeLong, Ext: &eUpdateBandwidthRateLimitInput_AverageUploadRateLimitInBitsPerSec})
-var sUpdateBandwidthRateLimitInput_AverageDownloadRateLimitInBitsPerSec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AverageDownloadRateLimitInBitsPerSec", ID: &i_BandwidthDownloadRateLimit, Type: smithy.ShapeTypeLong, Ext: &eUpdateBandwidthRateLimitInput_AverageDownloadRateLimitInBitsPerSec})
-var sUpdateBandwidthRateLimitOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBandwidthRateLimitOutput, Members: &mUpdateBandwidthRateLimitOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBandwidthRateLimitOutput})
-var sUpdateBandwidthRateLimitOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateBandwidthRateLimitOutput_GatewayARN})
-var sUpdateBandwidthRateLimitScheduleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBandwidthRateLimitScheduleInput, Members: &mUpdateBandwidthRateLimitScheduleInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBandwidthRateLimitScheduleInput})
-var sUpdateBandwidthRateLimitScheduleInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateBandwidthRateLimitScheduleInput_GatewayARN})
-var sUpdateBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BandwidthRateLimitIntervals", ID: &i_BandwidthRateLimitIntervals, Members: &m_BandwidthRateLimitIntervals, Type: smithy.ShapeTypeList, Ext: &eUpdateBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals})
-var sUpdateBandwidthRateLimitScheduleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBandwidthRateLimitScheduleOutput, Members: &mUpdateBandwidthRateLimitScheduleOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBandwidthRateLimitScheduleOutput})
-var sUpdateBandwidthRateLimitScheduleOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateBandwidthRateLimitScheduleOutput_GatewayARN})
-var sUpdateChapCredentialsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChapCredentialsInput, Members: &mUpdateChapCredentialsInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChapCredentialsInput})
-var sUpdateChapCredentialsInput_TargetARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetARN", ID: &i_TargetARN, Type: smithy.ShapeTypeString, Ext: &eUpdateChapCredentialsInput_TargetARN})
-var sUpdateChapCredentialsInput_SecretToAuthenticateInitiator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretToAuthenticateInitiator", ID: &i_ChapSecret, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateChapCredentialsInput_SecretToAuthenticateInitiator})
-var sUpdateChapCredentialsInput_InitiatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiatorName", ID: &i_IqnName, Type: smithy.ShapeTypeString, Ext: &eUpdateChapCredentialsInput_InitiatorName})
-var sUpdateChapCredentialsInput_SecretToAuthenticateTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretToAuthenticateTarget", ID: &i_ChapSecret, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateChapCredentialsInput_SecretToAuthenticateTarget})
-var sUpdateChapCredentialsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChapCredentialsOutput, Members: &mUpdateChapCredentialsOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChapCredentialsOutput})
-var sUpdateChapCredentialsOutput_TargetARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetARN", ID: &i_TargetARN, Type: smithy.ShapeTypeString, Ext: &eUpdateChapCredentialsOutput_TargetARN})
-var sUpdateChapCredentialsOutput_InitiatorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiatorName", ID: &i_IqnName, Type: smithy.ShapeTypeString, Ext: &eUpdateChapCredentialsOutput_InitiatorName})
-var sUpdateFileSystemAssociationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFileSystemAssociationInput, Members: &mUpdateFileSystemAssociationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFileSystemAssociationInput})
-var sUpdateFileSystemAssociationInput_FileSystemAssociationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationARN", ID: &i_FileSystemAssociationARN, Type: smithy.ShapeTypeString, Ext: &eUpdateFileSystemAssociationInput_FileSystemAssociationARN})
-var sUpdateFileSystemAssociationInput_UserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserName", ID: &i_DomainUserName, Type: smithy.ShapeTypeString, Ext: &eUpdateFileSystemAssociationInput_UserName})
-var sUpdateFileSystemAssociationInput_Password = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Password", ID: &i_DomainUserPassword, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateFileSystemAssociationInput_Password})
-var sUpdateFileSystemAssociationInput_AuditDestinationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuditDestinationARN", ID: &i_AuditDestinationARN, Type: smithy.ShapeTypeString, Ext: &eUpdateFileSystemAssociationInput_AuditDestinationARN})
-var sUpdateFileSystemAssociationInput_CacheAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheAttributes", ID: &iCacheAttributes, Members: &mCacheAttributes, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFileSystemAssociationInput_CacheAttributes})
-var sUpdateFileSystemAssociationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFileSystemAssociationOutput, Members: &mUpdateFileSystemAssociationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFileSystemAssociationOutput})
-var sUpdateFileSystemAssociationOutput_FileSystemAssociationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemAssociationARN", ID: &i_FileSystemAssociationARN, Type: smithy.ShapeTypeString, Ext: &eUpdateFileSystemAssociationOutput_FileSystemAssociationARN})
-var sUpdateGatewayInformationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGatewayInformationInput, Members: &mUpdateGatewayInformationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGatewayInformationInput})
-var sUpdateGatewayInformationInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewayInformationInput_GatewayARN})
-var sUpdateGatewayInformationInput_GatewayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayName", ID: &i_GatewayName, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewayInformationInput_GatewayName})
-var sUpdateGatewayInformationInput_GatewayTimezone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayTimezone", ID: &i_GatewayTimezone, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewayInformationInput_GatewayTimezone})
-var sUpdateGatewayInformationInput_CloudWatchLogGroupARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogGroupARN", ID: &i_CloudWatchLogGroupARN, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewayInformationInput_CloudWatchLogGroupARN})
-var sUpdateGatewayInformationInput_GatewayCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayCapacity", ID: &iGatewayCapacity, Members: &mGatewayCapacity, Type: smithy.ShapeTypeEnum, Ext: &eUpdateGatewayInformationInput_GatewayCapacity})
-var sUpdateGatewayInformationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGatewayInformationOutput, Members: &mUpdateGatewayInformationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGatewayInformationOutput})
-var sUpdateGatewayInformationOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewayInformationOutput_GatewayARN})
-var sUpdateGatewayInformationOutput_GatewayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayName", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewayInformationOutput_GatewayName})
-var sUpdateGatewaySoftwareNowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGatewaySoftwareNowInput, Members: &mUpdateGatewaySoftwareNowInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGatewaySoftwareNowInput})
-var sUpdateGatewaySoftwareNowInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewaySoftwareNowInput_GatewayARN})
-var sUpdateGatewaySoftwareNowInput_TargetSoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetSoftwareVersion", ID: &i_TargetSoftwareVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewaySoftwareNowInput_TargetSoftwareVersion})
-var sUpdateGatewaySoftwareNowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateGatewaySoftwareNowOutput, Members: &mUpdateGatewaySoftwareNowOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateGatewaySoftwareNowOutput})
-var sUpdateGatewaySoftwareNowOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewaySoftwareNowOutput_GatewayARN})
-var sUpdateGatewaySoftwareNowOutput_TargetSoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetSoftwareVersion", ID: &i_TargetSoftwareVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateGatewaySoftwareNowOutput_TargetSoftwareVersion})
-var sUpdateMaintenanceStartTimeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMaintenanceStartTimeInput, Members: &mUpdateMaintenanceStartTimeInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMaintenanceStartTimeInput})
-var sUpdateMaintenanceStartTimeInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateMaintenanceStartTimeInput_GatewayARN})
-var sUpdateMaintenanceStartTimeInput_HourOfDay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HourOfDay", ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &eUpdateMaintenanceStartTimeInput_HourOfDay})
-var sUpdateMaintenanceStartTimeInput_MinuteOfHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinuteOfHour", ID: &i_MinuteOfHour, Type: smithy.ShapeTypeInteger, Ext: &eUpdateMaintenanceStartTimeInput_MinuteOfHour})
-var sUpdateMaintenanceStartTimeInput_DayOfWeek = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DayOfWeek", ID: &i_DayOfWeek, Type: smithy.ShapeTypeInteger, Ext: &eUpdateMaintenanceStartTimeInput_DayOfWeek})
-var sUpdateMaintenanceStartTimeInput_DayOfMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DayOfMonth", ID: &i_DayOfMonth, Type: smithy.ShapeTypeInteger, Ext: &eUpdateMaintenanceStartTimeInput_DayOfMonth})
-var sUpdateMaintenanceStartTimeInput_SoftwareUpdatePreferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftwareUpdatePreferences", ID: &iSoftwareUpdatePreferences, Members: &mSoftwareUpdatePreferences, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMaintenanceStartTimeInput_SoftwareUpdatePreferences})
-var sUpdateMaintenanceStartTimeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMaintenanceStartTimeOutput, Members: &mUpdateMaintenanceStartTimeOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMaintenanceStartTimeOutput})
-var sUpdateMaintenanceStartTimeOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateMaintenanceStartTimeOutput_GatewayARN})
-var sUpdateNFSFileShareInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNFSFileShareInput, Members: &mUpdateNFSFileShareInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNFSFileShareInput})
-var sUpdateNFSFileShareInput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eUpdateNFSFileShareInput_FileShareARN})
-var sUpdateNFSFileShareInput_EncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateNFSFileShareInput_EncryptionType})
-var sUpdateNFSFileShareInput_KMSEncrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncrypted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateNFSFileShareInput_KMSEncrypted})
-var sUpdateNFSFileShareInput_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eUpdateNFSFileShareInput_KMSKey})
-var sUpdateNFSFileShareInput_NFSFileShareDefaults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFSFileShareDefaults", ID: &iNFSFileShareDefaults, Members: &mNFSFileShareDefaults, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNFSFileShareInput_NFSFileShareDefaults})
-var sUpdateNFSFileShareInput_DefaultStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultStorageClass", ID: &i_StorageClass, Type: smithy.ShapeTypeString, Ext: &eUpdateNFSFileShareInput_DefaultStorageClass})
-var sUpdateNFSFileShareInput_ObjectACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectACL", ID: &iObjectACL, Members: &mObjectACL, Type: smithy.ShapeTypeEnum, Ext: &eUpdateNFSFileShareInput_ObjectACL})
-var sUpdateNFSFileShareInput_ClientList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientList", ID: &i_FileShareClientList, Members: &m_FileShareClientList, Type: smithy.ShapeTypeList, Ext: &eUpdateNFSFileShareInput_ClientList})
-var sUpdateNFSFileShareInput_Squash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Squash", ID: &i_Squash, Type: smithy.ShapeTypeString, Ext: &eUpdateNFSFileShareInput_Squash})
-var sUpdateNFSFileShareInput_ReadOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadOnly", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateNFSFileShareInput_ReadOnly})
-var sUpdateNFSFileShareInput_GuessMIMETypeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuessMIMETypeEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateNFSFileShareInput_GuessMIMETypeEnabled})
-var sUpdateNFSFileShareInput_RequesterPays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterPays", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateNFSFileShareInput_RequesterPays})
-var sUpdateNFSFileShareInput_FileShareName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareName", ID: &i_FileShareName, Type: smithy.ShapeTypeString, Ext: &eUpdateNFSFileShareInput_FileShareName})
-var sUpdateNFSFileShareInput_CacheAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheAttributes", ID: &iCacheAttributes, Members: &mCacheAttributes, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNFSFileShareInput_CacheAttributes})
-var sUpdateNFSFileShareInput_NotificationPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationPolicy", ID: &i_NotificationPolicy, Type: smithy.ShapeTypeString, Ext: &eUpdateNFSFileShareInput_NotificationPolicy})
-var sUpdateNFSFileShareInput_AuditDestinationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuditDestinationARN", ID: &i_AuditDestinationARN, Type: smithy.ShapeTypeString, Ext: &eUpdateNFSFileShareInput_AuditDestinationARN})
-var sUpdateNFSFileShareOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNFSFileShareOutput, Members: &mUpdateNFSFileShareOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNFSFileShareOutput})
-var sUpdateNFSFileShareOutput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eUpdateNFSFileShareOutput_FileShareARN})
-var sUpdateSMBFileShareInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBFileShareInput, Members: &mUpdateSMBFileShareInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSMBFileShareInput})
-var sUpdateSMBFileShareInput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBFileShareInput_FileShareARN})
-var sUpdateSMBFileShareInput_EncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSMBFileShareInput_EncryptionType})
-var sUpdateSMBFileShareInput_KMSEncrypted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncrypted", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSMBFileShareInput_KMSEncrypted})
-var sUpdateSMBFileShareInput_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKey, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBFileShareInput_KMSKey})
-var sUpdateSMBFileShareInput_DefaultStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultStorageClass", ID: &i_StorageClass, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBFileShareInput_DefaultStorageClass})
-var sUpdateSMBFileShareInput_ObjectACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectACL", ID: &iObjectACL, Members: &mObjectACL, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSMBFileShareInput_ObjectACL})
-var sUpdateSMBFileShareInput_ReadOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReadOnly", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSMBFileShareInput_ReadOnly})
-var sUpdateSMBFileShareInput_GuessMIMETypeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuessMIMETypeEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSMBFileShareInput_GuessMIMETypeEnabled})
-var sUpdateSMBFileShareInput_RequesterPays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterPays", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSMBFileShareInput_RequesterPays})
-var sUpdateSMBFileShareInput_SMBACLEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMBACLEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSMBFileShareInput_SMBACLEnabled})
-var sUpdateSMBFileShareInput_AccessBasedEnumeration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessBasedEnumeration", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSMBFileShareInput_AccessBasedEnumeration})
-var sUpdateSMBFileShareInput_AdminUserList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdminUserList", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eUpdateSMBFileShareInput_AdminUserList})
-var sUpdateSMBFileShareInput_ValidUserList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidUserList", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eUpdateSMBFileShareInput_ValidUserList})
-var sUpdateSMBFileShareInput_InvalidUserList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidUserList", ID: &i_UserList, Members: &m_UserList, Type: smithy.ShapeTypeList, Ext: &eUpdateSMBFileShareInput_InvalidUserList})
-var sUpdateSMBFileShareInput_AuditDestinationARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuditDestinationARN", ID: &i_AuditDestinationARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBFileShareInput_AuditDestinationARN})
-var sUpdateSMBFileShareInput_CaseSensitivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CaseSensitivity", ID: &iCaseSensitivity, Members: &mCaseSensitivity, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSMBFileShareInput_CaseSensitivity})
-var sUpdateSMBFileShareInput_FileShareName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareName", ID: &i_FileShareName, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBFileShareInput_FileShareName})
-var sUpdateSMBFileShareInput_CacheAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheAttributes", ID: &iCacheAttributes, Members: &mCacheAttributes, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSMBFileShareInput_CacheAttributes})
-var sUpdateSMBFileShareInput_NotificationPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationPolicy", ID: &i_NotificationPolicy, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBFileShareInput_NotificationPolicy})
-var sUpdateSMBFileShareInput_OplocksEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OplocksEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSMBFileShareInput_OplocksEnabled})
-var sUpdateSMBFileShareOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBFileShareOutput, Members: &mUpdateSMBFileShareOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSMBFileShareOutput})
-var sUpdateSMBFileShareOutput_FileShareARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileShareARN", ID: &i_FileShareARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBFileShareOutput_FileShareARN})
-var sUpdateSMBFileShareVisibilityInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBFileShareVisibilityInput, Members: &mUpdateSMBFileShareVisibilityInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSMBFileShareVisibilityInput})
-var sUpdateSMBFileShareVisibilityInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBFileShareVisibilityInput_GatewayARN})
-var sUpdateSMBFileShareVisibilityInput_FileSharesVisible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSharesVisible", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateSMBFileShareVisibilityInput_FileSharesVisible})
-var sUpdateSMBFileShareVisibilityOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBFileShareVisibilityOutput, Members: &mUpdateSMBFileShareVisibilityOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSMBFileShareVisibilityOutput})
-var sUpdateSMBFileShareVisibilityOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBFileShareVisibilityOutput_GatewayARN})
-var sUpdateSMBLdapsSettingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBLdapsSettingsInput, Members: &mUpdateSMBLdapsSettingsInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSMBLdapsSettingsInput})
-var sUpdateSMBLdapsSettingsInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBLdapsSettingsInput_GatewayARN})
-var sUpdateSMBLdapsSettingsInput_Transport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transport", ID: &iLdapTransport, Members: &mLdapTransport, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSMBLdapsSettingsInput_Transport})
-var sUpdateSMBLdapsSettingsInput_LdapsCaCertificateBundle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LdapsCaCertificateBundle", ID: &i_LdapsCaCertificateBundle, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBLdapsSettingsInput_LdapsCaCertificateBundle})
-var sUpdateSMBLdapsSettingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBLdapsSettingsOutput, Members: &mUpdateSMBLdapsSettingsOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSMBLdapsSettingsOutput})
-var sUpdateSMBLdapsSettingsOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBLdapsSettingsOutput_GatewayARN})
-var sUpdateSMBLocalGroupsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBLocalGroupsInput, Members: &mUpdateSMBLocalGroupsInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSMBLocalGroupsInput})
-var sUpdateSMBLocalGroupsInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBLocalGroupsInput_GatewayARN})
-var sUpdateSMBLocalGroupsInput_SMBLocalGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMBLocalGroups", ID: &iSMBLocalGroups, Members: &mSMBLocalGroups, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSMBLocalGroupsInput_SMBLocalGroups})
-var sUpdateSMBLocalGroupsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBLocalGroupsOutput, Members: &mUpdateSMBLocalGroupsOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSMBLocalGroupsOutput})
-var sUpdateSMBLocalGroupsOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBLocalGroupsOutput_GatewayARN})
-var sUpdateSMBSecurityStrategyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBSecurityStrategyInput, Members: &mUpdateSMBSecurityStrategyInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSMBSecurityStrategyInput})
-var sUpdateSMBSecurityStrategyInput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBSecurityStrategyInput_GatewayARN})
-var sUpdateSMBSecurityStrategyInput_SMBSecurityStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMBSecurityStrategy", ID: &iSMBSecurityStrategy, Members: &mSMBSecurityStrategy, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSMBSecurityStrategyInput_SMBSecurityStrategy})
-var sUpdateSMBSecurityStrategyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSMBSecurityStrategyOutput, Members: &mUpdateSMBSecurityStrategyOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSMBSecurityStrategyOutput})
-var sUpdateSMBSecurityStrategyOutput_GatewayARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayARN", ID: &i_GatewayARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSMBSecurityStrategyOutput_GatewayARN})
-var sUpdateSnapshotScheduleInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSnapshotScheduleInput, Members: &mUpdateSnapshotScheduleInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSnapshotScheduleInput})
-var sUpdateSnapshotScheduleInput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSnapshotScheduleInput_VolumeARN})
-var sUpdateSnapshotScheduleInput_StartAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartAt", ID: &i_HourOfDay, Type: smithy.ShapeTypeInteger, Ext: &eUpdateSnapshotScheduleInput_StartAt})
-var sUpdateSnapshotScheduleInput_RecurrenceInHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecurrenceInHours", ID: &i_RecurrenceInHours, Type: smithy.ShapeTypeInteger, Ext: &eUpdateSnapshotScheduleInput_RecurrenceInHours})
-var sUpdateSnapshotScheduleInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateSnapshotScheduleInput_Description})
-var sUpdateSnapshotScheduleInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eUpdateSnapshotScheduleInput_Tags})
-var sUpdateSnapshotScheduleOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSnapshotScheduleOutput, Members: &mUpdateSnapshotScheduleOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSnapshotScheduleOutput})
-var sUpdateSnapshotScheduleOutput_VolumeARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VolumeARN", ID: &i_VolumeARN, Type: smithy.ShapeTypeString, Ext: &eUpdateSnapshotScheduleOutput_VolumeARN})
-var sUpdateVTLDeviceTypeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVTLDeviceTypeInput, Members: &mUpdateVTLDeviceTypeInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVTLDeviceTypeInput})
-var sUpdateVTLDeviceTypeInput_VTLDeviceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VTLDeviceARN", ID: &i_VTLDeviceARN, Type: smithy.ShapeTypeString, Ext: &eUpdateVTLDeviceTypeInput_VTLDeviceARN})
-var sUpdateVTLDeviceTypeInput_DeviceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceType", ID: &i_DeviceType, Type: smithy.ShapeTypeString, Ext: &eUpdateVTLDeviceTypeInput_DeviceType})
-var sUpdateVTLDeviceTypeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVTLDeviceTypeOutput, Members: &mUpdateVTLDeviceTypeOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVTLDeviceTypeOutput})
-var sUpdateVTLDeviceTypeOutput_VTLDeviceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VTLDeviceARN", ID: &i_VTLDeviceARN, Type: smithy.ShapeTypeString, Ext: &eUpdateVTLDeviceTypeOutput_VTLDeviceARN})
-
-var ActivateGateway = &sActivateGateway
-
-var AddCache = &sAddCache
-
-var AddTagsToResource = &sAddTagsToResource
-
-var AddUploadBuffer = &sAddUploadBuffer
-
-var AddWorkingStorage = &sAddWorkingStorage
-
-var AssignTapePool = &sAssignTapePool
-
-var AssociateFileSystem = &sAssociateFileSystem
-
-var AttachVolume = &sAttachVolume
-
-var CancelArchival = &sCancelArchival
-
-var CancelCacheReport = &sCancelCacheReport
-
-var CancelRetrieval = &sCancelRetrieval
-
-var CreateCachediSCSIVolume = &sCreateCachediSCSIVolume
-
-var CreateNFSFileShare = &sCreateNFSFileShare
-
-var CreateSMBFileShare = &sCreateSMBFileShare
-
-var CreateSnapshot = &sCreateSnapshot
-
-var CreateSnapshotFromVolumeRecoveryPoint = &sCreateSnapshotFromVolumeRecoveryPoint
-
-var CreateStorediSCSIVolume = &sCreateStorediSCSIVolume
-
-var CreateTapePool = &sCreateTapePool
-
-var CreateTapes = &sCreateTapes
-
-var CreateTapeWithBarcode = &sCreateTapeWithBarcode
-
-var DeleteAutomaticTapeCreationPolicy = &sDeleteAutomaticTapeCreationPolicy
-
-var DeleteBandwidthRateLimit = &sDeleteBandwidthRateLimit
-
-var DeleteCacheReport = &sDeleteCacheReport
-
-var DeleteChapCredentials = &sDeleteChapCredentials
-
-var DeleteFileShare = &sDeleteFileShare
-
-var DeleteGateway = &sDeleteGateway
-
-var DeleteSnapshotSchedule = &sDeleteSnapshotSchedule
-
-var DeleteTape = &sDeleteTape
-
-var DeleteTapeArchive = &sDeleteTapeArchive
-
-var DeleteTapePool = &sDeleteTapePool
-
-var DeleteVolume = &sDeleteVolume
-
-var DescribeAvailabilityMonitorTest = &sDescribeAvailabilityMonitorTest
-
-var DescribeBandwidthRateLimit = &sDescribeBandwidthRateLimit
-
-var DescribeBandwidthRateLimitSchedule = &sDescribeBandwidthRateLimitSchedule
-
-var DescribeCache = &sDescribeCache
-
-var DescribeCachediSCSIVolumes = &sDescribeCachediSCSIVolumes
-
-var DescribeCacheReport = &sDescribeCacheReport
-
-var DescribeChapCredentials = &sDescribeChapCredentials
-
-var DescribeFileSystemAssociations = &sDescribeFileSystemAssociations
-
-var DescribeGatewayInformation = &sDescribeGatewayInformation
-
-var DescribeMaintenanceStartTime = &sDescribeMaintenanceStartTime
-
-var DescribeNFSFileShares = &sDescribeNFSFileShares
-
-var DescribeSMBFileShares = &sDescribeSMBFileShares
-
-var DescribeSMBSettings = &sDescribeSMBSettings
-
-var DescribeSnapshotSchedule = &sDescribeSnapshotSchedule
-
-var DescribeStorediSCSIVolumes = &sDescribeStorediSCSIVolumes
-
-var DescribeTapeArchives = &sDescribeTapeArchives
-
-var DescribeTapeRecoveryPoints = &sDescribeTapeRecoveryPoints
-
-var DescribeTapes = &sDescribeTapes
-
-var DescribeUploadBuffer = &sDescribeUploadBuffer
-
-var DescribeVTLDevices = &sDescribeVTLDevices
-
-var DescribeWorkingStorage = &sDescribeWorkingStorage
-
-var DetachVolume = &sDetachVolume
-
-var DisableGateway = &sDisableGateway
-
-var DisassociateFileSystem = &sDisassociateFileSystem
-
-var EvictFilesFailingUpload = &sEvictFilesFailingUpload
-
-var JoinDomain = &sJoinDomain
-
-var ListAutomaticTapeCreationPolicies = &sListAutomaticTapeCreationPolicies
-
-var ListCacheReports = &sListCacheReports
-
-var ListFileShares = &sListFileShares
-
-var ListFileSystemAssociations = &sListFileSystemAssociations
-
-var ListGateways = &sListGateways
-
-var ListLocalDisks = &sListLocalDisks
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTapePools = &sListTapePools
-
-var ListTapes = &sListTapes
-
-var ListVolumeInitiators = &sListVolumeInitiators
-
-var ListVolumeRecoveryPoints = &sListVolumeRecoveryPoints
-
-var ListVolumes = &sListVolumes
-
-var NotifyWhenUploaded = &sNotifyWhenUploaded
-
-var RefreshCache = &sRefreshCache
-
-var RemoveTagsFromResource = &sRemoveTagsFromResource
-
-var ResetCache = &sResetCache
-
-var RetrieveTapeArchive = &sRetrieveTapeArchive
-
-var RetrieveTapeRecoveryPoint = &sRetrieveTapeRecoveryPoint
-
-var SetLocalConsolePassword = &sSetLocalConsolePassword
-
-var SetSMBGuestPassword = &sSetSMBGuestPassword
-
-var ShutdownGateway = &sShutdownGateway
-
-var StartAvailabilityMonitorTest = &sStartAvailabilityMonitorTest
-
-var StartCacheReport = &sStartCacheReport
-
-var StartGateway = &sStartGateway
-
-var UpdateAutomaticTapeCreationPolicy = &sUpdateAutomaticTapeCreationPolicy
-
-var UpdateBandwidthRateLimit = &sUpdateBandwidthRateLimit
-
-var UpdateBandwidthRateLimitSchedule = &sUpdateBandwidthRateLimitSchedule
-
-var UpdateChapCredentials = &sUpdateChapCredentials
-
-var UpdateFileSystemAssociation = &sUpdateFileSystemAssociation
-
-var UpdateGatewayInformation = &sUpdateGatewayInformation
-
-var UpdateGatewaySoftwareNow = &sUpdateGatewaySoftwareNow
-
-var UpdateMaintenanceStartTime = &sUpdateMaintenanceStartTime
-
-var UpdateNFSFileShare = &sUpdateNFSFileShare
-
-var UpdateSMBFileShare = &sUpdateSMBFileShare
-
-var UpdateSMBFileShareVisibility = &sUpdateSMBFileShareVisibility
-
-var UpdateSMBLdapsSettings = &sUpdateSMBLdapsSettings
-
-var UpdateSMBLocalGroups = &sUpdateSMBLocalGroups
-
-var UpdateSMBSecurityStrategy = &sUpdateSMBSecurityStrategy
-
-var UpdateSnapshotSchedule = &sUpdateSnapshotSchedule
-
-var UpdateVTLDeviceType = &sUpdateVTLDeviceType
-
-var _StorageGateway_20130630 = &s_StorageGateway_20130630
-
-var _ActivationKey = &s_ActivationKey
-
-var ActiveDirectoryStatus = &sActiveDirectoryStatus
-var ActiveDirectoryStatus_ACCESS_DENIED = &sActiveDirectoryStatus_ACCESS_DENIED
-var ActiveDirectoryStatus_DETACHED = &sActiveDirectoryStatus_DETACHED
-var ActiveDirectoryStatus_JOINED = &sActiveDirectoryStatus_JOINED
-var ActiveDirectoryStatus_JOINING = &sActiveDirectoryStatus_JOINING
-var ActiveDirectoryStatus_NETWORK_ERROR = &sActiveDirectoryStatus_NETWORK_ERROR
-var ActiveDirectoryStatus_TIMEOUT = &sActiveDirectoryStatus_TIMEOUT
-var ActiveDirectoryStatus_UNKNOWN_ERROR = &sActiveDirectoryStatus_UNKNOWN_ERROR
-var ActiveDirectoryStatus_INSUFFICIENT_PERMISSIONS = &sActiveDirectoryStatus_INSUFFICIENT_PERMISSIONS
-
-var _AuditDestinationARN = &s_AuditDestinationARN
-
-var _Authentication = &s_Authentication
-
-var AutomaticTapeCreationPolicyInfo = &sAutomaticTapeCreationPolicyInfo
-var AutomaticTapeCreationPolicyInfo_AutomaticTapeCreationRules = &sAutomaticTapeCreationPolicyInfo_AutomaticTapeCreationRules
-var AutomaticTapeCreationPolicyInfo_GatewayARN = &sAutomaticTapeCreationPolicyInfo_GatewayARN
-
-var _AutomaticTapeCreationPolicyInfos = &s_AutomaticTapeCreationPolicyInfos
-var _AutomaticTapeCreationPolicyInfos_member = &s_AutomaticTapeCreationPolicyInfos_member
-
-var AutomaticTapeCreationRule = &sAutomaticTapeCreationRule
-var AutomaticTapeCreationRule_TapeBarcodePrefix = &sAutomaticTapeCreationRule_TapeBarcodePrefix
-var AutomaticTapeCreationRule_PoolId = &sAutomaticTapeCreationRule_PoolId
-var AutomaticTapeCreationRule_TapeSizeInBytes = &sAutomaticTapeCreationRule_TapeSizeInBytes
-var AutomaticTapeCreationRule_MinimumNumTapes = &sAutomaticTapeCreationRule_MinimumNumTapes
-var AutomaticTapeCreationRule_Worm = &sAutomaticTapeCreationRule_Worm
-
-var _AutomaticTapeCreationRules = &s_AutomaticTapeCreationRules
-var _AutomaticTapeCreationRules_member = &s_AutomaticTapeCreationRules_member
-
-var AutomaticUpdatePolicy = &sAutomaticUpdatePolicy
-var AutomaticUpdatePolicy_ALL_VERSIONS = &sAutomaticUpdatePolicy_ALL_VERSIONS
-var AutomaticUpdatePolicy_EMERGENCY_VERSIONS_ONLY = &sAutomaticUpdatePolicy_EMERGENCY_VERSIONS_ONLY
-
-var AvailabilityMonitorTestStatus = &sAvailabilityMonitorTestStatus
-var AvailabilityMonitorTestStatus_COMPLETE = &sAvailabilityMonitorTestStatus_COMPLETE
-var AvailabilityMonitorTestStatus_FAILED = &sAvailabilityMonitorTestStatus_FAILED
-var AvailabilityMonitorTestStatus_PENDING = &sAvailabilityMonitorTestStatus_PENDING
-
-var _BandwidthDownloadRateLimit = &s_BandwidthDownloadRateLimit
-
-var BandwidthRateLimitInterval = &sBandwidthRateLimitInterval
-var BandwidthRateLimitInterval_StartHourOfDay = &sBandwidthRateLimitInterval_StartHourOfDay
-var BandwidthRateLimitInterval_StartMinuteOfHour = &sBandwidthRateLimitInterval_StartMinuteOfHour
-var BandwidthRateLimitInterval_EndHourOfDay = &sBandwidthRateLimitInterval_EndHourOfDay
-var BandwidthRateLimitInterval_EndMinuteOfHour = &sBandwidthRateLimitInterval_EndMinuteOfHour
-var BandwidthRateLimitInterval_DaysOfWeek = &sBandwidthRateLimitInterval_DaysOfWeek
-var BandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec = &sBandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec
-var BandwidthRateLimitInterval_AverageDownloadRateLimitInBitsPerSec = &sBandwidthRateLimitInterval_AverageDownloadRateLimitInBitsPerSec
-
-var _BandwidthRateLimitIntervals = &s_BandwidthRateLimitIntervals
-var _BandwidthRateLimitIntervals_member = &s_BandwidthRateLimitIntervals_member
-
-var _BandwidthType = &s_BandwidthType
-
-var _BandwidthUploadRateLimit = &s_BandwidthUploadRateLimit
-
-var _Boolean = &s_Boolean
-
-var _Boolean2 = &s_Boolean2
-
-var CacheAttributes = &sCacheAttributes
-var CacheAttributes_CacheStaleTimeoutInSeconds = &sCacheAttributes_CacheStaleTimeoutInSeconds
-
-var CachediSCSIVolume = &sCachediSCSIVolume
-var CachediSCSIVolume_VolumeARN = &sCachediSCSIVolume_VolumeARN
-var CachediSCSIVolume_VolumeId = &sCachediSCSIVolume_VolumeId
-var CachediSCSIVolume_VolumeType = &sCachediSCSIVolume_VolumeType
-var CachediSCSIVolume_VolumeStatus = &sCachediSCSIVolume_VolumeStatus
-var CachediSCSIVolume_VolumeAttachmentStatus = &sCachediSCSIVolume_VolumeAttachmentStatus
-var CachediSCSIVolume_VolumeSizeInBytes = &sCachediSCSIVolume_VolumeSizeInBytes
-var CachediSCSIVolume_VolumeProgress = &sCachediSCSIVolume_VolumeProgress
-var CachediSCSIVolume_SourceSnapshotId = &sCachediSCSIVolume_SourceSnapshotId
-var CachediSCSIVolume_VolumeiSCSIAttributes = &sCachediSCSIVolume_VolumeiSCSIAttributes
-var CachediSCSIVolume_CreatedDate = &sCachediSCSIVolume_CreatedDate
-var CachediSCSIVolume_VolumeUsedInBytes = &sCachediSCSIVolume_VolumeUsedInBytes
-var CachediSCSIVolume_KMSKey = &sCachediSCSIVolume_KMSKey
-var CachediSCSIVolume_TargetName = &sCachediSCSIVolume_TargetName
-
-var _CachediSCSIVolumes = &s_CachediSCSIVolumes
-var _CachediSCSIVolumes_member = &s_CachediSCSIVolumes_member
-
-var _CacheReportARN = &s_CacheReportARN
-
-var CacheReportFilter = &sCacheReportFilter
-var CacheReportFilter_Name = &sCacheReportFilter_Name
-var CacheReportFilter_Values = &sCacheReportFilter_Values
-
-var _CacheReportFilterList = &s_CacheReportFilterList
-var _CacheReportFilterList_member = &s_CacheReportFilterList_member
-
-var CacheReportFilterName = &sCacheReportFilterName
-var CacheReportFilterName_UploadState = &sCacheReportFilterName_UploadState
-var CacheReportFilterName_UploadFailureReason = &sCacheReportFilterName_UploadFailureReason
-
-var _CacheReportFilterValue = &s_CacheReportFilterValue
-
-var _CacheReportFilterValues = &s_CacheReportFilterValues
-var _CacheReportFilterValues_member = &s_CacheReportFilterValues_member
-
-var CacheReportInfo = &sCacheReportInfo
-var CacheReportInfo_CacheReportARN = &sCacheReportInfo_CacheReportARN
-var CacheReportInfo_CacheReportStatus = &sCacheReportInfo_CacheReportStatus
-var CacheReportInfo_ReportCompletionPercent = &sCacheReportInfo_ReportCompletionPercent
-var CacheReportInfo_EndTime = &sCacheReportInfo_EndTime
-var CacheReportInfo_Role = &sCacheReportInfo_Role
-var CacheReportInfo_FileShareARN = &sCacheReportInfo_FileShareARN
-var CacheReportInfo_LocationARN = &sCacheReportInfo_LocationARN
-var CacheReportInfo_StartTime = &sCacheReportInfo_StartTime
-var CacheReportInfo_InclusionFilters = &sCacheReportInfo_InclusionFilters
-var CacheReportInfo_ExclusionFilters = &sCacheReportInfo_ExclusionFilters
-var CacheReportInfo_ReportName = &sCacheReportInfo_ReportName
-var CacheReportInfo_Tags = &sCacheReportInfo_Tags
-
-var _CacheReportList = &s_CacheReportList
-var _CacheReportList_member = &s_CacheReportList_member
-
-var _CacheReportName = &s_CacheReportName
-
-var CacheReportStatus = &sCacheReportStatus
-var CacheReportStatus_IN_PROGRESS = &sCacheReportStatus_IN_PROGRESS
-var CacheReportStatus_COMPLETED = &sCacheReportStatus_COMPLETED
-var CacheReportStatus_CANCELED = &sCacheReportStatus_CANCELED
-var CacheReportStatus_FAILED = &sCacheReportStatus_FAILED
-var CacheReportStatus_ERROR = &sCacheReportStatus_ERROR
-
-var _CacheStaleTimeoutInSeconds = &s_CacheStaleTimeoutInSeconds
-
-var CaseSensitivity = &sCaseSensitivity
-var CaseSensitivity_ClientSpecified = &sCaseSensitivity_ClientSpecified
-var CaseSensitivity_CaseSensitive = &sCaseSensitivity_CaseSensitive
-
-var _ChapCredentials = &s_ChapCredentials
-var _ChapCredentials_member = &s_ChapCredentials_member
-
-var ChapInfo = &sChapInfo
-var ChapInfo_TargetARN = &sChapInfo_TargetARN
-var ChapInfo_SecretToAuthenticateInitiator = &sChapInfo_SecretToAuthenticateInitiator
-var ChapInfo_InitiatorName = &sChapInfo_InitiatorName
-var ChapInfo_SecretToAuthenticateTarget = &sChapInfo_SecretToAuthenticateTarget
-
-var _ChapSecret = &s_ChapSecret
-
-var _ClientToken = &s_ClientToken
-
-var _CloudWatchLogGroupARN = &s_CloudWatchLogGroupARN
-
-var _CreatedDate = &s_CreatedDate
-
-var _DayOfMonth = &s_DayOfMonth
-
-var _DayOfWeek = &s_DayOfWeek
-
-var _DaysOfWeek = &s_DaysOfWeek
-var _DaysOfWeek_member = &s_DaysOfWeek_member
-
-var _DeprecationDate = &s_DeprecationDate
-
-var _Description = &s_Description
-
-var DeviceiSCSIAttributes = &sDeviceiSCSIAttributes
-var DeviceiSCSIAttributes_TargetARN = &sDeviceiSCSIAttributes_TargetARN
-var DeviceiSCSIAttributes_NetworkInterfaceId = &sDeviceiSCSIAttributes_NetworkInterfaceId
-var DeviceiSCSIAttributes_NetworkInterfacePort = &sDeviceiSCSIAttributes_NetworkInterfacePort
-var DeviceiSCSIAttributes_ChapEnabled = &sDeviceiSCSIAttributes_ChapEnabled
-
-var _DeviceType = &s_DeviceType
-
-var Disk = &sDisk
-var Disk_DiskId = &sDisk_DiskId
-var Disk_DiskPath = &sDisk_DiskPath
-var Disk_DiskNode = &sDisk_DiskNode
-var Disk_DiskStatus = &sDisk_DiskStatus
-var Disk_DiskSizeInBytes = &sDisk_DiskSizeInBytes
-var Disk_DiskAllocationType = &sDisk_DiskAllocationType
-var Disk_DiskAllocationResource = &sDisk_DiskAllocationResource
-var Disk_DiskAttributeList = &sDisk_DiskAttributeList
-
-var _DiskAllocationType = &s_DiskAllocationType
-
-var _DiskAttribute = &s_DiskAttribute
-
-var _DiskAttributeList = &s_DiskAttributeList
-var _DiskAttributeList_member = &s_DiskAttributeList_member
-
-var _DiskId = &s_DiskId
-
-var _DiskIds = &s_DiskIds
-var _DiskIds_member = &s_DiskIds_member
-
-var _Disks = &s_Disks
-var _Disks_member = &s_Disks_member
-
-var _DNSHostName = &s_DNSHostName
-
-var _DomainName = &s_DomainName
-
-var _DomainUserName = &s_DomainUserName
-
-var _DomainUserPassword = &s_DomainUserPassword
-
-var _double = &s_double
-
-var _DoubleObject = &s_DoubleObject
-
-var _Ec2InstanceId = &s_Ec2InstanceId
-
-var _Ec2InstanceRegion = &s_Ec2InstanceRegion
-
-var EncryptionType = &sEncryptionType
-var EncryptionType_SseS3 = &sEncryptionType_SseS3
-var EncryptionType_SseKms = &sEncryptionType_SseKms
-var EncryptionType_DsseKms = &sEncryptionType_DsseKms
-
-var EndpointNetworkConfiguration = &sEndpointNetworkConfiguration
-var EndpointNetworkConfiguration_IpAddresses = &sEndpointNetworkConfiguration_IpAddresses
-
-var _EndpointType = &s_EndpointType
-
-var ErrorCode = &sErrorCode
-var ErrorCode_ActivationKeyExpired = &sErrorCode_ActivationKeyExpired
-var ErrorCode_ActivationKeyInvalid = &sErrorCode_ActivationKeyInvalid
-var ErrorCode_ActivationKeyNotFound = &sErrorCode_ActivationKeyNotFound
-var ErrorCode_GatewayInternalError = &sErrorCode_GatewayInternalError
-var ErrorCode_GatewayNotConnected = &sErrorCode_GatewayNotConnected
-var ErrorCode_GatewayNotFound = &sErrorCode_GatewayNotFound
-var ErrorCode_GatewayProxyNetworkConnectionBusy = &sErrorCode_GatewayProxyNetworkConnectionBusy
-var ErrorCode_AuthenticationFailure = &sErrorCode_AuthenticationFailure
-var ErrorCode_BandwidthThrottleScheduleNotFound = &sErrorCode_BandwidthThrottleScheduleNotFound
-var ErrorCode_Blocked = &sErrorCode_Blocked
-var ErrorCode_CannotExportSnapshot = &sErrorCode_CannotExportSnapshot
-var ErrorCode_ChapCredentialNotFound = &sErrorCode_ChapCredentialNotFound
-var ErrorCode_DiskAlreadyAllocated = &sErrorCode_DiskAlreadyAllocated
-var ErrorCode_DiskDoesNotExist = &sErrorCode_DiskDoesNotExist
-var ErrorCode_DiskSizeGreaterThanVolumeMaxSize = &sErrorCode_DiskSizeGreaterThanVolumeMaxSize
-var ErrorCode_DiskSizeLessThanVolumeSize = &sErrorCode_DiskSizeLessThanVolumeSize
-var ErrorCode_DiskSizeNotGigAligned = &sErrorCode_DiskSizeNotGigAligned
-var ErrorCode_DuplicateCertificateInfo = &sErrorCode_DuplicateCertificateInfo
-var ErrorCode_DuplicateSchedule = &sErrorCode_DuplicateSchedule
-var ErrorCode_EndpointNotFound = &sErrorCode_EndpointNotFound
-var ErrorCode_IAMNotSupported = &sErrorCode_IAMNotSupported
-var ErrorCode_InitiatorInvalid = &sErrorCode_InitiatorInvalid
-var ErrorCode_InitiatorNotFound = &sErrorCode_InitiatorNotFound
-var ErrorCode_InternalError = &sErrorCode_InternalError
-var ErrorCode_InvalidGateway = &sErrorCode_InvalidGateway
-var ErrorCode_InvalidEndpoint = &sErrorCode_InvalidEndpoint
-var ErrorCode_InvalidParameters = &sErrorCode_InvalidParameters
-var ErrorCode_InvalidSchedule = &sErrorCode_InvalidSchedule
-var ErrorCode_LocalStorageLimitExceeded = &sErrorCode_LocalStorageLimitExceeded
-var ErrorCode_LunAlreadyAllocated_ = &sErrorCode_LunAlreadyAllocated_
-var ErrorCode_LunInvalid = &sErrorCode_LunInvalid
-var ErrorCode_JoinDomainInProgress = &sErrorCode_JoinDomainInProgress
-var ErrorCode_LdapsCertificateExpired = &sErrorCode_LdapsCertificateExpired
-var ErrorCode_LdapsCertificateInvalid = &sErrorCode_LdapsCertificateInvalid
-var ErrorCode_LdapsCertificateNotFound = &sErrorCode_LdapsCertificateNotFound
-var ErrorCode_MaximumContentLengthExceeded = &sErrorCode_MaximumContentLengthExceeded
-var ErrorCode_MaximumTapeCartridgeCountExceeded = &sErrorCode_MaximumTapeCartridgeCountExceeded
-var ErrorCode_MaximumVolumeCountExceeded = &sErrorCode_MaximumVolumeCountExceeded
-var ErrorCode_NetworkConfigurationChanged = &sErrorCode_NetworkConfigurationChanged
-var ErrorCode_NoDisksAvailable = &sErrorCode_NoDisksAvailable
-var ErrorCode_NotImplemented = &sErrorCode_NotImplemented
-var ErrorCode_NotSupported = &sErrorCode_NotSupported
-var ErrorCode_OperationAborted = &sErrorCode_OperationAborted
-var ErrorCode_OutdatedGateway = &sErrorCode_OutdatedGateway
-var ErrorCode_ParametersNotImplemented = &sErrorCode_ParametersNotImplemented
-var ErrorCode_RegionInvalid = &sErrorCode_RegionInvalid
-var ErrorCode_RequestTimeout = &sErrorCode_RequestTimeout
-var ErrorCode_ServiceUnavailable = &sErrorCode_ServiceUnavailable
-var ErrorCode_SnapshotDeleted = &sErrorCode_SnapshotDeleted
-var ErrorCode_SnapshotIdInvalid = &sErrorCode_SnapshotIdInvalid
-var ErrorCode_SnapshotInProgress = &sErrorCode_SnapshotInProgress
-var ErrorCode_SnapshotNotFound = &sErrorCode_SnapshotNotFound
-var ErrorCode_SnapshotScheduleNotFound = &sErrorCode_SnapshotScheduleNotFound
-var ErrorCode_StagingAreaFull = &sErrorCode_StagingAreaFull
-var ErrorCode_StorageFailure = &sErrorCode_StorageFailure
-var ErrorCode_TapeCartridgeNotFound = &sErrorCode_TapeCartridgeNotFound
-var ErrorCode_TargetAlreadyExists = &sErrorCode_TargetAlreadyExists
-var ErrorCode_TargetInvalid = &sErrorCode_TargetInvalid
-var ErrorCode_TargetNotFound = &sErrorCode_TargetNotFound
-var ErrorCode_UnauthorizedOperation = &sErrorCode_UnauthorizedOperation
-var ErrorCode_VolumeAlreadyExists = &sErrorCode_VolumeAlreadyExists
-var ErrorCode_VolumeIdInvalid = &sErrorCode_VolumeIdInvalid
-var ErrorCode_VolumeInUse = &sErrorCode_VolumeInUse
-var ErrorCode_VolumeNotFound = &sErrorCode_VolumeNotFound
-var ErrorCode_VolumeNotReady = &sErrorCode_VolumeNotReady
-
-var _errorDetails = &s_errorDetails
-var _errorDetails_key = &s_errorDetails_key
-var _errorDetails_value = &s_errorDetails_value
-
-var _FileShareARN = &s_FileShareARN
-
-var _FileShareARNList = &s_FileShareARNList
-var _FileShareARNList_member = &s_FileShareARNList_member
-
-var _FileShareClientList = &s_FileShareClientList
-var _FileShareClientList_member = &s_FileShareClientList_member
-
-var _FileShareId = &s_FileShareId
-
-var FileShareInfo = &sFileShareInfo
-var FileShareInfo_FileShareType = &sFileShareInfo_FileShareType
-var FileShareInfo_FileShareARN = &sFileShareInfo_FileShareARN
-var FileShareInfo_FileShareId = &sFileShareInfo_FileShareId
-var FileShareInfo_FileShareStatus = &sFileShareInfo_FileShareStatus
-var FileShareInfo_GatewayARN = &sFileShareInfo_GatewayARN
-
-var _FileShareInfoList = &s_FileShareInfoList
-var _FileShareInfoList_member = &s_FileShareInfoList_member
-
-var _FileShareName = &s_FileShareName
-
-var _FileShareStatus = &s_FileShareStatus
-
-var FileShareType = &sFileShareType
-var FileShareType_NFS = &sFileShareType_NFS
-var FileShareType_SMB = &sFileShareType_SMB
-
-var _FileSystemAssociationARN = &s_FileSystemAssociationARN
-
-var _FileSystemAssociationARNList = &s_FileSystemAssociationARNList
-var _FileSystemAssociationARNList_member = &s_FileSystemAssociationARNList_member
-
-var _FileSystemAssociationId = &s_FileSystemAssociationId
-
-var FileSystemAssociationInfo = &sFileSystemAssociationInfo
-var FileSystemAssociationInfo_FileSystemAssociationARN = &sFileSystemAssociationInfo_FileSystemAssociationARN
-var FileSystemAssociationInfo_LocationARN = &sFileSystemAssociationInfo_LocationARN
-var FileSystemAssociationInfo_FileSystemAssociationStatus = &sFileSystemAssociationInfo_FileSystemAssociationStatus
-var FileSystemAssociationInfo_AuditDestinationARN = &sFileSystemAssociationInfo_AuditDestinationARN
-var FileSystemAssociationInfo_GatewayARN = &sFileSystemAssociationInfo_GatewayARN
-var FileSystemAssociationInfo_Tags = &sFileSystemAssociationInfo_Tags
-var FileSystemAssociationInfo_CacheAttributes = &sFileSystemAssociationInfo_CacheAttributes
-var FileSystemAssociationInfo_EndpointNetworkConfiguration = &sFileSystemAssociationInfo_EndpointNetworkConfiguration
-var FileSystemAssociationInfo_FileSystemAssociationStatusDetails = &sFileSystemAssociationInfo_FileSystemAssociationStatusDetails
-
-var _FileSystemAssociationInfoList = &s_FileSystemAssociationInfoList
-var _FileSystemAssociationInfoList_member = &s_FileSystemAssociationInfoList_member
-
-var _FileSystemAssociationStatus = &s_FileSystemAssociationStatus
-
-var FileSystemAssociationStatusDetail = &sFileSystemAssociationStatusDetail
-var FileSystemAssociationStatusDetail_ErrorCode = &sFileSystemAssociationStatusDetail_ErrorCode
-
-var _FileSystemAssociationStatusDetails = &s_FileSystemAssociationStatusDetails
-var _FileSystemAssociationStatusDetails_member = &s_FileSystemAssociationStatusDetails_member
-
-var FileSystemAssociationSummary = &sFileSystemAssociationSummary
-var FileSystemAssociationSummary_FileSystemAssociationId = &sFileSystemAssociationSummary_FileSystemAssociationId
-var FileSystemAssociationSummary_FileSystemAssociationARN = &sFileSystemAssociationSummary_FileSystemAssociationARN
-var FileSystemAssociationSummary_FileSystemAssociationStatus = &sFileSystemAssociationSummary_FileSystemAssociationStatus
-var FileSystemAssociationSummary_GatewayARN = &sFileSystemAssociationSummary_GatewayARN
-
-var _FileSystemAssociationSummaryList = &s_FileSystemAssociationSummaryList
-var _FileSystemAssociationSummaryList_member = &s_FileSystemAssociationSummaryList_member
-
-var _FileSystemAssociationSyncErrorCode = &s_FileSystemAssociationSyncErrorCode
-
-var _FileSystemLocationARN = &s_FileSystemLocationARN
-
-var _Folder = &s_Folder
-
-var _FolderList = &s_FolderList
-var _FolderList_member = &s_FolderList_member
-
-var _GatewayARN = &s_GatewayARN
-
-var GatewayCapacity = &sGatewayCapacity
-var GatewayCapacity_Small = &sGatewayCapacity_Small
-var GatewayCapacity_Medium = &sGatewayCapacity_Medium
-var GatewayCapacity_Large = &sGatewayCapacity_Large
-
-var _GatewayId = &s_GatewayId
-
-var GatewayInfo = &sGatewayInfo
-var GatewayInfo_GatewayId = &sGatewayInfo_GatewayId
-var GatewayInfo_GatewayARN = &sGatewayInfo_GatewayARN
-var GatewayInfo_GatewayType = &sGatewayInfo_GatewayType
-var GatewayInfo_GatewayOperationalState = &sGatewayInfo_GatewayOperationalState
-var GatewayInfo_GatewayName = &sGatewayInfo_GatewayName
-var GatewayInfo_Ec2InstanceId = &sGatewayInfo_Ec2InstanceId
-var GatewayInfo_Ec2InstanceRegion = &sGatewayInfo_Ec2InstanceRegion
-var GatewayInfo_HostEnvironment = &sGatewayInfo_HostEnvironment
-var GatewayInfo_HostEnvironmentId = &sGatewayInfo_HostEnvironmentId
-var GatewayInfo_DeprecationDate = &sGatewayInfo_DeprecationDate
-var GatewayInfo_SoftwareVersion = &sGatewayInfo_SoftwareVersion
-
-var _GatewayName = &s_GatewayName
-
-var _GatewayNetworkInterfaces = &s_GatewayNetworkInterfaces
-var _GatewayNetworkInterfaces_member = &s_GatewayNetworkInterfaces_member
-
-var _GatewayOperationalState = &s_GatewayOperationalState
-
-var _Gateways = &s_Gateways
-var _Gateways_member = &s_Gateways_member
-
-var _GatewayState = &s_GatewayState
-
-var _GatewayTimezone = &s_GatewayTimezone
-
-var _GatewayType = &s_GatewayType
-
-var _Host = &s_Host
-
-var HostEnvironment = &sHostEnvironment
-var HostEnvironment_VMWARE = &sHostEnvironment_VMWARE
-var HostEnvironment_HYPER_V = &sHostEnvironment_HYPER_V
-var HostEnvironment_EC2 = &sHostEnvironment_EC2
-var HostEnvironment_KVM = &sHostEnvironment_KVM
-var HostEnvironment_OTHER = &sHostEnvironment_OTHER
-var HostEnvironment_SNOWBALL = &sHostEnvironment_SNOWBALL
-
-var _HostEnvironmentId = &s_HostEnvironmentId
-
-var _Hosts = &s_Hosts
-var _Hosts_member = &s_Hosts_member
-
-var _HourOfDay = &s_HourOfDay
-
-var _Initiator = &s_Initiator
-
-var _Initiators = &s_Initiators
-var _Initiators_member = &s_Initiators_member
-
-var _integer = &s_integer
-
-var InternalServerError = &sInternalServerError
-var InternalServerError_message = &sInternalServerError_message
-var InternalServerError_error = &sInternalServerError_error
-
-var InvalidGatewayRequestException = &sInvalidGatewayRequestException
-var InvalidGatewayRequestException_message = &sInvalidGatewayRequestException_message
-var InvalidGatewayRequestException_error = &sInvalidGatewayRequestException_error
-
-var _IpAddressList = &s_IpAddressList
-var _IpAddressList_member = &s_IpAddressList_member
-
-var _IPV4Address = &s_IPV4Address
-
-var _Ipv4OrIpv6AddressCIDR = &s_Ipv4OrIpv6AddressCIDR
-
-var _IqnName = &s_IqnName
-
-var _KMSKey = &s_KMSKey
-
-var _LastSoftwareUpdate = &s_LastSoftwareUpdate
-
-var _LdapsCaCertificateBundle = &s_LdapsCaCertificateBundle
-
-var LdapTransport = &sLdapTransport
-var LdapTransport_LDAP = &sLdapTransport_LDAP
-var LdapTransport_LDAPS = &sLdapTransport_LDAPS
-
-var _LocalConsolePassword = &s_LocalConsolePassword
-
-var _LocationARN = &s_LocationARN
-
-var _long = &s_long
-
-var _Marker = &s_Marker
-
-var _MediumChangerType = &s_MediumChangerType
-
-var _MinimumNumTapes = &s_MinimumNumTapes
-
-var _MinuteOfHour = &s_MinuteOfHour
-
-var NetworkInterface = &sNetworkInterface
-var NetworkInterface_Ipv4Address = &sNetworkInterface_Ipv4Address
-var NetworkInterface_MacAddress = &sNetworkInterface_MacAddress
-var NetworkInterface_Ipv6Address = &sNetworkInterface_Ipv6Address
-
-var _NetworkInterfaceId = &s_NetworkInterfaceId
-
-var _NextUpdateAvailabilityDate = &s_NextUpdateAvailabilityDate
-
-var NFSFileShareDefaults = &sNFSFileShareDefaults
-var NFSFileShareDefaults_FileMode = &sNFSFileShareDefaults_FileMode
-var NFSFileShareDefaults_DirectoryMode = &sNFSFileShareDefaults_DirectoryMode
-var NFSFileShareDefaults_GroupId = &sNFSFileShareDefaults_GroupId
-var NFSFileShareDefaults_OwnerId = &sNFSFileShareDefaults_OwnerId
-
-var NFSFileShareInfo = &sNFSFileShareInfo
-var NFSFileShareInfo_NFSFileShareDefaults = &sNFSFileShareInfo_NFSFileShareDefaults
-var NFSFileShareInfo_FileShareARN = &sNFSFileShareInfo_FileShareARN
-var NFSFileShareInfo_FileShareId = &sNFSFileShareInfo_FileShareId
-var NFSFileShareInfo_FileShareStatus = &sNFSFileShareInfo_FileShareStatus
-var NFSFileShareInfo_GatewayARN = &sNFSFileShareInfo_GatewayARN
-var NFSFileShareInfo_EncryptionType = &sNFSFileShareInfo_EncryptionType
-var NFSFileShareInfo_KMSEncrypted = &sNFSFileShareInfo_KMSEncrypted
-var NFSFileShareInfo_KMSKey = &sNFSFileShareInfo_KMSKey
-var NFSFileShareInfo_Path = &sNFSFileShareInfo_Path
-var NFSFileShareInfo_Role = &sNFSFileShareInfo_Role
-var NFSFileShareInfo_LocationARN = &sNFSFileShareInfo_LocationARN
-var NFSFileShareInfo_DefaultStorageClass = &sNFSFileShareInfo_DefaultStorageClass
-var NFSFileShareInfo_ObjectACL = &sNFSFileShareInfo_ObjectACL
-var NFSFileShareInfo_ClientList = &sNFSFileShareInfo_ClientList
-var NFSFileShareInfo_Squash = &sNFSFileShareInfo_Squash
-var NFSFileShareInfo_ReadOnly = &sNFSFileShareInfo_ReadOnly
-var NFSFileShareInfo_GuessMIMETypeEnabled = &sNFSFileShareInfo_GuessMIMETypeEnabled
-var NFSFileShareInfo_RequesterPays = &sNFSFileShareInfo_RequesterPays
-var NFSFileShareInfo_Tags = &sNFSFileShareInfo_Tags
-var NFSFileShareInfo_FileShareName = &sNFSFileShareInfo_FileShareName
-var NFSFileShareInfo_CacheAttributes = &sNFSFileShareInfo_CacheAttributes
-var NFSFileShareInfo_NotificationPolicy = &sNFSFileShareInfo_NotificationPolicy
-var NFSFileShareInfo_VPCEndpointDNSName = &sNFSFileShareInfo_VPCEndpointDNSName
-var NFSFileShareInfo_BucketRegion = &sNFSFileShareInfo_BucketRegion
-var NFSFileShareInfo_AuditDestinationARN = &sNFSFileShareInfo_AuditDestinationARN
-
-var _NFSFileShareInfoList = &s_NFSFileShareInfoList
-var _NFSFileShareInfoList_member = &s_NFSFileShareInfoList_member
-
-var _NotificationId = &s_NotificationId
-
-var _NotificationPolicy = &s_NotificationPolicy
-
-var _NumTapesToCreate = &s_NumTapesToCreate
-
-var ObjectACL = &sObjectACL
-var ObjectACL_private = &sObjectACL_private
-var ObjectACL_public_read = &sObjectACL_public_read
-var ObjectACL_public_read_write = &sObjectACL_public_read_write
-var ObjectACL_authenticated_read = &sObjectACL_authenticated_read
-var ObjectACL_bucket_owner_read = &sObjectACL_bucket_owner_read
-var ObjectACL_bucket_owner_full_control = &sObjectACL_bucket_owner_full_control
-var ObjectACL_aws_exec_read = &sObjectACL_aws_exec_read
-
-var _OrganizationalUnit = &s_OrganizationalUnit
-
-var _Path = &s_Path
-
-var _PermissionId = &s_PermissionId
-
-var _PermissionMode = &s_PermissionMode
-
-var _PoolARN = &s_PoolARN
-
-var _PoolARNs = &s_PoolARNs
-var _PoolARNs_member = &s_PoolARNs_member
-
-var _PoolId = &s_PoolId
-
-var PoolInfo = &sPoolInfo
-var PoolInfo_PoolARN = &sPoolInfo_PoolARN
-var PoolInfo_PoolName = &sPoolInfo_PoolName
-var PoolInfo_StorageClass = &sPoolInfo_StorageClass
-var PoolInfo_RetentionLockType = &sPoolInfo_RetentionLockType
-var PoolInfo_RetentionLockTimeInDays = &sPoolInfo_RetentionLockTimeInDays
-var PoolInfo_PoolStatus = &sPoolInfo_PoolStatus
-
-var _PoolInfos = &s_PoolInfos
-var _PoolInfos_member = &s_PoolInfos_member
-
-var _PoolName = &s_PoolName
-
-var PoolStatus = &sPoolStatus
-var PoolStatus_ACTIVE = &sPoolStatus_ACTIVE
-var PoolStatus_DELETED = &sPoolStatus_DELETED
-
-var _PositiveIntObject = &s_PositiveIntObject
-
-var _RecurrenceInHours = &s_RecurrenceInHours
-
-var _RegionId = &s_RegionId
-
-var _ReportCompletionPercent = &s_ReportCompletionPercent
-
-var _ResourceARN = &s_ResourceARN
-
-var _RetentionLockTimeInDays = &s_RetentionLockTimeInDays
-
-var RetentionLockType = &sRetentionLockType
-var RetentionLockType_COMPLIANCE = &sRetentionLockType_COMPLIANCE
-var RetentionLockType_GOVERNANCE = &sRetentionLockType_GOVERNANCE
-var RetentionLockType_NONE = &sRetentionLockType_NONE
-
-var _Role = &s_Role
-
-var ServiceUnavailableError = &sServiceUnavailableError
-var ServiceUnavailableError_message = &sServiceUnavailableError_message
-var ServiceUnavailableError_error = &sServiceUnavailableError_error
-
-var SMBFileShareInfo = &sSMBFileShareInfo
-var SMBFileShareInfo_FileShareARN = &sSMBFileShareInfo_FileShareARN
-var SMBFileShareInfo_FileShareId = &sSMBFileShareInfo_FileShareId
-var SMBFileShareInfo_FileShareStatus = &sSMBFileShareInfo_FileShareStatus
-var SMBFileShareInfo_GatewayARN = &sSMBFileShareInfo_GatewayARN
-var SMBFileShareInfo_EncryptionType = &sSMBFileShareInfo_EncryptionType
-var SMBFileShareInfo_KMSEncrypted = &sSMBFileShareInfo_KMSEncrypted
-var SMBFileShareInfo_KMSKey = &sSMBFileShareInfo_KMSKey
-var SMBFileShareInfo_Path = &sSMBFileShareInfo_Path
-var SMBFileShareInfo_Role = &sSMBFileShareInfo_Role
-var SMBFileShareInfo_LocationARN = &sSMBFileShareInfo_LocationARN
-var SMBFileShareInfo_DefaultStorageClass = &sSMBFileShareInfo_DefaultStorageClass
-var SMBFileShareInfo_ObjectACL = &sSMBFileShareInfo_ObjectACL
-var SMBFileShareInfo_ReadOnly = &sSMBFileShareInfo_ReadOnly
-var SMBFileShareInfo_GuessMIMETypeEnabled = &sSMBFileShareInfo_GuessMIMETypeEnabled
-var SMBFileShareInfo_RequesterPays = &sSMBFileShareInfo_RequesterPays
-var SMBFileShareInfo_SMBACLEnabled = &sSMBFileShareInfo_SMBACLEnabled
-var SMBFileShareInfo_AccessBasedEnumeration = &sSMBFileShareInfo_AccessBasedEnumeration
-var SMBFileShareInfo_AdminUserList = &sSMBFileShareInfo_AdminUserList
-var SMBFileShareInfo_ValidUserList = &sSMBFileShareInfo_ValidUserList
-var SMBFileShareInfo_InvalidUserList = &sSMBFileShareInfo_InvalidUserList
-var SMBFileShareInfo_AuditDestinationARN = &sSMBFileShareInfo_AuditDestinationARN
-var SMBFileShareInfo_Authentication = &sSMBFileShareInfo_Authentication
-var SMBFileShareInfo_CaseSensitivity = &sSMBFileShareInfo_CaseSensitivity
-var SMBFileShareInfo_Tags = &sSMBFileShareInfo_Tags
-var SMBFileShareInfo_FileShareName = &sSMBFileShareInfo_FileShareName
-var SMBFileShareInfo_CacheAttributes = &sSMBFileShareInfo_CacheAttributes
-var SMBFileShareInfo_NotificationPolicy = &sSMBFileShareInfo_NotificationPolicy
-var SMBFileShareInfo_VPCEndpointDNSName = &sSMBFileShareInfo_VPCEndpointDNSName
-var SMBFileShareInfo_BucketRegion = &sSMBFileShareInfo_BucketRegion
-var SMBFileShareInfo_OplocksEnabled = &sSMBFileShareInfo_OplocksEnabled
-
-var _SMBFileShareInfoList = &s_SMBFileShareInfoList
-var _SMBFileShareInfoList_member = &s_SMBFileShareInfoList_member
-
-var _SMBGuestPassword = &s_SMBGuestPassword
-
-var SMBLdapsCertificateInfo = &sSMBLdapsCertificateInfo
-var SMBLdapsCertificateInfo_CommonName = &sSMBLdapsCertificateInfo_CommonName
-var SMBLdapsCertificateInfo_Issuer = &sSMBLdapsCertificateInfo_Issuer
-var SMBLdapsCertificateInfo_ExpiresAt = &sSMBLdapsCertificateInfo_ExpiresAt
-var SMBLdapsCertificateInfo_ImportedAt = &sSMBLdapsCertificateInfo_ImportedAt
-
-var _SMBLdapsCertificateInfoList = &s_SMBLdapsCertificateInfoList
-var _SMBLdapsCertificateInfoList_member = &s_SMBLdapsCertificateInfoList_member
-
-var _SMBLdapsCertificateName = &s_SMBLdapsCertificateName
-
-var SMBLdapsSettings = &sSMBLdapsSettings
-var SMBLdapsSettings_Transport = &sSMBLdapsSettings_Transport
-var SMBLdapsSettings_Certificates = &sSMBLdapsSettings_Certificates
-
-var SMBLocalGroups = &sSMBLocalGroups
-var SMBLocalGroups_GatewayAdmins = &sSMBLocalGroups_GatewayAdmins
-
-var SMBSecurityStrategy = &sSMBSecurityStrategy
-var SMBSecurityStrategy_ClientSpecified = &sSMBSecurityStrategy_ClientSpecified
-var SMBSecurityStrategy_MandatorySigning = &sSMBSecurityStrategy_MandatorySigning
-var SMBSecurityStrategy_MandatoryEncryption = &sSMBSecurityStrategy_MandatoryEncryption
-var SMBSecurityStrategy_MandatoryEncryptionNoAes128 = &sSMBSecurityStrategy_MandatoryEncryptionNoAes128
-
-var _SnapshotDescription = &s_SnapshotDescription
-
-var _SnapshotId = &s_SnapshotId
-
-var SoftwareUpdatePreferences = &sSoftwareUpdatePreferences
-var SoftwareUpdatePreferences_AutomaticUpdatePolicy = &sSoftwareUpdatePreferences_AutomaticUpdatePolicy
-
-var _SoftwareUpdatesEndDate = &s_SoftwareUpdatesEndDate
-
-var _SoftwareVersion = &s_SoftwareVersion
-
-var _Squash = &s_Squash
-
-var _StorageClass = &s_StorageClass
-
-var StorageGatewayError = &sStorageGatewayError
-var StorageGatewayError_errorCode = &sStorageGatewayError_errorCode
-var StorageGatewayError_errorDetails = &sStorageGatewayError_errorDetails
-
-var StorediSCSIVolume = &sStorediSCSIVolume
-var StorediSCSIVolume_VolumeARN = &sStorediSCSIVolume_VolumeARN
-var StorediSCSIVolume_VolumeId = &sStorediSCSIVolume_VolumeId
-var StorediSCSIVolume_VolumeType = &sStorediSCSIVolume_VolumeType
-var StorediSCSIVolume_VolumeStatus = &sStorediSCSIVolume_VolumeStatus
-var StorediSCSIVolume_VolumeAttachmentStatus = &sStorediSCSIVolume_VolumeAttachmentStatus
-var StorediSCSIVolume_VolumeSizeInBytes = &sStorediSCSIVolume_VolumeSizeInBytes
-var StorediSCSIVolume_VolumeProgress = &sStorediSCSIVolume_VolumeProgress
-var StorediSCSIVolume_VolumeDiskId = &sStorediSCSIVolume_VolumeDiskId
-var StorediSCSIVolume_SourceSnapshotId = &sStorediSCSIVolume_SourceSnapshotId
-var StorediSCSIVolume_PreservedExistingData = &sStorediSCSIVolume_PreservedExistingData
-var StorediSCSIVolume_VolumeiSCSIAttributes = &sStorediSCSIVolume_VolumeiSCSIAttributes
-var StorediSCSIVolume_CreatedDate = &sStorediSCSIVolume_CreatedDate
-var StorediSCSIVolume_VolumeUsedInBytes = &sStorediSCSIVolume_VolumeUsedInBytes
-var StorediSCSIVolume_KMSKey = &sStorediSCSIVolume_KMSKey
-var StorediSCSIVolume_TargetName = &sStorediSCSIVolume_TargetName
-
-var _StorediSCSIVolumes = &s_StorediSCSIVolumes
-var _StorediSCSIVolumes_member = &s_StorediSCSIVolumes_member
-
-var _string = &s_string
-
-var _SupportedGatewayCapacities = &s_SupportedGatewayCapacities
-var _SupportedGatewayCapacities_member = &s_SupportedGatewayCapacities_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _Tags = &s_Tags
-var _Tags_member = &s_Tags_member
-
-var _TagValue = &s_TagValue
-
-var Tape = &sTape
-var Tape_TapeARN = &sTape_TapeARN
-var Tape_TapeBarcode = &sTape_TapeBarcode
-var Tape_TapeCreatedDate = &sTape_TapeCreatedDate
-var Tape_TapeSizeInBytes = &sTape_TapeSizeInBytes
-var Tape_TapeStatus = &sTape_TapeStatus
-var Tape_VTLDevice = &sTape_VTLDevice
-var Tape_Progress = &sTape_Progress
-var Tape_TapeUsedInBytes = &sTape_TapeUsedInBytes
-var Tape_KMSKey = &sTape_KMSKey
-var Tape_PoolId = &sTape_PoolId
-var Tape_Worm = &sTape_Worm
-var Tape_RetentionStartDate = &sTape_RetentionStartDate
-var Tape_PoolEntryDate = &sTape_PoolEntryDate
-
-var TapeArchive = &sTapeArchive
-var TapeArchive_TapeARN = &sTapeArchive_TapeARN
-var TapeArchive_TapeBarcode = &sTapeArchive_TapeBarcode
-var TapeArchive_TapeCreatedDate = &sTapeArchive_TapeCreatedDate
-var TapeArchive_TapeSizeInBytes = &sTapeArchive_TapeSizeInBytes
-var TapeArchive_CompletionTime = &sTapeArchive_CompletionTime
-var TapeArchive_RetrievedTo = &sTapeArchive_RetrievedTo
-var TapeArchive_TapeStatus = &sTapeArchive_TapeStatus
-var TapeArchive_TapeUsedInBytes = &sTapeArchive_TapeUsedInBytes
-var TapeArchive_KMSKey = &sTapeArchive_KMSKey
-var TapeArchive_PoolId = &sTapeArchive_PoolId
-var TapeArchive_Worm = &sTapeArchive_Worm
-var TapeArchive_RetentionStartDate = &sTapeArchive_RetentionStartDate
-var TapeArchive_PoolEntryDate = &sTapeArchive_PoolEntryDate
-
-var _TapeArchives = &s_TapeArchives
-var _TapeArchives_member = &s_TapeArchives_member
-
-var _TapeArchiveStatus = &s_TapeArchiveStatus
-
-var _TapeARN = &s_TapeARN
-
-var _TapeARNs = &s_TapeARNs
-var _TapeARNs_member = &s_TapeARNs_member
-
-var _TapeBarcode = &s_TapeBarcode
-
-var _TapeBarcodePrefix = &s_TapeBarcodePrefix
-
-var _TapeDriveType = &s_TapeDriveType
-
-var TapeInfo = &sTapeInfo
-var TapeInfo_TapeARN = &sTapeInfo_TapeARN
-var TapeInfo_TapeBarcode = &sTapeInfo_TapeBarcode
-var TapeInfo_TapeSizeInBytes = &sTapeInfo_TapeSizeInBytes
-var TapeInfo_TapeStatus = &sTapeInfo_TapeStatus
-var TapeInfo_GatewayARN = &sTapeInfo_GatewayARN
-var TapeInfo_PoolId = &sTapeInfo_PoolId
-var TapeInfo_RetentionStartDate = &sTapeInfo_RetentionStartDate
-var TapeInfo_PoolEntryDate = &sTapeInfo_PoolEntryDate
-
-var _TapeInfos = &s_TapeInfos
-var _TapeInfos_member = &s_TapeInfos_member
-
-var TapeRecoveryPointInfo = &sTapeRecoveryPointInfo
-var TapeRecoveryPointInfo_TapeARN = &sTapeRecoveryPointInfo_TapeARN
-var TapeRecoveryPointInfo_TapeRecoveryPointTime = &sTapeRecoveryPointInfo_TapeRecoveryPointTime
-var TapeRecoveryPointInfo_TapeSizeInBytes = &sTapeRecoveryPointInfo_TapeSizeInBytes
-var TapeRecoveryPointInfo_TapeStatus = &sTapeRecoveryPointInfo_TapeStatus
-
-var _TapeRecoveryPointInfos = &s_TapeRecoveryPointInfos
-var _TapeRecoveryPointInfos_member = &s_TapeRecoveryPointInfos_member
-
-var _TapeRecoveryPointStatus = &s_TapeRecoveryPointStatus
-
-var _Tapes = &s_Tapes
-var _Tapes_member = &s_Tapes_member
-
-var _TapeSize = &s_TapeSize
-
-var _TapeStatus = &s_TapeStatus
-
-var TapeStorageClass = &sTapeStorageClass
-var TapeStorageClass_DEEP_ARCHIVE = &sTapeStorageClass_DEEP_ARCHIVE
-var TapeStorageClass_GLACIER = &sTapeStorageClass_GLACIER
-
-var _TapeUsage = &s_TapeUsage
-
-var _TargetARN = &s_TargetARN
-
-var _TargetName = &s_TargetName
-
-var _TargetSoftwareVersion = &s_TargetSoftwareVersion
-
-var _Time = &s_Time
-
-var _TimeoutInSeconds = &s_TimeoutInSeconds
-
-var _UserList = &s_UserList
-var _UserList_member = &s_UserList_member
-
-var _UserListUser = &s_UserListUser
-
-var _VolumeARN = &s_VolumeARN
-
-var _VolumeARNs = &s_VolumeARNs
-var _VolumeARNs_member = &s_VolumeARNs_member
-
-var _VolumeAttachmentStatus = &s_VolumeAttachmentStatus
-
-var _VolumeId = &s_VolumeId
-
-var VolumeInfo = &sVolumeInfo
-var VolumeInfo_VolumeARN = &sVolumeInfo_VolumeARN
-var VolumeInfo_VolumeId = &sVolumeInfo_VolumeId
-var VolumeInfo_GatewayARN = &sVolumeInfo_GatewayARN
-var VolumeInfo_GatewayId = &sVolumeInfo_GatewayId
-var VolumeInfo_VolumeType = &sVolumeInfo_VolumeType
-var VolumeInfo_VolumeSizeInBytes = &sVolumeInfo_VolumeSizeInBytes
-var VolumeInfo_VolumeAttachmentStatus = &sVolumeInfo_VolumeAttachmentStatus
-
-var _VolumeInfos = &s_VolumeInfos
-var _VolumeInfos_member = &s_VolumeInfos_member
-
-var VolumeiSCSIAttributes = &sVolumeiSCSIAttributes
-var VolumeiSCSIAttributes_TargetARN = &sVolumeiSCSIAttributes_TargetARN
-var VolumeiSCSIAttributes_NetworkInterfaceId = &sVolumeiSCSIAttributes_NetworkInterfaceId
-var VolumeiSCSIAttributes_NetworkInterfacePort = &sVolumeiSCSIAttributes_NetworkInterfacePort
-var VolumeiSCSIAttributes_LunNumber = &sVolumeiSCSIAttributes_LunNumber
-var VolumeiSCSIAttributes_ChapEnabled = &sVolumeiSCSIAttributes_ChapEnabled
-
-var VolumeRecoveryPointInfo = &sVolumeRecoveryPointInfo
-var VolumeRecoveryPointInfo_VolumeARN = &sVolumeRecoveryPointInfo_VolumeARN
-var VolumeRecoveryPointInfo_VolumeSizeInBytes = &sVolumeRecoveryPointInfo_VolumeSizeInBytes
-var VolumeRecoveryPointInfo_VolumeUsageInBytes = &sVolumeRecoveryPointInfo_VolumeUsageInBytes
-var VolumeRecoveryPointInfo_VolumeRecoveryPointTime = &sVolumeRecoveryPointInfo_VolumeRecoveryPointTime
-
-var _VolumeRecoveryPointInfos = &s_VolumeRecoveryPointInfos
-var _VolumeRecoveryPointInfos_member = &s_VolumeRecoveryPointInfos_member
-
-var _VolumeStatus = &s_VolumeStatus
-
-var _VolumeType = &s_VolumeType
-
-var _VolumeUsedInBytes = &s_VolumeUsedInBytes
-
-var VTLDevice = &sVTLDevice
-var VTLDevice_VTLDeviceARN = &sVTLDevice_VTLDeviceARN
-var VTLDevice_VTLDeviceType = &sVTLDevice_VTLDeviceType
-var VTLDevice_VTLDeviceVendor = &sVTLDevice_VTLDeviceVendor
-var VTLDevice_VTLDeviceProductIdentifier = &sVTLDevice_VTLDeviceProductIdentifier
-var VTLDevice_DeviceiSCSIAttributes = &sVTLDevice_DeviceiSCSIAttributes
-
-var _VTLDeviceARN = &s_VTLDeviceARN
-
-var _VTLDeviceARNs = &s_VTLDeviceARNs
-var _VTLDeviceARNs_member = &s_VTLDeviceARNs_member
-
-var _VTLDeviceProductIdentifier = &s_VTLDeviceProductIdentifier
-
-var _VTLDevices = &s_VTLDevices
-var _VTLDevices_member = &s_VTLDevices_member
-
-var _VTLDeviceType = &s_VTLDeviceType
-
-var _VTLDeviceVendor = &s_VTLDeviceVendor
-
-var ActivateGatewayInput = &sActivateGatewayInput
-var ActivateGatewayInput_ActivationKey = &sActivateGatewayInput_ActivationKey
-var ActivateGatewayInput_GatewayName = &sActivateGatewayInput_GatewayName
-var ActivateGatewayInput_GatewayTimezone = &sActivateGatewayInput_GatewayTimezone
-var ActivateGatewayInput_GatewayRegion = &sActivateGatewayInput_GatewayRegion
-var ActivateGatewayInput_GatewayType = &sActivateGatewayInput_GatewayType
-var ActivateGatewayInput_TapeDriveType = &sActivateGatewayInput_TapeDriveType
-var ActivateGatewayInput_MediumChangerType = &sActivateGatewayInput_MediumChangerType
-var ActivateGatewayInput_Tags = &sActivateGatewayInput_Tags
-
-var ActivateGatewayOutput = &sActivateGatewayOutput
-var ActivateGatewayOutput_GatewayARN = &sActivateGatewayOutput_GatewayARN
-
-var AddCacheInput = &sAddCacheInput
-var AddCacheInput_GatewayARN = &sAddCacheInput_GatewayARN
-var AddCacheInput_DiskIds = &sAddCacheInput_DiskIds
-
-var AddCacheOutput = &sAddCacheOutput
-var AddCacheOutput_GatewayARN = &sAddCacheOutput_GatewayARN
-
-var AddTagsToResourceInput = &sAddTagsToResourceInput
-var AddTagsToResourceInput_ResourceARN = &sAddTagsToResourceInput_ResourceARN
-var AddTagsToResourceInput_Tags = &sAddTagsToResourceInput_Tags
-
-var AddTagsToResourceOutput = &sAddTagsToResourceOutput
-var AddTagsToResourceOutput_ResourceARN = &sAddTagsToResourceOutput_ResourceARN
-
-var AddUploadBufferInput = &sAddUploadBufferInput
-var AddUploadBufferInput_GatewayARN = &sAddUploadBufferInput_GatewayARN
-var AddUploadBufferInput_DiskIds = &sAddUploadBufferInput_DiskIds
-
-var AddUploadBufferOutput = &sAddUploadBufferOutput
-var AddUploadBufferOutput_GatewayARN = &sAddUploadBufferOutput_GatewayARN
-
-var AddWorkingStorageInput = &sAddWorkingStorageInput
-var AddWorkingStorageInput_GatewayARN = &sAddWorkingStorageInput_GatewayARN
-var AddWorkingStorageInput_DiskIds = &sAddWorkingStorageInput_DiskIds
-
-var AddWorkingStorageOutput = &sAddWorkingStorageOutput
-var AddWorkingStorageOutput_GatewayARN = &sAddWorkingStorageOutput_GatewayARN
-
-var AssignTapePoolInput = &sAssignTapePoolInput
-var AssignTapePoolInput_TapeARN = &sAssignTapePoolInput_TapeARN
-var AssignTapePoolInput_PoolId = &sAssignTapePoolInput_PoolId
-var AssignTapePoolInput_BypassGovernanceRetention = &sAssignTapePoolInput_BypassGovernanceRetention
-
-var AssignTapePoolOutput = &sAssignTapePoolOutput
-var AssignTapePoolOutput_TapeARN = &sAssignTapePoolOutput_TapeARN
-
-var AssociateFileSystemInput = &sAssociateFileSystemInput
-var AssociateFileSystemInput_UserName = &sAssociateFileSystemInput_UserName
-var AssociateFileSystemInput_Password = &sAssociateFileSystemInput_Password
-var AssociateFileSystemInput_ClientToken = &sAssociateFileSystemInput_ClientToken
-var AssociateFileSystemInput_GatewayARN = &sAssociateFileSystemInput_GatewayARN
-var AssociateFileSystemInput_LocationARN = &sAssociateFileSystemInput_LocationARN
-var AssociateFileSystemInput_Tags = &sAssociateFileSystemInput_Tags
-var AssociateFileSystemInput_AuditDestinationARN = &sAssociateFileSystemInput_AuditDestinationARN
-var AssociateFileSystemInput_CacheAttributes = &sAssociateFileSystemInput_CacheAttributes
-var AssociateFileSystemInput_EndpointNetworkConfiguration = &sAssociateFileSystemInput_EndpointNetworkConfiguration
-
-var AssociateFileSystemOutput = &sAssociateFileSystemOutput
-var AssociateFileSystemOutput_FileSystemAssociationARN = &sAssociateFileSystemOutput_FileSystemAssociationARN
-
-var AttachVolumeInput = &sAttachVolumeInput
-var AttachVolumeInput_GatewayARN = &sAttachVolumeInput_GatewayARN
-var AttachVolumeInput_TargetName = &sAttachVolumeInput_TargetName
-var AttachVolumeInput_VolumeARN = &sAttachVolumeInput_VolumeARN
-var AttachVolumeInput_NetworkInterfaceId = &sAttachVolumeInput_NetworkInterfaceId
-var AttachVolumeInput_DiskId = &sAttachVolumeInput_DiskId
-
-var AttachVolumeOutput = &sAttachVolumeOutput
-var AttachVolumeOutput_VolumeARN = &sAttachVolumeOutput_VolumeARN
-var AttachVolumeOutput_TargetARN = &sAttachVolumeOutput_TargetARN
-
-var CancelArchivalInput = &sCancelArchivalInput
-var CancelArchivalInput_GatewayARN = &sCancelArchivalInput_GatewayARN
-var CancelArchivalInput_TapeARN = &sCancelArchivalInput_TapeARN
-
-var CancelArchivalOutput = &sCancelArchivalOutput
-var CancelArchivalOutput_TapeARN = &sCancelArchivalOutput_TapeARN
-
-var CancelCacheReportInput = &sCancelCacheReportInput
-var CancelCacheReportInput_CacheReportARN = &sCancelCacheReportInput_CacheReportARN
-
-var CancelCacheReportOutput = &sCancelCacheReportOutput
-var CancelCacheReportOutput_CacheReportARN = &sCancelCacheReportOutput_CacheReportARN
-
-var CancelRetrievalInput = &sCancelRetrievalInput
-var CancelRetrievalInput_GatewayARN = &sCancelRetrievalInput_GatewayARN
-var CancelRetrievalInput_TapeARN = &sCancelRetrievalInput_TapeARN
-
-var CancelRetrievalOutput = &sCancelRetrievalOutput
-var CancelRetrievalOutput_TapeARN = &sCancelRetrievalOutput_TapeARN
-
-var CreateCachediSCSIVolumeInput = &sCreateCachediSCSIVolumeInput
-var CreateCachediSCSIVolumeInput_GatewayARN = &sCreateCachediSCSIVolumeInput_GatewayARN
-var CreateCachediSCSIVolumeInput_VolumeSizeInBytes = &sCreateCachediSCSIVolumeInput_VolumeSizeInBytes
-var CreateCachediSCSIVolumeInput_SnapshotId = &sCreateCachediSCSIVolumeInput_SnapshotId
-var CreateCachediSCSIVolumeInput_TargetName = &sCreateCachediSCSIVolumeInput_TargetName
-var CreateCachediSCSIVolumeInput_SourceVolumeARN = &sCreateCachediSCSIVolumeInput_SourceVolumeARN
-var CreateCachediSCSIVolumeInput_NetworkInterfaceId = &sCreateCachediSCSIVolumeInput_NetworkInterfaceId
-var CreateCachediSCSIVolumeInput_ClientToken = &sCreateCachediSCSIVolumeInput_ClientToken
-var CreateCachediSCSIVolumeInput_KMSEncrypted = &sCreateCachediSCSIVolumeInput_KMSEncrypted
-var CreateCachediSCSIVolumeInput_KMSKey = &sCreateCachediSCSIVolumeInput_KMSKey
-var CreateCachediSCSIVolumeInput_Tags = &sCreateCachediSCSIVolumeInput_Tags
-
-var CreateCachediSCSIVolumeOutput = &sCreateCachediSCSIVolumeOutput
-var CreateCachediSCSIVolumeOutput_VolumeARN = &sCreateCachediSCSIVolumeOutput_VolumeARN
-var CreateCachediSCSIVolumeOutput_TargetARN = &sCreateCachediSCSIVolumeOutput_TargetARN
-
-var CreateNFSFileShareInput = &sCreateNFSFileShareInput
-var CreateNFSFileShareInput_ClientToken = &sCreateNFSFileShareInput_ClientToken
-var CreateNFSFileShareInput_NFSFileShareDefaults = &sCreateNFSFileShareInput_NFSFileShareDefaults
-var CreateNFSFileShareInput_GatewayARN = &sCreateNFSFileShareInput_GatewayARN
-var CreateNFSFileShareInput_EncryptionType = &sCreateNFSFileShareInput_EncryptionType
-var CreateNFSFileShareInput_KMSEncrypted = &sCreateNFSFileShareInput_KMSEncrypted
-var CreateNFSFileShareInput_KMSKey = &sCreateNFSFileShareInput_KMSKey
-var CreateNFSFileShareInput_Role = &sCreateNFSFileShareInput_Role
-var CreateNFSFileShareInput_LocationARN = &sCreateNFSFileShareInput_LocationARN
-var CreateNFSFileShareInput_DefaultStorageClass = &sCreateNFSFileShareInput_DefaultStorageClass
-var CreateNFSFileShareInput_ObjectACL = &sCreateNFSFileShareInput_ObjectACL
-var CreateNFSFileShareInput_ClientList = &sCreateNFSFileShareInput_ClientList
-var CreateNFSFileShareInput_Squash = &sCreateNFSFileShareInput_Squash
-var CreateNFSFileShareInput_ReadOnly = &sCreateNFSFileShareInput_ReadOnly
-var CreateNFSFileShareInput_GuessMIMETypeEnabled = &sCreateNFSFileShareInput_GuessMIMETypeEnabled
-var CreateNFSFileShareInput_RequesterPays = &sCreateNFSFileShareInput_RequesterPays
-var CreateNFSFileShareInput_Tags = &sCreateNFSFileShareInput_Tags
-var CreateNFSFileShareInput_FileShareName = &sCreateNFSFileShareInput_FileShareName
-var CreateNFSFileShareInput_CacheAttributes = &sCreateNFSFileShareInput_CacheAttributes
-var CreateNFSFileShareInput_NotificationPolicy = &sCreateNFSFileShareInput_NotificationPolicy
-var CreateNFSFileShareInput_VPCEndpointDNSName = &sCreateNFSFileShareInput_VPCEndpointDNSName
-var CreateNFSFileShareInput_BucketRegion = &sCreateNFSFileShareInput_BucketRegion
-var CreateNFSFileShareInput_AuditDestinationARN = &sCreateNFSFileShareInput_AuditDestinationARN
-
-var CreateNFSFileShareOutput = &sCreateNFSFileShareOutput
-var CreateNFSFileShareOutput_FileShareARN = &sCreateNFSFileShareOutput_FileShareARN
-
-var CreateSMBFileShareInput = &sCreateSMBFileShareInput
-var CreateSMBFileShareInput_ClientToken = &sCreateSMBFileShareInput_ClientToken
-var CreateSMBFileShareInput_GatewayARN = &sCreateSMBFileShareInput_GatewayARN
-var CreateSMBFileShareInput_EncryptionType = &sCreateSMBFileShareInput_EncryptionType
-var CreateSMBFileShareInput_KMSEncrypted = &sCreateSMBFileShareInput_KMSEncrypted
-var CreateSMBFileShareInput_KMSKey = &sCreateSMBFileShareInput_KMSKey
-var CreateSMBFileShareInput_Role = &sCreateSMBFileShareInput_Role
-var CreateSMBFileShareInput_LocationARN = &sCreateSMBFileShareInput_LocationARN
-var CreateSMBFileShareInput_DefaultStorageClass = &sCreateSMBFileShareInput_DefaultStorageClass
-var CreateSMBFileShareInput_ObjectACL = &sCreateSMBFileShareInput_ObjectACL
-var CreateSMBFileShareInput_ReadOnly = &sCreateSMBFileShareInput_ReadOnly
-var CreateSMBFileShareInput_GuessMIMETypeEnabled = &sCreateSMBFileShareInput_GuessMIMETypeEnabled
-var CreateSMBFileShareInput_RequesterPays = &sCreateSMBFileShareInput_RequesterPays
-var CreateSMBFileShareInput_SMBACLEnabled = &sCreateSMBFileShareInput_SMBACLEnabled
-var CreateSMBFileShareInput_AccessBasedEnumeration = &sCreateSMBFileShareInput_AccessBasedEnumeration
-var CreateSMBFileShareInput_AdminUserList = &sCreateSMBFileShareInput_AdminUserList
-var CreateSMBFileShareInput_ValidUserList = &sCreateSMBFileShareInput_ValidUserList
-var CreateSMBFileShareInput_InvalidUserList = &sCreateSMBFileShareInput_InvalidUserList
-var CreateSMBFileShareInput_AuditDestinationARN = &sCreateSMBFileShareInput_AuditDestinationARN
-var CreateSMBFileShareInput_Authentication = &sCreateSMBFileShareInput_Authentication
-var CreateSMBFileShareInput_CaseSensitivity = &sCreateSMBFileShareInput_CaseSensitivity
-var CreateSMBFileShareInput_Tags = &sCreateSMBFileShareInput_Tags
-var CreateSMBFileShareInput_FileShareName = &sCreateSMBFileShareInput_FileShareName
-var CreateSMBFileShareInput_CacheAttributes = &sCreateSMBFileShareInput_CacheAttributes
-var CreateSMBFileShareInput_NotificationPolicy = &sCreateSMBFileShareInput_NotificationPolicy
-var CreateSMBFileShareInput_VPCEndpointDNSName = &sCreateSMBFileShareInput_VPCEndpointDNSName
-var CreateSMBFileShareInput_BucketRegion = &sCreateSMBFileShareInput_BucketRegion
-var CreateSMBFileShareInput_OplocksEnabled = &sCreateSMBFileShareInput_OplocksEnabled
-
-var CreateSMBFileShareOutput = &sCreateSMBFileShareOutput
-var CreateSMBFileShareOutput_FileShareARN = &sCreateSMBFileShareOutput_FileShareARN
-
-var CreateSnapshotFromVolumeRecoveryPointInput = &sCreateSnapshotFromVolumeRecoveryPointInput
-var CreateSnapshotFromVolumeRecoveryPointInput_VolumeARN = &sCreateSnapshotFromVolumeRecoveryPointInput_VolumeARN
-var CreateSnapshotFromVolumeRecoveryPointInput_SnapshotDescription = &sCreateSnapshotFromVolumeRecoveryPointInput_SnapshotDescription
-var CreateSnapshotFromVolumeRecoveryPointInput_Tags = &sCreateSnapshotFromVolumeRecoveryPointInput_Tags
-
-var CreateSnapshotFromVolumeRecoveryPointOutput = &sCreateSnapshotFromVolumeRecoveryPointOutput
-var CreateSnapshotFromVolumeRecoveryPointOutput_SnapshotId = &sCreateSnapshotFromVolumeRecoveryPointOutput_SnapshotId
-var CreateSnapshotFromVolumeRecoveryPointOutput_VolumeARN = &sCreateSnapshotFromVolumeRecoveryPointOutput_VolumeARN
-var CreateSnapshotFromVolumeRecoveryPointOutput_VolumeRecoveryPointTime = &sCreateSnapshotFromVolumeRecoveryPointOutput_VolumeRecoveryPointTime
-
-var CreateSnapshotInput = &sCreateSnapshotInput
-var CreateSnapshotInput_VolumeARN = &sCreateSnapshotInput_VolumeARN
-var CreateSnapshotInput_SnapshotDescription = &sCreateSnapshotInput_SnapshotDescription
-var CreateSnapshotInput_Tags = &sCreateSnapshotInput_Tags
-
-var CreateSnapshotOutput = &sCreateSnapshotOutput
-var CreateSnapshotOutput_VolumeARN = &sCreateSnapshotOutput_VolumeARN
-var CreateSnapshotOutput_SnapshotId = &sCreateSnapshotOutput_SnapshotId
-
-var CreateStorediSCSIVolumeInput = &sCreateStorediSCSIVolumeInput
-var CreateStorediSCSIVolumeInput_GatewayARN = &sCreateStorediSCSIVolumeInput_GatewayARN
-var CreateStorediSCSIVolumeInput_DiskId = &sCreateStorediSCSIVolumeInput_DiskId
-var CreateStorediSCSIVolumeInput_SnapshotId = &sCreateStorediSCSIVolumeInput_SnapshotId
-var CreateStorediSCSIVolumeInput_PreserveExistingData = &sCreateStorediSCSIVolumeInput_PreserveExistingData
-var CreateStorediSCSIVolumeInput_TargetName = &sCreateStorediSCSIVolumeInput_TargetName
-var CreateStorediSCSIVolumeInput_NetworkInterfaceId = &sCreateStorediSCSIVolumeInput_NetworkInterfaceId
-var CreateStorediSCSIVolumeInput_KMSEncrypted = &sCreateStorediSCSIVolumeInput_KMSEncrypted
-var CreateStorediSCSIVolumeInput_KMSKey = &sCreateStorediSCSIVolumeInput_KMSKey
-var CreateStorediSCSIVolumeInput_Tags = &sCreateStorediSCSIVolumeInput_Tags
-
-var CreateStorediSCSIVolumeOutput = &sCreateStorediSCSIVolumeOutput
-var CreateStorediSCSIVolumeOutput_VolumeARN = &sCreateStorediSCSIVolumeOutput_VolumeARN
-var CreateStorediSCSIVolumeOutput_VolumeSizeInBytes = &sCreateStorediSCSIVolumeOutput_VolumeSizeInBytes
-var CreateStorediSCSIVolumeOutput_TargetARN = &sCreateStorediSCSIVolumeOutput_TargetARN
-
-var CreateTapePoolInput = &sCreateTapePoolInput
-var CreateTapePoolInput_PoolName = &sCreateTapePoolInput_PoolName
-var CreateTapePoolInput_StorageClass = &sCreateTapePoolInput_StorageClass
-var CreateTapePoolInput_RetentionLockType = &sCreateTapePoolInput_RetentionLockType
-var CreateTapePoolInput_RetentionLockTimeInDays = &sCreateTapePoolInput_RetentionLockTimeInDays
-var CreateTapePoolInput_Tags = &sCreateTapePoolInput_Tags
-
-var CreateTapePoolOutput = &sCreateTapePoolOutput
-var CreateTapePoolOutput_PoolARN = &sCreateTapePoolOutput_PoolARN
-
-var CreateTapesInput = &sCreateTapesInput
-var CreateTapesInput_GatewayARN = &sCreateTapesInput_GatewayARN
-var CreateTapesInput_TapeSizeInBytes = &sCreateTapesInput_TapeSizeInBytes
-var CreateTapesInput_ClientToken = &sCreateTapesInput_ClientToken
-var CreateTapesInput_NumTapesToCreate = &sCreateTapesInput_NumTapesToCreate
-var CreateTapesInput_TapeBarcodePrefix = &sCreateTapesInput_TapeBarcodePrefix
-var CreateTapesInput_KMSEncrypted = &sCreateTapesInput_KMSEncrypted
-var CreateTapesInput_KMSKey = &sCreateTapesInput_KMSKey
-var CreateTapesInput_PoolId = &sCreateTapesInput_PoolId
-var CreateTapesInput_Worm = &sCreateTapesInput_Worm
-var CreateTapesInput_Tags = &sCreateTapesInput_Tags
-
-var CreateTapesOutput = &sCreateTapesOutput
-var CreateTapesOutput_TapeARNs = &sCreateTapesOutput_TapeARNs
-
-var CreateTapeWithBarcodeInput = &sCreateTapeWithBarcodeInput
-var CreateTapeWithBarcodeInput_GatewayARN = &sCreateTapeWithBarcodeInput_GatewayARN
-var CreateTapeWithBarcodeInput_TapeSizeInBytes = &sCreateTapeWithBarcodeInput_TapeSizeInBytes
-var CreateTapeWithBarcodeInput_TapeBarcode = &sCreateTapeWithBarcodeInput_TapeBarcode
-var CreateTapeWithBarcodeInput_KMSEncrypted = &sCreateTapeWithBarcodeInput_KMSEncrypted
-var CreateTapeWithBarcodeInput_KMSKey = &sCreateTapeWithBarcodeInput_KMSKey
-var CreateTapeWithBarcodeInput_PoolId = &sCreateTapeWithBarcodeInput_PoolId
-var CreateTapeWithBarcodeInput_Worm = &sCreateTapeWithBarcodeInput_Worm
-var CreateTapeWithBarcodeInput_Tags = &sCreateTapeWithBarcodeInput_Tags
-
-var CreateTapeWithBarcodeOutput = &sCreateTapeWithBarcodeOutput
-var CreateTapeWithBarcodeOutput_TapeARN = &sCreateTapeWithBarcodeOutput_TapeARN
-
-var DeleteAutomaticTapeCreationPolicyInput = &sDeleteAutomaticTapeCreationPolicyInput
-var DeleteAutomaticTapeCreationPolicyInput_GatewayARN = &sDeleteAutomaticTapeCreationPolicyInput_GatewayARN
-
-var DeleteAutomaticTapeCreationPolicyOutput = &sDeleteAutomaticTapeCreationPolicyOutput
-var DeleteAutomaticTapeCreationPolicyOutput_GatewayARN = &sDeleteAutomaticTapeCreationPolicyOutput_GatewayARN
-
-var DeleteBandwidthRateLimitInput = &sDeleteBandwidthRateLimitInput
-var DeleteBandwidthRateLimitInput_GatewayARN = &sDeleteBandwidthRateLimitInput_GatewayARN
-var DeleteBandwidthRateLimitInput_BandwidthType = &sDeleteBandwidthRateLimitInput_BandwidthType
-
-var DeleteBandwidthRateLimitOutput = &sDeleteBandwidthRateLimitOutput
-var DeleteBandwidthRateLimitOutput_GatewayARN = &sDeleteBandwidthRateLimitOutput_GatewayARN
-
-var DeleteCacheReportInput = &sDeleteCacheReportInput
-var DeleteCacheReportInput_CacheReportARN = &sDeleteCacheReportInput_CacheReportARN
-
-var DeleteCacheReportOutput = &sDeleteCacheReportOutput
-var DeleteCacheReportOutput_CacheReportARN = &sDeleteCacheReportOutput_CacheReportARN
-
-var DeleteChapCredentialsInput = &sDeleteChapCredentialsInput
-var DeleteChapCredentialsInput_TargetARN = &sDeleteChapCredentialsInput_TargetARN
-var DeleteChapCredentialsInput_InitiatorName = &sDeleteChapCredentialsInput_InitiatorName
-
-var DeleteChapCredentialsOutput = &sDeleteChapCredentialsOutput
-var DeleteChapCredentialsOutput_TargetARN = &sDeleteChapCredentialsOutput_TargetARN
-var DeleteChapCredentialsOutput_InitiatorName = &sDeleteChapCredentialsOutput_InitiatorName
-
-var DeleteFileShareInput = &sDeleteFileShareInput
-var DeleteFileShareInput_FileShareARN = &sDeleteFileShareInput_FileShareARN
-var DeleteFileShareInput_ForceDelete = &sDeleteFileShareInput_ForceDelete
-
-var DeleteFileShareOutput = &sDeleteFileShareOutput
-var DeleteFileShareOutput_FileShareARN = &sDeleteFileShareOutput_FileShareARN
-
-var DeleteGatewayInput = &sDeleteGatewayInput
-var DeleteGatewayInput_GatewayARN = &sDeleteGatewayInput_GatewayARN
-
-var DeleteGatewayOutput = &sDeleteGatewayOutput
-var DeleteGatewayOutput_GatewayARN = &sDeleteGatewayOutput_GatewayARN
-
-var DeleteSnapshotScheduleInput = &sDeleteSnapshotScheduleInput
-var DeleteSnapshotScheduleInput_VolumeARN = &sDeleteSnapshotScheduleInput_VolumeARN
-
-var DeleteSnapshotScheduleOutput = &sDeleteSnapshotScheduleOutput
-var DeleteSnapshotScheduleOutput_VolumeARN = &sDeleteSnapshotScheduleOutput_VolumeARN
-
-var DeleteTapeArchiveInput = &sDeleteTapeArchiveInput
-var DeleteTapeArchiveInput_TapeARN = &sDeleteTapeArchiveInput_TapeARN
-var DeleteTapeArchiveInput_BypassGovernanceRetention = &sDeleteTapeArchiveInput_BypassGovernanceRetention
-
-var DeleteTapeArchiveOutput = &sDeleteTapeArchiveOutput
-var DeleteTapeArchiveOutput_TapeARN = &sDeleteTapeArchiveOutput_TapeARN
-
-var DeleteTapeInput = &sDeleteTapeInput
-var DeleteTapeInput_GatewayARN = &sDeleteTapeInput_GatewayARN
-var DeleteTapeInput_TapeARN = &sDeleteTapeInput_TapeARN
-var DeleteTapeInput_BypassGovernanceRetention = &sDeleteTapeInput_BypassGovernanceRetention
-
-var DeleteTapeOutput = &sDeleteTapeOutput
-var DeleteTapeOutput_TapeARN = &sDeleteTapeOutput_TapeARN
-
-var DeleteTapePoolInput = &sDeleteTapePoolInput
-var DeleteTapePoolInput_PoolARN = &sDeleteTapePoolInput_PoolARN
-
-var DeleteTapePoolOutput = &sDeleteTapePoolOutput
-var DeleteTapePoolOutput_PoolARN = &sDeleteTapePoolOutput_PoolARN
-
-var DeleteVolumeInput = &sDeleteVolumeInput
-var DeleteVolumeInput_VolumeARN = &sDeleteVolumeInput_VolumeARN
-
-var DeleteVolumeOutput = &sDeleteVolumeOutput
-var DeleteVolumeOutput_VolumeARN = &sDeleteVolumeOutput_VolumeARN
-
-var DescribeAvailabilityMonitorTestInput = &sDescribeAvailabilityMonitorTestInput
-var DescribeAvailabilityMonitorTestInput_GatewayARN = &sDescribeAvailabilityMonitorTestInput_GatewayARN
-
-var DescribeAvailabilityMonitorTestOutput = &sDescribeAvailabilityMonitorTestOutput
-var DescribeAvailabilityMonitorTestOutput_GatewayARN = &sDescribeAvailabilityMonitorTestOutput_GatewayARN
-var DescribeAvailabilityMonitorTestOutput_Status = &sDescribeAvailabilityMonitorTestOutput_Status
-var DescribeAvailabilityMonitorTestOutput_StartTime = &sDescribeAvailabilityMonitorTestOutput_StartTime
-
-var DescribeBandwidthRateLimitInput = &sDescribeBandwidthRateLimitInput
-var DescribeBandwidthRateLimitInput_GatewayARN = &sDescribeBandwidthRateLimitInput_GatewayARN
-
-var DescribeBandwidthRateLimitOutput = &sDescribeBandwidthRateLimitOutput
-var DescribeBandwidthRateLimitOutput_GatewayARN = &sDescribeBandwidthRateLimitOutput_GatewayARN
-var DescribeBandwidthRateLimitOutput_AverageUploadRateLimitInBitsPerSec = &sDescribeBandwidthRateLimitOutput_AverageUploadRateLimitInBitsPerSec
-var DescribeBandwidthRateLimitOutput_AverageDownloadRateLimitInBitsPerSec = &sDescribeBandwidthRateLimitOutput_AverageDownloadRateLimitInBitsPerSec
-
-var DescribeBandwidthRateLimitScheduleInput = &sDescribeBandwidthRateLimitScheduleInput
-var DescribeBandwidthRateLimitScheduleInput_GatewayARN = &sDescribeBandwidthRateLimitScheduleInput_GatewayARN
-
-var DescribeBandwidthRateLimitScheduleOutput = &sDescribeBandwidthRateLimitScheduleOutput
-var DescribeBandwidthRateLimitScheduleOutput_GatewayARN = &sDescribeBandwidthRateLimitScheduleOutput_GatewayARN
-var DescribeBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals = &sDescribeBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals
-
-var DescribeCachediSCSIVolumesInput = &sDescribeCachediSCSIVolumesInput
-var DescribeCachediSCSIVolumesInput_VolumeARNs = &sDescribeCachediSCSIVolumesInput_VolumeARNs
-
-var DescribeCachediSCSIVolumesOutput = &sDescribeCachediSCSIVolumesOutput
-var DescribeCachediSCSIVolumesOutput_CachediSCSIVolumes = &sDescribeCachediSCSIVolumesOutput_CachediSCSIVolumes
-
-var DescribeCacheInput = &sDescribeCacheInput
-var DescribeCacheInput_GatewayARN = &sDescribeCacheInput_GatewayARN
-
-var DescribeCacheOutput = &sDescribeCacheOutput
-var DescribeCacheOutput_GatewayARN = &sDescribeCacheOutput_GatewayARN
-var DescribeCacheOutput_DiskIds = &sDescribeCacheOutput_DiskIds
-var DescribeCacheOutput_CacheAllocatedInBytes = &sDescribeCacheOutput_CacheAllocatedInBytes
-var DescribeCacheOutput_CacheUsedPercentage = &sDescribeCacheOutput_CacheUsedPercentage
-var DescribeCacheOutput_CacheDirtyPercentage = &sDescribeCacheOutput_CacheDirtyPercentage
-var DescribeCacheOutput_CacheHitPercentage = &sDescribeCacheOutput_CacheHitPercentage
-var DescribeCacheOutput_CacheMissPercentage = &sDescribeCacheOutput_CacheMissPercentage
-
-var DescribeCacheReportInput = &sDescribeCacheReportInput
-var DescribeCacheReportInput_CacheReportARN = &sDescribeCacheReportInput_CacheReportARN
-
-var DescribeCacheReportOutput = &sDescribeCacheReportOutput
-var DescribeCacheReportOutput_CacheReportInfo = &sDescribeCacheReportOutput_CacheReportInfo
-
-var DescribeChapCredentialsInput = &sDescribeChapCredentialsInput
-var DescribeChapCredentialsInput_TargetARN = &sDescribeChapCredentialsInput_TargetARN
-
-var DescribeChapCredentialsOutput = &sDescribeChapCredentialsOutput
-var DescribeChapCredentialsOutput_ChapCredentials = &sDescribeChapCredentialsOutput_ChapCredentials
-
-var DescribeFileSystemAssociationsInput = &sDescribeFileSystemAssociationsInput
-var DescribeFileSystemAssociationsInput_FileSystemAssociationARNList = &sDescribeFileSystemAssociationsInput_FileSystemAssociationARNList
-
-var DescribeFileSystemAssociationsOutput = &sDescribeFileSystemAssociationsOutput
-var DescribeFileSystemAssociationsOutput_FileSystemAssociationInfoList = &sDescribeFileSystemAssociationsOutput_FileSystemAssociationInfoList
-
-var DescribeGatewayInformationInput = &sDescribeGatewayInformationInput
-var DescribeGatewayInformationInput_GatewayARN = &sDescribeGatewayInformationInput_GatewayARN
-
-var DescribeGatewayInformationOutput = &sDescribeGatewayInformationOutput
-var DescribeGatewayInformationOutput_GatewayARN = &sDescribeGatewayInformationOutput_GatewayARN
-var DescribeGatewayInformationOutput_GatewayId = &sDescribeGatewayInformationOutput_GatewayId
-var DescribeGatewayInformationOutput_GatewayName = &sDescribeGatewayInformationOutput_GatewayName
-var DescribeGatewayInformationOutput_GatewayTimezone = &sDescribeGatewayInformationOutput_GatewayTimezone
-var DescribeGatewayInformationOutput_GatewayState = &sDescribeGatewayInformationOutput_GatewayState
-var DescribeGatewayInformationOutput_GatewayNetworkInterfaces = &sDescribeGatewayInformationOutput_GatewayNetworkInterfaces
-var DescribeGatewayInformationOutput_GatewayType = &sDescribeGatewayInformationOutput_GatewayType
-var DescribeGatewayInformationOutput_NextUpdateAvailabilityDate = &sDescribeGatewayInformationOutput_NextUpdateAvailabilityDate
-var DescribeGatewayInformationOutput_LastSoftwareUpdate = &sDescribeGatewayInformationOutput_LastSoftwareUpdate
-var DescribeGatewayInformationOutput_Ec2InstanceId = &sDescribeGatewayInformationOutput_Ec2InstanceId
-var DescribeGatewayInformationOutput_Ec2InstanceRegion = &sDescribeGatewayInformationOutput_Ec2InstanceRegion
-var DescribeGatewayInformationOutput_Tags = &sDescribeGatewayInformationOutput_Tags
-var DescribeGatewayInformationOutput_VPCEndpoint = &sDescribeGatewayInformationOutput_VPCEndpoint
-var DescribeGatewayInformationOutput_CloudWatchLogGroupARN = &sDescribeGatewayInformationOutput_CloudWatchLogGroupARN
-var DescribeGatewayInformationOutput_HostEnvironment = &sDescribeGatewayInformationOutput_HostEnvironment
-var DescribeGatewayInformationOutput_EndpointType = &sDescribeGatewayInformationOutput_EndpointType
-var DescribeGatewayInformationOutput_SoftwareUpdatesEndDate = &sDescribeGatewayInformationOutput_SoftwareUpdatesEndDate
-var DescribeGatewayInformationOutput_DeprecationDate = &sDescribeGatewayInformationOutput_DeprecationDate
-var DescribeGatewayInformationOutput_GatewayCapacity = &sDescribeGatewayInformationOutput_GatewayCapacity
-var DescribeGatewayInformationOutput_SupportedGatewayCapacities = &sDescribeGatewayInformationOutput_SupportedGatewayCapacities
-var DescribeGatewayInformationOutput_HostEnvironmentId = &sDescribeGatewayInformationOutput_HostEnvironmentId
-var DescribeGatewayInformationOutput_SoftwareVersion = &sDescribeGatewayInformationOutput_SoftwareVersion
-
-var DescribeMaintenanceStartTimeInput = &sDescribeMaintenanceStartTimeInput
-var DescribeMaintenanceStartTimeInput_GatewayARN = &sDescribeMaintenanceStartTimeInput_GatewayARN
-
-var DescribeMaintenanceStartTimeOutput = &sDescribeMaintenanceStartTimeOutput
-var DescribeMaintenanceStartTimeOutput_GatewayARN = &sDescribeMaintenanceStartTimeOutput_GatewayARN
-var DescribeMaintenanceStartTimeOutput_HourOfDay = &sDescribeMaintenanceStartTimeOutput_HourOfDay
-var DescribeMaintenanceStartTimeOutput_MinuteOfHour = &sDescribeMaintenanceStartTimeOutput_MinuteOfHour
-var DescribeMaintenanceStartTimeOutput_DayOfWeek = &sDescribeMaintenanceStartTimeOutput_DayOfWeek
-var DescribeMaintenanceStartTimeOutput_DayOfMonth = &sDescribeMaintenanceStartTimeOutput_DayOfMonth
-var DescribeMaintenanceStartTimeOutput_Timezone = &sDescribeMaintenanceStartTimeOutput_Timezone
-var DescribeMaintenanceStartTimeOutput_SoftwareUpdatePreferences = &sDescribeMaintenanceStartTimeOutput_SoftwareUpdatePreferences
-
-var DescribeNFSFileSharesInput = &sDescribeNFSFileSharesInput
-var DescribeNFSFileSharesInput_FileShareARNList = &sDescribeNFSFileSharesInput_FileShareARNList
-
-var DescribeNFSFileSharesOutput = &sDescribeNFSFileSharesOutput
-var DescribeNFSFileSharesOutput_NFSFileShareInfoList = &sDescribeNFSFileSharesOutput_NFSFileShareInfoList
-
-var DescribeSMBFileSharesInput = &sDescribeSMBFileSharesInput
-var DescribeSMBFileSharesInput_FileShareARNList = &sDescribeSMBFileSharesInput_FileShareARNList
-
-var DescribeSMBFileSharesOutput = &sDescribeSMBFileSharesOutput
-var DescribeSMBFileSharesOutput_SMBFileShareInfoList = &sDescribeSMBFileSharesOutput_SMBFileShareInfoList
-
-var DescribeSMBSettingsInput = &sDescribeSMBSettingsInput
-var DescribeSMBSettingsInput_GatewayARN = &sDescribeSMBSettingsInput_GatewayARN
-
-var DescribeSMBSettingsOutput = &sDescribeSMBSettingsOutput
-var DescribeSMBSettingsOutput_GatewayARN = &sDescribeSMBSettingsOutput_GatewayARN
-var DescribeSMBSettingsOutput_DomainName = &sDescribeSMBSettingsOutput_DomainName
-var DescribeSMBSettingsOutput_ActiveDirectoryStatus = &sDescribeSMBSettingsOutput_ActiveDirectoryStatus
-var DescribeSMBSettingsOutput_SMBGuestPasswordSet = &sDescribeSMBSettingsOutput_SMBGuestPasswordSet
-var DescribeSMBSettingsOutput_SMBSecurityStrategy = &sDescribeSMBSettingsOutput_SMBSecurityStrategy
-var DescribeSMBSettingsOutput_FileSharesVisible = &sDescribeSMBSettingsOutput_FileSharesVisible
-var DescribeSMBSettingsOutput_SMBLocalGroups = &sDescribeSMBSettingsOutput_SMBLocalGroups
-var DescribeSMBSettingsOutput_SMBLdapsSettings = &sDescribeSMBSettingsOutput_SMBLdapsSettings
-
-var DescribeSnapshotScheduleInput = &sDescribeSnapshotScheduleInput
-var DescribeSnapshotScheduleInput_VolumeARN = &sDescribeSnapshotScheduleInput_VolumeARN
-
-var DescribeSnapshotScheduleOutput = &sDescribeSnapshotScheduleOutput
-var DescribeSnapshotScheduleOutput_VolumeARN = &sDescribeSnapshotScheduleOutput_VolumeARN
-var DescribeSnapshotScheduleOutput_StartAt = &sDescribeSnapshotScheduleOutput_StartAt
-var DescribeSnapshotScheduleOutput_RecurrenceInHours = &sDescribeSnapshotScheduleOutput_RecurrenceInHours
-var DescribeSnapshotScheduleOutput_Description = &sDescribeSnapshotScheduleOutput_Description
-var DescribeSnapshotScheduleOutput_Timezone = &sDescribeSnapshotScheduleOutput_Timezone
-var DescribeSnapshotScheduleOutput_Tags = &sDescribeSnapshotScheduleOutput_Tags
-
-var DescribeStorediSCSIVolumesInput = &sDescribeStorediSCSIVolumesInput
-var DescribeStorediSCSIVolumesInput_VolumeARNs = &sDescribeStorediSCSIVolumesInput_VolumeARNs
-
-var DescribeStorediSCSIVolumesOutput = &sDescribeStorediSCSIVolumesOutput
-var DescribeStorediSCSIVolumesOutput_StorediSCSIVolumes = &sDescribeStorediSCSIVolumesOutput_StorediSCSIVolumes
-
-var DescribeTapeArchivesInput = &sDescribeTapeArchivesInput
-var DescribeTapeArchivesInput_TapeARNs = &sDescribeTapeArchivesInput_TapeARNs
-var DescribeTapeArchivesInput_Marker = &sDescribeTapeArchivesInput_Marker
-var DescribeTapeArchivesInput_Limit = &sDescribeTapeArchivesInput_Limit
-
-var DescribeTapeArchivesOutput = &sDescribeTapeArchivesOutput
-var DescribeTapeArchivesOutput_TapeArchives = &sDescribeTapeArchivesOutput_TapeArchives
-var DescribeTapeArchivesOutput_Marker = &sDescribeTapeArchivesOutput_Marker
-
-var DescribeTapeRecoveryPointsInput = &sDescribeTapeRecoveryPointsInput
-var DescribeTapeRecoveryPointsInput_GatewayARN = &sDescribeTapeRecoveryPointsInput_GatewayARN
-var DescribeTapeRecoveryPointsInput_Marker = &sDescribeTapeRecoveryPointsInput_Marker
-var DescribeTapeRecoveryPointsInput_Limit = &sDescribeTapeRecoveryPointsInput_Limit
-
-var DescribeTapeRecoveryPointsOutput = &sDescribeTapeRecoveryPointsOutput
-var DescribeTapeRecoveryPointsOutput_GatewayARN = &sDescribeTapeRecoveryPointsOutput_GatewayARN
-var DescribeTapeRecoveryPointsOutput_TapeRecoveryPointInfos = &sDescribeTapeRecoveryPointsOutput_TapeRecoveryPointInfos
-var DescribeTapeRecoveryPointsOutput_Marker = &sDescribeTapeRecoveryPointsOutput_Marker
-
-var DescribeTapesInput = &sDescribeTapesInput
-var DescribeTapesInput_GatewayARN = &sDescribeTapesInput_GatewayARN
-var DescribeTapesInput_TapeARNs = &sDescribeTapesInput_TapeARNs
-var DescribeTapesInput_Marker = &sDescribeTapesInput_Marker
-var DescribeTapesInput_Limit = &sDescribeTapesInput_Limit
-
-var DescribeTapesOutput = &sDescribeTapesOutput
-var DescribeTapesOutput_Tapes = &sDescribeTapesOutput_Tapes
-var DescribeTapesOutput_Marker = &sDescribeTapesOutput_Marker
-
-var DescribeUploadBufferInput = &sDescribeUploadBufferInput
-var DescribeUploadBufferInput_GatewayARN = &sDescribeUploadBufferInput_GatewayARN
-
-var DescribeUploadBufferOutput = &sDescribeUploadBufferOutput
-var DescribeUploadBufferOutput_GatewayARN = &sDescribeUploadBufferOutput_GatewayARN
-var DescribeUploadBufferOutput_DiskIds = &sDescribeUploadBufferOutput_DiskIds
-var DescribeUploadBufferOutput_UploadBufferUsedInBytes = &sDescribeUploadBufferOutput_UploadBufferUsedInBytes
-var DescribeUploadBufferOutput_UploadBufferAllocatedInBytes = &sDescribeUploadBufferOutput_UploadBufferAllocatedInBytes
-
-var DescribeVTLDevicesInput = &sDescribeVTLDevicesInput
-var DescribeVTLDevicesInput_GatewayARN = &sDescribeVTLDevicesInput_GatewayARN
-var DescribeVTLDevicesInput_VTLDeviceARNs = &sDescribeVTLDevicesInput_VTLDeviceARNs
-var DescribeVTLDevicesInput_Marker = &sDescribeVTLDevicesInput_Marker
-var DescribeVTLDevicesInput_Limit = &sDescribeVTLDevicesInput_Limit
-
-var DescribeVTLDevicesOutput = &sDescribeVTLDevicesOutput
-var DescribeVTLDevicesOutput_GatewayARN = &sDescribeVTLDevicesOutput_GatewayARN
-var DescribeVTLDevicesOutput_VTLDevices = &sDescribeVTLDevicesOutput_VTLDevices
-var DescribeVTLDevicesOutput_Marker = &sDescribeVTLDevicesOutput_Marker
-
-var DescribeWorkingStorageInput = &sDescribeWorkingStorageInput
-var DescribeWorkingStorageInput_GatewayARN = &sDescribeWorkingStorageInput_GatewayARN
-
-var DescribeWorkingStorageOutput = &sDescribeWorkingStorageOutput
-var DescribeWorkingStorageOutput_GatewayARN = &sDescribeWorkingStorageOutput_GatewayARN
-var DescribeWorkingStorageOutput_DiskIds = &sDescribeWorkingStorageOutput_DiskIds
-var DescribeWorkingStorageOutput_WorkingStorageUsedInBytes = &sDescribeWorkingStorageOutput_WorkingStorageUsedInBytes
-var DescribeWorkingStorageOutput_WorkingStorageAllocatedInBytes = &sDescribeWorkingStorageOutput_WorkingStorageAllocatedInBytes
-
-var DetachVolumeInput = &sDetachVolumeInput
-var DetachVolumeInput_VolumeARN = &sDetachVolumeInput_VolumeARN
-var DetachVolumeInput_ForceDetach = &sDetachVolumeInput_ForceDetach
-
-var DetachVolumeOutput = &sDetachVolumeOutput
-var DetachVolumeOutput_VolumeARN = &sDetachVolumeOutput_VolumeARN
-
-var DisableGatewayInput = &sDisableGatewayInput
-var DisableGatewayInput_GatewayARN = &sDisableGatewayInput_GatewayARN
-
-var DisableGatewayOutput = &sDisableGatewayOutput
-var DisableGatewayOutput_GatewayARN = &sDisableGatewayOutput_GatewayARN
-
-var DisassociateFileSystemInput = &sDisassociateFileSystemInput
-var DisassociateFileSystemInput_FileSystemAssociationARN = &sDisassociateFileSystemInput_FileSystemAssociationARN
-var DisassociateFileSystemInput_ForceDelete = &sDisassociateFileSystemInput_ForceDelete
-
-var DisassociateFileSystemOutput = &sDisassociateFileSystemOutput
-var DisassociateFileSystemOutput_FileSystemAssociationARN = &sDisassociateFileSystemOutput_FileSystemAssociationARN
-
-var EvictFilesFailingUploadInput = &sEvictFilesFailingUploadInput
-var EvictFilesFailingUploadInput_FileShareARN = &sEvictFilesFailingUploadInput_FileShareARN
-var EvictFilesFailingUploadInput_ForceRemove = &sEvictFilesFailingUploadInput_ForceRemove
-
-var EvictFilesFailingUploadOutput = &sEvictFilesFailingUploadOutput
-var EvictFilesFailingUploadOutput_NotificationId = &sEvictFilesFailingUploadOutput_NotificationId
-
-var JoinDomainInput = &sJoinDomainInput
-var JoinDomainInput_GatewayARN = &sJoinDomainInput_GatewayARN
-var JoinDomainInput_DomainName = &sJoinDomainInput_DomainName
-var JoinDomainInput_OrganizationalUnit = &sJoinDomainInput_OrganizationalUnit
-var JoinDomainInput_DomainControllers = &sJoinDomainInput_DomainControllers
-var JoinDomainInput_TimeoutInSeconds = &sJoinDomainInput_TimeoutInSeconds
-var JoinDomainInput_UserName = &sJoinDomainInput_UserName
-var JoinDomainInput_Password = &sJoinDomainInput_Password
-
-var JoinDomainOutput = &sJoinDomainOutput
-var JoinDomainOutput_GatewayARN = &sJoinDomainOutput_GatewayARN
-var JoinDomainOutput_ActiveDirectoryStatus = &sJoinDomainOutput_ActiveDirectoryStatus
-
-var ListAutomaticTapeCreationPoliciesInput = &sListAutomaticTapeCreationPoliciesInput
-var ListAutomaticTapeCreationPoliciesInput_GatewayARN = &sListAutomaticTapeCreationPoliciesInput_GatewayARN
-
-var ListAutomaticTapeCreationPoliciesOutput = &sListAutomaticTapeCreationPoliciesOutput
-var ListAutomaticTapeCreationPoliciesOutput_AutomaticTapeCreationPolicyInfos = &sListAutomaticTapeCreationPoliciesOutput_AutomaticTapeCreationPolicyInfos
-
-var ListCacheReportsInput = &sListCacheReportsInput
-var ListCacheReportsInput_Marker = &sListCacheReportsInput_Marker
-
-var ListCacheReportsOutput = &sListCacheReportsOutput
-var ListCacheReportsOutput_CacheReportList = &sListCacheReportsOutput_CacheReportList
-var ListCacheReportsOutput_Marker = &sListCacheReportsOutput_Marker
-
-var ListFileSharesInput = &sListFileSharesInput
-var ListFileSharesInput_GatewayARN = &sListFileSharesInput_GatewayARN
-var ListFileSharesInput_Limit = &sListFileSharesInput_Limit
-var ListFileSharesInput_Marker = &sListFileSharesInput_Marker
-
-var ListFileSharesOutput = &sListFileSharesOutput
-var ListFileSharesOutput_Marker = &sListFileSharesOutput_Marker
-var ListFileSharesOutput_NextMarker = &sListFileSharesOutput_NextMarker
-var ListFileSharesOutput_FileShareInfoList = &sListFileSharesOutput_FileShareInfoList
-
-var ListFileSystemAssociationsInput = &sListFileSystemAssociationsInput
-var ListFileSystemAssociationsInput_GatewayARN = &sListFileSystemAssociationsInput_GatewayARN
-var ListFileSystemAssociationsInput_Limit = &sListFileSystemAssociationsInput_Limit
-var ListFileSystemAssociationsInput_Marker = &sListFileSystemAssociationsInput_Marker
-
-var ListFileSystemAssociationsOutput = &sListFileSystemAssociationsOutput
-var ListFileSystemAssociationsOutput_Marker = &sListFileSystemAssociationsOutput_Marker
-var ListFileSystemAssociationsOutput_NextMarker = &sListFileSystemAssociationsOutput_NextMarker
-var ListFileSystemAssociationsOutput_FileSystemAssociationSummaryList = &sListFileSystemAssociationsOutput_FileSystemAssociationSummaryList
-
-var ListGatewaysInput = &sListGatewaysInput
-var ListGatewaysInput_Marker = &sListGatewaysInput_Marker
-var ListGatewaysInput_Limit = &sListGatewaysInput_Limit
-
-var ListGatewaysOutput = &sListGatewaysOutput
-var ListGatewaysOutput_Gateways = &sListGatewaysOutput_Gateways
-var ListGatewaysOutput_Marker = &sListGatewaysOutput_Marker
-
-var ListLocalDisksInput = &sListLocalDisksInput
-var ListLocalDisksInput_GatewayARN = &sListLocalDisksInput_GatewayARN
-
-var ListLocalDisksOutput = &sListLocalDisksOutput
-var ListLocalDisksOutput_GatewayARN = &sListLocalDisksOutput_GatewayARN
-var ListLocalDisksOutput_Disks = &sListLocalDisksOutput_Disks
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_ResourceARN = &sListTagsForResourceInput_ResourceARN
-var ListTagsForResourceInput_Marker = &sListTagsForResourceInput_Marker
-var ListTagsForResourceInput_Limit = &sListTagsForResourceInput_Limit
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_ResourceARN = &sListTagsForResourceOutput_ResourceARN
-var ListTagsForResourceOutput_Marker = &sListTagsForResourceOutput_Marker
-var ListTagsForResourceOutput_Tags = &sListTagsForResourceOutput_Tags
-
-var ListTapePoolsInput = &sListTapePoolsInput
-var ListTapePoolsInput_PoolARNs = &sListTapePoolsInput_PoolARNs
-var ListTapePoolsInput_Marker = &sListTapePoolsInput_Marker
-var ListTapePoolsInput_Limit = &sListTapePoolsInput_Limit
-
-var ListTapePoolsOutput = &sListTapePoolsOutput
-var ListTapePoolsOutput_PoolInfos = &sListTapePoolsOutput_PoolInfos
-var ListTapePoolsOutput_Marker = &sListTapePoolsOutput_Marker
-
-var ListTapesInput = &sListTapesInput
-var ListTapesInput_TapeARNs = &sListTapesInput_TapeARNs
-var ListTapesInput_Marker = &sListTapesInput_Marker
-var ListTapesInput_Limit = &sListTapesInput_Limit
-
-var ListTapesOutput = &sListTapesOutput
-var ListTapesOutput_TapeInfos = &sListTapesOutput_TapeInfos
-var ListTapesOutput_Marker = &sListTapesOutput_Marker
-
-var ListVolumeInitiatorsInput = &sListVolumeInitiatorsInput
-var ListVolumeInitiatorsInput_VolumeARN = &sListVolumeInitiatorsInput_VolumeARN
-
-var ListVolumeInitiatorsOutput = &sListVolumeInitiatorsOutput
-var ListVolumeInitiatorsOutput_Initiators = &sListVolumeInitiatorsOutput_Initiators
-
-var ListVolumeRecoveryPointsInput = &sListVolumeRecoveryPointsInput
-var ListVolumeRecoveryPointsInput_GatewayARN = &sListVolumeRecoveryPointsInput_GatewayARN
-
-var ListVolumeRecoveryPointsOutput = &sListVolumeRecoveryPointsOutput
-var ListVolumeRecoveryPointsOutput_GatewayARN = &sListVolumeRecoveryPointsOutput_GatewayARN
-var ListVolumeRecoveryPointsOutput_VolumeRecoveryPointInfos = &sListVolumeRecoveryPointsOutput_VolumeRecoveryPointInfos
-
-var ListVolumesInput = &sListVolumesInput
-var ListVolumesInput_GatewayARN = &sListVolumesInput_GatewayARN
-var ListVolumesInput_Marker = &sListVolumesInput_Marker
-var ListVolumesInput_Limit = &sListVolumesInput_Limit
-
-var ListVolumesOutput = &sListVolumesOutput
-var ListVolumesOutput_GatewayARN = &sListVolumesOutput_GatewayARN
-var ListVolumesOutput_Marker = &sListVolumesOutput_Marker
-var ListVolumesOutput_VolumeInfos = &sListVolumesOutput_VolumeInfos
-
-var NotifyWhenUploadedInput = &sNotifyWhenUploadedInput
-var NotifyWhenUploadedInput_FileShareARN = &sNotifyWhenUploadedInput_FileShareARN
-
-var NotifyWhenUploadedOutput = &sNotifyWhenUploadedOutput
-var NotifyWhenUploadedOutput_FileShareARN = &sNotifyWhenUploadedOutput_FileShareARN
-var NotifyWhenUploadedOutput_NotificationId = &sNotifyWhenUploadedOutput_NotificationId
-
-var RefreshCacheInput = &sRefreshCacheInput
-var RefreshCacheInput_FileShareARN = &sRefreshCacheInput_FileShareARN
-var RefreshCacheInput_FolderList = &sRefreshCacheInput_FolderList
-var RefreshCacheInput_Recursive = &sRefreshCacheInput_Recursive
-
-var RefreshCacheOutput = &sRefreshCacheOutput
-var RefreshCacheOutput_FileShareARN = &sRefreshCacheOutput_FileShareARN
-var RefreshCacheOutput_NotificationId = &sRefreshCacheOutput_NotificationId
-
-var RemoveTagsFromResourceInput = &sRemoveTagsFromResourceInput
-var RemoveTagsFromResourceInput_ResourceARN = &sRemoveTagsFromResourceInput_ResourceARN
-var RemoveTagsFromResourceInput_TagKeys = &sRemoveTagsFromResourceInput_TagKeys
-
-var RemoveTagsFromResourceOutput = &sRemoveTagsFromResourceOutput
-var RemoveTagsFromResourceOutput_ResourceARN = &sRemoveTagsFromResourceOutput_ResourceARN
-
-var ResetCacheInput = &sResetCacheInput
-var ResetCacheInput_GatewayARN = &sResetCacheInput_GatewayARN
-
-var ResetCacheOutput = &sResetCacheOutput
-var ResetCacheOutput_GatewayARN = &sResetCacheOutput_GatewayARN
-
-var RetrieveTapeArchiveInput = &sRetrieveTapeArchiveInput
-var RetrieveTapeArchiveInput_TapeARN = &sRetrieveTapeArchiveInput_TapeARN
-var RetrieveTapeArchiveInput_GatewayARN = &sRetrieveTapeArchiveInput_GatewayARN
-
-var RetrieveTapeArchiveOutput = &sRetrieveTapeArchiveOutput
-var RetrieveTapeArchiveOutput_TapeARN = &sRetrieveTapeArchiveOutput_TapeARN
-
-var RetrieveTapeRecoveryPointInput = &sRetrieveTapeRecoveryPointInput
-var RetrieveTapeRecoveryPointInput_TapeARN = &sRetrieveTapeRecoveryPointInput_TapeARN
-var RetrieveTapeRecoveryPointInput_GatewayARN = &sRetrieveTapeRecoveryPointInput_GatewayARN
-
-var RetrieveTapeRecoveryPointOutput = &sRetrieveTapeRecoveryPointOutput
-var RetrieveTapeRecoveryPointOutput_TapeARN = &sRetrieveTapeRecoveryPointOutput_TapeARN
-
-var SetLocalConsolePasswordInput = &sSetLocalConsolePasswordInput
-var SetLocalConsolePasswordInput_GatewayARN = &sSetLocalConsolePasswordInput_GatewayARN
-var SetLocalConsolePasswordInput_LocalConsolePassword = &sSetLocalConsolePasswordInput_LocalConsolePassword
-
-var SetLocalConsolePasswordOutput = &sSetLocalConsolePasswordOutput
-var SetLocalConsolePasswordOutput_GatewayARN = &sSetLocalConsolePasswordOutput_GatewayARN
-
-var SetSMBGuestPasswordInput = &sSetSMBGuestPasswordInput
-var SetSMBGuestPasswordInput_GatewayARN = &sSetSMBGuestPasswordInput_GatewayARN
-var SetSMBGuestPasswordInput_Password = &sSetSMBGuestPasswordInput_Password
-
-var SetSMBGuestPasswordOutput = &sSetSMBGuestPasswordOutput
-var SetSMBGuestPasswordOutput_GatewayARN = &sSetSMBGuestPasswordOutput_GatewayARN
-
-var ShutdownGatewayInput = &sShutdownGatewayInput
-var ShutdownGatewayInput_GatewayARN = &sShutdownGatewayInput_GatewayARN
-
-var ShutdownGatewayOutput = &sShutdownGatewayOutput
-var ShutdownGatewayOutput_GatewayARN = &sShutdownGatewayOutput_GatewayARN
-
-var StartAvailabilityMonitorTestInput = &sStartAvailabilityMonitorTestInput
-var StartAvailabilityMonitorTestInput_GatewayARN = &sStartAvailabilityMonitorTestInput_GatewayARN
-
-var StartAvailabilityMonitorTestOutput = &sStartAvailabilityMonitorTestOutput
-var StartAvailabilityMonitorTestOutput_GatewayARN = &sStartAvailabilityMonitorTestOutput_GatewayARN
-
-var StartCacheReportInput = &sStartCacheReportInput
-var StartCacheReportInput_FileShareARN = &sStartCacheReportInput_FileShareARN
-var StartCacheReportInput_Role = &sStartCacheReportInput_Role
-var StartCacheReportInput_LocationARN = &sStartCacheReportInput_LocationARN
-var StartCacheReportInput_BucketRegion = &sStartCacheReportInput_BucketRegion
-var StartCacheReportInput_VPCEndpointDNSName = &sStartCacheReportInput_VPCEndpointDNSName
-var StartCacheReportInput_InclusionFilters = &sStartCacheReportInput_InclusionFilters
-var StartCacheReportInput_ExclusionFilters = &sStartCacheReportInput_ExclusionFilters
-var StartCacheReportInput_ClientToken = &sStartCacheReportInput_ClientToken
-var StartCacheReportInput_Tags = &sStartCacheReportInput_Tags
-
-var StartCacheReportOutput = &sStartCacheReportOutput
-var StartCacheReportOutput_CacheReportARN = &sStartCacheReportOutput_CacheReportARN
-
-var StartGatewayInput = &sStartGatewayInput
-var StartGatewayInput_GatewayARN = &sStartGatewayInput_GatewayARN
-
-var StartGatewayOutput = &sStartGatewayOutput
-var StartGatewayOutput_GatewayARN = &sStartGatewayOutput_GatewayARN
-
-var UpdateAutomaticTapeCreationPolicyInput = &sUpdateAutomaticTapeCreationPolicyInput
-var UpdateAutomaticTapeCreationPolicyInput_AutomaticTapeCreationRules = &sUpdateAutomaticTapeCreationPolicyInput_AutomaticTapeCreationRules
-var UpdateAutomaticTapeCreationPolicyInput_GatewayARN = &sUpdateAutomaticTapeCreationPolicyInput_GatewayARN
-
-var UpdateAutomaticTapeCreationPolicyOutput = &sUpdateAutomaticTapeCreationPolicyOutput
-var UpdateAutomaticTapeCreationPolicyOutput_GatewayARN = &sUpdateAutomaticTapeCreationPolicyOutput_GatewayARN
-
-var UpdateBandwidthRateLimitInput = &sUpdateBandwidthRateLimitInput
-var UpdateBandwidthRateLimitInput_GatewayARN = &sUpdateBandwidthRateLimitInput_GatewayARN
-var UpdateBandwidthRateLimitInput_AverageUploadRateLimitInBitsPerSec = &sUpdateBandwidthRateLimitInput_AverageUploadRateLimitInBitsPerSec
-var UpdateBandwidthRateLimitInput_AverageDownloadRateLimitInBitsPerSec = &sUpdateBandwidthRateLimitInput_AverageDownloadRateLimitInBitsPerSec
-
-var UpdateBandwidthRateLimitOutput = &sUpdateBandwidthRateLimitOutput
-var UpdateBandwidthRateLimitOutput_GatewayARN = &sUpdateBandwidthRateLimitOutput_GatewayARN
-
-var UpdateBandwidthRateLimitScheduleInput = &sUpdateBandwidthRateLimitScheduleInput
-var UpdateBandwidthRateLimitScheduleInput_GatewayARN = &sUpdateBandwidthRateLimitScheduleInput_GatewayARN
-var UpdateBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals = &sUpdateBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals
-
-var UpdateBandwidthRateLimitScheduleOutput = &sUpdateBandwidthRateLimitScheduleOutput
-var UpdateBandwidthRateLimitScheduleOutput_GatewayARN = &sUpdateBandwidthRateLimitScheduleOutput_GatewayARN
-
-var UpdateChapCredentialsInput = &sUpdateChapCredentialsInput
-var UpdateChapCredentialsInput_TargetARN = &sUpdateChapCredentialsInput_TargetARN
-var UpdateChapCredentialsInput_SecretToAuthenticateInitiator = &sUpdateChapCredentialsInput_SecretToAuthenticateInitiator
-var UpdateChapCredentialsInput_InitiatorName = &sUpdateChapCredentialsInput_InitiatorName
-var UpdateChapCredentialsInput_SecretToAuthenticateTarget = &sUpdateChapCredentialsInput_SecretToAuthenticateTarget
-
-var UpdateChapCredentialsOutput = &sUpdateChapCredentialsOutput
-var UpdateChapCredentialsOutput_TargetARN = &sUpdateChapCredentialsOutput_TargetARN
-var UpdateChapCredentialsOutput_InitiatorName = &sUpdateChapCredentialsOutput_InitiatorName
-
-var UpdateFileSystemAssociationInput = &sUpdateFileSystemAssociationInput
-var UpdateFileSystemAssociationInput_FileSystemAssociationARN = &sUpdateFileSystemAssociationInput_FileSystemAssociationARN
-var UpdateFileSystemAssociationInput_UserName = &sUpdateFileSystemAssociationInput_UserName
-var UpdateFileSystemAssociationInput_Password = &sUpdateFileSystemAssociationInput_Password
-var UpdateFileSystemAssociationInput_AuditDestinationARN = &sUpdateFileSystemAssociationInput_AuditDestinationARN
-var UpdateFileSystemAssociationInput_CacheAttributes = &sUpdateFileSystemAssociationInput_CacheAttributes
-
-var UpdateFileSystemAssociationOutput = &sUpdateFileSystemAssociationOutput
-var UpdateFileSystemAssociationOutput_FileSystemAssociationARN = &sUpdateFileSystemAssociationOutput_FileSystemAssociationARN
-
-var UpdateGatewayInformationInput = &sUpdateGatewayInformationInput
-var UpdateGatewayInformationInput_GatewayARN = &sUpdateGatewayInformationInput_GatewayARN
-var UpdateGatewayInformationInput_GatewayName = &sUpdateGatewayInformationInput_GatewayName
-var UpdateGatewayInformationInput_GatewayTimezone = &sUpdateGatewayInformationInput_GatewayTimezone
-var UpdateGatewayInformationInput_CloudWatchLogGroupARN = &sUpdateGatewayInformationInput_CloudWatchLogGroupARN
-var UpdateGatewayInformationInput_GatewayCapacity = &sUpdateGatewayInformationInput_GatewayCapacity
-
-var UpdateGatewayInformationOutput = &sUpdateGatewayInformationOutput
-var UpdateGatewayInformationOutput_GatewayARN = &sUpdateGatewayInformationOutput_GatewayARN
-var UpdateGatewayInformationOutput_GatewayName = &sUpdateGatewayInformationOutput_GatewayName
-
-var UpdateGatewaySoftwareNowInput = &sUpdateGatewaySoftwareNowInput
-var UpdateGatewaySoftwareNowInput_GatewayARN = &sUpdateGatewaySoftwareNowInput_GatewayARN
-var UpdateGatewaySoftwareNowInput_TargetSoftwareVersion = &sUpdateGatewaySoftwareNowInput_TargetSoftwareVersion
-
-var UpdateGatewaySoftwareNowOutput = &sUpdateGatewaySoftwareNowOutput
-var UpdateGatewaySoftwareNowOutput_GatewayARN = &sUpdateGatewaySoftwareNowOutput_GatewayARN
-var UpdateGatewaySoftwareNowOutput_TargetSoftwareVersion = &sUpdateGatewaySoftwareNowOutput_TargetSoftwareVersion
-
-var UpdateMaintenanceStartTimeInput = &sUpdateMaintenanceStartTimeInput
-var UpdateMaintenanceStartTimeInput_GatewayARN = &sUpdateMaintenanceStartTimeInput_GatewayARN
-var UpdateMaintenanceStartTimeInput_HourOfDay = &sUpdateMaintenanceStartTimeInput_HourOfDay
-var UpdateMaintenanceStartTimeInput_MinuteOfHour = &sUpdateMaintenanceStartTimeInput_MinuteOfHour
-var UpdateMaintenanceStartTimeInput_DayOfWeek = &sUpdateMaintenanceStartTimeInput_DayOfWeek
-var UpdateMaintenanceStartTimeInput_DayOfMonth = &sUpdateMaintenanceStartTimeInput_DayOfMonth
-var UpdateMaintenanceStartTimeInput_SoftwareUpdatePreferences = &sUpdateMaintenanceStartTimeInput_SoftwareUpdatePreferences
-
-var UpdateMaintenanceStartTimeOutput = &sUpdateMaintenanceStartTimeOutput
-var UpdateMaintenanceStartTimeOutput_GatewayARN = &sUpdateMaintenanceStartTimeOutput_GatewayARN
-
-var UpdateNFSFileShareInput = &sUpdateNFSFileShareInput
-var UpdateNFSFileShareInput_FileShareARN = &sUpdateNFSFileShareInput_FileShareARN
-var UpdateNFSFileShareInput_EncryptionType = &sUpdateNFSFileShareInput_EncryptionType
-var UpdateNFSFileShareInput_KMSEncrypted = &sUpdateNFSFileShareInput_KMSEncrypted
-var UpdateNFSFileShareInput_KMSKey = &sUpdateNFSFileShareInput_KMSKey
-var UpdateNFSFileShareInput_NFSFileShareDefaults = &sUpdateNFSFileShareInput_NFSFileShareDefaults
-var UpdateNFSFileShareInput_DefaultStorageClass = &sUpdateNFSFileShareInput_DefaultStorageClass
-var UpdateNFSFileShareInput_ObjectACL = &sUpdateNFSFileShareInput_ObjectACL
-var UpdateNFSFileShareInput_ClientList = &sUpdateNFSFileShareInput_ClientList
-var UpdateNFSFileShareInput_Squash = &sUpdateNFSFileShareInput_Squash
-var UpdateNFSFileShareInput_ReadOnly = &sUpdateNFSFileShareInput_ReadOnly
-var UpdateNFSFileShareInput_GuessMIMETypeEnabled = &sUpdateNFSFileShareInput_GuessMIMETypeEnabled
-var UpdateNFSFileShareInput_RequesterPays = &sUpdateNFSFileShareInput_RequesterPays
-var UpdateNFSFileShareInput_FileShareName = &sUpdateNFSFileShareInput_FileShareName
-var UpdateNFSFileShareInput_CacheAttributes = &sUpdateNFSFileShareInput_CacheAttributes
-var UpdateNFSFileShareInput_NotificationPolicy = &sUpdateNFSFileShareInput_NotificationPolicy
-var UpdateNFSFileShareInput_AuditDestinationARN = &sUpdateNFSFileShareInput_AuditDestinationARN
-
-var UpdateNFSFileShareOutput = &sUpdateNFSFileShareOutput
-var UpdateNFSFileShareOutput_FileShareARN = &sUpdateNFSFileShareOutput_FileShareARN
-
-var UpdateSMBFileShareInput = &sUpdateSMBFileShareInput
-var UpdateSMBFileShareInput_FileShareARN = &sUpdateSMBFileShareInput_FileShareARN
-var UpdateSMBFileShareInput_EncryptionType = &sUpdateSMBFileShareInput_EncryptionType
-var UpdateSMBFileShareInput_KMSEncrypted = &sUpdateSMBFileShareInput_KMSEncrypted
-var UpdateSMBFileShareInput_KMSKey = &sUpdateSMBFileShareInput_KMSKey
-var UpdateSMBFileShareInput_DefaultStorageClass = &sUpdateSMBFileShareInput_DefaultStorageClass
-var UpdateSMBFileShareInput_ObjectACL = &sUpdateSMBFileShareInput_ObjectACL
-var UpdateSMBFileShareInput_ReadOnly = &sUpdateSMBFileShareInput_ReadOnly
-var UpdateSMBFileShareInput_GuessMIMETypeEnabled = &sUpdateSMBFileShareInput_GuessMIMETypeEnabled
-var UpdateSMBFileShareInput_RequesterPays = &sUpdateSMBFileShareInput_RequesterPays
-var UpdateSMBFileShareInput_SMBACLEnabled = &sUpdateSMBFileShareInput_SMBACLEnabled
-var UpdateSMBFileShareInput_AccessBasedEnumeration = &sUpdateSMBFileShareInput_AccessBasedEnumeration
-var UpdateSMBFileShareInput_AdminUserList = &sUpdateSMBFileShareInput_AdminUserList
-var UpdateSMBFileShareInput_ValidUserList = &sUpdateSMBFileShareInput_ValidUserList
-var UpdateSMBFileShareInput_InvalidUserList = &sUpdateSMBFileShareInput_InvalidUserList
-var UpdateSMBFileShareInput_AuditDestinationARN = &sUpdateSMBFileShareInput_AuditDestinationARN
-var UpdateSMBFileShareInput_CaseSensitivity = &sUpdateSMBFileShareInput_CaseSensitivity
-var UpdateSMBFileShareInput_FileShareName = &sUpdateSMBFileShareInput_FileShareName
-var UpdateSMBFileShareInput_CacheAttributes = &sUpdateSMBFileShareInput_CacheAttributes
-var UpdateSMBFileShareInput_NotificationPolicy = &sUpdateSMBFileShareInput_NotificationPolicy
-var UpdateSMBFileShareInput_OplocksEnabled = &sUpdateSMBFileShareInput_OplocksEnabled
-
-var UpdateSMBFileShareOutput = &sUpdateSMBFileShareOutput
-var UpdateSMBFileShareOutput_FileShareARN = &sUpdateSMBFileShareOutput_FileShareARN
-
-var UpdateSMBFileShareVisibilityInput = &sUpdateSMBFileShareVisibilityInput
-var UpdateSMBFileShareVisibilityInput_GatewayARN = &sUpdateSMBFileShareVisibilityInput_GatewayARN
-var UpdateSMBFileShareVisibilityInput_FileSharesVisible = &sUpdateSMBFileShareVisibilityInput_FileSharesVisible
-
-var UpdateSMBFileShareVisibilityOutput = &sUpdateSMBFileShareVisibilityOutput
-var UpdateSMBFileShareVisibilityOutput_GatewayARN = &sUpdateSMBFileShareVisibilityOutput_GatewayARN
-
-var UpdateSMBLdapsSettingsInput = &sUpdateSMBLdapsSettingsInput
-var UpdateSMBLdapsSettingsInput_GatewayARN = &sUpdateSMBLdapsSettingsInput_GatewayARN
-var UpdateSMBLdapsSettingsInput_Transport = &sUpdateSMBLdapsSettingsInput_Transport
-var UpdateSMBLdapsSettingsInput_LdapsCaCertificateBundle = &sUpdateSMBLdapsSettingsInput_LdapsCaCertificateBundle
-
-var UpdateSMBLdapsSettingsOutput = &sUpdateSMBLdapsSettingsOutput
-var UpdateSMBLdapsSettingsOutput_GatewayARN = &sUpdateSMBLdapsSettingsOutput_GatewayARN
-
-var UpdateSMBLocalGroupsInput = &sUpdateSMBLocalGroupsInput
-var UpdateSMBLocalGroupsInput_GatewayARN = &sUpdateSMBLocalGroupsInput_GatewayARN
-var UpdateSMBLocalGroupsInput_SMBLocalGroups = &sUpdateSMBLocalGroupsInput_SMBLocalGroups
-
-var UpdateSMBLocalGroupsOutput = &sUpdateSMBLocalGroupsOutput
-var UpdateSMBLocalGroupsOutput_GatewayARN = &sUpdateSMBLocalGroupsOutput_GatewayARN
-
-var UpdateSMBSecurityStrategyInput = &sUpdateSMBSecurityStrategyInput
-var UpdateSMBSecurityStrategyInput_GatewayARN = &sUpdateSMBSecurityStrategyInput_GatewayARN
-var UpdateSMBSecurityStrategyInput_SMBSecurityStrategy = &sUpdateSMBSecurityStrategyInput_SMBSecurityStrategy
-
-var UpdateSMBSecurityStrategyOutput = &sUpdateSMBSecurityStrategyOutput
-var UpdateSMBSecurityStrategyOutput_GatewayARN = &sUpdateSMBSecurityStrategyOutput_GatewayARN
-
-var UpdateSnapshotScheduleInput = &sUpdateSnapshotScheduleInput
-var UpdateSnapshotScheduleInput_VolumeARN = &sUpdateSnapshotScheduleInput_VolumeARN
-var UpdateSnapshotScheduleInput_StartAt = &sUpdateSnapshotScheduleInput_StartAt
-var UpdateSnapshotScheduleInput_RecurrenceInHours = &sUpdateSnapshotScheduleInput_RecurrenceInHours
-var UpdateSnapshotScheduleInput_Description = &sUpdateSnapshotScheduleInput_Description
-var UpdateSnapshotScheduleInput_Tags = &sUpdateSnapshotScheduleInput_Tags
-
-var UpdateSnapshotScheduleOutput = &sUpdateSnapshotScheduleOutput
-var UpdateSnapshotScheduleOutput_VolumeARN = &sUpdateSnapshotScheduleOutput_VolumeARN
-
-var UpdateVTLDeviceTypeInput = &sUpdateVTLDeviceTypeInput
-var UpdateVTLDeviceTypeInput_VTLDeviceARN = &sUpdateVTLDeviceTypeInput_VTLDeviceARN
-var UpdateVTLDeviceTypeInput_DeviceType = &sUpdateVTLDeviceTypeInput_DeviceType
-
-var UpdateVTLDeviceTypeOutput = &sUpdateVTLDeviceTypeOutput
-var UpdateVTLDeviceTypeOutput_VTLDeviceARN = &sUpdateVTLDeviceTypeOutput_VTLDeviceARN
-
-var StorageGateway_20130630 = &smithy.ServiceSchema{Schema: &s_StorageGateway_20130630, Version: "2013-06-30"}
+var sxC0W = s(&ixC0W, nil, nil, kO, &exC0W)
+var s4X5A = s(&i4X5A, nil, nil, kO, &e4X5A)
+var sFgki = s(&iFgki, nil, nil, kO, &eFgki)
+var sc7xA = s(&ic7xA, nil, nil, kO, &ec7xA)
+var sM1Lt = s(&iM1Lt, nil, nil, kO, &eM1Lt)
+var sPUQ8 = s(&iPUQ8, nil, nil, kO, &ePUQ8)
+var svBDD = s(&ivBDD, nil, nil, kO, &evBDD)
+var sFlVi = s(&iFlVi, nil, nil, kO, &eFlVi)
+var sUSms = s(&iUSms, nil, nil, kO, &eUSms)
+var s6NUp = s(&i6NUp, nil, nil, kO, &e6NUp)
+var seYSa = s(&ieYSa, nil, nil, kO, &eeYSa)
+var sNVoU = s(&iNVoU, nil, nil, kO, &eNVoU)
+var sIQ3d = s(&iIQ3d, nil, nil, kO, &eIQ3d)
+var s0zoo = s(&i0zoo, nil, nil, kO, &e0zoo)
+var sJjzZ = s(&iJjzZ, nil, nil, kO, &eJjzZ)
+var s8zJO = s(&i8zJO, nil, nil, kO, &e8zJO)
+var sV30F = s(&iV30F, nil, nil, kO, &eV30F)
+var smSuA = s(&imSuA, nil, nil, kO, &emSuA)
+var s0hs7 = s(&i0hs7, nil, nil, kO, &e0hs7)
+var sv4fX = s(&iv4fX, nil, nil, kO, &ev4fX)
+var sq79J = s(&iq79J, nil, nil, kO, &eq79J)
+var s9XbS = s(&i9XbS, nil, nil, kO, &e9XbS)
+var s9ZSS = s(&i9ZSS, nil, nil, kO, &e9ZSS)
+var sRIJN = s(&iRIJN, nil, nil, kO, &eRIJN)
+var sJBQX = s(&iJBQX, nil, nil, kO, &eJBQX)
+var sDoWN = s(&iDoWN, nil, nil, kO, &eDoWN)
+var sIRdO = s(&iIRdO, nil, nil, kO, &eIRdO)
+var sVnSx = s(&iVnSx, nil, nil, kO, &eVnSx)
+var sJpDh = s(&iJpDh, nil, nil, kO, &eJpDh)
+var saIv6 = s(&iaIv6, nil, nil, kO, &eaIv6)
+var swk3N = s(&iwk3N, nil, nil, kO, &ewk3N)
+var sAnfS = s(&iAnfS, nil, nil, kO, &eAnfS)
+var sxpdh = s(&ixpdh, nil, nil, kO, &expdh)
+var sib0S = s(&iib0S, nil, nil, kO, &eib0S)
+var sEELg = s(&iEELg, nil, nil, kO, &eEELg)
+var soSYu = s(&ioSYu, nil, nil, kO, &eoSYu)
+var sWjGA = s(&iWjGA, nil, nil, kO, &eWjGA)
+var sUMQd = s(&iUMQd, nil, nil, kO, &eUMQd)
+var syMYS = s(&iyMYS, nil, nil, kO, &eyMYS)
+var sByEB = s(&iByEB, nil, nil, kO, &eByEB)
+var sj4qQ = s(&ij4qQ, nil, nil, kO, &ej4qQ)
+var s3v6H = s(&i3v6H, nil, nil, kO, &e3v6H)
+var s9nwx = s(&i9nwx, nil, nil, kO, &e9nwx)
+var scWWe = s(&icWWe, nil, nil, kO, &ecWWe)
+var s4yC3 = s(&i4yC3, nil, nil, kO, &e4yC3)
+var sQhsY = s(&iQhsY, nil, nil, kO, &eQhsY)
+var sylYk = s(&iylYk, nil, nil, kO, &eylYk)
+var sxUdS = s(&ixUdS, nil, nil, kO, &exUdS)
+var srLic = s(&irLic, nil, nil, kO, &erLic)
+var sjFdt = s(&ijFdt, nil, nil, kO, &ejFdt)
+var ssqUy = s(&isqUy, nil, nil, kO, &esqUy)
+var sPBc4 = s(&iPBc4, nil, nil, kO, &ePBc4)
+var sqk0W = s(&iqk0W, nil, nil, kO, &eqk0W)
+var sGq2X = s(&iGq2X, nil, nil, kO, &eGq2X)
+var s1TpB = s(&i1TpB, nil, nil, kO, &e1TpB)
+var snLw2 = s(&inLw2, nil, nil, kO, &enLw2)
+var sByir = s(&iByir, nil, nil, kO, &eByir)
+var sDmba = s(&iDmba, nil, nil, kO, &eDmba)
+var s6t42 = s(&i6t42, nil, nil, kO, &e6t42)
+var sl9tj = s(&il9tj, nil, nil, kO, &el9tj)
+var sCeYV = s(&iCeYV, nil, nil, kO, &eCeYV)
+var supte = s(&iupte, nil, nil, kO, &eupte)
+var sl5H2 = s(&il5H2, nil, nil, kO, &el5H2)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sOXJ4 = s(&iOXJ4, nil, nil, kO, &eOXJ4)
+var s4JWF = s(&i4JWF, nil, nil, kO, &e4JWF)
+var sweJ5 = s(&iweJ5, nil, nil, kO, &eweJ5)
+var shrZi = s(&ihrZi, nil, nil, kO, &ehrZi)
+var s2G9P = s(&i2G9P, nil, nil, kO, &e2G9P)
+var sADlc = s(&iADlc, nil, nil, kO, &eADlc)
+var sBrgx = s(&iBrgx, nil, nil, kO, &eBrgx)
+var s3MxE = s(&i3MxE, nil, nil, kO, &e3MxE)
+var sS2Ub = s(&iS2Ub, nil, nil, kO, &eS2Ub)
+var syqS2 = s(&iyqS2, nil, nil, kO, &eyqS2)
+var s5xN1 = s(&i5xN1, nil, nil, kO, &e5xN1)
+var sHKfV = s(&iHKfV, nil, nil, kO, &eHKfV)
+var sJCYG = s(&iJCYG, nil, nil, kO, &eJCYG)
+var suoOz = s(&iuoOz, nil, nil, kO, &euoOz)
+var sAevB = s(&iAevB, nil, nil, kO, &eAevB)
+var sa742 = s(&ia742, nil, nil, kO, &ea742)
+var svytJ = s(&ivytJ, nil, nil, kO, &evytJ)
+var sn454 = s(&in454, nil, nil, kO, &en454)
+var s1UGu = s(&i1UGu, nil, nil, kO, &e1UGu)
+var sJtBm = s(&iJtBm, nil, nil, kO, &eJtBm)
+var suegP = s(&iuegP, nil, nil, kO, &euegP)
+var sDyZz = s(&iDyZz, nil, nil, kO, &eDyZz)
+var sDLYu = s(&iDLYu, nil, nil, kO, &eDLYu)
+var spWSc = s(&ipWSc, nil, nil, kO, &epWSc)
+var sWLd3 = s(&iWLd3, nil, nil, kO, &eWLd3)
+var snMpQ = s(&inMpQ, nil, nil, kO, &enMpQ)
+var sPqIb = s(&iPqIb, nil, nil, kO, &ePqIb)
+var sGG0d = s(&iGG0d, nil, nil, kO, &eGG0d)
+var sBMiP = s(&iBMiP, nil, nil, kO, &eBMiP)
+var sHExi = s(&iHExi, nil, nil, kO, &eHExi)
+var sNWO1 = s(&iNWO1, nil, nil, kO, &eNWO1)
+var snoJO = s(&inoJO, nil, nil, kO, &enoJO)
+var sgNEb = s(&igNEb, nil, nil, kO, &egNEb)
+var sdEvA = s(&idEvA, nil, &t1, kV, &edEvA)
+var sdNiZ = s(&idNiZ, nil, nil, ks, &edNiZ)
+var szn3j = s(&izn3j, &mzn3j, nil, ke, &ezn3j)
+var sHNdU = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &eHNdU)
+var sNc6c = f("DETACHED", &pUnit, nil, nil, kT, &eNc6c)
+var sR7m4 = f("JOINED", &pUnit, nil, nil, kT, &eR7m4)
+var s6yQv = f("JOINING", &pUnit, nil, nil, kT, &e6yQv)
+var sPOQ5 = f("NETWORK_ERROR", &pUnit, nil, nil, kT, &ePOQ5)
+var s1jQk = f("TIMEOUT", &pUnit, nil, nil, kT, &e1jQk)
+var sAls4 = f("UNKNOWN_ERROR", &pUnit, nil, nil, kT, &eAls4)
+var sI4ot = f("INSUFFICIENT_PERMISSIONS", &pUnit, nil, nil, kT, &eI4ot)
+var slFLg = s(&ilFLg, nil, nil, ks, &elFLg)
+var s6Ofs = s(&i6Ofs, nil, nil, ks, &e6Ofs)
+var sWnCv = s(&iWnCv, &mWnCv, nil, kT, &eWnCv)
+var stZWn = f("AutomaticTapeCreationRules", &i8STy, &m8STy, nil, kL, &etZWn)
+var sM2Jv = f("GatewayARN", &ipeGL, nil, nil, ks, &eM2Jv)
+var sBHrF = s(&iBHrF, &mBHrF, nil, kL, &eBHrF)
+var sJxZ5 = f("member", &iWnCv, &mWnCv, nil, kT, &eJxZ5)
+var s8hdp = s(&i8hdp, &m8hdp, nil, kT, &e8hdp)
+var sR0Hn = f("TapeBarcodePrefix", &iAY9t, nil, nil, ks, &eR0Hn)
+var sFSEu = f("PoolId", &iBs6C, nil, nil, ks, &eFSEu)
+var sBSJG = f("TapeSizeInBytes", &idHc6, nil, nil, kl, &eBSJG)
+var sIZ8F = f("MinimumNumTapes", &iybx7, nil, nil, ki, &eIZ8F)
+var s1Ed9 = f("Worm", &i55Js, nil, nil, kz, &e1Ed9)
+var s8STy = s(&i8STy, &m8STy, nil, kL, &e8STy)
+var sTqL6 = f("member", &i8hdp, &m8hdp, nil, kT, &eTqL6)
+var sPtM6 = s(&iPtM6, &mPtM6, nil, ke, &ePtM6)
+var s3i94 = f("ALL_VERSIONS", &pUnit, nil, nil, kT, &e3i94)
+var sRvQ8 = f("EMERGENCY_VERSIONS_ONLY", &pUnit, nil, nil, kT, &eRvQ8)
+var sdVy4 = s(&idVy4, &mdVy4, nil, ke, &edVy4)
+var s3rtR = f("COMPLETE", &pUnit, nil, nil, kT, &e3rtR)
+var sjrCj = f("FAILED", &pUnit, nil, nil, kT, &ejrCj)
+var sJxb8 = f("PENDING", &pUnit, nil, nil, kT, &eJxb8)
+var sPkiH = s(&iPkiH, nil, nil, kl, &ePkiH)
+var sDNBc = s(&iDNBc, &mDNBc, nil, kT, &eDNBc)
+var s4E93 = f("StartHourOfDay", &iHTLy, nil, nil, ki, &e4E93)
+var st0WN = f("StartMinuteOfHour", &i4m6g, nil, nil, ki, &et0WN)
+var sZ1U6 = f("EndHourOfDay", &iHTLy, nil, nil, ki, &eZ1U6)
+var sJmEV = f("EndMinuteOfHour", &i4m6g, nil, nil, ki, &eJmEV)
+var sEEQa = f("DaysOfWeek", &i7jDs, &m7jDs, nil, kL, &eEEQa)
+var s4s8Z = f("AverageUploadRateLimitInBitsPerSec", &iJlWv, nil, nil, kl, &e4s8Z)
+var sV7b0 = f("AverageDownloadRateLimitInBitsPerSec", &iPkiH, nil, nil, kl, &eV7b0)
+var sYNJM = s(&iYNJM, &mYNJM, nil, kL, &eYNJM)
+var saCSN = f("member", &iDNBc, &mDNBc, nil, kT, &eaCSN)
+var sKht0 = s(&iKht0, nil, nil, ks, &eKht0)
+var sJlWv = s(&iJlWv, nil, nil, kl, &eJlWv)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var s55Js = s(&i55Js, nil, nil, kz, &e55Js)
+var sCzhE = s(&iCzhE, &mCzhE, nil, kT, &eCzhE)
+var s1Yke = f("CacheStaleTimeoutInSeconds", &iI0rT, nil, nil, ki, &e1Yke)
+var stLA6 = s(&itLA6, &mtLA6, nil, kT, &etLA6)
+var snhWx = f("VolumeARN", &iu9uF, nil, nil, ks, &enhWx)
+var spniV = f("VolumeId", &iGHAY, nil, nil, ks, &epniV)
+var sh4FO = f("VolumeType", &iQ9Fg, nil, nil, ks, &eh4FO)
+var sWqMt = f("VolumeStatus", &iDg8s, nil, nil, ks, &eWqMt)
+var sTADt = f("VolumeAttachmentStatus", &i5hx3, nil, nil, ks, &eTADt)
+var sPtDO = f("VolumeSizeInBytes", &ihHyw, nil, nil, kl, &ePtDO)
+var sUn1N = f("VolumeProgress", &iS5Cm, nil, nil, kx, &eUn1N)
+var sKQfl = f("SourceSnapshotId", &iTo43, nil, nil, ks, &eKQfl)
+var sWVtW = f("VolumeiSCSIAttributes", &iVMXj, &mVMXj, nil, kT, &eWVtW)
+var svpyK = f("CreatedDate", &ic7AD, nil, nil, kt, &evpyK)
+var s60Kx = f("VolumeUsedInBytes", &iP500, nil, nil, kl, &e60Kx)
+var sKTrX = f("KMSKey", &isis7, nil, nil, ks, &eKTrX)
+var smzN2 = f("TargetName", &iIqqO, nil, nil, ks, &emzN2)
+var sppL5 = s(&ippL5, &mppL5, nil, kL, &eppL5)
+var s29Wk = f("member", &itLA6, &mtLA6, nil, kT, &e29Wk)
+var sb5Ac = s(&ib5Ac, nil, nil, ks, &eb5Ac)
+var s94oG = s(&i94oG, &m94oG, nil, kT, &e94oG)
+var szmLt = f("Name", &iKk82, &mKk82, nil, ke, &ezmLt)
+var swIkE = f("Values", &isP5y, &msP5y, nil, kL, &ewIkE)
+var sYCpp = s(&iYCpp, &mYCpp, nil, kL, &eYCpp)
+var syeRn = f("member", &i94oG, &m94oG, nil, kT, &eyeRn)
+var sKk82 = s(&iKk82, &mKk82, nil, ke, &eKk82)
+var stzYG = f("UploadState", &pUnit, nil, nil, kT, &etzYG)
+var sPC8j = f("UploadFailureReason", &pUnit, nil, nil, kT, &ePC8j)
+var szEM0 = s(&izEM0, nil, nil, ks, &ezEM0)
+var ssP5y = s(&isP5y, &msP5y, nil, kL, &esP5y)
+var sEovk = f("member", &izEM0, nil, nil, ks, &eEovk)
+var sbqR1 = s(&ibqR1, &mbqR1, nil, kT, &ebqR1)
+var sLEXO = f("CacheReportARN", &ib5Ac, nil, nil, ks, &eLEXO)
+var sKEOo = f("CacheReportStatus", &ia9d7, &ma9d7, nil, ke, &eKEOo)
+var seO4t = f("ReportCompletionPercent", &iW6AH, nil, nil, ki, &eeO4t)
+var sk5ZV = f("EndTime", &ilmv1, nil, nil, kt, &ek5ZV)
+var sbEBY = f("Role", &iNK8M, nil, nil, ks, &ebEBY)
+var s8e8k = f("FileShareARN", &iaJtd, nil, nil, ks, &e8e8k)
+var s34Ss = f("LocationARN", &iylUp, nil, nil, ks, &e34Ss)
+var soPbn = f("StartTime", &ilmv1, nil, nil, kt, &eoPbn)
+var sls7J = f("InclusionFilters", &iYCpp, &mYCpp, nil, kL, &els7J)
+var s05Qg = f("ExclusionFilters", &iYCpp, &mYCpp, nil, kL, &e05Qg)
+var slkNo = f("ReportName", &iSh8m, nil, nil, ks, &elkNo)
+var sOaEQ = f("Tags", &ioKcR, &moKcR, nil, kL, &eOaEQ)
+var s1AGH = s(&i1AGH, &m1AGH, nil, kL, &e1AGH)
+var sA3qi = f("member", &ibqR1, &mbqR1, nil, kT, &eA3qi)
+var sSh8m = s(&iSh8m, nil, nil, ks, &eSh8m)
+var sa9d7 = s(&ia9d7, &ma9d7, nil, ke, &ea9d7)
+var sgrGh = f("IN_PROGRESS", &pUnit, nil, nil, kT, &egrGh)
+var smbj4 = f("COMPLETED", &pUnit, nil, nil, kT, &embj4)
+var s5gzn = f("CANCELED", &pUnit, nil, nil, kT, &e5gzn)
+var s5mQT = f("FAILED", &pUnit, nil, nil, kT, &e5mQT)
+var sLrER = f("ERROR", &pUnit, nil, nil, kT, &eLrER)
+var sI0rT = s(&iI0rT, nil, nil, ki, &eI0rT)
+var s0ANT = s(&i0ANT, &m0ANT, nil, ke, &e0ANT)
+var s1tGb = f("ClientSpecified", &pUnit, nil, nil, kT, &e1tGb)
+var sBedD = f("CaseSensitive", &pUnit, nil, nil, kT, &eBedD)
+var shEWf = s(&ihEWf, &mhEWf, nil, kL, &ehEWf)
+var sJIVR = f("member", &iglKv, &mglKv, nil, kT, &eJIVR)
+var sglKv = s(&iglKv, &mglKv, nil, kT, &eglKv)
+var sVY0y = f("TargetARN", &iorBB, nil, nil, ks, &eVY0y)
+var sKWUu = f("SecretToAuthenticateInitiator", &i2RfJ, nil, &t2, ks, &eKWUu)
+var s9G8m = f("InitiatorName", &io8cK, nil, nil, ks, &e9G8m)
+var s7TIb = f("SecretToAuthenticateTarget", &i2RfJ, nil, &t2, ks, &e7TIb)
+var s2RfJ = s(&i2RfJ, nil, &t3, ks, &e2RfJ)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sz5GV = s(&iz5GV, nil, nil, ks, &ez5GV)
+var sc7AD = s(&ic7AD, nil, nil, kt, &ec7AD)
+var shLl0 = s(&ihLl0, nil, nil, ki, &ehLl0)
+var sSzxP = s(&iSzxP, nil, nil, ki, &eSzxP)
+var s7jDs = s(&i7jDs, &m7jDs, nil, kL, &e7jDs)
+var sSoAZ = f("member", &iSzxP, nil, nil, ki, &eSoAZ)
+var sRGoq = s(&iRGoq, nil, nil, ks, &eRGoq)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sTGlh = s(&iTGlh, &mTGlh, nil, kT, &eTGlh)
+var sbhgB = f("TargetARN", &iorBB, nil, nil, ks, &ebhgB)
+var shD7u = f("NetworkInterfaceId", &igh5O, nil, nil, ks, &ehD7u)
+var swXgv = f("NetworkInterfacePort", &iEd6S, nil, nil, ki, &ewXgv)
+var sJXM0 = f("ChapEnabled", &i55Js, nil, nil, kz, &eJXM0)
+var sXXs2 = s(&iXXs2, nil, nil, ks, &eXXs2)
+var s5Z49 = s(&i5Z49, &m5Z49, nil, kT, &e5Z49)
+var s5LEZ = f("DiskId", &isB5R, nil, nil, ks, &e5LEZ)
+var sDQPu = f("DiskPath", &i3cUl, nil, nil, ks, &eDQPu)
+var sKdeV = f("DiskNode", &i3cUl, nil, nil, ks, &eKdeV)
+var sNXpO = f("DiskStatus", &i3cUl, nil, nil, ks, &eNXpO)
+var spq9X = f("DiskSizeInBytes", &ihHyw, nil, nil, kl, &epq9X)
+var s8VKJ = f("DiskAllocationType", &iolYN, nil, nil, ks, &e8VKJ)
+var sOTpD = f("DiskAllocationResource", &i3cUl, nil, nil, ks, &eOTpD)
+var sdFzo = f("DiskAttributeList", &iiE0X, &miE0X, nil, kL, &edFzo)
+var solYN = s(&iolYN, nil, nil, ks, &eolYN)
+var seg7R = s(&ieg7R, nil, nil, ks, &eeg7R)
+var siE0X = s(&iiE0X, &miE0X, nil, kL, &eiE0X)
+var swRi9 = f("member", &ieg7R, nil, nil, ks, &ewRi9)
+var ssB5R = s(&isB5R, nil, nil, ks, &esB5R)
+var sIBlK = s(&iIBlK, &mIBlK, nil, kL, &eIBlK)
+var snn8W = f("member", &isB5R, nil, nil, ks, &enn8W)
+var sG7xR = s(&iG7xR, &mG7xR, nil, kL, &eG7xR)
+var sV0xM = f("member", &i5Z49, &m5Z49, nil, kT, &eV0xM)
+var siw0s = s(&iiw0s, nil, nil, ks, &eiw0s)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var sjobo = s(&ijobo, nil, nil, ks, &ejobo)
+var sEUcq = s(&iEUcq, nil, &t3, ks, &eEUcq)
+var sSaLE = s(&iSaLE, nil, nil, kx, &eSaLE)
+var sS5Cm = s(&iS5Cm, nil, nil, kx, &eS5Cm)
+var sAj5p = s(&iAj5p, nil, nil, ks, &eAj5p)
+var swcBe = s(&iwcBe, nil, nil, ks, &ewcBe)
+var sg8Uk = s(&ig8Uk, &mg8Uk, nil, ke, &eg8Uk)
+var sCPCN = f("SseS3", &pUnit, nil, nil, kT, &eCPCN)
+var ssRla = f("SseKms", &pUnit, nil, nil, kT, &esRla)
+var s6248 = f("DsseKms", &pUnit, nil, nil, kT, &e6248)
+var sDndr = s(&iDndr, &mDndr, nil, kT, &eDndr)
+var sNWEq = f("IpAddresses", &ijQu3, &mjQu3, nil, kL, &eNWEq)
+var sbeVk = s(&ibeVk, nil, nil, ks, &ebeVk)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var sw1uL = f("ActivationKeyExpired", &pUnit, nil, nil, kT, &ew1uL)
+var s6LIv = f("ActivationKeyInvalid", &pUnit, nil, nil, kT, &e6LIv)
+var sOVal = f("ActivationKeyNotFound", &pUnit, nil, nil, kT, &eOVal)
+var sh0UX = f("GatewayInternalError", &pUnit, nil, nil, kT, &eh0UX)
+var sTTn5 = f("GatewayNotConnected", &pUnit, nil, nil, kT, &eTTn5)
+var srOZQ = f("GatewayNotFound", &pUnit, nil, nil, kT, &erOZQ)
+var sApYj = f("GatewayProxyNetworkConnectionBusy", &pUnit, nil, nil, kT, &eApYj)
+var sNd7B = f("AuthenticationFailure", &pUnit, nil, nil, kT, &eNd7B)
+var svWJb = f("BandwidthThrottleScheduleNotFound", &pUnit, nil, nil, kT, &evWJb)
+var saG1O = f("Blocked", &pUnit, nil, nil, kT, &eaG1O)
+var sluYu = f("CannotExportSnapshot", &pUnit, nil, nil, kT, &eluYu)
+var stwQV = f("ChapCredentialNotFound", &pUnit, nil, nil, kT, &etwQV)
+var s4Rzt = f("DiskAlreadyAllocated", &pUnit, nil, nil, kT, &e4Rzt)
+var se7II = f("DiskDoesNotExist", &pUnit, nil, nil, kT, &ee7II)
+var sJQLQ = f("DiskSizeGreaterThanVolumeMaxSize", &pUnit, nil, nil, kT, &eJQLQ)
+var szzvh = f("DiskSizeLessThanVolumeSize", &pUnit, nil, nil, kT, &ezzvh)
+var seb4z = f("DiskSizeNotGigAligned", &pUnit, nil, nil, kT, &eeb4z)
+var srRqe = f("DuplicateCertificateInfo", &pUnit, nil, nil, kT, &erRqe)
+var swjUu = f("DuplicateSchedule", &pUnit, nil, nil, kT, &ewjUu)
+var s0D4r = f("EndpointNotFound", &pUnit, nil, nil, kT, &e0D4r)
+var savUb = f("IAMNotSupported", &pUnit, nil, nil, kT, &eavUb)
+var sAEkC = f("InitiatorInvalid", &pUnit, nil, nil, kT, &eAEkC)
+var socfP = f("InitiatorNotFound", &pUnit, nil, nil, kT, &eocfP)
+var s3g77 = f("InternalError", &pUnit, nil, nil, kT, &e3g77)
+var sjrNv = f("InvalidGateway", &pUnit, nil, nil, kT, &ejrNv)
+var s7bov = f("InvalidEndpoint", &pUnit, nil, nil, kT, &e7bov)
+var sAdYU = f("InvalidParameters", &pUnit, nil, nil, kT, &eAdYU)
+var sdVwg = f("InvalidSchedule", &pUnit, nil, nil, kT, &edVwg)
+var s2aTQ = f("LocalStorageLimitExceeded", &pUnit, nil, nil, kT, &e2aTQ)
+var s7cHP = f("LunAlreadyAllocated_", &pUnit, nil, nil, kT, &e7cHP)
+var ssWRk = f("LunInvalid", &pUnit, nil, nil, kT, &esWRk)
+var sL08d = f("JoinDomainInProgress", &pUnit, nil, nil, kT, &eL08d)
+var s24XY = f("LdapsCertificateExpired", &pUnit, nil, nil, kT, &e24XY)
+var sAsCU = f("LdapsCertificateInvalid", &pUnit, nil, nil, kT, &eAsCU)
+var sgDOU = f("LdapsCertificateNotFound", &pUnit, nil, nil, kT, &egDOU)
+var sLP13 = f("MaximumContentLengthExceeded", &pUnit, nil, nil, kT, &eLP13)
+var sTdh6 = f("MaximumTapeCartridgeCountExceeded", &pUnit, nil, nil, kT, &eTdh6)
+var sTK8k = f("MaximumVolumeCountExceeded", &pUnit, nil, nil, kT, &eTK8k)
+var sBkOx = f("NetworkConfigurationChanged", &pUnit, nil, nil, kT, &eBkOx)
+var sOcz1 = f("NoDisksAvailable", &pUnit, nil, nil, kT, &eOcz1)
+var sAhOP = f("NotImplemented", &pUnit, nil, nil, kT, &eAhOP)
+var shTDs = f("NotSupported", &pUnit, nil, nil, kT, &ehTDs)
+var swS8d = f("OperationAborted", &pUnit, nil, nil, kT, &ewS8d)
+var snB37 = f("OutdatedGateway", &pUnit, nil, nil, kT, &enB37)
+var sFJS8 = f("ParametersNotImplemented", &pUnit, nil, nil, kT, &eFJS8)
+var stpcH = f("RegionInvalid", &pUnit, nil, nil, kT, &etpcH)
+var sVcL7 = f("RequestTimeout", &pUnit, nil, nil, kT, &eVcL7)
+var szvx5 = f("ServiceUnavailable", &pUnit, nil, nil, kT, &ezvx5)
+var sJp9k = f("SnapshotDeleted", &pUnit, nil, nil, kT, &eJp9k)
+var sx97u = f("SnapshotIdInvalid", &pUnit, nil, nil, kT, &ex97u)
+var sWL7a = f("SnapshotInProgress", &pUnit, nil, nil, kT, &eWL7a)
+var sJvKF = f("SnapshotNotFound", &pUnit, nil, nil, kT, &eJvKF)
+var sjz86 = f("SnapshotScheduleNotFound", &pUnit, nil, nil, kT, &ejz86)
+var sIc86 = f("StagingAreaFull", &pUnit, nil, nil, kT, &eIc86)
+var sVB6b = f("StorageFailure", &pUnit, nil, nil, kT, &eVB6b)
+var slLMZ = f("TapeCartridgeNotFound", &pUnit, nil, nil, kT, &elLMZ)
+var sH0qn = f("TargetAlreadyExists", &pUnit, nil, nil, kT, &eH0qn)
+var slTXx = f("TargetInvalid", &pUnit, nil, nil, kT, &elTXx)
+var s8B3F = f("TargetNotFound", &pUnit, nil, nil, kT, &e8B3F)
+var sxWts = f("UnauthorizedOperation", &pUnit, nil, nil, kT, &exWts)
+var siU4G = f("VolumeAlreadyExists", &pUnit, nil, nil, kT, &eiU4G)
+var syvyV = f("VolumeIdInvalid", &pUnit, nil, nil, kT, &eyvyV)
+var sV4EP = f("VolumeInUse", &pUnit, nil, nil, kT, &eV4EP)
+var sGrtw = f("VolumeNotFound", &pUnit, nil, nil, kT, &eGrtw)
+var sHxJj = f("VolumeNotReady", &pUnit, nil, nil, kT, &eHxJj)
+var s0B2B = s(&i0B2B, &m0B2B, nil, kM, &e0B2B)
+var sYzMF = f("key", &i3cUl, nil, nil, ks, &eYzMF)
+var s3E4s = f("value", &i3cUl, nil, nil, ks, &e3E4s)
+var saJtd = s(&iaJtd, nil, nil, ks, &eaJtd)
+var syYRg = s(&iyYRg, &myYRg, nil, kL, &eyYRg)
+var sDJzi = f("member", &iaJtd, nil, nil, ks, &eDJzi)
+var sjxPk = s(&ijxPk, &mjxPk, nil, kL, &ejxPk)
+var suMRO = f("member", &iP30P, nil, nil, ks, &euMRO)
+var se19j = s(&ie19j, nil, nil, ks, &ee19j)
+var sgsWP = s(&igsWP, &mgsWP, nil, kT, &egsWP)
+var srYiv = f("FileShareType", &i3GCn, &m3GCn, nil, ke, &erYiv)
+var s3u47 = f("FileShareARN", &iaJtd, nil, nil, ks, &e3u47)
+var s7INB = f("FileShareId", &ie19j, nil, nil, ks, &e7INB)
+var sIK75 = f("FileShareStatus", &irRQg, nil, nil, ks, &eIK75)
+var scf1c = f("GatewayARN", &ipeGL, nil, nil, ks, &ecf1c)
+var s7o9s = s(&i7o9s, &m7o9s, nil, kL, &e7o9s)
+var suhbG = f("member", &igsWP, &mgsWP, nil, kT, &euhbG)
+var sBBo3 = s(&iBBo3, nil, nil, ks, &eBBo3)
+var srRQg = s(&irRQg, nil, nil, ks, &erRQg)
+var s3GCn = s(&i3GCn, &m3GCn, nil, ke, &e3GCn)
+var sLYpQ = f("NFS", &pUnit, nil, nil, kT, &eLYpQ)
+var sQxqO = f("SMB", &pUnit, nil, nil, kT, &eQxqO)
+var sgmt6 = s(&igmt6, nil, nil, ks, &egmt6)
+var snUDn = s(&inUDn, &mnUDn, nil, kL, &enUDn)
+var sk01K = f("member", &igmt6, nil, nil, ks, &ek01K)
+var sqW53 = s(&iqW53, nil, nil, ks, &eqW53)
+var sZ4fU = s(&iZ4fU, &mZ4fU, nil, kT, &eZ4fU)
+var svlA3 = f("FileSystemAssociationARN", &igmt6, nil, nil, ks, &evlA3)
+var sok4U = f("LocationARN", &iyxh8, nil, nil, ks, &eok4U)
+var sk51F = f("FileSystemAssociationStatus", &iP8fD, nil, nil, ks, &ek51F)
+var sowLa = f("AuditDestinationARN", &ilFLg, nil, nil, ks, &eowLa)
+var sLORB = f("GatewayARN", &ipeGL, nil, nil, ks, &eLORB)
+var snu7h = f("Tags", &ioKcR, &moKcR, nil, kL, &enu7h)
+var sU52i = f("CacheAttributes", &iCzhE, &mCzhE, nil, kT, &eU52i)
+var sQYuR = f("EndpointNetworkConfiguration", &iDndr, &mDndr, nil, kT, &eQYuR)
+var sMMTL = f("FileSystemAssociationStatusDetails", &i4HHT, &m4HHT, nil, kL, &eMMTL)
+var sVLol = s(&iVLol, &mVLol, nil, kL, &eVLol)
+var sBDZl = f("member", &iZ4fU, &mZ4fU, nil, kT, &eBDZl)
+var sP8fD = s(&iP8fD, nil, nil, ks, &eP8fD)
+var sm9NX = s(&im9NX, &mm9NX, nil, kT, &em9NX)
+var sPpFN = f("ErrorCode", &i8O3f, nil, nil, ks, &ePpFN)
+var s4HHT = s(&i4HHT, &m4HHT, nil, kL, &e4HHT)
+var szuL5 = f("member", &im9NX, &mm9NX, nil, kT, &ezuL5)
+var scH9E = s(&icH9E, &mcH9E, nil, kT, &ecH9E)
+var sxKo4 = f("FileSystemAssociationId", &iqW53, nil, nil, ks, &exKo4)
+var s6Rsp = f("FileSystemAssociationARN", &igmt6, nil, nil, ks, &e6Rsp)
+var sEEFV = f("FileSystemAssociationStatus", &iP8fD, nil, nil, ks, &eEEFV)
+var smrv8 = f("GatewayARN", &ipeGL, nil, nil, ks, &emrv8)
+var sHXEp = s(&iHXEp, &mHXEp, nil, kL, &eHXEp)
+var sMxiE = f("member", &icH9E, &mcH9E, nil, kT, &eMxiE)
+var s8O3f = s(&i8O3f, nil, nil, ks, &e8O3f)
+var syxh8 = s(&iyxh8, nil, nil, ks, &eyxh8)
+var sqc6N = s(&iqc6N, nil, nil, ks, &eqc6N)
+var sfZWc = s(&ifZWc, &mfZWc, nil, kL, &efZWc)
+var sQMTr = f("member", &iqc6N, nil, nil, ks, &eQMTr)
+var speGL = s(&ipeGL, nil, nil, ks, &epeGL)
+var sMZKy = s(&iMZKy, &mMZKy, nil, ke, &eMZKy)
+var sNN68 = f("Small", &pUnit, nil, nil, kT, &eNN68)
+var scVuc = f("Medium", &pUnit, nil, nil, kT, &ecVuc)
+var sNuV2 = f("Large", &pUnit, nil, nil, kT, &eNuV2)
+var sILXb = s(&iILXb, nil, nil, ks, &eILXb)
+var sfoNV = s(&ifoNV, &mfoNV, nil, kT, &efoNV)
+var sH9OD = f("GatewayId", &iILXb, nil, nil, ks, &eH9OD)
+var s9L44 = f("GatewayARN", &ipeGL, nil, nil, ks, &e9L44)
+var sj4pz = f("GatewayType", &i8NzP, nil, nil, ks, &ej4pz)
+var sGrhj = f("GatewayOperationalState", &i9SAX, nil, nil, ks, &eGrhj)
+var sBt92 = f("GatewayName", &i3cUl, nil, nil, ks, &eBt92)
+var soDJf = f("Ec2InstanceId", &iAj5p, nil, nil, ks, &eoDJf)
+var syHEz = f("Ec2InstanceRegion", &iwcBe, nil, nil, ks, &eyHEz)
+var sgyQC = f("HostEnvironment", &i6SCP, &m6SCP, nil, ke, &egyQC)
+var sVLrv = f("HostEnvironmentId", &i0Qpj, nil, nil, ks, &eVLrv)
+var s14ge = f("DeprecationDate", &iRGoq, nil, nil, ks, &e14ge)
+var seqwu = f("SoftwareVersion", &i8plX, nil, nil, ks, &eeqwu)
+var sbxsa = s(&ibxsa, nil, nil, ks, &ebxsa)
+var sSNE3 = s(&iSNE3, &mSNE3, nil, kL, &eSNE3)
+var svlbv = f("member", &ii8co, &mi8co, &t2, kT, &evlbv)
+var s9SAX = s(&i9SAX, nil, nil, ks, &e9SAX)
+var s7koH = s(&i7koH, &m7koH, nil, kL, &e7koH)
+var sORnr = f("member", &ifoNV, &mfoNV, nil, kT, &eORnr)
+var sJEjh = s(&iJEjh, nil, nil, ks, &eJEjh)
+var sOHla = s(&iOHla, nil, nil, ks, &eOHla)
+var s8NzP = s(&i8NzP, nil, nil, ks, &e8NzP)
+var sNw6I = s(&iNw6I, nil, nil, ks, &eNw6I)
+var s6SCP = s(&i6SCP, &m6SCP, nil, ke, &e6SCP)
+var sydTp = f("VMWARE", &pUnit, nil, nil, kT, &eydTp)
+var sEm8h = f("HYPER_V", &pUnit, nil, nil, kT, &eEm8h)
+var stIXk = f("EC2", &pUnit, nil, nil, kT, &etIXk)
+var sg3aL = f("KVM", &pUnit, nil, nil, kT, &eg3aL)
+var spwGG = f("OTHER", &pUnit, nil, nil, kT, &epwGG)
+var sxKaH = f("SNOWBALL", &pUnit, nil, nil, kT, &exKaH)
+var s0Qpj = s(&i0Qpj, nil, nil, ks, &e0Qpj)
+var stN3x = s(&itN3x, &mtN3x, nil, kL, &etN3x)
+var skF6M = f("member", &iNw6I, nil, nil, ks, &ekF6M)
+var sHTLy = s(&iHTLy, nil, nil, ki, &eHTLy)
+var srQAq = s(&irQAq, nil, nil, ks, &erQAq)
+var sefZc = s(&iefZc, &mefZc, nil, kL, &eefZc)
+var soYxn = f("member", &irQAq, nil, nil, ks, &eoYxn)
+var sEd6S = s(&iEd6S, nil, nil, ki, &eEd6S)
+var sz2Rg = s(&iz2Rg, &mz2Rg, &t4, kT, &ez2Rg)
+var s0HNz = f("message", &i3cUl, nil, nil, ks, &e0HNz)
+var sEcOt = f("error", &i2nXH, &m2nXH, nil, kT, &eEcOt)
+var sAdvW = s(&iAdvW, &mAdvW, &t5, kT, &eAdvW)
+var s9mTo = f("message", &i3cUl, nil, nil, ks, &e9mTo)
+var swOgH = f("error", &i2nXH, &m2nXH, nil, kT, &ewOgH)
+var sjQu3 = s(&ijQu3, &mjQu3, nil, kL, &ejQu3)
+var sAHMj = f("member", &iiJXs, nil, nil, ks, &eAHMj)
+var siJXs = s(&iiJXs, nil, nil, ks, &eiJXs)
+var sP30P = s(&iP30P, nil, nil, ks, &eP30P)
+var so8cK = s(&io8cK, nil, nil, ks, &eo8cK)
+var ssis7 = s(&isis7, nil, nil, ks, &esis7)
+var sgUk1 = s(&igUk1, nil, nil, ks, &egUk1)
+var sQZQk = s(&iQZQk, nil, &t3, ks, &eQZQk)
+var sot4r = s(&iot4r, &mot4r, nil, ke, &eot4r)
+var s1one = f("LDAP", &pUnit, nil, nil, kT, &e1one)
+var s5DyF = f("LDAPS", &pUnit, nil, nil, kT, &e5DyF)
+var srAp2 = s(&irAp2, nil, &t3, ks, &erAp2)
+var sylUp = s(&iylUp, nil, nil, ks, &eylUp)
+var shHyw = s(&ihHyw, nil, nil, kl, &ehHyw)
+var sPJ8K = s(&iPJ8K, nil, nil, ks, &ePJ8K)
+var svyFw = s(&ivyFw, nil, nil, ks, &evyFw)
+var sybx7 = s(&iybx7, nil, nil, ki, &eybx7)
+var s4m6g = s(&i4m6g, nil, nil, ki, &e4m6g)
+var si8co = s(&ii8co, &mi8co, &t3, kT, &ei8co)
+var sGk3O = f("Ipv4Address", &i3cUl, nil, nil, ks, &eGk3O)
+var s5ady = f("MacAddress", &i3cUl, nil, nil, ks, &e5ady)
+var slM6w = f("Ipv6Address", &i3cUl, nil, nil, ks, &elM6w)
+var sgh5O = s(&igh5O, nil, nil, ks, &egh5O)
+var stv2z = s(&itv2z, nil, nil, ks, &etv2z)
+var sq7sS = s(&iq7sS, &mq7sS, nil, kT, &eq7sS)
+var sIlcL = f("FileMode", &iIEAP, nil, nil, ks, &eIlcL)
+var s8nWT = f("DirectoryMode", &iIEAP, nil, nil, ks, &e8nWT)
+var suLHk = f("GroupId", &i4E6D, nil, nil, kl, &euLHk)
+var sIE1z = f("OwnerId", &i4E6D, nil, nil, kl, &eIE1z)
+var s53Kf = s(&i53Kf, &m53Kf, nil, kT, &e53Kf)
+var slOlU = f("NFSFileShareDefaults", &iq7sS, &mq7sS, nil, kT, &elOlU)
+var sOQ7N = f("FileShareARN", &iaJtd, nil, nil, ks, &eOQ7N)
+var s3ozP = f("FileShareId", &ie19j, nil, nil, ks, &e3ozP)
+var sDPM6 = f("FileShareStatus", &irRQg, nil, nil, ks, &eDPM6)
+var sucbL = f("GatewayARN", &ipeGL, nil, nil, ks, &eucbL)
+var skMUa = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &ekMUa)
+var sa2GF = f("KMSEncrypted", &i55Js, nil, nil, kz, &ea2GF)
+var srNCJ = f("KMSKey", &isis7, nil, nil, ks, &erNCJ)
+var s7ZeR = f("Path", &i4gAu, nil, nil, ks, &e7ZeR)
+var scr0U = f("Role", &iNK8M, nil, nil, ks, &ecr0U)
+var swikb = f("LocationARN", &iylUp, nil, nil, ks, &ewikb)
+var saMoW = f("DefaultStorageClass", &ir63e, nil, nil, ks, &eaMoW)
+var seeyW = f("ObjectACL", &izxmb, &mzxmb, nil, ke, &eeeyW)
+var s6vi8 = f("ClientList", &ijxPk, &mjxPk, nil, kL, &e6vi8)
+var sFPmr = f("Squash", &iuIwy, nil, nil, ks, &eFPmr)
+var ssGqc = f("ReadOnly", &iQ92R, nil, nil, kz, &esGqc)
+var s5a9Z = f("GuessMIMETypeEnabled", &iQ92R, nil, nil, kz, &e5a9Z)
+var soN0N = f("RequesterPays", &iQ92R, nil, nil, kz, &eoN0N)
+var sF0Vd = f("Tags", &ioKcR, &moKcR, nil, kL, &eF0Vd)
+var siIh6 = f("FileShareName", &iBBo3, nil, nil, ks, &eiIh6)
+var sQAJI = f("CacheAttributes", &iCzhE, &mCzhE, nil, kT, &eQAJI)
+var siyoH = f("NotificationPolicy", &izhEo, nil, nil, ks, &eiyoH)
+var sWFln = f("VPCEndpointDNSName", &iiw0s, nil, nil, ks, &eWFln)
+var syagt = f("BucketRegion", &iqyN6, nil, nil, ks, &eyagt)
+var sDryw = f("AuditDestinationARN", &ilFLg, nil, nil, ks, &eDryw)
+var s1ja2 = s(&i1ja2, &m1ja2, nil, kL, &e1ja2)
+var sdcQr = f("member", &i53Kf, &m53Kf, nil, kT, &edcQr)
+var sGDHb = s(&iGDHb, nil, nil, ks, &eGDHb)
+var szhEo = s(&izhEo, nil, nil, ks, &ezhEo)
+var s5WTp = s(&i5WTp, nil, nil, ki, &e5WTp)
+var szxmb = s(&izxmb, &mzxmb, nil, ke, &ezxmb)
+var sfmpw = f("private", &pUnit, nil, nil, kT, &efmpw)
+var sxZEC = f("public_read", &pUnit, nil, nil, kT, &exZEC)
+var sqdeK = f("public_read_write", &pUnit, nil, nil, kT, &eqdeK)
+var s1KpJ = f("authenticated_read", &pUnit, nil, nil, kT, &e1KpJ)
+var sQiiE = f("bucket_owner_read", &pUnit, nil, nil, kT, &eQiiE)
+var sdYAx = f("bucket_owner_full_control", &pUnit, nil, nil, kT, &edYAx)
+var s1F79 = f("aws_exec_read", &pUnit, nil, nil, kT, &e1F79)
+var soxxJ = s(&ioxxJ, nil, nil, ks, &eoxxJ)
+var s4gAu = s(&i4gAu, nil, nil, ks, &e4gAu)
+var s4E6D = s(&i4E6D, nil, nil, kl, &e4E6D)
+var sIEAP = s(&iIEAP, nil, nil, ks, &eIEAP)
+var sXMla = s(&iXMla, nil, nil, ks, &eXMla)
+var sI0Mg = s(&iI0Mg, &mI0Mg, nil, kL, &eI0Mg)
+var su9lA = f("member", &iXMla, nil, nil, ks, &eu9lA)
+var sBs6C = s(&iBs6C, nil, nil, ks, &eBs6C)
+var sD42d = s(&iD42d, &mD42d, nil, kT, &eD42d)
+var sXjtZ = f("PoolARN", &iXMla, nil, nil, ks, &eXjtZ)
+var s1CCz = f("PoolName", &iENRl, nil, nil, ks, &e1CCz)
+var sBOFv = f("StorageClass", &ijPIW, &mjPIW, nil, ke, &eBOFv)
+var s3cAG = f("RetentionLockType", &iLAP9, &mLAP9, nil, ke, &e3cAG)
+var skbMM = f("RetentionLockTimeInDays", &ixTfK, nil, nil, ki, &ekbMM)
+var sbp1Z = f("PoolStatus", &iVxrk, &mVxrk, nil, ke, &ebp1Z)
+var sWiyX = s(&iWiyX, &mWiyX, nil, kL, &eWiyX)
+var sqUdw = f("member", &iD42d, &mD42d, nil, kT, &eqUdw)
+var sENRl = s(&iENRl, nil, nil, ks, &eENRl)
+var sVxrk = s(&iVxrk, &mVxrk, nil, ke, &eVxrk)
+var spvuK = f("ACTIVE", &pUnit, nil, nil, kT, &epvuK)
+var sR5Fb = f("DELETED", &pUnit, nil, nil, kT, &eR5Fb)
+var sZtoR = s(&iZtoR, nil, nil, ki, &eZtoR)
+var syDc4 = s(&iyDc4, nil, nil, ki, &eyDc4)
+var sqyN6 = s(&iqyN6, nil, nil, ks, &eqyN6)
+var sW6AH = s(&iW6AH, nil, nil, ki, &eW6AH)
+var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
+var sxTfK = s(&ixTfK, nil, nil, ki, &exTfK)
+var sLAP9 = s(&iLAP9, &mLAP9, nil, ke, &eLAP9)
+var spAIP = f("COMPLIANCE", &pUnit, nil, nil, kT, &epAIP)
+var sswYm = f("GOVERNANCE", &pUnit, nil, nil, kT, &eswYm)
+var sMKwa = f("NONE", &pUnit, nil, nil, kT, &eMKwa)
+var sNK8M = s(&iNK8M, nil, nil, ks, &eNK8M)
+var sNGb3 = s(&iNGb3, &mNGb3, &t6, kT, &eNGb3)
+var sagyX = f("message", &i3cUl, nil, nil, ks, &eagyX)
+var sgpN4 = f("error", &i2nXH, &m2nXH, nil, kT, &egpN4)
+var sdJqE = s(&idJqE, &mdJqE, nil, kT, &edJqE)
+var slxX2 = f("FileShareARN", &iaJtd, nil, nil, ks, &elxX2)
+var sfiqC = f("FileShareId", &ie19j, nil, nil, ks, &efiqC)
+var sE5eR = f("FileShareStatus", &irRQg, nil, nil, ks, &eE5eR)
+var sGd11 = f("GatewayARN", &ipeGL, nil, nil, ks, &eGd11)
+var swlcO = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &ewlcO)
+var s4aj5 = f("KMSEncrypted", &i55Js, nil, nil, kz, &e4aj5)
+var sVdHu = f("KMSKey", &isis7, nil, nil, ks, &eVdHu)
+var scdIn = f("Path", &i4gAu, nil, nil, ks, &ecdIn)
+var svJIS = f("Role", &iNK8M, nil, nil, ks, &evJIS)
+var sTGRu = f("LocationARN", &iylUp, nil, nil, ks, &eTGRu)
+var sHJgY = f("DefaultStorageClass", &ir63e, nil, nil, ks, &eHJgY)
+var sxucC = f("ObjectACL", &izxmb, &mzxmb, nil, ke, &exucC)
+var sq6P2 = f("ReadOnly", &iQ92R, nil, nil, kz, &eq6P2)
+var s2Wqk = f("GuessMIMETypeEnabled", &iQ92R, nil, nil, kz, &e2Wqk)
+var sgZHc = f("RequesterPays", &iQ92R, nil, nil, kz, &egZHc)
+var sN7tt = f("SMBACLEnabled", &iQ92R, nil, nil, kz, &eN7tt)
+var s5yVA = f("AccessBasedEnumeration", &iQ92R, nil, nil, kz, &e5yVA)
+var slrM6 = f("AdminUserList", &iPeUI, &mPeUI, nil, kL, &elrM6)
+var sRZxo = f("ValidUserList", &iPeUI, &mPeUI, nil, kL, &eRZxo)
+var swghG = f("InvalidUserList", &iPeUI, &mPeUI, nil, kL, &ewghG)
+var sUaaY = f("AuditDestinationARN", &ilFLg, nil, nil, ks, &eUaaY)
+var skcz7 = f("Authentication", &i6Ofs, nil, nil, ks, &ekcz7)
+var srrt2 = f("CaseSensitivity", &i0ANT, &m0ANT, nil, ke, &errt2)
+var sf1L0 = f("Tags", &ioKcR, &moKcR, nil, kL, &ef1L0)
+var slwjW = f("FileShareName", &iBBo3, nil, nil, ks, &elwjW)
+var scVhL = f("CacheAttributes", &iCzhE, &mCzhE, nil, kT, &ecVhL)
+var spfE9 = f("NotificationPolicy", &izhEo, nil, nil, ks, &epfE9)
+var sRvDy = f("VPCEndpointDNSName", &iiw0s, nil, nil, ks, &eRvDy)
+var s9KRs = f("BucketRegion", &iqyN6, nil, nil, ks, &e9KRs)
+var sfrRy = f("OplocksEnabled", &iQ92R, nil, nil, kz, &efrRy)
+var sDLVQ = s(&iDLVQ, &mDLVQ, nil, kL, &eDLVQ)
+var sLBzZ = f("member", &idJqE, &mdJqE, nil, kT, &eLBzZ)
+var sDSU2 = s(&iDSU2, nil, &t3, ks, &eDSU2)
+var scFIV = s(&icFIV, &mcFIV, nil, kT, &ecFIV)
+var sUXrD = f("CommonName", &iYWMD, nil, nil, ks, &eUXrD)
+var szLgN = f("Issuer", &iYWMD, nil, nil, ks, &ezLgN)
+var sHU0t = f("ExpiresAt", &ilmv1, nil, nil, kt, &eHU0t)
+var sVypr = f("ImportedAt", &ilmv1, nil, nil, kt, &eVypr)
+var sAm22 = s(&iAm22, &mAm22, nil, kL, &eAm22)
+var sMqyO = f("member", &icFIV, &mcFIV, nil, kT, &eMqyO)
+var sYWMD = s(&iYWMD, nil, nil, ks, &eYWMD)
+var s0nI4 = s(&i0nI4, &m0nI4, nil, kT, &e0nI4)
+var s9xWB = f("Transport", &iot4r, &mot4r, nil, ke, &e9xWB)
+var sos4m = f("Certificates", &iAm22, &mAm22, nil, kL, &eos4m)
+var sfjhF = s(&ifjhF, &mfjhF, nil, kT, &efjhF)
+var s3MKR = f("GatewayAdmins", &iPeUI, &mPeUI, nil, kL, &e3MKR)
+var suc7z = s(&iuc7z, &muc7z, nil, ke, &euc7z)
+var sHkH3 = f("ClientSpecified", &pUnit, nil, nil, kT, &eHkH3)
+var sSpkG = f("MandatorySigning", &pUnit, nil, nil, kT, &eSpkG)
+var sJAnf = f("MandatoryEncryption", &pUnit, nil, nil, kT, &eJAnf)
+var szlh4 = f("MandatoryEncryptionNoAes128", &pUnit, nil, nil, kT, &ezlh4)
+var s1ZTR = s(&i1ZTR, nil, nil, ks, &e1ZTR)
+var sTo43 = s(&iTo43, nil, nil, ks, &eTo43)
+var snR8v = s(&inR8v, &mnR8v, nil, kT, &enR8v)
+var sUqUR = f("AutomaticUpdatePolicy", &iPtM6, &mPtM6, nil, ke, &eUqUR)
+var stdEZ = s(&itdEZ, nil, nil, ks, &etdEZ)
+var s8plX = s(&i8plX, nil, nil, ks, &e8plX)
+var suIwy = s(&iuIwy, nil, nil, ks, &euIwy)
+var sr63e = s(&ir63e, nil, nil, ks, &er63e)
+var s2nXH = s(&i2nXH, &m2nXH, nil, kT, &e2nXH)
+var sJevp = f("errorCode", &iqfQd, &mqfQd, nil, ke, &eJevp)
+var sCuCV = f("errorDetails", &i0B2B, &m0B2B, nil, kM, &eCuCV)
+var sL06p = s(&iL06p, &mL06p, nil, kT, &eL06p)
+var sFFFO = f("VolumeARN", &iu9uF, nil, nil, ks, &eFFFO)
+var svfh8 = f("VolumeId", &iGHAY, nil, nil, ks, &evfh8)
+var sFPYZ = f("VolumeType", &iQ9Fg, nil, nil, ks, &eFPYZ)
+var sqBVP = f("VolumeStatus", &iDg8s, nil, nil, ks, &eqBVP)
+var sCC9W = f("VolumeAttachmentStatus", &i5hx3, nil, nil, ks, &eCC9W)
+var sKOVs = f("VolumeSizeInBytes", &ihHyw, nil, nil, kl, &eKOVs)
+var srMbQ = f("VolumeProgress", &iS5Cm, nil, nil, kx, &erMbQ)
+var ssDZR = f("VolumeDiskId", &isB5R, nil, nil, ks, &esDZR)
+var sjjmC = f("SourceSnapshotId", &iTo43, nil, nil, ks, &ejjmC)
+var szKsr = f("PreservedExistingData", &i55Js, nil, nil, kz, &ezKsr)
+var sxRno = f("VolumeiSCSIAttributes", &iVMXj, &mVMXj, nil, kT, &exRno)
+var sAlvy = f("CreatedDate", &ic7AD, nil, nil, kt, &eAlvy)
+var sQc3n = f("VolumeUsedInBytes", &iP500, nil, nil, kl, &eQc3n)
+var sQwYM = f("KMSKey", &isis7, nil, nil, ks, &eQwYM)
+var s8hGI = f("TargetName", &iIqqO, nil, nil, ks, &e8hGI)
+var sb8r6 = s(&ib8r6, &mb8r6, nil, kL, &eb8r6)
+var sj4mf = f("member", &iL06p, &mL06p, nil, kT, &ej4mf)
+var s3cUl = s(&i3cUl, nil, nil, ks, &e3cUl)
+var sm9b3 = s(&im9b3, &mm9b3, nil, kL, &em9b3)
+var sYYzg = f("member", &iMZKy, &mMZKy, nil, ke, &eYYzg)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var s5Ijw = s(&i5Ijw, &m5Ijw, nil, kT, &e5Ijw)
+var s8b4u = f("TapeARN", &i16g6, nil, nil, ks, &e8b4u)
+var sleug = f("TapeBarcode", &iR9fS, nil, nil, ks, &eleug)
+var sqzKW = f("TapeCreatedDate", &ilmv1, nil, nil, kt, &eqzKW)
+var szkit = f("TapeSizeInBytes", &idHc6, nil, nil, kl, &ezkit)
+var sA8ar = f("TapeStatus", &ivBFj, nil, nil, ks, &eA8ar)
+var s6yTG = f("VTLDevice", &iHwTC, nil, nil, ks, &e6yTG)
+var sQm6g = f("Progress", &iS5Cm, nil, nil, kx, &eQm6g)
+var sPhoC = f("TapeUsedInBytes", &ijZQ6, nil, nil, kl, &ePhoC)
+var stmJJ = f("KMSKey", &isis7, nil, nil, ks, &etmJJ)
+var svU90 = f("PoolId", &iBs6C, nil, nil, ks, &evU90)
+var s7ePm = f("Worm", &i55Js, nil, nil, kz, &e7ePm)
+var sF14k = f("RetentionStartDate", &ilmv1, nil, nil, kt, &eF14k)
+var sIKiS = f("PoolEntryDate", &ilmv1, nil, nil, kt, &eIKiS)
+var sV3pv = s(&iV3pv, &mV3pv, nil, kT, &eV3pv)
+var swFct = f("TapeARN", &i16g6, nil, nil, ks, &ewFct)
+var spAJu = f("TapeBarcode", &iR9fS, nil, nil, ks, &epAJu)
+var sIFMc = f("TapeCreatedDate", &ilmv1, nil, nil, kt, &eIFMc)
+var ssnZd = f("TapeSizeInBytes", &idHc6, nil, nil, kl, &esnZd)
+var sGJqw = f("CompletionTime", &ilmv1, nil, nil, kt, &eGJqw)
+var sNKF0 = f("RetrievedTo", &ipeGL, nil, nil, ks, &eNKF0)
+var sIwnr = f("TapeStatus", &i9m3F, nil, nil, ks, &eIwnr)
+var suyot = f("TapeUsedInBytes", &ijZQ6, nil, nil, kl, &euyot)
+var sgFu3 = f("KMSKey", &isis7, nil, nil, ks, &egFu3)
+var sHkhA = f("PoolId", &iBs6C, nil, nil, ks, &eHkhA)
+var spW70 = f("Worm", &i55Js, nil, nil, kz, &epW70)
+var syNrO = f("RetentionStartDate", &ilmv1, nil, nil, kt, &eyNrO)
+var smzg5 = f("PoolEntryDate", &ilmv1, nil, nil, kt, &emzg5)
+var sqTeR = s(&iqTeR, &mqTeR, nil, kL, &eqTeR)
+var s2JP6 = f("member", &iV3pv, &mV3pv, nil, kT, &e2JP6)
+var s9m3F = s(&i9m3F, nil, nil, ks, &e9m3F)
+var s16g6 = s(&i16g6, nil, nil, ks, &e16g6)
+var sC9D8 = s(&iC9D8, &mC9D8, nil, kL, &eC9D8)
+var sRttJ = f("member", &i16g6, nil, nil, ks, &eRttJ)
+var sR9fS = s(&iR9fS, nil, nil, ks, &eR9fS)
+var sAY9t = s(&iAY9t, nil, nil, ks, &eAY9t)
+var srSeO = s(&irSeO, nil, nil, ks, &erSeO)
+var sbpwF = s(&ibpwF, &mbpwF, nil, kT, &ebpwF)
+var siNqp = f("TapeARN", &i16g6, nil, nil, ks, &eiNqp)
+var sEfYl = f("TapeBarcode", &iR9fS, nil, nil, ks, &eEfYl)
+var s18U6 = f("TapeSizeInBytes", &idHc6, nil, nil, kl, &e18U6)
+var si0Bj = f("TapeStatus", &ivBFj, nil, nil, ks, &ei0Bj)
+var sUr4o = f("GatewayARN", &ipeGL, nil, nil, ks, &eUr4o)
+var sahUW = f("PoolId", &iBs6C, nil, nil, ks, &eahUW)
+var si0Rt = f("RetentionStartDate", &ilmv1, nil, nil, kt, &ei0Rt)
+var sN1MP = f("PoolEntryDate", &ilmv1, nil, nil, kt, &eN1MP)
+var s5uc6 = s(&i5uc6, &m5uc6, nil, kL, &e5uc6)
+var sldEg = f("member", &ibpwF, &mbpwF, nil, kT, &eldEg)
+var sh12t = s(&ih12t, &mh12t, nil, kT, &eh12t)
+var sn0ky = f("TapeARN", &i16g6, nil, nil, ks, &en0ky)
+var sQBsG = f("TapeRecoveryPointTime", &ilmv1, nil, nil, kt, &eQBsG)
+var shfq5 = f("TapeSizeInBytes", &idHc6, nil, nil, kl, &ehfq5)
+var sQiQl = f("TapeStatus", &ibtrC, nil, nil, ks, &eQiQl)
+var s5ivj = s(&i5ivj, &m5ivj, nil, kL, &e5ivj)
+var sM7qB = f("member", &ih12t, &mh12t, nil, kT, &eM7qB)
+var sbtrC = s(&ibtrC, nil, nil, ks, &ebtrC)
+var st0jE = s(&it0jE, &mt0jE, nil, kL, &et0jE)
+var ssDZL = f("member", &i5Ijw, &m5Ijw, nil, kT, &esDZL)
+var sdHc6 = s(&idHc6, nil, nil, kl, &edHc6)
+var svBFj = s(&ivBFj, nil, nil, ks, &evBFj)
+var sjPIW = s(&ijPIW, &mjPIW, nil, ke, &ejPIW)
+var siF3z = f("DEEP_ARCHIVE", &pUnit, nil, nil, kT, &eiF3z)
+var sloiC = f("GLACIER", &pUnit, nil, nil, kT, &eloiC)
+var sjZQ6 = s(&ijZQ6, nil, nil, kl, &ejZQ6)
+var sorBB = s(&iorBB, nil, nil, ks, &eorBB)
+var sIqqO = s(&iIqqO, nil, nil, ks, &eIqqO)
+var sj9vH = s(&ij9vH, nil, nil, ks, &ej9vH)
+var slmv1 = s(&ilmv1, nil, nil, kt, &elmv1)
+var sKfyX = s(&iKfyX, nil, nil, ki, &eKfyX)
+var sPeUI = s(&iPeUI, &mPeUI, nil, kL, &ePeUI)
+var sqH6q = f("member", &i6Eql, nil, nil, ks, &eqH6q)
+var s6Eql = s(&i6Eql, nil, nil, ks, &e6Eql)
+var su9uF = s(&iu9uF, nil, nil, ks, &eu9uF)
+var skFdj = s(&ikFdj, &mkFdj, nil, kL, &ekFdj)
+var sQ4wd = f("member", &iu9uF, nil, nil, ks, &eQ4wd)
+var s5hx3 = s(&i5hx3, nil, nil, ks, &e5hx3)
+var sGHAY = s(&iGHAY, nil, nil, ks, &eGHAY)
+var sCTQm = s(&iCTQm, &mCTQm, nil, kT, &eCTQm)
+var sECbR = f("VolumeARN", &iu9uF, nil, nil, ks, &eECbR)
+var spJH5 = f("VolumeId", &iGHAY, nil, nil, ks, &epJH5)
+var stc0g = f("GatewayARN", &ipeGL, nil, nil, ks, &etc0g)
+var sVNCE = f("GatewayId", &iILXb, nil, nil, ks, &eVNCE)
+var sJNQL = f("VolumeType", &iQ9Fg, nil, nil, ks, &eJNQL)
+var sEY1U = f("VolumeSizeInBytes", &ihHyw, nil, nil, kl, &eEY1U)
+var sorkM = f("VolumeAttachmentStatus", &i5hx3, nil, nil, ks, &eorkM)
+var szKFX = s(&izKFX, &mzKFX, nil, kL, &ezKFX)
+var sRX6d = f("member", &iCTQm, &mCTQm, nil, kT, &eRX6d)
+var sVMXj = s(&iVMXj, &mVMXj, nil, kT, &eVMXj)
+var sS8lE = f("TargetARN", &iorBB, nil, nil, ks, &eS8lE)
+var srxpE = f("NetworkInterfaceId", &igh5O, nil, nil, ks, &erxpE)
+var smOKt = f("NetworkInterfacePort", &iEd6S, nil, nil, ki, &emOKt)
+var s18Er = f("LunNumber", &iZtoR, nil, nil, ki, &e18Er)
+var scgdd = f("ChapEnabled", &i55Js, nil, nil, kz, &ecgdd)
+var sNtU1 = s(&iNtU1, &mNtU1, nil, kT, &eNtU1)
+var sGlN4 = f("VolumeARN", &iu9uF, nil, nil, ks, &eGlN4)
+var sxROK = f("VolumeSizeInBytes", &ihHyw, nil, nil, kl, &exROK)
+var sASXF = f("VolumeUsageInBytes", &ihHyw, nil, nil, kl, &eASXF)
+var sDAMp = f("VolumeRecoveryPointTime", &i3cUl, nil, nil, ks, &eDAMp)
+var sprdc = s(&iprdc, &mprdc, nil, kL, &eprdc)
+var smR8K = f("member", &iNtU1, &mNtU1, nil, kT, &emR8K)
+var sDg8s = s(&iDg8s, nil, nil, ks, &eDg8s)
+var sQ9Fg = s(&iQ9Fg, nil, nil, ks, &eQ9Fg)
+var sP500 = s(&iP500, nil, nil, kl, &eP500)
+var sLFKC = s(&iLFKC, &mLFKC, nil, kT, &eLFKC)
+var sUSj0 = f("VTLDeviceARN", &iHwTC, nil, nil, ks, &eUSj0)
+var sE0Qs = f("VTLDeviceType", &iZ6IV, nil, nil, ks, &eE0Qs)
+var sxmUe = f("VTLDeviceVendor", &isZ7q, nil, nil, ks, &exmUe)
+var sjbDh = f("VTLDeviceProductIdentifier", &itnAG, nil, nil, ks, &ejbDh)
+var s2To7 = f("DeviceiSCSIAttributes", &iTGlh, &mTGlh, nil, kT, &e2To7)
+var sHwTC = s(&iHwTC, nil, nil, ks, &eHwTC)
+var s4Y1f = s(&i4Y1f, &m4Y1f, nil, kL, &e4Y1f)
+var sradN = f("member", &iHwTC, nil, nil, ks, &eradN)
+var stnAG = s(&itnAG, nil, nil, ks, &etnAG)
+var szzFN = s(&izzFN, &mzzFN, nil, kL, &ezzFN)
+var sDE46 = f("member", &iLFKC, &mLFKC, nil, kT, &eDE46)
+var sZ6IV = s(&iZ6IV, nil, nil, ks, &eZ6IV)
+var ssZ7q = s(&isZ7q, nil, nil, ks, &esZ7q)
+var skWsD = s(&ikWsD, &mkWsD, nil, kT, &ekWsD)
+var sDIM1 = f("ActivationKey", &idNiZ, nil, nil, ks, &eDIM1)
+var s0agk = f("GatewayName", &ibxsa, nil, nil, ks, &e0agk)
+var s5qoh = f("GatewayTimezone", &iOHla, nil, nil, ks, &e5qoh)
+var srxZZ = f("GatewayRegion", &iqyN6, nil, nil, ks, &erxZZ)
+var sNtYb = f("GatewayType", &i8NzP, nil, nil, ks, &eNtYb)
+var snbQl = f("TapeDriveType", &irSeO, nil, nil, ks, &enbQl)
+var s7LHc = f("MediumChangerType", &ivyFw, nil, nil, ks, &e7LHc)
+var svPiq = f("Tags", &ioKcR, &moKcR, nil, kL, &evPiq)
+var sYFeC = s(&iYFeC, &mYFeC, nil, kT, &eYFeC)
+var s8lQJ = f("GatewayARN", &ipeGL, nil, nil, ks, &e8lQJ)
+var szCpR = s(&izCpR, &mzCpR, nil, kT, &ezCpR)
+var skMXC = f("GatewayARN", &ipeGL, nil, nil, ks, &ekMXC)
+var skzyh = f("DiskIds", &iIBlK, &mIBlK, nil, kL, &ekzyh)
+var scsiI = s(&icsiI, &mcsiI, nil, kT, &ecsiI)
+var svlHy = f("GatewayARN", &ipeGL, nil, nil, ks, &evlHy)
+var sdjgt = s(&idjgt, &mdjgt, nil, kT, &edjgt)
+var s2aPx = f("ResourceARN", &iOvvl, nil, nil, ks, &e2aPx)
+var s3Kug = f("Tags", &ioKcR, &moKcR, nil, kL, &e3Kug)
+var siVJn = s(&iiVJn, &miVJn, nil, kT, &eiVJn)
+var sgRgF = f("ResourceARN", &iOvvl, nil, nil, ks, &egRgF)
+var sMwH4 = s(&iMwH4, &mMwH4, nil, kT, &eMwH4)
+var s9pT7 = f("GatewayARN", &ipeGL, nil, nil, ks, &e9pT7)
+var sUdjF = f("DiskIds", &iIBlK, &mIBlK, nil, kL, &eUdjF)
+var soiaD = s(&ioiaD, &moiaD, nil, kT, &eoiaD)
+var s7z9q = f("GatewayARN", &ipeGL, nil, nil, ks, &e7z9q)
+var sntO6 = s(&intO6, &mntO6, nil, kT, &entO6)
+var s318O = f("GatewayARN", &ipeGL, nil, nil, ks, &e318O)
+var sgrkf = f("DiskIds", &iIBlK, &mIBlK, nil, kL, &egrkf)
+var ss2xW = s(&is2xW, &ms2xW, nil, kT, &es2xW)
+var sDtdh = f("GatewayARN", &ipeGL, nil, nil, ks, &eDtdh)
+var s0o7P = s(&i0o7P, &m0o7P, nil, kT, &e0o7P)
+var soxvp = f("TapeARN", &i16g6, nil, nil, ks, &eoxvp)
+var sbrSk = f("PoolId", &iBs6C, nil, nil, ks, &ebrSk)
+var s4qsS = f("BypassGovernanceRetention", &i55Js, nil, nil, kz, &e4qsS)
+var sVYRF = s(&iVYRF, &mVYRF, nil, kT, &eVYRF)
+var s6O44 = f("TapeARN", &i16g6, nil, nil, ks, &e6O44)
+var seJIY = s(&ieJIY, &meJIY, nil, kT, &eeJIY)
+var sEAXv = f("UserName", &ijobo, nil, nil, ks, &eEAXv)
+var shrIB = f("Password", &iEUcq, nil, &t2, ks, &ehrIB)
+var srrT5 = f("ClientToken", &iMQq9, nil, nil, ks, &errT5)
+var sbwn0 = f("GatewayARN", &ipeGL, nil, nil, ks, &ebwn0)
+var sh48k = f("LocationARN", &iyxh8, nil, nil, ks, &eh48k)
+var s3czD = f("Tags", &ioKcR, &moKcR, nil, kL, &e3czD)
+var sWZdy = f("AuditDestinationARN", &ilFLg, nil, nil, ks, &eWZdy)
+var sIWxX = f("CacheAttributes", &iCzhE, &mCzhE, nil, kT, &eIWxX)
+var s3A1P = f("EndpointNetworkConfiguration", &iDndr, &mDndr, nil, kT, &e3A1P)
+var sCjDq = s(&iCjDq, &mCjDq, nil, kT, &eCjDq)
+var s2A1G = f("FileSystemAssociationARN", &igmt6, nil, nil, ks, &e2A1G)
+var sp3gg = s(&ip3gg, &mp3gg, nil, kT, &ep3gg)
+var syKlG = f("GatewayARN", &ipeGL, nil, nil, ks, &eyKlG)
+var sjsPh = f("TargetName", &iIqqO, nil, nil, ks, &ejsPh)
+var sebg6 = f("VolumeARN", &iu9uF, nil, nil, ks, &eebg6)
+var snTjU = f("NetworkInterfaceId", &igh5O, nil, nil, ks, &enTjU)
+var sugXJ = f("DiskId", &isB5R, nil, nil, ks, &eugXJ)
+var s6eUb = s(&i6eUb, &m6eUb, nil, kT, &e6eUb)
+var sywQi = f("VolumeARN", &iu9uF, nil, nil, ks, &eywQi)
+var slxzY = f("TargetARN", &iorBB, nil, nil, ks, &elxzY)
+var sh3do = s(&ih3do, &mh3do, nil, kT, &eh3do)
+var sYdKJ = f("GatewayARN", &ipeGL, nil, nil, ks, &eYdKJ)
+var saSIA = f("TapeARN", &i16g6, nil, nil, ks, &eaSIA)
+var sOBJe = s(&iOBJe, &mOBJe, nil, kT, &eOBJe)
+var sObAb = f("TapeARN", &i16g6, nil, nil, ks, &eObAb)
+var son5I = s(&ion5I, &mon5I, nil, kT, &eon5I)
+var sI8MV = f("CacheReportARN", &ib5Ac, nil, nil, ks, &eI8MV)
+var seip8 = s(&ieip8, &meip8, nil, kT, &eeip8)
+var snrox = f("CacheReportARN", &ib5Ac, nil, nil, ks, &enrox)
+var sSgb0 = s(&iSgb0, &mSgb0, nil, kT, &eSgb0)
+var sL0oJ = f("GatewayARN", &ipeGL, nil, nil, ks, &eL0oJ)
+var sU4i6 = f("TapeARN", &i16g6, nil, nil, ks, &eU4i6)
+var snoXP = s(&inoXP, &mnoXP, nil, kT, &enoXP)
+var slqZb = f("TapeARN", &i16g6, nil, nil, ks, &elqZb)
+var sKil1 = s(&iKil1, &mKil1, nil, kT, &eKil1)
+var shClA = f("GatewayARN", &ipeGL, nil, nil, ks, &ehClA)
+var sFYnh = f("VolumeSizeInBytes", &ihHyw, nil, nil, kl, &eFYnh)
+var ss1zZ = f("SnapshotId", &iTo43, nil, nil, ks, &es1zZ)
+var s4Yr4 = f("TargetName", &iIqqO, nil, nil, ks, &e4Yr4)
+var svuXn = f("SourceVolumeARN", &iu9uF, nil, nil, ks, &evuXn)
+var s1x6Z = f("NetworkInterfaceId", &igh5O, nil, nil, ks, &e1x6Z)
+var sxAVl = f("ClientToken", &iMQq9, nil, nil, ks, &exAVl)
+var sLGGw = f("KMSEncrypted", &iQ92R, nil, nil, kz, &eLGGw)
+var sU8S3 = f("KMSKey", &isis7, nil, nil, ks, &eU8S3)
+var sgn3S = f("Tags", &ioKcR, &moKcR, nil, kL, &egn3S)
+var sAbBY = s(&iAbBY, &mAbBY, nil, kT, &eAbBY)
+var sI1xJ = f("VolumeARN", &iu9uF, nil, nil, ks, &eI1xJ)
+var s7ruk = f("TargetARN", &iorBB, nil, nil, ks, &e7ruk)
+var s0ND6 = s(&i0ND6, &m0ND6, nil, kT, &e0ND6)
+var sBIFF = f("ClientToken", &iMQq9, nil, nil, ks, &eBIFF)
+var s06De = f("NFSFileShareDefaults", &iq7sS, &mq7sS, nil, kT, &e06De)
+var sHjIS = f("GatewayARN", &ipeGL, nil, nil, ks, &eHjIS)
+var srpca = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &erpca)
+var sNzCe = f("KMSEncrypted", &iQ92R, nil, nil, kz, &eNzCe)
+var sGUA3 = f("KMSKey", &isis7, nil, nil, ks, &eGUA3)
+var sZ7BM = f("Role", &iNK8M, nil, nil, ks, &eZ7BM)
+var sqzON = f("LocationARN", &iylUp, nil, nil, ks, &eqzON)
+var sgXEl = f("DefaultStorageClass", &ir63e, nil, nil, ks, &egXEl)
+var sIfpU = f("ObjectACL", &izxmb, &mzxmb, nil, ke, &eIfpU)
+var sQg7e = f("ClientList", &ijxPk, &mjxPk, nil, kL, &eQg7e)
+var st6Th = f("Squash", &iuIwy, nil, nil, ks, &et6Th)
+var sss6M = f("ReadOnly", &iQ92R, nil, nil, kz, &ess6M)
+var syAh4 = f("GuessMIMETypeEnabled", &iQ92R, nil, nil, kz, &eyAh4)
+var sC7gn = f("RequesterPays", &iQ92R, nil, nil, kz, &eC7gn)
+var s79Dk = f("Tags", &ioKcR, &moKcR, nil, kL, &e79Dk)
+var sybAT = f("FileShareName", &iBBo3, nil, nil, ks, &eybAT)
+var syKDo = f("CacheAttributes", &iCzhE, &mCzhE, nil, kT, &eyKDo)
+var s93Dz = f("NotificationPolicy", &izhEo, nil, nil, ks, &e93Dz)
+var smHcc = f("VPCEndpointDNSName", &iiw0s, nil, nil, ks, &emHcc)
+var sXRzl = f("BucketRegion", &iqyN6, nil, nil, ks, &eXRzl)
+var sZFXe = f("AuditDestinationARN", &ilFLg, nil, nil, ks, &eZFXe)
+var sfntg = s(&ifntg, &mfntg, nil, kT, &efntg)
+var sBBnS = f("FileShareARN", &iaJtd, nil, nil, ks, &eBBnS)
+var sDWuO = s(&iDWuO, &mDWuO, nil, kT, &eDWuO)
+var sT2wD = f("ClientToken", &iMQq9, nil, nil, ks, &eT2wD)
+var sQRZO = f("GatewayARN", &ipeGL, nil, nil, ks, &eQRZO)
+var sri5R = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &eri5R)
+var sFqch = f("KMSEncrypted", &iQ92R, nil, nil, kz, &eFqch)
+var sEoXi = f("KMSKey", &isis7, nil, nil, ks, &eEoXi)
+var sq1mf = f("Role", &iNK8M, nil, nil, ks, &eq1mf)
+var syJ5L = f("LocationARN", &iylUp, nil, nil, ks, &eyJ5L)
+var sRwvv = f("DefaultStorageClass", &ir63e, nil, nil, ks, &eRwvv)
+var sVWLH = f("ObjectACL", &izxmb, &mzxmb, nil, ke, &eVWLH)
+var s0KWQ = f("ReadOnly", &iQ92R, nil, nil, kz, &e0KWQ)
+var snPqV = f("GuessMIMETypeEnabled", &iQ92R, nil, nil, kz, &enPqV)
+var so50z = f("RequesterPays", &iQ92R, nil, nil, kz, &eo50z)
+var smXbk = f("SMBACLEnabled", &iQ92R, nil, nil, kz, &emXbk)
+var sZLZs = f("AccessBasedEnumeration", &iQ92R, nil, nil, kz, &eZLZs)
+var sQ3vw = f("AdminUserList", &iPeUI, &mPeUI, nil, kL, &eQ3vw)
+var sgcrS = f("ValidUserList", &iPeUI, &mPeUI, nil, kL, &egcrS)
+var s8msK = f("InvalidUserList", &iPeUI, &mPeUI, nil, kL, &e8msK)
+var skwHP = f("AuditDestinationARN", &ilFLg, nil, nil, ks, &ekwHP)
+var s7LjF = f("Authentication", &i6Ofs, nil, nil, ks, &e7LjF)
+var swKvj = f("CaseSensitivity", &i0ANT, &m0ANT, nil, ke, &ewKvj)
+var s7quT = f("Tags", &ioKcR, &moKcR, nil, kL, &e7quT)
+var sNUsc = f("FileShareName", &iBBo3, nil, nil, ks, &eNUsc)
+var sy4Ah = f("CacheAttributes", &iCzhE, &mCzhE, nil, kT, &ey4Ah)
+var s8nKF = f("NotificationPolicy", &izhEo, nil, nil, ks, &e8nKF)
+var sGhfd = f("VPCEndpointDNSName", &iiw0s, nil, nil, ks, &eGhfd)
+var spOia = f("BucketRegion", &iqyN6, nil, nil, ks, &epOia)
+var s3r6b = f("OplocksEnabled", &iQ92R, nil, nil, kz, &e3r6b)
+var sukiv = s(&iukiv, &mukiv, nil, kT, &eukiv)
+var siHHB = f("FileShareARN", &iaJtd, nil, nil, ks, &eiHHB)
+var swFaS = s(&iwFaS, &mwFaS, nil, kT, &ewFaS)
+var sx3JQ = f("VolumeARN", &iu9uF, nil, nil, ks, &ex3JQ)
+var sZLRr = f("SnapshotDescription", &i1ZTR, nil, nil, ks, &eZLRr)
+var s72kf = f("Tags", &ioKcR, &moKcR, nil, kL, &e72kf)
+var sVYC4 = s(&iVYC4, &mVYC4, nil, kT, &eVYC4)
+var sLDla = f("SnapshotId", &iTo43, nil, nil, ks, &eLDla)
+var s5n8I = f("VolumeARN", &iu9uF, nil, nil, ks, &e5n8I)
+var sTDhv = f("VolumeRecoveryPointTime", &i3cUl, nil, nil, ks, &eTDhv)
+var sI1b1 = s(&iI1b1, &mI1b1, nil, kT, &eI1b1)
+var sevs4 = f("VolumeARN", &iu9uF, nil, nil, ks, &eevs4)
+var sL2to = f("SnapshotDescription", &i1ZTR, nil, nil, ks, &eL2to)
+var s3ClM = f("Tags", &ioKcR, &moKcR, nil, kL, &e3ClM)
+var seANF = s(&ieANF, &meANF, nil, kT, &eeANF)
+var sCdiA = f("VolumeARN", &iu9uF, nil, nil, ks, &eCdiA)
+var sH8R4 = f("SnapshotId", &iTo43, nil, nil, ks, &eH8R4)
+var sQitr = s(&iQitr, &mQitr, nil, kT, &eQitr)
+var s9fm8 = f("GatewayARN", &ipeGL, nil, nil, ks, &e9fm8)
+var sqNSs = f("DiskId", &isB5R, nil, nil, ks, &eqNSs)
+var suWgi = f("SnapshotId", &iTo43, nil, nil, ks, &euWgi)
+var sYukL = f("PreserveExistingData", &i55Js, nil, nil, kz, &eYukL)
+var sLcpd = f("TargetName", &iIqqO, nil, nil, ks, &eLcpd)
+var sKsQG = f("NetworkInterfaceId", &igh5O, nil, nil, ks, &eKsQG)
+var swDLs = f("KMSEncrypted", &iQ92R, nil, nil, kz, &ewDLs)
+var s8vav = f("KMSKey", &isis7, nil, nil, ks, &e8vav)
+var smHfQ = f("Tags", &ioKcR, &moKcR, nil, kL, &emHfQ)
+var sk1Tj = s(&ik1Tj, &mk1Tj, nil, kT, &ek1Tj)
+var sj8Qn = f("VolumeARN", &iu9uF, nil, nil, ks, &ej8Qn)
+var sUqHE = f("VolumeSizeInBytes", &ihHyw, nil, nil, kl, &eUqHE)
+var sAmeJ = f("TargetARN", &iorBB, nil, nil, ks, &eAmeJ)
+var spqTH = s(&ipqTH, &mpqTH, nil, kT, &epqTH)
+var sURyI = f("PoolName", &iENRl, nil, nil, ks, &eURyI)
+var s10sG = f("StorageClass", &ijPIW, &mjPIW, nil, ke, &e10sG)
+var sqKQs = f("RetentionLockType", &iLAP9, &mLAP9, nil, ke, &eqKQs)
+var sj278 = f("RetentionLockTimeInDays", &ixTfK, nil, nil, ki, &ej278)
+var sFKoj = f("Tags", &ioKcR, &moKcR, nil, kL, &eFKoj)
+var svVky = s(&ivVky, &mvVky, nil, kT, &evVky)
+var srOjw = f("PoolARN", &iXMla, nil, nil, ks, &erOjw)
+var sxrLR = s(&ixrLR, &mxrLR, nil, kT, &exrLR)
+var sIxE5 = f("GatewayARN", &ipeGL, nil, nil, ks, &eIxE5)
+var sYSeU = f("TapeSizeInBytes", &idHc6, nil, nil, kl, &eYSeU)
+var sa3eS = f("ClientToken", &iMQq9, nil, nil, ks, &ea3eS)
+var sl4RT = f("NumTapesToCreate", &i5WTp, nil, nil, ki, &el4RT)
+var skCOW = f("TapeBarcodePrefix", &iAY9t, nil, nil, ks, &ekCOW)
+var s04Db = f("KMSEncrypted", &iQ92R, nil, nil, kz, &e04Db)
+var sXs2O = f("KMSKey", &isis7, nil, nil, ks, &eXs2O)
+var sDju0 = f("PoolId", &iBs6C, nil, nil, ks, &eDju0)
+var ssxZA = f("Worm", &i55Js, nil, nil, kz, &esxZA)
+var s3tKx = f("Tags", &ioKcR, &moKcR, nil, kL, &e3tKx)
+var slIm2 = s(&ilIm2, &mlIm2, nil, kT, &elIm2)
+var sWtqP = f("TapeARNs", &iC9D8, &mC9D8, nil, kL, &eWtqP)
+var sjzRB = s(&ijzRB, &mjzRB, nil, kT, &ejzRB)
+var svIrr = f("GatewayARN", &ipeGL, nil, nil, ks, &evIrr)
+var sGl0Q = f("TapeSizeInBytes", &idHc6, nil, nil, kl, &eGl0Q)
+var szDh1 = f("TapeBarcode", &iR9fS, nil, nil, ks, &ezDh1)
+var sYyIp = f("KMSEncrypted", &iQ92R, nil, nil, kz, &eYyIp)
+var suvvr = f("KMSKey", &isis7, nil, nil, ks, &euvvr)
+var sLXmh = f("PoolId", &iBs6C, nil, nil, ks, &eLXmh)
+var swJJB = f("Worm", &i55Js, nil, nil, kz, &ewJJB)
+var slWOp = f("Tags", &ioKcR, &moKcR, nil, kL, &elWOp)
+var sf8M2 = s(&if8M2, &mf8M2, nil, kT, &ef8M2)
+var sAJhp = f("TapeARN", &i16g6, nil, nil, ks, &eAJhp)
+var svKaa = s(&ivKaa, &mvKaa, nil, kT, &evKaa)
+var sOPBG = f("GatewayARN", &ipeGL, nil, nil, ks, &eOPBG)
+var skAwi = s(&ikAwi, &mkAwi, nil, kT, &ekAwi)
+var sIxkF = f("GatewayARN", &ipeGL, nil, nil, ks, &eIxkF)
+var spzQN = s(&ipzQN, &mpzQN, nil, kT, &epzQN)
+var sDdWv = f("GatewayARN", &ipeGL, nil, nil, ks, &eDdWv)
+var sTuAf = f("BandwidthType", &iKht0, nil, nil, ks, &eTuAf)
+var sEGtU = s(&iEGtU, &mEGtU, nil, kT, &eEGtU)
+var s5EvR = f("GatewayARN", &ipeGL, nil, nil, ks, &e5EvR)
+var sSJ2V = s(&iSJ2V, &mSJ2V, nil, kT, &eSJ2V)
+var solLi = f("CacheReportARN", &ib5Ac, nil, nil, ks, &eolLi)
+var sYXTt = s(&iYXTt, &mYXTt, nil, kT, &eYXTt)
+var srqNu = f("CacheReportARN", &ib5Ac, nil, nil, ks, &erqNu)
+var sZcEk = s(&iZcEk, &mZcEk, nil, kT, &eZcEk)
+var svNPJ = f("TargetARN", &iorBB, nil, nil, ks, &evNPJ)
+var sufGT = f("InitiatorName", &io8cK, nil, nil, ks, &eufGT)
+var s7U1J = s(&i7U1J, &m7U1J, nil, kT, &e7U1J)
+var sZwpI = f("TargetARN", &iorBB, nil, nil, ks, &eZwpI)
+var sKitI = f("InitiatorName", &io8cK, nil, nil, ks, &eKitI)
+var s0Vvv = s(&i0Vvv, &m0Vvv, nil, kT, &e0Vvv)
+var s1hdR = f("FileShareARN", &iaJtd, nil, nil, ks, &e1hdR)
+var saMGQ = f("ForceDelete", &i55Js, nil, nil, kz, &eaMGQ)
+var scO8c = s(&icO8c, &mcO8c, nil, kT, &ecO8c)
+var smZnk = f("FileShareARN", &iaJtd, nil, nil, ks, &emZnk)
+var sULGm = s(&iULGm, &mULGm, nil, kT, &eULGm)
+var sJrNw = f("GatewayARN", &ipeGL, nil, nil, ks, &eJrNw)
+var s4Dlm = s(&i4Dlm, &m4Dlm, nil, kT, &e4Dlm)
+var smaT9 = f("GatewayARN", &ipeGL, nil, nil, ks, &emaT9)
+var skyIn = s(&ikyIn, &mkyIn, nil, kT, &ekyIn)
+var shmDU = f("VolumeARN", &iu9uF, nil, nil, ks, &ehmDU)
+var sdkGg = s(&idkGg, &mdkGg, nil, kT, &edkGg)
+var s8ouu = f("VolumeARN", &iu9uF, nil, nil, ks, &e8ouu)
+var stqPb = s(&itqPb, &mtqPb, nil, kT, &etqPb)
+var sPvUf = f("TapeARN", &i16g6, nil, nil, ks, &ePvUf)
+var sOkNT = f("BypassGovernanceRetention", &i55Js, nil, nil, kz, &eOkNT)
+var scNzo = s(&icNzo, &mcNzo, nil, kT, &ecNzo)
+var sCgGC = f("TapeARN", &i16g6, nil, nil, ks, &eCgGC)
+var sGFnk = s(&iGFnk, &mGFnk, nil, kT, &eGFnk)
+var s3nfw = f("GatewayARN", &ipeGL, nil, nil, ks, &e3nfw)
+var sVvFV = f("TapeARN", &i16g6, nil, nil, ks, &eVvFV)
+var sRsR6 = f("BypassGovernanceRetention", &i55Js, nil, nil, kz, &eRsR6)
+var stnU6 = s(&itnU6, &mtnU6, nil, kT, &etnU6)
+var s81A2 = f("TapeARN", &i16g6, nil, nil, ks, &e81A2)
+var s0rQ2 = s(&i0rQ2, &m0rQ2, nil, kT, &e0rQ2)
+var sWJPV = f("PoolARN", &iXMla, nil, nil, ks, &eWJPV)
+var s6hWz = s(&i6hWz, &m6hWz, nil, kT, &e6hWz)
+var svo1d = f("PoolARN", &iXMla, nil, nil, ks, &evo1d)
+var s8eHB = s(&i8eHB, &m8eHB, nil, kT, &e8eHB)
+var sTqMD = f("VolumeARN", &iu9uF, nil, nil, ks, &eTqMD)
+var sKdni = s(&iKdni, &mKdni, nil, kT, &eKdni)
+var sxxZw = f("VolumeARN", &iu9uF, nil, nil, ks, &exxZw)
+var s94ts = s(&i94ts, &m94ts, nil, kT, &e94ts)
+var sntRA = f("GatewayARN", &ipeGL, nil, nil, ks, &entRA)
+var sKb6k = s(&iKb6k, &mKb6k, nil, kT, &eKb6k)
+var slLla = f("GatewayARN", &ipeGL, nil, nil, ks, &elLla)
+var sdUO7 = f("Status", &idVy4, &mdVy4, nil, ke, &edUO7)
+var skp50 = f("StartTime", &ilmv1, nil, nil, kt, &ekp50)
+var sxwVq = s(&ixwVq, &mxwVq, nil, kT, &exwVq)
+var sFHjN = f("GatewayARN", &ipeGL, nil, nil, ks, &eFHjN)
+var slHC1 = s(&ilHC1, &mlHC1, nil, kT, &elHC1)
+var sGyQ6 = f("GatewayARN", &ipeGL, nil, nil, ks, &eGyQ6)
+var swfZB = f("AverageUploadRateLimitInBitsPerSec", &iJlWv, nil, nil, kl, &ewfZB)
+var s5GAT = f("AverageDownloadRateLimitInBitsPerSec", &iPkiH, nil, nil, kl, &e5GAT)
+var sJRXe = s(&iJRXe, &mJRXe, nil, kT, &eJRXe)
+var sClYE = f("GatewayARN", &ipeGL, nil, nil, ks, &eClYE)
+var s3e3d = s(&i3e3d, &m3e3d, nil, kT, &e3e3d)
+var sIBXO = f("GatewayARN", &ipeGL, nil, nil, ks, &eIBXO)
+var sJC0I = f("BandwidthRateLimitIntervals", &iYNJM, &mYNJM, nil, kL, &eJC0I)
+var sNOuG = s(&iNOuG, &mNOuG, nil, kT, &eNOuG)
+var sXdip = f("VolumeARNs", &ikFdj, &mkFdj, nil, kL, &eXdip)
+var s5ids = s(&i5ids, &m5ids, nil, kT, &e5ids)
+var sO8tL = f("CachediSCSIVolumes", &ippL5, &mppL5, nil, kL, &eO8tL)
+var sHGP8 = s(&iHGP8, &mHGP8, nil, kT, &eHGP8)
+var sT0PU = f("GatewayARN", &ipeGL, nil, nil, ks, &eT0PU)
+var siRSe = s(&iiRSe, &miRSe, nil, kT, &eiRSe)
+var sD3CL = f("GatewayARN", &ipeGL, nil, nil, ks, &eD3CL)
+var shCcy = f("DiskIds", &iIBlK, &mIBlK, nil, kL, &ehCcy)
+var sDlb0 = f("CacheAllocatedInBytes", &ihHyw, nil, nil, kl, &eDlb0)
+var sc0G4 = f("CacheUsedPercentage", &iSaLE, nil, nil, kx, &ec0G4)
+var sNwDN = f("CacheDirtyPercentage", &iSaLE, nil, nil, kx, &eNwDN)
+var sIVmL = f("CacheHitPercentage", &iSaLE, nil, nil, kx, &eIVmL)
+var s9EWX = f("CacheMissPercentage", &iSaLE, nil, nil, kx, &e9EWX)
+var sYVxK = s(&iYVxK, &mYVxK, nil, kT, &eYVxK)
+var s2dtY = f("CacheReportARN", &ib5Ac, nil, nil, ks, &e2dtY)
+var szVsg = s(&izVsg, &mzVsg, nil, kT, &ezVsg)
+var slRNz = f("CacheReportInfo", &ibqR1, &mbqR1, nil, kT, &elRNz)
+var sYfsH = s(&iYfsH, &mYfsH, nil, kT, &eYfsH)
+var swdQL = f("TargetARN", &iorBB, nil, nil, ks, &ewdQL)
+var sc55T = s(&ic55T, &mc55T, nil, kT, &ec55T)
+var sxBCx = f("ChapCredentials", &ihEWf, &mhEWf, nil, kL, &exBCx)
+var sqaqa = s(&iqaqa, &mqaqa, nil, kT, &eqaqa)
+var sAa4k = f("FileSystemAssociationARNList", &inUDn, &mnUDn, nil, kL, &eAa4k)
+var s94lu = s(&i94lu, &m94lu, nil, kT, &e94lu)
+var sfa8E = f("FileSystemAssociationInfoList", &iVLol, &mVLol, nil, kL, &efa8E)
+var sF6KE = s(&iF6KE, &mF6KE, nil, kT, &eF6KE)
+var suCy3 = f("GatewayARN", &ipeGL, nil, nil, ks, &euCy3)
+var s1gJI = s(&i1gJI, &m1gJI, nil, kT, &e1gJI)
+var siJiT = f("GatewayARN", &ipeGL, nil, nil, ks, &eiJiT)
+var siIJl = f("GatewayId", &iILXb, nil, nil, ks, &eiIJl)
+var sL5WB = f("GatewayName", &i3cUl, nil, nil, ks, &eL5WB)
+var sKiyw = f("GatewayTimezone", &iOHla, nil, nil, ks, &eKiyw)
+var sdsyt = f("GatewayState", &iJEjh, nil, nil, ks, &edsyt)
+var sI2kA = f("GatewayNetworkInterfaces", &iSNE3, &mSNE3, nil, kL, &eI2kA)
+var szQWc = f("GatewayType", &i8NzP, nil, nil, ks, &ezQWc)
+var sd1Eu = f("NextUpdateAvailabilityDate", &itv2z, nil, nil, ks, &ed1Eu)
+var sJ58W = f("LastSoftwareUpdate", &igUk1, nil, nil, ks, &eJ58W)
+var swomT = f("Ec2InstanceId", &iAj5p, nil, nil, ks, &ewomT)
+var sov3k = f("Ec2InstanceRegion", &iwcBe, nil, nil, ks, &eov3k)
+var srniO = f("Tags", &ioKcR, &moKcR, nil, kL, &erniO)
+var syB2g = f("VPCEndpoint", &i3cUl, nil, nil, ks, &eyB2g)
+var sgD0C = f("CloudWatchLogGroupARN", &iz5GV, nil, nil, ks, &egD0C)
+var smcmE = f("HostEnvironment", &i6SCP, &m6SCP, nil, ke, &emcmE)
+var sxIcl = f("EndpointType", &ibeVk, nil, nil, ks, &exIcl)
+var sxVHl = f("SoftwareUpdatesEndDate", &itdEZ, nil, nil, ks, &exVHl)
+var sSXUK = f("DeprecationDate", &iRGoq, nil, nil, ks, &eSXUK)
+var scdqb = f("GatewayCapacity", &iMZKy, &mMZKy, nil, ke, &ecdqb)
+var sA7Ar = f("SupportedGatewayCapacities", &im9b3, &mm9b3, nil, kL, &eA7Ar)
+var s121H = f("HostEnvironmentId", &i0Qpj, nil, nil, ks, &e121H)
+var s6cR7 = f("SoftwareVersion", &i8plX, nil, nil, ks, &e6cR7)
+var s5Ael = s(&i5Ael, &m5Ael, nil, kT, &e5Ael)
+var sTpO8 = f("GatewayARN", &ipeGL, nil, nil, ks, &eTpO8)
+var sHeGr = s(&iHeGr, &mHeGr, nil, kT, &eHeGr)
+var sCXur = f("GatewayARN", &ipeGL, nil, nil, ks, &eCXur)
+var sNXVU = f("HourOfDay", &iHTLy, nil, nil, ki, &eNXVU)
+var sV7dV = f("MinuteOfHour", &i4m6g, nil, nil, ki, &eV7dV)
+var s9SQv = f("DayOfWeek", &iSzxP, nil, nil, ki, &e9SQv)
+var sOAjb = f("DayOfMonth", &ihLl0, nil, nil, ki, &eOAjb)
+var s1tuW = f("Timezone", &iOHla, nil, nil, ks, &e1tuW)
+var sm041 = f("SoftwareUpdatePreferences", &inR8v, &mnR8v, nil, kT, &em041)
+var sjlQb = s(&ijlQb, &mjlQb, nil, kT, &ejlQb)
+var sQGC3 = f("FileShareARNList", &iyYRg, &myYRg, nil, kL, &eQGC3)
+var sM4sp = s(&iM4sp, &mM4sp, nil, kT, &eM4sp)
+var suhYh = f("NFSFileShareInfoList", &i1ja2, &m1ja2, nil, kL, &euhYh)
+var sv8Ow = s(&iv8Ow, &mv8Ow, nil, kT, &ev8Ow)
+var slcfb = f("FileShareARNList", &iyYRg, &myYRg, nil, kL, &elcfb)
+var sREDz = s(&iREDz, &mREDz, nil, kT, &eREDz)
+var sYPXe = f("SMBFileShareInfoList", &iDLVQ, &mDLVQ, nil, kL, &eYPXe)
+var sXZAx = s(&iXZAx, &mXZAx, nil, kT, &eXZAx)
+var spL5W = f("GatewayARN", &ipeGL, nil, nil, ks, &epL5W)
+var s8Tti = s(&i8Tti, &m8Tti, nil, kT, &e8Tti)
+var sJopa = f("GatewayARN", &ipeGL, nil, nil, ks, &eJopa)
+var s2d2p = f("DomainName", &ivlIr, nil, nil, ks, &e2d2p)
+var s8buy = f("ActiveDirectoryStatus", &izn3j, &mzn3j, nil, ke, &e8buy)
+var sa1zK = f("SMBGuestPasswordSet", &iQ92R, nil, nil, kz, &ea1zK)
+var sweCh = f("SMBSecurityStrategy", &iuc7z, &muc7z, nil, ke, &eweCh)
+var sDn0s = f("FileSharesVisible", &iQ92R, nil, nil, kz, &eDn0s)
+var sNBl0 = f("SMBLocalGroups", &ifjhF, &mfjhF, nil, kT, &eNBl0)
+var sMfEn = f("SMBLdapsSettings", &i0nI4, &m0nI4, nil, kT, &eMfEn)
+var sYf2l = s(&iYf2l, &mYf2l, nil, kT, &eYf2l)
+var s3nEX = f("VolumeARN", &iu9uF, nil, nil, ks, &e3nEX)
+var srzkW = s(&irzkW, &mrzkW, nil, kT, &erzkW)
+var swQur = f("VolumeARN", &iu9uF, nil, nil, ks, &ewQur)
+var s6nPW = f("StartAt", &iHTLy, nil, nil, ki, &e6nPW)
+var slZ6D = f("RecurrenceInHours", &iyDc4, nil, nil, ki, &elZ6D)
+var swBPi = f("Description", &iaKgY, nil, nil, ks, &ewBPi)
+var sVxX2 = f("Timezone", &iOHla, nil, nil, ks, &eVxX2)
+var sHve1 = f("Tags", &ioKcR, &moKcR, nil, kL, &eHve1)
+var sjT8s = s(&ijT8s, &mjT8s, nil, kT, &ejT8s)
+var sDQeV = f("VolumeARNs", &ikFdj, &mkFdj, nil, kL, &eDQeV)
+var skIIY = s(&ikIIY, &mkIIY, nil, kT, &ekIIY)
+var sYkvQ = f("StorediSCSIVolumes", &ib8r6, &mb8r6, nil, kL, &eYkvQ)
+var sKVGc = s(&iKVGc, &mKVGc, nil, kT, &eKVGc)
+var sKgG4 = f("TapeARNs", &iC9D8, &mC9D8, nil, kL, &eKgG4)
+var sbe6N = f("Marker", &iPJ8K, nil, nil, ks, &ebe6N)
+var sO7yO = f("Limit", &iZtoR, nil, nil, ki, &eO7yO)
+var sCBPk = s(&iCBPk, &mCBPk, nil, kT, &eCBPk)
+var sKYFi = f("TapeArchives", &iqTeR, &mqTeR, nil, kL, &eKYFi)
+var scQGg = f("Marker", &iPJ8K, nil, nil, ks, &ecQGg)
+var sXEZ2 = s(&iXEZ2, &mXEZ2, nil, kT, &eXEZ2)
+var sGAxa = f("GatewayARN", &ipeGL, nil, nil, ks, &eGAxa)
+var sK3k0 = f("Marker", &iPJ8K, nil, nil, ks, &eK3k0)
+var s8G9s = f("Limit", &iZtoR, nil, nil, ki, &e8G9s)
+var sbF7Q = s(&ibF7Q, &mbF7Q, nil, kT, &ebF7Q)
+var sx2sk = f("GatewayARN", &ipeGL, nil, nil, ks, &ex2sk)
+var skuQW = f("TapeRecoveryPointInfos", &i5ivj, &m5ivj, nil, kL, &ekuQW)
+var seCqW = f("Marker", &iPJ8K, nil, nil, ks, &eeCqW)
+var s1Nws = s(&i1Nws, &m1Nws, nil, kT, &e1Nws)
+var s5bwf = f("GatewayARN", &ipeGL, nil, nil, ks, &e5bwf)
+var s3c4n = f("TapeARNs", &iC9D8, &mC9D8, nil, kL, &e3c4n)
+var suhsC = f("Marker", &iPJ8K, nil, nil, ks, &euhsC)
+var sLwUY = f("Limit", &iZtoR, nil, nil, ki, &eLwUY)
+var sRMcM = s(&iRMcM, &mRMcM, nil, kT, &eRMcM)
+var smqM5 = f("Tapes", &it0jE, &mt0jE, nil, kL, &emqM5)
+var sRTVP = f("Marker", &iPJ8K, nil, nil, ks, &eRTVP)
+var stI8K = s(&itI8K, &mtI8K, nil, kT, &etI8K)
+var sHUcu = f("GatewayARN", &ipeGL, nil, nil, ks, &eHUcu)
+var s6TLA = s(&i6TLA, &m6TLA, nil, kT, &e6TLA)
+var sj9KZ = f("GatewayARN", &ipeGL, nil, nil, ks, &ej9KZ)
+var s7tXD = f("DiskIds", &iIBlK, &mIBlK, nil, kL, &e7tXD)
+var sTuDy = f("UploadBufferUsedInBytes", &ihHyw, nil, nil, kl, &eTuDy)
+var suv30 = f("UploadBufferAllocatedInBytes", &ihHyw, nil, nil, kl, &euv30)
+var shrqW = s(&ihrqW, &mhrqW, nil, kT, &ehrqW)
+var sRtWO = f("GatewayARN", &ipeGL, nil, nil, ks, &eRtWO)
+var sV6OM = f("VTLDeviceARNs", &i4Y1f, &m4Y1f, nil, kL, &eV6OM)
+var so01v = f("Marker", &iPJ8K, nil, nil, ks, &eo01v)
+var ssR5h = f("Limit", &iZtoR, nil, nil, ki, &esR5h)
+var sZiay = s(&iZiay, &mZiay, nil, kT, &eZiay)
+var sZuyw = f("GatewayARN", &ipeGL, nil, nil, ks, &eZuyw)
+var s5Ygh = f("VTLDevices", &izzFN, &mzzFN, nil, kL, &e5Ygh)
+var sym37 = f("Marker", &iPJ8K, nil, nil, ks, &eym37)
+var sWTfK = s(&iWTfK, &mWTfK, nil, kT, &eWTfK)
+var sGUX6 = f("GatewayARN", &ipeGL, nil, nil, ks, &eGUX6)
+var sxey4 = s(&ixey4, &mxey4, nil, kT, &exey4)
+var sjvkQ = f("GatewayARN", &ipeGL, nil, nil, ks, &ejvkQ)
+var sRcwQ = f("DiskIds", &iIBlK, &mIBlK, nil, kL, &eRcwQ)
+var sc0PC = f("WorkingStorageUsedInBytes", &ihHyw, nil, nil, kl, &ec0PC)
+var suH4s = f("WorkingStorageAllocatedInBytes", &ihHyw, nil, nil, kl, &euH4s)
+var syCJu = s(&iyCJu, &myCJu, nil, kT, &eyCJu)
+var sD0He = f("VolumeARN", &iu9uF, nil, nil, ks, &eD0He)
+var sJ3DZ = f("ForceDetach", &iQ92R, nil, nil, kz, &eJ3DZ)
+var skLcx = s(&ikLcx, &mkLcx, nil, kT, &ekLcx)
+var suWJV = f("VolumeARN", &iu9uF, nil, nil, ks, &euWJV)
+var sBD1Y = s(&iBD1Y, &mBD1Y, nil, kT, &eBD1Y)
+var sB5mX = f("GatewayARN", &ipeGL, nil, nil, ks, &eB5mX)
+var skpVK = s(&ikpVK, &mkpVK, nil, kT, &ekpVK)
+var sBMTt = f("GatewayARN", &ipeGL, nil, nil, ks, &eBMTt)
+var sNwXy = s(&iNwXy, &mNwXy, nil, kT, &eNwXy)
+var smZJY = f("FileSystemAssociationARN", &igmt6, nil, nil, ks, &emZJY)
+var s2Sur = f("ForceDelete", &i55Js, nil, nil, kz, &e2Sur)
+var sMwkX = s(&iMwkX, &mMwkX, nil, kT, &eMwkX)
+var saGs4 = f("FileSystemAssociationARN", &igmt6, nil, nil, ks, &eaGs4)
+var sQN8k = s(&iQN8k, &mQN8k, nil, kT, &eQN8k)
+var s3c7z = f("FileShareARN", &iaJtd, nil, nil, ks, &e3c7z)
+var sphJD = f("ForceRemove", &i55Js, nil, nil, kz, &ephJD)
+var sj4xv = s(&ij4xv, &mj4xv, nil, kT, &ej4xv)
+var suX8R = f("NotificationId", &i3cUl, nil, nil, ks, &euX8R)
+var sVgFM = s(&iVgFM, &mVgFM, nil, kT, &eVgFM)
+var skCZD = f("GatewayARN", &ipeGL, nil, nil, ks, &ekCZD)
+var sZrIj = f("DomainName", &ivlIr, nil, nil, ks, &eZrIj)
+var sf7F6 = f("OrganizationalUnit", &ioxxJ, nil, nil, ks, &ef7F6)
+var sbdsY = f("DomainControllers", &itN3x, &mtN3x, nil, kL, &ebdsY)
+var sPIvm = f("TimeoutInSeconds", &iKfyX, nil, nil, ki, &ePIvm)
+var sPZW2 = f("UserName", &ijobo, nil, nil, ks, &ePZW2)
+var sEKU3 = f("Password", &iEUcq, nil, &t2, ks, &eEKU3)
+var sxVkA = s(&ixVkA, &mxVkA, nil, kT, &exVkA)
+var sFFJX = f("GatewayARN", &ipeGL, nil, nil, ks, &eFFJX)
+var s2fQ0 = f("ActiveDirectoryStatus", &izn3j, &mzn3j, nil, ke, &e2fQ0)
+var sncJ5 = s(&incJ5, &mncJ5, nil, kT, &encJ5)
+var sCsvb = f("GatewayARN", &ipeGL, nil, nil, ks, &eCsvb)
+var smWoe = s(&imWoe, &mmWoe, nil, kT, &emWoe)
+var sEqpW = f("AutomaticTapeCreationPolicyInfos", &iBHrF, &mBHrF, nil, kL, &eEqpW)
+var sEntl = s(&iEntl, &mEntl, nil, kT, &eEntl)
+var sVFfR = f("Marker", &iPJ8K, nil, nil, ks, &eVFfR)
+var suD6v = s(&iuD6v, &muD6v, nil, kT, &euD6v)
+var sV74W = f("CacheReportList", &i1AGH, &m1AGH, nil, kL, &eV74W)
+var s0zVd = f("Marker", &iPJ8K, nil, nil, ks, &e0zVd)
+var sdo18 = s(&ido18, &mdo18, nil, kT, &edo18)
+var sfBQ8 = f("GatewayARN", &ipeGL, nil, nil, ks, &efBQ8)
+var s5V9w = f("Limit", &iZtoR, nil, nil, ki, &e5V9w)
+var sGMtv = f("Marker", &iPJ8K, nil, nil, ks, &eGMtv)
+var sLgBv = s(&iLgBv, &mLgBv, nil, kT, &eLgBv)
+var suIIR = f("Marker", &iPJ8K, nil, nil, ks, &euIIR)
+var ssfBf = f("NextMarker", &iPJ8K, nil, nil, ks, &esfBf)
+var sjlzl = f("FileShareInfoList", &i7o9s, &m7o9s, nil, kL, &ejlzl)
+var sx4Js = s(&ix4Js, &mx4Js, nil, kT, &ex4Js)
+var sA1ZH = f("GatewayARN", &ipeGL, nil, nil, ks, &eA1ZH)
+var sPNvZ = f("Limit", &iZtoR, nil, nil, ki, &ePNvZ)
+var swQTL = f("Marker", &iPJ8K, nil, nil, ks, &ewQTL)
+var sZ0QK = s(&iZ0QK, &mZ0QK, nil, kT, &eZ0QK)
+var sXpJ7 = f("Marker", &iPJ8K, nil, nil, ks, &eXpJ7)
+var shU5L = f("NextMarker", &iPJ8K, nil, nil, ks, &ehU5L)
+var stBz5 = f("FileSystemAssociationSummaryList", &iHXEp, &mHXEp, nil, kL, &etBz5)
+var shQsw = s(&ihQsw, &mhQsw, nil, kT, &ehQsw)
+var sy5QT = f("Marker", &iPJ8K, nil, nil, ks, &ey5QT)
+var smGq9 = f("Limit", &iZtoR, nil, nil, ki, &emGq9)
+var s0ib1 = s(&i0ib1, &m0ib1, nil, kT, &e0ib1)
+var siD4F = f("Gateways", &i7koH, &m7koH, nil, kL, &eiD4F)
+var sKX7I = f("Marker", &iPJ8K, nil, nil, ks, &eKX7I)
+var sri3D = s(&iri3D, &mri3D, nil, kT, &eri3D)
+var ssNHz = f("GatewayARN", &ipeGL, nil, nil, ks, &esNHz)
+var sHsDp = s(&iHsDp, &mHsDp, nil, kT, &eHsDp)
+var syLBK = f("GatewayARN", &ipeGL, nil, nil, ks, &eyLBK)
+var sVGYr = f("Disks", &iG7xR, &mG7xR, nil, kL, &eVGYr)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sILc1 = f("ResourceARN", &iOvvl, nil, nil, ks, &eILc1)
+var sK1JR = f("Marker", &iPJ8K, nil, nil, ks, &eK1JR)
+var sh7cY = f("Limit", &iZtoR, nil, nil, ki, &eh7cY)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s7vlg = f("ResourceARN", &iOvvl, nil, nil, ks, &e7vlg)
+var sWSbU = f("Marker", &iPJ8K, nil, nil, ks, &eWSbU)
+var si1yv = f("Tags", &ioKcR, &moKcR, nil, kL, &ei1yv)
+var sYQ5a = s(&iYQ5a, &mYQ5a, nil, kT, &eYQ5a)
+var sddaF = f("PoolARNs", &iI0Mg, &mI0Mg, nil, kL, &eddaF)
+var sDHK8 = f("Marker", &iPJ8K, nil, nil, ks, &eDHK8)
+var syjKK = f("Limit", &iZtoR, nil, nil, ki, &eyjKK)
+var s8tFw = s(&i8tFw, &m8tFw, nil, kT, &e8tFw)
+var sKZYy = f("PoolInfos", &iWiyX, &mWiyX, nil, kL, &eKZYy)
+var s43jJ = f("Marker", &iPJ8K, nil, nil, ks, &e43jJ)
+var s4LfV = s(&i4LfV, &m4LfV, nil, kT, &e4LfV)
+var sRjVQ = f("TapeARNs", &iC9D8, &mC9D8, nil, kL, &eRjVQ)
+var skUUA = f("Marker", &iPJ8K, nil, nil, ks, &ekUUA)
+var stdK5 = f("Limit", &iZtoR, nil, nil, ki, &etdK5)
+var slJjW = s(&ilJjW, &mlJjW, nil, kT, &elJjW)
+var s9Wqu = f("TapeInfos", &i5uc6, &m5uc6, nil, kL, &e9Wqu)
+var sorSW = f("Marker", &iPJ8K, nil, nil, ks, &eorSW)
+var sLpsn = s(&iLpsn, &mLpsn, nil, kT, &eLpsn)
+var scsqi = f("VolumeARN", &iu9uF, nil, nil, ks, &ecsqi)
+var ssA0z = s(&isA0z, &msA0z, nil, kT, &esA0z)
+var sKYxl = f("Initiators", &iefZc, &mefZc, nil, kL, &eKYxl)
+var sGvrs = s(&iGvrs, &mGvrs, nil, kT, &eGvrs)
+var sTfio = f("GatewayARN", &ipeGL, nil, nil, ks, &eTfio)
+var s5piU = s(&i5piU, &m5piU, nil, kT, &e5piU)
+var sh0Pm = f("GatewayARN", &ipeGL, nil, nil, ks, &eh0Pm)
+var sIO1a = f("VolumeRecoveryPointInfos", &iprdc, &mprdc, nil, kL, &eIO1a)
+var sMiJD = s(&iMiJD, &mMiJD, nil, kT, &eMiJD)
+var sV8cY = f("GatewayARN", &ipeGL, nil, nil, ks, &eV8cY)
+var s7vx6 = f("Marker", &iPJ8K, nil, nil, ks, &e7vx6)
+var s0SH6 = f("Limit", &iZtoR, nil, nil, ki, &e0SH6)
+var sbn61 = s(&ibn61, &mbn61, nil, kT, &ebn61)
+var s2oww = f("GatewayARN", &ipeGL, nil, nil, ks, &e2oww)
+var sIis2 = f("Marker", &iPJ8K, nil, nil, ks, &eIis2)
+var siF1W = f("VolumeInfos", &izKFX, &mzKFX, nil, kL, &eiF1W)
+var sMJLS = s(&iMJLS, &mMJLS, nil, kT, &eMJLS)
+var spwYg = f("FileShareARN", &iaJtd, nil, nil, ks, &epwYg)
+var sZ1dr = s(&iZ1dr, &mZ1dr, nil, kT, &eZ1dr)
+var sIoEY = f("FileShareARN", &iaJtd, nil, nil, ks, &eIoEY)
+var socpE = f("NotificationId", &iGDHb, nil, nil, ks, &eocpE)
+var sCN2L = s(&iCN2L, &mCN2L, nil, kT, &eCN2L)
+var sCWDl = f("FileShareARN", &iaJtd, nil, nil, ks, &eCWDl)
+var sAZYS = f("FolderList", &ifZWc, &mfZWc, nil, kL, &eAZYS)
+var sEjXV = f("Recursive", &iQ92R, nil, nil, kz, &eEjXV)
+var srrBW = s(&irrBW, &mrrBW, nil, kT, &errBW)
+var s0uXx = f("FileShareARN", &iaJtd, nil, nil, ks, &e0uXx)
+var sA6lQ = f("NotificationId", &iGDHb, nil, nil, ks, &eA6lQ)
+var sqDu6 = s(&iqDu6, &mqDu6, nil, kT, &eqDu6)
+var sbrsf = f("ResourceARN", &iOvvl, nil, nil, ks, &ebrsf)
+var so3ub = f("TagKeys", &iZ7sN, &mZ7sN, nil, kL, &eo3ub)
+var s2BkI = s(&i2BkI, &m2BkI, nil, kT, &e2BkI)
+var s0gxp = f("ResourceARN", &iOvvl, nil, nil, ks, &e0gxp)
+var sMYKi = s(&iMYKi, &mMYKi, nil, kT, &eMYKi)
+var sji2L = f("GatewayARN", &ipeGL, nil, nil, ks, &eji2L)
+var sbwkP = s(&ibwkP, &mbwkP, nil, kT, &ebwkP)
+var sXPjj = f("GatewayARN", &ipeGL, nil, nil, ks, &eXPjj)
+var sdtX9 = s(&idtX9, &mdtX9, nil, kT, &edtX9)
+var sWd5O = f("TapeARN", &i16g6, nil, nil, ks, &eWd5O)
+var sV2Di = f("GatewayARN", &ipeGL, nil, nil, ks, &eV2Di)
+var s58zz = s(&i58zz, &m58zz, nil, kT, &e58zz)
+var swXET = f("TapeARN", &i16g6, nil, nil, ks, &ewXET)
+var sW5Xm = s(&iW5Xm, &mW5Xm, nil, kT, &eW5Xm)
+var ssUhI = f("TapeARN", &i16g6, nil, nil, ks, &esUhI)
+var su65d = f("GatewayARN", &ipeGL, nil, nil, ks, &eu65d)
+var soFnx = s(&ioFnx, &moFnx, nil, kT, &eoFnx)
+var sJ7km = f("TapeARN", &i16g6, nil, nil, ks, &eJ7km)
+var sI2Tt = s(&iI2Tt, &mI2Tt, nil, kT, &eI2Tt)
+var sCIL8 = f("GatewayARN", &ipeGL, nil, nil, ks, &eCIL8)
+var sGquY = f("LocalConsolePassword", &irAp2, nil, &t2, ks, &eGquY)
+var s06vG = s(&i06vG, &m06vG, nil, kT, &e06vG)
+var sHJyY = f("GatewayARN", &ipeGL, nil, nil, ks, &eHJyY)
+var s36CC = s(&i36CC, &m36CC, nil, kT, &e36CC)
+var sM0hP = f("GatewayARN", &ipeGL, nil, nil, ks, &eM0hP)
+var sc9K8 = f("Password", &iDSU2, nil, &t2, ks, &ec9K8)
+var sDsSK = s(&iDsSK, &mDsSK, nil, kT, &eDsSK)
+var seD4N = f("GatewayARN", &ipeGL, nil, nil, ks, &eeD4N)
+var soy2d = s(&ioy2d, &moy2d, nil, kT, &eoy2d)
+var s4HOi = f("GatewayARN", &ipeGL, nil, nil, ks, &e4HOi)
+var sntnv = s(&intnv, &mntnv, nil, kT, &entnv)
+var sm4Bu = f("GatewayARN", &ipeGL, nil, nil, ks, &em4Bu)
+var sxuR8 = s(&ixuR8, &mxuR8, nil, kT, &exuR8)
+var srZiN = f("GatewayARN", &ipeGL, nil, nil, ks, &erZiN)
+var sGxfM = s(&iGxfM, &mGxfM, nil, kT, &eGxfM)
+var sJ489 = f("GatewayARN", &ipeGL, nil, nil, ks, &eJ489)
+var sDzfy = s(&iDzfy, &mDzfy, nil, kT, &eDzfy)
+var s52Do = f("FileShareARN", &iaJtd, nil, nil, ks, &e52Do)
+var s7oyj = f("Role", &iNK8M, nil, nil, ks, &e7oyj)
+var spn2Y = f("LocationARN", &iylUp, nil, nil, ks, &epn2Y)
+var siXXW = f("BucketRegion", &iqyN6, nil, nil, ks, &eiXXW)
+var sW8Bs = f("VPCEndpointDNSName", &iiw0s, nil, nil, ks, &eW8Bs)
+var skgcL = f("InclusionFilters", &iYCpp, &mYCpp, nil, kL, &ekgcL)
+var sv8v2 = f("ExclusionFilters", &iYCpp, &mYCpp, nil, kL, &ev8v2)
+var snBGB = f("ClientToken", &iMQq9, nil, nil, ks, &enBGB)
+var sCe6n = f("Tags", &ioKcR, &moKcR, nil, kL, &eCe6n)
+var sXtSD = s(&iXtSD, &mXtSD, nil, kT, &eXtSD)
+var sO9y2 = f("CacheReportARN", &ib5Ac, nil, nil, ks, &eO9y2)
+var s94Um = s(&i94Um, &m94Um, nil, kT, &e94Um)
+var snU4B = f("GatewayARN", &ipeGL, nil, nil, ks, &enU4B)
+var sb0O6 = s(&ib0O6, &mb0O6, nil, kT, &eb0O6)
+var sx0HN = f("GatewayARN", &ipeGL, nil, nil, ks, &ex0HN)
+var shW7L = s(&ihW7L, &mhW7L, nil, kT, &ehW7L)
+var szdR0 = f("AutomaticTapeCreationRules", &i8STy, &m8STy, nil, kL, &ezdR0)
+var s9cNZ = f("GatewayARN", &ipeGL, nil, nil, ks, &e9cNZ)
+var sGLKZ = s(&iGLKZ, &mGLKZ, nil, kT, &eGLKZ)
+var sk1ax = f("GatewayARN", &ipeGL, nil, nil, ks, &ek1ax)
+var sX4oX = s(&iX4oX, &mX4oX, nil, kT, &eX4oX)
+var svZ05 = f("GatewayARN", &ipeGL, nil, nil, ks, &evZ05)
+var ssD60 = f("AverageUploadRateLimitInBitsPerSec", &iJlWv, nil, nil, kl, &esD60)
+var slOxz = f("AverageDownloadRateLimitInBitsPerSec", &iPkiH, nil, nil, kl, &elOxz)
+var szcL2 = s(&izcL2, &mzcL2, nil, kT, &ezcL2)
+var sjgz0 = f("GatewayARN", &ipeGL, nil, nil, ks, &ejgz0)
+var sdkyh = s(&idkyh, &mdkyh, nil, kT, &edkyh)
+var szo8O = f("GatewayARN", &ipeGL, nil, nil, ks, &ezo8O)
+var s62i5 = f("BandwidthRateLimitIntervals", &iYNJM, &mYNJM, nil, kL, &e62i5)
+var sA2U0 = s(&iA2U0, &mA2U0, nil, kT, &eA2U0)
+var smUZL = f("GatewayARN", &ipeGL, nil, nil, ks, &emUZL)
+var srTMb = s(&irTMb, &mrTMb, nil, kT, &erTMb)
+var smJwh = f("TargetARN", &iorBB, nil, nil, ks, &emJwh)
+var sPLl1 = f("SecretToAuthenticateInitiator", &i2RfJ, nil, &t2, ks, &ePLl1)
+var sQ2Ud = f("InitiatorName", &io8cK, nil, nil, ks, &eQ2Ud)
+var spKt2 = f("SecretToAuthenticateTarget", &i2RfJ, nil, &t2, ks, &epKt2)
+var s6JoU = s(&i6JoU, &m6JoU, nil, kT, &e6JoU)
+var s290x = f("TargetARN", &iorBB, nil, nil, ks, &e290x)
+var sUmSr = f("InitiatorName", &io8cK, nil, nil, ks, &eUmSr)
+var sewSI = s(&iewSI, &mewSI, nil, kT, &eewSI)
+var s3iJ8 = f("FileSystemAssociationARN", &igmt6, nil, nil, ks, &e3iJ8)
+var sV4GQ = f("UserName", &ijobo, nil, nil, ks, &eV4GQ)
+var sFvx6 = f("Password", &iEUcq, nil, &t2, ks, &eFvx6)
+var seccb = f("AuditDestinationARN", &ilFLg, nil, nil, ks, &eeccb)
+var sPDx3 = f("CacheAttributes", &iCzhE, &mCzhE, nil, kT, &ePDx3)
+var sPYPj = s(&iPYPj, &mPYPj, nil, kT, &ePYPj)
+var s9Kxa = f("FileSystemAssociationARN", &igmt6, nil, nil, ks, &e9Kxa)
+var suGT3 = s(&iuGT3, &muGT3, nil, kT, &euGT3)
+var scuvy = f("GatewayARN", &ipeGL, nil, nil, ks, &ecuvy)
+var sWnB0 = f("GatewayName", &ibxsa, nil, nil, ks, &eWnB0)
+var sclcS = f("GatewayTimezone", &iOHla, nil, nil, ks, &eclcS)
+var sXm9Z = f("CloudWatchLogGroupARN", &iz5GV, nil, nil, ks, &eXm9Z)
+var s2sOA = f("GatewayCapacity", &iMZKy, &mMZKy, nil, ke, &e2sOA)
+var sIBGY = s(&iIBGY, &mIBGY, nil, kT, &eIBGY)
+var sIjrk = f("GatewayARN", &ipeGL, nil, nil, ks, &eIjrk)
+var sCDei = f("GatewayName", &i3cUl, nil, nil, ks, &eCDei)
+var sb7Wh = s(&ib7Wh, &mb7Wh, nil, kT, &eb7Wh)
+var sqYzh = f("GatewayARN", &ipeGL, nil, nil, ks, &eqYzh)
+var sBdBM = f("TargetSoftwareVersion", &ij9vH, nil, nil, ks, &eBdBM)
+var sORT5 = s(&iORT5, &mORT5, nil, kT, &eORT5)
+var s65q3 = f("GatewayARN", &ipeGL, nil, nil, ks, &e65q3)
+var scXYG = f("TargetSoftwareVersion", &ij9vH, nil, nil, ks, &ecXYG)
+var suCIx = s(&iuCIx, &muCIx, nil, kT, &euCIx)
+var sjdhB = f("GatewayARN", &ipeGL, nil, nil, ks, &ejdhB)
+var swmyv = f("HourOfDay", &iHTLy, nil, nil, ki, &ewmyv)
+var sPLNQ = f("MinuteOfHour", &i4m6g, nil, nil, ki, &ePLNQ)
+var sX2VL = f("DayOfWeek", &iSzxP, nil, nil, ki, &eX2VL)
+var sZ5JM = f("DayOfMonth", &ihLl0, nil, nil, ki, &eZ5JM)
+var sQ9R7 = f("SoftwareUpdatePreferences", &inR8v, &mnR8v, nil, kT, &eQ9R7)
+var s6EuA = s(&i6EuA, &m6EuA, nil, kT, &e6EuA)
+var sMAbJ = f("GatewayARN", &ipeGL, nil, nil, ks, &eMAbJ)
+var saLD5 = s(&iaLD5, &maLD5, nil, kT, &eaLD5)
+var sohA3 = f("FileShareARN", &iaJtd, nil, nil, ks, &eohA3)
+var szXI2 = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &ezXI2)
+var sWu7O = f("KMSEncrypted", &iQ92R, nil, nil, kz, &eWu7O)
+var sVGlh = f("KMSKey", &isis7, nil, nil, ks, &eVGlh)
+var s2wSM = f("NFSFileShareDefaults", &iq7sS, &mq7sS, nil, kT, &e2wSM)
+var s0kku = f("DefaultStorageClass", &ir63e, nil, nil, ks, &e0kku)
+var sICgd = f("ObjectACL", &izxmb, &mzxmb, nil, ke, &eICgd)
+var sPntT = f("ClientList", &ijxPk, &mjxPk, nil, kL, &ePntT)
+var spdx7 = f("Squash", &iuIwy, nil, nil, ks, &epdx7)
+var sA1CK = f("ReadOnly", &iQ92R, nil, nil, kz, &eA1CK)
+var sZnOj = f("GuessMIMETypeEnabled", &iQ92R, nil, nil, kz, &eZnOj)
+var s5luX = f("RequesterPays", &iQ92R, nil, nil, kz, &e5luX)
+var s5B6B = f("FileShareName", &iBBo3, nil, nil, ks, &e5B6B)
+var sUaXM = f("CacheAttributes", &iCzhE, &mCzhE, nil, kT, &eUaXM)
+var smz2J = f("NotificationPolicy", &izhEo, nil, nil, ks, &emz2J)
+var sxB1f = f("AuditDestinationARN", &ilFLg, nil, nil, ks, &exB1f)
+var s6nSu = s(&i6nSu, &m6nSu, nil, kT, &e6nSu)
+var sKrZP = f("FileShareARN", &iaJtd, nil, nil, ks, &eKrZP)
+var s1aeH = s(&i1aeH, &m1aeH, nil, kT, &e1aeH)
+var s22vQ = f("FileShareARN", &iaJtd, nil, nil, ks, &e22vQ)
+var sqd8Z = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &eqd8Z)
+var svrhc = f("KMSEncrypted", &iQ92R, nil, nil, kz, &evrhc)
+var s8Up9 = f("KMSKey", &isis7, nil, nil, ks, &e8Up9)
+var sUZKE = f("DefaultStorageClass", &ir63e, nil, nil, ks, &eUZKE)
+var s2BwJ = f("ObjectACL", &izxmb, &mzxmb, nil, ke, &e2BwJ)
+var sjmH0 = f("ReadOnly", &iQ92R, nil, nil, kz, &ejmH0)
+var sFxIx = f("GuessMIMETypeEnabled", &iQ92R, nil, nil, kz, &eFxIx)
+var s7eZN = f("RequesterPays", &iQ92R, nil, nil, kz, &e7eZN)
+var sGr6e = f("SMBACLEnabled", &iQ92R, nil, nil, kz, &eGr6e)
+var spqqq = f("AccessBasedEnumeration", &iQ92R, nil, nil, kz, &epqqq)
+var sxmqm = f("AdminUserList", &iPeUI, &mPeUI, nil, kL, &exmqm)
+var stRDG = f("ValidUserList", &iPeUI, &mPeUI, nil, kL, &etRDG)
+var suLJk = f("InvalidUserList", &iPeUI, &mPeUI, nil, kL, &euLJk)
+var sSbO9 = f("AuditDestinationARN", &ilFLg, nil, nil, ks, &eSbO9)
+var sKlnx = f("CaseSensitivity", &i0ANT, &m0ANT, nil, ke, &eKlnx)
+var sKUKg = f("FileShareName", &iBBo3, nil, nil, ks, &eKUKg)
+var sgo9Y = f("CacheAttributes", &iCzhE, &mCzhE, nil, kT, &ego9Y)
+var sx2EI = f("NotificationPolicy", &izhEo, nil, nil, ks, &ex2EI)
+var svB5k = f("OplocksEnabled", &iQ92R, nil, nil, kz, &evB5k)
+var sHXNy = s(&iHXNy, &mHXNy, nil, kT, &eHXNy)
+var sZa1T = f("FileShareARN", &iaJtd, nil, nil, ks, &eZa1T)
+var sULp0 = s(&iULp0, &mULp0, nil, kT, &eULp0)
+var s7fRZ = f("GatewayARN", &ipeGL, nil, nil, ks, &e7fRZ)
+var s6JR6 = f("FileSharesVisible", &iQ92R, nil, nil, kz, &e6JR6)
+var s6u9C = s(&i6u9C, &m6u9C, nil, kT, &e6u9C)
+var sKYlj = f("GatewayARN", &ipeGL, nil, nil, ks, &eKYlj)
+var sOh7S = s(&iOh7S, &mOh7S, nil, kT, &eOh7S)
+var shcrf = f("GatewayARN", &ipeGL, nil, nil, ks, &ehcrf)
+var sNHBA = f("Transport", &iot4r, &mot4r, nil, ke, &eNHBA)
+var sHnTs = f("LdapsCaCertificateBundle", &iQZQk, nil, &t2, ks, &eHnTs)
+var s0pby = s(&i0pby, &m0pby, nil, kT, &e0pby)
+var srwQQ = f("GatewayARN", &ipeGL, nil, nil, ks, &erwQQ)
+var s5Vbz = s(&i5Vbz, &m5Vbz, nil, kT, &e5Vbz)
+var sMoQS = f("GatewayARN", &ipeGL, nil, nil, ks, &eMoQS)
+var sT2Yu = f("SMBLocalGroups", &ifjhF, &mfjhF, nil, kT, &eT2Yu)
+var sSvkA = s(&iSvkA, &mSvkA, nil, kT, &eSvkA)
+var sUELF = f("GatewayARN", &ipeGL, nil, nil, ks, &eUELF)
+var sUGYX = s(&iUGYX, &mUGYX, nil, kT, &eUGYX)
+var sI64a = f("GatewayARN", &ipeGL, nil, nil, ks, &eI64a)
+var sXuo3 = f("SMBSecurityStrategy", &iuc7z, &muc7z, nil, ke, &eXuo3)
+var s499e = s(&i499e, &m499e, nil, kT, &e499e)
+var sjMoF = f("GatewayARN", &ipeGL, nil, nil, ks, &ejMoF)
+var sin7X = s(&iin7X, &min7X, nil, kT, &ein7X)
+var s7G3V = f("VolumeARN", &iu9uF, nil, nil, ks, &e7G3V)
+var sqBPw = f("StartAt", &iHTLy, nil, nil, ki, &eqBPw)
+var srQyM = f("RecurrenceInHours", &iyDc4, nil, nil, ki, &erQyM)
+var s2V2m = f("Description", &iaKgY, nil, nil, ks, &e2V2m)
+var sWmo3 = f("Tags", &ioKcR, &moKcR, nil, kL, &eWmo3)
+var s5cqJ = s(&i5cqJ, &m5cqJ, nil, kT, &e5cqJ)
+var s4x2N = f("VolumeARN", &iu9uF, nil, nil, ks, &e4x2N)
+var sFqFY = s(&iFqFY, &mFqFY, nil, kT, &eFqFY)
+var s3VNs = f("VTLDeviceARN", &iHwTC, nil, nil, ks, &e3VNs)
+var sKHlO = f("DeviceType", &iXXs2, nil, nil, ks, &eKHlO)
+var sAL2s = s(&iAL2s, &mAL2s, nil, kT, &eAL2s)
+var sTQgW = f("VTLDeviceARN", &iHwTC, nil, nil, ks, &eTQgW)
+
+var ActivateGateway = &sxC0W
+
+var AddCache = &s4X5A
+
+var AddTagsToResource = &sFgki
+
+var AddUploadBuffer = &sc7xA
+
+var AddWorkingStorage = &sM1Lt
+
+var AssignTapePool = &sPUQ8
+
+var AssociateFileSystem = &svBDD
+
+var AttachVolume = &sFlVi
+
+var CancelArchival = &sUSms
+
+var CancelCacheReport = &s6NUp
+
+var CancelRetrieval = &seYSa
+
+var CreateCachediSCSIVolume = &sNVoU
+
+var CreateNFSFileShare = &sIQ3d
+
+var CreateSMBFileShare = &s0zoo
+
+var CreateSnapshot = &sJjzZ
+
+var CreateSnapshotFromVolumeRecoveryPoint = &s8zJO
+
+var CreateStorediSCSIVolume = &sV30F
+
+var CreateTapePool = &smSuA
+
+var CreateTapes = &s0hs7
+
+var CreateTapeWithBarcode = &sv4fX
+
+var DeleteAutomaticTapeCreationPolicy = &sq79J
+
+var DeleteBandwidthRateLimit = &s9XbS
+
+var DeleteCacheReport = &s9ZSS
+
+var DeleteChapCredentials = &sRIJN
+
+var DeleteFileShare = &sJBQX
+
+var DeleteGateway = &sDoWN
+
+var DeleteSnapshotSchedule = &sIRdO
+
+var DeleteTape = &sVnSx
+
+var DeleteTapeArchive = &sJpDh
+
+var DeleteTapePool = &saIv6
+
+var DeleteVolume = &swk3N
+
+var DescribeAvailabilityMonitorTest = &sAnfS
+
+var DescribeBandwidthRateLimit = &sxpdh
+
+var DescribeBandwidthRateLimitSchedule = &sib0S
+
+var DescribeCache = &sEELg
+
+var DescribeCachediSCSIVolumes = &soSYu
+
+var DescribeCacheReport = &sWjGA
+
+var DescribeChapCredentials = &sUMQd
+
+var DescribeFileSystemAssociations = &syMYS
+
+var DescribeGatewayInformation = &sByEB
+
+var DescribeMaintenanceStartTime = &sj4qQ
+
+var DescribeNFSFileShares = &s3v6H
+
+var DescribeSMBFileShares = &s9nwx
+
+var DescribeSMBSettings = &scWWe
+
+var DescribeSnapshotSchedule = &s4yC3
+
+var DescribeStorediSCSIVolumes = &sQhsY
+
+var DescribeTapeArchives = &sylYk
+
+var DescribeTapeRecoveryPoints = &sxUdS
+
+var DescribeTapes = &srLic
+
+var DescribeUploadBuffer = &sjFdt
+
+var DescribeVTLDevices = &ssqUy
+
+var DescribeWorkingStorage = &sPBc4
+
+var DetachVolume = &sqk0W
+
+var DisableGateway = &sGq2X
+
+var DisassociateFileSystem = &s1TpB
+
+var EvictFilesFailingUpload = &snLw2
+
+var JoinDomain = &sByir
+
+var ListAutomaticTapeCreationPolicies = &sDmba
+
+var ListCacheReports = &s6t42
+
+var ListFileShares = &sl9tj
+
+var ListFileSystemAssociations = &sCeYV
+
+var ListGateways = &supte
+
+var ListLocalDisks = &sl5H2
+
+var ListTagsForResource = &sM9Sf
+
+var ListTapePools = &sOXJ4
+
+var ListTapes = &s4JWF
+
+var ListVolumeInitiators = &sweJ5
+
+var ListVolumeRecoveryPoints = &shrZi
+
+var ListVolumes = &s2G9P
+
+var NotifyWhenUploaded = &sADlc
+
+var RefreshCache = &sBrgx
+
+var RemoveTagsFromResource = &s3MxE
+
+var ResetCache = &sS2Ub
+
+var RetrieveTapeArchive = &syqS2
+
+var RetrieveTapeRecoveryPoint = &s5xN1
+
+var SetLocalConsolePassword = &sHKfV
+
+var SetSMBGuestPassword = &sJCYG
+
+var ShutdownGateway = &suoOz
+
+var StartAvailabilityMonitorTest = &sAevB
+
+var StartCacheReport = &sa742
+
+var StartGateway = &svytJ
+
+var UpdateAutomaticTapeCreationPolicy = &sn454
+
+var UpdateBandwidthRateLimit = &s1UGu
+
+var UpdateBandwidthRateLimitSchedule = &sJtBm
+
+var UpdateChapCredentials = &suegP
+
+var UpdateFileSystemAssociation = &sDyZz
+
+var UpdateGatewayInformation = &sDLYu
+
+var UpdateGatewaySoftwareNow = &spWSc
+
+var UpdateMaintenanceStartTime = &sWLd3
+
+var UpdateNFSFileShare = &snMpQ
+
+var UpdateSMBFileShare = &sPqIb
+
+var UpdateSMBFileShareVisibility = &sGG0d
+
+var UpdateSMBLdapsSettings = &sBMiP
+
+var UpdateSMBLocalGroups = &sHExi
+
+var UpdateSMBSecurityStrategy = &sNWO1
+
+var UpdateSnapshotSchedule = &snoJO
+
+var UpdateVTLDeviceType = &sgNEb
+
+var _StorageGateway_20130630 = &sdEvA
+
+var _ActivationKey = &sdNiZ
+
+var ActiveDirectoryStatus = &szn3j
+var ActiveDirectoryStatus_ACCESS_DENIED = &sHNdU
+var ActiveDirectoryStatus_DETACHED = &sNc6c
+var ActiveDirectoryStatus_JOINED = &sR7m4
+var ActiveDirectoryStatus_JOINING = &s6yQv
+var ActiveDirectoryStatus_NETWORK_ERROR = &sPOQ5
+var ActiveDirectoryStatus_TIMEOUT = &s1jQk
+var ActiveDirectoryStatus_UNKNOWN_ERROR = &sAls4
+var ActiveDirectoryStatus_INSUFFICIENT_PERMISSIONS = &sI4ot
+
+var _AuditDestinationARN = &slFLg
+
+var _Authentication = &s6Ofs
+
+var AutomaticTapeCreationPolicyInfo = &sWnCv
+var AutomaticTapeCreationPolicyInfo_AutomaticTapeCreationRules = &stZWn
+var AutomaticTapeCreationPolicyInfo_GatewayARN = &sM2Jv
+
+var _AutomaticTapeCreationPolicyInfos = &sBHrF
+var _AutomaticTapeCreationPolicyInfos_member = &sJxZ5
+
+var AutomaticTapeCreationRule = &s8hdp
+var AutomaticTapeCreationRule_TapeBarcodePrefix = &sR0Hn
+var AutomaticTapeCreationRule_PoolId = &sFSEu
+var AutomaticTapeCreationRule_TapeSizeInBytes = &sBSJG
+var AutomaticTapeCreationRule_MinimumNumTapes = &sIZ8F
+var AutomaticTapeCreationRule_Worm = &s1Ed9
+
+var _AutomaticTapeCreationRules = &s8STy
+var _AutomaticTapeCreationRules_member = &sTqL6
+
+var AutomaticUpdatePolicy = &sPtM6
+var AutomaticUpdatePolicy_ALL_VERSIONS = &s3i94
+var AutomaticUpdatePolicy_EMERGENCY_VERSIONS_ONLY = &sRvQ8
+
+var AvailabilityMonitorTestStatus = &sdVy4
+var AvailabilityMonitorTestStatus_COMPLETE = &s3rtR
+var AvailabilityMonitorTestStatus_FAILED = &sjrCj
+var AvailabilityMonitorTestStatus_PENDING = &sJxb8
+
+var _BandwidthDownloadRateLimit = &sPkiH
+
+var BandwidthRateLimitInterval = &sDNBc
+var BandwidthRateLimitInterval_StartHourOfDay = &s4E93
+var BandwidthRateLimitInterval_StartMinuteOfHour = &st0WN
+var BandwidthRateLimitInterval_EndHourOfDay = &sZ1U6
+var BandwidthRateLimitInterval_EndMinuteOfHour = &sJmEV
+var BandwidthRateLimitInterval_DaysOfWeek = &sEEQa
+var BandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec = &s4s8Z
+var BandwidthRateLimitInterval_AverageDownloadRateLimitInBitsPerSec = &sV7b0
+
+var _BandwidthRateLimitIntervals = &sYNJM
+var _BandwidthRateLimitIntervals_member = &saCSN
+
+var _BandwidthType = &sKht0
+
+var _BandwidthUploadRateLimit = &sJlWv
+
+var _Boolean = &sQ92R
+
+var _Boolean2 = &s55Js
+
+var CacheAttributes = &sCzhE
+var CacheAttributes_CacheStaleTimeoutInSeconds = &s1Yke
+
+var CachediSCSIVolume = &stLA6
+var CachediSCSIVolume_VolumeARN = &snhWx
+var CachediSCSIVolume_VolumeId = &spniV
+var CachediSCSIVolume_VolumeType = &sh4FO
+var CachediSCSIVolume_VolumeStatus = &sWqMt
+var CachediSCSIVolume_VolumeAttachmentStatus = &sTADt
+var CachediSCSIVolume_VolumeSizeInBytes = &sPtDO
+var CachediSCSIVolume_VolumeProgress = &sUn1N
+var CachediSCSIVolume_SourceSnapshotId = &sKQfl
+var CachediSCSIVolume_VolumeiSCSIAttributes = &sWVtW
+var CachediSCSIVolume_CreatedDate = &svpyK
+var CachediSCSIVolume_VolumeUsedInBytes = &s60Kx
+var CachediSCSIVolume_KMSKey = &sKTrX
+var CachediSCSIVolume_TargetName = &smzN2
+
+var _CachediSCSIVolumes = &sppL5
+var _CachediSCSIVolumes_member = &s29Wk
+
+var _CacheReportARN = &sb5Ac
+
+var CacheReportFilter = &s94oG
+var CacheReportFilter_Name = &szmLt
+var CacheReportFilter_Values = &swIkE
+
+var _CacheReportFilterList = &sYCpp
+var _CacheReportFilterList_member = &syeRn
+
+var CacheReportFilterName = &sKk82
+var CacheReportFilterName_UploadState = &stzYG
+var CacheReportFilterName_UploadFailureReason = &sPC8j
+
+var _CacheReportFilterValue = &szEM0
+
+var _CacheReportFilterValues = &ssP5y
+var _CacheReportFilterValues_member = &sEovk
+
+var CacheReportInfo = &sbqR1
+var CacheReportInfo_CacheReportARN = &sLEXO
+var CacheReportInfo_CacheReportStatus = &sKEOo
+var CacheReportInfo_ReportCompletionPercent = &seO4t
+var CacheReportInfo_EndTime = &sk5ZV
+var CacheReportInfo_Role = &sbEBY
+var CacheReportInfo_FileShareARN = &s8e8k
+var CacheReportInfo_LocationARN = &s34Ss
+var CacheReportInfo_StartTime = &soPbn
+var CacheReportInfo_InclusionFilters = &sls7J
+var CacheReportInfo_ExclusionFilters = &s05Qg
+var CacheReportInfo_ReportName = &slkNo
+var CacheReportInfo_Tags = &sOaEQ
+
+var _CacheReportList = &s1AGH
+var _CacheReportList_member = &sA3qi
+
+var _CacheReportName = &sSh8m
+
+var CacheReportStatus = &sa9d7
+var CacheReportStatus_IN_PROGRESS = &sgrGh
+var CacheReportStatus_COMPLETED = &smbj4
+var CacheReportStatus_CANCELED = &s5gzn
+var CacheReportStatus_FAILED = &s5mQT
+var CacheReportStatus_ERROR = &sLrER
+
+var _CacheStaleTimeoutInSeconds = &sI0rT
+
+var CaseSensitivity = &s0ANT
+var CaseSensitivity_ClientSpecified = &s1tGb
+var CaseSensitivity_CaseSensitive = &sBedD
+
+var _ChapCredentials = &shEWf
+var _ChapCredentials_member = &sJIVR
+
+var ChapInfo = &sglKv
+var ChapInfo_TargetARN = &sVY0y
+var ChapInfo_SecretToAuthenticateInitiator = &sKWUu
+var ChapInfo_InitiatorName = &s9G8m
+var ChapInfo_SecretToAuthenticateTarget = &s7TIb
+
+var _ChapSecret = &s2RfJ
+
+var _ClientToken = &sMQq9
+
+var _CloudWatchLogGroupARN = &sz5GV
+
+var _CreatedDate = &sc7AD
+
+var _DayOfMonth = &shLl0
+
+var _DayOfWeek = &sSzxP
+
+var _DaysOfWeek = &s7jDs
+var _DaysOfWeek_member = &sSoAZ
+
+var _DeprecationDate = &sRGoq
+
+var _Description = &saKgY
+
+var DeviceiSCSIAttributes = &sTGlh
+var DeviceiSCSIAttributes_TargetARN = &sbhgB
+var DeviceiSCSIAttributes_NetworkInterfaceId = &shD7u
+var DeviceiSCSIAttributes_NetworkInterfacePort = &swXgv
+var DeviceiSCSIAttributes_ChapEnabled = &sJXM0
+
+var _DeviceType = &sXXs2
+
+var Disk = &s5Z49
+var Disk_DiskId = &s5LEZ
+var Disk_DiskPath = &sDQPu
+var Disk_DiskNode = &sKdeV
+var Disk_DiskStatus = &sNXpO
+var Disk_DiskSizeInBytes = &spq9X
+var Disk_DiskAllocationType = &s8VKJ
+var Disk_DiskAllocationResource = &sOTpD
+var Disk_DiskAttributeList = &sdFzo
+
+var _DiskAllocationType = &solYN
+
+var _DiskAttribute = &seg7R
+
+var _DiskAttributeList = &siE0X
+var _DiskAttributeList_member = &swRi9
+
+var _DiskId = &ssB5R
+
+var _DiskIds = &sIBlK
+var _DiskIds_member = &snn8W
+
+var _Disks = &sG7xR
+var _Disks_member = &sV0xM
+
+var _DNSHostName = &siw0s
+
+var _DomainName = &svlIr
+
+var _DomainUserName = &sjobo
+
+var _DomainUserPassword = &sEUcq
+
+var _double = &sSaLE
+
+var _DoubleObject = &sS5Cm
+
+var _Ec2InstanceId = &sAj5p
+
+var _Ec2InstanceRegion = &swcBe
+
+var EncryptionType = &sg8Uk
+var EncryptionType_SseS3 = &sCPCN
+var EncryptionType_SseKms = &ssRla
+var EncryptionType_DsseKms = &s6248
+
+var EndpointNetworkConfiguration = &sDndr
+var EndpointNetworkConfiguration_IpAddresses = &sNWEq
+
+var _EndpointType = &sbeVk
+
+var ErrorCode = &sqfQd
+var ErrorCode_ActivationKeyExpired = &sw1uL
+var ErrorCode_ActivationKeyInvalid = &s6LIv
+var ErrorCode_ActivationKeyNotFound = &sOVal
+var ErrorCode_GatewayInternalError = &sh0UX
+var ErrorCode_GatewayNotConnected = &sTTn5
+var ErrorCode_GatewayNotFound = &srOZQ
+var ErrorCode_GatewayProxyNetworkConnectionBusy = &sApYj
+var ErrorCode_AuthenticationFailure = &sNd7B
+var ErrorCode_BandwidthThrottleScheduleNotFound = &svWJb
+var ErrorCode_Blocked = &saG1O
+var ErrorCode_CannotExportSnapshot = &sluYu
+var ErrorCode_ChapCredentialNotFound = &stwQV
+var ErrorCode_DiskAlreadyAllocated = &s4Rzt
+var ErrorCode_DiskDoesNotExist = &se7II
+var ErrorCode_DiskSizeGreaterThanVolumeMaxSize = &sJQLQ
+var ErrorCode_DiskSizeLessThanVolumeSize = &szzvh
+var ErrorCode_DiskSizeNotGigAligned = &seb4z
+var ErrorCode_DuplicateCertificateInfo = &srRqe
+var ErrorCode_DuplicateSchedule = &swjUu
+var ErrorCode_EndpointNotFound = &s0D4r
+var ErrorCode_IAMNotSupported = &savUb
+var ErrorCode_InitiatorInvalid = &sAEkC
+var ErrorCode_InitiatorNotFound = &socfP
+var ErrorCode_InternalError = &s3g77
+var ErrorCode_InvalidGateway = &sjrNv
+var ErrorCode_InvalidEndpoint = &s7bov
+var ErrorCode_InvalidParameters = &sAdYU
+var ErrorCode_InvalidSchedule = &sdVwg
+var ErrorCode_LocalStorageLimitExceeded = &s2aTQ
+var ErrorCode_LunAlreadyAllocated_ = &s7cHP
+var ErrorCode_LunInvalid = &ssWRk
+var ErrorCode_JoinDomainInProgress = &sL08d
+var ErrorCode_LdapsCertificateExpired = &s24XY
+var ErrorCode_LdapsCertificateInvalid = &sAsCU
+var ErrorCode_LdapsCertificateNotFound = &sgDOU
+var ErrorCode_MaximumContentLengthExceeded = &sLP13
+var ErrorCode_MaximumTapeCartridgeCountExceeded = &sTdh6
+var ErrorCode_MaximumVolumeCountExceeded = &sTK8k
+var ErrorCode_NetworkConfigurationChanged = &sBkOx
+var ErrorCode_NoDisksAvailable = &sOcz1
+var ErrorCode_NotImplemented = &sAhOP
+var ErrorCode_NotSupported = &shTDs
+var ErrorCode_OperationAborted = &swS8d
+var ErrorCode_OutdatedGateway = &snB37
+var ErrorCode_ParametersNotImplemented = &sFJS8
+var ErrorCode_RegionInvalid = &stpcH
+var ErrorCode_RequestTimeout = &sVcL7
+var ErrorCode_ServiceUnavailable = &szvx5
+var ErrorCode_SnapshotDeleted = &sJp9k
+var ErrorCode_SnapshotIdInvalid = &sx97u
+var ErrorCode_SnapshotInProgress = &sWL7a
+var ErrorCode_SnapshotNotFound = &sJvKF
+var ErrorCode_SnapshotScheduleNotFound = &sjz86
+var ErrorCode_StagingAreaFull = &sIc86
+var ErrorCode_StorageFailure = &sVB6b
+var ErrorCode_TapeCartridgeNotFound = &slLMZ
+var ErrorCode_TargetAlreadyExists = &sH0qn
+var ErrorCode_TargetInvalid = &slTXx
+var ErrorCode_TargetNotFound = &s8B3F
+var ErrorCode_UnauthorizedOperation = &sxWts
+var ErrorCode_VolumeAlreadyExists = &siU4G
+var ErrorCode_VolumeIdInvalid = &syvyV
+var ErrorCode_VolumeInUse = &sV4EP
+var ErrorCode_VolumeNotFound = &sGrtw
+var ErrorCode_VolumeNotReady = &sHxJj
+
+var _errorDetails = &s0B2B
+var _errorDetails_key = &sYzMF
+var _errorDetails_value = &s3E4s
+
+var _FileShareARN = &saJtd
+
+var _FileShareARNList = &syYRg
+var _FileShareARNList_member = &sDJzi
+
+var _FileShareClientList = &sjxPk
+var _FileShareClientList_member = &suMRO
+
+var _FileShareId = &se19j
+
+var FileShareInfo = &sgsWP
+var FileShareInfo_FileShareType = &srYiv
+var FileShareInfo_FileShareARN = &s3u47
+var FileShareInfo_FileShareId = &s7INB
+var FileShareInfo_FileShareStatus = &sIK75
+var FileShareInfo_GatewayARN = &scf1c
+
+var _FileShareInfoList = &s7o9s
+var _FileShareInfoList_member = &suhbG
+
+var _FileShareName = &sBBo3
+
+var _FileShareStatus = &srRQg
+
+var FileShareType = &s3GCn
+var FileShareType_NFS = &sLYpQ
+var FileShareType_SMB = &sQxqO
+
+var _FileSystemAssociationARN = &sgmt6
+
+var _FileSystemAssociationARNList = &snUDn
+var _FileSystemAssociationARNList_member = &sk01K
+
+var _FileSystemAssociationId = &sqW53
+
+var FileSystemAssociationInfo = &sZ4fU
+var FileSystemAssociationInfo_FileSystemAssociationARN = &svlA3
+var FileSystemAssociationInfo_LocationARN = &sok4U
+var FileSystemAssociationInfo_FileSystemAssociationStatus = &sk51F
+var FileSystemAssociationInfo_AuditDestinationARN = &sowLa
+var FileSystemAssociationInfo_GatewayARN = &sLORB
+var FileSystemAssociationInfo_Tags = &snu7h
+var FileSystemAssociationInfo_CacheAttributes = &sU52i
+var FileSystemAssociationInfo_EndpointNetworkConfiguration = &sQYuR
+var FileSystemAssociationInfo_FileSystemAssociationStatusDetails = &sMMTL
+
+var _FileSystemAssociationInfoList = &sVLol
+var _FileSystemAssociationInfoList_member = &sBDZl
+
+var _FileSystemAssociationStatus = &sP8fD
+
+var FileSystemAssociationStatusDetail = &sm9NX
+var FileSystemAssociationStatusDetail_ErrorCode = &sPpFN
+
+var _FileSystemAssociationStatusDetails = &s4HHT
+var _FileSystemAssociationStatusDetails_member = &szuL5
+
+var FileSystemAssociationSummary = &scH9E
+var FileSystemAssociationSummary_FileSystemAssociationId = &sxKo4
+var FileSystemAssociationSummary_FileSystemAssociationARN = &s6Rsp
+var FileSystemAssociationSummary_FileSystemAssociationStatus = &sEEFV
+var FileSystemAssociationSummary_GatewayARN = &smrv8
+
+var _FileSystemAssociationSummaryList = &sHXEp
+var _FileSystemAssociationSummaryList_member = &sMxiE
+
+var _FileSystemAssociationSyncErrorCode = &s8O3f
+
+var _FileSystemLocationARN = &syxh8
+
+var _Folder = &sqc6N
+
+var _FolderList = &sfZWc
+var _FolderList_member = &sQMTr
+
+var _GatewayARN = &speGL
+
+var GatewayCapacity = &sMZKy
+var GatewayCapacity_Small = &sNN68
+var GatewayCapacity_Medium = &scVuc
+var GatewayCapacity_Large = &sNuV2
+
+var _GatewayId = &sILXb
+
+var GatewayInfo = &sfoNV
+var GatewayInfo_GatewayId = &sH9OD
+var GatewayInfo_GatewayARN = &s9L44
+var GatewayInfo_GatewayType = &sj4pz
+var GatewayInfo_GatewayOperationalState = &sGrhj
+var GatewayInfo_GatewayName = &sBt92
+var GatewayInfo_Ec2InstanceId = &soDJf
+var GatewayInfo_Ec2InstanceRegion = &syHEz
+var GatewayInfo_HostEnvironment = &sgyQC
+var GatewayInfo_HostEnvironmentId = &sVLrv
+var GatewayInfo_DeprecationDate = &s14ge
+var GatewayInfo_SoftwareVersion = &seqwu
+
+var _GatewayName = &sbxsa
+
+var _GatewayNetworkInterfaces = &sSNE3
+var _GatewayNetworkInterfaces_member = &svlbv
+
+var _GatewayOperationalState = &s9SAX
+
+var _Gateways = &s7koH
+var _Gateways_member = &sORnr
+
+var _GatewayState = &sJEjh
+
+var _GatewayTimezone = &sOHla
+
+var _GatewayType = &s8NzP
+
+var _Host = &sNw6I
+
+var HostEnvironment = &s6SCP
+var HostEnvironment_VMWARE = &sydTp
+var HostEnvironment_HYPER_V = &sEm8h
+var HostEnvironment_EC2 = &stIXk
+var HostEnvironment_KVM = &sg3aL
+var HostEnvironment_OTHER = &spwGG
+var HostEnvironment_SNOWBALL = &sxKaH
+
+var _HostEnvironmentId = &s0Qpj
+
+var _Hosts = &stN3x
+var _Hosts_member = &skF6M
+
+var _HourOfDay = &sHTLy
+
+var _Initiator = &srQAq
+
+var _Initiators = &sefZc
+var _Initiators_member = &soYxn
+
+var _integer = &sEd6S
+
+var InternalServerError = &sz2Rg
+var InternalServerError_message = &s0HNz
+var InternalServerError_error = &sEcOt
+
+var InvalidGatewayRequestException = &sAdvW
+var InvalidGatewayRequestException_message = &s9mTo
+var InvalidGatewayRequestException_error = &swOgH
+
+var _IpAddressList = &sjQu3
+var _IpAddressList_member = &sAHMj
+
+var _IPV4Address = &siJXs
+
+var _Ipv4OrIpv6AddressCIDR = &sP30P
+
+var _IqnName = &so8cK
+
+var _KMSKey = &ssis7
+
+var _LastSoftwareUpdate = &sgUk1
+
+var _LdapsCaCertificateBundle = &sQZQk
+
+var LdapTransport = &sot4r
+var LdapTransport_LDAP = &s1one
+var LdapTransport_LDAPS = &s5DyF
+
+var _LocalConsolePassword = &srAp2
+
+var _LocationARN = &sylUp
+
+var _long = &shHyw
+
+var _Marker = &sPJ8K
+
+var _MediumChangerType = &svyFw
+
+var _MinimumNumTapes = &sybx7
+
+var _MinuteOfHour = &s4m6g
+
+var NetworkInterface = &si8co
+var NetworkInterface_Ipv4Address = &sGk3O
+var NetworkInterface_MacAddress = &s5ady
+var NetworkInterface_Ipv6Address = &slM6w
+
+var _NetworkInterfaceId = &sgh5O
+
+var _NextUpdateAvailabilityDate = &stv2z
+
+var NFSFileShareDefaults = &sq7sS
+var NFSFileShareDefaults_FileMode = &sIlcL
+var NFSFileShareDefaults_DirectoryMode = &s8nWT
+var NFSFileShareDefaults_GroupId = &suLHk
+var NFSFileShareDefaults_OwnerId = &sIE1z
+
+var NFSFileShareInfo = &s53Kf
+var NFSFileShareInfo_NFSFileShareDefaults = &slOlU
+var NFSFileShareInfo_FileShareARN = &sOQ7N
+var NFSFileShareInfo_FileShareId = &s3ozP
+var NFSFileShareInfo_FileShareStatus = &sDPM6
+var NFSFileShareInfo_GatewayARN = &sucbL
+var NFSFileShareInfo_EncryptionType = &skMUa
+var NFSFileShareInfo_KMSEncrypted = &sa2GF
+var NFSFileShareInfo_KMSKey = &srNCJ
+var NFSFileShareInfo_Path = &s7ZeR
+var NFSFileShareInfo_Role = &scr0U
+var NFSFileShareInfo_LocationARN = &swikb
+var NFSFileShareInfo_DefaultStorageClass = &saMoW
+var NFSFileShareInfo_ObjectACL = &seeyW
+var NFSFileShareInfo_ClientList = &s6vi8
+var NFSFileShareInfo_Squash = &sFPmr
+var NFSFileShareInfo_ReadOnly = &ssGqc
+var NFSFileShareInfo_GuessMIMETypeEnabled = &s5a9Z
+var NFSFileShareInfo_RequesterPays = &soN0N
+var NFSFileShareInfo_Tags = &sF0Vd
+var NFSFileShareInfo_FileShareName = &siIh6
+var NFSFileShareInfo_CacheAttributes = &sQAJI
+var NFSFileShareInfo_NotificationPolicy = &siyoH
+var NFSFileShareInfo_VPCEndpointDNSName = &sWFln
+var NFSFileShareInfo_BucketRegion = &syagt
+var NFSFileShareInfo_AuditDestinationARN = &sDryw
+
+var _NFSFileShareInfoList = &s1ja2
+var _NFSFileShareInfoList_member = &sdcQr
+
+var _NotificationId = &sGDHb
+
+var _NotificationPolicy = &szhEo
+
+var _NumTapesToCreate = &s5WTp
+
+var ObjectACL = &szxmb
+var ObjectACL_private = &sfmpw
+var ObjectACL_public_read = &sxZEC
+var ObjectACL_public_read_write = &sqdeK
+var ObjectACL_authenticated_read = &s1KpJ
+var ObjectACL_bucket_owner_read = &sQiiE
+var ObjectACL_bucket_owner_full_control = &sdYAx
+var ObjectACL_aws_exec_read = &s1F79
+
+var _OrganizationalUnit = &soxxJ
+
+var _Path = &s4gAu
+
+var _PermissionId = &s4E6D
+
+var _PermissionMode = &sIEAP
+
+var _PoolARN = &sXMla
+
+var _PoolARNs = &sI0Mg
+var _PoolARNs_member = &su9lA
+
+var _PoolId = &sBs6C
+
+var PoolInfo = &sD42d
+var PoolInfo_PoolARN = &sXjtZ
+var PoolInfo_PoolName = &s1CCz
+var PoolInfo_StorageClass = &sBOFv
+var PoolInfo_RetentionLockType = &s3cAG
+var PoolInfo_RetentionLockTimeInDays = &skbMM
+var PoolInfo_PoolStatus = &sbp1Z
+
+var _PoolInfos = &sWiyX
+var _PoolInfos_member = &sqUdw
+
+var _PoolName = &sENRl
+
+var PoolStatus = &sVxrk
+var PoolStatus_ACTIVE = &spvuK
+var PoolStatus_DELETED = &sR5Fb
+
+var _PositiveIntObject = &sZtoR
+
+var _RecurrenceInHours = &syDc4
+
+var _RegionId = &sqyN6
+
+var _ReportCompletionPercent = &sW6AH
+
+var _ResourceARN = &sOvvl
+
+var _RetentionLockTimeInDays = &sxTfK
+
+var RetentionLockType = &sLAP9
+var RetentionLockType_COMPLIANCE = &spAIP
+var RetentionLockType_GOVERNANCE = &sswYm
+var RetentionLockType_NONE = &sMKwa
+
+var _Role = &sNK8M
+
+var ServiceUnavailableError = &sNGb3
+var ServiceUnavailableError_message = &sagyX
+var ServiceUnavailableError_error = &sgpN4
+
+var SMBFileShareInfo = &sdJqE
+var SMBFileShareInfo_FileShareARN = &slxX2
+var SMBFileShareInfo_FileShareId = &sfiqC
+var SMBFileShareInfo_FileShareStatus = &sE5eR
+var SMBFileShareInfo_GatewayARN = &sGd11
+var SMBFileShareInfo_EncryptionType = &swlcO
+var SMBFileShareInfo_KMSEncrypted = &s4aj5
+var SMBFileShareInfo_KMSKey = &sVdHu
+var SMBFileShareInfo_Path = &scdIn
+var SMBFileShareInfo_Role = &svJIS
+var SMBFileShareInfo_LocationARN = &sTGRu
+var SMBFileShareInfo_DefaultStorageClass = &sHJgY
+var SMBFileShareInfo_ObjectACL = &sxucC
+var SMBFileShareInfo_ReadOnly = &sq6P2
+var SMBFileShareInfo_GuessMIMETypeEnabled = &s2Wqk
+var SMBFileShareInfo_RequesterPays = &sgZHc
+var SMBFileShareInfo_SMBACLEnabled = &sN7tt
+var SMBFileShareInfo_AccessBasedEnumeration = &s5yVA
+var SMBFileShareInfo_AdminUserList = &slrM6
+var SMBFileShareInfo_ValidUserList = &sRZxo
+var SMBFileShareInfo_InvalidUserList = &swghG
+var SMBFileShareInfo_AuditDestinationARN = &sUaaY
+var SMBFileShareInfo_Authentication = &skcz7
+var SMBFileShareInfo_CaseSensitivity = &srrt2
+var SMBFileShareInfo_Tags = &sf1L0
+var SMBFileShareInfo_FileShareName = &slwjW
+var SMBFileShareInfo_CacheAttributes = &scVhL
+var SMBFileShareInfo_NotificationPolicy = &spfE9
+var SMBFileShareInfo_VPCEndpointDNSName = &sRvDy
+var SMBFileShareInfo_BucketRegion = &s9KRs
+var SMBFileShareInfo_OplocksEnabled = &sfrRy
+
+var _SMBFileShareInfoList = &sDLVQ
+var _SMBFileShareInfoList_member = &sLBzZ
+
+var _SMBGuestPassword = &sDSU2
+
+var SMBLdapsCertificateInfo = &scFIV
+var SMBLdapsCertificateInfo_CommonName = &sUXrD
+var SMBLdapsCertificateInfo_Issuer = &szLgN
+var SMBLdapsCertificateInfo_ExpiresAt = &sHU0t
+var SMBLdapsCertificateInfo_ImportedAt = &sVypr
+
+var _SMBLdapsCertificateInfoList = &sAm22
+var _SMBLdapsCertificateInfoList_member = &sMqyO
+
+var _SMBLdapsCertificateName = &sYWMD
+
+var SMBLdapsSettings = &s0nI4
+var SMBLdapsSettings_Transport = &s9xWB
+var SMBLdapsSettings_Certificates = &sos4m
+
+var SMBLocalGroups = &sfjhF
+var SMBLocalGroups_GatewayAdmins = &s3MKR
+
+var SMBSecurityStrategy = &suc7z
+var SMBSecurityStrategy_ClientSpecified = &sHkH3
+var SMBSecurityStrategy_MandatorySigning = &sSpkG
+var SMBSecurityStrategy_MandatoryEncryption = &sJAnf
+var SMBSecurityStrategy_MandatoryEncryptionNoAes128 = &szlh4
+
+var _SnapshotDescription = &s1ZTR
+
+var _SnapshotId = &sTo43
+
+var SoftwareUpdatePreferences = &snR8v
+var SoftwareUpdatePreferences_AutomaticUpdatePolicy = &sUqUR
+
+var _SoftwareUpdatesEndDate = &stdEZ
+
+var _SoftwareVersion = &s8plX
+
+var _Squash = &suIwy
+
+var _StorageClass = &sr63e
+
+var StorageGatewayError = &s2nXH
+var StorageGatewayError_errorCode = &sJevp
+var StorageGatewayError_errorDetails = &sCuCV
+
+var StorediSCSIVolume = &sL06p
+var StorediSCSIVolume_VolumeARN = &sFFFO
+var StorediSCSIVolume_VolumeId = &svfh8
+var StorediSCSIVolume_VolumeType = &sFPYZ
+var StorediSCSIVolume_VolumeStatus = &sqBVP
+var StorediSCSIVolume_VolumeAttachmentStatus = &sCC9W
+var StorediSCSIVolume_VolumeSizeInBytes = &sKOVs
+var StorediSCSIVolume_VolumeProgress = &srMbQ
+var StorediSCSIVolume_VolumeDiskId = &ssDZR
+var StorediSCSIVolume_SourceSnapshotId = &sjjmC
+var StorediSCSIVolume_PreservedExistingData = &szKsr
+var StorediSCSIVolume_VolumeiSCSIAttributes = &sxRno
+var StorediSCSIVolume_CreatedDate = &sAlvy
+var StorediSCSIVolume_VolumeUsedInBytes = &sQc3n
+var StorediSCSIVolume_KMSKey = &sQwYM
+var StorediSCSIVolume_TargetName = &s8hGI
+
+var _StorediSCSIVolumes = &sb8r6
+var _StorediSCSIVolumes_member = &sj4mf
+
+var _string = &s3cUl
+
+var _SupportedGatewayCapacities = &sm9b3
+var _SupportedGatewayCapacities_member = &sYYzg
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var Tape = &s5Ijw
+var Tape_TapeARN = &s8b4u
+var Tape_TapeBarcode = &sleug
+var Tape_TapeCreatedDate = &sqzKW
+var Tape_TapeSizeInBytes = &szkit
+var Tape_TapeStatus = &sA8ar
+var Tape_VTLDevice = &s6yTG
+var Tape_Progress = &sQm6g
+var Tape_TapeUsedInBytes = &sPhoC
+var Tape_KMSKey = &stmJJ
+var Tape_PoolId = &svU90
+var Tape_Worm = &s7ePm
+var Tape_RetentionStartDate = &sF14k
+var Tape_PoolEntryDate = &sIKiS
+
+var TapeArchive = &sV3pv
+var TapeArchive_TapeARN = &swFct
+var TapeArchive_TapeBarcode = &spAJu
+var TapeArchive_TapeCreatedDate = &sIFMc
+var TapeArchive_TapeSizeInBytes = &ssnZd
+var TapeArchive_CompletionTime = &sGJqw
+var TapeArchive_RetrievedTo = &sNKF0
+var TapeArchive_TapeStatus = &sIwnr
+var TapeArchive_TapeUsedInBytes = &suyot
+var TapeArchive_KMSKey = &sgFu3
+var TapeArchive_PoolId = &sHkhA
+var TapeArchive_Worm = &spW70
+var TapeArchive_RetentionStartDate = &syNrO
+var TapeArchive_PoolEntryDate = &smzg5
+
+var _TapeArchives = &sqTeR
+var _TapeArchives_member = &s2JP6
+
+var _TapeArchiveStatus = &s9m3F
+
+var _TapeARN = &s16g6
+
+var _TapeARNs = &sC9D8
+var _TapeARNs_member = &sRttJ
+
+var _TapeBarcode = &sR9fS
+
+var _TapeBarcodePrefix = &sAY9t
+
+var _TapeDriveType = &srSeO
+
+var TapeInfo = &sbpwF
+var TapeInfo_TapeARN = &siNqp
+var TapeInfo_TapeBarcode = &sEfYl
+var TapeInfo_TapeSizeInBytes = &s18U6
+var TapeInfo_TapeStatus = &si0Bj
+var TapeInfo_GatewayARN = &sUr4o
+var TapeInfo_PoolId = &sahUW
+var TapeInfo_RetentionStartDate = &si0Rt
+var TapeInfo_PoolEntryDate = &sN1MP
+
+var _TapeInfos = &s5uc6
+var _TapeInfos_member = &sldEg
+
+var TapeRecoveryPointInfo = &sh12t
+var TapeRecoveryPointInfo_TapeARN = &sn0ky
+var TapeRecoveryPointInfo_TapeRecoveryPointTime = &sQBsG
+var TapeRecoveryPointInfo_TapeSizeInBytes = &shfq5
+var TapeRecoveryPointInfo_TapeStatus = &sQiQl
+
+var _TapeRecoveryPointInfos = &s5ivj
+var _TapeRecoveryPointInfos_member = &sM7qB
+
+var _TapeRecoveryPointStatus = &sbtrC
+
+var _Tapes = &st0jE
+var _Tapes_member = &ssDZL
+
+var _TapeSize = &sdHc6
+
+var _TapeStatus = &svBFj
+
+var TapeStorageClass = &sjPIW
+var TapeStorageClass_DEEP_ARCHIVE = &siF3z
+var TapeStorageClass_GLACIER = &sloiC
+
+var _TapeUsage = &sjZQ6
+
+var _TargetARN = &sorBB
+
+var _TargetName = &sIqqO
+
+var _TargetSoftwareVersion = &sj9vH
+
+var _Time = &slmv1
+
+var _TimeoutInSeconds = &sKfyX
+
+var _UserList = &sPeUI
+var _UserList_member = &sqH6q
+
+var _UserListUser = &s6Eql
+
+var _VolumeARN = &su9uF
+
+var _VolumeARNs = &skFdj
+var _VolumeARNs_member = &sQ4wd
+
+var _VolumeAttachmentStatus = &s5hx3
+
+var _VolumeId = &sGHAY
+
+var VolumeInfo = &sCTQm
+var VolumeInfo_VolumeARN = &sECbR
+var VolumeInfo_VolumeId = &spJH5
+var VolumeInfo_GatewayARN = &stc0g
+var VolumeInfo_GatewayId = &sVNCE
+var VolumeInfo_VolumeType = &sJNQL
+var VolumeInfo_VolumeSizeInBytes = &sEY1U
+var VolumeInfo_VolumeAttachmentStatus = &sorkM
+
+var _VolumeInfos = &szKFX
+var _VolumeInfos_member = &sRX6d
+
+var VolumeiSCSIAttributes = &sVMXj
+var VolumeiSCSIAttributes_TargetARN = &sS8lE
+var VolumeiSCSIAttributes_NetworkInterfaceId = &srxpE
+var VolumeiSCSIAttributes_NetworkInterfacePort = &smOKt
+var VolumeiSCSIAttributes_LunNumber = &s18Er
+var VolumeiSCSIAttributes_ChapEnabled = &scgdd
+
+var VolumeRecoveryPointInfo = &sNtU1
+var VolumeRecoveryPointInfo_VolumeARN = &sGlN4
+var VolumeRecoveryPointInfo_VolumeSizeInBytes = &sxROK
+var VolumeRecoveryPointInfo_VolumeUsageInBytes = &sASXF
+var VolumeRecoveryPointInfo_VolumeRecoveryPointTime = &sDAMp
+
+var _VolumeRecoveryPointInfos = &sprdc
+var _VolumeRecoveryPointInfos_member = &smR8K
+
+var _VolumeStatus = &sDg8s
+
+var _VolumeType = &sQ9Fg
+
+var _VolumeUsedInBytes = &sP500
+
+var VTLDevice = &sLFKC
+var VTLDevice_VTLDeviceARN = &sUSj0
+var VTLDevice_VTLDeviceType = &sE0Qs
+var VTLDevice_VTLDeviceVendor = &sxmUe
+var VTLDevice_VTLDeviceProductIdentifier = &sjbDh
+var VTLDevice_DeviceiSCSIAttributes = &s2To7
+
+var _VTLDeviceARN = &sHwTC
+
+var _VTLDeviceARNs = &s4Y1f
+var _VTLDeviceARNs_member = &sradN
+
+var _VTLDeviceProductIdentifier = &stnAG
+
+var _VTLDevices = &szzFN
+var _VTLDevices_member = &sDE46
+
+var _VTLDeviceType = &sZ6IV
+
+var _VTLDeviceVendor = &ssZ7q
+
+var ActivateGatewayInput = &skWsD
+var ActivateGatewayInput_ActivationKey = &sDIM1
+var ActivateGatewayInput_GatewayName = &s0agk
+var ActivateGatewayInput_GatewayTimezone = &s5qoh
+var ActivateGatewayInput_GatewayRegion = &srxZZ
+var ActivateGatewayInput_GatewayType = &sNtYb
+var ActivateGatewayInput_TapeDriveType = &snbQl
+var ActivateGatewayInput_MediumChangerType = &s7LHc
+var ActivateGatewayInput_Tags = &svPiq
+
+var ActivateGatewayOutput = &sYFeC
+var ActivateGatewayOutput_GatewayARN = &s8lQJ
+
+var AddCacheInput = &szCpR
+var AddCacheInput_GatewayARN = &skMXC
+var AddCacheInput_DiskIds = &skzyh
+
+var AddCacheOutput = &scsiI
+var AddCacheOutput_GatewayARN = &svlHy
+
+var AddTagsToResourceInput = &sdjgt
+var AddTagsToResourceInput_ResourceARN = &s2aPx
+var AddTagsToResourceInput_Tags = &s3Kug
+
+var AddTagsToResourceOutput = &siVJn
+var AddTagsToResourceOutput_ResourceARN = &sgRgF
+
+var AddUploadBufferInput = &sMwH4
+var AddUploadBufferInput_GatewayARN = &s9pT7
+var AddUploadBufferInput_DiskIds = &sUdjF
+
+var AddUploadBufferOutput = &soiaD
+var AddUploadBufferOutput_GatewayARN = &s7z9q
+
+var AddWorkingStorageInput = &sntO6
+var AddWorkingStorageInput_GatewayARN = &s318O
+var AddWorkingStorageInput_DiskIds = &sgrkf
+
+var AddWorkingStorageOutput = &ss2xW
+var AddWorkingStorageOutput_GatewayARN = &sDtdh
+
+var AssignTapePoolInput = &s0o7P
+var AssignTapePoolInput_TapeARN = &soxvp
+var AssignTapePoolInput_PoolId = &sbrSk
+var AssignTapePoolInput_BypassGovernanceRetention = &s4qsS
+
+var AssignTapePoolOutput = &sVYRF
+var AssignTapePoolOutput_TapeARN = &s6O44
+
+var AssociateFileSystemInput = &seJIY
+var AssociateFileSystemInput_UserName = &sEAXv
+var AssociateFileSystemInput_Password = &shrIB
+var AssociateFileSystemInput_ClientToken = &srrT5
+var AssociateFileSystemInput_GatewayARN = &sbwn0
+var AssociateFileSystemInput_LocationARN = &sh48k
+var AssociateFileSystemInput_Tags = &s3czD
+var AssociateFileSystemInput_AuditDestinationARN = &sWZdy
+var AssociateFileSystemInput_CacheAttributes = &sIWxX
+var AssociateFileSystemInput_EndpointNetworkConfiguration = &s3A1P
+
+var AssociateFileSystemOutput = &sCjDq
+var AssociateFileSystemOutput_FileSystemAssociationARN = &s2A1G
+
+var AttachVolumeInput = &sp3gg
+var AttachVolumeInput_GatewayARN = &syKlG
+var AttachVolumeInput_TargetName = &sjsPh
+var AttachVolumeInput_VolumeARN = &sebg6
+var AttachVolumeInput_NetworkInterfaceId = &snTjU
+var AttachVolumeInput_DiskId = &sugXJ
+
+var AttachVolumeOutput = &s6eUb
+var AttachVolumeOutput_VolumeARN = &sywQi
+var AttachVolumeOutput_TargetARN = &slxzY
+
+var CancelArchivalInput = &sh3do
+var CancelArchivalInput_GatewayARN = &sYdKJ
+var CancelArchivalInput_TapeARN = &saSIA
+
+var CancelArchivalOutput = &sOBJe
+var CancelArchivalOutput_TapeARN = &sObAb
+
+var CancelCacheReportInput = &son5I
+var CancelCacheReportInput_CacheReportARN = &sI8MV
+
+var CancelCacheReportOutput = &seip8
+var CancelCacheReportOutput_CacheReportARN = &snrox
+
+var CancelRetrievalInput = &sSgb0
+var CancelRetrievalInput_GatewayARN = &sL0oJ
+var CancelRetrievalInput_TapeARN = &sU4i6
+
+var CancelRetrievalOutput = &snoXP
+var CancelRetrievalOutput_TapeARN = &slqZb
+
+var CreateCachediSCSIVolumeInput = &sKil1
+var CreateCachediSCSIVolumeInput_GatewayARN = &shClA
+var CreateCachediSCSIVolumeInput_VolumeSizeInBytes = &sFYnh
+var CreateCachediSCSIVolumeInput_SnapshotId = &ss1zZ
+var CreateCachediSCSIVolumeInput_TargetName = &s4Yr4
+var CreateCachediSCSIVolumeInput_SourceVolumeARN = &svuXn
+var CreateCachediSCSIVolumeInput_NetworkInterfaceId = &s1x6Z
+var CreateCachediSCSIVolumeInput_ClientToken = &sxAVl
+var CreateCachediSCSIVolumeInput_KMSEncrypted = &sLGGw
+var CreateCachediSCSIVolumeInput_KMSKey = &sU8S3
+var CreateCachediSCSIVolumeInput_Tags = &sgn3S
+
+var CreateCachediSCSIVolumeOutput = &sAbBY
+var CreateCachediSCSIVolumeOutput_VolumeARN = &sI1xJ
+var CreateCachediSCSIVolumeOutput_TargetARN = &s7ruk
+
+var CreateNFSFileShareInput = &s0ND6
+var CreateNFSFileShareInput_ClientToken = &sBIFF
+var CreateNFSFileShareInput_NFSFileShareDefaults = &s06De
+var CreateNFSFileShareInput_GatewayARN = &sHjIS
+var CreateNFSFileShareInput_EncryptionType = &srpca
+var CreateNFSFileShareInput_KMSEncrypted = &sNzCe
+var CreateNFSFileShareInput_KMSKey = &sGUA3
+var CreateNFSFileShareInput_Role = &sZ7BM
+var CreateNFSFileShareInput_LocationARN = &sqzON
+var CreateNFSFileShareInput_DefaultStorageClass = &sgXEl
+var CreateNFSFileShareInput_ObjectACL = &sIfpU
+var CreateNFSFileShareInput_ClientList = &sQg7e
+var CreateNFSFileShareInput_Squash = &st6Th
+var CreateNFSFileShareInput_ReadOnly = &sss6M
+var CreateNFSFileShareInput_GuessMIMETypeEnabled = &syAh4
+var CreateNFSFileShareInput_RequesterPays = &sC7gn
+var CreateNFSFileShareInput_Tags = &s79Dk
+var CreateNFSFileShareInput_FileShareName = &sybAT
+var CreateNFSFileShareInput_CacheAttributes = &syKDo
+var CreateNFSFileShareInput_NotificationPolicy = &s93Dz
+var CreateNFSFileShareInput_VPCEndpointDNSName = &smHcc
+var CreateNFSFileShareInput_BucketRegion = &sXRzl
+var CreateNFSFileShareInput_AuditDestinationARN = &sZFXe
+
+var CreateNFSFileShareOutput = &sfntg
+var CreateNFSFileShareOutput_FileShareARN = &sBBnS
+
+var CreateSMBFileShareInput = &sDWuO
+var CreateSMBFileShareInput_ClientToken = &sT2wD
+var CreateSMBFileShareInput_GatewayARN = &sQRZO
+var CreateSMBFileShareInput_EncryptionType = &sri5R
+var CreateSMBFileShareInput_KMSEncrypted = &sFqch
+var CreateSMBFileShareInput_KMSKey = &sEoXi
+var CreateSMBFileShareInput_Role = &sq1mf
+var CreateSMBFileShareInput_LocationARN = &syJ5L
+var CreateSMBFileShareInput_DefaultStorageClass = &sRwvv
+var CreateSMBFileShareInput_ObjectACL = &sVWLH
+var CreateSMBFileShareInput_ReadOnly = &s0KWQ
+var CreateSMBFileShareInput_GuessMIMETypeEnabled = &snPqV
+var CreateSMBFileShareInput_RequesterPays = &so50z
+var CreateSMBFileShareInput_SMBACLEnabled = &smXbk
+var CreateSMBFileShareInput_AccessBasedEnumeration = &sZLZs
+var CreateSMBFileShareInput_AdminUserList = &sQ3vw
+var CreateSMBFileShareInput_ValidUserList = &sgcrS
+var CreateSMBFileShareInput_InvalidUserList = &s8msK
+var CreateSMBFileShareInput_AuditDestinationARN = &skwHP
+var CreateSMBFileShareInput_Authentication = &s7LjF
+var CreateSMBFileShareInput_CaseSensitivity = &swKvj
+var CreateSMBFileShareInput_Tags = &s7quT
+var CreateSMBFileShareInput_FileShareName = &sNUsc
+var CreateSMBFileShareInput_CacheAttributes = &sy4Ah
+var CreateSMBFileShareInput_NotificationPolicy = &s8nKF
+var CreateSMBFileShareInput_VPCEndpointDNSName = &sGhfd
+var CreateSMBFileShareInput_BucketRegion = &spOia
+var CreateSMBFileShareInput_OplocksEnabled = &s3r6b
+
+var CreateSMBFileShareOutput = &sukiv
+var CreateSMBFileShareOutput_FileShareARN = &siHHB
+
+var CreateSnapshotFromVolumeRecoveryPointInput = &swFaS
+var CreateSnapshotFromVolumeRecoveryPointInput_VolumeARN = &sx3JQ
+var CreateSnapshotFromVolumeRecoveryPointInput_SnapshotDescription = &sZLRr
+var CreateSnapshotFromVolumeRecoveryPointInput_Tags = &s72kf
+
+var CreateSnapshotFromVolumeRecoveryPointOutput = &sVYC4
+var CreateSnapshotFromVolumeRecoveryPointOutput_SnapshotId = &sLDla
+var CreateSnapshotFromVolumeRecoveryPointOutput_VolumeARN = &s5n8I
+var CreateSnapshotFromVolumeRecoveryPointOutput_VolumeRecoveryPointTime = &sTDhv
+
+var CreateSnapshotInput = &sI1b1
+var CreateSnapshotInput_VolumeARN = &sevs4
+var CreateSnapshotInput_SnapshotDescription = &sL2to
+var CreateSnapshotInput_Tags = &s3ClM
+
+var CreateSnapshotOutput = &seANF
+var CreateSnapshotOutput_VolumeARN = &sCdiA
+var CreateSnapshotOutput_SnapshotId = &sH8R4
+
+var CreateStorediSCSIVolumeInput = &sQitr
+var CreateStorediSCSIVolumeInput_GatewayARN = &s9fm8
+var CreateStorediSCSIVolumeInput_DiskId = &sqNSs
+var CreateStorediSCSIVolumeInput_SnapshotId = &suWgi
+var CreateStorediSCSIVolumeInput_PreserveExistingData = &sYukL
+var CreateStorediSCSIVolumeInput_TargetName = &sLcpd
+var CreateStorediSCSIVolumeInput_NetworkInterfaceId = &sKsQG
+var CreateStorediSCSIVolumeInput_KMSEncrypted = &swDLs
+var CreateStorediSCSIVolumeInput_KMSKey = &s8vav
+var CreateStorediSCSIVolumeInput_Tags = &smHfQ
+
+var CreateStorediSCSIVolumeOutput = &sk1Tj
+var CreateStorediSCSIVolumeOutput_VolumeARN = &sj8Qn
+var CreateStorediSCSIVolumeOutput_VolumeSizeInBytes = &sUqHE
+var CreateStorediSCSIVolumeOutput_TargetARN = &sAmeJ
+
+var CreateTapePoolInput = &spqTH
+var CreateTapePoolInput_PoolName = &sURyI
+var CreateTapePoolInput_StorageClass = &s10sG
+var CreateTapePoolInput_RetentionLockType = &sqKQs
+var CreateTapePoolInput_RetentionLockTimeInDays = &sj278
+var CreateTapePoolInput_Tags = &sFKoj
+
+var CreateTapePoolOutput = &svVky
+var CreateTapePoolOutput_PoolARN = &srOjw
+
+var CreateTapesInput = &sxrLR
+var CreateTapesInput_GatewayARN = &sIxE5
+var CreateTapesInput_TapeSizeInBytes = &sYSeU
+var CreateTapesInput_ClientToken = &sa3eS
+var CreateTapesInput_NumTapesToCreate = &sl4RT
+var CreateTapesInput_TapeBarcodePrefix = &skCOW
+var CreateTapesInput_KMSEncrypted = &s04Db
+var CreateTapesInput_KMSKey = &sXs2O
+var CreateTapesInput_PoolId = &sDju0
+var CreateTapesInput_Worm = &ssxZA
+var CreateTapesInput_Tags = &s3tKx
+
+var CreateTapesOutput = &slIm2
+var CreateTapesOutput_TapeARNs = &sWtqP
+
+var CreateTapeWithBarcodeInput = &sjzRB
+var CreateTapeWithBarcodeInput_GatewayARN = &svIrr
+var CreateTapeWithBarcodeInput_TapeSizeInBytes = &sGl0Q
+var CreateTapeWithBarcodeInput_TapeBarcode = &szDh1
+var CreateTapeWithBarcodeInput_KMSEncrypted = &sYyIp
+var CreateTapeWithBarcodeInput_KMSKey = &suvvr
+var CreateTapeWithBarcodeInput_PoolId = &sLXmh
+var CreateTapeWithBarcodeInput_Worm = &swJJB
+var CreateTapeWithBarcodeInput_Tags = &slWOp
+
+var CreateTapeWithBarcodeOutput = &sf8M2
+var CreateTapeWithBarcodeOutput_TapeARN = &sAJhp
+
+var DeleteAutomaticTapeCreationPolicyInput = &svKaa
+var DeleteAutomaticTapeCreationPolicyInput_GatewayARN = &sOPBG
+
+var DeleteAutomaticTapeCreationPolicyOutput = &skAwi
+var DeleteAutomaticTapeCreationPolicyOutput_GatewayARN = &sIxkF
+
+var DeleteBandwidthRateLimitInput = &spzQN
+var DeleteBandwidthRateLimitInput_GatewayARN = &sDdWv
+var DeleteBandwidthRateLimitInput_BandwidthType = &sTuAf
+
+var DeleteBandwidthRateLimitOutput = &sEGtU
+var DeleteBandwidthRateLimitOutput_GatewayARN = &s5EvR
+
+var DeleteCacheReportInput = &sSJ2V
+var DeleteCacheReportInput_CacheReportARN = &solLi
+
+var DeleteCacheReportOutput = &sYXTt
+var DeleteCacheReportOutput_CacheReportARN = &srqNu
+
+var DeleteChapCredentialsInput = &sZcEk
+var DeleteChapCredentialsInput_TargetARN = &svNPJ
+var DeleteChapCredentialsInput_InitiatorName = &sufGT
+
+var DeleteChapCredentialsOutput = &s7U1J
+var DeleteChapCredentialsOutput_TargetARN = &sZwpI
+var DeleteChapCredentialsOutput_InitiatorName = &sKitI
+
+var DeleteFileShareInput = &s0Vvv
+var DeleteFileShareInput_FileShareARN = &s1hdR
+var DeleteFileShareInput_ForceDelete = &saMGQ
+
+var DeleteFileShareOutput = &scO8c
+var DeleteFileShareOutput_FileShareARN = &smZnk
+
+var DeleteGatewayInput = &sULGm
+var DeleteGatewayInput_GatewayARN = &sJrNw
+
+var DeleteGatewayOutput = &s4Dlm
+var DeleteGatewayOutput_GatewayARN = &smaT9
+
+var DeleteSnapshotScheduleInput = &skyIn
+var DeleteSnapshotScheduleInput_VolumeARN = &shmDU
+
+var DeleteSnapshotScheduleOutput = &sdkGg
+var DeleteSnapshotScheduleOutput_VolumeARN = &s8ouu
+
+var DeleteTapeArchiveInput = &stqPb
+var DeleteTapeArchiveInput_TapeARN = &sPvUf
+var DeleteTapeArchiveInput_BypassGovernanceRetention = &sOkNT
+
+var DeleteTapeArchiveOutput = &scNzo
+var DeleteTapeArchiveOutput_TapeARN = &sCgGC
+
+var DeleteTapeInput = &sGFnk
+var DeleteTapeInput_GatewayARN = &s3nfw
+var DeleteTapeInput_TapeARN = &sVvFV
+var DeleteTapeInput_BypassGovernanceRetention = &sRsR6
+
+var DeleteTapeOutput = &stnU6
+var DeleteTapeOutput_TapeARN = &s81A2
+
+var DeleteTapePoolInput = &s0rQ2
+var DeleteTapePoolInput_PoolARN = &sWJPV
+
+var DeleteTapePoolOutput = &s6hWz
+var DeleteTapePoolOutput_PoolARN = &svo1d
+
+var DeleteVolumeInput = &s8eHB
+var DeleteVolumeInput_VolumeARN = &sTqMD
+
+var DeleteVolumeOutput = &sKdni
+var DeleteVolumeOutput_VolumeARN = &sxxZw
+
+var DescribeAvailabilityMonitorTestInput = &s94ts
+var DescribeAvailabilityMonitorTestInput_GatewayARN = &sntRA
+
+var DescribeAvailabilityMonitorTestOutput = &sKb6k
+var DescribeAvailabilityMonitorTestOutput_GatewayARN = &slLla
+var DescribeAvailabilityMonitorTestOutput_Status = &sdUO7
+var DescribeAvailabilityMonitorTestOutput_StartTime = &skp50
+
+var DescribeBandwidthRateLimitInput = &sxwVq
+var DescribeBandwidthRateLimitInput_GatewayARN = &sFHjN
+
+var DescribeBandwidthRateLimitOutput = &slHC1
+var DescribeBandwidthRateLimitOutput_GatewayARN = &sGyQ6
+var DescribeBandwidthRateLimitOutput_AverageUploadRateLimitInBitsPerSec = &swfZB
+var DescribeBandwidthRateLimitOutput_AverageDownloadRateLimitInBitsPerSec = &s5GAT
+
+var DescribeBandwidthRateLimitScheduleInput = &sJRXe
+var DescribeBandwidthRateLimitScheduleInput_GatewayARN = &sClYE
+
+var DescribeBandwidthRateLimitScheduleOutput = &s3e3d
+var DescribeBandwidthRateLimitScheduleOutput_GatewayARN = &sIBXO
+var DescribeBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals = &sJC0I
+
+var DescribeCachediSCSIVolumesInput = &sNOuG
+var DescribeCachediSCSIVolumesInput_VolumeARNs = &sXdip
+
+var DescribeCachediSCSIVolumesOutput = &s5ids
+var DescribeCachediSCSIVolumesOutput_CachediSCSIVolumes = &sO8tL
+
+var DescribeCacheInput = &sHGP8
+var DescribeCacheInput_GatewayARN = &sT0PU
+
+var DescribeCacheOutput = &siRSe
+var DescribeCacheOutput_GatewayARN = &sD3CL
+var DescribeCacheOutput_DiskIds = &shCcy
+var DescribeCacheOutput_CacheAllocatedInBytes = &sDlb0
+var DescribeCacheOutput_CacheUsedPercentage = &sc0G4
+var DescribeCacheOutput_CacheDirtyPercentage = &sNwDN
+var DescribeCacheOutput_CacheHitPercentage = &sIVmL
+var DescribeCacheOutput_CacheMissPercentage = &s9EWX
+
+var DescribeCacheReportInput = &sYVxK
+var DescribeCacheReportInput_CacheReportARN = &s2dtY
+
+var DescribeCacheReportOutput = &szVsg
+var DescribeCacheReportOutput_CacheReportInfo = &slRNz
+
+var DescribeChapCredentialsInput = &sYfsH
+var DescribeChapCredentialsInput_TargetARN = &swdQL
+
+var DescribeChapCredentialsOutput = &sc55T
+var DescribeChapCredentialsOutput_ChapCredentials = &sxBCx
+
+var DescribeFileSystemAssociationsInput = &sqaqa
+var DescribeFileSystemAssociationsInput_FileSystemAssociationARNList = &sAa4k
+
+var DescribeFileSystemAssociationsOutput = &s94lu
+var DescribeFileSystemAssociationsOutput_FileSystemAssociationInfoList = &sfa8E
+
+var DescribeGatewayInformationInput = &sF6KE
+var DescribeGatewayInformationInput_GatewayARN = &suCy3
+
+var DescribeGatewayInformationOutput = &s1gJI
+var DescribeGatewayInformationOutput_GatewayARN = &siJiT
+var DescribeGatewayInformationOutput_GatewayId = &siIJl
+var DescribeGatewayInformationOutput_GatewayName = &sL5WB
+var DescribeGatewayInformationOutput_GatewayTimezone = &sKiyw
+var DescribeGatewayInformationOutput_GatewayState = &sdsyt
+var DescribeGatewayInformationOutput_GatewayNetworkInterfaces = &sI2kA
+var DescribeGatewayInformationOutput_GatewayType = &szQWc
+var DescribeGatewayInformationOutput_NextUpdateAvailabilityDate = &sd1Eu
+var DescribeGatewayInformationOutput_LastSoftwareUpdate = &sJ58W
+var DescribeGatewayInformationOutput_Ec2InstanceId = &swomT
+var DescribeGatewayInformationOutput_Ec2InstanceRegion = &sov3k
+var DescribeGatewayInformationOutput_Tags = &srniO
+var DescribeGatewayInformationOutput_VPCEndpoint = &syB2g
+var DescribeGatewayInformationOutput_CloudWatchLogGroupARN = &sgD0C
+var DescribeGatewayInformationOutput_HostEnvironment = &smcmE
+var DescribeGatewayInformationOutput_EndpointType = &sxIcl
+var DescribeGatewayInformationOutput_SoftwareUpdatesEndDate = &sxVHl
+var DescribeGatewayInformationOutput_DeprecationDate = &sSXUK
+var DescribeGatewayInformationOutput_GatewayCapacity = &scdqb
+var DescribeGatewayInformationOutput_SupportedGatewayCapacities = &sA7Ar
+var DescribeGatewayInformationOutput_HostEnvironmentId = &s121H
+var DescribeGatewayInformationOutput_SoftwareVersion = &s6cR7
+
+var DescribeMaintenanceStartTimeInput = &s5Ael
+var DescribeMaintenanceStartTimeInput_GatewayARN = &sTpO8
+
+var DescribeMaintenanceStartTimeOutput = &sHeGr
+var DescribeMaintenanceStartTimeOutput_GatewayARN = &sCXur
+var DescribeMaintenanceStartTimeOutput_HourOfDay = &sNXVU
+var DescribeMaintenanceStartTimeOutput_MinuteOfHour = &sV7dV
+var DescribeMaintenanceStartTimeOutput_DayOfWeek = &s9SQv
+var DescribeMaintenanceStartTimeOutput_DayOfMonth = &sOAjb
+var DescribeMaintenanceStartTimeOutput_Timezone = &s1tuW
+var DescribeMaintenanceStartTimeOutput_SoftwareUpdatePreferences = &sm041
+
+var DescribeNFSFileSharesInput = &sjlQb
+var DescribeNFSFileSharesInput_FileShareARNList = &sQGC3
+
+var DescribeNFSFileSharesOutput = &sM4sp
+var DescribeNFSFileSharesOutput_NFSFileShareInfoList = &suhYh
+
+var DescribeSMBFileSharesInput = &sv8Ow
+var DescribeSMBFileSharesInput_FileShareARNList = &slcfb
+
+var DescribeSMBFileSharesOutput = &sREDz
+var DescribeSMBFileSharesOutput_SMBFileShareInfoList = &sYPXe
+
+var DescribeSMBSettingsInput = &sXZAx
+var DescribeSMBSettingsInput_GatewayARN = &spL5W
+
+var DescribeSMBSettingsOutput = &s8Tti
+var DescribeSMBSettingsOutput_GatewayARN = &sJopa
+var DescribeSMBSettingsOutput_DomainName = &s2d2p
+var DescribeSMBSettingsOutput_ActiveDirectoryStatus = &s8buy
+var DescribeSMBSettingsOutput_SMBGuestPasswordSet = &sa1zK
+var DescribeSMBSettingsOutput_SMBSecurityStrategy = &sweCh
+var DescribeSMBSettingsOutput_FileSharesVisible = &sDn0s
+var DescribeSMBSettingsOutput_SMBLocalGroups = &sNBl0
+var DescribeSMBSettingsOutput_SMBLdapsSettings = &sMfEn
+
+var DescribeSnapshotScheduleInput = &sYf2l
+var DescribeSnapshotScheduleInput_VolumeARN = &s3nEX
+
+var DescribeSnapshotScheduleOutput = &srzkW
+var DescribeSnapshotScheduleOutput_VolumeARN = &swQur
+var DescribeSnapshotScheduleOutput_StartAt = &s6nPW
+var DescribeSnapshotScheduleOutput_RecurrenceInHours = &slZ6D
+var DescribeSnapshotScheduleOutput_Description = &swBPi
+var DescribeSnapshotScheduleOutput_Timezone = &sVxX2
+var DescribeSnapshotScheduleOutput_Tags = &sHve1
+
+var DescribeStorediSCSIVolumesInput = &sjT8s
+var DescribeStorediSCSIVolumesInput_VolumeARNs = &sDQeV
+
+var DescribeStorediSCSIVolumesOutput = &skIIY
+var DescribeStorediSCSIVolumesOutput_StorediSCSIVolumes = &sYkvQ
+
+var DescribeTapeArchivesInput = &sKVGc
+var DescribeTapeArchivesInput_TapeARNs = &sKgG4
+var DescribeTapeArchivesInput_Marker = &sbe6N
+var DescribeTapeArchivesInput_Limit = &sO7yO
+
+var DescribeTapeArchivesOutput = &sCBPk
+var DescribeTapeArchivesOutput_TapeArchives = &sKYFi
+var DescribeTapeArchivesOutput_Marker = &scQGg
+
+var DescribeTapeRecoveryPointsInput = &sXEZ2
+var DescribeTapeRecoveryPointsInput_GatewayARN = &sGAxa
+var DescribeTapeRecoveryPointsInput_Marker = &sK3k0
+var DescribeTapeRecoveryPointsInput_Limit = &s8G9s
+
+var DescribeTapeRecoveryPointsOutput = &sbF7Q
+var DescribeTapeRecoveryPointsOutput_GatewayARN = &sx2sk
+var DescribeTapeRecoveryPointsOutput_TapeRecoveryPointInfos = &skuQW
+var DescribeTapeRecoveryPointsOutput_Marker = &seCqW
+
+var DescribeTapesInput = &s1Nws
+var DescribeTapesInput_GatewayARN = &s5bwf
+var DescribeTapesInput_TapeARNs = &s3c4n
+var DescribeTapesInput_Marker = &suhsC
+var DescribeTapesInput_Limit = &sLwUY
+
+var DescribeTapesOutput = &sRMcM
+var DescribeTapesOutput_Tapes = &smqM5
+var DescribeTapesOutput_Marker = &sRTVP
+
+var DescribeUploadBufferInput = &stI8K
+var DescribeUploadBufferInput_GatewayARN = &sHUcu
+
+var DescribeUploadBufferOutput = &s6TLA
+var DescribeUploadBufferOutput_GatewayARN = &sj9KZ
+var DescribeUploadBufferOutput_DiskIds = &s7tXD
+var DescribeUploadBufferOutput_UploadBufferUsedInBytes = &sTuDy
+var DescribeUploadBufferOutput_UploadBufferAllocatedInBytes = &suv30
+
+var DescribeVTLDevicesInput = &shrqW
+var DescribeVTLDevicesInput_GatewayARN = &sRtWO
+var DescribeVTLDevicesInput_VTLDeviceARNs = &sV6OM
+var DescribeVTLDevicesInput_Marker = &so01v
+var DescribeVTLDevicesInput_Limit = &ssR5h
+
+var DescribeVTLDevicesOutput = &sZiay
+var DescribeVTLDevicesOutput_GatewayARN = &sZuyw
+var DescribeVTLDevicesOutput_VTLDevices = &s5Ygh
+var DescribeVTLDevicesOutput_Marker = &sym37
+
+var DescribeWorkingStorageInput = &sWTfK
+var DescribeWorkingStorageInput_GatewayARN = &sGUX6
+
+var DescribeWorkingStorageOutput = &sxey4
+var DescribeWorkingStorageOutput_GatewayARN = &sjvkQ
+var DescribeWorkingStorageOutput_DiskIds = &sRcwQ
+var DescribeWorkingStorageOutput_WorkingStorageUsedInBytes = &sc0PC
+var DescribeWorkingStorageOutput_WorkingStorageAllocatedInBytes = &suH4s
+
+var DetachVolumeInput = &syCJu
+var DetachVolumeInput_VolumeARN = &sD0He
+var DetachVolumeInput_ForceDetach = &sJ3DZ
+
+var DetachVolumeOutput = &skLcx
+var DetachVolumeOutput_VolumeARN = &suWJV
+
+var DisableGatewayInput = &sBD1Y
+var DisableGatewayInput_GatewayARN = &sB5mX
+
+var DisableGatewayOutput = &skpVK
+var DisableGatewayOutput_GatewayARN = &sBMTt
+
+var DisassociateFileSystemInput = &sNwXy
+var DisassociateFileSystemInput_FileSystemAssociationARN = &smZJY
+var DisassociateFileSystemInput_ForceDelete = &s2Sur
+
+var DisassociateFileSystemOutput = &sMwkX
+var DisassociateFileSystemOutput_FileSystemAssociationARN = &saGs4
+
+var EvictFilesFailingUploadInput = &sQN8k
+var EvictFilesFailingUploadInput_FileShareARN = &s3c7z
+var EvictFilesFailingUploadInput_ForceRemove = &sphJD
+
+var EvictFilesFailingUploadOutput = &sj4xv
+var EvictFilesFailingUploadOutput_NotificationId = &suX8R
+
+var JoinDomainInput = &sVgFM
+var JoinDomainInput_GatewayARN = &skCZD
+var JoinDomainInput_DomainName = &sZrIj
+var JoinDomainInput_OrganizationalUnit = &sf7F6
+var JoinDomainInput_DomainControllers = &sbdsY
+var JoinDomainInput_TimeoutInSeconds = &sPIvm
+var JoinDomainInput_UserName = &sPZW2
+var JoinDomainInput_Password = &sEKU3
+
+var JoinDomainOutput = &sxVkA
+var JoinDomainOutput_GatewayARN = &sFFJX
+var JoinDomainOutput_ActiveDirectoryStatus = &s2fQ0
+
+var ListAutomaticTapeCreationPoliciesInput = &sncJ5
+var ListAutomaticTapeCreationPoliciesInput_GatewayARN = &sCsvb
+
+var ListAutomaticTapeCreationPoliciesOutput = &smWoe
+var ListAutomaticTapeCreationPoliciesOutput_AutomaticTapeCreationPolicyInfos = &sEqpW
+
+var ListCacheReportsInput = &sEntl
+var ListCacheReportsInput_Marker = &sVFfR
+
+var ListCacheReportsOutput = &suD6v
+var ListCacheReportsOutput_CacheReportList = &sV74W
+var ListCacheReportsOutput_Marker = &s0zVd
+
+var ListFileSharesInput = &sdo18
+var ListFileSharesInput_GatewayARN = &sfBQ8
+var ListFileSharesInput_Limit = &s5V9w
+var ListFileSharesInput_Marker = &sGMtv
+
+var ListFileSharesOutput = &sLgBv
+var ListFileSharesOutput_Marker = &suIIR
+var ListFileSharesOutput_NextMarker = &ssfBf
+var ListFileSharesOutput_FileShareInfoList = &sjlzl
+
+var ListFileSystemAssociationsInput = &sx4Js
+var ListFileSystemAssociationsInput_GatewayARN = &sA1ZH
+var ListFileSystemAssociationsInput_Limit = &sPNvZ
+var ListFileSystemAssociationsInput_Marker = &swQTL
+
+var ListFileSystemAssociationsOutput = &sZ0QK
+var ListFileSystemAssociationsOutput_Marker = &sXpJ7
+var ListFileSystemAssociationsOutput_NextMarker = &shU5L
+var ListFileSystemAssociationsOutput_FileSystemAssociationSummaryList = &stBz5
+
+var ListGatewaysInput = &shQsw
+var ListGatewaysInput_Marker = &sy5QT
+var ListGatewaysInput_Limit = &smGq9
+
+var ListGatewaysOutput = &s0ib1
+var ListGatewaysOutput_Gateways = &siD4F
+var ListGatewaysOutput_Marker = &sKX7I
+
+var ListLocalDisksInput = &sri3D
+var ListLocalDisksInput_GatewayARN = &ssNHz
+
+var ListLocalDisksOutput = &sHsDp
+var ListLocalDisksOutput_GatewayARN = &syLBK
+var ListLocalDisksOutput_Disks = &sVGYr
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceARN = &sILc1
+var ListTagsForResourceInput_Marker = &sK1JR
+var ListTagsForResourceInput_Limit = &sh7cY
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_ResourceARN = &s7vlg
+var ListTagsForResourceOutput_Marker = &sWSbU
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var ListTapePoolsInput = &sYQ5a
+var ListTapePoolsInput_PoolARNs = &sddaF
+var ListTapePoolsInput_Marker = &sDHK8
+var ListTapePoolsInput_Limit = &syjKK
+
+var ListTapePoolsOutput = &s8tFw
+var ListTapePoolsOutput_PoolInfos = &sKZYy
+var ListTapePoolsOutput_Marker = &s43jJ
+
+var ListTapesInput = &s4LfV
+var ListTapesInput_TapeARNs = &sRjVQ
+var ListTapesInput_Marker = &skUUA
+var ListTapesInput_Limit = &stdK5
+
+var ListTapesOutput = &slJjW
+var ListTapesOutput_TapeInfos = &s9Wqu
+var ListTapesOutput_Marker = &sorSW
+
+var ListVolumeInitiatorsInput = &sLpsn
+var ListVolumeInitiatorsInput_VolumeARN = &scsqi
+
+var ListVolumeInitiatorsOutput = &ssA0z
+var ListVolumeInitiatorsOutput_Initiators = &sKYxl
+
+var ListVolumeRecoveryPointsInput = &sGvrs
+var ListVolumeRecoveryPointsInput_GatewayARN = &sTfio
+
+var ListVolumeRecoveryPointsOutput = &s5piU
+var ListVolumeRecoveryPointsOutput_GatewayARN = &sh0Pm
+var ListVolumeRecoveryPointsOutput_VolumeRecoveryPointInfos = &sIO1a
+
+var ListVolumesInput = &sMiJD
+var ListVolumesInput_GatewayARN = &sV8cY
+var ListVolumesInput_Marker = &s7vx6
+var ListVolumesInput_Limit = &s0SH6
+
+var ListVolumesOutput = &sbn61
+var ListVolumesOutput_GatewayARN = &s2oww
+var ListVolumesOutput_Marker = &sIis2
+var ListVolumesOutput_VolumeInfos = &siF1W
+
+var NotifyWhenUploadedInput = &sMJLS
+var NotifyWhenUploadedInput_FileShareARN = &spwYg
+
+var NotifyWhenUploadedOutput = &sZ1dr
+var NotifyWhenUploadedOutput_FileShareARN = &sIoEY
+var NotifyWhenUploadedOutput_NotificationId = &socpE
+
+var RefreshCacheInput = &sCN2L
+var RefreshCacheInput_FileShareARN = &sCWDl
+var RefreshCacheInput_FolderList = &sAZYS
+var RefreshCacheInput_Recursive = &sEjXV
+
+var RefreshCacheOutput = &srrBW
+var RefreshCacheOutput_FileShareARN = &s0uXx
+var RefreshCacheOutput_NotificationId = &sA6lQ
+
+var RemoveTagsFromResourceInput = &sqDu6
+var RemoveTagsFromResourceInput_ResourceARN = &sbrsf
+var RemoveTagsFromResourceInput_TagKeys = &so3ub
+
+var RemoveTagsFromResourceOutput = &s2BkI
+var RemoveTagsFromResourceOutput_ResourceARN = &s0gxp
+
+var ResetCacheInput = &sMYKi
+var ResetCacheInput_GatewayARN = &sji2L
+
+var ResetCacheOutput = &sbwkP
+var ResetCacheOutput_GatewayARN = &sXPjj
+
+var RetrieveTapeArchiveInput = &sdtX9
+var RetrieveTapeArchiveInput_TapeARN = &sWd5O
+var RetrieveTapeArchiveInput_GatewayARN = &sV2Di
+
+var RetrieveTapeArchiveOutput = &s58zz
+var RetrieveTapeArchiveOutput_TapeARN = &swXET
+
+var RetrieveTapeRecoveryPointInput = &sW5Xm
+var RetrieveTapeRecoveryPointInput_TapeARN = &ssUhI
+var RetrieveTapeRecoveryPointInput_GatewayARN = &su65d
+
+var RetrieveTapeRecoveryPointOutput = &soFnx
+var RetrieveTapeRecoveryPointOutput_TapeARN = &sJ7km
+
+var SetLocalConsolePasswordInput = &sI2Tt
+var SetLocalConsolePasswordInput_GatewayARN = &sCIL8
+var SetLocalConsolePasswordInput_LocalConsolePassword = &sGquY
+
+var SetLocalConsolePasswordOutput = &s06vG
+var SetLocalConsolePasswordOutput_GatewayARN = &sHJyY
+
+var SetSMBGuestPasswordInput = &s36CC
+var SetSMBGuestPasswordInput_GatewayARN = &sM0hP
+var SetSMBGuestPasswordInput_Password = &sc9K8
+
+var SetSMBGuestPasswordOutput = &sDsSK
+var SetSMBGuestPasswordOutput_GatewayARN = &seD4N
+
+var ShutdownGatewayInput = &soy2d
+var ShutdownGatewayInput_GatewayARN = &s4HOi
+
+var ShutdownGatewayOutput = &sntnv
+var ShutdownGatewayOutput_GatewayARN = &sm4Bu
+
+var StartAvailabilityMonitorTestInput = &sxuR8
+var StartAvailabilityMonitorTestInput_GatewayARN = &srZiN
+
+var StartAvailabilityMonitorTestOutput = &sGxfM
+var StartAvailabilityMonitorTestOutput_GatewayARN = &sJ489
+
+var StartCacheReportInput = &sDzfy
+var StartCacheReportInput_FileShareARN = &s52Do
+var StartCacheReportInput_Role = &s7oyj
+var StartCacheReportInput_LocationARN = &spn2Y
+var StartCacheReportInput_BucketRegion = &siXXW
+var StartCacheReportInput_VPCEndpointDNSName = &sW8Bs
+var StartCacheReportInput_InclusionFilters = &skgcL
+var StartCacheReportInput_ExclusionFilters = &sv8v2
+var StartCacheReportInput_ClientToken = &snBGB
+var StartCacheReportInput_Tags = &sCe6n
+
+var StartCacheReportOutput = &sXtSD
+var StartCacheReportOutput_CacheReportARN = &sO9y2
+
+var StartGatewayInput = &s94Um
+var StartGatewayInput_GatewayARN = &snU4B
+
+var StartGatewayOutput = &sb0O6
+var StartGatewayOutput_GatewayARN = &sx0HN
+
+var UpdateAutomaticTapeCreationPolicyInput = &shW7L
+var UpdateAutomaticTapeCreationPolicyInput_AutomaticTapeCreationRules = &szdR0
+var UpdateAutomaticTapeCreationPolicyInput_GatewayARN = &s9cNZ
+
+var UpdateAutomaticTapeCreationPolicyOutput = &sGLKZ
+var UpdateAutomaticTapeCreationPolicyOutput_GatewayARN = &sk1ax
+
+var UpdateBandwidthRateLimitInput = &sX4oX
+var UpdateBandwidthRateLimitInput_GatewayARN = &svZ05
+var UpdateBandwidthRateLimitInput_AverageUploadRateLimitInBitsPerSec = &ssD60
+var UpdateBandwidthRateLimitInput_AverageDownloadRateLimitInBitsPerSec = &slOxz
+
+var UpdateBandwidthRateLimitOutput = &szcL2
+var UpdateBandwidthRateLimitOutput_GatewayARN = &sjgz0
+
+var UpdateBandwidthRateLimitScheduleInput = &sdkyh
+var UpdateBandwidthRateLimitScheduleInput_GatewayARN = &szo8O
+var UpdateBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals = &s62i5
+
+var UpdateBandwidthRateLimitScheduleOutput = &sA2U0
+var UpdateBandwidthRateLimitScheduleOutput_GatewayARN = &smUZL
+
+var UpdateChapCredentialsInput = &srTMb
+var UpdateChapCredentialsInput_TargetARN = &smJwh
+var UpdateChapCredentialsInput_SecretToAuthenticateInitiator = &sPLl1
+var UpdateChapCredentialsInput_InitiatorName = &sQ2Ud
+var UpdateChapCredentialsInput_SecretToAuthenticateTarget = &spKt2
+
+var UpdateChapCredentialsOutput = &s6JoU
+var UpdateChapCredentialsOutput_TargetARN = &s290x
+var UpdateChapCredentialsOutput_InitiatorName = &sUmSr
+
+var UpdateFileSystemAssociationInput = &sewSI
+var UpdateFileSystemAssociationInput_FileSystemAssociationARN = &s3iJ8
+var UpdateFileSystemAssociationInput_UserName = &sV4GQ
+var UpdateFileSystemAssociationInput_Password = &sFvx6
+var UpdateFileSystemAssociationInput_AuditDestinationARN = &seccb
+var UpdateFileSystemAssociationInput_CacheAttributes = &sPDx3
+
+var UpdateFileSystemAssociationOutput = &sPYPj
+var UpdateFileSystemAssociationOutput_FileSystemAssociationARN = &s9Kxa
+
+var UpdateGatewayInformationInput = &suGT3
+var UpdateGatewayInformationInput_GatewayARN = &scuvy
+var UpdateGatewayInformationInput_GatewayName = &sWnB0
+var UpdateGatewayInformationInput_GatewayTimezone = &sclcS
+var UpdateGatewayInformationInput_CloudWatchLogGroupARN = &sXm9Z
+var UpdateGatewayInformationInput_GatewayCapacity = &s2sOA
+
+var UpdateGatewayInformationOutput = &sIBGY
+var UpdateGatewayInformationOutput_GatewayARN = &sIjrk
+var UpdateGatewayInformationOutput_GatewayName = &sCDei
+
+var UpdateGatewaySoftwareNowInput = &sb7Wh
+var UpdateGatewaySoftwareNowInput_GatewayARN = &sqYzh
+var UpdateGatewaySoftwareNowInput_TargetSoftwareVersion = &sBdBM
+
+var UpdateGatewaySoftwareNowOutput = &sORT5
+var UpdateGatewaySoftwareNowOutput_GatewayARN = &s65q3
+var UpdateGatewaySoftwareNowOutput_TargetSoftwareVersion = &scXYG
+
+var UpdateMaintenanceStartTimeInput = &suCIx
+var UpdateMaintenanceStartTimeInput_GatewayARN = &sjdhB
+var UpdateMaintenanceStartTimeInput_HourOfDay = &swmyv
+var UpdateMaintenanceStartTimeInput_MinuteOfHour = &sPLNQ
+var UpdateMaintenanceStartTimeInput_DayOfWeek = &sX2VL
+var UpdateMaintenanceStartTimeInput_DayOfMonth = &sZ5JM
+var UpdateMaintenanceStartTimeInput_SoftwareUpdatePreferences = &sQ9R7
+
+var UpdateMaintenanceStartTimeOutput = &s6EuA
+var UpdateMaintenanceStartTimeOutput_GatewayARN = &sMAbJ
+
+var UpdateNFSFileShareInput = &saLD5
+var UpdateNFSFileShareInput_FileShareARN = &sohA3
+var UpdateNFSFileShareInput_EncryptionType = &szXI2
+var UpdateNFSFileShareInput_KMSEncrypted = &sWu7O
+var UpdateNFSFileShareInput_KMSKey = &sVGlh
+var UpdateNFSFileShareInput_NFSFileShareDefaults = &s2wSM
+var UpdateNFSFileShareInput_DefaultStorageClass = &s0kku
+var UpdateNFSFileShareInput_ObjectACL = &sICgd
+var UpdateNFSFileShareInput_ClientList = &sPntT
+var UpdateNFSFileShareInput_Squash = &spdx7
+var UpdateNFSFileShareInput_ReadOnly = &sA1CK
+var UpdateNFSFileShareInput_GuessMIMETypeEnabled = &sZnOj
+var UpdateNFSFileShareInput_RequesterPays = &s5luX
+var UpdateNFSFileShareInput_FileShareName = &s5B6B
+var UpdateNFSFileShareInput_CacheAttributes = &sUaXM
+var UpdateNFSFileShareInput_NotificationPolicy = &smz2J
+var UpdateNFSFileShareInput_AuditDestinationARN = &sxB1f
+
+var UpdateNFSFileShareOutput = &s6nSu
+var UpdateNFSFileShareOutput_FileShareARN = &sKrZP
+
+var UpdateSMBFileShareInput = &s1aeH
+var UpdateSMBFileShareInput_FileShareARN = &s22vQ
+var UpdateSMBFileShareInput_EncryptionType = &sqd8Z
+var UpdateSMBFileShareInput_KMSEncrypted = &svrhc
+var UpdateSMBFileShareInput_KMSKey = &s8Up9
+var UpdateSMBFileShareInput_DefaultStorageClass = &sUZKE
+var UpdateSMBFileShareInput_ObjectACL = &s2BwJ
+var UpdateSMBFileShareInput_ReadOnly = &sjmH0
+var UpdateSMBFileShareInput_GuessMIMETypeEnabled = &sFxIx
+var UpdateSMBFileShareInput_RequesterPays = &s7eZN
+var UpdateSMBFileShareInput_SMBACLEnabled = &sGr6e
+var UpdateSMBFileShareInput_AccessBasedEnumeration = &spqqq
+var UpdateSMBFileShareInput_AdminUserList = &sxmqm
+var UpdateSMBFileShareInput_ValidUserList = &stRDG
+var UpdateSMBFileShareInput_InvalidUserList = &suLJk
+var UpdateSMBFileShareInput_AuditDestinationARN = &sSbO9
+var UpdateSMBFileShareInput_CaseSensitivity = &sKlnx
+var UpdateSMBFileShareInput_FileShareName = &sKUKg
+var UpdateSMBFileShareInput_CacheAttributes = &sgo9Y
+var UpdateSMBFileShareInput_NotificationPolicy = &sx2EI
+var UpdateSMBFileShareInput_OplocksEnabled = &svB5k
+
+var UpdateSMBFileShareOutput = &sHXNy
+var UpdateSMBFileShareOutput_FileShareARN = &sZa1T
+
+var UpdateSMBFileShareVisibilityInput = &sULp0
+var UpdateSMBFileShareVisibilityInput_GatewayARN = &s7fRZ
+var UpdateSMBFileShareVisibilityInput_FileSharesVisible = &s6JR6
+
+var UpdateSMBFileShareVisibilityOutput = &s6u9C
+var UpdateSMBFileShareVisibilityOutput_GatewayARN = &sKYlj
+
+var UpdateSMBLdapsSettingsInput = &sOh7S
+var UpdateSMBLdapsSettingsInput_GatewayARN = &shcrf
+var UpdateSMBLdapsSettingsInput_Transport = &sNHBA
+var UpdateSMBLdapsSettingsInput_LdapsCaCertificateBundle = &sHnTs
+
+var UpdateSMBLdapsSettingsOutput = &s0pby
+var UpdateSMBLdapsSettingsOutput_GatewayARN = &srwQQ
+
+var UpdateSMBLocalGroupsInput = &s5Vbz
+var UpdateSMBLocalGroupsInput_GatewayARN = &sMoQS
+var UpdateSMBLocalGroupsInput_SMBLocalGroups = &sT2Yu
+
+var UpdateSMBLocalGroupsOutput = &sSvkA
+var UpdateSMBLocalGroupsOutput_GatewayARN = &sUELF
+
+var UpdateSMBSecurityStrategyInput = &sUGYX
+var UpdateSMBSecurityStrategyInput_GatewayARN = &sI64a
+var UpdateSMBSecurityStrategyInput_SMBSecurityStrategy = &sXuo3
+
+var UpdateSMBSecurityStrategyOutput = &s499e
+var UpdateSMBSecurityStrategyOutput_GatewayARN = &sjMoF
+
+var UpdateSnapshotScheduleInput = &sin7X
+var UpdateSnapshotScheduleInput_VolumeARN = &s7G3V
+var UpdateSnapshotScheduleInput_StartAt = &sqBPw
+var UpdateSnapshotScheduleInput_RecurrenceInHours = &srQyM
+var UpdateSnapshotScheduleInput_Description = &s2V2m
+var UpdateSnapshotScheduleInput_Tags = &sWmo3
+
+var UpdateSnapshotScheduleOutput = &s5cqJ
+var UpdateSnapshotScheduleOutput_VolumeARN = &s4x2N
+
+var UpdateVTLDeviceTypeInput = &sFqFY
+var UpdateVTLDeviceTypeInput_VTLDeviceARN = &s3VNs
+var UpdateVTLDeviceTypeInput_DeviceType = &sKHlO
+
+var UpdateVTLDeviceTypeOutput = &sAL2s
+var UpdateVTLDeviceTypeOutput_VTLDeviceARN = &sTQgW
+
+var StorageGateway_20130630 = &smithy.ServiceSchema{Schema: &sdEvA, Version: "2013-06-30"}

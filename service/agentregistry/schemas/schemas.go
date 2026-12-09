@@ -7,951 +7,820 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchGetDiscoverableRegistryRecord                                smithy.SchemaExtensions
-	eListDiscoverableRegistryRecords                                   smithy.SchemaExtensions
-	eSearchDiscoverableRegistryRecords                                 smithy.SchemaExtensions
-	e_AgentRegistry                                                    smithy.SchemaExtensions
-	eA2aAgentCardDescriptor                                            smithy.SchemaExtensions
-	eA2aAgentCardDescriptor_data                                       smithy.SchemaExtensions
-	eA2aAgentCardDescriptor_dataSchemaVersion                          smithy.SchemaExtensions
-	eA2aAgentCardDescriptor_source                                     smithy.SchemaExtensions
-	eAccessDeniedException                                             smithy.SchemaExtensions
-	eAccessDeniedException_message                                     smithy.SchemaExtensions
-	eAgentSkillsAdditionalData                                         smithy.SchemaExtensions
-	eAgentSkillsAdditionalData_skillMd                                 smithy.SchemaExtensions
-	eAgentSkillsDefinitionDescriptor                                   smithy.SchemaExtensions
-	eAgentSkillsDefinitionDescriptor_data                              smithy.SchemaExtensions
-	eAgentSkillsDefinitionDescriptor_dataSchemaVersion                 smithy.SchemaExtensions
-	eAgentSkillsDefinitionDescriptor_additionalData                    smithy.SchemaExtensions
-	eAgentSkillsMdDescriptor                                           smithy.SchemaExtensions
-	eAgentSkillsMdDescriptor_data                                      smithy.SchemaExtensions
-	eAgentSkillsMdDescriptor_dataSchemaVersion                         smithy.SchemaExtensions
-	eAgentSkillsMdDescriptor_source                                    smithy.SchemaExtensions
-	eAgUiDescriptor                                                    smithy.SchemaExtensions
-	eAgUiDescriptor_source                                             smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordError                           smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordError_registryId                smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordError_recordId                  smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordError_errorCode                 smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordError_message                   smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordErrorCode                       smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordErrorCode_RESOURCE_NOT_FOUND    smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordErrorCode_ACCESS_DENIED         smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordErrorCode_INTERNAL_ERROR        smithy.SchemaExtensions
-	e_BatchGetDiscoverableRegistryRecordErrorList                      smithy.SchemaExtensions
-	e_BatchGetDiscoverableRegistryRecordErrorList_member               smithy.SchemaExtensions
-	eBotCategory                                                       smithy.SchemaExtensions
-	eBotCategory_ADVERTISING                                           smithy.SchemaExtensions
-	eBotCategory_ARCHIVER                                              smithy.SchemaExtensions
-	eBotCategory_CONTENT_FETCHER                                       smithy.SchemaExtensions
-	eBotCategory_EMAIL_CLIENT                                          smithy.SchemaExtensions
-	eBotCategory_HTTP_LIBRARY                                          smithy.SchemaExtensions
-	eBotCategory_LINK_CHECKER                                          smithy.SchemaExtensions
-	eBotCategory_MISCELLANEOUS                                         smithy.SchemaExtensions
-	eBotCategory_MONITORING                                            smithy.SchemaExtensions
-	eBotCategory_PAGE_PREVIEW                                          smithy.SchemaExtensions
-	eBotCategory_SCRAPING_FRAMEWORK                                    smithy.SchemaExtensions
-	eBotCategory_SEARCH_ENGINE                                         smithy.SchemaExtensions
-	eBotCategory_SECURITY                                              smithy.SchemaExtensions
-	eBotCategory_SEO                                                   smithy.SchemaExtensions
-	eBotCategory_SOCIAL_MEDIA                                          smithy.SchemaExtensions
-	eBotCategory_AI_TRAINING                                           smithy.SchemaExtensions
-	eBotCategory_AI_SEARCH                                             smithy.SchemaExtensions
-	eBotCategory_AI_ASSISTANT                                          smithy.SchemaExtensions
-	eBotCategory_AI_CONTENT_OPTIMIZATION                               smithy.SchemaExtensions
-	eCustomDescriptor                                                  smithy.SchemaExtensions
-	eCustomDescriptor_data                                             smithy.SchemaExtensions
-	e_CustomMetadataDocument                                           smithy.SchemaExtensions
-	e_DataSchemaVersion                                                smithy.SchemaExtensions
-	e_DateTimestamp                                                    smithy.SchemaExtensions
-	e_Description                                                      smithy.SchemaExtensions
-	e_DescriptorData                                                   smithy.SchemaExtensions
-	eDescriptors                                                       smithy.SchemaExtensions
-	eDescriptors_mcpServer                                             smithy.SchemaExtensions
-	eDescriptors_a2aAgentCard                                          smithy.SchemaExtensions
-	eDescriptors_agentSkillsDefinition                                 smithy.SchemaExtensions
-	eDescriptors_custom                                                smithy.SchemaExtensions
-	eDescriptors_http                                                  smithy.SchemaExtensions
-	eDescriptors_agui                                                  smithy.SchemaExtensions
-	eDescriptors_signatureAgentCard                                    smithy.SchemaExtensions
-	eDescriptorSource                                                  smithy.SchemaExtensions
-	eDescriptorSource_fromUrl                                          smithy.SchemaExtensions
-	eDescriptorSourceFromUrl                                           smithy.SchemaExtensions
-	eDescriptorSourceFromUrl_url                                       smithy.SchemaExtensions
-	e_DescriptorSourceUrl                                              smithy.SchemaExtensions
-	e_DescriptorTypeList                                               smithy.SchemaExtensions
-	e_DescriptorTypeList_member                                        smithy.SchemaExtensions
-	e_DiscoverableFilterValues                                         smithy.SchemaExtensions
-	e_DiscoverableFilterValues_member                                  smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary                                 smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary_registryArn                     smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary_recordArn                       smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary_recordId                        smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary_name                            smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary_description                     smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary_displayName                     smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary_recordType                      smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary_recordVersion                   smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary_status                          smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary_createdAt                       smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary_updatedAt                       smithy.SchemaExtensions
-	eDiscoverableRegistryRecordSummary_descriptorTypes                 smithy.SchemaExtensions
-	e_DiscoverableRegistryRecordSummaryList                            smithy.SchemaExtensions
-	e_DiscoverableRegistryRecordSummaryList_member                     smithy.SchemaExtensions
-	e_FilterValue                                                      smithy.SchemaExtensions
-	eHttpDescriptor                                                    smithy.SchemaExtensions
-	eHttpDescriptor_source                                             smithy.SchemaExtensions
-	eInternalServerException                                           smithy.SchemaExtensions
-	eInternalServerException_message                                   smithy.SchemaExtensions
-	eMcpServerAdditionalData                                           smithy.SchemaExtensions
-	eMcpServerAdditionalData_tools                                     smithy.SchemaExtensions
-	eMcpServerDescriptor                                               smithy.SchemaExtensions
-	eMcpServerDescriptor_data                                          smithy.SchemaExtensions
-	eMcpServerDescriptor_dataSchemaVersion                             smithy.SchemaExtensions
-	eMcpServerDescriptor_additionalData                                smithy.SchemaExtensions
-	eMcpServerDescriptor_source                                        smithy.SchemaExtensions
-	eMcpToolsDescriptor                                                smithy.SchemaExtensions
-	eMcpToolsDescriptor_data                                           smithy.SchemaExtensions
-	eMcpToolsDescriptor_dataSchemaVersion                              smithy.SchemaExtensions
-	e_MetadataFilterExpression                                         smithy.SchemaExtensions
-	e_NonBlankString                                                   smithy.SchemaExtensions
-	e_PresignedDownloadUrl                                             smithy.SchemaExtensions
-	e_RecordIdentifier                                                 smithy.SchemaExtensions
-	eRecordType                                                        smithy.SchemaExtensions
-	eRecordType_MCP                                                    smithy.SchemaExtensions
-	eRecordType_AGENT                                                  smithy.SchemaExtensions
-	eRecordType_CUSTOM                                                 smithy.SchemaExtensions
-	eRecordType_SKILL                                                  smithy.SchemaExtensions
-	eRecordType_GATEWAY                                                smithy.SchemaExtensions
-	eRecordType_WEB_BOT                                                smithy.SchemaExtensions
-	e_RegistryArn                                                      smithy.SchemaExtensions
-	e_RegistryIdentifier                                               smithy.SchemaExtensions
-	e_RegistryIdList                                                   smithy.SchemaExtensions
-	e_RegistryIdList_member                                            smithy.SchemaExtensions
-	e_RegistryRecordArn                                                smithy.SchemaExtensions
-	eRegistryRecordArtifactDownload                                    smithy.SchemaExtensions
-	eRegistryRecordArtifactDownload_sha256                             smithy.SchemaExtensions
-	eRegistryRecordArtifactDownload_downloadUrl                        smithy.SchemaExtensions
-	e_RegistryRecordDisplayName                                        smithy.SchemaExtensions
-	eRegistryRecordFilter                                              smithy.SchemaExtensions
-	eRegistryRecordFilter_name                                         smithy.SchemaExtensions
-	eRegistryRecordFilter_values                                       smithy.SchemaExtensions
-	e_RegistryRecordFilterList                                         smithy.SchemaExtensions
-	e_RegistryRecordFilterList_member                                  smithy.SchemaExtensions
-	eRegistryRecordFilterName                                          smithy.SchemaExtensions
-	eRegistryRecordFilterName_RECORD_TYPE                              smithy.SchemaExtensions
-	eRegistryRecordFilterName_DESCRIPTOR_TYPE                          smithy.SchemaExtensions
-	e_RegistryRecordId                                                 smithy.SchemaExtensions
-	e_RegistryRecordIdList                                             smithy.SchemaExtensions
-	e_RegistryRecordIdList_member                                      smithy.SchemaExtensions
-	e_RegistryRecordName                                               smithy.SchemaExtensions
-	eRegistryRecordsEntry                                              smithy.SchemaExtensions
-	eRegistryRecordsEntry_registryId                                   smithy.SchemaExtensions
-	eRegistryRecordsEntry_recordIds                                    smithy.SchemaExtensions
-	e_RegistryRecordsEntryList                                         smithy.SchemaExtensions
-	e_RegistryRecordsEntryList_member                                  smithy.SchemaExtensions
-	eRegistryRecordStatus                                              smithy.SchemaExtensions
-	eRegistryRecordStatus_DRAFT                                        smithy.SchemaExtensions
-	eRegistryRecordStatus_PENDING_APPROVAL                             smithy.SchemaExtensions
-	eRegistryRecordStatus_APPROVED                                     smithy.SchemaExtensions
-	eRegistryRecordStatus_REJECTED                                     smithy.SchemaExtensions
-	eRegistryRecordStatus_DEPRECATED                                   smithy.SchemaExtensions
-	eRegistryRecordStatus_CREATING                                     smithy.SchemaExtensions
-	eRegistryRecordStatus_UPDATING                                     smithy.SchemaExtensions
-	eRegistryRecordStatus_CREATE_FAILED                                smithy.SchemaExtensions
-	eRegistryRecordStatus_UPDATE_FAILED                                smithy.SchemaExtensions
-	eRegistryRecordStatus_CREATE_PENDING_AUTH                          smithy.SchemaExtensions
-	eRegistryRecordStatus_UPDATE_PENDING_AUTH                          smithy.SchemaExtensions
-	eRegistryRecordSummary                                             smithy.SchemaExtensions
-	eRegistryRecordSummary_registryArn                                 smithy.SchemaExtensions
-	eRegistryRecordSummary_recordArn                                   smithy.SchemaExtensions
-	eRegistryRecordSummary_recordId                                    smithy.SchemaExtensions
-	eRegistryRecordSummary_name                                        smithy.SchemaExtensions
-	eRegistryRecordSummary_description                                 smithy.SchemaExtensions
-	eRegistryRecordSummary_displayName                                 smithy.SchemaExtensions
-	eRegistryRecordSummary_recordType                                  smithy.SchemaExtensions
-	eRegistryRecordSummary_descriptors                                 smithy.SchemaExtensions
-	eRegistryRecordSummary_recordVersion                               smithy.SchemaExtensions
-	eRegistryRecordSummary_status                                      smithy.SchemaExtensions
-	eRegistryRecordSummary_createdAt                                   smithy.SchemaExtensions
-	eRegistryRecordSummary_updatedAt                                   smithy.SchemaExtensions
-	eRegistryRecordSummary_customMetadata                              smithy.SchemaExtensions
-	eRegistryRecordSummary_artifact                                    smithy.SchemaExtensions
-	e_RegistryRecordSummaryList                                        smithy.SchemaExtensions
-	e_RegistryRecordSummaryList_member                                 smithy.SchemaExtensions
-	e_RegistryRecordVersion                                            smithy.SchemaExtensions
-	eResourceNotFoundException                                         smithy.SchemaExtensions
-	eResourceNotFoundException_message                                 smithy.SchemaExtensions
-	e_SearchQuery                                                      smithy.SchemaExtensions
-	eSearchType                                                        smithy.SchemaExtensions
-	eSearchType_HYBRID                                                 smithy.SchemaExtensions
-	eSearchType_SEMANTIC                                               smithy.SchemaExtensions
-	eSearchType_KEYWORD                                                smithy.SchemaExtensions
-	e_Sha256Hash                                                       smithy.SchemaExtensions
-	eSignatureAgentCardAdditionalData                                  smithy.SchemaExtensions
-	eSignatureAgentCardAdditionalData_category                         smithy.SchemaExtensions
-	eSignatureAgentCardDescriptor                                      smithy.SchemaExtensions
-	eSignatureAgentCardDescriptor_data                                 smithy.SchemaExtensions
-	eSignatureAgentCardDescriptor_dataSchemaVersion                    smithy.SchemaExtensions
-	eSignatureAgentCardDescriptor_source                               smithy.SchemaExtensions
-	eSignatureAgentCardDescriptor_additionalData                       smithy.SchemaExtensions
-	eThrottlingException                                               smithy.SchemaExtensions
-	eThrottlingException_message                                       smithy.SchemaExtensions
-	eUnauthorizedException                                             smithy.SchemaExtensions
-	eUnauthorizedException_message                                     smithy.SchemaExtensions
-	eValidationException                                               smithy.SchemaExtensions
-	eValidationException_message                                       smithy.SchemaExtensions
-	eValidationException_reason                                        smithy.SchemaExtensions
-	eValidationException_fieldList                                     smithy.SchemaExtensions
-	eValidationExceptionField                                          smithy.SchemaExtensions
-	eValidationExceptionField_name                                     smithy.SchemaExtensions
-	eValidationExceptionField_message                                  smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                     smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                              smithy.SchemaExtensions
-	eValidationExceptionReason                                         smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                            smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED                 smithy.SchemaExtensions
-	eValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH_EXCEPTION smithy.SchemaExtensions
-	eValidationExceptionReason_ROOT_EVENT_IN_OTHER_SESSION             smithy.SchemaExtensions
-	eValidationExceptionReason_RESOURCE_CONFLICT                       smithy.SchemaExtensions
-	eValidationExceptionReason_UNSUPPORTED_IN_REGION                   smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordRequest                         smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordRequest_entries                 smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordResponse                        smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordResponse_registryRecords        smithy.SchemaExtensions
-	eBatchGetDiscoverableRegistryRecordResponse_errors                 smithy.SchemaExtensions
-	eListDiscoverableRegistryRecordsRequest                            smithy.SchemaExtensions
-	eListDiscoverableRegistryRecordsRequest_registryId                 smithy.SchemaExtensions
-	eListDiscoverableRegistryRecordsRequest_maxResults                 smithy.SchemaExtensions
-	eListDiscoverableRegistryRecordsRequest_nextToken                  smithy.SchemaExtensions
-	eListDiscoverableRegistryRecordsRequest_filters                    smithy.SchemaExtensions
-	eListDiscoverableRegistryRecordsResponse                           smithy.SchemaExtensions
-	eListDiscoverableRegistryRecordsResponse_registryRecords           smithy.SchemaExtensions
-	eListDiscoverableRegistryRecordsResponse_nextToken                 smithy.SchemaExtensions
-	eSearchDiscoverableRegistryRecordsRequest                          smithy.SchemaExtensions
-	eSearchDiscoverableRegistryRecordsRequest_searchQuery              smithy.SchemaExtensions
-	eSearchDiscoverableRegistryRecordsRequest_registryIds              smithy.SchemaExtensions
-	eSearchDiscoverableRegistryRecordsRequest_maxResults               smithy.SchemaExtensions
-	eSearchDiscoverableRegistryRecordsRequest_filters                  smithy.SchemaExtensions
-	eSearchDiscoverableRegistryRecordsRequest_searchType               smithy.SchemaExtensions
-	eSearchDiscoverableRegistryRecordsRequest_nextToken                smithy.SchemaExtensions
-	eSearchDiscoverableRegistryRecordsResponse                         smithy.SchemaExtensions
-	eSearchDiscoverableRegistryRecordsResponse_registryRecords         smithy.SchemaExtensions
-	eSearchDiscoverableRegistryRecordsResponse_searchType              smithy.SchemaExtensions
-	eSearchDiscoverableRegistryRecordsResponse_nextToken               smithy.SchemaExtensions
+const ns = "com.amazonaws.agentregistry"
+
+const (
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBatchGetDiscoverableRegistryRecord           = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "BatchGetDiscoverableRegistryRecord"}
-	iListDiscoverableRegistryRecords              = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "ListDiscoverableRegistryRecords"}
-	iSearchDiscoverableRegistryRecords            = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "SearchDiscoverableRegistryRecords"}
-	i_AgentRegistry                               = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "AgentRegistry"}
-	iA2aAgentCardDescriptor                       = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "A2aAgentCardDescriptor"}
-	iAccessDeniedException                        = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "AccessDeniedException"}
-	iAgentSkillsAdditionalData                    = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "AgentSkillsAdditionalData"}
-	iAgentSkillsDefinitionDescriptor              = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "AgentSkillsDefinitionDescriptor"}
-	iAgentSkillsMdDescriptor                      = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "AgentSkillsMdDescriptor"}
-	iAgUiDescriptor                               = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "AgUiDescriptor"}
-	iBatchGetDiscoverableRegistryRecordError      = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "BatchGetDiscoverableRegistryRecordError"}
-	iBatchGetDiscoverableRegistryRecordErrorCode  = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "BatchGetDiscoverableRegistryRecordErrorCode"}
-	i_BatchGetDiscoverableRegistryRecordErrorList = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "BatchGetDiscoverableRegistryRecordErrorList"}
-	iBotCategory                                  = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "BotCategory"}
-	iCustomDescriptor                             = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "CustomDescriptor"}
-	i_CustomMetadataDocument                      = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "CustomMetadataDocument"}
-	i_DataSchemaVersion                           = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "DataSchemaVersion"}
-	i_DateTimestamp                               = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "DateTimestamp"}
-	i_Description                                 = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "Description"}
-	i_DescriptorData                              = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "DescriptorData"}
-	iDescriptors                                  = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "Descriptors"}
-	iDescriptorSource                             = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "DescriptorSource"}
-	iDescriptorSourceFromUrl                      = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "DescriptorSourceFromUrl"}
-	i_DescriptorSourceUrl                         = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "DescriptorSourceUrl"}
-	i_DescriptorTypeList                          = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "DescriptorTypeList"}
-	i_DiscoverableFilterValues                    = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "DiscoverableFilterValues"}
-	iDiscoverableRegistryRecordSummary            = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "DiscoverableRegistryRecordSummary"}
-	i_DiscoverableRegistryRecordSummaryList       = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "DiscoverableRegistryRecordSummaryList"}
-	i_FilterValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "FilterValue"}
-	iHttpDescriptor                               = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "HttpDescriptor"}
-	iInternalServerException                      = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "InternalServerException"}
-	iMcpServerAdditionalData                      = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "McpServerAdditionalData"}
-	iMcpServerDescriptor                          = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "McpServerDescriptor"}
-	iMcpToolsDescriptor                           = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "McpToolsDescriptor"}
-	i_MetadataFilterExpression                    = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "MetadataFilterExpression"}
-	i_NonBlankString                              = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "NonBlankString"}
-	i_PresignedDownloadUrl                        = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "PresignedDownloadUrl"}
-	i_RecordIdentifier                            = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RecordIdentifier"}
-	iRecordType                                   = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RecordType"}
-	i_RegistryArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryArn"}
-	i_RegistryIdentifier                          = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryIdentifier"}
-	i_RegistryIdList                              = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryIdList"}
-	i_RegistryRecordArn                           = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordArn"}
-	iRegistryRecordArtifactDownload               = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordArtifactDownload"}
-	i_RegistryRecordDisplayName                   = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordDisplayName"}
-	iRegistryRecordFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordFilter"}
-	i_RegistryRecordFilterList                    = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordFilterList"}
-	iRegistryRecordFilterName                     = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordFilterName"}
-	i_RegistryRecordId                            = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordId"}
-	i_RegistryRecordIdList                        = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordIdList"}
-	i_RegistryRecordName                          = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordName"}
-	iRegistryRecordsEntry                         = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordsEntry"}
-	i_RegistryRecordsEntryList                    = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordsEntryList"}
-	iRegistryRecordStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordStatus"}
-	iRegistryRecordSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordSummary"}
-	i_RegistryRecordSummaryList                   = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordSummaryList"}
-	i_RegistryRecordVersion                       = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "RegistryRecordVersion"}
-	iResourceNotFoundException                    = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "ResourceNotFoundException"}
-	i_SearchQuery                                 = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "SearchQuery"}
-	iSearchType                                   = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "SearchType"}
-	i_Sha256Hash                                  = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "Sha256Hash"}
-	iSignatureAgentCardAdditionalData             = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "SignatureAgentCardAdditionalData"}
-	iSignatureAgentCardDescriptor                 = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "SignatureAgentCardDescriptor"}
-	iThrottlingException                          = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "ThrottlingException"}
-	iUnauthorizedException                        = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "UnauthorizedException"}
-	iValidationException                          = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "ValidationException"}
-	iValidationExceptionField                     = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList                = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason                    = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "ValidationExceptionReason"}
-	iBatchGetDiscoverableRegistryRecordRequest    = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "BatchGetDiscoverableRegistryRecordRequest"}
-	iBatchGetDiscoverableRegistryRecordResponse   = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "BatchGetDiscoverableRegistryRecordResponse"}
-	iListDiscoverableRegistryRecordsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "ListDiscoverableRegistryRecordsRequest"}
-	iListDiscoverableRegistryRecordsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "ListDiscoverableRegistryRecordsResponse"}
-	iSearchDiscoverableRegistryRecordsRequest     = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "SearchDiscoverableRegistryRecordsRequest"}
-	iSearchDiscoverableRegistryRecordsResponse    = smithy.ShapeName{Namespace: "com.amazonaws.agentregistry", Name: "SearchDiscoverableRegistryRecordsResponse"}
-	pString                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ehP3e,
+	e9ant,
+	eLr1f,
+	edrqH,
+	ecxHq, ekfDu, ed0Ou, ebUJG,
+	erhKV, eeVOu,
+	eoawp, ej0SE,
+	eMHSN, efqB8, eZ7ro, eolUe,
+	eHDPD, e0ukT, ecaG5, eYeHl,
+	e1Gup, eYGtr,
+	eLnKh, e8OgP, e1fB9, eYf8G, elscr,
+	epUK8, eElFn, eDUHD, eBk5X,
+	eCfqM, eNh4L,
+	eaVRM, eoX7t, elBd1, e9AUR, eYsIq, et5Ue, eQMPk, eWwOw, e4lGG, ebita, eLCH4, ehXiK, ef7k7, e3oX9, eZZGj, eHX9m, edAHL, ev4lm, eSOMg,
+	eFtpF, eeKGR,
+	edYcM,
+	elqwz,
+	e3KHP,
+	eaKgY,
+	ejkXo,
+	er9qv, eem80, eYOxc, eW5UQ, eKlFK, eYYWu, eGjgd, eHtht,
+	eXo8u, eLUje,
+	eKV3N, e6z2x,
+	ebAmY,
+	ejjNJ, eIlaJ,
+	e2R0P, eMZQK,
+	eufmp, ee50x, eAH51, eZGWY, eVOEm, eQXZc, exHrs, e31At, eKspK, euS5P, e4Gw2, eUtJ2, ezcza,
+	exAwn, eRvXI,
+	eRotc,
+	eY2eZ, eR1eZ,
+	ew1MU, eFXmQ,
+	exqeg, eryeD,
+	eXNNO, e4DnS, edMSZ, e2hOd, eh6sz,
+	emmz8, eglYX, ecSgL,
+	ewyAF,
+	egn5x,
+	eoTnq,
+	eVJxb,
+	eP30n, enIGt, ejQtv, ediFv, edJz6, e81NT, eySio,
+	enpUy,
+	eOlUZ,
+	egfSN, ehfHq,
+	efvrq,
+	ewGzc, eSkE4, eQ473,
+	ejtHU,
+	eVQUC, eKJyG, euO33,
+	e1zLR, eUDfJ,
+	eeqEr, eS6Wx, etv6K,
+	e28D1,
+	emJcc, edBhF,
+	eHtCV,
+	e8EsB, enhpO, esmil,
+	emsuz, eYJzt,
+	ekJJp, eWgMV, erZsy, e6tks, eOoQG, eJYL3, eMpwK, eFfxM, eV7Sf, e1sp8, ehU2t, eZaRt,
+	e1atC, eTIcD, evGPp, eIAQX, eLGab, eVtiY, eHQAz, e2McZ, evYgb, eXUn0, e7WOI, eXRq6, eryY5, ekivj, ehkzx,
+	e4V3y, eleUe,
+	eVy5N,
+	evunP, ezfzD,
+	ecEBB,
+	enoEf, e7zxv, eGM1f, eT6C3,
+	eVghX,
+	eg6kM, ecRFX,
+	eDLJF, e02wv, eY1An, eSIbj, e1lda,
+	eOkKV, eJb8b,
+	eZNCy, e0Bcp,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, e8IQy, eY0BF, eFFWp, eyC9G, eysVZ, eCl1j,
+	e1k9A, epqWa,
+	ewXDw, etjhr, eQH4B,
+	eFRpv, eHOW4, eVgzz, e1tfP, eUbIS,
+	ejfrN, eNzbT, eUyIo,
+	e8frm, e2LjU, eWup7, e6DUl, ec8jw, eUtnZ, ey83S,
+	ep7uU, eYdrO, eN4OQ, e23sd smithy.SchemaExtensions
+
+var ihP3e = n("BatchGetDiscoverableRegistryRecord")
+var i9ant = n("ListDiscoverableRegistryRecords")
+var iLr1f = n("SearchDiscoverableRegistryRecords")
+var idrqH = n("AgentRegistry")
+var icxHq = n("A2aAgentCardDescriptor")
+var irhKV = n("AccessDeniedException")
+var ioawp = n("AgentSkillsAdditionalData")
+var iMHSN = n("AgentSkillsDefinitionDescriptor")
+var iHDPD = n("AgentSkillsMdDescriptor")
+var i1Gup = n("AgUiDescriptor")
+var iLnKh = n("BatchGetDiscoverableRegistryRecordError")
+var ipUK8 = n("BatchGetDiscoverableRegistryRecordErrorCode")
+var iCfqM = n("BatchGetDiscoverableRegistryRecordErrorList")
+var iaVRM = n("BotCategory")
+var iFtpF = n("CustomDescriptor")
+var idYcM = n("CustomMetadataDocument")
+var ilqwz = n("DataSchemaVersion")
+var i3KHP = n("DateTimestamp")
+var iaKgY = n("Description")
+var ijkXo = n("DescriptorData")
+var ir9qv = n("Descriptors")
+var iXo8u = n("DescriptorSource")
+var iKV3N = n("DescriptorSourceFromUrl")
+var ibAmY = n("DescriptorSourceUrl")
+var ijjNJ = n("DescriptorTypeList")
+var i2R0P = n("DiscoverableFilterValues")
+var iufmp = n("DiscoverableRegistryRecordSummary")
+var ixAwn = n("DiscoverableRegistryRecordSummaryList")
+var iRotc = n("FilterValue")
+var iY2eZ = n("HttpDescriptor")
+var iw1MU = n("InternalServerException")
+var ixqeg = n("McpServerAdditionalData")
+var iXNNO = n("McpServerDescriptor")
+var immz8 = n("McpToolsDescriptor")
+var iwyAF = n("MetadataFilterExpression")
+var ign5x = n("NonBlankString")
+var ioTnq = n("PresignedDownloadUrl")
+var iVJxb = n("RecordIdentifier")
+var iP30n = n("RecordType")
+var inpUy = n("RegistryArn")
+var iOlUZ = n("RegistryIdentifier")
+var igfSN = n("RegistryIdList")
+var ifvrq = n("RegistryRecordArn")
+var iwGzc = n("RegistryRecordArtifactDownload")
+var ijtHU = n("RegistryRecordDisplayName")
+var iVQUC = n("RegistryRecordFilter")
+var i1zLR = n("RegistryRecordFilterList")
+var ieqEr = n("RegistryRecordFilterName")
+var i28D1 = n("RegistryRecordId")
+var imJcc = n("RegistryRecordIdList")
+var iHtCV = n("RegistryRecordName")
+var i8EsB = n("RegistryRecordsEntry")
+var imsuz = n("RegistryRecordsEntryList")
+var ikJJp = n("RegistryRecordStatus")
+var i1atC = n("RegistryRecordSummary")
+var i4V3y = n("RegistryRecordSummaryList")
+var iVy5N = n("RegistryRecordVersion")
+var ivunP = n("ResourceNotFoundException")
+var icEBB = n("SearchQuery")
+var inoEf = n("SearchType")
+var iVghX = n("Sha256Hash")
+var ig6kM = n("SignatureAgentCardAdditionalData")
+var iDLJF = n("SignatureAgentCardDescriptor")
+var iOkKV = n("ThrottlingException")
+var iZNCy = n("UnauthorizedException")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var i1k9A = n("BatchGetDiscoverableRegistryRecordRequest")
+var iwXDw = n("BatchGetDiscoverableRegistryRecordResponse")
+var iFRpv = n("ListDiscoverableRegistryRecordsRequest")
+var ijfrN = n("ListDiscoverableRegistryRecordsResponse")
+var i8frm = n("SearchDiscoverableRegistryRecordsRequest")
+var ip7uU = n("SearchDiscoverableRegistryRecordsResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/discoverable-records-batch",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/registries/{registryId}/discoverable-records-list",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/discoverable-records-search",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
 
-var mA2aAgentCardDescriptor = smithy.SchemaMembers{List: []*smithy.Schema{&sA2aAgentCardDescriptor_data, &sA2aAgentCardDescriptor_dataSchemaVersion, &sA2aAgentCardDescriptor_source}}
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAgentSkillsAdditionalData = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentSkillsAdditionalData_skillMd}}
-var mAgentSkillsDefinitionDescriptor = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentSkillsDefinitionDescriptor_data, &sAgentSkillsDefinitionDescriptor_dataSchemaVersion, &sAgentSkillsDefinitionDescriptor_additionalData}}
-var mAgentSkillsMdDescriptor = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentSkillsMdDescriptor_data, &sAgentSkillsMdDescriptor_dataSchemaVersion, &sAgentSkillsMdDescriptor_source}}
-var mAgUiDescriptor = smithy.SchemaMembers{List: []*smithy.Schema{&sAgUiDescriptor_source}}
-var mBatchGetDiscoverableRegistryRecordError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetDiscoverableRegistryRecordError_registryId, &sBatchGetDiscoverableRegistryRecordError_recordId, &sBatchGetDiscoverableRegistryRecordError_errorCode, &sBatchGetDiscoverableRegistryRecordError_message}}
-var mBatchGetDiscoverableRegistryRecordErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetDiscoverableRegistryRecordErrorCode_RESOURCE_NOT_FOUND, &sBatchGetDiscoverableRegistryRecordErrorCode_ACCESS_DENIED, &sBatchGetDiscoverableRegistryRecordErrorCode_INTERNAL_ERROR}}
-var m_BatchGetDiscoverableRegistryRecordErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchGetDiscoverableRegistryRecordErrorList_member}}
-var mBotCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sBotCategory_ADVERTISING, &sBotCategory_ARCHIVER, &sBotCategory_CONTENT_FETCHER, &sBotCategory_EMAIL_CLIENT, &sBotCategory_HTTP_LIBRARY, &sBotCategory_LINK_CHECKER, &sBotCategory_MISCELLANEOUS, &sBotCategory_MONITORING, &sBotCategory_PAGE_PREVIEW, &sBotCategory_SCRAPING_FRAMEWORK, &sBotCategory_SEARCH_ENGINE, &sBotCategory_SECURITY, &sBotCategory_SEO, &sBotCategory_SOCIAL_MEDIA, &sBotCategory_AI_TRAINING, &sBotCategory_AI_SEARCH, &sBotCategory_AI_ASSISTANT, &sBotCategory_AI_CONTENT_OPTIMIZATION}, Hash: &hBotCategory}
-var mCustomDescriptor = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomDescriptor_data}}
-var mDescriptors = smithy.SchemaMembers{List: []*smithy.Schema{&sDescriptors_mcpServer, &sDescriptors_a2aAgentCard, &sDescriptors_agentSkillsDefinition, &sDescriptors_custom, &sDescriptors_http, &sDescriptors_agui, &sDescriptors_signatureAgentCard}}
-var mDescriptorSource = smithy.SchemaMembers{List: []*smithy.Schema{&sDescriptorSource_fromUrl}}
-var mDescriptorSourceFromUrl = smithy.SchemaMembers{List: []*smithy.Schema{&sDescriptorSourceFromUrl_url}}
-var m_DescriptorTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescriptorTypeList_member}}
-var m_DiscoverableFilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_DiscoverableFilterValues_member}}
-var mDiscoverableRegistryRecordSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoverableRegistryRecordSummary_registryArn, &sDiscoverableRegistryRecordSummary_recordArn, &sDiscoverableRegistryRecordSummary_recordId, &sDiscoverableRegistryRecordSummary_name, &sDiscoverableRegistryRecordSummary_description, &sDiscoverableRegistryRecordSummary_displayName, &sDiscoverableRegistryRecordSummary_recordType, &sDiscoverableRegistryRecordSummary_recordVersion, &sDiscoverableRegistryRecordSummary_status, &sDiscoverableRegistryRecordSummary_createdAt, &sDiscoverableRegistryRecordSummary_updatedAt, &sDiscoverableRegistryRecordSummary_descriptorTypes}, Hash: &hDiscoverableRegistryRecordSummary}
-var m_DiscoverableRegistryRecordSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DiscoverableRegistryRecordSummaryList_member}}
-var mHttpDescriptor = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpDescriptor_source}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mMcpServerAdditionalData = smithy.SchemaMembers{List: []*smithy.Schema{&sMcpServerAdditionalData_tools}}
-var mMcpServerDescriptor = smithy.SchemaMembers{List: []*smithy.Schema{&sMcpServerDescriptor_data, &sMcpServerDescriptor_dataSchemaVersion, &sMcpServerDescriptor_additionalData, &sMcpServerDescriptor_source}}
-var mMcpToolsDescriptor = smithy.SchemaMembers{List: []*smithy.Schema{&sMcpToolsDescriptor_data, &sMcpToolsDescriptor_dataSchemaVersion}}
-var mRecordType = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordType_MCP, &sRecordType_AGENT, &sRecordType_CUSTOM, &sRecordType_SKILL, &sRecordType_GATEWAY, &sRecordType_WEB_BOT}}
-var m_RegistryIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegistryIdList_member}}
-var mRegistryRecordArtifactDownload = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistryRecordArtifactDownload_sha256, &sRegistryRecordArtifactDownload_downloadUrl}}
-var mRegistryRecordFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistryRecordFilter_name, &sRegistryRecordFilter_values}}
-var m_RegistryRecordFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegistryRecordFilterList_member}}
-var mRegistryRecordFilterName = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistryRecordFilterName_RECORD_TYPE, &sRegistryRecordFilterName_DESCRIPTOR_TYPE}}
-var m_RegistryRecordIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegistryRecordIdList_member}}
-var mRegistryRecordsEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistryRecordsEntry_registryId, &sRegistryRecordsEntry_recordIds}}
-var m_RegistryRecordsEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegistryRecordsEntryList_member}}
-var mRegistryRecordStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistryRecordStatus_DRAFT, &sRegistryRecordStatus_PENDING_APPROVAL, &sRegistryRecordStatus_APPROVED, &sRegistryRecordStatus_REJECTED, &sRegistryRecordStatus_DEPRECATED, &sRegistryRecordStatus_CREATING, &sRegistryRecordStatus_UPDATING, &sRegistryRecordStatus_CREATE_FAILED, &sRegistryRecordStatus_UPDATE_FAILED, &sRegistryRecordStatus_CREATE_PENDING_AUTH, &sRegistryRecordStatus_UPDATE_PENDING_AUTH}, Hash: &hRegistryRecordStatus}
-var mRegistryRecordSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRegistryRecordSummary_registryArn, &sRegistryRecordSummary_recordArn, &sRegistryRecordSummary_recordId, &sRegistryRecordSummary_name, &sRegistryRecordSummary_description, &sRegistryRecordSummary_displayName, &sRegistryRecordSummary_recordType, &sRegistryRecordSummary_descriptors, &sRegistryRecordSummary_recordVersion, &sRegistryRecordSummary_status, &sRegistryRecordSummary_createdAt, &sRegistryRecordSummary_updatedAt, &sRegistryRecordSummary_customMetadata, &sRegistryRecordSummary_artifact}, Hash: &hRegistryRecordSummary}
-var m_RegistryRecordSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegistryRecordSummaryList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mSearchType = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchType_HYBRID, &sSearchType_SEMANTIC, &sSearchType_KEYWORD}}
-var mSignatureAgentCardAdditionalData = smithy.SchemaMembers{List: []*smithy.Schema{&sSignatureAgentCardAdditionalData_category}}
-var mSignatureAgentCardDescriptor = smithy.SchemaMembers{List: []*smithy.Schema{&sSignatureAgentCardDescriptor_data, &sSignatureAgentCardDescriptor_dataSchemaVersion, &sSignatureAgentCardDescriptor_source, &sSignatureAgentCardDescriptor_additionalData}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mUnauthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH_EXCEPTION, &sValidationExceptionReason_ROOT_EVENT_IN_OTHER_SESSION, &sValidationExceptionReason_RESOURCE_CONFLICT, &sValidationExceptionReason_UNSUPPORTED_IN_REGION}}
-var mBatchGetDiscoverableRegistryRecordRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetDiscoverableRegistryRecordRequest_entries}}
-var mBatchGetDiscoverableRegistryRecordResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetDiscoverableRegistryRecordResponse_registryRecords, &sBatchGetDiscoverableRegistryRecordResponse_errors}}
-var mListDiscoverableRegistryRecordsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDiscoverableRegistryRecordsRequest_registryId, &sListDiscoverableRegistryRecordsRequest_maxResults, &sListDiscoverableRegistryRecordsRequest_nextToken, &sListDiscoverableRegistryRecordsRequest_filters}}
-var mListDiscoverableRegistryRecordsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDiscoverableRegistryRecordsResponse_registryRecords, &sListDiscoverableRegistryRecordsResponse_nextToken}}
-var mSearchDiscoverableRegistryRecordsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchDiscoverableRegistryRecordsRequest_searchQuery, &sSearchDiscoverableRegistryRecordsRequest_registryIds, &sSearchDiscoverableRegistryRecordsRequest_maxResults, &sSearchDiscoverableRegistryRecordsRequest_filters, &sSearchDiscoverableRegistryRecordsRequest_searchType, &sSearchDiscoverableRegistryRecordsRequest_nextToken}}
-var mSearchDiscoverableRegistryRecordsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchDiscoverableRegistryRecordsResponse_registryRecords, &sSearchDiscoverableRegistryRecordsResponse_searchType, &sSearchDiscoverableRegistryRecordsResponse_nextToken}}
+var mcxHq = l(&skfDu, &sd0Ou, &sbUJG)
+var mrhKV = l(&seVOu)
+var moawp = l(&sj0SE)
+var mMHSN = l(&sfqB8, &sZ7ro, &solUe)
+var mHDPD = l(&s0ukT, &scaG5, &sYeHl)
+var m1Gup = l(&sYGtr)
+var mLnKh = l(&s8OgP, &s1fB9, &sYf8G, &slscr)
+var mpUK8 = l(&sElFn, &sDUHD, &sBk5X)
+var mCfqM = l(&sNh4L)
+var maVRM = lh(&haVRM, &soX7t, &slBd1, &s9AUR, &sYsIq, &st5Ue, &sQMPk, &sWwOw, &s4lGG, &sbita, &sLCH4, &shXiK, &sf7k7, &s3oX9, &sZZGj, &sHX9m, &sdAHL, &sv4lm, &sSOMg)
+var mFtpF = l(&seKGR)
+var mr9qv = l(&sem80, &sYOxc, &sW5UQ, &sKlFK, &sYYWu, &sGjgd, &sHtht)
+var mXo8u = l(&sLUje)
+var mKV3N = l(&s6z2x)
+var mjjNJ = l(&sIlaJ)
+var m2R0P = l(&sMZQK)
+var mufmp = lh(&hufmp, &se50x, &sAH51, &sZGWY, &sVOEm, &sQXZc, &sxHrs, &s31At, &sKspK, &suS5P, &s4Gw2, &sUtJ2, &szcza)
+var mxAwn = l(&sRvXI)
+var mY2eZ = l(&sR1eZ)
+var mw1MU = l(&sFXmQ)
+var mxqeg = l(&sryeD)
+var mXNNO = l(&s4DnS, &sdMSZ, &s2hOd, &sh6sz)
+var mmmz8 = l(&sglYX, &scSgL)
+var mP30n = l(&snIGt, &sjQtv, &sdiFv, &sdJz6, &s81NT, &sySio)
+var mgfSN = l(&shfHq)
+var mwGzc = l(&sSkE4, &sQ473)
+var mVQUC = l(&sKJyG, &suO33)
+var m1zLR = l(&sUDfJ)
+var meqEr = l(&sS6Wx, &stv6K)
+var mmJcc = l(&sdBhF)
+var m8EsB = l(&snhpO, &ssmil)
+var mmsuz = l(&sYJzt)
+var mkJJp = lh(&hkJJp, &sWgMV, &srZsy, &s6tks, &sOoQG, &sJYL3, &sMpwK, &sFfxM, &sV7Sf, &s1sp8, &shU2t, &sZaRt)
+var m1atC = lh(&h1atC, &sTIcD, &svGPp, &sIAQX, &sLGab, &sVtiY, &sHQAz, &s2McZ, &svYgb, &sXUn0, &s7WOI, &sXRq6, &sryY5, &skivj, &shkzx)
+var m4V3y = l(&sleUe)
+var mvunP = l(&szfzD)
+var mnoEf = l(&s7zxv, &sGM1f, &sT6C3)
+var mg6kM = l(&scRFX)
+var mDLJF = l(&s02wv, &sY1An, &sSIbj, &s1lda)
+var mOkKV = l(&sJb8b)
+var mZNCy = l(&s0Bcp)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&s8IQy, &sY0BF, &sFFWp, &syC9G, &sysVZ, &sCl1j)
+var m1k9A = l(&spqWa)
+var mwXDw = l(&stjhr, &sQH4B)
+var mFRpv = l(&sHOW4, &sVgzz, &s1tfP, &sUbIS)
+var mjfrN = l(&sNzbT, &sUyIo)
+var m8frm = l(&s2LjU, &sWup7, &s6DUl, &sc8jw, &sUtnZ, &sy83S)
+var mp7uU = l(&sYdrO, &sN4OQ, &s23sd)
 
-var hBotCategory = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var haVRM = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 0, 14, 8, 0, 0, 17, 5, 0, 0, 13, 0, 0, 0, 15, 0, 0, 0, 10, 11, 0, 0, 0, 0,
 	0, 16, 0, 0, 0, 0, 0, 2, 6, 0, 3, 0, 0, 0, 0, 1, 12, 0, 0, 0, 0, 0, 0, 18,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 4, 7, 0,
 }}
-var hDiscoverableRegistryRecordSummary = smithy.MemberHash{Seed: 38, Slots: []uint16{
+var hufmp = smithy.MemberHash{Seed: 38, Slots: []uint16{
 	0, 6, 2, 0, 0, 7, 8, 0, 0, 12, 1, 0, 0, 0, 0, 10, 0, 5, 11, 9, 0, 0, 4, 0,
 	0, 0, 0, 3, 0, 0, 0, 0,
 }}
-var hRegistryRecordStatus = smithy.MemberHash{Seed: 24, Slots: []uint16{
+var hkJJp = smithy.MemberHash{Seed: 24, Slots: []uint16{
 	0, 10, 0, 5, 8, 0, 0, 0, 1, 0, 0, 0, 9, 4, 0, 6, 0, 11, 0, 0, 2, 0, 0, 0,
 	7, 0, 0, 0, 0, 3, 0, 0,
 }}
-var hRegistryRecordSummary = smithy.MemberHash{Seed: 38, Slots: []uint16{
+var h1atC = smithy.MemberHash{Seed: 38, Slots: []uint16{
 	0, 6, 2, 0, 0, 7, 9, 0, 0, 0, 1, 0, 0, 0, 0, 11, 0, 5, 12, 10, 0, 0, 4, 0,
 	8, 0, 13, 3, 0, 14, 0, 0,
 }}
 
-var sBatchGetDiscoverableRegistryRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetDiscoverableRegistryRecord, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetDiscoverableRegistryRecord})
-var sListDiscoverableRegistryRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDiscoverableRegistryRecords, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eListDiscoverableRegistryRecords})
-var sSearchDiscoverableRegistryRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchDiscoverableRegistryRecords, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eSearchDiscoverableRegistryRecords})
-var s_AgentRegistry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AgentRegistry, Type: smithy.ShapeTypeService, Ext: &e_AgentRegistry})
-var sA2aAgentCardDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iA2aAgentCardDescriptor, Members: &mA2aAgentCardDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eA2aAgentCardDescriptor})
-var sA2aAgentCardDescriptor_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_DescriptorData, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eA2aAgentCardDescriptor_data})
-var sA2aAgentCardDescriptor_dataSchemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSchemaVersion", ID: &i_DataSchemaVersion, Type: smithy.ShapeTypeString, Ext: &eA2aAgentCardDescriptor_dataSchemaVersion})
-var sA2aAgentCardDescriptor_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iDescriptorSource, Members: &mDescriptorSource, Type: smithy.ShapeTypeStructure, Ext: &eA2aAgentCardDescriptor_source})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAgentSkillsAdditionalData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentSkillsAdditionalData, Members: &mAgentSkillsAdditionalData, Type: smithy.ShapeTypeStructure, Ext: &eAgentSkillsAdditionalData})
-var sAgentSkillsAdditionalData_skillMd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "skillMd", ID: &iAgentSkillsMdDescriptor, Members: &mAgentSkillsMdDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eAgentSkillsAdditionalData_skillMd})
-var sAgentSkillsDefinitionDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentSkillsDefinitionDescriptor, Members: &mAgentSkillsDefinitionDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eAgentSkillsDefinitionDescriptor})
-var sAgentSkillsDefinitionDescriptor_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_DescriptorData, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eAgentSkillsDefinitionDescriptor_data})
-var sAgentSkillsDefinitionDescriptor_dataSchemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSchemaVersion", ID: &i_DataSchemaVersion, Type: smithy.ShapeTypeString, Ext: &eAgentSkillsDefinitionDescriptor_dataSchemaVersion})
-var sAgentSkillsDefinitionDescriptor_additionalData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalData", ID: &iAgentSkillsAdditionalData, Members: &mAgentSkillsAdditionalData, Type: smithy.ShapeTypeStructure, Ext: &eAgentSkillsDefinitionDescriptor_additionalData})
-var sAgentSkillsMdDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentSkillsMdDescriptor, Members: &mAgentSkillsMdDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eAgentSkillsMdDescriptor})
-var sAgentSkillsMdDescriptor_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_DescriptorData, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eAgentSkillsMdDescriptor_data})
-var sAgentSkillsMdDescriptor_dataSchemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSchemaVersion", ID: &i_DataSchemaVersion, Type: smithy.ShapeTypeString, Ext: &eAgentSkillsMdDescriptor_dataSchemaVersion})
-var sAgentSkillsMdDescriptor_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iDescriptorSource, Members: &mDescriptorSource, Type: smithy.ShapeTypeStructure, Ext: &eAgentSkillsMdDescriptor_source})
-var sAgUiDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgUiDescriptor, Members: &mAgUiDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eAgUiDescriptor})
-var sAgUiDescriptor_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iDescriptorSource, Members: &mDescriptorSource, Type: smithy.ShapeTypeStructure, Ext: &eAgUiDescriptor_source})
-var sBatchGetDiscoverableRegistryRecordError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetDiscoverableRegistryRecordError, Members: &mBatchGetDiscoverableRegistryRecordError, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetDiscoverableRegistryRecordError})
-var sBatchGetDiscoverableRegistryRecordError_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryIdentifier, Type: smithy.ShapeTypeString, Ext: &eBatchGetDiscoverableRegistryRecordError_registryId})
-var sBatchGetDiscoverableRegistryRecordError_recordId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordId", ID: &i_RecordIdentifier, Type: smithy.ShapeTypeString, Ext: &eBatchGetDiscoverableRegistryRecordError_recordId})
-var sBatchGetDiscoverableRegistryRecordError_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &iBatchGetDiscoverableRegistryRecordErrorCode, Members: &mBatchGetDiscoverableRegistryRecordErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eBatchGetDiscoverableRegistryRecordError_errorCode})
-var sBatchGetDiscoverableRegistryRecordError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchGetDiscoverableRegistryRecordError_message})
-var sBatchGetDiscoverableRegistryRecordErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetDiscoverableRegistryRecordErrorCode, Members: &mBatchGetDiscoverableRegistryRecordErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eBatchGetDiscoverableRegistryRecordErrorCode})
-var sBatchGetDiscoverableRegistryRecordErrorCode_RESOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetDiscoverableRegistryRecordErrorCode_RESOURCE_NOT_FOUND})
-var sBatchGetDiscoverableRegistryRecordErrorCode_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetDiscoverableRegistryRecordErrorCode_ACCESS_DENIED})
-var sBatchGetDiscoverableRegistryRecordErrorCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetDiscoverableRegistryRecordErrorCode_INTERNAL_ERROR})
-var s_BatchGetDiscoverableRegistryRecordErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchGetDiscoverableRegistryRecordErrorList, Members: &m_BatchGetDiscoverableRegistryRecordErrorList, Type: smithy.ShapeTypeList, Ext: &e_BatchGetDiscoverableRegistryRecordErrorList})
-var s_BatchGetDiscoverableRegistryRecordErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchGetDiscoverableRegistryRecordError, Members: &mBatchGetDiscoverableRegistryRecordError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchGetDiscoverableRegistryRecordErrorList_member})
-var sBotCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBotCategory, Members: &mBotCategory, Type: smithy.ShapeTypeEnum, Ext: &eBotCategory})
-var sBotCategory_ADVERTISING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADVERTISING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_ADVERTISING})
-var sBotCategory_ARCHIVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARCHIVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_ARCHIVER})
-var sBotCategory_CONTENT_FETCHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTENT_FETCHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_CONTENT_FETCHER})
-var sBotCategory_EMAIL_CLIENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL_CLIENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_EMAIL_CLIENT})
-var sBotCategory_HTTP_LIBRARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP_LIBRARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_HTTP_LIBRARY})
-var sBotCategory_LINK_CHECKER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINK_CHECKER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_LINK_CHECKER})
-var sBotCategory_MISCELLANEOUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISCELLANEOUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_MISCELLANEOUS})
-var sBotCategory_MONITORING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONITORING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_MONITORING})
-var sBotCategory_PAGE_PREVIEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAGE_PREVIEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_PAGE_PREVIEW})
-var sBotCategory_SCRAPING_FRAMEWORK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCRAPING_FRAMEWORK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_SCRAPING_FRAMEWORK})
-var sBotCategory_SEARCH_ENGINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEARCH_ENGINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_SEARCH_ENGINE})
-var sBotCategory_SECURITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_SECURITY})
-var sBotCategory_SEO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_SEO})
-var sBotCategory_SOCIAL_MEDIA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOCIAL_MEDIA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_SOCIAL_MEDIA})
-var sBotCategory_AI_TRAINING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AI_TRAINING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_AI_TRAINING})
-var sBotCategory_AI_SEARCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AI_SEARCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_AI_SEARCH})
-var sBotCategory_AI_ASSISTANT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AI_ASSISTANT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_AI_ASSISTANT})
-var sBotCategory_AI_CONTENT_OPTIMIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AI_CONTENT_OPTIMIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBotCategory_AI_CONTENT_OPTIMIZATION})
-var sCustomDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomDescriptor, Members: &mCustomDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eCustomDescriptor})
-var sCustomDescriptor_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_DescriptorData, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eCustomDescriptor_data})
-var s_CustomMetadataDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomMetadataDocument, Traits: &t5, Type: smithy.ShapeTypeDocument, Ext: &e_CustomMetadataDocument})
-var s_DataSchemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataSchemaVersion, Type: smithy.ShapeTypeString, Ext: &e_DataSchemaVersion})
-var s_DateTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTimestamp, Traits: &t6, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTimestamp})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_DescriptorData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescriptorData, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &e_DescriptorData})
-var sDescriptors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescriptors, Members: &mDescriptors, Type: smithy.ShapeTypeStructure, Ext: &eDescriptors})
-var sDescriptors_mcpServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mcpServer", ID: &iMcpServerDescriptor, Members: &mMcpServerDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eDescriptors_mcpServer})
-var sDescriptors_a2aAgentCard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "a2aAgentCard", ID: &iA2aAgentCardDescriptor, Members: &mA2aAgentCardDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eDescriptors_a2aAgentCard})
-var sDescriptors_agentSkillsDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "agentSkillsDefinition", ID: &iAgentSkillsDefinitionDescriptor, Members: &mAgentSkillsDefinitionDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eDescriptors_agentSkillsDefinition})
-var sDescriptors_custom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "custom", ID: &iCustomDescriptor, Members: &mCustomDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eDescriptors_custom})
-var sDescriptors_http = smithy.NewStaticSchema(smithy.StaticSchema{Member: "http", ID: &iHttpDescriptor, Members: &mHttpDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eDescriptors_http})
-var sDescriptors_agui = smithy.NewStaticSchema(smithy.StaticSchema{Member: "agui", ID: &iAgUiDescriptor, Members: &mAgUiDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eDescriptors_agui})
-var sDescriptors_signatureAgentCard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatureAgentCard", ID: &iSignatureAgentCardDescriptor, Members: &mSignatureAgentCardDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eDescriptors_signatureAgentCard})
-var sDescriptorSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescriptorSource, Members: &mDescriptorSource, Type: smithy.ShapeTypeStructure, Ext: &eDescriptorSource})
-var sDescriptorSource_fromUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fromUrl", ID: &iDescriptorSourceFromUrl, Members: &mDescriptorSourceFromUrl, Type: smithy.ShapeTypeStructure, Ext: &eDescriptorSource_fromUrl})
-var sDescriptorSourceFromUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescriptorSourceFromUrl, Members: &mDescriptorSourceFromUrl, Type: smithy.ShapeTypeStructure, Ext: &eDescriptorSourceFromUrl})
-var sDescriptorSourceFromUrl_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_DescriptorSourceUrl, Type: smithy.ShapeTypeString, Ext: &eDescriptorSourceFromUrl_url})
-var s_DescriptorSourceUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescriptorSourceUrl, Type: smithy.ShapeTypeString, Ext: &e_DescriptorSourceUrl})
-var s_DescriptorTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescriptorTypeList, Members: &m_DescriptorTypeList, Type: smithy.ShapeTypeList, Ext: &e_DescriptorTypeList})
-var s_DescriptorTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_DescriptorTypeList_member})
-var s_DiscoverableFilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoverableFilterValues, Members: &m_DiscoverableFilterValues, Type: smithy.ShapeTypeList, Ext: &e_DiscoverableFilterValues})
-var s_DiscoverableFilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_DiscoverableFilterValues_member})
-var sDiscoverableRegistryRecordSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoverableRegistryRecordSummary, Members: &mDiscoverableRegistryRecordSummary, Type: smithy.ShapeTypeStructure, Ext: &eDiscoverableRegistryRecordSummary})
-var sDiscoverableRegistryRecordSummary_registryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryArn", ID: &i_RegistryArn, Type: smithy.ShapeTypeString, Ext: &eDiscoverableRegistryRecordSummary_registryArn})
-var sDiscoverableRegistryRecordSummary_recordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordArn", ID: &i_RegistryRecordArn, Type: smithy.ShapeTypeString, Ext: &eDiscoverableRegistryRecordSummary_recordArn})
-var sDiscoverableRegistryRecordSummary_recordId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordId", ID: &i_RegistryRecordId, Type: smithy.ShapeTypeString, Ext: &eDiscoverableRegistryRecordSummary_recordId})
-var sDiscoverableRegistryRecordSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RegistryRecordName, Type: smithy.ShapeTypeString, Ext: &eDiscoverableRegistryRecordSummary_name})
-var sDiscoverableRegistryRecordSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eDiscoverableRegistryRecordSummary_description})
-var sDiscoverableRegistryRecordSummary_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_RegistryRecordDisplayName, Type: smithy.ShapeTypeString, Ext: &eDiscoverableRegistryRecordSummary_displayName})
-var sDiscoverableRegistryRecordSummary_recordType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordType", ID: &iRecordType, Members: &mRecordType, Type: smithy.ShapeTypeEnum, Ext: &eDiscoverableRegistryRecordSummary_recordType})
-var sDiscoverableRegistryRecordSummary_recordVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordVersion", ID: &i_RegistryRecordVersion, Type: smithy.ShapeTypeString, Ext: &eDiscoverableRegistryRecordSummary_recordVersion})
-var sDiscoverableRegistryRecordSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRegistryRecordStatus, Members: &mRegistryRecordStatus, Type: smithy.ShapeTypeEnum, Ext: &eDiscoverableRegistryRecordSummary_status})
-var sDiscoverableRegistryRecordSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTimestamp, Traits: &t7, Type: smithy.ShapeTypeTimestamp, Ext: &eDiscoverableRegistryRecordSummary_createdAt})
-var sDiscoverableRegistryRecordSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t7, Type: smithy.ShapeTypeTimestamp, Ext: &eDiscoverableRegistryRecordSummary_updatedAt})
-var sDiscoverableRegistryRecordSummary_descriptorTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "descriptorTypes", ID: &i_DescriptorTypeList, Members: &m_DescriptorTypeList, Type: smithy.ShapeTypeList, Ext: &eDiscoverableRegistryRecordSummary_descriptorTypes})
-var s_DiscoverableRegistryRecordSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscoverableRegistryRecordSummaryList, Members: &m_DiscoverableRegistryRecordSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DiscoverableRegistryRecordSummaryList})
-var s_DiscoverableRegistryRecordSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDiscoverableRegistryRecordSummary, Members: &mDiscoverableRegistryRecordSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DiscoverableRegistryRecordSummaryList_member})
-var s_FilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValue})
-var sHttpDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpDescriptor, Members: &mHttpDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eHttpDescriptor})
-var sHttpDescriptor_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iDescriptorSource, Members: &mDescriptorSource, Type: smithy.ShapeTypeStructure, Ext: &eHttpDescriptor_source})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sMcpServerAdditionalData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMcpServerAdditionalData, Members: &mMcpServerAdditionalData, Type: smithy.ShapeTypeStructure, Ext: &eMcpServerAdditionalData})
-var sMcpServerAdditionalData_tools = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tools", ID: &iMcpToolsDescriptor, Members: &mMcpToolsDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eMcpServerAdditionalData_tools})
-var sMcpServerDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMcpServerDescriptor, Members: &mMcpServerDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eMcpServerDescriptor})
-var sMcpServerDescriptor_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_DescriptorData, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eMcpServerDescriptor_data})
-var sMcpServerDescriptor_dataSchemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSchemaVersion", ID: &i_DataSchemaVersion, Type: smithy.ShapeTypeString, Ext: &eMcpServerDescriptor_dataSchemaVersion})
-var sMcpServerDescriptor_additionalData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalData", ID: &iMcpServerAdditionalData, Members: &mMcpServerAdditionalData, Type: smithy.ShapeTypeStructure, Ext: &eMcpServerDescriptor_additionalData})
-var sMcpServerDescriptor_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iDescriptorSource, Members: &mDescriptorSource, Type: smithy.ShapeTypeStructure, Ext: &eMcpServerDescriptor_source})
-var sMcpToolsDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMcpToolsDescriptor, Members: &mMcpToolsDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eMcpToolsDescriptor})
-var sMcpToolsDescriptor_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_DescriptorData, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eMcpToolsDescriptor_data})
-var sMcpToolsDescriptor_dataSchemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSchemaVersion", ID: &i_DataSchemaVersion, Type: smithy.ShapeTypeString, Ext: &eMcpToolsDescriptor_dataSchemaVersion})
-var s_MetadataFilterExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetadataFilterExpression, Traits: &t5, Type: smithy.ShapeTypeDocument, Ext: &e_MetadataFilterExpression})
-var s_NonBlankString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &e_NonBlankString})
-var s_PresignedDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PresignedDownloadUrl, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &e_PresignedDownloadUrl})
-var s_RecordIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RecordIdentifier})
-var sRecordType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordType, Members: &mRecordType, Type: smithy.ShapeTypeEnum, Ext: &eRecordType})
-var sRecordType_MCP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MCP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_MCP})
-var sRecordType_AGENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AGENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_AGENT})
-var sRecordType_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_CUSTOM})
-var sRecordType_SKILL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SKILL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_SKILL})
-var sRecordType_GATEWAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GATEWAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_GATEWAY})
-var sRecordType_WEB_BOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEB_BOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_WEB_BOT})
-var s_RegistryArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryArn, Type: smithy.ShapeTypeString, Ext: &e_RegistryArn})
-var s_RegistryIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RegistryIdentifier})
-var s_RegistryIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryIdList, Members: &m_RegistryIdList, Type: smithy.ShapeTypeList, Ext: &e_RegistryIdList})
-var s_RegistryIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RegistryIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RegistryIdList_member})
-var s_RegistryRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryRecordArn, Type: smithy.ShapeTypeString, Ext: &e_RegistryRecordArn})
-var sRegistryRecordArtifactDownload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistryRecordArtifactDownload, Members: &mRegistryRecordArtifactDownload, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordArtifactDownload})
-var sRegistryRecordArtifactDownload_sha256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sha256", ID: &i_Sha256Hash, Type: smithy.ShapeTypeString, Ext: &eRegistryRecordArtifactDownload_sha256})
-var sRegistryRecordArtifactDownload_downloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "downloadUrl", ID: &i_PresignedDownloadUrl, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eRegistryRecordArtifactDownload_downloadUrl})
-var s_RegistryRecordDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryRecordDisplayName, Type: smithy.ShapeTypeString, Ext: &e_RegistryRecordDisplayName})
-var sRegistryRecordFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistryRecordFilter, Members: &mRegistryRecordFilter, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordFilter})
-var sRegistryRecordFilter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &iRegistryRecordFilterName, Members: &mRegistryRecordFilterName, Type: smithy.ShapeTypeEnum, Ext: &eRegistryRecordFilter_name})
-var sRegistryRecordFilter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_DiscoverableFilterValues, Members: &m_DiscoverableFilterValues, Type: smithy.ShapeTypeList, Ext: &eRegistryRecordFilter_values})
-var s_RegistryRecordFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryRecordFilterList, Members: &m_RegistryRecordFilterList, Type: smithy.ShapeTypeList, Ext: &e_RegistryRecordFilterList})
-var s_RegistryRecordFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegistryRecordFilter, Members: &mRegistryRecordFilter, Type: smithy.ShapeTypeStructure, Ext: &e_RegistryRecordFilterList_member})
-var sRegistryRecordFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistryRecordFilterName, Members: &mRegistryRecordFilterName, Type: smithy.ShapeTypeEnum, Ext: &eRegistryRecordFilterName})
-var sRegistryRecordFilterName_RECORD_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECORD_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordFilterName_RECORD_TYPE})
-var sRegistryRecordFilterName_DESCRIPTOR_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCRIPTOR_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordFilterName_DESCRIPTOR_TYPE})
-var s_RegistryRecordId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryRecordId, Type: smithy.ShapeTypeString, Ext: &e_RegistryRecordId})
-var s_RegistryRecordIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryRecordIdList, Members: &m_RegistryRecordIdList, Type: smithy.ShapeTypeList, Ext: &e_RegistryRecordIdList})
-var s_RegistryRecordIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RecordIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RegistryRecordIdList_member})
-var s_RegistryRecordName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryRecordName, Type: smithy.ShapeTypeString, Ext: &e_RegistryRecordName})
-var sRegistryRecordsEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistryRecordsEntry, Members: &mRegistryRecordsEntry, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordsEntry})
-var sRegistryRecordsEntry_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryIdentifier, Type: smithy.ShapeTypeString, Ext: &eRegistryRecordsEntry_registryId})
-var sRegistryRecordsEntry_recordIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordIds", ID: &i_RegistryRecordIdList, Members: &m_RegistryRecordIdList, Type: smithy.ShapeTypeList, Ext: &eRegistryRecordsEntry_recordIds})
-var s_RegistryRecordsEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryRecordsEntryList, Members: &m_RegistryRecordsEntryList, Type: smithy.ShapeTypeList, Ext: &e_RegistryRecordsEntryList})
-var s_RegistryRecordsEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegistryRecordsEntry, Members: &mRegistryRecordsEntry, Type: smithy.ShapeTypeStructure, Ext: &e_RegistryRecordsEntryList_member})
-var sRegistryRecordStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistryRecordStatus, Members: &mRegistryRecordStatus, Type: smithy.ShapeTypeEnum, Ext: &eRegistryRecordStatus})
-var sRegistryRecordStatus_DRAFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRAFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordStatus_DRAFT})
-var sRegistryRecordStatus_PENDING_APPROVAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_APPROVAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordStatus_PENDING_APPROVAL})
-var sRegistryRecordStatus_APPROVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPROVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordStatus_APPROVED})
-var sRegistryRecordStatus_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordStatus_REJECTED})
-var sRegistryRecordStatus_DEPRECATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPRECATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordStatus_DEPRECATED})
-var sRegistryRecordStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordStatus_CREATING})
-var sRegistryRecordStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordStatus_UPDATING})
-var sRegistryRecordStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordStatus_CREATE_FAILED})
-var sRegistryRecordStatus_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordStatus_UPDATE_FAILED})
-var sRegistryRecordStatus_CREATE_PENDING_AUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_PENDING_AUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordStatus_CREATE_PENDING_AUTH})
-var sRegistryRecordStatus_UPDATE_PENDING_AUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_PENDING_AUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordStatus_UPDATE_PENDING_AUTH})
-var sRegistryRecordSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegistryRecordSummary, Members: &mRegistryRecordSummary, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordSummary})
-var sRegistryRecordSummary_registryArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryArn", ID: &i_RegistryArn, Type: smithy.ShapeTypeString, Ext: &eRegistryRecordSummary_registryArn})
-var sRegistryRecordSummary_recordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordArn", ID: &i_RegistryRecordArn, Type: smithy.ShapeTypeString, Ext: &eRegistryRecordSummary_recordArn})
-var sRegistryRecordSummary_recordId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordId", ID: &i_RegistryRecordId, Type: smithy.ShapeTypeString, Ext: &eRegistryRecordSummary_recordId})
-var sRegistryRecordSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RegistryRecordName, Type: smithy.ShapeTypeString, Ext: &eRegistryRecordSummary_name})
-var sRegistryRecordSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eRegistryRecordSummary_description})
-var sRegistryRecordSummary_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_RegistryRecordDisplayName, Type: smithy.ShapeTypeString, Ext: &eRegistryRecordSummary_displayName})
-var sRegistryRecordSummary_recordType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordType", ID: &iRecordType, Members: &mRecordType, Type: smithy.ShapeTypeEnum, Ext: &eRegistryRecordSummary_recordType})
-var sRegistryRecordSummary_descriptors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "descriptors", ID: &iDescriptors, Members: &mDescriptors, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordSummary_descriptors})
-var sRegistryRecordSummary_recordVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordVersion", ID: &i_RegistryRecordVersion, Type: smithy.ShapeTypeString, Ext: &eRegistryRecordSummary_recordVersion})
-var sRegistryRecordSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRegistryRecordStatus, Members: &mRegistryRecordStatus, Type: smithy.ShapeTypeEnum, Ext: &eRegistryRecordSummary_status})
-var sRegistryRecordSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_DateTimestamp, Traits: &t7, Type: smithy.ShapeTypeTimestamp, Ext: &eRegistryRecordSummary_createdAt})
-var sRegistryRecordSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_DateTimestamp, Traits: &t7, Type: smithy.ShapeTypeTimestamp, Ext: &eRegistryRecordSummary_updatedAt})
-var sRegistryRecordSummary_customMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customMetadata", ID: &i_CustomMetadataDocument, Traits: &t3, Type: smithy.ShapeTypeDocument, Ext: &eRegistryRecordSummary_customMetadata})
-var sRegistryRecordSummary_artifact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "artifact", ID: &iRegistryRecordArtifactDownload, Members: &mRegistryRecordArtifactDownload, Type: smithy.ShapeTypeStructure, Ext: &eRegistryRecordSummary_artifact})
-var s_RegistryRecordSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryRecordSummaryList, Members: &m_RegistryRecordSummaryList, Type: smithy.ShapeTypeList, Ext: &e_RegistryRecordSummaryList})
-var s_RegistryRecordSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegistryRecordSummary, Members: &mRegistryRecordSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RegistryRecordSummaryList_member})
-var s_RegistryRecordVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegistryRecordVersion, Type: smithy.ShapeTypeString, Ext: &e_RegistryRecordVersion})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_SearchQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchQuery, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &e_SearchQuery})
-var sSearchType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchType, Members: &mSearchType, Type: smithy.ShapeTypeEnum, Ext: &eSearchType})
-var sSearchType_HYBRID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HYBRID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchType_HYBRID})
-var sSearchType_SEMANTIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEMANTIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchType_SEMANTIC})
-var sSearchType_KEYWORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEYWORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchType_KEYWORD})
-var s_Sha256Hash = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Sha256Hash, Type: smithy.ShapeTypeString, Ext: &e_Sha256Hash})
-var sSignatureAgentCardAdditionalData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignatureAgentCardAdditionalData, Members: &mSignatureAgentCardAdditionalData, Type: smithy.ShapeTypeStructure, Ext: &eSignatureAgentCardAdditionalData})
-var sSignatureAgentCardAdditionalData_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &iBotCategory, Members: &mBotCategory, Type: smithy.ShapeTypeEnum, Ext: &eSignatureAgentCardAdditionalData_category})
-var sSignatureAgentCardDescriptor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignatureAgentCardDescriptor, Members: &mSignatureAgentCardDescriptor, Type: smithy.ShapeTypeStructure, Ext: &eSignatureAgentCardDescriptor})
-var sSignatureAgentCardDescriptor_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_DescriptorData, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSignatureAgentCardDescriptor_data})
-var sSignatureAgentCardDescriptor_dataSchemaVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSchemaVersion", ID: &i_DataSchemaVersion, Type: smithy.ShapeTypeString, Ext: &eSignatureAgentCardDescriptor_dataSchemaVersion})
-var sSignatureAgentCardDescriptor_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iDescriptorSource, Members: &mDescriptorSource, Type: smithy.ShapeTypeStructure, Ext: &eSignatureAgentCardDescriptor_source})
-var sSignatureAgentCardDescriptor_additionalData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalData", ID: &iSignatureAgentCardAdditionalData, Members: &mSignatureAgentCardAdditionalData, Type: smithy.ShapeTypeStructure, Ext: &eSignatureAgentCardDescriptor_additionalData})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sUnauthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedException, Members: &mUnauthorizedException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedException})
-var sUnauthorizedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH_EXCEPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDEMPOTENT_PARAMETER_MISMATCH_EXCEPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH_EXCEPTION})
-var sValidationExceptionReason_ROOT_EVENT_IN_OTHER_SESSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROOT_EVENT_IN_OTHER_SESSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_ROOT_EVENT_IN_OTHER_SESSION})
-var sValidationExceptionReason_RESOURCE_CONFLICT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_CONFLICT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_RESOURCE_CONFLICT})
-var sValidationExceptionReason_UNSUPPORTED_IN_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_IN_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNSUPPORTED_IN_REGION})
-var sBatchGetDiscoverableRegistryRecordRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetDiscoverableRegistryRecordRequest, Members: &mBatchGetDiscoverableRegistryRecordRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetDiscoverableRegistryRecordRequest})
-var sBatchGetDiscoverableRegistryRecordRequest_entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entries", ID: &i_RegistryRecordsEntryList, Members: &m_RegistryRecordsEntryList, Type: smithy.ShapeTypeList, Ext: &eBatchGetDiscoverableRegistryRecordRequest_entries})
-var sBatchGetDiscoverableRegistryRecordResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetDiscoverableRegistryRecordResponse, Members: &mBatchGetDiscoverableRegistryRecordResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetDiscoverableRegistryRecordResponse})
-var sBatchGetDiscoverableRegistryRecordResponse_registryRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryRecords", ID: &i_RegistryRecordSummaryList, Members: &m_RegistryRecordSummaryList, Type: smithy.ShapeTypeList, Ext: &eBatchGetDiscoverableRegistryRecordResponse_registryRecords})
-var sBatchGetDiscoverableRegistryRecordResponse_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_BatchGetDiscoverableRegistryRecordErrorList, Members: &m_BatchGetDiscoverableRegistryRecordErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchGetDiscoverableRegistryRecordResponse_errors})
-var sListDiscoverableRegistryRecordsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDiscoverableRegistryRecordsRequest, Members: &mListDiscoverableRegistryRecordsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDiscoverableRegistryRecordsRequest})
-var sListDiscoverableRegistryRecordsRequest_registryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryId", ID: &i_RegistryIdentifier, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eListDiscoverableRegistryRecordsRequest_registryId})
-var sListDiscoverableRegistryRecordsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListDiscoverableRegistryRecordsRequest_maxResults})
-var sListDiscoverableRegistryRecordsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListDiscoverableRegistryRecordsRequest_nextToken})
-var sListDiscoverableRegistryRecordsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_RegistryRecordFilterList, Members: &m_RegistryRecordFilterList, Type: smithy.ShapeTypeList, Ext: &eListDiscoverableRegistryRecordsRequest_filters})
-var sListDiscoverableRegistryRecordsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDiscoverableRegistryRecordsResponse, Members: &mListDiscoverableRegistryRecordsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDiscoverableRegistryRecordsResponse})
-var sListDiscoverableRegistryRecordsResponse_registryRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryRecords", ID: &i_DiscoverableRegistryRecordSummaryList, Members: &m_DiscoverableRegistryRecordSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDiscoverableRegistryRecordsResponse_registryRecords})
-var sListDiscoverableRegistryRecordsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListDiscoverableRegistryRecordsResponse_nextToken})
-var sSearchDiscoverableRegistryRecordsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchDiscoverableRegistryRecordsRequest, Members: &mSearchDiscoverableRegistryRecordsRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchDiscoverableRegistryRecordsRequest})
-var sSearchDiscoverableRegistryRecordsRequest_searchQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchQuery", ID: &i_SearchQuery, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eSearchDiscoverableRegistryRecordsRequest_searchQuery})
-var sSearchDiscoverableRegistryRecordsRequest_registryIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryIds", ID: &i_RegistryIdList, Members: &m_RegistryIdList, Type: smithy.ShapeTypeList, Ext: &eSearchDiscoverableRegistryRecordsRequest_registryIds})
-var sSearchDiscoverableRegistryRecordsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchDiscoverableRegistryRecordsRequest_maxResults})
-var sSearchDiscoverableRegistryRecordsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_MetadataFilterExpression, Traits: &t3, Type: smithy.ShapeTypeDocument, Ext: &eSearchDiscoverableRegistryRecordsRequest_filters})
-var sSearchDiscoverableRegistryRecordsRequest_searchType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchType", ID: &iSearchType, Members: &mSearchType, Type: smithy.ShapeTypeEnum, Ext: &eSearchDiscoverableRegistryRecordsRequest_searchType})
-var sSearchDiscoverableRegistryRecordsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchDiscoverableRegistryRecordsRequest_nextToken})
-var sSearchDiscoverableRegistryRecordsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchDiscoverableRegistryRecordsResponse, Members: &mSearchDiscoverableRegistryRecordsResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchDiscoverableRegistryRecordsResponse})
-var sSearchDiscoverableRegistryRecordsResponse_registryRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registryRecords", ID: &i_RegistryRecordSummaryList, Members: &m_RegistryRecordSummaryList, Type: smithy.ShapeTypeList, Ext: &eSearchDiscoverableRegistryRecordsResponse_registryRecords})
-var sSearchDiscoverableRegistryRecordsResponse_searchType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchType", ID: &iSearchType, Members: &mSearchType, Type: smithy.ShapeTypeEnum, Ext: &eSearchDiscoverableRegistryRecordsResponse_searchType})
-var sSearchDiscoverableRegistryRecordsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchDiscoverableRegistryRecordsResponse_nextToken})
-
-var BatchGetDiscoverableRegistryRecord = &sBatchGetDiscoverableRegistryRecord
-
-var ListDiscoverableRegistryRecords = &sListDiscoverableRegistryRecords
-
-var SearchDiscoverableRegistryRecords = &sSearchDiscoverableRegistryRecords
-
-var _AgentRegistry = &s_AgentRegistry
-
-var A2aAgentCardDescriptor = &sA2aAgentCardDescriptor
-var A2aAgentCardDescriptor_data = &sA2aAgentCardDescriptor_data
-var A2aAgentCardDescriptor_dataSchemaVersion = &sA2aAgentCardDescriptor_dataSchemaVersion
-var A2aAgentCardDescriptor_source = &sA2aAgentCardDescriptor_source
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AgentSkillsAdditionalData = &sAgentSkillsAdditionalData
-var AgentSkillsAdditionalData_skillMd = &sAgentSkillsAdditionalData_skillMd
-
-var AgentSkillsDefinitionDescriptor = &sAgentSkillsDefinitionDescriptor
-var AgentSkillsDefinitionDescriptor_data = &sAgentSkillsDefinitionDescriptor_data
-var AgentSkillsDefinitionDescriptor_dataSchemaVersion = &sAgentSkillsDefinitionDescriptor_dataSchemaVersion
-var AgentSkillsDefinitionDescriptor_additionalData = &sAgentSkillsDefinitionDescriptor_additionalData
-
-var AgentSkillsMdDescriptor = &sAgentSkillsMdDescriptor
-var AgentSkillsMdDescriptor_data = &sAgentSkillsMdDescriptor_data
-var AgentSkillsMdDescriptor_dataSchemaVersion = &sAgentSkillsMdDescriptor_dataSchemaVersion
-var AgentSkillsMdDescriptor_source = &sAgentSkillsMdDescriptor_source
-
-var AgUiDescriptor = &sAgUiDescriptor
-var AgUiDescriptor_source = &sAgUiDescriptor_source
-
-var BatchGetDiscoverableRegistryRecordError = &sBatchGetDiscoverableRegistryRecordError
-var BatchGetDiscoverableRegistryRecordError_registryId = &sBatchGetDiscoverableRegistryRecordError_registryId
-var BatchGetDiscoverableRegistryRecordError_recordId = &sBatchGetDiscoverableRegistryRecordError_recordId
-var BatchGetDiscoverableRegistryRecordError_errorCode = &sBatchGetDiscoverableRegistryRecordError_errorCode
-var BatchGetDiscoverableRegistryRecordError_message = &sBatchGetDiscoverableRegistryRecordError_message
-
-var BatchGetDiscoverableRegistryRecordErrorCode = &sBatchGetDiscoverableRegistryRecordErrorCode
-var BatchGetDiscoverableRegistryRecordErrorCode_RESOURCE_NOT_FOUND = &sBatchGetDiscoverableRegistryRecordErrorCode_RESOURCE_NOT_FOUND
-var BatchGetDiscoverableRegistryRecordErrorCode_ACCESS_DENIED = &sBatchGetDiscoverableRegistryRecordErrorCode_ACCESS_DENIED
-var BatchGetDiscoverableRegistryRecordErrorCode_INTERNAL_ERROR = &sBatchGetDiscoverableRegistryRecordErrorCode_INTERNAL_ERROR
-
-var _BatchGetDiscoverableRegistryRecordErrorList = &s_BatchGetDiscoverableRegistryRecordErrorList
-var _BatchGetDiscoverableRegistryRecordErrorList_member = &s_BatchGetDiscoverableRegistryRecordErrorList_member
-
-var BotCategory = &sBotCategory
-var BotCategory_ADVERTISING = &sBotCategory_ADVERTISING
-var BotCategory_ARCHIVER = &sBotCategory_ARCHIVER
-var BotCategory_CONTENT_FETCHER = &sBotCategory_CONTENT_FETCHER
-var BotCategory_EMAIL_CLIENT = &sBotCategory_EMAIL_CLIENT
-var BotCategory_HTTP_LIBRARY = &sBotCategory_HTTP_LIBRARY
-var BotCategory_LINK_CHECKER = &sBotCategory_LINK_CHECKER
-var BotCategory_MISCELLANEOUS = &sBotCategory_MISCELLANEOUS
-var BotCategory_MONITORING = &sBotCategory_MONITORING
-var BotCategory_PAGE_PREVIEW = &sBotCategory_PAGE_PREVIEW
-var BotCategory_SCRAPING_FRAMEWORK = &sBotCategory_SCRAPING_FRAMEWORK
-var BotCategory_SEARCH_ENGINE = &sBotCategory_SEARCH_ENGINE
-var BotCategory_SECURITY = &sBotCategory_SECURITY
-var BotCategory_SEO = &sBotCategory_SEO
-var BotCategory_SOCIAL_MEDIA = &sBotCategory_SOCIAL_MEDIA
-var BotCategory_AI_TRAINING = &sBotCategory_AI_TRAINING
-var BotCategory_AI_SEARCH = &sBotCategory_AI_SEARCH
-var BotCategory_AI_ASSISTANT = &sBotCategory_AI_ASSISTANT
-var BotCategory_AI_CONTENT_OPTIMIZATION = &sBotCategory_AI_CONTENT_OPTIMIZATION
-
-var CustomDescriptor = &sCustomDescriptor
-var CustomDescriptor_data = &sCustomDescriptor_data
-
-var _CustomMetadataDocument = &s_CustomMetadataDocument
-
-var _DataSchemaVersion = &s_DataSchemaVersion
-
-var _DateTimestamp = &s_DateTimestamp
-
-var _Description = &s_Description
-
-var _DescriptorData = &s_DescriptorData
-
-var Descriptors = &sDescriptors
-var Descriptors_mcpServer = &sDescriptors_mcpServer
-var Descriptors_a2aAgentCard = &sDescriptors_a2aAgentCard
-var Descriptors_agentSkillsDefinition = &sDescriptors_agentSkillsDefinition
-var Descriptors_custom = &sDescriptors_custom
-var Descriptors_http = &sDescriptors_http
-var Descriptors_agui = &sDescriptors_agui
-var Descriptors_signatureAgentCard = &sDescriptors_signatureAgentCard
-
-var DescriptorSource = &sDescriptorSource
-var DescriptorSource_fromUrl = &sDescriptorSource_fromUrl
-
-var DescriptorSourceFromUrl = &sDescriptorSourceFromUrl
-var DescriptorSourceFromUrl_url = &sDescriptorSourceFromUrl_url
-
-var _DescriptorSourceUrl = &s_DescriptorSourceUrl
-
-var _DescriptorTypeList = &s_DescriptorTypeList
-var _DescriptorTypeList_member = &s_DescriptorTypeList_member
-
-var _DiscoverableFilterValues = &s_DiscoverableFilterValues
-var _DiscoverableFilterValues_member = &s_DiscoverableFilterValues_member
-
-var DiscoverableRegistryRecordSummary = &sDiscoverableRegistryRecordSummary
-var DiscoverableRegistryRecordSummary_registryArn = &sDiscoverableRegistryRecordSummary_registryArn
-var DiscoverableRegistryRecordSummary_recordArn = &sDiscoverableRegistryRecordSummary_recordArn
-var DiscoverableRegistryRecordSummary_recordId = &sDiscoverableRegistryRecordSummary_recordId
-var DiscoverableRegistryRecordSummary_name = &sDiscoverableRegistryRecordSummary_name
-var DiscoverableRegistryRecordSummary_description = &sDiscoverableRegistryRecordSummary_description
-var DiscoverableRegistryRecordSummary_displayName = &sDiscoverableRegistryRecordSummary_displayName
-var DiscoverableRegistryRecordSummary_recordType = &sDiscoverableRegistryRecordSummary_recordType
-var DiscoverableRegistryRecordSummary_recordVersion = &sDiscoverableRegistryRecordSummary_recordVersion
-var DiscoverableRegistryRecordSummary_status = &sDiscoverableRegistryRecordSummary_status
-var DiscoverableRegistryRecordSummary_createdAt = &sDiscoverableRegistryRecordSummary_createdAt
-var DiscoverableRegistryRecordSummary_updatedAt = &sDiscoverableRegistryRecordSummary_updatedAt
-var DiscoverableRegistryRecordSummary_descriptorTypes = &sDiscoverableRegistryRecordSummary_descriptorTypes
-
-var _DiscoverableRegistryRecordSummaryList = &s_DiscoverableRegistryRecordSummaryList
-var _DiscoverableRegistryRecordSummaryList_member = &s_DiscoverableRegistryRecordSummaryList_member
-
-var _FilterValue = &s_FilterValue
-
-var HttpDescriptor = &sHttpDescriptor
-var HttpDescriptor_source = &sHttpDescriptor_source
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var McpServerAdditionalData = &sMcpServerAdditionalData
-var McpServerAdditionalData_tools = &sMcpServerAdditionalData_tools
-
-var McpServerDescriptor = &sMcpServerDescriptor
-var McpServerDescriptor_data = &sMcpServerDescriptor_data
-var McpServerDescriptor_dataSchemaVersion = &sMcpServerDescriptor_dataSchemaVersion
-var McpServerDescriptor_additionalData = &sMcpServerDescriptor_additionalData
-var McpServerDescriptor_source = &sMcpServerDescriptor_source
-
-var McpToolsDescriptor = &sMcpToolsDescriptor
-var McpToolsDescriptor_data = &sMcpToolsDescriptor_data
-var McpToolsDescriptor_dataSchemaVersion = &sMcpToolsDescriptor_dataSchemaVersion
-
-var _MetadataFilterExpression = &s_MetadataFilterExpression
-
-var _NonBlankString = &s_NonBlankString
-
-var _PresignedDownloadUrl = &s_PresignedDownloadUrl
-
-var _RecordIdentifier = &s_RecordIdentifier
-
-var RecordType = &sRecordType
-var RecordType_MCP = &sRecordType_MCP
-var RecordType_AGENT = &sRecordType_AGENT
-var RecordType_CUSTOM = &sRecordType_CUSTOM
-var RecordType_SKILL = &sRecordType_SKILL
-var RecordType_GATEWAY = &sRecordType_GATEWAY
-var RecordType_WEB_BOT = &sRecordType_WEB_BOT
-
-var _RegistryArn = &s_RegistryArn
-
-var _RegistryIdentifier = &s_RegistryIdentifier
-
-var _RegistryIdList = &s_RegistryIdList
-var _RegistryIdList_member = &s_RegistryIdList_member
-
-var _RegistryRecordArn = &s_RegistryRecordArn
-
-var RegistryRecordArtifactDownload = &sRegistryRecordArtifactDownload
-var RegistryRecordArtifactDownload_sha256 = &sRegistryRecordArtifactDownload_sha256
-var RegistryRecordArtifactDownload_downloadUrl = &sRegistryRecordArtifactDownload_downloadUrl
-
-var _RegistryRecordDisplayName = &s_RegistryRecordDisplayName
-
-var RegistryRecordFilter = &sRegistryRecordFilter
-var RegistryRecordFilter_name = &sRegistryRecordFilter_name
-var RegistryRecordFilter_values = &sRegistryRecordFilter_values
-
-var _RegistryRecordFilterList = &s_RegistryRecordFilterList
-var _RegistryRecordFilterList_member = &s_RegistryRecordFilterList_member
-
-var RegistryRecordFilterName = &sRegistryRecordFilterName
-var RegistryRecordFilterName_RECORD_TYPE = &sRegistryRecordFilterName_RECORD_TYPE
-var RegistryRecordFilterName_DESCRIPTOR_TYPE = &sRegistryRecordFilterName_DESCRIPTOR_TYPE
-
-var _RegistryRecordId = &s_RegistryRecordId
-
-var _RegistryRecordIdList = &s_RegistryRecordIdList
-var _RegistryRecordIdList_member = &s_RegistryRecordIdList_member
-
-var _RegistryRecordName = &s_RegistryRecordName
-
-var RegistryRecordsEntry = &sRegistryRecordsEntry
-var RegistryRecordsEntry_registryId = &sRegistryRecordsEntry_registryId
-var RegistryRecordsEntry_recordIds = &sRegistryRecordsEntry_recordIds
-
-var _RegistryRecordsEntryList = &s_RegistryRecordsEntryList
-var _RegistryRecordsEntryList_member = &s_RegistryRecordsEntryList_member
-
-var RegistryRecordStatus = &sRegistryRecordStatus
-var RegistryRecordStatus_DRAFT = &sRegistryRecordStatus_DRAFT
-var RegistryRecordStatus_PENDING_APPROVAL = &sRegistryRecordStatus_PENDING_APPROVAL
-var RegistryRecordStatus_APPROVED = &sRegistryRecordStatus_APPROVED
-var RegistryRecordStatus_REJECTED = &sRegistryRecordStatus_REJECTED
-var RegistryRecordStatus_DEPRECATED = &sRegistryRecordStatus_DEPRECATED
-var RegistryRecordStatus_CREATING = &sRegistryRecordStatus_CREATING
-var RegistryRecordStatus_UPDATING = &sRegistryRecordStatus_UPDATING
-var RegistryRecordStatus_CREATE_FAILED = &sRegistryRecordStatus_CREATE_FAILED
-var RegistryRecordStatus_UPDATE_FAILED = &sRegistryRecordStatus_UPDATE_FAILED
-var RegistryRecordStatus_CREATE_PENDING_AUTH = &sRegistryRecordStatus_CREATE_PENDING_AUTH
-var RegistryRecordStatus_UPDATE_PENDING_AUTH = &sRegistryRecordStatus_UPDATE_PENDING_AUTH
-
-var RegistryRecordSummary = &sRegistryRecordSummary
-var RegistryRecordSummary_registryArn = &sRegistryRecordSummary_registryArn
-var RegistryRecordSummary_recordArn = &sRegistryRecordSummary_recordArn
-var RegistryRecordSummary_recordId = &sRegistryRecordSummary_recordId
-var RegistryRecordSummary_name = &sRegistryRecordSummary_name
-var RegistryRecordSummary_description = &sRegistryRecordSummary_description
-var RegistryRecordSummary_displayName = &sRegistryRecordSummary_displayName
-var RegistryRecordSummary_recordType = &sRegistryRecordSummary_recordType
-var RegistryRecordSummary_descriptors = &sRegistryRecordSummary_descriptors
-var RegistryRecordSummary_recordVersion = &sRegistryRecordSummary_recordVersion
-var RegistryRecordSummary_status = &sRegistryRecordSummary_status
-var RegistryRecordSummary_createdAt = &sRegistryRecordSummary_createdAt
-var RegistryRecordSummary_updatedAt = &sRegistryRecordSummary_updatedAt
-var RegistryRecordSummary_customMetadata = &sRegistryRecordSummary_customMetadata
-var RegistryRecordSummary_artifact = &sRegistryRecordSummary_artifact
-
-var _RegistryRecordSummaryList = &s_RegistryRecordSummaryList
-var _RegistryRecordSummaryList_member = &s_RegistryRecordSummaryList_member
-
-var _RegistryRecordVersion = &s_RegistryRecordVersion
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _SearchQuery = &s_SearchQuery
-
-var SearchType = &sSearchType
-var SearchType_HYBRID = &sSearchType_HYBRID
-var SearchType_SEMANTIC = &sSearchType_SEMANTIC
-var SearchType_KEYWORD = &sSearchType_KEYWORD
-
-var _Sha256Hash = &s_Sha256Hash
-
-var SignatureAgentCardAdditionalData = &sSignatureAgentCardAdditionalData
-var SignatureAgentCardAdditionalData_category = &sSignatureAgentCardAdditionalData_category
-
-var SignatureAgentCardDescriptor = &sSignatureAgentCardDescriptor
-var SignatureAgentCardDescriptor_data = &sSignatureAgentCardDescriptor_data
-var SignatureAgentCardDescriptor_dataSchemaVersion = &sSignatureAgentCardDescriptor_dataSchemaVersion
-var SignatureAgentCardDescriptor_source = &sSignatureAgentCardDescriptor_source
-var SignatureAgentCardDescriptor_additionalData = &sSignatureAgentCardDescriptor_additionalData
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var UnauthorizedException = &sUnauthorizedException
-var UnauthorizedException_message = &sUnauthorizedException_message
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH_EXCEPTION = &sValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH_EXCEPTION
-var ValidationExceptionReason_ROOT_EVENT_IN_OTHER_SESSION = &sValidationExceptionReason_ROOT_EVENT_IN_OTHER_SESSION
-var ValidationExceptionReason_RESOURCE_CONFLICT = &sValidationExceptionReason_RESOURCE_CONFLICT
-var ValidationExceptionReason_UNSUPPORTED_IN_REGION = &sValidationExceptionReason_UNSUPPORTED_IN_REGION
-
-var BatchGetDiscoverableRegistryRecordRequest = &sBatchGetDiscoverableRegistryRecordRequest
-var BatchGetDiscoverableRegistryRecordRequest_entries = &sBatchGetDiscoverableRegistryRecordRequest_entries
-
-var BatchGetDiscoverableRegistryRecordResponse = &sBatchGetDiscoverableRegistryRecordResponse
-var BatchGetDiscoverableRegistryRecordResponse_registryRecords = &sBatchGetDiscoverableRegistryRecordResponse_registryRecords
-var BatchGetDiscoverableRegistryRecordResponse_errors = &sBatchGetDiscoverableRegistryRecordResponse_errors
-
-var ListDiscoverableRegistryRecordsRequest = &sListDiscoverableRegistryRecordsRequest
-var ListDiscoverableRegistryRecordsRequest_registryId = &sListDiscoverableRegistryRecordsRequest_registryId
-var ListDiscoverableRegistryRecordsRequest_maxResults = &sListDiscoverableRegistryRecordsRequest_maxResults
-var ListDiscoverableRegistryRecordsRequest_nextToken = &sListDiscoverableRegistryRecordsRequest_nextToken
-var ListDiscoverableRegistryRecordsRequest_filters = &sListDiscoverableRegistryRecordsRequest_filters
-
-var ListDiscoverableRegistryRecordsResponse = &sListDiscoverableRegistryRecordsResponse
-var ListDiscoverableRegistryRecordsResponse_registryRecords = &sListDiscoverableRegistryRecordsResponse_registryRecords
-var ListDiscoverableRegistryRecordsResponse_nextToken = &sListDiscoverableRegistryRecordsResponse_nextToken
-
-var SearchDiscoverableRegistryRecordsRequest = &sSearchDiscoverableRegistryRecordsRequest
-var SearchDiscoverableRegistryRecordsRequest_searchQuery = &sSearchDiscoverableRegistryRecordsRequest_searchQuery
-var SearchDiscoverableRegistryRecordsRequest_registryIds = &sSearchDiscoverableRegistryRecordsRequest_registryIds
-var SearchDiscoverableRegistryRecordsRequest_maxResults = &sSearchDiscoverableRegistryRecordsRequest_maxResults
-var SearchDiscoverableRegistryRecordsRequest_filters = &sSearchDiscoverableRegistryRecordsRequest_filters
-var SearchDiscoverableRegistryRecordsRequest_searchType = &sSearchDiscoverableRegistryRecordsRequest_searchType
-var SearchDiscoverableRegistryRecordsRequest_nextToken = &sSearchDiscoverableRegistryRecordsRequest_nextToken
-
-var SearchDiscoverableRegistryRecordsResponse = &sSearchDiscoverableRegistryRecordsResponse
-var SearchDiscoverableRegistryRecordsResponse_registryRecords = &sSearchDiscoverableRegistryRecordsResponse_registryRecords
-var SearchDiscoverableRegistryRecordsResponse_searchType = &sSearchDiscoverableRegistryRecordsResponse_searchType
-var SearchDiscoverableRegistryRecordsResponse_nextToken = &sSearchDiscoverableRegistryRecordsResponse_nextToken
-
-var AgentRegistry = &smithy.ServiceSchema{Schema: &s_AgentRegistry, Version: "2025-12-01"}
+var shP3e = s(&ihP3e, nil, &t1, kO, &ehP3e)
+var s9ant = s(&i9ant, nil, &t2, kO, &e9ant)
+var sLr1f = s(&iLr1f, nil, &t3, kO, &eLr1f)
+var sdrqH = s(&idrqH, nil, nil, kV, &edrqH)
+var scxHq = s(&icxHq, &mcxHq, nil, kT, &ecxHq)
+var skfDu = f("data", &ijkXo, nil, &t4, ks, &ekfDu)
+var sd0Ou = f("dataSchemaVersion", &ilqwz, nil, nil, ks, &ed0Ou)
+var sbUJG = f("source", &iXo8u, &mXo8u, nil, kT, &ebUJG)
+var srhKV = s(&irhKV, &mrhKV, &t5, kT, &erhKV)
+var seVOu = f("message", &ign5x, nil, nil, ks, &eeVOu)
+var soawp = s(&ioawp, &moawp, nil, kT, &eoawp)
+var sj0SE = f("skillMd", &iHDPD, &mHDPD, nil, kT, &ej0SE)
+var sMHSN = s(&iMHSN, &mMHSN, nil, kT, &eMHSN)
+var sfqB8 = f("data", &ijkXo, nil, &t4, ks, &efqB8)
+var sZ7ro = f("dataSchemaVersion", &ilqwz, nil, nil, ks, &eZ7ro)
+var solUe = f("additionalData", &ioawp, &moawp, nil, kT, &eolUe)
+var sHDPD = s(&iHDPD, &mHDPD, nil, kT, &eHDPD)
+var s0ukT = f("data", &ijkXo, nil, &t4, ks, &e0ukT)
+var scaG5 = f("dataSchemaVersion", &ilqwz, nil, nil, ks, &ecaG5)
+var sYeHl = f("source", &iXo8u, &mXo8u, nil, kT, &eYeHl)
+var s1Gup = s(&i1Gup, &m1Gup, nil, kT, &e1Gup)
+var sYGtr = f("source", &iXo8u, &mXo8u, nil, kT, &eYGtr)
+var sLnKh = s(&iLnKh, &mLnKh, nil, kT, &eLnKh)
+var s8OgP = f("registryId", &iOlUZ, nil, nil, ks, &e8OgP)
+var s1fB9 = f("recordId", &iVJxb, nil, nil, ks, &e1fB9)
+var sYf8G = f("errorCode", &ipUK8, &mpUK8, nil, ke, &eYf8G)
+var slscr = f("message", &pString, nil, nil, ks, &elscr)
+var spUK8 = s(&ipUK8, &mpUK8, nil, ke, &epUK8)
+var sElFn = f("RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &eElFn)
+var sDUHD = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &eDUHD)
+var sBk5X = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eBk5X)
+var sCfqM = s(&iCfqM, &mCfqM, nil, kL, &eCfqM)
+var sNh4L = f("member", &iLnKh, &mLnKh, nil, kT, &eNh4L)
+var saVRM = s(&iaVRM, &maVRM, nil, ke, &eaVRM)
+var soX7t = f("ADVERTISING", &pUnit, nil, nil, kT, &eoX7t)
+var slBd1 = f("ARCHIVER", &pUnit, nil, nil, kT, &elBd1)
+var s9AUR = f("CONTENT_FETCHER", &pUnit, nil, nil, kT, &e9AUR)
+var sYsIq = f("EMAIL_CLIENT", &pUnit, nil, nil, kT, &eYsIq)
+var st5Ue = f("HTTP_LIBRARY", &pUnit, nil, nil, kT, &et5Ue)
+var sQMPk = f("LINK_CHECKER", &pUnit, nil, nil, kT, &eQMPk)
+var sWwOw = f("MISCELLANEOUS", &pUnit, nil, nil, kT, &eWwOw)
+var s4lGG = f("MONITORING", &pUnit, nil, nil, kT, &e4lGG)
+var sbita = f("PAGE_PREVIEW", &pUnit, nil, nil, kT, &ebita)
+var sLCH4 = f("SCRAPING_FRAMEWORK", &pUnit, nil, nil, kT, &eLCH4)
+var shXiK = f("SEARCH_ENGINE", &pUnit, nil, nil, kT, &ehXiK)
+var sf7k7 = f("SECURITY", &pUnit, nil, nil, kT, &ef7k7)
+var s3oX9 = f("SEO", &pUnit, nil, nil, kT, &e3oX9)
+var sZZGj = f("SOCIAL_MEDIA", &pUnit, nil, nil, kT, &eZZGj)
+var sHX9m = f("AI_TRAINING", &pUnit, nil, nil, kT, &eHX9m)
+var sdAHL = f("AI_SEARCH", &pUnit, nil, nil, kT, &edAHL)
+var sv4lm = f("AI_ASSISTANT", &pUnit, nil, nil, kT, &ev4lm)
+var sSOMg = f("AI_CONTENT_OPTIMIZATION", &pUnit, nil, nil, kT, &eSOMg)
+var sFtpF = s(&iFtpF, &mFtpF, nil, kT, &eFtpF)
+var seKGR = f("data", &ijkXo, nil, &t4, ks, &eeKGR)
+var sdYcM = s(&idYcM, nil, &t6, kd, &edYcM)
+var slqwz = s(&ilqwz, nil, nil, ks, &elqwz)
+var s3KHP = s(&i3KHP, nil, &t7, kt, &e3KHP)
+var saKgY = s(&iaKgY, nil, &t6, ks, &eaKgY)
+var sjkXo = s(&ijkXo, nil, &t6, ks, &ejkXo)
+var sr9qv = s(&ir9qv, &mr9qv, nil, kT, &er9qv)
+var sem80 = f("mcpServer", &iXNNO, &mXNNO, nil, kT, &eem80)
+var sYOxc = f("a2aAgentCard", &icxHq, &mcxHq, nil, kT, &eYOxc)
+var sW5UQ = f("agentSkillsDefinition", &iMHSN, &mMHSN, nil, kT, &eW5UQ)
+var sKlFK = f("custom", &iFtpF, &mFtpF, nil, kT, &eKlFK)
+var sYYWu = f("http", &iY2eZ, &mY2eZ, nil, kT, &eYYWu)
+var sGjgd = f("agui", &i1Gup, &m1Gup, nil, kT, &eGjgd)
+var sHtht = f("signatureAgentCard", &iDLJF, &mDLJF, nil, kT, &eHtht)
+var sXo8u = s(&iXo8u, &mXo8u, nil, kT, &eXo8u)
+var sLUje = f("fromUrl", &iKV3N, &mKV3N, nil, kT, &eLUje)
+var sKV3N = s(&iKV3N, &mKV3N, nil, kT, &eKV3N)
+var s6z2x = f("url", &ibAmY, nil, nil, ks, &e6z2x)
+var sbAmY = s(&ibAmY, nil, nil, ks, &ebAmY)
+var sjjNJ = s(&ijjNJ, &mjjNJ, nil, kL, &ejjNJ)
+var sIlaJ = f("member", &pString, nil, nil, ks, &eIlaJ)
+var s2R0P = s(&i2R0P, &m2R0P, nil, kL, &e2R0P)
+var sMZQK = f("member", &iRotc, nil, nil, ks, &eMZQK)
+var sufmp = s(&iufmp, &mufmp, nil, kT, &eufmp)
+var se50x = f("registryArn", &inpUy, nil, nil, ks, &ee50x)
+var sAH51 = f("recordArn", &ifvrq, nil, nil, ks, &eAH51)
+var sZGWY = f("recordId", &i28D1, nil, nil, ks, &eZGWY)
+var sVOEm = f("name", &iHtCV, nil, nil, ks, &eVOEm)
+var sQXZc = f("description", &iaKgY, nil, &t4, ks, &eQXZc)
+var sxHrs = f("displayName", &ijtHU, nil, nil, ks, &exHrs)
+var s31At = f("recordType", &iP30n, &mP30n, nil, ke, &e31At)
+var sKspK = f("recordVersion", &iVy5N, nil, nil, ks, &eKspK)
+var suS5P = f("status", &ikJJp, &mkJJp, nil, ke, &euS5P)
+var s4Gw2 = f("createdAt", &i3KHP, nil, &t8, kt, &e4Gw2)
+var sUtJ2 = f("updatedAt", &i3KHP, nil, &t8, kt, &eUtJ2)
+var szcza = f("descriptorTypes", &ijjNJ, &mjjNJ, nil, kL, &ezcza)
+var sxAwn = s(&ixAwn, &mxAwn, nil, kL, &exAwn)
+var sRvXI = f("member", &iufmp, &mufmp, nil, kT, &eRvXI)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sY2eZ = s(&iY2eZ, &mY2eZ, nil, kT, &eY2eZ)
+var sR1eZ = f("source", &iXo8u, &mXo8u, nil, kT, &eR1eZ)
+var sw1MU = s(&iw1MU, &mw1MU, &t9, kT, &ew1MU)
+var sFXmQ = f("message", &ign5x, nil, nil, ks, &eFXmQ)
+var sxqeg = s(&ixqeg, &mxqeg, nil, kT, &exqeg)
+var sryeD = f("tools", &immz8, &mmmz8, nil, kT, &eryeD)
+var sXNNO = s(&iXNNO, &mXNNO, nil, kT, &eXNNO)
+var s4DnS = f("data", &ijkXo, nil, &t4, ks, &e4DnS)
+var sdMSZ = f("dataSchemaVersion", &ilqwz, nil, nil, ks, &edMSZ)
+var s2hOd = f("additionalData", &ixqeg, &mxqeg, nil, kT, &e2hOd)
+var sh6sz = f("source", &iXo8u, &mXo8u, nil, kT, &eh6sz)
+var smmz8 = s(&immz8, &mmmz8, nil, kT, &emmz8)
+var sglYX = f("data", &ijkXo, nil, &t4, ks, &eglYX)
+var scSgL = f("dataSchemaVersion", &ilqwz, nil, nil, ks, &ecSgL)
+var swyAF = s(&iwyAF, nil, &t6, kd, &ewyAF)
+var sgn5x = s(&ign5x, nil, nil, ks, &egn5x)
+var soTnq = s(&ioTnq, nil, &t6, ks, &eoTnq)
+var sVJxb = s(&iVJxb, nil, nil, ks, &eVJxb)
+var sP30n = s(&iP30n, &mP30n, nil, ke, &eP30n)
+var snIGt = f("MCP", &pUnit, nil, nil, kT, &enIGt)
+var sjQtv = f("AGENT", &pUnit, nil, nil, kT, &ejQtv)
+var sdiFv = f("CUSTOM", &pUnit, nil, nil, kT, &ediFv)
+var sdJz6 = f("SKILL", &pUnit, nil, nil, kT, &edJz6)
+var s81NT = f("GATEWAY", &pUnit, nil, nil, kT, &e81NT)
+var sySio = f("WEB_BOT", &pUnit, nil, nil, kT, &eySio)
+var snpUy = s(&inpUy, nil, nil, ks, &enpUy)
+var sOlUZ = s(&iOlUZ, nil, nil, ks, &eOlUZ)
+var sgfSN = s(&igfSN, &mgfSN, nil, kL, &egfSN)
+var shfHq = f("member", &iOlUZ, nil, nil, ks, &ehfHq)
+var sfvrq = s(&ifvrq, nil, nil, ks, &efvrq)
+var swGzc = s(&iwGzc, &mwGzc, nil, kT, &ewGzc)
+var sSkE4 = f("sha256", &iVghX, nil, nil, ks, &eSkE4)
+var sQ473 = f("downloadUrl", &ioTnq, nil, &t4, ks, &eQ473)
+var sjtHU = s(&ijtHU, nil, nil, ks, &ejtHU)
+var sVQUC = s(&iVQUC, &mVQUC, nil, kT, &eVQUC)
+var sKJyG = f("name", &ieqEr, &meqEr, nil, ke, &eKJyG)
+var suO33 = f("values", &i2R0P, &m2R0P, nil, kL, &euO33)
+var s1zLR = s(&i1zLR, &m1zLR, nil, kL, &e1zLR)
+var sUDfJ = f("member", &iVQUC, &mVQUC, nil, kT, &eUDfJ)
+var seqEr = s(&ieqEr, &meqEr, nil, ke, &eeqEr)
+var sS6Wx = f("RECORD_TYPE", &pUnit, nil, nil, kT, &eS6Wx)
+var stv6K = f("DESCRIPTOR_TYPE", &pUnit, nil, nil, kT, &etv6K)
+var s28D1 = s(&i28D1, nil, nil, ks, &e28D1)
+var smJcc = s(&imJcc, &mmJcc, nil, kL, &emJcc)
+var sdBhF = f("member", &iVJxb, nil, nil, ks, &edBhF)
+var sHtCV = s(&iHtCV, nil, nil, ks, &eHtCV)
+var s8EsB = s(&i8EsB, &m8EsB, nil, kT, &e8EsB)
+var snhpO = f("registryId", &iOlUZ, nil, nil, ks, &enhpO)
+var ssmil = f("recordIds", &imJcc, &mmJcc, nil, kL, &esmil)
+var smsuz = s(&imsuz, &mmsuz, nil, kL, &emsuz)
+var sYJzt = f("member", &i8EsB, &m8EsB, nil, kT, &eYJzt)
+var skJJp = s(&ikJJp, &mkJJp, nil, ke, &ekJJp)
+var sWgMV = f("DRAFT", &pUnit, nil, nil, kT, &eWgMV)
+var srZsy = f("PENDING_APPROVAL", &pUnit, nil, nil, kT, &erZsy)
+var s6tks = f("APPROVED", &pUnit, nil, nil, kT, &e6tks)
+var sOoQG = f("REJECTED", &pUnit, nil, nil, kT, &eOoQG)
+var sJYL3 = f("DEPRECATED", &pUnit, nil, nil, kT, &eJYL3)
+var sMpwK = f("CREATING", &pUnit, nil, nil, kT, &eMpwK)
+var sFfxM = f("UPDATING", &pUnit, nil, nil, kT, &eFfxM)
+var sV7Sf = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eV7Sf)
+var s1sp8 = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &e1sp8)
+var shU2t = f("CREATE_PENDING_AUTH", &pUnit, nil, nil, kT, &ehU2t)
+var sZaRt = f("UPDATE_PENDING_AUTH", &pUnit, nil, nil, kT, &eZaRt)
+var s1atC = s(&i1atC, &m1atC, nil, kT, &e1atC)
+var sTIcD = f("registryArn", &inpUy, nil, nil, ks, &eTIcD)
+var svGPp = f("recordArn", &ifvrq, nil, nil, ks, &evGPp)
+var sIAQX = f("recordId", &i28D1, nil, nil, ks, &eIAQX)
+var sLGab = f("name", &iHtCV, nil, nil, ks, &eLGab)
+var sVtiY = f("description", &iaKgY, nil, &t4, ks, &eVtiY)
+var sHQAz = f("displayName", &ijtHU, nil, nil, ks, &eHQAz)
+var s2McZ = f("recordType", &iP30n, &mP30n, nil, ke, &e2McZ)
+var svYgb = f("descriptors", &ir9qv, &mr9qv, nil, kT, &evYgb)
+var sXUn0 = f("recordVersion", &iVy5N, nil, nil, ks, &eXUn0)
+var s7WOI = f("status", &ikJJp, &mkJJp, nil, ke, &e7WOI)
+var sXRq6 = f("createdAt", &i3KHP, nil, &t8, kt, &eXRq6)
+var sryY5 = f("updatedAt", &i3KHP, nil, &t8, kt, &eryY5)
+var skivj = f("customMetadata", &idYcM, nil, &t4, kd, &ekivj)
+var shkzx = f("artifact", &iwGzc, &mwGzc, nil, kT, &ehkzx)
+var s4V3y = s(&i4V3y, &m4V3y, nil, kL, &e4V3y)
+var sleUe = f("member", &i1atC, &m1atC, nil, kT, &eleUe)
+var sVy5N = s(&iVy5N, nil, nil, ks, &eVy5N)
+var svunP = s(&ivunP, &mvunP, &t10, kT, &evunP)
+var szfzD = f("message", &ign5x, nil, nil, ks, &ezfzD)
+var scEBB = s(&icEBB, nil, &t6, ks, &ecEBB)
+var snoEf = s(&inoEf, &mnoEf, nil, ke, &enoEf)
+var s7zxv = f("HYBRID", &pUnit, nil, nil, kT, &e7zxv)
+var sGM1f = f("SEMANTIC", &pUnit, nil, nil, kT, &eGM1f)
+var sT6C3 = f("KEYWORD", &pUnit, nil, nil, kT, &eT6C3)
+var sVghX = s(&iVghX, nil, nil, ks, &eVghX)
+var sg6kM = s(&ig6kM, &mg6kM, nil, kT, &eg6kM)
+var scRFX = f("category", &iaVRM, &maVRM, nil, ke, &ecRFX)
+var sDLJF = s(&iDLJF, &mDLJF, nil, kT, &eDLJF)
+var s02wv = f("data", &ijkXo, nil, &t4, ks, &e02wv)
+var sY1An = f("dataSchemaVersion", &ilqwz, nil, nil, ks, &eY1An)
+var sSIbj = f("source", &iXo8u, &mXo8u, nil, kT, &eSIbj)
+var s1lda = f("additionalData", &ig6kM, &mg6kM, nil, kT, &e1lda)
+var sOkKV = s(&iOkKV, &mOkKV, &t11, kT, &eOkKV)
+var sJb8b = f("message", &ign5x, nil, nil, ks, &eJb8b)
+var sZNCy = s(&iZNCy, &mZNCy, &t12, kT, &eZNCy)
+var s0Bcp = f("message", &ign5x, nil, nil, ks, &e0Bcp)
+var sOfYK = s(&iOfYK, &mOfYK, &t13, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var sFFWp = f("IDEMPOTENT_PARAMETER_MISMATCH_EXCEPTION", &pUnit, nil, nil, kT, &eFFWp)
+var syC9G = f("ROOT_EVENT_IN_OTHER_SESSION", &pUnit, nil, nil, kT, &eyC9G)
+var sysVZ = f("RESOURCE_CONFLICT", &pUnit, nil, nil, kT, &eysVZ)
+var sCl1j = f("UNSUPPORTED_IN_REGION", &pUnit, nil, nil, kT, &eCl1j)
+var s1k9A = s(&i1k9A, &m1k9A, nil, kT, &e1k9A)
+var spqWa = f("entries", &imsuz, &mmsuz, nil, kL, &epqWa)
+var swXDw = s(&iwXDw, &mwXDw, nil, kT, &ewXDw)
+var stjhr = f("registryRecords", &i4V3y, &m4V3y, nil, kL, &etjhr)
+var sQH4B = f("errors", &iCfqM, &mCfqM, nil, kL, &eQH4B)
+var sFRpv = s(&iFRpv, &mFRpv, nil, kT, &eFRpv)
+var sHOW4 = f("registryId", &iOlUZ, nil, &t14, ks, &eHOW4)
+var sVgzz = f("maxResults", &pInteger, nil, nil, ki, &eVgzz)
+var s1tfP = f("nextToken", &pString, nil, nil, ks, &e1tfP)
+var sUbIS = f("filters", &i1zLR, &m1zLR, nil, kL, &eUbIS)
+var sjfrN = s(&ijfrN, &mjfrN, nil, kT, &ejfrN)
+var sNzbT = f("registryRecords", &ixAwn, &mxAwn, nil, kL, &eNzbT)
+var sUyIo = f("nextToken", &pString, nil, nil, ks, &eUyIo)
+var s8frm = s(&i8frm, &m8frm, nil, kT, &e8frm)
+var s2LjU = f("searchQuery", &icEBB, nil, &t4, ks, &e2LjU)
+var sWup7 = f("registryIds", &igfSN, &mgfSN, nil, kL, &eWup7)
+var s6DUl = f("maxResults", &pInteger, nil, nil, ki, &e6DUl)
+var sc8jw = f("filters", &iwyAF, nil, &t4, kd, &ec8jw)
+var sUtnZ = f("searchType", &inoEf, &mnoEf, nil, ke, &eUtnZ)
+var sy83S = f("nextToken", &pString, nil, nil, ks, &ey83S)
+var sp7uU = s(&ip7uU, &mp7uU, nil, kT, &ep7uU)
+var sYdrO = f("registryRecords", &i4V3y, &m4V3y, nil, kL, &eYdrO)
+var sN4OQ = f("searchType", &inoEf, &mnoEf, nil, ke, &eN4OQ)
+var s23sd = f("nextToken", &pString, nil, nil, ks, &e23sd)
+
+var BatchGetDiscoverableRegistryRecord = &shP3e
+
+var ListDiscoverableRegistryRecords = &s9ant
+
+var SearchDiscoverableRegistryRecords = &sLr1f
+
+var _AgentRegistry = &sdrqH
+
+var A2aAgentCardDescriptor = &scxHq
+var A2aAgentCardDescriptor_data = &skfDu
+var A2aAgentCardDescriptor_dataSchemaVersion = &sd0Ou
+var A2aAgentCardDescriptor_source = &sbUJG
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AgentSkillsAdditionalData = &soawp
+var AgentSkillsAdditionalData_skillMd = &sj0SE
+
+var AgentSkillsDefinitionDescriptor = &sMHSN
+var AgentSkillsDefinitionDescriptor_data = &sfqB8
+var AgentSkillsDefinitionDescriptor_dataSchemaVersion = &sZ7ro
+var AgentSkillsDefinitionDescriptor_additionalData = &solUe
+
+var AgentSkillsMdDescriptor = &sHDPD
+var AgentSkillsMdDescriptor_data = &s0ukT
+var AgentSkillsMdDescriptor_dataSchemaVersion = &scaG5
+var AgentSkillsMdDescriptor_source = &sYeHl
+
+var AgUiDescriptor = &s1Gup
+var AgUiDescriptor_source = &sYGtr
+
+var BatchGetDiscoverableRegistryRecordError = &sLnKh
+var BatchGetDiscoverableRegistryRecordError_registryId = &s8OgP
+var BatchGetDiscoverableRegistryRecordError_recordId = &s1fB9
+var BatchGetDiscoverableRegistryRecordError_errorCode = &sYf8G
+var BatchGetDiscoverableRegistryRecordError_message = &slscr
+
+var BatchGetDiscoverableRegistryRecordErrorCode = &spUK8
+var BatchGetDiscoverableRegistryRecordErrorCode_RESOURCE_NOT_FOUND = &sElFn
+var BatchGetDiscoverableRegistryRecordErrorCode_ACCESS_DENIED = &sDUHD
+var BatchGetDiscoverableRegistryRecordErrorCode_INTERNAL_ERROR = &sBk5X
+
+var _BatchGetDiscoverableRegistryRecordErrorList = &sCfqM
+var _BatchGetDiscoverableRegistryRecordErrorList_member = &sNh4L
+
+var BotCategory = &saVRM
+var BotCategory_ADVERTISING = &soX7t
+var BotCategory_ARCHIVER = &slBd1
+var BotCategory_CONTENT_FETCHER = &s9AUR
+var BotCategory_EMAIL_CLIENT = &sYsIq
+var BotCategory_HTTP_LIBRARY = &st5Ue
+var BotCategory_LINK_CHECKER = &sQMPk
+var BotCategory_MISCELLANEOUS = &sWwOw
+var BotCategory_MONITORING = &s4lGG
+var BotCategory_PAGE_PREVIEW = &sbita
+var BotCategory_SCRAPING_FRAMEWORK = &sLCH4
+var BotCategory_SEARCH_ENGINE = &shXiK
+var BotCategory_SECURITY = &sf7k7
+var BotCategory_SEO = &s3oX9
+var BotCategory_SOCIAL_MEDIA = &sZZGj
+var BotCategory_AI_TRAINING = &sHX9m
+var BotCategory_AI_SEARCH = &sdAHL
+var BotCategory_AI_ASSISTANT = &sv4lm
+var BotCategory_AI_CONTENT_OPTIMIZATION = &sSOMg
+
+var CustomDescriptor = &sFtpF
+var CustomDescriptor_data = &seKGR
+
+var _CustomMetadataDocument = &sdYcM
+
+var _DataSchemaVersion = &slqwz
+
+var _DateTimestamp = &s3KHP
+
+var _Description = &saKgY
+
+var _DescriptorData = &sjkXo
+
+var Descriptors = &sr9qv
+var Descriptors_mcpServer = &sem80
+var Descriptors_a2aAgentCard = &sYOxc
+var Descriptors_agentSkillsDefinition = &sW5UQ
+var Descriptors_custom = &sKlFK
+var Descriptors_http = &sYYWu
+var Descriptors_agui = &sGjgd
+var Descriptors_signatureAgentCard = &sHtht
+
+var DescriptorSource = &sXo8u
+var DescriptorSource_fromUrl = &sLUje
+
+var DescriptorSourceFromUrl = &sKV3N
+var DescriptorSourceFromUrl_url = &s6z2x
+
+var _DescriptorSourceUrl = &sbAmY
+
+var _DescriptorTypeList = &sjjNJ
+var _DescriptorTypeList_member = &sIlaJ
+
+var _DiscoverableFilterValues = &s2R0P
+var _DiscoverableFilterValues_member = &sMZQK
+
+var DiscoverableRegistryRecordSummary = &sufmp
+var DiscoverableRegistryRecordSummary_registryArn = &se50x
+var DiscoverableRegistryRecordSummary_recordArn = &sAH51
+var DiscoverableRegistryRecordSummary_recordId = &sZGWY
+var DiscoverableRegistryRecordSummary_name = &sVOEm
+var DiscoverableRegistryRecordSummary_description = &sQXZc
+var DiscoverableRegistryRecordSummary_displayName = &sxHrs
+var DiscoverableRegistryRecordSummary_recordType = &s31At
+var DiscoverableRegistryRecordSummary_recordVersion = &sKspK
+var DiscoverableRegistryRecordSummary_status = &suS5P
+var DiscoverableRegistryRecordSummary_createdAt = &s4Gw2
+var DiscoverableRegistryRecordSummary_updatedAt = &sUtJ2
+var DiscoverableRegistryRecordSummary_descriptorTypes = &szcza
+
+var _DiscoverableRegistryRecordSummaryList = &sxAwn
+var _DiscoverableRegistryRecordSummaryList_member = &sRvXI
+
+var _FilterValue = &sRotc
+
+var HttpDescriptor = &sY2eZ
+var HttpDescriptor_source = &sR1eZ
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var McpServerAdditionalData = &sxqeg
+var McpServerAdditionalData_tools = &sryeD
+
+var McpServerDescriptor = &sXNNO
+var McpServerDescriptor_data = &s4DnS
+var McpServerDescriptor_dataSchemaVersion = &sdMSZ
+var McpServerDescriptor_additionalData = &s2hOd
+var McpServerDescriptor_source = &sh6sz
+
+var McpToolsDescriptor = &smmz8
+var McpToolsDescriptor_data = &sglYX
+var McpToolsDescriptor_dataSchemaVersion = &scSgL
+
+var _MetadataFilterExpression = &swyAF
+
+var _NonBlankString = &sgn5x
+
+var _PresignedDownloadUrl = &soTnq
+
+var _RecordIdentifier = &sVJxb
+
+var RecordType = &sP30n
+var RecordType_MCP = &snIGt
+var RecordType_AGENT = &sjQtv
+var RecordType_CUSTOM = &sdiFv
+var RecordType_SKILL = &sdJz6
+var RecordType_GATEWAY = &s81NT
+var RecordType_WEB_BOT = &sySio
+
+var _RegistryArn = &snpUy
+
+var _RegistryIdentifier = &sOlUZ
+
+var _RegistryIdList = &sgfSN
+var _RegistryIdList_member = &shfHq
+
+var _RegistryRecordArn = &sfvrq
+
+var RegistryRecordArtifactDownload = &swGzc
+var RegistryRecordArtifactDownload_sha256 = &sSkE4
+var RegistryRecordArtifactDownload_downloadUrl = &sQ473
+
+var _RegistryRecordDisplayName = &sjtHU
+
+var RegistryRecordFilter = &sVQUC
+var RegistryRecordFilter_name = &sKJyG
+var RegistryRecordFilter_values = &suO33
+
+var _RegistryRecordFilterList = &s1zLR
+var _RegistryRecordFilterList_member = &sUDfJ
+
+var RegistryRecordFilterName = &seqEr
+var RegistryRecordFilterName_RECORD_TYPE = &sS6Wx
+var RegistryRecordFilterName_DESCRIPTOR_TYPE = &stv6K
+
+var _RegistryRecordId = &s28D1
+
+var _RegistryRecordIdList = &smJcc
+var _RegistryRecordIdList_member = &sdBhF
+
+var _RegistryRecordName = &sHtCV
+
+var RegistryRecordsEntry = &s8EsB
+var RegistryRecordsEntry_registryId = &snhpO
+var RegistryRecordsEntry_recordIds = &ssmil
+
+var _RegistryRecordsEntryList = &smsuz
+var _RegistryRecordsEntryList_member = &sYJzt
+
+var RegistryRecordStatus = &skJJp
+var RegistryRecordStatus_DRAFT = &sWgMV
+var RegistryRecordStatus_PENDING_APPROVAL = &srZsy
+var RegistryRecordStatus_APPROVED = &s6tks
+var RegistryRecordStatus_REJECTED = &sOoQG
+var RegistryRecordStatus_DEPRECATED = &sJYL3
+var RegistryRecordStatus_CREATING = &sMpwK
+var RegistryRecordStatus_UPDATING = &sFfxM
+var RegistryRecordStatus_CREATE_FAILED = &sV7Sf
+var RegistryRecordStatus_UPDATE_FAILED = &s1sp8
+var RegistryRecordStatus_CREATE_PENDING_AUTH = &shU2t
+var RegistryRecordStatus_UPDATE_PENDING_AUTH = &sZaRt
+
+var RegistryRecordSummary = &s1atC
+var RegistryRecordSummary_registryArn = &sTIcD
+var RegistryRecordSummary_recordArn = &svGPp
+var RegistryRecordSummary_recordId = &sIAQX
+var RegistryRecordSummary_name = &sLGab
+var RegistryRecordSummary_description = &sVtiY
+var RegistryRecordSummary_displayName = &sHQAz
+var RegistryRecordSummary_recordType = &s2McZ
+var RegistryRecordSummary_descriptors = &svYgb
+var RegistryRecordSummary_recordVersion = &sXUn0
+var RegistryRecordSummary_status = &s7WOI
+var RegistryRecordSummary_createdAt = &sXRq6
+var RegistryRecordSummary_updatedAt = &sryY5
+var RegistryRecordSummary_customMetadata = &skivj
+var RegistryRecordSummary_artifact = &shkzx
+
+var _RegistryRecordSummaryList = &s4V3y
+var _RegistryRecordSummaryList_member = &sleUe
+
+var _RegistryRecordVersion = &sVy5N
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _SearchQuery = &scEBB
+
+var SearchType = &snoEf
+var SearchType_HYBRID = &s7zxv
+var SearchType_SEMANTIC = &sGM1f
+var SearchType_KEYWORD = &sT6C3
+
+var _Sha256Hash = &sVghX
+
+var SignatureAgentCardAdditionalData = &sg6kM
+var SignatureAgentCardAdditionalData_category = &scRFX
+
+var SignatureAgentCardDescriptor = &sDLJF
+var SignatureAgentCardDescriptor_data = &s02wv
+var SignatureAgentCardDescriptor_dataSchemaVersion = &sY1An
+var SignatureAgentCardDescriptor_source = &sSIbj
+var SignatureAgentCardDescriptor_additionalData = &s1lda
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_message = &s0Bcp
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_IDEMPOTENT_PARAMETER_MISMATCH_EXCEPTION = &sFFWp
+var ValidationExceptionReason_ROOT_EVENT_IN_OTHER_SESSION = &syC9G
+var ValidationExceptionReason_RESOURCE_CONFLICT = &sysVZ
+var ValidationExceptionReason_UNSUPPORTED_IN_REGION = &sCl1j
+
+var BatchGetDiscoverableRegistryRecordRequest = &s1k9A
+var BatchGetDiscoverableRegistryRecordRequest_entries = &spqWa
+
+var BatchGetDiscoverableRegistryRecordResponse = &swXDw
+var BatchGetDiscoverableRegistryRecordResponse_registryRecords = &stjhr
+var BatchGetDiscoverableRegistryRecordResponse_errors = &sQH4B
+
+var ListDiscoverableRegistryRecordsRequest = &sFRpv
+var ListDiscoverableRegistryRecordsRequest_registryId = &sHOW4
+var ListDiscoverableRegistryRecordsRequest_maxResults = &sVgzz
+var ListDiscoverableRegistryRecordsRequest_nextToken = &s1tfP
+var ListDiscoverableRegistryRecordsRequest_filters = &sUbIS
+
+var ListDiscoverableRegistryRecordsResponse = &sjfrN
+var ListDiscoverableRegistryRecordsResponse_registryRecords = &sNzbT
+var ListDiscoverableRegistryRecordsResponse_nextToken = &sUyIo
+
+var SearchDiscoverableRegistryRecordsRequest = &s8frm
+var SearchDiscoverableRegistryRecordsRequest_searchQuery = &s2LjU
+var SearchDiscoverableRegistryRecordsRequest_registryIds = &sWup7
+var SearchDiscoverableRegistryRecordsRequest_maxResults = &s6DUl
+var SearchDiscoverableRegistryRecordsRequest_filters = &sc8jw
+var SearchDiscoverableRegistryRecordsRequest_searchType = &sUtnZ
+var SearchDiscoverableRegistryRecordsRequest_nextToken = &sy83S
+
+var SearchDiscoverableRegistryRecordsResponse = &sp7uU
+var SearchDiscoverableRegistryRecordsResponse_registryRecords = &sYdrO
+var SearchDiscoverableRegistryRecordsResponse_searchType = &sN4OQ
+var SearchDiscoverableRegistryRecordsResponse_nextToken = &s23sd
+
+var AgentRegistry = &smithy.ServiceSchema{Schema: &sdrqH, Version: "2025-12-01"}

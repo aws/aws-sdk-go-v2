@@ -7,497 +7,457 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eDescribeServices                           smithy.SchemaExtensions
-	eGetAttributeValues                         smithy.SchemaExtensions
-	eGetPriceListFileUrl                        smithy.SchemaExtensions
-	eGetProducts                                smithy.SchemaExtensions
-	eListPriceLists                             smithy.SchemaExtensions
-	e_AWSPriceListService                       smithy.SchemaExtensions
-	eAccessDeniedException                      smithy.SchemaExtensions
-	eAccessDeniedException_Message              smithy.SchemaExtensions
-	e_AttributeNameList                         smithy.SchemaExtensions
-	e_AttributeNameList_member                  smithy.SchemaExtensions
-	eAttributeValue                             smithy.SchemaExtensions
-	eAttributeValue_Value                       smithy.SchemaExtensions
-	e_AttributeValueList                        smithy.SchemaExtensions
-	e_AttributeValueList_member                 smithy.SchemaExtensions
-	e_CurrencyCode                              smithy.SchemaExtensions
-	e_DescribeServicesMaxResults                smithy.SchemaExtensions
-	e_EffectiveDate                             smithy.SchemaExtensions
-	e_errorMessage                              smithy.SchemaExtensions
-	eExpiredNextTokenException                  smithy.SchemaExtensions
-	eExpiredNextTokenException_Message          smithy.SchemaExtensions
-	e_Field                                     smithy.SchemaExtensions
-	e_FileFormat                                smithy.SchemaExtensions
-	e_FileFormats                               smithy.SchemaExtensions
-	e_FileFormats_member                        smithy.SchemaExtensions
-	eFilter                                     smithy.SchemaExtensions
-	eFilter_Type                                smithy.SchemaExtensions
-	eFilter_Field                               smithy.SchemaExtensions
-	eFilter_Value                               smithy.SchemaExtensions
-	e_Filters                                   smithy.SchemaExtensions
-	e_Filters_member                            smithy.SchemaExtensions
-	eFilterType                                 smithy.SchemaExtensions
-	eFilterType_TERM_MATCH                      smithy.SchemaExtensions
-	eFilterType_EQUALS                          smithy.SchemaExtensions
-	eFilterType_CONTAINS                        smithy.SchemaExtensions
-	eFilterType_ANY_OF                          smithy.SchemaExtensions
-	eFilterType_NONE_OF                         smithy.SchemaExtensions
-	e_FormatVersion                             smithy.SchemaExtensions
-	e_GetAttributeValuesMaxResults              smithy.SchemaExtensions
-	e_GetProductsMaxResults                     smithy.SchemaExtensions
-	eInternalErrorException                     smithy.SchemaExtensions
-	eInternalErrorException_Message             smithy.SchemaExtensions
-	eInvalidNextTokenException                  smithy.SchemaExtensions
-	eInvalidNextTokenException_Message          smithy.SchemaExtensions
-	eInvalidParameterException                  smithy.SchemaExtensions
-	eInvalidParameterException_Message          smithy.SchemaExtensions
-	e_MaxResults                                smithy.SchemaExtensions
-	eNotFoundException                          smithy.SchemaExtensions
-	eNotFoundException_Message                  smithy.SchemaExtensions
-	ePriceList                                  smithy.SchemaExtensions
-	ePriceList_PriceListArn                     smithy.SchemaExtensions
-	ePriceList_RegionCode                       smithy.SchemaExtensions
-	ePriceList_CurrencyCode                     smithy.SchemaExtensions
-	ePriceList_FileFormats                      smithy.SchemaExtensions
-	e_PriceListArn                              smithy.SchemaExtensions
-	e_PriceListJsonItems                        smithy.SchemaExtensions
-	e_PriceListJsonItems_member                 smithy.SchemaExtensions
-	e_PriceLists                                smithy.SchemaExtensions
-	e_PriceLists_member                         smithy.SchemaExtensions
-	e_RegionCode                                smithy.SchemaExtensions
-	eResourceNotFoundException                  smithy.SchemaExtensions
-	eResourceNotFoundException_Message          smithy.SchemaExtensions
-	eService                                    smithy.SchemaExtensions
-	eService_ServiceCode                        smithy.SchemaExtensions
-	eService_AttributeNames                     smithy.SchemaExtensions
-	e_ServiceCode                               smithy.SchemaExtensions
-	e_ServiceList                               smithy.SchemaExtensions
-	e_ServiceList_member                        smithy.SchemaExtensions
-	e_String                                    smithy.SchemaExtensions
-	e_SynthesizedJsonPriceListJsonItem          smithy.SchemaExtensions
-	eThrottlingException                        smithy.SchemaExtensions
-	eThrottlingException_Message                smithy.SchemaExtensions
-	e_Value                                     smithy.SchemaExtensions
-	eDescribeServicesRequest                    smithy.SchemaExtensions
-	eDescribeServicesRequest_ServiceCode        smithy.SchemaExtensions
-	eDescribeServicesRequest_FormatVersion      smithy.SchemaExtensions
-	eDescribeServicesRequest_NextToken          smithy.SchemaExtensions
-	eDescribeServicesRequest_MaxResults         smithy.SchemaExtensions
-	eDescribeServicesResponse                   smithy.SchemaExtensions
-	eDescribeServicesResponse_Services          smithy.SchemaExtensions
-	eDescribeServicesResponse_FormatVersion     smithy.SchemaExtensions
-	eDescribeServicesResponse_NextToken         smithy.SchemaExtensions
-	eGetAttributeValuesRequest                  smithy.SchemaExtensions
-	eGetAttributeValuesRequest_ServiceCode      smithy.SchemaExtensions
-	eGetAttributeValuesRequest_AttributeName    smithy.SchemaExtensions
-	eGetAttributeValuesRequest_NextToken        smithy.SchemaExtensions
-	eGetAttributeValuesRequest_MaxResults       smithy.SchemaExtensions
-	eGetAttributeValuesResponse                 smithy.SchemaExtensions
-	eGetAttributeValuesResponse_AttributeValues smithy.SchemaExtensions
-	eGetAttributeValuesResponse_NextToken       smithy.SchemaExtensions
-	eGetPriceListFileUrlRequest                 smithy.SchemaExtensions
-	eGetPriceListFileUrlRequest_PriceListArn    smithy.SchemaExtensions
-	eGetPriceListFileUrlRequest_FileFormat      smithy.SchemaExtensions
-	eGetPriceListFileUrlResponse                smithy.SchemaExtensions
-	eGetPriceListFileUrlResponse_Url            smithy.SchemaExtensions
-	eGetProductsRequest                         smithy.SchemaExtensions
-	eGetProductsRequest_ServiceCode             smithy.SchemaExtensions
-	eGetProductsRequest_Filters                 smithy.SchemaExtensions
-	eGetProductsRequest_FormatVersion           smithy.SchemaExtensions
-	eGetProductsRequest_NextToken               smithy.SchemaExtensions
-	eGetProductsRequest_MaxResults              smithy.SchemaExtensions
-	eGetProductsResponse                        smithy.SchemaExtensions
-	eGetProductsResponse_FormatVersion          smithy.SchemaExtensions
-	eGetProductsResponse_PriceList              smithy.SchemaExtensions
-	eGetProductsResponse_NextToken              smithy.SchemaExtensions
-	eListPriceListsRequest                      smithy.SchemaExtensions
-	eListPriceListsRequest_ServiceCode          smithy.SchemaExtensions
-	eListPriceListsRequest_EffectiveDate        smithy.SchemaExtensions
-	eListPriceListsRequest_RegionCode           smithy.SchemaExtensions
-	eListPriceListsRequest_CurrencyCode         smithy.SchemaExtensions
-	eListPriceListsRequest_NextToken            smithy.SchemaExtensions
-	eListPriceListsRequest_MaxResults           smithy.SchemaExtensions
-	eListPriceListsResponse                     smithy.SchemaExtensions
-	eListPriceListsResponse_PriceLists          smithy.SchemaExtensions
-	eListPriceListsResponse_NextToken           smithy.SchemaExtensions
+const ns = "com.amazonaws.pricing"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iDescribeServices                  = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "DescribeServices"}
-	iGetAttributeValues                = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "GetAttributeValues"}
-	iGetPriceListFileUrl               = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "GetPriceListFileUrl"}
-	iGetProducts                       = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "GetProducts"}
-	iListPriceLists                    = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "ListPriceLists"}
-	i_AWSPriceListService              = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "AWSPriceListService"}
-	iAccessDeniedException             = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "AccessDeniedException"}
-	i_AttributeNameList                = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "AttributeNameList"}
-	iAttributeValue                    = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "AttributeValue"}
-	i_AttributeValueList               = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "AttributeValueList"}
-	i_CurrencyCode                     = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "CurrencyCode"}
-	i_DescribeServicesMaxResults       = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "DescribeServicesMaxResults"}
-	i_EffectiveDate                    = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "EffectiveDate"}
-	i_errorMessage                     = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "errorMessage"}
-	iExpiredNextTokenException         = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "ExpiredNextTokenException"}
-	i_Field                            = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "Field"}
-	i_FileFormat                       = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "FileFormat"}
-	i_FileFormats                      = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "FileFormats"}
-	iFilter                            = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "Filter"}
-	i_Filters                          = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "Filters"}
-	iFilterType                        = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "FilterType"}
-	i_FormatVersion                    = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "FormatVersion"}
-	i_GetAttributeValuesMaxResults     = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "GetAttributeValuesMaxResults"}
-	i_GetProductsMaxResults            = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "GetProductsMaxResults"}
-	iInternalErrorException            = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "InternalErrorException"}
-	iInvalidNextTokenException         = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "InvalidNextTokenException"}
-	iInvalidParameterException         = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "InvalidParameterException"}
-	i_MaxResults                       = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "MaxResults"}
-	iNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "NotFoundException"}
-	iPriceList                         = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "PriceList"}
-	i_PriceListArn                     = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "PriceListArn"}
-	i_PriceListJsonItems               = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "PriceListJsonItems"}
-	i_PriceLists                       = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "PriceLists"}
-	i_RegionCode                       = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "RegionCode"}
-	iResourceNotFoundException         = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "ResourceNotFoundException"}
-	iService                           = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "Service"}
-	i_ServiceCode                      = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "ServiceCode"}
-	i_ServiceList                      = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "ServiceList"}
-	i_String                           = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "String"}
-	i_SynthesizedJsonPriceListJsonItem = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "SynthesizedJsonPriceListJsonItem"}
-	iThrottlingException               = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "ThrottlingException"}
-	i_Value                            = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "Value"}
-	iDescribeServicesRequest           = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "DescribeServicesRequest"}
-	iDescribeServicesResponse          = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "DescribeServicesResponse"}
-	iGetAttributeValuesRequest         = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "GetAttributeValuesRequest"}
-	iGetAttributeValuesResponse        = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "GetAttributeValuesResponse"}
-	iGetPriceListFileUrlRequest        = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "GetPriceListFileUrlRequest"}
-	iGetPriceListFileUrlResponse       = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "GetPriceListFileUrlResponse"}
-	iGetProductsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "GetProductsRequest"}
-	iGetProductsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "GetProductsResponse"}
-	iListPriceListsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "ListPriceListsRequest"}
-	iListPriceListsResponse            = smithy.ShapeName{Namespace: "com.amazonaws.pricing", Name: "ListPriceListsResponse"}
-	pUnit                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var m_AttributeNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttributeNameList_member}}
-var mAttributeValue = smithy.SchemaMembers{List: []*smithy.Schema{&sAttributeValue_Value}}
-var m_AttributeValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttributeValueList_member}}
-var mExpiredNextTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sExpiredNextTokenException_Message}}
-var m_FileFormats = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileFormats_member}}
-var mFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sFilter_Type, &sFilter_Field, &sFilter_Value}}
-var m_Filters = smithy.SchemaMembers{List: []*smithy.Schema{&s_Filters_member}}
-var mFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterType_TERM_MATCH, &sFilterType_EQUALS, &sFilterType_CONTAINS, &sFilterType_ANY_OF, &sFilterType_NONE_OF}}
-var mInternalErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalErrorException_Message}}
-var mInvalidNextTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidNextTokenException_Message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_Message}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_Message}}
-var mPriceList = smithy.SchemaMembers{List: []*smithy.Schema{&sPriceList_PriceListArn, &sPriceList_RegionCode, &sPriceList_CurrencyCode, &sPriceList_FileFormats}}
-var m_PriceListJsonItems = smithy.SchemaMembers{List: []*smithy.Schema{&s_PriceListJsonItems_member}}
-var m_PriceLists = smithy.SchemaMembers{List: []*smithy.Schema{&s_PriceLists_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mService = smithy.SchemaMembers{List: []*smithy.Schema{&sService_ServiceCode, &sService_AttributeNames}}
-var m_ServiceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mDescribeServicesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeServicesRequest_ServiceCode, &sDescribeServicesRequest_FormatVersion, &sDescribeServicesRequest_NextToken, &sDescribeServicesRequest_MaxResults}}
-var mDescribeServicesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeServicesResponse_Services, &sDescribeServicesResponse_FormatVersion, &sDescribeServicesResponse_NextToken}}
-var mGetAttributeValuesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAttributeValuesRequest_ServiceCode, &sGetAttributeValuesRequest_AttributeName, &sGetAttributeValuesRequest_NextToken, &sGetAttributeValuesRequest_MaxResults}}
-var mGetAttributeValuesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAttributeValuesResponse_AttributeValues, &sGetAttributeValuesResponse_NextToken}}
-var mGetPriceListFileUrlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPriceListFileUrlRequest_PriceListArn, &sGetPriceListFileUrlRequest_FileFormat}}
-var mGetPriceListFileUrlResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPriceListFileUrlResponse_Url}}
-var mGetProductsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProductsRequest_ServiceCode, &sGetProductsRequest_Filters, &sGetProductsRequest_FormatVersion, &sGetProductsRequest_NextToken, &sGetProductsRequest_MaxResults}}
-var mGetProductsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProductsResponse_FormatVersion, &sGetProductsResponse_PriceList, &sGetProductsResponse_NextToken}}
-var mListPriceListsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPriceListsRequest_ServiceCode, &sListPriceListsRequest_EffectiveDate, &sListPriceListsRequest_RegionCode, &sListPriceListsRequest_CurrencyCode, &sListPriceListsRequest_NextToken, &sListPriceListsRequest_MaxResults}}
-var mListPriceListsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPriceListsResponse_PriceLists, &sListPriceListsResponse_NextToken}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var sDescribeServices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServices, Type: smithy.ShapeTypeOperation, Ext: &eDescribeServices})
-var sGetAttributeValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAttributeValues, Type: smithy.ShapeTypeOperation, Ext: &eGetAttributeValues})
-var sGetPriceListFileUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPriceListFileUrl, Type: smithy.ShapeTypeOperation, Ext: &eGetPriceListFileUrl})
-var sGetProducts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProducts, Type: smithy.ShapeTypeOperation, Ext: &eGetProducts})
-var sListPriceLists = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPriceLists, Type: smithy.ShapeTypeOperation, Ext: &eListPriceLists})
-var s_AWSPriceListService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSPriceListService, Type: smithy.ShapeTypeService, Ext: &e_AWSPriceListService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_AttributeNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeNameList, Members: &m_AttributeNameList, Type: smithy.ShapeTypeList, Ext: &e_AttributeNameList})
-var s_AttributeNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_AttributeNameList_member})
-var sAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttributeValue, Members: &mAttributeValue, Type: smithy.ShapeTypeStructure, Ext: &eAttributeValue})
-var sAttributeValue_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAttributeValue_Value})
-var s_AttributeValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeValueList, Members: &m_AttributeValueList, Type: smithy.ShapeTypeList, Ext: &e_AttributeValueList})
-var s_AttributeValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttributeValue, Members: &mAttributeValue, Type: smithy.ShapeTypeStructure, Ext: &e_AttributeValueList_member})
-var s_CurrencyCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &e_CurrencyCode})
-var s_DescribeServicesMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeServicesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_DescribeServicesMaxResults})
-var s_EffectiveDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EffectiveDate, Type: smithy.ShapeTypeTimestamp, Ext: &e_EffectiveDate})
-var s_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &e_errorMessage})
-var sExpiredNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpiredNextTokenException, Members: &mExpiredNextTokenException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eExpiredNextTokenException})
-var sExpiredNextTokenException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eExpiredNextTokenException_Message})
-var s_Field = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Field, Type: smithy.ShapeTypeString, Ext: &e_Field})
-var s_FileFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileFormat, Type: smithy.ShapeTypeString, Ext: &e_FileFormat})
-var s_FileFormats = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileFormats, Members: &m_FileFormats, Type: smithy.ShapeTypeList, Ext: &e_FileFormats})
-var s_FileFormats_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FileFormat, Type: smithy.ShapeTypeString, Ext: &e_FileFormats_member})
-var sFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eFilter})
-var sFilter_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iFilterType, Members: &mFilterType, Type: smithy.ShapeTypeEnum, Ext: &eFilter_Type})
-var sFilter_Field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Field", ID: &i_Field, Type: smithy.ShapeTypeString, Ext: &eFilter_Field})
-var sFilter_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_Value, Type: smithy.ShapeTypeString, Ext: &eFilter_Value})
-var s_Filters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Filters, Members: &m_Filters, Type: smithy.ShapeTypeList, Ext: &e_Filters})
-var s_Filters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &e_Filters_member})
-var sFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterType, Members: &mFilterType, Type: smithy.ShapeTypeEnum, Ext: &eFilterType})
-var sFilterType_TERM_MATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERM_MATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterType_TERM_MATCH})
-var sFilterType_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterType_EQUALS})
-var sFilterType_CONTAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterType_CONTAINS})
-var sFilterType_ANY_OF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANY_OF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterType_ANY_OF})
-var sFilterType_NONE_OF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE_OF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterType_NONE_OF})
-var s_FormatVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormatVersion, Type: smithy.ShapeTypeString, Ext: &e_FormatVersion})
-var s_GetAttributeValuesMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetAttributeValuesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_GetAttributeValuesMaxResults})
-var s_GetProductsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetProductsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_GetProductsMaxResults})
-var sInternalErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalErrorException, Members: &mInternalErrorException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalErrorException})
-var sInternalErrorException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalErrorException_Message})
-var sInvalidNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidNextTokenException, Members: &mInvalidNextTokenException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidNextTokenException})
-var sInvalidNextTokenException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidNextTokenException_Message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_Message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_Message})
-var sPriceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPriceList, Members: &mPriceList, Type: smithy.ShapeTypeStructure, Ext: &ePriceList})
-var sPriceList_PriceListArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PriceListArn", ID: &i_PriceListArn, Type: smithy.ShapeTypeString, Ext: &ePriceList_PriceListArn})
-var sPriceList_RegionCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionCode", ID: &i_RegionCode, Type: smithy.ShapeTypeString, Ext: &ePriceList_RegionCode})
-var sPriceList_CurrencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrencyCode", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &ePriceList_CurrencyCode})
-var sPriceList_FileFormats = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileFormats", ID: &i_FileFormats, Members: &m_FileFormats, Type: smithy.ShapeTypeList, Ext: &ePriceList_FileFormats})
-var s_PriceListArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PriceListArn, Type: smithy.ShapeTypeString, Ext: &e_PriceListArn})
-var s_PriceListJsonItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PriceListJsonItems, Members: &m_PriceListJsonItems, Type: smithy.ShapeTypeList, Ext: &e_PriceListJsonItems})
-var s_PriceListJsonItems_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SynthesizedJsonPriceListJsonItem, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &e_PriceListJsonItems_member})
-var s_PriceLists = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PriceLists, Members: &m_PriceLists, Type: smithy.ShapeTypeList, Ext: &e_PriceLists})
-var s_PriceLists_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPriceList, Members: &mPriceList, Type: smithy.ShapeTypeStructure, Ext: &e_PriceLists_member})
-var s_RegionCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionCode, Type: smithy.ShapeTypeString, Ext: &e_RegionCode})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eService})
-var sService_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eService_ServiceCode})
-var sService_AttributeNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeNames", ID: &i_AttributeNameList, Members: &m_AttributeNameList, Type: smithy.ShapeTypeList, Ext: &eService_AttributeNames})
-var s_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &e_ServiceCode})
-var s_ServiceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceList, Members: &m_ServiceList, Type: smithy.ShapeTypeList, Ext: &e_ServiceList})
-var s_ServiceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceList_member})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_SynthesizedJsonPriceListJsonItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SynthesizedJsonPriceListJsonItem, Traits: &t5, Type: smithy.ShapeTypeString, Ext: &e_SynthesizedJsonPriceListJsonItem})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_Value = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Value, Type: smithy.ShapeTypeString, Ext: &e_Value})
-var sDescribeServicesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServicesRequest, Members: &mDescribeServicesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServicesRequest})
-var sDescribeServicesRequest_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeServicesRequest_ServiceCode})
-var sDescribeServicesRequest_FormatVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FormatVersion", ID: &i_FormatVersion, Type: smithy.ShapeTypeString, Ext: &eDescribeServicesRequest_FormatVersion})
-var sDescribeServicesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeServicesRequest_NextToken})
-var sDescribeServicesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_DescribeServicesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeServicesRequest_MaxResults})
-var sDescribeServicesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServicesResponse, Members: &mDescribeServicesResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServicesResponse})
-var sDescribeServicesResponse_Services = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Services", ID: &i_ServiceList, Members: &m_ServiceList, Type: smithy.ShapeTypeList, Ext: &eDescribeServicesResponse_Services})
-var sDescribeServicesResponse_FormatVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FormatVersion", ID: &i_FormatVersion, Type: smithy.ShapeTypeString, Ext: &eDescribeServicesResponse_FormatVersion})
-var sDescribeServicesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeServicesResponse_NextToken})
-var sGetAttributeValuesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAttributeValuesRequest, Members: &mGetAttributeValuesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAttributeValuesRequest})
-var sGetAttributeValuesRequest_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetAttributeValuesRequest_ServiceCode})
-var sGetAttributeValuesRequest_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetAttributeValuesRequest_AttributeName})
-var sGetAttributeValuesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetAttributeValuesRequest_NextToken})
-var sGetAttributeValuesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_GetAttributeValuesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetAttributeValuesRequest_MaxResults})
-var sGetAttributeValuesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAttributeValuesResponse, Members: &mGetAttributeValuesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAttributeValuesResponse})
-var sGetAttributeValuesResponse_AttributeValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttributeValues", ID: &i_AttributeValueList, Members: &m_AttributeValueList, Type: smithy.ShapeTypeList, Ext: &eGetAttributeValuesResponse_AttributeValues})
-var sGetAttributeValuesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetAttributeValuesResponse_NextToken})
-var sGetPriceListFileUrlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPriceListFileUrlRequest, Members: &mGetPriceListFileUrlRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPriceListFileUrlRequest})
-var sGetPriceListFileUrlRequest_PriceListArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PriceListArn", ID: &i_PriceListArn, Type: smithy.ShapeTypeString, Ext: &eGetPriceListFileUrlRequest_PriceListArn})
-var sGetPriceListFileUrlRequest_FileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileFormat", ID: &i_FileFormat, Type: smithy.ShapeTypeString, Ext: &eGetPriceListFileUrlRequest_FileFormat})
-var sGetPriceListFileUrlResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPriceListFileUrlResponse, Members: &mGetPriceListFileUrlResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPriceListFileUrlResponse})
-var sGetPriceListFileUrlResponse_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetPriceListFileUrlResponse_Url})
-var sGetProductsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductsRequest, Members: &mGetProductsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProductsRequest})
-var sGetProductsRequest_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetProductsRequest_ServiceCode})
-var sGetProductsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_Filters, Members: &m_Filters, Type: smithy.ShapeTypeList, Ext: &eGetProductsRequest_Filters})
-var sGetProductsRequest_FormatVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FormatVersion", ID: &i_FormatVersion, Type: smithy.ShapeTypeString, Ext: &eGetProductsRequest_FormatVersion})
-var sGetProductsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetProductsRequest_NextToken})
-var sGetProductsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_GetProductsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetProductsRequest_MaxResults})
-var sGetProductsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProductsResponse, Members: &mGetProductsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProductsResponse})
-var sGetProductsResponse_FormatVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FormatVersion", ID: &i_FormatVersion, Type: smithy.ShapeTypeString, Ext: &eGetProductsResponse_FormatVersion})
-var sGetProductsResponse_PriceList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PriceList", ID: &i_PriceListJsonItems, Members: &m_PriceListJsonItems, Type: smithy.ShapeTypeList, Ext: &eGetProductsResponse_PriceList})
-var sGetProductsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetProductsResponse_NextToken})
-var sListPriceListsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPriceListsRequest, Members: &mListPriceListsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPriceListsRequest})
-var sListPriceListsRequest_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &eListPriceListsRequest_ServiceCode})
-var sListPriceListsRequest_EffectiveDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveDate", ID: &i_EffectiveDate, Type: smithy.ShapeTypeTimestamp, Ext: &eListPriceListsRequest_EffectiveDate})
-var sListPriceListsRequest_RegionCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionCode", ID: &i_RegionCode, Type: smithy.ShapeTypeString, Ext: &eListPriceListsRequest_RegionCode})
-var sListPriceListsRequest_CurrencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrencyCode", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &eListPriceListsRequest_CurrencyCode})
-var sListPriceListsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListPriceListsRequest_NextToken})
-var sListPriceListsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPriceListsRequest_MaxResults})
-var sListPriceListsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPriceListsResponse, Members: &mListPriceListsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPriceListsResponse})
-var sListPriceListsResponse_PriceLists = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PriceLists", ID: &i_PriceLists, Members: &m_PriceLists, Type: smithy.ShapeTypeList, Ext: &eListPriceListsResponse_PriceLists})
-var sListPriceListsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListPriceListsResponse_NextToken})
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
 
-var DescribeServices = &sDescribeServices
+var eljN0,
+	eD7IO,
+	eEIFE,
+	e0piN,
+	eL7oc,
+	e5rOl,
+	erhKV, exSnA,
+	ecLaM, eUqyg,
+	eVNik, e12TK,
+	eGfZW, eqrOT,
+	equlV,
+	e77UC,
+	eIwzF,
+	elIeI,
+	emSwd, ea7AM,
+	esZkD,
+	edkWv,
+	eNiO7, eGPvv,
+	eq2Rq, eaOVN, esINt, etTb4,
+	e0Bz0, eCgzy,
+	eZShn, eUjdu, eRGsu, egj5z, epQSL, erJVl,
+	e8wYy,
+	eAzxs,
+	etLs8,
+	eTIPd, e0o43,
+	e5b4x, eWWNk,
+	eYGNY, elPnG,
+	eXYwW,
+	eoXX2, eXmQ2,
+	enGq1, ejGKE, e3exZ, egELl, e52MB,
+	eq3z6,
+	eSgM5, eJtqr,
+	esdIQ, e97A1,
+	e2jUC,
+	evunP, eYgrR,
+	eiqQT, ebN8D, e35nF,
+	eVWJv,
+	e8Byh, eWS9x,
+	eLdlk,
+	eyKcG,
+	eOkKV, emGb8,
+	e6R8s,
+	ecdq1, eKzVO, eNkYE, e6ag1, en5ij,
+	e7mBg, eQmbW, e9uez, ee1Zc,
+	eIzKK, eU0w6, eXlR0, eTODY, eRxU8,
+	enswg, e7I5Z, emiJ2,
+	e1a36, enOPD, e4UWQ,
+	eSco1, eIO4C,
+	eFjXj, esmWJ, eK25o, eL7uV, ekRDc, e6psw,
+	ezLVi, eazxE, eRj9Y, eDbEL,
+	edxb5, ehtrr, eMWoY, eh0wj, eAyER, e9Ioe, euz6F,
+	eZaVy, exPgL, eMni8 smithy.SchemaExtensions
 
-var GetAttributeValues = &sGetAttributeValues
+var iljN0 = n("DescribeServices")
+var iD7IO = n("GetAttributeValues")
+var iEIFE = n("GetPriceListFileUrl")
+var i0piN = n("GetProducts")
+var iL7oc = n("ListPriceLists")
+var i5rOl = n("AWSPriceListService")
+var irhKV = n("AccessDeniedException")
+var icLaM = n("AttributeNameList")
+var iVNik = n("AttributeValue")
+var iGfZW = n("AttributeValueList")
+var iqulV = n("CurrencyCode")
+var i77UC = n("DescribeServicesMaxResults")
+var iIwzF = n("EffectiveDate")
+var ilIeI = n("errorMessage")
+var imSwd = n("ExpiredNextTokenException")
+var isZkD = n("Field")
+var idkWv = n("FileFormat")
+var iNiO7 = n("FileFormats")
+var iq2Rq = n("Filter")
+var i0Bz0 = n("Filters")
+var iZShn = n("FilterType")
+var i8wYy = n("FormatVersion")
+var iAzxs = n("GetAttributeValuesMaxResults")
+var itLs8 = n("GetProductsMaxResults")
+var iTIPd = n("InternalErrorException")
+var i5b4x = n("InvalidNextTokenException")
+var iYGNY = n("InvalidParameterException")
+var iXYwW = n("MaxResults")
+var ioXX2 = n("NotFoundException")
+var inGq1 = n("PriceList")
+var iq3z6 = n("PriceListArn")
+var iSgM5 = n("PriceListJsonItems")
+var isdIQ = n("PriceLists")
+var i2jUC = n("RegionCode")
+var ivunP = n("ResourceNotFoundException")
+var iiqQT = n("Service")
+var iVWJv = n("ServiceCode")
+var i8Byh = n("ServiceList")
+var iLdlk = n("String")
+var iyKcG = n("SynthesizedJsonPriceListJsonItem")
+var iOkKV = n("ThrottlingException")
+var i6R8s = n("Value")
+var icdq1 = n("DescribeServicesRequest")
+var i7mBg = n("DescribeServicesResponse")
+var iIzKK = n("GetAttributeValuesRequest")
+var inswg = n("GetAttributeValuesResponse")
+var i1a36 = n("GetPriceListFileUrlRequest")
+var iSco1 = n("GetPriceListFileUrlResponse")
+var iFjXj = n("GetProductsRequest")
+var izLVi = n("GetProductsResponse")
+var idxb5 = n("ListPriceListsRequest")
+var iZaVy = n("ListPriceListsResponse")
+var pUnit = p("Unit")
 
-var GetPriceListFileUrl = &sGetPriceListFileUrl
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var GetProducts = &sGetProducts
+var mrhKV = l(&sxSnA)
+var mcLaM = l(&sUqyg)
+var mVNik = l(&s12TK)
+var mGfZW = l(&sqrOT)
+var mmSwd = l(&sa7AM)
+var mNiO7 = l(&sGPvv)
+var mq2Rq = l(&saOVN, &ssINt, &stTb4)
+var m0Bz0 = l(&sCgzy)
+var mZShn = l(&sUjdu, &sRGsu, &sgj5z, &spQSL, &srJVl)
+var mTIPd = l(&s0o43)
+var m5b4x = l(&sWWNk)
+var mYGNY = l(&slPnG)
+var moXX2 = l(&sXmQ2)
+var mnGq1 = l(&sjGKE, &s3exZ, &sgELl, &s52MB)
+var mSgM5 = l(&sJtqr)
+var msdIQ = l(&s97A1)
+var mvunP = l(&sYgrR)
+var miqQT = l(&sbN8D, &s35nF)
+var m8Byh = l(&sWS9x)
+var mOkKV = l(&smGb8)
+var mcdq1 = l(&sKzVO, &sNkYE, &s6ag1, &sn5ij)
+var m7mBg = l(&sQmbW, &s9uez, &se1Zc)
+var mIzKK = l(&sU0w6, &sXlR0, &sTODY, &sRxU8)
+var mnswg = l(&s7I5Z, &smiJ2)
+var m1a36 = l(&snOPD, &s4UWQ)
+var mSco1 = l(&sIO4C)
+var mFjXj = l(&ssmWJ, &sK25o, &sL7uV, &skRDc, &s6psw)
+var mzLVi = l(&sazxE, &sRj9Y, &sDbEL)
+var mdxb5 = l(&shtrr, &sMWoY, &sh0wj, &sAyER, &s9Ioe, &suz6F)
+var mZaVy = l(&sxPgL, &sMni8)
 
-var ListPriceLists = &sListPriceLists
+var sljN0 = s(&iljN0, nil, nil, kO, &eljN0)
+var sD7IO = s(&iD7IO, nil, nil, kO, &eD7IO)
+var sEIFE = s(&iEIFE, nil, nil, kO, &eEIFE)
+var s0piN = s(&i0piN, nil, nil, kO, &e0piN)
+var sL7oc = s(&iL7oc, nil, nil, kO, &eL7oc)
+var s5rOl = s(&i5rOl, nil, nil, kV, &e5rOl)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &ilIeI, nil, nil, ks, &exSnA)
+var scLaM = s(&icLaM, &mcLaM, nil, kL, &ecLaM)
+var sUqyg = f("member", &iLdlk, nil, nil, ks, &eUqyg)
+var sVNik = s(&iVNik, &mVNik, nil, kT, &eVNik)
+var s12TK = f("Value", &iLdlk, nil, nil, ks, &e12TK)
+var sGfZW = s(&iGfZW, &mGfZW, nil, kL, &eGfZW)
+var sqrOT = f("member", &iVNik, &mVNik, nil, kT, &eqrOT)
+var squlV = s(&iqulV, nil, nil, ks, &equlV)
+var s77UC = s(&i77UC, nil, nil, ki, &e77UC)
+var sIwzF = s(&iIwzF, nil, nil, kt, &eIwzF)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var smSwd = s(&imSwd, &mmSwd, &t2, kT, &emSwd)
+var sa7AM = f("Message", &ilIeI, nil, nil, ks, &ea7AM)
+var ssZkD = s(&isZkD, nil, nil, ks, &esZkD)
+var sdkWv = s(&idkWv, nil, nil, ks, &edkWv)
+var sNiO7 = s(&iNiO7, &mNiO7, nil, kL, &eNiO7)
+var sGPvv = f("member", &idkWv, nil, nil, ks, &eGPvv)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var saOVN = f("Type", &iZShn, &mZShn, nil, ke, &eaOVN)
+var ssINt = f("Field", &isZkD, nil, nil, ks, &esINt)
+var stTb4 = f("Value", &i6R8s, nil, nil, ks, &etTb4)
+var s0Bz0 = s(&i0Bz0, &m0Bz0, nil, kL, &e0Bz0)
+var sCgzy = f("member", &iq2Rq, &mq2Rq, nil, kT, &eCgzy)
+var sZShn = s(&iZShn, &mZShn, nil, ke, &eZShn)
+var sUjdu = f("TERM_MATCH", &pUnit, nil, nil, kT, &eUjdu)
+var sRGsu = f("EQUALS", &pUnit, nil, nil, kT, &eRGsu)
+var sgj5z = f("CONTAINS", &pUnit, nil, nil, kT, &egj5z)
+var spQSL = f("ANY_OF", &pUnit, nil, nil, kT, &epQSL)
+var srJVl = f("NONE_OF", &pUnit, nil, nil, kT, &erJVl)
+var s8wYy = s(&i8wYy, nil, nil, ks, &e8wYy)
+var sAzxs = s(&iAzxs, nil, nil, ki, &eAzxs)
+var stLs8 = s(&itLs8, nil, nil, ki, &etLs8)
+var sTIPd = s(&iTIPd, &mTIPd, &t3, kT, &eTIPd)
+var s0o43 = f("Message", &ilIeI, nil, nil, ks, &e0o43)
+var s5b4x = s(&i5b4x, &m5b4x, &t2, kT, &e5b4x)
+var sWWNk = f("Message", &ilIeI, nil, nil, ks, &eWWNk)
+var sYGNY = s(&iYGNY, &mYGNY, &t2, kT, &eYGNY)
+var slPnG = f("Message", &ilIeI, nil, nil, ks, &elPnG)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var soXX2 = s(&ioXX2, &moXX2, &t2, kT, &eoXX2)
+var sXmQ2 = f("Message", &ilIeI, nil, nil, ks, &eXmQ2)
+var snGq1 = s(&inGq1, &mnGq1, nil, kT, &enGq1)
+var sjGKE = f("PriceListArn", &iq3z6, nil, nil, ks, &ejGKE)
+var s3exZ = f("RegionCode", &i2jUC, nil, nil, ks, &e3exZ)
+var sgELl = f("CurrencyCode", &iqulV, nil, nil, ks, &egELl)
+var s52MB = f("FileFormats", &iNiO7, &mNiO7, nil, kL, &e52MB)
+var sq3z6 = s(&iq3z6, nil, nil, ks, &eq3z6)
+var sSgM5 = s(&iSgM5, &mSgM5, nil, kL, &eSgM5)
+var sJtqr = f("member", &iyKcG, nil, &t4, ks, &eJtqr)
+var ssdIQ = s(&isdIQ, &msdIQ, nil, kL, &esdIQ)
+var s97A1 = f("member", &inGq1, &mnGq1, nil, kT, &e97A1)
+var s2jUC = s(&i2jUC, nil, nil, ks, &e2jUC)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var sYgrR = f("Message", &ilIeI, nil, nil, ks, &eYgrR)
+var siqQT = s(&iiqQT, &miqQT, nil, kT, &eiqQT)
+var sbN8D = f("ServiceCode", &iLdlk, nil, nil, ks, &ebN8D)
+var s35nF = f("AttributeNames", &icLaM, &mcLaM, nil, kL, &e35nF)
+var sVWJv = s(&iVWJv, nil, nil, ks, &eVWJv)
+var s8Byh = s(&i8Byh, &m8Byh, nil, kL, &e8Byh)
+var sWS9x = f("member", &iiqQT, &miqQT, nil, kT, &eWS9x)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var syKcG = s(&iyKcG, nil, &t6, ks, &eyKcG)
+var sOkKV = s(&iOkKV, &mOkKV, &t7, kT, &eOkKV)
+var smGb8 = f("Message", &ilIeI, nil, nil, ks, &emGb8)
+var s6R8s = s(&i6R8s, nil, nil, ks, &e6R8s)
+var scdq1 = s(&icdq1, &mcdq1, nil, kT, &ecdq1)
+var sKzVO = f("ServiceCode", &iLdlk, nil, nil, ks, &eKzVO)
+var sNkYE = f("FormatVersion", &i8wYy, nil, nil, ks, &eNkYE)
+var s6ag1 = f("NextToken", &iLdlk, nil, nil, ks, &e6ag1)
+var sn5ij = f("MaxResults", &i77UC, nil, nil, ki, &en5ij)
+var s7mBg = s(&i7mBg, &m7mBg, nil, kT, &e7mBg)
+var sQmbW = f("Services", &i8Byh, &m8Byh, nil, kL, &eQmbW)
+var s9uez = f("FormatVersion", &i8wYy, nil, nil, ks, &e9uez)
+var se1Zc = f("NextToken", &iLdlk, nil, nil, ks, &ee1Zc)
+var sIzKK = s(&iIzKK, &mIzKK, nil, kT, &eIzKK)
+var sU0w6 = f("ServiceCode", &iLdlk, nil, nil, ks, &eU0w6)
+var sXlR0 = f("AttributeName", &iLdlk, nil, nil, ks, &eXlR0)
+var sTODY = f("NextToken", &iLdlk, nil, nil, ks, &eTODY)
+var sRxU8 = f("MaxResults", &iAzxs, nil, nil, ki, &eRxU8)
+var snswg = s(&inswg, &mnswg, nil, kT, &enswg)
+var s7I5Z = f("AttributeValues", &iGfZW, &mGfZW, nil, kL, &e7I5Z)
+var smiJ2 = f("NextToken", &iLdlk, nil, nil, ks, &emiJ2)
+var s1a36 = s(&i1a36, &m1a36, nil, kT, &e1a36)
+var snOPD = f("PriceListArn", &iq3z6, nil, nil, ks, &enOPD)
+var s4UWQ = f("FileFormat", &idkWv, nil, nil, ks, &e4UWQ)
+var sSco1 = s(&iSco1, &mSco1, nil, kT, &eSco1)
+var sIO4C = f("Url", &iLdlk, nil, nil, ks, &eIO4C)
+var sFjXj = s(&iFjXj, &mFjXj, nil, kT, &eFjXj)
+var ssmWJ = f("ServiceCode", &iLdlk, nil, nil, ks, &esmWJ)
+var sK25o = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &eK25o)
+var sL7uV = f("FormatVersion", &i8wYy, nil, nil, ks, &eL7uV)
+var skRDc = f("NextToken", &iLdlk, nil, nil, ks, &ekRDc)
+var s6psw = f("MaxResults", &itLs8, nil, nil, ki, &e6psw)
+var szLVi = s(&izLVi, &mzLVi, nil, kT, &ezLVi)
+var sazxE = f("FormatVersion", &i8wYy, nil, nil, ks, &eazxE)
+var sRj9Y = f("PriceList", &iSgM5, &mSgM5, nil, kL, &eRj9Y)
+var sDbEL = f("NextToken", &iLdlk, nil, nil, ks, &eDbEL)
+var sdxb5 = s(&idxb5, &mdxb5, nil, kT, &edxb5)
+var shtrr = f("ServiceCode", &iVWJv, nil, nil, ks, &ehtrr)
+var sMWoY = f("EffectiveDate", &iIwzF, nil, nil, kt, &eMWoY)
+var sh0wj = f("RegionCode", &i2jUC, nil, nil, ks, &eh0wj)
+var sAyER = f("CurrencyCode", &iqulV, nil, nil, ks, &eAyER)
+var s9Ioe = f("NextToken", &iLdlk, nil, nil, ks, &e9Ioe)
+var suz6F = f("MaxResults", &iXYwW, nil, nil, ki, &euz6F)
+var sZaVy = s(&iZaVy, &mZaVy, nil, kT, &eZaVy)
+var sxPgL = f("PriceLists", &isdIQ, &msdIQ, nil, kL, &exPgL)
+var sMni8 = f("NextToken", &iLdlk, nil, nil, ks, &eMni8)
 
-var _AWSPriceListService = &s_AWSPriceListService
+var DescribeServices = &sljN0
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
+var GetAttributeValues = &sD7IO
 
-var _AttributeNameList = &s_AttributeNameList
-var _AttributeNameList_member = &s_AttributeNameList_member
+var GetPriceListFileUrl = &sEIFE
 
-var AttributeValue = &sAttributeValue
-var AttributeValue_Value = &sAttributeValue_Value
+var GetProducts = &s0piN
 
-var _AttributeValueList = &s_AttributeValueList
-var _AttributeValueList_member = &s_AttributeValueList_member
+var ListPriceLists = &sL7oc
 
-var _CurrencyCode = &s_CurrencyCode
+var _AWSPriceListService = &s5rOl
 
-var _DescribeServicesMaxResults = &s_DescribeServicesMaxResults
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
 
-var _EffectiveDate = &s_EffectiveDate
+var _AttributeNameList = &scLaM
+var _AttributeNameList_member = &sUqyg
 
-var _errorMessage = &s_errorMessage
+var AttributeValue = &sVNik
+var AttributeValue_Value = &s12TK
 
-var ExpiredNextTokenException = &sExpiredNextTokenException
-var ExpiredNextTokenException_Message = &sExpiredNextTokenException_Message
+var _AttributeValueList = &sGfZW
+var _AttributeValueList_member = &sqrOT
 
-var _Field = &s_Field
+var _CurrencyCode = &squlV
 
-var _FileFormat = &s_FileFormat
+var _DescribeServicesMaxResults = &s77UC
 
-var _FileFormats = &s_FileFormats
-var _FileFormats_member = &s_FileFormats_member
+var _EffectiveDate = &sIwzF
 
-var Filter = &sFilter
-var Filter_Type = &sFilter_Type
-var Filter_Field = &sFilter_Field
-var Filter_Value = &sFilter_Value
+var _errorMessage = &slIeI
 
-var _Filters = &s_Filters
-var _Filters_member = &s_Filters_member
+var ExpiredNextTokenException = &smSwd
+var ExpiredNextTokenException_Message = &sa7AM
 
-var FilterType = &sFilterType
-var FilterType_TERM_MATCH = &sFilterType_TERM_MATCH
-var FilterType_EQUALS = &sFilterType_EQUALS
-var FilterType_CONTAINS = &sFilterType_CONTAINS
-var FilterType_ANY_OF = &sFilterType_ANY_OF
-var FilterType_NONE_OF = &sFilterType_NONE_OF
+var _Field = &ssZkD
 
-var _FormatVersion = &s_FormatVersion
+var _FileFormat = &sdkWv
 
-var _GetAttributeValuesMaxResults = &s_GetAttributeValuesMaxResults
+var _FileFormats = &sNiO7
+var _FileFormats_member = &sGPvv
 
-var _GetProductsMaxResults = &s_GetProductsMaxResults
+var Filter = &sq2Rq
+var Filter_Type = &saOVN
+var Filter_Field = &ssINt
+var Filter_Value = &stTb4
 
-var InternalErrorException = &sInternalErrorException
-var InternalErrorException_Message = &sInternalErrorException_Message
+var _Filters = &s0Bz0
+var _Filters_member = &sCgzy
 
-var InvalidNextTokenException = &sInvalidNextTokenException
-var InvalidNextTokenException_Message = &sInvalidNextTokenException_Message
+var FilterType = &sZShn
+var FilterType_TERM_MATCH = &sUjdu
+var FilterType_EQUALS = &sRGsu
+var FilterType_CONTAINS = &sgj5z
+var FilterType_ANY_OF = &spQSL
+var FilterType_NONE_OF = &srJVl
 
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_Message = &sInvalidParameterException_Message
+var _FormatVersion = &s8wYy
 
-var _MaxResults = &s_MaxResults
+var _GetAttributeValuesMaxResults = &sAzxs
 
-var NotFoundException = &sNotFoundException
-var NotFoundException_Message = &sNotFoundException_Message
+var _GetProductsMaxResults = &stLs8
 
-var PriceList = &sPriceList
-var PriceList_PriceListArn = &sPriceList_PriceListArn
-var PriceList_RegionCode = &sPriceList_RegionCode
-var PriceList_CurrencyCode = &sPriceList_CurrencyCode
-var PriceList_FileFormats = &sPriceList_FileFormats
+var InternalErrorException = &sTIPd
+var InternalErrorException_Message = &s0o43
 
-var _PriceListArn = &s_PriceListArn
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
 
-var _PriceListJsonItems = &s_PriceListJsonItems
-var _PriceListJsonItems_member = &s_PriceListJsonItems_member
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_Message = &slPnG
 
-var _PriceLists = &s_PriceLists
-var _PriceLists_member = &s_PriceLists_member
+var _MaxResults = &sXYwW
 
-var _RegionCode = &s_RegionCode
+var NotFoundException = &soXX2
+var NotFoundException_Message = &sXmQ2
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var PriceList = &snGq1
+var PriceList_PriceListArn = &sjGKE
+var PriceList_RegionCode = &s3exZ
+var PriceList_CurrencyCode = &sgELl
+var PriceList_FileFormats = &s52MB
 
-var Service = &sService
-var Service_ServiceCode = &sService_ServiceCode
-var Service_AttributeNames = &sService_AttributeNames
+var _PriceListArn = &sq3z6
 
-var _ServiceCode = &s_ServiceCode
+var _PriceListJsonItems = &sSgM5
+var _PriceListJsonItems_member = &sJtqr
 
-var _ServiceList = &s_ServiceList
-var _ServiceList_member = &s_ServiceList_member
+var _PriceLists = &ssdIQ
+var _PriceLists_member = &s97A1
 
-var _String = &s_String
+var _RegionCode = &s2jUC
 
-var _SynthesizedJsonPriceListJsonItem = &s_SynthesizedJsonPriceListJsonItem
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
+var Service = &siqQT
+var Service_ServiceCode = &sbN8D
+var Service_AttributeNames = &s35nF
 
-var _Value = &s_Value
+var _ServiceCode = &sVWJv
 
-var DescribeServicesRequest = &sDescribeServicesRequest
-var DescribeServicesRequest_ServiceCode = &sDescribeServicesRequest_ServiceCode
-var DescribeServicesRequest_FormatVersion = &sDescribeServicesRequest_FormatVersion
-var DescribeServicesRequest_NextToken = &sDescribeServicesRequest_NextToken
-var DescribeServicesRequest_MaxResults = &sDescribeServicesRequest_MaxResults
+var _ServiceList = &s8Byh
+var _ServiceList_member = &sWS9x
 
-var DescribeServicesResponse = &sDescribeServicesResponse
-var DescribeServicesResponse_Services = &sDescribeServicesResponse_Services
-var DescribeServicesResponse_FormatVersion = &sDescribeServicesResponse_FormatVersion
-var DescribeServicesResponse_NextToken = &sDescribeServicesResponse_NextToken
+var _String = &sLdlk
 
-var GetAttributeValuesRequest = &sGetAttributeValuesRequest
-var GetAttributeValuesRequest_ServiceCode = &sGetAttributeValuesRequest_ServiceCode
-var GetAttributeValuesRequest_AttributeName = &sGetAttributeValuesRequest_AttributeName
-var GetAttributeValuesRequest_NextToken = &sGetAttributeValuesRequest_NextToken
-var GetAttributeValuesRequest_MaxResults = &sGetAttributeValuesRequest_MaxResults
+var _SynthesizedJsonPriceListJsonItem = &syKcG
 
-var GetAttributeValuesResponse = &sGetAttributeValuesResponse
-var GetAttributeValuesResponse_AttributeValues = &sGetAttributeValuesResponse_AttributeValues
-var GetAttributeValuesResponse_NextToken = &sGetAttributeValuesResponse_NextToken
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
 
-var GetPriceListFileUrlRequest = &sGetPriceListFileUrlRequest
-var GetPriceListFileUrlRequest_PriceListArn = &sGetPriceListFileUrlRequest_PriceListArn
-var GetPriceListFileUrlRequest_FileFormat = &sGetPriceListFileUrlRequest_FileFormat
+var _Value = &s6R8s
 
-var GetPriceListFileUrlResponse = &sGetPriceListFileUrlResponse
-var GetPriceListFileUrlResponse_Url = &sGetPriceListFileUrlResponse_Url
+var DescribeServicesRequest = &scdq1
+var DescribeServicesRequest_ServiceCode = &sKzVO
+var DescribeServicesRequest_FormatVersion = &sNkYE
+var DescribeServicesRequest_NextToken = &s6ag1
+var DescribeServicesRequest_MaxResults = &sn5ij
 
-var GetProductsRequest = &sGetProductsRequest
-var GetProductsRequest_ServiceCode = &sGetProductsRequest_ServiceCode
-var GetProductsRequest_Filters = &sGetProductsRequest_Filters
-var GetProductsRequest_FormatVersion = &sGetProductsRequest_FormatVersion
-var GetProductsRequest_NextToken = &sGetProductsRequest_NextToken
-var GetProductsRequest_MaxResults = &sGetProductsRequest_MaxResults
+var DescribeServicesResponse = &s7mBg
+var DescribeServicesResponse_Services = &sQmbW
+var DescribeServicesResponse_FormatVersion = &s9uez
+var DescribeServicesResponse_NextToken = &se1Zc
 
-var GetProductsResponse = &sGetProductsResponse
-var GetProductsResponse_FormatVersion = &sGetProductsResponse_FormatVersion
-var GetProductsResponse_PriceList = &sGetProductsResponse_PriceList
-var GetProductsResponse_NextToken = &sGetProductsResponse_NextToken
+var GetAttributeValuesRequest = &sIzKK
+var GetAttributeValuesRequest_ServiceCode = &sU0w6
+var GetAttributeValuesRequest_AttributeName = &sXlR0
+var GetAttributeValuesRequest_NextToken = &sTODY
+var GetAttributeValuesRequest_MaxResults = &sRxU8
 
-var ListPriceListsRequest = &sListPriceListsRequest
-var ListPriceListsRequest_ServiceCode = &sListPriceListsRequest_ServiceCode
-var ListPriceListsRequest_EffectiveDate = &sListPriceListsRequest_EffectiveDate
-var ListPriceListsRequest_RegionCode = &sListPriceListsRequest_RegionCode
-var ListPriceListsRequest_CurrencyCode = &sListPriceListsRequest_CurrencyCode
-var ListPriceListsRequest_NextToken = &sListPriceListsRequest_NextToken
-var ListPriceListsRequest_MaxResults = &sListPriceListsRequest_MaxResults
+var GetAttributeValuesResponse = &snswg
+var GetAttributeValuesResponse_AttributeValues = &s7I5Z
+var GetAttributeValuesResponse_NextToken = &smiJ2
 
-var ListPriceListsResponse = &sListPriceListsResponse
-var ListPriceListsResponse_PriceLists = &sListPriceListsResponse_PriceLists
-var ListPriceListsResponse_NextToken = &sListPriceListsResponse_NextToken
+var GetPriceListFileUrlRequest = &s1a36
+var GetPriceListFileUrlRequest_PriceListArn = &snOPD
+var GetPriceListFileUrlRequest_FileFormat = &s4UWQ
 
-var AWSPriceListService = &smithy.ServiceSchema{Schema: &s_AWSPriceListService, Version: "2017-10-15"}
+var GetPriceListFileUrlResponse = &sSco1
+var GetPriceListFileUrlResponse_Url = &sIO4C
+
+var GetProductsRequest = &sFjXj
+var GetProductsRequest_ServiceCode = &ssmWJ
+var GetProductsRequest_Filters = &sK25o
+var GetProductsRequest_FormatVersion = &sL7uV
+var GetProductsRequest_NextToken = &skRDc
+var GetProductsRequest_MaxResults = &s6psw
+
+var GetProductsResponse = &szLVi
+var GetProductsResponse_FormatVersion = &sazxE
+var GetProductsResponse_PriceList = &sRj9Y
+var GetProductsResponse_NextToken = &sDbEL
+
+var ListPriceListsRequest = &sdxb5
+var ListPriceListsRequest_ServiceCode = &shtrr
+var ListPriceListsRequest_EffectiveDate = &sMWoY
+var ListPriceListsRequest_RegionCode = &sh0wj
+var ListPriceListsRequest_CurrencyCode = &sAyER
+var ListPriceListsRequest_NextToken = &s9Ioe
+var ListPriceListsRequest_MaxResults = &suz6F
+
+var ListPriceListsResponse = &sZaVy
+var ListPriceListsResponse_PriceLists = &sxPgL
+var ListPriceListsResponse_NextToken = &sMni8
+
+var AWSPriceListService = &smithy.ServiceSchema{Schema: &s5rOl, Version: "2017-10-15"}

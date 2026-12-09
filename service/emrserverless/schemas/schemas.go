@@ -7,2366 +7,2018 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCancelJobRun                                                      smithy.SchemaExtensions
-	eCreateApplication                                                 smithy.SchemaExtensions
-	eDeleteApplication                                                 smithy.SchemaExtensions
-	eGetApplication                                                    smithy.SchemaExtensions
-	eGetDashboardForJobRun                                             smithy.SchemaExtensions
-	eGetJobRun                                                         smithy.SchemaExtensions
-	eGetResourceDashboard                                              smithy.SchemaExtensions
-	eGetSession                                                        smithy.SchemaExtensions
-	eGetSessionEndpoint                                                smithy.SchemaExtensions
-	eListApplications                                                  smithy.SchemaExtensions
-	eListJobRunAttempts                                                smithy.SchemaExtensions
-	eListJobRuns                                                       smithy.SchemaExtensions
-	eListSessions                                                      smithy.SchemaExtensions
-	eListTagsForResource                                               smithy.SchemaExtensions
-	eStartApplication                                                  smithy.SchemaExtensions
-	eStartJobRun                                                       smithy.SchemaExtensions
-	eStartSession                                                      smithy.SchemaExtensions
-	eStopApplication                                                   smithy.SchemaExtensions
-	eTagResource                                                       smithy.SchemaExtensions
-	eTerminateSession                                                  smithy.SchemaExtensions
-	eUntagResource                                                     smithy.SchemaExtensions
-	eUpdateApplication                                                 smithy.SchemaExtensions
-	e_AwsToledoWebService                                              smithy.SchemaExtensions
-	eApplication                                                       smithy.SchemaExtensions
-	eApplication_applicationId                                         smithy.SchemaExtensions
-	eApplication_name                                                  smithy.SchemaExtensions
-	eApplication_arn                                                   smithy.SchemaExtensions
-	eApplication_releaseLabel                                          smithy.SchemaExtensions
-	eApplication_type                                                  smithy.SchemaExtensions
-	eApplication_state                                                 smithy.SchemaExtensions
-	eApplication_stateDetails                                          smithy.SchemaExtensions
-	eApplication_initialCapacity                                       smithy.SchemaExtensions
-	eApplication_maximumCapacity                                       smithy.SchemaExtensions
-	eApplication_createdAt                                             smithy.SchemaExtensions
-	eApplication_updatedAt                                             smithy.SchemaExtensions
-	eApplication_tags                                                  smithy.SchemaExtensions
-	eApplication_autoStartConfiguration                                smithy.SchemaExtensions
-	eApplication_autoStopConfiguration                                 smithy.SchemaExtensions
-	eApplication_networkConfiguration                                  smithy.SchemaExtensions
-	eApplication_architecture                                          smithy.SchemaExtensions
-	eApplication_imageConfiguration                                    smithy.SchemaExtensions
-	eApplication_workerTypeSpecifications                              smithy.SchemaExtensions
-	eApplication_runtimeConfiguration                                  smithy.SchemaExtensions
-	eApplication_monitoringConfiguration                               smithy.SchemaExtensions
-	eApplication_diskEncryptionConfiguration                           smithy.SchemaExtensions
-	eApplication_interactiveConfiguration                              smithy.SchemaExtensions
-	eApplication_schedulerConfiguration                                smithy.SchemaExtensions
-	eApplication_identityCenterConfiguration                           smithy.SchemaExtensions
-	eApplication_jobLevelCostAllocationConfiguration                   smithy.SchemaExtensions
-	e_ApplicationArn                                                   smithy.SchemaExtensions
-	e_ApplicationId                                                    smithy.SchemaExtensions
-	e_ApplicationList                                                  smithy.SchemaExtensions
-	e_ApplicationList_member                                           smithy.SchemaExtensions
-	e_ApplicationName                                                  smithy.SchemaExtensions
-	e_ApplicationState                                                 smithy.SchemaExtensions
-	e_ApplicationStateSet                                              smithy.SchemaExtensions
-	e_ApplicationStateSet_member                                       smithy.SchemaExtensions
-	eApplicationSummary                                                smithy.SchemaExtensions
-	eApplicationSummary_id                                             smithy.SchemaExtensions
-	eApplicationSummary_name                                           smithy.SchemaExtensions
-	eApplicationSummary_arn                                            smithy.SchemaExtensions
-	eApplicationSummary_releaseLabel                                   smithy.SchemaExtensions
-	eApplicationSummary_type                                           smithy.SchemaExtensions
-	eApplicationSummary_state                                          smithy.SchemaExtensions
-	eApplicationSummary_stateDetails                                   smithy.SchemaExtensions
-	eApplicationSummary_createdAt                                      smithy.SchemaExtensions
-	eApplicationSummary_updatedAt                                      smithy.SchemaExtensions
-	eApplicationSummary_architecture                                   smithy.SchemaExtensions
-	e_Architecture                                                     smithy.SchemaExtensions
-	e_Arn                                                              smithy.SchemaExtensions
-	e_AttemptNumber                                                    smithy.SchemaExtensions
-	eAutoStartConfig                                                   smithy.SchemaExtensions
-	eAutoStartConfig_enabled                                           smithy.SchemaExtensions
-	eAutoStopConfig                                                    smithy.SchemaExtensions
-	eAutoStopConfig_enabled                                            smithy.SchemaExtensions
-	eAutoStopConfig_idleTimeoutMinutes                                 smithy.SchemaExtensions
-	e_ClientToken                                                      smithy.SchemaExtensions
-	eCloudWatchLoggingConfiguration                                    smithy.SchemaExtensions
-	eCloudWatchLoggingConfiguration_enabled                            smithy.SchemaExtensions
-	eCloudWatchLoggingConfiguration_logGroupName                       smithy.SchemaExtensions
-	eCloudWatchLoggingConfiguration_logStreamNamePrefix                smithy.SchemaExtensions
-	eCloudWatchLoggingConfiguration_encryptionKeyArn                   smithy.SchemaExtensions
-	eCloudWatchLoggingConfiguration_logTypes                           smithy.SchemaExtensions
-	eConfiguration                                                     smithy.SchemaExtensions
-	eConfiguration_classification                                      smithy.SchemaExtensions
-	eConfiguration_properties                                          smithy.SchemaExtensions
-	eConfiguration_configurations                                      smithy.SchemaExtensions
-	e_ConfigurationList                                                smithy.SchemaExtensions
-	e_ConfigurationList_member                                         smithy.SchemaExtensions
-	eConfigurationOverrides                                            smithy.SchemaExtensions
-	eConfigurationOverrides_applicationConfiguration                   smithy.SchemaExtensions
-	eConfigurationOverrides_monitoringConfiguration                    smithy.SchemaExtensions
-	eConfigurationOverrides_diskEncryptionConfiguration                smithy.SchemaExtensions
-	e_ConfigurationPropertyKey                                         smithy.SchemaExtensions
-	e_ConfigurationPropertyValue                                       smithy.SchemaExtensions
-	eConflictException                                                 smithy.SchemaExtensions
-	eConflictException_message                                         smithy.SchemaExtensions
-	e_CpuSize                                                          smithy.SchemaExtensions
-	e_Date                                                             smithy.SchemaExtensions
-	eDiskEncryptionConfiguration                                       smithy.SchemaExtensions
-	eDiskEncryptionConfiguration_encryptionContext                     smithy.SchemaExtensions
-	eDiskEncryptionConfiguration_encryptionKeyArn                      smithy.SchemaExtensions
-	e_DiskSize                                                         smithy.SchemaExtensions
-	e_DiskType                                                         smithy.SchemaExtensions
-	e_Duration                                                         smithy.SchemaExtensions
-	e_EncryptionContext                                                smithy.SchemaExtensions
-	e_EncryptionContext_key                                            smithy.SchemaExtensions
-	e_EncryptionContext_value                                          smithy.SchemaExtensions
-	e_EncryptionContextKey                                             smithy.SchemaExtensions
-	e_EncryptionContextValue                                           smithy.SchemaExtensions
-	e_EncryptionKeyArn                                                 smithy.SchemaExtensions
-	e_EndpointUrl                                                      smithy.SchemaExtensions
-	e_EngineType                                                       smithy.SchemaExtensions
-	e_EntryPointArgument                                               smithy.SchemaExtensions
-	e_EntryPointArguments                                              smithy.SchemaExtensions
-	e_EntryPointArguments_member                                       smithy.SchemaExtensions
-	e_EntryPointPath                                                   smithy.SchemaExtensions
-	eFlexExecution                                                     smithy.SchemaExtensions
-	eFlexExecution_enabled                                             smithy.SchemaExtensions
-	eHive                                                              smithy.SchemaExtensions
-	eHive_query                                                        smithy.SchemaExtensions
-	eHive_initQueryFile                                                smithy.SchemaExtensions
-	eHive_parameters                                                   smithy.SchemaExtensions
-	e_HiveCliParameters                                                smithy.SchemaExtensions
-	e_IAMRoleArn                                                       smithy.SchemaExtensions
-	e_IdentityCenterApplicationArn                                     smithy.SchemaExtensions
-	eIdentityCenterConfiguration                                       smithy.SchemaExtensions
-	eIdentityCenterConfiguration_identityCenterInstanceArn             smithy.SchemaExtensions
-	eIdentityCenterConfiguration_identityCenterApplicationArn          smithy.SchemaExtensions
-	eIdentityCenterConfiguration_userBackgroundSessionsEnabled         smithy.SchemaExtensions
-	eIdentityCenterConfigurationInput                                  smithy.SchemaExtensions
-	eIdentityCenterConfigurationInput_identityCenterInstanceArn        smithy.SchemaExtensions
-	eIdentityCenterConfigurationInput_userBackgroundSessionsEnabled    smithy.SchemaExtensions
-	e_IdentityCenterInstanceArn                                        smithy.SchemaExtensions
-	eImageConfiguration                                                smithy.SchemaExtensions
-	eImageConfiguration_imageUri                                       smithy.SchemaExtensions
-	eImageConfiguration_resolvedImageDigest                            smithy.SchemaExtensions
-	eImageConfiguration_applicationLevelDigestResolution               smithy.SchemaExtensions
-	eImageConfigurationInput                                           smithy.SchemaExtensions
-	eImageConfigurationInput_imageUri                                  smithy.SchemaExtensions
-	eImageConfigurationInput_applicationLevelDigestResolution          smithy.SchemaExtensions
-	e_ImageDigest                                                      smithy.SchemaExtensions
-	e_ImageUri                                                         smithy.SchemaExtensions
-	eInitialCapacityConfig                                             smithy.SchemaExtensions
-	eInitialCapacityConfig_workerCount                                 smithy.SchemaExtensions
-	eInitialCapacityConfig_workerConfiguration                         smithy.SchemaExtensions
-	e_InitialCapacityConfigMap                                         smithy.SchemaExtensions
-	e_InitialCapacityConfigMap_key                                     smithy.SchemaExtensions
-	e_InitialCapacityConfigMap_value                                   smithy.SchemaExtensions
-	e_InitScriptPath                                                   smithy.SchemaExtensions
-	eInteractiveConfiguration                                          smithy.SchemaExtensions
-	eInteractiveConfiguration_studioEnabled                            smithy.SchemaExtensions
-	eInteractiveConfiguration_livyEndpointEnabled                      smithy.SchemaExtensions
-	eInteractiveConfiguration_sessionEnabled                           smithy.SchemaExtensions
-	eInternalServerException                                           smithy.SchemaExtensions
-	eInternalServerException_message                                   smithy.SchemaExtensions
-	e_JobArn                                                           smithy.SchemaExtensions
-	eJobDriver                                                         smithy.SchemaExtensions
-	eJobDriver_sparkSubmit                                             smithy.SchemaExtensions
-	eJobDriver_hive                                                    smithy.SchemaExtensions
-	eJobLevelCostAllocationConfiguration                               smithy.SchemaExtensions
-	eJobLevelCostAllocationConfiguration_enabled                       smithy.SchemaExtensions
-	eJobRun                                                            smithy.SchemaExtensions
-	eJobRun_applicationId                                              smithy.SchemaExtensions
-	eJobRun_jobRunId                                                   smithy.SchemaExtensions
-	eJobRun_name                                                       smithy.SchemaExtensions
-	eJobRun_arn                                                        smithy.SchemaExtensions
-	eJobRun_createdBy                                                  smithy.SchemaExtensions
-	eJobRun_createdAt                                                  smithy.SchemaExtensions
-	eJobRun_updatedAt                                                  smithy.SchemaExtensions
-	eJobRun_executionRole                                              smithy.SchemaExtensions
-	eJobRun_executionIamPolicy                                         smithy.SchemaExtensions
-	eJobRun_state                                                      smithy.SchemaExtensions
-	eJobRun_stateDetails                                               smithy.SchemaExtensions
-	eJobRun_releaseLabel                                               smithy.SchemaExtensions
-	eJobRun_configurationOverrides                                     smithy.SchemaExtensions
-	eJobRun_jobDriver                                                  smithy.SchemaExtensions
-	eJobRun_tags                                                       smithy.SchemaExtensions
-	eJobRun_totalResourceUtilization                                   smithy.SchemaExtensions
-	eJobRun_networkConfiguration                                       smithy.SchemaExtensions
-	eJobRun_totalExecutionDurationSeconds                              smithy.SchemaExtensions
-	eJobRun_executionTimeoutMinutes                                    smithy.SchemaExtensions
-	eJobRun_billedResourceUtilization                                  smithy.SchemaExtensions
-	eJobRun_mode                                                       smithy.SchemaExtensions
-	eJobRun_retryPolicy                                                smithy.SchemaExtensions
-	eJobRun_attempt                                                    smithy.SchemaExtensions
-	eJobRun_attemptCreatedAt                                           smithy.SchemaExtensions
-	eJobRun_attemptUpdatedAt                                           smithy.SchemaExtensions
-	eJobRun_startedAt                                                  smithy.SchemaExtensions
-	eJobRun_endedAt                                                    smithy.SchemaExtensions
-	eJobRun_queuedDurationMilliseconds                                 smithy.SchemaExtensions
-	eJobRun_imageConfiguration                                         smithy.SchemaExtensions
-	eJobRun_workerTypeSpecifications                                   smithy.SchemaExtensions
-	eJobRun_flexExecution                                              smithy.SchemaExtensions
-	e_JobRunAttempts                                                   smithy.SchemaExtensions
-	e_JobRunAttempts_member                                            smithy.SchemaExtensions
-	eJobRunAttemptSummary                                              smithy.SchemaExtensions
-	eJobRunAttemptSummary_applicationId                                smithy.SchemaExtensions
-	eJobRunAttemptSummary_id                                           smithy.SchemaExtensions
-	eJobRunAttemptSummary_name                                         smithy.SchemaExtensions
-	eJobRunAttemptSummary_mode                                         smithy.SchemaExtensions
-	eJobRunAttemptSummary_arn                                          smithy.SchemaExtensions
-	eJobRunAttemptSummary_createdBy                                    smithy.SchemaExtensions
-	eJobRunAttemptSummary_jobCreatedAt                                 smithy.SchemaExtensions
-	eJobRunAttemptSummary_createdAt                                    smithy.SchemaExtensions
-	eJobRunAttemptSummary_updatedAt                                    smithy.SchemaExtensions
-	eJobRunAttemptSummary_executionRole                                smithy.SchemaExtensions
-	eJobRunAttemptSummary_state                                        smithy.SchemaExtensions
-	eJobRunAttemptSummary_stateDetails                                 smithy.SchemaExtensions
-	eJobRunAttemptSummary_releaseLabel                                 smithy.SchemaExtensions
-	eJobRunAttemptSummary_type                                         smithy.SchemaExtensions
-	eJobRunAttemptSummary_attempt                                      smithy.SchemaExtensions
-	eJobRunAttemptSummary_flexExecution                                smithy.SchemaExtensions
-	eJobRunExecutionIamPolicy                                          smithy.SchemaExtensions
-	eJobRunExecutionIamPolicy_policy                                   smithy.SchemaExtensions
-	eJobRunExecutionIamPolicy_policyArns                               smithy.SchemaExtensions
-	e_JobRunId                                                         smithy.SchemaExtensions
-	e_JobRunMode                                                       smithy.SchemaExtensions
-	e_JobRuns                                                          smithy.SchemaExtensions
-	e_JobRuns_member                                                   smithy.SchemaExtensions
-	e_JobRunState                                                      smithy.SchemaExtensions
-	e_JobRunStateSet                                                   smithy.SchemaExtensions
-	e_JobRunStateSet_member                                            smithy.SchemaExtensions
-	eJobRunSummary                                                     smithy.SchemaExtensions
-	eJobRunSummary_applicationId                                       smithy.SchemaExtensions
-	eJobRunSummary_id                                                  smithy.SchemaExtensions
-	eJobRunSummary_name                                                smithy.SchemaExtensions
-	eJobRunSummary_mode                                                smithy.SchemaExtensions
-	eJobRunSummary_arn                                                 smithy.SchemaExtensions
-	eJobRunSummary_createdBy                                           smithy.SchemaExtensions
-	eJobRunSummary_createdAt                                           smithy.SchemaExtensions
-	eJobRunSummary_updatedAt                                           smithy.SchemaExtensions
-	eJobRunSummary_executionRole                                       smithy.SchemaExtensions
-	eJobRunSummary_state                                               smithy.SchemaExtensions
-	eJobRunSummary_stateDetails                                        smithy.SchemaExtensions
-	eJobRunSummary_releaseLabel                                        smithy.SchemaExtensions
-	eJobRunSummary_type                                                smithy.SchemaExtensions
-	eJobRunSummary_attempt                                             smithy.SchemaExtensions
-	eJobRunSummary_attemptCreatedAt                                    smithy.SchemaExtensions
-	eJobRunSummary_attemptUpdatedAt                                    smithy.SchemaExtensions
-	eJobRunSummary_flexExecution                                       smithy.SchemaExtensions
-	e_JobRunType                                                       smithy.SchemaExtensions
-	e_LogGroupName                                                     smithy.SchemaExtensions
-	e_LogStreamNamePrefix                                              smithy.SchemaExtensions
-	e_LogTypeList                                                      smithy.SchemaExtensions
-	e_LogTypeList_member                                               smithy.SchemaExtensions
-	e_LogTypeMap                                                       smithy.SchemaExtensions
-	e_LogTypeMap_key                                                   smithy.SchemaExtensions
-	e_LogTypeMap_value                                                 smithy.SchemaExtensions
-	e_LogTypeString                                                    smithy.SchemaExtensions
-	eManagedPersistenceMonitoringConfiguration                         smithy.SchemaExtensions
-	eManagedPersistenceMonitoringConfiguration_enabled                 smithy.SchemaExtensions
-	eManagedPersistenceMonitoringConfiguration_encryptionKeyArn        smithy.SchemaExtensions
-	eMaximumAllowedResources                                           smithy.SchemaExtensions
-	eMaximumAllowedResources_cpu                                       smithy.SchemaExtensions
-	eMaximumAllowedResources_memory                                    smithy.SchemaExtensions
-	eMaximumAllowedResources_disk                                      smithy.SchemaExtensions
-	e_MemorySize                                                       smithy.SchemaExtensions
-	eMonitoringConfiguration                                           smithy.SchemaExtensions
-	eMonitoringConfiguration_s3MonitoringConfiguration                 smithy.SchemaExtensions
-	eMonitoringConfiguration_managedPersistenceMonitoringConfiguration smithy.SchemaExtensions
-	eMonitoringConfiguration_cloudWatchLoggingConfiguration            smithy.SchemaExtensions
-	eMonitoringConfiguration_prometheusMonitoringConfiguration         smithy.SchemaExtensions
-	eNetworkConfiguration                                              smithy.SchemaExtensions
-	eNetworkConfiguration_subnetIds                                    smithy.SchemaExtensions
-	eNetworkConfiguration_securityGroupIds                             smithy.SchemaExtensions
-	e_NextToken                                                        smithy.SchemaExtensions
-	e_PolicyArnList                                                    smithy.SchemaExtensions
-	e_PolicyArnList_member                                             smithy.SchemaExtensions
-	e_PolicyDocument                                                   smithy.SchemaExtensions
-	ePrometheusMonitoringConfiguration                                 smithy.SchemaExtensions
-	ePrometheusMonitoringConfiguration_remoteWriteUrl                  smithy.SchemaExtensions
-	e_PrometheusUrlString                                              smithy.SchemaExtensions
-	e_Query                                                            smithy.SchemaExtensions
-	e_ReleaseLabel                                                     smithy.SchemaExtensions
-	e_RequestIdentityUserArn                                           smithy.SchemaExtensions
-	e_ResourceArn                                                      smithy.SchemaExtensions
-	e_ResourceId                                                       smithy.SchemaExtensions
-	eResourceNotFoundException                                         smithy.SchemaExtensions
-	eResourceNotFoundException_message                                 smithy.SchemaExtensions
-	e_ResourceType                                                     smithy.SchemaExtensions
-	eResourceUtilization                                               smithy.SchemaExtensions
-	eResourceUtilization_vCPUHour                                      smithy.SchemaExtensions
-	eResourceUtilization_memoryGBHour                                  smithy.SchemaExtensions
-	eResourceUtilization_storageGBHour                                 smithy.SchemaExtensions
-	eRetryPolicy                                                       smithy.SchemaExtensions
-	eRetryPolicy_maxAttempts                                           smithy.SchemaExtensions
-	eRetryPolicy_maxFailedAttemptsPerHour                              smithy.SchemaExtensions
-	eS3MonitoringConfiguration                                         smithy.SchemaExtensions
-	eS3MonitoringConfiguration_logUri                                  smithy.SchemaExtensions
-	eS3MonitoringConfiguration_encryptionKeyArn                        smithy.SchemaExtensions
-	eSchedulerConfiguration                                            smithy.SchemaExtensions
-	eSchedulerConfiguration_queueTimeoutMinutes                        smithy.SchemaExtensions
-	eSchedulerConfiguration_maxConcurrentRuns                          smithy.SchemaExtensions
-	e_SecurityGroupIds                                                 smithy.SchemaExtensions
-	e_SecurityGroupIds_member                                          smithy.SchemaExtensions
-	e_SecurityGroupString                                              smithy.SchemaExtensions
-	e_SensitivePropertiesMap                                           smithy.SchemaExtensions
-	e_SensitivePropertiesMap_key                                       smithy.SchemaExtensions
-	e_SensitivePropertiesMap_value                                     smithy.SchemaExtensions
-	eServiceQuotaExceededException                                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                             smithy.SchemaExtensions
-	eSession                                                           smithy.SchemaExtensions
-	eSession_applicationId                                             smithy.SchemaExtensions
-	eSession_sessionId                                                 smithy.SchemaExtensions
-	eSession_arn                                                       smithy.SchemaExtensions
-	eSession_name                                                      smithy.SchemaExtensions
-	eSession_state                                                     smithy.SchemaExtensions
-	eSession_stateDetails                                              smithy.SchemaExtensions
-	eSession_releaseLabel                                              smithy.SchemaExtensions
-	eSession_executionRoleArn                                          smithy.SchemaExtensions
-	eSession_createdBy                                                 smithy.SchemaExtensions
-	eSession_createdAt                                                 smithy.SchemaExtensions
-	eSession_updatedAt                                                 smithy.SchemaExtensions
-	eSession_startedAt                                                 smithy.SchemaExtensions
-	eSession_endedAt                                                   smithy.SchemaExtensions
-	eSession_idleSince                                                 smithy.SchemaExtensions
-	eSession_configurationOverrides                                    smithy.SchemaExtensions
-	eSession_networkConfiguration                                      smithy.SchemaExtensions
-	eSession_idleTimeoutMinutes                                        smithy.SchemaExtensions
-	eSession_tags                                                      smithy.SchemaExtensions
-	eSession_totalResourceUtilization                                  smithy.SchemaExtensions
-	eSession_billedResourceUtilization                                 smithy.SchemaExtensions
-	eSession_totalExecutionDurationSeconds                             smithy.SchemaExtensions
-	e_SessionArn                                                       smithy.SchemaExtensions
-	e_SessionAuthToken                                                 smithy.SchemaExtensions
-	eSessionConfigurationOverrides                                     smithy.SchemaExtensions
-	eSessionConfigurationOverrides_runtimeConfiguration                smithy.SchemaExtensions
-	e_SessionId                                                        smithy.SchemaExtensions
-	e_Sessions                                                         smithy.SchemaExtensions
-	e_Sessions_member                                                  smithy.SchemaExtensions
-	e_SessionState                                                     smithy.SchemaExtensions
-	e_SessionStateSet                                                  smithy.SchemaExtensions
-	e_SessionStateSet_member                                           smithy.SchemaExtensions
-	eSessionSummary                                                    smithy.SchemaExtensions
-	eSessionSummary_applicationId                                      smithy.SchemaExtensions
-	eSessionSummary_sessionId                                          smithy.SchemaExtensions
-	eSessionSummary_arn                                                smithy.SchemaExtensions
-	eSessionSummary_name                                               smithy.SchemaExtensions
-	eSessionSummary_state                                              smithy.SchemaExtensions
-	eSessionSummary_stateDetails                                       smithy.SchemaExtensions
-	eSessionSummary_releaseLabel                                       smithy.SchemaExtensions
-	eSessionSummary_executionRoleArn                                   smithy.SchemaExtensions
-	eSessionSummary_createdBy                                          smithy.SchemaExtensions
-	eSessionSummary_createdAt                                          smithy.SchemaExtensions
-	eSessionSummary_updatedAt                                          smithy.SchemaExtensions
-	e_ShutdownGracePeriodInSeconds                                     smithy.SchemaExtensions
-	eSparkSubmit                                                       smithy.SchemaExtensions
-	eSparkSubmit_entryPoint                                            smithy.SchemaExtensions
-	eSparkSubmit_entryPointArguments                                   smithy.SchemaExtensions
-	eSparkSubmit_sparkSubmitParameters                                 smithy.SchemaExtensions
-	e_SparkSubmitParameters                                            smithy.SchemaExtensions
-	e_String1024                                                       smithy.SchemaExtensions
-	e_String256                                                        smithy.SchemaExtensions
-	e_SubnetIds                                                        smithy.SchemaExtensions
-	e_SubnetIds_member                                                 smithy.SchemaExtensions
-	e_SubnetString                                                     smithy.SchemaExtensions
-	e_TagKey                                                           smithy.SchemaExtensions
-	e_TagKeyList                                                       smithy.SchemaExtensions
-	e_TagKeyList_member                                                smithy.SchemaExtensions
-	e_TagMap                                                           smithy.SchemaExtensions
-	e_TagMap_key                                                       smithy.SchemaExtensions
-	e_TagMap_value                                                     smithy.SchemaExtensions
-	e_TagValue                                                         smithy.SchemaExtensions
-	eTotalResourceUtilization                                          smithy.SchemaExtensions
-	eTotalResourceUtilization_vCPUHour                                 smithy.SchemaExtensions
-	eTotalResourceUtilization_memoryGBHour                             smithy.SchemaExtensions
-	eTotalResourceUtilization_storageGBHour                            smithy.SchemaExtensions
-	e_UriString                                                        smithy.SchemaExtensions
-	e_Url                                                              smithy.SchemaExtensions
-	eValidationException                                               smithy.SchemaExtensions
-	eValidationException_message                                       smithy.SchemaExtensions
-	e_WorkerCounts                                                     smithy.SchemaExtensions
-	eWorkerResourceConfig                                              smithy.SchemaExtensions
-	eWorkerResourceConfig_cpu                                          smithy.SchemaExtensions
-	eWorkerResourceConfig_memory                                       smithy.SchemaExtensions
-	eWorkerResourceConfig_disk                                         smithy.SchemaExtensions
-	eWorkerResourceConfig_diskType                                     smithy.SchemaExtensions
-	eWorkerTypeSpecification                                           smithy.SchemaExtensions
-	eWorkerTypeSpecification_imageConfiguration                        smithy.SchemaExtensions
-	eWorkerTypeSpecificationInput                                      smithy.SchemaExtensions
-	eWorkerTypeSpecificationInput_imageConfiguration                   smithy.SchemaExtensions
-	e_WorkerTypeSpecificationInputMap                                  smithy.SchemaExtensions
-	e_WorkerTypeSpecificationInputMap_key                              smithy.SchemaExtensions
-	e_WorkerTypeSpecificationInputMap_value                            smithy.SchemaExtensions
-	e_WorkerTypeSpecificationMap                                       smithy.SchemaExtensions
-	e_WorkerTypeSpecificationMap_key                                   smithy.SchemaExtensions
-	e_WorkerTypeSpecificationMap_value                                 smithy.SchemaExtensions
-	e_WorkerTypeString                                                 smithy.SchemaExtensions
-	eCancelJobRunRequest                                               smithy.SchemaExtensions
-	eCancelJobRunRequest_applicationId                                 smithy.SchemaExtensions
-	eCancelJobRunRequest_jobRunId                                      smithy.SchemaExtensions
-	eCancelJobRunRequest_shutdownGracePeriodInSeconds                  smithy.SchemaExtensions
-	eCancelJobRunResponse                                              smithy.SchemaExtensions
-	eCancelJobRunResponse_applicationId                                smithy.SchemaExtensions
-	eCancelJobRunResponse_jobRunId                                     smithy.SchemaExtensions
-	eCreateApplicationRequest                                          smithy.SchemaExtensions
-	eCreateApplicationRequest_name                                     smithy.SchemaExtensions
-	eCreateApplicationRequest_releaseLabel                             smithy.SchemaExtensions
-	eCreateApplicationRequest_type                                     smithy.SchemaExtensions
-	eCreateApplicationRequest_clientToken                              smithy.SchemaExtensions
-	eCreateApplicationRequest_initialCapacity                          smithy.SchemaExtensions
-	eCreateApplicationRequest_maximumCapacity                          smithy.SchemaExtensions
-	eCreateApplicationRequest_tags                                     smithy.SchemaExtensions
-	eCreateApplicationRequest_autoStartConfiguration                   smithy.SchemaExtensions
-	eCreateApplicationRequest_autoStopConfiguration                    smithy.SchemaExtensions
-	eCreateApplicationRequest_networkConfiguration                     smithy.SchemaExtensions
-	eCreateApplicationRequest_architecture                             smithy.SchemaExtensions
-	eCreateApplicationRequest_imageConfiguration                       smithy.SchemaExtensions
-	eCreateApplicationRequest_workerTypeSpecifications                 smithy.SchemaExtensions
-	eCreateApplicationRequest_runtimeConfiguration                     smithy.SchemaExtensions
-	eCreateApplicationRequest_monitoringConfiguration                  smithy.SchemaExtensions
-	eCreateApplicationRequest_diskEncryptionConfiguration              smithy.SchemaExtensions
-	eCreateApplicationRequest_interactiveConfiguration                 smithy.SchemaExtensions
-	eCreateApplicationRequest_schedulerConfiguration                   smithy.SchemaExtensions
-	eCreateApplicationRequest_identityCenterConfiguration              smithy.SchemaExtensions
-	eCreateApplicationRequest_jobLevelCostAllocationConfiguration      smithy.SchemaExtensions
-	eCreateApplicationResponse                                         smithy.SchemaExtensions
-	eCreateApplicationResponse_applicationId                           smithy.SchemaExtensions
-	eCreateApplicationResponse_name                                    smithy.SchemaExtensions
-	eCreateApplicationResponse_arn                                     smithy.SchemaExtensions
-	eDeleteApplicationRequest                                          smithy.SchemaExtensions
-	eDeleteApplicationRequest_applicationId                            smithy.SchemaExtensions
-	eDeleteApplicationResponse                                         smithy.SchemaExtensions
-	eGetApplicationRequest                                             smithy.SchemaExtensions
-	eGetApplicationRequest_applicationId                               smithy.SchemaExtensions
-	eGetApplicationResponse                                            smithy.SchemaExtensions
-	eGetApplicationResponse_application                                smithy.SchemaExtensions
-	eGetDashboardForJobRunRequest                                      smithy.SchemaExtensions
-	eGetDashboardForJobRunRequest_applicationId                        smithy.SchemaExtensions
-	eGetDashboardForJobRunRequest_jobRunId                             smithy.SchemaExtensions
-	eGetDashboardForJobRunRequest_attempt                              smithy.SchemaExtensions
-	eGetDashboardForJobRunRequest_accessSystemProfileLogs              smithy.SchemaExtensions
-	eGetDashboardForJobRunResponse                                     smithy.SchemaExtensions
-	eGetDashboardForJobRunResponse_url                                 smithy.SchemaExtensions
-	eGetJobRunRequest                                                  smithy.SchemaExtensions
-	eGetJobRunRequest_applicationId                                    smithy.SchemaExtensions
-	eGetJobRunRequest_jobRunId                                         smithy.SchemaExtensions
-	eGetJobRunRequest_attempt                                          smithy.SchemaExtensions
-	eGetJobRunResponse                                                 smithy.SchemaExtensions
-	eGetJobRunResponse_jobRun                                          smithy.SchemaExtensions
-	eGetResourceDashboardRequest                                       smithy.SchemaExtensions
-	eGetResourceDashboardRequest_applicationId                         smithy.SchemaExtensions
-	eGetResourceDashboardRequest_resourceId                            smithy.SchemaExtensions
-	eGetResourceDashboardRequest_resourceType                          smithy.SchemaExtensions
-	eGetResourceDashboardRequest_accessSystemProfileLogs               smithy.SchemaExtensions
-	eGetResourceDashboardResponse                                      smithy.SchemaExtensions
-	eGetResourceDashboardResponse_url                                  smithy.SchemaExtensions
-	eGetSessionEndpointRequest                                         smithy.SchemaExtensions
-	eGetSessionEndpointRequest_applicationId                           smithy.SchemaExtensions
-	eGetSessionEndpointRequest_sessionId                               smithy.SchemaExtensions
-	eGetSessionEndpointResponse                                        smithy.SchemaExtensions
-	eGetSessionEndpointResponse_applicationId                          smithy.SchemaExtensions
-	eGetSessionEndpointResponse_sessionId                              smithy.SchemaExtensions
-	eGetSessionEndpointResponse_endpoint                               smithy.SchemaExtensions
-	eGetSessionEndpointResponse_authToken                              smithy.SchemaExtensions
-	eGetSessionEndpointResponse_authTokenExpiresAt                     smithy.SchemaExtensions
-	eGetSessionRequest                                                 smithy.SchemaExtensions
-	eGetSessionRequest_applicationId                                   smithy.SchemaExtensions
-	eGetSessionRequest_sessionId                                       smithy.SchemaExtensions
-	eGetSessionResponse                                                smithy.SchemaExtensions
-	eGetSessionResponse_session                                        smithy.SchemaExtensions
-	eListApplicationsRequest                                           smithy.SchemaExtensions
-	eListApplicationsRequest_nextToken                                 smithy.SchemaExtensions
-	eListApplicationsRequest_maxResults                                smithy.SchemaExtensions
-	eListApplicationsRequest_states                                    smithy.SchemaExtensions
-	eListApplicationsResponse                                          smithy.SchemaExtensions
-	eListApplicationsResponse_applications                             smithy.SchemaExtensions
-	eListApplicationsResponse_nextToken                                smithy.SchemaExtensions
-	eListJobRunAttemptsRequest                                         smithy.SchemaExtensions
-	eListJobRunAttemptsRequest_applicationId                           smithy.SchemaExtensions
-	eListJobRunAttemptsRequest_jobRunId                                smithy.SchemaExtensions
-	eListJobRunAttemptsRequest_nextToken                               smithy.SchemaExtensions
-	eListJobRunAttemptsRequest_maxResults                              smithy.SchemaExtensions
-	eListJobRunAttemptsResponse                                        smithy.SchemaExtensions
-	eListJobRunAttemptsResponse_jobRunAttempts                         smithy.SchemaExtensions
-	eListJobRunAttemptsResponse_nextToken                              smithy.SchemaExtensions
-	eListJobRunsRequest                                                smithy.SchemaExtensions
-	eListJobRunsRequest_applicationId                                  smithy.SchemaExtensions
-	eListJobRunsRequest_nextToken                                      smithy.SchemaExtensions
-	eListJobRunsRequest_maxResults                                     smithy.SchemaExtensions
-	eListJobRunsRequest_createdAtAfter                                 smithy.SchemaExtensions
-	eListJobRunsRequest_createdAtBefore                                smithy.SchemaExtensions
-	eListJobRunsRequest_states                                         smithy.SchemaExtensions
-	eListJobRunsRequest_mode                                           smithy.SchemaExtensions
-	eListJobRunsResponse                                               smithy.SchemaExtensions
-	eListJobRunsResponse_jobRuns                                       smithy.SchemaExtensions
-	eListJobRunsResponse_nextToken                                     smithy.SchemaExtensions
-	eListSessionsRequest                                               smithy.SchemaExtensions
-	eListSessionsRequest_applicationId                                 smithy.SchemaExtensions
-	eListSessionsRequest_nextToken                                     smithy.SchemaExtensions
-	eListSessionsRequest_maxResults                                    smithy.SchemaExtensions
-	eListSessionsRequest_states                                        smithy.SchemaExtensions
-	eListSessionsRequest_createdAtAfter                                smithy.SchemaExtensions
-	eListSessionsRequest_createdAtBefore                               smithy.SchemaExtensions
-	eListSessionsResponse                                              smithy.SchemaExtensions
-	eListSessionsResponse_sessions                                     smithy.SchemaExtensions
-	eListSessionsResponse_nextToken                                    smithy.SchemaExtensions
-	eListTagsForResourceRequest                                        smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                            smithy.SchemaExtensions
-	eListTagsForResourceResponse                                       smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                  smithy.SchemaExtensions
-	eStartApplicationRequest                                           smithy.SchemaExtensions
-	eStartApplicationRequest_applicationId                             smithy.SchemaExtensions
-	eStartApplicationResponse                                          smithy.SchemaExtensions
-	eStartJobRunRequest                                                smithy.SchemaExtensions
-	eStartJobRunRequest_applicationId                                  smithy.SchemaExtensions
-	eStartJobRunRequest_clientToken                                    smithy.SchemaExtensions
-	eStartJobRunRequest_executionRoleArn                               smithy.SchemaExtensions
-	eStartJobRunRequest_executionIamPolicy                             smithy.SchemaExtensions
-	eStartJobRunRequest_jobDriver                                      smithy.SchemaExtensions
-	eStartJobRunRequest_configurationOverrides                         smithy.SchemaExtensions
-	eStartJobRunRequest_tags                                           smithy.SchemaExtensions
-	eStartJobRunRequest_executionTimeoutMinutes                        smithy.SchemaExtensions
-	eStartJobRunRequest_name                                           smithy.SchemaExtensions
-	eStartJobRunRequest_mode                                           smithy.SchemaExtensions
-	eStartJobRunRequest_retryPolicy                                    smithy.SchemaExtensions
-	eStartJobRunRequest_flexExecution                                  smithy.SchemaExtensions
-	eStartJobRunResponse                                               smithy.SchemaExtensions
-	eStartJobRunResponse_applicationId                                 smithy.SchemaExtensions
-	eStartJobRunResponse_jobRunId                                      smithy.SchemaExtensions
-	eStartJobRunResponse_arn                                           smithy.SchemaExtensions
-	eStartSessionRequest                                               smithy.SchemaExtensions
-	eStartSessionRequest_applicationId                                 smithy.SchemaExtensions
-	eStartSessionRequest_clientToken                                   smithy.SchemaExtensions
-	eStartSessionRequest_executionRoleArn                              smithy.SchemaExtensions
-	eStartSessionRequest_configurationOverrides                        smithy.SchemaExtensions
-	eStartSessionRequest_tags                                          smithy.SchemaExtensions
-	eStartSessionRequest_idleTimeoutMinutes                            smithy.SchemaExtensions
-	eStartSessionRequest_name                                          smithy.SchemaExtensions
-	eStartSessionResponse                                              smithy.SchemaExtensions
-	eStartSessionResponse_applicationId                                smithy.SchemaExtensions
-	eStartSessionResponse_sessionId                                    smithy.SchemaExtensions
-	eStartSessionResponse_arn                                          smithy.SchemaExtensions
-	eStopApplicationRequest                                            smithy.SchemaExtensions
-	eStopApplicationRequest_applicationId                              smithy.SchemaExtensions
-	eStopApplicationResponse                                           smithy.SchemaExtensions
-	eTagResourceRequest                                                smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                    smithy.SchemaExtensions
-	eTagResourceRequest_tags                                           smithy.SchemaExtensions
-	eTagResourceResponse                                               smithy.SchemaExtensions
-	eTerminateSessionRequest                                           smithy.SchemaExtensions
-	eTerminateSessionRequest_applicationId                             smithy.SchemaExtensions
-	eTerminateSessionRequest_sessionId                                 smithy.SchemaExtensions
-	eTerminateSessionResponse                                          smithy.SchemaExtensions
-	eTerminateSessionResponse_applicationId                            smithy.SchemaExtensions
-	eTerminateSessionResponse_sessionId                                smithy.SchemaExtensions
-	eUntagResourceRequest                                              smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                  smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                      smithy.SchemaExtensions
-	eUntagResourceResponse                                             smithy.SchemaExtensions
-	eUpdateApplicationRequest                                          smithy.SchemaExtensions
-	eUpdateApplicationRequest_applicationId                            smithy.SchemaExtensions
-	eUpdateApplicationRequest_clientToken                              smithy.SchemaExtensions
-	eUpdateApplicationRequest_initialCapacity                          smithy.SchemaExtensions
-	eUpdateApplicationRequest_maximumCapacity                          smithy.SchemaExtensions
-	eUpdateApplicationRequest_autoStartConfiguration                   smithy.SchemaExtensions
-	eUpdateApplicationRequest_autoStopConfiguration                    smithy.SchemaExtensions
-	eUpdateApplicationRequest_networkConfiguration                     smithy.SchemaExtensions
-	eUpdateApplicationRequest_architecture                             smithy.SchemaExtensions
-	eUpdateApplicationRequest_imageConfiguration                       smithy.SchemaExtensions
-	eUpdateApplicationRequest_workerTypeSpecifications                 smithy.SchemaExtensions
-	eUpdateApplicationRequest_interactiveConfiguration                 smithy.SchemaExtensions
-	eUpdateApplicationRequest_releaseLabel                             smithy.SchemaExtensions
-	eUpdateApplicationRequest_runtimeConfiguration                     smithy.SchemaExtensions
-	eUpdateApplicationRequest_monitoringConfiguration                  smithy.SchemaExtensions
-	eUpdateApplicationRequest_diskEncryptionConfiguration              smithy.SchemaExtensions
-	eUpdateApplicationRequest_schedulerConfiguration                   smithy.SchemaExtensions
-	eUpdateApplicationRequest_identityCenterConfiguration              smithy.SchemaExtensions
-	eUpdateApplicationRequest_jobLevelCostAllocationConfiguration      smithy.SchemaExtensions
-	eUpdateApplicationResponse                                         smithy.SchemaExtensions
-	eUpdateApplicationResponse_application                             smithy.SchemaExtensions
+const ns = "com.amazonaws.emrserverless"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCancelJobRun                              = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "CancelJobRun"}
-	iCreateApplication                         = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "CreateApplication"}
-	iDeleteApplication                         = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "DeleteApplication"}
-	iGetApplication                            = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetApplication"}
-	iGetDashboardForJobRun                     = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetDashboardForJobRun"}
-	iGetJobRun                                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetJobRun"}
-	iGetResourceDashboard                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetResourceDashboard"}
-	iGetSession                                = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetSession"}
-	iGetSessionEndpoint                        = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetSessionEndpoint"}
-	iListApplications                          = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListApplications"}
-	iListJobRunAttempts                        = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListJobRunAttempts"}
-	iListJobRuns                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListJobRuns"}
-	iListSessions                              = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListSessions"}
-	iListTagsForResource                       = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListTagsForResource"}
-	iStartApplication                          = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "StartApplication"}
-	iStartJobRun                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "StartJobRun"}
-	iStartSession                              = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "StartSession"}
-	iStopApplication                           = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "StopApplication"}
-	iTagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "TagResource"}
-	iTerminateSession                          = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "TerminateSession"}
-	iUntagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "UntagResource"}
-	iUpdateApplication                         = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "UpdateApplication"}
-	i_AwsToledoWebService                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "AwsToledoWebService"}
-	iApplication                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "Application"}
-	i_ApplicationArn                           = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ApplicationArn"}
-	i_ApplicationId                            = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ApplicationId"}
-	i_ApplicationList                          = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ApplicationList"}
-	i_ApplicationName                          = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ApplicationName"}
-	i_ApplicationState                         = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ApplicationState"}
-	i_ApplicationStateSet                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ApplicationStateSet"}
-	iApplicationSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ApplicationSummary"}
-	i_Architecture                             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "Architecture"}
-	i_Arn                                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "Arn"}
-	i_AttemptNumber                            = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "AttemptNumber"}
-	iAutoStartConfig                           = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "AutoStartConfig"}
-	iAutoStopConfig                            = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "AutoStopConfig"}
-	i_ClientToken                              = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ClientToken"}
-	iCloudWatchLoggingConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "CloudWatchLoggingConfiguration"}
-	iConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "Configuration"}
-	i_ConfigurationList                        = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ConfigurationList"}
-	iConfigurationOverrides                    = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ConfigurationOverrides"}
-	i_ConfigurationPropertyKey                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ConfigurationPropertyKey"}
-	i_ConfigurationPropertyValue               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ConfigurationPropertyValue"}
-	iConflictException                         = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ConflictException"}
-	i_CpuSize                                  = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "CpuSize"}
-	i_Date                                     = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "Date"}
-	iDiskEncryptionConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "DiskEncryptionConfiguration"}
-	i_DiskSize                                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "DiskSize"}
-	i_DiskType                                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "DiskType"}
-	i_Duration                                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "Duration"}
-	i_EncryptionContext                        = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "EncryptionContext"}
-	i_EncryptionContextKey                     = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "EncryptionContextKey"}
-	i_EncryptionContextValue                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "EncryptionContextValue"}
-	i_EncryptionKeyArn                         = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "EncryptionKeyArn"}
-	i_EndpointUrl                              = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "EndpointUrl"}
-	i_EngineType                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "EngineType"}
-	i_EntryPointArgument                       = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "EntryPointArgument"}
-	i_EntryPointArguments                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "EntryPointArguments"}
-	i_EntryPointPath                           = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "EntryPointPath"}
-	iFlexExecution                             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "FlexExecution"}
-	iHive                                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "Hive"}
-	i_HiveCliParameters                        = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "HiveCliParameters"}
-	i_IAMRoleArn                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "IAMRoleArn"}
-	i_IdentityCenterApplicationArn             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "IdentityCenterApplicationArn"}
-	iIdentityCenterConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "IdentityCenterConfiguration"}
-	iIdentityCenterConfigurationInput          = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "IdentityCenterConfigurationInput"}
-	i_IdentityCenterInstanceArn                = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "IdentityCenterInstanceArn"}
-	iImageConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ImageConfiguration"}
-	iImageConfigurationInput                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ImageConfigurationInput"}
-	i_ImageDigest                              = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ImageDigest"}
-	i_ImageUri                                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ImageUri"}
-	iInitialCapacityConfig                     = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "InitialCapacityConfig"}
-	i_InitialCapacityConfigMap                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "InitialCapacityConfigMap"}
-	i_InitScriptPath                           = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "InitScriptPath"}
-	iInteractiveConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "InteractiveConfiguration"}
-	iInternalServerException                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "InternalServerException"}
-	i_JobArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobArn"}
-	iJobDriver                                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobDriver"}
-	iJobLevelCostAllocationConfiguration       = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobLevelCostAllocationConfiguration"}
-	iJobRun                                    = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobRun"}
-	i_JobRunAttempts                           = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobRunAttempts"}
-	iJobRunAttemptSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobRunAttemptSummary"}
-	iJobRunExecutionIamPolicy                  = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobRunExecutionIamPolicy"}
-	i_JobRunId                                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobRunId"}
-	i_JobRunMode                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobRunMode"}
-	i_JobRuns                                  = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobRuns"}
-	i_JobRunState                              = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobRunState"}
-	i_JobRunStateSet                           = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobRunStateSet"}
-	iJobRunSummary                             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobRunSummary"}
-	i_JobRunType                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "JobRunType"}
-	i_LogGroupName                             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "LogGroupName"}
-	i_LogStreamNamePrefix                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "LogStreamNamePrefix"}
-	i_LogTypeList                              = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "LogTypeList"}
-	i_LogTypeMap                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "LogTypeMap"}
-	i_LogTypeString                            = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "LogTypeString"}
-	iManagedPersistenceMonitoringConfiguration = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ManagedPersistenceMonitoringConfiguration"}
-	iMaximumAllowedResources                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "MaximumAllowedResources"}
-	i_MemorySize                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "MemorySize"}
-	iMonitoringConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "MonitoringConfiguration"}
-	iNetworkConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "NetworkConfiguration"}
-	i_NextToken                                = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "NextToken"}
-	i_PolicyArnList                            = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "PolicyArnList"}
-	i_PolicyDocument                           = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "PolicyDocument"}
-	iPrometheusMonitoringConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "PrometheusMonitoringConfiguration"}
-	i_PrometheusUrlString                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "PrometheusUrlString"}
-	i_Query                                    = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "Query"}
-	i_ReleaseLabel                             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ReleaseLabel"}
-	i_RequestIdentityUserArn                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "RequestIdentityUserArn"}
-	i_ResourceArn                              = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ResourceArn"}
-	i_ResourceId                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ResourceId"}
-	iResourceNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ResourceNotFoundException"}
-	i_ResourceType                             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ResourceType"}
-	iResourceUtilization                       = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ResourceUtilization"}
-	iRetryPolicy                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "RetryPolicy"}
-	iS3MonitoringConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "S3MonitoringConfiguration"}
-	iSchedulerConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SchedulerConfiguration"}
-	i_SecurityGroupIds                         = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SecurityGroupIds"}
-	i_SecurityGroupString                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SecurityGroupString"}
-	i_SensitivePropertiesMap                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SensitivePropertiesMap"}
-	iServiceQuotaExceededException             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ServiceQuotaExceededException"}
-	iSession                                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "Session"}
-	i_SessionArn                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SessionArn"}
-	i_SessionAuthToken                         = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SessionAuthToken"}
-	iSessionConfigurationOverrides             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SessionConfigurationOverrides"}
-	i_SessionId                                = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SessionId"}
-	i_Sessions                                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "Sessions"}
-	i_SessionState                             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SessionState"}
-	i_SessionStateSet                          = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SessionStateSet"}
-	iSessionSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SessionSummary"}
-	i_ShutdownGracePeriodInSeconds             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ShutdownGracePeriodInSeconds"}
-	iSparkSubmit                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SparkSubmit"}
-	i_SparkSubmitParameters                    = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SparkSubmitParameters"}
-	i_String1024                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "String1024"}
-	i_String256                                = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "String256"}
-	i_SubnetIds                                = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SubnetIds"}
-	i_SubnetString                             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "SubnetString"}
-	i_TagKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "TagKey"}
-	i_TagKeyList                               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "TagKeyList"}
-	i_TagMap                                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "TagMap"}
-	i_TagValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "TagValue"}
-	iTotalResourceUtilization                  = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "TotalResourceUtilization"}
-	i_UriString                                = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "UriString"}
-	i_Url                                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "Url"}
-	iValidationException                       = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ValidationException"}
-	i_WorkerCounts                             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "WorkerCounts"}
-	iWorkerResourceConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "WorkerResourceConfig"}
-	iWorkerTypeSpecification                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "WorkerTypeSpecification"}
-	iWorkerTypeSpecificationInput              = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "WorkerTypeSpecificationInput"}
-	i_WorkerTypeSpecificationInputMap          = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "WorkerTypeSpecificationInputMap"}
-	i_WorkerTypeSpecificationMap               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "WorkerTypeSpecificationMap"}
-	i_WorkerTypeString                         = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "WorkerTypeString"}
-	iCancelJobRunRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "CancelJobRunRequest"}
-	iCancelJobRunResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "CancelJobRunResponse"}
-	iCreateApplicationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "CreateApplicationRequest"}
-	iCreateApplicationResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "CreateApplicationResponse"}
-	iDeleteApplicationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "DeleteApplicationRequest"}
-	iDeleteApplicationResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "DeleteApplicationResponse"}
-	iGetApplicationRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetApplicationRequest"}
-	iGetApplicationResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetApplicationResponse"}
-	iGetDashboardForJobRunRequest              = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetDashboardForJobRunRequest"}
-	iGetDashboardForJobRunResponse             = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetDashboardForJobRunResponse"}
-	iGetJobRunRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetJobRunRequest"}
-	iGetJobRunResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetJobRunResponse"}
-	iGetResourceDashboardRequest               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetResourceDashboardRequest"}
-	iGetResourceDashboardResponse              = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetResourceDashboardResponse"}
-	iGetSessionEndpointRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetSessionEndpointRequest"}
-	iGetSessionEndpointResponse                = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetSessionEndpointResponse"}
-	iGetSessionRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetSessionRequest"}
-	iGetSessionResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "GetSessionResponse"}
-	iListApplicationsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListApplicationsRequest"}
-	iListApplicationsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListApplicationsResponse"}
-	iListJobRunAttemptsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListJobRunAttemptsRequest"}
-	iListJobRunAttemptsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListJobRunAttemptsResponse"}
-	iListJobRunsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListJobRunsRequest"}
-	iListJobRunsResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListJobRunsResponse"}
-	iListSessionsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListSessionsRequest"}
-	iListSessionsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListSessionsResponse"}
-	iListTagsForResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "ListTagsForResourceResponse"}
-	iStartApplicationRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "StartApplicationRequest"}
-	iStartApplicationResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "StartApplicationResponse"}
-	iStartJobRunRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "StartJobRunRequest"}
-	iStartJobRunResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "StartJobRunResponse"}
-	iStartSessionRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "StartSessionRequest"}
-	iStartSessionResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "StartSessionResponse"}
-	iStopApplicationRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "StopApplicationRequest"}
-	iStopApplicationResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "StopApplicationResponse"}
-	iTagResourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "TagResourceRequest"}
-	iTagResourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "TagResourceResponse"}
-	iTerminateSessionRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "TerminateSessionRequest"}
-	iTerminateSessionResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "TerminateSessionResponse"}
-	iUntagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "UntagResourceResponse"}
-	iUpdateApplicationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "UpdateApplicationRequest"}
-	iUpdateApplicationResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.emrserverless", Name: "UpdateApplicationResponse"}
-	pBoolean                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pInteger                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pLong                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pDouble                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eBw5g,
+	e3gdN,
+	eE6nC,
+	e6YBE,
+	e3GRv,
+	eJ7RE,
+	exAHT,
+	edSlP,
+	elwZ4,
+	evyQH,
+	ejOpZ,
+	e9aNQ,
+	eR5oh,
+	eM9Sf,
+	e38at,
+	empzF,
+	eOvqJ,
+	edWdD,
+	eTF9d,
+	e5LxE,
+	edZFM,
+	emJVB,
+	eST6k,
+	eDHGW, eyR4V, etSdJ, ex65P, eFcy2, e4QTR, eKkxo, eaRH1, ej3H8, eOYGu, e8ROM, eG2OI, epYXW, ecMPM, eC2vw, ejzgk, eGctc, eHzN2, e8xoj, eulpg, e7Rtk, eQiRO, eSuPB, edLra, eRSjb, emyP8,
+	eICym,
+	eDU8A,
+	ezHcs, e6yKz,
+	evCPf,
+	erDrh,
+	eOX6n, e4lTT,
+	ennph, emBeH, emmhK, eFbom, eShOS, eiGxV, eS4z0, eOg7a, eatoc, etFza, e5TrA,
+	eVKTk,
+	ec9eP,
+	ePIPh,
+	ej2Kb, eYB5P,
+	eP9xH, e6yMl, ekyqp,
+	eMQq9,
+	e5RWJ, e2E4r, esnhq, eNuCg, elURR, eP4w2,
+	e50Se, eYJk0, e87gB, eSGcl,
+	emPSQ, e8PaL,
+	eKv2j, eStuS, eq0Gr, eFPOw,
+	eftB7,
+	emjgF,
+	erXRE, eXdI4,
+	eVuRg,
+	eLagr,
+	e4Gbq, eViYq, eegVP,
+	eJSwD,
+	eB8vS,
+	e56P8,
+	emVhV, eetpu, e1Jsv,
+	ewlxS,
+	ePyOF,
+	eTd9M,
+	eM1AT,
+	encqO,
+	eCftN,
+	ezdtt, e1jUm,
+	e0CMz,
+	eehOz, eMcrB,
+	e1oGB, eGvIS, e5Rdb, eOeeR,
+	eHJhy,
+	eMBZB,
+	eKj5w,
+	eHks5, eVQMB, egHiR, ejR2i,
+	eNkry, efOnz, em0al,
+	ev5Zx,
+	exR3F, eVbP9, eMrpu, emmLW,
+	ed99M, e2KRg, etG7m,
+	eAs9x,
+	elSpO,
+	ebZgk, eQr4h, eNhuB,
+	eFUsf, em598, eLCO1,
+	e4Zff,
+	exml9, eyLqw, edNpK, elz9h,
+	ew1MU, eFXmQ,
+	eEBX0,
+	ee8uB, eNGCm, erVtg,
+	eE5pv, e6UJu,
+	eW3hH, e37oe, eD50C, eJzeZ, eDcjv, esI9J, eCFEl, e7l66, e8ytb, eW6kk, eid6V, ehehi, eomer, e1wIL, ecTcw, eHZPA, eMfzJ, edYqL, ee5Dg, emOx8, ehgSv, eSeMa, eR9kZ, eHrQz, eignL, egvt6, euIN3, eON1Y, eCo4g, eaXe9, eiKZ6, eoU7w,
+	eBVus, eq1et,
+	e6nvR, eldwG, eQrd1, e62hQ, esmeU, e15yH, eqXV8, ewEdE, erBQH, evDau, evwHO, etD80, exY8m, eIzmD, esRi9, eM9Y0, efPVm,
+	edihJ, eon1M, esplI,
+	eLyUk,
+	eSXny,
+	epD0m, edX5m,
+	erqY0,
+	e574D, eGFWI,
+	elZ3c, eOr80, eJZBH, e56mV, e9YKy, ekNkw, e6LGK, eD8Lr, eamrY, eRq0j, efbI8, e6lR5, eXF2N, e5bF2, errgb, eoZKO, exhlb, eu7f0,
+	efpNH,
+	eVpG3,
+	ediCU,
+	eshsE, e5Zj7,
+	eU6kT, eBQLN, eyCvy,
+	e4JWx,
+	eEFEv, eG72e, eH2ja,
+	e6Qf2, eA03U, ez8pV, eF2BF,
+	eF0Ze,
+	et5pA, e0mh8, eEwl5, ecAr0, e9vth,
+	eEyg1, e6W2N, efpCQ,
+	eEW8R,
+	ehofP, eB3bv,
+	eYAeA,
+	efqAr, eaGgM,
+	eRj8C,
+	ekzCX,
+	e1Q3p,
+	eTMv8,
+	eL3Ec,
+	eeUog,
+	evunP, ezfzD,
+	egfo9,
+	ehNmh, epOns, eFKJi, ewr2b,
+	e0leO, eOil5, eCsgC,
+	evj7c, eRJgU, erF7q,
+	eDigt, eNOX4, eYtzD,
+	eP7pJ, e0WCH,
+	eeDdh,
+	etNLt, eaGPE, eDLM4,
+	e0a0b, eqpX5,
+	eWNYN, eN7Gg, ep7o4, ewVzH, eikJv, eZUTC, ecMQW, ePVKy, eyQkO, eM53B, eWQxv, eoRDe, esUtT, e9I4M, eyIYc, eXSsb, elnho, e5Dse, e2gG7, ed1aq, eBXv7, eOFEy,
+	eMAhf,
+	erTrb,
+	eVn4l, eUc2S,
+	em8VT,
+	eEXbC, eDMs5,
+	ek4qc,
+	eVgwi, eA77K,
+	eusPe, e2XAU, ey2mY, eLl7r, ec4N9, e0S8N, e6Tj8, eWYXQ, e1mDW, eDT2q, eUZcX, e1Zqf,
+	eTYPv,
+	elFlJ, eSM6F, eAm0F, e84yv,
+	eRpJe,
+	eddLh,
+	eZhLk,
+	eOzZV, evkqu,
+	eKlts,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	ehg0x, eZwTl, eJjAU, eyXJx,
+	eYbkE,
+	e0vDA,
+	eOfYK, eCVAt,
+	e6Zxd,
+	eefOd, eCS1R, ehKFp, ey5P6, etRA8,
+	eX4Ed, exzKa,
+	etBaV, eLgRY,
+	eiqJh, eUeBq, eLDwB,
+	eD5Nw, eDoqJ, evQZu,
+	eR0cu,
+	emgB8, eIV4Z, efWSI, ennPz,
+	evJxH, ecRDS, e0ZUa,
+	extqj, eWN0f, e03vC, eQpDk, eshiD, en4YP, ewVQH, eWj5J, evCGM, emrKo, eMwsQ, eQ0Mo, e0fLn, ewn86, ejHhp, eFmlw, euK4t, eoflf, eaPbb, ebLOI, eJSGu,
+	eRjpK, ehhr0, eoF1S, eFE1g,
+	eU60K, evOfz,
+	ehn6N,
+	eOhYn, efhA1,
+	ezCWs, ePwuT,
+	eayqL, eRShK, eSPCB, eIGFJ, eOHdt,
+	eoXi1, eWQG1,
+	e42RN, ejXS1, eyKX5, e80ZN,
+	eTX6F, eQY90,
+	e28xu, ePc9s, e3ZhW, emCxn, efB9b,
+	eteXV, e1LNk,
+	etsmH, eWLf6, e40CO,
+	eBYnc, e6Qw1, ezygu, ed7YQ, eITlQ, eIFG6,
+	eNEXQ, e3933, ezJiO,
+	e1wt8, eG7Et,
+	elCNQ, eIrVy, etAs7, eEuja,
+	em9f6, eDqre, edl0T,
+	eOHvQ, eUz1A, eGY6U, e0iSK, eRQ9B,
+	eiTc9, e0eUD, eM7od,
+	eF2oG, eQl8F, edvR6, esTdM, ekFSc, e1743, epn6w, em1Jm,
+	eDvCX, eQ1Dr, eBzGI,
+	eKRoi, ekQx6, eJJUr, edMrb, elQzQ, e7CPA, ejrkz,
+	eB541, eM0jB, e2Z79,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	e8wGq, ebcUz,
+	en6Zq,
+	edsUg, efRyu, eNdPS, ejFTV, eKPDz, eJeuJ, eTHFV, ess1S, eF7dc, esC90, eWfFR, en8ko, eLafB,
+	eScDN, ebtLN, eIaiG, e6GhF,
+	ezx6H, eaE55, eyJaT, eaLtq, e3Kvo, epJJt, eIKrO, e5cOj,
+	eVHzt, e1MDN, e0VJw, eLMYU,
+	eA1qs, ehQL6,
+	eXo0l,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eid73, eRITO, eQu1L,
+	e223s, e32Oo, evbmz,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eS3Ed, ewZlE, ec1yD, evi1x, eejjf, eZlOe, ebsb0, e1xnp, eModi, eMMV1, eUUyF, emLtl, ealTq, ez8pT, ejCrW, educQ, ezxCE, e9E1d, eQsd7,
+	e2lom, enUmn smithy.SchemaExtensions
+
+var iBw5g = n("CancelJobRun")
+var i3gdN = n("CreateApplication")
+var iE6nC = n("DeleteApplication")
+var i6YBE = n("GetApplication")
+var i3GRv = n("GetDashboardForJobRun")
+var iJ7RE = n("GetJobRun")
+var ixAHT = n("GetResourceDashboard")
+var idSlP = n("GetSession")
+var ilwZ4 = n("GetSessionEndpoint")
+var ivyQH = n("ListApplications")
+var ijOpZ = n("ListJobRunAttempts")
+var i9aNQ = n("ListJobRuns")
+var iR5oh = n("ListSessions")
+var iM9Sf = n("ListTagsForResource")
+var i38at = n("StartApplication")
+var impzF = n("StartJobRun")
+var iOvqJ = n("StartSession")
+var idWdD = n("StopApplication")
+var iTF9d = n("TagResource")
+var i5LxE = n("TerminateSession")
+var idZFM = n("UntagResource")
+var imJVB = n("UpdateApplication")
+var iST6k = n("AwsToledoWebService")
+var iDHGW = n("Application")
+var iICym = n("ApplicationArn")
+var iDU8A = n("ApplicationId")
+var izHcs = n("ApplicationList")
+var ivCPf = n("ApplicationName")
+var irDrh = n("ApplicationState")
+var iOX6n = n("ApplicationStateSet")
+var innph = n("ApplicationSummary")
+var iVKTk = n("Architecture")
+var ic9eP = n("Arn")
+var iPIPh = n("AttemptNumber")
+var ij2Kb = n("AutoStartConfig")
+var iP9xH = n("AutoStopConfig")
+var iMQq9 = n("ClientToken")
+var i5RWJ = n("CloudWatchLoggingConfiguration")
+var i50Se = n("Configuration")
+var imPSQ = n("ConfigurationList")
+var iKv2j = n("ConfigurationOverrides")
+var iftB7 = n("ConfigurationPropertyKey")
+var imjgF = n("ConfigurationPropertyValue")
+var irXRE = n("ConflictException")
+var iVuRg = n("CpuSize")
+var iLagr = n("Date")
+var i4Gbq = n("DiskEncryptionConfiguration")
+var iJSwD = n("DiskSize")
+var iB8vS = n("DiskType")
+var i56P8 = n("Duration")
+var imVhV = n("EncryptionContext")
+var iwlxS = n("EncryptionContextKey")
+var iPyOF = n("EncryptionContextValue")
+var iTd9M = n("EncryptionKeyArn")
+var iM1AT = n("EndpointUrl")
+var incqO = n("EngineType")
+var iCftN = n("EntryPointArgument")
+var izdtt = n("EntryPointArguments")
+var i0CMz = n("EntryPointPath")
+var iehOz = n("FlexExecution")
+var i1oGB = n("Hive")
+var iHJhy = n("HiveCliParameters")
+var iMBZB = n("IAMRoleArn")
+var iKj5w = n("IdentityCenterApplicationArn")
+var iHks5 = n("IdentityCenterConfiguration")
+var iNkry = n("IdentityCenterConfigurationInput")
+var iv5Zx = n("IdentityCenterInstanceArn")
+var ixR3F = n("ImageConfiguration")
+var id99M = n("ImageConfigurationInput")
+var iAs9x = n("ImageDigest")
+var ilSpO = n("ImageUri")
+var ibZgk = n("InitialCapacityConfig")
+var iFUsf = n("InitialCapacityConfigMap")
+var i4Zff = n("InitScriptPath")
+var ixml9 = n("InteractiveConfiguration")
+var iw1MU = n("InternalServerException")
+var iEBX0 = n("JobArn")
+var ie8uB = n("JobDriver")
+var iE5pv = n("JobLevelCostAllocationConfiguration")
+var iW3hH = n("JobRun")
+var iBVus = n("JobRunAttempts")
+var i6nvR = n("JobRunAttemptSummary")
+var idihJ = n("JobRunExecutionIamPolicy")
+var iLyUk = n("JobRunId")
+var iSXny = n("JobRunMode")
+var ipD0m = n("JobRuns")
+var irqY0 = n("JobRunState")
+var i574D = n("JobRunStateSet")
+var ilZ3c = n("JobRunSummary")
+var ifpNH = n("JobRunType")
+var iVpG3 = n("LogGroupName")
+var idiCU = n("LogStreamNamePrefix")
+var ishsE = n("LogTypeList")
+var iU6kT = n("LogTypeMap")
+var i4JWx = n("LogTypeString")
+var iEFEv = n("ManagedPersistenceMonitoringConfiguration")
+var i6Qf2 = n("MaximumAllowedResources")
+var iF0Ze = n("MemorySize")
+var it5pA = n("MonitoringConfiguration")
+var iEyg1 = n("NetworkConfiguration")
+var iEW8R = n("NextToken")
+var ihofP = n("PolicyArnList")
+var iYAeA = n("PolicyDocument")
+var ifqAr = n("PrometheusMonitoringConfiguration")
+var iRj8C = n("PrometheusUrlString")
+var ikzCX = n("Query")
+var i1Q3p = n("ReleaseLabel")
+var iTMv8 = n("RequestIdentityUserArn")
+var iL3Ec = n("ResourceArn")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var ihNmh = n("ResourceUtilization")
+var i0leO = n("RetryPolicy")
+var ivj7c = n("S3MonitoringConfiguration")
+var iDigt = n("SchedulerConfiguration")
+var iP7pJ = n("SecurityGroupIds")
+var ieDdh = n("SecurityGroupString")
+var itNLt = n("SensitivePropertiesMap")
+var i0a0b = n("ServiceQuotaExceededException")
+var iWNYN = n("Session")
+var iMAhf = n("SessionArn")
+var irTrb = n("SessionAuthToken")
+var iVn4l = n("SessionConfigurationOverrides")
+var im8VT = n("SessionId")
+var iEXbC = n("Sessions")
+var ik4qc = n("SessionState")
+var iVgwi = n("SessionStateSet")
+var iusPe = n("SessionSummary")
+var iTYPv = n("ShutdownGracePeriodInSeconds")
+var ilFlJ = n("SparkSubmit")
+var iRpJe = n("SparkSubmitParameters")
+var iddLh = n("String1024")
+var iZhLk = n("String256")
+var iOzZV = n("SubnetIds")
+var iKlts = n("SubnetString")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var ihg0x = n("TotalResourceUtilization")
+var iYbkE = n("UriString")
+var i0vDA = n("Url")
+var iOfYK = n("ValidationException")
+var i6Zxd = n("WorkerCounts")
+var iefOd = n("WorkerResourceConfig")
+var iX4Ed = n("WorkerTypeSpecification")
+var itBaV = n("WorkerTypeSpecificationInput")
+var iiqJh = n("WorkerTypeSpecificationInputMap")
+var iD5Nw = n("WorkerTypeSpecificationMap")
+var iR0cu = n("WorkerTypeString")
+var imgB8 = n("CancelJobRunRequest")
+var ivJxH = n("CancelJobRunResponse")
+var ixtqj = n("CreateApplicationRequest")
+var iRjpK = n("CreateApplicationResponse")
+var iU60K = n("DeleteApplicationRequest")
+var ihn6N = n("DeleteApplicationResponse")
+var iOhYn = n("GetApplicationRequest")
+var izCWs = n("GetApplicationResponse")
+var iayqL = n("GetDashboardForJobRunRequest")
+var ioXi1 = n("GetDashboardForJobRunResponse")
+var i42RN = n("GetJobRunRequest")
+var iTX6F = n("GetJobRunResponse")
+var i28xu = n("GetResourceDashboardRequest")
+var iteXV = n("GetResourceDashboardResponse")
+var itsmH = n("GetSessionEndpointRequest")
+var iBYnc = n("GetSessionEndpointResponse")
+var iNEXQ = n("GetSessionRequest")
+var i1wt8 = n("GetSessionResponse")
+var ilCNQ = n("ListApplicationsRequest")
+var im9f6 = n("ListApplicationsResponse")
+var iOHvQ = n("ListJobRunAttemptsRequest")
+var iiTc9 = n("ListJobRunAttemptsResponse")
+var iF2oG = n("ListJobRunsRequest")
+var iDvCX = n("ListJobRunsResponse")
+var iKRoi = n("ListSessionsRequest")
+var iB541 = n("ListSessionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i8wGq = n("StartApplicationRequest")
+var in6Zq = n("StartApplicationResponse")
+var idsUg = n("StartJobRunRequest")
+var iScDN = n("StartJobRunResponse")
+var izx6H = n("StartSessionRequest")
+var iVHzt = n("StartSessionResponse")
+var iA1qs = n("StopApplicationRequest")
+var iXo0l = n("StopApplicationResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iid73 = n("TerminateSessionRequest")
+var i223s = n("TerminateSessionResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iS3Ed = n("UpdateApplicationRequest")
+var i2lom = n("UpdateApplicationResponse")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+var pLong = p("Long")
+var pDouble = p("Double")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/applications/{applicationId}/jobruns/{jobRunId}",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/applications",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{applicationId}",
-	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/applications/{applicationId}",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/jobruns/{jobRunId}/dashboard",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/jobruns/{jobRunId}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/dashboard",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/sessions/{sessionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/sessions/{sessionId}/endpoint",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/jobruns/{jobRunId}/attempts",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/jobruns",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{applicationId}/sessions",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{applicationId}/start",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{applicationId}/jobruns",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{applicationId}/sessions",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{applicationId}/stop",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{applicationId}/sessions/{sessionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/applications/{applicationId}",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "shutdownGracePeriodInSeconds"}}, DirectMask: 0x10}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "attempt"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accessSystemProfileLogs"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceId"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "states"}}, DirectMask: 0x10}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "createdAtAfter"}}, DirectMask: 0x10}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "createdAtBefore"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "mode"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/jobruns/{jobRunId}/dashboard",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/jobruns/{jobRunId}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/dashboard",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/sessions/{sessionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/sessions/{sessionId}/endpoint",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/jobruns/{jobRunId}/attempts",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/jobruns",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{applicationId}/sessions",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{applicationId}/start",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{applicationId}/jobruns",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{applicationId}/sessions",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{applicationId}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/applications/{applicationId}/sessions/{sessionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/applications/{applicationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "shutdownGracePeriodInSeconds"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "attempt"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accessSystemProfileLogs"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceId"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "states"}}, DirectMask: 0x10}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "createdAtAfter"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "createdAtBefore"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "mode"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mApplication = smithy.SchemaMembers{List: []*smithy.Schema{&sApplication_applicationId, &sApplication_name, &sApplication_arn, &sApplication_releaseLabel, &sApplication_type, &sApplication_state, &sApplication_stateDetails, &sApplication_initialCapacity, &sApplication_maximumCapacity, &sApplication_createdAt, &sApplication_updatedAt, &sApplication_tags, &sApplication_autoStartConfiguration, &sApplication_autoStopConfiguration, &sApplication_networkConfiguration, &sApplication_architecture, &sApplication_imageConfiguration, &sApplication_workerTypeSpecifications, &sApplication_runtimeConfiguration, &sApplication_monitoringConfiguration, &sApplication_diskEncryptionConfiguration, &sApplication_interactiveConfiguration, &sApplication_schedulerConfiguration, &sApplication_identityCenterConfiguration, &sApplication_jobLevelCostAllocationConfiguration}, Hash: &hApplication}
-var m_ApplicationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationList_member}}
-var m_ApplicationStateSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationStateSet_member}}
-var mApplicationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationSummary_id, &sApplicationSummary_name, &sApplicationSummary_arn, &sApplicationSummary_releaseLabel, &sApplicationSummary_type, &sApplicationSummary_state, &sApplicationSummary_stateDetails, &sApplicationSummary_createdAt, &sApplicationSummary_updatedAt, &sApplicationSummary_architecture}, Hash: &hApplicationSummary}
-var mAutoStartConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoStartConfig_enabled}}
-var mAutoStopConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoStopConfig_enabled, &sAutoStopConfig_idleTimeoutMinutes}}
-var mCloudWatchLoggingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchLoggingConfiguration_enabled, &sCloudWatchLoggingConfiguration_logGroupName, &sCloudWatchLoggingConfiguration_logStreamNamePrefix, &sCloudWatchLoggingConfiguration_encryptionKeyArn, &sCloudWatchLoggingConfiguration_logTypes}}
-var mConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sConfiguration_classification, &sConfiguration_properties, &sConfiguration_configurations}}
-var m_ConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConfigurationList_member}}
-var mConfigurationOverrides = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationOverrides_applicationConfiguration, &sConfigurationOverrides_monitoringConfiguration, &sConfigurationOverrides_diskEncryptionConfiguration}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mDiskEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDiskEncryptionConfiguration_encryptionContext, &sDiskEncryptionConfiguration_encryptionKeyArn}}
-var m_EncryptionContext = smithy.SchemaMembers{List: []*smithy.Schema{&s_EncryptionContext_key, &s_EncryptionContext_value}}
-var m_EntryPointArguments = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntryPointArguments_member}}
-var mFlexExecution = smithy.SchemaMembers{List: []*smithy.Schema{&sFlexExecution_enabled}}
-var mHive = smithy.SchemaMembers{List: []*smithy.Schema{&sHive_query, &sHive_initQueryFile, &sHive_parameters}}
-var mIdentityCenterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityCenterConfiguration_identityCenterInstanceArn, &sIdentityCenterConfiguration_identityCenterApplicationArn, &sIdentityCenterConfiguration_userBackgroundSessionsEnabled}}
-var mIdentityCenterConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityCenterConfigurationInput_identityCenterInstanceArn, &sIdentityCenterConfigurationInput_userBackgroundSessionsEnabled}}
-var mImageConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sImageConfiguration_imageUri, &sImageConfiguration_resolvedImageDigest, &sImageConfiguration_applicationLevelDigestResolution}}
-var mImageConfigurationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sImageConfigurationInput_imageUri, &sImageConfigurationInput_applicationLevelDigestResolution}}
-var mInitialCapacityConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sInitialCapacityConfig_workerCount, &sInitialCapacityConfig_workerConfiguration}}
-var m_InitialCapacityConfigMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_InitialCapacityConfigMap_key, &s_InitialCapacityConfigMap_value}}
-var mInteractiveConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInteractiveConfiguration_studioEnabled, &sInteractiveConfiguration_livyEndpointEnabled, &sInteractiveConfiguration_sessionEnabled}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mJobDriver = smithy.SchemaMembers{List: []*smithy.Schema{&sJobDriver_sparkSubmit, &sJobDriver_hive}}
-var mJobLevelCostAllocationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sJobLevelCostAllocationConfiguration_enabled}}
-var mJobRun = smithy.SchemaMembers{List: []*smithy.Schema{&sJobRun_applicationId, &sJobRun_jobRunId, &sJobRun_name, &sJobRun_arn, &sJobRun_createdBy, &sJobRun_createdAt, &sJobRun_updatedAt, &sJobRun_executionRole, &sJobRun_executionIamPolicy, &sJobRun_state, &sJobRun_stateDetails, &sJobRun_releaseLabel, &sJobRun_configurationOverrides, &sJobRun_jobDriver, &sJobRun_tags, &sJobRun_totalResourceUtilization, &sJobRun_networkConfiguration, &sJobRun_totalExecutionDurationSeconds, &sJobRun_executionTimeoutMinutes, &sJobRun_billedResourceUtilization, &sJobRun_mode, &sJobRun_retryPolicy, &sJobRun_attempt, &sJobRun_attemptCreatedAt, &sJobRun_attemptUpdatedAt, &sJobRun_startedAt, &sJobRun_endedAt, &sJobRun_queuedDurationMilliseconds, &sJobRun_imageConfiguration, &sJobRun_workerTypeSpecifications, &sJobRun_flexExecution}, Hash: &hJobRun}
-var m_JobRunAttempts = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobRunAttempts_member}}
-var mJobRunAttemptSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sJobRunAttemptSummary_applicationId, &sJobRunAttemptSummary_id, &sJobRunAttemptSummary_name, &sJobRunAttemptSummary_mode, &sJobRunAttemptSummary_arn, &sJobRunAttemptSummary_createdBy, &sJobRunAttemptSummary_jobCreatedAt, &sJobRunAttemptSummary_createdAt, &sJobRunAttemptSummary_updatedAt, &sJobRunAttemptSummary_executionRole, &sJobRunAttemptSummary_state, &sJobRunAttemptSummary_stateDetails, &sJobRunAttemptSummary_releaseLabel, &sJobRunAttemptSummary_type, &sJobRunAttemptSummary_attempt, &sJobRunAttemptSummary_flexExecution}, Hash: &hJobRunAttemptSummary}
-var mJobRunExecutionIamPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sJobRunExecutionIamPolicy_policy, &sJobRunExecutionIamPolicy_policyArns}}
-var m_JobRuns = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobRuns_member}}
-var m_JobRunStateSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobRunStateSet_member}}
-var mJobRunSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sJobRunSummary_applicationId, &sJobRunSummary_id, &sJobRunSummary_name, &sJobRunSummary_mode, &sJobRunSummary_arn, &sJobRunSummary_createdBy, &sJobRunSummary_createdAt, &sJobRunSummary_updatedAt, &sJobRunSummary_executionRole, &sJobRunSummary_state, &sJobRunSummary_stateDetails, &sJobRunSummary_releaseLabel, &sJobRunSummary_type, &sJobRunSummary_attempt, &sJobRunSummary_attemptCreatedAt, &sJobRunSummary_attemptUpdatedAt, &sJobRunSummary_flexExecution}, Hash: &hJobRunSummary}
-var m_LogTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogTypeList_member}}
-var m_LogTypeMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogTypeMap_key, &s_LogTypeMap_value}}
-var mManagedPersistenceMonitoringConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sManagedPersistenceMonitoringConfiguration_enabled, &sManagedPersistenceMonitoringConfiguration_encryptionKeyArn}}
-var mMaximumAllowedResources = smithy.SchemaMembers{List: []*smithy.Schema{&sMaximumAllowedResources_cpu, &sMaximumAllowedResources_memory, &sMaximumAllowedResources_disk}}
-var mMonitoringConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitoringConfiguration_s3MonitoringConfiguration, &sMonitoringConfiguration_managedPersistenceMonitoringConfiguration, &sMonitoringConfiguration_cloudWatchLoggingConfiguration, &sMonitoringConfiguration_prometheusMonitoringConfiguration}}
-var mNetworkConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConfiguration_subnetIds, &sNetworkConfiguration_securityGroupIds}}
-var m_PolicyArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyArnList_member}}
-var mPrometheusMonitoringConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPrometheusMonitoringConfiguration_remoteWriteUrl}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mResourceUtilization = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceUtilization_vCPUHour, &sResourceUtilization_memoryGBHour, &sResourceUtilization_storageGBHour}}
-var mRetryPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sRetryPolicy_maxAttempts, &sRetryPolicy_maxFailedAttemptsPerHour}}
-var mS3MonitoringConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3MonitoringConfiguration_logUri, &sS3MonitoringConfiguration_encryptionKeyArn}}
-var mSchedulerConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSchedulerConfiguration_queueTimeoutMinutes, &sSchedulerConfiguration_maxConcurrentRuns}}
-var m_SecurityGroupIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupIds_member}}
-var m_SensitivePropertiesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_SensitivePropertiesMap_key, &s_SensitivePropertiesMap_value}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mSession = smithy.SchemaMembers{List: []*smithy.Schema{&sSession_applicationId, &sSession_sessionId, &sSession_arn, &sSession_name, &sSession_state, &sSession_stateDetails, &sSession_releaseLabel, &sSession_executionRoleArn, &sSession_createdBy, &sSession_createdAt, &sSession_updatedAt, &sSession_startedAt, &sSession_endedAt, &sSession_idleSince, &sSession_configurationOverrides, &sSession_networkConfiguration, &sSession_idleTimeoutMinutes, &sSession_tags, &sSession_totalResourceUtilization, &sSession_billedResourceUtilization, &sSession_totalExecutionDurationSeconds}, Hash: &hSession}
-var mSessionConfigurationOverrides = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionConfigurationOverrides_runtimeConfiguration}}
-var m_Sessions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Sessions_member}}
-var m_SessionStateSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_SessionStateSet_member}}
-var mSessionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionSummary_applicationId, &sSessionSummary_sessionId, &sSessionSummary_arn, &sSessionSummary_name, &sSessionSummary_state, &sSessionSummary_stateDetails, &sSessionSummary_releaseLabel, &sSessionSummary_executionRoleArn, &sSessionSummary_createdBy, &sSessionSummary_createdAt, &sSessionSummary_updatedAt}, Hash: &hSessionSummary}
-var mSparkSubmit = smithy.SchemaMembers{List: []*smithy.Schema{&sSparkSubmit_entryPoint, &sSparkSubmit_entryPointArguments, &sSparkSubmit_sparkSubmitParameters}}
-var m_SubnetIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetIds_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mTotalResourceUtilization = smithy.SchemaMembers{List: []*smithy.Schema{&sTotalResourceUtilization_vCPUHour, &sTotalResourceUtilization_memoryGBHour, &sTotalResourceUtilization_storageGBHour}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mWorkerResourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkerResourceConfig_cpu, &sWorkerResourceConfig_memory, &sWorkerResourceConfig_disk, &sWorkerResourceConfig_diskType}}
-var mWorkerTypeSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkerTypeSpecification_imageConfiguration}}
-var mWorkerTypeSpecificationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkerTypeSpecificationInput_imageConfiguration}}
-var m_WorkerTypeSpecificationInputMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkerTypeSpecificationInputMap_key, &s_WorkerTypeSpecificationInputMap_value}}
-var m_WorkerTypeSpecificationMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkerTypeSpecificationMap_key, &s_WorkerTypeSpecificationMap_value}}
-var mCancelJobRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelJobRunRequest_applicationId, &sCancelJobRunRequest_jobRunId, &sCancelJobRunRequest_shutdownGracePeriodInSeconds}}
-var mCancelJobRunResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelJobRunResponse_applicationId, &sCancelJobRunResponse_jobRunId}}
-var mCreateApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationRequest_name, &sCreateApplicationRequest_releaseLabel, &sCreateApplicationRequest_type, &sCreateApplicationRequest_clientToken, &sCreateApplicationRequest_initialCapacity, &sCreateApplicationRequest_maximumCapacity, &sCreateApplicationRequest_tags, &sCreateApplicationRequest_autoStartConfiguration, &sCreateApplicationRequest_autoStopConfiguration, &sCreateApplicationRequest_networkConfiguration, &sCreateApplicationRequest_architecture, &sCreateApplicationRequest_imageConfiguration, &sCreateApplicationRequest_workerTypeSpecifications, &sCreateApplicationRequest_runtimeConfiguration, &sCreateApplicationRequest_monitoringConfiguration, &sCreateApplicationRequest_diskEncryptionConfiguration, &sCreateApplicationRequest_interactiveConfiguration, &sCreateApplicationRequest_schedulerConfiguration, &sCreateApplicationRequest_identityCenterConfiguration, &sCreateApplicationRequest_jobLevelCostAllocationConfiguration}, Hash: &hCreateApplicationRequest}
-var mCreateApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationResponse_applicationId, &sCreateApplicationResponse_name, &sCreateApplicationResponse_arn}}
-var mDeleteApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplicationRequest_applicationId}}
-var mGetApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationRequest_applicationId}}
-var mGetApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationResponse_application}}
-var mGetDashboardForJobRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDashboardForJobRunRequest_applicationId, &sGetDashboardForJobRunRequest_jobRunId, &sGetDashboardForJobRunRequest_attempt, &sGetDashboardForJobRunRequest_accessSystemProfileLogs}}
-var mGetDashboardForJobRunResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDashboardForJobRunResponse_url}}
-var mGetJobRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobRunRequest_applicationId, &sGetJobRunRequest_jobRunId, &sGetJobRunRequest_attempt}}
-var mGetJobRunResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobRunResponse_jobRun}}
-var mGetResourceDashboardRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceDashboardRequest_applicationId, &sGetResourceDashboardRequest_resourceId, &sGetResourceDashboardRequest_resourceType, &sGetResourceDashboardRequest_accessSystemProfileLogs}}
-var mGetResourceDashboardResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceDashboardResponse_url}}
-var mGetSessionEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionEndpointRequest_applicationId, &sGetSessionEndpointRequest_sessionId}}
-var mGetSessionEndpointResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionEndpointResponse_applicationId, &sGetSessionEndpointResponse_sessionId, &sGetSessionEndpointResponse_endpoint, &sGetSessionEndpointResponse_authToken, &sGetSessionEndpointResponse_authTokenExpiresAt}}
-var mGetSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionRequest_applicationId, &sGetSessionRequest_sessionId}}
-var mGetSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionResponse_session}}
-var mListApplicationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsRequest_nextToken, &sListApplicationsRequest_maxResults, &sListApplicationsRequest_states}}
-var mListApplicationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsResponse_applications, &sListApplicationsResponse_nextToken}}
-var mListJobRunAttemptsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobRunAttemptsRequest_applicationId, &sListJobRunAttemptsRequest_jobRunId, &sListJobRunAttemptsRequest_nextToken, &sListJobRunAttemptsRequest_maxResults}}
-var mListJobRunAttemptsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobRunAttemptsResponse_jobRunAttempts, &sListJobRunAttemptsResponse_nextToken}}
-var mListJobRunsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobRunsRequest_applicationId, &sListJobRunsRequest_nextToken, &sListJobRunsRequest_maxResults, &sListJobRunsRequest_createdAtAfter, &sListJobRunsRequest_createdAtBefore, &sListJobRunsRequest_states, &sListJobRunsRequest_mode}}
-var mListJobRunsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobRunsResponse_jobRuns, &sListJobRunsResponse_nextToken}}
-var mListSessionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSessionsRequest_applicationId, &sListSessionsRequest_nextToken, &sListSessionsRequest_maxResults, &sListSessionsRequest_states, &sListSessionsRequest_createdAtAfter, &sListSessionsRequest_createdAtBefore}}
-var mListSessionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSessionsResponse_sessions, &sListSessionsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mStartApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartApplicationRequest_applicationId}}
-var mStartJobRunRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartJobRunRequest_applicationId, &sStartJobRunRequest_clientToken, &sStartJobRunRequest_executionRoleArn, &sStartJobRunRequest_executionIamPolicy, &sStartJobRunRequest_jobDriver, &sStartJobRunRequest_configurationOverrides, &sStartJobRunRequest_tags, &sStartJobRunRequest_executionTimeoutMinutes, &sStartJobRunRequest_name, &sStartJobRunRequest_mode, &sStartJobRunRequest_retryPolicy, &sStartJobRunRequest_flexExecution}, Hash: &hStartJobRunRequest}
-var mStartJobRunResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartJobRunResponse_applicationId, &sStartJobRunResponse_jobRunId, &sStartJobRunResponse_arn}}
-var mStartSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSessionRequest_applicationId, &sStartSessionRequest_clientToken, &sStartSessionRequest_executionRoleArn, &sStartSessionRequest_configurationOverrides, &sStartSessionRequest_tags, &sStartSessionRequest_idleTimeoutMinutes, &sStartSessionRequest_name}}
-var mStartSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSessionResponse_applicationId, &sStartSessionResponse_sessionId, &sStartSessionResponse_arn}}
-var mStopApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopApplicationRequest_applicationId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mTerminateSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminateSessionRequest_applicationId, &sTerminateSessionRequest_sessionId}}
-var mTerminateSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminateSessionResponse_applicationId, &sTerminateSessionResponse_sessionId}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApplicationRequest_applicationId, &sUpdateApplicationRequest_clientToken, &sUpdateApplicationRequest_initialCapacity, &sUpdateApplicationRequest_maximumCapacity, &sUpdateApplicationRequest_autoStartConfiguration, &sUpdateApplicationRequest_autoStopConfiguration, &sUpdateApplicationRequest_networkConfiguration, &sUpdateApplicationRequest_architecture, &sUpdateApplicationRequest_imageConfiguration, &sUpdateApplicationRequest_workerTypeSpecifications, &sUpdateApplicationRequest_interactiveConfiguration, &sUpdateApplicationRequest_releaseLabel, &sUpdateApplicationRequest_runtimeConfiguration, &sUpdateApplicationRequest_monitoringConfiguration, &sUpdateApplicationRequest_diskEncryptionConfiguration, &sUpdateApplicationRequest_schedulerConfiguration, &sUpdateApplicationRequest_identityCenterConfiguration, &sUpdateApplicationRequest_jobLevelCostAllocationConfiguration}, Hash: &hUpdateApplicationRequest}
-var mUpdateApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApplicationResponse_application}}
+var mDHGW = lh(&hDHGW, &syR4V, &stSdJ, &sx65P, &sFcy2, &s4QTR, &sKkxo, &saRH1, &sj3H8, &sOYGu, &s8ROM, &sG2OI, &spYXW, &scMPM, &sC2vw, &sjzgk, &sGctc, &sHzN2, &s8xoj, &sulpg, &s7Rtk, &sQiRO, &sSuPB, &sdLra, &sRSjb, &smyP8)
+var mzHcs = l(&s6yKz)
+var mOX6n = l(&s4lTT)
+var mnnph = lh(&hnnph, &smBeH, &smmhK, &sFbom, &sShOS, &siGxV, &sS4z0, &sOg7a, &satoc, &stFza, &s5TrA)
+var mj2Kb = l(&sYB5P)
+var mP9xH = l(&s6yMl, &skyqp)
+var m5RWJ = l(&s2E4r, &ssnhq, &sNuCg, &slURR, &sP4w2)
+var m50Se = l(&sYJk0, &s87gB, &sSGcl)
+var mmPSQ = l(&s8PaL)
+var mKv2j = l(&sStuS, &sq0Gr, &sFPOw)
+var mrXRE = l(&sXdI4)
+var m4Gbq = l(&sViYq, &segVP)
+var mmVhV = l(&setpu, &s1Jsv)
+var mzdtt = l(&s1jUm)
+var mehOz = l(&sMcrB)
+var m1oGB = l(&sGvIS, &s5Rdb, &sOeeR)
+var mHks5 = l(&sVQMB, &sgHiR, &sjR2i)
+var mNkry = l(&sfOnz, &sm0al)
+var mxR3F = l(&sVbP9, &sMrpu, &smmLW)
+var md99M = l(&s2KRg, &stG7m)
+var mbZgk = l(&sQr4h, &sNhuB)
+var mFUsf = l(&sm598, &sLCO1)
+var mxml9 = l(&syLqw, &sdNpK, &slz9h)
+var mw1MU = l(&sFXmQ)
+var me8uB = l(&sNGCm, &srVtg)
+var mE5pv = l(&s6UJu)
+var mW3hH = lh(&hW3hH, &s37oe, &sD50C, &sJzeZ, &sDcjv, &ssI9J, &sCFEl, &s7l66, &s8ytb, &sW6kk, &sid6V, &shehi, &somer, &s1wIL, &scTcw, &sHZPA, &sMfzJ, &sdYqL, &se5Dg, &smOx8, &shgSv, &sSeMa, &sR9kZ, &sHrQz, &signL, &sgvt6, &suIN3, &sON1Y, &sCo4g, &saXe9, &siKZ6, &soU7w)
+var mBVus = l(&sq1et)
+var m6nvR = lh(&h6nvR, &sldwG, &sQrd1, &s62hQ, &ssmeU, &s15yH, &sqXV8, &swEdE, &srBQH, &svDau, &svwHO, &stD80, &sxY8m, &sIzmD, &ssRi9, &sM9Y0, &sfPVm)
+var mdihJ = l(&son1M, &ssplI)
+var mpD0m = l(&sdX5m)
+var m574D = l(&sGFWI)
+var mlZ3c = lh(&hlZ3c, &sOr80, &sJZBH, &s56mV, &s9YKy, &skNkw, &s6LGK, &sD8Lr, &samrY, &sRq0j, &sfbI8, &s6lR5, &sXF2N, &s5bF2, &srrgb, &soZKO, &sxhlb, &su7f0)
+var mshsE = l(&s5Zj7)
+var mU6kT = l(&sBQLN, &syCvy)
+var mEFEv = l(&sG72e, &sH2ja)
+var m6Qf2 = l(&sA03U, &sz8pV, &sF2BF)
+var mt5pA = l(&s0mh8, &sEwl5, &scAr0, &s9vth)
+var mEyg1 = l(&s6W2N, &sfpCQ)
+var mhofP = l(&sB3bv)
+var mfqAr = l(&saGgM)
+var mvunP = l(&szfzD)
+var mhNmh = l(&spOns, &sFKJi, &swr2b)
+var m0leO = l(&sOil5, &sCsgC)
+var mvj7c = l(&sRJgU, &srF7q)
+var mDigt = l(&sNOX4, &sYtzD)
+var mP7pJ = l(&s0WCH)
+var mtNLt = l(&saGPE, &sDLM4)
+var m0a0b = l(&sqpX5)
+var mWNYN = lh(&hWNYN, &sN7Gg, &sp7o4, &swVzH, &sikJv, &sZUTC, &scMQW, &sPVKy, &syQkO, &sM53B, &sWQxv, &soRDe, &ssUtT, &s9I4M, &syIYc, &sXSsb, &slnho, &s5Dse, &s2gG7, &sd1aq, &sBXv7, &sOFEy)
+var mVn4l = l(&sUc2S)
+var mEXbC = l(&sDMs5)
+var mVgwi = l(&sA77K)
+var musPe = lh(&husPe, &s2XAU, &sy2mY, &sLl7r, &sc4N9, &s0S8N, &s6Tj8, &sWYXQ, &s1mDW, &sDT2q, &sUZcX, &s1Zqf)
+var mlFlJ = l(&sSM6F, &sAm0F, &s84yv)
+var mOzZV = l(&svkqu)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mhg0x = l(&sZwTl, &sJjAU, &syXJx)
+var mOfYK = l(&sCVAt)
+var mefOd = l(&sCS1R, &shKFp, &sy5P6, &stRA8)
+var mX4Ed = l(&sxzKa)
+var mtBaV = l(&sLgRY)
+var miqJh = l(&sUeBq, &sLDwB)
+var mD5Nw = l(&sDoqJ, &svQZu)
+var mmgB8 = l(&sIV4Z, &sfWSI, &snnPz)
+var mvJxH = l(&scRDS, &s0ZUa)
+var mxtqj = lh(&hxtqj, &sWN0f, &s03vC, &sQpDk, &sshiD, &sn4YP, &swVQH, &sWj5J, &svCGM, &smrKo, &sMwsQ, &sQ0Mo, &s0fLn, &swn86, &sjHhp, &sFmlw, &suK4t, &soflf, &saPbb, &sbLOI, &sJSGu)
+var mRjpK = l(&shhr0, &soF1S, &sFE1g)
+var mU60K = l(&svOfz)
+var mOhYn = l(&sfhA1)
+var mzCWs = l(&sPwuT)
+var mayqL = l(&sRShK, &sSPCB, &sIGFJ, &sOHdt)
+var moXi1 = l(&sWQG1)
+var m42RN = l(&sjXS1, &syKX5, &s80ZN)
+var mTX6F = l(&sQY90)
+var m28xu = l(&sPc9s, &s3ZhW, &smCxn, &sfB9b)
+var mteXV = l(&s1LNk)
+var mtsmH = l(&sWLf6, &s40CO)
+var mBYnc = l(&s6Qw1, &szygu, &sd7YQ, &sITlQ, &sIFG6)
+var mNEXQ = l(&s3933, &szJiO)
+var m1wt8 = l(&sG7Et)
+var mlCNQ = l(&sIrVy, &stAs7, &sEuja)
+var mm9f6 = l(&sDqre, &sdl0T)
+var mOHvQ = l(&sUz1A, &sGY6U, &s0iSK, &sRQ9B)
+var miTc9 = l(&s0eUD, &sM7od)
+var mF2oG = l(&sQl8F, &sdvR6, &ssTdM, &skFSc, &s1743, &spn6w, &sm1Jm)
+var mDvCX = l(&sQ1Dr, &sBzGI)
+var mKRoi = l(&skQx6, &sJJUr, &sdMrb, &slQzQ, &s7CPA, &sjrkz)
+var mB541 = l(&sM0jB, &s2Z79)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var m8wGq = l(&sbcUz)
+var mdsUg = lh(&hdsUg, &sfRyu, &sNdPS, &sjFTV, &sKPDz, &sJeuJ, &sTHFV, &sss1S, &sF7dc, &ssC90, &sWfFR, &sn8ko, &sLafB)
+var mScDN = l(&sbtLN, &sIaiG, &s6GhF)
+var mzx6H = l(&saE55, &syJaT, &saLtq, &s3Kvo, &spJJt, &sIKrO, &s5cOj)
+var mVHzt = l(&s1MDN, &s0VJw, &sLMYU)
+var mA1qs = l(&shQL6)
+var mHpCO = l(&syYnI, &sTwZT)
+var mid73 = l(&sRITO, &sQu1L)
+var m223s = l(&s32Oo, &svbmz)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mS3Ed = lh(&hS3Ed, &swZlE, &sc1yD, &svi1x, &sejjf, &sZlOe, &sbsb0, &s1xnp, &sModi, &sMMV1, &sUUyF, &smLtl, &salTq, &sz8pT, &sjCrW, &sducQ, &szxCE, &s9E1d, &sQsd7)
+var m2lom = l(&snUmn)
 
-var hApplication = smithy.MemberHash{Seed: 79, Slots: []uint16{
+var hDHGW = smithy.MemberHash{Seed: 79, Slots: []uint16{
 	0, 0, 0, 17, 11, 0, 0, 10, 0, 0, 19, 24, 6, 0, 0, 0, 18, 25, 23, 0, 0, 0, 4, 2,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 12, 0, 5, 15, 0, 9, 0, 0, 3, 0, 0,
 	20, 1, 16, 14, 0, 0, 0, 13, 0, 7, 0, 8, 0, 0, 0, 21,
 }}
-var hApplicationSummary = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hnnph = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 3, 0, 0, 0, 2, 0, 7, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 5, 1, 0, 0, 0,
 	0, 0, 8, 6, 0, 0, 10, 9,
 }}
-var hJobRun = smithy.MemberHash{Seed: 5638, Slots: []uint16{
+var hW3hH = smithy.MemberHash{Seed: 5638, Slots: []uint16{
 	0, 0, 0, 0, 20, 3, 27, 0, 5, 0, 8, 4, 12, 13, 0, 17, 6, 0, 26, 0, 0, 24, 30, 0,
 	0, 22, 0, 0, 15, 16, 11, 0, 0, 14, 9, 0, 0, 0, 18, 0, 19, 0, 0, 0, 10, 0, 2, 0,
 	0, 0, 31, 0, 29, 28, 1, 23, 21, 0, 0, 7, 0, 0, 25, 0,
 }}
-var hJobRunAttemptSummary = smithy.MemberHash{Seed: 68, Slots: []uint16{
+var h6nvR = smithy.MemberHash{Seed: 68, Slots: []uint16{
 	7, 10, 0, 0, 11, 0, 6, 14, 0, 0, 16, 0, 0, 4, 0, 0, 0, 0, 0, 0, 8, 1, 0, 13,
 	2, 3, 15, 12, 9, 0, 0, 5,
 }}
-var hJobRunSummary = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hlZ3c = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 5, 0, 0, 0, 3, 0, 11, 0, 0, 12, 0, 0, 0, 15, 0, 0, 0, 0, 13, 2, 0, 0, 0,
 	0, 0, 7, 10, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 6, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 14, 17, 0, 4, 0, 0, 1, 0, 0, 9,
 }}
-var hSession = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hWNYN = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	5, 0, 1, 14, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 3, 0, 7, 0, 0, 0, 0, 11, 4, 10,
 	0, 9, 21, 20, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 2, 19, 0, 16, 0, 13, 0, 8, 0, 0, 17, 6, 12, 0,
 }}
-var hSessionSummary = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var husPe = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 3, 0, 0, 0, 4, 2, 6, 0, 0, 7, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 10, 5, 1, 0, 8, 11,
 }}
-var hCreateApplicationRequest = smithy.MemberHash{Seed: 79, Slots: []uint16{
+var hxtqj = smithy.MemberHash{Seed: 79, Slots: []uint16{
 	0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 14, 19, 0, 0, 0, 0, 13, 20, 18, 0, 0, 0, 2, 1,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 7, 0, 3, 10, 0, 6, 0, 0, 0, 0, 0,
 	15, 0, 11, 9, 0, 0, 0, 8, 0, 0, 0, 5, 4, 0, 0, 16,
 }}
-var hStartJobRunRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hdsUg = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 5, 9, 0, 0, 0, 11, 8, 0, 0, 6, 0, 2, 7, 0, 0, 0, 0, 0, 0, 12,
 	0, 10, 0, 0, 1, 4, 3, 0,
 }}
-var hUpdateApplicationRequest = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hS3Ed = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 10, 17, 0, 1, 0, 0, 0, 9, 11, 0, 0, 0, 0, 0, 6, 13, 0, 0, 0, 0, 16, 0, 0,
 	5, 7, 0, 0, 15, 0, 0, 0, 0, 0, 0, 3, 0, 4, 0, 0, 0, 0, 0, 0, 0, 12, 0, 2,
 	0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 18, 8, 0, 0,
 }}
 
-var sCancelJobRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelJobRun, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCancelJobRun})
-var sCreateApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplication, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateApplication})
-var sDeleteApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplication, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApplication})
-var sGetApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplication, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetApplication})
-var sGetDashboardForJobRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDashboardForJobRun, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetDashboardForJobRun})
-var sGetJobRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobRun, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetJobRun})
-var sGetResourceDashboard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceDashboard, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetResourceDashboard})
-var sGetSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSession, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetSession})
-var sGetSessionEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionEndpoint, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetSessionEndpoint})
-var sListApplications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplications, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListApplications})
-var sListJobRunAttempts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobRunAttempts, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListJobRunAttempts})
-var sListJobRuns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobRuns, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListJobRuns})
-var sListSessions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessions, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListSessions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sStartApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartApplication, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eStartApplication})
-var sStartJobRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartJobRun, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eStartJobRun})
-var sStartSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSession, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eStartSession})
-var sStopApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopApplication, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eStopApplication})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTerminateSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateSession, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eTerminateSession})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplication, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eUpdateApplication})
-var s_AwsToledoWebService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsToledoWebService, Type: smithy.ShapeTypeService, Ext: &e_AwsToledoWebService})
-var sApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplication, Members: &mApplication, Type: smithy.ShapeTypeStructure, Ext: &eApplication})
-var sApplication_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eApplication_applicationId})
-var sApplication_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ApplicationName, Type: smithy.ShapeTypeString, Ext: &eApplication_name})
-var sApplication_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eApplication_arn})
-var sApplication_releaseLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseLabel", ID: &i_ReleaseLabel, Type: smithy.ShapeTypeString, Ext: &eApplication_releaseLabel})
-var sApplication_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_EngineType, Type: smithy.ShapeTypeString, Ext: &eApplication_type})
-var sApplication_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_ApplicationState, Type: smithy.ShapeTypeString, Ext: &eApplication_state})
-var sApplication_stateDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateDetails", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eApplication_stateDetails})
-var sApplication_initialCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initialCapacity", ID: &i_InitialCapacityConfigMap, Members: &m_InitialCapacityConfigMap, Type: smithy.ShapeTypeMap, Ext: &eApplication_initialCapacity})
-var sApplication_maximumCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumCapacity", ID: &iMaximumAllowedResources, Members: &mMaximumAllowedResources, Type: smithy.ShapeTypeStructure, Ext: &eApplication_maximumCapacity})
-var sApplication_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eApplication_createdAt})
-var sApplication_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eApplication_updatedAt})
-var sApplication_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eApplication_tags})
-var sApplication_autoStartConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoStartConfiguration", ID: &iAutoStartConfig, Members: &mAutoStartConfig, Type: smithy.ShapeTypeStructure, Ext: &eApplication_autoStartConfiguration})
-var sApplication_autoStopConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoStopConfiguration", ID: &iAutoStopConfig, Members: &mAutoStopConfig, Type: smithy.ShapeTypeStructure, Ext: &eApplication_autoStopConfiguration})
-var sApplication_networkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eApplication_networkConfiguration})
-var sApplication_architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architecture", ID: &i_Architecture, Type: smithy.ShapeTypeString, Ext: &eApplication_architecture})
-var sApplication_imageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageConfiguration", ID: &iImageConfiguration, Members: &mImageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eApplication_imageConfiguration})
-var sApplication_workerTypeSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workerTypeSpecifications", ID: &i_WorkerTypeSpecificationMap, Members: &m_WorkerTypeSpecificationMap, Type: smithy.ShapeTypeMap, Ext: &eApplication_workerTypeSpecifications})
-var sApplication_runtimeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runtimeConfiguration", ID: &i_ConfigurationList, Members: &m_ConfigurationList, Type: smithy.ShapeTypeList, Ext: &eApplication_runtimeConfiguration})
-var sApplication_monitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitoringConfiguration", ID: &iMonitoringConfiguration, Members: &mMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eApplication_monitoringConfiguration})
-var sApplication_diskEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "diskEncryptionConfiguration", ID: &iDiskEncryptionConfiguration, Members: &mDiskEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eApplication_diskEncryptionConfiguration})
-var sApplication_interactiveConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "interactiveConfiguration", ID: &iInteractiveConfiguration, Members: &mInteractiveConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eApplication_interactiveConfiguration})
-var sApplication_schedulerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schedulerConfiguration", ID: &iSchedulerConfiguration, Members: &mSchedulerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eApplication_schedulerConfiguration})
-var sApplication_identityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterConfiguration", ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eApplication_identityCenterConfiguration})
-var sApplication_jobLevelCostAllocationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobLevelCostAllocationConfiguration", ID: &iJobLevelCostAllocationConfiguration, Members: &mJobLevelCostAllocationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eApplication_jobLevelCostAllocationConfiguration})
-var s_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &e_ApplicationArn})
-var s_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &e_ApplicationId})
-var s_ApplicationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationList, Members: &m_ApplicationList, Type: smithy.ShapeTypeList, Ext: &e_ApplicationList})
-var s_ApplicationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplicationSummary, Members: &mApplicationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ApplicationList_member})
-var s_ApplicationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationName, Type: smithy.ShapeTypeString, Ext: &e_ApplicationName})
-var s_ApplicationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationState, Type: smithy.ShapeTypeString, Ext: &e_ApplicationState})
-var s_ApplicationStateSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationStateSet, Members: &m_ApplicationStateSet, Type: smithy.ShapeTypeList, Ext: &e_ApplicationStateSet})
-var s_ApplicationStateSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ApplicationState, Type: smithy.ShapeTypeString, Ext: &e_ApplicationStateSet_member})
-var sApplicationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationSummary, Members: &mApplicationSummary, Type: smithy.ShapeTypeStructure, Ext: &eApplicationSummary})
-var sApplicationSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_id})
-var sApplicationSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ApplicationName, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_name})
-var sApplicationSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_arn})
-var sApplicationSummary_releaseLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseLabel", ID: &i_ReleaseLabel, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_releaseLabel})
-var sApplicationSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_EngineType, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_type})
-var sApplicationSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_ApplicationState, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_state})
-var sApplicationSummary_stateDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateDetails", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_stateDetails})
-var sApplicationSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eApplicationSummary_createdAt})
-var sApplicationSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eApplicationSummary_updatedAt})
-var sApplicationSummary_architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architecture", ID: &i_Architecture, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_architecture})
-var s_Architecture = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Architecture, Type: smithy.ShapeTypeString, Ext: &e_Architecture})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AttemptNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttemptNumber, Type: smithy.ShapeTypeInteger, Ext: &e_AttemptNumber})
-var sAutoStartConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoStartConfig, Members: &mAutoStartConfig, Type: smithy.ShapeTypeStructure, Ext: &eAutoStartConfig})
-var sAutoStartConfig_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAutoStartConfig_enabled})
-var sAutoStopConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoStopConfig, Members: &mAutoStopConfig, Type: smithy.ShapeTypeStructure, Ext: &eAutoStopConfig})
-var sAutoStopConfig_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAutoStopConfig_enabled})
-var sAutoStopConfig_idleTimeoutMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idleTimeoutMinutes", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAutoStopConfig_idleTimeoutMinutes})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sCloudWatchLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchLoggingConfiguration, Members: &mCloudWatchLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchLoggingConfiguration})
-var sCloudWatchLoggingConfiguration_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCloudWatchLoggingConfiguration_enabled})
-var sCloudWatchLoggingConfiguration_logGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupName", ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLoggingConfiguration_logGroupName})
-var sCloudWatchLoggingConfiguration_logStreamNamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logStreamNamePrefix", ID: &i_LogStreamNamePrefix, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLoggingConfiguration_logStreamNamePrefix})
-var sCloudWatchLoggingConfiguration_encryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKeyArn", ID: &i_EncryptionKeyArn, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLoggingConfiguration_encryptionKeyArn})
-var sCloudWatchLoggingConfiguration_logTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logTypes", ID: &i_LogTypeMap, Members: &m_LogTypeMap, Type: smithy.ShapeTypeMap, Ext: &eCloudWatchLoggingConfiguration_logTypes})
-var sConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfiguration, Members: &mConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfiguration})
-var sConfiguration_classification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "classification", ID: &i_String1024, Type: smithy.ShapeTypeString, Ext: &eConfiguration_classification})
-var sConfiguration_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_SensitivePropertiesMap, Members: &m_SensitivePropertiesMap, Traits: &t22, Type: smithy.ShapeTypeMap, Ext: &eConfiguration_properties})
-var sConfiguration_configurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurations", ID: &i_ConfigurationList, Type: smithy.ShapeTypeList, Ext: &eConfiguration_configurations})
-var s_ConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationList, Members: &m_ConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_ConfigurationList})
-var s_ConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConfiguration, Members: &mConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_ConfigurationList_member})
-var sConfigurationOverrides = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationOverrides, Members: &mConfigurationOverrides, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationOverrides})
-var sConfigurationOverrides_applicationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationConfiguration", ID: &i_ConfigurationList, Members: &m_ConfigurationList, Type: smithy.ShapeTypeList, Ext: &eConfigurationOverrides_applicationConfiguration})
-var sConfigurationOverrides_monitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitoringConfiguration", ID: &iMonitoringConfiguration, Members: &mMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationOverrides_monitoringConfiguration})
-var sConfigurationOverrides_diskEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "diskEncryptionConfiguration", ID: &iDiskEncryptionConfiguration, Members: &mDiskEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationOverrides_diskEncryptionConfiguration})
-var s_ConfigurationPropertyKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationPropertyKey, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationPropertyKey})
-var s_ConfigurationPropertyValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationPropertyValue, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationPropertyValue})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String1024, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_CpuSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CpuSize, Type: smithy.ShapeTypeString, Ext: &e_CpuSize})
-var s_Date = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &e_Date})
-var sDiskEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiskEncryptionConfiguration, Members: &mDiskEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDiskEncryptionConfiguration})
-var sDiskEncryptionConfiguration_encryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionContext", ID: &i_EncryptionContext, Members: &m_EncryptionContext, Type: smithy.ShapeTypeMap, Ext: &eDiskEncryptionConfiguration_encryptionContext})
-var sDiskEncryptionConfiguration_encryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKeyArn", ID: &i_EncryptionKeyArn, Type: smithy.ShapeTypeString, Ext: &eDiskEncryptionConfiguration_encryptionKeyArn})
-var s_DiskSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiskSize, Type: smithy.ShapeTypeString, Ext: &e_DiskSize})
-var s_DiskType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiskType, Type: smithy.ShapeTypeString, Ext: &e_DiskType})
-var s_Duration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Duration, Type: smithy.ShapeTypeLong, Ext: &e_Duration})
-var s_EncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContext, Members: &m_EncryptionContext, Type: smithy.ShapeTypeMap, Ext: &e_EncryptionContext})
-var s_EncryptionContext_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EncryptionContextKey, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContext_key})
-var s_EncryptionContext_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EncryptionContextValue, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContext_value})
-var s_EncryptionContextKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContextKey, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextKey})
-var s_EncryptionContextValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContextValue, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextValue})
-var s_EncryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionKeyArn, Type: smithy.ShapeTypeString, Ext: &e_EncryptionKeyArn})
-var s_EndpointUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndpointUrl, Type: smithy.ShapeTypeString, Ext: &e_EndpointUrl})
-var s_EngineType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EngineType, Type: smithy.ShapeTypeString, Ext: &e_EngineType})
-var s_EntryPointArgument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntryPointArgument, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_EntryPointArgument})
-var s_EntryPointArguments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntryPointArguments, Members: &m_EntryPointArguments, Type: smithy.ShapeTypeList, Ext: &e_EntryPointArguments})
-var s_EntryPointArguments_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EntryPointArgument, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_EntryPointArguments_member})
-var s_EntryPointPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntryPointPath, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_EntryPointPath})
-var sFlexExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlexExecution, Members: &mFlexExecution, Type: smithy.ShapeTypeStructure, Ext: &eFlexExecution})
-var sFlexExecution_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFlexExecution_enabled})
-var sHive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHive, Members: &mHive, Type: smithy.ShapeTypeStructure, Ext: &eHive})
-var sHive_query = smithy.NewStaticSchema(smithy.StaticSchema{Member: "query", ID: &i_Query, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eHive_query})
-var sHive_initQueryFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initQueryFile", ID: &i_InitScriptPath, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eHive_initQueryFile})
-var sHive_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_HiveCliParameters, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eHive_parameters})
-var s_HiveCliParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HiveCliParameters, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_HiveCliParameters})
-var s_IAMRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IAMRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IAMRoleArn})
-var s_IdentityCenterApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &e_IdentityCenterApplicationArn})
-var sIdentityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityCenterConfiguration, Members: &mIdentityCenterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIdentityCenterConfiguration})
-var sIdentityCenterConfiguration_identityCenterInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterInstanceArn", ID: &i_IdentityCenterInstanceArn, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterConfiguration_identityCenterInstanceArn})
-var sIdentityCenterConfiguration_identityCenterApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterApplicationArn", ID: &i_IdentityCenterApplicationArn, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterConfiguration_identityCenterApplicationArn})
-var sIdentityCenterConfiguration_userBackgroundSessionsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userBackgroundSessionsEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eIdentityCenterConfiguration_userBackgroundSessionsEnabled})
-var sIdentityCenterConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityCenterConfigurationInput, Members: &mIdentityCenterConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eIdentityCenterConfigurationInput})
-var sIdentityCenterConfigurationInput_identityCenterInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterInstanceArn", ID: &i_IdentityCenterInstanceArn, Type: smithy.ShapeTypeString, Ext: &eIdentityCenterConfigurationInput_identityCenterInstanceArn})
-var sIdentityCenterConfigurationInput_userBackgroundSessionsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userBackgroundSessionsEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eIdentityCenterConfigurationInput_userBackgroundSessionsEnabled})
-var s_IdentityCenterInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityCenterInstanceArn, Type: smithy.ShapeTypeString, Ext: &e_IdentityCenterInstanceArn})
-var sImageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageConfiguration, Members: &mImageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eImageConfiguration})
-var sImageConfiguration_imageUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageUri", ID: &i_ImageUri, Type: smithy.ShapeTypeString, Ext: &eImageConfiguration_imageUri})
-var sImageConfiguration_resolvedImageDigest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedImageDigest", ID: &i_ImageDigest, Type: smithy.ShapeTypeString, Ext: &eImageConfiguration_resolvedImageDigest})
-var sImageConfiguration_applicationLevelDigestResolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationLevelDigestResolution", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eImageConfiguration_applicationLevelDigestResolution})
-var sImageConfigurationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageConfigurationInput, Members: &mImageConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eImageConfigurationInput})
-var sImageConfigurationInput_imageUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageUri", ID: &i_ImageUri, Type: smithy.ShapeTypeString, Ext: &eImageConfigurationInput_imageUri})
-var sImageConfigurationInput_applicationLevelDigestResolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationLevelDigestResolution", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eImageConfigurationInput_applicationLevelDigestResolution})
-var s_ImageDigest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageDigest, Type: smithy.ShapeTypeString, Ext: &e_ImageDigest})
-var s_ImageUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageUri, Type: smithy.ShapeTypeString, Ext: &e_ImageUri})
-var sInitialCapacityConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitialCapacityConfig, Members: &mInitialCapacityConfig, Type: smithy.ShapeTypeStructure, Ext: &eInitialCapacityConfig})
-var sInitialCapacityConfig_workerCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workerCount", ID: &i_WorkerCounts, Type: smithy.ShapeTypeLong, Ext: &eInitialCapacityConfig_workerCount})
-var sInitialCapacityConfig_workerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workerConfiguration", ID: &iWorkerResourceConfig, Members: &mWorkerResourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eInitialCapacityConfig_workerConfiguration})
-var s_InitialCapacityConfigMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InitialCapacityConfigMap, Members: &m_InitialCapacityConfigMap, Type: smithy.ShapeTypeMap, Ext: &e_InitialCapacityConfigMap})
-var s_InitialCapacityConfigMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_WorkerTypeString, Type: smithy.ShapeTypeString, Ext: &e_InitialCapacityConfigMap_key})
-var s_InitialCapacityConfigMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iInitialCapacityConfig, Members: &mInitialCapacityConfig, Type: smithy.ShapeTypeStructure, Ext: &e_InitialCapacityConfigMap_value})
-var s_InitScriptPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InitScriptPath, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_InitScriptPath})
-var sInteractiveConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInteractiveConfiguration, Members: &mInteractiveConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInteractiveConfiguration})
-var sInteractiveConfiguration_studioEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "studioEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInteractiveConfiguration_studioEnabled})
-var sInteractiveConfiguration_livyEndpointEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "livyEndpointEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInteractiveConfiguration_livyEndpointEnabled})
-var sInteractiveConfiguration_sessionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInteractiveConfiguration_sessionEnabled})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String1024, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &e_JobArn})
-var sJobDriver = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobDriver, Members: &mJobDriver, Type: smithy.ShapeTypeUnion, Ext: &eJobDriver})
-var sJobDriver_sparkSubmit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sparkSubmit", ID: &iSparkSubmit, Members: &mSparkSubmit, Type: smithy.ShapeTypeStructure, Ext: &eJobDriver_sparkSubmit})
-var sJobDriver_hive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hive", ID: &iHive, Members: &mHive, Type: smithy.ShapeTypeStructure, Ext: &eJobDriver_hive})
-var sJobLevelCostAllocationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobLevelCostAllocationConfiguration, Members: &mJobLevelCostAllocationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eJobLevelCostAllocationConfiguration})
-var sJobLevelCostAllocationConfiguration_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eJobLevelCostAllocationConfiguration_enabled})
-var sJobRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobRun, Members: &mJobRun, Type: smithy.ShapeTypeStructure, Ext: &eJobRun})
-var sJobRun_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eJobRun_applicationId})
-var sJobRun_jobRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobRunId", ID: &i_JobRunId, Type: smithy.ShapeTypeString, Ext: &eJobRun_jobRunId})
-var sJobRun_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eJobRun_name})
-var sJobRun_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eJobRun_arn})
-var sJobRun_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &i_RequestIdentityUserArn, Type: smithy.ShapeTypeString, Ext: &eJobRun_createdBy})
-var sJobRun_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRun_createdAt})
-var sJobRun_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRun_updatedAt})
-var sJobRun_executionRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionRole", ID: &i_IAMRoleArn, Type: smithy.ShapeTypeString, Ext: &eJobRun_executionRole})
-var sJobRun_executionIamPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionIamPolicy", ID: &iJobRunExecutionIamPolicy, Members: &mJobRunExecutionIamPolicy, Type: smithy.ShapeTypeStructure, Ext: &eJobRun_executionIamPolicy})
-var sJobRun_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_JobRunState, Type: smithy.ShapeTypeString, Ext: &eJobRun_state})
-var sJobRun_stateDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateDetails", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eJobRun_stateDetails})
-var sJobRun_releaseLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseLabel", ID: &i_ReleaseLabel, Type: smithy.ShapeTypeString, Ext: &eJobRun_releaseLabel})
-var sJobRun_configurationOverrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationOverrides", ID: &iConfigurationOverrides, Members: &mConfigurationOverrides, Type: smithy.ShapeTypeStructure, Ext: &eJobRun_configurationOverrides})
-var sJobRun_jobDriver = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobDriver", ID: &iJobDriver, Members: &mJobDriver, Type: smithy.ShapeTypeUnion, Ext: &eJobRun_jobDriver})
-var sJobRun_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eJobRun_tags})
-var sJobRun_totalResourceUtilization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalResourceUtilization", ID: &iTotalResourceUtilization, Members: &mTotalResourceUtilization, Type: smithy.ShapeTypeStructure, Ext: &eJobRun_totalResourceUtilization})
-var sJobRun_networkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eJobRun_networkConfiguration})
-var sJobRun_totalExecutionDurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalExecutionDurationSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eJobRun_totalExecutionDurationSeconds})
-var sJobRun_executionTimeoutMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionTimeoutMinutes", ID: &i_Duration, Type: smithy.ShapeTypeLong, Ext: &eJobRun_executionTimeoutMinutes})
-var sJobRun_billedResourceUtilization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billedResourceUtilization", ID: &iResourceUtilization, Members: &mResourceUtilization, Type: smithy.ShapeTypeStructure, Ext: &eJobRun_billedResourceUtilization})
-var sJobRun_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &i_JobRunMode, Type: smithy.ShapeTypeString, Ext: &eJobRun_mode})
-var sJobRun_retryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryPolicy", ID: &iRetryPolicy, Members: &mRetryPolicy, Type: smithy.ShapeTypeStructure, Ext: &eJobRun_retryPolicy})
-var sJobRun_attempt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attempt", ID: &i_AttemptNumber, Type: smithy.ShapeTypeInteger, Ext: &eJobRun_attempt})
-var sJobRun_attemptCreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attemptCreatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRun_attemptCreatedAt})
-var sJobRun_attemptUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attemptUpdatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRun_attemptUpdatedAt})
-var sJobRun_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRun_startedAt})
-var sJobRun_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRun_endedAt})
-var sJobRun_queuedDurationMilliseconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queuedDurationMilliseconds", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eJobRun_queuedDurationMilliseconds})
-var sJobRun_imageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageConfiguration", ID: &iImageConfiguration, Members: &mImageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eJobRun_imageConfiguration})
-var sJobRun_workerTypeSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workerTypeSpecifications", ID: &i_WorkerTypeSpecificationMap, Members: &m_WorkerTypeSpecificationMap, Type: smithy.ShapeTypeMap, Ext: &eJobRun_workerTypeSpecifications})
-var sJobRun_flexExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flexExecution", ID: &iFlexExecution, Members: &mFlexExecution, Type: smithy.ShapeTypeStructure, Ext: &eJobRun_flexExecution})
-var s_JobRunAttempts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobRunAttempts, Members: &m_JobRunAttempts, Type: smithy.ShapeTypeList, Ext: &e_JobRunAttempts})
-var s_JobRunAttempts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobRunAttemptSummary, Members: &mJobRunAttemptSummary, Type: smithy.ShapeTypeStructure, Ext: &e_JobRunAttempts_member})
-var sJobRunAttemptSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobRunAttemptSummary, Members: &mJobRunAttemptSummary, Type: smithy.ShapeTypeStructure, Ext: &eJobRunAttemptSummary})
-var sJobRunAttemptSummary_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eJobRunAttemptSummary_applicationId})
-var sJobRunAttemptSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_JobRunId, Type: smithy.ShapeTypeString, Ext: &eJobRunAttemptSummary_id})
-var sJobRunAttemptSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eJobRunAttemptSummary_name})
-var sJobRunAttemptSummary_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &i_JobRunMode, Type: smithy.ShapeTypeString, Ext: &eJobRunAttemptSummary_mode})
-var sJobRunAttemptSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eJobRunAttemptSummary_arn})
-var sJobRunAttemptSummary_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &i_RequestIdentityUserArn, Type: smithy.ShapeTypeString, Ext: &eJobRunAttemptSummary_createdBy})
-var sJobRunAttemptSummary_jobCreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobCreatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRunAttemptSummary_jobCreatedAt})
-var sJobRunAttemptSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRunAttemptSummary_createdAt})
-var sJobRunAttemptSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRunAttemptSummary_updatedAt})
-var sJobRunAttemptSummary_executionRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionRole", ID: &i_IAMRoleArn, Type: smithy.ShapeTypeString, Ext: &eJobRunAttemptSummary_executionRole})
-var sJobRunAttemptSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_JobRunState, Type: smithy.ShapeTypeString, Ext: &eJobRunAttemptSummary_state})
-var sJobRunAttemptSummary_stateDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateDetails", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eJobRunAttemptSummary_stateDetails})
-var sJobRunAttemptSummary_releaseLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseLabel", ID: &i_ReleaseLabel, Type: smithy.ShapeTypeString, Ext: &eJobRunAttemptSummary_releaseLabel})
-var sJobRunAttemptSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_JobRunType, Type: smithy.ShapeTypeString, Ext: &eJobRunAttemptSummary_type})
-var sJobRunAttemptSummary_attempt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attempt", ID: &i_AttemptNumber, Type: smithy.ShapeTypeInteger, Ext: &eJobRunAttemptSummary_attempt})
-var sJobRunAttemptSummary_flexExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flexExecution", ID: &iFlexExecution, Members: &mFlexExecution, Type: smithy.ShapeTypeStructure, Ext: &eJobRunAttemptSummary_flexExecution})
-var sJobRunExecutionIamPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobRunExecutionIamPolicy, Members: &mJobRunExecutionIamPolicy, Type: smithy.ShapeTypeStructure, Ext: &eJobRunExecutionIamPolicy})
-var sJobRunExecutionIamPolicy_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eJobRunExecutionIamPolicy_policy})
-var sJobRunExecutionIamPolicy_policyArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArns", ID: &i_PolicyArnList, Members: &m_PolicyArnList, Type: smithy.ShapeTypeList, Ext: &eJobRunExecutionIamPolicy_policyArns})
-var s_JobRunId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobRunId, Type: smithy.ShapeTypeString, Ext: &e_JobRunId})
-var s_JobRunMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobRunMode, Type: smithy.ShapeTypeString, Ext: &e_JobRunMode})
-var s_JobRuns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobRuns, Members: &m_JobRuns, Type: smithy.ShapeTypeList, Ext: &e_JobRuns})
-var s_JobRuns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobRunSummary, Members: &mJobRunSummary, Type: smithy.ShapeTypeStructure, Ext: &e_JobRuns_member})
-var s_JobRunState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobRunState, Type: smithy.ShapeTypeString, Ext: &e_JobRunState})
-var s_JobRunStateSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobRunStateSet, Members: &m_JobRunStateSet, Type: smithy.ShapeTypeList, Ext: &e_JobRunStateSet})
-var s_JobRunStateSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_JobRunState, Type: smithy.ShapeTypeString, Ext: &e_JobRunStateSet_member})
-var sJobRunSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobRunSummary, Members: &mJobRunSummary, Type: smithy.ShapeTypeStructure, Ext: &eJobRunSummary})
-var sJobRunSummary_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eJobRunSummary_applicationId})
-var sJobRunSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_JobRunId, Type: smithy.ShapeTypeString, Ext: &eJobRunSummary_id})
-var sJobRunSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eJobRunSummary_name})
-var sJobRunSummary_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &i_JobRunMode, Type: smithy.ShapeTypeString, Ext: &eJobRunSummary_mode})
-var sJobRunSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eJobRunSummary_arn})
-var sJobRunSummary_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &i_RequestIdentityUserArn, Type: smithy.ShapeTypeString, Ext: &eJobRunSummary_createdBy})
-var sJobRunSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRunSummary_createdAt})
-var sJobRunSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRunSummary_updatedAt})
-var sJobRunSummary_executionRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionRole", ID: &i_IAMRoleArn, Type: smithy.ShapeTypeString, Ext: &eJobRunSummary_executionRole})
-var sJobRunSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_JobRunState, Type: smithy.ShapeTypeString, Ext: &eJobRunSummary_state})
-var sJobRunSummary_stateDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateDetails", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eJobRunSummary_stateDetails})
-var sJobRunSummary_releaseLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseLabel", ID: &i_ReleaseLabel, Type: smithy.ShapeTypeString, Ext: &eJobRunSummary_releaseLabel})
-var sJobRunSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_JobRunType, Type: smithy.ShapeTypeString, Ext: &eJobRunSummary_type})
-var sJobRunSummary_attempt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attempt", ID: &i_AttemptNumber, Type: smithy.ShapeTypeInteger, Ext: &eJobRunSummary_attempt})
-var sJobRunSummary_attemptCreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attemptCreatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRunSummary_attemptCreatedAt})
-var sJobRunSummary_attemptUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attemptUpdatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eJobRunSummary_attemptUpdatedAt})
-var sJobRunSummary_flexExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flexExecution", ID: &iFlexExecution, Members: &mFlexExecution, Type: smithy.ShapeTypeStructure, Ext: &eJobRunSummary_flexExecution})
-var s_JobRunType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobRunType, Type: smithy.ShapeTypeString, Ext: &e_JobRunType})
-var s_LogGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &e_LogGroupName})
-var s_LogStreamNamePrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogStreamNamePrefix, Type: smithy.ShapeTypeString, Ext: &e_LogStreamNamePrefix})
-var s_LogTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogTypeList, Members: &m_LogTypeList, Type: smithy.ShapeTypeList, Ext: &e_LogTypeList})
-var s_LogTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LogTypeString, Type: smithy.ShapeTypeString, Ext: &e_LogTypeList_member})
-var s_LogTypeMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogTypeMap, Members: &m_LogTypeMap, Type: smithy.ShapeTypeMap, Ext: &e_LogTypeMap})
-var s_LogTypeMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_WorkerTypeString, Type: smithy.ShapeTypeString, Ext: &e_LogTypeMap_key})
-var s_LogTypeMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_LogTypeList, Members: &m_LogTypeList, Type: smithy.ShapeTypeList, Ext: &e_LogTypeMap_value})
-var s_LogTypeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogTypeString, Type: smithy.ShapeTypeString, Ext: &e_LogTypeString})
-var sManagedPersistenceMonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iManagedPersistenceMonitoringConfiguration, Members: &mManagedPersistenceMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eManagedPersistenceMonitoringConfiguration})
-var sManagedPersistenceMonitoringConfiguration_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eManagedPersistenceMonitoringConfiguration_enabled})
-var sManagedPersistenceMonitoringConfiguration_encryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKeyArn", ID: &i_EncryptionKeyArn, Type: smithy.ShapeTypeString, Ext: &eManagedPersistenceMonitoringConfiguration_encryptionKeyArn})
-var sMaximumAllowedResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMaximumAllowedResources, Members: &mMaximumAllowedResources, Type: smithy.ShapeTypeStructure, Ext: &eMaximumAllowedResources})
-var sMaximumAllowedResources_cpu = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cpu", ID: &i_CpuSize, Type: smithy.ShapeTypeString, Ext: &eMaximumAllowedResources_cpu})
-var sMaximumAllowedResources_memory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memory", ID: &i_MemorySize, Type: smithy.ShapeTypeString, Ext: &eMaximumAllowedResources_memory})
-var sMaximumAllowedResources_disk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disk", ID: &i_DiskSize, Type: smithy.ShapeTypeString, Ext: &eMaximumAllowedResources_disk})
-var s_MemorySize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemorySize, Type: smithy.ShapeTypeString, Ext: &e_MemorySize})
-var sMonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitoringConfiguration, Members: &mMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMonitoringConfiguration})
-var sMonitoringConfiguration_s3MonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3MonitoringConfiguration", ID: &iS3MonitoringConfiguration, Members: &mS3MonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMonitoringConfiguration_s3MonitoringConfiguration})
-var sMonitoringConfiguration_managedPersistenceMonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managedPersistenceMonitoringConfiguration", ID: &iManagedPersistenceMonitoringConfiguration, Members: &mManagedPersistenceMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMonitoringConfiguration_managedPersistenceMonitoringConfiguration})
-var sMonitoringConfiguration_cloudWatchLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudWatchLoggingConfiguration", ID: &iCloudWatchLoggingConfiguration, Members: &mCloudWatchLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMonitoringConfiguration_cloudWatchLoggingConfiguration})
-var sMonitoringConfiguration_prometheusMonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prometheusMonitoringConfiguration", ID: &iPrometheusMonitoringConfiguration, Members: &mPrometheusMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMonitoringConfiguration_prometheusMonitoringConfiguration})
-var sNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConfiguration})
-var sNetworkConfiguration_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &eNetworkConfiguration_subnetIds})
-var sNetworkConfiguration_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eNetworkConfiguration_securityGroupIds})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_PolicyArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyArnList, Members: &m_PolicyArnList, Type: smithy.ShapeTypeList, Ext: &e_PolicyArnList})
-var s_PolicyArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_PolicyArnList_member})
-var s_PolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &e_PolicyDocument})
-var sPrometheusMonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrometheusMonitoringConfiguration, Members: &mPrometheusMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePrometheusMonitoringConfiguration})
-var sPrometheusMonitoringConfiguration_remoteWriteUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteWriteUrl", ID: &i_PrometheusUrlString, Type: smithy.ShapeTypeString, Ext: &ePrometheusMonitoringConfiguration_remoteWriteUrl})
-var s_PrometheusUrlString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrometheusUrlString, Type: smithy.ShapeTypeString, Ext: &e_PrometheusUrlString})
-var s_Query = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Query, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_Query})
-var s_ReleaseLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReleaseLabel, Type: smithy.ShapeTypeString, Ext: &e_ReleaseLabel})
-var s_RequestIdentityUserArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestIdentityUserArn, Type: smithy.ShapeTypeString, Ext: &e_RequestIdentityUserArn})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String1024, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceType})
-var sResourceUtilization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceUtilization, Members: &mResourceUtilization, Type: smithy.ShapeTypeStructure, Ext: &eResourceUtilization})
-var sResourceUtilization_vCPUHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vCPUHour", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eResourceUtilization_vCPUHour})
-var sResourceUtilization_memoryGBHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryGBHour", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eResourceUtilization_memoryGBHour})
-var sResourceUtilization_storageGBHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageGBHour", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eResourceUtilization_storageGBHour})
-var sRetryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetryPolicy, Members: &mRetryPolicy, Type: smithy.ShapeTypeStructure, Ext: &eRetryPolicy})
-var sRetryPolicy_maxAttempts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxAttempts", ID: &i_AttemptNumber, Type: smithy.ShapeTypeInteger, Ext: &eRetryPolicy_maxAttempts})
-var sRetryPolicy_maxFailedAttemptsPerHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxFailedAttemptsPerHour", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRetryPolicy_maxFailedAttemptsPerHour})
-var sS3MonitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3MonitoringConfiguration, Members: &mS3MonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3MonitoringConfiguration})
-var sS3MonitoringConfiguration_logUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logUri", ID: &i_UriString, Type: smithy.ShapeTypeString, Ext: &eS3MonitoringConfiguration_logUri})
-var sS3MonitoringConfiguration_encryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKeyArn", ID: &i_EncryptionKeyArn, Type: smithy.ShapeTypeString, Ext: &eS3MonitoringConfiguration_encryptionKeyArn})
-var sSchedulerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchedulerConfiguration, Members: &mSchedulerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSchedulerConfiguration})
-var sSchedulerConfiguration_queueTimeoutMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queueTimeoutMinutes", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSchedulerConfiguration_queueTimeoutMinutes})
-var sSchedulerConfiguration_maxConcurrentRuns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxConcurrentRuns", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSchedulerConfiguration_maxConcurrentRuns})
-var s_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupIds, Members: &m_SecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupIds})
-var s_SecurityGroupIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupString, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupIds_member})
-var s_SecurityGroupString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupString, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupString})
-var s_SensitivePropertiesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitivePropertiesMap, Members: &m_SensitivePropertiesMap, Traits: &t24, Type: smithy.ShapeTypeMap, Ext: &e_SensitivePropertiesMap})
-var s_SensitivePropertiesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ConfigurationPropertyKey, Type: smithy.ShapeTypeString, Ext: &e_SensitivePropertiesMap_key})
-var s_SensitivePropertiesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ConfigurationPropertyValue, Type: smithy.ShapeTypeString, Ext: &e_SensitivePropertiesMap_value})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String1024, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSession, Members: &mSession, Type: smithy.ShapeTypeStructure, Ext: &eSession})
-var sSession_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eSession_applicationId})
-var sSession_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eSession_sessionId})
-var sSession_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_SessionArn, Type: smithy.ShapeTypeString, Ext: &eSession_arn})
-var sSession_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eSession_name})
-var sSession_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_SessionState, Type: smithy.ShapeTypeString, Ext: &eSession_state})
-var sSession_stateDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateDetails", ID: &i_String1024, Type: smithy.ShapeTypeString, Ext: &eSession_stateDetails})
-var sSession_releaseLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseLabel", ID: &i_ReleaseLabel, Type: smithy.ShapeTypeString, Ext: &eSession_releaseLabel})
-var sSession_executionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionRoleArn", ID: &i_IAMRoleArn, Type: smithy.ShapeTypeString, Ext: &eSession_executionRoleArn})
-var sSession_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &i_RequestIdentityUserArn, Type: smithy.ShapeTypeString, Ext: &eSession_createdBy})
-var sSession_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSession_createdAt})
-var sSession_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSession_updatedAt})
-var sSession_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSession_startedAt})
-var sSession_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSession_endedAt})
-var sSession_idleSince = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idleSince", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSession_idleSince})
-var sSession_configurationOverrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationOverrides", ID: &iSessionConfigurationOverrides, Members: &mSessionConfigurationOverrides, Type: smithy.ShapeTypeStructure, Ext: &eSession_configurationOverrides})
-var sSession_networkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSession_networkConfiguration})
-var sSession_idleTimeoutMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idleTimeoutMinutes", ID: &i_Duration, Type: smithy.ShapeTypeLong, Ext: &eSession_idleTimeoutMinutes})
-var sSession_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eSession_tags})
-var sSession_totalResourceUtilization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalResourceUtilization", ID: &iTotalResourceUtilization, Members: &mTotalResourceUtilization, Type: smithy.ShapeTypeStructure, Ext: &eSession_totalResourceUtilization})
-var sSession_billedResourceUtilization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billedResourceUtilization", ID: &iResourceUtilization, Members: &mResourceUtilization, Type: smithy.ShapeTypeStructure, Ext: &eSession_billedResourceUtilization})
-var sSession_totalExecutionDurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalExecutionDurationSeconds", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSession_totalExecutionDurationSeconds})
-var s_SessionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionArn, Type: smithy.ShapeTypeString, Ext: &e_SessionArn})
-var s_SessionAuthToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionAuthToken, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_SessionAuthToken})
-var sSessionConfigurationOverrides = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionConfigurationOverrides, Members: &mSessionConfigurationOverrides, Type: smithy.ShapeTypeStructure, Ext: &eSessionConfigurationOverrides})
-var sSessionConfigurationOverrides_runtimeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runtimeConfiguration", ID: &i_ConfigurationList, Members: &m_ConfigurationList, Type: smithy.ShapeTypeList, Ext: &eSessionConfigurationOverrides_runtimeConfiguration})
-var s_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &e_SessionId})
-var s_Sessions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Sessions, Members: &m_Sessions, Type: smithy.ShapeTypeList, Ext: &e_Sessions})
-var s_Sessions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSessionSummary, Members: &mSessionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_Sessions_member})
-var s_SessionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionState, Type: smithy.ShapeTypeString, Ext: &e_SessionState})
-var s_SessionStateSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionStateSet, Members: &m_SessionStateSet, Type: smithy.ShapeTypeList, Ext: &e_SessionStateSet})
-var s_SessionStateSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SessionState, Type: smithy.ShapeTypeString, Ext: &e_SessionStateSet_member})
-var sSessionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionSummary, Members: &mSessionSummary, Type: smithy.ShapeTypeStructure, Ext: &eSessionSummary})
-var sSessionSummary_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_applicationId})
-var sSessionSummary_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_sessionId})
-var sSessionSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_SessionArn, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_arn})
-var sSessionSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_name})
-var sSessionSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_SessionState, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_state})
-var sSessionSummary_stateDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stateDetails", ID: &i_String1024, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_stateDetails})
-var sSessionSummary_releaseLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseLabel", ID: &i_ReleaseLabel, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_releaseLabel})
-var sSessionSummary_executionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionRoleArn", ID: &i_IAMRoleArn, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_executionRoleArn})
-var sSessionSummary_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &i_RequestIdentityUserArn, Type: smithy.ShapeTypeString, Ext: &eSessionSummary_createdBy})
-var sSessionSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSessionSummary_createdAt})
-var sSessionSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eSessionSummary_updatedAt})
-var s_ShutdownGracePeriodInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ShutdownGracePeriodInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_ShutdownGracePeriodInSeconds})
-var sSparkSubmit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSparkSubmit, Members: &mSparkSubmit, Type: smithy.ShapeTypeStructure, Ext: &eSparkSubmit})
-var sSparkSubmit_entryPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entryPoint", ID: &i_EntryPointPath, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eSparkSubmit_entryPoint})
-var sSparkSubmit_entryPointArguments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "entryPointArguments", ID: &i_EntryPointArguments, Members: &m_EntryPointArguments, Type: smithy.ShapeTypeList, Ext: &eSparkSubmit_entryPointArguments})
-var sSparkSubmit_sparkSubmitParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sparkSubmitParameters", ID: &i_SparkSubmitParameters, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eSparkSubmit_sparkSubmitParameters})
-var s_SparkSubmitParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SparkSubmitParameters, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_SparkSubmitParameters})
-var s_String1024 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String1024, Type: smithy.ShapeTypeString, Ext: &e_String1024})
-var s_String256 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &e_String256})
-var s_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetIds, Members: &m_SubnetIds, Type: smithy.ShapeTypeList, Ext: &e_SubnetIds})
-var s_SubnetIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SubnetString, Type: smithy.ShapeTypeString, Ext: &e_SubnetIds_member})
-var s_SubnetString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetString, Type: smithy.ShapeTypeString, Ext: &e_SubnetString})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTotalResourceUtilization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTotalResourceUtilization, Members: &mTotalResourceUtilization, Type: smithy.ShapeTypeStructure, Ext: &eTotalResourceUtilization})
-var sTotalResourceUtilization_vCPUHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vCPUHour", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eTotalResourceUtilization_vCPUHour})
-var sTotalResourceUtilization_memoryGBHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryGBHour", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eTotalResourceUtilization_memoryGBHour})
-var sTotalResourceUtilization_storageGBHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageGBHour", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eTotalResourceUtilization_storageGBHour})
-var s_UriString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UriString, Type: smithy.ShapeTypeString, Ext: &e_UriString})
-var s_Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &e_Url})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String1024, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_WorkerCounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkerCounts, Type: smithy.ShapeTypeLong, Ext: &e_WorkerCounts})
-var sWorkerResourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkerResourceConfig, Members: &mWorkerResourceConfig, Type: smithy.ShapeTypeStructure, Ext: &eWorkerResourceConfig})
-var sWorkerResourceConfig_cpu = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cpu", ID: &i_CpuSize, Type: smithy.ShapeTypeString, Ext: &eWorkerResourceConfig_cpu})
-var sWorkerResourceConfig_memory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memory", ID: &i_MemorySize, Type: smithy.ShapeTypeString, Ext: &eWorkerResourceConfig_memory})
-var sWorkerResourceConfig_disk = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disk", ID: &i_DiskSize, Type: smithy.ShapeTypeString, Ext: &eWorkerResourceConfig_disk})
-var sWorkerResourceConfig_diskType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "diskType", ID: &i_DiskType, Type: smithy.ShapeTypeString, Ext: &eWorkerResourceConfig_diskType})
-var sWorkerTypeSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkerTypeSpecification, Members: &mWorkerTypeSpecification, Type: smithy.ShapeTypeStructure, Ext: &eWorkerTypeSpecification})
-var sWorkerTypeSpecification_imageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageConfiguration", ID: &iImageConfiguration, Members: &mImageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eWorkerTypeSpecification_imageConfiguration})
-var sWorkerTypeSpecificationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkerTypeSpecificationInput, Members: &mWorkerTypeSpecificationInput, Type: smithy.ShapeTypeStructure, Ext: &eWorkerTypeSpecificationInput})
-var sWorkerTypeSpecificationInput_imageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageConfiguration", ID: &iImageConfigurationInput, Members: &mImageConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eWorkerTypeSpecificationInput_imageConfiguration})
-var s_WorkerTypeSpecificationInputMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkerTypeSpecificationInputMap, Members: &m_WorkerTypeSpecificationInputMap, Type: smithy.ShapeTypeMap, Ext: &e_WorkerTypeSpecificationInputMap})
-var s_WorkerTypeSpecificationInputMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_WorkerTypeString, Type: smithy.ShapeTypeString, Ext: &e_WorkerTypeSpecificationInputMap_key})
-var s_WorkerTypeSpecificationInputMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iWorkerTypeSpecificationInput, Members: &mWorkerTypeSpecificationInput, Type: smithy.ShapeTypeStructure, Ext: &e_WorkerTypeSpecificationInputMap_value})
-var s_WorkerTypeSpecificationMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkerTypeSpecificationMap, Members: &m_WorkerTypeSpecificationMap, Type: smithy.ShapeTypeMap, Ext: &e_WorkerTypeSpecificationMap})
-var s_WorkerTypeSpecificationMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_WorkerTypeString, Type: smithy.ShapeTypeString, Ext: &e_WorkerTypeSpecificationMap_key})
-var s_WorkerTypeSpecificationMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iWorkerTypeSpecification, Members: &mWorkerTypeSpecification, Type: smithy.ShapeTypeStructure, Ext: &e_WorkerTypeSpecificationMap_value})
-var s_WorkerTypeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkerTypeString, Type: smithy.ShapeTypeString, Ext: &e_WorkerTypeString})
-var sCancelJobRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelJobRunRequest, Members: &mCancelJobRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelJobRunRequest})
-var sCancelJobRunRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCancelJobRunRequest_applicationId})
-var sCancelJobRunRequest_jobRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobRunId", ID: &i_JobRunId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCancelJobRunRequest_jobRunId})
-var sCancelJobRunRequest_shutdownGracePeriodInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shutdownGracePeriodInSeconds", ID: &i_ShutdownGracePeriodInSeconds, Traits: &t30, Type: smithy.ShapeTypeInteger, Ext: &eCancelJobRunRequest_shutdownGracePeriodInSeconds})
-var sCancelJobRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelJobRunResponse, Members: &mCancelJobRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelJobRunResponse})
-var sCancelJobRunResponse_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eCancelJobRunResponse_applicationId})
-var sCancelJobRunResponse_jobRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobRunId", ID: &i_JobRunId, Type: smithy.ShapeTypeString, Ext: &eCancelJobRunResponse_jobRunId})
-var sCreateApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationRequest, Members: &mCreateApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest})
-var sCreateApplicationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ApplicationName, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_name})
-var sCreateApplicationRequest_releaseLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseLabel", ID: &i_ReleaseLabel, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_releaseLabel})
-var sCreateApplicationRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_EngineType, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_type})
-var sCreateApplicationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_clientToken})
-var sCreateApplicationRequest_initialCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initialCapacity", ID: &i_InitialCapacityConfigMap, Members: &m_InitialCapacityConfigMap, Type: smithy.ShapeTypeMap, Ext: &eCreateApplicationRequest_initialCapacity})
-var sCreateApplicationRequest_maximumCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumCapacity", ID: &iMaximumAllowedResources, Members: &mMaximumAllowedResources, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_maximumCapacity})
-var sCreateApplicationRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateApplicationRequest_tags})
-var sCreateApplicationRequest_autoStartConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoStartConfiguration", ID: &iAutoStartConfig, Members: &mAutoStartConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_autoStartConfiguration})
-var sCreateApplicationRequest_autoStopConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoStopConfiguration", ID: &iAutoStopConfig, Members: &mAutoStopConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_autoStopConfiguration})
-var sCreateApplicationRequest_networkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_networkConfiguration})
-var sCreateApplicationRequest_architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architecture", ID: &i_Architecture, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_architecture})
-var sCreateApplicationRequest_imageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageConfiguration", ID: &iImageConfigurationInput, Members: &mImageConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_imageConfiguration})
-var sCreateApplicationRequest_workerTypeSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workerTypeSpecifications", ID: &i_WorkerTypeSpecificationInputMap, Members: &m_WorkerTypeSpecificationInputMap, Type: smithy.ShapeTypeMap, Ext: &eCreateApplicationRequest_workerTypeSpecifications})
-var sCreateApplicationRequest_runtimeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runtimeConfiguration", ID: &i_ConfigurationList, Members: &m_ConfigurationList, Type: smithy.ShapeTypeList, Ext: &eCreateApplicationRequest_runtimeConfiguration})
-var sCreateApplicationRequest_monitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitoringConfiguration", ID: &iMonitoringConfiguration, Members: &mMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_monitoringConfiguration})
-var sCreateApplicationRequest_diskEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "diskEncryptionConfiguration", ID: &iDiskEncryptionConfiguration, Members: &mDiskEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_diskEncryptionConfiguration})
-var sCreateApplicationRequest_interactiveConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "interactiveConfiguration", ID: &iInteractiveConfiguration, Members: &mInteractiveConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_interactiveConfiguration})
-var sCreateApplicationRequest_schedulerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schedulerConfiguration", ID: &iSchedulerConfiguration, Members: &mSchedulerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_schedulerConfiguration})
-var sCreateApplicationRequest_identityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterConfiguration", ID: &iIdentityCenterConfigurationInput, Members: &mIdentityCenterConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_identityCenterConfiguration})
-var sCreateApplicationRequest_jobLevelCostAllocationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobLevelCostAllocationConfiguration", ID: &iJobLevelCostAllocationConfiguration, Members: &mJobLevelCostAllocationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_jobLevelCostAllocationConfiguration})
-var sCreateApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationResponse, Members: &mCreateApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationResponse})
-var sCreateApplicationResponse_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_applicationId})
-var sCreateApplicationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ApplicationName, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_name})
-var sCreateApplicationResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_arn})
-var sDeleteApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationRequest, Members: &mDeleteApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationRequest})
-var sDeleteApplicationRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationRequest_applicationId})
-var sDeleteApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationResponse})
-var sGetApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationRequest, Members: &mGetApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationRequest})
-var sGetApplicationRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetApplicationRequest_applicationId})
-var sGetApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationResponse, Members: &mGetApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationResponse})
-var sGetApplicationResponse_application = smithy.NewStaticSchema(smithy.StaticSchema{Member: "application", ID: &iApplication, Members: &mApplication, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationResponse_application})
-var sGetDashboardForJobRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDashboardForJobRunRequest, Members: &mGetDashboardForJobRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDashboardForJobRunRequest})
-var sGetDashboardForJobRunRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetDashboardForJobRunRequest_applicationId})
-var sGetDashboardForJobRunRequest_jobRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobRunId", ID: &i_JobRunId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetDashboardForJobRunRequest_jobRunId})
-var sGetDashboardForJobRunRequest_attempt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attempt", ID: &i_AttemptNumber, Traits: &t31, Type: smithy.ShapeTypeInteger, Ext: &eGetDashboardForJobRunRequest_attempt})
-var sGetDashboardForJobRunRequest_accessSystemProfileLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessSystemProfileLogs", ID: &pBoolean, Traits: &t32, Type: smithy.ShapeTypeBoolean, Ext: &eGetDashboardForJobRunRequest_accessSystemProfileLogs})
-var sGetDashboardForJobRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDashboardForJobRunResponse, Members: &mGetDashboardForJobRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDashboardForJobRunResponse})
-var sGetDashboardForJobRunResponse_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eGetDashboardForJobRunResponse_url})
-var sGetJobRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobRunRequest, Members: &mGetJobRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetJobRunRequest})
-var sGetJobRunRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetJobRunRequest_applicationId})
-var sGetJobRunRequest_jobRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobRunId", ID: &i_JobRunId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetJobRunRequest_jobRunId})
-var sGetJobRunRequest_attempt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attempt", ID: &i_AttemptNumber, Traits: &t31, Type: smithy.ShapeTypeInteger, Ext: &eGetJobRunRequest_attempt})
-var sGetJobRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobRunResponse, Members: &mGetJobRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetJobRunResponse})
-var sGetJobRunResponse_jobRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobRun", ID: &iJobRun, Members: &mJobRun, Type: smithy.ShapeTypeStructure, Ext: &eGetJobRunResponse_jobRun})
-var sGetResourceDashboardRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceDashboardRequest, Members: &mGetResourceDashboardRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceDashboardRequest})
-var sGetResourceDashboardRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetResourceDashboardRequest_applicationId})
-var sGetResourceDashboardRequest_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eGetResourceDashboardRequest_resourceId})
-var sGetResourceDashboardRequest_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetResourceDashboardRequest_resourceType})
-var sGetResourceDashboardRequest_accessSystemProfileLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessSystemProfileLogs", ID: &pBoolean, Traits: &t32, Type: smithy.ShapeTypeBoolean, Ext: &eGetResourceDashboardRequest_accessSystemProfileLogs})
-var sGetResourceDashboardResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceDashboardResponse, Members: &mGetResourceDashboardResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceDashboardResponse})
-var sGetResourceDashboardResponse_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eGetResourceDashboardResponse_url})
-var sGetSessionEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionEndpointRequest, Members: &mGetSessionEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionEndpointRequest})
-var sGetSessionEndpointRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetSessionEndpointRequest_applicationId})
-var sGetSessionEndpointRequest_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetSessionEndpointRequest_sessionId})
-var sGetSessionEndpointResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionEndpointResponse, Members: &mGetSessionEndpointResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionEndpointResponse})
-var sGetSessionEndpointResponse_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eGetSessionEndpointResponse_applicationId})
-var sGetSessionEndpointResponse_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eGetSessionEndpointResponse_sessionId})
-var sGetSessionEndpointResponse_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &i_EndpointUrl, Type: smithy.ShapeTypeString, Ext: &eGetSessionEndpointResponse_endpoint})
-var sGetSessionEndpointResponse_authToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authToken", ID: &i_SessionAuthToken, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetSessionEndpointResponse_authToken})
-var sGetSessionEndpointResponse_authTokenExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authTokenExpiresAt", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSessionEndpointResponse_authTokenExpiresAt})
-var sGetSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionRequest, Members: &mGetSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionRequest})
-var sGetSessionRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetSessionRequest_applicationId})
-var sGetSessionRequest_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetSessionRequest_sessionId})
-var sGetSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionResponse, Members: &mGetSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionResponse})
-var sGetSessionResponse_session = smithy.NewStaticSchema(smithy.StaticSchema{Member: "session", ID: &iSession, Members: &mSession, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionResponse_session})
-var sListApplicationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsRequest, Members: &mListApplicationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsRequest})
-var sListApplicationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListApplicationsRequest_nextToken})
-var sListApplicationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListApplicationsRequest_maxResults})
-var sListApplicationsRequest_states = smithy.NewStaticSchema(smithy.StaticSchema{Member: "states", ID: &i_ApplicationStateSet, Members: &m_ApplicationStateSet, Traits: &t37, Type: smithy.ShapeTypeList, Ext: &eListApplicationsRequest_states})
-var sListApplicationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsResponse, Members: &mListApplicationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsResponse})
-var sListApplicationsResponse_applications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applications", ID: &i_ApplicationList, Members: &m_ApplicationList, Type: smithy.ShapeTypeList, Ext: &eListApplicationsResponse_applications})
-var sListApplicationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListApplicationsResponse_nextToken})
-var sListJobRunAttemptsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobRunAttemptsRequest, Members: &mListJobRunAttemptsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListJobRunAttemptsRequest})
-var sListJobRunAttemptsRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListJobRunAttemptsRequest_applicationId})
-var sListJobRunAttemptsRequest_jobRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobRunId", ID: &i_JobRunId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListJobRunAttemptsRequest_jobRunId})
-var sListJobRunAttemptsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListJobRunAttemptsRequest_nextToken})
-var sListJobRunAttemptsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListJobRunAttemptsRequest_maxResults})
-var sListJobRunAttemptsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobRunAttemptsResponse, Members: &mListJobRunAttemptsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListJobRunAttemptsResponse})
-var sListJobRunAttemptsResponse_jobRunAttempts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobRunAttempts", ID: &i_JobRunAttempts, Members: &m_JobRunAttempts, Type: smithy.ShapeTypeList, Ext: &eListJobRunAttemptsResponse_jobRunAttempts})
-var sListJobRunAttemptsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListJobRunAttemptsResponse_nextToken})
-var sListJobRunsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobRunsRequest, Members: &mListJobRunsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListJobRunsRequest})
-var sListJobRunsRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListJobRunsRequest_applicationId})
-var sListJobRunsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListJobRunsRequest_nextToken})
-var sListJobRunsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListJobRunsRequest_maxResults})
-var sListJobRunsRequest_createdAtAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAtAfter", ID: &i_Date, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eListJobRunsRequest_createdAtAfter})
-var sListJobRunsRequest_createdAtBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAtBefore", ID: &i_Date, Traits: &t39, Type: smithy.ShapeTypeTimestamp, Ext: &eListJobRunsRequest_createdAtBefore})
-var sListJobRunsRequest_states = smithy.NewStaticSchema(smithy.StaticSchema{Member: "states", ID: &i_JobRunStateSet, Members: &m_JobRunStateSet, Traits: &t37, Type: smithy.ShapeTypeList, Ext: &eListJobRunsRequest_states})
-var sListJobRunsRequest_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &i_JobRunMode, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListJobRunsRequest_mode})
-var sListJobRunsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobRunsResponse, Members: &mListJobRunsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListJobRunsResponse})
-var sListJobRunsResponse_jobRuns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobRuns", ID: &i_JobRuns, Members: &m_JobRuns, Type: smithy.ShapeTypeList, Ext: &eListJobRunsResponse_jobRuns})
-var sListJobRunsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListJobRunsResponse_nextToken})
-var sListSessionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessionsRequest, Members: &mListSessionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSessionsRequest})
-var sListSessionsRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_applicationId})
-var sListSessionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_nextToken})
-var sListSessionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListSessionsRequest_maxResults})
-var sListSessionsRequest_states = smithy.NewStaticSchema(smithy.StaticSchema{Member: "states", ID: &i_SessionStateSet, Members: &m_SessionStateSet, Traits: &t37, Type: smithy.ShapeTypeList, Ext: &eListSessionsRequest_states})
-var sListSessionsRequest_createdAtAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAtAfter", ID: &i_Date, Traits: &t38, Type: smithy.ShapeTypeTimestamp, Ext: &eListSessionsRequest_createdAtAfter})
-var sListSessionsRequest_createdAtBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAtBefore", ID: &i_Date, Traits: &t39, Type: smithy.ShapeTypeTimestamp, Ext: &eListSessionsRequest_createdAtBefore})
-var sListSessionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessionsResponse, Members: &mListSessionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSessionsResponse})
-var sListSessionsResponse_sessions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessions", ID: &i_Sessions, Members: &m_Sessions, Type: smithy.ShapeTypeList, Ext: &eListSessionsResponse_sessions})
-var sListSessionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sStartApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartApplicationRequest, Members: &mStartApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartApplicationRequest})
-var sStartApplicationRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eStartApplicationRequest_applicationId})
-var sStartApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartApplicationResponse})
-var sStartJobRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartJobRunRequest, Members: &mStartJobRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartJobRunRequest})
-var sStartJobRunRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eStartJobRunRequest_applicationId})
-var sStartJobRunRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartJobRunRequest_clientToken})
-var sStartJobRunRequest_executionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionRoleArn", ID: &i_IAMRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartJobRunRequest_executionRoleArn})
-var sStartJobRunRequest_executionIamPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionIamPolicy", ID: &iJobRunExecutionIamPolicy, Members: &mJobRunExecutionIamPolicy, Type: smithy.ShapeTypeStructure, Ext: &eStartJobRunRequest_executionIamPolicy})
-var sStartJobRunRequest_jobDriver = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobDriver", ID: &iJobDriver, Members: &mJobDriver, Type: smithy.ShapeTypeUnion, Ext: &eStartJobRunRequest_jobDriver})
-var sStartJobRunRequest_configurationOverrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationOverrides", ID: &iConfigurationOverrides, Members: &mConfigurationOverrides, Type: smithy.ShapeTypeStructure, Ext: &eStartJobRunRequest_configurationOverrides})
-var sStartJobRunRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eStartJobRunRequest_tags})
-var sStartJobRunRequest_executionTimeoutMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionTimeoutMinutes", ID: &i_Duration, Type: smithy.ShapeTypeLong, Ext: &eStartJobRunRequest_executionTimeoutMinutes})
-var sStartJobRunRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eStartJobRunRequest_name})
-var sStartJobRunRequest_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &i_JobRunMode, Type: smithy.ShapeTypeString, Ext: &eStartJobRunRequest_mode})
-var sStartJobRunRequest_retryPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryPolicy", ID: &iRetryPolicy, Members: &mRetryPolicy, Type: smithy.ShapeTypeStructure, Ext: &eStartJobRunRequest_retryPolicy})
-var sStartJobRunRequest_flexExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flexExecution", ID: &iFlexExecution, Members: &mFlexExecution, Type: smithy.ShapeTypeStructure, Ext: &eStartJobRunRequest_flexExecution})
-var sStartJobRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartJobRunResponse, Members: &mStartJobRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartJobRunResponse})
-var sStartJobRunResponse_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eStartJobRunResponse_applicationId})
-var sStartJobRunResponse_jobRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobRunId", ID: &i_JobRunId, Type: smithy.ShapeTypeString, Ext: &eStartJobRunResponse_jobRunId})
-var sStartJobRunResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eStartJobRunResponse_arn})
-var sStartSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSessionRequest, Members: &mStartSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartSessionRequest})
-var sStartSessionRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eStartSessionRequest_applicationId})
-var sStartSessionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartSessionRequest_clientToken})
-var sStartSessionRequest_executionRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionRoleArn", ID: &i_IAMRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartSessionRequest_executionRoleArn})
-var sStartSessionRequest_configurationOverrides = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationOverrides", ID: &iSessionConfigurationOverrides, Members: &mSessionConfigurationOverrides, Type: smithy.ShapeTypeStructure, Ext: &eStartSessionRequest_configurationOverrides})
-var sStartSessionRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eStartSessionRequest_tags})
-var sStartSessionRequest_idleTimeoutMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idleTimeoutMinutes", ID: &i_Duration, Type: smithy.ShapeTypeLong, Ext: &eStartSessionRequest_idleTimeoutMinutes})
-var sStartSessionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String256, Type: smithy.ShapeTypeString, Ext: &eStartSessionRequest_name})
-var sStartSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSessionResponse, Members: &mStartSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartSessionResponse})
-var sStartSessionResponse_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eStartSessionResponse_applicationId})
-var sStartSessionResponse_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eStartSessionResponse_sessionId})
-var sStartSessionResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_SessionArn, Type: smithy.ShapeTypeString, Ext: &eStartSessionResponse_arn})
-var sStopApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopApplicationRequest, Members: &mStopApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopApplicationRequest})
-var sStopApplicationRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eStopApplicationRequest_applicationId})
-var sStopApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopApplicationResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sTerminateSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateSessionRequest, Members: &mTerminateSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eTerminateSessionRequest})
-var sTerminateSessionRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eTerminateSessionRequest_applicationId})
-var sTerminateSessionRequest_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eTerminateSessionRequest_sessionId})
-var sTerminateSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateSessionResponse, Members: &mTerminateSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eTerminateSessionResponse})
-var sTerminateSessionResponse_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eTerminateSessionResponse_applicationId})
-var sTerminateSessionResponse_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eTerminateSessionResponse_sessionId})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t41, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplicationRequest, Members: &mUpdateApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest})
-var sUpdateApplicationRequest_applicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applicationId", ID: &i_ApplicationId, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationRequest_applicationId})
-var sUpdateApplicationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationRequest_clientToken})
-var sUpdateApplicationRequest_initialCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initialCapacity", ID: &i_InitialCapacityConfigMap, Members: &m_InitialCapacityConfigMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateApplicationRequest_initialCapacity})
-var sUpdateApplicationRequest_maximumCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumCapacity", ID: &iMaximumAllowedResources, Members: &mMaximumAllowedResources, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest_maximumCapacity})
-var sUpdateApplicationRequest_autoStartConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoStartConfiguration", ID: &iAutoStartConfig, Members: &mAutoStartConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest_autoStartConfiguration})
-var sUpdateApplicationRequest_autoStopConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoStopConfiguration", ID: &iAutoStopConfig, Members: &mAutoStopConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest_autoStopConfiguration})
-var sUpdateApplicationRequest_networkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest_networkConfiguration})
-var sUpdateApplicationRequest_architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architecture", ID: &i_Architecture, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationRequest_architecture})
-var sUpdateApplicationRequest_imageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "imageConfiguration", ID: &iImageConfigurationInput, Members: &mImageConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest_imageConfiguration})
-var sUpdateApplicationRequest_workerTypeSpecifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workerTypeSpecifications", ID: &i_WorkerTypeSpecificationInputMap, Members: &m_WorkerTypeSpecificationInputMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateApplicationRequest_workerTypeSpecifications})
-var sUpdateApplicationRequest_interactiveConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "interactiveConfiguration", ID: &iInteractiveConfiguration, Members: &mInteractiveConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest_interactiveConfiguration})
-var sUpdateApplicationRequest_releaseLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "releaseLabel", ID: &i_ReleaseLabel, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationRequest_releaseLabel})
-var sUpdateApplicationRequest_runtimeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "runtimeConfiguration", ID: &i_ConfigurationList, Members: &m_ConfigurationList, Type: smithy.ShapeTypeList, Ext: &eUpdateApplicationRequest_runtimeConfiguration})
-var sUpdateApplicationRequest_monitoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitoringConfiguration", ID: &iMonitoringConfiguration, Members: &mMonitoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest_monitoringConfiguration})
-var sUpdateApplicationRequest_diskEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "diskEncryptionConfiguration", ID: &iDiskEncryptionConfiguration, Members: &mDiskEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest_diskEncryptionConfiguration})
-var sUpdateApplicationRequest_schedulerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schedulerConfiguration", ID: &iSchedulerConfiguration, Members: &mSchedulerConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest_schedulerConfiguration})
-var sUpdateApplicationRequest_identityCenterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identityCenterConfiguration", ID: &iIdentityCenterConfigurationInput, Members: &mIdentityCenterConfigurationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest_identityCenterConfiguration})
-var sUpdateApplicationRequest_jobLevelCostAllocationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobLevelCostAllocationConfiguration", ID: &iJobLevelCostAllocationConfiguration, Members: &mJobLevelCostAllocationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest_jobLevelCostAllocationConfiguration})
-var sUpdateApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplicationResponse, Members: &mUpdateApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationResponse})
-var sUpdateApplicationResponse_application = smithy.NewStaticSchema(smithy.StaticSchema{Member: "application", ID: &iApplication, Members: &mApplication, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationResponse_application})
+var sBw5g = s(&iBw5g, nil, &t1, kO, &eBw5g)
+var s3gdN = s(&i3gdN, nil, &t2, kO, &e3gdN)
+var sE6nC = s(&iE6nC, nil, &t3, kO, &eE6nC)
+var s6YBE = s(&i6YBE, nil, &t4, kO, &e6YBE)
+var s3GRv = s(&i3GRv, nil, &t5, kO, &e3GRv)
+var sJ7RE = s(&iJ7RE, nil, &t6, kO, &eJ7RE)
+var sxAHT = s(&ixAHT, nil, &t7, kO, &exAHT)
+var sdSlP = s(&idSlP, nil, &t8, kO, &edSlP)
+var slwZ4 = s(&ilwZ4, nil, &t9, kO, &elwZ4)
+var svyQH = s(&ivyQH, nil, &t10, kO, &evyQH)
+var sjOpZ = s(&ijOpZ, nil, &t11, kO, &ejOpZ)
+var s9aNQ = s(&i9aNQ, nil, &t12, kO, &e9aNQ)
+var sR5oh = s(&iR5oh, nil, &t13, kO, &eR5oh)
+var sM9Sf = s(&iM9Sf, nil, &t14, kO, &eM9Sf)
+var s38at = s(&i38at, nil, &t15, kO, &e38at)
+var smpzF = s(&impzF, nil, &t16, kO, &empzF)
+var sOvqJ = s(&iOvqJ, nil, &t17, kO, &eOvqJ)
+var sdWdD = s(&idWdD, nil, &t18, kO, &edWdD)
+var sTF9d = s(&iTF9d, nil, &t19, kO, &eTF9d)
+var s5LxE = s(&i5LxE, nil, &t20, kO, &e5LxE)
+var sdZFM = s(&idZFM, nil, &t21, kO, &edZFM)
+var smJVB = s(&imJVB, nil, &t22, kO, &emJVB)
+var sST6k = s(&iST6k, nil, nil, kV, &eST6k)
+var sDHGW = s(&iDHGW, &mDHGW, nil, kT, &eDHGW)
+var syR4V = f("applicationId", &iDU8A, nil, nil, ks, &eyR4V)
+var stSdJ = f("name", &ivCPf, nil, nil, ks, &etSdJ)
+var sx65P = f("arn", &iICym, nil, nil, ks, &ex65P)
+var sFcy2 = f("releaseLabel", &i1Q3p, nil, nil, ks, &eFcy2)
+var s4QTR = f("type", &incqO, nil, nil, ks, &e4QTR)
+var sKkxo = f("state", &irDrh, nil, nil, ks, &eKkxo)
+var saRH1 = f("stateDetails", &iZhLk, nil, nil, ks, &eaRH1)
+var sj3H8 = f("initialCapacity", &iFUsf, &mFUsf, nil, kM, &ej3H8)
+var sOYGu = f("maximumCapacity", &i6Qf2, &m6Qf2, nil, kT, &eOYGu)
+var s8ROM = f("createdAt", &iLagr, nil, nil, kt, &e8ROM)
+var sG2OI = f("updatedAt", &iLagr, nil, nil, kt, &eG2OI)
+var spYXW = f("tags", &i3suJ, &m3suJ, nil, kM, &epYXW)
+var scMPM = f("autoStartConfiguration", &ij2Kb, &mj2Kb, nil, kT, &ecMPM)
+var sC2vw = f("autoStopConfiguration", &iP9xH, &mP9xH, nil, kT, &eC2vw)
+var sjzgk = f("networkConfiguration", &iEyg1, &mEyg1, nil, kT, &ejzgk)
+var sGctc = f("architecture", &iVKTk, nil, nil, ks, &eGctc)
+var sHzN2 = f("imageConfiguration", &ixR3F, &mxR3F, nil, kT, &eHzN2)
+var s8xoj = f("workerTypeSpecifications", &iD5Nw, &mD5Nw, nil, kM, &e8xoj)
+var sulpg = f("runtimeConfiguration", &imPSQ, &mmPSQ, nil, kL, &eulpg)
+var s7Rtk = f("monitoringConfiguration", &it5pA, &mt5pA, nil, kT, &e7Rtk)
+var sQiRO = f("diskEncryptionConfiguration", &i4Gbq, &m4Gbq, nil, kT, &eQiRO)
+var sSuPB = f("interactiveConfiguration", &ixml9, &mxml9, nil, kT, &eSuPB)
+var sdLra = f("schedulerConfiguration", &iDigt, &mDigt, nil, kT, &edLra)
+var sRSjb = f("identityCenterConfiguration", &iHks5, &mHks5, nil, kT, &eRSjb)
+var smyP8 = f("jobLevelCostAllocationConfiguration", &iE5pv, &mE5pv, nil, kT, &emyP8)
+var sICym = s(&iICym, nil, nil, ks, &eICym)
+var sDU8A = s(&iDU8A, nil, nil, ks, &eDU8A)
+var szHcs = s(&izHcs, &mzHcs, nil, kL, &ezHcs)
+var s6yKz = f("member", &innph, &mnnph, nil, kT, &e6yKz)
+var svCPf = s(&ivCPf, nil, nil, ks, &evCPf)
+var srDrh = s(&irDrh, nil, nil, ks, &erDrh)
+var sOX6n = s(&iOX6n, &mOX6n, nil, kL, &eOX6n)
+var s4lTT = f("member", &irDrh, nil, nil, ks, &e4lTT)
+var snnph = s(&innph, &mnnph, nil, kT, &ennph)
+var smBeH = f("id", &iDU8A, nil, nil, ks, &emBeH)
+var smmhK = f("name", &ivCPf, nil, nil, ks, &emmhK)
+var sFbom = f("arn", &iICym, nil, nil, ks, &eFbom)
+var sShOS = f("releaseLabel", &i1Q3p, nil, nil, ks, &eShOS)
+var siGxV = f("type", &incqO, nil, nil, ks, &eiGxV)
+var sS4z0 = f("state", &irDrh, nil, nil, ks, &eS4z0)
+var sOg7a = f("stateDetails", &iZhLk, nil, nil, ks, &eOg7a)
+var satoc = f("createdAt", &iLagr, nil, nil, kt, &eatoc)
+var stFza = f("updatedAt", &iLagr, nil, nil, kt, &etFza)
+var s5TrA = f("architecture", &iVKTk, nil, nil, ks, &e5TrA)
+var sVKTk = s(&iVKTk, nil, nil, ks, &eVKTk)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sPIPh = s(&iPIPh, nil, nil, ki, &ePIPh)
+var sj2Kb = s(&ij2Kb, &mj2Kb, nil, kT, &ej2Kb)
+var sYB5P = f("enabled", &pBoolean, nil, nil, kz, &eYB5P)
+var sP9xH = s(&iP9xH, &mP9xH, nil, kT, &eP9xH)
+var s6yMl = f("enabled", &pBoolean, nil, nil, kz, &e6yMl)
+var skyqp = f("idleTimeoutMinutes", &pInteger, nil, nil, ki, &ekyqp)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var s5RWJ = s(&i5RWJ, &m5RWJ, nil, kT, &e5RWJ)
+var s2E4r = f("enabled", &pBoolean, nil, nil, kz, &e2E4r)
+var ssnhq = f("logGroupName", &iVpG3, nil, nil, ks, &esnhq)
+var sNuCg = f("logStreamNamePrefix", &idiCU, nil, nil, ks, &eNuCg)
+var slURR = f("encryptionKeyArn", &iTd9M, nil, nil, ks, &elURR)
+var sP4w2 = f("logTypes", &iU6kT, &mU6kT, nil, kM, &eP4w2)
+var s50Se = s(&i50Se, &m50Se, nil, kT, &e50Se)
+var sYJk0 = f("classification", &iddLh, nil, nil, ks, &eYJk0)
+var s87gB = f("properties", &itNLt, &mtNLt, &t23, kM, &e87gB)
+var sSGcl = f("configurations", &imPSQ, nil, nil, kL, &eSGcl)
+var smPSQ = s(&imPSQ, &mmPSQ, nil, kL, &emPSQ)
+var s8PaL = f("member", &i50Se, &m50Se, nil, kT, &e8PaL)
+var sKv2j = s(&iKv2j, &mKv2j, nil, kT, &eKv2j)
+var sStuS = f("applicationConfiguration", &imPSQ, &mmPSQ, nil, kL, &eStuS)
+var sq0Gr = f("monitoringConfiguration", &it5pA, &mt5pA, nil, kT, &eq0Gr)
+var sFPOw = f("diskEncryptionConfiguration", &i4Gbq, &m4Gbq, nil, kT, &eFPOw)
+var sftB7 = s(&iftB7, nil, nil, ks, &eftB7)
+var smjgF = s(&imjgF, nil, nil, ks, &emjgF)
+var srXRE = s(&irXRE, &mrXRE, &t24, kT, &erXRE)
+var sXdI4 = f("message", &iddLh, nil, nil, ks, &eXdI4)
+var sVuRg = s(&iVuRg, nil, nil, ks, &eVuRg)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var s4Gbq = s(&i4Gbq, &m4Gbq, nil, kT, &e4Gbq)
+var sViYq = f("encryptionContext", &imVhV, &mmVhV, nil, kM, &eViYq)
+var segVP = f("encryptionKeyArn", &iTd9M, nil, nil, ks, &eegVP)
+var sJSwD = s(&iJSwD, nil, nil, ks, &eJSwD)
+var sB8vS = s(&iB8vS, nil, nil, ks, &eB8vS)
+var s56P8 = s(&i56P8, nil, nil, kl, &e56P8)
+var smVhV = s(&imVhV, &mmVhV, nil, kM, &emVhV)
+var setpu = f("key", &iwlxS, nil, nil, ks, &eetpu)
+var s1Jsv = f("value", &iPyOF, nil, nil, ks, &e1Jsv)
+var swlxS = s(&iwlxS, nil, nil, ks, &ewlxS)
+var sPyOF = s(&iPyOF, nil, nil, ks, &ePyOF)
+var sTd9M = s(&iTd9M, nil, nil, ks, &eTd9M)
+var sM1AT = s(&iM1AT, nil, nil, ks, &eM1AT)
+var sncqO = s(&incqO, nil, nil, ks, &encqO)
+var sCftN = s(&iCftN, nil, &t25, ks, &eCftN)
+var szdtt = s(&izdtt, &mzdtt, nil, kL, &ezdtt)
+var s1jUm = f("member", &iCftN, nil, &t23, ks, &e1jUm)
+var s0CMz = s(&i0CMz, nil, &t25, ks, &e0CMz)
+var sehOz = s(&iehOz, &mehOz, nil, kT, &eehOz)
+var sMcrB = f("enabled", &pBoolean, nil, nil, kz, &eMcrB)
+var s1oGB = s(&i1oGB, &m1oGB, nil, kT, &e1oGB)
+var sGvIS = f("query", &ikzCX, nil, &t23, ks, &eGvIS)
+var s5Rdb = f("initQueryFile", &i4Zff, nil, &t23, ks, &e5Rdb)
+var sOeeR = f("parameters", &iHJhy, nil, &t23, ks, &eOeeR)
+var sHJhy = s(&iHJhy, nil, &t25, ks, &eHJhy)
+var sMBZB = s(&iMBZB, nil, nil, ks, &eMBZB)
+var sKj5w = s(&iKj5w, nil, nil, ks, &eKj5w)
+var sHks5 = s(&iHks5, &mHks5, nil, kT, &eHks5)
+var sVQMB = f("identityCenterInstanceArn", &iv5Zx, nil, nil, ks, &eVQMB)
+var sgHiR = f("identityCenterApplicationArn", &iKj5w, nil, nil, ks, &egHiR)
+var sjR2i = f("userBackgroundSessionsEnabled", &pBoolean, nil, nil, kz, &ejR2i)
+var sNkry = s(&iNkry, &mNkry, nil, kT, &eNkry)
+var sfOnz = f("identityCenterInstanceArn", &iv5Zx, nil, nil, ks, &efOnz)
+var sm0al = f("userBackgroundSessionsEnabled", &pBoolean, nil, nil, kz, &em0al)
+var sv5Zx = s(&iv5Zx, nil, nil, ks, &ev5Zx)
+var sxR3F = s(&ixR3F, &mxR3F, nil, kT, &exR3F)
+var sVbP9 = f("imageUri", &ilSpO, nil, nil, ks, &eVbP9)
+var sMrpu = f("resolvedImageDigest", &iAs9x, nil, nil, ks, &eMrpu)
+var smmLW = f("applicationLevelDigestResolution", &pBoolean, nil, nil, kz, &emmLW)
+var sd99M = s(&id99M, &md99M, nil, kT, &ed99M)
+var s2KRg = f("imageUri", &ilSpO, nil, nil, ks, &e2KRg)
+var stG7m = f("applicationLevelDigestResolution", &pBoolean, nil, nil, kz, &etG7m)
+var sAs9x = s(&iAs9x, nil, nil, ks, &eAs9x)
+var slSpO = s(&ilSpO, nil, nil, ks, &elSpO)
+var sbZgk = s(&ibZgk, &mbZgk, nil, kT, &ebZgk)
+var sQr4h = f("workerCount", &i6Zxd, nil, nil, kl, &eQr4h)
+var sNhuB = f("workerConfiguration", &iefOd, &mefOd, nil, kT, &eNhuB)
+var sFUsf = s(&iFUsf, &mFUsf, nil, kM, &eFUsf)
+var sm598 = f("key", &iR0cu, nil, nil, ks, &em598)
+var sLCO1 = f("value", &ibZgk, &mbZgk, nil, kT, &eLCO1)
+var s4Zff = s(&i4Zff, nil, &t25, ks, &e4Zff)
+var sxml9 = s(&ixml9, &mxml9, nil, kT, &exml9)
+var syLqw = f("studioEnabled", &pBoolean, nil, nil, kz, &eyLqw)
+var sdNpK = f("livyEndpointEnabled", &pBoolean, nil, nil, kz, &edNpK)
+var slz9h = f("sessionEnabled", &pBoolean, nil, nil, kz, &elz9h)
+var sw1MU = s(&iw1MU, &mw1MU, &t26, kT, &ew1MU)
+var sFXmQ = f("message", &iddLh, nil, nil, ks, &eFXmQ)
+var sEBX0 = s(&iEBX0, nil, nil, ks, &eEBX0)
+var se8uB = s(&ie8uB, &me8uB, nil, kU, &ee8uB)
+var sNGCm = f("sparkSubmit", &ilFlJ, &mlFlJ, nil, kT, &eNGCm)
+var srVtg = f("hive", &i1oGB, &m1oGB, nil, kT, &erVtg)
+var sE5pv = s(&iE5pv, &mE5pv, nil, kT, &eE5pv)
+var s6UJu = f("enabled", &pBoolean, nil, nil, kz, &e6UJu)
+var sW3hH = s(&iW3hH, &mW3hH, nil, kT, &eW3hH)
+var s37oe = f("applicationId", &iDU8A, nil, nil, ks, &e37oe)
+var sD50C = f("jobRunId", &iLyUk, nil, nil, ks, &eD50C)
+var sJzeZ = f("name", &iZhLk, nil, nil, ks, &eJzeZ)
+var sDcjv = f("arn", &iEBX0, nil, nil, ks, &eDcjv)
+var ssI9J = f("createdBy", &iTMv8, nil, nil, ks, &esI9J)
+var sCFEl = f("createdAt", &iLagr, nil, nil, kt, &eCFEl)
+var s7l66 = f("updatedAt", &iLagr, nil, nil, kt, &e7l66)
+var s8ytb = f("executionRole", &iMBZB, nil, nil, ks, &e8ytb)
+var sW6kk = f("executionIamPolicy", &idihJ, &mdihJ, nil, kT, &eW6kk)
+var sid6V = f("state", &irqY0, nil, nil, ks, &eid6V)
+var shehi = f("stateDetails", &iZhLk, nil, nil, ks, &ehehi)
+var somer = f("releaseLabel", &i1Q3p, nil, nil, ks, &eomer)
+var s1wIL = f("configurationOverrides", &iKv2j, &mKv2j, nil, kT, &e1wIL)
+var scTcw = f("jobDriver", &ie8uB, &me8uB, nil, kU, &ecTcw)
+var sHZPA = f("tags", &i3suJ, &m3suJ, nil, kM, &eHZPA)
+var sMfzJ = f("totalResourceUtilization", &ihg0x, &mhg0x, nil, kT, &eMfzJ)
+var sdYqL = f("networkConfiguration", &iEyg1, &mEyg1, nil, kT, &edYqL)
+var se5Dg = f("totalExecutionDurationSeconds", &pInteger, nil, nil, ki, &ee5Dg)
+var smOx8 = f("executionTimeoutMinutes", &i56P8, nil, nil, kl, &emOx8)
+var shgSv = f("billedResourceUtilization", &ihNmh, &mhNmh, nil, kT, &ehgSv)
+var sSeMa = f("mode", &iSXny, nil, nil, ks, &eSeMa)
+var sR9kZ = f("retryPolicy", &i0leO, &m0leO, nil, kT, &eR9kZ)
+var sHrQz = f("attempt", &iPIPh, nil, nil, ki, &eHrQz)
+var signL = f("attemptCreatedAt", &iLagr, nil, nil, kt, &eignL)
+var sgvt6 = f("attemptUpdatedAt", &iLagr, nil, nil, kt, &egvt6)
+var suIN3 = f("startedAt", &iLagr, nil, nil, kt, &euIN3)
+var sON1Y = f("endedAt", &iLagr, nil, nil, kt, &eON1Y)
+var sCo4g = f("queuedDurationMilliseconds", &pLong, nil, nil, kl, &eCo4g)
+var saXe9 = f("imageConfiguration", &ixR3F, &mxR3F, nil, kT, &eaXe9)
+var siKZ6 = f("workerTypeSpecifications", &iD5Nw, &mD5Nw, nil, kM, &eiKZ6)
+var soU7w = f("flexExecution", &iehOz, &mehOz, nil, kT, &eoU7w)
+var sBVus = s(&iBVus, &mBVus, nil, kL, &eBVus)
+var sq1et = f("member", &i6nvR, &m6nvR, nil, kT, &eq1et)
+var s6nvR = s(&i6nvR, &m6nvR, nil, kT, &e6nvR)
+var sldwG = f("applicationId", &iDU8A, nil, nil, ks, &eldwG)
+var sQrd1 = f("id", &iLyUk, nil, nil, ks, &eQrd1)
+var s62hQ = f("name", &iZhLk, nil, nil, ks, &e62hQ)
+var ssmeU = f("mode", &iSXny, nil, nil, ks, &esmeU)
+var s15yH = f("arn", &iEBX0, nil, nil, ks, &e15yH)
+var sqXV8 = f("createdBy", &iTMv8, nil, nil, ks, &eqXV8)
+var swEdE = f("jobCreatedAt", &iLagr, nil, nil, kt, &ewEdE)
+var srBQH = f("createdAt", &iLagr, nil, nil, kt, &erBQH)
+var svDau = f("updatedAt", &iLagr, nil, nil, kt, &evDau)
+var svwHO = f("executionRole", &iMBZB, nil, nil, ks, &evwHO)
+var stD80 = f("state", &irqY0, nil, nil, ks, &etD80)
+var sxY8m = f("stateDetails", &iZhLk, nil, nil, ks, &exY8m)
+var sIzmD = f("releaseLabel", &i1Q3p, nil, nil, ks, &eIzmD)
+var ssRi9 = f("type", &ifpNH, nil, nil, ks, &esRi9)
+var sM9Y0 = f("attempt", &iPIPh, nil, nil, ki, &eM9Y0)
+var sfPVm = f("flexExecution", &iehOz, &mehOz, nil, kT, &efPVm)
+var sdihJ = s(&idihJ, &mdihJ, nil, kT, &edihJ)
+var son1M = f("policy", &iYAeA, nil, nil, ks, &eon1M)
+var ssplI = f("policyArns", &ihofP, &mhofP, nil, kL, &esplI)
+var sLyUk = s(&iLyUk, nil, nil, ks, &eLyUk)
+var sSXny = s(&iSXny, nil, nil, ks, &eSXny)
+var spD0m = s(&ipD0m, &mpD0m, nil, kL, &epD0m)
+var sdX5m = f("member", &ilZ3c, &mlZ3c, nil, kT, &edX5m)
+var srqY0 = s(&irqY0, nil, nil, ks, &erqY0)
+var s574D = s(&i574D, &m574D, nil, kL, &e574D)
+var sGFWI = f("member", &irqY0, nil, nil, ks, &eGFWI)
+var slZ3c = s(&ilZ3c, &mlZ3c, nil, kT, &elZ3c)
+var sOr80 = f("applicationId", &iDU8A, nil, nil, ks, &eOr80)
+var sJZBH = f("id", &iLyUk, nil, nil, ks, &eJZBH)
+var s56mV = f("name", &iZhLk, nil, nil, ks, &e56mV)
+var s9YKy = f("mode", &iSXny, nil, nil, ks, &e9YKy)
+var skNkw = f("arn", &iEBX0, nil, nil, ks, &ekNkw)
+var s6LGK = f("createdBy", &iTMv8, nil, nil, ks, &e6LGK)
+var sD8Lr = f("createdAt", &iLagr, nil, nil, kt, &eD8Lr)
+var samrY = f("updatedAt", &iLagr, nil, nil, kt, &eamrY)
+var sRq0j = f("executionRole", &iMBZB, nil, nil, ks, &eRq0j)
+var sfbI8 = f("state", &irqY0, nil, nil, ks, &efbI8)
+var s6lR5 = f("stateDetails", &iZhLk, nil, nil, ks, &e6lR5)
+var sXF2N = f("releaseLabel", &i1Q3p, nil, nil, ks, &eXF2N)
+var s5bF2 = f("type", &ifpNH, nil, nil, ks, &e5bF2)
+var srrgb = f("attempt", &iPIPh, nil, nil, ki, &errgb)
+var soZKO = f("attemptCreatedAt", &iLagr, nil, nil, kt, &eoZKO)
+var sxhlb = f("attemptUpdatedAt", &iLagr, nil, nil, kt, &exhlb)
+var su7f0 = f("flexExecution", &iehOz, &mehOz, nil, kT, &eu7f0)
+var sfpNH = s(&ifpNH, nil, nil, ks, &efpNH)
+var sVpG3 = s(&iVpG3, nil, nil, ks, &eVpG3)
+var sdiCU = s(&idiCU, nil, nil, ks, &ediCU)
+var sshsE = s(&ishsE, &mshsE, nil, kL, &eshsE)
+var s5Zj7 = f("member", &i4JWx, nil, nil, ks, &e5Zj7)
+var sU6kT = s(&iU6kT, &mU6kT, nil, kM, &eU6kT)
+var sBQLN = f("key", &iR0cu, nil, nil, ks, &eBQLN)
+var syCvy = f("value", &ishsE, &mshsE, nil, kL, &eyCvy)
+var s4JWx = s(&i4JWx, nil, nil, ks, &e4JWx)
+var sEFEv = s(&iEFEv, &mEFEv, nil, kT, &eEFEv)
+var sG72e = f("enabled", &pBoolean, nil, nil, kz, &eG72e)
+var sH2ja = f("encryptionKeyArn", &iTd9M, nil, nil, ks, &eH2ja)
+var s6Qf2 = s(&i6Qf2, &m6Qf2, nil, kT, &e6Qf2)
+var sA03U = f("cpu", &iVuRg, nil, nil, ks, &eA03U)
+var sz8pV = f("memory", &iF0Ze, nil, nil, ks, &ez8pV)
+var sF2BF = f("disk", &iJSwD, nil, nil, ks, &eF2BF)
+var sF0Ze = s(&iF0Ze, nil, nil, ks, &eF0Ze)
+var st5pA = s(&it5pA, &mt5pA, nil, kT, &et5pA)
+var s0mh8 = f("s3MonitoringConfiguration", &ivj7c, &mvj7c, nil, kT, &e0mh8)
+var sEwl5 = f("managedPersistenceMonitoringConfiguration", &iEFEv, &mEFEv, nil, kT, &eEwl5)
+var scAr0 = f("cloudWatchLoggingConfiguration", &i5RWJ, &m5RWJ, nil, kT, &ecAr0)
+var s9vth = f("prometheusMonitoringConfiguration", &ifqAr, &mfqAr, nil, kT, &e9vth)
+var sEyg1 = s(&iEyg1, &mEyg1, nil, kT, &eEyg1)
+var s6W2N = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &e6W2N)
+var sfpCQ = f("securityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &efpCQ)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var shofP = s(&ihofP, &mhofP, nil, kL, &ehofP)
+var sB3bv = f("member", &ic9eP, nil, nil, ks, &eB3bv)
+var sYAeA = s(&iYAeA, nil, nil, ks, &eYAeA)
+var sfqAr = s(&ifqAr, &mfqAr, nil, kT, &efqAr)
+var saGgM = f("remoteWriteUrl", &iRj8C, nil, nil, ks, &eaGgM)
+var sRj8C = s(&iRj8C, nil, nil, ks, &eRj8C)
+var skzCX = s(&ikzCX, nil, &t25, ks, &ekzCX)
+var s1Q3p = s(&i1Q3p, nil, nil, ks, &e1Q3p)
+var sTMv8 = s(&iTMv8, nil, nil, ks, &eTMv8)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t27, kT, &evunP)
+var szfzD = f("message", &iddLh, nil, nil, ks, &ezfzD)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var shNmh = s(&ihNmh, &mhNmh, nil, kT, &ehNmh)
+var spOns = f("vCPUHour", &pDouble, nil, nil, kx, &epOns)
+var sFKJi = f("memoryGBHour", &pDouble, nil, nil, kx, &eFKJi)
+var swr2b = f("storageGBHour", &pDouble, nil, nil, kx, &ewr2b)
+var s0leO = s(&i0leO, &m0leO, nil, kT, &e0leO)
+var sOil5 = f("maxAttempts", &iPIPh, nil, nil, ki, &eOil5)
+var sCsgC = f("maxFailedAttemptsPerHour", &pInteger, nil, nil, ki, &eCsgC)
+var svj7c = s(&ivj7c, &mvj7c, nil, kT, &evj7c)
+var sRJgU = f("logUri", &iYbkE, nil, nil, ks, &eRJgU)
+var srF7q = f("encryptionKeyArn", &iTd9M, nil, nil, ks, &erF7q)
+var sDigt = s(&iDigt, &mDigt, nil, kT, &eDigt)
+var sNOX4 = f("queueTimeoutMinutes", &pInteger, nil, nil, ki, &eNOX4)
+var sYtzD = f("maxConcurrentRuns", &pInteger, nil, nil, ki, &eYtzD)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &ieDdh, nil, nil, ks, &e0WCH)
+var seDdh = s(&ieDdh, nil, nil, ks, &eeDdh)
+var stNLt = s(&itNLt, &mtNLt, &t25, kM, &etNLt)
+var saGPE = f("key", &iftB7, nil, nil, ks, &eaGPE)
+var sDLM4 = f("value", &imjgF, nil, nil, ks, &eDLM4)
+var s0a0b = s(&i0a0b, &m0a0b, &t28, kT, &e0a0b)
+var sqpX5 = f("message", &iddLh, nil, nil, ks, &eqpX5)
+var sWNYN = s(&iWNYN, &mWNYN, nil, kT, &eWNYN)
+var sN7Gg = f("applicationId", &iDU8A, nil, nil, ks, &eN7Gg)
+var sp7o4 = f("sessionId", &im8VT, nil, nil, ks, &ep7o4)
+var swVzH = f("arn", &iMAhf, nil, nil, ks, &ewVzH)
+var sikJv = f("name", &iZhLk, nil, nil, ks, &eikJv)
+var sZUTC = f("state", &ik4qc, nil, nil, ks, &eZUTC)
+var scMQW = f("stateDetails", &iddLh, nil, nil, ks, &ecMQW)
+var sPVKy = f("releaseLabel", &i1Q3p, nil, nil, ks, &ePVKy)
+var syQkO = f("executionRoleArn", &iMBZB, nil, nil, ks, &eyQkO)
+var sM53B = f("createdBy", &iTMv8, nil, nil, ks, &eM53B)
+var sWQxv = f("createdAt", &iLagr, nil, nil, kt, &eWQxv)
+var soRDe = f("updatedAt", &iLagr, nil, nil, kt, &eoRDe)
+var ssUtT = f("startedAt", &iLagr, nil, nil, kt, &esUtT)
+var s9I4M = f("endedAt", &iLagr, nil, nil, kt, &e9I4M)
+var syIYc = f("idleSince", &iLagr, nil, nil, kt, &eyIYc)
+var sXSsb = f("configurationOverrides", &iVn4l, &mVn4l, nil, kT, &eXSsb)
+var slnho = f("networkConfiguration", &iEyg1, &mEyg1, nil, kT, &elnho)
+var s5Dse = f("idleTimeoutMinutes", &i56P8, nil, nil, kl, &e5Dse)
+var s2gG7 = f("tags", &i3suJ, &m3suJ, nil, kM, &e2gG7)
+var sd1aq = f("totalResourceUtilization", &ihg0x, &mhg0x, nil, kT, &ed1aq)
+var sBXv7 = f("billedResourceUtilization", &ihNmh, &mhNmh, nil, kT, &eBXv7)
+var sOFEy = f("totalExecutionDurationSeconds", &pLong, nil, nil, kl, &eOFEy)
+var sMAhf = s(&iMAhf, nil, nil, ks, &eMAhf)
+var srTrb = s(&irTrb, nil, &t25, ks, &erTrb)
+var sVn4l = s(&iVn4l, &mVn4l, nil, kT, &eVn4l)
+var sUc2S = f("runtimeConfiguration", &imPSQ, &mmPSQ, nil, kL, &eUc2S)
+var sm8VT = s(&im8VT, nil, nil, ks, &em8VT)
+var sEXbC = s(&iEXbC, &mEXbC, nil, kL, &eEXbC)
+var sDMs5 = f("member", &iusPe, &musPe, nil, kT, &eDMs5)
+var sk4qc = s(&ik4qc, nil, nil, ks, &ek4qc)
+var sVgwi = s(&iVgwi, &mVgwi, nil, kL, &eVgwi)
+var sA77K = f("member", &ik4qc, nil, nil, ks, &eA77K)
+var susPe = s(&iusPe, &musPe, nil, kT, &eusPe)
+var s2XAU = f("applicationId", &iDU8A, nil, nil, ks, &e2XAU)
+var sy2mY = f("sessionId", &im8VT, nil, nil, ks, &ey2mY)
+var sLl7r = f("arn", &iMAhf, nil, nil, ks, &eLl7r)
+var sc4N9 = f("name", &iZhLk, nil, nil, ks, &ec4N9)
+var s0S8N = f("state", &ik4qc, nil, nil, ks, &e0S8N)
+var s6Tj8 = f("stateDetails", &iddLh, nil, nil, ks, &e6Tj8)
+var sWYXQ = f("releaseLabel", &i1Q3p, nil, nil, ks, &eWYXQ)
+var s1mDW = f("executionRoleArn", &iMBZB, nil, nil, ks, &e1mDW)
+var sDT2q = f("createdBy", &iTMv8, nil, nil, ks, &eDT2q)
+var sUZcX = f("createdAt", &iLagr, nil, nil, kt, &eUZcX)
+var s1Zqf = f("updatedAt", &iLagr, nil, nil, kt, &e1Zqf)
+var sTYPv = s(&iTYPv, nil, nil, ki, &eTYPv)
+var slFlJ = s(&ilFlJ, &mlFlJ, nil, kT, &elFlJ)
+var sSM6F = f("entryPoint", &i0CMz, nil, &t23, ks, &eSM6F)
+var sAm0F = f("entryPointArguments", &izdtt, &mzdtt, nil, kL, &eAm0F)
+var s84yv = f("sparkSubmitParameters", &iRpJe, nil, &t23, ks, &e84yv)
+var sRpJe = s(&iRpJe, nil, &t25, ks, &eRpJe)
+var sddLh = s(&iddLh, nil, nil, ks, &eddLh)
+var sZhLk = s(&iZhLk, nil, nil, ks, &eZhLk)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &iKlts, nil, nil, ks, &evkqu)
+var sKlts = s(&iKlts, nil, nil, ks, &eKlts)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var shg0x = s(&ihg0x, &mhg0x, nil, kT, &ehg0x)
+var sZwTl = f("vCPUHour", &pDouble, nil, nil, kx, &eZwTl)
+var sJjAU = f("memoryGBHour", &pDouble, nil, nil, kx, &eJjAU)
+var syXJx = f("storageGBHour", &pDouble, nil, nil, kx, &eyXJx)
+var sYbkE = s(&iYbkE, nil, nil, ks, &eYbkE)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var sOfYK = s(&iOfYK, &mOfYK, &t29, kT, &eOfYK)
+var sCVAt = f("message", &iddLh, nil, nil, ks, &eCVAt)
+var s6Zxd = s(&i6Zxd, nil, nil, kl, &e6Zxd)
+var sefOd = s(&iefOd, &mefOd, nil, kT, &eefOd)
+var sCS1R = f("cpu", &iVuRg, nil, nil, ks, &eCS1R)
+var shKFp = f("memory", &iF0Ze, nil, nil, ks, &ehKFp)
+var sy5P6 = f("disk", &iJSwD, nil, nil, ks, &ey5P6)
+var stRA8 = f("diskType", &iB8vS, nil, nil, ks, &etRA8)
+var sX4Ed = s(&iX4Ed, &mX4Ed, nil, kT, &eX4Ed)
+var sxzKa = f("imageConfiguration", &ixR3F, &mxR3F, nil, kT, &exzKa)
+var stBaV = s(&itBaV, &mtBaV, nil, kT, &etBaV)
+var sLgRY = f("imageConfiguration", &id99M, &md99M, nil, kT, &eLgRY)
+var siqJh = s(&iiqJh, &miqJh, nil, kM, &eiqJh)
+var sUeBq = f("key", &iR0cu, nil, nil, ks, &eUeBq)
+var sLDwB = f("value", &itBaV, &mtBaV, nil, kT, &eLDwB)
+var sD5Nw = s(&iD5Nw, &mD5Nw, nil, kM, &eD5Nw)
+var sDoqJ = f("key", &iR0cu, nil, nil, ks, &eDoqJ)
+var svQZu = f("value", &iX4Ed, &mX4Ed, nil, kT, &evQZu)
+var sR0cu = s(&iR0cu, nil, nil, ks, &eR0cu)
+var smgB8 = s(&imgB8, &mmgB8, nil, kT, &emgB8)
+var sIV4Z = f("applicationId", &iDU8A, nil, &t30, ks, &eIV4Z)
+var sfWSI = f("jobRunId", &iLyUk, nil, &t30, ks, &efWSI)
+var snnPz = f("shutdownGracePeriodInSeconds", &iTYPv, nil, &t31, ki, &ennPz)
+var svJxH = s(&ivJxH, &mvJxH, nil, kT, &evJxH)
+var scRDS = f("applicationId", &iDU8A, nil, nil, ks, &ecRDS)
+var s0ZUa = f("jobRunId", &iLyUk, nil, nil, ks, &e0ZUa)
+var sxtqj = s(&ixtqj, &mxtqj, nil, kT, &extqj)
+var sWN0f = f("name", &ivCPf, nil, nil, ks, &eWN0f)
+var s03vC = f("releaseLabel", &i1Q3p, nil, nil, ks, &e03vC)
+var sQpDk = f("type", &incqO, nil, nil, ks, &eQpDk)
+var sshiD = f("clientToken", &iMQq9, nil, nil, ks, &eshiD)
+var sn4YP = f("initialCapacity", &iFUsf, &mFUsf, nil, kM, &en4YP)
+var swVQH = f("maximumCapacity", &i6Qf2, &m6Qf2, nil, kT, &ewVQH)
+var sWj5J = f("tags", &i3suJ, &m3suJ, nil, kM, &eWj5J)
+var svCGM = f("autoStartConfiguration", &ij2Kb, &mj2Kb, nil, kT, &evCGM)
+var smrKo = f("autoStopConfiguration", &iP9xH, &mP9xH, nil, kT, &emrKo)
+var sMwsQ = f("networkConfiguration", &iEyg1, &mEyg1, nil, kT, &eMwsQ)
+var sQ0Mo = f("architecture", &iVKTk, nil, nil, ks, &eQ0Mo)
+var s0fLn = f("imageConfiguration", &id99M, &md99M, nil, kT, &e0fLn)
+var swn86 = f("workerTypeSpecifications", &iiqJh, &miqJh, nil, kM, &ewn86)
+var sjHhp = f("runtimeConfiguration", &imPSQ, &mmPSQ, nil, kL, &ejHhp)
+var sFmlw = f("monitoringConfiguration", &it5pA, &mt5pA, nil, kT, &eFmlw)
+var suK4t = f("diskEncryptionConfiguration", &i4Gbq, &m4Gbq, nil, kT, &euK4t)
+var soflf = f("interactiveConfiguration", &ixml9, &mxml9, nil, kT, &eoflf)
+var saPbb = f("schedulerConfiguration", &iDigt, &mDigt, nil, kT, &eaPbb)
+var sbLOI = f("identityCenterConfiguration", &iNkry, &mNkry, nil, kT, &ebLOI)
+var sJSGu = f("jobLevelCostAllocationConfiguration", &iE5pv, &mE5pv, nil, kT, &eJSGu)
+var sRjpK = s(&iRjpK, &mRjpK, nil, kT, &eRjpK)
+var shhr0 = f("applicationId", &iDU8A, nil, nil, ks, &ehhr0)
+var soF1S = f("name", &ivCPf, nil, nil, ks, &eoF1S)
+var sFE1g = f("arn", &iICym, nil, nil, ks, &eFE1g)
+var sU60K = s(&iU60K, &mU60K, nil, kT, &eU60K)
+var svOfz = f("applicationId", &iDU8A, nil, &t30, ks, &evOfz)
+var shn6N = s(&ihn6N, nil, nil, kT, &ehn6N)
+var sOhYn = s(&iOhYn, &mOhYn, nil, kT, &eOhYn)
+var sfhA1 = f("applicationId", &iDU8A, nil, &t30, ks, &efhA1)
+var szCWs = s(&izCWs, &mzCWs, nil, kT, &ezCWs)
+var sPwuT = f("application", &iDHGW, &mDHGW, nil, kT, &ePwuT)
+var sayqL = s(&iayqL, &mayqL, nil, kT, &eayqL)
+var sRShK = f("applicationId", &iDU8A, nil, &t30, ks, &eRShK)
+var sSPCB = f("jobRunId", &iLyUk, nil, &t30, ks, &eSPCB)
+var sIGFJ = f("attempt", &iPIPh, nil, &t32, ki, &eIGFJ)
+var sOHdt = f("accessSystemProfileLogs", &pBoolean, nil, &t33, kz, &eOHdt)
+var soXi1 = s(&ioXi1, &moXi1, nil, kT, &eoXi1)
+var sWQG1 = f("url", &i0vDA, nil, nil, ks, &eWQG1)
+var s42RN = s(&i42RN, &m42RN, nil, kT, &e42RN)
+var sjXS1 = f("applicationId", &iDU8A, nil, &t30, ks, &ejXS1)
+var syKX5 = f("jobRunId", &iLyUk, nil, &t30, ks, &eyKX5)
+var s80ZN = f("attempt", &iPIPh, nil, &t32, ki, &e80ZN)
+var sTX6F = s(&iTX6F, &mTX6F, nil, kT, &eTX6F)
+var sQY90 = f("jobRun", &iW3hH, &mW3hH, nil, kT, &eQY90)
+var s28xu = s(&i28xu, &m28xu, nil, kT, &e28xu)
+var sPc9s = f("applicationId", &iDU8A, nil, &t30, ks, &ePc9s)
+var s3ZhW = f("resourceId", &ieUog, nil, &t34, ks, &e3ZhW)
+var smCxn = f("resourceType", &igfo9, nil, &t35, ks, &emCxn)
+var sfB9b = f("accessSystemProfileLogs", &pBoolean, nil, &t33, kz, &efB9b)
+var steXV = s(&iteXV, &mteXV, nil, kT, &eteXV)
+var s1LNk = f("url", &i0vDA, nil, nil, ks, &e1LNk)
+var stsmH = s(&itsmH, &mtsmH, nil, kT, &etsmH)
+var sWLf6 = f("applicationId", &iDU8A, nil, &t30, ks, &eWLf6)
+var s40CO = f("sessionId", &im8VT, nil, &t30, ks, &e40CO)
+var sBYnc = s(&iBYnc, &mBYnc, nil, kT, &eBYnc)
+var s6Qw1 = f("applicationId", &iDU8A, nil, nil, ks, &e6Qw1)
+var szygu = f("sessionId", &im8VT, nil, nil, ks, &ezygu)
+var sd7YQ = f("endpoint", &iM1AT, nil, nil, ks, &ed7YQ)
+var sITlQ = f("authToken", &irTrb, nil, &t23, ks, &eITlQ)
+var sIFG6 = f("authTokenExpiresAt", &iLagr, nil, nil, kt, &eIFG6)
+var sNEXQ = s(&iNEXQ, &mNEXQ, nil, kT, &eNEXQ)
+var s3933 = f("applicationId", &iDU8A, nil, &t30, ks, &e3933)
+var szJiO = f("sessionId", &im8VT, nil, &t30, ks, &ezJiO)
+var s1wt8 = s(&i1wt8, &m1wt8, nil, kT, &e1wt8)
+var sG7Et = f("session", &iWNYN, &mWNYN, nil, kT, &eG7Et)
+var slCNQ = s(&ilCNQ, &mlCNQ, nil, kT, &elCNQ)
+var sIrVy = f("nextToken", &iEW8R, nil, &t36, ks, &eIrVy)
+var stAs7 = f("maxResults", &pInteger, nil, &t37, ki, &etAs7)
+var sEuja = f("states", &iOX6n, &mOX6n, &t38, kL, &eEuja)
+var sm9f6 = s(&im9f6, &mm9f6, nil, kT, &em9f6)
+var sDqre = f("applications", &izHcs, &mzHcs, nil, kL, &eDqre)
+var sdl0T = f("nextToken", &iEW8R, nil, nil, ks, &edl0T)
+var sOHvQ = s(&iOHvQ, &mOHvQ, nil, kT, &eOHvQ)
+var sUz1A = f("applicationId", &iDU8A, nil, &t30, ks, &eUz1A)
+var sGY6U = f("jobRunId", &iLyUk, nil, &t30, ks, &eGY6U)
+var s0iSK = f("nextToken", &iEW8R, nil, &t36, ks, &e0iSK)
+var sRQ9B = f("maxResults", &pInteger, nil, &t37, ki, &eRQ9B)
+var siTc9 = s(&iiTc9, &miTc9, nil, kT, &eiTc9)
+var s0eUD = f("jobRunAttempts", &iBVus, &mBVus, nil, kL, &e0eUD)
+var sM7od = f("nextToken", &iEW8R, nil, nil, ks, &eM7od)
+var sF2oG = s(&iF2oG, &mF2oG, nil, kT, &eF2oG)
+var sQl8F = f("applicationId", &iDU8A, nil, &t30, ks, &eQl8F)
+var sdvR6 = f("nextToken", &iEW8R, nil, &t36, ks, &edvR6)
+var ssTdM = f("maxResults", &pInteger, nil, &t37, ki, &esTdM)
+var skFSc = f("createdAtAfter", &iLagr, nil, &t39, kt, &ekFSc)
+var s1743 = f("createdAtBefore", &iLagr, nil, &t40, kt, &e1743)
+var spn6w = f("states", &i574D, &m574D, &t38, kL, &epn6w)
+var sm1Jm = f("mode", &iSXny, nil, &t41, ks, &em1Jm)
+var sDvCX = s(&iDvCX, &mDvCX, nil, kT, &eDvCX)
+var sQ1Dr = f("jobRuns", &ipD0m, &mpD0m, nil, kL, &eQ1Dr)
+var sBzGI = f("nextToken", &iEW8R, nil, nil, ks, &eBzGI)
+var sKRoi = s(&iKRoi, &mKRoi, nil, kT, &eKRoi)
+var skQx6 = f("applicationId", &iDU8A, nil, &t30, ks, &ekQx6)
+var sJJUr = f("nextToken", &iEW8R, nil, &t36, ks, &eJJUr)
+var sdMrb = f("maxResults", &pInteger, nil, &t37, ki, &edMrb)
+var slQzQ = f("states", &iVgwi, &mVgwi, &t38, kL, &elQzQ)
+var s7CPA = f("createdAtAfter", &iLagr, nil, &t39, kt, &e7CPA)
+var sjrkz = f("createdAtBefore", &iLagr, nil, &t40, kt, &ejrkz)
+var sB541 = s(&iB541, &mB541, nil, kT, &eB541)
+var sM0jB = f("sessions", &iEXbC, &mEXbC, nil, kL, &eM0jB)
+var s2Z79 = f("nextToken", &iEW8R, nil, nil, ks, &e2Z79)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iL3Ec, nil, &t30, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var s8wGq = s(&i8wGq, &m8wGq, nil, kT, &e8wGq)
+var sbcUz = f("applicationId", &iDU8A, nil, &t30, ks, &ebcUz)
+var sn6Zq = s(&in6Zq, nil, nil, kT, &en6Zq)
+var sdsUg = s(&idsUg, &mdsUg, nil, kT, &edsUg)
+var sfRyu = f("applicationId", &iDU8A, nil, &t30, ks, &efRyu)
+var sNdPS = f("clientToken", &iMQq9, nil, nil, ks, &eNdPS)
+var sjFTV = f("executionRoleArn", &iMBZB, nil, nil, ks, &ejFTV)
+var sKPDz = f("executionIamPolicy", &idihJ, &mdihJ, nil, kT, &eKPDz)
+var sJeuJ = f("jobDriver", &ie8uB, &me8uB, nil, kU, &eJeuJ)
+var sTHFV = f("configurationOverrides", &iKv2j, &mKv2j, nil, kT, &eTHFV)
+var sss1S = f("tags", &i3suJ, &m3suJ, nil, kM, &ess1S)
+var sF7dc = f("executionTimeoutMinutes", &i56P8, nil, nil, kl, &eF7dc)
+var ssC90 = f("name", &iZhLk, nil, nil, ks, &esC90)
+var sWfFR = f("mode", &iSXny, nil, nil, ks, &eWfFR)
+var sn8ko = f("retryPolicy", &i0leO, &m0leO, nil, kT, &en8ko)
+var sLafB = f("flexExecution", &iehOz, &mehOz, nil, kT, &eLafB)
+var sScDN = s(&iScDN, &mScDN, nil, kT, &eScDN)
+var sbtLN = f("applicationId", &iDU8A, nil, nil, ks, &ebtLN)
+var sIaiG = f("jobRunId", &iLyUk, nil, nil, ks, &eIaiG)
+var s6GhF = f("arn", &iEBX0, nil, nil, ks, &e6GhF)
+var szx6H = s(&izx6H, &mzx6H, nil, kT, &ezx6H)
+var saE55 = f("applicationId", &iDU8A, nil, &t30, ks, &eaE55)
+var syJaT = f("clientToken", &iMQq9, nil, nil, ks, &eyJaT)
+var saLtq = f("executionRoleArn", &iMBZB, nil, nil, ks, &eaLtq)
+var s3Kvo = f("configurationOverrides", &iVn4l, &mVn4l, nil, kT, &e3Kvo)
+var spJJt = f("tags", &i3suJ, &m3suJ, nil, kM, &epJJt)
+var sIKrO = f("idleTimeoutMinutes", &i56P8, nil, nil, kl, &eIKrO)
+var s5cOj = f("name", &iZhLk, nil, nil, ks, &e5cOj)
+var sVHzt = s(&iVHzt, &mVHzt, nil, kT, &eVHzt)
+var s1MDN = f("applicationId", &iDU8A, nil, nil, ks, &e1MDN)
+var s0VJw = f("sessionId", &im8VT, nil, nil, ks, &e0VJw)
+var sLMYU = f("arn", &iMAhf, nil, nil, ks, &eLMYU)
+var sA1qs = s(&iA1qs, &mA1qs, nil, kT, &eA1qs)
+var shQL6 = f("applicationId", &iDU8A, nil, &t30, ks, &ehQL6)
+var sXo0l = s(&iXo0l, nil, nil, kT, &eXo0l)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iL3Ec, nil, &t30, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sid73 = s(&iid73, &mid73, nil, kT, &eid73)
+var sRITO = f("applicationId", &iDU8A, nil, &t30, ks, &eRITO)
+var sQu1L = f("sessionId", &im8VT, nil, &t30, ks, &eQu1L)
+var s223s = s(&i223s, &m223s, nil, kT, &e223s)
+var s32Oo = f("applicationId", &iDU8A, nil, nil, ks, &e32Oo)
+var svbmz = f("sessionId", &im8VT, nil, nil, ks, &evbmz)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iL3Ec, nil, &t30, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t42, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sS3Ed = s(&iS3Ed, &mS3Ed, nil, kT, &eS3Ed)
+var swZlE = f("applicationId", &iDU8A, nil, &t30, ks, &ewZlE)
+var sc1yD = f("clientToken", &iMQq9, nil, nil, ks, &ec1yD)
+var svi1x = f("initialCapacity", &iFUsf, &mFUsf, nil, kM, &evi1x)
+var sejjf = f("maximumCapacity", &i6Qf2, &m6Qf2, nil, kT, &eejjf)
+var sZlOe = f("autoStartConfiguration", &ij2Kb, &mj2Kb, nil, kT, &eZlOe)
+var sbsb0 = f("autoStopConfiguration", &iP9xH, &mP9xH, nil, kT, &ebsb0)
+var s1xnp = f("networkConfiguration", &iEyg1, &mEyg1, nil, kT, &e1xnp)
+var sModi = f("architecture", &iVKTk, nil, nil, ks, &eModi)
+var sMMV1 = f("imageConfiguration", &id99M, &md99M, nil, kT, &eMMV1)
+var sUUyF = f("workerTypeSpecifications", &iiqJh, &miqJh, nil, kM, &eUUyF)
+var smLtl = f("interactiveConfiguration", &ixml9, &mxml9, nil, kT, &emLtl)
+var salTq = f("releaseLabel", &i1Q3p, nil, nil, ks, &ealTq)
+var sz8pT = f("runtimeConfiguration", &imPSQ, &mmPSQ, nil, kL, &ez8pT)
+var sjCrW = f("monitoringConfiguration", &it5pA, &mt5pA, nil, kT, &ejCrW)
+var sducQ = f("diskEncryptionConfiguration", &i4Gbq, &m4Gbq, nil, kT, &educQ)
+var szxCE = f("schedulerConfiguration", &iDigt, &mDigt, nil, kT, &ezxCE)
+var s9E1d = f("identityCenterConfiguration", &iNkry, &mNkry, nil, kT, &e9E1d)
+var sQsd7 = f("jobLevelCostAllocationConfiguration", &iE5pv, &mE5pv, nil, kT, &eQsd7)
+var s2lom = s(&i2lom, &m2lom, nil, kT, &e2lom)
+var snUmn = f("application", &iDHGW, &mDHGW, nil, kT, &enUmn)
 
 // Members of recursive shapes would make the variables' initializers refer to
 // each other in a cycle, which Go rejects, so they are completed here.
 func init() {
-	sConfiguration_configurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurations", ID: &i_ConfigurationList, Members: &m_ConfigurationList, Type: smithy.ShapeTypeList, Ext: &eConfiguration_configurations})
+	sSGcl = f("configurations", &imPSQ, &mmPSQ, nil, kL, &eSGcl)
 }
 
-var CancelJobRun = &sCancelJobRun
+var CancelJobRun = &sBw5g
 
-var CreateApplication = &sCreateApplication
+var CreateApplication = &s3gdN
 
-var DeleteApplication = &sDeleteApplication
+var DeleteApplication = &sE6nC
 
-var GetApplication = &sGetApplication
+var GetApplication = &s6YBE
 
-var GetDashboardForJobRun = &sGetDashboardForJobRun
+var GetDashboardForJobRun = &s3GRv
 
-var GetJobRun = &sGetJobRun
+var GetJobRun = &sJ7RE
 
-var GetResourceDashboard = &sGetResourceDashboard
+var GetResourceDashboard = &sxAHT
 
-var GetSession = &sGetSession
+var GetSession = &sdSlP
 
-var GetSessionEndpoint = &sGetSessionEndpoint
+var GetSessionEndpoint = &slwZ4
 
-var ListApplications = &sListApplications
+var ListApplications = &svyQH
 
-var ListJobRunAttempts = &sListJobRunAttempts
+var ListJobRunAttempts = &sjOpZ
 
-var ListJobRuns = &sListJobRuns
+var ListJobRuns = &s9aNQ
 
-var ListSessions = &sListSessions
+var ListSessions = &sR5oh
 
-var ListTagsForResource = &sListTagsForResource
+var ListTagsForResource = &sM9Sf
 
-var StartApplication = &sStartApplication
+var StartApplication = &s38at
 
-var StartJobRun = &sStartJobRun
+var StartJobRun = &smpzF
 
-var StartSession = &sStartSession
+var StartSession = &sOvqJ
 
-var StopApplication = &sStopApplication
+var StopApplication = &sdWdD
 
-var TagResource = &sTagResource
+var TagResource = &sTF9d
 
-var TerminateSession = &sTerminateSession
+var TerminateSession = &s5LxE
 
-var UntagResource = &sUntagResource
+var UntagResource = &sdZFM
 
-var UpdateApplication = &sUpdateApplication
+var UpdateApplication = &smJVB
 
-var _AwsToledoWebService = &s_AwsToledoWebService
+var _AwsToledoWebService = &sST6k
 
-var Application = &sApplication
-var Application_applicationId = &sApplication_applicationId
-var Application_name = &sApplication_name
-var Application_arn = &sApplication_arn
-var Application_releaseLabel = &sApplication_releaseLabel
-var Application_type = &sApplication_type
-var Application_state = &sApplication_state
-var Application_stateDetails = &sApplication_stateDetails
-var Application_initialCapacity = &sApplication_initialCapacity
-var Application_maximumCapacity = &sApplication_maximumCapacity
-var Application_createdAt = &sApplication_createdAt
-var Application_updatedAt = &sApplication_updatedAt
-var Application_tags = &sApplication_tags
-var Application_autoStartConfiguration = &sApplication_autoStartConfiguration
-var Application_autoStopConfiguration = &sApplication_autoStopConfiguration
-var Application_networkConfiguration = &sApplication_networkConfiguration
-var Application_architecture = &sApplication_architecture
-var Application_imageConfiguration = &sApplication_imageConfiguration
-var Application_workerTypeSpecifications = &sApplication_workerTypeSpecifications
-var Application_runtimeConfiguration = &sApplication_runtimeConfiguration
-var Application_monitoringConfiguration = &sApplication_monitoringConfiguration
-var Application_diskEncryptionConfiguration = &sApplication_diskEncryptionConfiguration
-var Application_interactiveConfiguration = &sApplication_interactiveConfiguration
-var Application_schedulerConfiguration = &sApplication_schedulerConfiguration
-var Application_identityCenterConfiguration = &sApplication_identityCenterConfiguration
-var Application_jobLevelCostAllocationConfiguration = &sApplication_jobLevelCostAllocationConfiguration
+var Application = &sDHGW
+var Application_applicationId = &syR4V
+var Application_name = &stSdJ
+var Application_arn = &sx65P
+var Application_releaseLabel = &sFcy2
+var Application_type = &s4QTR
+var Application_state = &sKkxo
+var Application_stateDetails = &saRH1
+var Application_initialCapacity = &sj3H8
+var Application_maximumCapacity = &sOYGu
+var Application_createdAt = &s8ROM
+var Application_updatedAt = &sG2OI
+var Application_tags = &spYXW
+var Application_autoStartConfiguration = &scMPM
+var Application_autoStopConfiguration = &sC2vw
+var Application_networkConfiguration = &sjzgk
+var Application_architecture = &sGctc
+var Application_imageConfiguration = &sHzN2
+var Application_workerTypeSpecifications = &s8xoj
+var Application_runtimeConfiguration = &sulpg
+var Application_monitoringConfiguration = &s7Rtk
+var Application_diskEncryptionConfiguration = &sQiRO
+var Application_interactiveConfiguration = &sSuPB
+var Application_schedulerConfiguration = &sdLra
+var Application_identityCenterConfiguration = &sRSjb
+var Application_jobLevelCostAllocationConfiguration = &smyP8
 
-var _ApplicationArn = &s_ApplicationArn
+var _ApplicationArn = &sICym
 
-var _ApplicationId = &s_ApplicationId
+var _ApplicationId = &sDU8A
 
-var _ApplicationList = &s_ApplicationList
-var _ApplicationList_member = &s_ApplicationList_member
+var _ApplicationList = &szHcs
+var _ApplicationList_member = &s6yKz
 
-var _ApplicationName = &s_ApplicationName
+var _ApplicationName = &svCPf
 
-var _ApplicationState = &s_ApplicationState
+var _ApplicationState = &srDrh
 
-var _ApplicationStateSet = &s_ApplicationStateSet
-var _ApplicationStateSet_member = &s_ApplicationStateSet_member
+var _ApplicationStateSet = &sOX6n
+var _ApplicationStateSet_member = &s4lTT
 
-var ApplicationSummary = &sApplicationSummary
-var ApplicationSummary_id = &sApplicationSummary_id
-var ApplicationSummary_name = &sApplicationSummary_name
-var ApplicationSummary_arn = &sApplicationSummary_arn
-var ApplicationSummary_releaseLabel = &sApplicationSummary_releaseLabel
-var ApplicationSummary_type = &sApplicationSummary_type
-var ApplicationSummary_state = &sApplicationSummary_state
-var ApplicationSummary_stateDetails = &sApplicationSummary_stateDetails
-var ApplicationSummary_createdAt = &sApplicationSummary_createdAt
-var ApplicationSummary_updatedAt = &sApplicationSummary_updatedAt
-var ApplicationSummary_architecture = &sApplicationSummary_architecture
+var ApplicationSummary = &snnph
+var ApplicationSummary_id = &smBeH
+var ApplicationSummary_name = &smmhK
+var ApplicationSummary_arn = &sFbom
+var ApplicationSummary_releaseLabel = &sShOS
+var ApplicationSummary_type = &siGxV
+var ApplicationSummary_state = &sS4z0
+var ApplicationSummary_stateDetails = &sOg7a
+var ApplicationSummary_createdAt = &satoc
+var ApplicationSummary_updatedAt = &stFza
+var ApplicationSummary_architecture = &s5TrA
 
-var _Architecture = &s_Architecture
+var _Architecture = &sVKTk
 
-var _Arn = &s_Arn
+var _Arn = &sc9eP
 
-var _AttemptNumber = &s_AttemptNumber
+var _AttemptNumber = &sPIPh
 
-var AutoStartConfig = &sAutoStartConfig
-var AutoStartConfig_enabled = &sAutoStartConfig_enabled
+var AutoStartConfig = &sj2Kb
+var AutoStartConfig_enabled = &sYB5P
 
-var AutoStopConfig = &sAutoStopConfig
-var AutoStopConfig_enabled = &sAutoStopConfig_enabled
-var AutoStopConfig_idleTimeoutMinutes = &sAutoStopConfig_idleTimeoutMinutes
+var AutoStopConfig = &sP9xH
+var AutoStopConfig_enabled = &s6yMl
+var AutoStopConfig_idleTimeoutMinutes = &skyqp
 
-var _ClientToken = &s_ClientToken
+var _ClientToken = &sMQq9
 
-var CloudWatchLoggingConfiguration = &sCloudWatchLoggingConfiguration
-var CloudWatchLoggingConfiguration_enabled = &sCloudWatchLoggingConfiguration_enabled
-var CloudWatchLoggingConfiguration_logGroupName = &sCloudWatchLoggingConfiguration_logGroupName
-var CloudWatchLoggingConfiguration_logStreamNamePrefix = &sCloudWatchLoggingConfiguration_logStreamNamePrefix
-var CloudWatchLoggingConfiguration_encryptionKeyArn = &sCloudWatchLoggingConfiguration_encryptionKeyArn
-var CloudWatchLoggingConfiguration_logTypes = &sCloudWatchLoggingConfiguration_logTypes
+var CloudWatchLoggingConfiguration = &s5RWJ
+var CloudWatchLoggingConfiguration_enabled = &s2E4r
+var CloudWatchLoggingConfiguration_logGroupName = &ssnhq
+var CloudWatchLoggingConfiguration_logStreamNamePrefix = &sNuCg
+var CloudWatchLoggingConfiguration_encryptionKeyArn = &slURR
+var CloudWatchLoggingConfiguration_logTypes = &sP4w2
 
-var Configuration = &sConfiguration
-var Configuration_classification = &sConfiguration_classification
-var Configuration_properties = &sConfiguration_properties
-var Configuration_configurations = &sConfiguration_configurations
+var Configuration = &s50Se
+var Configuration_classification = &sYJk0
+var Configuration_properties = &s87gB
+var Configuration_configurations = &sSGcl
 
-var _ConfigurationList = &s_ConfigurationList
-var _ConfigurationList_member = &s_ConfigurationList_member
+var _ConfigurationList = &smPSQ
+var _ConfigurationList_member = &s8PaL
 
-var ConfigurationOverrides = &sConfigurationOverrides
-var ConfigurationOverrides_applicationConfiguration = &sConfigurationOverrides_applicationConfiguration
-var ConfigurationOverrides_monitoringConfiguration = &sConfigurationOverrides_monitoringConfiguration
-var ConfigurationOverrides_diskEncryptionConfiguration = &sConfigurationOverrides_diskEncryptionConfiguration
+var ConfigurationOverrides = &sKv2j
+var ConfigurationOverrides_applicationConfiguration = &sStuS
+var ConfigurationOverrides_monitoringConfiguration = &sq0Gr
+var ConfigurationOverrides_diskEncryptionConfiguration = &sFPOw
 
-var _ConfigurationPropertyKey = &s_ConfigurationPropertyKey
+var _ConfigurationPropertyKey = &sftB7
 
-var _ConfigurationPropertyValue = &s_ConfigurationPropertyValue
+var _ConfigurationPropertyValue = &smjgF
 
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
 
-var _CpuSize = &s_CpuSize
+var _CpuSize = &sVuRg
 
-var _Date = &s_Date
+var _Date = &sLagr
 
-var DiskEncryptionConfiguration = &sDiskEncryptionConfiguration
-var DiskEncryptionConfiguration_encryptionContext = &sDiskEncryptionConfiguration_encryptionContext
-var DiskEncryptionConfiguration_encryptionKeyArn = &sDiskEncryptionConfiguration_encryptionKeyArn
+var DiskEncryptionConfiguration = &s4Gbq
+var DiskEncryptionConfiguration_encryptionContext = &sViYq
+var DiskEncryptionConfiguration_encryptionKeyArn = &segVP
 
-var _DiskSize = &s_DiskSize
+var _DiskSize = &sJSwD
 
-var _DiskType = &s_DiskType
+var _DiskType = &sB8vS
 
-var _Duration = &s_Duration
+var _Duration = &s56P8
 
-var _EncryptionContext = &s_EncryptionContext
-var _EncryptionContext_key = &s_EncryptionContext_key
-var _EncryptionContext_value = &s_EncryptionContext_value
+var _EncryptionContext = &smVhV
+var _EncryptionContext_key = &setpu
+var _EncryptionContext_value = &s1Jsv
 
-var _EncryptionContextKey = &s_EncryptionContextKey
+var _EncryptionContextKey = &swlxS
 
-var _EncryptionContextValue = &s_EncryptionContextValue
+var _EncryptionContextValue = &sPyOF
 
-var _EncryptionKeyArn = &s_EncryptionKeyArn
+var _EncryptionKeyArn = &sTd9M
 
-var _EndpointUrl = &s_EndpointUrl
+var _EndpointUrl = &sM1AT
 
-var _EngineType = &s_EngineType
+var _EngineType = &sncqO
 
-var _EntryPointArgument = &s_EntryPointArgument
+var _EntryPointArgument = &sCftN
 
-var _EntryPointArguments = &s_EntryPointArguments
-var _EntryPointArguments_member = &s_EntryPointArguments_member
+var _EntryPointArguments = &szdtt
+var _EntryPointArguments_member = &s1jUm
 
-var _EntryPointPath = &s_EntryPointPath
+var _EntryPointPath = &s0CMz
 
-var FlexExecution = &sFlexExecution
-var FlexExecution_enabled = &sFlexExecution_enabled
+var FlexExecution = &sehOz
+var FlexExecution_enabled = &sMcrB
 
-var Hive = &sHive
-var Hive_query = &sHive_query
-var Hive_initQueryFile = &sHive_initQueryFile
-var Hive_parameters = &sHive_parameters
+var Hive = &s1oGB
+var Hive_query = &sGvIS
+var Hive_initQueryFile = &s5Rdb
+var Hive_parameters = &sOeeR
 
-var _HiveCliParameters = &s_HiveCliParameters
+var _HiveCliParameters = &sHJhy
 
-var _IAMRoleArn = &s_IAMRoleArn
+var _IAMRoleArn = &sMBZB
 
-var _IdentityCenterApplicationArn = &s_IdentityCenterApplicationArn
+var _IdentityCenterApplicationArn = &sKj5w
 
-var IdentityCenterConfiguration = &sIdentityCenterConfiguration
-var IdentityCenterConfiguration_identityCenterInstanceArn = &sIdentityCenterConfiguration_identityCenterInstanceArn
-var IdentityCenterConfiguration_identityCenterApplicationArn = &sIdentityCenterConfiguration_identityCenterApplicationArn
-var IdentityCenterConfiguration_userBackgroundSessionsEnabled = &sIdentityCenterConfiguration_userBackgroundSessionsEnabled
+var IdentityCenterConfiguration = &sHks5
+var IdentityCenterConfiguration_identityCenterInstanceArn = &sVQMB
+var IdentityCenterConfiguration_identityCenterApplicationArn = &sgHiR
+var IdentityCenterConfiguration_userBackgroundSessionsEnabled = &sjR2i
 
-var IdentityCenterConfigurationInput = &sIdentityCenterConfigurationInput
-var IdentityCenterConfigurationInput_identityCenterInstanceArn = &sIdentityCenterConfigurationInput_identityCenterInstanceArn
-var IdentityCenterConfigurationInput_userBackgroundSessionsEnabled = &sIdentityCenterConfigurationInput_userBackgroundSessionsEnabled
+var IdentityCenterConfigurationInput = &sNkry
+var IdentityCenterConfigurationInput_identityCenterInstanceArn = &sfOnz
+var IdentityCenterConfigurationInput_userBackgroundSessionsEnabled = &sm0al
 
-var _IdentityCenterInstanceArn = &s_IdentityCenterInstanceArn
+var _IdentityCenterInstanceArn = &sv5Zx
 
-var ImageConfiguration = &sImageConfiguration
-var ImageConfiguration_imageUri = &sImageConfiguration_imageUri
-var ImageConfiguration_resolvedImageDigest = &sImageConfiguration_resolvedImageDigest
-var ImageConfiguration_applicationLevelDigestResolution = &sImageConfiguration_applicationLevelDigestResolution
+var ImageConfiguration = &sxR3F
+var ImageConfiguration_imageUri = &sVbP9
+var ImageConfiguration_resolvedImageDigest = &sMrpu
+var ImageConfiguration_applicationLevelDigestResolution = &smmLW
 
-var ImageConfigurationInput = &sImageConfigurationInput
-var ImageConfigurationInput_imageUri = &sImageConfigurationInput_imageUri
-var ImageConfigurationInput_applicationLevelDigestResolution = &sImageConfigurationInput_applicationLevelDigestResolution
+var ImageConfigurationInput = &sd99M
+var ImageConfigurationInput_imageUri = &s2KRg
+var ImageConfigurationInput_applicationLevelDigestResolution = &stG7m
 
-var _ImageDigest = &s_ImageDigest
+var _ImageDigest = &sAs9x
 
-var _ImageUri = &s_ImageUri
+var _ImageUri = &slSpO
 
-var InitialCapacityConfig = &sInitialCapacityConfig
-var InitialCapacityConfig_workerCount = &sInitialCapacityConfig_workerCount
-var InitialCapacityConfig_workerConfiguration = &sInitialCapacityConfig_workerConfiguration
+var InitialCapacityConfig = &sbZgk
+var InitialCapacityConfig_workerCount = &sQr4h
+var InitialCapacityConfig_workerConfiguration = &sNhuB
 
-var _InitialCapacityConfigMap = &s_InitialCapacityConfigMap
-var _InitialCapacityConfigMap_key = &s_InitialCapacityConfigMap_key
-var _InitialCapacityConfigMap_value = &s_InitialCapacityConfigMap_value
+var _InitialCapacityConfigMap = &sFUsf
+var _InitialCapacityConfigMap_key = &sm598
+var _InitialCapacityConfigMap_value = &sLCO1
 
-var _InitScriptPath = &s_InitScriptPath
+var _InitScriptPath = &s4Zff
 
-var InteractiveConfiguration = &sInteractiveConfiguration
-var InteractiveConfiguration_studioEnabled = &sInteractiveConfiguration_studioEnabled
-var InteractiveConfiguration_livyEndpointEnabled = &sInteractiveConfiguration_livyEndpointEnabled
-var InteractiveConfiguration_sessionEnabled = &sInteractiveConfiguration_sessionEnabled
+var InteractiveConfiguration = &sxml9
+var InteractiveConfiguration_studioEnabled = &syLqw
+var InteractiveConfiguration_livyEndpointEnabled = &sdNpK
+var InteractiveConfiguration_sessionEnabled = &slz9h
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
 
-var _JobArn = &s_JobArn
+var _JobArn = &sEBX0
 
-var JobDriver = &sJobDriver
-var JobDriver_sparkSubmit = &sJobDriver_sparkSubmit
-var JobDriver_hive = &sJobDriver_hive
+var JobDriver = &se8uB
+var JobDriver_sparkSubmit = &sNGCm
+var JobDriver_hive = &srVtg
 
-var JobLevelCostAllocationConfiguration = &sJobLevelCostAllocationConfiguration
-var JobLevelCostAllocationConfiguration_enabled = &sJobLevelCostAllocationConfiguration_enabled
+var JobLevelCostAllocationConfiguration = &sE5pv
+var JobLevelCostAllocationConfiguration_enabled = &s6UJu
 
-var JobRun = &sJobRun
-var JobRun_applicationId = &sJobRun_applicationId
-var JobRun_jobRunId = &sJobRun_jobRunId
-var JobRun_name = &sJobRun_name
-var JobRun_arn = &sJobRun_arn
-var JobRun_createdBy = &sJobRun_createdBy
-var JobRun_createdAt = &sJobRun_createdAt
-var JobRun_updatedAt = &sJobRun_updatedAt
-var JobRun_executionRole = &sJobRun_executionRole
-var JobRun_executionIamPolicy = &sJobRun_executionIamPolicy
-var JobRun_state = &sJobRun_state
-var JobRun_stateDetails = &sJobRun_stateDetails
-var JobRun_releaseLabel = &sJobRun_releaseLabel
-var JobRun_configurationOverrides = &sJobRun_configurationOverrides
-var JobRun_jobDriver = &sJobRun_jobDriver
-var JobRun_tags = &sJobRun_tags
-var JobRun_totalResourceUtilization = &sJobRun_totalResourceUtilization
-var JobRun_networkConfiguration = &sJobRun_networkConfiguration
-var JobRun_totalExecutionDurationSeconds = &sJobRun_totalExecutionDurationSeconds
-var JobRun_executionTimeoutMinutes = &sJobRun_executionTimeoutMinutes
-var JobRun_billedResourceUtilization = &sJobRun_billedResourceUtilization
-var JobRun_mode = &sJobRun_mode
-var JobRun_retryPolicy = &sJobRun_retryPolicy
-var JobRun_attempt = &sJobRun_attempt
-var JobRun_attemptCreatedAt = &sJobRun_attemptCreatedAt
-var JobRun_attemptUpdatedAt = &sJobRun_attemptUpdatedAt
-var JobRun_startedAt = &sJobRun_startedAt
-var JobRun_endedAt = &sJobRun_endedAt
-var JobRun_queuedDurationMilliseconds = &sJobRun_queuedDurationMilliseconds
-var JobRun_imageConfiguration = &sJobRun_imageConfiguration
-var JobRun_workerTypeSpecifications = &sJobRun_workerTypeSpecifications
-var JobRun_flexExecution = &sJobRun_flexExecution
+var JobRun = &sW3hH
+var JobRun_applicationId = &s37oe
+var JobRun_jobRunId = &sD50C
+var JobRun_name = &sJzeZ
+var JobRun_arn = &sDcjv
+var JobRun_createdBy = &ssI9J
+var JobRun_createdAt = &sCFEl
+var JobRun_updatedAt = &s7l66
+var JobRun_executionRole = &s8ytb
+var JobRun_executionIamPolicy = &sW6kk
+var JobRun_state = &sid6V
+var JobRun_stateDetails = &shehi
+var JobRun_releaseLabel = &somer
+var JobRun_configurationOverrides = &s1wIL
+var JobRun_jobDriver = &scTcw
+var JobRun_tags = &sHZPA
+var JobRun_totalResourceUtilization = &sMfzJ
+var JobRun_networkConfiguration = &sdYqL
+var JobRun_totalExecutionDurationSeconds = &se5Dg
+var JobRun_executionTimeoutMinutes = &smOx8
+var JobRun_billedResourceUtilization = &shgSv
+var JobRun_mode = &sSeMa
+var JobRun_retryPolicy = &sR9kZ
+var JobRun_attempt = &sHrQz
+var JobRun_attemptCreatedAt = &signL
+var JobRun_attemptUpdatedAt = &sgvt6
+var JobRun_startedAt = &suIN3
+var JobRun_endedAt = &sON1Y
+var JobRun_queuedDurationMilliseconds = &sCo4g
+var JobRun_imageConfiguration = &saXe9
+var JobRun_workerTypeSpecifications = &siKZ6
+var JobRun_flexExecution = &soU7w
 
-var _JobRunAttempts = &s_JobRunAttempts
-var _JobRunAttempts_member = &s_JobRunAttempts_member
+var _JobRunAttempts = &sBVus
+var _JobRunAttempts_member = &sq1et
 
-var JobRunAttemptSummary = &sJobRunAttemptSummary
-var JobRunAttemptSummary_applicationId = &sJobRunAttemptSummary_applicationId
-var JobRunAttemptSummary_id = &sJobRunAttemptSummary_id
-var JobRunAttemptSummary_name = &sJobRunAttemptSummary_name
-var JobRunAttemptSummary_mode = &sJobRunAttemptSummary_mode
-var JobRunAttemptSummary_arn = &sJobRunAttemptSummary_arn
-var JobRunAttemptSummary_createdBy = &sJobRunAttemptSummary_createdBy
-var JobRunAttemptSummary_jobCreatedAt = &sJobRunAttemptSummary_jobCreatedAt
-var JobRunAttemptSummary_createdAt = &sJobRunAttemptSummary_createdAt
-var JobRunAttemptSummary_updatedAt = &sJobRunAttemptSummary_updatedAt
-var JobRunAttemptSummary_executionRole = &sJobRunAttemptSummary_executionRole
-var JobRunAttemptSummary_state = &sJobRunAttemptSummary_state
-var JobRunAttemptSummary_stateDetails = &sJobRunAttemptSummary_stateDetails
-var JobRunAttemptSummary_releaseLabel = &sJobRunAttemptSummary_releaseLabel
-var JobRunAttemptSummary_type = &sJobRunAttemptSummary_type
-var JobRunAttemptSummary_attempt = &sJobRunAttemptSummary_attempt
-var JobRunAttemptSummary_flexExecution = &sJobRunAttemptSummary_flexExecution
+var JobRunAttemptSummary = &s6nvR
+var JobRunAttemptSummary_applicationId = &sldwG
+var JobRunAttemptSummary_id = &sQrd1
+var JobRunAttemptSummary_name = &s62hQ
+var JobRunAttemptSummary_mode = &ssmeU
+var JobRunAttemptSummary_arn = &s15yH
+var JobRunAttemptSummary_createdBy = &sqXV8
+var JobRunAttemptSummary_jobCreatedAt = &swEdE
+var JobRunAttemptSummary_createdAt = &srBQH
+var JobRunAttemptSummary_updatedAt = &svDau
+var JobRunAttemptSummary_executionRole = &svwHO
+var JobRunAttemptSummary_state = &stD80
+var JobRunAttemptSummary_stateDetails = &sxY8m
+var JobRunAttemptSummary_releaseLabel = &sIzmD
+var JobRunAttemptSummary_type = &ssRi9
+var JobRunAttemptSummary_attempt = &sM9Y0
+var JobRunAttemptSummary_flexExecution = &sfPVm
 
-var JobRunExecutionIamPolicy = &sJobRunExecutionIamPolicy
-var JobRunExecutionIamPolicy_policy = &sJobRunExecutionIamPolicy_policy
-var JobRunExecutionIamPolicy_policyArns = &sJobRunExecutionIamPolicy_policyArns
+var JobRunExecutionIamPolicy = &sdihJ
+var JobRunExecutionIamPolicy_policy = &son1M
+var JobRunExecutionIamPolicy_policyArns = &ssplI
 
-var _JobRunId = &s_JobRunId
+var _JobRunId = &sLyUk
 
-var _JobRunMode = &s_JobRunMode
+var _JobRunMode = &sSXny
 
-var _JobRuns = &s_JobRuns
-var _JobRuns_member = &s_JobRuns_member
+var _JobRuns = &spD0m
+var _JobRuns_member = &sdX5m
 
-var _JobRunState = &s_JobRunState
+var _JobRunState = &srqY0
 
-var _JobRunStateSet = &s_JobRunStateSet
-var _JobRunStateSet_member = &s_JobRunStateSet_member
+var _JobRunStateSet = &s574D
+var _JobRunStateSet_member = &sGFWI
 
-var JobRunSummary = &sJobRunSummary
-var JobRunSummary_applicationId = &sJobRunSummary_applicationId
-var JobRunSummary_id = &sJobRunSummary_id
-var JobRunSummary_name = &sJobRunSummary_name
-var JobRunSummary_mode = &sJobRunSummary_mode
-var JobRunSummary_arn = &sJobRunSummary_arn
-var JobRunSummary_createdBy = &sJobRunSummary_createdBy
-var JobRunSummary_createdAt = &sJobRunSummary_createdAt
-var JobRunSummary_updatedAt = &sJobRunSummary_updatedAt
-var JobRunSummary_executionRole = &sJobRunSummary_executionRole
-var JobRunSummary_state = &sJobRunSummary_state
-var JobRunSummary_stateDetails = &sJobRunSummary_stateDetails
-var JobRunSummary_releaseLabel = &sJobRunSummary_releaseLabel
-var JobRunSummary_type = &sJobRunSummary_type
-var JobRunSummary_attempt = &sJobRunSummary_attempt
-var JobRunSummary_attemptCreatedAt = &sJobRunSummary_attemptCreatedAt
-var JobRunSummary_attemptUpdatedAt = &sJobRunSummary_attemptUpdatedAt
-var JobRunSummary_flexExecution = &sJobRunSummary_flexExecution
+var JobRunSummary = &slZ3c
+var JobRunSummary_applicationId = &sOr80
+var JobRunSummary_id = &sJZBH
+var JobRunSummary_name = &s56mV
+var JobRunSummary_mode = &s9YKy
+var JobRunSummary_arn = &skNkw
+var JobRunSummary_createdBy = &s6LGK
+var JobRunSummary_createdAt = &sD8Lr
+var JobRunSummary_updatedAt = &samrY
+var JobRunSummary_executionRole = &sRq0j
+var JobRunSummary_state = &sfbI8
+var JobRunSummary_stateDetails = &s6lR5
+var JobRunSummary_releaseLabel = &sXF2N
+var JobRunSummary_type = &s5bF2
+var JobRunSummary_attempt = &srrgb
+var JobRunSummary_attemptCreatedAt = &soZKO
+var JobRunSummary_attemptUpdatedAt = &sxhlb
+var JobRunSummary_flexExecution = &su7f0
 
-var _JobRunType = &s_JobRunType
+var _JobRunType = &sfpNH
 
-var _LogGroupName = &s_LogGroupName
+var _LogGroupName = &sVpG3
 
-var _LogStreamNamePrefix = &s_LogStreamNamePrefix
+var _LogStreamNamePrefix = &sdiCU
 
-var _LogTypeList = &s_LogTypeList
-var _LogTypeList_member = &s_LogTypeList_member
+var _LogTypeList = &sshsE
+var _LogTypeList_member = &s5Zj7
 
-var _LogTypeMap = &s_LogTypeMap
-var _LogTypeMap_key = &s_LogTypeMap_key
-var _LogTypeMap_value = &s_LogTypeMap_value
+var _LogTypeMap = &sU6kT
+var _LogTypeMap_key = &sBQLN
+var _LogTypeMap_value = &syCvy
 
-var _LogTypeString = &s_LogTypeString
+var _LogTypeString = &s4JWx
 
-var ManagedPersistenceMonitoringConfiguration = &sManagedPersistenceMonitoringConfiguration
-var ManagedPersistenceMonitoringConfiguration_enabled = &sManagedPersistenceMonitoringConfiguration_enabled
-var ManagedPersistenceMonitoringConfiguration_encryptionKeyArn = &sManagedPersistenceMonitoringConfiguration_encryptionKeyArn
+var ManagedPersistenceMonitoringConfiguration = &sEFEv
+var ManagedPersistenceMonitoringConfiguration_enabled = &sG72e
+var ManagedPersistenceMonitoringConfiguration_encryptionKeyArn = &sH2ja
 
-var MaximumAllowedResources = &sMaximumAllowedResources
-var MaximumAllowedResources_cpu = &sMaximumAllowedResources_cpu
-var MaximumAllowedResources_memory = &sMaximumAllowedResources_memory
-var MaximumAllowedResources_disk = &sMaximumAllowedResources_disk
+var MaximumAllowedResources = &s6Qf2
+var MaximumAllowedResources_cpu = &sA03U
+var MaximumAllowedResources_memory = &sz8pV
+var MaximumAllowedResources_disk = &sF2BF
 
-var _MemorySize = &s_MemorySize
+var _MemorySize = &sF0Ze
 
-var MonitoringConfiguration = &sMonitoringConfiguration
-var MonitoringConfiguration_s3MonitoringConfiguration = &sMonitoringConfiguration_s3MonitoringConfiguration
-var MonitoringConfiguration_managedPersistenceMonitoringConfiguration = &sMonitoringConfiguration_managedPersistenceMonitoringConfiguration
-var MonitoringConfiguration_cloudWatchLoggingConfiguration = &sMonitoringConfiguration_cloudWatchLoggingConfiguration
-var MonitoringConfiguration_prometheusMonitoringConfiguration = &sMonitoringConfiguration_prometheusMonitoringConfiguration
+var MonitoringConfiguration = &st5pA
+var MonitoringConfiguration_s3MonitoringConfiguration = &s0mh8
+var MonitoringConfiguration_managedPersistenceMonitoringConfiguration = &sEwl5
+var MonitoringConfiguration_cloudWatchLoggingConfiguration = &scAr0
+var MonitoringConfiguration_prometheusMonitoringConfiguration = &s9vth
 
-var NetworkConfiguration = &sNetworkConfiguration
-var NetworkConfiguration_subnetIds = &sNetworkConfiguration_subnetIds
-var NetworkConfiguration_securityGroupIds = &sNetworkConfiguration_securityGroupIds
+var NetworkConfiguration = &sEyg1
+var NetworkConfiguration_subnetIds = &s6W2N
+var NetworkConfiguration_securityGroupIds = &sfpCQ
 
-var _NextToken = &s_NextToken
+var _NextToken = &sEW8R
 
-var _PolicyArnList = &s_PolicyArnList
-var _PolicyArnList_member = &s_PolicyArnList_member
+var _PolicyArnList = &shofP
+var _PolicyArnList_member = &sB3bv
 
-var _PolicyDocument = &s_PolicyDocument
+var _PolicyDocument = &sYAeA
 
-var PrometheusMonitoringConfiguration = &sPrometheusMonitoringConfiguration
-var PrometheusMonitoringConfiguration_remoteWriteUrl = &sPrometheusMonitoringConfiguration_remoteWriteUrl
+var PrometheusMonitoringConfiguration = &sfqAr
+var PrometheusMonitoringConfiguration_remoteWriteUrl = &saGgM
 
-var _PrometheusUrlString = &s_PrometheusUrlString
+var _PrometheusUrlString = &sRj8C
 
-var _Query = &s_Query
+var _Query = &skzCX
 
-var _ReleaseLabel = &s_ReleaseLabel
+var _ReleaseLabel = &s1Q3p
 
-var _RequestIdentityUserArn = &s_RequestIdentityUserArn
+var _RequestIdentityUserArn = &sTMv8
 
-var _ResourceArn = &s_ResourceArn
+var _ResourceArn = &sL3Ec
 
-var _ResourceId = &s_ResourceId
+var _ResourceId = &seUog
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
 
-var _ResourceType = &s_ResourceType
+var _ResourceType = &sgfo9
 
-var ResourceUtilization = &sResourceUtilization
-var ResourceUtilization_vCPUHour = &sResourceUtilization_vCPUHour
-var ResourceUtilization_memoryGBHour = &sResourceUtilization_memoryGBHour
-var ResourceUtilization_storageGBHour = &sResourceUtilization_storageGBHour
+var ResourceUtilization = &shNmh
+var ResourceUtilization_vCPUHour = &spOns
+var ResourceUtilization_memoryGBHour = &sFKJi
+var ResourceUtilization_storageGBHour = &swr2b
 
-var RetryPolicy = &sRetryPolicy
-var RetryPolicy_maxAttempts = &sRetryPolicy_maxAttempts
-var RetryPolicy_maxFailedAttemptsPerHour = &sRetryPolicy_maxFailedAttemptsPerHour
+var RetryPolicy = &s0leO
+var RetryPolicy_maxAttempts = &sOil5
+var RetryPolicy_maxFailedAttemptsPerHour = &sCsgC
 
-var S3MonitoringConfiguration = &sS3MonitoringConfiguration
-var S3MonitoringConfiguration_logUri = &sS3MonitoringConfiguration_logUri
-var S3MonitoringConfiguration_encryptionKeyArn = &sS3MonitoringConfiguration_encryptionKeyArn
+var S3MonitoringConfiguration = &svj7c
+var S3MonitoringConfiguration_logUri = &sRJgU
+var S3MonitoringConfiguration_encryptionKeyArn = &srF7q
 
-var SchedulerConfiguration = &sSchedulerConfiguration
-var SchedulerConfiguration_queueTimeoutMinutes = &sSchedulerConfiguration_queueTimeoutMinutes
-var SchedulerConfiguration_maxConcurrentRuns = &sSchedulerConfiguration_maxConcurrentRuns
+var SchedulerConfiguration = &sDigt
+var SchedulerConfiguration_queueTimeoutMinutes = &sNOX4
+var SchedulerConfiguration_maxConcurrentRuns = &sYtzD
 
-var _SecurityGroupIds = &s_SecurityGroupIds
-var _SecurityGroupIds_member = &s_SecurityGroupIds_member
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
 
-var _SecurityGroupString = &s_SecurityGroupString
+var _SecurityGroupString = &seDdh
 
-var _SensitivePropertiesMap = &s_SensitivePropertiesMap
-var _SensitivePropertiesMap_key = &s_SensitivePropertiesMap_key
-var _SensitivePropertiesMap_value = &s_SensitivePropertiesMap_value
+var _SensitivePropertiesMap = &stNLt
+var _SensitivePropertiesMap_key = &saGPE
+var _SensitivePropertiesMap_value = &sDLM4
 
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
 
-var Session = &sSession
-var Session_applicationId = &sSession_applicationId
-var Session_sessionId = &sSession_sessionId
-var Session_arn = &sSession_arn
-var Session_name = &sSession_name
-var Session_state = &sSession_state
-var Session_stateDetails = &sSession_stateDetails
-var Session_releaseLabel = &sSession_releaseLabel
-var Session_executionRoleArn = &sSession_executionRoleArn
-var Session_createdBy = &sSession_createdBy
-var Session_createdAt = &sSession_createdAt
-var Session_updatedAt = &sSession_updatedAt
-var Session_startedAt = &sSession_startedAt
-var Session_endedAt = &sSession_endedAt
-var Session_idleSince = &sSession_idleSince
-var Session_configurationOverrides = &sSession_configurationOverrides
-var Session_networkConfiguration = &sSession_networkConfiguration
-var Session_idleTimeoutMinutes = &sSession_idleTimeoutMinutes
-var Session_tags = &sSession_tags
-var Session_totalResourceUtilization = &sSession_totalResourceUtilization
-var Session_billedResourceUtilization = &sSession_billedResourceUtilization
-var Session_totalExecutionDurationSeconds = &sSession_totalExecutionDurationSeconds
+var Session = &sWNYN
+var Session_applicationId = &sN7Gg
+var Session_sessionId = &sp7o4
+var Session_arn = &swVzH
+var Session_name = &sikJv
+var Session_state = &sZUTC
+var Session_stateDetails = &scMQW
+var Session_releaseLabel = &sPVKy
+var Session_executionRoleArn = &syQkO
+var Session_createdBy = &sM53B
+var Session_createdAt = &sWQxv
+var Session_updatedAt = &soRDe
+var Session_startedAt = &ssUtT
+var Session_endedAt = &s9I4M
+var Session_idleSince = &syIYc
+var Session_configurationOverrides = &sXSsb
+var Session_networkConfiguration = &slnho
+var Session_idleTimeoutMinutes = &s5Dse
+var Session_tags = &s2gG7
+var Session_totalResourceUtilization = &sd1aq
+var Session_billedResourceUtilization = &sBXv7
+var Session_totalExecutionDurationSeconds = &sOFEy
 
-var _SessionArn = &s_SessionArn
+var _SessionArn = &sMAhf
 
-var _SessionAuthToken = &s_SessionAuthToken
+var _SessionAuthToken = &srTrb
 
-var SessionConfigurationOverrides = &sSessionConfigurationOverrides
-var SessionConfigurationOverrides_runtimeConfiguration = &sSessionConfigurationOverrides_runtimeConfiguration
+var SessionConfigurationOverrides = &sVn4l
+var SessionConfigurationOverrides_runtimeConfiguration = &sUc2S
 
-var _SessionId = &s_SessionId
+var _SessionId = &sm8VT
 
-var _Sessions = &s_Sessions
-var _Sessions_member = &s_Sessions_member
+var _Sessions = &sEXbC
+var _Sessions_member = &sDMs5
 
-var _SessionState = &s_SessionState
+var _SessionState = &sk4qc
 
-var _SessionStateSet = &s_SessionStateSet
-var _SessionStateSet_member = &s_SessionStateSet_member
+var _SessionStateSet = &sVgwi
+var _SessionStateSet_member = &sA77K
 
-var SessionSummary = &sSessionSummary
-var SessionSummary_applicationId = &sSessionSummary_applicationId
-var SessionSummary_sessionId = &sSessionSummary_sessionId
-var SessionSummary_arn = &sSessionSummary_arn
-var SessionSummary_name = &sSessionSummary_name
-var SessionSummary_state = &sSessionSummary_state
-var SessionSummary_stateDetails = &sSessionSummary_stateDetails
-var SessionSummary_releaseLabel = &sSessionSummary_releaseLabel
-var SessionSummary_executionRoleArn = &sSessionSummary_executionRoleArn
-var SessionSummary_createdBy = &sSessionSummary_createdBy
-var SessionSummary_createdAt = &sSessionSummary_createdAt
-var SessionSummary_updatedAt = &sSessionSummary_updatedAt
+var SessionSummary = &susPe
+var SessionSummary_applicationId = &s2XAU
+var SessionSummary_sessionId = &sy2mY
+var SessionSummary_arn = &sLl7r
+var SessionSummary_name = &sc4N9
+var SessionSummary_state = &s0S8N
+var SessionSummary_stateDetails = &s6Tj8
+var SessionSummary_releaseLabel = &sWYXQ
+var SessionSummary_executionRoleArn = &s1mDW
+var SessionSummary_createdBy = &sDT2q
+var SessionSummary_createdAt = &sUZcX
+var SessionSummary_updatedAt = &s1Zqf
 
-var _ShutdownGracePeriodInSeconds = &s_ShutdownGracePeriodInSeconds
+var _ShutdownGracePeriodInSeconds = &sTYPv
 
-var SparkSubmit = &sSparkSubmit
-var SparkSubmit_entryPoint = &sSparkSubmit_entryPoint
-var SparkSubmit_entryPointArguments = &sSparkSubmit_entryPointArguments
-var SparkSubmit_sparkSubmitParameters = &sSparkSubmit_sparkSubmitParameters
+var SparkSubmit = &slFlJ
+var SparkSubmit_entryPoint = &sSM6F
+var SparkSubmit_entryPointArguments = &sAm0F
+var SparkSubmit_sparkSubmitParameters = &s84yv
 
-var _SparkSubmitParameters = &s_SparkSubmitParameters
+var _SparkSubmitParameters = &sRpJe
 
-var _String1024 = &s_String1024
+var _String1024 = &sddLh
 
-var _String256 = &s_String256
+var _String256 = &sZhLk
 
-var _SubnetIds = &s_SubnetIds
-var _SubnetIds_member = &s_SubnetIds_member
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
 
-var _SubnetString = &s_SubnetString
+var _SubnetString = &sKlts
 
-var _TagKey = &s_TagKey
+var _TagKey = &snU9A
 
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
 
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
 
-var _TagValue = &s_TagValue
+var _TagValue = &sH8rv
 
-var TotalResourceUtilization = &sTotalResourceUtilization
-var TotalResourceUtilization_vCPUHour = &sTotalResourceUtilization_vCPUHour
-var TotalResourceUtilization_memoryGBHour = &sTotalResourceUtilization_memoryGBHour
-var TotalResourceUtilization_storageGBHour = &sTotalResourceUtilization_storageGBHour
+var TotalResourceUtilization = &shg0x
+var TotalResourceUtilization_vCPUHour = &sZwTl
+var TotalResourceUtilization_memoryGBHour = &sJjAU
+var TotalResourceUtilization_storageGBHour = &syXJx
 
-var _UriString = &s_UriString
+var _UriString = &sYbkE
 
-var _Url = &s_Url
+var _Url = &s0vDA
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
 
-var _WorkerCounts = &s_WorkerCounts
+var _WorkerCounts = &s6Zxd
 
-var WorkerResourceConfig = &sWorkerResourceConfig
-var WorkerResourceConfig_cpu = &sWorkerResourceConfig_cpu
-var WorkerResourceConfig_memory = &sWorkerResourceConfig_memory
-var WorkerResourceConfig_disk = &sWorkerResourceConfig_disk
-var WorkerResourceConfig_diskType = &sWorkerResourceConfig_diskType
+var WorkerResourceConfig = &sefOd
+var WorkerResourceConfig_cpu = &sCS1R
+var WorkerResourceConfig_memory = &shKFp
+var WorkerResourceConfig_disk = &sy5P6
+var WorkerResourceConfig_diskType = &stRA8
 
-var WorkerTypeSpecification = &sWorkerTypeSpecification
-var WorkerTypeSpecification_imageConfiguration = &sWorkerTypeSpecification_imageConfiguration
+var WorkerTypeSpecification = &sX4Ed
+var WorkerTypeSpecification_imageConfiguration = &sxzKa
 
-var WorkerTypeSpecificationInput = &sWorkerTypeSpecificationInput
-var WorkerTypeSpecificationInput_imageConfiguration = &sWorkerTypeSpecificationInput_imageConfiguration
+var WorkerTypeSpecificationInput = &stBaV
+var WorkerTypeSpecificationInput_imageConfiguration = &sLgRY
 
-var _WorkerTypeSpecificationInputMap = &s_WorkerTypeSpecificationInputMap
-var _WorkerTypeSpecificationInputMap_key = &s_WorkerTypeSpecificationInputMap_key
-var _WorkerTypeSpecificationInputMap_value = &s_WorkerTypeSpecificationInputMap_value
+var _WorkerTypeSpecificationInputMap = &siqJh
+var _WorkerTypeSpecificationInputMap_key = &sUeBq
+var _WorkerTypeSpecificationInputMap_value = &sLDwB
 
-var _WorkerTypeSpecificationMap = &s_WorkerTypeSpecificationMap
-var _WorkerTypeSpecificationMap_key = &s_WorkerTypeSpecificationMap_key
-var _WorkerTypeSpecificationMap_value = &s_WorkerTypeSpecificationMap_value
+var _WorkerTypeSpecificationMap = &sD5Nw
+var _WorkerTypeSpecificationMap_key = &sDoqJ
+var _WorkerTypeSpecificationMap_value = &svQZu
 
-var _WorkerTypeString = &s_WorkerTypeString
+var _WorkerTypeString = &sR0cu
 
-var CancelJobRunRequest = &sCancelJobRunRequest
-var CancelJobRunRequest_applicationId = &sCancelJobRunRequest_applicationId
-var CancelJobRunRequest_jobRunId = &sCancelJobRunRequest_jobRunId
-var CancelJobRunRequest_shutdownGracePeriodInSeconds = &sCancelJobRunRequest_shutdownGracePeriodInSeconds
+var CancelJobRunRequest = &smgB8
+var CancelJobRunRequest_applicationId = &sIV4Z
+var CancelJobRunRequest_jobRunId = &sfWSI
+var CancelJobRunRequest_shutdownGracePeriodInSeconds = &snnPz
 
-var CancelJobRunResponse = &sCancelJobRunResponse
-var CancelJobRunResponse_applicationId = &sCancelJobRunResponse_applicationId
-var CancelJobRunResponse_jobRunId = &sCancelJobRunResponse_jobRunId
+var CancelJobRunResponse = &svJxH
+var CancelJobRunResponse_applicationId = &scRDS
+var CancelJobRunResponse_jobRunId = &s0ZUa
 
-var CreateApplicationRequest = &sCreateApplicationRequest
-var CreateApplicationRequest_name = &sCreateApplicationRequest_name
-var CreateApplicationRequest_releaseLabel = &sCreateApplicationRequest_releaseLabel
-var CreateApplicationRequest_type = &sCreateApplicationRequest_type
-var CreateApplicationRequest_clientToken = &sCreateApplicationRequest_clientToken
-var CreateApplicationRequest_initialCapacity = &sCreateApplicationRequest_initialCapacity
-var CreateApplicationRequest_maximumCapacity = &sCreateApplicationRequest_maximumCapacity
-var CreateApplicationRequest_tags = &sCreateApplicationRequest_tags
-var CreateApplicationRequest_autoStartConfiguration = &sCreateApplicationRequest_autoStartConfiguration
-var CreateApplicationRequest_autoStopConfiguration = &sCreateApplicationRequest_autoStopConfiguration
-var CreateApplicationRequest_networkConfiguration = &sCreateApplicationRequest_networkConfiguration
-var CreateApplicationRequest_architecture = &sCreateApplicationRequest_architecture
-var CreateApplicationRequest_imageConfiguration = &sCreateApplicationRequest_imageConfiguration
-var CreateApplicationRequest_workerTypeSpecifications = &sCreateApplicationRequest_workerTypeSpecifications
-var CreateApplicationRequest_runtimeConfiguration = &sCreateApplicationRequest_runtimeConfiguration
-var CreateApplicationRequest_monitoringConfiguration = &sCreateApplicationRequest_monitoringConfiguration
-var CreateApplicationRequest_diskEncryptionConfiguration = &sCreateApplicationRequest_diskEncryptionConfiguration
-var CreateApplicationRequest_interactiveConfiguration = &sCreateApplicationRequest_interactiveConfiguration
-var CreateApplicationRequest_schedulerConfiguration = &sCreateApplicationRequest_schedulerConfiguration
-var CreateApplicationRequest_identityCenterConfiguration = &sCreateApplicationRequest_identityCenterConfiguration
-var CreateApplicationRequest_jobLevelCostAllocationConfiguration = &sCreateApplicationRequest_jobLevelCostAllocationConfiguration
+var CreateApplicationRequest = &sxtqj
+var CreateApplicationRequest_name = &sWN0f
+var CreateApplicationRequest_releaseLabel = &s03vC
+var CreateApplicationRequest_type = &sQpDk
+var CreateApplicationRequest_clientToken = &sshiD
+var CreateApplicationRequest_initialCapacity = &sn4YP
+var CreateApplicationRequest_maximumCapacity = &swVQH
+var CreateApplicationRequest_tags = &sWj5J
+var CreateApplicationRequest_autoStartConfiguration = &svCGM
+var CreateApplicationRequest_autoStopConfiguration = &smrKo
+var CreateApplicationRequest_networkConfiguration = &sMwsQ
+var CreateApplicationRequest_architecture = &sQ0Mo
+var CreateApplicationRequest_imageConfiguration = &s0fLn
+var CreateApplicationRequest_workerTypeSpecifications = &swn86
+var CreateApplicationRequest_runtimeConfiguration = &sjHhp
+var CreateApplicationRequest_monitoringConfiguration = &sFmlw
+var CreateApplicationRequest_diskEncryptionConfiguration = &suK4t
+var CreateApplicationRequest_interactiveConfiguration = &soflf
+var CreateApplicationRequest_schedulerConfiguration = &saPbb
+var CreateApplicationRequest_identityCenterConfiguration = &sbLOI
+var CreateApplicationRequest_jobLevelCostAllocationConfiguration = &sJSGu
 
-var CreateApplicationResponse = &sCreateApplicationResponse
-var CreateApplicationResponse_applicationId = &sCreateApplicationResponse_applicationId
-var CreateApplicationResponse_name = &sCreateApplicationResponse_name
-var CreateApplicationResponse_arn = &sCreateApplicationResponse_arn
+var CreateApplicationResponse = &sRjpK
+var CreateApplicationResponse_applicationId = &shhr0
+var CreateApplicationResponse_name = &soF1S
+var CreateApplicationResponse_arn = &sFE1g
 
-var DeleteApplicationRequest = &sDeleteApplicationRequest
-var DeleteApplicationRequest_applicationId = &sDeleteApplicationRequest_applicationId
+var DeleteApplicationRequest = &sU60K
+var DeleteApplicationRequest_applicationId = &svOfz
 
-var DeleteApplicationResponse = &sDeleteApplicationResponse
+var DeleteApplicationResponse = &shn6N
 
-var GetApplicationRequest = &sGetApplicationRequest
-var GetApplicationRequest_applicationId = &sGetApplicationRequest_applicationId
+var GetApplicationRequest = &sOhYn
+var GetApplicationRequest_applicationId = &sfhA1
 
-var GetApplicationResponse = &sGetApplicationResponse
-var GetApplicationResponse_application = &sGetApplicationResponse_application
+var GetApplicationResponse = &szCWs
+var GetApplicationResponse_application = &sPwuT
 
-var GetDashboardForJobRunRequest = &sGetDashboardForJobRunRequest
-var GetDashboardForJobRunRequest_applicationId = &sGetDashboardForJobRunRequest_applicationId
-var GetDashboardForJobRunRequest_jobRunId = &sGetDashboardForJobRunRequest_jobRunId
-var GetDashboardForJobRunRequest_attempt = &sGetDashboardForJobRunRequest_attempt
-var GetDashboardForJobRunRequest_accessSystemProfileLogs = &sGetDashboardForJobRunRequest_accessSystemProfileLogs
+var GetDashboardForJobRunRequest = &sayqL
+var GetDashboardForJobRunRequest_applicationId = &sRShK
+var GetDashboardForJobRunRequest_jobRunId = &sSPCB
+var GetDashboardForJobRunRequest_attempt = &sIGFJ
+var GetDashboardForJobRunRequest_accessSystemProfileLogs = &sOHdt
 
-var GetDashboardForJobRunResponse = &sGetDashboardForJobRunResponse
-var GetDashboardForJobRunResponse_url = &sGetDashboardForJobRunResponse_url
+var GetDashboardForJobRunResponse = &soXi1
+var GetDashboardForJobRunResponse_url = &sWQG1
 
-var GetJobRunRequest = &sGetJobRunRequest
-var GetJobRunRequest_applicationId = &sGetJobRunRequest_applicationId
-var GetJobRunRequest_jobRunId = &sGetJobRunRequest_jobRunId
-var GetJobRunRequest_attempt = &sGetJobRunRequest_attempt
+var GetJobRunRequest = &s42RN
+var GetJobRunRequest_applicationId = &sjXS1
+var GetJobRunRequest_jobRunId = &syKX5
+var GetJobRunRequest_attempt = &s80ZN
 
-var GetJobRunResponse = &sGetJobRunResponse
-var GetJobRunResponse_jobRun = &sGetJobRunResponse_jobRun
+var GetJobRunResponse = &sTX6F
+var GetJobRunResponse_jobRun = &sQY90
 
-var GetResourceDashboardRequest = &sGetResourceDashboardRequest
-var GetResourceDashboardRequest_applicationId = &sGetResourceDashboardRequest_applicationId
-var GetResourceDashboardRequest_resourceId = &sGetResourceDashboardRequest_resourceId
-var GetResourceDashboardRequest_resourceType = &sGetResourceDashboardRequest_resourceType
-var GetResourceDashboardRequest_accessSystemProfileLogs = &sGetResourceDashboardRequest_accessSystemProfileLogs
-
-var GetResourceDashboardResponse = &sGetResourceDashboardResponse
-var GetResourceDashboardResponse_url = &sGetResourceDashboardResponse_url
-
-var GetSessionEndpointRequest = &sGetSessionEndpointRequest
-var GetSessionEndpointRequest_applicationId = &sGetSessionEndpointRequest_applicationId
-var GetSessionEndpointRequest_sessionId = &sGetSessionEndpointRequest_sessionId
-
-var GetSessionEndpointResponse = &sGetSessionEndpointResponse
-var GetSessionEndpointResponse_applicationId = &sGetSessionEndpointResponse_applicationId
-var GetSessionEndpointResponse_sessionId = &sGetSessionEndpointResponse_sessionId
-var GetSessionEndpointResponse_endpoint = &sGetSessionEndpointResponse_endpoint
-var GetSessionEndpointResponse_authToken = &sGetSessionEndpointResponse_authToken
-var GetSessionEndpointResponse_authTokenExpiresAt = &sGetSessionEndpointResponse_authTokenExpiresAt
-
-var GetSessionRequest = &sGetSessionRequest
-var GetSessionRequest_applicationId = &sGetSessionRequest_applicationId
-var GetSessionRequest_sessionId = &sGetSessionRequest_sessionId
-
-var GetSessionResponse = &sGetSessionResponse
-var GetSessionResponse_session = &sGetSessionResponse_session
+var GetResourceDashboardRequest = &s28xu
+var GetResourceDashboardRequest_applicationId = &sPc9s
+var GetResourceDashboardRequest_resourceId = &s3ZhW
+var GetResourceDashboardRequest_resourceType = &smCxn
+var GetResourceDashboardRequest_accessSystemProfileLogs = &sfB9b
+
+var GetResourceDashboardResponse = &steXV
+var GetResourceDashboardResponse_url = &s1LNk
+
+var GetSessionEndpointRequest = &stsmH
+var GetSessionEndpointRequest_applicationId = &sWLf6
+var GetSessionEndpointRequest_sessionId = &s40CO
+
+var GetSessionEndpointResponse = &sBYnc
+var GetSessionEndpointResponse_applicationId = &s6Qw1
+var GetSessionEndpointResponse_sessionId = &szygu
+var GetSessionEndpointResponse_endpoint = &sd7YQ
+var GetSessionEndpointResponse_authToken = &sITlQ
+var GetSessionEndpointResponse_authTokenExpiresAt = &sIFG6
+
+var GetSessionRequest = &sNEXQ
+var GetSessionRequest_applicationId = &s3933
+var GetSessionRequest_sessionId = &szJiO
+
+var GetSessionResponse = &s1wt8
+var GetSessionResponse_session = &sG7Et
 
-var ListApplicationsRequest = &sListApplicationsRequest
-var ListApplicationsRequest_nextToken = &sListApplicationsRequest_nextToken
-var ListApplicationsRequest_maxResults = &sListApplicationsRequest_maxResults
-var ListApplicationsRequest_states = &sListApplicationsRequest_states
+var ListApplicationsRequest = &slCNQ
+var ListApplicationsRequest_nextToken = &sIrVy
+var ListApplicationsRequest_maxResults = &stAs7
+var ListApplicationsRequest_states = &sEuja
 
-var ListApplicationsResponse = &sListApplicationsResponse
-var ListApplicationsResponse_applications = &sListApplicationsResponse_applications
-var ListApplicationsResponse_nextToken = &sListApplicationsResponse_nextToken
+var ListApplicationsResponse = &sm9f6
+var ListApplicationsResponse_applications = &sDqre
+var ListApplicationsResponse_nextToken = &sdl0T
 
-var ListJobRunAttemptsRequest = &sListJobRunAttemptsRequest
-var ListJobRunAttemptsRequest_applicationId = &sListJobRunAttemptsRequest_applicationId
-var ListJobRunAttemptsRequest_jobRunId = &sListJobRunAttemptsRequest_jobRunId
-var ListJobRunAttemptsRequest_nextToken = &sListJobRunAttemptsRequest_nextToken
-var ListJobRunAttemptsRequest_maxResults = &sListJobRunAttemptsRequest_maxResults
+var ListJobRunAttemptsRequest = &sOHvQ
+var ListJobRunAttemptsRequest_applicationId = &sUz1A
+var ListJobRunAttemptsRequest_jobRunId = &sGY6U
+var ListJobRunAttemptsRequest_nextToken = &s0iSK
+var ListJobRunAttemptsRequest_maxResults = &sRQ9B
 
-var ListJobRunAttemptsResponse = &sListJobRunAttemptsResponse
-var ListJobRunAttemptsResponse_jobRunAttempts = &sListJobRunAttemptsResponse_jobRunAttempts
-var ListJobRunAttemptsResponse_nextToken = &sListJobRunAttemptsResponse_nextToken
-
-var ListJobRunsRequest = &sListJobRunsRequest
-var ListJobRunsRequest_applicationId = &sListJobRunsRequest_applicationId
-var ListJobRunsRequest_nextToken = &sListJobRunsRequest_nextToken
-var ListJobRunsRequest_maxResults = &sListJobRunsRequest_maxResults
-var ListJobRunsRequest_createdAtAfter = &sListJobRunsRequest_createdAtAfter
-var ListJobRunsRequest_createdAtBefore = &sListJobRunsRequest_createdAtBefore
-var ListJobRunsRequest_states = &sListJobRunsRequest_states
-var ListJobRunsRequest_mode = &sListJobRunsRequest_mode
-
-var ListJobRunsResponse = &sListJobRunsResponse
-var ListJobRunsResponse_jobRuns = &sListJobRunsResponse_jobRuns
-var ListJobRunsResponse_nextToken = &sListJobRunsResponse_nextToken
-
-var ListSessionsRequest = &sListSessionsRequest
-var ListSessionsRequest_applicationId = &sListSessionsRequest_applicationId
-var ListSessionsRequest_nextToken = &sListSessionsRequest_nextToken
-var ListSessionsRequest_maxResults = &sListSessionsRequest_maxResults
-var ListSessionsRequest_states = &sListSessionsRequest_states
-var ListSessionsRequest_createdAtAfter = &sListSessionsRequest_createdAtAfter
-var ListSessionsRequest_createdAtBefore = &sListSessionsRequest_createdAtBefore
-
-var ListSessionsResponse = &sListSessionsResponse
-var ListSessionsResponse_sessions = &sListSessionsResponse_sessions
-var ListSessionsResponse_nextToken = &sListSessionsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var StartApplicationRequest = &sStartApplicationRequest
-var StartApplicationRequest_applicationId = &sStartApplicationRequest_applicationId
-
-var StartApplicationResponse = &sStartApplicationResponse
-
-var StartJobRunRequest = &sStartJobRunRequest
-var StartJobRunRequest_applicationId = &sStartJobRunRequest_applicationId
-var StartJobRunRequest_clientToken = &sStartJobRunRequest_clientToken
-var StartJobRunRequest_executionRoleArn = &sStartJobRunRequest_executionRoleArn
-var StartJobRunRequest_executionIamPolicy = &sStartJobRunRequest_executionIamPolicy
-var StartJobRunRequest_jobDriver = &sStartJobRunRequest_jobDriver
-var StartJobRunRequest_configurationOverrides = &sStartJobRunRequest_configurationOverrides
-var StartJobRunRequest_tags = &sStartJobRunRequest_tags
-var StartJobRunRequest_executionTimeoutMinutes = &sStartJobRunRequest_executionTimeoutMinutes
-var StartJobRunRequest_name = &sStartJobRunRequest_name
-var StartJobRunRequest_mode = &sStartJobRunRequest_mode
-var StartJobRunRequest_retryPolicy = &sStartJobRunRequest_retryPolicy
-var StartJobRunRequest_flexExecution = &sStartJobRunRequest_flexExecution
-
-var StartJobRunResponse = &sStartJobRunResponse
-var StartJobRunResponse_applicationId = &sStartJobRunResponse_applicationId
-var StartJobRunResponse_jobRunId = &sStartJobRunResponse_jobRunId
-var StartJobRunResponse_arn = &sStartJobRunResponse_arn
-
-var StartSessionRequest = &sStartSessionRequest
-var StartSessionRequest_applicationId = &sStartSessionRequest_applicationId
-var StartSessionRequest_clientToken = &sStartSessionRequest_clientToken
-var StartSessionRequest_executionRoleArn = &sStartSessionRequest_executionRoleArn
-var StartSessionRequest_configurationOverrides = &sStartSessionRequest_configurationOverrides
-var StartSessionRequest_tags = &sStartSessionRequest_tags
-var StartSessionRequest_idleTimeoutMinutes = &sStartSessionRequest_idleTimeoutMinutes
-var StartSessionRequest_name = &sStartSessionRequest_name
-
-var StartSessionResponse = &sStartSessionResponse
-var StartSessionResponse_applicationId = &sStartSessionResponse_applicationId
-var StartSessionResponse_sessionId = &sStartSessionResponse_sessionId
-var StartSessionResponse_arn = &sStartSessionResponse_arn
-
-var StopApplicationRequest = &sStopApplicationRequest
-var StopApplicationRequest_applicationId = &sStopApplicationRequest_applicationId
-
-var StopApplicationResponse = &sStopApplicationResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var TerminateSessionRequest = &sTerminateSessionRequest
-var TerminateSessionRequest_applicationId = &sTerminateSessionRequest_applicationId
-var TerminateSessionRequest_sessionId = &sTerminateSessionRequest_sessionId
-
-var TerminateSessionResponse = &sTerminateSessionResponse
-var TerminateSessionResponse_applicationId = &sTerminateSessionResponse_applicationId
-var TerminateSessionResponse_sessionId = &sTerminateSessionResponse_sessionId
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateApplicationRequest = &sUpdateApplicationRequest
-var UpdateApplicationRequest_applicationId = &sUpdateApplicationRequest_applicationId
-var UpdateApplicationRequest_clientToken = &sUpdateApplicationRequest_clientToken
-var UpdateApplicationRequest_initialCapacity = &sUpdateApplicationRequest_initialCapacity
-var UpdateApplicationRequest_maximumCapacity = &sUpdateApplicationRequest_maximumCapacity
-var UpdateApplicationRequest_autoStartConfiguration = &sUpdateApplicationRequest_autoStartConfiguration
-var UpdateApplicationRequest_autoStopConfiguration = &sUpdateApplicationRequest_autoStopConfiguration
-var UpdateApplicationRequest_networkConfiguration = &sUpdateApplicationRequest_networkConfiguration
-var UpdateApplicationRequest_architecture = &sUpdateApplicationRequest_architecture
-var UpdateApplicationRequest_imageConfiguration = &sUpdateApplicationRequest_imageConfiguration
-var UpdateApplicationRequest_workerTypeSpecifications = &sUpdateApplicationRequest_workerTypeSpecifications
-var UpdateApplicationRequest_interactiveConfiguration = &sUpdateApplicationRequest_interactiveConfiguration
-var UpdateApplicationRequest_releaseLabel = &sUpdateApplicationRequest_releaseLabel
-var UpdateApplicationRequest_runtimeConfiguration = &sUpdateApplicationRequest_runtimeConfiguration
-var UpdateApplicationRequest_monitoringConfiguration = &sUpdateApplicationRequest_monitoringConfiguration
-var UpdateApplicationRequest_diskEncryptionConfiguration = &sUpdateApplicationRequest_diskEncryptionConfiguration
-var UpdateApplicationRequest_schedulerConfiguration = &sUpdateApplicationRequest_schedulerConfiguration
-var UpdateApplicationRequest_identityCenterConfiguration = &sUpdateApplicationRequest_identityCenterConfiguration
-var UpdateApplicationRequest_jobLevelCostAllocationConfiguration = &sUpdateApplicationRequest_jobLevelCostAllocationConfiguration
-
-var UpdateApplicationResponse = &sUpdateApplicationResponse
-var UpdateApplicationResponse_application = &sUpdateApplicationResponse_application
-
-var AwsToledoWebService = &smithy.ServiceSchema{Schema: &s_AwsToledoWebService, Version: "2021-07-13"}
+var ListJobRunAttemptsResponse = &siTc9
+var ListJobRunAttemptsResponse_jobRunAttempts = &s0eUD
+var ListJobRunAttemptsResponse_nextToken = &sM7od
+
+var ListJobRunsRequest = &sF2oG
+var ListJobRunsRequest_applicationId = &sQl8F
+var ListJobRunsRequest_nextToken = &sdvR6
+var ListJobRunsRequest_maxResults = &ssTdM
+var ListJobRunsRequest_createdAtAfter = &skFSc
+var ListJobRunsRequest_createdAtBefore = &s1743
+var ListJobRunsRequest_states = &spn6w
+var ListJobRunsRequest_mode = &sm1Jm
+
+var ListJobRunsResponse = &sDvCX
+var ListJobRunsResponse_jobRuns = &sQ1Dr
+var ListJobRunsResponse_nextToken = &sBzGI
+
+var ListSessionsRequest = &sKRoi
+var ListSessionsRequest_applicationId = &skQx6
+var ListSessionsRequest_nextToken = &sJJUr
+var ListSessionsRequest_maxResults = &sdMrb
+var ListSessionsRequest_states = &slQzQ
+var ListSessionsRequest_createdAtAfter = &s7CPA
+var ListSessionsRequest_createdAtBefore = &sjrkz
+
+var ListSessionsResponse = &sB541
+var ListSessionsResponse_sessions = &sM0jB
+var ListSessionsResponse_nextToken = &s2Z79
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var StartApplicationRequest = &s8wGq
+var StartApplicationRequest_applicationId = &sbcUz
+
+var StartApplicationResponse = &sn6Zq
+
+var StartJobRunRequest = &sdsUg
+var StartJobRunRequest_applicationId = &sfRyu
+var StartJobRunRequest_clientToken = &sNdPS
+var StartJobRunRequest_executionRoleArn = &sjFTV
+var StartJobRunRequest_executionIamPolicy = &sKPDz
+var StartJobRunRequest_jobDriver = &sJeuJ
+var StartJobRunRequest_configurationOverrides = &sTHFV
+var StartJobRunRequest_tags = &sss1S
+var StartJobRunRequest_executionTimeoutMinutes = &sF7dc
+var StartJobRunRequest_name = &ssC90
+var StartJobRunRequest_mode = &sWfFR
+var StartJobRunRequest_retryPolicy = &sn8ko
+var StartJobRunRequest_flexExecution = &sLafB
+
+var StartJobRunResponse = &sScDN
+var StartJobRunResponse_applicationId = &sbtLN
+var StartJobRunResponse_jobRunId = &sIaiG
+var StartJobRunResponse_arn = &s6GhF
+
+var StartSessionRequest = &szx6H
+var StartSessionRequest_applicationId = &saE55
+var StartSessionRequest_clientToken = &syJaT
+var StartSessionRequest_executionRoleArn = &saLtq
+var StartSessionRequest_configurationOverrides = &s3Kvo
+var StartSessionRequest_tags = &spJJt
+var StartSessionRequest_idleTimeoutMinutes = &sIKrO
+var StartSessionRequest_name = &s5cOj
+
+var StartSessionResponse = &sVHzt
+var StartSessionResponse_applicationId = &s1MDN
+var StartSessionResponse_sessionId = &s0VJw
+var StartSessionResponse_arn = &sLMYU
+
+var StopApplicationRequest = &sA1qs
+var StopApplicationRequest_applicationId = &shQL6
+
+var StopApplicationResponse = &sXo0l
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var TerminateSessionRequest = &sid73
+var TerminateSessionRequest_applicationId = &sRITO
+var TerminateSessionRequest_sessionId = &sQu1L
+
+var TerminateSessionResponse = &s223s
+var TerminateSessionResponse_applicationId = &s32Oo
+var TerminateSessionResponse_sessionId = &svbmz
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateApplicationRequest = &sS3Ed
+var UpdateApplicationRequest_applicationId = &swZlE
+var UpdateApplicationRequest_clientToken = &sc1yD
+var UpdateApplicationRequest_initialCapacity = &svi1x
+var UpdateApplicationRequest_maximumCapacity = &sejjf
+var UpdateApplicationRequest_autoStartConfiguration = &sZlOe
+var UpdateApplicationRequest_autoStopConfiguration = &sbsb0
+var UpdateApplicationRequest_networkConfiguration = &s1xnp
+var UpdateApplicationRequest_architecture = &sModi
+var UpdateApplicationRequest_imageConfiguration = &sMMV1
+var UpdateApplicationRequest_workerTypeSpecifications = &sUUyF
+var UpdateApplicationRequest_interactiveConfiguration = &smLtl
+var UpdateApplicationRequest_releaseLabel = &salTq
+var UpdateApplicationRequest_runtimeConfiguration = &sz8pT
+var UpdateApplicationRequest_monitoringConfiguration = &sjCrW
+var UpdateApplicationRequest_diskEncryptionConfiguration = &sducQ
+var UpdateApplicationRequest_schedulerConfiguration = &szxCE
+var UpdateApplicationRequest_identityCenterConfiguration = &s9E1d
+var UpdateApplicationRequest_jobLevelCostAllocationConfiguration = &sQsd7
+
+var UpdateApplicationResponse = &s2lom
+var UpdateApplicationResponse_application = &snUmn
+
+var AwsToledoWebService = &smithy.ServiceSchema{Schema: &sST6k, Version: "2021-07-13"}

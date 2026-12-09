@@ -7,840 +7,764 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eDescribeReportCreation                        smithy.SchemaExtensions
-	eGetComplianceSummary                          smithy.SchemaExtensions
-	eGetResources                                  smithy.SchemaExtensions
-	eGetTagKeys                                    smithy.SchemaExtensions
-	eGetTagValues                                  smithy.SchemaExtensions
-	eListRequiredTags                              smithy.SchemaExtensions
-	eStartReportCreation                           smithy.SchemaExtensions
-	eTagResources                                  smithy.SchemaExtensions
-	eUntagResources                                smithy.SchemaExtensions
-	e_ResourceGroupsTaggingAPI_20170126            smithy.SchemaExtensions
-	e_AmazonResourceType                           smithy.SchemaExtensions
-	e_CloudFormationResourceType                   smithy.SchemaExtensions
-	e_CloudFormationResourceTypes                  smithy.SchemaExtensions
-	e_CloudFormationResourceTypes_member           smithy.SchemaExtensions
-	eComplianceDetails                             smithy.SchemaExtensions
-	eComplianceDetails_NoncompliantKeys            smithy.SchemaExtensions
-	eComplianceDetails_KeysWithNoncompliantValues  smithy.SchemaExtensions
-	eComplianceDetails_MissingTagKeys              smithy.SchemaExtensions
-	eComplianceDetails_ComplianceStatus            smithy.SchemaExtensions
-	e_ComplianceStatus                             smithy.SchemaExtensions
-	eConcurrentModificationException               smithy.SchemaExtensions
-	eConcurrentModificationException_Message       smithy.SchemaExtensions
-	eConstraintViolationException                  smithy.SchemaExtensions
-	eConstraintViolationException_Message          smithy.SchemaExtensions
-	eErrorCode                                     smithy.SchemaExtensions
-	eErrorCode_INTERNAL_SERVICE_EXCEPTION          smithy.SchemaExtensions
-	eErrorCode_INVALID_PARAMETER_EXCEPTION         smithy.SchemaExtensions
-	e_ErrorMessage                                 smithy.SchemaExtensions
-	e_ExceptionMessage                             smithy.SchemaExtensions
-	e_ExcludeCompliantResources                    smithy.SchemaExtensions
-	e_FailedResourcesMap                           smithy.SchemaExtensions
-	e_FailedResourcesMap_key                       smithy.SchemaExtensions
-	e_FailedResourcesMap_value                     smithy.SchemaExtensions
-	eFailureInfo                                   smithy.SchemaExtensions
-	eFailureInfo_StatusCode                        smithy.SchemaExtensions
-	eFailureInfo_ErrorCode                         smithy.SchemaExtensions
-	eFailureInfo_ErrorMessage                      smithy.SchemaExtensions
-	e_GroupBy                                      smithy.SchemaExtensions
-	e_GroupBy_member                               smithy.SchemaExtensions
-	eGroupByAttribute                              smithy.SchemaExtensions
-	eGroupByAttribute_TARGET_ID                    smithy.SchemaExtensions
-	eGroupByAttribute_REGION                       smithy.SchemaExtensions
-	eGroupByAttribute_RESOURCE_TYPE                smithy.SchemaExtensions
-	e_IncludeComplianceDetails                     smithy.SchemaExtensions
-	eInternalServiceException                      smithy.SchemaExtensions
-	eInternalServiceException_Message              smithy.SchemaExtensions
-	eInvalidParameterException                     smithy.SchemaExtensions
-	eInvalidParameterException_Message             smithy.SchemaExtensions
-	e_LastUpdated                                  smithy.SchemaExtensions
-	e_MaxResultsForListRequiredTags                smithy.SchemaExtensions
-	e_MaxResultsGetComplianceSummary               smithy.SchemaExtensions
-	e_NonCompliantResources                        smithy.SchemaExtensions
-	e_PaginationToken                              smithy.SchemaExtensions
-	ePaginationTokenExpiredException               smithy.SchemaExtensions
-	ePaginationTokenExpiredException_Message       smithy.SchemaExtensions
-	e_Region                                       smithy.SchemaExtensions
-	e_RegionFilterList                             smithy.SchemaExtensions
-	e_RegionFilterList_member                      smithy.SchemaExtensions
-	e_ReportingTagKeys                             smithy.SchemaExtensions
-	e_ReportingTagKeys_member                      smithy.SchemaExtensions
-	eRequiredTag                                   smithy.SchemaExtensions
-	eRequiredTag_ResourceType                      smithy.SchemaExtensions
-	eRequiredTag_CloudFormationResourceTypes       smithy.SchemaExtensions
-	eRequiredTag_ReportingTagKeys                  smithy.SchemaExtensions
-	e_RequiredTagsForListRequiredTags              smithy.SchemaExtensions
-	e_RequiredTagsForListRequiredTags_member       smithy.SchemaExtensions
-	e_ResourceARN                                  smithy.SchemaExtensions
-	e_ResourceARNListForGet                        smithy.SchemaExtensions
-	e_ResourceARNListForGet_member                 smithy.SchemaExtensions
-	e_ResourceARNListForTagUntag                   smithy.SchemaExtensions
-	e_ResourceARNListForTagUntag_member            smithy.SchemaExtensions
-	e_ResourcesPerPage                             smithy.SchemaExtensions
-	eResourceTagMapping                            smithy.SchemaExtensions
-	eResourceTagMapping_ResourceARN                smithy.SchemaExtensions
-	eResourceTagMapping_Tags                       smithy.SchemaExtensions
-	eResourceTagMapping_ComplianceDetails          smithy.SchemaExtensions
-	e_ResourceTagMappingList                       smithy.SchemaExtensions
-	e_ResourceTagMappingList_member                smithy.SchemaExtensions
-	e_ResourceType                                 smithy.SchemaExtensions
-	e_ResourceTypeFilterList                       smithy.SchemaExtensions
-	e_ResourceTypeFilterList_member                smithy.SchemaExtensions
-	e_S3Bucket                                     smithy.SchemaExtensions
-	e_S3Location                                   smithy.SchemaExtensions
-	e_StartDate                                    smithy.SchemaExtensions
-	e_Status                                       smithy.SchemaExtensions
-	e_StatusCode                                   smithy.SchemaExtensions
-	eSummary                                       smithy.SchemaExtensions
-	eSummary_LastUpdated                           smithy.SchemaExtensions
-	eSummary_TargetId                              smithy.SchemaExtensions
-	eSummary_TargetIdType                          smithy.SchemaExtensions
-	eSummary_Region                                smithy.SchemaExtensions
-	eSummary_ResourceType                          smithy.SchemaExtensions
-	eSummary_NonCompliantResources                 smithy.SchemaExtensions
-	e_SummaryList                                  smithy.SchemaExtensions
-	e_SummaryList_member                           smithy.SchemaExtensions
-	eTag                                           smithy.SchemaExtensions
-	eTag_Key                                       smithy.SchemaExtensions
-	eTag_Value                                     smithy.SchemaExtensions
-	eTagFilter                                     smithy.SchemaExtensions
-	eTagFilter_Key                                 smithy.SchemaExtensions
-	eTagFilter_Values                              smithy.SchemaExtensions
-	e_TagFilterList                                smithy.SchemaExtensions
-	e_TagFilterList_member                         smithy.SchemaExtensions
-	e_TagKey                                       smithy.SchemaExtensions
-	e_TagKeyFilterList                             smithy.SchemaExtensions
-	e_TagKeyFilterList_member                      smithy.SchemaExtensions
-	e_TagKeyList                                   smithy.SchemaExtensions
-	e_TagKeyList_member                            smithy.SchemaExtensions
-	e_TagKeyListForUntag                           smithy.SchemaExtensions
-	e_TagKeyListForUntag_member                    smithy.SchemaExtensions
-	e_TagList                                      smithy.SchemaExtensions
-	e_TagList_member                               smithy.SchemaExtensions
-	e_TagMap                                       smithy.SchemaExtensions
-	e_TagMap_key                                   smithy.SchemaExtensions
-	e_TagMap_value                                 smithy.SchemaExtensions
-	e_TagsPerPage                                  smithy.SchemaExtensions
-	e_TagValue                                     smithy.SchemaExtensions
-	e_TagValueList                                 smithy.SchemaExtensions
-	e_TagValueList_member                          smithy.SchemaExtensions
-	e_TagValuesOutputList                          smithy.SchemaExtensions
-	e_TagValuesOutputList_member                   smithy.SchemaExtensions
-	e_TargetId                                     smithy.SchemaExtensions
-	e_TargetIdFilterList                           smithy.SchemaExtensions
-	e_TargetIdFilterList_member                    smithy.SchemaExtensions
-	eTargetIdType                                  smithy.SchemaExtensions
-	eTargetIdType_ACCOUNT                          smithy.SchemaExtensions
-	eTargetIdType_OU                               smithy.SchemaExtensions
-	eTargetIdType_ROOT                             smithy.SchemaExtensions
-	eThrottledException                            smithy.SchemaExtensions
-	eThrottledException_Message                    smithy.SchemaExtensions
-	eDescribeReportCreationInput                   smithy.SchemaExtensions
-	eDescribeReportCreationOutput                  smithy.SchemaExtensions
-	eDescribeReportCreationOutput_Status           smithy.SchemaExtensions
-	eDescribeReportCreationOutput_S3Location       smithy.SchemaExtensions
-	eDescribeReportCreationOutput_StartDate        smithy.SchemaExtensions
-	eDescribeReportCreationOutput_ErrorMessage     smithy.SchemaExtensions
-	eGetComplianceSummaryInput                     smithy.SchemaExtensions
-	eGetComplianceSummaryInput_TargetIdFilters     smithy.SchemaExtensions
-	eGetComplianceSummaryInput_RegionFilters       smithy.SchemaExtensions
-	eGetComplianceSummaryInput_ResourceTypeFilters smithy.SchemaExtensions
-	eGetComplianceSummaryInput_TagKeyFilters       smithy.SchemaExtensions
-	eGetComplianceSummaryInput_GroupBy             smithy.SchemaExtensions
-	eGetComplianceSummaryInput_MaxResults          smithy.SchemaExtensions
-	eGetComplianceSummaryInput_PaginationToken     smithy.SchemaExtensions
-	eGetComplianceSummaryOutput                    smithy.SchemaExtensions
-	eGetComplianceSummaryOutput_SummaryList        smithy.SchemaExtensions
-	eGetComplianceSummaryOutput_PaginationToken    smithy.SchemaExtensions
-	eGetResourcesInput                             smithy.SchemaExtensions
-	eGetResourcesInput_PaginationToken             smithy.SchemaExtensions
-	eGetResourcesInput_TagFilters                  smithy.SchemaExtensions
-	eGetResourcesInput_ResourcesPerPage            smithy.SchemaExtensions
-	eGetResourcesInput_TagsPerPage                 smithy.SchemaExtensions
-	eGetResourcesInput_ResourceTypeFilters         smithy.SchemaExtensions
-	eGetResourcesInput_IncludeComplianceDetails    smithy.SchemaExtensions
-	eGetResourcesInput_ExcludeCompliantResources   smithy.SchemaExtensions
-	eGetResourcesInput_ResourceARNList             smithy.SchemaExtensions
-	eGetResourcesOutput                            smithy.SchemaExtensions
-	eGetResourcesOutput_PaginationToken            smithy.SchemaExtensions
-	eGetResourcesOutput_ResourceTagMappingList     smithy.SchemaExtensions
-	eGetTagKeysInput                               smithy.SchemaExtensions
-	eGetTagKeysInput_PaginationToken               smithy.SchemaExtensions
-	eGetTagKeysOutput                              smithy.SchemaExtensions
-	eGetTagKeysOutput_PaginationToken              smithy.SchemaExtensions
-	eGetTagKeysOutput_TagKeys                      smithy.SchemaExtensions
-	eGetTagValuesInput                             smithy.SchemaExtensions
-	eGetTagValuesInput_PaginationToken             smithy.SchemaExtensions
-	eGetTagValuesInput_Key                         smithy.SchemaExtensions
-	eGetTagValuesOutput                            smithy.SchemaExtensions
-	eGetTagValuesOutput_PaginationToken            smithy.SchemaExtensions
-	eGetTagValuesOutput_TagValues                  smithy.SchemaExtensions
-	eListRequiredTagsInput                         smithy.SchemaExtensions
-	eListRequiredTagsInput_NextToken               smithy.SchemaExtensions
-	eListRequiredTagsInput_MaxResults              smithy.SchemaExtensions
-	eListRequiredTagsOutput                        smithy.SchemaExtensions
-	eListRequiredTagsOutput_RequiredTags           smithy.SchemaExtensions
-	eListRequiredTagsOutput_NextToken              smithy.SchemaExtensions
-	eStartReportCreationInput                      smithy.SchemaExtensions
-	eStartReportCreationInput_S3Bucket             smithy.SchemaExtensions
-	eStartReportCreationOutput                     smithy.SchemaExtensions
-	eTagResourcesInput                             smithy.SchemaExtensions
-	eTagResourcesInput_ResourceARNList             smithy.SchemaExtensions
-	eTagResourcesInput_Tags                        smithy.SchemaExtensions
-	eTagResourcesOutput                            smithy.SchemaExtensions
-	eTagResourcesOutput_FailedResourcesMap         smithy.SchemaExtensions
-	eUntagResourcesInput                           smithy.SchemaExtensions
-	eUntagResourcesInput_ResourceARNList           smithy.SchemaExtensions
-	eUntagResourcesInput_TagKeys                   smithy.SchemaExtensions
-	eUntagResourcesOutput                          smithy.SchemaExtensions
-	eUntagResourcesOutput_FailedResourcesMap       smithy.SchemaExtensions
+const ns = "com.amazonaws.resourcegroupstaggingapi"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iDescribeReportCreation             = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "DescribeReportCreation"}
-	iGetComplianceSummary               = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GetComplianceSummary"}
-	iGetResources                       = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GetResources"}
-	iGetTagKeys                         = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GetTagKeys"}
-	iGetTagValues                       = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GetTagValues"}
-	iListRequiredTags                   = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ListRequiredTags"}
-	iStartReportCreation                = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "StartReportCreation"}
-	iTagResources                       = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagResources"}
-	iUntagResources                     = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "UntagResources"}
-	i_ResourceGroupsTaggingAPI_20170126 = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ResourceGroupsTaggingAPI_20170126"}
-	i_AmazonResourceType                = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "AmazonResourceType"}
-	i_CloudFormationResourceType        = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "CloudFormationResourceType"}
-	i_CloudFormationResourceTypes       = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "CloudFormationResourceTypes"}
-	iComplianceDetails                  = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ComplianceDetails"}
-	i_ComplianceStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ComplianceStatus"}
-	iConcurrentModificationException    = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ConcurrentModificationException"}
-	iConstraintViolationException       = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ConstraintViolationException"}
-	iErrorCode                          = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ErrorCode"}
-	i_ErrorMessage                      = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ErrorMessage"}
-	i_ExceptionMessage                  = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ExceptionMessage"}
-	i_ExcludeCompliantResources         = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ExcludeCompliantResources"}
-	i_FailedResourcesMap                = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "FailedResourcesMap"}
-	iFailureInfo                        = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "FailureInfo"}
-	i_GroupBy                           = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GroupBy"}
-	iGroupByAttribute                   = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GroupByAttribute"}
-	i_IncludeComplianceDetails          = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "IncludeComplianceDetails"}
-	iInternalServiceException           = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "InternalServiceException"}
-	iInvalidParameterException          = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "InvalidParameterException"}
-	i_LastUpdated                       = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "LastUpdated"}
-	i_MaxResultsForListRequiredTags     = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "MaxResultsForListRequiredTags"}
-	i_MaxResultsGetComplianceSummary    = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "MaxResultsGetComplianceSummary"}
-	i_NonCompliantResources             = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "NonCompliantResources"}
-	i_PaginationToken                   = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "PaginationToken"}
-	iPaginationTokenExpiredException    = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "PaginationTokenExpiredException"}
-	i_Region                            = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "Region"}
-	i_RegionFilterList                  = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "RegionFilterList"}
-	i_ReportingTagKeys                  = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ReportingTagKeys"}
-	iRequiredTag                        = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "RequiredTag"}
-	i_RequiredTagsForListRequiredTags   = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "RequiredTagsForListRequiredTags"}
-	i_ResourceARN                       = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ResourceARN"}
-	i_ResourceARNListForGet             = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ResourceARNListForGet"}
-	i_ResourceARNListForTagUntag        = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ResourceARNListForTagUntag"}
-	i_ResourcesPerPage                  = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ResourcesPerPage"}
-	iResourceTagMapping                 = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ResourceTagMapping"}
-	i_ResourceTagMappingList            = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ResourceTagMappingList"}
-	i_ResourceType                      = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ResourceType"}
-	i_ResourceTypeFilterList            = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ResourceTypeFilterList"}
-	i_S3Bucket                          = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "S3Bucket"}
-	i_S3Location                        = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "S3Location"}
-	i_StartDate                         = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "StartDate"}
-	i_Status                            = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "Status"}
-	i_StatusCode                        = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "StatusCode"}
-	iSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "Summary"}
-	i_SummaryList                       = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "SummaryList"}
-	iTag                                = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "Tag"}
-	iTagFilter                          = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagFilter"}
-	i_TagFilterList                     = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagFilterList"}
-	i_TagKey                            = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagKey"}
-	i_TagKeyFilterList                  = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagKeyFilterList"}
-	i_TagKeyList                        = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagKeyList"}
-	i_TagKeyListForUntag                = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagKeyListForUntag"}
-	i_TagList                           = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagList"}
-	i_TagMap                            = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagMap"}
-	i_TagsPerPage                       = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagsPerPage"}
-	i_TagValue                          = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagValue"}
-	i_TagValueList                      = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagValueList"}
-	i_TagValuesOutputList               = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagValuesOutputList"}
-	i_TargetId                          = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TargetId"}
-	i_TargetIdFilterList                = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TargetIdFilterList"}
-	iTargetIdType                       = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TargetIdType"}
-	iThrottledException                 = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ThrottledException"}
-	iDescribeReportCreationInput        = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "DescribeReportCreationInput"}
-	iDescribeReportCreationOutput       = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "DescribeReportCreationOutput"}
-	iGetComplianceSummaryInput          = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GetComplianceSummaryInput"}
-	iGetComplianceSummaryOutput         = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GetComplianceSummaryOutput"}
-	iGetResourcesInput                  = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GetResourcesInput"}
-	iGetResourcesOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GetResourcesOutput"}
-	iGetTagKeysInput                    = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GetTagKeysInput"}
-	iGetTagKeysOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GetTagKeysOutput"}
-	iGetTagValuesInput                  = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GetTagValuesInput"}
-	iGetTagValuesOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "GetTagValuesOutput"}
-	iListRequiredTagsInput              = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ListRequiredTagsInput"}
-	iListRequiredTagsOutput             = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "ListRequiredTagsOutput"}
-	iStartReportCreationInput           = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "StartReportCreationInput"}
-	iStartReportCreationOutput          = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "StartReportCreationOutput"}
-	iTagResourcesInput                  = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagResourcesInput"}
-	iTagResourcesOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "TagResourcesOutput"}
-	iUntagResourcesInput                = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "UntagResourcesInput"}
-	iUntagResourcesOutput               = smithy.ShapeName{Namespace: "com.amazonaws.resourcegroupstaggingapi", Name: "UntagResourcesOutput"}
-	pUnit                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var ey5PT,
+	ezdAS,
+	eGD0o,
+	eDFke,
+	eiYWM,
+	eSqiL,
+	eJeaX,
+	eTpPm,
+	eH445,
+	eifxQ,
+	eLcuA,
+	ejCKa,
+	eifDF, eydf3,
+	euicp, eg51I, e1fUx, eiqOA, eQeG7,
+	e0Ins,
+	eXhbY, eBycr,
+	ejRAZ, el1DB,
+	eqfQd, enIFM, eV2Zm,
+	euPT3,
+	e9iqi,
+	ei8wc,
+	esXkf, eFejr, e4s9N,
+	eq4bD, e5uvl, eN5Sg, eDrot,
+	ehNHv, ejjdz,
+	edYNM, euVW8, eGQ5a, eOvUI,
+	eHSpp,
+	eyoPS, eJENV,
+	eYGNY, elPnG,
+	eMZ75,
+	epVmq,
+	eDScM,
+	e8cFn,
+	eMfLZ,
+	ejCXX, e3yXL,
+	esvEb,
+	ei8sC, edNBK,
+	eVdIS, exS3B,
+	emsU2, etPzB, eISbP, euijL,
+	eNj5Q, eTcms,
+	eOvvl,
+	eL91T, emnX4,
+	eXDTI, eCCkE,
+	en3BP,
+	ecBs2, exKtW, ep59a, eOHIX,
+	eQirz, eYdVq,
+	egfo9,
+	enfLD, e4nT0,
+	eQbiU,
+	eJu0v,
+	eVg2d,
+	eMUhg,
+	eQ7cK,
+	ecUw1, eCnec, eDNKs, eZAeD, eeyrJ, eNWtn, ebaco,
+	eDmKh, e95Rz,
+	e40B7, etmIz, eevSQ,
+	eANKQ, e4PXP, eOSLD,
+	eEakF, eKu8P,
+	enU9A,
+	eHuY8, eRqiA,
+	eB7IJ, euv5f,
+	eGXnJ, eQpEX,
+	evT8A, euvtv,
+	e3suJ, eKVhH, eC7qN,
+	eeoS4,
+	eH8rv,
+	eW9jq, exSCJ,
+	eOF2r, ezNJ2,
+	eIs3n,
+	exguO, eK7cv,
+	ePPjt, eApVZ, ej21U, euHEX,
+	ejtTP, eAFfv,
+	ehq2e,
+	es3Vf, eSvp5, eku4S, eU3Na, eYLg5,
+	eRwPa, eeyJU, eaQ7i, e7yll, e0WtD, eqJyQ, e3tmk, eMTGZ,
+	eGzb1, e0YyB, e0UMZ,
+	e0wwC, eT0o6, eTrKb, eDwvD, et7Ru, ez09L, eNT1L, eV9F3, eTwvy,
+	ebzqV, eBrOg, ePE9s,
+	eHVRR, eQRDR,
+	enkcp, ejBth, esiR6,
+	esA44, euVWF, evl2b,
+	e8ICa, eeYhf, ehi4x,
+	ePqGr, e35ln, elXh5,
+	e3y47, eaonH, eGacj,
+	eKYt4, eKcWa,
+	eLy4I,
+	enLKM, eITrk, eK9Pn,
+	eLShX, eAcnK,
+	eTlH5, e56EB, ex7bs,
+	eGQ4Q, eTL49 smithy.SchemaExtensions
+
+var iy5PT = n("DescribeReportCreation")
+var izdAS = n("GetComplianceSummary")
+var iGD0o = n("GetResources")
+var iDFke = n("GetTagKeys")
+var iiYWM = n("GetTagValues")
+var iSqiL = n("ListRequiredTags")
+var iJeaX = n("StartReportCreation")
+var iTpPm = n("TagResources")
+var iH445 = n("UntagResources")
+var iifxQ = n("ResourceGroupsTaggingAPI_20170126")
+var iLcuA = n("AmazonResourceType")
+var ijCKa = n("CloudFormationResourceType")
+var iifDF = n("CloudFormationResourceTypes")
+var iuicp = n("ComplianceDetails")
+var i0Ins = n("ComplianceStatus")
+var iXhbY = n("ConcurrentModificationException")
+var ijRAZ = n("ConstraintViolationException")
+var iqfQd = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var i9iqi = n("ExceptionMessage")
+var ii8wc = n("ExcludeCompliantResources")
+var isXkf = n("FailedResourcesMap")
+var iq4bD = n("FailureInfo")
+var ihNHv = n("GroupBy")
+var idYNM = n("GroupByAttribute")
+var iHSpp = n("IncludeComplianceDetails")
+var iyoPS = n("InternalServiceException")
+var iYGNY = n("InvalidParameterException")
+var iMZ75 = n("LastUpdated")
+var ipVmq = n("MaxResultsForListRequiredTags")
+var iDScM = n("MaxResultsGetComplianceSummary")
+var i8cFn = n("NonCompliantResources")
+var iMfLZ = n("PaginationToken")
+var ijCXX = n("PaginationTokenExpiredException")
+var isvEb = n("Region")
+var ii8sC = n("RegionFilterList")
+var iVdIS = n("ReportingTagKeys")
+var imsU2 = n("RequiredTag")
+var iNj5Q = n("RequiredTagsForListRequiredTags")
+var iOvvl = n("ResourceARN")
+var iL91T = n("ResourceARNListForGet")
+var iXDTI = n("ResourceARNListForTagUntag")
+var in3BP = n("ResourcesPerPage")
+var icBs2 = n("ResourceTagMapping")
+var iQirz = n("ResourceTagMappingList")
+var igfo9 = n("ResourceType")
+var infLD = n("ResourceTypeFilterList")
+var iQbiU = n("S3Bucket")
+var iJu0v = n("S3Location")
+var iVg2d = n("StartDate")
+var iMUhg = n("Status")
+var iQ7cK = n("StatusCode")
+var icUw1 = n("Summary")
+var iDmKh = n("SummaryList")
+var i40B7 = n("Tag")
+var iANKQ = n("TagFilter")
+var iEakF = n("TagFilterList")
+var inU9A = n("TagKey")
+var iHuY8 = n("TagKeyFilterList")
+var iB7IJ = n("TagKeyList")
+var iGXnJ = n("TagKeyListForUntag")
+var ivT8A = n("TagList")
+var i3suJ = n("TagMap")
+var ieoS4 = n("TagsPerPage")
+var iH8rv = n("TagValue")
+var iW9jq = n("TagValueList")
+var iOF2r = n("TagValuesOutputList")
+var iIs3n = n("TargetId")
+var ixguO = n("TargetIdFilterList")
+var iPPjt = n("TargetIdType")
+var ijtTP = n("ThrottledException")
+var ihq2e = n("DescribeReportCreationInput")
+var is3Vf = n("DescribeReportCreationOutput")
+var iRwPa = n("GetComplianceSummaryInput")
+var iGzb1 = n("GetComplianceSummaryOutput")
+var i0wwC = n("GetResourcesInput")
+var ibzqV = n("GetResourcesOutput")
+var iHVRR = n("GetTagKeysInput")
+var inkcp = n("GetTagKeysOutput")
+var isA44 = n("GetTagValuesInput")
+var i8ICa = n("GetTagValuesOutput")
+var iPqGr = n("ListRequiredTagsInput")
+var i3y47 = n("ListRequiredTagsOutput")
+var iKYt4 = n("StartReportCreationInput")
+var iLy4I = n("StartReportCreationOutput")
+var inLKM = n("TagResourcesInput")
+var iLShX = n("TagResourcesOutput")
+var iTlH5 = n("UntagResourcesInput")
+var iGQ4Q = n("UntagResourcesOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DescribeReportCreation",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetComplianceSummary",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetResources",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetTagKeys",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetTagValues",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListRequiredTags",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/StartReportCreation",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/TagResources",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UntagResources",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t10 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-
-var m_CloudFormationResourceTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_CloudFormationResourceTypes_member}}
-var mComplianceDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sComplianceDetails_NoncompliantKeys, &sComplianceDetails_KeysWithNoncompliantValues, &sComplianceDetails_MissingTagKeys, &sComplianceDetails_ComplianceStatus}}
-var mConcurrentModificationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentModificationException_Message}}
-var mConstraintViolationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConstraintViolationException_Message}}
-var mErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorCode_INTERNAL_SERVICE_EXCEPTION, &sErrorCode_INVALID_PARAMETER_EXCEPTION}}
-var m_FailedResourcesMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_FailedResourcesMap_key, &s_FailedResourcesMap_value}}
-var mFailureInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureInfo_StatusCode, &sFailureInfo_ErrorCode, &sFailureInfo_ErrorMessage}}
-var m_GroupBy = smithy.SchemaMembers{List: []*smithy.Schema{&s_GroupBy_member}}
-var mGroupByAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sGroupByAttribute_TARGET_ID, &sGroupByAttribute_REGION, &sGroupByAttribute_RESOURCE_TYPE}}
-var mInternalServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceException_Message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_Message}}
-var mPaginationTokenExpiredException = smithy.SchemaMembers{List: []*smithy.Schema{&sPaginationTokenExpiredException_Message}}
-var m_RegionFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionFilterList_member}}
-var m_ReportingTagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReportingTagKeys_member}}
-var mRequiredTag = smithy.SchemaMembers{List: []*smithy.Schema{&sRequiredTag_ResourceType, &sRequiredTag_CloudFormationResourceTypes, &sRequiredTag_ReportingTagKeys}}
-var m_RequiredTagsForListRequiredTags = smithy.SchemaMembers{List: []*smithy.Schema{&s_RequiredTagsForListRequiredTags_member}}
-var m_ResourceARNListForGet = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceARNListForGet_member}}
-var m_ResourceARNListForTagUntag = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceARNListForTagUntag_member}}
-var mResourceTagMapping = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTagMapping_ResourceARN, &sResourceTagMapping_Tags, &sResourceTagMapping_ComplianceDetails}}
-var m_ResourceTagMappingList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTagMappingList_member}}
-var m_ResourceTypeFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTypeFilterList_member}}
-var mSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSummary_LastUpdated, &sSummary_TargetId, &sSummary_TargetIdType, &sSummary_Region, &sSummary_ResourceType, &sSummary_NonCompliantResources}}
-var m_SummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SummaryList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var mTagFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sTagFilter_Key, &sTagFilter_Values}}
-var m_TagFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagFilterList_member}}
-var m_TagKeyFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyFilterList_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagKeyListForUntag = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyListForUntag_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var m_TagValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagValueList_member}}
-var m_TagValuesOutputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagValuesOutputList_member}}
-var m_TargetIdFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetIdFilterList_member}}
-var mTargetIdType = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetIdType_ACCOUNT, &sTargetIdType_OU, &sTargetIdType_ROOT}}
-var mThrottledException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottledException_Message}}
-var mDescribeReportCreationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeReportCreationOutput_Status, &sDescribeReportCreationOutput_S3Location, &sDescribeReportCreationOutput_StartDate, &sDescribeReportCreationOutput_ErrorMessage}}
-var mGetComplianceSummaryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetComplianceSummaryInput_TargetIdFilters, &sGetComplianceSummaryInput_RegionFilters, &sGetComplianceSummaryInput_ResourceTypeFilters, &sGetComplianceSummaryInput_TagKeyFilters, &sGetComplianceSummaryInput_GroupBy, &sGetComplianceSummaryInput_MaxResults, &sGetComplianceSummaryInput_PaginationToken}}
-var mGetComplianceSummaryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetComplianceSummaryOutput_SummaryList, &sGetComplianceSummaryOutput_PaginationToken}}
-var mGetResourcesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcesInput_PaginationToken, &sGetResourcesInput_TagFilters, &sGetResourcesInput_ResourcesPerPage, &sGetResourcesInput_TagsPerPage, &sGetResourcesInput_ResourceTypeFilters, &sGetResourcesInput_IncludeComplianceDetails, &sGetResourcesInput_ExcludeCompliantResources, &sGetResourcesInput_ResourceARNList}}
-var mGetResourcesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcesOutput_PaginationToken, &sGetResourcesOutput_ResourceTagMappingList}}
-var mGetTagKeysInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTagKeysInput_PaginationToken}}
-var mGetTagKeysOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTagKeysOutput_PaginationToken, &sGetTagKeysOutput_TagKeys}}
-var mGetTagValuesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTagValuesInput_PaginationToken, &sGetTagValuesInput_Key}}
-var mGetTagValuesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTagValuesOutput_PaginationToken, &sGetTagValuesOutput_TagValues}}
-var mListRequiredTagsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRequiredTagsInput_NextToken, &sListRequiredTagsInput_MaxResults}}
-var mListRequiredTagsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRequiredTagsOutput_RequiredTags, &sListRequiredTagsOutput_NextToken}}
-var mStartReportCreationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartReportCreationInput_S3Bucket}}
-var mTagResourcesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourcesInput_ResourceARNList, &sTagResourcesInput_Tags}}
-var mTagResourcesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourcesOutput_FailedResourcesMap}}
-var mUntagResourcesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourcesInput_ResourceARNList, &sUntagResourcesInput_TagKeys}}
-var mUntagResourcesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourcesOutput_FailedResourcesMap}}
-
-var sDescribeReportCreation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeReportCreation, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eDescribeReportCreation})
-var sGetComplianceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetComplianceSummary, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetComplianceSummary})
-var sGetResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResources, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetResources})
-var sGetTagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTagKeys, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetTagKeys})
-var sGetTagValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTagValues, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetTagValues})
-var sListRequiredTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRequiredTags, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListRequiredTags})
-var sStartReportCreation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartReportCreation, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eStartReportCreation})
-var sTagResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResources, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eTagResources})
-var sUntagResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResources, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eUntagResources})
-var s_ResourceGroupsTaggingAPI_20170126 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceGroupsTaggingAPI_20170126, Type: smithy.ShapeTypeService, Ext: &e_ResourceGroupsTaggingAPI_20170126})
-var s_AmazonResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceType, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceType})
-var s_CloudFormationResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudFormationResourceType, Type: smithy.ShapeTypeString, Ext: &e_CloudFormationResourceType})
-var s_CloudFormationResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudFormationResourceTypes, Members: &m_CloudFormationResourceTypes, Type: smithy.ShapeTypeList, Ext: &e_CloudFormationResourceTypes})
-var s_CloudFormationResourceTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CloudFormationResourceType, Type: smithy.ShapeTypeString, Ext: &e_CloudFormationResourceTypes_member})
-var sComplianceDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComplianceDetails, Members: &mComplianceDetails, Type: smithy.ShapeTypeStructure, Ext: &eComplianceDetails})
-var sComplianceDetails_NoncompliantKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NoncompliantKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eComplianceDetails_NoncompliantKeys})
-var sComplianceDetails_KeysWithNoncompliantValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeysWithNoncompliantValues", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eComplianceDetails_KeysWithNoncompliantValues})
-var sComplianceDetails_MissingTagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MissingTagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eComplianceDetails_MissingTagKeys})
-var sComplianceDetails_ComplianceStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComplianceStatus", ID: &i_ComplianceStatus, Type: smithy.ShapeTypeBoolean, Ext: &eComplianceDetails_ComplianceStatus})
-var s_ComplianceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComplianceStatus, Type: smithy.ShapeTypeBoolean, Ext: &e_ComplianceStatus})
-var sConcurrentModificationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentModificationException, Members: &mConcurrentModificationException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentModificationException})
-var sConcurrentModificationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eConcurrentModificationException_Message})
-var sConstraintViolationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConstraintViolationException, Members: &mConstraintViolationException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationException})
-var sConstraintViolationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eConstraintViolationException_Message})
-var sErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eErrorCode})
-var sErrorCode_INTERNAL_SERVICE_EXCEPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_SERVICE_EXCEPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_INTERNAL_SERVICE_EXCEPTION})
-var sErrorCode_INVALID_PARAMETER_EXCEPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PARAMETER_EXCEPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eErrorCode_INVALID_PARAMETER_EXCEPTION})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var s_ExcludeCompliantResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExcludeCompliantResources, Type: smithy.ShapeTypeBoolean, Ext: &e_ExcludeCompliantResources})
-var s_FailedResourcesMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailedResourcesMap, Members: &m_FailedResourcesMap, Type: smithy.ShapeTypeMap, Ext: &e_FailedResourcesMap})
-var s_FailedResourcesMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &e_FailedResourcesMap_key})
-var s_FailedResourcesMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iFailureInfo, Members: &mFailureInfo, Type: smithy.ShapeTypeStructure, Ext: &e_FailedResourcesMap_value})
-var sFailureInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailureInfo, Members: &mFailureInfo, Type: smithy.ShapeTypeStructure, Ext: &eFailureInfo})
-var sFailureInfo_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &i_StatusCode, Type: smithy.ShapeTypeInteger, Ext: &eFailureInfo_StatusCode})
-var sFailureInfo_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &iErrorCode, Members: &mErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eFailureInfo_ErrorCode})
-var sFailureInfo_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eFailureInfo_ErrorMessage})
-var s_GroupBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupBy, Members: &m_GroupBy, Type: smithy.ShapeTypeList, Ext: &e_GroupBy})
-var s_GroupBy_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGroupByAttribute, Members: &mGroupByAttribute, Type: smithy.ShapeTypeEnum, Ext: &e_GroupBy_member})
-var sGroupByAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGroupByAttribute, Members: &mGroupByAttribute, Type: smithy.ShapeTypeEnum, Ext: &eGroupByAttribute})
-var sGroupByAttribute_TARGET_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TARGET_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGroupByAttribute_TARGET_ID})
-var sGroupByAttribute_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGroupByAttribute_REGION})
-var sGroupByAttribute_RESOURCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGroupByAttribute_RESOURCE_TYPE})
-var s_IncludeComplianceDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncludeComplianceDetails, Type: smithy.ShapeTypeBoolean, Ext: &e_IncludeComplianceDetails})
-var sInternalServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceException, Members: &mInternalServiceException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceException})
-var sInternalServiceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServiceException_Message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_Message})
-var s_LastUpdated = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LastUpdated, Type: smithy.ShapeTypeString, Ext: &e_LastUpdated})
-var s_MaxResultsForListRequiredTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResultsForListRequiredTags, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResultsForListRequiredTags})
-var s_MaxResultsGetComplianceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResultsGetComplianceSummary, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResultsGetComplianceSummary})
-var s_NonCompliantResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonCompliantResources, Type: smithy.ShapeTypeLong, Ext: &e_NonCompliantResources})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sPaginationTokenExpiredException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaginationTokenExpiredException, Members: &mPaginationTokenExpiredException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &ePaginationTokenExpiredException})
-var sPaginationTokenExpiredException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &ePaginationTokenExpiredException_Message})
-var s_Region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_Region})
-var s_RegionFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionFilterList, Members: &m_RegionFilterList, Type: smithy.ShapeTypeList, Ext: &e_RegionFilterList})
-var s_RegionFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_RegionFilterList_member})
-var s_ReportingTagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportingTagKeys, Members: &m_ReportingTagKeys, Type: smithy.ShapeTypeList, Ext: &e_ReportingTagKeys})
-var s_ReportingTagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_ReportingTagKeys_member})
-var sRequiredTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequiredTag, Members: &mRequiredTag, Type: smithy.ShapeTypeStructure, Ext: &eRequiredTag})
-var sRequiredTag_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eRequiredTag_ResourceType})
-var sRequiredTag_CloudFormationResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudFormationResourceTypes", ID: &i_CloudFormationResourceTypes, Members: &m_CloudFormationResourceTypes, Type: smithy.ShapeTypeList, Ext: &eRequiredTag_CloudFormationResourceTypes})
-var sRequiredTag_ReportingTagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReportingTagKeys", ID: &i_ReportingTagKeys, Members: &m_ReportingTagKeys, Type: smithy.ShapeTypeList, Ext: &eRequiredTag_ReportingTagKeys})
-var s_RequiredTagsForListRequiredTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequiredTagsForListRequiredTags, Members: &m_RequiredTagsForListRequiredTags, Type: smithy.ShapeTypeList, Ext: &e_RequiredTagsForListRequiredTags})
-var s_RequiredTagsForListRequiredTags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRequiredTag, Members: &mRequiredTag, Type: smithy.ShapeTypeStructure, Ext: &e_RequiredTagsForListRequiredTags_member})
-var s_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &e_ResourceARN})
-var s_ResourceARNListForGet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceARNListForGet, Members: &m_ResourceARNListForGet, Type: smithy.ShapeTypeList, Ext: &e_ResourceARNListForGet})
-var s_ResourceARNListForGet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &e_ResourceARNListForGet_member})
-var s_ResourceARNListForTagUntag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceARNListForTagUntag, Members: &m_ResourceARNListForTagUntag, Type: smithy.ShapeTypeList, Ext: &e_ResourceARNListForTagUntag})
-var s_ResourceARNListForTagUntag_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &e_ResourceARNListForTagUntag_member})
-var s_ResourcesPerPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcesPerPage, Type: smithy.ShapeTypeInteger, Ext: &e_ResourcesPerPage})
-var sResourceTagMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTagMapping, Members: &mResourceTagMapping, Type: smithy.ShapeTypeStructure, Ext: &eResourceTagMapping})
-var sResourceTagMapping_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eResourceTagMapping_ResourceARN})
-var sResourceTagMapping_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eResourceTagMapping_Tags})
-var sResourceTagMapping_ComplianceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ComplianceDetails", ID: &iComplianceDetails, Members: &mComplianceDetails, Type: smithy.ShapeTypeStructure, Ext: &eResourceTagMapping_ComplianceDetails})
-var s_ResourceTagMappingList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTagMappingList, Members: &m_ResourceTagMappingList, Type: smithy.ShapeTypeList, Ext: &e_ResourceTagMappingList})
-var s_ResourceTagMappingList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceTagMapping, Members: &mResourceTagMapping, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceTagMappingList_member})
-var s_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceType})
-var s_ResourceTypeFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTypeFilterList, Members: &m_ResourceTypeFilterList, Type: smithy.ShapeTypeList, Ext: &e_ResourceTypeFilterList})
-var s_ResourceTypeFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AmazonResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceTypeFilterList_member})
-var s_S3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &e_S3Bucket})
-var s_S3Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Location, Type: smithy.ShapeTypeString, Ext: &e_S3Location})
-var s_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartDate, Type: smithy.ShapeTypeString, Ext: &e_StartDate})
-var s_Status = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &e_Status})
-var s_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusCode, Type: smithy.ShapeTypeInteger, Ext: &e_StatusCode})
-var sSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSummary, Members: &mSummary, Type: smithy.ShapeTypeStructure, Ext: &eSummary})
-var sSummary_LastUpdated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdated", ID: &i_LastUpdated, Type: smithy.ShapeTypeString, Ext: &eSummary_LastUpdated})
-var sSummary_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetId", ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &eSummary_TargetId})
-var sSummary_TargetIdType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetIdType", ID: &iTargetIdType, Members: &mTargetIdType, Type: smithy.ShapeTypeEnum, Ext: &eSummary_TargetIdType})
-var sSummary_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eSummary_Region})
-var sSummary_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_AmazonResourceType, Type: smithy.ShapeTypeString, Ext: &eSummary_ResourceType})
-var sSummary_NonCompliantResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NonCompliantResources", ID: &i_NonCompliantResources, Type: smithy.ShapeTypeLong, Ext: &eSummary_NonCompliantResources})
-var s_SummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SummaryList, Members: &m_SummaryList, Type: smithy.ShapeTypeList, Ext: &e_SummaryList})
-var s_SummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSummary, Members: &mSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SummaryList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var sTagFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagFilter, Members: &mTagFilter, Type: smithy.ShapeTypeStructure, Ext: &eTagFilter})
-var sTagFilter_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTagFilter_Key})
-var sTagFilter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_TagValueList, Members: &m_TagValueList, Type: smithy.ShapeTypeList, Ext: &eTagFilter_Values})
-var s_TagFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagFilterList, Members: &m_TagFilterList, Type: smithy.ShapeTypeList, Ext: &e_TagFilterList})
-var s_TagFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTagFilter, Members: &mTagFilter, Type: smithy.ShapeTypeStructure, Ext: &e_TagFilterList_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyFilterList, Members: &m_TagKeyFilterList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyFilterList})
-var s_TagKeyFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyFilterList_member})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagKeyListForUntag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyListForUntag, Members: &m_TagKeyListForUntag, Type: smithy.ShapeTypeList, Ext: &e_TagKeyListForUntag})
-var s_TagKeyListForUntag_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyListForUntag_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagsPerPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagsPerPage, Type: smithy.ShapeTypeInteger, Ext: &e_TagsPerPage})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TagValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValueList, Members: &m_TagValueList, Type: smithy.ShapeTypeList, Ext: &e_TagValueList})
-var s_TagValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValueList_member})
-var s_TagValuesOutputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValuesOutputList, Members: &m_TagValuesOutputList, Type: smithy.ShapeTypeList, Ext: &e_TagValuesOutputList})
-var s_TagValuesOutputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValuesOutputList_member})
-var s_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &e_TargetId})
-var s_TargetIdFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetIdFilterList, Members: &m_TargetIdFilterList, Type: smithy.ShapeTypeList, Ext: &e_TargetIdFilterList})
-var s_TargetIdFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &e_TargetIdFilterList_member})
-var sTargetIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetIdType, Members: &mTargetIdType, Type: smithy.ShapeTypeEnum, Ext: &eTargetIdType})
-var sTargetIdType_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetIdType_ACCOUNT})
-var sTargetIdType_OU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetIdType_OU})
-var sTargetIdType_ROOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetIdType_ROOT})
-var sThrottledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottledException, Members: &mThrottledException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eThrottledException})
-var sThrottledException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eThrottledException_Message})
-var sDescribeReportCreationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeReportCreationInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeReportCreationInput})
-var sDescribeReportCreationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeReportCreationOutput, Members: &mDescribeReportCreationOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeReportCreationOutput})
-var sDescribeReportCreationOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eDescribeReportCreationOutput_Status})
-var sDescribeReportCreationOutput_S3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Location", ID: &i_S3Location, Type: smithy.ShapeTypeString, Ext: &eDescribeReportCreationOutput_S3Location})
-var sDescribeReportCreationOutput_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_StartDate, Type: smithy.ShapeTypeString, Ext: &eDescribeReportCreationOutput_StartDate})
-var sDescribeReportCreationOutput_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDescribeReportCreationOutput_ErrorMessage})
-var sGetComplianceSummaryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetComplianceSummaryInput, Members: &mGetComplianceSummaryInput, Type: smithy.ShapeTypeStructure, Ext: &eGetComplianceSummaryInput})
-var sGetComplianceSummaryInput_TargetIdFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetIdFilters", ID: &i_TargetIdFilterList, Members: &m_TargetIdFilterList, Type: smithy.ShapeTypeList, Ext: &eGetComplianceSummaryInput_TargetIdFilters})
-var sGetComplianceSummaryInput_RegionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionFilters", ID: &i_RegionFilterList, Members: &m_RegionFilterList, Type: smithy.ShapeTypeList, Ext: &eGetComplianceSummaryInput_RegionFilters})
-var sGetComplianceSummaryInput_ResourceTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypeFilters", ID: &i_ResourceTypeFilterList, Members: &m_ResourceTypeFilterList, Type: smithy.ShapeTypeList, Ext: &eGetComplianceSummaryInput_ResourceTypeFilters})
-var sGetComplianceSummaryInput_TagKeyFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeyFilters", ID: &i_TagKeyFilterList, Members: &m_TagKeyFilterList, Type: smithy.ShapeTypeList, Ext: &eGetComplianceSummaryInput_TagKeyFilters})
-var sGetComplianceSummaryInput_GroupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupBy", ID: &i_GroupBy, Members: &m_GroupBy, Type: smithy.ShapeTypeList, Ext: &eGetComplianceSummaryInput_GroupBy})
-var sGetComplianceSummaryInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResultsGetComplianceSummary, Type: smithy.ShapeTypeInteger, Ext: &eGetComplianceSummaryInput_MaxResults})
-var sGetComplianceSummaryInput_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PaginationToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetComplianceSummaryInput_PaginationToken})
-var sGetComplianceSummaryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetComplianceSummaryOutput, Members: &mGetComplianceSummaryOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetComplianceSummaryOutput})
-var sGetComplianceSummaryOutput_SummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SummaryList", ID: &i_SummaryList, Members: &m_SummaryList, Type: smithy.ShapeTypeList, Ext: &eGetComplianceSummaryOutput_SummaryList})
-var sGetComplianceSummaryOutput_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PaginationToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetComplianceSummaryOutput_PaginationToken})
-var sGetResourcesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcesInput, Members: &mGetResourcesInput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcesInput})
-var sGetResourcesInput_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PaginationToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetResourcesInput_PaginationToken})
-var sGetResourcesInput_TagFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagFilters", ID: &i_TagFilterList, Members: &m_TagFilterList, Type: smithy.ShapeTypeList, Ext: &eGetResourcesInput_TagFilters})
-var sGetResourcesInput_ResourcesPerPage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcesPerPage", ID: &i_ResourcesPerPage, Type: smithy.ShapeTypeInteger, Ext: &eGetResourcesInput_ResourcesPerPage})
-var sGetResourcesInput_TagsPerPage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagsPerPage", ID: &i_TagsPerPage, Type: smithy.ShapeTypeInteger, Ext: &eGetResourcesInput_TagsPerPage})
-var sGetResourcesInput_ResourceTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypeFilters", ID: &i_ResourceTypeFilterList, Members: &m_ResourceTypeFilterList, Type: smithy.ShapeTypeList, Ext: &eGetResourcesInput_ResourceTypeFilters})
-var sGetResourcesInput_IncludeComplianceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeComplianceDetails", ID: &i_IncludeComplianceDetails, Type: smithy.ShapeTypeBoolean, Ext: &eGetResourcesInput_IncludeComplianceDetails})
-var sGetResourcesInput_ExcludeCompliantResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeCompliantResources", ID: &i_ExcludeCompliantResources, Type: smithy.ShapeTypeBoolean, Ext: &eGetResourcesInput_ExcludeCompliantResources})
-var sGetResourcesInput_ResourceARNList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARNList", ID: &i_ResourceARNListForGet, Members: &m_ResourceARNListForGet, Type: smithy.ShapeTypeList, Ext: &eGetResourcesInput_ResourceARNList})
-var sGetResourcesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcesOutput, Members: &mGetResourcesOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcesOutput})
-var sGetResourcesOutput_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PaginationToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetResourcesOutput_PaginationToken})
-var sGetResourcesOutput_ResourceTagMappingList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTagMappingList", ID: &i_ResourceTagMappingList, Members: &m_ResourceTagMappingList, Type: smithy.ShapeTypeList, Ext: &eGetResourcesOutput_ResourceTagMappingList})
-var sGetTagKeysInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTagKeysInput, Members: &mGetTagKeysInput, Type: smithy.ShapeTypeStructure, Ext: &eGetTagKeysInput})
-var sGetTagKeysInput_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PaginationToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetTagKeysInput_PaginationToken})
-var sGetTagKeysOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTagKeysOutput, Members: &mGetTagKeysOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetTagKeysOutput})
-var sGetTagKeysOutput_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PaginationToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetTagKeysOutput_PaginationToken})
-var sGetTagKeysOutput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eGetTagKeysOutput_TagKeys})
-var sGetTagValuesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTagValuesInput, Members: &mGetTagValuesInput, Type: smithy.ShapeTypeStructure, Ext: &eGetTagValuesInput})
-var sGetTagValuesInput_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PaginationToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetTagValuesInput_PaginationToken})
-var sGetTagValuesInput_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eGetTagValuesInput_Key})
-var sGetTagValuesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTagValuesOutput, Members: &mGetTagValuesOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetTagValuesOutput})
-var sGetTagValuesOutput_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PaginationToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetTagValuesOutput_PaginationToken})
-var sGetTagValuesOutput_TagValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagValues", ID: &i_TagValuesOutputList, Members: &m_TagValuesOutputList, Type: smithy.ShapeTypeList, Ext: &eGetTagValuesOutput_TagValues})
-var sListRequiredTagsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRequiredTagsInput, Members: &mListRequiredTagsInput, Type: smithy.ShapeTypeStructure, Ext: &eListRequiredTagsInput})
-var sListRequiredTagsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRequiredTagsInput_NextToken})
-var sListRequiredTagsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResultsForListRequiredTags, Type: smithy.ShapeTypeInteger, Ext: &eListRequiredTagsInput_MaxResults})
-var sListRequiredTagsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRequiredTagsOutput, Members: &mListRequiredTagsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListRequiredTagsOutput})
-var sListRequiredTagsOutput_RequiredTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequiredTags", ID: &i_RequiredTagsForListRequiredTags, Members: &m_RequiredTagsForListRequiredTags, Type: smithy.ShapeTypeList, Ext: &eListRequiredTagsOutput_RequiredTags})
-var sListRequiredTagsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRequiredTagsOutput_NextToken})
-var sStartReportCreationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartReportCreationInput, Members: &mStartReportCreationInput, Type: smithy.ShapeTypeStructure, Ext: &eStartReportCreationInput})
-var sStartReportCreationInput_S3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eStartReportCreationInput_S3Bucket})
-var sStartReportCreationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartReportCreationOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartReportCreationOutput})
-var sTagResourcesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourcesInput, Members: &mTagResourcesInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourcesInput})
-var sTagResourcesInput_ResourceARNList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARNList", ID: &i_ResourceARNListForTagUntag, Members: &m_ResourceARNListForTagUntag, Type: smithy.ShapeTypeList, Ext: &eTagResourcesInput_ResourceARNList})
-var sTagResourcesInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourcesInput_Tags})
-var sTagResourcesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourcesOutput, Members: &mTagResourcesOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourcesOutput})
-var sTagResourcesOutput_FailedResourcesMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedResourcesMap", ID: &i_FailedResourcesMap, Members: &m_FailedResourcesMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourcesOutput_FailedResourcesMap})
-var sUntagResourcesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourcesInput, Members: &mUntagResourcesInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourcesInput})
-var sUntagResourcesInput_ResourceARNList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARNList", ID: &i_ResourceARNListForTagUntag, Members: &m_ResourceARNListForTagUntag, Type: smithy.ShapeTypeList, Ext: &eUntagResourcesInput_ResourceARNList})
-var sUntagResourcesInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyListForUntag, Members: &m_TagKeyListForUntag, Type: smithy.ShapeTypeList, Ext: &eUntagResourcesInput_TagKeys})
-var sUntagResourcesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourcesOutput, Members: &mUntagResourcesOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourcesOutput})
-var sUntagResourcesOutput_FailedResourcesMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailedResourcesMap", ID: &i_FailedResourcesMap, Members: &m_FailedResourcesMap, Type: smithy.ShapeTypeMap, Ext: &eUntagResourcesOutput_FailedResourcesMap})
-
-var DescribeReportCreation = &sDescribeReportCreation
-
-var GetComplianceSummary = &sGetComplianceSummary
-
-var GetResources = &sGetResources
-
-var GetTagKeys = &sGetTagKeys
-
-var GetTagValues = &sGetTagValues
-
-var ListRequiredTags = &sListRequiredTags
-
-var StartReportCreation = &sStartReportCreation
-
-var TagResources = &sTagResources
-
-var UntagResources = &sUntagResources
-
-var _ResourceGroupsTaggingAPI_20170126 = &s_ResourceGroupsTaggingAPI_20170126
-
-var _AmazonResourceType = &s_AmazonResourceType
-
-var _CloudFormationResourceType = &s_CloudFormationResourceType
-
-var _CloudFormationResourceTypes = &s_CloudFormationResourceTypes
-var _CloudFormationResourceTypes_member = &s_CloudFormationResourceTypes_member
-
-var ComplianceDetails = &sComplianceDetails
-var ComplianceDetails_NoncompliantKeys = &sComplianceDetails_NoncompliantKeys
-var ComplianceDetails_KeysWithNoncompliantValues = &sComplianceDetails_KeysWithNoncompliantValues
-var ComplianceDetails_MissingTagKeys = &sComplianceDetails_MissingTagKeys
-var ComplianceDetails_ComplianceStatus = &sComplianceDetails_ComplianceStatus
-
-var _ComplianceStatus = &s_ComplianceStatus
-
-var ConcurrentModificationException = &sConcurrentModificationException
-var ConcurrentModificationException_Message = &sConcurrentModificationException_Message
-
-var ConstraintViolationException = &sConstraintViolationException
-var ConstraintViolationException_Message = &sConstraintViolationException_Message
-
-var ErrorCode = &sErrorCode
-var ErrorCode_INTERNAL_SERVICE_EXCEPTION = &sErrorCode_INTERNAL_SERVICE_EXCEPTION
-var ErrorCode_INVALID_PARAMETER_EXCEPTION = &sErrorCode_INVALID_PARAMETER_EXCEPTION
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var _ExcludeCompliantResources = &s_ExcludeCompliantResources
-
-var _FailedResourcesMap = &s_FailedResourcesMap
-var _FailedResourcesMap_key = &s_FailedResourcesMap_key
-var _FailedResourcesMap_value = &s_FailedResourcesMap_value
-
-var FailureInfo = &sFailureInfo
-var FailureInfo_StatusCode = &sFailureInfo_StatusCode
-var FailureInfo_ErrorCode = &sFailureInfo_ErrorCode
-var FailureInfo_ErrorMessage = &sFailureInfo_ErrorMessage
-
-var _GroupBy = &s_GroupBy
-var _GroupBy_member = &s_GroupBy_member
-
-var GroupByAttribute = &sGroupByAttribute
-var GroupByAttribute_TARGET_ID = &sGroupByAttribute_TARGET_ID
-var GroupByAttribute_REGION = &sGroupByAttribute_REGION
-var GroupByAttribute_RESOURCE_TYPE = &sGroupByAttribute_RESOURCE_TYPE
-
-var _IncludeComplianceDetails = &s_IncludeComplianceDetails
-
-var InternalServiceException = &sInternalServiceException
-var InternalServiceException_Message = &sInternalServiceException_Message
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_Message = &sInvalidParameterException_Message
-
-var _LastUpdated = &s_LastUpdated
-
-var _MaxResultsForListRequiredTags = &s_MaxResultsForListRequiredTags
-
-var _MaxResultsGetComplianceSummary = &s_MaxResultsGetComplianceSummary
-
-var _NonCompliantResources = &s_NonCompliantResources
-
-var _PaginationToken = &s_PaginationToken
-
-var PaginationTokenExpiredException = &sPaginationTokenExpiredException
-var PaginationTokenExpiredException_Message = &sPaginationTokenExpiredException_Message
-
-var _Region = &s_Region
-
-var _RegionFilterList = &s_RegionFilterList
-var _RegionFilterList_member = &s_RegionFilterList_member
-
-var _ReportingTagKeys = &s_ReportingTagKeys
-var _ReportingTagKeys_member = &s_ReportingTagKeys_member
-
-var RequiredTag = &sRequiredTag
-var RequiredTag_ResourceType = &sRequiredTag_ResourceType
-var RequiredTag_CloudFormationResourceTypes = &sRequiredTag_CloudFormationResourceTypes
-var RequiredTag_ReportingTagKeys = &sRequiredTag_ReportingTagKeys
-
-var _RequiredTagsForListRequiredTags = &s_RequiredTagsForListRequiredTags
-var _RequiredTagsForListRequiredTags_member = &s_RequiredTagsForListRequiredTags_member
-
-var _ResourceARN = &s_ResourceARN
-
-var _ResourceARNListForGet = &s_ResourceARNListForGet
-var _ResourceARNListForGet_member = &s_ResourceARNListForGet_member
-
-var _ResourceARNListForTagUntag = &s_ResourceARNListForTagUntag
-var _ResourceARNListForTagUntag_member = &s_ResourceARNListForTagUntag_member
-
-var _ResourcesPerPage = &s_ResourcesPerPage
-
-var ResourceTagMapping = &sResourceTagMapping
-var ResourceTagMapping_ResourceARN = &sResourceTagMapping_ResourceARN
-var ResourceTagMapping_Tags = &sResourceTagMapping_Tags
-var ResourceTagMapping_ComplianceDetails = &sResourceTagMapping_ComplianceDetails
-
-var _ResourceTagMappingList = &s_ResourceTagMappingList
-var _ResourceTagMappingList_member = &s_ResourceTagMappingList_member
-
-var _ResourceType = &s_ResourceType
-
-var _ResourceTypeFilterList = &s_ResourceTypeFilterList
-var _ResourceTypeFilterList_member = &s_ResourceTypeFilterList_member
-
-var _S3Bucket = &s_S3Bucket
-
-var _S3Location = &s_S3Location
-
-var _StartDate = &s_StartDate
-
-var _Status = &s_Status
-
-var _StatusCode = &s_StatusCode
-
-var Summary = &sSummary
-var Summary_LastUpdated = &sSummary_LastUpdated
-var Summary_TargetId = &sSummary_TargetId
-var Summary_TargetIdType = &sSummary_TargetIdType
-var Summary_Region = &sSummary_Region
-var Summary_ResourceType = &sSummary_ResourceType
-var Summary_NonCompliantResources = &sSummary_NonCompliantResources
-
-var _SummaryList = &s_SummaryList
-var _SummaryList_member = &s_SummaryList_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var TagFilter = &sTagFilter
-var TagFilter_Key = &sTagFilter_Key
-var TagFilter_Values = &sTagFilter_Values
-
-var _TagFilterList = &s_TagFilterList
-var _TagFilterList_member = &s_TagFilterList_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyFilterList = &s_TagKeyFilterList
-var _TagKeyFilterList_member = &s_TagKeyFilterList_member
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagKeyListForUntag = &s_TagKeyListForUntag
-var _TagKeyListForUntag_member = &s_TagKeyListForUntag_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagsPerPage = &s_TagsPerPage
-
-var _TagValue = &s_TagValue
-
-var _TagValueList = &s_TagValueList
-var _TagValueList_member = &s_TagValueList_member
-
-var _TagValuesOutputList = &s_TagValuesOutputList
-var _TagValuesOutputList_member = &s_TagValuesOutputList_member
-
-var _TargetId = &s_TargetId
-
-var _TargetIdFilterList = &s_TargetIdFilterList
-var _TargetIdFilterList_member = &s_TargetIdFilterList_member
-
-var TargetIdType = &sTargetIdType
-var TargetIdType_ACCOUNT = &sTargetIdType_ACCOUNT
-var TargetIdType_OU = &sTargetIdType_OU
-var TargetIdType_ROOT = &sTargetIdType_ROOT
-
-var ThrottledException = &sThrottledException
-var ThrottledException_Message = &sThrottledException_Message
-
-var DescribeReportCreationInput = &sDescribeReportCreationInput
-
-var DescribeReportCreationOutput = &sDescribeReportCreationOutput
-var DescribeReportCreationOutput_Status = &sDescribeReportCreationOutput_Status
-var DescribeReportCreationOutput_S3Location = &sDescribeReportCreationOutput_S3Location
-var DescribeReportCreationOutput_StartDate = &sDescribeReportCreationOutput_StartDate
-var DescribeReportCreationOutput_ErrorMessage = &sDescribeReportCreationOutput_ErrorMessage
-
-var GetComplianceSummaryInput = &sGetComplianceSummaryInput
-var GetComplianceSummaryInput_TargetIdFilters = &sGetComplianceSummaryInput_TargetIdFilters
-var GetComplianceSummaryInput_RegionFilters = &sGetComplianceSummaryInput_RegionFilters
-var GetComplianceSummaryInput_ResourceTypeFilters = &sGetComplianceSummaryInput_ResourceTypeFilters
-var GetComplianceSummaryInput_TagKeyFilters = &sGetComplianceSummaryInput_TagKeyFilters
-var GetComplianceSummaryInput_GroupBy = &sGetComplianceSummaryInput_GroupBy
-var GetComplianceSummaryInput_MaxResults = &sGetComplianceSummaryInput_MaxResults
-var GetComplianceSummaryInput_PaginationToken = &sGetComplianceSummaryInput_PaginationToken
-
-var GetComplianceSummaryOutput = &sGetComplianceSummaryOutput
-var GetComplianceSummaryOutput_SummaryList = &sGetComplianceSummaryOutput_SummaryList
-var GetComplianceSummaryOutput_PaginationToken = &sGetComplianceSummaryOutput_PaginationToken
-
-var GetResourcesInput = &sGetResourcesInput
-var GetResourcesInput_PaginationToken = &sGetResourcesInput_PaginationToken
-var GetResourcesInput_TagFilters = &sGetResourcesInput_TagFilters
-var GetResourcesInput_ResourcesPerPage = &sGetResourcesInput_ResourcesPerPage
-var GetResourcesInput_TagsPerPage = &sGetResourcesInput_TagsPerPage
-var GetResourcesInput_ResourceTypeFilters = &sGetResourcesInput_ResourceTypeFilters
-var GetResourcesInput_IncludeComplianceDetails = &sGetResourcesInput_IncludeComplianceDetails
-var GetResourcesInput_ExcludeCompliantResources = &sGetResourcesInput_ExcludeCompliantResources
-var GetResourcesInput_ResourceARNList = &sGetResourcesInput_ResourceARNList
-
-var GetResourcesOutput = &sGetResourcesOutput
-var GetResourcesOutput_PaginationToken = &sGetResourcesOutput_PaginationToken
-var GetResourcesOutput_ResourceTagMappingList = &sGetResourcesOutput_ResourceTagMappingList
-
-var GetTagKeysInput = &sGetTagKeysInput
-var GetTagKeysInput_PaginationToken = &sGetTagKeysInput_PaginationToken
-
-var GetTagKeysOutput = &sGetTagKeysOutput
-var GetTagKeysOutput_PaginationToken = &sGetTagKeysOutput_PaginationToken
-var GetTagKeysOutput_TagKeys = &sGetTagKeysOutput_TagKeys
-
-var GetTagValuesInput = &sGetTagValuesInput
-var GetTagValuesInput_PaginationToken = &sGetTagValuesInput_PaginationToken
-var GetTagValuesInput_Key = &sGetTagValuesInput_Key
-
-var GetTagValuesOutput = &sGetTagValuesOutput
-var GetTagValuesOutput_PaginationToken = &sGetTagValuesOutput_PaginationToken
-var GetTagValuesOutput_TagValues = &sGetTagValuesOutput_TagValues
-
-var ListRequiredTagsInput = &sListRequiredTagsInput
-var ListRequiredTagsInput_NextToken = &sListRequiredTagsInput_NextToken
-var ListRequiredTagsInput_MaxResults = &sListRequiredTagsInput_MaxResults
-
-var ListRequiredTagsOutput = &sListRequiredTagsOutput
-var ListRequiredTagsOutput_RequiredTags = &sListRequiredTagsOutput_RequiredTags
-var ListRequiredTagsOutput_NextToken = &sListRequiredTagsOutput_NextToken
-
-var StartReportCreationInput = &sStartReportCreationInput
-var StartReportCreationInput_S3Bucket = &sStartReportCreationInput_S3Bucket
-
-var StartReportCreationOutput = &sStartReportCreationOutput
-
-var TagResourcesInput = &sTagResourcesInput
-var TagResourcesInput_ResourceARNList = &sTagResourcesInput_ResourceARNList
-var TagResourcesInput_Tags = &sTagResourcesInput_Tags
-
-var TagResourcesOutput = &sTagResourcesOutput
-var TagResourcesOutput_FailedResourcesMap = &sTagResourcesOutput_FailedResourcesMap
-
-var UntagResourcesInput = &sUntagResourcesInput
-var UntagResourcesInput_ResourceARNList = &sUntagResourcesInput_ResourceARNList
-var UntagResourcesInput_TagKeys = &sUntagResourcesInput_TagKeys
-
-var UntagResourcesOutput = &sUntagResourcesOutput
-var UntagResourcesOutput_FailedResourcesMap = &sUntagResourcesOutput_FailedResourcesMap
-
-var ResourceGroupsTaggingAPI_20170126 = &smithy.ServiceSchema{Schema: &s_ResourceGroupsTaggingAPI_20170126, Version: "2017-01-26"}
+var t10 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t11 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+
+var mifDF = l(&sydf3)
+var muicp = l(&sg51I, &s1fUx, &siqOA, &sQeG7)
+var mXhbY = l(&sBycr)
+var mjRAZ = l(&sl1DB)
+var mqfQd = l(&snIFM, &sV2Zm)
+var msXkf = l(&sFejr, &s4s9N)
+var mq4bD = l(&s5uvl, &sN5Sg, &sDrot)
+var mhNHv = l(&sjjdz)
+var mdYNM = l(&suVW8, &sGQ5a, &sOvUI)
+var myoPS = l(&sJENV)
+var mYGNY = l(&slPnG)
+var mjCXX = l(&s3yXL)
+var mi8sC = l(&sdNBK)
+var mVdIS = l(&sxS3B)
+var mmsU2 = l(&stPzB, &sISbP, &suijL)
+var mNj5Q = l(&sTcms)
+var mL91T = l(&smnX4)
+var mXDTI = l(&sCCkE)
+var mcBs2 = l(&sxKtW, &sp59a, &sOHIX)
+var mQirz = l(&sYdVq)
+var mnfLD = l(&s4nT0)
+var mcUw1 = l(&sCnec, &sDNKs, &sZAeD, &seyrJ, &sNWtn, &sbaco)
+var mDmKh = l(&s95Rz)
+var m40B7 = l(&stmIz, &sevSQ)
+var mANKQ = l(&s4PXP, &sOSLD)
+var mEakF = l(&sKu8P)
+var mHuY8 = l(&sRqiA)
+var mB7IJ = l(&suv5f)
+var mGXnJ = l(&sQpEX)
+var mvT8A = l(&suvtv)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mW9jq = l(&sxSCJ)
+var mOF2r = l(&szNJ2)
+var mxguO = l(&sK7cv)
+var mPPjt = l(&sApVZ, &sj21U, &suHEX)
+var mjtTP = l(&sAFfv)
+var ms3Vf = l(&sSvp5, &sku4S, &sU3Na, &sYLg5)
+var mRwPa = l(&seyJU, &saQ7i, &s7yll, &s0WtD, &sqJyQ, &s3tmk, &sMTGZ)
+var mGzb1 = l(&s0YyB, &s0UMZ)
+var m0wwC = l(&sT0o6, &sTrKb, &sDwvD, &st7Ru, &sz09L, &sNT1L, &sV9F3, &sTwvy)
+var mbzqV = l(&sBrOg, &sPE9s)
+var mHVRR = l(&sQRDR)
+var mnkcp = l(&sjBth, &ssiR6)
+var msA44 = l(&suVWF, &svl2b)
+var m8ICa = l(&seYhf, &shi4x)
+var mPqGr = l(&s35ln, &slXh5)
+var m3y47 = l(&saonH, &sGacj)
+var mKYt4 = l(&sKcWa)
+var mnLKM = l(&sITrk, &sK9Pn)
+var mLShX = l(&sAcnK)
+var mTlH5 = l(&s56EB, &sx7bs)
+var mGQ4Q = l(&sTL49)
+
+var sy5PT = s(&iy5PT, nil, &t1, kO, &ey5PT)
+var szdAS = s(&izdAS, nil, &t2, kO, &ezdAS)
+var sGD0o = s(&iGD0o, nil, &t3, kO, &eGD0o)
+var sDFke = s(&iDFke, nil, &t4, kO, &eDFke)
+var siYWM = s(&iiYWM, nil, &t5, kO, &eiYWM)
+var sSqiL = s(&iSqiL, nil, &t6, kO, &eSqiL)
+var sJeaX = s(&iJeaX, nil, &t7, kO, &eJeaX)
+var sTpPm = s(&iTpPm, nil, &t8, kO, &eTpPm)
+var sH445 = s(&iH445, nil, &t9, kO, &eH445)
+var sifxQ = s(&iifxQ, nil, nil, kV, &eifxQ)
+var sLcuA = s(&iLcuA, nil, nil, ks, &eLcuA)
+var sjCKa = s(&ijCKa, nil, nil, ks, &ejCKa)
+var sifDF = s(&iifDF, &mifDF, nil, kL, &eifDF)
+var sydf3 = f("member", &ijCKa, nil, nil, ks, &eydf3)
+var suicp = s(&iuicp, &muicp, nil, kT, &euicp)
+var sg51I = f("NoncompliantKeys", &iB7IJ, &mB7IJ, nil, kL, &eg51I)
+var s1fUx = f("KeysWithNoncompliantValues", &iB7IJ, &mB7IJ, nil, kL, &e1fUx)
+var siqOA = f("MissingTagKeys", &iB7IJ, &mB7IJ, nil, kL, &eiqOA)
+var sQeG7 = f("ComplianceStatus", &i0Ins, nil, nil, kz, &eQeG7)
+var s0Ins = s(&i0Ins, nil, nil, kz, &e0Ins)
+var sXhbY = s(&iXhbY, &mXhbY, &t10, kT, &eXhbY)
+var sBycr = f("Message", &i9iqi, nil, nil, ks, &eBycr)
+var sjRAZ = s(&ijRAZ, &mjRAZ, &t10, kT, &ejRAZ)
+var sl1DB = f("Message", &i9iqi, nil, nil, ks, &el1DB)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var snIFM = f("INTERNAL_SERVICE_EXCEPTION", &pUnit, nil, nil, kT, &enIFM)
+var sV2Zm = f("INVALID_PARAMETER_EXCEPTION", &pUnit, nil, nil, kT, &eV2Zm)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var si8wc = s(&ii8wc, nil, nil, kz, &ei8wc)
+var ssXkf = s(&isXkf, &msXkf, nil, kM, &esXkf)
+var sFejr = f("key", &iOvvl, nil, nil, ks, &eFejr)
+var s4s9N = f("value", &iq4bD, &mq4bD, nil, kT, &e4s9N)
+var sq4bD = s(&iq4bD, &mq4bD, nil, kT, &eq4bD)
+var s5uvl = f("StatusCode", &iQ7cK, nil, nil, ki, &e5uvl)
+var sN5Sg = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &eN5Sg)
+var sDrot = f("ErrorMessage", &iuPT3, nil, nil, ks, &eDrot)
+var shNHv = s(&ihNHv, &mhNHv, nil, kL, &ehNHv)
+var sjjdz = f("member", &idYNM, &mdYNM, nil, ke, &ejjdz)
+var sdYNM = s(&idYNM, &mdYNM, nil, ke, &edYNM)
+var suVW8 = f("TARGET_ID", &pUnit, nil, nil, kT, &euVW8)
+var sGQ5a = f("REGION", &pUnit, nil, nil, kT, &eGQ5a)
+var sOvUI = f("RESOURCE_TYPE", &pUnit, nil, nil, kT, &eOvUI)
+var sHSpp = s(&iHSpp, nil, nil, kz, &eHSpp)
+var syoPS = s(&iyoPS, &myoPS, &t11, kT, &eyoPS)
+var sJENV = f("Message", &i9iqi, nil, nil, ks, &eJENV)
+var sYGNY = s(&iYGNY, &mYGNY, &t10, kT, &eYGNY)
+var slPnG = f("Message", &i9iqi, nil, nil, ks, &elPnG)
+var sMZ75 = s(&iMZ75, nil, nil, ks, &eMZ75)
+var spVmq = s(&ipVmq, nil, nil, ki, &epVmq)
+var sDScM = s(&iDScM, nil, nil, ki, &eDScM)
+var s8cFn = s(&i8cFn, nil, nil, kl, &e8cFn)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sjCXX = s(&ijCXX, &mjCXX, &t10, kT, &ejCXX)
+var s3yXL = f("Message", &i9iqi, nil, nil, ks, &e3yXL)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var si8sC = s(&ii8sC, &mi8sC, nil, kL, &ei8sC)
+var sdNBK = f("member", &isvEb, nil, nil, ks, &edNBK)
+var sVdIS = s(&iVdIS, &mVdIS, nil, kL, &eVdIS)
+var sxS3B = f("member", &inU9A, nil, nil, ks, &exS3B)
+var smsU2 = s(&imsU2, &mmsU2, nil, kT, &emsU2)
+var stPzB = f("ResourceType", &igfo9, nil, nil, ks, &etPzB)
+var sISbP = f("CloudFormationResourceTypes", &iifDF, &mifDF, nil, kL, &eISbP)
+var suijL = f("ReportingTagKeys", &iVdIS, &mVdIS, nil, kL, &euijL)
+var sNj5Q = s(&iNj5Q, &mNj5Q, nil, kL, &eNj5Q)
+var sTcms = f("member", &imsU2, &mmsU2, nil, kT, &eTcms)
+var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
+var sL91T = s(&iL91T, &mL91T, nil, kL, &eL91T)
+var smnX4 = f("member", &iOvvl, nil, nil, ks, &emnX4)
+var sXDTI = s(&iXDTI, &mXDTI, nil, kL, &eXDTI)
+var sCCkE = f("member", &iOvvl, nil, nil, ks, &eCCkE)
+var sn3BP = s(&in3BP, nil, nil, ki, &en3BP)
+var scBs2 = s(&icBs2, &mcBs2, nil, kT, &ecBs2)
+var sxKtW = f("ResourceARN", &iOvvl, nil, nil, ks, &exKtW)
+var sp59a = f("Tags", &ivT8A, &mvT8A, nil, kL, &ep59a)
+var sOHIX = f("ComplianceDetails", &iuicp, &muicp, nil, kT, &eOHIX)
+var sQirz = s(&iQirz, &mQirz, nil, kL, &eQirz)
+var sYdVq = f("member", &icBs2, &mcBs2, nil, kT, &eYdVq)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var snfLD = s(&infLD, &mnfLD, nil, kL, &enfLD)
+var s4nT0 = f("member", &iLcuA, nil, nil, ks, &e4nT0)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var sJu0v = s(&iJu0v, nil, nil, ks, &eJu0v)
+var sVg2d = s(&iVg2d, nil, nil, ks, &eVg2d)
+var sMUhg = s(&iMUhg, nil, nil, ks, &eMUhg)
+var sQ7cK = s(&iQ7cK, nil, nil, ki, &eQ7cK)
+var scUw1 = s(&icUw1, &mcUw1, nil, kT, &ecUw1)
+var sCnec = f("LastUpdated", &iMZ75, nil, nil, ks, &eCnec)
+var sDNKs = f("TargetId", &iIs3n, nil, nil, ks, &eDNKs)
+var sZAeD = f("TargetIdType", &iPPjt, &mPPjt, nil, ke, &eZAeD)
+var seyrJ = f("Region", &isvEb, nil, nil, ks, &eeyrJ)
+var sNWtn = f("ResourceType", &iLcuA, nil, nil, ks, &eNWtn)
+var sbaco = f("NonCompliantResources", &i8cFn, nil, nil, kl, &ebaco)
+var sDmKh = s(&iDmKh, &mDmKh, nil, kL, &eDmKh)
+var s95Rz = f("member", &icUw1, &mcUw1, nil, kT, &e95Rz)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var sANKQ = s(&iANKQ, &mANKQ, nil, kT, &eANKQ)
+var s4PXP = f("Key", &inU9A, nil, nil, ks, &e4PXP)
+var sOSLD = f("Values", &iW9jq, &mW9jq, nil, kL, &eOSLD)
+var sEakF = s(&iEakF, &mEakF, nil, kL, &eEakF)
+var sKu8P = f("member", &iANKQ, &mANKQ, nil, kT, &eKu8P)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sHuY8 = s(&iHuY8, &mHuY8, nil, kL, &eHuY8)
+var sRqiA = f("member", &inU9A, nil, nil, ks, &eRqiA)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var sGXnJ = s(&iGXnJ, &mGXnJ, nil, kL, &eGXnJ)
+var sQpEX = f("member", &inU9A, nil, nil, ks, &eQpEX)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var seoS4 = s(&ieoS4, nil, nil, ki, &eeoS4)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sW9jq = s(&iW9jq, &mW9jq, nil, kL, &eW9jq)
+var sxSCJ = f("member", &iH8rv, nil, nil, ks, &exSCJ)
+var sOF2r = s(&iOF2r, &mOF2r, nil, kL, &eOF2r)
+var szNJ2 = f("member", &iH8rv, nil, nil, ks, &ezNJ2)
+var sIs3n = s(&iIs3n, nil, nil, ks, &eIs3n)
+var sxguO = s(&ixguO, &mxguO, nil, kL, &exguO)
+var sK7cv = f("member", &iIs3n, nil, nil, ks, &eK7cv)
+var sPPjt = s(&iPPjt, &mPPjt, nil, ke, &ePPjt)
+var sApVZ = f("ACCOUNT", &pUnit, nil, nil, kT, &eApVZ)
+var sj21U = f("OU", &pUnit, nil, nil, kT, &ej21U)
+var suHEX = f("ROOT", &pUnit, nil, nil, kT, &euHEX)
+var sjtTP = s(&ijtTP, &mjtTP, &t10, kT, &ejtTP)
+var sAFfv = f("Message", &i9iqi, nil, nil, ks, &eAFfv)
+var shq2e = s(&ihq2e, nil, nil, kT, &ehq2e)
+var ss3Vf = s(&is3Vf, &ms3Vf, nil, kT, &es3Vf)
+var sSvp5 = f("Status", &iMUhg, nil, nil, ks, &eSvp5)
+var sku4S = f("S3Location", &iJu0v, nil, nil, ks, &eku4S)
+var sU3Na = f("StartDate", &iVg2d, nil, nil, ks, &eU3Na)
+var sYLg5 = f("ErrorMessage", &iuPT3, nil, nil, ks, &eYLg5)
+var sRwPa = s(&iRwPa, &mRwPa, nil, kT, &eRwPa)
+var seyJU = f("TargetIdFilters", &ixguO, &mxguO, nil, kL, &eeyJU)
+var saQ7i = f("RegionFilters", &ii8sC, &mi8sC, nil, kL, &eaQ7i)
+var s7yll = f("ResourceTypeFilters", &infLD, &mnfLD, nil, kL, &e7yll)
+var s0WtD = f("TagKeyFilters", &iHuY8, &mHuY8, nil, kL, &e0WtD)
+var sqJyQ = f("GroupBy", &ihNHv, &mhNHv, nil, kL, &eqJyQ)
+var s3tmk = f("MaxResults", &iDScM, nil, nil, ki, &e3tmk)
+var sMTGZ = f("PaginationToken", &iMfLZ, nil, nil, ks, &eMTGZ)
+var sGzb1 = s(&iGzb1, &mGzb1, nil, kT, &eGzb1)
+var s0YyB = f("SummaryList", &iDmKh, &mDmKh, nil, kL, &e0YyB)
+var s0UMZ = f("PaginationToken", &iMfLZ, nil, nil, ks, &e0UMZ)
+var s0wwC = s(&i0wwC, &m0wwC, nil, kT, &e0wwC)
+var sT0o6 = f("PaginationToken", &iMfLZ, nil, nil, ks, &eT0o6)
+var sTrKb = f("TagFilters", &iEakF, &mEakF, nil, kL, &eTrKb)
+var sDwvD = f("ResourcesPerPage", &in3BP, nil, nil, ki, &eDwvD)
+var st7Ru = f("TagsPerPage", &ieoS4, nil, nil, ki, &et7Ru)
+var sz09L = f("ResourceTypeFilters", &infLD, &mnfLD, nil, kL, &ez09L)
+var sNT1L = f("IncludeComplianceDetails", &iHSpp, nil, nil, kz, &eNT1L)
+var sV9F3 = f("ExcludeCompliantResources", &ii8wc, nil, nil, kz, &eV9F3)
+var sTwvy = f("ResourceARNList", &iL91T, &mL91T, nil, kL, &eTwvy)
+var sbzqV = s(&ibzqV, &mbzqV, nil, kT, &ebzqV)
+var sBrOg = f("PaginationToken", &iMfLZ, nil, nil, ks, &eBrOg)
+var sPE9s = f("ResourceTagMappingList", &iQirz, &mQirz, nil, kL, &ePE9s)
+var sHVRR = s(&iHVRR, &mHVRR, nil, kT, &eHVRR)
+var sQRDR = f("PaginationToken", &iMfLZ, nil, nil, ks, &eQRDR)
+var snkcp = s(&inkcp, &mnkcp, nil, kT, &enkcp)
+var sjBth = f("PaginationToken", &iMfLZ, nil, nil, ks, &ejBth)
+var ssiR6 = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &esiR6)
+var ssA44 = s(&isA44, &msA44, nil, kT, &esA44)
+var suVWF = f("PaginationToken", &iMfLZ, nil, nil, ks, &euVWF)
+var svl2b = f("Key", &inU9A, nil, nil, ks, &evl2b)
+var s8ICa = s(&i8ICa, &m8ICa, nil, kT, &e8ICa)
+var seYhf = f("PaginationToken", &iMfLZ, nil, nil, ks, &eeYhf)
+var shi4x = f("TagValues", &iOF2r, &mOF2r, nil, kL, &ehi4x)
+var sPqGr = s(&iPqGr, &mPqGr, nil, kT, &ePqGr)
+var s35ln = f("NextToken", &iMfLZ, nil, nil, ks, &e35ln)
+var slXh5 = f("MaxResults", &ipVmq, nil, nil, ki, &elXh5)
+var s3y47 = s(&i3y47, &m3y47, nil, kT, &e3y47)
+var saonH = f("RequiredTags", &iNj5Q, &mNj5Q, nil, kL, &eaonH)
+var sGacj = f("NextToken", &iMfLZ, nil, nil, ks, &eGacj)
+var sKYt4 = s(&iKYt4, &mKYt4, nil, kT, &eKYt4)
+var sKcWa = f("S3Bucket", &iQbiU, nil, nil, ks, &eKcWa)
+var sLy4I = s(&iLy4I, nil, nil, kT, &eLy4I)
+var snLKM = s(&inLKM, &mnLKM, nil, kT, &enLKM)
+var sITrk = f("ResourceARNList", &iXDTI, &mXDTI, nil, kL, &eITrk)
+var sK9Pn = f("Tags", &i3suJ, &m3suJ, nil, kM, &eK9Pn)
+var sLShX = s(&iLShX, &mLShX, nil, kT, &eLShX)
+var sAcnK = f("FailedResourcesMap", &isXkf, &msXkf, nil, kM, &eAcnK)
+var sTlH5 = s(&iTlH5, &mTlH5, nil, kT, &eTlH5)
+var s56EB = f("ResourceARNList", &iXDTI, &mXDTI, nil, kL, &e56EB)
+var sx7bs = f("TagKeys", &iGXnJ, &mGXnJ, nil, kL, &ex7bs)
+var sGQ4Q = s(&iGQ4Q, &mGQ4Q, nil, kT, &eGQ4Q)
+var sTL49 = f("FailedResourcesMap", &isXkf, &msXkf, nil, kM, &eTL49)
+
+var DescribeReportCreation = &sy5PT
+
+var GetComplianceSummary = &szdAS
+
+var GetResources = &sGD0o
+
+var GetTagKeys = &sDFke
+
+var GetTagValues = &siYWM
+
+var ListRequiredTags = &sSqiL
+
+var StartReportCreation = &sJeaX
+
+var TagResources = &sTpPm
+
+var UntagResources = &sH445
+
+var _ResourceGroupsTaggingAPI_20170126 = &sifxQ
+
+var _AmazonResourceType = &sLcuA
+
+var _CloudFormationResourceType = &sjCKa
+
+var _CloudFormationResourceTypes = &sifDF
+var _CloudFormationResourceTypes_member = &sydf3
+
+var ComplianceDetails = &suicp
+var ComplianceDetails_NoncompliantKeys = &sg51I
+var ComplianceDetails_KeysWithNoncompliantValues = &s1fUx
+var ComplianceDetails_MissingTagKeys = &siqOA
+var ComplianceDetails_ComplianceStatus = &sQeG7
+
+var _ComplianceStatus = &s0Ins
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_Message = &sBycr
+
+var ConstraintViolationException = &sjRAZ
+var ConstraintViolationException_Message = &sl1DB
+
+var ErrorCode = &sqfQd
+var ErrorCode_INTERNAL_SERVICE_EXCEPTION = &snIFM
+var ErrorCode_INVALID_PARAMETER_EXCEPTION = &sV2Zm
+
+var _ErrorMessage = &suPT3
+
+var _ExceptionMessage = &s9iqi
+
+var _ExcludeCompliantResources = &si8wc
+
+var _FailedResourcesMap = &ssXkf
+var _FailedResourcesMap_key = &sFejr
+var _FailedResourcesMap_value = &s4s9N
+
+var FailureInfo = &sq4bD
+var FailureInfo_StatusCode = &s5uvl
+var FailureInfo_ErrorCode = &sN5Sg
+var FailureInfo_ErrorMessage = &sDrot
+
+var _GroupBy = &shNHv
+var _GroupBy_member = &sjjdz
+
+var GroupByAttribute = &sdYNM
+var GroupByAttribute_TARGET_ID = &suVW8
+var GroupByAttribute_REGION = &sGQ5a
+var GroupByAttribute_RESOURCE_TYPE = &sOvUI
+
+var _IncludeComplianceDetails = &sHSpp
+
+var InternalServiceException = &syoPS
+var InternalServiceException_Message = &sJENV
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_Message = &slPnG
+
+var _LastUpdated = &sMZ75
+
+var _MaxResultsForListRequiredTags = &spVmq
+
+var _MaxResultsGetComplianceSummary = &sDScM
+
+var _NonCompliantResources = &s8cFn
+
+var _PaginationToken = &sMfLZ
+
+var PaginationTokenExpiredException = &sjCXX
+var PaginationTokenExpiredException_Message = &s3yXL
+
+var _Region = &ssvEb
+
+var _RegionFilterList = &si8sC
+var _RegionFilterList_member = &sdNBK
+
+var _ReportingTagKeys = &sVdIS
+var _ReportingTagKeys_member = &sxS3B
+
+var RequiredTag = &smsU2
+var RequiredTag_ResourceType = &stPzB
+var RequiredTag_CloudFormationResourceTypes = &sISbP
+var RequiredTag_ReportingTagKeys = &suijL
+
+var _RequiredTagsForListRequiredTags = &sNj5Q
+var _RequiredTagsForListRequiredTags_member = &sTcms
+
+var _ResourceARN = &sOvvl
+
+var _ResourceARNListForGet = &sL91T
+var _ResourceARNListForGet_member = &smnX4
+
+var _ResourceARNListForTagUntag = &sXDTI
+var _ResourceARNListForTagUntag_member = &sCCkE
+
+var _ResourcesPerPage = &sn3BP
+
+var ResourceTagMapping = &scBs2
+var ResourceTagMapping_ResourceARN = &sxKtW
+var ResourceTagMapping_Tags = &sp59a
+var ResourceTagMapping_ComplianceDetails = &sOHIX
+
+var _ResourceTagMappingList = &sQirz
+var _ResourceTagMappingList_member = &sYdVq
+
+var _ResourceType = &sgfo9
+
+var _ResourceTypeFilterList = &snfLD
+var _ResourceTypeFilterList_member = &s4nT0
+
+var _S3Bucket = &sQbiU
+
+var _S3Location = &sJu0v
+
+var _StartDate = &sVg2d
+
+var _Status = &sMUhg
+
+var _StatusCode = &sQ7cK
+
+var Summary = &scUw1
+var Summary_LastUpdated = &sCnec
+var Summary_TargetId = &sDNKs
+var Summary_TargetIdType = &sZAeD
+var Summary_Region = &seyrJ
+var Summary_ResourceType = &sNWtn
+var Summary_NonCompliantResources = &sbaco
+
+var _SummaryList = &sDmKh
+var _SummaryList_member = &s95Rz
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var TagFilter = &sANKQ
+var TagFilter_Key = &s4PXP
+var TagFilter_Values = &sOSLD
+
+var _TagFilterList = &sEakF
+var _TagFilterList_member = &sKu8P
+
+var _TagKey = &snU9A
+
+var _TagKeyFilterList = &sHuY8
+var _TagKeyFilterList_member = &sRqiA
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagKeyListForUntag = &sGXnJ
+var _TagKeyListForUntag_member = &sQpEX
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagsPerPage = &seoS4
+
+var _TagValue = &sH8rv
+
+var _TagValueList = &sW9jq
+var _TagValueList_member = &sxSCJ
+
+var _TagValuesOutputList = &sOF2r
+var _TagValuesOutputList_member = &szNJ2
+
+var _TargetId = &sIs3n
+
+var _TargetIdFilterList = &sxguO
+var _TargetIdFilterList_member = &sK7cv
+
+var TargetIdType = &sPPjt
+var TargetIdType_ACCOUNT = &sApVZ
+var TargetIdType_OU = &sj21U
+var TargetIdType_ROOT = &suHEX
+
+var ThrottledException = &sjtTP
+var ThrottledException_Message = &sAFfv
+
+var DescribeReportCreationInput = &shq2e
+
+var DescribeReportCreationOutput = &ss3Vf
+var DescribeReportCreationOutput_Status = &sSvp5
+var DescribeReportCreationOutput_S3Location = &sku4S
+var DescribeReportCreationOutput_StartDate = &sU3Na
+var DescribeReportCreationOutput_ErrorMessage = &sYLg5
+
+var GetComplianceSummaryInput = &sRwPa
+var GetComplianceSummaryInput_TargetIdFilters = &seyJU
+var GetComplianceSummaryInput_RegionFilters = &saQ7i
+var GetComplianceSummaryInput_ResourceTypeFilters = &s7yll
+var GetComplianceSummaryInput_TagKeyFilters = &s0WtD
+var GetComplianceSummaryInput_GroupBy = &sqJyQ
+var GetComplianceSummaryInput_MaxResults = &s3tmk
+var GetComplianceSummaryInput_PaginationToken = &sMTGZ
+
+var GetComplianceSummaryOutput = &sGzb1
+var GetComplianceSummaryOutput_SummaryList = &s0YyB
+var GetComplianceSummaryOutput_PaginationToken = &s0UMZ
+
+var GetResourcesInput = &s0wwC
+var GetResourcesInput_PaginationToken = &sT0o6
+var GetResourcesInput_TagFilters = &sTrKb
+var GetResourcesInput_ResourcesPerPage = &sDwvD
+var GetResourcesInput_TagsPerPage = &st7Ru
+var GetResourcesInput_ResourceTypeFilters = &sz09L
+var GetResourcesInput_IncludeComplianceDetails = &sNT1L
+var GetResourcesInput_ExcludeCompliantResources = &sV9F3
+var GetResourcesInput_ResourceARNList = &sTwvy
+
+var GetResourcesOutput = &sbzqV
+var GetResourcesOutput_PaginationToken = &sBrOg
+var GetResourcesOutput_ResourceTagMappingList = &sPE9s
+
+var GetTagKeysInput = &sHVRR
+var GetTagKeysInput_PaginationToken = &sQRDR
+
+var GetTagKeysOutput = &snkcp
+var GetTagKeysOutput_PaginationToken = &sjBth
+var GetTagKeysOutput_TagKeys = &ssiR6
+
+var GetTagValuesInput = &ssA44
+var GetTagValuesInput_PaginationToken = &suVWF
+var GetTagValuesInput_Key = &svl2b
+
+var GetTagValuesOutput = &s8ICa
+var GetTagValuesOutput_PaginationToken = &seYhf
+var GetTagValuesOutput_TagValues = &shi4x
+
+var ListRequiredTagsInput = &sPqGr
+var ListRequiredTagsInput_NextToken = &s35ln
+var ListRequiredTagsInput_MaxResults = &slXh5
+
+var ListRequiredTagsOutput = &s3y47
+var ListRequiredTagsOutput_RequiredTags = &saonH
+var ListRequiredTagsOutput_NextToken = &sGacj
+
+var StartReportCreationInput = &sKYt4
+var StartReportCreationInput_S3Bucket = &sKcWa
+
+var StartReportCreationOutput = &sLy4I
+
+var TagResourcesInput = &snLKM
+var TagResourcesInput_ResourceARNList = &sITrk
+var TagResourcesInput_Tags = &sK9Pn
+
+var TagResourcesOutput = &sLShX
+var TagResourcesOutput_FailedResourcesMap = &sAcnK
+
+var UntagResourcesInput = &sTlH5
+var UntagResourcesInput_ResourceARNList = &s56EB
+var UntagResourcesInput_TagKeys = &sx7bs
+
+var UntagResourcesOutput = &sGQ4Q
+var UntagResourcesOutput_FailedResourcesMap = &sTL49
+
+var ResourceGroupsTaggingAPI_20170126 = &smithy.ServiceSchema{Schema: &sifxQ, Version: "2017-01-26"}

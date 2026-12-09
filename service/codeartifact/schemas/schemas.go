@@ -7,3457 +7,2915 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateExternalConnection                                            smithy.SchemaExtensions
-	eCopyPackageVersions                                                    smithy.SchemaExtensions
-	eCreateDomain                                                           smithy.SchemaExtensions
-	eCreatePackageGroup                                                     smithy.SchemaExtensions
-	eCreateRepository                                                       smithy.SchemaExtensions
-	eDeleteDomain                                                           smithy.SchemaExtensions
-	eDeleteDomainPermissionsPolicy                                          smithy.SchemaExtensions
-	eDeletePackage                                                          smithy.SchemaExtensions
-	eDeletePackageGroup                                                     smithy.SchemaExtensions
-	eDeletePackageVersions                                                  smithy.SchemaExtensions
-	eDeleteRepository                                                       smithy.SchemaExtensions
-	eDeleteRepositoryPermissionsPolicy                                      smithy.SchemaExtensions
-	eDescribeDomain                                                         smithy.SchemaExtensions
-	eDescribePackage                                                        smithy.SchemaExtensions
-	eDescribePackageGroup                                                   smithy.SchemaExtensions
-	eDescribePackageVersion                                                 smithy.SchemaExtensions
-	eDescribeRepository                                                     smithy.SchemaExtensions
-	eDisassociateExternalConnection                                         smithy.SchemaExtensions
-	eDisposePackageVersions                                                 smithy.SchemaExtensions
-	eGetAssociatedPackageGroup                                              smithy.SchemaExtensions
-	eGetAuthorizationToken                                                  smithy.SchemaExtensions
-	eGetDomainPermissionsPolicy                                             smithy.SchemaExtensions
-	eGetPackageVersionAsset                                                 smithy.SchemaExtensions
-	eGetPackageVersionReadme                                                smithy.SchemaExtensions
-	eGetRepositoryEndpoint                                                  smithy.SchemaExtensions
-	eGetRepositoryPermissionsPolicy                                         smithy.SchemaExtensions
-	eListAllowedRepositoriesForGroup                                        smithy.SchemaExtensions
-	eListAssociatedPackages                                                 smithy.SchemaExtensions
-	eListDomains                                                            smithy.SchemaExtensions
-	eListPackageGroups                                                      smithy.SchemaExtensions
-	eListPackages                                                           smithy.SchemaExtensions
-	eListPackageVersionAssets                                               smithy.SchemaExtensions
-	eListPackageVersionDependencies                                         smithy.SchemaExtensions
-	eListPackageVersions                                                    smithy.SchemaExtensions
-	eListRepositories                                                       smithy.SchemaExtensions
-	eListRepositoriesInDomain                                               smithy.SchemaExtensions
-	eListSubPackageGroups                                                   smithy.SchemaExtensions
-	eListTagsForResource                                                    smithy.SchemaExtensions
-	ePublishPackageVersion                                                  smithy.SchemaExtensions
-	ePutDomainPermissionsPolicy                                             smithy.SchemaExtensions
-	ePutPackageOriginConfiguration                                          smithy.SchemaExtensions
-	ePutRepositoryPermissionsPolicy                                         smithy.SchemaExtensions
-	eTagResource                                                            smithy.SchemaExtensions
-	eUntagResource                                                          smithy.SchemaExtensions
-	eUpdatePackageGroup                                                     smithy.SchemaExtensions
-	eUpdatePackageGroupOriginConfiguration                                  smithy.SchemaExtensions
-	eUpdatePackageVersionsStatus                                            smithy.SchemaExtensions
-	eUpdateRepository                                                       smithy.SchemaExtensions
-	e_CodeArtifactControlPlaneService                                       smithy.SchemaExtensions
-	eAccessDeniedException                                                  smithy.SchemaExtensions
-	eAccessDeniedException_message                                          smithy.SchemaExtensions
-	e_AccountId                                                             smithy.SchemaExtensions
-	eAllowPublish                                                           smithy.SchemaExtensions
-	eAllowPublish_ALLOW                                                     smithy.SchemaExtensions
-	eAllowPublish_BLOCK                                                     smithy.SchemaExtensions
-	eAllowUpstream                                                          smithy.SchemaExtensions
-	eAllowUpstream_ALLOW                                                    smithy.SchemaExtensions
-	eAllowUpstream_BLOCK                                                    smithy.SchemaExtensions
-	e_Arn                                                                   smithy.SchemaExtensions
-	e_Asset                                                                 smithy.SchemaExtensions
-	e_AssetHashes                                                           smithy.SchemaExtensions
-	e_AssetHashes_key                                                       smithy.SchemaExtensions
-	e_AssetHashes_value                                                     smithy.SchemaExtensions
-	e_AssetName                                                             smithy.SchemaExtensions
-	eAssetSummary                                                           smithy.SchemaExtensions
-	eAssetSummary_name                                                      smithy.SchemaExtensions
-	eAssetSummary_size                                                      smithy.SchemaExtensions
-	eAssetSummary_hashes                                                    smithy.SchemaExtensions
-	e_AssetSummaryList                                                      smithy.SchemaExtensions
-	e_AssetSummaryList_member                                               smithy.SchemaExtensions
-	eAssociatedPackage                                                      smithy.SchemaExtensions
-	eAssociatedPackage_format                                               smithy.SchemaExtensions
-	eAssociatedPackage_namespace                                            smithy.SchemaExtensions
-	eAssociatedPackage_package                                              smithy.SchemaExtensions
-	eAssociatedPackage_associationType                                      smithy.SchemaExtensions
-	e_AssociatedPackageList                                                 smithy.SchemaExtensions
-	e_AssociatedPackageList_member                                          smithy.SchemaExtensions
-	e_AuthorizationTokenDurationSeconds                                     smithy.SchemaExtensions
-	e_BooleanOptional                                                       smithy.SchemaExtensions
-	eConflictException                                                      smithy.SchemaExtensions
-	eConflictException_message                                              smithy.SchemaExtensions
-	eConflictException_resourceId                                           smithy.SchemaExtensions
-	eConflictException_resourceType                                         smithy.SchemaExtensions
-	e_Description                                                           smithy.SchemaExtensions
-	eDomainDescription                                                      smithy.SchemaExtensions
-	eDomainDescription_name                                                 smithy.SchemaExtensions
-	eDomainDescription_owner                                                smithy.SchemaExtensions
-	eDomainDescription_arn                                                  smithy.SchemaExtensions
-	eDomainDescription_status                                               smithy.SchemaExtensions
-	eDomainDescription_createdTime                                          smithy.SchemaExtensions
-	eDomainDescription_encryptionKey                                        smithy.SchemaExtensions
-	eDomainDescription_repositoryCount                                      smithy.SchemaExtensions
-	eDomainDescription_assetSizeBytes                                       smithy.SchemaExtensions
-	eDomainDescription_s3BucketArn                                          smithy.SchemaExtensions
-	eDomainEntryPoint                                                       smithy.SchemaExtensions
-	eDomainEntryPoint_repositoryName                                        smithy.SchemaExtensions
-	eDomainEntryPoint_externalConnectionName                                smithy.SchemaExtensions
-	e_DomainName                                                            smithy.SchemaExtensions
-	eDomainStatus                                                           smithy.SchemaExtensions
-	eDomainStatus_ACTIVE                                                    smithy.SchemaExtensions
-	eDomainStatus_DELETED                                                   smithy.SchemaExtensions
-	eDomainSummary                                                          smithy.SchemaExtensions
-	eDomainSummary_name                                                     smithy.SchemaExtensions
-	eDomainSummary_owner                                                    smithy.SchemaExtensions
-	eDomainSummary_arn                                                      smithy.SchemaExtensions
-	eDomainSummary_status                                                   smithy.SchemaExtensions
-	eDomainSummary_createdTime                                              smithy.SchemaExtensions
-	eDomainSummary_encryptionKey                                            smithy.SchemaExtensions
-	e_DomainSummaryList                                                     smithy.SchemaExtensions
-	e_DomainSummaryList_member                                              smithy.SchemaExtensions
-	eEndpointType                                                           smithy.SchemaExtensions
-	eEndpointType_DUALSTACK                                                 smithy.SchemaExtensions
-	eEndpointType_IPV4                                                      smithy.SchemaExtensions
-	e_ErrorMessage                                                          smithy.SchemaExtensions
-	e_ExternalConnectionName                                                smithy.SchemaExtensions
-	eExternalConnectionStatus                                               smithy.SchemaExtensions
-	eExternalConnectionStatus_AVAILABLE                                     smithy.SchemaExtensions
-	eHashAlgorithm                                                          smithy.SchemaExtensions
-	eHashAlgorithm_MD5                                                      smithy.SchemaExtensions
-	eHashAlgorithm_SHA1                                                     smithy.SchemaExtensions
-	eHashAlgorithm_SHA256                                                   smithy.SchemaExtensions
-	eHashAlgorithm_SHA512                                                   smithy.SchemaExtensions
-	e_HashValue                                                             smithy.SchemaExtensions
-	e_Integer                                                               smithy.SchemaExtensions
-	eInternalServerException                                                smithy.SchemaExtensions
-	eInternalServerException_message                                        smithy.SchemaExtensions
-	eLicenseInfo                                                            smithy.SchemaExtensions
-	eLicenseInfo_name                                                       smithy.SchemaExtensions
-	eLicenseInfo_url                                                        smithy.SchemaExtensions
-	e_LicenseInfoList                                                       smithy.SchemaExtensions
-	e_LicenseInfoList_member                                                smithy.SchemaExtensions
-	e_ListAllowedRepositoriesForGroupMaxResults                             smithy.SchemaExtensions
-	e_ListDomainsMaxResults                                                 smithy.SchemaExtensions
-	e_ListPackageGroupsMaxResults                                           smithy.SchemaExtensions
-	e_ListPackagesMaxResults                                                smithy.SchemaExtensions
-	e_ListPackageVersionAssetsMaxResults                                    smithy.SchemaExtensions
-	e_ListPackageVersionsMaxResults                                         smithy.SchemaExtensions
-	e_ListRepositoriesInDomainMaxResults                                    smithy.SchemaExtensions
-	e_ListRepositoriesMaxResults                                            smithy.SchemaExtensions
-	e_Long                                                                  smithy.SchemaExtensions
-	e_LongOptional                                                          smithy.SchemaExtensions
-	e_OriginRestrictions                                                    smithy.SchemaExtensions
-	e_OriginRestrictions_key                                                smithy.SchemaExtensions
-	e_OriginRestrictions_value                                              smithy.SchemaExtensions
-	ePackageDependency                                                      smithy.SchemaExtensions
-	ePackageDependency_namespace                                            smithy.SchemaExtensions
-	ePackageDependency_package                                              smithy.SchemaExtensions
-	ePackageDependency_dependencyType                                       smithy.SchemaExtensions
-	ePackageDependency_versionRequirement                                   smithy.SchemaExtensions
-	e_PackageDependencyList                                                 smithy.SchemaExtensions
-	e_PackageDependencyList_member                                          smithy.SchemaExtensions
-	ePackageDescription                                                     smithy.SchemaExtensions
-	ePackageDescription_format                                              smithy.SchemaExtensions
-	ePackageDescription_namespace                                           smithy.SchemaExtensions
-	ePackageDescription_name                                                smithy.SchemaExtensions
-	ePackageDescription_originConfiguration                                 smithy.SchemaExtensions
-	ePackageFormat                                                          smithy.SchemaExtensions
-	ePackageFormat_NPM                                                      smithy.SchemaExtensions
-	ePackageFormat_PYPI                                                     smithy.SchemaExtensions
-	ePackageFormat_MAVEN                                                    smithy.SchemaExtensions
-	ePackageFormat_NUGET                                                    smithy.SchemaExtensions
-	ePackageFormat_GENERIC                                                  smithy.SchemaExtensions
-	ePackageFormat_RUBY                                                     smithy.SchemaExtensions
-	ePackageFormat_SWIFT                                                    smithy.SchemaExtensions
-	ePackageFormat_CARGO                                                    smithy.SchemaExtensions
-	ePackageGroupAllowedRepository                                          smithy.SchemaExtensions
-	ePackageGroupAllowedRepository_repositoryName                           smithy.SchemaExtensions
-	ePackageGroupAllowedRepository_originRestrictionType                    smithy.SchemaExtensions
-	e_PackageGroupAllowedRepositoryList                                     smithy.SchemaExtensions
-	e_PackageGroupAllowedRepositoryList_member                              smithy.SchemaExtensions
-	e_PackageGroupAllowedRepositoryUpdate                                   smithy.SchemaExtensions
-	e_PackageGroupAllowedRepositoryUpdate_key                               smithy.SchemaExtensions
-	e_PackageGroupAllowedRepositoryUpdate_value                             smithy.SchemaExtensions
-	e_PackageGroupAllowedRepositoryUpdates                                  smithy.SchemaExtensions
-	e_PackageGroupAllowedRepositoryUpdates_key                              smithy.SchemaExtensions
-	e_PackageGroupAllowedRepositoryUpdates_value                            smithy.SchemaExtensions
-	ePackageGroupAllowedRepositoryUpdateType                                smithy.SchemaExtensions
-	ePackageGroupAllowedRepositoryUpdateType_ADDED                          smithy.SchemaExtensions
-	ePackageGroupAllowedRepositoryUpdateType_REMOVED                        smithy.SchemaExtensions
-	ePackageGroupAssociationType                                            smithy.SchemaExtensions
-	ePackageGroupAssociationType_STRONG                                     smithy.SchemaExtensions
-	ePackageGroupAssociationType_WEAK                                       smithy.SchemaExtensions
-	e_PackageGroupContactInfo                                               smithy.SchemaExtensions
-	ePackageGroupDescription                                                smithy.SchemaExtensions
-	ePackageGroupDescription_arn                                            smithy.SchemaExtensions
-	ePackageGroupDescription_pattern                                        smithy.SchemaExtensions
-	ePackageGroupDescription_domainName                                     smithy.SchemaExtensions
-	ePackageGroupDescription_domainOwner                                    smithy.SchemaExtensions
-	ePackageGroupDescription_createdTime                                    smithy.SchemaExtensions
-	ePackageGroupDescription_contactInfo                                    smithy.SchemaExtensions
-	ePackageGroupDescription_description                                    smithy.SchemaExtensions
-	ePackageGroupDescription_originConfiguration                            smithy.SchemaExtensions
-	ePackageGroupDescription_parent                                         smithy.SchemaExtensions
-	ePackageGroupOriginConfiguration                                        smithy.SchemaExtensions
-	ePackageGroupOriginConfiguration_restrictions                           smithy.SchemaExtensions
-	ePackageGroupOriginRestriction                                          smithy.SchemaExtensions
-	ePackageGroupOriginRestriction_mode                                     smithy.SchemaExtensions
-	ePackageGroupOriginRestriction_effectiveMode                            smithy.SchemaExtensions
-	ePackageGroupOriginRestriction_inheritedFrom                            smithy.SchemaExtensions
-	ePackageGroupOriginRestriction_repositoriesCount                        smithy.SchemaExtensions
-	ePackageGroupOriginRestrictionMode                                      smithy.SchemaExtensions
-	ePackageGroupOriginRestrictionMode_ALLOW                                smithy.SchemaExtensions
-	ePackageGroupOriginRestrictionMode_ALLOW_SPECIFIC_REPOSITORIES          smithy.SchemaExtensions
-	ePackageGroupOriginRestrictionMode_BLOCK                                smithy.SchemaExtensions
-	ePackageGroupOriginRestrictionMode_INHERIT                              smithy.SchemaExtensions
-	e_PackageGroupOriginRestrictions                                        smithy.SchemaExtensions
-	e_PackageGroupOriginRestrictions_key                                    smithy.SchemaExtensions
-	e_PackageGroupOriginRestrictions_value                                  smithy.SchemaExtensions
-	ePackageGroupOriginRestrictionType                                      smithy.SchemaExtensions
-	ePackageGroupOriginRestrictionType_EXTERNAL_UPSTREAM                    smithy.SchemaExtensions
-	ePackageGroupOriginRestrictionType_INTERNAL_UPSTREAM                    smithy.SchemaExtensions
-	ePackageGroupOriginRestrictionType_PUBLISH                              smithy.SchemaExtensions
-	e_PackageGroupPattern                                                   smithy.SchemaExtensions
-	e_PackageGroupPatternPrefix                                             smithy.SchemaExtensions
-	ePackageGroupReference                                                  smithy.SchemaExtensions
-	ePackageGroupReference_arn                                              smithy.SchemaExtensions
-	ePackageGroupReference_pattern                                          smithy.SchemaExtensions
-	ePackageGroupSummary                                                    smithy.SchemaExtensions
-	ePackageGroupSummary_arn                                                smithy.SchemaExtensions
-	ePackageGroupSummary_pattern                                            smithy.SchemaExtensions
-	ePackageGroupSummary_domainName                                         smithy.SchemaExtensions
-	ePackageGroupSummary_domainOwner                                        smithy.SchemaExtensions
-	ePackageGroupSummary_createdTime                                        smithy.SchemaExtensions
-	ePackageGroupSummary_contactInfo                                        smithy.SchemaExtensions
-	ePackageGroupSummary_description                                        smithy.SchemaExtensions
-	ePackageGroupSummary_originConfiguration                                smithy.SchemaExtensions
-	ePackageGroupSummary_parent                                             smithy.SchemaExtensions
-	e_PackageGroupSummaryList                                               smithy.SchemaExtensions
-	e_PackageGroupSummaryList_member                                        smithy.SchemaExtensions
-	e_PackageName                                                           smithy.SchemaExtensions
-	e_PackageNamespace                                                      smithy.SchemaExtensions
-	ePackageOriginConfiguration                                             smithy.SchemaExtensions
-	ePackageOriginConfiguration_restrictions                                smithy.SchemaExtensions
-	ePackageOriginRestrictions                                              smithy.SchemaExtensions
-	ePackageOriginRestrictions_publish                                      smithy.SchemaExtensions
-	ePackageOriginRestrictions_upstream                                     smithy.SchemaExtensions
-	ePackageSummary                                                         smithy.SchemaExtensions
-	ePackageSummary_format                                                  smithy.SchemaExtensions
-	ePackageSummary_namespace                                               smithy.SchemaExtensions
-	ePackageSummary_package                                                 smithy.SchemaExtensions
-	ePackageSummary_originConfiguration                                     smithy.SchemaExtensions
-	e_PackageSummaryList                                                    smithy.SchemaExtensions
-	e_PackageSummaryList_member                                             smithy.SchemaExtensions
-	e_PackageVersion                                                        smithy.SchemaExtensions
-	ePackageVersionDescription                                              smithy.SchemaExtensions
-	ePackageVersionDescription_format                                       smithy.SchemaExtensions
-	ePackageVersionDescription_namespace                                    smithy.SchemaExtensions
-	ePackageVersionDescription_packageName                                  smithy.SchemaExtensions
-	ePackageVersionDescription_displayName                                  smithy.SchemaExtensions
-	ePackageVersionDescription_version                                      smithy.SchemaExtensions
-	ePackageVersionDescription_summary                                      smithy.SchemaExtensions
-	ePackageVersionDescription_homePage                                     smithy.SchemaExtensions
-	ePackageVersionDescription_sourceCodeRepository                         smithy.SchemaExtensions
-	ePackageVersionDescription_publishedTime                                smithy.SchemaExtensions
-	ePackageVersionDescription_licenses                                     smithy.SchemaExtensions
-	ePackageVersionDescription_revision                                     smithy.SchemaExtensions
-	ePackageVersionDescription_status                                       smithy.SchemaExtensions
-	ePackageVersionDescription_origin                                       smithy.SchemaExtensions
-	ePackageVersionError                                                    smithy.SchemaExtensions
-	ePackageVersionError_errorCode                                          smithy.SchemaExtensions
-	ePackageVersionError_errorMessage                                       smithy.SchemaExtensions
-	ePackageVersionErrorCode                                                smithy.SchemaExtensions
-	ePackageVersionErrorCode_ALREADY_EXISTS                                 smithy.SchemaExtensions
-	ePackageVersionErrorCode_MISMATCHED_REVISION                            smithy.SchemaExtensions
-	ePackageVersionErrorCode_MISMATCHED_STATUS                              smithy.SchemaExtensions
-	ePackageVersionErrorCode_NOT_ALLOWED                                    smithy.SchemaExtensions
-	ePackageVersionErrorCode_NOT_FOUND                                      smithy.SchemaExtensions
-	ePackageVersionErrorCode_SKIPPED                                        smithy.SchemaExtensions
-	e_PackageVersionErrorMap                                                smithy.SchemaExtensions
-	e_PackageVersionErrorMap_key                                            smithy.SchemaExtensions
-	e_PackageVersionErrorMap_value                                          smithy.SchemaExtensions
-	e_PackageVersionList                                                    smithy.SchemaExtensions
-	e_PackageVersionList_member                                             smithy.SchemaExtensions
-	ePackageVersionOrigin                                                   smithy.SchemaExtensions
-	ePackageVersionOrigin_domainEntryPoint                                  smithy.SchemaExtensions
-	ePackageVersionOrigin_originType                                        smithy.SchemaExtensions
-	ePackageVersionOriginType                                               smithy.SchemaExtensions
-	ePackageVersionOriginType_INTERNAL                                      smithy.SchemaExtensions
-	ePackageVersionOriginType_EXTERNAL                                      smithy.SchemaExtensions
-	ePackageVersionOriginType_UNKNOWN                                       smithy.SchemaExtensions
-	e_PackageVersionRevision                                                smithy.SchemaExtensions
-	e_PackageVersionRevisionMap                                             smithy.SchemaExtensions
-	e_PackageVersionRevisionMap_key                                         smithy.SchemaExtensions
-	e_PackageVersionRevisionMap_value                                       smithy.SchemaExtensions
-	ePackageVersionSortType                                                 smithy.SchemaExtensions
-	ePackageVersionSortType_PUBLISHED_TIME                                  smithy.SchemaExtensions
-	ePackageVersionStatus                                                   smithy.SchemaExtensions
-	ePackageVersionStatus_PUBLISHED                                         smithy.SchemaExtensions
-	ePackageVersionStatus_UNFINISHED                                        smithy.SchemaExtensions
-	ePackageVersionStatus_UNLISTED                                          smithy.SchemaExtensions
-	ePackageVersionStatus_ARCHIVED                                          smithy.SchemaExtensions
-	ePackageVersionStatus_DISPOSED                                          smithy.SchemaExtensions
-	ePackageVersionStatus_DELETED                                           smithy.SchemaExtensions
-	ePackageVersionSummary                                                  smithy.SchemaExtensions
-	ePackageVersionSummary_version                                          smithy.SchemaExtensions
-	ePackageVersionSummary_revision                                         smithy.SchemaExtensions
-	ePackageVersionSummary_status                                           smithy.SchemaExtensions
-	ePackageVersionSummary_origin                                           smithy.SchemaExtensions
-	e_PackageVersionSummaryList                                             smithy.SchemaExtensions
-	e_PackageVersionSummaryList_member                                      smithy.SchemaExtensions
-	e_PaginationToken                                                       smithy.SchemaExtensions
-	e_PolicyDocument                                                        smithy.SchemaExtensions
-	e_PolicyRevision                                                        smithy.SchemaExtensions
-	eRepositoryDescription                                                  smithy.SchemaExtensions
-	eRepositoryDescription_name                                             smithy.SchemaExtensions
-	eRepositoryDescription_administratorAccount                             smithy.SchemaExtensions
-	eRepositoryDescription_domainName                                       smithy.SchemaExtensions
-	eRepositoryDescription_domainOwner                                      smithy.SchemaExtensions
-	eRepositoryDescription_arn                                              smithy.SchemaExtensions
-	eRepositoryDescription_description                                      smithy.SchemaExtensions
-	eRepositoryDescription_upstreams                                        smithy.SchemaExtensions
-	eRepositoryDescription_externalConnections                              smithy.SchemaExtensions
-	eRepositoryDescription_createdTime                                      smithy.SchemaExtensions
-	eRepositoryExternalConnectionInfo                                       smithy.SchemaExtensions
-	eRepositoryExternalConnectionInfo_externalConnectionName                smithy.SchemaExtensions
-	eRepositoryExternalConnectionInfo_packageFormat                         smithy.SchemaExtensions
-	eRepositoryExternalConnectionInfo_status                                smithy.SchemaExtensions
-	e_RepositoryExternalConnectionInfoList                                  smithy.SchemaExtensions
-	e_RepositoryExternalConnectionInfoList_member                           smithy.SchemaExtensions
-	e_RepositoryName                                                        smithy.SchemaExtensions
-	e_RepositoryNameList                                                    smithy.SchemaExtensions
-	e_RepositoryNameList_member                                             smithy.SchemaExtensions
-	eRepositorySummary                                                      smithy.SchemaExtensions
-	eRepositorySummary_name                                                 smithy.SchemaExtensions
-	eRepositorySummary_administratorAccount                                 smithy.SchemaExtensions
-	eRepositorySummary_domainName                                           smithy.SchemaExtensions
-	eRepositorySummary_domainOwner                                          smithy.SchemaExtensions
-	eRepositorySummary_arn                                                  smithy.SchemaExtensions
-	eRepositorySummary_description                                          smithy.SchemaExtensions
-	eRepositorySummary_createdTime                                          smithy.SchemaExtensions
-	e_RepositorySummaryList                                                 smithy.SchemaExtensions
-	e_RepositorySummaryList_member                                          smithy.SchemaExtensions
-	eResourceNotFoundException                                              smithy.SchemaExtensions
-	eResourceNotFoundException_message                                      smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                   smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                                 smithy.SchemaExtensions
-	eResourcePolicy                                                         smithy.SchemaExtensions
-	eResourcePolicy_resourceArn                                             smithy.SchemaExtensions
-	eResourcePolicy_revision                                                smithy.SchemaExtensions
-	eResourcePolicy_document                                                smithy.SchemaExtensions
-	eResourceType                                                           smithy.SchemaExtensions
-	eResourceType_DOMAIN                                                    smithy.SchemaExtensions
-	eResourceType_REPOSITORY                                                smithy.SchemaExtensions
-	eResourceType_PACKAGE                                                   smithy.SchemaExtensions
-	eResourceType_PACKAGE_VERSION                                           smithy.SchemaExtensions
-	eResourceType_ASSET                                                     smithy.SchemaExtensions
-	e_RetryAfterSeconds                                                     smithy.SchemaExtensions
-	eServiceQuotaExceededException                                          smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                               smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                             smithy.SchemaExtensions
-	e_SHA256                                                                smithy.SchemaExtensions
-	e_String                                                                smithy.SchemaExtensions
-	e_String255                                                             smithy.SchemaExtensions
-	eSuccessfulPackageVersionInfo                                           smithy.SchemaExtensions
-	eSuccessfulPackageVersionInfo_revision                                  smithy.SchemaExtensions
-	eSuccessfulPackageVersionInfo_status                                    smithy.SchemaExtensions
-	e_SuccessfulPackageVersionInfoMap                                       smithy.SchemaExtensions
-	e_SuccessfulPackageVersionInfoMap_key                                   smithy.SchemaExtensions
-	e_SuccessfulPackageVersionInfoMap_value                                 smithy.SchemaExtensions
-	eTag                                                                    smithy.SchemaExtensions
-	eTag_key                                                                smithy.SchemaExtensions
-	eTag_value                                                              smithy.SchemaExtensions
-	e_TagKey                                                                smithy.SchemaExtensions
-	e_TagKeyList                                                            smithy.SchemaExtensions
-	e_TagKeyList_member                                                     smithy.SchemaExtensions
-	e_TagList                                                               smithy.SchemaExtensions
-	e_TagList_member                                                        smithy.SchemaExtensions
-	e_TagValue                                                              smithy.SchemaExtensions
-	eThrottlingException                                                    smithy.SchemaExtensions
-	eThrottlingException_message                                            smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                                  smithy.SchemaExtensions
-	e_Timestamp                                                             smithy.SchemaExtensions
-	eUpstreamRepository                                                     smithy.SchemaExtensions
-	eUpstreamRepository_repositoryName                                      smithy.SchemaExtensions
-	eUpstreamRepositoryInfo                                                 smithy.SchemaExtensions
-	eUpstreamRepositoryInfo_repositoryName                                  smithy.SchemaExtensions
-	e_UpstreamRepositoryInfoList                                            smithy.SchemaExtensions
-	e_UpstreamRepositoryInfoList_member                                     smithy.SchemaExtensions
-	e_UpstreamRepositoryList                                                smithy.SchemaExtensions
-	e_UpstreamRepositoryList_member                                         smithy.SchemaExtensions
-	eValidationException                                                    smithy.SchemaExtensions
-	eValidationException_message                                            smithy.SchemaExtensions
-	eValidationException_reason                                             smithy.SchemaExtensions
-	eValidationExceptionReason                                              smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                                 smithy.SchemaExtensions
-	eValidationExceptionReason_ENCRYPTION_KEY_ERROR                         smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED                      smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION                            smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                        smithy.SchemaExtensions
-	eAssociateExternalConnectionRequest                                     smithy.SchemaExtensions
-	eAssociateExternalConnectionRequest_domain                              smithy.SchemaExtensions
-	eAssociateExternalConnectionRequest_domainOwner                         smithy.SchemaExtensions
-	eAssociateExternalConnectionRequest_repository                          smithy.SchemaExtensions
-	eAssociateExternalConnectionRequest_externalConnection                  smithy.SchemaExtensions
-	eAssociateExternalConnectionResult                                      smithy.SchemaExtensions
-	eAssociateExternalConnectionResult_repository                           smithy.SchemaExtensions
-	eCopyPackageVersionsRequest                                             smithy.SchemaExtensions
-	eCopyPackageVersionsRequest_domain                                      smithy.SchemaExtensions
-	eCopyPackageVersionsRequest_domainOwner                                 smithy.SchemaExtensions
-	eCopyPackageVersionsRequest_sourceRepository                            smithy.SchemaExtensions
-	eCopyPackageVersionsRequest_destinationRepository                       smithy.SchemaExtensions
-	eCopyPackageVersionsRequest_format                                      smithy.SchemaExtensions
-	eCopyPackageVersionsRequest_namespace                                   smithy.SchemaExtensions
-	eCopyPackageVersionsRequest_package                                     smithy.SchemaExtensions
-	eCopyPackageVersionsRequest_versions                                    smithy.SchemaExtensions
-	eCopyPackageVersionsRequest_versionRevisions                            smithy.SchemaExtensions
-	eCopyPackageVersionsRequest_allowOverwrite                              smithy.SchemaExtensions
-	eCopyPackageVersionsRequest_includeFromUpstream                         smithy.SchemaExtensions
-	eCopyPackageVersionsResult                                              smithy.SchemaExtensions
-	eCopyPackageVersionsResult_successfulVersions                           smithy.SchemaExtensions
-	eCopyPackageVersionsResult_failedVersions                               smithy.SchemaExtensions
-	eCreateDomainRequest                                                    smithy.SchemaExtensions
-	eCreateDomainRequest_domain                                             smithy.SchemaExtensions
-	eCreateDomainRequest_encryptionKey                                      smithy.SchemaExtensions
-	eCreateDomainRequest_tags                                               smithy.SchemaExtensions
-	eCreateDomainResult                                                     smithy.SchemaExtensions
-	eCreateDomainResult_domain                                              smithy.SchemaExtensions
-	eCreatePackageGroupRequest                                              smithy.SchemaExtensions
-	eCreatePackageGroupRequest_domain                                       smithy.SchemaExtensions
-	eCreatePackageGroupRequest_domainOwner                                  smithy.SchemaExtensions
-	eCreatePackageGroupRequest_packageGroup                                 smithy.SchemaExtensions
-	eCreatePackageGroupRequest_contactInfo                                  smithy.SchemaExtensions
-	eCreatePackageGroupRequest_description                                  smithy.SchemaExtensions
-	eCreatePackageGroupRequest_tags                                         smithy.SchemaExtensions
-	eCreatePackageGroupResult                                               smithy.SchemaExtensions
-	eCreatePackageGroupResult_packageGroup                                  smithy.SchemaExtensions
-	eCreateRepositoryRequest                                                smithy.SchemaExtensions
-	eCreateRepositoryRequest_domain                                         smithy.SchemaExtensions
-	eCreateRepositoryRequest_domainOwner                                    smithy.SchemaExtensions
-	eCreateRepositoryRequest_repository                                     smithy.SchemaExtensions
-	eCreateRepositoryRequest_description                                    smithy.SchemaExtensions
-	eCreateRepositoryRequest_upstreams                                      smithy.SchemaExtensions
-	eCreateRepositoryRequest_tags                                           smithy.SchemaExtensions
-	eCreateRepositoryResult                                                 smithy.SchemaExtensions
-	eCreateRepositoryResult_repository                                      smithy.SchemaExtensions
-	eDeleteDomainRequest                                                    smithy.SchemaExtensions
-	eDeleteDomainRequest_domain                                             smithy.SchemaExtensions
-	eDeleteDomainRequest_domainOwner                                        smithy.SchemaExtensions
-	eDeleteDomainResult                                                     smithy.SchemaExtensions
-	eDeleteDomainResult_domain                                              smithy.SchemaExtensions
-	eDeleteDomainPermissionsPolicyRequest                                   smithy.SchemaExtensions
-	eDeleteDomainPermissionsPolicyRequest_domain                            smithy.SchemaExtensions
-	eDeleteDomainPermissionsPolicyRequest_domainOwner                       smithy.SchemaExtensions
-	eDeleteDomainPermissionsPolicyRequest_policyRevision                    smithy.SchemaExtensions
-	eDeleteDomainPermissionsPolicyResult                                    smithy.SchemaExtensions
-	eDeleteDomainPermissionsPolicyResult_policy                             smithy.SchemaExtensions
-	eDeletePackageGroupRequest                                              smithy.SchemaExtensions
-	eDeletePackageGroupRequest_domain                                       smithy.SchemaExtensions
-	eDeletePackageGroupRequest_domainOwner                                  smithy.SchemaExtensions
-	eDeletePackageGroupRequest_packageGroup                                 smithy.SchemaExtensions
-	eDeletePackageGroupResult                                               smithy.SchemaExtensions
-	eDeletePackageGroupResult_packageGroup                                  smithy.SchemaExtensions
-	eDeletePackageRequest                                                   smithy.SchemaExtensions
-	eDeletePackageRequest_domain                                            smithy.SchemaExtensions
-	eDeletePackageRequest_domainOwner                                       smithy.SchemaExtensions
-	eDeletePackageRequest_repository                                        smithy.SchemaExtensions
-	eDeletePackageRequest_format                                            smithy.SchemaExtensions
-	eDeletePackageRequest_namespace                                         smithy.SchemaExtensions
-	eDeletePackageRequest_package                                           smithy.SchemaExtensions
-	eDeletePackageResult                                                    smithy.SchemaExtensions
-	eDeletePackageResult_deletedPackage                                     smithy.SchemaExtensions
-	eDeletePackageVersionsRequest                                           smithy.SchemaExtensions
-	eDeletePackageVersionsRequest_domain                                    smithy.SchemaExtensions
-	eDeletePackageVersionsRequest_domainOwner                               smithy.SchemaExtensions
-	eDeletePackageVersionsRequest_repository                                smithy.SchemaExtensions
-	eDeletePackageVersionsRequest_format                                    smithy.SchemaExtensions
-	eDeletePackageVersionsRequest_namespace                                 smithy.SchemaExtensions
-	eDeletePackageVersionsRequest_package                                   smithy.SchemaExtensions
-	eDeletePackageVersionsRequest_versions                                  smithy.SchemaExtensions
-	eDeletePackageVersionsRequest_expectedStatus                            smithy.SchemaExtensions
-	eDeletePackageVersionsResult                                            smithy.SchemaExtensions
-	eDeletePackageVersionsResult_successfulVersions                         smithy.SchemaExtensions
-	eDeletePackageVersionsResult_failedVersions                             smithy.SchemaExtensions
-	eDeleteRepositoryRequest                                                smithy.SchemaExtensions
-	eDeleteRepositoryRequest_domain                                         smithy.SchemaExtensions
-	eDeleteRepositoryRequest_domainOwner                                    smithy.SchemaExtensions
-	eDeleteRepositoryRequest_repository                                     smithy.SchemaExtensions
-	eDeleteRepositoryResult                                                 smithy.SchemaExtensions
-	eDeleteRepositoryResult_repository                                      smithy.SchemaExtensions
-	eDeleteRepositoryPermissionsPolicyRequest                               smithy.SchemaExtensions
-	eDeleteRepositoryPermissionsPolicyRequest_domain                        smithy.SchemaExtensions
-	eDeleteRepositoryPermissionsPolicyRequest_domainOwner                   smithy.SchemaExtensions
-	eDeleteRepositoryPermissionsPolicyRequest_repository                    smithy.SchemaExtensions
-	eDeleteRepositoryPermissionsPolicyRequest_policyRevision                smithy.SchemaExtensions
-	eDeleteRepositoryPermissionsPolicyResult                                smithy.SchemaExtensions
-	eDeleteRepositoryPermissionsPolicyResult_policy                         smithy.SchemaExtensions
-	eDescribeDomainRequest                                                  smithy.SchemaExtensions
-	eDescribeDomainRequest_domain                                           smithy.SchemaExtensions
-	eDescribeDomainRequest_domainOwner                                      smithy.SchemaExtensions
-	eDescribeDomainResult                                                   smithy.SchemaExtensions
-	eDescribeDomainResult_domain                                            smithy.SchemaExtensions
-	eDescribePackageGroupRequest                                            smithy.SchemaExtensions
-	eDescribePackageGroupRequest_domain                                     smithy.SchemaExtensions
-	eDescribePackageGroupRequest_domainOwner                                smithy.SchemaExtensions
-	eDescribePackageGroupRequest_packageGroup                               smithy.SchemaExtensions
-	eDescribePackageGroupResult                                             smithy.SchemaExtensions
-	eDescribePackageGroupResult_packageGroup                                smithy.SchemaExtensions
-	eDescribePackageRequest                                                 smithy.SchemaExtensions
-	eDescribePackageRequest_domain                                          smithy.SchemaExtensions
-	eDescribePackageRequest_domainOwner                                     smithy.SchemaExtensions
-	eDescribePackageRequest_repository                                      smithy.SchemaExtensions
-	eDescribePackageRequest_format                                          smithy.SchemaExtensions
-	eDescribePackageRequest_namespace                                       smithy.SchemaExtensions
-	eDescribePackageRequest_package                                         smithy.SchemaExtensions
-	eDescribePackageResult                                                  smithy.SchemaExtensions
-	eDescribePackageResult_package                                          smithy.SchemaExtensions
-	eDescribePackageVersionRequest                                          smithy.SchemaExtensions
-	eDescribePackageVersionRequest_domain                                   smithy.SchemaExtensions
-	eDescribePackageVersionRequest_domainOwner                              smithy.SchemaExtensions
-	eDescribePackageVersionRequest_repository                               smithy.SchemaExtensions
-	eDescribePackageVersionRequest_format                                   smithy.SchemaExtensions
-	eDescribePackageVersionRequest_namespace                                smithy.SchemaExtensions
-	eDescribePackageVersionRequest_package                                  smithy.SchemaExtensions
-	eDescribePackageVersionRequest_packageVersion                           smithy.SchemaExtensions
-	eDescribePackageVersionResult                                           smithy.SchemaExtensions
-	eDescribePackageVersionResult_packageVersion                            smithy.SchemaExtensions
-	eDescribeRepositoryRequest                                              smithy.SchemaExtensions
-	eDescribeRepositoryRequest_domain                                       smithy.SchemaExtensions
-	eDescribeRepositoryRequest_domainOwner                                  smithy.SchemaExtensions
-	eDescribeRepositoryRequest_repository                                   smithy.SchemaExtensions
-	eDescribeRepositoryResult                                               smithy.SchemaExtensions
-	eDescribeRepositoryResult_repository                                    smithy.SchemaExtensions
-	eDisassociateExternalConnectionRequest                                  smithy.SchemaExtensions
-	eDisassociateExternalConnectionRequest_domain                           smithy.SchemaExtensions
-	eDisassociateExternalConnectionRequest_domainOwner                      smithy.SchemaExtensions
-	eDisassociateExternalConnectionRequest_repository                       smithy.SchemaExtensions
-	eDisassociateExternalConnectionRequest_externalConnection               smithy.SchemaExtensions
-	eDisassociateExternalConnectionResult                                   smithy.SchemaExtensions
-	eDisassociateExternalConnectionResult_repository                        smithy.SchemaExtensions
-	eDisposePackageVersionsRequest                                          smithy.SchemaExtensions
-	eDisposePackageVersionsRequest_domain                                   smithy.SchemaExtensions
-	eDisposePackageVersionsRequest_domainOwner                              smithy.SchemaExtensions
-	eDisposePackageVersionsRequest_repository                               smithy.SchemaExtensions
-	eDisposePackageVersionsRequest_format                                   smithy.SchemaExtensions
-	eDisposePackageVersionsRequest_namespace                                smithy.SchemaExtensions
-	eDisposePackageVersionsRequest_package                                  smithy.SchemaExtensions
-	eDisposePackageVersionsRequest_versions                                 smithy.SchemaExtensions
-	eDisposePackageVersionsRequest_versionRevisions                         smithy.SchemaExtensions
-	eDisposePackageVersionsRequest_expectedStatus                           smithy.SchemaExtensions
-	eDisposePackageVersionsResult                                           smithy.SchemaExtensions
-	eDisposePackageVersionsResult_successfulVersions                        smithy.SchemaExtensions
-	eDisposePackageVersionsResult_failedVersions                            smithy.SchemaExtensions
-	eGetAssociatedPackageGroupRequest                                       smithy.SchemaExtensions
-	eGetAssociatedPackageGroupRequest_domain                                smithy.SchemaExtensions
-	eGetAssociatedPackageGroupRequest_domainOwner                           smithy.SchemaExtensions
-	eGetAssociatedPackageGroupRequest_format                                smithy.SchemaExtensions
-	eGetAssociatedPackageGroupRequest_namespace                             smithy.SchemaExtensions
-	eGetAssociatedPackageGroupRequest_package                               smithy.SchemaExtensions
-	eGetAssociatedPackageGroupResult                                        smithy.SchemaExtensions
-	eGetAssociatedPackageGroupResult_packageGroup                           smithy.SchemaExtensions
-	eGetAssociatedPackageGroupResult_associationType                        smithy.SchemaExtensions
-	eGetAuthorizationTokenRequest                                           smithy.SchemaExtensions
-	eGetAuthorizationTokenRequest_domain                                    smithy.SchemaExtensions
-	eGetAuthorizationTokenRequest_domainOwner                               smithy.SchemaExtensions
-	eGetAuthorizationTokenRequest_durationSeconds                           smithy.SchemaExtensions
-	eGetAuthorizationTokenResult                                            smithy.SchemaExtensions
-	eGetAuthorizationTokenResult_authorizationToken                         smithy.SchemaExtensions
-	eGetAuthorizationTokenResult_expiration                                 smithy.SchemaExtensions
-	eGetDomainPermissionsPolicyRequest                                      smithy.SchemaExtensions
-	eGetDomainPermissionsPolicyRequest_domain                               smithy.SchemaExtensions
-	eGetDomainPermissionsPolicyRequest_domainOwner                          smithy.SchemaExtensions
-	eGetDomainPermissionsPolicyResult                                       smithy.SchemaExtensions
-	eGetDomainPermissionsPolicyResult_policy                                smithy.SchemaExtensions
-	eGetPackageVersionAssetRequest                                          smithy.SchemaExtensions
-	eGetPackageVersionAssetRequest_domain                                   smithy.SchemaExtensions
-	eGetPackageVersionAssetRequest_domainOwner                              smithy.SchemaExtensions
-	eGetPackageVersionAssetRequest_repository                               smithy.SchemaExtensions
-	eGetPackageVersionAssetRequest_format                                   smithy.SchemaExtensions
-	eGetPackageVersionAssetRequest_namespace                                smithy.SchemaExtensions
-	eGetPackageVersionAssetRequest_package                                  smithy.SchemaExtensions
-	eGetPackageVersionAssetRequest_packageVersion                           smithy.SchemaExtensions
-	eGetPackageVersionAssetRequest_asset                                    smithy.SchemaExtensions
-	eGetPackageVersionAssetRequest_packageVersionRevision                   smithy.SchemaExtensions
-	eGetPackageVersionAssetResult                                           smithy.SchemaExtensions
-	eGetPackageVersionAssetResult_asset                                     smithy.SchemaExtensions
-	eGetPackageVersionAssetResult_assetName                                 smithy.SchemaExtensions
-	eGetPackageVersionAssetResult_packageVersion                            smithy.SchemaExtensions
-	eGetPackageVersionAssetResult_packageVersionRevision                    smithy.SchemaExtensions
-	eGetPackageVersionReadmeRequest                                         smithy.SchemaExtensions
-	eGetPackageVersionReadmeRequest_domain                                  smithy.SchemaExtensions
-	eGetPackageVersionReadmeRequest_domainOwner                             smithy.SchemaExtensions
-	eGetPackageVersionReadmeRequest_repository                              smithy.SchemaExtensions
-	eGetPackageVersionReadmeRequest_format                                  smithy.SchemaExtensions
-	eGetPackageVersionReadmeRequest_namespace                               smithy.SchemaExtensions
-	eGetPackageVersionReadmeRequest_package                                 smithy.SchemaExtensions
-	eGetPackageVersionReadmeRequest_packageVersion                          smithy.SchemaExtensions
-	eGetPackageVersionReadmeResult                                          smithy.SchemaExtensions
-	eGetPackageVersionReadmeResult_format                                   smithy.SchemaExtensions
-	eGetPackageVersionReadmeResult_namespace                                smithy.SchemaExtensions
-	eGetPackageVersionReadmeResult_package                                  smithy.SchemaExtensions
-	eGetPackageVersionReadmeResult_version                                  smithy.SchemaExtensions
-	eGetPackageVersionReadmeResult_versionRevision                          smithy.SchemaExtensions
-	eGetPackageVersionReadmeResult_readme                                   smithy.SchemaExtensions
-	eGetRepositoryEndpointRequest                                           smithy.SchemaExtensions
-	eGetRepositoryEndpointRequest_domain                                    smithy.SchemaExtensions
-	eGetRepositoryEndpointRequest_domainOwner                               smithy.SchemaExtensions
-	eGetRepositoryEndpointRequest_repository                                smithy.SchemaExtensions
-	eGetRepositoryEndpointRequest_format                                    smithy.SchemaExtensions
-	eGetRepositoryEndpointRequest_endpointType                              smithy.SchemaExtensions
-	eGetRepositoryEndpointResult                                            smithy.SchemaExtensions
-	eGetRepositoryEndpointResult_repositoryEndpoint                         smithy.SchemaExtensions
-	eGetRepositoryPermissionsPolicyRequest                                  smithy.SchemaExtensions
-	eGetRepositoryPermissionsPolicyRequest_domain                           smithy.SchemaExtensions
-	eGetRepositoryPermissionsPolicyRequest_domainOwner                      smithy.SchemaExtensions
-	eGetRepositoryPermissionsPolicyRequest_repository                       smithy.SchemaExtensions
-	eGetRepositoryPermissionsPolicyResult                                   smithy.SchemaExtensions
-	eGetRepositoryPermissionsPolicyResult_policy                            smithy.SchemaExtensions
-	eListAllowedRepositoriesForGroupRequest                                 smithy.SchemaExtensions
-	eListAllowedRepositoriesForGroupRequest_domain                          smithy.SchemaExtensions
-	eListAllowedRepositoriesForGroupRequest_domainOwner                     smithy.SchemaExtensions
-	eListAllowedRepositoriesForGroupRequest_packageGroup                    smithy.SchemaExtensions
-	eListAllowedRepositoriesForGroupRequest_originRestrictionType           smithy.SchemaExtensions
-	eListAllowedRepositoriesForGroupRequest_maxResults                      smithy.SchemaExtensions
-	eListAllowedRepositoriesForGroupRequest_nextToken                       smithy.SchemaExtensions
-	eListAllowedRepositoriesForGroupResult                                  smithy.SchemaExtensions
-	eListAllowedRepositoriesForGroupResult_allowedRepositories              smithy.SchemaExtensions
-	eListAllowedRepositoriesForGroupResult_nextToken                        smithy.SchemaExtensions
-	eListAssociatedPackagesRequest                                          smithy.SchemaExtensions
-	eListAssociatedPackagesRequest_domain                                   smithy.SchemaExtensions
-	eListAssociatedPackagesRequest_domainOwner                              smithy.SchemaExtensions
-	eListAssociatedPackagesRequest_packageGroup                             smithy.SchemaExtensions
-	eListAssociatedPackagesRequest_maxResults                               smithy.SchemaExtensions
-	eListAssociatedPackagesRequest_nextToken                                smithy.SchemaExtensions
-	eListAssociatedPackagesRequest_preview                                  smithy.SchemaExtensions
-	eListAssociatedPackagesResult                                           smithy.SchemaExtensions
-	eListAssociatedPackagesResult_packages                                  smithy.SchemaExtensions
-	eListAssociatedPackagesResult_nextToken                                 smithy.SchemaExtensions
-	eListDomainsRequest                                                     smithy.SchemaExtensions
-	eListDomainsRequest_maxResults                                          smithy.SchemaExtensions
-	eListDomainsRequest_nextToken                                           smithy.SchemaExtensions
-	eListDomainsResult                                                      smithy.SchemaExtensions
-	eListDomainsResult_domains                                              smithy.SchemaExtensions
-	eListDomainsResult_nextToken                                            smithy.SchemaExtensions
-	eListPackageGroupsRequest                                               smithy.SchemaExtensions
-	eListPackageGroupsRequest_domain                                        smithy.SchemaExtensions
-	eListPackageGroupsRequest_domainOwner                                   smithy.SchemaExtensions
-	eListPackageGroupsRequest_maxResults                                    smithy.SchemaExtensions
-	eListPackageGroupsRequest_nextToken                                     smithy.SchemaExtensions
-	eListPackageGroupsRequest_prefix                                        smithy.SchemaExtensions
-	eListPackageGroupsResult                                                smithy.SchemaExtensions
-	eListPackageGroupsResult_packageGroups                                  smithy.SchemaExtensions
-	eListPackageGroupsResult_nextToken                                      smithy.SchemaExtensions
-	eListPackagesRequest                                                    smithy.SchemaExtensions
-	eListPackagesRequest_domain                                             smithy.SchemaExtensions
-	eListPackagesRequest_domainOwner                                        smithy.SchemaExtensions
-	eListPackagesRequest_repository                                         smithy.SchemaExtensions
-	eListPackagesRequest_format                                             smithy.SchemaExtensions
-	eListPackagesRequest_namespace                                          smithy.SchemaExtensions
-	eListPackagesRequest_packagePrefix                                      smithy.SchemaExtensions
-	eListPackagesRequest_maxResults                                         smithy.SchemaExtensions
-	eListPackagesRequest_nextToken                                          smithy.SchemaExtensions
-	eListPackagesRequest_publish                                            smithy.SchemaExtensions
-	eListPackagesRequest_upstream                                           smithy.SchemaExtensions
-	eListPackagesResult                                                     smithy.SchemaExtensions
-	eListPackagesResult_packages                                            smithy.SchemaExtensions
-	eListPackagesResult_nextToken                                           smithy.SchemaExtensions
-	eListPackageVersionAssetsRequest                                        smithy.SchemaExtensions
-	eListPackageVersionAssetsRequest_domain                                 smithy.SchemaExtensions
-	eListPackageVersionAssetsRequest_domainOwner                            smithy.SchemaExtensions
-	eListPackageVersionAssetsRequest_repository                             smithy.SchemaExtensions
-	eListPackageVersionAssetsRequest_format                                 smithy.SchemaExtensions
-	eListPackageVersionAssetsRequest_namespace                              smithy.SchemaExtensions
-	eListPackageVersionAssetsRequest_package                                smithy.SchemaExtensions
-	eListPackageVersionAssetsRequest_packageVersion                         smithy.SchemaExtensions
-	eListPackageVersionAssetsRequest_maxResults                             smithy.SchemaExtensions
-	eListPackageVersionAssetsRequest_nextToken                              smithy.SchemaExtensions
-	eListPackageVersionAssetsResult                                         smithy.SchemaExtensions
-	eListPackageVersionAssetsResult_format                                  smithy.SchemaExtensions
-	eListPackageVersionAssetsResult_namespace                               smithy.SchemaExtensions
-	eListPackageVersionAssetsResult_package                                 smithy.SchemaExtensions
-	eListPackageVersionAssetsResult_version                                 smithy.SchemaExtensions
-	eListPackageVersionAssetsResult_versionRevision                         smithy.SchemaExtensions
-	eListPackageVersionAssetsResult_nextToken                               smithy.SchemaExtensions
-	eListPackageVersionAssetsResult_assets                                  smithy.SchemaExtensions
-	eListPackageVersionDependenciesRequest                                  smithy.SchemaExtensions
-	eListPackageVersionDependenciesRequest_domain                           smithy.SchemaExtensions
-	eListPackageVersionDependenciesRequest_domainOwner                      smithy.SchemaExtensions
-	eListPackageVersionDependenciesRequest_repository                       smithy.SchemaExtensions
-	eListPackageVersionDependenciesRequest_format                           smithy.SchemaExtensions
-	eListPackageVersionDependenciesRequest_namespace                        smithy.SchemaExtensions
-	eListPackageVersionDependenciesRequest_package                          smithy.SchemaExtensions
-	eListPackageVersionDependenciesRequest_packageVersion                   smithy.SchemaExtensions
-	eListPackageVersionDependenciesRequest_nextToken                        smithy.SchemaExtensions
-	eListPackageVersionDependenciesResult                                   smithy.SchemaExtensions
-	eListPackageVersionDependenciesResult_format                            smithy.SchemaExtensions
-	eListPackageVersionDependenciesResult_namespace                         smithy.SchemaExtensions
-	eListPackageVersionDependenciesResult_package                           smithy.SchemaExtensions
-	eListPackageVersionDependenciesResult_version                           smithy.SchemaExtensions
-	eListPackageVersionDependenciesResult_versionRevision                   smithy.SchemaExtensions
-	eListPackageVersionDependenciesResult_nextToken                         smithy.SchemaExtensions
-	eListPackageVersionDependenciesResult_dependencies                      smithy.SchemaExtensions
-	eListPackageVersionsRequest                                             smithy.SchemaExtensions
-	eListPackageVersionsRequest_domain                                      smithy.SchemaExtensions
-	eListPackageVersionsRequest_domainOwner                                 smithy.SchemaExtensions
-	eListPackageVersionsRequest_repository                                  smithy.SchemaExtensions
-	eListPackageVersionsRequest_format                                      smithy.SchemaExtensions
-	eListPackageVersionsRequest_namespace                                   smithy.SchemaExtensions
-	eListPackageVersionsRequest_package                                     smithy.SchemaExtensions
-	eListPackageVersionsRequest_status                                      smithy.SchemaExtensions
-	eListPackageVersionsRequest_sortBy                                      smithy.SchemaExtensions
-	eListPackageVersionsRequest_maxResults                                  smithy.SchemaExtensions
-	eListPackageVersionsRequest_nextToken                                   smithy.SchemaExtensions
-	eListPackageVersionsRequest_originType                                  smithy.SchemaExtensions
-	eListPackageVersionsResult                                              smithy.SchemaExtensions
-	eListPackageVersionsResult_defaultDisplayVersion                        smithy.SchemaExtensions
-	eListPackageVersionsResult_format                                       smithy.SchemaExtensions
-	eListPackageVersionsResult_namespace                                    smithy.SchemaExtensions
-	eListPackageVersionsResult_package                                      smithy.SchemaExtensions
-	eListPackageVersionsResult_versions                                     smithy.SchemaExtensions
-	eListPackageVersionsResult_nextToken                                    smithy.SchemaExtensions
-	eListRepositoriesInDomainRequest                                        smithy.SchemaExtensions
-	eListRepositoriesInDomainRequest_domain                                 smithy.SchemaExtensions
-	eListRepositoriesInDomainRequest_domainOwner                            smithy.SchemaExtensions
-	eListRepositoriesInDomainRequest_administratorAccount                   smithy.SchemaExtensions
-	eListRepositoriesInDomainRequest_repositoryPrefix                       smithy.SchemaExtensions
-	eListRepositoriesInDomainRequest_maxResults                             smithy.SchemaExtensions
-	eListRepositoriesInDomainRequest_nextToken                              smithy.SchemaExtensions
-	eListRepositoriesInDomainResult                                         smithy.SchemaExtensions
-	eListRepositoriesInDomainResult_repositories                            smithy.SchemaExtensions
-	eListRepositoriesInDomainResult_nextToken                               smithy.SchemaExtensions
-	eListRepositoriesRequest                                                smithy.SchemaExtensions
-	eListRepositoriesRequest_repositoryPrefix                               smithy.SchemaExtensions
-	eListRepositoriesRequest_maxResults                                     smithy.SchemaExtensions
-	eListRepositoriesRequest_nextToken                                      smithy.SchemaExtensions
-	eListRepositoriesResult                                                 smithy.SchemaExtensions
-	eListRepositoriesResult_repositories                                    smithy.SchemaExtensions
-	eListRepositoriesResult_nextToken                                       smithy.SchemaExtensions
-	eListSubPackageGroupsRequest                                            smithy.SchemaExtensions
-	eListSubPackageGroupsRequest_domain                                     smithy.SchemaExtensions
-	eListSubPackageGroupsRequest_domainOwner                                smithy.SchemaExtensions
-	eListSubPackageGroupsRequest_packageGroup                               smithy.SchemaExtensions
-	eListSubPackageGroupsRequest_maxResults                                 smithy.SchemaExtensions
-	eListSubPackageGroupsRequest_nextToken                                  smithy.SchemaExtensions
-	eListSubPackageGroupsResult                                             smithy.SchemaExtensions
-	eListSubPackageGroupsResult_packageGroups                               smithy.SchemaExtensions
-	eListSubPackageGroupsResult_nextToken                                   smithy.SchemaExtensions
-	eListTagsForResourceRequest                                             smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                 smithy.SchemaExtensions
-	eListTagsForResourceResult                                              smithy.SchemaExtensions
-	eListTagsForResourceResult_tags                                         smithy.SchemaExtensions
-	ePublishPackageVersionRequest                                           smithy.SchemaExtensions
-	ePublishPackageVersionRequest_domain                                    smithy.SchemaExtensions
-	ePublishPackageVersionRequest_domainOwner                               smithy.SchemaExtensions
-	ePublishPackageVersionRequest_repository                                smithy.SchemaExtensions
-	ePublishPackageVersionRequest_format                                    smithy.SchemaExtensions
-	ePublishPackageVersionRequest_namespace                                 smithy.SchemaExtensions
-	ePublishPackageVersionRequest_package                                   smithy.SchemaExtensions
-	ePublishPackageVersionRequest_packageVersion                            smithy.SchemaExtensions
-	ePublishPackageVersionRequest_assetContent                              smithy.SchemaExtensions
-	ePublishPackageVersionRequest_assetName                                 smithy.SchemaExtensions
-	ePublishPackageVersionRequest_assetSHA256                               smithy.SchemaExtensions
-	ePublishPackageVersionRequest_unfinished                                smithy.SchemaExtensions
-	ePublishPackageVersionResult                                            smithy.SchemaExtensions
-	ePublishPackageVersionResult_format                                     smithy.SchemaExtensions
-	ePublishPackageVersionResult_namespace                                  smithy.SchemaExtensions
-	ePublishPackageVersionResult_package                                    smithy.SchemaExtensions
-	ePublishPackageVersionResult_version                                    smithy.SchemaExtensions
-	ePublishPackageVersionResult_versionRevision                            smithy.SchemaExtensions
-	ePublishPackageVersionResult_status                                     smithy.SchemaExtensions
-	ePublishPackageVersionResult_asset                                      smithy.SchemaExtensions
-	ePutDomainPermissionsPolicyRequest                                      smithy.SchemaExtensions
-	ePutDomainPermissionsPolicyRequest_domain                               smithy.SchemaExtensions
-	ePutDomainPermissionsPolicyRequest_domainOwner                          smithy.SchemaExtensions
-	ePutDomainPermissionsPolicyRequest_policyRevision                       smithy.SchemaExtensions
-	ePutDomainPermissionsPolicyRequest_policyDocument                       smithy.SchemaExtensions
-	ePutDomainPermissionsPolicyResult                                       smithy.SchemaExtensions
-	ePutDomainPermissionsPolicyResult_policy                                smithy.SchemaExtensions
-	ePutPackageOriginConfigurationRequest                                   smithy.SchemaExtensions
-	ePutPackageOriginConfigurationRequest_domain                            smithy.SchemaExtensions
-	ePutPackageOriginConfigurationRequest_domainOwner                       smithy.SchemaExtensions
-	ePutPackageOriginConfigurationRequest_repository                        smithy.SchemaExtensions
-	ePutPackageOriginConfigurationRequest_format                            smithy.SchemaExtensions
-	ePutPackageOriginConfigurationRequest_namespace                         smithy.SchemaExtensions
-	ePutPackageOriginConfigurationRequest_package                           smithy.SchemaExtensions
-	ePutPackageOriginConfigurationRequest_restrictions                      smithy.SchemaExtensions
-	ePutPackageOriginConfigurationResult                                    smithy.SchemaExtensions
-	ePutPackageOriginConfigurationResult_originConfiguration                smithy.SchemaExtensions
-	ePutRepositoryPermissionsPolicyRequest                                  smithy.SchemaExtensions
-	ePutRepositoryPermissionsPolicyRequest_domain                           smithy.SchemaExtensions
-	ePutRepositoryPermissionsPolicyRequest_domainOwner                      smithy.SchemaExtensions
-	ePutRepositoryPermissionsPolicyRequest_repository                       smithy.SchemaExtensions
-	ePutRepositoryPermissionsPolicyRequest_policyRevision                   smithy.SchemaExtensions
-	ePutRepositoryPermissionsPolicyRequest_policyDocument                   smithy.SchemaExtensions
-	ePutRepositoryPermissionsPolicyResult                                   smithy.SchemaExtensions
-	ePutRepositoryPermissionsPolicyResult_policy                            smithy.SchemaExtensions
-	eTagResourceRequest                                                     smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                         smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                smithy.SchemaExtensions
-	eTagResourceResult                                                      smithy.SchemaExtensions
-	eUntagResourceRequest                                                   smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                       smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                           smithy.SchemaExtensions
-	eUntagResourceResult                                                    smithy.SchemaExtensions
-	eUpdatePackageGroupRequest                                              smithy.SchemaExtensions
-	eUpdatePackageGroupRequest_domain                                       smithy.SchemaExtensions
-	eUpdatePackageGroupRequest_domainOwner                                  smithy.SchemaExtensions
-	eUpdatePackageGroupRequest_packageGroup                                 smithy.SchemaExtensions
-	eUpdatePackageGroupRequest_contactInfo                                  smithy.SchemaExtensions
-	eUpdatePackageGroupRequest_description                                  smithy.SchemaExtensions
-	eUpdatePackageGroupOriginConfigurationRequest                           smithy.SchemaExtensions
-	eUpdatePackageGroupOriginConfigurationRequest_domain                    smithy.SchemaExtensions
-	eUpdatePackageGroupOriginConfigurationRequest_domainOwner               smithy.SchemaExtensions
-	eUpdatePackageGroupOriginConfigurationRequest_packageGroup              smithy.SchemaExtensions
-	eUpdatePackageGroupOriginConfigurationRequest_restrictions              smithy.SchemaExtensions
-	eUpdatePackageGroupOriginConfigurationRequest_addAllowedRepositories    smithy.SchemaExtensions
-	eUpdatePackageGroupOriginConfigurationRequest_removeAllowedRepositories smithy.SchemaExtensions
-	eUpdatePackageGroupOriginConfigurationResult                            smithy.SchemaExtensions
-	eUpdatePackageGroupOriginConfigurationResult_packageGroup               smithy.SchemaExtensions
-	eUpdatePackageGroupOriginConfigurationResult_allowedRepositoryUpdates   smithy.SchemaExtensions
-	eUpdatePackageGroupResult                                               smithy.SchemaExtensions
-	eUpdatePackageGroupResult_packageGroup                                  smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusRequest                                     smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusRequest_domain                              smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusRequest_domainOwner                         smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusRequest_repository                          smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusRequest_format                              smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusRequest_namespace                           smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusRequest_package                             smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusRequest_versions                            smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusRequest_versionRevisions                    smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusRequest_expectedStatus                      smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusRequest_targetStatus                        smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusResult                                      smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusResult_successfulVersions                   smithy.SchemaExtensions
-	eUpdatePackageVersionsStatusResult_failedVersions                       smithy.SchemaExtensions
-	eUpdateRepositoryRequest                                                smithy.SchemaExtensions
-	eUpdateRepositoryRequest_domain                                         smithy.SchemaExtensions
-	eUpdateRepositoryRequest_domainOwner                                    smithy.SchemaExtensions
-	eUpdateRepositoryRequest_repository                                     smithy.SchemaExtensions
-	eUpdateRepositoryRequest_description                                    smithy.SchemaExtensions
-	eUpdateRepositoryRequest_upstreams                                      smithy.SchemaExtensions
-	eUpdateRepositoryResult                                                 smithy.SchemaExtensions
-	eUpdateRepositoryResult_repository                                      smithy.SchemaExtensions
+const ns = "com.amazonaws.codeartifact"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociateExternalConnection                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AssociateExternalConnection"}
-	iCopyPackageVersions                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CopyPackageVersions"}
-	iCreateDomain                                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CreateDomain"}
-	iCreatePackageGroup                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CreatePackageGroup"}
-	iCreateRepository                             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CreateRepository"}
-	iDeleteDomain                                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeleteDomain"}
-	iDeleteDomainPermissionsPolicy                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeleteDomainPermissionsPolicy"}
-	iDeletePackage                                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeletePackage"}
-	iDeletePackageGroup                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeletePackageGroup"}
-	iDeletePackageVersions                        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeletePackageVersions"}
-	iDeleteRepository                             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeleteRepository"}
-	iDeleteRepositoryPermissionsPolicy            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeleteRepositoryPermissionsPolicy"}
-	iDescribeDomain                               = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribeDomain"}
-	iDescribePackage                              = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribePackage"}
-	iDescribePackageGroup                         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribePackageGroup"}
-	iDescribePackageVersion                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribePackageVersion"}
-	iDescribeRepository                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribeRepository"}
-	iDisassociateExternalConnection               = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DisassociateExternalConnection"}
-	iDisposePackageVersions                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DisposePackageVersions"}
-	iGetAssociatedPackageGroup                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetAssociatedPackageGroup"}
-	iGetAuthorizationToken                        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetAuthorizationToken"}
-	iGetDomainPermissionsPolicy                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetDomainPermissionsPolicy"}
-	iGetPackageVersionAsset                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetPackageVersionAsset"}
-	iGetPackageVersionReadme                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetPackageVersionReadme"}
-	iGetRepositoryEndpoint                        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetRepositoryEndpoint"}
-	iGetRepositoryPermissionsPolicy               = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetRepositoryPermissionsPolicy"}
-	iListAllowedRepositoriesForGroup              = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListAllowedRepositoriesForGroup"}
-	iListAssociatedPackages                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListAssociatedPackages"}
-	iListDomains                                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListDomains"}
-	iListPackageGroups                            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageGroups"}
-	iListPackages                                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackages"}
-	iListPackageVersionAssets                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageVersionAssets"}
-	iListPackageVersionDependencies               = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageVersionDependencies"}
-	iListPackageVersions                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageVersions"}
-	iListRepositories                             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListRepositories"}
-	iListRepositoriesInDomain                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListRepositoriesInDomain"}
-	iListSubPackageGroups                         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListSubPackageGroups"}
-	iListTagsForResource                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListTagsForResource"}
-	iPublishPackageVersion                        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PublishPackageVersion"}
-	iPutDomainPermissionsPolicy                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PutDomainPermissionsPolicy"}
-	iPutPackageOriginConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PutPackageOriginConfiguration"}
-	iPutRepositoryPermissionsPolicy               = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PutRepositoryPermissionsPolicy"}
-	iTagResource                                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "TagResource"}
-	iUntagResource                                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UntagResource"}
-	iUpdatePackageGroup                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpdatePackageGroup"}
-	iUpdatePackageGroupOriginConfiguration        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpdatePackageGroupOriginConfiguration"}
-	iUpdatePackageVersionsStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpdatePackageVersionsStatus"}
-	iUpdateRepository                             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpdateRepository"}
-	i_CodeArtifactControlPlaneService             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CodeArtifactControlPlaneService"}
-	iAccessDeniedException                        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AccessDeniedException"}
-	i_AccountId                                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AccountId"}
-	iAllowPublish                                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AllowPublish"}
-	iAllowUpstream                                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AllowUpstream"}
-	i_Arn                                         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "Arn"}
-	i_Asset                                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "Asset"}
-	i_AssetHashes                                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AssetHashes"}
-	i_AssetName                                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AssetName"}
-	iAssetSummary                                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AssetSummary"}
-	i_AssetSummaryList                            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AssetSummaryList"}
-	iAssociatedPackage                            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AssociatedPackage"}
-	i_AssociatedPackageList                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AssociatedPackageList"}
-	i_AuthorizationTokenDurationSeconds           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AuthorizationTokenDurationSeconds"}
-	i_BooleanOptional                             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "BooleanOptional"}
-	iConflictException                            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ConflictException"}
-	i_Description                                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "Description"}
-	iDomainDescription                            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DomainDescription"}
-	iDomainEntryPoint                             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DomainEntryPoint"}
-	i_DomainName                                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DomainName"}
-	iDomainStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DomainStatus"}
-	iDomainSummary                                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DomainSummary"}
-	i_DomainSummaryList                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DomainSummaryList"}
-	iEndpointType                                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "EndpointType"}
-	i_ErrorMessage                                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ErrorMessage"}
-	i_ExternalConnectionName                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ExternalConnectionName"}
-	iExternalConnectionStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ExternalConnectionStatus"}
-	iHashAlgorithm                                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "HashAlgorithm"}
-	i_HashValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "HashValue"}
-	i_Integer                                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "Integer"}
-	iInternalServerException                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "InternalServerException"}
-	iLicenseInfo                                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "LicenseInfo"}
-	i_LicenseInfoList                             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "LicenseInfoList"}
-	i_ListAllowedRepositoriesForGroupMaxResults   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListAllowedRepositoriesForGroupMaxResults"}
-	i_ListDomainsMaxResults                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListDomainsMaxResults"}
-	i_ListPackageGroupsMaxResults                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageGroupsMaxResults"}
-	i_ListPackagesMaxResults                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackagesMaxResults"}
-	i_ListPackageVersionAssetsMaxResults          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageVersionAssetsMaxResults"}
-	i_ListPackageVersionsMaxResults               = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageVersionsMaxResults"}
-	i_ListRepositoriesInDomainMaxResults          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListRepositoriesInDomainMaxResults"}
-	i_ListRepositoriesMaxResults                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListRepositoriesMaxResults"}
-	i_Long                                        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "Long"}
-	i_LongOptional                                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "LongOptional"}
-	i_OriginRestrictions                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "OriginRestrictions"}
-	iPackageDependency                            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageDependency"}
-	i_PackageDependencyList                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageDependencyList"}
-	iPackageDescription                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageDescription"}
-	iPackageFormat                                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageFormat"}
-	iPackageGroupAllowedRepository                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupAllowedRepository"}
-	i_PackageGroupAllowedRepositoryList           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupAllowedRepositoryList"}
-	i_PackageGroupAllowedRepositoryUpdate         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupAllowedRepositoryUpdate"}
-	i_PackageGroupAllowedRepositoryUpdates        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupAllowedRepositoryUpdates"}
-	iPackageGroupAllowedRepositoryUpdateType      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupAllowedRepositoryUpdateType"}
-	iPackageGroupAssociationType                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupAssociationType"}
-	i_PackageGroupContactInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupContactInfo"}
-	iPackageGroupDescription                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupDescription"}
-	iPackageGroupOriginConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupOriginConfiguration"}
-	iPackageGroupOriginRestriction                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupOriginRestriction"}
-	iPackageGroupOriginRestrictionMode            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupOriginRestrictionMode"}
-	i_PackageGroupOriginRestrictions              = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupOriginRestrictions"}
-	iPackageGroupOriginRestrictionType            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupOriginRestrictionType"}
-	i_PackageGroupPattern                         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupPattern"}
-	i_PackageGroupPatternPrefix                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupPatternPrefix"}
-	iPackageGroupReference                        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupReference"}
-	iPackageGroupSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupSummary"}
-	i_PackageGroupSummaryList                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageGroupSummaryList"}
-	i_PackageName                                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageName"}
-	i_PackageNamespace                            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageNamespace"}
-	iPackageOriginConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageOriginConfiguration"}
-	iPackageOriginRestrictions                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageOriginRestrictions"}
-	iPackageSummary                               = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageSummary"}
-	i_PackageSummaryList                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageSummaryList"}
-	i_PackageVersion                              = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersion"}
-	iPackageVersionDescription                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionDescription"}
-	iPackageVersionError                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionError"}
-	iPackageVersionErrorCode                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionErrorCode"}
-	i_PackageVersionErrorMap                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionErrorMap"}
-	i_PackageVersionList                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionList"}
-	iPackageVersionOrigin                         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionOrigin"}
-	iPackageVersionOriginType                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionOriginType"}
-	i_PackageVersionRevision                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionRevision"}
-	i_PackageVersionRevisionMap                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionRevisionMap"}
-	iPackageVersionSortType                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionSortType"}
-	iPackageVersionStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionStatus"}
-	iPackageVersionSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionSummary"}
-	i_PackageVersionSummaryList                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PackageVersionSummaryList"}
-	i_PaginationToken                             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PaginationToken"}
-	i_PolicyDocument                              = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PolicyDocument"}
-	i_PolicyRevision                              = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PolicyRevision"}
-	iRepositoryDescription                        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "RepositoryDescription"}
-	iRepositoryExternalConnectionInfo             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "RepositoryExternalConnectionInfo"}
-	i_RepositoryExternalConnectionInfoList        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "RepositoryExternalConnectionInfoList"}
-	i_RepositoryName                              = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "RepositoryName"}
-	i_RepositoryNameList                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "RepositoryNameList"}
-	iRepositorySummary                            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "RepositorySummary"}
-	i_RepositorySummaryList                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "RepositorySummaryList"}
-	iResourceNotFoundException                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ResourceNotFoundException"}
-	iResourcePolicy                               = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ResourcePolicy"}
-	iResourceType                                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ResourceType"}
-	i_RetryAfterSeconds                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "RetryAfterSeconds"}
-	iServiceQuotaExceededException                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ServiceQuotaExceededException"}
-	i_SHA256                                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "SHA256"}
-	i_String                                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "String"}
-	i_String255                                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "String255"}
-	iSuccessfulPackageVersionInfo                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "SuccessfulPackageVersionInfo"}
-	i_SuccessfulPackageVersionInfoMap             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "SuccessfulPackageVersionInfoMap"}
-	iTag                                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "Tag"}
-	i_TagKey                                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "TagKey"}
-	i_TagKeyList                                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "TagKeyList"}
-	i_TagList                                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "TagList"}
-	i_TagValue                                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "TagValue"}
-	iThrottlingException                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ThrottlingException"}
-	i_Timestamp                                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "Timestamp"}
-	iUpstreamRepository                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpstreamRepository"}
-	iUpstreamRepositoryInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpstreamRepositoryInfo"}
-	i_UpstreamRepositoryInfoList                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpstreamRepositoryInfoList"}
-	i_UpstreamRepositoryList                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpstreamRepositoryList"}
-	iValidationException                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ValidationException"}
-	iValidationExceptionReason                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ValidationExceptionReason"}
-	iAssociateExternalConnectionRequest           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AssociateExternalConnectionRequest"}
-	iAssociateExternalConnectionResult            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "AssociateExternalConnectionResult"}
-	iCopyPackageVersionsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CopyPackageVersionsRequest"}
-	iCopyPackageVersionsResult                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CopyPackageVersionsResult"}
-	iCreateDomainRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CreateDomainRequest"}
-	iCreateDomainResult                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CreateDomainResult"}
-	iCreatePackageGroupRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CreatePackageGroupRequest"}
-	iCreatePackageGroupResult                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CreatePackageGroupResult"}
-	iCreateRepositoryRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CreateRepositoryRequest"}
-	iCreateRepositoryResult                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "CreateRepositoryResult"}
-	iDeleteDomainRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeleteDomainRequest"}
-	iDeleteDomainResult                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeleteDomainResult"}
-	iDeleteDomainPermissionsPolicyRequest         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeleteDomainPermissionsPolicyRequest"}
-	iDeleteDomainPermissionsPolicyResult          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeleteDomainPermissionsPolicyResult"}
-	iDeletePackageGroupRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeletePackageGroupRequest"}
-	iDeletePackageGroupResult                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeletePackageGroupResult"}
-	iDeletePackageRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeletePackageRequest"}
-	iDeletePackageResult                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeletePackageResult"}
-	iDeletePackageVersionsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeletePackageVersionsRequest"}
-	iDeletePackageVersionsResult                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeletePackageVersionsResult"}
-	iDeleteRepositoryRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeleteRepositoryRequest"}
-	iDeleteRepositoryResult                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeleteRepositoryResult"}
-	iDeleteRepositoryPermissionsPolicyRequest     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeleteRepositoryPermissionsPolicyRequest"}
-	iDeleteRepositoryPermissionsPolicyResult      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DeleteRepositoryPermissionsPolicyResult"}
-	iDescribeDomainRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribeDomainRequest"}
-	iDescribeDomainResult                         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribeDomainResult"}
-	iDescribePackageGroupRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribePackageGroupRequest"}
-	iDescribePackageGroupResult                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribePackageGroupResult"}
-	iDescribePackageRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribePackageRequest"}
-	iDescribePackageResult                        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribePackageResult"}
-	iDescribePackageVersionRequest                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribePackageVersionRequest"}
-	iDescribePackageVersionResult                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribePackageVersionResult"}
-	iDescribeRepositoryRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribeRepositoryRequest"}
-	iDescribeRepositoryResult                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DescribeRepositoryResult"}
-	iDisassociateExternalConnectionRequest        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DisassociateExternalConnectionRequest"}
-	iDisassociateExternalConnectionResult         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DisassociateExternalConnectionResult"}
-	iDisposePackageVersionsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DisposePackageVersionsRequest"}
-	iDisposePackageVersionsResult                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "DisposePackageVersionsResult"}
-	iGetAssociatedPackageGroupRequest             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetAssociatedPackageGroupRequest"}
-	iGetAssociatedPackageGroupResult              = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetAssociatedPackageGroupResult"}
-	iGetAuthorizationTokenRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetAuthorizationTokenRequest"}
-	iGetAuthorizationTokenResult                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetAuthorizationTokenResult"}
-	iGetDomainPermissionsPolicyRequest            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetDomainPermissionsPolicyRequest"}
-	iGetDomainPermissionsPolicyResult             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetDomainPermissionsPolicyResult"}
-	iGetPackageVersionAssetRequest                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetPackageVersionAssetRequest"}
-	iGetPackageVersionAssetResult                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetPackageVersionAssetResult"}
-	iGetPackageVersionReadmeRequest               = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetPackageVersionReadmeRequest"}
-	iGetPackageVersionReadmeResult                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetPackageVersionReadmeResult"}
-	iGetRepositoryEndpointRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetRepositoryEndpointRequest"}
-	iGetRepositoryEndpointResult                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetRepositoryEndpointResult"}
-	iGetRepositoryPermissionsPolicyRequest        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetRepositoryPermissionsPolicyRequest"}
-	iGetRepositoryPermissionsPolicyResult         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "GetRepositoryPermissionsPolicyResult"}
-	iListAllowedRepositoriesForGroupRequest       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListAllowedRepositoriesForGroupRequest"}
-	iListAllowedRepositoriesForGroupResult        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListAllowedRepositoriesForGroupResult"}
-	iListAssociatedPackagesRequest                = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListAssociatedPackagesRequest"}
-	iListAssociatedPackagesResult                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListAssociatedPackagesResult"}
-	iListDomainsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListDomainsRequest"}
-	iListDomainsResult                            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListDomainsResult"}
-	iListPackageGroupsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageGroupsRequest"}
-	iListPackageGroupsResult                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageGroupsResult"}
-	iListPackagesRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackagesRequest"}
-	iListPackagesResult                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackagesResult"}
-	iListPackageVersionAssetsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageVersionAssetsRequest"}
-	iListPackageVersionAssetsResult               = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageVersionAssetsResult"}
-	iListPackageVersionDependenciesRequest        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageVersionDependenciesRequest"}
-	iListPackageVersionDependenciesResult         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageVersionDependenciesResult"}
-	iListPackageVersionsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageVersionsRequest"}
-	iListPackageVersionsResult                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListPackageVersionsResult"}
-	iListRepositoriesInDomainRequest              = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListRepositoriesInDomainRequest"}
-	iListRepositoriesInDomainResult               = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListRepositoriesInDomainResult"}
-	iListRepositoriesRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListRepositoriesRequest"}
-	iListRepositoriesResult                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListRepositoriesResult"}
-	iListSubPackageGroupsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListSubPackageGroupsRequest"}
-	iListSubPackageGroupsResult                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListSubPackageGroupsResult"}
-	iListTagsForResourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResult                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "ListTagsForResourceResult"}
-	iPublishPackageVersionRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PublishPackageVersionRequest"}
-	iPublishPackageVersionResult                  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PublishPackageVersionResult"}
-	iPutDomainPermissionsPolicyRequest            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PutDomainPermissionsPolicyRequest"}
-	iPutDomainPermissionsPolicyResult             = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PutDomainPermissionsPolicyResult"}
-	iPutPackageOriginConfigurationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PutPackageOriginConfigurationRequest"}
-	iPutPackageOriginConfigurationResult          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PutPackageOriginConfigurationResult"}
-	iPutRepositoryPermissionsPolicyRequest        = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PutRepositoryPermissionsPolicyRequest"}
-	iPutRepositoryPermissionsPolicyResult         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "PutRepositoryPermissionsPolicyResult"}
-	iTagResourceRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "TagResourceRequest"}
-	iTagResourceResult                            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "TagResourceResult"}
-	iUntagResourceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UntagResourceRequest"}
-	iUntagResourceResult                          = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UntagResourceResult"}
-	iUpdatePackageGroupRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpdatePackageGroupRequest"}
-	iUpdatePackageGroupOriginConfigurationRequest = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpdatePackageGroupOriginConfigurationRequest"}
-	iUpdatePackageGroupOriginConfigurationResult  = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpdatePackageGroupOriginConfigurationResult"}
-	iUpdatePackageGroupResult                     = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpdatePackageGroupResult"}
-	iUpdatePackageVersionsStatusRequest           = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpdatePackageVersionsStatusRequest"}
-	iUpdatePackageVersionsStatusResult            = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpdatePackageVersionsStatusResult"}
-	iUpdateRepositoryRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpdateRepositoryRequest"}
-	iUpdateRepositoryResult                       = smithy.ShapeName{Namespace: "com.amazonaws.codeartifact", Name: "UpdateRepositoryResult"}
-	pUnit                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/repository/external-connection",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var edf1s,
+	eUemw,
+	etkBq,
+	eIsgO,
+	ewxYa,
+	eaace,
+	eYCW2,
+	erHxM,
+	eZvPn,
+	eUAa8,
+	eSWaB,
+	eGgBp,
+	eU0Jn,
+	eVhUa,
+	eIHTF,
+	e0Vtx,
+	eiW95,
+	ecIPA,
+	encKi,
+	e2gkQ,
+	erR3Y,
+	ewn5Q,
+	eWaeb,
+	eWC1a,
+	ewL9x,
+	e2PeI,
+	eZyKF,
+	e6Gty,
+	eHD0o,
+	edmDC,
+	eOrGb,
+	eDgRu,
+	ewugD,
+	ed2Bn,
+	eNzzQ,
+	ePPSD,
+	eti5c,
+	eM9Sf,
+	ebheB,
+	ehvd2,
+	erbLR,
+	eR407,
+	eTF9d,
+	edZFM,
+	emGVw,
+	e9Tst,
+	eFsXw,
+	eg0qd,
+	elzn3,
+	erhKV, eeVOu,
+	eB6R6,
+	eSKPM, e4DrT, eecQY,
+	eLbCX, eDlRn, e8ZZy,
+	ec9eP,
+	ermPP,
+	eaA5Y, eJFrz, eEkMD,
+	etuzq,
+	exnbE, eCwva, eHH05, evmBe,
+	eNItD, eX9C5,
+	eqN3O, eHnDT, evF2x, exavT, eHvAi,
+	eryjw, eT0qH,
+	ePhmu,
+	enNXF,
+	erXRE, eXdI4, euFRI, erLQn,
+	eaKgY,
+	em5N2, estG0, e5bNH, eX5lG, eRJ6x, eb2Oz, eCMIG, eAJ9R, e5c5w, eQUhL,
+	eGlcZ, eqKFG, eA86j,
+	evlIr,
+	e1DPe, eFWyJ, eNm8v,
+	ez8lN, eaHuf, eV3zx, eI0bE, epaDb, epPou, e1tH4,
+	evdM4, eHBL2,
+	eRWh6, eo5NA, e9JPr,
+	euPT3,
+	eeSGU,
+	eBfwZ, eq7Dl,
+	eiNzA, ePW0B, e1yfN, eCM9R, enZd7,
+	eCWbO,
+	eaffA,
+	ew1MU, eFXmQ,
+	etucm, enpzw, e6O4c,
+	edYcE, eW8nX,
+	erJD5,
+	e38s8,
+	ei8ox,
+	ehNuU,
+	eu6oX,
+	elwEr,
+	eUNYu,
+	eIqtS,
+	ehAv0,
+	efSkn,
+	eja29, ehhln, ePPmB,
+	ePr2S, exp6F, ekhw4, e1v8n, eh6pi,
+	eJgzu, eIY6U,
+	eWZVr, eGBS3, ejwz8, ehOyh, e9Pj4,
+	e2L6E, eVkC4, eX6O1, e2AXe, e8yaD, eR28l, eLQ1b, eLnKk, ewzuA,
+	epVq4, e0Ioz, ezml3,
+	ern3l, eTRyE,
+	ePxp5, ef6lp, e1T6P,
+	ejpic, evkv7, eaGLW,
+	ezq2U, eQLza, eT4px,
+	eWu4j, eQMHN, eQTZK,
+	eL3Zu,
+	eOYQS, eyOEw, epsJp, e6fqv, eC7JN, e586x, eJL93, efYEv, e7p83, elOLL,
+	eRVKM, e4XHG,
+	ebFLH, eDofn, e2xx8, eMjas, eZyS6,
+	e0B6d, eiPDU, eINk8, eUGlP, emCuA,
+	e1dl7, ekGx9, eJRoa,
+	eEaaR, e0vdq, exn2j, eFNKx,
+	enHqp,
+	eWZnP,
+	exWGz, e95SM, ee8dN,
+	e9QYg, e0zic, ebAhT, e45lg, edEeF, ewxym, eMman, epMdb, eX05d, eJ2l1,
+	eKp9Z, eHQwb,
+	ejV4I,
+	eGb5i,
+	erI7C, eQYpv,
+	ey1j6, ertvh, eAOCi,
+	e71ic, eYKHS, emFVj, ezexI, e6tXc,
+	eoYYG, eHXA4,
+	eetJC,
+	eF76D, eKtz0, e23k7, eKNlR, eMVoA, e5P2J, eGgI9, exKgK, e0xDQ, ekPkK, eRmva, eGgAy, euB79, eCmpb,
+	e5CuZ, egwhf, eM291,
+	emowS, erSOg, e9U1O, eghde, eGCxx, eZowR, ewhMr,
+	eZVRR, eA2ou, ei0jk,
+	ezHYd, eM3pE,
+	eUssT, eNFs0, eCcWD,
+	eYEvs, eGIHl, emFIm, e2PVQ,
+	ekVss,
+	eUe8L, e1t3N, eqksp,
+	emCVm, eexfT,
+	eoeho, ef5Is, eu22A, efnbh, erR1G, eOgMF, efyUt,
+	estTI, eFUOQ, efUf0, eDqvb, eY15U,
+	erHnQ, eHrJ8,
+	eMfLZ,
+	eYAeA,
+	eVAuO,
+	ePcGq, erPON, eZXoX, e82SY, eTf5N, eE6YS, eFPZz, e4RHc, eTo6H, e9GAX,
+	epSuT, eQ5rh, eTkiV, ephYU,
+	eX3NP, eCre4,
+	e0SVp,
+	eyW72, eLYCC,
+	eX3wn, eFx6M, em8MI, eD5fz, exAwt, ePS6c, eC7QZ, eA7iV,
+	evTkY, eQw8x,
+	evunP, ezfzD, eZmpz, eG52Y,
+	e0E6U, erWYO, eQS5e, epFBO,
+	e7i0o, eIrPo, eOqfJ, edEJ9, en4gl, e4byq,
+	eidPf,
+	e0a0b, eqpX5, ee4zS, es6ug,
+	e6JKn,
+	eLdlk,
+	ep8XU,
+	eAVv6, ezsko, eUkcF,
+	eSCxj, eL5wq, e0hxu,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, eJb8b, ezMF9,
+	enIVj,
+	eh5WF, e4E0y,
+	elosN, eTCvF,
+	en5Ti, eG2qc,
+	ewfTR, ersK1,
+	eOfYK, eCVAt, epjkU,
+	eKUWJ, e8IQy, ed1lk, eY0BF, eSppT, eaUct,
+	e9D07, eTJJ5, esMzr, eSMSZ, eJdLv,
+	eRl8E, er7Ag,
+	eYrJO, e1o8g, e7Pc2, e4zKg, eqYxt, eAcjS, eyIkm, eyEAU, eFuQr, ekvGH, eunCr, eifqP,
+	ecLaS, e4ZUE, eUNIx,
+	e1D69, eurDr, e8ELw, eOWAP,
+	e9o3Y, efk7J,
+	eKlRf, euqKC, eBAFD, egSPN, ecLGx, eBGoU, e739n,
+	efCrD, eO6EY,
+	eeqW7, ezO9I, eVOPY, eEuUR, eLl9J, e616u, efRKe,
+	eXbN0, eetaW,
+	ekbba, ebOHP, eyezN,
+	e8O0U, e1fka,
+	e30EB, eVBC2, ehurX, eLCqW,
+	erkrv, evsHP,
+	elghA, erUSs, eyYbE, ec9Ok,
+	eSyN5, eKxXL,
+	eE69o, eKnh7, e2EGc, evu8B, evR91, epE3k, eIlab,
+	eeSdh, eFaJF,
+	e6dFM, e30xg, eL9PE, eQd4q, eb4yf, eT1HD, eFIl1, e7S4c, efvcR,
+	emEkC, eXnVq, e3TSm,
+	ewvrc, e9quW, e527C, e0UnZ,
+	eoJ17, enE7f,
+	eeSFm, eT6wa, eE5IU, eY4UZ, ewpve,
+	eaqHs, em2fV,
+	eAFsI, e2krI, eh4ve,
+	eO9l5, ecjpG,
+	eKi40, evmm5, ezALa, eshuX,
+	eZp1Z, ebWYh,
+	emrOf, eqmtb, e2TM0, eq7lk, eyBOg, e98sS, eUsMx,
+	eBOZ3, e20kU,
+	eRCFa, eZ17J, ez9AF, eIxDk, eS9GF, e2RZc, eDZ2D, euETe,
+	eqi0D, eA1lZ,
+	eu16k, eY9M6, ehBrQ, eFlYO,
+	eskE7, e397w,
+	eAJ7a, egkVH, eTOSe, eLzR8, epNVz,
+	eWe0B, ex11T,
+	eUQu3, edOU1, emZMR, eXsqb, ecN7s, eqdxP, eI2EO, eY2gW, eDGDd, ey2J0,
+	edSnT, eZGl6, e9y6Y,
+	eEIsa, ewyYq, eBfz8, ecEvS, eKwWI, eaXhK,
+	eNRge, elYaA, evea4,
+	et12p, eOrBO, eomKe, eGsak,
+	eWdry, erDlZ, emDdf,
+	eDgsx, ei5mL, eE92l,
+	eQIAl, e1sc1,
+	eVfVJ, eAj6O, ecfXB, escNS, eBL5F, e5Hn6, eKRtN, eoLZJ, eCZjW, e9ig2,
+	ewtqy, eWTq4, eooW2, eQTuN, eMOYj,
+	eekWP, eDwhh, e7s44, epXTr, e3LzI, eAB9W, e3Cuw, eRJZH,
+	ewEHq, ewD17, eTePB, eXTx9, eJcSO, eNeME, eebXm,
+	eWbVk, eiQVO, eqsQI, eW8RM, e9t7m, eWKvK,
+	eXwzy, eX17Z,
+	et0Xj, etmPc, e6PkV, eb6xx,
+	es4lC, ew6Df,
+	efQlJ, egtGv, euTnk, ecXZI, eIfpi, evG6z, eOZX7,
+	ew2G1, eEuMK, eHcOu,
+	e9AmE, epwzJ, eMYnw, egbUs, ezan4, elFI3, e21DW,
+	eDbQu, eTKvp, eMEX6,
+	eigLE, eUzVT, eAWZj,
+	eJxrW, ex7Uo, ex9Ss,
+	ePleg, eedEd, emPvX, eCWLI, enYJn, eGx3f,
+	eeIu9, eRqAb, eFVG8,
+	el75F, eGj42, e4XlH, eYz5U, ellTU, eLjKf, ezplt, eRbq1, eNG75, emxeT, e1jHj,
+	eW61x, ekskQ, eoAac,
+	ec8jn, evMX2, eeX40, ejkUn, evOJA, eVQVU, e9lh6, eYLjV, eZULp, eTC9j,
+	ebY0P, eRCJT, eLcB7, e3297, eLWzp, eddJR, eXv6y, eJFEC,
+	eRX0a, ebgdB, eJSai, eOSSi, efLcQ, emVd0, eMPKf, eofcQ, eabDF,
+	eW6Jn, eIUP4, e2g4x, e8eUW, eKmIX, eGQnl, esfLd, etrIF,
+	eNpxQ, e76sI, eqjTp, eIeEC, elN1l, eaPOV, eJ9rF, eebic, eQlPx, eYduX, efql3, eK3KI,
+	eBj0v, eISbK, e8ajx, eSy1u, e5Ak3, e4dye, ezxr2,
+	ehE14, ekLjG, ebtyq, e1PGe, eeGOo, e28u3, ehuA1,
+	exEhI, exXJv, ed5gy,
+	eDDKe, eXFic, e69xs, eF150,
+	eIS1f, eXBw8, ezaTg,
+	e7PoC, eFOfc, eITeL, eZ6Pu, eXlPL, e7CqS,
+	enRrj, e5mDC, eTBsm,
+	ehTxW, er9js,
+	eq0Qz, eBWFN,
+	eGtCx, eJhhs, eRLWr, e1PSV, eJBDx, e7g8x, en2SJ, eWB7C, ehSDq, eZ71Y, elYc2, e1rSa,
+	e2krs, eARqJ, eKwEC, eO6wm, eBPcj, eioyK, e8lxO, emlq4,
+	eiFIi, e2cxQ, efXWt, ekXxj, eqNHR,
+	e9wVX, eAK12,
+	expwV, erlYE, ehDSU, eINoW, e0tfH, ezwfD, e2ScL, e0fqY,
+	eOyNP, eDfBy,
+	esEvl, exCWs, eLa3z, eVGCo, e42XN, ezjtl,
+	eGjps, eG3Nt,
+	eHpCO, eyYnI, eTwZT,
+	eejn4,
+	eHL0K, e0qZ7, e38Ee,
+	epciD,
+	eiU6c, efCrO, ee5wI, eP3C2, ejuMj, eJ6L6,
+	eq2zx, ej1o0, eBevf, ewzC9, eWasN, ewidb, eOSsC,
+	eEXDv, eOQHG, eNkQm,
+	edfFd, e2jMn,
+	e1MUe, ecrUc, e2abC, ebJiW, e17Oq, e9Mfm, elDn5, eO31m, edcIS, ewjDW, e9Jod,
+	eflEz, ezBee, eYDgm,
+	eypdm, eZa1b, eKXuG, epahQ, eBUYX, ek4Pk,
+	ex4Ca, e3TYJ smithy.SchemaExtensions
+
+var idf1s = n("AssociateExternalConnection")
+var iUemw = n("CopyPackageVersions")
+var itkBq = n("CreateDomain")
+var iIsgO = n("CreatePackageGroup")
+var iwxYa = n("CreateRepository")
+var iaace = n("DeleteDomain")
+var iYCW2 = n("DeleteDomainPermissionsPolicy")
+var irHxM = n("DeletePackage")
+var iZvPn = n("DeletePackageGroup")
+var iUAa8 = n("DeletePackageVersions")
+var iSWaB = n("DeleteRepository")
+var iGgBp = n("DeleteRepositoryPermissionsPolicy")
+var iU0Jn = n("DescribeDomain")
+var iVhUa = n("DescribePackage")
+var iIHTF = n("DescribePackageGroup")
+var i0Vtx = n("DescribePackageVersion")
+var iiW95 = n("DescribeRepository")
+var icIPA = n("DisassociateExternalConnection")
+var incKi = n("DisposePackageVersions")
+var i2gkQ = n("GetAssociatedPackageGroup")
+var irR3Y = n("GetAuthorizationToken")
+var iwn5Q = n("GetDomainPermissionsPolicy")
+var iWaeb = n("GetPackageVersionAsset")
+var iWC1a = n("GetPackageVersionReadme")
+var iwL9x = n("GetRepositoryEndpoint")
+var i2PeI = n("GetRepositoryPermissionsPolicy")
+var iZyKF = n("ListAllowedRepositoriesForGroup")
+var i6Gty = n("ListAssociatedPackages")
+var iHD0o = n("ListDomains")
+var idmDC = n("ListPackageGroups")
+var iOrGb = n("ListPackages")
+var iDgRu = n("ListPackageVersionAssets")
+var iwugD = n("ListPackageVersionDependencies")
+var id2Bn = n("ListPackageVersions")
+var iNzzQ = n("ListRepositories")
+var iPPSD = n("ListRepositoriesInDomain")
+var iti5c = n("ListSubPackageGroups")
+var iM9Sf = n("ListTagsForResource")
+var ibheB = n("PublishPackageVersion")
+var ihvd2 = n("PutDomainPermissionsPolicy")
+var irbLR = n("PutPackageOriginConfiguration")
+var iR407 = n("PutRepositoryPermissionsPolicy")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var imGVw = n("UpdatePackageGroup")
+var i9Tst = n("UpdatePackageGroupOriginConfiguration")
+var iFsXw = n("UpdatePackageVersionsStatus")
+var ig0qd = n("UpdateRepository")
+var ilzn3 = n("CodeArtifactControlPlaneService")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var iSKPM = n("AllowPublish")
+var iLbCX = n("AllowUpstream")
+var ic9eP = n("Arn")
+var irmPP = n("Asset")
+var iaA5Y = n("AssetHashes")
+var ituzq = n("AssetName")
+var ixnbE = n("AssetSummary")
+var iNItD = n("AssetSummaryList")
+var iqN3O = n("AssociatedPackage")
+var iryjw = n("AssociatedPackageList")
+var iPhmu = n("AuthorizationTokenDurationSeconds")
+var inNXF = n("BooleanOptional")
+var irXRE = n("ConflictException")
+var iaKgY = n("Description")
+var im5N2 = n("DomainDescription")
+var iGlcZ = n("DomainEntryPoint")
+var ivlIr = n("DomainName")
+var i1DPe = n("DomainStatus")
+var iz8lN = n("DomainSummary")
+var ivdM4 = n("DomainSummaryList")
+var iRWh6 = n("EndpointType")
+var iuPT3 = n("ErrorMessage")
+var ieSGU = n("ExternalConnectionName")
+var iBfwZ = n("ExternalConnectionStatus")
+var iiNzA = n("HashAlgorithm")
+var iCWbO = n("HashValue")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var itucm = n("LicenseInfo")
+var idYcE = n("LicenseInfoList")
+var irJD5 = n("ListAllowedRepositoriesForGroupMaxResults")
+var i38s8 = n("ListDomainsMaxResults")
+var ii8ox = n("ListPackageGroupsMaxResults")
+var ihNuU = n("ListPackagesMaxResults")
+var iu6oX = n("ListPackageVersionAssetsMaxResults")
+var ilwEr = n("ListPackageVersionsMaxResults")
+var iUNYu = n("ListRepositoriesInDomainMaxResults")
+var iIqtS = n("ListRepositoriesMaxResults")
+var ihAv0 = n("Long")
+var ifSkn = n("LongOptional")
+var ija29 = n("OriginRestrictions")
+var iPr2S = n("PackageDependency")
+var iJgzu = n("PackageDependencyList")
+var iWZVr = n("PackageDescription")
+var i2L6E = n("PackageFormat")
+var ipVq4 = n("PackageGroupAllowedRepository")
+var irn3l = n("PackageGroupAllowedRepositoryList")
+var iPxp5 = n("PackageGroupAllowedRepositoryUpdate")
+var ijpic = n("PackageGroupAllowedRepositoryUpdates")
+var izq2U = n("PackageGroupAllowedRepositoryUpdateType")
+var iWu4j = n("PackageGroupAssociationType")
+var iL3Zu = n("PackageGroupContactInfo")
+var iOYQS = n("PackageGroupDescription")
+var iRVKM = n("PackageGroupOriginConfiguration")
+var ibFLH = n("PackageGroupOriginRestriction")
+var i0B6d = n("PackageGroupOriginRestrictionMode")
+var i1dl7 = n("PackageGroupOriginRestrictions")
+var iEaaR = n("PackageGroupOriginRestrictionType")
+var inHqp = n("PackageGroupPattern")
+var iWZnP = n("PackageGroupPatternPrefix")
+var ixWGz = n("PackageGroupReference")
+var i9QYg = n("PackageGroupSummary")
+var iKp9Z = n("PackageGroupSummaryList")
+var ijV4I = n("PackageName")
+var iGb5i = n("PackageNamespace")
+var irI7C = n("PackageOriginConfiguration")
+var iy1j6 = n("PackageOriginRestrictions")
+var i71ic = n("PackageSummary")
+var ioYYG = n("PackageSummaryList")
+var ietJC = n("PackageVersion")
+var iF76D = n("PackageVersionDescription")
+var i5CuZ = n("PackageVersionError")
+var imowS = n("PackageVersionErrorCode")
+var iZVRR = n("PackageVersionErrorMap")
+var izHYd = n("PackageVersionList")
+var iUssT = n("PackageVersionOrigin")
+var iYEvs = n("PackageVersionOriginType")
+var ikVss = n("PackageVersionRevision")
+var iUe8L = n("PackageVersionRevisionMap")
+var imCVm = n("PackageVersionSortType")
+var ioeho = n("PackageVersionStatus")
+var istTI = n("PackageVersionSummary")
+var irHnQ = n("PackageVersionSummaryList")
+var iMfLZ = n("PaginationToken")
+var iYAeA = n("PolicyDocument")
+var iVAuO = n("PolicyRevision")
+var iPcGq = n("RepositoryDescription")
+var ipSuT = n("RepositoryExternalConnectionInfo")
+var iX3NP = n("RepositoryExternalConnectionInfoList")
+var i0SVp = n("RepositoryName")
+var iyW72 = n("RepositoryNameList")
+var iX3wn = n("RepositorySummary")
+var ivTkY = n("RepositorySummaryList")
+var ivunP = n("ResourceNotFoundException")
+var i0E6U = n("ResourcePolicy")
+var i7i0o = n("ResourceType")
+var iidPf = n("RetryAfterSeconds")
+var i0a0b = n("ServiceQuotaExceededException")
+var i6JKn = n("SHA256")
+var iLdlk = n("String")
+var ip8XU = n("String255")
+var iAVv6 = n("SuccessfulPackageVersionInfo")
+var iSCxj = n("SuccessfulPackageVersionInfoMap")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var ih5WF = n("UpstreamRepository")
+var ilosN = n("UpstreamRepositoryInfo")
+var in5Ti = n("UpstreamRepositoryInfoList")
+var iwfTR = n("UpstreamRepositoryList")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var i9D07 = n("AssociateExternalConnectionRequest")
+var iRl8E = n("AssociateExternalConnectionResult")
+var iYrJO = n("CopyPackageVersionsRequest")
+var icLaS = n("CopyPackageVersionsResult")
+var i1D69 = n("CreateDomainRequest")
+var i9o3Y = n("CreateDomainResult")
+var iKlRf = n("CreatePackageGroupRequest")
+var ifCrD = n("CreatePackageGroupResult")
+var ieqW7 = n("CreateRepositoryRequest")
+var iXbN0 = n("CreateRepositoryResult")
+var ikbba = n("DeleteDomainRequest")
+var i8O0U = n("DeleteDomainResult")
+var i30EB = n("DeleteDomainPermissionsPolicyRequest")
+var irkrv = n("DeleteDomainPermissionsPolicyResult")
+var ilghA = n("DeletePackageGroupRequest")
+var iSyN5 = n("DeletePackageGroupResult")
+var iE69o = n("DeletePackageRequest")
+var ieSdh = n("DeletePackageResult")
+var i6dFM = n("DeletePackageVersionsRequest")
+var imEkC = n("DeletePackageVersionsResult")
+var iwvrc = n("DeleteRepositoryRequest")
+var ioJ17 = n("DeleteRepositoryResult")
+var ieSFm = n("DeleteRepositoryPermissionsPolicyRequest")
+var iaqHs = n("DeleteRepositoryPermissionsPolicyResult")
+var iAFsI = n("DescribeDomainRequest")
+var iO9l5 = n("DescribeDomainResult")
+var iKi40 = n("DescribePackageGroupRequest")
+var iZp1Z = n("DescribePackageGroupResult")
+var imrOf = n("DescribePackageRequest")
+var iBOZ3 = n("DescribePackageResult")
+var iRCFa = n("DescribePackageVersionRequest")
+var iqi0D = n("DescribePackageVersionResult")
+var iu16k = n("DescribeRepositoryRequest")
+var iskE7 = n("DescribeRepositoryResult")
+var iAJ7a = n("DisassociateExternalConnectionRequest")
+var iWe0B = n("DisassociateExternalConnectionResult")
+var iUQu3 = n("DisposePackageVersionsRequest")
+var idSnT = n("DisposePackageVersionsResult")
+var iEIsa = n("GetAssociatedPackageGroupRequest")
+var iNRge = n("GetAssociatedPackageGroupResult")
+var it12p = n("GetAuthorizationTokenRequest")
+var iWdry = n("GetAuthorizationTokenResult")
+var iDgsx = n("GetDomainPermissionsPolicyRequest")
+var iQIAl = n("GetDomainPermissionsPolicyResult")
+var iVfVJ = n("GetPackageVersionAssetRequest")
+var iwtqy = n("GetPackageVersionAssetResult")
+var iekWP = n("GetPackageVersionReadmeRequest")
+var iwEHq = n("GetPackageVersionReadmeResult")
+var iWbVk = n("GetRepositoryEndpointRequest")
+var iXwzy = n("GetRepositoryEndpointResult")
+var it0Xj = n("GetRepositoryPermissionsPolicyRequest")
+var is4lC = n("GetRepositoryPermissionsPolicyResult")
+var ifQlJ = n("ListAllowedRepositoriesForGroupRequest")
+var iw2G1 = n("ListAllowedRepositoriesForGroupResult")
+var i9AmE = n("ListAssociatedPackagesRequest")
+var iDbQu = n("ListAssociatedPackagesResult")
+var iigLE = n("ListDomainsRequest")
+var iJxrW = n("ListDomainsResult")
+var iPleg = n("ListPackageGroupsRequest")
+var ieIu9 = n("ListPackageGroupsResult")
+var il75F = n("ListPackagesRequest")
+var iW61x = n("ListPackagesResult")
+var ic8jn = n("ListPackageVersionAssetsRequest")
+var ibY0P = n("ListPackageVersionAssetsResult")
+var iRX0a = n("ListPackageVersionDependenciesRequest")
+var iW6Jn = n("ListPackageVersionDependenciesResult")
+var iNpxQ = n("ListPackageVersionsRequest")
+var iBj0v = n("ListPackageVersionsResult")
+var ihE14 = n("ListRepositoriesInDomainRequest")
+var ixEhI = n("ListRepositoriesInDomainResult")
+var iDDKe = n("ListRepositoriesRequest")
+var iIS1f = n("ListRepositoriesResult")
+var i7PoC = n("ListSubPackageGroupsRequest")
+var inRrj = n("ListSubPackageGroupsResult")
+var ihTxW = n("ListTagsForResourceRequest")
+var iq0Qz = n("ListTagsForResourceResult")
+var iGtCx = n("PublishPackageVersionRequest")
+var i2krs = n("PublishPackageVersionResult")
+var iiFIi = n("PutDomainPermissionsPolicyRequest")
+var i9wVX = n("PutDomainPermissionsPolicyResult")
+var ixpwV = n("PutPackageOriginConfigurationRequest")
+var iOyNP = n("PutPackageOriginConfigurationResult")
+var isEvl = n("PutRepositoryPermissionsPolicyRequest")
+var iGjps = n("PutRepositoryPermissionsPolicyResult")
+var iHpCO = n("TagResourceRequest")
+var iejn4 = n("TagResourceResult")
+var iHL0K = n("UntagResourceRequest")
+var ipciD = n("UntagResourceResult")
+var iiU6c = n("UpdatePackageGroupRequest")
+var iq2zx = n("UpdatePackageGroupOriginConfigurationRequest")
+var iEXDv = n("UpdatePackageGroupOriginConfigurationResult")
+var idfFd = n("UpdatePackageGroupResult")
+var i1MUe = n("UpdatePackageVersionsStatusRequest")
+var iflEz = n("UpdatePackageVersionsStatusResult")
+var iypdm = n("UpdateRepositoryRequest")
+var ix4Ca = n("UpdateRepositoryResult")
+var pUnit = p("Unit")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/package/versions/copy",
+	URI:  "/v1/repository/external-connection",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/domain",
+	URI:  "/v1/package/versions/copy",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/package-group",
+	URI:  "/v1/domain",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/repository",
+	URI:  "/v1/package-group",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/domain",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/repository",
 	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/domain/permissions/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/package",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/package-group",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/package/versions/delete",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/repository",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/repository/permissions/policies",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/domain",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/domain/permissions/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/package",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/package-group",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/package/versions/delete",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/repository",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/repository/permissions/policies",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/domain",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/package-group",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/package/version",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/repository",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/repository/external-connection",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/package/versions/dispose",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/get-associated-package-group",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/authorization-token",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/domain/permissions/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/package/version/asset",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/package/version/readme",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/repository/endpoint",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/repository/permissions/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/package-group-allowed-repositories",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/list-associated-packages",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/domains",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/package-groups",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/packages",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/package/version/assets",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/package/version/dependencies",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/package/versions",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/repositories",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/domain/repositories",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/package-groups/sub-groups",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/tags",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/package/version/publish",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/domain/permissions/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/package",
 	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/repository/permissions/policy",
-	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/tag",
-	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/untag",
-	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/package-group",
 	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/package-group-origin-configuration",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/package/version",
 	Code: 200}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/package/versions/update_status",
-	Code: 200}}, DirectMask: 0x2}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/repository",
 	Code: 200}}, DirectMask: 0x2}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "domain"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "domain-owner"}}, DirectMask: 0x10}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "repository"}}, DirectMask: 0x10}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "external-connection"}}, DirectMask: 0x10}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "source-repository"}}, DirectMask: 0x10}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "destination-repository"}}, DirectMask: 0x10}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "format"}}, DirectMask: 0x10}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "namespace"}}, DirectMask: 0x10}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "package"}}, DirectMask: 0x10}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policy-revision"}}, DirectMask: 0x10}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "package-group"}}, DirectMask: 0x10}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version"}}, DirectMask: 0x10}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "duration"}}, DirectMask: 0x10}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "asset"}}, DirectMask: 0x10}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "revision"}}, DirectMask: 0x10}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-AssetName"}}, DirectMask: 0x80}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-PackageVersion"}}, DirectMask: 0x80}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-PackageVersionRevision"}}, DirectMask: 0x80}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endpointType"}}, DirectMask: 0x10}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "originRestrictionType"}}, DirectMask: 0x10}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "max-results"}}, DirectMask: 0x10}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "next-token"}}, DirectMask: 0x10}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "preview"}}, DirectMask: 0x10}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "prefix"}}, DirectMask: 0x10}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "package-prefix"}}, DirectMask: 0x10}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "publish"}}, DirectMask: 0x10}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "upstream"}}, DirectMask: 0x10}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortBy"}}, DirectMask: 0x10}
-var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "originType"}}, DirectMask: 0x10}
-var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "administrator-account"}}, DirectMask: 0x10}
-var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "repository-prefix"}}, DirectMask: 0x10}
-var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
-var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-content-sha256"}}, DirectMask: 0x80}
-var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "unfinished"}}, DirectMask: 0x10}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/repository/external-connection",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/package/versions/dispose",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/get-associated-package-group",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/authorization-token",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/domain/permissions/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/package/version/asset",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/package/version/readme",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/repository/endpoint",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/repository/permissions/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/package-group-allowed-repositories",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/list-associated-packages",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/domains",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/package-groups",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/packages",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/package/version/assets",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/package/version/dependencies",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/package/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/repositories",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/domain/repositories",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/package-groups/sub-groups",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/package/version/publish",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/domain/permissions/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/package",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/repository/permissions/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/tag",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/untag",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/package-group",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/package-group-origin-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/package/versions/update_status",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/repository",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "domain"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "domain-owner"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "repository"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "external-connection"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "source-repository"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "destination-repository"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "format"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "namespace"}}, DirectMask: 0x10}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "package"}}, DirectMask: 0x10}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policy-revision"}}, DirectMask: 0x10}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "package-group"}}, DirectMask: 0x10}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version"}}, DirectMask: 0x10}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "duration"}}, DirectMask: 0x10}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "asset"}}, DirectMask: 0x10}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "revision"}}, DirectMask: 0x10}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-AssetName"}}, DirectMask: 0x80}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-PackageVersion"}}, DirectMask: 0x80}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-PackageVersionRevision"}}, DirectMask: 0x80}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endpointType"}}, DirectMask: 0x10}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "originRestrictionType"}}, DirectMask: 0x10}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "max-results"}}, DirectMask: 0x10}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "next-token"}}, DirectMask: 0x10}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "preview"}}, DirectMask: 0x10}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "prefix"}}, DirectMask: 0x10}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "package-prefix"}}, DirectMask: 0x10}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "publish"}}, DirectMask: 0x10}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "upstream"}}, DirectMask: 0x10}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortBy"}}, DirectMask: 0x10}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "originType"}}, DirectMask: 0x10}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "administrator-account"}}, DirectMask: 0x10}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "repository-prefix"}}, DirectMask: 0x10}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-content-sha256"}}, DirectMask: 0x80}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "unfinished"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAllowPublish = smithy.SchemaMembers{List: []*smithy.Schema{&sAllowPublish_ALLOW, &sAllowPublish_BLOCK}}
-var mAllowUpstream = smithy.SchemaMembers{List: []*smithy.Schema{&sAllowUpstream_ALLOW, &sAllowUpstream_BLOCK}}
-var m_AssetHashes = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssetHashes_key, &s_AssetHashes_value}}
-var mAssetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAssetSummary_name, &sAssetSummary_size, &sAssetSummary_hashes}}
-var m_AssetSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssetSummaryList_member}}
-var mAssociatedPackage = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatedPackage_format, &sAssociatedPackage_namespace, &sAssociatedPackage_package, &sAssociatedPackage_associationType}}
-var m_AssociatedPackageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociatedPackageList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mDomainDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainDescription_name, &sDomainDescription_owner, &sDomainDescription_arn, &sDomainDescription_status, &sDomainDescription_createdTime, &sDomainDescription_encryptionKey, &sDomainDescription_repositoryCount, &sDomainDescription_assetSizeBytes, &sDomainDescription_s3BucketArn}, Hash: &hDomainDescription}
-var mDomainEntryPoint = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainEntryPoint_repositoryName, &sDomainEntryPoint_externalConnectionName}}
-var mDomainStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainStatus_ACTIVE, &sDomainStatus_DELETED}}
-var mDomainSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDomainSummary_name, &sDomainSummary_owner, &sDomainSummary_arn, &sDomainSummary_status, &sDomainSummary_createdTime, &sDomainSummary_encryptionKey}}
-var m_DomainSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DomainSummaryList_member}}
-var mEndpointType = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointType_DUALSTACK, &sEndpointType_IPV4}}
-var mExternalConnectionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sExternalConnectionStatus_AVAILABLE}}
-var mHashAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sHashAlgorithm_MD5, &sHashAlgorithm_SHA1, &sHashAlgorithm_SHA256, &sHashAlgorithm_SHA512}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLicenseInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sLicenseInfo_name, &sLicenseInfo_url}}
-var m_LicenseInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LicenseInfoList_member}}
-var m_OriginRestrictions = smithy.SchemaMembers{List: []*smithy.Schema{&s_OriginRestrictions_key, &s_OriginRestrictions_value}}
-var mPackageDependency = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageDependency_namespace, &sPackageDependency_package, &sPackageDependency_dependencyType, &sPackageDependency_versionRequirement}}
-var m_PackageDependencyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PackageDependencyList_member}}
-var mPackageDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageDescription_format, &sPackageDescription_namespace, &sPackageDescription_name, &sPackageDescription_originConfiguration}}
-var mPackageFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageFormat_NPM, &sPackageFormat_PYPI, &sPackageFormat_MAVEN, &sPackageFormat_NUGET, &sPackageFormat_GENERIC, &sPackageFormat_RUBY, &sPackageFormat_SWIFT, &sPackageFormat_CARGO}}
-var mPackageGroupAllowedRepository = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageGroupAllowedRepository_repositoryName, &sPackageGroupAllowedRepository_originRestrictionType}}
-var m_PackageGroupAllowedRepositoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PackageGroupAllowedRepositoryList_member}}
-var m_PackageGroupAllowedRepositoryUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&s_PackageGroupAllowedRepositoryUpdate_key, &s_PackageGroupAllowedRepositoryUpdate_value}}
-var m_PackageGroupAllowedRepositoryUpdates = smithy.SchemaMembers{List: []*smithy.Schema{&s_PackageGroupAllowedRepositoryUpdates_key, &s_PackageGroupAllowedRepositoryUpdates_value}}
-var mPackageGroupAllowedRepositoryUpdateType = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageGroupAllowedRepositoryUpdateType_ADDED, &sPackageGroupAllowedRepositoryUpdateType_REMOVED}}
-var mPackageGroupAssociationType = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageGroupAssociationType_STRONG, &sPackageGroupAssociationType_WEAK}}
-var mPackageGroupDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageGroupDescription_arn, &sPackageGroupDescription_pattern, &sPackageGroupDescription_domainName, &sPackageGroupDescription_domainOwner, &sPackageGroupDescription_createdTime, &sPackageGroupDescription_contactInfo, &sPackageGroupDescription_description, &sPackageGroupDescription_originConfiguration, &sPackageGroupDescription_parent}, Hash: &hPackageGroupDescription}
-var mPackageGroupOriginConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageGroupOriginConfiguration_restrictions}}
-var mPackageGroupOriginRestriction = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageGroupOriginRestriction_mode, &sPackageGroupOriginRestriction_effectiveMode, &sPackageGroupOriginRestriction_inheritedFrom, &sPackageGroupOriginRestriction_repositoriesCount}}
-var mPackageGroupOriginRestrictionMode = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageGroupOriginRestrictionMode_ALLOW, &sPackageGroupOriginRestrictionMode_ALLOW_SPECIFIC_REPOSITORIES, &sPackageGroupOriginRestrictionMode_BLOCK, &sPackageGroupOriginRestrictionMode_INHERIT}}
-var m_PackageGroupOriginRestrictions = smithy.SchemaMembers{List: []*smithy.Schema{&s_PackageGroupOriginRestrictions_key, &s_PackageGroupOriginRestrictions_value}}
-var mPackageGroupOriginRestrictionType = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageGroupOriginRestrictionType_EXTERNAL_UPSTREAM, &sPackageGroupOriginRestrictionType_INTERNAL_UPSTREAM, &sPackageGroupOriginRestrictionType_PUBLISH}}
-var mPackageGroupReference = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageGroupReference_arn, &sPackageGroupReference_pattern}}
-var mPackageGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageGroupSummary_arn, &sPackageGroupSummary_pattern, &sPackageGroupSummary_domainName, &sPackageGroupSummary_domainOwner, &sPackageGroupSummary_createdTime, &sPackageGroupSummary_contactInfo, &sPackageGroupSummary_description, &sPackageGroupSummary_originConfiguration, &sPackageGroupSummary_parent}, Hash: &hPackageGroupSummary}
-var m_PackageGroupSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PackageGroupSummaryList_member}}
-var mPackageOriginConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageOriginConfiguration_restrictions}}
-var mPackageOriginRestrictions = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageOriginRestrictions_publish, &sPackageOriginRestrictions_upstream}}
-var mPackageSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageSummary_format, &sPackageSummary_namespace, &sPackageSummary_package, &sPackageSummary_originConfiguration}}
-var m_PackageSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PackageSummaryList_member}}
-var mPackageVersionDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageVersionDescription_format, &sPackageVersionDescription_namespace, &sPackageVersionDescription_packageName, &sPackageVersionDescription_displayName, &sPackageVersionDescription_version, &sPackageVersionDescription_summary, &sPackageVersionDescription_homePage, &sPackageVersionDescription_sourceCodeRepository, &sPackageVersionDescription_publishedTime, &sPackageVersionDescription_licenses, &sPackageVersionDescription_revision, &sPackageVersionDescription_status, &sPackageVersionDescription_origin}, Hash: &hPackageVersionDescription}
-var mPackageVersionError = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageVersionError_errorCode, &sPackageVersionError_errorMessage}}
-var mPackageVersionErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageVersionErrorCode_ALREADY_EXISTS, &sPackageVersionErrorCode_MISMATCHED_REVISION, &sPackageVersionErrorCode_MISMATCHED_STATUS, &sPackageVersionErrorCode_NOT_ALLOWED, &sPackageVersionErrorCode_NOT_FOUND, &sPackageVersionErrorCode_SKIPPED}}
-var m_PackageVersionErrorMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_PackageVersionErrorMap_key, &s_PackageVersionErrorMap_value}}
-var m_PackageVersionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PackageVersionList_member}}
-var mPackageVersionOrigin = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageVersionOrigin_domainEntryPoint, &sPackageVersionOrigin_originType}}
-var mPackageVersionOriginType = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageVersionOriginType_INTERNAL, &sPackageVersionOriginType_EXTERNAL, &sPackageVersionOriginType_UNKNOWN}}
-var m_PackageVersionRevisionMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_PackageVersionRevisionMap_key, &s_PackageVersionRevisionMap_value}}
-var mPackageVersionSortType = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageVersionSortType_PUBLISHED_TIME}}
-var mPackageVersionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageVersionStatus_PUBLISHED, &sPackageVersionStatus_UNFINISHED, &sPackageVersionStatus_UNLISTED, &sPackageVersionStatus_ARCHIVED, &sPackageVersionStatus_DISPOSED, &sPackageVersionStatus_DELETED}}
-var mPackageVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPackageVersionSummary_version, &sPackageVersionSummary_revision, &sPackageVersionSummary_status, &sPackageVersionSummary_origin}}
-var m_PackageVersionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PackageVersionSummaryList_member}}
-var mRepositoryDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryDescription_name, &sRepositoryDescription_administratorAccount, &sRepositoryDescription_domainName, &sRepositoryDescription_domainOwner, &sRepositoryDescription_arn, &sRepositoryDescription_description, &sRepositoryDescription_upstreams, &sRepositoryDescription_externalConnections, &sRepositoryDescription_createdTime}, Hash: &hRepositoryDescription}
-var mRepositoryExternalConnectionInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryExternalConnectionInfo_externalConnectionName, &sRepositoryExternalConnectionInfo_packageFormat, &sRepositoryExternalConnectionInfo_status}}
-var m_RepositoryExternalConnectionInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositoryExternalConnectionInfoList_member}}
-var m_RepositoryNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositoryNameList_member}}
-var mRepositorySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositorySummary_name, &sRepositorySummary_administratorAccount, &sRepositorySummary_domainName, &sRepositorySummary_domainOwner, &sRepositorySummary_arn, &sRepositorySummary_description, &sRepositorySummary_createdTime}}
-var m_RepositorySummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositorySummaryList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mResourcePolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sResourcePolicy_resourceArn, &sResourcePolicy_revision, &sResourcePolicy_document}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_DOMAIN, &sResourceType_REPOSITORY, &sResourceType_PACKAGE, &sResourceType_PACKAGE_VERSION, &sResourceType_ASSET}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType}}
-var mSuccessfulPackageVersionInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sSuccessfulPackageVersionInfo_revision, &sSuccessfulPackageVersionInfo_status}}
-var m_SuccessfulPackageVersionInfoMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_SuccessfulPackageVersionInfoMap_key, &s_SuccessfulPackageVersionInfoMap_value}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mUpstreamRepository = smithy.SchemaMembers{List: []*smithy.Schema{&sUpstreamRepository_repositoryName}}
-var mUpstreamRepositoryInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sUpstreamRepositoryInfo_repositoryName}}
-var m_UpstreamRepositoryInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpstreamRepositoryInfoList_member}}
-var m_UpstreamRepositoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpstreamRepositoryList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_ENCRYPTION_KEY_ERROR, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_OTHER}}
-var mAssociateExternalConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateExternalConnectionRequest_domain, &sAssociateExternalConnectionRequest_domainOwner, &sAssociateExternalConnectionRequest_repository, &sAssociateExternalConnectionRequest_externalConnection}}
-var mAssociateExternalConnectionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateExternalConnectionResult_repository}}
-var mCopyPackageVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyPackageVersionsRequest_domain, &sCopyPackageVersionsRequest_domainOwner, &sCopyPackageVersionsRequest_sourceRepository, &sCopyPackageVersionsRequest_destinationRepository, &sCopyPackageVersionsRequest_format, &sCopyPackageVersionsRequest_namespace, &sCopyPackageVersionsRequest_package, &sCopyPackageVersionsRequest_versions, &sCopyPackageVersionsRequest_versionRevisions, &sCopyPackageVersionsRequest_allowOverwrite, &sCopyPackageVersionsRequest_includeFromUpstream}, Hash: &hCopyPackageVersionsRequest}
-var mCopyPackageVersionsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyPackageVersionsResult_successfulVersions, &sCopyPackageVersionsResult_failedVersions}}
-var mCreateDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDomainRequest_domain, &sCreateDomainRequest_encryptionKey, &sCreateDomainRequest_tags}}
-var mCreateDomainResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateDomainResult_domain}}
-var mCreatePackageGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePackageGroupRequest_domain, &sCreatePackageGroupRequest_domainOwner, &sCreatePackageGroupRequest_packageGroup, &sCreatePackageGroupRequest_contactInfo, &sCreatePackageGroupRequest_description, &sCreatePackageGroupRequest_tags}}
-var mCreatePackageGroupResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePackageGroupResult_packageGroup}}
-var mCreateRepositoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRepositoryRequest_domain, &sCreateRepositoryRequest_domainOwner, &sCreateRepositoryRequest_repository, &sCreateRepositoryRequest_description, &sCreateRepositoryRequest_upstreams, &sCreateRepositoryRequest_tags}}
-var mCreateRepositoryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRepositoryResult_repository}}
-var mDeleteDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDomainRequest_domain, &sDeleteDomainRequest_domainOwner}}
-var mDeleteDomainResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDomainResult_domain}}
-var mDeleteDomainPermissionsPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDomainPermissionsPolicyRequest_domain, &sDeleteDomainPermissionsPolicyRequest_domainOwner, &sDeleteDomainPermissionsPolicyRequest_policyRevision}}
-var mDeleteDomainPermissionsPolicyResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDomainPermissionsPolicyResult_policy}}
-var mDeletePackageGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePackageGroupRequest_domain, &sDeletePackageGroupRequest_domainOwner, &sDeletePackageGroupRequest_packageGroup}}
-var mDeletePackageGroupResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePackageGroupResult_packageGroup}}
-var mDeletePackageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePackageRequest_domain, &sDeletePackageRequest_domainOwner, &sDeletePackageRequest_repository, &sDeletePackageRequest_format, &sDeletePackageRequest_namespace, &sDeletePackageRequest_package}}
-var mDeletePackageResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePackageResult_deletedPackage}}
-var mDeletePackageVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePackageVersionsRequest_domain, &sDeletePackageVersionsRequest_domainOwner, &sDeletePackageVersionsRequest_repository, &sDeletePackageVersionsRequest_format, &sDeletePackageVersionsRequest_namespace, &sDeletePackageVersionsRequest_package, &sDeletePackageVersionsRequest_versions, &sDeletePackageVersionsRequest_expectedStatus}}
-var mDeletePackageVersionsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePackageVersionsResult_successfulVersions, &sDeletePackageVersionsResult_failedVersions}}
-var mDeleteRepositoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRepositoryRequest_domain, &sDeleteRepositoryRequest_domainOwner, &sDeleteRepositoryRequest_repository}}
-var mDeleteRepositoryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRepositoryResult_repository}}
-var mDeleteRepositoryPermissionsPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRepositoryPermissionsPolicyRequest_domain, &sDeleteRepositoryPermissionsPolicyRequest_domainOwner, &sDeleteRepositoryPermissionsPolicyRequest_repository, &sDeleteRepositoryPermissionsPolicyRequest_policyRevision}}
-var mDeleteRepositoryPermissionsPolicyResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRepositoryPermissionsPolicyResult_policy}}
-var mDescribeDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDomainRequest_domain, &sDescribeDomainRequest_domainOwner}}
-var mDescribeDomainResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDomainResult_domain}}
-var mDescribePackageGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePackageGroupRequest_domain, &sDescribePackageGroupRequest_domainOwner, &sDescribePackageGroupRequest_packageGroup}}
-var mDescribePackageGroupResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePackageGroupResult_packageGroup}}
-var mDescribePackageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePackageRequest_domain, &sDescribePackageRequest_domainOwner, &sDescribePackageRequest_repository, &sDescribePackageRequest_format, &sDescribePackageRequest_namespace, &sDescribePackageRequest_package}}
-var mDescribePackageResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePackageResult_package}}
-var mDescribePackageVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePackageVersionRequest_domain, &sDescribePackageVersionRequest_domainOwner, &sDescribePackageVersionRequest_repository, &sDescribePackageVersionRequest_format, &sDescribePackageVersionRequest_namespace, &sDescribePackageVersionRequest_package, &sDescribePackageVersionRequest_packageVersion}}
-var mDescribePackageVersionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePackageVersionResult_packageVersion}}
-var mDescribeRepositoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRepositoryRequest_domain, &sDescribeRepositoryRequest_domainOwner, &sDescribeRepositoryRequest_repository}}
-var mDescribeRepositoryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRepositoryResult_repository}}
-var mDisassociateExternalConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateExternalConnectionRequest_domain, &sDisassociateExternalConnectionRequest_domainOwner, &sDisassociateExternalConnectionRequest_repository, &sDisassociateExternalConnectionRequest_externalConnection}}
-var mDisassociateExternalConnectionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateExternalConnectionResult_repository}}
-var mDisposePackageVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisposePackageVersionsRequest_domain, &sDisposePackageVersionsRequest_domainOwner, &sDisposePackageVersionsRequest_repository, &sDisposePackageVersionsRequest_format, &sDisposePackageVersionsRequest_namespace, &sDisposePackageVersionsRequest_package, &sDisposePackageVersionsRequest_versions, &sDisposePackageVersionsRequest_versionRevisions, &sDisposePackageVersionsRequest_expectedStatus}, Hash: &hDisposePackageVersionsRequest}
-var mDisposePackageVersionsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDisposePackageVersionsResult_successfulVersions, &sDisposePackageVersionsResult_failedVersions}}
-var mGetAssociatedPackageGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAssociatedPackageGroupRequest_domain, &sGetAssociatedPackageGroupRequest_domainOwner, &sGetAssociatedPackageGroupRequest_format, &sGetAssociatedPackageGroupRequest_namespace, &sGetAssociatedPackageGroupRequest_package}}
-var mGetAssociatedPackageGroupResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAssociatedPackageGroupResult_packageGroup, &sGetAssociatedPackageGroupResult_associationType}}
-var mGetAuthorizationTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAuthorizationTokenRequest_domain, &sGetAuthorizationTokenRequest_domainOwner, &sGetAuthorizationTokenRequest_durationSeconds}}
-var mGetAuthorizationTokenResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAuthorizationTokenResult_authorizationToken, &sGetAuthorizationTokenResult_expiration}}
-var mGetDomainPermissionsPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainPermissionsPolicyRequest_domain, &sGetDomainPermissionsPolicyRequest_domainOwner}}
-var mGetDomainPermissionsPolicyResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDomainPermissionsPolicyResult_policy}}
-var mGetPackageVersionAssetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPackageVersionAssetRequest_domain, &sGetPackageVersionAssetRequest_domainOwner, &sGetPackageVersionAssetRequest_repository, &sGetPackageVersionAssetRequest_format, &sGetPackageVersionAssetRequest_namespace, &sGetPackageVersionAssetRequest_package, &sGetPackageVersionAssetRequest_packageVersion, &sGetPackageVersionAssetRequest_asset, &sGetPackageVersionAssetRequest_packageVersionRevision}, Hash: &hGetPackageVersionAssetRequest}
-var mGetPackageVersionAssetResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPackageVersionAssetResult_asset, &sGetPackageVersionAssetResult_assetName, &sGetPackageVersionAssetResult_packageVersion, &sGetPackageVersionAssetResult_packageVersionRevision}}
-var mGetPackageVersionReadmeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPackageVersionReadmeRequest_domain, &sGetPackageVersionReadmeRequest_domainOwner, &sGetPackageVersionReadmeRequest_repository, &sGetPackageVersionReadmeRequest_format, &sGetPackageVersionReadmeRequest_namespace, &sGetPackageVersionReadmeRequest_package, &sGetPackageVersionReadmeRequest_packageVersion}}
-var mGetPackageVersionReadmeResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPackageVersionReadmeResult_format, &sGetPackageVersionReadmeResult_namespace, &sGetPackageVersionReadmeResult_package, &sGetPackageVersionReadmeResult_version, &sGetPackageVersionReadmeResult_versionRevision, &sGetPackageVersionReadmeResult_readme}}
-var mGetRepositoryEndpointRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRepositoryEndpointRequest_domain, &sGetRepositoryEndpointRequest_domainOwner, &sGetRepositoryEndpointRequest_repository, &sGetRepositoryEndpointRequest_format, &sGetRepositoryEndpointRequest_endpointType}}
-var mGetRepositoryEndpointResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRepositoryEndpointResult_repositoryEndpoint}}
-var mGetRepositoryPermissionsPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRepositoryPermissionsPolicyRequest_domain, &sGetRepositoryPermissionsPolicyRequest_domainOwner, &sGetRepositoryPermissionsPolicyRequest_repository}}
-var mGetRepositoryPermissionsPolicyResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRepositoryPermissionsPolicyResult_policy}}
-var mListAllowedRepositoriesForGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAllowedRepositoriesForGroupRequest_domain, &sListAllowedRepositoriesForGroupRequest_domainOwner, &sListAllowedRepositoriesForGroupRequest_packageGroup, &sListAllowedRepositoriesForGroupRequest_originRestrictionType, &sListAllowedRepositoriesForGroupRequest_maxResults, &sListAllowedRepositoriesForGroupRequest_nextToken}}
-var mListAllowedRepositoriesForGroupResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListAllowedRepositoriesForGroupResult_allowedRepositories, &sListAllowedRepositoriesForGroupResult_nextToken}}
-var mListAssociatedPackagesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAssociatedPackagesRequest_domain, &sListAssociatedPackagesRequest_domainOwner, &sListAssociatedPackagesRequest_packageGroup, &sListAssociatedPackagesRequest_maxResults, &sListAssociatedPackagesRequest_nextToken, &sListAssociatedPackagesRequest_preview}}
-var mListAssociatedPackagesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListAssociatedPackagesResult_packages, &sListAssociatedPackagesResult_nextToken}}
-var mListDomainsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainsRequest_maxResults, &sListDomainsRequest_nextToken}}
-var mListDomainsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListDomainsResult_domains, &sListDomainsResult_nextToken}}
-var mListPackageGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPackageGroupsRequest_domain, &sListPackageGroupsRequest_domainOwner, &sListPackageGroupsRequest_maxResults, &sListPackageGroupsRequest_nextToken, &sListPackageGroupsRequest_prefix}}
-var mListPackageGroupsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListPackageGroupsResult_packageGroups, &sListPackageGroupsResult_nextToken}}
-var mListPackagesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPackagesRequest_domain, &sListPackagesRequest_domainOwner, &sListPackagesRequest_repository, &sListPackagesRequest_format, &sListPackagesRequest_namespace, &sListPackagesRequest_packagePrefix, &sListPackagesRequest_maxResults, &sListPackagesRequest_nextToken, &sListPackagesRequest_publish, &sListPackagesRequest_upstream}, Hash: &hListPackagesRequest}
-var mListPackagesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListPackagesResult_packages, &sListPackagesResult_nextToken}}
-var mListPackageVersionAssetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPackageVersionAssetsRequest_domain, &sListPackageVersionAssetsRequest_domainOwner, &sListPackageVersionAssetsRequest_repository, &sListPackageVersionAssetsRequest_format, &sListPackageVersionAssetsRequest_namespace, &sListPackageVersionAssetsRequest_package, &sListPackageVersionAssetsRequest_packageVersion, &sListPackageVersionAssetsRequest_maxResults, &sListPackageVersionAssetsRequest_nextToken}, Hash: &hListPackageVersionAssetsRequest}
-var mListPackageVersionAssetsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListPackageVersionAssetsResult_format, &sListPackageVersionAssetsResult_namespace, &sListPackageVersionAssetsResult_package, &sListPackageVersionAssetsResult_version, &sListPackageVersionAssetsResult_versionRevision, &sListPackageVersionAssetsResult_nextToken, &sListPackageVersionAssetsResult_assets}}
-var mListPackageVersionDependenciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPackageVersionDependenciesRequest_domain, &sListPackageVersionDependenciesRequest_domainOwner, &sListPackageVersionDependenciesRequest_repository, &sListPackageVersionDependenciesRequest_format, &sListPackageVersionDependenciesRequest_namespace, &sListPackageVersionDependenciesRequest_package, &sListPackageVersionDependenciesRequest_packageVersion, &sListPackageVersionDependenciesRequest_nextToken}}
-var mListPackageVersionDependenciesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListPackageVersionDependenciesResult_format, &sListPackageVersionDependenciesResult_namespace, &sListPackageVersionDependenciesResult_package, &sListPackageVersionDependenciesResult_version, &sListPackageVersionDependenciesResult_versionRevision, &sListPackageVersionDependenciesResult_nextToken, &sListPackageVersionDependenciesResult_dependencies}}
-var mListPackageVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPackageVersionsRequest_domain, &sListPackageVersionsRequest_domainOwner, &sListPackageVersionsRequest_repository, &sListPackageVersionsRequest_format, &sListPackageVersionsRequest_namespace, &sListPackageVersionsRequest_package, &sListPackageVersionsRequest_status, &sListPackageVersionsRequest_sortBy, &sListPackageVersionsRequest_maxResults, &sListPackageVersionsRequest_nextToken, &sListPackageVersionsRequest_originType}, Hash: &hListPackageVersionsRequest}
-var mListPackageVersionsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListPackageVersionsResult_defaultDisplayVersion, &sListPackageVersionsResult_format, &sListPackageVersionsResult_namespace, &sListPackageVersionsResult_package, &sListPackageVersionsResult_versions, &sListPackageVersionsResult_nextToken}}
-var mListRepositoriesInDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRepositoriesInDomainRequest_domain, &sListRepositoriesInDomainRequest_domainOwner, &sListRepositoriesInDomainRequest_administratorAccount, &sListRepositoriesInDomainRequest_repositoryPrefix, &sListRepositoriesInDomainRequest_maxResults, &sListRepositoriesInDomainRequest_nextToken}}
-var mListRepositoriesInDomainResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListRepositoriesInDomainResult_repositories, &sListRepositoriesInDomainResult_nextToken}}
-var mListRepositoriesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRepositoriesRequest_repositoryPrefix, &sListRepositoriesRequest_maxResults, &sListRepositoriesRequest_nextToken}}
-var mListRepositoriesResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListRepositoriesResult_repositories, &sListRepositoriesResult_nextToken}}
-var mListSubPackageGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubPackageGroupsRequest_domain, &sListSubPackageGroupsRequest_domainOwner, &sListSubPackageGroupsRequest_packageGroup, &sListSubPackageGroupsRequest_maxResults, &sListSubPackageGroupsRequest_nextToken}}
-var mListSubPackageGroupsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubPackageGroupsResult_packageGroups, &sListSubPackageGroupsResult_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResult = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResult_tags}}
-var mPublishPackageVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishPackageVersionRequest_domain, &sPublishPackageVersionRequest_domainOwner, &sPublishPackageVersionRequest_repository, &sPublishPackageVersionRequest_format, &sPublishPackageVersionRequest_namespace, &sPublishPackageVersionRequest_package, &sPublishPackageVersionRequest_packageVersion, &sPublishPackageVersionRequest_assetContent, &sPublishPackageVersionRequest_assetName, &sPublishPackageVersionRequest_assetSHA256, &sPublishPackageVersionRequest_unfinished}, Hash: &hPublishPackageVersionRequest}
-var mPublishPackageVersionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishPackageVersionResult_format, &sPublishPackageVersionResult_namespace, &sPublishPackageVersionResult_package, &sPublishPackageVersionResult_version, &sPublishPackageVersionResult_versionRevision, &sPublishPackageVersionResult_status, &sPublishPackageVersionResult_asset}}
-var mPutDomainPermissionsPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDomainPermissionsPolicyRequest_domain, &sPutDomainPermissionsPolicyRequest_domainOwner, &sPutDomainPermissionsPolicyRequest_policyRevision, &sPutDomainPermissionsPolicyRequest_policyDocument}}
-var mPutDomainPermissionsPolicyResult = smithy.SchemaMembers{List: []*smithy.Schema{&sPutDomainPermissionsPolicyResult_policy}}
-var mPutPackageOriginConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutPackageOriginConfigurationRequest_domain, &sPutPackageOriginConfigurationRequest_domainOwner, &sPutPackageOriginConfigurationRequest_repository, &sPutPackageOriginConfigurationRequest_format, &sPutPackageOriginConfigurationRequest_namespace, &sPutPackageOriginConfigurationRequest_package, &sPutPackageOriginConfigurationRequest_restrictions}}
-var mPutPackageOriginConfigurationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sPutPackageOriginConfigurationResult_originConfiguration}}
-var mPutRepositoryPermissionsPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRepositoryPermissionsPolicyRequest_domain, &sPutRepositoryPermissionsPolicyRequest_domainOwner, &sPutRepositoryPermissionsPolicyRequest_repository, &sPutRepositoryPermissionsPolicyRequest_policyRevision, &sPutRepositoryPermissionsPolicyRequest_policyDocument}}
-var mPutRepositoryPermissionsPolicyResult = smithy.SchemaMembers{List: []*smithy.Schema{&sPutRepositoryPermissionsPolicyResult_policy}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdatePackageGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePackageGroupRequest_domain, &sUpdatePackageGroupRequest_domainOwner, &sUpdatePackageGroupRequest_packageGroup, &sUpdatePackageGroupRequest_contactInfo, &sUpdatePackageGroupRequest_description}}
-var mUpdatePackageGroupOriginConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePackageGroupOriginConfigurationRequest_domain, &sUpdatePackageGroupOriginConfigurationRequest_domainOwner, &sUpdatePackageGroupOriginConfigurationRequest_packageGroup, &sUpdatePackageGroupOriginConfigurationRequest_restrictions, &sUpdatePackageGroupOriginConfigurationRequest_addAllowedRepositories, &sUpdatePackageGroupOriginConfigurationRequest_removeAllowedRepositories}}
-var mUpdatePackageGroupOriginConfigurationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePackageGroupOriginConfigurationResult_packageGroup, &sUpdatePackageGroupOriginConfigurationResult_allowedRepositoryUpdates}}
-var mUpdatePackageGroupResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePackageGroupResult_packageGroup}}
-var mUpdatePackageVersionsStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePackageVersionsStatusRequest_domain, &sUpdatePackageVersionsStatusRequest_domainOwner, &sUpdatePackageVersionsStatusRequest_repository, &sUpdatePackageVersionsStatusRequest_format, &sUpdatePackageVersionsStatusRequest_namespace, &sUpdatePackageVersionsStatusRequest_package, &sUpdatePackageVersionsStatusRequest_versions, &sUpdatePackageVersionsStatusRequest_versionRevisions, &sUpdatePackageVersionsStatusRequest_expectedStatus, &sUpdatePackageVersionsStatusRequest_targetStatus}, Hash: &hUpdatePackageVersionsStatusRequest}
-var mUpdatePackageVersionsStatusResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePackageVersionsStatusResult_successfulVersions, &sUpdatePackageVersionsStatusResult_failedVersions}}
-var mUpdateRepositoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRepositoryRequest_domain, &sUpdateRepositoryRequest_domainOwner, &sUpdateRepositoryRequest_repository, &sUpdateRepositoryRequest_description, &sUpdateRepositoryRequest_upstreams}}
-var mUpdateRepositoryResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRepositoryResult_repository}}
+var mrhKV = l(&seVOu)
+var mSKPM = l(&s4DrT, &secQY)
+var mLbCX = l(&sDlRn, &s8ZZy)
+var maA5Y = l(&sJFrz, &sEkMD)
+var mxnbE = l(&sCwva, &sHH05, &svmBe)
+var mNItD = l(&sX9C5)
+var mqN3O = l(&sHnDT, &svF2x, &sxavT, &sHvAi)
+var mryjw = l(&sT0qH)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mm5N2 = lh(&hm5N2, &sstG0, &s5bNH, &sX5lG, &sRJ6x, &sb2Oz, &sCMIG, &sAJ9R, &s5c5w, &sQUhL)
+var mGlcZ = l(&sqKFG, &sA86j)
+var m1DPe = l(&sFWyJ, &sNm8v)
+var mz8lN = l(&saHuf, &sV3zx, &sI0bE, &spaDb, &spPou, &s1tH4)
+var mvdM4 = l(&sHBL2)
+var mRWh6 = l(&so5NA, &s9JPr)
+var mBfwZ = l(&sq7Dl)
+var miNzA = l(&sPW0B, &s1yfN, &sCM9R, &snZd7)
+var mw1MU = l(&sFXmQ)
+var mtucm = l(&snpzw, &s6O4c)
+var mdYcE = l(&sW8nX)
+var mja29 = l(&shhln, &sPPmB)
+var mPr2S = l(&sxp6F, &skhw4, &s1v8n, &sh6pi)
+var mJgzu = l(&sIY6U)
+var mWZVr = l(&sGBS3, &sjwz8, &shOyh, &s9Pj4)
+var m2L6E = l(&sVkC4, &sX6O1, &s2AXe, &s8yaD, &sR28l, &sLQ1b, &sLnKk, &swzuA)
+var mpVq4 = l(&s0Ioz, &szml3)
+var mrn3l = l(&sTRyE)
+var mPxp5 = l(&sf6lp, &s1T6P)
+var mjpic = l(&svkv7, &saGLW)
+var mzq2U = l(&sQLza, &sT4px)
+var mWu4j = l(&sQMHN, &sQTZK)
+var mOYQS = lh(&hOYQS, &syOEw, &spsJp, &s6fqv, &sC7JN, &s586x, &sJL93, &sfYEv, &s7p83, &slOLL)
+var mRVKM = l(&s4XHG)
+var mbFLH = l(&sDofn, &s2xx8, &sMjas, &sZyS6)
+var m0B6d = l(&siPDU, &sINk8, &sUGlP, &smCuA)
+var m1dl7 = l(&skGx9, &sJRoa)
+var mEaaR = l(&s0vdq, &sxn2j, &sFNKx)
+var mxWGz = l(&s95SM, &se8dN)
+var m9QYg = lh(&h9QYg, &s0zic, &sbAhT, &s45lg, &sdEeF, &swxym, &sMman, &spMdb, &sX05d, &sJ2l1)
+var mKp9Z = l(&sHQwb)
+var mrI7C = l(&sQYpv)
+var my1j6 = l(&srtvh, &sAOCi)
+var m71ic = l(&sYKHS, &smFVj, &szexI, &s6tXc)
+var moYYG = l(&sHXA4)
+var mF76D = lh(&hF76D, &sKtz0, &s23k7, &sKNlR, &sMVoA, &s5P2J, &sGgI9, &sxKgK, &s0xDQ, &skPkK, &sRmva, &sGgAy, &suB79, &sCmpb)
+var m5CuZ = l(&sgwhf, &sM291)
+var mmowS = l(&srSOg, &s9U1O, &sghde, &sGCxx, &sZowR, &swhMr)
+var mZVRR = l(&sA2ou, &si0jk)
+var mzHYd = l(&sM3pE)
+var mUssT = l(&sNFs0, &sCcWD)
+var mYEvs = l(&sGIHl, &smFIm, &s2PVQ)
+var mUe8L = l(&s1t3N, &sqksp)
+var mmCVm = l(&sexfT)
+var moeho = l(&sf5Is, &su22A, &sfnbh, &srR1G, &sOgMF, &sfyUt)
+var mstTI = l(&sFUOQ, &sfUf0, &sDqvb, &sY15U)
+var mrHnQ = l(&sHrJ8)
+var mPcGq = lh(&hPcGq, &srPON, &sZXoX, &s82SY, &sTf5N, &sE6YS, &sFPZz, &s4RHc, &sTo6H, &s9GAX)
+var mpSuT = l(&sQ5rh, &sTkiV, &sphYU)
+var mX3NP = l(&sCre4)
+var myW72 = l(&sLYCC)
+var mX3wn = l(&sFx6M, &sm8MI, &sD5fz, &sxAwt, &sPS6c, &sC7QZ, &sA7iV)
+var mvTkY = l(&sQw8x)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var m0E6U = l(&srWYO, &sQS5e, &spFBO)
+var m7i0o = l(&sIrPo, &sOqfJ, &sdEJ9, &sn4gl, &s4byq)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug)
+var mAVv6 = l(&szsko, &sUkcF)
+var mSCxj = l(&sL5wq, &s0hxu)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&sJb8b, &szMF9)
+var mh5WF = l(&s4E0y)
+var mlosN = l(&sTCvF)
+var mn5Ti = l(&sG2qc)
+var mwfTR = l(&srsK1)
+var mOfYK = l(&sCVAt, &spjkU)
+var mKUWJ = l(&s8IQy, &sd1lk, &sY0BF, &sSppT, &saUct)
+var m9D07 = l(&sTJJ5, &ssMzr, &sSMSZ, &sJdLv)
+var mRl8E = l(&sr7Ag)
+var mYrJO = lh(&hYrJO, &s1o8g, &s7Pc2, &s4zKg, &sqYxt, &sAcjS, &syIkm, &syEAU, &sFuQr, &skvGH, &sunCr, &sifqP)
+var mcLaS = l(&s4ZUE, &sUNIx)
+var m1D69 = l(&surDr, &s8ELw, &sOWAP)
+var m9o3Y = l(&sfk7J)
+var mKlRf = l(&suqKC, &sBAFD, &sgSPN, &scLGx, &sBGoU, &s739n)
+var mfCrD = l(&sO6EY)
+var meqW7 = l(&szO9I, &sVOPY, &sEuUR, &sLl9J, &s616u, &sfRKe)
+var mXbN0 = l(&setaW)
+var mkbba = l(&sbOHP, &syezN)
+var m8O0U = l(&s1fka)
+var m30EB = l(&sVBC2, &shurX, &sLCqW)
+var mrkrv = l(&svsHP)
+var mlghA = l(&srUSs, &syYbE, &sc9Ok)
+var mSyN5 = l(&sKxXL)
+var mE69o = l(&sKnh7, &s2EGc, &svu8B, &svR91, &spE3k, &sIlab)
+var meSdh = l(&sFaJF)
+var m6dFM = l(&s30xg, &sL9PE, &sQd4q, &sb4yf, &sT1HD, &sFIl1, &s7S4c, &sfvcR)
+var mmEkC = l(&sXnVq, &s3TSm)
+var mwvrc = l(&s9quW, &s527C, &s0UnZ)
+var moJ17 = l(&snE7f)
+var meSFm = l(&sT6wa, &sE5IU, &sY4UZ, &swpve)
+var maqHs = l(&sm2fV)
+var mAFsI = l(&s2krI, &sh4ve)
+var mO9l5 = l(&scjpG)
+var mKi40 = l(&svmm5, &szALa, &sshuX)
+var mZp1Z = l(&sbWYh)
+var mmrOf = l(&sqmtb, &s2TM0, &sq7lk, &syBOg, &s98sS, &sUsMx)
+var mBOZ3 = l(&s20kU)
+var mRCFa = l(&sZ17J, &sz9AF, &sIxDk, &sS9GF, &s2RZc, &sDZ2D, &suETe)
+var mqi0D = l(&sA1lZ)
+var mu16k = l(&sY9M6, &shBrQ, &sFlYO)
+var mskE7 = l(&s397w)
+var mAJ7a = l(&sgkVH, &sTOSe, &sLzR8, &spNVz)
+var mWe0B = l(&sx11T)
+var mUQu3 = lh(&hUQu3, &sdOU1, &smZMR, &sXsqb, &scN7s, &sqdxP, &sI2EO, &sY2gW, &sDGDd, &sy2J0)
+var mdSnT = l(&sZGl6, &s9y6Y)
+var mEIsa = l(&swyYq, &sBfz8, &scEvS, &sKwWI, &saXhK)
+var mNRge = l(&slYaA, &svea4)
+var mt12p = l(&sOrBO, &somKe, &sGsak)
+var mWdry = l(&srDlZ, &smDdf)
+var mDgsx = l(&si5mL, &sE92l)
+var mQIAl = l(&s1sc1)
+var mVfVJ = lh(&hVfVJ, &sAj6O, &scfXB, &sscNS, &sBL5F, &s5Hn6, &sKRtN, &soLZJ, &sCZjW, &s9ig2)
+var mwtqy = l(&sWTq4, &sooW2, &sQTuN, &sMOYj)
+var mekWP = l(&sDwhh, &s7s44, &spXTr, &s3LzI, &sAB9W, &s3Cuw, &sRJZH)
+var mwEHq = l(&swD17, &sTePB, &sXTx9, &sJcSO, &sNeME, &sebXm)
+var mWbVk = l(&siQVO, &sqsQI, &sW8RM, &s9t7m, &sWKvK)
+var mXwzy = l(&sX17Z)
+var mt0Xj = l(&stmPc, &s6PkV, &sb6xx)
+var ms4lC = l(&sw6Df)
+var mfQlJ = l(&sgtGv, &suTnk, &scXZI, &sIfpi, &svG6z, &sOZX7)
+var mw2G1 = l(&sEuMK, &sHcOu)
+var m9AmE = l(&spwzJ, &sMYnw, &sgbUs, &szan4, &slFI3, &s21DW)
+var mDbQu = l(&sTKvp, &sMEX6)
+var migLE = l(&sUzVT, &sAWZj)
+var mJxrW = l(&sx7Uo, &sx9Ss)
+var mPleg = l(&sedEd, &smPvX, &sCWLI, &snYJn, &sGx3f)
+var meIu9 = l(&sRqAb, &sFVG8)
+var ml75F = lh(&hl75F, &sGj42, &s4XlH, &sYz5U, &sllTU, &sLjKf, &szplt, &sRbq1, &sNG75, &smxeT, &s1jHj)
+var mW61x = l(&skskQ, &soAac)
+var mc8jn = lh(&hc8jn, &svMX2, &seX40, &sjkUn, &svOJA, &sVQVU, &s9lh6, &sYLjV, &sZULp, &sTC9j)
+var mbY0P = l(&sRCJT, &sLcB7, &s3297, &sLWzp, &sddJR, &sXv6y, &sJFEC)
+var mRX0a = l(&sbgdB, &sJSai, &sOSSi, &sfLcQ, &smVd0, &sMPKf, &sofcQ, &sabDF)
+var mW6Jn = l(&sIUP4, &s2g4x, &s8eUW, &sKmIX, &sGQnl, &ssfLd, &strIF)
+var mNpxQ = lh(&hNpxQ, &s76sI, &sqjTp, &sIeEC, &slN1l, &saPOV, &sJ9rF, &sebic, &sQlPx, &sYduX, &sfql3, &sK3KI)
+var mBj0v = l(&sISbK, &s8ajx, &sSy1u, &s5Ak3, &s4dye, &szxr2)
+var mhE14 = l(&skLjG, &sbtyq, &s1PGe, &seGOo, &s28u3, &shuA1)
+var mxEhI = l(&sxXJv, &sd5gy)
+var mDDKe = l(&sXFic, &s69xs, &sF150)
+var mIS1f = l(&sXBw8, &szaTg)
+var m7PoC = l(&sFOfc, &sITeL, &sZ6Pu, &sXlPL, &s7CqS)
+var mnRrj = l(&s5mDC, &sTBsm)
+var mhTxW = l(&sr9js)
+var mq0Qz = l(&sBWFN)
+var mGtCx = lh(&hGtCx, &sJhhs, &sRLWr, &s1PSV, &sJBDx, &s7g8x, &sn2SJ, &sWB7C, &shSDq, &sZ71Y, &slYc2, &s1rSa)
+var m2krs = l(&sARqJ, &sKwEC, &sO6wm, &sBPcj, &sioyK, &s8lxO, &smlq4)
+var miFIi = l(&s2cxQ, &sfXWt, &skXxj, &sqNHR)
+var m9wVX = l(&sAK12)
+var mxpwV = l(&srlYE, &shDSU, &sINoW, &s0tfH, &szwfD, &s2ScL, &s0fqY)
+var mOyNP = l(&sDfBy)
+var msEvl = l(&sxCWs, &sLa3z, &sVGCo, &s42XN, &szjtl)
+var mGjps = l(&sG3Nt)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var miU6c = l(&sfCrO, &se5wI, &sP3C2, &sjuMj, &sJ6L6)
+var mq2zx = l(&sj1o0, &sBevf, &swzC9, &sWasN, &swidb, &sOSsC)
+var mEXDv = l(&sOQHG, &sNkQm)
+var mdfFd = l(&s2jMn)
+var m1MUe = lh(&h1MUe, &scrUc, &s2abC, &sbJiW, &s17Oq, &s9Mfm, &slDn5, &sO31m, &sdcIS, &swjDW, &s9Jod)
+var mflEz = l(&szBee, &sYDgm)
+var mypdm = l(&sZa1b, &sKXuG, &spahQ, &sBUYX, &sk4Pk)
+var mx4Ca = l(&s3TYJ)
 
-var hDomainDescription = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hm5N2 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	3, 0, 0, 1, 0, 0, 0, 0, 0, 9, 7, 0, 8, 0, 2, 0, 0, 0, 4, 0, 0, 0, 0, 0,
 	0, 0, 5, 0, 6, 0, 0, 0,
 }}
-var hPackageGroupDescription = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hOYQS = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 4, 0, 2, 0, 0, 3, 0, 0, 9, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	7, 5, 6, 0, 0, 0, 0, 0,
 }}
-var hPackageGroupSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h9QYg = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 4, 0, 2, 0, 0, 3, 0, 0, 9, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	7, 5, 6, 0, 0, 0, 0, 0,
 }}
-var hPackageVersionDescription = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hF76D = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	0, 3, 0, 1, 9, 2, 0, 0, 12, 0, 0, 0, 0, 0, 11, 0, 0, 8, 0, 4, 5, 10, 0, 0,
 	13, 0, 0, 7, 0, 0, 6, 0,
 }}
-var hRepositoryDescription = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hPcGq = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	5, 2, 0, 1, 0, 4, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 7, 0, 3, 0, 0, 8,
 	0, 0, 9, 0, 0, 0, 0, 0,
 }}
-var hCopyPackageVersionsRequest = smithy.MemberHash{Seed: 19, Slots: []uint16{
+var hYrJO = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	0, 0, 0, 6, 0, 11, 9, 0, 0, 0, 0, 0, 3, 0, 0, 8, 1, 0, 0, 0, 4, 0, 0, 0,
 	0, 10, 0, 7, 5, 0, 0, 2,
 }}
-var hDisposePackageVersionsRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hUQu3 = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 2, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3,
 	0, 8, 6, 9, 0, 4, 0, 0,
 }}
-var hGetPackageVersionAssetRequest = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hVfVJ = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 9, 0, 0, 0, 2, 4, 0, 0, 0, 7, 0, 0, 0, 5, 0, 0, 3, 0, 0, 0, 8, 0,
 	6, 0, 1, 0, 0, 0, 0, 0,
 }}
-var hListPackagesRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hl75F = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 2, 5, 0, 0, 0, 0, 0, 0, 0, 10, 0, 3,
 	8, 0, 0, 7, 0, 4, 0, 6,
 }}
-var hListPackageVersionAssetsRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hc8jn = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 0, 0, 0, 0, 0, 7, 0, 0, 0, 3,
 	9, 0, 6, 8, 0, 4, 0, 0,
 }}
-var hListPackageVersionsRequest = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hNpxQ = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 0, 0, 0, 11, 0, 0, 0, 0, 1, 10, 0, 0, 0, 0, 7, 0, 4, 9, 0, 0, 0, 2, 0,
 	0, 0, 8, 0, 0, 3, 6, 5,
 }}
-var hPublishPackageVersionRequest = smithy.MemberHash{Seed: 17, Slots: []uint16{
+var hGtCx = smithy.MemberHash{Seed: 17, Slots: []uint16{
 	0, 0, 0, 10, 2, 0, 5, 1, 0, 0, 11, 0, 4, 0, 0, 0, 0, 0, 0, 7, 0, 3, 9, 0,
 	0, 0, 6, 0, 0, 8, 0, 0,
 }}
-var hUpdatePackageVersionsStatusRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var h1MUe = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 1, 0, 0, 0, 7, 0, 0, 0, 10, 0, 0, 2, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3,
 	0, 8, 6, 9, 0, 4, 0, 0,
 }}
 
-var sAssociateExternalConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateExternalConnection, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateExternalConnection})
-var sCopyPackageVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyPackageVersions, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCopyPackageVersions})
-var sCreateDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDomain, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateDomain})
-var sCreatePackageGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePackageGroup, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreatePackageGroup})
-var sCreateRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRepository, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateRepository})
-var sDeleteDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomain, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDomain})
-var sDeleteDomainPermissionsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainPermissionsPolicy, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDomainPermissionsPolicy})
-var sDeletePackage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePackage, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeletePackage})
-var sDeletePackageGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePackageGroup, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeletePackageGroup})
-var sDeletePackageVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePackageVersions, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeletePackageVersions})
-var sDeleteRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepository, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRepository})
-var sDeleteRepositoryPermissionsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryPermissionsPolicy, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRepositoryPermissionsPolicy})
-var sDescribeDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomain, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDomain})
-var sDescribePackage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePackage, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDescribePackage})
-var sDescribePackageGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePackageGroup, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDescribePackageGroup})
-var sDescribePackageVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePackageVersion, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDescribePackageVersion})
-var sDescribeRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRepository, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRepository})
-var sDisassociateExternalConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateExternalConnection, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateExternalConnection})
-var sDisposePackageVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisposePackageVersions, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eDisposePackageVersions})
-var sGetAssociatedPackageGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAssociatedPackageGroup, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetAssociatedPackageGroup})
-var sGetAuthorizationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAuthorizationToken, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetAuthorizationToken})
-var sGetDomainPermissionsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainPermissionsPolicy, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eGetDomainPermissionsPolicy})
-var sGetPackageVersionAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPackageVersionAsset, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eGetPackageVersionAsset})
-var sGetPackageVersionReadme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPackageVersionReadme, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eGetPackageVersionReadme})
-var sGetRepositoryEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositoryEndpoint, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eGetRepositoryEndpoint})
-var sGetRepositoryPermissionsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositoryPermissionsPolicy, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eGetRepositoryPermissionsPolicy})
-var sListAllowedRepositoriesForGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAllowedRepositoriesForGroup, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eListAllowedRepositoriesForGroup})
-var sListAssociatedPackages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssociatedPackages, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eListAssociatedPackages})
-var sListDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomains, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eListDomains})
-var sListPackageGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackageGroups, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eListPackageGroups})
-var sListPackages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackages, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eListPackages})
-var sListPackageVersionAssets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackageVersionAssets, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eListPackageVersionAssets})
-var sListPackageVersionDependencies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackageVersionDependencies, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eListPackageVersionDependencies})
-var sListPackageVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackageVersions, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eListPackageVersions})
-var sListRepositories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositories, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eListRepositories})
-var sListRepositoriesInDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositoriesInDomain, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eListRepositoriesInDomain})
-var sListSubPackageGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubPackageGroups, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eListSubPackageGroups})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPublishPackageVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishPackageVersion, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &ePublishPackageVersion})
-var sPutDomainPermissionsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDomainPermissionsPolicy, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &ePutDomainPermissionsPolicy})
-var sPutPackageOriginConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPackageOriginConfiguration, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &ePutPackageOriginConfiguration})
-var sPutRepositoryPermissionsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRepositoryPermissionsPolicy, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &ePutRepositoryPermissionsPolicy})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdatePackageGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePackageGroup, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePackageGroup})
-var sUpdatePackageGroupOriginConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePackageGroupOriginConfiguration, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePackageGroupOriginConfiguration})
-var sUpdatePackageVersionsStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePackageVersionsStatus, Traits: &t46, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePackageVersionsStatus})
-var sUpdateRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRepository, Traits: &t47, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRepository})
-var s_CodeArtifactControlPlaneService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CodeArtifactControlPlaneService, Type: smithy.ShapeTypeService, Ext: &e_CodeArtifactControlPlaneService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var sAllowPublish = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAllowPublish, Members: &mAllowPublish, Type: smithy.ShapeTypeEnum, Ext: &eAllowPublish})
-var sAllowPublish_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAllowPublish_ALLOW})
-var sAllowPublish_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAllowPublish_BLOCK})
-var sAllowUpstream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAllowUpstream, Members: &mAllowUpstream, Type: smithy.ShapeTypeEnum, Ext: &eAllowUpstream})
-var sAllowUpstream_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAllowUpstream_ALLOW})
-var sAllowUpstream_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAllowUpstream_BLOCK})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_Asset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Asset, Traits: &t49, Type: smithy.ShapeTypeBlob, Ext: &e_Asset})
-var s_AssetHashes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssetHashes, Members: &m_AssetHashes, Type: smithy.ShapeTypeMap, Ext: &e_AssetHashes})
-var s_AssetHashes_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iHashAlgorithm, Members: &mHashAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &e_AssetHashes_key})
-var s_AssetHashes_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_HashValue, Type: smithy.ShapeTypeString, Ext: &e_AssetHashes_value})
-var s_AssetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &e_AssetName})
-var sAssetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssetSummary, Members: &mAssetSummary, Type: smithy.ShapeTypeStructure, Ext: &eAssetSummary})
-var sAssetSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eAssetSummary_name})
-var sAssetSummary_size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "size", ID: &i_LongOptional, Type: smithy.ShapeTypeLong, Ext: &eAssetSummary_size})
-var sAssetSummary_hashes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hashes", ID: &i_AssetHashes, Members: &m_AssetHashes, Type: smithy.ShapeTypeMap, Ext: &eAssetSummary_hashes})
-var s_AssetSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssetSummaryList, Members: &m_AssetSummaryList, Type: smithy.ShapeTypeList, Ext: &e_AssetSummaryList})
-var s_AssetSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssetSummary, Members: &mAssetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AssetSummaryList_member})
-var sAssociatedPackage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatedPackage, Members: &mAssociatedPackage, Type: smithy.ShapeTypeStructure, Ext: &eAssociatedPackage})
-var sAssociatedPackage_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Type: smithy.ShapeTypeEnum, Ext: &eAssociatedPackage_format})
-var sAssociatedPackage_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Type: smithy.ShapeTypeString, Ext: &eAssociatedPackage_namespace})
-var sAssociatedPackage_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Type: smithy.ShapeTypeString, Ext: &eAssociatedPackage_package})
-var sAssociatedPackage_associationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associationType", ID: &iPackageGroupAssociationType, Members: &mPackageGroupAssociationType, Type: smithy.ShapeTypeEnum, Ext: &eAssociatedPackage_associationType})
-var s_AssociatedPackageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedPackageList, Members: &m_AssociatedPackageList, Type: smithy.ShapeTypeList, Ext: &e_AssociatedPackageList})
-var s_AssociatedPackageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssociatedPackage, Members: &mAssociatedPackage, Type: smithy.ShapeTypeStructure, Ext: &e_AssociatedPackageList_member})
-var s_AuthorizationTokenDurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthorizationTokenDurationSeconds, Type: smithy.ShapeTypeLong, Ext: &e_AuthorizationTokenDurationSeconds})
-var s_BooleanOptional = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BooleanOptional, Type: smithy.ShapeTypeBoolean, Ext: &e_BooleanOptional})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eConflictException_resourceType})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var sDomainDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainDescription, Members: &mDomainDescription, Type: smithy.ShapeTypeStructure, Ext: &eDomainDescription})
-var sDomainDescription_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDomainDescription_name})
-var sDomainDescription_owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "owner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDomainDescription_owner})
-var sDomainDescription_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDomainDescription_arn})
-var sDomainDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainDescription_status})
-var sDomainDescription_createdTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDomainDescription_createdTime})
-var sDomainDescription_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDomainDescription_encryptionKey})
-var sDomainDescription_repositoryCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryCount", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eDomainDescription_repositoryCount})
-var sDomainDescription_assetSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assetSizeBytes", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eDomainDescription_assetSizeBytes})
-var sDomainDescription_s3BucketArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3BucketArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDomainDescription_s3BucketArn})
-var sDomainEntryPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainEntryPoint, Members: &mDomainEntryPoint, Type: smithy.ShapeTypeStructure, Ext: &eDomainEntryPoint})
-var sDomainEntryPoint_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDomainEntryPoint_repositoryName})
-var sDomainEntryPoint_externalConnectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalConnectionName", ID: &i_ExternalConnectionName, Type: smithy.ShapeTypeString, Ext: &eDomainEntryPoint_externalConnectionName})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var sDomainStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainStatus})
-var sDomainStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_ACTIVE})
-var sDomainStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDomainStatus_DELETED})
-var sDomainSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDomainSummary, Members: &mDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &eDomainSummary})
-var sDomainSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDomainSummary_name})
-var sDomainSummary_owner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "owner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDomainSummary_owner})
-var sDomainSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDomainSummary_arn})
-var sDomainSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDomainStatus, Members: &mDomainStatus, Type: smithy.ShapeTypeEnum, Ext: &eDomainSummary_status})
-var sDomainSummary_createdTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDomainSummary_createdTime})
-var sDomainSummary_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDomainSummary_encryptionKey})
-var s_DomainSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainSummaryList, Members: &m_DomainSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DomainSummaryList})
-var s_DomainSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDomainSummary, Members: &mDomainSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DomainSummaryList_member})
-var sEndpointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eEndpointType})
-var sEndpointType_DUALSTACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUALSTACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_DUALSTACK})
-var sEndpointType_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_IPV4})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_ExternalConnectionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExternalConnectionName, Type: smithy.ShapeTypeString, Ext: &e_ExternalConnectionName})
-var sExternalConnectionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExternalConnectionStatus, Members: &mExternalConnectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eExternalConnectionStatus})
-var sExternalConnectionStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExternalConnectionStatus_AVAILABLE})
-var sHashAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHashAlgorithm, Members: &mHashAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eHashAlgorithm})
-var sHashAlgorithm_MD5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MD5", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHashAlgorithm_MD5})
-var sHashAlgorithm_SHA1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHA1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHashAlgorithm_SHA1})
-var sHashAlgorithm_SHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHA256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHashAlgorithm_SHA256})
-var sHashAlgorithm_SHA512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHA512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHashAlgorithm_SHA512})
-var s_HashValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HashValue, Type: smithy.ShapeTypeString, Ext: &e_HashValue})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sLicenseInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLicenseInfo, Members: &mLicenseInfo, Type: smithy.ShapeTypeStructure, Ext: &eLicenseInfo})
-var sLicenseInfo_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLicenseInfo_name})
-var sLicenseInfo_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLicenseInfo_url})
-var s_LicenseInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LicenseInfoList, Members: &m_LicenseInfoList, Type: smithy.ShapeTypeList, Ext: &e_LicenseInfoList})
-var s_LicenseInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLicenseInfo, Members: &mLicenseInfo, Type: smithy.ShapeTypeStructure, Ext: &e_LicenseInfoList_member})
-var s_ListAllowedRepositoriesForGroupMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListAllowedRepositoriesForGroupMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListAllowedRepositoriesForGroupMaxResults})
-var s_ListDomainsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListDomainsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListDomainsMaxResults})
-var s_ListPackageGroupsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListPackageGroupsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListPackageGroupsMaxResults})
-var s_ListPackagesMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListPackagesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListPackagesMaxResults})
-var s_ListPackageVersionAssetsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListPackageVersionAssetsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListPackageVersionAssetsMaxResults})
-var s_ListPackageVersionsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListPackageVersionsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListPackageVersionsMaxResults})
-var s_ListRepositoriesInDomainMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListRepositoriesInDomainMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListRepositoriesInDomainMaxResults})
-var s_ListRepositoriesMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListRepositoriesMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListRepositoriesMaxResults})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var s_LongOptional = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LongOptional, Type: smithy.ShapeTypeLong, Ext: &e_LongOptional})
-var s_OriginRestrictions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OriginRestrictions, Members: &m_OriginRestrictions, Type: smithy.ShapeTypeMap, Ext: &e_OriginRestrictions})
-var s_OriginRestrictions_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iPackageGroupOriginRestrictionType, Members: &mPackageGroupOriginRestrictionType, Type: smithy.ShapeTypeEnum, Ext: &e_OriginRestrictions_key})
-var s_OriginRestrictions_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iPackageGroupOriginRestrictionMode, Members: &mPackageGroupOriginRestrictionMode, Type: smithy.ShapeTypeEnum, Ext: &e_OriginRestrictions_value})
-var sPackageDependency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageDependency, Members: &mPackageDependency, Type: smithy.ShapeTypeStructure, Ext: &ePackageDependency})
-var sPackageDependency_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Type: smithy.ShapeTypeString, Ext: &ePackageDependency_namespace})
-var sPackageDependency_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Type: smithy.ShapeTypeString, Ext: &ePackageDependency_package})
-var sPackageDependency_dependencyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependencyType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePackageDependency_dependencyType})
-var sPackageDependency_versionRequirement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionRequirement", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePackageDependency_versionRequirement})
-var s_PackageDependencyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageDependencyList, Members: &m_PackageDependencyList, Type: smithy.ShapeTypeList, Ext: &e_PackageDependencyList})
-var s_PackageDependencyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPackageDependency, Members: &mPackageDependency, Type: smithy.ShapeTypeStructure, Ext: &e_PackageDependencyList_member})
-var sPackageDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageDescription, Members: &mPackageDescription, Type: smithy.ShapeTypeStructure, Ext: &ePackageDescription})
-var sPackageDescription_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Type: smithy.ShapeTypeEnum, Ext: &ePackageDescription_format})
-var sPackageDescription_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Type: smithy.ShapeTypeString, Ext: &ePackageDescription_namespace})
-var sPackageDescription_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PackageName, Type: smithy.ShapeTypeString, Ext: &ePackageDescription_name})
-var sPackageDescription_originConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originConfiguration", ID: &iPackageOriginConfiguration, Members: &mPackageOriginConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePackageDescription_originConfiguration})
-var sPackageFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageFormat, Members: &mPackageFormat, Type: smithy.ShapeTypeEnum, Ext: &ePackageFormat})
-var sPackageFormat_NPM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NPM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageFormat_NPM})
-var sPackageFormat_PYPI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PYPI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageFormat_PYPI})
-var sPackageFormat_MAVEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAVEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageFormat_MAVEN})
-var sPackageFormat_NUGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NUGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageFormat_NUGET})
-var sPackageFormat_GENERIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageFormat_GENERIC})
-var sPackageFormat_RUBY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUBY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageFormat_RUBY})
-var sPackageFormat_SWIFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SWIFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageFormat_SWIFT})
-var sPackageFormat_CARGO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CARGO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageFormat_CARGO})
-var sPackageGroupAllowedRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageGroupAllowedRepository, Members: &mPackageGroupAllowedRepository, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupAllowedRepository})
-var sPackageGroupAllowedRepository_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &ePackageGroupAllowedRepository_repositoryName})
-var sPackageGroupAllowedRepository_originRestrictionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originRestrictionType", ID: &iPackageGroupOriginRestrictionType, Members: &mPackageGroupOriginRestrictionType, Type: smithy.ShapeTypeEnum, Ext: &ePackageGroupAllowedRepository_originRestrictionType})
-var s_PackageGroupAllowedRepositoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageGroupAllowedRepositoryList, Members: &m_PackageGroupAllowedRepositoryList, Type: smithy.ShapeTypeList, Ext: &e_PackageGroupAllowedRepositoryList})
-var s_PackageGroupAllowedRepositoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPackageGroupAllowedRepository, Members: &mPackageGroupAllowedRepository, Type: smithy.ShapeTypeStructure, Ext: &e_PackageGroupAllowedRepositoryList_member})
-var s_PackageGroupAllowedRepositoryUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageGroupAllowedRepositoryUpdate, Members: &m_PackageGroupAllowedRepositoryUpdate, Type: smithy.ShapeTypeMap, Ext: &e_PackageGroupAllowedRepositoryUpdate})
-var s_PackageGroupAllowedRepositoryUpdate_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iPackageGroupAllowedRepositoryUpdateType, Members: &mPackageGroupAllowedRepositoryUpdateType, Type: smithy.ShapeTypeEnum, Ext: &e_PackageGroupAllowedRepositoryUpdate_key})
-var s_PackageGroupAllowedRepositoryUpdate_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_RepositoryNameList, Members: &m_RepositoryNameList, Type: smithy.ShapeTypeList, Ext: &e_PackageGroupAllowedRepositoryUpdate_value})
-var s_PackageGroupAllowedRepositoryUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageGroupAllowedRepositoryUpdates, Members: &m_PackageGroupAllowedRepositoryUpdates, Type: smithy.ShapeTypeMap, Ext: &e_PackageGroupAllowedRepositoryUpdates})
-var s_PackageGroupAllowedRepositoryUpdates_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iPackageGroupOriginRestrictionType, Members: &mPackageGroupOriginRestrictionType, Type: smithy.ShapeTypeEnum, Ext: &e_PackageGroupAllowedRepositoryUpdates_key})
-var s_PackageGroupAllowedRepositoryUpdates_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_PackageGroupAllowedRepositoryUpdate, Members: &m_PackageGroupAllowedRepositoryUpdate, Type: smithy.ShapeTypeMap, Ext: &e_PackageGroupAllowedRepositoryUpdates_value})
-var sPackageGroupAllowedRepositoryUpdateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageGroupAllowedRepositoryUpdateType, Members: &mPackageGroupAllowedRepositoryUpdateType, Type: smithy.ShapeTypeEnum, Ext: &ePackageGroupAllowedRepositoryUpdateType})
-var sPackageGroupAllowedRepositoryUpdateType_ADDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupAllowedRepositoryUpdateType_ADDED})
-var sPackageGroupAllowedRepositoryUpdateType_REMOVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupAllowedRepositoryUpdateType_REMOVED})
-var sPackageGroupAssociationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageGroupAssociationType, Members: &mPackageGroupAssociationType, Type: smithy.ShapeTypeEnum, Ext: &ePackageGroupAssociationType})
-var sPackageGroupAssociationType_STRONG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRONG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupAssociationType_STRONG})
-var sPackageGroupAssociationType_WEAK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEAK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupAssociationType_WEAK})
-var s_PackageGroupContactInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageGroupContactInfo, Type: smithy.ShapeTypeString, Ext: &e_PackageGroupContactInfo})
-var sPackageGroupDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageGroupDescription, Members: &mPackageGroupDescription, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupDescription})
-var sPackageGroupDescription_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &ePackageGroupDescription_arn})
-var sPackageGroupDescription_pattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pattern", ID: &i_PackageGroupPattern, Type: smithy.ShapeTypeString, Ext: &ePackageGroupDescription_pattern})
-var sPackageGroupDescription_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &ePackageGroupDescription_domainName})
-var sPackageGroupDescription_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &ePackageGroupDescription_domainOwner})
-var sPackageGroupDescription_createdTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePackageGroupDescription_createdTime})
-var sPackageGroupDescription_contactInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contactInfo", ID: &i_PackageGroupContactInfo, Type: smithy.ShapeTypeString, Ext: &ePackageGroupDescription_contactInfo})
-var sPackageGroupDescription_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePackageGroupDescription_description})
-var sPackageGroupDescription_originConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originConfiguration", ID: &iPackageGroupOriginConfiguration, Members: &mPackageGroupOriginConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupDescription_originConfiguration})
-var sPackageGroupDescription_parent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parent", ID: &iPackageGroupReference, Members: &mPackageGroupReference, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupDescription_parent})
-var sPackageGroupOriginConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageGroupOriginConfiguration, Members: &mPackageGroupOriginConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupOriginConfiguration})
-var sPackageGroupOriginConfiguration_restrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restrictions", ID: &i_PackageGroupOriginRestrictions, Members: &m_PackageGroupOriginRestrictions, Type: smithy.ShapeTypeMap, Ext: &ePackageGroupOriginConfiguration_restrictions})
-var sPackageGroupOriginRestriction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageGroupOriginRestriction, Members: &mPackageGroupOriginRestriction, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupOriginRestriction})
-var sPackageGroupOriginRestriction_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &iPackageGroupOriginRestrictionMode, Members: &mPackageGroupOriginRestrictionMode, Type: smithy.ShapeTypeEnum, Ext: &ePackageGroupOriginRestriction_mode})
-var sPackageGroupOriginRestriction_effectiveMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveMode", ID: &iPackageGroupOriginRestrictionMode, Members: &mPackageGroupOriginRestrictionMode, Type: smithy.ShapeTypeEnum, Ext: &ePackageGroupOriginRestriction_effectiveMode})
-var sPackageGroupOriginRestriction_inheritedFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inheritedFrom", ID: &iPackageGroupReference, Members: &mPackageGroupReference, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupOriginRestriction_inheritedFrom})
-var sPackageGroupOriginRestriction_repositoriesCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoriesCount", ID: &i_LongOptional, Type: smithy.ShapeTypeLong, Ext: &ePackageGroupOriginRestriction_repositoriesCount})
-var sPackageGroupOriginRestrictionMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageGroupOriginRestrictionMode, Members: &mPackageGroupOriginRestrictionMode, Type: smithy.ShapeTypeEnum, Ext: &ePackageGroupOriginRestrictionMode})
-var sPackageGroupOriginRestrictionMode_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupOriginRestrictionMode_ALLOW})
-var sPackageGroupOriginRestrictionMode_ALLOW_SPECIFIC_REPOSITORIES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW_SPECIFIC_REPOSITORIES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupOriginRestrictionMode_ALLOW_SPECIFIC_REPOSITORIES})
-var sPackageGroupOriginRestrictionMode_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupOriginRestrictionMode_BLOCK})
-var sPackageGroupOriginRestrictionMode_INHERIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INHERIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupOriginRestrictionMode_INHERIT})
-var s_PackageGroupOriginRestrictions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageGroupOriginRestrictions, Members: &m_PackageGroupOriginRestrictions, Type: smithy.ShapeTypeMap, Ext: &e_PackageGroupOriginRestrictions})
-var s_PackageGroupOriginRestrictions_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iPackageGroupOriginRestrictionType, Members: &mPackageGroupOriginRestrictionType, Type: smithy.ShapeTypeEnum, Ext: &e_PackageGroupOriginRestrictions_key})
-var s_PackageGroupOriginRestrictions_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iPackageGroupOriginRestriction, Members: &mPackageGroupOriginRestriction, Type: smithy.ShapeTypeStructure, Ext: &e_PackageGroupOriginRestrictions_value})
-var sPackageGroupOriginRestrictionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageGroupOriginRestrictionType, Members: &mPackageGroupOriginRestrictionType, Type: smithy.ShapeTypeEnum, Ext: &ePackageGroupOriginRestrictionType})
-var sPackageGroupOriginRestrictionType_EXTERNAL_UPSTREAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_UPSTREAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupOriginRestrictionType_EXTERNAL_UPSTREAM})
-var sPackageGroupOriginRestrictionType_INTERNAL_UPSTREAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_UPSTREAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupOriginRestrictionType_INTERNAL_UPSTREAM})
-var sPackageGroupOriginRestrictionType_PUBLISH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupOriginRestrictionType_PUBLISH})
-var s_PackageGroupPattern = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageGroupPattern, Type: smithy.ShapeTypeString, Ext: &e_PackageGroupPattern})
-var s_PackageGroupPatternPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageGroupPatternPrefix, Type: smithy.ShapeTypeString, Ext: &e_PackageGroupPatternPrefix})
-var sPackageGroupReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageGroupReference, Members: &mPackageGroupReference, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupReference})
-var sPackageGroupReference_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &ePackageGroupReference_arn})
-var sPackageGroupReference_pattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pattern", ID: &i_PackageGroupPattern, Type: smithy.ShapeTypeString, Ext: &ePackageGroupReference_pattern})
-var sPackageGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageGroupSummary, Members: &mPackageGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupSummary})
-var sPackageGroupSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &ePackageGroupSummary_arn})
-var sPackageGroupSummary_pattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pattern", ID: &i_PackageGroupPattern, Type: smithy.ShapeTypeString, Ext: &ePackageGroupSummary_pattern})
-var sPackageGroupSummary_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &ePackageGroupSummary_domainName})
-var sPackageGroupSummary_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &ePackageGroupSummary_domainOwner})
-var sPackageGroupSummary_createdTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePackageGroupSummary_createdTime})
-var sPackageGroupSummary_contactInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contactInfo", ID: &i_PackageGroupContactInfo, Type: smithy.ShapeTypeString, Ext: &ePackageGroupSummary_contactInfo})
-var sPackageGroupSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePackageGroupSummary_description})
-var sPackageGroupSummary_originConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originConfiguration", ID: &iPackageGroupOriginConfiguration, Members: &mPackageGroupOriginConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupSummary_originConfiguration})
-var sPackageGroupSummary_parent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parent", ID: &iPackageGroupReference, Members: &mPackageGroupReference, Type: smithy.ShapeTypeStructure, Ext: &ePackageGroupSummary_parent})
-var s_PackageGroupSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageGroupSummaryList, Members: &m_PackageGroupSummaryList, Type: smithy.ShapeTypeList, Ext: &e_PackageGroupSummaryList})
-var s_PackageGroupSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPackageGroupSummary, Members: &mPackageGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PackageGroupSummaryList_member})
-var s_PackageName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageName, Type: smithy.ShapeTypeString, Ext: &e_PackageName})
-var s_PackageNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageNamespace, Type: smithy.ShapeTypeString, Ext: &e_PackageNamespace})
-var sPackageOriginConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageOriginConfiguration, Members: &mPackageOriginConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePackageOriginConfiguration})
-var sPackageOriginConfiguration_restrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restrictions", ID: &iPackageOriginRestrictions, Members: &mPackageOriginRestrictions, Type: smithy.ShapeTypeStructure, Ext: &ePackageOriginConfiguration_restrictions})
-var sPackageOriginRestrictions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageOriginRestrictions, Members: &mPackageOriginRestrictions, Type: smithy.ShapeTypeStructure, Ext: &ePackageOriginRestrictions})
-var sPackageOriginRestrictions_publish = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publish", ID: &iAllowPublish, Members: &mAllowPublish, Type: smithy.ShapeTypeEnum, Ext: &ePackageOriginRestrictions_publish})
-var sPackageOriginRestrictions_upstream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstream", ID: &iAllowUpstream, Members: &mAllowUpstream, Type: smithy.ShapeTypeEnum, Ext: &ePackageOriginRestrictions_upstream})
-var sPackageSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageSummary, Members: &mPackageSummary, Type: smithy.ShapeTypeStructure, Ext: &ePackageSummary})
-var sPackageSummary_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Type: smithy.ShapeTypeEnum, Ext: &ePackageSummary_format})
-var sPackageSummary_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Type: smithy.ShapeTypeString, Ext: &ePackageSummary_namespace})
-var sPackageSummary_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Type: smithy.ShapeTypeString, Ext: &ePackageSummary_package})
-var sPackageSummary_originConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originConfiguration", ID: &iPackageOriginConfiguration, Members: &mPackageOriginConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePackageSummary_originConfiguration})
-var s_PackageSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageSummaryList, Members: &m_PackageSummaryList, Type: smithy.ShapeTypeList, Ext: &e_PackageSummaryList})
-var s_PackageSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPackageSummary, Members: &mPackageSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PackageSummaryList_member})
-var s_PackageVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageVersion, Type: smithy.ShapeTypeString, Ext: &e_PackageVersion})
-var sPackageVersionDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageVersionDescription, Members: &mPackageVersionDescription, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionDescription})
-var sPackageVersionDescription_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Type: smithy.ShapeTypeEnum, Ext: &ePackageVersionDescription_format})
-var sPackageVersionDescription_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Type: smithy.ShapeTypeString, Ext: &ePackageVersionDescription_namespace})
-var sPackageVersionDescription_packageName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageName", ID: &i_PackageName, Type: smithy.ShapeTypeString, Ext: &ePackageVersionDescription_packageName})
-var sPackageVersionDescription_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_String255, Type: smithy.ShapeTypeString, Ext: &ePackageVersionDescription_displayName})
-var sPackageVersionDescription_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_PackageVersion, Type: smithy.ShapeTypeString, Ext: &ePackageVersionDescription_version})
-var sPackageVersionDescription_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePackageVersionDescription_summary})
-var sPackageVersionDescription_homePage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "homePage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePackageVersionDescription_homePage})
-var sPackageVersionDescription_sourceCodeRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceCodeRepository", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePackageVersionDescription_sourceCodeRepository})
-var sPackageVersionDescription_publishedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePackageVersionDescription_publishedTime})
-var sPackageVersionDescription_licenses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "licenses", ID: &i_LicenseInfoList, Members: &m_LicenseInfoList, Type: smithy.ShapeTypeList, Ext: &ePackageVersionDescription_licenses})
-var sPackageVersionDescription_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &i_PackageVersionRevision, Type: smithy.ShapeTypeString, Ext: &ePackageVersionDescription_revision})
-var sPackageVersionDescription_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iPackageVersionStatus, Members: &mPackageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &ePackageVersionDescription_status})
-var sPackageVersionDescription_origin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "origin", ID: &iPackageVersionOrigin, Members: &mPackageVersionOrigin, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionDescription_origin})
-var sPackageVersionError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageVersionError, Members: &mPackageVersionError, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionError})
-var sPackageVersionError_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &iPackageVersionErrorCode, Members: &mPackageVersionErrorCode, Type: smithy.ShapeTypeEnum, Ext: &ePackageVersionError_errorCode})
-var sPackageVersionError_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &ePackageVersionError_errorMessage})
-var sPackageVersionErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageVersionErrorCode, Members: &mPackageVersionErrorCode, Type: smithy.ShapeTypeEnum, Ext: &ePackageVersionErrorCode})
-var sPackageVersionErrorCode_ALREADY_EXISTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALREADY_EXISTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionErrorCode_ALREADY_EXISTS})
-var sPackageVersionErrorCode_MISMATCHED_REVISION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISMATCHED_REVISION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionErrorCode_MISMATCHED_REVISION})
-var sPackageVersionErrorCode_MISMATCHED_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISMATCHED_STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionErrorCode_MISMATCHED_STATUS})
-var sPackageVersionErrorCode_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionErrorCode_NOT_ALLOWED})
-var sPackageVersionErrorCode_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionErrorCode_NOT_FOUND})
-var sPackageVersionErrorCode_SKIPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SKIPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionErrorCode_SKIPPED})
-var s_PackageVersionErrorMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageVersionErrorMap, Members: &m_PackageVersionErrorMap, Type: smithy.ShapeTypeMap, Ext: &e_PackageVersionErrorMap})
-var s_PackageVersionErrorMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_PackageVersion, Type: smithy.ShapeTypeString, Ext: &e_PackageVersionErrorMap_key})
-var s_PackageVersionErrorMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iPackageVersionError, Members: &mPackageVersionError, Type: smithy.ShapeTypeStructure, Ext: &e_PackageVersionErrorMap_value})
-var s_PackageVersionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageVersionList, Members: &m_PackageVersionList, Type: smithy.ShapeTypeList, Ext: &e_PackageVersionList})
-var s_PackageVersionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PackageVersion, Type: smithy.ShapeTypeString, Ext: &e_PackageVersionList_member})
-var sPackageVersionOrigin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageVersionOrigin, Members: &mPackageVersionOrigin, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionOrigin})
-var sPackageVersionOrigin_domainEntryPoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainEntryPoint", ID: &iDomainEntryPoint, Members: &mDomainEntryPoint, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionOrigin_domainEntryPoint})
-var sPackageVersionOrigin_originType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originType", ID: &iPackageVersionOriginType, Members: &mPackageVersionOriginType, Type: smithy.ShapeTypeEnum, Ext: &ePackageVersionOrigin_originType})
-var sPackageVersionOriginType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageVersionOriginType, Members: &mPackageVersionOriginType, Type: smithy.ShapeTypeEnum, Ext: &ePackageVersionOriginType})
-var sPackageVersionOriginType_INTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionOriginType_INTERNAL})
-var sPackageVersionOriginType_EXTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionOriginType_EXTERNAL})
-var sPackageVersionOriginType_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionOriginType_UNKNOWN})
-var s_PackageVersionRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageVersionRevision, Type: smithy.ShapeTypeString, Ext: &e_PackageVersionRevision})
-var s_PackageVersionRevisionMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageVersionRevisionMap, Members: &m_PackageVersionRevisionMap, Type: smithy.ShapeTypeMap, Ext: &e_PackageVersionRevisionMap})
-var s_PackageVersionRevisionMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_PackageVersion, Type: smithy.ShapeTypeString, Ext: &e_PackageVersionRevisionMap_key})
-var s_PackageVersionRevisionMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_PackageVersionRevision, Type: smithy.ShapeTypeString, Ext: &e_PackageVersionRevisionMap_value})
-var sPackageVersionSortType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageVersionSortType, Members: &mPackageVersionSortType, Type: smithy.ShapeTypeEnum, Ext: &ePackageVersionSortType})
-var sPackageVersionSortType_PUBLISHED_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISHED_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionSortType_PUBLISHED_TIME})
-var sPackageVersionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageVersionStatus, Members: &mPackageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &ePackageVersionStatus})
-var sPackageVersionStatus_PUBLISHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionStatus_PUBLISHED})
-var sPackageVersionStatus_UNFINISHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNFINISHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionStatus_UNFINISHED})
-var sPackageVersionStatus_UNLISTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNLISTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionStatus_UNLISTED})
-var sPackageVersionStatus_ARCHIVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARCHIVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionStatus_ARCHIVED})
-var sPackageVersionStatus_DISPOSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISPOSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionStatus_DISPOSED})
-var sPackageVersionStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionStatus_DELETED})
-var sPackageVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPackageVersionSummary, Members: &mPackageVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionSummary})
-var sPackageVersionSummary_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_PackageVersion, Type: smithy.ShapeTypeString, Ext: &ePackageVersionSummary_version})
-var sPackageVersionSummary_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &i_PackageVersionRevision, Type: smithy.ShapeTypeString, Ext: &ePackageVersionSummary_revision})
-var sPackageVersionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iPackageVersionStatus, Members: &mPackageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &ePackageVersionSummary_status})
-var sPackageVersionSummary_origin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "origin", ID: &iPackageVersionOrigin, Members: &mPackageVersionOrigin, Type: smithy.ShapeTypeStructure, Ext: &ePackageVersionSummary_origin})
-var s_PackageVersionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PackageVersionSummaryList, Members: &m_PackageVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_PackageVersionSummaryList})
-var s_PackageVersionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPackageVersionSummary, Members: &mPackageVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PackageVersionSummaryList_member})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var s_PolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &e_PolicyDocument})
-var s_PolicyRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyRevision, Type: smithy.ShapeTypeString, Ext: &e_PolicyRevision})
-var sRepositoryDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryDescription, Members: &mRepositoryDescription, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryDescription})
-var sRepositoryDescription_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eRepositoryDescription_name})
-var sRepositoryDescription_administratorAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "administratorAccount", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRepositoryDescription_administratorAccount})
-var sRepositoryDescription_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eRepositoryDescription_domainName})
-var sRepositoryDescription_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRepositoryDescription_domainOwner})
-var sRepositoryDescription_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRepositoryDescription_arn})
-var sRepositoryDescription_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eRepositoryDescription_description})
-var sRepositoryDescription_upstreams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreams", ID: &i_UpstreamRepositoryInfoList, Members: &m_UpstreamRepositoryInfoList, Type: smithy.ShapeTypeList, Ext: &eRepositoryDescription_upstreams})
-var sRepositoryDescription_externalConnections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalConnections", ID: &i_RepositoryExternalConnectionInfoList, Members: &m_RepositoryExternalConnectionInfoList, Type: smithy.ShapeTypeList, Ext: &eRepositoryDescription_externalConnections})
-var sRepositoryDescription_createdTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRepositoryDescription_createdTime})
-var sRepositoryExternalConnectionInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryExternalConnectionInfo, Members: &mRepositoryExternalConnectionInfo, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryExternalConnectionInfo})
-var sRepositoryExternalConnectionInfo_externalConnectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalConnectionName", ID: &i_ExternalConnectionName, Type: smithy.ShapeTypeString, Ext: &eRepositoryExternalConnectionInfo_externalConnectionName})
-var sRepositoryExternalConnectionInfo_packageFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageFormat", ID: &iPackageFormat, Members: &mPackageFormat, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryExternalConnectionInfo_packageFormat})
-var sRepositoryExternalConnectionInfo_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iExternalConnectionStatus, Members: &mExternalConnectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eRepositoryExternalConnectionInfo_status})
-var s_RepositoryExternalConnectionInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryExternalConnectionInfoList, Members: &m_RepositoryExternalConnectionInfoList, Type: smithy.ShapeTypeList, Ext: &e_RepositoryExternalConnectionInfoList})
-var s_RepositoryExternalConnectionInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRepositoryExternalConnectionInfo, Members: &mRepositoryExternalConnectionInfo, Type: smithy.ShapeTypeStructure, Ext: &e_RepositoryExternalConnectionInfoList_member})
-var s_RepositoryName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &e_RepositoryName})
-var s_RepositoryNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryNameList, Members: &m_RepositoryNameList, Type: smithy.ShapeTypeList, Ext: &e_RepositoryNameList})
-var s_RepositoryNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &e_RepositoryNameList_member})
-var sRepositorySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositorySummary, Members: &mRepositorySummary, Type: smithy.ShapeTypeStructure, Ext: &eRepositorySummary})
-var sRepositorySummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eRepositorySummary_name})
-var sRepositorySummary_administratorAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "administratorAccount", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRepositorySummary_administratorAccount})
-var sRepositorySummary_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eRepositorySummary_domainName})
-var sRepositorySummary_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRepositorySummary_domainOwner})
-var sRepositorySummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRepositorySummary_arn})
-var sRepositorySummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eRepositorySummary_description})
-var sRepositorySummary_createdTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRepositorySummary_createdTime})
-var s_RepositorySummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositorySummaryList, Members: &m_RepositorySummaryList, Type: smithy.ShapeTypeList, Ext: &e_RepositorySummaryList})
-var s_RepositorySummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRepositorySummary, Members: &mRepositorySummary, Type: smithy.ShapeTypeStructure, Ext: &e_RepositorySummaryList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t52, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceNotFoundException_resourceType})
-var sResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourcePolicy, Members: &mResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &eResourcePolicy})
-var sResourcePolicy_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eResourcePolicy_resourceArn})
-var sResourcePolicy_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &i_PolicyRevision, Type: smithy.ShapeTypeString, Ext: &eResourcePolicy_revision})
-var sResourcePolicy_document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "document", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eResourcePolicy_document})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_DOMAIN})
-var sResourceType_REPOSITORY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPOSITORY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_REPOSITORY})
-var sResourceType_PACKAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PACKAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_PACKAGE})
-var sResourceType_PACKAGE_VERSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PACKAGE_VERSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_PACKAGE_VERSION})
-var sResourceType_ASSET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_ASSET})
-var s_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetryAfterSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_RetryAfterSeconds})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t53, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eServiceQuotaExceededException_resourceType})
-var s_SHA256 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SHA256, Type: smithy.ShapeTypeString, Ext: &e_SHA256})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_String255 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String255, Type: smithy.ShapeTypeString, Ext: &e_String255})
-var sSuccessfulPackageVersionInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSuccessfulPackageVersionInfo, Members: &mSuccessfulPackageVersionInfo, Type: smithy.ShapeTypeStructure, Ext: &eSuccessfulPackageVersionInfo})
-var sSuccessfulPackageVersionInfo_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSuccessfulPackageVersionInfo_revision})
-var sSuccessfulPackageVersionInfo_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iPackageVersionStatus, Members: &mPackageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eSuccessfulPackageVersionInfo_status})
-var s_SuccessfulPackageVersionInfoMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SuccessfulPackageVersionInfoMap, Members: &m_SuccessfulPackageVersionInfoMap, Type: smithy.ShapeTypeMap, Ext: &e_SuccessfulPackageVersionInfoMap})
-var s_SuccessfulPackageVersionInfoMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_PackageVersion, Type: smithy.ShapeTypeString, Ext: &e_SuccessfulPackageVersionInfoMap_key})
-var s_SuccessfulPackageVersionInfoMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iSuccessfulPackageVersionInfo, Members: &mSuccessfulPackageVersionInfo, Type: smithy.ShapeTypeStructure, Ext: &e_SuccessfulPackageVersionInfoMap_value})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t54, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &i_RetryAfterSeconds, Traits: &t55, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sUpstreamRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpstreamRepository, Members: &mUpstreamRepository, Type: smithy.ShapeTypeStructure, Ext: &eUpstreamRepository})
-var sUpstreamRepository_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eUpstreamRepository_repositoryName})
-var sUpstreamRepositoryInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpstreamRepositoryInfo, Members: &mUpstreamRepositoryInfo, Type: smithy.ShapeTypeStructure, Ext: &eUpstreamRepositoryInfo})
-var sUpstreamRepositoryInfo_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eUpstreamRepositoryInfo_repositoryName})
-var s_UpstreamRepositoryInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpstreamRepositoryInfoList, Members: &m_UpstreamRepositoryInfoList, Type: smithy.ShapeTypeList, Ext: &e_UpstreamRepositoryInfoList})
-var s_UpstreamRepositoryInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpstreamRepositoryInfo, Members: &mUpstreamRepositoryInfo, Type: smithy.ShapeTypeStructure, Ext: &e_UpstreamRepositoryInfoList_member})
-var s_UpstreamRepositoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpstreamRepositoryList, Members: &m_UpstreamRepositoryList, Type: smithy.ShapeTypeList, Ext: &e_UpstreamRepositoryList})
-var s_UpstreamRepositoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpstreamRepository, Members: &mUpstreamRepository, Type: smithy.ShapeTypeStructure, Ext: &e_UpstreamRepositoryList_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t56, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_ENCRYPTION_KEY_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENCRYPTION_KEY_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_ENCRYPTION_KEY_ERROR})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sAssociateExternalConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateExternalConnectionRequest, Members: &mAssociateExternalConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateExternalConnectionRequest})
-var sAssociateExternalConnectionRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eAssociateExternalConnectionRequest_domain})
-var sAssociateExternalConnectionRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eAssociateExternalConnectionRequest_domainOwner})
-var sAssociateExternalConnectionRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eAssociateExternalConnectionRequest_repository})
-var sAssociateExternalConnectionRequest_externalConnection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalConnection", ID: &i_ExternalConnectionName, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eAssociateExternalConnectionRequest_externalConnection})
-var sAssociateExternalConnectionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateExternalConnectionResult, Members: &mAssociateExternalConnectionResult, Type: smithy.ShapeTypeStructure, Ext: &eAssociateExternalConnectionResult})
-var sAssociateExternalConnectionResult_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &iRepositoryDescription, Members: &mRepositoryDescription, Type: smithy.ShapeTypeStructure, Ext: &eAssociateExternalConnectionResult_repository})
-var sCopyPackageVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyPackageVersionsRequest, Members: &mCopyPackageVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eCopyPackageVersionsRequest})
-var sCopyPackageVersionsRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCopyPackageVersionsRequest_domain})
-var sCopyPackageVersionsRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCopyPackageVersionsRequest_domainOwner})
-var sCopyPackageVersionsRequest_sourceRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceRepository", ID: &i_RepositoryName, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &eCopyPackageVersionsRequest_sourceRepository})
-var sCopyPackageVersionsRequest_destinationRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationRepository", ID: &i_RepositoryName, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eCopyPackageVersionsRequest_destinationRepository})
-var sCopyPackageVersionsRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eCopyPackageVersionsRequest_format})
-var sCopyPackageVersionsRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eCopyPackageVersionsRequest_namespace})
-var sCopyPackageVersionsRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eCopyPackageVersionsRequest_package})
-var sCopyPackageVersionsRequest_versions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versions", ID: &i_PackageVersionList, Members: &m_PackageVersionList, Type: smithy.ShapeTypeList, Ext: &eCopyPackageVersionsRequest_versions})
-var sCopyPackageVersionsRequest_versionRevisions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionRevisions", ID: &i_PackageVersionRevisionMap, Members: &m_PackageVersionRevisionMap, Type: smithy.ShapeTypeMap, Ext: &eCopyPackageVersionsRequest_versionRevisions})
-var sCopyPackageVersionsRequest_allowOverwrite = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowOverwrite", ID: &i_BooleanOptional, Type: smithy.ShapeTypeBoolean, Ext: &eCopyPackageVersionsRequest_allowOverwrite})
-var sCopyPackageVersionsRequest_includeFromUpstream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeFromUpstream", ID: &i_BooleanOptional, Type: smithy.ShapeTypeBoolean, Ext: &eCopyPackageVersionsRequest_includeFromUpstream})
-var sCopyPackageVersionsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyPackageVersionsResult, Members: &mCopyPackageVersionsResult, Type: smithy.ShapeTypeStructure, Ext: &eCopyPackageVersionsResult})
-var sCopyPackageVersionsResult_successfulVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "successfulVersions", ID: &i_SuccessfulPackageVersionInfoMap, Members: &m_SuccessfulPackageVersionInfoMap, Type: smithy.ShapeTypeMap, Ext: &eCopyPackageVersionsResult_successfulVersions})
-var sCopyPackageVersionsResult_failedVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedVersions", ID: &i_PackageVersionErrorMap, Members: &m_PackageVersionErrorMap, Type: smithy.ShapeTypeMap, Ext: &eCopyPackageVersionsResult_failedVersions})
-var sCreateDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDomainRequest, Members: &mCreateDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainRequest})
-var sCreateDomainRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCreateDomainRequest_domain})
-var sCreateDomainRequest_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateDomainRequest_encryptionKey})
-var sCreateDomainRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateDomainRequest_tags})
-var sCreateDomainResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateDomainResult, Members: &mCreateDomainResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainResult})
-var sCreateDomainResult_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &iDomainDescription, Members: &mDomainDescription, Type: smithy.ShapeTypeStructure, Ext: &eCreateDomainResult_domain})
-var sCreatePackageGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePackageGroupRequest, Members: &mCreatePackageGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePackageGroupRequest})
-var sCreatePackageGroupRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCreatePackageGroupRequest_domain})
-var sCreatePackageGroupRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreatePackageGroupRequest_domainOwner})
-var sCreatePackageGroupRequest_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &i_PackageGroupPattern, Type: smithy.ShapeTypeString, Ext: &eCreatePackageGroupRequest_packageGroup})
-var sCreatePackageGroupRequest_contactInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contactInfo", ID: &i_PackageGroupContactInfo, Type: smithy.ShapeTypeString, Ext: &eCreatePackageGroupRequest_contactInfo})
-var sCreatePackageGroupRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreatePackageGroupRequest_description})
-var sCreatePackageGroupRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreatePackageGroupRequest_tags})
-var sCreatePackageGroupResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePackageGroupResult, Members: &mCreatePackageGroupResult, Type: smithy.ShapeTypeStructure, Ext: &eCreatePackageGroupResult})
-var sCreatePackageGroupResult_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &iPackageGroupDescription, Members: &mPackageGroupDescription, Type: smithy.ShapeTypeStructure, Ext: &eCreatePackageGroupResult_packageGroup})
-var sCreateRepositoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRepositoryRequest, Members: &mCreateRepositoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryRequest})
-var sCreateRepositoryRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryRequest_domain})
-var sCreateRepositoryRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryRequest_domainOwner})
-var sCreateRepositoryRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryRequest_repository})
-var sCreateRepositoryRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryRequest_description})
-var sCreateRepositoryRequest_upstreams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreams", ID: &i_UpstreamRepositoryList, Members: &m_UpstreamRepositoryList, Type: smithy.ShapeTypeList, Ext: &eCreateRepositoryRequest_upstreams})
-var sCreateRepositoryRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRepositoryRequest_tags})
-var sCreateRepositoryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRepositoryResult, Members: &mCreateRepositoryResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryResult})
-var sCreateRepositoryResult_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &iRepositoryDescription, Members: &mRepositoryDescription, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryResult_repository})
-var sDeleteDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainRequest, Members: &mDeleteDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainRequest})
-var sDeleteDomainRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainRequest_domain})
-var sDeleteDomainRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainRequest_domainOwner})
-var sDeleteDomainResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainResult, Members: &mDeleteDomainResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainResult})
-var sDeleteDomainResult_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &iDomainDescription, Members: &mDomainDescription, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainResult_domain})
-var sDeleteDomainPermissionsPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainPermissionsPolicyRequest, Members: &mDeleteDomainPermissionsPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainPermissionsPolicyRequest})
-var sDeleteDomainPermissionsPolicyRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainPermissionsPolicyRequest_domain})
-var sDeleteDomainPermissionsPolicyRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainPermissionsPolicyRequest_domainOwner})
-var sDeleteDomainPermissionsPolicyRequest_policyRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyRevision", ID: &i_PolicyRevision, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eDeleteDomainPermissionsPolicyRequest_policyRevision})
-var sDeleteDomainPermissionsPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDomainPermissionsPolicyResult, Members: &mDeleteDomainPermissionsPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainPermissionsPolicyResult})
-var sDeleteDomainPermissionsPolicyResult_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iResourcePolicy, Members: &mResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDomainPermissionsPolicyResult_policy})
-var sDeletePackageGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePackageGroupRequest, Members: &mDeletePackageGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePackageGroupRequest})
-var sDeletePackageGroupRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeletePackageGroupRequest_domain})
-var sDeletePackageGroupRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeletePackageGroupRequest_domainOwner})
-var sDeletePackageGroupRequest_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &i_String, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eDeletePackageGroupRequest_packageGroup})
-var sDeletePackageGroupResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePackageGroupResult, Members: &mDeletePackageGroupResult, Type: smithy.ShapeTypeStructure, Ext: &eDeletePackageGroupResult})
-var sDeletePackageGroupResult_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &iPackageGroupDescription, Members: &mPackageGroupDescription, Type: smithy.ShapeTypeStructure, Ext: &eDeletePackageGroupResult_packageGroup})
-var sDeletePackageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePackageRequest, Members: &mDeletePackageRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePackageRequest})
-var sDeletePackageRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeletePackageRequest_domain})
-var sDeletePackageRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeletePackageRequest_domainOwner})
-var sDeletePackageRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eDeletePackageRequest_repository})
-var sDeletePackageRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eDeletePackageRequest_format})
-var sDeletePackageRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eDeletePackageRequest_namespace})
-var sDeletePackageRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eDeletePackageRequest_package})
-var sDeletePackageResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePackageResult, Members: &mDeletePackageResult, Type: smithy.ShapeTypeStructure, Ext: &eDeletePackageResult})
-var sDeletePackageResult_deletedPackage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletedPackage", ID: &iPackageSummary, Members: &mPackageSummary, Type: smithy.ShapeTypeStructure, Ext: &eDeletePackageResult_deletedPackage})
-var sDeletePackageVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePackageVersionsRequest, Members: &mDeletePackageVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePackageVersionsRequest})
-var sDeletePackageVersionsRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeletePackageVersionsRequest_domain})
-var sDeletePackageVersionsRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeletePackageVersionsRequest_domainOwner})
-var sDeletePackageVersionsRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eDeletePackageVersionsRequest_repository})
-var sDeletePackageVersionsRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eDeletePackageVersionsRequest_format})
-var sDeletePackageVersionsRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eDeletePackageVersionsRequest_namespace})
-var sDeletePackageVersionsRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eDeletePackageVersionsRequest_package})
-var sDeletePackageVersionsRequest_versions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versions", ID: &i_PackageVersionList, Members: &m_PackageVersionList, Type: smithy.ShapeTypeList, Ext: &eDeletePackageVersionsRequest_versions})
-var sDeletePackageVersionsRequest_expectedStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expectedStatus", ID: &iPackageVersionStatus, Members: &mPackageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeletePackageVersionsRequest_expectedStatus})
-var sDeletePackageVersionsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePackageVersionsResult, Members: &mDeletePackageVersionsResult, Type: smithy.ShapeTypeStructure, Ext: &eDeletePackageVersionsResult})
-var sDeletePackageVersionsResult_successfulVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "successfulVersions", ID: &i_SuccessfulPackageVersionInfoMap, Members: &m_SuccessfulPackageVersionInfoMap, Type: smithy.ShapeTypeMap, Ext: &eDeletePackageVersionsResult_successfulVersions})
-var sDeletePackageVersionsResult_failedVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedVersions", ID: &i_PackageVersionErrorMap, Members: &m_PackageVersionErrorMap, Type: smithy.ShapeTypeMap, Ext: &eDeletePackageVersionsResult_failedVersions})
-var sDeleteRepositoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryRequest, Members: &mDeleteRepositoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryRequest})
-var sDeleteRepositoryRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryRequest_domain})
-var sDeleteRepositoryRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryRequest_domainOwner})
-var sDeleteRepositoryRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryRequest_repository})
-var sDeleteRepositoryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryResult, Members: &mDeleteRepositoryResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryResult})
-var sDeleteRepositoryResult_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &iRepositoryDescription, Members: &mRepositoryDescription, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryResult_repository})
-var sDeleteRepositoryPermissionsPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryPermissionsPolicyRequest, Members: &mDeleteRepositoryPermissionsPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryPermissionsPolicyRequest})
-var sDeleteRepositoryPermissionsPolicyRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryPermissionsPolicyRequest_domain})
-var sDeleteRepositoryPermissionsPolicyRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryPermissionsPolicyRequest_domainOwner})
-var sDeleteRepositoryPermissionsPolicyRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryPermissionsPolicyRequest_repository})
-var sDeleteRepositoryPermissionsPolicyRequest_policyRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyRevision", ID: &i_PolicyRevision, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryPermissionsPolicyRequest_policyRevision})
-var sDeleteRepositoryPermissionsPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryPermissionsPolicyResult, Members: &mDeleteRepositoryPermissionsPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryPermissionsPolicyResult})
-var sDeleteRepositoryPermissionsPolicyResult_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iResourcePolicy, Members: &mResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryPermissionsPolicyResult_policy})
-var sDescribeDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomainRequest, Members: &mDescribeDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDomainRequest})
-var sDescribeDomainRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribeDomainRequest_domain})
-var sDescribeDomainRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDescribeDomainRequest_domainOwner})
-var sDescribeDomainResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDomainResult, Members: &mDescribeDomainResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDomainResult})
-var sDescribeDomainResult_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &iDomainDescription, Members: &mDomainDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDomainResult_domain})
-var sDescribePackageGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePackageGroupRequest, Members: &mDescribePackageGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribePackageGroupRequest})
-var sDescribePackageGroupRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribePackageGroupRequest_domain})
-var sDescribePackageGroupRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDescribePackageGroupRequest_domainOwner})
-var sDescribePackageGroupRequest_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &i_PackageGroupPattern, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eDescribePackageGroupRequest_packageGroup})
-var sDescribePackageGroupResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePackageGroupResult, Members: &mDescribePackageGroupResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribePackageGroupResult})
-var sDescribePackageGroupResult_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &iPackageGroupDescription, Members: &mPackageGroupDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribePackageGroupResult_packageGroup})
-var sDescribePackageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePackageRequest, Members: &mDescribePackageRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribePackageRequest})
-var sDescribePackageRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribePackageRequest_domain})
-var sDescribePackageRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDescribePackageRequest_domainOwner})
-var sDescribePackageRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eDescribePackageRequest_repository})
-var sDescribePackageRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eDescribePackageRequest_format})
-var sDescribePackageRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eDescribePackageRequest_namespace})
-var sDescribePackageRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eDescribePackageRequest_package})
-var sDescribePackageResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePackageResult, Members: &mDescribePackageResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribePackageResult})
-var sDescribePackageResult_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &iPackageDescription, Members: &mPackageDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribePackageResult_package})
-var sDescribePackageVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePackageVersionRequest, Members: &mDescribePackageVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribePackageVersionRequest})
-var sDescribePackageVersionRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribePackageVersionRequest_domain})
-var sDescribePackageVersionRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDescribePackageVersionRequest_domainOwner})
-var sDescribePackageVersionRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eDescribePackageVersionRequest_repository})
-var sDescribePackageVersionRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eDescribePackageVersionRequest_format})
-var sDescribePackageVersionRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eDescribePackageVersionRequest_namespace})
-var sDescribePackageVersionRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eDescribePackageVersionRequest_package})
-var sDescribePackageVersionRequest_packageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageVersion", ID: &i_PackageVersion, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eDescribePackageVersionRequest_packageVersion})
-var sDescribePackageVersionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePackageVersionResult, Members: &mDescribePackageVersionResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribePackageVersionResult})
-var sDescribePackageVersionResult_packageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageVersion", ID: &iPackageVersionDescription, Members: &mPackageVersionDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribePackageVersionResult_packageVersion})
-var sDescribeRepositoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRepositoryRequest, Members: &mDescribeRepositoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRepositoryRequest})
-var sDescribeRepositoryRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDescribeRepositoryRequest_domain})
-var sDescribeRepositoryRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDescribeRepositoryRequest_domainOwner})
-var sDescribeRepositoryRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eDescribeRepositoryRequest_repository})
-var sDescribeRepositoryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRepositoryResult, Members: &mDescribeRepositoryResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRepositoryResult})
-var sDescribeRepositoryResult_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &iRepositoryDescription, Members: &mRepositoryDescription, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRepositoryResult_repository})
-var sDisassociateExternalConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateExternalConnectionRequest, Members: &mDisassociateExternalConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateExternalConnectionRequest})
-var sDisassociateExternalConnectionRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDisassociateExternalConnectionRequest_domain})
-var sDisassociateExternalConnectionRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDisassociateExternalConnectionRequest_domainOwner})
-var sDisassociateExternalConnectionRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eDisassociateExternalConnectionRequest_repository})
-var sDisassociateExternalConnectionRequest_externalConnection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalConnection", ID: &i_ExternalConnectionName, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDisassociateExternalConnectionRequest_externalConnection})
-var sDisassociateExternalConnectionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateExternalConnectionResult, Members: &mDisassociateExternalConnectionResult, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateExternalConnectionResult})
-var sDisassociateExternalConnectionResult_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &iRepositoryDescription, Members: &mRepositoryDescription, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateExternalConnectionResult_repository})
-var sDisposePackageVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisposePackageVersionsRequest, Members: &mDisposePackageVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisposePackageVersionsRequest})
-var sDisposePackageVersionsRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eDisposePackageVersionsRequest_domain})
-var sDisposePackageVersionsRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eDisposePackageVersionsRequest_domainOwner})
-var sDisposePackageVersionsRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eDisposePackageVersionsRequest_repository})
-var sDisposePackageVersionsRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eDisposePackageVersionsRequest_format})
-var sDisposePackageVersionsRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eDisposePackageVersionsRequest_namespace})
-var sDisposePackageVersionsRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eDisposePackageVersionsRequest_package})
-var sDisposePackageVersionsRequest_versions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versions", ID: &i_PackageVersionList, Members: &m_PackageVersionList, Type: smithy.ShapeTypeList, Ext: &eDisposePackageVersionsRequest_versions})
-var sDisposePackageVersionsRequest_versionRevisions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionRevisions", ID: &i_PackageVersionRevisionMap, Members: &m_PackageVersionRevisionMap, Type: smithy.ShapeTypeMap, Ext: &eDisposePackageVersionsRequest_versionRevisions})
-var sDisposePackageVersionsRequest_expectedStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expectedStatus", ID: &iPackageVersionStatus, Members: &mPackageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDisposePackageVersionsRequest_expectedStatus})
-var sDisposePackageVersionsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisposePackageVersionsResult, Members: &mDisposePackageVersionsResult, Type: smithy.ShapeTypeStructure, Ext: &eDisposePackageVersionsResult})
-var sDisposePackageVersionsResult_successfulVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "successfulVersions", ID: &i_SuccessfulPackageVersionInfoMap, Members: &m_SuccessfulPackageVersionInfoMap, Type: smithy.ShapeTypeMap, Ext: &eDisposePackageVersionsResult_successfulVersions})
-var sDisposePackageVersionsResult_failedVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedVersions", ID: &i_PackageVersionErrorMap, Members: &m_PackageVersionErrorMap, Type: smithy.ShapeTypeMap, Ext: &eDisposePackageVersionsResult_failedVersions})
-var sGetAssociatedPackageGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAssociatedPackageGroupRequest, Members: &mGetAssociatedPackageGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAssociatedPackageGroupRequest})
-var sGetAssociatedPackageGroupRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetAssociatedPackageGroupRequest_domain})
-var sGetAssociatedPackageGroupRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetAssociatedPackageGroupRequest_domainOwner})
-var sGetAssociatedPackageGroupRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eGetAssociatedPackageGroupRequest_format})
-var sGetAssociatedPackageGroupRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eGetAssociatedPackageGroupRequest_namespace})
-var sGetAssociatedPackageGroupRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eGetAssociatedPackageGroupRequest_package})
-var sGetAssociatedPackageGroupResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAssociatedPackageGroupResult, Members: &mGetAssociatedPackageGroupResult, Type: smithy.ShapeTypeStructure, Ext: &eGetAssociatedPackageGroupResult})
-var sGetAssociatedPackageGroupResult_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &iPackageGroupDescription, Members: &mPackageGroupDescription, Type: smithy.ShapeTypeStructure, Ext: &eGetAssociatedPackageGroupResult_packageGroup})
-var sGetAssociatedPackageGroupResult_associationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associationType", ID: &iPackageGroupAssociationType, Members: &mPackageGroupAssociationType, Type: smithy.ShapeTypeEnum, Ext: &eGetAssociatedPackageGroupResult_associationType})
-var sGetAuthorizationTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAuthorizationTokenRequest, Members: &mGetAuthorizationTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAuthorizationTokenRequest})
-var sGetAuthorizationTokenRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetAuthorizationTokenRequest_domain})
-var sGetAuthorizationTokenRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetAuthorizationTokenRequest_domainOwner})
-var sGetAuthorizationTokenRequest_durationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationSeconds", ID: &i_AuthorizationTokenDurationSeconds, Traits: &t69, Type: smithy.ShapeTypeLong, Ext: &eGetAuthorizationTokenRequest_durationSeconds})
-var sGetAuthorizationTokenResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAuthorizationTokenResult, Members: &mGetAuthorizationTokenResult, Traits: &t70, Type: smithy.ShapeTypeStructure, Ext: &eGetAuthorizationTokenResult})
-var sGetAuthorizationTokenResult_authorizationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorizationToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetAuthorizationTokenResult_authorizationToken})
-var sGetAuthorizationTokenResult_expiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiration", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAuthorizationTokenResult_expiration})
-var sGetDomainPermissionsPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainPermissionsPolicyRequest, Members: &mGetDomainPermissionsPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainPermissionsPolicyRequest})
-var sGetDomainPermissionsPolicyRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetDomainPermissionsPolicyRequest_domain})
-var sGetDomainPermissionsPolicyRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetDomainPermissionsPolicyRequest_domainOwner})
-var sGetDomainPermissionsPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDomainPermissionsPolicyResult, Members: &mGetDomainPermissionsPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainPermissionsPolicyResult})
-var sGetDomainPermissionsPolicyResult_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iResourcePolicy, Members: &mResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &eGetDomainPermissionsPolicyResult_policy})
-var sGetPackageVersionAssetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPackageVersionAssetRequest, Members: &mGetPackageVersionAssetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPackageVersionAssetRequest})
-var sGetPackageVersionAssetRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionAssetRequest_domain})
-var sGetPackageVersionAssetRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionAssetRequest_domainOwner})
-var sGetPackageVersionAssetRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionAssetRequest_repository})
-var sGetPackageVersionAssetRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eGetPackageVersionAssetRequest_format})
-var sGetPackageVersionAssetRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionAssetRequest_namespace})
-var sGetPackageVersionAssetRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionAssetRequest_package})
-var sGetPackageVersionAssetRequest_packageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageVersion", ID: &i_PackageVersion, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionAssetRequest_packageVersion})
-var sGetPackageVersionAssetRequest_asset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "asset", ID: &i_AssetName, Traits: &t71, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionAssetRequest_asset})
-var sGetPackageVersionAssetRequest_packageVersionRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageVersionRevision", ID: &i_PackageVersionRevision, Traits: &t72, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionAssetRequest_packageVersionRevision})
-var sGetPackageVersionAssetResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPackageVersionAssetResult, Members: &mGetPackageVersionAssetResult, Type: smithy.ShapeTypeStructure, Ext: &eGetPackageVersionAssetResult})
-var sGetPackageVersionAssetResult_asset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "asset", ID: &i_Asset, Traits: &t73, Type: smithy.ShapeTypeBlob, Ext: &eGetPackageVersionAssetResult_asset})
-var sGetPackageVersionAssetResult_assetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assetName", ID: &i_AssetName, Traits: &t74, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionAssetResult_assetName})
-var sGetPackageVersionAssetResult_packageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageVersion", ID: &i_PackageVersion, Traits: &t75, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionAssetResult_packageVersion})
-var sGetPackageVersionAssetResult_packageVersionRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageVersionRevision", ID: &i_PackageVersionRevision, Traits: &t76, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionAssetResult_packageVersionRevision})
-var sGetPackageVersionReadmeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPackageVersionReadmeRequest, Members: &mGetPackageVersionReadmeRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPackageVersionReadmeRequest})
-var sGetPackageVersionReadmeRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionReadmeRequest_domain})
-var sGetPackageVersionReadmeRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionReadmeRequest_domainOwner})
-var sGetPackageVersionReadmeRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionReadmeRequest_repository})
-var sGetPackageVersionReadmeRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eGetPackageVersionReadmeRequest_format})
-var sGetPackageVersionReadmeRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionReadmeRequest_namespace})
-var sGetPackageVersionReadmeRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionReadmeRequest_package})
-var sGetPackageVersionReadmeRequest_packageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageVersion", ID: &i_PackageVersion, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionReadmeRequest_packageVersion})
-var sGetPackageVersionReadmeResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPackageVersionReadmeResult, Members: &mGetPackageVersionReadmeResult, Type: smithy.ShapeTypeStructure, Ext: &eGetPackageVersionReadmeResult})
-var sGetPackageVersionReadmeResult_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Type: smithy.ShapeTypeEnum, Ext: &eGetPackageVersionReadmeResult_format})
-var sGetPackageVersionReadmeResult_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionReadmeResult_namespace})
-var sGetPackageVersionReadmeResult_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionReadmeResult_package})
-var sGetPackageVersionReadmeResult_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_PackageVersion, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionReadmeResult_version})
-var sGetPackageVersionReadmeResult_versionRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionRevision", ID: &i_PackageVersionRevision, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionReadmeResult_versionRevision})
-var sGetPackageVersionReadmeResult_readme = smithy.NewStaticSchema(smithy.StaticSchema{Member: "readme", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetPackageVersionReadmeResult_readme})
-var sGetRepositoryEndpointRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositoryEndpointRequest, Members: &mGetRepositoryEndpointRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositoryEndpointRequest})
-var sGetRepositoryEndpointRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryEndpointRequest_domain})
-var sGetRepositoryEndpointRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryEndpointRequest_domainOwner})
-var sGetRepositoryEndpointRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryEndpointRequest_repository})
-var sGetRepositoryEndpointRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eGetRepositoryEndpointRequest_format})
-var sGetRepositoryEndpointRequest_endpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpointType", ID: &iEndpointType, Members: &mEndpointType, Traits: &t77, Type: smithy.ShapeTypeEnum, Ext: &eGetRepositoryEndpointRequest_endpointType})
-var sGetRepositoryEndpointResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositoryEndpointResult, Members: &mGetRepositoryEndpointResult, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositoryEndpointResult})
-var sGetRepositoryEndpointResult_repositoryEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryEndpoint", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryEndpointResult_repositoryEndpoint})
-var sGetRepositoryPermissionsPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositoryPermissionsPolicyRequest, Members: &mGetRepositoryPermissionsPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositoryPermissionsPolicyRequest})
-var sGetRepositoryPermissionsPolicyRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryPermissionsPolicyRequest_domain})
-var sGetRepositoryPermissionsPolicyRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryPermissionsPolicyRequest_domainOwner})
-var sGetRepositoryPermissionsPolicyRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryPermissionsPolicyRequest_repository})
-var sGetRepositoryPermissionsPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositoryPermissionsPolicyResult, Members: &mGetRepositoryPermissionsPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositoryPermissionsPolicyResult})
-var sGetRepositoryPermissionsPolicyResult_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iResourcePolicy, Members: &mResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositoryPermissionsPolicyResult_policy})
-var sListAllowedRepositoriesForGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAllowedRepositoriesForGroupRequest, Members: &mListAllowedRepositoriesForGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAllowedRepositoriesForGroupRequest})
-var sListAllowedRepositoriesForGroupRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListAllowedRepositoriesForGroupRequest_domain})
-var sListAllowedRepositoriesForGroupRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListAllowedRepositoriesForGroupRequest_domainOwner})
-var sListAllowedRepositoriesForGroupRequest_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &i_PackageGroupPattern, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eListAllowedRepositoriesForGroupRequest_packageGroup})
-var sListAllowedRepositoriesForGroupRequest_originRestrictionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originRestrictionType", ID: &iPackageGroupOriginRestrictionType, Members: &mPackageGroupOriginRestrictionType, Traits: &t78, Type: smithy.ShapeTypeEnum, Ext: &eListAllowedRepositoriesForGroupRequest_originRestrictionType})
-var sListAllowedRepositoriesForGroupRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListAllowedRepositoriesForGroupMaxResults, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListAllowedRepositoriesForGroupRequest_maxResults})
-var sListAllowedRepositoriesForGroupRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListAllowedRepositoriesForGroupRequest_nextToken})
-var sListAllowedRepositoriesForGroupResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAllowedRepositoriesForGroupResult, Members: &mListAllowedRepositoriesForGroupResult, Type: smithy.ShapeTypeStructure, Ext: &eListAllowedRepositoriesForGroupResult})
-var sListAllowedRepositoriesForGroupResult_allowedRepositories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedRepositories", ID: &i_RepositoryNameList, Members: &m_RepositoryNameList, Type: smithy.ShapeTypeList, Ext: &eListAllowedRepositoriesForGroupResult_allowedRepositories})
-var sListAllowedRepositoriesForGroupResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAllowedRepositoriesForGroupResult_nextToken})
-var sListAssociatedPackagesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssociatedPackagesRequest, Members: &mListAssociatedPackagesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAssociatedPackagesRequest})
-var sListAssociatedPackagesRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListAssociatedPackagesRequest_domain})
-var sListAssociatedPackagesRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListAssociatedPackagesRequest_domainOwner})
-var sListAssociatedPackagesRequest_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &i_PackageGroupPattern, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eListAssociatedPackagesRequest_packageGroup})
-var sListAssociatedPackagesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListPackagesMaxResults, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListAssociatedPackagesRequest_maxResults})
-var sListAssociatedPackagesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListAssociatedPackagesRequest_nextToken})
-var sListAssociatedPackagesRequest_preview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preview", ID: &i_BooleanOptional, Traits: &t81, Type: smithy.ShapeTypeBoolean, Ext: &eListAssociatedPackagesRequest_preview})
-var sListAssociatedPackagesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssociatedPackagesResult, Members: &mListAssociatedPackagesResult, Type: smithy.ShapeTypeStructure, Ext: &eListAssociatedPackagesResult})
-var sListAssociatedPackagesResult_packages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packages", ID: &i_AssociatedPackageList, Members: &m_AssociatedPackageList, Type: smithy.ShapeTypeList, Ext: &eListAssociatedPackagesResult_packages})
-var sListAssociatedPackagesResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAssociatedPackagesResult_nextToken})
-var sListDomainsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainsRequest, Members: &mListDomainsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDomainsRequest})
-var sListDomainsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListDomainsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDomainsRequest_maxResults})
-var sListDomainsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListDomainsRequest_nextToken})
-var sListDomainsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDomainsResult, Members: &mListDomainsResult, Type: smithy.ShapeTypeStructure, Ext: &eListDomainsResult})
-var sListDomainsResult_domains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domains", ID: &i_DomainSummaryList, Members: &m_DomainSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDomainsResult_domains})
-var sListDomainsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListDomainsResult_nextToken})
-var sListPackageGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackageGroupsRequest, Members: &mListPackageGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPackageGroupsRequest})
-var sListPackageGroupsRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListPackageGroupsRequest_domain})
-var sListPackageGroupsRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListPackageGroupsRequest_domainOwner})
-var sListPackageGroupsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListPackageGroupsMaxResults, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListPackageGroupsRequest_maxResults})
-var sListPackageGroupsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListPackageGroupsRequest_nextToken})
-var sListPackageGroupsRequest_prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefix", ID: &i_PackageGroupPatternPrefix, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListPackageGroupsRequest_prefix})
-var sListPackageGroupsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackageGroupsResult, Members: &mListPackageGroupsResult, Type: smithy.ShapeTypeStructure, Ext: &eListPackageGroupsResult})
-var sListPackageGroupsResult_packageGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroups", ID: &i_PackageGroupSummaryList, Members: &m_PackageGroupSummaryList, Type: smithy.ShapeTypeList, Ext: &eListPackageGroupsResult_packageGroups})
-var sListPackageGroupsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPackageGroupsResult_nextToken})
-var sListPackagesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackagesRequest, Members: &mListPackagesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPackagesRequest})
-var sListPackagesRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListPackagesRequest_domain})
-var sListPackagesRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListPackagesRequest_domainOwner})
-var sListPackagesRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eListPackagesRequest_repository})
-var sListPackagesRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eListPackagesRequest_format})
-var sListPackagesRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eListPackagesRequest_namespace})
-var sListPackagesRequest_packagePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packagePrefix", ID: &i_PackageName, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eListPackagesRequest_packagePrefix})
-var sListPackagesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListPackagesMaxResults, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListPackagesRequest_maxResults})
-var sListPackagesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListPackagesRequest_nextToken})
-var sListPackagesRequest_publish = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publish", ID: &iAllowPublish, Members: &mAllowPublish, Traits: &t84, Type: smithy.ShapeTypeEnum, Ext: &eListPackagesRequest_publish})
-var sListPackagesRequest_upstream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstream", ID: &iAllowUpstream, Members: &mAllowUpstream, Traits: &t85, Type: smithy.ShapeTypeEnum, Ext: &eListPackagesRequest_upstream})
-var sListPackagesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackagesResult, Members: &mListPackagesResult, Type: smithy.ShapeTypeStructure, Ext: &eListPackagesResult})
-var sListPackagesResult_packages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packages", ID: &i_PackageSummaryList, Members: &m_PackageSummaryList, Type: smithy.ShapeTypeList, Ext: &eListPackagesResult_packages})
-var sListPackagesResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPackagesResult_nextToken})
-var sListPackageVersionAssetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackageVersionAssetsRequest, Members: &mListPackageVersionAssetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPackageVersionAssetsRequest})
-var sListPackageVersionAssetsRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionAssetsRequest_domain})
-var sListPackageVersionAssetsRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionAssetsRequest_domainOwner})
-var sListPackageVersionAssetsRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionAssetsRequest_repository})
-var sListPackageVersionAssetsRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eListPackageVersionAssetsRequest_format})
-var sListPackageVersionAssetsRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionAssetsRequest_namespace})
-var sListPackageVersionAssetsRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionAssetsRequest_package})
-var sListPackageVersionAssetsRequest_packageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageVersion", ID: &i_PackageVersion, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionAssetsRequest_packageVersion})
-var sListPackageVersionAssetsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListPackageVersionAssetsMaxResults, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListPackageVersionAssetsRequest_maxResults})
-var sListPackageVersionAssetsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionAssetsRequest_nextToken})
-var sListPackageVersionAssetsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackageVersionAssetsResult, Members: &mListPackageVersionAssetsResult, Type: smithy.ShapeTypeStructure, Ext: &eListPackageVersionAssetsResult})
-var sListPackageVersionAssetsResult_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Type: smithy.ShapeTypeEnum, Ext: &eListPackageVersionAssetsResult_format})
-var sListPackageVersionAssetsResult_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionAssetsResult_namespace})
-var sListPackageVersionAssetsResult_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionAssetsResult_package})
-var sListPackageVersionAssetsResult_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_PackageVersion, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionAssetsResult_version})
-var sListPackageVersionAssetsResult_versionRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionRevision", ID: &i_PackageVersionRevision, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionAssetsResult_versionRevision})
-var sListPackageVersionAssetsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionAssetsResult_nextToken})
-var sListPackageVersionAssetsResult_assets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assets", ID: &i_AssetSummaryList, Members: &m_AssetSummaryList, Type: smithy.ShapeTypeList, Ext: &eListPackageVersionAssetsResult_assets})
-var sListPackageVersionDependenciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackageVersionDependenciesRequest, Members: &mListPackageVersionDependenciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPackageVersionDependenciesRequest})
-var sListPackageVersionDependenciesRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionDependenciesRequest_domain})
-var sListPackageVersionDependenciesRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionDependenciesRequest_domainOwner})
-var sListPackageVersionDependenciesRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionDependenciesRequest_repository})
-var sListPackageVersionDependenciesRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eListPackageVersionDependenciesRequest_format})
-var sListPackageVersionDependenciesRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionDependenciesRequest_namespace})
-var sListPackageVersionDependenciesRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionDependenciesRequest_package})
-var sListPackageVersionDependenciesRequest_packageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageVersion", ID: &i_PackageVersion, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionDependenciesRequest_packageVersion})
-var sListPackageVersionDependenciesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionDependenciesRequest_nextToken})
-var sListPackageVersionDependenciesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackageVersionDependenciesResult, Members: &mListPackageVersionDependenciesResult, Type: smithy.ShapeTypeStructure, Ext: &eListPackageVersionDependenciesResult})
-var sListPackageVersionDependenciesResult_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Type: smithy.ShapeTypeEnum, Ext: &eListPackageVersionDependenciesResult_format})
-var sListPackageVersionDependenciesResult_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionDependenciesResult_namespace})
-var sListPackageVersionDependenciesResult_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionDependenciesResult_package})
-var sListPackageVersionDependenciesResult_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_PackageVersion, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionDependenciesResult_version})
-var sListPackageVersionDependenciesResult_versionRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionRevision", ID: &i_PackageVersionRevision, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionDependenciesResult_versionRevision})
-var sListPackageVersionDependenciesResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionDependenciesResult_nextToken})
-var sListPackageVersionDependenciesResult_dependencies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependencies", ID: &i_PackageDependencyList, Members: &m_PackageDependencyList, Type: smithy.ShapeTypeList, Ext: &eListPackageVersionDependenciesResult_dependencies})
-var sListPackageVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackageVersionsRequest, Members: &mListPackageVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPackageVersionsRequest})
-var sListPackageVersionsRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionsRequest_domain})
-var sListPackageVersionsRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionsRequest_domainOwner})
-var sListPackageVersionsRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionsRequest_repository})
-var sListPackageVersionsRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eListPackageVersionsRequest_format})
-var sListPackageVersionsRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionsRequest_namespace})
-var sListPackageVersionsRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionsRequest_package})
-var sListPackageVersionsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iPackageVersionStatus, Members: &mPackageVersionStatus, Traits: &t86, Type: smithy.ShapeTypeEnum, Ext: &eListPackageVersionsRequest_status})
-var sListPackageVersionsRequest_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iPackageVersionSortType, Members: &mPackageVersionSortType, Traits: &t87, Type: smithy.ShapeTypeEnum, Ext: &eListPackageVersionsRequest_sortBy})
-var sListPackageVersionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListPackageVersionsMaxResults, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListPackageVersionsRequest_maxResults})
-var sListPackageVersionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionsRequest_nextToken})
-var sListPackageVersionsRequest_originType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originType", ID: &iPackageVersionOriginType, Members: &mPackageVersionOriginType, Traits: &t88, Type: smithy.ShapeTypeEnum, Ext: &eListPackageVersionsRequest_originType})
-var sListPackageVersionsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPackageVersionsResult, Members: &mListPackageVersionsResult, Type: smithy.ShapeTypeStructure, Ext: &eListPackageVersionsResult})
-var sListPackageVersionsResult_defaultDisplayVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultDisplayVersion", ID: &i_PackageVersion, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionsResult_defaultDisplayVersion})
-var sListPackageVersionsResult_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Type: smithy.ShapeTypeEnum, Ext: &eListPackageVersionsResult_format})
-var sListPackageVersionsResult_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionsResult_namespace})
-var sListPackageVersionsResult_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionsResult_package})
-var sListPackageVersionsResult_versions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versions", ID: &i_PackageVersionSummaryList, Members: &m_PackageVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListPackageVersionsResult_versions})
-var sListPackageVersionsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPackageVersionsResult_nextToken})
-var sListRepositoriesInDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositoriesInDomainRequest, Members: &mListRepositoriesInDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRepositoriesInDomainRequest})
-var sListRepositoriesInDomainRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListRepositoriesInDomainRequest_domain})
-var sListRepositoriesInDomainRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListRepositoriesInDomainRequest_domainOwner})
-var sListRepositoriesInDomainRequest_administratorAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "administratorAccount", ID: &i_AccountId, Traits: &t89, Type: smithy.ShapeTypeString, Ext: &eListRepositoriesInDomainRequest_administratorAccount})
-var sListRepositoriesInDomainRequest_repositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryPrefix", ID: &i_RepositoryName, Traits: &t90, Type: smithy.ShapeTypeString, Ext: &eListRepositoriesInDomainRequest_repositoryPrefix})
-var sListRepositoriesInDomainRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListRepositoriesInDomainMaxResults, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListRepositoriesInDomainRequest_maxResults})
-var sListRepositoriesInDomainRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListRepositoriesInDomainRequest_nextToken})
-var sListRepositoriesInDomainResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositoriesInDomainResult, Members: &mListRepositoriesInDomainResult, Type: smithy.ShapeTypeStructure, Ext: &eListRepositoriesInDomainResult})
-var sListRepositoriesInDomainResult_repositories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositories", ID: &i_RepositorySummaryList, Members: &m_RepositorySummaryList, Type: smithy.ShapeTypeList, Ext: &eListRepositoriesInDomainResult_repositories})
-var sListRepositoriesInDomainResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRepositoriesInDomainResult_nextToken})
-var sListRepositoriesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositoriesRequest, Members: &mListRepositoriesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRepositoriesRequest})
-var sListRepositoriesRequest_repositoryPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryPrefix", ID: &i_RepositoryName, Traits: &t90, Type: smithy.ShapeTypeString, Ext: &eListRepositoriesRequest_repositoryPrefix})
-var sListRepositoriesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListRepositoriesMaxResults, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListRepositoriesRequest_maxResults})
-var sListRepositoriesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListRepositoriesRequest_nextToken})
-var sListRepositoriesResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositoriesResult, Members: &mListRepositoriesResult, Type: smithy.ShapeTypeStructure, Ext: &eListRepositoriesResult})
-var sListRepositoriesResult_repositories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositories", ID: &i_RepositorySummaryList, Members: &m_RepositorySummaryList, Type: smithy.ShapeTypeList, Ext: &eListRepositoriesResult_repositories})
-var sListRepositoriesResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRepositoriesResult_nextToken})
-var sListSubPackageGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubPackageGroupsRequest, Members: &mListSubPackageGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSubPackageGroupsRequest})
-var sListSubPackageGroupsRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eListSubPackageGroupsRequest_domain})
-var sListSubPackageGroupsRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListSubPackageGroupsRequest_domainOwner})
-var sListSubPackageGroupsRequest_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &i_PackageGroupPattern, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eListSubPackageGroupsRequest_packageGroup})
-var sListSubPackageGroupsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_ListPackageGroupsMaxResults, Traits: &t79, Type: smithy.ShapeTypeInteger, Ext: &eListSubPackageGroupsRequest_maxResults})
-var sListSubPackageGroupsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t80, Type: smithy.ShapeTypeString, Ext: &eListSubPackageGroupsRequest_nextToken})
-var sListSubPackageGroupsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubPackageGroupsResult, Members: &mListSubPackageGroupsResult, Type: smithy.ShapeTypeStructure, Ext: &eListSubPackageGroupsResult})
-var sListSubPackageGroupsResult_packageGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroups", ID: &i_PackageGroupSummaryList, Members: &m_PackageGroupSummaryList, Type: smithy.ShapeTypeList, Ext: &eListSubPackageGroupsResult_packageGroups})
-var sListSubPackageGroupsResult_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListSubPackageGroupsResult_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t91, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResult, Members: &mListTagsForResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResult})
-var sListTagsForResourceResult_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResult_tags})
-var sPublishPackageVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishPackageVersionRequest, Members: &mPublishPackageVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &ePublishPackageVersionRequest})
-var sPublishPackageVersionRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &ePublishPackageVersionRequest_domain})
-var sPublishPackageVersionRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &ePublishPackageVersionRequest_domainOwner})
-var sPublishPackageVersionRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &ePublishPackageVersionRequest_repository})
-var sPublishPackageVersionRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &ePublishPackageVersionRequest_format})
-var sPublishPackageVersionRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &ePublishPackageVersionRequest_namespace})
-var sPublishPackageVersionRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &ePublishPackageVersionRequest_package})
-var sPublishPackageVersionRequest_packageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageVersion", ID: &i_PackageVersion, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &ePublishPackageVersionRequest_packageVersion})
-var sPublishPackageVersionRequest_assetContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assetContent", ID: &i_Asset, Traits: &t73, Type: smithy.ShapeTypeBlob, Ext: &ePublishPackageVersionRequest_assetContent})
-var sPublishPackageVersionRequest_assetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assetName", ID: &i_AssetName, Traits: &t71, Type: smithy.ShapeTypeString, Ext: &ePublishPackageVersionRequest_assetName})
-var sPublishPackageVersionRequest_assetSHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assetSHA256", ID: &i_SHA256, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &ePublishPackageVersionRequest_assetSHA256})
-var sPublishPackageVersionRequest_unfinished = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unfinished", ID: &i_BooleanOptional, Traits: &t93, Type: smithy.ShapeTypeBoolean, Ext: &ePublishPackageVersionRequest_unfinished})
-var sPublishPackageVersionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishPackageVersionResult, Members: &mPublishPackageVersionResult, Type: smithy.ShapeTypeStructure, Ext: &ePublishPackageVersionResult})
-var sPublishPackageVersionResult_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Type: smithy.ShapeTypeEnum, Ext: &ePublishPackageVersionResult_format})
-var sPublishPackageVersionResult_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Type: smithy.ShapeTypeString, Ext: &ePublishPackageVersionResult_namespace})
-var sPublishPackageVersionResult_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Type: smithy.ShapeTypeString, Ext: &ePublishPackageVersionResult_package})
-var sPublishPackageVersionResult_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_PackageVersion, Type: smithy.ShapeTypeString, Ext: &ePublishPackageVersionResult_version})
-var sPublishPackageVersionResult_versionRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionRevision", ID: &i_PackageVersionRevision, Type: smithy.ShapeTypeString, Ext: &ePublishPackageVersionResult_versionRevision})
-var sPublishPackageVersionResult_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iPackageVersionStatus, Members: &mPackageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &ePublishPackageVersionResult_status})
-var sPublishPackageVersionResult_asset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "asset", ID: &iAssetSummary, Members: &mAssetSummary, Type: smithy.ShapeTypeStructure, Ext: &ePublishPackageVersionResult_asset})
-var sPutDomainPermissionsPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDomainPermissionsPolicyRequest, Members: &mPutDomainPermissionsPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutDomainPermissionsPolicyRequest})
-var sPutDomainPermissionsPolicyRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &ePutDomainPermissionsPolicyRequest_domain})
-var sPutDomainPermissionsPolicyRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &ePutDomainPermissionsPolicyRequest_domainOwner})
-var sPutDomainPermissionsPolicyRequest_policyRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyRevision", ID: &i_PolicyRevision, Type: smithy.ShapeTypeString, Ext: &ePutDomainPermissionsPolicyRequest_policyRevision})
-var sPutDomainPermissionsPolicyRequest_policyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDocument", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &ePutDomainPermissionsPolicyRequest_policyDocument})
-var sPutDomainPermissionsPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutDomainPermissionsPolicyResult, Members: &mPutDomainPermissionsPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &ePutDomainPermissionsPolicyResult})
-var sPutDomainPermissionsPolicyResult_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iResourcePolicy, Members: &mResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &ePutDomainPermissionsPolicyResult_policy})
-var sPutPackageOriginConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPackageOriginConfigurationRequest, Members: &mPutPackageOriginConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutPackageOriginConfigurationRequest})
-var sPutPackageOriginConfigurationRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &ePutPackageOriginConfigurationRequest_domain})
-var sPutPackageOriginConfigurationRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &ePutPackageOriginConfigurationRequest_domainOwner})
-var sPutPackageOriginConfigurationRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &ePutPackageOriginConfigurationRequest_repository})
-var sPutPackageOriginConfigurationRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &ePutPackageOriginConfigurationRequest_format})
-var sPutPackageOriginConfigurationRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &ePutPackageOriginConfigurationRequest_namespace})
-var sPutPackageOriginConfigurationRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &ePutPackageOriginConfigurationRequest_package})
-var sPutPackageOriginConfigurationRequest_restrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restrictions", ID: &iPackageOriginRestrictions, Members: &mPackageOriginRestrictions, Type: smithy.ShapeTypeStructure, Ext: &ePutPackageOriginConfigurationRequest_restrictions})
-var sPutPackageOriginConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPackageOriginConfigurationResult, Members: &mPutPackageOriginConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &ePutPackageOriginConfigurationResult})
-var sPutPackageOriginConfigurationResult_originConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "originConfiguration", ID: &iPackageOriginConfiguration, Members: &mPackageOriginConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutPackageOriginConfigurationResult_originConfiguration})
-var sPutRepositoryPermissionsPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRepositoryPermissionsPolicyRequest, Members: &mPutRepositoryPermissionsPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutRepositoryPermissionsPolicyRequest})
-var sPutRepositoryPermissionsPolicyRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &ePutRepositoryPermissionsPolicyRequest_domain})
-var sPutRepositoryPermissionsPolicyRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &ePutRepositoryPermissionsPolicyRequest_domainOwner})
-var sPutRepositoryPermissionsPolicyRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &ePutRepositoryPermissionsPolicyRequest_repository})
-var sPutRepositoryPermissionsPolicyRequest_policyRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyRevision", ID: &i_PolicyRevision, Type: smithy.ShapeTypeString, Ext: &ePutRepositoryPermissionsPolicyRequest_policyRevision})
-var sPutRepositoryPermissionsPolicyRequest_policyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDocument", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &ePutRepositoryPermissionsPolicyRequest_policyDocument})
-var sPutRepositoryPermissionsPolicyResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutRepositoryPermissionsPolicyResult, Members: &mPutRepositoryPermissionsPolicyResult, Type: smithy.ShapeTypeStructure, Ext: &ePutRepositoryPermissionsPolicyResult})
-var sPutRepositoryPermissionsPolicyResult_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iResourcePolicy, Members: &mResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &ePutRepositoryPermissionsPolicyResult_policy})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t91, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResult})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t91, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResult, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResult})
-var sUpdatePackageGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePackageGroupRequest, Members: &mUpdatePackageGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePackageGroupRequest})
-var sUpdatePackageGroupRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageGroupRequest_domain})
-var sUpdatePackageGroupRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageGroupRequest_domainOwner})
-var sUpdatePackageGroupRequest_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &i_PackageGroupPattern, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageGroupRequest_packageGroup})
-var sUpdatePackageGroupRequest_contactInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contactInfo", ID: &i_PackageGroupContactInfo, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageGroupRequest_contactInfo})
-var sUpdatePackageGroupRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageGroupRequest_description})
-var sUpdatePackageGroupOriginConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePackageGroupOriginConfigurationRequest, Members: &mUpdatePackageGroupOriginConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePackageGroupOriginConfigurationRequest})
-var sUpdatePackageGroupOriginConfigurationRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageGroupOriginConfigurationRequest_domain})
-var sUpdatePackageGroupOriginConfigurationRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageGroupOriginConfigurationRequest_domainOwner})
-var sUpdatePackageGroupOriginConfigurationRequest_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &i_PackageGroupPattern, Traits: &t67, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageGroupOriginConfigurationRequest_packageGroup})
-var sUpdatePackageGroupOriginConfigurationRequest_restrictions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restrictions", ID: &i_OriginRestrictions, Members: &m_OriginRestrictions, Type: smithy.ShapeTypeMap, Ext: &eUpdatePackageGroupOriginConfigurationRequest_restrictions})
-var sUpdatePackageGroupOriginConfigurationRequest_addAllowedRepositories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addAllowedRepositories", ID: &i_PackageGroupAllowedRepositoryList, Members: &m_PackageGroupAllowedRepositoryList, Type: smithy.ShapeTypeList, Ext: &eUpdatePackageGroupOriginConfigurationRequest_addAllowedRepositories})
-var sUpdatePackageGroupOriginConfigurationRequest_removeAllowedRepositories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "removeAllowedRepositories", ID: &i_PackageGroupAllowedRepositoryList, Members: &m_PackageGroupAllowedRepositoryList, Type: smithy.ShapeTypeList, Ext: &eUpdatePackageGroupOriginConfigurationRequest_removeAllowedRepositories})
-var sUpdatePackageGroupOriginConfigurationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePackageGroupOriginConfigurationResult, Members: &mUpdatePackageGroupOriginConfigurationResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePackageGroupOriginConfigurationResult})
-var sUpdatePackageGroupOriginConfigurationResult_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &iPackageGroupDescription, Members: &mPackageGroupDescription, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePackageGroupOriginConfigurationResult_packageGroup})
-var sUpdatePackageGroupOriginConfigurationResult_allowedRepositoryUpdates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedRepositoryUpdates", ID: &i_PackageGroupAllowedRepositoryUpdates, Members: &m_PackageGroupAllowedRepositoryUpdates, Type: smithy.ShapeTypeMap, Ext: &eUpdatePackageGroupOriginConfigurationResult_allowedRepositoryUpdates})
-var sUpdatePackageGroupResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePackageGroupResult, Members: &mUpdatePackageGroupResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePackageGroupResult})
-var sUpdatePackageGroupResult_packageGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packageGroup", ID: &iPackageGroupDescription, Members: &mPackageGroupDescription, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePackageGroupResult_packageGroup})
-var sUpdatePackageVersionsStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePackageVersionsStatusRequest, Members: &mUpdatePackageVersionsStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePackageVersionsStatusRequest})
-var sUpdatePackageVersionsStatusRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageVersionsStatusRequest_domain})
-var sUpdatePackageVersionsStatusRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageVersionsStatusRequest_domainOwner})
-var sUpdatePackageVersionsStatusRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageVersionsStatusRequest_repository})
-var sUpdatePackageVersionsStatusRequest_format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "format", ID: &iPackageFormat, Members: &mPackageFormat, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePackageVersionsStatusRequest_format})
-var sUpdatePackageVersionsStatusRequest_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &i_PackageNamespace, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageVersionsStatusRequest_namespace})
-var sUpdatePackageVersionsStatusRequest_package = smithy.NewStaticSchema(smithy.StaticSchema{Member: "package", ID: &i_PackageName, Traits: &t65, Type: smithy.ShapeTypeString, Ext: &eUpdatePackageVersionsStatusRequest_package})
-var sUpdatePackageVersionsStatusRequest_versions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versions", ID: &i_PackageVersionList, Members: &m_PackageVersionList, Type: smithy.ShapeTypeList, Ext: &eUpdatePackageVersionsStatusRequest_versions})
-var sUpdatePackageVersionsStatusRequest_versionRevisions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionRevisions", ID: &i_PackageVersionRevisionMap, Members: &m_PackageVersionRevisionMap, Type: smithy.ShapeTypeMap, Ext: &eUpdatePackageVersionsStatusRequest_versionRevisions})
-var sUpdatePackageVersionsStatusRequest_expectedStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expectedStatus", ID: &iPackageVersionStatus, Members: &mPackageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePackageVersionsStatusRequest_expectedStatus})
-var sUpdatePackageVersionsStatusRequest_targetStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetStatus", ID: &iPackageVersionStatus, Members: &mPackageVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePackageVersionsStatusRequest_targetStatus})
-var sUpdatePackageVersionsStatusResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePackageVersionsStatusResult, Members: &mUpdatePackageVersionsStatusResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePackageVersionsStatusResult})
-var sUpdatePackageVersionsStatusResult_successfulVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "successfulVersions", ID: &i_SuccessfulPackageVersionInfoMap, Members: &m_SuccessfulPackageVersionInfoMap, Type: smithy.ShapeTypeMap, Ext: &eUpdatePackageVersionsStatusResult_successfulVersions})
-var sUpdatePackageVersionsStatusResult_failedVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedVersions", ID: &i_PackageVersionErrorMap, Members: &m_PackageVersionErrorMap, Type: smithy.ShapeTypeMap, Ext: &eUpdatePackageVersionsStatusResult_failedVersions})
-var sUpdateRepositoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRepositoryRequest, Members: &mUpdateRepositoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRepositoryRequest})
-var sUpdateRepositoryRequest_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eUpdateRepositoryRequest_domain})
-var sUpdateRepositoryRequest_domainOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainOwner", ID: &i_AccountId, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eUpdateRepositoryRequest_domainOwner})
-var sUpdateRepositoryRequest_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &i_RepositoryName, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eUpdateRepositoryRequest_repository})
-var sUpdateRepositoryRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateRepositoryRequest_description})
-var sUpdateRepositoryRequest_upstreams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upstreams", ID: &i_UpstreamRepositoryList, Members: &m_UpstreamRepositoryList, Type: smithy.ShapeTypeList, Ext: &eUpdateRepositoryRequest_upstreams})
-var sUpdateRepositoryResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRepositoryResult, Members: &mUpdateRepositoryResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRepositoryResult})
-var sUpdateRepositoryResult_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &iRepositoryDescription, Members: &mRepositoryDescription, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRepositoryResult_repository})
-
-var AssociateExternalConnection = &sAssociateExternalConnection
-
-var CopyPackageVersions = &sCopyPackageVersions
-
-var CreateDomain = &sCreateDomain
-
-var CreatePackageGroup = &sCreatePackageGroup
-
-var CreateRepository = &sCreateRepository
-
-var DeleteDomain = &sDeleteDomain
-
-var DeleteDomainPermissionsPolicy = &sDeleteDomainPermissionsPolicy
-
-var DeletePackage = &sDeletePackage
-
-var DeletePackageGroup = &sDeletePackageGroup
-
-var DeletePackageVersions = &sDeletePackageVersions
-
-var DeleteRepository = &sDeleteRepository
-
-var DeleteRepositoryPermissionsPolicy = &sDeleteRepositoryPermissionsPolicy
-
-var DescribeDomain = &sDescribeDomain
-
-var DescribePackage = &sDescribePackage
-
-var DescribePackageGroup = &sDescribePackageGroup
-
-var DescribePackageVersion = &sDescribePackageVersion
-
-var DescribeRepository = &sDescribeRepository
-
-var DisassociateExternalConnection = &sDisassociateExternalConnection
-
-var DisposePackageVersions = &sDisposePackageVersions
-
-var GetAssociatedPackageGroup = &sGetAssociatedPackageGroup
-
-var GetAuthorizationToken = &sGetAuthorizationToken
-
-var GetDomainPermissionsPolicy = &sGetDomainPermissionsPolicy
-
-var GetPackageVersionAsset = &sGetPackageVersionAsset
-
-var GetPackageVersionReadme = &sGetPackageVersionReadme
-
-var GetRepositoryEndpoint = &sGetRepositoryEndpoint
-
-var GetRepositoryPermissionsPolicy = &sGetRepositoryPermissionsPolicy
-
-var ListAllowedRepositoriesForGroup = &sListAllowedRepositoriesForGroup
-
-var ListAssociatedPackages = &sListAssociatedPackages
-
-var ListDomains = &sListDomains
-
-var ListPackageGroups = &sListPackageGroups
-
-var ListPackages = &sListPackages
-
-var ListPackageVersionAssets = &sListPackageVersionAssets
-
-var ListPackageVersionDependencies = &sListPackageVersionDependencies
-
-var ListPackageVersions = &sListPackageVersions
-
-var ListRepositories = &sListRepositories
-
-var ListRepositoriesInDomain = &sListRepositoriesInDomain
-
-var ListSubPackageGroups = &sListSubPackageGroups
-
-var ListTagsForResource = &sListTagsForResource
-
-var PublishPackageVersion = &sPublishPackageVersion
-
-var PutDomainPermissionsPolicy = &sPutDomainPermissionsPolicy
-
-var PutPackageOriginConfiguration = &sPutPackageOriginConfiguration
-
-var PutRepositoryPermissionsPolicy = &sPutRepositoryPermissionsPolicy
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdatePackageGroup = &sUpdatePackageGroup
-
-var UpdatePackageGroupOriginConfiguration = &sUpdatePackageGroupOriginConfiguration
-
-var UpdatePackageVersionsStatus = &sUpdatePackageVersionsStatus
-
-var UpdateRepository = &sUpdateRepository
-
-var _CodeArtifactControlPlaneService = &s_CodeArtifactControlPlaneService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AccountId = &s_AccountId
-
-var AllowPublish = &sAllowPublish
-var AllowPublish_ALLOW = &sAllowPublish_ALLOW
-var AllowPublish_BLOCK = &sAllowPublish_BLOCK
-
-var AllowUpstream = &sAllowUpstream
-var AllowUpstream_ALLOW = &sAllowUpstream_ALLOW
-var AllowUpstream_BLOCK = &sAllowUpstream_BLOCK
-
-var _Arn = &s_Arn
-
-var _Asset = &s_Asset
-
-var _AssetHashes = &s_AssetHashes
-var _AssetHashes_key = &s_AssetHashes_key
-var _AssetHashes_value = &s_AssetHashes_value
-
-var _AssetName = &s_AssetName
-
-var AssetSummary = &sAssetSummary
-var AssetSummary_name = &sAssetSummary_name
-var AssetSummary_size = &sAssetSummary_size
-var AssetSummary_hashes = &sAssetSummary_hashes
-
-var _AssetSummaryList = &s_AssetSummaryList
-var _AssetSummaryList_member = &s_AssetSummaryList_member
-
-var AssociatedPackage = &sAssociatedPackage
-var AssociatedPackage_format = &sAssociatedPackage_format
-var AssociatedPackage_namespace = &sAssociatedPackage_namespace
-var AssociatedPackage_package = &sAssociatedPackage_package
-var AssociatedPackage_associationType = &sAssociatedPackage_associationType
-
-var _AssociatedPackageList = &s_AssociatedPackageList
-var _AssociatedPackageList_member = &s_AssociatedPackageList_member
-
-var _AuthorizationTokenDurationSeconds = &s_AuthorizationTokenDurationSeconds
-
-var _BooleanOptional = &s_BooleanOptional
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var _Description = &s_Description
-
-var DomainDescription = &sDomainDescription
-var DomainDescription_name = &sDomainDescription_name
-var DomainDescription_owner = &sDomainDescription_owner
-var DomainDescription_arn = &sDomainDescription_arn
-var DomainDescription_status = &sDomainDescription_status
-var DomainDescription_createdTime = &sDomainDescription_createdTime
-var DomainDescription_encryptionKey = &sDomainDescription_encryptionKey
-var DomainDescription_repositoryCount = &sDomainDescription_repositoryCount
-var DomainDescription_assetSizeBytes = &sDomainDescription_assetSizeBytes
-var DomainDescription_s3BucketArn = &sDomainDescription_s3BucketArn
-
-var DomainEntryPoint = &sDomainEntryPoint
-var DomainEntryPoint_repositoryName = &sDomainEntryPoint_repositoryName
-var DomainEntryPoint_externalConnectionName = &sDomainEntryPoint_externalConnectionName
-
-var _DomainName = &s_DomainName
-
-var DomainStatus = &sDomainStatus
-var DomainStatus_ACTIVE = &sDomainStatus_ACTIVE
-var DomainStatus_DELETED = &sDomainStatus_DELETED
-
-var DomainSummary = &sDomainSummary
-var DomainSummary_name = &sDomainSummary_name
-var DomainSummary_owner = &sDomainSummary_owner
-var DomainSummary_arn = &sDomainSummary_arn
-var DomainSummary_status = &sDomainSummary_status
-var DomainSummary_createdTime = &sDomainSummary_createdTime
-var DomainSummary_encryptionKey = &sDomainSummary_encryptionKey
-
-var _DomainSummaryList = &s_DomainSummaryList
-var _DomainSummaryList_member = &s_DomainSummaryList_member
-
-var EndpointType = &sEndpointType
-var EndpointType_DUALSTACK = &sEndpointType_DUALSTACK
-var EndpointType_IPV4 = &sEndpointType_IPV4
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _ExternalConnectionName = &s_ExternalConnectionName
-
-var ExternalConnectionStatus = &sExternalConnectionStatus
-var ExternalConnectionStatus_AVAILABLE = &sExternalConnectionStatus_AVAILABLE
-
-var HashAlgorithm = &sHashAlgorithm
-var HashAlgorithm_MD5 = &sHashAlgorithm_MD5
-var HashAlgorithm_SHA1 = &sHashAlgorithm_SHA1
-var HashAlgorithm_SHA256 = &sHashAlgorithm_SHA256
-var HashAlgorithm_SHA512 = &sHashAlgorithm_SHA512
-
-var _HashValue = &s_HashValue
-
-var _Integer = &s_Integer
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var LicenseInfo = &sLicenseInfo
-var LicenseInfo_name = &sLicenseInfo_name
-var LicenseInfo_url = &sLicenseInfo_url
-
-var _LicenseInfoList = &s_LicenseInfoList
-var _LicenseInfoList_member = &s_LicenseInfoList_member
-
-var _ListAllowedRepositoriesForGroupMaxResults = &s_ListAllowedRepositoriesForGroupMaxResults
-
-var _ListDomainsMaxResults = &s_ListDomainsMaxResults
-
-var _ListPackageGroupsMaxResults = &s_ListPackageGroupsMaxResults
-
-var _ListPackagesMaxResults = &s_ListPackagesMaxResults
-
-var _ListPackageVersionAssetsMaxResults = &s_ListPackageVersionAssetsMaxResults
-
-var _ListPackageVersionsMaxResults = &s_ListPackageVersionsMaxResults
-
-var _ListRepositoriesInDomainMaxResults = &s_ListRepositoriesInDomainMaxResults
-
-var _ListRepositoriesMaxResults = &s_ListRepositoriesMaxResults
-
-var _Long = &s_Long
-
-var _LongOptional = &s_LongOptional
-
-var _OriginRestrictions = &s_OriginRestrictions
-var _OriginRestrictions_key = &s_OriginRestrictions_key
-var _OriginRestrictions_value = &s_OriginRestrictions_value
-
-var PackageDependency = &sPackageDependency
-var PackageDependency_namespace = &sPackageDependency_namespace
-var PackageDependency_package = &sPackageDependency_package
-var PackageDependency_dependencyType = &sPackageDependency_dependencyType
-var PackageDependency_versionRequirement = &sPackageDependency_versionRequirement
-
-var _PackageDependencyList = &s_PackageDependencyList
-var _PackageDependencyList_member = &s_PackageDependencyList_member
-
-var PackageDescription = &sPackageDescription
-var PackageDescription_format = &sPackageDescription_format
-var PackageDescription_namespace = &sPackageDescription_namespace
-var PackageDescription_name = &sPackageDescription_name
-var PackageDescription_originConfiguration = &sPackageDescription_originConfiguration
-
-var PackageFormat = &sPackageFormat
-var PackageFormat_NPM = &sPackageFormat_NPM
-var PackageFormat_PYPI = &sPackageFormat_PYPI
-var PackageFormat_MAVEN = &sPackageFormat_MAVEN
-var PackageFormat_NUGET = &sPackageFormat_NUGET
-var PackageFormat_GENERIC = &sPackageFormat_GENERIC
-var PackageFormat_RUBY = &sPackageFormat_RUBY
-var PackageFormat_SWIFT = &sPackageFormat_SWIFT
-var PackageFormat_CARGO = &sPackageFormat_CARGO
-
-var PackageGroupAllowedRepository = &sPackageGroupAllowedRepository
-var PackageGroupAllowedRepository_repositoryName = &sPackageGroupAllowedRepository_repositoryName
-var PackageGroupAllowedRepository_originRestrictionType = &sPackageGroupAllowedRepository_originRestrictionType
-
-var _PackageGroupAllowedRepositoryList = &s_PackageGroupAllowedRepositoryList
-var _PackageGroupAllowedRepositoryList_member = &s_PackageGroupAllowedRepositoryList_member
-
-var _PackageGroupAllowedRepositoryUpdate = &s_PackageGroupAllowedRepositoryUpdate
-var _PackageGroupAllowedRepositoryUpdate_key = &s_PackageGroupAllowedRepositoryUpdate_key
-var _PackageGroupAllowedRepositoryUpdate_value = &s_PackageGroupAllowedRepositoryUpdate_value
-
-var _PackageGroupAllowedRepositoryUpdates = &s_PackageGroupAllowedRepositoryUpdates
-var _PackageGroupAllowedRepositoryUpdates_key = &s_PackageGroupAllowedRepositoryUpdates_key
-var _PackageGroupAllowedRepositoryUpdates_value = &s_PackageGroupAllowedRepositoryUpdates_value
-
-var PackageGroupAllowedRepositoryUpdateType = &sPackageGroupAllowedRepositoryUpdateType
-var PackageGroupAllowedRepositoryUpdateType_ADDED = &sPackageGroupAllowedRepositoryUpdateType_ADDED
-var PackageGroupAllowedRepositoryUpdateType_REMOVED = &sPackageGroupAllowedRepositoryUpdateType_REMOVED
-
-var PackageGroupAssociationType = &sPackageGroupAssociationType
-var PackageGroupAssociationType_STRONG = &sPackageGroupAssociationType_STRONG
-var PackageGroupAssociationType_WEAK = &sPackageGroupAssociationType_WEAK
-
-var _PackageGroupContactInfo = &s_PackageGroupContactInfo
-
-var PackageGroupDescription = &sPackageGroupDescription
-var PackageGroupDescription_arn = &sPackageGroupDescription_arn
-var PackageGroupDescription_pattern = &sPackageGroupDescription_pattern
-var PackageGroupDescription_domainName = &sPackageGroupDescription_domainName
-var PackageGroupDescription_domainOwner = &sPackageGroupDescription_domainOwner
-var PackageGroupDescription_createdTime = &sPackageGroupDescription_createdTime
-var PackageGroupDescription_contactInfo = &sPackageGroupDescription_contactInfo
-var PackageGroupDescription_description = &sPackageGroupDescription_description
-var PackageGroupDescription_originConfiguration = &sPackageGroupDescription_originConfiguration
-var PackageGroupDescription_parent = &sPackageGroupDescription_parent
-
-var PackageGroupOriginConfiguration = &sPackageGroupOriginConfiguration
-var PackageGroupOriginConfiguration_restrictions = &sPackageGroupOriginConfiguration_restrictions
-
-var PackageGroupOriginRestriction = &sPackageGroupOriginRestriction
-var PackageGroupOriginRestriction_mode = &sPackageGroupOriginRestriction_mode
-var PackageGroupOriginRestriction_effectiveMode = &sPackageGroupOriginRestriction_effectiveMode
-var PackageGroupOriginRestriction_inheritedFrom = &sPackageGroupOriginRestriction_inheritedFrom
-var PackageGroupOriginRestriction_repositoriesCount = &sPackageGroupOriginRestriction_repositoriesCount
-
-var PackageGroupOriginRestrictionMode = &sPackageGroupOriginRestrictionMode
-var PackageGroupOriginRestrictionMode_ALLOW = &sPackageGroupOriginRestrictionMode_ALLOW
-var PackageGroupOriginRestrictionMode_ALLOW_SPECIFIC_REPOSITORIES = &sPackageGroupOriginRestrictionMode_ALLOW_SPECIFIC_REPOSITORIES
-var PackageGroupOriginRestrictionMode_BLOCK = &sPackageGroupOriginRestrictionMode_BLOCK
-var PackageGroupOriginRestrictionMode_INHERIT = &sPackageGroupOriginRestrictionMode_INHERIT
-
-var _PackageGroupOriginRestrictions = &s_PackageGroupOriginRestrictions
-var _PackageGroupOriginRestrictions_key = &s_PackageGroupOriginRestrictions_key
-var _PackageGroupOriginRestrictions_value = &s_PackageGroupOriginRestrictions_value
-
-var PackageGroupOriginRestrictionType = &sPackageGroupOriginRestrictionType
-var PackageGroupOriginRestrictionType_EXTERNAL_UPSTREAM = &sPackageGroupOriginRestrictionType_EXTERNAL_UPSTREAM
-var PackageGroupOriginRestrictionType_INTERNAL_UPSTREAM = &sPackageGroupOriginRestrictionType_INTERNAL_UPSTREAM
-var PackageGroupOriginRestrictionType_PUBLISH = &sPackageGroupOriginRestrictionType_PUBLISH
-
-var _PackageGroupPattern = &s_PackageGroupPattern
-
-var _PackageGroupPatternPrefix = &s_PackageGroupPatternPrefix
-
-var PackageGroupReference = &sPackageGroupReference
-var PackageGroupReference_arn = &sPackageGroupReference_arn
-var PackageGroupReference_pattern = &sPackageGroupReference_pattern
-
-var PackageGroupSummary = &sPackageGroupSummary
-var PackageGroupSummary_arn = &sPackageGroupSummary_arn
-var PackageGroupSummary_pattern = &sPackageGroupSummary_pattern
-var PackageGroupSummary_domainName = &sPackageGroupSummary_domainName
-var PackageGroupSummary_domainOwner = &sPackageGroupSummary_domainOwner
-var PackageGroupSummary_createdTime = &sPackageGroupSummary_createdTime
-var PackageGroupSummary_contactInfo = &sPackageGroupSummary_contactInfo
-var PackageGroupSummary_description = &sPackageGroupSummary_description
-var PackageGroupSummary_originConfiguration = &sPackageGroupSummary_originConfiguration
-var PackageGroupSummary_parent = &sPackageGroupSummary_parent
-
-var _PackageGroupSummaryList = &s_PackageGroupSummaryList
-var _PackageGroupSummaryList_member = &s_PackageGroupSummaryList_member
-
-var _PackageName = &s_PackageName
-
-var _PackageNamespace = &s_PackageNamespace
-
-var PackageOriginConfiguration = &sPackageOriginConfiguration
-var PackageOriginConfiguration_restrictions = &sPackageOriginConfiguration_restrictions
-
-var PackageOriginRestrictions = &sPackageOriginRestrictions
-var PackageOriginRestrictions_publish = &sPackageOriginRestrictions_publish
-var PackageOriginRestrictions_upstream = &sPackageOriginRestrictions_upstream
-
-var PackageSummary = &sPackageSummary
-var PackageSummary_format = &sPackageSummary_format
-var PackageSummary_namespace = &sPackageSummary_namespace
-var PackageSummary_package = &sPackageSummary_package
-var PackageSummary_originConfiguration = &sPackageSummary_originConfiguration
-
-var _PackageSummaryList = &s_PackageSummaryList
-var _PackageSummaryList_member = &s_PackageSummaryList_member
-
-var _PackageVersion = &s_PackageVersion
-
-var PackageVersionDescription = &sPackageVersionDescription
-var PackageVersionDescription_format = &sPackageVersionDescription_format
-var PackageVersionDescription_namespace = &sPackageVersionDescription_namespace
-var PackageVersionDescription_packageName = &sPackageVersionDescription_packageName
-var PackageVersionDescription_displayName = &sPackageVersionDescription_displayName
-var PackageVersionDescription_version = &sPackageVersionDescription_version
-var PackageVersionDescription_summary = &sPackageVersionDescription_summary
-var PackageVersionDescription_homePage = &sPackageVersionDescription_homePage
-var PackageVersionDescription_sourceCodeRepository = &sPackageVersionDescription_sourceCodeRepository
-var PackageVersionDescription_publishedTime = &sPackageVersionDescription_publishedTime
-var PackageVersionDescription_licenses = &sPackageVersionDescription_licenses
-var PackageVersionDescription_revision = &sPackageVersionDescription_revision
-var PackageVersionDescription_status = &sPackageVersionDescription_status
-var PackageVersionDescription_origin = &sPackageVersionDescription_origin
-
-var PackageVersionError = &sPackageVersionError
-var PackageVersionError_errorCode = &sPackageVersionError_errorCode
-var PackageVersionError_errorMessage = &sPackageVersionError_errorMessage
-
-var PackageVersionErrorCode = &sPackageVersionErrorCode
-var PackageVersionErrorCode_ALREADY_EXISTS = &sPackageVersionErrorCode_ALREADY_EXISTS
-var PackageVersionErrorCode_MISMATCHED_REVISION = &sPackageVersionErrorCode_MISMATCHED_REVISION
-var PackageVersionErrorCode_MISMATCHED_STATUS = &sPackageVersionErrorCode_MISMATCHED_STATUS
-var PackageVersionErrorCode_NOT_ALLOWED = &sPackageVersionErrorCode_NOT_ALLOWED
-var PackageVersionErrorCode_NOT_FOUND = &sPackageVersionErrorCode_NOT_FOUND
-var PackageVersionErrorCode_SKIPPED = &sPackageVersionErrorCode_SKIPPED
-
-var _PackageVersionErrorMap = &s_PackageVersionErrorMap
-var _PackageVersionErrorMap_key = &s_PackageVersionErrorMap_key
-var _PackageVersionErrorMap_value = &s_PackageVersionErrorMap_value
-
-var _PackageVersionList = &s_PackageVersionList
-var _PackageVersionList_member = &s_PackageVersionList_member
-
-var PackageVersionOrigin = &sPackageVersionOrigin
-var PackageVersionOrigin_domainEntryPoint = &sPackageVersionOrigin_domainEntryPoint
-var PackageVersionOrigin_originType = &sPackageVersionOrigin_originType
-
-var PackageVersionOriginType = &sPackageVersionOriginType
-var PackageVersionOriginType_INTERNAL = &sPackageVersionOriginType_INTERNAL
-var PackageVersionOriginType_EXTERNAL = &sPackageVersionOriginType_EXTERNAL
-var PackageVersionOriginType_UNKNOWN = &sPackageVersionOriginType_UNKNOWN
-
-var _PackageVersionRevision = &s_PackageVersionRevision
-
-var _PackageVersionRevisionMap = &s_PackageVersionRevisionMap
-var _PackageVersionRevisionMap_key = &s_PackageVersionRevisionMap_key
-var _PackageVersionRevisionMap_value = &s_PackageVersionRevisionMap_value
-
-var PackageVersionSortType = &sPackageVersionSortType
-var PackageVersionSortType_PUBLISHED_TIME = &sPackageVersionSortType_PUBLISHED_TIME
-
-var PackageVersionStatus = &sPackageVersionStatus
-var PackageVersionStatus_PUBLISHED = &sPackageVersionStatus_PUBLISHED
-var PackageVersionStatus_UNFINISHED = &sPackageVersionStatus_UNFINISHED
-var PackageVersionStatus_UNLISTED = &sPackageVersionStatus_UNLISTED
-var PackageVersionStatus_ARCHIVED = &sPackageVersionStatus_ARCHIVED
-var PackageVersionStatus_DISPOSED = &sPackageVersionStatus_DISPOSED
-var PackageVersionStatus_DELETED = &sPackageVersionStatus_DELETED
-
-var PackageVersionSummary = &sPackageVersionSummary
-var PackageVersionSummary_version = &sPackageVersionSummary_version
-var PackageVersionSummary_revision = &sPackageVersionSummary_revision
-var PackageVersionSummary_status = &sPackageVersionSummary_status
-var PackageVersionSummary_origin = &sPackageVersionSummary_origin
-
-var _PackageVersionSummaryList = &s_PackageVersionSummaryList
-var _PackageVersionSummaryList_member = &s_PackageVersionSummaryList_member
-
-var _PaginationToken = &s_PaginationToken
-
-var _PolicyDocument = &s_PolicyDocument
-
-var _PolicyRevision = &s_PolicyRevision
-
-var RepositoryDescription = &sRepositoryDescription
-var RepositoryDescription_name = &sRepositoryDescription_name
-var RepositoryDescription_administratorAccount = &sRepositoryDescription_administratorAccount
-var RepositoryDescription_domainName = &sRepositoryDescription_domainName
-var RepositoryDescription_domainOwner = &sRepositoryDescription_domainOwner
-var RepositoryDescription_arn = &sRepositoryDescription_arn
-var RepositoryDescription_description = &sRepositoryDescription_description
-var RepositoryDescription_upstreams = &sRepositoryDescription_upstreams
-var RepositoryDescription_externalConnections = &sRepositoryDescription_externalConnections
-var RepositoryDescription_createdTime = &sRepositoryDescription_createdTime
-
-var RepositoryExternalConnectionInfo = &sRepositoryExternalConnectionInfo
-var RepositoryExternalConnectionInfo_externalConnectionName = &sRepositoryExternalConnectionInfo_externalConnectionName
-var RepositoryExternalConnectionInfo_packageFormat = &sRepositoryExternalConnectionInfo_packageFormat
-var RepositoryExternalConnectionInfo_status = &sRepositoryExternalConnectionInfo_status
-
-var _RepositoryExternalConnectionInfoList = &s_RepositoryExternalConnectionInfoList
-var _RepositoryExternalConnectionInfoList_member = &s_RepositoryExternalConnectionInfoList_member
-
-var _RepositoryName = &s_RepositoryName
-
-var _RepositoryNameList = &s_RepositoryNameList
-var _RepositoryNameList_member = &s_RepositoryNameList_member
-
-var RepositorySummary = &sRepositorySummary
-var RepositorySummary_name = &sRepositorySummary_name
-var RepositorySummary_administratorAccount = &sRepositorySummary_administratorAccount
-var RepositorySummary_domainName = &sRepositorySummary_domainName
-var RepositorySummary_domainOwner = &sRepositorySummary_domainOwner
-var RepositorySummary_arn = &sRepositorySummary_arn
-var RepositorySummary_description = &sRepositorySummary_description
-var RepositorySummary_createdTime = &sRepositorySummary_createdTime
-
-var _RepositorySummaryList = &s_RepositorySummaryList
-var _RepositorySummaryList_member = &s_RepositorySummaryList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var ResourcePolicy = &sResourcePolicy
-var ResourcePolicy_resourceArn = &sResourcePolicy_resourceArn
-var ResourcePolicy_revision = &sResourcePolicy_revision
-var ResourcePolicy_document = &sResourcePolicy_document
-
-var ResourceType = &sResourceType
-var ResourceType_DOMAIN = &sResourceType_DOMAIN
-var ResourceType_REPOSITORY = &sResourceType_REPOSITORY
-var ResourceType_PACKAGE = &sResourceType_PACKAGE
-var ResourceType_PACKAGE_VERSION = &sResourceType_PACKAGE_VERSION
-var ResourceType_ASSET = &sResourceType_ASSET
-
-var _RetryAfterSeconds = &s_RetryAfterSeconds
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-
-var _SHA256 = &s_SHA256
-
-var _String = &s_String
-
-var _String255 = &s_String255
-
-var SuccessfulPackageVersionInfo = &sSuccessfulPackageVersionInfo
-var SuccessfulPackageVersionInfo_revision = &sSuccessfulPackageVersionInfo_revision
-var SuccessfulPackageVersionInfo_status = &sSuccessfulPackageVersionInfo_status
-
-var _SuccessfulPackageVersionInfoMap = &s_SuccessfulPackageVersionInfoMap
-var _SuccessfulPackageVersionInfoMap_key = &s_SuccessfulPackageVersionInfoMap_key
-var _SuccessfulPackageVersionInfoMap_value = &s_SuccessfulPackageVersionInfoMap_value
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _Timestamp = &s_Timestamp
-
-var UpstreamRepository = &sUpstreamRepository
-var UpstreamRepository_repositoryName = &sUpstreamRepository_repositoryName
-
-var UpstreamRepositoryInfo = &sUpstreamRepositoryInfo
-var UpstreamRepositoryInfo_repositoryName = &sUpstreamRepositoryInfo_repositoryName
-
-var _UpstreamRepositoryInfoList = &s_UpstreamRepositoryInfoList
-var _UpstreamRepositoryInfoList_member = &s_UpstreamRepositoryInfoList_member
-
-var _UpstreamRepositoryList = &s_UpstreamRepositoryList
-var _UpstreamRepositoryList_member = &s_UpstreamRepositoryList_member
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_ENCRYPTION_KEY_ERROR = &sValidationExceptionReason_ENCRYPTION_KEY_ERROR
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var AssociateExternalConnectionRequest = &sAssociateExternalConnectionRequest
-var AssociateExternalConnectionRequest_domain = &sAssociateExternalConnectionRequest_domain
-var AssociateExternalConnectionRequest_domainOwner = &sAssociateExternalConnectionRequest_domainOwner
-var AssociateExternalConnectionRequest_repository = &sAssociateExternalConnectionRequest_repository
-var AssociateExternalConnectionRequest_externalConnection = &sAssociateExternalConnectionRequest_externalConnection
-
-var AssociateExternalConnectionResult = &sAssociateExternalConnectionResult
-var AssociateExternalConnectionResult_repository = &sAssociateExternalConnectionResult_repository
-
-var CopyPackageVersionsRequest = &sCopyPackageVersionsRequest
-var CopyPackageVersionsRequest_domain = &sCopyPackageVersionsRequest_domain
-var CopyPackageVersionsRequest_domainOwner = &sCopyPackageVersionsRequest_domainOwner
-var CopyPackageVersionsRequest_sourceRepository = &sCopyPackageVersionsRequest_sourceRepository
-var CopyPackageVersionsRequest_destinationRepository = &sCopyPackageVersionsRequest_destinationRepository
-var CopyPackageVersionsRequest_format = &sCopyPackageVersionsRequest_format
-var CopyPackageVersionsRequest_namespace = &sCopyPackageVersionsRequest_namespace
-var CopyPackageVersionsRequest_package = &sCopyPackageVersionsRequest_package
-var CopyPackageVersionsRequest_versions = &sCopyPackageVersionsRequest_versions
-var CopyPackageVersionsRequest_versionRevisions = &sCopyPackageVersionsRequest_versionRevisions
-var CopyPackageVersionsRequest_allowOverwrite = &sCopyPackageVersionsRequest_allowOverwrite
-var CopyPackageVersionsRequest_includeFromUpstream = &sCopyPackageVersionsRequest_includeFromUpstream
-
-var CopyPackageVersionsResult = &sCopyPackageVersionsResult
-var CopyPackageVersionsResult_successfulVersions = &sCopyPackageVersionsResult_successfulVersions
-var CopyPackageVersionsResult_failedVersions = &sCopyPackageVersionsResult_failedVersions
-
-var CreateDomainRequest = &sCreateDomainRequest
-var CreateDomainRequest_domain = &sCreateDomainRequest_domain
-var CreateDomainRequest_encryptionKey = &sCreateDomainRequest_encryptionKey
-var CreateDomainRequest_tags = &sCreateDomainRequest_tags
-
-var CreateDomainResult = &sCreateDomainResult
-var CreateDomainResult_domain = &sCreateDomainResult_domain
-
-var CreatePackageGroupRequest = &sCreatePackageGroupRequest
-var CreatePackageGroupRequest_domain = &sCreatePackageGroupRequest_domain
-var CreatePackageGroupRequest_domainOwner = &sCreatePackageGroupRequest_domainOwner
-var CreatePackageGroupRequest_packageGroup = &sCreatePackageGroupRequest_packageGroup
-var CreatePackageGroupRequest_contactInfo = &sCreatePackageGroupRequest_contactInfo
-var CreatePackageGroupRequest_description = &sCreatePackageGroupRequest_description
-var CreatePackageGroupRequest_tags = &sCreatePackageGroupRequest_tags
-
-var CreatePackageGroupResult = &sCreatePackageGroupResult
-var CreatePackageGroupResult_packageGroup = &sCreatePackageGroupResult_packageGroup
-
-var CreateRepositoryRequest = &sCreateRepositoryRequest
-var CreateRepositoryRequest_domain = &sCreateRepositoryRequest_domain
-var CreateRepositoryRequest_domainOwner = &sCreateRepositoryRequest_domainOwner
-var CreateRepositoryRequest_repository = &sCreateRepositoryRequest_repository
-var CreateRepositoryRequest_description = &sCreateRepositoryRequest_description
-var CreateRepositoryRequest_upstreams = &sCreateRepositoryRequest_upstreams
-var CreateRepositoryRequest_tags = &sCreateRepositoryRequest_tags
-
-var CreateRepositoryResult = &sCreateRepositoryResult
-var CreateRepositoryResult_repository = &sCreateRepositoryResult_repository
-
-var DeleteDomainRequest = &sDeleteDomainRequest
-var DeleteDomainRequest_domain = &sDeleteDomainRequest_domain
-var DeleteDomainRequest_domainOwner = &sDeleteDomainRequest_domainOwner
-
-var DeleteDomainResult = &sDeleteDomainResult
-var DeleteDomainResult_domain = &sDeleteDomainResult_domain
-
-var DeleteDomainPermissionsPolicyRequest = &sDeleteDomainPermissionsPolicyRequest
-var DeleteDomainPermissionsPolicyRequest_domain = &sDeleteDomainPermissionsPolicyRequest_domain
-var DeleteDomainPermissionsPolicyRequest_domainOwner = &sDeleteDomainPermissionsPolicyRequest_domainOwner
-var DeleteDomainPermissionsPolicyRequest_policyRevision = &sDeleteDomainPermissionsPolicyRequest_policyRevision
-
-var DeleteDomainPermissionsPolicyResult = &sDeleteDomainPermissionsPolicyResult
-var DeleteDomainPermissionsPolicyResult_policy = &sDeleteDomainPermissionsPolicyResult_policy
-
-var DeletePackageGroupRequest = &sDeletePackageGroupRequest
-var DeletePackageGroupRequest_domain = &sDeletePackageGroupRequest_domain
-var DeletePackageGroupRequest_domainOwner = &sDeletePackageGroupRequest_domainOwner
-var DeletePackageGroupRequest_packageGroup = &sDeletePackageGroupRequest_packageGroup
-
-var DeletePackageGroupResult = &sDeletePackageGroupResult
-var DeletePackageGroupResult_packageGroup = &sDeletePackageGroupResult_packageGroup
-
-var DeletePackageRequest = &sDeletePackageRequest
-var DeletePackageRequest_domain = &sDeletePackageRequest_domain
-var DeletePackageRequest_domainOwner = &sDeletePackageRequest_domainOwner
-var DeletePackageRequest_repository = &sDeletePackageRequest_repository
-var DeletePackageRequest_format = &sDeletePackageRequest_format
-var DeletePackageRequest_namespace = &sDeletePackageRequest_namespace
-var DeletePackageRequest_package = &sDeletePackageRequest_package
-
-var DeletePackageResult = &sDeletePackageResult
-var DeletePackageResult_deletedPackage = &sDeletePackageResult_deletedPackage
-
-var DeletePackageVersionsRequest = &sDeletePackageVersionsRequest
-var DeletePackageVersionsRequest_domain = &sDeletePackageVersionsRequest_domain
-var DeletePackageVersionsRequest_domainOwner = &sDeletePackageVersionsRequest_domainOwner
-var DeletePackageVersionsRequest_repository = &sDeletePackageVersionsRequest_repository
-var DeletePackageVersionsRequest_format = &sDeletePackageVersionsRequest_format
-var DeletePackageVersionsRequest_namespace = &sDeletePackageVersionsRequest_namespace
-var DeletePackageVersionsRequest_package = &sDeletePackageVersionsRequest_package
-var DeletePackageVersionsRequest_versions = &sDeletePackageVersionsRequest_versions
-var DeletePackageVersionsRequest_expectedStatus = &sDeletePackageVersionsRequest_expectedStatus
-
-var DeletePackageVersionsResult = &sDeletePackageVersionsResult
-var DeletePackageVersionsResult_successfulVersions = &sDeletePackageVersionsResult_successfulVersions
-var DeletePackageVersionsResult_failedVersions = &sDeletePackageVersionsResult_failedVersions
-
-var DeleteRepositoryRequest = &sDeleteRepositoryRequest
-var DeleteRepositoryRequest_domain = &sDeleteRepositoryRequest_domain
-var DeleteRepositoryRequest_domainOwner = &sDeleteRepositoryRequest_domainOwner
-var DeleteRepositoryRequest_repository = &sDeleteRepositoryRequest_repository
-
-var DeleteRepositoryResult = &sDeleteRepositoryResult
-var DeleteRepositoryResult_repository = &sDeleteRepositoryResult_repository
-
-var DeleteRepositoryPermissionsPolicyRequest = &sDeleteRepositoryPermissionsPolicyRequest
-var DeleteRepositoryPermissionsPolicyRequest_domain = &sDeleteRepositoryPermissionsPolicyRequest_domain
-var DeleteRepositoryPermissionsPolicyRequest_domainOwner = &sDeleteRepositoryPermissionsPolicyRequest_domainOwner
-var DeleteRepositoryPermissionsPolicyRequest_repository = &sDeleteRepositoryPermissionsPolicyRequest_repository
-var DeleteRepositoryPermissionsPolicyRequest_policyRevision = &sDeleteRepositoryPermissionsPolicyRequest_policyRevision
-
-var DeleteRepositoryPermissionsPolicyResult = &sDeleteRepositoryPermissionsPolicyResult
-var DeleteRepositoryPermissionsPolicyResult_policy = &sDeleteRepositoryPermissionsPolicyResult_policy
-
-var DescribeDomainRequest = &sDescribeDomainRequest
-var DescribeDomainRequest_domain = &sDescribeDomainRequest_domain
-var DescribeDomainRequest_domainOwner = &sDescribeDomainRequest_domainOwner
-
-var DescribeDomainResult = &sDescribeDomainResult
-var DescribeDomainResult_domain = &sDescribeDomainResult_domain
-
-var DescribePackageGroupRequest = &sDescribePackageGroupRequest
-var DescribePackageGroupRequest_domain = &sDescribePackageGroupRequest_domain
-var DescribePackageGroupRequest_domainOwner = &sDescribePackageGroupRequest_domainOwner
-var DescribePackageGroupRequest_packageGroup = &sDescribePackageGroupRequest_packageGroup
-
-var DescribePackageGroupResult = &sDescribePackageGroupResult
-var DescribePackageGroupResult_packageGroup = &sDescribePackageGroupResult_packageGroup
-
-var DescribePackageRequest = &sDescribePackageRequest
-var DescribePackageRequest_domain = &sDescribePackageRequest_domain
-var DescribePackageRequest_domainOwner = &sDescribePackageRequest_domainOwner
-var DescribePackageRequest_repository = &sDescribePackageRequest_repository
-var DescribePackageRequest_format = &sDescribePackageRequest_format
-var DescribePackageRequest_namespace = &sDescribePackageRequest_namespace
-var DescribePackageRequest_package = &sDescribePackageRequest_package
-
-var DescribePackageResult = &sDescribePackageResult
-var DescribePackageResult_package = &sDescribePackageResult_package
-
-var DescribePackageVersionRequest = &sDescribePackageVersionRequest
-var DescribePackageVersionRequest_domain = &sDescribePackageVersionRequest_domain
-var DescribePackageVersionRequest_domainOwner = &sDescribePackageVersionRequest_domainOwner
-var DescribePackageVersionRequest_repository = &sDescribePackageVersionRequest_repository
-var DescribePackageVersionRequest_format = &sDescribePackageVersionRequest_format
-var DescribePackageVersionRequest_namespace = &sDescribePackageVersionRequest_namespace
-var DescribePackageVersionRequest_package = &sDescribePackageVersionRequest_package
-var DescribePackageVersionRequest_packageVersion = &sDescribePackageVersionRequest_packageVersion
-
-var DescribePackageVersionResult = &sDescribePackageVersionResult
-var DescribePackageVersionResult_packageVersion = &sDescribePackageVersionResult_packageVersion
-
-var DescribeRepositoryRequest = &sDescribeRepositoryRequest
-var DescribeRepositoryRequest_domain = &sDescribeRepositoryRequest_domain
-var DescribeRepositoryRequest_domainOwner = &sDescribeRepositoryRequest_domainOwner
-var DescribeRepositoryRequest_repository = &sDescribeRepositoryRequest_repository
-
-var DescribeRepositoryResult = &sDescribeRepositoryResult
-var DescribeRepositoryResult_repository = &sDescribeRepositoryResult_repository
-
-var DisassociateExternalConnectionRequest = &sDisassociateExternalConnectionRequest
-var DisassociateExternalConnectionRequest_domain = &sDisassociateExternalConnectionRequest_domain
-var DisassociateExternalConnectionRequest_domainOwner = &sDisassociateExternalConnectionRequest_domainOwner
-var DisassociateExternalConnectionRequest_repository = &sDisassociateExternalConnectionRequest_repository
-var DisassociateExternalConnectionRequest_externalConnection = &sDisassociateExternalConnectionRequest_externalConnection
-
-var DisassociateExternalConnectionResult = &sDisassociateExternalConnectionResult
-var DisassociateExternalConnectionResult_repository = &sDisassociateExternalConnectionResult_repository
-
-var DisposePackageVersionsRequest = &sDisposePackageVersionsRequest
-var DisposePackageVersionsRequest_domain = &sDisposePackageVersionsRequest_domain
-var DisposePackageVersionsRequest_domainOwner = &sDisposePackageVersionsRequest_domainOwner
-var DisposePackageVersionsRequest_repository = &sDisposePackageVersionsRequest_repository
-var DisposePackageVersionsRequest_format = &sDisposePackageVersionsRequest_format
-var DisposePackageVersionsRequest_namespace = &sDisposePackageVersionsRequest_namespace
-var DisposePackageVersionsRequest_package = &sDisposePackageVersionsRequest_package
-var DisposePackageVersionsRequest_versions = &sDisposePackageVersionsRequest_versions
-var DisposePackageVersionsRequest_versionRevisions = &sDisposePackageVersionsRequest_versionRevisions
-var DisposePackageVersionsRequest_expectedStatus = &sDisposePackageVersionsRequest_expectedStatus
-
-var DisposePackageVersionsResult = &sDisposePackageVersionsResult
-var DisposePackageVersionsResult_successfulVersions = &sDisposePackageVersionsResult_successfulVersions
-var DisposePackageVersionsResult_failedVersions = &sDisposePackageVersionsResult_failedVersions
-
-var GetAssociatedPackageGroupRequest = &sGetAssociatedPackageGroupRequest
-var GetAssociatedPackageGroupRequest_domain = &sGetAssociatedPackageGroupRequest_domain
-var GetAssociatedPackageGroupRequest_domainOwner = &sGetAssociatedPackageGroupRequest_domainOwner
-var GetAssociatedPackageGroupRequest_format = &sGetAssociatedPackageGroupRequest_format
-var GetAssociatedPackageGroupRequest_namespace = &sGetAssociatedPackageGroupRequest_namespace
-var GetAssociatedPackageGroupRequest_package = &sGetAssociatedPackageGroupRequest_package
-
-var GetAssociatedPackageGroupResult = &sGetAssociatedPackageGroupResult
-var GetAssociatedPackageGroupResult_packageGroup = &sGetAssociatedPackageGroupResult_packageGroup
-var GetAssociatedPackageGroupResult_associationType = &sGetAssociatedPackageGroupResult_associationType
-
-var GetAuthorizationTokenRequest = &sGetAuthorizationTokenRequest
-var GetAuthorizationTokenRequest_domain = &sGetAuthorizationTokenRequest_domain
-var GetAuthorizationTokenRequest_domainOwner = &sGetAuthorizationTokenRequest_domainOwner
-var GetAuthorizationTokenRequest_durationSeconds = &sGetAuthorizationTokenRequest_durationSeconds
-
-var GetAuthorizationTokenResult = &sGetAuthorizationTokenResult
-var GetAuthorizationTokenResult_authorizationToken = &sGetAuthorizationTokenResult_authorizationToken
-var GetAuthorizationTokenResult_expiration = &sGetAuthorizationTokenResult_expiration
-
-var GetDomainPermissionsPolicyRequest = &sGetDomainPermissionsPolicyRequest
-var GetDomainPermissionsPolicyRequest_domain = &sGetDomainPermissionsPolicyRequest_domain
-var GetDomainPermissionsPolicyRequest_domainOwner = &sGetDomainPermissionsPolicyRequest_domainOwner
-
-var GetDomainPermissionsPolicyResult = &sGetDomainPermissionsPolicyResult
-var GetDomainPermissionsPolicyResult_policy = &sGetDomainPermissionsPolicyResult_policy
-
-var GetPackageVersionAssetRequest = &sGetPackageVersionAssetRequest
-var GetPackageVersionAssetRequest_domain = &sGetPackageVersionAssetRequest_domain
-var GetPackageVersionAssetRequest_domainOwner = &sGetPackageVersionAssetRequest_domainOwner
-var GetPackageVersionAssetRequest_repository = &sGetPackageVersionAssetRequest_repository
-var GetPackageVersionAssetRequest_format = &sGetPackageVersionAssetRequest_format
-var GetPackageVersionAssetRequest_namespace = &sGetPackageVersionAssetRequest_namespace
-var GetPackageVersionAssetRequest_package = &sGetPackageVersionAssetRequest_package
-var GetPackageVersionAssetRequest_packageVersion = &sGetPackageVersionAssetRequest_packageVersion
-var GetPackageVersionAssetRequest_asset = &sGetPackageVersionAssetRequest_asset
-var GetPackageVersionAssetRequest_packageVersionRevision = &sGetPackageVersionAssetRequest_packageVersionRevision
-
-var GetPackageVersionAssetResult = &sGetPackageVersionAssetResult
-var GetPackageVersionAssetResult_asset = &sGetPackageVersionAssetResult_asset
-var GetPackageVersionAssetResult_assetName = &sGetPackageVersionAssetResult_assetName
-var GetPackageVersionAssetResult_packageVersion = &sGetPackageVersionAssetResult_packageVersion
-var GetPackageVersionAssetResult_packageVersionRevision = &sGetPackageVersionAssetResult_packageVersionRevision
-
-var GetPackageVersionReadmeRequest = &sGetPackageVersionReadmeRequest
-var GetPackageVersionReadmeRequest_domain = &sGetPackageVersionReadmeRequest_domain
-var GetPackageVersionReadmeRequest_domainOwner = &sGetPackageVersionReadmeRequest_domainOwner
-var GetPackageVersionReadmeRequest_repository = &sGetPackageVersionReadmeRequest_repository
-var GetPackageVersionReadmeRequest_format = &sGetPackageVersionReadmeRequest_format
-var GetPackageVersionReadmeRequest_namespace = &sGetPackageVersionReadmeRequest_namespace
-var GetPackageVersionReadmeRequest_package = &sGetPackageVersionReadmeRequest_package
-var GetPackageVersionReadmeRequest_packageVersion = &sGetPackageVersionReadmeRequest_packageVersion
-
-var GetPackageVersionReadmeResult = &sGetPackageVersionReadmeResult
-var GetPackageVersionReadmeResult_format = &sGetPackageVersionReadmeResult_format
-var GetPackageVersionReadmeResult_namespace = &sGetPackageVersionReadmeResult_namespace
-var GetPackageVersionReadmeResult_package = &sGetPackageVersionReadmeResult_package
-var GetPackageVersionReadmeResult_version = &sGetPackageVersionReadmeResult_version
-var GetPackageVersionReadmeResult_versionRevision = &sGetPackageVersionReadmeResult_versionRevision
-var GetPackageVersionReadmeResult_readme = &sGetPackageVersionReadmeResult_readme
-
-var GetRepositoryEndpointRequest = &sGetRepositoryEndpointRequest
-var GetRepositoryEndpointRequest_domain = &sGetRepositoryEndpointRequest_domain
-var GetRepositoryEndpointRequest_domainOwner = &sGetRepositoryEndpointRequest_domainOwner
-var GetRepositoryEndpointRequest_repository = &sGetRepositoryEndpointRequest_repository
-var GetRepositoryEndpointRequest_format = &sGetRepositoryEndpointRequest_format
-var GetRepositoryEndpointRequest_endpointType = &sGetRepositoryEndpointRequest_endpointType
-
-var GetRepositoryEndpointResult = &sGetRepositoryEndpointResult
-var GetRepositoryEndpointResult_repositoryEndpoint = &sGetRepositoryEndpointResult_repositoryEndpoint
-
-var GetRepositoryPermissionsPolicyRequest = &sGetRepositoryPermissionsPolicyRequest
-var GetRepositoryPermissionsPolicyRequest_domain = &sGetRepositoryPermissionsPolicyRequest_domain
-var GetRepositoryPermissionsPolicyRequest_domainOwner = &sGetRepositoryPermissionsPolicyRequest_domainOwner
-var GetRepositoryPermissionsPolicyRequest_repository = &sGetRepositoryPermissionsPolicyRequest_repository
-
-var GetRepositoryPermissionsPolicyResult = &sGetRepositoryPermissionsPolicyResult
-var GetRepositoryPermissionsPolicyResult_policy = &sGetRepositoryPermissionsPolicyResult_policy
-
-var ListAllowedRepositoriesForGroupRequest = &sListAllowedRepositoriesForGroupRequest
-var ListAllowedRepositoriesForGroupRequest_domain = &sListAllowedRepositoriesForGroupRequest_domain
-var ListAllowedRepositoriesForGroupRequest_domainOwner = &sListAllowedRepositoriesForGroupRequest_domainOwner
-var ListAllowedRepositoriesForGroupRequest_packageGroup = &sListAllowedRepositoriesForGroupRequest_packageGroup
-var ListAllowedRepositoriesForGroupRequest_originRestrictionType = &sListAllowedRepositoriesForGroupRequest_originRestrictionType
-var ListAllowedRepositoriesForGroupRequest_maxResults = &sListAllowedRepositoriesForGroupRequest_maxResults
-var ListAllowedRepositoriesForGroupRequest_nextToken = &sListAllowedRepositoriesForGroupRequest_nextToken
-
-var ListAllowedRepositoriesForGroupResult = &sListAllowedRepositoriesForGroupResult
-var ListAllowedRepositoriesForGroupResult_allowedRepositories = &sListAllowedRepositoriesForGroupResult_allowedRepositories
-var ListAllowedRepositoriesForGroupResult_nextToken = &sListAllowedRepositoriesForGroupResult_nextToken
-
-var ListAssociatedPackagesRequest = &sListAssociatedPackagesRequest
-var ListAssociatedPackagesRequest_domain = &sListAssociatedPackagesRequest_domain
-var ListAssociatedPackagesRequest_domainOwner = &sListAssociatedPackagesRequest_domainOwner
-var ListAssociatedPackagesRequest_packageGroup = &sListAssociatedPackagesRequest_packageGroup
-var ListAssociatedPackagesRequest_maxResults = &sListAssociatedPackagesRequest_maxResults
-var ListAssociatedPackagesRequest_nextToken = &sListAssociatedPackagesRequest_nextToken
-var ListAssociatedPackagesRequest_preview = &sListAssociatedPackagesRequest_preview
-
-var ListAssociatedPackagesResult = &sListAssociatedPackagesResult
-var ListAssociatedPackagesResult_packages = &sListAssociatedPackagesResult_packages
-var ListAssociatedPackagesResult_nextToken = &sListAssociatedPackagesResult_nextToken
-
-var ListDomainsRequest = &sListDomainsRequest
-var ListDomainsRequest_maxResults = &sListDomainsRequest_maxResults
-var ListDomainsRequest_nextToken = &sListDomainsRequest_nextToken
-
-var ListDomainsResult = &sListDomainsResult
-var ListDomainsResult_domains = &sListDomainsResult_domains
-var ListDomainsResult_nextToken = &sListDomainsResult_nextToken
-
-var ListPackageGroupsRequest = &sListPackageGroupsRequest
-var ListPackageGroupsRequest_domain = &sListPackageGroupsRequest_domain
-var ListPackageGroupsRequest_domainOwner = &sListPackageGroupsRequest_domainOwner
-var ListPackageGroupsRequest_maxResults = &sListPackageGroupsRequest_maxResults
-var ListPackageGroupsRequest_nextToken = &sListPackageGroupsRequest_nextToken
-var ListPackageGroupsRequest_prefix = &sListPackageGroupsRequest_prefix
-
-var ListPackageGroupsResult = &sListPackageGroupsResult
-var ListPackageGroupsResult_packageGroups = &sListPackageGroupsResult_packageGroups
-var ListPackageGroupsResult_nextToken = &sListPackageGroupsResult_nextToken
-
-var ListPackagesRequest = &sListPackagesRequest
-var ListPackagesRequest_domain = &sListPackagesRequest_domain
-var ListPackagesRequest_domainOwner = &sListPackagesRequest_domainOwner
-var ListPackagesRequest_repository = &sListPackagesRequest_repository
-var ListPackagesRequest_format = &sListPackagesRequest_format
-var ListPackagesRequest_namespace = &sListPackagesRequest_namespace
-var ListPackagesRequest_packagePrefix = &sListPackagesRequest_packagePrefix
-var ListPackagesRequest_maxResults = &sListPackagesRequest_maxResults
-var ListPackagesRequest_nextToken = &sListPackagesRequest_nextToken
-var ListPackagesRequest_publish = &sListPackagesRequest_publish
-var ListPackagesRequest_upstream = &sListPackagesRequest_upstream
-
-var ListPackagesResult = &sListPackagesResult
-var ListPackagesResult_packages = &sListPackagesResult_packages
-var ListPackagesResult_nextToken = &sListPackagesResult_nextToken
-
-var ListPackageVersionAssetsRequest = &sListPackageVersionAssetsRequest
-var ListPackageVersionAssetsRequest_domain = &sListPackageVersionAssetsRequest_domain
-var ListPackageVersionAssetsRequest_domainOwner = &sListPackageVersionAssetsRequest_domainOwner
-var ListPackageVersionAssetsRequest_repository = &sListPackageVersionAssetsRequest_repository
-var ListPackageVersionAssetsRequest_format = &sListPackageVersionAssetsRequest_format
-var ListPackageVersionAssetsRequest_namespace = &sListPackageVersionAssetsRequest_namespace
-var ListPackageVersionAssetsRequest_package = &sListPackageVersionAssetsRequest_package
-var ListPackageVersionAssetsRequest_packageVersion = &sListPackageVersionAssetsRequest_packageVersion
-var ListPackageVersionAssetsRequest_maxResults = &sListPackageVersionAssetsRequest_maxResults
-var ListPackageVersionAssetsRequest_nextToken = &sListPackageVersionAssetsRequest_nextToken
-
-var ListPackageVersionAssetsResult = &sListPackageVersionAssetsResult
-var ListPackageVersionAssetsResult_format = &sListPackageVersionAssetsResult_format
-var ListPackageVersionAssetsResult_namespace = &sListPackageVersionAssetsResult_namespace
-var ListPackageVersionAssetsResult_package = &sListPackageVersionAssetsResult_package
-var ListPackageVersionAssetsResult_version = &sListPackageVersionAssetsResult_version
-var ListPackageVersionAssetsResult_versionRevision = &sListPackageVersionAssetsResult_versionRevision
-var ListPackageVersionAssetsResult_nextToken = &sListPackageVersionAssetsResult_nextToken
-var ListPackageVersionAssetsResult_assets = &sListPackageVersionAssetsResult_assets
-
-var ListPackageVersionDependenciesRequest = &sListPackageVersionDependenciesRequest
-var ListPackageVersionDependenciesRequest_domain = &sListPackageVersionDependenciesRequest_domain
-var ListPackageVersionDependenciesRequest_domainOwner = &sListPackageVersionDependenciesRequest_domainOwner
-var ListPackageVersionDependenciesRequest_repository = &sListPackageVersionDependenciesRequest_repository
-var ListPackageVersionDependenciesRequest_format = &sListPackageVersionDependenciesRequest_format
-var ListPackageVersionDependenciesRequest_namespace = &sListPackageVersionDependenciesRequest_namespace
-var ListPackageVersionDependenciesRequest_package = &sListPackageVersionDependenciesRequest_package
-var ListPackageVersionDependenciesRequest_packageVersion = &sListPackageVersionDependenciesRequest_packageVersion
-var ListPackageVersionDependenciesRequest_nextToken = &sListPackageVersionDependenciesRequest_nextToken
-
-var ListPackageVersionDependenciesResult = &sListPackageVersionDependenciesResult
-var ListPackageVersionDependenciesResult_format = &sListPackageVersionDependenciesResult_format
-var ListPackageVersionDependenciesResult_namespace = &sListPackageVersionDependenciesResult_namespace
-var ListPackageVersionDependenciesResult_package = &sListPackageVersionDependenciesResult_package
-var ListPackageVersionDependenciesResult_version = &sListPackageVersionDependenciesResult_version
-var ListPackageVersionDependenciesResult_versionRevision = &sListPackageVersionDependenciesResult_versionRevision
-var ListPackageVersionDependenciesResult_nextToken = &sListPackageVersionDependenciesResult_nextToken
-var ListPackageVersionDependenciesResult_dependencies = &sListPackageVersionDependenciesResult_dependencies
-
-var ListPackageVersionsRequest = &sListPackageVersionsRequest
-var ListPackageVersionsRequest_domain = &sListPackageVersionsRequest_domain
-var ListPackageVersionsRequest_domainOwner = &sListPackageVersionsRequest_domainOwner
-var ListPackageVersionsRequest_repository = &sListPackageVersionsRequest_repository
-var ListPackageVersionsRequest_format = &sListPackageVersionsRequest_format
-var ListPackageVersionsRequest_namespace = &sListPackageVersionsRequest_namespace
-var ListPackageVersionsRequest_package = &sListPackageVersionsRequest_package
-var ListPackageVersionsRequest_status = &sListPackageVersionsRequest_status
-var ListPackageVersionsRequest_sortBy = &sListPackageVersionsRequest_sortBy
-var ListPackageVersionsRequest_maxResults = &sListPackageVersionsRequest_maxResults
-var ListPackageVersionsRequest_nextToken = &sListPackageVersionsRequest_nextToken
-var ListPackageVersionsRequest_originType = &sListPackageVersionsRequest_originType
-
-var ListPackageVersionsResult = &sListPackageVersionsResult
-var ListPackageVersionsResult_defaultDisplayVersion = &sListPackageVersionsResult_defaultDisplayVersion
-var ListPackageVersionsResult_format = &sListPackageVersionsResult_format
-var ListPackageVersionsResult_namespace = &sListPackageVersionsResult_namespace
-var ListPackageVersionsResult_package = &sListPackageVersionsResult_package
-var ListPackageVersionsResult_versions = &sListPackageVersionsResult_versions
-var ListPackageVersionsResult_nextToken = &sListPackageVersionsResult_nextToken
-
-var ListRepositoriesInDomainRequest = &sListRepositoriesInDomainRequest
-var ListRepositoriesInDomainRequest_domain = &sListRepositoriesInDomainRequest_domain
-var ListRepositoriesInDomainRequest_domainOwner = &sListRepositoriesInDomainRequest_domainOwner
-var ListRepositoriesInDomainRequest_administratorAccount = &sListRepositoriesInDomainRequest_administratorAccount
-var ListRepositoriesInDomainRequest_repositoryPrefix = &sListRepositoriesInDomainRequest_repositoryPrefix
-var ListRepositoriesInDomainRequest_maxResults = &sListRepositoriesInDomainRequest_maxResults
-var ListRepositoriesInDomainRequest_nextToken = &sListRepositoriesInDomainRequest_nextToken
-
-var ListRepositoriesInDomainResult = &sListRepositoriesInDomainResult
-var ListRepositoriesInDomainResult_repositories = &sListRepositoriesInDomainResult_repositories
-var ListRepositoriesInDomainResult_nextToken = &sListRepositoriesInDomainResult_nextToken
-
-var ListRepositoriesRequest = &sListRepositoriesRequest
-var ListRepositoriesRequest_repositoryPrefix = &sListRepositoriesRequest_repositoryPrefix
-var ListRepositoriesRequest_maxResults = &sListRepositoriesRequest_maxResults
-var ListRepositoriesRequest_nextToken = &sListRepositoriesRequest_nextToken
-
-var ListRepositoriesResult = &sListRepositoriesResult
-var ListRepositoriesResult_repositories = &sListRepositoriesResult_repositories
-var ListRepositoriesResult_nextToken = &sListRepositoriesResult_nextToken
-
-var ListSubPackageGroupsRequest = &sListSubPackageGroupsRequest
-var ListSubPackageGroupsRequest_domain = &sListSubPackageGroupsRequest_domain
-var ListSubPackageGroupsRequest_domainOwner = &sListSubPackageGroupsRequest_domainOwner
-var ListSubPackageGroupsRequest_packageGroup = &sListSubPackageGroupsRequest_packageGroup
-var ListSubPackageGroupsRequest_maxResults = &sListSubPackageGroupsRequest_maxResults
-var ListSubPackageGroupsRequest_nextToken = &sListSubPackageGroupsRequest_nextToken
-
-var ListSubPackageGroupsResult = &sListSubPackageGroupsResult
-var ListSubPackageGroupsResult_packageGroups = &sListSubPackageGroupsResult_packageGroups
-var ListSubPackageGroupsResult_nextToken = &sListSubPackageGroupsResult_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResult = &sListTagsForResourceResult
-var ListTagsForResourceResult_tags = &sListTagsForResourceResult_tags
-
-var PublishPackageVersionRequest = &sPublishPackageVersionRequest
-var PublishPackageVersionRequest_domain = &sPublishPackageVersionRequest_domain
-var PublishPackageVersionRequest_domainOwner = &sPublishPackageVersionRequest_domainOwner
-var PublishPackageVersionRequest_repository = &sPublishPackageVersionRequest_repository
-var PublishPackageVersionRequest_format = &sPublishPackageVersionRequest_format
-var PublishPackageVersionRequest_namespace = &sPublishPackageVersionRequest_namespace
-var PublishPackageVersionRequest_package = &sPublishPackageVersionRequest_package
-var PublishPackageVersionRequest_packageVersion = &sPublishPackageVersionRequest_packageVersion
-var PublishPackageVersionRequest_assetContent = &sPublishPackageVersionRequest_assetContent
-var PublishPackageVersionRequest_assetName = &sPublishPackageVersionRequest_assetName
-var PublishPackageVersionRequest_assetSHA256 = &sPublishPackageVersionRequest_assetSHA256
-var PublishPackageVersionRequest_unfinished = &sPublishPackageVersionRequest_unfinished
-
-var PublishPackageVersionResult = &sPublishPackageVersionResult
-var PublishPackageVersionResult_format = &sPublishPackageVersionResult_format
-var PublishPackageVersionResult_namespace = &sPublishPackageVersionResult_namespace
-var PublishPackageVersionResult_package = &sPublishPackageVersionResult_package
-var PublishPackageVersionResult_version = &sPublishPackageVersionResult_version
-var PublishPackageVersionResult_versionRevision = &sPublishPackageVersionResult_versionRevision
-var PublishPackageVersionResult_status = &sPublishPackageVersionResult_status
-var PublishPackageVersionResult_asset = &sPublishPackageVersionResult_asset
-
-var PutDomainPermissionsPolicyRequest = &sPutDomainPermissionsPolicyRequest
-var PutDomainPermissionsPolicyRequest_domain = &sPutDomainPermissionsPolicyRequest_domain
-var PutDomainPermissionsPolicyRequest_domainOwner = &sPutDomainPermissionsPolicyRequest_domainOwner
-var PutDomainPermissionsPolicyRequest_policyRevision = &sPutDomainPermissionsPolicyRequest_policyRevision
-var PutDomainPermissionsPolicyRequest_policyDocument = &sPutDomainPermissionsPolicyRequest_policyDocument
-
-var PutDomainPermissionsPolicyResult = &sPutDomainPermissionsPolicyResult
-var PutDomainPermissionsPolicyResult_policy = &sPutDomainPermissionsPolicyResult_policy
-
-var PutPackageOriginConfigurationRequest = &sPutPackageOriginConfigurationRequest
-var PutPackageOriginConfigurationRequest_domain = &sPutPackageOriginConfigurationRequest_domain
-var PutPackageOriginConfigurationRequest_domainOwner = &sPutPackageOriginConfigurationRequest_domainOwner
-var PutPackageOriginConfigurationRequest_repository = &sPutPackageOriginConfigurationRequest_repository
-var PutPackageOriginConfigurationRequest_format = &sPutPackageOriginConfigurationRequest_format
-var PutPackageOriginConfigurationRequest_namespace = &sPutPackageOriginConfigurationRequest_namespace
-var PutPackageOriginConfigurationRequest_package = &sPutPackageOriginConfigurationRequest_package
-var PutPackageOriginConfigurationRequest_restrictions = &sPutPackageOriginConfigurationRequest_restrictions
-
-var PutPackageOriginConfigurationResult = &sPutPackageOriginConfigurationResult
-var PutPackageOriginConfigurationResult_originConfiguration = &sPutPackageOriginConfigurationResult_originConfiguration
-
-var PutRepositoryPermissionsPolicyRequest = &sPutRepositoryPermissionsPolicyRequest
-var PutRepositoryPermissionsPolicyRequest_domain = &sPutRepositoryPermissionsPolicyRequest_domain
-var PutRepositoryPermissionsPolicyRequest_domainOwner = &sPutRepositoryPermissionsPolicyRequest_domainOwner
-var PutRepositoryPermissionsPolicyRequest_repository = &sPutRepositoryPermissionsPolicyRequest_repository
-var PutRepositoryPermissionsPolicyRequest_policyRevision = &sPutRepositoryPermissionsPolicyRequest_policyRevision
-var PutRepositoryPermissionsPolicyRequest_policyDocument = &sPutRepositoryPermissionsPolicyRequest_policyDocument
-
-var PutRepositoryPermissionsPolicyResult = &sPutRepositoryPermissionsPolicyResult
-var PutRepositoryPermissionsPolicyResult_policy = &sPutRepositoryPermissionsPolicyResult_policy
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResult = &sTagResourceResult
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResult = &sUntagResourceResult
-
-var UpdatePackageGroupRequest = &sUpdatePackageGroupRequest
-var UpdatePackageGroupRequest_domain = &sUpdatePackageGroupRequest_domain
-var UpdatePackageGroupRequest_domainOwner = &sUpdatePackageGroupRequest_domainOwner
-var UpdatePackageGroupRequest_packageGroup = &sUpdatePackageGroupRequest_packageGroup
-var UpdatePackageGroupRequest_contactInfo = &sUpdatePackageGroupRequest_contactInfo
-var UpdatePackageGroupRequest_description = &sUpdatePackageGroupRequest_description
-
-var UpdatePackageGroupOriginConfigurationRequest = &sUpdatePackageGroupOriginConfigurationRequest
-var UpdatePackageGroupOriginConfigurationRequest_domain = &sUpdatePackageGroupOriginConfigurationRequest_domain
-var UpdatePackageGroupOriginConfigurationRequest_domainOwner = &sUpdatePackageGroupOriginConfigurationRequest_domainOwner
-var UpdatePackageGroupOriginConfigurationRequest_packageGroup = &sUpdatePackageGroupOriginConfigurationRequest_packageGroup
-var UpdatePackageGroupOriginConfigurationRequest_restrictions = &sUpdatePackageGroupOriginConfigurationRequest_restrictions
-var UpdatePackageGroupOriginConfigurationRequest_addAllowedRepositories = &sUpdatePackageGroupOriginConfigurationRequest_addAllowedRepositories
-var UpdatePackageGroupOriginConfigurationRequest_removeAllowedRepositories = &sUpdatePackageGroupOriginConfigurationRequest_removeAllowedRepositories
-
-var UpdatePackageGroupOriginConfigurationResult = &sUpdatePackageGroupOriginConfigurationResult
-var UpdatePackageGroupOriginConfigurationResult_packageGroup = &sUpdatePackageGroupOriginConfigurationResult_packageGroup
-var UpdatePackageGroupOriginConfigurationResult_allowedRepositoryUpdates = &sUpdatePackageGroupOriginConfigurationResult_allowedRepositoryUpdates
-
-var UpdatePackageGroupResult = &sUpdatePackageGroupResult
-var UpdatePackageGroupResult_packageGroup = &sUpdatePackageGroupResult_packageGroup
-
-var UpdatePackageVersionsStatusRequest = &sUpdatePackageVersionsStatusRequest
-var UpdatePackageVersionsStatusRequest_domain = &sUpdatePackageVersionsStatusRequest_domain
-var UpdatePackageVersionsStatusRequest_domainOwner = &sUpdatePackageVersionsStatusRequest_domainOwner
-var UpdatePackageVersionsStatusRequest_repository = &sUpdatePackageVersionsStatusRequest_repository
-var UpdatePackageVersionsStatusRequest_format = &sUpdatePackageVersionsStatusRequest_format
-var UpdatePackageVersionsStatusRequest_namespace = &sUpdatePackageVersionsStatusRequest_namespace
-var UpdatePackageVersionsStatusRequest_package = &sUpdatePackageVersionsStatusRequest_package
-var UpdatePackageVersionsStatusRequest_versions = &sUpdatePackageVersionsStatusRequest_versions
-var UpdatePackageVersionsStatusRequest_versionRevisions = &sUpdatePackageVersionsStatusRequest_versionRevisions
-var UpdatePackageVersionsStatusRequest_expectedStatus = &sUpdatePackageVersionsStatusRequest_expectedStatus
-var UpdatePackageVersionsStatusRequest_targetStatus = &sUpdatePackageVersionsStatusRequest_targetStatus
-
-var UpdatePackageVersionsStatusResult = &sUpdatePackageVersionsStatusResult
-var UpdatePackageVersionsStatusResult_successfulVersions = &sUpdatePackageVersionsStatusResult_successfulVersions
-var UpdatePackageVersionsStatusResult_failedVersions = &sUpdatePackageVersionsStatusResult_failedVersions
-
-var UpdateRepositoryRequest = &sUpdateRepositoryRequest
-var UpdateRepositoryRequest_domain = &sUpdateRepositoryRequest_domain
-var UpdateRepositoryRequest_domainOwner = &sUpdateRepositoryRequest_domainOwner
-var UpdateRepositoryRequest_repository = &sUpdateRepositoryRequest_repository
-var UpdateRepositoryRequest_description = &sUpdateRepositoryRequest_description
-var UpdateRepositoryRequest_upstreams = &sUpdateRepositoryRequest_upstreams
-
-var UpdateRepositoryResult = &sUpdateRepositoryResult
-var UpdateRepositoryResult_repository = &sUpdateRepositoryResult_repository
-
-var CodeArtifactControlPlaneService = &smithy.ServiceSchema{Schema: &s_CodeArtifactControlPlaneService, Version: "2018-09-22"}
+var sdf1s = s(&idf1s, nil, &t1, kO, &edf1s)
+var sUemw = s(&iUemw, nil, &t2, kO, &eUemw)
+var stkBq = s(&itkBq, nil, &t3, kO, &etkBq)
+var sIsgO = s(&iIsgO, nil, &t4, kO, &eIsgO)
+var swxYa = s(&iwxYa, nil, &t5, kO, &ewxYa)
+var saace = s(&iaace, nil, &t6, kO, &eaace)
+var sYCW2 = s(&iYCW2, nil, &t7, kO, &eYCW2)
+var srHxM = s(&irHxM, nil, &t8, kO, &erHxM)
+var sZvPn = s(&iZvPn, nil, &t9, kO, &eZvPn)
+var sUAa8 = s(&iUAa8, nil, &t10, kO, &eUAa8)
+var sSWaB = s(&iSWaB, nil, &t11, kO, &eSWaB)
+var sGgBp = s(&iGgBp, nil, &t12, kO, &eGgBp)
+var sU0Jn = s(&iU0Jn, nil, &t13, kO, &eU0Jn)
+var sVhUa = s(&iVhUa, nil, &t14, kO, &eVhUa)
+var sIHTF = s(&iIHTF, nil, &t15, kO, &eIHTF)
+var s0Vtx = s(&i0Vtx, nil, &t16, kO, &e0Vtx)
+var siW95 = s(&iiW95, nil, &t17, kO, &eiW95)
+var scIPA = s(&icIPA, nil, &t18, kO, &ecIPA)
+var sncKi = s(&incKi, nil, &t19, kO, &encKi)
+var s2gkQ = s(&i2gkQ, nil, &t20, kO, &e2gkQ)
+var srR3Y = s(&irR3Y, nil, &t21, kO, &erR3Y)
+var swn5Q = s(&iwn5Q, nil, &t22, kO, &ewn5Q)
+var sWaeb = s(&iWaeb, nil, &t23, kO, &eWaeb)
+var sWC1a = s(&iWC1a, nil, &t24, kO, &eWC1a)
+var swL9x = s(&iwL9x, nil, &t25, kO, &ewL9x)
+var s2PeI = s(&i2PeI, nil, &t26, kO, &e2PeI)
+var sZyKF = s(&iZyKF, nil, &t27, kO, &eZyKF)
+var s6Gty = s(&i6Gty, nil, &t28, kO, &e6Gty)
+var sHD0o = s(&iHD0o, nil, &t29, kO, &eHD0o)
+var sdmDC = s(&idmDC, nil, &t30, kO, &edmDC)
+var sOrGb = s(&iOrGb, nil, &t31, kO, &eOrGb)
+var sDgRu = s(&iDgRu, nil, &t32, kO, &eDgRu)
+var swugD = s(&iwugD, nil, &t33, kO, &ewugD)
+var sd2Bn = s(&id2Bn, nil, &t34, kO, &ed2Bn)
+var sNzzQ = s(&iNzzQ, nil, &t35, kO, &eNzzQ)
+var sPPSD = s(&iPPSD, nil, &t36, kO, &ePPSD)
+var sti5c = s(&iti5c, nil, &t37, kO, &eti5c)
+var sM9Sf = s(&iM9Sf, nil, &t38, kO, &eM9Sf)
+var sbheB = s(&ibheB, nil, &t39, kO, &ebheB)
+var shvd2 = s(&ihvd2, nil, &t40, kO, &ehvd2)
+var srbLR = s(&irbLR, nil, &t41, kO, &erbLR)
+var sR407 = s(&iR407, nil, &t42, kO, &eR407)
+var sTF9d = s(&iTF9d, nil, &t43, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t44, kO, &edZFM)
+var smGVw = s(&imGVw, nil, &t45, kO, &emGVw)
+var s9Tst = s(&i9Tst, nil, &t46, kO, &e9Tst)
+var sFsXw = s(&iFsXw, nil, &t47, kO, &eFsXw)
+var sg0qd = s(&ig0qd, nil, &t48, kO, &eg0qd)
+var slzn3 = s(&ilzn3, nil, nil, kV, &elzn3)
+var srhKV = s(&irhKV, &mrhKV, &t49, kT, &erhKV)
+var seVOu = f("message", &iLdlk, nil, nil, ks, &eeVOu)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sSKPM = s(&iSKPM, &mSKPM, nil, ke, &eSKPM)
+var s4DrT = f("ALLOW", &pUnit, nil, nil, kT, &e4DrT)
+var secQY = f("BLOCK", &pUnit, nil, nil, kT, &eecQY)
+var sLbCX = s(&iLbCX, &mLbCX, nil, ke, &eLbCX)
+var sDlRn = f("ALLOW", &pUnit, nil, nil, kT, &eDlRn)
+var s8ZZy = f("BLOCK", &pUnit, nil, nil, kT, &e8ZZy)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var srmPP = s(&irmPP, nil, &t50, kb, &ermPP)
+var saA5Y = s(&iaA5Y, &maA5Y, nil, kM, &eaA5Y)
+var sJFrz = f("key", &iiNzA, &miNzA, nil, ke, &eJFrz)
+var sEkMD = f("value", &iCWbO, nil, nil, ks, &eEkMD)
+var stuzq = s(&ituzq, nil, nil, ks, &etuzq)
+var sxnbE = s(&ixnbE, &mxnbE, nil, kT, &exnbE)
+var sCwva = f("name", &ituzq, nil, nil, ks, &eCwva)
+var sHH05 = f("size", &ifSkn, nil, nil, kl, &eHH05)
+var svmBe = f("hashes", &iaA5Y, &maA5Y, nil, kM, &evmBe)
+var sNItD = s(&iNItD, &mNItD, nil, kL, &eNItD)
+var sX9C5 = f("member", &ixnbE, &mxnbE, nil, kT, &eX9C5)
+var sqN3O = s(&iqN3O, &mqN3O, nil, kT, &eqN3O)
+var sHnDT = f("format", &i2L6E, &m2L6E, nil, ke, &eHnDT)
+var svF2x = f("namespace", &iGb5i, nil, nil, ks, &evF2x)
+var sxavT = f("package", &ijV4I, nil, nil, ks, &exavT)
+var sHvAi = f("associationType", &iWu4j, &mWu4j, nil, ke, &eHvAi)
+var sryjw = s(&iryjw, &mryjw, nil, kL, &eryjw)
+var sT0qH = f("member", &iqN3O, &mqN3O, nil, kT, &eT0qH)
+var sPhmu = s(&iPhmu, nil, nil, kl, &ePhmu)
+var snNXF = s(&inNXF, nil, nil, kz, &enNXF)
+var srXRE = s(&irXRE, &mrXRE, &t51, kT, &erXRE)
+var sXdI4 = f("message", &iLdlk, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &iLdlk, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &i7i0o, &m7i0o, nil, ke, &erLQn)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sm5N2 = s(&im5N2, &mm5N2, nil, kT, &em5N2)
+var sstG0 = f("name", &ivlIr, nil, nil, ks, &estG0)
+var s5bNH = f("owner", &iB6R6, nil, nil, ks, &e5bNH)
+var sX5lG = f("arn", &ic9eP, nil, nil, ks, &eX5lG)
+var sRJ6x = f("status", &i1DPe, &m1DPe, nil, ke, &eRJ6x)
+var sb2Oz = f("createdTime", &inIVj, nil, nil, kt, &eb2Oz)
+var sCMIG = f("encryptionKey", &ic9eP, nil, nil, ks, &eCMIG)
+var sAJ9R = f("repositoryCount", &iaffA, nil, nil, ki, &eAJ9R)
+var s5c5w = f("assetSizeBytes", &ihAv0, nil, nil, kl, &e5c5w)
+var sQUhL = f("s3BucketArn", &ic9eP, nil, nil, ks, &eQUhL)
+var sGlcZ = s(&iGlcZ, &mGlcZ, nil, kT, &eGlcZ)
+var sqKFG = f("repositoryName", &i0SVp, nil, nil, ks, &eqKFG)
+var sA86j = f("externalConnectionName", &ieSGU, nil, nil, ks, &eA86j)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var s1DPe = s(&i1DPe, &m1DPe, nil, ke, &e1DPe)
+var sFWyJ = f("ACTIVE", &pUnit, nil, nil, kT, &eFWyJ)
+var sNm8v = f("DELETED", &pUnit, nil, nil, kT, &eNm8v)
+var sz8lN = s(&iz8lN, &mz8lN, nil, kT, &ez8lN)
+var saHuf = f("name", &ivlIr, nil, nil, ks, &eaHuf)
+var sV3zx = f("owner", &iB6R6, nil, nil, ks, &eV3zx)
+var sI0bE = f("arn", &ic9eP, nil, nil, ks, &eI0bE)
+var spaDb = f("status", &i1DPe, &m1DPe, nil, ke, &epaDb)
+var spPou = f("createdTime", &inIVj, nil, nil, kt, &epPou)
+var s1tH4 = f("encryptionKey", &ic9eP, nil, nil, ks, &e1tH4)
+var svdM4 = s(&ivdM4, &mvdM4, nil, kL, &evdM4)
+var sHBL2 = f("member", &iz8lN, &mz8lN, nil, kT, &eHBL2)
+var sRWh6 = s(&iRWh6, &mRWh6, nil, ke, &eRWh6)
+var so5NA = f("DUALSTACK", &pUnit, nil, nil, kT, &eo5NA)
+var s9JPr = f("IPV4", &pUnit, nil, nil, kT, &e9JPr)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var seSGU = s(&ieSGU, nil, nil, ks, &eeSGU)
+var sBfwZ = s(&iBfwZ, &mBfwZ, nil, ke, &eBfwZ)
+var sq7Dl = f("AVAILABLE", &pUnit, nil, nil, kT, &eq7Dl)
+var siNzA = s(&iiNzA, &miNzA, nil, ke, &eiNzA)
+var sPW0B = f("MD5", &pUnit, nil, nil, kT, &ePW0B)
+var s1yfN = f("SHA1", &pUnit, nil, nil, kT, &e1yfN)
+var sCM9R = f("SHA256", &pUnit, nil, nil, kT, &eCM9R)
+var snZd7 = f("SHA512", &pUnit, nil, nil, kT, &enZd7)
+var sCWbO = s(&iCWbO, nil, nil, ks, &eCWbO)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t52, kT, &ew1MU)
+var sFXmQ = f("message", &iLdlk, nil, nil, ks, &eFXmQ)
+var stucm = s(&itucm, &mtucm, nil, kT, &etucm)
+var snpzw = f("name", &iLdlk, nil, nil, ks, &enpzw)
+var s6O4c = f("url", &iLdlk, nil, nil, ks, &e6O4c)
+var sdYcE = s(&idYcE, &mdYcE, nil, kL, &edYcE)
+var sW8nX = f("member", &itucm, &mtucm, nil, kT, &eW8nX)
+var srJD5 = s(&irJD5, nil, nil, ki, &erJD5)
+var s38s8 = s(&i38s8, nil, nil, ki, &e38s8)
+var si8ox = s(&ii8ox, nil, nil, ki, &ei8ox)
+var shNuU = s(&ihNuU, nil, nil, ki, &ehNuU)
+var su6oX = s(&iu6oX, nil, nil, ki, &eu6oX)
+var slwEr = s(&ilwEr, nil, nil, ki, &elwEr)
+var sUNYu = s(&iUNYu, nil, nil, ki, &eUNYu)
+var sIqtS = s(&iIqtS, nil, nil, ki, &eIqtS)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sfSkn = s(&ifSkn, nil, nil, kl, &efSkn)
+var sja29 = s(&ija29, &mja29, nil, kM, &eja29)
+var shhln = f("key", &iEaaR, &mEaaR, nil, ke, &ehhln)
+var sPPmB = f("value", &i0B6d, &m0B6d, nil, ke, &ePPmB)
+var sPr2S = s(&iPr2S, &mPr2S, nil, kT, &ePr2S)
+var sxp6F = f("namespace", &iGb5i, nil, nil, ks, &exp6F)
+var skhw4 = f("package", &ijV4I, nil, nil, ks, &ekhw4)
+var s1v8n = f("dependencyType", &iLdlk, nil, nil, ks, &e1v8n)
+var sh6pi = f("versionRequirement", &iLdlk, nil, nil, ks, &eh6pi)
+var sJgzu = s(&iJgzu, &mJgzu, nil, kL, &eJgzu)
+var sIY6U = f("member", &iPr2S, &mPr2S, nil, kT, &eIY6U)
+var sWZVr = s(&iWZVr, &mWZVr, nil, kT, &eWZVr)
+var sGBS3 = f("format", &i2L6E, &m2L6E, nil, ke, &eGBS3)
+var sjwz8 = f("namespace", &iGb5i, nil, nil, ks, &ejwz8)
+var shOyh = f("name", &ijV4I, nil, nil, ks, &ehOyh)
+var s9Pj4 = f("originConfiguration", &irI7C, &mrI7C, nil, kT, &e9Pj4)
+var s2L6E = s(&i2L6E, &m2L6E, nil, ke, &e2L6E)
+var sVkC4 = f("NPM", &pUnit, nil, nil, kT, &eVkC4)
+var sX6O1 = f("PYPI", &pUnit, nil, nil, kT, &eX6O1)
+var s2AXe = f("MAVEN", &pUnit, nil, nil, kT, &e2AXe)
+var s8yaD = f("NUGET", &pUnit, nil, nil, kT, &e8yaD)
+var sR28l = f("GENERIC", &pUnit, nil, nil, kT, &eR28l)
+var sLQ1b = f("RUBY", &pUnit, nil, nil, kT, &eLQ1b)
+var sLnKk = f("SWIFT", &pUnit, nil, nil, kT, &eLnKk)
+var swzuA = f("CARGO", &pUnit, nil, nil, kT, &ewzuA)
+var spVq4 = s(&ipVq4, &mpVq4, nil, kT, &epVq4)
+var s0Ioz = f("repositoryName", &i0SVp, nil, nil, ks, &e0Ioz)
+var szml3 = f("originRestrictionType", &iEaaR, &mEaaR, nil, ke, &ezml3)
+var srn3l = s(&irn3l, &mrn3l, nil, kL, &ern3l)
+var sTRyE = f("member", &ipVq4, &mpVq4, nil, kT, &eTRyE)
+var sPxp5 = s(&iPxp5, &mPxp5, nil, kM, &ePxp5)
+var sf6lp = f("key", &izq2U, &mzq2U, nil, ke, &ef6lp)
+var s1T6P = f("value", &iyW72, &myW72, nil, kL, &e1T6P)
+var sjpic = s(&ijpic, &mjpic, nil, kM, &ejpic)
+var svkv7 = f("key", &iEaaR, &mEaaR, nil, ke, &evkv7)
+var saGLW = f("value", &iPxp5, &mPxp5, nil, kM, &eaGLW)
+var szq2U = s(&izq2U, &mzq2U, nil, ke, &ezq2U)
+var sQLza = f("ADDED", &pUnit, nil, nil, kT, &eQLza)
+var sT4px = f("REMOVED", &pUnit, nil, nil, kT, &eT4px)
+var sWu4j = s(&iWu4j, &mWu4j, nil, ke, &eWu4j)
+var sQMHN = f("STRONG", &pUnit, nil, nil, kT, &eQMHN)
+var sQTZK = f("WEAK", &pUnit, nil, nil, kT, &eQTZK)
+var sL3Zu = s(&iL3Zu, nil, nil, ks, &eL3Zu)
+var sOYQS = s(&iOYQS, &mOYQS, nil, kT, &eOYQS)
+var syOEw = f("arn", &ic9eP, nil, nil, ks, &eyOEw)
+var spsJp = f("pattern", &inHqp, nil, nil, ks, &epsJp)
+var s6fqv = f("domainName", &ivlIr, nil, nil, ks, &e6fqv)
+var sC7JN = f("domainOwner", &iB6R6, nil, nil, ks, &eC7JN)
+var s586x = f("createdTime", &inIVj, nil, nil, kt, &e586x)
+var sJL93 = f("contactInfo", &iL3Zu, nil, nil, ks, &eJL93)
+var sfYEv = f("description", &iaKgY, nil, nil, ks, &efYEv)
+var s7p83 = f("originConfiguration", &iRVKM, &mRVKM, nil, kT, &e7p83)
+var slOLL = f("parent", &ixWGz, &mxWGz, nil, kT, &elOLL)
+var sRVKM = s(&iRVKM, &mRVKM, nil, kT, &eRVKM)
+var s4XHG = f("restrictions", &i1dl7, &m1dl7, nil, kM, &e4XHG)
+var sbFLH = s(&ibFLH, &mbFLH, nil, kT, &ebFLH)
+var sDofn = f("mode", &i0B6d, &m0B6d, nil, ke, &eDofn)
+var s2xx8 = f("effectiveMode", &i0B6d, &m0B6d, nil, ke, &e2xx8)
+var sMjas = f("inheritedFrom", &ixWGz, &mxWGz, nil, kT, &eMjas)
+var sZyS6 = f("repositoriesCount", &ifSkn, nil, nil, kl, &eZyS6)
+var s0B6d = s(&i0B6d, &m0B6d, nil, ke, &e0B6d)
+var siPDU = f("ALLOW", &pUnit, nil, nil, kT, &eiPDU)
+var sINk8 = f("ALLOW_SPECIFIC_REPOSITORIES", &pUnit, nil, nil, kT, &eINk8)
+var sUGlP = f("BLOCK", &pUnit, nil, nil, kT, &eUGlP)
+var smCuA = f("INHERIT", &pUnit, nil, nil, kT, &emCuA)
+var s1dl7 = s(&i1dl7, &m1dl7, nil, kM, &e1dl7)
+var skGx9 = f("key", &iEaaR, &mEaaR, nil, ke, &ekGx9)
+var sJRoa = f("value", &ibFLH, &mbFLH, nil, kT, &eJRoa)
+var sEaaR = s(&iEaaR, &mEaaR, nil, ke, &eEaaR)
+var s0vdq = f("EXTERNAL_UPSTREAM", &pUnit, nil, nil, kT, &e0vdq)
+var sxn2j = f("INTERNAL_UPSTREAM", &pUnit, nil, nil, kT, &exn2j)
+var sFNKx = f("PUBLISH", &pUnit, nil, nil, kT, &eFNKx)
+var snHqp = s(&inHqp, nil, nil, ks, &enHqp)
+var sWZnP = s(&iWZnP, nil, nil, ks, &eWZnP)
+var sxWGz = s(&ixWGz, &mxWGz, nil, kT, &exWGz)
+var s95SM = f("arn", &ic9eP, nil, nil, ks, &e95SM)
+var se8dN = f("pattern", &inHqp, nil, nil, ks, &ee8dN)
+var s9QYg = s(&i9QYg, &m9QYg, nil, kT, &e9QYg)
+var s0zic = f("arn", &ic9eP, nil, nil, ks, &e0zic)
+var sbAhT = f("pattern", &inHqp, nil, nil, ks, &ebAhT)
+var s45lg = f("domainName", &ivlIr, nil, nil, ks, &e45lg)
+var sdEeF = f("domainOwner", &iB6R6, nil, nil, ks, &edEeF)
+var swxym = f("createdTime", &inIVj, nil, nil, kt, &ewxym)
+var sMman = f("contactInfo", &iL3Zu, nil, nil, ks, &eMman)
+var spMdb = f("description", &iaKgY, nil, nil, ks, &epMdb)
+var sX05d = f("originConfiguration", &iRVKM, &mRVKM, nil, kT, &eX05d)
+var sJ2l1 = f("parent", &ixWGz, &mxWGz, nil, kT, &eJ2l1)
+var sKp9Z = s(&iKp9Z, &mKp9Z, nil, kL, &eKp9Z)
+var sHQwb = f("member", &i9QYg, &m9QYg, nil, kT, &eHQwb)
+var sjV4I = s(&ijV4I, nil, nil, ks, &ejV4I)
+var sGb5i = s(&iGb5i, nil, nil, ks, &eGb5i)
+var srI7C = s(&irI7C, &mrI7C, nil, kT, &erI7C)
+var sQYpv = f("restrictions", &iy1j6, &my1j6, nil, kT, &eQYpv)
+var sy1j6 = s(&iy1j6, &my1j6, nil, kT, &ey1j6)
+var srtvh = f("publish", &iSKPM, &mSKPM, nil, ke, &ertvh)
+var sAOCi = f("upstream", &iLbCX, &mLbCX, nil, ke, &eAOCi)
+var s71ic = s(&i71ic, &m71ic, nil, kT, &e71ic)
+var sYKHS = f("format", &i2L6E, &m2L6E, nil, ke, &eYKHS)
+var smFVj = f("namespace", &iGb5i, nil, nil, ks, &emFVj)
+var szexI = f("package", &ijV4I, nil, nil, ks, &ezexI)
+var s6tXc = f("originConfiguration", &irI7C, &mrI7C, nil, kT, &e6tXc)
+var soYYG = s(&ioYYG, &moYYG, nil, kL, &eoYYG)
+var sHXA4 = f("member", &i71ic, &m71ic, nil, kT, &eHXA4)
+var setJC = s(&ietJC, nil, nil, ks, &eetJC)
+var sF76D = s(&iF76D, &mF76D, nil, kT, &eF76D)
+var sKtz0 = f("format", &i2L6E, &m2L6E, nil, ke, &eKtz0)
+var s23k7 = f("namespace", &iGb5i, nil, nil, ks, &e23k7)
+var sKNlR = f("packageName", &ijV4I, nil, nil, ks, &eKNlR)
+var sMVoA = f("displayName", &ip8XU, nil, nil, ks, &eMVoA)
+var s5P2J = f("version", &ietJC, nil, nil, ks, &e5P2J)
+var sGgI9 = f("summary", &iLdlk, nil, nil, ks, &eGgI9)
+var sxKgK = f("homePage", &iLdlk, nil, nil, ks, &exKgK)
+var s0xDQ = f("sourceCodeRepository", &iLdlk, nil, nil, ks, &e0xDQ)
+var skPkK = f("publishedTime", &inIVj, nil, nil, kt, &ekPkK)
+var sRmva = f("licenses", &idYcE, &mdYcE, nil, kL, &eRmva)
+var sGgAy = f("revision", &ikVss, nil, nil, ks, &eGgAy)
+var suB79 = f("status", &ioeho, &moeho, nil, ke, &euB79)
+var sCmpb = f("origin", &iUssT, &mUssT, nil, kT, &eCmpb)
+var s5CuZ = s(&i5CuZ, &m5CuZ, nil, kT, &e5CuZ)
+var sgwhf = f("errorCode", &imowS, &mmowS, nil, ke, &egwhf)
+var sM291 = f("errorMessage", &iuPT3, nil, nil, ks, &eM291)
+var smowS = s(&imowS, &mmowS, nil, ke, &emowS)
+var srSOg = f("ALREADY_EXISTS", &pUnit, nil, nil, kT, &erSOg)
+var s9U1O = f("MISMATCHED_REVISION", &pUnit, nil, nil, kT, &e9U1O)
+var sghde = f("MISMATCHED_STATUS", &pUnit, nil, nil, kT, &eghde)
+var sGCxx = f("NOT_ALLOWED", &pUnit, nil, nil, kT, &eGCxx)
+var sZowR = f("NOT_FOUND", &pUnit, nil, nil, kT, &eZowR)
+var swhMr = f("SKIPPED", &pUnit, nil, nil, kT, &ewhMr)
+var sZVRR = s(&iZVRR, &mZVRR, nil, kM, &eZVRR)
+var sA2ou = f("key", &ietJC, nil, nil, ks, &eA2ou)
+var si0jk = f("value", &i5CuZ, &m5CuZ, nil, kT, &ei0jk)
+var szHYd = s(&izHYd, &mzHYd, nil, kL, &ezHYd)
+var sM3pE = f("member", &ietJC, nil, nil, ks, &eM3pE)
+var sUssT = s(&iUssT, &mUssT, nil, kT, &eUssT)
+var sNFs0 = f("domainEntryPoint", &iGlcZ, &mGlcZ, nil, kT, &eNFs0)
+var sCcWD = f("originType", &iYEvs, &mYEvs, nil, ke, &eCcWD)
+var sYEvs = s(&iYEvs, &mYEvs, nil, ke, &eYEvs)
+var sGIHl = f("INTERNAL", &pUnit, nil, nil, kT, &eGIHl)
+var smFIm = f("EXTERNAL", &pUnit, nil, nil, kT, &emFIm)
+var s2PVQ = f("UNKNOWN", &pUnit, nil, nil, kT, &e2PVQ)
+var skVss = s(&ikVss, nil, nil, ks, &ekVss)
+var sUe8L = s(&iUe8L, &mUe8L, nil, kM, &eUe8L)
+var s1t3N = f("key", &ietJC, nil, nil, ks, &e1t3N)
+var sqksp = f("value", &ikVss, nil, nil, ks, &eqksp)
+var smCVm = s(&imCVm, &mmCVm, nil, ke, &emCVm)
+var sexfT = f("PUBLISHED_TIME", &pUnit, nil, nil, kT, &eexfT)
+var soeho = s(&ioeho, &moeho, nil, ke, &eoeho)
+var sf5Is = f("PUBLISHED", &pUnit, nil, nil, kT, &ef5Is)
+var su22A = f("UNFINISHED", &pUnit, nil, nil, kT, &eu22A)
+var sfnbh = f("UNLISTED", &pUnit, nil, nil, kT, &efnbh)
+var srR1G = f("ARCHIVED", &pUnit, nil, nil, kT, &erR1G)
+var sOgMF = f("DISPOSED", &pUnit, nil, nil, kT, &eOgMF)
+var sfyUt = f("DELETED", &pUnit, nil, nil, kT, &efyUt)
+var sstTI = s(&istTI, &mstTI, nil, kT, &estTI)
+var sFUOQ = f("version", &ietJC, nil, nil, ks, &eFUOQ)
+var sfUf0 = f("revision", &ikVss, nil, nil, ks, &efUf0)
+var sDqvb = f("status", &ioeho, &moeho, nil, ke, &eDqvb)
+var sY15U = f("origin", &iUssT, &mUssT, nil, kT, &eY15U)
+var srHnQ = s(&irHnQ, &mrHnQ, nil, kL, &erHnQ)
+var sHrJ8 = f("member", &istTI, &mstTI, nil, kT, &eHrJ8)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sYAeA = s(&iYAeA, nil, nil, ks, &eYAeA)
+var sVAuO = s(&iVAuO, nil, nil, ks, &eVAuO)
+var sPcGq = s(&iPcGq, &mPcGq, nil, kT, &ePcGq)
+var srPON = f("name", &i0SVp, nil, nil, ks, &erPON)
+var sZXoX = f("administratorAccount", &iB6R6, nil, nil, ks, &eZXoX)
+var s82SY = f("domainName", &ivlIr, nil, nil, ks, &e82SY)
+var sTf5N = f("domainOwner", &iB6R6, nil, nil, ks, &eTf5N)
+var sE6YS = f("arn", &ic9eP, nil, nil, ks, &eE6YS)
+var sFPZz = f("description", &iaKgY, nil, nil, ks, &eFPZz)
+var s4RHc = f("upstreams", &in5Ti, &mn5Ti, nil, kL, &e4RHc)
+var sTo6H = f("externalConnections", &iX3NP, &mX3NP, nil, kL, &eTo6H)
+var s9GAX = f("createdTime", &inIVj, nil, nil, kt, &e9GAX)
+var spSuT = s(&ipSuT, &mpSuT, nil, kT, &epSuT)
+var sQ5rh = f("externalConnectionName", &ieSGU, nil, nil, ks, &eQ5rh)
+var sTkiV = f("packageFormat", &i2L6E, &m2L6E, nil, ke, &eTkiV)
+var sphYU = f("status", &iBfwZ, &mBfwZ, nil, ke, &ephYU)
+var sX3NP = s(&iX3NP, &mX3NP, nil, kL, &eX3NP)
+var sCre4 = f("member", &ipSuT, &mpSuT, nil, kT, &eCre4)
+var s0SVp = s(&i0SVp, nil, nil, ks, &e0SVp)
+var syW72 = s(&iyW72, &myW72, nil, kL, &eyW72)
+var sLYCC = f("member", &i0SVp, nil, nil, ks, &eLYCC)
+var sX3wn = s(&iX3wn, &mX3wn, nil, kT, &eX3wn)
+var sFx6M = f("name", &i0SVp, nil, nil, ks, &eFx6M)
+var sm8MI = f("administratorAccount", &iB6R6, nil, nil, ks, &em8MI)
+var sD5fz = f("domainName", &ivlIr, nil, nil, ks, &eD5fz)
+var sxAwt = f("domainOwner", &iB6R6, nil, nil, ks, &exAwt)
+var sPS6c = f("arn", &ic9eP, nil, nil, ks, &ePS6c)
+var sC7QZ = f("description", &iaKgY, nil, nil, ks, &eC7QZ)
+var sA7iV = f("createdTime", &inIVj, nil, nil, kt, &eA7iV)
+var svTkY = s(&ivTkY, &mvTkY, nil, kL, &evTkY)
+var sQw8x = f("member", &iX3wn, &mX3wn, nil, kT, &eQw8x)
+var svunP = s(&ivunP, &mvunP, &t53, kT, &evunP)
+var szfzD = f("message", &iLdlk, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &iLdlk, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eG52Y)
+var s0E6U = s(&i0E6U, &m0E6U, nil, kT, &e0E6U)
+var srWYO = f("resourceArn", &ic9eP, nil, nil, ks, &erWYO)
+var sQS5e = f("revision", &iVAuO, nil, nil, ks, &eQS5e)
+var spFBO = f("document", &iYAeA, nil, nil, ks, &epFBO)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sIrPo = f("DOMAIN", &pUnit, nil, nil, kT, &eIrPo)
+var sOqfJ = f("REPOSITORY", &pUnit, nil, nil, kT, &eOqfJ)
+var sdEJ9 = f("PACKAGE", &pUnit, nil, nil, kT, &edEJ9)
+var sn4gl = f("PACKAGE_VERSION", &pUnit, nil, nil, kT, &en4gl)
+var s4byq = f("ASSET", &pUnit, nil, nil, kT, &e4byq)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var s0a0b = s(&i0a0b, &m0a0b, &t54, kT, &e0a0b)
+var sqpX5 = f("message", &iLdlk, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &iLdlk, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &i7i0o, &m7i0o, nil, ke, &es6ug)
+var s6JKn = s(&i6JKn, nil, nil, ks, &e6JKn)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sp8XU = s(&ip8XU, nil, nil, ks, &ep8XU)
+var sAVv6 = s(&iAVv6, &mAVv6, nil, kT, &eAVv6)
+var szsko = f("revision", &iLdlk, nil, nil, ks, &ezsko)
+var sUkcF = f("status", &ioeho, &moeho, nil, ke, &eUkcF)
+var sSCxj = s(&iSCxj, &mSCxj, nil, kM, &eSCxj)
+var sL5wq = f("key", &ietJC, nil, nil, ks, &eL5wq)
+var s0hxu = f("value", &iAVv6, &mAVv6, nil, kT, &e0hxu)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t55, kT, &eOkKV)
+var sJb8b = f("message", &iLdlk, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &iidPf, nil, &t56, ki, &ezMF9)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sh5WF = s(&ih5WF, &mh5WF, nil, kT, &eh5WF)
+var s4E0y = f("repositoryName", &i0SVp, nil, nil, ks, &e4E0y)
+var slosN = s(&ilosN, &mlosN, nil, kT, &elosN)
+var sTCvF = f("repositoryName", &i0SVp, nil, nil, ks, &eTCvF)
+var sn5Ti = s(&in5Ti, &mn5Ti, nil, kL, &en5Ti)
+var sG2qc = f("member", &ilosN, &mlosN, nil, kT, &eG2qc)
+var swfTR = s(&iwfTR, &mwfTR, nil, kL, &ewfTR)
+var srsK1 = f("member", &ih5WF, &mh5WF, nil, kT, &ersK1)
+var sOfYK = s(&iOfYK, &mOfYK, &t57, kT, &eOfYK)
+var sCVAt = f("message", &iLdlk, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sd1lk = f("ENCRYPTION_KEY_ERROR", &pUnit, nil, nil, kT, &ed1lk)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var s9D07 = s(&i9D07, &m9D07, nil, kT, &e9D07)
+var sTJJ5 = f("domain", &ivlIr, nil, &t58, ks, &eTJJ5)
+var ssMzr = f("domainOwner", &iB6R6, nil, &t59, ks, &esMzr)
+var sSMSZ = f("repository", &i0SVp, nil, &t60, ks, &eSMSZ)
+var sJdLv = f("externalConnection", &ieSGU, nil, &t61, ks, &eJdLv)
+var sRl8E = s(&iRl8E, &mRl8E, nil, kT, &eRl8E)
+var sr7Ag = f("repository", &iPcGq, &mPcGq, nil, kT, &er7Ag)
+var sYrJO = s(&iYrJO, &mYrJO, nil, kT, &eYrJO)
+var s1o8g = f("domain", &ivlIr, nil, &t58, ks, &e1o8g)
+var s7Pc2 = f("domainOwner", &iB6R6, nil, &t59, ks, &e7Pc2)
+var s4zKg = f("sourceRepository", &i0SVp, nil, &t62, ks, &e4zKg)
+var sqYxt = f("destinationRepository", &i0SVp, nil, &t63, ks, &eqYxt)
+var sAcjS = f("format", &i2L6E, &m2L6E, &t64, ke, &eAcjS)
+var syIkm = f("namespace", &iGb5i, nil, &t65, ks, &eyIkm)
+var syEAU = f("package", &ijV4I, nil, &t66, ks, &eyEAU)
+var sFuQr = f("versions", &izHYd, &mzHYd, nil, kL, &eFuQr)
+var skvGH = f("versionRevisions", &iUe8L, &mUe8L, nil, kM, &ekvGH)
+var sunCr = f("allowOverwrite", &inNXF, nil, nil, kz, &eunCr)
+var sifqP = f("includeFromUpstream", &inNXF, nil, nil, kz, &eifqP)
+var scLaS = s(&icLaS, &mcLaS, nil, kT, &ecLaS)
+var s4ZUE = f("successfulVersions", &iSCxj, &mSCxj, nil, kM, &e4ZUE)
+var sUNIx = f("failedVersions", &iZVRR, &mZVRR, nil, kM, &eUNIx)
+var s1D69 = s(&i1D69, &m1D69, nil, kT, &e1D69)
+var surDr = f("domain", &ivlIr, nil, &t58, ks, &eurDr)
+var s8ELw = f("encryptionKey", &ic9eP, nil, nil, ks, &e8ELw)
+var sOWAP = f("tags", &ivT8A, &mvT8A, nil, kL, &eOWAP)
+var s9o3Y = s(&i9o3Y, &m9o3Y, nil, kT, &e9o3Y)
+var sfk7J = f("domain", &im5N2, &mm5N2, nil, kT, &efk7J)
+var sKlRf = s(&iKlRf, &mKlRf, nil, kT, &eKlRf)
+var suqKC = f("domain", &ivlIr, nil, &t58, ks, &euqKC)
+var sBAFD = f("domainOwner", &iB6R6, nil, &t59, ks, &eBAFD)
+var sgSPN = f("packageGroup", &inHqp, nil, nil, ks, &egSPN)
+var scLGx = f("contactInfo", &iL3Zu, nil, nil, ks, &ecLGx)
+var sBGoU = f("description", &iaKgY, nil, nil, ks, &eBGoU)
+var s739n = f("tags", &ivT8A, &mvT8A, nil, kL, &e739n)
+var sfCrD = s(&ifCrD, &mfCrD, nil, kT, &efCrD)
+var sO6EY = f("packageGroup", &iOYQS, &mOYQS, nil, kT, &eO6EY)
+var seqW7 = s(&ieqW7, &meqW7, nil, kT, &eeqW7)
+var szO9I = f("domain", &ivlIr, nil, &t58, ks, &ezO9I)
+var sVOPY = f("domainOwner", &iB6R6, nil, &t59, ks, &eVOPY)
+var sEuUR = f("repository", &i0SVp, nil, &t60, ks, &eEuUR)
+var sLl9J = f("description", &iaKgY, nil, nil, ks, &eLl9J)
+var s616u = f("upstreams", &iwfTR, &mwfTR, nil, kL, &e616u)
+var sfRKe = f("tags", &ivT8A, &mvT8A, nil, kL, &efRKe)
+var sXbN0 = s(&iXbN0, &mXbN0, nil, kT, &eXbN0)
+var setaW = f("repository", &iPcGq, &mPcGq, nil, kT, &eetaW)
+var skbba = s(&ikbba, &mkbba, nil, kT, &ekbba)
+var sbOHP = f("domain", &ivlIr, nil, &t58, ks, &ebOHP)
+var syezN = f("domainOwner", &iB6R6, nil, &t59, ks, &eyezN)
+var s8O0U = s(&i8O0U, &m8O0U, nil, kT, &e8O0U)
+var s1fka = f("domain", &im5N2, &mm5N2, nil, kT, &e1fka)
+var s30EB = s(&i30EB, &m30EB, nil, kT, &e30EB)
+var sVBC2 = f("domain", &ivlIr, nil, &t58, ks, &eVBC2)
+var shurX = f("domainOwner", &iB6R6, nil, &t59, ks, &ehurX)
+var sLCqW = f("policyRevision", &iVAuO, nil, &t67, ks, &eLCqW)
+var srkrv = s(&irkrv, &mrkrv, nil, kT, &erkrv)
+var svsHP = f("policy", &i0E6U, &m0E6U, nil, kT, &evsHP)
+var slghA = s(&ilghA, &mlghA, nil, kT, &elghA)
+var srUSs = f("domain", &ivlIr, nil, &t58, ks, &erUSs)
+var syYbE = f("domainOwner", &iB6R6, nil, &t59, ks, &eyYbE)
+var sc9Ok = f("packageGroup", &iLdlk, nil, &t68, ks, &ec9Ok)
+var sSyN5 = s(&iSyN5, &mSyN5, nil, kT, &eSyN5)
+var sKxXL = f("packageGroup", &iOYQS, &mOYQS, nil, kT, &eKxXL)
+var sE69o = s(&iE69o, &mE69o, nil, kT, &eE69o)
+var sKnh7 = f("domain", &ivlIr, nil, &t58, ks, &eKnh7)
+var s2EGc = f("domainOwner", &iB6R6, nil, &t59, ks, &e2EGc)
+var svu8B = f("repository", &i0SVp, nil, &t60, ks, &evu8B)
+var svR91 = f("format", &i2L6E, &m2L6E, &t64, ke, &evR91)
+var spE3k = f("namespace", &iGb5i, nil, &t65, ks, &epE3k)
+var sIlab = f("package", &ijV4I, nil, &t66, ks, &eIlab)
+var seSdh = s(&ieSdh, &meSdh, nil, kT, &eeSdh)
+var sFaJF = f("deletedPackage", &i71ic, &m71ic, nil, kT, &eFaJF)
+var s6dFM = s(&i6dFM, &m6dFM, nil, kT, &e6dFM)
+var s30xg = f("domain", &ivlIr, nil, &t58, ks, &e30xg)
+var sL9PE = f("domainOwner", &iB6R6, nil, &t59, ks, &eL9PE)
+var sQd4q = f("repository", &i0SVp, nil, &t60, ks, &eQd4q)
+var sb4yf = f("format", &i2L6E, &m2L6E, &t64, ke, &eb4yf)
+var sT1HD = f("namespace", &iGb5i, nil, &t65, ks, &eT1HD)
+var sFIl1 = f("package", &ijV4I, nil, &t66, ks, &eFIl1)
+var s7S4c = f("versions", &izHYd, &mzHYd, nil, kL, &e7S4c)
+var sfvcR = f("expectedStatus", &ioeho, &moeho, nil, ke, &efvcR)
+var smEkC = s(&imEkC, &mmEkC, nil, kT, &emEkC)
+var sXnVq = f("successfulVersions", &iSCxj, &mSCxj, nil, kM, &eXnVq)
+var s3TSm = f("failedVersions", &iZVRR, &mZVRR, nil, kM, &e3TSm)
+var swvrc = s(&iwvrc, &mwvrc, nil, kT, &ewvrc)
+var s9quW = f("domain", &ivlIr, nil, &t58, ks, &e9quW)
+var s527C = f("domainOwner", &iB6R6, nil, &t59, ks, &e527C)
+var s0UnZ = f("repository", &i0SVp, nil, &t60, ks, &e0UnZ)
+var soJ17 = s(&ioJ17, &moJ17, nil, kT, &eoJ17)
+var snE7f = f("repository", &iPcGq, &mPcGq, nil, kT, &enE7f)
+var seSFm = s(&ieSFm, &meSFm, nil, kT, &eeSFm)
+var sT6wa = f("domain", &ivlIr, nil, &t58, ks, &eT6wa)
+var sE5IU = f("domainOwner", &iB6R6, nil, &t59, ks, &eE5IU)
+var sY4UZ = f("repository", &i0SVp, nil, &t60, ks, &eY4UZ)
+var swpve = f("policyRevision", &iVAuO, nil, &t67, ks, &ewpve)
+var saqHs = s(&iaqHs, &maqHs, nil, kT, &eaqHs)
+var sm2fV = f("policy", &i0E6U, &m0E6U, nil, kT, &em2fV)
+var sAFsI = s(&iAFsI, &mAFsI, nil, kT, &eAFsI)
+var s2krI = f("domain", &ivlIr, nil, &t58, ks, &e2krI)
+var sh4ve = f("domainOwner", &iB6R6, nil, &t59, ks, &eh4ve)
+var sO9l5 = s(&iO9l5, &mO9l5, nil, kT, &eO9l5)
+var scjpG = f("domain", &im5N2, &mm5N2, nil, kT, &ecjpG)
+var sKi40 = s(&iKi40, &mKi40, nil, kT, &eKi40)
+var svmm5 = f("domain", &ivlIr, nil, &t58, ks, &evmm5)
+var szALa = f("domainOwner", &iB6R6, nil, &t59, ks, &ezALa)
+var sshuX = f("packageGroup", &inHqp, nil, &t68, ks, &eshuX)
+var sZp1Z = s(&iZp1Z, &mZp1Z, nil, kT, &eZp1Z)
+var sbWYh = f("packageGroup", &iOYQS, &mOYQS, nil, kT, &ebWYh)
+var smrOf = s(&imrOf, &mmrOf, nil, kT, &emrOf)
+var sqmtb = f("domain", &ivlIr, nil, &t58, ks, &eqmtb)
+var s2TM0 = f("domainOwner", &iB6R6, nil, &t59, ks, &e2TM0)
+var sq7lk = f("repository", &i0SVp, nil, &t60, ks, &eq7lk)
+var syBOg = f("format", &i2L6E, &m2L6E, &t64, ke, &eyBOg)
+var s98sS = f("namespace", &iGb5i, nil, &t65, ks, &e98sS)
+var sUsMx = f("package", &ijV4I, nil, &t66, ks, &eUsMx)
+var sBOZ3 = s(&iBOZ3, &mBOZ3, nil, kT, &eBOZ3)
+var s20kU = f("package", &iWZVr, &mWZVr, nil, kT, &e20kU)
+var sRCFa = s(&iRCFa, &mRCFa, nil, kT, &eRCFa)
+var sZ17J = f("domain", &ivlIr, nil, &t58, ks, &eZ17J)
+var sz9AF = f("domainOwner", &iB6R6, nil, &t59, ks, &ez9AF)
+var sIxDk = f("repository", &i0SVp, nil, &t60, ks, &eIxDk)
+var sS9GF = f("format", &i2L6E, &m2L6E, &t64, ke, &eS9GF)
+var s2RZc = f("namespace", &iGb5i, nil, &t65, ks, &e2RZc)
+var sDZ2D = f("package", &ijV4I, nil, &t66, ks, &eDZ2D)
+var suETe = f("packageVersion", &ietJC, nil, &t69, ks, &euETe)
+var sqi0D = s(&iqi0D, &mqi0D, nil, kT, &eqi0D)
+var sA1lZ = f("packageVersion", &iF76D, &mF76D, nil, kT, &eA1lZ)
+var su16k = s(&iu16k, &mu16k, nil, kT, &eu16k)
+var sY9M6 = f("domain", &ivlIr, nil, &t58, ks, &eY9M6)
+var shBrQ = f("domainOwner", &iB6R6, nil, &t59, ks, &ehBrQ)
+var sFlYO = f("repository", &i0SVp, nil, &t60, ks, &eFlYO)
+var sskE7 = s(&iskE7, &mskE7, nil, kT, &eskE7)
+var s397w = f("repository", &iPcGq, &mPcGq, nil, kT, &e397w)
+var sAJ7a = s(&iAJ7a, &mAJ7a, nil, kT, &eAJ7a)
+var sgkVH = f("domain", &ivlIr, nil, &t58, ks, &egkVH)
+var sTOSe = f("domainOwner", &iB6R6, nil, &t59, ks, &eTOSe)
+var sLzR8 = f("repository", &i0SVp, nil, &t60, ks, &eLzR8)
+var spNVz = f("externalConnection", &ieSGU, nil, &t61, ks, &epNVz)
+var sWe0B = s(&iWe0B, &mWe0B, nil, kT, &eWe0B)
+var sx11T = f("repository", &iPcGq, &mPcGq, nil, kT, &ex11T)
+var sUQu3 = s(&iUQu3, &mUQu3, nil, kT, &eUQu3)
+var sdOU1 = f("domain", &ivlIr, nil, &t58, ks, &edOU1)
+var smZMR = f("domainOwner", &iB6R6, nil, &t59, ks, &emZMR)
+var sXsqb = f("repository", &i0SVp, nil, &t60, ks, &eXsqb)
+var scN7s = f("format", &i2L6E, &m2L6E, &t64, ke, &ecN7s)
+var sqdxP = f("namespace", &iGb5i, nil, &t65, ks, &eqdxP)
+var sI2EO = f("package", &ijV4I, nil, &t66, ks, &eI2EO)
+var sY2gW = f("versions", &izHYd, &mzHYd, nil, kL, &eY2gW)
+var sDGDd = f("versionRevisions", &iUe8L, &mUe8L, nil, kM, &eDGDd)
+var sy2J0 = f("expectedStatus", &ioeho, &moeho, nil, ke, &ey2J0)
+var sdSnT = s(&idSnT, &mdSnT, nil, kT, &edSnT)
+var sZGl6 = f("successfulVersions", &iSCxj, &mSCxj, nil, kM, &eZGl6)
+var s9y6Y = f("failedVersions", &iZVRR, &mZVRR, nil, kM, &e9y6Y)
+var sEIsa = s(&iEIsa, &mEIsa, nil, kT, &eEIsa)
+var swyYq = f("domain", &ivlIr, nil, &t58, ks, &ewyYq)
+var sBfz8 = f("domainOwner", &iB6R6, nil, &t59, ks, &eBfz8)
+var scEvS = f("format", &i2L6E, &m2L6E, &t64, ke, &ecEvS)
+var sKwWI = f("namespace", &iGb5i, nil, &t65, ks, &eKwWI)
+var saXhK = f("package", &ijV4I, nil, &t66, ks, &eaXhK)
+var sNRge = s(&iNRge, &mNRge, nil, kT, &eNRge)
+var slYaA = f("packageGroup", &iOYQS, &mOYQS, nil, kT, &elYaA)
+var svea4 = f("associationType", &iWu4j, &mWu4j, nil, ke, &evea4)
+var st12p = s(&it12p, &mt12p, nil, kT, &et12p)
+var sOrBO = f("domain", &ivlIr, nil, &t58, ks, &eOrBO)
+var somKe = f("domainOwner", &iB6R6, nil, &t59, ks, &eomKe)
+var sGsak = f("durationSeconds", &iPhmu, nil, &t70, kl, &eGsak)
+var sWdry = s(&iWdry, &mWdry, &t71, kT, &eWdry)
+var srDlZ = f("authorizationToken", &iLdlk, nil, nil, ks, &erDlZ)
+var smDdf = f("expiration", &inIVj, nil, nil, kt, &emDdf)
+var sDgsx = s(&iDgsx, &mDgsx, nil, kT, &eDgsx)
+var si5mL = f("domain", &ivlIr, nil, &t58, ks, &ei5mL)
+var sE92l = f("domainOwner", &iB6R6, nil, &t59, ks, &eE92l)
+var sQIAl = s(&iQIAl, &mQIAl, nil, kT, &eQIAl)
+var s1sc1 = f("policy", &i0E6U, &m0E6U, nil, kT, &e1sc1)
+var sVfVJ = s(&iVfVJ, &mVfVJ, nil, kT, &eVfVJ)
+var sAj6O = f("domain", &ivlIr, nil, &t58, ks, &eAj6O)
+var scfXB = f("domainOwner", &iB6R6, nil, &t59, ks, &ecfXB)
+var sscNS = f("repository", &i0SVp, nil, &t60, ks, &escNS)
+var sBL5F = f("format", &i2L6E, &m2L6E, &t64, ke, &eBL5F)
+var s5Hn6 = f("namespace", &iGb5i, nil, &t65, ks, &e5Hn6)
+var sKRtN = f("package", &ijV4I, nil, &t66, ks, &eKRtN)
+var soLZJ = f("packageVersion", &ietJC, nil, &t69, ks, &eoLZJ)
+var sCZjW = f("asset", &ituzq, nil, &t72, ks, &eCZjW)
+var s9ig2 = f("packageVersionRevision", &ikVss, nil, &t73, ks, &e9ig2)
+var swtqy = s(&iwtqy, &mwtqy, nil, kT, &ewtqy)
+var sWTq4 = f("asset", &irmPP, nil, &t74, kb, &eWTq4)
+var sooW2 = f("assetName", &ituzq, nil, &t75, ks, &eooW2)
+var sQTuN = f("packageVersion", &ietJC, nil, &t76, ks, &eQTuN)
+var sMOYj = f("packageVersionRevision", &ikVss, nil, &t77, ks, &eMOYj)
+var sekWP = s(&iekWP, &mekWP, nil, kT, &eekWP)
+var sDwhh = f("domain", &ivlIr, nil, &t58, ks, &eDwhh)
+var s7s44 = f("domainOwner", &iB6R6, nil, &t59, ks, &e7s44)
+var spXTr = f("repository", &i0SVp, nil, &t60, ks, &epXTr)
+var s3LzI = f("format", &i2L6E, &m2L6E, &t64, ke, &e3LzI)
+var sAB9W = f("namespace", &iGb5i, nil, &t65, ks, &eAB9W)
+var s3Cuw = f("package", &ijV4I, nil, &t66, ks, &e3Cuw)
+var sRJZH = f("packageVersion", &ietJC, nil, &t69, ks, &eRJZH)
+var swEHq = s(&iwEHq, &mwEHq, nil, kT, &ewEHq)
+var swD17 = f("format", &i2L6E, &m2L6E, nil, ke, &ewD17)
+var sTePB = f("namespace", &iGb5i, nil, nil, ks, &eTePB)
+var sXTx9 = f("package", &ijV4I, nil, nil, ks, &eXTx9)
+var sJcSO = f("version", &ietJC, nil, nil, ks, &eJcSO)
+var sNeME = f("versionRevision", &ikVss, nil, nil, ks, &eNeME)
+var sebXm = f("readme", &iLdlk, nil, nil, ks, &eebXm)
+var sWbVk = s(&iWbVk, &mWbVk, nil, kT, &eWbVk)
+var siQVO = f("domain", &ivlIr, nil, &t58, ks, &eiQVO)
+var sqsQI = f("domainOwner", &iB6R6, nil, &t59, ks, &eqsQI)
+var sW8RM = f("repository", &i0SVp, nil, &t60, ks, &eW8RM)
+var s9t7m = f("format", &i2L6E, &m2L6E, &t64, ke, &e9t7m)
+var sWKvK = f("endpointType", &iRWh6, &mRWh6, &t78, ke, &eWKvK)
+var sXwzy = s(&iXwzy, &mXwzy, nil, kT, &eXwzy)
+var sX17Z = f("repositoryEndpoint", &iLdlk, nil, nil, ks, &eX17Z)
+var st0Xj = s(&it0Xj, &mt0Xj, nil, kT, &et0Xj)
+var stmPc = f("domain", &ivlIr, nil, &t58, ks, &etmPc)
+var s6PkV = f("domainOwner", &iB6R6, nil, &t59, ks, &e6PkV)
+var sb6xx = f("repository", &i0SVp, nil, &t60, ks, &eb6xx)
+var ss4lC = s(&is4lC, &ms4lC, nil, kT, &es4lC)
+var sw6Df = f("policy", &i0E6U, &m0E6U, nil, kT, &ew6Df)
+var sfQlJ = s(&ifQlJ, &mfQlJ, nil, kT, &efQlJ)
+var sgtGv = f("domain", &ivlIr, nil, &t58, ks, &egtGv)
+var suTnk = f("domainOwner", &iB6R6, nil, &t59, ks, &euTnk)
+var scXZI = f("packageGroup", &inHqp, nil, &t68, ks, &ecXZI)
+var sIfpi = f("originRestrictionType", &iEaaR, &mEaaR, &t79, ke, &eIfpi)
+var svG6z = f("maxResults", &irJD5, nil, &t80, ki, &evG6z)
+var sOZX7 = f("nextToken", &iMfLZ, nil, &t81, ks, &eOZX7)
+var sw2G1 = s(&iw2G1, &mw2G1, nil, kT, &ew2G1)
+var sEuMK = f("allowedRepositories", &iyW72, &myW72, nil, kL, &eEuMK)
+var sHcOu = f("nextToken", &iMfLZ, nil, nil, ks, &eHcOu)
+var s9AmE = s(&i9AmE, &m9AmE, nil, kT, &e9AmE)
+var spwzJ = f("domain", &ivlIr, nil, &t58, ks, &epwzJ)
+var sMYnw = f("domainOwner", &iB6R6, nil, &t59, ks, &eMYnw)
+var sgbUs = f("packageGroup", &inHqp, nil, &t68, ks, &egbUs)
+var szan4 = f("maxResults", &ihNuU, nil, &t80, ki, &ezan4)
+var slFI3 = f("nextToken", &iMfLZ, nil, &t81, ks, &elFI3)
+var s21DW = f("preview", &inNXF, nil, &t82, kz, &e21DW)
+var sDbQu = s(&iDbQu, &mDbQu, nil, kT, &eDbQu)
+var sTKvp = f("packages", &iryjw, &mryjw, nil, kL, &eTKvp)
+var sMEX6 = f("nextToken", &iMfLZ, nil, nil, ks, &eMEX6)
+var sigLE = s(&iigLE, &migLE, nil, kT, &eigLE)
+var sUzVT = f("maxResults", &i38s8, nil, nil, ki, &eUzVT)
+var sAWZj = f("nextToken", &iMfLZ, nil, nil, ks, &eAWZj)
+var sJxrW = s(&iJxrW, &mJxrW, nil, kT, &eJxrW)
+var sx7Uo = f("domains", &ivdM4, &mvdM4, nil, kL, &ex7Uo)
+var sx9Ss = f("nextToken", &iMfLZ, nil, nil, ks, &ex9Ss)
+var sPleg = s(&iPleg, &mPleg, nil, kT, &ePleg)
+var sedEd = f("domain", &ivlIr, nil, &t58, ks, &eedEd)
+var smPvX = f("domainOwner", &iB6R6, nil, &t59, ks, &emPvX)
+var sCWLI = f("maxResults", &ii8ox, nil, &t80, ki, &eCWLI)
+var snYJn = f("nextToken", &iMfLZ, nil, &t81, ks, &enYJn)
+var sGx3f = f("prefix", &iWZnP, nil, &t83, ks, &eGx3f)
+var seIu9 = s(&ieIu9, &meIu9, nil, kT, &eeIu9)
+var sRqAb = f("packageGroups", &iKp9Z, &mKp9Z, nil, kL, &eRqAb)
+var sFVG8 = f("nextToken", &iMfLZ, nil, nil, ks, &eFVG8)
+var sl75F = s(&il75F, &ml75F, nil, kT, &el75F)
+var sGj42 = f("domain", &ivlIr, nil, &t58, ks, &eGj42)
+var s4XlH = f("domainOwner", &iB6R6, nil, &t59, ks, &e4XlH)
+var sYz5U = f("repository", &i0SVp, nil, &t60, ks, &eYz5U)
+var sllTU = f("format", &i2L6E, &m2L6E, &t64, ke, &ellTU)
+var sLjKf = f("namespace", &iGb5i, nil, &t65, ks, &eLjKf)
+var szplt = f("packagePrefix", &ijV4I, nil, &t84, ks, &ezplt)
+var sRbq1 = f("maxResults", &ihNuU, nil, &t80, ki, &eRbq1)
+var sNG75 = f("nextToken", &iMfLZ, nil, &t81, ks, &eNG75)
+var smxeT = f("publish", &iSKPM, &mSKPM, &t85, ke, &emxeT)
+var s1jHj = f("upstream", &iLbCX, &mLbCX, &t86, ke, &e1jHj)
+var sW61x = s(&iW61x, &mW61x, nil, kT, &eW61x)
+var skskQ = f("packages", &ioYYG, &moYYG, nil, kL, &ekskQ)
+var soAac = f("nextToken", &iMfLZ, nil, nil, ks, &eoAac)
+var sc8jn = s(&ic8jn, &mc8jn, nil, kT, &ec8jn)
+var svMX2 = f("domain", &ivlIr, nil, &t58, ks, &evMX2)
+var seX40 = f("domainOwner", &iB6R6, nil, &t59, ks, &eeX40)
+var sjkUn = f("repository", &i0SVp, nil, &t60, ks, &ejkUn)
+var svOJA = f("format", &i2L6E, &m2L6E, &t64, ke, &evOJA)
+var sVQVU = f("namespace", &iGb5i, nil, &t65, ks, &eVQVU)
+var s9lh6 = f("package", &ijV4I, nil, &t66, ks, &e9lh6)
+var sYLjV = f("packageVersion", &ietJC, nil, &t69, ks, &eYLjV)
+var sZULp = f("maxResults", &iu6oX, nil, &t80, ki, &eZULp)
+var sTC9j = f("nextToken", &iMfLZ, nil, &t81, ks, &eTC9j)
+var sbY0P = s(&ibY0P, &mbY0P, nil, kT, &ebY0P)
+var sRCJT = f("format", &i2L6E, &m2L6E, nil, ke, &eRCJT)
+var sLcB7 = f("namespace", &iGb5i, nil, nil, ks, &eLcB7)
+var s3297 = f("package", &ijV4I, nil, nil, ks, &e3297)
+var sLWzp = f("version", &ietJC, nil, nil, ks, &eLWzp)
+var sddJR = f("versionRevision", &ikVss, nil, nil, ks, &eddJR)
+var sXv6y = f("nextToken", &iMfLZ, nil, nil, ks, &eXv6y)
+var sJFEC = f("assets", &iNItD, &mNItD, nil, kL, &eJFEC)
+var sRX0a = s(&iRX0a, &mRX0a, nil, kT, &eRX0a)
+var sbgdB = f("domain", &ivlIr, nil, &t58, ks, &ebgdB)
+var sJSai = f("domainOwner", &iB6R6, nil, &t59, ks, &eJSai)
+var sOSSi = f("repository", &i0SVp, nil, &t60, ks, &eOSSi)
+var sfLcQ = f("format", &i2L6E, &m2L6E, &t64, ke, &efLcQ)
+var smVd0 = f("namespace", &iGb5i, nil, &t65, ks, &emVd0)
+var sMPKf = f("package", &ijV4I, nil, &t66, ks, &eMPKf)
+var sofcQ = f("packageVersion", &ietJC, nil, &t69, ks, &eofcQ)
+var sabDF = f("nextToken", &iMfLZ, nil, &t81, ks, &eabDF)
+var sW6Jn = s(&iW6Jn, &mW6Jn, nil, kT, &eW6Jn)
+var sIUP4 = f("format", &i2L6E, &m2L6E, nil, ke, &eIUP4)
+var s2g4x = f("namespace", &iGb5i, nil, nil, ks, &e2g4x)
+var s8eUW = f("package", &ijV4I, nil, nil, ks, &e8eUW)
+var sKmIX = f("version", &ietJC, nil, nil, ks, &eKmIX)
+var sGQnl = f("versionRevision", &ikVss, nil, nil, ks, &eGQnl)
+var ssfLd = f("nextToken", &iMfLZ, nil, nil, ks, &esfLd)
+var strIF = f("dependencies", &iJgzu, &mJgzu, nil, kL, &etrIF)
+var sNpxQ = s(&iNpxQ, &mNpxQ, nil, kT, &eNpxQ)
+var s76sI = f("domain", &ivlIr, nil, &t58, ks, &e76sI)
+var sqjTp = f("domainOwner", &iB6R6, nil, &t59, ks, &eqjTp)
+var sIeEC = f("repository", &i0SVp, nil, &t60, ks, &eIeEC)
+var slN1l = f("format", &i2L6E, &m2L6E, &t64, ke, &elN1l)
+var saPOV = f("namespace", &iGb5i, nil, &t65, ks, &eaPOV)
+var sJ9rF = f("package", &ijV4I, nil, &t66, ks, &eJ9rF)
+var sebic = f("status", &ioeho, &moeho, &t87, ke, &eebic)
+var sQlPx = f("sortBy", &imCVm, &mmCVm, &t88, ke, &eQlPx)
+var sYduX = f("maxResults", &ilwEr, nil, &t80, ki, &eYduX)
+var sfql3 = f("nextToken", &iMfLZ, nil, &t81, ks, &efql3)
+var sK3KI = f("originType", &iYEvs, &mYEvs, &t89, ke, &eK3KI)
+var sBj0v = s(&iBj0v, &mBj0v, nil, kT, &eBj0v)
+var sISbK = f("defaultDisplayVersion", &ietJC, nil, nil, ks, &eISbK)
+var s8ajx = f("format", &i2L6E, &m2L6E, nil, ke, &e8ajx)
+var sSy1u = f("namespace", &iGb5i, nil, nil, ks, &eSy1u)
+var s5Ak3 = f("package", &ijV4I, nil, nil, ks, &e5Ak3)
+var s4dye = f("versions", &irHnQ, &mrHnQ, nil, kL, &e4dye)
+var szxr2 = f("nextToken", &iMfLZ, nil, nil, ks, &ezxr2)
+var shE14 = s(&ihE14, &mhE14, nil, kT, &ehE14)
+var skLjG = f("domain", &ivlIr, nil, &t58, ks, &ekLjG)
+var sbtyq = f("domainOwner", &iB6R6, nil, &t59, ks, &ebtyq)
+var s1PGe = f("administratorAccount", &iB6R6, nil, &t90, ks, &e1PGe)
+var seGOo = f("repositoryPrefix", &i0SVp, nil, &t91, ks, &eeGOo)
+var s28u3 = f("maxResults", &iUNYu, nil, &t80, ki, &e28u3)
+var shuA1 = f("nextToken", &iMfLZ, nil, &t81, ks, &ehuA1)
+var sxEhI = s(&ixEhI, &mxEhI, nil, kT, &exEhI)
+var sxXJv = f("repositories", &ivTkY, &mvTkY, nil, kL, &exXJv)
+var sd5gy = f("nextToken", &iMfLZ, nil, nil, ks, &ed5gy)
+var sDDKe = s(&iDDKe, &mDDKe, nil, kT, &eDDKe)
+var sXFic = f("repositoryPrefix", &i0SVp, nil, &t91, ks, &eXFic)
+var s69xs = f("maxResults", &iIqtS, nil, &t80, ki, &e69xs)
+var sF150 = f("nextToken", &iMfLZ, nil, &t81, ks, &eF150)
+var sIS1f = s(&iIS1f, &mIS1f, nil, kT, &eIS1f)
+var sXBw8 = f("repositories", &ivTkY, &mvTkY, nil, kL, &eXBw8)
+var szaTg = f("nextToken", &iMfLZ, nil, nil, ks, &ezaTg)
+var s7PoC = s(&i7PoC, &m7PoC, nil, kT, &e7PoC)
+var sFOfc = f("domain", &ivlIr, nil, &t58, ks, &eFOfc)
+var sITeL = f("domainOwner", &iB6R6, nil, &t59, ks, &eITeL)
+var sZ6Pu = f("packageGroup", &inHqp, nil, &t68, ks, &eZ6Pu)
+var sXlPL = f("maxResults", &ii8ox, nil, &t80, ki, &eXlPL)
+var s7CqS = f("nextToken", &iMfLZ, nil, &t81, ks, &e7CqS)
+var snRrj = s(&inRrj, &mnRrj, nil, kT, &enRrj)
+var s5mDC = f("packageGroups", &iKp9Z, &mKp9Z, nil, kL, &e5mDC)
+var sTBsm = f("nextToken", &iMfLZ, nil, nil, ks, &eTBsm)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, &t92, ks, &er9js)
+var sq0Qz = s(&iq0Qz, &mq0Qz, nil, kT, &eq0Qz)
+var sBWFN = f("tags", &ivT8A, &mvT8A, nil, kL, &eBWFN)
+var sGtCx = s(&iGtCx, &mGtCx, nil, kT, &eGtCx)
+var sJhhs = f("domain", &ivlIr, nil, &t58, ks, &eJhhs)
+var sRLWr = f("domainOwner", &iB6R6, nil, &t59, ks, &eRLWr)
+var s1PSV = f("repository", &i0SVp, nil, &t60, ks, &e1PSV)
+var sJBDx = f("format", &i2L6E, &m2L6E, &t64, ke, &eJBDx)
+var s7g8x = f("namespace", &iGb5i, nil, &t65, ks, &e7g8x)
+var sn2SJ = f("package", &ijV4I, nil, &t66, ks, &en2SJ)
+var sWB7C = f("packageVersion", &ietJC, nil, &t69, ks, &eWB7C)
+var shSDq = f("assetContent", &irmPP, nil, &t74, kb, &ehSDq)
+var sZ71Y = f("assetName", &ituzq, nil, &t72, ks, &eZ71Y)
+var slYc2 = f("assetSHA256", &i6JKn, nil, &t93, ks, &elYc2)
+var s1rSa = f("unfinished", &inNXF, nil, &t94, kz, &e1rSa)
+var s2krs = s(&i2krs, &m2krs, nil, kT, &e2krs)
+var sARqJ = f("format", &i2L6E, &m2L6E, nil, ke, &eARqJ)
+var sKwEC = f("namespace", &iGb5i, nil, nil, ks, &eKwEC)
+var sO6wm = f("package", &ijV4I, nil, nil, ks, &eO6wm)
+var sBPcj = f("version", &ietJC, nil, nil, ks, &eBPcj)
+var sioyK = f("versionRevision", &ikVss, nil, nil, ks, &eioyK)
+var s8lxO = f("status", &ioeho, &moeho, nil, ke, &e8lxO)
+var smlq4 = f("asset", &ixnbE, &mxnbE, nil, kT, &emlq4)
+var siFIi = s(&iiFIi, &miFIi, nil, kT, &eiFIi)
+var s2cxQ = f("domain", &ivlIr, nil, nil, ks, &e2cxQ)
+var sfXWt = f("domainOwner", &iB6R6, nil, nil, ks, &efXWt)
+var skXxj = f("policyRevision", &iVAuO, nil, nil, ks, &ekXxj)
+var sqNHR = f("policyDocument", &iYAeA, nil, nil, ks, &eqNHR)
+var s9wVX = s(&i9wVX, &m9wVX, nil, kT, &e9wVX)
+var sAK12 = f("policy", &i0E6U, &m0E6U, nil, kT, &eAK12)
+var sxpwV = s(&ixpwV, &mxpwV, nil, kT, &expwV)
+var srlYE = f("domain", &ivlIr, nil, &t58, ks, &erlYE)
+var shDSU = f("domainOwner", &iB6R6, nil, &t59, ks, &ehDSU)
+var sINoW = f("repository", &i0SVp, nil, &t60, ks, &eINoW)
+var s0tfH = f("format", &i2L6E, &m2L6E, &t64, ke, &e0tfH)
+var szwfD = f("namespace", &iGb5i, nil, &t65, ks, &ezwfD)
+var s2ScL = f("package", &ijV4I, nil, &t66, ks, &e2ScL)
+var s0fqY = f("restrictions", &iy1j6, &my1j6, nil, kT, &e0fqY)
+var sOyNP = s(&iOyNP, &mOyNP, nil, kT, &eOyNP)
+var sDfBy = f("originConfiguration", &irI7C, &mrI7C, nil, kT, &eDfBy)
+var ssEvl = s(&isEvl, &msEvl, nil, kT, &esEvl)
+var sxCWs = f("domain", &ivlIr, nil, &t58, ks, &exCWs)
+var sLa3z = f("domainOwner", &iB6R6, nil, &t59, ks, &eLa3z)
+var sVGCo = f("repository", &i0SVp, nil, &t60, ks, &eVGCo)
+var s42XN = f("policyRevision", &iVAuO, nil, nil, ks, &e42XN)
+var szjtl = f("policyDocument", &iYAeA, nil, nil, ks, &ezjtl)
+var sGjps = s(&iGjps, &mGjps, nil, kT, &eGjps)
+var sG3Nt = f("policy", &i0E6U, &m0E6U, nil, kT, &eG3Nt)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, &t92, ks, &eyYnI)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var sejn4 = s(&iejn4, nil, nil, kT, &eejn4)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, &t92, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var spciD = s(&ipciD, nil, nil, kT, &epciD)
+var siU6c = s(&iiU6c, &miU6c, nil, kT, &eiU6c)
+var sfCrO = f("domain", &ivlIr, nil, &t58, ks, &efCrO)
+var se5wI = f("domainOwner", &iB6R6, nil, &t59, ks, &ee5wI)
+var sP3C2 = f("packageGroup", &inHqp, nil, nil, ks, &eP3C2)
+var sjuMj = f("contactInfo", &iL3Zu, nil, nil, ks, &ejuMj)
+var sJ6L6 = f("description", &iaKgY, nil, nil, ks, &eJ6L6)
+var sq2zx = s(&iq2zx, &mq2zx, nil, kT, &eq2zx)
+var sj1o0 = f("domain", &ivlIr, nil, &t58, ks, &ej1o0)
+var sBevf = f("domainOwner", &iB6R6, nil, &t59, ks, &eBevf)
+var swzC9 = f("packageGroup", &inHqp, nil, &t68, ks, &ewzC9)
+var sWasN = f("restrictions", &ija29, &mja29, nil, kM, &eWasN)
+var swidb = f("addAllowedRepositories", &irn3l, &mrn3l, nil, kL, &ewidb)
+var sOSsC = f("removeAllowedRepositories", &irn3l, &mrn3l, nil, kL, &eOSsC)
+var sEXDv = s(&iEXDv, &mEXDv, nil, kT, &eEXDv)
+var sOQHG = f("packageGroup", &iOYQS, &mOYQS, nil, kT, &eOQHG)
+var sNkQm = f("allowedRepositoryUpdates", &ijpic, &mjpic, nil, kM, &eNkQm)
+var sdfFd = s(&idfFd, &mdfFd, nil, kT, &edfFd)
+var s2jMn = f("packageGroup", &iOYQS, &mOYQS, nil, kT, &e2jMn)
+var s1MUe = s(&i1MUe, &m1MUe, nil, kT, &e1MUe)
+var scrUc = f("domain", &ivlIr, nil, &t58, ks, &ecrUc)
+var s2abC = f("domainOwner", &iB6R6, nil, &t59, ks, &e2abC)
+var sbJiW = f("repository", &i0SVp, nil, &t60, ks, &ebJiW)
+var s17Oq = f("format", &i2L6E, &m2L6E, &t64, ke, &e17Oq)
+var s9Mfm = f("namespace", &iGb5i, nil, &t65, ks, &e9Mfm)
+var slDn5 = f("package", &ijV4I, nil, &t66, ks, &elDn5)
+var sO31m = f("versions", &izHYd, &mzHYd, nil, kL, &eO31m)
+var sdcIS = f("versionRevisions", &iUe8L, &mUe8L, nil, kM, &edcIS)
+var swjDW = f("expectedStatus", &ioeho, &moeho, nil, ke, &ewjDW)
+var s9Jod = f("targetStatus", &ioeho, &moeho, nil, ke, &e9Jod)
+var sflEz = s(&iflEz, &mflEz, nil, kT, &eflEz)
+var szBee = f("successfulVersions", &iSCxj, &mSCxj, nil, kM, &ezBee)
+var sYDgm = f("failedVersions", &iZVRR, &mZVRR, nil, kM, &eYDgm)
+var sypdm = s(&iypdm, &mypdm, nil, kT, &eypdm)
+var sZa1b = f("domain", &ivlIr, nil, &t58, ks, &eZa1b)
+var sKXuG = f("domainOwner", &iB6R6, nil, &t59, ks, &eKXuG)
+var spahQ = f("repository", &i0SVp, nil, &t60, ks, &epahQ)
+var sBUYX = f("description", &iaKgY, nil, nil, ks, &eBUYX)
+var sk4Pk = f("upstreams", &iwfTR, &mwfTR, nil, kL, &ek4Pk)
+var sx4Ca = s(&ix4Ca, &mx4Ca, nil, kT, &ex4Ca)
+var s3TYJ = f("repository", &iPcGq, &mPcGq, nil, kT, &e3TYJ)
+
+var AssociateExternalConnection = &sdf1s
+
+var CopyPackageVersions = &sUemw
+
+var CreateDomain = &stkBq
+
+var CreatePackageGroup = &sIsgO
+
+var CreateRepository = &swxYa
+
+var DeleteDomain = &saace
+
+var DeleteDomainPermissionsPolicy = &sYCW2
+
+var DeletePackage = &srHxM
+
+var DeletePackageGroup = &sZvPn
+
+var DeletePackageVersions = &sUAa8
+
+var DeleteRepository = &sSWaB
+
+var DeleteRepositoryPermissionsPolicy = &sGgBp
+
+var DescribeDomain = &sU0Jn
+
+var DescribePackage = &sVhUa
+
+var DescribePackageGroup = &sIHTF
+
+var DescribePackageVersion = &s0Vtx
+
+var DescribeRepository = &siW95
+
+var DisassociateExternalConnection = &scIPA
+
+var DisposePackageVersions = &sncKi
+
+var GetAssociatedPackageGroup = &s2gkQ
+
+var GetAuthorizationToken = &srR3Y
+
+var GetDomainPermissionsPolicy = &swn5Q
+
+var GetPackageVersionAsset = &sWaeb
+
+var GetPackageVersionReadme = &sWC1a
+
+var GetRepositoryEndpoint = &swL9x
+
+var GetRepositoryPermissionsPolicy = &s2PeI
+
+var ListAllowedRepositoriesForGroup = &sZyKF
+
+var ListAssociatedPackages = &s6Gty
+
+var ListDomains = &sHD0o
+
+var ListPackageGroups = &sdmDC
+
+var ListPackages = &sOrGb
+
+var ListPackageVersionAssets = &sDgRu
+
+var ListPackageVersionDependencies = &swugD
+
+var ListPackageVersions = &sd2Bn
+
+var ListRepositories = &sNzzQ
+
+var ListRepositoriesInDomain = &sPPSD
+
+var ListSubPackageGroups = &sti5c
+
+var ListTagsForResource = &sM9Sf
+
+var PublishPackageVersion = &sbheB
+
+var PutDomainPermissionsPolicy = &shvd2
+
+var PutPackageOriginConfiguration = &srbLR
+
+var PutRepositoryPermissionsPolicy = &sR407
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdatePackageGroup = &smGVw
+
+var UpdatePackageGroupOriginConfiguration = &s9Tst
+
+var UpdatePackageVersionsStatus = &sFsXw
+
+var UpdateRepository = &sg0qd
+
+var _CodeArtifactControlPlaneService = &slzn3
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccountId = &sB6R6
+
+var AllowPublish = &sSKPM
+var AllowPublish_ALLOW = &s4DrT
+var AllowPublish_BLOCK = &secQY
+
+var AllowUpstream = &sLbCX
+var AllowUpstream_ALLOW = &sDlRn
+var AllowUpstream_BLOCK = &s8ZZy
+
+var _Arn = &sc9eP
+
+var _Asset = &srmPP
+
+var _AssetHashes = &saA5Y
+var _AssetHashes_key = &sJFrz
+var _AssetHashes_value = &sEkMD
+
+var _AssetName = &stuzq
+
+var AssetSummary = &sxnbE
+var AssetSummary_name = &sCwva
+var AssetSummary_size = &sHH05
+var AssetSummary_hashes = &svmBe
+
+var _AssetSummaryList = &sNItD
+var _AssetSummaryList_member = &sX9C5
+
+var AssociatedPackage = &sqN3O
+var AssociatedPackage_format = &sHnDT
+var AssociatedPackage_namespace = &svF2x
+var AssociatedPackage_package = &sxavT
+var AssociatedPackage_associationType = &sHvAi
+
+var _AssociatedPackageList = &sryjw
+var _AssociatedPackageList_member = &sT0qH
+
+var _AuthorizationTokenDurationSeconds = &sPhmu
+
+var _BooleanOptional = &snNXF
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _Description = &saKgY
+
+var DomainDescription = &sm5N2
+var DomainDescription_name = &sstG0
+var DomainDescription_owner = &s5bNH
+var DomainDescription_arn = &sX5lG
+var DomainDescription_status = &sRJ6x
+var DomainDescription_createdTime = &sb2Oz
+var DomainDescription_encryptionKey = &sCMIG
+var DomainDescription_repositoryCount = &sAJ9R
+var DomainDescription_assetSizeBytes = &s5c5w
+var DomainDescription_s3BucketArn = &sQUhL
+
+var DomainEntryPoint = &sGlcZ
+var DomainEntryPoint_repositoryName = &sqKFG
+var DomainEntryPoint_externalConnectionName = &sA86j
+
+var _DomainName = &svlIr
+
+var DomainStatus = &s1DPe
+var DomainStatus_ACTIVE = &sFWyJ
+var DomainStatus_DELETED = &sNm8v
+
+var DomainSummary = &sz8lN
+var DomainSummary_name = &saHuf
+var DomainSummary_owner = &sV3zx
+var DomainSummary_arn = &sI0bE
+var DomainSummary_status = &spaDb
+var DomainSummary_createdTime = &spPou
+var DomainSummary_encryptionKey = &s1tH4
+
+var _DomainSummaryList = &svdM4
+var _DomainSummaryList_member = &sHBL2
+
+var EndpointType = &sRWh6
+var EndpointType_DUALSTACK = &so5NA
+var EndpointType_IPV4 = &s9JPr
+
+var _ErrorMessage = &suPT3
+
+var _ExternalConnectionName = &seSGU
+
+var ExternalConnectionStatus = &sBfwZ
+var ExternalConnectionStatus_AVAILABLE = &sq7Dl
+
+var HashAlgorithm = &siNzA
+var HashAlgorithm_MD5 = &sPW0B
+var HashAlgorithm_SHA1 = &s1yfN
+var HashAlgorithm_SHA256 = &sCM9R
+var HashAlgorithm_SHA512 = &snZd7
+
+var _HashValue = &sCWbO
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var LicenseInfo = &stucm
+var LicenseInfo_name = &snpzw
+var LicenseInfo_url = &s6O4c
+
+var _LicenseInfoList = &sdYcE
+var _LicenseInfoList_member = &sW8nX
+
+var _ListAllowedRepositoriesForGroupMaxResults = &srJD5
+
+var _ListDomainsMaxResults = &s38s8
+
+var _ListPackageGroupsMaxResults = &si8ox
+
+var _ListPackagesMaxResults = &shNuU
+
+var _ListPackageVersionAssetsMaxResults = &su6oX
+
+var _ListPackageVersionsMaxResults = &slwEr
+
+var _ListRepositoriesInDomainMaxResults = &sUNYu
+
+var _ListRepositoriesMaxResults = &sIqtS
+
+var _Long = &shAv0
+
+var _LongOptional = &sfSkn
+
+var _OriginRestrictions = &sja29
+var _OriginRestrictions_key = &shhln
+var _OriginRestrictions_value = &sPPmB
+
+var PackageDependency = &sPr2S
+var PackageDependency_namespace = &sxp6F
+var PackageDependency_package = &skhw4
+var PackageDependency_dependencyType = &s1v8n
+var PackageDependency_versionRequirement = &sh6pi
+
+var _PackageDependencyList = &sJgzu
+var _PackageDependencyList_member = &sIY6U
+
+var PackageDescription = &sWZVr
+var PackageDescription_format = &sGBS3
+var PackageDescription_namespace = &sjwz8
+var PackageDescription_name = &shOyh
+var PackageDescription_originConfiguration = &s9Pj4
+
+var PackageFormat = &s2L6E
+var PackageFormat_NPM = &sVkC4
+var PackageFormat_PYPI = &sX6O1
+var PackageFormat_MAVEN = &s2AXe
+var PackageFormat_NUGET = &s8yaD
+var PackageFormat_GENERIC = &sR28l
+var PackageFormat_RUBY = &sLQ1b
+var PackageFormat_SWIFT = &sLnKk
+var PackageFormat_CARGO = &swzuA
+
+var PackageGroupAllowedRepository = &spVq4
+var PackageGroupAllowedRepository_repositoryName = &s0Ioz
+var PackageGroupAllowedRepository_originRestrictionType = &szml3
+
+var _PackageGroupAllowedRepositoryList = &srn3l
+var _PackageGroupAllowedRepositoryList_member = &sTRyE
+
+var _PackageGroupAllowedRepositoryUpdate = &sPxp5
+var _PackageGroupAllowedRepositoryUpdate_key = &sf6lp
+var _PackageGroupAllowedRepositoryUpdate_value = &s1T6P
+
+var _PackageGroupAllowedRepositoryUpdates = &sjpic
+var _PackageGroupAllowedRepositoryUpdates_key = &svkv7
+var _PackageGroupAllowedRepositoryUpdates_value = &saGLW
+
+var PackageGroupAllowedRepositoryUpdateType = &szq2U
+var PackageGroupAllowedRepositoryUpdateType_ADDED = &sQLza
+var PackageGroupAllowedRepositoryUpdateType_REMOVED = &sT4px
+
+var PackageGroupAssociationType = &sWu4j
+var PackageGroupAssociationType_STRONG = &sQMHN
+var PackageGroupAssociationType_WEAK = &sQTZK
+
+var _PackageGroupContactInfo = &sL3Zu
+
+var PackageGroupDescription = &sOYQS
+var PackageGroupDescription_arn = &syOEw
+var PackageGroupDescription_pattern = &spsJp
+var PackageGroupDescription_domainName = &s6fqv
+var PackageGroupDescription_domainOwner = &sC7JN
+var PackageGroupDescription_createdTime = &s586x
+var PackageGroupDescription_contactInfo = &sJL93
+var PackageGroupDescription_description = &sfYEv
+var PackageGroupDescription_originConfiguration = &s7p83
+var PackageGroupDescription_parent = &slOLL
+
+var PackageGroupOriginConfiguration = &sRVKM
+var PackageGroupOriginConfiguration_restrictions = &s4XHG
+
+var PackageGroupOriginRestriction = &sbFLH
+var PackageGroupOriginRestriction_mode = &sDofn
+var PackageGroupOriginRestriction_effectiveMode = &s2xx8
+var PackageGroupOriginRestriction_inheritedFrom = &sMjas
+var PackageGroupOriginRestriction_repositoriesCount = &sZyS6
+
+var PackageGroupOriginRestrictionMode = &s0B6d
+var PackageGroupOriginRestrictionMode_ALLOW = &siPDU
+var PackageGroupOriginRestrictionMode_ALLOW_SPECIFIC_REPOSITORIES = &sINk8
+var PackageGroupOriginRestrictionMode_BLOCK = &sUGlP
+var PackageGroupOriginRestrictionMode_INHERIT = &smCuA
+
+var _PackageGroupOriginRestrictions = &s1dl7
+var _PackageGroupOriginRestrictions_key = &skGx9
+var _PackageGroupOriginRestrictions_value = &sJRoa
+
+var PackageGroupOriginRestrictionType = &sEaaR
+var PackageGroupOriginRestrictionType_EXTERNAL_UPSTREAM = &s0vdq
+var PackageGroupOriginRestrictionType_INTERNAL_UPSTREAM = &sxn2j
+var PackageGroupOriginRestrictionType_PUBLISH = &sFNKx
+
+var _PackageGroupPattern = &snHqp
+
+var _PackageGroupPatternPrefix = &sWZnP
+
+var PackageGroupReference = &sxWGz
+var PackageGroupReference_arn = &s95SM
+var PackageGroupReference_pattern = &se8dN
+
+var PackageGroupSummary = &s9QYg
+var PackageGroupSummary_arn = &s0zic
+var PackageGroupSummary_pattern = &sbAhT
+var PackageGroupSummary_domainName = &s45lg
+var PackageGroupSummary_domainOwner = &sdEeF
+var PackageGroupSummary_createdTime = &swxym
+var PackageGroupSummary_contactInfo = &sMman
+var PackageGroupSummary_description = &spMdb
+var PackageGroupSummary_originConfiguration = &sX05d
+var PackageGroupSummary_parent = &sJ2l1
+
+var _PackageGroupSummaryList = &sKp9Z
+var _PackageGroupSummaryList_member = &sHQwb
+
+var _PackageName = &sjV4I
+
+var _PackageNamespace = &sGb5i
+
+var PackageOriginConfiguration = &srI7C
+var PackageOriginConfiguration_restrictions = &sQYpv
+
+var PackageOriginRestrictions = &sy1j6
+var PackageOriginRestrictions_publish = &srtvh
+var PackageOriginRestrictions_upstream = &sAOCi
+
+var PackageSummary = &s71ic
+var PackageSummary_format = &sYKHS
+var PackageSummary_namespace = &smFVj
+var PackageSummary_package = &szexI
+var PackageSummary_originConfiguration = &s6tXc
+
+var _PackageSummaryList = &soYYG
+var _PackageSummaryList_member = &sHXA4
+
+var _PackageVersion = &setJC
+
+var PackageVersionDescription = &sF76D
+var PackageVersionDescription_format = &sKtz0
+var PackageVersionDescription_namespace = &s23k7
+var PackageVersionDescription_packageName = &sKNlR
+var PackageVersionDescription_displayName = &sMVoA
+var PackageVersionDescription_version = &s5P2J
+var PackageVersionDescription_summary = &sGgI9
+var PackageVersionDescription_homePage = &sxKgK
+var PackageVersionDescription_sourceCodeRepository = &s0xDQ
+var PackageVersionDescription_publishedTime = &skPkK
+var PackageVersionDescription_licenses = &sRmva
+var PackageVersionDescription_revision = &sGgAy
+var PackageVersionDescription_status = &suB79
+var PackageVersionDescription_origin = &sCmpb
+
+var PackageVersionError = &s5CuZ
+var PackageVersionError_errorCode = &sgwhf
+var PackageVersionError_errorMessage = &sM291
+
+var PackageVersionErrorCode = &smowS
+var PackageVersionErrorCode_ALREADY_EXISTS = &srSOg
+var PackageVersionErrorCode_MISMATCHED_REVISION = &s9U1O
+var PackageVersionErrorCode_MISMATCHED_STATUS = &sghde
+var PackageVersionErrorCode_NOT_ALLOWED = &sGCxx
+var PackageVersionErrorCode_NOT_FOUND = &sZowR
+var PackageVersionErrorCode_SKIPPED = &swhMr
+
+var _PackageVersionErrorMap = &sZVRR
+var _PackageVersionErrorMap_key = &sA2ou
+var _PackageVersionErrorMap_value = &si0jk
+
+var _PackageVersionList = &szHYd
+var _PackageVersionList_member = &sM3pE
+
+var PackageVersionOrigin = &sUssT
+var PackageVersionOrigin_domainEntryPoint = &sNFs0
+var PackageVersionOrigin_originType = &sCcWD
+
+var PackageVersionOriginType = &sYEvs
+var PackageVersionOriginType_INTERNAL = &sGIHl
+var PackageVersionOriginType_EXTERNAL = &smFIm
+var PackageVersionOriginType_UNKNOWN = &s2PVQ
+
+var _PackageVersionRevision = &skVss
+
+var _PackageVersionRevisionMap = &sUe8L
+var _PackageVersionRevisionMap_key = &s1t3N
+var _PackageVersionRevisionMap_value = &sqksp
+
+var PackageVersionSortType = &smCVm
+var PackageVersionSortType_PUBLISHED_TIME = &sexfT
+
+var PackageVersionStatus = &soeho
+var PackageVersionStatus_PUBLISHED = &sf5Is
+var PackageVersionStatus_UNFINISHED = &su22A
+var PackageVersionStatus_UNLISTED = &sfnbh
+var PackageVersionStatus_ARCHIVED = &srR1G
+var PackageVersionStatus_DISPOSED = &sOgMF
+var PackageVersionStatus_DELETED = &sfyUt
+
+var PackageVersionSummary = &sstTI
+var PackageVersionSummary_version = &sFUOQ
+var PackageVersionSummary_revision = &sfUf0
+var PackageVersionSummary_status = &sDqvb
+var PackageVersionSummary_origin = &sY15U
+
+var _PackageVersionSummaryList = &srHnQ
+var _PackageVersionSummaryList_member = &sHrJ8
+
+var _PaginationToken = &sMfLZ
+
+var _PolicyDocument = &sYAeA
+
+var _PolicyRevision = &sVAuO
+
+var RepositoryDescription = &sPcGq
+var RepositoryDescription_name = &srPON
+var RepositoryDescription_administratorAccount = &sZXoX
+var RepositoryDescription_domainName = &s82SY
+var RepositoryDescription_domainOwner = &sTf5N
+var RepositoryDescription_arn = &sE6YS
+var RepositoryDescription_description = &sFPZz
+var RepositoryDescription_upstreams = &s4RHc
+var RepositoryDescription_externalConnections = &sTo6H
+var RepositoryDescription_createdTime = &s9GAX
+
+var RepositoryExternalConnectionInfo = &spSuT
+var RepositoryExternalConnectionInfo_externalConnectionName = &sQ5rh
+var RepositoryExternalConnectionInfo_packageFormat = &sTkiV
+var RepositoryExternalConnectionInfo_status = &sphYU
+
+var _RepositoryExternalConnectionInfoList = &sX3NP
+var _RepositoryExternalConnectionInfoList_member = &sCre4
+
+var _RepositoryName = &s0SVp
+
+var _RepositoryNameList = &syW72
+var _RepositoryNameList_member = &sLYCC
+
+var RepositorySummary = &sX3wn
+var RepositorySummary_name = &sFx6M
+var RepositorySummary_administratorAccount = &sm8MI
+var RepositorySummary_domainName = &sD5fz
+var RepositorySummary_domainOwner = &sxAwt
+var RepositorySummary_arn = &sPS6c
+var RepositorySummary_description = &sC7QZ
+var RepositorySummary_createdTime = &sA7iV
+
+var _RepositorySummaryList = &svTkY
+var _RepositorySummaryList_member = &sQw8x
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ResourcePolicy = &s0E6U
+var ResourcePolicy_resourceArn = &srWYO
+var ResourcePolicy_revision = &sQS5e
+var ResourcePolicy_document = &spFBO
+
+var ResourceType = &s7i0o
+var ResourceType_DOMAIN = &sIrPo
+var ResourceType_REPOSITORY = &sOqfJ
+var ResourceType_PACKAGE = &sdEJ9
+var ResourceType_PACKAGE_VERSION = &sn4gl
+var ResourceType_ASSET = &s4byq
+
+var _RetryAfterSeconds = &sidPf
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+
+var _SHA256 = &s6JKn
+
+var _String = &sLdlk
+
+var _String255 = &sp8XU
+
+var SuccessfulPackageVersionInfo = &sAVv6
+var SuccessfulPackageVersionInfo_revision = &szsko
+var SuccessfulPackageVersionInfo_status = &sUkcF
+
+var _SuccessfulPackageVersionInfoMap = &sSCxj
+var _SuccessfulPackageVersionInfoMap_key = &sL5wq
+var _SuccessfulPackageVersionInfoMap_value = &s0hxu
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _Timestamp = &snIVj
+
+var UpstreamRepository = &sh5WF
+var UpstreamRepository_repositoryName = &s4E0y
+
+var UpstreamRepositoryInfo = &slosN
+var UpstreamRepositoryInfo_repositoryName = &sTCvF
+
+var _UpstreamRepositoryInfoList = &sn5Ti
+var _UpstreamRepositoryInfoList_member = &sG2qc
+
+var _UpstreamRepositoryList = &swfTR
+var _UpstreamRepositoryList_member = &srsK1
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_ENCRYPTION_KEY_ERROR = &sd1lk
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_OTHER = &saUct
+
+var AssociateExternalConnectionRequest = &s9D07
+var AssociateExternalConnectionRequest_domain = &sTJJ5
+var AssociateExternalConnectionRequest_domainOwner = &ssMzr
+var AssociateExternalConnectionRequest_repository = &sSMSZ
+var AssociateExternalConnectionRequest_externalConnection = &sJdLv
+
+var AssociateExternalConnectionResult = &sRl8E
+var AssociateExternalConnectionResult_repository = &sr7Ag
+
+var CopyPackageVersionsRequest = &sYrJO
+var CopyPackageVersionsRequest_domain = &s1o8g
+var CopyPackageVersionsRequest_domainOwner = &s7Pc2
+var CopyPackageVersionsRequest_sourceRepository = &s4zKg
+var CopyPackageVersionsRequest_destinationRepository = &sqYxt
+var CopyPackageVersionsRequest_format = &sAcjS
+var CopyPackageVersionsRequest_namespace = &syIkm
+var CopyPackageVersionsRequest_package = &syEAU
+var CopyPackageVersionsRequest_versions = &sFuQr
+var CopyPackageVersionsRequest_versionRevisions = &skvGH
+var CopyPackageVersionsRequest_allowOverwrite = &sunCr
+var CopyPackageVersionsRequest_includeFromUpstream = &sifqP
+
+var CopyPackageVersionsResult = &scLaS
+var CopyPackageVersionsResult_successfulVersions = &s4ZUE
+var CopyPackageVersionsResult_failedVersions = &sUNIx
+
+var CreateDomainRequest = &s1D69
+var CreateDomainRequest_domain = &surDr
+var CreateDomainRequest_encryptionKey = &s8ELw
+var CreateDomainRequest_tags = &sOWAP
+
+var CreateDomainResult = &s9o3Y
+var CreateDomainResult_domain = &sfk7J
+
+var CreatePackageGroupRequest = &sKlRf
+var CreatePackageGroupRequest_domain = &suqKC
+var CreatePackageGroupRequest_domainOwner = &sBAFD
+var CreatePackageGroupRequest_packageGroup = &sgSPN
+var CreatePackageGroupRequest_contactInfo = &scLGx
+var CreatePackageGroupRequest_description = &sBGoU
+var CreatePackageGroupRequest_tags = &s739n
+
+var CreatePackageGroupResult = &sfCrD
+var CreatePackageGroupResult_packageGroup = &sO6EY
+
+var CreateRepositoryRequest = &seqW7
+var CreateRepositoryRequest_domain = &szO9I
+var CreateRepositoryRequest_domainOwner = &sVOPY
+var CreateRepositoryRequest_repository = &sEuUR
+var CreateRepositoryRequest_description = &sLl9J
+var CreateRepositoryRequest_upstreams = &s616u
+var CreateRepositoryRequest_tags = &sfRKe
+
+var CreateRepositoryResult = &sXbN0
+var CreateRepositoryResult_repository = &setaW
+
+var DeleteDomainRequest = &skbba
+var DeleteDomainRequest_domain = &sbOHP
+var DeleteDomainRequest_domainOwner = &syezN
+
+var DeleteDomainResult = &s8O0U
+var DeleteDomainResult_domain = &s1fka
+
+var DeleteDomainPermissionsPolicyRequest = &s30EB
+var DeleteDomainPermissionsPolicyRequest_domain = &sVBC2
+var DeleteDomainPermissionsPolicyRequest_domainOwner = &shurX
+var DeleteDomainPermissionsPolicyRequest_policyRevision = &sLCqW
+
+var DeleteDomainPermissionsPolicyResult = &srkrv
+var DeleteDomainPermissionsPolicyResult_policy = &svsHP
+
+var DeletePackageGroupRequest = &slghA
+var DeletePackageGroupRequest_domain = &srUSs
+var DeletePackageGroupRequest_domainOwner = &syYbE
+var DeletePackageGroupRequest_packageGroup = &sc9Ok
+
+var DeletePackageGroupResult = &sSyN5
+var DeletePackageGroupResult_packageGroup = &sKxXL
+
+var DeletePackageRequest = &sE69o
+var DeletePackageRequest_domain = &sKnh7
+var DeletePackageRequest_domainOwner = &s2EGc
+var DeletePackageRequest_repository = &svu8B
+var DeletePackageRequest_format = &svR91
+var DeletePackageRequest_namespace = &spE3k
+var DeletePackageRequest_package = &sIlab
+
+var DeletePackageResult = &seSdh
+var DeletePackageResult_deletedPackage = &sFaJF
+
+var DeletePackageVersionsRequest = &s6dFM
+var DeletePackageVersionsRequest_domain = &s30xg
+var DeletePackageVersionsRequest_domainOwner = &sL9PE
+var DeletePackageVersionsRequest_repository = &sQd4q
+var DeletePackageVersionsRequest_format = &sb4yf
+var DeletePackageVersionsRequest_namespace = &sT1HD
+var DeletePackageVersionsRequest_package = &sFIl1
+var DeletePackageVersionsRequest_versions = &s7S4c
+var DeletePackageVersionsRequest_expectedStatus = &sfvcR
+
+var DeletePackageVersionsResult = &smEkC
+var DeletePackageVersionsResult_successfulVersions = &sXnVq
+var DeletePackageVersionsResult_failedVersions = &s3TSm
+
+var DeleteRepositoryRequest = &swvrc
+var DeleteRepositoryRequest_domain = &s9quW
+var DeleteRepositoryRequest_domainOwner = &s527C
+var DeleteRepositoryRequest_repository = &s0UnZ
+
+var DeleteRepositoryResult = &soJ17
+var DeleteRepositoryResult_repository = &snE7f
+
+var DeleteRepositoryPermissionsPolicyRequest = &seSFm
+var DeleteRepositoryPermissionsPolicyRequest_domain = &sT6wa
+var DeleteRepositoryPermissionsPolicyRequest_domainOwner = &sE5IU
+var DeleteRepositoryPermissionsPolicyRequest_repository = &sY4UZ
+var DeleteRepositoryPermissionsPolicyRequest_policyRevision = &swpve
+
+var DeleteRepositoryPermissionsPolicyResult = &saqHs
+var DeleteRepositoryPermissionsPolicyResult_policy = &sm2fV
+
+var DescribeDomainRequest = &sAFsI
+var DescribeDomainRequest_domain = &s2krI
+var DescribeDomainRequest_domainOwner = &sh4ve
+
+var DescribeDomainResult = &sO9l5
+var DescribeDomainResult_domain = &scjpG
+
+var DescribePackageGroupRequest = &sKi40
+var DescribePackageGroupRequest_domain = &svmm5
+var DescribePackageGroupRequest_domainOwner = &szALa
+var DescribePackageGroupRequest_packageGroup = &sshuX
+
+var DescribePackageGroupResult = &sZp1Z
+var DescribePackageGroupResult_packageGroup = &sbWYh
+
+var DescribePackageRequest = &smrOf
+var DescribePackageRequest_domain = &sqmtb
+var DescribePackageRequest_domainOwner = &s2TM0
+var DescribePackageRequest_repository = &sq7lk
+var DescribePackageRequest_format = &syBOg
+var DescribePackageRequest_namespace = &s98sS
+var DescribePackageRequest_package = &sUsMx
+
+var DescribePackageResult = &sBOZ3
+var DescribePackageResult_package = &s20kU
+
+var DescribePackageVersionRequest = &sRCFa
+var DescribePackageVersionRequest_domain = &sZ17J
+var DescribePackageVersionRequest_domainOwner = &sz9AF
+var DescribePackageVersionRequest_repository = &sIxDk
+var DescribePackageVersionRequest_format = &sS9GF
+var DescribePackageVersionRequest_namespace = &s2RZc
+var DescribePackageVersionRequest_package = &sDZ2D
+var DescribePackageVersionRequest_packageVersion = &suETe
+
+var DescribePackageVersionResult = &sqi0D
+var DescribePackageVersionResult_packageVersion = &sA1lZ
+
+var DescribeRepositoryRequest = &su16k
+var DescribeRepositoryRequest_domain = &sY9M6
+var DescribeRepositoryRequest_domainOwner = &shBrQ
+var DescribeRepositoryRequest_repository = &sFlYO
+
+var DescribeRepositoryResult = &sskE7
+var DescribeRepositoryResult_repository = &s397w
+
+var DisassociateExternalConnectionRequest = &sAJ7a
+var DisassociateExternalConnectionRequest_domain = &sgkVH
+var DisassociateExternalConnectionRequest_domainOwner = &sTOSe
+var DisassociateExternalConnectionRequest_repository = &sLzR8
+var DisassociateExternalConnectionRequest_externalConnection = &spNVz
+
+var DisassociateExternalConnectionResult = &sWe0B
+var DisassociateExternalConnectionResult_repository = &sx11T
+
+var DisposePackageVersionsRequest = &sUQu3
+var DisposePackageVersionsRequest_domain = &sdOU1
+var DisposePackageVersionsRequest_domainOwner = &smZMR
+var DisposePackageVersionsRequest_repository = &sXsqb
+var DisposePackageVersionsRequest_format = &scN7s
+var DisposePackageVersionsRequest_namespace = &sqdxP
+var DisposePackageVersionsRequest_package = &sI2EO
+var DisposePackageVersionsRequest_versions = &sY2gW
+var DisposePackageVersionsRequest_versionRevisions = &sDGDd
+var DisposePackageVersionsRequest_expectedStatus = &sy2J0
+
+var DisposePackageVersionsResult = &sdSnT
+var DisposePackageVersionsResult_successfulVersions = &sZGl6
+var DisposePackageVersionsResult_failedVersions = &s9y6Y
+
+var GetAssociatedPackageGroupRequest = &sEIsa
+var GetAssociatedPackageGroupRequest_domain = &swyYq
+var GetAssociatedPackageGroupRequest_domainOwner = &sBfz8
+var GetAssociatedPackageGroupRequest_format = &scEvS
+var GetAssociatedPackageGroupRequest_namespace = &sKwWI
+var GetAssociatedPackageGroupRequest_package = &saXhK
+
+var GetAssociatedPackageGroupResult = &sNRge
+var GetAssociatedPackageGroupResult_packageGroup = &slYaA
+var GetAssociatedPackageGroupResult_associationType = &svea4
+
+var GetAuthorizationTokenRequest = &st12p
+var GetAuthorizationTokenRequest_domain = &sOrBO
+var GetAuthorizationTokenRequest_domainOwner = &somKe
+var GetAuthorizationTokenRequest_durationSeconds = &sGsak
+
+var GetAuthorizationTokenResult = &sWdry
+var GetAuthorizationTokenResult_authorizationToken = &srDlZ
+var GetAuthorizationTokenResult_expiration = &smDdf
+
+var GetDomainPermissionsPolicyRequest = &sDgsx
+var GetDomainPermissionsPolicyRequest_domain = &si5mL
+var GetDomainPermissionsPolicyRequest_domainOwner = &sE92l
+
+var GetDomainPermissionsPolicyResult = &sQIAl
+var GetDomainPermissionsPolicyResult_policy = &s1sc1
+
+var GetPackageVersionAssetRequest = &sVfVJ
+var GetPackageVersionAssetRequest_domain = &sAj6O
+var GetPackageVersionAssetRequest_domainOwner = &scfXB
+var GetPackageVersionAssetRequest_repository = &sscNS
+var GetPackageVersionAssetRequest_format = &sBL5F
+var GetPackageVersionAssetRequest_namespace = &s5Hn6
+var GetPackageVersionAssetRequest_package = &sKRtN
+var GetPackageVersionAssetRequest_packageVersion = &soLZJ
+var GetPackageVersionAssetRequest_asset = &sCZjW
+var GetPackageVersionAssetRequest_packageVersionRevision = &s9ig2
+
+var GetPackageVersionAssetResult = &swtqy
+var GetPackageVersionAssetResult_asset = &sWTq4
+var GetPackageVersionAssetResult_assetName = &sooW2
+var GetPackageVersionAssetResult_packageVersion = &sQTuN
+var GetPackageVersionAssetResult_packageVersionRevision = &sMOYj
+
+var GetPackageVersionReadmeRequest = &sekWP
+var GetPackageVersionReadmeRequest_domain = &sDwhh
+var GetPackageVersionReadmeRequest_domainOwner = &s7s44
+var GetPackageVersionReadmeRequest_repository = &spXTr
+var GetPackageVersionReadmeRequest_format = &s3LzI
+var GetPackageVersionReadmeRequest_namespace = &sAB9W
+var GetPackageVersionReadmeRequest_package = &s3Cuw
+var GetPackageVersionReadmeRequest_packageVersion = &sRJZH
+
+var GetPackageVersionReadmeResult = &swEHq
+var GetPackageVersionReadmeResult_format = &swD17
+var GetPackageVersionReadmeResult_namespace = &sTePB
+var GetPackageVersionReadmeResult_package = &sXTx9
+var GetPackageVersionReadmeResult_version = &sJcSO
+var GetPackageVersionReadmeResult_versionRevision = &sNeME
+var GetPackageVersionReadmeResult_readme = &sebXm
+
+var GetRepositoryEndpointRequest = &sWbVk
+var GetRepositoryEndpointRequest_domain = &siQVO
+var GetRepositoryEndpointRequest_domainOwner = &sqsQI
+var GetRepositoryEndpointRequest_repository = &sW8RM
+var GetRepositoryEndpointRequest_format = &s9t7m
+var GetRepositoryEndpointRequest_endpointType = &sWKvK
+
+var GetRepositoryEndpointResult = &sXwzy
+var GetRepositoryEndpointResult_repositoryEndpoint = &sX17Z
+
+var GetRepositoryPermissionsPolicyRequest = &st0Xj
+var GetRepositoryPermissionsPolicyRequest_domain = &stmPc
+var GetRepositoryPermissionsPolicyRequest_domainOwner = &s6PkV
+var GetRepositoryPermissionsPolicyRequest_repository = &sb6xx
+
+var GetRepositoryPermissionsPolicyResult = &ss4lC
+var GetRepositoryPermissionsPolicyResult_policy = &sw6Df
+
+var ListAllowedRepositoriesForGroupRequest = &sfQlJ
+var ListAllowedRepositoriesForGroupRequest_domain = &sgtGv
+var ListAllowedRepositoriesForGroupRequest_domainOwner = &suTnk
+var ListAllowedRepositoriesForGroupRequest_packageGroup = &scXZI
+var ListAllowedRepositoriesForGroupRequest_originRestrictionType = &sIfpi
+var ListAllowedRepositoriesForGroupRequest_maxResults = &svG6z
+var ListAllowedRepositoriesForGroupRequest_nextToken = &sOZX7
+
+var ListAllowedRepositoriesForGroupResult = &sw2G1
+var ListAllowedRepositoriesForGroupResult_allowedRepositories = &sEuMK
+var ListAllowedRepositoriesForGroupResult_nextToken = &sHcOu
+
+var ListAssociatedPackagesRequest = &s9AmE
+var ListAssociatedPackagesRequest_domain = &spwzJ
+var ListAssociatedPackagesRequest_domainOwner = &sMYnw
+var ListAssociatedPackagesRequest_packageGroup = &sgbUs
+var ListAssociatedPackagesRequest_maxResults = &szan4
+var ListAssociatedPackagesRequest_nextToken = &slFI3
+var ListAssociatedPackagesRequest_preview = &s21DW
+
+var ListAssociatedPackagesResult = &sDbQu
+var ListAssociatedPackagesResult_packages = &sTKvp
+var ListAssociatedPackagesResult_nextToken = &sMEX6
+
+var ListDomainsRequest = &sigLE
+var ListDomainsRequest_maxResults = &sUzVT
+var ListDomainsRequest_nextToken = &sAWZj
+
+var ListDomainsResult = &sJxrW
+var ListDomainsResult_domains = &sx7Uo
+var ListDomainsResult_nextToken = &sx9Ss
+
+var ListPackageGroupsRequest = &sPleg
+var ListPackageGroupsRequest_domain = &sedEd
+var ListPackageGroupsRequest_domainOwner = &smPvX
+var ListPackageGroupsRequest_maxResults = &sCWLI
+var ListPackageGroupsRequest_nextToken = &snYJn
+var ListPackageGroupsRequest_prefix = &sGx3f
+
+var ListPackageGroupsResult = &seIu9
+var ListPackageGroupsResult_packageGroups = &sRqAb
+var ListPackageGroupsResult_nextToken = &sFVG8
+
+var ListPackagesRequest = &sl75F
+var ListPackagesRequest_domain = &sGj42
+var ListPackagesRequest_domainOwner = &s4XlH
+var ListPackagesRequest_repository = &sYz5U
+var ListPackagesRequest_format = &sllTU
+var ListPackagesRequest_namespace = &sLjKf
+var ListPackagesRequest_packagePrefix = &szplt
+var ListPackagesRequest_maxResults = &sRbq1
+var ListPackagesRequest_nextToken = &sNG75
+var ListPackagesRequest_publish = &smxeT
+var ListPackagesRequest_upstream = &s1jHj
+
+var ListPackagesResult = &sW61x
+var ListPackagesResult_packages = &skskQ
+var ListPackagesResult_nextToken = &soAac
+
+var ListPackageVersionAssetsRequest = &sc8jn
+var ListPackageVersionAssetsRequest_domain = &svMX2
+var ListPackageVersionAssetsRequest_domainOwner = &seX40
+var ListPackageVersionAssetsRequest_repository = &sjkUn
+var ListPackageVersionAssetsRequest_format = &svOJA
+var ListPackageVersionAssetsRequest_namespace = &sVQVU
+var ListPackageVersionAssetsRequest_package = &s9lh6
+var ListPackageVersionAssetsRequest_packageVersion = &sYLjV
+var ListPackageVersionAssetsRequest_maxResults = &sZULp
+var ListPackageVersionAssetsRequest_nextToken = &sTC9j
+
+var ListPackageVersionAssetsResult = &sbY0P
+var ListPackageVersionAssetsResult_format = &sRCJT
+var ListPackageVersionAssetsResult_namespace = &sLcB7
+var ListPackageVersionAssetsResult_package = &s3297
+var ListPackageVersionAssetsResult_version = &sLWzp
+var ListPackageVersionAssetsResult_versionRevision = &sddJR
+var ListPackageVersionAssetsResult_nextToken = &sXv6y
+var ListPackageVersionAssetsResult_assets = &sJFEC
+
+var ListPackageVersionDependenciesRequest = &sRX0a
+var ListPackageVersionDependenciesRequest_domain = &sbgdB
+var ListPackageVersionDependenciesRequest_domainOwner = &sJSai
+var ListPackageVersionDependenciesRequest_repository = &sOSSi
+var ListPackageVersionDependenciesRequest_format = &sfLcQ
+var ListPackageVersionDependenciesRequest_namespace = &smVd0
+var ListPackageVersionDependenciesRequest_package = &sMPKf
+var ListPackageVersionDependenciesRequest_packageVersion = &sofcQ
+var ListPackageVersionDependenciesRequest_nextToken = &sabDF
+
+var ListPackageVersionDependenciesResult = &sW6Jn
+var ListPackageVersionDependenciesResult_format = &sIUP4
+var ListPackageVersionDependenciesResult_namespace = &s2g4x
+var ListPackageVersionDependenciesResult_package = &s8eUW
+var ListPackageVersionDependenciesResult_version = &sKmIX
+var ListPackageVersionDependenciesResult_versionRevision = &sGQnl
+var ListPackageVersionDependenciesResult_nextToken = &ssfLd
+var ListPackageVersionDependenciesResult_dependencies = &strIF
+
+var ListPackageVersionsRequest = &sNpxQ
+var ListPackageVersionsRequest_domain = &s76sI
+var ListPackageVersionsRequest_domainOwner = &sqjTp
+var ListPackageVersionsRequest_repository = &sIeEC
+var ListPackageVersionsRequest_format = &slN1l
+var ListPackageVersionsRequest_namespace = &saPOV
+var ListPackageVersionsRequest_package = &sJ9rF
+var ListPackageVersionsRequest_status = &sebic
+var ListPackageVersionsRequest_sortBy = &sQlPx
+var ListPackageVersionsRequest_maxResults = &sYduX
+var ListPackageVersionsRequest_nextToken = &sfql3
+var ListPackageVersionsRequest_originType = &sK3KI
+
+var ListPackageVersionsResult = &sBj0v
+var ListPackageVersionsResult_defaultDisplayVersion = &sISbK
+var ListPackageVersionsResult_format = &s8ajx
+var ListPackageVersionsResult_namespace = &sSy1u
+var ListPackageVersionsResult_package = &s5Ak3
+var ListPackageVersionsResult_versions = &s4dye
+var ListPackageVersionsResult_nextToken = &szxr2
+
+var ListRepositoriesInDomainRequest = &shE14
+var ListRepositoriesInDomainRequest_domain = &skLjG
+var ListRepositoriesInDomainRequest_domainOwner = &sbtyq
+var ListRepositoriesInDomainRequest_administratorAccount = &s1PGe
+var ListRepositoriesInDomainRequest_repositoryPrefix = &seGOo
+var ListRepositoriesInDomainRequest_maxResults = &s28u3
+var ListRepositoriesInDomainRequest_nextToken = &shuA1
+
+var ListRepositoriesInDomainResult = &sxEhI
+var ListRepositoriesInDomainResult_repositories = &sxXJv
+var ListRepositoriesInDomainResult_nextToken = &sd5gy
+
+var ListRepositoriesRequest = &sDDKe
+var ListRepositoriesRequest_repositoryPrefix = &sXFic
+var ListRepositoriesRequest_maxResults = &s69xs
+var ListRepositoriesRequest_nextToken = &sF150
+
+var ListRepositoriesResult = &sIS1f
+var ListRepositoriesResult_repositories = &sXBw8
+var ListRepositoriesResult_nextToken = &szaTg
+
+var ListSubPackageGroupsRequest = &s7PoC
+var ListSubPackageGroupsRequest_domain = &sFOfc
+var ListSubPackageGroupsRequest_domainOwner = &sITeL
+var ListSubPackageGroupsRequest_packageGroup = &sZ6Pu
+var ListSubPackageGroupsRequest_maxResults = &sXlPL
+var ListSubPackageGroupsRequest_nextToken = &s7CqS
+
+var ListSubPackageGroupsResult = &snRrj
+var ListSubPackageGroupsResult_packageGroups = &s5mDC
+var ListSubPackageGroupsResult_nextToken = &sTBsm
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResult = &sq0Qz
+var ListTagsForResourceResult_tags = &sBWFN
+
+var PublishPackageVersionRequest = &sGtCx
+var PublishPackageVersionRequest_domain = &sJhhs
+var PublishPackageVersionRequest_domainOwner = &sRLWr
+var PublishPackageVersionRequest_repository = &s1PSV
+var PublishPackageVersionRequest_format = &sJBDx
+var PublishPackageVersionRequest_namespace = &s7g8x
+var PublishPackageVersionRequest_package = &sn2SJ
+var PublishPackageVersionRequest_packageVersion = &sWB7C
+var PublishPackageVersionRequest_assetContent = &shSDq
+var PublishPackageVersionRequest_assetName = &sZ71Y
+var PublishPackageVersionRequest_assetSHA256 = &slYc2
+var PublishPackageVersionRequest_unfinished = &s1rSa
+
+var PublishPackageVersionResult = &s2krs
+var PublishPackageVersionResult_format = &sARqJ
+var PublishPackageVersionResult_namespace = &sKwEC
+var PublishPackageVersionResult_package = &sO6wm
+var PublishPackageVersionResult_version = &sBPcj
+var PublishPackageVersionResult_versionRevision = &sioyK
+var PublishPackageVersionResult_status = &s8lxO
+var PublishPackageVersionResult_asset = &smlq4
+
+var PutDomainPermissionsPolicyRequest = &siFIi
+var PutDomainPermissionsPolicyRequest_domain = &s2cxQ
+var PutDomainPermissionsPolicyRequest_domainOwner = &sfXWt
+var PutDomainPermissionsPolicyRequest_policyRevision = &skXxj
+var PutDomainPermissionsPolicyRequest_policyDocument = &sqNHR
+
+var PutDomainPermissionsPolicyResult = &s9wVX
+var PutDomainPermissionsPolicyResult_policy = &sAK12
+
+var PutPackageOriginConfigurationRequest = &sxpwV
+var PutPackageOriginConfigurationRequest_domain = &srlYE
+var PutPackageOriginConfigurationRequest_domainOwner = &shDSU
+var PutPackageOriginConfigurationRequest_repository = &sINoW
+var PutPackageOriginConfigurationRequest_format = &s0tfH
+var PutPackageOriginConfigurationRequest_namespace = &szwfD
+var PutPackageOriginConfigurationRequest_package = &s2ScL
+var PutPackageOriginConfigurationRequest_restrictions = &s0fqY
+
+var PutPackageOriginConfigurationResult = &sOyNP
+var PutPackageOriginConfigurationResult_originConfiguration = &sDfBy
+
+var PutRepositoryPermissionsPolicyRequest = &ssEvl
+var PutRepositoryPermissionsPolicyRequest_domain = &sxCWs
+var PutRepositoryPermissionsPolicyRequest_domainOwner = &sLa3z
+var PutRepositoryPermissionsPolicyRequest_repository = &sVGCo
+var PutRepositoryPermissionsPolicyRequest_policyRevision = &s42XN
+var PutRepositoryPermissionsPolicyRequest_policyDocument = &szjtl
+
+var PutRepositoryPermissionsPolicyResult = &sGjps
+var PutRepositoryPermissionsPolicyResult_policy = &sG3Nt
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResult = &sejn4
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResult = &spciD
+
+var UpdatePackageGroupRequest = &siU6c
+var UpdatePackageGroupRequest_domain = &sfCrO
+var UpdatePackageGroupRequest_domainOwner = &se5wI
+var UpdatePackageGroupRequest_packageGroup = &sP3C2
+var UpdatePackageGroupRequest_contactInfo = &sjuMj
+var UpdatePackageGroupRequest_description = &sJ6L6
+
+var UpdatePackageGroupOriginConfigurationRequest = &sq2zx
+var UpdatePackageGroupOriginConfigurationRequest_domain = &sj1o0
+var UpdatePackageGroupOriginConfigurationRequest_domainOwner = &sBevf
+var UpdatePackageGroupOriginConfigurationRequest_packageGroup = &swzC9
+var UpdatePackageGroupOriginConfigurationRequest_restrictions = &sWasN
+var UpdatePackageGroupOriginConfigurationRequest_addAllowedRepositories = &swidb
+var UpdatePackageGroupOriginConfigurationRequest_removeAllowedRepositories = &sOSsC
+
+var UpdatePackageGroupOriginConfigurationResult = &sEXDv
+var UpdatePackageGroupOriginConfigurationResult_packageGroup = &sOQHG
+var UpdatePackageGroupOriginConfigurationResult_allowedRepositoryUpdates = &sNkQm
+
+var UpdatePackageGroupResult = &sdfFd
+var UpdatePackageGroupResult_packageGroup = &s2jMn
+
+var UpdatePackageVersionsStatusRequest = &s1MUe
+var UpdatePackageVersionsStatusRequest_domain = &scrUc
+var UpdatePackageVersionsStatusRequest_domainOwner = &s2abC
+var UpdatePackageVersionsStatusRequest_repository = &sbJiW
+var UpdatePackageVersionsStatusRequest_format = &s17Oq
+var UpdatePackageVersionsStatusRequest_namespace = &s9Mfm
+var UpdatePackageVersionsStatusRequest_package = &slDn5
+var UpdatePackageVersionsStatusRequest_versions = &sO31m
+var UpdatePackageVersionsStatusRequest_versionRevisions = &sdcIS
+var UpdatePackageVersionsStatusRequest_expectedStatus = &swjDW
+var UpdatePackageVersionsStatusRequest_targetStatus = &s9Jod
+
+var UpdatePackageVersionsStatusResult = &sflEz
+var UpdatePackageVersionsStatusResult_successfulVersions = &szBee
+var UpdatePackageVersionsStatusResult_failedVersions = &sYDgm
+
+var UpdateRepositoryRequest = &sypdm
+var UpdateRepositoryRequest_domain = &sZa1b
+var UpdateRepositoryRequest_domainOwner = &sKXuG
+var UpdateRepositoryRequest_repository = &spahQ
+var UpdateRepositoryRequest_description = &sBUYX
+var UpdateRepositoryRequest_upstreams = &sk4Pk
+
+var UpdateRepositoryResult = &sx4Ca
+var UpdateRepositoryResult_repository = &s3TYJ
+
+var CodeArtifactControlPlaneService = &smithy.ServiceSchema{Schema: &slzn3, Version: "2018-09-22"}

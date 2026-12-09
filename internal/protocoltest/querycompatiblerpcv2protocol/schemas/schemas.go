@@ -7,46 +7,62 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eQueryCompatibleOperation      smithy.SchemaExtensions
-	e_QueryCompatibleRpcV2Protocol smithy.SchemaExtensions
-	eCustomCodeError               smithy.SchemaExtensions
-	eCustomCodeError_message       smithy.SchemaExtensions
-	eNoCustomCodeError             smithy.SchemaExtensions
-	eNoCustomCodeError_message     smithy.SchemaExtensions
+const ns = "aws.protocoltests.rpcv2cbor"
+
+const (
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iQueryCompatibleOperation      = smithy.ShapeName{Namespace: "aws.protocoltests.rpcv2cbor", Name: "QueryCompatibleOperation"}
-	i_QueryCompatibleRpcV2Protocol = smithy.ShapeName{Namespace: "aws.protocoltests.rpcv2cbor", Name: "QueryCompatibleRpcV2Protocol"}
-	iCustomCodeError               = smithy.ShapeName{Namespace: "aws.protocoltests.rpcv2cbor", Name: "CustomCodeError"}
-	iNoCustomCodeError             = smithy.ShapeName{Namespace: "aws.protocoltests.rpcv2cbor", Name: "NoCustomCodeError"}
-	pString                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.AWSQueryCompatible{}}}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Customized",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var enfcS,
+	eKkV7,
+	exCK7, ecXkc,
+	e3ueI, eGScU smithy.SchemaExtensions
+
+var infcS = n("QueryCompatibleOperation")
+var iKkV7 = n("QueryCompatibleRpcV2Protocol")
+var ixCK7 = n("CustomCodeError")
+var i3ueI = n("NoCustomCodeError")
+var pString = p("String")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.AWSQueryCompatible{}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Customized",
 	StatusCode: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x200}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
 
-var mCustomCodeError = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomCodeError_message}}
-var mNoCustomCodeError = smithy.SchemaMembers{List: []*smithy.Schema{&sNoCustomCodeError_message}}
+var mxCK7 = l(&scXkc)
+var m3ueI = l(&sGScU)
 
-var sQueryCompatibleOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryCompatibleOperation, Type: smithy.ShapeTypeOperation, Ext: &eQueryCompatibleOperation})
-var s_QueryCompatibleRpcV2Protocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryCompatibleRpcV2Protocol, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_QueryCompatibleRpcV2Protocol})
-var sCustomCodeError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomCodeError, Members: &mCustomCodeError, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eCustomCodeError})
-var sCustomCodeError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCustomCodeError_message})
-var sNoCustomCodeError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoCustomCodeError, Members: &mNoCustomCodeError, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eNoCustomCodeError})
-var sNoCustomCodeError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNoCustomCodeError_message})
+var snfcS = s(&infcS, nil, nil, kO, &enfcS)
+var sKkV7 = s(&iKkV7, nil, &t1, kV, &eKkV7)
+var sxCK7 = s(&ixCK7, &mxCK7, &t2, kT, &exCK7)
+var scXkc = f("message", &pString, nil, nil, ks, &ecXkc)
+var s3ueI = s(&i3ueI, &m3ueI, &t3, kT, &e3ueI)
+var sGScU = f("message", &pString, nil, nil, ks, &eGScU)
 
-var QueryCompatibleOperation = &sQueryCompatibleOperation
+var QueryCompatibleOperation = &snfcS
 
-var _QueryCompatibleRpcV2Protocol = &s_QueryCompatibleRpcV2Protocol
+var _QueryCompatibleRpcV2Protocol = &sKkV7
 
-var CustomCodeError = &sCustomCodeError
-var CustomCodeError_message = &sCustomCodeError_message
+var CustomCodeError = &sxCK7
+var CustomCodeError_message = &scXkc
 
-var NoCustomCodeError = &sNoCustomCodeError
-var NoCustomCodeError_message = &sNoCustomCodeError_message
+var NoCustomCodeError = &s3ueI
+var NoCustomCodeError_message = &sGScU
 
-var QueryCompatibleRpcV2Protocol = &smithy.ServiceSchema{Schema: &s_QueryCompatibleRpcV2Protocol, Version: "2025-06-20"}
+var QueryCompatibleRpcV2Protocol = &smithy.ServiceSchema{Schema: &sKkV7, Version: "2025-06-20"}

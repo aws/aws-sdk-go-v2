@@ -7,1562 +7,975 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAcceptHandshake                                                                                    smithy.SchemaExtensions
-	eAttachPolicy                                                                                       smithy.SchemaExtensions
-	eCancelHandshake                                                                                    smithy.SchemaExtensions
-	eCloseAccount                                                                                       smithy.SchemaExtensions
-	eCreateAccount                                                                                      smithy.SchemaExtensions
-	eCreateGovCloudAccount                                                                              smithy.SchemaExtensions
-	eCreateOrganization                                                                                 smithy.SchemaExtensions
-	eCreateOrganizationalUnit                                                                           smithy.SchemaExtensions
-	eCreatePolicy                                                                                       smithy.SchemaExtensions
-	eDeclineHandshake                                                                                   smithy.SchemaExtensions
-	eDeleteOrganization                                                                                 smithy.SchemaExtensions
-	eDeleteOrganizationalUnit                                                                           smithy.SchemaExtensions
-	eDeletePolicy                                                                                       smithy.SchemaExtensions
-	eDeleteResourcePolicy                                                                               smithy.SchemaExtensions
-	eDeregisterDelegatedAdministrator                                                                   smithy.SchemaExtensions
-	eDescribeAccount                                                                                    smithy.SchemaExtensions
-	eDescribeCreateAccountStatus                                                                        smithy.SchemaExtensions
-	eDescribeEffectivePolicy                                                                            smithy.SchemaExtensions
-	eDescribeHandshake                                                                                  smithy.SchemaExtensions
-	eDescribeOrganization                                                                               smithy.SchemaExtensions
-	eDescribeOrganizationalUnit                                                                         smithy.SchemaExtensions
-	eDescribePolicy                                                                                     smithy.SchemaExtensions
-	eDescribeResourcePolicy                                                                             smithy.SchemaExtensions
-	eDescribeResponsibilityTransfer                                                                     smithy.SchemaExtensions
-	eDetachPolicy                                                                                       smithy.SchemaExtensions
-	eDisableAWSServiceAccess                                                                            smithy.SchemaExtensions
-	eDisablePolicyType                                                                                  smithy.SchemaExtensions
-	eEnableAllFeatures                                                                                  smithy.SchemaExtensions
-	eEnableAWSServiceAccess                                                                             smithy.SchemaExtensions
-	eEnablePolicyType                                                                                   smithy.SchemaExtensions
-	eInviteAccountToOrganization                                                                        smithy.SchemaExtensions
-	eInviteOrganizationToTransferResponsibility                                                         smithy.SchemaExtensions
-	eLeaveOrganization                                                                                  smithy.SchemaExtensions
-	eListAccounts                                                                                       smithy.SchemaExtensions
-	eListAccountsForParent                                                                              smithy.SchemaExtensions
-	eListAccountsWithInvalidEffectivePolicy                                                             smithy.SchemaExtensions
-	eListAWSServiceAccessForOrganization                                                                smithy.SchemaExtensions
-	eListChildren                                                                                       smithy.SchemaExtensions
-	eListCreateAccountStatus                                                                            smithy.SchemaExtensions
-	eListDelegatedAdministrators                                                                        smithy.SchemaExtensions
-	eListDelegatedServicesForAccount                                                                    smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrors                                                                smithy.SchemaExtensions
-	eListHandshakesForAccount                                                                           smithy.SchemaExtensions
-	eListHandshakesForOrganization                                                                      smithy.SchemaExtensions
-	eListInboundResponsibilityTransfers                                                                 smithy.SchemaExtensions
-	eListOrganizationalUnitsForParent                                                                   smithy.SchemaExtensions
-	eListOutboundResponsibilityTransfers                                                                smithy.SchemaExtensions
-	eListParents                                                                                        smithy.SchemaExtensions
-	eListPolicies                                                                                       smithy.SchemaExtensions
-	eListPoliciesForTarget                                                                              smithy.SchemaExtensions
-	eListRoots                                                                                          smithy.SchemaExtensions
-	eListTagsForResource                                                                                smithy.SchemaExtensions
-	eListTargetsForPolicy                                                                               smithy.SchemaExtensions
-	eMoveAccount                                                                                        smithy.SchemaExtensions
-	ePutResourcePolicy                                                                                  smithy.SchemaExtensions
-	eRegisterDelegatedAdministrator                                                                     smithy.SchemaExtensions
-	eRemoveAccountFromOrganization                                                                      smithy.SchemaExtensions
-	eResendOneTimePasscode                                                                              smithy.SchemaExtensions
-	eTagResource                                                                                        smithy.SchemaExtensions
-	eTerminateResponsibilityTransfer                                                                    smithy.SchemaExtensions
-	eUntagResource                                                                                      smithy.SchemaExtensions
-	eUpdateOrganizationalUnit                                                                           smithy.SchemaExtensions
-	eUpdatePolicy                                                                                       smithy.SchemaExtensions
-	eUpdateResponsibilityTransfer                                                                       smithy.SchemaExtensions
-	e_AWSOrganizationsV20161128                                                                         smithy.SchemaExtensions
-	eAccessDeniedException                                                                              smithy.SchemaExtensions
-	eAccessDeniedException_Message                                                                      smithy.SchemaExtensions
-	eAccessDeniedForDependencyException                                                                 smithy.SchemaExtensions
-	eAccessDeniedForDependencyException_Message                                                         smithy.SchemaExtensions
-	eAccessDeniedForDependencyException_Reason                                                          smithy.SchemaExtensions
-	eAccessDeniedForDependencyExceptionReason                                                           smithy.SchemaExtensions
-	eAccessDeniedForDependencyExceptionReason_ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE           smithy.SchemaExtensions
-	eAccount                                                                                            smithy.SchemaExtensions
-	eAccount_Id                                                                                         smithy.SchemaExtensions
-	eAccount_Arn                                                                                        smithy.SchemaExtensions
-	eAccount_Email                                                                                      smithy.SchemaExtensions
-	eAccount_Name                                                                                       smithy.SchemaExtensions
-	eAccount_Status                                                                                     smithy.SchemaExtensions
-	eAccount_State                                                                                      smithy.SchemaExtensions
-	eAccount_Paths                                                                                      smithy.SchemaExtensions
-	eAccount_JoinedMethod                                                                               smithy.SchemaExtensions
-	eAccount_JoinedTimestamp                                                                            smithy.SchemaExtensions
-	eAccountAlreadyClosedException                                                                      smithy.SchemaExtensions
-	eAccountAlreadyClosedException_Message                                                              smithy.SchemaExtensions
-	eAccountAlreadyRegisteredException                                                                  smithy.SchemaExtensions
-	eAccountAlreadyRegisteredException_Message                                                          smithy.SchemaExtensions
-	e_AccountArn                                                                                        smithy.SchemaExtensions
-	e_AccountId                                                                                         smithy.SchemaExtensions
-	eAccountJoinedMethod                                                                                smithy.SchemaExtensions
-	eAccountJoinedMethod_INVITED                                                                        smithy.SchemaExtensions
-	eAccountJoinedMethod_CREATED                                                                        smithy.SchemaExtensions
-	e_AccountName                                                                                       smithy.SchemaExtensions
-	eAccountNotFoundException                                                                           smithy.SchemaExtensions
-	eAccountNotFoundException_Message                                                                   smithy.SchemaExtensions
-	eAccountNotRegisteredException                                                                      smithy.SchemaExtensions
-	eAccountNotRegisteredException_Message                                                              smithy.SchemaExtensions
-	eAccountOwnerNotVerifiedException                                                                   smithy.SchemaExtensions
-	eAccountOwnerNotVerifiedException_Message                                                           smithy.SchemaExtensions
-	e_Accounts                                                                                          smithy.SchemaExtensions
-	e_Accounts_member                                                                                   smithy.SchemaExtensions
-	eAccountState                                                                                       smithy.SchemaExtensions
-	eAccountState_PENDING_ACTIVATION                                                                    smithy.SchemaExtensions
-	eAccountState_ACTIVE                                                                                smithy.SchemaExtensions
-	eAccountState_SUSPENDED                                                                             smithy.SchemaExtensions
-	eAccountState_PENDING_CLOSURE                                                                       smithy.SchemaExtensions
-	eAccountState_CLOSED                                                                                smithy.SchemaExtensions
-	eAccountStatus                                                                                      smithy.SchemaExtensions
-	eAccountStatus_ACTIVE                                                                               smithy.SchemaExtensions
-	eAccountStatus_SUSPENDED                                                                            smithy.SchemaExtensions
-	eAccountStatus_PENDING_CLOSURE                                                                      smithy.SchemaExtensions
-	eActionType                                                                                         smithy.SchemaExtensions
-	eActionType_INVITE_ACCOUNT_TO_ORGANIZATION                                                          smithy.SchemaExtensions
-	eActionType_ENABLE_ALL_FEATURES                                                                     smithy.SchemaExtensions
-	eActionType_APPROVE_ALL_FEATURES                                                                    smithy.SchemaExtensions
-	eActionType_ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE                                                   smithy.SchemaExtensions
-	eActionType_TRANSFER_RESPONSIBILITY                                                                 smithy.SchemaExtensions
-	eAlreadyInOrganizationException                                                                     smithy.SchemaExtensions
-	eAlreadyInOrganizationException_Message                                                             smithy.SchemaExtensions
-	e_AwsManagedPolicy                                                                                  smithy.SchemaExtensions
-	eAWSOrganizationsNotInUseException                                                                  smithy.SchemaExtensions
-	eAWSOrganizationsNotInUseException_Message                                                          smithy.SchemaExtensions
-	eChild                                                                                              smithy.SchemaExtensions
-	eChild_Id                                                                                           smithy.SchemaExtensions
-	eChild_Type                                                                                         smithy.SchemaExtensions
-	e_ChildId                                                                                           smithy.SchemaExtensions
-	eChildNotFoundException                                                                             smithy.SchemaExtensions
-	eChildNotFoundException_Message                                                                     smithy.SchemaExtensions
-	e_Children                                                                                          smithy.SchemaExtensions
-	e_Children_member                                                                                   smithy.SchemaExtensions
-	eChildType                                                                                          smithy.SchemaExtensions
-	eChildType_ACCOUNT                                                                                  smithy.SchemaExtensions
-	eChildType_ORGANIZATIONAL_UNIT                                                                      smithy.SchemaExtensions
-	eConcurrentModificationException                                                                    smithy.SchemaExtensions
-	eConcurrentModificationException_Message                                                            smithy.SchemaExtensions
-	eConflictException                                                                                  smithy.SchemaExtensions
-	eConflictException_Message                                                                          smithy.SchemaExtensions
-	eConstraintViolationException                                                                       smithy.SchemaExtensions
-	eConstraintViolationException_Message                                                               smithy.SchemaExtensions
-	eConstraintViolationException_Reason                                                                smithy.SchemaExtensions
-	eConstraintViolationExceptionReason                                                                 smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED                                   smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED                                   smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_OU_NUMBER_LIMIT_EXCEEDED                                        smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_OU_DEPTH_LIMIT_EXCEEDED                                         smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_POLICY_NUMBER_LIMIT_EXCEEDED                                    smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_POLICY_CONTENT_LIMIT_EXCEEDED                                   smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED                       smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED                       smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_ORGANIZATION                               smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_EULA                               smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION                 smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED                      smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED                      smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED                            smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE               smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_CONTACT_INFO                             smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED                             smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ORGANIZATION_NOT_IN_ALL_FEATURES_MODE                           smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION          smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_EMAIL_VERIFICATION_CODE_EXPIRED                                 smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_WAIT_PERIOD_ACTIVE                                              smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_MAX_TAG_LIMIT_EXCEEDED                                          smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_TAG_POLICY_VIOLATION                                            smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED         smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR               smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG                  smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE                 smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_POLICY_TYPE_ENABLED_FOR_THIS_SERVICE                            smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE                         smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_CANNOT_CLOSE_MANAGEMENT_ACCOUNT                                 smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_CLOSE_ACCOUNT_QUOTA_EXCEEDED                                    smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED                           smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_SERVICE_ACCESS_NOT_ENABLED                                      smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_INVALID_PAYMENT_INSTRUMENT                                      smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ACCOUNT_CREATION_NOT_COMPLETE                                   smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR    smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED         smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION                     smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION             smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION            smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION           smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS                          smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS             smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS             smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_UNSUPPORTED_PRICING                                             smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_UNMET_BILLING_PREREQUISITE                                      smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY                  smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED                      smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ONE_TIME_PASSCODE_NOT_APPLICABLE                                smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED                         smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_INVALID_RESOURCE_STATE                                          smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ONE_TIME_PASSCODE_REQUIRED                                      smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ONE_TIME_PASSCODE_INVALID                                       smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ONE_TIME_PASSCODE_EXPIRED                                       smithy.SchemaExtensions
-	eConstraintViolationExceptionReason_ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED                             smithy.SchemaExtensions
-	eCreateAccountFailureReason                                                                         smithy.SchemaExtensions
-	eCreateAccountFailureReason_ACCOUNT_LIMIT_EXCEEDED                                                  smithy.SchemaExtensions
-	eCreateAccountFailureReason_EMAIL_ALREADY_EXISTS                                                    smithy.SchemaExtensions
-	eCreateAccountFailureReason_INVALID_ADDRESS                                                         smithy.SchemaExtensions
-	eCreateAccountFailureReason_INVALID_EMAIL                                                           smithy.SchemaExtensions
-	eCreateAccountFailureReason_CONCURRENT_ACCOUNT_MODIFICATION                                         smithy.SchemaExtensions
-	eCreateAccountFailureReason_INTERNAL_FAILURE                                                        smithy.SchemaExtensions
-	eCreateAccountFailureReason_GOVCLOUD_ACCOUNT_ALREADY_EXISTS                                         smithy.SchemaExtensions
-	eCreateAccountFailureReason_MISSING_BUSINESS_VALIDATION                                             smithy.SchemaExtensions
-	eCreateAccountFailureReason_FAILED_BUSINESS_VALIDATION                                              smithy.SchemaExtensions
-	eCreateAccountFailureReason_PENDING_BUSINESS_VALIDATIONv                                            smithy.SchemaExtensions
-	eCreateAccountFailureReason_INVALID_IDENTITY_FOR_BUSINESS_VALIDATION                                smithy.SchemaExtensions
-	eCreateAccountFailureReason_UNKNOWN_BUSINESS_VALIDATION                                             smithy.SchemaExtensions
-	eCreateAccountFailureReason_MISSING_PAYMENT_INSTRUMENT                                              smithy.SchemaExtensions
-	eCreateAccountFailureReason_INVALID_PAYMENT_INSTRUMENT                                              smithy.SchemaExtensions
-	eCreateAccountFailureReason_UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED                 smithy.SchemaExtensions
-	e_CreateAccountName                                                                                 smithy.SchemaExtensions
-	e_CreateAccountRequestId                                                                            smithy.SchemaExtensions
-	eCreateAccountState                                                                                 smithy.SchemaExtensions
-	eCreateAccountState_IN_PROGRESS                                                                     smithy.SchemaExtensions
-	eCreateAccountState_SUCCEEDED                                                                       smithy.SchemaExtensions
-	eCreateAccountState_FAILED                                                                          smithy.SchemaExtensions
-	e_CreateAccountStates                                                                               smithy.SchemaExtensions
-	e_CreateAccountStates_member                                                                        smithy.SchemaExtensions
-	eCreateAccountStatus                                                                                smithy.SchemaExtensions
-	eCreateAccountStatus_Id                                                                             smithy.SchemaExtensions
-	eCreateAccountStatus_AccountName                                                                    smithy.SchemaExtensions
-	eCreateAccountStatus_State                                                                          smithy.SchemaExtensions
-	eCreateAccountStatus_RequestedTimestamp                                                             smithy.SchemaExtensions
-	eCreateAccountStatus_CompletedTimestamp                                                             smithy.SchemaExtensions
-	eCreateAccountStatus_AccountId                                                                      smithy.SchemaExtensions
-	eCreateAccountStatus_GovCloudAccountId                                                              smithy.SchemaExtensions
-	eCreateAccountStatus_FailureReason                                                                  smithy.SchemaExtensions
-	e_CreateAccountStatuses                                                                             smithy.SchemaExtensions
-	e_CreateAccountStatuses_member                                                                      smithy.SchemaExtensions
-	eCreateAccountStatusNotFoundException                                                               smithy.SchemaExtensions
-	eCreateAccountStatusNotFoundException_Message                                                       smithy.SchemaExtensions
-	eDelegatedAdministrator                                                                             smithy.SchemaExtensions
-	eDelegatedAdministrator_Id                                                                          smithy.SchemaExtensions
-	eDelegatedAdministrator_Arn                                                                         smithy.SchemaExtensions
-	eDelegatedAdministrator_Email                                                                       smithy.SchemaExtensions
-	eDelegatedAdministrator_Name                                                                        smithy.SchemaExtensions
-	eDelegatedAdministrator_Status                                                                      smithy.SchemaExtensions
-	eDelegatedAdministrator_State                                                                       smithy.SchemaExtensions
-	eDelegatedAdministrator_JoinedMethod                                                                smithy.SchemaExtensions
-	eDelegatedAdministrator_JoinedTimestamp                                                             smithy.SchemaExtensions
-	eDelegatedAdministrator_DelegationEnabledDate                                                       smithy.SchemaExtensions
-	e_DelegatedAdministrators                                                                           smithy.SchemaExtensions
-	e_DelegatedAdministrators_member                                                                    smithy.SchemaExtensions
-	eDelegatedService                                                                                   smithy.SchemaExtensions
-	eDelegatedService_ServicePrincipal                                                                  smithy.SchemaExtensions
-	eDelegatedService_DelegationEnabledDate                                                             smithy.SchemaExtensions
-	e_DelegatedServices                                                                                 smithy.SchemaExtensions
-	e_DelegatedServices_member                                                                          smithy.SchemaExtensions
-	eDestinationParentNotFoundException                                                                 smithy.SchemaExtensions
-	eDestinationParentNotFoundException_Message                                                         smithy.SchemaExtensions
-	eDuplicateAccountException                                                                          smithy.SchemaExtensions
-	eDuplicateAccountException_Message                                                                  smithy.SchemaExtensions
-	eDuplicateHandshakeException                                                                        smithy.SchemaExtensions
-	eDuplicateHandshakeException_Message                                                                smithy.SchemaExtensions
-	eDuplicateOrganizationalUnitException                                                               smithy.SchemaExtensions
-	eDuplicateOrganizationalUnitException_Message                                                       smithy.SchemaExtensions
-	eDuplicatePolicyAttachmentException                                                                 smithy.SchemaExtensions
-	eDuplicatePolicyAttachmentException_Message                                                         smithy.SchemaExtensions
-	eDuplicatePolicyException                                                                           smithy.SchemaExtensions
-	eDuplicatePolicyException_Message                                                                   smithy.SchemaExtensions
-	eEffectivePolicy                                                                                    smithy.SchemaExtensions
-	eEffectivePolicy_PolicyContent                                                                      smithy.SchemaExtensions
-	eEffectivePolicy_LastUpdatedTimestamp                                                               smithy.SchemaExtensions
-	eEffectivePolicy_TargetId                                                                           smithy.SchemaExtensions
-	eEffectivePolicy_PolicyType                                                                         smithy.SchemaExtensions
-	eEffectivePolicyNotFoundException                                                                   smithy.SchemaExtensions
-	eEffectivePolicyNotFoundException_Message                                                           smithy.SchemaExtensions
-	eEffectivePolicyType                                                                                smithy.SchemaExtensions
-	eEffectivePolicyType_TAG_POLICY                                                                     smithy.SchemaExtensions
-	eEffectivePolicyType_BACKUP_POLICY                                                                  smithy.SchemaExtensions
-	eEffectivePolicyType_AISERVICES_OPT_OUT_POLICY                                                      smithy.SchemaExtensions
-	eEffectivePolicyType_CHATBOT_POLICY                                                                 smithy.SchemaExtensions
-	eEffectivePolicyType_DECLARATIVE_POLICY_EC2                                                         smithy.SchemaExtensions
-	eEffectivePolicyType_SECURITYHUB_POLICY                                                             smithy.SchemaExtensions
-	eEffectivePolicyType_SECURITYHUB_CSPM_POLICY                                                        smithy.SchemaExtensions
-	eEffectivePolicyType_INSPECTOR_POLICY                                                               smithy.SchemaExtensions
-	eEffectivePolicyType_UPGRADE_ROLLOUT_POLICY                                                         smithy.SchemaExtensions
-	eEffectivePolicyType_BEDROCK_POLICY                                                                 smithy.SchemaExtensions
-	eEffectivePolicyType_S3_POLICY                                                                      smithy.SchemaExtensions
-	eEffectivePolicyType_NETWORK_SECURITY_DIRECTOR_POLICY                                               smithy.SchemaExtensions
-	eEffectivePolicyType_GUARDDUTY_POLICY                                                               smithy.SchemaExtensions
-	eEffectivePolicyValidationError                                                                     smithy.SchemaExtensions
-	eEffectivePolicyValidationError_ErrorCode                                                           smithy.SchemaExtensions
-	eEffectivePolicyValidationError_ErrorMessage                                                        smithy.SchemaExtensions
-	eEffectivePolicyValidationError_PathToError                                                         smithy.SchemaExtensions
-	eEffectivePolicyValidationError_ContributingPolicies                                                smithy.SchemaExtensions
-	e_EffectivePolicyValidationErrors                                                                   smithy.SchemaExtensions
-	e_EffectivePolicyValidationErrors_member                                                            smithy.SchemaExtensions
-	e_Email                                                                                             smithy.SchemaExtensions
-	eEnabledServicePrincipal                                                                            smithy.SchemaExtensions
-	eEnabledServicePrincipal_ServicePrincipal                                                           smithy.SchemaExtensions
-	eEnabledServicePrincipal_DateEnabled                                                                smithy.SchemaExtensions
-	e_EnabledServicePrincipals                                                                          smithy.SchemaExtensions
-	e_EnabledServicePrincipals_member                                                                   smithy.SchemaExtensions
-	e_ErrorCode                                                                                         smithy.SchemaExtensions
-	e_ErrorMessage                                                                                      smithy.SchemaExtensions
-	e_ExceptionMessage                                                                                  smithy.SchemaExtensions
-	e_ExceptionType                                                                                     smithy.SchemaExtensions
-	eFinalizingOrganizationException                                                                    smithy.SchemaExtensions
-	eFinalizingOrganizationException_Message                                                            smithy.SchemaExtensions
-	e_GenericArn                                                                                        smithy.SchemaExtensions
-	eHandshake                                                                                          smithy.SchemaExtensions
-	eHandshake_Id                                                                                       smithy.SchemaExtensions
-	eHandshake_Arn                                                                                      smithy.SchemaExtensions
-	eHandshake_Parties                                                                                  smithy.SchemaExtensions
-	eHandshake_State                                                                                    smithy.SchemaExtensions
-	eHandshake_RequestedTimestamp                                                                       smithy.SchemaExtensions
-	eHandshake_ExpirationTimestamp                                                                      smithy.SchemaExtensions
-	eHandshake_Action                                                                                   smithy.SchemaExtensions
-	eHandshake_Resources                                                                                smithy.SchemaExtensions
-	eHandshakeAlreadyInStateException                                                                   smithy.SchemaExtensions
-	eHandshakeAlreadyInStateException_Message                                                           smithy.SchemaExtensions
-	e_HandshakeArn                                                                                      smithy.SchemaExtensions
-	eHandshakeConstraintViolationException                                                              smithy.SchemaExtensions
-	eHandshakeConstraintViolationException_Message                                                      smithy.SchemaExtensions
-	eHandshakeConstraintViolationException_Reason                                                       smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason                                                        smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED                          smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED                          smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_ALREADY_IN_AN_ORGANIZATION                             smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_ORGANIZATION_ALREADY_HAS_ALL_FEATURES                  smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_ORGANIZATION_IS_ALREADY_PENDING_ALL_FEATURES_MIGRATION smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_INVITE_DISABLED_DURING_ENABLE_ALL_FEATURES             smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_PAYMENT_INSTRUMENT_REQUIRED                            smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_ORGANIZATION_FROM_DIFFERENT_SELLER_OF_RECORD           smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_ORGANIZATION_MEMBERSHIP_CHANGE_RATE_LIMIT_EXCEEDED     smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_MANAGEMENT_ACCOUNT_EMAIL_NOT_VERIFIED                  smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_ALREADY_EXISTS                 smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_SOURCE_AND_TARGET_CANNOT_MATCH                         smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_UNUSED_PREPAYMENT_BALANCE                              smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_LEGACY_PERMISSIONS_STILL_IN_USE                        smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_PAST_DUE_INVOICE                                       smithy.SchemaExtensions
-	eHandshakeConstraintViolationExceptionReason_TARGET_ACCOUNT_VALIDATION_FAILURE                      smithy.SchemaExtensions
-	eHandshakeFilter                                                                                    smithy.SchemaExtensions
-	eHandshakeFilter_ActionType                                                                         smithy.SchemaExtensions
-	eHandshakeFilter_ParentHandshakeId                                                                  smithy.SchemaExtensions
-	e_HandshakeId                                                                                       smithy.SchemaExtensions
-	e_HandshakeNotes                                                                                    smithy.SchemaExtensions
-	eHandshakeNotFoundException                                                                         smithy.SchemaExtensions
-	eHandshakeNotFoundException_Message                                                                 smithy.SchemaExtensions
-	e_HandshakeParties                                                                                  smithy.SchemaExtensions
-	e_HandshakeParties_member                                                                           smithy.SchemaExtensions
-	eHandshakeParty                                                                                     smithy.SchemaExtensions
-	eHandshakeParty_Id                                                                                  smithy.SchemaExtensions
-	eHandshakeParty_Type                                                                                smithy.SchemaExtensions
-	e_HandshakePartyId                                                                                  smithy.SchemaExtensions
-	eHandshakePartyType                                                                                 smithy.SchemaExtensions
-	eHandshakePartyType_ACCOUNT                                                                         smithy.SchemaExtensions
-	eHandshakePartyType_ORGANIZATION                                                                    smithy.SchemaExtensions
-	eHandshakePartyType_EMAIL                                                                           smithy.SchemaExtensions
-	eHandshakeResource                                                                                  smithy.SchemaExtensions
-	eHandshakeResource_Value                                                                            smithy.SchemaExtensions
-	eHandshakeResource_Type                                                                             smithy.SchemaExtensions
-	eHandshakeResource_Resources                                                                        smithy.SchemaExtensions
-	e_HandshakeResources                                                                                smithy.SchemaExtensions
-	e_HandshakeResources_member                                                                         smithy.SchemaExtensions
-	eHandshakeResourceType                                                                              smithy.SchemaExtensions
-	eHandshakeResourceType_ACCOUNT                                                                      smithy.SchemaExtensions
-	eHandshakeResourceType_ORGANIZATION                                                                 smithy.SchemaExtensions
-	eHandshakeResourceType_ORGANIZATION_FEATURE_SET                                                     smithy.SchemaExtensions
-	eHandshakeResourceType_EMAIL                                                                        smithy.SchemaExtensions
-	eHandshakeResourceType_MASTER_EMAIL                                                                 smithy.SchemaExtensions
-	eHandshakeResourceType_MASTER_NAME                                                                  smithy.SchemaExtensions
-	eHandshakeResourceType_NOTES                                                                        smithy.SchemaExtensions
-	eHandshakeResourceType_PARENT_HANDSHAKE                                                             smithy.SchemaExtensions
-	eHandshakeResourceType_RESPONSIBILITY_TRANSFER                                                      smithy.SchemaExtensions
-	eHandshakeResourceType_TRANSFER_START_TIMESTAMP                                                     smithy.SchemaExtensions
-	eHandshakeResourceType_TRANSFER_TYPE                                                                smithy.SchemaExtensions
-	eHandshakeResourceType_MANAGEMENT_ACCOUNT                                                           smithy.SchemaExtensions
-	eHandshakeResourceType_MANAGEMENT_EMAIL                                                             smithy.SchemaExtensions
-	eHandshakeResourceType_MANAGEMENT_NAME                                                              smithy.SchemaExtensions
-	eHandshakeResourceType_VERIFICATION_METHOD                                                          smithy.SchemaExtensions
-	e_HandshakeResourceValue                                                                            smithy.SchemaExtensions
-	e_Handshakes                                                                                        smithy.SchemaExtensions
-	e_Handshakes_member                                                                                 smithy.SchemaExtensions
-	eHandshakeState                                                                                     smithy.SchemaExtensions
-	eHandshakeState_REQUESTED                                                                           smithy.SchemaExtensions
-	eHandshakeState_OPEN                                                                                smithy.SchemaExtensions
-	eHandshakeState_CANCELED                                                                            smithy.SchemaExtensions
-	eHandshakeState_ACCEPTED                                                                            smithy.SchemaExtensions
-	eHandshakeState_DECLINED                                                                            smithy.SchemaExtensions
-	eHandshakeState_EXPIRED                                                                             smithy.SchemaExtensions
-	eIAMUserAccessToBilling                                                                             smithy.SchemaExtensions
-	eIAMUserAccessToBilling_ALLOW                                                                       smithy.SchemaExtensions
-	eIAMUserAccessToBilling_DENY                                                                        smithy.SchemaExtensions
-	eInvalidHandshakeTransitionException                                                                smithy.SchemaExtensions
-	eInvalidHandshakeTransitionException_Message                                                        smithy.SchemaExtensions
-	eInvalidInputException                                                                              smithy.SchemaExtensions
-	eInvalidInputException_Message                                                                      smithy.SchemaExtensions
-	eInvalidInputException_Reason                                                                       smithy.SchemaExtensions
-	eInvalidInputExceptionReason                                                                        smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_PARTY_TYPE_TARGET                                              smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_SYNTAX_ORGANIZATION                                            smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_SYNTAX_POLICY                                                  smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_ENUM                                                           smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_ENUM_POLICY_TYPE                                               smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_LIST_MEMBER                                                    smithy.SchemaExtensions
-	eInvalidInputExceptionReason_MAX_LENGTH_EXCEEDED                                                    smithy.SchemaExtensions
-	eInvalidInputExceptionReason_MAX_VALUE_EXCEEDED                                                     smithy.SchemaExtensions
-	eInvalidInputExceptionReason_MIN_LENGTH_EXCEEDED                                                    smithy.SchemaExtensions
-	eInvalidInputExceptionReason_MIN_VALUE_EXCEEDED                                                     smithy.SchemaExtensions
-	eInvalidInputExceptionReason_IMMUTABLE_POLICY                                                       smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_PATTERN                                                        smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_PATTERN_TARGET_ID                                              smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INPUT_REQUIRED                                                         smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_PAGINATION_TOKEN                                               smithy.SchemaExtensions
-	eInvalidInputExceptionReason_MAX_FILTER_LIMIT_EXCEEDED                                              smithy.SchemaExtensions
-	eInvalidInputExceptionReason_MOVING_ACCOUNT_BETWEEN_DIFFERENT_ROOTS                                 smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_FULL_NAME_TARGET                                               smithy.SchemaExtensions
-	eInvalidInputExceptionReason_UNRECOGNIZED_SERVICE_PRINCIPAL                                         smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_ROLE_NAME                                                      smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_SYSTEM_TAGS_PARAMETER                                          smithy.SchemaExtensions
-	eInvalidInputExceptionReason_DUPLICATE_TAG_KEY                                                      smithy.SchemaExtensions
-	eInvalidInputExceptionReason_TARGET_NOT_SUPPORTED                                                   smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_EMAIL_ADDRESS_TARGET                                           smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_RESOURCE_POLICY_JSON                                           smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_PRINCIPAL                                                      smithy.SchemaExtensions
-	eInvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESOURCE_POLICY                                  smithy.SchemaExtensions
-	eInvalidInputExceptionReason_UNSUPPORTED_POLICY_TYPE_IN_RESOURCE_POLICY                             smithy.SchemaExtensions
-	eInvalidInputExceptionReason_UNSUPPORTED_RESOURCE_IN_RESOURCE_POLICY                                smithy.SchemaExtensions
-	eInvalidInputExceptionReason_NON_DETACHABLE_POLICY                                                  smithy.SchemaExtensions
-	eInvalidInputExceptionReason_CALLER_REQUIRED_FIELD_MISSING                                          smithy.SchemaExtensions
-	eInvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESPONSIBILITY_TRANSFER                          smithy.SchemaExtensions
-	eInvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_MONTH                                      smithy.SchemaExtensions
-	eInvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_DAY                                        smithy.SchemaExtensions
-	eInvalidInputExceptionReason_START_DATE_TOO_EARLY                                                   smithy.SchemaExtensions
-	eInvalidInputExceptionReason_START_DATE_TOO_LATE                                                    smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_START_DATE                                                     smithy.SchemaExtensions
-	eInvalidInputExceptionReason_END_DATE_NOT_END_OF_MONTH                                              smithy.SchemaExtensions
-	eInvalidInputExceptionReason_END_DATE_TOO_EARLY                                                     smithy.SchemaExtensions
-	eInvalidInputExceptionReason_END_DATE_TOO_LATE                                                      smithy.SchemaExtensions
-	eInvalidInputExceptionReason_INVALID_END_DATE                                                       smithy.SchemaExtensions
-	eInvalidResponsibilityTransferTransitionException                                                   smithy.SchemaExtensions
-	eInvalidResponsibilityTransferTransitionException_Message                                           smithy.SchemaExtensions
-	eMalformedPolicyDocumentException                                                                   smithy.SchemaExtensions
-	eMalformedPolicyDocumentException_Message                                                           smithy.SchemaExtensions
-	eMasterCannotLeaveOrganizationException                                                             smithy.SchemaExtensions
-	eMasterCannotLeaveOrganizationException_Message                                                     smithy.SchemaExtensions
-	e_MaxResults                                                                                        smithy.SchemaExtensions
-	e_NextToken                                                                                         smithy.SchemaExtensions
-	e_OneTimePasscode                                                                                   smithy.SchemaExtensions
-	eOneTimePasscodeResendCooldownException                                                             smithy.SchemaExtensions
-	eOneTimePasscodeResendCooldownException_Message                                                     smithy.SchemaExtensions
-	eOneTimePasscodeResendCooldownException_NextPasscodeAvailableAt                                     smithy.SchemaExtensions
-	e_OneTimePasscodeResourceId                                                                         smithy.SchemaExtensions
-	eOrganization                                                                                       smithy.SchemaExtensions
-	eOrganization_Id                                                                                    smithy.SchemaExtensions
-	eOrganization_Arn                                                                                   smithy.SchemaExtensions
-	eOrganization_FeatureSet                                                                            smithy.SchemaExtensions
-	eOrganization_MasterAccountArn                                                                      smithy.SchemaExtensions
-	eOrganization_MasterAccountId                                                                       smithy.SchemaExtensions
-	eOrganization_MasterAccountEmail                                                                    smithy.SchemaExtensions
-	eOrganization_AvailablePolicyTypes                                                                  smithy.SchemaExtensions
-	eOrganizationalUnit                                                                                 smithy.SchemaExtensions
-	eOrganizationalUnit_Id                                                                              smithy.SchemaExtensions
-	eOrganizationalUnit_Arn                                                                             smithy.SchemaExtensions
-	eOrganizationalUnit_Name                                                                            smithy.SchemaExtensions
-	eOrganizationalUnit_Path                                                                            smithy.SchemaExtensions
-	e_OrganizationalUnitArn                                                                             smithy.SchemaExtensions
-	e_OrganizationalUnitId                                                                              smithy.SchemaExtensions
-	e_OrganizationalUnitName                                                                            smithy.SchemaExtensions
-	eOrganizationalUnitNotEmptyException                                                                smithy.SchemaExtensions
-	eOrganizationalUnitNotEmptyException_Message                                                        smithy.SchemaExtensions
-	eOrganizationalUnitNotFoundException                                                                smithy.SchemaExtensions
-	eOrganizationalUnitNotFoundException_Message                                                        smithy.SchemaExtensions
-	e_OrganizationalUnits                                                                               smithy.SchemaExtensions
-	e_OrganizationalUnits_member                                                                        smithy.SchemaExtensions
-	e_OrganizationArn                                                                                   smithy.SchemaExtensions
-	eOrganizationFeatureSet                                                                             smithy.SchemaExtensions
-	eOrganizationFeatureSet_ALL                                                                         smithy.SchemaExtensions
-	eOrganizationFeatureSet_CONSOLIDATED_BILLING                                                        smithy.SchemaExtensions
-	e_OrganizationId                                                                                    smithy.SchemaExtensions
-	eOrganizationNotEmptyException                                                                      smithy.SchemaExtensions
-	eOrganizationNotEmptyException_Message                                                              smithy.SchemaExtensions
-	eParent                                                                                             smithy.SchemaExtensions
-	eParent_Id                                                                                          smithy.SchemaExtensions
-	eParent_Type                                                                                        smithy.SchemaExtensions
-	e_ParentId                                                                                          smithy.SchemaExtensions
-	eParentNotFoundException                                                                            smithy.SchemaExtensions
-	eParentNotFoundException_Message                                                                    smithy.SchemaExtensions
-	e_Parents                                                                                           smithy.SchemaExtensions
-	e_Parents_member                                                                                    smithy.SchemaExtensions
-	eParentType                                                                                         smithy.SchemaExtensions
-	eParentType_ROOT                                                                                    smithy.SchemaExtensions
-	eParentType_ORGANIZATIONAL_UNIT                                                                     smithy.SchemaExtensions
-	e_PasscodesRemaining                                                                                smithy.SchemaExtensions
-	e_Path                                                                                              smithy.SchemaExtensions
-	e_Paths                                                                                             smithy.SchemaExtensions
-	e_Paths_member                                                                                      smithy.SchemaExtensions
-	e_PathToError                                                                                       smithy.SchemaExtensions
-	e_Policies                                                                                          smithy.SchemaExtensions
-	e_Policies_member                                                                                   smithy.SchemaExtensions
-	ePolicy                                                                                             smithy.SchemaExtensions
-	ePolicy_PolicySummary                                                                               smithy.SchemaExtensions
-	ePolicy_Content                                                                                     smithy.SchemaExtensions
-	e_PolicyArn                                                                                         smithy.SchemaExtensions
-	ePolicyChangesInProgressException                                                                   smithy.SchemaExtensions
-	ePolicyChangesInProgressException_Message                                                           smithy.SchemaExtensions
-	e_PolicyContent                                                                                     smithy.SchemaExtensions
-	e_PolicyDescription                                                                                 smithy.SchemaExtensions
-	e_PolicyId                                                                                          smithy.SchemaExtensions
-	e_PolicyIds                                                                                         smithy.SchemaExtensions
-	e_PolicyIds_member                                                                                  smithy.SchemaExtensions
-	ePolicyInUseException                                                                               smithy.SchemaExtensions
-	ePolicyInUseException_Message                                                                       smithy.SchemaExtensions
-	e_PolicyName                                                                                        smithy.SchemaExtensions
-	ePolicyNotAttachedException                                                                         smithy.SchemaExtensions
-	ePolicyNotAttachedException_Message                                                                 smithy.SchemaExtensions
-	ePolicyNotFoundException                                                                            smithy.SchemaExtensions
-	ePolicyNotFoundException_Message                                                                    smithy.SchemaExtensions
-	ePolicySummary                                                                                      smithy.SchemaExtensions
-	ePolicySummary_Id                                                                                   smithy.SchemaExtensions
-	ePolicySummary_Arn                                                                                  smithy.SchemaExtensions
-	ePolicySummary_Name                                                                                 smithy.SchemaExtensions
-	ePolicySummary_Description                                                                          smithy.SchemaExtensions
-	ePolicySummary_Type                                                                                 smithy.SchemaExtensions
-	ePolicySummary_AwsManaged                                                                           smithy.SchemaExtensions
-	e_PolicyTargetId                                                                                    smithy.SchemaExtensions
-	e_PolicyTargets                                                                                     smithy.SchemaExtensions
-	e_PolicyTargets_member                                                                              smithy.SchemaExtensions
-	ePolicyTargetSummary                                                                                smithy.SchemaExtensions
-	ePolicyTargetSummary_TargetId                                                                       smithy.SchemaExtensions
-	ePolicyTargetSummary_Arn                                                                            smithy.SchemaExtensions
-	ePolicyTargetSummary_Name                                                                           smithy.SchemaExtensions
-	ePolicyTargetSummary_Type                                                                           smithy.SchemaExtensions
-	ePolicyType                                                                                         smithy.SchemaExtensions
-	ePolicyType_SERVICE_CONTROL_POLICY                                                                  smithy.SchemaExtensions
-	ePolicyType_RESOURCE_CONTROL_POLICY                                                                 smithy.SchemaExtensions
-	ePolicyType_TAG_POLICY                                                                              smithy.SchemaExtensions
-	ePolicyType_BACKUP_POLICY                                                                           smithy.SchemaExtensions
-	ePolicyType_AISERVICES_OPT_OUT_POLICY                                                               smithy.SchemaExtensions
-	ePolicyType_CHATBOT_POLICY                                                                          smithy.SchemaExtensions
-	ePolicyType_DECLARATIVE_POLICY_EC2                                                                  smithy.SchemaExtensions
-	ePolicyType_SECURITYHUB_POLICY                                                                      smithy.SchemaExtensions
-	ePolicyType_SECURITYHUB_CSPM_POLICY                                                                 smithy.SchemaExtensions
-	ePolicyType_INSPECTOR_POLICY                                                                        smithy.SchemaExtensions
-	ePolicyType_UPGRADE_ROLLOUT_POLICY                                                                  smithy.SchemaExtensions
-	ePolicyType_BEDROCK_POLICY                                                                          smithy.SchemaExtensions
-	ePolicyType_S3_POLICY                                                                               smithy.SchemaExtensions
-	ePolicyType_NETWORK_SECURITY_DIRECTOR_POLICY                                                        smithy.SchemaExtensions
-	ePolicyType_GUARDDUTY_POLICY                                                                        smithy.SchemaExtensions
-	ePolicyTypeAlreadyEnabledException                                                                  smithy.SchemaExtensions
-	ePolicyTypeAlreadyEnabledException_Message                                                          smithy.SchemaExtensions
-	ePolicyTypeNotAvailableForOrganizationException                                                     smithy.SchemaExtensions
-	ePolicyTypeNotAvailableForOrganizationException_Message                                             smithy.SchemaExtensions
-	ePolicyTypeNotEnabledException                                                                      smithy.SchemaExtensions
-	ePolicyTypeNotEnabledException_Message                                                              smithy.SchemaExtensions
-	e_PolicyTypes                                                                                       smithy.SchemaExtensions
-	e_PolicyTypes_member                                                                                smithy.SchemaExtensions
-	ePolicyTypeStatus                                                                                   smithy.SchemaExtensions
-	ePolicyTypeStatus_ENABLED                                                                           smithy.SchemaExtensions
-	ePolicyTypeStatus_PENDING_ENABLE                                                                    smithy.SchemaExtensions
-	ePolicyTypeStatus_PENDING_DISABLE                                                                   smithy.SchemaExtensions
-	ePolicyTypeSummary                                                                                  smithy.SchemaExtensions
-	ePolicyTypeSummary_Type                                                                             smithy.SchemaExtensions
-	ePolicyTypeSummary_Status                                                                           smithy.SchemaExtensions
-	eResourcePolicy                                                                                     smithy.SchemaExtensions
-	eResourcePolicy_ResourcePolicySummary                                                               smithy.SchemaExtensions
-	eResourcePolicy_Content                                                                             smithy.SchemaExtensions
-	e_ResourcePolicyArn                                                                                 smithy.SchemaExtensions
-	e_ResourcePolicyContent                                                                             smithy.SchemaExtensions
-	e_ResourcePolicyId                                                                                  smithy.SchemaExtensions
-	eResourcePolicyNotFoundException                                                                    smithy.SchemaExtensions
-	eResourcePolicyNotFoundException_Message                                                            smithy.SchemaExtensions
-	eResourcePolicySummary                                                                              smithy.SchemaExtensions
-	eResourcePolicySummary_Id                                                                           smithy.SchemaExtensions
-	eResourcePolicySummary_Arn                                                                          smithy.SchemaExtensions
-	eResponsibilityTransfer                                                                             smithy.SchemaExtensions
-	eResponsibilityTransfer_Arn                                                                         smithy.SchemaExtensions
-	eResponsibilityTransfer_Name                                                                        smithy.SchemaExtensions
-	eResponsibilityTransfer_Id                                                                          smithy.SchemaExtensions
-	eResponsibilityTransfer_Type                                                                        smithy.SchemaExtensions
-	eResponsibilityTransfer_Status                                                                      smithy.SchemaExtensions
-	eResponsibilityTransfer_Source                                                                      smithy.SchemaExtensions
-	eResponsibilityTransfer_Target                                                                      smithy.SchemaExtensions
-	eResponsibilityTransfer_StartTimestamp                                                              smithy.SchemaExtensions
-	eResponsibilityTransfer_EndTimestamp                                                                smithy.SchemaExtensions
-	eResponsibilityTransfer_ActiveHandshakeId                                                           smithy.SchemaExtensions
-	eResponsibilityTransferAlreadyInStatusException                                                     smithy.SchemaExtensions
-	eResponsibilityTransferAlreadyInStatusException_Message                                             smithy.SchemaExtensions
-	e_ResponsibilityTransferArn                                                                         smithy.SchemaExtensions
-	e_ResponsibilityTransferId                                                                          smithy.SchemaExtensions
-	e_ResponsibilityTransferName                                                                        smithy.SchemaExtensions
-	eResponsibilityTransferNotFoundException                                                            smithy.SchemaExtensions
-	eResponsibilityTransferNotFoundException_Message                                                    smithy.SchemaExtensions
-	e_ResponsibilityTransfers                                                                           smithy.SchemaExtensions
-	e_ResponsibilityTransfers_member                                                                    smithy.SchemaExtensions
-	eResponsibilityTransferStatus                                                                       smithy.SchemaExtensions
-	eResponsibilityTransferStatus_REQUESTED                                                             smithy.SchemaExtensions
-	eResponsibilityTransferStatus_DECLINED                                                              smithy.SchemaExtensions
-	eResponsibilityTransferStatus_CANCELED                                                              smithy.SchemaExtensions
-	eResponsibilityTransferStatus_EXPIRED                                                               smithy.SchemaExtensions
-	eResponsibilityTransferStatus_ACCEPTED                                                              smithy.SchemaExtensions
-	eResponsibilityTransferStatus_WITHDRAWN                                                             smithy.SchemaExtensions
-	eResponsibilityTransferType                                                                         smithy.SchemaExtensions
-	eResponsibilityTransferType_BILLING                                                                 smithy.SchemaExtensions
-	e_RoleName                                                                                          smithy.SchemaExtensions
-	eRoot                                                                                               smithy.SchemaExtensions
-	eRoot_Id                                                                                            smithy.SchemaExtensions
-	eRoot_Arn                                                                                           smithy.SchemaExtensions
-	eRoot_Name                                                                                          smithy.SchemaExtensions
-	eRoot_PolicyTypes                                                                                   smithy.SchemaExtensions
-	e_RootArn                                                                                           smithy.SchemaExtensions
-	e_RootId                                                                                            smithy.SchemaExtensions
-	e_RootName                                                                                          smithy.SchemaExtensions
-	eRootNotFoundException                                                                              smithy.SchemaExtensions
-	eRootNotFoundException_Message                                                                      smithy.SchemaExtensions
-	e_Roots                                                                                             smithy.SchemaExtensions
-	e_Roots_member                                                                                      smithy.SchemaExtensions
-	eServiceException                                                                                   smithy.SchemaExtensions
-	eServiceException_Message                                                                           smithy.SchemaExtensions
-	e_ServicePrincipal                                                                                  smithy.SchemaExtensions
-	eSourceParentNotFoundException                                                                      smithy.SchemaExtensions
-	eSourceParentNotFoundException_Message                                                              smithy.SchemaExtensions
-	eTag                                                                                                smithy.SchemaExtensions
-	eTag_Key                                                                                            smithy.SchemaExtensions
-	eTag_Value                                                                                          smithy.SchemaExtensions
-	e_TaggableResourceId                                                                                smithy.SchemaExtensions
-	e_TagKey                                                                                            smithy.SchemaExtensions
-	e_TagKeys                                                                                           smithy.SchemaExtensions
-	e_TagKeys_member                                                                                    smithy.SchemaExtensions
-	e_Tags                                                                                              smithy.SchemaExtensions
-	e_Tags_member                                                                                       smithy.SchemaExtensions
-	e_TagValue                                                                                          smithy.SchemaExtensions
-	e_TargetName                                                                                        smithy.SchemaExtensions
-	eTargetNotFoundException                                                                            smithy.SchemaExtensions
-	eTargetNotFoundException_Message                                                                    smithy.SchemaExtensions
-	eTargetType                                                                                         smithy.SchemaExtensions
-	eTargetType_ACCOUNT                                                                                 smithy.SchemaExtensions
-	eTargetType_ORGANIZATIONAL_UNIT                                                                     smithy.SchemaExtensions
-	eTargetType_ROOT                                                                                    smithy.SchemaExtensions
-	e_Timestamp                                                                                         smithy.SchemaExtensions
-	eTooManyRequestsException                                                                           smithy.SchemaExtensions
-	eTooManyRequestsException_Type                                                                      smithy.SchemaExtensions
-	eTooManyRequestsException_Message                                                                   smithy.SchemaExtensions
-	eTransferParticipant                                                                                smithy.SchemaExtensions
-	eTransferParticipant_ManagementAccountId                                                            smithy.SchemaExtensions
-	eTransferParticipant_ManagementAccountEmail                                                         smithy.SchemaExtensions
-	eUnsupportedAPIEndpointException                                                                    smithy.SchemaExtensions
-	eUnsupportedAPIEndpointException_Message                                                            smithy.SchemaExtensions
-	eAcceptHandshakeRequest                                                                             smithy.SchemaExtensions
-	eAcceptHandshakeRequest_HandshakeId                                                                 smithy.SchemaExtensions
-	eAcceptHandshakeRequest_OneTimePasscode                                                             smithy.SchemaExtensions
-	eAcceptHandshakeResponse                                                                            smithy.SchemaExtensions
-	eAcceptHandshakeResponse_Handshake                                                                  smithy.SchemaExtensions
-	eAttachPolicyRequest                                                                                smithy.SchemaExtensions
-	eAttachPolicyRequest_PolicyId                                                                       smithy.SchemaExtensions
-	eAttachPolicyRequest_TargetId                                                                       smithy.SchemaExtensions
-	eCancelHandshakeRequest                                                                             smithy.SchemaExtensions
-	eCancelHandshakeRequest_HandshakeId                                                                 smithy.SchemaExtensions
-	eCancelHandshakeResponse                                                                            smithy.SchemaExtensions
-	eCancelHandshakeResponse_Handshake                                                                  smithy.SchemaExtensions
-	eCloseAccountRequest                                                                                smithy.SchemaExtensions
-	eCloseAccountRequest_AccountId                                                                      smithy.SchemaExtensions
-	eCreateAccountRequest                                                                               smithy.SchemaExtensions
-	eCreateAccountRequest_Email                                                                         smithy.SchemaExtensions
-	eCreateAccountRequest_AccountName                                                                   smithy.SchemaExtensions
-	eCreateAccountRequest_RoleName                                                                      smithy.SchemaExtensions
-	eCreateAccountRequest_IamUserAccessToBilling                                                        smithy.SchemaExtensions
-	eCreateAccountRequest_Tags                                                                          smithy.SchemaExtensions
-	eCreateAccountResponse                                                                              smithy.SchemaExtensions
-	eCreateAccountResponse_CreateAccountStatus                                                          smithy.SchemaExtensions
-	eCreateGovCloudAccountRequest                                                                       smithy.SchemaExtensions
-	eCreateGovCloudAccountRequest_Email                                                                 smithy.SchemaExtensions
-	eCreateGovCloudAccountRequest_AccountName                                                           smithy.SchemaExtensions
-	eCreateGovCloudAccountRequest_RoleName                                                              smithy.SchemaExtensions
-	eCreateGovCloudAccountRequest_IamUserAccessToBilling                                                smithy.SchemaExtensions
-	eCreateGovCloudAccountRequest_Tags                                                                  smithy.SchemaExtensions
-	eCreateGovCloudAccountResponse                                                                      smithy.SchemaExtensions
-	eCreateGovCloudAccountResponse_CreateAccountStatus                                                  smithy.SchemaExtensions
-	eCreateOrganizationalUnitRequest                                                                    smithy.SchemaExtensions
-	eCreateOrganizationalUnitRequest_ParentId                                                           smithy.SchemaExtensions
-	eCreateOrganizationalUnitRequest_Name                                                               smithy.SchemaExtensions
-	eCreateOrganizationalUnitRequest_Tags                                                               smithy.SchemaExtensions
-	eCreateOrganizationalUnitResponse                                                                   smithy.SchemaExtensions
-	eCreateOrganizationalUnitResponse_OrganizationalUnit                                                smithy.SchemaExtensions
-	eCreateOrganizationRequest                                                                          smithy.SchemaExtensions
-	eCreateOrganizationRequest_FeatureSet                                                               smithy.SchemaExtensions
-	eCreateOrganizationResponse                                                                         smithy.SchemaExtensions
-	eCreateOrganizationResponse_Organization                                                            smithy.SchemaExtensions
-	eCreatePolicyRequest                                                                                smithy.SchemaExtensions
-	eCreatePolicyRequest_Content                                                                        smithy.SchemaExtensions
-	eCreatePolicyRequest_Description                                                                    smithy.SchemaExtensions
-	eCreatePolicyRequest_Name                                                                           smithy.SchemaExtensions
-	eCreatePolicyRequest_Type                                                                           smithy.SchemaExtensions
-	eCreatePolicyRequest_Tags                                                                           smithy.SchemaExtensions
-	eCreatePolicyResponse                                                                               smithy.SchemaExtensions
-	eCreatePolicyResponse_Policy                                                                        smithy.SchemaExtensions
-	eDeclineHandshakeRequest                                                                            smithy.SchemaExtensions
-	eDeclineHandshakeRequest_HandshakeId                                                                smithy.SchemaExtensions
-	eDeclineHandshakeResponse                                                                           smithy.SchemaExtensions
-	eDeclineHandshakeResponse_Handshake                                                                 smithy.SchemaExtensions
-	eDeleteOrganizationalUnitRequest                                                                    smithy.SchemaExtensions
-	eDeleteOrganizationalUnitRequest_OrganizationalUnitId                                               smithy.SchemaExtensions
-	eDeletePolicyRequest                                                                                smithy.SchemaExtensions
-	eDeletePolicyRequest_PolicyId                                                                       smithy.SchemaExtensions
-	eDeregisterDelegatedAdministratorRequest                                                            smithy.SchemaExtensions
-	eDeregisterDelegatedAdministratorRequest_AccountId                                                  smithy.SchemaExtensions
-	eDeregisterDelegatedAdministratorRequest_ServicePrincipal                                           smithy.SchemaExtensions
-	eDescribeAccountRequest                                                                             smithy.SchemaExtensions
-	eDescribeAccountRequest_AccountId                                                                   smithy.SchemaExtensions
-	eDescribeAccountResponse                                                                            smithy.SchemaExtensions
-	eDescribeAccountResponse_Account                                                                    smithy.SchemaExtensions
-	eDescribeCreateAccountStatusRequest                                                                 smithy.SchemaExtensions
-	eDescribeCreateAccountStatusRequest_CreateAccountRequestId                                          smithy.SchemaExtensions
-	eDescribeCreateAccountStatusResponse                                                                smithy.SchemaExtensions
-	eDescribeCreateAccountStatusResponse_CreateAccountStatus                                            smithy.SchemaExtensions
-	eDescribeEffectivePolicyRequest                                                                     smithy.SchemaExtensions
-	eDescribeEffectivePolicyRequest_PolicyType                                                          smithy.SchemaExtensions
-	eDescribeEffectivePolicyRequest_TargetId                                                            smithy.SchemaExtensions
-	eDescribeEffectivePolicyResponse                                                                    smithy.SchemaExtensions
-	eDescribeEffectivePolicyResponse_EffectivePolicy                                                    smithy.SchemaExtensions
-	eDescribeHandshakeRequest                                                                           smithy.SchemaExtensions
-	eDescribeHandshakeRequest_HandshakeId                                                               smithy.SchemaExtensions
-	eDescribeHandshakeResponse                                                                          smithy.SchemaExtensions
-	eDescribeHandshakeResponse_Handshake                                                                smithy.SchemaExtensions
-	eDescribeOrganizationalUnitRequest                                                                  smithy.SchemaExtensions
-	eDescribeOrganizationalUnitRequest_OrganizationalUnitId                                             smithy.SchemaExtensions
-	eDescribeOrganizationalUnitResponse                                                                 smithy.SchemaExtensions
-	eDescribeOrganizationalUnitResponse_OrganizationalUnit                                              smithy.SchemaExtensions
-	eDescribeOrganizationResponse                                                                       smithy.SchemaExtensions
-	eDescribeOrganizationResponse_Organization                                                          smithy.SchemaExtensions
-	eDescribePolicyRequest                                                                              smithy.SchemaExtensions
-	eDescribePolicyRequest_PolicyId                                                                     smithy.SchemaExtensions
-	eDescribePolicyResponse                                                                             smithy.SchemaExtensions
-	eDescribePolicyResponse_Policy                                                                      smithy.SchemaExtensions
-	eDescribeResourcePolicyResponse                                                                     smithy.SchemaExtensions
-	eDescribeResourcePolicyResponse_ResourcePolicy                                                      smithy.SchemaExtensions
-	eDescribeResponsibilityTransferRequest                                                              smithy.SchemaExtensions
-	eDescribeResponsibilityTransferRequest_Id                                                           smithy.SchemaExtensions
-	eDescribeResponsibilityTransferResponse                                                             smithy.SchemaExtensions
-	eDescribeResponsibilityTransferResponse_ResponsibilityTransfer                                      smithy.SchemaExtensions
-	eDetachPolicyRequest                                                                                smithy.SchemaExtensions
-	eDetachPolicyRequest_PolicyId                                                                       smithy.SchemaExtensions
-	eDetachPolicyRequest_TargetId                                                                       smithy.SchemaExtensions
-	eDisableAWSServiceAccessRequest                                                                     smithy.SchemaExtensions
-	eDisableAWSServiceAccessRequest_ServicePrincipal                                                    smithy.SchemaExtensions
-	eDisablePolicyTypeRequest                                                                           smithy.SchemaExtensions
-	eDisablePolicyTypeRequest_RootId                                                                    smithy.SchemaExtensions
-	eDisablePolicyTypeRequest_PolicyType                                                                smithy.SchemaExtensions
-	eDisablePolicyTypeResponse                                                                          smithy.SchemaExtensions
-	eDisablePolicyTypeResponse_Root                                                                     smithy.SchemaExtensions
-	eEnableAllFeaturesRequest                                                                           smithy.SchemaExtensions
-	eEnableAllFeaturesResponse                                                                          smithy.SchemaExtensions
-	eEnableAllFeaturesResponse_Handshake                                                                smithy.SchemaExtensions
-	eEnableAWSServiceAccessRequest                                                                      smithy.SchemaExtensions
-	eEnableAWSServiceAccessRequest_ServicePrincipal                                                     smithy.SchemaExtensions
-	eEnablePolicyTypeRequest                                                                            smithy.SchemaExtensions
-	eEnablePolicyTypeRequest_RootId                                                                     smithy.SchemaExtensions
-	eEnablePolicyTypeRequest_PolicyType                                                                 smithy.SchemaExtensions
-	eEnablePolicyTypeResponse                                                                           smithy.SchemaExtensions
-	eEnablePolicyTypeResponse_Root                                                                      smithy.SchemaExtensions
-	eInviteAccountToOrganizationRequest                                                                 smithy.SchemaExtensions
-	eInviteAccountToOrganizationRequest_Target                                                          smithy.SchemaExtensions
-	eInviteAccountToOrganizationRequest_Notes                                                           smithy.SchemaExtensions
-	eInviteAccountToOrganizationRequest_Tags                                                            smithy.SchemaExtensions
-	eInviteAccountToOrganizationResponse                                                                smithy.SchemaExtensions
-	eInviteAccountToOrganizationResponse_Handshake                                                      smithy.SchemaExtensions
-	eInviteOrganizationToTransferResponsibilityRequest                                                  smithy.SchemaExtensions
-	eInviteOrganizationToTransferResponsibilityRequest_Type                                             smithy.SchemaExtensions
-	eInviteOrganizationToTransferResponsibilityRequest_Target                                           smithy.SchemaExtensions
-	eInviteOrganizationToTransferResponsibilityRequest_Notes                                            smithy.SchemaExtensions
-	eInviteOrganizationToTransferResponsibilityRequest_StartTimestamp                                   smithy.SchemaExtensions
-	eInviteOrganizationToTransferResponsibilityRequest_SourceName                                       smithy.SchemaExtensions
-	eInviteOrganizationToTransferResponsibilityRequest_Tags                                             smithy.SchemaExtensions
-	eInviteOrganizationToTransferResponsibilityResponse                                                 smithy.SchemaExtensions
-	eInviteOrganizationToTransferResponsibilityResponse_Handshake                                       smithy.SchemaExtensions
-	eListAccountsForParentRequest                                                                       smithy.SchemaExtensions
-	eListAccountsForParentRequest_ParentId                                                              smithy.SchemaExtensions
-	eListAccountsForParentRequest_NextToken                                                             smithy.SchemaExtensions
-	eListAccountsForParentRequest_MaxResults                                                            smithy.SchemaExtensions
-	eListAccountsForParentResponse                                                                      smithy.SchemaExtensions
-	eListAccountsForParentResponse_Accounts                                                             smithy.SchemaExtensions
-	eListAccountsForParentResponse_NextToken                                                            smithy.SchemaExtensions
-	eListAccountsRequest                                                                                smithy.SchemaExtensions
-	eListAccountsRequest_NextToken                                                                      smithy.SchemaExtensions
-	eListAccountsRequest_MaxResults                                                                     smithy.SchemaExtensions
-	eListAccountsResponse                                                                               smithy.SchemaExtensions
-	eListAccountsResponse_Accounts                                                                      smithy.SchemaExtensions
-	eListAccountsResponse_NextToken                                                                     smithy.SchemaExtensions
-	eListAccountsWithInvalidEffectivePolicyRequest                                                      smithy.SchemaExtensions
-	eListAccountsWithInvalidEffectivePolicyRequest_PolicyType                                           smithy.SchemaExtensions
-	eListAccountsWithInvalidEffectivePolicyRequest_NextToken                                            smithy.SchemaExtensions
-	eListAccountsWithInvalidEffectivePolicyRequest_MaxResults                                           smithy.SchemaExtensions
-	eListAccountsWithInvalidEffectivePolicyResponse                                                     smithy.SchemaExtensions
-	eListAccountsWithInvalidEffectivePolicyResponse_Accounts                                            smithy.SchemaExtensions
-	eListAccountsWithInvalidEffectivePolicyResponse_PolicyType                                          smithy.SchemaExtensions
-	eListAccountsWithInvalidEffectivePolicyResponse_NextToken                                           smithy.SchemaExtensions
-	eListAWSServiceAccessForOrganizationRequest                                                         smithy.SchemaExtensions
-	eListAWSServiceAccessForOrganizationRequest_NextToken                                               smithy.SchemaExtensions
-	eListAWSServiceAccessForOrganizationRequest_MaxResults                                              smithy.SchemaExtensions
-	eListAWSServiceAccessForOrganizationResponse                                                        smithy.SchemaExtensions
-	eListAWSServiceAccessForOrganizationResponse_EnabledServicePrincipals                               smithy.SchemaExtensions
-	eListAWSServiceAccessForOrganizationResponse_NextToken                                              smithy.SchemaExtensions
-	eListChildrenRequest                                                                                smithy.SchemaExtensions
-	eListChildrenRequest_ParentId                                                                       smithy.SchemaExtensions
-	eListChildrenRequest_ChildType                                                                      smithy.SchemaExtensions
-	eListChildrenRequest_NextToken                                                                      smithy.SchemaExtensions
-	eListChildrenRequest_MaxResults                                                                     smithy.SchemaExtensions
-	eListChildrenResponse                                                                               smithy.SchemaExtensions
-	eListChildrenResponse_Children                                                                      smithy.SchemaExtensions
-	eListChildrenResponse_NextToken                                                                     smithy.SchemaExtensions
-	eListCreateAccountStatusRequest                                                                     smithy.SchemaExtensions
-	eListCreateAccountStatusRequest_States                                                              smithy.SchemaExtensions
-	eListCreateAccountStatusRequest_NextToken                                                           smithy.SchemaExtensions
-	eListCreateAccountStatusRequest_MaxResults                                                          smithy.SchemaExtensions
-	eListCreateAccountStatusResponse                                                                    smithy.SchemaExtensions
-	eListCreateAccountStatusResponse_CreateAccountStatuses                                              smithy.SchemaExtensions
-	eListCreateAccountStatusResponse_NextToken                                                          smithy.SchemaExtensions
-	eListDelegatedAdministratorsRequest                                                                 smithy.SchemaExtensions
-	eListDelegatedAdministratorsRequest_ServicePrincipal                                                smithy.SchemaExtensions
-	eListDelegatedAdministratorsRequest_NextToken                                                       smithy.SchemaExtensions
-	eListDelegatedAdministratorsRequest_MaxResults                                                      smithy.SchemaExtensions
-	eListDelegatedAdministratorsResponse                                                                smithy.SchemaExtensions
-	eListDelegatedAdministratorsResponse_DelegatedAdministrators                                        smithy.SchemaExtensions
-	eListDelegatedAdministratorsResponse_NextToken                                                      smithy.SchemaExtensions
-	eListDelegatedServicesForAccountRequest                                                             smithy.SchemaExtensions
-	eListDelegatedServicesForAccountRequest_AccountId                                                   smithy.SchemaExtensions
-	eListDelegatedServicesForAccountRequest_NextToken                                                   smithy.SchemaExtensions
-	eListDelegatedServicesForAccountRequest_MaxResults                                                  smithy.SchemaExtensions
-	eListDelegatedServicesForAccountResponse                                                            smithy.SchemaExtensions
-	eListDelegatedServicesForAccountResponse_DelegatedServices                                          smithy.SchemaExtensions
-	eListDelegatedServicesForAccountResponse_NextToken                                                  smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrorsRequest                                                         smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrorsRequest_AccountId                                               smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrorsRequest_PolicyType                                              smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrorsRequest_NextToken                                               smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrorsRequest_MaxResults                                              smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrorsResponse                                                        smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrorsResponse_AccountId                                              smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrorsResponse_PolicyType                                             smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrorsResponse_Path                                                   smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrorsResponse_EvaluationTimestamp                                    smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrorsResponse_NextToken                                              smithy.SchemaExtensions
-	eListEffectivePolicyValidationErrorsResponse_EffectivePolicyValidationErrors                        smithy.SchemaExtensions
-	eListHandshakesForAccountRequest                                                                    smithy.SchemaExtensions
-	eListHandshakesForAccountRequest_Filter                                                             smithy.SchemaExtensions
-	eListHandshakesForAccountRequest_NextToken                                                          smithy.SchemaExtensions
-	eListHandshakesForAccountRequest_MaxResults                                                         smithy.SchemaExtensions
-	eListHandshakesForAccountResponse                                                                   smithy.SchemaExtensions
-	eListHandshakesForAccountResponse_Handshakes                                                        smithy.SchemaExtensions
-	eListHandshakesForAccountResponse_NextToken                                                         smithy.SchemaExtensions
-	eListHandshakesForOrganizationRequest                                                               smithy.SchemaExtensions
-	eListHandshakesForOrganizationRequest_Filter                                                        smithy.SchemaExtensions
-	eListHandshakesForOrganizationRequest_NextToken                                                     smithy.SchemaExtensions
-	eListHandshakesForOrganizationRequest_MaxResults                                                    smithy.SchemaExtensions
-	eListHandshakesForOrganizationResponse                                                              smithy.SchemaExtensions
-	eListHandshakesForOrganizationResponse_Handshakes                                                   smithy.SchemaExtensions
-	eListHandshakesForOrganizationResponse_NextToken                                                    smithy.SchemaExtensions
-	eListInboundResponsibilityTransfersRequest                                                          smithy.SchemaExtensions
-	eListInboundResponsibilityTransfersRequest_Type                                                     smithy.SchemaExtensions
-	eListInboundResponsibilityTransfersRequest_Id                                                       smithy.SchemaExtensions
-	eListInboundResponsibilityTransfersRequest_NextToken                                                smithy.SchemaExtensions
-	eListInboundResponsibilityTransfersRequest_MaxResults                                               smithy.SchemaExtensions
-	eListInboundResponsibilityTransfersResponse                                                         smithy.SchemaExtensions
-	eListInboundResponsibilityTransfersResponse_ResponsibilityTransfers                                 smithy.SchemaExtensions
-	eListInboundResponsibilityTransfersResponse_NextToken                                               smithy.SchemaExtensions
-	eListOrganizationalUnitsForParentRequest                                                            smithy.SchemaExtensions
-	eListOrganizationalUnitsForParentRequest_ParentId                                                   smithy.SchemaExtensions
-	eListOrganizationalUnitsForParentRequest_NextToken                                                  smithy.SchemaExtensions
-	eListOrganizationalUnitsForParentRequest_MaxResults                                                 smithy.SchemaExtensions
-	eListOrganizationalUnitsForParentResponse                                                           smithy.SchemaExtensions
-	eListOrganizationalUnitsForParentResponse_OrganizationalUnits                                       smithy.SchemaExtensions
-	eListOrganizationalUnitsForParentResponse_NextToken                                                 smithy.SchemaExtensions
-	eListOutboundResponsibilityTransfersRequest                                                         smithy.SchemaExtensions
-	eListOutboundResponsibilityTransfersRequest_Type                                                    smithy.SchemaExtensions
-	eListOutboundResponsibilityTransfersRequest_NextToken                                               smithy.SchemaExtensions
-	eListOutboundResponsibilityTransfersRequest_MaxResults                                              smithy.SchemaExtensions
-	eListOutboundResponsibilityTransfersResponse                                                        smithy.SchemaExtensions
-	eListOutboundResponsibilityTransfersResponse_ResponsibilityTransfers                                smithy.SchemaExtensions
-	eListOutboundResponsibilityTransfersResponse_NextToken                                              smithy.SchemaExtensions
-	eListParentsRequest                                                                                 smithy.SchemaExtensions
-	eListParentsRequest_ChildId                                                                         smithy.SchemaExtensions
-	eListParentsRequest_NextToken                                                                       smithy.SchemaExtensions
-	eListParentsRequest_MaxResults                                                                      smithy.SchemaExtensions
-	eListParentsResponse                                                                                smithy.SchemaExtensions
-	eListParentsResponse_Parents                                                                        smithy.SchemaExtensions
-	eListParentsResponse_NextToken                                                                      smithy.SchemaExtensions
-	eListPoliciesForTargetRequest                                                                       smithy.SchemaExtensions
-	eListPoliciesForTargetRequest_TargetId                                                              smithy.SchemaExtensions
-	eListPoliciesForTargetRequest_Filter                                                                smithy.SchemaExtensions
-	eListPoliciesForTargetRequest_NextToken                                                             smithy.SchemaExtensions
-	eListPoliciesForTargetRequest_MaxResults                                                            smithy.SchemaExtensions
-	eListPoliciesForTargetResponse                                                                      smithy.SchemaExtensions
-	eListPoliciesForTargetResponse_Policies                                                             smithy.SchemaExtensions
-	eListPoliciesForTargetResponse_NextToken                                                            smithy.SchemaExtensions
-	eListPoliciesRequest                                                                                smithy.SchemaExtensions
-	eListPoliciesRequest_Filter                                                                         smithy.SchemaExtensions
-	eListPoliciesRequest_NextToken                                                                      smithy.SchemaExtensions
-	eListPoliciesRequest_MaxResults                                                                     smithy.SchemaExtensions
-	eListPoliciesResponse                                                                               smithy.SchemaExtensions
-	eListPoliciesResponse_Policies                                                                      smithy.SchemaExtensions
-	eListPoliciesResponse_NextToken                                                                     smithy.SchemaExtensions
-	eListRootsRequest                                                                                   smithy.SchemaExtensions
-	eListRootsRequest_NextToken                                                                         smithy.SchemaExtensions
-	eListRootsRequest_MaxResults                                                                        smithy.SchemaExtensions
-	eListRootsResponse                                                                                  smithy.SchemaExtensions
-	eListRootsResponse_Roots                                                                            smithy.SchemaExtensions
-	eListRootsResponse_NextToken                                                                        smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                                         smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceId                                                              smithy.SchemaExtensions
-	eListTagsForResourceRequest_NextToken                                                               smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                                        smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                                                   smithy.SchemaExtensions
-	eListTagsForResourceResponse_NextToken                                                              smithy.SchemaExtensions
-	eListTargetsForPolicyRequest                                                                        smithy.SchemaExtensions
-	eListTargetsForPolicyRequest_PolicyId                                                               smithy.SchemaExtensions
-	eListTargetsForPolicyRequest_NextToken                                                              smithy.SchemaExtensions
-	eListTargetsForPolicyRequest_MaxResults                                                             smithy.SchemaExtensions
-	eListTargetsForPolicyResponse                                                                       smithy.SchemaExtensions
-	eListTargetsForPolicyResponse_Targets                                                               smithy.SchemaExtensions
-	eListTargetsForPolicyResponse_NextToken                                                             smithy.SchemaExtensions
-	eMoveAccountRequest                                                                                 smithy.SchemaExtensions
-	eMoveAccountRequest_AccountId                                                                       smithy.SchemaExtensions
-	eMoveAccountRequest_SourceParentId                                                                  smithy.SchemaExtensions
-	eMoveAccountRequest_DestinationParentId                                                             smithy.SchemaExtensions
-	ePutResourcePolicyRequest                                                                           smithy.SchemaExtensions
-	ePutResourcePolicyRequest_Content                                                                   smithy.SchemaExtensions
-	ePutResourcePolicyRequest_Tags                                                                      smithy.SchemaExtensions
-	ePutResourcePolicyResponse                                                                          smithy.SchemaExtensions
-	ePutResourcePolicyResponse_ResourcePolicy                                                           smithy.SchemaExtensions
-	eRegisterDelegatedAdministratorRequest                                                              smithy.SchemaExtensions
-	eRegisterDelegatedAdministratorRequest_AccountId                                                    smithy.SchemaExtensions
-	eRegisterDelegatedAdministratorRequest_ServicePrincipal                                             smithy.SchemaExtensions
-	eRemoveAccountFromOrganizationRequest                                                               smithy.SchemaExtensions
-	eRemoveAccountFromOrganizationRequest_AccountId                                                     smithy.SchemaExtensions
-	eResendOneTimePasscodeRequest                                                                       smithy.SchemaExtensions
-	eResendOneTimePasscodeRequest_ResourceId                                                            smithy.SchemaExtensions
-	eResendOneTimePasscodeResponse                                                                      smithy.SchemaExtensions
-	eResendOneTimePasscodeResponse_PasscodesRemaining                                                   smithy.SchemaExtensions
-	eTagResourceRequest                                                                                 smithy.SchemaExtensions
-	eTagResourceRequest_ResourceId                                                                      smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                                                            smithy.SchemaExtensions
-	eTerminateResponsibilityTransferRequest                                                             smithy.SchemaExtensions
-	eTerminateResponsibilityTransferRequest_Id                                                          smithy.SchemaExtensions
-	eTerminateResponsibilityTransferRequest_EndTimestamp                                                smithy.SchemaExtensions
-	eTerminateResponsibilityTransferResponse                                                            smithy.SchemaExtensions
-	eTerminateResponsibilityTransferResponse_ResponsibilityTransfer                                     smithy.SchemaExtensions
-	eUntagResourceRequest                                                                               smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceId                                                                    smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                                                       smithy.SchemaExtensions
-	eUpdateOrganizationalUnitRequest                                                                    smithy.SchemaExtensions
-	eUpdateOrganizationalUnitRequest_OrganizationalUnitId                                               smithy.SchemaExtensions
-	eUpdateOrganizationalUnitRequest_Name                                                               smithy.SchemaExtensions
-	eUpdateOrganizationalUnitResponse                                                                   smithy.SchemaExtensions
-	eUpdateOrganizationalUnitResponse_OrganizationalUnit                                                smithy.SchemaExtensions
-	eUpdatePolicyRequest                                                                                smithy.SchemaExtensions
-	eUpdatePolicyRequest_PolicyId                                                                       smithy.SchemaExtensions
-	eUpdatePolicyRequest_Name                                                                           smithy.SchemaExtensions
-	eUpdatePolicyRequest_Description                                                                    smithy.SchemaExtensions
-	eUpdatePolicyRequest_Content                                                                        smithy.SchemaExtensions
-	eUpdatePolicyResponse                                                                               smithy.SchemaExtensions
-	eUpdatePolicyResponse_Policy                                                                        smithy.SchemaExtensions
-	eUpdateResponsibilityTransferRequest                                                                smithy.SchemaExtensions
-	eUpdateResponsibilityTransferRequest_Id                                                             smithy.SchemaExtensions
-	eUpdateResponsibilityTransferRequest_Name                                                           smithy.SchemaExtensions
-	eUpdateResponsibilityTransferResponse                                                               smithy.SchemaExtensions
-	eUpdateResponsibilityTransferResponse_ResponsibilityTransfer                                        smithy.SchemaExtensions
+const ns = "com.amazonaws.organizations"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAcceptHandshake                                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AcceptHandshake"}
-	iAttachPolicy                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AttachPolicy"}
-	iCancelHandshake                                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CancelHandshake"}
-	iCloseAccount                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CloseAccount"}
-	iCreateAccount                                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateAccount"}
-	iCreateGovCloudAccount                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateGovCloudAccount"}
-	iCreateOrganization                                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateOrganization"}
-	iCreateOrganizationalUnit                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateOrganizationalUnit"}
-	iCreatePolicy                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreatePolicy"}
-	iDeclineHandshake                                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DeclineHandshake"}
-	iDeleteOrganization                                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DeleteOrganization"}
-	iDeleteOrganizationalUnit                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DeleteOrganizationalUnit"}
-	iDeletePolicy                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DeletePolicy"}
-	iDeleteResourcePolicy                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DeleteResourcePolicy"}
-	iDeregisterDelegatedAdministrator                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DeregisterDelegatedAdministrator"}
-	iDescribeAccount                                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeAccount"}
-	iDescribeCreateAccountStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeCreateAccountStatus"}
-	iDescribeEffectivePolicy                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeEffectivePolicy"}
-	iDescribeHandshake                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeHandshake"}
-	iDescribeOrganization                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeOrganization"}
-	iDescribeOrganizationalUnit                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeOrganizationalUnit"}
-	iDescribePolicy                                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribePolicy"}
-	iDescribeResourcePolicy                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeResourcePolicy"}
-	iDescribeResponsibilityTransfer                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeResponsibilityTransfer"}
-	iDetachPolicy                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DetachPolicy"}
-	iDisableAWSServiceAccess                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DisableAWSServiceAccess"}
-	iDisablePolicyType                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DisablePolicyType"}
-	iEnableAllFeatures                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EnableAllFeatures"}
-	iEnableAWSServiceAccess                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EnableAWSServiceAccess"}
-	iEnablePolicyType                                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EnablePolicyType"}
-	iInviteAccountToOrganization                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "InviteAccountToOrganization"}
-	iInviteOrganizationToTransferResponsibility         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "InviteOrganizationToTransferResponsibility"}
-	iLeaveOrganization                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "LeaveOrganization"}
-	iListAccounts                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListAccounts"}
-	iListAccountsForParent                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListAccountsForParent"}
-	iListAccountsWithInvalidEffectivePolicy             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListAccountsWithInvalidEffectivePolicy"}
-	iListAWSServiceAccessForOrganization                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListAWSServiceAccessForOrganization"}
-	iListChildren                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListChildren"}
-	iListCreateAccountStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListCreateAccountStatus"}
-	iListDelegatedAdministrators                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListDelegatedAdministrators"}
-	iListDelegatedServicesForAccount                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListDelegatedServicesForAccount"}
-	iListEffectivePolicyValidationErrors                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListEffectivePolicyValidationErrors"}
-	iListHandshakesForAccount                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListHandshakesForAccount"}
-	iListHandshakesForOrganization                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListHandshakesForOrganization"}
-	iListInboundResponsibilityTransfers                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListInboundResponsibilityTransfers"}
-	iListOrganizationalUnitsForParent                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListOrganizationalUnitsForParent"}
-	iListOutboundResponsibilityTransfers                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListOutboundResponsibilityTransfers"}
-	iListParents                                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListParents"}
-	iListPolicies                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListPolicies"}
-	iListPoliciesForTarget                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListPoliciesForTarget"}
-	iListRoots                                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListRoots"}
-	iListTagsForResource                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListTagsForResource"}
-	iListTargetsForPolicy                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListTargetsForPolicy"}
-	iMoveAccount                                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "MoveAccount"}
-	iPutResourcePolicy                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PutResourcePolicy"}
-	iRegisterDelegatedAdministrator                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "RegisterDelegatedAdministrator"}
-	iRemoveAccountFromOrganization                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "RemoveAccountFromOrganization"}
-	iResendOneTimePasscode                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResendOneTimePasscode"}
-	iTagResource                                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TagResource"}
-	iTerminateResponsibilityTransfer                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TerminateResponsibilityTransfer"}
-	iUntagResource                                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "UntagResource"}
-	iUpdateOrganizationalUnit                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "UpdateOrganizationalUnit"}
-	iUpdatePolicy                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "UpdatePolicy"}
-	iUpdateResponsibilityTransfer                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "UpdateResponsibilityTransfer"}
-	i_AWSOrganizationsV20161128                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AWSOrganizationsV20161128"}
-	iAccessDeniedException                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccessDeniedException"}
-	iAccessDeniedForDependencyException                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccessDeniedForDependencyException"}
-	iAccessDeniedForDependencyExceptionReason           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccessDeniedForDependencyExceptionReason"}
-	iAccount                                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Account"}
-	iAccountAlreadyClosedException                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccountAlreadyClosedException"}
-	iAccountAlreadyRegisteredException                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccountAlreadyRegisteredException"}
-	i_AccountArn                                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccountArn"}
-	i_AccountId                                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccountId"}
-	iAccountJoinedMethod                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccountJoinedMethod"}
-	i_AccountName                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccountName"}
-	iAccountNotFoundException                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccountNotFoundException"}
-	iAccountNotRegisteredException                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccountNotRegisteredException"}
-	iAccountOwnerNotVerifiedException                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccountOwnerNotVerifiedException"}
-	i_Accounts                                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Accounts"}
-	iAccountState                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccountState"}
-	iAccountStatus                                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AccountStatus"}
-	iActionType                                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ActionType"}
-	iAlreadyInOrganizationException                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AlreadyInOrganizationException"}
-	i_AwsManagedPolicy                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AwsManagedPolicy"}
-	iAWSOrganizationsNotInUseException                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AWSOrganizationsNotInUseException"}
-	iChild                                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Child"}
-	i_ChildId                                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ChildId"}
-	iChildNotFoundException                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ChildNotFoundException"}
-	i_Children                                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Children"}
-	iChildType                                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ChildType"}
-	iConcurrentModificationException                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ConcurrentModificationException"}
-	iConflictException                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ConflictException"}
-	iConstraintViolationException                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ConstraintViolationException"}
-	iConstraintViolationExceptionReason                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ConstraintViolationExceptionReason"}
-	iCreateAccountFailureReason                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateAccountFailureReason"}
-	i_CreateAccountName                                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateAccountName"}
-	i_CreateAccountRequestId                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateAccountRequestId"}
-	iCreateAccountState                                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateAccountState"}
-	i_CreateAccountStates                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateAccountStates"}
-	iCreateAccountStatus                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateAccountStatus"}
-	i_CreateAccountStatuses                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateAccountStatuses"}
-	iCreateAccountStatusNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateAccountStatusNotFoundException"}
-	iDelegatedAdministrator                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DelegatedAdministrator"}
-	i_DelegatedAdministrators                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DelegatedAdministrators"}
-	iDelegatedService                                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DelegatedService"}
-	i_DelegatedServices                                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DelegatedServices"}
-	iDestinationParentNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DestinationParentNotFoundException"}
-	iDuplicateAccountException                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DuplicateAccountException"}
-	iDuplicateHandshakeException                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DuplicateHandshakeException"}
-	iDuplicateOrganizationalUnitException               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DuplicateOrganizationalUnitException"}
-	iDuplicatePolicyAttachmentException                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DuplicatePolicyAttachmentException"}
-	iDuplicatePolicyException                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DuplicatePolicyException"}
-	iEffectivePolicy                                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EffectivePolicy"}
-	iEffectivePolicyNotFoundException                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EffectivePolicyNotFoundException"}
-	iEffectivePolicyType                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EffectivePolicyType"}
-	iEffectivePolicyValidationError                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EffectivePolicyValidationError"}
-	i_EffectivePolicyValidationErrors                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EffectivePolicyValidationErrors"}
-	i_Email                                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Email"}
-	iEnabledServicePrincipal                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EnabledServicePrincipal"}
-	i_EnabledServicePrincipals                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EnabledServicePrincipals"}
-	i_ErrorCode                                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ErrorCode"}
-	i_ErrorMessage                                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ErrorMessage"}
-	i_ExceptionMessage                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ExceptionMessage"}
-	i_ExceptionType                                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ExceptionType"}
-	iFinalizingOrganizationException                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "FinalizingOrganizationException"}
-	i_GenericArn                                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "GenericArn"}
-	iHandshake                                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Handshake"}
-	iHandshakeAlreadyInStateException                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeAlreadyInStateException"}
-	i_HandshakeArn                                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeArn"}
-	iHandshakeConstraintViolationException              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeConstraintViolationException"}
-	iHandshakeConstraintViolationExceptionReason        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeConstraintViolationExceptionReason"}
-	iHandshakeFilter                                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeFilter"}
-	i_HandshakeId                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeId"}
-	i_HandshakeNotes                                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeNotes"}
-	iHandshakeNotFoundException                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeNotFoundException"}
-	i_HandshakeParties                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeParties"}
-	iHandshakeParty                                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeParty"}
-	i_HandshakePartyId                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakePartyId"}
-	iHandshakePartyType                                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakePartyType"}
-	iHandshakeResource                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeResource"}
-	i_HandshakeResources                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeResources"}
-	iHandshakeResourceType                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeResourceType"}
-	i_HandshakeResourceValue                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeResourceValue"}
-	i_Handshakes                                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Handshakes"}
-	iHandshakeState                                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "HandshakeState"}
-	iIAMUserAccessToBilling                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "IAMUserAccessToBilling"}
-	iInvalidHandshakeTransitionException                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "InvalidHandshakeTransitionException"}
-	iInvalidInputException                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "InvalidInputException"}
-	iInvalidInputExceptionReason                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "InvalidInputExceptionReason"}
-	iInvalidResponsibilityTransferTransitionException   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "InvalidResponsibilityTransferTransitionException"}
-	iMalformedPolicyDocumentException                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "MalformedPolicyDocumentException"}
-	iMasterCannotLeaveOrganizationException             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "MasterCannotLeaveOrganizationException"}
-	i_MaxResults                                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "MaxResults"}
-	i_NextToken                                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "NextToken"}
-	i_OneTimePasscode                                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OneTimePasscode"}
-	iOneTimePasscodeResendCooldownException             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OneTimePasscodeResendCooldownException"}
-	i_OneTimePasscodeResourceId                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OneTimePasscodeResourceId"}
-	iOrganization                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Organization"}
-	iOrganizationalUnit                                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OrganizationalUnit"}
-	i_OrganizationalUnitArn                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OrganizationalUnitArn"}
-	i_OrganizationalUnitId                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OrganizationalUnitId"}
-	i_OrganizationalUnitName                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OrganizationalUnitName"}
-	iOrganizationalUnitNotEmptyException                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OrganizationalUnitNotEmptyException"}
-	iOrganizationalUnitNotFoundException                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OrganizationalUnitNotFoundException"}
-	i_OrganizationalUnits                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OrganizationalUnits"}
-	i_OrganizationArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OrganizationArn"}
-	iOrganizationFeatureSet                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OrganizationFeatureSet"}
-	i_OrganizationId                                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OrganizationId"}
-	iOrganizationNotEmptyException                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "OrganizationNotEmptyException"}
-	iParent                                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Parent"}
-	i_ParentId                                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ParentId"}
-	iParentNotFoundException                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ParentNotFoundException"}
-	i_Parents                                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Parents"}
-	iParentType                                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ParentType"}
-	i_PasscodesRemaining                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PasscodesRemaining"}
-	i_Path                                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Path"}
-	i_Paths                                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Paths"}
-	i_PathToError                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PathToError"}
-	i_Policies                                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Policies"}
-	iPolicy                                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Policy"}
-	i_PolicyArn                                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyArn"}
-	iPolicyChangesInProgressException                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyChangesInProgressException"}
-	i_PolicyContent                                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyContent"}
-	i_PolicyDescription                                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyDescription"}
-	i_PolicyId                                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyId"}
-	i_PolicyIds                                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyIds"}
-	iPolicyInUseException                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyInUseException"}
-	i_PolicyName                                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyName"}
-	iPolicyNotAttachedException                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyNotAttachedException"}
-	iPolicyNotFoundException                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyNotFoundException"}
-	iPolicySummary                                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicySummary"}
-	i_PolicyTargetId                                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyTargetId"}
-	i_PolicyTargets                                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyTargets"}
-	iPolicyTargetSummary                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyTargetSummary"}
-	iPolicyType                                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyType"}
-	iPolicyTypeAlreadyEnabledException                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyTypeAlreadyEnabledException"}
-	iPolicyTypeNotAvailableForOrganizationException     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyTypeNotAvailableForOrganizationException"}
-	iPolicyTypeNotEnabledException                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyTypeNotEnabledException"}
-	i_PolicyTypes                                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyTypes"}
-	iPolicyTypeStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyTypeStatus"}
-	iPolicyTypeSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PolicyTypeSummary"}
-	iResourcePolicy                                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResourcePolicy"}
-	i_ResourcePolicyArn                                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResourcePolicyArn"}
-	i_ResourcePolicyContent                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResourcePolicyContent"}
-	i_ResourcePolicyId                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResourcePolicyId"}
-	iResourcePolicyNotFoundException                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResourcePolicyNotFoundException"}
-	iResourcePolicySummary                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResourcePolicySummary"}
-	iResponsibilityTransfer                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResponsibilityTransfer"}
-	iResponsibilityTransferAlreadyInStatusException     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResponsibilityTransferAlreadyInStatusException"}
-	i_ResponsibilityTransferArn                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResponsibilityTransferArn"}
-	i_ResponsibilityTransferId                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResponsibilityTransferId"}
-	i_ResponsibilityTransferName                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResponsibilityTransferName"}
-	iResponsibilityTransferNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResponsibilityTransferNotFoundException"}
-	i_ResponsibilityTransfers                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResponsibilityTransfers"}
-	iResponsibilityTransferStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResponsibilityTransferStatus"}
-	iResponsibilityTransferType                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResponsibilityTransferType"}
-	i_RoleName                                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "RoleName"}
-	iRoot                                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Root"}
-	i_RootArn                                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "RootArn"}
-	i_RootId                                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "RootId"}
-	i_RootName                                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "RootName"}
-	iRootNotFoundException                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "RootNotFoundException"}
-	i_Roots                                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Roots"}
-	iServiceException                                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ServiceException"}
-	i_ServicePrincipal                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ServicePrincipal"}
-	iSourceParentNotFoundException                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "SourceParentNotFoundException"}
-	iTag                                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Tag"}
-	i_TaggableResourceId                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TaggableResourceId"}
-	i_TagKey                                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TagKey"}
-	i_TagKeys                                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TagKeys"}
-	i_Tags                                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Tags"}
-	i_TagValue                                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TagValue"}
-	i_TargetName                                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TargetName"}
-	iTargetNotFoundException                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TargetNotFoundException"}
-	iTargetType                                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TargetType"}
-	i_Timestamp                                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "Timestamp"}
-	iTooManyRequestsException                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TooManyRequestsException"}
-	iTransferParticipant                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TransferParticipant"}
-	iUnsupportedAPIEndpointException                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "UnsupportedAPIEndpointException"}
-	iAcceptHandshakeRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AcceptHandshakeRequest"}
-	iAcceptHandshakeResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AcceptHandshakeResponse"}
-	iAttachPolicyRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "AttachPolicyRequest"}
-	iCancelHandshakeRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CancelHandshakeRequest"}
-	iCancelHandshakeResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CancelHandshakeResponse"}
-	iCloseAccountRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CloseAccountRequest"}
-	iCreateAccountRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateAccountRequest"}
-	iCreateAccountResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateAccountResponse"}
-	iCreateGovCloudAccountRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateGovCloudAccountRequest"}
-	iCreateGovCloudAccountResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateGovCloudAccountResponse"}
-	iCreateOrganizationalUnitRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateOrganizationalUnitRequest"}
-	iCreateOrganizationalUnitResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateOrganizationalUnitResponse"}
-	iCreateOrganizationRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateOrganizationRequest"}
-	iCreateOrganizationResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreateOrganizationResponse"}
-	iCreatePolicyRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreatePolicyRequest"}
-	iCreatePolicyResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "CreatePolicyResponse"}
-	iDeclineHandshakeRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DeclineHandshakeRequest"}
-	iDeclineHandshakeResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DeclineHandshakeResponse"}
-	iDeleteOrganizationalUnitRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DeleteOrganizationalUnitRequest"}
-	iDeletePolicyRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DeletePolicyRequest"}
-	iDeregisterDelegatedAdministratorRequest            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DeregisterDelegatedAdministratorRequest"}
-	iDescribeAccountRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeAccountRequest"}
-	iDescribeAccountResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeAccountResponse"}
-	iDescribeCreateAccountStatusRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeCreateAccountStatusRequest"}
-	iDescribeCreateAccountStatusResponse                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeCreateAccountStatusResponse"}
-	iDescribeEffectivePolicyRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeEffectivePolicyRequest"}
-	iDescribeEffectivePolicyResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeEffectivePolicyResponse"}
-	iDescribeHandshakeRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeHandshakeRequest"}
-	iDescribeHandshakeResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeHandshakeResponse"}
-	iDescribeOrganizationalUnitRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeOrganizationalUnitRequest"}
-	iDescribeOrganizationalUnitResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeOrganizationalUnitResponse"}
-	iDescribeOrganizationResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeOrganizationResponse"}
-	iDescribePolicyRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribePolicyRequest"}
-	iDescribePolicyResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribePolicyResponse"}
-	iDescribeResourcePolicyResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeResourcePolicyResponse"}
-	iDescribeResponsibilityTransferRequest              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeResponsibilityTransferRequest"}
-	iDescribeResponsibilityTransferResponse             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DescribeResponsibilityTransferResponse"}
-	iDetachPolicyRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DetachPolicyRequest"}
-	iDisableAWSServiceAccessRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DisableAWSServiceAccessRequest"}
-	iDisablePolicyTypeRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DisablePolicyTypeRequest"}
-	iDisablePolicyTypeResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "DisablePolicyTypeResponse"}
-	iEnableAllFeaturesRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EnableAllFeaturesRequest"}
-	iEnableAllFeaturesResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EnableAllFeaturesResponse"}
-	iEnableAWSServiceAccessRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EnableAWSServiceAccessRequest"}
-	iEnablePolicyTypeRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EnablePolicyTypeRequest"}
-	iEnablePolicyTypeResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "EnablePolicyTypeResponse"}
-	iInviteAccountToOrganizationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "InviteAccountToOrganizationRequest"}
-	iInviteAccountToOrganizationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "InviteAccountToOrganizationResponse"}
-	iInviteOrganizationToTransferResponsibilityRequest  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "InviteOrganizationToTransferResponsibilityRequest"}
-	iInviteOrganizationToTransferResponsibilityResponse = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "InviteOrganizationToTransferResponsibilityResponse"}
-	iListAccountsForParentRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListAccountsForParentRequest"}
-	iListAccountsForParentResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListAccountsForParentResponse"}
-	iListAccountsRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListAccountsRequest"}
-	iListAccountsResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListAccountsResponse"}
-	iListAccountsWithInvalidEffectivePolicyRequest      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListAccountsWithInvalidEffectivePolicyRequest"}
-	iListAccountsWithInvalidEffectivePolicyResponse     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListAccountsWithInvalidEffectivePolicyResponse"}
-	iListAWSServiceAccessForOrganizationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListAWSServiceAccessForOrganizationRequest"}
-	iListAWSServiceAccessForOrganizationResponse        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListAWSServiceAccessForOrganizationResponse"}
-	iListChildrenRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListChildrenRequest"}
-	iListChildrenResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListChildrenResponse"}
-	iListCreateAccountStatusRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListCreateAccountStatusRequest"}
-	iListCreateAccountStatusResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListCreateAccountStatusResponse"}
-	iListDelegatedAdministratorsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListDelegatedAdministratorsRequest"}
-	iListDelegatedAdministratorsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListDelegatedAdministratorsResponse"}
-	iListDelegatedServicesForAccountRequest             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListDelegatedServicesForAccountRequest"}
-	iListDelegatedServicesForAccountResponse            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListDelegatedServicesForAccountResponse"}
-	iListEffectivePolicyValidationErrorsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListEffectivePolicyValidationErrorsRequest"}
-	iListEffectivePolicyValidationErrorsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListEffectivePolicyValidationErrorsResponse"}
-	iListHandshakesForAccountRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListHandshakesForAccountRequest"}
-	iListHandshakesForAccountResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListHandshakesForAccountResponse"}
-	iListHandshakesForOrganizationRequest               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListHandshakesForOrganizationRequest"}
-	iListHandshakesForOrganizationResponse              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListHandshakesForOrganizationResponse"}
-	iListInboundResponsibilityTransfersRequest          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListInboundResponsibilityTransfersRequest"}
-	iListInboundResponsibilityTransfersResponse         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListInboundResponsibilityTransfersResponse"}
-	iListOrganizationalUnitsForParentRequest            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListOrganizationalUnitsForParentRequest"}
-	iListOrganizationalUnitsForParentResponse           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListOrganizationalUnitsForParentResponse"}
-	iListOutboundResponsibilityTransfersRequest         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListOutboundResponsibilityTransfersRequest"}
-	iListOutboundResponsibilityTransfersResponse        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListOutboundResponsibilityTransfersResponse"}
-	iListParentsRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListParentsRequest"}
-	iListParentsResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListParentsResponse"}
-	iListPoliciesForTargetRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListPoliciesForTargetRequest"}
-	iListPoliciesForTargetResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListPoliciesForTargetResponse"}
-	iListPoliciesRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListPoliciesRequest"}
-	iListPoliciesResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListPoliciesResponse"}
-	iListRootsRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListRootsRequest"}
-	iListRootsResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListRootsResponse"}
-	iListTagsForResourceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListTagsForResourceResponse"}
-	iListTargetsForPolicyRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListTargetsForPolicyRequest"}
-	iListTargetsForPolicyResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ListTargetsForPolicyResponse"}
-	iMoveAccountRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "MoveAccountRequest"}
-	iPutResourcePolicyRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PutResourcePolicyRequest"}
-	iPutResourcePolicyResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "PutResourcePolicyResponse"}
-	iRegisterDelegatedAdministratorRequest              = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "RegisterDelegatedAdministratorRequest"}
-	iRemoveAccountFromOrganizationRequest               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "RemoveAccountFromOrganizationRequest"}
-	iResendOneTimePasscodeRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResendOneTimePasscodeRequest"}
-	iResendOneTimePasscodeResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "ResendOneTimePasscodeResponse"}
-	iTagResourceRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TagResourceRequest"}
-	iTerminateResponsibilityTransferRequest             = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TerminateResponsibilityTransferRequest"}
-	iTerminateResponsibilityTransferResponse            = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "TerminateResponsibilityTransferResponse"}
-	iUntagResourceRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "UntagResourceRequest"}
-	iUpdateOrganizationalUnitRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "UpdateOrganizationalUnitRequest"}
-	iUpdateOrganizationalUnitResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "UpdateOrganizationalUnitResponse"}
-	iUpdatePolicyRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "UpdatePolicyRequest"}
-	iUpdatePolicyResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "UpdatePolicyResponse"}
-	iUpdateResponsibilityTransferRequest                = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "UpdateResponsibilityTransferRequest"}
-	iUpdateResponsibilityTransferResponse               = smithy.ShapeName{Namespace: "com.amazonaws.organizations", Name: "UpdateResponsibilityTransferResponse"}
-	pUnit                                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://organizations.amazonaws.com/doc/2016-11-28/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAccessDeniedForDependencyException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedForDependencyException_Message, &sAccessDeniedForDependencyException_Reason}}
-var mAccessDeniedForDependencyExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedForDependencyExceptionReason_ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE}}
-var mAccount = smithy.SchemaMembers{List: []*smithy.Schema{&sAccount_Id, &sAccount_Arn, &sAccount_Email, &sAccount_Name, &sAccount_Status, &sAccount_State, &sAccount_Paths, &sAccount_JoinedMethod, &sAccount_JoinedTimestamp}, Hash: &hAccount}
-var mAccountAlreadyClosedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountAlreadyClosedException_Message}}
-var mAccountAlreadyRegisteredException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountAlreadyRegisteredException_Message}}
-var mAccountJoinedMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountJoinedMethod_INVITED, &sAccountJoinedMethod_CREATED}}
-var mAccountNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountNotFoundException_Message}}
-var mAccountNotRegisteredException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountNotRegisteredException_Message}}
-var mAccountOwnerNotVerifiedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountOwnerNotVerifiedException_Message}}
-var m_Accounts = smithy.SchemaMembers{List: []*smithy.Schema{&s_Accounts_member}}
-var mAccountState = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountState_PENDING_ACTIVATION, &sAccountState_ACTIVE, &sAccountState_SUSPENDED, &sAccountState_PENDING_CLOSURE, &sAccountState_CLOSED}}
-var mAccountStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountStatus_ACTIVE, &sAccountStatus_SUSPENDED, &sAccountStatus_PENDING_CLOSURE}}
-var mActionType = smithy.SchemaMembers{List: []*smithy.Schema{&sActionType_INVITE_ACCOUNT_TO_ORGANIZATION, &sActionType_ENABLE_ALL_FEATURES, &sActionType_APPROVE_ALL_FEATURES, &sActionType_ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE, &sActionType_TRANSFER_RESPONSIBILITY}}
-var mAlreadyInOrganizationException = smithy.SchemaMembers{List: []*smithy.Schema{&sAlreadyInOrganizationException_Message}}
-var mAWSOrganizationsNotInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sAWSOrganizationsNotInUseException_Message}}
-var mChild = smithy.SchemaMembers{List: []*smithy.Schema{&sChild_Id, &sChild_Type}}
-var mChildNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sChildNotFoundException_Message}}
-var m_Children = smithy.SchemaMembers{List: []*smithy.Schema{&s_Children_member}}
-var mChildType = smithy.SchemaMembers{List: []*smithy.Schema{&sChildType_ACCOUNT, &sChildType_ORGANIZATIONAL_UNIT}}
-var mConcurrentModificationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConcurrentModificationException_Message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mConstraintViolationException = smithy.SchemaMembers{List: []*smithy.Schema{&sConstraintViolationException_Message, &sConstraintViolationException_Reason}}
-var mConstraintViolationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_OU_NUMBER_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_OU_DEPTH_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_POLICY_NUMBER_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_POLICY_CONTENT_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_ORGANIZATION, &sConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_EULA, &sConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION, &sConstraintViolationExceptionReason_MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED, &sConstraintViolationExceptionReason_MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED, &sConstraintViolationExceptionReason_ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE, &sConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_CONTACT_INFO, &sConstraintViolationExceptionReason_MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED, &sConstraintViolationExceptionReason_ORGANIZATION_NOT_IN_ALL_FEATURES_MODE, &sConstraintViolationExceptionReason_CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION, &sConstraintViolationExceptionReason_EMAIL_VERIFICATION_CODE_EXPIRED, &sConstraintViolationExceptionReason_WAIT_PERIOD_ACTIVE, &sConstraintViolationExceptionReason_MAX_TAG_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_TAG_POLICY_VIOLATION, &sConstraintViolationExceptionReason_MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR, &sConstraintViolationExceptionReason_CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG, &sConstraintViolationExceptionReason_DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE, &sConstraintViolationExceptionReason_POLICY_TYPE_ENABLED_FOR_THIS_SERVICE, &sConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE, &sConstraintViolationExceptionReason_CANNOT_CLOSE_MANAGEMENT_ACCOUNT, &sConstraintViolationExceptionReason_CLOSE_ACCOUNT_QUOTA_EXCEEDED, &sConstraintViolationExceptionReason_CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_SERVICE_ACCESS_NOT_ENABLED, &sConstraintViolationExceptionReason_INVALID_PAYMENT_INSTRUMENT, &sConstraintViolationExceptionReason_ACCOUNT_CREATION_NOT_COMPLETE, &sConstraintViolationExceptionReason_CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR, &sConstraintViolationExceptionReason_ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION, &sConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION, &sConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION, &sConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION, &sConstraintViolationExceptionReason_ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS, &sConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS, &sConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS, &sConstraintViolationExceptionReason_UNSUPPORTED_PRICING, &sConstraintViolationExceptionReason_UNMET_BILLING_PREREQUISITE, &sConstraintViolationExceptionReason_ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY, &sConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED, &sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_NOT_APPLICABLE, &sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED, &sConstraintViolationExceptionReason_INVALID_RESOURCE_STATE, &sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_REQUIRED, &sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_INVALID, &sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_EXPIRED, &sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED}, Hash: &hConstraintViolationExceptionReason}
-var mCreateAccountFailureReason = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccountFailureReason_ACCOUNT_LIMIT_EXCEEDED, &sCreateAccountFailureReason_EMAIL_ALREADY_EXISTS, &sCreateAccountFailureReason_INVALID_ADDRESS, &sCreateAccountFailureReason_INVALID_EMAIL, &sCreateAccountFailureReason_CONCURRENT_ACCOUNT_MODIFICATION, &sCreateAccountFailureReason_INTERNAL_FAILURE, &sCreateAccountFailureReason_GOVCLOUD_ACCOUNT_ALREADY_EXISTS, &sCreateAccountFailureReason_MISSING_BUSINESS_VALIDATION, &sCreateAccountFailureReason_FAILED_BUSINESS_VALIDATION, &sCreateAccountFailureReason_PENDING_BUSINESS_VALIDATIONv, &sCreateAccountFailureReason_INVALID_IDENTITY_FOR_BUSINESS_VALIDATION, &sCreateAccountFailureReason_UNKNOWN_BUSINESS_VALIDATION, &sCreateAccountFailureReason_MISSING_PAYMENT_INSTRUMENT, &sCreateAccountFailureReason_INVALID_PAYMENT_INSTRUMENT, &sCreateAccountFailureReason_UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED}, Hash: &hCreateAccountFailureReason}
-var mCreateAccountState = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccountState_IN_PROGRESS, &sCreateAccountState_SUCCEEDED, &sCreateAccountState_FAILED}}
-var m_CreateAccountStates = smithy.SchemaMembers{List: []*smithy.Schema{&s_CreateAccountStates_member}}
-var mCreateAccountStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccountStatus_Id, &sCreateAccountStatus_AccountName, &sCreateAccountStatus_State, &sCreateAccountStatus_RequestedTimestamp, &sCreateAccountStatus_CompletedTimestamp, &sCreateAccountStatus_AccountId, &sCreateAccountStatus_GovCloudAccountId, &sCreateAccountStatus_FailureReason}}
-var m_CreateAccountStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_CreateAccountStatuses_member}}
-var mCreateAccountStatusNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccountStatusNotFoundException_Message}}
-var mDelegatedAdministrator = smithy.SchemaMembers{List: []*smithy.Schema{&sDelegatedAdministrator_Id, &sDelegatedAdministrator_Arn, &sDelegatedAdministrator_Email, &sDelegatedAdministrator_Name, &sDelegatedAdministrator_Status, &sDelegatedAdministrator_State, &sDelegatedAdministrator_JoinedMethod, &sDelegatedAdministrator_JoinedTimestamp, &sDelegatedAdministrator_DelegationEnabledDate}, Hash: &hDelegatedAdministrator}
-var m_DelegatedAdministrators = smithy.SchemaMembers{List: []*smithy.Schema{&s_DelegatedAdministrators_member}}
-var mDelegatedService = smithy.SchemaMembers{List: []*smithy.Schema{&sDelegatedService_ServicePrincipal, &sDelegatedService_DelegationEnabledDate}}
-var m_DelegatedServices = smithy.SchemaMembers{List: []*smithy.Schema{&s_DelegatedServices_member}}
-var mDestinationParentNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sDestinationParentNotFoundException_Message}}
-var mDuplicateAccountException = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicateAccountException_Message}}
-var mDuplicateHandshakeException = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicateHandshakeException_Message}}
-var mDuplicateOrganizationalUnitException = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicateOrganizationalUnitException_Message}}
-var mDuplicatePolicyAttachmentException = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicatePolicyAttachmentException_Message}}
-var mDuplicatePolicyException = smithy.SchemaMembers{List: []*smithy.Schema{&sDuplicatePolicyException_Message}}
-var mEffectivePolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sEffectivePolicy_PolicyContent, &sEffectivePolicy_LastUpdatedTimestamp, &sEffectivePolicy_TargetId, &sEffectivePolicy_PolicyType}}
-var mEffectivePolicyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sEffectivePolicyNotFoundException_Message}}
-var mEffectivePolicyType = smithy.SchemaMembers{List: []*smithy.Schema{&sEffectivePolicyType_TAG_POLICY, &sEffectivePolicyType_BACKUP_POLICY, &sEffectivePolicyType_AISERVICES_OPT_OUT_POLICY, &sEffectivePolicyType_CHATBOT_POLICY, &sEffectivePolicyType_DECLARATIVE_POLICY_EC2, &sEffectivePolicyType_SECURITYHUB_POLICY, &sEffectivePolicyType_SECURITYHUB_CSPM_POLICY, &sEffectivePolicyType_INSPECTOR_POLICY, &sEffectivePolicyType_UPGRADE_ROLLOUT_POLICY, &sEffectivePolicyType_BEDROCK_POLICY, &sEffectivePolicyType_S3_POLICY, &sEffectivePolicyType_NETWORK_SECURITY_DIRECTOR_POLICY, &sEffectivePolicyType_GUARDDUTY_POLICY}, Hash: &hEffectivePolicyType}
-var mEffectivePolicyValidationError = smithy.SchemaMembers{List: []*smithy.Schema{&sEffectivePolicyValidationError_ErrorCode, &sEffectivePolicyValidationError_ErrorMessage, &sEffectivePolicyValidationError_PathToError, &sEffectivePolicyValidationError_ContributingPolicies}}
-var m_EffectivePolicyValidationErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_EffectivePolicyValidationErrors_member}}
-var mEnabledServicePrincipal = smithy.SchemaMembers{List: []*smithy.Schema{&sEnabledServicePrincipal_ServicePrincipal, &sEnabledServicePrincipal_DateEnabled}}
-var m_EnabledServicePrincipals = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnabledServicePrincipals_member}}
-var mFinalizingOrganizationException = smithy.SchemaMembers{List: []*smithy.Schema{&sFinalizingOrganizationException_Message}}
-var mHandshake = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshake_Id, &sHandshake_Arn, &sHandshake_Parties, &sHandshake_State, &sHandshake_RequestedTimestamp, &sHandshake_ExpirationTimestamp, &sHandshake_Action, &sHandshake_Resources}}
-var mHandshakeAlreadyInStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakeAlreadyInStateException_Message}}
-var mHandshakeConstraintViolationException = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakeConstraintViolationException_Message, &sHandshakeConstraintViolationException_Reason}}
-var mHandshakeConstraintViolationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakeConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED, &sHandshakeConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED, &sHandshakeConstraintViolationExceptionReason_ALREADY_IN_AN_ORGANIZATION, &sHandshakeConstraintViolationExceptionReason_ORGANIZATION_ALREADY_HAS_ALL_FEATURES, &sHandshakeConstraintViolationExceptionReason_ORGANIZATION_IS_ALREADY_PENDING_ALL_FEATURES_MIGRATION, &sHandshakeConstraintViolationExceptionReason_INVITE_DISABLED_DURING_ENABLE_ALL_FEATURES, &sHandshakeConstraintViolationExceptionReason_PAYMENT_INSTRUMENT_REQUIRED, &sHandshakeConstraintViolationExceptionReason_ORGANIZATION_FROM_DIFFERENT_SELLER_OF_RECORD, &sHandshakeConstraintViolationExceptionReason_ORGANIZATION_MEMBERSHIP_CHANGE_RATE_LIMIT_EXCEEDED, &sHandshakeConstraintViolationExceptionReason_MANAGEMENT_ACCOUNT_EMAIL_NOT_VERIFIED, &sHandshakeConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_ALREADY_EXISTS, &sHandshakeConstraintViolationExceptionReason_SOURCE_AND_TARGET_CANNOT_MATCH, &sHandshakeConstraintViolationExceptionReason_UNUSED_PREPAYMENT_BALANCE, &sHandshakeConstraintViolationExceptionReason_LEGACY_PERMISSIONS_STILL_IN_USE, &sHandshakeConstraintViolationExceptionReason_PAST_DUE_INVOICE, &sHandshakeConstraintViolationExceptionReason_TARGET_ACCOUNT_VALIDATION_FAILURE}, Hash: &hHandshakeConstraintViolationExceptionReason}
-var mHandshakeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakeFilter_ActionType, &sHandshakeFilter_ParentHandshakeId}}
-var mHandshakeNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakeNotFoundException_Message}}
-var m_HandshakeParties = smithy.SchemaMembers{List: []*smithy.Schema{&s_HandshakeParties_member}}
-var mHandshakeParty = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakeParty_Id, &sHandshakeParty_Type}}
-var mHandshakePartyType = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakePartyType_ACCOUNT, &sHandshakePartyType_ORGANIZATION, &sHandshakePartyType_EMAIL}}
-var mHandshakeResource = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakeResource_Value, &sHandshakeResource_Type, &sHandshakeResource_Resources}}
-var m_HandshakeResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_HandshakeResources_member}}
-var mHandshakeResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakeResourceType_ACCOUNT, &sHandshakeResourceType_ORGANIZATION, &sHandshakeResourceType_ORGANIZATION_FEATURE_SET, &sHandshakeResourceType_EMAIL, &sHandshakeResourceType_MASTER_EMAIL, &sHandshakeResourceType_MASTER_NAME, &sHandshakeResourceType_NOTES, &sHandshakeResourceType_PARENT_HANDSHAKE, &sHandshakeResourceType_RESPONSIBILITY_TRANSFER, &sHandshakeResourceType_TRANSFER_START_TIMESTAMP, &sHandshakeResourceType_TRANSFER_TYPE, &sHandshakeResourceType_MANAGEMENT_ACCOUNT, &sHandshakeResourceType_MANAGEMENT_EMAIL, &sHandshakeResourceType_MANAGEMENT_NAME, &sHandshakeResourceType_VERIFICATION_METHOD}, Hash: &hHandshakeResourceType}
-var m_Handshakes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Handshakes_member}}
-var mHandshakeState = smithy.SchemaMembers{List: []*smithy.Schema{&sHandshakeState_REQUESTED, &sHandshakeState_OPEN, &sHandshakeState_CANCELED, &sHandshakeState_ACCEPTED, &sHandshakeState_DECLINED, &sHandshakeState_EXPIRED}}
-var mIAMUserAccessToBilling = smithy.SchemaMembers{List: []*smithy.Schema{&sIAMUserAccessToBilling_ALLOW, &sIAMUserAccessToBilling_DENY}}
-var mInvalidHandshakeTransitionException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidHandshakeTransitionException_Message}}
-var mInvalidInputException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidInputException_Message, &sInvalidInputException_Reason}}
-var mInvalidInputExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidInputExceptionReason_INVALID_PARTY_TYPE_TARGET, &sInvalidInputExceptionReason_INVALID_SYNTAX_ORGANIZATION, &sInvalidInputExceptionReason_INVALID_SYNTAX_POLICY, &sInvalidInputExceptionReason_INVALID_ENUM, &sInvalidInputExceptionReason_INVALID_ENUM_POLICY_TYPE, &sInvalidInputExceptionReason_INVALID_LIST_MEMBER, &sInvalidInputExceptionReason_MAX_LENGTH_EXCEEDED, &sInvalidInputExceptionReason_MAX_VALUE_EXCEEDED, &sInvalidInputExceptionReason_MIN_LENGTH_EXCEEDED, &sInvalidInputExceptionReason_MIN_VALUE_EXCEEDED, &sInvalidInputExceptionReason_IMMUTABLE_POLICY, &sInvalidInputExceptionReason_INVALID_PATTERN, &sInvalidInputExceptionReason_INVALID_PATTERN_TARGET_ID, &sInvalidInputExceptionReason_INPUT_REQUIRED, &sInvalidInputExceptionReason_INVALID_PAGINATION_TOKEN, &sInvalidInputExceptionReason_MAX_FILTER_LIMIT_EXCEEDED, &sInvalidInputExceptionReason_MOVING_ACCOUNT_BETWEEN_DIFFERENT_ROOTS, &sInvalidInputExceptionReason_INVALID_FULL_NAME_TARGET, &sInvalidInputExceptionReason_UNRECOGNIZED_SERVICE_PRINCIPAL, &sInvalidInputExceptionReason_INVALID_ROLE_NAME, &sInvalidInputExceptionReason_INVALID_SYSTEM_TAGS_PARAMETER, &sInvalidInputExceptionReason_DUPLICATE_TAG_KEY, &sInvalidInputExceptionReason_TARGET_NOT_SUPPORTED, &sInvalidInputExceptionReason_INVALID_EMAIL_ADDRESS_TARGET, &sInvalidInputExceptionReason_INVALID_RESOURCE_POLICY_JSON, &sInvalidInputExceptionReason_INVALID_PRINCIPAL, &sInvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESOURCE_POLICY, &sInvalidInputExceptionReason_UNSUPPORTED_POLICY_TYPE_IN_RESOURCE_POLICY, &sInvalidInputExceptionReason_UNSUPPORTED_RESOURCE_IN_RESOURCE_POLICY, &sInvalidInputExceptionReason_NON_DETACHABLE_POLICY, &sInvalidInputExceptionReason_CALLER_REQUIRED_FIELD_MISSING, &sInvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESPONSIBILITY_TRANSFER, &sInvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_MONTH, &sInvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_DAY, &sInvalidInputExceptionReason_START_DATE_TOO_EARLY, &sInvalidInputExceptionReason_START_DATE_TOO_LATE, &sInvalidInputExceptionReason_INVALID_START_DATE, &sInvalidInputExceptionReason_END_DATE_NOT_END_OF_MONTH, &sInvalidInputExceptionReason_END_DATE_TOO_EARLY, &sInvalidInputExceptionReason_END_DATE_TOO_LATE, &sInvalidInputExceptionReason_INVALID_END_DATE}, Hash: &hInvalidInputExceptionReason}
-var mInvalidResponsibilityTransferTransitionException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidResponsibilityTransferTransitionException_Message}}
-var mMalformedPolicyDocumentException = smithy.SchemaMembers{List: []*smithy.Schema{&sMalformedPolicyDocumentException_Message}}
-var mMasterCannotLeaveOrganizationException = smithy.SchemaMembers{List: []*smithy.Schema{&sMasterCannotLeaveOrganizationException_Message}}
-var mOneTimePasscodeResendCooldownException = smithy.SchemaMembers{List: []*smithy.Schema{&sOneTimePasscodeResendCooldownException_Message, &sOneTimePasscodeResendCooldownException_NextPasscodeAvailableAt}}
-var mOrganization = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganization_Id, &sOrganization_Arn, &sOrganization_FeatureSet, &sOrganization_MasterAccountArn, &sOrganization_MasterAccountId, &sOrganization_MasterAccountEmail, &sOrganization_AvailablePolicyTypes}}
-var mOrganizationalUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationalUnit_Id, &sOrganizationalUnit_Arn, &sOrganizationalUnit_Name, &sOrganizationalUnit_Path}}
-var mOrganizationalUnitNotEmptyException = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationalUnitNotEmptyException_Message}}
-var mOrganizationalUnitNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationalUnitNotFoundException_Message}}
-var m_OrganizationalUnits = smithy.SchemaMembers{List: []*smithy.Schema{&s_OrganizationalUnits_member}}
-var mOrganizationFeatureSet = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationFeatureSet_ALL, &sOrganizationFeatureSet_CONSOLIDATED_BILLING}}
-var mOrganizationNotEmptyException = smithy.SchemaMembers{List: []*smithy.Schema{&sOrganizationNotEmptyException_Message}}
-var mParent = smithy.SchemaMembers{List: []*smithy.Schema{&sParent_Id, &sParent_Type}}
-var mParentNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sParentNotFoundException_Message}}
-var m_Parents = smithy.SchemaMembers{List: []*smithy.Schema{&s_Parents_member}}
-var mParentType = smithy.SchemaMembers{List: []*smithy.Schema{&sParentType_ROOT, &sParentType_ORGANIZATIONAL_UNIT}}
-var m_Paths = smithy.SchemaMembers{List: []*smithy.Schema{&s_Paths_member}}
-var m_Policies = smithy.SchemaMembers{List: []*smithy.Schema{&s_Policies_member}}
-var mPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicy_PolicySummary, &sPolicy_Content}}
-var mPolicyChangesInProgressException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyChangesInProgressException_Message}}
-var m_PolicyIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyIds_member}}
-var mPolicyInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyInUseException_Message}}
-var mPolicyNotAttachedException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyNotAttachedException_Message}}
-var mPolicyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyNotFoundException_Message}}
-var mPolicySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicySummary_Id, &sPolicySummary_Arn, &sPolicySummary_Name, &sPolicySummary_Description, &sPolicySummary_Type, &sPolicySummary_AwsManaged}}
-var m_PolicyTargets = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyTargets_member}}
-var mPolicyTargetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyTargetSummary_TargetId, &sPolicyTargetSummary_Arn, &sPolicyTargetSummary_Name, &sPolicyTargetSummary_Type}}
-var mPolicyType = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyType_SERVICE_CONTROL_POLICY, &sPolicyType_RESOURCE_CONTROL_POLICY, &sPolicyType_TAG_POLICY, &sPolicyType_BACKUP_POLICY, &sPolicyType_AISERVICES_OPT_OUT_POLICY, &sPolicyType_CHATBOT_POLICY, &sPolicyType_DECLARATIVE_POLICY_EC2, &sPolicyType_SECURITYHUB_POLICY, &sPolicyType_SECURITYHUB_CSPM_POLICY, &sPolicyType_INSPECTOR_POLICY, &sPolicyType_UPGRADE_ROLLOUT_POLICY, &sPolicyType_BEDROCK_POLICY, &sPolicyType_S3_POLICY, &sPolicyType_NETWORK_SECURITY_DIRECTOR_POLICY, &sPolicyType_GUARDDUTY_POLICY}, Hash: &hPolicyType}
-var mPolicyTypeAlreadyEnabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyTypeAlreadyEnabledException_Message}}
-var mPolicyTypeNotAvailableForOrganizationException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyTypeNotAvailableForOrganizationException_Message}}
-var mPolicyTypeNotEnabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyTypeNotEnabledException_Message}}
-var m_PolicyTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyTypes_member}}
-var mPolicyTypeStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyTypeStatus_ENABLED, &sPolicyTypeStatus_PENDING_ENABLE, &sPolicyTypeStatus_PENDING_DISABLE}}
-var mPolicyTypeSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyTypeSummary_Type, &sPolicyTypeSummary_Status}}
-var mResourcePolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sResourcePolicy_ResourcePolicySummary, &sResourcePolicy_Content}}
-var mResourcePolicyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourcePolicyNotFoundException_Message}}
-var mResourcePolicySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sResourcePolicySummary_Id, &sResourcePolicySummary_Arn}}
-var mResponsibilityTransfer = smithy.SchemaMembers{List: []*smithy.Schema{&sResponsibilityTransfer_Arn, &sResponsibilityTransfer_Name, &sResponsibilityTransfer_Id, &sResponsibilityTransfer_Type, &sResponsibilityTransfer_Status, &sResponsibilityTransfer_Source, &sResponsibilityTransfer_Target, &sResponsibilityTransfer_StartTimestamp, &sResponsibilityTransfer_EndTimestamp, &sResponsibilityTransfer_ActiveHandshakeId}, Hash: &hResponsibilityTransfer}
-var mResponsibilityTransferAlreadyInStatusException = smithy.SchemaMembers{List: []*smithy.Schema{&sResponsibilityTransferAlreadyInStatusException_Message}}
-var mResponsibilityTransferNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResponsibilityTransferNotFoundException_Message}}
-var m_ResponsibilityTransfers = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResponsibilityTransfers_member}}
-var mResponsibilityTransferStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sResponsibilityTransferStatus_REQUESTED, &sResponsibilityTransferStatus_DECLINED, &sResponsibilityTransferStatus_CANCELED, &sResponsibilityTransferStatus_EXPIRED, &sResponsibilityTransferStatus_ACCEPTED, &sResponsibilityTransferStatus_WITHDRAWN}}
-var mResponsibilityTransferType = smithy.SchemaMembers{List: []*smithy.Schema{&sResponsibilityTransferType_BILLING}}
-var mRoot = smithy.SchemaMembers{List: []*smithy.Schema{&sRoot_Id, &sRoot_Arn, &sRoot_Name, &sRoot_PolicyTypes}}
-var mRootNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sRootNotFoundException_Message}}
-var m_Roots = smithy.SchemaMembers{List: []*smithy.Schema{&s_Roots_member}}
-var mServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceException_Message}}
-var mSourceParentNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceParentNotFoundException_Message}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_member}}
-var mTargetNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetNotFoundException_Message}}
-var mTargetType = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetType_ACCOUNT, &sTargetType_ORGANIZATIONAL_UNIT, &sTargetType_ROOT}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_Type, &sTooManyRequestsException_Message}}
-var mTransferParticipant = smithy.SchemaMembers{List: []*smithy.Schema{&sTransferParticipant_ManagementAccountId, &sTransferParticipant_ManagementAccountEmail}}
-var mUnsupportedAPIEndpointException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedAPIEndpointException_Message}}
-var mAcceptHandshakeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptHandshakeRequest_HandshakeId, &sAcceptHandshakeRequest_OneTimePasscode}}
-var mAcceptHandshakeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptHandshakeResponse_Handshake}}
-var mAttachPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachPolicyRequest_PolicyId, &sAttachPolicyRequest_TargetId}}
-var mCancelHandshakeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelHandshakeRequest_HandshakeId}}
-var mCancelHandshakeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelHandshakeResponse_Handshake}}
-var mCloseAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCloseAccountRequest_AccountId}}
-var mCreateAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccountRequest_Email, &sCreateAccountRequest_AccountName, &sCreateAccountRequest_RoleName, &sCreateAccountRequest_IamUserAccessToBilling, &sCreateAccountRequest_Tags}}
-var mCreateAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccountResponse_CreateAccountStatus}}
-var mCreateGovCloudAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGovCloudAccountRequest_Email, &sCreateGovCloudAccountRequest_AccountName, &sCreateGovCloudAccountRequest_RoleName, &sCreateGovCloudAccountRequest_IamUserAccessToBilling, &sCreateGovCloudAccountRequest_Tags}}
-var mCreateGovCloudAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGovCloudAccountResponse_CreateAccountStatus}}
-var mCreateOrganizationalUnitRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOrganizationalUnitRequest_ParentId, &sCreateOrganizationalUnitRequest_Name, &sCreateOrganizationalUnitRequest_Tags}}
-var mCreateOrganizationalUnitResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOrganizationalUnitResponse_OrganizationalUnit}}
-var mCreateOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOrganizationRequest_FeatureSet}}
-var mCreateOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOrganizationResponse_Organization}}
-var mCreatePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePolicyRequest_Content, &sCreatePolicyRequest_Description, &sCreatePolicyRequest_Name, &sCreatePolicyRequest_Type, &sCreatePolicyRequest_Tags}}
-var mCreatePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePolicyResponse_Policy}}
-var mDeclineHandshakeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeclineHandshakeRequest_HandshakeId}}
-var mDeclineHandshakeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeclineHandshakeResponse_Handshake}}
-var mDeleteOrganizationalUnitRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteOrganizationalUnitRequest_OrganizationalUnitId}}
-var mDeletePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePolicyRequest_PolicyId}}
-var mDeregisterDelegatedAdministratorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeregisterDelegatedAdministratorRequest_AccountId, &sDeregisterDelegatedAdministratorRequest_ServicePrincipal}}
-var mDescribeAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccountRequest_AccountId}}
-var mDescribeAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccountResponse_Account}}
-var mDescribeCreateAccountStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCreateAccountStatusRequest_CreateAccountRequestId}}
-var mDescribeCreateAccountStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCreateAccountStatusResponse_CreateAccountStatus}}
-var mDescribeEffectivePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEffectivePolicyRequest_PolicyType, &sDescribeEffectivePolicyRequest_TargetId}}
-var mDescribeEffectivePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEffectivePolicyResponse_EffectivePolicy}}
-var mDescribeHandshakeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeHandshakeRequest_HandshakeId}}
-var mDescribeHandshakeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeHandshakeResponse_Handshake}}
-var mDescribeOrganizationalUnitRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeOrganizationalUnitRequest_OrganizationalUnitId}}
-var mDescribeOrganizationalUnitResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeOrganizationalUnitResponse_OrganizationalUnit}}
-var mDescribeOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeOrganizationResponse_Organization}}
-var mDescribePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePolicyRequest_PolicyId}}
-var mDescribePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePolicyResponse_Policy}}
-var mDescribeResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResourcePolicyResponse_ResourcePolicy}}
-var mDescribeResponsibilityTransferRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResponsibilityTransferRequest_Id}}
-var mDescribeResponsibilityTransferResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeResponsibilityTransferResponse_ResponsibilityTransfer}}
-var mDetachPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachPolicyRequest_PolicyId, &sDetachPolicyRequest_TargetId}}
-var mDisableAWSServiceAccessRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableAWSServiceAccessRequest_ServicePrincipal}}
-var mDisablePolicyTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisablePolicyTypeRequest_RootId, &sDisablePolicyTypeRequest_PolicyType}}
-var mDisablePolicyTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisablePolicyTypeResponse_Root}}
-var mEnableAllFeaturesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableAllFeaturesResponse_Handshake}}
-var mEnableAWSServiceAccessRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableAWSServiceAccessRequest_ServicePrincipal}}
-var mEnablePolicyTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnablePolicyTypeRequest_RootId, &sEnablePolicyTypeRequest_PolicyType}}
-var mEnablePolicyTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sEnablePolicyTypeResponse_Root}}
-var mInviteAccountToOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInviteAccountToOrganizationRequest_Target, &sInviteAccountToOrganizationRequest_Notes, &sInviteAccountToOrganizationRequest_Tags}}
-var mInviteAccountToOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInviteAccountToOrganizationResponse_Handshake}}
-var mInviteOrganizationToTransferResponsibilityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInviteOrganizationToTransferResponsibilityRequest_Type, &sInviteOrganizationToTransferResponsibilityRequest_Target, &sInviteOrganizationToTransferResponsibilityRequest_Notes, &sInviteOrganizationToTransferResponsibilityRequest_StartTimestamp, &sInviteOrganizationToTransferResponsibilityRequest_SourceName, &sInviteOrganizationToTransferResponsibilityRequest_Tags}}
-var mInviteOrganizationToTransferResponsibilityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInviteOrganizationToTransferResponsibilityResponse_Handshake}}
-var mListAccountsForParentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountsForParentRequest_ParentId, &sListAccountsForParentRequest_NextToken, &sListAccountsForParentRequest_MaxResults}}
-var mListAccountsForParentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountsForParentResponse_Accounts, &sListAccountsForParentResponse_NextToken}}
-var mListAccountsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountsRequest_NextToken, &sListAccountsRequest_MaxResults}}
-var mListAccountsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountsResponse_Accounts, &sListAccountsResponse_NextToken}}
-var mListAccountsWithInvalidEffectivePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountsWithInvalidEffectivePolicyRequest_PolicyType, &sListAccountsWithInvalidEffectivePolicyRequest_NextToken, &sListAccountsWithInvalidEffectivePolicyRequest_MaxResults}}
-var mListAccountsWithInvalidEffectivePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountsWithInvalidEffectivePolicyResponse_Accounts, &sListAccountsWithInvalidEffectivePolicyResponse_PolicyType, &sListAccountsWithInvalidEffectivePolicyResponse_NextToken}}
-var mListAWSServiceAccessForOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAWSServiceAccessForOrganizationRequest_NextToken, &sListAWSServiceAccessForOrganizationRequest_MaxResults}}
-var mListAWSServiceAccessForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAWSServiceAccessForOrganizationResponse_EnabledServicePrincipals, &sListAWSServiceAccessForOrganizationResponse_NextToken}}
-var mListChildrenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListChildrenRequest_ParentId, &sListChildrenRequest_ChildType, &sListChildrenRequest_NextToken, &sListChildrenRequest_MaxResults}}
-var mListChildrenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListChildrenResponse_Children, &sListChildrenResponse_NextToken}}
-var mListCreateAccountStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCreateAccountStatusRequest_States, &sListCreateAccountStatusRequest_NextToken, &sListCreateAccountStatusRequest_MaxResults}}
-var mListCreateAccountStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCreateAccountStatusResponse_CreateAccountStatuses, &sListCreateAccountStatusResponse_NextToken}}
-var mListDelegatedAdministratorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDelegatedAdministratorsRequest_ServicePrincipal, &sListDelegatedAdministratorsRequest_NextToken, &sListDelegatedAdministratorsRequest_MaxResults}}
-var mListDelegatedAdministratorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDelegatedAdministratorsResponse_DelegatedAdministrators, &sListDelegatedAdministratorsResponse_NextToken}}
-var mListDelegatedServicesForAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListDelegatedServicesForAccountRequest_AccountId, &sListDelegatedServicesForAccountRequest_NextToken, &sListDelegatedServicesForAccountRequest_MaxResults}}
-var mListDelegatedServicesForAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListDelegatedServicesForAccountResponse_DelegatedServices, &sListDelegatedServicesForAccountResponse_NextToken}}
-var mListEffectivePolicyValidationErrorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEffectivePolicyValidationErrorsRequest_AccountId, &sListEffectivePolicyValidationErrorsRequest_PolicyType, &sListEffectivePolicyValidationErrorsRequest_NextToken, &sListEffectivePolicyValidationErrorsRequest_MaxResults}}
-var mListEffectivePolicyValidationErrorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEffectivePolicyValidationErrorsResponse_AccountId, &sListEffectivePolicyValidationErrorsResponse_PolicyType, &sListEffectivePolicyValidationErrorsResponse_Path, &sListEffectivePolicyValidationErrorsResponse_EvaluationTimestamp, &sListEffectivePolicyValidationErrorsResponse_NextToken, &sListEffectivePolicyValidationErrorsResponse_EffectivePolicyValidationErrors}}
-var mListHandshakesForAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListHandshakesForAccountRequest_Filter, &sListHandshakesForAccountRequest_NextToken, &sListHandshakesForAccountRequest_MaxResults}}
-var mListHandshakesForAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListHandshakesForAccountResponse_Handshakes, &sListHandshakesForAccountResponse_NextToken}}
-var mListHandshakesForOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListHandshakesForOrganizationRequest_Filter, &sListHandshakesForOrganizationRequest_NextToken, &sListHandshakesForOrganizationRequest_MaxResults}}
-var mListHandshakesForOrganizationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListHandshakesForOrganizationResponse_Handshakes, &sListHandshakesForOrganizationResponse_NextToken}}
-var mListInboundResponsibilityTransfersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListInboundResponsibilityTransfersRequest_Type, &sListInboundResponsibilityTransfersRequest_Id, &sListInboundResponsibilityTransfersRequest_NextToken, &sListInboundResponsibilityTransfersRequest_MaxResults}}
-var mListInboundResponsibilityTransfersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListInboundResponsibilityTransfersResponse_ResponsibilityTransfers, &sListInboundResponsibilityTransfersResponse_NextToken}}
-var mListOrganizationalUnitsForParentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationalUnitsForParentRequest_ParentId, &sListOrganizationalUnitsForParentRequest_NextToken, &sListOrganizationalUnitsForParentRequest_MaxResults}}
-var mListOrganizationalUnitsForParentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOrganizationalUnitsForParentResponse_OrganizationalUnits, &sListOrganizationalUnitsForParentResponse_NextToken}}
-var mListOutboundResponsibilityTransfersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOutboundResponsibilityTransfersRequest_Type, &sListOutboundResponsibilityTransfersRequest_NextToken, &sListOutboundResponsibilityTransfersRequest_MaxResults}}
-var mListOutboundResponsibilityTransfersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOutboundResponsibilityTransfersResponse_ResponsibilityTransfers, &sListOutboundResponsibilityTransfersResponse_NextToken}}
-var mListParentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListParentsRequest_ChildId, &sListParentsRequest_NextToken, &sListParentsRequest_MaxResults}}
-var mListParentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListParentsResponse_Parents, &sListParentsResponse_NextToken}}
-var mListPoliciesForTargetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPoliciesForTargetRequest_TargetId, &sListPoliciesForTargetRequest_Filter, &sListPoliciesForTargetRequest_NextToken, &sListPoliciesForTargetRequest_MaxResults}}
-var mListPoliciesForTargetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPoliciesForTargetResponse_Policies, &sListPoliciesForTargetResponse_NextToken}}
-var mListPoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPoliciesRequest_Filter, &sListPoliciesRequest_NextToken, &sListPoliciesRequest_MaxResults}}
-var mListPoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPoliciesResponse_Policies, &sListPoliciesResponse_NextToken}}
-var mListRootsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRootsRequest_NextToken, &sListRootsRequest_MaxResults}}
-var mListRootsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRootsResponse_Roots, &sListRootsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceId, &sListTagsForResourceRequest_NextToken}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags, &sListTagsForResourceResponse_NextToken}}
-var mListTargetsForPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTargetsForPolicyRequest_PolicyId, &sListTargetsForPolicyRequest_NextToken, &sListTargetsForPolicyRequest_MaxResults}}
-var mListTargetsForPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTargetsForPolicyResponse_Targets, &sListTargetsForPolicyResponse_NextToken}}
-var mMoveAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sMoveAccountRequest_AccountId, &sMoveAccountRequest_SourceParentId, &sMoveAccountRequest_DestinationParentId}}
-var mPutResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyRequest_Content, &sPutResourcePolicyRequest_Tags}}
-var mPutResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyResponse_ResourcePolicy}}
-var mRegisterDelegatedAdministratorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterDelegatedAdministratorRequest_AccountId, &sRegisterDelegatedAdministratorRequest_ServicePrincipal}}
-var mRemoveAccountFromOrganizationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveAccountFromOrganizationRequest_AccountId}}
-var mResendOneTimePasscodeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResendOneTimePasscodeRequest_ResourceId}}
-var mResendOneTimePasscodeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sResendOneTimePasscodeResponse_PasscodesRemaining}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceId, &sTagResourceRequest_Tags}}
-var mTerminateResponsibilityTransferRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminateResponsibilityTransferRequest_Id, &sTerminateResponsibilityTransferRequest_EndTimestamp}}
-var mTerminateResponsibilityTransferResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTerminateResponsibilityTransferResponse_ResponsibilityTransfer}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceId, &sUntagResourceRequest_TagKeys}}
-var mUpdateOrganizationalUnitRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateOrganizationalUnitRequest_OrganizationalUnitId, &sUpdateOrganizationalUnitRequest_Name}}
-var mUpdateOrganizationalUnitResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateOrganizationalUnitResponse_OrganizationalUnit}}
-var mUpdatePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePolicyRequest_PolicyId, &sUpdatePolicyRequest_Name, &sUpdatePolicyRequest_Description, &sUpdatePolicyRequest_Content}}
-var mUpdatePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePolicyResponse_Policy}}
-var mUpdateResponsibilityTransferRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResponsibilityTransferRequest_Id, &sUpdateResponsibilityTransferRequest_Name}}
-var mUpdateResponsibilityTransferResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResponsibilityTransferResponse_ResponsibilityTransfer}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hAccount = smithy.MemberHash{Seed: 2, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e5e56,
+	eP7Ys,
+	e2zEh,
+	ePpHw,
+	eHsqn,
+	eYB2L,
+	emjQq,
+	ejKaA,
+	eszvs,
+	eKwUX,
+	ezr5O,
+	eRHHo,
+	esmFW,
+	e3kzo,
+	eNxOW,
+	eff6H,
+	eDGTb,
+	epQHR,
+	e6lbc,
+	eDkMg,
+	eUkdg,
+	edZfg,
+	eThXo,
+	eY2BV,
+	ebLnD,
+	evjMt,
+	eHiSn,
+	e1b6w,
+	eLA0R,
+	eiVDr,
+	eJreY,
+	e48Ru,
+	eQNCJ,
+	ee7g0,
+	eLMyZ,
+	emAWX,
+	eJgMp,
+	eP8d5,
+	e9IH3,
+	eACLh,
+	efHJI,
+	eliwK,
+	ejI7W,
+	euGqg,
+	etTAe,
+	ei815,
+	eJLMG,
+	e0mlp,
+	eA37y,
+	eD5IJ,
+	e3NCk,
+	eM9Sf,
+	eYz7R,
+	ekG8E,
+	eoTjO,
+	e67Tj,
+	eqfwh,
+	eJa9h,
+	eTF9d,
+	efLZH,
+	edZFM,
+	eFmKM,
+	ehW3G,
+	eRSAo,
+	eQmst,
+	erhKV, exSnA,
+	eHPHl, eBaAm, egytr,
+	ekjoC, empI2,
+	eQoNu, eT6Qc, e3TaL, eAoKm, ewluN, e7ug0, eIhhe, eSygz, eSHFt, eZPa7,
+	ekxb5, erDBs,
+	e0Kly, exC9D,
+	eC3T0,
+	eB6R6,
+	eUcPJ, e7363, egaTp,
+	ejeT1,
+	e48E3, e8Nom,
+	eQ2kD, elroN,
+	eOO0C, ekwxY,
+	eVuhZ, eqfUf,
+	e4QeG, esqpO, eNwTK, eotMU, eZaID, evAkQ,
+	eyHvt, eY7ja, eIRUq, e3hwu,
+	ei7lp, eldbf, eYNDU, ejS90, edZWz, eeYEA,
+	ee4oX, ePxST,
+	enlPe,
+	egr6x, e1re4,
+	eKhqy, eZezA, ec3Ux,
+	eR32W,
+	eFQBQ, emzfp,
+	e7T26, ece77,
+	e7rqo, elbAk, eWCiQ,
+	eXhbY, eBycr,
+	erXRE, eNc7w,
+	ejRAZ, el1DB, euG8o,
+	enOjV, eBIhp, e8vhU, eQAdV, eC05Z, eJqXb, eQAut, etby3, e4bii, elIf9, eBULD, erttu, eAfwe, e6iGg, eTrYN, eit8s, eTiIO, e3CHp, e8bmX, eMgwl, ePt7O, e6p37, edrua, eEcqr, eypdf, e033y, ePGzP, eDGf9, eaxeu, eq7Z7, eJVC4, eb7KG, eWhXx, eW9xY, e5ZGC, e1Lcz, eQ35b, el1TC, eGUpj, eMVjU, e7uPr, e0fci, eHTbb, eLVLV, exWcJ, eERgR, ezeBX, ec22J, eLRnA, eshcl, e1Xxj, eueaN, eAXZu, eu7Tq, eXrvA, eku2m,
+	eJ082, ebUoD, eyErt, enoM2, ebg92, emWkf, e6MJI, e5cjK, eyA7C, ePe0N, egLor, eFebz, eMAGk, eC5vS, eDi7n, ej8Cx,
+	eWye0,
+	ekde5,
+	eTixZ, el9En, eRgdA, emkUu,
+	edPvU, eVWGe,
+	eZAfl, ejjgF, ekiUP, eRRhw, eMVL6, enq4Y, ewKjM, eaXWH, eNAIv,
+	eMoCB, e16MI,
+	efx8u, e7cF3,
+	e6d0s, eldJo, eT58M, ekWak, eQbSu, eNmF4, e1eDS, epmW9, eDRBE, eLN8Q,
+	eTgRU, eNELx,
+	eWCys, eKtqh, esFq1,
+	eJj2t, e4DIf,
+	eRpFu, eEo3x,
+	eDWHs, eLeAe,
+	eE6Aq, eSIVz,
+	exrJ5, eI7mO,
+	eDV6P, ec4BI,
+	eH4q0, eMRWu,
+	eb9fR, eoLeM, eojAP, eg2Z0, e4UgW,
+	eVEZA, e5KRJ,
+	eLUuz, eVSEv, e0ga6, ekKdg, eHHTH, endxW, ebcHD, edN1t, e75Rm, eO1Vi, eMQHQ, eQD6G, eccPc, ecl4W,
+	eIXK9, egO3R, eVCGt, eboj9, eLhUT,
+	ePhuu, e44Ej,
+	eBLO0,
+	emkp2, ezyfK, eA3P1,
+	eG5NY, eTQeB,
+	ew8IN,
+	euPT3,
+	e9iqi,
+	eKyWX,
+	eFXmj, eMxRY,
+	eTcBp,
+	efjYU, eyIAd, ebx4I, e7Pgp, eINrT, erIkT, eAjJz, eUtcs, e3jxB,
+	eXVqd, eTyXr,
+	eZfta,
+	eNxBO, e6ilR, elcIf,
+	ecGP4, eMjHF, eUgF6, eVYKj, edosI, eaHdZ, eUQU8, ej934, eoKU5, eBg2x, eEjEi, eSVvZ, ey11s, eFlOy, eO9Is, e0mLK, ei6jh,
+	e3G1t, em434, eAS0Z,
+	eNTox,
+	eKXH9,
+	e1d5p, edLhb,
+	eW6xY, ecT9e,
+	ezRua, eHSeX, eAMI2,
+	ez5zJ,
+	esUdE, eoMn2, e6DOP, eUOub,
+	eB3Hc, eSqIr, erwoO, eWQIM,
+	elN4N, enhgV,
+	eDPfR, eDVnx, euRCV, en2x4, eia1w, euuNu, eahP2, eB9MT, ePWqn, eMQG5, eJj1V, epmmN, eEsvA, eztOJ, ew5xg, e6Y41,
+	ek3En,
+	eOiKi, eYVju,
+	eWK6m, ed7U3, eVrBz, eshpd, essT8, eJHHf, eJGGl,
+	eGhsn, eLiKG, em6OE,
+	eMgyX, eHVIz,
+	eHciu, eg5db, e7olE,
+	e5CAM, ej954, ezAQm, eRcdH, eV5f8, eNGos, e0Z9y, ew0MM, e2KF1, eM9ek, efov7, e3GKA, e6u7c, eHvBm, eLR1q, eobki, e0lbf, es74u, e6GTz, eBTEi, eLJLm, eo9AP, euuh6, e4hR1, exNic, eE71M, eU9aU, eRlzt, e9WSb, eVTNm, eQBtE, eC2l8, eh3Aw, eTlvR, eeuoi, ek07b, eprjw, eweg8, ekh9J, epamu, e79zl, evPf3,
+	ePqhC, ecEpF,
+	eKoCC, edpxR,
+	ec3u4, eeFTu,
+	eXYwW,
+	eEW8R,
+	eH7Q0,
+	eJ6jK, eVAhE, eUlSv,
+	edbCI,
+	exILZ, e61zn, eVJ8B, eRLEG, eDN1J, e3I0r, eGFUg, eAe0Y,
+	eZVzs, esMgd, ep2c6, eSP0T, e4Q7r,
+	esgVO,
+	e7sZe,
+	epqHI,
+	ePC2J, eI5EY,
+	eibkr, eNDOn,
+	evgA0, eDdKz,
+	ebusS,
+	eHc2u, ejxoK, eXpiA,
+	eLsDb,
+	eBCij, eW4I9,
+	expYy, eJE5t, eqM0d,
+	e6yJx,
+	eD4YD, eosW1,
+	eSdRd, epEnI,
+	ecFSx, e7F3c, eoM2B,
+	e5y3w,
+	e4gAu,
+	eHZIe, ehEmf,
+	eTlGW,
+	eL2I3, etFmQ,
+	eUcoS, esamY, eZp0h,
+	eE8uE,
+	eeezk, enCl3,
+	eh6Fx,
+	eRw9t,
+	eIkLb,
+	eSSbc, eAAcG,
+	e1VwX, evGqD,
+	e6xO3,
+	eDVIC, ekYxJ,
+	eo1e8, eNYe0,
+	ez3El, eqM2e, ebePu, emGTF, eJGGc, eaO86, e4DSw,
+	em7iY,
+	e5DNx, ewCM5,
+	egUBI, eaDA3, eAq1X, e9N8T, eIkLN,
+	eKfar, ew2Oz, eNZMs, ediF7, eBaRM, eSz6h, ehSft, ehOPY, etTai, eyE57, ezbYr, eWqtZ, eiuHO, e23hp, elLtW, eNAwN,
+	eGgxf, eekvU,
+	eXhej, etJMi,
+	e8cwS, eqWiz,
+	eEGse, eEYKD,
+	ekL5a, eP8O7, edEc1, e0IOq,
+	e1Yns, e0UVv, ela74,
+	e0E6U, eeEuj, ezmkV,
+	ezd9y,
+	eJ0ux,
+	ethJ6,
+	et8G6, eRUI0,
+	eVtUw, ehrJv, eC0h5,
+	ehhLE, ePUsO, ePvbG, etuZE, eOBcb, ef769, egqHI, e5iFF, eJQb5, eSxdM, evQG5,
+	esTE1, ezyQx,
+	eJWxy,
+	eQARN,
+	e06h9,
+	eq0rI, eRSf5,
+	errSQ, e96l5,
+	eUr20, eCztC, ejhVT, efavB, eHWDq, ehcMe, eGs9J,
+	exHFt, eem0m,
+	eE5YA,
+	eKLKI, eMMVN, eJz54, eVa0Y, eeOcl,
+	eQeEF,
+	euaog,
+	eA09A,
+	eFa6m, euKbx,
+	ej9HP, eSJDZ,
+	efXoh, eWK5v,
+	eIfy4,
+	eBZ61, em8jS,
+	e40B7, etmIz, eevSQ,
+	e6z4I,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, egBAt,
+	eH8rv,
+	eIqqO,
+	eBkws, ekWCd,
+	egzm5, e5ERv, ePvzU, eGVQk,
+	enIVj,
+	erBxz, ef8rB, euCcj,
+	ehf4x, eZq4o, elfUb,
+	enqzM, e6z0f,
+	epFcW, eywig, eaDYu,
+	elQoa, eam9n,
+	eAOoe, euern, eFHrH,
+	e1tMI, eZHPb,
+	eWhoH, eEA8r,
+	ev1MC, eJ8xR,
+	e03u4, eK5OH, eLrLT, emRlI, e6YKu, eGnd2,
+	ee4Fw, eU5fX,
+	euFDC, eNB01, edAeH, e5PXQ, eKMtZ, eKLDU,
+	enakA, eLpv5,
+	eoYAi, e7q81, eycYH, eTLE9,
+	ePObx, emDJB,
+	eUiQj, efUuT,
+	eLMmA, eQOQZ,
+	e4kgh, evcYy, e6Dog, eRLRJ, eYnTD, eke0Z,
+	epfE8, eoPdu,
+	eAkfF, e7t84,
+	eG0f4, enqZY,
+	eenk3, ePK5Q,
+	exk6H, eBq1s,
+	eTp4B, eBqPV, eORW1,
+	eLEd1, ecmgd,
+	esmai, e7rNj,
+	e10QW, e4qtn,
+	eETOK, e8Dyh,
+	enAUl, e8vl6, efJtp,
+	eblnQ, eUEzH,
+	ewd0K, eao9m,
+	eEA0l, eVDZ8,
+	e3Ru5, eTtUl,
+	ea6vy, euYzi,
+	ehZI7, e3EER,
+	eQMdm, etcZU,
+	excEB, enszf,
+	eZtWV, eCjmX,
+	eJ3gN, eSQGo,
+	eoCC5, ed1Vr,
+	enF2M, e1pFm, eLso5,
+	eQ0jk, ecB6W,
+	efci4, e0PdW, eyHp5,
+	ePQyG, eU20P,
+	eGs8z,
+	ep86w, ee0rh,
+	eXRZY, ez9QV,
+	ehOZd, ebLoC, eanLK,
+	e9oXF, e3wm2,
+	eMLqW, ePxs6, ekIzj, eCp6Z,
+	e8DGT, eU3wj,
+	eJ9Wp, edluv, eoqEm, eD7dl, e5bcl, eCFR1, eFifo,
+	eGums, eW1OF,
+	eU0Y9, eHHX0, efUb6, eBEKl,
+	eBGGW, eDNeu, enmEL,
+	e1yIz, eIWAt, epXU0,
+	eiXS7, eDuNQ, egPjV,
+	esslm, ezas8, eQhAX, ep4JM,
+	eoq8d, eLYM9, eFc9h, eBnAt,
+	e0Lcn, enclp, egdjw,
+	ejDTD, eYk2k, eDNKV,
+	eQd9k, eWN94, ejmYJ, exoT9, emtb4,
+	eKMvo, ef0rg, eMnFg,
+	enwnp, eOjxy, eRVWY, eSMmf,
+	eWtDN, eqxfj, enmNp,
+	eh7hy, exddd, eGryZ, e6G6L,
+	ep55p, e1EWi, efTEZ,
+	eJUfX, emfVj, eHJ7D, eSAyC,
+	eD7Tg, etuaO, eJi7h,
+	ekIXX, e7MMQ, esagG, edPvC, eBKy1,
+	e9ZrC, eBHDk, eV0u8, eUrK6, eosbJ, ev4u9, ekM34,
+	eIMNm, edVT9, ekdGq, eCDHs,
+	e00XR, e5EzV, eVWIr,
+	eFrA3, eosI6, eFhpC, e1MiN,
+	emo9V, eCT75, euMDv,
+	eI2GE, eaX1W, ez3vO, e0DWv, e55WR,
+	e42oi, ew6Gh, efWMP,
+	eEwCD, esKgR, esKWq, eobPL,
+	eygFR, eriCW, eIFGa,
+	eMian, eXra1, e4gpq, enolu,
+	e2Fq1, esERA, eiatq,
+	emZWE, egiGU, eRJNg, ezn8c,
+	eg40c, e8eqX, ebwaF,
+	e0XtX, eXqWM, e6WZa, ePiAK, esyAO,
+	eX5kw, elh5L, exeNG,
+	e233X, eRyQn, et1I9, ergXB,
+	eQmkH, eqbFJ, egMZc,
+	ecFDG, eSaCI, eom7G,
+	e7UJp, edF30, efsye,
+	ehTxW, eUuCz, efPPX,
+	eafXZ, eXaSM, ep5cC,
+	eE7uA, es2K0, eIZhM, efVve,
+	ezqAo, eyC9G, eRZPM,
+	e1XQc, eppcw, e2gv6, ecGbT,
+	ehSGw, e5wvb, exHig,
+	eV188, eUyVm,
+	ewe75, eo59j, eLaYj,
+	eyF6L, ezLul,
+	eGkT6, eRq24,
+	e5mMC, eXDS9,
+	eHpCO, ewjoR, eeLaW,
+	eImAH, eb3rv, eyWY0,
+	eo6a1, eZzRl,
+	eHL0K, eOLQg, eK3Vp,
+	ea1fa, e9L3r, eynDJ,
+	eaGRy, efDCp,
+	epAs2, eekGY, ebVjh, eXImX, el1uC,
+	eHfPP, eU5I4,
+	esY6L, eE5z6, e8bhc,
+	eCFfJ, emIPP smithy.SchemaExtensions
+
+var i5e56 = n("AcceptHandshake")
+var iP7Ys = n("AttachPolicy")
+var i2zEh = n("CancelHandshake")
+var iPpHw = n("CloseAccount")
+var iHsqn = n("CreateAccount")
+var iYB2L = n("CreateGovCloudAccount")
+var imjQq = n("CreateOrganization")
+var ijKaA = n("CreateOrganizationalUnit")
+var iszvs = n("CreatePolicy")
+var iKwUX = n("DeclineHandshake")
+var izr5O = n("DeleteOrganization")
+var iRHHo = n("DeleteOrganizationalUnit")
+var ismFW = n("DeletePolicy")
+var i3kzo = n("DeleteResourcePolicy")
+var iNxOW = n("DeregisterDelegatedAdministrator")
+var iff6H = n("DescribeAccount")
+var iDGTb = n("DescribeCreateAccountStatus")
+var ipQHR = n("DescribeEffectivePolicy")
+var i6lbc = n("DescribeHandshake")
+var iDkMg = n("DescribeOrganization")
+var iUkdg = n("DescribeOrganizationalUnit")
+var idZfg = n("DescribePolicy")
+var iThXo = n("DescribeResourcePolicy")
+var iY2BV = n("DescribeResponsibilityTransfer")
+var ibLnD = n("DetachPolicy")
+var ivjMt = n("DisableAWSServiceAccess")
+var iHiSn = n("DisablePolicyType")
+var i1b6w = n("EnableAllFeatures")
+var iLA0R = n("EnableAWSServiceAccess")
+var iiVDr = n("EnablePolicyType")
+var iJreY = n("InviteAccountToOrganization")
+var i48Ru = n("InviteOrganizationToTransferResponsibility")
+var iQNCJ = n("LeaveOrganization")
+var ie7g0 = n("ListAccounts")
+var iLMyZ = n("ListAccountsForParent")
+var imAWX = n("ListAccountsWithInvalidEffectivePolicy")
+var iJgMp = n("ListAWSServiceAccessForOrganization")
+var iP8d5 = n("ListChildren")
+var i9IH3 = n("ListCreateAccountStatus")
+var iACLh = n("ListDelegatedAdministrators")
+var ifHJI = n("ListDelegatedServicesForAccount")
+var iliwK = n("ListEffectivePolicyValidationErrors")
+var ijI7W = n("ListHandshakesForAccount")
+var iuGqg = n("ListHandshakesForOrganization")
+var itTAe = n("ListInboundResponsibilityTransfers")
+var ii815 = n("ListOrganizationalUnitsForParent")
+var iJLMG = n("ListOutboundResponsibilityTransfers")
+var i0mlp = n("ListParents")
+var iA37y = n("ListPolicies")
+var iD5IJ = n("ListPoliciesForTarget")
+var i3NCk = n("ListRoots")
+var iM9Sf = n("ListTagsForResource")
+var iYz7R = n("ListTargetsForPolicy")
+var ikG8E = n("MoveAccount")
+var ioTjO = n("PutResourcePolicy")
+var i67Tj = n("RegisterDelegatedAdministrator")
+var iqfwh = n("RemoveAccountFromOrganization")
+var iJa9h = n("ResendOneTimePasscode")
+var iTF9d = n("TagResource")
+var ifLZH = n("TerminateResponsibilityTransfer")
+var idZFM = n("UntagResource")
+var iFmKM = n("UpdateOrganizationalUnit")
+var ihW3G = n("UpdatePolicy")
+var iRSAo = n("UpdateResponsibilityTransfer")
+var iQmst = n("AWSOrganizationsV20161128")
+var irhKV = n("AccessDeniedException")
+var iHPHl = n("AccessDeniedForDependencyException")
+var ikjoC = n("AccessDeniedForDependencyExceptionReason")
+var iQoNu = n("Account")
+var ikxb5 = n("AccountAlreadyClosedException")
+var i0Kly = n("AccountAlreadyRegisteredException")
+var iC3T0 = n("AccountArn")
+var iB6R6 = n("AccountId")
+var iUcPJ = n("AccountJoinedMethod")
+var ijeT1 = n("AccountName")
+var i48E3 = n("AccountNotFoundException")
+var iQ2kD = n("AccountNotRegisteredException")
+var iOO0C = n("AccountOwnerNotVerifiedException")
+var iVuhZ = n("Accounts")
+var i4QeG = n("AccountState")
+var iyHvt = n("AccountStatus")
+var ii7lp = n("ActionType")
+var ie4oX = n("AlreadyInOrganizationException")
+var inlPe = n("AwsManagedPolicy")
+var igr6x = n("AWSOrganizationsNotInUseException")
+var iKhqy = n("Child")
+var iR32W = n("ChildId")
+var iFQBQ = n("ChildNotFoundException")
+var i7T26 = n("Children")
+var i7rqo = n("ChildType")
+var iXhbY = n("ConcurrentModificationException")
+var irXRE = n("ConflictException")
+var ijRAZ = n("ConstraintViolationException")
+var inOjV = n("ConstraintViolationExceptionReason")
+var iJ082 = n("CreateAccountFailureReason")
+var iWye0 = n("CreateAccountName")
+var ikde5 = n("CreateAccountRequestId")
+var iTixZ = n("CreateAccountState")
+var idPvU = n("CreateAccountStates")
+var iZAfl = n("CreateAccountStatus")
+var iMoCB = n("CreateAccountStatuses")
+var ifx8u = n("CreateAccountStatusNotFoundException")
+var i6d0s = n("DelegatedAdministrator")
+var iTgRU = n("DelegatedAdministrators")
+var iWCys = n("DelegatedService")
+var iJj2t = n("DelegatedServices")
+var iRpFu = n("DestinationParentNotFoundException")
+var iDWHs = n("DuplicateAccountException")
+var iE6Aq = n("DuplicateHandshakeException")
+var ixrJ5 = n("DuplicateOrganizationalUnitException")
+var iDV6P = n("DuplicatePolicyAttachmentException")
+var iH4q0 = n("DuplicatePolicyException")
+var ib9fR = n("EffectivePolicy")
+var iVEZA = n("EffectivePolicyNotFoundException")
+var iLUuz = n("EffectivePolicyType")
+var iIXK9 = n("EffectivePolicyValidationError")
+var iPhuu = n("EffectivePolicyValidationErrors")
+var iBLO0 = n("Email")
+var imkp2 = n("EnabledServicePrincipal")
+var iG5NY = n("EnabledServicePrincipals")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var i9iqi = n("ExceptionMessage")
+var iKyWX = n("ExceptionType")
+var iFXmj = n("FinalizingOrganizationException")
+var iTcBp = n("GenericArn")
+var ifjYU = n("Handshake")
+var iXVqd = n("HandshakeAlreadyInStateException")
+var iZfta = n("HandshakeArn")
+var iNxBO = n("HandshakeConstraintViolationException")
+var icGP4 = n("HandshakeConstraintViolationExceptionReason")
+var i3G1t = n("HandshakeFilter")
+var iNTox = n("HandshakeId")
+var iKXH9 = n("HandshakeNotes")
+var i1d5p = n("HandshakeNotFoundException")
+var iW6xY = n("HandshakeParties")
+var izRua = n("HandshakeParty")
+var iz5zJ = n("HandshakePartyId")
+var isUdE = n("HandshakePartyType")
+var iB3Hc = n("HandshakeResource")
+var ilN4N = n("HandshakeResources")
+var iDPfR = n("HandshakeResourceType")
+var ik3En = n("HandshakeResourceValue")
+var iOiKi = n("Handshakes")
+var iWK6m = n("HandshakeState")
+var iGhsn = n("IAMUserAccessToBilling")
+var iMgyX = n("InvalidHandshakeTransitionException")
+var iHciu = n("InvalidInputException")
+var i5CAM = n("InvalidInputExceptionReason")
+var iPqhC = n("InvalidResponsibilityTransferTransitionException")
+var iKoCC = n("MalformedPolicyDocumentException")
+var ic3u4 = n("MasterCannotLeaveOrganizationException")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var iH7Q0 = n("OneTimePasscode")
+var iJ6jK = n("OneTimePasscodeResendCooldownException")
+var idbCI = n("OneTimePasscodeResourceId")
+var ixILZ = n("Organization")
+var iZVzs = n("OrganizationalUnit")
+var isgVO = n("OrganizationalUnitArn")
+var i7sZe = n("OrganizationalUnitId")
+var ipqHI = n("OrganizationalUnitName")
+var iPC2J = n("OrganizationalUnitNotEmptyException")
+var iibkr = n("OrganizationalUnitNotFoundException")
+var ivgA0 = n("OrganizationalUnits")
+var ibusS = n("OrganizationArn")
+var iHc2u = n("OrganizationFeatureSet")
+var iLsDb = n("OrganizationId")
+var iBCij = n("OrganizationNotEmptyException")
+var ixpYy = n("Parent")
+var i6yJx = n("ParentId")
+var iD4YD = n("ParentNotFoundException")
+var iSdRd = n("Parents")
+var icFSx = n("ParentType")
+var i5y3w = n("PasscodesRemaining")
+var i4gAu = n("Path")
+var iHZIe = n("Paths")
+var iTlGW = n("PathToError")
+var iL2I3 = n("Policies")
+var iUcoS = n("Policy")
+var iE8uE = n("PolicyArn")
+var ieezk = n("PolicyChangesInProgressException")
+var ih6Fx = n("PolicyContent")
+var iRw9t = n("PolicyDescription")
+var iIkLb = n("PolicyId")
+var iSSbc = n("PolicyIds")
+var i1VwX = n("PolicyInUseException")
+var i6xO3 = n("PolicyName")
+var iDVIC = n("PolicyNotAttachedException")
+var io1e8 = n("PolicyNotFoundException")
+var iz3El = n("PolicySummary")
+var im7iY = n("PolicyTargetId")
+var i5DNx = n("PolicyTargets")
+var igUBI = n("PolicyTargetSummary")
+var iKfar = n("PolicyType")
+var iGgxf = n("PolicyTypeAlreadyEnabledException")
+var iXhej = n("PolicyTypeNotAvailableForOrganizationException")
+var i8cwS = n("PolicyTypeNotEnabledException")
+var iEGse = n("PolicyTypes")
+var ikL5a = n("PolicyTypeStatus")
+var i1Yns = n("PolicyTypeSummary")
+var i0E6U = n("ResourcePolicy")
+var izd9y = n("ResourcePolicyArn")
+var iJ0ux = n("ResourcePolicyContent")
+var ithJ6 = n("ResourcePolicyId")
+var it8G6 = n("ResourcePolicyNotFoundException")
+var iVtUw = n("ResourcePolicySummary")
+var ihhLE = n("ResponsibilityTransfer")
+var isTE1 = n("ResponsibilityTransferAlreadyInStatusException")
+var iJWxy = n("ResponsibilityTransferArn")
+var iQARN = n("ResponsibilityTransferId")
+var i06h9 = n("ResponsibilityTransferName")
+var iq0rI = n("ResponsibilityTransferNotFoundException")
+var irrSQ = n("ResponsibilityTransfers")
+var iUr20 = n("ResponsibilityTransferStatus")
+var ixHFt = n("ResponsibilityTransferType")
+var iE5YA = n("RoleName")
+var iKLKI = n("Root")
+var iQeEF = n("RootArn")
+var iuaog = n("RootId")
+var iA09A = n("RootName")
+var iFa6m = n("RootNotFoundException")
+var ij9HP = n("Roots")
+var ifXoh = n("ServiceException")
+var iIfy4 = n("ServicePrincipal")
+var iBZ61 = n("SourceParentNotFoundException")
+var i40B7 = n("Tag")
+var i6z4I = n("TaggableResourceId")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iIqqO = n("TargetName")
+var iBkws = n("TargetNotFoundException")
+var igzm5 = n("TargetType")
+var inIVj = n("Timestamp")
+var irBxz = n("TooManyRequestsException")
+var ihf4x = n("TransferParticipant")
+var inqzM = n("UnsupportedAPIEndpointException")
+var ipFcW = n("AcceptHandshakeRequest")
+var ilQoa = n("AcceptHandshakeResponse")
+var iAOoe = n("AttachPolicyRequest")
+var i1tMI = n("CancelHandshakeRequest")
+var iWhoH = n("CancelHandshakeResponse")
+var iv1MC = n("CloseAccountRequest")
+var i03u4 = n("CreateAccountRequest")
+var ie4Fw = n("CreateAccountResponse")
+var iuFDC = n("CreateGovCloudAccountRequest")
+var inakA = n("CreateGovCloudAccountResponse")
+var ioYAi = n("CreateOrganizationalUnitRequest")
+var iPObx = n("CreateOrganizationalUnitResponse")
+var iUiQj = n("CreateOrganizationRequest")
+var iLMmA = n("CreateOrganizationResponse")
+var i4kgh = n("CreatePolicyRequest")
+var ipfE8 = n("CreatePolicyResponse")
+var iAkfF = n("DeclineHandshakeRequest")
+var iG0f4 = n("DeclineHandshakeResponse")
+var ienk3 = n("DeleteOrganizationalUnitRequest")
+var ixk6H = n("DeletePolicyRequest")
+var iTp4B = n("DeregisterDelegatedAdministratorRequest")
+var iLEd1 = n("DescribeAccountRequest")
+var ismai = n("DescribeAccountResponse")
+var i10QW = n("DescribeCreateAccountStatusRequest")
+var iETOK = n("DescribeCreateAccountStatusResponse")
+var inAUl = n("DescribeEffectivePolicyRequest")
+var iblnQ = n("DescribeEffectivePolicyResponse")
+var iwd0K = n("DescribeHandshakeRequest")
+var iEA0l = n("DescribeHandshakeResponse")
+var i3Ru5 = n("DescribeOrganizationalUnitRequest")
+var ia6vy = n("DescribeOrganizationalUnitResponse")
+var ihZI7 = n("DescribeOrganizationResponse")
+var iQMdm = n("DescribePolicyRequest")
+var ixcEB = n("DescribePolicyResponse")
+var iZtWV = n("DescribeResourcePolicyResponse")
+var iJ3gN = n("DescribeResponsibilityTransferRequest")
+var ioCC5 = n("DescribeResponsibilityTransferResponse")
+var inF2M = n("DetachPolicyRequest")
+var iQ0jk = n("DisableAWSServiceAccessRequest")
+var ifci4 = n("DisablePolicyTypeRequest")
+var iPQyG = n("DisablePolicyTypeResponse")
+var iGs8z = n("EnableAllFeaturesRequest")
+var ip86w = n("EnableAllFeaturesResponse")
+var iXRZY = n("EnableAWSServiceAccessRequest")
+var ihOZd = n("EnablePolicyTypeRequest")
+var i9oXF = n("EnablePolicyTypeResponse")
+var iMLqW = n("InviteAccountToOrganizationRequest")
+var i8DGT = n("InviteAccountToOrganizationResponse")
+var iJ9Wp = n("InviteOrganizationToTransferResponsibilityRequest")
+var iGums = n("InviteOrganizationToTransferResponsibilityResponse")
+var iU0Y9 = n("ListAccountsForParentRequest")
+var iBGGW = n("ListAccountsForParentResponse")
+var i1yIz = n("ListAccountsRequest")
+var iiXS7 = n("ListAccountsResponse")
+var isslm = n("ListAccountsWithInvalidEffectivePolicyRequest")
+var ioq8d = n("ListAccountsWithInvalidEffectivePolicyResponse")
+var i0Lcn = n("ListAWSServiceAccessForOrganizationRequest")
+var ijDTD = n("ListAWSServiceAccessForOrganizationResponse")
+var iQd9k = n("ListChildrenRequest")
+var iKMvo = n("ListChildrenResponse")
+var inwnp = n("ListCreateAccountStatusRequest")
+var iWtDN = n("ListCreateAccountStatusResponse")
+var ih7hy = n("ListDelegatedAdministratorsRequest")
+var ip55p = n("ListDelegatedAdministratorsResponse")
+var iJUfX = n("ListDelegatedServicesForAccountRequest")
+var iD7Tg = n("ListDelegatedServicesForAccountResponse")
+var ikIXX = n("ListEffectivePolicyValidationErrorsRequest")
+var i9ZrC = n("ListEffectivePolicyValidationErrorsResponse")
+var iIMNm = n("ListHandshakesForAccountRequest")
+var i00XR = n("ListHandshakesForAccountResponse")
+var iFrA3 = n("ListHandshakesForOrganizationRequest")
+var imo9V = n("ListHandshakesForOrganizationResponse")
+var iI2GE = n("ListInboundResponsibilityTransfersRequest")
+var i42oi = n("ListInboundResponsibilityTransfersResponse")
+var iEwCD = n("ListOrganizationalUnitsForParentRequest")
+var iygFR = n("ListOrganizationalUnitsForParentResponse")
+var iMian = n("ListOutboundResponsibilityTransfersRequest")
+var i2Fq1 = n("ListOutboundResponsibilityTransfersResponse")
+var imZWE = n("ListParentsRequest")
+var ig40c = n("ListParentsResponse")
+var i0XtX = n("ListPoliciesForTargetRequest")
+var iX5kw = n("ListPoliciesForTargetResponse")
+var i233X = n("ListPoliciesRequest")
+var iQmkH = n("ListPoliciesResponse")
+var icFDG = n("ListRootsRequest")
+var i7UJp = n("ListRootsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iE7uA = n("ListTargetsForPolicyRequest")
+var izqAo = n("ListTargetsForPolicyResponse")
+var i1XQc = n("MoveAccountRequest")
+var ihSGw = n("PutResourcePolicyRequest")
+var iV188 = n("PutResourcePolicyResponse")
+var iwe75 = n("RegisterDelegatedAdministratorRequest")
+var iyF6L = n("RemoveAccountFromOrganizationRequest")
+var iGkT6 = n("ResendOneTimePasscodeRequest")
+var i5mMC = n("ResendOneTimePasscodeResponse")
+var iHpCO = n("TagResourceRequest")
+var iImAH = n("TerminateResponsibilityTransferRequest")
+var io6a1 = n("TerminateResponsibilityTransferResponse")
+var iHL0K = n("UntagResourceRequest")
+var ia1fa = n("UpdateOrganizationalUnitRequest")
+var iaGRy = n("UpdateOrganizationalUnitResponse")
+var ipAs2 = n("UpdatePolicyRequest")
+var iHfPP = n("UpdatePolicyResponse")
+var isY6L = n("UpdateResponsibilityTransferRequest")
+var iCFfJ = n("UpdateResponsibilityTransferResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://organizations.amazonaws.com/doc/2016-11-28/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&sxSnA)
+var mHPHl = l(&sBaAm, &sgytr)
+var mkjoC = l(&smpI2)
+var mQoNu = lh(&hQoNu, &sT6Qc, &s3TaL, &sAoKm, &swluN, &s7ug0, &sIhhe, &sSygz, &sSHFt, &sZPa7)
+var mkxb5 = l(&srDBs)
+var m0Kly = l(&sxC9D)
+var mUcPJ = l(&s7363, &sgaTp)
+var m48E3 = l(&s8Nom)
+var mQ2kD = l(&slroN)
+var mOO0C = l(&skwxY)
+var mVuhZ = l(&sqfUf)
+var m4QeG = l(&ssqpO, &sNwTK, &sotMU, &sZaID, &svAkQ)
+var myHvt = l(&sY7ja, &sIRUq, &s3hwu)
+var mi7lp = l(&sldbf, &sYNDU, &sjS90, &sdZWz, &seYEA)
+var me4oX = l(&sPxST)
+var mgr6x = l(&s1re4)
+var mKhqy = l(&sZezA, &sc3Ux)
+var mFQBQ = l(&smzfp)
+var m7T26 = l(&sce77)
+var m7rqo = l(&slbAk, &sWCiQ)
+var mXhbY = l(&sBycr)
+var mrXRE = l(&sNc7w)
+var mjRAZ = l(&sl1DB, &suG8o)
+var mnOjV = lh(&hnOjV, &sBIhp, &s8vhU, &sQAdV, &sC05Z, &sJqXb, &sQAut, &stby3, &s4bii, &slIf9, &sBULD, &srttu, &sAfwe, &s6iGg, &sTrYN, &sit8s, &sTiIO, &s3CHp, &s8bmX, &sMgwl, &sPt7O, &s6p37, &sdrua, &sEcqr, &sypdf, &s033y, &sPGzP, &sDGf9, &saxeu, &sq7Z7, &sJVC4, &sb7KG, &sWhXx, &sW9xY, &s5ZGC, &s1Lcz, &sQ35b, &sl1TC, &sGUpj, &sMVjU, &s7uPr, &s0fci, &sHTbb, &sLVLV, &sxWcJ, &sERgR, &szeBX, &sc22J, &sLRnA, &sshcl, &s1Xxj, &sueaN, &sAXZu, &su7Tq, &sXrvA, &sku2m)
+var mJ082 = lh(&hJ082, &sbUoD, &syErt, &snoM2, &sbg92, &smWkf, &s6MJI, &s5cjK, &syA7C, &sPe0N, &sgLor, &sFebz, &sMAGk, &sC5vS, &sDi7n, &sj8Cx)
+var mTixZ = l(&sl9En, &sRgdA, &smkUu)
+var mdPvU = l(&sVWGe)
+var mZAfl = l(&sjjgF, &skiUP, &sRRhw, &sMVL6, &snq4Y, &swKjM, &saXWH, &sNAIv)
+var mMoCB = l(&s16MI)
+var mfx8u = l(&s7cF3)
+var m6d0s = lh(&h6d0s, &sldJo, &sT58M, &skWak, &sQbSu, &sNmF4, &s1eDS, &spmW9, &sDRBE, &sLN8Q)
+var mTgRU = l(&sNELx)
+var mWCys = l(&sKtqh, &ssFq1)
+var mJj2t = l(&s4DIf)
+var mRpFu = l(&sEo3x)
+var mDWHs = l(&sLeAe)
+var mE6Aq = l(&sSIVz)
+var mxrJ5 = l(&sI7mO)
+var mDV6P = l(&sc4BI)
+var mH4q0 = l(&sMRWu)
+var mb9fR = l(&soLeM, &sojAP, &sg2Z0, &s4UgW)
+var mVEZA = l(&s5KRJ)
+var mLUuz = lh(&hLUuz, &sVSEv, &s0ga6, &skKdg, &sHHTH, &sndxW, &sbcHD, &sdN1t, &s75Rm, &sO1Vi, &sMQHQ, &sQD6G, &sccPc, &scl4W)
+var mIXK9 = l(&sgO3R, &sVCGt, &sboj9, &sLhUT)
+var mPhuu = l(&s44Ej)
+var mmkp2 = l(&szyfK, &sA3P1)
+var mG5NY = l(&sTQeB)
+var mFXmj = l(&sMxRY)
+var mfjYU = l(&syIAd, &sbx4I, &s7Pgp, &sINrT, &srIkT, &sAjJz, &sUtcs, &s3jxB)
+var mXVqd = l(&sTyXr)
+var mNxBO = l(&s6ilR, &slcIf)
+var mcGP4 = lh(&hcGP4, &sMjHF, &sUgF6, &sVYKj, &sdosI, &saHdZ, &sUQU8, &sj934, &soKU5, &sBg2x, &sEjEi, &sSVvZ, &sy11s, &sFlOy, &sO9Is, &s0mLK, &si6jh)
+var m3G1t = l(&sm434, &sAS0Z)
+var m1d5p = l(&sdLhb)
+var mW6xY = l(&scT9e)
+var mzRua = l(&sHSeX, &sAMI2)
+var msUdE = l(&soMn2, &s6DOP, &sUOub)
+var mB3Hc = l(&sSqIr, &srwoO, &sWQIM)
+var mlN4N = l(&snhgV)
+var mDPfR = lh(&hDPfR, &sDVnx, &suRCV, &sn2x4, &sia1w, &suuNu, &sahP2, &sB9MT, &sPWqn, &sMQG5, &sJj1V, &spmmN, &sEsvA, &sztOJ, &sw5xg, &s6Y41)
+var mOiKi = l(&sYVju)
+var mWK6m = l(&sd7U3, &sVrBz, &sshpd, &sssT8, &sJHHf, &sJGGl)
+var mGhsn = l(&sLiKG, &sm6OE)
+var mMgyX = l(&sHVIz)
+var mHciu = l(&sg5db, &s7olE)
+var m5CAM = lh(&h5CAM, &sj954, &szAQm, &sRcdH, &sV5f8, &sNGos, &s0Z9y, &sw0MM, &s2KF1, &sM9ek, &sfov7, &s3GKA, &s6u7c, &sHvBm, &sLR1q, &sobki, &s0lbf, &ss74u, &s6GTz, &sBTEi, &sLJLm, &so9AP, &suuh6, &s4hR1, &sxNic, &sE71M, &sU9aU, &sRlzt, &s9WSb, &sVTNm, &sQBtE, &sC2l8, &sh3Aw, &sTlvR, &seuoi, &sk07b, &sprjw, &sweg8, &skh9J, &spamu, &s79zl, &svPf3)
+var mPqhC = l(&scEpF)
+var mKoCC = l(&sdpxR)
+var mc3u4 = l(&seFTu)
+var mJ6jK = l(&sVAhE, &sUlSv)
+var mxILZ = l(&s61zn, &sVJ8B, &sRLEG, &sDN1J, &s3I0r, &sGFUg, &sAe0Y)
+var mZVzs = l(&ssMgd, &sp2c6, &sSP0T, &s4Q7r)
+var mPC2J = l(&sI5EY)
+var mibkr = l(&sNDOn)
+var mvgA0 = l(&sDdKz)
+var mHc2u = l(&sjxoK, &sXpiA)
+var mBCij = l(&sW4I9)
+var mxpYy = l(&sJE5t, &sqM0d)
+var mD4YD = l(&sosW1)
+var mSdRd = l(&spEnI)
+var mcFSx = l(&s7F3c, &soM2B)
+var mHZIe = l(&shEmf)
+var mL2I3 = l(&stFmQ)
+var mUcoS = l(&ssamY, &sZp0h)
+var meezk = l(&snCl3)
+var mSSbc = l(&sAAcG)
+var m1VwX = l(&svGqD)
+var mDVIC = l(&skYxJ)
+var mo1e8 = l(&sNYe0)
+var mz3El = l(&sqM2e, &sbePu, &smGTF, &sJGGc, &saO86, &s4DSw)
+var m5DNx = l(&swCM5)
+var mgUBI = l(&saDA3, &sAq1X, &s9N8T, &sIkLN)
+var mKfar = lh(&hKfar, &sw2Oz, &sNZMs, &sdiF7, &sBaRM, &sSz6h, &shSft, &shOPY, &stTai, &syE57, &szbYr, &sWqtZ, &siuHO, &s23hp, &slLtW, &sNAwN)
+var mGgxf = l(&sekvU)
+var mXhej = l(&stJMi)
+var m8cwS = l(&sqWiz)
+var mEGse = l(&sEYKD)
+var mkL5a = l(&sP8O7, &sdEc1, &s0IOq)
+var m1Yns = l(&s0UVv, &sla74)
+var m0E6U = l(&seEuj, &szmkV)
+var mt8G6 = l(&sRUI0)
+var mVtUw = l(&shrJv, &sC0h5)
+var mhhLE = lh(&hhhLE, &sPUsO, &sPvbG, &stuZE, &sOBcb, &sf769, &sgqHI, &s5iFF, &sJQb5, &sSxdM, &svQG5)
+var msTE1 = l(&szyQx)
+var mq0rI = l(&sRSf5)
+var mrrSQ = l(&s96l5)
+var mUr20 = l(&sCztC, &sjhVT, &sfavB, &sHWDq, &shcMe, &sGs9J)
+var mxHFt = l(&sem0m)
+var mKLKI = l(&sMMVN, &sJz54, &sVa0Y, &seOcl)
+var mFa6m = l(&suKbx)
+var mj9HP = l(&sSJDZ)
+var mfXoh = l(&sWK5v)
+var mBZ61 = l(&sm8jS)
+var m40B7 = l(&stmIz, &sevSQ)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sgBAt)
+var mBkws = l(&skWCd)
+var mgzm5 = l(&s5ERv, &sPvzU, &sGVQk)
+var mrBxz = l(&sf8rB, &suCcj)
+var mhf4x = l(&sZq4o, &slfUb)
+var mnqzM = l(&s6z0f)
+var mpFcW = l(&sywig, &saDYu)
+var mlQoa = l(&sam9n)
+var mAOoe = l(&suern, &sFHrH)
+var m1tMI = l(&sZHPb)
+var mWhoH = l(&sEA8r)
+var mv1MC = l(&sJ8xR)
+var m03u4 = l(&sK5OH, &sLrLT, &smRlI, &s6YKu, &sGnd2)
+var me4Fw = l(&sU5fX)
+var muFDC = l(&sNB01, &sdAeH, &s5PXQ, &sKMtZ, &sKLDU)
+var mnakA = l(&sLpv5)
+var moYAi = l(&s7q81, &sycYH, &sTLE9)
+var mPObx = l(&smDJB)
+var mUiQj = l(&sfUuT)
+var mLMmA = l(&sQOQZ)
+var m4kgh = l(&svcYy, &s6Dog, &sRLRJ, &sYnTD, &ske0Z)
+var mpfE8 = l(&soPdu)
+var mAkfF = l(&s7t84)
+var mG0f4 = l(&snqZY)
+var menk3 = l(&sPK5Q)
+var mxk6H = l(&sBq1s)
+var mTp4B = l(&sBqPV, &sORW1)
+var mLEd1 = l(&scmgd)
+var msmai = l(&s7rNj)
+var m10QW = l(&s4qtn)
+var mETOK = l(&s8Dyh)
+var mnAUl = l(&s8vl6, &sfJtp)
+var mblnQ = l(&sUEzH)
+var mwd0K = l(&sao9m)
+var mEA0l = l(&sVDZ8)
+var m3Ru5 = l(&sTtUl)
+var ma6vy = l(&suYzi)
+var mhZI7 = l(&s3EER)
+var mQMdm = l(&stcZU)
+var mxcEB = l(&snszf)
+var mZtWV = l(&sCjmX)
+var mJ3gN = l(&sSQGo)
+var moCC5 = l(&sd1Vr)
+var mnF2M = l(&s1pFm, &sLso5)
+var mQ0jk = l(&scB6W)
+var mfci4 = l(&s0PdW, &syHp5)
+var mPQyG = l(&sU20P)
+var mp86w = l(&se0rh)
+var mXRZY = l(&sz9QV)
+var mhOZd = l(&sbLoC, &sanLK)
+var m9oXF = l(&s3wm2)
+var mMLqW = l(&sPxs6, &skIzj, &sCp6Z)
+var m8DGT = l(&sU3wj)
+var mJ9Wp = l(&sdluv, &soqEm, &sD7dl, &s5bcl, &sCFR1, &sFifo)
+var mGums = l(&sW1OF)
+var mU0Y9 = l(&sHHX0, &sfUb6, &sBEKl)
+var mBGGW = l(&sDNeu, &snmEL)
+var m1yIz = l(&sIWAt, &spXU0)
+var miXS7 = l(&sDuNQ, &sgPjV)
+var msslm = l(&szas8, &sQhAX, &sp4JM)
+var moq8d = l(&sLYM9, &sFc9h, &sBnAt)
+var m0Lcn = l(&snclp, &sgdjw)
+var mjDTD = l(&sYk2k, &sDNKV)
+var mQd9k = l(&sWN94, &sjmYJ, &sxoT9, &smtb4)
+var mKMvo = l(&sf0rg, &sMnFg)
+var mnwnp = l(&sOjxy, &sRVWY, &sSMmf)
+var mWtDN = l(&sqxfj, &snmNp)
+var mh7hy = l(&sxddd, &sGryZ, &s6G6L)
+var mp55p = l(&s1EWi, &sfTEZ)
+var mJUfX = l(&smfVj, &sHJ7D, &sSAyC)
+var mD7Tg = l(&stuaO, &sJi7h)
+var mkIXX = l(&s7MMQ, &ssagG, &sdPvC, &sBKy1)
+var m9ZrC = l(&sBHDk, &sV0u8, &sUrK6, &sosbJ, &sv4u9, &skM34)
+var mIMNm = l(&sdVT9, &skdGq, &sCDHs)
+var m00XR = l(&s5EzV, &sVWIr)
+var mFrA3 = l(&sosI6, &sFhpC, &s1MiN)
+var mmo9V = l(&sCT75, &suMDv)
+var mI2GE = l(&saX1W, &sz3vO, &s0DWv, &s55WR)
+var m42oi = l(&sw6Gh, &sfWMP)
+var mEwCD = l(&ssKgR, &ssKWq, &sobPL)
+var mygFR = l(&sriCW, &sIFGa)
+var mMian = l(&sXra1, &s4gpq, &snolu)
+var m2Fq1 = l(&ssERA, &siatq)
+var mmZWE = l(&sgiGU, &sRJNg, &szn8c)
+var mg40c = l(&s8eqX, &sbwaF)
+var m0XtX = l(&sXqWM, &s6WZa, &sPiAK, &ssyAO)
+var mX5kw = l(&slh5L, &sxeNG)
+var m233X = l(&sRyQn, &st1I9, &srgXB)
+var mQmkH = l(&sqbFJ, &sgMZc)
+var mcFDG = l(&sSaCI, &som7G)
+var m7UJp = l(&sdF30, &sfsye)
+var mhTxW = l(&sUuCz, &sfPPX)
+var mafXZ = l(&sXaSM, &sp5cC)
+var mE7uA = l(&ss2K0, &sIZhM, &sfVve)
+var mzqAo = l(&syC9G, &sRZPM)
+var m1XQc = l(&sppcw, &s2gv6, &scGbT)
+var mhSGw = l(&s5wvb, &sxHig)
+var mV188 = l(&sUyVm)
+var mwe75 = l(&so59j, &sLaYj)
+var myF6L = l(&szLul)
+var mGkT6 = l(&sRq24)
+var m5mMC = l(&sXDS9)
+var mHpCO = l(&swjoR, &seLaW)
+var mImAH = l(&sb3rv, &syWY0)
+var mo6a1 = l(&sZzRl)
+var mHL0K = l(&sOLQg, &sK3Vp)
+var ma1fa = l(&s9L3r, &synDJ)
+var maGRy = l(&sfDCp)
+var mpAs2 = l(&sekGY, &sbVjh, &sXImX, &sl1uC)
+var mHfPP = l(&sU5I4)
+var msY6L = l(&sE5z6, &s8bhc)
+var mCFfJ = l(&smIPP)
+
+var hQoNu = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 1, 4, 0, 0, 0, 0, 6, 0, 7, 2, 0,
 	5, 0, 0, 0, 3, 0, 0, 0,
 }}
-var hConstraintViolationExceptionReason = smithy.MemberHash{Seed: 129, Slots: []uint16{
+var hnOjV = smithy.MemberHash{Seed: 129, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 36, 28, 0, 0, 0, 0, 0, 0, 0,
 	3, 0, 0, 0, 0, 0, 0, 29, 0, 11, 0, 0, 0, 24, 0, 0, 30, 0, 55, 22, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0,
@@ -1575,27 +988,27 @@ var hConstraintViolationExceptionReason = smithy.MemberHash{Seed: 129, Slots: []
 	0, 0, 15, 0, 44, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50,
 	0, 18, 0, 0, 0, 45, 0, 1, 0, 0, 38, 32, 0, 0, 0, 0,
 }}
-var hCreateAccountFailureReason = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hJ082 = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	0, 0, 1, 0, 7, 0, 0, 0, 0, 0, 14, 15, 12, 13, 0, 9, 0, 0, 11, 0, 0, 0, 0, 0,
 	3, 6, 2, 10, 8, 0, 5, 4,
 }}
-var hDelegatedAdministrator = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h6d0s = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	8, 0, 0, 4, 0, 6, 0, 0, 0, 0, 0, 0, 9, 3, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0,
 	0, 0, 0, 7, 0, 5, 0, 0,
 }}
-var hEffectivePolicyType = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hLUuz = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 6, 0, 1, 13, 8, 10, 0, 0, 4, 0, 0, 0, 0, 5, 0, 0, 0, 0, 2, 0, 0, 0, 7,
 	0, 9, 11, 0, 3, 0, 0, 12,
 }}
-var hHandshakeConstraintViolationExceptionReason = smithy.MemberHash{Seed: 382, Slots: []uint16{
+var hcGP4 = smithy.MemberHash{Seed: 382, Slots: []uint16{
 	13, 12, 0, 7, 4, 0, 0, 14, 0, 0, 11, 5, 0, 0, 15, 10, 0, 0, 0, 6, 0, 3, 16, 1,
 	0, 0, 0, 0, 0, 9, 8, 2,
 }}
-var hHandshakeResourceType = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hDPfR = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	4, 0, 0, 0, 0, 0, 0, 1, 7, 0, 0, 8, 0, 6, 0, 11, 0, 9, 0, 5, 0, 0, 10, 0,
 	13, 3, 14, 0, 2, 12, 0, 15,
 }}
-var hInvalidInputExceptionReason = smithy.MemberHash{Seed: 637, Slots: []uint16{
+var h5CAM = smithy.MemberHash{Seed: 637, Slots: []uint16{
 	0, 0, 0, 13, 0, 38, 40, 0, 0, 0, 0, 0, 36, 0, 0, 0, 31, 0, 0, 32, 0, 26, 0, 0,
 	0, 14, 8, 0, 41, 0, 11, 0, 0, 27, 0, 22, 0, 10, 0, 0, 0, 37, 0, 0, 0, 29, 19, 4,
 	0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 34, 0, 21, 0, 6, 0, 16, 3, 0, 0, 15, 0, 0,
@@ -1603,2284 +1016,2284 @@ var hInvalidInputExceptionReason = smithy.MemberHash{Seed: 637, Slots: []uint16{
 	0, 20, 0, 39, 18, 0, 0, 0, 0, 0, 30, 17, 0, 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0,
 	0, 0, 0, 35, 0, 12, 23, 0,
 }}
-var hPolicyType = smithy.MemberHash{Seed: 116, Slots: []uint16{
+var hKfar = smithy.MemberHash{Seed: 116, Slots: []uint16{
 	14, 5, 0, 0, 0, 8, 0, 0, 9, 15, 0, 0, 4, 0, 3, 13, 0, 11, 6, 0, 10, 0, 2, 0,
 	0, 0, 7, 1, 0, 0, 12, 0,
 }}
-var hResponsibilityTransfer = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hhhLE = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 9, 0, 2, 6, 0, 0, 4, 7, 0, 10, 0, 0, 0, 3, 0, 0, 0, 0, 8, 0, 1, 0, 0,
 	0, 0, 0, 0, 0, 5, 0, 0,
 }}
 
-var sAcceptHandshake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptHandshake, Type: smithy.ShapeTypeOperation, Ext: &eAcceptHandshake})
-var sAttachPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachPolicy, Type: smithy.ShapeTypeOperation, Ext: &eAttachPolicy})
-var sCancelHandshake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelHandshake, Type: smithy.ShapeTypeOperation, Ext: &eCancelHandshake})
-var sCloseAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloseAccount, Type: smithy.ShapeTypeOperation, Ext: &eCloseAccount})
-var sCreateAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccount, Type: smithy.ShapeTypeOperation, Ext: &eCreateAccount})
-var sCreateGovCloudAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGovCloudAccount, Type: smithy.ShapeTypeOperation, Ext: &eCreateGovCloudAccount})
-var sCreateOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOrganization, Type: smithy.ShapeTypeOperation, Ext: &eCreateOrganization})
-var sCreateOrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOrganizationalUnit, Type: smithy.ShapeTypeOperation, Ext: &eCreateOrganizationalUnit})
-var sCreatePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePolicy, Type: smithy.ShapeTypeOperation, Ext: &eCreatePolicy})
-var sDeclineHandshake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeclineHandshake, Type: smithy.ShapeTypeOperation, Ext: &eDeclineHandshake})
-var sDeleteOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDeleteOrganization})
-var sDeleteOrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOrganizationalUnit, Type: smithy.ShapeTypeOperation, Ext: &eDeleteOrganizationalUnit})
-var sDeletePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeletePolicy})
-var sDeleteResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourcePolicy})
-var sDeregisterDelegatedAdministrator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterDelegatedAdministrator, Type: smithy.ShapeTypeOperation, Ext: &eDeregisterDelegatedAdministrator})
-var sDescribeAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccount, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAccount})
-var sDescribeCreateAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCreateAccountStatus, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCreateAccountStatus})
-var sDescribeEffectivePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEffectivePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEffectivePolicy})
-var sDescribeHandshake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHandshake, Type: smithy.ShapeTypeOperation, Ext: &eDescribeHandshake})
-var sDescribeOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganization, Type: smithy.ShapeTypeOperation, Ext: &eDescribeOrganization})
-var sDescribeOrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationalUnit, Type: smithy.ShapeTypeOperation, Ext: &eDescribeOrganizationalUnit})
-var sDescribePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDescribePolicy})
-var sDescribeResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDescribeResourcePolicy})
-var sDescribeResponsibilityTransfer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResponsibilityTransfer, Type: smithy.ShapeTypeOperation, Ext: &eDescribeResponsibilityTransfer})
-var sDetachPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDetachPolicy})
-var sDisableAWSServiceAccess = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableAWSServiceAccess, Type: smithy.ShapeTypeOperation, Ext: &eDisableAWSServiceAccess})
-var sDisablePolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisablePolicyType, Type: smithy.ShapeTypeOperation, Ext: &eDisablePolicyType})
-var sEnableAllFeatures = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableAllFeatures, Type: smithy.ShapeTypeOperation, Ext: &eEnableAllFeatures})
-var sEnableAWSServiceAccess = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableAWSServiceAccess, Type: smithy.ShapeTypeOperation, Ext: &eEnableAWSServiceAccess})
-var sEnablePolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnablePolicyType, Type: smithy.ShapeTypeOperation, Ext: &eEnablePolicyType})
-var sInviteAccountToOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInviteAccountToOrganization, Type: smithy.ShapeTypeOperation, Ext: &eInviteAccountToOrganization})
-var sInviteOrganizationToTransferResponsibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInviteOrganizationToTransferResponsibility, Type: smithy.ShapeTypeOperation, Ext: &eInviteOrganizationToTransferResponsibility})
-var sLeaveOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLeaveOrganization, Type: smithy.ShapeTypeOperation, Ext: &eLeaveOrganization})
-var sListAccounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccounts, Type: smithy.ShapeTypeOperation, Ext: &eListAccounts})
-var sListAccountsForParent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsForParent, Type: smithy.ShapeTypeOperation, Ext: &eListAccountsForParent})
-var sListAccountsWithInvalidEffectivePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsWithInvalidEffectivePolicy, Type: smithy.ShapeTypeOperation, Ext: &eListAccountsWithInvalidEffectivePolicy})
-var sListAWSServiceAccessForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAWSServiceAccessForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eListAWSServiceAccessForOrganization})
-var sListChildren = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChildren, Type: smithy.ShapeTypeOperation, Ext: &eListChildren})
-var sListCreateAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCreateAccountStatus, Type: smithy.ShapeTypeOperation, Ext: &eListCreateAccountStatus})
-var sListDelegatedAdministrators = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDelegatedAdministrators, Type: smithy.ShapeTypeOperation, Ext: &eListDelegatedAdministrators})
-var sListDelegatedServicesForAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDelegatedServicesForAccount, Type: smithy.ShapeTypeOperation, Ext: &eListDelegatedServicesForAccount})
-var sListEffectivePolicyValidationErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEffectivePolicyValidationErrors, Type: smithy.ShapeTypeOperation, Ext: &eListEffectivePolicyValidationErrors})
-var sListHandshakesForAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHandshakesForAccount, Type: smithy.ShapeTypeOperation, Ext: &eListHandshakesForAccount})
-var sListHandshakesForOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHandshakesForOrganization, Type: smithy.ShapeTypeOperation, Ext: &eListHandshakesForOrganization})
-var sListInboundResponsibilityTransfers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInboundResponsibilityTransfers, Type: smithy.ShapeTypeOperation, Ext: &eListInboundResponsibilityTransfers})
-var sListOrganizationalUnitsForParent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationalUnitsForParent, Type: smithy.ShapeTypeOperation, Ext: &eListOrganizationalUnitsForParent})
-var sListOutboundResponsibilityTransfers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOutboundResponsibilityTransfers, Type: smithy.ShapeTypeOperation, Ext: &eListOutboundResponsibilityTransfers})
-var sListParents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListParents, Type: smithy.ShapeTypeOperation, Ext: &eListParents})
-var sListPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicies, Type: smithy.ShapeTypeOperation, Ext: &eListPolicies})
-var sListPoliciesForTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPoliciesForTarget, Type: smithy.ShapeTypeOperation, Ext: &eListPoliciesForTarget})
-var sListRoots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoots, Type: smithy.ShapeTypeOperation, Ext: &eListRoots})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTargetsForPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTargetsForPolicy, Type: smithy.ShapeTypeOperation, Ext: &eListTargetsForPolicy})
-var sMoveAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMoveAccount, Type: smithy.ShapeTypeOperation, Ext: &eMoveAccount})
-var sPutResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutResourcePolicy})
-var sRegisterDelegatedAdministrator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDelegatedAdministrator, Type: smithy.ShapeTypeOperation, Ext: &eRegisterDelegatedAdministrator})
-var sRemoveAccountFromOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveAccountFromOrganization, Type: smithy.ShapeTypeOperation, Ext: &eRemoveAccountFromOrganization})
-var sResendOneTimePasscode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResendOneTimePasscode, Type: smithy.ShapeTypeOperation, Ext: &eResendOneTimePasscode})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTerminateResponsibilityTransfer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateResponsibilityTransfer, Type: smithy.ShapeTypeOperation, Ext: &eTerminateResponsibilityTransfer})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateOrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOrganizationalUnit, Type: smithy.ShapeTypeOperation, Ext: &eUpdateOrganizationalUnit})
-var sUpdatePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePolicy, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePolicy})
-var sUpdateResponsibilityTransfer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResponsibilityTransfer, Type: smithy.ShapeTypeOperation, Ext: &eUpdateResponsibilityTransfer})
-var s_AWSOrganizationsV20161128 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSOrganizationsV20161128, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_AWSOrganizationsV20161128})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAccessDeniedForDependencyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedForDependencyException, Members: &mAccessDeniedForDependencyException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedForDependencyException})
-var sAccessDeniedForDependencyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedForDependencyException_Message})
-var sAccessDeniedForDependencyException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iAccessDeniedForDependencyExceptionReason, Members: &mAccessDeniedForDependencyExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedForDependencyException_Reason})
-var sAccessDeniedForDependencyExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedForDependencyExceptionReason, Members: &mAccessDeniedForDependencyExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedForDependencyExceptionReason})
-var sAccessDeniedForDependencyExceptionReason_ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedForDependencyExceptionReason_ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE})
-var sAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccount, Members: &mAccount, Type: smithy.ShapeTypeStructure, Ext: &eAccount})
-var sAccount_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eAccount_Id})
-var sAccount_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_AccountArn, Type: smithy.ShapeTypeString, Ext: &eAccount_Arn})
-var sAccount_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_Email, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eAccount_Email})
-var sAccount_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AccountName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eAccount_Name})
-var sAccount_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAccountStatus, Members: &mAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eAccount_Status})
-var sAccount_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iAccountState, Members: &mAccountState, Type: smithy.ShapeTypeEnum, Ext: &eAccount_State})
-var sAccount_Paths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Paths", ID: &i_Paths, Members: &m_Paths, Type: smithy.ShapeTypeList, Ext: &eAccount_Paths})
-var sAccount_JoinedMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JoinedMethod", ID: &iAccountJoinedMethod, Members: &mAccountJoinedMethod, Type: smithy.ShapeTypeEnum, Ext: &eAccount_JoinedMethod})
-var sAccount_JoinedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JoinedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAccount_JoinedTimestamp})
-var sAccountAlreadyClosedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountAlreadyClosedException, Members: &mAccountAlreadyClosedException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eAccountAlreadyClosedException})
-var sAccountAlreadyClosedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccountAlreadyClosedException_Message})
-var sAccountAlreadyRegisteredException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountAlreadyRegisteredException, Members: &mAccountAlreadyRegisteredException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eAccountAlreadyRegisteredException})
-var sAccountAlreadyRegisteredException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccountAlreadyRegisteredException_Message})
-var s_AccountArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountArn, Type: smithy.ShapeTypeString, Ext: &e_AccountArn})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var sAccountJoinedMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountJoinedMethod, Members: &mAccountJoinedMethod, Type: smithy.ShapeTypeEnum, Ext: &eAccountJoinedMethod})
-var sAccountJoinedMethod_INVITED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVITED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountJoinedMethod_INVITED})
-var sAccountJoinedMethod_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountJoinedMethod_CREATED})
-var s_AccountName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountName, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_AccountName})
-var sAccountNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountNotFoundException, Members: &mAccountNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eAccountNotFoundException})
-var sAccountNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccountNotFoundException_Message})
-var sAccountNotRegisteredException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountNotRegisteredException, Members: &mAccountNotRegisteredException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eAccountNotRegisteredException})
-var sAccountNotRegisteredException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccountNotRegisteredException_Message})
-var sAccountOwnerNotVerifiedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountOwnerNotVerifiedException, Members: &mAccountOwnerNotVerifiedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAccountOwnerNotVerifiedException})
-var sAccountOwnerNotVerifiedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccountOwnerNotVerifiedException_Message})
-var s_Accounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Accounts, Members: &m_Accounts, Type: smithy.ShapeTypeList, Ext: &e_Accounts})
-var s_Accounts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccount, Members: &mAccount, Type: smithy.ShapeTypeStructure, Ext: &e_Accounts_member})
-var sAccountState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountState, Members: &mAccountState, Type: smithy.ShapeTypeEnum, Ext: &eAccountState})
-var sAccountState_PENDING_ACTIVATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_ACTIVATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountState_PENDING_ACTIVATION})
-var sAccountState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountState_ACTIVE})
-var sAccountState_SUSPENDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSPENDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountState_SUSPENDED})
-var sAccountState_PENDING_CLOSURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CLOSURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountState_PENDING_CLOSURE})
-var sAccountState_CLOSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountState_CLOSED})
-var sAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountStatus, Members: &mAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eAccountStatus})
-var sAccountStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountStatus_ACTIVE})
-var sAccountStatus_SUSPENDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSPENDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountStatus_SUSPENDED})
-var sAccountStatus_PENDING_CLOSURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CLOSURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountStatus_PENDING_CLOSURE})
-var sActionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionType, Members: &mActionType, Type: smithy.ShapeTypeEnum, Ext: &eActionType})
-var sActionType_INVITE_ACCOUNT_TO_ORGANIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVITE_ACCOUNT_TO_ORGANIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_INVITE_ACCOUNT_TO_ORGANIZATION})
-var sActionType_ENABLE_ALL_FEATURES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLE_ALL_FEATURES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_ENABLE_ALL_FEATURES})
-var sActionType_APPROVE_ALL_FEATURES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPROVE_ALL_FEATURES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_APPROVE_ALL_FEATURES})
-var sActionType_ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE})
-var sActionType_TRANSFER_RESPONSIBILITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFER_RESPONSIBILITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_TRANSFER_RESPONSIBILITY})
-var sAlreadyInOrganizationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlreadyInOrganizationException, Members: &mAlreadyInOrganizationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eAlreadyInOrganizationException})
-var sAlreadyInOrganizationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAlreadyInOrganizationException_Message})
-var s_AwsManagedPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsManagedPolicy, Type: smithy.ShapeTypeBoolean, Ext: &e_AwsManagedPolicy})
-var sAWSOrganizationsNotInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAWSOrganizationsNotInUseException, Members: &mAWSOrganizationsNotInUseException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eAWSOrganizationsNotInUseException})
-var sAWSOrganizationsNotInUseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAWSOrganizationsNotInUseException_Message})
-var sChild = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChild, Members: &mChild, Type: smithy.ShapeTypeStructure, Ext: &eChild})
-var sChild_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ChildId, Type: smithy.ShapeTypeString, Ext: &eChild_Id})
-var sChild_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iChildType, Members: &mChildType, Type: smithy.ShapeTypeEnum, Ext: &eChild_Type})
-var s_ChildId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChildId, Type: smithy.ShapeTypeString, Ext: &e_ChildId})
-var sChildNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChildNotFoundException, Members: &mChildNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eChildNotFoundException})
-var sChildNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eChildNotFoundException_Message})
-var s_Children = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Children, Members: &m_Children, Type: smithy.ShapeTypeList, Ext: &e_Children})
-var s_Children_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChild, Members: &mChild, Type: smithy.ShapeTypeStructure, Ext: &e_Children_member})
-var sChildType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChildType, Members: &mChildType, Type: smithy.ShapeTypeEnum, Ext: &eChildType})
-var sChildType_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChildType_ACCOUNT})
-var sChildType_ORGANIZATIONAL_UNIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATIONAL_UNIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChildType_ORGANIZATIONAL_UNIT})
-var sConcurrentModificationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConcurrentModificationException, Members: &mConcurrentModificationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eConcurrentModificationException})
-var sConcurrentModificationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eConcurrentModificationException_Message})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConstraintViolationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConstraintViolationException, Members: &mConstraintViolationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationException})
-var sConstraintViolationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eConstraintViolationException_Message})
-var sConstraintViolationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iConstraintViolationExceptionReason, Members: &mConstraintViolationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eConstraintViolationException_Reason})
-var sConstraintViolationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConstraintViolationExceptionReason, Members: &mConstraintViolationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eConstraintViolationExceptionReason})
-var sConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_NUMBER_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HANDSHAKE_RATE_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_OU_NUMBER_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OU_NUMBER_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_OU_NUMBER_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_OU_DEPTH_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OU_DEPTH_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_OU_DEPTH_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_POLICY_NUMBER_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POLICY_NUMBER_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_POLICY_NUMBER_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_POLICY_CONTENT_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POLICY_CONTENT_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_POLICY_CONTENT_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_ORGANIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_CANNOT_LEAVE_ORGANIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_ORGANIZATION})
-var sConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_EULA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_CANNOT_LEAVE_WITHOUT_EULA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_EULA})
-var sConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION})
-var sConstraintViolationExceptionReason_MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED})
-var sConstraintViolationExceptionReason_MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED})
-var sConstraintViolationExceptionReason_ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE})
-var sConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_CONTACT_INFO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MASTER_ACCOUNT_MISSING_CONTACT_INFO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_CONTACT_INFO})
-var sConstraintViolationExceptionReason_MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED})
-var sConstraintViolationExceptionReason_ORGANIZATION_NOT_IN_ALL_FEATURES_MODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION_NOT_IN_ALL_FEATURES_MODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ORGANIZATION_NOT_IN_ALL_FEATURES_MODE})
-var sConstraintViolationExceptionReason_CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION})
-var sConstraintViolationExceptionReason_EMAIL_VERIFICATION_CODE_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL_VERIFICATION_CODE_EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_EMAIL_VERIFICATION_CODE_EXPIRED})
-var sConstraintViolationExceptionReason_WAIT_PERIOD_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAIT_PERIOD_ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_WAIT_PERIOD_ACTIVE})
-var sConstraintViolationExceptionReason_MAX_TAG_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX_TAG_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_MAX_TAG_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_TAG_POLICY_VIOLATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAG_POLICY_VIOLATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_TAG_POLICY_VIOLATION})
-var sConstraintViolationExceptionReason_MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR})
-var sConstraintViolationExceptionReason_CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG})
-var sConstraintViolationExceptionReason_DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE})
-var sConstraintViolationExceptionReason_POLICY_TYPE_ENABLED_FOR_THIS_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POLICY_TYPE_ENABLED_FOR_THIS_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_POLICY_TYPE_ENABLED_FOR_THIS_SERVICE})
-var sConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE})
-var sConstraintViolationExceptionReason_CANNOT_CLOSE_MANAGEMENT_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_CLOSE_MANAGEMENT_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_CANNOT_CLOSE_MANAGEMENT_ACCOUNT})
-var sConstraintViolationExceptionReason_CLOSE_ACCOUNT_QUOTA_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSE_ACCOUNT_QUOTA_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_CLOSE_ACCOUNT_QUOTA_EXCEEDED})
-var sConstraintViolationExceptionReason_CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_SERVICE_ACCESS_NOT_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_ACCESS_NOT_ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_SERVICE_ACCESS_NOT_ENABLED})
-var sConstraintViolationExceptionReason_INVALID_PAYMENT_INSTRUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PAYMENT_INSTRUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_INVALID_PAYMENT_INSTRUMENT})
-var sConstraintViolationExceptionReason_ACCOUNT_CREATION_NOT_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_CREATION_NOT_COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ACCOUNT_CREATION_NOT_COMPLETE})
-var sConstraintViolationExceptionReason_CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR})
-var sConstraintViolationExceptionReason_ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION})
-var sConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION})
-var sConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION})
-var sConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION})
-var sConstraintViolationExceptionReason_ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS})
-var sConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS})
-var sConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS})
-var sConstraintViolationExceptionReason_UNSUPPORTED_PRICING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_PRICING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_UNSUPPORTED_PRICING})
-var sConstraintViolationExceptionReason_UNMET_BILLING_PREREQUISITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNMET_BILLING_PREREQUISITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_UNMET_BILLING_PREREQUISITE})
-var sConstraintViolationExceptionReason_ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY})
-var sConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED})
-var sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_NOT_APPLICABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_TIME_PASSCODE_NOT_APPLICABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ONE_TIME_PASSCODE_NOT_APPLICABLE})
-var sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED})
-var sConstraintViolationExceptionReason_INVALID_RESOURCE_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_RESOURCE_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_INVALID_RESOURCE_STATE})
-var sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_TIME_PASSCODE_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ONE_TIME_PASSCODE_REQUIRED})
-var sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_TIME_PASSCODE_INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ONE_TIME_PASSCODE_INVALID})
-var sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_TIME_PASSCODE_EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ONE_TIME_PASSCODE_EXPIRED})
-var sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConstraintViolationExceptionReason_ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED})
-var sCreateAccountFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountFailureReason, Members: &mCreateAccountFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eCreateAccountFailureReason})
-var sCreateAccountFailureReason_ACCOUNT_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_ACCOUNT_LIMIT_EXCEEDED})
-var sCreateAccountFailureReason_EMAIL_ALREADY_EXISTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL_ALREADY_EXISTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_EMAIL_ALREADY_EXISTS})
-var sCreateAccountFailureReason_INVALID_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_INVALID_ADDRESS})
-var sCreateAccountFailureReason_INVALID_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_INVALID_EMAIL})
-var sCreateAccountFailureReason_CONCURRENT_ACCOUNT_MODIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONCURRENT_ACCOUNT_MODIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_CONCURRENT_ACCOUNT_MODIFICATION})
-var sCreateAccountFailureReason_INTERNAL_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_INTERNAL_FAILURE})
-var sCreateAccountFailureReason_GOVCLOUD_ACCOUNT_ALREADY_EXISTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GOVCLOUD_ACCOUNT_ALREADY_EXISTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_GOVCLOUD_ACCOUNT_ALREADY_EXISTS})
-var sCreateAccountFailureReason_MISSING_BUSINESS_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING_BUSINESS_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_MISSING_BUSINESS_VALIDATION})
-var sCreateAccountFailureReason_FAILED_BUSINESS_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_BUSINESS_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_FAILED_BUSINESS_VALIDATION})
-var sCreateAccountFailureReason_PENDING_BUSINESS_VALIDATIONv = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_BUSINESS_VALIDATIONv", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_PENDING_BUSINESS_VALIDATIONv})
-var sCreateAccountFailureReason_INVALID_IDENTITY_FOR_BUSINESS_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_IDENTITY_FOR_BUSINESS_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_INVALID_IDENTITY_FOR_BUSINESS_VALIDATION})
-var sCreateAccountFailureReason_UNKNOWN_BUSINESS_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_BUSINESS_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_UNKNOWN_BUSINESS_VALIDATION})
-var sCreateAccountFailureReason_MISSING_PAYMENT_INSTRUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING_PAYMENT_INSTRUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_MISSING_PAYMENT_INSTRUMENT})
-var sCreateAccountFailureReason_INVALID_PAYMENT_INSTRUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PAYMENT_INSTRUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_INVALID_PAYMENT_INSTRUMENT})
-var sCreateAccountFailureReason_UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountFailureReason_UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED})
-var s_CreateAccountName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateAccountName, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_CreateAccountName})
-var s_CreateAccountRequestId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateAccountRequestId, Type: smithy.ShapeTypeString, Ext: &e_CreateAccountRequestId})
-var sCreateAccountState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountState, Members: &mCreateAccountState, Type: smithy.ShapeTypeEnum, Ext: &eCreateAccountState})
-var sCreateAccountState_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountState_IN_PROGRESS})
-var sCreateAccountState_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountState_SUCCEEDED})
-var sCreateAccountState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountState_FAILED})
-var s_CreateAccountStates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateAccountStates, Members: &m_CreateAccountStates, Type: smithy.ShapeTypeList, Ext: &e_CreateAccountStates})
-var s_CreateAccountStates_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCreateAccountState, Members: &mCreateAccountState, Type: smithy.ShapeTypeEnum, Ext: &e_CreateAccountStates_member})
-var sCreateAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountStatus, Members: &mCreateAccountStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountStatus})
-var sCreateAccountStatus_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CreateAccountRequestId, Type: smithy.ShapeTypeString, Ext: &eCreateAccountStatus_Id})
-var sCreateAccountStatus_AccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountName", ID: &i_CreateAccountName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateAccountStatus_AccountName})
-var sCreateAccountStatus_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCreateAccountState, Members: &mCreateAccountState, Type: smithy.ShapeTypeEnum, Ext: &eCreateAccountStatus_State})
-var sCreateAccountStatus_RequestedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateAccountStatus_RequestedTimestamp})
-var sCreateAccountStatus_CompletedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateAccountStatus_CompletedTimestamp})
-var sCreateAccountStatus_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCreateAccountStatus_AccountId})
-var sCreateAccountStatus_GovCloudAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GovCloudAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCreateAccountStatus_GovCloudAccountId})
-var sCreateAccountStatus_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &iCreateAccountFailureReason, Members: &mCreateAccountFailureReason, Type: smithy.ShapeTypeEnum, Ext: &eCreateAccountStatus_FailureReason})
-var s_CreateAccountStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateAccountStatuses, Members: &m_CreateAccountStatuses, Type: smithy.ShapeTypeList, Ext: &e_CreateAccountStatuses})
-var s_CreateAccountStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCreateAccountStatus, Members: &mCreateAccountStatus, Type: smithy.ShapeTypeStructure, Ext: &e_CreateAccountStatuses_member})
-var sCreateAccountStatusNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountStatusNotFoundException, Members: &mCreateAccountStatusNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountStatusNotFoundException})
-var sCreateAccountStatusNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eCreateAccountStatusNotFoundException_Message})
-var sDelegatedAdministrator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDelegatedAdministrator, Members: &mDelegatedAdministrator, Type: smithy.ShapeTypeStructure, Ext: &eDelegatedAdministrator})
-var sDelegatedAdministrator_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDelegatedAdministrator_Id})
-var sDelegatedAdministrator_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_AccountArn, Type: smithy.ShapeTypeString, Ext: &eDelegatedAdministrator_Arn})
-var sDelegatedAdministrator_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_Email, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eDelegatedAdministrator_Email})
-var sDelegatedAdministrator_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AccountName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eDelegatedAdministrator_Name})
-var sDelegatedAdministrator_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAccountStatus, Members: &mAccountStatus, Type: smithy.ShapeTypeEnum, Ext: &eDelegatedAdministrator_Status})
-var sDelegatedAdministrator_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iAccountState, Members: &mAccountState, Type: smithy.ShapeTypeEnum, Ext: &eDelegatedAdministrator_State})
-var sDelegatedAdministrator_JoinedMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JoinedMethod", ID: &iAccountJoinedMethod, Members: &mAccountJoinedMethod, Type: smithy.ShapeTypeEnum, Ext: &eDelegatedAdministrator_JoinedMethod})
-var sDelegatedAdministrator_JoinedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JoinedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDelegatedAdministrator_JoinedTimestamp})
-var sDelegatedAdministrator_DelegationEnabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DelegationEnabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDelegatedAdministrator_DelegationEnabledDate})
-var s_DelegatedAdministrators = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DelegatedAdministrators, Members: &m_DelegatedAdministrators, Type: smithy.ShapeTypeList, Ext: &e_DelegatedAdministrators})
-var s_DelegatedAdministrators_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDelegatedAdministrator, Members: &mDelegatedAdministrator, Type: smithy.ShapeTypeStructure, Ext: &e_DelegatedAdministrators_member})
-var sDelegatedService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDelegatedService, Members: &mDelegatedService, Type: smithy.ShapeTypeStructure, Ext: &eDelegatedService})
-var sDelegatedService_ServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServicePrincipal", ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &eDelegatedService_ServicePrincipal})
-var sDelegatedService_DelegationEnabledDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DelegationEnabledDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDelegatedService_DelegationEnabledDate})
-var s_DelegatedServices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DelegatedServices, Members: &m_DelegatedServices, Type: smithy.ShapeTypeList, Ext: &e_DelegatedServices})
-var s_DelegatedServices_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDelegatedService, Members: &mDelegatedService, Type: smithy.ShapeTypeStructure, Ext: &e_DelegatedServices_member})
-var sDestinationParentNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestinationParentNotFoundException, Members: &mDestinationParentNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eDestinationParentNotFoundException})
-var sDestinationParentNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDestinationParentNotFoundException_Message})
-var sDuplicateAccountException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicateAccountException, Members: &mDuplicateAccountException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eDuplicateAccountException})
-var sDuplicateAccountException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDuplicateAccountException_Message})
-var sDuplicateHandshakeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicateHandshakeException, Members: &mDuplicateHandshakeException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eDuplicateHandshakeException})
-var sDuplicateHandshakeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDuplicateHandshakeException_Message})
-var sDuplicateOrganizationalUnitException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicateOrganizationalUnitException, Members: &mDuplicateOrganizationalUnitException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eDuplicateOrganizationalUnitException})
-var sDuplicateOrganizationalUnitException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDuplicateOrganizationalUnitException_Message})
-var sDuplicatePolicyAttachmentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicatePolicyAttachmentException, Members: &mDuplicatePolicyAttachmentException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eDuplicatePolicyAttachmentException})
-var sDuplicatePolicyAttachmentException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDuplicatePolicyAttachmentException_Message})
-var sDuplicatePolicyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuplicatePolicyException, Members: &mDuplicatePolicyException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eDuplicatePolicyException})
-var sDuplicatePolicyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eDuplicatePolicyException_Message})
-var sEffectivePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEffectivePolicy, Members: &mEffectivePolicy, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicy})
-var sEffectivePolicy_PolicyContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyContent", ID: &i_PolicyContent, Type: smithy.ShapeTypeString, Ext: &eEffectivePolicy_PolicyContent})
-var sEffectivePolicy_LastUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEffectivePolicy_LastUpdatedTimestamp})
-var sEffectivePolicy_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetId", ID: &i_PolicyTargetId, Type: smithy.ShapeTypeString, Ext: &eEffectivePolicy_TargetId})
-var sEffectivePolicy_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iEffectivePolicyType, Members: &mEffectivePolicyType, Type: smithy.ShapeTypeEnum, Ext: &eEffectivePolicy_PolicyType})
-var sEffectivePolicyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEffectivePolicyNotFoundException, Members: &mEffectivePolicyNotFoundException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyNotFoundException})
-var sEffectivePolicyNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eEffectivePolicyNotFoundException_Message})
-var sEffectivePolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEffectivePolicyType, Members: &mEffectivePolicyType, Type: smithy.ShapeTypeEnum, Ext: &eEffectivePolicyType})
-var sEffectivePolicyType_TAG_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAG_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_TAG_POLICY})
-var sEffectivePolicyType_BACKUP_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BACKUP_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_BACKUP_POLICY})
-var sEffectivePolicyType_AISERVICES_OPT_OUT_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AISERVICES_OPT_OUT_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_AISERVICES_OPT_OUT_POLICY})
-var sEffectivePolicyType_CHATBOT_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHATBOT_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_CHATBOT_POLICY})
-var sEffectivePolicyType_DECLARATIVE_POLICY_EC2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DECLARATIVE_POLICY_EC2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_DECLARATIVE_POLICY_EC2})
-var sEffectivePolicyType_SECURITYHUB_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITYHUB_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_SECURITYHUB_POLICY})
-var sEffectivePolicyType_SECURITYHUB_CSPM_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITYHUB_CSPM_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_SECURITYHUB_CSPM_POLICY})
-var sEffectivePolicyType_INSPECTOR_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSPECTOR_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_INSPECTOR_POLICY})
-var sEffectivePolicyType_UPGRADE_ROLLOUT_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPGRADE_ROLLOUT_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_UPGRADE_ROLLOUT_POLICY})
-var sEffectivePolicyType_BEDROCK_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEDROCK_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_BEDROCK_POLICY})
-var sEffectivePolicyType_S3_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_S3_POLICY})
-var sEffectivePolicyType_NETWORK_SECURITY_DIRECTOR_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NETWORK_SECURITY_DIRECTOR_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_NETWORK_SECURITY_DIRECTOR_POLICY})
-var sEffectivePolicyType_GUARDDUTY_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GUARDDUTY_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyType_GUARDDUTY_POLICY})
-var sEffectivePolicyValidationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEffectivePolicyValidationError, Members: &mEffectivePolicyValidationError, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyValidationError})
-var sEffectivePolicyValidationError_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eEffectivePolicyValidationError_ErrorCode})
-var sEffectivePolicyValidationError_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eEffectivePolicyValidationError_ErrorMessage})
-var sEffectivePolicyValidationError_PathToError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PathToError", ID: &i_PathToError, Type: smithy.ShapeTypeString, Ext: &eEffectivePolicyValidationError_PathToError})
-var sEffectivePolicyValidationError_ContributingPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContributingPolicies", ID: &i_PolicyIds, Members: &m_PolicyIds, Type: smithy.ShapeTypeList, Ext: &eEffectivePolicyValidationError_ContributingPolicies})
-var s_EffectivePolicyValidationErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EffectivePolicyValidationErrors, Members: &m_EffectivePolicyValidationErrors, Type: smithy.ShapeTypeList, Ext: &e_EffectivePolicyValidationErrors})
-var s_EffectivePolicyValidationErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEffectivePolicyValidationError, Members: &mEffectivePolicyValidationError, Type: smithy.ShapeTypeStructure, Ext: &e_EffectivePolicyValidationErrors_member})
-var s_Email = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Email, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_Email})
-var sEnabledServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnabledServicePrincipal, Members: &mEnabledServicePrincipal, Type: smithy.ShapeTypeStructure, Ext: &eEnabledServicePrincipal})
-var sEnabledServicePrincipal_ServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServicePrincipal", ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &eEnabledServicePrincipal_ServicePrincipal})
-var sEnabledServicePrincipal_DateEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DateEnabled", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnabledServicePrincipal_DateEnabled})
-var s_EnabledServicePrincipals = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnabledServicePrincipals, Members: &m_EnabledServicePrincipals, Type: smithy.ShapeTypeList, Ext: &e_EnabledServicePrincipals})
-var s_EnabledServicePrincipals_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnabledServicePrincipal, Members: &mEnabledServicePrincipal, Type: smithy.ShapeTypeStructure, Ext: &e_EnabledServicePrincipals_member})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var s_ExceptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionType, Type: smithy.ShapeTypeString, Ext: &e_ExceptionType})
-var sFinalizingOrganizationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFinalizingOrganizationException, Members: &mFinalizingOrganizationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eFinalizingOrganizationException})
-var sFinalizingOrganizationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eFinalizingOrganizationException_Message})
-var s_GenericArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GenericArn, Type: smithy.ShapeTypeString, Ext: &e_GenericArn})
-var sHandshake = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshake, Members: &mHandshake, Type: smithy.ShapeTypeStructure, Ext: &eHandshake})
-var sHandshake_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_HandshakeId, Type: smithy.ShapeTypeString, Ext: &eHandshake_Id})
-var sHandshake_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_HandshakeArn, Type: smithy.ShapeTypeString, Ext: &eHandshake_Arn})
-var sHandshake_Parties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parties", ID: &i_HandshakeParties, Members: &m_HandshakeParties, Type: smithy.ShapeTypeList, Ext: &eHandshake_Parties})
-var sHandshake_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iHandshakeState, Members: &mHandshakeState, Type: smithy.ShapeTypeEnum, Ext: &eHandshake_State})
-var sHandshake_RequestedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestedTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eHandshake_RequestedTimestamp})
-var sHandshake_ExpirationTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eHandshake_ExpirationTimestamp})
-var sHandshake_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iActionType, Members: &mActionType, Type: smithy.ShapeTypeEnum, Ext: &eHandshake_Action})
-var sHandshake_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i_HandshakeResources, Members: &m_HandshakeResources, Type: smithy.ShapeTypeList, Ext: &eHandshake_Resources})
-var sHandshakeAlreadyInStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakeAlreadyInStateException, Members: &mHandshakeAlreadyInStateException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeAlreadyInStateException})
-var sHandshakeAlreadyInStateException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eHandshakeAlreadyInStateException_Message})
-var s_HandshakeArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HandshakeArn, Type: smithy.ShapeTypeString, Ext: &e_HandshakeArn})
-var sHandshakeConstraintViolationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakeConstraintViolationException, Members: &mHandshakeConstraintViolationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationException})
-var sHandshakeConstraintViolationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eHandshakeConstraintViolationException_Message})
-var sHandshakeConstraintViolationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iHandshakeConstraintViolationExceptionReason, Members: &mHandshakeConstraintViolationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eHandshakeConstraintViolationException_Reason})
-var sHandshakeConstraintViolationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakeConstraintViolationExceptionReason, Members: &mHandshakeConstraintViolationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eHandshakeConstraintViolationExceptionReason})
-var sHandshakeConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT_NUMBER_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED})
-var sHandshakeConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HANDSHAKE_RATE_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED})
-var sHandshakeConstraintViolationExceptionReason_ALREADY_IN_AN_ORGANIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALREADY_IN_AN_ORGANIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_ALREADY_IN_AN_ORGANIZATION})
-var sHandshakeConstraintViolationExceptionReason_ORGANIZATION_ALREADY_HAS_ALL_FEATURES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION_ALREADY_HAS_ALL_FEATURES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_ORGANIZATION_ALREADY_HAS_ALL_FEATURES})
-var sHandshakeConstraintViolationExceptionReason_ORGANIZATION_IS_ALREADY_PENDING_ALL_FEATURES_MIGRATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION_IS_ALREADY_PENDING_ALL_FEATURES_MIGRATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_ORGANIZATION_IS_ALREADY_PENDING_ALL_FEATURES_MIGRATION})
-var sHandshakeConstraintViolationExceptionReason_INVITE_DISABLED_DURING_ENABLE_ALL_FEATURES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVITE_DISABLED_DURING_ENABLE_ALL_FEATURES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_INVITE_DISABLED_DURING_ENABLE_ALL_FEATURES})
-var sHandshakeConstraintViolationExceptionReason_PAYMENT_INSTRUMENT_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAYMENT_INSTRUMENT_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_PAYMENT_INSTRUMENT_REQUIRED})
-var sHandshakeConstraintViolationExceptionReason_ORGANIZATION_FROM_DIFFERENT_SELLER_OF_RECORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION_FROM_DIFFERENT_SELLER_OF_RECORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_ORGANIZATION_FROM_DIFFERENT_SELLER_OF_RECORD})
-var sHandshakeConstraintViolationExceptionReason_ORGANIZATION_MEMBERSHIP_CHANGE_RATE_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION_MEMBERSHIP_CHANGE_RATE_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_ORGANIZATION_MEMBERSHIP_CHANGE_RATE_LIMIT_EXCEEDED})
-var sHandshakeConstraintViolationExceptionReason_MANAGEMENT_ACCOUNT_EMAIL_NOT_VERIFIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGEMENT_ACCOUNT_EMAIL_NOT_VERIFIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_MANAGEMENT_ACCOUNT_EMAIL_NOT_VERIFIED})
-var sHandshakeConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_ALREADY_EXISTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESPONSIBILITY_TRANSFER_ALREADY_EXISTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_ALREADY_EXISTS})
-var sHandshakeConstraintViolationExceptionReason_SOURCE_AND_TARGET_CANNOT_MATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE_AND_TARGET_CANNOT_MATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_SOURCE_AND_TARGET_CANNOT_MATCH})
-var sHandshakeConstraintViolationExceptionReason_UNUSED_PREPAYMENT_BALANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNUSED_PREPAYMENT_BALANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_UNUSED_PREPAYMENT_BALANCE})
-var sHandshakeConstraintViolationExceptionReason_LEGACY_PERMISSIONS_STILL_IN_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LEGACY_PERMISSIONS_STILL_IN_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_LEGACY_PERMISSIONS_STILL_IN_USE})
-var sHandshakeConstraintViolationExceptionReason_PAST_DUE_INVOICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAST_DUE_INVOICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_PAST_DUE_INVOICE})
-var sHandshakeConstraintViolationExceptionReason_TARGET_ACCOUNT_VALIDATION_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TARGET_ACCOUNT_VALIDATION_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeConstraintViolationExceptionReason_TARGET_ACCOUNT_VALIDATION_FAILURE})
-var sHandshakeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakeFilter, Members: &mHandshakeFilter, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeFilter})
-var sHandshakeFilter_ActionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionType", ID: &iActionType, Members: &mActionType, Type: smithy.ShapeTypeEnum, Ext: &eHandshakeFilter_ActionType})
-var sHandshakeFilter_ParentHandshakeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentHandshakeId", ID: &i_HandshakeId, Type: smithy.ShapeTypeString, Ext: &eHandshakeFilter_ParentHandshakeId})
-var s_HandshakeId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HandshakeId, Type: smithy.ShapeTypeString, Ext: &e_HandshakeId})
-var s_HandshakeNotes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HandshakeNotes, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_HandshakeNotes})
-var sHandshakeNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakeNotFoundException, Members: &mHandshakeNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeNotFoundException})
-var sHandshakeNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eHandshakeNotFoundException_Message})
-var s_HandshakeParties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HandshakeParties, Members: &m_HandshakeParties, Type: smithy.ShapeTypeList, Ext: &e_HandshakeParties})
-var s_HandshakeParties_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHandshakeParty, Members: &mHandshakeParty, Type: smithy.ShapeTypeStructure, Ext: &e_HandshakeParties_member})
-var sHandshakeParty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakeParty, Members: &mHandshakeParty, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeParty})
-var sHandshakeParty_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_HandshakePartyId, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eHandshakeParty_Id})
-var sHandshakeParty_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iHandshakePartyType, Members: &mHandshakePartyType, Type: smithy.ShapeTypeEnum, Ext: &eHandshakeParty_Type})
-var s_HandshakePartyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HandshakePartyId, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_HandshakePartyId})
-var sHandshakePartyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakePartyType, Members: &mHandshakePartyType, Type: smithy.ShapeTypeEnum, Ext: &eHandshakePartyType})
-var sHandshakePartyType_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakePartyType_ACCOUNT})
-var sHandshakePartyType_ORGANIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakePartyType_ORGANIZATION})
-var sHandshakePartyType_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakePartyType_EMAIL})
-var sHandshakeResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakeResource, Members: &mHandshakeResource, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResource})
-var sHandshakeResource_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_HandshakeResourceValue, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eHandshakeResource_Value})
-var sHandshakeResource_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iHandshakeResourceType, Members: &mHandshakeResourceType, Type: smithy.ShapeTypeEnum, Ext: &eHandshakeResource_Type})
-var sHandshakeResource_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i_HandshakeResources, Type: smithy.ShapeTypeList, Ext: &eHandshakeResource_Resources})
-var s_HandshakeResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HandshakeResources, Members: &m_HandshakeResources, Type: smithy.ShapeTypeList, Ext: &e_HandshakeResources})
-var s_HandshakeResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHandshakeResource, Members: &mHandshakeResource, Type: smithy.ShapeTypeStructure, Ext: &e_HandshakeResources_member})
-var sHandshakeResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakeResourceType, Members: &mHandshakeResourceType, Type: smithy.ShapeTypeEnum, Ext: &eHandshakeResourceType})
-var sHandshakeResourceType_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_ACCOUNT})
-var sHandshakeResourceType_ORGANIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_ORGANIZATION})
-var sHandshakeResourceType_ORGANIZATION_FEATURE_SET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATION_FEATURE_SET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_ORGANIZATION_FEATURE_SET})
-var sHandshakeResourceType_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_EMAIL})
-var sHandshakeResourceType_MASTER_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MASTER_EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_MASTER_EMAIL})
-var sHandshakeResourceType_MASTER_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MASTER_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_MASTER_NAME})
-var sHandshakeResourceType_NOTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_NOTES})
-var sHandshakeResourceType_PARENT_HANDSHAKE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARENT_HANDSHAKE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_PARENT_HANDSHAKE})
-var sHandshakeResourceType_RESPONSIBILITY_TRANSFER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESPONSIBILITY_TRANSFER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_RESPONSIBILITY_TRANSFER})
-var sHandshakeResourceType_TRANSFER_START_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFER_START_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_TRANSFER_START_TIMESTAMP})
-var sHandshakeResourceType_TRANSFER_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSFER_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_TRANSFER_TYPE})
-var sHandshakeResourceType_MANAGEMENT_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGEMENT_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_MANAGEMENT_ACCOUNT})
-var sHandshakeResourceType_MANAGEMENT_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGEMENT_EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_MANAGEMENT_EMAIL})
-var sHandshakeResourceType_MANAGEMENT_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGEMENT_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_MANAGEMENT_NAME})
-var sHandshakeResourceType_VERIFICATION_METHOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERIFICATION_METHOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeResourceType_VERIFICATION_METHOD})
-var s_HandshakeResourceValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HandshakeResourceValue, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_HandshakeResourceValue})
-var s_Handshakes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Handshakes, Members: &m_Handshakes, Type: smithy.ShapeTypeList, Ext: &e_Handshakes})
-var s_Handshakes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHandshake, Members: &mHandshake, Type: smithy.ShapeTypeStructure, Ext: &e_Handshakes_member})
-var sHandshakeState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHandshakeState, Members: &mHandshakeState, Type: smithy.ShapeTypeEnum, Ext: &eHandshakeState})
-var sHandshakeState_REQUESTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUESTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeState_REQUESTED})
-var sHandshakeState_OPEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeState_OPEN})
-var sHandshakeState_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeState_CANCELED})
-var sHandshakeState_ACCEPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCEPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeState_ACCEPTED})
-var sHandshakeState_DECLINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DECLINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeState_DECLINED})
-var sHandshakeState_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHandshakeState_EXPIRED})
-var sIAMUserAccessToBilling = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIAMUserAccessToBilling, Members: &mIAMUserAccessToBilling, Type: smithy.ShapeTypeEnum, Ext: &eIAMUserAccessToBilling})
-var sIAMUserAccessToBilling_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIAMUserAccessToBilling_ALLOW})
-var sIAMUserAccessToBilling_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIAMUserAccessToBilling_DENY})
-var sInvalidHandshakeTransitionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidHandshakeTransitionException, Members: &mInvalidHandshakeTransitionException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInvalidHandshakeTransitionException})
-var sInvalidHandshakeTransitionException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidHandshakeTransitionException_Message})
-var sInvalidInputException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidInputException, Members: &mInvalidInputException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputException})
-var sInvalidInputException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidInputException_Message})
-var sInvalidInputException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iInvalidInputExceptionReason, Members: &mInvalidInputExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eInvalidInputException_Reason})
-var sInvalidInputExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidInputExceptionReason, Members: &mInvalidInputExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eInvalidInputExceptionReason})
-var sInvalidInputExceptionReason_INVALID_PARTY_TYPE_TARGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PARTY_TYPE_TARGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_PARTY_TYPE_TARGET})
-var sInvalidInputExceptionReason_INVALID_SYNTAX_ORGANIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_SYNTAX_ORGANIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_SYNTAX_ORGANIZATION})
-var sInvalidInputExceptionReason_INVALID_SYNTAX_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_SYNTAX_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_SYNTAX_POLICY})
-var sInvalidInputExceptionReason_INVALID_ENUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ENUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_ENUM})
-var sInvalidInputExceptionReason_INVALID_ENUM_POLICY_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ENUM_POLICY_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_ENUM_POLICY_TYPE})
-var sInvalidInputExceptionReason_INVALID_LIST_MEMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_LIST_MEMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_LIST_MEMBER})
-var sInvalidInputExceptionReason_MAX_LENGTH_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX_LENGTH_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_MAX_LENGTH_EXCEEDED})
-var sInvalidInputExceptionReason_MAX_VALUE_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX_VALUE_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_MAX_VALUE_EXCEEDED})
-var sInvalidInputExceptionReason_MIN_LENGTH_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIN_LENGTH_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_MIN_LENGTH_EXCEEDED})
-var sInvalidInputExceptionReason_MIN_VALUE_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIN_VALUE_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_MIN_VALUE_EXCEEDED})
-var sInvalidInputExceptionReason_IMMUTABLE_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMMUTABLE_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_IMMUTABLE_POLICY})
-var sInvalidInputExceptionReason_INVALID_PATTERN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PATTERN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_PATTERN})
-var sInvalidInputExceptionReason_INVALID_PATTERN_TARGET_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PATTERN_TARGET_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_PATTERN_TARGET_ID})
-var sInvalidInputExceptionReason_INPUT_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INPUT_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INPUT_REQUIRED})
-var sInvalidInputExceptionReason_INVALID_PAGINATION_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PAGINATION_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_PAGINATION_TOKEN})
-var sInvalidInputExceptionReason_MAX_FILTER_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX_FILTER_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_MAX_FILTER_LIMIT_EXCEEDED})
-var sInvalidInputExceptionReason_MOVING_ACCOUNT_BETWEEN_DIFFERENT_ROOTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MOVING_ACCOUNT_BETWEEN_DIFFERENT_ROOTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_MOVING_ACCOUNT_BETWEEN_DIFFERENT_ROOTS})
-var sInvalidInputExceptionReason_INVALID_FULL_NAME_TARGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_FULL_NAME_TARGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_FULL_NAME_TARGET})
-var sInvalidInputExceptionReason_UNRECOGNIZED_SERVICE_PRINCIPAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNRECOGNIZED_SERVICE_PRINCIPAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_UNRECOGNIZED_SERVICE_PRINCIPAL})
-var sInvalidInputExceptionReason_INVALID_ROLE_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ROLE_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_ROLE_NAME})
-var sInvalidInputExceptionReason_INVALID_SYSTEM_TAGS_PARAMETER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_SYSTEM_TAGS_PARAMETER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_SYSTEM_TAGS_PARAMETER})
-var sInvalidInputExceptionReason_DUPLICATE_TAG_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUPLICATE_TAG_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_DUPLICATE_TAG_KEY})
-var sInvalidInputExceptionReason_TARGET_NOT_SUPPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TARGET_NOT_SUPPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_TARGET_NOT_SUPPORTED})
-var sInvalidInputExceptionReason_INVALID_EMAIL_ADDRESS_TARGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_EMAIL_ADDRESS_TARGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_EMAIL_ADDRESS_TARGET})
-var sInvalidInputExceptionReason_INVALID_RESOURCE_POLICY_JSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_RESOURCE_POLICY_JSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_RESOURCE_POLICY_JSON})
-var sInvalidInputExceptionReason_INVALID_PRINCIPAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PRINCIPAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_PRINCIPAL})
-var sInvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESOURCE_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_ACTION_IN_RESOURCE_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESOURCE_POLICY})
-var sInvalidInputExceptionReason_UNSUPPORTED_POLICY_TYPE_IN_RESOURCE_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_POLICY_TYPE_IN_RESOURCE_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_UNSUPPORTED_POLICY_TYPE_IN_RESOURCE_POLICY})
-var sInvalidInputExceptionReason_UNSUPPORTED_RESOURCE_IN_RESOURCE_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_RESOURCE_IN_RESOURCE_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_UNSUPPORTED_RESOURCE_IN_RESOURCE_POLICY})
-var sInvalidInputExceptionReason_NON_DETACHABLE_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_DETACHABLE_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_NON_DETACHABLE_POLICY})
-var sInvalidInputExceptionReason_CALLER_REQUIRED_FIELD_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CALLER_REQUIRED_FIELD_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_CALLER_REQUIRED_FIELD_MISSING})
-var sInvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESPONSIBILITY_TRANSFER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_ACTION_IN_RESPONSIBILITY_TRANSFER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESPONSIBILITY_TRANSFER})
-var sInvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_MONTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_DATE_NOT_BEGINNING_OF_MONTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_MONTH})
-var sInvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_DAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_DATE_NOT_BEGINNING_OF_DAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_DAY})
-var sInvalidInputExceptionReason_START_DATE_TOO_EARLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_DATE_TOO_EARLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_START_DATE_TOO_EARLY})
-var sInvalidInputExceptionReason_START_DATE_TOO_LATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_DATE_TOO_LATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_START_DATE_TOO_LATE})
-var sInvalidInputExceptionReason_INVALID_START_DATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_START_DATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_START_DATE})
-var sInvalidInputExceptionReason_END_DATE_NOT_END_OF_MONTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "END_DATE_NOT_END_OF_MONTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_END_DATE_NOT_END_OF_MONTH})
-var sInvalidInputExceptionReason_END_DATE_TOO_EARLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "END_DATE_TOO_EARLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_END_DATE_TOO_EARLY})
-var sInvalidInputExceptionReason_END_DATE_TOO_LATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "END_DATE_TOO_LATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_END_DATE_TOO_LATE})
-var sInvalidInputExceptionReason_INVALID_END_DATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_END_DATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputExceptionReason_INVALID_END_DATE})
-var sInvalidResponsibilityTransferTransitionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidResponsibilityTransferTransitionException, Members: &mInvalidResponsibilityTransferTransitionException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInvalidResponsibilityTransferTransitionException})
-var sInvalidResponsibilityTransferTransitionException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidResponsibilityTransferTransitionException_Message})
-var sMalformedPolicyDocumentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMalformedPolicyDocumentException, Members: &mMalformedPolicyDocumentException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eMalformedPolicyDocumentException})
-var sMalformedPolicyDocumentException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eMalformedPolicyDocumentException_Message})
-var sMasterCannotLeaveOrganizationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMasterCannotLeaveOrganizationException, Members: &mMasterCannotLeaveOrganizationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eMasterCannotLeaveOrganizationException})
-var sMasterCannotLeaveOrganizationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eMasterCannotLeaveOrganizationException_Message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_OneTimePasscode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OneTimePasscode, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_OneTimePasscode})
-var sOneTimePasscodeResendCooldownException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOneTimePasscodeResendCooldownException, Members: &mOneTimePasscodeResendCooldownException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eOneTimePasscodeResendCooldownException})
-var sOneTimePasscodeResendCooldownException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eOneTimePasscodeResendCooldownException_Message})
-var sOneTimePasscodeResendCooldownException_NextPasscodeAvailableAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextPasscodeAvailableAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOneTimePasscodeResendCooldownException_NextPasscodeAvailableAt})
-var s_OneTimePasscodeResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OneTimePasscodeResourceId, Type: smithy.ShapeTypeString, Ext: &e_OneTimePasscodeResourceId})
-var sOrganization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganization, Members: &mOrganization, Type: smithy.ShapeTypeStructure, Ext: &eOrganization})
-var sOrganization_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eOrganization_Id})
-var sOrganization_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_OrganizationArn, Type: smithy.ShapeTypeString, Ext: &eOrganization_Arn})
-var sOrganization_FeatureSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeatureSet", ID: &iOrganizationFeatureSet, Members: &mOrganizationFeatureSet, Type: smithy.ShapeTypeEnum, Ext: &eOrganization_FeatureSet})
-var sOrganization_MasterAccountArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MasterAccountArn", ID: &i_AccountArn, Type: smithy.ShapeTypeString, Ext: &eOrganization_MasterAccountArn})
-var sOrganization_MasterAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MasterAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eOrganization_MasterAccountId})
-var sOrganization_MasterAccountEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MasterAccountEmail", ID: &i_Email, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eOrganization_MasterAccountEmail})
-var sOrganization_AvailablePolicyTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailablePolicyTypes", ID: &i_PolicyTypes, Members: &m_PolicyTypes, Type: smithy.ShapeTypeList, Ext: &eOrganization_AvailablePolicyTypes})
-var sOrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationalUnit, Members: &mOrganizationalUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationalUnit})
-var sOrganizationalUnit_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eOrganizationalUnit_Id})
-var sOrganizationalUnit_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_OrganizationalUnitArn, Type: smithy.ShapeTypeString, Ext: &eOrganizationalUnit_Arn})
-var sOrganizationalUnit_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_OrganizationalUnitName, Type: smithy.ShapeTypeString, Ext: &eOrganizationalUnit_Name})
-var sOrganizationalUnit_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &eOrganizationalUnit_Path})
-var s_OrganizationalUnitArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitArn, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitArn})
-var s_OrganizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitId})
-var s_OrganizationalUnitName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnitName, Type: smithy.ShapeTypeString, Ext: &e_OrganizationalUnitName})
-var sOrganizationalUnitNotEmptyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationalUnitNotEmptyException, Members: &mOrganizationalUnitNotEmptyException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationalUnitNotEmptyException})
-var sOrganizationalUnitNotEmptyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eOrganizationalUnitNotEmptyException_Message})
-var sOrganizationalUnitNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationalUnitNotFoundException, Members: &mOrganizationalUnitNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationalUnitNotFoundException})
-var sOrganizationalUnitNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eOrganizationalUnitNotFoundException_Message})
-var s_OrganizationalUnits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationalUnits, Members: &m_OrganizationalUnits, Type: smithy.ShapeTypeList, Ext: &e_OrganizationalUnits})
-var s_OrganizationalUnits_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOrganizationalUnit, Members: &mOrganizationalUnit, Type: smithy.ShapeTypeStructure, Ext: &e_OrganizationalUnits_member})
-var s_OrganizationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationArn, Type: smithy.ShapeTypeString, Ext: &e_OrganizationArn})
-var sOrganizationFeatureSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationFeatureSet, Members: &mOrganizationFeatureSet, Type: smithy.ShapeTypeEnum, Ext: &eOrganizationFeatureSet})
-var sOrganizationFeatureSet_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationFeatureSet_ALL})
-var sOrganizationFeatureSet_CONSOLIDATED_BILLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONSOLIDATED_BILLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationFeatureSet_CONSOLIDATED_BILLING})
-var s_OrganizationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &e_OrganizationId})
-var sOrganizationNotEmptyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrganizationNotEmptyException, Members: &mOrganizationNotEmptyException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eOrganizationNotEmptyException})
-var sOrganizationNotEmptyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eOrganizationNotEmptyException_Message})
-var sParent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParent, Members: &mParent, Type: smithy.ShapeTypeStructure, Ext: &eParent})
-var sParent_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ParentId, Type: smithy.ShapeTypeString, Ext: &eParent_Id})
-var sParent_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iParentType, Members: &mParentType, Type: smithy.ShapeTypeEnum, Ext: &eParent_Type})
-var s_ParentId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParentId, Type: smithy.ShapeTypeString, Ext: &e_ParentId})
-var sParentNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParentNotFoundException, Members: &mParentNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eParentNotFoundException})
-var sParentNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eParentNotFoundException_Message})
-var s_Parents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Parents, Members: &m_Parents, Type: smithy.ShapeTypeList, Ext: &e_Parents})
-var s_Parents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iParent, Members: &mParent, Type: smithy.ShapeTypeStructure, Ext: &e_Parents_member})
-var sParentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParentType, Members: &mParentType, Type: smithy.ShapeTypeEnum, Ext: &eParentType})
-var sParentType_ROOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParentType_ROOT})
-var sParentType_ORGANIZATIONAL_UNIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATIONAL_UNIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParentType_ORGANIZATIONAL_UNIT})
-var s_PasscodesRemaining = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PasscodesRemaining, Type: smithy.ShapeTypeInteger, Ext: &e_PasscodesRemaining})
-var s_Path = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &e_Path})
-var s_Paths = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Paths, Members: &m_Paths, Type: smithy.ShapeTypeList, Ext: &e_Paths})
-var s_Paths_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &e_Paths_member})
-var s_PathToError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PathToError, Type: smithy.ShapeTypeString, Ext: &e_PathToError})
-var s_Policies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Policies, Members: &m_Policies, Type: smithy.ShapeTypeList, Ext: &e_Policies})
-var s_Policies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicySummary, Members: &mPolicySummary, Type: smithy.ShapeTypeStructure, Ext: &e_Policies_member})
-var sPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicy, Members: &mPolicy, Type: smithy.ShapeTypeStructure, Ext: &ePolicy})
-var sPolicy_PolicySummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicySummary", ID: &iPolicySummary, Members: &mPolicySummary, Type: smithy.ShapeTypeStructure, Ext: &ePolicy_PolicySummary})
-var sPolicy_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_PolicyContent, Type: smithy.ShapeTypeString, Ext: &ePolicy_Content})
-var s_PolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &e_PolicyArn})
-var sPolicyChangesInProgressException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyChangesInProgressException, Members: &mPolicyChangesInProgressException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &ePolicyChangesInProgressException})
-var sPolicyChangesInProgressException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &ePolicyChangesInProgressException_Message})
-var s_PolicyContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyContent, Type: smithy.ShapeTypeString, Ext: &e_PolicyContent})
-var s_PolicyDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &e_PolicyDescription})
-var s_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &e_PolicyId})
-var s_PolicyIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyIds, Members: &m_PolicyIds, Type: smithy.ShapeTypeList, Ext: &e_PolicyIds})
-var s_PolicyIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &e_PolicyIds_member})
-var sPolicyInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyInUseException, Members: &mPolicyInUseException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &ePolicyInUseException})
-var sPolicyInUseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &ePolicyInUseException_Message})
-var s_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &e_PolicyName})
-var sPolicyNotAttachedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyNotAttachedException, Members: &mPolicyNotAttachedException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &ePolicyNotAttachedException})
-var sPolicyNotAttachedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &ePolicyNotAttachedException_Message})
-var sPolicyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyNotFoundException, Members: &mPolicyNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &ePolicyNotFoundException})
-var sPolicyNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &ePolicyNotFoundException_Message})
-var sPolicySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicySummary, Members: &mPolicySummary, Type: smithy.ShapeTypeStructure, Ext: &ePolicySummary})
-var sPolicySummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &ePolicySummary_Id})
-var sPolicySummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_PolicyArn, Type: smithy.ShapeTypeString, Ext: &ePolicySummary_Arn})
-var sPolicySummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &ePolicySummary_Name})
-var sPolicySummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &ePolicySummary_Description})
-var sPolicySummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &ePolicySummary_Type})
-var sPolicySummary_AwsManaged = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsManaged", ID: &i_AwsManagedPolicy, Type: smithy.ShapeTypeBoolean, Ext: &ePolicySummary_AwsManaged})
-var s_PolicyTargetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyTargetId, Type: smithy.ShapeTypeString, Ext: &e_PolicyTargetId})
-var s_PolicyTargets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyTargets, Members: &m_PolicyTargets, Type: smithy.ShapeTypeList, Ext: &e_PolicyTargets})
-var s_PolicyTargets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyTargetSummary, Members: &mPolicyTargetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyTargets_member})
-var sPolicyTargetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyTargetSummary, Members: &mPolicyTargetSummary, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTargetSummary})
-var sPolicyTargetSummary_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetId", ID: &i_PolicyTargetId, Type: smithy.ShapeTypeString, Ext: &ePolicyTargetSummary_TargetId})
-var sPolicyTargetSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_GenericArn, Type: smithy.ShapeTypeString, Ext: &ePolicyTargetSummary_Arn})
-var sPolicyTargetSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TargetName, Type: smithy.ShapeTypeString, Ext: &ePolicyTargetSummary_Name})
-var sPolicyTargetSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &ePolicyTargetSummary_Type})
-var sPolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &ePolicyType})
-var sPolicyType_SERVICE_CONTROL_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_CONTROL_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_SERVICE_CONTROL_POLICY})
-var sPolicyType_RESOURCE_CONTROL_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_CONTROL_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_RESOURCE_CONTROL_POLICY})
-var sPolicyType_TAG_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAG_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_TAG_POLICY})
-var sPolicyType_BACKUP_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BACKUP_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_BACKUP_POLICY})
-var sPolicyType_AISERVICES_OPT_OUT_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AISERVICES_OPT_OUT_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_AISERVICES_OPT_OUT_POLICY})
-var sPolicyType_CHATBOT_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHATBOT_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_CHATBOT_POLICY})
-var sPolicyType_DECLARATIVE_POLICY_EC2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DECLARATIVE_POLICY_EC2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_DECLARATIVE_POLICY_EC2})
-var sPolicyType_SECURITYHUB_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITYHUB_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_SECURITYHUB_POLICY})
-var sPolicyType_SECURITYHUB_CSPM_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITYHUB_CSPM_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_SECURITYHUB_CSPM_POLICY})
-var sPolicyType_INSPECTOR_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSPECTOR_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_INSPECTOR_POLICY})
-var sPolicyType_UPGRADE_ROLLOUT_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPGRADE_ROLLOUT_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_UPGRADE_ROLLOUT_POLICY})
-var sPolicyType_BEDROCK_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEDROCK_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_BEDROCK_POLICY})
-var sPolicyType_S3_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_S3_POLICY})
-var sPolicyType_NETWORK_SECURITY_DIRECTOR_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NETWORK_SECURITY_DIRECTOR_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_NETWORK_SECURITY_DIRECTOR_POLICY})
-var sPolicyType_GUARDDUTY_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GUARDDUTY_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_GUARDDUTY_POLICY})
-var sPolicyTypeAlreadyEnabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyTypeAlreadyEnabledException, Members: &mPolicyTypeAlreadyEnabledException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTypeAlreadyEnabledException})
-var sPolicyTypeAlreadyEnabledException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &ePolicyTypeAlreadyEnabledException_Message})
-var sPolicyTypeNotAvailableForOrganizationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyTypeNotAvailableForOrganizationException, Members: &mPolicyTypeNotAvailableForOrganizationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTypeNotAvailableForOrganizationException})
-var sPolicyTypeNotAvailableForOrganizationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &ePolicyTypeNotAvailableForOrganizationException_Message})
-var sPolicyTypeNotEnabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyTypeNotEnabledException, Members: &mPolicyTypeNotEnabledException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTypeNotEnabledException})
-var sPolicyTypeNotEnabledException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &ePolicyTypeNotEnabledException_Message})
-var s_PolicyTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyTypes, Members: &m_PolicyTypes, Type: smithy.ShapeTypeList, Ext: &e_PolicyTypes})
-var s_PolicyTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyTypeSummary, Members: &mPolicyTypeSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyTypes_member})
-var sPolicyTypeStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyTypeStatus, Members: &mPolicyTypeStatus, Type: smithy.ShapeTypeEnum, Ext: &ePolicyTypeStatus})
-var sPolicyTypeStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTypeStatus_ENABLED})
-var sPolicyTypeStatus_PENDING_ENABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_ENABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTypeStatus_PENDING_ENABLE})
-var sPolicyTypeStatus_PENDING_DISABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DISABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTypeStatus_PENDING_DISABLE})
-var sPolicyTypeSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyTypeSummary, Members: &mPolicyTypeSummary, Type: smithy.ShapeTypeStructure, Ext: &ePolicyTypeSummary})
-var sPolicyTypeSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &ePolicyTypeSummary_Type})
-var sPolicyTypeSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPolicyTypeStatus, Members: &mPolicyTypeStatus, Type: smithy.ShapeTypeEnum, Ext: &ePolicyTypeSummary_Status})
-var sResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourcePolicy, Members: &mResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &eResourcePolicy})
-var sResourcePolicy_ResourcePolicySummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePolicySummary", ID: &iResourcePolicySummary, Members: &mResourcePolicySummary, Type: smithy.ShapeTypeStructure, Ext: &eResourcePolicy_ResourcePolicySummary})
-var sResourcePolicy_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_ResourcePolicyContent, Type: smithy.ShapeTypeString, Ext: &eResourcePolicy_Content})
-var s_ResourcePolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcePolicyArn, Type: smithy.ShapeTypeString, Ext: &e_ResourcePolicyArn})
-var s_ResourcePolicyContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcePolicyContent, Type: smithy.ShapeTypeString, Ext: &e_ResourcePolicyContent})
-var s_ResourcePolicyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcePolicyId, Type: smithy.ShapeTypeString, Ext: &e_ResourcePolicyId})
-var sResourcePolicyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourcePolicyNotFoundException, Members: &mResourcePolicyNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eResourcePolicyNotFoundException})
-var sResourcePolicyNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eResourcePolicyNotFoundException_Message})
-var sResourcePolicySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourcePolicySummary, Members: &mResourcePolicySummary, Type: smithy.ShapeTypeStructure, Ext: &eResourcePolicySummary})
-var sResourcePolicySummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResourcePolicyId, Type: smithy.ShapeTypeString, Ext: &eResourcePolicySummary_Id})
-var sResourcePolicySummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourcePolicyArn, Type: smithy.ShapeTypeString, Ext: &eResourcePolicySummary_Arn})
-var sResponsibilityTransfer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponsibilityTransfer, Members: &mResponsibilityTransfer, Type: smithy.ShapeTypeStructure, Ext: &eResponsibilityTransfer})
-var sResponsibilityTransfer_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResponsibilityTransferArn, Type: smithy.ShapeTypeString, Ext: &eResponsibilityTransfer_Arn})
-var sResponsibilityTransfer_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResponsibilityTransferName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eResponsibilityTransfer_Name})
-var sResponsibilityTransfer_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResponsibilityTransferId, Type: smithy.ShapeTypeString, Ext: &eResponsibilityTransfer_Id})
-var sResponsibilityTransfer_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iResponsibilityTransferType, Members: &mResponsibilityTransferType, Type: smithy.ShapeTypeEnum, Ext: &eResponsibilityTransfer_Type})
-var sResponsibilityTransfer_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iResponsibilityTransferStatus, Members: &mResponsibilityTransferStatus, Type: smithy.ShapeTypeEnum, Ext: &eResponsibilityTransfer_Status})
-var sResponsibilityTransfer_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &iTransferParticipant, Members: &mTransferParticipant, Type: smithy.ShapeTypeStructure, Ext: &eResponsibilityTransfer_Source})
-var sResponsibilityTransfer_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &iTransferParticipant, Members: &mTransferParticipant, Type: smithy.ShapeTypeStructure, Ext: &eResponsibilityTransfer_Target})
-var sResponsibilityTransfer_StartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResponsibilityTransfer_StartTimestamp})
-var sResponsibilityTransfer_EndTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResponsibilityTransfer_EndTimestamp})
-var sResponsibilityTransfer_ActiveHandshakeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActiveHandshakeId", ID: &i_HandshakeId, Type: smithy.ShapeTypeString, Ext: &eResponsibilityTransfer_ActiveHandshakeId})
-var sResponsibilityTransferAlreadyInStatusException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponsibilityTransferAlreadyInStatusException, Members: &mResponsibilityTransferAlreadyInStatusException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eResponsibilityTransferAlreadyInStatusException})
-var sResponsibilityTransferAlreadyInStatusException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eResponsibilityTransferAlreadyInStatusException_Message})
-var s_ResponsibilityTransferArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponsibilityTransferArn, Type: smithy.ShapeTypeString, Ext: &e_ResponsibilityTransferArn})
-var s_ResponsibilityTransferId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponsibilityTransferId, Type: smithy.ShapeTypeString, Ext: &e_ResponsibilityTransferId})
-var s_ResponsibilityTransferName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponsibilityTransferName, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_ResponsibilityTransferName})
-var sResponsibilityTransferNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponsibilityTransferNotFoundException, Members: &mResponsibilityTransferNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eResponsibilityTransferNotFoundException})
-var sResponsibilityTransferNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eResponsibilityTransferNotFoundException_Message})
-var s_ResponsibilityTransfers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponsibilityTransfers, Members: &m_ResponsibilityTransfers, Type: smithy.ShapeTypeList, Ext: &e_ResponsibilityTransfers})
-var s_ResponsibilityTransfers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResponsibilityTransfer, Members: &mResponsibilityTransfer, Type: smithy.ShapeTypeStructure, Ext: &e_ResponsibilityTransfers_member})
-var sResponsibilityTransferStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponsibilityTransferStatus, Members: &mResponsibilityTransferStatus, Type: smithy.ShapeTypeEnum, Ext: &eResponsibilityTransferStatus})
-var sResponsibilityTransferStatus_REQUESTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUESTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponsibilityTransferStatus_REQUESTED})
-var sResponsibilityTransferStatus_DECLINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DECLINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponsibilityTransferStatus_DECLINED})
-var sResponsibilityTransferStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponsibilityTransferStatus_CANCELED})
-var sResponsibilityTransferStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponsibilityTransferStatus_EXPIRED})
-var sResponsibilityTransferStatus_ACCEPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCEPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponsibilityTransferStatus_ACCEPTED})
-var sResponsibilityTransferStatus_WITHDRAWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WITHDRAWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponsibilityTransferStatus_WITHDRAWN})
-var sResponsibilityTransferType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponsibilityTransferType, Members: &mResponsibilityTransferType, Type: smithy.ShapeTypeEnum, Ext: &eResponsibilityTransferType})
-var sResponsibilityTransferType_BILLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BILLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResponsibilityTransferType_BILLING})
-var s_RoleName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleName, Type: smithy.ShapeTypeString, Ext: &e_RoleName})
-var sRoot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoot, Members: &mRoot, Type: smithy.ShapeTypeStructure, Ext: &eRoot})
-var sRoot_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_RootId, Type: smithy.ShapeTypeString, Ext: &eRoot_Id})
-var sRoot_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RootArn, Type: smithy.ShapeTypeString, Ext: &eRoot_Arn})
-var sRoot_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RootName, Type: smithy.ShapeTypeString, Ext: &eRoot_Name})
-var sRoot_PolicyTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyTypes", ID: &i_PolicyTypes, Members: &m_PolicyTypes, Type: smithy.ShapeTypeList, Ext: &eRoot_PolicyTypes})
-var s_RootArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RootArn, Type: smithy.ShapeTypeString, Ext: &e_RootArn})
-var s_RootId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RootId, Type: smithy.ShapeTypeString, Ext: &e_RootId})
-var s_RootName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RootName, Type: smithy.ShapeTypeString, Ext: &e_RootName})
-var sRootNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRootNotFoundException, Members: &mRootNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eRootNotFoundException})
-var sRootNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eRootNotFoundException_Message})
-var s_Roots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Roots, Members: &m_Roots, Type: smithy.ShapeTypeList, Ext: &e_Roots})
-var s_Roots_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRoot, Members: &mRoot, Type: smithy.ShapeTypeStructure, Ext: &e_Roots_member})
-var sServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceException, Members: &mServiceException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eServiceException})
-var sServiceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eServiceException_Message})
-var s_ServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &e_ServicePrincipal})
-var sSourceParentNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceParentNotFoundException, Members: &mSourceParentNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eSourceParentNotFoundException})
-var sSourceParentNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eSourceParentNotFoundException_Message})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TaggableResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaggableResourceId, Type: smithy.ShapeTypeString, Ext: &e_TaggableResourceId})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &e_Tags})
-var s_Tags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_Tags_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TargetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetName, Type: smithy.ShapeTypeString, Ext: &e_TargetName})
-var sTargetNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetNotFoundException, Members: &mTargetNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eTargetNotFoundException})
-var sTargetNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eTargetNotFoundException_Message})
-var sTargetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &eTargetType})
-var sTargetType_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetType_ACCOUNT})
-var sTargetType_ORGANIZATIONAL_UNIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORGANIZATIONAL_UNIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetType_ORGANIZATIONAL_UNIT})
-var sTargetType_ROOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetType_ROOT})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_ExceptionType, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_Type})
-var sTooManyRequestsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_Message})
-var sTransferParticipant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransferParticipant, Members: &mTransferParticipant, Type: smithy.ShapeTypeStructure, Ext: &eTransferParticipant})
-var sTransferParticipant_ManagementAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagementAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eTransferParticipant_ManagementAccountId})
-var sTransferParticipant_ManagementAccountEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagementAccountEmail", ID: &i_Email, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eTransferParticipant_ManagementAccountEmail})
-var sUnsupportedAPIEndpointException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedAPIEndpointException, Members: &mUnsupportedAPIEndpointException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedAPIEndpointException})
-var sUnsupportedAPIEndpointException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedAPIEndpointException_Message})
-var sAcceptHandshakeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptHandshakeRequest, Members: &mAcceptHandshakeRequest, Type: smithy.ShapeTypeStructure, Ext: &eAcceptHandshakeRequest})
-var sAcceptHandshakeRequest_HandshakeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HandshakeId", ID: &i_HandshakeId, Type: smithy.ShapeTypeString, Ext: &eAcceptHandshakeRequest_HandshakeId})
-var sAcceptHandshakeRequest_OneTimePasscode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OneTimePasscode", ID: &i_OneTimePasscode, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eAcceptHandshakeRequest_OneTimePasscode})
-var sAcceptHandshakeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptHandshakeResponse, Members: &mAcceptHandshakeResponse, Type: smithy.ShapeTypeStructure, Ext: &eAcceptHandshakeResponse})
-var sAcceptHandshakeResponse_Handshake = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Handshake", ID: &iHandshake, Members: &mHandshake, Type: smithy.ShapeTypeStructure, Ext: &eAcceptHandshakeResponse_Handshake})
-var sAttachPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachPolicyRequest, Members: &mAttachPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eAttachPolicyRequest})
-var sAttachPolicyRequest_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eAttachPolicyRequest_PolicyId})
-var sAttachPolicyRequest_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetId", ID: &i_PolicyTargetId, Type: smithy.ShapeTypeString, Ext: &eAttachPolicyRequest_TargetId})
-var sCancelHandshakeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelHandshakeRequest, Members: &mCancelHandshakeRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelHandshakeRequest})
-var sCancelHandshakeRequest_HandshakeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HandshakeId", ID: &i_HandshakeId, Type: smithy.ShapeTypeString, Ext: &eCancelHandshakeRequest_HandshakeId})
-var sCancelHandshakeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelHandshakeResponse, Members: &mCancelHandshakeResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelHandshakeResponse})
-var sCancelHandshakeResponse_Handshake = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Handshake", ID: &iHandshake, Members: &mHandshake, Type: smithy.ShapeTypeStructure, Ext: &eCancelHandshakeResponse_Handshake})
-var sCloseAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloseAccountRequest, Members: &mCloseAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eCloseAccountRequest})
-var sCloseAccountRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCloseAccountRequest_AccountId})
-var sCreateAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountRequest, Members: &mCreateAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountRequest})
-var sCreateAccountRequest_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_Email, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateAccountRequest_Email})
-var sCreateAccountRequest_AccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountName", ID: &i_CreateAccountName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateAccountRequest_AccountName})
-var sCreateAccountRequest_RoleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleName", ID: &i_RoleName, Type: smithy.ShapeTypeString, Ext: &eCreateAccountRequest_RoleName})
-var sCreateAccountRequest_IamUserAccessToBilling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamUserAccessToBilling", ID: &iIAMUserAccessToBilling, Members: &mIAMUserAccessToBilling, Type: smithy.ShapeTypeEnum, Ext: &eCreateAccountRequest_IamUserAccessToBilling})
-var sCreateAccountRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateAccountRequest_Tags})
-var sCreateAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountResponse, Members: &mCreateAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountResponse})
-var sCreateAccountResponse_CreateAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateAccountStatus", ID: &iCreateAccountStatus, Members: &mCreateAccountStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountResponse_CreateAccountStatus})
-var sCreateGovCloudAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGovCloudAccountRequest, Members: &mCreateGovCloudAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateGovCloudAccountRequest})
-var sCreateGovCloudAccountRequest_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_Email, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateGovCloudAccountRequest_Email})
-var sCreateGovCloudAccountRequest_AccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountName", ID: &i_CreateAccountName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateGovCloudAccountRequest_AccountName})
-var sCreateGovCloudAccountRequest_RoleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleName", ID: &i_RoleName, Type: smithy.ShapeTypeString, Ext: &eCreateGovCloudAccountRequest_RoleName})
-var sCreateGovCloudAccountRequest_IamUserAccessToBilling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamUserAccessToBilling", ID: &iIAMUserAccessToBilling, Members: &mIAMUserAccessToBilling, Type: smithy.ShapeTypeEnum, Ext: &eCreateGovCloudAccountRequest_IamUserAccessToBilling})
-var sCreateGovCloudAccountRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateGovCloudAccountRequest_Tags})
-var sCreateGovCloudAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGovCloudAccountResponse, Members: &mCreateGovCloudAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateGovCloudAccountResponse})
-var sCreateGovCloudAccountResponse_CreateAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateAccountStatus", ID: &iCreateAccountStatus, Members: &mCreateAccountStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateGovCloudAccountResponse_CreateAccountStatus})
-var sCreateOrganizationalUnitRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOrganizationalUnitRequest, Members: &mCreateOrganizationalUnitRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateOrganizationalUnitRequest})
-var sCreateOrganizationalUnitRequest_ParentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentId", ID: &i_ParentId, Type: smithy.ShapeTypeString, Ext: &eCreateOrganizationalUnitRequest_ParentId})
-var sCreateOrganizationalUnitRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_OrganizationalUnitName, Type: smithy.ShapeTypeString, Ext: &eCreateOrganizationalUnitRequest_Name})
-var sCreateOrganizationalUnitRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateOrganizationalUnitRequest_Tags})
-var sCreateOrganizationalUnitResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOrganizationalUnitResponse, Members: &mCreateOrganizationalUnitResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateOrganizationalUnitResponse})
-var sCreateOrganizationalUnitResponse_OrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnit", ID: &iOrganizationalUnit, Members: &mOrganizationalUnit, Type: smithy.ShapeTypeStructure, Ext: &eCreateOrganizationalUnitResponse_OrganizationalUnit})
-var sCreateOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOrganizationRequest, Members: &mCreateOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateOrganizationRequest})
-var sCreateOrganizationRequest_FeatureSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeatureSet", ID: &iOrganizationFeatureSet, Members: &mOrganizationFeatureSet, Type: smithy.ShapeTypeEnum, Ext: &eCreateOrganizationRequest_FeatureSet})
-var sCreateOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOrganizationResponse, Members: &mCreateOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateOrganizationResponse})
-var sCreateOrganizationResponse_Organization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Organization", ID: &iOrganization, Members: &mOrganization, Type: smithy.ShapeTypeStructure, Ext: &eCreateOrganizationResponse_Organization})
-var sCreatePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePolicyRequest, Members: &mCreatePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicyRequest})
-var sCreatePolicyRequest_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_PolicyContent, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyRequest_Content})
-var sCreatePolicyRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyRequest_Description})
-var sCreatePolicyRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyRequest_Name})
-var sCreatePolicyRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &eCreatePolicyRequest_Type})
-var sCreatePolicyRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreatePolicyRequest_Tags})
-var sCreatePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePolicyResponse, Members: &mCreatePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicyResponse})
-var sCreatePolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &iPolicy, Members: &mPolicy, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicyResponse_Policy})
-var sDeclineHandshakeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeclineHandshakeRequest, Members: &mDeclineHandshakeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeclineHandshakeRequest})
-var sDeclineHandshakeRequest_HandshakeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HandshakeId", ID: &i_HandshakeId, Type: smithy.ShapeTypeString, Ext: &eDeclineHandshakeRequest_HandshakeId})
-var sDeclineHandshakeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeclineHandshakeResponse, Members: &mDeclineHandshakeResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeclineHandshakeResponse})
-var sDeclineHandshakeResponse_Handshake = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Handshake", ID: &iHandshake, Members: &mHandshake, Type: smithy.ShapeTypeStructure, Ext: &eDeclineHandshakeResponse_Handshake})
-var sDeleteOrganizationalUnitRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOrganizationalUnitRequest, Members: &mDeleteOrganizationalUnitRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOrganizationalUnitRequest})
-var sDeleteOrganizationalUnitRequest_OrganizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnitId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eDeleteOrganizationalUnitRequest_OrganizationalUnitId})
-var sDeletePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePolicyRequest, Members: &mDeletePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePolicyRequest})
-var sDeletePolicyRequest_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eDeletePolicyRequest_PolicyId})
-var sDeregisterDelegatedAdministratorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeregisterDelegatedAdministratorRequest, Members: &mDeregisterDelegatedAdministratorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeregisterDelegatedAdministratorRequest})
-var sDeregisterDelegatedAdministratorRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDeregisterDelegatedAdministratorRequest_AccountId})
-var sDeregisterDelegatedAdministratorRequest_ServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServicePrincipal", ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &eDeregisterDelegatedAdministratorRequest_ServicePrincipal})
-var sDescribeAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountRequest, Members: &mDescribeAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountRequest})
-var sDescribeAccountRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDescribeAccountRequest_AccountId})
-var sDescribeAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountResponse, Members: &mDescribeAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountResponse})
-var sDescribeAccountResponse_Account = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Account", ID: &iAccount, Members: &mAccount, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountResponse_Account})
-var sDescribeCreateAccountStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCreateAccountStatusRequest, Members: &mDescribeCreateAccountStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCreateAccountStatusRequest})
-var sDescribeCreateAccountStatusRequest_CreateAccountRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateAccountRequestId", ID: &i_CreateAccountRequestId, Type: smithy.ShapeTypeString, Ext: &eDescribeCreateAccountStatusRequest_CreateAccountRequestId})
-var sDescribeCreateAccountStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCreateAccountStatusResponse, Members: &mDescribeCreateAccountStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCreateAccountStatusResponse})
-var sDescribeCreateAccountStatusResponse_CreateAccountStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateAccountStatus", ID: &iCreateAccountStatus, Members: &mCreateAccountStatus, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCreateAccountStatusResponse_CreateAccountStatus})
-var sDescribeEffectivePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEffectivePolicyRequest, Members: &mDescribeEffectivePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEffectivePolicyRequest})
-var sDescribeEffectivePolicyRequest_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iEffectivePolicyType, Members: &mEffectivePolicyType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeEffectivePolicyRequest_PolicyType})
-var sDescribeEffectivePolicyRequest_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetId", ID: &i_PolicyTargetId, Type: smithy.ShapeTypeString, Ext: &eDescribeEffectivePolicyRequest_TargetId})
-var sDescribeEffectivePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEffectivePolicyResponse, Members: &mDescribeEffectivePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEffectivePolicyResponse})
-var sDescribeEffectivePolicyResponse_EffectivePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectivePolicy", ID: &iEffectivePolicy, Members: &mEffectivePolicy, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEffectivePolicyResponse_EffectivePolicy})
-var sDescribeHandshakeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHandshakeRequest, Members: &mDescribeHandshakeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHandshakeRequest})
-var sDescribeHandshakeRequest_HandshakeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HandshakeId", ID: &i_HandshakeId, Type: smithy.ShapeTypeString, Ext: &eDescribeHandshakeRequest_HandshakeId})
-var sDescribeHandshakeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHandshakeResponse, Members: &mDescribeHandshakeResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHandshakeResponse})
-var sDescribeHandshakeResponse_Handshake = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Handshake", ID: &iHandshake, Members: &mHandshake, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHandshakeResponse_Handshake})
-var sDescribeOrganizationalUnitRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationalUnitRequest, Members: &mDescribeOrganizationalUnitRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationalUnitRequest})
-var sDescribeOrganizationalUnitRequest_OrganizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnitId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eDescribeOrganizationalUnitRequest_OrganizationalUnitId})
-var sDescribeOrganizationalUnitResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationalUnitResponse, Members: &mDescribeOrganizationalUnitResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationalUnitResponse})
-var sDescribeOrganizationalUnitResponse_OrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnit", ID: &iOrganizationalUnit, Members: &mOrganizationalUnit, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationalUnitResponse_OrganizationalUnit})
-var sDescribeOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeOrganizationResponse, Members: &mDescribeOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationResponse})
-var sDescribeOrganizationResponse_Organization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Organization", ID: &iOrganization, Members: &mOrganization, Type: smithy.ShapeTypeStructure, Ext: &eDescribeOrganizationResponse_Organization})
-var sDescribePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePolicyRequest, Members: &mDescribePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribePolicyRequest})
-var sDescribePolicyRequest_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eDescribePolicyRequest_PolicyId})
-var sDescribePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePolicyResponse, Members: &mDescribePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribePolicyResponse})
-var sDescribePolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &iPolicy, Members: &mPolicy, Type: smithy.ShapeTypeStructure, Ext: &eDescribePolicyResponse_Policy})
-var sDescribeResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResourcePolicyResponse, Members: &mDescribeResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourcePolicyResponse})
-var sDescribeResourcePolicyResponse_ResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePolicy", ID: &iResourcePolicy, Members: &mResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResourcePolicyResponse_ResourcePolicy})
-var sDescribeResponsibilityTransferRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResponsibilityTransferRequest, Members: &mDescribeResponsibilityTransferRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResponsibilityTransferRequest})
-var sDescribeResponsibilityTransferRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResponsibilityTransferId, Type: smithy.ShapeTypeString, Ext: &eDescribeResponsibilityTransferRequest_Id})
-var sDescribeResponsibilityTransferResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeResponsibilityTransferResponse, Members: &mDescribeResponsibilityTransferResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResponsibilityTransferResponse})
-var sDescribeResponsibilityTransferResponse_ResponsibilityTransfer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponsibilityTransfer", ID: &iResponsibilityTransfer, Members: &mResponsibilityTransfer, Type: smithy.ShapeTypeStructure, Ext: &eDescribeResponsibilityTransferResponse_ResponsibilityTransfer})
-var sDetachPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachPolicyRequest, Members: &mDetachPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDetachPolicyRequest})
-var sDetachPolicyRequest_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eDetachPolicyRequest_PolicyId})
-var sDetachPolicyRequest_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetId", ID: &i_PolicyTargetId, Type: smithy.ShapeTypeString, Ext: &eDetachPolicyRequest_TargetId})
-var sDisableAWSServiceAccessRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableAWSServiceAccessRequest, Members: &mDisableAWSServiceAccessRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableAWSServiceAccessRequest})
-var sDisableAWSServiceAccessRequest_ServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServicePrincipal", ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &eDisableAWSServiceAccessRequest_ServicePrincipal})
-var sDisablePolicyTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisablePolicyTypeRequest, Members: &mDisablePolicyTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisablePolicyTypeRequest})
-var sDisablePolicyTypeRequest_RootId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RootId", ID: &i_RootId, Type: smithy.ShapeTypeString, Ext: &eDisablePolicyTypeRequest_RootId})
-var sDisablePolicyTypeRequest_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &eDisablePolicyTypeRequest_PolicyType})
-var sDisablePolicyTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisablePolicyTypeResponse, Members: &mDisablePolicyTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisablePolicyTypeResponse})
-var sDisablePolicyTypeResponse_Root = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Root", ID: &iRoot, Members: &mRoot, Type: smithy.ShapeTypeStructure, Ext: &eDisablePolicyTypeResponse_Root})
-var sEnableAllFeaturesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableAllFeaturesRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableAllFeaturesRequest})
-var sEnableAllFeaturesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableAllFeaturesResponse, Members: &mEnableAllFeaturesResponse, Type: smithy.ShapeTypeStructure, Ext: &eEnableAllFeaturesResponse})
-var sEnableAllFeaturesResponse_Handshake = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Handshake", ID: &iHandshake, Members: &mHandshake, Type: smithy.ShapeTypeStructure, Ext: &eEnableAllFeaturesResponse_Handshake})
-var sEnableAWSServiceAccessRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableAWSServiceAccessRequest, Members: &mEnableAWSServiceAccessRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableAWSServiceAccessRequest})
-var sEnableAWSServiceAccessRequest_ServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServicePrincipal", ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &eEnableAWSServiceAccessRequest_ServicePrincipal})
-var sEnablePolicyTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnablePolicyTypeRequest, Members: &mEnablePolicyTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnablePolicyTypeRequest})
-var sEnablePolicyTypeRequest_RootId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RootId", ID: &i_RootId, Type: smithy.ShapeTypeString, Ext: &eEnablePolicyTypeRequest_RootId})
-var sEnablePolicyTypeRequest_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &eEnablePolicyTypeRequest_PolicyType})
-var sEnablePolicyTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnablePolicyTypeResponse, Members: &mEnablePolicyTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eEnablePolicyTypeResponse})
-var sEnablePolicyTypeResponse_Root = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Root", ID: &iRoot, Members: &mRoot, Type: smithy.ShapeTypeStructure, Ext: &eEnablePolicyTypeResponse_Root})
-var sInviteAccountToOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInviteAccountToOrganizationRequest, Members: &mInviteAccountToOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eInviteAccountToOrganizationRequest})
-var sInviteAccountToOrganizationRequest_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &iHandshakeParty, Members: &mHandshakeParty, Type: smithy.ShapeTypeStructure, Ext: &eInviteAccountToOrganizationRequest_Target})
-var sInviteAccountToOrganizationRequest_Notes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Notes", ID: &i_HandshakeNotes, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eInviteAccountToOrganizationRequest_Notes})
-var sInviteAccountToOrganizationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eInviteAccountToOrganizationRequest_Tags})
-var sInviteAccountToOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInviteAccountToOrganizationResponse, Members: &mInviteAccountToOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eInviteAccountToOrganizationResponse})
-var sInviteAccountToOrganizationResponse_Handshake = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Handshake", ID: &iHandshake, Members: &mHandshake, Type: smithy.ShapeTypeStructure, Ext: &eInviteAccountToOrganizationResponse_Handshake})
-var sInviteOrganizationToTransferResponsibilityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInviteOrganizationToTransferResponsibilityRequest, Members: &mInviteOrganizationToTransferResponsibilityRequest, Type: smithy.ShapeTypeStructure, Ext: &eInviteOrganizationToTransferResponsibilityRequest})
-var sInviteOrganizationToTransferResponsibilityRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iResponsibilityTransferType, Members: &mResponsibilityTransferType, Type: smithy.ShapeTypeEnum, Ext: &eInviteOrganizationToTransferResponsibilityRequest_Type})
-var sInviteOrganizationToTransferResponsibilityRequest_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &iHandshakeParty, Members: &mHandshakeParty, Type: smithy.ShapeTypeStructure, Ext: &eInviteOrganizationToTransferResponsibilityRequest_Target})
-var sInviteOrganizationToTransferResponsibilityRequest_Notes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Notes", ID: &i_HandshakeNotes, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eInviteOrganizationToTransferResponsibilityRequest_Notes})
-var sInviteOrganizationToTransferResponsibilityRequest_StartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInviteOrganizationToTransferResponsibilityRequest_StartTimestamp})
-var sInviteOrganizationToTransferResponsibilityRequest_SourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceName", ID: &i_ResponsibilityTransferName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eInviteOrganizationToTransferResponsibilityRequest_SourceName})
-var sInviteOrganizationToTransferResponsibilityRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eInviteOrganizationToTransferResponsibilityRequest_Tags})
-var sInviteOrganizationToTransferResponsibilityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInviteOrganizationToTransferResponsibilityResponse, Members: &mInviteOrganizationToTransferResponsibilityResponse, Type: smithy.ShapeTypeStructure, Ext: &eInviteOrganizationToTransferResponsibilityResponse})
-var sInviteOrganizationToTransferResponsibilityResponse_Handshake = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Handshake", ID: &iHandshake, Members: &mHandshake, Type: smithy.ShapeTypeStructure, Ext: &eInviteOrganizationToTransferResponsibilityResponse_Handshake})
-var sListAccountsForParentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsForParentRequest, Members: &mListAccountsForParentRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccountsForParentRequest})
-var sListAccountsForParentRequest_ParentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentId", ID: &i_ParentId, Type: smithy.ShapeTypeString, Ext: &eListAccountsForParentRequest_ParentId})
-var sListAccountsForParentRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAccountsForParentRequest_NextToken})
-var sListAccountsForParentRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAccountsForParentRequest_MaxResults})
-var sListAccountsForParentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsForParentResponse, Members: &mListAccountsForParentResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccountsForParentResponse})
-var sListAccountsForParentResponse_Accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accounts", ID: &i_Accounts, Members: &m_Accounts, Type: smithy.ShapeTypeList, Ext: &eListAccountsForParentResponse_Accounts})
-var sListAccountsForParentResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAccountsForParentResponse_NextToken})
-var sListAccountsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsRequest, Members: &mListAccountsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccountsRequest})
-var sListAccountsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAccountsRequest_NextToken})
-var sListAccountsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAccountsRequest_MaxResults})
-var sListAccountsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsResponse, Members: &mListAccountsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccountsResponse})
-var sListAccountsResponse_Accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accounts", ID: &i_Accounts, Members: &m_Accounts, Type: smithy.ShapeTypeList, Ext: &eListAccountsResponse_Accounts})
-var sListAccountsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAccountsResponse_NextToken})
-var sListAccountsWithInvalidEffectivePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsWithInvalidEffectivePolicyRequest, Members: &mListAccountsWithInvalidEffectivePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccountsWithInvalidEffectivePolicyRequest})
-var sListAccountsWithInvalidEffectivePolicyRequest_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iEffectivePolicyType, Members: &mEffectivePolicyType, Type: smithy.ShapeTypeEnum, Ext: &eListAccountsWithInvalidEffectivePolicyRequest_PolicyType})
-var sListAccountsWithInvalidEffectivePolicyRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAccountsWithInvalidEffectivePolicyRequest_NextToken})
-var sListAccountsWithInvalidEffectivePolicyRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAccountsWithInvalidEffectivePolicyRequest_MaxResults})
-var sListAccountsWithInvalidEffectivePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsWithInvalidEffectivePolicyResponse, Members: &mListAccountsWithInvalidEffectivePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccountsWithInvalidEffectivePolicyResponse})
-var sListAccountsWithInvalidEffectivePolicyResponse_Accounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accounts", ID: &i_Accounts, Members: &m_Accounts, Type: smithy.ShapeTypeList, Ext: &eListAccountsWithInvalidEffectivePolicyResponse_Accounts})
-var sListAccountsWithInvalidEffectivePolicyResponse_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iEffectivePolicyType, Members: &mEffectivePolicyType, Type: smithy.ShapeTypeEnum, Ext: &eListAccountsWithInvalidEffectivePolicyResponse_PolicyType})
-var sListAccountsWithInvalidEffectivePolicyResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAccountsWithInvalidEffectivePolicyResponse_NextToken})
-var sListAWSServiceAccessForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAWSServiceAccessForOrganizationRequest, Members: &mListAWSServiceAccessForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAWSServiceAccessForOrganizationRequest})
-var sListAWSServiceAccessForOrganizationRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAWSServiceAccessForOrganizationRequest_NextToken})
-var sListAWSServiceAccessForOrganizationRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAWSServiceAccessForOrganizationRequest_MaxResults})
-var sListAWSServiceAccessForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAWSServiceAccessForOrganizationResponse, Members: &mListAWSServiceAccessForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAWSServiceAccessForOrganizationResponse})
-var sListAWSServiceAccessForOrganizationResponse_EnabledServicePrincipals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnabledServicePrincipals", ID: &i_EnabledServicePrincipals, Members: &m_EnabledServicePrincipals, Type: smithy.ShapeTypeList, Ext: &eListAWSServiceAccessForOrganizationResponse_EnabledServicePrincipals})
-var sListAWSServiceAccessForOrganizationResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAWSServiceAccessForOrganizationResponse_NextToken})
-var sListChildrenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChildrenRequest, Members: &mListChildrenRequest, Type: smithy.ShapeTypeStructure, Ext: &eListChildrenRequest})
-var sListChildrenRequest_ParentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentId", ID: &i_ParentId, Type: smithy.ShapeTypeString, Ext: &eListChildrenRequest_ParentId})
-var sListChildrenRequest_ChildType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildType", ID: &iChildType, Members: &mChildType, Type: smithy.ShapeTypeEnum, Ext: &eListChildrenRequest_ChildType})
-var sListChildrenRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListChildrenRequest_NextToken})
-var sListChildrenRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListChildrenRequest_MaxResults})
-var sListChildrenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChildrenResponse, Members: &mListChildrenResponse, Type: smithy.ShapeTypeStructure, Ext: &eListChildrenResponse})
-var sListChildrenResponse_Children = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Children", ID: &i_Children, Members: &m_Children, Type: smithy.ShapeTypeList, Ext: &eListChildrenResponse_Children})
-var sListChildrenResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListChildrenResponse_NextToken})
-var sListCreateAccountStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCreateAccountStatusRequest, Members: &mListCreateAccountStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCreateAccountStatusRequest})
-var sListCreateAccountStatusRequest_States = smithy.NewStaticSchema(smithy.StaticSchema{Member: "States", ID: &i_CreateAccountStates, Members: &m_CreateAccountStates, Type: smithy.ShapeTypeList, Ext: &eListCreateAccountStatusRequest_States})
-var sListCreateAccountStatusRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCreateAccountStatusRequest_NextToken})
-var sListCreateAccountStatusRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListCreateAccountStatusRequest_MaxResults})
-var sListCreateAccountStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCreateAccountStatusResponse, Members: &mListCreateAccountStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCreateAccountStatusResponse})
-var sListCreateAccountStatusResponse_CreateAccountStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateAccountStatuses", ID: &i_CreateAccountStatuses, Members: &m_CreateAccountStatuses, Type: smithy.ShapeTypeList, Ext: &eListCreateAccountStatusResponse_CreateAccountStatuses})
-var sListCreateAccountStatusResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCreateAccountStatusResponse_NextToken})
-var sListDelegatedAdministratorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDelegatedAdministratorsRequest, Members: &mListDelegatedAdministratorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDelegatedAdministratorsRequest})
-var sListDelegatedAdministratorsRequest_ServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServicePrincipal", ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &eListDelegatedAdministratorsRequest_ServicePrincipal})
-var sListDelegatedAdministratorsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDelegatedAdministratorsRequest_NextToken})
-var sListDelegatedAdministratorsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDelegatedAdministratorsRequest_MaxResults})
-var sListDelegatedAdministratorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDelegatedAdministratorsResponse, Members: &mListDelegatedAdministratorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDelegatedAdministratorsResponse})
-var sListDelegatedAdministratorsResponse_DelegatedAdministrators = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DelegatedAdministrators", ID: &i_DelegatedAdministrators, Members: &m_DelegatedAdministrators, Type: smithy.ShapeTypeList, Ext: &eListDelegatedAdministratorsResponse_DelegatedAdministrators})
-var sListDelegatedAdministratorsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDelegatedAdministratorsResponse_NextToken})
-var sListDelegatedServicesForAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDelegatedServicesForAccountRequest, Members: &mListDelegatedServicesForAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDelegatedServicesForAccountRequest})
-var sListDelegatedServicesForAccountRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eListDelegatedServicesForAccountRequest_AccountId})
-var sListDelegatedServicesForAccountRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDelegatedServicesForAccountRequest_NextToken})
-var sListDelegatedServicesForAccountRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListDelegatedServicesForAccountRequest_MaxResults})
-var sListDelegatedServicesForAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDelegatedServicesForAccountResponse, Members: &mListDelegatedServicesForAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDelegatedServicesForAccountResponse})
-var sListDelegatedServicesForAccountResponse_DelegatedServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DelegatedServices", ID: &i_DelegatedServices, Members: &m_DelegatedServices, Type: smithy.ShapeTypeList, Ext: &eListDelegatedServicesForAccountResponse_DelegatedServices})
-var sListDelegatedServicesForAccountResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDelegatedServicesForAccountResponse_NextToken})
-var sListEffectivePolicyValidationErrorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEffectivePolicyValidationErrorsRequest, Members: &mListEffectivePolicyValidationErrorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEffectivePolicyValidationErrorsRequest})
-var sListEffectivePolicyValidationErrorsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eListEffectivePolicyValidationErrorsRequest_AccountId})
-var sListEffectivePolicyValidationErrorsRequest_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iEffectivePolicyType, Members: &mEffectivePolicyType, Type: smithy.ShapeTypeEnum, Ext: &eListEffectivePolicyValidationErrorsRequest_PolicyType})
-var sListEffectivePolicyValidationErrorsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEffectivePolicyValidationErrorsRequest_NextToken})
-var sListEffectivePolicyValidationErrorsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListEffectivePolicyValidationErrorsRequest_MaxResults})
-var sListEffectivePolicyValidationErrorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEffectivePolicyValidationErrorsResponse, Members: &mListEffectivePolicyValidationErrorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEffectivePolicyValidationErrorsResponse})
-var sListEffectivePolicyValidationErrorsResponse_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eListEffectivePolicyValidationErrorsResponse_AccountId})
-var sListEffectivePolicyValidationErrorsResponse_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iEffectivePolicyType, Members: &mEffectivePolicyType, Type: smithy.ShapeTypeEnum, Ext: &eListEffectivePolicyValidationErrorsResponse_PolicyType})
-var sListEffectivePolicyValidationErrorsResponse_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_Path, Type: smithy.ShapeTypeString, Ext: &eListEffectivePolicyValidationErrorsResponse_Path})
-var sListEffectivePolicyValidationErrorsResponse_EvaluationTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListEffectivePolicyValidationErrorsResponse_EvaluationTimestamp})
-var sListEffectivePolicyValidationErrorsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEffectivePolicyValidationErrorsResponse_NextToken})
-var sListEffectivePolicyValidationErrorsResponse_EffectivePolicyValidationErrors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectivePolicyValidationErrors", ID: &i_EffectivePolicyValidationErrors, Members: &m_EffectivePolicyValidationErrors, Type: smithy.ShapeTypeList, Ext: &eListEffectivePolicyValidationErrorsResponse_EffectivePolicyValidationErrors})
-var sListHandshakesForAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHandshakesForAccountRequest, Members: &mListHandshakesForAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eListHandshakesForAccountRequest})
-var sListHandshakesForAccountRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iHandshakeFilter, Members: &mHandshakeFilter, Type: smithy.ShapeTypeStructure, Ext: &eListHandshakesForAccountRequest_Filter})
-var sListHandshakesForAccountRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListHandshakesForAccountRequest_NextToken})
-var sListHandshakesForAccountRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListHandshakesForAccountRequest_MaxResults})
-var sListHandshakesForAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHandshakesForAccountResponse, Members: &mListHandshakesForAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eListHandshakesForAccountResponse})
-var sListHandshakesForAccountResponse_Handshakes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Handshakes", ID: &i_Handshakes, Members: &m_Handshakes, Type: smithy.ShapeTypeList, Ext: &eListHandshakesForAccountResponse_Handshakes})
-var sListHandshakesForAccountResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListHandshakesForAccountResponse_NextToken})
-var sListHandshakesForOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHandshakesForOrganizationRequest, Members: &mListHandshakesForOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eListHandshakesForOrganizationRequest})
-var sListHandshakesForOrganizationRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iHandshakeFilter, Members: &mHandshakeFilter, Type: smithy.ShapeTypeStructure, Ext: &eListHandshakesForOrganizationRequest_Filter})
-var sListHandshakesForOrganizationRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListHandshakesForOrganizationRequest_NextToken})
-var sListHandshakesForOrganizationRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListHandshakesForOrganizationRequest_MaxResults})
-var sListHandshakesForOrganizationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHandshakesForOrganizationResponse, Members: &mListHandshakesForOrganizationResponse, Type: smithy.ShapeTypeStructure, Ext: &eListHandshakesForOrganizationResponse})
-var sListHandshakesForOrganizationResponse_Handshakes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Handshakes", ID: &i_Handshakes, Members: &m_Handshakes, Type: smithy.ShapeTypeList, Ext: &eListHandshakesForOrganizationResponse_Handshakes})
-var sListHandshakesForOrganizationResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListHandshakesForOrganizationResponse_NextToken})
-var sListInboundResponsibilityTransfersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInboundResponsibilityTransfersRequest, Members: &mListInboundResponsibilityTransfersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInboundResponsibilityTransfersRequest})
-var sListInboundResponsibilityTransfersRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iResponsibilityTransferType, Members: &mResponsibilityTransferType, Type: smithy.ShapeTypeEnum, Ext: &eListInboundResponsibilityTransfersRequest_Type})
-var sListInboundResponsibilityTransfersRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResponsibilityTransferId, Type: smithy.ShapeTypeString, Ext: &eListInboundResponsibilityTransfersRequest_Id})
-var sListInboundResponsibilityTransfersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListInboundResponsibilityTransfersRequest_NextToken})
-var sListInboundResponsibilityTransfersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListInboundResponsibilityTransfersRequest_MaxResults})
-var sListInboundResponsibilityTransfersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInboundResponsibilityTransfersResponse, Members: &mListInboundResponsibilityTransfersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInboundResponsibilityTransfersResponse})
-var sListInboundResponsibilityTransfersResponse_ResponsibilityTransfers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponsibilityTransfers", ID: &i_ResponsibilityTransfers, Members: &m_ResponsibilityTransfers, Type: smithy.ShapeTypeList, Ext: &eListInboundResponsibilityTransfersResponse_ResponsibilityTransfers})
-var sListInboundResponsibilityTransfersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListInboundResponsibilityTransfersResponse_NextToken})
-var sListOrganizationalUnitsForParentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationalUnitsForParentRequest, Members: &mListOrganizationalUnitsForParentRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationalUnitsForParentRequest})
-var sListOrganizationalUnitsForParentRequest_ParentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParentId", ID: &i_ParentId, Type: smithy.ShapeTypeString, Ext: &eListOrganizationalUnitsForParentRequest_ParentId})
-var sListOrganizationalUnitsForParentRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOrganizationalUnitsForParentRequest_NextToken})
-var sListOrganizationalUnitsForParentRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListOrganizationalUnitsForParentRequest_MaxResults})
-var sListOrganizationalUnitsForParentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOrganizationalUnitsForParentResponse, Members: &mListOrganizationalUnitsForParentResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOrganizationalUnitsForParentResponse})
-var sListOrganizationalUnitsForParentResponse_OrganizationalUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnits", ID: &i_OrganizationalUnits, Members: &m_OrganizationalUnits, Type: smithy.ShapeTypeList, Ext: &eListOrganizationalUnitsForParentResponse_OrganizationalUnits})
-var sListOrganizationalUnitsForParentResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOrganizationalUnitsForParentResponse_NextToken})
-var sListOutboundResponsibilityTransfersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOutboundResponsibilityTransfersRequest, Members: &mListOutboundResponsibilityTransfersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOutboundResponsibilityTransfersRequest})
-var sListOutboundResponsibilityTransfersRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iResponsibilityTransferType, Members: &mResponsibilityTransferType, Type: smithy.ShapeTypeEnum, Ext: &eListOutboundResponsibilityTransfersRequest_Type})
-var sListOutboundResponsibilityTransfersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOutboundResponsibilityTransfersRequest_NextToken})
-var sListOutboundResponsibilityTransfersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListOutboundResponsibilityTransfersRequest_MaxResults})
-var sListOutboundResponsibilityTransfersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOutboundResponsibilityTransfersResponse, Members: &mListOutboundResponsibilityTransfersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOutboundResponsibilityTransfersResponse})
-var sListOutboundResponsibilityTransfersResponse_ResponsibilityTransfers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponsibilityTransfers", ID: &i_ResponsibilityTransfers, Members: &m_ResponsibilityTransfers, Type: smithy.ShapeTypeList, Ext: &eListOutboundResponsibilityTransfersResponse_ResponsibilityTransfers})
-var sListOutboundResponsibilityTransfersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListOutboundResponsibilityTransfersResponse_NextToken})
-var sListParentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListParentsRequest, Members: &mListParentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListParentsRequest})
-var sListParentsRequest_ChildId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChildId", ID: &i_ChildId, Type: smithy.ShapeTypeString, Ext: &eListParentsRequest_ChildId})
-var sListParentsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListParentsRequest_NextToken})
-var sListParentsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListParentsRequest_MaxResults})
-var sListParentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListParentsResponse, Members: &mListParentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListParentsResponse})
-var sListParentsResponse_Parents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parents", ID: &i_Parents, Members: &m_Parents, Type: smithy.ShapeTypeList, Ext: &eListParentsResponse_Parents})
-var sListParentsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListParentsResponse_NextToken})
-var sListPoliciesForTargetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPoliciesForTargetRequest, Members: &mListPoliciesForTargetRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPoliciesForTargetRequest})
-var sListPoliciesForTargetRequest_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetId", ID: &i_PolicyTargetId, Type: smithy.ShapeTypeString, Ext: &eListPoliciesForTargetRequest_TargetId})
-var sListPoliciesForTargetRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &eListPoliciesForTargetRequest_Filter})
-var sListPoliciesForTargetRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPoliciesForTargetRequest_NextToken})
-var sListPoliciesForTargetRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPoliciesForTargetRequest_MaxResults})
-var sListPoliciesForTargetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPoliciesForTargetResponse, Members: &mListPoliciesForTargetResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPoliciesForTargetResponse})
-var sListPoliciesForTargetResponse_Policies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policies", ID: &i_Policies, Members: &m_Policies, Type: smithy.ShapeTypeList, Ext: &eListPoliciesForTargetResponse_Policies})
-var sListPoliciesForTargetResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPoliciesForTargetResponse_NextToken})
-var sListPoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPoliciesRequest, Members: &mListPoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPoliciesRequest})
-var sListPoliciesRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &eListPoliciesRequest_Filter})
-var sListPoliciesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPoliciesRequest_NextToken})
-var sListPoliciesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPoliciesRequest_MaxResults})
-var sListPoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPoliciesResponse, Members: &mListPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPoliciesResponse})
-var sListPoliciesResponse_Policies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policies", ID: &i_Policies, Members: &m_Policies, Type: smithy.ShapeTypeList, Ext: &eListPoliciesResponse_Policies})
-var sListPoliciesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPoliciesResponse_NextToken})
-var sListRootsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRootsRequest, Members: &mListRootsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRootsRequest})
-var sListRootsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRootsRequest_NextToken})
-var sListRootsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRootsRequest_MaxResults})
-var sListRootsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRootsResponse, Members: &mListRootsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRootsResponse})
-var sListRootsResponse_Roots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Roots", ID: &i_Roots, Members: &m_Roots, Type: smithy.ShapeTypeList, Ext: &eListRootsResponse_Roots})
-var sListRootsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRootsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_TaggableResourceId, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceId})
-var sListTagsForResourceRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_NextToken})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListTagsForResourceResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceResponse_NextToken})
-var sListTargetsForPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTargetsForPolicyRequest, Members: &mListTargetsForPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTargetsForPolicyRequest})
-var sListTargetsForPolicyRequest_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eListTargetsForPolicyRequest_PolicyId})
-var sListTargetsForPolicyRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTargetsForPolicyRequest_NextToken})
-var sListTargetsForPolicyRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTargetsForPolicyRequest_MaxResults})
-var sListTargetsForPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTargetsForPolicyResponse, Members: &mListTargetsForPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTargetsForPolicyResponse})
-var sListTargetsForPolicyResponse_Targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Targets", ID: &i_PolicyTargets, Members: &m_PolicyTargets, Type: smithy.ShapeTypeList, Ext: &eListTargetsForPolicyResponse_Targets})
-var sListTargetsForPolicyResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTargetsForPolicyResponse_NextToken})
-var sMoveAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMoveAccountRequest, Members: &mMoveAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eMoveAccountRequest})
-var sMoveAccountRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eMoveAccountRequest_AccountId})
-var sMoveAccountRequest_SourceParentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceParentId", ID: &i_ParentId, Type: smithy.ShapeTypeString, Ext: &eMoveAccountRequest_SourceParentId})
-var sMoveAccountRequest_DestinationParentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationParentId", ID: &i_ParentId, Type: smithy.ShapeTypeString, Ext: &eMoveAccountRequest_DestinationParentId})
-var sPutResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyRequest, Members: &mPutResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyRequest})
-var sPutResourcePolicyRequest_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_ResourcePolicyContent, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_Content})
-var sPutResourcePolicyRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &ePutResourcePolicyRequest_Tags})
-var sPutResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyResponse, Members: &mPutResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyResponse})
-var sPutResourcePolicyResponse_ResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePolicy", ID: &iResourcePolicy, Members: &mResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyResponse_ResourcePolicy})
-var sRegisterDelegatedAdministratorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterDelegatedAdministratorRequest, Members: &mRegisterDelegatedAdministratorRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterDelegatedAdministratorRequest})
-var sRegisterDelegatedAdministratorRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRegisterDelegatedAdministratorRequest_AccountId})
-var sRegisterDelegatedAdministratorRequest_ServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServicePrincipal", ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &eRegisterDelegatedAdministratorRequest_ServicePrincipal})
-var sRemoveAccountFromOrganizationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveAccountFromOrganizationRequest, Members: &mRemoveAccountFromOrganizationRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveAccountFromOrganizationRequest})
-var sRemoveAccountFromOrganizationRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRemoveAccountFromOrganizationRequest_AccountId})
-var sResendOneTimePasscodeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResendOneTimePasscodeRequest, Members: &mResendOneTimePasscodeRequest, Type: smithy.ShapeTypeStructure, Ext: &eResendOneTimePasscodeRequest})
-var sResendOneTimePasscodeRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_OneTimePasscodeResourceId, Type: smithy.ShapeTypeString, Ext: &eResendOneTimePasscodeRequest_ResourceId})
-var sResendOneTimePasscodeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResendOneTimePasscodeResponse, Members: &mResendOneTimePasscodeResponse, Type: smithy.ShapeTypeStructure, Ext: &eResendOneTimePasscodeResponse})
-var sResendOneTimePasscodeResponse_PasscodesRemaining = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PasscodesRemaining", ID: &i_PasscodesRemaining, Type: smithy.ShapeTypeInteger, Ext: &eResendOneTimePasscodeResponse_PasscodesRemaining})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_TaggableResourceId, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceId})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTerminateResponsibilityTransferRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateResponsibilityTransferRequest, Members: &mTerminateResponsibilityTransferRequest, Type: smithy.ShapeTypeStructure, Ext: &eTerminateResponsibilityTransferRequest})
-var sTerminateResponsibilityTransferRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResponsibilityTransferId, Type: smithy.ShapeTypeString, Ext: &eTerminateResponsibilityTransferRequest_Id})
-var sTerminateResponsibilityTransferRequest_EndTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTerminateResponsibilityTransferRequest_EndTimestamp})
-var sTerminateResponsibilityTransferResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerminateResponsibilityTransferResponse, Members: &mTerminateResponsibilityTransferResponse, Type: smithy.ShapeTypeStructure, Ext: &eTerminateResponsibilityTransferResponse})
-var sTerminateResponsibilityTransferResponse_ResponsibilityTransfer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponsibilityTransfer", ID: &iResponsibilityTransfer, Members: &mResponsibilityTransfer, Type: smithy.ShapeTypeStructure, Ext: &eTerminateResponsibilityTransferResponse_ResponsibilityTransfer})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_TaggableResourceId, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceId})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUpdateOrganizationalUnitRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOrganizationalUnitRequest, Members: &mUpdateOrganizationalUnitRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOrganizationalUnitRequest})
-var sUpdateOrganizationalUnitRequest_OrganizationalUnitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnitId", ID: &i_OrganizationalUnitId, Type: smithy.ShapeTypeString, Ext: &eUpdateOrganizationalUnitRequest_OrganizationalUnitId})
-var sUpdateOrganizationalUnitRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_OrganizationalUnitName, Type: smithy.ShapeTypeString, Ext: &eUpdateOrganizationalUnitRequest_Name})
-var sUpdateOrganizationalUnitResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOrganizationalUnitResponse, Members: &mUpdateOrganizationalUnitResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOrganizationalUnitResponse})
-var sUpdateOrganizationalUnitResponse_OrganizationalUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OrganizationalUnit", ID: &iOrganizationalUnit, Members: &mOrganizationalUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOrganizationalUnitResponse_OrganizationalUnit})
-var sUpdatePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePolicyRequest, Members: &mUpdatePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePolicyRequest})
-var sUpdatePolicyRequest_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyRequest_PolicyId})
-var sUpdatePolicyRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyRequest_Name})
-var sUpdatePolicyRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_PolicyDescription, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyRequest_Description})
-var sUpdatePolicyRequest_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_PolicyContent, Type: smithy.ShapeTypeString, Ext: &eUpdatePolicyRequest_Content})
-var sUpdatePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePolicyResponse, Members: &mUpdatePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePolicyResponse})
-var sUpdatePolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &iPolicy, Members: &mPolicy, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePolicyResponse_Policy})
-var sUpdateResponsibilityTransferRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResponsibilityTransferRequest, Members: &mUpdateResponsibilityTransferRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResponsibilityTransferRequest})
-var sUpdateResponsibilityTransferRequest_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ResponsibilityTransferId, Type: smithy.ShapeTypeString, Ext: &eUpdateResponsibilityTransferRequest_Id})
-var sUpdateResponsibilityTransferRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResponsibilityTransferName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUpdateResponsibilityTransferRequest_Name})
-var sUpdateResponsibilityTransferResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResponsibilityTransferResponse, Members: &mUpdateResponsibilityTransferResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResponsibilityTransferResponse})
-var sUpdateResponsibilityTransferResponse_ResponsibilityTransfer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponsibilityTransfer", ID: &iResponsibilityTransfer, Members: &mResponsibilityTransfer, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResponsibilityTransferResponse_ResponsibilityTransfer})
+var s5e56 = s(&i5e56, nil, nil, kO, &e5e56)
+var sP7Ys = s(&iP7Ys, nil, nil, kO, &eP7Ys)
+var s2zEh = s(&i2zEh, nil, nil, kO, &e2zEh)
+var sPpHw = s(&iPpHw, nil, nil, kO, &ePpHw)
+var sHsqn = s(&iHsqn, nil, nil, kO, &eHsqn)
+var sYB2L = s(&iYB2L, nil, nil, kO, &eYB2L)
+var smjQq = s(&imjQq, nil, nil, kO, &emjQq)
+var sjKaA = s(&ijKaA, nil, nil, kO, &ejKaA)
+var sszvs = s(&iszvs, nil, nil, kO, &eszvs)
+var sKwUX = s(&iKwUX, nil, nil, kO, &eKwUX)
+var szr5O = s(&izr5O, nil, nil, kO, &ezr5O)
+var sRHHo = s(&iRHHo, nil, nil, kO, &eRHHo)
+var ssmFW = s(&ismFW, nil, nil, kO, &esmFW)
+var s3kzo = s(&i3kzo, nil, nil, kO, &e3kzo)
+var sNxOW = s(&iNxOW, nil, nil, kO, &eNxOW)
+var sff6H = s(&iff6H, nil, nil, kO, &eff6H)
+var sDGTb = s(&iDGTb, nil, nil, kO, &eDGTb)
+var spQHR = s(&ipQHR, nil, nil, kO, &epQHR)
+var s6lbc = s(&i6lbc, nil, nil, kO, &e6lbc)
+var sDkMg = s(&iDkMg, nil, nil, kO, &eDkMg)
+var sUkdg = s(&iUkdg, nil, nil, kO, &eUkdg)
+var sdZfg = s(&idZfg, nil, nil, kO, &edZfg)
+var sThXo = s(&iThXo, nil, nil, kO, &eThXo)
+var sY2BV = s(&iY2BV, nil, nil, kO, &eY2BV)
+var sbLnD = s(&ibLnD, nil, nil, kO, &ebLnD)
+var svjMt = s(&ivjMt, nil, nil, kO, &evjMt)
+var sHiSn = s(&iHiSn, nil, nil, kO, &eHiSn)
+var s1b6w = s(&i1b6w, nil, nil, kO, &e1b6w)
+var sLA0R = s(&iLA0R, nil, nil, kO, &eLA0R)
+var siVDr = s(&iiVDr, nil, nil, kO, &eiVDr)
+var sJreY = s(&iJreY, nil, nil, kO, &eJreY)
+var s48Ru = s(&i48Ru, nil, nil, kO, &e48Ru)
+var sQNCJ = s(&iQNCJ, nil, nil, kO, &eQNCJ)
+var se7g0 = s(&ie7g0, nil, nil, kO, &ee7g0)
+var sLMyZ = s(&iLMyZ, nil, nil, kO, &eLMyZ)
+var smAWX = s(&imAWX, nil, nil, kO, &emAWX)
+var sJgMp = s(&iJgMp, nil, nil, kO, &eJgMp)
+var sP8d5 = s(&iP8d5, nil, nil, kO, &eP8d5)
+var s9IH3 = s(&i9IH3, nil, nil, kO, &e9IH3)
+var sACLh = s(&iACLh, nil, nil, kO, &eACLh)
+var sfHJI = s(&ifHJI, nil, nil, kO, &efHJI)
+var sliwK = s(&iliwK, nil, nil, kO, &eliwK)
+var sjI7W = s(&ijI7W, nil, nil, kO, &ejI7W)
+var suGqg = s(&iuGqg, nil, nil, kO, &euGqg)
+var stTAe = s(&itTAe, nil, nil, kO, &etTAe)
+var si815 = s(&ii815, nil, nil, kO, &ei815)
+var sJLMG = s(&iJLMG, nil, nil, kO, &eJLMG)
+var s0mlp = s(&i0mlp, nil, nil, kO, &e0mlp)
+var sA37y = s(&iA37y, nil, nil, kO, &eA37y)
+var sD5IJ = s(&iD5IJ, nil, nil, kO, &eD5IJ)
+var s3NCk = s(&i3NCk, nil, nil, kO, &e3NCk)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sYz7R = s(&iYz7R, nil, nil, kO, &eYz7R)
+var skG8E = s(&ikG8E, nil, nil, kO, &ekG8E)
+var soTjO = s(&ioTjO, nil, nil, kO, &eoTjO)
+var s67Tj = s(&i67Tj, nil, nil, kO, &e67Tj)
+var sqfwh = s(&iqfwh, nil, nil, kO, &eqfwh)
+var sJa9h = s(&iJa9h, nil, nil, kO, &eJa9h)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sfLZH = s(&ifLZH, nil, nil, kO, &efLZH)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sFmKM = s(&iFmKM, nil, nil, kO, &eFmKM)
+var shW3G = s(&ihW3G, nil, nil, kO, &ehW3G)
+var sRSAo = s(&iRSAo, nil, nil, kO, &eRSAo)
+var sQmst = s(&iQmst, nil, &t1, kV, &eQmst)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var sxSnA = f("Message", &i9iqi, nil, nil, ks, &exSnA)
+var sHPHl = s(&iHPHl, &mHPHl, &t2, kT, &eHPHl)
+var sBaAm = f("Message", &i9iqi, nil, nil, ks, &eBaAm)
+var sgytr = f("Reason", &ikjoC, &mkjoC, nil, ke, &egytr)
+var skjoC = s(&ikjoC, &mkjoC, nil, ke, &ekjoC)
+var smpI2 = f("ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE", &pUnit, nil, nil, kT, &empI2)
+var sQoNu = s(&iQoNu, &mQoNu, nil, kT, &eQoNu)
+var sT6Qc = f("Id", &iB6R6, nil, nil, ks, &eT6Qc)
+var s3TaL = f("Arn", &iC3T0, nil, nil, ks, &e3TaL)
+var sAoKm = f("Email", &iBLO0, nil, &t3, ks, &eAoKm)
+var swluN = f("Name", &ijeT1, nil, &t3, ks, &ewluN)
+var s7ug0 = f("Status", &iyHvt, &myHvt, nil, ke, &e7ug0)
+var sIhhe = f("State", &i4QeG, &m4QeG, nil, ke, &eIhhe)
+var sSygz = f("Paths", &iHZIe, &mHZIe, nil, kL, &eSygz)
+var sSHFt = f("JoinedMethod", &iUcPJ, &mUcPJ, nil, ke, &eSHFt)
+var sZPa7 = f("JoinedTimestamp", &inIVj, nil, nil, kt, &eZPa7)
+var skxb5 = s(&ikxb5, &mkxb5, &t4, kT, &ekxb5)
+var srDBs = f("Message", &i9iqi, nil, nil, ks, &erDBs)
+var s0Kly = s(&i0Kly, &m0Kly, &t4, kT, &e0Kly)
+var sxC9D = f("Message", &i9iqi, nil, nil, ks, &exC9D)
+var sC3T0 = s(&iC3T0, nil, nil, ks, &eC3T0)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sUcPJ = s(&iUcPJ, &mUcPJ, nil, ke, &eUcPJ)
+var s7363 = f("INVITED", &pUnit, nil, nil, kT, &e7363)
+var sgaTp = f("CREATED", &pUnit, nil, nil, kT, &egaTp)
+var sjeT1 = s(&ijeT1, nil, &t5, ks, &ejeT1)
+var s48E3 = s(&i48E3, &m48E3, &t6, kT, &e48E3)
+var s8Nom = f("Message", &i9iqi, nil, nil, ks, &e8Nom)
+var sQ2kD = s(&iQ2kD, &mQ2kD, &t4, kT, &eQ2kD)
+var slroN = f("Message", &i9iqi, nil, nil, ks, &elroN)
+var sOO0C = s(&iOO0C, &mOO0C, &t2, kT, &eOO0C)
+var skwxY = f("Message", &i9iqi, nil, nil, ks, &ekwxY)
+var sVuhZ = s(&iVuhZ, &mVuhZ, nil, kL, &eVuhZ)
+var sqfUf = f("member", &iQoNu, &mQoNu, nil, kT, &eqfUf)
+var s4QeG = s(&i4QeG, &m4QeG, nil, ke, &e4QeG)
+var ssqpO = f("PENDING_ACTIVATION", &pUnit, nil, nil, kT, &esqpO)
+var sNwTK = f("ACTIVE", &pUnit, nil, nil, kT, &eNwTK)
+var sotMU = f("SUSPENDED", &pUnit, nil, nil, kT, &eotMU)
+var sZaID = f("PENDING_CLOSURE", &pUnit, nil, nil, kT, &eZaID)
+var svAkQ = f("CLOSED", &pUnit, nil, nil, kT, &evAkQ)
+var syHvt = s(&iyHvt, &myHvt, nil, ke, &eyHvt)
+var sY7ja = f("ACTIVE", &pUnit, nil, nil, kT, &eY7ja)
+var sIRUq = f("SUSPENDED", &pUnit, nil, nil, kT, &eIRUq)
+var s3hwu = f("PENDING_CLOSURE", &pUnit, nil, nil, kT, &e3hwu)
+var si7lp = s(&ii7lp, &mi7lp, nil, ke, &ei7lp)
+var sldbf = f("INVITE_ACCOUNT_TO_ORGANIZATION", &pUnit, nil, nil, kT, &eldbf)
+var sYNDU = f("ENABLE_ALL_FEATURES", &pUnit, nil, nil, kT, &eYNDU)
+var sjS90 = f("APPROVE_ALL_FEATURES", &pUnit, nil, nil, kT, &ejS90)
+var sdZWz = f("ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE", &pUnit, nil, nil, kT, &edZWz)
+var seYEA = f("TRANSFER_RESPONSIBILITY", &pUnit, nil, nil, kT, &eeYEA)
+var se4oX = s(&ie4oX, &me4oX, &t4, kT, &ee4oX)
+var sPxST = f("Message", &i9iqi, nil, nil, ks, &ePxST)
+var snlPe = s(&inlPe, nil, nil, kz, &enlPe)
+var sgr6x = s(&igr6x, &mgr6x, &t6, kT, &egr6x)
+var s1re4 = f("Message", &i9iqi, nil, nil, ks, &e1re4)
+var sKhqy = s(&iKhqy, &mKhqy, nil, kT, &eKhqy)
+var sZezA = f("Id", &iR32W, nil, nil, ks, &eZezA)
+var sc3Ux = f("Type", &i7rqo, &m7rqo, nil, ke, &ec3Ux)
+var sR32W = s(&iR32W, nil, nil, ks, &eR32W)
+var sFQBQ = s(&iFQBQ, &mFQBQ, &t6, kT, &eFQBQ)
+var smzfp = f("Message", &i9iqi, nil, nil, ks, &emzfp)
+var s7T26 = s(&i7T26, &m7T26, nil, kL, &e7T26)
+var sce77 = f("member", &iKhqy, &mKhqy, nil, kT, &ece77)
+var s7rqo = s(&i7rqo, &m7rqo, nil, ke, &e7rqo)
+var slbAk = f("ACCOUNT", &pUnit, nil, nil, kT, &elbAk)
+var sWCiQ = f("ORGANIZATIONAL_UNIT", &pUnit, nil, nil, kT, &eWCiQ)
+var sXhbY = s(&iXhbY, &mXhbY, &t4, kT, &eXhbY)
+var sBycr = f("Message", &i9iqi, nil, nil, ks, &eBycr)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sNc7w = f("Message", &i9iqi, nil, nil, ks, &eNc7w)
+var sjRAZ = s(&ijRAZ, &mjRAZ, &t4, kT, &ejRAZ)
+var sl1DB = f("Message", &i9iqi, nil, nil, ks, &el1DB)
+var suG8o = f("Reason", &inOjV, &mnOjV, nil, ke, &euG8o)
+var snOjV = s(&inOjV, &mnOjV, nil, ke, &enOjV)
+var sBIhp = f("ACCOUNT_NUMBER_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eBIhp)
+var s8vhU = f("HANDSHAKE_RATE_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e8vhU)
+var sQAdV = f("OU_NUMBER_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eQAdV)
+var sC05Z = f("OU_DEPTH_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eC05Z)
+var sJqXb = f("POLICY_NUMBER_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eJqXb)
+var sQAut = f("POLICY_CONTENT_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eQAut)
+var stby3 = f("MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &etby3)
+var s4bii = f("MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e4bii)
+var slIf9 = f("ACCOUNT_CANNOT_LEAVE_ORGANIZATION", &pUnit, nil, nil, kT, &elIf9)
+var sBULD = f("ACCOUNT_CANNOT_LEAVE_WITHOUT_EULA", &pUnit, nil, nil, kT, &eBULD)
+var srttu = f("ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION", &pUnit, nil, nil, kT, &erttu)
+var sAfwe = f("MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED", &pUnit, nil, nil, kT, &eAfwe)
+var s6iGg = f("MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED", &pUnit, nil, nil, kT, &e6iGg)
+var sTrYN = f("ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eTrYN)
+var sit8s = f("MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE", &pUnit, nil, nil, kT, &eit8s)
+var sTiIO = f("MASTER_ACCOUNT_MISSING_CONTACT_INFO", &pUnit, nil, nil, kT, &eTiIO)
+var s3CHp = f("MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED", &pUnit, nil, nil, kT, &e3CHp)
+var s8bmX = f("ORGANIZATION_NOT_IN_ALL_FEATURES_MODE", &pUnit, nil, nil, kT, &e8bmX)
+var sMgwl = f("CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION", &pUnit, nil, nil, kT, &eMgwl)
+var sPt7O = f("EMAIL_VERIFICATION_CODE_EXPIRED", &pUnit, nil, nil, kT, &ePt7O)
+var s6p37 = f("WAIT_PERIOD_ACTIVE", &pUnit, nil, nil, kT, &e6p37)
+var sdrua = f("MAX_TAG_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &edrua)
+var sEcqr = f("TAG_POLICY_VIOLATION", &pUnit, nil, nil, kT, &eEcqr)
+var sypdf = f("MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eypdf)
+var s033y = f("CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR", &pUnit, nil, nil, kT, &e033y)
+var sPGzP = f("CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG", &pUnit, nil, nil, kT, &ePGzP)
+var sDGf9 = f("DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE", &pUnit, nil, nil, kT, &eDGf9)
+var saxeu = f("POLICY_TYPE_ENABLED_FOR_THIS_SERVICE", &pUnit, nil, nil, kT, &eaxeu)
+var sq7Z7 = f("MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE", &pUnit, nil, nil, kT, &eq7Z7)
+var sJVC4 = f("CANNOT_CLOSE_MANAGEMENT_ACCOUNT", &pUnit, nil, nil, kT, &eJVC4)
+var sb7KG = f("CLOSE_ACCOUNT_QUOTA_EXCEEDED", &pUnit, nil, nil, kT, &eb7KG)
+var sWhXx = f("CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eWhXx)
+var sW9xY = f("SERVICE_ACCESS_NOT_ENABLED", &pUnit, nil, nil, kT, &eW9xY)
+var s5ZGC = f("INVALID_PAYMENT_INSTRUMENT", &pUnit, nil, nil, kT, &e5ZGC)
+var s1Lcz = f("ACCOUNT_CREATION_NOT_COMPLETE", &pUnit, nil, nil, kT, &e1Lcz)
+var sQ35b = f("CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR", &pUnit, nil, nil, kT, &eQ35b)
+var sl1TC = f("ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &el1TC)
+var sGUpj = f("RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION", &pUnit, nil, nil, kT, &eGUpj)
+var sMVjU = f("RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION", &pUnit, nil, nil, kT, &eMVjU)
+var s7uPr = f("RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION", &pUnit, nil, nil, kT, &e7uPr)
+var s0fci = f("RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION", &pUnit, nil, nil, kT, &e0fci)
+var sHTbb = f("ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS", &pUnit, nil, nil, kT, &eHTbb)
+var sLVLV = f("TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS", &pUnit, nil, nil, kT, &eLVLV)
+var sxWcJ = f("TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS", &pUnit, nil, nil, kT, &exWcJ)
+var sERgR = f("UNSUPPORTED_PRICING", &pUnit, nil, nil, kT, &eERgR)
+var szeBX = f("UNMET_BILLING_PREREQUISITE", &pUnit, nil, nil, kT, &ezeBX)
+var sc22J = f("ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY", &pUnit, nil, nil, kT, &ec22J)
+var sLRnA = f("TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED", &pUnit, nil, nil, kT, &eLRnA)
+var sshcl = f("ONE_TIME_PASSCODE_NOT_APPLICABLE", &pUnit, nil, nil, kT, &eshcl)
+var s1Xxj = f("ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e1Xxj)
+var sueaN = f("INVALID_RESOURCE_STATE", &pUnit, nil, nil, kT, &eueaN)
+var sAXZu = f("ONE_TIME_PASSCODE_REQUIRED", &pUnit, nil, nil, kT, &eAXZu)
+var su7Tq = f("ONE_TIME_PASSCODE_INVALID", &pUnit, nil, nil, kT, &eu7Tq)
+var sXrvA = f("ONE_TIME_PASSCODE_EXPIRED", &pUnit, nil, nil, kT, &eXrvA)
+var sku2m = f("ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED", &pUnit, nil, nil, kT, &eku2m)
+var sJ082 = s(&iJ082, &mJ082, nil, ke, &eJ082)
+var sbUoD = f("ACCOUNT_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &ebUoD)
+var syErt = f("EMAIL_ALREADY_EXISTS", &pUnit, nil, nil, kT, &eyErt)
+var snoM2 = f("INVALID_ADDRESS", &pUnit, nil, nil, kT, &enoM2)
+var sbg92 = f("INVALID_EMAIL", &pUnit, nil, nil, kT, &ebg92)
+var smWkf = f("CONCURRENT_ACCOUNT_MODIFICATION", &pUnit, nil, nil, kT, &emWkf)
+var s6MJI = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &e6MJI)
+var s5cjK = f("GOVCLOUD_ACCOUNT_ALREADY_EXISTS", &pUnit, nil, nil, kT, &e5cjK)
+var syA7C = f("MISSING_BUSINESS_VALIDATION", &pUnit, nil, nil, kT, &eyA7C)
+var sPe0N = f("FAILED_BUSINESS_VALIDATION", &pUnit, nil, nil, kT, &ePe0N)
+var sgLor = f("PENDING_BUSINESS_VALIDATIONv", &pUnit, nil, nil, kT, &egLor)
+var sFebz = f("INVALID_IDENTITY_FOR_BUSINESS_VALIDATION", &pUnit, nil, nil, kT, &eFebz)
+var sMAGk = f("UNKNOWN_BUSINESS_VALIDATION", &pUnit, nil, nil, kT, &eMAGk)
+var sC5vS = f("MISSING_PAYMENT_INSTRUMENT", &pUnit, nil, nil, kT, &eC5vS)
+var sDi7n = f("INVALID_PAYMENT_INSTRUMENT", &pUnit, nil, nil, kT, &eDi7n)
+var sj8Cx = f("UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED", &pUnit, nil, nil, kT, &ej8Cx)
+var sWye0 = s(&iWye0, nil, &t5, ks, &eWye0)
+var skde5 = s(&ikde5, nil, nil, ks, &ekde5)
+var sTixZ = s(&iTixZ, &mTixZ, nil, ke, &eTixZ)
+var sl9En = f("IN_PROGRESS", &pUnit, nil, nil, kT, &el9En)
+var sRgdA = f("SUCCEEDED", &pUnit, nil, nil, kT, &eRgdA)
+var smkUu = f("FAILED", &pUnit, nil, nil, kT, &emkUu)
+var sdPvU = s(&idPvU, &mdPvU, nil, kL, &edPvU)
+var sVWGe = f("member", &iTixZ, &mTixZ, nil, ke, &eVWGe)
+var sZAfl = s(&iZAfl, &mZAfl, nil, kT, &eZAfl)
+var sjjgF = f("Id", &ikde5, nil, nil, ks, &ejjgF)
+var skiUP = f("AccountName", &iWye0, nil, &t3, ks, &ekiUP)
+var sRRhw = f("State", &iTixZ, &mTixZ, nil, ke, &eRRhw)
+var sMVL6 = f("RequestedTimestamp", &inIVj, nil, nil, kt, &eMVL6)
+var snq4Y = f("CompletedTimestamp", &inIVj, nil, nil, kt, &enq4Y)
+var swKjM = f("AccountId", &iB6R6, nil, nil, ks, &ewKjM)
+var saXWH = f("GovCloudAccountId", &iB6R6, nil, nil, ks, &eaXWH)
+var sNAIv = f("FailureReason", &iJ082, &mJ082, nil, ke, &eNAIv)
+var sMoCB = s(&iMoCB, &mMoCB, nil, kL, &eMoCB)
+var s16MI = f("member", &iZAfl, &mZAfl, nil, kT, &e16MI)
+var sfx8u = s(&ifx8u, &mfx8u, &t6, kT, &efx8u)
+var s7cF3 = f("Message", &i9iqi, nil, nil, ks, &e7cF3)
+var s6d0s = s(&i6d0s, &m6d0s, nil, kT, &e6d0s)
+var sldJo = f("Id", &iB6R6, nil, nil, ks, &eldJo)
+var sT58M = f("Arn", &iC3T0, nil, nil, ks, &eT58M)
+var skWak = f("Email", &iBLO0, nil, &t3, ks, &ekWak)
+var sQbSu = f("Name", &ijeT1, nil, &t3, ks, &eQbSu)
+var sNmF4 = f("Status", &iyHvt, &myHvt, nil, ke, &eNmF4)
+var s1eDS = f("State", &i4QeG, &m4QeG, nil, ke, &e1eDS)
+var spmW9 = f("JoinedMethod", &iUcPJ, &mUcPJ, nil, ke, &epmW9)
+var sDRBE = f("JoinedTimestamp", &inIVj, nil, nil, kt, &eDRBE)
+var sLN8Q = f("DelegationEnabledDate", &inIVj, nil, nil, kt, &eLN8Q)
+var sTgRU = s(&iTgRU, &mTgRU, nil, kL, &eTgRU)
+var sNELx = f("member", &i6d0s, &m6d0s, nil, kT, &eNELx)
+var sWCys = s(&iWCys, &mWCys, nil, kT, &eWCys)
+var sKtqh = f("ServicePrincipal", &iIfy4, nil, nil, ks, &eKtqh)
+var ssFq1 = f("DelegationEnabledDate", &inIVj, nil, nil, kt, &esFq1)
+var sJj2t = s(&iJj2t, &mJj2t, nil, kL, &eJj2t)
+var s4DIf = f("member", &iWCys, &mWCys, nil, kT, &e4DIf)
+var sRpFu = s(&iRpFu, &mRpFu, &t6, kT, &eRpFu)
+var sEo3x = f("Message", &i9iqi, nil, nil, ks, &eEo3x)
+var sDWHs = s(&iDWHs, &mDWHs, &t4, kT, &eDWHs)
+var sLeAe = f("Message", &i9iqi, nil, nil, ks, &eLeAe)
+var sE6Aq = s(&iE6Aq, &mE6Aq, &t4, kT, &eE6Aq)
+var sSIVz = f("Message", &i9iqi, nil, nil, ks, &eSIVz)
+var sxrJ5 = s(&ixrJ5, &mxrJ5, &t4, kT, &exrJ5)
+var sI7mO = f("Message", &i9iqi, nil, nil, ks, &eI7mO)
+var sDV6P = s(&iDV6P, &mDV6P, &t4, kT, &eDV6P)
+var sc4BI = f("Message", &i9iqi, nil, nil, ks, &ec4BI)
+var sH4q0 = s(&iH4q0, &mH4q0, &t4, kT, &eH4q0)
+var sMRWu = f("Message", &i9iqi, nil, nil, ks, &eMRWu)
+var sb9fR = s(&ib9fR, &mb9fR, nil, kT, &eb9fR)
+var soLeM = f("PolicyContent", &ih6Fx, nil, nil, ks, &eoLeM)
+var sojAP = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &eojAP)
+var sg2Z0 = f("TargetId", &im7iY, nil, nil, ks, &eg2Z0)
+var s4UgW = f("PolicyType", &iLUuz, &mLUuz, nil, ke, &e4UgW)
+var sVEZA = s(&iVEZA, &mVEZA, &t7, kT, &eVEZA)
+var s5KRJ = f("Message", &i9iqi, nil, nil, ks, &e5KRJ)
+var sLUuz = s(&iLUuz, &mLUuz, nil, ke, &eLUuz)
+var sVSEv = f("TAG_POLICY", &pUnit, nil, nil, kT, &eVSEv)
+var s0ga6 = f("BACKUP_POLICY", &pUnit, nil, nil, kT, &e0ga6)
+var skKdg = f("AISERVICES_OPT_OUT_POLICY", &pUnit, nil, nil, kT, &ekKdg)
+var sHHTH = f("CHATBOT_POLICY", &pUnit, nil, nil, kT, &eHHTH)
+var sndxW = f("DECLARATIVE_POLICY_EC2", &pUnit, nil, nil, kT, &endxW)
+var sbcHD = f("SECURITYHUB_POLICY", &pUnit, nil, nil, kT, &ebcHD)
+var sdN1t = f("SECURITYHUB_CSPM_POLICY", &pUnit, nil, nil, kT, &edN1t)
+var s75Rm = f("INSPECTOR_POLICY", &pUnit, nil, nil, kT, &e75Rm)
+var sO1Vi = f("UPGRADE_ROLLOUT_POLICY", &pUnit, nil, nil, kT, &eO1Vi)
+var sMQHQ = f("BEDROCK_POLICY", &pUnit, nil, nil, kT, &eMQHQ)
+var sQD6G = f("S3_POLICY", &pUnit, nil, nil, kT, &eQD6G)
+var sccPc = f("NETWORK_SECURITY_DIRECTOR_POLICY", &pUnit, nil, nil, kT, &eccPc)
+var scl4W = f("GUARDDUTY_POLICY", &pUnit, nil, nil, kT, &ecl4W)
+var sIXK9 = s(&iIXK9, &mIXK9, nil, kT, &eIXK9)
+var sgO3R = f("ErrorCode", &iw8IN, nil, nil, ks, &egO3R)
+var sVCGt = f("ErrorMessage", &iuPT3, nil, nil, ks, &eVCGt)
+var sboj9 = f("PathToError", &iTlGW, nil, nil, ks, &eboj9)
+var sLhUT = f("ContributingPolicies", &iSSbc, &mSSbc, nil, kL, &eLhUT)
+var sPhuu = s(&iPhuu, &mPhuu, nil, kL, &ePhuu)
+var s44Ej = f("member", &iIXK9, &mIXK9, nil, kT, &e44Ej)
+var sBLO0 = s(&iBLO0, nil, &t5, ks, &eBLO0)
+var smkp2 = s(&imkp2, &mmkp2, nil, kT, &emkp2)
+var szyfK = f("ServicePrincipal", &iIfy4, nil, nil, ks, &ezyfK)
+var sA3P1 = f("DateEnabled", &inIVj, nil, nil, kt, &eA3P1)
+var sG5NY = s(&iG5NY, &mG5NY, nil, kL, &eG5NY)
+var sTQeB = f("member", &imkp2, &mmkp2, nil, kT, &eTQeB)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sKyWX = s(&iKyWX, nil, nil, ks, &eKyWX)
+var sFXmj = s(&iFXmj, &mFXmj, &t4, kT, &eFXmj)
+var sMxRY = f("Message", &i9iqi, nil, nil, ks, &eMxRY)
+var sTcBp = s(&iTcBp, nil, nil, ks, &eTcBp)
+var sfjYU = s(&ifjYU, &mfjYU, nil, kT, &efjYU)
+var syIAd = f("Id", &iNTox, nil, nil, ks, &eyIAd)
+var sbx4I = f("Arn", &iZfta, nil, nil, ks, &ebx4I)
+var s7Pgp = f("Parties", &iW6xY, &mW6xY, nil, kL, &e7Pgp)
+var sINrT = f("State", &iWK6m, &mWK6m, nil, ke, &eINrT)
+var srIkT = f("RequestedTimestamp", &inIVj, nil, nil, kt, &erIkT)
+var sAjJz = f("ExpirationTimestamp", &inIVj, nil, nil, kt, &eAjJz)
+var sUtcs = f("Action", &ii7lp, &mi7lp, nil, ke, &eUtcs)
+var s3jxB = f("Resources", &ilN4N, &mlN4N, nil, kL, &e3jxB)
+var sXVqd = s(&iXVqd, &mXVqd, &t4, kT, &eXVqd)
+var sTyXr = f("Message", &i9iqi, nil, nil, ks, &eTyXr)
+var sZfta = s(&iZfta, nil, nil, ks, &eZfta)
+var sNxBO = s(&iNxBO, &mNxBO, &t4, kT, &eNxBO)
+var s6ilR = f("Message", &i9iqi, nil, nil, ks, &e6ilR)
+var slcIf = f("Reason", &icGP4, &mcGP4, nil, ke, &elcIf)
+var scGP4 = s(&icGP4, &mcGP4, nil, ke, &ecGP4)
+var sMjHF = f("ACCOUNT_NUMBER_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eMjHF)
+var sUgF6 = f("HANDSHAKE_RATE_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eUgF6)
+var sVYKj = f("ALREADY_IN_AN_ORGANIZATION", &pUnit, nil, nil, kT, &eVYKj)
+var sdosI = f("ORGANIZATION_ALREADY_HAS_ALL_FEATURES", &pUnit, nil, nil, kT, &edosI)
+var saHdZ = f("ORGANIZATION_IS_ALREADY_PENDING_ALL_FEATURES_MIGRATION", &pUnit, nil, nil, kT, &eaHdZ)
+var sUQU8 = f("INVITE_DISABLED_DURING_ENABLE_ALL_FEATURES", &pUnit, nil, nil, kT, &eUQU8)
+var sj934 = f("PAYMENT_INSTRUMENT_REQUIRED", &pUnit, nil, nil, kT, &ej934)
+var soKU5 = f("ORGANIZATION_FROM_DIFFERENT_SELLER_OF_RECORD", &pUnit, nil, nil, kT, &eoKU5)
+var sBg2x = f("ORGANIZATION_MEMBERSHIP_CHANGE_RATE_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eBg2x)
+var sEjEi = f("MANAGEMENT_ACCOUNT_EMAIL_NOT_VERIFIED", &pUnit, nil, nil, kT, &eEjEi)
+var sSVvZ = f("RESPONSIBILITY_TRANSFER_ALREADY_EXISTS", &pUnit, nil, nil, kT, &eSVvZ)
+var sy11s = f("SOURCE_AND_TARGET_CANNOT_MATCH", &pUnit, nil, nil, kT, &ey11s)
+var sFlOy = f("UNUSED_PREPAYMENT_BALANCE", &pUnit, nil, nil, kT, &eFlOy)
+var sO9Is = f("LEGACY_PERMISSIONS_STILL_IN_USE", &pUnit, nil, nil, kT, &eO9Is)
+var s0mLK = f("PAST_DUE_INVOICE", &pUnit, nil, nil, kT, &e0mLK)
+var si6jh = f("TARGET_ACCOUNT_VALIDATION_FAILURE", &pUnit, nil, nil, kT, &ei6jh)
+var s3G1t = s(&i3G1t, &m3G1t, nil, kT, &e3G1t)
+var sm434 = f("ActionType", &ii7lp, &mi7lp, nil, ke, &em434)
+var sAS0Z = f("ParentHandshakeId", &iNTox, nil, nil, ks, &eAS0Z)
+var sNTox = s(&iNTox, nil, nil, ks, &eNTox)
+var sKXH9 = s(&iKXH9, nil, &t5, ks, &eKXH9)
+var s1d5p = s(&i1d5p, &m1d5p, &t6, kT, &e1d5p)
+var sdLhb = f("Message", &i9iqi, nil, nil, ks, &edLhb)
+var sW6xY = s(&iW6xY, &mW6xY, nil, kL, &eW6xY)
+var scT9e = f("member", &izRua, &mzRua, nil, kT, &ecT9e)
+var szRua = s(&izRua, &mzRua, nil, kT, &ezRua)
+var sHSeX = f("Id", &iz5zJ, nil, &t3, ks, &eHSeX)
+var sAMI2 = f("Type", &isUdE, &msUdE, nil, ke, &eAMI2)
+var sz5zJ = s(&iz5zJ, nil, &t5, ks, &ez5zJ)
+var ssUdE = s(&isUdE, &msUdE, nil, ke, &esUdE)
+var soMn2 = f("ACCOUNT", &pUnit, nil, nil, kT, &eoMn2)
+var s6DOP = f("ORGANIZATION", &pUnit, nil, nil, kT, &e6DOP)
+var sUOub = f("EMAIL", &pUnit, nil, nil, kT, &eUOub)
+var sB3Hc = s(&iB3Hc, &mB3Hc, nil, kT, &eB3Hc)
+var sSqIr = f("Value", &ik3En, nil, &t3, ks, &eSqIr)
+var srwoO = f("Type", &iDPfR, &mDPfR, nil, ke, &erwoO)
+var sWQIM = f("Resources", &ilN4N, nil, nil, kL, &eWQIM)
+var slN4N = s(&ilN4N, &mlN4N, nil, kL, &elN4N)
+var snhgV = f("member", &iB3Hc, &mB3Hc, nil, kT, &enhgV)
+var sDPfR = s(&iDPfR, &mDPfR, nil, ke, &eDPfR)
+var sDVnx = f("ACCOUNT", &pUnit, nil, nil, kT, &eDVnx)
+var suRCV = f("ORGANIZATION", &pUnit, nil, nil, kT, &euRCV)
+var sn2x4 = f("ORGANIZATION_FEATURE_SET", &pUnit, nil, nil, kT, &en2x4)
+var sia1w = f("EMAIL", &pUnit, nil, nil, kT, &eia1w)
+var suuNu = f("MASTER_EMAIL", &pUnit, nil, nil, kT, &euuNu)
+var sahP2 = f("MASTER_NAME", &pUnit, nil, nil, kT, &eahP2)
+var sB9MT = f("NOTES", &pUnit, nil, nil, kT, &eB9MT)
+var sPWqn = f("PARENT_HANDSHAKE", &pUnit, nil, nil, kT, &ePWqn)
+var sMQG5 = f("RESPONSIBILITY_TRANSFER", &pUnit, nil, nil, kT, &eMQG5)
+var sJj1V = f("TRANSFER_START_TIMESTAMP", &pUnit, nil, nil, kT, &eJj1V)
+var spmmN = f("TRANSFER_TYPE", &pUnit, nil, nil, kT, &epmmN)
+var sEsvA = f("MANAGEMENT_ACCOUNT", &pUnit, nil, nil, kT, &eEsvA)
+var sztOJ = f("MANAGEMENT_EMAIL", &pUnit, nil, nil, kT, &eztOJ)
+var sw5xg = f("MANAGEMENT_NAME", &pUnit, nil, nil, kT, &ew5xg)
+var s6Y41 = f("VERIFICATION_METHOD", &pUnit, nil, nil, kT, &e6Y41)
+var sk3En = s(&ik3En, nil, &t5, ks, &ek3En)
+var sOiKi = s(&iOiKi, &mOiKi, nil, kL, &eOiKi)
+var sYVju = f("member", &ifjYU, &mfjYU, nil, kT, &eYVju)
+var sWK6m = s(&iWK6m, &mWK6m, nil, ke, &eWK6m)
+var sd7U3 = f("REQUESTED", &pUnit, nil, nil, kT, &ed7U3)
+var sVrBz = f("OPEN", &pUnit, nil, nil, kT, &eVrBz)
+var sshpd = f("CANCELED", &pUnit, nil, nil, kT, &eshpd)
+var sssT8 = f("ACCEPTED", &pUnit, nil, nil, kT, &essT8)
+var sJHHf = f("DECLINED", &pUnit, nil, nil, kT, &eJHHf)
+var sJGGl = f("EXPIRED", &pUnit, nil, nil, kT, &eJGGl)
+var sGhsn = s(&iGhsn, &mGhsn, nil, ke, &eGhsn)
+var sLiKG = f("ALLOW", &pUnit, nil, nil, kT, &eLiKG)
+var sm6OE = f("DENY", &pUnit, nil, nil, kT, &em6OE)
+var sMgyX = s(&iMgyX, &mMgyX, &t4, kT, &eMgyX)
+var sHVIz = f("Message", &i9iqi, nil, nil, ks, &eHVIz)
+var sHciu = s(&iHciu, &mHciu, &t8, kT, &eHciu)
+var sg5db = f("Message", &i9iqi, nil, nil, ks, &eg5db)
+var s7olE = f("Reason", &i5CAM, &m5CAM, nil, ke, &e7olE)
+var s5CAM = s(&i5CAM, &m5CAM, nil, ke, &e5CAM)
+var sj954 = f("INVALID_PARTY_TYPE_TARGET", &pUnit, nil, nil, kT, &ej954)
+var szAQm = f("INVALID_SYNTAX_ORGANIZATION", &pUnit, nil, nil, kT, &ezAQm)
+var sRcdH = f("INVALID_SYNTAX_POLICY", &pUnit, nil, nil, kT, &eRcdH)
+var sV5f8 = f("INVALID_ENUM", &pUnit, nil, nil, kT, &eV5f8)
+var sNGos = f("INVALID_ENUM_POLICY_TYPE", &pUnit, nil, nil, kT, &eNGos)
+var s0Z9y = f("INVALID_LIST_MEMBER", &pUnit, nil, nil, kT, &e0Z9y)
+var sw0MM = f("MAX_LENGTH_EXCEEDED", &pUnit, nil, nil, kT, &ew0MM)
+var s2KF1 = f("MAX_VALUE_EXCEEDED", &pUnit, nil, nil, kT, &e2KF1)
+var sM9ek = f("MIN_LENGTH_EXCEEDED", &pUnit, nil, nil, kT, &eM9ek)
+var sfov7 = f("MIN_VALUE_EXCEEDED", &pUnit, nil, nil, kT, &efov7)
+var s3GKA = f("IMMUTABLE_POLICY", &pUnit, nil, nil, kT, &e3GKA)
+var s6u7c = f("INVALID_PATTERN", &pUnit, nil, nil, kT, &e6u7c)
+var sHvBm = f("INVALID_PATTERN_TARGET_ID", &pUnit, nil, nil, kT, &eHvBm)
+var sLR1q = f("INPUT_REQUIRED", &pUnit, nil, nil, kT, &eLR1q)
+var sobki = f("INVALID_PAGINATION_TOKEN", &pUnit, nil, nil, kT, &eobki)
+var s0lbf = f("MAX_FILTER_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e0lbf)
+var ss74u = f("MOVING_ACCOUNT_BETWEEN_DIFFERENT_ROOTS", &pUnit, nil, nil, kT, &es74u)
+var s6GTz = f("INVALID_FULL_NAME_TARGET", &pUnit, nil, nil, kT, &e6GTz)
+var sBTEi = f("UNRECOGNIZED_SERVICE_PRINCIPAL", &pUnit, nil, nil, kT, &eBTEi)
+var sLJLm = f("INVALID_ROLE_NAME", &pUnit, nil, nil, kT, &eLJLm)
+var so9AP = f("INVALID_SYSTEM_TAGS_PARAMETER", &pUnit, nil, nil, kT, &eo9AP)
+var suuh6 = f("DUPLICATE_TAG_KEY", &pUnit, nil, nil, kT, &euuh6)
+var s4hR1 = f("TARGET_NOT_SUPPORTED", &pUnit, nil, nil, kT, &e4hR1)
+var sxNic = f("INVALID_EMAIL_ADDRESS_TARGET", &pUnit, nil, nil, kT, &exNic)
+var sE71M = f("INVALID_RESOURCE_POLICY_JSON", &pUnit, nil, nil, kT, &eE71M)
+var sU9aU = f("INVALID_PRINCIPAL", &pUnit, nil, nil, kT, &eU9aU)
+var sRlzt = f("UNSUPPORTED_ACTION_IN_RESOURCE_POLICY", &pUnit, nil, nil, kT, &eRlzt)
+var s9WSb = f("UNSUPPORTED_POLICY_TYPE_IN_RESOURCE_POLICY", &pUnit, nil, nil, kT, &e9WSb)
+var sVTNm = f("UNSUPPORTED_RESOURCE_IN_RESOURCE_POLICY", &pUnit, nil, nil, kT, &eVTNm)
+var sQBtE = f("NON_DETACHABLE_POLICY", &pUnit, nil, nil, kT, &eQBtE)
+var sC2l8 = f("CALLER_REQUIRED_FIELD_MISSING", &pUnit, nil, nil, kT, &eC2l8)
+var sh3Aw = f("UNSUPPORTED_ACTION_IN_RESPONSIBILITY_TRANSFER", &pUnit, nil, nil, kT, &eh3Aw)
+var sTlvR = f("START_DATE_NOT_BEGINNING_OF_MONTH", &pUnit, nil, nil, kT, &eTlvR)
+var seuoi = f("START_DATE_NOT_BEGINNING_OF_DAY", &pUnit, nil, nil, kT, &eeuoi)
+var sk07b = f("START_DATE_TOO_EARLY", &pUnit, nil, nil, kT, &ek07b)
+var sprjw = f("START_DATE_TOO_LATE", &pUnit, nil, nil, kT, &eprjw)
+var sweg8 = f("INVALID_START_DATE", &pUnit, nil, nil, kT, &eweg8)
+var skh9J = f("END_DATE_NOT_END_OF_MONTH", &pUnit, nil, nil, kT, &ekh9J)
+var spamu = f("END_DATE_TOO_EARLY", &pUnit, nil, nil, kT, &epamu)
+var s79zl = f("END_DATE_TOO_LATE", &pUnit, nil, nil, kT, &e79zl)
+var svPf3 = f("INVALID_END_DATE", &pUnit, nil, nil, kT, &evPf3)
+var sPqhC = s(&iPqhC, &mPqhC, &t4, kT, &ePqhC)
+var scEpF = f("Message", &i9iqi, nil, nil, ks, &ecEpF)
+var sKoCC = s(&iKoCC, &mKoCC, &t8, kT, &eKoCC)
+var sdpxR = f("Message", &i9iqi, nil, nil, ks, &edpxR)
+var sc3u4 = s(&ic3u4, &mc3u4, &t4, kT, &ec3u4)
+var seFTu = f("Message", &i9iqi, nil, nil, ks, &eeFTu)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sH7Q0 = s(&iH7Q0, nil, &t5, ks, &eH7Q0)
+var sJ6jK = s(&iJ6jK, &mJ6jK, &t4, kT, &eJ6jK)
+var sVAhE = f("Message", &i9iqi, nil, nil, ks, &eVAhE)
+var sUlSv = f("NextPasscodeAvailableAt", &inIVj, nil, nil, kt, &eUlSv)
+var sdbCI = s(&idbCI, nil, nil, ks, &edbCI)
+var sxILZ = s(&ixILZ, &mxILZ, nil, kT, &exILZ)
+var s61zn = f("Id", &iLsDb, nil, nil, ks, &e61zn)
+var sVJ8B = f("Arn", &ibusS, nil, nil, ks, &eVJ8B)
+var sRLEG = f("FeatureSet", &iHc2u, &mHc2u, nil, ke, &eRLEG)
+var sDN1J = f("MasterAccountArn", &iC3T0, nil, nil, ks, &eDN1J)
+var s3I0r = f("MasterAccountId", &iB6R6, nil, nil, ks, &e3I0r)
+var sGFUg = f("MasterAccountEmail", &iBLO0, nil, &t3, ks, &eGFUg)
+var sAe0Y = f("AvailablePolicyTypes", &iEGse, &mEGse, nil, kL, &eAe0Y)
+var sZVzs = s(&iZVzs, &mZVzs, nil, kT, &eZVzs)
+var ssMgd = f("Id", &i7sZe, nil, nil, ks, &esMgd)
+var sp2c6 = f("Arn", &isgVO, nil, nil, ks, &ep2c6)
+var sSP0T = f("Name", &ipqHI, nil, nil, ks, &eSP0T)
+var s4Q7r = f("Path", &i4gAu, nil, nil, ks, &e4Q7r)
+var ssgVO = s(&isgVO, nil, nil, ks, &esgVO)
+var s7sZe = s(&i7sZe, nil, nil, ks, &e7sZe)
+var spqHI = s(&ipqHI, nil, nil, ks, &epqHI)
+var sPC2J = s(&iPC2J, &mPC2J, &t4, kT, &ePC2J)
+var sI5EY = f("Message", &i9iqi, nil, nil, ks, &eI5EY)
+var sibkr = s(&iibkr, &mibkr, &t6, kT, &eibkr)
+var sNDOn = f("Message", &i9iqi, nil, nil, ks, &eNDOn)
+var svgA0 = s(&ivgA0, &mvgA0, nil, kL, &evgA0)
+var sDdKz = f("member", &iZVzs, &mZVzs, nil, kT, &eDdKz)
+var sbusS = s(&ibusS, nil, nil, ks, &ebusS)
+var sHc2u = s(&iHc2u, &mHc2u, nil, ke, &eHc2u)
+var sjxoK = f("ALL", &pUnit, nil, nil, kT, &ejxoK)
+var sXpiA = f("CONSOLIDATED_BILLING", &pUnit, nil, nil, kT, &eXpiA)
+var sLsDb = s(&iLsDb, nil, nil, ks, &eLsDb)
+var sBCij = s(&iBCij, &mBCij, &t4, kT, &eBCij)
+var sW4I9 = f("Message", &i9iqi, nil, nil, ks, &eW4I9)
+var sxpYy = s(&ixpYy, &mxpYy, nil, kT, &expYy)
+var sJE5t = f("Id", &i6yJx, nil, nil, ks, &eJE5t)
+var sqM0d = f("Type", &icFSx, &mcFSx, nil, ke, &eqM0d)
+var s6yJx = s(&i6yJx, nil, nil, ks, &e6yJx)
+var sD4YD = s(&iD4YD, &mD4YD, &t6, kT, &eD4YD)
+var sosW1 = f("Message", &i9iqi, nil, nil, ks, &eosW1)
+var sSdRd = s(&iSdRd, &mSdRd, nil, kL, &eSdRd)
+var spEnI = f("member", &ixpYy, &mxpYy, nil, kT, &epEnI)
+var scFSx = s(&icFSx, &mcFSx, nil, ke, &ecFSx)
+var s7F3c = f("ROOT", &pUnit, nil, nil, kT, &e7F3c)
+var soM2B = f("ORGANIZATIONAL_UNIT", &pUnit, nil, nil, kT, &eoM2B)
+var s5y3w = s(&i5y3w, nil, nil, ki, &e5y3w)
+var s4gAu = s(&i4gAu, nil, nil, ks, &e4gAu)
+var sHZIe = s(&iHZIe, &mHZIe, nil, kL, &eHZIe)
+var shEmf = f("member", &i4gAu, nil, nil, ks, &ehEmf)
+var sTlGW = s(&iTlGW, nil, nil, ks, &eTlGW)
+var sL2I3 = s(&iL2I3, &mL2I3, nil, kL, &eL2I3)
+var stFmQ = f("member", &iz3El, &mz3El, nil, kT, &etFmQ)
+var sUcoS = s(&iUcoS, &mUcoS, nil, kT, &eUcoS)
+var ssamY = f("PolicySummary", &iz3El, &mz3El, nil, kT, &esamY)
+var sZp0h = f("Content", &ih6Fx, nil, nil, ks, &eZp0h)
+var sE8uE = s(&iE8uE, nil, nil, ks, &eE8uE)
+var seezk = s(&ieezk, &meezk, &t7, kT, &eeezk)
+var snCl3 = f("Message", &i9iqi, nil, nil, ks, &enCl3)
+var sh6Fx = s(&ih6Fx, nil, nil, ks, &eh6Fx)
+var sRw9t = s(&iRw9t, nil, nil, ks, &eRw9t)
+var sIkLb = s(&iIkLb, nil, nil, ks, &eIkLb)
+var sSSbc = s(&iSSbc, &mSSbc, nil, kL, &eSSbc)
+var sAAcG = f("member", &iIkLb, nil, nil, ks, &eAAcG)
+var s1VwX = s(&i1VwX, &m1VwX, &t4, kT, &e1VwX)
+var svGqD = f("Message", &i9iqi, nil, nil, ks, &evGqD)
+var s6xO3 = s(&i6xO3, nil, nil, ks, &e6xO3)
+var sDVIC = s(&iDVIC, &mDVIC, &t4, kT, &eDVIC)
+var skYxJ = f("Message", &i9iqi, nil, nil, ks, &ekYxJ)
+var so1e8 = s(&io1e8, &mo1e8, &t6, kT, &eo1e8)
+var sNYe0 = f("Message", &i9iqi, nil, nil, ks, &eNYe0)
+var sz3El = s(&iz3El, &mz3El, nil, kT, &ez3El)
+var sqM2e = f("Id", &iIkLb, nil, nil, ks, &eqM2e)
+var sbePu = f("Arn", &iE8uE, nil, nil, ks, &ebePu)
+var smGTF = f("Name", &i6xO3, nil, nil, ks, &emGTF)
+var sJGGc = f("Description", &iRw9t, nil, nil, ks, &eJGGc)
+var saO86 = f("Type", &iKfar, &mKfar, nil, ke, &eaO86)
+var s4DSw = f("AwsManaged", &inlPe, nil, nil, kz, &e4DSw)
+var sm7iY = s(&im7iY, nil, nil, ks, &em7iY)
+var s5DNx = s(&i5DNx, &m5DNx, nil, kL, &e5DNx)
+var swCM5 = f("member", &igUBI, &mgUBI, nil, kT, &ewCM5)
+var sgUBI = s(&igUBI, &mgUBI, nil, kT, &egUBI)
+var saDA3 = f("TargetId", &im7iY, nil, nil, ks, &eaDA3)
+var sAq1X = f("Arn", &iTcBp, nil, nil, ks, &eAq1X)
+var s9N8T = f("Name", &iIqqO, nil, nil, ks, &e9N8T)
+var sIkLN = f("Type", &igzm5, &mgzm5, nil, ke, &eIkLN)
+var sKfar = s(&iKfar, &mKfar, nil, ke, &eKfar)
+var sw2Oz = f("SERVICE_CONTROL_POLICY", &pUnit, nil, nil, kT, &ew2Oz)
+var sNZMs = f("RESOURCE_CONTROL_POLICY", &pUnit, nil, nil, kT, &eNZMs)
+var sdiF7 = f("TAG_POLICY", &pUnit, nil, nil, kT, &ediF7)
+var sBaRM = f("BACKUP_POLICY", &pUnit, nil, nil, kT, &eBaRM)
+var sSz6h = f("AISERVICES_OPT_OUT_POLICY", &pUnit, nil, nil, kT, &eSz6h)
+var shSft = f("CHATBOT_POLICY", &pUnit, nil, nil, kT, &ehSft)
+var shOPY = f("DECLARATIVE_POLICY_EC2", &pUnit, nil, nil, kT, &ehOPY)
+var stTai = f("SECURITYHUB_POLICY", &pUnit, nil, nil, kT, &etTai)
+var syE57 = f("SECURITYHUB_CSPM_POLICY", &pUnit, nil, nil, kT, &eyE57)
+var szbYr = f("INSPECTOR_POLICY", &pUnit, nil, nil, kT, &ezbYr)
+var sWqtZ = f("UPGRADE_ROLLOUT_POLICY", &pUnit, nil, nil, kT, &eWqtZ)
+var siuHO = f("BEDROCK_POLICY", &pUnit, nil, nil, kT, &eiuHO)
+var s23hp = f("S3_POLICY", &pUnit, nil, nil, kT, &e23hp)
+var slLtW = f("NETWORK_SECURITY_DIRECTOR_POLICY", &pUnit, nil, nil, kT, &elLtW)
+var sNAwN = f("GUARDDUTY_POLICY", &pUnit, nil, nil, kT, &eNAwN)
+var sGgxf = s(&iGgxf, &mGgxf, &t4, kT, &eGgxf)
+var sekvU = f("Message", &i9iqi, nil, nil, ks, &eekvU)
+var sXhej = s(&iXhej, &mXhej, &t4, kT, &eXhej)
+var stJMi = f("Message", &i9iqi, nil, nil, ks, &etJMi)
+var s8cwS = s(&i8cwS, &m8cwS, &t4, kT, &e8cwS)
+var sqWiz = f("Message", &i9iqi, nil, nil, ks, &eqWiz)
+var sEGse = s(&iEGse, &mEGse, nil, kL, &eEGse)
+var sEYKD = f("member", &i1Yns, &m1Yns, nil, kT, &eEYKD)
+var skL5a = s(&ikL5a, &mkL5a, nil, ke, &ekL5a)
+var sP8O7 = f("ENABLED", &pUnit, nil, nil, kT, &eP8O7)
+var sdEc1 = f("PENDING_ENABLE", &pUnit, nil, nil, kT, &edEc1)
+var s0IOq = f("PENDING_DISABLE", &pUnit, nil, nil, kT, &e0IOq)
+var s1Yns = s(&i1Yns, &m1Yns, nil, kT, &e1Yns)
+var s0UVv = f("Type", &iKfar, &mKfar, nil, ke, &e0UVv)
+var sla74 = f("Status", &ikL5a, &mkL5a, nil, ke, &ela74)
+var s0E6U = s(&i0E6U, &m0E6U, nil, kT, &e0E6U)
+var seEuj = f("ResourcePolicySummary", &iVtUw, &mVtUw, nil, kT, &eeEuj)
+var szmkV = f("Content", &iJ0ux, nil, nil, ks, &ezmkV)
+var szd9y = s(&izd9y, nil, nil, ks, &ezd9y)
+var sJ0ux = s(&iJ0ux, nil, nil, ks, &eJ0ux)
+var sthJ6 = s(&ithJ6, nil, nil, ks, &ethJ6)
+var st8G6 = s(&it8G6, &mt8G6, &t6, kT, &et8G6)
+var sRUI0 = f("Message", &i9iqi, nil, nil, ks, &eRUI0)
+var sVtUw = s(&iVtUw, &mVtUw, nil, kT, &eVtUw)
+var shrJv = f("Id", &ithJ6, nil, nil, ks, &ehrJv)
+var sC0h5 = f("Arn", &izd9y, nil, nil, ks, &eC0h5)
+var shhLE = s(&ihhLE, &mhhLE, nil, kT, &ehhLE)
+var sPUsO = f("Arn", &iJWxy, nil, nil, ks, &ePUsO)
+var sPvbG = f("Name", &i06h9, nil, &t3, ks, &ePvbG)
+var stuZE = f("Id", &iQARN, nil, nil, ks, &etuZE)
+var sOBcb = f("Type", &ixHFt, &mxHFt, nil, ke, &eOBcb)
+var sf769 = f("Status", &iUr20, &mUr20, nil, ke, &ef769)
+var sgqHI = f("Source", &ihf4x, &mhf4x, nil, kT, &egqHI)
+var s5iFF = f("Target", &ihf4x, &mhf4x, nil, kT, &e5iFF)
+var sJQb5 = f("StartTimestamp", &inIVj, nil, nil, kt, &eJQb5)
+var sSxdM = f("EndTimestamp", &inIVj, nil, nil, kt, &eSxdM)
+var svQG5 = f("ActiveHandshakeId", &iNTox, nil, nil, ks, &evQG5)
+var ssTE1 = s(&isTE1, &msTE1, &t4, kT, &esTE1)
+var szyQx = f("Message", &i9iqi, nil, nil, ks, &ezyQx)
+var sJWxy = s(&iJWxy, nil, nil, ks, &eJWxy)
+var sQARN = s(&iQARN, nil, nil, ks, &eQARN)
+var s06h9 = s(&i06h9, nil, &t5, ks, &e06h9)
+var sq0rI = s(&iq0rI, &mq0rI, &t6, kT, &eq0rI)
+var sRSf5 = f("Message", &i9iqi, nil, nil, ks, &eRSf5)
+var srrSQ = s(&irrSQ, &mrrSQ, nil, kL, &errSQ)
+var s96l5 = f("member", &ihhLE, &mhhLE, nil, kT, &e96l5)
+var sUr20 = s(&iUr20, &mUr20, nil, ke, &eUr20)
+var sCztC = f("REQUESTED", &pUnit, nil, nil, kT, &eCztC)
+var sjhVT = f("DECLINED", &pUnit, nil, nil, kT, &ejhVT)
+var sfavB = f("CANCELED", &pUnit, nil, nil, kT, &efavB)
+var sHWDq = f("EXPIRED", &pUnit, nil, nil, kT, &eHWDq)
+var shcMe = f("ACCEPTED", &pUnit, nil, nil, kT, &ehcMe)
+var sGs9J = f("WITHDRAWN", &pUnit, nil, nil, kT, &eGs9J)
+var sxHFt = s(&ixHFt, &mxHFt, nil, ke, &exHFt)
+var sem0m = f("BILLING", &pUnit, nil, nil, kT, &eem0m)
+var sE5YA = s(&iE5YA, nil, nil, ks, &eE5YA)
+var sKLKI = s(&iKLKI, &mKLKI, nil, kT, &eKLKI)
+var sMMVN = f("Id", &iuaog, nil, nil, ks, &eMMVN)
+var sJz54 = f("Arn", &iQeEF, nil, nil, ks, &eJz54)
+var sVa0Y = f("Name", &iA09A, nil, nil, ks, &eVa0Y)
+var seOcl = f("PolicyTypes", &iEGse, &mEGse, nil, kL, &eeOcl)
+var sQeEF = s(&iQeEF, nil, nil, ks, &eQeEF)
+var suaog = s(&iuaog, nil, nil, ks, &euaog)
+var sA09A = s(&iA09A, nil, nil, ks, &eA09A)
+var sFa6m = s(&iFa6m, &mFa6m, &t6, kT, &eFa6m)
+var suKbx = f("Message", &i9iqi, nil, nil, ks, &euKbx)
+var sj9HP = s(&ij9HP, &mj9HP, nil, kL, &ej9HP)
+var sSJDZ = f("member", &iKLKI, &mKLKI, nil, kT, &eSJDZ)
+var sfXoh = s(&ifXoh, &mfXoh, &t9, kT, &efXoh)
+var sWK5v = f("Message", &i9iqi, nil, nil, ks, &eWK5v)
+var sIfy4 = s(&iIfy4, nil, nil, ks, &eIfy4)
+var sBZ61 = s(&iBZ61, &mBZ61, &t6, kT, &eBZ61)
+var sm8jS = f("Message", &i9iqi, nil, nil, ks, &em8jS)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var s6z4I = s(&i6z4I, nil, nil, ks, &e6z4I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sIqqO = s(&iIqqO, nil, nil, ks, &eIqqO)
+var sBkws = s(&iBkws, &mBkws, &t6, kT, &eBkws)
+var skWCd = f("Message", &i9iqi, nil, nil, ks, &ekWCd)
+var sgzm5 = s(&igzm5, &mgzm5, nil, ke, &egzm5)
+var s5ERv = f("ACCOUNT", &pUnit, nil, nil, kT, &e5ERv)
+var sPvzU = f("ORGANIZATIONAL_UNIT", &pUnit, nil, nil, kT, &ePvzU)
+var sGVQk = f("ROOT", &pUnit, nil, nil, kT, &eGVQk)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var srBxz = s(&irBxz, &mrBxz, &t10, kT, &erBxz)
+var sf8rB = f("Type", &iKyWX, nil, nil, ks, &ef8rB)
+var suCcj = f("Message", &i9iqi, nil, nil, ks, &euCcj)
+var shf4x = s(&ihf4x, &mhf4x, nil, kT, &ehf4x)
+var sZq4o = f("ManagementAccountId", &iB6R6, nil, nil, ks, &eZq4o)
+var slfUb = f("ManagementAccountEmail", &iBLO0, nil, &t3, ks, &elfUb)
+var snqzM = s(&inqzM, &mnqzM, &t2, kT, &enqzM)
+var s6z0f = f("Message", &i9iqi, nil, nil, ks, &e6z0f)
+var spFcW = s(&ipFcW, &mpFcW, nil, kT, &epFcW)
+var sywig = f("HandshakeId", &iNTox, nil, nil, ks, &eywig)
+var saDYu = f("OneTimePasscode", &iH7Q0, nil, &t3, ks, &eaDYu)
+var slQoa = s(&ilQoa, &mlQoa, nil, kT, &elQoa)
+var sam9n = f("Handshake", &ifjYU, &mfjYU, nil, kT, &eam9n)
+var sAOoe = s(&iAOoe, &mAOoe, nil, kT, &eAOoe)
+var suern = f("PolicyId", &iIkLb, nil, nil, ks, &euern)
+var sFHrH = f("TargetId", &im7iY, nil, nil, ks, &eFHrH)
+var s1tMI = s(&i1tMI, &m1tMI, nil, kT, &e1tMI)
+var sZHPb = f("HandshakeId", &iNTox, nil, nil, ks, &eZHPb)
+var sWhoH = s(&iWhoH, &mWhoH, nil, kT, &eWhoH)
+var sEA8r = f("Handshake", &ifjYU, &mfjYU, nil, kT, &eEA8r)
+var sv1MC = s(&iv1MC, &mv1MC, nil, kT, &ev1MC)
+var sJ8xR = f("AccountId", &iB6R6, nil, nil, ks, &eJ8xR)
+var s03u4 = s(&i03u4, &m03u4, nil, kT, &e03u4)
+var sK5OH = f("Email", &iBLO0, nil, &t3, ks, &eK5OH)
+var sLrLT = f("AccountName", &iWye0, nil, &t3, ks, &eLrLT)
+var smRlI = f("RoleName", &iE5YA, nil, nil, ks, &emRlI)
+var s6YKu = f("IamUserAccessToBilling", &iGhsn, &mGhsn, nil, ke, &e6YKu)
+var sGnd2 = f("Tags", &ioKcR, &moKcR, nil, kL, &eGnd2)
+var se4Fw = s(&ie4Fw, &me4Fw, nil, kT, &ee4Fw)
+var sU5fX = f("CreateAccountStatus", &iZAfl, &mZAfl, nil, kT, &eU5fX)
+var suFDC = s(&iuFDC, &muFDC, nil, kT, &euFDC)
+var sNB01 = f("Email", &iBLO0, nil, &t3, ks, &eNB01)
+var sdAeH = f("AccountName", &iWye0, nil, &t3, ks, &edAeH)
+var s5PXQ = f("RoleName", &iE5YA, nil, nil, ks, &e5PXQ)
+var sKMtZ = f("IamUserAccessToBilling", &iGhsn, &mGhsn, nil, ke, &eKMtZ)
+var sKLDU = f("Tags", &ioKcR, &moKcR, nil, kL, &eKLDU)
+var snakA = s(&inakA, &mnakA, nil, kT, &enakA)
+var sLpv5 = f("CreateAccountStatus", &iZAfl, &mZAfl, nil, kT, &eLpv5)
+var soYAi = s(&ioYAi, &moYAi, nil, kT, &eoYAi)
+var s7q81 = f("ParentId", &i6yJx, nil, nil, ks, &e7q81)
+var sycYH = f("Name", &ipqHI, nil, nil, ks, &eycYH)
+var sTLE9 = f("Tags", &ioKcR, &moKcR, nil, kL, &eTLE9)
+var sPObx = s(&iPObx, &mPObx, nil, kT, &ePObx)
+var smDJB = f("OrganizationalUnit", &iZVzs, &mZVzs, nil, kT, &emDJB)
+var sUiQj = s(&iUiQj, &mUiQj, nil, kT, &eUiQj)
+var sfUuT = f("FeatureSet", &iHc2u, &mHc2u, nil, ke, &efUuT)
+var sLMmA = s(&iLMmA, &mLMmA, nil, kT, &eLMmA)
+var sQOQZ = f("Organization", &ixILZ, &mxILZ, nil, kT, &eQOQZ)
+var s4kgh = s(&i4kgh, &m4kgh, nil, kT, &e4kgh)
+var svcYy = f("Content", &ih6Fx, nil, nil, ks, &evcYy)
+var s6Dog = f("Description", &iRw9t, nil, nil, ks, &e6Dog)
+var sRLRJ = f("Name", &i6xO3, nil, nil, ks, &eRLRJ)
+var sYnTD = f("Type", &iKfar, &mKfar, nil, ke, &eYnTD)
+var ske0Z = f("Tags", &ioKcR, &moKcR, nil, kL, &eke0Z)
+var spfE8 = s(&ipfE8, &mpfE8, nil, kT, &epfE8)
+var soPdu = f("Policy", &iUcoS, &mUcoS, nil, kT, &eoPdu)
+var sAkfF = s(&iAkfF, &mAkfF, nil, kT, &eAkfF)
+var s7t84 = f("HandshakeId", &iNTox, nil, nil, ks, &e7t84)
+var sG0f4 = s(&iG0f4, &mG0f4, nil, kT, &eG0f4)
+var snqZY = f("Handshake", &ifjYU, &mfjYU, nil, kT, &enqZY)
+var senk3 = s(&ienk3, &menk3, nil, kT, &eenk3)
+var sPK5Q = f("OrganizationalUnitId", &i7sZe, nil, nil, ks, &ePK5Q)
+var sxk6H = s(&ixk6H, &mxk6H, nil, kT, &exk6H)
+var sBq1s = f("PolicyId", &iIkLb, nil, nil, ks, &eBq1s)
+var sTp4B = s(&iTp4B, &mTp4B, nil, kT, &eTp4B)
+var sBqPV = f("AccountId", &iB6R6, nil, nil, ks, &eBqPV)
+var sORW1 = f("ServicePrincipal", &iIfy4, nil, nil, ks, &eORW1)
+var sLEd1 = s(&iLEd1, &mLEd1, nil, kT, &eLEd1)
+var scmgd = f("AccountId", &iB6R6, nil, nil, ks, &ecmgd)
+var ssmai = s(&ismai, &msmai, nil, kT, &esmai)
+var s7rNj = f("Account", &iQoNu, &mQoNu, nil, kT, &e7rNj)
+var s10QW = s(&i10QW, &m10QW, nil, kT, &e10QW)
+var s4qtn = f("CreateAccountRequestId", &ikde5, nil, nil, ks, &e4qtn)
+var sETOK = s(&iETOK, &mETOK, nil, kT, &eETOK)
+var s8Dyh = f("CreateAccountStatus", &iZAfl, &mZAfl, nil, kT, &e8Dyh)
+var snAUl = s(&inAUl, &mnAUl, nil, kT, &enAUl)
+var s8vl6 = f("PolicyType", &iLUuz, &mLUuz, nil, ke, &e8vl6)
+var sfJtp = f("TargetId", &im7iY, nil, nil, ks, &efJtp)
+var sblnQ = s(&iblnQ, &mblnQ, nil, kT, &eblnQ)
+var sUEzH = f("EffectivePolicy", &ib9fR, &mb9fR, nil, kT, &eUEzH)
+var swd0K = s(&iwd0K, &mwd0K, nil, kT, &ewd0K)
+var sao9m = f("HandshakeId", &iNTox, nil, nil, ks, &eao9m)
+var sEA0l = s(&iEA0l, &mEA0l, nil, kT, &eEA0l)
+var sVDZ8 = f("Handshake", &ifjYU, &mfjYU, nil, kT, &eVDZ8)
+var s3Ru5 = s(&i3Ru5, &m3Ru5, nil, kT, &e3Ru5)
+var sTtUl = f("OrganizationalUnitId", &i7sZe, nil, nil, ks, &eTtUl)
+var sa6vy = s(&ia6vy, &ma6vy, nil, kT, &ea6vy)
+var suYzi = f("OrganizationalUnit", &iZVzs, &mZVzs, nil, kT, &euYzi)
+var shZI7 = s(&ihZI7, &mhZI7, nil, kT, &ehZI7)
+var s3EER = f("Organization", &ixILZ, &mxILZ, nil, kT, &e3EER)
+var sQMdm = s(&iQMdm, &mQMdm, nil, kT, &eQMdm)
+var stcZU = f("PolicyId", &iIkLb, nil, nil, ks, &etcZU)
+var sxcEB = s(&ixcEB, &mxcEB, nil, kT, &excEB)
+var snszf = f("Policy", &iUcoS, &mUcoS, nil, kT, &enszf)
+var sZtWV = s(&iZtWV, &mZtWV, nil, kT, &eZtWV)
+var sCjmX = f("ResourcePolicy", &i0E6U, &m0E6U, nil, kT, &eCjmX)
+var sJ3gN = s(&iJ3gN, &mJ3gN, nil, kT, &eJ3gN)
+var sSQGo = f("Id", &iQARN, nil, nil, ks, &eSQGo)
+var soCC5 = s(&ioCC5, &moCC5, nil, kT, &eoCC5)
+var sd1Vr = f("ResponsibilityTransfer", &ihhLE, &mhhLE, nil, kT, &ed1Vr)
+var snF2M = s(&inF2M, &mnF2M, nil, kT, &enF2M)
+var s1pFm = f("PolicyId", &iIkLb, nil, nil, ks, &e1pFm)
+var sLso5 = f("TargetId", &im7iY, nil, nil, ks, &eLso5)
+var sQ0jk = s(&iQ0jk, &mQ0jk, nil, kT, &eQ0jk)
+var scB6W = f("ServicePrincipal", &iIfy4, nil, nil, ks, &ecB6W)
+var sfci4 = s(&ifci4, &mfci4, nil, kT, &efci4)
+var s0PdW = f("RootId", &iuaog, nil, nil, ks, &e0PdW)
+var syHp5 = f("PolicyType", &iKfar, &mKfar, nil, ke, &eyHp5)
+var sPQyG = s(&iPQyG, &mPQyG, nil, kT, &ePQyG)
+var sU20P = f("Root", &iKLKI, &mKLKI, nil, kT, &eU20P)
+var sGs8z = s(&iGs8z, nil, nil, kT, &eGs8z)
+var sp86w = s(&ip86w, &mp86w, nil, kT, &ep86w)
+var se0rh = f("Handshake", &ifjYU, &mfjYU, nil, kT, &ee0rh)
+var sXRZY = s(&iXRZY, &mXRZY, nil, kT, &eXRZY)
+var sz9QV = f("ServicePrincipal", &iIfy4, nil, nil, ks, &ez9QV)
+var shOZd = s(&ihOZd, &mhOZd, nil, kT, &ehOZd)
+var sbLoC = f("RootId", &iuaog, nil, nil, ks, &ebLoC)
+var sanLK = f("PolicyType", &iKfar, &mKfar, nil, ke, &eanLK)
+var s9oXF = s(&i9oXF, &m9oXF, nil, kT, &e9oXF)
+var s3wm2 = f("Root", &iKLKI, &mKLKI, nil, kT, &e3wm2)
+var sMLqW = s(&iMLqW, &mMLqW, nil, kT, &eMLqW)
+var sPxs6 = f("Target", &izRua, &mzRua, nil, kT, &ePxs6)
+var skIzj = f("Notes", &iKXH9, nil, &t3, ks, &ekIzj)
+var sCp6Z = f("Tags", &ioKcR, &moKcR, nil, kL, &eCp6Z)
+var s8DGT = s(&i8DGT, &m8DGT, nil, kT, &e8DGT)
+var sU3wj = f("Handshake", &ifjYU, &mfjYU, nil, kT, &eU3wj)
+var sJ9Wp = s(&iJ9Wp, &mJ9Wp, nil, kT, &eJ9Wp)
+var sdluv = f("Type", &ixHFt, &mxHFt, nil, ke, &edluv)
+var soqEm = f("Target", &izRua, &mzRua, nil, kT, &eoqEm)
+var sD7dl = f("Notes", &iKXH9, nil, &t3, ks, &eD7dl)
+var s5bcl = f("StartTimestamp", &inIVj, nil, nil, kt, &e5bcl)
+var sCFR1 = f("SourceName", &i06h9, nil, &t3, ks, &eCFR1)
+var sFifo = f("Tags", &ioKcR, &moKcR, nil, kL, &eFifo)
+var sGums = s(&iGums, &mGums, nil, kT, &eGums)
+var sW1OF = f("Handshake", &ifjYU, &mfjYU, nil, kT, &eW1OF)
+var sU0Y9 = s(&iU0Y9, &mU0Y9, nil, kT, &eU0Y9)
+var sHHX0 = f("ParentId", &i6yJx, nil, nil, ks, &eHHX0)
+var sfUb6 = f("NextToken", &iEW8R, nil, nil, ks, &efUb6)
+var sBEKl = f("MaxResults", &iXYwW, nil, nil, ki, &eBEKl)
+var sBGGW = s(&iBGGW, &mBGGW, nil, kT, &eBGGW)
+var sDNeu = f("Accounts", &iVuhZ, &mVuhZ, nil, kL, &eDNeu)
+var snmEL = f("NextToken", &iEW8R, nil, nil, ks, &enmEL)
+var s1yIz = s(&i1yIz, &m1yIz, nil, kT, &e1yIz)
+var sIWAt = f("NextToken", &iEW8R, nil, nil, ks, &eIWAt)
+var spXU0 = f("MaxResults", &iXYwW, nil, nil, ki, &epXU0)
+var siXS7 = s(&iiXS7, &miXS7, nil, kT, &eiXS7)
+var sDuNQ = f("Accounts", &iVuhZ, &mVuhZ, nil, kL, &eDuNQ)
+var sgPjV = f("NextToken", &iEW8R, nil, nil, ks, &egPjV)
+var ssslm = s(&isslm, &msslm, nil, kT, &esslm)
+var szas8 = f("PolicyType", &iLUuz, &mLUuz, nil, ke, &ezas8)
+var sQhAX = f("NextToken", &iEW8R, nil, nil, ks, &eQhAX)
+var sp4JM = f("MaxResults", &iXYwW, nil, nil, ki, &ep4JM)
+var soq8d = s(&ioq8d, &moq8d, nil, kT, &eoq8d)
+var sLYM9 = f("Accounts", &iVuhZ, &mVuhZ, nil, kL, &eLYM9)
+var sFc9h = f("PolicyType", &iLUuz, &mLUuz, nil, ke, &eFc9h)
+var sBnAt = f("NextToken", &iEW8R, nil, nil, ks, &eBnAt)
+var s0Lcn = s(&i0Lcn, &m0Lcn, nil, kT, &e0Lcn)
+var snclp = f("NextToken", &iEW8R, nil, nil, ks, &enclp)
+var sgdjw = f("MaxResults", &iXYwW, nil, nil, ki, &egdjw)
+var sjDTD = s(&ijDTD, &mjDTD, nil, kT, &ejDTD)
+var sYk2k = f("EnabledServicePrincipals", &iG5NY, &mG5NY, nil, kL, &eYk2k)
+var sDNKV = f("NextToken", &iEW8R, nil, nil, ks, &eDNKV)
+var sQd9k = s(&iQd9k, &mQd9k, nil, kT, &eQd9k)
+var sWN94 = f("ParentId", &i6yJx, nil, nil, ks, &eWN94)
+var sjmYJ = f("ChildType", &i7rqo, &m7rqo, nil, ke, &ejmYJ)
+var sxoT9 = f("NextToken", &iEW8R, nil, nil, ks, &exoT9)
+var smtb4 = f("MaxResults", &iXYwW, nil, nil, ki, &emtb4)
+var sKMvo = s(&iKMvo, &mKMvo, nil, kT, &eKMvo)
+var sf0rg = f("Children", &i7T26, &m7T26, nil, kL, &ef0rg)
+var sMnFg = f("NextToken", &iEW8R, nil, nil, ks, &eMnFg)
+var snwnp = s(&inwnp, &mnwnp, nil, kT, &enwnp)
+var sOjxy = f("States", &idPvU, &mdPvU, nil, kL, &eOjxy)
+var sRVWY = f("NextToken", &iEW8R, nil, nil, ks, &eRVWY)
+var sSMmf = f("MaxResults", &iXYwW, nil, nil, ki, &eSMmf)
+var sWtDN = s(&iWtDN, &mWtDN, nil, kT, &eWtDN)
+var sqxfj = f("CreateAccountStatuses", &iMoCB, &mMoCB, nil, kL, &eqxfj)
+var snmNp = f("NextToken", &iEW8R, nil, nil, ks, &enmNp)
+var sh7hy = s(&ih7hy, &mh7hy, nil, kT, &eh7hy)
+var sxddd = f("ServicePrincipal", &iIfy4, nil, nil, ks, &exddd)
+var sGryZ = f("NextToken", &iEW8R, nil, nil, ks, &eGryZ)
+var s6G6L = f("MaxResults", &iXYwW, nil, nil, ki, &e6G6L)
+var sp55p = s(&ip55p, &mp55p, nil, kT, &ep55p)
+var s1EWi = f("DelegatedAdministrators", &iTgRU, &mTgRU, nil, kL, &e1EWi)
+var sfTEZ = f("NextToken", &iEW8R, nil, nil, ks, &efTEZ)
+var sJUfX = s(&iJUfX, &mJUfX, nil, kT, &eJUfX)
+var smfVj = f("AccountId", &iB6R6, nil, nil, ks, &emfVj)
+var sHJ7D = f("NextToken", &iEW8R, nil, nil, ks, &eHJ7D)
+var sSAyC = f("MaxResults", &iXYwW, nil, nil, ki, &eSAyC)
+var sD7Tg = s(&iD7Tg, &mD7Tg, nil, kT, &eD7Tg)
+var stuaO = f("DelegatedServices", &iJj2t, &mJj2t, nil, kL, &etuaO)
+var sJi7h = f("NextToken", &iEW8R, nil, nil, ks, &eJi7h)
+var skIXX = s(&ikIXX, &mkIXX, nil, kT, &ekIXX)
+var s7MMQ = f("AccountId", &iB6R6, nil, nil, ks, &e7MMQ)
+var ssagG = f("PolicyType", &iLUuz, &mLUuz, nil, ke, &esagG)
+var sdPvC = f("NextToken", &iEW8R, nil, nil, ks, &edPvC)
+var sBKy1 = f("MaxResults", &iXYwW, nil, nil, ki, &eBKy1)
+var s9ZrC = s(&i9ZrC, &m9ZrC, nil, kT, &e9ZrC)
+var sBHDk = f("AccountId", &iB6R6, nil, nil, ks, &eBHDk)
+var sV0u8 = f("PolicyType", &iLUuz, &mLUuz, nil, ke, &eV0u8)
+var sUrK6 = f("Path", &i4gAu, nil, nil, ks, &eUrK6)
+var sosbJ = f("EvaluationTimestamp", &inIVj, nil, nil, kt, &eosbJ)
+var sv4u9 = f("NextToken", &iEW8R, nil, nil, ks, &ev4u9)
+var skM34 = f("EffectivePolicyValidationErrors", &iPhuu, &mPhuu, nil, kL, &ekM34)
+var sIMNm = s(&iIMNm, &mIMNm, nil, kT, &eIMNm)
+var sdVT9 = f("Filter", &i3G1t, &m3G1t, nil, kT, &edVT9)
+var skdGq = f("NextToken", &iEW8R, nil, nil, ks, &ekdGq)
+var sCDHs = f("MaxResults", &iXYwW, nil, nil, ki, &eCDHs)
+var s00XR = s(&i00XR, &m00XR, nil, kT, &e00XR)
+var s5EzV = f("Handshakes", &iOiKi, &mOiKi, nil, kL, &e5EzV)
+var sVWIr = f("NextToken", &iEW8R, nil, nil, ks, &eVWIr)
+var sFrA3 = s(&iFrA3, &mFrA3, nil, kT, &eFrA3)
+var sosI6 = f("Filter", &i3G1t, &m3G1t, nil, kT, &eosI6)
+var sFhpC = f("NextToken", &iEW8R, nil, nil, ks, &eFhpC)
+var s1MiN = f("MaxResults", &iXYwW, nil, nil, ki, &e1MiN)
+var smo9V = s(&imo9V, &mmo9V, nil, kT, &emo9V)
+var sCT75 = f("Handshakes", &iOiKi, &mOiKi, nil, kL, &eCT75)
+var suMDv = f("NextToken", &iEW8R, nil, nil, ks, &euMDv)
+var sI2GE = s(&iI2GE, &mI2GE, nil, kT, &eI2GE)
+var saX1W = f("Type", &ixHFt, &mxHFt, nil, ke, &eaX1W)
+var sz3vO = f("Id", &iQARN, nil, nil, ks, &ez3vO)
+var s0DWv = f("NextToken", &iEW8R, nil, nil, ks, &e0DWv)
+var s55WR = f("MaxResults", &iXYwW, nil, nil, ki, &e55WR)
+var s42oi = s(&i42oi, &m42oi, nil, kT, &e42oi)
+var sw6Gh = f("ResponsibilityTransfers", &irrSQ, &mrrSQ, nil, kL, &ew6Gh)
+var sfWMP = f("NextToken", &iEW8R, nil, nil, ks, &efWMP)
+var sEwCD = s(&iEwCD, &mEwCD, nil, kT, &eEwCD)
+var ssKgR = f("ParentId", &i6yJx, nil, nil, ks, &esKgR)
+var ssKWq = f("NextToken", &iEW8R, nil, nil, ks, &esKWq)
+var sobPL = f("MaxResults", &iXYwW, nil, nil, ki, &eobPL)
+var sygFR = s(&iygFR, &mygFR, nil, kT, &eygFR)
+var sriCW = f("OrganizationalUnits", &ivgA0, &mvgA0, nil, kL, &eriCW)
+var sIFGa = f("NextToken", &iEW8R, nil, nil, ks, &eIFGa)
+var sMian = s(&iMian, &mMian, nil, kT, &eMian)
+var sXra1 = f("Type", &ixHFt, &mxHFt, nil, ke, &eXra1)
+var s4gpq = f("NextToken", &iEW8R, nil, nil, ks, &e4gpq)
+var snolu = f("MaxResults", &iXYwW, nil, nil, ki, &enolu)
+var s2Fq1 = s(&i2Fq1, &m2Fq1, nil, kT, &e2Fq1)
+var ssERA = f("ResponsibilityTransfers", &irrSQ, &mrrSQ, nil, kL, &esERA)
+var siatq = f("NextToken", &iEW8R, nil, nil, ks, &eiatq)
+var smZWE = s(&imZWE, &mmZWE, nil, kT, &emZWE)
+var sgiGU = f("ChildId", &iR32W, nil, nil, ks, &egiGU)
+var sRJNg = f("NextToken", &iEW8R, nil, nil, ks, &eRJNg)
+var szn8c = f("MaxResults", &iXYwW, nil, nil, ki, &ezn8c)
+var sg40c = s(&ig40c, &mg40c, nil, kT, &eg40c)
+var s8eqX = f("Parents", &iSdRd, &mSdRd, nil, kL, &e8eqX)
+var sbwaF = f("NextToken", &iEW8R, nil, nil, ks, &ebwaF)
+var s0XtX = s(&i0XtX, &m0XtX, nil, kT, &e0XtX)
+var sXqWM = f("TargetId", &im7iY, nil, nil, ks, &eXqWM)
+var s6WZa = f("Filter", &iKfar, &mKfar, nil, ke, &e6WZa)
+var sPiAK = f("NextToken", &iEW8R, nil, nil, ks, &ePiAK)
+var ssyAO = f("MaxResults", &iXYwW, nil, nil, ki, &esyAO)
+var sX5kw = s(&iX5kw, &mX5kw, nil, kT, &eX5kw)
+var slh5L = f("Policies", &iL2I3, &mL2I3, nil, kL, &elh5L)
+var sxeNG = f("NextToken", &iEW8R, nil, nil, ks, &exeNG)
+var s233X = s(&i233X, &m233X, nil, kT, &e233X)
+var sRyQn = f("Filter", &iKfar, &mKfar, nil, ke, &eRyQn)
+var st1I9 = f("NextToken", &iEW8R, nil, nil, ks, &et1I9)
+var srgXB = f("MaxResults", &iXYwW, nil, nil, ki, &ergXB)
+var sQmkH = s(&iQmkH, &mQmkH, nil, kT, &eQmkH)
+var sqbFJ = f("Policies", &iL2I3, &mL2I3, nil, kL, &eqbFJ)
+var sgMZc = f("NextToken", &iEW8R, nil, nil, ks, &egMZc)
+var scFDG = s(&icFDG, &mcFDG, nil, kT, &ecFDG)
+var sSaCI = f("NextToken", &iEW8R, nil, nil, ks, &eSaCI)
+var som7G = f("MaxResults", &iXYwW, nil, nil, ki, &eom7G)
+var s7UJp = s(&i7UJp, &m7UJp, nil, kT, &e7UJp)
+var sdF30 = f("Roots", &ij9HP, &mj9HP, nil, kL, &edF30)
+var sfsye = f("NextToken", &iEW8R, nil, nil, ks, &efsye)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sUuCz = f("ResourceId", &i6z4I, nil, nil, ks, &eUuCz)
+var sfPPX = f("NextToken", &iEW8R, nil, nil, ks, &efPPX)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ioKcR, &moKcR, nil, kL, &eXaSM)
+var sp5cC = f("NextToken", &iEW8R, nil, nil, ks, &ep5cC)
+var sE7uA = s(&iE7uA, &mE7uA, nil, kT, &eE7uA)
+var ss2K0 = f("PolicyId", &iIkLb, nil, nil, ks, &es2K0)
+var sIZhM = f("NextToken", &iEW8R, nil, nil, ks, &eIZhM)
+var sfVve = f("MaxResults", &iXYwW, nil, nil, ki, &efVve)
+var szqAo = s(&izqAo, &mzqAo, nil, kT, &ezqAo)
+var syC9G = f("Targets", &i5DNx, &m5DNx, nil, kL, &eyC9G)
+var sRZPM = f("NextToken", &iEW8R, nil, nil, ks, &eRZPM)
+var s1XQc = s(&i1XQc, &m1XQc, nil, kT, &e1XQc)
+var sppcw = f("AccountId", &iB6R6, nil, nil, ks, &eppcw)
+var s2gv6 = f("SourceParentId", &i6yJx, nil, nil, ks, &e2gv6)
+var scGbT = f("DestinationParentId", &i6yJx, nil, nil, ks, &ecGbT)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var s5wvb = f("Content", &iJ0ux, nil, nil, ks, &e5wvb)
+var sxHig = f("Tags", &ioKcR, &moKcR, nil, kL, &exHig)
+var sV188 = s(&iV188, &mV188, nil, kT, &eV188)
+var sUyVm = f("ResourcePolicy", &i0E6U, &m0E6U, nil, kT, &eUyVm)
+var swe75 = s(&iwe75, &mwe75, nil, kT, &ewe75)
+var so59j = f("AccountId", &iB6R6, nil, nil, ks, &eo59j)
+var sLaYj = f("ServicePrincipal", &iIfy4, nil, nil, ks, &eLaYj)
+var syF6L = s(&iyF6L, &myF6L, nil, kT, &eyF6L)
+var szLul = f("AccountId", &iB6R6, nil, nil, ks, &ezLul)
+var sGkT6 = s(&iGkT6, &mGkT6, nil, kT, &eGkT6)
+var sRq24 = f("ResourceId", &idbCI, nil, nil, ks, &eRq24)
+var s5mMC = s(&i5mMC, &m5mMC, nil, kT, &e5mMC)
+var sXDS9 = f("PasscodesRemaining", &i5y3w, nil, nil, ki, &eXDS9)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var swjoR = f("ResourceId", &i6z4I, nil, nil, ks, &ewjoR)
+var seLaW = f("Tags", &ioKcR, &moKcR, nil, kL, &eeLaW)
+var sImAH = s(&iImAH, &mImAH, nil, kT, &eImAH)
+var sb3rv = f("Id", &iQARN, nil, nil, ks, &eb3rv)
+var syWY0 = f("EndTimestamp", &inIVj, nil, nil, kt, &eyWY0)
+var so6a1 = s(&io6a1, &mo6a1, nil, kT, &eo6a1)
+var sZzRl = f("ResponsibilityTransfer", &ihhLE, &mhhLE, nil, kT, &eZzRl)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sOLQg = f("ResourceId", &i6z4I, nil, nil, ks, &eOLQg)
+var sK3Vp = f("TagKeys", &iZ7sN, &mZ7sN, nil, kL, &eK3Vp)
+var sa1fa = s(&ia1fa, &ma1fa, nil, kT, &ea1fa)
+var s9L3r = f("OrganizationalUnitId", &i7sZe, nil, nil, ks, &e9L3r)
+var synDJ = f("Name", &ipqHI, nil, nil, ks, &eynDJ)
+var saGRy = s(&iaGRy, &maGRy, nil, kT, &eaGRy)
+var sfDCp = f("OrganizationalUnit", &iZVzs, &mZVzs, nil, kT, &efDCp)
+var spAs2 = s(&ipAs2, &mpAs2, nil, kT, &epAs2)
+var sekGY = f("PolicyId", &iIkLb, nil, nil, ks, &eekGY)
+var sbVjh = f("Name", &i6xO3, nil, nil, ks, &ebVjh)
+var sXImX = f("Description", &iRw9t, nil, nil, ks, &eXImX)
+var sl1uC = f("Content", &ih6Fx, nil, nil, ks, &el1uC)
+var sHfPP = s(&iHfPP, &mHfPP, nil, kT, &eHfPP)
+var sU5I4 = f("Policy", &iUcoS, &mUcoS, nil, kT, &eU5I4)
+var ssY6L = s(&isY6L, &msY6L, nil, kT, &esY6L)
+var sE5z6 = f("Id", &iQARN, nil, nil, ks, &eE5z6)
+var s8bhc = f("Name", &i06h9, nil, &t3, ks, &e8bhc)
+var sCFfJ = s(&iCFfJ, &mCFfJ, nil, kT, &eCFfJ)
+var smIPP = f("ResponsibilityTransfer", &ihhLE, &mhhLE, nil, kT, &emIPP)
 
 // Members of recursive shapes would make the variables' initializers refer to
 // each other in a cycle, which Go rejects, so they are completed here.
 func init() {
-	sHandshakeResource_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i_HandshakeResources, Members: &m_HandshakeResources, Type: smithy.ShapeTypeList, Ext: &eHandshakeResource_Resources})
+	sWQIM = f("Resources", &ilN4N, &mlN4N, nil, kL, &eWQIM)
 }
 
-var AcceptHandshake = &sAcceptHandshake
+var AcceptHandshake = &s5e56
 
-var AttachPolicy = &sAttachPolicy
+var AttachPolicy = &sP7Ys
 
-var CancelHandshake = &sCancelHandshake
+var CancelHandshake = &s2zEh
 
-var CloseAccount = &sCloseAccount
+var CloseAccount = &sPpHw
 
-var CreateAccount = &sCreateAccount
+var CreateAccount = &sHsqn
 
-var CreateGovCloudAccount = &sCreateGovCloudAccount
+var CreateGovCloudAccount = &sYB2L
 
-var CreateOrganization = &sCreateOrganization
+var CreateOrganization = &smjQq
 
-var CreateOrganizationalUnit = &sCreateOrganizationalUnit
+var CreateOrganizationalUnit = &sjKaA
 
-var CreatePolicy = &sCreatePolicy
+var CreatePolicy = &sszvs
 
-var DeclineHandshake = &sDeclineHandshake
+var DeclineHandshake = &sKwUX
 
-var DeleteOrganization = &sDeleteOrganization
+var DeleteOrganization = &szr5O
 
-var DeleteOrganizationalUnit = &sDeleteOrganizationalUnit
+var DeleteOrganizationalUnit = &sRHHo
 
-var DeletePolicy = &sDeletePolicy
+var DeletePolicy = &ssmFW
 
-var DeleteResourcePolicy = &sDeleteResourcePolicy
+var DeleteResourcePolicy = &s3kzo
 
-var DeregisterDelegatedAdministrator = &sDeregisterDelegatedAdministrator
+var DeregisterDelegatedAdministrator = &sNxOW
 
-var DescribeAccount = &sDescribeAccount
+var DescribeAccount = &sff6H
 
-var DescribeCreateAccountStatus = &sDescribeCreateAccountStatus
+var DescribeCreateAccountStatus = &sDGTb
 
-var DescribeEffectivePolicy = &sDescribeEffectivePolicy
+var DescribeEffectivePolicy = &spQHR
 
-var DescribeHandshake = &sDescribeHandshake
+var DescribeHandshake = &s6lbc
 
-var DescribeOrganization = &sDescribeOrganization
+var DescribeOrganization = &sDkMg
 
-var DescribeOrganizationalUnit = &sDescribeOrganizationalUnit
+var DescribeOrganizationalUnit = &sUkdg
 
-var DescribePolicy = &sDescribePolicy
+var DescribePolicy = &sdZfg
 
-var DescribeResourcePolicy = &sDescribeResourcePolicy
+var DescribeResourcePolicy = &sThXo
 
-var DescribeResponsibilityTransfer = &sDescribeResponsibilityTransfer
+var DescribeResponsibilityTransfer = &sY2BV
 
-var DetachPolicy = &sDetachPolicy
+var DetachPolicy = &sbLnD
 
-var DisableAWSServiceAccess = &sDisableAWSServiceAccess
+var DisableAWSServiceAccess = &svjMt
 
-var DisablePolicyType = &sDisablePolicyType
+var DisablePolicyType = &sHiSn
 
-var EnableAllFeatures = &sEnableAllFeatures
+var EnableAllFeatures = &s1b6w
 
-var EnableAWSServiceAccess = &sEnableAWSServiceAccess
+var EnableAWSServiceAccess = &sLA0R
 
-var EnablePolicyType = &sEnablePolicyType
+var EnablePolicyType = &siVDr
 
-var InviteAccountToOrganization = &sInviteAccountToOrganization
+var InviteAccountToOrganization = &sJreY
 
-var InviteOrganizationToTransferResponsibility = &sInviteOrganizationToTransferResponsibility
+var InviteOrganizationToTransferResponsibility = &s48Ru
 
-var LeaveOrganization = &sLeaveOrganization
+var LeaveOrganization = &sQNCJ
 
-var ListAccounts = &sListAccounts
+var ListAccounts = &se7g0
 
-var ListAccountsForParent = &sListAccountsForParent
+var ListAccountsForParent = &sLMyZ
 
-var ListAccountsWithInvalidEffectivePolicy = &sListAccountsWithInvalidEffectivePolicy
+var ListAccountsWithInvalidEffectivePolicy = &smAWX
 
-var ListAWSServiceAccessForOrganization = &sListAWSServiceAccessForOrganization
+var ListAWSServiceAccessForOrganization = &sJgMp
 
-var ListChildren = &sListChildren
+var ListChildren = &sP8d5
 
-var ListCreateAccountStatus = &sListCreateAccountStatus
+var ListCreateAccountStatus = &s9IH3
 
-var ListDelegatedAdministrators = &sListDelegatedAdministrators
+var ListDelegatedAdministrators = &sACLh
 
-var ListDelegatedServicesForAccount = &sListDelegatedServicesForAccount
+var ListDelegatedServicesForAccount = &sfHJI
 
-var ListEffectivePolicyValidationErrors = &sListEffectivePolicyValidationErrors
+var ListEffectivePolicyValidationErrors = &sliwK
 
-var ListHandshakesForAccount = &sListHandshakesForAccount
+var ListHandshakesForAccount = &sjI7W
 
-var ListHandshakesForOrganization = &sListHandshakesForOrganization
+var ListHandshakesForOrganization = &suGqg
 
-var ListInboundResponsibilityTransfers = &sListInboundResponsibilityTransfers
+var ListInboundResponsibilityTransfers = &stTAe
 
-var ListOrganizationalUnitsForParent = &sListOrganizationalUnitsForParent
+var ListOrganizationalUnitsForParent = &si815
 
-var ListOutboundResponsibilityTransfers = &sListOutboundResponsibilityTransfers
+var ListOutboundResponsibilityTransfers = &sJLMG
 
-var ListParents = &sListParents
+var ListParents = &s0mlp
 
-var ListPolicies = &sListPolicies
+var ListPolicies = &sA37y
 
-var ListPoliciesForTarget = &sListPoliciesForTarget
+var ListPoliciesForTarget = &sD5IJ
 
-var ListRoots = &sListRoots
+var ListRoots = &s3NCk
 
-var ListTagsForResource = &sListTagsForResource
+var ListTagsForResource = &sM9Sf
 
-var ListTargetsForPolicy = &sListTargetsForPolicy
+var ListTargetsForPolicy = &sYz7R
 
-var MoveAccount = &sMoveAccount
+var MoveAccount = &skG8E
 
-var PutResourcePolicy = &sPutResourcePolicy
+var PutResourcePolicy = &soTjO
 
-var RegisterDelegatedAdministrator = &sRegisterDelegatedAdministrator
+var RegisterDelegatedAdministrator = &s67Tj
 
-var RemoveAccountFromOrganization = &sRemoveAccountFromOrganization
+var RemoveAccountFromOrganization = &sqfwh
 
-var ResendOneTimePasscode = &sResendOneTimePasscode
+var ResendOneTimePasscode = &sJa9h
 
-var TagResource = &sTagResource
+var TagResource = &sTF9d
 
-var TerminateResponsibilityTransfer = &sTerminateResponsibilityTransfer
+var TerminateResponsibilityTransfer = &sfLZH
 
-var UntagResource = &sUntagResource
+var UntagResource = &sdZFM
 
-var UpdateOrganizationalUnit = &sUpdateOrganizationalUnit
+var UpdateOrganizationalUnit = &sFmKM
 
-var UpdatePolicy = &sUpdatePolicy
+var UpdatePolicy = &shW3G
 
-var UpdateResponsibilityTransfer = &sUpdateResponsibilityTransfer
+var UpdateResponsibilityTransfer = &sRSAo
 
-var _AWSOrganizationsV20161128 = &s_AWSOrganizationsV20161128
+var _AWSOrganizationsV20161128 = &sQmst
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
 
-var AccessDeniedForDependencyException = &sAccessDeniedForDependencyException
-var AccessDeniedForDependencyException_Message = &sAccessDeniedForDependencyException_Message
-var AccessDeniedForDependencyException_Reason = &sAccessDeniedForDependencyException_Reason
+var AccessDeniedForDependencyException = &sHPHl
+var AccessDeniedForDependencyException_Message = &sBaAm
+var AccessDeniedForDependencyException_Reason = &sgytr
 
-var AccessDeniedForDependencyExceptionReason = &sAccessDeniedForDependencyExceptionReason
-var AccessDeniedForDependencyExceptionReason_ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE = &sAccessDeniedForDependencyExceptionReason_ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE
+var AccessDeniedForDependencyExceptionReason = &skjoC
+var AccessDeniedForDependencyExceptionReason_ACCESS_DENIED_DURING_CREATE_SERVICE_LINKED_ROLE = &smpI2
 
-var Account = &sAccount
-var Account_Id = &sAccount_Id
-var Account_Arn = &sAccount_Arn
-var Account_Email = &sAccount_Email
-var Account_Name = &sAccount_Name
-var Account_Status = &sAccount_Status
-var Account_State = &sAccount_State
-var Account_Paths = &sAccount_Paths
-var Account_JoinedMethod = &sAccount_JoinedMethod
-var Account_JoinedTimestamp = &sAccount_JoinedTimestamp
+var Account = &sQoNu
+var Account_Id = &sT6Qc
+var Account_Arn = &s3TaL
+var Account_Email = &sAoKm
+var Account_Name = &swluN
+var Account_Status = &s7ug0
+var Account_State = &sIhhe
+var Account_Paths = &sSygz
+var Account_JoinedMethod = &sSHFt
+var Account_JoinedTimestamp = &sZPa7
 
-var AccountAlreadyClosedException = &sAccountAlreadyClosedException
-var AccountAlreadyClosedException_Message = &sAccountAlreadyClosedException_Message
+var AccountAlreadyClosedException = &skxb5
+var AccountAlreadyClosedException_Message = &srDBs
 
-var AccountAlreadyRegisteredException = &sAccountAlreadyRegisteredException
-var AccountAlreadyRegisteredException_Message = &sAccountAlreadyRegisteredException_Message
+var AccountAlreadyRegisteredException = &s0Kly
+var AccountAlreadyRegisteredException_Message = &sxC9D
 
-var _AccountArn = &s_AccountArn
+var _AccountArn = &sC3T0
 
-var _AccountId = &s_AccountId
+var _AccountId = &sB6R6
 
-var AccountJoinedMethod = &sAccountJoinedMethod
-var AccountJoinedMethod_INVITED = &sAccountJoinedMethod_INVITED
-var AccountJoinedMethod_CREATED = &sAccountJoinedMethod_CREATED
+var AccountJoinedMethod = &sUcPJ
+var AccountJoinedMethod_INVITED = &s7363
+var AccountJoinedMethod_CREATED = &sgaTp
 
-var _AccountName = &s_AccountName
+var _AccountName = &sjeT1
 
-var AccountNotFoundException = &sAccountNotFoundException
-var AccountNotFoundException_Message = &sAccountNotFoundException_Message
+var AccountNotFoundException = &s48E3
+var AccountNotFoundException_Message = &s8Nom
 
-var AccountNotRegisteredException = &sAccountNotRegisteredException
-var AccountNotRegisteredException_Message = &sAccountNotRegisteredException_Message
+var AccountNotRegisteredException = &sQ2kD
+var AccountNotRegisteredException_Message = &slroN
 
-var AccountOwnerNotVerifiedException = &sAccountOwnerNotVerifiedException
-var AccountOwnerNotVerifiedException_Message = &sAccountOwnerNotVerifiedException_Message
-
-var _Accounts = &s_Accounts
-var _Accounts_member = &s_Accounts_member
-
-var AccountState = &sAccountState
-var AccountState_PENDING_ACTIVATION = &sAccountState_PENDING_ACTIVATION
-var AccountState_ACTIVE = &sAccountState_ACTIVE
-var AccountState_SUSPENDED = &sAccountState_SUSPENDED
-var AccountState_PENDING_CLOSURE = &sAccountState_PENDING_CLOSURE
-var AccountState_CLOSED = &sAccountState_CLOSED
-
-var AccountStatus = &sAccountStatus
-var AccountStatus_ACTIVE = &sAccountStatus_ACTIVE
-var AccountStatus_SUSPENDED = &sAccountStatus_SUSPENDED
-var AccountStatus_PENDING_CLOSURE = &sAccountStatus_PENDING_CLOSURE
-
-var ActionType = &sActionType
-var ActionType_INVITE_ACCOUNT_TO_ORGANIZATION = &sActionType_INVITE_ACCOUNT_TO_ORGANIZATION
-var ActionType_ENABLE_ALL_FEATURES = &sActionType_ENABLE_ALL_FEATURES
-var ActionType_APPROVE_ALL_FEATURES = &sActionType_APPROVE_ALL_FEATURES
-var ActionType_ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE = &sActionType_ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE
-var ActionType_TRANSFER_RESPONSIBILITY = &sActionType_TRANSFER_RESPONSIBILITY
-
-var AlreadyInOrganizationException = &sAlreadyInOrganizationException
-var AlreadyInOrganizationException_Message = &sAlreadyInOrganizationException_Message
-
-var _AwsManagedPolicy = &s_AwsManagedPolicy
-
-var AWSOrganizationsNotInUseException = &sAWSOrganizationsNotInUseException
-var AWSOrganizationsNotInUseException_Message = &sAWSOrganizationsNotInUseException_Message
-
-var Child = &sChild
-var Child_Id = &sChild_Id
-var Child_Type = &sChild_Type
-
-var _ChildId = &s_ChildId
-
-var ChildNotFoundException = &sChildNotFoundException
-var ChildNotFoundException_Message = &sChildNotFoundException_Message
-
-var _Children = &s_Children
-var _Children_member = &s_Children_member
-
-var ChildType = &sChildType
-var ChildType_ACCOUNT = &sChildType_ACCOUNT
-var ChildType_ORGANIZATIONAL_UNIT = &sChildType_ORGANIZATIONAL_UNIT
-
-var ConcurrentModificationException = &sConcurrentModificationException
-var ConcurrentModificationException_Message = &sConcurrentModificationException_Message
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var ConstraintViolationException = &sConstraintViolationException
-var ConstraintViolationException_Message = &sConstraintViolationException_Message
-var ConstraintViolationException_Reason = &sConstraintViolationException_Reason
-
-var ConstraintViolationExceptionReason = &sConstraintViolationExceptionReason
-var ConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_OU_NUMBER_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_OU_NUMBER_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_OU_DEPTH_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_OU_DEPTH_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_POLICY_NUMBER_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_POLICY_NUMBER_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_POLICY_CONTENT_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_POLICY_CONTENT_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_ORGANIZATION = &sConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_ORGANIZATION
-var ConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_EULA = &sConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_EULA
-var ConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION = &sConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION
-var ConstraintViolationExceptionReason_MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED = &sConstraintViolationExceptionReason_MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED
-var ConstraintViolationExceptionReason_MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED = &sConstraintViolationExceptionReason_MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED
-var ConstraintViolationExceptionReason_ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE = &sConstraintViolationExceptionReason_MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE
-var ConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_CONTACT_INFO = &sConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_CONTACT_INFO
-var ConstraintViolationExceptionReason_MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED = &sConstraintViolationExceptionReason_MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED
-var ConstraintViolationExceptionReason_ORGANIZATION_NOT_IN_ALL_FEATURES_MODE = &sConstraintViolationExceptionReason_ORGANIZATION_NOT_IN_ALL_FEATURES_MODE
-var ConstraintViolationExceptionReason_CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION = &sConstraintViolationExceptionReason_CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION
-var ConstraintViolationExceptionReason_EMAIL_VERIFICATION_CODE_EXPIRED = &sConstraintViolationExceptionReason_EMAIL_VERIFICATION_CODE_EXPIRED
-var ConstraintViolationExceptionReason_WAIT_PERIOD_ACTIVE = &sConstraintViolationExceptionReason_WAIT_PERIOD_ACTIVE
-var ConstraintViolationExceptionReason_MAX_TAG_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_MAX_TAG_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_TAG_POLICY_VIOLATION = &sConstraintViolationExceptionReason_TAG_POLICY_VIOLATION
-var ConstraintViolationExceptionReason_MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR = &sConstraintViolationExceptionReason_CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR
-var ConstraintViolationExceptionReason_CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG = &sConstraintViolationExceptionReason_CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG
-var ConstraintViolationExceptionReason_DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE = &sConstraintViolationExceptionReason_DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE
-var ConstraintViolationExceptionReason_POLICY_TYPE_ENABLED_FOR_THIS_SERVICE = &sConstraintViolationExceptionReason_POLICY_TYPE_ENABLED_FOR_THIS_SERVICE
-var ConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE = &sConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE
-var ConstraintViolationExceptionReason_CANNOT_CLOSE_MANAGEMENT_ACCOUNT = &sConstraintViolationExceptionReason_CANNOT_CLOSE_MANAGEMENT_ACCOUNT
-var ConstraintViolationExceptionReason_CLOSE_ACCOUNT_QUOTA_EXCEEDED = &sConstraintViolationExceptionReason_CLOSE_ACCOUNT_QUOTA_EXCEEDED
-var ConstraintViolationExceptionReason_CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_SERVICE_ACCESS_NOT_ENABLED = &sConstraintViolationExceptionReason_SERVICE_ACCESS_NOT_ENABLED
-var ConstraintViolationExceptionReason_INVALID_PAYMENT_INSTRUMENT = &sConstraintViolationExceptionReason_INVALID_PAYMENT_INSTRUMENT
-var ConstraintViolationExceptionReason_ACCOUNT_CREATION_NOT_COMPLETE = &sConstraintViolationExceptionReason_ACCOUNT_CREATION_NOT_COMPLETE
-var ConstraintViolationExceptionReason_CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR = &sConstraintViolationExceptionReason_CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR
-var ConstraintViolationExceptionReason_ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION = &sConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION
-var ConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION = &sConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION
-var ConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION = &sConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION
-var ConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION = &sConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION
-var ConstraintViolationExceptionReason_ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS = &sConstraintViolationExceptionReason_ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS
-var ConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS = &sConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS
-var ConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS = &sConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS
-var ConstraintViolationExceptionReason_UNSUPPORTED_PRICING = &sConstraintViolationExceptionReason_UNSUPPORTED_PRICING
-var ConstraintViolationExceptionReason_UNMET_BILLING_PREREQUISITE = &sConstraintViolationExceptionReason_UNMET_BILLING_PREREQUISITE
-var ConstraintViolationExceptionReason_ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY = &sConstraintViolationExceptionReason_ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY
-var ConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED = &sConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED
-var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_NOT_APPLICABLE = &sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_NOT_APPLICABLE
-var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED = &sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED
-var ConstraintViolationExceptionReason_INVALID_RESOURCE_STATE = &sConstraintViolationExceptionReason_INVALID_RESOURCE_STATE
-var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_REQUIRED = &sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_REQUIRED
-var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_INVALID = &sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_INVALID
-var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_EXPIRED = &sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_EXPIRED
-var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED = &sConstraintViolationExceptionReason_ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED
-
-var CreateAccountFailureReason = &sCreateAccountFailureReason
-var CreateAccountFailureReason_ACCOUNT_LIMIT_EXCEEDED = &sCreateAccountFailureReason_ACCOUNT_LIMIT_EXCEEDED
-var CreateAccountFailureReason_EMAIL_ALREADY_EXISTS = &sCreateAccountFailureReason_EMAIL_ALREADY_EXISTS
-var CreateAccountFailureReason_INVALID_ADDRESS = &sCreateAccountFailureReason_INVALID_ADDRESS
-var CreateAccountFailureReason_INVALID_EMAIL = &sCreateAccountFailureReason_INVALID_EMAIL
-var CreateAccountFailureReason_CONCURRENT_ACCOUNT_MODIFICATION = &sCreateAccountFailureReason_CONCURRENT_ACCOUNT_MODIFICATION
-var CreateAccountFailureReason_INTERNAL_FAILURE = &sCreateAccountFailureReason_INTERNAL_FAILURE
-var CreateAccountFailureReason_GOVCLOUD_ACCOUNT_ALREADY_EXISTS = &sCreateAccountFailureReason_GOVCLOUD_ACCOUNT_ALREADY_EXISTS
-var CreateAccountFailureReason_MISSING_BUSINESS_VALIDATION = &sCreateAccountFailureReason_MISSING_BUSINESS_VALIDATION
-var CreateAccountFailureReason_FAILED_BUSINESS_VALIDATION = &sCreateAccountFailureReason_FAILED_BUSINESS_VALIDATION
-var CreateAccountFailureReason_PENDING_BUSINESS_VALIDATIONv = &sCreateAccountFailureReason_PENDING_BUSINESS_VALIDATIONv
-var CreateAccountFailureReason_INVALID_IDENTITY_FOR_BUSINESS_VALIDATION = &sCreateAccountFailureReason_INVALID_IDENTITY_FOR_BUSINESS_VALIDATION
-var CreateAccountFailureReason_UNKNOWN_BUSINESS_VALIDATION = &sCreateAccountFailureReason_UNKNOWN_BUSINESS_VALIDATION
-var CreateAccountFailureReason_MISSING_PAYMENT_INSTRUMENT = &sCreateAccountFailureReason_MISSING_PAYMENT_INSTRUMENT
-var CreateAccountFailureReason_INVALID_PAYMENT_INSTRUMENT = &sCreateAccountFailureReason_INVALID_PAYMENT_INSTRUMENT
-var CreateAccountFailureReason_UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED = &sCreateAccountFailureReason_UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED
-
-var _CreateAccountName = &s_CreateAccountName
-
-var _CreateAccountRequestId = &s_CreateAccountRequestId
-
-var CreateAccountState = &sCreateAccountState
-var CreateAccountState_IN_PROGRESS = &sCreateAccountState_IN_PROGRESS
-var CreateAccountState_SUCCEEDED = &sCreateAccountState_SUCCEEDED
-var CreateAccountState_FAILED = &sCreateAccountState_FAILED
-
-var _CreateAccountStates = &s_CreateAccountStates
-var _CreateAccountStates_member = &s_CreateAccountStates_member
-
-var CreateAccountStatus = &sCreateAccountStatus
-var CreateAccountStatus_Id = &sCreateAccountStatus_Id
-var CreateAccountStatus_AccountName = &sCreateAccountStatus_AccountName
-var CreateAccountStatus_State = &sCreateAccountStatus_State
-var CreateAccountStatus_RequestedTimestamp = &sCreateAccountStatus_RequestedTimestamp
-var CreateAccountStatus_CompletedTimestamp = &sCreateAccountStatus_CompletedTimestamp
-var CreateAccountStatus_AccountId = &sCreateAccountStatus_AccountId
-var CreateAccountStatus_GovCloudAccountId = &sCreateAccountStatus_GovCloudAccountId
-var CreateAccountStatus_FailureReason = &sCreateAccountStatus_FailureReason
-
-var _CreateAccountStatuses = &s_CreateAccountStatuses
-var _CreateAccountStatuses_member = &s_CreateAccountStatuses_member
-
-var CreateAccountStatusNotFoundException = &sCreateAccountStatusNotFoundException
-var CreateAccountStatusNotFoundException_Message = &sCreateAccountStatusNotFoundException_Message
-
-var DelegatedAdministrator = &sDelegatedAdministrator
-var DelegatedAdministrator_Id = &sDelegatedAdministrator_Id
-var DelegatedAdministrator_Arn = &sDelegatedAdministrator_Arn
-var DelegatedAdministrator_Email = &sDelegatedAdministrator_Email
-var DelegatedAdministrator_Name = &sDelegatedAdministrator_Name
-var DelegatedAdministrator_Status = &sDelegatedAdministrator_Status
-var DelegatedAdministrator_State = &sDelegatedAdministrator_State
-var DelegatedAdministrator_JoinedMethod = &sDelegatedAdministrator_JoinedMethod
-var DelegatedAdministrator_JoinedTimestamp = &sDelegatedAdministrator_JoinedTimestamp
-var DelegatedAdministrator_DelegationEnabledDate = &sDelegatedAdministrator_DelegationEnabledDate
-
-var _DelegatedAdministrators = &s_DelegatedAdministrators
-var _DelegatedAdministrators_member = &s_DelegatedAdministrators_member
-
-var DelegatedService = &sDelegatedService
-var DelegatedService_ServicePrincipal = &sDelegatedService_ServicePrincipal
-var DelegatedService_DelegationEnabledDate = &sDelegatedService_DelegationEnabledDate
-
-var _DelegatedServices = &s_DelegatedServices
-var _DelegatedServices_member = &s_DelegatedServices_member
-
-var DestinationParentNotFoundException = &sDestinationParentNotFoundException
-var DestinationParentNotFoundException_Message = &sDestinationParentNotFoundException_Message
-
-var DuplicateAccountException = &sDuplicateAccountException
-var DuplicateAccountException_Message = &sDuplicateAccountException_Message
-
-var DuplicateHandshakeException = &sDuplicateHandshakeException
-var DuplicateHandshakeException_Message = &sDuplicateHandshakeException_Message
-
-var DuplicateOrganizationalUnitException = &sDuplicateOrganizationalUnitException
-var DuplicateOrganizationalUnitException_Message = &sDuplicateOrganizationalUnitException_Message
-
-var DuplicatePolicyAttachmentException = &sDuplicatePolicyAttachmentException
-var DuplicatePolicyAttachmentException_Message = &sDuplicatePolicyAttachmentException_Message
-
-var DuplicatePolicyException = &sDuplicatePolicyException
-var DuplicatePolicyException_Message = &sDuplicatePolicyException_Message
-
-var EffectivePolicy = &sEffectivePolicy
-var EffectivePolicy_PolicyContent = &sEffectivePolicy_PolicyContent
-var EffectivePolicy_LastUpdatedTimestamp = &sEffectivePolicy_LastUpdatedTimestamp
-var EffectivePolicy_TargetId = &sEffectivePolicy_TargetId
-var EffectivePolicy_PolicyType = &sEffectivePolicy_PolicyType
-
-var EffectivePolicyNotFoundException = &sEffectivePolicyNotFoundException
-var EffectivePolicyNotFoundException_Message = &sEffectivePolicyNotFoundException_Message
-
-var EffectivePolicyType = &sEffectivePolicyType
-var EffectivePolicyType_TAG_POLICY = &sEffectivePolicyType_TAG_POLICY
-var EffectivePolicyType_BACKUP_POLICY = &sEffectivePolicyType_BACKUP_POLICY
-var EffectivePolicyType_AISERVICES_OPT_OUT_POLICY = &sEffectivePolicyType_AISERVICES_OPT_OUT_POLICY
-var EffectivePolicyType_CHATBOT_POLICY = &sEffectivePolicyType_CHATBOT_POLICY
-var EffectivePolicyType_DECLARATIVE_POLICY_EC2 = &sEffectivePolicyType_DECLARATIVE_POLICY_EC2
-var EffectivePolicyType_SECURITYHUB_POLICY = &sEffectivePolicyType_SECURITYHUB_POLICY
-var EffectivePolicyType_SECURITYHUB_CSPM_POLICY = &sEffectivePolicyType_SECURITYHUB_CSPM_POLICY
-var EffectivePolicyType_INSPECTOR_POLICY = &sEffectivePolicyType_INSPECTOR_POLICY
-var EffectivePolicyType_UPGRADE_ROLLOUT_POLICY = &sEffectivePolicyType_UPGRADE_ROLLOUT_POLICY
-var EffectivePolicyType_BEDROCK_POLICY = &sEffectivePolicyType_BEDROCK_POLICY
-var EffectivePolicyType_S3_POLICY = &sEffectivePolicyType_S3_POLICY
-var EffectivePolicyType_NETWORK_SECURITY_DIRECTOR_POLICY = &sEffectivePolicyType_NETWORK_SECURITY_DIRECTOR_POLICY
-var EffectivePolicyType_GUARDDUTY_POLICY = &sEffectivePolicyType_GUARDDUTY_POLICY
-
-var EffectivePolicyValidationError = &sEffectivePolicyValidationError
-var EffectivePolicyValidationError_ErrorCode = &sEffectivePolicyValidationError_ErrorCode
-var EffectivePolicyValidationError_ErrorMessage = &sEffectivePolicyValidationError_ErrorMessage
-var EffectivePolicyValidationError_PathToError = &sEffectivePolicyValidationError_PathToError
-var EffectivePolicyValidationError_ContributingPolicies = &sEffectivePolicyValidationError_ContributingPolicies
-
-var _EffectivePolicyValidationErrors = &s_EffectivePolicyValidationErrors
-var _EffectivePolicyValidationErrors_member = &s_EffectivePolicyValidationErrors_member
-
-var _Email = &s_Email
-
-var EnabledServicePrincipal = &sEnabledServicePrincipal
-var EnabledServicePrincipal_ServicePrincipal = &sEnabledServicePrincipal_ServicePrincipal
-var EnabledServicePrincipal_DateEnabled = &sEnabledServicePrincipal_DateEnabled
-
-var _EnabledServicePrincipals = &s_EnabledServicePrincipals
-var _EnabledServicePrincipals_member = &s_EnabledServicePrincipals_member
-
-var _ErrorCode = &s_ErrorCode
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var _ExceptionType = &s_ExceptionType
-
-var FinalizingOrganizationException = &sFinalizingOrganizationException
-var FinalizingOrganizationException_Message = &sFinalizingOrganizationException_Message
-
-var _GenericArn = &s_GenericArn
-
-var Handshake = &sHandshake
-var Handshake_Id = &sHandshake_Id
-var Handshake_Arn = &sHandshake_Arn
-var Handshake_Parties = &sHandshake_Parties
-var Handshake_State = &sHandshake_State
-var Handshake_RequestedTimestamp = &sHandshake_RequestedTimestamp
-var Handshake_ExpirationTimestamp = &sHandshake_ExpirationTimestamp
-var Handshake_Action = &sHandshake_Action
-var Handshake_Resources = &sHandshake_Resources
-
-var HandshakeAlreadyInStateException = &sHandshakeAlreadyInStateException
-var HandshakeAlreadyInStateException_Message = &sHandshakeAlreadyInStateException_Message
-
-var _HandshakeArn = &s_HandshakeArn
-
-var HandshakeConstraintViolationException = &sHandshakeConstraintViolationException
-var HandshakeConstraintViolationException_Message = &sHandshakeConstraintViolationException_Message
-var HandshakeConstraintViolationException_Reason = &sHandshakeConstraintViolationException_Reason
-
-var HandshakeConstraintViolationExceptionReason = &sHandshakeConstraintViolationExceptionReason
-var HandshakeConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED = &sHandshakeConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED
-var HandshakeConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED = &sHandshakeConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED
-var HandshakeConstraintViolationExceptionReason_ALREADY_IN_AN_ORGANIZATION = &sHandshakeConstraintViolationExceptionReason_ALREADY_IN_AN_ORGANIZATION
-var HandshakeConstraintViolationExceptionReason_ORGANIZATION_ALREADY_HAS_ALL_FEATURES = &sHandshakeConstraintViolationExceptionReason_ORGANIZATION_ALREADY_HAS_ALL_FEATURES
-var HandshakeConstraintViolationExceptionReason_ORGANIZATION_IS_ALREADY_PENDING_ALL_FEATURES_MIGRATION = &sHandshakeConstraintViolationExceptionReason_ORGANIZATION_IS_ALREADY_PENDING_ALL_FEATURES_MIGRATION
-var HandshakeConstraintViolationExceptionReason_INVITE_DISABLED_DURING_ENABLE_ALL_FEATURES = &sHandshakeConstraintViolationExceptionReason_INVITE_DISABLED_DURING_ENABLE_ALL_FEATURES
-var HandshakeConstraintViolationExceptionReason_PAYMENT_INSTRUMENT_REQUIRED = &sHandshakeConstraintViolationExceptionReason_PAYMENT_INSTRUMENT_REQUIRED
-var HandshakeConstraintViolationExceptionReason_ORGANIZATION_FROM_DIFFERENT_SELLER_OF_RECORD = &sHandshakeConstraintViolationExceptionReason_ORGANIZATION_FROM_DIFFERENT_SELLER_OF_RECORD
-var HandshakeConstraintViolationExceptionReason_ORGANIZATION_MEMBERSHIP_CHANGE_RATE_LIMIT_EXCEEDED = &sHandshakeConstraintViolationExceptionReason_ORGANIZATION_MEMBERSHIP_CHANGE_RATE_LIMIT_EXCEEDED
-var HandshakeConstraintViolationExceptionReason_MANAGEMENT_ACCOUNT_EMAIL_NOT_VERIFIED = &sHandshakeConstraintViolationExceptionReason_MANAGEMENT_ACCOUNT_EMAIL_NOT_VERIFIED
-var HandshakeConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_ALREADY_EXISTS = &sHandshakeConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_ALREADY_EXISTS
-var HandshakeConstraintViolationExceptionReason_SOURCE_AND_TARGET_CANNOT_MATCH = &sHandshakeConstraintViolationExceptionReason_SOURCE_AND_TARGET_CANNOT_MATCH
-var HandshakeConstraintViolationExceptionReason_UNUSED_PREPAYMENT_BALANCE = &sHandshakeConstraintViolationExceptionReason_UNUSED_PREPAYMENT_BALANCE
-var HandshakeConstraintViolationExceptionReason_LEGACY_PERMISSIONS_STILL_IN_USE = &sHandshakeConstraintViolationExceptionReason_LEGACY_PERMISSIONS_STILL_IN_USE
-var HandshakeConstraintViolationExceptionReason_PAST_DUE_INVOICE = &sHandshakeConstraintViolationExceptionReason_PAST_DUE_INVOICE
-var HandshakeConstraintViolationExceptionReason_TARGET_ACCOUNT_VALIDATION_FAILURE = &sHandshakeConstraintViolationExceptionReason_TARGET_ACCOUNT_VALIDATION_FAILURE
-
-var HandshakeFilter = &sHandshakeFilter
-var HandshakeFilter_ActionType = &sHandshakeFilter_ActionType
-var HandshakeFilter_ParentHandshakeId = &sHandshakeFilter_ParentHandshakeId
-
-var _HandshakeId = &s_HandshakeId
-
-var _HandshakeNotes = &s_HandshakeNotes
-
-var HandshakeNotFoundException = &sHandshakeNotFoundException
-var HandshakeNotFoundException_Message = &sHandshakeNotFoundException_Message
-
-var _HandshakeParties = &s_HandshakeParties
-var _HandshakeParties_member = &s_HandshakeParties_member
-
-var HandshakeParty = &sHandshakeParty
-var HandshakeParty_Id = &sHandshakeParty_Id
-var HandshakeParty_Type = &sHandshakeParty_Type
-
-var _HandshakePartyId = &s_HandshakePartyId
-
-var HandshakePartyType = &sHandshakePartyType
-var HandshakePartyType_ACCOUNT = &sHandshakePartyType_ACCOUNT
-var HandshakePartyType_ORGANIZATION = &sHandshakePartyType_ORGANIZATION
-var HandshakePartyType_EMAIL = &sHandshakePartyType_EMAIL
-
-var HandshakeResource = &sHandshakeResource
-var HandshakeResource_Value = &sHandshakeResource_Value
-var HandshakeResource_Type = &sHandshakeResource_Type
-var HandshakeResource_Resources = &sHandshakeResource_Resources
-
-var _HandshakeResources = &s_HandshakeResources
-var _HandshakeResources_member = &s_HandshakeResources_member
-
-var HandshakeResourceType = &sHandshakeResourceType
-var HandshakeResourceType_ACCOUNT = &sHandshakeResourceType_ACCOUNT
-var HandshakeResourceType_ORGANIZATION = &sHandshakeResourceType_ORGANIZATION
-var HandshakeResourceType_ORGANIZATION_FEATURE_SET = &sHandshakeResourceType_ORGANIZATION_FEATURE_SET
-var HandshakeResourceType_EMAIL = &sHandshakeResourceType_EMAIL
-var HandshakeResourceType_MASTER_EMAIL = &sHandshakeResourceType_MASTER_EMAIL
-var HandshakeResourceType_MASTER_NAME = &sHandshakeResourceType_MASTER_NAME
-var HandshakeResourceType_NOTES = &sHandshakeResourceType_NOTES
-var HandshakeResourceType_PARENT_HANDSHAKE = &sHandshakeResourceType_PARENT_HANDSHAKE
-var HandshakeResourceType_RESPONSIBILITY_TRANSFER = &sHandshakeResourceType_RESPONSIBILITY_TRANSFER
-var HandshakeResourceType_TRANSFER_START_TIMESTAMP = &sHandshakeResourceType_TRANSFER_START_TIMESTAMP
-var HandshakeResourceType_TRANSFER_TYPE = &sHandshakeResourceType_TRANSFER_TYPE
-var HandshakeResourceType_MANAGEMENT_ACCOUNT = &sHandshakeResourceType_MANAGEMENT_ACCOUNT
-var HandshakeResourceType_MANAGEMENT_EMAIL = &sHandshakeResourceType_MANAGEMENT_EMAIL
-var HandshakeResourceType_MANAGEMENT_NAME = &sHandshakeResourceType_MANAGEMENT_NAME
-var HandshakeResourceType_VERIFICATION_METHOD = &sHandshakeResourceType_VERIFICATION_METHOD
-
-var _HandshakeResourceValue = &s_HandshakeResourceValue
-
-var _Handshakes = &s_Handshakes
-var _Handshakes_member = &s_Handshakes_member
-
-var HandshakeState = &sHandshakeState
-var HandshakeState_REQUESTED = &sHandshakeState_REQUESTED
-var HandshakeState_OPEN = &sHandshakeState_OPEN
-var HandshakeState_CANCELED = &sHandshakeState_CANCELED
-var HandshakeState_ACCEPTED = &sHandshakeState_ACCEPTED
-var HandshakeState_DECLINED = &sHandshakeState_DECLINED
-var HandshakeState_EXPIRED = &sHandshakeState_EXPIRED
-
-var IAMUserAccessToBilling = &sIAMUserAccessToBilling
-var IAMUserAccessToBilling_ALLOW = &sIAMUserAccessToBilling_ALLOW
-var IAMUserAccessToBilling_DENY = &sIAMUserAccessToBilling_DENY
-
-var InvalidHandshakeTransitionException = &sInvalidHandshakeTransitionException
-var InvalidHandshakeTransitionException_Message = &sInvalidHandshakeTransitionException_Message
-
-var InvalidInputException = &sInvalidInputException
-var InvalidInputException_Message = &sInvalidInputException_Message
-var InvalidInputException_Reason = &sInvalidInputException_Reason
-
-var InvalidInputExceptionReason = &sInvalidInputExceptionReason
-var InvalidInputExceptionReason_INVALID_PARTY_TYPE_TARGET = &sInvalidInputExceptionReason_INVALID_PARTY_TYPE_TARGET
-var InvalidInputExceptionReason_INVALID_SYNTAX_ORGANIZATION = &sInvalidInputExceptionReason_INVALID_SYNTAX_ORGANIZATION
-var InvalidInputExceptionReason_INVALID_SYNTAX_POLICY = &sInvalidInputExceptionReason_INVALID_SYNTAX_POLICY
-var InvalidInputExceptionReason_INVALID_ENUM = &sInvalidInputExceptionReason_INVALID_ENUM
-var InvalidInputExceptionReason_INVALID_ENUM_POLICY_TYPE = &sInvalidInputExceptionReason_INVALID_ENUM_POLICY_TYPE
-var InvalidInputExceptionReason_INVALID_LIST_MEMBER = &sInvalidInputExceptionReason_INVALID_LIST_MEMBER
-var InvalidInputExceptionReason_MAX_LENGTH_EXCEEDED = &sInvalidInputExceptionReason_MAX_LENGTH_EXCEEDED
-var InvalidInputExceptionReason_MAX_VALUE_EXCEEDED = &sInvalidInputExceptionReason_MAX_VALUE_EXCEEDED
-var InvalidInputExceptionReason_MIN_LENGTH_EXCEEDED = &sInvalidInputExceptionReason_MIN_LENGTH_EXCEEDED
-var InvalidInputExceptionReason_MIN_VALUE_EXCEEDED = &sInvalidInputExceptionReason_MIN_VALUE_EXCEEDED
-var InvalidInputExceptionReason_IMMUTABLE_POLICY = &sInvalidInputExceptionReason_IMMUTABLE_POLICY
-var InvalidInputExceptionReason_INVALID_PATTERN = &sInvalidInputExceptionReason_INVALID_PATTERN
-var InvalidInputExceptionReason_INVALID_PATTERN_TARGET_ID = &sInvalidInputExceptionReason_INVALID_PATTERN_TARGET_ID
-var InvalidInputExceptionReason_INPUT_REQUIRED = &sInvalidInputExceptionReason_INPUT_REQUIRED
-var InvalidInputExceptionReason_INVALID_PAGINATION_TOKEN = &sInvalidInputExceptionReason_INVALID_PAGINATION_TOKEN
-var InvalidInputExceptionReason_MAX_FILTER_LIMIT_EXCEEDED = &sInvalidInputExceptionReason_MAX_FILTER_LIMIT_EXCEEDED
-var InvalidInputExceptionReason_MOVING_ACCOUNT_BETWEEN_DIFFERENT_ROOTS = &sInvalidInputExceptionReason_MOVING_ACCOUNT_BETWEEN_DIFFERENT_ROOTS
-var InvalidInputExceptionReason_INVALID_FULL_NAME_TARGET = &sInvalidInputExceptionReason_INVALID_FULL_NAME_TARGET
-var InvalidInputExceptionReason_UNRECOGNIZED_SERVICE_PRINCIPAL = &sInvalidInputExceptionReason_UNRECOGNIZED_SERVICE_PRINCIPAL
-var InvalidInputExceptionReason_INVALID_ROLE_NAME = &sInvalidInputExceptionReason_INVALID_ROLE_NAME
-var InvalidInputExceptionReason_INVALID_SYSTEM_TAGS_PARAMETER = &sInvalidInputExceptionReason_INVALID_SYSTEM_TAGS_PARAMETER
-var InvalidInputExceptionReason_DUPLICATE_TAG_KEY = &sInvalidInputExceptionReason_DUPLICATE_TAG_KEY
-var InvalidInputExceptionReason_TARGET_NOT_SUPPORTED = &sInvalidInputExceptionReason_TARGET_NOT_SUPPORTED
-var InvalidInputExceptionReason_INVALID_EMAIL_ADDRESS_TARGET = &sInvalidInputExceptionReason_INVALID_EMAIL_ADDRESS_TARGET
-var InvalidInputExceptionReason_INVALID_RESOURCE_POLICY_JSON = &sInvalidInputExceptionReason_INVALID_RESOURCE_POLICY_JSON
-var InvalidInputExceptionReason_INVALID_PRINCIPAL = &sInvalidInputExceptionReason_INVALID_PRINCIPAL
-var InvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESOURCE_POLICY = &sInvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESOURCE_POLICY
-var InvalidInputExceptionReason_UNSUPPORTED_POLICY_TYPE_IN_RESOURCE_POLICY = &sInvalidInputExceptionReason_UNSUPPORTED_POLICY_TYPE_IN_RESOURCE_POLICY
-var InvalidInputExceptionReason_UNSUPPORTED_RESOURCE_IN_RESOURCE_POLICY = &sInvalidInputExceptionReason_UNSUPPORTED_RESOURCE_IN_RESOURCE_POLICY
-var InvalidInputExceptionReason_NON_DETACHABLE_POLICY = &sInvalidInputExceptionReason_NON_DETACHABLE_POLICY
-var InvalidInputExceptionReason_CALLER_REQUIRED_FIELD_MISSING = &sInvalidInputExceptionReason_CALLER_REQUIRED_FIELD_MISSING
-var InvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESPONSIBILITY_TRANSFER = &sInvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESPONSIBILITY_TRANSFER
-var InvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_MONTH = &sInvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_MONTH
-var InvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_DAY = &sInvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_DAY
-var InvalidInputExceptionReason_START_DATE_TOO_EARLY = &sInvalidInputExceptionReason_START_DATE_TOO_EARLY
-var InvalidInputExceptionReason_START_DATE_TOO_LATE = &sInvalidInputExceptionReason_START_DATE_TOO_LATE
-var InvalidInputExceptionReason_INVALID_START_DATE = &sInvalidInputExceptionReason_INVALID_START_DATE
-var InvalidInputExceptionReason_END_DATE_NOT_END_OF_MONTH = &sInvalidInputExceptionReason_END_DATE_NOT_END_OF_MONTH
-var InvalidInputExceptionReason_END_DATE_TOO_EARLY = &sInvalidInputExceptionReason_END_DATE_TOO_EARLY
-var InvalidInputExceptionReason_END_DATE_TOO_LATE = &sInvalidInputExceptionReason_END_DATE_TOO_LATE
-var InvalidInputExceptionReason_INVALID_END_DATE = &sInvalidInputExceptionReason_INVALID_END_DATE
-
-var InvalidResponsibilityTransferTransitionException = &sInvalidResponsibilityTransferTransitionException
-var InvalidResponsibilityTransferTransitionException_Message = &sInvalidResponsibilityTransferTransitionException_Message
-
-var MalformedPolicyDocumentException = &sMalformedPolicyDocumentException
-var MalformedPolicyDocumentException_Message = &sMalformedPolicyDocumentException_Message
-
-var MasterCannotLeaveOrganizationException = &sMasterCannotLeaveOrganizationException
-var MasterCannotLeaveOrganizationException_Message = &sMasterCannotLeaveOrganizationException_Message
-
-var _MaxResults = &s_MaxResults
-
-var _NextToken = &s_NextToken
-
-var _OneTimePasscode = &s_OneTimePasscode
-
-var OneTimePasscodeResendCooldownException = &sOneTimePasscodeResendCooldownException
-var OneTimePasscodeResendCooldownException_Message = &sOneTimePasscodeResendCooldownException_Message
-var OneTimePasscodeResendCooldownException_NextPasscodeAvailableAt = &sOneTimePasscodeResendCooldownException_NextPasscodeAvailableAt
-
-var _OneTimePasscodeResourceId = &s_OneTimePasscodeResourceId
-
-var Organization = &sOrganization
-var Organization_Id = &sOrganization_Id
-var Organization_Arn = &sOrganization_Arn
-var Organization_FeatureSet = &sOrganization_FeatureSet
-var Organization_MasterAccountArn = &sOrganization_MasterAccountArn
-var Organization_MasterAccountId = &sOrganization_MasterAccountId
-var Organization_MasterAccountEmail = &sOrganization_MasterAccountEmail
-var Organization_AvailablePolicyTypes = &sOrganization_AvailablePolicyTypes
-
-var OrganizationalUnit = &sOrganizationalUnit
-var OrganizationalUnit_Id = &sOrganizationalUnit_Id
-var OrganizationalUnit_Arn = &sOrganizationalUnit_Arn
-var OrganizationalUnit_Name = &sOrganizationalUnit_Name
-var OrganizationalUnit_Path = &sOrganizationalUnit_Path
-
-var _OrganizationalUnitArn = &s_OrganizationalUnitArn
-
-var _OrganizationalUnitId = &s_OrganizationalUnitId
-
-var _OrganizationalUnitName = &s_OrganizationalUnitName
-
-var OrganizationalUnitNotEmptyException = &sOrganizationalUnitNotEmptyException
-var OrganizationalUnitNotEmptyException_Message = &sOrganizationalUnitNotEmptyException_Message
-
-var OrganizationalUnitNotFoundException = &sOrganizationalUnitNotFoundException
-var OrganizationalUnitNotFoundException_Message = &sOrganizationalUnitNotFoundException_Message
-
-var _OrganizationalUnits = &s_OrganizationalUnits
-var _OrganizationalUnits_member = &s_OrganizationalUnits_member
-
-var _OrganizationArn = &s_OrganizationArn
-
-var OrganizationFeatureSet = &sOrganizationFeatureSet
-var OrganizationFeatureSet_ALL = &sOrganizationFeatureSet_ALL
-var OrganizationFeatureSet_CONSOLIDATED_BILLING = &sOrganizationFeatureSet_CONSOLIDATED_BILLING
-
-var _OrganizationId = &s_OrganizationId
-
-var OrganizationNotEmptyException = &sOrganizationNotEmptyException
-var OrganizationNotEmptyException_Message = &sOrganizationNotEmptyException_Message
-
-var Parent = &sParent
-var Parent_Id = &sParent_Id
-var Parent_Type = &sParent_Type
-
-var _ParentId = &s_ParentId
-
-var ParentNotFoundException = &sParentNotFoundException
-var ParentNotFoundException_Message = &sParentNotFoundException_Message
-
-var _Parents = &s_Parents
-var _Parents_member = &s_Parents_member
-
-var ParentType = &sParentType
-var ParentType_ROOT = &sParentType_ROOT
-var ParentType_ORGANIZATIONAL_UNIT = &sParentType_ORGANIZATIONAL_UNIT
-
-var _PasscodesRemaining = &s_PasscodesRemaining
-
-var _Path = &s_Path
-
-var _Paths = &s_Paths
-var _Paths_member = &s_Paths_member
-
-var _PathToError = &s_PathToError
-
-var _Policies = &s_Policies
-var _Policies_member = &s_Policies_member
-
-var Policy = &sPolicy
-var Policy_PolicySummary = &sPolicy_PolicySummary
-var Policy_Content = &sPolicy_Content
-
-var _PolicyArn = &s_PolicyArn
-
-var PolicyChangesInProgressException = &sPolicyChangesInProgressException
-var PolicyChangesInProgressException_Message = &sPolicyChangesInProgressException_Message
-
-var _PolicyContent = &s_PolicyContent
-
-var _PolicyDescription = &s_PolicyDescription
-
-var _PolicyId = &s_PolicyId
-
-var _PolicyIds = &s_PolicyIds
-var _PolicyIds_member = &s_PolicyIds_member
-
-var PolicyInUseException = &sPolicyInUseException
-var PolicyInUseException_Message = &sPolicyInUseException_Message
-
-var _PolicyName = &s_PolicyName
-
-var PolicyNotAttachedException = &sPolicyNotAttachedException
-var PolicyNotAttachedException_Message = &sPolicyNotAttachedException_Message
-
-var PolicyNotFoundException = &sPolicyNotFoundException
-var PolicyNotFoundException_Message = &sPolicyNotFoundException_Message
-
-var PolicySummary = &sPolicySummary
-var PolicySummary_Id = &sPolicySummary_Id
-var PolicySummary_Arn = &sPolicySummary_Arn
-var PolicySummary_Name = &sPolicySummary_Name
-var PolicySummary_Description = &sPolicySummary_Description
-var PolicySummary_Type = &sPolicySummary_Type
-var PolicySummary_AwsManaged = &sPolicySummary_AwsManaged
-
-var _PolicyTargetId = &s_PolicyTargetId
-
-var _PolicyTargets = &s_PolicyTargets
-var _PolicyTargets_member = &s_PolicyTargets_member
-
-var PolicyTargetSummary = &sPolicyTargetSummary
-var PolicyTargetSummary_TargetId = &sPolicyTargetSummary_TargetId
-var PolicyTargetSummary_Arn = &sPolicyTargetSummary_Arn
-var PolicyTargetSummary_Name = &sPolicyTargetSummary_Name
-var PolicyTargetSummary_Type = &sPolicyTargetSummary_Type
-
-var PolicyType = &sPolicyType
-var PolicyType_SERVICE_CONTROL_POLICY = &sPolicyType_SERVICE_CONTROL_POLICY
-var PolicyType_RESOURCE_CONTROL_POLICY = &sPolicyType_RESOURCE_CONTROL_POLICY
-var PolicyType_TAG_POLICY = &sPolicyType_TAG_POLICY
-var PolicyType_BACKUP_POLICY = &sPolicyType_BACKUP_POLICY
-var PolicyType_AISERVICES_OPT_OUT_POLICY = &sPolicyType_AISERVICES_OPT_OUT_POLICY
-var PolicyType_CHATBOT_POLICY = &sPolicyType_CHATBOT_POLICY
-var PolicyType_DECLARATIVE_POLICY_EC2 = &sPolicyType_DECLARATIVE_POLICY_EC2
-var PolicyType_SECURITYHUB_POLICY = &sPolicyType_SECURITYHUB_POLICY
-var PolicyType_SECURITYHUB_CSPM_POLICY = &sPolicyType_SECURITYHUB_CSPM_POLICY
-var PolicyType_INSPECTOR_POLICY = &sPolicyType_INSPECTOR_POLICY
-var PolicyType_UPGRADE_ROLLOUT_POLICY = &sPolicyType_UPGRADE_ROLLOUT_POLICY
-var PolicyType_BEDROCK_POLICY = &sPolicyType_BEDROCK_POLICY
-var PolicyType_S3_POLICY = &sPolicyType_S3_POLICY
-var PolicyType_NETWORK_SECURITY_DIRECTOR_POLICY = &sPolicyType_NETWORK_SECURITY_DIRECTOR_POLICY
-var PolicyType_GUARDDUTY_POLICY = &sPolicyType_GUARDDUTY_POLICY
-
-var PolicyTypeAlreadyEnabledException = &sPolicyTypeAlreadyEnabledException
-var PolicyTypeAlreadyEnabledException_Message = &sPolicyTypeAlreadyEnabledException_Message
-
-var PolicyTypeNotAvailableForOrganizationException = &sPolicyTypeNotAvailableForOrganizationException
-var PolicyTypeNotAvailableForOrganizationException_Message = &sPolicyTypeNotAvailableForOrganizationException_Message
-
-var PolicyTypeNotEnabledException = &sPolicyTypeNotEnabledException
-var PolicyTypeNotEnabledException_Message = &sPolicyTypeNotEnabledException_Message
-
-var _PolicyTypes = &s_PolicyTypes
-var _PolicyTypes_member = &s_PolicyTypes_member
-
-var PolicyTypeStatus = &sPolicyTypeStatus
-var PolicyTypeStatus_ENABLED = &sPolicyTypeStatus_ENABLED
-var PolicyTypeStatus_PENDING_ENABLE = &sPolicyTypeStatus_PENDING_ENABLE
-var PolicyTypeStatus_PENDING_DISABLE = &sPolicyTypeStatus_PENDING_DISABLE
-
-var PolicyTypeSummary = &sPolicyTypeSummary
-var PolicyTypeSummary_Type = &sPolicyTypeSummary_Type
-var PolicyTypeSummary_Status = &sPolicyTypeSummary_Status
-
-var ResourcePolicy = &sResourcePolicy
-var ResourcePolicy_ResourcePolicySummary = &sResourcePolicy_ResourcePolicySummary
-var ResourcePolicy_Content = &sResourcePolicy_Content
-
-var _ResourcePolicyArn = &s_ResourcePolicyArn
-
-var _ResourcePolicyContent = &s_ResourcePolicyContent
-
-var _ResourcePolicyId = &s_ResourcePolicyId
-
-var ResourcePolicyNotFoundException = &sResourcePolicyNotFoundException
-var ResourcePolicyNotFoundException_Message = &sResourcePolicyNotFoundException_Message
-
-var ResourcePolicySummary = &sResourcePolicySummary
-var ResourcePolicySummary_Id = &sResourcePolicySummary_Id
-var ResourcePolicySummary_Arn = &sResourcePolicySummary_Arn
-
-var ResponsibilityTransfer = &sResponsibilityTransfer
-var ResponsibilityTransfer_Arn = &sResponsibilityTransfer_Arn
-var ResponsibilityTransfer_Name = &sResponsibilityTransfer_Name
-var ResponsibilityTransfer_Id = &sResponsibilityTransfer_Id
-var ResponsibilityTransfer_Type = &sResponsibilityTransfer_Type
-var ResponsibilityTransfer_Status = &sResponsibilityTransfer_Status
-var ResponsibilityTransfer_Source = &sResponsibilityTransfer_Source
-var ResponsibilityTransfer_Target = &sResponsibilityTransfer_Target
-var ResponsibilityTransfer_StartTimestamp = &sResponsibilityTransfer_StartTimestamp
-var ResponsibilityTransfer_EndTimestamp = &sResponsibilityTransfer_EndTimestamp
-var ResponsibilityTransfer_ActiveHandshakeId = &sResponsibilityTransfer_ActiveHandshakeId
-
-var ResponsibilityTransferAlreadyInStatusException = &sResponsibilityTransferAlreadyInStatusException
-var ResponsibilityTransferAlreadyInStatusException_Message = &sResponsibilityTransferAlreadyInStatusException_Message
-
-var _ResponsibilityTransferArn = &s_ResponsibilityTransferArn
-
-var _ResponsibilityTransferId = &s_ResponsibilityTransferId
-
-var _ResponsibilityTransferName = &s_ResponsibilityTransferName
-
-var ResponsibilityTransferNotFoundException = &sResponsibilityTransferNotFoundException
-var ResponsibilityTransferNotFoundException_Message = &sResponsibilityTransferNotFoundException_Message
-
-var _ResponsibilityTransfers = &s_ResponsibilityTransfers
-var _ResponsibilityTransfers_member = &s_ResponsibilityTransfers_member
-
-var ResponsibilityTransferStatus = &sResponsibilityTransferStatus
-var ResponsibilityTransferStatus_REQUESTED = &sResponsibilityTransferStatus_REQUESTED
-var ResponsibilityTransferStatus_DECLINED = &sResponsibilityTransferStatus_DECLINED
-var ResponsibilityTransferStatus_CANCELED = &sResponsibilityTransferStatus_CANCELED
-var ResponsibilityTransferStatus_EXPIRED = &sResponsibilityTransferStatus_EXPIRED
-var ResponsibilityTransferStatus_ACCEPTED = &sResponsibilityTransferStatus_ACCEPTED
-var ResponsibilityTransferStatus_WITHDRAWN = &sResponsibilityTransferStatus_WITHDRAWN
-
-var ResponsibilityTransferType = &sResponsibilityTransferType
-var ResponsibilityTransferType_BILLING = &sResponsibilityTransferType_BILLING
-
-var _RoleName = &s_RoleName
-
-var Root = &sRoot
-var Root_Id = &sRoot_Id
-var Root_Arn = &sRoot_Arn
-var Root_Name = &sRoot_Name
-var Root_PolicyTypes = &sRoot_PolicyTypes
-
-var _RootArn = &s_RootArn
-
-var _RootId = &s_RootId
-
-var _RootName = &s_RootName
-
-var RootNotFoundException = &sRootNotFoundException
-var RootNotFoundException_Message = &sRootNotFoundException_Message
-
-var _Roots = &s_Roots
-var _Roots_member = &s_Roots_member
-
-var ServiceException = &sServiceException
-var ServiceException_Message = &sServiceException_Message
-
-var _ServicePrincipal = &s_ServicePrincipal
-
-var SourceParentNotFoundException = &sSourceParentNotFoundException
-var SourceParentNotFoundException_Message = &sSourceParentNotFoundException_Message
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TaggableResourceId = &s_TaggableResourceId
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _Tags = &s_Tags
-var _Tags_member = &s_Tags_member
-
-var _TagValue = &s_TagValue
-
-var _TargetName = &s_TargetName
-
-var TargetNotFoundException = &sTargetNotFoundException
-var TargetNotFoundException_Message = &sTargetNotFoundException_Message
-
-var TargetType = &sTargetType
-var TargetType_ACCOUNT = &sTargetType_ACCOUNT
-var TargetType_ORGANIZATIONAL_UNIT = &sTargetType_ORGANIZATIONAL_UNIT
-var TargetType_ROOT = &sTargetType_ROOT
-
-var _Timestamp = &s_Timestamp
-
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_Type = &sTooManyRequestsException_Type
-var TooManyRequestsException_Message = &sTooManyRequestsException_Message
-
-var TransferParticipant = &sTransferParticipant
-var TransferParticipant_ManagementAccountId = &sTransferParticipant_ManagementAccountId
-var TransferParticipant_ManagementAccountEmail = &sTransferParticipant_ManagementAccountEmail
-
-var UnsupportedAPIEndpointException = &sUnsupportedAPIEndpointException
-var UnsupportedAPIEndpointException_Message = &sUnsupportedAPIEndpointException_Message
-
-var AcceptHandshakeRequest = &sAcceptHandshakeRequest
-var AcceptHandshakeRequest_HandshakeId = &sAcceptHandshakeRequest_HandshakeId
-var AcceptHandshakeRequest_OneTimePasscode = &sAcceptHandshakeRequest_OneTimePasscode
-
-var AcceptHandshakeResponse = &sAcceptHandshakeResponse
-var AcceptHandshakeResponse_Handshake = &sAcceptHandshakeResponse_Handshake
-
-var AttachPolicyRequest = &sAttachPolicyRequest
-var AttachPolicyRequest_PolicyId = &sAttachPolicyRequest_PolicyId
-var AttachPolicyRequest_TargetId = &sAttachPolicyRequest_TargetId
-
-var CancelHandshakeRequest = &sCancelHandshakeRequest
-var CancelHandshakeRequest_HandshakeId = &sCancelHandshakeRequest_HandshakeId
-
-var CancelHandshakeResponse = &sCancelHandshakeResponse
-var CancelHandshakeResponse_Handshake = &sCancelHandshakeResponse_Handshake
-
-var CloseAccountRequest = &sCloseAccountRequest
-var CloseAccountRequest_AccountId = &sCloseAccountRequest_AccountId
-
-var CreateAccountRequest = &sCreateAccountRequest
-var CreateAccountRequest_Email = &sCreateAccountRequest_Email
-var CreateAccountRequest_AccountName = &sCreateAccountRequest_AccountName
-var CreateAccountRequest_RoleName = &sCreateAccountRequest_RoleName
-var CreateAccountRequest_IamUserAccessToBilling = &sCreateAccountRequest_IamUserAccessToBilling
-var CreateAccountRequest_Tags = &sCreateAccountRequest_Tags
-
-var CreateAccountResponse = &sCreateAccountResponse
-var CreateAccountResponse_CreateAccountStatus = &sCreateAccountResponse_CreateAccountStatus
-
-var CreateGovCloudAccountRequest = &sCreateGovCloudAccountRequest
-var CreateGovCloudAccountRequest_Email = &sCreateGovCloudAccountRequest_Email
-var CreateGovCloudAccountRequest_AccountName = &sCreateGovCloudAccountRequest_AccountName
-var CreateGovCloudAccountRequest_RoleName = &sCreateGovCloudAccountRequest_RoleName
-var CreateGovCloudAccountRequest_IamUserAccessToBilling = &sCreateGovCloudAccountRequest_IamUserAccessToBilling
-var CreateGovCloudAccountRequest_Tags = &sCreateGovCloudAccountRequest_Tags
-
-var CreateGovCloudAccountResponse = &sCreateGovCloudAccountResponse
-var CreateGovCloudAccountResponse_CreateAccountStatus = &sCreateGovCloudAccountResponse_CreateAccountStatus
-
-var CreateOrganizationalUnitRequest = &sCreateOrganizationalUnitRequest
-var CreateOrganizationalUnitRequest_ParentId = &sCreateOrganizationalUnitRequest_ParentId
-var CreateOrganizationalUnitRequest_Name = &sCreateOrganizationalUnitRequest_Name
-var CreateOrganizationalUnitRequest_Tags = &sCreateOrganizationalUnitRequest_Tags
-
-var CreateOrganizationalUnitResponse = &sCreateOrganizationalUnitResponse
-var CreateOrganizationalUnitResponse_OrganizationalUnit = &sCreateOrganizationalUnitResponse_OrganizationalUnit
-
-var CreateOrganizationRequest = &sCreateOrganizationRequest
-var CreateOrganizationRequest_FeatureSet = &sCreateOrganizationRequest_FeatureSet
-
-var CreateOrganizationResponse = &sCreateOrganizationResponse
-var CreateOrganizationResponse_Organization = &sCreateOrganizationResponse_Organization
-
-var CreatePolicyRequest = &sCreatePolicyRequest
-var CreatePolicyRequest_Content = &sCreatePolicyRequest_Content
-var CreatePolicyRequest_Description = &sCreatePolicyRequest_Description
-var CreatePolicyRequest_Name = &sCreatePolicyRequest_Name
-var CreatePolicyRequest_Type = &sCreatePolicyRequest_Type
-var CreatePolicyRequest_Tags = &sCreatePolicyRequest_Tags
+var AccountOwnerNotVerifiedException = &sOO0C
+var AccountOwnerNotVerifiedException_Message = &skwxY
+
+var _Accounts = &sVuhZ
+var _Accounts_member = &sqfUf
+
+var AccountState = &s4QeG
+var AccountState_PENDING_ACTIVATION = &ssqpO
+var AccountState_ACTIVE = &sNwTK
+var AccountState_SUSPENDED = &sotMU
+var AccountState_PENDING_CLOSURE = &sZaID
+var AccountState_CLOSED = &svAkQ
+
+var AccountStatus = &syHvt
+var AccountStatus_ACTIVE = &sY7ja
+var AccountStatus_SUSPENDED = &sIRUq
+var AccountStatus_PENDING_CLOSURE = &s3hwu
+
+var ActionType = &si7lp
+var ActionType_INVITE_ACCOUNT_TO_ORGANIZATION = &sldbf
+var ActionType_ENABLE_ALL_FEATURES = &sYNDU
+var ActionType_APPROVE_ALL_FEATURES = &sjS90
+var ActionType_ADD_ORGANIZATIONS_SERVICE_LINKED_ROLE = &sdZWz
+var ActionType_TRANSFER_RESPONSIBILITY = &seYEA
+
+var AlreadyInOrganizationException = &se4oX
+var AlreadyInOrganizationException_Message = &sPxST
+
+var _AwsManagedPolicy = &snlPe
+
+var AWSOrganizationsNotInUseException = &sgr6x
+var AWSOrganizationsNotInUseException_Message = &s1re4
+
+var Child = &sKhqy
+var Child_Id = &sZezA
+var Child_Type = &sc3Ux
+
+var _ChildId = &sR32W
+
+var ChildNotFoundException = &sFQBQ
+var ChildNotFoundException_Message = &smzfp
+
+var _Children = &s7T26
+var _Children_member = &sce77
+
+var ChildType = &s7rqo
+var ChildType_ACCOUNT = &slbAk
+var ChildType_ORGANIZATIONAL_UNIT = &sWCiQ
+
+var ConcurrentModificationException = &sXhbY
+var ConcurrentModificationException_Message = &sBycr
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ConstraintViolationException = &sjRAZ
+var ConstraintViolationException_Message = &sl1DB
+var ConstraintViolationException_Reason = &suG8o
+
+var ConstraintViolationExceptionReason = &snOjV
+var ConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED = &sBIhp
+var ConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED = &s8vhU
+var ConstraintViolationExceptionReason_OU_NUMBER_LIMIT_EXCEEDED = &sQAdV
+var ConstraintViolationExceptionReason_OU_DEPTH_LIMIT_EXCEEDED = &sC05Z
+var ConstraintViolationExceptionReason_POLICY_NUMBER_LIMIT_EXCEEDED = &sJqXb
+var ConstraintViolationExceptionReason_POLICY_CONTENT_LIMIT_EXCEEDED = &sQAut
+var ConstraintViolationExceptionReason_MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED = &stby3
+var ConstraintViolationExceptionReason_MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED = &s4bii
+var ConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_ORGANIZATION = &slIf9
+var ConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_EULA = &sBULD
+var ConstraintViolationExceptionReason_ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION = &srttu
+var ConstraintViolationExceptionReason_MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED = &sAfwe
+var ConstraintViolationExceptionReason_MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED = &s6iGg
+var ConstraintViolationExceptionReason_ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED = &sTrYN
+var ConstraintViolationExceptionReason_MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE = &sit8s
+var ConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_CONTACT_INFO = &sTiIO
+var ConstraintViolationExceptionReason_MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED = &s3CHp
+var ConstraintViolationExceptionReason_ORGANIZATION_NOT_IN_ALL_FEATURES_MODE = &s8bmX
+var ConstraintViolationExceptionReason_CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION = &sMgwl
+var ConstraintViolationExceptionReason_EMAIL_VERIFICATION_CODE_EXPIRED = &sPt7O
+var ConstraintViolationExceptionReason_WAIT_PERIOD_ACTIVE = &s6p37
+var ConstraintViolationExceptionReason_MAX_TAG_LIMIT_EXCEEDED = &sdrua
+var ConstraintViolationExceptionReason_TAG_POLICY_VIOLATION = &sEcqr
+var ConstraintViolationExceptionReason_MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED = &sypdf
+var ConstraintViolationExceptionReason_CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR = &s033y
+var ConstraintViolationExceptionReason_CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG = &sPGzP
+var ConstraintViolationExceptionReason_DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE = &sDGf9
+var ConstraintViolationExceptionReason_POLICY_TYPE_ENABLED_FOR_THIS_SERVICE = &saxeu
+var ConstraintViolationExceptionReason_MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE = &sq7Z7
+var ConstraintViolationExceptionReason_CANNOT_CLOSE_MANAGEMENT_ACCOUNT = &sJVC4
+var ConstraintViolationExceptionReason_CLOSE_ACCOUNT_QUOTA_EXCEEDED = &sb7KG
+var ConstraintViolationExceptionReason_CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED = &sWhXx
+var ConstraintViolationExceptionReason_SERVICE_ACCESS_NOT_ENABLED = &sW9xY
+var ConstraintViolationExceptionReason_INVALID_PAYMENT_INSTRUMENT = &s5ZGC
+var ConstraintViolationExceptionReason_ACCOUNT_CREATION_NOT_COMPLETE = &s1Lcz
+var ConstraintViolationExceptionReason_CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR = &sQ35b
+var ConstraintViolationExceptionReason_ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED = &sl1TC
+var ConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION = &sGUpj
+var ConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION = &sMVjU
+var ConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION = &s7uPr
+var ConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION = &s0fci
+var ConstraintViolationExceptionReason_ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS = &sHTbb
+var ConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS = &sLVLV
+var ConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS = &sxWcJ
+var ConstraintViolationExceptionReason_UNSUPPORTED_PRICING = &sERgR
+var ConstraintViolationExceptionReason_UNMET_BILLING_PREREQUISITE = &szeBX
+var ConstraintViolationExceptionReason_ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY = &sc22J
+var ConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED = &sLRnA
+var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_NOT_APPLICABLE = &sshcl
+var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED = &s1Xxj
+var ConstraintViolationExceptionReason_INVALID_RESOURCE_STATE = &sueaN
+var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_REQUIRED = &sAXZu
+var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_INVALID = &su7Tq
+var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_EXPIRED = &sXrvA
+var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED = &sku2m
+
+var CreateAccountFailureReason = &sJ082
+var CreateAccountFailureReason_ACCOUNT_LIMIT_EXCEEDED = &sbUoD
+var CreateAccountFailureReason_EMAIL_ALREADY_EXISTS = &syErt
+var CreateAccountFailureReason_INVALID_ADDRESS = &snoM2
+var CreateAccountFailureReason_INVALID_EMAIL = &sbg92
+var CreateAccountFailureReason_CONCURRENT_ACCOUNT_MODIFICATION = &smWkf
+var CreateAccountFailureReason_INTERNAL_FAILURE = &s6MJI
+var CreateAccountFailureReason_GOVCLOUD_ACCOUNT_ALREADY_EXISTS = &s5cjK
+var CreateAccountFailureReason_MISSING_BUSINESS_VALIDATION = &syA7C
+var CreateAccountFailureReason_FAILED_BUSINESS_VALIDATION = &sPe0N
+var CreateAccountFailureReason_PENDING_BUSINESS_VALIDATIONv = &sgLor
+var CreateAccountFailureReason_INVALID_IDENTITY_FOR_BUSINESS_VALIDATION = &sFebz
+var CreateAccountFailureReason_UNKNOWN_BUSINESS_VALIDATION = &sMAGk
+var CreateAccountFailureReason_MISSING_PAYMENT_INSTRUMENT = &sC5vS
+var CreateAccountFailureReason_INVALID_PAYMENT_INSTRUMENT = &sDi7n
+var CreateAccountFailureReason_UPDATE_EXISTING_RESOURCE_POLICY_WITH_TAGS_NOT_SUPPORTED = &sj8Cx
+
+var _CreateAccountName = &sWye0
+
+var _CreateAccountRequestId = &skde5
+
+var CreateAccountState = &sTixZ
+var CreateAccountState_IN_PROGRESS = &sl9En
+var CreateAccountState_SUCCEEDED = &sRgdA
+var CreateAccountState_FAILED = &smkUu
+
+var _CreateAccountStates = &sdPvU
+var _CreateAccountStates_member = &sVWGe
+
+var CreateAccountStatus = &sZAfl
+var CreateAccountStatus_Id = &sjjgF
+var CreateAccountStatus_AccountName = &skiUP
+var CreateAccountStatus_State = &sRRhw
+var CreateAccountStatus_RequestedTimestamp = &sMVL6
+var CreateAccountStatus_CompletedTimestamp = &snq4Y
+var CreateAccountStatus_AccountId = &swKjM
+var CreateAccountStatus_GovCloudAccountId = &saXWH
+var CreateAccountStatus_FailureReason = &sNAIv
+
+var _CreateAccountStatuses = &sMoCB
+var _CreateAccountStatuses_member = &s16MI
+
+var CreateAccountStatusNotFoundException = &sfx8u
+var CreateAccountStatusNotFoundException_Message = &s7cF3
+
+var DelegatedAdministrator = &s6d0s
+var DelegatedAdministrator_Id = &sldJo
+var DelegatedAdministrator_Arn = &sT58M
+var DelegatedAdministrator_Email = &skWak
+var DelegatedAdministrator_Name = &sQbSu
+var DelegatedAdministrator_Status = &sNmF4
+var DelegatedAdministrator_State = &s1eDS
+var DelegatedAdministrator_JoinedMethod = &spmW9
+var DelegatedAdministrator_JoinedTimestamp = &sDRBE
+var DelegatedAdministrator_DelegationEnabledDate = &sLN8Q
+
+var _DelegatedAdministrators = &sTgRU
+var _DelegatedAdministrators_member = &sNELx
+
+var DelegatedService = &sWCys
+var DelegatedService_ServicePrincipal = &sKtqh
+var DelegatedService_DelegationEnabledDate = &ssFq1
+
+var _DelegatedServices = &sJj2t
+var _DelegatedServices_member = &s4DIf
+
+var DestinationParentNotFoundException = &sRpFu
+var DestinationParentNotFoundException_Message = &sEo3x
+
+var DuplicateAccountException = &sDWHs
+var DuplicateAccountException_Message = &sLeAe
+
+var DuplicateHandshakeException = &sE6Aq
+var DuplicateHandshakeException_Message = &sSIVz
+
+var DuplicateOrganizationalUnitException = &sxrJ5
+var DuplicateOrganizationalUnitException_Message = &sI7mO
+
+var DuplicatePolicyAttachmentException = &sDV6P
+var DuplicatePolicyAttachmentException_Message = &sc4BI
+
+var DuplicatePolicyException = &sH4q0
+var DuplicatePolicyException_Message = &sMRWu
+
+var EffectivePolicy = &sb9fR
+var EffectivePolicy_PolicyContent = &soLeM
+var EffectivePolicy_LastUpdatedTimestamp = &sojAP
+var EffectivePolicy_TargetId = &sg2Z0
+var EffectivePolicy_PolicyType = &s4UgW
+
+var EffectivePolicyNotFoundException = &sVEZA
+var EffectivePolicyNotFoundException_Message = &s5KRJ
+
+var EffectivePolicyType = &sLUuz
+var EffectivePolicyType_TAG_POLICY = &sVSEv
+var EffectivePolicyType_BACKUP_POLICY = &s0ga6
+var EffectivePolicyType_AISERVICES_OPT_OUT_POLICY = &skKdg
+var EffectivePolicyType_CHATBOT_POLICY = &sHHTH
+var EffectivePolicyType_DECLARATIVE_POLICY_EC2 = &sndxW
+var EffectivePolicyType_SECURITYHUB_POLICY = &sbcHD
+var EffectivePolicyType_SECURITYHUB_CSPM_POLICY = &sdN1t
+var EffectivePolicyType_INSPECTOR_POLICY = &s75Rm
+var EffectivePolicyType_UPGRADE_ROLLOUT_POLICY = &sO1Vi
+var EffectivePolicyType_BEDROCK_POLICY = &sMQHQ
+var EffectivePolicyType_S3_POLICY = &sQD6G
+var EffectivePolicyType_NETWORK_SECURITY_DIRECTOR_POLICY = &sccPc
+var EffectivePolicyType_GUARDDUTY_POLICY = &scl4W
+
+var EffectivePolicyValidationError = &sIXK9
+var EffectivePolicyValidationError_ErrorCode = &sgO3R
+var EffectivePolicyValidationError_ErrorMessage = &sVCGt
+var EffectivePolicyValidationError_PathToError = &sboj9
+var EffectivePolicyValidationError_ContributingPolicies = &sLhUT
+
+var _EffectivePolicyValidationErrors = &sPhuu
+var _EffectivePolicyValidationErrors_member = &s44Ej
+
+var _Email = &sBLO0
+
+var EnabledServicePrincipal = &smkp2
+var EnabledServicePrincipal_ServicePrincipal = &szyfK
+var EnabledServicePrincipal_DateEnabled = &sA3P1
+
+var _EnabledServicePrincipals = &sG5NY
+var _EnabledServicePrincipals_member = &sTQeB
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var _ExceptionMessage = &s9iqi
+
+var _ExceptionType = &sKyWX
+
+var FinalizingOrganizationException = &sFXmj
+var FinalizingOrganizationException_Message = &sMxRY
+
+var _GenericArn = &sTcBp
+
+var Handshake = &sfjYU
+var Handshake_Id = &syIAd
+var Handshake_Arn = &sbx4I
+var Handshake_Parties = &s7Pgp
+var Handshake_State = &sINrT
+var Handshake_RequestedTimestamp = &srIkT
+var Handshake_ExpirationTimestamp = &sAjJz
+var Handshake_Action = &sUtcs
+var Handshake_Resources = &s3jxB
+
+var HandshakeAlreadyInStateException = &sXVqd
+var HandshakeAlreadyInStateException_Message = &sTyXr
+
+var _HandshakeArn = &sZfta
+
+var HandshakeConstraintViolationException = &sNxBO
+var HandshakeConstraintViolationException_Message = &s6ilR
+var HandshakeConstraintViolationException_Reason = &slcIf
+
+var HandshakeConstraintViolationExceptionReason = &scGP4
+var HandshakeConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED = &sMjHF
+var HandshakeConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED = &sUgF6
+var HandshakeConstraintViolationExceptionReason_ALREADY_IN_AN_ORGANIZATION = &sVYKj
+var HandshakeConstraintViolationExceptionReason_ORGANIZATION_ALREADY_HAS_ALL_FEATURES = &sdosI
+var HandshakeConstraintViolationExceptionReason_ORGANIZATION_IS_ALREADY_PENDING_ALL_FEATURES_MIGRATION = &saHdZ
+var HandshakeConstraintViolationExceptionReason_INVITE_DISABLED_DURING_ENABLE_ALL_FEATURES = &sUQU8
+var HandshakeConstraintViolationExceptionReason_PAYMENT_INSTRUMENT_REQUIRED = &sj934
+var HandshakeConstraintViolationExceptionReason_ORGANIZATION_FROM_DIFFERENT_SELLER_OF_RECORD = &soKU5
+var HandshakeConstraintViolationExceptionReason_ORGANIZATION_MEMBERSHIP_CHANGE_RATE_LIMIT_EXCEEDED = &sBg2x
+var HandshakeConstraintViolationExceptionReason_MANAGEMENT_ACCOUNT_EMAIL_NOT_VERIFIED = &sEjEi
+var HandshakeConstraintViolationExceptionReason_RESPONSIBILITY_TRANSFER_ALREADY_EXISTS = &sSVvZ
+var HandshakeConstraintViolationExceptionReason_SOURCE_AND_TARGET_CANNOT_MATCH = &sy11s
+var HandshakeConstraintViolationExceptionReason_UNUSED_PREPAYMENT_BALANCE = &sFlOy
+var HandshakeConstraintViolationExceptionReason_LEGACY_PERMISSIONS_STILL_IN_USE = &sO9Is
+var HandshakeConstraintViolationExceptionReason_PAST_DUE_INVOICE = &s0mLK
+var HandshakeConstraintViolationExceptionReason_TARGET_ACCOUNT_VALIDATION_FAILURE = &si6jh
+
+var HandshakeFilter = &s3G1t
+var HandshakeFilter_ActionType = &sm434
+var HandshakeFilter_ParentHandshakeId = &sAS0Z
+
+var _HandshakeId = &sNTox
+
+var _HandshakeNotes = &sKXH9
+
+var HandshakeNotFoundException = &s1d5p
+var HandshakeNotFoundException_Message = &sdLhb
+
+var _HandshakeParties = &sW6xY
+var _HandshakeParties_member = &scT9e
+
+var HandshakeParty = &szRua
+var HandshakeParty_Id = &sHSeX
+var HandshakeParty_Type = &sAMI2
+
+var _HandshakePartyId = &sz5zJ
+
+var HandshakePartyType = &ssUdE
+var HandshakePartyType_ACCOUNT = &soMn2
+var HandshakePartyType_ORGANIZATION = &s6DOP
+var HandshakePartyType_EMAIL = &sUOub
+
+var HandshakeResource = &sB3Hc
+var HandshakeResource_Value = &sSqIr
+var HandshakeResource_Type = &srwoO
+var HandshakeResource_Resources = &sWQIM
+
+var _HandshakeResources = &slN4N
+var _HandshakeResources_member = &snhgV
+
+var HandshakeResourceType = &sDPfR
+var HandshakeResourceType_ACCOUNT = &sDVnx
+var HandshakeResourceType_ORGANIZATION = &suRCV
+var HandshakeResourceType_ORGANIZATION_FEATURE_SET = &sn2x4
+var HandshakeResourceType_EMAIL = &sia1w
+var HandshakeResourceType_MASTER_EMAIL = &suuNu
+var HandshakeResourceType_MASTER_NAME = &sahP2
+var HandshakeResourceType_NOTES = &sB9MT
+var HandshakeResourceType_PARENT_HANDSHAKE = &sPWqn
+var HandshakeResourceType_RESPONSIBILITY_TRANSFER = &sMQG5
+var HandshakeResourceType_TRANSFER_START_TIMESTAMP = &sJj1V
+var HandshakeResourceType_TRANSFER_TYPE = &spmmN
+var HandshakeResourceType_MANAGEMENT_ACCOUNT = &sEsvA
+var HandshakeResourceType_MANAGEMENT_EMAIL = &sztOJ
+var HandshakeResourceType_MANAGEMENT_NAME = &sw5xg
+var HandshakeResourceType_VERIFICATION_METHOD = &s6Y41
+
+var _HandshakeResourceValue = &sk3En
+
+var _Handshakes = &sOiKi
+var _Handshakes_member = &sYVju
+
+var HandshakeState = &sWK6m
+var HandshakeState_REQUESTED = &sd7U3
+var HandshakeState_OPEN = &sVrBz
+var HandshakeState_CANCELED = &sshpd
+var HandshakeState_ACCEPTED = &sssT8
+var HandshakeState_DECLINED = &sJHHf
+var HandshakeState_EXPIRED = &sJGGl
+
+var IAMUserAccessToBilling = &sGhsn
+var IAMUserAccessToBilling_ALLOW = &sLiKG
+var IAMUserAccessToBilling_DENY = &sm6OE
+
+var InvalidHandshakeTransitionException = &sMgyX
+var InvalidHandshakeTransitionException_Message = &sHVIz
+
+var InvalidInputException = &sHciu
+var InvalidInputException_Message = &sg5db
+var InvalidInputException_Reason = &s7olE
+
+var InvalidInputExceptionReason = &s5CAM
+var InvalidInputExceptionReason_INVALID_PARTY_TYPE_TARGET = &sj954
+var InvalidInputExceptionReason_INVALID_SYNTAX_ORGANIZATION = &szAQm
+var InvalidInputExceptionReason_INVALID_SYNTAX_POLICY = &sRcdH
+var InvalidInputExceptionReason_INVALID_ENUM = &sV5f8
+var InvalidInputExceptionReason_INVALID_ENUM_POLICY_TYPE = &sNGos
+var InvalidInputExceptionReason_INVALID_LIST_MEMBER = &s0Z9y
+var InvalidInputExceptionReason_MAX_LENGTH_EXCEEDED = &sw0MM
+var InvalidInputExceptionReason_MAX_VALUE_EXCEEDED = &s2KF1
+var InvalidInputExceptionReason_MIN_LENGTH_EXCEEDED = &sM9ek
+var InvalidInputExceptionReason_MIN_VALUE_EXCEEDED = &sfov7
+var InvalidInputExceptionReason_IMMUTABLE_POLICY = &s3GKA
+var InvalidInputExceptionReason_INVALID_PATTERN = &s6u7c
+var InvalidInputExceptionReason_INVALID_PATTERN_TARGET_ID = &sHvBm
+var InvalidInputExceptionReason_INPUT_REQUIRED = &sLR1q
+var InvalidInputExceptionReason_INVALID_PAGINATION_TOKEN = &sobki
+var InvalidInputExceptionReason_MAX_FILTER_LIMIT_EXCEEDED = &s0lbf
+var InvalidInputExceptionReason_MOVING_ACCOUNT_BETWEEN_DIFFERENT_ROOTS = &ss74u
+var InvalidInputExceptionReason_INVALID_FULL_NAME_TARGET = &s6GTz
+var InvalidInputExceptionReason_UNRECOGNIZED_SERVICE_PRINCIPAL = &sBTEi
+var InvalidInputExceptionReason_INVALID_ROLE_NAME = &sLJLm
+var InvalidInputExceptionReason_INVALID_SYSTEM_TAGS_PARAMETER = &so9AP
+var InvalidInputExceptionReason_DUPLICATE_TAG_KEY = &suuh6
+var InvalidInputExceptionReason_TARGET_NOT_SUPPORTED = &s4hR1
+var InvalidInputExceptionReason_INVALID_EMAIL_ADDRESS_TARGET = &sxNic
+var InvalidInputExceptionReason_INVALID_RESOURCE_POLICY_JSON = &sE71M
+var InvalidInputExceptionReason_INVALID_PRINCIPAL = &sU9aU
+var InvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESOURCE_POLICY = &sRlzt
+var InvalidInputExceptionReason_UNSUPPORTED_POLICY_TYPE_IN_RESOURCE_POLICY = &s9WSb
+var InvalidInputExceptionReason_UNSUPPORTED_RESOURCE_IN_RESOURCE_POLICY = &sVTNm
+var InvalidInputExceptionReason_NON_DETACHABLE_POLICY = &sQBtE
+var InvalidInputExceptionReason_CALLER_REQUIRED_FIELD_MISSING = &sC2l8
+var InvalidInputExceptionReason_UNSUPPORTED_ACTION_IN_RESPONSIBILITY_TRANSFER = &sh3Aw
+var InvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_MONTH = &sTlvR
+var InvalidInputExceptionReason_START_DATE_NOT_BEGINNING_OF_DAY = &seuoi
+var InvalidInputExceptionReason_START_DATE_TOO_EARLY = &sk07b
+var InvalidInputExceptionReason_START_DATE_TOO_LATE = &sprjw
+var InvalidInputExceptionReason_INVALID_START_DATE = &sweg8
+var InvalidInputExceptionReason_END_DATE_NOT_END_OF_MONTH = &skh9J
+var InvalidInputExceptionReason_END_DATE_TOO_EARLY = &spamu
+var InvalidInputExceptionReason_END_DATE_TOO_LATE = &s79zl
+var InvalidInputExceptionReason_INVALID_END_DATE = &svPf3
+
+var InvalidResponsibilityTransferTransitionException = &sPqhC
+var InvalidResponsibilityTransferTransitionException_Message = &scEpF
+
+var MalformedPolicyDocumentException = &sKoCC
+var MalformedPolicyDocumentException_Message = &sdpxR
+
+var MasterCannotLeaveOrganizationException = &sc3u4
+var MasterCannotLeaveOrganizationException_Message = &seFTu
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var _OneTimePasscode = &sH7Q0
+
+var OneTimePasscodeResendCooldownException = &sJ6jK
+var OneTimePasscodeResendCooldownException_Message = &sVAhE
+var OneTimePasscodeResendCooldownException_NextPasscodeAvailableAt = &sUlSv
+
+var _OneTimePasscodeResourceId = &sdbCI
+
+var Organization = &sxILZ
+var Organization_Id = &s61zn
+var Organization_Arn = &sVJ8B
+var Organization_FeatureSet = &sRLEG
+var Organization_MasterAccountArn = &sDN1J
+var Organization_MasterAccountId = &s3I0r
+var Organization_MasterAccountEmail = &sGFUg
+var Organization_AvailablePolicyTypes = &sAe0Y
+
+var OrganizationalUnit = &sZVzs
+var OrganizationalUnit_Id = &ssMgd
+var OrganizationalUnit_Arn = &sp2c6
+var OrganizationalUnit_Name = &sSP0T
+var OrganizationalUnit_Path = &s4Q7r
+
+var _OrganizationalUnitArn = &ssgVO
+
+var _OrganizationalUnitId = &s7sZe
+
+var _OrganizationalUnitName = &spqHI
+
+var OrganizationalUnitNotEmptyException = &sPC2J
+var OrganizationalUnitNotEmptyException_Message = &sI5EY
+
+var OrganizationalUnitNotFoundException = &sibkr
+var OrganizationalUnitNotFoundException_Message = &sNDOn
+
+var _OrganizationalUnits = &svgA0
+var _OrganizationalUnits_member = &sDdKz
+
+var _OrganizationArn = &sbusS
+
+var OrganizationFeatureSet = &sHc2u
+var OrganizationFeatureSet_ALL = &sjxoK
+var OrganizationFeatureSet_CONSOLIDATED_BILLING = &sXpiA
+
+var _OrganizationId = &sLsDb
+
+var OrganizationNotEmptyException = &sBCij
+var OrganizationNotEmptyException_Message = &sW4I9
+
+var Parent = &sxpYy
+var Parent_Id = &sJE5t
+var Parent_Type = &sqM0d
+
+var _ParentId = &s6yJx
+
+var ParentNotFoundException = &sD4YD
+var ParentNotFoundException_Message = &sosW1
+
+var _Parents = &sSdRd
+var _Parents_member = &spEnI
+
+var ParentType = &scFSx
+var ParentType_ROOT = &s7F3c
+var ParentType_ORGANIZATIONAL_UNIT = &soM2B
+
+var _PasscodesRemaining = &s5y3w
+
+var _Path = &s4gAu
+
+var _Paths = &sHZIe
+var _Paths_member = &shEmf
+
+var _PathToError = &sTlGW
+
+var _Policies = &sL2I3
+var _Policies_member = &stFmQ
+
+var Policy = &sUcoS
+var Policy_PolicySummary = &ssamY
+var Policy_Content = &sZp0h
+
+var _PolicyArn = &sE8uE
+
+var PolicyChangesInProgressException = &seezk
+var PolicyChangesInProgressException_Message = &snCl3
+
+var _PolicyContent = &sh6Fx
+
+var _PolicyDescription = &sRw9t
+
+var _PolicyId = &sIkLb
+
+var _PolicyIds = &sSSbc
+var _PolicyIds_member = &sAAcG
+
+var PolicyInUseException = &s1VwX
+var PolicyInUseException_Message = &svGqD
+
+var _PolicyName = &s6xO3
+
+var PolicyNotAttachedException = &sDVIC
+var PolicyNotAttachedException_Message = &skYxJ
+
+var PolicyNotFoundException = &so1e8
+var PolicyNotFoundException_Message = &sNYe0
+
+var PolicySummary = &sz3El
+var PolicySummary_Id = &sqM2e
+var PolicySummary_Arn = &sbePu
+var PolicySummary_Name = &smGTF
+var PolicySummary_Description = &sJGGc
+var PolicySummary_Type = &saO86
+var PolicySummary_AwsManaged = &s4DSw
+
+var _PolicyTargetId = &sm7iY
+
+var _PolicyTargets = &s5DNx
+var _PolicyTargets_member = &swCM5
+
+var PolicyTargetSummary = &sgUBI
+var PolicyTargetSummary_TargetId = &saDA3
+var PolicyTargetSummary_Arn = &sAq1X
+var PolicyTargetSummary_Name = &s9N8T
+var PolicyTargetSummary_Type = &sIkLN
+
+var PolicyType = &sKfar
+var PolicyType_SERVICE_CONTROL_POLICY = &sw2Oz
+var PolicyType_RESOURCE_CONTROL_POLICY = &sNZMs
+var PolicyType_TAG_POLICY = &sdiF7
+var PolicyType_BACKUP_POLICY = &sBaRM
+var PolicyType_AISERVICES_OPT_OUT_POLICY = &sSz6h
+var PolicyType_CHATBOT_POLICY = &shSft
+var PolicyType_DECLARATIVE_POLICY_EC2 = &shOPY
+var PolicyType_SECURITYHUB_POLICY = &stTai
+var PolicyType_SECURITYHUB_CSPM_POLICY = &syE57
+var PolicyType_INSPECTOR_POLICY = &szbYr
+var PolicyType_UPGRADE_ROLLOUT_POLICY = &sWqtZ
+var PolicyType_BEDROCK_POLICY = &siuHO
+var PolicyType_S3_POLICY = &s23hp
+var PolicyType_NETWORK_SECURITY_DIRECTOR_POLICY = &slLtW
+var PolicyType_GUARDDUTY_POLICY = &sNAwN
+
+var PolicyTypeAlreadyEnabledException = &sGgxf
+var PolicyTypeAlreadyEnabledException_Message = &sekvU
+
+var PolicyTypeNotAvailableForOrganizationException = &sXhej
+var PolicyTypeNotAvailableForOrganizationException_Message = &stJMi
+
+var PolicyTypeNotEnabledException = &s8cwS
+var PolicyTypeNotEnabledException_Message = &sqWiz
+
+var _PolicyTypes = &sEGse
+var _PolicyTypes_member = &sEYKD
+
+var PolicyTypeStatus = &skL5a
+var PolicyTypeStatus_ENABLED = &sP8O7
+var PolicyTypeStatus_PENDING_ENABLE = &sdEc1
+var PolicyTypeStatus_PENDING_DISABLE = &s0IOq
+
+var PolicyTypeSummary = &s1Yns
+var PolicyTypeSummary_Type = &s0UVv
+var PolicyTypeSummary_Status = &sla74
+
+var ResourcePolicy = &s0E6U
+var ResourcePolicy_ResourcePolicySummary = &seEuj
+var ResourcePolicy_Content = &szmkV
+
+var _ResourcePolicyArn = &szd9y
+
+var _ResourcePolicyContent = &sJ0ux
+
+var _ResourcePolicyId = &sthJ6
+
+var ResourcePolicyNotFoundException = &st8G6
+var ResourcePolicyNotFoundException_Message = &sRUI0
+
+var ResourcePolicySummary = &sVtUw
+var ResourcePolicySummary_Id = &shrJv
+var ResourcePolicySummary_Arn = &sC0h5
+
+var ResponsibilityTransfer = &shhLE
+var ResponsibilityTransfer_Arn = &sPUsO
+var ResponsibilityTransfer_Name = &sPvbG
+var ResponsibilityTransfer_Id = &stuZE
+var ResponsibilityTransfer_Type = &sOBcb
+var ResponsibilityTransfer_Status = &sf769
+var ResponsibilityTransfer_Source = &sgqHI
+var ResponsibilityTransfer_Target = &s5iFF
+var ResponsibilityTransfer_StartTimestamp = &sJQb5
+var ResponsibilityTransfer_EndTimestamp = &sSxdM
+var ResponsibilityTransfer_ActiveHandshakeId = &svQG5
+
+var ResponsibilityTransferAlreadyInStatusException = &ssTE1
+var ResponsibilityTransferAlreadyInStatusException_Message = &szyQx
+
+var _ResponsibilityTransferArn = &sJWxy
+
+var _ResponsibilityTransferId = &sQARN
+
+var _ResponsibilityTransferName = &s06h9
+
+var ResponsibilityTransferNotFoundException = &sq0rI
+var ResponsibilityTransferNotFoundException_Message = &sRSf5
+
+var _ResponsibilityTransfers = &srrSQ
+var _ResponsibilityTransfers_member = &s96l5
+
+var ResponsibilityTransferStatus = &sUr20
+var ResponsibilityTransferStatus_REQUESTED = &sCztC
+var ResponsibilityTransferStatus_DECLINED = &sjhVT
+var ResponsibilityTransferStatus_CANCELED = &sfavB
+var ResponsibilityTransferStatus_EXPIRED = &sHWDq
+var ResponsibilityTransferStatus_ACCEPTED = &shcMe
+var ResponsibilityTransferStatus_WITHDRAWN = &sGs9J
+
+var ResponsibilityTransferType = &sxHFt
+var ResponsibilityTransferType_BILLING = &sem0m
+
+var _RoleName = &sE5YA
+
+var Root = &sKLKI
+var Root_Id = &sMMVN
+var Root_Arn = &sJz54
+var Root_Name = &sVa0Y
+var Root_PolicyTypes = &seOcl
+
+var _RootArn = &sQeEF
+
+var _RootId = &suaog
+
+var _RootName = &sA09A
+
+var RootNotFoundException = &sFa6m
+var RootNotFoundException_Message = &suKbx
+
+var _Roots = &sj9HP
+var _Roots_member = &sSJDZ
+
+var ServiceException = &sfXoh
+var ServiceException_Message = &sWK5v
+
+var _ServicePrincipal = &sIfy4
+
+var SourceParentNotFoundException = &sBZ61
+var SourceParentNotFoundException_Message = &sm8jS
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TaggableResourceId = &s6z4I
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var _TargetName = &sIqqO
+
+var TargetNotFoundException = &sBkws
+var TargetNotFoundException_Message = &skWCd
+
+var TargetType = &sgzm5
+var TargetType_ACCOUNT = &s5ERv
+var TargetType_ORGANIZATIONAL_UNIT = &sPvzU
+var TargetType_ROOT = &sGVQk
+
+var _Timestamp = &snIVj
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_Type = &sf8rB
+var TooManyRequestsException_Message = &suCcj
+
+var TransferParticipant = &shf4x
+var TransferParticipant_ManagementAccountId = &sZq4o
+var TransferParticipant_ManagementAccountEmail = &slfUb
+
+var UnsupportedAPIEndpointException = &snqzM
+var UnsupportedAPIEndpointException_Message = &s6z0f
+
+var AcceptHandshakeRequest = &spFcW
+var AcceptHandshakeRequest_HandshakeId = &sywig
+var AcceptHandshakeRequest_OneTimePasscode = &saDYu
+
+var AcceptHandshakeResponse = &slQoa
+var AcceptHandshakeResponse_Handshake = &sam9n
+
+var AttachPolicyRequest = &sAOoe
+var AttachPolicyRequest_PolicyId = &suern
+var AttachPolicyRequest_TargetId = &sFHrH
+
+var CancelHandshakeRequest = &s1tMI
+var CancelHandshakeRequest_HandshakeId = &sZHPb
+
+var CancelHandshakeResponse = &sWhoH
+var CancelHandshakeResponse_Handshake = &sEA8r
+
+var CloseAccountRequest = &sv1MC
+var CloseAccountRequest_AccountId = &sJ8xR
+
+var CreateAccountRequest = &s03u4
+var CreateAccountRequest_Email = &sK5OH
+var CreateAccountRequest_AccountName = &sLrLT
+var CreateAccountRequest_RoleName = &smRlI
+var CreateAccountRequest_IamUserAccessToBilling = &s6YKu
+var CreateAccountRequest_Tags = &sGnd2
+
+var CreateAccountResponse = &se4Fw
+var CreateAccountResponse_CreateAccountStatus = &sU5fX
+
+var CreateGovCloudAccountRequest = &suFDC
+var CreateGovCloudAccountRequest_Email = &sNB01
+var CreateGovCloudAccountRequest_AccountName = &sdAeH
+var CreateGovCloudAccountRequest_RoleName = &s5PXQ
+var CreateGovCloudAccountRequest_IamUserAccessToBilling = &sKMtZ
+var CreateGovCloudAccountRequest_Tags = &sKLDU
+
+var CreateGovCloudAccountResponse = &snakA
+var CreateGovCloudAccountResponse_CreateAccountStatus = &sLpv5
+
+var CreateOrganizationalUnitRequest = &soYAi
+var CreateOrganizationalUnitRequest_ParentId = &s7q81
+var CreateOrganizationalUnitRequest_Name = &sycYH
+var CreateOrganizationalUnitRequest_Tags = &sTLE9
+
+var CreateOrganizationalUnitResponse = &sPObx
+var CreateOrganizationalUnitResponse_OrganizationalUnit = &smDJB
+
+var CreateOrganizationRequest = &sUiQj
+var CreateOrganizationRequest_FeatureSet = &sfUuT
+
+var CreateOrganizationResponse = &sLMmA
+var CreateOrganizationResponse_Organization = &sQOQZ
+
+var CreatePolicyRequest = &s4kgh
+var CreatePolicyRequest_Content = &svcYy
+var CreatePolicyRequest_Description = &s6Dog
+var CreatePolicyRequest_Name = &sRLRJ
+var CreatePolicyRequest_Type = &sYnTD
+var CreatePolicyRequest_Tags = &ske0Z
 
-var CreatePolicyResponse = &sCreatePolicyResponse
-var CreatePolicyResponse_Policy = &sCreatePolicyResponse_Policy
+var CreatePolicyResponse = &spfE8
+var CreatePolicyResponse_Policy = &soPdu
 
-var DeclineHandshakeRequest = &sDeclineHandshakeRequest
-var DeclineHandshakeRequest_HandshakeId = &sDeclineHandshakeRequest_HandshakeId
+var DeclineHandshakeRequest = &sAkfF
+var DeclineHandshakeRequest_HandshakeId = &s7t84
 
-var DeclineHandshakeResponse = &sDeclineHandshakeResponse
-var DeclineHandshakeResponse_Handshake = &sDeclineHandshakeResponse_Handshake
-
-var DeleteOrganizationalUnitRequest = &sDeleteOrganizationalUnitRequest
-var DeleteOrganizationalUnitRequest_OrganizationalUnitId = &sDeleteOrganizationalUnitRequest_OrganizationalUnitId
-
-var DeletePolicyRequest = &sDeletePolicyRequest
-var DeletePolicyRequest_PolicyId = &sDeletePolicyRequest_PolicyId
-
-var DeregisterDelegatedAdministratorRequest = &sDeregisterDelegatedAdministratorRequest
-var DeregisterDelegatedAdministratorRequest_AccountId = &sDeregisterDelegatedAdministratorRequest_AccountId
-var DeregisterDelegatedAdministratorRequest_ServicePrincipal = &sDeregisterDelegatedAdministratorRequest_ServicePrincipal
-
-var DescribeAccountRequest = &sDescribeAccountRequest
-var DescribeAccountRequest_AccountId = &sDescribeAccountRequest_AccountId
-
-var DescribeAccountResponse = &sDescribeAccountResponse
-var DescribeAccountResponse_Account = &sDescribeAccountResponse_Account
-
-var DescribeCreateAccountStatusRequest = &sDescribeCreateAccountStatusRequest
-var DescribeCreateAccountStatusRequest_CreateAccountRequestId = &sDescribeCreateAccountStatusRequest_CreateAccountRequestId
-
-var DescribeCreateAccountStatusResponse = &sDescribeCreateAccountStatusResponse
-var DescribeCreateAccountStatusResponse_CreateAccountStatus = &sDescribeCreateAccountStatusResponse_CreateAccountStatus
-
-var DescribeEffectivePolicyRequest = &sDescribeEffectivePolicyRequest
-var DescribeEffectivePolicyRequest_PolicyType = &sDescribeEffectivePolicyRequest_PolicyType
-var DescribeEffectivePolicyRequest_TargetId = &sDescribeEffectivePolicyRequest_TargetId
-
-var DescribeEffectivePolicyResponse = &sDescribeEffectivePolicyResponse
-var DescribeEffectivePolicyResponse_EffectivePolicy = &sDescribeEffectivePolicyResponse_EffectivePolicy
-
-var DescribeHandshakeRequest = &sDescribeHandshakeRequest
-var DescribeHandshakeRequest_HandshakeId = &sDescribeHandshakeRequest_HandshakeId
-
-var DescribeHandshakeResponse = &sDescribeHandshakeResponse
-var DescribeHandshakeResponse_Handshake = &sDescribeHandshakeResponse_Handshake
-
-var DescribeOrganizationalUnitRequest = &sDescribeOrganizationalUnitRequest
-var DescribeOrganizationalUnitRequest_OrganizationalUnitId = &sDescribeOrganizationalUnitRequest_OrganizationalUnitId
-
-var DescribeOrganizationalUnitResponse = &sDescribeOrganizationalUnitResponse
-var DescribeOrganizationalUnitResponse_OrganizationalUnit = &sDescribeOrganizationalUnitResponse_OrganizationalUnit
-
-var DescribeOrganizationResponse = &sDescribeOrganizationResponse
-var DescribeOrganizationResponse_Organization = &sDescribeOrganizationResponse_Organization
-
-var DescribePolicyRequest = &sDescribePolicyRequest
-var DescribePolicyRequest_PolicyId = &sDescribePolicyRequest_PolicyId
-
-var DescribePolicyResponse = &sDescribePolicyResponse
-var DescribePolicyResponse_Policy = &sDescribePolicyResponse_Policy
-
-var DescribeResourcePolicyResponse = &sDescribeResourcePolicyResponse
-var DescribeResourcePolicyResponse_ResourcePolicy = &sDescribeResourcePolicyResponse_ResourcePolicy
-
-var DescribeResponsibilityTransferRequest = &sDescribeResponsibilityTransferRequest
-var DescribeResponsibilityTransferRequest_Id = &sDescribeResponsibilityTransferRequest_Id
-
-var DescribeResponsibilityTransferResponse = &sDescribeResponsibilityTransferResponse
-var DescribeResponsibilityTransferResponse_ResponsibilityTransfer = &sDescribeResponsibilityTransferResponse_ResponsibilityTransfer
-
-var DetachPolicyRequest = &sDetachPolicyRequest
-var DetachPolicyRequest_PolicyId = &sDetachPolicyRequest_PolicyId
-var DetachPolicyRequest_TargetId = &sDetachPolicyRequest_TargetId
-
-var DisableAWSServiceAccessRequest = &sDisableAWSServiceAccessRequest
-var DisableAWSServiceAccessRequest_ServicePrincipal = &sDisableAWSServiceAccessRequest_ServicePrincipal
-
-var DisablePolicyTypeRequest = &sDisablePolicyTypeRequest
-var DisablePolicyTypeRequest_RootId = &sDisablePolicyTypeRequest_RootId
-var DisablePolicyTypeRequest_PolicyType = &sDisablePolicyTypeRequest_PolicyType
-
-var DisablePolicyTypeResponse = &sDisablePolicyTypeResponse
-var DisablePolicyTypeResponse_Root = &sDisablePolicyTypeResponse_Root
-
-var EnableAllFeaturesRequest = &sEnableAllFeaturesRequest
-
-var EnableAllFeaturesResponse = &sEnableAllFeaturesResponse
-var EnableAllFeaturesResponse_Handshake = &sEnableAllFeaturesResponse_Handshake
-
-var EnableAWSServiceAccessRequest = &sEnableAWSServiceAccessRequest
-var EnableAWSServiceAccessRequest_ServicePrincipal = &sEnableAWSServiceAccessRequest_ServicePrincipal
-
-var EnablePolicyTypeRequest = &sEnablePolicyTypeRequest
-var EnablePolicyTypeRequest_RootId = &sEnablePolicyTypeRequest_RootId
-var EnablePolicyTypeRequest_PolicyType = &sEnablePolicyTypeRequest_PolicyType
-
-var EnablePolicyTypeResponse = &sEnablePolicyTypeResponse
-var EnablePolicyTypeResponse_Root = &sEnablePolicyTypeResponse_Root
-
-var InviteAccountToOrganizationRequest = &sInviteAccountToOrganizationRequest
-var InviteAccountToOrganizationRequest_Target = &sInviteAccountToOrganizationRequest_Target
-var InviteAccountToOrganizationRequest_Notes = &sInviteAccountToOrganizationRequest_Notes
-var InviteAccountToOrganizationRequest_Tags = &sInviteAccountToOrganizationRequest_Tags
-
-var InviteAccountToOrganizationResponse = &sInviteAccountToOrganizationResponse
-var InviteAccountToOrganizationResponse_Handshake = &sInviteAccountToOrganizationResponse_Handshake
-
-var InviteOrganizationToTransferResponsibilityRequest = &sInviteOrganizationToTransferResponsibilityRequest
-var InviteOrganizationToTransferResponsibilityRequest_Type = &sInviteOrganizationToTransferResponsibilityRequest_Type
-var InviteOrganizationToTransferResponsibilityRequest_Target = &sInviteOrganizationToTransferResponsibilityRequest_Target
-var InviteOrganizationToTransferResponsibilityRequest_Notes = &sInviteOrganizationToTransferResponsibilityRequest_Notes
-var InviteOrganizationToTransferResponsibilityRequest_StartTimestamp = &sInviteOrganizationToTransferResponsibilityRequest_StartTimestamp
-var InviteOrganizationToTransferResponsibilityRequest_SourceName = &sInviteOrganizationToTransferResponsibilityRequest_SourceName
-var InviteOrganizationToTransferResponsibilityRequest_Tags = &sInviteOrganizationToTransferResponsibilityRequest_Tags
-
-var InviteOrganizationToTransferResponsibilityResponse = &sInviteOrganizationToTransferResponsibilityResponse
-var InviteOrganizationToTransferResponsibilityResponse_Handshake = &sInviteOrganizationToTransferResponsibilityResponse_Handshake
-
-var ListAccountsForParentRequest = &sListAccountsForParentRequest
-var ListAccountsForParentRequest_ParentId = &sListAccountsForParentRequest_ParentId
-var ListAccountsForParentRequest_NextToken = &sListAccountsForParentRequest_NextToken
-var ListAccountsForParentRequest_MaxResults = &sListAccountsForParentRequest_MaxResults
-
-var ListAccountsForParentResponse = &sListAccountsForParentResponse
-var ListAccountsForParentResponse_Accounts = &sListAccountsForParentResponse_Accounts
-var ListAccountsForParentResponse_NextToken = &sListAccountsForParentResponse_NextToken
-
-var ListAccountsRequest = &sListAccountsRequest
-var ListAccountsRequest_NextToken = &sListAccountsRequest_NextToken
-var ListAccountsRequest_MaxResults = &sListAccountsRequest_MaxResults
-
-var ListAccountsResponse = &sListAccountsResponse
-var ListAccountsResponse_Accounts = &sListAccountsResponse_Accounts
-var ListAccountsResponse_NextToken = &sListAccountsResponse_NextToken
-
-var ListAccountsWithInvalidEffectivePolicyRequest = &sListAccountsWithInvalidEffectivePolicyRequest
-var ListAccountsWithInvalidEffectivePolicyRequest_PolicyType = &sListAccountsWithInvalidEffectivePolicyRequest_PolicyType
-var ListAccountsWithInvalidEffectivePolicyRequest_NextToken = &sListAccountsWithInvalidEffectivePolicyRequest_NextToken
-var ListAccountsWithInvalidEffectivePolicyRequest_MaxResults = &sListAccountsWithInvalidEffectivePolicyRequest_MaxResults
-
-var ListAccountsWithInvalidEffectivePolicyResponse = &sListAccountsWithInvalidEffectivePolicyResponse
-var ListAccountsWithInvalidEffectivePolicyResponse_Accounts = &sListAccountsWithInvalidEffectivePolicyResponse_Accounts
-var ListAccountsWithInvalidEffectivePolicyResponse_PolicyType = &sListAccountsWithInvalidEffectivePolicyResponse_PolicyType
-var ListAccountsWithInvalidEffectivePolicyResponse_NextToken = &sListAccountsWithInvalidEffectivePolicyResponse_NextToken
-
-var ListAWSServiceAccessForOrganizationRequest = &sListAWSServiceAccessForOrganizationRequest
-var ListAWSServiceAccessForOrganizationRequest_NextToken = &sListAWSServiceAccessForOrganizationRequest_NextToken
-var ListAWSServiceAccessForOrganizationRequest_MaxResults = &sListAWSServiceAccessForOrganizationRequest_MaxResults
-
-var ListAWSServiceAccessForOrganizationResponse = &sListAWSServiceAccessForOrganizationResponse
-var ListAWSServiceAccessForOrganizationResponse_EnabledServicePrincipals = &sListAWSServiceAccessForOrganizationResponse_EnabledServicePrincipals
-var ListAWSServiceAccessForOrganizationResponse_NextToken = &sListAWSServiceAccessForOrganizationResponse_NextToken
-
-var ListChildrenRequest = &sListChildrenRequest
-var ListChildrenRequest_ParentId = &sListChildrenRequest_ParentId
-var ListChildrenRequest_ChildType = &sListChildrenRequest_ChildType
-var ListChildrenRequest_NextToken = &sListChildrenRequest_NextToken
-var ListChildrenRequest_MaxResults = &sListChildrenRequest_MaxResults
-
-var ListChildrenResponse = &sListChildrenResponse
-var ListChildrenResponse_Children = &sListChildrenResponse_Children
-var ListChildrenResponse_NextToken = &sListChildrenResponse_NextToken
-
-var ListCreateAccountStatusRequest = &sListCreateAccountStatusRequest
-var ListCreateAccountStatusRequest_States = &sListCreateAccountStatusRequest_States
-var ListCreateAccountStatusRequest_NextToken = &sListCreateAccountStatusRequest_NextToken
-var ListCreateAccountStatusRequest_MaxResults = &sListCreateAccountStatusRequest_MaxResults
-
-var ListCreateAccountStatusResponse = &sListCreateAccountStatusResponse
-var ListCreateAccountStatusResponse_CreateAccountStatuses = &sListCreateAccountStatusResponse_CreateAccountStatuses
-var ListCreateAccountStatusResponse_NextToken = &sListCreateAccountStatusResponse_NextToken
-
-var ListDelegatedAdministratorsRequest = &sListDelegatedAdministratorsRequest
-var ListDelegatedAdministratorsRequest_ServicePrincipal = &sListDelegatedAdministratorsRequest_ServicePrincipal
-var ListDelegatedAdministratorsRequest_NextToken = &sListDelegatedAdministratorsRequest_NextToken
-var ListDelegatedAdministratorsRequest_MaxResults = &sListDelegatedAdministratorsRequest_MaxResults
-
-var ListDelegatedAdministratorsResponse = &sListDelegatedAdministratorsResponse
-var ListDelegatedAdministratorsResponse_DelegatedAdministrators = &sListDelegatedAdministratorsResponse_DelegatedAdministrators
-var ListDelegatedAdministratorsResponse_NextToken = &sListDelegatedAdministratorsResponse_NextToken
-
-var ListDelegatedServicesForAccountRequest = &sListDelegatedServicesForAccountRequest
-var ListDelegatedServicesForAccountRequest_AccountId = &sListDelegatedServicesForAccountRequest_AccountId
-var ListDelegatedServicesForAccountRequest_NextToken = &sListDelegatedServicesForAccountRequest_NextToken
-var ListDelegatedServicesForAccountRequest_MaxResults = &sListDelegatedServicesForAccountRequest_MaxResults
-
-var ListDelegatedServicesForAccountResponse = &sListDelegatedServicesForAccountResponse
-var ListDelegatedServicesForAccountResponse_DelegatedServices = &sListDelegatedServicesForAccountResponse_DelegatedServices
-var ListDelegatedServicesForAccountResponse_NextToken = &sListDelegatedServicesForAccountResponse_NextToken
-
-var ListEffectivePolicyValidationErrorsRequest = &sListEffectivePolicyValidationErrorsRequest
-var ListEffectivePolicyValidationErrorsRequest_AccountId = &sListEffectivePolicyValidationErrorsRequest_AccountId
-var ListEffectivePolicyValidationErrorsRequest_PolicyType = &sListEffectivePolicyValidationErrorsRequest_PolicyType
-var ListEffectivePolicyValidationErrorsRequest_NextToken = &sListEffectivePolicyValidationErrorsRequest_NextToken
-var ListEffectivePolicyValidationErrorsRequest_MaxResults = &sListEffectivePolicyValidationErrorsRequest_MaxResults
-
-var ListEffectivePolicyValidationErrorsResponse = &sListEffectivePolicyValidationErrorsResponse
-var ListEffectivePolicyValidationErrorsResponse_AccountId = &sListEffectivePolicyValidationErrorsResponse_AccountId
-var ListEffectivePolicyValidationErrorsResponse_PolicyType = &sListEffectivePolicyValidationErrorsResponse_PolicyType
-var ListEffectivePolicyValidationErrorsResponse_Path = &sListEffectivePolicyValidationErrorsResponse_Path
-var ListEffectivePolicyValidationErrorsResponse_EvaluationTimestamp = &sListEffectivePolicyValidationErrorsResponse_EvaluationTimestamp
-var ListEffectivePolicyValidationErrorsResponse_NextToken = &sListEffectivePolicyValidationErrorsResponse_NextToken
-var ListEffectivePolicyValidationErrorsResponse_EffectivePolicyValidationErrors = &sListEffectivePolicyValidationErrorsResponse_EffectivePolicyValidationErrors
-
-var ListHandshakesForAccountRequest = &sListHandshakesForAccountRequest
-var ListHandshakesForAccountRequest_Filter = &sListHandshakesForAccountRequest_Filter
-var ListHandshakesForAccountRequest_NextToken = &sListHandshakesForAccountRequest_NextToken
-var ListHandshakesForAccountRequest_MaxResults = &sListHandshakesForAccountRequest_MaxResults
-
-var ListHandshakesForAccountResponse = &sListHandshakesForAccountResponse
-var ListHandshakesForAccountResponse_Handshakes = &sListHandshakesForAccountResponse_Handshakes
-var ListHandshakesForAccountResponse_NextToken = &sListHandshakesForAccountResponse_NextToken
-
-var ListHandshakesForOrganizationRequest = &sListHandshakesForOrganizationRequest
-var ListHandshakesForOrganizationRequest_Filter = &sListHandshakesForOrganizationRequest_Filter
-var ListHandshakesForOrganizationRequest_NextToken = &sListHandshakesForOrganizationRequest_NextToken
-var ListHandshakesForOrganizationRequest_MaxResults = &sListHandshakesForOrganizationRequest_MaxResults
-
-var ListHandshakesForOrganizationResponse = &sListHandshakesForOrganizationResponse
-var ListHandshakesForOrganizationResponse_Handshakes = &sListHandshakesForOrganizationResponse_Handshakes
-var ListHandshakesForOrganizationResponse_NextToken = &sListHandshakesForOrganizationResponse_NextToken
-
-var ListInboundResponsibilityTransfersRequest = &sListInboundResponsibilityTransfersRequest
-var ListInboundResponsibilityTransfersRequest_Type = &sListInboundResponsibilityTransfersRequest_Type
-var ListInboundResponsibilityTransfersRequest_Id = &sListInboundResponsibilityTransfersRequest_Id
-var ListInboundResponsibilityTransfersRequest_NextToken = &sListInboundResponsibilityTransfersRequest_NextToken
-var ListInboundResponsibilityTransfersRequest_MaxResults = &sListInboundResponsibilityTransfersRequest_MaxResults
-
-var ListInboundResponsibilityTransfersResponse = &sListInboundResponsibilityTransfersResponse
-var ListInboundResponsibilityTransfersResponse_ResponsibilityTransfers = &sListInboundResponsibilityTransfersResponse_ResponsibilityTransfers
-var ListInboundResponsibilityTransfersResponse_NextToken = &sListInboundResponsibilityTransfersResponse_NextToken
-
-var ListOrganizationalUnitsForParentRequest = &sListOrganizationalUnitsForParentRequest
-var ListOrganizationalUnitsForParentRequest_ParentId = &sListOrganizationalUnitsForParentRequest_ParentId
-var ListOrganizationalUnitsForParentRequest_NextToken = &sListOrganizationalUnitsForParentRequest_NextToken
-var ListOrganizationalUnitsForParentRequest_MaxResults = &sListOrganizationalUnitsForParentRequest_MaxResults
-
-var ListOrganizationalUnitsForParentResponse = &sListOrganizationalUnitsForParentResponse
-var ListOrganizationalUnitsForParentResponse_OrganizationalUnits = &sListOrganizationalUnitsForParentResponse_OrganizationalUnits
-var ListOrganizationalUnitsForParentResponse_NextToken = &sListOrganizationalUnitsForParentResponse_NextToken
-
-var ListOutboundResponsibilityTransfersRequest = &sListOutboundResponsibilityTransfersRequest
-var ListOutboundResponsibilityTransfersRequest_Type = &sListOutboundResponsibilityTransfersRequest_Type
-var ListOutboundResponsibilityTransfersRequest_NextToken = &sListOutboundResponsibilityTransfersRequest_NextToken
-var ListOutboundResponsibilityTransfersRequest_MaxResults = &sListOutboundResponsibilityTransfersRequest_MaxResults
-
-var ListOutboundResponsibilityTransfersResponse = &sListOutboundResponsibilityTransfersResponse
-var ListOutboundResponsibilityTransfersResponse_ResponsibilityTransfers = &sListOutboundResponsibilityTransfersResponse_ResponsibilityTransfers
-var ListOutboundResponsibilityTransfersResponse_NextToken = &sListOutboundResponsibilityTransfersResponse_NextToken
-
-var ListParentsRequest = &sListParentsRequest
-var ListParentsRequest_ChildId = &sListParentsRequest_ChildId
-var ListParentsRequest_NextToken = &sListParentsRequest_NextToken
-var ListParentsRequest_MaxResults = &sListParentsRequest_MaxResults
-
-var ListParentsResponse = &sListParentsResponse
-var ListParentsResponse_Parents = &sListParentsResponse_Parents
-var ListParentsResponse_NextToken = &sListParentsResponse_NextToken
-
-var ListPoliciesForTargetRequest = &sListPoliciesForTargetRequest
-var ListPoliciesForTargetRequest_TargetId = &sListPoliciesForTargetRequest_TargetId
-var ListPoliciesForTargetRequest_Filter = &sListPoliciesForTargetRequest_Filter
-var ListPoliciesForTargetRequest_NextToken = &sListPoliciesForTargetRequest_NextToken
-var ListPoliciesForTargetRequest_MaxResults = &sListPoliciesForTargetRequest_MaxResults
-
-var ListPoliciesForTargetResponse = &sListPoliciesForTargetResponse
-var ListPoliciesForTargetResponse_Policies = &sListPoliciesForTargetResponse_Policies
-var ListPoliciesForTargetResponse_NextToken = &sListPoliciesForTargetResponse_NextToken
-
-var ListPoliciesRequest = &sListPoliciesRequest
-var ListPoliciesRequest_Filter = &sListPoliciesRequest_Filter
-var ListPoliciesRequest_NextToken = &sListPoliciesRequest_NextToken
-var ListPoliciesRequest_MaxResults = &sListPoliciesRequest_MaxResults
-
-var ListPoliciesResponse = &sListPoliciesResponse
-var ListPoliciesResponse_Policies = &sListPoliciesResponse_Policies
-var ListPoliciesResponse_NextToken = &sListPoliciesResponse_NextToken
-
-var ListRootsRequest = &sListRootsRequest
-var ListRootsRequest_NextToken = &sListRootsRequest_NextToken
-var ListRootsRequest_MaxResults = &sListRootsRequest_MaxResults
-
-var ListRootsResponse = &sListRootsResponse
-var ListRootsResponse_Roots = &sListRootsResponse_Roots
-var ListRootsResponse_NextToken = &sListRootsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceId = &sListTagsForResourceRequest_ResourceId
-var ListTagsForResourceRequest_NextToken = &sListTagsForResourceRequest_NextToken
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-var ListTagsForResourceResponse_NextToken = &sListTagsForResourceResponse_NextToken
-
-var ListTargetsForPolicyRequest = &sListTargetsForPolicyRequest
-var ListTargetsForPolicyRequest_PolicyId = &sListTargetsForPolicyRequest_PolicyId
-var ListTargetsForPolicyRequest_NextToken = &sListTargetsForPolicyRequest_NextToken
-var ListTargetsForPolicyRequest_MaxResults = &sListTargetsForPolicyRequest_MaxResults
-
-var ListTargetsForPolicyResponse = &sListTargetsForPolicyResponse
-var ListTargetsForPolicyResponse_Targets = &sListTargetsForPolicyResponse_Targets
-var ListTargetsForPolicyResponse_NextToken = &sListTargetsForPolicyResponse_NextToken
-
-var MoveAccountRequest = &sMoveAccountRequest
-var MoveAccountRequest_AccountId = &sMoveAccountRequest_AccountId
-var MoveAccountRequest_SourceParentId = &sMoveAccountRequest_SourceParentId
-var MoveAccountRequest_DestinationParentId = &sMoveAccountRequest_DestinationParentId
-
-var PutResourcePolicyRequest = &sPutResourcePolicyRequest
-var PutResourcePolicyRequest_Content = &sPutResourcePolicyRequest_Content
-var PutResourcePolicyRequest_Tags = &sPutResourcePolicyRequest_Tags
-
-var PutResourcePolicyResponse = &sPutResourcePolicyResponse
-var PutResourcePolicyResponse_ResourcePolicy = &sPutResourcePolicyResponse_ResourcePolicy
-
-var RegisterDelegatedAdministratorRequest = &sRegisterDelegatedAdministratorRequest
-var RegisterDelegatedAdministratorRequest_AccountId = &sRegisterDelegatedAdministratorRequest_AccountId
-var RegisterDelegatedAdministratorRequest_ServicePrincipal = &sRegisterDelegatedAdministratorRequest_ServicePrincipal
-
-var RemoveAccountFromOrganizationRequest = &sRemoveAccountFromOrganizationRequest
-var RemoveAccountFromOrganizationRequest_AccountId = &sRemoveAccountFromOrganizationRequest_AccountId
-
-var ResendOneTimePasscodeRequest = &sResendOneTimePasscodeRequest
-var ResendOneTimePasscodeRequest_ResourceId = &sResendOneTimePasscodeRequest_ResourceId
-
-var ResendOneTimePasscodeResponse = &sResendOneTimePasscodeResponse
-var ResendOneTimePasscodeResponse_PasscodesRemaining = &sResendOneTimePasscodeResponse_PasscodesRemaining
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceId = &sTagResourceRequest_ResourceId
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TerminateResponsibilityTransferRequest = &sTerminateResponsibilityTransferRequest
-var TerminateResponsibilityTransferRequest_Id = &sTerminateResponsibilityTransferRequest_Id
-var TerminateResponsibilityTransferRequest_EndTimestamp = &sTerminateResponsibilityTransferRequest_EndTimestamp
-
-var TerminateResponsibilityTransferResponse = &sTerminateResponsibilityTransferResponse
-var TerminateResponsibilityTransferResponse_ResponsibilityTransfer = &sTerminateResponsibilityTransferResponse_ResponsibilityTransfer
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceId = &sUntagResourceRequest_ResourceId
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UpdateOrganizationalUnitRequest = &sUpdateOrganizationalUnitRequest
-var UpdateOrganizationalUnitRequest_OrganizationalUnitId = &sUpdateOrganizationalUnitRequest_OrganizationalUnitId
-var UpdateOrganizationalUnitRequest_Name = &sUpdateOrganizationalUnitRequest_Name
-
-var UpdateOrganizationalUnitResponse = &sUpdateOrganizationalUnitResponse
-var UpdateOrganizationalUnitResponse_OrganizationalUnit = &sUpdateOrganizationalUnitResponse_OrganizationalUnit
-
-var UpdatePolicyRequest = &sUpdatePolicyRequest
-var UpdatePolicyRequest_PolicyId = &sUpdatePolicyRequest_PolicyId
-var UpdatePolicyRequest_Name = &sUpdatePolicyRequest_Name
-var UpdatePolicyRequest_Description = &sUpdatePolicyRequest_Description
-var UpdatePolicyRequest_Content = &sUpdatePolicyRequest_Content
-
-var UpdatePolicyResponse = &sUpdatePolicyResponse
-var UpdatePolicyResponse_Policy = &sUpdatePolicyResponse_Policy
-
-var UpdateResponsibilityTransferRequest = &sUpdateResponsibilityTransferRequest
-var UpdateResponsibilityTransferRequest_Id = &sUpdateResponsibilityTransferRequest_Id
-var UpdateResponsibilityTransferRequest_Name = &sUpdateResponsibilityTransferRequest_Name
-
-var UpdateResponsibilityTransferResponse = &sUpdateResponsibilityTransferResponse
-var UpdateResponsibilityTransferResponse_ResponsibilityTransfer = &sUpdateResponsibilityTransferResponse_ResponsibilityTransfer
-
-var AWSOrganizationsV20161128 = &smithy.ServiceSchema{Schema: &s_AWSOrganizationsV20161128, Version: "2016-11-28"}
+var DeclineHandshakeResponse = &sG0f4
+var DeclineHandshakeResponse_Handshake = &snqZY
+
+var DeleteOrganizationalUnitRequest = &senk3
+var DeleteOrganizationalUnitRequest_OrganizationalUnitId = &sPK5Q
+
+var DeletePolicyRequest = &sxk6H
+var DeletePolicyRequest_PolicyId = &sBq1s
+
+var DeregisterDelegatedAdministratorRequest = &sTp4B
+var DeregisterDelegatedAdministratorRequest_AccountId = &sBqPV
+var DeregisterDelegatedAdministratorRequest_ServicePrincipal = &sORW1
+
+var DescribeAccountRequest = &sLEd1
+var DescribeAccountRequest_AccountId = &scmgd
+
+var DescribeAccountResponse = &ssmai
+var DescribeAccountResponse_Account = &s7rNj
+
+var DescribeCreateAccountStatusRequest = &s10QW
+var DescribeCreateAccountStatusRequest_CreateAccountRequestId = &s4qtn
+
+var DescribeCreateAccountStatusResponse = &sETOK
+var DescribeCreateAccountStatusResponse_CreateAccountStatus = &s8Dyh
+
+var DescribeEffectivePolicyRequest = &snAUl
+var DescribeEffectivePolicyRequest_PolicyType = &s8vl6
+var DescribeEffectivePolicyRequest_TargetId = &sfJtp
+
+var DescribeEffectivePolicyResponse = &sblnQ
+var DescribeEffectivePolicyResponse_EffectivePolicy = &sUEzH
+
+var DescribeHandshakeRequest = &swd0K
+var DescribeHandshakeRequest_HandshakeId = &sao9m
+
+var DescribeHandshakeResponse = &sEA0l
+var DescribeHandshakeResponse_Handshake = &sVDZ8
+
+var DescribeOrganizationalUnitRequest = &s3Ru5
+var DescribeOrganizationalUnitRequest_OrganizationalUnitId = &sTtUl
+
+var DescribeOrganizationalUnitResponse = &sa6vy
+var DescribeOrganizationalUnitResponse_OrganizationalUnit = &suYzi
+
+var DescribeOrganizationResponse = &shZI7
+var DescribeOrganizationResponse_Organization = &s3EER
+
+var DescribePolicyRequest = &sQMdm
+var DescribePolicyRequest_PolicyId = &stcZU
+
+var DescribePolicyResponse = &sxcEB
+var DescribePolicyResponse_Policy = &snszf
+
+var DescribeResourcePolicyResponse = &sZtWV
+var DescribeResourcePolicyResponse_ResourcePolicy = &sCjmX
+
+var DescribeResponsibilityTransferRequest = &sJ3gN
+var DescribeResponsibilityTransferRequest_Id = &sSQGo
+
+var DescribeResponsibilityTransferResponse = &soCC5
+var DescribeResponsibilityTransferResponse_ResponsibilityTransfer = &sd1Vr
+
+var DetachPolicyRequest = &snF2M
+var DetachPolicyRequest_PolicyId = &s1pFm
+var DetachPolicyRequest_TargetId = &sLso5
+
+var DisableAWSServiceAccessRequest = &sQ0jk
+var DisableAWSServiceAccessRequest_ServicePrincipal = &scB6W
+
+var DisablePolicyTypeRequest = &sfci4
+var DisablePolicyTypeRequest_RootId = &s0PdW
+var DisablePolicyTypeRequest_PolicyType = &syHp5
+
+var DisablePolicyTypeResponse = &sPQyG
+var DisablePolicyTypeResponse_Root = &sU20P
+
+var EnableAllFeaturesRequest = &sGs8z
+
+var EnableAllFeaturesResponse = &sp86w
+var EnableAllFeaturesResponse_Handshake = &se0rh
+
+var EnableAWSServiceAccessRequest = &sXRZY
+var EnableAWSServiceAccessRequest_ServicePrincipal = &sz9QV
+
+var EnablePolicyTypeRequest = &shOZd
+var EnablePolicyTypeRequest_RootId = &sbLoC
+var EnablePolicyTypeRequest_PolicyType = &sanLK
+
+var EnablePolicyTypeResponse = &s9oXF
+var EnablePolicyTypeResponse_Root = &s3wm2
+
+var InviteAccountToOrganizationRequest = &sMLqW
+var InviteAccountToOrganizationRequest_Target = &sPxs6
+var InviteAccountToOrganizationRequest_Notes = &skIzj
+var InviteAccountToOrganizationRequest_Tags = &sCp6Z
+
+var InviteAccountToOrganizationResponse = &s8DGT
+var InviteAccountToOrganizationResponse_Handshake = &sU3wj
+
+var InviteOrganizationToTransferResponsibilityRequest = &sJ9Wp
+var InviteOrganizationToTransferResponsibilityRequest_Type = &sdluv
+var InviteOrganizationToTransferResponsibilityRequest_Target = &soqEm
+var InviteOrganizationToTransferResponsibilityRequest_Notes = &sD7dl
+var InviteOrganizationToTransferResponsibilityRequest_StartTimestamp = &s5bcl
+var InviteOrganizationToTransferResponsibilityRequest_SourceName = &sCFR1
+var InviteOrganizationToTransferResponsibilityRequest_Tags = &sFifo
+
+var InviteOrganizationToTransferResponsibilityResponse = &sGums
+var InviteOrganizationToTransferResponsibilityResponse_Handshake = &sW1OF
+
+var ListAccountsForParentRequest = &sU0Y9
+var ListAccountsForParentRequest_ParentId = &sHHX0
+var ListAccountsForParentRequest_NextToken = &sfUb6
+var ListAccountsForParentRequest_MaxResults = &sBEKl
+
+var ListAccountsForParentResponse = &sBGGW
+var ListAccountsForParentResponse_Accounts = &sDNeu
+var ListAccountsForParentResponse_NextToken = &snmEL
+
+var ListAccountsRequest = &s1yIz
+var ListAccountsRequest_NextToken = &sIWAt
+var ListAccountsRequest_MaxResults = &spXU0
+
+var ListAccountsResponse = &siXS7
+var ListAccountsResponse_Accounts = &sDuNQ
+var ListAccountsResponse_NextToken = &sgPjV
+
+var ListAccountsWithInvalidEffectivePolicyRequest = &ssslm
+var ListAccountsWithInvalidEffectivePolicyRequest_PolicyType = &szas8
+var ListAccountsWithInvalidEffectivePolicyRequest_NextToken = &sQhAX
+var ListAccountsWithInvalidEffectivePolicyRequest_MaxResults = &sp4JM
+
+var ListAccountsWithInvalidEffectivePolicyResponse = &soq8d
+var ListAccountsWithInvalidEffectivePolicyResponse_Accounts = &sLYM9
+var ListAccountsWithInvalidEffectivePolicyResponse_PolicyType = &sFc9h
+var ListAccountsWithInvalidEffectivePolicyResponse_NextToken = &sBnAt
+
+var ListAWSServiceAccessForOrganizationRequest = &s0Lcn
+var ListAWSServiceAccessForOrganizationRequest_NextToken = &snclp
+var ListAWSServiceAccessForOrganizationRequest_MaxResults = &sgdjw
+
+var ListAWSServiceAccessForOrganizationResponse = &sjDTD
+var ListAWSServiceAccessForOrganizationResponse_EnabledServicePrincipals = &sYk2k
+var ListAWSServiceAccessForOrganizationResponse_NextToken = &sDNKV
+
+var ListChildrenRequest = &sQd9k
+var ListChildrenRequest_ParentId = &sWN94
+var ListChildrenRequest_ChildType = &sjmYJ
+var ListChildrenRequest_NextToken = &sxoT9
+var ListChildrenRequest_MaxResults = &smtb4
+
+var ListChildrenResponse = &sKMvo
+var ListChildrenResponse_Children = &sf0rg
+var ListChildrenResponse_NextToken = &sMnFg
+
+var ListCreateAccountStatusRequest = &snwnp
+var ListCreateAccountStatusRequest_States = &sOjxy
+var ListCreateAccountStatusRequest_NextToken = &sRVWY
+var ListCreateAccountStatusRequest_MaxResults = &sSMmf
+
+var ListCreateAccountStatusResponse = &sWtDN
+var ListCreateAccountStatusResponse_CreateAccountStatuses = &sqxfj
+var ListCreateAccountStatusResponse_NextToken = &snmNp
+
+var ListDelegatedAdministratorsRequest = &sh7hy
+var ListDelegatedAdministratorsRequest_ServicePrincipal = &sxddd
+var ListDelegatedAdministratorsRequest_NextToken = &sGryZ
+var ListDelegatedAdministratorsRequest_MaxResults = &s6G6L
+
+var ListDelegatedAdministratorsResponse = &sp55p
+var ListDelegatedAdministratorsResponse_DelegatedAdministrators = &s1EWi
+var ListDelegatedAdministratorsResponse_NextToken = &sfTEZ
+
+var ListDelegatedServicesForAccountRequest = &sJUfX
+var ListDelegatedServicesForAccountRequest_AccountId = &smfVj
+var ListDelegatedServicesForAccountRequest_NextToken = &sHJ7D
+var ListDelegatedServicesForAccountRequest_MaxResults = &sSAyC
+
+var ListDelegatedServicesForAccountResponse = &sD7Tg
+var ListDelegatedServicesForAccountResponse_DelegatedServices = &stuaO
+var ListDelegatedServicesForAccountResponse_NextToken = &sJi7h
+
+var ListEffectivePolicyValidationErrorsRequest = &skIXX
+var ListEffectivePolicyValidationErrorsRequest_AccountId = &s7MMQ
+var ListEffectivePolicyValidationErrorsRequest_PolicyType = &ssagG
+var ListEffectivePolicyValidationErrorsRequest_NextToken = &sdPvC
+var ListEffectivePolicyValidationErrorsRequest_MaxResults = &sBKy1
+
+var ListEffectivePolicyValidationErrorsResponse = &s9ZrC
+var ListEffectivePolicyValidationErrorsResponse_AccountId = &sBHDk
+var ListEffectivePolicyValidationErrorsResponse_PolicyType = &sV0u8
+var ListEffectivePolicyValidationErrorsResponse_Path = &sUrK6
+var ListEffectivePolicyValidationErrorsResponse_EvaluationTimestamp = &sosbJ
+var ListEffectivePolicyValidationErrorsResponse_NextToken = &sv4u9
+var ListEffectivePolicyValidationErrorsResponse_EffectivePolicyValidationErrors = &skM34
+
+var ListHandshakesForAccountRequest = &sIMNm
+var ListHandshakesForAccountRequest_Filter = &sdVT9
+var ListHandshakesForAccountRequest_NextToken = &skdGq
+var ListHandshakesForAccountRequest_MaxResults = &sCDHs
+
+var ListHandshakesForAccountResponse = &s00XR
+var ListHandshakesForAccountResponse_Handshakes = &s5EzV
+var ListHandshakesForAccountResponse_NextToken = &sVWIr
+
+var ListHandshakesForOrganizationRequest = &sFrA3
+var ListHandshakesForOrganizationRequest_Filter = &sosI6
+var ListHandshakesForOrganizationRequest_NextToken = &sFhpC
+var ListHandshakesForOrganizationRequest_MaxResults = &s1MiN
+
+var ListHandshakesForOrganizationResponse = &smo9V
+var ListHandshakesForOrganizationResponse_Handshakes = &sCT75
+var ListHandshakesForOrganizationResponse_NextToken = &suMDv
+
+var ListInboundResponsibilityTransfersRequest = &sI2GE
+var ListInboundResponsibilityTransfersRequest_Type = &saX1W
+var ListInboundResponsibilityTransfersRequest_Id = &sz3vO
+var ListInboundResponsibilityTransfersRequest_NextToken = &s0DWv
+var ListInboundResponsibilityTransfersRequest_MaxResults = &s55WR
+
+var ListInboundResponsibilityTransfersResponse = &s42oi
+var ListInboundResponsibilityTransfersResponse_ResponsibilityTransfers = &sw6Gh
+var ListInboundResponsibilityTransfersResponse_NextToken = &sfWMP
+
+var ListOrganizationalUnitsForParentRequest = &sEwCD
+var ListOrganizationalUnitsForParentRequest_ParentId = &ssKgR
+var ListOrganizationalUnitsForParentRequest_NextToken = &ssKWq
+var ListOrganizationalUnitsForParentRequest_MaxResults = &sobPL
+
+var ListOrganizationalUnitsForParentResponse = &sygFR
+var ListOrganizationalUnitsForParentResponse_OrganizationalUnits = &sriCW
+var ListOrganizationalUnitsForParentResponse_NextToken = &sIFGa
+
+var ListOutboundResponsibilityTransfersRequest = &sMian
+var ListOutboundResponsibilityTransfersRequest_Type = &sXra1
+var ListOutboundResponsibilityTransfersRequest_NextToken = &s4gpq
+var ListOutboundResponsibilityTransfersRequest_MaxResults = &snolu
+
+var ListOutboundResponsibilityTransfersResponse = &s2Fq1
+var ListOutboundResponsibilityTransfersResponse_ResponsibilityTransfers = &ssERA
+var ListOutboundResponsibilityTransfersResponse_NextToken = &siatq
+
+var ListParentsRequest = &smZWE
+var ListParentsRequest_ChildId = &sgiGU
+var ListParentsRequest_NextToken = &sRJNg
+var ListParentsRequest_MaxResults = &szn8c
+
+var ListParentsResponse = &sg40c
+var ListParentsResponse_Parents = &s8eqX
+var ListParentsResponse_NextToken = &sbwaF
+
+var ListPoliciesForTargetRequest = &s0XtX
+var ListPoliciesForTargetRequest_TargetId = &sXqWM
+var ListPoliciesForTargetRequest_Filter = &s6WZa
+var ListPoliciesForTargetRequest_NextToken = &sPiAK
+var ListPoliciesForTargetRequest_MaxResults = &ssyAO
+
+var ListPoliciesForTargetResponse = &sX5kw
+var ListPoliciesForTargetResponse_Policies = &slh5L
+var ListPoliciesForTargetResponse_NextToken = &sxeNG
+
+var ListPoliciesRequest = &s233X
+var ListPoliciesRequest_Filter = &sRyQn
+var ListPoliciesRequest_NextToken = &st1I9
+var ListPoliciesRequest_MaxResults = &srgXB
+
+var ListPoliciesResponse = &sQmkH
+var ListPoliciesResponse_Policies = &sqbFJ
+var ListPoliciesResponse_NextToken = &sgMZc
+
+var ListRootsRequest = &scFDG
+var ListRootsRequest_NextToken = &sSaCI
+var ListRootsRequest_MaxResults = &som7G
+
+var ListRootsResponse = &s7UJp
+var ListRootsResponse_Roots = &sdF30
+var ListRootsResponse_NextToken = &sfsye
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceId = &sUuCz
+var ListTagsForResourceRequest_NextToken = &sfPPX
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+var ListTagsForResourceResponse_NextToken = &sp5cC
+
+var ListTargetsForPolicyRequest = &sE7uA
+var ListTargetsForPolicyRequest_PolicyId = &ss2K0
+var ListTargetsForPolicyRequest_NextToken = &sIZhM
+var ListTargetsForPolicyRequest_MaxResults = &sfVve
+
+var ListTargetsForPolicyResponse = &szqAo
+var ListTargetsForPolicyResponse_Targets = &syC9G
+var ListTargetsForPolicyResponse_NextToken = &sRZPM
+
+var MoveAccountRequest = &s1XQc
+var MoveAccountRequest_AccountId = &sppcw
+var MoveAccountRequest_SourceParentId = &s2gv6
+var MoveAccountRequest_DestinationParentId = &scGbT
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_Content = &s5wvb
+var PutResourcePolicyRequest_Tags = &sxHig
+
+var PutResourcePolicyResponse = &sV188
+var PutResourcePolicyResponse_ResourcePolicy = &sUyVm
+
+var RegisterDelegatedAdministratorRequest = &swe75
+var RegisterDelegatedAdministratorRequest_AccountId = &so59j
+var RegisterDelegatedAdministratorRequest_ServicePrincipal = &sLaYj
+
+var RemoveAccountFromOrganizationRequest = &syF6L
+var RemoveAccountFromOrganizationRequest_AccountId = &szLul
+
+var ResendOneTimePasscodeRequest = &sGkT6
+var ResendOneTimePasscodeRequest_ResourceId = &sRq24
+
+var ResendOneTimePasscodeResponse = &s5mMC
+var ResendOneTimePasscodeResponse_PasscodesRemaining = &sXDS9
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceId = &swjoR
+var TagResourceRequest_Tags = &seLaW
+
+var TerminateResponsibilityTransferRequest = &sImAH
+var TerminateResponsibilityTransferRequest_Id = &sb3rv
+var TerminateResponsibilityTransferRequest_EndTimestamp = &syWY0
+
+var TerminateResponsibilityTransferResponse = &so6a1
+var TerminateResponsibilityTransferResponse_ResponsibilityTransfer = &sZzRl
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceId = &sOLQg
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateOrganizationalUnitRequest = &sa1fa
+var UpdateOrganizationalUnitRequest_OrganizationalUnitId = &s9L3r
+var UpdateOrganizationalUnitRequest_Name = &synDJ
+
+var UpdateOrganizationalUnitResponse = &saGRy
+var UpdateOrganizationalUnitResponse_OrganizationalUnit = &sfDCp
+
+var UpdatePolicyRequest = &spAs2
+var UpdatePolicyRequest_PolicyId = &sekGY
+var UpdatePolicyRequest_Name = &sbVjh
+var UpdatePolicyRequest_Description = &sXImX
+var UpdatePolicyRequest_Content = &sl1uC
+
+var UpdatePolicyResponse = &sHfPP
+var UpdatePolicyResponse_Policy = &sU5I4
+
+var UpdateResponsibilityTransferRequest = &ssY6L
+var UpdateResponsibilityTransferRequest_Id = &sE5z6
+var UpdateResponsibilityTransferRequest_Name = &s8bhc
+
+var UpdateResponsibilityTransferResponse = &sCFfJ
+var UpdateResponsibilityTransferResponse_ResponsibilityTransfer = &smIPP
+
+var AWSOrganizationsV20161128 = &smithy.ServiceSchema{Schema: &sQmst, Version: "2016-11-28"}

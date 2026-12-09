@@ -7,1112 +7,977 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eApplyPendingMaintenanceAction                                         smithy.SchemaExtensions
-	eCopyClusterSnapshot                                                   smithy.SchemaExtensions
-	eCreateCluster                                                         smithy.SchemaExtensions
-	eCreateClusterSnapshot                                                 smithy.SchemaExtensions
-	eDeleteCluster                                                         smithy.SchemaExtensions
-	eDeleteClusterSnapshot                                                 smithy.SchemaExtensions
-	eGetCluster                                                            smithy.SchemaExtensions
-	eGetClusterSnapshot                                                    smithy.SchemaExtensions
-	eGetPendingMaintenanceAction                                           smithy.SchemaExtensions
-	eListClusters                                                          smithy.SchemaExtensions
-	eListClusterSnapshots                                                  smithy.SchemaExtensions
-	eListPendingMaintenanceActions                                         smithy.SchemaExtensions
-	eListTagsForResource                                                   smithy.SchemaExtensions
-	eRestoreClusterFromSnapshot                                            smithy.SchemaExtensions
-	eStartCluster                                                          smithy.SchemaExtensions
-	eStopCluster                                                           smithy.SchemaExtensions
-	eTagResource                                                           smithy.SchemaExtensions
-	eUntagResource                                                         smithy.SchemaExtensions
-	eUpdateCluster                                                         smithy.SchemaExtensions
-	e_ChimeraDbLionfishServiceLambda                                       smithy.SchemaExtensions
-	eAccessDeniedException                                                 smithy.SchemaExtensions
-	eAccessDeniedException_message                                         smithy.SchemaExtensions
-	e_Arn                                                                  smithy.SchemaExtensions
-	e_Auth                                                                 smithy.SchemaExtensions
-	eCluster                                                               smithy.SchemaExtensions
-	eCluster_clusterName                                                   smithy.SchemaExtensions
-	eCluster_clusterArn                                                    smithy.SchemaExtensions
-	eCluster_status                                                        smithy.SchemaExtensions
-	eCluster_clusterEndpoint                                               smithy.SchemaExtensions
-	eCluster_createTime                                                    smithy.SchemaExtensions
-	eCluster_adminUserName                                                 smithy.SchemaExtensions
-	eCluster_authType                                                      smithy.SchemaExtensions
-	eCluster_shardCapacity                                                 smithy.SchemaExtensions
-	eCluster_shardCount                                                    smithy.SchemaExtensions
-	eCluster_vpcSecurityGroupIds                                           smithy.SchemaExtensions
-	eCluster_subnetIds                                                     smithy.SchemaExtensions
-	eCluster_preferredMaintenanceWindow                                    smithy.SchemaExtensions
-	eCluster_kmsKeyId                                                      smithy.SchemaExtensions
-	eCluster_shards                                                        smithy.SchemaExtensions
-	eCluster_backupRetentionPeriod                                         smithy.SchemaExtensions
-	eCluster_preferredBackupWindow                                         smithy.SchemaExtensions
-	eCluster_shardInstanceCount                                            smithy.SchemaExtensions
-	eClusterInList                                                         smithy.SchemaExtensions
-	eClusterInList_clusterName                                             smithy.SchemaExtensions
-	eClusterInList_clusterArn                                              smithy.SchemaExtensions
-	eClusterInList_status                                                  smithy.SchemaExtensions
-	e_ClusterList                                                          smithy.SchemaExtensions
-	e_ClusterList_member                                                   smithy.SchemaExtensions
-	eClusterSnapshot                                                       smithy.SchemaExtensions
-	eClusterSnapshot_subnetIds                                             smithy.SchemaExtensions
-	eClusterSnapshot_snapshotName                                          smithy.SchemaExtensions
-	eClusterSnapshot_snapshotArn                                           smithy.SchemaExtensions
-	eClusterSnapshot_snapshotCreationTime                                  smithy.SchemaExtensions
-	eClusterSnapshot_clusterArn                                            smithy.SchemaExtensions
-	eClusterSnapshot_clusterCreationTime                                   smithy.SchemaExtensions
-	eClusterSnapshot_status                                                smithy.SchemaExtensions
-	eClusterSnapshot_vpcSecurityGroupIds                                   smithy.SchemaExtensions
-	eClusterSnapshot_adminUserName                                         smithy.SchemaExtensions
-	eClusterSnapshot_kmsKeyId                                              smithy.SchemaExtensions
-	eClusterSnapshot_snapshotType                                          smithy.SchemaExtensions
-	eClusterSnapshotInList                                                 smithy.SchemaExtensions
-	eClusterSnapshotInList_snapshotName                                    smithy.SchemaExtensions
-	eClusterSnapshotInList_snapshotArn                                     smithy.SchemaExtensions
-	eClusterSnapshotInList_clusterArn                                      smithy.SchemaExtensions
-	eClusterSnapshotInList_status                                          smithy.SchemaExtensions
-	eClusterSnapshotInList_snapshotCreationTime                            smithy.SchemaExtensions
-	e_ClusterSnapshotList                                                  smithy.SchemaExtensions
-	e_ClusterSnapshotList_member                                           smithy.SchemaExtensions
-	eConflictException                                                     smithy.SchemaExtensions
-	eConflictException_message                                             smithy.SchemaExtensions
-	eConflictException_resourceId                                          smithy.SchemaExtensions
-	eConflictException_resourceType                                        smithy.SchemaExtensions
-	e_InputString                                                          smithy.SchemaExtensions
-	eInternalServerException                                               smithy.SchemaExtensions
-	eInternalServerException_message                                       smithy.SchemaExtensions
-	e_OptInType                                                            smithy.SchemaExtensions
-	e_PaginationToken                                                      smithy.SchemaExtensions
-	e_Password                                                             smithy.SchemaExtensions
-	ePendingMaintenanceActionDetails                                       smithy.SchemaExtensions
-	ePendingMaintenanceActionDetails_action                                smithy.SchemaExtensions
-	ePendingMaintenanceActionDetails_autoAppliedAfterDate                  smithy.SchemaExtensions
-	ePendingMaintenanceActionDetails_forcedApplyDate                       smithy.SchemaExtensions
-	ePendingMaintenanceActionDetails_optInStatus                           smithy.SchemaExtensions
-	ePendingMaintenanceActionDetails_currentApplyDate                      smithy.SchemaExtensions
-	ePendingMaintenanceActionDetails_description                           smithy.SchemaExtensions
-	e_PendingMaintenanceActionDetailsList                                  smithy.SchemaExtensions
-	e_PendingMaintenanceActionDetailsList_member                           smithy.SchemaExtensions
-	eResourceNotFoundException                                             smithy.SchemaExtensions
-	eResourceNotFoundException_message                                     smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                  smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                                smithy.SchemaExtensions
-	eResourcePendingMaintenanceAction                                      smithy.SchemaExtensions
-	eResourcePendingMaintenanceAction_resourceArn                          smithy.SchemaExtensions
-	eResourcePendingMaintenanceAction_pendingMaintenanceActionDetails      smithy.SchemaExtensions
-	e_ResourcePendingMaintenanceActionList                                 smithy.SchemaExtensions
-	e_ResourcePendingMaintenanceActionList_member                          smithy.SchemaExtensions
-	eServiceQuotaExceededException                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                 smithy.SchemaExtensions
-	eShard                                                                 smithy.SchemaExtensions
-	eShard_shardId                                                         smithy.SchemaExtensions
-	eShard_createTime                                                      smithy.SchemaExtensions
-	eShard_status                                                          smithy.SchemaExtensions
-	e_ShardList                                                            smithy.SchemaExtensions
-	e_ShardList_member                                                     smithy.SchemaExtensions
-	e_SnapshotType                                                         smithy.SchemaExtensions
-	e_Status                                                               smithy.SchemaExtensions
-	e_StringList                                                           smithy.SchemaExtensions
-	e_StringList_member                                                    smithy.SchemaExtensions
-	e_TagKey                                                               smithy.SchemaExtensions
-	e_TagKeyList                                                           smithy.SchemaExtensions
-	e_TagKeyList_member                                                    smithy.SchemaExtensions
-	e_TagMap                                                               smithy.SchemaExtensions
-	e_TagMap_key                                                           smithy.SchemaExtensions
-	e_TagMap_value                                                         smithy.SchemaExtensions
-	e_TagValue                                                             smithy.SchemaExtensions
-	eThrottlingException                                                   smithy.SchemaExtensions
-	eThrottlingException_message                                           smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                                 smithy.SchemaExtensions
-	eValidationException                                                   smithy.SchemaExtensions
-	eValidationException_message                                           smithy.SchemaExtensions
-	eValidationException_reason                                            smithy.SchemaExtensions
-	eValidationException_fieldList                                         smithy.SchemaExtensions
-	eValidationExceptionField                                              smithy.SchemaExtensions
-	eValidationExceptionField_name                                         smithy.SchemaExtensions
-	eValidationExceptionField_message                                      smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                         smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                  smithy.SchemaExtensions
-	e_ValidationExceptionReason                                            smithy.SchemaExtensions
-	eApplyPendingMaintenanceActionInput                                    smithy.SchemaExtensions
-	eApplyPendingMaintenanceActionInput_resourceArn                        smithy.SchemaExtensions
-	eApplyPendingMaintenanceActionInput_applyAction                        smithy.SchemaExtensions
-	eApplyPendingMaintenanceActionInput_optInType                          smithy.SchemaExtensions
-	eApplyPendingMaintenanceActionInput_applyOn                            smithy.SchemaExtensions
-	eApplyPendingMaintenanceActionOutput                                   smithy.SchemaExtensions
-	eApplyPendingMaintenanceActionOutput_resourcePendingMaintenanceAction  smithy.SchemaExtensions
-	eCopyClusterSnapshotInput                                              smithy.SchemaExtensions
-	eCopyClusterSnapshotInput_snapshotArn                                  smithy.SchemaExtensions
-	eCopyClusterSnapshotInput_targetSnapshotName                           smithy.SchemaExtensions
-	eCopyClusterSnapshotInput_kmsKeyId                                     smithy.SchemaExtensions
-	eCopyClusterSnapshotInput_copyTags                                     smithy.SchemaExtensions
-	eCopyClusterSnapshotInput_tags                                         smithy.SchemaExtensions
-	eCopyClusterSnapshotOutput                                             smithy.SchemaExtensions
-	eCopyClusterSnapshotOutput_snapshot                                    smithy.SchemaExtensions
-	eCreateClusterInput                                                    smithy.SchemaExtensions
-	eCreateClusterInput_clusterName                                        smithy.SchemaExtensions
-	eCreateClusterInput_authType                                           smithy.SchemaExtensions
-	eCreateClusterInput_adminUserName                                      smithy.SchemaExtensions
-	eCreateClusterInput_adminUserPassword                                  smithy.SchemaExtensions
-	eCreateClusterInput_shardCapacity                                      smithy.SchemaExtensions
-	eCreateClusterInput_shardCount                                         smithy.SchemaExtensions
-	eCreateClusterInput_vpcSecurityGroupIds                                smithy.SchemaExtensions
-	eCreateClusterInput_subnetIds                                          smithy.SchemaExtensions
-	eCreateClusterInput_kmsKeyId                                           smithy.SchemaExtensions
-	eCreateClusterInput_clientToken                                        smithy.SchemaExtensions
-	eCreateClusterInput_preferredMaintenanceWindow                         smithy.SchemaExtensions
-	eCreateClusterInput_tags                                               smithy.SchemaExtensions
-	eCreateClusterInput_backupRetentionPeriod                              smithy.SchemaExtensions
-	eCreateClusterInput_preferredBackupWindow                              smithy.SchemaExtensions
-	eCreateClusterInput_shardInstanceCount                                 smithy.SchemaExtensions
-	eCreateClusterOutput                                                   smithy.SchemaExtensions
-	eCreateClusterOutput_cluster                                           smithy.SchemaExtensions
-	eCreateClusterSnapshotInput                                            smithy.SchemaExtensions
-	eCreateClusterSnapshotInput_clusterArn                                 smithy.SchemaExtensions
-	eCreateClusterSnapshotInput_snapshotName                               smithy.SchemaExtensions
-	eCreateClusterSnapshotInput_tags                                       smithy.SchemaExtensions
-	eCreateClusterSnapshotOutput                                           smithy.SchemaExtensions
-	eCreateClusterSnapshotOutput_snapshot                                  smithy.SchemaExtensions
-	eDeleteClusterInput                                                    smithy.SchemaExtensions
-	eDeleteClusterInput_clusterArn                                         smithy.SchemaExtensions
-	eDeleteClusterOutput                                                   smithy.SchemaExtensions
-	eDeleteClusterOutput_cluster                                           smithy.SchemaExtensions
-	eDeleteClusterSnapshotInput                                            smithy.SchemaExtensions
-	eDeleteClusterSnapshotInput_snapshotArn                                smithy.SchemaExtensions
-	eDeleteClusterSnapshotOutput                                           smithy.SchemaExtensions
-	eDeleteClusterSnapshotOutput_snapshot                                  smithy.SchemaExtensions
-	eGetClusterInput                                                       smithy.SchemaExtensions
-	eGetClusterInput_clusterArn                                            smithy.SchemaExtensions
-	eGetClusterOutput                                                      smithy.SchemaExtensions
-	eGetClusterOutput_cluster                                              smithy.SchemaExtensions
-	eGetClusterSnapshotInput                                               smithy.SchemaExtensions
-	eGetClusterSnapshotInput_snapshotArn                                   smithy.SchemaExtensions
-	eGetClusterSnapshotOutput                                              smithy.SchemaExtensions
-	eGetClusterSnapshotOutput_snapshot                                     smithy.SchemaExtensions
-	eGetPendingMaintenanceActionInput                                      smithy.SchemaExtensions
-	eGetPendingMaintenanceActionInput_resourceArn                          smithy.SchemaExtensions
-	eGetPendingMaintenanceActionOutput                                     smithy.SchemaExtensions
-	eGetPendingMaintenanceActionOutput_resourcePendingMaintenanceAction    smithy.SchemaExtensions
-	eListClustersInput                                                     smithy.SchemaExtensions
-	eListClustersInput_nextToken                                           smithy.SchemaExtensions
-	eListClustersInput_maxResults                                          smithy.SchemaExtensions
-	eListClusterSnapshotsInput                                             smithy.SchemaExtensions
-	eListClusterSnapshotsInput_clusterArn                                  smithy.SchemaExtensions
-	eListClusterSnapshotsInput_nextToken                                   smithy.SchemaExtensions
-	eListClusterSnapshotsInput_maxResults                                  smithy.SchemaExtensions
-	eListClusterSnapshotsInput_snapshotType                                smithy.SchemaExtensions
-	eListClusterSnapshotsOutput                                            smithy.SchemaExtensions
-	eListClusterSnapshotsOutput_snapshots                                  smithy.SchemaExtensions
-	eListClusterSnapshotsOutput_nextToken                                  smithy.SchemaExtensions
-	eListClustersOutput                                                    smithy.SchemaExtensions
-	eListClustersOutput_clusters                                           smithy.SchemaExtensions
-	eListClustersOutput_nextToken                                          smithy.SchemaExtensions
-	eListPendingMaintenanceActionsInput                                    smithy.SchemaExtensions
-	eListPendingMaintenanceActionsInput_nextToken                          smithy.SchemaExtensions
-	eListPendingMaintenanceActionsInput_maxResults                         smithy.SchemaExtensions
-	eListPendingMaintenanceActionsOutput                                   smithy.SchemaExtensions
-	eListPendingMaintenanceActionsOutput_resourcePendingMaintenanceActions smithy.SchemaExtensions
-	eListPendingMaintenanceActionsOutput_nextToken                         smithy.SchemaExtensions
-	eListTagsForResourceRequest                                            smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                smithy.SchemaExtensions
-	eListTagsForResourceResponse                                           smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                      smithy.SchemaExtensions
-	eRestoreClusterFromSnapshotInput                                       smithy.SchemaExtensions
-	eRestoreClusterFromSnapshotInput_clusterName                           smithy.SchemaExtensions
-	eRestoreClusterFromSnapshotInput_snapshotArn                           smithy.SchemaExtensions
-	eRestoreClusterFromSnapshotInput_vpcSecurityGroupIds                   smithy.SchemaExtensions
-	eRestoreClusterFromSnapshotInput_subnetIds                             smithy.SchemaExtensions
-	eRestoreClusterFromSnapshotInput_kmsKeyId                              smithy.SchemaExtensions
-	eRestoreClusterFromSnapshotInput_tags                                  smithy.SchemaExtensions
-	eRestoreClusterFromSnapshotInput_shardCapacity                         smithy.SchemaExtensions
-	eRestoreClusterFromSnapshotInput_shardInstanceCount                    smithy.SchemaExtensions
-	eRestoreClusterFromSnapshotOutput                                      smithy.SchemaExtensions
-	eRestoreClusterFromSnapshotOutput_cluster                              smithy.SchemaExtensions
-	eStartClusterInput                                                     smithy.SchemaExtensions
-	eStartClusterInput_clusterArn                                          smithy.SchemaExtensions
-	eStartClusterOutput                                                    smithy.SchemaExtensions
-	eStartClusterOutput_cluster                                            smithy.SchemaExtensions
-	eStopClusterInput                                                      smithy.SchemaExtensions
-	eStopClusterInput_clusterArn                                           smithy.SchemaExtensions
-	eStopClusterOutput                                                     smithy.SchemaExtensions
-	eStopClusterOutput_cluster                                             smithy.SchemaExtensions
-	eTagResourceRequest                                                    smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                        smithy.SchemaExtensions
-	eTagResourceRequest_tags                                               smithy.SchemaExtensions
-	eTagResourceResponse                                                   smithy.SchemaExtensions
-	eUntagResourceRequest                                                  smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                      smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                          smithy.SchemaExtensions
-	eUntagResourceResponse                                                 smithy.SchemaExtensions
-	eUpdateClusterInput                                                    smithy.SchemaExtensions
-	eUpdateClusterInput_clusterArn                                         smithy.SchemaExtensions
-	eUpdateClusterInput_authType                                           smithy.SchemaExtensions
-	eUpdateClusterInput_shardCapacity                                      smithy.SchemaExtensions
-	eUpdateClusterInput_shardCount                                         smithy.SchemaExtensions
-	eUpdateClusterInput_vpcSecurityGroupIds                                smithy.SchemaExtensions
-	eUpdateClusterInput_subnetIds                                          smithy.SchemaExtensions
-	eUpdateClusterInput_adminUserPassword                                  smithy.SchemaExtensions
-	eUpdateClusterInput_clientToken                                        smithy.SchemaExtensions
-	eUpdateClusterInput_preferredMaintenanceWindow                         smithy.SchemaExtensions
-	eUpdateClusterInput_backupRetentionPeriod                              smithy.SchemaExtensions
-	eUpdateClusterInput_preferredBackupWindow                              smithy.SchemaExtensions
-	eUpdateClusterInput_shardInstanceCount                                 smithy.SchemaExtensions
-	eUpdateClusterOutput                                                   smithy.SchemaExtensions
-	eUpdateClusterOutput_cluster                                           smithy.SchemaExtensions
+const ns = "com.amazonaws.docdbelastic"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iApplyPendingMaintenanceAction         = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ApplyPendingMaintenanceAction"}
-	iCopyClusterSnapshot                   = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "CopyClusterSnapshot"}
-	iCreateCluster                         = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "CreateCluster"}
-	iCreateClusterSnapshot                 = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "CreateClusterSnapshot"}
-	iDeleteCluster                         = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "DeleteCluster"}
-	iDeleteClusterSnapshot                 = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "DeleteClusterSnapshot"}
-	iGetCluster                            = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "GetCluster"}
-	iGetClusterSnapshot                    = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "GetClusterSnapshot"}
-	iGetPendingMaintenanceAction           = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "GetPendingMaintenanceAction"}
-	iListClusters                          = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ListClusters"}
-	iListClusterSnapshots                  = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ListClusterSnapshots"}
-	iListPendingMaintenanceActions         = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ListPendingMaintenanceActions"}
-	iListTagsForResource                   = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ListTagsForResource"}
-	iRestoreClusterFromSnapshot            = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "RestoreClusterFromSnapshot"}
-	iStartCluster                          = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "StartCluster"}
-	iStopCluster                           = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "StopCluster"}
-	iTagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "TagResource"}
-	iUntagResource                         = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "UntagResource"}
-	iUpdateCluster                         = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "UpdateCluster"}
-	i_ChimeraDbLionfishServiceLambda       = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ChimeraDbLionfishServiceLambda"}
-	iAccessDeniedException                 = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "AccessDeniedException"}
-	i_Arn                                  = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "Arn"}
-	i_Auth                                 = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "Auth"}
-	iCluster                               = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "Cluster"}
-	iClusterInList                         = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ClusterInList"}
-	i_ClusterList                          = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ClusterList"}
-	iClusterSnapshot                       = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ClusterSnapshot"}
-	iClusterSnapshotInList                 = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ClusterSnapshotInList"}
-	i_ClusterSnapshotList                  = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ClusterSnapshotList"}
-	iConflictException                     = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ConflictException"}
-	i_InputString                          = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "InputString"}
-	iInternalServerException               = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "InternalServerException"}
-	i_OptInType                            = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "OptInType"}
-	i_PaginationToken                      = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "PaginationToken"}
-	i_Password                             = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "Password"}
-	iPendingMaintenanceActionDetails       = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "PendingMaintenanceActionDetails"}
-	i_PendingMaintenanceActionDetailsList  = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "PendingMaintenanceActionDetailsList"}
-	iResourceNotFoundException             = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ResourceNotFoundException"}
-	iResourcePendingMaintenanceAction      = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ResourcePendingMaintenanceAction"}
-	i_ResourcePendingMaintenanceActionList = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ResourcePendingMaintenanceActionList"}
-	iServiceQuotaExceededException         = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ServiceQuotaExceededException"}
-	iShard                                 = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "Shard"}
-	i_ShardList                            = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ShardList"}
-	i_SnapshotType                         = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "SnapshotType"}
-	i_Status                               = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "Status"}
-	i_StringList                           = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "StringList"}
-	i_TagKey                               = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "TagKey"}
-	i_TagKeyList                           = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "TagKeyList"}
-	i_TagMap                               = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "TagMap"}
-	i_TagValue                             = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "TagValue"}
-	iThrottlingException                   = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ThrottlingException"}
-	iValidationException                   = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ValidationException"}
-	iValidationExceptionField              = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList         = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ValidationExceptionFieldList"}
-	i_ValidationExceptionReason            = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ValidationExceptionReason"}
-	iApplyPendingMaintenanceActionInput    = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ApplyPendingMaintenanceActionInput"}
-	iApplyPendingMaintenanceActionOutput   = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ApplyPendingMaintenanceActionOutput"}
-	iCopyClusterSnapshotInput              = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "CopyClusterSnapshotInput"}
-	iCopyClusterSnapshotOutput             = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "CopyClusterSnapshotOutput"}
-	iCreateClusterInput                    = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "CreateClusterInput"}
-	iCreateClusterOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "CreateClusterOutput"}
-	iCreateClusterSnapshotInput            = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "CreateClusterSnapshotInput"}
-	iCreateClusterSnapshotOutput           = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "CreateClusterSnapshotOutput"}
-	iDeleteClusterInput                    = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "DeleteClusterInput"}
-	iDeleteClusterOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "DeleteClusterOutput"}
-	iDeleteClusterSnapshotInput            = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "DeleteClusterSnapshotInput"}
-	iDeleteClusterSnapshotOutput           = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "DeleteClusterSnapshotOutput"}
-	iGetClusterInput                       = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "GetClusterInput"}
-	iGetClusterOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "GetClusterOutput"}
-	iGetClusterSnapshotInput               = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "GetClusterSnapshotInput"}
-	iGetClusterSnapshotOutput              = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "GetClusterSnapshotOutput"}
-	iGetPendingMaintenanceActionInput      = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "GetPendingMaintenanceActionInput"}
-	iGetPendingMaintenanceActionOutput     = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "GetPendingMaintenanceActionOutput"}
-	iListClustersInput                     = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ListClustersInput"}
-	iListClusterSnapshotsInput             = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ListClusterSnapshotsInput"}
-	iListClusterSnapshotsOutput            = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ListClusterSnapshotsOutput"}
-	iListClustersOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ListClustersOutput"}
-	iListPendingMaintenanceActionsInput    = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ListPendingMaintenanceActionsInput"}
-	iListPendingMaintenanceActionsOutput   = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ListPendingMaintenanceActionsOutput"}
-	iListTagsForResourceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "ListTagsForResourceResponse"}
-	iRestoreClusterFromSnapshotInput       = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "RestoreClusterFromSnapshotInput"}
-	iRestoreClusterFromSnapshotOutput      = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "RestoreClusterFromSnapshotOutput"}
-	iStartClusterInput                     = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "StartClusterInput"}
-	iStartClusterOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "StartClusterOutput"}
-	iStopClusterInput                      = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "StopClusterInput"}
-	iStopClusterOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "StopClusterOutput"}
-	iTagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "TagResourceRequest"}
-	iTagResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "TagResourceResponse"}
-	iUntagResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "UntagResourceResponse"}
-	iUpdateClusterInput                    = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "UpdateClusterInput"}
-	iUpdateClusterOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.docdbelastic", Name: "UpdateClusterOutput"}
-	pString                                = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var epAsr,
+	egN88,
+	ey86I,
+	e1b3j,
+	ei9AT,
+	effD6,
+	e9Zmw,
+	e03Rc,
+	ed6yb,
+	eJ7zQ,
+	enOWp,
+	evvov,
+	eM9Sf,
+	evArD,
+	eQNFY,
+	e4892,
+	eTF9d,
+	edZFM,
+	eBCUA,
+	etYmz,
+	erhKV, eeVOu,
+	ec9eP,
+	e6d7X,
+	eHpqn, evy36, ewuE5, eN0to, eSF5K, ep7mT, eErAG, eGJxw, e7bVm, eSaFW, eDAUP, e1IBp, elSiH, ePLN4, eXKQ8, eVXNi, evIWs, eSuKa,
+	e64p0, e2prR, eHUDa, ed6SO,
+	ejBpM, e2uNq,
+	eYNmS, eJl3Y, e9SYK, ebBdY, e1yhQ, eCixA, eEC4m, ecDnQ, eGZQT, epfIF, eL9rP, e0QTT,
+	e6Pv4, eJjWF, eQ1lE, eFY4v, eWWwL, eG1BR,
+	ef0ji, eTTEO,
+	erXRE, eXdI4, euFRI, erLQn,
+	ejIls,
+	ew1MU, eFXmQ,
+	euCN8,
+	eMfLZ,
+	ek0cx,
+	eE5AH, ebX7j, eZkFg, e6Pg1, eMkNo, etyVj, e54UI,
+	eyQFj, e1nzW,
+	evunP, ezfzD, eZmpz, eG52Y,
+	ewGJN, emQqa, eQKJj,
+	ekFg3, e9ZmZ,
+	e0a0b, eqpX5,
+	eabN7, e6r17, eJLT3, e6dP3,
+	eLwTr, e2Hx2,
+	ewcr3,
+	eMUhg,
+	e8AwC, eC1Gl,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b, ezMF9,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eRTRn,
+	eESzn, eGOWA, eIFFf, efcwa, eTdZK,
+	eolMA, ek2Gr,
+	eLBoF, e0Bzu, ewSgO, eqYEq, e6OX6, e2h8L,
+	ePRMm, evRb5,
+	eVh5R, eWmLR, eqwIg, eqtf8, ePnSs, e4uc4, eZJ7s, erwqJ, e8zyv, egG5R, ezxcA, ee5lB, eg021, ehFAV, eZmUY, eGXaf,
+	eBaTv, eULEn,
+	eosSQ, eVEFv, eHV6S, eb52f,
+	ewaSq, e8Zyr,
+	eYpeW, eN968,
+	e3u9N, epr7v,
+	eTysH, eZTiL,
+	eeIym, efS5R,
+	eLQBJ, eOq9t,
+	eWpc8, exAmg,
+	ePDM0, e7lhs,
+	eVAbm, eQkGf,
+	eT3WV, eClSB,
+	eoykH, e86UE,
+	eABpe, eLCU8, epVD1,
+	eHyfy, eoZIl, eSMZY, ehPCJ, eb6sk,
+	eMKAu, eFOrs, e7wVx,
+	ecbWH, egCUR, eAyAv,
+	eBUFZ, enD1j, eUCDH,
+	e7rrZ, e2jBK, eJPvg,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	e6EeV, e8tcb, e6msh, eeoIl, ena7s, eBoTC, edbOZ, eQXCl, eqjqZ,
+	ekFSf, eHBaf,
+	e54XN, eJv69,
+	eM9rl, efZgl,
+	eM0N9, e1QKh,
+	eUROt, e1jfw,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eElKd, eUkhK, e7ccE, eWvt4, eF0rx, e1axl, ewEVW, eD2hb, eS4sI, em4SZ, eimpT, eF19P, emhct,
+	e8x6v, ePzCz smithy.SchemaExtensions
+
+var ipAsr = n("ApplyPendingMaintenanceAction")
+var igN88 = n("CopyClusterSnapshot")
+var iy86I = n("CreateCluster")
+var i1b3j = n("CreateClusterSnapshot")
+var ii9AT = n("DeleteCluster")
+var iffD6 = n("DeleteClusterSnapshot")
+var i9Zmw = n("GetCluster")
+var i03Rc = n("GetClusterSnapshot")
+var id6yb = n("GetPendingMaintenanceAction")
+var iJ7zQ = n("ListClusters")
+var inOWp = n("ListClusterSnapshots")
+var ivvov = n("ListPendingMaintenanceActions")
+var iM9Sf = n("ListTagsForResource")
+var ivArD = n("RestoreClusterFromSnapshot")
+var iQNFY = n("StartCluster")
+var i4892 = n("StopCluster")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iBCUA = n("UpdateCluster")
+var itYmz = n("ChimeraDbLionfishServiceLambda")
+var irhKV = n("AccessDeniedException")
+var ic9eP = n("Arn")
+var i6d7X = n("Auth")
+var iHpqn = n("Cluster")
+var i64p0 = n("ClusterInList")
+var ijBpM = n("ClusterList")
+var iYNmS = n("ClusterSnapshot")
+var i6Pv4 = n("ClusterSnapshotInList")
+var if0ji = n("ClusterSnapshotList")
+var irXRE = n("ConflictException")
+var ijIls = n("InputString")
+var iw1MU = n("InternalServerException")
+var iuCN8 = n("OptInType")
+var iMfLZ = n("PaginationToken")
+var ik0cx = n("Password")
+var iE5AH = n("PendingMaintenanceActionDetails")
+var iyQFj = n("PendingMaintenanceActionDetailsList")
+var ivunP = n("ResourceNotFoundException")
+var iwGJN = n("ResourcePendingMaintenanceAction")
+var ikFg3 = n("ResourcePendingMaintenanceActionList")
+var i0a0b = n("ServiceQuotaExceededException")
+var iabN7 = n("Shard")
+var iLwTr = n("ShardList")
+var iwcr3 = n("SnapshotType")
+var iMUhg = n("Status")
+var i8AwC = n("StringList")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iRTRn = n("ValidationExceptionReason")
+var iESzn = n("ApplyPendingMaintenanceActionInput")
+var iolMA = n("ApplyPendingMaintenanceActionOutput")
+var iLBoF = n("CopyClusterSnapshotInput")
+var iPRMm = n("CopyClusterSnapshotOutput")
+var iVh5R = n("CreateClusterInput")
+var iBaTv = n("CreateClusterOutput")
+var iosSQ = n("CreateClusterSnapshotInput")
+var iwaSq = n("CreateClusterSnapshotOutput")
+var iYpeW = n("DeleteClusterInput")
+var i3u9N = n("DeleteClusterOutput")
+var iTysH = n("DeleteClusterSnapshotInput")
+var ieIym = n("DeleteClusterSnapshotOutput")
+var iLQBJ = n("GetClusterInput")
+var iWpc8 = n("GetClusterOutput")
+var iPDM0 = n("GetClusterSnapshotInput")
+var iVAbm = n("GetClusterSnapshotOutput")
+var iT3WV = n("GetPendingMaintenanceActionInput")
+var ioykH = n("GetPendingMaintenanceActionOutput")
+var iABpe = n("ListClustersInput")
+var iHyfy = n("ListClusterSnapshotsInput")
+var iMKAu = n("ListClusterSnapshotsOutput")
+var icbWH = n("ListClustersOutput")
+var iBUFZ = n("ListPendingMaintenanceActionsInput")
+var i7rrZ = n("ListPendingMaintenanceActionsOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i6EeV = n("RestoreClusterFromSnapshotInput")
+var ikFSf = n("RestoreClusterFromSnapshotOutput")
+var i54XN = n("StartClusterInput")
+var iM9rl = n("StartClusterOutput")
+var iM0N9 = n("StopClusterInput")
+var iUROt = n("StopClusterOutput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iElKd = n("UpdateClusterInput")
+var i8x6v = n("UpdateClusterOutput")
+var pString = p("String")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/pending-action",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/cluster-snapshot/{snapshotArn}/copy",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/cluster",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/cluster-snapshot",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/cluster/{clusterArn}",
-	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/cluster-snapshot/{snapshotArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/cluster/{clusterArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/cluster-snapshot/{snapshotArn}",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/cluster-snapshot/{snapshotArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/pending-action/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/clusters",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/cluster-snapshots",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/pending-actions",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/cluster-snapshot/{snapshotArn}/restore",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/cluster/{clusterArn}/start",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/cluster/{clusterArn}/stop",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/cluster/{clusterArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clusterArn"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "snapshotType"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/cluster-snapshot/{snapshotArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/pending-action/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/clusters",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/cluster-snapshots",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/pending-actions",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/cluster-snapshot/{snapshotArn}/restore",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/cluster/{clusterArn}/start",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/cluster/{clusterArn}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/cluster/{clusterArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clusterArn"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "snapshotType"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mCluster = smithy.SchemaMembers{List: []*smithy.Schema{&sCluster_clusterName, &sCluster_clusterArn, &sCluster_status, &sCluster_clusterEndpoint, &sCluster_createTime, &sCluster_adminUserName, &sCluster_authType, &sCluster_shardCapacity, &sCluster_shardCount, &sCluster_vpcSecurityGroupIds, &sCluster_subnetIds, &sCluster_preferredMaintenanceWindow, &sCluster_kmsKeyId, &sCluster_shards, &sCluster_backupRetentionPeriod, &sCluster_preferredBackupWindow, &sCluster_shardInstanceCount}, Hash: &hCluster}
-var mClusterInList = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterInList_clusterName, &sClusterInList_clusterArn, &sClusterInList_status}}
-var m_ClusterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ClusterList_member}}
-var mClusterSnapshot = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterSnapshot_subnetIds, &sClusterSnapshot_snapshotName, &sClusterSnapshot_snapshotArn, &sClusterSnapshot_snapshotCreationTime, &sClusterSnapshot_clusterArn, &sClusterSnapshot_clusterCreationTime, &sClusterSnapshot_status, &sClusterSnapshot_vpcSecurityGroupIds, &sClusterSnapshot_adminUserName, &sClusterSnapshot_kmsKeyId, &sClusterSnapshot_snapshotType}, Hash: &hClusterSnapshot}
-var mClusterSnapshotInList = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterSnapshotInList_snapshotName, &sClusterSnapshotInList_snapshotArn, &sClusterSnapshotInList_clusterArn, &sClusterSnapshotInList_status, &sClusterSnapshotInList_snapshotCreationTime}}
-var m_ClusterSnapshotList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ClusterSnapshotList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mPendingMaintenanceActionDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sPendingMaintenanceActionDetails_action, &sPendingMaintenanceActionDetails_autoAppliedAfterDate, &sPendingMaintenanceActionDetails_forcedApplyDate, &sPendingMaintenanceActionDetails_optInStatus, &sPendingMaintenanceActionDetails_currentApplyDate, &sPendingMaintenanceActionDetails_description}}
-var m_PendingMaintenanceActionDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PendingMaintenanceActionDetailsList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mResourcePendingMaintenanceAction = smithy.SchemaMembers{List: []*smithy.Schema{&sResourcePendingMaintenanceAction_resourceArn, &sResourcePendingMaintenanceAction_pendingMaintenanceActionDetails}}
-var m_ResourcePendingMaintenanceActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourcePendingMaintenanceActionList_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mShard = smithy.SchemaMembers{List: []*smithy.Schema{&sShard_shardId, &sShard_createTime, &sShard_status}}
-var m_ShardList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ShardList_member}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mApplyPendingMaintenanceActionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sApplyPendingMaintenanceActionInput_resourceArn, &sApplyPendingMaintenanceActionInput_applyAction, &sApplyPendingMaintenanceActionInput_optInType, &sApplyPendingMaintenanceActionInput_applyOn}}
-var mApplyPendingMaintenanceActionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sApplyPendingMaintenanceActionOutput_resourcePendingMaintenanceAction}}
-var mCopyClusterSnapshotInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyClusterSnapshotInput_snapshotArn, &sCopyClusterSnapshotInput_targetSnapshotName, &sCopyClusterSnapshotInput_kmsKeyId, &sCopyClusterSnapshotInput_copyTags, &sCopyClusterSnapshotInput_tags}}
-var mCopyClusterSnapshotOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCopyClusterSnapshotOutput_snapshot}}
-var mCreateClusterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateClusterInput_clusterName, &sCreateClusterInput_authType, &sCreateClusterInput_adminUserName, &sCreateClusterInput_adminUserPassword, &sCreateClusterInput_shardCapacity, &sCreateClusterInput_shardCount, &sCreateClusterInput_vpcSecurityGroupIds, &sCreateClusterInput_subnetIds, &sCreateClusterInput_kmsKeyId, &sCreateClusterInput_clientToken, &sCreateClusterInput_preferredMaintenanceWindow, &sCreateClusterInput_tags, &sCreateClusterInput_backupRetentionPeriod, &sCreateClusterInput_preferredBackupWindow, &sCreateClusterInput_shardInstanceCount}, Hash: &hCreateClusterInput}
-var mCreateClusterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateClusterOutput_cluster}}
-var mCreateClusterSnapshotInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateClusterSnapshotInput_clusterArn, &sCreateClusterSnapshotInput_snapshotName, &sCreateClusterSnapshotInput_tags}}
-var mCreateClusterSnapshotOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateClusterSnapshotOutput_snapshot}}
-var mDeleteClusterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteClusterInput_clusterArn}}
-var mDeleteClusterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteClusterOutput_cluster}}
-var mDeleteClusterSnapshotInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteClusterSnapshotInput_snapshotArn}}
-var mDeleteClusterSnapshotOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteClusterSnapshotOutput_snapshot}}
-var mGetClusterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetClusterInput_clusterArn}}
-var mGetClusterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetClusterOutput_cluster}}
-var mGetClusterSnapshotInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetClusterSnapshotInput_snapshotArn}}
-var mGetClusterSnapshotOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetClusterSnapshotOutput_snapshot}}
-var mGetPendingMaintenanceActionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPendingMaintenanceActionInput_resourceArn}}
-var mGetPendingMaintenanceActionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPendingMaintenanceActionOutput_resourcePendingMaintenanceAction}}
-var mListClustersInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListClustersInput_nextToken, &sListClustersInput_maxResults}}
-var mListClusterSnapshotsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListClusterSnapshotsInput_clusterArn, &sListClusterSnapshotsInput_nextToken, &sListClusterSnapshotsInput_maxResults, &sListClusterSnapshotsInput_snapshotType}}
-var mListClusterSnapshotsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListClusterSnapshotsOutput_snapshots, &sListClusterSnapshotsOutput_nextToken}}
-var mListClustersOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListClustersOutput_clusters, &sListClustersOutput_nextToken}}
-var mListPendingMaintenanceActionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPendingMaintenanceActionsInput_nextToken, &sListPendingMaintenanceActionsInput_maxResults}}
-var mListPendingMaintenanceActionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPendingMaintenanceActionsOutput_resourcePendingMaintenanceActions, &sListPendingMaintenanceActionsOutput_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mRestoreClusterFromSnapshotInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreClusterFromSnapshotInput_clusterName, &sRestoreClusterFromSnapshotInput_snapshotArn, &sRestoreClusterFromSnapshotInput_vpcSecurityGroupIds, &sRestoreClusterFromSnapshotInput_subnetIds, &sRestoreClusterFromSnapshotInput_kmsKeyId, &sRestoreClusterFromSnapshotInput_tags, &sRestoreClusterFromSnapshotInput_shardCapacity, &sRestoreClusterFromSnapshotInput_shardInstanceCount}}
-var mRestoreClusterFromSnapshotOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreClusterFromSnapshotOutput_cluster}}
-var mStartClusterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartClusterInput_clusterArn}}
-var mStartClusterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartClusterOutput_cluster}}
-var mStopClusterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopClusterInput_clusterArn}}
-var mStopClusterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopClusterOutput_cluster}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateClusterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateClusterInput_clusterArn, &sUpdateClusterInput_authType, &sUpdateClusterInput_shardCapacity, &sUpdateClusterInput_shardCount, &sUpdateClusterInput_vpcSecurityGroupIds, &sUpdateClusterInput_subnetIds, &sUpdateClusterInput_adminUserPassword, &sUpdateClusterInput_clientToken, &sUpdateClusterInput_preferredMaintenanceWindow, &sUpdateClusterInput_backupRetentionPeriod, &sUpdateClusterInput_preferredBackupWindow, &sUpdateClusterInput_shardInstanceCount}, Hash: &hUpdateClusterInput}
-var mUpdateClusterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateClusterOutput_cluster}}
+var mrhKV = l(&seVOu)
+var mHpqn = lh(&hHpqn, &svy36, &swuE5, &sN0to, &sSF5K, &sp7mT, &sErAG, &sGJxw, &s7bVm, &sSaFW, &sDAUP, &s1IBp, &slSiH, &sPLN4, &sXKQ8, &sVXNi, &svIWs, &sSuKa)
+var m64p0 = l(&s2prR, &sHUDa, &sd6SO)
+var mjBpM = l(&s2uNq)
+var mYNmS = lh(&hYNmS, &sJl3Y, &s9SYK, &sbBdY, &s1yhQ, &sCixA, &sEC4m, &scDnQ, &sGZQT, &spfIF, &sL9rP, &s0QTT)
+var m6Pv4 = l(&sJjWF, &sQ1lE, &sFY4v, &sWWwL, &sG1BR)
+var mf0ji = l(&sTTEO)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mw1MU = l(&sFXmQ)
+var mE5AH = l(&sbX7j, &sZkFg, &s6Pg1, &sMkNo, &styVj, &s54UI)
+var myQFj = l(&s1nzW)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mwGJN = l(&smQqa, &sQKJj)
+var mkFg3 = l(&s9ZmZ)
+var m0a0b = l(&sqpX5)
+var mabN7 = l(&s6r17, &sJLT3, &s6dP3)
+var mLwTr = l(&s2Hx2)
+var m8AwC = l(&sC1Gl)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b, &szMF9)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mESzn = l(&sGOWA, &sIFFf, &sfcwa, &sTdZK)
+var molMA = l(&sk2Gr)
+var mLBoF = l(&s0Bzu, &swSgO, &sqYEq, &s6OX6, &s2h8L)
+var mPRMm = l(&svRb5)
+var mVh5R = lh(&hVh5R, &sWmLR, &sqwIg, &sqtf8, &sPnSs, &s4uc4, &sZJ7s, &srwqJ, &s8zyv, &sgG5R, &szxcA, &se5lB, &sg021, &shFAV, &sZmUY, &sGXaf)
+var mBaTv = l(&sULEn)
+var mosSQ = l(&sVEFv, &sHV6S, &sb52f)
+var mwaSq = l(&s8Zyr)
+var mYpeW = l(&sN968)
+var m3u9N = l(&spr7v)
+var mTysH = l(&sZTiL)
+var meIym = l(&sfS5R)
+var mLQBJ = l(&sOq9t)
+var mWpc8 = l(&sxAmg)
+var mPDM0 = l(&s7lhs)
+var mVAbm = l(&sQkGf)
+var mT3WV = l(&sClSB)
+var moykH = l(&s86UE)
+var mABpe = l(&sLCU8, &spVD1)
+var mHyfy = l(&soZIl, &sSMZY, &shPCJ, &sb6sk)
+var mMKAu = l(&sFOrs, &s7wVx)
+var mcbWH = l(&sgCUR, &sAyAv)
+var mBUFZ = l(&snD1j, &sUCDH)
+var m7rrZ = l(&s2jBK, &sJPvg)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var m6EeV = l(&s8tcb, &s6msh, &seoIl, &sna7s, &sBoTC, &sdbOZ, &sQXCl, &sqjqZ)
+var mkFSf = l(&sHBaf)
+var m54XN = l(&sJv69)
+var mM9rl = l(&sfZgl)
+var mM0N9 = l(&s1QKh)
+var mUROt = l(&s1jfw)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mElKd = lh(&hElKd, &sUkhK, &s7ccE, &sWvt4, &sF0rx, &s1axl, &swEVW, &sD2hb, &sS4sI, &sm4SZ, &simpT, &sF19P, &smhct)
+var m8x6v = l(&sPzCz)
 
-var hCluster = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hHpqn = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	1, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 2, 0, 9, 8, 0, 0, 0, 12, 14, 0, 0, 0, 0,
 	0, 11, 0, 0, 0, 0, 5, 0, 6, 0, 0, 15, 0, 7, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 10, 17, 0, 4, 0,
 }}
-var hClusterSnapshot = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hYNmS = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 7, 0, 4, 2, 0, 6, 0, 0, 5, 0, 0, 1, 0, 0, 0, 0, 0, 11, 0, 0,
 	0, 0, 8, 3, 0, 0, 9, 10,
 }}
-var hCreateClusterInput = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hVh5R = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	12, 5, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 8, 3, 0, 15, 2, 0, 9, 0, 11, 10, 14, 0,
 	6, 0, 0, 13, 1, 7, 0, 0,
 }}
-var hUpdateClusterInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hElKd = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 8, 10, 0, 2, 0, 0, 11, 0, 0, 1, 0, 4, 3, 0, 0, 0, 9, 0, 0, 0, 0, 0,
 	0, 6, 0, 5, 12, 0, 0, 7,
 }}
 
-var sApplyPendingMaintenanceAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplyPendingMaintenanceAction, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eApplyPendingMaintenanceAction})
-var sCopyClusterSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyClusterSnapshot, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCopyClusterSnapshot})
-var sCreateCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCluster, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateCluster})
-var sCreateClusterSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterSnapshot, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateClusterSnapshot})
-var sDeleteCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCluster, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCluster})
-var sDeleteClusterSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterSnapshot, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteClusterSnapshot})
-var sGetCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCluster, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetCluster})
-var sGetClusterSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetClusterSnapshot, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetClusterSnapshot})
-var sGetPendingMaintenanceAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPendingMaintenanceAction, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetPendingMaintenanceAction})
-var sListClusters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClusters, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListClusters})
-var sListClusterSnapshots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClusterSnapshots, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListClusterSnapshots})
-var sListPendingMaintenanceActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPendingMaintenanceActions, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListPendingMaintenanceActions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRestoreClusterFromSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreClusterFromSnapshot, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eRestoreClusterFromSnapshot})
-var sStartCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCluster, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eStartCluster})
-var sStopCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopCluster, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eStopCluster})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCluster, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCluster})
-var s_ChimeraDbLionfishServiceLambda = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChimeraDbLionfishServiceLambda, Type: smithy.ShapeTypeService, Ext: &e_ChimeraDbLionfishServiceLambda})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_Auth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Auth, Type: smithy.ShapeTypeString, Ext: &e_Auth})
-var sCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eCluster})
-var sCluster_clusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCluster_clusterName})
-var sCluster_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCluster_clusterArn})
-var sCluster_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eCluster_status})
-var sCluster_clusterEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterEndpoint", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCluster_clusterEndpoint})
-var sCluster_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCluster_createTime})
-var sCluster_adminUserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminUserName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCluster_adminUserName})
-var sCluster_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &i_Auth, Type: smithy.ShapeTypeString, Ext: &eCluster_authType})
-var sCluster_shardCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shardCapacity", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCluster_shardCapacity})
-var sCluster_shardCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shardCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCluster_shardCount})
-var sCluster_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eCluster_vpcSecurityGroupIds})
-var sCluster_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eCluster_subnetIds})
-var sCluster_preferredMaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredMaintenanceWindow", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCluster_preferredMaintenanceWindow})
-var sCluster_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCluster_kmsKeyId})
-var sCluster_shards = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shards", ID: &i_ShardList, Members: &m_ShardList, Type: smithy.ShapeTypeList, Ext: &eCluster_shards})
-var sCluster_backupRetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backupRetentionPeriod", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCluster_backupRetentionPeriod})
-var sCluster_preferredBackupWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredBackupWindow", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCluster_preferredBackupWindow})
-var sCluster_shardInstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shardInstanceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCluster_shardInstanceCount})
-var sClusterInList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterInList, Members: &mClusterInList, Type: smithy.ShapeTypeStructure, Ext: &eClusterInList})
-var sClusterInList_clusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterInList_clusterName})
-var sClusterInList_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterInList_clusterArn})
-var sClusterInList_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eClusterInList_status})
-var s_ClusterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterList, Members: &m_ClusterList, Type: smithy.ShapeTypeList, Ext: &e_ClusterList})
-var s_ClusterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iClusterInList, Members: &mClusterInList, Type: smithy.ShapeTypeStructure, Ext: &e_ClusterList_member})
-var sClusterSnapshot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterSnapshot, Members: &mClusterSnapshot, Type: smithy.ShapeTypeStructure, Ext: &eClusterSnapshot})
-var sClusterSnapshot_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eClusterSnapshot_subnetIds})
-var sClusterSnapshot_snapshotName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshot_snapshotName})
-var sClusterSnapshot_snapshotArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshot_snapshotArn})
-var sClusterSnapshot_snapshotCreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotCreationTime", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshot_snapshotCreationTime})
-var sClusterSnapshot_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshot_clusterArn})
-var sClusterSnapshot_clusterCreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterCreationTime", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshot_clusterCreationTime})
-var sClusterSnapshot_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshot_status})
-var sClusterSnapshot_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eClusterSnapshot_vpcSecurityGroupIds})
-var sClusterSnapshot_adminUserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminUserName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshot_adminUserName})
-var sClusterSnapshot_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshot_kmsKeyId})
-var sClusterSnapshot_snapshotType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotType", ID: &i_SnapshotType, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshot_snapshotType})
-var sClusterSnapshotInList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterSnapshotInList, Members: &mClusterSnapshotInList, Type: smithy.ShapeTypeStructure, Ext: &eClusterSnapshotInList})
-var sClusterSnapshotInList_snapshotName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshotInList_snapshotName})
-var sClusterSnapshotInList_snapshotArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshotInList_snapshotArn})
-var sClusterSnapshotInList_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshotInList_clusterArn})
-var sClusterSnapshotInList_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshotInList_status})
-var sClusterSnapshotInList_snapshotCreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotCreationTime", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSnapshotInList_snapshotCreationTime})
-var s_ClusterSnapshotList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterSnapshotList, Members: &m_ClusterSnapshotList, Type: smithy.ShapeTypeList, Ext: &e_ClusterSnapshotList})
-var s_ClusterSnapshotList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iClusterSnapshotInList, Members: &mClusterSnapshotInList, Type: smithy.ShapeTypeStructure, Ext: &e_ClusterSnapshotList_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var s_InputString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InputString, Type: smithy.ShapeTypeString, Ext: &e_InputString})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_OptInType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OptInType, Type: smithy.ShapeTypeString, Ext: &e_OptInType})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var s_Password = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Password, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &e_Password})
-var sPendingMaintenanceActionDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPendingMaintenanceActionDetails, Members: &mPendingMaintenanceActionDetails, Type: smithy.ShapeTypeStructure, Ext: &ePendingMaintenanceActionDetails})
-var sPendingMaintenanceActionDetails_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePendingMaintenanceActionDetails_action})
-var sPendingMaintenanceActionDetails_autoAppliedAfterDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoAppliedAfterDate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePendingMaintenanceActionDetails_autoAppliedAfterDate})
-var sPendingMaintenanceActionDetails_forcedApplyDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forcedApplyDate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePendingMaintenanceActionDetails_forcedApplyDate})
-var sPendingMaintenanceActionDetails_optInStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "optInStatus", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePendingMaintenanceActionDetails_optInStatus})
-var sPendingMaintenanceActionDetails_currentApplyDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentApplyDate", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePendingMaintenanceActionDetails_currentApplyDate})
-var sPendingMaintenanceActionDetails_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePendingMaintenanceActionDetails_description})
-var s_PendingMaintenanceActionDetailsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PendingMaintenanceActionDetailsList, Members: &m_PendingMaintenanceActionDetailsList, Type: smithy.ShapeTypeList, Ext: &e_PendingMaintenanceActionDetailsList})
-var s_PendingMaintenanceActionDetailsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPendingMaintenanceActionDetails, Members: &mPendingMaintenanceActionDetails, Type: smithy.ShapeTypeStructure, Ext: &e_PendingMaintenanceActionDetailsList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sResourcePendingMaintenanceAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourcePendingMaintenanceAction, Members: &mResourcePendingMaintenanceAction, Type: smithy.ShapeTypeStructure, Ext: &eResourcePendingMaintenanceAction})
-var sResourcePendingMaintenanceAction_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourcePendingMaintenanceAction_resourceArn})
-var sResourcePendingMaintenanceAction_pendingMaintenanceActionDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pendingMaintenanceActionDetails", ID: &i_PendingMaintenanceActionDetailsList, Members: &m_PendingMaintenanceActionDetailsList, Type: smithy.ShapeTypeList, Ext: &eResourcePendingMaintenanceAction_pendingMaintenanceActionDetails})
-var s_ResourcePendingMaintenanceActionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcePendingMaintenanceActionList, Members: &m_ResourcePendingMaintenanceActionList, Type: smithy.ShapeTypeList, Ext: &e_ResourcePendingMaintenanceActionList})
-var s_ResourcePendingMaintenanceActionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourcePendingMaintenanceAction, Members: &mResourcePendingMaintenanceAction, Type: smithy.ShapeTypeStructure, Ext: &e_ResourcePendingMaintenanceActionList_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sShard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iShard, Members: &mShard, Type: smithy.ShapeTypeStructure, Ext: &eShard})
-var sShard_shardId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shardId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eShard_shardId})
-var sShard_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eShard_createTime})
-var sShard_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &eShard_status})
-var s_ShardList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ShardList, Members: &m_ShardList, Type: smithy.ShapeTypeList, Ext: &e_ShardList})
-var s_ShardList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iShard, Members: &mShard, Type: smithy.ShapeTypeStructure, Ext: &e_ShardList_member})
-var s_SnapshotType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnapshotType, Type: smithy.ShapeTypeString, Ext: &e_SnapshotType})
-var s_Status = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Status, Type: smithy.ShapeTypeString, Ext: &e_Status})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t26, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionReason})
-var sApplyPendingMaintenanceActionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplyPendingMaintenanceActionInput, Members: &mApplyPendingMaintenanceActionInput, Type: smithy.ShapeTypeStructure, Ext: &eApplyPendingMaintenanceActionInput})
-var sApplyPendingMaintenanceActionInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_InputString, Type: smithy.ShapeTypeString, Ext: &eApplyPendingMaintenanceActionInput_resourceArn})
-var sApplyPendingMaintenanceActionInput_applyAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applyAction", ID: &i_InputString, Type: smithy.ShapeTypeString, Ext: &eApplyPendingMaintenanceActionInput_applyAction})
-var sApplyPendingMaintenanceActionInput_optInType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "optInType", ID: &i_OptInType, Type: smithy.ShapeTypeString, Ext: &eApplyPendingMaintenanceActionInput_optInType})
-var sApplyPendingMaintenanceActionInput_applyOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applyOn", ID: &i_InputString, Type: smithy.ShapeTypeString, Ext: &eApplyPendingMaintenanceActionInput_applyOn})
-var sApplyPendingMaintenanceActionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplyPendingMaintenanceActionOutput, Members: &mApplyPendingMaintenanceActionOutput, Type: smithy.ShapeTypeStructure, Ext: &eApplyPendingMaintenanceActionOutput})
-var sApplyPendingMaintenanceActionOutput_resourcePendingMaintenanceAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcePendingMaintenanceAction", ID: &iResourcePendingMaintenanceAction, Members: &mResourcePendingMaintenanceAction, Type: smithy.ShapeTypeStructure, Ext: &eApplyPendingMaintenanceActionOutput_resourcePendingMaintenanceAction})
-var sCopyClusterSnapshotInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyClusterSnapshotInput, Members: &mCopyClusterSnapshotInput, Type: smithy.ShapeTypeStructure, Ext: &eCopyClusterSnapshotInput})
-var sCopyClusterSnapshotInput_snapshotArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotArn", ID: &pString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eCopyClusterSnapshotInput_snapshotArn})
-var sCopyClusterSnapshotInput_targetSnapshotName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetSnapshotName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCopyClusterSnapshotInput_targetSnapshotName})
-var sCopyClusterSnapshotInput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCopyClusterSnapshotInput_kmsKeyId})
-var sCopyClusterSnapshotInput_copyTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "copyTags", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCopyClusterSnapshotInput_copyTags})
-var sCopyClusterSnapshotInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCopyClusterSnapshotInput_tags})
-var sCopyClusterSnapshotOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCopyClusterSnapshotOutput, Members: &mCopyClusterSnapshotOutput, Type: smithy.ShapeTypeStructure, Ext: &eCopyClusterSnapshotOutput})
-var sCopyClusterSnapshotOutput_snapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshot", ID: &iClusterSnapshot, Members: &mClusterSnapshot, Type: smithy.ShapeTypeStructure, Ext: &eCopyClusterSnapshotOutput_snapshot})
-var sCreateClusterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterInput, Members: &mCreateClusterInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterInput})
-var sCreateClusterInput_clusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateClusterInput_clusterName})
-var sCreateClusterInput_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &i_Auth, Type: smithy.ShapeTypeString, Ext: &eCreateClusterInput_authType})
-var sCreateClusterInput_adminUserName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminUserName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateClusterInput_adminUserName})
-var sCreateClusterInput_adminUserPassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminUserPassword", ID: &i_Password, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCreateClusterInput_adminUserPassword})
-var sCreateClusterInput_shardCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shardCapacity", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateClusterInput_shardCapacity})
-var sCreateClusterInput_shardCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shardCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateClusterInput_shardCount})
-var sCreateClusterInput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eCreateClusterInput_vpcSecurityGroupIds})
-var sCreateClusterInput_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eCreateClusterInput_subnetIds})
-var sCreateClusterInput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateClusterInput_kmsKeyId})
-var sCreateClusterInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateClusterInput_clientToken})
-var sCreateClusterInput_preferredMaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredMaintenanceWindow", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateClusterInput_preferredMaintenanceWindow})
-var sCreateClusterInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateClusterInput_tags})
-var sCreateClusterInput_backupRetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backupRetentionPeriod", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateClusterInput_backupRetentionPeriod})
-var sCreateClusterInput_preferredBackupWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredBackupWindow", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateClusterInput_preferredBackupWindow})
-var sCreateClusterInput_shardInstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shardInstanceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateClusterInput_shardInstanceCount})
-var sCreateClusterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterOutput, Members: &mCreateClusterOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterOutput})
-var sCreateClusterOutput_cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterOutput_cluster})
-var sCreateClusterSnapshotInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterSnapshotInput, Members: &mCreateClusterSnapshotInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterSnapshotInput})
-var sCreateClusterSnapshotInput_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateClusterSnapshotInput_clusterArn})
-var sCreateClusterSnapshotInput_snapshotName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateClusterSnapshotInput_snapshotName})
-var sCreateClusterSnapshotInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateClusterSnapshotInput_tags})
-var sCreateClusterSnapshotOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterSnapshotOutput, Members: &mCreateClusterSnapshotOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterSnapshotOutput})
-var sCreateClusterSnapshotOutput_snapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshot", ID: &iClusterSnapshot, Members: &mClusterSnapshot, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterSnapshotOutput_snapshot})
-var sDeleteClusterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterInput, Members: &mDeleteClusterInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterInput})
-var sDeleteClusterInput_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &pString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eDeleteClusterInput_clusterArn})
-var sDeleteClusterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterOutput, Members: &mDeleteClusterOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterOutput})
-var sDeleteClusterOutput_cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterOutput_cluster})
-var sDeleteClusterSnapshotInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterSnapshotInput, Members: &mDeleteClusterSnapshotInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterSnapshotInput})
-var sDeleteClusterSnapshotInput_snapshotArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotArn", ID: &pString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eDeleteClusterSnapshotInput_snapshotArn})
-var sDeleteClusterSnapshotOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterSnapshotOutput, Members: &mDeleteClusterSnapshotOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterSnapshotOutput})
-var sDeleteClusterSnapshotOutput_snapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshot", ID: &iClusterSnapshot, Members: &mClusterSnapshot, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterSnapshotOutput_snapshot})
-var sGetClusterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetClusterInput, Members: &mGetClusterInput, Type: smithy.ShapeTypeStructure, Ext: &eGetClusterInput})
-var sGetClusterInput_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &pString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eGetClusterInput_clusterArn})
-var sGetClusterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetClusterOutput, Members: &mGetClusterOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetClusterOutput})
-var sGetClusterOutput_cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eGetClusterOutput_cluster})
-var sGetClusterSnapshotInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetClusterSnapshotInput, Members: &mGetClusterSnapshotInput, Type: smithy.ShapeTypeStructure, Ext: &eGetClusterSnapshotInput})
-var sGetClusterSnapshotInput_snapshotArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotArn", ID: &pString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eGetClusterSnapshotInput_snapshotArn})
-var sGetClusterSnapshotOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetClusterSnapshotOutput, Members: &mGetClusterSnapshotOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetClusterSnapshotOutput})
-var sGetClusterSnapshotOutput_snapshot = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshot", ID: &iClusterSnapshot, Members: &mClusterSnapshot, Type: smithy.ShapeTypeStructure, Ext: &eGetClusterSnapshotOutput_snapshot})
-var sGetPendingMaintenanceActionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPendingMaintenanceActionInput, Members: &mGetPendingMaintenanceActionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetPendingMaintenanceActionInput})
-var sGetPendingMaintenanceActionInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_InputString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eGetPendingMaintenanceActionInput_resourceArn})
-var sGetPendingMaintenanceActionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPendingMaintenanceActionOutput, Members: &mGetPendingMaintenanceActionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetPendingMaintenanceActionOutput})
-var sGetPendingMaintenanceActionOutput_resourcePendingMaintenanceAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcePendingMaintenanceAction", ID: &iResourcePendingMaintenanceAction, Members: &mResourcePendingMaintenanceAction, Type: smithy.ShapeTypeStructure, Ext: &eGetPendingMaintenanceActionOutput_resourcePendingMaintenanceAction})
-var sListClustersInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClustersInput, Members: &mListClustersInput, Type: smithy.ShapeTypeStructure, Ext: &eListClustersInput})
-var sListClustersInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eListClustersInput_nextToken})
-var sListClustersInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t31, Type: smithy.ShapeTypeInteger, Ext: &eListClustersInput_maxResults})
-var sListClusterSnapshotsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClusterSnapshotsInput, Members: &mListClusterSnapshotsInput, Type: smithy.ShapeTypeStructure, Ext: &eListClusterSnapshotsInput})
-var sListClusterSnapshotsInput_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &pString, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eListClusterSnapshotsInput_clusterArn})
-var sListClusterSnapshotsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eListClusterSnapshotsInput_nextToken})
-var sListClusterSnapshotsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t31, Type: smithy.ShapeTypeInteger, Ext: &eListClusterSnapshotsInput_maxResults})
-var sListClusterSnapshotsInput_snapshotType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotType", ID: &pString, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListClusterSnapshotsInput_snapshotType})
-var sListClusterSnapshotsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClusterSnapshotsOutput, Members: &mListClusterSnapshotsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListClusterSnapshotsOutput})
-var sListClusterSnapshotsOutput_snapshots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshots", ID: &i_ClusterSnapshotList, Members: &m_ClusterSnapshotList, Type: smithy.ShapeTypeList, Ext: &eListClusterSnapshotsOutput_snapshots})
-var sListClusterSnapshotsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListClusterSnapshotsOutput_nextToken})
-var sListClustersOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClustersOutput, Members: &mListClustersOutput, Type: smithy.ShapeTypeStructure, Ext: &eListClustersOutput})
-var sListClustersOutput_clusters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusters", ID: &i_ClusterList, Members: &m_ClusterList, Type: smithy.ShapeTypeList, Ext: &eListClustersOutput_clusters})
-var sListClustersOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListClustersOutput_nextToken})
-var sListPendingMaintenanceActionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPendingMaintenanceActionsInput, Members: &mListPendingMaintenanceActionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListPendingMaintenanceActionsInput})
-var sListPendingMaintenanceActionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eListPendingMaintenanceActionsInput_nextToken})
-var sListPendingMaintenanceActionsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t31, Type: smithy.ShapeTypeInteger, Ext: &eListPendingMaintenanceActionsInput_maxResults})
-var sListPendingMaintenanceActionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPendingMaintenanceActionsOutput, Members: &mListPendingMaintenanceActionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListPendingMaintenanceActionsOutput})
-var sListPendingMaintenanceActionsOutput_resourcePendingMaintenanceActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcePendingMaintenanceActions", ID: &i_ResourcePendingMaintenanceActionList, Members: &m_ResourcePendingMaintenanceActionList, Type: smithy.ShapeTypeList, Ext: &eListPendingMaintenanceActionsOutput_resourcePendingMaintenanceActions})
-var sListPendingMaintenanceActionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPendingMaintenanceActionsOutput_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sRestoreClusterFromSnapshotInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreClusterFromSnapshotInput, Members: &mRestoreClusterFromSnapshotInput, Type: smithy.ShapeTypeStructure, Ext: &eRestoreClusterFromSnapshotInput})
-var sRestoreClusterFromSnapshotInput_clusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRestoreClusterFromSnapshotInput_clusterName})
-var sRestoreClusterFromSnapshotInput_snapshotArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snapshotArn", ID: &pString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eRestoreClusterFromSnapshotInput_snapshotArn})
-var sRestoreClusterFromSnapshotInput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eRestoreClusterFromSnapshotInput_vpcSecurityGroupIds})
-var sRestoreClusterFromSnapshotInput_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eRestoreClusterFromSnapshotInput_subnetIds})
-var sRestoreClusterFromSnapshotInput_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRestoreClusterFromSnapshotInput_kmsKeyId})
-var sRestoreClusterFromSnapshotInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eRestoreClusterFromSnapshotInput_tags})
-var sRestoreClusterFromSnapshotInput_shardCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shardCapacity", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRestoreClusterFromSnapshotInput_shardCapacity})
-var sRestoreClusterFromSnapshotInput_shardInstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shardInstanceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRestoreClusterFromSnapshotInput_shardInstanceCount})
-var sRestoreClusterFromSnapshotOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreClusterFromSnapshotOutput, Members: &mRestoreClusterFromSnapshotOutput, Type: smithy.ShapeTypeStructure, Ext: &eRestoreClusterFromSnapshotOutput})
-var sRestoreClusterFromSnapshotOutput_cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eRestoreClusterFromSnapshotOutput_cluster})
-var sStartClusterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartClusterInput, Members: &mStartClusterInput, Type: smithy.ShapeTypeStructure, Ext: &eStartClusterInput})
-var sStartClusterInput_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &pString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eStartClusterInput_clusterArn})
-var sStartClusterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartClusterOutput, Members: &mStartClusterOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartClusterOutput})
-var sStartClusterOutput_cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eStartClusterOutput_cluster})
-var sStopClusterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopClusterInput, Members: &mStopClusterInput, Type: smithy.ShapeTypeStructure, Ext: &eStopClusterInput})
-var sStopClusterInput_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &pString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eStopClusterInput_clusterArn})
-var sStopClusterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopClusterOutput, Members: &mStopClusterOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopClusterOutput})
-var sStopClusterOutput_cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eStopClusterOutput_cluster})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t34, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateClusterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateClusterInput, Members: &mUpdateClusterInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterInput})
-var sUpdateClusterInput_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &pString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterInput_clusterArn})
-var sUpdateClusterInput_authType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authType", ID: &i_Auth, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterInput_authType})
-var sUpdateClusterInput_shardCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shardCapacity", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateClusterInput_shardCapacity})
-var sUpdateClusterInput_shardCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shardCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateClusterInput_shardCount})
-var sUpdateClusterInput_vpcSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcSecurityGroupIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eUpdateClusterInput_vpcSecurityGroupIds})
-var sUpdateClusterInput_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eUpdateClusterInput_subnetIds})
-var sUpdateClusterInput_adminUserPassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adminUserPassword", ID: &i_Password, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterInput_adminUserPassword})
-var sUpdateClusterInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterInput_clientToken})
-var sUpdateClusterInput_preferredMaintenanceWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredMaintenanceWindow", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterInput_preferredMaintenanceWindow})
-var sUpdateClusterInput_backupRetentionPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "backupRetentionPeriod", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateClusterInput_backupRetentionPeriod})
-var sUpdateClusterInput_preferredBackupWindow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredBackupWindow", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterInput_preferredBackupWindow})
-var sUpdateClusterInput_shardInstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shardInstanceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateClusterInput_shardInstanceCount})
-var sUpdateClusterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateClusterOutput, Members: &mUpdateClusterOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterOutput})
-var sUpdateClusterOutput_cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterOutput_cluster})
-
-var ApplyPendingMaintenanceAction = &sApplyPendingMaintenanceAction
-
-var CopyClusterSnapshot = &sCopyClusterSnapshot
-
-var CreateCluster = &sCreateCluster
-
-var CreateClusterSnapshot = &sCreateClusterSnapshot
-
-var DeleteCluster = &sDeleteCluster
-
-var DeleteClusterSnapshot = &sDeleteClusterSnapshot
-
-var GetCluster = &sGetCluster
-
-var GetClusterSnapshot = &sGetClusterSnapshot
-
-var GetPendingMaintenanceAction = &sGetPendingMaintenanceAction
-
-var ListClusters = &sListClusters
-
-var ListClusterSnapshots = &sListClusterSnapshots
-
-var ListPendingMaintenanceActions = &sListPendingMaintenanceActions
-
-var ListTagsForResource = &sListTagsForResource
-
-var RestoreClusterFromSnapshot = &sRestoreClusterFromSnapshot
-
-var StartCluster = &sStartCluster
-
-var StopCluster = &sStopCluster
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateCluster = &sUpdateCluster
-
-var _ChimeraDbLionfishServiceLambda = &s_ChimeraDbLionfishServiceLambda
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _Arn = &s_Arn
-
-var _Auth = &s_Auth
-
-var Cluster = &sCluster
-var Cluster_clusterName = &sCluster_clusterName
-var Cluster_clusterArn = &sCluster_clusterArn
-var Cluster_status = &sCluster_status
-var Cluster_clusterEndpoint = &sCluster_clusterEndpoint
-var Cluster_createTime = &sCluster_createTime
-var Cluster_adminUserName = &sCluster_adminUserName
-var Cluster_authType = &sCluster_authType
-var Cluster_shardCapacity = &sCluster_shardCapacity
-var Cluster_shardCount = &sCluster_shardCount
-var Cluster_vpcSecurityGroupIds = &sCluster_vpcSecurityGroupIds
-var Cluster_subnetIds = &sCluster_subnetIds
-var Cluster_preferredMaintenanceWindow = &sCluster_preferredMaintenanceWindow
-var Cluster_kmsKeyId = &sCluster_kmsKeyId
-var Cluster_shards = &sCluster_shards
-var Cluster_backupRetentionPeriod = &sCluster_backupRetentionPeriod
-var Cluster_preferredBackupWindow = &sCluster_preferredBackupWindow
-var Cluster_shardInstanceCount = &sCluster_shardInstanceCount
-
-var ClusterInList = &sClusterInList
-var ClusterInList_clusterName = &sClusterInList_clusterName
-var ClusterInList_clusterArn = &sClusterInList_clusterArn
-var ClusterInList_status = &sClusterInList_status
-
-var _ClusterList = &s_ClusterList
-var _ClusterList_member = &s_ClusterList_member
-
-var ClusterSnapshot = &sClusterSnapshot
-var ClusterSnapshot_subnetIds = &sClusterSnapshot_subnetIds
-var ClusterSnapshot_snapshotName = &sClusterSnapshot_snapshotName
-var ClusterSnapshot_snapshotArn = &sClusterSnapshot_snapshotArn
-var ClusterSnapshot_snapshotCreationTime = &sClusterSnapshot_snapshotCreationTime
-var ClusterSnapshot_clusterArn = &sClusterSnapshot_clusterArn
-var ClusterSnapshot_clusterCreationTime = &sClusterSnapshot_clusterCreationTime
-var ClusterSnapshot_status = &sClusterSnapshot_status
-var ClusterSnapshot_vpcSecurityGroupIds = &sClusterSnapshot_vpcSecurityGroupIds
-var ClusterSnapshot_adminUserName = &sClusterSnapshot_adminUserName
-var ClusterSnapshot_kmsKeyId = &sClusterSnapshot_kmsKeyId
-var ClusterSnapshot_snapshotType = &sClusterSnapshot_snapshotType
-
-var ClusterSnapshotInList = &sClusterSnapshotInList
-var ClusterSnapshotInList_snapshotName = &sClusterSnapshotInList_snapshotName
-var ClusterSnapshotInList_snapshotArn = &sClusterSnapshotInList_snapshotArn
-var ClusterSnapshotInList_clusterArn = &sClusterSnapshotInList_clusterArn
-var ClusterSnapshotInList_status = &sClusterSnapshotInList_status
-var ClusterSnapshotInList_snapshotCreationTime = &sClusterSnapshotInList_snapshotCreationTime
-
-var _ClusterSnapshotList = &s_ClusterSnapshotList
-var _ClusterSnapshotList_member = &s_ClusterSnapshotList_member
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var _InputString = &s_InputString
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _OptInType = &s_OptInType
-
-var _PaginationToken = &s_PaginationToken
-
-var _Password = &s_Password
-
-var PendingMaintenanceActionDetails = &sPendingMaintenanceActionDetails
-var PendingMaintenanceActionDetails_action = &sPendingMaintenanceActionDetails_action
-var PendingMaintenanceActionDetails_autoAppliedAfterDate = &sPendingMaintenanceActionDetails_autoAppliedAfterDate
-var PendingMaintenanceActionDetails_forcedApplyDate = &sPendingMaintenanceActionDetails_forcedApplyDate
-var PendingMaintenanceActionDetails_optInStatus = &sPendingMaintenanceActionDetails_optInStatus
-var PendingMaintenanceActionDetails_currentApplyDate = &sPendingMaintenanceActionDetails_currentApplyDate
-var PendingMaintenanceActionDetails_description = &sPendingMaintenanceActionDetails_description
-
-var _PendingMaintenanceActionDetailsList = &s_PendingMaintenanceActionDetailsList
-var _PendingMaintenanceActionDetailsList_member = &s_PendingMaintenanceActionDetailsList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var ResourcePendingMaintenanceAction = &sResourcePendingMaintenanceAction
-var ResourcePendingMaintenanceAction_resourceArn = &sResourcePendingMaintenanceAction_resourceArn
-var ResourcePendingMaintenanceAction_pendingMaintenanceActionDetails = &sResourcePendingMaintenanceAction_pendingMaintenanceActionDetails
-
-var _ResourcePendingMaintenanceActionList = &s_ResourcePendingMaintenanceActionList
-var _ResourcePendingMaintenanceActionList_member = &s_ResourcePendingMaintenanceActionList_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var Shard = &sShard
-var Shard_shardId = &sShard_shardId
-var Shard_createTime = &sShard_createTime
-var Shard_status = &sShard_status
-
-var _ShardList = &s_ShardList
-var _ShardList_member = &s_ShardList_member
-
-var _SnapshotType = &s_SnapshotType
-
-var _Status = &s_Status
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidationExceptionReason = &s_ValidationExceptionReason
-
-var ApplyPendingMaintenanceActionInput = &sApplyPendingMaintenanceActionInput
-var ApplyPendingMaintenanceActionInput_resourceArn = &sApplyPendingMaintenanceActionInput_resourceArn
-var ApplyPendingMaintenanceActionInput_applyAction = &sApplyPendingMaintenanceActionInput_applyAction
-var ApplyPendingMaintenanceActionInput_optInType = &sApplyPendingMaintenanceActionInput_optInType
-var ApplyPendingMaintenanceActionInput_applyOn = &sApplyPendingMaintenanceActionInput_applyOn
-
-var ApplyPendingMaintenanceActionOutput = &sApplyPendingMaintenanceActionOutput
-var ApplyPendingMaintenanceActionOutput_resourcePendingMaintenanceAction = &sApplyPendingMaintenanceActionOutput_resourcePendingMaintenanceAction
-
-var CopyClusterSnapshotInput = &sCopyClusterSnapshotInput
-var CopyClusterSnapshotInput_snapshotArn = &sCopyClusterSnapshotInput_snapshotArn
-var CopyClusterSnapshotInput_targetSnapshotName = &sCopyClusterSnapshotInput_targetSnapshotName
-var CopyClusterSnapshotInput_kmsKeyId = &sCopyClusterSnapshotInput_kmsKeyId
-var CopyClusterSnapshotInput_copyTags = &sCopyClusterSnapshotInput_copyTags
-var CopyClusterSnapshotInput_tags = &sCopyClusterSnapshotInput_tags
-
-var CopyClusterSnapshotOutput = &sCopyClusterSnapshotOutput
-var CopyClusterSnapshotOutput_snapshot = &sCopyClusterSnapshotOutput_snapshot
-
-var CreateClusterInput = &sCreateClusterInput
-var CreateClusterInput_clusterName = &sCreateClusterInput_clusterName
-var CreateClusterInput_authType = &sCreateClusterInput_authType
-var CreateClusterInput_adminUserName = &sCreateClusterInput_adminUserName
-var CreateClusterInput_adminUserPassword = &sCreateClusterInput_adminUserPassword
-var CreateClusterInput_shardCapacity = &sCreateClusterInput_shardCapacity
-var CreateClusterInput_shardCount = &sCreateClusterInput_shardCount
-var CreateClusterInput_vpcSecurityGroupIds = &sCreateClusterInput_vpcSecurityGroupIds
-var CreateClusterInput_subnetIds = &sCreateClusterInput_subnetIds
-var CreateClusterInput_kmsKeyId = &sCreateClusterInput_kmsKeyId
-var CreateClusterInput_clientToken = &sCreateClusterInput_clientToken
-var CreateClusterInput_preferredMaintenanceWindow = &sCreateClusterInput_preferredMaintenanceWindow
-var CreateClusterInput_tags = &sCreateClusterInput_tags
-var CreateClusterInput_backupRetentionPeriod = &sCreateClusterInput_backupRetentionPeriod
-var CreateClusterInput_preferredBackupWindow = &sCreateClusterInput_preferredBackupWindow
-var CreateClusterInput_shardInstanceCount = &sCreateClusterInput_shardInstanceCount
-
-var CreateClusterOutput = &sCreateClusterOutput
-var CreateClusterOutput_cluster = &sCreateClusterOutput_cluster
-
-var CreateClusterSnapshotInput = &sCreateClusterSnapshotInput
-var CreateClusterSnapshotInput_clusterArn = &sCreateClusterSnapshotInput_clusterArn
-var CreateClusterSnapshotInput_snapshotName = &sCreateClusterSnapshotInput_snapshotName
-var CreateClusterSnapshotInput_tags = &sCreateClusterSnapshotInput_tags
-
-var CreateClusterSnapshotOutput = &sCreateClusterSnapshotOutput
-var CreateClusterSnapshotOutput_snapshot = &sCreateClusterSnapshotOutput_snapshot
-
-var DeleteClusterInput = &sDeleteClusterInput
-var DeleteClusterInput_clusterArn = &sDeleteClusterInput_clusterArn
-
-var DeleteClusterOutput = &sDeleteClusterOutput
-var DeleteClusterOutput_cluster = &sDeleteClusterOutput_cluster
-
-var DeleteClusterSnapshotInput = &sDeleteClusterSnapshotInput
-var DeleteClusterSnapshotInput_snapshotArn = &sDeleteClusterSnapshotInput_snapshotArn
-
-var DeleteClusterSnapshotOutput = &sDeleteClusterSnapshotOutput
-var DeleteClusterSnapshotOutput_snapshot = &sDeleteClusterSnapshotOutput_snapshot
-
-var GetClusterInput = &sGetClusterInput
-var GetClusterInput_clusterArn = &sGetClusterInput_clusterArn
-
-var GetClusterOutput = &sGetClusterOutput
-var GetClusterOutput_cluster = &sGetClusterOutput_cluster
-
-var GetClusterSnapshotInput = &sGetClusterSnapshotInput
-var GetClusterSnapshotInput_snapshotArn = &sGetClusterSnapshotInput_snapshotArn
-
-var GetClusterSnapshotOutput = &sGetClusterSnapshotOutput
-var GetClusterSnapshotOutput_snapshot = &sGetClusterSnapshotOutput_snapshot
-
-var GetPendingMaintenanceActionInput = &sGetPendingMaintenanceActionInput
-var GetPendingMaintenanceActionInput_resourceArn = &sGetPendingMaintenanceActionInput_resourceArn
-
-var GetPendingMaintenanceActionOutput = &sGetPendingMaintenanceActionOutput
-var GetPendingMaintenanceActionOutput_resourcePendingMaintenanceAction = &sGetPendingMaintenanceActionOutput_resourcePendingMaintenanceAction
-
-var ListClustersInput = &sListClustersInput
-var ListClustersInput_nextToken = &sListClustersInput_nextToken
-var ListClustersInput_maxResults = &sListClustersInput_maxResults
-
-var ListClusterSnapshotsInput = &sListClusterSnapshotsInput
-var ListClusterSnapshotsInput_clusterArn = &sListClusterSnapshotsInput_clusterArn
-var ListClusterSnapshotsInput_nextToken = &sListClusterSnapshotsInput_nextToken
-var ListClusterSnapshotsInput_maxResults = &sListClusterSnapshotsInput_maxResults
-var ListClusterSnapshotsInput_snapshotType = &sListClusterSnapshotsInput_snapshotType
-
-var ListClusterSnapshotsOutput = &sListClusterSnapshotsOutput
-var ListClusterSnapshotsOutput_snapshots = &sListClusterSnapshotsOutput_snapshots
-var ListClusterSnapshotsOutput_nextToken = &sListClusterSnapshotsOutput_nextToken
-
-var ListClustersOutput = &sListClustersOutput
-var ListClustersOutput_clusters = &sListClustersOutput_clusters
-var ListClustersOutput_nextToken = &sListClustersOutput_nextToken
-
-var ListPendingMaintenanceActionsInput = &sListPendingMaintenanceActionsInput
-var ListPendingMaintenanceActionsInput_nextToken = &sListPendingMaintenanceActionsInput_nextToken
-var ListPendingMaintenanceActionsInput_maxResults = &sListPendingMaintenanceActionsInput_maxResults
-
-var ListPendingMaintenanceActionsOutput = &sListPendingMaintenanceActionsOutput
-var ListPendingMaintenanceActionsOutput_resourcePendingMaintenanceActions = &sListPendingMaintenanceActionsOutput_resourcePendingMaintenanceActions
-var ListPendingMaintenanceActionsOutput_nextToken = &sListPendingMaintenanceActionsOutput_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var RestoreClusterFromSnapshotInput = &sRestoreClusterFromSnapshotInput
-var RestoreClusterFromSnapshotInput_clusterName = &sRestoreClusterFromSnapshotInput_clusterName
-var RestoreClusterFromSnapshotInput_snapshotArn = &sRestoreClusterFromSnapshotInput_snapshotArn
-var RestoreClusterFromSnapshotInput_vpcSecurityGroupIds = &sRestoreClusterFromSnapshotInput_vpcSecurityGroupIds
-var RestoreClusterFromSnapshotInput_subnetIds = &sRestoreClusterFromSnapshotInput_subnetIds
-var RestoreClusterFromSnapshotInput_kmsKeyId = &sRestoreClusterFromSnapshotInput_kmsKeyId
-var RestoreClusterFromSnapshotInput_tags = &sRestoreClusterFromSnapshotInput_tags
-var RestoreClusterFromSnapshotInput_shardCapacity = &sRestoreClusterFromSnapshotInput_shardCapacity
-var RestoreClusterFromSnapshotInput_shardInstanceCount = &sRestoreClusterFromSnapshotInput_shardInstanceCount
-
-var RestoreClusterFromSnapshotOutput = &sRestoreClusterFromSnapshotOutput
-var RestoreClusterFromSnapshotOutput_cluster = &sRestoreClusterFromSnapshotOutput_cluster
-
-var StartClusterInput = &sStartClusterInput
-var StartClusterInput_clusterArn = &sStartClusterInput_clusterArn
-
-var StartClusterOutput = &sStartClusterOutput
-var StartClusterOutput_cluster = &sStartClusterOutput_cluster
-
-var StopClusterInput = &sStopClusterInput
-var StopClusterInput_clusterArn = &sStopClusterInput_clusterArn
-
-var StopClusterOutput = &sStopClusterOutput
-var StopClusterOutput_cluster = &sStopClusterOutput_cluster
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateClusterInput = &sUpdateClusterInput
-var UpdateClusterInput_clusterArn = &sUpdateClusterInput_clusterArn
-var UpdateClusterInput_authType = &sUpdateClusterInput_authType
-var UpdateClusterInput_shardCapacity = &sUpdateClusterInput_shardCapacity
-var UpdateClusterInput_shardCount = &sUpdateClusterInput_shardCount
-var UpdateClusterInput_vpcSecurityGroupIds = &sUpdateClusterInput_vpcSecurityGroupIds
-var UpdateClusterInput_subnetIds = &sUpdateClusterInput_subnetIds
-var UpdateClusterInput_adminUserPassword = &sUpdateClusterInput_adminUserPassword
-var UpdateClusterInput_clientToken = &sUpdateClusterInput_clientToken
-var UpdateClusterInput_preferredMaintenanceWindow = &sUpdateClusterInput_preferredMaintenanceWindow
-var UpdateClusterInput_backupRetentionPeriod = &sUpdateClusterInput_backupRetentionPeriod
-var UpdateClusterInput_preferredBackupWindow = &sUpdateClusterInput_preferredBackupWindow
-var UpdateClusterInput_shardInstanceCount = &sUpdateClusterInput_shardInstanceCount
-
-var UpdateClusterOutput = &sUpdateClusterOutput
-var UpdateClusterOutput_cluster = &sUpdateClusterOutput_cluster
-
-var ChimeraDbLionfishServiceLambda = &smithy.ServiceSchema{Schema: &s_ChimeraDbLionfishServiceLambda, Version: "2022-11-28"}
+var spAsr = s(&ipAsr, nil, &t1, kO, &epAsr)
+var sgN88 = s(&igN88, nil, &t2, kO, &egN88)
+var sy86I = s(&iy86I, nil, &t3, kO, &ey86I)
+var s1b3j = s(&i1b3j, nil, &t4, kO, &e1b3j)
+var si9AT = s(&ii9AT, nil, &t5, kO, &ei9AT)
+var sffD6 = s(&iffD6, nil, &t6, kO, &effD6)
+var s9Zmw = s(&i9Zmw, nil, &t7, kO, &e9Zmw)
+var s03Rc = s(&i03Rc, nil, &t8, kO, &e03Rc)
+var sd6yb = s(&id6yb, nil, &t9, kO, &ed6yb)
+var sJ7zQ = s(&iJ7zQ, nil, &t10, kO, &eJ7zQ)
+var snOWp = s(&inOWp, nil, &t11, kO, &enOWp)
+var svvov = s(&ivvov, nil, &t12, kO, &evvov)
+var sM9Sf = s(&iM9Sf, nil, &t13, kO, &eM9Sf)
+var svArD = s(&ivArD, nil, &t14, kO, &evArD)
+var sQNFY = s(&iQNFY, nil, &t15, kO, &eQNFY)
+var s4892 = s(&i4892, nil, &t16, kO, &e4892)
+var sTF9d = s(&iTF9d, nil, &t17, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t18, kO, &edZFM)
+var sBCUA = s(&iBCUA, nil, &t19, kO, &eBCUA)
+var stYmz = s(&itYmz, nil, nil, kV, &etYmz)
+var srhKV = s(&irhKV, &mrhKV, &t20, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var s6d7X = s(&i6d7X, nil, nil, ks, &e6d7X)
+var sHpqn = s(&iHpqn, &mHpqn, nil, kT, &eHpqn)
+var svy36 = f("clusterName", &pString, nil, nil, ks, &evy36)
+var swuE5 = f("clusterArn", &pString, nil, nil, ks, &ewuE5)
+var sN0to = f("status", &iMUhg, nil, nil, ks, &eN0to)
+var sSF5K = f("clusterEndpoint", &pString, nil, nil, ks, &eSF5K)
+var sp7mT = f("createTime", &pString, nil, nil, ks, &ep7mT)
+var sErAG = f("adminUserName", &pString, nil, nil, ks, &eErAG)
+var sGJxw = f("authType", &i6d7X, nil, nil, ks, &eGJxw)
+var s7bVm = f("shardCapacity", &pInteger, nil, nil, ki, &e7bVm)
+var sSaFW = f("shardCount", &pInteger, nil, nil, ki, &eSaFW)
+var sDAUP = f("vpcSecurityGroupIds", &i8AwC, &m8AwC, nil, kL, &eDAUP)
+var s1IBp = f("subnetIds", &i8AwC, &m8AwC, nil, kL, &e1IBp)
+var slSiH = f("preferredMaintenanceWindow", &pString, nil, nil, ks, &elSiH)
+var sPLN4 = f("kmsKeyId", &pString, nil, nil, ks, &ePLN4)
+var sXKQ8 = f("shards", &iLwTr, &mLwTr, nil, kL, &eXKQ8)
+var sVXNi = f("backupRetentionPeriod", &pInteger, nil, nil, ki, &eVXNi)
+var svIWs = f("preferredBackupWindow", &pString, nil, nil, ks, &evIWs)
+var sSuKa = f("shardInstanceCount", &pInteger, nil, nil, ki, &eSuKa)
+var s64p0 = s(&i64p0, &m64p0, nil, kT, &e64p0)
+var s2prR = f("clusterName", &pString, nil, nil, ks, &e2prR)
+var sHUDa = f("clusterArn", &pString, nil, nil, ks, &eHUDa)
+var sd6SO = f("status", &iMUhg, nil, nil, ks, &ed6SO)
+var sjBpM = s(&ijBpM, &mjBpM, nil, kL, &ejBpM)
+var s2uNq = f("member", &i64p0, &m64p0, nil, kT, &e2uNq)
+var sYNmS = s(&iYNmS, &mYNmS, nil, kT, &eYNmS)
+var sJl3Y = f("subnetIds", &i8AwC, &m8AwC, nil, kL, &eJl3Y)
+var s9SYK = f("snapshotName", &pString, nil, nil, ks, &e9SYK)
+var sbBdY = f("snapshotArn", &pString, nil, nil, ks, &ebBdY)
+var s1yhQ = f("snapshotCreationTime", &pString, nil, nil, ks, &e1yhQ)
+var sCixA = f("clusterArn", &pString, nil, nil, ks, &eCixA)
+var sEC4m = f("clusterCreationTime", &pString, nil, nil, ks, &eEC4m)
+var scDnQ = f("status", &iMUhg, nil, nil, ks, &ecDnQ)
+var sGZQT = f("vpcSecurityGroupIds", &i8AwC, &m8AwC, nil, kL, &eGZQT)
+var spfIF = f("adminUserName", &pString, nil, nil, ks, &epfIF)
+var sL9rP = f("kmsKeyId", &pString, nil, nil, ks, &eL9rP)
+var s0QTT = f("snapshotType", &iwcr3, nil, nil, ks, &e0QTT)
+var s6Pv4 = s(&i6Pv4, &m6Pv4, nil, kT, &e6Pv4)
+var sJjWF = f("snapshotName", &pString, nil, nil, ks, &eJjWF)
+var sQ1lE = f("snapshotArn", &pString, nil, nil, ks, &eQ1lE)
+var sFY4v = f("clusterArn", &pString, nil, nil, ks, &eFY4v)
+var sWWwL = f("status", &iMUhg, nil, nil, ks, &eWWwL)
+var sG1BR = f("snapshotCreationTime", &pString, nil, nil, ks, &eG1BR)
+var sf0ji = s(&if0ji, &mf0ji, nil, kL, &ef0ji)
+var sTTEO = f("member", &i6Pv4, &m6Pv4, nil, kT, &eTTEO)
+var srXRE = s(&irXRE, &mrXRE, &t21, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sjIls = s(&ijIls, nil, nil, ks, &ejIls)
+var sw1MU = s(&iw1MU, &mw1MU, &t22, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var suCN8 = s(&iuCN8, nil, nil, ks, &euCN8)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sk0cx = s(&ik0cx, nil, &t23, ks, &ek0cx)
+var sE5AH = s(&iE5AH, &mE5AH, nil, kT, &eE5AH)
+var sbX7j = f("action", &pString, nil, nil, ks, &ebX7j)
+var sZkFg = f("autoAppliedAfterDate", &pString, nil, nil, ks, &eZkFg)
+var s6Pg1 = f("forcedApplyDate", &pString, nil, nil, ks, &e6Pg1)
+var sMkNo = f("optInStatus", &pString, nil, nil, ks, &eMkNo)
+var styVj = f("currentApplyDate", &pString, nil, nil, ks, &etyVj)
+var s54UI = f("description", &pString, nil, nil, ks, &e54UI)
+var syQFj = s(&iyQFj, &myQFj, nil, kL, &eyQFj)
+var s1nzW = f("member", &iE5AH, &mE5AH, nil, kT, &e1nzW)
+var svunP = s(&ivunP, &mvunP, &t24, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var swGJN = s(&iwGJN, &mwGJN, nil, kT, &ewGJN)
+var smQqa = f("resourceArn", &pString, nil, nil, ks, &emQqa)
+var sQKJj = f("pendingMaintenanceActionDetails", &iyQFj, &myQFj, nil, kL, &eQKJj)
+var skFg3 = s(&ikFg3, &mkFg3, nil, kL, &ekFg3)
+var s9ZmZ = f("member", &iwGJN, &mwGJN, nil, kT, &e9ZmZ)
+var s0a0b = s(&i0a0b, &m0a0b, &t25, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sabN7 = s(&iabN7, &mabN7, nil, kT, &eabN7)
+var s6r17 = f("shardId", &pString, nil, nil, ks, &e6r17)
+var sJLT3 = f("createTime", &pString, nil, nil, ks, &eJLT3)
+var s6dP3 = f("status", &iMUhg, nil, nil, ks, &e6dP3)
+var sLwTr = s(&iLwTr, &mLwTr, nil, kL, &eLwTr)
+var s2Hx2 = f("member", &iabN7, &mabN7, nil, kT, &e2Hx2)
+var swcr3 = s(&iwcr3, nil, nil, ks, &ewcr3)
+var sMUhg = s(&iMUhg, nil, nil, ks, &eMUhg)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t26, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t27, ki, &ezMF9)
+var sOfYK = s(&iOfYK, &mOfYK, &t28, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iRTRn, nil, nil, ks, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var sESzn = s(&iESzn, &mESzn, nil, kT, &eESzn)
+var sGOWA = f("resourceArn", &ijIls, nil, nil, ks, &eGOWA)
+var sIFFf = f("applyAction", &ijIls, nil, nil, ks, &eIFFf)
+var sfcwa = f("optInType", &iuCN8, nil, nil, ks, &efcwa)
+var sTdZK = f("applyOn", &ijIls, nil, nil, ks, &eTdZK)
+var solMA = s(&iolMA, &molMA, nil, kT, &eolMA)
+var sk2Gr = f("resourcePendingMaintenanceAction", &iwGJN, &mwGJN, nil, kT, &ek2Gr)
+var sLBoF = s(&iLBoF, &mLBoF, nil, kT, &eLBoF)
+var s0Bzu = f("snapshotArn", &pString, nil, &t29, ks, &e0Bzu)
+var swSgO = f("targetSnapshotName", &pString, nil, nil, ks, &ewSgO)
+var sqYEq = f("kmsKeyId", &pString, nil, nil, ks, &eqYEq)
+var s6OX6 = f("copyTags", &pBoolean, nil, nil, kz, &e6OX6)
+var s2h8L = f("tags", &i3suJ, &m3suJ, nil, kM, &e2h8L)
+var sPRMm = s(&iPRMm, &mPRMm, nil, kT, &ePRMm)
+var svRb5 = f("snapshot", &iYNmS, &mYNmS, nil, kT, &evRb5)
+var sVh5R = s(&iVh5R, &mVh5R, nil, kT, &eVh5R)
+var sWmLR = f("clusterName", &pString, nil, nil, ks, &eWmLR)
+var sqwIg = f("authType", &i6d7X, nil, nil, ks, &eqwIg)
+var sqtf8 = f("adminUserName", &pString, nil, nil, ks, &eqtf8)
+var sPnSs = f("adminUserPassword", &ik0cx, nil, &t30, ks, &ePnSs)
+var s4uc4 = f("shardCapacity", &pInteger, nil, nil, ki, &e4uc4)
+var sZJ7s = f("shardCount", &pInteger, nil, nil, ki, &eZJ7s)
+var srwqJ = f("vpcSecurityGroupIds", &i8AwC, &m8AwC, nil, kL, &erwqJ)
+var s8zyv = f("subnetIds", &i8AwC, &m8AwC, nil, kL, &e8zyv)
+var sgG5R = f("kmsKeyId", &pString, nil, nil, ks, &egG5R)
+var szxcA = f("clientToken", &pString, nil, nil, ks, &ezxcA)
+var se5lB = f("preferredMaintenanceWindow", &pString, nil, nil, ks, &ee5lB)
+var sg021 = f("tags", &i3suJ, &m3suJ, nil, kM, &eg021)
+var shFAV = f("backupRetentionPeriod", &pInteger, nil, nil, ki, &ehFAV)
+var sZmUY = f("preferredBackupWindow", &pString, nil, nil, ks, &eZmUY)
+var sGXaf = f("shardInstanceCount", &pInteger, nil, nil, ki, &eGXaf)
+var sBaTv = s(&iBaTv, &mBaTv, nil, kT, &eBaTv)
+var sULEn = f("cluster", &iHpqn, &mHpqn, nil, kT, &eULEn)
+var sosSQ = s(&iosSQ, &mosSQ, nil, kT, &eosSQ)
+var sVEFv = f("clusterArn", &pString, nil, nil, ks, &eVEFv)
+var sHV6S = f("snapshotName", &pString, nil, nil, ks, &eHV6S)
+var sb52f = f("tags", &i3suJ, &m3suJ, nil, kM, &eb52f)
+var swaSq = s(&iwaSq, &mwaSq, nil, kT, &ewaSq)
+var s8Zyr = f("snapshot", &iYNmS, &mYNmS, nil, kT, &e8Zyr)
+var sYpeW = s(&iYpeW, &mYpeW, nil, kT, &eYpeW)
+var sN968 = f("clusterArn", &pString, nil, &t29, ks, &eN968)
+var s3u9N = s(&i3u9N, &m3u9N, nil, kT, &e3u9N)
+var spr7v = f("cluster", &iHpqn, &mHpqn, nil, kT, &epr7v)
+var sTysH = s(&iTysH, &mTysH, nil, kT, &eTysH)
+var sZTiL = f("snapshotArn", &pString, nil, &t29, ks, &eZTiL)
+var seIym = s(&ieIym, &meIym, nil, kT, &eeIym)
+var sfS5R = f("snapshot", &iYNmS, &mYNmS, nil, kT, &efS5R)
+var sLQBJ = s(&iLQBJ, &mLQBJ, nil, kT, &eLQBJ)
+var sOq9t = f("clusterArn", &pString, nil, &t29, ks, &eOq9t)
+var sWpc8 = s(&iWpc8, &mWpc8, nil, kT, &eWpc8)
+var sxAmg = f("cluster", &iHpqn, &mHpqn, nil, kT, &exAmg)
+var sPDM0 = s(&iPDM0, &mPDM0, nil, kT, &ePDM0)
+var s7lhs = f("snapshotArn", &pString, nil, &t29, ks, &e7lhs)
+var sVAbm = s(&iVAbm, &mVAbm, nil, kT, &eVAbm)
+var sQkGf = f("snapshot", &iYNmS, &mYNmS, nil, kT, &eQkGf)
+var sT3WV = s(&iT3WV, &mT3WV, nil, kT, &eT3WV)
+var sClSB = f("resourceArn", &ijIls, nil, &t29, ks, &eClSB)
+var soykH = s(&ioykH, &moykH, nil, kT, &eoykH)
+var s86UE = f("resourcePendingMaintenanceAction", &iwGJN, &mwGJN, nil, kT, &e86UE)
+var sABpe = s(&iABpe, &mABpe, nil, kT, &eABpe)
+var sLCU8 = f("nextToken", &iMfLZ, nil, &t31, ks, &eLCU8)
+var spVD1 = f("maxResults", &pInteger, nil, &t32, ki, &epVD1)
+var sHyfy = s(&iHyfy, &mHyfy, nil, kT, &eHyfy)
+var soZIl = f("clusterArn", &pString, nil, &t33, ks, &eoZIl)
+var sSMZY = f("nextToken", &iMfLZ, nil, &t31, ks, &eSMZY)
+var shPCJ = f("maxResults", &pInteger, nil, &t32, ki, &ehPCJ)
+var sb6sk = f("snapshotType", &pString, nil, &t34, ks, &eb6sk)
+var sMKAu = s(&iMKAu, &mMKAu, nil, kT, &eMKAu)
+var sFOrs = f("snapshots", &if0ji, &mf0ji, nil, kL, &eFOrs)
+var s7wVx = f("nextToken", &iMfLZ, nil, nil, ks, &e7wVx)
+var scbWH = s(&icbWH, &mcbWH, nil, kT, &ecbWH)
+var sgCUR = f("clusters", &ijBpM, &mjBpM, nil, kL, &egCUR)
+var sAyAv = f("nextToken", &iMfLZ, nil, nil, ks, &eAyAv)
+var sBUFZ = s(&iBUFZ, &mBUFZ, nil, kT, &eBUFZ)
+var snD1j = f("nextToken", &iMfLZ, nil, &t31, ks, &enD1j)
+var sUCDH = f("maxResults", &pInteger, nil, &t32, ki, &eUCDH)
+var s7rrZ = s(&i7rrZ, &m7rrZ, nil, kT, &e7rrZ)
+var s2jBK = f("resourcePendingMaintenanceActions", &ikFg3, &mkFg3, nil, kL, &e2jBK)
+var sJPvg = f("nextToken", &iMfLZ, nil, nil, ks, &eJPvg)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, &t29, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var s6EeV = s(&i6EeV, &m6EeV, nil, kT, &e6EeV)
+var s8tcb = f("clusterName", &pString, nil, nil, ks, &e8tcb)
+var s6msh = f("snapshotArn", &pString, nil, &t29, ks, &e6msh)
+var seoIl = f("vpcSecurityGroupIds", &i8AwC, &m8AwC, nil, kL, &eeoIl)
+var sna7s = f("subnetIds", &i8AwC, &m8AwC, nil, kL, &ena7s)
+var sBoTC = f("kmsKeyId", &pString, nil, nil, ks, &eBoTC)
+var sdbOZ = f("tags", &i3suJ, &m3suJ, nil, kM, &edbOZ)
+var sQXCl = f("shardCapacity", &pInteger, nil, nil, ki, &eQXCl)
+var sqjqZ = f("shardInstanceCount", &pInteger, nil, nil, ki, &eqjqZ)
+var skFSf = s(&ikFSf, &mkFSf, nil, kT, &ekFSf)
+var sHBaf = f("cluster", &iHpqn, &mHpqn, nil, kT, &eHBaf)
+var s54XN = s(&i54XN, &m54XN, nil, kT, &e54XN)
+var sJv69 = f("clusterArn", &pString, nil, &t29, ks, &eJv69)
+var sM9rl = s(&iM9rl, &mM9rl, nil, kT, &eM9rl)
+var sfZgl = f("cluster", &iHpqn, &mHpqn, nil, kT, &efZgl)
+var sM0N9 = s(&iM0N9, &mM0N9, nil, kT, &eM0N9)
+var s1QKh = f("clusterArn", &pString, nil, &t29, ks, &e1QKh)
+var sUROt = s(&iUROt, &mUROt, nil, kT, &eUROt)
+var s1jfw = f("cluster", &iHpqn, &mHpqn, nil, kT, &e1jfw)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, &t29, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, &t29, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t35, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sElKd = s(&iElKd, &mElKd, nil, kT, &eElKd)
+var sUkhK = f("clusterArn", &pString, nil, &t29, ks, &eUkhK)
+var s7ccE = f("authType", &i6d7X, nil, nil, ks, &e7ccE)
+var sWvt4 = f("shardCapacity", &pInteger, nil, nil, ki, &eWvt4)
+var sF0rx = f("shardCount", &pInteger, nil, nil, ki, &eF0rx)
+var s1axl = f("vpcSecurityGroupIds", &i8AwC, &m8AwC, nil, kL, &e1axl)
+var swEVW = f("subnetIds", &i8AwC, &m8AwC, nil, kL, &ewEVW)
+var sD2hb = f("adminUserPassword", &ik0cx, nil, &t30, ks, &eD2hb)
+var sS4sI = f("clientToken", &pString, nil, nil, ks, &eS4sI)
+var sm4SZ = f("preferredMaintenanceWindow", &pString, nil, nil, ks, &em4SZ)
+var simpT = f("backupRetentionPeriod", &pInteger, nil, nil, ki, &eimpT)
+var sF19P = f("preferredBackupWindow", &pString, nil, nil, ks, &eF19P)
+var smhct = f("shardInstanceCount", &pInteger, nil, nil, ki, &emhct)
+var s8x6v = s(&i8x6v, &m8x6v, nil, kT, &e8x6v)
+var sPzCz = f("cluster", &iHpqn, &mHpqn, nil, kT, &ePzCz)
+
+var ApplyPendingMaintenanceAction = &spAsr
+
+var CopyClusterSnapshot = &sgN88
+
+var CreateCluster = &sy86I
+
+var CreateClusterSnapshot = &s1b3j
+
+var DeleteCluster = &si9AT
+
+var DeleteClusterSnapshot = &sffD6
+
+var GetCluster = &s9Zmw
+
+var GetClusterSnapshot = &s03Rc
+
+var GetPendingMaintenanceAction = &sd6yb
+
+var ListClusters = &sJ7zQ
+
+var ListClusterSnapshots = &snOWp
+
+var ListPendingMaintenanceActions = &svvov
+
+var ListTagsForResource = &sM9Sf
+
+var RestoreClusterFromSnapshot = &svArD
+
+var StartCluster = &sQNFY
+
+var StopCluster = &s4892
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateCluster = &sBCUA
+
+var _ChimeraDbLionfishServiceLambda = &stYmz
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _Arn = &sc9eP
+
+var _Auth = &s6d7X
+
+var Cluster = &sHpqn
+var Cluster_clusterName = &svy36
+var Cluster_clusterArn = &swuE5
+var Cluster_status = &sN0to
+var Cluster_clusterEndpoint = &sSF5K
+var Cluster_createTime = &sp7mT
+var Cluster_adminUserName = &sErAG
+var Cluster_authType = &sGJxw
+var Cluster_shardCapacity = &s7bVm
+var Cluster_shardCount = &sSaFW
+var Cluster_vpcSecurityGroupIds = &sDAUP
+var Cluster_subnetIds = &s1IBp
+var Cluster_preferredMaintenanceWindow = &slSiH
+var Cluster_kmsKeyId = &sPLN4
+var Cluster_shards = &sXKQ8
+var Cluster_backupRetentionPeriod = &sVXNi
+var Cluster_preferredBackupWindow = &svIWs
+var Cluster_shardInstanceCount = &sSuKa
+
+var ClusterInList = &s64p0
+var ClusterInList_clusterName = &s2prR
+var ClusterInList_clusterArn = &sHUDa
+var ClusterInList_status = &sd6SO
+
+var _ClusterList = &sjBpM
+var _ClusterList_member = &s2uNq
+
+var ClusterSnapshot = &sYNmS
+var ClusterSnapshot_subnetIds = &sJl3Y
+var ClusterSnapshot_snapshotName = &s9SYK
+var ClusterSnapshot_snapshotArn = &sbBdY
+var ClusterSnapshot_snapshotCreationTime = &s1yhQ
+var ClusterSnapshot_clusterArn = &sCixA
+var ClusterSnapshot_clusterCreationTime = &sEC4m
+var ClusterSnapshot_status = &scDnQ
+var ClusterSnapshot_vpcSecurityGroupIds = &sGZQT
+var ClusterSnapshot_adminUserName = &spfIF
+var ClusterSnapshot_kmsKeyId = &sL9rP
+var ClusterSnapshot_snapshotType = &s0QTT
+
+var ClusterSnapshotInList = &s6Pv4
+var ClusterSnapshotInList_snapshotName = &sJjWF
+var ClusterSnapshotInList_snapshotArn = &sQ1lE
+var ClusterSnapshotInList_clusterArn = &sFY4v
+var ClusterSnapshotInList_status = &sWWwL
+var ClusterSnapshotInList_snapshotCreationTime = &sG1BR
+
+var _ClusterSnapshotList = &sf0ji
+var _ClusterSnapshotList_member = &sTTEO
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _InputString = &sjIls
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _OptInType = &suCN8
+
+var _PaginationToken = &sMfLZ
+
+var _Password = &sk0cx
+
+var PendingMaintenanceActionDetails = &sE5AH
+var PendingMaintenanceActionDetails_action = &sbX7j
+var PendingMaintenanceActionDetails_autoAppliedAfterDate = &sZkFg
+var PendingMaintenanceActionDetails_forcedApplyDate = &s6Pg1
+var PendingMaintenanceActionDetails_optInStatus = &sMkNo
+var PendingMaintenanceActionDetails_currentApplyDate = &styVj
+var PendingMaintenanceActionDetails_description = &s54UI
+
+var _PendingMaintenanceActionDetailsList = &syQFj
+var _PendingMaintenanceActionDetailsList_member = &s1nzW
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ResourcePendingMaintenanceAction = &swGJN
+var ResourcePendingMaintenanceAction_resourceArn = &smQqa
+var ResourcePendingMaintenanceAction_pendingMaintenanceActionDetails = &sQKJj
+
+var _ResourcePendingMaintenanceActionList = &skFg3
+var _ResourcePendingMaintenanceActionList_member = &s9ZmZ
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var Shard = &sabN7
+var Shard_shardId = &s6r17
+var Shard_createTime = &sJLT3
+var Shard_status = &s6dP3
+
+var _ShardList = &sLwTr
+var _ShardList_member = &s2Hx2
+
+var _SnapshotType = &swcr3
+
+var _Status = &sMUhg
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionReason = &sRTRn
+
+var ApplyPendingMaintenanceActionInput = &sESzn
+var ApplyPendingMaintenanceActionInput_resourceArn = &sGOWA
+var ApplyPendingMaintenanceActionInput_applyAction = &sIFFf
+var ApplyPendingMaintenanceActionInput_optInType = &sfcwa
+var ApplyPendingMaintenanceActionInput_applyOn = &sTdZK
+
+var ApplyPendingMaintenanceActionOutput = &solMA
+var ApplyPendingMaintenanceActionOutput_resourcePendingMaintenanceAction = &sk2Gr
+
+var CopyClusterSnapshotInput = &sLBoF
+var CopyClusterSnapshotInput_snapshotArn = &s0Bzu
+var CopyClusterSnapshotInput_targetSnapshotName = &swSgO
+var CopyClusterSnapshotInput_kmsKeyId = &sqYEq
+var CopyClusterSnapshotInput_copyTags = &s6OX6
+var CopyClusterSnapshotInput_tags = &s2h8L
+
+var CopyClusterSnapshotOutput = &sPRMm
+var CopyClusterSnapshotOutput_snapshot = &svRb5
+
+var CreateClusterInput = &sVh5R
+var CreateClusterInput_clusterName = &sWmLR
+var CreateClusterInput_authType = &sqwIg
+var CreateClusterInput_adminUserName = &sqtf8
+var CreateClusterInput_adminUserPassword = &sPnSs
+var CreateClusterInput_shardCapacity = &s4uc4
+var CreateClusterInput_shardCount = &sZJ7s
+var CreateClusterInput_vpcSecurityGroupIds = &srwqJ
+var CreateClusterInput_subnetIds = &s8zyv
+var CreateClusterInput_kmsKeyId = &sgG5R
+var CreateClusterInput_clientToken = &szxcA
+var CreateClusterInput_preferredMaintenanceWindow = &se5lB
+var CreateClusterInput_tags = &sg021
+var CreateClusterInput_backupRetentionPeriod = &shFAV
+var CreateClusterInput_preferredBackupWindow = &sZmUY
+var CreateClusterInput_shardInstanceCount = &sGXaf
+
+var CreateClusterOutput = &sBaTv
+var CreateClusterOutput_cluster = &sULEn
+
+var CreateClusterSnapshotInput = &sosSQ
+var CreateClusterSnapshotInput_clusterArn = &sVEFv
+var CreateClusterSnapshotInput_snapshotName = &sHV6S
+var CreateClusterSnapshotInput_tags = &sb52f
+
+var CreateClusterSnapshotOutput = &swaSq
+var CreateClusterSnapshotOutput_snapshot = &s8Zyr
+
+var DeleteClusterInput = &sYpeW
+var DeleteClusterInput_clusterArn = &sN968
+
+var DeleteClusterOutput = &s3u9N
+var DeleteClusterOutput_cluster = &spr7v
+
+var DeleteClusterSnapshotInput = &sTysH
+var DeleteClusterSnapshotInput_snapshotArn = &sZTiL
+
+var DeleteClusterSnapshotOutput = &seIym
+var DeleteClusterSnapshotOutput_snapshot = &sfS5R
+
+var GetClusterInput = &sLQBJ
+var GetClusterInput_clusterArn = &sOq9t
+
+var GetClusterOutput = &sWpc8
+var GetClusterOutput_cluster = &sxAmg
+
+var GetClusterSnapshotInput = &sPDM0
+var GetClusterSnapshotInput_snapshotArn = &s7lhs
+
+var GetClusterSnapshotOutput = &sVAbm
+var GetClusterSnapshotOutput_snapshot = &sQkGf
+
+var GetPendingMaintenanceActionInput = &sT3WV
+var GetPendingMaintenanceActionInput_resourceArn = &sClSB
+
+var GetPendingMaintenanceActionOutput = &soykH
+var GetPendingMaintenanceActionOutput_resourcePendingMaintenanceAction = &s86UE
+
+var ListClustersInput = &sABpe
+var ListClustersInput_nextToken = &sLCU8
+var ListClustersInput_maxResults = &spVD1
+
+var ListClusterSnapshotsInput = &sHyfy
+var ListClusterSnapshotsInput_clusterArn = &soZIl
+var ListClusterSnapshotsInput_nextToken = &sSMZY
+var ListClusterSnapshotsInput_maxResults = &shPCJ
+var ListClusterSnapshotsInput_snapshotType = &sb6sk
+
+var ListClusterSnapshotsOutput = &sMKAu
+var ListClusterSnapshotsOutput_snapshots = &sFOrs
+var ListClusterSnapshotsOutput_nextToken = &s7wVx
+
+var ListClustersOutput = &scbWH
+var ListClustersOutput_clusters = &sgCUR
+var ListClustersOutput_nextToken = &sAyAv
+
+var ListPendingMaintenanceActionsInput = &sBUFZ
+var ListPendingMaintenanceActionsInput_nextToken = &snD1j
+var ListPendingMaintenanceActionsInput_maxResults = &sUCDH
+
+var ListPendingMaintenanceActionsOutput = &s7rrZ
+var ListPendingMaintenanceActionsOutput_resourcePendingMaintenanceActions = &s2jBK
+var ListPendingMaintenanceActionsOutput_nextToken = &sJPvg
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RestoreClusterFromSnapshotInput = &s6EeV
+var RestoreClusterFromSnapshotInput_clusterName = &s8tcb
+var RestoreClusterFromSnapshotInput_snapshotArn = &s6msh
+var RestoreClusterFromSnapshotInput_vpcSecurityGroupIds = &seoIl
+var RestoreClusterFromSnapshotInput_subnetIds = &sna7s
+var RestoreClusterFromSnapshotInput_kmsKeyId = &sBoTC
+var RestoreClusterFromSnapshotInput_tags = &sdbOZ
+var RestoreClusterFromSnapshotInput_shardCapacity = &sQXCl
+var RestoreClusterFromSnapshotInput_shardInstanceCount = &sqjqZ
+
+var RestoreClusterFromSnapshotOutput = &skFSf
+var RestoreClusterFromSnapshotOutput_cluster = &sHBaf
+
+var StartClusterInput = &s54XN
+var StartClusterInput_clusterArn = &sJv69
+
+var StartClusterOutput = &sM9rl
+var StartClusterOutput_cluster = &sfZgl
+
+var StopClusterInput = &sM0N9
+var StopClusterInput_clusterArn = &s1QKh
+
+var StopClusterOutput = &sUROt
+var StopClusterOutput_cluster = &s1jfw
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateClusterInput = &sElKd
+var UpdateClusterInput_clusterArn = &sUkhK
+var UpdateClusterInput_authType = &s7ccE
+var UpdateClusterInput_shardCapacity = &sWvt4
+var UpdateClusterInput_shardCount = &sF0rx
+var UpdateClusterInput_vpcSecurityGroupIds = &s1axl
+var UpdateClusterInput_subnetIds = &swEVW
+var UpdateClusterInput_adminUserPassword = &sD2hb
+var UpdateClusterInput_clientToken = &sS4sI
+var UpdateClusterInput_preferredMaintenanceWindow = &sm4SZ
+var UpdateClusterInput_backupRetentionPeriod = &simpT
+var UpdateClusterInput_preferredBackupWindow = &sF19P
+var UpdateClusterInput_shardInstanceCount = &smhct
+
+var UpdateClusterOutput = &s8x6v
+var UpdateClusterOutput_cluster = &sPzCz
+
+var ChimeraDbLionfishServiceLambda = &smithy.ServiceSchema{Schema: &stYmz, Version: "2022-11-28"}

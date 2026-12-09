@@ -7,3994 +7,3456 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddRegion                                                                                               smithy.SchemaExtensions
-	eAttachCustomerManagedPolicyReferenceToPermissionSet                                                     smithy.SchemaExtensions
-	eAttachManagedPolicyToPermissionSet                                                                      smithy.SchemaExtensions
-	eCreateAccountAssignment                                                                                 smithy.SchemaExtensions
-	eCreateApplication                                                                                       smithy.SchemaExtensions
-	eCreateApplicationAssignment                                                                             smithy.SchemaExtensions
-	eCreateInstance                                                                                          smithy.SchemaExtensions
-	eCreateInstanceAccessControlAttributeConfiguration                                                       smithy.SchemaExtensions
-	eCreatePermissionSet                                                                                     smithy.SchemaExtensions
-	eCreateTrustedTokenIssuer                                                                                smithy.SchemaExtensions
-	eDeleteAccountAssignment                                                                                 smithy.SchemaExtensions
-	eDeleteApplication                                                                                       smithy.SchemaExtensions
-	eDeleteApplicationAccessScope                                                                            smithy.SchemaExtensions
-	eDeleteApplicationAssignment                                                                             smithy.SchemaExtensions
-	eDeleteApplicationAuthenticationMethod                                                                   smithy.SchemaExtensions
-	eDeleteApplicationGrant                                                                                  smithy.SchemaExtensions
-	eDeleteInlinePolicyFromPermissionSet                                                                     smithy.SchemaExtensions
-	eDeleteInstance                                                                                          smithy.SchemaExtensions
-	eDeleteInstanceAccessControlAttributeConfiguration                                                       smithy.SchemaExtensions
-	eDeletePermissionsBoundaryFromPermissionSet                                                              smithy.SchemaExtensions
-	eDeletePermissionSet                                                                                     smithy.SchemaExtensions
-	eDeleteTrustedTokenIssuer                                                                                smithy.SchemaExtensions
-	eDescribeAccountAssignmentCreationStatus                                                                 smithy.SchemaExtensions
-	eDescribeAccountAssignmentDeletionStatus                                                                 smithy.SchemaExtensions
-	eDescribeApplication                                                                                     smithy.SchemaExtensions
-	eDescribeApplicationAssignment                                                                           smithy.SchemaExtensions
-	eDescribeApplicationProvider                                                                             smithy.SchemaExtensions
-	eDescribeInstance                                                                                        smithy.SchemaExtensions
-	eDescribeInstanceAccessControlAttributeConfiguration                                                     smithy.SchemaExtensions
-	eDescribePermissionSet                                                                                   smithy.SchemaExtensions
-	eDescribePermissionSetProvisioningStatus                                                                 smithy.SchemaExtensions
-	eDescribeRegion                                                                                          smithy.SchemaExtensions
-	eDescribeTrustedTokenIssuer                                                                              smithy.SchemaExtensions
-	eDetachCustomerManagedPolicyReferenceFromPermissionSet                                                   smithy.SchemaExtensions
-	eDetachManagedPolicyFromPermissionSet                                                                    smithy.SchemaExtensions
-	eGetApplicationAccessScope                                                                               smithy.SchemaExtensions
-	eGetApplicationAssignmentConfiguration                                                                   smithy.SchemaExtensions
-	eGetApplicationAuthenticationMethod                                                                      smithy.SchemaExtensions
-	eGetApplicationGrant                                                                                     smithy.SchemaExtensions
-	eGetApplicationSessionConfiguration                                                                      smithy.SchemaExtensions
-	eGetInlinePolicyForPermissionSet                                                                         smithy.SchemaExtensions
-	eGetPermissionsBoundaryForPermissionSet                                                                  smithy.SchemaExtensions
-	eListAccountAssignmentCreationStatus                                                                     smithy.SchemaExtensions
-	eListAccountAssignmentDeletionStatus                                                                     smithy.SchemaExtensions
-	eListAccountAssignments                                                                                  smithy.SchemaExtensions
-	eListAccountAssignmentsForPrincipal                                                                      smithy.SchemaExtensions
-	eListAccountsForProvisionedPermissionSet                                                                 smithy.SchemaExtensions
-	eListApplicationAccessScopes                                                                             smithy.SchemaExtensions
-	eListApplicationAssignments                                                                              smithy.SchemaExtensions
-	eListApplicationAssignmentsForPrincipal                                                                  smithy.SchemaExtensions
-	eListApplicationAuthenticationMethods                                                                    smithy.SchemaExtensions
-	eListApplicationGrants                                                                                   smithy.SchemaExtensions
-	eListApplicationProviders                                                                                smithy.SchemaExtensions
-	eListApplications                                                                                        smithy.SchemaExtensions
-	eListCustomerManagedPolicyReferencesInPermissionSet                                                      smithy.SchemaExtensions
-	eListInstances                                                                                           smithy.SchemaExtensions
-	eListManagedPoliciesInPermissionSet                                                                      smithy.SchemaExtensions
-	eListPermissionSetProvisioningStatus                                                                     smithy.SchemaExtensions
-	eListPermissionSets                                                                                      smithy.SchemaExtensions
-	eListPermissionSetsProvisionedToAccount                                                                  smithy.SchemaExtensions
-	eListRegions                                                                                             smithy.SchemaExtensions
-	eListTagsForResource                                                                                     smithy.SchemaExtensions
-	eListTrustedTokenIssuers                                                                                 smithy.SchemaExtensions
-	eProvisionPermissionSet                                                                                  smithy.SchemaExtensions
-	ePutApplicationAccessScope                                                                               smithy.SchemaExtensions
-	ePutApplicationAssignmentConfiguration                                                                   smithy.SchemaExtensions
-	ePutApplicationAuthenticationMethod                                                                      smithy.SchemaExtensions
-	ePutApplicationGrant                                                                                     smithy.SchemaExtensions
-	ePutApplicationSessionConfiguration                                                                      smithy.SchemaExtensions
-	ePutInlinePolicyToPermissionSet                                                                          smithy.SchemaExtensions
-	ePutPermissionsBoundaryToPermissionSet                                                                   smithy.SchemaExtensions
-	eRemoveRegion                                                                                            smithy.SchemaExtensions
-	eTagResource                                                                                             smithy.SchemaExtensions
-	eUntagResource                                                                                           smithy.SchemaExtensions
-	eUpdateApplication                                                                                       smithy.SchemaExtensions
-	eUpdateInstance                                                                                          smithy.SchemaExtensions
-	eUpdateInstanceAccessControlAttributeConfiguration                                                       smithy.SchemaExtensions
-	eUpdatePermissionSet                                                                                     smithy.SchemaExtensions
-	eUpdateTrustedTokenIssuer                                                                                smithy.SchemaExtensions
-	e_SWBExternalService                                                                                     smithy.SchemaExtensions
-	eAccessControlAttribute                                                                                  smithy.SchemaExtensions
-	eAccessControlAttribute_Key                                                                              smithy.SchemaExtensions
-	eAccessControlAttribute_Value                                                                            smithy.SchemaExtensions
-	e_AccessControlAttributeKey                                                                              smithy.SchemaExtensions
-	e_AccessControlAttributeList                                                                             smithy.SchemaExtensions
-	e_AccessControlAttributeList_member                                                                      smithy.SchemaExtensions
-	eAccessControlAttributeValue                                                                             smithy.SchemaExtensions
-	eAccessControlAttributeValue_Source                                                                      smithy.SchemaExtensions
-	e_AccessControlAttributeValueSource                                                                      smithy.SchemaExtensions
-	e_AccessControlAttributeValueSourceList                                                                  smithy.SchemaExtensions
-	e_AccessControlAttributeValueSourceList_member                                                           smithy.SchemaExtensions
-	eAccessDeniedException                                                                                   smithy.SchemaExtensions
-	eAccessDeniedException_Message                                                                           smithy.SchemaExtensions
-	eAccessDeniedException_Reason                                                                            smithy.SchemaExtensions
-	e_AccessDeniedExceptionMessage                                                                           smithy.SchemaExtensions
-	eAccessDeniedExceptionReason                                                                             smithy.SchemaExtensions
-	eAccessDeniedExceptionReason_KMS_ACCESS_DENIED_EXCEPTION                                                 smithy.SchemaExtensions
-	eAccountAssignment                                                                                       smithy.SchemaExtensions
-	eAccountAssignment_AccountId                                                                             smithy.SchemaExtensions
-	eAccountAssignment_PermissionSetArn                                                                      smithy.SchemaExtensions
-	eAccountAssignment_PrincipalType                                                                         smithy.SchemaExtensions
-	eAccountAssignment_PrincipalId                                                                           smithy.SchemaExtensions
-	eAccountAssignmentForPrincipal                                                                           smithy.SchemaExtensions
-	eAccountAssignmentForPrincipal_AccountId                                                                 smithy.SchemaExtensions
-	eAccountAssignmentForPrincipal_PermissionSetArn                                                          smithy.SchemaExtensions
-	eAccountAssignmentForPrincipal_PrincipalId                                                               smithy.SchemaExtensions
-	eAccountAssignmentForPrincipal_PrincipalType                                                             smithy.SchemaExtensions
-	e_AccountAssignmentList                                                                                  smithy.SchemaExtensions
-	e_AccountAssignmentList_member                                                                           smithy.SchemaExtensions
-	e_AccountAssignmentListForPrincipal                                                                      smithy.SchemaExtensions
-	e_AccountAssignmentListForPrincipal_member                                                               smithy.SchemaExtensions
-	eAccountAssignmentOperationStatus                                                                        smithy.SchemaExtensions
-	eAccountAssignmentOperationStatus_Status                                                                 smithy.SchemaExtensions
-	eAccountAssignmentOperationStatus_RequestId                                                              smithy.SchemaExtensions
-	eAccountAssignmentOperationStatus_FailureReason                                                          smithy.SchemaExtensions
-	eAccountAssignmentOperationStatus_TargetId                                                               smithy.SchemaExtensions
-	eAccountAssignmentOperationStatus_TargetType                                                             smithy.SchemaExtensions
-	eAccountAssignmentOperationStatus_PermissionSetArn                                                       smithy.SchemaExtensions
-	eAccountAssignmentOperationStatus_PrincipalType                                                          smithy.SchemaExtensions
-	eAccountAssignmentOperationStatus_PrincipalId                                                            smithy.SchemaExtensions
-	eAccountAssignmentOperationStatus_CreatedDate                                                            smithy.SchemaExtensions
-	e_AccountAssignmentOperationStatusList                                                                   smithy.SchemaExtensions
-	e_AccountAssignmentOperationStatusList_member                                                            smithy.SchemaExtensions
-	eAccountAssignmentOperationStatusMetadata                                                                smithy.SchemaExtensions
-	eAccountAssignmentOperationStatusMetadata_Status                                                         smithy.SchemaExtensions
-	eAccountAssignmentOperationStatusMetadata_RequestId                                                      smithy.SchemaExtensions
-	eAccountAssignmentOperationStatusMetadata_CreatedDate                                                    smithy.SchemaExtensions
-	e_AccountId                                                                                              smithy.SchemaExtensions
-	e_AccountList                                                                                            smithy.SchemaExtensions
-	e_AccountList_member                                                                                     smithy.SchemaExtensions
-	e_ActorPolicyDocument                                                                                    smithy.SchemaExtensions
-	eApplication                                                                                             smithy.SchemaExtensions
-	eApplication_ApplicationArn                                                                              smithy.SchemaExtensions
-	eApplication_ApplicationProviderArn                                                                      smithy.SchemaExtensions
-	eApplication_Name                                                                                        smithy.SchemaExtensions
-	eApplication_ApplicationAccount                                                                          smithy.SchemaExtensions
-	eApplication_InstanceArn                                                                                 smithy.SchemaExtensions
-	eApplication_IdentityStoreArn                                                                            smithy.SchemaExtensions
-	eApplication_Status                                                                                      smithy.SchemaExtensions
-	eApplication_PortalOptions                                                                               smithy.SchemaExtensions
-	eApplication_Description                                                                                 smithy.SchemaExtensions
-	eApplication_CreatedDate                                                                                 smithy.SchemaExtensions
-	eApplication_CreatedFrom                                                                                 smithy.SchemaExtensions
-	e_ApplicationArn                                                                                         smithy.SchemaExtensions
-	e_ApplicationArnList                                                                                     smithy.SchemaExtensions
-	e_ApplicationArnList_member                                                                              smithy.SchemaExtensions
-	eApplicationAssignment                                                                                   smithy.SchemaExtensions
-	eApplicationAssignment_ApplicationArn                                                                    smithy.SchemaExtensions
-	eApplicationAssignment_PrincipalId                                                                       smithy.SchemaExtensions
-	eApplicationAssignment_PrincipalType                                                                     smithy.SchemaExtensions
-	eApplicationAssignmentForPrincipal                                                                       smithy.SchemaExtensions
-	eApplicationAssignmentForPrincipal_ApplicationArn                                                        smithy.SchemaExtensions
-	eApplicationAssignmentForPrincipal_PrincipalId                                                           smithy.SchemaExtensions
-	eApplicationAssignmentForPrincipal_PrincipalType                                                         smithy.SchemaExtensions
-	e_ApplicationAssignmentListForPrincipal                                                                  smithy.SchemaExtensions
-	e_ApplicationAssignmentListForPrincipal_member                                                           smithy.SchemaExtensions
-	e_ApplicationAssignmentsList                                                                             smithy.SchemaExtensions
-	e_ApplicationAssignmentsList_member                                                                      smithy.SchemaExtensions
-	e_ApplicationList                                                                                        smithy.SchemaExtensions
-	e_ApplicationList_member                                                                                 smithy.SchemaExtensions
-	e_ApplicationNameType                                                                                    smithy.SchemaExtensions
-	eApplicationProvider                                                                                     smithy.SchemaExtensions
-	eApplicationProvider_ApplicationProviderArn                                                              smithy.SchemaExtensions
-	eApplicationProvider_FederationProtocol                                                                  smithy.SchemaExtensions
-	eApplicationProvider_DisplayData                                                                         smithy.SchemaExtensions
-	eApplicationProvider_ResourceServerConfig                                                                smithy.SchemaExtensions
-	e_ApplicationProviderArn                                                                                 smithy.SchemaExtensions
-	e_ApplicationProviderList                                                                                smithy.SchemaExtensions
-	e_ApplicationProviderList_member                                                                         smithy.SchemaExtensions
-	eApplicationStatus                                                                                       smithy.SchemaExtensions
-	eApplicationStatus_ENABLED                                                                               smithy.SchemaExtensions
-	eApplicationStatus_DISABLED                                                                              smithy.SchemaExtensions
-	e_ApplicationUrl                                                                                         smithy.SchemaExtensions
-	eApplicationVisibility                                                                                   smithy.SchemaExtensions
-	eApplicationVisibility_ENABLED                                                                           smithy.SchemaExtensions
-	eApplicationVisibility_DISABLED                                                                          smithy.SchemaExtensions
-	e_AssignmentRequired                                                                                     smithy.SchemaExtensions
-	eAttachedManagedPolicy                                                                                   smithy.SchemaExtensions
-	eAttachedManagedPolicy_Name                                                                              smithy.SchemaExtensions
-	eAttachedManagedPolicy_Arn                                                                               smithy.SchemaExtensions
-	e_AttachedManagedPolicyList                                                                              smithy.SchemaExtensions
-	e_AttachedManagedPolicyList_member                                                                       smithy.SchemaExtensions
-	eAuthenticationMethod                                                                                    smithy.SchemaExtensions
-	eAuthenticationMethod_Iam                                                                                smithy.SchemaExtensions
-	eAuthenticationMethodItem                                                                                smithy.SchemaExtensions
-	eAuthenticationMethodItem_AuthenticationMethodType                                                       smithy.SchemaExtensions
-	eAuthenticationMethodItem_AuthenticationMethod                                                           smithy.SchemaExtensions
-	e_AuthenticationMethods                                                                                  smithy.SchemaExtensions
-	e_AuthenticationMethods_member                                                                           smithy.SchemaExtensions
-	eAuthenticationMethodType                                                                                smithy.SchemaExtensions
-	eAuthenticationMethodType_IAM                                                                            smithy.SchemaExtensions
-	eAuthorizationCodeGrant                                                                                  smithy.SchemaExtensions
-	eAuthorizationCodeGrant_RedirectUris                                                                     smithy.SchemaExtensions
-	eAuthorizedTokenIssuer                                                                                   smithy.SchemaExtensions
-	eAuthorizedTokenIssuer_TrustedTokenIssuerArn                                                             smithy.SchemaExtensions
-	eAuthorizedTokenIssuer_AuthorizedAudiences                                                               smithy.SchemaExtensions
-	e_AuthorizedTokenIssuers                                                                                 smithy.SchemaExtensions
-	e_AuthorizedTokenIssuers_member                                                                          smithy.SchemaExtensions
-	e_ClaimAttributePath                                                                                     smithy.SchemaExtensions
-	e_ClientToken                                                                                            smithy.SchemaExtensions
-	eConflictException                                                                                       smithy.SchemaExtensions
-	eConflictException_Message                                                                               smithy.SchemaExtensions
-	e_ConflictExceptionMessage                                                                               smithy.SchemaExtensions
-	eCustomerManagedPolicyReference                                                                          smithy.SchemaExtensions
-	eCustomerManagedPolicyReference_Name                                                                     smithy.SchemaExtensions
-	eCustomerManagedPolicyReference_Path                                                                     smithy.SchemaExtensions
-	e_CustomerManagedPolicyReferenceList                                                                     smithy.SchemaExtensions
-	e_CustomerManagedPolicyReferenceList_member                                                              smithy.SchemaExtensions
-	e_Date                                                                                                   smithy.SchemaExtensions
-	e_Description                                                                                            smithy.SchemaExtensions
-	eDisplayData                                                                                             smithy.SchemaExtensions
-	eDisplayData_DisplayName                                                                                 smithy.SchemaExtensions
-	eDisplayData_IconUrl                                                                                     smithy.SchemaExtensions
-	eDisplayData_Description                                                                                 smithy.SchemaExtensions
-	e_Duration                                                                                               smithy.SchemaExtensions
-	eEncryptionConfiguration                                                                                 smithy.SchemaExtensions
-	eEncryptionConfiguration_KeyType                                                                         smithy.SchemaExtensions
-	eEncryptionConfiguration_KmsKeyArn                                                                       smithy.SchemaExtensions
-	eEncryptionConfigurationDetails                                                                          smithy.SchemaExtensions
-	eEncryptionConfigurationDetails_KeyType                                                                  smithy.SchemaExtensions
-	eEncryptionConfigurationDetails_KmsKeyArn                                                                smithy.SchemaExtensions
-	eEncryptionConfigurationDetails_EncryptionStatus                                                         smithy.SchemaExtensions
-	eEncryptionConfigurationDetails_EncryptionStatusReason                                                   smithy.SchemaExtensions
-	eFederationProtocol                                                                                      smithy.SchemaExtensions
-	eFederationProtocol_SAML                                                                                 smithy.SchemaExtensions
-	eFederationProtocol_OAUTH                                                                                smithy.SchemaExtensions
-	e_FirstOrThirdPartyApplicationArnType                                                                    smithy.SchemaExtensions
-	eGrant                                                                                                   smithy.SchemaExtensions
-	eGrant_AuthorizationCode                                                                                 smithy.SchemaExtensions
-	eGrant_JwtBearer                                                                                         smithy.SchemaExtensions
-	eGrant_RefreshToken                                                                                      smithy.SchemaExtensions
-	eGrant_TokenExchange                                                                                     smithy.SchemaExtensions
-	eGrantItem                                                                                               smithy.SchemaExtensions
-	eGrantItem_GrantType                                                                                     smithy.SchemaExtensions
-	eGrantItem_Grant                                                                                         smithy.SchemaExtensions
-	e_Grants                                                                                                 smithy.SchemaExtensions
-	e_Grants_member                                                                                          smithy.SchemaExtensions
-	eGrantType                                                                                               smithy.SchemaExtensions
-	eGrantType_AUTHORIZATION_CODE                                                                            smithy.SchemaExtensions
-	eGrantType_REFRESH_TOKEN                                                                                 smithy.SchemaExtensions
-	eGrantType_JWT_BEARER                                                                                    smithy.SchemaExtensions
-	eGrantType_TOKEN_EXCHANGE                                                                                smithy.SchemaExtensions
-	eIamAuthenticationMethod                                                                                 smithy.SchemaExtensions
-	eIamAuthenticationMethod_ActorPolicy                                                                     smithy.SchemaExtensions
-	e_IconUrl                                                                                                smithy.SchemaExtensions
-	e_Id                                                                                                     smithy.SchemaExtensions
-	e_IdentityStoreArn                                                                                       smithy.SchemaExtensions
-	eInstanceAccessControlAttributeConfiguration                                                             smithy.SchemaExtensions
-	eInstanceAccessControlAttributeConfiguration_AccessControlAttributes                                     smithy.SchemaExtensions
-	eInstanceAccessControlAttributeConfigurationStatus                                                       smithy.SchemaExtensions
-	eInstanceAccessControlAttributeConfigurationStatus_ENABLED                                               smithy.SchemaExtensions
-	eInstanceAccessControlAttributeConfigurationStatus_CREATION_IN_PROGRESS                                  smithy.SchemaExtensions
-	eInstanceAccessControlAttributeConfigurationStatus_CREATION_FAILED                                       smithy.SchemaExtensions
-	e_InstanceAccessControlAttributeConfigurationStatusReason                                                smithy.SchemaExtensions
-	e_InstanceArn                                                                                            smithy.SchemaExtensions
-	e_InstanceIdentityStoreArn                                                                               smithy.SchemaExtensions
-	e_InstanceList                                                                                           smithy.SchemaExtensions
-	e_InstanceList_member                                                                                    smithy.SchemaExtensions
-	eInstanceMetadata                                                                                        smithy.SchemaExtensions
-	eInstanceMetadata_InstanceArn                                                                            smithy.SchemaExtensions
-	eInstanceMetadata_IdentityStoreId                                                                        smithy.SchemaExtensions
-	eInstanceMetadata_IdentityStoreArn                                                                       smithy.SchemaExtensions
-	eInstanceMetadata_OwnerAccountId                                                                         smithy.SchemaExtensions
-	eInstanceMetadata_Name                                                                                   smithy.SchemaExtensions
-	eInstanceMetadata_CreatedDate                                                                            smithy.SchemaExtensions
-	eInstanceMetadata_Status                                                                                 smithy.SchemaExtensions
-	eInstanceMetadata_StatusReason                                                                           smithy.SchemaExtensions
-	eInstanceMetadata_PrimaryRegion                                                                          smithy.SchemaExtensions
-	eInstanceMetadata_Regions                                                                                smithy.SchemaExtensions
-	eInstanceStatus                                                                                          smithy.SchemaExtensions
-	eInstanceStatus_CREATE_IN_PROGRESS                                                                       smithy.SchemaExtensions
-	eInstanceStatus_CREATE_FAILED                                                                            smithy.SchemaExtensions
-	eInstanceStatus_DELETE_IN_PROGRESS                                                                       smithy.SchemaExtensions
-	eInstanceStatus_ACTIVE                                                                                   smithy.SchemaExtensions
-	e_InternalFailureMessage                                                                                 smithy.SchemaExtensions
-	eInternalServerException                                                                                 smithy.SchemaExtensions
-	eInternalServerException_Message                                                                         smithy.SchemaExtensions
-	e_IpCidrList                                                                                             smithy.SchemaExtensions
-	e_IpCidrList_member                                                                                      smithy.SchemaExtensions
-	e_IpCidrType                                                                                             smithy.SchemaExtensions
-	e_IsPrimaryRegion                                                                                        smithy.SchemaExtensions
-	e_JMESPath                                                                                               smithy.SchemaExtensions
-	eJwksRetrievalOption                                                                                     smithy.SchemaExtensions
-	eJwksRetrievalOption_OPEN_ID_DISCOVERY                                                                   smithy.SchemaExtensions
-	eJwtBearerGrant                                                                                          smithy.SchemaExtensions
-	eJwtBearerGrant_AuthorizedTokenIssuers                                                                   smithy.SchemaExtensions
-	e_KmsKeyArn                                                                                              smithy.SchemaExtensions
-	eKmsKeyStatus                                                                                            smithy.SchemaExtensions
-	eKmsKeyStatus_UPDATING                                                                                   smithy.SchemaExtensions
-	eKmsKeyStatus_ENABLED                                                                                    smithy.SchemaExtensions
-	eKmsKeyStatus_UPDATE_FAILED                                                                              smithy.SchemaExtensions
-	eKmsKeyType                                                                                              smithy.SchemaExtensions
-	eKmsKeyType_AWS_OWNED_KMS_KEY                                                                            smithy.SchemaExtensions
-	eKmsKeyType_CUSTOMER_MANAGED_KEY                                                                         smithy.SchemaExtensions
-	eListAccountAssignmentsFilter                                                                            smithy.SchemaExtensions
-	eListAccountAssignmentsFilter_AccountId                                                                  smithy.SchemaExtensions
-	eListApplicationAssignmentsFilter                                                                        smithy.SchemaExtensions
-	eListApplicationAssignmentsFilter_ApplicationArn                                                         smithy.SchemaExtensions
-	eListApplicationsFilter                                                                                  smithy.SchemaExtensions
-	eListApplicationsFilter_ApplicationAccount                                                               smithy.SchemaExtensions
-	eListApplicationsFilter_ApplicationProvider                                                              smithy.SchemaExtensions
-	e_ManagedPolicyArn                                                                                       smithy.SchemaExtensions
-	e_ManagedPolicyName                                                                                      smithy.SchemaExtensions
-	e_ManagedPolicyPath                                                                                      smithy.SchemaExtensions
-	e_MaxResults                                                                                             smithy.SchemaExtensions
-	e_Name                                                                                                   smithy.SchemaExtensions
-	e_NameType                                                                                               smithy.SchemaExtensions
-	eNetworkConfigurationInfo                                                                                smithy.SchemaExtensions
-	eNetworkConfigurationInfo_VpceAccessRequired                                                             smithy.SchemaExtensions
-	eNetworkConfigurationInfo_RestrictSourceVpcs                                                             smithy.SchemaExtensions
-	eNetworkConfigurationInfo_AllowSourceIps                                                                 smithy.SchemaExtensions
-	eNetworkConfigurationInfo_ExcludeApplicationArns                                                         smithy.SchemaExtensions
-	eOidcJwtConfiguration                                                                                    smithy.SchemaExtensions
-	eOidcJwtConfiguration_IssuerUrl                                                                          smithy.SchemaExtensions
-	eOidcJwtConfiguration_ClaimAttributePath                                                                 smithy.SchemaExtensions
-	eOidcJwtConfiguration_IdentityStoreAttributePath                                                         smithy.SchemaExtensions
-	eOidcJwtConfiguration_JwksRetrievalOption                                                                smithy.SchemaExtensions
-	eOidcJwtUpdateConfiguration                                                                              smithy.SchemaExtensions
-	eOidcJwtUpdateConfiguration_ClaimAttributePath                                                           smithy.SchemaExtensions
-	eOidcJwtUpdateConfiguration_IdentityStoreAttributePath                                                   smithy.SchemaExtensions
-	eOidcJwtUpdateConfiguration_JwksRetrievalOption                                                          smithy.SchemaExtensions
-	eOperationStatusFilter                                                                                   smithy.SchemaExtensions
-	eOperationStatusFilter_Status                                                                            smithy.SchemaExtensions
-	ePermissionsBoundary                                                                                     smithy.SchemaExtensions
-	ePermissionsBoundary_CustomerManagedPolicyReference                                                      smithy.SchemaExtensions
-	ePermissionsBoundary_ManagedPolicyArn                                                                    smithy.SchemaExtensions
-	ePermissionSet                                                                                           smithy.SchemaExtensions
-	ePermissionSet_Name                                                                                      smithy.SchemaExtensions
-	ePermissionSet_PermissionSetArn                                                                          smithy.SchemaExtensions
-	ePermissionSet_Description                                                                               smithy.SchemaExtensions
-	ePermissionSet_CreatedDate                                                                               smithy.SchemaExtensions
-	ePermissionSet_SessionDuration                                                                           smithy.SchemaExtensions
-	ePermissionSet_RelayState                                                                                smithy.SchemaExtensions
-	e_PermissionSetArn                                                                                       smithy.SchemaExtensions
-	e_PermissionSetDescription                                                                               smithy.SchemaExtensions
-	e_PermissionSetList                                                                                      smithy.SchemaExtensions
-	e_PermissionSetList_member                                                                               smithy.SchemaExtensions
-	e_PermissionSetName                                                                                      smithy.SchemaExtensions
-	e_PermissionSetPolicyDocument                                                                            smithy.SchemaExtensions
-	ePermissionSetProvisioningStatus                                                                         smithy.SchemaExtensions
-	ePermissionSetProvisioningStatus_Status                                                                  smithy.SchemaExtensions
-	ePermissionSetProvisioningStatus_RequestId                                                               smithy.SchemaExtensions
-	ePermissionSetProvisioningStatus_AccountId                                                               smithy.SchemaExtensions
-	ePermissionSetProvisioningStatus_PermissionSetArn                                                        smithy.SchemaExtensions
-	ePermissionSetProvisioningStatus_FailureReason                                                           smithy.SchemaExtensions
-	ePermissionSetProvisioningStatus_CreatedDate                                                             smithy.SchemaExtensions
-	e_PermissionSetProvisioningStatusList                                                                    smithy.SchemaExtensions
-	e_PermissionSetProvisioningStatusList_member                                                             smithy.SchemaExtensions
-	ePermissionSetProvisioningStatusMetadata                                                                 smithy.SchemaExtensions
-	ePermissionSetProvisioningStatusMetadata_Status                                                          smithy.SchemaExtensions
-	ePermissionSetProvisioningStatusMetadata_RequestId                                                       smithy.SchemaExtensions
-	ePermissionSetProvisioningStatusMetadata_CreatedDate                                                     smithy.SchemaExtensions
-	ePortalOptions                                                                                           smithy.SchemaExtensions
-	ePortalOptions_SignInOptions                                                                             smithy.SchemaExtensions
-	ePortalOptions_Visibility                                                                                smithy.SchemaExtensions
-	e_PrincipalId                                                                                            smithy.SchemaExtensions
-	ePrincipalType                                                                                           smithy.SchemaExtensions
-	ePrincipalType_USER                                                                                      smithy.SchemaExtensions
-	ePrincipalType_GROUP                                                                                     smithy.SchemaExtensions
-	eProvisioningStatus                                                                                      smithy.SchemaExtensions
-	eProvisioningStatus_LATEST_PERMISSION_SET_PROVISIONED                                                    smithy.SchemaExtensions
-	eProvisioningStatus_LATEST_PERMISSION_SET_NOT_PROVISIONED                                                smithy.SchemaExtensions
-	eProvisionTargetType                                                                                     smithy.SchemaExtensions
-	eProvisionTargetType_AWS_ACCOUNT                                                                         smithy.SchemaExtensions
-	eProvisionTargetType_ALL_PROVISIONED_ACCOUNTS                                                            smithy.SchemaExtensions
-	e_Reason                                                                                                 smithy.SchemaExtensions
-	e_RedirectUris                                                                                           smithy.SchemaExtensions
-	e_RedirectUris_member                                                                                    smithy.SchemaExtensions
-	eRefreshTokenGrant                                                                                       smithy.SchemaExtensions
-	eRegionMetadata                                                                                          smithy.SchemaExtensions
-	eRegionMetadata_RegionName                                                                               smithy.SchemaExtensions
-	eRegionMetadata_Status                                                                                   smithy.SchemaExtensions
-	eRegionMetadata_AddedDate                                                                                smithy.SchemaExtensions
-	eRegionMetadata_IsPrimaryRegion                                                                          smithy.SchemaExtensions
-	e_RegionMetadataList                                                                                     smithy.SchemaExtensions
-	e_RegionMetadataList_member                                                                              smithy.SchemaExtensions
-	e_RegionName                                                                                             smithy.SchemaExtensions
-	eRegionScope                                                                                             smithy.SchemaExtensions
-	eRegionScope_CURRENT_REGION                                                                              smithy.SchemaExtensions
-	eRegionScope_ALL_REGIONS                                                                                 smithy.SchemaExtensions
-	eRegionStatus                                                                                            smithy.SchemaExtensions
-	eRegionStatus_ACTIVE                                                                                     smithy.SchemaExtensions
-	eRegionStatus_ADDING                                                                                     smithy.SchemaExtensions
-	eRegionStatus_REMOVING                                                                                   smithy.SchemaExtensions
-	e_RelayState                                                                                             smithy.SchemaExtensions
-	eResourceNotFoundException                                                                               smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                                                       smithy.SchemaExtensions
-	eResourceNotFoundException_Reason                                                                        smithy.SchemaExtensions
-	eResourceNotFoundExceptionReason                                                                         smithy.SchemaExtensions
-	eResourceNotFoundExceptionReason_KMS_NOT_FOUND_EXCEPTION                                                 smithy.SchemaExtensions
-	e_ResourceNotFoundMessage                                                                                smithy.SchemaExtensions
-	eResourceServerConfig                                                                                    smithy.SchemaExtensions
-	eResourceServerConfig_Scopes                                                                             smithy.SchemaExtensions
-	e_ResourceServerScope                                                                                    smithy.SchemaExtensions
-	eResourceServerScopeDetails                                                                              smithy.SchemaExtensions
-	eResourceServerScopeDetails_LongDescription                                                              smithy.SchemaExtensions
-	eResourceServerScopeDetails_DetailedTitle                                                                smithy.SchemaExtensions
-	e_ResourceServerScopes                                                                                   smithy.SchemaExtensions
-	e_ResourceServerScopes_key                                                                               smithy.SchemaExtensions
-	e_ResourceServerScopes_value                                                                             smithy.SchemaExtensions
-	e_Scope                                                                                                  smithy.SchemaExtensions
-	eScopeDetails                                                                                            smithy.SchemaExtensions
-	eScopeDetails_Scope                                                                                      smithy.SchemaExtensions
-	eScopeDetails_AuthorizedTargets                                                                          smithy.SchemaExtensions
-	e_Scopes                                                                                                 smithy.SchemaExtensions
-	e_Scopes_member                                                                                          smithy.SchemaExtensions
-	e_ScopeTarget                                                                                            smithy.SchemaExtensions
-	e_ScopeTargets                                                                                           smithy.SchemaExtensions
-	e_ScopeTargets_member                                                                                    smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                                                                   smithy.SchemaExtensions
-	e_ServiceQuotaExceededMessage                                                                            smithy.SchemaExtensions
-	eSignInOptions                                                                                           smithy.SchemaExtensions
-	eSignInOptions_Origin                                                                                    smithy.SchemaExtensions
-	eSignInOptions_ApplicationUrl                                                                            smithy.SchemaExtensions
-	eSignInOrigin                                                                                            smithy.SchemaExtensions
-	eSignInOrigin_IDENTITY_CENTER                                                                            smithy.SchemaExtensions
-	eSignInOrigin_APPLICATION                                                                                smithy.SchemaExtensions
-	eStatusValues                                                                                            smithy.SchemaExtensions
-	eStatusValues_IN_PROGRESS                                                                                smithy.SchemaExtensions
-	eStatusValues_FAILED                                                                                     smithy.SchemaExtensions
-	eStatusValues_SUCCEEDED                                                                                  smithy.SchemaExtensions
-	eTag                                                                                                     smithy.SchemaExtensions
-	eTag_Key                                                                                                 smithy.SchemaExtensions
-	eTag_Value                                                                                               smithy.SchemaExtensions
-	e_TaggableResourceArn                                                                                    smithy.SchemaExtensions
-	e_TagKey                                                                                                 smithy.SchemaExtensions
-	e_TagKeyList                                                                                             smithy.SchemaExtensions
-	e_TagKeyList_member                                                                                      smithy.SchemaExtensions
-	e_TagList                                                                                                smithy.SchemaExtensions
-	e_TagList_member                                                                                         smithy.SchemaExtensions
-	e_TagValue                                                                                               smithy.SchemaExtensions
-	e_TargetId                                                                                               smithy.SchemaExtensions
-	eTargetType                                                                                              smithy.SchemaExtensions
-	eTargetType_AWS_ACCOUNT                                                                                  smithy.SchemaExtensions
-	eThrottlingException                                                                                     smithy.SchemaExtensions
-	eThrottlingException_Message                                                                             smithy.SchemaExtensions
-	eThrottlingException_Reason                                                                              smithy.SchemaExtensions
-	e_ThrottlingExceptionMessage                                                                             smithy.SchemaExtensions
-	eThrottlingExceptionReason                                                                               smithy.SchemaExtensions
-	eThrottlingExceptionReason_KMS_THROTTLING_EXCEPTION                                                      smithy.SchemaExtensions
-	e_Token                                                                                                  smithy.SchemaExtensions
-	eTokenExchangeGrant                                                                                      smithy.SchemaExtensions
-	e_TokenIssuerAudience                                                                                    smithy.SchemaExtensions
-	e_TokenIssuerAudiences                                                                                   smithy.SchemaExtensions
-	e_TokenIssuerAudiences_member                                                                            smithy.SchemaExtensions
-	e_TrustedTokenIssuerArn                                                                                  smithy.SchemaExtensions
-	eTrustedTokenIssuerConfiguration                                                                         smithy.SchemaExtensions
-	eTrustedTokenIssuerConfiguration_OidcJwtConfiguration                                                    smithy.SchemaExtensions
-	e_TrustedTokenIssuerList                                                                                 smithy.SchemaExtensions
-	e_TrustedTokenIssuerList_member                                                                          smithy.SchemaExtensions
-	eTrustedTokenIssuerMetadata                                                                              smithy.SchemaExtensions
-	eTrustedTokenIssuerMetadata_TrustedTokenIssuerArn                                                        smithy.SchemaExtensions
-	eTrustedTokenIssuerMetadata_Name                                                                         smithy.SchemaExtensions
-	eTrustedTokenIssuerMetadata_TrustedTokenIssuerType                                                       smithy.SchemaExtensions
-	e_TrustedTokenIssuerName                                                                                 smithy.SchemaExtensions
-	eTrustedTokenIssuerType                                                                                  smithy.SchemaExtensions
-	eTrustedTokenIssuerType_OIDC_JWT                                                                         smithy.SchemaExtensions
-	eTrustedTokenIssuerUpdateConfiguration                                                                   smithy.SchemaExtensions
-	eTrustedTokenIssuerUpdateConfiguration_OidcJwtConfiguration                                              smithy.SchemaExtensions
-	e_TrustedTokenIssuerUrl                                                                                  smithy.SchemaExtensions
-	eUpdateApplicationPortalOptions                                                                          smithy.SchemaExtensions
-	eUpdateApplicationPortalOptions_SignInOptions                                                            smithy.SchemaExtensions
-	e_URI                                                                                                    smithy.SchemaExtensions
-	eUserBackgroundSessionApplicationStatus                                                                  smithy.SchemaExtensions
-	eUserBackgroundSessionApplicationStatus_ENABLED                                                          smithy.SchemaExtensions
-	eUserBackgroundSessionApplicationStatus_DISABLED                                                         smithy.SchemaExtensions
-	e_UUId                                                                                                   smithy.SchemaExtensions
-	eValidationException                                                                                     smithy.SchemaExtensions
-	eValidationException_Message                                                                             smithy.SchemaExtensions
-	eValidationException_Reason                                                                              smithy.SchemaExtensions
-	e_ValidationExceptionMessage                                                                             smithy.SchemaExtensions
-	eValidationExceptionReason                                                                               smithy.SchemaExtensions
-	eValidationExceptionReason_KMS_INVALID_KEY_USAGE_EXCEPTION                                               smithy.SchemaExtensions
-	eValidationExceptionReason_KMS_INVALID_STATE_EXCEPTION                                                   smithy.SchemaExtensions
-	eValidationExceptionReason_KMS_DISABLED_EXCEPTION                                                        smithy.SchemaExtensions
-	e_VpcArn                                                                                                 smithy.SchemaExtensions
-	e_VpcArnList                                                                                             smithy.SchemaExtensions
-	e_VpcArnList_member                                                                                      smithy.SchemaExtensions
-	eAddRegionRequest                                                                                        smithy.SchemaExtensions
-	eAddRegionRequest_InstanceArn                                                                            smithy.SchemaExtensions
-	eAddRegionRequest_RegionName                                                                             smithy.SchemaExtensions
-	eAddRegionResponse                                                                                       smithy.SchemaExtensions
-	eAddRegionResponse_Status                                                                                smithy.SchemaExtensions
-	eAttachCustomerManagedPolicyReferenceToPermissionSetRequest                                              smithy.SchemaExtensions
-	eAttachCustomerManagedPolicyReferenceToPermissionSetRequest_InstanceArn                                  smithy.SchemaExtensions
-	eAttachCustomerManagedPolicyReferenceToPermissionSetRequest_PermissionSetArn                             smithy.SchemaExtensions
-	eAttachCustomerManagedPolicyReferenceToPermissionSetRequest_CustomerManagedPolicyReference               smithy.SchemaExtensions
-	eAttachCustomerManagedPolicyReferenceToPermissionSetResponse                                             smithy.SchemaExtensions
-	eAttachManagedPolicyToPermissionSetRequest                                                               smithy.SchemaExtensions
-	eAttachManagedPolicyToPermissionSetRequest_InstanceArn                                                   smithy.SchemaExtensions
-	eAttachManagedPolicyToPermissionSetRequest_PermissionSetArn                                              smithy.SchemaExtensions
-	eAttachManagedPolicyToPermissionSetRequest_ManagedPolicyArn                                              smithy.SchemaExtensions
-	eAttachManagedPolicyToPermissionSetResponse                                                              smithy.SchemaExtensions
-	eCreateAccountAssignmentRequest                                                                          smithy.SchemaExtensions
-	eCreateAccountAssignmentRequest_InstanceArn                                                              smithy.SchemaExtensions
-	eCreateAccountAssignmentRequest_TargetId                                                                 smithy.SchemaExtensions
-	eCreateAccountAssignmentRequest_TargetType                                                               smithy.SchemaExtensions
-	eCreateAccountAssignmentRequest_PermissionSetArn                                                         smithy.SchemaExtensions
-	eCreateAccountAssignmentRequest_PrincipalType                                                            smithy.SchemaExtensions
-	eCreateAccountAssignmentRequest_PrincipalId                                                              smithy.SchemaExtensions
-	eCreateAccountAssignmentResponse                                                                         smithy.SchemaExtensions
-	eCreateAccountAssignmentResponse_AccountAssignmentCreationStatus                                         smithy.SchemaExtensions
-	eCreateApplicationAssignmentRequest                                                                      smithy.SchemaExtensions
-	eCreateApplicationAssignmentRequest_ApplicationArn                                                       smithy.SchemaExtensions
-	eCreateApplicationAssignmentRequest_PrincipalId                                                          smithy.SchemaExtensions
-	eCreateApplicationAssignmentRequest_PrincipalType                                                        smithy.SchemaExtensions
-	eCreateApplicationAssignmentResponse                                                                     smithy.SchemaExtensions
-	eCreateApplicationRequest                                                                                smithy.SchemaExtensions
-	eCreateApplicationRequest_InstanceArn                                                                    smithy.SchemaExtensions
-	eCreateApplicationRequest_ApplicationProviderArn                                                         smithy.SchemaExtensions
-	eCreateApplicationRequest_Name                                                                           smithy.SchemaExtensions
-	eCreateApplicationRequest_Description                                                                    smithy.SchemaExtensions
-	eCreateApplicationRequest_PortalOptions                                                                  smithy.SchemaExtensions
-	eCreateApplicationRequest_Tags                                                                           smithy.SchemaExtensions
-	eCreateApplicationRequest_Status                                                                         smithy.SchemaExtensions
-	eCreateApplicationRequest_ClientToken                                                                    smithy.SchemaExtensions
-	eCreateApplicationResponse                                                                               smithy.SchemaExtensions
-	eCreateApplicationResponse_ApplicationArn                                                                smithy.SchemaExtensions
-	eCreateApplicationResponse_InstanceArn                                                                   smithy.SchemaExtensions
-	eCreateApplicationResponse_IdentityStoreArn                                                              smithy.SchemaExtensions
-	eCreateInstanceAccessControlAttributeConfigurationRequest                                                smithy.SchemaExtensions
-	eCreateInstanceAccessControlAttributeConfigurationRequest_InstanceArn                                    smithy.SchemaExtensions
-	eCreateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration    smithy.SchemaExtensions
-	eCreateInstanceAccessControlAttributeConfigurationResponse                                               smithy.SchemaExtensions
-	eCreateInstanceRequest                                                                                   smithy.SchemaExtensions
-	eCreateInstanceRequest_Name                                                                              smithy.SchemaExtensions
-	eCreateInstanceRequest_ClientToken                                                                       smithy.SchemaExtensions
-	eCreateInstanceRequest_Tags                                                                              smithy.SchemaExtensions
-	eCreateInstanceResponse                                                                                  smithy.SchemaExtensions
-	eCreateInstanceResponse_InstanceArn                                                                      smithy.SchemaExtensions
-	eCreatePermissionSetRequest                                                                              smithy.SchemaExtensions
-	eCreatePermissionSetRequest_Name                                                                         smithy.SchemaExtensions
-	eCreatePermissionSetRequest_Description                                                                  smithy.SchemaExtensions
-	eCreatePermissionSetRequest_InstanceArn                                                                  smithy.SchemaExtensions
-	eCreatePermissionSetRequest_SessionDuration                                                              smithy.SchemaExtensions
-	eCreatePermissionSetRequest_RelayState                                                                   smithy.SchemaExtensions
-	eCreatePermissionSetRequest_Tags                                                                         smithy.SchemaExtensions
-	eCreatePermissionSetResponse                                                                             smithy.SchemaExtensions
-	eCreatePermissionSetResponse_PermissionSet                                                               smithy.SchemaExtensions
-	eCreateTrustedTokenIssuerRequest                                                                         smithy.SchemaExtensions
-	eCreateTrustedTokenIssuerRequest_InstanceArn                                                             smithy.SchemaExtensions
-	eCreateTrustedTokenIssuerRequest_Name                                                                    smithy.SchemaExtensions
-	eCreateTrustedTokenIssuerRequest_TrustedTokenIssuerType                                                  smithy.SchemaExtensions
-	eCreateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration                                         smithy.SchemaExtensions
-	eCreateTrustedTokenIssuerRequest_ClientToken                                                             smithy.SchemaExtensions
-	eCreateTrustedTokenIssuerRequest_Tags                                                                    smithy.SchemaExtensions
-	eCreateTrustedTokenIssuerResponse                                                                        smithy.SchemaExtensions
-	eCreateTrustedTokenIssuerResponse_TrustedTokenIssuerArn                                                  smithy.SchemaExtensions
-	eDeleteAccountAssignmentRequest                                                                          smithy.SchemaExtensions
-	eDeleteAccountAssignmentRequest_InstanceArn                                                              smithy.SchemaExtensions
-	eDeleteAccountAssignmentRequest_TargetId                                                                 smithy.SchemaExtensions
-	eDeleteAccountAssignmentRequest_TargetType                                                               smithy.SchemaExtensions
-	eDeleteAccountAssignmentRequest_PermissionSetArn                                                         smithy.SchemaExtensions
-	eDeleteAccountAssignmentRequest_PrincipalType                                                            smithy.SchemaExtensions
-	eDeleteAccountAssignmentRequest_PrincipalId                                                              smithy.SchemaExtensions
-	eDeleteAccountAssignmentResponse                                                                         smithy.SchemaExtensions
-	eDeleteAccountAssignmentResponse_AccountAssignmentDeletionStatus                                         smithy.SchemaExtensions
-	eDeleteApplicationAccessScopeRequest                                                                     smithy.SchemaExtensions
-	eDeleteApplicationAccessScopeRequest_ApplicationArn                                                      smithy.SchemaExtensions
-	eDeleteApplicationAccessScopeRequest_Scope                                                               smithy.SchemaExtensions
-	eDeleteApplicationAssignmentRequest                                                                      smithy.SchemaExtensions
-	eDeleteApplicationAssignmentRequest_ApplicationArn                                                       smithy.SchemaExtensions
-	eDeleteApplicationAssignmentRequest_PrincipalId                                                          smithy.SchemaExtensions
-	eDeleteApplicationAssignmentRequest_PrincipalType                                                        smithy.SchemaExtensions
-	eDeleteApplicationAssignmentResponse                                                                     smithy.SchemaExtensions
-	eDeleteApplicationAuthenticationMethodRequest                                                            smithy.SchemaExtensions
-	eDeleteApplicationAuthenticationMethodRequest_ApplicationArn                                             smithy.SchemaExtensions
-	eDeleteApplicationAuthenticationMethodRequest_AuthenticationMethodType                                   smithy.SchemaExtensions
-	eDeleteApplicationGrantRequest                                                                           smithy.SchemaExtensions
-	eDeleteApplicationGrantRequest_ApplicationArn                                                            smithy.SchemaExtensions
-	eDeleteApplicationGrantRequest_GrantType                                                                 smithy.SchemaExtensions
-	eDeleteApplicationRequest                                                                                smithy.SchemaExtensions
-	eDeleteApplicationRequest_ApplicationArn                                                                 smithy.SchemaExtensions
-	eDeleteApplicationResponse                                                                               smithy.SchemaExtensions
-	eDeleteInlinePolicyFromPermissionSetRequest                                                              smithy.SchemaExtensions
-	eDeleteInlinePolicyFromPermissionSetRequest_InstanceArn                                                  smithy.SchemaExtensions
-	eDeleteInlinePolicyFromPermissionSetRequest_PermissionSetArn                                             smithy.SchemaExtensions
-	eDeleteInlinePolicyFromPermissionSetResponse                                                             smithy.SchemaExtensions
-	eDeleteInstanceAccessControlAttributeConfigurationRequest                                                smithy.SchemaExtensions
-	eDeleteInstanceAccessControlAttributeConfigurationRequest_InstanceArn                                    smithy.SchemaExtensions
-	eDeleteInstanceAccessControlAttributeConfigurationResponse                                               smithy.SchemaExtensions
-	eDeleteInstanceRequest                                                                                   smithy.SchemaExtensions
-	eDeleteInstanceRequest_InstanceArn                                                                       smithy.SchemaExtensions
-	eDeleteInstanceResponse                                                                                  smithy.SchemaExtensions
-	eDeletePermissionsBoundaryFromPermissionSetRequest                                                       smithy.SchemaExtensions
-	eDeletePermissionsBoundaryFromPermissionSetRequest_InstanceArn                                           smithy.SchemaExtensions
-	eDeletePermissionsBoundaryFromPermissionSetRequest_PermissionSetArn                                      smithy.SchemaExtensions
-	eDeletePermissionsBoundaryFromPermissionSetResponse                                                      smithy.SchemaExtensions
-	eDeletePermissionSetRequest                                                                              smithy.SchemaExtensions
-	eDeletePermissionSetRequest_InstanceArn                                                                  smithy.SchemaExtensions
-	eDeletePermissionSetRequest_PermissionSetArn                                                             smithy.SchemaExtensions
-	eDeletePermissionSetResponse                                                                             smithy.SchemaExtensions
-	eDeleteTrustedTokenIssuerRequest                                                                         smithy.SchemaExtensions
-	eDeleteTrustedTokenIssuerRequest_TrustedTokenIssuerArn                                                   smithy.SchemaExtensions
-	eDeleteTrustedTokenIssuerResponse                                                                        smithy.SchemaExtensions
-	eDescribeAccountAssignmentCreationStatusRequest                                                          smithy.SchemaExtensions
-	eDescribeAccountAssignmentCreationStatusRequest_InstanceArn                                              smithy.SchemaExtensions
-	eDescribeAccountAssignmentCreationStatusRequest_AccountAssignmentCreationRequestId                       smithy.SchemaExtensions
-	eDescribeAccountAssignmentCreationStatusResponse                                                         smithy.SchemaExtensions
-	eDescribeAccountAssignmentCreationStatusResponse_AccountAssignmentCreationStatus                         smithy.SchemaExtensions
-	eDescribeAccountAssignmentDeletionStatusRequest                                                          smithy.SchemaExtensions
-	eDescribeAccountAssignmentDeletionStatusRequest_InstanceArn                                              smithy.SchemaExtensions
-	eDescribeAccountAssignmentDeletionStatusRequest_AccountAssignmentDeletionRequestId                       smithy.SchemaExtensions
-	eDescribeAccountAssignmentDeletionStatusResponse                                                         smithy.SchemaExtensions
-	eDescribeAccountAssignmentDeletionStatusResponse_AccountAssignmentDeletionStatus                         smithy.SchemaExtensions
-	eDescribeApplicationAssignmentRequest                                                                    smithy.SchemaExtensions
-	eDescribeApplicationAssignmentRequest_ApplicationArn                                                     smithy.SchemaExtensions
-	eDescribeApplicationAssignmentRequest_PrincipalId                                                        smithy.SchemaExtensions
-	eDescribeApplicationAssignmentRequest_PrincipalType                                                      smithy.SchemaExtensions
-	eDescribeApplicationAssignmentResponse                                                                   smithy.SchemaExtensions
-	eDescribeApplicationAssignmentResponse_PrincipalType                                                     smithy.SchemaExtensions
-	eDescribeApplicationAssignmentResponse_PrincipalId                                                       smithy.SchemaExtensions
-	eDescribeApplicationAssignmentResponse_ApplicationArn                                                    smithy.SchemaExtensions
-	eDescribeApplicationRequest                                                                              smithy.SchemaExtensions
-	eDescribeApplicationRequest_ApplicationArn                                                               smithy.SchemaExtensions
-	eDescribeApplicationResponse                                                                             smithy.SchemaExtensions
-	eDescribeApplicationResponse_ApplicationArn                                                              smithy.SchemaExtensions
-	eDescribeApplicationResponse_ApplicationProviderArn                                                      smithy.SchemaExtensions
-	eDescribeApplicationResponse_Name                                                                        smithy.SchemaExtensions
-	eDescribeApplicationResponse_ApplicationAccount                                                          smithy.SchemaExtensions
-	eDescribeApplicationResponse_InstanceArn                                                                 smithy.SchemaExtensions
-	eDescribeApplicationResponse_IdentityStoreArn                                                            smithy.SchemaExtensions
-	eDescribeApplicationResponse_Status                                                                      smithy.SchemaExtensions
-	eDescribeApplicationResponse_PortalOptions                                                               smithy.SchemaExtensions
-	eDescribeApplicationResponse_Description                                                                 smithy.SchemaExtensions
-	eDescribeApplicationResponse_CreatedDate                                                                 smithy.SchemaExtensions
-	eDescribeApplicationResponse_CreatedFrom                                                                 smithy.SchemaExtensions
-	eDescribeApplicationProviderRequest                                                                      smithy.SchemaExtensions
-	eDescribeApplicationProviderRequest_ApplicationProviderArn                                               smithy.SchemaExtensions
-	eDescribeApplicationProviderResponse                                                                     smithy.SchemaExtensions
-	eDescribeApplicationProviderResponse_ApplicationProviderArn                                              smithy.SchemaExtensions
-	eDescribeApplicationProviderResponse_FederationProtocol                                                  smithy.SchemaExtensions
-	eDescribeApplicationProviderResponse_DisplayData                                                         smithy.SchemaExtensions
-	eDescribeApplicationProviderResponse_ResourceServerConfig                                                smithy.SchemaExtensions
-	eDescribeInstanceAccessControlAttributeConfigurationRequest                                              smithy.SchemaExtensions
-	eDescribeInstanceAccessControlAttributeConfigurationRequest_InstanceArn                                  smithy.SchemaExtensions
-	eDescribeInstanceAccessControlAttributeConfigurationResponse                                             smithy.SchemaExtensions
-	eDescribeInstanceAccessControlAttributeConfigurationResponse_Status                                      smithy.SchemaExtensions
-	eDescribeInstanceAccessControlAttributeConfigurationResponse_StatusReason                                smithy.SchemaExtensions
-	eDescribeInstanceAccessControlAttributeConfigurationResponse_InstanceAccessControlAttributeConfiguration smithy.SchemaExtensions
-	eDescribeInstanceRequest                                                                                 smithy.SchemaExtensions
-	eDescribeInstanceRequest_InstanceArn                                                                     smithy.SchemaExtensions
-	eDescribeInstanceResponse                                                                                smithy.SchemaExtensions
-	eDescribeInstanceResponse_InstanceArn                                                                    smithy.SchemaExtensions
-	eDescribeInstanceResponse_IdentityStoreId                                                                smithy.SchemaExtensions
-	eDescribeInstanceResponse_IdentityStoreArn                                                               smithy.SchemaExtensions
-	eDescribeInstanceResponse_OwnerAccountId                                                                 smithy.SchemaExtensions
-	eDescribeInstanceResponse_Name                                                                           smithy.SchemaExtensions
-	eDescribeInstanceResponse_CreatedDate                                                                    smithy.SchemaExtensions
-	eDescribeInstanceResponse_Status                                                                         smithy.SchemaExtensions
-	eDescribeInstanceResponse_StatusReason                                                                   smithy.SchemaExtensions
-	eDescribeInstanceResponse_PrimaryRegion                                                                  smithy.SchemaExtensions
-	eDescribeInstanceResponse_Regions                                                                        smithy.SchemaExtensions
-	eDescribeInstanceResponse_EncryptionConfigurationDetails                                                 smithy.SchemaExtensions
-	eDescribeInstanceResponse_NetworkConfigurationDetails                                                    smithy.SchemaExtensions
-	eDescribeInstanceResponse_PermissionSetsEnabled                                                          smithy.SchemaExtensions
-	eDescribePermissionSetRequest                                                                            smithy.SchemaExtensions
-	eDescribePermissionSetRequest_InstanceArn                                                                smithy.SchemaExtensions
-	eDescribePermissionSetRequest_PermissionSetArn                                                           smithy.SchemaExtensions
-	eDescribePermissionSetResponse                                                                           smithy.SchemaExtensions
-	eDescribePermissionSetResponse_PermissionSet                                                             smithy.SchemaExtensions
-	eDescribePermissionSetProvisioningStatusRequest                                                          smithy.SchemaExtensions
-	eDescribePermissionSetProvisioningStatusRequest_InstanceArn                                              smithy.SchemaExtensions
-	eDescribePermissionSetProvisioningStatusRequest_ProvisionPermissionSetRequestId                          smithy.SchemaExtensions
-	eDescribePermissionSetProvisioningStatusResponse                                                         smithy.SchemaExtensions
-	eDescribePermissionSetProvisioningStatusResponse_PermissionSetProvisioningStatus                         smithy.SchemaExtensions
-	eDescribeRegionRequest                                                                                   smithy.SchemaExtensions
-	eDescribeRegionRequest_InstanceArn                                                                       smithy.SchemaExtensions
-	eDescribeRegionRequest_RegionName                                                                        smithy.SchemaExtensions
-	eDescribeRegionResponse                                                                                  smithy.SchemaExtensions
-	eDescribeRegionResponse_RegionName                                                                       smithy.SchemaExtensions
-	eDescribeRegionResponse_Status                                                                           smithy.SchemaExtensions
-	eDescribeRegionResponse_AddedDate                                                                        smithy.SchemaExtensions
-	eDescribeRegionResponse_IsPrimaryRegion                                                                  smithy.SchemaExtensions
-	eDescribeTrustedTokenIssuerRequest                                                                       smithy.SchemaExtensions
-	eDescribeTrustedTokenIssuerRequest_TrustedTokenIssuerArn                                                 smithy.SchemaExtensions
-	eDescribeTrustedTokenIssuerResponse                                                                      smithy.SchemaExtensions
-	eDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerArn                                                smithy.SchemaExtensions
-	eDescribeTrustedTokenIssuerResponse_Name                                                                 smithy.SchemaExtensions
-	eDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerType                                               smithy.SchemaExtensions
-	eDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerConfiguration                                      smithy.SchemaExtensions
-	eDetachCustomerManagedPolicyReferenceFromPermissionSetRequest                                            smithy.SchemaExtensions
-	eDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_InstanceArn                                smithy.SchemaExtensions
-	eDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_PermissionSetArn                           smithy.SchemaExtensions
-	eDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_CustomerManagedPolicyReference             smithy.SchemaExtensions
-	eDetachCustomerManagedPolicyReferenceFromPermissionSetResponse                                           smithy.SchemaExtensions
-	eDetachManagedPolicyFromPermissionSetRequest                                                             smithy.SchemaExtensions
-	eDetachManagedPolicyFromPermissionSetRequest_InstanceArn                                                 smithy.SchemaExtensions
-	eDetachManagedPolicyFromPermissionSetRequest_PermissionSetArn                                            smithy.SchemaExtensions
-	eDetachManagedPolicyFromPermissionSetRequest_ManagedPolicyArn                                            smithy.SchemaExtensions
-	eDetachManagedPolicyFromPermissionSetResponse                                                            smithy.SchemaExtensions
-	eGetApplicationAccessScopeRequest                                                                        smithy.SchemaExtensions
-	eGetApplicationAccessScopeRequest_ApplicationArn                                                         smithy.SchemaExtensions
-	eGetApplicationAccessScopeRequest_Scope                                                                  smithy.SchemaExtensions
-	eGetApplicationAccessScopeResponse                                                                       smithy.SchemaExtensions
-	eGetApplicationAccessScopeResponse_Scope                                                                 smithy.SchemaExtensions
-	eGetApplicationAccessScopeResponse_AuthorizedTargets                                                     smithy.SchemaExtensions
-	eGetApplicationAssignmentConfigurationRequest                                                            smithy.SchemaExtensions
-	eGetApplicationAssignmentConfigurationRequest_ApplicationArn                                             smithy.SchemaExtensions
-	eGetApplicationAssignmentConfigurationResponse                                                           smithy.SchemaExtensions
-	eGetApplicationAssignmentConfigurationResponse_AssignmentRequired                                        smithy.SchemaExtensions
-	eGetApplicationAuthenticationMethodRequest                                                               smithy.SchemaExtensions
-	eGetApplicationAuthenticationMethodRequest_ApplicationArn                                                smithy.SchemaExtensions
-	eGetApplicationAuthenticationMethodRequest_AuthenticationMethodType                                      smithy.SchemaExtensions
-	eGetApplicationAuthenticationMethodResponse                                                              smithy.SchemaExtensions
-	eGetApplicationAuthenticationMethodResponse_AuthenticationMethod                                         smithy.SchemaExtensions
-	eGetApplicationGrantRequest                                                                              smithy.SchemaExtensions
-	eGetApplicationGrantRequest_ApplicationArn                                                               smithy.SchemaExtensions
-	eGetApplicationGrantRequest_GrantType                                                                    smithy.SchemaExtensions
-	eGetApplicationGrantResponse                                                                             smithy.SchemaExtensions
-	eGetApplicationGrantResponse_Grant                                                                       smithy.SchemaExtensions
-	eGetApplicationSessionConfigurationRequest                                                               smithy.SchemaExtensions
-	eGetApplicationSessionConfigurationRequest_ApplicationArn                                                smithy.SchemaExtensions
-	eGetApplicationSessionConfigurationResponse                                                              smithy.SchemaExtensions
-	eGetApplicationSessionConfigurationResponse_UserBackgroundSessionApplicationStatus                       smithy.SchemaExtensions
-	eGetInlinePolicyForPermissionSetRequest                                                                  smithy.SchemaExtensions
-	eGetInlinePolicyForPermissionSetRequest_InstanceArn                                                      smithy.SchemaExtensions
-	eGetInlinePolicyForPermissionSetRequest_PermissionSetArn                                                 smithy.SchemaExtensions
-	eGetInlinePolicyForPermissionSetResponse                                                                 smithy.SchemaExtensions
-	eGetInlinePolicyForPermissionSetResponse_InlinePolicy                                                    smithy.SchemaExtensions
-	eGetPermissionsBoundaryForPermissionSetRequest                                                           smithy.SchemaExtensions
-	eGetPermissionsBoundaryForPermissionSetRequest_InstanceArn                                               smithy.SchemaExtensions
-	eGetPermissionsBoundaryForPermissionSetRequest_PermissionSetArn                                          smithy.SchemaExtensions
-	eGetPermissionsBoundaryForPermissionSetResponse                                                          smithy.SchemaExtensions
-	eGetPermissionsBoundaryForPermissionSetResponse_PermissionsBoundary                                      smithy.SchemaExtensions
-	eListAccountAssignmentCreationStatusRequest                                                              smithy.SchemaExtensions
-	eListAccountAssignmentCreationStatusRequest_InstanceArn                                                  smithy.SchemaExtensions
-	eListAccountAssignmentCreationStatusRequest_MaxResults                                                   smithy.SchemaExtensions
-	eListAccountAssignmentCreationStatusRequest_NextToken                                                    smithy.SchemaExtensions
-	eListAccountAssignmentCreationStatusRequest_Filter                                                       smithy.SchemaExtensions
-	eListAccountAssignmentCreationStatusResponse                                                             smithy.SchemaExtensions
-	eListAccountAssignmentCreationStatusResponse_AccountAssignmentsCreationStatus                            smithy.SchemaExtensions
-	eListAccountAssignmentCreationStatusResponse_NextToken                                                   smithy.SchemaExtensions
-	eListAccountAssignmentDeletionStatusRequest                                                              smithy.SchemaExtensions
-	eListAccountAssignmentDeletionStatusRequest_InstanceArn                                                  smithy.SchemaExtensions
-	eListAccountAssignmentDeletionStatusRequest_MaxResults                                                   smithy.SchemaExtensions
-	eListAccountAssignmentDeletionStatusRequest_NextToken                                                    smithy.SchemaExtensions
-	eListAccountAssignmentDeletionStatusRequest_Filter                                                       smithy.SchemaExtensions
-	eListAccountAssignmentDeletionStatusResponse                                                             smithy.SchemaExtensions
-	eListAccountAssignmentDeletionStatusResponse_AccountAssignmentsDeletionStatus                            smithy.SchemaExtensions
-	eListAccountAssignmentDeletionStatusResponse_NextToken                                                   smithy.SchemaExtensions
-	eListAccountAssignmentsForPrincipalRequest                                                               smithy.SchemaExtensions
-	eListAccountAssignmentsForPrincipalRequest_InstanceArn                                                   smithy.SchemaExtensions
-	eListAccountAssignmentsForPrincipalRequest_PrincipalId                                                   smithy.SchemaExtensions
-	eListAccountAssignmentsForPrincipalRequest_PrincipalType                                                 smithy.SchemaExtensions
-	eListAccountAssignmentsForPrincipalRequest_Filter                                                        smithy.SchemaExtensions
-	eListAccountAssignmentsForPrincipalRequest_NextToken                                                     smithy.SchemaExtensions
-	eListAccountAssignmentsForPrincipalRequest_MaxResults                                                    smithy.SchemaExtensions
-	eListAccountAssignmentsForPrincipalResponse                                                              smithy.SchemaExtensions
-	eListAccountAssignmentsForPrincipalResponse_AccountAssignments                                           smithy.SchemaExtensions
-	eListAccountAssignmentsForPrincipalResponse_NextToken                                                    smithy.SchemaExtensions
-	eListAccountAssignmentsRequest                                                                           smithy.SchemaExtensions
-	eListAccountAssignmentsRequest_InstanceArn                                                               smithy.SchemaExtensions
-	eListAccountAssignmentsRequest_AccountId                                                                 smithy.SchemaExtensions
-	eListAccountAssignmentsRequest_PermissionSetArn                                                          smithy.SchemaExtensions
-	eListAccountAssignmentsRequest_MaxResults                                                                smithy.SchemaExtensions
-	eListAccountAssignmentsRequest_NextToken                                                                 smithy.SchemaExtensions
-	eListAccountAssignmentsResponse                                                                          smithy.SchemaExtensions
-	eListAccountAssignmentsResponse_AccountAssignments                                                       smithy.SchemaExtensions
-	eListAccountAssignmentsResponse_NextToken                                                                smithy.SchemaExtensions
-	eListAccountsForProvisionedPermissionSetRequest                                                          smithy.SchemaExtensions
-	eListAccountsForProvisionedPermissionSetRequest_InstanceArn                                              smithy.SchemaExtensions
-	eListAccountsForProvisionedPermissionSetRequest_PermissionSetArn                                         smithy.SchemaExtensions
-	eListAccountsForProvisionedPermissionSetRequest_ProvisioningStatus                                       smithy.SchemaExtensions
-	eListAccountsForProvisionedPermissionSetRequest_MaxResults                                               smithy.SchemaExtensions
-	eListAccountsForProvisionedPermissionSetRequest_NextToken                                                smithy.SchemaExtensions
-	eListAccountsForProvisionedPermissionSetResponse                                                         smithy.SchemaExtensions
-	eListAccountsForProvisionedPermissionSetResponse_AccountIds                                              smithy.SchemaExtensions
-	eListAccountsForProvisionedPermissionSetResponse_NextToken                                               smithy.SchemaExtensions
-	eListApplicationAccessScopesRequest                                                                      smithy.SchemaExtensions
-	eListApplicationAccessScopesRequest_ApplicationArn                                                       smithy.SchemaExtensions
-	eListApplicationAccessScopesRequest_MaxResults                                                           smithy.SchemaExtensions
-	eListApplicationAccessScopesRequest_NextToken                                                            smithy.SchemaExtensions
-	eListApplicationAccessScopesResponse                                                                     smithy.SchemaExtensions
-	eListApplicationAccessScopesResponse_Scopes                                                              smithy.SchemaExtensions
-	eListApplicationAccessScopesResponse_NextToken                                                           smithy.SchemaExtensions
-	eListApplicationAssignmentsForPrincipalRequest                                                           smithy.SchemaExtensions
-	eListApplicationAssignmentsForPrincipalRequest_InstanceArn                                               smithy.SchemaExtensions
-	eListApplicationAssignmentsForPrincipalRequest_PrincipalId                                               smithy.SchemaExtensions
-	eListApplicationAssignmentsForPrincipalRequest_PrincipalType                                             smithy.SchemaExtensions
-	eListApplicationAssignmentsForPrincipalRequest_Filter                                                    smithy.SchemaExtensions
-	eListApplicationAssignmentsForPrincipalRequest_NextToken                                                 smithy.SchemaExtensions
-	eListApplicationAssignmentsForPrincipalRequest_MaxResults                                                smithy.SchemaExtensions
-	eListApplicationAssignmentsForPrincipalResponse                                                          smithy.SchemaExtensions
-	eListApplicationAssignmentsForPrincipalResponse_ApplicationAssignments                                   smithy.SchemaExtensions
-	eListApplicationAssignmentsForPrincipalResponse_NextToken                                                smithy.SchemaExtensions
-	eListApplicationAssignmentsRequest                                                                       smithy.SchemaExtensions
-	eListApplicationAssignmentsRequest_ApplicationArn                                                        smithy.SchemaExtensions
-	eListApplicationAssignmentsRequest_MaxResults                                                            smithy.SchemaExtensions
-	eListApplicationAssignmentsRequest_NextToken                                                             smithy.SchemaExtensions
-	eListApplicationAssignmentsResponse                                                                      smithy.SchemaExtensions
-	eListApplicationAssignmentsResponse_ApplicationAssignments                                               smithy.SchemaExtensions
-	eListApplicationAssignmentsResponse_NextToken                                                            smithy.SchemaExtensions
-	eListApplicationAuthenticationMethodsRequest                                                             smithy.SchemaExtensions
-	eListApplicationAuthenticationMethodsRequest_ApplicationArn                                              smithy.SchemaExtensions
-	eListApplicationAuthenticationMethodsRequest_NextToken                                                   smithy.SchemaExtensions
-	eListApplicationAuthenticationMethodsResponse                                                            smithy.SchemaExtensions
-	eListApplicationAuthenticationMethodsResponse_AuthenticationMethods                                      smithy.SchemaExtensions
-	eListApplicationAuthenticationMethodsResponse_NextToken                                                  smithy.SchemaExtensions
-	eListApplicationGrantsRequest                                                                            smithy.SchemaExtensions
-	eListApplicationGrantsRequest_ApplicationArn                                                             smithy.SchemaExtensions
-	eListApplicationGrantsRequest_NextToken                                                                  smithy.SchemaExtensions
-	eListApplicationGrantsResponse                                                                           smithy.SchemaExtensions
-	eListApplicationGrantsResponse_Grants                                                                    smithy.SchemaExtensions
-	eListApplicationGrantsResponse_NextToken                                                                 smithy.SchemaExtensions
-	eListApplicationProvidersRequest                                                                         smithy.SchemaExtensions
-	eListApplicationProvidersRequest_MaxResults                                                              smithy.SchemaExtensions
-	eListApplicationProvidersRequest_NextToken                                                               smithy.SchemaExtensions
-	eListApplicationProvidersResponse                                                                        smithy.SchemaExtensions
-	eListApplicationProvidersResponse_ApplicationProviders                                                   smithy.SchemaExtensions
-	eListApplicationProvidersResponse_NextToken                                                              smithy.SchemaExtensions
-	eListApplicationsRequest                                                                                 smithy.SchemaExtensions
-	eListApplicationsRequest_InstanceArn                                                                     smithy.SchemaExtensions
-	eListApplicationsRequest_MaxResults                                                                      smithy.SchemaExtensions
-	eListApplicationsRequest_NextToken                                                                       smithy.SchemaExtensions
-	eListApplicationsRequest_Filter                                                                          smithy.SchemaExtensions
-	eListApplicationsResponse                                                                                smithy.SchemaExtensions
-	eListApplicationsResponse_Applications                                                                   smithy.SchemaExtensions
-	eListApplicationsResponse_NextToken                                                                      smithy.SchemaExtensions
-	eListCustomerManagedPolicyReferencesInPermissionSetRequest                                               smithy.SchemaExtensions
-	eListCustomerManagedPolicyReferencesInPermissionSetRequest_InstanceArn                                   smithy.SchemaExtensions
-	eListCustomerManagedPolicyReferencesInPermissionSetRequest_PermissionSetArn                              smithy.SchemaExtensions
-	eListCustomerManagedPolicyReferencesInPermissionSetRequest_MaxResults                                    smithy.SchemaExtensions
-	eListCustomerManagedPolicyReferencesInPermissionSetRequest_NextToken                                     smithy.SchemaExtensions
-	eListCustomerManagedPolicyReferencesInPermissionSetResponse                                              smithy.SchemaExtensions
-	eListCustomerManagedPolicyReferencesInPermissionSetResponse_CustomerManagedPolicyReferences              smithy.SchemaExtensions
-	eListCustomerManagedPolicyReferencesInPermissionSetResponse_NextToken                                    smithy.SchemaExtensions
-	eListInstancesRequest                                                                                    smithy.SchemaExtensions
-	eListInstancesRequest_MaxResults                                                                         smithy.SchemaExtensions
-	eListInstancesRequest_NextToken                                                                          smithy.SchemaExtensions
-	eListInstancesRequest_RegionScope                                                                        smithy.SchemaExtensions
-	eListInstancesResponse                                                                                   smithy.SchemaExtensions
-	eListInstancesResponse_Instances                                                                         smithy.SchemaExtensions
-	eListInstancesResponse_NextToken                                                                         smithy.SchemaExtensions
-	eListManagedPoliciesInPermissionSetRequest                                                               smithy.SchemaExtensions
-	eListManagedPoliciesInPermissionSetRequest_InstanceArn                                                   smithy.SchemaExtensions
-	eListManagedPoliciesInPermissionSetRequest_PermissionSetArn                                              smithy.SchemaExtensions
-	eListManagedPoliciesInPermissionSetRequest_MaxResults                                                    smithy.SchemaExtensions
-	eListManagedPoliciesInPermissionSetRequest_NextToken                                                     smithy.SchemaExtensions
-	eListManagedPoliciesInPermissionSetResponse                                                              smithy.SchemaExtensions
-	eListManagedPoliciesInPermissionSetResponse_AttachedManagedPolicies                                      smithy.SchemaExtensions
-	eListManagedPoliciesInPermissionSetResponse_NextToken                                                    smithy.SchemaExtensions
-	eListPermissionSetProvisioningStatusRequest                                                              smithy.SchemaExtensions
-	eListPermissionSetProvisioningStatusRequest_InstanceArn                                                  smithy.SchemaExtensions
-	eListPermissionSetProvisioningStatusRequest_MaxResults                                                   smithy.SchemaExtensions
-	eListPermissionSetProvisioningStatusRequest_NextToken                                                    smithy.SchemaExtensions
-	eListPermissionSetProvisioningStatusRequest_Filter                                                       smithy.SchemaExtensions
-	eListPermissionSetProvisioningStatusResponse                                                             smithy.SchemaExtensions
-	eListPermissionSetProvisioningStatusResponse_PermissionSetsProvisioningStatus                            smithy.SchemaExtensions
-	eListPermissionSetProvisioningStatusResponse_NextToken                                                   smithy.SchemaExtensions
-	eListPermissionSetsRequest                                                                               smithy.SchemaExtensions
-	eListPermissionSetsRequest_InstanceArn                                                                   smithy.SchemaExtensions
-	eListPermissionSetsRequest_NextToken                                                                     smithy.SchemaExtensions
-	eListPermissionSetsRequest_MaxResults                                                                    smithy.SchemaExtensions
-	eListPermissionSetsResponse                                                                              smithy.SchemaExtensions
-	eListPermissionSetsResponse_PermissionSets                                                               smithy.SchemaExtensions
-	eListPermissionSetsResponse_NextToken                                                                    smithy.SchemaExtensions
-	eListPermissionSetsProvisionedToAccountRequest                                                           smithy.SchemaExtensions
-	eListPermissionSetsProvisionedToAccountRequest_InstanceArn                                               smithy.SchemaExtensions
-	eListPermissionSetsProvisionedToAccountRequest_AccountId                                                 smithy.SchemaExtensions
-	eListPermissionSetsProvisionedToAccountRequest_ProvisioningStatus                                        smithy.SchemaExtensions
-	eListPermissionSetsProvisionedToAccountRequest_MaxResults                                                smithy.SchemaExtensions
-	eListPermissionSetsProvisionedToAccountRequest_NextToken                                                 smithy.SchemaExtensions
-	eListPermissionSetsProvisionedToAccountResponse                                                          smithy.SchemaExtensions
-	eListPermissionSetsProvisionedToAccountResponse_NextToken                                                smithy.SchemaExtensions
-	eListPermissionSetsProvisionedToAccountResponse_PermissionSets                                           smithy.SchemaExtensions
-	eListRegionsRequest                                                                                      smithy.SchemaExtensions
-	eListRegionsRequest_InstanceArn                                                                          smithy.SchemaExtensions
-	eListRegionsRequest_MaxResults                                                                           smithy.SchemaExtensions
-	eListRegionsRequest_NextToken                                                                            smithy.SchemaExtensions
-	eListRegionsResponse                                                                                     smithy.SchemaExtensions
-	eListRegionsResponse_Regions                                                                             smithy.SchemaExtensions
-	eListRegionsResponse_NextToken                                                                           smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                                              smithy.SchemaExtensions
-	eListTagsForResourceRequest_InstanceArn                                                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                                                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_NextToken                                                                    smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                                             smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                                                        smithy.SchemaExtensions
-	eListTagsForResourceResponse_NextToken                                                                   smithy.SchemaExtensions
-	eListTrustedTokenIssuersRequest                                                                          smithy.SchemaExtensions
-	eListTrustedTokenIssuersRequest_InstanceArn                                                              smithy.SchemaExtensions
-	eListTrustedTokenIssuersRequest_MaxResults                                                               smithy.SchemaExtensions
-	eListTrustedTokenIssuersRequest_NextToken                                                                smithy.SchemaExtensions
-	eListTrustedTokenIssuersResponse                                                                         smithy.SchemaExtensions
-	eListTrustedTokenIssuersResponse_TrustedTokenIssuers                                                     smithy.SchemaExtensions
-	eListTrustedTokenIssuersResponse_NextToken                                                               smithy.SchemaExtensions
-	eProvisionPermissionSetRequest                                                                           smithy.SchemaExtensions
-	eProvisionPermissionSetRequest_InstanceArn                                                               smithy.SchemaExtensions
-	eProvisionPermissionSetRequest_PermissionSetArn                                                          smithy.SchemaExtensions
-	eProvisionPermissionSetRequest_TargetId                                                                  smithy.SchemaExtensions
-	eProvisionPermissionSetRequest_TargetType                                                                smithy.SchemaExtensions
-	eProvisionPermissionSetResponse                                                                          smithy.SchemaExtensions
-	eProvisionPermissionSetResponse_PermissionSetProvisioningStatus                                          smithy.SchemaExtensions
-	ePutApplicationAccessScopeRequest                                                                        smithy.SchemaExtensions
-	ePutApplicationAccessScopeRequest_Scope                                                                  smithy.SchemaExtensions
-	ePutApplicationAccessScopeRequest_AuthorizedTargets                                                      smithy.SchemaExtensions
-	ePutApplicationAccessScopeRequest_ApplicationArn                                                         smithy.SchemaExtensions
-	ePutApplicationAssignmentConfigurationRequest                                                            smithy.SchemaExtensions
-	ePutApplicationAssignmentConfigurationRequest_ApplicationArn                                             smithy.SchemaExtensions
-	ePutApplicationAssignmentConfigurationRequest_AssignmentRequired                                         smithy.SchemaExtensions
-	ePutApplicationAssignmentConfigurationResponse                                                           smithy.SchemaExtensions
-	ePutApplicationAuthenticationMethodRequest                                                               smithy.SchemaExtensions
-	ePutApplicationAuthenticationMethodRequest_ApplicationArn                                                smithy.SchemaExtensions
-	ePutApplicationAuthenticationMethodRequest_AuthenticationMethodType                                      smithy.SchemaExtensions
-	ePutApplicationAuthenticationMethodRequest_AuthenticationMethod                                          smithy.SchemaExtensions
-	ePutApplicationGrantRequest                                                                              smithy.SchemaExtensions
-	ePutApplicationGrantRequest_ApplicationArn                                                               smithy.SchemaExtensions
-	ePutApplicationGrantRequest_GrantType                                                                    smithy.SchemaExtensions
-	ePutApplicationGrantRequest_Grant                                                                        smithy.SchemaExtensions
-	ePutApplicationSessionConfigurationRequest                                                               smithy.SchemaExtensions
-	ePutApplicationSessionConfigurationRequest_ApplicationArn                                                smithy.SchemaExtensions
-	ePutApplicationSessionConfigurationRequest_UserBackgroundSessionApplicationStatus                        smithy.SchemaExtensions
-	ePutApplicationSessionConfigurationResponse                                                              smithy.SchemaExtensions
-	ePutInlinePolicyToPermissionSetRequest                                                                   smithy.SchemaExtensions
-	ePutInlinePolicyToPermissionSetRequest_InstanceArn                                                       smithy.SchemaExtensions
-	ePutInlinePolicyToPermissionSetRequest_PermissionSetArn                                                  smithy.SchemaExtensions
-	ePutInlinePolicyToPermissionSetRequest_InlinePolicy                                                      smithy.SchemaExtensions
-	ePutInlinePolicyToPermissionSetResponse                                                                  smithy.SchemaExtensions
-	ePutPermissionsBoundaryToPermissionSetRequest                                                            smithy.SchemaExtensions
-	ePutPermissionsBoundaryToPermissionSetRequest_InstanceArn                                                smithy.SchemaExtensions
-	ePutPermissionsBoundaryToPermissionSetRequest_PermissionSetArn                                           smithy.SchemaExtensions
-	ePutPermissionsBoundaryToPermissionSetRequest_PermissionsBoundary                                        smithy.SchemaExtensions
-	ePutPermissionsBoundaryToPermissionSetResponse                                                           smithy.SchemaExtensions
-	eRemoveRegionRequest                                                                                     smithy.SchemaExtensions
-	eRemoveRegionRequest_InstanceArn                                                                         smithy.SchemaExtensions
-	eRemoveRegionRequest_RegionName                                                                          smithy.SchemaExtensions
-	eRemoveRegionResponse                                                                                    smithy.SchemaExtensions
-	eRemoveRegionResponse_Status                                                                             smithy.SchemaExtensions
-	eTagResourceRequest                                                                                      smithy.SchemaExtensions
-	eTagResourceRequest_InstanceArn                                                                          smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                                                          smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                                                                 smithy.SchemaExtensions
-	eTagResourceResponse                                                                                     smithy.SchemaExtensions
-	eUntagResourceRequest                                                                                    smithy.SchemaExtensions
-	eUntagResourceRequest_InstanceArn                                                                        smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                                                        smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                                                            smithy.SchemaExtensions
-	eUntagResourceResponse                                                                                   smithy.SchemaExtensions
-	eUpdateApplicationRequest                                                                                smithy.SchemaExtensions
-	eUpdateApplicationRequest_ApplicationArn                                                                 smithy.SchemaExtensions
-	eUpdateApplicationRequest_Name                                                                           smithy.SchemaExtensions
-	eUpdateApplicationRequest_Description                                                                    smithy.SchemaExtensions
-	eUpdateApplicationRequest_Status                                                                         smithy.SchemaExtensions
-	eUpdateApplicationRequest_PortalOptions                                                                  smithy.SchemaExtensions
-	eUpdateApplicationResponse                                                                               smithy.SchemaExtensions
-	eUpdateInstanceAccessControlAttributeConfigurationRequest                                                smithy.SchemaExtensions
-	eUpdateInstanceAccessControlAttributeConfigurationRequest_InstanceArn                                    smithy.SchemaExtensions
-	eUpdateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration    smithy.SchemaExtensions
-	eUpdateInstanceAccessControlAttributeConfigurationResponse                                               smithy.SchemaExtensions
-	eUpdateInstanceRequest                                                                                   smithy.SchemaExtensions
-	eUpdateInstanceRequest_Name                                                                              smithy.SchemaExtensions
-	eUpdateInstanceRequest_InstanceArn                                                                       smithy.SchemaExtensions
-	eUpdateInstanceRequest_EncryptionConfiguration                                                           smithy.SchemaExtensions
-	eUpdateInstanceRequest_PermissionSetsEnabled                                                             smithy.SchemaExtensions
-	eUpdateInstanceRequest_NetworkConfiguration                                                              smithy.SchemaExtensions
-	eUpdateInstanceResponse                                                                                  smithy.SchemaExtensions
-	eUpdatePermissionSetRequest                                                                              smithy.SchemaExtensions
-	eUpdatePermissionSetRequest_InstanceArn                                                                  smithy.SchemaExtensions
-	eUpdatePermissionSetRequest_PermissionSetArn                                                             smithy.SchemaExtensions
-	eUpdatePermissionSetRequest_Description                                                                  smithy.SchemaExtensions
-	eUpdatePermissionSetRequest_SessionDuration                                                              smithy.SchemaExtensions
-	eUpdatePermissionSetRequest_RelayState                                                                   smithy.SchemaExtensions
-	eUpdatePermissionSetResponse                                                                             smithy.SchemaExtensions
-	eUpdateTrustedTokenIssuerRequest                                                                         smithy.SchemaExtensions
-	eUpdateTrustedTokenIssuerRequest_TrustedTokenIssuerArn                                                   smithy.SchemaExtensions
-	eUpdateTrustedTokenIssuerRequest_Name                                                                    smithy.SchemaExtensions
-	eUpdateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration                                         smithy.SchemaExtensions
-	eUpdateTrustedTokenIssuerResponse                                                                        smithy.SchemaExtensions
+const ns = "com.amazonaws.ssoadmin"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAddRegion                                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AddRegion"}
-	iAttachCustomerManagedPolicyReferenceToPermissionSet           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AttachCustomerManagedPolicyReferenceToPermissionSet"}
-	iAttachManagedPolicyToPermissionSet                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AttachManagedPolicyToPermissionSet"}
-	iCreateAccountAssignment                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateAccountAssignment"}
-	iCreateApplication                                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateApplication"}
-	iCreateApplicationAssignment                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateApplicationAssignment"}
-	iCreateInstance                                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateInstance"}
-	iCreateInstanceAccessControlAttributeConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateInstanceAccessControlAttributeConfiguration"}
-	iCreatePermissionSet                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreatePermissionSet"}
-	iCreateTrustedTokenIssuer                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateTrustedTokenIssuer"}
-	iDeleteAccountAssignment                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteAccountAssignment"}
-	iDeleteApplication                                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteApplication"}
-	iDeleteApplicationAccessScope                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteApplicationAccessScope"}
-	iDeleteApplicationAssignment                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteApplicationAssignment"}
-	iDeleteApplicationAuthenticationMethod                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteApplicationAuthenticationMethod"}
-	iDeleteApplicationGrant                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteApplicationGrant"}
-	iDeleteInlinePolicyFromPermissionSet                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteInlinePolicyFromPermissionSet"}
-	iDeleteInstance                                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteInstance"}
-	iDeleteInstanceAccessControlAttributeConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteInstanceAccessControlAttributeConfiguration"}
-	iDeletePermissionsBoundaryFromPermissionSet                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeletePermissionsBoundaryFromPermissionSet"}
-	iDeletePermissionSet                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeletePermissionSet"}
-	iDeleteTrustedTokenIssuer                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteTrustedTokenIssuer"}
-	iDescribeAccountAssignmentCreationStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeAccountAssignmentCreationStatus"}
-	iDescribeAccountAssignmentDeletionStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeAccountAssignmentDeletionStatus"}
-	iDescribeApplication                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeApplication"}
-	iDescribeApplicationAssignment                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeApplicationAssignment"}
-	iDescribeApplicationProvider                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeApplicationProvider"}
-	iDescribeInstance                                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeInstance"}
-	iDescribeInstanceAccessControlAttributeConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeInstanceAccessControlAttributeConfiguration"}
-	iDescribePermissionSet                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribePermissionSet"}
-	iDescribePermissionSetProvisioningStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribePermissionSetProvisioningStatus"}
-	iDescribeRegion                                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeRegion"}
-	iDescribeTrustedTokenIssuer                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeTrustedTokenIssuer"}
-	iDetachCustomerManagedPolicyReferenceFromPermissionSet         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DetachCustomerManagedPolicyReferenceFromPermissionSet"}
-	iDetachManagedPolicyFromPermissionSet                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DetachManagedPolicyFromPermissionSet"}
-	iGetApplicationAccessScope                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationAccessScope"}
-	iGetApplicationAssignmentConfiguration                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationAssignmentConfiguration"}
-	iGetApplicationAuthenticationMethod                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationAuthenticationMethod"}
-	iGetApplicationGrant                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationGrant"}
-	iGetApplicationSessionConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationSessionConfiguration"}
-	iGetInlinePolicyForPermissionSet                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetInlinePolicyForPermissionSet"}
-	iGetPermissionsBoundaryForPermissionSet                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetPermissionsBoundaryForPermissionSet"}
-	iListAccountAssignmentCreationStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignmentCreationStatus"}
-	iListAccountAssignmentDeletionStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignmentDeletionStatus"}
-	iListAccountAssignments                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignments"}
-	iListAccountAssignmentsForPrincipal                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignmentsForPrincipal"}
-	iListAccountsForProvisionedPermissionSet                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountsForProvisionedPermissionSet"}
-	iListApplicationAccessScopes                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAccessScopes"}
-	iListApplicationAssignments                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAssignments"}
-	iListApplicationAssignmentsForPrincipal                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAssignmentsForPrincipal"}
-	iListApplicationAuthenticationMethods                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAuthenticationMethods"}
-	iListApplicationGrants                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationGrants"}
-	iListApplicationProviders                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationProviders"}
-	iListApplications                                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplications"}
-	iListCustomerManagedPolicyReferencesInPermissionSet            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListCustomerManagedPolicyReferencesInPermissionSet"}
-	iListInstances                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListInstances"}
-	iListManagedPoliciesInPermissionSet                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListManagedPoliciesInPermissionSet"}
-	iListPermissionSetProvisioningStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListPermissionSetProvisioningStatus"}
-	iListPermissionSets                                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListPermissionSets"}
-	iListPermissionSetsProvisionedToAccount                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListPermissionSetsProvisionedToAccount"}
-	iListRegions                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListRegions"}
-	iListTagsForResource                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListTagsForResource"}
-	iListTrustedTokenIssuers                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListTrustedTokenIssuers"}
-	iProvisionPermissionSet                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ProvisionPermissionSet"}
-	iPutApplicationAccessScope                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutApplicationAccessScope"}
-	iPutApplicationAssignmentConfiguration                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutApplicationAssignmentConfiguration"}
-	iPutApplicationAuthenticationMethod                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutApplicationAuthenticationMethod"}
-	iPutApplicationGrant                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutApplicationGrant"}
-	iPutApplicationSessionConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutApplicationSessionConfiguration"}
-	iPutInlinePolicyToPermissionSet                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutInlinePolicyToPermissionSet"}
-	iPutPermissionsBoundaryToPermissionSet                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutPermissionsBoundaryToPermissionSet"}
-	iRemoveRegion                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "RemoveRegion"}
-	iTagResource                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TagResource"}
-	iUntagResource                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UntagResource"}
-	iUpdateApplication                                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateApplication"}
-	iUpdateInstance                                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateInstance"}
-	iUpdateInstanceAccessControlAttributeConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateInstanceAccessControlAttributeConfiguration"}
-	iUpdatePermissionSet                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdatePermissionSet"}
-	iUpdateTrustedTokenIssuer                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateTrustedTokenIssuer"}
-	i_SWBExternalService                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "SWBExternalService"}
-	iAccessControlAttribute                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccessControlAttribute"}
-	i_AccessControlAttributeKey                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccessControlAttributeKey"}
-	i_AccessControlAttributeList                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccessControlAttributeList"}
-	iAccessControlAttributeValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccessControlAttributeValue"}
-	i_AccessControlAttributeValueSource                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccessControlAttributeValueSource"}
-	i_AccessControlAttributeValueSourceList                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccessControlAttributeValueSourceList"}
-	iAccessDeniedException                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccessDeniedException"}
-	i_AccessDeniedExceptionMessage                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccessDeniedExceptionMessage"}
-	iAccessDeniedExceptionReason                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccessDeniedExceptionReason"}
-	iAccountAssignment                                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccountAssignment"}
-	iAccountAssignmentForPrincipal                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccountAssignmentForPrincipal"}
-	i_AccountAssignmentList                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccountAssignmentList"}
-	i_AccountAssignmentListForPrincipal                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccountAssignmentListForPrincipal"}
-	iAccountAssignmentOperationStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccountAssignmentOperationStatus"}
-	i_AccountAssignmentOperationStatusList                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccountAssignmentOperationStatusList"}
-	iAccountAssignmentOperationStatusMetadata                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccountAssignmentOperationStatusMetadata"}
-	i_AccountId                                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccountId"}
-	i_AccountList                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AccountList"}
-	i_ActorPolicyDocument                                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ActorPolicyDocument"}
-	iApplication                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Application"}
-	i_ApplicationArn                                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationArn"}
-	i_ApplicationArnList                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationArnList"}
-	iApplicationAssignment                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationAssignment"}
-	iApplicationAssignmentForPrincipal                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationAssignmentForPrincipal"}
-	i_ApplicationAssignmentListForPrincipal                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationAssignmentListForPrincipal"}
-	i_ApplicationAssignmentsList                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationAssignmentsList"}
-	i_ApplicationList                                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationList"}
-	i_ApplicationNameType                                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationNameType"}
-	iApplicationProvider                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationProvider"}
-	i_ApplicationProviderArn                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationProviderArn"}
-	i_ApplicationProviderList                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationProviderList"}
-	iApplicationStatus                                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationStatus"}
-	i_ApplicationUrl                                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationUrl"}
-	iApplicationVisibility                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ApplicationVisibility"}
-	i_AssignmentRequired                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AssignmentRequired"}
-	iAttachedManagedPolicy                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AttachedManagedPolicy"}
-	i_AttachedManagedPolicyList                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AttachedManagedPolicyList"}
-	iAuthenticationMethod                                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AuthenticationMethod"}
-	iAuthenticationMethodItem                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AuthenticationMethodItem"}
-	i_AuthenticationMethods                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AuthenticationMethods"}
-	iAuthenticationMethodType                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AuthenticationMethodType"}
-	iAuthorizationCodeGrant                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AuthorizationCodeGrant"}
-	iAuthorizedTokenIssuer                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AuthorizedTokenIssuer"}
-	i_AuthorizedTokenIssuers                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AuthorizedTokenIssuers"}
-	i_ClaimAttributePath                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ClaimAttributePath"}
-	i_ClientToken                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ClientToken"}
-	iConflictException                                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ConflictException"}
-	i_ConflictExceptionMessage                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ConflictExceptionMessage"}
-	iCustomerManagedPolicyReference                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CustomerManagedPolicyReference"}
-	i_CustomerManagedPolicyReferenceList                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CustomerManagedPolicyReferenceList"}
-	i_Date                                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Date"}
-	i_Description                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Description"}
-	iDisplayData                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DisplayData"}
-	i_Duration                                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Duration"}
-	iEncryptionConfiguration                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "EncryptionConfiguration"}
-	iEncryptionConfigurationDetails                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "EncryptionConfigurationDetails"}
-	iFederationProtocol                                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "FederationProtocol"}
-	i_FirstOrThirdPartyApplicationArnType                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "FirstOrThirdPartyApplicationArnType"}
-	iGrant                                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Grant"}
-	iGrantItem                                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GrantItem"}
-	i_Grants                                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Grants"}
-	iGrantType                                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GrantType"}
-	iIamAuthenticationMethod                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "IamAuthenticationMethod"}
-	i_IconUrl                                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "IconUrl"}
-	i_Id                                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Id"}
-	i_IdentityStoreArn                                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "IdentityStoreArn"}
-	iInstanceAccessControlAttributeConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "InstanceAccessControlAttributeConfiguration"}
-	iInstanceAccessControlAttributeConfigurationStatus             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "InstanceAccessControlAttributeConfigurationStatus"}
-	i_InstanceAccessControlAttributeConfigurationStatusReason      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "InstanceAccessControlAttributeConfigurationStatusReason"}
-	i_InstanceArn                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "InstanceArn"}
-	i_InstanceIdentityStoreArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "InstanceIdentityStoreArn"}
-	i_InstanceList                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "InstanceList"}
-	iInstanceMetadata                                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "InstanceMetadata"}
-	iInstanceStatus                                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "InstanceStatus"}
-	i_InternalFailureMessage                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "InternalFailureMessage"}
-	iInternalServerException                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "InternalServerException"}
-	i_IpCidrList                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "IpCidrList"}
-	i_IpCidrType                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "IpCidrType"}
-	i_IsPrimaryRegion                                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "IsPrimaryRegion"}
-	i_JMESPath                                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "JMESPath"}
-	iJwksRetrievalOption                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "JwksRetrievalOption"}
-	iJwtBearerGrant                                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "JwtBearerGrant"}
-	i_KmsKeyArn                                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "KmsKeyArn"}
-	iKmsKeyStatus                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "KmsKeyStatus"}
-	iKmsKeyType                                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "KmsKeyType"}
-	iListAccountAssignmentsFilter                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignmentsFilter"}
-	iListApplicationAssignmentsFilter                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAssignmentsFilter"}
-	iListApplicationsFilter                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationsFilter"}
-	i_ManagedPolicyArn                                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ManagedPolicyArn"}
-	i_ManagedPolicyName                                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ManagedPolicyName"}
-	i_ManagedPolicyPath                                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ManagedPolicyPath"}
-	i_MaxResults                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "MaxResults"}
-	i_Name                                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Name"}
-	i_NameType                                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "NameType"}
-	iNetworkConfigurationInfo                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "NetworkConfigurationInfo"}
-	iOidcJwtConfiguration                                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "OidcJwtConfiguration"}
-	iOidcJwtUpdateConfiguration                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "OidcJwtUpdateConfiguration"}
-	iOperationStatusFilter                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "OperationStatusFilter"}
-	iPermissionsBoundary                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PermissionsBoundary"}
-	iPermissionSet                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PermissionSet"}
-	i_PermissionSetArn                                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PermissionSetArn"}
-	i_PermissionSetDescription                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PermissionSetDescription"}
-	i_PermissionSetList                                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PermissionSetList"}
-	i_PermissionSetName                                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PermissionSetName"}
-	i_PermissionSetPolicyDocument                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PermissionSetPolicyDocument"}
-	iPermissionSetProvisioningStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PermissionSetProvisioningStatus"}
-	i_PermissionSetProvisioningStatusList                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PermissionSetProvisioningStatusList"}
-	iPermissionSetProvisioningStatusMetadata                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PermissionSetProvisioningStatusMetadata"}
-	iPortalOptions                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PortalOptions"}
-	i_PrincipalId                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PrincipalId"}
-	iPrincipalType                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PrincipalType"}
-	iProvisioningStatus                                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ProvisioningStatus"}
-	iProvisionTargetType                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ProvisionTargetType"}
-	i_Reason                                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Reason"}
-	i_RedirectUris                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "RedirectUris"}
-	iRefreshTokenGrant                                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "RefreshTokenGrant"}
-	iRegionMetadata                                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "RegionMetadata"}
-	i_RegionMetadataList                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "RegionMetadataList"}
-	i_RegionName                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "RegionName"}
-	iRegionScope                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "RegionScope"}
-	iRegionStatus                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "RegionStatus"}
-	i_RelayState                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "RelayState"}
-	iResourceNotFoundException                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ResourceNotFoundException"}
-	iResourceNotFoundExceptionReason                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ResourceNotFoundExceptionReason"}
-	i_ResourceNotFoundMessage                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ResourceNotFoundMessage"}
-	iResourceServerConfig                                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ResourceServerConfig"}
-	i_ResourceServerScope                                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ResourceServerScope"}
-	iResourceServerScopeDetails                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ResourceServerScopeDetails"}
-	i_ResourceServerScopes                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ResourceServerScopes"}
-	i_Scope                                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Scope"}
-	iScopeDetails                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ScopeDetails"}
-	i_Scopes                                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Scopes"}
-	i_ScopeTarget                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ScopeTarget"}
-	i_ScopeTargets                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ScopeTargets"}
-	iServiceQuotaExceededException                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ServiceQuotaExceededException"}
-	i_ServiceQuotaExceededMessage                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ServiceQuotaExceededMessage"}
-	iSignInOptions                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "SignInOptions"}
-	iSignInOrigin                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "SignInOrigin"}
-	iStatusValues                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "StatusValues"}
-	iTag                                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Tag"}
-	i_TaggableResourceArn                                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TaggableResourceArn"}
-	i_TagKey                                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TagKey"}
-	i_TagKeyList                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TagKeyList"}
-	i_TagList                                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TagList"}
-	i_TagValue                                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TagValue"}
-	i_TargetId                                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TargetId"}
-	iTargetType                                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TargetType"}
-	iThrottlingException                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ThrottlingException"}
-	i_ThrottlingExceptionMessage                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ThrottlingExceptionMessage"}
-	iThrottlingExceptionReason                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ThrottlingExceptionReason"}
-	i_Token                                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "Token"}
-	iTokenExchangeGrant                                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TokenExchangeGrant"}
-	i_TokenIssuerAudience                                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TokenIssuerAudience"}
-	i_TokenIssuerAudiences                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TokenIssuerAudiences"}
-	i_TrustedTokenIssuerArn                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TrustedTokenIssuerArn"}
-	iTrustedTokenIssuerConfiguration                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TrustedTokenIssuerConfiguration"}
-	i_TrustedTokenIssuerList                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TrustedTokenIssuerList"}
-	iTrustedTokenIssuerMetadata                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TrustedTokenIssuerMetadata"}
-	i_TrustedTokenIssuerName                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TrustedTokenIssuerName"}
-	iTrustedTokenIssuerType                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TrustedTokenIssuerType"}
-	iTrustedTokenIssuerUpdateConfiguration                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TrustedTokenIssuerUpdateConfiguration"}
-	i_TrustedTokenIssuerUrl                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TrustedTokenIssuerUrl"}
-	iUpdateApplicationPortalOptions                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateApplicationPortalOptions"}
-	i_URI                                                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "URI"}
-	iUserBackgroundSessionApplicationStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UserBackgroundSessionApplicationStatus"}
-	i_UUId                                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UUId"}
-	iValidationException                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ValidationException"}
-	i_ValidationExceptionMessage                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ValidationExceptionMessage"}
-	iValidationExceptionReason                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ValidationExceptionReason"}
-	i_VpcArn                                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "VpcArn"}
-	i_VpcArnList                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "VpcArnList"}
-	iAddRegionRequest                                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AddRegionRequest"}
-	iAddRegionResponse                                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AddRegionResponse"}
-	iAttachCustomerManagedPolicyReferenceToPermissionSetRequest    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AttachCustomerManagedPolicyReferenceToPermissionSetRequest"}
-	iAttachCustomerManagedPolicyReferenceToPermissionSetResponse   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AttachCustomerManagedPolicyReferenceToPermissionSetResponse"}
-	iAttachManagedPolicyToPermissionSetRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AttachManagedPolicyToPermissionSetRequest"}
-	iAttachManagedPolicyToPermissionSetResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "AttachManagedPolicyToPermissionSetResponse"}
-	iCreateAccountAssignmentRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateAccountAssignmentRequest"}
-	iCreateAccountAssignmentResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateAccountAssignmentResponse"}
-	iCreateApplicationAssignmentRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateApplicationAssignmentRequest"}
-	iCreateApplicationAssignmentResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateApplicationAssignmentResponse"}
-	iCreateApplicationRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateApplicationRequest"}
-	iCreateApplicationResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateApplicationResponse"}
-	iCreateInstanceAccessControlAttributeConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateInstanceAccessControlAttributeConfigurationRequest"}
-	iCreateInstanceAccessControlAttributeConfigurationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateInstanceAccessControlAttributeConfigurationResponse"}
-	iCreateInstanceRequest                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateInstanceRequest"}
-	iCreateInstanceResponse                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateInstanceResponse"}
-	iCreatePermissionSetRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreatePermissionSetRequest"}
-	iCreatePermissionSetResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreatePermissionSetResponse"}
-	iCreateTrustedTokenIssuerRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateTrustedTokenIssuerRequest"}
-	iCreateTrustedTokenIssuerResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "CreateTrustedTokenIssuerResponse"}
-	iDeleteAccountAssignmentRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteAccountAssignmentRequest"}
-	iDeleteAccountAssignmentResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteAccountAssignmentResponse"}
-	iDeleteApplicationAccessScopeRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteApplicationAccessScopeRequest"}
-	iDeleteApplicationAssignmentRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteApplicationAssignmentRequest"}
-	iDeleteApplicationAssignmentResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteApplicationAssignmentResponse"}
-	iDeleteApplicationAuthenticationMethodRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteApplicationAuthenticationMethodRequest"}
-	iDeleteApplicationGrantRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteApplicationGrantRequest"}
-	iDeleteApplicationRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteApplicationRequest"}
-	iDeleteApplicationResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteApplicationResponse"}
-	iDeleteInlinePolicyFromPermissionSetRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteInlinePolicyFromPermissionSetRequest"}
-	iDeleteInlinePolicyFromPermissionSetResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteInlinePolicyFromPermissionSetResponse"}
-	iDeleteInstanceAccessControlAttributeConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteInstanceAccessControlAttributeConfigurationRequest"}
-	iDeleteInstanceAccessControlAttributeConfigurationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteInstanceAccessControlAttributeConfigurationResponse"}
-	iDeleteInstanceRequest                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteInstanceRequest"}
-	iDeleteInstanceResponse                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteInstanceResponse"}
-	iDeletePermissionsBoundaryFromPermissionSetRequest             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeletePermissionsBoundaryFromPermissionSetRequest"}
-	iDeletePermissionsBoundaryFromPermissionSetResponse            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeletePermissionsBoundaryFromPermissionSetResponse"}
-	iDeletePermissionSetRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeletePermissionSetRequest"}
-	iDeletePermissionSetResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeletePermissionSetResponse"}
-	iDeleteTrustedTokenIssuerRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteTrustedTokenIssuerRequest"}
-	iDeleteTrustedTokenIssuerResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DeleteTrustedTokenIssuerResponse"}
-	iDescribeAccountAssignmentCreationStatusRequest                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeAccountAssignmentCreationStatusRequest"}
-	iDescribeAccountAssignmentCreationStatusResponse               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeAccountAssignmentCreationStatusResponse"}
-	iDescribeAccountAssignmentDeletionStatusRequest                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeAccountAssignmentDeletionStatusRequest"}
-	iDescribeAccountAssignmentDeletionStatusResponse               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeAccountAssignmentDeletionStatusResponse"}
-	iDescribeApplicationAssignmentRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeApplicationAssignmentRequest"}
-	iDescribeApplicationAssignmentResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeApplicationAssignmentResponse"}
-	iDescribeApplicationRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeApplicationRequest"}
-	iDescribeApplicationResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeApplicationResponse"}
-	iDescribeApplicationProviderRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeApplicationProviderRequest"}
-	iDescribeApplicationProviderResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeApplicationProviderResponse"}
-	iDescribeInstanceAccessControlAttributeConfigurationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeInstanceAccessControlAttributeConfigurationRequest"}
-	iDescribeInstanceAccessControlAttributeConfigurationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeInstanceAccessControlAttributeConfigurationResponse"}
-	iDescribeInstanceRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeInstanceRequest"}
-	iDescribeInstanceResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeInstanceResponse"}
-	iDescribePermissionSetRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribePermissionSetRequest"}
-	iDescribePermissionSetResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribePermissionSetResponse"}
-	iDescribePermissionSetProvisioningStatusRequest                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribePermissionSetProvisioningStatusRequest"}
-	iDescribePermissionSetProvisioningStatusResponse               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribePermissionSetProvisioningStatusResponse"}
-	iDescribeRegionRequest                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeRegionRequest"}
-	iDescribeRegionResponse                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeRegionResponse"}
-	iDescribeTrustedTokenIssuerRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeTrustedTokenIssuerRequest"}
-	iDescribeTrustedTokenIssuerResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DescribeTrustedTokenIssuerResponse"}
-	iDetachCustomerManagedPolicyReferenceFromPermissionSetRequest  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DetachCustomerManagedPolicyReferenceFromPermissionSetRequest"}
-	iDetachCustomerManagedPolicyReferenceFromPermissionSetResponse = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DetachCustomerManagedPolicyReferenceFromPermissionSetResponse"}
-	iDetachManagedPolicyFromPermissionSetRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DetachManagedPolicyFromPermissionSetRequest"}
-	iDetachManagedPolicyFromPermissionSetResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "DetachManagedPolicyFromPermissionSetResponse"}
-	iGetApplicationAccessScopeRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationAccessScopeRequest"}
-	iGetApplicationAccessScopeResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationAccessScopeResponse"}
-	iGetApplicationAssignmentConfigurationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationAssignmentConfigurationRequest"}
-	iGetApplicationAssignmentConfigurationResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationAssignmentConfigurationResponse"}
-	iGetApplicationAuthenticationMethodRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationAuthenticationMethodRequest"}
-	iGetApplicationAuthenticationMethodResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationAuthenticationMethodResponse"}
-	iGetApplicationGrantRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationGrantRequest"}
-	iGetApplicationGrantResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationGrantResponse"}
-	iGetApplicationSessionConfigurationRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationSessionConfigurationRequest"}
-	iGetApplicationSessionConfigurationResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetApplicationSessionConfigurationResponse"}
-	iGetInlinePolicyForPermissionSetRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetInlinePolicyForPermissionSetRequest"}
-	iGetInlinePolicyForPermissionSetResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetInlinePolicyForPermissionSetResponse"}
-	iGetPermissionsBoundaryForPermissionSetRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetPermissionsBoundaryForPermissionSetRequest"}
-	iGetPermissionsBoundaryForPermissionSetResponse                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "GetPermissionsBoundaryForPermissionSetResponse"}
-	iListAccountAssignmentCreationStatusRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignmentCreationStatusRequest"}
-	iListAccountAssignmentCreationStatusResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignmentCreationStatusResponse"}
-	iListAccountAssignmentDeletionStatusRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignmentDeletionStatusRequest"}
-	iListAccountAssignmentDeletionStatusResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignmentDeletionStatusResponse"}
-	iListAccountAssignmentsForPrincipalRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignmentsForPrincipalRequest"}
-	iListAccountAssignmentsForPrincipalResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignmentsForPrincipalResponse"}
-	iListAccountAssignmentsRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignmentsRequest"}
-	iListAccountAssignmentsResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountAssignmentsResponse"}
-	iListAccountsForProvisionedPermissionSetRequest                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountsForProvisionedPermissionSetRequest"}
-	iListAccountsForProvisionedPermissionSetResponse               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListAccountsForProvisionedPermissionSetResponse"}
-	iListApplicationAccessScopesRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAccessScopesRequest"}
-	iListApplicationAccessScopesResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAccessScopesResponse"}
-	iListApplicationAssignmentsForPrincipalRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAssignmentsForPrincipalRequest"}
-	iListApplicationAssignmentsForPrincipalResponse                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAssignmentsForPrincipalResponse"}
-	iListApplicationAssignmentsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAssignmentsRequest"}
-	iListApplicationAssignmentsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAssignmentsResponse"}
-	iListApplicationAuthenticationMethodsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAuthenticationMethodsRequest"}
-	iListApplicationAuthenticationMethodsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationAuthenticationMethodsResponse"}
-	iListApplicationGrantsRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationGrantsRequest"}
-	iListApplicationGrantsResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationGrantsResponse"}
-	iListApplicationProvidersRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationProvidersRequest"}
-	iListApplicationProvidersResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationProvidersResponse"}
-	iListApplicationsRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationsRequest"}
-	iListApplicationsResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListApplicationsResponse"}
-	iListCustomerManagedPolicyReferencesInPermissionSetRequest     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListCustomerManagedPolicyReferencesInPermissionSetRequest"}
-	iListCustomerManagedPolicyReferencesInPermissionSetResponse    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListCustomerManagedPolicyReferencesInPermissionSetResponse"}
-	iListInstancesRequest                                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListInstancesRequest"}
-	iListInstancesResponse                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListInstancesResponse"}
-	iListManagedPoliciesInPermissionSetRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListManagedPoliciesInPermissionSetRequest"}
-	iListManagedPoliciesInPermissionSetResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListManagedPoliciesInPermissionSetResponse"}
-	iListPermissionSetProvisioningStatusRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListPermissionSetProvisioningStatusRequest"}
-	iListPermissionSetProvisioningStatusResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListPermissionSetProvisioningStatusResponse"}
-	iListPermissionSetsRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListPermissionSetsRequest"}
-	iListPermissionSetsResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListPermissionSetsResponse"}
-	iListPermissionSetsProvisionedToAccountRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListPermissionSetsProvisionedToAccountRequest"}
-	iListPermissionSetsProvisionedToAccountResponse                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListPermissionSetsProvisionedToAccountResponse"}
-	iListRegionsRequest                                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListRegionsRequest"}
-	iListRegionsResponse                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListRegionsResponse"}
-	iListTagsForResourceRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListTagsForResourceResponse"}
-	iListTrustedTokenIssuersRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListTrustedTokenIssuersRequest"}
-	iListTrustedTokenIssuersResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ListTrustedTokenIssuersResponse"}
-	iProvisionPermissionSetRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ProvisionPermissionSetRequest"}
-	iProvisionPermissionSetResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "ProvisionPermissionSetResponse"}
-	iPutApplicationAccessScopeRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutApplicationAccessScopeRequest"}
-	iPutApplicationAssignmentConfigurationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutApplicationAssignmentConfigurationRequest"}
-	iPutApplicationAssignmentConfigurationResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutApplicationAssignmentConfigurationResponse"}
-	iPutApplicationAuthenticationMethodRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutApplicationAuthenticationMethodRequest"}
-	iPutApplicationGrantRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutApplicationGrantRequest"}
-	iPutApplicationSessionConfigurationRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutApplicationSessionConfigurationRequest"}
-	iPutApplicationSessionConfigurationResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutApplicationSessionConfigurationResponse"}
-	iPutInlinePolicyToPermissionSetRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutInlinePolicyToPermissionSetRequest"}
-	iPutInlinePolicyToPermissionSetResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutInlinePolicyToPermissionSetResponse"}
-	iPutPermissionsBoundaryToPermissionSetRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutPermissionsBoundaryToPermissionSetRequest"}
-	iPutPermissionsBoundaryToPermissionSetResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "PutPermissionsBoundaryToPermissionSetResponse"}
-	iRemoveRegionRequest                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "RemoveRegionRequest"}
-	iRemoveRegionResponse                                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "RemoveRegionResponse"}
-	iTagResourceRequest                                            = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TagResourceRequest"}
-	iTagResourceResponse                                           = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "TagResourceResponse"}
-	iUntagResourceRequest                                          = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UntagResourceResponse"}
-	iUpdateApplicationRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateApplicationRequest"}
-	iUpdateApplicationResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateApplicationResponse"}
-	iUpdateInstanceAccessControlAttributeConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateInstanceAccessControlAttributeConfigurationRequest"}
-	iUpdateInstanceAccessControlAttributeConfigurationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateInstanceAccessControlAttributeConfigurationResponse"}
-	iUpdateInstanceRequest                                         = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateInstanceRequest"}
-	iUpdateInstanceResponse                                        = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateInstanceResponse"}
-	iUpdatePermissionSetRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdatePermissionSetRequest"}
-	iUpdatePermissionSetResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdatePermissionSetResponse"}
-	iUpdateTrustedTokenIssuerRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateTrustedTokenIssuerRequest"}
-	iUpdateTrustedTokenIssuerResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.ssoadmin", Name: "UpdateTrustedTokenIssuerResponse"}
-	pUnit                                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBoolean                                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessControlAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessControlAttribute_Key, &sAccessControlAttribute_Value}}
-var m_AccessControlAttributeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessControlAttributeList_member}}
-var mAccessControlAttributeValue = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessControlAttributeValue_Source}}
-var m_AccessControlAttributeValueSourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessControlAttributeValueSourceList_member}}
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message, &sAccessDeniedException_Reason}}
-var mAccessDeniedExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedExceptionReason_KMS_ACCESS_DENIED_EXCEPTION}}
-var mAccountAssignment = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountAssignment_AccountId, &sAccountAssignment_PermissionSetArn, &sAccountAssignment_PrincipalType, &sAccountAssignment_PrincipalId}}
-var mAccountAssignmentForPrincipal = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountAssignmentForPrincipal_AccountId, &sAccountAssignmentForPrincipal_PermissionSetArn, &sAccountAssignmentForPrincipal_PrincipalId, &sAccountAssignmentForPrincipal_PrincipalType}}
-var m_AccountAssignmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountAssignmentList_member}}
-var m_AccountAssignmentListForPrincipal = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountAssignmentListForPrincipal_member}}
-var mAccountAssignmentOperationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountAssignmentOperationStatus_Status, &sAccountAssignmentOperationStatus_RequestId, &sAccountAssignmentOperationStatus_FailureReason, &sAccountAssignmentOperationStatus_TargetId, &sAccountAssignmentOperationStatus_TargetType, &sAccountAssignmentOperationStatus_PermissionSetArn, &sAccountAssignmentOperationStatus_PrincipalType, &sAccountAssignmentOperationStatus_PrincipalId, &sAccountAssignmentOperationStatus_CreatedDate}, Hash: &hAccountAssignmentOperationStatus}
-var m_AccountAssignmentOperationStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountAssignmentOperationStatusList_member}}
-var mAccountAssignmentOperationStatusMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountAssignmentOperationStatusMetadata_Status, &sAccountAssignmentOperationStatusMetadata_RequestId, &sAccountAssignmentOperationStatusMetadata_CreatedDate}}
-var m_AccountList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountList_member}}
-var mApplication = smithy.SchemaMembers{List: []*smithy.Schema{&sApplication_ApplicationArn, &sApplication_ApplicationProviderArn, &sApplication_Name, &sApplication_ApplicationAccount, &sApplication_InstanceArn, &sApplication_IdentityStoreArn, &sApplication_Status, &sApplication_PortalOptions, &sApplication_Description, &sApplication_CreatedDate, &sApplication_CreatedFrom}, Hash: &hApplication}
-var m_ApplicationArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationArnList_member}}
-var mApplicationAssignment = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationAssignment_ApplicationArn, &sApplicationAssignment_PrincipalId, &sApplicationAssignment_PrincipalType}}
-var mApplicationAssignmentForPrincipal = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationAssignmentForPrincipal_ApplicationArn, &sApplicationAssignmentForPrincipal_PrincipalId, &sApplicationAssignmentForPrincipal_PrincipalType}}
-var m_ApplicationAssignmentListForPrincipal = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationAssignmentListForPrincipal_member}}
-var m_ApplicationAssignmentsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationAssignmentsList_member}}
-var m_ApplicationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationList_member}}
-var mApplicationProvider = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationProvider_ApplicationProviderArn, &sApplicationProvider_FederationProtocol, &sApplicationProvider_DisplayData, &sApplicationProvider_ResourceServerConfig}}
-var m_ApplicationProviderList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationProviderList_member}}
-var mApplicationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationStatus_ENABLED, &sApplicationStatus_DISABLED}}
-var mApplicationVisibility = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationVisibility_ENABLED, &sApplicationVisibility_DISABLED}}
-var mAttachedManagedPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachedManagedPolicy_Name, &sAttachedManagedPolicy_Arn}}
-var m_AttachedManagedPolicyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttachedManagedPolicyList_member}}
-var mAuthenticationMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthenticationMethod_Iam}}
-var mAuthenticationMethodItem = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthenticationMethodItem_AuthenticationMethodType, &sAuthenticationMethodItem_AuthenticationMethod}}
-var m_AuthenticationMethods = smithy.SchemaMembers{List: []*smithy.Schema{&s_AuthenticationMethods_member}}
-var mAuthenticationMethodType = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthenticationMethodType_IAM}}
-var mAuthorizationCodeGrant = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthorizationCodeGrant_RedirectUris}}
-var mAuthorizedTokenIssuer = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthorizedTokenIssuer_TrustedTokenIssuerArn, &sAuthorizedTokenIssuer_AuthorizedAudiences}}
-var m_AuthorizedTokenIssuers = smithy.SchemaMembers{List: []*smithy.Schema{&s_AuthorizedTokenIssuers_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mCustomerManagedPolicyReference = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomerManagedPolicyReference_Name, &sCustomerManagedPolicyReference_Path}}
-var m_CustomerManagedPolicyReferenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomerManagedPolicyReferenceList_member}}
-var mDisplayData = smithy.SchemaMembers{List: []*smithy.Schema{&sDisplayData_DisplayName, &sDisplayData_IconUrl, &sDisplayData_Description}}
-var mEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfiguration_KeyType, &sEncryptionConfiguration_KmsKeyArn}}
-var mEncryptionConfigurationDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfigurationDetails_KeyType, &sEncryptionConfigurationDetails_KmsKeyArn, &sEncryptionConfigurationDetails_EncryptionStatus, &sEncryptionConfigurationDetails_EncryptionStatusReason}}
-var mFederationProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sFederationProtocol_SAML, &sFederationProtocol_OAUTH}}
-var mGrant = smithy.SchemaMembers{List: []*smithy.Schema{&sGrant_AuthorizationCode, &sGrant_JwtBearer, &sGrant_RefreshToken, &sGrant_TokenExchange}}
-var mGrantItem = smithy.SchemaMembers{List: []*smithy.Schema{&sGrantItem_GrantType, &sGrantItem_Grant}}
-var m_Grants = smithy.SchemaMembers{List: []*smithy.Schema{&s_Grants_member}}
-var mGrantType = smithy.SchemaMembers{List: []*smithy.Schema{&sGrantType_AUTHORIZATION_CODE, &sGrantType_REFRESH_TOKEN, &sGrantType_JWT_BEARER, &sGrantType_TOKEN_EXCHANGE}}
-var mIamAuthenticationMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sIamAuthenticationMethod_ActorPolicy}}
-var mInstanceAccessControlAttributeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceAccessControlAttributeConfiguration_AccessControlAttributes}}
-var mInstanceAccessControlAttributeConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceAccessControlAttributeConfigurationStatus_ENABLED, &sInstanceAccessControlAttributeConfigurationStatus_CREATION_IN_PROGRESS, &sInstanceAccessControlAttributeConfigurationStatus_CREATION_FAILED}}
-var m_InstanceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceList_member}}
-var mInstanceMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceMetadata_InstanceArn, &sInstanceMetadata_IdentityStoreId, &sInstanceMetadata_IdentityStoreArn, &sInstanceMetadata_OwnerAccountId, &sInstanceMetadata_Name, &sInstanceMetadata_CreatedDate, &sInstanceMetadata_Status, &sInstanceMetadata_StatusReason, &sInstanceMetadata_PrimaryRegion, &sInstanceMetadata_Regions}, Hash: &hInstanceMetadata}
-var mInstanceStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceStatus_CREATE_IN_PROGRESS, &sInstanceStatus_CREATE_FAILED, &sInstanceStatus_DELETE_IN_PROGRESS, &sInstanceStatus_ACTIVE}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var m_IpCidrList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IpCidrList_member}}
-var mJwksRetrievalOption = smithy.SchemaMembers{List: []*smithy.Schema{&sJwksRetrievalOption_OPEN_ID_DISCOVERY}}
-var mJwtBearerGrant = smithy.SchemaMembers{List: []*smithy.Schema{&sJwtBearerGrant_AuthorizedTokenIssuers}}
-var mKmsKeyStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsKeyStatus_UPDATING, &sKmsKeyStatus_ENABLED, &sKmsKeyStatus_UPDATE_FAILED}}
-var mKmsKeyType = smithy.SchemaMembers{List: []*smithy.Schema{&sKmsKeyType_AWS_OWNED_KMS_KEY, &sKmsKeyType_CUSTOMER_MANAGED_KEY}}
-var mListAccountAssignmentsFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountAssignmentsFilter_AccountId}}
-var mListApplicationAssignmentsFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationAssignmentsFilter_ApplicationArn}}
-var mListApplicationsFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsFilter_ApplicationAccount, &sListApplicationsFilter_ApplicationProvider}}
-var mNetworkConfigurationInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConfigurationInfo_VpceAccessRequired, &sNetworkConfigurationInfo_RestrictSourceVpcs, &sNetworkConfigurationInfo_AllowSourceIps, &sNetworkConfigurationInfo_ExcludeApplicationArns}}
-var mOidcJwtConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sOidcJwtConfiguration_IssuerUrl, &sOidcJwtConfiguration_ClaimAttributePath, &sOidcJwtConfiguration_IdentityStoreAttributePath, &sOidcJwtConfiguration_JwksRetrievalOption}}
-var mOidcJwtUpdateConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sOidcJwtUpdateConfiguration_ClaimAttributePath, &sOidcJwtUpdateConfiguration_IdentityStoreAttributePath, &sOidcJwtUpdateConfiguration_JwksRetrievalOption}}
-var mOperationStatusFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationStatusFilter_Status}}
-var mPermissionsBoundary = smithy.SchemaMembers{List: []*smithy.Schema{&sPermissionsBoundary_CustomerManagedPolicyReference, &sPermissionsBoundary_ManagedPolicyArn}}
-var mPermissionSet = smithy.SchemaMembers{List: []*smithy.Schema{&sPermissionSet_Name, &sPermissionSet_PermissionSetArn, &sPermissionSet_Description, &sPermissionSet_CreatedDate, &sPermissionSet_SessionDuration, &sPermissionSet_RelayState}}
-var m_PermissionSetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PermissionSetList_member}}
-var mPermissionSetProvisioningStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPermissionSetProvisioningStatus_Status, &sPermissionSetProvisioningStatus_RequestId, &sPermissionSetProvisioningStatus_AccountId, &sPermissionSetProvisioningStatus_PermissionSetArn, &sPermissionSetProvisioningStatus_FailureReason, &sPermissionSetProvisioningStatus_CreatedDate}}
-var m_PermissionSetProvisioningStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PermissionSetProvisioningStatusList_member}}
-var mPermissionSetProvisioningStatusMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sPermissionSetProvisioningStatusMetadata_Status, &sPermissionSetProvisioningStatusMetadata_RequestId, &sPermissionSetProvisioningStatusMetadata_CreatedDate}}
-var mPortalOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sPortalOptions_SignInOptions, &sPortalOptions_Visibility}}
-var mPrincipalType = smithy.SchemaMembers{List: []*smithy.Schema{&sPrincipalType_USER, &sPrincipalType_GROUP}}
-var mProvisioningStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisioningStatus_LATEST_PERMISSION_SET_PROVISIONED, &sProvisioningStatus_LATEST_PERMISSION_SET_NOT_PROVISIONED}}
-var mProvisionTargetType = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisionTargetType_AWS_ACCOUNT, &sProvisionTargetType_ALL_PROVISIONED_ACCOUNTS}}
-var m_RedirectUris = smithy.SchemaMembers{List: []*smithy.Schema{&s_RedirectUris_member}}
-var mRegionMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionMetadata_RegionName, &sRegionMetadata_Status, &sRegionMetadata_AddedDate, &sRegionMetadata_IsPrimaryRegion}}
-var m_RegionMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionMetadataList_member}}
-var mRegionScope = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionScope_CURRENT_REGION, &sRegionScope_ALL_REGIONS}}
-var mRegionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionStatus_ACTIVE, &sRegionStatus_ADDING, &sRegionStatus_REMOVING}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_Reason}}
-var mResourceNotFoundExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundExceptionReason_KMS_NOT_FOUND_EXCEPTION}}
-var mResourceServerConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceServerConfig_Scopes}}
-var mResourceServerScopeDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceServerScopeDetails_LongDescription, &sResourceServerScopeDetails_DetailedTitle}}
-var m_ResourceServerScopes = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceServerScopes_key, &s_ResourceServerScopes_value}}
-var mScopeDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sScopeDetails_Scope, &sScopeDetails_AuthorizedTargets}}
-var m_Scopes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Scopes_member}}
-var m_ScopeTargets = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScopeTargets_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mSignInOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sSignInOptions_Origin, &sSignInOptions_ApplicationUrl}}
-var mSignInOrigin = smithy.SchemaMembers{List: []*smithy.Schema{&sSignInOrigin_IDENTITY_CENTER, &sSignInOrigin_APPLICATION}}
-var mStatusValues = smithy.SchemaMembers{List: []*smithy.Schema{&sStatusValues_IN_PROGRESS, &sStatusValues_FAILED, &sStatusValues_SUCCEEDED}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTargetType = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetType_AWS_ACCOUNT}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message, &sThrottlingException_Reason}}
-var mThrottlingExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingExceptionReason_KMS_THROTTLING_EXCEPTION}}
-var m_TokenIssuerAudiences = smithy.SchemaMembers{List: []*smithy.Schema{&s_TokenIssuerAudiences_member}}
-var mTrustedTokenIssuerConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustedTokenIssuerConfiguration_OidcJwtConfiguration}}
-var m_TrustedTokenIssuerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrustedTokenIssuerList_member}}
-var mTrustedTokenIssuerMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustedTokenIssuerMetadata_TrustedTokenIssuerArn, &sTrustedTokenIssuerMetadata_Name, &sTrustedTokenIssuerMetadata_TrustedTokenIssuerType}}
-var mTrustedTokenIssuerType = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustedTokenIssuerType_OIDC_JWT}}
-var mTrustedTokenIssuerUpdateConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustedTokenIssuerUpdateConfiguration_OidcJwtConfiguration}}
-var mUpdateApplicationPortalOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApplicationPortalOptions_SignInOptions}}
-var mUserBackgroundSessionApplicationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sUserBackgroundSessionApplicationStatus_ENABLED, &sUserBackgroundSessionApplicationStatus_DISABLED}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_KMS_INVALID_KEY_USAGE_EXCEPTION, &sValidationExceptionReason_KMS_INVALID_STATE_EXCEPTION, &sValidationExceptionReason_KMS_DISABLED_EXCEPTION}}
-var m_VpcArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VpcArnList_member}}
-var mAddRegionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAddRegionRequest_InstanceArn, &sAddRegionRequest_RegionName}}
-var mAddRegionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAddRegionResponse_Status}}
-var mAttachCustomerManagedPolicyReferenceToPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachCustomerManagedPolicyReferenceToPermissionSetRequest_InstanceArn, &sAttachCustomerManagedPolicyReferenceToPermissionSetRequest_PermissionSetArn, &sAttachCustomerManagedPolicyReferenceToPermissionSetRequest_CustomerManagedPolicyReference}}
-var mAttachManagedPolicyToPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachManagedPolicyToPermissionSetRequest_InstanceArn, &sAttachManagedPolicyToPermissionSetRequest_PermissionSetArn, &sAttachManagedPolicyToPermissionSetRequest_ManagedPolicyArn}}
-var mCreateAccountAssignmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccountAssignmentRequest_InstanceArn, &sCreateAccountAssignmentRequest_TargetId, &sCreateAccountAssignmentRequest_TargetType, &sCreateAccountAssignmentRequest_PermissionSetArn, &sCreateAccountAssignmentRequest_PrincipalType, &sCreateAccountAssignmentRequest_PrincipalId}}
-var mCreateAccountAssignmentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAccountAssignmentResponse_AccountAssignmentCreationStatus}}
-var mCreateApplicationAssignmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationAssignmentRequest_ApplicationArn, &sCreateApplicationAssignmentRequest_PrincipalId, &sCreateApplicationAssignmentRequest_PrincipalType}}
-var mCreateApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationRequest_InstanceArn, &sCreateApplicationRequest_ApplicationProviderArn, &sCreateApplicationRequest_Name, &sCreateApplicationRequest_Description, &sCreateApplicationRequest_PortalOptions, &sCreateApplicationRequest_Tags, &sCreateApplicationRequest_Status, &sCreateApplicationRequest_ClientToken}}
-var mCreateApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationResponse_ApplicationArn, &sCreateApplicationResponse_InstanceArn, &sCreateApplicationResponse_IdentityStoreArn}}
-var mCreateInstanceAccessControlAttributeConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateInstanceAccessControlAttributeConfigurationRequest_InstanceArn, &sCreateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration}}
-var mCreateInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateInstanceRequest_Name, &sCreateInstanceRequest_ClientToken, &sCreateInstanceRequest_Tags}}
-var mCreateInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateInstanceResponse_InstanceArn}}
-var mCreatePermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePermissionSetRequest_Name, &sCreatePermissionSetRequest_Description, &sCreatePermissionSetRequest_InstanceArn, &sCreatePermissionSetRequest_SessionDuration, &sCreatePermissionSetRequest_RelayState, &sCreatePermissionSetRequest_Tags}}
-var mCreatePermissionSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePermissionSetResponse_PermissionSet}}
-var mCreateTrustedTokenIssuerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTrustedTokenIssuerRequest_InstanceArn, &sCreateTrustedTokenIssuerRequest_Name, &sCreateTrustedTokenIssuerRequest_TrustedTokenIssuerType, &sCreateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration, &sCreateTrustedTokenIssuerRequest_ClientToken, &sCreateTrustedTokenIssuerRequest_Tags}}
-var mCreateTrustedTokenIssuerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTrustedTokenIssuerResponse_TrustedTokenIssuerArn}}
-var mDeleteAccountAssignmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAccountAssignmentRequest_InstanceArn, &sDeleteAccountAssignmentRequest_TargetId, &sDeleteAccountAssignmentRequest_TargetType, &sDeleteAccountAssignmentRequest_PermissionSetArn, &sDeleteAccountAssignmentRequest_PrincipalType, &sDeleteAccountAssignmentRequest_PrincipalId}}
-var mDeleteAccountAssignmentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAccountAssignmentResponse_AccountAssignmentDeletionStatus}}
-var mDeleteApplicationAccessScopeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplicationAccessScopeRequest_ApplicationArn, &sDeleteApplicationAccessScopeRequest_Scope}}
-var mDeleteApplicationAssignmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplicationAssignmentRequest_ApplicationArn, &sDeleteApplicationAssignmentRequest_PrincipalId, &sDeleteApplicationAssignmentRequest_PrincipalType}}
-var mDeleteApplicationAuthenticationMethodRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplicationAuthenticationMethodRequest_ApplicationArn, &sDeleteApplicationAuthenticationMethodRequest_AuthenticationMethodType}}
-var mDeleteApplicationGrantRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplicationGrantRequest_ApplicationArn, &sDeleteApplicationGrantRequest_GrantType}}
-var mDeleteApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplicationRequest_ApplicationArn}}
-var mDeleteInlinePolicyFromPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInlinePolicyFromPermissionSetRequest_InstanceArn, &sDeleteInlinePolicyFromPermissionSetRequest_PermissionSetArn}}
-var mDeleteInstanceAccessControlAttributeConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInstanceAccessControlAttributeConfigurationRequest_InstanceArn}}
-var mDeleteInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInstanceRequest_InstanceArn}}
-var mDeletePermissionsBoundaryFromPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePermissionsBoundaryFromPermissionSetRequest_InstanceArn, &sDeletePermissionsBoundaryFromPermissionSetRequest_PermissionSetArn}}
-var mDeletePermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePermissionSetRequest_InstanceArn, &sDeletePermissionSetRequest_PermissionSetArn}}
-var mDeleteTrustedTokenIssuerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTrustedTokenIssuerRequest_TrustedTokenIssuerArn}}
-var mDescribeAccountAssignmentCreationStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccountAssignmentCreationStatusRequest_InstanceArn, &sDescribeAccountAssignmentCreationStatusRequest_AccountAssignmentCreationRequestId}}
-var mDescribeAccountAssignmentCreationStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccountAssignmentCreationStatusResponse_AccountAssignmentCreationStatus}}
-var mDescribeAccountAssignmentDeletionStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccountAssignmentDeletionStatusRequest_InstanceArn, &sDescribeAccountAssignmentDeletionStatusRequest_AccountAssignmentDeletionRequestId}}
-var mDescribeAccountAssignmentDeletionStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAccountAssignmentDeletionStatusResponse_AccountAssignmentDeletionStatus}}
-var mDescribeApplicationAssignmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeApplicationAssignmentRequest_ApplicationArn, &sDescribeApplicationAssignmentRequest_PrincipalId, &sDescribeApplicationAssignmentRequest_PrincipalType}}
-var mDescribeApplicationAssignmentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeApplicationAssignmentResponse_PrincipalType, &sDescribeApplicationAssignmentResponse_PrincipalId, &sDescribeApplicationAssignmentResponse_ApplicationArn}}
-var mDescribeApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeApplicationRequest_ApplicationArn}}
-var mDescribeApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeApplicationResponse_ApplicationArn, &sDescribeApplicationResponse_ApplicationProviderArn, &sDescribeApplicationResponse_Name, &sDescribeApplicationResponse_ApplicationAccount, &sDescribeApplicationResponse_InstanceArn, &sDescribeApplicationResponse_IdentityStoreArn, &sDescribeApplicationResponse_Status, &sDescribeApplicationResponse_PortalOptions, &sDescribeApplicationResponse_Description, &sDescribeApplicationResponse_CreatedDate, &sDescribeApplicationResponse_CreatedFrom}, Hash: &hDescribeApplicationResponse}
-var mDescribeApplicationProviderRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeApplicationProviderRequest_ApplicationProviderArn}}
-var mDescribeApplicationProviderResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeApplicationProviderResponse_ApplicationProviderArn, &sDescribeApplicationProviderResponse_FederationProtocol, &sDescribeApplicationProviderResponse_DisplayData, &sDescribeApplicationProviderResponse_ResourceServerConfig}}
-var mDescribeInstanceAccessControlAttributeConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeInstanceAccessControlAttributeConfigurationRequest_InstanceArn}}
-var mDescribeInstanceAccessControlAttributeConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeInstanceAccessControlAttributeConfigurationResponse_Status, &sDescribeInstanceAccessControlAttributeConfigurationResponse_StatusReason, &sDescribeInstanceAccessControlAttributeConfigurationResponse_InstanceAccessControlAttributeConfiguration}}
-var mDescribeInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeInstanceRequest_InstanceArn}}
-var mDescribeInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeInstanceResponse_InstanceArn, &sDescribeInstanceResponse_IdentityStoreId, &sDescribeInstanceResponse_IdentityStoreArn, &sDescribeInstanceResponse_OwnerAccountId, &sDescribeInstanceResponse_Name, &sDescribeInstanceResponse_CreatedDate, &sDescribeInstanceResponse_Status, &sDescribeInstanceResponse_StatusReason, &sDescribeInstanceResponse_PrimaryRegion, &sDescribeInstanceResponse_Regions, &sDescribeInstanceResponse_EncryptionConfigurationDetails, &sDescribeInstanceResponse_NetworkConfigurationDetails, &sDescribeInstanceResponse_PermissionSetsEnabled}, Hash: &hDescribeInstanceResponse}
-var mDescribePermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePermissionSetRequest_InstanceArn, &sDescribePermissionSetRequest_PermissionSetArn}}
-var mDescribePermissionSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePermissionSetResponse_PermissionSet}}
-var mDescribePermissionSetProvisioningStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePermissionSetProvisioningStatusRequest_InstanceArn, &sDescribePermissionSetProvisioningStatusRequest_ProvisionPermissionSetRequestId}}
-var mDescribePermissionSetProvisioningStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribePermissionSetProvisioningStatusResponse_PermissionSetProvisioningStatus}}
-var mDescribeRegionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRegionRequest_InstanceArn, &sDescribeRegionRequest_RegionName}}
-var mDescribeRegionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeRegionResponse_RegionName, &sDescribeRegionResponse_Status, &sDescribeRegionResponse_AddedDate, &sDescribeRegionResponse_IsPrimaryRegion}}
-var mDescribeTrustedTokenIssuerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrustedTokenIssuerRequest_TrustedTokenIssuerArn}}
-var mDescribeTrustedTokenIssuerResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerArn, &sDescribeTrustedTokenIssuerResponse_Name, &sDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerType, &sDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerConfiguration}}
-var mDetachCustomerManagedPolicyReferenceFromPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_InstanceArn, &sDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_PermissionSetArn, &sDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_CustomerManagedPolicyReference}}
-var mDetachManagedPolicyFromPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDetachManagedPolicyFromPermissionSetRequest_InstanceArn, &sDetachManagedPolicyFromPermissionSetRequest_PermissionSetArn, &sDetachManagedPolicyFromPermissionSetRequest_ManagedPolicyArn}}
-var mGetApplicationAccessScopeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationAccessScopeRequest_ApplicationArn, &sGetApplicationAccessScopeRequest_Scope}}
-var mGetApplicationAccessScopeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationAccessScopeResponse_Scope, &sGetApplicationAccessScopeResponse_AuthorizedTargets}}
-var mGetApplicationAssignmentConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationAssignmentConfigurationRequest_ApplicationArn}}
-var mGetApplicationAssignmentConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationAssignmentConfigurationResponse_AssignmentRequired}}
-var mGetApplicationAuthenticationMethodRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationAuthenticationMethodRequest_ApplicationArn, &sGetApplicationAuthenticationMethodRequest_AuthenticationMethodType}}
-var mGetApplicationAuthenticationMethodResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationAuthenticationMethodResponse_AuthenticationMethod}}
-var mGetApplicationGrantRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationGrantRequest_ApplicationArn, &sGetApplicationGrantRequest_GrantType}}
-var mGetApplicationGrantResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationGrantResponse_Grant}}
-var mGetApplicationSessionConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationSessionConfigurationRequest_ApplicationArn}}
-var mGetApplicationSessionConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationSessionConfigurationResponse_UserBackgroundSessionApplicationStatus}}
-var mGetInlinePolicyForPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInlinePolicyForPermissionSetRequest_InstanceArn, &sGetInlinePolicyForPermissionSetRequest_PermissionSetArn}}
-var mGetInlinePolicyForPermissionSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInlinePolicyForPermissionSetResponse_InlinePolicy}}
-var mGetPermissionsBoundaryForPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPermissionsBoundaryForPermissionSetRequest_InstanceArn, &sGetPermissionsBoundaryForPermissionSetRequest_PermissionSetArn}}
-var mGetPermissionsBoundaryForPermissionSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPermissionsBoundaryForPermissionSetResponse_PermissionsBoundary}}
-var mListAccountAssignmentCreationStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountAssignmentCreationStatusRequest_InstanceArn, &sListAccountAssignmentCreationStatusRequest_MaxResults, &sListAccountAssignmentCreationStatusRequest_NextToken, &sListAccountAssignmentCreationStatusRequest_Filter}}
-var mListAccountAssignmentCreationStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountAssignmentCreationStatusResponse_AccountAssignmentsCreationStatus, &sListAccountAssignmentCreationStatusResponse_NextToken}}
-var mListAccountAssignmentDeletionStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountAssignmentDeletionStatusRequest_InstanceArn, &sListAccountAssignmentDeletionStatusRequest_MaxResults, &sListAccountAssignmentDeletionStatusRequest_NextToken, &sListAccountAssignmentDeletionStatusRequest_Filter}}
-var mListAccountAssignmentDeletionStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountAssignmentDeletionStatusResponse_AccountAssignmentsDeletionStatus, &sListAccountAssignmentDeletionStatusResponse_NextToken}}
-var mListAccountAssignmentsForPrincipalRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountAssignmentsForPrincipalRequest_InstanceArn, &sListAccountAssignmentsForPrincipalRequest_PrincipalId, &sListAccountAssignmentsForPrincipalRequest_PrincipalType, &sListAccountAssignmentsForPrincipalRequest_Filter, &sListAccountAssignmentsForPrincipalRequest_NextToken, &sListAccountAssignmentsForPrincipalRequest_MaxResults}}
-var mListAccountAssignmentsForPrincipalResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountAssignmentsForPrincipalResponse_AccountAssignments, &sListAccountAssignmentsForPrincipalResponse_NextToken}}
-var mListAccountAssignmentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountAssignmentsRequest_InstanceArn, &sListAccountAssignmentsRequest_AccountId, &sListAccountAssignmentsRequest_PermissionSetArn, &sListAccountAssignmentsRequest_MaxResults, &sListAccountAssignmentsRequest_NextToken}}
-var mListAccountAssignmentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountAssignmentsResponse_AccountAssignments, &sListAccountAssignmentsResponse_NextToken}}
-var mListAccountsForProvisionedPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountsForProvisionedPermissionSetRequest_InstanceArn, &sListAccountsForProvisionedPermissionSetRequest_PermissionSetArn, &sListAccountsForProvisionedPermissionSetRequest_ProvisioningStatus, &sListAccountsForProvisionedPermissionSetRequest_MaxResults, &sListAccountsForProvisionedPermissionSetRequest_NextToken}}
-var mListAccountsForProvisionedPermissionSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAccountsForProvisionedPermissionSetResponse_AccountIds, &sListAccountsForProvisionedPermissionSetResponse_NextToken}}
-var mListApplicationAccessScopesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationAccessScopesRequest_ApplicationArn, &sListApplicationAccessScopesRequest_MaxResults, &sListApplicationAccessScopesRequest_NextToken}}
-var mListApplicationAccessScopesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationAccessScopesResponse_Scopes, &sListApplicationAccessScopesResponse_NextToken}}
-var mListApplicationAssignmentsForPrincipalRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationAssignmentsForPrincipalRequest_InstanceArn, &sListApplicationAssignmentsForPrincipalRequest_PrincipalId, &sListApplicationAssignmentsForPrincipalRequest_PrincipalType, &sListApplicationAssignmentsForPrincipalRequest_Filter, &sListApplicationAssignmentsForPrincipalRequest_NextToken, &sListApplicationAssignmentsForPrincipalRequest_MaxResults}}
-var mListApplicationAssignmentsForPrincipalResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationAssignmentsForPrincipalResponse_ApplicationAssignments, &sListApplicationAssignmentsForPrincipalResponse_NextToken}}
-var mListApplicationAssignmentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationAssignmentsRequest_ApplicationArn, &sListApplicationAssignmentsRequest_MaxResults, &sListApplicationAssignmentsRequest_NextToken}}
-var mListApplicationAssignmentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationAssignmentsResponse_ApplicationAssignments, &sListApplicationAssignmentsResponse_NextToken}}
-var mListApplicationAuthenticationMethodsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationAuthenticationMethodsRequest_ApplicationArn, &sListApplicationAuthenticationMethodsRequest_NextToken}}
-var mListApplicationAuthenticationMethodsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationAuthenticationMethodsResponse_AuthenticationMethods, &sListApplicationAuthenticationMethodsResponse_NextToken}}
-var mListApplicationGrantsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationGrantsRequest_ApplicationArn, &sListApplicationGrantsRequest_NextToken}}
-var mListApplicationGrantsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationGrantsResponse_Grants, &sListApplicationGrantsResponse_NextToken}}
-var mListApplicationProvidersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationProvidersRequest_MaxResults, &sListApplicationProvidersRequest_NextToken}}
-var mListApplicationProvidersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationProvidersResponse_ApplicationProviders, &sListApplicationProvidersResponse_NextToken}}
-var mListApplicationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsRequest_InstanceArn, &sListApplicationsRequest_MaxResults, &sListApplicationsRequest_NextToken, &sListApplicationsRequest_Filter}}
-var mListApplicationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsResponse_Applications, &sListApplicationsResponse_NextToken}}
-var mListCustomerManagedPolicyReferencesInPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCustomerManagedPolicyReferencesInPermissionSetRequest_InstanceArn, &sListCustomerManagedPolicyReferencesInPermissionSetRequest_PermissionSetArn, &sListCustomerManagedPolicyReferencesInPermissionSetRequest_MaxResults, &sListCustomerManagedPolicyReferencesInPermissionSetRequest_NextToken}}
-var mListCustomerManagedPolicyReferencesInPermissionSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCustomerManagedPolicyReferencesInPermissionSetResponse_CustomerManagedPolicyReferences, &sListCustomerManagedPolicyReferencesInPermissionSetResponse_NextToken}}
-var mListInstancesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListInstancesRequest_MaxResults, &sListInstancesRequest_NextToken, &sListInstancesRequest_RegionScope}}
-var mListInstancesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListInstancesResponse_Instances, &sListInstancesResponse_NextToken}}
-var mListManagedPoliciesInPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedPoliciesInPermissionSetRequest_InstanceArn, &sListManagedPoliciesInPermissionSetRequest_PermissionSetArn, &sListManagedPoliciesInPermissionSetRequest_MaxResults, &sListManagedPoliciesInPermissionSetRequest_NextToken}}
-var mListManagedPoliciesInPermissionSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListManagedPoliciesInPermissionSetResponse_AttachedManagedPolicies, &sListManagedPoliciesInPermissionSetResponse_NextToken}}
-var mListPermissionSetProvisioningStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPermissionSetProvisioningStatusRequest_InstanceArn, &sListPermissionSetProvisioningStatusRequest_MaxResults, &sListPermissionSetProvisioningStatusRequest_NextToken, &sListPermissionSetProvisioningStatusRequest_Filter}}
-var mListPermissionSetProvisioningStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPermissionSetProvisioningStatusResponse_PermissionSetsProvisioningStatus, &sListPermissionSetProvisioningStatusResponse_NextToken}}
-var mListPermissionSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPermissionSetsRequest_InstanceArn, &sListPermissionSetsRequest_NextToken, &sListPermissionSetsRequest_MaxResults}}
-var mListPermissionSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPermissionSetsResponse_PermissionSets, &sListPermissionSetsResponse_NextToken}}
-var mListPermissionSetsProvisionedToAccountRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPermissionSetsProvisionedToAccountRequest_InstanceArn, &sListPermissionSetsProvisionedToAccountRequest_AccountId, &sListPermissionSetsProvisionedToAccountRequest_ProvisioningStatus, &sListPermissionSetsProvisionedToAccountRequest_MaxResults, &sListPermissionSetsProvisionedToAccountRequest_NextToken}}
-var mListPermissionSetsProvisionedToAccountResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPermissionSetsProvisionedToAccountResponse_NextToken, &sListPermissionSetsProvisionedToAccountResponse_PermissionSets}}
-var mListRegionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegionsRequest_InstanceArn, &sListRegionsRequest_MaxResults, &sListRegionsRequest_NextToken}}
-var mListRegionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRegionsResponse_Regions, &sListRegionsResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_InstanceArn, &sListTagsForResourceRequest_ResourceArn, &sListTagsForResourceRequest_NextToken}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags, &sListTagsForResourceResponse_NextToken}}
-var mListTrustedTokenIssuersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTrustedTokenIssuersRequest_InstanceArn, &sListTrustedTokenIssuersRequest_MaxResults, &sListTrustedTokenIssuersRequest_NextToken}}
-var mListTrustedTokenIssuersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTrustedTokenIssuersResponse_TrustedTokenIssuers, &sListTrustedTokenIssuersResponse_NextToken}}
-var mProvisionPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisionPermissionSetRequest_InstanceArn, &sProvisionPermissionSetRequest_PermissionSetArn, &sProvisionPermissionSetRequest_TargetId, &sProvisionPermissionSetRequest_TargetType}}
-var mProvisionPermissionSetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisionPermissionSetResponse_PermissionSetProvisioningStatus}}
-var mPutApplicationAccessScopeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutApplicationAccessScopeRequest_Scope, &sPutApplicationAccessScopeRequest_AuthorizedTargets, &sPutApplicationAccessScopeRequest_ApplicationArn}}
-var mPutApplicationAssignmentConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutApplicationAssignmentConfigurationRequest_ApplicationArn, &sPutApplicationAssignmentConfigurationRequest_AssignmentRequired}}
-var mPutApplicationAuthenticationMethodRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutApplicationAuthenticationMethodRequest_ApplicationArn, &sPutApplicationAuthenticationMethodRequest_AuthenticationMethodType, &sPutApplicationAuthenticationMethodRequest_AuthenticationMethod}}
-var mPutApplicationGrantRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutApplicationGrantRequest_ApplicationArn, &sPutApplicationGrantRequest_GrantType, &sPutApplicationGrantRequest_Grant}}
-var mPutApplicationSessionConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutApplicationSessionConfigurationRequest_ApplicationArn, &sPutApplicationSessionConfigurationRequest_UserBackgroundSessionApplicationStatus}}
-var mPutInlinePolicyToPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutInlinePolicyToPermissionSetRequest_InstanceArn, &sPutInlinePolicyToPermissionSetRequest_PermissionSetArn, &sPutInlinePolicyToPermissionSetRequest_InlinePolicy}}
-var mPutPermissionsBoundaryToPermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutPermissionsBoundaryToPermissionSetRequest_InstanceArn, &sPutPermissionsBoundaryToPermissionSetRequest_PermissionSetArn, &sPutPermissionsBoundaryToPermissionSetRequest_PermissionsBoundary}}
-var mRemoveRegionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveRegionRequest_InstanceArn, &sRemoveRegionRequest_RegionName}}
-var mRemoveRegionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveRegionResponse_Status}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_InstanceArn, &sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_InstanceArn, &sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApplicationRequest_ApplicationArn, &sUpdateApplicationRequest_Name, &sUpdateApplicationRequest_Description, &sUpdateApplicationRequest_Status, &sUpdateApplicationRequest_PortalOptions}}
-var mUpdateInstanceAccessControlAttributeConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateInstanceAccessControlAttributeConfigurationRequest_InstanceArn, &sUpdateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration}}
-var mUpdateInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateInstanceRequest_Name, &sUpdateInstanceRequest_InstanceArn, &sUpdateInstanceRequest_EncryptionConfiguration, &sUpdateInstanceRequest_PermissionSetsEnabled, &sUpdateInstanceRequest_NetworkConfiguration}}
-var mUpdatePermissionSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePermissionSetRequest_InstanceArn, &sUpdatePermissionSetRequest_PermissionSetArn, &sUpdatePermissionSetRequest_Description, &sUpdatePermissionSetRequest_SessionDuration, &sUpdatePermissionSetRequest_RelayState}}
-var mUpdateTrustedTokenIssuerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTrustedTokenIssuerRequest_TrustedTokenIssuerArn, &sUpdateTrustedTokenIssuerRequest_Name, &sUpdateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hAccountAssignmentOperationStatus = smithy.MemberHash{Seed: 10, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eFb97,
+	eNzby,
+	etky8,
+	efzH4,
+	e3gdN,
+	epwzu,
+	edXbP,
+	eFX53,
+	egC3s,
+	eNrIS,
+	eaqi2,
+	eE6nC,
+	efyyO,
+	eSYEr,
+	ec7AN,
+	eGUix,
+	eioxy,
+	eCt2N,
+	eEIt7,
+	ehx0H,
+	eho7H,
+	ebqqT,
+	ej1tp,
+	eKWWo,
+	ebRMH,
+	eeGWP,
+	e5znM,
+	eYHBM,
+	enhdN,
+	eOD7O,
+	en6Kd,
+	esfVp,
+	eVbUr,
+	ej9KU,
+	erGFd,
+	eGhNA,
+	eil1l,
+	eWDX2,
+	eh3TD,
+	e1Azf,
+	eo3Zr,
+	e1AWi,
+	eXUEe,
+	enDUr,
+	exQ4Y,
+	eAf9w,
+	eITpG,
+	eqgcv,
+	eUSRK,
+	eiNIU,
+	euYVw,
+	eIS6b,
+	eewVw,
+	evyQH,
+	elU4z,
+	eqE7M,
+	e2KgY,
+	eEhsQ,
+	e7ABi,
+	eFNOP,
+	ea4rZ,
+	eM9Sf,
+	eBLGb,
+	eyJ1W,
+	eUeNz,
+	eopbd,
+	eW8Jm,
+	eImch,
+	eauDn,
+	e3wzv,
+	eBPiO,
+	egQvH,
+	eTF9d,
+	edZFM,
+	emJVB,
+	ePYm9,
+	eq7fs,
+	ema9s,
+	eRoa5,
+	eigcw,
+	edon0, e053d, e3zz3,
+	eR1M3,
+	eFH1U, e98DE,
+	eXuU9, en2Co,
+	eeZnO,
+	ezYZP, e5f0I,
+	erhKV, exSnA, eSATV,
+	eRy6p,
+	eL5m1, e1nwU,
+	e7eKf, e0e1i, eJllJ, eILvm, eJZpB,
+	eBlbF, eBYdp, eUHOv, eWu3H, eCqeU,
+	eXHkD, ennTL,
+	eD4c9, eSLMo,
+	eIB2j, eBppo, ehnmv, eUt4N, enc2B, e9Zlm, e2n2K, ep6ff, e0zTy, eT9PD,
+	emBNJ, ezglS,
+	ezEUs, eCeof, esTDF, eSYX3,
+	eB6R6,
+	e7V3s, ecZuf,
+	eE5Ah,
+	eDHGW, e6JIT, eB6OU, e5uEF, eH6kP, eKGBS, esnhs, eu46I, eL4l7, euTaF, eZ37G, eZqWo,
+	eICym,
+	etZMR, eSEXJ,
+	ew1PW, ePGTr, ece2u, eOvhX,
+	etWR8, eitg1, eYFOc, eCURX,
+	eIvlY, eKMZG,
+	eyeFT, es91q,
+	ezHcs, e6yKz,
+	ezw5z,
+	eRi7f, eB5OV, eornO, eKx1d, eIX99,
+	eFns2,
+	egd8c, eQXVQ,
+	eU6g2, eU211, eKKFa,
+	eHBTE,
+	ef7Kr, edHcl, eZMvG,
+	eLpBt,
+	eAJ6P, ebjvc, eqSD0,
+	eyABC, eRT4T,
+	e3DU6, e8akC,
+	e4v3f, eI3Uv, eeAq4,
+	eSSKk, eTo58,
+	eQGPz, elNAC,
+	erm3N, eLCEQ,
+	eSDEk, eqSCR, eDlSU,
+	epuTJ, euhVt,
+	exPqn,
+	eMQq9,
+	erXRE, eNc7w,
+	eYStg,
+	e2tLs, eq9yj, e3H6z,
+	ejhMl, eyIvf,
+	eLagr,
+	eaKgY,
+	eb4wU, e0RQV, eWRE0, eDfHV,
+	e56P8,
+	eNS4F, ewHQk, eyxzu,
+	erDMX, eGV7M, ectLK, eKz0W, eaQyH,
+	eELFK, eMRwc, e2Zcw,
+	ev9S0,
+	ee7r4, evKXE, e7UHs, eypRW, eAUGM,
+	eI9LJ, ekaEO, ezOJ6,
+	exZpx, e97ap,
+	eG8vX, edNhv, eYIBt, eJiMk, e5gmq,
+	etjl9, ewi4V,
+	eu1CF,
+	etlYD,
+	eyHQy,
+	en4bG, e9JYH,
+	eyMF8, eiPbb, eaO8g, eg5AE,
+	esb6u,
+	ejuBD,
+	esRN5,
+	eoo4W, e8beU,
+	ecZhF, eA7U6, eJqAr, eO2W5, eJ2WA, eSRxw, eM8OH, e220q, eAJym, edc49, enJL7,
+	egriZ, eP0Ix, emvjm, edh3P, eGO2z,
+	e2vu1,
+	ew1MU, evx6u,
+	eaOl1, ebr1T,
+	eHDL6,
+	emCk2,
+	eiAMe,
+	ekdwW, e3BDS,
+	eESdo, em8G1,
+	eNyb9,
+	efyq3, eUgpl, eQDLW, eQylL,
+	eIOTc, eptez, ebBI1,
+	e1wDB, ewrbT,
+	eCCgO, e2evp,
+	ewpGk, e96fW, eqoCU,
+	eRbd7,
+	exC0n,
+	eJJ6T,
+	eXYwW,
+	eLDAO,
+	eFcM1,
+	elhqr, eRnNv, ePOwD, ezpBE, eMyOX,
+	eBwBc, emvKE, ekEFP, eMi3C, etF7W,
+	eLO44, eTVk4, eSEhF, eij2U,
+	etw9h, ekS1O,
+	e5qFE, emycq, ehGvv,
+	enbMx, eJVes, e2h7i, eg8fS, eGIJV, ez3ul, ekHEK,
+	e1DkK,
+	e6GzM,
+	eETj8, eq8af,
+	eeZ3I,
+	ewhKP,
+	eHIxS, eBiGx, e5saR, esU76, e64nJ, eUYl7, euJY9,
+	eSW5h, ebyCz,
+	e2l4L, e72VG, e4ZlO, ewWw7,
+	eOXhc, eDlMO, eInMB,
+	eZLYy,
+	etfxZ, eDBzg, eniXw,
+	eal0p, eSUxn, enJst,
+	eivvV, eKI4d, e0JlR,
+	eciLx,
+	eV5W9, epOh9,
+	eCxEB,
+	eZr4H, eDlkn, eBygq, evhHG, eEFoF,
+	eUuoB, ejsA9,
+	eBeaJ,
+	eNj13, eRmrJ, e6qQB,
+	ekdpw, eLqaw, e4ODe, eiyVV,
+	eDkVR,
+	evunP, eYgrR, eaJTV,
+	e0P8m, eTKk3,
+	e1RY0,
+	ekVch, eFtAu,
+	eUUKa,
+	evwva, eXejn, eCIrZ,
+	e6A0v, ewGLS, eIpyP,
+	evZO5,
+	ewG0T, eJGzT, eKFie,
+	eQVJ9, eiCi3,
+	eaN2h,
+	ejIAx, eJYyr,
+	e0a0b, eCqnO,
+	ehIfI,
+	eRsI7, epLwV, eN1yf,
+	enNqe, eX82W, eAYCB,
+	enNU8, eKDSJ, elDoK, eBaUy,
+	e40B7, etmIz, eevSQ,
+	evEEy,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eIs3n,
+	egzm5, e99oY,
+	eOkKV, emGb8, eU3aL,
+	eVkNa,
+	e49FW, e1z3g,
+	eu3R1,
+	ePA9A,
+	e9usi,
+	ejZQj, e5yH9,
+	ewfpB,
+	esWwG, e83hp,
+	eQyWW, eFoMR,
+	eg2BU, ep4Dx, e71Mh, eplJq,
+	eYVha,
+	eGO5V, evTXc,
+	eYREf, e0T2g,
+	epPVm,
+	e4Cj0, eOCiN,
+	ePrAY,
+	eF44G, eHtnb, euTLe,
+	eFfTS,
+	eOfYK, ed9Ix, eD5fK,
+	eyiO0,
+	eKUWJ, eImCt, epIXd, eBUg1,
+	eVmN3,
+	eycqc, eEU1N,
+	edwGg, e3Vlf, enFfi,
+	e45d0, ew1pO,
+	e6Vfr, ePlMK, eoUoH, eF2OY,
+	elVSI,
+	eJ6cp, e4Srb, esSAi, e40ly,
+	eHrVl,
+	eBFhf, eQy8g, excSJ, eEbgU, eVxGL, ed37z, eTSzE,
+	ec16X, e9BVm,
+	eBP4l, eYfRo, eBZOf, evX0w,
+	e0YYo,
+	extqj, eQZhp, ehB8k, ekDP8, eRyc0, eBsY6, eE8FS, ea6jQ, eeMtr,
+	eRjpK, el0zo, es7ge, essE7,
+	eynEo, eyaWw, eUh9L,
+	eAXM2,
+	eB2gY, eE9Ec, emUW4, exxHN,
+	eokI9, eD8c5,
+	eoF1S, eEwEp, eIY5s, et1iw, eo2Ki, eup68, enmdA,
+	e0OYC, eJgEG,
+	e6L73, e0MYn, e8uXr, e5SLt, e07QA, eR0iR, eNTEy,
+	eKOXY, eg2PW,
+	eSj4a, eE4d8, eiBAe, e698J, e5D4c, eBm5b, eVrlt,
+	eEts9, eLjUM,
+	ey96w, e7M3d, ewGgn,
+	e4DKs, eEXva, ei4Pc, eDNo1,
+	eZv45,
+	ebKuC, eQkas, ew5fI,
+	eVu99, eyvpH, e1YQ2,
+	eU60K, e7ZIq,
+	ehn6N,
+	eLLMo, e9a9S, elq0t,
+	e9qnG,
+	egrLj, eI60u,
+	enxS4,
+	eXkzs, e1VJZ,
+	ez11l,
+	eZDOP, eHyrx, euEz8,
+	efkVr,
+	eeozK, ef7XT, efSCk,
+	ecUQL,
+	eWkaH, eXf3w,
+	e19Qy,
+	eZMR7, eTwvR, eqwD0,
+	eENr2, ePGJ6,
+	etG0J, eZ6JA, epZlr,
+	eOaMa, e8Ska,
+	eNxwL, eWPW4, eawqy, e08Zt,
+	eEJas, eptY0, eU0lG, e2DGt,
+	eBetu, ek2ou,
+	erBka, eL5OW, ef9yg, emQxa, erZo9, engtY, erFLh, efwNc, eRa6o, eBpSp, elCu1, etxkL,
+	ete82, ejZ3Z,
+	e7LjC, e7K3s, etFCq, eFfPf, efL4H,
+	ehO32, efEM9,
+	efBrN, ek0h8, eInbR, evW4b,
+	egIni, eXssW,
+	etBik, e5tr2, eCJIX, e6yn4, eMZeF, eLygg, eUlDI, euWw5, elC9H, eC38l, eA0oh, et0E3, eIU4d, ewoK6,
+	eI0j1, eeg1g, eONZv,
+	eapKE, eEFfy,
+	eUFVK, eTdoM, eXqDk,
+	eXXd2, eLtOG,
+	eD6wl, e02OM, em0Io,
+	eqlHT, e6v9f, ebs8s, eGdgb, elcVC,
+	eXIvE, eyCXS,
+	eCgYz, eAlGe, eA1o2, e1UN2, eX0SE,
+	eW7GE, e3avg, eXK8I, eLYwp,
+	emZ83,
+	ewJlB, eProF, esheo, e7elA,
+	eOyWp,
+	eSHQI, emrAX, eJ8jO,
+	eAtC3, ejIAw, eQgp7,
+	ecN4u, etllI,
+	eHpuO, egWK3,
+	eJhRm, eH820, eXoCw,
+	eMPlt, eOgXR,
+	e0wTX, ehmNW, e0xiD,
+	eTsUS, ey0qd,
+	endR0, e5awl,
+	ef1bi, erULj,
+	egTtg, eXLZ6, ewXZ0,
+	erBw4, eLtrL,
+	e8Qq3, eCTS1, eBzYJ,
+	eOpBx, eWXdV,
+	eurMw, epeyH, eM9sE, eEyai, eYfbI,
+	esQm7, es0lD, euAMM,
+	ej3Ga, edKzX, eyJLT, eVxji, emwL0,
+	eIYAw, ezYFH, eN6BC,
+	eGOH3, e1nlX, e9Ffz, eSdAC, eq84T, eoBLh, eCxMb,
+	evVy3, eEFdQ, ecDdK,
+	e38HK, eOpv2, esA2o, eVw2W, e5c8h, eIkEc,
+	e6Kl1, ekWO8, eeABH,
+	ebERV, eKHd9, ewoAx, eo7ns, exnsi, eSVDB,
+	eUM2V, eqa7M, ejpBw,
+	escMQ, eVYAV, elMYJ, eAV1Z,
+	esxoV, eFx7z, eHazl,
+	eEzG3, eCOTS, ezKpz, e7cjE, eoIID, e9pO9, eUFOH,
+	e4koJ, emVyh, eXDdo,
+	eC7JE, egJMO, epfoc, e1ngG,
+	eV6lh, eNpre, eoiPj,
+	edt4K, e7l87, e00PY,
+	enhy6, ePIGJ, egfmd,
+	eSqlA, eiucr, egnxw,
+	eGb2O, eGS6C, eWhzV,
+	exNMB, el0iA, eHf5C,
+	eUqQS, ea84j, eXcgM,
+	elCNQ, e4pEg, eeCXC, eCqVT, eCxa4,
+	em9f6, ee49I, eW9TT,
+	elahj, eT0Uw, eFrJJ, ePg0N, ennRI,
+	ew0YK, esueO, eLFoY,
+	ezVpO, eYJyJ, eaoZr, e7wf0,
+	ekKmj, eE81s, eq3ph,
+	eZxlc, e3C2i, eVNrF, eZ3iz, eLqZA,
+	enrny, ezkkF, eNmQY,
+	eVw6S, eAmci, eOInb, eyBp0, eFS3O,
+	en27r, eCiUp, eOG9W,
+	edRae, eiZlI, eVR4c, eNO17,
+	ep5Ud, e91zz, eVi8f,
+	eBalw, eQlGF, eZlgy, ekRG6, eQHPW, ezTvO,
+	eBrGp, eUWhv, elpLQ,
+	eyDbt, e54HD, eJorm, eUvcC,
+	eHrRA, ebLTz, e4aRB,
+	ehTxW, ezjGf, ecWhG, efPPX,
+	eafXZ, eXaSM, ep5cC,
+	eLOaF, ejekv, en66W, erKva,
+	eShKK, eT4af, e2vkd,
+	e1ZM6, e1NHz, el68L, eOMU1, e3KXC,
+	eiiEW, exS3X,
+	e1d9l, eUgi1, eZZxE, eZLfd,
+	eyALT, eGRUj, elpiu,
+	eZhGl,
+	eDR2X, eLdvr, eAfjt, eA2m8,
+	eRtEJ, evkWo, eVERm, e6dsd,
+	eM5Mn, eXXEL, e7Vot,
+	e6H4R,
+	edhwq, e2INe, eO92T, eOLwK,
+	e4t7a,
+	eLTvG, ecdub, eosDn, ebu3N,
+	eDAPR,
+	eAj44, eBy00, eob7J,
+	ees5s, ek9gs,
+	eHpCO, e00by, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, eZLBq, etqNI, eK3Vp,
+	eR4oi,
+	eS3Ed, ekzx8, ewCKc, eUtzg, ewFqZ, eVPe3,
+	e2lom,
+	ejmzC, eG7Mj, e2AtK,
+	eSkj6,
+	eEcKy, epNc7, edfnh, eAn9Y, etR9y, eZIES,
+	eSYSb,
+	eMds5, eaB9M, e9Sdt, enPml, e92P0, eW44m,
+	ef7ey,
+	eXUq5, elOMk, ezVAK, eItvA,
+	egKzK smithy.SchemaExtensions
+
+var iFb97 = n("AddRegion")
+var iNzby = n("AttachCustomerManagedPolicyReferenceToPermissionSet")
+var itky8 = n("AttachManagedPolicyToPermissionSet")
+var ifzH4 = n("CreateAccountAssignment")
+var i3gdN = n("CreateApplication")
+var ipwzu = n("CreateApplicationAssignment")
+var idXbP = n("CreateInstance")
+var iFX53 = n("CreateInstanceAccessControlAttributeConfiguration")
+var igC3s = n("CreatePermissionSet")
+var iNrIS = n("CreateTrustedTokenIssuer")
+var iaqi2 = n("DeleteAccountAssignment")
+var iE6nC = n("DeleteApplication")
+var ifyyO = n("DeleteApplicationAccessScope")
+var iSYEr = n("DeleteApplicationAssignment")
+var ic7AN = n("DeleteApplicationAuthenticationMethod")
+var iGUix = n("DeleteApplicationGrant")
+var iioxy = n("DeleteInlinePolicyFromPermissionSet")
+var iCt2N = n("DeleteInstance")
+var iEIt7 = n("DeleteInstanceAccessControlAttributeConfiguration")
+var ihx0H = n("DeletePermissionsBoundaryFromPermissionSet")
+var iho7H = n("DeletePermissionSet")
+var ibqqT = n("DeleteTrustedTokenIssuer")
+var ij1tp = n("DescribeAccountAssignmentCreationStatus")
+var iKWWo = n("DescribeAccountAssignmentDeletionStatus")
+var ibRMH = n("DescribeApplication")
+var ieGWP = n("DescribeApplicationAssignment")
+var i5znM = n("DescribeApplicationProvider")
+var iYHBM = n("DescribeInstance")
+var inhdN = n("DescribeInstanceAccessControlAttributeConfiguration")
+var iOD7O = n("DescribePermissionSet")
+var in6Kd = n("DescribePermissionSetProvisioningStatus")
+var isfVp = n("DescribeRegion")
+var iVbUr = n("DescribeTrustedTokenIssuer")
+var ij9KU = n("DetachCustomerManagedPolicyReferenceFromPermissionSet")
+var irGFd = n("DetachManagedPolicyFromPermissionSet")
+var iGhNA = n("GetApplicationAccessScope")
+var iil1l = n("GetApplicationAssignmentConfiguration")
+var iWDX2 = n("GetApplicationAuthenticationMethod")
+var ih3TD = n("GetApplicationGrant")
+var i1Azf = n("GetApplicationSessionConfiguration")
+var io3Zr = n("GetInlinePolicyForPermissionSet")
+var i1AWi = n("GetPermissionsBoundaryForPermissionSet")
+var iXUEe = n("ListAccountAssignmentCreationStatus")
+var inDUr = n("ListAccountAssignmentDeletionStatus")
+var ixQ4Y = n("ListAccountAssignments")
+var iAf9w = n("ListAccountAssignmentsForPrincipal")
+var iITpG = n("ListAccountsForProvisionedPermissionSet")
+var iqgcv = n("ListApplicationAccessScopes")
+var iUSRK = n("ListApplicationAssignments")
+var iiNIU = n("ListApplicationAssignmentsForPrincipal")
+var iuYVw = n("ListApplicationAuthenticationMethods")
+var iIS6b = n("ListApplicationGrants")
+var iewVw = n("ListApplicationProviders")
+var ivyQH = n("ListApplications")
+var ilU4z = n("ListCustomerManagedPolicyReferencesInPermissionSet")
+var iqE7M = n("ListInstances")
+var i2KgY = n("ListManagedPoliciesInPermissionSet")
+var iEhsQ = n("ListPermissionSetProvisioningStatus")
+var i7ABi = n("ListPermissionSets")
+var iFNOP = n("ListPermissionSetsProvisionedToAccount")
+var ia4rZ = n("ListRegions")
+var iM9Sf = n("ListTagsForResource")
+var iBLGb = n("ListTrustedTokenIssuers")
+var iyJ1W = n("ProvisionPermissionSet")
+var iUeNz = n("PutApplicationAccessScope")
+var iopbd = n("PutApplicationAssignmentConfiguration")
+var iW8Jm = n("PutApplicationAuthenticationMethod")
+var iImch = n("PutApplicationGrant")
+var iauDn = n("PutApplicationSessionConfiguration")
+var i3wzv = n("PutInlinePolicyToPermissionSet")
+var iBPiO = n("PutPermissionsBoundaryToPermissionSet")
+var igQvH = n("RemoveRegion")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var imJVB = n("UpdateApplication")
+var iPYm9 = n("UpdateInstance")
+var iq7fs = n("UpdateInstanceAccessControlAttributeConfiguration")
+var ima9s = n("UpdatePermissionSet")
+var iRoa5 = n("UpdateTrustedTokenIssuer")
+var iigcw = n("SWBExternalService")
+var idon0 = n("AccessControlAttribute")
+var iR1M3 = n("AccessControlAttributeKey")
+var iFH1U = n("AccessControlAttributeList")
+var iXuU9 = n("AccessControlAttributeValue")
+var ieZnO = n("AccessControlAttributeValueSource")
+var izYZP = n("AccessControlAttributeValueSourceList")
+var irhKV = n("AccessDeniedException")
+var iRy6p = n("AccessDeniedExceptionMessage")
+var iL5m1 = n("AccessDeniedExceptionReason")
+var i7eKf = n("AccountAssignment")
+var iBlbF = n("AccountAssignmentForPrincipal")
+var iXHkD = n("AccountAssignmentList")
+var iD4c9 = n("AccountAssignmentListForPrincipal")
+var iIB2j = n("AccountAssignmentOperationStatus")
+var imBNJ = n("AccountAssignmentOperationStatusList")
+var izEUs = n("AccountAssignmentOperationStatusMetadata")
+var iB6R6 = n("AccountId")
+var i7V3s = n("AccountList")
+var iE5Ah = n("ActorPolicyDocument")
+var iDHGW = n("Application")
+var iICym = n("ApplicationArn")
+var itZMR = n("ApplicationArnList")
+var iw1PW = n("ApplicationAssignment")
+var itWR8 = n("ApplicationAssignmentForPrincipal")
+var iIvlY = n("ApplicationAssignmentListForPrincipal")
+var iyeFT = n("ApplicationAssignmentsList")
+var izHcs = n("ApplicationList")
+var izw5z = n("ApplicationNameType")
+var iRi7f = n("ApplicationProvider")
+var iFns2 = n("ApplicationProviderArn")
+var igd8c = n("ApplicationProviderList")
+var iU6g2 = n("ApplicationStatus")
+var iHBTE = n("ApplicationUrl")
+var if7Kr = n("ApplicationVisibility")
+var iLpBt = n("AssignmentRequired")
+var iAJ6P = n("AttachedManagedPolicy")
+var iyABC = n("AttachedManagedPolicyList")
+var i3DU6 = n("AuthenticationMethod")
+var i4v3f = n("AuthenticationMethodItem")
+var iSSKk = n("AuthenticationMethods")
+var iQGPz = n("AuthenticationMethodType")
+var irm3N = n("AuthorizationCodeGrant")
+var iSDEk = n("AuthorizedTokenIssuer")
+var ipuTJ = n("AuthorizedTokenIssuers")
+var ixPqn = n("ClaimAttributePath")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var iYStg = n("ConflictExceptionMessage")
+var i2tLs = n("CustomerManagedPolicyReference")
+var ijhMl = n("CustomerManagedPolicyReferenceList")
+var iLagr = n("Date")
+var iaKgY = n("Description")
+var ib4wU = n("DisplayData")
+var i56P8 = n("Duration")
+var iNS4F = n("EncryptionConfiguration")
+var irDMX = n("EncryptionConfigurationDetails")
+var iELFK = n("FederationProtocol")
+var iv9S0 = n("FirstOrThirdPartyApplicationArnType")
+var ie7r4 = n("Grant")
+var iI9LJ = n("GrantItem")
+var ixZpx = n("Grants")
+var iG8vX = n("GrantType")
+var itjl9 = n("IamAuthenticationMethod")
+var iu1CF = n("IconUrl")
+var itlYD = n("Id")
+var iyHQy = n("IdentityStoreArn")
+var in4bG = n("InstanceAccessControlAttributeConfiguration")
+var iyMF8 = n("InstanceAccessControlAttributeConfigurationStatus")
+var isb6u = n("InstanceAccessControlAttributeConfigurationStatusReason")
+var ijuBD = n("InstanceArn")
+var isRN5 = n("InstanceIdentityStoreArn")
+var ioo4W = n("InstanceList")
+var icZhF = n("InstanceMetadata")
+var igriZ = n("InstanceStatus")
+var i2vu1 = n("InternalFailureMessage")
+var iw1MU = n("InternalServerException")
+var iaOl1 = n("IpCidrList")
+var iHDL6 = n("IpCidrType")
+var imCk2 = n("IsPrimaryRegion")
+var iiAMe = n("JMESPath")
+var ikdwW = n("JwksRetrievalOption")
+var iESdo = n("JwtBearerGrant")
+var iNyb9 = n("KmsKeyArn")
+var ifyq3 = n("KmsKeyStatus")
+var iIOTc = n("KmsKeyType")
+var i1wDB = n("ListAccountAssignmentsFilter")
+var iCCgO = n("ListApplicationAssignmentsFilter")
+var iwpGk = n("ListApplicationsFilter")
+var iRbd7 = n("ManagedPolicyArn")
+var ixC0n = n("ManagedPolicyName")
+var iJJ6T = n("ManagedPolicyPath")
+var iXYwW = n("MaxResults")
+var iLDAO = n("Name")
+var iFcM1 = n("NameType")
+var ilhqr = n("NetworkConfigurationInfo")
+var iBwBc = n("OidcJwtConfiguration")
+var iLO44 = n("OidcJwtUpdateConfiguration")
+var itw9h = n("OperationStatusFilter")
+var i5qFE = n("PermissionsBoundary")
+var inbMx = n("PermissionSet")
+var i1DkK = n("PermissionSetArn")
+var i6GzM = n("PermissionSetDescription")
+var iETj8 = n("PermissionSetList")
+var ieZ3I = n("PermissionSetName")
+var iwhKP = n("PermissionSetPolicyDocument")
+var iHIxS = n("PermissionSetProvisioningStatus")
+var iSW5h = n("PermissionSetProvisioningStatusList")
+var i2l4L = n("PermissionSetProvisioningStatusMetadata")
+var iOXhc = n("PortalOptions")
+var iZLYy = n("PrincipalId")
+var itfxZ = n("PrincipalType")
+var ial0p = n("ProvisioningStatus")
+var iivvV = n("ProvisionTargetType")
+var iciLx = n("Reason")
+var iV5W9 = n("RedirectUris")
+var iCxEB = n("RefreshTokenGrant")
+var iZr4H = n("RegionMetadata")
+var iUuoB = n("RegionMetadataList")
+var iBeaJ = n("RegionName")
+var iNj13 = n("RegionScope")
+var ikdpw = n("RegionStatus")
+var iDkVR = n("RelayState")
+var ivunP = n("ResourceNotFoundException")
+var i0P8m = n("ResourceNotFoundExceptionReason")
+var i1RY0 = n("ResourceNotFoundMessage")
+var ikVch = n("ResourceServerConfig")
+var iUUKa = n("ResourceServerScope")
+var ivwva = n("ResourceServerScopeDetails")
+var i6A0v = n("ResourceServerScopes")
+var ivZO5 = n("Scope")
+var iwG0T = n("ScopeDetails")
+var iQVJ9 = n("Scopes")
+var iaN2h = n("ScopeTarget")
+var ijIAx = n("ScopeTargets")
+var i0a0b = n("ServiceQuotaExceededException")
+var ihIfI = n("ServiceQuotaExceededMessage")
+var iRsI7 = n("SignInOptions")
+var inNqe = n("SignInOrigin")
+var inNU8 = n("StatusValues")
+var i40B7 = n("Tag")
+var ivEEy = n("TaggableResourceArn")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iIs3n = n("TargetId")
+var igzm5 = n("TargetType")
+var iOkKV = n("ThrottlingException")
+var iVkNa = n("ThrottlingExceptionMessage")
+var i49FW = n("ThrottlingExceptionReason")
+var iu3R1 = n("Token")
+var iPA9A = n("TokenExchangeGrant")
+var i9usi = n("TokenIssuerAudience")
+var ijZQj = n("TokenIssuerAudiences")
+var iwfpB = n("TrustedTokenIssuerArn")
+var isWwG = n("TrustedTokenIssuerConfiguration")
+var iQyWW = n("TrustedTokenIssuerList")
+var ig2BU = n("TrustedTokenIssuerMetadata")
+var iYVha = n("TrustedTokenIssuerName")
+var iGO5V = n("TrustedTokenIssuerType")
+var iYREf = n("TrustedTokenIssuerUpdateConfiguration")
+var ipPVm = n("TrustedTokenIssuerUrl")
+var i4Cj0 = n("UpdateApplicationPortalOptions")
+var iPrAY = n("URI")
+var iF44G = n("UserBackgroundSessionApplicationStatus")
+var iFfTS = n("UUId")
+var iOfYK = n("ValidationException")
+var iyiO0 = n("ValidationExceptionMessage")
+var iKUWJ = n("ValidationExceptionReason")
+var iVmN3 = n("VpcArn")
+var iycqc = n("VpcArnList")
+var idwGg = n("AddRegionRequest")
+var i45d0 = n("AddRegionResponse")
+var i6Vfr = n("AttachCustomerManagedPolicyReferenceToPermissionSetRequest")
+var ilVSI = n("AttachCustomerManagedPolicyReferenceToPermissionSetResponse")
+var iJ6cp = n("AttachManagedPolicyToPermissionSetRequest")
+var iHrVl = n("AttachManagedPolicyToPermissionSetResponse")
+var iBFhf = n("CreateAccountAssignmentRequest")
+var ic16X = n("CreateAccountAssignmentResponse")
+var iBP4l = n("CreateApplicationAssignmentRequest")
+var i0YYo = n("CreateApplicationAssignmentResponse")
+var ixtqj = n("CreateApplicationRequest")
+var iRjpK = n("CreateApplicationResponse")
+var iynEo = n("CreateInstanceAccessControlAttributeConfigurationRequest")
+var iAXM2 = n("CreateInstanceAccessControlAttributeConfigurationResponse")
+var iB2gY = n("CreateInstanceRequest")
+var iokI9 = n("CreateInstanceResponse")
+var ioF1S = n("CreatePermissionSetRequest")
+var i0OYC = n("CreatePermissionSetResponse")
+var i6L73 = n("CreateTrustedTokenIssuerRequest")
+var iKOXY = n("CreateTrustedTokenIssuerResponse")
+var iSj4a = n("DeleteAccountAssignmentRequest")
+var iEts9 = n("DeleteAccountAssignmentResponse")
+var iy96w = n("DeleteApplicationAccessScopeRequest")
+var i4DKs = n("DeleteApplicationAssignmentRequest")
+var iZv45 = n("DeleteApplicationAssignmentResponse")
+var ibKuC = n("DeleteApplicationAuthenticationMethodRequest")
+var iVu99 = n("DeleteApplicationGrantRequest")
+var iU60K = n("DeleteApplicationRequest")
+var ihn6N = n("DeleteApplicationResponse")
+var iLLMo = n("DeleteInlinePolicyFromPermissionSetRequest")
+var i9qnG = n("DeleteInlinePolicyFromPermissionSetResponse")
+var igrLj = n("DeleteInstanceAccessControlAttributeConfigurationRequest")
+var inxS4 = n("DeleteInstanceAccessControlAttributeConfigurationResponse")
+var iXkzs = n("DeleteInstanceRequest")
+var iz11l = n("DeleteInstanceResponse")
+var iZDOP = n("DeletePermissionsBoundaryFromPermissionSetRequest")
+var ifkVr = n("DeletePermissionsBoundaryFromPermissionSetResponse")
+var ieozK = n("DeletePermissionSetRequest")
+var icUQL = n("DeletePermissionSetResponse")
+var iWkaH = n("DeleteTrustedTokenIssuerRequest")
+var i19Qy = n("DeleteTrustedTokenIssuerResponse")
+var iZMR7 = n("DescribeAccountAssignmentCreationStatusRequest")
+var iENr2 = n("DescribeAccountAssignmentCreationStatusResponse")
+var itG0J = n("DescribeAccountAssignmentDeletionStatusRequest")
+var iOaMa = n("DescribeAccountAssignmentDeletionStatusResponse")
+var iNxwL = n("DescribeApplicationAssignmentRequest")
+var iEJas = n("DescribeApplicationAssignmentResponse")
+var iBetu = n("DescribeApplicationRequest")
+var irBka = n("DescribeApplicationResponse")
+var ite82 = n("DescribeApplicationProviderRequest")
+var i7LjC = n("DescribeApplicationProviderResponse")
+var ihO32 = n("DescribeInstanceAccessControlAttributeConfigurationRequest")
+var ifBrN = n("DescribeInstanceAccessControlAttributeConfigurationResponse")
+var igIni = n("DescribeInstanceRequest")
+var itBik = n("DescribeInstanceResponse")
+var iI0j1 = n("DescribePermissionSetRequest")
+var iapKE = n("DescribePermissionSetResponse")
+var iUFVK = n("DescribePermissionSetProvisioningStatusRequest")
+var iXXd2 = n("DescribePermissionSetProvisioningStatusResponse")
+var iD6wl = n("DescribeRegionRequest")
+var iqlHT = n("DescribeRegionResponse")
+var iXIvE = n("DescribeTrustedTokenIssuerRequest")
+var iCgYz = n("DescribeTrustedTokenIssuerResponse")
+var iW7GE = n("DetachCustomerManagedPolicyReferenceFromPermissionSetRequest")
+var imZ83 = n("DetachCustomerManagedPolicyReferenceFromPermissionSetResponse")
+var iwJlB = n("DetachManagedPolicyFromPermissionSetRequest")
+var iOyWp = n("DetachManagedPolicyFromPermissionSetResponse")
+var iSHQI = n("GetApplicationAccessScopeRequest")
+var iAtC3 = n("GetApplicationAccessScopeResponse")
+var icN4u = n("GetApplicationAssignmentConfigurationRequest")
+var iHpuO = n("GetApplicationAssignmentConfigurationResponse")
+var iJhRm = n("GetApplicationAuthenticationMethodRequest")
+var iMPlt = n("GetApplicationAuthenticationMethodResponse")
+var i0wTX = n("GetApplicationGrantRequest")
+var iTsUS = n("GetApplicationGrantResponse")
+var indR0 = n("GetApplicationSessionConfigurationRequest")
+var if1bi = n("GetApplicationSessionConfigurationResponse")
+var igTtg = n("GetInlinePolicyForPermissionSetRequest")
+var irBw4 = n("GetInlinePolicyForPermissionSetResponse")
+var i8Qq3 = n("GetPermissionsBoundaryForPermissionSetRequest")
+var iOpBx = n("GetPermissionsBoundaryForPermissionSetResponse")
+var iurMw = n("ListAccountAssignmentCreationStatusRequest")
+var isQm7 = n("ListAccountAssignmentCreationStatusResponse")
+var ij3Ga = n("ListAccountAssignmentDeletionStatusRequest")
+var iIYAw = n("ListAccountAssignmentDeletionStatusResponse")
+var iGOH3 = n("ListAccountAssignmentsForPrincipalRequest")
+var ivVy3 = n("ListAccountAssignmentsForPrincipalResponse")
+var i38HK = n("ListAccountAssignmentsRequest")
+var i6Kl1 = n("ListAccountAssignmentsResponse")
+var ibERV = n("ListAccountsForProvisionedPermissionSetRequest")
+var iUM2V = n("ListAccountsForProvisionedPermissionSetResponse")
+var iscMQ = n("ListApplicationAccessScopesRequest")
+var isxoV = n("ListApplicationAccessScopesResponse")
+var iEzG3 = n("ListApplicationAssignmentsForPrincipalRequest")
+var i4koJ = n("ListApplicationAssignmentsForPrincipalResponse")
+var iC7JE = n("ListApplicationAssignmentsRequest")
+var iV6lh = n("ListApplicationAssignmentsResponse")
+var idt4K = n("ListApplicationAuthenticationMethodsRequest")
+var inhy6 = n("ListApplicationAuthenticationMethodsResponse")
+var iSqlA = n("ListApplicationGrantsRequest")
+var iGb2O = n("ListApplicationGrantsResponse")
+var ixNMB = n("ListApplicationProvidersRequest")
+var iUqQS = n("ListApplicationProvidersResponse")
+var ilCNQ = n("ListApplicationsRequest")
+var im9f6 = n("ListApplicationsResponse")
+var ilahj = n("ListCustomerManagedPolicyReferencesInPermissionSetRequest")
+var iw0YK = n("ListCustomerManagedPolicyReferencesInPermissionSetResponse")
+var izVpO = n("ListInstancesRequest")
+var ikKmj = n("ListInstancesResponse")
+var iZxlc = n("ListManagedPoliciesInPermissionSetRequest")
+var inrny = n("ListManagedPoliciesInPermissionSetResponse")
+var iVw6S = n("ListPermissionSetProvisioningStatusRequest")
+var in27r = n("ListPermissionSetProvisioningStatusResponse")
+var idRae = n("ListPermissionSetsRequest")
+var ip5Ud = n("ListPermissionSetsResponse")
+var iBalw = n("ListPermissionSetsProvisionedToAccountRequest")
+var iBrGp = n("ListPermissionSetsProvisionedToAccountResponse")
+var iyDbt = n("ListRegionsRequest")
+var iHrRA = n("ListRegionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iLOaF = n("ListTrustedTokenIssuersRequest")
+var iShKK = n("ListTrustedTokenIssuersResponse")
+var i1ZM6 = n("ProvisionPermissionSetRequest")
+var iiiEW = n("ProvisionPermissionSetResponse")
+var i1d9l = n("PutApplicationAccessScopeRequest")
+var iyALT = n("PutApplicationAssignmentConfigurationRequest")
+var iZhGl = n("PutApplicationAssignmentConfigurationResponse")
+var iDR2X = n("PutApplicationAuthenticationMethodRequest")
+var iRtEJ = n("PutApplicationGrantRequest")
+var iM5Mn = n("PutApplicationSessionConfigurationRequest")
+var i6H4R = n("PutApplicationSessionConfigurationResponse")
+var idhwq = n("PutInlinePolicyToPermissionSetRequest")
+var i4t7a = n("PutInlinePolicyToPermissionSetResponse")
+var iLTvG = n("PutPermissionsBoundaryToPermissionSetRequest")
+var iDAPR = n("PutPermissionsBoundaryToPermissionSetResponse")
+var iAj44 = n("RemoveRegionRequest")
+var ies5s = n("RemoveRegionResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iS3Ed = n("UpdateApplicationRequest")
+var i2lom = n("UpdateApplicationResponse")
+var ijmzC = n("UpdateInstanceAccessControlAttributeConfigurationRequest")
+var iSkj6 = n("UpdateInstanceAccessControlAttributeConfigurationResponse")
+var iEcKy = n("UpdateInstanceRequest")
+var iSYSb = n("UpdateInstanceResponse")
+var iMds5 = n("UpdatePermissionSetRequest")
+var if7ey = n("UpdatePermissionSetResponse")
+var iXUq5 = n("UpdateTrustedTokenIssuerRequest")
+var igKzK = n("UpdateTrustedTokenIssuerResponse")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mdon0 = l(&s053d, &s3zz3)
+var mFH1U = l(&s98DE)
+var mXuU9 = l(&sn2Co)
+var mzYZP = l(&s5f0I)
+var mrhKV = l(&sxSnA, &sSATV)
+var mL5m1 = l(&s1nwU)
+var m7eKf = l(&s0e1i, &sJllJ, &sILvm, &sJZpB)
+var mBlbF = l(&sBYdp, &sUHOv, &sWu3H, &sCqeU)
+var mXHkD = l(&snnTL)
+var mD4c9 = l(&sSLMo)
+var mIB2j = lh(&hIB2j, &sBppo, &shnmv, &sUt4N, &snc2B, &s9Zlm, &s2n2K, &sp6ff, &s0zTy, &sT9PD)
+var mmBNJ = l(&szglS)
+var mzEUs = l(&sCeof, &ssTDF, &sSYX3)
+var m7V3s = l(&scZuf)
+var mDHGW = lh(&hDHGW, &s6JIT, &sB6OU, &s5uEF, &sH6kP, &sKGBS, &ssnhs, &su46I, &sL4l7, &suTaF, &sZ37G, &sZqWo)
+var mtZMR = l(&sSEXJ)
+var mw1PW = l(&sPGTr, &sce2u, &sOvhX)
+var mtWR8 = l(&sitg1, &sYFOc, &sCURX)
+var mIvlY = l(&sKMZG)
+var myeFT = l(&ss91q)
+var mzHcs = l(&s6yKz)
+var mRi7f = l(&sB5OV, &sornO, &sKx1d, &sIX99)
+var mgd8c = l(&sQXVQ)
+var mU6g2 = l(&sU211, &sKKFa)
+var mf7Kr = l(&sdHcl, &sZMvG)
+var mAJ6P = l(&sbjvc, &sqSD0)
+var myABC = l(&sRT4T)
+var m3DU6 = l(&s8akC)
+var m4v3f = l(&sI3Uv, &seAq4)
+var mSSKk = l(&sTo58)
+var mQGPz = l(&slNAC)
+var mrm3N = l(&sLCEQ)
+var mSDEk = l(&sqSCR, &sDlSU)
+var mpuTJ = l(&suhVt)
+var mrXRE = l(&sNc7w)
+var m2tLs = l(&sq9yj, &s3H6z)
+var mjhMl = l(&syIvf)
+var mb4wU = l(&s0RQV, &sWRE0, &sDfHV)
+var mNS4F = l(&swHQk, &syxzu)
+var mrDMX = l(&sGV7M, &sctLK, &sKz0W, &saQyH)
+var mELFK = l(&sMRwc, &s2Zcw)
+var me7r4 = l(&svKXE, &s7UHs, &sypRW, &sAUGM)
+var mI9LJ = l(&skaEO, &szOJ6)
+var mxZpx = l(&s97ap)
+var mG8vX = l(&sdNhv, &sYIBt, &sJiMk, &s5gmq)
+var mtjl9 = l(&swi4V)
+var mn4bG = l(&s9JYH)
+var myMF8 = l(&siPbb, &saO8g, &sg5AE)
+var moo4W = l(&s8beU)
+var mcZhF = lh(&hcZhF, &sA7U6, &sJqAr, &sO2W5, &sJ2WA, &sSRxw, &sM8OH, &s220q, &sAJym, &sdc49, &snJL7)
+var mgriZ = l(&sP0Ix, &smvjm, &sdh3P, &sGO2z)
+var mw1MU = l(&svx6u)
+var maOl1 = l(&sbr1T)
+var mkdwW = l(&s3BDS)
+var mESdo = l(&sm8G1)
+var mfyq3 = l(&sUgpl, &sQDLW, &sQylL)
+var mIOTc = l(&sptez, &sbBI1)
+var m1wDB = l(&swrbT)
+var mCCgO = l(&s2evp)
+var mwpGk = l(&s96fW, &sqoCU)
+var mlhqr = l(&sRnNv, &sPOwD, &szpBE, &sMyOX)
+var mBwBc = l(&smvKE, &skEFP, &sMi3C, &stF7W)
+var mLO44 = l(&sTVk4, &sSEhF, &sij2U)
+var mtw9h = l(&skS1O)
+var m5qFE = l(&smycq, &shGvv)
+var mnbMx = l(&sJVes, &s2h7i, &sg8fS, &sGIJV, &sz3ul, &skHEK)
+var mETj8 = l(&sq8af)
+var mHIxS = l(&sBiGx, &s5saR, &ssU76, &s64nJ, &sUYl7, &suJY9)
+var mSW5h = l(&sbyCz)
+var m2l4L = l(&s72VG, &s4ZlO, &swWw7)
+var mOXhc = l(&sDlMO, &sInMB)
+var mtfxZ = l(&sDBzg, &sniXw)
+var mal0p = l(&sSUxn, &snJst)
+var mivvV = l(&sKI4d, &s0JlR)
+var mV5W9 = l(&spOh9)
+var mZr4H = l(&sDlkn, &sBygq, &svhHG, &sEFoF)
+var mUuoB = l(&sjsA9)
+var mNj13 = l(&sRmrJ, &s6qQB)
+var mkdpw = l(&sLqaw, &s4ODe, &siyVV)
+var mvunP = l(&sYgrR, &saJTV)
+var m0P8m = l(&sTKk3)
+var mkVch = l(&sFtAu)
+var mvwva = l(&sXejn, &sCIrZ)
+var m6A0v = l(&swGLS, &sIpyP)
+var mwG0T = l(&sJGzT, &sKFie)
+var mQVJ9 = l(&siCi3)
+var mjIAx = l(&sJYyr)
+var m0a0b = l(&sCqnO)
+var mRsI7 = l(&spLwV, &sN1yf)
+var mnNqe = l(&sX82W, &sAYCB)
+var mnNU8 = l(&sKDSJ, &slDoK, &sBaUy)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mgzm5 = l(&s99oY)
+var mOkKV = l(&smGb8, &sU3aL)
+var m49FW = l(&s1z3g)
+var mjZQj = l(&s5yH9)
+var msWwG = l(&s83hp)
+var mQyWW = l(&sFoMR)
+var mg2BU = l(&sp4Dx, &s71Mh, &splJq)
+var mGO5V = l(&svTXc)
+var mYREf = l(&s0T2g)
+var m4Cj0 = l(&sOCiN)
+var mF44G = l(&sHtnb, &suTLe)
+var mOfYK = l(&sd9Ix, &sD5fK)
+var mKUWJ = l(&sImCt, &spIXd, &sBUg1)
+var mycqc = l(&sEU1N)
+var mdwGg = l(&s3Vlf, &snFfi)
+var m45d0 = l(&sw1pO)
+var m6Vfr = l(&sPlMK, &soUoH, &sF2OY)
+var mJ6cp = l(&s4Srb, &ssSAi, &s40ly)
+var mBFhf = l(&sQy8g, &sxcSJ, &sEbgU, &sVxGL, &sd37z, &sTSzE)
+var mc16X = l(&s9BVm)
+var mBP4l = l(&sYfRo, &sBZOf, &svX0w)
+var mxtqj = l(&sQZhp, &shB8k, &skDP8, &sRyc0, &sBsY6, &sE8FS, &sa6jQ, &seMtr)
+var mRjpK = l(&sl0zo, &ss7ge, &sssE7)
+var mynEo = l(&syaWw, &sUh9L)
+var mB2gY = l(&sE9Ec, &smUW4, &sxxHN)
+var mokI9 = l(&sD8c5)
+var moF1S = l(&sEwEp, &sIY5s, &st1iw, &so2Ki, &sup68, &snmdA)
+var m0OYC = l(&sJgEG)
+var m6L73 = l(&s0MYn, &s8uXr, &s5SLt, &s07QA, &sR0iR, &sNTEy)
+var mKOXY = l(&sg2PW)
+var mSj4a = l(&sE4d8, &siBAe, &s698J, &s5D4c, &sBm5b, &sVrlt)
+var mEts9 = l(&sLjUM)
+var my96w = l(&s7M3d, &swGgn)
+var m4DKs = l(&sEXva, &si4Pc, &sDNo1)
+var mbKuC = l(&sQkas, &sw5fI)
+var mVu99 = l(&syvpH, &s1YQ2)
+var mU60K = l(&s7ZIq)
+var mLLMo = l(&s9a9S, &slq0t)
+var mgrLj = l(&sI60u)
+var mXkzs = l(&s1VJZ)
+var mZDOP = l(&sHyrx, &suEz8)
+var meozK = l(&sf7XT, &sfSCk)
+var mWkaH = l(&sXf3w)
+var mZMR7 = l(&sTwvR, &sqwD0)
+var mENr2 = l(&sPGJ6)
+var mtG0J = l(&sZ6JA, &spZlr)
+var mOaMa = l(&s8Ska)
+var mNxwL = l(&sWPW4, &sawqy, &s08Zt)
+var mEJas = l(&sptY0, &sU0lG, &s2DGt)
+var mBetu = l(&sk2ou)
+var mrBka = lh(&hrBka, &sL5OW, &sf9yg, &smQxa, &srZo9, &sngtY, &srFLh, &sfwNc, &sRa6o, &sBpSp, &slCu1, &stxkL)
+var mte82 = l(&sjZ3Z)
+var m7LjC = l(&s7K3s, &stFCq, &sFfPf, &sfL4H)
+var mhO32 = l(&sfEM9)
+var mfBrN = l(&sk0h8, &sInbR, &svW4b)
+var mgIni = l(&sXssW)
+var mtBik = lh(&htBik, &s5tr2, &sCJIX, &s6yn4, &sMZeF, &sLygg, &sUlDI, &suWw5, &slC9H, &sC38l, &sA0oh, &st0E3, &sIU4d, &swoK6)
+var mI0j1 = l(&seg1g, &sONZv)
+var mapKE = l(&sEFfy)
+var mUFVK = l(&sTdoM, &sXqDk)
+var mXXd2 = l(&sLtOG)
+var mD6wl = l(&s02OM, &sm0Io)
+var mqlHT = l(&s6v9f, &sbs8s, &sGdgb, &slcVC)
+var mXIvE = l(&syCXS)
+var mCgYz = l(&sAlGe, &sA1o2, &s1UN2, &sX0SE)
+var mW7GE = l(&s3avg, &sXK8I, &sLYwp)
+var mwJlB = l(&sProF, &ssheo, &s7elA)
+var mSHQI = l(&smrAX, &sJ8jO)
+var mAtC3 = l(&sjIAw, &sQgp7)
+var mcN4u = l(&stllI)
+var mHpuO = l(&sgWK3)
+var mJhRm = l(&sH820, &sXoCw)
+var mMPlt = l(&sOgXR)
+var m0wTX = l(&shmNW, &s0xiD)
+var mTsUS = l(&sy0qd)
+var mndR0 = l(&s5awl)
+var mf1bi = l(&srULj)
+var mgTtg = l(&sXLZ6, &swXZ0)
+var mrBw4 = l(&sLtrL)
+var m8Qq3 = l(&sCTS1, &sBzYJ)
+var mOpBx = l(&sWXdV)
+var murMw = l(&speyH, &sM9sE, &sEyai, &sYfbI)
+var msQm7 = l(&ss0lD, &suAMM)
+var mj3Ga = l(&sdKzX, &syJLT, &sVxji, &smwL0)
+var mIYAw = l(&szYFH, &sN6BC)
+var mGOH3 = l(&s1nlX, &s9Ffz, &sSdAC, &sq84T, &soBLh, &sCxMb)
+var mvVy3 = l(&sEFdQ, &scDdK)
+var m38HK = l(&sOpv2, &ssA2o, &sVw2W, &s5c8h, &sIkEc)
+var m6Kl1 = l(&skWO8, &seABH)
+var mbERV = l(&sKHd9, &swoAx, &so7ns, &sxnsi, &sSVDB)
+var mUM2V = l(&sqa7M, &sjpBw)
+var mscMQ = l(&sVYAV, &slMYJ, &sAV1Z)
+var msxoV = l(&sFx7z, &sHazl)
+var mEzG3 = l(&sCOTS, &szKpz, &s7cjE, &soIID, &s9pO9, &sUFOH)
+var m4koJ = l(&smVyh, &sXDdo)
+var mC7JE = l(&sgJMO, &spfoc, &s1ngG)
+var mV6lh = l(&sNpre, &soiPj)
+var mdt4K = l(&s7l87, &s00PY)
+var mnhy6 = l(&sPIGJ, &sgfmd)
+var mSqlA = l(&siucr, &sgnxw)
+var mGb2O = l(&sGS6C, &sWhzV)
+var mxNMB = l(&sl0iA, &sHf5C)
+var mUqQS = l(&sa84j, &sXcgM)
+var mlCNQ = l(&s4pEg, &seCXC, &sCqVT, &sCxa4)
+var mm9f6 = l(&se49I, &sW9TT)
+var mlahj = l(&sT0Uw, &sFrJJ, &sPg0N, &snnRI)
+var mw0YK = l(&ssueO, &sLFoY)
+var mzVpO = l(&sYJyJ, &saoZr, &s7wf0)
+var mkKmj = l(&sE81s, &sq3ph)
+var mZxlc = l(&s3C2i, &sVNrF, &sZ3iz, &sLqZA)
+var mnrny = l(&szkkF, &sNmQY)
+var mVw6S = l(&sAmci, &sOInb, &syBp0, &sFS3O)
+var mn27r = l(&sCiUp, &sOG9W)
+var mdRae = l(&siZlI, &sVR4c, &sNO17)
+var mp5Ud = l(&s91zz, &sVi8f)
+var mBalw = l(&sQlGF, &sZlgy, &skRG6, &sQHPW, &szTvO)
+var mBrGp = l(&sUWhv, &slpLQ)
+var myDbt = l(&s54HD, &sJorm, &sUvcC)
+var mHrRA = l(&sbLTz, &s4aRB)
+var mhTxW = l(&szjGf, &scWhG, &sfPPX)
+var mafXZ = l(&sXaSM, &sp5cC)
+var mLOaF = l(&sjekv, &sn66W, &srKva)
+var mShKK = l(&sT4af, &s2vkd)
+var m1ZM6 = l(&s1NHz, &sl68L, &sOMU1, &s3KXC)
+var miiEW = l(&sxS3X)
+var m1d9l = l(&sUgi1, &sZZxE, &sZLfd)
+var myALT = l(&sGRUj, &slpiu)
+var mDR2X = l(&sLdvr, &sAfjt, &sA2m8)
+var mRtEJ = l(&svkWo, &sVERm, &s6dsd)
+var mM5Mn = l(&sXXEL, &s7Vot)
+var mdhwq = l(&s2INe, &sO92T, &sOLwK)
+var mLTvG = l(&scdub, &sosDn, &sbu3N)
+var mAj44 = l(&sBy00, &sob7J)
+var mes5s = l(&sk9gs)
+var mHpCO = l(&s00by, &sRXzc, &seLaW)
+var mHL0K = l(&sZLBq, &stqNI, &sK3Vp)
+var mS3Ed = l(&skzx8, &swCKc, &sUtzg, &swFqZ, &sVPe3)
+var mjmzC = l(&sG7Mj, &s2AtK)
+var mEcKy = l(&spNc7, &sdfnh, &sAn9Y, &stR9y, &sZIES)
+var mMds5 = l(&saB9M, &s9Sdt, &snPml, &s92P0, &sW44m)
+var mXUq5 = l(&slOMk, &szVAK, &sItvA)
+
+var hIB2j = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 0, 1, 4, 0, 5, 9, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 8, 0,
 	7, 0, 0, 2, 0, 0, 0, 0,
 }}
-var hApplication = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hDHGW = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	9, 10, 0, 0, 0, 0, 1, 3, 0, 4, 0, 0, 0, 0, 6, 0, 0, 7, 0, 0, 0, 2, 0, 0,
 	5, 0, 0, 11, 0, 0, 0, 8,
 }}
-var hInstanceMetadata = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hcZhF = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 5, 9, 0, 7, 0, 1, 0, 4, 0, 0, 0, 0, 8, 2, 0, 3, 0, 0, 6, 0,
 	10, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hDescribeApplicationResponse = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hrBka = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	9, 10, 0, 0, 0, 0, 1, 3, 0, 4, 0, 0, 0, 0, 6, 0, 0, 7, 0, 0, 0, 2, 0, 0,
 	5, 0, 0, 11, 0, 0, 0, 8,
 }}
-var hDescribeInstanceResponse = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var htBik = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 0, 0, 0, 5, 11, 7, 3, 0, 9, 0, 0, 0, 13, 6, 0, 0, 0, 8, 0, 1, 0, 12, 0,
 	10, 0, 0, 4, 0, 0, 2, 0,
 }}
 
-var sAddRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddRegion, Type: smithy.ShapeTypeOperation, Ext: &eAddRegion})
-var sAttachCustomerManagedPolicyReferenceToPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachCustomerManagedPolicyReferenceToPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eAttachCustomerManagedPolicyReferenceToPermissionSet})
-var sAttachManagedPolicyToPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachManagedPolicyToPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eAttachManagedPolicyToPermissionSet})
-var sCreateAccountAssignment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountAssignment, Type: smithy.ShapeTypeOperation, Ext: &eCreateAccountAssignment})
-var sCreateApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplication, Type: smithy.ShapeTypeOperation, Ext: &eCreateApplication})
-var sCreateApplicationAssignment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationAssignment, Type: smithy.ShapeTypeOperation, Ext: &eCreateApplicationAssignment})
-var sCreateInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInstance, Type: smithy.ShapeTypeOperation, Ext: &eCreateInstance})
-var sCreateInstanceAccessControlAttributeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInstanceAccessControlAttributeConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eCreateInstanceAccessControlAttributeConfiguration})
-var sCreatePermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eCreatePermissionSet})
-var sCreateTrustedTokenIssuer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrustedTokenIssuer, Type: smithy.ShapeTypeOperation, Ext: &eCreateTrustedTokenIssuer})
-var sDeleteAccountAssignment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccountAssignment, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAccountAssignment})
-var sDeleteApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplication, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApplication})
-var sDeleteApplicationAccessScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationAccessScope, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApplicationAccessScope})
-var sDeleteApplicationAssignment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationAssignment, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApplicationAssignment})
-var sDeleteApplicationAuthenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationAuthenticationMethod, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApplicationAuthenticationMethod})
-var sDeleteApplicationGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationGrant, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApplicationGrant})
-var sDeleteInlinePolicyFromPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInlinePolicyFromPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eDeleteInlinePolicyFromPermissionSet})
-var sDeleteInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInstance, Type: smithy.ShapeTypeOperation, Ext: &eDeleteInstance})
-var sDeleteInstanceAccessControlAttributeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInstanceAccessControlAttributeConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDeleteInstanceAccessControlAttributeConfiguration})
-var sDeletePermissionsBoundaryFromPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePermissionsBoundaryFromPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eDeletePermissionsBoundaryFromPermissionSet})
-var sDeletePermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eDeletePermissionSet})
-var sDeleteTrustedTokenIssuer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrustedTokenIssuer, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTrustedTokenIssuer})
-var sDescribeAccountAssignmentCreationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountAssignmentCreationStatus, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAccountAssignmentCreationStatus})
-var sDescribeAccountAssignmentDeletionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountAssignmentDeletionStatus, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAccountAssignmentDeletionStatus})
-var sDescribeApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeApplication, Type: smithy.ShapeTypeOperation, Ext: &eDescribeApplication})
-var sDescribeApplicationAssignment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeApplicationAssignment, Type: smithy.ShapeTypeOperation, Ext: &eDescribeApplicationAssignment})
-var sDescribeApplicationProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeApplicationProvider, Type: smithy.ShapeTypeOperation, Ext: &eDescribeApplicationProvider})
-var sDescribeInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInstance, Type: smithy.ShapeTypeOperation, Ext: &eDescribeInstance})
-var sDescribeInstanceAccessControlAttributeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInstanceAccessControlAttributeConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDescribeInstanceAccessControlAttributeConfiguration})
-var sDescribePermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eDescribePermissionSet})
-var sDescribePermissionSetProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePermissionSetProvisioningStatus, Type: smithy.ShapeTypeOperation, Ext: &eDescribePermissionSetProvisioningStatus})
-var sDescribeRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRegion, Type: smithy.ShapeTypeOperation, Ext: &eDescribeRegion})
-var sDescribeTrustedTokenIssuer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedTokenIssuer, Type: smithy.ShapeTypeOperation, Ext: &eDescribeTrustedTokenIssuer})
-var sDetachCustomerManagedPolicyReferenceFromPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachCustomerManagedPolicyReferenceFromPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eDetachCustomerManagedPolicyReferenceFromPermissionSet})
-var sDetachManagedPolicyFromPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachManagedPolicyFromPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eDetachManagedPolicyFromPermissionSet})
-var sGetApplicationAccessScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationAccessScope, Type: smithy.ShapeTypeOperation, Ext: &eGetApplicationAccessScope})
-var sGetApplicationAssignmentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationAssignmentConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eGetApplicationAssignmentConfiguration})
-var sGetApplicationAuthenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationAuthenticationMethod, Type: smithy.ShapeTypeOperation, Ext: &eGetApplicationAuthenticationMethod})
-var sGetApplicationGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationGrant, Type: smithy.ShapeTypeOperation, Ext: &eGetApplicationGrant})
-var sGetApplicationSessionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationSessionConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eGetApplicationSessionConfiguration})
-var sGetInlinePolicyForPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInlinePolicyForPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eGetInlinePolicyForPermissionSet})
-var sGetPermissionsBoundaryForPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPermissionsBoundaryForPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eGetPermissionsBoundaryForPermissionSet})
-var sListAccountAssignmentCreationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignmentCreationStatus, Type: smithy.ShapeTypeOperation, Ext: &eListAccountAssignmentCreationStatus})
-var sListAccountAssignmentDeletionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignmentDeletionStatus, Type: smithy.ShapeTypeOperation, Ext: &eListAccountAssignmentDeletionStatus})
-var sListAccountAssignments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignments, Type: smithy.ShapeTypeOperation, Ext: &eListAccountAssignments})
-var sListAccountAssignmentsForPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignmentsForPrincipal, Type: smithy.ShapeTypeOperation, Ext: &eListAccountAssignmentsForPrincipal})
-var sListAccountsForProvisionedPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsForProvisionedPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eListAccountsForProvisionedPermissionSet})
-var sListApplicationAccessScopes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAccessScopes, Type: smithy.ShapeTypeOperation, Ext: &eListApplicationAccessScopes})
-var sListApplicationAssignments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAssignments, Type: smithy.ShapeTypeOperation, Ext: &eListApplicationAssignments})
-var sListApplicationAssignmentsForPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAssignmentsForPrincipal, Type: smithy.ShapeTypeOperation, Ext: &eListApplicationAssignmentsForPrincipal})
-var sListApplicationAuthenticationMethods = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAuthenticationMethods, Type: smithy.ShapeTypeOperation, Ext: &eListApplicationAuthenticationMethods})
-var sListApplicationGrants = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationGrants, Type: smithy.ShapeTypeOperation, Ext: &eListApplicationGrants})
-var sListApplicationProviders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationProviders, Type: smithy.ShapeTypeOperation, Ext: &eListApplicationProviders})
-var sListApplications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplications, Type: smithy.ShapeTypeOperation, Ext: &eListApplications})
-var sListCustomerManagedPolicyReferencesInPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCustomerManagedPolicyReferencesInPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eListCustomerManagedPolicyReferencesInPermissionSet})
-var sListInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstances, Type: smithy.ShapeTypeOperation, Ext: &eListInstances})
-var sListManagedPoliciesInPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedPoliciesInPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eListManagedPoliciesInPermissionSet})
-var sListPermissionSetProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPermissionSetProvisioningStatus, Type: smithy.ShapeTypeOperation, Ext: &eListPermissionSetProvisioningStatus})
-var sListPermissionSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPermissionSets, Type: smithy.ShapeTypeOperation, Ext: &eListPermissionSets})
-var sListPermissionSetsProvisionedToAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPermissionSetsProvisionedToAccount, Type: smithy.ShapeTypeOperation, Ext: &eListPermissionSetsProvisionedToAccount})
-var sListRegions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegions, Type: smithy.ShapeTypeOperation, Ext: &eListRegions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTrustedTokenIssuers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrustedTokenIssuers, Type: smithy.ShapeTypeOperation, Ext: &eListTrustedTokenIssuers})
-var sProvisionPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisionPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eProvisionPermissionSet})
-var sPutApplicationAccessScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutApplicationAccessScope, Type: smithy.ShapeTypeOperation, Ext: &ePutApplicationAccessScope})
-var sPutApplicationAssignmentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutApplicationAssignmentConfiguration, Type: smithy.ShapeTypeOperation, Ext: &ePutApplicationAssignmentConfiguration})
-var sPutApplicationAuthenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutApplicationAuthenticationMethod, Type: smithy.ShapeTypeOperation, Ext: &ePutApplicationAuthenticationMethod})
-var sPutApplicationGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutApplicationGrant, Type: smithy.ShapeTypeOperation, Ext: &ePutApplicationGrant})
-var sPutApplicationSessionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutApplicationSessionConfiguration, Type: smithy.ShapeTypeOperation, Ext: &ePutApplicationSessionConfiguration})
-var sPutInlinePolicyToPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInlinePolicyToPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &ePutInlinePolicyToPermissionSet})
-var sPutPermissionsBoundaryToPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPermissionsBoundaryToPermissionSet, Type: smithy.ShapeTypeOperation, Ext: &ePutPermissionsBoundaryToPermissionSet})
-var sRemoveRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveRegion, Type: smithy.ShapeTypeOperation, Ext: &eRemoveRegion})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplication, Type: smithy.ShapeTypeOperation, Ext: &eUpdateApplication})
-var sUpdateInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstance, Type: smithy.ShapeTypeOperation, Ext: &eUpdateInstance})
-var sUpdateInstanceAccessControlAttributeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstanceAccessControlAttributeConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eUpdateInstanceAccessControlAttributeConfiguration})
-var sUpdatePermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePermissionSet, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePermissionSet})
-var sUpdateTrustedTokenIssuer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrustedTokenIssuer, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTrustedTokenIssuer})
-var s_SWBExternalService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SWBExternalService, Type: smithy.ShapeTypeService, Ext: &e_SWBExternalService})
-var sAccessControlAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessControlAttribute, Members: &mAccessControlAttribute, Type: smithy.ShapeTypeStructure, Ext: &eAccessControlAttribute})
-var sAccessControlAttribute_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_AccessControlAttributeKey, Type: smithy.ShapeTypeString, Ext: &eAccessControlAttribute_Key})
-var sAccessControlAttribute_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &iAccessControlAttributeValue, Members: &mAccessControlAttributeValue, Type: smithy.ShapeTypeStructure, Ext: &eAccessControlAttribute_Value})
-var s_AccessControlAttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessControlAttributeKey, Type: smithy.ShapeTypeString, Ext: &e_AccessControlAttributeKey})
-var s_AccessControlAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessControlAttributeList, Members: &m_AccessControlAttributeList, Type: smithy.ShapeTypeList, Ext: &e_AccessControlAttributeList})
-var s_AccessControlAttributeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccessControlAttribute, Members: &mAccessControlAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_AccessControlAttributeList_member})
-var sAccessControlAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessControlAttributeValue, Members: &mAccessControlAttributeValue, Type: smithy.ShapeTypeStructure, Ext: &eAccessControlAttributeValue})
-var sAccessControlAttributeValue_Source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Source", ID: &i_AccessControlAttributeValueSourceList, Members: &m_AccessControlAttributeValueSourceList, Type: smithy.ShapeTypeList, Ext: &eAccessControlAttributeValue_Source})
-var s_AccessControlAttributeValueSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessControlAttributeValueSource, Type: smithy.ShapeTypeString, Ext: &e_AccessControlAttributeValueSource})
-var s_AccessControlAttributeValueSourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessControlAttributeValueSourceList, Members: &m_AccessControlAttributeValueSourceList, Type: smithy.ShapeTypeList, Ext: &e_AccessControlAttributeValueSourceList})
-var s_AccessControlAttributeValueSourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccessControlAttributeValueSource, Type: smithy.ShapeTypeString, Ext: &e_AccessControlAttributeValueSourceList_member})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_AccessDeniedExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAccessDeniedException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iAccessDeniedExceptionReason, Members: &mAccessDeniedExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedException_Reason})
-var s_AccessDeniedExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessDeniedExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_AccessDeniedExceptionMessage})
-var sAccessDeniedExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedExceptionReason, Members: &mAccessDeniedExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedExceptionReason})
-var sAccessDeniedExceptionReason_KMS_ACCESS_DENIED_EXCEPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_ACCESS_DENIED_EXCEPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedExceptionReason_KMS_ACCESS_DENIED_EXCEPTION})
-var sAccountAssignment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountAssignment, Members: &mAccountAssignment, Type: smithy.ShapeTypeStructure, Ext: &eAccountAssignment})
-var sAccountAssignment_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eAccountAssignment_AccountId})
-var sAccountAssignment_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eAccountAssignment_PermissionSetArn})
-var sAccountAssignment_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eAccountAssignment_PrincipalType})
-var sAccountAssignment_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eAccountAssignment_PrincipalId})
-var sAccountAssignmentForPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountAssignmentForPrincipal, Members: &mAccountAssignmentForPrincipal, Type: smithy.ShapeTypeStructure, Ext: &eAccountAssignmentForPrincipal})
-var sAccountAssignmentForPrincipal_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eAccountAssignmentForPrincipal_AccountId})
-var sAccountAssignmentForPrincipal_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eAccountAssignmentForPrincipal_PermissionSetArn})
-var sAccountAssignmentForPrincipal_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eAccountAssignmentForPrincipal_PrincipalId})
-var sAccountAssignmentForPrincipal_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eAccountAssignmentForPrincipal_PrincipalType})
-var s_AccountAssignmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountAssignmentList, Members: &m_AccountAssignmentList, Type: smithy.ShapeTypeList, Ext: &e_AccountAssignmentList})
-var s_AccountAssignmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountAssignment, Members: &mAccountAssignment, Type: smithy.ShapeTypeStructure, Ext: &e_AccountAssignmentList_member})
-var s_AccountAssignmentListForPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountAssignmentListForPrincipal, Members: &m_AccountAssignmentListForPrincipal, Type: smithy.ShapeTypeList, Ext: &e_AccountAssignmentListForPrincipal})
-var s_AccountAssignmentListForPrincipal_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountAssignmentForPrincipal, Members: &mAccountAssignmentForPrincipal, Type: smithy.ShapeTypeStructure, Ext: &e_AccountAssignmentListForPrincipal_member})
-var sAccountAssignmentOperationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountAssignmentOperationStatus, Members: &mAccountAssignmentOperationStatus, Type: smithy.ShapeTypeStructure, Ext: &eAccountAssignmentOperationStatus})
-var sAccountAssignmentOperationStatus_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatusValues, Members: &mStatusValues, Type: smithy.ShapeTypeEnum, Ext: &eAccountAssignmentOperationStatus_Status})
-var sAccountAssignmentOperationStatus_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_UUId, Type: smithy.ShapeTypeString, Ext: &eAccountAssignmentOperationStatus_RequestId})
-var sAccountAssignmentOperationStatus_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_Reason, Type: smithy.ShapeTypeString, Ext: &eAccountAssignmentOperationStatus_FailureReason})
-var sAccountAssignmentOperationStatus_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetId", ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &eAccountAssignmentOperationStatus_TargetId})
-var sAccountAssignmentOperationStatus_TargetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetType", ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &eAccountAssignmentOperationStatus_TargetType})
-var sAccountAssignmentOperationStatus_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eAccountAssignmentOperationStatus_PermissionSetArn})
-var sAccountAssignmentOperationStatus_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eAccountAssignmentOperationStatus_PrincipalType})
-var sAccountAssignmentOperationStatus_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eAccountAssignmentOperationStatus_PrincipalId})
-var sAccountAssignmentOperationStatus_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eAccountAssignmentOperationStatus_CreatedDate})
-var s_AccountAssignmentOperationStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountAssignmentOperationStatusList, Members: &m_AccountAssignmentOperationStatusList, Type: smithy.ShapeTypeList, Ext: &e_AccountAssignmentOperationStatusList})
-var s_AccountAssignmentOperationStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountAssignmentOperationStatusMetadata, Members: &mAccountAssignmentOperationStatusMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_AccountAssignmentOperationStatusList_member})
-var sAccountAssignmentOperationStatusMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountAssignmentOperationStatusMetadata, Members: &mAccountAssignmentOperationStatusMetadata, Type: smithy.ShapeTypeStructure, Ext: &eAccountAssignmentOperationStatusMetadata})
-var sAccountAssignmentOperationStatusMetadata_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatusValues, Members: &mStatusValues, Type: smithy.ShapeTypeEnum, Ext: &eAccountAssignmentOperationStatusMetadata_Status})
-var sAccountAssignmentOperationStatusMetadata_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_UUId, Type: smithy.ShapeTypeString, Ext: &eAccountAssignmentOperationStatusMetadata_RequestId})
-var sAccountAssignmentOperationStatusMetadata_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eAccountAssignmentOperationStatusMetadata_CreatedDate})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AccountList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountList, Members: &m_AccountList, Type: smithy.ShapeTypeList, Ext: &e_AccountList})
-var s_AccountList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountList_member})
-var s_ActorPolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActorPolicyDocument, Type: smithy.ShapeTypeDocument, Ext: &e_ActorPolicyDocument})
-var sApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplication, Members: &mApplication, Type: smithy.ShapeTypeStructure, Ext: &eApplication})
-var sApplication_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eApplication_ApplicationArn})
-var sApplication_ApplicationProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationProviderArn", ID: &i_ApplicationProviderArn, Type: smithy.ShapeTypeString, Ext: &eApplication_ApplicationProviderArn})
-var sApplication_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ApplicationNameType, Type: smithy.ShapeTypeString, Ext: &eApplication_Name})
-var sApplication_ApplicationAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationAccount", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eApplication_ApplicationAccount})
-var sApplication_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eApplication_InstanceArn})
-var sApplication_IdentityStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityStoreArn", ID: &i_IdentityStoreArn, Type: smithy.ShapeTypeString, Ext: &eApplication_IdentityStoreArn})
-var sApplication_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iApplicationStatus, Members: &mApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eApplication_Status})
-var sApplication_PortalOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PortalOptions", ID: &iPortalOptions, Members: &mPortalOptions, Type: smithy.ShapeTypeStructure, Ext: &eApplication_PortalOptions})
-var sApplication_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eApplication_Description})
-var sApplication_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eApplication_CreatedDate})
-var sApplication_CreatedFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedFrom", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eApplication_CreatedFrom})
-var s_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &e_ApplicationArn})
-var s_ApplicationArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationArnList, Members: &m_ApplicationArnList, Type: smithy.ShapeTypeList, Ext: &e_ApplicationArnList})
-var s_ApplicationArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FirstOrThirdPartyApplicationArnType, Type: smithy.ShapeTypeString, Ext: &e_ApplicationArnList_member})
-var sApplicationAssignment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationAssignment, Members: &mApplicationAssignment, Type: smithy.ShapeTypeStructure, Ext: &eApplicationAssignment})
-var sApplicationAssignment_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eApplicationAssignment_ApplicationArn})
-var sApplicationAssignment_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eApplicationAssignment_PrincipalId})
-var sApplicationAssignment_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eApplicationAssignment_PrincipalType})
-var sApplicationAssignmentForPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationAssignmentForPrincipal, Members: &mApplicationAssignmentForPrincipal, Type: smithy.ShapeTypeStructure, Ext: &eApplicationAssignmentForPrincipal})
-var sApplicationAssignmentForPrincipal_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eApplicationAssignmentForPrincipal_ApplicationArn})
-var sApplicationAssignmentForPrincipal_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eApplicationAssignmentForPrincipal_PrincipalId})
-var sApplicationAssignmentForPrincipal_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eApplicationAssignmentForPrincipal_PrincipalType})
-var s_ApplicationAssignmentListForPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationAssignmentListForPrincipal, Members: &m_ApplicationAssignmentListForPrincipal, Type: smithy.ShapeTypeList, Ext: &e_ApplicationAssignmentListForPrincipal})
-var s_ApplicationAssignmentListForPrincipal_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplicationAssignmentForPrincipal, Members: &mApplicationAssignmentForPrincipal, Type: smithy.ShapeTypeStructure, Ext: &e_ApplicationAssignmentListForPrincipal_member})
-var s_ApplicationAssignmentsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationAssignmentsList, Members: &m_ApplicationAssignmentsList, Type: smithy.ShapeTypeList, Ext: &e_ApplicationAssignmentsList})
-var s_ApplicationAssignmentsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplicationAssignment, Members: &mApplicationAssignment, Type: smithy.ShapeTypeStructure, Ext: &e_ApplicationAssignmentsList_member})
-var s_ApplicationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationList, Members: &m_ApplicationList, Type: smithy.ShapeTypeList, Ext: &e_ApplicationList})
-var s_ApplicationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplication, Members: &mApplication, Type: smithy.ShapeTypeStructure, Ext: &e_ApplicationList_member})
-var s_ApplicationNameType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationNameType, Type: smithy.ShapeTypeString, Ext: &e_ApplicationNameType})
-var sApplicationProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationProvider, Members: &mApplicationProvider, Type: smithy.ShapeTypeStructure, Ext: &eApplicationProvider})
-var sApplicationProvider_ApplicationProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationProviderArn", ID: &i_ApplicationProviderArn, Type: smithy.ShapeTypeString, Ext: &eApplicationProvider_ApplicationProviderArn})
-var sApplicationProvider_FederationProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederationProtocol", ID: &iFederationProtocol, Members: &mFederationProtocol, Type: smithy.ShapeTypeEnum, Ext: &eApplicationProvider_FederationProtocol})
-var sApplicationProvider_DisplayData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayData", ID: &iDisplayData, Members: &mDisplayData, Type: smithy.ShapeTypeStructure, Ext: &eApplicationProvider_DisplayData})
-var sApplicationProvider_ResourceServerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceServerConfig", ID: &iResourceServerConfig, Members: &mResourceServerConfig, Type: smithy.ShapeTypeStructure, Ext: &eApplicationProvider_ResourceServerConfig})
-var s_ApplicationProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationProviderArn, Type: smithy.ShapeTypeString, Ext: &e_ApplicationProviderArn})
-var s_ApplicationProviderList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationProviderList, Members: &m_ApplicationProviderList, Type: smithy.ShapeTypeList, Ext: &e_ApplicationProviderList})
-var s_ApplicationProviderList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplicationProvider, Members: &mApplicationProvider, Type: smithy.ShapeTypeStructure, Ext: &e_ApplicationProviderList_member})
-var sApplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationStatus, Members: &mApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eApplicationStatus})
-var sApplicationStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationStatus_ENABLED})
-var sApplicationStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationStatus_DISABLED})
-var s_ApplicationUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationUrl, Type: smithy.ShapeTypeString, Ext: &e_ApplicationUrl})
-var sApplicationVisibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationVisibility, Members: &mApplicationVisibility, Type: smithy.ShapeTypeEnum, Ext: &eApplicationVisibility})
-var sApplicationVisibility_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationVisibility_ENABLED})
-var sApplicationVisibility_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationVisibility_DISABLED})
-var s_AssignmentRequired = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssignmentRequired, Type: smithy.ShapeTypeBoolean, Ext: &e_AssignmentRequired})
-var sAttachedManagedPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachedManagedPolicy, Members: &mAttachedManagedPolicy, Type: smithy.ShapeTypeStructure, Ext: &eAttachedManagedPolicy})
-var sAttachedManagedPolicy_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eAttachedManagedPolicy_Name})
-var sAttachedManagedPolicy_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ManagedPolicyArn, Type: smithy.ShapeTypeString, Ext: &eAttachedManagedPolicy_Arn})
-var s_AttachedManagedPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttachedManagedPolicyList, Members: &m_AttachedManagedPolicyList, Type: smithy.ShapeTypeList, Ext: &e_AttachedManagedPolicyList})
-var s_AttachedManagedPolicyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttachedManagedPolicy, Members: &mAttachedManagedPolicy, Type: smithy.ShapeTypeStructure, Ext: &e_AttachedManagedPolicyList_member})
-var sAuthenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthenticationMethod, Members: &mAuthenticationMethod, Type: smithy.ShapeTypeUnion, Ext: &eAuthenticationMethod})
-var sAuthenticationMethod_Iam = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Iam", ID: &iIamAuthenticationMethod, Members: &mIamAuthenticationMethod, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationMethod_Iam})
-var sAuthenticationMethodItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthenticationMethodItem, Members: &mAuthenticationMethodItem, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationMethodItem})
-var sAuthenticationMethodItem_AuthenticationMethodType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMethodType", ID: &iAuthenticationMethodType, Members: &mAuthenticationMethodType, Type: smithy.ShapeTypeEnum, Ext: &eAuthenticationMethodItem_AuthenticationMethodType})
-var sAuthenticationMethodItem_AuthenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMethod", ID: &iAuthenticationMethod, Members: &mAuthenticationMethod, Type: smithy.ShapeTypeUnion, Ext: &eAuthenticationMethodItem_AuthenticationMethod})
-var s_AuthenticationMethods = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthenticationMethods, Members: &m_AuthenticationMethods, Type: smithy.ShapeTypeList, Ext: &e_AuthenticationMethods})
-var s_AuthenticationMethods_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAuthenticationMethodItem, Members: &mAuthenticationMethodItem, Type: smithy.ShapeTypeStructure, Ext: &e_AuthenticationMethods_member})
-var sAuthenticationMethodType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthenticationMethodType, Members: &mAuthenticationMethodType, Type: smithy.ShapeTypeEnum, Ext: &eAuthenticationMethodType})
-var sAuthenticationMethodType_IAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationMethodType_IAM})
-var sAuthorizationCodeGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthorizationCodeGrant, Members: &mAuthorizationCodeGrant, Type: smithy.ShapeTypeStructure, Ext: &eAuthorizationCodeGrant})
-var sAuthorizationCodeGrant_RedirectUris = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedirectUris", ID: &i_RedirectUris, Members: &m_RedirectUris, Type: smithy.ShapeTypeList, Ext: &eAuthorizationCodeGrant_RedirectUris})
-var sAuthorizedTokenIssuer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthorizedTokenIssuer, Members: &mAuthorizedTokenIssuer, Type: smithy.ShapeTypeStructure, Ext: &eAuthorizedTokenIssuer})
-var sAuthorizedTokenIssuer_TrustedTokenIssuerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerArn", ID: &i_TrustedTokenIssuerArn, Type: smithy.ShapeTypeString, Ext: &eAuthorizedTokenIssuer_TrustedTokenIssuerArn})
-var sAuthorizedTokenIssuer_AuthorizedAudiences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizedAudiences", ID: &i_TokenIssuerAudiences, Members: &m_TokenIssuerAudiences, Type: smithy.ShapeTypeList, Ext: &eAuthorizedTokenIssuer_AuthorizedAudiences})
-var s_AuthorizedTokenIssuers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthorizedTokenIssuers, Members: &m_AuthorizedTokenIssuers, Type: smithy.ShapeTypeList, Ext: &e_AuthorizedTokenIssuers})
-var s_AuthorizedTokenIssuers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAuthorizedTokenIssuer, Members: &mAuthorizedTokenIssuer, Type: smithy.ShapeTypeStructure, Ext: &e_AuthorizedTokenIssuers_member})
-var s_ClaimAttributePath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClaimAttributePath, Type: smithy.ShapeTypeString, Ext: &e_ClaimAttributePath})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ConflictExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_ConflictExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConflictExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ConflictExceptionMessage})
-var sCustomerManagedPolicyReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomerManagedPolicyReference, Members: &mCustomerManagedPolicyReference, Type: smithy.ShapeTypeStructure, Ext: &eCustomerManagedPolicyReference})
-var sCustomerManagedPolicyReference_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ManagedPolicyName, Type: smithy.ShapeTypeString, Ext: &eCustomerManagedPolicyReference_Name})
-var sCustomerManagedPolicyReference_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_ManagedPolicyPath, Type: smithy.ShapeTypeString, Ext: &eCustomerManagedPolicyReference_Path})
-var s_CustomerManagedPolicyReferenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerManagedPolicyReferenceList, Members: &m_CustomerManagedPolicyReferenceList, Type: smithy.ShapeTypeList, Ext: &e_CustomerManagedPolicyReferenceList})
-var s_CustomerManagedPolicyReferenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCustomerManagedPolicyReference, Members: &mCustomerManagedPolicyReference, Type: smithy.ShapeTypeStructure, Ext: &e_CustomerManagedPolicyReferenceList_member})
-var s_Date = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &e_Date})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var sDisplayData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisplayData, Members: &mDisplayData, Type: smithy.ShapeTypeStructure, Ext: &eDisplayData})
-var sDisplayData_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eDisplayData_DisplayName})
-var sDisplayData_IconUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IconUrl", ID: &i_IconUrl, Type: smithy.ShapeTypeString, Ext: &eDisplayData_IconUrl})
-var sDisplayData_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eDisplayData_Description})
-var s_Duration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Duration, Type: smithy.ShapeTypeString, Ext: &e_Duration})
-var sEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration})
-var sEncryptionConfiguration_KeyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyType", ID: &iKmsKeyType, Members: &mKmsKeyType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionConfiguration_KeyType})
-var sEncryptionConfiguration_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfiguration_KmsKeyArn})
-var sEncryptionConfigurationDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfigurationDetails, Members: &mEncryptionConfigurationDetails, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfigurationDetails})
-var sEncryptionConfigurationDetails_KeyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyType", ID: &iKmsKeyType, Members: &mKmsKeyType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionConfigurationDetails_KeyType})
-var sEncryptionConfigurationDetails_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfigurationDetails_KmsKeyArn})
-var sEncryptionConfigurationDetails_EncryptionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionStatus", ID: &iKmsKeyStatus, Members: &mKmsKeyStatus, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionConfigurationDetails_EncryptionStatus})
-var sEncryptionConfigurationDetails_EncryptionStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionStatusReason", ID: &i_Reason, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfigurationDetails_EncryptionStatusReason})
-var sFederationProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFederationProtocol, Members: &mFederationProtocol, Type: smithy.ShapeTypeEnum, Ext: &eFederationProtocol})
-var sFederationProtocol_SAML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFederationProtocol_SAML})
-var sFederationProtocol_OAUTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAUTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFederationProtocol_OAUTH})
-var s_FirstOrThirdPartyApplicationArnType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FirstOrThirdPartyApplicationArnType, Type: smithy.ShapeTypeString, Ext: &e_FirstOrThirdPartyApplicationArnType})
-var sGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGrant, Members: &mGrant, Type: smithy.ShapeTypeUnion, Ext: &eGrant})
-var sGrant_AuthorizationCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizationCode", ID: &iAuthorizationCodeGrant, Members: &mAuthorizationCodeGrant, Type: smithy.ShapeTypeStructure, Ext: &eGrant_AuthorizationCode})
-var sGrant_JwtBearer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JwtBearer", ID: &iJwtBearerGrant, Members: &mJwtBearerGrant, Type: smithy.ShapeTypeStructure, Ext: &eGrant_JwtBearer})
-var sGrant_RefreshToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RefreshToken", ID: &iRefreshTokenGrant, Type: smithy.ShapeTypeStructure, Ext: &eGrant_RefreshToken})
-var sGrant_TokenExchange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TokenExchange", ID: &iTokenExchangeGrant, Type: smithy.ShapeTypeStructure, Ext: &eGrant_TokenExchange})
-var sGrantItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGrantItem, Members: &mGrantItem, Type: smithy.ShapeTypeStructure, Ext: &eGrantItem})
-var sGrantItem_GrantType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantType", ID: &iGrantType, Members: &mGrantType, Type: smithy.ShapeTypeEnum, Ext: &eGrantItem_GrantType})
-var sGrantItem_Grant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Grant", ID: &iGrant, Members: &mGrant, Type: smithy.ShapeTypeUnion, Ext: &eGrantItem_Grant})
-var s_Grants = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Grants, Members: &m_Grants, Type: smithy.ShapeTypeList, Ext: &e_Grants})
-var s_Grants_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGrantItem, Members: &mGrantItem, Type: smithy.ShapeTypeStructure, Ext: &e_Grants_member})
-var sGrantType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGrantType, Members: &mGrantType, Type: smithy.ShapeTypeEnum, Ext: &eGrantType})
-var sGrantType_AUTHORIZATION_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTHORIZATION_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantType_AUTHORIZATION_CODE})
-var sGrantType_REFRESH_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REFRESH_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantType_REFRESH_TOKEN})
-var sGrantType_JWT_BEARER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JWT_BEARER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantType_JWT_BEARER})
-var sGrantType_TOKEN_EXCHANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOKEN_EXCHANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantType_TOKEN_EXCHANGE})
-var sIamAuthenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIamAuthenticationMethod, Members: &mIamAuthenticationMethod, Type: smithy.ShapeTypeStructure, Ext: &eIamAuthenticationMethod})
-var sIamAuthenticationMethod_ActorPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActorPolicy", ID: &i_ActorPolicyDocument, Type: smithy.ShapeTypeDocument, Ext: &eIamAuthenticationMethod_ActorPolicy})
-var s_IconUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IconUrl, Type: smithy.ShapeTypeString, Ext: &e_IconUrl})
-var s_Id = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &e_Id})
-var s_IdentityStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityStoreArn, Type: smithy.ShapeTypeString, Ext: &e_IdentityStoreArn})
-var sInstanceAccessControlAttributeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceAccessControlAttributeConfiguration, Members: &mInstanceAccessControlAttributeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInstanceAccessControlAttributeConfiguration})
-var sInstanceAccessControlAttributeConfiguration_AccessControlAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessControlAttributes", ID: &i_AccessControlAttributeList, Members: &m_AccessControlAttributeList, Type: smithy.ShapeTypeList, Ext: &eInstanceAccessControlAttributeConfiguration_AccessControlAttributes})
-var sInstanceAccessControlAttributeConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceAccessControlAttributeConfigurationStatus, Members: &mInstanceAccessControlAttributeConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eInstanceAccessControlAttributeConfigurationStatus})
-var sInstanceAccessControlAttributeConfigurationStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceAccessControlAttributeConfigurationStatus_ENABLED})
-var sInstanceAccessControlAttributeConfigurationStatus_CREATION_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATION_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceAccessControlAttributeConfigurationStatus_CREATION_IN_PROGRESS})
-var sInstanceAccessControlAttributeConfigurationStatus_CREATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceAccessControlAttributeConfigurationStatus_CREATION_FAILED})
-var s_InstanceAccessControlAttributeConfigurationStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceAccessControlAttributeConfigurationStatusReason, Type: smithy.ShapeTypeString, Ext: &e_InstanceAccessControlAttributeConfigurationStatusReason})
-var s_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &e_InstanceArn})
-var s_InstanceIdentityStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceIdentityStoreArn, Type: smithy.ShapeTypeString, Ext: &e_InstanceIdentityStoreArn})
-var s_InstanceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceList, Members: &m_InstanceList, Type: smithy.ShapeTypeList, Ext: &e_InstanceList})
-var s_InstanceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstanceMetadata, Members: &mInstanceMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_InstanceList_member})
-var sInstanceMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceMetadata, Members: &mInstanceMetadata, Type: smithy.ShapeTypeStructure, Ext: &eInstanceMetadata})
-var sInstanceMetadata_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eInstanceMetadata_InstanceArn})
-var sInstanceMetadata_IdentityStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityStoreId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eInstanceMetadata_IdentityStoreId})
-var sInstanceMetadata_IdentityStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityStoreArn", ID: &i_InstanceIdentityStoreArn, Type: smithy.ShapeTypeString, Ext: &eInstanceMetadata_IdentityStoreArn})
-var sInstanceMetadata_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eInstanceMetadata_OwnerAccountId})
-var sInstanceMetadata_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NameType, Type: smithy.ShapeTypeString, Ext: &eInstanceMetadata_Name})
-var sInstanceMetadata_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eInstanceMetadata_CreatedDate})
-var sInstanceMetadata_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInstanceStatus, Members: &mInstanceStatus, Type: smithy.ShapeTypeEnum, Ext: &eInstanceMetadata_Status})
-var sInstanceMetadata_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &i_Reason, Type: smithy.ShapeTypeString, Ext: &eInstanceMetadata_StatusReason})
-var sInstanceMetadata_PrimaryRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryRegion", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eInstanceMetadata_PrimaryRegion})
-var sInstanceMetadata_Regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Regions", ID: &i_RegionMetadataList, Members: &m_RegionMetadataList, Type: smithy.ShapeTypeList, Ext: &eInstanceMetadata_Regions})
-var sInstanceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceStatus, Members: &mInstanceStatus, Type: smithy.ShapeTypeEnum, Ext: &eInstanceStatus})
-var sInstanceStatus_CREATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceStatus_CREATE_IN_PROGRESS})
-var sInstanceStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceStatus_CREATE_FAILED})
-var sInstanceStatus_DELETE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceStatus_DELETE_IN_PROGRESS})
-var sInstanceStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceStatus_ACTIVE})
-var s_InternalFailureMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InternalFailureMessage, Type: smithy.ShapeTypeString, Ext: &e_InternalFailureMessage})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_InternalFailureMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_IpCidrList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpCidrList, Members: &m_IpCidrList, Type: smithy.ShapeTypeList, Ext: &e_IpCidrList})
-var s_IpCidrList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_IpCidrType, Type: smithy.ShapeTypeString, Ext: &e_IpCidrList_member})
-var s_IpCidrType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IpCidrType, Type: smithy.ShapeTypeString, Ext: &e_IpCidrType})
-var s_IsPrimaryRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IsPrimaryRegion, Type: smithy.ShapeTypeBoolean, Ext: &e_IsPrimaryRegion})
-var s_JMESPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JMESPath, Type: smithy.ShapeTypeString, Ext: &e_JMESPath})
-var sJwksRetrievalOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJwksRetrievalOption, Members: &mJwksRetrievalOption, Type: smithy.ShapeTypeEnum, Ext: &eJwksRetrievalOption})
-var sJwksRetrievalOption_OPEN_ID_DISCOVERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN_ID_DISCOVERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJwksRetrievalOption_OPEN_ID_DISCOVERY})
-var sJwtBearerGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJwtBearerGrant, Members: &mJwtBearerGrant, Type: smithy.ShapeTypeStructure, Ext: &eJwtBearerGrant})
-var sJwtBearerGrant_AuthorizedTokenIssuers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizedTokenIssuers", ID: &i_AuthorizedTokenIssuers, Members: &m_AuthorizedTokenIssuers, Type: smithy.ShapeTypeList, Ext: &eJwtBearerGrant_AuthorizedTokenIssuers})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var sKmsKeyStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsKeyStatus, Members: &mKmsKeyStatus, Type: smithy.ShapeTypeEnum, Ext: &eKmsKeyStatus})
-var sKmsKeyStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKmsKeyStatus_UPDATING})
-var sKmsKeyStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKmsKeyStatus_ENABLED})
-var sKmsKeyStatus_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKmsKeyStatus_UPDATE_FAILED})
-var sKmsKeyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKmsKeyType, Members: &mKmsKeyType, Type: smithy.ShapeTypeEnum, Ext: &eKmsKeyType})
-var sKmsKeyType_AWS_OWNED_KMS_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_OWNED_KMS_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKmsKeyType_AWS_OWNED_KMS_KEY})
-var sKmsKeyType_CUSTOMER_MANAGED_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_MANAGED_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKmsKeyType_CUSTOMER_MANAGED_KEY})
-var sListAccountAssignmentsFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignmentsFilter, Members: &mListAccountAssignmentsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssignmentsFilter})
-var sListAccountAssignmentsFilter_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentsFilter_AccountId})
-var sListApplicationAssignmentsFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAssignmentsFilter, Members: &mListApplicationAssignmentsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationAssignmentsFilter})
-var sListApplicationAssignmentsFilter_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eListApplicationAssignmentsFilter_ApplicationArn})
-var sListApplicationsFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsFilter, Members: &mListApplicationsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsFilter})
-var sListApplicationsFilter_ApplicationAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationAccount", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eListApplicationsFilter_ApplicationAccount})
-var sListApplicationsFilter_ApplicationProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationProvider", ID: &i_ApplicationProviderArn, Type: smithy.ShapeTypeString, Ext: &eListApplicationsFilter_ApplicationProvider})
-var s_ManagedPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedPolicyArn, Type: smithy.ShapeTypeString, Ext: &e_ManagedPolicyArn})
-var s_ManagedPolicyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedPolicyName, Type: smithy.ShapeTypeString, Ext: &e_ManagedPolicyName})
-var s_ManagedPolicyPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ManagedPolicyPath, Type: smithy.ShapeTypeString, Ext: &e_ManagedPolicyPath})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_NameType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NameType, Type: smithy.ShapeTypeString, Ext: &e_NameType})
-var sNetworkConfigurationInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConfigurationInfo, Members: &mNetworkConfigurationInfo, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConfigurationInfo})
-var sNetworkConfigurationInfo_VpceAccessRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpceAccessRequired", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eNetworkConfigurationInfo_VpceAccessRequired})
-var sNetworkConfigurationInfo_RestrictSourceVpcs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RestrictSourceVpcs", ID: &i_VpcArnList, Members: &m_VpcArnList, Type: smithy.ShapeTypeList, Ext: &eNetworkConfigurationInfo_RestrictSourceVpcs})
-var sNetworkConfigurationInfo_AllowSourceIps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowSourceIps", ID: &i_IpCidrList, Members: &m_IpCidrList, Type: smithy.ShapeTypeList, Ext: &eNetworkConfigurationInfo_AllowSourceIps})
-var sNetworkConfigurationInfo_ExcludeApplicationArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExcludeApplicationArns", ID: &i_ApplicationArnList, Members: &m_ApplicationArnList, Type: smithy.ShapeTypeList, Ext: &eNetworkConfigurationInfo_ExcludeApplicationArns})
-var sOidcJwtConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOidcJwtConfiguration, Members: &mOidcJwtConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eOidcJwtConfiguration})
-var sOidcJwtConfiguration_IssuerUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuerUrl", ID: &i_TrustedTokenIssuerUrl, Type: smithy.ShapeTypeString, Ext: &eOidcJwtConfiguration_IssuerUrl})
-var sOidcJwtConfiguration_ClaimAttributePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClaimAttributePath", ID: &i_ClaimAttributePath, Type: smithy.ShapeTypeString, Ext: &eOidcJwtConfiguration_ClaimAttributePath})
-var sOidcJwtConfiguration_IdentityStoreAttributePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityStoreAttributePath", ID: &i_JMESPath, Type: smithy.ShapeTypeString, Ext: &eOidcJwtConfiguration_IdentityStoreAttributePath})
-var sOidcJwtConfiguration_JwksRetrievalOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JwksRetrievalOption", ID: &iJwksRetrievalOption, Members: &mJwksRetrievalOption, Type: smithy.ShapeTypeEnum, Ext: &eOidcJwtConfiguration_JwksRetrievalOption})
-var sOidcJwtUpdateConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOidcJwtUpdateConfiguration, Members: &mOidcJwtUpdateConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eOidcJwtUpdateConfiguration})
-var sOidcJwtUpdateConfiguration_ClaimAttributePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClaimAttributePath", ID: &i_ClaimAttributePath, Type: smithy.ShapeTypeString, Ext: &eOidcJwtUpdateConfiguration_ClaimAttributePath})
-var sOidcJwtUpdateConfiguration_IdentityStoreAttributePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityStoreAttributePath", ID: &i_JMESPath, Type: smithy.ShapeTypeString, Ext: &eOidcJwtUpdateConfiguration_IdentityStoreAttributePath})
-var sOidcJwtUpdateConfiguration_JwksRetrievalOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JwksRetrievalOption", ID: &iJwksRetrievalOption, Members: &mJwksRetrievalOption, Type: smithy.ShapeTypeEnum, Ext: &eOidcJwtUpdateConfiguration_JwksRetrievalOption})
-var sOperationStatusFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationStatusFilter, Members: &mOperationStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatusFilter})
-var sOperationStatusFilter_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatusValues, Members: &mStatusValues, Type: smithy.ShapeTypeEnum, Ext: &eOperationStatusFilter_Status})
-var sPermissionsBoundary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermissionsBoundary, Members: &mPermissionsBoundary, Type: smithy.ShapeTypeStructure, Ext: &ePermissionsBoundary})
-var sPermissionsBoundary_CustomerManagedPolicyReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerManagedPolicyReference", ID: &iCustomerManagedPolicyReference, Members: &mCustomerManagedPolicyReference, Type: smithy.ShapeTypeStructure, Ext: &ePermissionsBoundary_CustomerManagedPolicyReference})
-var sPermissionsBoundary_ManagedPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedPolicyArn", ID: &i_ManagedPolicyArn, Type: smithy.ShapeTypeString, Ext: &ePermissionsBoundary_ManagedPolicyArn})
-var sPermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermissionSet, Members: &mPermissionSet, Type: smithy.ShapeTypeStructure, Ext: &ePermissionSet})
-var sPermissionSet_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PermissionSetName, Type: smithy.ShapeTypeString, Ext: &ePermissionSet_Name})
-var sPermissionSet_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &ePermissionSet_PermissionSetArn})
-var sPermissionSet_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_PermissionSetDescription, Type: smithy.ShapeTypeString, Ext: &ePermissionSet_Description})
-var sPermissionSet_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &ePermissionSet_CreatedDate})
-var sPermissionSet_SessionDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionDuration", ID: &i_Duration, Type: smithy.ShapeTypeString, Ext: &ePermissionSet_SessionDuration})
-var sPermissionSet_RelayState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayState", ID: &i_RelayState, Type: smithy.ShapeTypeString, Ext: &ePermissionSet_RelayState})
-var s_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &e_PermissionSetArn})
-var s_PermissionSetDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionSetDescription, Type: smithy.ShapeTypeString, Ext: &e_PermissionSetDescription})
-var s_PermissionSetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionSetList, Members: &m_PermissionSetList, Type: smithy.ShapeTypeList, Ext: &e_PermissionSetList})
-var s_PermissionSetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &e_PermissionSetList_member})
-var s_PermissionSetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionSetName, Type: smithy.ShapeTypeString, Ext: &e_PermissionSetName})
-var s_PermissionSetPolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionSetPolicyDocument, Type: smithy.ShapeTypeString, Ext: &e_PermissionSetPolicyDocument})
-var sPermissionSetProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermissionSetProvisioningStatus, Members: &mPermissionSetProvisioningStatus, Type: smithy.ShapeTypeStructure, Ext: &ePermissionSetProvisioningStatus})
-var sPermissionSetProvisioningStatus_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatusValues, Members: &mStatusValues, Type: smithy.ShapeTypeEnum, Ext: &ePermissionSetProvisioningStatus_Status})
-var sPermissionSetProvisioningStatus_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_UUId, Type: smithy.ShapeTypeString, Ext: &ePermissionSetProvisioningStatus_RequestId})
-var sPermissionSetProvisioningStatus_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &ePermissionSetProvisioningStatus_AccountId})
-var sPermissionSetProvisioningStatus_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &ePermissionSetProvisioningStatus_PermissionSetArn})
-var sPermissionSetProvisioningStatus_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_Reason, Type: smithy.ShapeTypeString, Ext: &ePermissionSetProvisioningStatus_FailureReason})
-var sPermissionSetProvisioningStatus_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &ePermissionSetProvisioningStatus_CreatedDate})
-var s_PermissionSetProvisioningStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionSetProvisioningStatusList, Members: &m_PermissionSetProvisioningStatusList, Type: smithy.ShapeTypeList, Ext: &e_PermissionSetProvisioningStatusList})
-var s_PermissionSetProvisioningStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPermissionSetProvisioningStatusMetadata, Members: &mPermissionSetProvisioningStatusMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_PermissionSetProvisioningStatusList_member})
-var sPermissionSetProvisioningStatusMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermissionSetProvisioningStatusMetadata, Members: &mPermissionSetProvisioningStatusMetadata, Type: smithy.ShapeTypeStructure, Ext: &ePermissionSetProvisioningStatusMetadata})
-var sPermissionSetProvisioningStatusMetadata_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iStatusValues, Members: &mStatusValues, Type: smithy.ShapeTypeEnum, Ext: &ePermissionSetProvisioningStatusMetadata_Status})
-var sPermissionSetProvisioningStatusMetadata_RequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestId", ID: &i_UUId, Type: smithy.ShapeTypeString, Ext: &ePermissionSetProvisioningStatusMetadata_RequestId})
-var sPermissionSetProvisioningStatusMetadata_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &ePermissionSetProvisioningStatusMetadata_CreatedDate})
-var sPortalOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPortalOptions, Members: &mPortalOptions, Type: smithy.ShapeTypeStructure, Ext: &ePortalOptions})
-var sPortalOptions_SignInOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignInOptions", ID: &iSignInOptions, Members: &mSignInOptions, Type: smithy.ShapeTypeStructure, Ext: &ePortalOptions_SignInOptions})
-var sPortalOptions_Visibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Visibility", ID: &iApplicationVisibility, Members: &mApplicationVisibility, Type: smithy.ShapeTypeEnum, Ext: &ePortalOptions_Visibility})
-var s_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &e_PrincipalId})
-var sPrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &ePrincipalType})
-var sPrincipalType_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalType_USER})
-var sPrincipalType_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalType_GROUP})
-var sProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisioningStatus, Members: &mProvisioningStatus, Type: smithy.ShapeTypeEnum, Ext: &eProvisioningStatus})
-var sProvisioningStatus_LATEST_PERMISSION_SET_PROVISIONED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LATEST_PERMISSION_SET_PROVISIONED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_LATEST_PERMISSION_SET_PROVISIONED})
-var sProvisioningStatus_LATEST_PERMISSION_SET_NOT_PROVISIONED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LATEST_PERMISSION_SET_NOT_PROVISIONED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisioningStatus_LATEST_PERMISSION_SET_NOT_PROVISIONED})
-var sProvisionTargetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisionTargetType, Members: &mProvisionTargetType, Type: smithy.ShapeTypeEnum, Ext: &eProvisionTargetType})
-var sProvisionTargetType_AWS_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisionTargetType_AWS_ACCOUNT})
-var sProvisionTargetType_ALL_PROVISIONED_ACCOUNTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL_PROVISIONED_ACCOUNTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvisionTargetType_ALL_PROVISIONED_ACCOUNTS})
-var s_Reason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Reason, Type: smithy.ShapeTypeString, Ext: &e_Reason})
-var s_RedirectUris = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RedirectUris, Members: &m_RedirectUris, Type: smithy.ShapeTypeList, Ext: &e_RedirectUris})
-var s_RedirectUris_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_URI, Type: smithy.ShapeTypeString, Ext: &e_RedirectUris_member})
-var sRefreshTokenGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRefreshTokenGrant, Type: smithy.ShapeTypeStructure, Ext: &eRefreshTokenGrant})
-var sRegionMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionMetadata, Members: &mRegionMetadata, Type: smithy.ShapeTypeStructure, Ext: &eRegionMetadata})
-var sRegionMetadata_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eRegionMetadata_RegionName})
-var sRegionMetadata_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRegionStatus, Members: &mRegionStatus, Type: smithy.ShapeTypeEnum, Ext: &eRegionMetadata_Status})
-var sRegionMetadata_AddedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eRegionMetadata_AddedDate})
-var sRegionMetadata_IsPrimaryRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsPrimaryRegion", ID: &i_IsPrimaryRegion, Type: smithy.ShapeTypeBoolean, Ext: &eRegionMetadata_IsPrimaryRegion})
-var s_RegionMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionMetadataList, Members: &m_RegionMetadataList, Type: smithy.ShapeTypeList, Ext: &e_RegionMetadataList})
-var s_RegionMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRegionMetadata, Members: &mRegionMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_RegionMetadataList_member})
-var s_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &e_RegionName})
-var sRegionScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionScope, Members: &mRegionScope, Type: smithy.ShapeTypeEnum, Ext: &eRegionScope})
-var sRegionScope_CURRENT_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CURRENT_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegionScope_CURRENT_REGION})
-var sRegionScope_ALL_REGIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL_REGIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegionScope_ALL_REGIONS})
-var sRegionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionStatus, Members: &mRegionStatus, Type: smithy.ShapeTypeEnum, Ext: &eRegionStatus})
-var sRegionStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegionStatus_ACTIVE})
-var sRegionStatus_ADDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegionStatus_ADDING})
-var sRegionStatus_REMOVING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRegionStatus_REMOVING})
-var s_RelayState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelayState, Type: smithy.ShapeTypeString, Ext: &e_RelayState})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ResourceNotFoundMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iResourceNotFoundExceptionReason, Members: &mResourceNotFoundExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eResourceNotFoundException_Reason})
-var sResourceNotFoundExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundExceptionReason, Members: &mResourceNotFoundExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eResourceNotFoundExceptionReason})
-var sResourceNotFoundExceptionReason_KMS_NOT_FOUND_EXCEPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_NOT_FOUND_EXCEPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundExceptionReason_KMS_NOT_FOUND_EXCEPTION})
-var s_ResourceNotFoundMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceNotFoundMessage, Type: smithy.ShapeTypeString, Ext: &e_ResourceNotFoundMessage})
-var sResourceServerConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceServerConfig, Members: &mResourceServerConfig, Type: smithy.ShapeTypeStructure, Ext: &eResourceServerConfig})
-var sResourceServerConfig_Scopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scopes", ID: &i_ResourceServerScopes, Members: &m_ResourceServerScopes, Type: smithy.ShapeTypeMap, Ext: &eResourceServerConfig_Scopes})
-var s_ResourceServerScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceServerScope, Type: smithy.ShapeTypeString, Ext: &e_ResourceServerScope})
-var sResourceServerScopeDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceServerScopeDetails, Members: &mResourceServerScopeDetails, Type: smithy.ShapeTypeStructure, Ext: &eResourceServerScopeDetails})
-var sResourceServerScopeDetails_LongDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LongDescription", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eResourceServerScopeDetails_LongDescription})
-var sResourceServerScopeDetails_DetailedTitle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetailedTitle", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eResourceServerScopeDetails_DetailedTitle})
-var s_ResourceServerScopes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceServerScopes, Members: &m_ResourceServerScopes, Type: smithy.ShapeTypeMap, Ext: &e_ResourceServerScopes})
-var s_ResourceServerScopes_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ResourceServerScope, Type: smithy.ShapeTypeString, Ext: &e_ResourceServerScopes_key})
-var s_ResourceServerScopes_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iResourceServerScopeDetails, Members: &mResourceServerScopeDetails, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceServerScopes_value})
-var s_Scope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Scope, Type: smithy.ShapeTypeString, Ext: &e_Scope})
-var sScopeDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScopeDetails, Members: &mScopeDetails, Type: smithy.ShapeTypeStructure, Ext: &eScopeDetails})
-var sScopeDetails_Scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scope", ID: &i_Scope, Type: smithy.ShapeTypeString, Ext: &eScopeDetails_Scope})
-var sScopeDetails_AuthorizedTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizedTargets", ID: &i_ScopeTargets, Members: &m_ScopeTargets, Type: smithy.ShapeTypeList, Ext: &eScopeDetails_AuthorizedTargets})
-var s_Scopes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Scopes, Members: &m_Scopes, Type: smithy.ShapeTypeList, Ext: &e_Scopes})
-var s_Scopes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScopeDetails, Members: &mScopeDetails, Type: smithy.ShapeTypeStructure, Ext: &e_Scopes_member})
-var s_ScopeTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScopeTarget, Type: smithy.ShapeTypeString, Ext: &e_ScopeTarget})
-var s_ScopeTargets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScopeTargets, Members: &m_ScopeTargets, Type: smithy.ShapeTypeList, Ext: &e_ScopeTargets})
-var s_ScopeTargets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ScopeTarget, Type: smithy.ShapeTypeString, Ext: &e_ScopeTargets_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ServiceQuotaExceededMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var s_ServiceQuotaExceededMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceQuotaExceededMessage, Type: smithy.ShapeTypeString, Ext: &e_ServiceQuotaExceededMessage})
-var sSignInOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignInOptions, Members: &mSignInOptions, Type: smithy.ShapeTypeStructure, Ext: &eSignInOptions})
-var sSignInOptions_Origin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Origin", ID: &iSignInOrigin, Members: &mSignInOrigin, Type: smithy.ShapeTypeEnum, Ext: &eSignInOptions_Origin})
-var sSignInOptions_ApplicationUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationUrl", ID: &i_ApplicationUrl, Type: smithy.ShapeTypeString, Ext: &eSignInOptions_ApplicationUrl})
-var sSignInOrigin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignInOrigin, Members: &mSignInOrigin, Type: smithy.ShapeTypeEnum, Ext: &eSignInOrigin})
-var sSignInOrigin_IDENTITY_CENTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTITY_CENTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSignInOrigin_IDENTITY_CENTER})
-var sSignInOrigin_APPLICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPLICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSignInOrigin_APPLICATION})
-var sStatusValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatusValues, Members: &mStatusValues, Type: smithy.ShapeTypeEnum, Ext: &eStatusValues})
-var sStatusValues_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusValues_IN_PROGRESS})
-var sStatusValues_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusValues_FAILED})
-var sStatusValues_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusValues_SUCCEEDED})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TaggableResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &e_TaggableResourceArn})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &e_TargetId})
-var sTargetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &eTargetType})
-var sTargetType_AWS_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetType_AWS_ACCOUNT})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ThrottlingExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sThrottlingException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iThrottlingExceptionReason, Members: &mThrottlingExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eThrottlingException_Reason})
-var s_ThrottlingExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThrottlingExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ThrottlingExceptionMessage})
-var sThrottlingExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingExceptionReason, Members: &mThrottlingExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eThrottlingExceptionReason})
-var sThrottlingExceptionReason_KMS_THROTTLING_EXCEPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_THROTTLING_EXCEPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingExceptionReason_KMS_THROTTLING_EXCEPTION})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var sTokenExchangeGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTokenExchangeGrant, Type: smithy.ShapeTypeStructure, Ext: &eTokenExchangeGrant})
-var s_TokenIssuerAudience = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TokenIssuerAudience, Type: smithy.ShapeTypeString, Ext: &e_TokenIssuerAudience})
-var s_TokenIssuerAudiences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TokenIssuerAudiences, Members: &m_TokenIssuerAudiences, Type: smithy.ShapeTypeList, Ext: &e_TokenIssuerAudiences})
-var s_TokenIssuerAudiences_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TokenIssuerAudience, Type: smithy.ShapeTypeString, Ext: &e_TokenIssuerAudiences_member})
-var s_TrustedTokenIssuerArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustedTokenIssuerArn, Type: smithy.ShapeTypeString, Ext: &e_TrustedTokenIssuerArn})
-var sTrustedTokenIssuerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustedTokenIssuerConfiguration, Members: &mTrustedTokenIssuerConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eTrustedTokenIssuerConfiguration})
-var sTrustedTokenIssuerConfiguration_OidcJwtConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OidcJwtConfiguration", ID: &iOidcJwtConfiguration, Members: &mOidcJwtConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTrustedTokenIssuerConfiguration_OidcJwtConfiguration})
-var s_TrustedTokenIssuerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustedTokenIssuerList, Members: &m_TrustedTokenIssuerList, Type: smithy.ShapeTypeList, Ext: &e_TrustedTokenIssuerList})
-var s_TrustedTokenIssuerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrustedTokenIssuerMetadata, Members: &mTrustedTokenIssuerMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_TrustedTokenIssuerList_member})
-var sTrustedTokenIssuerMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustedTokenIssuerMetadata, Members: &mTrustedTokenIssuerMetadata, Type: smithy.ShapeTypeStructure, Ext: &eTrustedTokenIssuerMetadata})
-var sTrustedTokenIssuerMetadata_TrustedTokenIssuerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerArn", ID: &i_TrustedTokenIssuerArn, Type: smithy.ShapeTypeString, Ext: &eTrustedTokenIssuerMetadata_TrustedTokenIssuerArn})
-var sTrustedTokenIssuerMetadata_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TrustedTokenIssuerName, Type: smithy.ShapeTypeString, Ext: &eTrustedTokenIssuerMetadata_Name})
-var sTrustedTokenIssuerMetadata_TrustedTokenIssuerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerType", ID: &iTrustedTokenIssuerType, Members: &mTrustedTokenIssuerType, Type: smithy.ShapeTypeEnum, Ext: &eTrustedTokenIssuerMetadata_TrustedTokenIssuerType})
-var s_TrustedTokenIssuerName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustedTokenIssuerName, Type: smithy.ShapeTypeString, Ext: &e_TrustedTokenIssuerName})
-var sTrustedTokenIssuerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustedTokenIssuerType, Members: &mTrustedTokenIssuerType, Type: smithy.ShapeTypeEnum, Ext: &eTrustedTokenIssuerType})
-var sTrustedTokenIssuerType_OIDC_JWT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OIDC_JWT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTrustedTokenIssuerType_OIDC_JWT})
-var sTrustedTokenIssuerUpdateConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustedTokenIssuerUpdateConfiguration, Members: &mTrustedTokenIssuerUpdateConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eTrustedTokenIssuerUpdateConfiguration})
-var sTrustedTokenIssuerUpdateConfiguration_OidcJwtConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OidcJwtConfiguration", ID: &iOidcJwtUpdateConfiguration, Members: &mOidcJwtUpdateConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTrustedTokenIssuerUpdateConfiguration_OidcJwtConfiguration})
-var s_TrustedTokenIssuerUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustedTokenIssuerUrl, Type: smithy.ShapeTypeString, Ext: &e_TrustedTokenIssuerUrl})
-var sUpdateApplicationPortalOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplicationPortalOptions, Members: &mUpdateApplicationPortalOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationPortalOptions})
-var sUpdateApplicationPortalOptions_SignInOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignInOptions", ID: &iSignInOptions, Members: &mSignInOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationPortalOptions_SignInOptions})
-var s_URI = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_URI, Type: smithy.ShapeTypeString, Ext: &e_URI})
-var sUserBackgroundSessionApplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserBackgroundSessionApplicationStatus, Members: &mUserBackgroundSessionApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eUserBackgroundSessionApplicationStatus})
-var sUserBackgroundSessionApplicationStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserBackgroundSessionApplicationStatus_ENABLED})
-var sUserBackgroundSessionApplicationStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserBackgroundSessionApplicationStatus_DISABLED})
-var s_UUId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUId, Type: smithy.ShapeTypeString, Ext: &e_UUId})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ValidationExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
-var s_ValidationExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionMessage})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_KMS_INVALID_KEY_USAGE_EXCEPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_INVALID_KEY_USAGE_EXCEPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_KMS_INVALID_KEY_USAGE_EXCEPTION})
-var sValidationExceptionReason_KMS_INVALID_STATE_EXCEPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_INVALID_STATE_EXCEPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_KMS_INVALID_STATE_EXCEPTION})
-var sValidationExceptionReason_KMS_DISABLED_EXCEPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS_DISABLED_EXCEPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_KMS_DISABLED_EXCEPTION})
-var s_VpcArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcArn, Type: smithy.ShapeTypeString, Ext: &e_VpcArn})
-var s_VpcArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcArnList, Members: &m_VpcArnList, Type: smithy.ShapeTypeList, Ext: &e_VpcArnList})
-var s_VpcArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_VpcArn, Type: smithy.ShapeTypeString, Ext: &e_VpcArnList_member})
-var sAddRegionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddRegionRequest, Members: &mAddRegionRequest, Type: smithy.ShapeTypeStructure, Ext: &eAddRegionRequest})
-var sAddRegionRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eAddRegionRequest_InstanceArn})
-var sAddRegionRequest_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eAddRegionRequest_RegionName})
-var sAddRegionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddRegionResponse, Members: &mAddRegionResponse, Type: smithy.ShapeTypeStructure, Ext: &eAddRegionResponse})
-var sAddRegionResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRegionStatus, Members: &mRegionStatus, Type: smithy.ShapeTypeEnum, Ext: &eAddRegionResponse_Status})
-var sAttachCustomerManagedPolicyReferenceToPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachCustomerManagedPolicyReferenceToPermissionSetRequest, Members: &mAttachCustomerManagedPolicyReferenceToPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eAttachCustomerManagedPolicyReferenceToPermissionSetRequest})
-var sAttachCustomerManagedPolicyReferenceToPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eAttachCustomerManagedPolicyReferenceToPermissionSetRequest_InstanceArn})
-var sAttachCustomerManagedPolicyReferenceToPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eAttachCustomerManagedPolicyReferenceToPermissionSetRequest_PermissionSetArn})
-var sAttachCustomerManagedPolicyReferenceToPermissionSetRequest_CustomerManagedPolicyReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerManagedPolicyReference", ID: &iCustomerManagedPolicyReference, Members: &mCustomerManagedPolicyReference, Type: smithy.ShapeTypeStructure, Ext: &eAttachCustomerManagedPolicyReferenceToPermissionSetRequest_CustomerManagedPolicyReference})
-var sAttachCustomerManagedPolicyReferenceToPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachCustomerManagedPolicyReferenceToPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eAttachCustomerManagedPolicyReferenceToPermissionSetResponse})
-var sAttachManagedPolicyToPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachManagedPolicyToPermissionSetRequest, Members: &mAttachManagedPolicyToPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eAttachManagedPolicyToPermissionSetRequest})
-var sAttachManagedPolicyToPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eAttachManagedPolicyToPermissionSetRequest_InstanceArn})
-var sAttachManagedPolicyToPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eAttachManagedPolicyToPermissionSetRequest_PermissionSetArn})
-var sAttachManagedPolicyToPermissionSetRequest_ManagedPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedPolicyArn", ID: &i_ManagedPolicyArn, Type: smithy.ShapeTypeString, Ext: &eAttachManagedPolicyToPermissionSetRequest_ManagedPolicyArn})
-var sAttachManagedPolicyToPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachManagedPolicyToPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eAttachManagedPolicyToPermissionSetResponse})
-var sCreateAccountAssignmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountAssignmentRequest, Members: &mCreateAccountAssignmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountAssignmentRequest})
-var sCreateAccountAssignmentRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eCreateAccountAssignmentRequest_InstanceArn})
-var sCreateAccountAssignmentRequest_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetId", ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &eCreateAccountAssignmentRequest_TargetId})
-var sCreateAccountAssignmentRequest_TargetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetType", ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &eCreateAccountAssignmentRequest_TargetType})
-var sCreateAccountAssignmentRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eCreateAccountAssignmentRequest_PermissionSetArn})
-var sCreateAccountAssignmentRequest_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eCreateAccountAssignmentRequest_PrincipalType})
-var sCreateAccountAssignmentRequest_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eCreateAccountAssignmentRequest_PrincipalId})
-var sCreateAccountAssignmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAccountAssignmentResponse, Members: &mCreateAccountAssignmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountAssignmentResponse})
-var sCreateAccountAssignmentResponse_AccountAssignmentCreationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssignmentCreationStatus", ID: &iAccountAssignmentOperationStatus, Members: &mAccountAssignmentOperationStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateAccountAssignmentResponse_AccountAssignmentCreationStatus})
-var sCreateApplicationAssignmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationAssignmentRequest, Members: &mCreateApplicationAssignmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationAssignmentRequest})
-var sCreateApplicationAssignmentRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationAssignmentRequest_ApplicationArn})
-var sCreateApplicationAssignmentRequest_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationAssignmentRequest_PrincipalId})
-var sCreateApplicationAssignmentRequest_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eCreateApplicationAssignmentRequest_PrincipalType})
-var sCreateApplicationAssignmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationAssignmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationAssignmentResponse})
-var sCreateApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationRequest, Members: &mCreateApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest})
-var sCreateApplicationRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_InstanceArn})
-var sCreateApplicationRequest_ApplicationProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationProviderArn", ID: &i_ApplicationProviderArn, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_ApplicationProviderArn})
-var sCreateApplicationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ApplicationNameType, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_Name})
-var sCreateApplicationRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_Description})
-var sCreateApplicationRequest_PortalOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PortalOptions", ID: &iPortalOptions, Members: &mPortalOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_PortalOptions})
-var sCreateApplicationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateApplicationRequest_Tags})
-var sCreateApplicationRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iApplicationStatus, Members: &mApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateApplicationRequest_Status})
-var sCreateApplicationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_ClientToken})
-var sCreateApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationResponse, Members: &mCreateApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationResponse})
-var sCreateApplicationResponse_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_ApplicationArn})
-var sCreateApplicationResponse_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_InstanceArn})
-var sCreateApplicationResponse_IdentityStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityStoreArn", ID: &i_IdentityStoreArn, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_IdentityStoreArn})
-var sCreateInstanceAccessControlAttributeConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInstanceAccessControlAttributeConfigurationRequest, Members: &mCreateInstanceAccessControlAttributeConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateInstanceAccessControlAttributeConfigurationRequest})
-var sCreateInstanceAccessControlAttributeConfigurationRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eCreateInstanceAccessControlAttributeConfigurationRequest_InstanceArn})
-var sCreateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceAccessControlAttributeConfiguration", ID: &iInstanceAccessControlAttributeConfiguration, Members: &mInstanceAccessControlAttributeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration})
-var sCreateInstanceAccessControlAttributeConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInstanceAccessControlAttributeConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateInstanceAccessControlAttributeConfigurationResponse})
-var sCreateInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInstanceRequest, Members: &mCreateInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateInstanceRequest})
-var sCreateInstanceRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NameType, Type: smithy.ShapeTypeString, Ext: &eCreateInstanceRequest_Name})
-var sCreateInstanceRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateInstanceRequest_ClientToken})
-var sCreateInstanceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateInstanceRequest_Tags})
-var sCreateInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateInstanceResponse, Members: &mCreateInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateInstanceResponse})
-var sCreateInstanceResponse_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eCreateInstanceResponse_InstanceArn})
-var sCreatePermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePermissionSetRequest, Members: &mCreatePermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePermissionSetRequest})
-var sCreatePermissionSetRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PermissionSetName, Type: smithy.ShapeTypeString, Ext: &eCreatePermissionSetRequest_Name})
-var sCreatePermissionSetRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_PermissionSetDescription, Type: smithy.ShapeTypeString, Ext: &eCreatePermissionSetRequest_Description})
-var sCreatePermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eCreatePermissionSetRequest_InstanceArn})
-var sCreatePermissionSetRequest_SessionDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionDuration", ID: &i_Duration, Type: smithy.ShapeTypeString, Ext: &eCreatePermissionSetRequest_SessionDuration})
-var sCreatePermissionSetRequest_RelayState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayState", ID: &i_RelayState, Type: smithy.ShapeTypeString, Ext: &eCreatePermissionSetRequest_RelayState})
-var sCreatePermissionSetRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreatePermissionSetRequest_Tags})
-var sCreatePermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePermissionSetResponse, Members: &mCreatePermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePermissionSetResponse})
-var sCreatePermissionSetResponse_PermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSet", ID: &iPermissionSet, Members: &mPermissionSet, Type: smithy.ShapeTypeStructure, Ext: &eCreatePermissionSetResponse_PermissionSet})
-var sCreateTrustedTokenIssuerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrustedTokenIssuerRequest, Members: &mCreateTrustedTokenIssuerRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTrustedTokenIssuerRequest})
-var sCreateTrustedTokenIssuerRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eCreateTrustedTokenIssuerRequest_InstanceArn})
-var sCreateTrustedTokenIssuerRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TrustedTokenIssuerName, Type: smithy.ShapeTypeString, Ext: &eCreateTrustedTokenIssuerRequest_Name})
-var sCreateTrustedTokenIssuerRequest_TrustedTokenIssuerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerType", ID: &iTrustedTokenIssuerType, Members: &mTrustedTokenIssuerType, Type: smithy.ShapeTypeEnum, Ext: &eCreateTrustedTokenIssuerRequest_TrustedTokenIssuerType})
-var sCreateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerConfiguration", ID: &iTrustedTokenIssuerConfiguration, Members: &mTrustedTokenIssuerConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration})
-var sCreateTrustedTokenIssuerRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateTrustedTokenIssuerRequest_ClientToken})
-var sCreateTrustedTokenIssuerRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateTrustedTokenIssuerRequest_Tags})
-var sCreateTrustedTokenIssuerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTrustedTokenIssuerResponse, Members: &mCreateTrustedTokenIssuerResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateTrustedTokenIssuerResponse})
-var sCreateTrustedTokenIssuerResponse_TrustedTokenIssuerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerArn", ID: &i_TrustedTokenIssuerArn, Type: smithy.ShapeTypeString, Ext: &eCreateTrustedTokenIssuerResponse_TrustedTokenIssuerArn})
-var sDeleteAccountAssignmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccountAssignmentRequest, Members: &mDeleteAccountAssignmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccountAssignmentRequest})
-var sDeleteAccountAssignmentRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteAccountAssignmentRequest_InstanceArn})
-var sDeleteAccountAssignmentRequest_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetId", ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &eDeleteAccountAssignmentRequest_TargetId})
-var sDeleteAccountAssignmentRequest_TargetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetType", ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteAccountAssignmentRequest_TargetType})
-var sDeleteAccountAssignmentRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eDeleteAccountAssignmentRequest_PermissionSetArn})
-var sDeleteAccountAssignmentRequest_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteAccountAssignmentRequest_PrincipalType})
-var sDeleteAccountAssignmentRequest_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eDeleteAccountAssignmentRequest_PrincipalId})
-var sDeleteAccountAssignmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAccountAssignmentResponse, Members: &mDeleteAccountAssignmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccountAssignmentResponse})
-var sDeleteAccountAssignmentResponse_AccountAssignmentDeletionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssignmentDeletionStatus", ID: &iAccountAssignmentOperationStatus, Members: &mAccountAssignmentOperationStatus, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAccountAssignmentResponse_AccountAssignmentDeletionStatus})
-var sDeleteApplicationAccessScopeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationAccessScopeRequest, Members: &mDeleteApplicationAccessScopeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationAccessScopeRequest})
-var sDeleteApplicationAccessScopeRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationAccessScopeRequest_ApplicationArn})
-var sDeleteApplicationAccessScopeRequest_Scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scope", ID: &i_Scope, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationAccessScopeRequest_Scope})
-var sDeleteApplicationAssignmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationAssignmentRequest, Members: &mDeleteApplicationAssignmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationAssignmentRequest})
-var sDeleteApplicationAssignmentRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationAssignmentRequest_ApplicationArn})
-var sDeleteApplicationAssignmentRequest_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationAssignmentRequest_PrincipalId})
-var sDeleteApplicationAssignmentRequest_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteApplicationAssignmentRequest_PrincipalType})
-var sDeleteApplicationAssignmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationAssignmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationAssignmentResponse})
-var sDeleteApplicationAuthenticationMethodRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationAuthenticationMethodRequest, Members: &mDeleteApplicationAuthenticationMethodRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationAuthenticationMethodRequest})
-var sDeleteApplicationAuthenticationMethodRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationAuthenticationMethodRequest_ApplicationArn})
-var sDeleteApplicationAuthenticationMethodRequest_AuthenticationMethodType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMethodType", ID: &iAuthenticationMethodType, Members: &mAuthenticationMethodType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteApplicationAuthenticationMethodRequest_AuthenticationMethodType})
-var sDeleteApplicationGrantRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationGrantRequest, Members: &mDeleteApplicationGrantRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationGrantRequest})
-var sDeleteApplicationGrantRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationGrantRequest_ApplicationArn})
-var sDeleteApplicationGrantRequest_GrantType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantType", ID: &iGrantType, Members: &mGrantType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteApplicationGrantRequest_GrantType})
-var sDeleteApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationRequest, Members: &mDeleteApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationRequest})
-var sDeleteApplicationRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationRequest_ApplicationArn})
-var sDeleteApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationResponse})
-var sDeleteInlinePolicyFromPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInlinePolicyFromPermissionSetRequest, Members: &mDeleteInlinePolicyFromPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInlinePolicyFromPermissionSetRequest})
-var sDeleteInlinePolicyFromPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteInlinePolicyFromPermissionSetRequest_InstanceArn})
-var sDeleteInlinePolicyFromPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eDeleteInlinePolicyFromPermissionSetRequest_PermissionSetArn})
-var sDeleteInlinePolicyFromPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInlinePolicyFromPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInlinePolicyFromPermissionSetResponse})
-var sDeleteInstanceAccessControlAttributeConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInstanceAccessControlAttributeConfigurationRequest, Members: &mDeleteInstanceAccessControlAttributeConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInstanceAccessControlAttributeConfigurationRequest})
-var sDeleteInstanceAccessControlAttributeConfigurationRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteInstanceAccessControlAttributeConfigurationRequest_InstanceArn})
-var sDeleteInstanceAccessControlAttributeConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInstanceAccessControlAttributeConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInstanceAccessControlAttributeConfigurationResponse})
-var sDeleteInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInstanceRequest, Members: &mDeleteInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInstanceRequest})
-var sDeleteInstanceRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteInstanceRequest_InstanceArn})
-var sDeleteInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInstanceResponse})
-var sDeletePermissionsBoundaryFromPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePermissionsBoundaryFromPermissionSetRequest, Members: &mDeletePermissionsBoundaryFromPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePermissionsBoundaryFromPermissionSetRequest})
-var sDeletePermissionsBoundaryFromPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDeletePermissionsBoundaryFromPermissionSetRequest_InstanceArn})
-var sDeletePermissionsBoundaryFromPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eDeletePermissionsBoundaryFromPermissionSetRequest_PermissionSetArn})
-var sDeletePermissionsBoundaryFromPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePermissionsBoundaryFromPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeletePermissionsBoundaryFromPermissionSetResponse})
-var sDeletePermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePermissionSetRequest, Members: &mDeletePermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePermissionSetRequest})
-var sDeletePermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDeletePermissionSetRequest_InstanceArn})
-var sDeletePermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eDeletePermissionSetRequest_PermissionSetArn})
-var sDeletePermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeletePermissionSetResponse})
-var sDeleteTrustedTokenIssuerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrustedTokenIssuerRequest, Members: &mDeleteTrustedTokenIssuerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTrustedTokenIssuerRequest})
-var sDeleteTrustedTokenIssuerRequest_TrustedTokenIssuerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerArn", ID: &i_TrustedTokenIssuerArn, Type: smithy.ShapeTypeString, Ext: &eDeleteTrustedTokenIssuerRequest_TrustedTokenIssuerArn})
-var sDeleteTrustedTokenIssuerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTrustedTokenIssuerResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTrustedTokenIssuerResponse})
-var sDescribeAccountAssignmentCreationStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountAssignmentCreationStatusRequest, Members: &mDescribeAccountAssignmentCreationStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountAssignmentCreationStatusRequest})
-var sDescribeAccountAssignmentCreationStatusRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeAccountAssignmentCreationStatusRequest_InstanceArn})
-var sDescribeAccountAssignmentCreationStatusRequest_AccountAssignmentCreationRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssignmentCreationRequestId", ID: &i_UUId, Type: smithy.ShapeTypeString, Ext: &eDescribeAccountAssignmentCreationStatusRequest_AccountAssignmentCreationRequestId})
-var sDescribeAccountAssignmentCreationStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountAssignmentCreationStatusResponse, Members: &mDescribeAccountAssignmentCreationStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountAssignmentCreationStatusResponse})
-var sDescribeAccountAssignmentCreationStatusResponse_AccountAssignmentCreationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssignmentCreationStatus", ID: &iAccountAssignmentOperationStatus, Members: &mAccountAssignmentOperationStatus, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountAssignmentCreationStatusResponse_AccountAssignmentCreationStatus})
-var sDescribeAccountAssignmentDeletionStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountAssignmentDeletionStatusRequest, Members: &mDescribeAccountAssignmentDeletionStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountAssignmentDeletionStatusRequest})
-var sDescribeAccountAssignmentDeletionStatusRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeAccountAssignmentDeletionStatusRequest_InstanceArn})
-var sDescribeAccountAssignmentDeletionStatusRequest_AccountAssignmentDeletionRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssignmentDeletionRequestId", ID: &i_UUId, Type: smithy.ShapeTypeString, Ext: &eDescribeAccountAssignmentDeletionStatusRequest_AccountAssignmentDeletionRequestId})
-var sDescribeAccountAssignmentDeletionStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAccountAssignmentDeletionStatusResponse, Members: &mDescribeAccountAssignmentDeletionStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountAssignmentDeletionStatusResponse})
-var sDescribeAccountAssignmentDeletionStatusResponse_AccountAssignmentDeletionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssignmentDeletionStatus", ID: &iAccountAssignmentOperationStatus, Members: &mAccountAssignmentOperationStatus, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAccountAssignmentDeletionStatusResponse_AccountAssignmentDeletionStatus})
-var sDescribeApplicationAssignmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeApplicationAssignmentRequest, Members: &mDescribeApplicationAssignmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeApplicationAssignmentRequest})
-var sDescribeApplicationAssignmentRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationAssignmentRequest_ApplicationArn})
-var sDescribeApplicationAssignmentRequest_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationAssignmentRequest_PrincipalId})
-var sDescribeApplicationAssignmentRequest_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeApplicationAssignmentRequest_PrincipalType})
-var sDescribeApplicationAssignmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeApplicationAssignmentResponse, Members: &mDescribeApplicationAssignmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeApplicationAssignmentResponse})
-var sDescribeApplicationAssignmentResponse_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeApplicationAssignmentResponse_PrincipalType})
-var sDescribeApplicationAssignmentResponse_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationAssignmentResponse_PrincipalId})
-var sDescribeApplicationAssignmentResponse_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationAssignmentResponse_ApplicationArn})
-var sDescribeApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeApplicationRequest, Members: &mDescribeApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeApplicationRequest})
-var sDescribeApplicationRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationRequest_ApplicationArn})
-var sDescribeApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeApplicationResponse, Members: &mDescribeApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeApplicationResponse})
-var sDescribeApplicationResponse_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationResponse_ApplicationArn})
-var sDescribeApplicationResponse_ApplicationProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationProviderArn", ID: &i_ApplicationProviderArn, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationResponse_ApplicationProviderArn})
-var sDescribeApplicationResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ApplicationNameType, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationResponse_Name})
-var sDescribeApplicationResponse_ApplicationAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationAccount", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationResponse_ApplicationAccount})
-var sDescribeApplicationResponse_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationResponse_InstanceArn})
-var sDescribeApplicationResponse_IdentityStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityStoreArn", ID: &i_IdentityStoreArn, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationResponse_IdentityStoreArn})
-var sDescribeApplicationResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iApplicationStatus, Members: &mApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeApplicationResponse_Status})
-var sDescribeApplicationResponse_PortalOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PortalOptions", ID: &iPortalOptions, Members: &mPortalOptions, Type: smithy.ShapeTypeStructure, Ext: &eDescribeApplicationResponse_PortalOptions})
-var sDescribeApplicationResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationResponse_Description})
-var sDescribeApplicationResponse_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeApplicationResponse_CreatedDate})
-var sDescribeApplicationResponse_CreatedFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedFrom", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationResponse_CreatedFrom})
-var sDescribeApplicationProviderRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeApplicationProviderRequest, Members: &mDescribeApplicationProviderRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeApplicationProviderRequest})
-var sDescribeApplicationProviderRequest_ApplicationProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationProviderArn", ID: &i_ApplicationProviderArn, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationProviderRequest_ApplicationProviderArn})
-var sDescribeApplicationProviderResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeApplicationProviderResponse, Members: &mDescribeApplicationProviderResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeApplicationProviderResponse})
-var sDescribeApplicationProviderResponse_ApplicationProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationProviderArn", ID: &i_ApplicationProviderArn, Type: smithy.ShapeTypeString, Ext: &eDescribeApplicationProviderResponse_ApplicationProviderArn})
-var sDescribeApplicationProviderResponse_FederationProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FederationProtocol", ID: &iFederationProtocol, Members: &mFederationProtocol, Type: smithy.ShapeTypeEnum, Ext: &eDescribeApplicationProviderResponse_FederationProtocol})
-var sDescribeApplicationProviderResponse_DisplayData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayData", ID: &iDisplayData, Members: &mDisplayData, Type: smithy.ShapeTypeStructure, Ext: &eDescribeApplicationProviderResponse_DisplayData})
-var sDescribeApplicationProviderResponse_ResourceServerConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceServerConfig", ID: &iResourceServerConfig, Members: &mResourceServerConfig, Type: smithy.ShapeTypeStructure, Ext: &eDescribeApplicationProviderResponse_ResourceServerConfig})
-var sDescribeInstanceAccessControlAttributeConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInstanceAccessControlAttributeConfigurationRequest, Members: &mDescribeInstanceAccessControlAttributeConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInstanceAccessControlAttributeConfigurationRequest})
-var sDescribeInstanceAccessControlAttributeConfigurationRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeInstanceAccessControlAttributeConfigurationRequest_InstanceArn})
-var sDescribeInstanceAccessControlAttributeConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInstanceAccessControlAttributeConfigurationResponse, Members: &mDescribeInstanceAccessControlAttributeConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInstanceAccessControlAttributeConfigurationResponse})
-var sDescribeInstanceAccessControlAttributeConfigurationResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInstanceAccessControlAttributeConfigurationStatus, Members: &mInstanceAccessControlAttributeConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeInstanceAccessControlAttributeConfigurationResponse_Status})
-var sDescribeInstanceAccessControlAttributeConfigurationResponse_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &i_InstanceAccessControlAttributeConfigurationStatusReason, Type: smithy.ShapeTypeString, Ext: &eDescribeInstanceAccessControlAttributeConfigurationResponse_StatusReason})
-var sDescribeInstanceAccessControlAttributeConfigurationResponse_InstanceAccessControlAttributeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceAccessControlAttributeConfiguration", ID: &iInstanceAccessControlAttributeConfiguration, Members: &mInstanceAccessControlAttributeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInstanceAccessControlAttributeConfigurationResponse_InstanceAccessControlAttributeConfiguration})
-var sDescribeInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInstanceRequest, Members: &mDescribeInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInstanceRequest})
-var sDescribeInstanceRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeInstanceRequest_InstanceArn})
-var sDescribeInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeInstanceResponse, Members: &mDescribeInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInstanceResponse})
-var sDescribeInstanceResponse_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeInstanceResponse_InstanceArn})
-var sDescribeInstanceResponse_IdentityStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityStoreId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eDescribeInstanceResponse_IdentityStoreId})
-var sDescribeInstanceResponse_IdentityStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityStoreArn", ID: &i_InstanceIdentityStoreArn, Type: smithy.ShapeTypeString, Ext: &eDescribeInstanceResponse_IdentityStoreArn})
-var sDescribeInstanceResponse_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eDescribeInstanceResponse_OwnerAccountId})
-var sDescribeInstanceResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NameType, Type: smithy.ShapeTypeString, Ext: &eDescribeInstanceResponse_Name})
-var sDescribeInstanceResponse_CreatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeInstanceResponse_CreatedDate})
-var sDescribeInstanceResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iInstanceStatus, Members: &mInstanceStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeInstanceResponse_Status})
-var sDescribeInstanceResponse_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &i_Reason, Type: smithy.ShapeTypeString, Ext: &eDescribeInstanceResponse_StatusReason})
-var sDescribeInstanceResponse_PrimaryRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryRegion", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eDescribeInstanceResponse_PrimaryRegion})
-var sDescribeInstanceResponse_Regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Regions", ID: &i_RegionMetadataList, Members: &m_RegionMetadataList, Type: smithy.ShapeTypeList, Ext: &eDescribeInstanceResponse_Regions})
-var sDescribeInstanceResponse_EncryptionConfigurationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfigurationDetails", ID: &iEncryptionConfigurationDetails, Members: &mEncryptionConfigurationDetails, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInstanceResponse_EncryptionConfigurationDetails})
-var sDescribeInstanceResponse_NetworkConfigurationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfigurationDetails", ID: &iNetworkConfigurationInfo, Members: &mNetworkConfigurationInfo, Type: smithy.ShapeTypeStructure, Ext: &eDescribeInstanceResponse_NetworkConfigurationDetails})
-var sDescribeInstanceResponse_PermissionSetsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetsEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeInstanceResponse_PermissionSetsEnabled})
-var sDescribePermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePermissionSetRequest, Members: &mDescribePermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribePermissionSetRequest})
-var sDescribePermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDescribePermissionSetRequest_InstanceArn})
-var sDescribePermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eDescribePermissionSetRequest_PermissionSetArn})
-var sDescribePermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePermissionSetResponse, Members: &mDescribePermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribePermissionSetResponse})
-var sDescribePermissionSetResponse_PermissionSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSet", ID: &iPermissionSet, Members: &mPermissionSet, Type: smithy.ShapeTypeStructure, Ext: &eDescribePermissionSetResponse_PermissionSet})
-var sDescribePermissionSetProvisioningStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePermissionSetProvisioningStatusRequest, Members: &mDescribePermissionSetProvisioningStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribePermissionSetProvisioningStatusRequest})
-var sDescribePermissionSetProvisioningStatusRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDescribePermissionSetProvisioningStatusRequest_InstanceArn})
-var sDescribePermissionSetProvisioningStatusRequest_ProvisionPermissionSetRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisionPermissionSetRequestId", ID: &i_UUId, Type: smithy.ShapeTypeString, Ext: &eDescribePermissionSetProvisioningStatusRequest_ProvisionPermissionSetRequestId})
-var sDescribePermissionSetProvisioningStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribePermissionSetProvisioningStatusResponse, Members: &mDescribePermissionSetProvisioningStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribePermissionSetProvisioningStatusResponse})
-var sDescribePermissionSetProvisioningStatusResponse_PermissionSetProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetProvisioningStatus", ID: &iPermissionSetProvisioningStatus, Members: &mPermissionSetProvisioningStatus, Type: smithy.ShapeTypeStructure, Ext: &eDescribePermissionSetProvisioningStatusResponse_PermissionSetProvisioningStatus})
-var sDescribeRegionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRegionRequest, Members: &mDescribeRegionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRegionRequest})
-var sDescribeRegionRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeRegionRequest_InstanceArn})
-var sDescribeRegionRequest_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eDescribeRegionRequest_RegionName})
-var sDescribeRegionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeRegionResponse, Members: &mDescribeRegionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeRegionResponse})
-var sDescribeRegionResponse_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eDescribeRegionResponse_RegionName})
-var sDescribeRegionResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRegionStatus, Members: &mRegionStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeRegionResponse_Status})
-var sDescribeRegionResponse_AddedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AddedDate", ID: &i_Date, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeRegionResponse_AddedDate})
-var sDescribeRegionResponse_IsPrimaryRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsPrimaryRegion", ID: &i_IsPrimaryRegion, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeRegionResponse_IsPrimaryRegion})
-var sDescribeTrustedTokenIssuerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedTokenIssuerRequest, Members: &mDescribeTrustedTokenIssuerRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustedTokenIssuerRequest})
-var sDescribeTrustedTokenIssuerRequest_TrustedTokenIssuerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerArn", ID: &i_TrustedTokenIssuerArn, Type: smithy.ShapeTypeString, Ext: &eDescribeTrustedTokenIssuerRequest_TrustedTokenIssuerArn})
-var sDescribeTrustedTokenIssuerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeTrustedTokenIssuerResponse, Members: &mDescribeTrustedTokenIssuerResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeTrustedTokenIssuerResponse})
-var sDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerArn", ID: &i_TrustedTokenIssuerArn, Type: smithy.ShapeTypeString, Ext: &eDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerArn})
-var sDescribeTrustedTokenIssuerResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TrustedTokenIssuerName, Type: smithy.ShapeTypeString, Ext: &eDescribeTrustedTokenIssuerResponse_Name})
-var sDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerType", ID: &iTrustedTokenIssuerType, Members: &mTrustedTokenIssuerType, Type: smithy.ShapeTypeEnum, Ext: &eDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerType})
-var sDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerConfiguration", ID: &iTrustedTokenIssuerConfiguration, Members: &mTrustedTokenIssuerConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerConfiguration})
-var sDetachCustomerManagedPolicyReferenceFromPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachCustomerManagedPolicyReferenceFromPermissionSetRequest, Members: &mDetachCustomerManagedPolicyReferenceFromPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDetachCustomerManagedPolicyReferenceFromPermissionSetRequest})
-var sDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_InstanceArn})
-var sDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_PermissionSetArn})
-var sDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_CustomerManagedPolicyReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerManagedPolicyReference", ID: &iCustomerManagedPolicyReference, Members: &mCustomerManagedPolicyReference, Type: smithy.ShapeTypeStructure, Ext: &eDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_CustomerManagedPolicyReference})
-var sDetachCustomerManagedPolicyReferenceFromPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachCustomerManagedPolicyReferenceFromPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDetachCustomerManagedPolicyReferenceFromPermissionSetResponse})
-var sDetachManagedPolicyFromPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachManagedPolicyFromPermissionSetRequest, Members: &mDetachManagedPolicyFromPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDetachManagedPolicyFromPermissionSetRequest})
-var sDetachManagedPolicyFromPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eDetachManagedPolicyFromPermissionSetRequest_InstanceArn})
-var sDetachManagedPolicyFromPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eDetachManagedPolicyFromPermissionSetRequest_PermissionSetArn})
-var sDetachManagedPolicyFromPermissionSetRequest_ManagedPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedPolicyArn", ID: &i_ManagedPolicyArn, Type: smithy.ShapeTypeString, Ext: &eDetachManagedPolicyFromPermissionSetRequest_ManagedPolicyArn})
-var sDetachManagedPolicyFromPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetachManagedPolicyFromPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDetachManagedPolicyFromPermissionSetResponse})
-var sGetApplicationAccessScopeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationAccessScopeRequest, Members: &mGetApplicationAccessScopeRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationAccessScopeRequest})
-var sGetApplicationAccessScopeRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eGetApplicationAccessScopeRequest_ApplicationArn})
-var sGetApplicationAccessScopeRequest_Scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scope", ID: &i_Scope, Type: smithy.ShapeTypeString, Ext: &eGetApplicationAccessScopeRequest_Scope})
-var sGetApplicationAccessScopeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationAccessScopeResponse, Members: &mGetApplicationAccessScopeResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationAccessScopeResponse})
-var sGetApplicationAccessScopeResponse_Scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scope", ID: &i_Scope, Type: smithy.ShapeTypeString, Ext: &eGetApplicationAccessScopeResponse_Scope})
-var sGetApplicationAccessScopeResponse_AuthorizedTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizedTargets", ID: &i_ScopeTargets, Members: &m_ScopeTargets, Type: smithy.ShapeTypeList, Ext: &eGetApplicationAccessScopeResponse_AuthorizedTargets})
-var sGetApplicationAssignmentConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationAssignmentConfigurationRequest, Members: &mGetApplicationAssignmentConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationAssignmentConfigurationRequest})
-var sGetApplicationAssignmentConfigurationRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eGetApplicationAssignmentConfigurationRequest_ApplicationArn})
-var sGetApplicationAssignmentConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationAssignmentConfigurationResponse, Members: &mGetApplicationAssignmentConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationAssignmentConfigurationResponse})
-var sGetApplicationAssignmentConfigurationResponse_AssignmentRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentRequired", ID: &i_AssignmentRequired, Type: smithy.ShapeTypeBoolean, Ext: &eGetApplicationAssignmentConfigurationResponse_AssignmentRequired})
-var sGetApplicationAuthenticationMethodRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationAuthenticationMethodRequest, Members: &mGetApplicationAuthenticationMethodRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationAuthenticationMethodRequest})
-var sGetApplicationAuthenticationMethodRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eGetApplicationAuthenticationMethodRequest_ApplicationArn})
-var sGetApplicationAuthenticationMethodRequest_AuthenticationMethodType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMethodType", ID: &iAuthenticationMethodType, Members: &mAuthenticationMethodType, Type: smithy.ShapeTypeEnum, Ext: &eGetApplicationAuthenticationMethodRequest_AuthenticationMethodType})
-var sGetApplicationAuthenticationMethodResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationAuthenticationMethodResponse, Members: &mGetApplicationAuthenticationMethodResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationAuthenticationMethodResponse})
-var sGetApplicationAuthenticationMethodResponse_AuthenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMethod", ID: &iAuthenticationMethod, Members: &mAuthenticationMethod, Type: smithy.ShapeTypeUnion, Ext: &eGetApplicationAuthenticationMethodResponse_AuthenticationMethod})
-var sGetApplicationGrantRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationGrantRequest, Members: &mGetApplicationGrantRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationGrantRequest})
-var sGetApplicationGrantRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eGetApplicationGrantRequest_ApplicationArn})
-var sGetApplicationGrantRequest_GrantType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantType", ID: &iGrantType, Members: &mGrantType, Type: smithy.ShapeTypeEnum, Ext: &eGetApplicationGrantRequest_GrantType})
-var sGetApplicationGrantResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationGrantResponse, Members: &mGetApplicationGrantResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationGrantResponse})
-var sGetApplicationGrantResponse_Grant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Grant", ID: &iGrant, Members: &mGrant, Type: smithy.ShapeTypeUnion, Ext: &eGetApplicationGrantResponse_Grant})
-var sGetApplicationSessionConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationSessionConfigurationRequest, Members: &mGetApplicationSessionConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationSessionConfigurationRequest})
-var sGetApplicationSessionConfigurationRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eGetApplicationSessionConfigurationRequest_ApplicationArn})
-var sGetApplicationSessionConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationSessionConfigurationResponse, Members: &mGetApplicationSessionConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationSessionConfigurationResponse})
-var sGetApplicationSessionConfigurationResponse_UserBackgroundSessionApplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserBackgroundSessionApplicationStatus", ID: &iUserBackgroundSessionApplicationStatus, Members: &mUserBackgroundSessionApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetApplicationSessionConfigurationResponse_UserBackgroundSessionApplicationStatus})
-var sGetInlinePolicyForPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInlinePolicyForPermissionSetRequest, Members: &mGetInlinePolicyForPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetInlinePolicyForPermissionSetRequest})
-var sGetInlinePolicyForPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eGetInlinePolicyForPermissionSetRequest_InstanceArn})
-var sGetInlinePolicyForPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eGetInlinePolicyForPermissionSetRequest_PermissionSetArn})
-var sGetInlinePolicyForPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInlinePolicyForPermissionSetResponse, Members: &mGetInlinePolicyForPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetInlinePolicyForPermissionSetResponse})
-var sGetInlinePolicyForPermissionSetResponse_InlinePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InlinePolicy", ID: &i_PermissionSetPolicyDocument, Type: smithy.ShapeTypeString, Ext: &eGetInlinePolicyForPermissionSetResponse_InlinePolicy})
-var sGetPermissionsBoundaryForPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPermissionsBoundaryForPermissionSetRequest, Members: &mGetPermissionsBoundaryForPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPermissionsBoundaryForPermissionSetRequest})
-var sGetPermissionsBoundaryForPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eGetPermissionsBoundaryForPermissionSetRequest_InstanceArn})
-var sGetPermissionsBoundaryForPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eGetPermissionsBoundaryForPermissionSetRequest_PermissionSetArn})
-var sGetPermissionsBoundaryForPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPermissionsBoundaryForPermissionSetResponse, Members: &mGetPermissionsBoundaryForPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPermissionsBoundaryForPermissionSetResponse})
-var sGetPermissionsBoundaryForPermissionSetResponse_PermissionsBoundary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionsBoundary", ID: &iPermissionsBoundary, Members: &mPermissionsBoundary, Type: smithy.ShapeTypeStructure, Ext: &eGetPermissionsBoundaryForPermissionSetResponse_PermissionsBoundary})
-var sListAccountAssignmentCreationStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignmentCreationStatusRequest, Members: &mListAccountAssignmentCreationStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssignmentCreationStatusRequest})
-var sListAccountAssignmentCreationStatusRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentCreationStatusRequest_InstanceArn})
-var sListAccountAssignmentCreationStatusRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAccountAssignmentCreationStatusRequest_MaxResults})
-var sListAccountAssignmentCreationStatusRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentCreationStatusRequest_NextToken})
-var sListAccountAssignmentCreationStatusRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iOperationStatusFilter, Members: &mOperationStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssignmentCreationStatusRequest_Filter})
-var sListAccountAssignmentCreationStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignmentCreationStatusResponse, Members: &mListAccountAssignmentCreationStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssignmentCreationStatusResponse})
-var sListAccountAssignmentCreationStatusResponse_AccountAssignmentsCreationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssignmentsCreationStatus", ID: &i_AccountAssignmentOperationStatusList, Members: &m_AccountAssignmentOperationStatusList, Type: smithy.ShapeTypeList, Ext: &eListAccountAssignmentCreationStatusResponse_AccountAssignmentsCreationStatus})
-var sListAccountAssignmentCreationStatusResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentCreationStatusResponse_NextToken})
-var sListAccountAssignmentDeletionStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignmentDeletionStatusRequest, Members: &mListAccountAssignmentDeletionStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssignmentDeletionStatusRequest})
-var sListAccountAssignmentDeletionStatusRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentDeletionStatusRequest_InstanceArn})
-var sListAccountAssignmentDeletionStatusRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAccountAssignmentDeletionStatusRequest_MaxResults})
-var sListAccountAssignmentDeletionStatusRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentDeletionStatusRequest_NextToken})
-var sListAccountAssignmentDeletionStatusRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iOperationStatusFilter, Members: &mOperationStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssignmentDeletionStatusRequest_Filter})
-var sListAccountAssignmentDeletionStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignmentDeletionStatusResponse, Members: &mListAccountAssignmentDeletionStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssignmentDeletionStatusResponse})
-var sListAccountAssignmentDeletionStatusResponse_AccountAssignmentsDeletionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssignmentsDeletionStatus", ID: &i_AccountAssignmentOperationStatusList, Members: &m_AccountAssignmentOperationStatusList, Type: smithy.ShapeTypeList, Ext: &eListAccountAssignmentDeletionStatusResponse_AccountAssignmentsDeletionStatus})
-var sListAccountAssignmentDeletionStatusResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentDeletionStatusResponse_NextToken})
-var sListAccountAssignmentsForPrincipalRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignmentsForPrincipalRequest, Members: &mListAccountAssignmentsForPrincipalRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssignmentsForPrincipalRequest})
-var sListAccountAssignmentsForPrincipalRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentsForPrincipalRequest_InstanceArn})
-var sListAccountAssignmentsForPrincipalRequest_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentsForPrincipalRequest_PrincipalId})
-var sListAccountAssignmentsForPrincipalRequest_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eListAccountAssignmentsForPrincipalRequest_PrincipalType})
-var sListAccountAssignmentsForPrincipalRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iListAccountAssignmentsFilter, Members: &mListAccountAssignmentsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssignmentsForPrincipalRequest_Filter})
-var sListAccountAssignmentsForPrincipalRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentsForPrincipalRequest_NextToken})
-var sListAccountAssignmentsForPrincipalRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAccountAssignmentsForPrincipalRequest_MaxResults})
-var sListAccountAssignmentsForPrincipalResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignmentsForPrincipalResponse, Members: &mListAccountAssignmentsForPrincipalResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssignmentsForPrincipalResponse})
-var sListAccountAssignmentsForPrincipalResponse_AccountAssignments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssignments", ID: &i_AccountAssignmentListForPrincipal, Members: &m_AccountAssignmentListForPrincipal, Type: smithy.ShapeTypeList, Ext: &eListAccountAssignmentsForPrincipalResponse_AccountAssignments})
-var sListAccountAssignmentsForPrincipalResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentsForPrincipalResponse_NextToken})
-var sListAccountAssignmentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignmentsRequest, Members: &mListAccountAssignmentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssignmentsRequest})
-var sListAccountAssignmentsRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentsRequest_InstanceArn})
-var sListAccountAssignmentsRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentsRequest_AccountId})
-var sListAccountAssignmentsRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentsRequest_PermissionSetArn})
-var sListAccountAssignmentsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAccountAssignmentsRequest_MaxResults})
-var sListAccountAssignmentsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentsRequest_NextToken})
-var sListAccountAssignmentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountAssignmentsResponse, Members: &mListAccountAssignmentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccountAssignmentsResponse})
-var sListAccountAssignmentsResponse_AccountAssignments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountAssignments", ID: &i_AccountAssignmentList, Members: &m_AccountAssignmentList, Type: smithy.ShapeTypeList, Ext: &eListAccountAssignmentsResponse_AccountAssignments})
-var sListAccountAssignmentsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccountAssignmentsResponse_NextToken})
-var sListAccountsForProvisionedPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsForProvisionedPermissionSetRequest, Members: &mListAccountsForProvisionedPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAccountsForProvisionedPermissionSetRequest})
-var sListAccountsForProvisionedPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListAccountsForProvisionedPermissionSetRequest_InstanceArn})
-var sListAccountsForProvisionedPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eListAccountsForProvisionedPermissionSetRequest_PermissionSetArn})
-var sListAccountsForProvisionedPermissionSetRequest_ProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningStatus", ID: &iProvisioningStatus, Members: &mProvisioningStatus, Type: smithy.ShapeTypeEnum, Ext: &eListAccountsForProvisionedPermissionSetRequest_ProvisioningStatus})
-var sListAccountsForProvisionedPermissionSetRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAccountsForProvisionedPermissionSetRequest_MaxResults})
-var sListAccountsForProvisionedPermissionSetRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccountsForProvisionedPermissionSetRequest_NextToken})
-var sListAccountsForProvisionedPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAccountsForProvisionedPermissionSetResponse, Members: &mListAccountsForProvisionedPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAccountsForProvisionedPermissionSetResponse})
-var sListAccountsForProvisionedPermissionSetResponse_AccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountIds", ID: &i_AccountList, Members: &m_AccountList, Type: smithy.ShapeTypeList, Ext: &eListAccountsForProvisionedPermissionSetResponse_AccountIds})
-var sListAccountsForProvisionedPermissionSetResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAccountsForProvisionedPermissionSetResponse_NextToken})
-var sListApplicationAccessScopesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAccessScopesRequest, Members: &mListApplicationAccessScopesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationAccessScopesRequest})
-var sListApplicationAccessScopesRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eListApplicationAccessScopesRequest_ApplicationArn})
-var sListApplicationAccessScopesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListApplicationAccessScopesRequest_MaxResults})
-var sListApplicationAccessScopesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationAccessScopesRequest_NextToken})
-var sListApplicationAccessScopesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAccessScopesResponse, Members: &mListApplicationAccessScopesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationAccessScopesResponse})
-var sListApplicationAccessScopesResponse_Scopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scopes", ID: &i_Scopes, Members: &m_Scopes, Type: smithy.ShapeTypeList, Ext: &eListApplicationAccessScopesResponse_Scopes})
-var sListApplicationAccessScopesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationAccessScopesResponse_NextToken})
-var sListApplicationAssignmentsForPrincipalRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAssignmentsForPrincipalRequest, Members: &mListApplicationAssignmentsForPrincipalRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationAssignmentsForPrincipalRequest})
-var sListApplicationAssignmentsForPrincipalRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListApplicationAssignmentsForPrincipalRequest_InstanceArn})
-var sListApplicationAssignmentsForPrincipalRequest_PrincipalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalId", ID: &i_PrincipalId, Type: smithy.ShapeTypeString, Ext: &eListApplicationAssignmentsForPrincipalRequest_PrincipalId})
-var sListApplicationAssignmentsForPrincipalRequest_PrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrincipalType", ID: &iPrincipalType, Members: &mPrincipalType, Type: smithy.ShapeTypeEnum, Ext: &eListApplicationAssignmentsForPrincipalRequest_PrincipalType})
-var sListApplicationAssignmentsForPrincipalRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iListApplicationAssignmentsFilter, Members: &mListApplicationAssignmentsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationAssignmentsForPrincipalRequest_Filter})
-var sListApplicationAssignmentsForPrincipalRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationAssignmentsForPrincipalRequest_NextToken})
-var sListApplicationAssignmentsForPrincipalRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListApplicationAssignmentsForPrincipalRequest_MaxResults})
-var sListApplicationAssignmentsForPrincipalResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAssignmentsForPrincipalResponse, Members: &mListApplicationAssignmentsForPrincipalResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationAssignmentsForPrincipalResponse})
-var sListApplicationAssignmentsForPrincipalResponse_ApplicationAssignments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationAssignments", ID: &i_ApplicationAssignmentListForPrincipal, Members: &m_ApplicationAssignmentListForPrincipal, Type: smithy.ShapeTypeList, Ext: &eListApplicationAssignmentsForPrincipalResponse_ApplicationAssignments})
-var sListApplicationAssignmentsForPrincipalResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationAssignmentsForPrincipalResponse_NextToken})
-var sListApplicationAssignmentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAssignmentsRequest, Members: &mListApplicationAssignmentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationAssignmentsRequest})
-var sListApplicationAssignmentsRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eListApplicationAssignmentsRequest_ApplicationArn})
-var sListApplicationAssignmentsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListApplicationAssignmentsRequest_MaxResults})
-var sListApplicationAssignmentsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationAssignmentsRequest_NextToken})
-var sListApplicationAssignmentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAssignmentsResponse, Members: &mListApplicationAssignmentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationAssignmentsResponse})
-var sListApplicationAssignmentsResponse_ApplicationAssignments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationAssignments", ID: &i_ApplicationAssignmentsList, Members: &m_ApplicationAssignmentsList, Type: smithy.ShapeTypeList, Ext: &eListApplicationAssignmentsResponse_ApplicationAssignments})
-var sListApplicationAssignmentsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationAssignmentsResponse_NextToken})
-var sListApplicationAuthenticationMethodsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAuthenticationMethodsRequest, Members: &mListApplicationAuthenticationMethodsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationAuthenticationMethodsRequest})
-var sListApplicationAuthenticationMethodsRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eListApplicationAuthenticationMethodsRequest_ApplicationArn})
-var sListApplicationAuthenticationMethodsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationAuthenticationMethodsRequest_NextToken})
-var sListApplicationAuthenticationMethodsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationAuthenticationMethodsResponse, Members: &mListApplicationAuthenticationMethodsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationAuthenticationMethodsResponse})
-var sListApplicationAuthenticationMethodsResponse_AuthenticationMethods = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMethods", ID: &i_AuthenticationMethods, Members: &m_AuthenticationMethods, Type: smithy.ShapeTypeList, Ext: &eListApplicationAuthenticationMethodsResponse_AuthenticationMethods})
-var sListApplicationAuthenticationMethodsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationAuthenticationMethodsResponse_NextToken})
-var sListApplicationGrantsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationGrantsRequest, Members: &mListApplicationGrantsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationGrantsRequest})
-var sListApplicationGrantsRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eListApplicationGrantsRequest_ApplicationArn})
-var sListApplicationGrantsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationGrantsRequest_NextToken})
-var sListApplicationGrantsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationGrantsResponse, Members: &mListApplicationGrantsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationGrantsResponse})
-var sListApplicationGrantsResponse_Grants = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Grants", ID: &i_Grants, Members: &m_Grants, Type: smithy.ShapeTypeList, Ext: &eListApplicationGrantsResponse_Grants})
-var sListApplicationGrantsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationGrantsResponse_NextToken})
-var sListApplicationProvidersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationProvidersRequest, Members: &mListApplicationProvidersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationProvidersRequest})
-var sListApplicationProvidersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListApplicationProvidersRequest_MaxResults})
-var sListApplicationProvidersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationProvidersRequest_NextToken})
-var sListApplicationProvidersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationProvidersResponse, Members: &mListApplicationProvidersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationProvidersResponse})
-var sListApplicationProvidersResponse_ApplicationProviders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationProviders", ID: &i_ApplicationProviderList, Members: &m_ApplicationProviderList, Type: smithy.ShapeTypeList, Ext: &eListApplicationProvidersResponse_ApplicationProviders})
-var sListApplicationProvidersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationProvidersResponse_NextToken})
-var sListApplicationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsRequest, Members: &mListApplicationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsRequest})
-var sListApplicationsRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListApplicationsRequest_InstanceArn})
-var sListApplicationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListApplicationsRequest_MaxResults})
-var sListApplicationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationsRequest_NextToken})
-var sListApplicationsRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iListApplicationsFilter, Members: &mListApplicationsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsRequest_Filter})
-var sListApplicationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsResponse, Members: &mListApplicationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsResponse})
-var sListApplicationsResponse_Applications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Applications", ID: &i_ApplicationList, Members: &m_ApplicationList, Type: smithy.ShapeTypeList, Ext: &eListApplicationsResponse_Applications})
-var sListApplicationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApplicationsResponse_NextToken})
-var sListCustomerManagedPolicyReferencesInPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCustomerManagedPolicyReferencesInPermissionSetRequest, Members: &mListCustomerManagedPolicyReferencesInPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCustomerManagedPolicyReferencesInPermissionSetRequest})
-var sListCustomerManagedPolicyReferencesInPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListCustomerManagedPolicyReferencesInPermissionSetRequest_InstanceArn})
-var sListCustomerManagedPolicyReferencesInPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eListCustomerManagedPolicyReferencesInPermissionSetRequest_PermissionSetArn})
-var sListCustomerManagedPolicyReferencesInPermissionSetRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListCustomerManagedPolicyReferencesInPermissionSetRequest_MaxResults})
-var sListCustomerManagedPolicyReferencesInPermissionSetRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListCustomerManagedPolicyReferencesInPermissionSetRequest_NextToken})
-var sListCustomerManagedPolicyReferencesInPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCustomerManagedPolicyReferencesInPermissionSetResponse, Members: &mListCustomerManagedPolicyReferencesInPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCustomerManagedPolicyReferencesInPermissionSetResponse})
-var sListCustomerManagedPolicyReferencesInPermissionSetResponse_CustomerManagedPolicyReferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerManagedPolicyReferences", ID: &i_CustomerManagedPolicyReferenceList, Members: &m_CustomerManagedPolicyReferenceList, Type: smithy.ShapeTypeList, Ext: &eListCustomerManagedPolicyReferencesInPermissionSetResponse_CustomerManagedPolicyReferences})
-var sListCustomerManagedPolicyReferencesInPermissionSetResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListCustomerManagedPolicyReferencesInPermissionSetResponse_NextToken})
-var sListInstancesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstancesRequest, Members: &mListInstancesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInstancesRequest})
-var sListInstancesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListInstancesRequest_MaxResults})
-var sListInstancesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListInstancesRequest_NextToken})
-var sListInstancesRequest_RegionScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionScope", ID: &iRegionScope, Members: &mRegionScope, Type: smithy.ShapeTypeEnum, Ext: &eListInstancesRequest_RegionScope})
-var sListInstancesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInstancesResponse, Members: &mListInstancesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInstancesResponse})
-var sListInstancesResponse_Instances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Instances", ID: &i_InstanceList, Members: &m_InstanceList, Type: smithy.ShapeTypeList, Ext: &eListInstancesResponse_Instances})
-var sListInstancesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListInstancesResponse_NextToken})
-var sListManagedPoliciesInPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedPoliciesInPermissionSetRequest, Members: &mListManagedPoliciesInPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eListManagedPoliciesInPermissionSetRequest})
-var sListManagedPoliciesInPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListManagedPoliciesInPermissionSetRequest_InstanceArn})
-var sListManagedPoliciesInPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eListManagedPoliciesInPermissionSetRequest_PermissionSetArn})
-var sListManagedPoliciesInPermissionSetRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListManagedPoliciesInPermissionSetRequest_MaxResults})
-var sListManagedPoliciesInPermissionSetRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListManagedPoliciesInPermissionSetRequest_NextToken})
-var sListManagedPoliciesInPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListManagedPoliciesInPermissionSetResponse, Members: &mListManagedPoliciesInPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eListManagedPoliciesInPermissionSetResponse})
-var sListManagedPoliciesInPermissionSetResponse_AttachedManagedPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachedManagedPolicies", ID: &i_AttachedManagedPolicyList, Members: &m_AttachedManagedPolicyList, Type: smithy.ShapeTypeList, Ext: &eListManagedPoliciesInPermissionSetResponse_AttachedManagedPolicies})
-var sListManagedPoliciesInPermissionSetResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListManagedPoliciesInPermissionSetResponse_NextToken})
-var sListPermissionSetProvisioningStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPermissionSetProvisioningStatusRequest, Members: &mListPermissionSetProvisioningStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPermissionSetProvisioningStatusRequest})
-var sListPermissionSetProvisioningStatusRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListPermissionSetProvisioningStatusRequest_InstanceArn})
-var sListPermissionSetProvisioningStatusRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPermissionSetProvisioningStatusRequest_MaxResults})
-var sListPermissionSetProvisioningStatusRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListPermissionSetProvisioningStatusRequest_NextToken})
-var sListPermissionSetProvisioningStatusRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iOperationStatusFilter, Members: &mOperationStatusFilter, Type: smithy.ShapeTypeStructure, Ext: &eListPermissionSetProvisioningStatusRequest_Filter})
-var sListPermissionSetProvisioningStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPermissionSetProvisioningStatusResponse, Members: &mListPermissionSetProvisioningStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPermissionSetProvisioningStatusResponse})
-var sListPermissionSetProvisioningStatusResponse_PermissionSetsProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetsProvisioningStatus", ID: &i_PermissionSetProvisioningStatusList, Members: &m_PermissionSetProvisioningStatusList, Type: smithy.ShapeTypeList, Ext: &eListPermissionSetProvisioningStatusResponse_PermissionSetsProvisioningStatus})
-var sListPermissionSetProvisioningStatusResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListPermissionSetProvisioningStatusResponse_NextToken})
-var sListPermissionSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPermissionSetsRequest, Members: &mListPermissionSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPermissionSetsRequest})
-var sListPermissionSetsRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListPermissionSetsRequest_InstanceArn})
-var sListPermissionSetsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListPermissionSetsRequest_NextToken})
-var sListPermissionSetsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPermissionSetsRequest_MaxResults})
-var sListPermissionSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPermissionSetsResponse, Members: &mListPermissionSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPermissionSetsResponse})
-var sListPermissionSetsResponse_PermissionSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSets", ID: &i_PermissionSetList, Members: &m_PermissionSetList, Type: smithy.ShapeTypeList, Ext: &eListPermissionSetsResponse_PermissionSets})
-var sListPermissionSetsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListPermissionSetsResponse_NextToken})
-var sListPermissionSetsProvisionedToAccountRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPermissionSetsProvisionedToAccountRequest, Members: &mListPermissionSetsProvisionedToAccountRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPermissionSetsProvisionedToAccountRequest})
-var sListPermissionSetsProvisionedToAccountRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListPermissionSetsProvisionedToAccountRequest_InstanceArn})
-var sListPermissionSetsProvisionedToAccountRequest_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eListPermissionSetsProvisionedToAccountRequest_AccountId})
-var sListPermissionSetsProvisionedToAccountRequest_ProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisioningStatus", ID: &iProvisioningStatus, Members: &mProvisioningStatus, Type: smithy.ShapeTypeEnum, Ext: &eListPermissionSetsProvisionedToAccountRequest_ProvisioningStatus})
-var sListPermissionSetsProvisionedToAccountRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPermissionSetsProvisionedToAccountRequest_MaxResults})
-var sListPermissionSetsProvisionedToAccountRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListPermissionSetsProvisionedToAccountRequest_NextToken})
-var sListPermissionSetsProvisionedToAccountResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPermissionSetsProvisionedToAccountResponse, Members: &mListPermissionSetsProvisionedToAccountResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPermissionSetsProvisionedToAccountResponse})
-var sListPermissionSetsProvisionedToAccountResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListPermissionSetsProvisionedToAccountResponse_NextToken})
-var sListPermissionSetsProvisionedToAccountResponse_PermissionSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSets", ID: &i_PermissionSetList, Members: &m_PermissionSetList, Type: smithy.ShapeTypeList, Ext: &eListPermissionSetsProvisionedToAccountResponse_PermissionSets})
-var sListRegionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegionsRequest, Members: &mListRegionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRegionsRequest})
-var sListRegionsRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListRegionsRequest_InstanceArn})
-var sListRegionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRegionsRequest_MaxResults})
-var sListRegionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListRegionsRequest_NextToken})
-var sListRegionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRegionsResponse, Members: &mListRegionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRegionsResponse})
-var sListRegionsResponse_Regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Regions", ID: &i_RegionMetadataList, Members: &m_RegionMetadataList, Type: smithy.ShapeTypeList, Ext: &eListRegionsResponse_Regions})
-var sListRegionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListRegionsResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_InstanceArn})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_NextToken})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListTagsForResourceResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceResponse_NextToken})
-var sListTrustedTokenIssuersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrustedTokenIssuersRequest, Members: &mListTrustedTokenIssuersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTrustedTokenIssuersRequest})
-var sListTrustedTokenIssuersRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eListTrustedTokenIssuersRequest_InstanceArn})
-var sListTrustedTokenIssuersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTrustedTokenIssuersRequest_MaxResults})
-var sListTrustedTokenIssuersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListTrustedTokenIssuersRequest_NextToken})
-var sListTrustedTokenIssuersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTrustedTokenIssuersResponse, Members: &mListTrustedTokenIssuersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTrustedTokenIssuersResponse})
-var sListTrustedTokenIssuersResponse_TrustedTokenIssuers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuers", ID: &i_TrustedTokenIssuerList, Members: &m_TrustedTokenIssuerList, Type: smithy.ShapeTypeList, Ext: &eListTrustedTokenIssuersResponse_TrustedTokenIssuers})
-var sListTrustedTokenIssuersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListTrustedTokenIssuersResponse_NextToken})
-var sProvisionPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisionPermissionSetRequest, Members: &mProvisionPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eProvisionPermissionSetRequest})
-var sProvisionPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eProvisionPermissionSetRequest_InstanceArn})
-var sProvisionPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eProvisionPermissionSetRequest_PermissionSetArn})
-var sProvisionPermissionSetRequest_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetId", ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &eProvisionPermissionSetRequest_TargetId})
-var sProvisionPermissionSetRequest_TargetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetType", ID: &iProvisionTargetType, Members: &mProvisionTargetType, Type: smithy.ShapeTypeEnum, Ext: &eProvisionPermissionSetRequest_TargetType})
-var sProvisionPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisionPermissionSetResponse, Members: &mProvisionPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eProvisionPermissionSetResponse})
-var sProvisionPermissionSetResponse_PermissionSetProvisioningStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetProvisioningStatus", ID: &iPermissionSetProvisioningStatus, Members: &mPermissionSetProvisioningStatus, Type: smithy.ShapeTypeStructure, Ext: &eProvisionPermissionSetResponse_PermissionSetProvisioningStatus})
-var sPutApplicationAccessScopeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutApplicationAccessScopeRequest, Members: &mPutApplicationAccessScopeRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutApplicationAccessScopeRequest})
-var sPutApplicationAccessScopeRequest_Scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Scope", ID: &i_Scope, Type: smithy.ShapeTypeString, Ext: &ePutApplicationAccessScopeRequest_Scope})
-var sPutApplicationAccessScopeRequest_AuthorizedTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizedTargets", ID: &i_ScopeTargets, Members: &m_ScopeTargets, Type: smithy.ShapeTypeList, Ext: &ePutApplicationAccessScopeRequest_AuthorizedTargets})
-var sPutApplicationAccessScopeRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &ePutApplicationAccessScopeRequest_ApplicationArn})
-var sPutApplicationAssignmentConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutApplicationAssignmentConfigurationRequest, Members: &mPutApplicationAssignmentConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutApplicationAssignmentConfigurationRequest})
-var sPutApplicationAssignmentConfigurationRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &ePutApplicationAssignmentConfigurationRequest_ApplicationArn})
-var sPutApplicationAssignmentConfigurationRequest_AssignmentRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssignmentRequired", ID: &i_AssignmentRequired, Type: smithy.ShapeTypeBoolean, Ext: &ePutApplicationAssignmentConfigurationRequest_AssignmentRequired})
-var sPutApplicationAssignmentConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutApplicationAssignmentConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutApplicationAssignmentConfigurationResponse})
-var sPutApplicationAuthenticationMethodRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutApplicationAuthenticationMethodRequest, Members: &mPutApplicationAuthenticationMethodRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutApplicationAuthenticationMethodRequest})
-var sPutApplicationAuthenticationMethodRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &ePutApplicationAuthenticationMethodRequest_ApplicationArn})
-var sPutApplicationAuthenticationMethodRequest_AuthenticationMethodType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMethodType", ID: &iAuthenticationMethodType, Members: &mAuthenticationMethodType, Type: smithy.ShapeTypeEnum, Ext: &ePutApplicationAuthenticationMethodRequest_AuthenticationMethodType})
-var sPutApplicationAuthenticationMethodRequest_AuthenticationMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationMethod", ID: &iAuthenticationMethod, Members: &mAuthenticationMethod, Type: smithy.ShapeTypeUnion, Ext: &ePutApplicationAuthenticationMethodRequest_AuthenticationMethod})
-var sPutApplicationGrantRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutApplicationGrantRequest, Members: &mPutApplicationGrantRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutApplicationGrantRequest})
-var sPutApplicationGrantRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &ePutApplicationGrantRequest_ApplicationArn})
-var sPutApplicationGrantRequest_GrantType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantType", ID: &iGrantType, Members: &mGrantType, Type: smithy.ShapeTypeEnum, Ext: &ePutApplicationGrantRequest_GrantType})
-var sPutApplicationGrantRequest_Grant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Grant", ID: &iGrant, Members: &mGrant, Type: smithy.ShapeTypeUnion, Ext: &ePutApplicationGrantRequest_Grant})
-var sPutApplicationSessionConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutApplicationSessionConfigurationRequest, Members: &mPutApplicationSessionConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutApplicationSessionConfigurationRequest})
-var sPutApplicationSessionConfigurationRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &ePutApplicationSessionConfigurationRequest_ApplicationArn})
-var sPutApplicationSessionConfigurationRequest_UserBackgroundSessionApplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserBackgroundSessionApplicationStatus", ID: &iUserBackgroundSessionApplicationStatus, Members: &mUserBackgroundSessionApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &ePutApplicationSessionConfigurationRequest_UserBackgroundSessionApplicationStatus})
-var sPutApplicationSessionConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutApplicationSessionConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutApplicationSessionConfigurationResponse})
-var sPutInlinePolicyToPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInlinePolicyToPermissionSetRequest, Members: &mPutInlinePolicyToPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutInlinePolicyToPermissionSetRequest})
-var sPutInlinePolicyToPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &ePutInlinePolicyToPermissionSetRequest_InstanceArn})
-var sPutInlinePolicyToPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &ePutInlinePolicyToPermissionSetRequest_PermissionSetArn})
-var sPutInlinePolicyToPermissionSetRequest_InlinePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InlinePolicy", ID: &i_PermissionSetPolicyDocument, Type: smithy.ShapeTypeString, Ext: &ePutInlinePolicyToPermissionSetRequest_InlinePolicy})
-var sPutInlinePolicyToPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutInlinePolicyToPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutInlinePolicyToPermissionSetResponse})
-var sPutPermissionsBoundaryToPermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPermissionsBoundaryToPermissionSetRequest, Members: &mPutPermissionsBoundaryToPermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutPermissionsBoundaryToPermissionSetRequest})
-var sPutPermissionsBoundaryToPermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &ePutPermissionsBoundaryToPermissionSetRequest_InstanceArn})
-var sPutPermissionsBoundaryToPermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &ePutPermissionsBoundaryToPermissionSetRequest_PermissionSetArn})
-var sPutPermissionsBoundaryToPermissionSetRequest_PermissionsBoundary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionsBoundary", ID: &iPermissionsBoundary, Members: &mPermissionsBoundary, Type: smithy.ShapeTypeStructure, Ext: &ePutPermissionsBoundaryToPermissionSetRequest_PermissionsBoundary})
-var sPutPermissionsBoundaryToPermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPermissionsBoundaryToPermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutPermissionsBoundaryToPermissionSetResponse})
-var sRemoveRegionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveRegionRequest, Members: &mRemoveRegionRequest, Type: smithy.ShapeTypeStructure, Ext: &eRemoveRegionRequest})
-var sRemoveRegionRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eRemoveRegionRequest_InstanceArn})
-var sRemoveRegionRequest_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RegionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eRemoveRegionRequest_RegionName})
-var sRemoveRegionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveRegionResponse, Members: &mRemoveRegionResponse, Type: smithy.ShapeTypeStructure, Ext: &eRemoveRegionResponse})
-var sRemoveRegionResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iRegionStatus, Members: &mRegionStatus, Type: smithy.ShapeTypeEnum, Ext: &eRemoveRegionResponse_Status})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_InstanceArn})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_InstanceArn})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplicationRequest, Members: &mUpdateApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest})
-var sUpdateApplicationRequest_ApplicationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationArn", ID: &i_ApplicationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationRequest_ApplicationArn})
-var sUpdateApplicationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ApplicationNameType, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationRequest_Name})
-var sUpdateApplicationRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationRequest_Description})
-var sUpdateApplicationRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iApplicationStatus, Members: &mApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateApplicationRequest_Status})
-var sUpdateApplicationRequest_PortalOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PortalOptions", ID: &iUpdateApplicationPortalOptions, Members: &mUpdateApplicationPortalOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationRequest_PortalOptions})
-var sUpdateApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationResponse})
-var sUpdateInstanceAccessControlAttributeConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstanceAccessControlAttributeConfigurationRequest, Members: &mUpdateInstanceAccessControlAttributeConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceAccessControlAttributeConfigurationRequest})
-var sUpdateInstanceAccessControlAttributeConfigurationRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateInstanceAccessControlAttributeConfigurationRequest_InstanceArn})
-var sUpdateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceAccessControlAttributeConfiguration", ID: &iInstanceAccessControlAttributeConfiguration, Members: &mInstanceAccessControlAttributeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration})
-var sUpdateInstanceAccessControlAttributeConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstanceAccessControlAttributeConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceAccessControlAttributeConfigurationResponse})
-var sUpdateInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstanceRequest, Members: &mUpdateInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceRequest})
-var sUpdateInstanceRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NameType, Type: smithy.ShapeTypeString, Ext: &eUpdateInstanceRequest_Name})
-var sUpdateInstanceRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateInstanceRequest_InstanceArn})
-var sUpdateInstanceRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceRequest_EncryptionConfiguration})
-var sUpdateInstanceRequest_PermissionSetsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetsEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateInstanceRequest_PermissionSetsEnabled})
-var sUpdateInstanceRequest_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iNetworkConfigurationInfo, Members: &mNetworkConfigurationInfo, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceRequest_NetworkConfiguration})
-var sUpdateInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceResponse})
-var sUpdatePermissionSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePermissionSetRequest, Members: &mUpdatePermissionSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePermissionSetRequest})
-var sUpdatePermissionSetRequest_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePermissionSetRequest_InstanceArn})
-var sUpdatePermissionSetRequest_PermissionSetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PermissionSetArn", ID: &i_PermissionSetArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePermissionSetRequest_PermissionSetArn})
-var sUpdatePermissionSetRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_PermissionSetDescription, Type: smithy.ShapeTypeString, Ext: &eUpdatePermissionSetRequest_Description})
-var sUpdatePermissionSetRequest_SessionDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionDuration", ID: &i_Duration, Type: smithy.ShapeTypeString, Ext: &eUpdatePermissionSetRequest_SessionDuration})
-var sUpdatePermissionSetRequest_RelayState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelayState", ID: &i_RelayState, Type: smithy.ShapeTypeString, Ext: &eUpdatePermissionSetRequest_RelayState})
-var sUpdatePermissionSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePermissionSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePermissionSetResponse})
-var sUpdateTrustedTokenIssuerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrustedTokenIssuerRequest, Members: &mUpdateTrustedTokenIssuerRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTrustedTokenIssuerRequest})
-var sUpdateTrustedTokenIssuerRequest_TrustedTokenIssuerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerArn", ID: &i_TrustedTokenIssuerArn, Type: smithy.ShapeTypeString, Ext: &eUpdateTrustedTokenIssuerRequest_TrustedTokenIssuerArn})
-var sUpdateTrustedTokenIssuerRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TrustedTokenIssuerName, Type: smithy.ShapeTypeString, Ext: &eUpdateTrustedTokenIssuerRequest_Name})
-var sUpdateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustedTokenIssuerConfiguration", ID: &iTrustedTokenIssuerUpdateConfiguration, Members: &mTrustedTokenIssuerUpdateConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration})
-var sUpdateTrustedTokenIssuerResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTrustedTokenIssuerResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTrustedTokenIssuerResponse})
-
-var AddRegion = &sAddRegion
-
-var AttachCustomerManagedPolicyReferenceToPermissionSet = &sAttachCustomerManagedPolicyReferenceToPermissionSet
-
-var AttachManagedPolicyToPermissionSet = &sAttachManagedPolicyToPermissionSet
-
-var CreateAccountAssignment = &sCreateAccountAssignment
-
-var CreateApplication = &sCreateApplication
-
-var CreateApplicationAssignment = &sCreateApplicationAssignment
-
-var CreateInstance = &sCreateInstance
-
-var CreateInstanceAccessControlAttributeConfiguration = &sCreateInstanceAccessControlAttributeConfiguration
-
-var CreatePermissionSet = &sCreatePermissionSet
-
-var CreateTrustedTokenIssuer = &sCreateTrustedTokenIssuer
-
-var DeleteAccountAssignment = &sDeleteAccountAssignment
-
-var DeleteApplication = &sDeleteApplication
-
-var DeleteApplicationAccessScope = &sDeleteApplicationAccessScope
-
-var DeleteApplicationAssignment = &sDeleteApplicationAssignment
-
-var DeleteApplicationAuthenticationMethod = &sDeleteApplicationAuthenticationMethod
-
-var DeleteApplicationGrant = &sDeleteApplicationGrant
-
-var DeleteInlinePolicyFromPermissionSet = &sDeleteInlinePolicyFromPermissionSet
-
-var DeleteInstance = &sDeleteInstance
-
-var DeleteInstanceAccessControlAttributeConfiguration = &sDeleteInstanceAccessControlAttributeConfiguration
-
-var DeletePermissionsBoundaryFromPermissionSet = &sDeletePermissionsBoundaryFromPermissionSet
-
-var DeletePermissionSet = &sDeletePermissionSet
-
-var DeleteTrustedTokenIssuer = &sDeleteTrustedTokenIssuer
-
-var DescribeAccountAssignmentCreationStatus = &sDescribeAccountAssignmentCreationStatus
-
-var DescribeAccountAssignmentDeletionStatus = &sDescribeAccountAssignmentDeletionStatus
-
-var DescribeApplication = &sDescribeApplication
-
-var DescribeApplicationAssignment = &sDescribeApplicationAssignment
-
-var DescribeApplicationProvider = &sDescribeApplicationProvider
-
-var DescribeInstance = &sDescribeInstance
-
-var DescribeInstanceAccessControlAttributeConfiguration = &sDescribeInstanceAccessControlAttributeConfiguration
-
-var DescribePermissionSet = &sDescribePermissionSet
-
-var DescribePermissionSetProvisioningStatus = &sDescribePermissionSetProvisioningStatus
-
-var DescribeRegion = &sDescribeRegion
-
-var DescribeTrustedTokenIssuer = &sDescribeTrustedTokenIssuer
-
-var DetachCustomerManagedPolicyReferenceFromPermissionSet = &sDetachCustomerManagedPolicyReferenceFromPermissionSet
-
-var DetachManagedPolicyFromPermissionSet = &sDetachManagedPolicyFromPermissionSet
-
-var GetApplicationAccessScope = &sGetApplicationAccessScope
-
-var GetApplicationAssignmentConfiguration = &sGetApplicationAssignmentConfiguration
-
-var GetApplicationAuthenticationMethod = &sGetApplicationAuthenticationMethod
-
-var GetApplicationGrant = &sGetApplicationGrant
-
-var GetApplicationSessionConfiguration = &sGetApplicationSessionConfiguration
-
-var GetInlinePolicyForPermissionSet = &sGetInlinePolicyForPermissionSet
-
-var GetPermissionsBoundaryForPermissionSet = &sGetPermissionsBoundaryForPermissionSet
-
-var ListAccountAssignmentCreationStatus = &sListAccountAssignmentCreationStatus
-
-var ListAccountAssignmentDeletionStatus = &sListAccountAssignmentDeletionStatus
-
-var ListAccountAssignments = &sListAccountAssignments
-
-var ListAccountAssignmentsForPrincipal = &sListAccountAssignmentsForPrincipal
-
-var ListAccountsForProvisionedPermissionSet = &sListAccountsForProvisionedPermissionSet
-
-var ListApplicationAccessScopes = &sListApplicationAccessScopes
-
-var ListApplicationAssignments = &sListApplicationAssignments
-
-var ListApplicationAssignmentsForPrincipal = &sListApplicationAssignmentsForPrincipal
-
-var ListApplicationAuthenticationMethods = &sListApplicationAuthenticationMethods
-
-var ListApplicationGrants = &sListApplicationGrants
-
-var ListApplicationProviders = &sListApplicationProviders
-
-var ListApplications = &sListApplications
-
-var ListCustomerManagedPolicyReferencesInPermissionSet = &sListCustomerManagedPolicyReferencesInPermissionSet
-
-var ListInstances = &sListInstances
-
-var ListManagedPoliciesInPermissionSet = &sListManagedPoliciesInPermissionSet
-
-var ListPermissionSetProvisioningStatus = &sListPermissionSetProvisioningStatus
-
-var ListPermissionSets = &sListPermissionSets
-
-var ListPermissionSetsProvisionedToAccount = &sListPermissionSetsProvisionedToAccount
-
-var ListRegions = &sListRegions
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTrustedTokenIssuers = &sListTrustedTokenIssuers
-
-var ProvisionPermissionSet = &sProvisionPermissionSet
-
-var PutApplicationAccessScope = &sPutApplicationAccessScope
-
-var PutApplicationAssignmentConfiguration = &sPutApplicationAssignmentConfiguration
-
-var PutApplicationAuthenticationMethod = &sPutApplicationAuthenticationMethod
-
-var PutApplicationGrant = &sPutApplicationGrant
-
-var PutApplicationSessionConfiguration = &sPutApplicationSessionConfiguration
-
-var PutInlinePolicyToPermissionSet = &sPutInlinePolicyToPermissionSet
-
-var PutPermissionsBoundaryToPermissionSet = &sPutPermissionsBoundaryToPermissionSet
-
-var RemoveRegion = &sRemoveRegion
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateApplication = &sUpdateApplication
-
-var UpdateInstance = &sUpdateInstance
-
-var UpdateInstanceAccessControlAttributeConfiguration = &sUpdateInstanceAccessControlAttributeConfiguration
-
-var UpdatePermissionSet = &sUpdatePermissionSet
-
-var UpdateTrustedTokenIssuer = &sUpdateTrustedTokenIssuer
-
-var _SWBExternalService = &s_SWBExternalService
-
-var AccessControlAttribute = &sAccessControlAttribute
-var AccessControlAttribute_Key = &sAccessControlAttribute_Key
-var AccessControlAttribute_Value = &sAccessControlAttribute_Value
-
-var _AccessControlAttributeKey = &s_AccessControlAttributeKey
-
-var _AccessControlAttributeList = &s_AccessControlAttributeList
-var _AccessControlAttributeList_member = &s_AccessControlAttributeList_member
-
-var AccessControlAttributeValue = &sAccessControlAttributeValue
-var AccessControlAttributeValue_Source = &sAccessControlAttributeValue_Source
-
-var _AccessControlAttributeValueSource = &s_AccessControlAttributeValueSource
-
-var _AccessControlAttributeValueSourceList = &s_AccessControlAttributeValueSourceList
-var _AccessControlAttributeValueSourceList_member = &s_AccessControlAttributeValueSourceList_member
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-var AccessDeniedException_Reason = &sAccessDeniedException_Reason
-
-var _AccessDeniedExceptionMessage = &s_AccessDeniedExceptionMessage
-
-var AccessDeniedExceptionReason = &sAccessDeniedExceptionReason
-var AccessDeniedExceptionReason_KMS_ACCESS_DENIED_EXCEPTION = &sAccessDeniedExceptionReason_KMS_ACCESS_DENIED_EXCEPTION
-
-var AccountAssignment = &sAccountAssignment
-var AccountAssignment_AccountId = &sAccountAssignment_AccountId
-var AccountAssignment_PermissionSetArn = &sAccountAssignment_PermissionSetArn
-var AccountAssignment_PrincipalType = &sAccountAssignment_PrincipalType
-var AccountAssignment_PrincipalId = &sAccountAssignment_PrincipalId
-
-var AccountAssignmentForPrincipal = &sAccountAssignmentForPrincipal
-var AccountAssignmentForPrincipal_AccountId = &sAccountAssignmentForPrincipal_AccountId
-var AccountAssignmentForPrincipal_PermissionSetArn = &sAccountAssignmentForPrincipal_PermissionSetArn
-var AccountAssignmentForPrincipal_PrincipalId = &sAccountAssignmentForPrincipal_PrincipalId
-var AccountAssignmentForPrincipal_PrincipalType = &sAccountAssignmentForPrincipal_PrincipalType
-
-var _AccountAssignmentList = &s_AccountAssignmentList
-var _AccountAssignmentList_member = &s_AccountAssignmentList_member
-
-var _AccountAssignmentListForPrincipal = &s_AccountAssignmentListForPrincipal
-var _AccountAssignmentListForPrincipal_member = &s_AccountAssignmentListForPrincipal_member
-
-var AccountAssignmentOperationStatus = &sAccountAssignmentOperationStatus
-var AccountAssignmentOperationStatus_Status = &sAccountAssignmentOperationStatus_Status
-var AccountAssignmentOperationStatus_RequestId = &sAccountAssignmentOperationStatus_RequestId
-var AccountAssignmentOperationStatus_FailureReason = &sAccountAssignmentOperationStatus_FailureReason
-var AccountAssignmentOperationStatus_TargetId = &sAccountAssignmentOperationStatus_TargetId
-var AccountAssignmentOperationStatus_TargetType = &sAccountAssignmentOperationStatus_TargetType
-var AccountAssignmentOperationStatus_PermissionSetArn = &sAccountAssignmentOperationStatus_PermissionSetArn
-var AccountAssignmentOperationStatus_PrincipalType = &sAccountAssignmentOperationStatus_PrincipalType
-var AccountAssignmentOperationStatus_PrincipalId = &sAccountAssignmentOperationStatus_PrincipalId
-var AccountAssignmentOperationStatus_CreatedDate = &sAccountAssignmentOperationStatus_CreatedDate
-
-var _AccountAssignmentOperationStatusList = &s_AccountAssignmentOperationStatusList
-var _AccountAssignmentOperationStatusList_member = &s_AccountAssignmentOperationStatusList_member
-
-var AccountAssignmentOperationStatusMetadata = &sAccountAssignmentOperationStatusMetadata
-var AccountAssignmentOperationStatusMetadata_Status = &sAccountAssignmentOperationStatusMetadata_Status
-var AccountAssignmentOperationStatusMetadata_RequestId = &sAccountAssignmentOperationStatusMetadata_RequestId
-var AccountAssignmentOperationStatusMetadata_CreatedDate = &sAccountAssignmentOperationStatusMetadata_CreatedDate
-
-var _AccountId = &s_AccountId
-
-var _AccountList = &s_AccountList
-var _AccountList_member = &s_AccountList_member
-
-var _ActorPolicyDocument = &s_ActorPolicyDocument
-
-var Application = &sApplication
-var Application_ApplicationArn = &sApplication_ApplicationArn
-var Application_ApplicationProviderArn = &sApplication_ApplicationProviderArn
-var Application_Name = &sApplication_Name
-var Application_ApplicationAccount = &sApplication_ApplicationAccount
-var Application_InstanceArn = &sApplication_InstanceArn
-var Application_IdentityStoreArn = &sApplication_IdentityStoreArn
-var Application_Status = &sApplication_Status
-var Application_PortalOptions = &sApplication_PortalOptions
-var Application_Description = &sApplication_Description
-var Application_CreatedDate = &sApplication_CreatedDate
-var Application_CreatedFrom = &sApplication_CreatedFrom
-
-var _ApplicationArn = &s_ApplicationArn
-
-var _ApplicationArnList = &s_ApplicationArnList
-var _ApplicationArnList_member = &s_ApplicationArnList_member
-
-var ApplicationAssignment = &sApplicationAssignment
-var ApplicationAssignment_ApplicationArn = &sApplicationAssignment_ApplicationArn
-var ApplicationAssignment_PrincipalId = &sApplicationAssignment_PrincipalId
-var ApplicationAssignment_PrincipalType = &sApplicationAssignment_PrincipalType
-
-var ApplicationAssignmentForPrincipal = &sApplicationAssignmentForPrincipal
-var ApplicationAssignmentForPrincipal_ApplicationArn = &sApplicationAssignmentForPrincipal_ApplicationArn
-var ApplicationAssignmentForPrincipal_PrincipalId = &sApplicationAssignmentForPrincipal_PrincipalId
-var ApplicationAssignmentForPrincipal_PrincipalType = &sApplicationAssignmentForPrincipal_PrincipalType
-
-var _ApplicationAssignmentListForPrincipal = &s_ApplicationAssignmentListForPrincipal
-var _ApplicationAssignmentListForPrincipal_member = &s_ApplicationAssignmentListForPrincipal_member
-
-var _ApplicationAssignmentsList = &s_ApplicationAssignmentsList
-var _ApplicationAssignmentsList_member = &s_ApplicationAssignmentsList_member
-
-var _ApplicationList = &s_ApplicationList
-var _ApplicationList_member = &s_ApplicationList_member
-
-var _ApplicationNameType = &s_ApplicationNameType
-
-var ApplicationProvider = &sApplicationProvider
-var ApplicationProvider_ApplicationProviderArn = &sApplicationProvider_ApplicationProviderArn
-var ApplicationProvider_FederationProtocol = &sApplicationProvider_FederationProtocol
-var ApplicationProvider_DisplayData = &sApplicationProvider_DisplayData
-var ApplicationProvider_ResourceServerConfig = &sApplicationProvider_ResourceServerConfig
-
-var _ApplicationProviderArn = &s_ApplicationProviderArn
-
-var _ApplicationProviderList = &s_ApplicationProviderList
-var _ApplicationProviderList_member = &s_ApplicationProviderList_member
-
-var ApplicationStatus = &sApplicationStatus
-var ApplicationStatus_ENABLED = &sApplicationStatus_ENABLED
-var ApplicationStatus_DISABLED = &sApplicationStatus_DISABLED
-
-var _ApplicationUrl = &s_ApplicationUrl
-
-var ApplicationVisibility = &sApplicationVisibility
-var ApplicationVisibility_ENABLED = &sApplicationVisibility_ENABLED
-var ApplicationVisibility_DISABLED = &sApplicationVisibility_DISABLED
-
-var _AssignmentRequired = &s_AssignmentRequired
-
-var AttachedManagedPolicy = &sAttachedManagedPolicy
-var AttachedManagedPolicy_Name = &sAttachedManagedPolicy_Name
-var AttachedManagedPolicy_Arn = &sAttachedManagedPolicy_Arn
-
-var _AttachedManagedPolicyList = &s_AttachedManagedPolicyList
-var _AttachedManagedPolicyList_member = &s_AttachedManagedPolicyList_member
-
-var AuthenticationMethod = &sAuthenticationMethod
-var AuthenticationMethod_Iam = &sAuthenticationMethod_Iam
-
-var AuthenticationMethodItem = &sAuthenticationMethodItem
-var AuthenticationMethodItem_AuthenticationMethodType = &sAuthenticationMethodItem_AuthenticationMethodType
-var AuthenticationMethodItem_AuthenticationMethod = &sAuthenticationMethodItem_AuthenticationMethod
-
-var _AuthenticationMethods = &s_AuthenticationMethods
-var _AuthenticationMethods_member = &s_AuthenticationMethods_member
-
-var AuthenticationMethodType = &sAuthenticationMethodType
-var AuthenticationMethodType_IAM = &sAuthenticationMethodType_IAM
-
-var AuthorizationCodeGrant = &sAuthorizationCodeGrant
-var AuthorizationCodeGrant_RedirectUris = &sAuthorizationCodeGrant_RedirectUris
-
-var AuthorizedTokenIssuer = &sAuthorizedTokenIssuer
-var AuthorizedTokenIssuer_TrustedTokenIssuerArn = &sAuthorizedTokenIssuer_TrustedTokenIssuerArn
-var AuthorizedTokenIssuer_AuthorizedAudiences = &sAuthorizedTokenIssuer_AuthorizedAudiences
-
-var _AuthorizedTokenIssuers = &s_AuthorizedTokenIssuers
-var _AuthorizedTokenIssuers_member = &s_AuthorizedTokenIssuers_member
-
-var _ClaimAttributePath = &s_ClaimAttributePath
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _ConflictExceptionMessage = &s_ConflictExceptionMessage
-
-var CustomerManagedPolicyReference = &sCustomerManagedPolicyReference
-var CustomerManagedPolicyReference_Name = &sCustomerManagedPolicyReference_Name
-var CustomerManagedPolicyReference_Path = &sCustomerManagedPolicyReference_Path
-
-var _CustomerManagedPolicyReferenceList = &s_CustomerManagedPolicyReferenceList
-var _CustomerManagedPolicyReferenceList_member = &s_CustomerManagedPolicyReferenceList_member
-
-var _Date = &s_Date
-
-var _Description = &s_Description
-
-var DisplayData = &sDisplayData
-var DisplayData_DisplayName = &sDisplayData_DisplayName
-var DisplayData_IconUrl = &sDisplayData_IconUrl
-var DisplayData_Description = &sDisplayData_Description
-
-var _Duration = &s_Duration
-
-var EncryptionConfiguration = &sEncryptionConfiguration
-var EncryptionConfiguration_KeyType = &sEncryptionConfiguration_KeyType
-var EncryptionConfiguration_KmsKeyArn = &sEncryptionConfiguration_KmsKeyArn
-
-var EncryptionConfigurationDetails = &sEncryptionConfigurationDetails
-var EncryptionConfigurationDetails_KeyType = &sEncryptionConfigurationDetails_KeyType
-var EncryptionConfigurationDetails_KmsKeyArn = &sEncryptionConfigurationDetails_KmsKeyArn
-var EncryptionConfigurationDetails_EncryptionStatus = &sEncryptionConfigurationDetails_EncryptionStatus
-var EncryptionConfigurationDetails_EncryptionStatusReason = &sEncryptionConfigurationDetails_EncryptionStatusReason
-
-var FederationProtocol = &sFederationProtocol
-var FederationProtocol_SAML = &sFederationProtocol_SAML
-var FederationProtocol_OAUTH = &sFederationProtocol_OAUTH
-
-var _FirstOrThirdPartyApplicationArnType = &s_FirstOrThirdPartyApplicationArnType
-
-var Grant = &sGrant
-var Grant_AuthorizationCode = &sGrant_AuthorizationCode
-var Grant_JwtBearer = &sGrant_JwtBearer
-var Grant_RefreshToken = &sGrant_RefreshToken
-var Grant_TokenExchange = &sGrant_TokenExchange
-
-var GrantItem = &sGrantItem
-var GrantItem_GrantType = &sGrantItem_GrantType
-var GrantItem_Grant = &sGrantItem_Grant
-
-var _Grants = &s_Grants
-var _Grants_member = &s_Grants_member
-
-var GrantType = &sGrantType
-var GrantType_AUTHORIZATION_CODE = &sGrantType_AUTHORIZATION_CODE
-var GrantType_REFRESH_TOKEN = &sGrantType_REFRESH_TOKEN
-var GrantType_JWT_BEARER = &sGrantType_JWT_BEARER
-var GrantType_TOKEN_EXCHANGE = &sGrantType_TOKEN_EXCHANGE
-
-var IamAuthenticationMethod = &sIamAuthenticationMethod
-var IamAuthenticationMethod_ActorPolicy = &sIamAuthenticationMethod_ActorPolicy
-
-var _IconUrl = &s_IconUrl
-
-var _Id = &s_Id
-
-var _IdentityStoreArn = &s_IdentityStoreArn
-
-var InstanceAccessControlAttributeConfiguration = &sInstanceAccessControlAttributeConfiguration
-var InstanceAccessControlAttributeConfiguration_AccessControlAttributes = &sInstanceAccessControlAttributeConfiguration_AccessControlAttributes
-
-var InstanceAccessControlAttributeConfigurationStatus = &sInstanceAccessControlAttributeConfigurationStatus
-var InstanceAccessControlAttributeConfigurationStatus_ENABLED = &sInstanceAccessControlAttributeConfigurationStatus_ENABLED
-var InstanceAccessControlAttributeConfigurationStatus_CREATION_IN_PROGRESS = &sInstanceAccessControlAttributeConfigurationStatus_CREATION_IN_PROGRESS
-var InstanceAccessControlAttributeConfigurationStatus_CREATION_FAILED = &sInstanceAccessControlAttributeConfigurationStatus_CREATION_FAILED
-
-var _InstanceAccessControlAttributeConfigurationStatusReason = &s_InstanceAccessControlAttributeConfigurationStatusReason
-
-var _InstanceArn = &s_InstanceArn
-
-var _InstanceIdentityStoreArn = &s_InstanceIdentityStoreArn
-
-var _InstanceList = &s_InstanceList
-var _InstanceList_member = &s_InstanceList_member
-
-var InstanceMetadata = &sInstanceMetadata
-var InstanceMetadata_InstanceArn = &sInstanceMetadata_InstanceArn
-var InstanceMetadata_IdentityStoreId = &sInstanceMetadata_IdentityStoreId
-var InstanceMetadata_IdentityStoreArn = &sInstanceMetadata_IdentityStoreArn
-var InstanceMetadata_OwnerAccountId = &sInstanceMetadata_OwnerAccountId
-var InstanceMetadata_Name = &sInstanceMetadata_Name
-var InstanceMetadata_CreatedDate = &sInstanceMetadata_CreatedDate
-var InstanceMetadata_Status = &sInstanceMetadata_Status
-var InstanceMetadata_StatusReason = &sInstanceMetadata_StatusReason
-var InstanceMetadata_PrimaryRegion = &sInstanceMetadata_PrimaryRegion
-var InstanceMetadata_Regions = &sInstanceMetadata_Regions
-
-var InstanceStatus = &sInstanceStatus
-var InstanceStatus_CREATE_IN_PROGRESS = &sInstanceStatus_CREATE_IN_PROGRESS
-var InstanceStatus_CREATE_FAILED = &sInstanceStatus_CREATE_FAILED
-var InstanceStatus_DELETE_IN_PROGRESS = &sInstanceStatus_DELETE_IN_PROGRESS
-var InstanceStatus_ACTIVE = &sInstanceStatus_ACTIVE
-
-var _InternalFailureMessage = &s_InternalFailureMessage
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var _IpCidrList = &s_IpCidrList
-var _IpCidrList_member = &s_IpCidrList_member
-
-var _IpCidrType = &s_IpCidrType
-
-var _IsPrimaryRegion = &s_IsPrimaryRegion
-
-var _JMESPath = &s_JMESPath
-
-var JwksRetrievalOption = &sJwksRetrievalOption
-var JwksRetrievalOption_OPEN_ID_DISCOVERY = &sJwksRetrievalOption_OPEN_ID_DISCOVERY
-
-var JwtBearerGrant = &sJwtBearerGrant
-var JwtBearerGrant_AuthorizedTokenIssuers = &sJwtBearerGrant_AuthorizedTokenIssuers
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var KmsKeyStatus = &sKmsKeyStatus
-var KmsKeyStatus_UPDATING = &sKmsKeyStatus_UPDATING
-var KmsKeyStatus_ENABLED = &sKmsKeyStatus_ENABLED
-var KmsKeyStatus_UPDATE_FAILED = &sKmsKeyStatus_UPDATE_FAILED
-
-var KmsKeyType = &sKmsKeyType
-var KmsKeyType_AWS_OWNED_KMS_KEY = &sKmsKeyType_AWS_OWNED_KMS_KEY
-var KmsKeyType_CUSTOMER_MANAGED_KEY = &sKmsKeyType_CUSTOMER_MANAGED_KEY
-
-var ListAccountAssignmentsFilter = &sListAccountAssignmentsFilter
-var ListAccountAssignmentsFilter_AccountId = &sListAccountAssignmentsFilter_AccountId
-
-var ListApplicationAssignmentsFilter = &sListApplicationAssignmentsFilter
-var ListApplicationAssignmentsFilter_ApplicationArn = &sListApplicationAssignmentsFilter_ApplicationArn
-
-var ListApplicationsFilter = &sListApplicationsFilter
-var ListApplicationsFilter_ApplicationAccount = &sListApplicationsFilter_ApplicationAccount
-var ListApplicationsFilter_ApplicationProvider = &sListApplicationsFilter_ApplicationProvider
-
-var _ManagedPolicyArn = &s_ManagedPolicyArn
-
-var _ManagedPolicyName = &s_ManagedPolicyName
-
-var _ManagedPolicyPath = &s_ManagedPolicyPath
-
-var _MaxResults = &s_MaxResults
-
-var _Name = &s_Name
-
-var _NameType = &s_NameType
-
-var NetworkConfigurationInfo = &sNetworkConfigurationInfo
-var NetworkConfigurationInfo_VpceAccessRequired = &sNetworkConfigurationInfo_VpceAccessRequired
-var NetworkConfigurationInfo_RestrictSourceVpcs = &sNetworkConfigurationInfo_RestrictSourceVpcs
-var NetworkConfigurationInfo_AllowSourceIps = &sNetworkConfigurationInfo_AllowSourceIps
-var NetworkConfigurationInfo_ExcludeApplicationArns = &sNetworkConfigurationInfo_ExcludeApplicationArns
-
-var OidcJwtConfiguration = &sOidcJwtConfiguration
-var OidcJwtConfiguration_IssuerUrl = &sOidcJwtConfiguration_IssuerUrl
-var OidcJwtConfiguration_ClaimAttributePath = &sOidcJwtConfiguration_ClaimAttributePath
-var OidcJwtConfiguration_IdentityStoreAttributePath = &sOidcJwtConfiguration_IdentityStoreAttributePath
-var OidcJwtConfiguration_JwksRetrievalOption = &sOidcJwtConfiguration_JwksRetrievalOption
-
-var OidcJwtUpdateConfiguration = &sOidcJwtUpdateConfiguration
-var OidcJwtUpdateConfiguration_ClaimAttributePath = &sOidcJwtUpdateConfiguration_ClaimAttributePath
-var OidcJwtUpdateConfiguration_IdentityStoreAttributePath = &sOidcJwtUpdateConfiguration_IdentityStoreAttributePath
-var OidcJwtUpdateConfiguration_JwksRetrievalOption = &sOidcJwtUpdateConfiguration_JwksRetrievalOption
-
-var OperationStatusFilter = &sOperationStatusFilter
-var OperationStatusFilter_Status = &sOperationStatusFilter_Status
-
-var PermissionsBoundary = &sPermissionsBoundary
-var PermissionsBoundary_CustomerManagedPolicyReference = &sPermissionsBoundary_CustomerManagedPolicyReference
-var PermissionsBoundary_ManagedPolicyArn = &sPermissionsBoundary_ManagedPolicyArn
-
-var PermissionSet = &sPermissionSet
-var PermissionSet_Name = &sPermissionSet_Name
-var PermissionSet_PermissionSetArn = &sPermissionSet_PermissionSetArn
-var PermissionSet_Description = &sPermissionSet_Description
-var PermissionSet_CreatedDate = &sPermissionSet_CreatedDate
-var PermissionSet_SessionDuration = &sPermissionSet_SessionDuration
-var PermissionSet_RelayState = &sPermissionSet_RelayState
-
-var _PermissionSetArn = &s_PermissionSetArn
-
-var _PermissionSetDescription = &s_PermissionSetDescription
-
-var _PermissionSetList = &s_PermissionSetList
-var _PermissionSetList_member = &s_PermissionSetList_member
-
-var _PermissionSetName = &s_PermissionSetName
-
-var _PermissionSetPolicyDocument = &s_PermissionSetPolicyDocument
-
-var PermissionSetProvisioningStatus = &sPermissionSetProvisioningStatus
-var PermissionSetProvisioningStatus_Status = &sPermissionSetProvisioningStatus_Status
-var PermissionSetProvisioningStatus_RequestId = &sPermissionSetProvisioningStatus_RequestId
-var PermissionSetProvisioningStatus_AccountId = &sPermissionSetProvisioningStatus_AccountId
-var PermissionSetProvisioningStatus_PermissionSetArn = &sPermissionSetProvisioningStatus_PermissionSetArn
-var PermissionSetProvisioningStatus_FailureReason = &sPermissionSetProvisioningStatus_FailureReason
-var PermissionSetProvisioningStatus_CreatedDate = &sPermissionSetProvisioningStatus_CreatedDate
-
-var _PermissionSetProvisioningStatusList = &s_PermissionSetProvisioningStatusList
-var _PermissionSetProvisioningStatusList_member = &s_PermissionSetProvisioningStatusList_member
-
-var PermissionSetProvisioningStatusMetadata = &sPermissionSetProvisioningStatusMetadata
-var PermissionSetProvisioningStatusMetadata_Status = &sPermissionSetProvisioningStatusMetadata_Status
-var PermissionSetProvisioningStatusMetadata_RequestId = &sPermissionSetProvisioningStatusMetadata_RequestId
-var PermissionSetProvisioningStatusMetadata_CreatedDate = &sPermissionSetProvisioningStatusMetadata_CreatedDate
-
-var PortalOptions = &sPortalOptions
-var PortalOptions_SignInOptions = &sPortalOptions_SignInOptions
-var PortalOptions_Visibility = &sPortalOptions_Visibility
-
-var _PrincipalId = &s_PrincipalId
-
-var PrincipalType = &sPrincipalType
-var PrincipalType_USER = &sPrincipalType_USER
-var PrincipalType_GROUP = &sPrincipalType_GROUP
-
-var ProvisioningStatus = &sProvisioningStatus
-var ProvisioningStatus_LATEST_PERMISSION_SET_PROVISIONED = &sProvisioningStatus_LATEST_PERMISSION_SET_PROVISIONED
-var ProvisioningStatus_LATEST_PERMISSION_SET_NOT_PROVISIONED = &sProvisioningStatus_LATEST_PERMISSION_SET_NOT_PROVISIONED
-
-var ProvisionTargetType = &sProvisionTargetType
-var ProvisionTargetType_AWS_ACCOUNT = &sProvisionTargetType_AWS_ACCOUNT
-var ProvisionTargetType_ALL_PROVISIONED_ACCOUNTS = &sProvisionTargetType_ALL_PROVISIONED_ACCOUNTS
-
-var _Reason = &s_Reason
-
-var _RedirectUris = &s_RedirectUris
-var _RedirectUris_member = &s_RedirectUris_member
-
-var RefreshTokenGrant = &sRefreshTokenGrant
-
-var RegionMetadata = &sRegionMetadata
-var RegionMetadata_RegionName = &sRegionMetadata_RegionName
-var RegionMetadata_Status = &sRegionMetadata_Status
-var RegionMetadata_AddedDate = &sRegionMetadata_AddedDate
-var RegionMetadata_IsPrimaryRegion = &sRegionMetadata_IsPrimaryRegion
-
-var _RegionMetadataList = &s_RegionMetadataList
-var _RegionMetadataList_member = &s_RegionMetadataList_member
-
-var _RegionName = &s_RegionName
-
-var RegionScope = &sRegionScope
-var RegionScope_CURRENT_REGION = &sRegionScope_CURRENT_REGION
-var RegionScope_ALL_REGIONS = &sRegionScope_ALL_REGIONS
-
-var RegionStatus = &sRegionStatus
-var RegionStatus_ACTIVE = &sRegionStatus_ACTIVE
-var RegionStatus_ADDING = &sRegionStatus_ADDING
-var RegionStatus_REMOVING = &sRegionStatus_REMOVING
-
-var _RelayState = &s_RelayState
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_Reason = &sResourceNotFoundException_Reason
-
-var ResourceNotFoundExceptionReason = &sResourceNotFoundExceptionReason
-var ResourceNotFoundExceptionReason_KMS_NOT_FOUND_EXCEPTION = &sResourceNotFoundExceptionReason_KMS_NOT_FOUND_EXCEPTION
-
-var _ResourceNotFoundMessage = &s_ResourceNotFoundMessage
-
-var ResourceServerConfig = &sResourceServerConfig
-var ResourceServerConfig_Scopes = &sResourceServerConfig_Scopes
-
-var _ResourceServerScope = &s_ResourceServerScope
-
-var ResourceServerScopeDetails = &sResourceServerScopeDetails
-var ResourceServerScopeDetails_LongDescription = &sResourceServerScopeDetails_LongDescription
-var ResourceServerScopeDetails_DetailedTitle = &sResourceServerScopeDetails_DetailedTitle
-
-var _ResourceServerScopes = &s_ResourceServerScopes
-var _ResourceServerScopes_key = &s_ResourceServerScopes_key
-var _ResourceServerScopes_value = &s_ResourceServerScopes_value
-
-var _Scope = &s_Scope
-
-var ScopeDetails = &sScopeDetails
-var ScopeDetails_Scope = &sScopeDetails_Scope
-var ScopeDetails_AuthorizedTargets = &sScopeDetails_AuthorizedTargets
-
-var _Scopes = &s_Scopes
-var _Scopes_member = &s_Scopes_member
-
-var _ScopeTarget = &s_ScopeTarget
-
-var _ScopeTargets = &s_ScopeTargets
-var _ScopeTargets_member = &s_ScopeTargets_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var _ServiceQuotaExceededMessage = &s_ServiceQuotaExceededMessage
-
-var SignInOptions = &sSignInOptions
-var SignInOptions_Origin = &sSignInOptions_Origin
-var SignInOptions_ApplicationUrl = &sSignInOptions_ApplicationUrl
-
-var SignInOrigin = &sSignInOrigin
-var SignInOrigin_IDENTITY_CENTER = &sSignInOrigin_IDENTITY_CENTER
-var SignInOrigin_APPLICATION = &sSignInOrigin_APPLICATION
-
-var StatusValues = &sStatusValues
-var StatusValues_IN_PROGRESS = &sStatusValues_IN_PROGRESS
-var StatusValues_FAILED = &sStatusValues_FAILED
-var StatusValues_SUCCEEDED = &sStatusValues_SUCCEEDED
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TaggableResourceArn = &s_TaggableResourceArn
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _TargetId = &s_TargetId
-
-var TargetType = &sTargetType
-var TargetType_AWS_ACCOUNT = &sTargetType_AWS_ACCOUNT
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-var ThrottlingException_Reason = &sThrottlingException_Reason
-
-var _ThrottlingExceptionMessage = &s_ThrottlingExceptionMessage
-
-var ThrottlingExceptionReason = &sThrottlingExceptionReason
-var ThrottlingExceptionReason_KMS_THROTTLING_EXCEPTION = &sThrottlingExceptionReason_KMS_THROTTLING_EXCEPTION
-
-var _Token = &s_Token
-
-var TokenExchangeGrant = &sTokenExchangeGrant
-
-var _TokenIssuerAudience = &s_TokenIssuerAudience
-
-var _TokenIssuerAudiences = &s_TokenIssuerAudiences
-var _TokenIssuerAudiences_member = &s_TokenIssuerAudiences_member
-
-var _TrustedTokenIssuerArn = &s_TrustedTokenIssuerArn
-
-var TrustedTokenIssuerConfiguration = &sTrustedTokenIssuerConfiguration
-var TrustedTokenIssuerConfiguration_OidcJwtConfiguration = &sTrustedTokenIssuerConfiguration_OidcJwtConfiguration
-
-var _TrustedTokenIssuerList = &s_TrustedTokenIssuerList
-var _TrustedTokenIssuerList_member = &s_TrustedTokenIssuerList_member
-
-var TrustedTokenIssuerMetadata = &sTrustedTokenIssuerMetadata
-var TrustedTokenIssuerMetadata_TrustedTokenIssuerArn = &sTrustedTokenIssuerMetadata_TrustedTokenIssuerArn
-var TrustedTokenIssuerMetadata_Name = &sTrustedTokenIssuerMetadata_Name
-var TrustedTokenIssuerMetadata_TrustedTokenIssuerType = &sTrustedTokenIssuerMetadata_TrustedTokenIssuerType
-
-var _TrustedTokenIssuerName = &s_TrustedTokenIssuerName
-
-var TrustedTokenIssuerType = &sTrustedTokenIssuerType
-var TrustedTokenIssuerType_OIDC_JWT = &sTrustedTokenIssuerType_OIDC_JWT
-
-var TrustedTokenIssuerUpdateConfiguration = &sTrustedTokenIssuerUpdateConfiguration
-var TrustedTokenIssuerUpdateConfiguration_OidcJwtConfiguration = &sTrustedTokenIssuerUpdateConfiguration_OidcJwtConfiguration
-
-var _TrustedTokenIssuerUrl = &s_TrustedTokenIssuerUrl
-
-var UpdateApplicationPortalOptions = &sUpdateApplicationPortalOptions
-var UpdateApplicationPortalOptions_SignInOptions = &sUpdateApplicationPortalOptions_SignInOptions
-
-var _URI = &s_URI
-
-var UserBackgroundSessionApplicationStatus = &sUserBackgroundSessionApplicationStatus
-var UserBackgroundSessionApplicationStatus_ENABLED = &sUserBackgroundSessionApplicationStatus_ENABLED
-var UserBackgroundSessionApplicationStatus_DISABLED = &sUserBackgroundSessionApplicationStatus_DISABLED
-
-var _UUId = &s_UUId
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-
-var _ValidationExceptionMessage = &s_ValidationExceptionMessage
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_KMS_INVALID_KEY_USAGE_EXCEPTION = &sValidationExceptionReason_KMS_INVALID_KEY_USAGE_EXCEPTION
-var ValidationExceptionReason_KMS_INVALID_STATE_EXCEPTION = &sValidationExceptionReason_KMS_INVALID_STATE_EXCEPTION
-var ValidationExceptionReason_KMS_DISABLED_EXCEPTION = &sValidationExceptionReason_KMS_DISABLED_EXCEPTION
-
-var _VpcArn = &s_VpcArn
-
-var _VpcArnList = &s_VpcArnList
-var _VpcArnList_member = &s_VpcArnList_member
-
-var AddRegionRequest = &sAddRegionRequest
-var AddRegionRequest_InstanceArn = &sAddRegionRequest_InstanceArn
-var AddRegionRequest_RegionName = &sAddRegionRequest_RegionName
-
-var AddRegionResponse = &sAddRegionResponse
-var AddRegionResponse_Status = &sAddRegionResponse_Status
-
-var AttachCustomerManagedPolicyReferenceToPermissionSetRequest = &sAttachCustomerManagedPolicyReferenceToPermissionSetRequest
-var AttachCustomerManagedPolicyReferenceToPermissionSetRequest_InstanceArn = &sAttachCustomerManagedPolicyReferenceToPermissionSetRequest_InstanceArn
-var AttachCustomerManagedPolicyReferenceToPermissionSetRequest_PermissionSetArn = &sAttachCustomerManagedPolicyReferenceToPermissionSetRequest_PermissionSetArn
-var AttachCustomerManagedPolicyReferenceToPermissionSetRequest_CustomerManagedPolicyReference = &sAttachCustomerManagedPolicyReferenceToPermissionSetRequest_CustomerManagedPolicyReference
-
-var AttachCustomerManagedPolicyReferenceToPermissionSetResponse = &sAttachCustomerManagedPolicyReferenceToPermissionSetResponse
-
-var AttachManagedPolicyToPermissionSetRequest = &sAttachManagedPolicyToPermissionSetRequest
-var AttachManagedPolicyToPermissionSetRequest_InstanceArn = &sAttachManagedPolicyToPermissionSetRequest_InstanceArn
-var AttachManagedPolicyToPermissionSetRequest_PermissionSetArn = &sAttachManagedPolicyToPermissionSetRequest_PermissionSetArn
-var AttachManagedPolicyToPermissionSetRequest_ManagedPolicyArn = &sAttachManagedPolicyToPermissionSetRequest_ManagedPolicyArn
-
-var AttachManagedPolicyToPermissionSetResponse = &sAttachManagedPolicyToPermissionSetResponse
-
-var CreateAccountAssignmentRequest = &sCreateAccountAssignmentRequest
-var CreateAccountAssignmentRequest_InstanceArn = &sCreateAccountAssignmentRequest_InstanceArn
-var CreateAccountAssignmentRequest_TargetId = &sCreateAccountAssignmentRequest_TargetId
-var CreateAccountAssignmentRequest_TargetType = &sCreateAccountAssignmentRequest_TargetType
-var CreateAccountAssignmentRequest_PermissionSetArn = &sCreateAccountAssignmentRequest_PermissionSetArn
-var CreateAccountAssignmentRequest_PrincipalType = &sCreateAccountAssignmentRequest_PrincipalType
-var CreateAccountAssignmentRequest_PrincipalId = &sCreateAccountAssignmentRequest_PrincipalId
-
-var CreateAccountAssignmentResponse = &sCreateAccountAssignmentResponse
-var CreateAccountAssignmentResponse_AccountAssignmentCreationStatus = &sCreateAccountAssignmentResponse_AccountAssignmentCreationStatus
-
-var CreateApplicationAssignmentRequest = &sCreateApplicationAssignmentRequest
-var CreateApplicationAssignmentRequest_ApplicationArn = &sCreateApplicationAssignmentRequest_ApplicationArn
-var CreateApplicationAssignmentRequest_PrincipalId = &sCreateApplicationAssignmentRequest_PrincipalId
-var CreateApplicationAssignmentRequest_PrincipalType = &sCreateApplicationAssignmentRequest_PrincipalType
-
-var CreateApplicationAssignmentResponse = &sCreateApplicationAssignmentResponse
-
-var CreateApplicationRequest = &sCreateApplicationRequest
-var CreateApplicationRequest_InstanceArn = &sCreateApplicationRequest_InstanceArn
-var CreateApplicationRequest_ApplicationProviderArn = &sCreateApplicationRequest_ApplicationProviderArn
-var CreateApplicationRequest_Name = &sCreateApplicationRequest_Name
-var CreateApplicationRequest_Description = &sCreateApplicationRequest_Description
-var CreateApplicationRequest_PortalOptions = &sCreateApplicationRequest_PortalOptions
-var CreateApplicationRequest_Tags = &sCreateApplicationRequest_Tags
-var CreateApplicationRequest_Status = &sCreateApplicationRequest_Status
-var CreateApplicationRequest_ClientToken = &sCreateApplicationRequest_ClientToken
-
-var CreateApplicationResponse = &sCreateApplicationResponse
-var CreateApplicationResponse_ApplicationArn = &sCreateApplicationResponse_ApplicationArn
-var CreateApplicationResponse_InstanceArn = &sCreateApplicationResponse_InstanceArn
-var CreateApplicationResponse_IdentityStoreArn = &sCreateApplicationResponse_IdentityStoreArn
-
-var CreateInstanceAccessControlAttributeConfigurationRequest = &sCreateInstanceAccessControlAttributeConfigurationRequest
-var CreateInstanceAccessControlAttributeConfigurationRequest_InstanceArn = &sCreateInstanceAccessControlAttributeConfigurationRequest_InstanceArn
-var CreateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration = &sCreateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration
-
-var CreateInstanceAccessControlAttributeConfigurationResponse = &sCreateInstanceAccessControlAttributeConfigurationResponse
-
-var CreateInstanceRequest = &sCreateInstanceRequest
-var CreateInstanceRequest_Name = &sCreateInstanceRequest_Name
-var CreateInstanceRequest_ClientToken = &sCreateInstanceRequest_ClientToken
-var CreateInstanceRequest_Tags = &sCreateInstanceRequest_Tags
-
-var CreateInstanceResponse = &sCreateInstanceResponse
-var CreateInstanceResponse_InstanceArn = &sCreateInstanceResponse_InstanceArn
-
-var CreatePermissionSetRequest = &sCreatePermissionSetRequest
-var CreatePermissionSetRequest_Name = &sCreatePermissionSetRequest_Name
-var CreatePermissionSetRequest_Description = &sCreatePermissionSetRequest_Description
-var CreatePermissionSetRequest_InstanceArn = &sCreatePermissionSetRequest_InstanceArn
-var CreatePermissionSetRequest_SessionDuration = &sCreatePermissionSetRequest_SessionDuration
-var CreatePermissionSetRequest_RelayState = &sCreatePermissionSetRequest_RelayState
-var CreatePermissionSetRequest_Tags = &sCreatePermissionSetRequest_Tags
-
-var CreatePermissionSetResponse = &sCreatePermissionSetResponse
-var CreatePermissionSetResponse_PermissionSet = &sCreatePermissionSetResponse_PermissionSet
-
-var CreateTrustedTokenIssuerRequest = &sCreateTrustedTokenIssuerRequest
-var CreateTrustedTokenIssuerRequest_InstanceArn = &sCreateTrustedTokenIssuerRequest_InstanceArn
-var CreateTrustedTokenIssuerRequest_Name = &sCreateTrustedTokenIssuerRequest_Name
-var CreateTrustedTokenIssuerRequest_TrustedTokenIssuerType = &sCreateTrustedTokenIssuerRequest_TrustedTokenIssuerType
-var CreateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration = &sCreateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration
-var CreateTrustedTokenIssuerRequest_ClientToken = &sCreateTrustedTokenIssuerRequest_ClientToken
-var CreateTrustedTokenIssuerRequest_Tags = &sCreateTrustedTokenIssuerRequest_Tags
-
-var CreateTrustedTokenIssuerResponse = &sCreateTrustedTokenIssuerResponse
-var CreateTrustedTokenIssuerResponse_TrustedTokenIssuerArn = &sCreateTrustedTokenIssuerResponse_TrustedTokenIssuerArn
-
-var DeleteAccountAssignmentRequest = &sDeleteAccountAssignmentRequest
-var DeleteAccountAssignmentRequest_InstanceArn = &sDeleteAccountAssignmentRequest_InstanceArn
-var DeleteAccountAssignmentRequest_TargetId = &sDeleteAccountAssignmentRequest_TargetId
-var DeleteAccountAssignmentRequest_TargetType = &sDeleteAccountAssignmentRequest_TargetType
-var DeleteAccountAssignmentRequest_PermissionSetArn = &sDeleteAccountAssignmentRequest_PermissionSetArn
-var DeleteAccountAssignmentRequest_PrincipalType = &sDeleteAccountAssignmentRequest_PrincipalType
-var DeleteAccountAssignmentRequest_PrincipalId = &sDeleteAccountAssignmentRequest_PrincipalId
-
-var DeleteAccountAssignmentResponse = &sDeleteAccountAssignmentResponse
-var DeleteAccountAssignmentResponse_AccountAssignmentDeletionStatus = &sDeleteAccountAssignmentResponse_AccountAssignmentDeletionStatus
-
-var DeleteApplicationAccessScopeRequest = &sDeleteApplicationAccessScopeRequest
-var DeleteApplicationAccessScopeRequest_ApplicationArn = &sDeleteApplicationAccessScopeRequest_ApplicationArn
-var DeleteApplicationAccessScopeRequest_Scope = &sDeleteApplicationAccessScopeRequest_Scope
-
-var DeleteApplicationAssignmentRequest = &sDeleteApplicationAssignmentRequest
-var DeleteApplicationAssignmentRequest_ApplicationArn = &sDeleteApplicationAssignmentRequest_ApplicationArn
-var DeleteApplicationAssignmentRequest_PrincipalId = &sDeleteApplicationAssignmentRequest_PrincipalId
-var DeleteApplicationAssignmentRequest_PrincipalType = &sDeleteApplicationAssignmentRequest_PrincipalType
-
-var DeleteApplicationAssignmentResponse = &sDeleteApplicationAssignmentResponse
-
-var DeleteApplicationAuthenticationMethodRequest = &sDeleteApplicationAuthenticationMethodRequest
-var DeleteApplicationAuthenticationMethodRequest_ApplicationArn = &sDeleteApplicationAuthenticationMethodRequest_ApplicationArn
-var DeleteApplicationAuthenticationMethodRequest_AuthenticationMethodType = &sDeleteApplicationAuthenticationMethodRequest_AuthenticationMethodType
-
-var DeleteApplicationGrantRequest = &sDeleteApplicationGrantRequest
-var DeleteApplicationGrantRequest_ApplicationArn = &sDeleteApplicationGrantRequest_ApplicationArn
-var DeleteApplicationGrantRequest_GrantType = &sDeleteApplicationGrantRequest_GrantType
-
-var DeleteApplicationRequest = &sDeleteApplicationRequest
-var DeleteApplicationRequest_ApplicationArn = &sDeleteApplicationRequest_ApplicationArn
-
-var DeleteApplicationResponse = &sDeleteApplicationResponse
-
-var DeleteInlinePolicyFromPermissionSetRequest = &sDeleteInlinePolicyFromPermissionSetRequest
-var DeleteInlinePolicyFromPermissionSetRequest_InstanceArn = &sDeleteInlinePolicyFromPermissionSetRequest_InstanceArn
-var DeleteInlinePolicyFromPermissionSetRequest_PermissionSetArn = &sDeleteInlinePolicyFromPermissionSetRequest_PermissionSetArn
-
-var DeleteInlinePolicyFromPermissionSetResponse = &sDeleteInlinePolicyFromPermissionSetResponse
-
-var DeleteInstanceAccessControlAttributeConfigurationRequest = &sDeleteInstanceAccessControlAttributeConfigurationRequest
-var DeleteInstanceAccessControlAttributeConfigurationRequest_InstanceArn = &sDeleteInstanceAccessControlAttributeConfigurationRequest_InstanceArn
-
-var DeleteInstanceAccessControlAttributeConfigurationResponse = &sDeleteInstanceAccessControlAttributeConfigurationResponse
-
-var DeleteInstanceRequest = &sDeleteInstanceRequest
-var DeleteInstanceRequest_InstanceArn = &sDeleteInstanceRequest_InstanceArn
-
-var DeleteInstanceResponse = &sDeleteInstanceResponse
-
-var DeletePermissionsBoundaryFromPermissionSetRequest = &sDeletePermissionsBoundaryFromPermissionSetRequest
-var DeletePermissionsBoundaryFromPermissionSetRequest_InstanceArn = &sDeletePermissionsBoundaryFromPermissionSetRequest_InstanceArn
-var DeletePermissionsBoundaryFromPermissionSetRequest_PermissionSetArn = &sDeletePermissionsBoundaryFromPermissionSetRequest_PermissionSetArn
-
-var DeletePermissionsBoundaryFromPermissionSetResponse = &sDeletePermissionsBoundaryFromPermissionSetResponse
-
-var DeletePermissionSetRequest = &sDeletePermissionSetRequest
-var DeletePermissionSetRequest_InstanceArn = &sDeletePermissionSetRequest_InstanceArn
-var DeletePermissionSetRequest_PermissionSetArn = &sDeletePermissionSetRequest_PermissionSetArn
-
-var DeletePermissionSetResponse = &sDeletePermissionSetResponse
-
-var DeleteTrustedTokenIssuerRequest = &sDeleteTrustedTokenIssuerRequest
-var DeleteTrustedTokenIssuerRequest_TrustedTokenIssuerArn = &sDeleteTrustedTokenIssuerRequest_TrustedTokenIssuerArn
-
-var DeleteTrustedTokenIssuerResponse = &sDeleteTrustedTokenIssuerResponse
-
-var DescribeAccountAssignmentCreationStatusRequest = &sDescribeAccountAssignmentCreationStatusRequest
-var DescribeAccountAssignmentCreationStatusRequest_InstanceArn = &sDescribeAccountAssignmentCreationStatusRequest_InstanceArn
-var DescribeAccountAssignmentCreationStatusRequest_AccountAssignmentCreationRequestId = &sDescribeAccountAssignmentCreationStatusRequest_AccountAssignmentCreationRequestId
-
-var DescribeAccountAssignmentCreationStatusResponse = &sDescribeAccountAssignmentCreationStatusResponse
-var DescribeAccountAssignmentCreationStatusResponse_AccountAssignmentCreationStatus = &sDescribeAccountAssignmentCreationStatusResponse_AccountAssignmentCreationStatus
-
-var DescribeAccountAssignmentDeletionStatusRequest = &sDescribeAccountAssignmentDeletionStatusRequest
-var DescribeAccountAssignmentDeletionStatusRequest_InstanceArn = &sDescribeAccountAssignmentDeletionStatusRequest_InstanceArn
-var DescribeAccountAssignmentDeletionStatusRequest_AccountAssignmentDeletionRequestId = &sDescribeAccountAssignmentDeletionStatusRequest_AccountAssignmentDeletionRequestId
-
-var DescribeAccountAssignmentDeletionStatusResponse = &sDescribeAccountAssignmentDeletionStatusResponse
-var DescribeAccountAssignmentDeletionStatusResponse_AccountAssignmentDeletionStatus = &sDescribeAccountAssignmentDeletionStatusResponse_AccountAssignmentDeletionStatus
-
-var DescribeApplicationAssignmentRequest = &sDescribeApplicationAssignmentRequest
-var DescribeApplicationAssignmentRequest_ApplicationArn = &sDescribeApplicationAssignmentRequest_ApplicationArn
-var DescribeApplicationAssignmentRequest_PrincipalId = &sDescribeApplicationAssignmentRequest_PrincipalId
-var DescribeApplicationAssignmentRequest_PrincipalType = &sDescribeApplicationAssignmentRequest_PrincipalType
-
-var DescribeApplicationAssignmentResponse = &sDescribeApplicationAssignmentResponse
-var DescribeApplicationAssignmentResponse_PrincipalType = &sDescribeApplicationAssignmentResponse_PrincipalType
-var DescribeApplicationAssignmentResponse_PrincipalId = &sDescribeApplicationAssignmentResponse_PrincipalId
-var DescribeApplicationAssignmentResponse_ApplicationArn = &sDescribeApplicationAssignmentResponse_ApplicationArn
-
-var DescribeApplicationRequest = &sDescribeApplicationRequest
-var DescribeApplicationRequest_ApplicationArn = &sDescribeApplicationRequest_ApplicationArn
-
-var DescribeApplicationResponse = &sDescribeApplicationResponse
-var DescribeApplicationResponse_ApplicationArn = &sDescribeApplicationResponse_ApplicationArn
-var DescribeApplicationResponse_ApplicationProviderArn = &sDescribeApplicationResponse_ApplicationProviderArn
-var DescribeApplicationResponse_Name = &sDescribeApplicationResponse_Name
-var DescribeApplicationResponse_ApplicationAccount = &sDescribeApplicationResponse_ApplicationAccount
-var DescribeApplicationResponse_InstanceArn = &sDescribeApplicationResponse_InstanceArn
-var DescribeApplicationResponse_IdentityStoreArn = &sDescribeApplicationResponse_IdentityStoreArn
-var DescribeApplicationResponse_Status = &sDescribeApplicationResponse_Status
-var DescribeApplicationResponse_PortalOptions = &sDescribeApplicationResponse_PortalOptions
-var DescribeApplicationResponse_Description = &sDescribeApplicationResponse_Description
-var DescribeApplicationResponse_CreatedDate = &sDescribeApplicationResponse_CreatedDate
-var DescribeApplicationResponse_CreatedFrom = &sDescribeApplicationResponse_CreatedFrom
-
-var DescribeApplicationProviderRequest = &sDescribeApplicationProviderRequest
-var DescribeApplicationProviderRequest_ApplicationProviderArn = &sDescribeApplicationProviderRequest_ApplicationProviderArn
-
-var DescribeApplicationProviderResponse = &sDescribeApplicationProviderResponse
-var DescribeApplicationProviderResponse_ApplicationProviderArn = &sDescribeApplicationProviderResponse_ApplicationProviderArn
-var DescribeApplicationProviderResponse_FederationProtocol = &sDescribeApplicationProviderResponse_FederationProtocol
-var DescribeApplicationProviderResponse_DisplayData = &sDescribeApplicationProviderResponse_DisplayData
-var DescribeApplicationProviderResponse_ResourceServerConfig = &sDescribeApplicationProviderResponse_ResourceServerConfig
-
-var DescribeInstanceAccessControlAttributeConfigurationRequest = &sDescribeInstanceAccessControlAttributeConfigurationRequest
-var DescribeInstanceAccessControlAttributeConfigurationRequest_InstanceArn = &sDescribeInstanceAccessControlAttributeConfigurationRequest_InstanceArn
-
-var DescribeInstanceAccessControlAttributeConfigurationResponse = &sDescribeInstanceAccessControlAttributeConfigurationResponse
-var DescribeInstanceAccessControlAttributeConfigurationResponse_Status = &sDescribeInstanceAccessControlAttributeConfigurationResponse_Status
-var DescribeInstanceAccessControlAttributeConfigurationResponse_StatusReason = &sDescribeInstanceAccessControlAttributeConfigurationResponse_StatusReason
-var DescribeInstanceAccessControlAttributeConfigurationResponse_InstanceAccessControlAttributeConfiguration = &sDescribeInstanceAccessControlAttributeConfigurationResponse_InstanceAccessControlAttributeConfiguration
-
-var DescribeInstanceRequest = &sDescribeInstanceRequest
-var DescribeInstanceRequest_InstanceArn = &sDescribeInstanceRequest_InstanceArn
-
-var DescribeInstanceResponse = &sDescribeInstanceResponse
-var DescribeInstanceResponse_InstanceArn = &sDescribeInstanceResponse_InstanceArn
-var DescribeInstanceResponse_IdentityStoreId = &sDescribeInstanceResponse_IdentityStoreId
-var DescribeInstanceResponse_IdentityStoreArn = &sDescribeInstanceResponse_IdentityStoreArn
-var DescribeInstanceResponse_OwnerAccountId = &sDescribeInstanceResponse_OwnerAccountId
-var DescribeInstanceResponse_Name = &sDescribeInstanceResponse_Name
-var DescribeInstanceResponse_CreatedDate = &sDescribeInstanceResponse_CreatedDate
-var DescribeInstanceResponse_Status = &sDescribeInstanceResponse_Status
-var DescribeInstanceResponse_StatusReason = &sDescribeInstanceResponse_StatusReason
-var DescribeInstanceResponse_PrimaryRegion = &sDescribeInstanceResponse_PrimaryRegion
-var DescribeInstanceResponse_Regions = &sDescribeInstanceResponse_Regions
-var DescribeInstanceResponse_EncryptionConfigurationDetails = &sDescribeInstanceResponse_EncryptionConfigurationDetails
-var DescribeInstanceResponse_NetworkConfigurationDetails = &sDescribeInstanceResponse_NetworkConfigurationDetails
-var DescribeInstanceResponse_PermissionSetsEnabled = &sDescribeInstanceResponse_PermissionSetsEnabled
-
-var DescribePermissionSetRequest = &sDescribePermissionSetRequest
-var DescribePermissionSetRequest_InstanceArn = &sDescribePermissionSetRequest_InstanceArn
-var DescribePermissionSetRequest_PermissionSetArn = &sDescribePermissionSetRequest_PermissionSetArn
-
-var DescribePermissionSetResponse = &sDescribePermissionSetResponse
-var DescribePermissionSetResponse_PermissionSet = &sDescribePermissionSetResponse_PermissionSet
-
-var DescribePermissionSetProvisioningStatusRequest = &sDescribePermissionSetProvisioningStatusRequest
-var DescribePermissionSetProvisioningStatusRequest_InstanceArn = &sDescribePermissionSetProvisioningStatusRequest_InstanceArn
-var DescribePermissionSetProvisioningStatusRequest_ProvisionPermissionSetRequestId = &sDescribePermissionSetProvisioningStatusRequest_ProvisionPermissionSetRequestId
-
-var DescribePermissionSetProvisioningStatusResponse = &sDescribePermissionSetProvisioningStatusResponse
-var DescribePermissionSetProvisioningStatusResponse_PermissionSetProvisioningStatus = &sDescribePermissionSetProvisioningStatusResponse_PermissionSetProvisioningStatus
-
-var DescribeRegionRequest = &sDescribeRegionRequest
-var DescribeRegionRequest_InstanceArn = &sDescribeRegionRequest_InstanceArn
-var DescribeRegionRequest_RegionName = &sDescribeRegionRequest_RegionName
-
-var DescribeRegionResponse = &sDescribeRegionResponse
-var DescribeRegionResponse_RegionName = &sDescribeRegionResponse_RegionName
-var DescribeRegionResponse_Status = &sDescribeRegionResponse_Status
-var DescribeRegionResponse_AddedDate = &sDescribeRegionResponse_AddedDate
-var DescribeRegionResponse_IsPrimaryRegion = &sDescribeRegionResponse_IsPrimaryRegion
-
-var DescribeTrustedTokenIssuerRequest = &sDescribeTrustedTokenIssuerRequest
-var DescribeTrustedTokenIssuerRequest_TrustedTokenIssuerArn = &sDescribeTrustedTokenIssuerRequest_TrustedTokenIssuerArn
-
-var DescribeTrustedTokenIssuerResponse = &sDescribeTrustedTokenIssuerResponse
-var DescribeTrustedTokenIssuerResponse_TrustedTokenIssuerArn = &sDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerArn
-var DescribeTrustedTokenIssuerResponse_Name = &sDescribeTrustedTokenIssuerResponse_Name
-var DescribeTrustedTokenIssuerResponse_TrustedTokenIssuerType = &sDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerType
-var DescribeTrustedTokenIssuerResponse_TrustedTokenIssuerConfiguration = &sDescribeTrustedTokenIssuerResponse_TrustedTokenIssuerConfiguration
-
-var DetachCustomerManagedPolicyReferenceFromPermissionSetRequest = &sDetachCustomerManagedPolicyReferenceFromPermissionSetRequest
-var DetachCustomerManagedPolicyReferenceFromPermissionSetRequest_InstanceArn = &sDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_InstanceArn
-var DetachCustomerManagedPolicyReferenceFromPermissionSetRequest_PermissionSetArn = &sDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_PermissionSetArn
-var DetachCustomerManagedPolicyReferenceFromPermissionSetRequest_CustomerManagedPolicyReference = &sDetachCustomerManagedPolicyReferenceFromPermissionSetRequest_CustomerManagedPolicyReference
-
-var DetachCustomerManagedPolicyReferenceFromPermissionSetResponse = &sDetachCustomerManagedPolicyReferenceFromPermissionSetResponse
-
-var DetachManagedPolicyFromPermissionSetRequest = &sDetachManagedPolicyFromPermissionSetRequest
-var DetachManagedPolicyFromPermissionSetRequest_InstanceArn = &sDetachManagedPolicyFromPermissionSetRequest_InstanceArn
-var DetachManagedPolicyFromPermissionSetRequest_PermissionSetArn = &sDetachManagedPolicyFromPermissionSetRequest_PermissionSetArn
-var DetachManagedPolicyFromPermissionSetRequest_ManagedPolicyArn = &sDetachManagedPolicyFromPermissionSetRequest_ManagedPolicyArn
-
-var DetachManagedPolicyFromPermissionSetResponse = &sDetachManagedPolicyFromPermissionSetResponse
-
-var GetApplicationAccessScopeRequest = &sGetApplicationAccessScopeRequest
-var GetApplicationAccessScopeRequest_ApplicationArn = &sGetApplicationAccessScopeRequest_ApplicationArn
-var GetApplicationAccessScopeRequest_Scope = &sGetApplicationAccessScopeRequest_Scope
-
-var GetApplicationAccessScopeResponse = &sGetApplicationAccessScopeResponse
-var GetApplicationAccessScopeResponse_Scope = &sGetApplicationAccessScopeResponse_Scope
-var GetApplicationAccessScopeResponse_AuthorizedTargets = &sGetApplicationAccessScopeResponse_AuthorizedTargets
-
-var GetApplicationAssignmentConfigurationRequest = &sGetApplicationAssignmentConfigurationRequest
-var GetApplicationAssignmentConfigurationRequest_ApplicationArn = &sGetApplicationAssignmentConfigurationRequest_ApplicationArn
-
-var GetApplicationAssignmentConfigurationResponse = &sGetApplicationAssignmentConfigurationResponse
-var GetApplicationAssignmentConfigurationResponse_AssignmentRequired = &sGetApplicationAssignmentConfigurationResponse_AssignmentRequired
-
-var GetApplicationAuthenticationMethodRequest = &sGetApplicationAuthenticationMethodRequest
-var GetApplicationAuthenticationMethodRequest_ApplicationArn = &sGetApplicationAuthenticationMethodRequest_ApplicationArn
-var GetApplicationAuthenticationMethodRequest_AuthenticationMethodType = &sGetApplicationAuthenticationMethodRequest_AuthenticationMethodType
-
-var GetApplicationAuthenticationMethodResponse = &sGetApplicationAuthenticationMethodResponse
-var GetApplicationAuthenticationMethodResponse_AuthenticationMethod = &sGetApplicationAuthenticationMethodResponse_AuthenticationMethod
-
-var GetApplicationGrantRequest = &sGetApplicationGrantRequest
-var GetApplicationGrantRequest_ApplicationArn = &sGetApplicationGrantRequest_ApplicationArn
-var GetApplicationGrantRequest_GrantType = &sGetApplicationGrantRequest_GrantType
-
-var GetApplicationGrantResponse = &sGetApplicationGrantResponse
-var GetApplicationGrantResponse_Grant = &sGetApplicationGrantResponse_Grant
-
-var GetApplicationSessionConfigurationRequest = &sGetApplicationSessionConfigurationRequest
-var GetApplicationSessionConfigurationRequest_ApplicationArn = &sGetApplicationSessionConfigurationRequest_ApplicationArn
-
-var GetApplicationSessionConfigurationResponse = &sGetApplicationSessionConfigurationResponse
-var GetApplicationSessionConfigurationResponse_UserBackgroundSessionApplicationStatus = &sGetApplicationSessionConfigurationResponse_UserBackgroundSessionApplicationStatus
-
-var GetInlinePolicyForPermissionSetRequest = &sGetInlinePolicyForPermissionSetRequest
-var GetInlinePolicyForPermissionSetRequest_InstanceArn = &sGetInlinePolicyForPermissionSetRequest_InstanceArn
-var GetInlinePolicyForPermissionSetRequest_PermissionSetArn = &sGetInlinePolicyForPermissionSetRequest_PermissionSetArn
-
-var GetInlinePolicyForPermissionSetResponse = &sGetInlinePolicyForPermissionSetResponse
-var GetInlinePolicyForPermissionSetResponse_InlinePolicy = &sGetInlinePolicyForPermissionSetResponse_InlinePolicy
-
-var GetPermissionsBoundaryForPermissionSetRequest = &sGetPermissionsBoundaryForPermissionSetRequest
-var GetPermissionsBoundaryForPermissionSetRequest_InstanceArn = &sGetPermissionsBoundaryForPermissionSetRequest_InstanceArn
-var GetPermissionsBoundaryForPermissionSetRequest_PermissionSetArn = &sGetPermissionsBoundaryForPermissionSetRequest_PermissionSetArn
-
-var GetPermissionsBoundaryForPermissionSetResponse = &sGetPermissionsBoundaryForPermissionSetResponse
-var GetPermissionsBoundaryForPermissionSetResponse_PermissionsBoundary = &sGetPermissionsBoundaryForPermissionSetResponse_PermissionsBoundary
-
-var ListAccountAssignmentCreationStatusRequest = &sListAccountAssignmentCreationStatusRequest
-var ListAccountAssignmentCreationStatusRequest_InstanceArn = &sListAccountAssignmentCreationStatusRequest_InstanceArn
-var ListAccountAssignmentCreationStatusRequest_MaxResults = &sListAccountAssignmentCreationStatusRequest_MaxResults
-var ListAccountAssignmentCreationStatusRequest_NextToken = &sListAccountAssignmentCreationStatusRequest_NextToken
-var ListAccountAssignmentCreationStatusRequest_Filter = &sListAccountAssignmentCreationStatusRequest_Filter
-
-var ListAccountAssignmentCreationStatusResponse = &sListAccountAssignmentCreationStatusResponse
-var ListAccountAssignmentCreationStatusResponse_AccountAssignmentsCreationStatus = &sListAccountAssignmentCreationStatusResponse_AccountAssignmentsCreationStatus
-var ListAccountAssignmentCreationStatusResponse_NextToken = &sListAccountAssignmentCreationStatusResponse_NextToken
-
-var ListAccountAssignmentDeletionStatusRequest = &sListAccountAssignmentDeletionStatusRequest
-var ListAccountAssignmentDeletionStatusRequest_InstanceArn = &sListAccountAssignmentDeletionStatusRequest_InstanceArn
-var ListAccountAssignmentDeletionStatusRequest_MaxResults = &sListAccountAssignmentDeletionStatusRequest_MaxResults
-var ListAccountAssignmentDeletionStatusRequest_NextToken = &sListAccountAssignmentDeletionStatusRequest_NextToken
-var ListAccountAssignmentDeletionStatusRequest_Filter = &sListAccountAssignmentDeletionStatusRequest_Filter
-
-var ListAccountAssignmentDeletionStatusResponse = &sListAccountAssignmentDeletionStatusResponse
-var ListAccountAssignmentDeletionStatusResponse_AccountAssignmentsDeletionStatus = &sListAccountAssignmentDeletionStatusResponse_AccountAssignmentsDeletionStatus
-var ListAccountAssignmentDeletionStatusResponse_NextToken = &sListAccountAssignmentDeletionStatusResponse_NextToken
-
-var ListAccountAssignmentsForPrincipalRequest = &sListAccountAssignmentsForPrincipalRequest
-var ListAccountAssignmentsForPrincipalRequest_InstanceArn = &sListAccountAssignmentsForPrincipalRequest_InstanceArn
-var ListAccountAssignmentsForPrincipalRequest_PrincipalId = &sListAccountAssignmentsForPrincipalRequest_PrincipalId
-var ListAccountAssignmentsForPrincipalRequest_PrincipalType = &sListAccountAssignmentsForPrincipalRequest_PrincipalType
-var ListAccountAssignmentsForPrincipalRequest_Filter = &sListAccountAssignmentsForPrincipalRequest_Filter
-var ListAccountAssignmentsForPrincipalRequest_NextToken = &sListAccountAssignmentsForPrincipalRequest_NextToken
-var ListAccountAssignmentsForPrincipalRequest_MaxResults = &sListAccountAssignmentsForPrincipalRequest_MaxResults
-
-var ListAccountAssignmentsForPrincipalResponse = &sListAccountAssignmentsForPrincipalResponse
-var ListAccountAssignmentsForPrincipalResponse_AccountAssignments = &sListAccountAssignmentsForPrincipalResponse_AccountAssignments
-var ListAccountAssignmentsForPrincipalResponse_NextToken = &sListAccountAssignmentsForPrincipalResponse_NextToken
-
-var ListAccountAssignmentsRequest = &sListAccountAssignmentsRequest
-var ListAccountAssignmentsRequest_InstanceArn = &sListAccountAssignmentsRequest_InstanceArn
-var ListAccountAssignmentsRequest_AccountId = &sListAccountAssignmentsRequest_AccountId
-var ListAccountAssignmentsRequest_PermissionSetArn = &sListAccountAssignmentsRequest_PermissionSetArn
-var ListAccountAssignmentsRequest_MaxResults = &sListAccountAssignmentsRequest_MaxResults
-var ListAccountAssignmentsRequest_NextToken = &sListAccountAssignmentsRequest_NextToken
-
-var ListAccountAssignmentsResponse = &sListAccountAssignmentsResponse
-var ListAccountAssignmentsResponse_AccountAssignments = &sListAccountAssignmentsResponse_AccountAssignments
-var ListAccountAssignmentsResponse_NextToken = &sListAccountAssignmentsResponse_NextToken
-
-var ListAccountsForProvisionedPermissionSetRequest = &sListAccountsForProvisionedPermissionSetRequest
-var ListAccountsForProvisionedPermissionSetRequest_InstanceArn = &sListAccountsForProvisionedPermissionSetRequest_InstanceArn
-var ListAccountsForProvisionedPermissionSetRequest_PermissionSetArn = &sListAccountsForProvisionedPermissionSetRequest_PermissionSetArn
-var ListAccountsForProvisionedPermissionSetRequest_ProvisioningStatus = &sListAccountsForProvisionedPermissionSetRequest_ProvisioningStatus
-var ListAccountsForProvisionedPermissionSetRequest_MaxResults = &sListAccountsForProvisionedPermissionSetRequest_MaxResults
-var ListAccountsForProvisionedPermissionSetRequest_NextToken = &sListAccountsForProvisionedPermissionSetRequest_NextToken
-
-var ListAccountsForProvisionedPermissionSetResponse = &sListAccountsForProvisionedPermissionSetResponse
-var ListAccountsForProvisionedPermissionSetResponse_AccountIds = &sListAccountsForProvisionedPermissionSetResponse_AccountIds
-var ListAccountsForProvisionedPermissionSetResponse_NextToken = &sListAccountsForProvisionedPermissionSetResponse_NextToken
-
-var ListApplicationAccessScopesRequest = &sListApplicationAccessScopesRequest
-var ListApplicationAccessScopesRequest_ApplicationArn = &sListApplicationAccessScopesRequest_ApplicationArn
-var ListApplicationAccessScopesRequest_MaxResults = &sListApplicationAccessScopesRequest_MaxResults
-var ListApplicationAccessScopesRequest_NextToken = &sListApplicationAccessScopesRequest_NextToken
-
-var ListApplicationAccessScopesResponse = &sListApplicationAccessScopesResponse
-var ListApplicationAccessScopesResponse_Scopes = &sListApplicationAccessScopesResponse_Scopes
-var ListApplicationAccessScopesResponse_NextToken = &sListApplicationAccessScopesResponse_NextToken
-
-var ListApplicationAssignmentsForPrincipalRequest = &sListApplicationAssignmentsForPrincipalRequest
-var ListApplicationAssignmentsForPrincipalRequest_InstanceArn = &sListApplicationAssignmentsForPrincipalRequest_InstanceArn
-var ListApplicationAssignmentsForPrincipalRequest_PrincipalId = &sListApplicationAssignmentsForPrincipalRequest_PrincipalId
-var ListApplicationAssignmentsForPrincipalRequest_PrincipalType = &sListApplicationAssignmentsForPrincipalRequest_PrincipalType
-var ListApplicationAssignmentsForPrincipalRequest_Filter = &sListApplicationAssignmentsForPrincipalRequest_Filter
-var ListApplicationAssignmentsForPrincipalRequest_NextToken = &sListApplicationAssignmentsForPrincipalRequest_NextToken
-var ListApplicationAssignmentsForPrincipalRequest_MaxResults = &sListApplicationAssignmentsForPrincipalRequest_MaxResults
-
-var ListApplicationAssignmentsForPrincipalResponse = &sListApplicationAssignmentsForPrincipalResponse
-var ListApplicationAssignmentsForPrincipalResponse_ApplicationAssignments = &sListApplicationAssignmentsForPrincipalResponse_ApplicationAssignments
-var ListApplicationAssignmentsForPrincipalResponse_NextToken = &sListApplicationAssignmentsForPrincipalResponse_NextToken
-
-var ListApplicationAssignmentsRequest = &sListApplicationAssignmentsRequest
-var ListApplicationAssignmentsRequest_ApplicationArn = &sListApplicationAssignmentsRequest_ApplicationArn
-var ListApplicationAssignmentsRequest_MaxResults = &sListApplicationAssignmentsRequest_MaxResults
-var ListApplicationAssignmentsRequest_NextToken = &sListApplicationAssignmentsRequest_NextToken
-
-var ListApplicationAssignmentsResponse = &sListApplicationAssignmentsResponse
-var ListApplicationAssignmentsResponse_ApplicationAssignments = &sListApplicationAssignmentsResponse_ApplicationAssignments
-var ListApplicationAssignmentsResponse_NextToken = &sListApplicationAssignmentsResponse_NextToken
-
-var ListApplicationAuthenticationMethodsRequest = &sListApplicationAuthenticationMethodsRequest
-var ListApplicationAuthenticationMethodsRequest_ApplicationArn = &sListApplicationAuthenticationMethodsRequest_ApplicationArn
-var ListApplicationAuthenticationMethodsRequest_NextToken = &sListApplicationAuthenticationMethodsRequest_NextToken
-
-var ListApplicationAuthenticationMethodsResponse = &sListApplicationAuthenticationMethodsResponse
-var ListApplicationAuthenticationMethodsResponse_AuthenticationMethods = &sListApplicationAuthenticationMethodsResponse_AuthenticationMethods
-var ListApplicationAuthenticationMethodsResponse_NextToken = &sListApplicationAuthenticationMethodsResponse_NextToken
-
-var ListApplicationGrantsRequest = &sListApplicationGrantsRequest
-var ListApplicationGrantsRequest_ApplicationArn = &sListApplicationGrantsRequest_ApplicationArn
-var ListApplicationGrantsRequest_NextToken = &sListApplicationGrantsRequest_NextToken
-
-var ListApplicationGrantsResponse = &sListApplicationGrantsResponse
-var ListApplicationGrantsResponse_Grants = &sListApplicationGrantsResponse_Grants
-var ListApplicationGrantsResponse_NextToken = &sListApplicationGrantsResponse_NextToken
-
-var ListApplicationProvidersRequest = &sListApplicationProvidersRequest
-var ListApplicationProvidersRequest_MaxResults = &sListApplicationProvidersRequest_MaxResults
-var ListApplicationProvidersRequest_NextToken = &sListApplicationProvidersRequest_NextToken
-
-var ListApplicationProvidersResponse = &sListApplicationProvidersResponse
-var ListApplicationProvidersResponse_ApplicationProviders = &sListApplicationProvidersResponse_ApplicationProviders
-var ListApplicationProvidersResponse_NextToken = &sListApplicationProvidersResponse_NextToken
-
-var ListApplicationsRequest = &sListApplicationsRequest
-var ListApplicationsRequest_InstanceArn = &sListApplicationsRequest_InstanceArn
-var ListApplicationsRequest_MaxResults = &sListApplicationsRequest_MaxResults
-var ListApplicationsRequest_NextToken = &sListApplicationsRequest_NextToken
-var ListApplicationsRequest_Filter = &sListApplicationsRequest_Filter
-
-var ListApplicationsResponse = &sListApplicationsResponse
-var ListApplicationsResponse_Applications = &sListApplicationsResponse_Applications
-var ListApplicationsResponse_NextToken = &sListApplicationsResponse_NextToken
-
-var ListCustomerManagedPolicyReferencesInPermissionSetRequest = &sListCustomerManagedPolicyReferencesInPermissionSetRequest
-var ListCustomerManagedPolicyReferencesInPermissionSetRequest_InstanceArn = &sListCustomerManagedPolicyReferencesInPermissionSetRequest_InstanceArn
-var ListCustomerManagedPolicyReferencesInPermissionSetRequest_PermissionSetArn = &sListCustomerManagedPolicyReferencesInPermissionSetRequest_PermissionSetArn
-var ListCustomerManagedPolicyReferencesInPermissionSetRequest_MaxResults = &sListCustomerManagedPolicyReferencesInPermissionSetRequest_MaxResults
-var ListCustomerManagedPolicyReferencesInPermissionSetRequest_NextToken = &sListCustomerManagedPolicyReferencesInPermissionSetRequest_NextToken
-
-var ListCustomerManagedPolicyReferencesInPermissionSetResponse = &sListCustomerManagedPolicyReferencesInPermissionSetResponse
-var ListCustomerManagedPolicyReferencesInPermissionSetResponse_CustomerManagedPolicyReferences = &sListCustomerManagedPolicyReferencesInPermissionSetResponse_CustomerManagedPolicyReferences
-var ListCustomerManagedPolicyReferencesInPermissionSetResponse_NextToken = &sListCustomerManagedPolicyReferencesInPermissionSetResponse_NextToken
-
-var ListInstancesRequest = &sListInstancesRequest
-var ListInstancesRequest_MaxResults = &sListInstancesRequest_MaxResults
-var ListInstancesRequest_NextToken = &sListInstancesRequest_NextToken
-var ListInstancesRequest_RegionScope = &sListInstancesRequest_RegionScope
-
-var ListInstancesResponse = &sListInstancesResponse
-var ListInstancesResponse_Instances = &sListInstancesResponse_Instances
-var ListInstancesResponse_NextToken = &sListInstancesResponse_NextToken
-
-var ListManagedPoliciesInPermissionSetRequest = &sListManagedPoliciesInPermissionSetRequest
-var ListManagedPoliciesInPermissionSetRequest_InstanceArn = &sListManagedPoliciesInPermissionSetRequest_InstanceArn
-var ListManagedPoliciesInPermissionSetRequest_PermissionSetArn = &sListManagedPoliciesInPermissionSetRequest_PermissionSetArn
-var ListManagedPoliciesInPermissionSetRequest_MaxResults = &sListManagedPoliciesInPermissionSetRequest_MaxResults
-var ListManagedPoliciesInPermissionSetRequest_NextToken = &sListManagedPoliciesInPermissionSetRequest_NextToken
-
-var ListManagedPoliciesInPermissionSetResponse = &sListManagedPoliciesInPermissionSetResponse
-var ListManagedPoliciesInPermissionSetResponse_AttachedManagedPolicies = &sListManagedPoliciesInPermissionSetResponse_AttachedManagedPolicies
-var ListManagedPoliciesInPermissionSetResponse_NextToken = &sListManagedPoliciesInPermissionSetResponse_NextToken
-
-var ListPermissionSetProvisioningStatusRequest = &sListPermissionSetProvisioningStatusRequest
-var ListPermissionSetProvisioningStatusRequest_InstanceArn = &sListPermissionSetProvisioningStatusRequest_InstanceArn
-var ListPermissionSetProvisioningStatusRequest_MaxResults = &sListPermissionSetProvisioningStatusRequest_MaxResults
-var ListPermissionSetProvisioningStatusRequest_NextToken = &sListPermissionSetProvisioningStatusRequest_NextToken
-var ListPermissionSetProvisioningStatusRequest_Filter = &sListPermissionSetProvisioningStatusRequest_Filter
-
-var ListPermissionSetProvisioningStatusResponse = &sListPermissionSetProvisioningStatusResponse
-var ListPermissionSetProvisioningStatusResponse_PermissionSetsProvisioningStatus = &sListPermissionSetProvisioningStatusResponse_PermissionSetsProvisioningStatus
-var ListPermissionSetProvisioningStatusResponse_NextToken = &sListPermissionSetProvisioningStatusResponse_NextToken
-
-var ListPermissionSetsRequest = &sListPermissionSetsRequest
-var ListPermissionSetsRequest_InstanceArn = &sListPermissionSetsRequest_InstanceArn
-var ListPermissionSetsRequest_NextToken = &sListPermissionSetsRequest_NextToken
-var ListPermissionSetsRequest_MaxResults = &sListPermissionSetsRequest_MaxResults
-
-var ListPermissionSetsResponse = &sListPermissionSetsResponse
-var ListPermissionSetsResponse_PermissionSets = &sListPermissionSetsResponse_PermissionSets
-var ListPermissionSetsResponse_NextToken = &sListPermissionSetsResponse_NextToken
-
-var ListPermissionSetsProvisionedToAccountRequest = &sListPermissionSetsProvisionedToAccountRequest
-var ListPermissionSetsProvisionedToAccountRequest_InstanceArn = &sListPermissionSetsProvisionedToAccountRequest_InstanceArn
-var ListPermissionSetsProvisionedToAccountRequest_AccountId = &sListPermissionSetsProvisionedToAccountRequest_AccountId
-var ListPermissionSetsProvisionedToAccountRequest_ProvisioningStatus = &sListPermissionSetsProvisionedToAccountRequest_ProvisioningStatus
-var ListPermissionSetsProvisionedToAccountRequest_MaxResults = &sListPermissionSetsProvisionedToAccountRequest_MaxResults
-var ListPermissionSetsProvisionedToAccountRequest_NextToken = &sListPermissionSetsProvisionedToAccountRequest_NextToken
-
-var ListPermissionSetsProvisionedToAccountResponse = &sListPermissionSetsProvisionedToAccountResponse
-var ListPermissionSetsProvisionedToAccountResponse_NextToken = &sListPermissionSetsProvisionedToAccountResponse_NextToken
-var ListPermissionSetsProvisionedToAccountResponse_PermissionSets = &sListPermissionSetsProvisionedToAccountResponse_PermissionSets
-
-var ListRegionsRequest = &sListRegionsRequest
-var ListRegionsRequest_InstanceArn = &sListRegionsRequest_InstanceArn
-var ListRegionsRequest_MaxResults = &sListRegionsRequest_MaxResults
-var ListRegionsRequest_NextToken = &sListRegionsRequest_NextToken
-
-var ListRegionsResponse = &sListRegionsResponse
-var ListRegionsResponse_Regions = &sListRegionsResponse_Regions
-var ListRegionsResponse_NextToken = &sListRegionsResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_InstanceArn = &sListTagsForResourceRequest_InstanceArn
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-var ListTagsForResourceRequest_NextToken = &sListTagsForResourceRequest_NextToken
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-var ListTagsForResourceResponse_NextToken = &sListTagsForResourceResponse_NextToken
-
-var ListTrustedTokenIssuersRequest = &sListTrustedTokenIssuersRequest
-var ListTrustedTokenIssuersRequest_InstanceArn = &sListTrustedTokenIssuersRequest_InstanceArn
-var ListTrustedTokenIssuersRequest_MaxResults = &sListTrustedTokenIssuersRequest_MaxResults
-var ListTrustedTokenIssuersRequest_NextToken = &sListTrustedTokenIssuersRequest_NextToken
-
-var ListTrustedTokenIssuersResponse = &sListTrustedTokenIssuersResponse
-var ListTrustedTokenIssuersResponse_TrustedTokenIssuers = &sListTrustedTokenIssuersResponse_TrustedTokenIssuers
-var ListTrustedTokenIssuersResponse_NextToken = &sListTrustedTokenIssuersResponse_NextToken
-
-var ProvisionPermissionSetRequest = &sProvisionPermissionSetRequest
-var ProvisionPermissionSetRequest_InstanceArn = &sProvisionPermissionSetRequest_InstanceArn
-var ProvisionPermissionSetRequest_PermissionSetArn = &sProvisionPermissionSetRequest_PermissionSetArn
-var ProvisionPermissionSetRequest_TargetId = &sProvisionPermissionSetRequest_TargetId
-var ProvisionPermissionSetRequest_TargetType = &sProvisionPermissionSetRequest_TargetType
-
-var ProvisionPermissionSetResponse = &sProvisionPermissionSetResponse
-var ProvisionPermissionSetResponse_PermissionSetProvisioningStatus = &sProvisionPermissionSetResponse_PermissionSetProvisioningStatus
-
-var PutApplicationAccessScopeRequest = &sPutApplicationAccessScopeRequest
-var PutApplicationAccessScopeRequest_Scope = &sPutApplicationAccessScopeRequest_Scope
-var PutApplicationAccessScopeRequest_AuthorizedTargets = &sPutApplicationAccessScopeRequest_AuthorizedTargets
-var PutApplicationAccessScopeRequest_ApplicationArn = &sPutApplicationAccessScopeRequest_ApplicationArn
-
-var PutApplicationAssignmentConfigurationRequest = &sPutApplicationAssignmentConfigurationRequest
-var PutApplicationAssignmentConfigurationRequest_ApplicationArn = &sPutApplicationAssignmentConfigurationRequest_ApplicationArn
-var PutApplicationAssignmentConfigurationRequest_AssignmentRequired = &sPutApplicationAssignmentConfigurationRequest_AssignmentRequired
-
-var PutApplicationAssignmentConfigurationResponse = &sPutApplicationAssignmentConfigurationResponse
-
-var PutApplicationAuthenticationMethodRequest = &sPutApplicationAuthenticationMethodRequest
-var PutApplicationAuthenticationMethodRequest_ApplicationArn = &sPutApplicationAuthenticationMethodRequest_ApplicationArn
-var PutApplicationAuthenticationMethodRequest_AuthenticationMethodType = &sPutApplicationAuthenticationMethodRequest_AuthenticationMethodType
-var PutApplicationAuthenticationMethodRequest_AuthenticationMethod = &sPutApplicationAuthenticationMethodRequest_AuthenticationMethod
-
-var PutApplicationGrantRequest = &sPutApplicationGrantRequest
-var PutApplicationGrantRequest_ApplicationArn = &sPutApplicationGrantRequest_ApplicationArn
-var PutApplicationGrantRequest_GrantType = &sPutApplicationGrantRequest_GrantType
-var PutApplicationGrantRequest_Grant = &sPutApplicationGrantRequest_Grant
-
-var PutApplicationSessionConfigurationRequest = &sPutApplicationSessionConfigurationRequest
-var PutApplicationSessionConfigurationRequest_ApplicationArn = &sPutApplicationSessionConfigurationRequest_ApplicationArn
-var PutApplicationSessionConfigurationRequest_UserBackgroundSessionApplicationStatus = &sPutApplicationSessionConfigurationRequest_UserBackgroundSessionApplicationStatus
-
-var PutApplicationSessionConfigurationResponse = &sPutApplicationSessionConfigurationResponse
-
-var PutInlinePolicyToPermissionSetRequest = &sPutInlinePolicyToPermissionSetRequest
-var PutInlinePolicyToPermissionSetRequest_InstanceArn = &sPutInlinePolicyToPermissionSetRequest_InstanceArn
-var PutInlinePolicyToPermissionSetRequest_PermissionSetArn = &sPutInlinePolicyToPermissionSetRequest_PermissionSetArn
-var PutInlinePolicyToPermissionSetRequest_InlinePolicy = &sPutInlinePolicyToPermissionSetRequest_InlinePolicy
-
-var PutInlinePolicyToPermissionSetResponse = &sPutInlinePolicyToPermissionSetResponse
-
-var PutPermissionsBoundaryToPermissionSetRequest = &sPutPermissionsBoundaryToPermissionSetRequest
-var PutPermissionsBoundaryToPermissionSetRequest_InstanceArn = &sPutPermissionsBoundaryToPermissionSetRequest_InstanceArn
-var PutPermissionsBoundaryToPermissionSetRequest_PermissionSetArn = &sPutPermissionsBoundaryToPermissionSetRequest_PermissionSetArn
-var PutPermissionsBoundaryToPermissionSetRequest_PermissionsBoundary = &sPutPermissionsBoundaryToPermissionSetRequest_PermissionsBoundary
-
-var PutPermissionsBoundaryToPermissionSetResponse = &sPutPermissionsBoundaryToPermissionSetResponse
-
-var RemoveRegionRequest = &sRemoveRegionRequest
-var RemoveRegionRequest_InstanceArn = &sRemoveRegionRequest_InstanceArn
-var RemoveRegionRequest_RegionName = &sRemoveRegionRequest_RegionName
-
-var RemoveRegionResponse = &sRemoveRegionResponse
-var RemoveRegionResponse_Status = &sRemoveRegionResponse_Status
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_InstanceArn = &sTagResourceRequest_InstanceArn
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_InstanceArn = &sUntagResourceRequest_InstanceArn
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateApplicationRequest = &sUpdateApplicationRequest
-var UpdateApplicationRequest_ApplicationArn = &sUpdateApplicationRequest_ApplicationArn
-var UpdateApplicationRequest_Name = &sUpdateApplicationRequest_Name
-var UpdateApplicationRequest_Description = &sUpdateApplicationRequest_Description
-var UpdateApplicationRequest_Status = &sUpdateApplicationRequest_Status
-var UpdateApplicationRequest_PortalOptions = &sUpdateApplicationRequest_PortalOptions
-
-var UpdateApplicationResponse = &sUpdateApplicationResponse
-
-var UpdateInstanceAccessControlAttributeConfigurationRequest = &sUpdateInstanceAccessControlAttributeConfigurationRequest
-var UpdateInstanceAccessControlAttributeConfigurationRequest_InstanceArn = &sUpdateInstanceAccessControlAttributeConfigurationRequest_InstanceArn
-var UpdateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration = &sUpdateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration
-
-var UpdateInstanceAccessControlAttributeConfigurationResponse = &sUpdateInstanceAccessControlAttributeConfigurationResponse
-
-var UpdateInstanceRequest = &sUpdateInstanceRequest
-var UpdateInstanceRequest_Name = &sUpdateInstanceRequest_Name
-var UpdateInstanceRequest_InstanceArn = &sUpdateInstanceRequest_InstanceArn
-var UpdateInstanceRequest_EncryptionConfiguration = &sUpdateInstanceRequest_EncryptionConfiguration
-var UpdateInstanceRequest_PermissionSetsEnabled = &sUpdateInstanceRequest_PermissionSetsEnabled
-var UpdateInstanceRequest_NetworkConfiguration = &sUpdateInstanceRequest_NetworkConfiguration
-
-var UpdateInstanceResponse = &sUpdateInstanceResponse
-
-var UpdatePermissionSetRequest = &sUpdatePermissionSetRequest
-var UpdatePermissionSetRequest_InstanceArn = &sUpdatePermissionSetRequest_InstanceArn
-var UpdatePermissionSetRequest_PermissionSetArn = &sUpdatePermissionSetRequest_PermissionSetArn
-var UpdatePermissionSetRequest_Description = &sUpdatePermissionSetRequest_Description
-var UpdatePermissionSetRequest_SessionDuration = &sUpdatePermissionSetRequest_SessionDuration
-var UpdatePermissionSetRequest_RelayState = &sUpdatePermissionSetRequest_RelayState
-
-var UpdatePermissionSetResponse = &sUpdatePermissionSetResponse
-
-var UpdateTrustedTokenIssuerRequest = &sUpdateTrustedTokenIssuerRequest
-var UpdateTrustedTokenIssuerRequest_TrustedTokenIssuerArn = &sUpdateTrustedTokenIssuerRequest_TrustedTokenIssuerArn
-var UpdateTrustedTokenIssuerRequest_Name = &sUpdateTrustedTokenIssuerRequest_Name
-var UpdateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration = &sUpdateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration
-
-var UpdateTrustedTokenIssuerResponse = &sUpdateTrustedTokenIssuerResponse
-
-var SWBExternalService = &smithy.ServiceSchema{Schema: &s_SWBExternalService, Version: "2020-07-20"}
+var sFb97 = s(&iFb97, nil, nil, kO, &eFb97)
+var sNzby = s(&iNzby, nil, nil, kO, &eNzby)
+var stky8 = s(&itky8, nil, nil, kO, &etky8)
+var sfzH4 = s(&ifzH4, nil, nil, kO, &efzH4)
+var s3gdN = s(&i3gdN, nil, nil, kO, &e3gdN)
+var spwzu = s(&ipwzu, nil, nil, kO, &epwzu)
+var sdXbP = s(&idXbP, nil, nil, kO, &edXbP)
+var sFX53 = s(&iFX53, nil, nil, kO, &eFX53)
+var sgC3s = s(&igC3s, nil, nil, kO, &egC3s)
+var sNrIS = s(&iNrIS, nil, nil, kO, &eNrIS)
+var saqi2 = s(&iaqi2, nil, nil, kO, &eaqi2)
+var sE6nC = s(&iE6nC, nil, nil, kO, &eE6nC)
+var sfyyO = s(&ifyyO, nil, nil, kO, &efyyO)
+var sSYEr = s(&iSYEr, nil, nil, kO, &eSYEr)
+var sc7AN = s(&ic7AN, nil, nil, kO, &ec7AN)
+var sGUix = s(&iGUix, nil, nil, kO, &eGUix)
+var sioxy = s(&iioxy, nil, nil, kO, &eioxy)
+var sCt2N = s(&iCt2N, nil, nil, kO, &eCt2N)
+var sEIt7 = s(&iEIt7, nil, nil, kO, &eEIt7)
+var shx0H = s(&ihx0H, nil, nil, kO, &ehx0H)
+var sho7H = s(&iho7H, nil, nil, kO, &eho7H)
+var sbqqT = s(&ibqqT, nil, nil, kO, &ebqqT)
+var sj1tp = s(&ij1tp, nil, nil, kO, &ej1tp)
+var sKWWo = s(&iKWWo, nil, nil, kO, &eKWWo)
+var sbRMH = s(&ibRMH, nil, nil, kO, &ebRMH)
+var seGWP = s(&ieGWP, nil, nil, kO, &eeGWP)
+var s5znM = s(&i5znM, nil, nil, kO, &e5znM)
+var sYHBM = s(&iYHBM, nil, nil, kO, &eYHBM)
+var snhdN = s(&inhdN, nil, nil, kO, &enhdN)
+var sOD7O = s(&iOD7O, nil, nil, kO, &eOD7O)
+var sn6Kd = s(&in6Kd, nil, nil, kO, &en6Kd)
+var ssfVp = s(&isfVp, nil, nil, kO, &esfVp)
+var sVbUr = s(&iVbUr, nil, nil, kO, &eVbUr)
+var sj9KU = s(&ij9KU, nil, nil, kO, &ej9KU)
+var srGFd = s(&irGFd, nil, nil, kO, &erGFd)
+var sGhNA = s(&iGhNA, nil, nil, kO, &eGhNA)
+var sil1l = s(&iil1l, nil, nil, kO, &eil1l)
+var sWDX2 = s(&iWDX2, nil, nil, kO, &eWDX2)
+var sh3TD = s(&ih3TD, nil, nil, kO, &eh3TD)
+var s1Azf = s(&i1Azf, nil, nil, kO, &e1Azf)
+var so3Zr = s(&io3Zr, nil, nil, kO, &eo3Zr)
+var s1AWi = s(&i1AWi, nil, nil, kO, &e1AWi)
+var sXUEe = s(&iXUEe, nil, nil, kO, &eXUEe)
+var snDUr = s(&inDUr, nil, nil, kO, &enDUr)
+var sxQ4Y = s(&ixQ4Y, nil, nil, kO, &exQ4Y)
+var sAf9w = s(&iAf9w, nil, nil, kO, &eAf9w)
+var sITpG = s(&iITpG, nil, nil, kO, &eITpG)
+var sqgcv = s(&iqgcv, nil, nil, kO, &eqgcv)
+var sUSRK = s(&iUSRK, nil, nil, kO, &eUSRK)
+var siNIU = s(&iiNIU, nil, nil, kO, &eiNIU)
+var suYVw = s(&iuYVw, nil, nil, kO, &euYVw)
+var sIS6b = s(&iIS6b, nil, nil, kO, &eIS6b)
+var sewVw = s(&iewVw, nil, nil, kO, &eewVw)
+var svyQH = s(&ivyQH, nil, nil, kO, &evyQH)
+var slU4z = s(&ilU4z, nil, nil, kO, &elU4z)
+var sqE7M = s(&iqE7M, nil, nil, kO, &eqE7M)
+var s2KgY = s(&i2KgY, nil, nil, kO, &e2KgY)
+var sEhsQ = s(&iEhsQ, nil, nil, kO, &eEhsQ)
+var s7ABi = s(&i7ABi, nil, nil, kO, &e7ABi)
+var sFNOP = s(&iFNOP, nil, nil, kO, &eFNOP)
+var sa4rZ = s(&ia4rZ, nil, nil, kO, &ea4rZ)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sBLGb = s(&iBLGb, nil, nil, kO, &eBLGb)
+var syJ1W = s(&iyJ1W, nil, nil, kO, &eyJ1W)
+var sUeNz = s(&iUeNz, nil, nil, kO, &eUeNz)
+var sopbd = s(&iopbd, nil, nil, kO, &eopbd)
+var sW8Jm = s(&iW8Jm, nil, nil, kO, &eW8Jm)
+var sImch = s(&iImch, nil, nil, kO, &eImch)
+var sauDn = s(&iauDn, nil, nil, kO, &eauDn)
+var s3wzv = s(&i3wzv, nil, nil, kO, &e3wzv)
+var sBPiO = s(&iBPiO, nil, nil, kO, &eBPiO)
+var sgQvH = s(&igQvH, nil, nil, kO, &egQvH)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var smJVB = s(&imJVB, nil, nil, kO, &emJVB)
+var sPYm9 = s(&iPYm9, nil, nil, kO, &ePYm9)
+var sq7fs = s(&iq7fs, nil, nil, kO, &eq7fs)
+var sma9s = s(&ima9s, nil, nil, kO, &ema9s)
+var sRoa5 = s(&iRoa5, nil, nil, kO, &eRoa5)
+var sigcw = s(&iigcw, nil, nil, kV, &eigcw)
+var sdon0 = s(&idon0, &mdon0, nil, kT, &edon0)
+var s053d = f("Key", &iR1M3, nil, nil, ks, &e053d)
+var s3zz3 = f("Value", &iXuU9, &mXuU9, nil, kT, &e3zz3)
+var sR1M3 = s(&iR1M3, nil, nil, ks, &eR1M3)
+var sFH1U = s(&iFH1U, &mFH1U, nil, kL, &eFH1U)
+var s98DE = f("member", &idon0, &mdon0, nil, kT, &e98DE)
+var sXuU9 = s(&iXuU9, &mXuU9, nil, kT, &eXuU9)
+var sn2Co = f("Source", &izYZP, &mzYZP, nil, kL, &en2Co)
+var seZnO = s(&ieZnO, nil, nil, ks, &eeZnO)
+var szYZP = s(&izYZP, &mzYZP, nil, kL, &ezYZP)
+var s5f0I = f("member", &ieZnO, nil, nil, ks, &e5f0I)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &iRy6p, nil, nil, ks, &exSnA)
+var sSATV = f("Reason", &iL5m1, &mL5m1, nil, ke, &eSATV)
+var sRy6p = s(&iRy6p, nil, nil, ks, &eRy6p)
+var sL5m1 = s(&iL5m1, &mL5m1, nil, ke, &eL5m1)
+var s1nwU = f("KMS_ACCESS_DENIED_EXCEPTION", &pUnit, nil, nil, kT, &e1nwU)
+var s7eKf = s(&i7eKf, &m7eKf, nil, kT, &e7eKf)
+var s0e1i = f("AccountId", &iB6R6, nil, nil, ks, &e0e1i)
+var sJllJ = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eJllJ)
+var sILvm = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &eILvm)
+var sJZpB = f("PrincipalId", &iZLYy, nil, nil, ks, &eJZpB)
+var sBlbF = s(&iBlbF, &mBlbF, nil, kT, &eBlbF)
+var sBYdp = f("AccountId", &iB6R6, nil, nil, ks, &eBYdp)
+var sUHOv = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eUHOv)
+var sWu3H = f("PrincipalId", &iZLYy, nil, nil, ks, &eWu3H)
+var sCqeU = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &eCqeU)
+var sXHkD = s(&iXHkD, &mXHkD, nil, kL, &eXHkD)
+var snnTL = f("member", &i7eKf, &m7eKf, nil, kT, &ennTL)
+var sD4c9 = s(&iD4c9, &mD4c9, nil, kL, &eD4c9)
+var sSLMo = f("member", &iBlbF, &mBlbF, nil, kT, &eSLMo)
+var sIB2j = s(&iIB2j, &mIB2j, nil, kT, &eIB2j)
+var sBppo = f("Status", &inNU8, &mnNU8, nil, ke, &eBppo)
+var shnmv = f("RequestId", &iFfTS, nil, nil, ks, &ehnmv)
+var sUt4N = f("FailureReason", &iciLx, nil, nil, ks, &eUt4N)
+var snc2B = f("TargetId", &iIs3n, nil, nil, ks, &enc2B)
+var s9Zlm = f("TargetType", &igzm5, &mgzm5, nil, ke, &e9Zlm)
+var s2n2K = f("PermissionSetArn", &i1DkK, nil, nil, ks, &e2n2K)
+var sp6ff = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &ep6ff)
+var s0zTy = f("PrincipalId", &iZLYy, nil, nil, ks, &e0zTy)
+var sT9PD = f("CreatedDate", &iLagr, nil, nil, kt, &eT9PD)
+var smBNJ = s(&imBNJ, &mmBNJ, nil, kL, &emBNJ)
+var szglS = f("member", &izEUs, &mzEUs, nil, kT, &ezglS)
+var szEUs = s(&izEUs, &mzEUs, nil, kT, &ezEUs)
+var sCeof = f("Status", &inNU8, &mnNU8, nil, ke, &eCeof)
+var ssTDF = f("RequestId", &iFfTS, nil, nil, ks, &esTDF)
+var sSYX3 = f("CreatedDate", &iLagr, nil, nil, kt, &eSYX3)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var s7V3s = s(&i7V3s, &m7V3s, nil, kL, &e7V3s)
+var scZuf = f("member", &iB6R6, nil, nil, ks, &ecZuf)
+var sE5Ah = s(&iE5Ah, nil, nil, kd, &eE5Ah)
+var sDHGW = s(&iDHGW, &mDHGW, nil, kT, &eDHGW)
+var s6JIT = f("ApplicationArn", &iICym, nil, nil, ks, &e6JIT)
+var sB6OU = f("ApplicationProviderArn", &iFns2, nil, nil, ks, &eB6OU)
+var s5uEF = f("Name", &izw5z, nil, nil, ks, &e5uEF)
+var sH6kP = f("ApplicationAccount", &iB6R6, nil, nil, ks, &eH6kP)
+var sKGBS = f("InstanceArn", &ijuBD, nil, nil, ks, &eKGBS)
+var ssnhs = f("IdentityStoreArn", &iyHQy, nil, nil, ks, &esnhs)
+var su46I = f("Status", &iU6g2, &mU6g2, nil, ke, &eu46I)
+var sL4l7 = f("PortalOptions", &iOXhc, &mOXhc, nil, kT, &eL4l7)
+var suTaF = f("Description", &iaKgY, nil, nil, ks, &euTaF)
+var sZ37G = f("CreatedDate", &iLagr, nil, nil, kt, &eZ37G)
+var sZqWo = f("CreatedFrom", &iBeaJ, nil, nil, ks, &eZqWo)
+var sICym = s(&iICym, nil, nil, ks, &eICym)
+var stZMR = s(&itZMR, &mtZMR, nil, kL, &etZMR)
+var sSEXJ = f("member", &iv9S0, nil, nil, ks, &eSEXJ)
+var sw1PW = s(&iw1PW, &mw1PW, nil, kT, &ew1PW)
+var sPGTr = f("ApplicationArn", &iICym, nil, nil, ks, &ePGTr)
+var sce2u = f("PrincipalId", &iZLYy, nil, nil, ks, &ece2u)
+var sOvhX = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &eOvhX)
+var stWR8 = s(&itWR8, &mtWR8, nil, kT, &etWR8)
+var sitg1 = f("ApplicationArn", &iICym, nil, nil, ks, &eitg1)
+var sYFOc = f("PrincipalId", &iZLYy, nil, nil, ks, &eYFOc)
+var sCURX = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &eCURX)
+var sIvlY = s(&iIvlY, &mIvlY, nil, kL, &eIvlY)
+var sKMZG = f("member", &itWR8, &mtWR8, nil, kT, &eKMZG)
+var syeFT = s(&iyeFT, &myeFT, nil, kL, &eyeFT)
+var ss91q = f("member", &iw1PW, &mw1PW, nil, kT, &es91q)
+var szHcs = s(&izHcs, &mzHcs, nil, kL, &ezHcs)
+var s6yKz = f("member", &iDHGW, &mDHGW, nil, kT, &e6yKz)
+var szw5z = s(&izw5z, nil, nil, ks, &ezw5z)
+var sRi7f = s(&iRi7f, &mRi7f, nil, kT, &eRi7f)
+var sB5OV = f("ApplicationProviderArn", &iFns2, nil, nil, ks, &eB5OV)
+var sornO = f("FederationProtocol", &iELFK, &mELFK, nil, ke, &eornO)
+var sKx1d = f("DisplayData", &ib4wU, &mb4wU, nil, kT, &eKx1d)
+var sIX99 = f("ResourceServerConfig", &ikVch, &mkVch, nil, kT, &eIX99)
+var sFns2 = s(&iFns2, nil, nil, ks, &eFns2)
+var sgd8c = s(&igd8c, &mgd8c, nil, kL, &egd8c)
+var sQXVQ = f("member", &iRi7f, &mRi7f, nil, kT, &eQXVQ)
+var sU6g2 = s(&iU6g2, &mU6g2, nil, ke, &eU6g2)
+var sU211 = f("ENABLED", &pUnit, nil, nil, kT, &eU211)
+var sKKFa = f("DISABLED", &pUnit, nil, nil, kT, &eKKFa)
+var sHBTE = s(&iHBTE, nil, nil, ks, &eHBTE)
+var sf7Kr = s(&if7Kr, &mf7Kr, nil, ke, &ef7Kr)
+var sdHcl = f("ENABLED", &pUnit, nil, nil, kT, &edHcl)
+var sZMvG = f("DISABLED", &pUnit, nil, nil, kT, &eZMvG)
+var sLpBt = s(&iLpBt, nil, nil, kz, &eLpBt)
+var sAJ6P = s(&iAJ6P, &mAJ6P, nil, kT, &eAJ6P)
+var sbjvc = f("Name", &iLDAO, nil, nil, ks, &ebjvc)
+var sqSD0 = f("Arn", &iRbd7, nil, nil, ks, &eqSD0)
+var syABC = s(&iyABC, &myABC, nil, kL, &eyABC)
+var sRT4T = f("member", &iAJ6P, &mAJ6P, nil, kT, &eRT4T)
+var s3DU6 = s(&i3DU6, &m3DU6, nil, kU, &e3DU6)
+var s8akC = f("Iam", &itjl9, &mtjl9, nil, kT, &e8akC)
+var s4v3f = s(&i4v3f, &m4v3f, nil, kT, &e4v3f)
+var sI3Uv = f("AuthenticationMethodType", &iQGPz, &mQGPz, nil, ke, &eI3Uv)
+var seAq4 = f("AuthenticationMethod", &i3DU6, &m3DU6, nil, kU, &eeAq4)
+var sSSKk = s(&iSSKk, &mSSKk, nil, kL, &eSSKk)
+var sTo58 = f("member", &i4v3f, &m4v3f, nil, kT, &eTo58)
+var sQGPz = s(&iQGPz, &mQGPz, nil, ke, &eQGPz)
+var slNAC = f("IAM", &pUnit, nil, nil, kT, &elNAC)
+var srm3N = s(&irm3N, &mrm3N, nil, kT, &erm3N)
+var sLCEQ = f("RedirectUris", &iV5W9, &mV5W9, nil, kL, &eLCEQ)
+var sSDEk = s(&iSDEk, &mSDEk, nil, kT, &eSDEk)
+var sqSCR = f("TrustedTokenIssuerArn", &iwfpB, nil, nil, ks, &eqSCR)
+var sDlSU = f("AuthorizedAudiences", &ijZQj, &mjZQj, nil, kL, &eDlSU)
+var spuTJ = s(&ipuTJ, &mpuTJ, nil, kL, &epuTJ)
+var suhVt = f("member", &iSDEk, &mSDEk, nil, kT, &euhVt)
+var sxPqn = s(&ixPqn, nil, nil, ks, &exPqn)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sNc7w = f("Message", &iYStg, nil, nil, ks, &eNc7w)
+var sYStg = s(&iYStg, nil, nil, ks, &eYStg)
+var s2tLs = s(&i2tLs, &m2tLs, nil, kT, &e2tLs)
+var sq9yj = f("Name", &ixC0n, nil, nil, ks, &eq9yj)
+var s3H6z = f("Path", &iJJ6T, nil, nil, ks, &e3H6z)
+var sjhMl = s(&ijhMl, &mjhMl, nil, kL, &ejhMl)
+var syIvf = f("member", &i2tLs, &m2tLs, nil, kT, &eyIvf)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sb4wU = s(&ib4wU, &mb4wU, nil, kT, &eb4wU)
+var s0RQV = f("DisplayName", &iLDAO, nil, nil, ks, &e0RQV)
+var sWRE0 = f("IconUrl", &iu1CF, nil, nil, ks, &eWRE0)
+var sDfHV = f("Description", &iaKgY, nil, nil, ks, &eDfHV)
+var s56P8 = s(&i56P8, nil, nil, ks, &e56P8)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var swHQk = f("KeyType", &iIOTc, &mIOTc, nil, ke, &ewHQk)
+var syxzu = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eyxzu)
+var srDMX = s(&irDMX, &mrDMX, nil, kT, &erDMX)
+var sGV7M = f("KeyType", &iIOTc, &mIOTc, nil, ke, &eGV7M)
+var sctLK = f("KmsKeyArn", &iNyb9, nil, nil, ks, &ectLK)
+var sKz0W = f("EncryptionStatus", &ifyq3, &mfyq3, nil, ke, &eKz0W)
+var saQyH = f("EncryptionStatusReason", &iciLx, nil, nil, ks, &eaQyH)
+var sELFK = s(&iELFK, &mELFK, nil, ke, &eELFK)
+var sMRwc = f("SAML", &pUnit, nil, nil, kT, &eMRwc)
+var s2Zcw = f("OAUTH", &pUnit, nil, nil, kT, &e2Zcw)
+var sv9S0 = s(&iv9S0, nil, nil, ks, &ev9S0)
+var se7r4 = s(&ie7r4, &me7r4, nil, kU, &ee7r4)
+var svKXE = f("AuthorizationCode", &irm3N, &mrm3N, nil, kT, &evKXE)
+var s7UHs = f("JwtBearer", &iESdo, &mESdo, nil, kT, &e7UHs)
+var sypRW = f("RefreshToken", &iCxEB, nil, nil, kT, &eypRW)
+var sAUGM = f("TokenExchange", &iPA9A, nil, nil, kT, &eAUGM)
+var sI9LJ = s(&iI9LJ, &mI9LJ, nil, kT, &eI9LJ)
+var skaEO = f("GrantType", &iG8vX, &mG8vX, nil, ke, &ekaEO)
+var szOJ6 = f("Grant", &ie7r4, &me7r4, nil, kU, &ezOJ6)
+var sxZpx = s(&ixZpx, &mxZpx, nil, kL, &exZpx)
+var s97ap = f("member", &iI9LJ, &mI9LJ, nil, kT, &e97ap)
+var sG8vX = s(&iG8vX, &mG8vX, nil, ke, &eG8vX)
+var sdNhv = f("AUTHORIZATION_CODE", &pUnit, nil, nil, kT, &edNhv)
+var sYIBt = f("REFRESH_TOKEN", &pUnit, nil, nil, kT, &eYIBt)
+var sJiMk = f("JWT_BEARER", &pUnit, nil, nil, kT, &eJiMk)
+var s5gmq = f("TOKEN_EXCHANGE", &pUnit, nil, nil, kT, &e5gmq)
+var stjl9 = s(&itjl9, &mtjl9, nil, kT, &etjl9)
+var swi4V = f("ActorPolicy", &iE5Ah, nil, nil, kd, &ewi4V)
+var su1CF = s(&iu1CF, nil, nil, ks, &eu1CF)
+var stlYD = s(&itlYD, nil, nil, ks, &etlYD)
+var syHQy = s(&iyHQy, nil, nil, ks, &eyHQy)
+var sn4bG = s(&in4bG, &mn4bG, nil, kT, &en4bG)
+var s9JYH = f("AccessControlAttributes", &iFH1U, &mFH1U, nil, kL, &e9JYH)
+var syMF8 = s(&iyMF8, &myMF8, nil, ke, &eyMF8)
+var siPbb = f("ENABLED", &pUnit, nil, nil, kT, &eiPbb)
+var saO8g = f("CREATION_IN_PROGRESS", &pUnit, nil, nil, kT, &eaO8g)
+var sg5AE = f("CREATION_FAILED", &pUnit, nil, nil, kT, &eg5AE)
+var ssb6u = s(&isb6u, nil, nil, ks, &esb6u)
+var sjuBD = s(&ijuBD, nil, nil, ks, &ejuBD)
+var ssRN5 = s(&isRN5, nil, nil, ks, &esRN5)
+var soo4W = s(&ioo4W, &moo4W, nil, kL, &eoo4W)
+var s8beU = f("member", &icZhF, &mcZhF, nil, kT, &e8beU)
+var scZhF = s(&icZhF, &mcZhF, nil, kT, &ecZhF)
+var sA7U6 = f("InstanceArn", &ijuBD, nil, nil, ks, &eA7U6)
+var sJqAr = f("IdentityStoreId", &itlYD, nil, nil, ks, &eJqAr)
+var sO2W5 = f("IdentityStoreArn", &isRN5, nil, nil, ks, &eO2W5)
+var sJ2WA = f("OwnerAccountId", &iB6R6, nil, nil, ks, &eJ2WA)
+var sSRxw = f("Name", &iFcM1, nil, nil, ks, &eSRxw)
+var sM8OH = f("CreatedDate", &iLagr, nil, nil, kt, &eM8OH)
+var s220q = f("Status", &igriZ, &mgriZ, nil, ke, &e220q)
+var sAJym = f("StatusReason", &iciLx, nil, nil, ks, &eAJym)
+var sdc49 = f("PrimaryRegion", &iBeaJ, nil, nil, ks, &edc49)
+var snJL7 = f("Regions", &iUuoB, &mUuoB, nil, kL, &enJL7)
+var sgriZ = s(&igriZ, &mgriZ, nil, ke, &egriZ)
+var sP0Ix = f("CREATE_IN_PROGRESS", &pUnit, nil, nil, kT, &eP0Ix)
+var smvjm = f("CREATE_FAILED", &pUnit, nil, nil, kT, &emvjm)
+var sdh3P = f("DELETE_IN_PROGRESS", &pUnit, nil, nil, kT, &edh3P)
+var sGO2z = f("ACTIVE", &pUnit, nil, nil, kT, &eGO2z)
+var s2vu1 = s(&i2vu1, nil, nil, ks, &e2vu1)
+var sw1MU = s(&iw1MU, &mw1MU, &t3, kT, &ew1MU)
+var svx6u = f("Message", &i2vu1, nil, nil, ks, &evx6u)
+var saOl1 = s(&iaOl1, &maOl1, nil, kL, &eaOl1)
+var sbr1T = f("member", &iHDL6, nil, nil, ks, &ebr1T)
+var sHDL6 = s(&iHDL6, nil, nil, ks, &eHDL6)
+var smCk2 = s(&imCk2, nil, nil, kz, &emCk2)
+var siAMe = s(&iiAMe, nil, nil, ks, &eiAMe)
+var skdwW = s(&ikdwW, &mkdwW, nil, ke, &ekdwW)
+var s3BDS = f("OPEN_ID_DISCOVERY", &pUnit, nil, nil, kT, &e3BDS)
+var sESdo = s(&iESdo, &mESdo, nil, kT, &eESdo)
+var sm8G1 = f("AuthorizedTokenIssuers", &ipuTJ, &mpuTJ, nil, kL, &em8G1)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sfyq3 = s(&ifyq3, &mfyq3, nil, ke, &efyq3)
+var sUgpl = f("UPDATING", &pUnit, nil, nil, kT, &eUgpl)
+var sQDLW = f("ENABLED", &pUnit, nil, nil, kT, &eQDLW)
+var sQylL = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eQylL)
+var sIOTc = s(&iIOTc, &mIOTc, nil, ke, &eIOTc)
+var sptez = f("AWS_OWNED_KMS_KEY", &pUnit, nil, nil, kT, &eptez)
+var sbBI1 = f("CUSTOMER_MANAGED_KEY", &pUnit, nil, nil, kT, &ebBI1)
+var s1wDB = s(&i1wDB, &m1wDB, nil, kT, &e1wDB)
+var swrbT = f("AccountId", &iB6R6, nil, nil, ks, &ewrbT)
+var sCCgO = s(&iCCgO, &mCCgO, nil, kT, &eCCgO)
+var s2evp = f("ApplicationArn", &iICym, nil, nil, ks, &e2evp)
+var swpGk = s(&iwpGk, &mwpGk, nil, kT, &ewpGk)
+var s96fW = f("ApplicationAccount", &iB6R6, nil, nil, ks, &e96fW)
+var sqoCU = f("ApplicationProvider", &iFns2, nil, nil, ks, &eqoCU)
+var sRbd7 = s(&iRbd7, nil, nil, ks, &eRbd7)
+var sxC0n = s(&ixC0n, nil, nil, ks, &exC0n)
+var sJJ6T = s(&iJJ6T, nil, nil, ks, &eJJ6T)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sFcM1 = s(&iFcM1, nil, nil, ks, &eFcM1)
+var slhqr = s(&ilhqr, &mlhqr, nil, kT, &elhqr)
+var sRnNv = f("VpceAccessRequired", &pBoolean, nil, nil, kz, &eRnNv)
+var sPOwD = f("RestrictSourceVpcs", &iycqc, &mycqc, nil, kL, &ePOwD)
+var szpBE = f("AllowSourceIps", &iaOl1, &maOl1, nil, kL, &ezpBE)
+var sMyOX = f("ExcludeApplicationArns", &itZMR, &mtZMR, nil, kL, &eMyOX)
+var sBwBc = s(&iBwBc, &mBwBc, nil, kT, &eBwBc)
+var smvKE = f("IssuerUrl", &ipPVm, nil, nil, ks, &emvKE)
+var skEFP = f("ClaimAttributePath", &ixPqn, nil, nil, ks, &ekEFP)
+var sMi3C = f("IdentityStoreAttributePath", &iiAMe, nil, nil, ks, &eMi3C)
+var stF7W = f("JwksRetrievalOption", &ikdwW, &mkdwW, nil, ke, &etF7W)
+var sLO44 = s(&iLO44, &mLO44, nil, kT, &eLO44)
+var sTVk4 = f("ClaimAttributePath", &ixPqn, nil, nil, ks, &eTVk4)
+var sSEhF = f("IdentityStoreAttributePath", &iiAMe, nil, nil, ks, &eSEhF)
+var sij2U = f("JwksRetrievalOption", &ikdwW, &mkdwW, nil, ke, &eij2U)
+var stw9h = s(&itw9h, &mtw9h, nil, kT, &etw9h)
+var skS1O = f("Status", &inNU8, &mnNU8, nil, ke, &ekS1O)
+var s5qFE = s(&i5qFE, &m5qFE, nil, kT, &e5qFE)
+var smycq = f("CustomerManagedPolicyReference", &i2tLs, &m2tLs, nil, kT, &emycq)
+var shGvv = f("ManagedPolicyArn", &iRbd7, nil, nil, ks, &ehGvv)
+var snbMx = s(&inbMx, &mnbMx, nil, kT, &enbMx)
+var sJVes = f("Name", &ieZ3I, nil, nil, ks, &eJVes)
+var s2h7i = f("PermissionSetArn", &i1DkK, nil, nil, ks, &e2h7i)
+var sg8fS = f("Description", &i6GzM, nil, nil, ks, &eg8fS)
+var sGIJV = f("CreatedDate", &iLagr, nil, nil, kt, &eGIJV)
+var sz3ul = f("SessionDuration", &i56P8, nil, nil, ks, &ez3ul)
+var skHEK = f("RelayState", &iDkVR, nil, nil, ks, &ekHEK)
+var s1DkK = s(&i1DkK, nil, nil, ks, &e1DkK)
+var s6GzM = s(&i6GzM, nil, nil, ks, &e6GzM)
+var sETj8 = s(&iETj8, &mETj8, nil, kL, &eETj8)
+var sq8af = f("member", &i1DkK, nil, nil, ks, &eq8af)
+var seZ3I = s(&ieZ3I, nil, nil, ks, &eeZ3I)
+var swhKP = s(&iwhKP, nil, nil, ks, &ewhKP)
+var sHIxS = s(&iHIxS, &mHIxS, nil, kT, &eHIxS)
+var sBiGx = f("Status", &inNU8, &mnNU8, nil, ke, &eBiGx)
+var s5saR = f("RequestId", &iFfTS, nil, nil, ks, &e5saR)
+var ssU76 = f("AccountId", &iB6R6, nil, nil, ks, &esU76)
+var s64nJ = f("PermissionSetArn", &i1DkK, nil, nil, ks, &e64nJ)
+var sUYl7 = f("FailureReason", &iciLx, nil, nil, ks, &eUYl7)
+var suJY9 = f("CreatedDate", &iLagr, nil, nil, kt, &euJY9)
+var sSW5h = s(&iSW5h, &mSW5h, nil, kL, &eSW5h)
+var sbyCz = f("member", &i2l4L, &m2l4L, nil, kT, &ebyCz)
+var s2l4L = s(&i2l4L, &m2l4L, nil, kT, &e2l4L)
+var s72VG = f("Status", &inNU8, &mnNU8, nil, ke, &e72VG)
+var s4ZlO = f("RequestId", &iFfTS, nil, nil, ks, &e4ZlO)
+var swWw7 = f("CreatedDate", &iLagr, nil, nil, kt, &ewWw7)
+var sOXhc = s(&iOXhc, &mOXhc, nil, kT, &eOXhc)
+var sDlMO = f("SignInOptions", &iRsI7, &mRsI7, nil, kT, &eDlMO)
+var sInMB = f("Visibility", &if7Kr, &mf7Kr, nil, ke, &eInMB)
+var sZLYy = s(&iZLYy, nil, nil, ks, &eZLYy)
+var stfxZ = s(&itfxZ, &mtfxZ, nil, ke, &etfxZ)
+var sDBzg = f("USER", &pUnit, nil, nil, kT, &eDBzg)
+var sniXw = f("GROUP", &pUnit, nil, nil, kT, &eniXw)
+var sal0p = s(&ial0p, &mal0p, nil, ke, &eal0p)
+var sSUxn = f("LATEST_PERMISSION_SET_PROVISIONED", &pUnit, nil, nil, kT, &eSUxn)
+var snJst = f("LATEST_PERMISSION_SET_NOT_PROVISIONED", &pUnit, nil, nil, kT, &enJst)
+var sivvV = s(&iivvV, &mivvV, nil, ke, &eivvV)
+var sKI4d = f("AWS_ACCOUNT", &pUnit, nil, nil, kT, &eKI4d)
+var s0JlR = f("ALL_PROVISIONED_ACCOUNTS", &pUnit, nil, nil, kT, &e0JlR)
+var sciLx = s(&iciLx, nil, nil, ks, &eciLx)
+var sV5W9 = s(&iV5W9, &mV5W9, nil, kL, &eV5W9)
+var spOh9 = f("member", &iPrAY, nil, nil, ks, &epOh9)
+var sCxEB = s(&iCxEB, nil, nil, kT, &eCxEB)
+var sZr4H = s(&iZr4H, &mZr4H, nil, kT, &eZr4H)
+var sDlkn = f("RegionName", &iBeaJ, nil, nil, ks, &eDlkn)
+var sBygq = f("Status", &ikdpw, &mkdpw, nil, ke, &eBygq)
+var svhHG = f("AddedDate", &iLagr, nil, nil, kt, &evhHG)
+var sEFoF = f("IsPrimaryRegion", &imCk2, nil, nil, kz, &eEFoF)
+var sUuoB = s(&iUuoB, &mUuoB, nil, kL, &eUuoB)
+var sjsA9 = f("member", &iZr4H, &mZr4H, nil, kT, &ejsA9)
+var sBeaJ = s(&iBeaJ, nil, nil, ks, &eBeaJ)
+var sNj13 = s(&iNj13, &mNj13, nil, ke, &eNj13)
+var sRmrJ = f("CURRENT_REGION", &pUnit, nil, nil, kT, &eRmrJ)
+var s6qQB = f("ALL_REGIONS", &pUnit, nil, nil, kT, &e6qQB)
+var skdpw = s(&ikdpw, &mkdpw, nil, ke, &ekdpw)
+var sLqaw = f("ACTIVE", &pUnit, nil, nil, kT, &eLqaw)
+var s4ODe = f("ADDING", &pUnit, nil, nil, kT, &e4ODe)
+var siyVV = f("REMOVING", &pUnit, nil, nil, kT, &eiyVV)
+var sDkVR = s(&iDkVR, nil, nil, ks, &eDkVR)
+var svunP = s(&ivunP, &mvunP, &t4, kT, &evunP)
+var sYgrR = f("Message", &i1RY0, nil, nil, ks, &eYgrR)
+var saJTV = f("Reason", &i0P8m, &m0P8m, nil, ke, &eaJTV)
+var s0P8m = s(&i0P8m, &m0P8m, nil, ke, &e0P8m)
+var sTKk3 = f("KMS_NOT_FOUND_EXCEPTION", &pUnit, nil, nil, kT, &eTKk3)
+var s1RY0 = s(&i1RY0, nil, nil, ks, &e1RY0)
+var skVch = s(&ikVch, &mkVch, nil, kT, &ekVch)
+var sFtAu = f("Scopes", &i6A0v, &m6A0v, nil, kM, &eFtAu)
+var sUUKa = s(&iUUKa, nil, nil, ks, &eUUKa)
+var svwva = s(&ivwva, &mvwva, nil, kT, &evwva)
+var sXejn = f("LongDescription", &iaKgY, nil, nil, ks, &eXejn)
+var sCIrZ = f("DetailedTitle", &iaKgY, nil, nil, ks, &eCIrZ)
+var s6A0v = s(&i6A0v, &m6A0v, nil, kM, &e6A0v)
+var swGLS = f("key", &iUUKa, nil, nil, ks, &ewGLS)
+var sIpyP = f("value", &ivwva, &mvwva, nil, kT, &eIpyP)
+var svZO5 = s(&ivZO5, nil, nil, ks, &evZO5)
+var swG0T = s(&iwG0T, &mwG0T, nil, kT, &ewG0T)
+var sJGzT = f("Scope", &ivZO5, nil, nil, ks, &eJGzT)
+var sKFie = f("AuthorizedTargets", &ijIAx, &mjIAx, nil, kL, &eKFie)
+var sQVJ9 = s(&iQVJ9, &mQVJ9, nil, kL, &eQVJ9)
+var siCi3 = f("member", &iwG0T, &mwG0T, nil, kT, &eiCi3)
+var saN2h = s(&iaN2h, nil, nil, ks, &eaN2h)
+var sjIAx = s(&ijIAx, &mjIAx, nil, kL, &ejIAx)
+var sJYyr = f("member", &iaN2h, nil, nil, ks, &eJYyr)
+var s0a0b = s(&i0a0b, &m0a0b, &t5, kT, &e0a0b)
+var sCqnO = f("Message", &ihIfI, nil, nil, ks, &eCqnO)
+var shIfI = s(&ihIfI, nil, nil, ks, &ehIfI)
+var sRsI7 = s(&iRsI7, &mRsI7, nil, kT, &eRsI7)
+var spLwV = f("Origin", &inNqe, &mnNqe, nil, ke, &epLwV)
+var sN1yf = f("ApplicationUrl", &iHBTE, nil, nil, ks, &eN1yf)
+var snNqe = s(&inNqe, &mnNqe, nil, ke, &enNqe)
+var sX82W = f("IDENTITY_CENTER", &pUnit, nil, nil, kT, &eX82W)
+var sAYCB = f("APPLICATION", &pUnit, nil, nil, kT, &eAYCB)
+var snNU8 = s(&inNU8, &mnNU8, nil, ke, &enNU8)
+var sKDSJ = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eKDSJ)
+var slDoK = f("FAILED", &pUnit, nil, nil, kT, &elDoK)
+var sBaUy = f("SUCCEEDED", &pUnit, nil, nil, kT, &eBaUy)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var svEEy = s(&ivEEy, nil, nil, ks, &evEEy)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sIs3n = s(&iIs3n, nil, nil, ks, &eIs3n)
+var sgzm5 = s(&igzm5, &mgzm5, nil, ke, &egzm5)
+var s99oY = f("AWS_ACCOUNT", &pUnit, nil, nil, kT, &e99oY)
+var sOkKV = s(&iOkKV, &mOkKV, &t6, kT, &eOkKV)
+var smGb8 = f("Message", &iVkNa, nil, nil, ks, &emGb8)
+var sU3aL = f("Reason", &i49FW, &m49FW, nil, ke, &eU3aL)
+var sVkNa = s(&iVkNa, nil, nil, ks, &eVkNa)
+var s49FW = s(&i49FW, &m49FW, nil, ke, &e49FW)
+var s1z3g = f("KMS_THROTTLING_EXCEPTION", &pUnit, nil, nil, kT, &e1z3g)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var sPA9A = s(&iPA9A, nil, nil, kT, &ePA9A)
+var s9usi = s(&i9usi, nil, nil, ks, &e9usi)
+var sjZQj = s(&ijZQj, &mjZQj, nil, kL, &ejZQj)
+var s5yH9 = f("member", &i9usi, nil, nil, ks, &e5yH9)
+var swfpB = s(&iwfpB, nil, nil, ks, &ewfpB)
+var ssWwG = s(&isWwG, &msWwG, nil, kU, &esWwG)
+var s83hp = f("OidcJwtConfiguration", &iBwBc, &mBwBc, nil, kT, &e83hp)
+var sQyWW = s(&iQyWW, &mQyWW, nil, kL, &eQyWW)
+var sFoMR = f("member", &ig2BU, &mg2BU, nil, kT, &eFoMR)
+var sg2BU = s(&ig2BU, &mg2BU, nil, kT, &eg2BU)
+var sp4Dx = f("TrustedTokenIssuerArn", &iwfpB, nil, nil, ks, &ep4Dx)
+var s71Mh = f("Name", &iYVha, nil, nil, ks, &e71Mh)
+var splJq = f("TrustedTokenIssuerType", &iGO5V, &mGO5V, nil, ke, &eplJq)
+var sYVha = s(&iYVha, nil, nil, ks, &eYVha)
+var sGO5V = s(&iGO5V, &mGO5V, nil, ke, &eGO5V)
+var svTXc = f("OIDC_JWT", &pUnit, nil, nil, kT, &evTXc)
+var sYREf = s(&iYREf, &mYREf, nil, kU, &eYREf)
+var s0T2g = f("OidcJwtConfiguration", &iLO44, &mLO44, nil, kT, &e0T2g)
+var spPVm = s(&ipPVm, nil, nil, ks, &epPVm)
+var s4Cj0 = s(&i4Cj0, &m4Cj0, nil, kT, &e4Cj0)
+var sOCiN = f("SignInOptions", &iRsI7, &mRsI7, nil, kT, &eOCiN)
+var sPrAY = s(&iPrAY, nil, nil, ks, &ePrAY)
+var sF44G = s(&iF44G, &mF44G, nil, ke, &eF44G)
+var sHtnb = f("ENABLED", &pUnit, nil, nil, kT, &eHtnb)
+var suTLe = f("DISABLED", &pUnit, nil, nil, kT, &euTLe)
+var sFfTS = s(&iFfTS, nil, nil, ks, &eFfTS)
+var sOfYK = s(&iOfYK, &mOfYK, &t7, kT, &eOfYK)
+var sd9Ix = f("Message", &iyiO0, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var syiO0 = s(&iyiO0, nil, nil, ks, &eyiO0)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sImCt = f("KMS_INVALID_KEY_USAGE_EXCEPTION", &pUnit, nil, nil, kT, &eImCt)
+var spIXd = f("KMS_INVALID_STATE_EXCEPTION", &pUnit, nil, nil, kT, &epIXd)
+var sBUg1 = f("KMS_DISABLED_EXCEPTION", &pUnit, nil, nil, kT, &eBUg1)
+var sVmN3 = s(&iVmN3, nil, nil, ks, &eVmN3)
+var sycqc = s(&iycqc, &mycqc, nil, kL, &eycqc)
+var sEU1N = f("member", &iVmN3, nil, nil, ks, &eEU1N)
+var sdwGg = s(&idwGg, &mdwGg, nil, kT, &edwGg)
+var s3Vlf = f("InstanceArn", &ijuBD, nil, nil, ks, &e3Vlf)
+var snFfi = f("RegionName", &iBeaJ, nil, nil, ks, &enFfi)
+var s45d0 = s(&i45d0, &m45d0, nil, kT, &e45d0)
+var sw1pO = f("Status", &ikdpw, &mkdpw, nil, ke, &ew1pO)
+var s6Vfr = s(&i6Vfr, &m6Vfr, nil, kT, &e6Vfr)
+var sPlMK = f("InstanceArn", &ijuBD, nil, nil, ks, &ePlMK)
+var soUoH = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eoUoH)
+var sF2OY = f("CustomerManagedPolicyReference", &i2tLs, &m2tLs, nil, kT, &eF2OY)
+var slVSI = s(&ilVSI, nil, nil, kT, &elVSI)
+var sJ6cp = s(&iJ6cp, &mJ6cp, nil, kT, &eJ6cp)
+var s4Srb = f("InstanceArn", &ijuBD, nil, nil, ks, &e4Srb)
+var ssSAi = f("PermissionSetArn", &i1DkK, nil, nil, ks, &esSAi)
+var s40ly = f("ManagedPolicyArn", &iRbd7, nil, nil, ks, &e40ly)
+var sHrVl = s(&iHrVl, nil, nil, kT, &eHrVl)
+var sBFhf = s(&iBFhf, &mBFhf, nil, kT, &eBFhf)
+var sQy8g = f("InstanceArn", &ijuBD, nil, nil, ks, &eQy8g)
+var sxcSJ = f("TargetId", &iIs3n, nil, nil, ks, &excSJ)
+var sEbgU = f("TargetType", &igzm5, &mgzm5, nil, ke, &eEbgU)
+var sVxGL = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eVxGL)
+var sd37z = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &ed37z)
+var sTSzE = f("PrincipalId", &iZLYy, nil, nil, ks, &eTSzE)
+var sc16X = s(&ic16X, &mc16X, nil, kT, &ec16X)
+var s9BVm = f("AccountAssignmentCreationStatus", &iIB2j, &mIB2j, nil, kT, &e9BVm)
+var sBP4l = s(&iBP4l, &mBP4l, nil, kT, &eBP4l)
+var sYfRo = f("ApplicationArn", &iICym, nil, nil, ks, &eYfRo)
+var sBZOf = f("PrincipalId", &iZLYy, nil, nil, ks, &eBZOf)
+var svX0w = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &evX0w)
+var s0YYo = s(&i0YYo, nil, nil, kT, &e0YYo)
+var sxtqj = s(&ixtqj, &mxtqj, nil, kT, &extqj)
+var sQZhp = f("InstanceArn", &ijuBD, nil, nil, ks, &eQZhp)
+var shB8k = f("ApplicationProviderArn", &iFns2, nil, nil, ks, &ehB8k)
+var skDP8 = f("Name", &izw5z, nil, nil, ks, &ekDP8)
+var sRyc0 = f("Description", &iaKgY, nil, nil, ks, &eRyc0)
+var sBsY6 = f("PortalOptions", &iOXhc, &mOXhc, nil, kT, &eBsY6)
+var sE8FS = f("Tags", &ivT8A, &mvT8A, nil, kL, &eE8FS)
+var sa6jQ = f("Status", &iU6g2, &mU6g2, nil, ke, &ea6jQ)
+var seMtr = f("ClientToken", &iMQq9, nil, nil, ks, &eeMtr)
+var sRjpK = s(&iRjpK, &mRjpK, nil, kT, &eRjpK)
+var sl0zo = f("ApplicationArn", &iICym, nil, nil, ks, &el0zo)
+var ss7ge = f("InstanceArn", &ijuBD, nil, nil, ks, &es7ge)
+var sssE7 = f("IdentityStoreArn", &iyHQy, nil, nil, ks, &essE7)
+var synEo = s(&iynEo, &mynEo, nil, kT, &eynEo)
+var syaWw = f("InstanceArn", &ijuBD, nil, nil, ks, &eyaWw)
+var sUh9L = f("InstanceAccessControlAttributeConfiguration", &in4bG, &mn4bG, nil, kT, &eUh9L)
+var sAXM2 = s(&iAXM2, nil, nil, kT, &eAXM2)
+var sB2gY = s(&iB2gY, &mB2gY, nil, kT, &eB2gY)
+var sE9Ec = f("Name", &iFcM1, nil, nil, ks, &eE9Ec)
+var smUW4 = f("ClientToken", &iMQq9, nil, nil, ks, &emUW4)
+var sxxHN = f("Tags", &ivT8A, &mvT8A, nil, kL, &exxHN)
+var sokI9 = s(&iokI9, &mokI9, nil, kT, &eokI9)
+var sD8c5 = f("InstanceArn", &ijuBD, nil, nil, ks, &eD8c5)
+var soF1S = s(&ioF1S, &moF1S, nil, kT, &eoF1S)
+var sEwEp = f("Name", &ieZ3I, nil, nil, ks, &eEwEp)
+var sIY5s = f("Description", &i6GzM, nil, nil, ks, &eIY5s)
+var st1iw = f("InstanceArn", &ijuBD, nil, nil, ks, &et1iw)
+var so2Ki = f("SessionDuration", &i56P8, nil, nil, ks, &eo2Ki)
+var sup68 = f("RelayState", &iDkVR, nil, nil, ks, &eup68)
+var snmdA = f("Tags", &ivT8A, &mvT8A, nil, kL, &enmdA)
+var s0OYC = s(&i0OYC, &m0OYC, nil, kT, &e0OYC)
+var sJgEG = f("PermissionSet", &inbMx, &mnbMx, nil, kT, &eJgEG)
+var s6L73 = s(&i6L73, &m6L73, nil, kT, &e6L73)
+var s0MYn = f("InstanceArn", &ijuBD, nil, nil, ks, &e0MYn)
+var s8uXr = f("Name", &iYVha, nil, nil, ks, &e8uXr)
+var s5SLt = f("TrustedTokenIssuerType", &iGO5V, &mGO5V, nil, ke, &e5SLt)
+var s07QA = f("TrustedTokenIssuerConfiguration", &isWwG, &msWwG, nil, kU, &e07QA)
+var sR0iR = f("ClientToken", &iMQq9, nil, nil, ks, &eR0iR)
+var sNTEy = f("Tags", &ivT8A, &mvT8A, nil, kL, &eNTEy)
+var sKOXY = s(&iKOXY, &mKOXY, nil, kT, &eKOXY)
+var sg2PW = f("TrustedTokenIssuerArn", &iwfpB, nil, nil, ks, &eg2PW)
+var sSj4a = s(&iSj4a, &mSj4a, nil, kT, &eSj4a)
+var sE4d8 = f("InstanceArn", &ijuBD, nil, nil, ks, &eE4d8)
+var siBAe = f("TargetId", &iIs3n, nil, nil, ks, &eiBAe)
+var s698J = f("TargetType", &igzm5, &mgzm5, nil, ke, &e698J)
+var s5D4c = f("PermissionSetArn", &i1DkK, nil, nil, ks, &e5D4c)
+var sBm5b = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &eBm5b)
+var sVrlt = f("PrincipalId", &iZLYy, nil, nil, ks, &eVrlt)
+var sEts9 = s(&iEts9, &mEts9, nil, kT, &eEts9)
+var sLjUM = f("AccountAssignmentDeletionStatus", &iIB2j, &mIB2j, nil, kT, &eLjUM)
+var sy96w = s(&iy96w, &my96w, nil, kT, &ey96w)
+var s7M3d = f("ApplicationArn", &iICym, nil, nil, ks, &e7M3d)
+var swGgn = f("Scope", &ivZO5, nil, nil, ks, &ewGgn)
+var s4DKs = s(&i4DKs, &m4DKs, nil, kT, &e4DKs)
+var sEXva = f("ApplicationArn", &iICym, nil, nil, ks, &eEXva)
+var si4Pc = f("PrincipalId", &iZLYy, nil, nil, ks, &ei4Pc)
+var sDNo1 = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &eDNo1)
+var sZv45 = s(&iZv45, nil, nil, kT, &eZv45)
+var sbKuC = s(&ibKuC, &mbKuC, nil, kT, &ebKuC)
+var sQkas = f("ApplicationArn", &iICym, nil, nil, ks, &eQkas)
+var sw5fI = f("AuthenticationMethodType", &iQGPz, &mQGPz, nil, ke, &ew5fI)
+var sVu99 = s(&iVu99, &mVu99, nil, kT, &eVu99)
+var syvpH = f("ApplicationArn", &iICym, nil, nil, ks, &eyvpH)
+var s1YQ2 = f("GrantType", &iG8vX, &mG8vX, nil, ke, &e1YQ2)
+var sU60K = s(&iU60K, &mU60K, nil, kT, &eU60K)
+var s7ZIq = f("ApplicationArn", &iICym, nil, nil, ks, &e7ZIq)
+var shn6N = s(&ihn6N, nil, nil, kT, &ehn6N)
+var sLLMo = s(&iLLMo, &mLLMo, nil, kT, &eLLMo)
+var s9a9S = f("InstanceArn", &ijuBD, nil, nil, ks, &e9a9S)
+var slq0t = f("PermissionSetArn", &i1DkK, nil, nil, ks, &elq0t)
+var s9qnG = s(&i9qnG, nil, nil, kT, &e9qnG)
+var sgrLj = s(&igrLj, &mgrLj, nil, kT, &egrLj)
+var sI60u = f("InstanceArn", &ijuBD, nil, nil, ks, &eI60u)
+var snxS4 = s(&inxS4, nil, nil, kT, &enxS4)
+var sXkzs = s(&iXkzs, &mXkzs, nil, kT, &eXkzs)
+var s1VJZ = f("InstanceArn", &ijuBD, nil, nil, ks, &e1VJZ)
+var sz11l = s(&iz11l, nil, nil, kT, &ez11l)
+var sZDOP = s(&iZDOP, &mZDOP, nil, kT, &eZDOP)
+var sHyrx = f("InstanceArn", &ijuBD, nil, nil, ks, &eHyrx)
+var suEz8 = f("PermissionSetArn", &i1DkK, nil, nil, ks, &euEz8)
+var sfkVr = s(&ifkVr, nil, nil, kT, &efkVr)
+var seozK = s(&ieozK, &meozK, nil, kT, &eeozK)
+var sf7XT = f("InstanceArn", &ijuBD, nil, nil, ks, &ef7XT)
+var sfSCk = f("PermissionSetArn", &i1DkK, nil, nil, ks, &efSCk)
+var scUQL = s(&icUQL, nil, nil, kT, &ecUQL)
+var sWkaH = s(&iWkaH, &mWkaH, nil, kT, &eWkaH)
+var sXf3w = f("TrustedTokenIssuerArn", &iwfpB, nil, nil, ks, &eXf3w)
+var s19Qy = s(&i19Qy, nil, nil, kT, &e19Qy)
+var sZMR7 = s(&iZMR7, &mZMR7, nil, kT, &eZMR7)
+var sTwvR = f("InstanceArn", &ijuBD, nil, nil, ks, &eTwvR)
+var sqwD0 = f("AccountAssignmentCreationRequestId", &iFfTS, nil, nil, ks, &eqwD0)
+var sENr2 = s(&iENr2, &mENr2, nil, kT, &eENr2)
+var sPGJ6 = f("AccountAssignmentCreationStatus", &iIB2j, &mIB2j, nil, kT, &ePGJ6)
+var stG0J = s(&itG0J, &mtG0J, nil, kT, &etG0J)
+var sZ6JA = f("InstanceArn", &ijuBD, nil, nil, ks, &eZ6JA)
+var spZlr = f("AccountAssignmentDeletionRequestId", &iFfTS, nil, nil, ks, &epZlr)
+var sOaMa = s(&iOaMa, &mOaMa, nil, kT, &eOaMa)
+var s8Ska = f("AccountAssignmentDeletionStatus", &iIB2j, &mIB2j, nil, kT, &e8Ska)
+var sNxwL = s(&iNxwL, &mNxwL, nil, kT, &eNxwL)
+var sWPW4 = f("ApplicationArn", &iICym, nil, nil, ks, &eWPW4)
+var sawqy = f("PrincipalId", &iZLYy, nil, nil, ks, &eawqy)
+var s08Zt = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &e08Zt)
+var sEJas = s(&iEJas, &mEJas, nil, kT, &eEJas)
+var sptY0 = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &eptY0)
+var sU0lG = f("PrincipalId", &iZLYy, nil, nil, ks, &eU0lG)
+var s2DGt = f("ApplicationArn", &iICym, nil, nil, ks, &e2DGt)
+var sBetu = s(&iBetu, &mBetu, nil, kT, &eBetu)
+var sk2ou = f("ApplicationArn", &iICym, nil, nil, ks, &ek2ou)
+var srBka = s(&irBka, &mrBka, nil, kT, &erBka)
+var sL5OW = f("ApplicationArn", &iICym, nil, nil, ks, &eL5OW)
+var sf9yg = f("ApplicationProviderArn", &iFns2, nil, nil, ks, &ef9yg)
+var smQxa = f("Name", &izw5z, nil, nil, ks, &emQxa)
+var srZo9 = f("ApplicationAccount", &iB6R6, nil, nil, ks, &erZo9)
+var sngtY = f("InstanceArn", &ijuBD, nil, nil, ks, &engtY)
+var srFLh = f("IdentityStoreArn", &iyHQy, nil, nil, ks, &erFLh)
+var sfwNc = f("Status", &iU6g2, &mU6g2, nil, ke, &efwNc)
+var sRa6o = f("PortalOptions", &iOXhc, &mOXhc, nil, kT, &eRa6o)
+var sBpSp = f("Description", &iaKgY, nil, nil, ks, &eBpSp)
+var slCu1 = f("CreatedDate", &iLagr, nil, nil, kt, &elCu1)
+var stxkL = f("CreatedFrom", &iBeaJ, nil, nil, ks, &etxkL)
+var ste82 = s(&ite82, &mte82, nil, kT, &ete82)
+var sjZ3Z = f("ApplicationProviderArn", &iFns2, nil, nil, ks, &ejZ3Z)
+var s7LjC = s(&i7LjC, &m7LjC, nil, kT, &e7LjC)
+var s7K3s = f("ApplicationProviderArn", &iFns2, nil, nil, ks, &e7K3s)
+var stFCq = f("FederationProtocol", &iELFK, &mELFK, nil, ke, &etFCq)
+var sFfPf = f("DisplayData", &ib4wU, &mb4wU, nil, kT, &eFfPf)
+var sfL4H = f("ResourceServerConfig", &ikVch, &mkVch, nil, kT, &efL4H)
+var shO32 = s(&ihO32, &mhO32, nil, kT, &ehO32)
+var sfEM9 = f("InstanceArn", &ijuBD, nil, nil, ks, &efEM9)
+var sfBrN = s(&ifBrN, &mfBrN, nil, kT, &efBrN)
+var sk0h8 = f("Status", &iyMF8, &myMF8, nil, ke, &ek0h8)
+var sInbR = f("StatusReason", &isb6u, nil, nil, ks, &eInbR)
+var svW4b = f("InstanceAccessControlAttributeConfiguration", &in4bG, &mn4bG, nil, kT, &evW4b)
+var sgIni = s(&igIni, &mgIni, nil, kT, &egIni)
+var sXssW = f("InstanceArn", &ijuBD, nil, nil, ks, &eXssW)
+var stBik = s(&itBik, &mtBik, nil, kT, &etBik)
+var s5tr2 = f("InstanceArn", &ijuBD, nil, nil, ks, &e5tr2)
+var sCJIX = f("IdentityStoreId", &itlYD, nil, nil, ks, &eCJIX)
+var s6yn4 = f("IdentityStoreArn", &isRN5, nil, nil, ks, &e6yn4)
+var sMZeF = f("OwnerAccountId", &iB6R6, nil, nil, ks, &eMZeF)
+var sLygg = f("Name", &iFcM1, nil, nil, ks, &eLygg)
+var sUlDI = f("CreatedDate", &iLagr, nil, nil, kt, &eUlDI)
+var suWw5 = f("Status", &igriZ, &mgriZ, nil, ke, &euWw5)
+var slC9H = f("StatusReason", &iciLx, nil, nil, ks, &elC9H)
+var sC38l = f("PrimaryRegion", &iBeaJ, nil, nil, ks, &eC38l)
+var sA0oh = f("Regions", &iUuoB, &mUuoB, nil, kL, &eA0oh)
+var st0E3 = f("EncryptionConfigurationDetails", &irDMX, &mrDMX, nil, kT, &et0E3)
+var sIU4d = f("NetworkConfigurationDetails", &ilhqr, &mlhqr, nil, kT, &eIU4d)
+var swoK6 = f("PermissionSetsEnabled", &pBoolean, nil, nil, kz, &ewoK6)
+var sI0j1 = s(&iI0j1, &mI0j1, nil, kT, &eI0j1)
+var seg1g = f("InstanceArn", &ijuBD, nil, nil, ks, &eeg1g)
+var sONZv = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eONZv)
+var sapKE = s(&iapKE, &mapKE, nil, kT, &eapKE)
+var sEFfy = f("PermissionSet", &inbMx, &mnbMx, nil, kT, &eEFfy)
+var sUFVK = s(&iUFVK, &mUFVK, nil, kT, &eUFVK)
+var sTdoM = f("InstanceArn", &ijuBD, nil, nil, ks, &eTdoM)
+var sXqDk = f("ProvisionPermissionSetRequestId", &iFfTS, nil, nil, ks, &eXqDk)
+var sXXd2 = s(&iXXd2, &mXXd2, nil, kT, &eXXd2)
+var sLtOG = f("PermissionSetProvisioningStatus", &iHIxS, &mHIxS, nil, kT, &eLtOG)
+var sD6wl = s(&iD6wl, &mD6wl, nil, kT, &eD6wl)
+var s02OM = f("InstanceArn", &ijuBD, nil, nil, ks, &e02OM)
+var sm0Io = f("RegionName", &iBeaJ, nil, nil, ks, &em0Io)
+var sqlHT = s(&iqlHT, &mqlHT, nil, kT, &eqlHT)
+var s6v9f = f("RegionName", &iBeaJ, nil, nil, ks, &e6v9f)
+var sbs8s = f("Status", &ikdpw, &mkdpw, nil, ke, &ebs8s)
+var sGdgb = f("AddedDate", &iLagr, nil, nil, kt, &eGdgb)
+var slcVC = f("IsPrimaryRegion", &imCk2, nil, nil, kz, &elcVC)
+var sXIvE = s(&iXIvE, &mXIvE, nil, kT, &eXIvE)
+var syCXS = f("TrustedTokenIssuerArn", &iwfpB, nil, nil, ks, &eyCXS)
+var sCgYz = s(&iCgYz, &mCgYz, nil, kT, &eCgYz)
+var sAlGe = f("TrustedTokenIssuerArn", &iwfpB, nil, nil, ks, &eAlGe)
+var sA1o2 = f("Name", &iYVha, nil, nil, ks, &eA1o2)
+var s1UN2 = f("TrustedTokenIssuerType", &iGO5V, &mGO5V, nil, ke, &e1UN2)
+var sX0SE = f("TrustedTokenIssuerConfiguration", &isWwG, &msWwG, nil, kU, &eX0SE)
+var sW7GE = s(&iW7GE, &mW7GE, nil, kT, &eW7GE)
+var s3avg = f("InstanceArn", &ijuBD, nil, nil, ks, &e3avg)
+var sXK8I = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eXK8I)
+var sLYwp = f("CustomerManagedPolicyReference", &i2tLs, &m2tLs, nil, kT, &eLYwp)
+var smZ83 = s(&imZ83, nil, nil, kT, &emZ83)
+var swJlB = s(&iwJlB, &mwJlB, nil, kT, &ewJlB)
+var sProF = f("InstanceArn", &ijuBD, nil, nil, ks, &eProF)
+var ssheo = f("PermissionSetArn", &i1DkK, nil, nil, ks, &esheo)
+var s7elA = f("ManagedPolicyArn", &iRbd7, nil, nil, ks, &e7elA)
+var sOyWp = s(&iOyWp, nil, nil, kT, &eOyWp)
+var sSHQI = s(&iSHQI, &mSHQI, nil, kT, &eSHQI)
+var smrAX = f("ApplicationArn", &iICym, nil, nil, ks, &emrAX)
+var sJ8jO = f("Scope", &ivZO5, nil, nil, ks, &eJ8jO)
+var sAtC3 = s(&iAtC3, &mAtC3, nil, kT, &eAtC3)
+var sjIAw = f("Scope", &ivZO5, nil, nil, ks, &ejIAw)
+var sQgp7 = f("AuthorizedTargets", &ijIAx, &mjIAx, nil, kL, &eQgp7)
+var scN4u = s(&icN4u, &mcN4u, nil, kT, &ecN4u)
+var stllI = f("ApplicationArn", &iICym, nil, nil, ks, &etllI)
+var sHpuO = s(&iHpuO, &mHpuO, nil, kT, &eHpuO)
+var sgWK3 = f("AssignmentRequired", &iLpBt, nil, nil, kz, &egWK3)
+var sJhRm = s(&iJhRm, &mJhRm, nil, kT, &eJhRm)
+var sH820 = f("ApplicationArn", &iICym, nil, nil, ks, &eH820)
+var sXoCw = f("AuthenticationMethodType", &iQGPz, &mQGPz, nil, ke, &eXoCw)
+var sMPlt = s(&iMPlt, &mMPlt, nil, kT, &eMPlt)
+var sOgXR = f("AuthenticationMethod", &i3DU6, &m3DU6, nil, kU, &eOgXR)
+var s0wTX = s(&i0wTX, &m0wTX, nil, kT, &e0wTX)
+var shmNW = f("ApplicationArn", &iICym, nil, nil, ks, &ehmNW)
+var s0xiD = f("GrantType", &iG8vX, &mG8vX, nil, ke, &e0xiD)
+var sTsUS = s(&iTsUS, &mTsUS, nil, kT, &eTsUS)
+var sy0qd = f("Grant", &ie7r4, &me7r4, nil, kU, &ey0qd)
+var sndR0 = s(&indR0, &mndR0, nil, kT, &endR0)
+var s5awl = f("ApplicationArn", &iICym, nil, nil, ks, &e5awl)
+var sf1bi = s(&if1bi, &mf1bi, nil, kT, &ef1bi)
+var srULj = f("UserBackgroundSessionApplicationStatus", &iF44G, &mF44G, nil, ke, &erULj)
+var sgTtg = s(&igTtg, &mgTtg, nil, kT, &egTtg)
+var sXLZ6 = f("InstanceArn", &ijuBD, nil, nil, ks, &eXLZ6)
+var swXZ0 = f("PermissionSetArn", &i1DkK, nil, nil, ks, &ewXZ0)
+var srBw4 = s(&irBw4, &mrBw4, nil, kT, &erBw4)
+var sLtrL = f("InlinePolicy", &iwhKP, nil, nil, ks, &eLtrL)
+var s8Qq3 = s(&i8Qq3, &m8Qq3, nil, kT, &e8Qq3)
+var sCTS1 = f("InstanceArn", &ijuBD, nil, nil, ks, &eCTS1)
+var sBzYJ = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eBzYJ)
+var sOpBx = s(&iOpBx, &mOpBx, nil, kT, &eOpBx)
+var sWXdV = f("PermissionsBoundary", &i5qFE, &m5qFE, nil, kT, &eWXdV)
+var surMw = s(&iurMw, &murMw, nil, kT, &eurMw)
+var speyH = f("InstanceArn", &ijuBD, nil, nil, ks, &epeyH)
+var sM9sE = f("MaxResults", &iXYwW, nil, nil, ki, &eM9sE)
+var sEyai = f("NextToken", &iu3R1, nil, nil, ks, &eEyai)
+var sYfbI = f("Filter", &itw9h, &mtw9h, nil, kT, &eYfbI)
+var ssQm7 = s(&isQm7, &msQm7, nil, kT, &esQm7)
+var ss0lD = f("AccountAssignmentsCreationStatus", &imBNJ, &mmBNJ, nil, kL, &es0lD)
+var suAMM = f("NextToken", &iu3R1, nil, nil, ks, &euAMM)
+var sj3Ga = s(&ij3Ga, &mj3Ga, nil, kT, &ej3Ga)
+var sdKzX = f("InstanceArn", &ijuBD, nil, nil, ks, &edKzX)
+var syJLT = f("MaxResults", &iXYwW, nil, nil, ki, &eyJLT)
+var sVxji = f("NextToken", &iu3R1, nil, nil, ks, &eVxji)
+var smwL0 = f("Filter", &itw9h, &mtw9h, nil, kT, &emwL0)
+var sIYAw = s(&iIYAw, &mIYAw, nil, kT, &eIYAw)
+var szYFH = f("AccountAssignmentsDeletionStatus", &imBNJ, &mmBNJ, nil, kL, &ezYFH)
+var sN6BC = f("NextToken", &iu3R1, nil, nil, ks, &eN6BC)
+var sGOH3 = s(&iGOH3, &mGOH3, nil, kT, &eGOH3)
+var s1nlX = f("InstanceArn", &ijuBD, nil, nil, ks, &e1nlX)
+var s9Ffz = f("PrincipalId", &iZLYy, nil, nil, ks, &e9Ffz)
+var sSdAC = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &eSdAC)
+var sq84T = f("Filter", &i1wDB, &m1wDB, nil, kT, &eq84T)
+var soBLh = f("NextToken", &iu3R1, nil, nil, ks, &eoBLh)
+var sCxMb = f("MaxResults", &iXYwW, nil, nil, ki, &eCxMb)
+var svVy3 = s(&ivVy3, &mvVy3, nil, kT, &evVy3)
+var sEFdQ = f("AccountAssignments", &iD4c9, &mD4c9, nil, kL, &eEFdQ)
+var scDdK = f("NextToken", &iu3R1, nil, nil, ks, &ecDdK)
+var s38HK = s(&i38HK, &m38HK, nil, kT, &e38HK)
+var sOpv2 = f("InstanceArn", &ijuBD, nil, nil, ks, &eOpv2)
+var ssA2o = f("AccountId", &iIs3n, nil, nil, ks, &esA2o)
+var sVw2W = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eVw2W)
+var s5c8h = f("MaxResults", &iXYwW, nil, nil, ki, &e5c8h)
+var sIkEc = f("NextToken", &iu3R1, nil, nil, ks, &eIkEc)
+var s6Kl1 = s(&i6Kl1, &m6Kl1, nil, kT, &e6Kl1)
+var skWO8 = f("AccountAssignments", &iXHkD, &mXHkD, nil, kL, &ekWO8)
+var seABH = f("NextToken", &iu3R1, nil, nil, ks, &eeABH)
+var sbERV = s(&ibERV, &mbERV, nil, kT, &ebERV)
+var sKHd9 = f("InstanceArn", &ijuBD, nil, nil, ks, &eKHd9)
+var swoAx = f("PermissionSetArn", &i1DkK, nil, nil, ks, &ewoAx)
+var so7ns = f("ProvisioningStatus", &ial0p, &mal0p, nil, ke, &eo7ns)
+var sxnsi = f("MaxResults", &iXYwW, nil, nil, ki, &exnsi)
+var sSVDB = f("NextToken", &iu3R1, nil, nil, ks, &eSVDB)
+var sUM2V = s(&iUM2V, &mUM2V, nil, kT, &eUM2V)
+var sqa7M = f("AccountIds", &i7V3s, &m7V3s, nil, kL, &eqa7M)
+var sjpBw = f("NextToken", &iu3R1, nil, nil, ks, &ejpBw)
+var sscMQ = s(&iscMQ, &mscMQ, nil, kT, &escMQ)
+var sVYAV = f("ApplicationArn", &iICym, nil, nil, ks, &eVYAV)
+var slMYJ = f("MaxResults", &iXYwW, nil, nil, ki, &elMYJ)
+var sAV1Z = f("NextToken", &iu3R1, nil, nil, ks, &eAV1Z)
+var ssxoV = s(&isxoV, &msxoV, nil, kT, &esxoV)
+var sFx7z = f("Scopes", &iQVJ9, &mQVJ9, nil, kL, &eFx7z)
+var sHazl = f("NextToken", &iu3R1, nil, nil, ks, &eHazl)
+var sEzG3 = s(&iEzG3, &mEzG3, nil, kT, &eEzG3)
+var sCOTS = f("InstanceArn", &ijuBD, nil, nil, ks, &eCOTS)
+var szKpz = f("PrincipalId", &iZLYy, nil, nil, ks, &ezKpz)
+var s7cjE = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &e7cjE)
+var soIID = f("Filter", &iCCgO, &mCCgO, nil, kT, &eoIID)
+var s9pO9 = f("NextToken", &iu3R1, nil, nil, ks, &e9pO9)
+var sUFOH = f("MaxResults", &iXYwW, nil, nil, ki, &eUFOH)
+var s4koJ = s(&i4koJ, &m4koJ, nil, kT, &e4koJ)
+var smVyh = f("ApplicationAssignments", &iIvlY, &mIvlY, nil, kL, &emVyh)
+var sXDdo = f("NextToken", &iu3R1, nil, nil, ks, &eXDdo)
+var sC7JE = s(&iC7JE, &mC7JE, nil, kT, &eC7JE)
+var sgJMO = f("ApplicationArn", &iICym, nil, nil, ks, &egJMO)
+var spfoc = f("MaxResults", &iXYwW, nil, nil, ki, &epfoc)
+var s1ngG = f("NextToken", &iu3R1, nil, nil, ks, &e1ngG)
+var sV6lh = s(&iV6lh, &mV6lh, nil, kT, &eV6lh)
+var sNpre = f("ApplicationAssignments", &iyeFT, &myeFT, nil, kL, &eNpre)
+var soiPj = f("NextToken", &iu3R1, nil, nil, ks, &eoiPj)
+var sdt4K = s(&idt4K, &mdt4K, nil, kT, &edt4K)
+var s7l87 = f("ApplicationArn", &iICym, nil, nil, ks, &e7l87)
+var s00PY = f("NextToken", &iu3R1, nil, nil, ks, &e00PY)
+var snhy6 = s(&inhy6, &mnhy6, nil, kT, &enhy6)
+var sPIGJ = f("AuthenticationMethods", &iSSKk, &mSSKk, nil, kL, &ePIGJ)
+var sgfmd = f("NextToken", &iu3R1, nil, nil, ks, &egfmd)
+var sSqlA = s(&iSqlA, &mSqlA, nil, kT, &eSqlA)
+var siucr = f("ApplicationArn", &iICym, nil, nil, ks, &eiucr)
+var sgnxw = f("NextToken", &iu3R1, nil, nil, ks, &egnxw)
+var sGb2O = s(&iGb2O, &mGb2O, nil, kT, &eGb2O)
+var sGS6C = f("Grants", &ixZpx, &mxZpx, nil, kL, &eGS6C)
+var sWhzV = f("NextToken", &iu3R1, nil, nil, ks, &eWhzV)
+var sxNMB = s(&ixNMB, &mxNMB, nil, kT, &exNMB)
+var sl0iA = f("MaxResults", &iXYwW, nil, nil, ki, &el0iA)
+var sHf5C = f("NextToken", &iu3R1, nil, nil, ks, &eHf5C)
+var sUqQS = s(&iUqQS, &mUqQS, nil, kT, &eUqQS)
+var sa84j = f("ApplicationProviders", &igd8c, &mgd8c, nil, kL, &ea84j)
+var sXcgM = f("NextToken", &iu3R1, nil, nil, ks, &eXcgM)
+var slCNQ = s(&ilCNQ, &mlCNQ, nil, kT, &elCNQ)
+var s4pEg = f("InstanceArn", &ijuBD, nil, nil, ks, &e4pEg)
+var seCXC = f("MaxResults", &iXYwW, nil, nil, ki, &eeCXC)
+var sCqVT = f("NextToken", &iu3R1, nil, nil, ks, &eCqVT)
+var sCxa4 = f("Filter", &iwpGk, &mwpGk, nil, kT, &eCxa4)
+var sm9f6 = s(&im9f6, &mm9f6, nil, kT, &em9f6)
+var se49I = f("Applications", &izHcs, &mzHcs, nil, kL, &ee49I)
+var sW9TT = f("NextToken", &iu3R1, nil, nil, ks, &eW9TT)
+var slahj = s(&ilahj, &mlahj, nil, kT, &elahj)
+var sT0Uw = f("InstanceArn", &ijuBD, nil, nil, ks, &eT0Uw)
+var sFrJJ = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eFrJJ)
+var sPg0N = f("MaxResults", &iXYwW, nil, nil, ki, &ePg0N)
+var snnRI = f("NextToken", &iu3R1, nil, nil, ks, &ennRI)
+var sw0YK = s(&iw0YK, &mw0YK, nil, kT, &ew0YK)
+var ssueO = f("CustomerManagedPolicyReferences", &ijhMl, &mjhMl, nil, kL, &esueO)
+var sLFoY = f("NextToken", &iu3R1, nil, nil, ks, &eLFoY)
+var szVpO = s(&izVpO, &mzVpO, nil, kT, &ezVpO)
+var sYJyJ = f("MaxResults", &iXYwW, nil, nil, ki, &eYJyJ)
+var saoZr = f("NextToken", &iu3R1, nil, nil, ks, &eaoZr)
+var s7wf0 = f("RegionScope", &iNj13, &mNj13, nil, ke, &e7wf0)
+var skKmj = s(&ikKmj, &mkKmj, nil, kT, &ekKmj)
+var sE81s = f("Instances", &ioo4W, &moo4W, nil, kL, &eE81s)
+var sq3ph = f("NextToken", &iu3R1, nil, nil, ks, &eq3ph)
+var sZxlc = s(&iZxlc, &mZxlc, nil, kT, &eZxlc)
+var s3C2i = f("InstanceArn", &ijuBD, nil, nil, ks, &e3C2i)
+var sVNrF = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eVNrF)
+var sZ3iz = f("MaxResults", &iXYwW, nil, nil, ki, &eZ3iz)
+var sLqZA = f("NextToken", &iu3R1, nil, nil, ks, &eLqZA)
+var snrny = s(&inrny, &mnrny, nil, kT, &enrny)
+var szkkF = f("AttachedManagedPolicies", &iyABC, &myABC, nil, kL, &ezkkF)
+var sNmQY = f("NextToken", &iu3R1, nil, nil, ks, &eNmQY)
+var sVw6S = s(&iVw6S, &mVw6S, nil, kT, &eVw6S)
+var sAmci = f("InstanceArn", &ijuBD, nil, nil, ks, &eAmci)
+var sOInb = f("MaxResults", &iXYwW, nil, nil, ki, &eOInb)
+var syBp0 = f("NextToken", &iu3R1, nil, nil, ks, &eyBp0)
+var sFS3O = f("Filter", &itw9h, &mtw9h, nil, kT, &eFS3O)
+var sn27r = s(&in27r, &mn27r, nil, kT, &en27r)
+var sCiUp = f("PermissionSetsProvisioningStatus", &iSW5h, &mSW5h, nil, kL, &eCiUp)
+var sOG9W = f("NextToken", &iu3R1, nil, nil, ks, &eOG9W)
+var sdRae = s(&idRae, &mdRae, nil, kT, &edRae)
+var siZlI = f("InstanceArn", &ijuBD, nil, nil, ks, &eiZlI)
+var sVR4c = f("NextToken", &iu3R1, nil, nil, ks, &eVR4c)
+var sNO17 = f("MaxResults", &iXYwW, nil, nil, ki, &eNO17)
+var sp5Ud = s(&ip5Ud, &mp5Ud, nil, kT, &ep5Ud)
+var s91zz = f("PermissionSets", &iETj8, &mETj8, nil, kL, &e91zz)
+var sVi8f = f("NextToken", &iu3R1, nil, nil, ks, &eVi8f)
+var sBalw = s(&iBalw, &mBalw, nil, kT, &eBalw)
+var sQlGF = f("InstanceArn", &ijuBD, nil, nil, ks, &eQlGF)
+var sZlgy = f("AccountId", &iB6R6, nil, nil, ks, &eZlgy)
+var skRG6 = f("ProvisioningStatus", &ial0p, &mal0p, nil, ke, &ekRG6)
+var sQHPW = f("MaxResults", &iXYwW, nil, nil, ki, &eQHPW)
+var szTvO = f("NextToken", &iu3R1, nil, nil, ks, &ezTvO)
+var sBrGp = s(&iBrGp, &mBrGp, nil, kT, &eBrGp)
+var sUWhv = f("NextToken", &iu3R1, nil, nil, ks, &eUWhv)
+var slpLQ = f("PermissionSets", &iETj8, &mETj8, nil, kL, &elpLQ)
+var syDbt = s(&iyDbt, &myDbt, nil, kT, &eyDbt)
+var s54HD = f("InstanceArn", &ijuBD, nil, nil, ks, &e54HD)
+var sJorm = f("MaxResults", &iXYwW, nil, nil, ki, &eJorm)
+var sUvcC = f("NextToken", &iu3R1, nil, nil, ks, &eUvcC)
+var sHrRA = s(&iHrRA, &mHrRA, nil, kT, &eHrRA)
+var sbLTz = f("Regions", &iUuoB, &mUuoB, nil, kL, &ebLTz)
+var s4aRB = f("NextToken", &iu3R1, nil, nil, ks, &e4aRB)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var szjGf = f("InstanceArn", &ijuBD, nil, nil, ks, &ezjGf)
+var scWhG = f("ResourceArn", &ivEEy, nil, nil, ks, &ecWhG)
+var sfPPX = f("NextToken", &iu3R1, nil, nil, ks, &efPPX)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sp5cC = f("NextToken", &iu3R1, nil, nil, ks, &ep5cC)
+var sLOaF = s(&iLOaF, &mLOaF, nil, kT, &eLOaF)
+var sjekv = f("InstanceArn", &ijuBD, nil, nil, ks, &ejekv)
+var sn66W = f("MaxResults", &iXYwW, nil, nil, ki, &en66W)
+var srKva = f("NextToken", &iu3R1, nil, nil, ks, &erKva)
+var sShKK = s(&iShKK, &mShKK, nil, kT, &eShKK)
+var sT4af = f("TrustedTokenIssuers", &iQyWW, &mQyWW, nil, kL, &eT4af)
+var s2vkd = f("NextToken", &iu3R1, nil, nil, ks, &e2vkd)
+var s1ZM6 = s(&i1ZM6, &m1ZM6, nil, kT, &e1ZM6)
+var s1NHz = f("InstanceArn", &ijuBD, nil, nil, ks, &e1NHz)
+var sl68L = f("PermissionSetArn", &i1DkK, nil, nil, ks, &el68L)
+var sOMU1 = f("TargetId", &iIs3n, nil, nil, ks, &eOMU1)
+var s3KXC = f("TargetType", &iivvV, &mivvV, nil, ke, &e3KXC)
+var siiEW = s(&iiiEW, &miiEW, nil, kT, &eiiEW)
+var sxS3X = f("PermissionSetProvisioningStatus", &iHIxS, &mHIxS, nil, kT, &exS3X)
+var s1d9l = s(&i1d9l, &m1d9l, nil, kT, &e1d9l)
+var sUgi1 = f("Scope", &ivZO5, nil, nil, ks, &eUgi1)
+var sZZxE = f("AuthorizedTargets", &ijIAx, &mjIAx, nil, kL, &eZZxE)
+var sZLfd = f("ApplicationArn", &iICym, nil, nil, ks, &eZLfd)
+var syALT = s(&iyALT, &myALT, nil, kT, &eyALT)
+var sGRUj = f("ApplicationArn", &iICym, nil, nil, ks, &eGRUj)
+var slpiu = f("AssignmentRequired", &iLpBt, nil, nil, kz, &elpiu)
+var sZhGl = s(&iZhGl, nil, nil, kT, &eZhGl)
+var sDR2X = s(&iDR2X, &mDR2X, nil, kT, &eDR2X)
+var sLdvr = f("ApplicationArn", &iICym, nil, nil, ks, &eLdvr)
+var sAfjt = f("AuthenticationMethodType", &iQGPz, &mQGPz, nil, ke, &eAfjt)
+var sA2m8 = f("AuthenticationMethod", &i3DU6, &m3DU6, nil, kU, &eA2m8)
+var sRtEJ = s(&iRtEJ, &mRtEJ, nil, kT, &eRtEJ)
+var svkWo = f("ApplicationArn", &iICym, nil, nil, ks, &evkWo)
+var sVERm = f("GrantType", &iG8vX, &mG8vX, nil, ke, &eVERm)
+var s6dsd = f("Grant", &ie7r4, &me7r4, nil, kU, &e6dsd)
+var sM5Mn = s(&iM5Mn, &mM5Mn, nil, kT, &eM5Mn)
+var sXXEL = f("ApplicationArn", &iICym, nil, nil, ks, &eXXEL)
+var s7Vot = f("UserBackgroundSessionApplicationStatus", &iF44G, &mF44G, nil, ke, &e7Vot)
+var s6H4R = s(&i6H4R, nil, nil, kT, &e6H4R)
+var sdhwq = s(&idhwq, &mdhwq, nil, kT, &edhwq)
+var s2INe = f("InstanceArn", &ijuBD, nil, nil, ks, &e2INe)
+var sO92T = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eO92T)
+var sOLwK = f("InlinePolicy", &iwhKP, nil, nil, ks, &eOLwK)
+var s4t7a = s(&i4t7a, nil, nil, kT, &e4t7a)
+var sLTvG = s(&iLTvG, &mLTvG, nil, kT, &eLTvG)
+var scdub = f("InstanceArn", &ijuBD, nil, nil, ks, &ecdub)
+var sosDn = f("PermissionSetArn", &i1DkK, nil, nil, ks, &eosDn)
+var sbu3N = f("PermissionsBoundary", &i5qFE, &m5qFE, nil, kT, &ebu3N)
+var sDAPR = s(&iDAPR, nil, nil, kT, &eDAPR)
+var sAj44 = s(&iAj44, &mAj44, nil, kT, &eAj44)
+var sBy00 = f("InstanceArn", &ijuBD, nil, nil, ks, &eBy00)
+var sob7J = f("RegionName", &iBeaJ, nil, nil, ks, &eob7J)
+var ses5s = s(&ies5s, &mes5s, nil, kT, &ees5s)
+var sk9gs = f("Status", &ikdpw, &mkdpw, nil, ke, &ek9gs)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var s00by = f("InstanceArn", &ijuBD, nil, nil, ks, &e00by)
+var sRXzc = f("ResourceArn", &ivEEy, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sZLBq = f("InstanceArn", &ijuBD, nil, nil, ks, &eZLBq)
+var stqNI = f("ResourceArn", &ivEEy, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sS3Ed = s(&iS3Ed, &mS3Ed, nil, kT, &eS3Ed)
+var skzx8 = f("ApplicationArn", &iICym, nil, nil, ks, &ekzx8)
+var swCKc = f("Name", &izw5z, nil, nil, ks, &ewCKc)
+var sUtzg = f("Description", &iaKgY, nil, nil, ks, &eUtzg)
+var swFqZ = f("Status", &iU6g2, &mU6g2, nil, ke, &ewFqZ)
+var sVPe3 = f("PortalOptions", &i4Cj0, &m4Cj0, nil, kT, &eVPe3)
+var s2lom = s(&i2lom, nil, nil, kT, &e2lom)
+var sjmzC = s(&ijmzC, &mjmzC, nil, kT, &ejmzC)
+var sG7Mj = f("InstanceArn", &ijuBD, nil, nil, ks, &eG7Mj)
+var s2AtK = f("InstanceAccessControlAttributeConfiguration", &in4bG, &mn4bG, nil, kT, &e2AtK)
+var sSkj6 = s(&iSkj6, nil, nil, kT, &eSkj6)
+var sEcKy = s(&iEcKy, &mEcKy, nil, kT, &eEcKy)
+var spNc7 = f("Name", &iFcM1, nil, nil, ks, &epNc7)
+var sdfnh = f("InstanceArn", &ijuBD, nil, nil, ks, &edfnh)
+var sAn9Y = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eAn9Y)
+var stR9y = f("PermissionSetsEnabled", &pBoolean, nil, nil, kz, &etR9y)
+var sZIES = f("NetworkConfiguration", &ilhqr, &mlhqr, nil, kT, &eZIES)
+var sSYSb = s(&iSYSb, nil, nil, kT, &eSYSb)
+var sMds5 = s(&iMds5, &mMds5, nil, kT, &eMds5)
+var saB9M = f("InstanceArn", &ijuBD, nil, nil, ks, &eaB9M)
+var s9Sdt = f("PermissionSetArn", &i1DkK, nil, nil, ks, &e9Sdt)
+var snPml = f("Description", &i6GzM, nil, nil, ks, &enPml)
+var s92P0 = f("SessionDuration", &i56P8, nil, nil, ks, &e92P0)
+var sW44m = f("RelayState", &iDkVR, nil, nil, ks, &eW44m)
+var sf7ey = s(&if7ey, nil, nil, kT, &ef7ey)
+var sXUq5 = s(&iXUq5, &mXUq5, nil, kT, &eXUq5)
+var slOMk = f("TrustedTokenIssuerArn", &iwfpB, nil, nil, ks, &elOMk)
+var szVAK = f("Name", &iYVha, nil, nil, ks, &ezVAK)
+var sItvA = f("TrustedTokenIssuerConfiguration", &iYREf, &mYREf, nil, kU, &eItvA)
+var sgKzK = s(&igKzK, nil, nil, kT, &egKzK)
+
+var AddRegion = &sFb97
+
+var AttachCustomerManagedPolicyReferenceToPermissionSet = &sNzby
+
+var AttachManagedPolicyToPermissionSet = &stky8
+
+var CreateAccountAssignment = &sfzH4
+
+var CreateApplication = &s3gdN
+
+var CreateApplicationAssignment = &spwzu
+
+var CreateInstance = &sdXbP
+
+var CreateInstanceAccessControlAttributeConfiguration = &sFX53
+
+var CreatePermissionSet = &sgC3s
+
+var CreateTrustedTokenIssuer = &sNrIS
+
+var DeleteAccountAssignment = &saqi2
+
+var DeleteApplication = &sE6nC
+
+var DeleteApplicationAccessScope = &sfyyO
+
+var DeleteApplicationAssignment = &sSYEr
+
+var DeleteApplicationAuthenticationMethod = &sc7AN
+
+var DeleteApplicationGrant = &sGUix
+
+var DeleteInlinePolicyFromPermissionSet = &sioxy
+
+var DeleteInstance = &sCt2N
+
+var DeleteInstanceAccessControlAttributeConfiguration = &sEIt7
+
+var DeletePermissionsBoundaryFromPermissionSet = &shx0H
+
+var DeletePermissionSet = &sho7H
+
+var DeleteTrustedTokenIssuer = &sbqqT
+
+var DescribeAccountAssignmentCreationStatus = &sj1tp
+
+var DescribeAccountAssignmentDeletionStatus = &sKWWo
+
+var DescribeApplication = &sbRMH
+
+var DescribeApplicationAssignment = &seGWP
+
+var DescribeApplicationProvider = &s5znM
+
+var DescribeInstance = &sYHBM
+
+var DescribeInstanceAccessControlAttributeConfiguration = &snhdN
+
+var DescribePermissionSet = &sOD7O
+
+var DescribePermissionSetProvisioningStatus = &sn6Kd
+
+var DescribeRegion = &ssfVp
+
+var DescribeTrustedTokenIssuer = &sVbUr
+
+var DetachCustomerManagedPolicyReferenceFromPermissionSet = &sj9KU
+
+var DetachManagedPolicyFromPermissionSet = &srGFd
+
+var GetApplicationAccessScope = &sGhNA
+
+var GetApplicationAssignmentConfiguration = &sil1l
+
+var GetApplicationAuthenticationMethod = &sWDX2
+
+var GetApplicationGrant = &sh3TD
+
+var GetApplicationSessionConfiguration = &s1Azf
+
+var GetInlinePolicyForPermissionSet = &so3Zr
+
+var GetPermissionsBoundaryForPermissionSet = &s1AWi
+
+var ListAccountAssignmentCreationStatus = &sXUEe
+
+var ListAccountAssignmentDeletionStatus = &snDUr
+
+var ListAccountAssignments = &sxQ4Y
+
+var ListAccountAssignmentsForPrincipal = &sAf9w
+
+var ListAccountsForProvisionedPermissionSet = &sITpG
+
+var ListApplicationAccessScopes = &sqgcv
+
+var ListApplicationAssignments = &sUSRK
+
+var ListApplicationAssignmentsForPrincipal = &siNIU
+
+var ListApplicationAuthenticationMethods = &suYVw
+
+var ListApplicationGrants = &sIS6b
+
+var ListApplicationProviders = &sewVw
+
+var ListApplications = &svyQH
+
+var ListCustomerManagedPolicyReferencesInPermissionSet = &slU4z
+
+var ListInstances = &sqE7M
+
+var ListManagedPoliciesInPermissionSet = &s2KgY
+
+var ListPermissionSetProvisioningStatus = &sEhsQ
+
+var ListPermissionSets = &s7ABi
+
+var ListPermissionSetsProvisionedToAccount = &sFNOP
+
+var ListRegions = &sa4rZ
+
+var ListTagsForResource = &sM9Sf
+
+var ListTrustedTokenIssuers = &sBLGb
+
+var ProvisionPermissionSet = &syJ1W
+
+var PutApplicationAccessScope = &sUeNz
+
+var PutApplicationAssignmentConfiguration = &sopbd
+
+var PutApplicationAuthenticationMethod = &sW8Jm
+
+var PutApplicationGrant = &sImch
+
+var PutApplicationSessionConfiguration = &sauDn
+
+var PutInlinePolicyToPermissionSet = &s3wzv
+
+var PutPermissionsBoundaryToPermissionSet = &sBPiO
+
+var RemoveRegion = &sgQvH
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateApplication = &smJVB
+
+var UpdateInstance = &sPYm9
+
+var UpdateInstanceAccessControlAttributeConfiguration = &sq7fs
+
+var UpdatePermissionSet = &sma9s
+
+var UpdateTrustedTokenIssuer = &sRoa5
+
+var _SWBExternalService = &sigcw
+
+var AccessControlAttribute = &sdon0
+var AccessControlAttribute_Key = &s053d
+var AccessControlAttribute_Value = &s3zz3
+
+var _AccessControlAttributeKey = &sR1M3
+
+var _AccessControlAttributeList = &sFH1U
+var _AccessControlAttributeList_member = &s98DE
+
+var AccessControlAttributeValue = &sXuU9
+var AccessControlAttributeValue_Source = &sn2Co
+
+var _AccessControlAttributeValueSource = &seZnO
+
+var _AccessControlAttributeValueSourceList = &szYZP
+var _AccessControlAttributeValueSourceList_member = &s5f0I
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+var AccessDeniedException_Reason = &sSATV
+
+var _AccessDeniedExceptionMessage = &sRy6p
+
+var AccessDeniedExceptionReason = &sL5m1
+var AccessDeniedExceptionReason_KMS_ACCESS_DENIED_EXCEPTION = &s1nwU
+
+var AccountAssignment = &s7eKf
+var AccountAssignment_AccountId = &s0e1i
+var AccountAssignment_PermissionSetArn = &sJllJ
+var AccountAssignment_PrincipalType = &sILvm
+var AccountAssignment_PrincipalId = &sJZpB
+
+var AccountAssignmentForPrincipal = &sBlbF
+var AccountAssignmentForPrincipal_AccountId = &sBYdp
+var AccountAssignmentForPrincipal_PermissionSetArn = &sUHOv
+var AccountAssignmentForPrincipal_PrincipalId = &sWu3H
+var AccountAssignmentForPrincipal_PrincipalType = &sCqeU
+
+var _AccountAssignmentList = &sXHkD
+var _AccountAssignmentList_member = &snnTL
+
+var _AccountAssignmentListForPrincipal = &sD4c9
+var _AccountAssignmentListForPrincipal_member = &sSLMo
+
+var AccountAssignmentOperationStatus = &sIB2j
+var AccountAssignmentOperationStatus_Status = &sBppo
+var AccountAssignmentOperationStatus_RequestId = &shnmv
+var AccountAssignmentOperationStatus_FailureReason = &sUt4N
+var AccountAssignmentOperationStatus_TargetId = &snc2B
+var AccountAssignmentOperationStatus_TargetType = &s9Zlm
+var AccountAssignmentOperationStatus_PermissionSetArn = &s2n2K
+var AccountAssignmentOperationStatus_PrincipalType = &sp6ff
+var AccountAssignmentOperationStatus_PrincipalId = &s0zTy
+var AccountAssignmentOperationStatus_CreatedDate = &sT9PD
+
+var _AccountAssignmentOperationStatusList = &smBNJ
+var _AccountAssignmentOperationStatusList_member = &szglS
+
+var AccountAssignmentOperationStatusMetadata = &szEUs
+var AccountAssignmentOperationStatusMetadata_Status = &sCeof
+var AccountAssignmentOperationStatusMetadata_RequestId = &ssTDF
+var AccountAssignmentOperationStatusMetadata_CreatedDate = &sSYX3
+
+var _AccountId = &sB6R6
+
+var _AccountList = &s7V3s
+var _AccountList_member = &scZuf
+
+var _ActorPolicyDocument = &sE5Ah
+
+var Application = &sDHGW
+var Application_ApplicationArn = &s6JIT
+var Application_ApplicationProviderArn = &sB6OU
+var Application_Name = &s5uEF
+var Application_ApplicationAccount = &sH6kP
+var Application_InstanceArn = &sKGBS
+var Application_IdentityStoreArn = &ssnhs
+var Application_Status = &su46I
+var Application_PortalOptions = &sL4l7
+var Application_Description = &suTaF
+var Application_CreatedDate = &sZ37G
+var Application_CreatedFrom = &sZqWo
+
+var _ApplicationArn = &sICym
+
+var _ApplicationArnList = &stZMR
+var _ApplicationArnList_member = &sSEXJ
+
+var ApplicationAssignment = &sw1PW
+var ApplicationAssignment_ApplicationArn = &sPGTr
+var ApplicationAssignment_PrincipalId = &sce2u
+var ApplicationAssignment_PrincipalType = &sOvhX
+
+var ApplicationAssignmentForPrincipal = &stWR8
+var ApplicationAssignmentForPrincipal_ApplicationArn = &sitg1
+var ApplicationAssignmentForPrincipal_PrincipalId = &sYFOc
+var ApplicationAssignmentForPrincipal_PrincipalType = &sCURX
+
+var _ApplicationAssignmentListForPrincipal = &sIvlY
+var _ApplicationAssignmentListForPrincipal_member = &sKMZG
+
+var _ApplicationAssignmentsList = &syeFT
+var _ApplicationAssignmentsList_member = &ss91q
+
+var _ApplicationList = &szHcs
+var _ApplicationList_member = &s6yKz
+
+var _ApplicationNameType = &szw5z
+
+var ApplicationProvider = &sRi7f
+var ApplicationProvider_ApplicationProviderArn = &sB5OV
+var ApplicationProvider_FederationProtocol = &sornO
+var ApplicationProvider_DisplayData = &sKx1d
+var ApplicationProvider_ResourceServerConfig = &sIX99
+
+var _ApplicationProviderArn = &sFns2
+
+var _ApplicationProviderList = &sgd8c
+var _ApplicationProviderList_member = &sQXVQ
+
+var ApplicationStatus = &sU6g2
+var ApplicationStatus_ENABLED = &sU211
+var ApplicationStatus_DISABLED = &sKKFa
+
+var _ApplicationUrl = &sHBTE
+
+var ApplicationVisibility = &sf7Kr
+var ApplicationVisibility_ENABLED = &sdHcl
+var ApplicationVisibility_DISABLED = &sZMvG
+
+var _AssignmentRequired = &sLpBt
+
+var AttachedManagedPolicy = &sAJ6P
+var AttachedManagedPolicy_Name = &sbjvc
+var AttachedManagedPolicy_Arn = &sqSD0
+
+var _AttachedManagedPolicyList = &syABC
+var _AttachedManagedPolicyList_member = &sRT4T
+
+var AuthenticationMethod = &s3DU6
+var AuthenticationMethod_Iam = &s8akC
+
+var AuthenticationMethodItem = &s4v3f
+var AuthenticationMethodItem_AuthenticationMethodType = &sI3Uv
+var AuthenticationMethodItem_AuthenticationMethod = &seAq4
+
+var _AuthenticationMethods = &sSSKk
+var _AuthenticationMethods_member = &sTo58
+
+var AuthenticationMethodType = &sQGPz
+var AuthenticationMethodType_IAM = &slNAC
+
+var AuthorizationCodeGrant = &srm3N
+var AuthorizationCodeGrant_RedirectUris = &sLCEQ
+
+var AuthorizedTokenIssuer = &sSDEk
+var AuthorizedTokenIssuer_TrustedTokenIssuerArn = &sqSCR
+var AuthorizedTokenIssuer_AuthorizedAudiences = &sDlSU
+
+var _AuthorizedTokenIssuers = &spuTJ
+var _AuthorizedTokenIssuers_member = &suhVt
+
+var _ClaimAttributePath = &sxPqn
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _ConflictExceptionMessage = &sYStg
+
+var CustomerManagedPolicyReference = &s2tLs
+var CustomerManagedPolicyReference_Name = &sq9yj
+var CustomerManagedPolicyReference_Path = &s3H6z
+
+var _CustomerManagedPolicyReferenceList = &sjhMl
+var _CustomerManagedPolicyReferenceList_member = &syIvf
+
+var _Date = &sLagr
+
+var _Description = &saKgY
+
+var DisplayData = &sb4wU
+var DisplayData_DisplayName = &s0RQV
+var DisplayData_IconUrl = &sWRE0
+var DisplayData_Description = &sDfHV
+
+var _Duration = &s56P8
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_KeyType = &swHQk
+var EncryptionConfiguration_KmsKeyArn = &syxzu
+
+var EncryptionConfigurationDetails = &srDMX
+var EncryptionConfigurationDetails_KeyType = &sGV7M
+var EncryptionConfigurationDetails_KmsKeyArn = &sctLK
+var EncryptionConfigurationDetails_EncryptionStatus = &sKz0W
+var EncryptionConfigurationDetails_EncryptionStatusReason = &saQyH
+
+var FederationProtocol = &sELFK
+var FederationProtocol_SAML = &sMRwc
+var FederationProtocol_OAUTH = &s2Zcw
+
+var _FirstOrThirdPartyApplicationArnType = &sv9S0
+
+var Grant = &se7r4
+var Grant_AuthorizationCode = &svKXE
+var Grant_JwtBearer = &s7UHs
+var Grant_RefreshToken = &sypRW
+var Grant_TokenExchange = &sAUGM
+
+var GrantItem = &sI9LJ
+var GrantItem_GrantType = &skaEO
+var GrantItem_Grant = &szOJ6
+
+var _Grants = &sxZpx
+var _Grants_member = &s97ap
+
+var GrantType = &sG8vX
+var GrantType_AUTHORIZATION_CODE = &sdNhv
+var GrantType_REFRESH_TOKEN = &sYIBt
+var GrantType_JWT_BEARER = &sJiMk
+var GrantType_TOKEN_EXCHANGE = &s5gmq
+
+var IamAuthenticationMethod = &stjl9
+var IamAuthenticationMethod_ActorPolicy = &swi4V
+
+var _IconUrl = &su1CF
+
+var _Id = &stlYD
+
+var _IdentityStoreArn = &syHQy
+
+var InstanceAccessControlAttributeConfiguration = &sn4bG
+var InstanceAccessControlAttributeConfiguration_AccessControlAttributes = &s9JYH
+
+var InstanceAccessControlAttributeConfigurationStatus = &syMF8
+var InstanceAccessControlAttributeConfigurationStatus_ENABLED = &siPbb
+var InstanceAccessControlAttributeConfigurationStatus_CREATION_IN_PROGRESS = &saO8g
+var InstanceAccessControlAttributeConfigurationStatus_CREATION_FAILED = &sg5AE
+
+var _InstanceAccessControlAttributeConfigurationStatusReason = &ssb6u
+
+var _InstanceArn = &sjuBD
+
+var _InstanceIdentityStoreArn = &ssRN5
+
+var _InstanceList = &soo4W
+var _InstanceList_member = &s8beU
+
+var InstanceMetadata = &scZhF
+var InstanceMetadata_InstanceArn = &sA7U6
+var InstanceMetadata_IdentityStoreId = &sJqAr
+var InstanceMetadata_IdentityStoreArn = &sO2W5
+var InstanceMetadata_OwnerAccountId = &sJ2WA
+var InstanceMetadata_Name = &sSRxw
+var InstanceMetadata_CreatedDate = &sM8OH
+var InstanceMetadata_Status = &s220q
+var InstanceMetadata_StatusReason = &sAJym
+var InstanceMetadata_PrimaryRegion = &sdc49
+var InstanceMetadata_Regions = &snJL7
+
+var InstanceStatus = &sgriZ
+var InstanceStatus_CREATE_IN_PROGRESS = &sP0Ix
+var InstanceStatus_CREATE_FAILED = &smvjm
+var InstanceStatus_DELETE_IN_PROGRESS = &sdh3P
+var InstanceStatus_ACTIVE = &sGO2z
+
+var _InternalFailureMessage = &s2vu1
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _IpCidrList = &saOl1
+var _IpCidrList_member = &sbr1T
+
+var _IpCidrType = &sHDL6
+
+var _IsPrimaryRegion = &smCk2
+
+var _JMESPath = &siAMe
+
+var JwksRetrievalOption = &skdwW
+var JwksRetrievalOption_OPEN_ID_DISCOVERY = &s3BDS
+
+var JwtBearerGrant = &sESdo
+var JwtBearerGrant_AuthorizedTokenIssuers = &sm8G1
+
+var _KmsKeyArn = &sNyb9
+
+var KmsKeyStatus = &sfyq3
+var KmsKeyStatus_UPDATING = &sUgpl
+var KmsKeyStatus_ENABLED = &sQDLW
+var KmsKeyStatus_UPDATE_FAILED = &sQylL
+
+var KmsKeyType = &sIOTc
+var KmsKeyType_AWS_OWNED_KMS_KEY = &sptez
+var KmsKeyType_CUSTOMER_MANAGED_KEY = &sbBI1
+
+var ListAccountAssignmentsFilter = &s1wDB
+var ListAccountAssignmentsFilter_AccountId = &swrbT
+
+var ListApplicationAssignmentsFilter = &sCCgO
+var ListApplicationAssignmentsFilter_ApplicationArn = &s2evp
+
+var ListApplicationsFilter = &swpGk
+var ListApplicationsFilter_ApplicationAccount = &s96fW
+var ListApplicationsFilter_ApplicationProvider = &sqoCU
+
+var _ManagedPolicyArn = &sRbd7
+
+var _ManagedPolicyName = &sxC0n
+
+var _ManagedPolicyPath = &sJJ6T
+
+var _MaxResults = &sXYwW
+
+var _Name = &sLDAO
+
+var _NameType = &sFcM1
+
+var NetworkConfigurationInfo = &slhqr
+var NetworkConfigurationInfo_VpceAccessRequired = &sRnNv
+var NetworkConfigurationInfo_RestrictSourceVpcs = &sPOwD
+var NetworkConfigurationInfo_AllowSourceIps = &szpBE
+var NetworkConfigurationInfo_ExcludeApplicationArns = &sMyOX
+
+var OidcJwtConfiguration = &sBwBc
+var OidcJwtConfiguration_IssuerUrl = &smvKE
+var OidcJwtConfiguration_ClaimAttributePath = &skEFP
+var OidcJwtConfiguration_IdentityStoreAttributePath = &sMi3C
+var OidcJwtConfiguration_JwksRetrievalOption = &stF7W
+
+var OidcJwtUpdateConfiguration = &sLO44
+var OidcJwtUpdateConfiguration_ClaimAttributePath = &sTVk4
+var OidcJwtUpdateConfiguration_IdentityStoreAttributePath = &sSEhF
+var OidcJwtUpdateConfiguration_JwksRetrievalOption = &sij2U
+
+var OperationStatusFilter = &stw9h
+var OperationStatusFilter_Status = &skS1O
+
+var PermissionsBoundary = &s5qFE
+var PermissionsBoundary_CustomerManagedPolicyReference = &smycq
+var PermissionsBoundary_ManagedPolicyArn = &shGvv
+
+var PermissionSet = &snbMx
+var PermissionSet_Name = &sJVes
+var PermissionSet_PermissionSetArn = &s2h7i
+var PermissionSet_Description = &sg8fS
+var PermissionSet_CreatedDate = &sGIJV
+var PermissionSet_SessionDuration = &sz3ul
+var PermissionSet_RelayState = &skHEK
+
+var _PermissionSetArn = &s1DkK
+
+var _PermissionSetDescription = &s6GzM
+
+var _PermissionSetList = &sETj8
+var _PermissionSetList_member = &sq8af
+
+var _PermissionSetName = &seZ3I
+
+var _PermissionSetPolicyDocument = &swhKP
+
+var PermissionSetProvisioningStatus = &sHIxS
+var PermissionSetProvisioningStatus_Status = &sBiGx
+var PermissionSetProvisioningStatus_RequestId = &s5saR
+var PermissionSetProvisioningStatus_AccountId = &ssU76
+var PermissionSetProvisioningStatus_PermissionSetArn = &s64nJ
+var PermissionSetProvisioningStatus_FailureReason = &sUYl7
+var PermissionSetProvisioningStatus_CreatedDate = &suJY9
+
+var _PermissionSetProvisioningStatusList = &sSW5h
+var _PermissionSetProvisioningStatusList_member = &sbyCz
+
+var PermissionSetProvisioningStatusMetadata = &s2l4L
+var PermissionSetProvisioningStatusMetadata_Status = &s72VG
+var PermissionSetProvisioningStatusMetadata_RequestId = &s4ZlO
+var PermissionSetProvisioningStatusMetadata_CreatedDate = &swWw7
+
+var PortalOptions = &sOXhc
+var PortalOptions_SignInOptions = &sDlMO
+var PortalOptions_Visibility = &sInMB
+
+var _PrincipalId = &sZLYy
+
+var PrincipalType = &stfxZ
+var PrincipalType_USER = &sDBzg
+var PrincipalType_GROUP = &sniXw
+
+var ProvisioningStatus = &sal0p
+var ProvisioningStatus_LATEST_PERMISSION_SET_PROVISIONED = &sSUxn
+var ProvisioningStatus_LATEST_PERMISSION_SET_NOT_PROVISIONED = &snJst
+
+var ProvisionTargetType = &sivvV
+var ProvisionTargetType_AWS_ACCOUNT = &sKI4d
+var ProvisionTargetType_ALL_PROVISIONED_ACCOUNTS = &s0JlR
+
+var _Reason = &sciLx
+
+var _RedirectUris = &sV5W9
+var _RedirectUris_member = &spOh9
+
+var RefreshTokenGrant = &sCxEB
+
+var RegionMetadata = &sZr4H
+var RegionMetadata_RegionName = &sDlkn
+var RegionMetadata_Status = &sBygq
+var RegionMetadata_AddedDate = &svhHG
+var RegionMetadata_IsPrimaryRegion = &sEFoF
+
+var _RegionMetadataList = &sUuoB
+var _RegionMetadataList_member = &sjsA9
+
+var _RegionName = &sBeaJ
+
+var RegionScope = &sNj13
+var RegionScope_CURRENT_REGION = &sRmrJ
+var RegionScope_ALL_REGIONS = &s6qQB
+
+var RegionStatus = &skdpw
+var RegionStatus_ACTIVE = &sLqaw
+var RegionStatus_ADDING = &s4ODe
+var RegionStatus_REMOVING = &siyVV
+
+var _RelayState = &sDkVR
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_Reason = &saJTV
+
+var ResourceNotFoundExceptionReason = &s0P8m
+var ResourceNotFoundExceptionReason_KMS_NOT_FOUND_EXCEPTION = &sTKk3
+
+var _ResourceNotFoundMessage = &s1RY0
+
+var ResourceServerConfig = &skVch
+var ResourceServerConfig_Scopes = &sFtAu
+
+var _ResourceServerScope = &sUUKa
+
+var ResourceServerScopeDetails = &svwva
+var ResourceServerScopeDetails_LongDescription = &sXejn
+var ResourceServerScopeDetails_DetailedTitle = &sCIrZ
+
+var _ResourceServerScopes = &s6A0v
+var _ResourceServerScopes_key = &swGLS
+var _ResourceServerScopes_value = &sIpyP
+
+var _Scope = &svZO5
+
+var ScopeDetails = &swG0T
+var ScopeDetails_Scope = &sJGzT
+var ScopeDetails_AuthorizedTargets = &sKFie
+
+var _Scopes = &sQVJ9
+var _Scopes_member = &siCi3
+
+var _ScopeTarget = &saN2h
+
+var _ScopeTargets = &sjIAx
+var _ScopeTargets_member = &sJYyr
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var _ServiceQuotaExceededMessage = &shIfI
+
+var SignInOptions = &sRsI7
+var SignInOptions_Origin = &spLwV
+var SignInOptions_ApplicationUrl = &sN1yf
+
+var SignInOrigin = &snNqe
+var SignInOrigin_IDENTITY_CENTER = &sX82W
+var SignInOrigin_APPLICATION = &sAYCB
+
+var StatusValues = &snNU8
+var StatusValues_IN_PROGRESS = &sKDSJ
+var StatusValues_FAILED = &slDoK
+var StatusValues_SUCCEEDED = &sBaUy
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TaggableResourceArn = &svEEy
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TargetId = &sIs3n
+
+var TargetType = &sgzm5
+var TargetType_AWS_ACCOUNT = &s99oY
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_Reason = &sU3aL
+
+var _ThrottlingExceptionMessage = &sVkNa
+
+var ThrottlingExceptionReason = &s49FW
+var ThrottlingExceptionReason_KMS_THROTTLING_EXCEPTION = &s1z3g
+
+var _Token = &su3R1
+
+var TokenExchangeGrant = &sPA9A
+
+var _TokenIssuerAudience = &s9usi
+
+var _TokenIssuerAudiences = &sjZQj
+var _TokenIssuerAudiences_member = &s5yH9
+
+var _TrustedTokenIssuerArn = &swfpB
+
+var TrustedTokenIssuerConfiguration = &ssWwG
+var TrustedTokenIssuerConfiguration_OidcJwtConfiguration = &s83hp
+
+var _TrustedTokenIssuerList = &sQyWW
+var _TrustedTokenIssuerList_member = &sFoMR
+
+var TrustedTokenIssuerMetadata = &sg2BU
+var TrustedTokenIssuerMetadata_TrustedTokenIssuerArn = &sp4Dx
+var TrustedTokenIssuerMetadata_Name = &s71Mh
+var TrustedTokenIssuerMetadata_TrustedTokenIssuerType = &splJq
+
+var _TrustedTokenIssuerName = &sYVha
+
+var TrustedTokenIssuerType = &sGO5V
+var TrustedTokenIssuerType_OIDC_JWT = &svTXc
+
+var TrustedTokenIssuerUpdateConfiguration = &sYREf
+var TrustedTokenIssuerUpdateConfiguration_OidcJwtConfiguration = &s0T2g
+
+var _TrustedTokenIssuerUrl = &spPVm
+
+var UpdateApplicationPortalOptions = &s4Cj0
+var UpdateApplicationPortalOptions_SignInOptions = &sOCiN
+
+var _URI = &sPrAY
+
+var UserBackgroundSessionApplicationStatus = &sF44G
+var UserBackgroundSessionApplicationStatus_ENABLED = &sHtnb
+var UserBackgroundSessionApplicationStatus_DISABLED = &suTLe
+
+var _UUId = &sFfTS
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+
+var _ValidationExceptionMessage = &syiO0
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_KMS_INVALID_KEY_USAGE_EXCEPTION = &sImCt
+var ValidationExceptionReason_KMS_INVALID_STATE_EXCEPTION = &spIXd
+var ValidationExceptionReason_KMS_DISABLED_EXCEPTION = &sBUg1
+
+var _VpcArn = &sVmN3
+
+var _VpcArnList = &sycqc
+var _VpcArnList_member = &sEU1N
+
+var AddRegionRequest = &sdwGg
+var AddRegionRequest_InstanceArn = &s3Vlf
+var AddRegionRequest_RegionName = &snFfi
+
+var AddRegionResponse = &s45d0
+var AddRegionResponse_Status = &sw1pO
+
+var AttachCustomerManagedPolicyReferenceToPermissionSetRequest = &s6Vfr
+var AttachCustomerManagedPolicyReferenceToPermissionSetRequest_InstanceArn = &sPlMK
+var AttachCustomerManagedPolicyReferenceToPermissionSetRequest_PermissionSetArn = &soUoH
+var AttachCustomerManagedPolicyReferenceToPermissionSetRequest_CustomerManagedPolicyReference = &sF2OY
+
+var AttachCustomerManagedPolicyReferenceToPermissionSetResponse = &slVSI
+
+var AttachManagedPolicyToPermissionSetRequest = &sJ6cp
+var AttachManagedPolicyToPermissionSetRequest_InstanceArn = &s4Srb
+var AttachManagedPolicyToPermissionSetRequest_PermissionSetArn = &ssSAi
+var AttachManagedPolicyToPermissionSetRequest_ManagedPolicyArn = &s40ly
+
+var AttachManagedPolicyToPermissionSetResponse = &sHrVl
+
+var CreateAccountAssignmentRequest = &sBFhf
+var CreateAccountAssignmentRequest_InstanceArn = &sQy8g
+var CreateAccountAssignmentRequest_TargetId = &sxcSJ
+var CreateAccountAssignmentRequest_TargetType = &sEbgU
+var CreateAccountAssignmentRequest_PermissionSetArn = &sVxGL
+var CreateAccountAssignmentRequest_PrincipalType = &sd37z
+var CreateAccountAssignmentRequest_PrincipalId = &sTSzE
+
+var CreateAccountAssignmentResponse = &sc16X
+var CreateAccountAssignmentResponse_AccountAssignmentCreationStatus = &s9BVm
+
+var CreateApplicationAssignmentRequest = &sBP4l
+var CreateApplicationAssignmentRequest_ApplicationArn = &sYfRo
+var CreateApplicationAssignmentRequest_PrincipalId = &sBZOf
+var CreateApplicationAssignmentRequest_PrincipalType = &svX0w
+
+var CreateApplicationAssignmentResponse = &s0YYo
+
+var CreateApplicationRequest = &sxtqj
+var CreateApplicationRequest_InstanceArn = &sQZhp
+var CreateApplicationRequest_ApplicationProviderArn = &shB8k
+var CreateApplicationRequest_Name = &skDP8
+var CreateApplicationRequest_Description = &sRyc0
+var CreateApplicationRequest_PortalOptions = &sBsY6
+var CreateApplicationRequest_Tags = &sE8FS
+var CreateApplicationRequest_Status = &sa6jQ
+var CreateApplicationRequest_ClientToken = &seMtr
+
+var CreateApplicationResponse = &sRjpK
+var CreateApplicationResponse_ApplicationArn = &sl0zo
+var CreateApplicationResponse_InstanceArn = &ss7ge
+var CreateApplicationResponse_IdentityStoreArn = &sssE7
+
+var CreateInstanceAccessControlAttributeConfigurationRequest = &synEo
+var CreateInstanceAccessControlAttributeConfigurationRequest_InstanceArn = &syaWw
+var CreateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration = &sUh9L
+
+var CreateInstanceAccessControlAttributeConfigurationResponse = &sAXM2
+
+var CreateInstanceRequest = &sB2gY
+var CreateInstanceRequest_Name = &sE9Ec
+var CreateInstanceRequest_ClientToken = &smUW4
+var CreateInstanceRequest_Tags = &sxxHN
+
+var CreateInstanceResponse = &sokI9
+var CreateInstanceResponse_InstanceArn = &sD8c5
+
+var CreatePermissionSetRequest = &soF1S
+var CreatePermissionSetRequest_Name = &sEwEp
+var CreatePermissionSetRequest_Description = &sIY5s
+var CreatePermissionSetRequest_InstanceArn = &st1iw
+var CreatePermissionSetRequest_SessionDuration = &so2Ki
+var CreatePermissionSetRequest_RelayState = &sup68
+var CreatePermissionSetRequest_Tags = &snmdA
+
+var CreatePermissionSetResponse = &s0OYC
+var CreatePermissionSetResponse_PermissionSet = &sJgEG
+
+var CreateTrustedTokenIssuerRequest = &s6L73
+var CreateTrustedTokenIssuerRequest_InstanceArn = &s0MYn
+var CreateTrustedTokenIssuerRequest_Name = &s8uXr
+var CreateTrustedTokenIssuerRequest_TrustedTokenIssuerType = &s5SLt
+var CreateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration = &s07QA
+var CreateTrustedTokenIssuerRequest_ClientToken = &sR0iR
+var CreateTrustedTokenIssuerRequest_Tags = &sNTEy
+
+var CreateTrustedTokenIssuerResponse = &sKOXY
+var CreateTrustedTokenIssuerResponse_TrustedTokenIssuerArn = &sg2PW
+
+var DeleteAccountAssignmentRequest = &sSj4a
+var DeleteAccountAssignmentRequest_InstanceArn = &sE4d8
+var DeleteAccountAssignmentRequest_TargetId = &siBAe
+var DeleteAccountAssignmentRequest_TargetType = &s698J
+var DeleteAccountAssignmentRequest_PermissionSetArn = &s5D4c
+var DeleteAccountAssignmentRequest_PrincipalType = &sBm5b
+var DeleteAccountAssignmentRequest_PrincipalId = &sVrlt
+
+var DeleteAccountAssignmentResponse = &sEts9
+var DeleteAccountAssignmentResponse_AccountAssignmentDeletionStatus = &sLjUM
+
+var DeleteApplicationAccessScopeRequest = &sy96w
+var DeleteApplicationAccessScopeRequest_ApplicationArn = &s7M3d
+var DeleteApplicationAccessScopeRequest_Scope = &swGgn
+
+var DeleteApplicationAssignmentRequest = &s4DKs
+var DeleteApplicationAssignmentRequest_ApplicationArn = &sEXva
+var DeleteApplicationAssignmentRequest_PrincipalId = &si4Pc
+var DeleteApplicationAssignmentRequest_PrincipalType = &sDNo1
+
+var DeleteApplicationAssignmentResponse = &sZv45
+
+var DeleteApplicationAuthenticationMethodRequest = &sbKuC
+var DeleteApplicationAuthenticationMethodRequest_ApplicationArn = &sQkas
+var DeleteApplicationAuthenticationMethodRequest_AuthenticationMethodType = &sw5fI
+
+var DeleteApplicationGrantRequest = &sVu99
+var DeleteApplicationGrantRequest_ApplicationArn = &syvpH
+var DeleteApplicationGrantRequest_GrantType = &s1YQ2
+
+var DeleteApplicationRequest = &sU60K
+var DeleteApplicationRequest_ApplicationArn = &s7ZIq
+
+var DeleteApplicationResponse = &shn6N
+
+var DeleteInlinePolicyFromPermissionSetRequest = &sLLMo
+var DeleteInlinePolicyFromPermissionSetRequest_InstanceArn = &s9a9S
+var DeleteInlinePolicyFromPermissionSetRequest_PermissionSetArn = &slq0t
+
+var DeleteInlinePolicyFromPermissionSetResponse = &s9qnG
+
+var DeleteInstanceAccessControlAttributeConfigurationRequest = &sgrLj
+var DeleteInstanceAccessControlAttributeConfigurationRequest_InstanceArn = &sI60u
+
+var DeleteInstanceAccessControlAttributeConfigurationResponse = &snxS4
+
+var DeleteInstanceRequest = &sXkzs
+var DeleteInstanceRequest_InstanceArn = &s1VJZ
+
+var DeleteInstanceResponse = &sz11l
+
+var DeletePermissionsBoundaryFromPermissionSetRequest = &sZDOP
+var DeletePermissionsBoundaryFromPermissionSetRequest_InstanceArn = &sHyrx
+var DeletePermissionsBoundaryFromPermissionSetRequest_PermissionSetArn = &suEz8
+
+var DeletePermissionsBoundaryFromPermissionSetResponse = &sfkVr
+
+var DeletePermissionSetRequest = &seozK
+var DeletePermissionSetRequest_InstanceArn = &sf7XT
+var DeletePermissionSetRequest_PermissionSetArn = &sfSCk
+
+var DeletePermissionSetResponse = &scUQL
+
+var DeleteTrustedTokenIssuerRequest = &sWkaH
+var DeleteTrustedTokenIssuerRequest_TrustedTokenIssuerArn = &sXf3w
+
+var DeleteTrustedTokenIssuerResponse = &s19Qy
+
+var DescribeAccountAssignmentCreationStatusRequest = &sZMR7
+var DescribeAccountAssignmentCreationStatusRequest_InstanceArn = &sTwvR
+var DescribeAccountAssignmentCreationStatusRequest_AccountAssignmentCreationRequestId = &sqwD0
+
+var DescribeAccountAssignmentCreationStatusResponse = &sENr2
+var DescribeAccountAssignmentCreationStatusResponse_AccountAssignmentCreationStatus = &sPGJ6
+
+var DescribeAccountAssignmentDeletionStatusRequest = &stG0J
+var DescribeAccountAssignmentDeletionStatusRequest_InstanceArn = &sZ6JA
+var DescribeAccountAssignmentDeletionStatusRequest_AccountAssignmentDeletionRequestId = &spZlr
+
+var DescribeAccountAssignmentDeletionStatusResponse = &sOaMa
+var DescribeAccountAssignmentDeletionStatusResponse_AccountAssignmentDeletionStatus = &s8Ska
+
+var DescribeApplicationAssignmentRequest = &sNxwL
+var DescribeApplicationAssignmentRequest_ApplicationArn = &sWPW4
+var DescribeApplicationAssignmentRequest_PrincipalId = &sawqy
+var DescribeApplicationAssignmentRequest_PrincipalType = &s08Zt
+
+var DescribeApplicationAssignmentResponse = &sEJas
+var DescribeApplicationAssignmentResponse_PrincipalType = &sptY0
+var DescribeApplicationAssignmentResponse_PrincipalId = &sU0lG
+var DescribeApplicationAssignmentResponse_ApplicationArn = &s2DGt
+
+var DescribeApplicationRequest = &sBetu
+var DescribeApplicationRequest_ApplicationArn = &sk2ou
+
+var DescribeApplicationResponse = &srBka
+var DescribeApplicationResponse_ApplicationArn = &sL5OW
+var DescribeApplicationResponse_ApplicationProviderArn = &sf9yg
+var DescribeApplicationResponse_Name = &smQxa
+var DescribeApplicationResponse_ApplicationAccount = &srZo9
+var DescribeApplicationResponse_InstanceArn = &sngtY
+var DescribeApplicationResponse_IdentityStoreArn = &srFLh
+var DescribeApplicationResponse_Status = &sfwNc
+var DescribeApplicationResponse_PortalOptions = &sRa6o
+var DescribeApplicationResponse_Description = &sBpSp
+var DescribeApplicationResponse_CreatedDate = &slCu1
+var DescribeApplicationResponse_CreatedFrom = &stxkL
+
+var DescribeApplicationProviderRequest = &ste82
+var DescribeApplicationProviderRequest_ApplicationProviderArn = &sjZ3Z
+
+var DescribeApplicationProviderResponse = &s7LjC
+var DescribeApplicationProviderResponse_ApplicationProviderArn = &s7K3s
+var DescribeApplicationProviderResponse_FederationProtocol = &stFCq
+var DescribeApplicationProviderResponse_DisplayData = &sFfPf
+var DescribeApplicationProviderResponse_ResourceServerConfig = &sfL4H
+
+var DescribeInstanceAccessControlAttributeConfigurationRequest = &shO32
+var DescribeInstanceAccessControlAttributeConfigurationRequest_InstanceArn = &sfEM9
+
+var DescribeInstanceAccessControlAttributeConfigurationResponse = &sfBrN
+var DescribeInstanceAccessControlAttributeConfigurationResponse_Status = &sk0h8
+var DescribeInstanceAccessControlAttributeConfigurationResponse_StatusReason = &sInbR
+var DescribeInstanceAccessControlAttributeConfigurationResponse_InstanceAccessControlAttributeConfiguration = &svW4b
+
+var DescribeInstanceRequest = &sgIni
+var DescribeInstanceRequest_InstanceArn = &sXssW
+
+var DescribeInstanceResponse = &stBik
+var DescribeInstanceResponse_InstanceArn = &s5tr2
+var DescribeInstanceResponse_IdentityStoreId = &sCJIX
+var DescribeInstanceResponse_IdentityStoreArn = &s6yn4
+var DescribeInstanceResponse_OwnerAccountId = &sMZeF
+var DescribeInstanceResponse_Name = &sLygg
+var DescribeInstanceResponse_CreatedDate = &sUlDI
+var DescribeInstanceResponse_Status = &suWw5
+var DescribeInstanceResponse_StatusReason = &slC9H
+var DescribeInstanceResponse_PrimaryRegion = &sC38l
+var DescribeInstanceResponse_Regions = &sA0oh
+var DescribeInstanceResponse_EncryptionConfigurationDetails = &st0E3
+var DescribeInstanceResponse_NetworkConfigurationDetails = &sIU4d
+var DescribeInstanceResponse_PermissionSetsEnabled = &swoK6
+
+var DescribePermissionSetRequest = &sI0j1
+var DescribePermissionSetRequest_InstanceArn = &seg1g
+var DescribePermissionSetRequest_PermissionSetArn = &sONZv
+
+var DescribePermissionSetResponse = &sapKE
+var DescribePermissionSetResponse_PermissionSet = &sEFfy
+
+var DescribePermissionSetProvisioningStatusRequest = &sUFVK
+var DescribePermissionSetProvisioningStatusRequest_InstanceArn = &sTdoM
+var DescribePermissionSetProvisioningStatusRequest_ProvisionPermissionSetRequestId = &sXqDk
+
+var DescribePermissionSetProvisioningStatusResponse = &sXXd2
+var DescribePermissionSetProvisioningStatusResponse_PermissionSetProvisioningStatus = &sLtOG
+
+var DescribeRegionRequest = &sD6wl
+var DescribeRegionRequest_InstanceArn = &s02OM
+var DescribeRegionRequest_RegionName = &sm0Io
+
+var DescribeRegionResponse = &sqlHT
+var DescribeRegionResponse_RegionName = &s6v9f
+var DescribeRegionResponse_Status = &sbs8s
+var DescribeRegionResponse_AddedDate = &sGdgb
+var DescribeRegionResponse_IsPrimaryRegion = &slcVC
+
+var DescribeTrustedTokenIssuerRequest = &sXIvE
+var DescribeTrustedTokenIssuerRequest_TrustedTokenIssuerArn = &syCXS
+
+var DescribeTrustedTokenIssuerResponse = &sCgYz
+var DescribeTrustedTokenIssuerResponse_TrustedTokenIssuerArn = &sAlGe
+var DescribeTrustedTokenIssuerResponse_Name = &sA1o2
+var DescribeTrustedTokenIssuerResponse_TrustedTokenIssuerType = &s1UN2
+var DescribeTrustedTokenIssuerResponse_TrustedTokenIssuerConfiguration = &sX0SE
+
+var DetachCustomerManagedPolicyReferenceFromPermissionSetRequest = &sW7GE
+var DetachCustomerManagedPolicyReferenceFromPermissionSetRequest_InstanceArn = &s3avg
+var DetachCustomerManagedPolicyReferenceFromPermissionSetRequest_PermissionSetArn = &sXK8I
+var DetachCustomerManagedPolicyReferenceFromPermissionSetRequest_CustomerManagedPolicyReference = &sLYwp
+
+var DetachCustomerManagedPolicyReferenceFromPermissionSetResponse = &smZ83
+
+var DetachManagedPolicyFromPermissionSetRequest = &swJlB
+var DetachManagedPolicyFromPermissionSetRequest_InstanceArn = &sProF
+var DetachManagedPolicyFromPermissionSetRequest_PermissionSetArn = &ssheo
+var DetachManagedPolicyFromPermissionSetRequest_ManagedPolicyArn = &s7elA
+
+var DetachManagedPolicyFromPermissionSetResponse = &sOyWp
+
+var GetApplicationAccessScopeRequest = &sSHQI
+var GetApplicationAccessScopeRequest_ApplicationArn = &smrAX
+var GetApplicationAccessScopeRequest_Scope = &sJ8jO
+
+var GetApplicationAccessScopeResponse = &sAtC3
+var GetApplicationAccessScopeResponse_Scope = &sjIAw
+var GetApplicationAccessScopeResponse_AuthorizedTargets = &sQgp7
+
+var GetApplicationAssignmentConfigurationRequest = &scN4u
+var GetApplicationAssignmentConfigurationRequest_ApplicationArn = &stllI
+
+var GetApplicationAssignmentConfigurationResponse = &sHpuO
+var GetApplicationAssignmentConfigurationResponse_AssignmentRequired = &sgWK3
+
+var GetApplicationAuthenticationMethodRequest = &sJhRm
+var GetApplicationAuthenticationMethodRequest_ApplicationArn = &sH820
+var GetApplicationAuthenticationMethodRequest_AuthenticationMethodType = &sXoCw
+
+var GetApplicationAuthenticationMethodResponse = &sMPlt
+var GetApplicationAuthenticationMethodResponse_AuthenticationMethod = &sOgXR
+
+var GetApplicationGrantRequest = &s0wTX
+var GetApplicationGrantRequest_ApplicationArn = &shmNW
+var GetApplicationGrantRequest_GrantType = &s0xiD
+
+var GetApplicationGrantResponse = &sTsUS
+var GetApplicationGrantResponse_Grant = &sy0qd
+
+var GetApplicationSessionConfigurationRequest = &sndR0
+var GetApplicationSessionConfigurationRequest_ApplicationArn = &s5awl
+
+var GetApplicationSessionConfigurationResponse = &sf1bi
+var GetApplicationSessionConfigurationResponse_UserBackgroundSessionApplicationStatus = &srULj
+
+var GetInlinePolicyForPermissionSetRequest = &sgTtg
+var GetInlinePolicyForPermissionSetRequest_InstanceArn = &sXLZ6
+var GetInlinePolicyForPermissionSetRequest_PermissionSetArn = &swXZ0
+
+var GetInlinePolicyForPermissionSetResponse = &srBw4
+var GetInlinePolicyForPermissionSetResponse_InlinePolicy = &sLtrL
+
+var GetPermissionsBoundaryForPermissionSetRequest = &s8Qq3
+var GetPermissionsBoundaryForPermissionSetRequest_InstanceArn = &sCTS1
+var GetPermissionsBoundaryForPermissionSetRequest_PermissionSetArn = &sBzYJ
+
+var GetPermissionsBoundaryForPermissionSetResponse = &sOpBx
+var GetPermissionsBoundaryForPermissionSetResponse_PermissionsBoundary = &sWXdV
+
+var ListAccountAssignmentCreationStatusRequest = &surMw
+var ListAccountAssignmentCreationStatusRequest_InstanceArn = &speyH
+var ListAccountAssignmentCreationStatusRequest_MaxResults = &sM9sE
+var ListAccountAssignmentCreationStatusRequest_NextToken = &sEyai
+var ListAccountAssignmentCreationStatusRequest_Filter = &sYfbI
+
+var ListAccountAssignmentCreationStatusResponse = &ssQm7
+var ListAccountAssignmentCreationStatusResponse_AccountAssignmentsCreationStatus = &ss0lD
+var ListAccountAssignmentCreationStatusResponse_NextToken = &suAMM
+
+var ListAccountAssignmentDeletionStatusRequest = &sj3Ga
+var ListAccountAssignmentDeletionStatusRequest_InstanceArn = &sdKzX
+var ListAccountAssignmentDeletionStatusRequest_MaxResults = &syJLT
+var ListAccountAssignmentDeletionStatusRequest_NextToken = &sVxji
+var ListAccountAssignmentDeletionStatusRequest_Filter = &smwL0
+
+var ListAccountAssignmentDeletionStatusResponse = &sIYAw
+var ListAccountAssignmentDeletionStatusResponse_AccountAssignmentsDeletionStatus = &szYFH
+var ListAccountAssignmentDeletionStatusResponse_NextToken = &sN6BC
+
+var ListAccountAssignmentsForPrincipalRequest = &sGOH3
+var ListAccountAssignmentsForPrincipalRequest_InstanceArn = &s1nlX
+var ListAccountAssignmentsForPrincipalRequest_PrincipalId = &s9Ffz
+var ListAccountAssignmentsForPrincipalRequest_PrincipalType = &sSdAC
+var ListAccountAssignmentsForPrincipalRequest_Filter = &sq84T
+var ListAccountAssignmentsForPrincipalRequest_NextToken = &soBLh
+var ListAccountAssignmentsForPrincipalRequest_MaxResults = &sCxMb
+
+var ListAccountAssignmentsForPrincipalResponse = &svVy3
+var ListAccountAssignmentsForPrincipalResponse_AccountAssignments = &sEFdQ
+var ListAccountAssignmentsForPrincipalResponse_NextToken = &scDdK
+
+var ListAccountAssignmentsRequest = &s38HK
+var ListAccountAssignmentsRequest_InstanceArn = &sOpv2
+var ListAccountAssignmentsRequest_AccountId = &ssA2o
+var ListAccountAssignmentsRequest_PermissionSetArn = &sVw2W
+var ListAccountAssignmentsRequest_MaxResults = &s5c8h
+var ListAccountAssignmentsRequest_NextToken = &sIkEc
+
+var ListAccountAssignmentsResponse = &s6Kl1
+var ListAccountAssignmentsResponse_AccountAssignments = &skWO8
+var ListAccountAssignmentsResponse_NextToken = &seABH
+
+var ListAccountsForProvisionedPermissionSetRequest = &sbERV
+var ListAccountsForProvisionedPermissionSetRequest_InstanceArn = &sKHd9
+var ListAccountsForProvisionedPermissionSetRequest_PermissionSetArn = &swoAx
+var ListAccountsForProvisionedPermissionSetRequest_ProvisioningStatus = &so7ns
+var ListAccountsForProvisionedPermissionSetRequest_MaxResults = &sxnsi
+var ListAccountsForProvisionedPermissionSetRequest_NextToken = &sSVDB
+
+var ListAccountsForProvisionedPermissionSetResponse = &sUM2V
+var ListAccountsForProvisionedPermissionSetResponse_AccountIds = &sqa7M
+var ListAccountsForProvisionedPermissionSetResponse_NextToken = &sjpBw
+
+var ListApplicationAccessScopesRequest = &sscMQ
+var ListApplicationAccessScopesRequest_ApplicationArn = &sVYAV
+var ListApplicationAccessScopesRequest_MaxResults = &slMYJ
+var ListApplicationAccessScopesRequest_NextToken = &sAV1Z
+
+var ListApplicationAccessScopesResponse = &ssxoV
+var ListApplicationAccessScopesResponse_Scopes = &sFx7z
+var ListApplicationAccessScopesResponse_NextToken = &sHazl
+
+var ListApplicationAssignmentsForPrincipalRequest = &sEzG3
+var ListApplicationAssignmentsForPrincipalRequest_InstanceArn = &sCOTS
+var ListApplicationAssignmentsForPrincipalRequest_PrincipalId = &szKpz
+var ListApplicationAssignmentsForPrincipalRequest_PrincipalType = &s7cjE
+var ListApplicationAssignmentsForPrincipalRequest_Filter = &soIID
+var ListApplicationAssignmentsForPrincipalRequest_NextToken = &s9pO9
+var ListApplicationAssignmentsForPrincipalRequest_MaxResults = &sUFOH
+
+var ListApplicationAssignmentsForPrincipalResponse = &s4koJ
+var ListApplicationAssignmentsForPrincipalResponse_ApplicationAssignments = &smVyh
+var ListApplicationAssignmentsForPrincipalResponse_NextToken = &sXDdo
+
+var ListApplicationAssignmentsRequest = &sC7JE
+var ListApplicationAssignmentsRequest_ApplicationArn = &sgJMO
+var ListApplicationAssignmentsRequest_MaxResults = &spfoc
+var ListApplicationAssignmentsRequest_NextToken = &s1ngG
+
+var ListApplicationAssignmentsResponse = &sV6lh
+var ListApplicationAssignmentsResponse_ApplicationAssignments = &sNpre
+var ListApplicationAssignmentsResponse_NextToken = &soiPj
+
+var ListApplicationAuthenticationMethodsRequest = &sdt4K
+var ListApplicationAuthenticationMethodsRequest_ApplicationArn = &s7l87
+var ListApplicationAuthenticationMethodsRequest_NextToken = &s00PY
+
+var ListApplicationAuthenticationMethodsResponse = &snhy6
+var ListApplicationAuthenticationMethodsResponse_AuthenticationMethods = &sPIGJ
+var ListApplicationAuthenticationMethodsResponse_NextToken = &sgfmd
+
+var ListApplicationGrantsRequest = &sSqlA
+var ListApplicationGrantsRequest_ApplicationArn = &siucr
+var ListApplicationGrantsRequest_NextToken = &sgnxw
+
+var ListApplicationGrantsResponse = &sGb2O
+var ListApplicationGrantsResponse_Grants = &sGS6C
+var ListApplicationGrantsResponse_NextToken = &sWhzV
+
+var ListApplicationProvidersRequest = &sxNMB
+var ListApplicationProvidersRequest_MaxResults = &sl0iA
+var ListApplicationProvidersRequest_NextToken = &sHf5C
+
+var ListApplicationProvidersResponse = &sUqQS
+var ListApplicationProvidersResponse_ApplicationProviders = &sa84j
+var ListApplicationProvidersResponse_NextToken = &sXcgM
+
+var ListApplicationsRequest = &slCNQ
+var ListApplicationsRequest_InstanceArn = &s4pEg
+var ListApplicationsRequest_MaxResults = &seCXC
+var ListApplicationsRequest_NextToken = &sCqVT
+var ListApplicationsRequest_Filter = &sCxa4
+
+var ListApplicationsResponse = &sm9f6
+var ListApplicationsResponse_Applications = &se49I
+var ListApplicationsResponse_NextToken = &sW9TT
+
+var ListCustomerManagedPolicyReferencesInPermissionSetRequest = &slahj
+var ListCustomerManagedPolicyReferencesInPermissionSetRequest_InstanceArn = &sT0Uw
+var ListCustomerManagedPolicyReferencesInPermissionSetRequest_PermissionSetArn = &sFrJJ
+var ListCustomerManagedPolicyReferencesInPermissionSetRequest_MaxResults = &sPg0N
+var ListCustomerManagedPolicyReferencesInPermissionSetRequest_NextToken = &snnRI
+
+var ListCustomerManagedPolicyReferencesInPermissionSetResponse = &sw0YK
+var ListCustomerManagedPolicyReferencesInPermissionSetResponse_CustomerManagedPolicyReferences = &ssueO
+var ListCustomerManagedPolicyReferencesInPermissionSetResponse_NextToken = &sLFoY
+
+var ListInstancesRequest = &szVpO
+var ListInstancesRequest_MaxResults = &sYJyJ
+var ListInstancesRequest_NextToken = &saoZr
+var ListInstancesRequest_RegionScope = &s7wf0
+
+var ListInstancesResponse = &skKmj
+var ListInstancesResponse_Instances = &sE81s
+var ListInstancesResponse_NextToken = &sq3ph
+
+var ListManagedPoliciesInPermissionSetRequest = &sZxlc
+var ListManagedPoliciesInPermissionSetRequest_InstanceArn = &s3C2i
+var ListManagedPoliciesInPermissionSetRequest_PermissionSetArn = &sVNrF
+var ListManagedPoliciesInPermissionSetRequest_MaxResults = &sZ3iz
+var ListManagedPoliciesInPermissionSetRequest_NextToken = &sLqZA
+
+var ListManagedPoliciesInPermissionSetResponse = &snrny
+var ListManagedPoliciesInPermissionSetResponse_AttachedManagedPolicies = &szkkF
+var ListManagedPoliciesInPermissionSetResponse_NextToken = &sNmQY
+
+var ListPermissionSetProvisioningStatusRequest = &sVw6S
+var ListPermissionSetProvisioningStatusRequest_InstanceArn = &sAmci
+var ListPermissionSetProvisioningStatusRequest_MaxResults = &sOInb
+var ListPermissionSetProvisioningStatusRequest_NextToken = &syBp0
+var ListPermissionSetProvisioningStatusRequest_Filter = &sFS3O
+
+var ListPermissionSetProvisioningStatusResponse = &sn27r
+var ListPermissionSetProvisioningStatusResponse_PermissionSetsProvisioningStatus = &sCiUp
+var ListPermissionSetProvisioningStatusResponse_NextToken = &sOG9W
+
+var ListPermissionSetsRequest = &sdRae
+var ListPermissionSetsRequest_InstanceArn = &siZlI
+var ListPermissionSetsRequest_NextToken = &sVR4c
+var ListPermissionSetsRequest_MaxResults = &sNO17
+
+var ListPermissionSetsResponse = &sp5Ud
+var ListPermissionSetsResponse_PermissionSets = &s91zz
+var ListPermissionSetsResponse_NextToken = &sVi8f
+
+var ListPermissionSetsProvisionedToAccountRequest = &sBalw
+var ListPermissionSetsProvisionedToAccountRequest_InstanceArn = &sQlGF
+var ListPermissionSetsProvisionedToAccountRequest_AccountId = &sZlgy
+var ListPermissionSetsProvisionedToAccountRequest_ProvisioningStatus = &skRG6
+var ListPermissionSetsProvisionedToAccountRequest_MaxResults = &sQHPW
+var ListPermissionSetsProvisionedToAccountRequest_NextToken = &szTvO
+
+var ListPermissionSetsProvisionedToAccountResponse = &sBrGp
+var ListPermissionSetsProvisionedToAccountResponse_NextToken = &sUWhv
+var ListPermissionSetsProvisionedToAccountResponse_PermissionSets = &slpLQ
+
+var ListRegionsRequest = &syDbt
+var ListRegionsRequest_InstanceArn = &s54HD
+var ListRegionsRequest_MaxResults = &sJorm
+var ListRegionsRequest_NextToken = &sUvcC
+
+var ListRegionsResponse = &sHrRA
+var ListRegionsResponse_Regions = &sbLTz
+var ListRegionsResponse_NextToken = &s4aRB
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_InstanceArn = &szjGf
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+var ListTagsForResourceRequest_NextToken = &sfPPX
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+var ListTagsForResourceResponse_NextToken = &sp5cC
+
+var ListTrustedTokenIssuersRequest = &sLOaF
+var ListTrustedTokenIssuersRequest_InstanceArn = &sjekv
+var ListTrustedTokenIssuersRequest_MaxResults = &sn66W
+var ListTrustedTokenIssuersRequest_NextToken = &srKva
+
+var ListTrustedTokenIssuersResponse = &sShKK
+var ListTrustedTokenIssuersResponse_TrustedTokenIssuers = &sT4af
+var ListTrustedTokenIssuersResponse_NextToken = &s2vkd
+
+var ProvisionPermissionSetRequest = &s1ZM6
+var ProvisionPermissionSetRequest_InstanceArn = &s1NHz
+var ProvisionPermissionSetRequest_PermissionSetArn = &sl68L
+var ProvisionPermissionSetRequest_TargetId = &sOMU1
+var ProvisionPermissionSetRequest_TargetType = &s3KXC
+
+var ProvisionPermissionSetResponse = &siiEW
+var ProvisionPermissionSetResponse_PermissionSetProvisioningStatus = &sxS3X
+
+var PutApplicationAccessScopeRequest = &s1d9l
+var PutApplicationAccessScopeRequest_Scope = &sUgi1
+var PutApplicationAccessScopeRequest_AuthorizedTargets = &sZZxE
+var PutApplicationAccessScopeRequest_ApplicationArn = &sZLfd
+
+var PutApplicationAssignmentConfigurationRequest = &syALT
+var PutApplicationAssignmentConfigurationRequest_ApplicationArn = &sGRUj
+var PutApplicationAssignmentConfigurationRequest_AssignmentRequired = &slpiu
+
+var PutApplicationAssignmentConfigurationResponse = &sZhGl
+
+var PutApplicationAuthenticationMethodRequest = &sDR2X
+var PutApplicationAuthenticationMethodRequest_ApplicationArn = &sLdvr
+var PutApplicationAuthenticationMethodRequest_AuthenticationMethodType = &sAfjt
+var PutApplicationAuthenticationMethodRequest_AuthenticationMethod = &sA2m8
+
+var PutApplicationGrantRequest = &sRtEJ
+var PutApplicationGrantRequest_ApplicationArn = &svkWo
+var PutApplicationGrantRequest_GrantType = &sVERm
+var PutApplicationGrantRequest_Grant = &s6dsd
+
+var PutApplicationSessionConfigurationRequest = &sM5Mn
+var PutApplicationSessionConfigurationRequest_ApplicationArn = &sXXEL
+var PutApplicationSessionConfigurationRequest_UserBackgroundSessionApplicationStatus = &s7Vot
+
+var PutApplicationSessionConfigurationResponse = &s6H4R
+
+var PutInlinePolicyToPermissionSetRequest = &sdhwq
+var PutInlinePolicyToPermissionSetRequest_InstanceArn = &s2INe
+var PutInlinePolicyToPermissionSetRequest_PermissionSetArn = &sO92T
+var PutInlinePolicyToPermissionSetRequest_InlinePolicy = &sOLwK
+
+var PutInlinePolicyToPermissionSetResponse = &s4t7a
+
+var PutPermissionsBoundaryToPermissionSetRequest = &sLTvG
+var PutPermissionsBoundaryToPermissionSetRequest_InstanceArn = &scdub
+var PutPermissionsBoundaryToPermissionSetRequest_PermissionSetArn = &sosDn
+var PutPermissionsBoundaryToPermissionSetRequest_PermissionsBoundary = &sbu3N
+
+var PutPermissionsBoundaryToPermissionSetResponse = &sDAPR
+
+var RemoveRegionRequest = &sAj44
+var RemoveRegionRequest_InstanceArn = &sBy00
+var RemoveRegionRequest_RegionName = &sob7J
+
+var RemoveRegionResponse = &ses5s
+var RemoveRegionResponse_Status = &sk9gs
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_InstanceArn = &s00by
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_InstanceArn = &sZLBq
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateApplicationRequest = &sS3Ed
+var UpdateApplicationRequest_ApplicationArn = &skzx8
+var UpdateApplicationRequest_Name = &swCKc
+var UpdateApplicationRequest_Description = &sUtzg
+var UpdateApplicationRequest_Status = &swFqZ
+var UpdateApplicationRequest_PortalOptions = &sVPe3
+
+var UpdateApplicationResponse = &s2lom
+
+var UpdateInstanceAccessControlAttributeConfigurationRequest = &sjmzC
+var UpdateInstanceAccessControlAttributeConfigurationRequest_InstanceArn = &sG7Mj
+var UpdateInstanceAccessControlAttributeConfigurationRequest_InstanceAccessControlAttributeConfiguration = &s2AtK
+
+var UpdateInstanceAccessControlAttributeConfigurationResponse = &sSkj6
+
+var UpdateInstanceRequest = &sEcKy
+var UpdateInstanceRequest_Name = &spNc7
+var UpdateInstanceRequest_InstanceArn = &sdfnh
+var UpdateInstanceRequest_EncryptionConfiguration = &sAn9Y
+var UpdateInstanceRequest_PermissionSetsEnabled = &stR9y
+var UpdateInstanceRequest_NetworkConfiguration = &sZIES
+
+var UpdateInstanceResponse = &sSYSb
+
+var UpdatePermissionSetRequest = &sMds5
+var UpdatePermissionSetRequest_InstanceArn = &saB9M
+var UpdatePermissionSetRequest_PermissionSetArn = &s9Sdt
+var UpdatePermissionSetRequest_Description = &snPml
+var UpdatePermissionSetRequest_SessionDuration = &s92P0
+var UpdatePermissionSetRequest_RelayState = &sW44m
+
+var UpdatePermissionSetResponse = &sf7ey
+
+var UpdateTrustedTokenIssuerRequest = &sXUq5
+var UpdateTrustedTokenIssuerRequest_TrustedTokenIssuerArn = &slOMk
+var UpdateTrustedTokenIssuerRequest_Name = &szVAK
+var UpdateTrustedTokenIssuerRequest_TrustedTokenIssuerConfiguration = &sItvA
+
+var UpdateTrustedTokenIssuerResponse = &sgKzK
+
+var SWBExternalService = &smithy.ServiceSchema{Schema: &sigcw, Version: "2020-07-20"}

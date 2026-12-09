@@ -7,537 +7,505 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eActivateEmailContact                              smithy.SchemaExtensions
-	eCreateEmailContact                                smithy.SchemaExtensions
-	eDeleteEmailContact                                smithy.SchemaExtensions
-	eGetEmailContact                                   smithy.SchemaExtensions
-	eListEmailContacts                                 smithy.SchemaExtensions
-	eListTagsForResource                               smithy.SchemaExtensions
-	eSendActivationCode                                smithy.SchemaExtensions
-	eTagResource                                       smithy.SchemaExtensions
-	eUntagResource                                     smithy.SchemaExtensions
-	e_NotificationsContacts                            smithy.SchemaExtensions
-	eAccessDeniedException                             smithy.SchemaExtensions
-	eAccessDeniedException_message                     smithy.SchemaExtensions
-	eConflictException                                 smithy.SchemaExtensions
-	eConflictException_message                         smithy.SchemaExtensions
-	eConflictException_resourceId                      smithy.SchemaExtensions
-	eConflictException_resourceType                    smithy.SchemaExtensions
-	e_CreationTime                                     smithy.SchemaExtensions
-	eEmailContact                                      smithy.SchemaExtensions
-	eEmailContact_arn                                  smithy.SchemaExtensions
-	eEmailContact_name                                 smithy.SchemaExtensions
-	eEmailContact_address                              smithy.SchemaExtensions
-	eEmailContact_status                               smithy.SchemaExtensions
-	eEmailContact_creationTime                         smithy.SchemaExtensions
-	eEmailContact_updateTime                           smithy.SchemaExtensions
-	e_EmailContactAddress                              smithy.SchemaExtensions
-	e_EmailContactArn                                  smithy.SchemaExtensions
-	e_EmailContactName                                 smithy.SchemaExtensions
-	e_EmailContacts                                    smithy.SchemaExtensions
-	e_EmailContacts_member                             smithy.SchemaExtensions
-	e_EmailContactStatus                               smithy.SchemaExtensions
-	e_ErrorMessage                                     smithy.SchemaExtensions
-	eInternalServerException                           smithy.SchemaExtensions
-	eInternalServerException_message                   smithy.SchemaExtensions
-	e_QuotaCode                                        smithy.SchemaExtensions
-	e_ResourceId                                       smithy.SchemaExtensions
-	eResourceNotFoundException                         smithy.SchemaExtensions
-	eResourceNotFoundException_message                 smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId              smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType            smithy.SchemaExtensions
-	e_ResourceType                                     smithy.SchemaExtensions
-	e_SensitiveEmailContactAddress                     smithy.SchemaExtensions
-	e_ServiceCode                                      smithy.SchemaExtensions
-	eServiceQuotaExceededException                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_message             smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId          smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType        smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode         smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode           smithy.SchemaExtensions
-	e_TagKey                                           smithy.SchemaExtensions
-	e_TagKeys                                          smithy.SchemaExtensions
-	e_TagKeys_member                                   smithy.SchemaExtensions
-	e_TagMap                                           smithy.SchemaExtensions
-	e_TagMap_key                                       smithy.SchemaExtensions
-	e_TagMap_value                                     smithy.SchemaExtensions
-	e_TagValue                                         smithy.SchemaExtensions
-	eThrottlingException                               smithy.SchemaExtensions
-	eThrottlingException_message                       smithy.SchemaExtensions
-	eThrottlingException_serviceCode                   smithy.SchemaExtensions
-	eThrottlingException_quotaCode                     smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds             smithy.SchemaExtensions
-	e_Token                                            smithy.SchemaExtensions
-	e_UpdateTime                                       smithy.SchemaExtensions
-	eValidationException                               smithy.SchemaExtensions
-	eValidationException_message                       smithy.SchemaExtensions
-	eValidationException_reason                        smithy.SchemaExtensions
-	eValidationException_fieldList                     smithy.SchemaExtensions
-	eValidationExceptionField                          smithy.SchemaExtensions
-	eValidationExceptionField_name                     smithy.SchemaExtensions
-	eValidationExceptionField_message                  smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                     smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member              smithy.SchemaExtensions
-	eValidationExceptionReason                         smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                   smithy.SchemaExtensions
-	eActivateEmailContactRequest                       smithy.SchemaExtensions
-	eActivateEmailContactRequest_arn                   smithy.SchemaExtensions
-	eActivateEmailContactRequest_code                  smithy.SchemaExtensions
-	eActivateEmailContactResponse                      smithy.SchemaExtensions
-	eCreateEmailContactRequest                         smithy.SchemaExtensions
-	eCreateEmailContactRequest_name                    smithy.SchemaExtensions
-	eCreateEmailContactRequest_emailAddress            smithy.SchemaExtensions
-	eCreateEmailContactRequest_tags                    smithy.SchemaExtensions
-	eCreateEmailContactResponse                        smithy.SchemaExtensions
-	eCreateEmailContactResponse_arn                    smithy.SchemaExtensions
-	eDeleteEmailContactRequest                         smithy.SchemaExtensions
-	eDeleteEmailContactRequest_arn                     smithy.SchemaExtensions
-	eDeleteEmailContactResponse                        smithy.SchemaExtensions
-	eGetEmailContactRequest                            smithy.SchemaExtensions
-	eGetEmailContactRequest_arn                        smithy.SchemaExtensions
-	eGetEmailContactResponse                           smithy.SchemaExtensions
-	eGetEmailContactResponse_emailContact              smithy.SchemaExtensions
-	eListEmailContactsRequest                          smithy.SchemaExtensions
-	eListEmailContactsRequest_maxResults               smithy.SchemaExtensions
-	eListEmailContactsRequest_nextToken                smithy.SchemaExtensions
-	eListEmailContactsResponse                         smithy.SchemaExtensions
-	eListEmailContactsResponse_nextToken               smithy.SchemaExtensions
-	eListEmailContactsResponse_emailContacts           smithy.SchemaExtensions
-	eListTagsForResourceRequest                        smithy.SchemaExtensions
-	eListTagsForResourceRequest_arn                    smithy.SchemaExtensions
-	eListTagsForResourceResponse                       smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                  smithy.SchemaExtensions
-	eSendActivationCodeRequest                         smithy.SchemaExtensions
-	eSendActivationCodeRequest_arn                     smithy.SchemaExtensions
-	eSendActivationCodeResponse                        smithy.SchemaExtensions
-	eTagResourceRequest                                smithy.SchemaExtensions
-	eTagResourceRequest_arn                            smithy.SchemaExtensions
-	eTagResourceRequest_tags                           smithy.SchemaExtensions
-	eTagResourceResponse                               smithy.SchemaExtensions
-	eUntagResourceRequest                              smithy.SchemaExtensions
-	eUntagResourceRequest_arn                          smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                      smithy.SchemaExtensions
-	eUntagResourceResponse                             smithy.SchemaExtensions
+const ns = "com.amazonaws.notificationscontacts"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iActivateEmailContact          = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ActivateEmailContact"}
-	iCreateEmailContact            = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "CreateEmailContact"}
-	iDeleteEmailContact            = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "DeleteEmailContact"}
-	iGetEmailContact               = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "GetEmailContact"}
-	iListEmailContacts             = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ListEmailContacts"}
-	iListTagsForResource           = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ListTagsForResource"}
-	iSendActivationCode            = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "SendActivationCode"}
-	iTagResource                   = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "TagResource"}
-	iUntagResource                 = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "UntagResource"}
-	i_NotificationsContacts        = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "NotificationsContacts"}
-	iAccessDeniedException         = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "AccessDeniedException"}
-	iConflictException             = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ConflictException"}
-	i_CreationTime                 = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "CreationTime"}
-	iEmailContact                  = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "EmailContact"}
-	i_EmailContactAddress          = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "EmailContactAddress"}
-	i_EmailContactArn              = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "EmailContactArn"}
-	i_EmailContactName             = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "EmailContactName"}
-	i_EmailContacts                = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "EmailContacts"}
-	i_EmailContactStatus           = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "EmailContactStatus"}
-	i_ErrorMessage                 = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ErrorMessage"}
-	iInternalServerException       = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "InternalServerException"}
-	i_QuotaCode                    = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "QuotaCode"}
-	i_ResourceId                   = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ResourceId"}
-	iResourceNotFoundException     = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ResourceNotFoundException"}
-	i_ResourceType                 = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ResourceType"}
-	i_SensitiveEmailContactAddress = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "SensitiveEmailContactAddress"}
-	i_ServiceCode                  = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ServiceCode"}
-	iServiceQuotaExceededException = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ServiceQuotaExceededException"}
-	i_TagKey                       = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "TagKey"}
-	i_TagKeys                      = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "TagKeys"}
-	i_TagMap                       = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "TagMap"}
-	i_TagValue                     = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "TagValue"}
-	iThrottlingException           = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ThrottlingException"}
-	i_Token                        = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "Token"}
-	i_UpdateTime                   = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "UpdateTime"}
-	iValidationException           = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ValidationException"}
-	iValidationExceptionField      = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason     = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ValidationExceptionReason"}
-	iActivateEmailContactRequest   = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ActivateEmailContactRequest"}
-	iActivateEmailContactResponse  = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ActivateEmailContactResponse"}
-	iCreateEmailContactRequest     = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "CreateEmailContactRequest"}
-	iCreateEmailContactResponse    = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "CreateEmailContactResponse"}
-	iDeleteEmailContactRequest     = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "DeleteEmailContactRequest"}
-	iDeleteEmailContactResponse    = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "DeleteEmailContactResponse"}
-	iGetEmailContactRequest        = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "GetEmailContactRequest"}
-	iGetEmailContactResponse       = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "GetEmailContactResponse"}
-	iListEmailContactsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ListEmailContactsRequest"}
-	iListEmailContactsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ListEmailContactsResponse"}
-	iListTagsForResourceRequest    = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse   = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "ListTagsForResourceResponse"}
-	iSendActivationCodeRequest     = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "SendActivationCodeRequest"}
-	iSendActivationCodeResponse    = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "SendActivationCodeResponse"}
-	iTagResourceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "TagResourceRequest"}
-	iTagResourceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "TagResourceResponse"}
-	iUntagResourceRequest          = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "UntagResourceRequest"}
-	iUntagResourceResponse         = smithy.ShapeName{Namespace: "com.amazonaws.notificationscontacts", Name: "UntagResourceResponse"}
-	pInteger                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pString                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eLuiw,
+	eXR4g,
+	e7ri9,
+	ehJ7d,
+	esc8K,
+	eM9Sf,
+	ecHPX,
+	eTF9d,
+	edZFM,
+	esEA3,
+	erhKV, eeVOu,
+	erXRE, eXdI4, euFRI, erLQn,
+	ekn8Z,
+	eZcvM, eSBnE, ek5sq, eyOqe, e9nC0, eN4aM, ed4Aw,
+	eXe2x,
+	eFYbn,
+	eEB7X,
+	eJlET, eyMls,
+	eZyC2,
+	euPT3,
+	ew1MU, eFXmQ,
+	ezv3o,
+	eeUog,
+	evunP, ezfzD, eZmpz, eG52Y,
+	egfo9,
+	eSwFA,
+	eVWJv,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	enU9A,
+	eZ7sN, eliN7,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	eu3R1,
+	ekr58,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eY0BF, eaUct,
+	emsPo, eipPq, eEStr,
+	eEljS,
+	eKI6j, ePqhx, eeQSL, eY0Qf,
+	enTHp, eKxdx,
+	eBKqH, e4091,
+	eCHxi,
+	ehQ4u, eGcNQ,
+	eSAQu, eaVGE,
+	eTkFU, eFYRr, eKW7c,
+	eZE6t, eL1PT, euaCT,
+	ehTxW, e7hRG,
+	eafXZ, eHWdi,
+	eaNxe, eFDKm,
+	eK0bs,
+	eHpCO, elf6x, eTwZT,
+	euaLD,
+	eHL0K, eAU1C, e38Ee,
+	eR4oi smithy.SchemaExtensions
+
+var iLuiw = n("ActivateEmailContact")
+var iXR4g = n("CreateEmailContact")
+var i7ri9 = n("DeleteEmailContact")
+var ihJ7d = n("GetEmailContact")
+var isc8K = n("ListEmailContacts")
+var iM9Sf = n("ListTagsForResource")
+var icHPX = n("SendActivationCode")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var isEA3 = n("NotificationsContacts")
+var irhKV = n("AccessDeniedException")
+var irXRE = n("ConflictException")
+var ikn8Z = n("CreationTime")
+var iZcvM = n("EmailContact")
+var iXe2x = n("EmailContactAddress")
+var iFYbn = n("EmailContactArn")
+var iEB7X = n("EmailContactName")
+var iJlET = n("EmailContacts")
+var iZyC2 = n("EmailContactStatus")
+var iuPT3 = n("ErrorMessage")
+var iw1MU = n("InternalServerException")
+var izv3o = n("QuotaCode")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var iSwFA = n("SensitiveEmailContactAddress")
+var iVWJv = n("ServiceCode")
+var i0a0b = n("ServiceQuotaExceededException")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iu3R1 = n("Token")
+var ikr58 = n("UpdateTime")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var imsPo = n("ActivateEmailContactRequest")
+var iEljS = n("ActivateEmailContactResponse")
+var iKI6j = n("CreateEmailContactRequest")
+var inTHp = n("CreateEmailContactResponse")
+var iBKqH = n("DeleteEmailContactRequest")
+var iCHxi = n("DeleteEmailContactResponse")
+var ihQ4u = n("GetEmailContactRequest")
+var iSAQu = n("GetEmailContactResponse")
+var iTkFU = n("ListEmailContactsRequest")
+var iZE6t = n("ListEmailContactsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iaNxe = n("SendActivationCodeRequest")
+var iK0bs = n("SendActivationCodeResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pInteger = p("Integer")
+var pString = p("String")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/emailcontacts/{arn}/activate/{code}",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2022-09-19/emailcontacts",
 	Code: 201}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/emailcontacts/{arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/emailcontacts/{arn}",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/emailcontacts",
+	URI:  "/emailcontacts/{arn}",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{arn}",
+	URI:  "/emailcontacts",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2022-10-31/emailcontacts/{arn}/activate/send",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{arn}",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2022-10-31/emailcontacts/{arn}/activate/send",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mEmailContact = smithy.SchemaMembers{List: []*smithy.Schema{&sEmailContact_arn, &sEmailContact_name, &sEmailContact_address, &sEmailContact_status, &sEmailContact_creationTime, &sEmailContact_updateTime}}
-var m_EmailContacts = smithy.SchemaMembers{List: []*smithy.Schema{&s_EmailContacts_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
-var mActivateEmailContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sActivateEmailContactRequest_arn, &sActivateEmailContactRequest_code}}
-var mCreateEmailContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEmailContactRequest_name, &sCreateEmailContactRequest_emailAddress, &sCreateEmailContactRequest_tags}}
-var mCreateEmailContactResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEmailContactResponse_arn}}
-var mDeleteEmailContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEmailContactRequest_arn}}
-var mGetEmailContactRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEmailContactRequest_arn}}
-var mGetEmailContactResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEmailContactResponse_emailContact}}
-var mListEmailContactsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEmailContactsRequest_maxResults, &sListEmailContactsRequest_nextToken}}
-var mListEmailContactsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEmailContactsResponse_nextToken, &sListEmailContactsResponse_emailContacts}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_arn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mSendActivationCodeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendActivationCodeRequest_arn}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_arn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_arn, &sUntagResourceRequest_tagKeys}}
+var mrhKV = l(&seVOu)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mZcvM = l(&sSBnE, &sk5sq, &syOqe, &s9nC0, &sN4aM, &sd4Aw)
+var mJlET = l(&syMls)
+var mw1MU = l(&sFXmQ)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mZ7sN = l(&sliN7)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sY0BF, &saUct)
+var mmsPo = l(&sipPq, &sEStr)
+var mKI6j = l(&sPqhx, &seQSL, &sY0Qf)
+var mnTHp = l(&sKxdx)
+var mBKqH = l(&s4091)
+var mhQ4u = l(&sGcNQ)
+var mSAQu = l(&saVGE)
+var mTkFU = l(&sFYRr, &sKW7c)
+var mZE6t = l(&sL1PT, &suaCT)
+var mhTxW = l(&s7hRG)
+var mafXZ = l(&sHWdi)
+var maNxe = l(&sFDKm)
+var mHpCO = l(&slf6x, &sTwZT)
+var mHL0K = l(&sAU1C, &s38Ee)
 
-var sActivateEmailContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateEmailContact, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eActivateEmailContact})
-var sCreateEmailContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEmailContact, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateEmailContact})
-var sDeleteEmailContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEmailContact, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEmailContact})
-var sGetEmailContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEmailContact, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetEmailContact})
-var sListEmailContacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEmailContacts, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eListEmailContacts})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sSendActivationCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendActivationCode, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eSendActivationCode})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_NotificationsContacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationsContacts, Type: smithy.ShapeTypeService, Ext: &e_NotificationsContacts})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var s_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreationTime, Traits: &t11, Type: smithy.ShapeTypeTimestamp, Ext: &e_CreationTime})
-var sEmailContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmailContact, Members: &mEmailContact, Type: smithy.ShapeTypeStructure, Ext: &eEmailContact})
-var sEmailContact_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EmailContactArn, Type: smithy.ShapeTypeString, Ext: &eEmailContact_arn})
-var sEmailContact_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_EmailContactName, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eEmailContact_name})
-var sEmailContact_address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "address", ID: &i_SensitiveEmailContactAddress, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eEmailContact_address})
-var sEmailContact_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_EmailContactStatus, Type: smithy.ShapeTypeString, Ext: &eEmailContact_status})
-var sEmailContact_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &i_CreationTime, Traits: &t13, Type: smithy.ShapeTypeTimestamp, Ext: &eEmailContact_creationTime})
-var sEmailContact_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_UpdateTime, Traits: &t13, Type: smithy.ShapeTypeTimestamp, Ext: &eEmailContact_updateTime})
-var s_EmailContactAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailContactAddress, Type: smithy.ShapeTypeString, Ext: &e_EmailContactAddress})
-var s_EmailContactArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailContactArn, Type: smithy.ShapeTypeString, Ext: &e_EmailContactArn})
-var s_EmailContactName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailContactName, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &e_EmailContactName})
-var s_EmailContacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailContacts, Members: &m_EmailContacts, Type: smithy.ShapeTypeList, Ext: &e_EmailContacts})
-var s_EmailContacts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEmailContact, Members: &mEmailContact, Type: smithy.ShapeTypeStructure, Ext: &e_EmailContacts_member})
-var s_EmailContactStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailContactStatus, Type: smithy.ShapeTypeString, Ext: &e_EmailContactStatus})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QuotaCode, Type: smithy.ShapeTypeString, Ext: &e_QuotaCode})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceType})
-var s_SensitiveEmailContactAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveEmailContactAddress, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &e_SensitiveEmailContactAddress})
-var s_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &e_ServiceCode})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &i_QuotaCode, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &i_QuotaCode, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t19, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var s_UpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateTime, Traits: &t11, Type: smithy.ShapeTypeTimestamp, Ext: &e_UpdateTime})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sActivateEmailContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateEmailContactRequest, Members: &mActivateEmailContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eActivateEmailContactRequest})
-var sActivateEmailContactRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EmailContactArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eActivateEmailContactRequest_arn})
-var sActivateEmailContactRequest_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_Token, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eActivateEmailContactRequest_code})
-var sActivateEmailContactResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivateEmailContactResponse, Type: smithy.ShapeTypeStructure, Ext: &eActivateEmailContactResponse})
-var sCreateEmailContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEmailContactRequest, Members: &mCreateEmailContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateEmailContactRequest})
-var sCreateEmailContactRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_EmailContactName, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eCreateEmailContactRequest_name})
-var sCreateEmailContactRequest_emailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "emailAddress", ID: &i_EmailContactAddress, Type: smithy.ShapeTypeString, Ext: &eCreateEmailContactRequest_emailAddress})
-var sCreateEmailContactRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateEmailContactRequest_tags})
-var sCreateEmailContactResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEmailContactResponse, Members: &mCreateEmailContactResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateEmailContactResponse})
-var sCreateEmailContactResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EmailContactArn, Type: smithy.ShapeTypeString, Ext: &eCreateEmailContactResponse_arn})
-var sDeleteEmailContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEmailContactRequest, Members: &mDeleteEmailContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEmailContactRequest})
-var sDeleteEmailContactRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EmailContactArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eDeleteEmailContactRequest_arn})
-var sDeleteEmailContactResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEmailContactResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEmailContactResponse})
-var sGetEmailContactRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEmailContactRequest, Members: &mGetEmailContactRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEmailContactRequest})
-var sGetEmailContactRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EmailContactArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eGetEmailContactRequest_arn})
-var sGetEmailContactResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEmailContactResponse, Members: &mGetEmailContactResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEmailContactResponse})
-var sGetEmailContactResponse_emailContact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "emailContact", ID: &iEmailContact, Members: &mEmailContact, Type: smithy.ShapeTypeStructure, Ext: &eGetEmailContactResponse_emailContact})
-var sListEmailContactsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEmailContactsRequest, Members: &mListEmailContactsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEmailContactsRequest})
-var sListEmailContactsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t23, Type: smithy.ShapeTypeInteger, Ext: &eListEmailContactsRequest_maxResults})
-var sListEmailContactsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListEmailContactsRequest_nextToken})
-var sListEmailContactsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEmailContactsResponse, Members: &mListEmailContactsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEmailContactsResponse})
-var sListEmailContactsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEmailContactsResponse_nextToken})
-var sListEmailContactsResponse_emailContacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "emailContacts", ID: &i_EmailContacts, Members: &m_EmailContacts, Type: smithy.ShapeTypeList, Ext: &eListEmailContactsResponse_emailContacts})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EmailContactArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_arn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sSendActivationCodeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendActivationCodeRequest, Members: &mSendActivationCodeRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendActivationCodeRequest})
-var sSendActivationCodeRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EmailContactArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eSendActivationCodeRequest_arn})
-var sSendActivationCodeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendActivationCodeResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendActivationCodeResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EmailContactArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_arn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EmailContactArn, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_arn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t25, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
+var sLuiw = s(&iLuiw, nil, &t1, kO, &eLuiw)
+var sXR4g = s(&iXR4g, nil, &t2, kO, &eXR4g)
+var s7ri9 = s(&i7ri9, nil, &t3, kO, &e7ri9)
+var shJ7d = s(&ihJ7d, nil, &t4, kO, &ehJ7d)
+var ssc8K = s(&isc8K, nil, &t5, kO, &esc8K)
+var sM9Sf = s(&iM9Sf, nil, &t6, kO, &eM9Sf)
+var scHPX = s(&icHPX, nil, &t7, kO, &ecHPX)
+var sTF9d = s(&iTF9d, nil, &t8, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t9, kO, &edZFM)
+var ssEA3 = s(&isEA3, nil, nil, kV, &esEA3)
+var srhKV = s(&irhKV, &mrhKV, &t10, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var srXRE = s(&irXRE, &mrXRE, &t11, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &ieUog, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &igfo9, nil, nil, ks, &erLQn)
+var skn8Z = s(&ikn8Z, nil, &t12, kt, &ekn8Z)
+var sZcvM = s(&iZcvM, &mZcvM, nil, kT, &eZcvM)
+var sSBnE = f("arn", &iFYbn, nil, nil, ks, &eSBnE)
+var sk5sq = f("name", &iEB7X, nil, &t13, ks, &ek5sq)
+var syOqe = f("address", &iSwFA, nil, &t13, ks, &eyOqe)
+var s9nC0 = f("status", &iZyC2, nil, nil, ks, &e9nC0)
+var sN4aM = f("creationTime", &ikn8Z, nil, &t14, kt, &eN4aM)
+var sd4Aw = f("updateTime", &ikr58, nil, &t14, kt, &ed4Aw)
+var sXe2x = s(&iXe2x, nil, nil, ks, &eXe2x)
+var sFYbn = s(&iFYbn, nil, nil, ks, &eFYbn)
+var sEB7X = s(&iEB7X, nil, &t15, ks, &eEB7X)
+var sJlET = s(&iJlET, &mJlET, nil, kL, &eJlET)
+var syMls = f("member", &iZcvM, &mZcvM, nil, kT, &eyMls)
+var sZyC2 = s(&iZyC2, nil, nil, ks, &eZyC2)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sw1MU = s(&iw1MU, &mw1MU, &t16, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, nil, ks, &eFXmQ)
+var szv3o = s(&izv3o, nil, nil, ks, &ezv3o)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t17, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &ieUog, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &igfo9, nil, nil, ks, &eG52Y)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sSwFA = s(&iSwFA, nil, &t15, ks, &eSwFA)
+var sVWJv = s(&iVWJv, nil, nil, ks, &eVWJv)
+var s0a0b = s(&i0a0b, &m0a0b, &t18, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &ieUog, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &igfo9, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &iVWJv, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &izv3o, nil, nil, ks, &eIfFT)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t19, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &iVWJv, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &izv3o, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t20, ki, &ezMF9)
+var su3R1 = s(&iu3R1, nil, &t15, ks, &eu3R1)
+var skr58 = s(&ikr58, nil, &t12, kt, &ekr58)
+var sOfYK = s(&iOfYK, &mOfYK, &t21, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var smsPo = s(&imsPo, &mmsPo, nil, kT, &emsPo)
+var sipPq = f("arn", &iFYbn, nil, &t22, ks, &eipPq)
+var sEStr = f("code", &iu3R1, nil, &t23, ks, &eEStr)
+var sEljS = s(&iEljS, nil, nil, kT, &eEljS)
+var sKI6j = s(&iKI6j, &mKI6j, nil, kT, &eKI6j)
+var sPqhx = f("name", &iEB7X, nil, &t13, ks, &ePqhx)
+var seQSL = f("emailAddress", &iXe2x, nil, nil, ks, &eeQSL)
+var sY0Qf = f("tags", &i3suJ, &m3suJ, nil, kM, &eY0Qf)
+var snTHp = s(&inTHp, &mnTHp, nil, kT, &enTHp)
+var sKxdx = f("arn", &iFYbn, nil, nil, ks, &eKxdx)
+var sBKqH = s(&iBKqH, &mBKqH, nil, kT, &eBKqH)
+var s4091 = f("arn", &iFYbn, nil, &t22, ks, &e4091)
+var sCHxi = s(&iCHxi, nil, nil, kT, &eCHxi)
+var shQ4u = s(&ihQ4u, &mhQ4u, nil, kT, &ehQ4u)
+var sGcNQ = f("arn", &iFYbn, nil, &t22, ks, &eGcNQ)
+var sSAQu = s(&iSAQu, &mSAQu, nil, kT, &eSAQu)
+var saVGE = f("emailContact", &iZcvM, &mZcvM, nil, kT, &eaVGE)
+var sTkFU = s(&iTkFU, &mTkFU, nil, kT, &eTkFU)
+var sFYRr = f("maxResults", &pInteger, nil, &t24, ki, &eFYRr)
+var sKW7c = f("nextToken", &pString, nil, &t25, ks, &eKW7c)
+var sZE6t = s(&iZE6t, &mZE6t, nil, kT, &eZE6t)
+var sL1PT = f("nextToken", &pString, nil, nil, ks, &eL1PT)
+var suaCT = f("emailContacts", &iJlET, &mJlET, nil, kL, &euaCT)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var s7hRG = f("arn", &iFYbn, nil, &t22, ks, &e7hRG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var saNxe = s(&iaNxe, &maNxe, nil, kT, &eaNxe)
+var sFDKm = f("arn", &iFYbn, nil, &t22, ks, &eFDKm)
+var sK0bs = s(&iK0bs, nil, nil, kT, &eK0bs)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var slf6x = f("arn", &iFYbn, nil, &t22, ks, &elf6x)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sAU1C = f("arn", &iFYbn, nil, &t22, ks, &eAU1C)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t26, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
 
-var ActivateEmailContact = &sActivateEmailContact
+var ActivateEmailContact = &sLuiw
 
-var CreateEmailContact = &sCreateEmailContact
+var CreateEmailContact = &sXR4g
 
-var DeleteEmailContact = &sDeleteEmailContact
+var DeleteEmailContact = &s7ri9
 
-var GetEmailContact = &sGetEmailContact
+var GetEmailContact = &shJ7d
 
-var ListEmailContacts = &sListEmailContacts
+var ListEmailContacts = &ssc8K
 
-var ListTagsForResource = &sListTagsForResource
+var ListTagsForResource = &sM9Sf
 
-var SendActivationCode = &sSendActivationCode
+var SendActivationCode = &scHPX
 
-var TagResource = &sTagResource
+var TagResource = &sTF9d
 
-var UntagResource = &sUntagResource
+var UntagResource = &sdZFM
 
-var _NotificationsContacts = &s_NotificationsContacts
+var _NotificationsContacts = &ssEA3
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
 
-var _CreationTime = &s_CreationTime
+var _CreationTime = &skn8Z
 
-var EmailContact = &sEmailContact
-var EmailContact_arn = &sEmailContact_arn
-var EmailContact_name = &sEmailContact_name
-var EmailContact_address = &sEmailContact_address
-var EmailContact_status = &sEmailContact_status
-var EmailContact_creationTime = &sEmailContact_creationTime
-var EmailContact_updateTime = &sEmailContact_updateTime
+var EmailContact = &sZcvM
+var EmailContact_arn = &sSBnE
+var EmailContact_name = &sk5sq
+var EmailContact_address = &syOqe
+var EmailContact_status = &s9nC0
+var EmailContact_creationTime = &sN4aM
+var EmailContact_updateTime = &sd4Aw
 
-var _EmailContactAddress = &s_EmailContactAddress
+var _EmailContactAddress = &sXe2x
 
-var _EmailContactArn = &s_EmailContactArn
+var _EmailContactArn = &sFYbn
 
-var _EmailContactName = &s_EmailContactName
+var _EmailContactName = &sEB7X
 
-var _EmailContacts = &s_EmailContacts
-var _EmailContacts_member = &s_EmailContacts_member
+var _EmailContacts = &sJlET
+var _EmailContacts_member = &syMls
 
-var _EmailContactStatus = &s_EmailContactStatus
+var _EmailContactStatus = &sZyC2
 
-var _ErrorMessage = &s_ErrorMessage
+var _ErrorMessage = &suPT3
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
 
-var _QuotaCode = &s_QuotaCode
+var _QuotaCode = &szv3o
 
-var _ResourceId = &s_ResourceId
+var _ResourceId = &seUog
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
 
-var _ResourceType = &s_ResourceType
+var _ResourceType = &sgfo9
 
-var _SensitiveEmailContactAddress = &s_SensitiveEmailContactAddress
+var _SensitiveEmailContactAddress = &sSwFA
 
-var _ServiceCode = &s_ServiceCode
+var _ServiceCode = &sVWJv
 
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
 
-var _TagKey = &s_TagKey
+var _TagKey = &snU9A
 
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
 
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
 
-var _TagValue = &s_TagValue
+var _TagValue = &sH8rv
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
 
-var _Token = &s_Token
+var _Token = &su3R1
 
-var _UpdateTime = &s_UpdateTime
+var _UpdateTime = &skr58
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
 
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
 
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
 
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
 
-var ActivateEmailContactRequest = &sActivateEmailContactRequest
-var ActivateEmailContactRequest_arn = &sActivateEmailContactRequest_arn
-var ActivateEmailContactRequest_code = &sActivateEmailContactRequest_code
+var ActivateEmailContactRequest = &smsPo
+var ActivateEmailContactRequest_arn = &sipPq
+var ActivateEmailContactRequest_code = &sEStr
 
-var ActivateEmailContactResponse = &sActivateEmailContactResponse
+var ActivateEmailContactResponse = &sEljS
 
-var CreateEmailContactRequest = &sCreateEmailContactRequest
-var CreateEmailContactRequest_name = &sCreateEmailContactRequest_name
-var CreateEmailContactRequest_emailAddress = &sCreateEmailContactRequest_emailAddress
-var CreateEmailContactRequest_tags = &sCreateEmailContactRequest_tags
+var CreateEmailContactRequest = &sKI6j
+var CreateEmailContactRequest_name = &sPqhx
+var CreateEmailContactRequest_emailAddress = &seQSL
+var CreateEmailContactRequest_tags = &sY0Qf
 
-var CreateEmailContactResponse = &sCreateEmailContactResponse
-var CreateEmailContactResponse_arn = &sCreateEmailContactResponse_arn
+var CreateEmailContactResponse = &snTHp
+var CreateEmailContactResponse_arn = &sKxdx
 
-var DeleteEmailContactRequest = &sDeleteEmailContactRequest
-var DeleteEmailContactRequest_arn = &sDeleteEmailContactRequest_arn
+var DeleteEmailContactRequest = &sBKqH
+var DeleteEmailContactRequest_arn = &s4091
 
-var DeleteEmailContactResponse = &sDeleteEmailContactResponse
+var DeleteEmailContactResponse = &sCHxi
 
-var GetEmailContactRequest = &sGetEmailContactRequest
-var GetEmailContactRequest_arn = &sGetEmailContactRequest_arn
+var GetEmailContactRequest = &shQ4u
+var GetEmailContactRequest_arn = &sGcNQ
 
-var GetEmailContactResponse = &sGetEmailContactResponse
-var GetEmailContactResponse_emailContact = &sGetEmailContactResponse_emailContact
+var GetEmailContactResponse = &sSAQu
+var GetEmailContactResponse_emailContact = &saVGE
 
-var ListEmailContactsRequest = &sListEmailContactsRequest
-var ListEmailContactsRequest_maxResults = &sListEmailContactsRequest_maxResults
-var ListEmailContactsRequest_nextToken = &sListEmailContactsRequest_nextToken
+var ListEmailContactsRequest = &sTkFU
+var ListEmailContactsRequest_maxResults = &sFYRr
+var ListEmailContactsRequest_nextToken = &sKW7c
 
-var ListEmailContactsResponse = &sListEmailContactsResponse
-var ListEmailContactsResponse_nextToken = &sListEmailContactsResponse_nextToken
-var ListEmailContactsResponse_emailContacts = &sListEmailContactsResponse_emailContacts
+var ListEmailContactsResponse = &sZE6t
+var ListEmailContactsResponse_nextToken = &sL1PT
+var ListEmailContactsResponse_emailContacts = &suaCT
 
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_arn = &sListTagsForResourceRequest_arn
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_arn = &s7hRG
 
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
 
-var SendActivationCodeRequest = &sSendActivationCodeRequest
-var SendActivationCodeRequest_arn = &sSendActivationCodeRequest_arn
+var SendActivationCodeRequest = &saNxe
+var SendActivationCodeRequest_arn = &sFDKm
 
-var SendActivationCodeResponse = &sSendActivationCodeResponse
+var SendActivationCodeResponse = &sK0bs
 
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_arn = &sTagResourceRequest_arn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_arn = &slf6x
+var TagResourceRequest_tags = &sTwZT
 
-var TagResourceResponse = &sTagResourceResponse
+var TagResourceResponse = &suaLD
 
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_arn = &sUntagResourceRequest_arn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_arn = &sAU1C
+var UntagResourceRequest_tagKeys = &s38Ee
 
-var UntagResourceResponse = &sUntagResourceResponse
+var UntagResourceResponse = &sR4oi
 
-var NotificationsContacts = &smithy.ServiceSchema{Schema: &s_NotificationsContacts, Version: "2018-05-10"}
+var NotificationsContacts = &smithy.ServiceSchema{Schema: &ssEA3, Version: "2018-05-10"}

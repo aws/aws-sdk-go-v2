@@ -7,3293 +7,2782 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAddPolicyStatement                                                     smithy.SchemaExtensions
-	eBatchDeleteUniqueId                                                    smithy.SchemaExtensions
-	eCreateIdMappingWorkflow                                                smithy.SchemaExtensions
-	eCreateIdNamespace                                                      smithy.SchemaExtensions
-	eCreateMatchingWorkflow                                                 smithy.SchemaExtensions
-	eCreateSchemaMapping                                                    smithy.SchemaExtensions
-	eDeleteIdMappingWorkflow                                                smithy.SchemaExtensions
-	eDeleteIdNamespace                                                      smithy.SchemaExtensions
-	eDeleteMatchingWorkflow                                                 smithy.SchemaExtensions
-	eDeletePolicyStatement                                                  smithy.SchemaExtensions
-	eDeleteSchemaMapping                                                    smithy.SchemaExtensions
-	eGenerateMatchId                                                        smithy.SchemaExtensions
-	eGetIdMappingJob                                                        smithy.SchemaExtensions
-	eGetIdMappingWorkflow                                                   smithy.SchemaExtensions
-	eGetIdNamespace                                                         smithy.SchemaExtensions
-	eGetMatchId                                                             smithy.SchemaExtensions
-	eGetMatchingJob                                                         smithy.SchemaExtensions
-	eGetMatchingWorkflow                                                    smithy.SchemaExtensions
-	eGetPolicy                                                              smithy.SchemaExtensions
-	eGetProviderService                                                     smithy.SchemaExtensions
-	eGetSchemaMapping                                                       smithy.SchemaExtensions
-	eListIdMappingJobs                                                      smithy.SchemaExtensions
-	eListIdMappingWorkflows                                                 smithy.SchemaExtensions
-	eListIdNamespaces                                                       smithy.SchemaExtensions
-	eListMatchingJobs                                                       smithy.SchemaExtensions
-	eListMatchingWorkflows                                                  smithy.SchemaExtensions
-	eListProviderServices                                                   smithy.SchemaExtensions
-	eListSchemaMappings                                                     smithy.SchemaExtensions
-	eListTagsForResource                                                    smithy.SchemaExtensions
-	ePutPolicy                                                              smithy.SchemaExtensions
-	eStartIdMappingJob                                                      smithy.SchemaExtensions
-	eStartMatchingJob                                                       smithy.SchemaExtensions
-	eTagResource                                                            smithy.SchemaExtensions
-	eUntagResource                                                          smithy.SchemaExtensions
-	eUpdateIdMappingWorkflow                                                smithy.SchemaExtensions
-	eUpdateIdNamespace                                                      smithy.SchemaExtensions
-	eUpdateMatchingWorkflow                                                 smithy.SchemaExtensions
-	eUpdateSchemaMapping                                                    smithy.SchemaExtensions
-	e_AWSVeniceService                                                      smithy.SchemaExtensions
-	eAccessDeniedException                                                  smithy.SchemaExtensions
-	eAccessDeniedException_message                                          smithy.SchemaExtensions
-	eAttributeMatchingModel                                                 smithy.SchemaExtensions
-	eAttributeMatchingModel_ONE_TO_ONE                                      smithy.SchemaExtensions
-	eAttributeMatchingModel_MANY_TO_MANY                                    smithy.SchemaExtensions
-	e_AttributeName                                                         smithy.SchemaExtensions
-	e_AwsAccountId                                                          smithy.SchemaExtensions
-	e_AwsAccountIdList                                                      smithy.SchemaExtensions
-	e_AwsAccountIdList_member                                               smithy.SchemaExtensions
-	eConflictException                                                      smithy.SchemaExtensions
-	eConflictException_message                                              smithy.SchemaExtensions
-	e_CustomerProfilesDomainArn                                             smithy.SchemaExtensions
-	eCustomerProfilesIntegrationConfig                                      smithy.SchemaExtensions
-	eCustomerProfilesIntegrationConfig_domainArn                            smithy.SchemaExtensions
-	eCustomerProfilesIntegrationConfig_objectTypeArn                        smithy.SchemaExtensions
-	e_CustomerProfilesObjectTypeArn                                         smithy.SchemaExtensions
-	eDeletedUniqueId                                                        smithy.SchemaExtensions
-	eDeletedUniqueId_uniqueId                                               smithy.SchemaExtensions
-	e_DeletedUniqueIdList                                                   smithy.SchemaExtensions
-	e_DeletedUniqueIdList_member                                            smithy.SchemaExtensions
-	eDeleteUniqueIdError                                                    smithy.SchemaExtensions
-	eDeleteUniqueIdError_uniqueId                                           smithy.SchemaExtensions
-	eDeleteUniqueIdError_errorType                                          smithy.SchemaExtensions
-	e_DeleteUniqueIdErrorsList                                              smithy.SchemaExtensions
-	e_DeleteUniqueIdErrorsList_member                                       smithy.SchemaExtensions
-	eDeleteUniqueIdErrorType                                                smithy.SchemaExtensions
-	eDeleteUniqueIdErrorType_SERVICE_ERROR                                  smithy.SchemaExtensions
-	eDeleteUniqueIdErrorType_VALIDATION_ERROR                               smithy.SchemaExtensions
-	eDeleteUniqueIdStatus                                                   smithy.SchemaExtensions
-	eDeleteUniqueIdStatus_COMPLETED                                         smithy.SchemaExtensions
-	eDeleteUniqueIdStatus_ACCEPTED                                          smithy.SchemaExtensions
-	e_Description                                                           smithy.SchemaExtensions
-	e_DisconnectedUniqueIdsList                                             smithy.SchemaExtensions
-	e_DisconnectedUniqueIdsList_member                                      smithy.SchemaExtensions
-	e_EntityName                                                            smithy.SchemaExtensions
-	e_EntityNameOrIdMappingWorkflowArn                                      smithy.SchemaExtensions
-	e_EntityNameOrIdNamespaceArn                                            smithy.SchemaExtensions
-	eErrorDetails                                                           smithy.SchemaExtensions
-	eErrorDetails_errorMessage                                              smithy.SchemaExtensions
-	e_ErrorMessage                                                          smithy.SchemaExtensions
-	eExceedsLimitException                                                  smithy.SchemaExtensions
-	eExceedsLimitException_message                                          smithy.SchemaExtensions
-	eExceedsLimitException_quotaName                                        smithy.SchemaExtensions
-	eExceedsLimitException_quotaValue                                       smithy.SchemaExtensions
-	eFailedRecord                                                           smithy.SchemaExtensions
-	eFailedRecord_inputSourceARN                                            smithy.SchemaExtensions
-	eFailedRecord_uniqueId                                                  smithy.SchemaExtensions
-	eFailedRecord_errorMessage                                              smithy.SchemaExtensions
-	e_FailedRecordsList                                                     smithy.SchemaExtensions
-	e_FailedRecordsList_member                                              smithy.SchemaExtensions
-	e_HeaderSafeUniqueId                                                    smithy.SchemaExtensions
-	eIdMappingIncrementalRunConfig                                          smithy.SchemaExtensions
-	eIdMappingIncrementalRunConfig_incrementalRunType                       smithy.SchemaExtensions
-	eIdMappingIncrementalRunType                                            smithy.SchemaExtensions
-	eIdMappingIncrementalRunType_ON_DEMAND                                  smithy.SchemaExtensions
-	eIdMappingJobMetrics                                                    smithy.SchemaExtensions
-	eIdMappingJobMetrics_inputRecords                                       smithy.SchemaExtensions
-	eIdMappingJobMetrics_totalRecordsProcessed                              smithy.SchemaExtensions
-	eIdMappingJobMetrics_recordsNotProcessed                                smithy.SchemaExtensions
-	eIdMappingJobMetrics_deleteRecordsProcessed                             smithy.SchemaExtensions
-	eIdMappingJobMetrics_totalMappedRecords                                 smithy.SchemaExtensions
-	eIdMappingJobMetrics_totalMappedSourceRecords                           smithy.SchemaExtensions
-	eIdMappingJobMetrics_totalMappedTargetRecords                           smithy.SchemaExtensions
-	eIdMappingJobMetrics_uniqueRecordsLoaded                                smithy.SchemaExtensions
-	eIdMappingJobMetrics_newMappedRecords                                   smithy.SchemaExtensions
-	eIdMappingJobMetrics_newMappedSourceRecords                             smithy.SchemaExtensions
-	eIdMappingJobMetrics_newMappedTargetRecords                             smithy.SchemaExtensions
-	eIdMappingJobMetrics_newUniqueRecordsLoaded                             smithy.SchemaExtensions
-	eIdMappingJobMetrics_mappedRecordsRemoved                               smithy.SchemaExtensions
-	eIdMappingJobMetrics_mappedSourceRecordsRemoved                         smithy.SchemaExtensions
-	eIdMappingJobMetrics_mappedTargetRecordsRemoved                         smithy.SchemaExtensions
-	eIdMappingJobOutputSource                                               smithy.SchemaExtensions
-	eIdMappingJobOutputSource_roleArn                                       smithy.SchemaExtensions
-	eIdMappingJobOutputSource_outputS3Path                                  smithy.SchemaExtensions
-	eIdMappingJobOutputSource_KMSArn                                        smithy.SchemaExtensions
-	e_IdMappingJobOutputSourceConfig                                        smithy.SchemaExtensions
-	e_IdMappingJobOutputSourceConfig_member                                 smithy.SchemaExtensions
-	e_IdMappingRoleArn                                                      smithy.SchemaExtensions
-	eIdMappingRuleBasedProperties                                           smithy.SchemaExtensions
-	eIdMappingRuleBasedProperties_rules                                     smithy.SchemaExtensions
-	eIdMappingRuleBasedProperties_ruleDefinitionType                        smithy.SchemaExtensions
-	eIdMappingRuleBasedProperties_attributeMatchingModel                    smithy.SchemaExtensions
-	eIdMappingRuleBasedProperties_recordMatchingModel                       smithy.SchemaExtensions
-	eIdMappingTechniques                                                    smithy.SchemaExtensions
-	eIdMappingTechniques_idMappingType                                      smithy.SchemaExtensions
-	eIdMappingTechniques_ruleBasedProperties                                smithy.SchemaExtensions
-	eIdMappingTechniques_providerProperties                                 smithy.SchemaExtensions
-	eIdMappingType                                                          smithy.SchemaExtensions
-	eIdMappingType_PROVIDER                                                 smithy.SchemaExtensions
-	eIdMappingType_RULE_BASED                                               smithy.SchemaExtensions
-	e_IdMappingWorkflowArn                                                  smithy.SchemaExtensions
-	eIdMappingWorkflowInputSource                                           smithy.SchemaExtensions
-	eIdMappingWorkflowInputSource_inputSourceARN                            smithy.SchemaExtensions
-	eIdMappingWorkflowInputSource_schemaName                                smithy.SchemaExtensions
-	eIdMappingWorkflowInputSource_type                                      smithy.SchemaExtensions
-	e_IdMappingWorkflowInputSourceConfig                                    smithy.SchemaExtensions
-	e_IdMappingWorkflowInputSourceConfig_member                             smithy.SchemaExtensions
-	e_IdMappingWorkflowList                                                 smithy.SchemaExtensions
-	e_IdMappingWorkflowList_member                                          smithy.SchemaExtensions
-	eIdMappingWorkflowOutputSource                                          smithy.SchemaExtensions
-	eIdMappingWorkflowOutputSource_KMSArn                                   smithy.SchemaExtensions
-	eIdMappingWorkflowOutputSource_outputS3Path                             smithy.SchemaExtensions
-	e_IdMappingWorkflowOutputSourceConfig                                   smithy.SchemaExtensions
-	e_IdMappingWorkflowOutputSourceConfig_member                            smithy.SchemaExtensions
-	eIdMappingWorkflowRuleDefinitionType                                    smithy.SchemaExtensions
-	eIdMappingWorkflowRuleDefinitionType_SOURCE                             smithy.SchemaExtensions
-	eIdMappingWorkflowRuleDefinitionType_TARGET                             smithy.SchemaExtensions
-	e_IdMappingWorkflowRuleDefinitionTypeList                               smithy.SchemaExtensions
-	e_IdMappingWorkflowRuleDefinitionTypeList_member                        smithy.SchemaExtensions
-	eIdMappingWorkflowSummary                                               smithy.SchemaExtensions
-	eIdMappingWorkflowSummary_workflowName                                  smithy.SchemaExtensions
-	eIdMappingWorkflowSummary_workflowArn                                   smithy.SchemaExtensions
-	eIdMappingWorkflowSummary_createdAt                                     smithy.SchemaExtensions
-	eIdMappingWorkflowSummary_updatedAt                                     smithy.SchemaExtensions
-	e_IdNamespaceArn                                                        smithy.SchemaExtensions
-	eIdNamespaceIdMappingWorkflowMetadata                                   smithy.SchemaExtensions
-	eIdNamespaceIdMappingWorkflowMetadata_idMappingType                     smithy.SchemaExtensions
-	e_IdNamespaceIdMappingWorkflowMetadataList                              smithy.SchemaExtensions
-	e_IdNamespaceIdMappingWorkflowMetadataList_member                       smithy.SchemaExtensions
-	eIdNamespaceIdMappingWorkflowProperties                                 smithy.SchemaExtensions
-	eIdNamespaceIdMappingWorkflowProperties_idMappingType                   smithy.SchemaExtensions
-	eIdNamespaceIdMappingWorkflowProperties_ruleBasedProperties             smithy.SchemaExtensions
-	eIdNamespaceIdMappingWorkflowProperties_providerProperties              smithy.SchemaExtensions
-	e_IdNamespaceIdMappingWorkflowPropertiesList                            smithy.SchemaExtensions
-	e_IdNamespaceIdMappingWorkflowPropertiesList_member                     smithy.SchemaExtensions
-	eIdNamespaceInputSource                                                 smithy.SchemaExtensions
-	eIdNamespaceInputSource_inputSourceARN                                  smithy.SchemaExtensions
-	eIdNamespaceInputSource_schemaName                                      smithy.SchemaExtensions
-	e_IdNamespaceInputSourceConfig                                          smithy.SchemaExtensions
-	e_IdNamespaceInputSourceConfig_member                                   smithy.SchemaExtensions
-	e_IdNamespaceList                                                       smithy.SchemaExtensions
-	e_IdNamespaceList_member                                                smithy.SchemaExtensions
-	eIdNamespaceSummary                                                     smithy.SchemaExtensions
-	eIdNamespaceSummary_idNamespaceName                                     smithy.SchemaExtensions
-	eIdNamespaceSummary_idNamespaceArn                                      smithy.SchemaExtensions
-	eIdNamespaceSummary_description                                         smithy.SchemaExtensions
-	eIdNamespaceSummary_idMappingWorkflowProperties                         smithy.SchemaExtensions
-	eIdNamespaceSummary_type                                                smithy.SchemaExtensions
-	eIdNamespaceSummary_createdAt                                           smithy.SchemaExtensions
-	eIdNamespaceSummary_updatedAt                                           smithy.SchemaExtensions
-	eIdNamespaceType                                                        smithy.SchemaExtensions
-	eIdNamespaceType_SOURCE                                                 smithy.SchemaExtensions
-	eIdNamespaceType_TARGET                                                 smithy.SchemaExtensions
-	eIncrementalRunConfig                                                   smithy.SchemaExtensions
-	eIncrementalRunConfig_incrementalRunType                                smithy.SchemaExtensions
-	eIncrementalRunType                                                     smithy.SchemaExtensions
-	eIncrementalRunType_IMMEDIATE                                           smithy.SchemaExtensions
-	eInputSource                                                            smithy.SchemaExtensions
-	eInputSource_inputSourceARN                                             smithy.SchemaExtensions
-	eInputSource_schemaName                                                 smithy.SchemaExtensions
-	eInputSource_applyNormalization                                         smithy.SchemaExtensions
-	e_InputSourceARN                                                        smithy.SchemaExtensions
-	e_InputSourceConfig                                                     smithy.SchemaExtensions
-	e_InputSourceConfig_member                                              smithy.SchemaExtensions
-	eIntermediateSourceConfiguration                                        smithy.SchemaExtensions
-	eIntermediateSourceConfiguration_intermediateS3Path                     smithy.SchemaExtensions
-	eInternalServerException                                                smithy.SchemaExtensions
-	eInternalServerException_message                                        smithy.SchemaExtensions
-	e_JobId                                                                 smithy.SchemaExtensions
-	e_JobList                                                               smithy.SchemaExtensions
-	e_JobList_member                                                        smithy.SchemaExtensions
-	eJobMetrics                                                             smithy.SchemaExtensions
-	eJobMetrics_inputRecords                                                smithy.SchemaExtensions
-	eJobMetrics_totalRecordsProcessed                                       smithy.SchemaExtensions
-	eJobMetrics_recordsNotProcessed                                         smithy.SchemaExtensions
-	eJobMetrics_deleteRecordsProcessed                                      smithy.SchemaExtensions
-	eJobMetrics_matchIDs                                                    smithy.SchemaExtensions
-	eJobOutputSource                                                        smithy.SchemaExtensions
-	eJobOutputSource_roleArn                                                smithy.SchemaExtensions
-	eJobOutputSource_outputS3Path                                           smithy.SchemaExtensions
-	eJobOutputSource_KMSArn                                                 smithy.SchemaExtensions
-	e_JobOutputSourceConfig                                                 smithy.SchemaExtensions
-	e_JobOutputSourceConfig_member                                          smithy.SchemaExtensions
-	eJobStatus                                                              smithy.SchemaExtensions
-	eJobStatus_RUNNING                                                      smithy.SchemaExtensions
-	eJobStatus_SUCCEEDED                                                    smithy.SchemaExtensions
-	eJobStatus_FAILED                                                       smithy.SchemaExtensions
-	eJobStatus_QUEUED                                                       smithy.SchemaExtensions
-	eJobSummary                                                             smithy.SchemaExtensions
-	eJobSummary_jobId                                                       smithy.SchemaExtensions
-	eJobSummary_status                                                      smithy.SchemaExtensions
-	eJobSummary_startTime                                                   smithy.SchemaExtensions
-	eJobSummary_endTime                                                     smithy.SchemaExtensions
-	eJobType                                                                smithy.SchemaExtensions
-	eJobType_BATCH                                                          smithy.SchemaExtensions
-	eJobType_INCREMENTAL                                                    smithy.SchemaExtensions
-	eJobType_DELETE_ONLY                                                    smithy.SchemaExtensions
-	e_KMSArn                                                                smithy.SchemaExtensions
-	eMatchedRecord                                                          smithy.SchemaExtensions
-	eMatchedRecord_inputSourceARN                                           smithy.SchemaExtensions
-	eMatchedRecord_recordId                                                 smithy.SchemaExtensions
-	e_MatchedRecordsList                                                    smithy.SchemaExtensions
-	e_MatchedRecordsList_member                                             smithy.SchemaExtensions
-	eMatchGroup                                                             smithy.SchemaExtensions
-	eMatchGroup_records                                                     smithy.SchemaExtensions
-	eMatchGroup_matchId                                                     smithy.SchemaExtensions
-	eMatchGroup_matchRule                                                   smithy.SchemaExtensions
-	e_MatchGroupsList                                                       smithy.SchemaExtensions
-	e_MatchGroupsList_member                                                smithy.SchemaExtensions
-	eMatchingConfig                                                         smithy.SchemaExtensions
-	eMatchingConfig_enableTransitiveMatching                                smithy.SchemaExtensions
-	e_MatchingKeys                                                          smithy.SchemaExtensions
-	e_MatchingKeys_member                                                   smithy.SchemaExtensions
-	e_MatchingWorkflowArn                                                   smithy.SchemaExtensions
-	e_MatchingWorkflowList                                                  smithy.SchemaExtensions
-	e_MatchingWorkflowList_member                                           smithy.SchemaExtensions
-	eMatchingWorkflowSummary                                                smithy.SchemaExtensions
-	eMatchingWorkflowSummary_workflowName                                   smithy.SchemaExtensions
-	eMatchingWorkflowSummary_workflowArn                                    smithy.SchemaExtensions
-	eMatchingWorkflowSummary_createdAt                                      smithy.SchemaExtensions
-	eMatchingWorkflowSummary_updatedAt                                      smithy.SchemaExtensions
-	eMatchingWorkflowSummary_resolutionType                                 smithy.SchemaExtensions
-	eMatchPurpose                                                           smithy.SchemaExtensions
-	eMatchPurpose_IDENTIFIER_GENERATION                                     smithy.SchemaExtensions
-	eMatchPurpose_INDEXING                                                  smithy.SchemaExtensions
-	eNamespaceProviderProperties                                            smithy.SchemaExtensions
-	eNamespaceProviderProperties_providerServiceArn                         smithy.SchemaExtensions
-	eNamespaceProviderProperties_providerConfiguration                      smithy.SchemaExtensions
-	eNamespaceRuleBasedProperties                                           smithy.SchemaExtensions
-	eNamespaceRuleBasedProperties_rules                                     smithy.SchemaExtensions
-	eNamespaceRuleBasedProperties_ruleDefinitionTypes                       smithy.SchemaExtensions
-	eNamespaceRuleBasedProperties_attributeMatchingModel                    smithy.SchemaExtensions
-	eNamespaceRuleBasedProperties_recordMatchingModels                      smithy.SchemaExtensions
-	e_NextToken                                                             smithy.SchemaExtensions
-	e_OptionalS3Path                                                        smithy.SchemaExtensions
-	eOutputAttribute                                                        smithy.SchemaExtensions
-	eOutputAttribute_name                                                   smithy.SchemaExtensions
-	eOutputAttribute_hashed                                                 smithy.SchemaExtensions
-	e_OutputAttributes                                                      smithy.SchemaExtensions
-	e_OutputAttributes_member                                               smithy.SchemaExtensions
-	eOutputSource                                                           smithy.SchemaExtensions
-	eOutputSource_KMSArn                                                    smithy.SchemaExtensions
-	eOutputSource_outputS3Path                                              smithy.SchemaExtensions
-	eOutputSource_output                                                    smithy.SchemaExtensions
-	eOutputSource_applyNormalization                                        smithy.SchemaExtensions
-	eOutputSource_customerProfilesIntegrationConfig                         smithy.SchemaExtensions
-	e_OutputSourceConfig                                                    smithy.SchemaExtensions
-	e_OutputSourceConfig_member                                             smithy.SchemaExtensions
-	e_PolicyDocument                                                        smithy.SchemaExtensions
-	e_PolicyToken                                                           smithy.SchemaExtensions
-	eProcessingType                                                         smithy.SchemaExtensions
-	eProcessingType_CONSISTENT                                              smithy.SchemaExtensions
-	eProcessingType_EVENTUAL                                                smithy.SchemaExtensions
-	eProcessingType_EVENTUAL_NO_LOOKUP                                      smithy.SchemaExtensions
-	eProviderComponentSchema                                                smithy.SchemaExtensions
-	eProviderComponentSchema_schemas                                        smithy.SchemaExtensions
-	eProviderComponentSchema_providerSchemaAttributes                       smithy.SchemaExtensions
-	eProviderEndpointConfiguration                                          smithy.SchemaExtensions
-	eProviderEndpointConfiguration_marketplaceConfiguration                 smithy.SchemaExtensions
-	eProviderIdNameSpaceConfiguration                                       smithy.SchemaExtensions
-	eProviderIdNameSpaceConfiguration_description                           smithy.SchemaExtensions
-	eProviderIdNameSpaceConfiguration_providerTargetConfigurationDefinition smithy.SchemaExtensions
-	eProviderIdNameSpaceConfiguration_providerSourceConfigurationDefinition smithy.SchemaExtensions
-	eProviderIntermediateDataAccessConfiguration                            smithy.SchemaExtensions
-	eProviderIntermediateDataAccessConfiguration_awsAccountIds              smithy.SchemaExtensions
-	eProviderIntermediateDataAccessConfiguration_requiredBucketActions      smithy.SchemaExtensions
-	eProviderMarketplaceConfiguration                                       smithy.SchemaExtensions
-	eProviderMarketplaceConfiguration_dataSetId                             smithy.SchemaExtensions
-	eProviderMarketplaceConfiguration_revisionId                            smithy.SchemaExtensions
-	eProviderMarketplaceConfiguration_assetId                               smithy.SchemaExtensions
-	eProviderMarketplaceConfiguration_listingId                             smithy.SchemaExtensions
-	eProviderProperties                                                     smithy.SchemaExtensions
-	eProviderProperties_providerServiceArn                                  smithy.SchemaExtensions
-	eProviderProperties_providerConfiguration                               smithy.SchemaExtensions
-	eProviderProperties_intermediateSourceConfiguration                     smithy.SchemaExtensions
-	eProviderSchemaAttribute                                                smithy.SchemaExtensions
-	eProviderSchemaAttribute_fieldName                                      smithy.SchemaExtensions
-	eProviderSchemaAttribute_type                                           smithy.SchemaExtensions
-	eProviderSchemaAttribute_subType                                        smithy.SchemaExtensions
-	eProviderSchemaAttribute_hashing                                        smithy.SchemaExtensions
-	e_ProviderSchemaAttributes                                              smithy.SchemaExtensions
-	e_ProviderSchemaAttributes_member                                       smithy.SchemaExtensions
-	e_ProviderServiceArn                                                    smithy.SchemaExtensions
-	e_ProviderServiceDisplayName                                            smithy.SchemaExtensions
-	e_ProviderServiceList                                                   smithy.SchemaExtensions
-	e_ProviderServiceList_member                                            smithy.SchemaExtensions
-	eProviderServiceSummary                                                 smithy.SchemaExtensions
-	eProviderServiceSummary_providerServiceArn                              smithy.SchemaExtensions
-	eProviderServiceSummary_providerName                                    smithy.SchemaExtensions
-	eProviderServiceSummary_providerServiceDisplayName                      smithy.SchemaExtensions
-	eProviderServiceSummary_providerServiceName                             smithy.SchemaExtensions
-	eProviderServiceSummary_providerServiceType                             smithy.SchemaExtensions
-	eRecord                                                                 smithy.SchemaExtensions
-	eRecord_inputSourceARN                                                  smithy.SchemaExtensions
-	eRecord_uniqueId                                                        smithy.SchemaExtensions
-	eRecord_recordAttributeMap                                              smithy.SchemaExtensions
-	e_RecordAttributeMap                                                    smithy.SchemaExtensions
-	e_RecordAttributeMap_key                                                smithy.SchemaExtensions
-	e_RecordAttributeMap_value                                              smithy.SchemaExtensions
-	e_RecordAttributeMapString255                                           smithy.SchemaExtensions
-	e_RecordAttributeMapString255_key                                       smithy.SchemaExtensions
-	e_RecordAttributeMapString255_value                                     smithy.SchemaExtensions
-	e_RecordList                                                            smithy.SchemaExtensions
-	e_RecordList_member                                                     smithy.SchemaExtensions
-	eRecordMatchingModel                                                    smithy.SchemaExtensions
-	eRecordMatchingModel_ONE_SOURCE_TO_ONE_TARGET                           smithy.SchemaExtensions
-	eRecordMatchingModel_MANY_SOURCE_TO_ONE_TARGET                          smithy.SchemaExtensions
-	e_RecordMatchingModelList                                               smithy.SchemaExtensions
-	e_RecordMatchingModelList_member                                        smithy.SchemaExtensions
-	e_RequiredBucketActionsList                                             smithy.SchemaExtensions
-	e_RequiredBucketActionsList_member                                      smithy.SchemaExtensions
-	eResolutionTechniques                                                   smithy.SchemaExtensions
-	eResolutionTechniques_resolutionType                                    smithy.SchemaExtensions
-	eResolutionTechniques_ruleBasedProperties                               smithy.SchemaExtensions
-	eResolutionTechniques_ruleConditionProperties                           smithy.SchemaExtensions
-	eResolutionTechniques_enableRealTimeMatching                            smithy.SchemaExtensions
-	eResolutionTechniques_providerProperties                                smithy.SchemaExtensions
-	eResolutionType                                                         smithy.SchemaExtensions
-	eResolutionType_RULE_MATCHING                                           smithy.SchemaExtensions
-	eResolutionType_ML_MATCHING                                             smithy.SchemaExtensions
-	eResolutionType_PROVIDER                                                smithy.SchemaExtensions
-	eResourceNotFoundException                                              smithy.SchemaExtensions
-	eResourceNotFoundException_message                                      smithy.SchemaExtensions
-	e_RoleArn                                                               smithy.SchemaExtensions
-	eRule                                                                   smithy.SchemaExtensions
-	eRule_ruleName                                                          smithy.SchemaExtensions
-	eRule_matchingKeys                                                      smithy.SchemaExtensions
-	eRuleBasedProperties                                                    smithy.SchemaExtensions
-	eRuleBasedProperties_rules                                              smithy.SchemaExtensions
-	eRuleBasedProperties_attributeMatchingModel                             smithy.SchemaExtensions
-	eRuleBasedProperties_matchPurpose                                       smithy.SchemaExtensions
-	eRuleCondition                                                          smithy.SchemaExtensions
-	eRuleCondition_ruleName                                                 smithy.SchemaExtensions
-	eRuleCondition_condition                                                smithy.SchemaExtensions
-	e_RuleConditionList                                                     smithy.SchemaExtensions
-	e_RuleConditionList_member                                              smithy.SchemaExtensions
-	eRuleConditionProperties                                                smithy.SchemaExtensions
-	eRuleConditionProperties_rules                                          smithy.SchemaExtensions
-	eRuleConditionProperties_matchingConfig                                 smithy.SchemaExtensions
-	e_RuleList                                                              smithy.SchemaExtensions
-	e_RuleList_member                                                       smithy.SchemaExtensions
-	e_S3Path                                                                smithy.SchemaExtensions
-	eSchemaAttributeType                                                    smithy.SchemaExtensions
-	eSchemaAttributeType_NAME                                               smithy.SchemaExtensions
-	eSchemaAttributeType_NAME_FIRST                                         smithy.SchemaExtensions
-	eSchemaAttributeType_NAME_MIDDLE                                        smithy.SchemaExtensions
-	eSchemaAttributeType_NAME_LAST                                          smithy.SchemaExtensions
-	eSchemaAttributeType_ADDRESS                                            smithy.SchemaExtensions
-	eSchemaAttributeType_ADDRESS_STREET1                                    smithy.SchemaExtensions
-	eSchemaAttributeType_ADDRESS_STREET2                                    smithy.SchemaExtensions
-	eSchemaAttributeType_ADDRESS_STREET3                                    smithy.SchemaExtensions
-	eSchemaAttributeType_ADDRESS_CITY                                       smithy.SchemaExtensions
-	eSchemaAttributeType_ADDRESS_STATE                                      smithy.SchemaExtensions
-	eSchemaAttributeType_ADDRESS_COUNTRY                                    smithy.SchemaExtensions
-	eSchemaAttributeType_ADDRESS_POSTALCODE                                 smithy.SchemaExtensions
-	eSchemaAttributeType_PHONE                                              smithy.SchemaExtensions
-	eSchemaAttributeType_PHONE_NUMBER                                       smithy.SchemaExtensions
-	eSchemaAttributeType_PHONE_COUNTRYCODE                                  smithy.SchemaExtensions
-	eSchemaAttributeType_EMAIL_ADDRESS                                      smithy.SchemaExtensions
-	eSchemaAttributeType_UNIQUE_ID                                          smithy.SchemaExtensions
-	eSchemaAttributeType_DATE                                               smithy.SchemaExtensions
-	eSchemaAttributeType_STRING                                             smithy.SchemaExtensions
-	eSchemaAttributeType_PROVIDER_ID                                        smithy.SchemaExtensions
-	eSchemaAttributeType_IPV4                                               smithy.SchemaExtensions
-	eSchemaAttributeType_IPV6                                               smithy.SchemaExtensions
-	eSchemaAttributeType_MAID                                               smithy.SchemaExtensions
-	eSchemaInputAttribute                                                   smithy.SchemaExtensions
-	eSchemaInputAttribute_fieldName                                         smithy.SchemaExtensions
-	eSchemaInputAttribute_type                                              smithy.SchemaExtensions
-	eSchemaInputAttribute_groupName                                         smithy.SchemaExtensions
-	eSchemaInputAttribute_matchKey                                          smithy.SchemaExtensions
-	eSchemaInputAttribute_subType                                           smithy.SchemaExtensions
-	eSchemaInputAttribute_hashed                                            smithy.SchemaExtensions
-	e_SchemaInputAttributes                                                 smithy.SchemaExtensions
-	e_SchemaInputAttributes_member                                          smithy.SchemaExtensions
-	e_SchemaList                                                            smithy.SchemaExtensions
-	e_SchemaList_member                                                     smithy.SchemaExtensions
-	e_SchemaMappingArn                                                      smithy.SchemaExtensions
-	e_SchemaMappingList                                                     smithy.SchemaExtensions
-	e_SchemaMappingList_member                                              smithy.SchemaExtensions
-	eSchemaMappingSummary                                                   smithy.SchemaExtensions
-	eSchemaMappingSummary_schemaName                                        smithy.SchemaExtensions
-	eSchemaMappingSummary_schemaArn                                         smithy.SchemaExtensions
-	eSchemaMappingSummary_createdAt                                         smithy.SchemaExtensions
-	eSchemaMappingSummary_updatedAt                                         smithy.SchemaExtensions
-	eSchemaMappingSummary_hasWorkflows                                      smithy.SchemaExtensions
-	e_Schemas                                                               smithy.SchemaExtensions
-	e_Schemas_member                                                        smithy.SchemaExtensions
-	eServiceType                                                            smithy.SchemaExtensions
-	eServiceType_ASSIGNMENT                                                 smithy.SchemaExtensions
-	eServiceType_ID_MAPPING                                                 smithy.SchemaExtensions
-	e_StatementAction                                                       smithy.SchemaExtensions
-	e_StatementActionList                                                   smithy.SchemaExtensions
-	e_StatementActionList_member                                            smithy.SchemaExtensions
-	e_StatementCondition                                                    smithy.SchemaExtensions
-	eStatementEffect                                                        smithy.SchemaExtensions
-	eStatementEffect_Allow                                                  smithy.SchemaExtensions
-	eStatementEffect_Deny                                                   smithy.SchemaExtensions
-	e_StatementId                                                           smithy.SchemaExtensions
-	e_StatementPrincipal                                                    smithy.SchemaExtensions
-	e_StatementPrincipalList                                                smithy.SchemaExtensions
-	e_StatementPrincipalList_member                                         smithy.SchemaExtensions
-	e_TagKey                                                                smithy.SchemaExtensions
-	e_TagKeyList                                                            smithy.SchemaExtensions
-	e_TagKeyList_member                                                     smithy.SchemaExtensions
-	e_TagMap                                                                smithy.SchemaExtensions
-	e_TagMap_key                                                            smithy.SchemaExtensions
-	e_TagMap_value                                                          smithy.SchemaExtensions
-	e_TagValue                                                              smithy.SchemaExtensions
-	eThrottlingException                                                    smithy.SchemaExtensions
-	eThrottlingException_message                                            smithy.SchemaExtensions
-	e_UniqueId                                                              smithy.SchemaExtensions
-	e_UniqueIdList                                                          smithy.SchemaExtensions
-	e_UniqueIdList_member                                                   smithy.SchemaExtensions
-	eValidationException                                                    smithy.SchemaExtensions
-	eValidationException_message                                            smithy.SchemaExtensions
-	e_VeniceGlobalArn                                                       smithy.SchemaExtensions
-	eAddPolicyStatementInput                                                smithy.SchemaExtensions
-	eAddPolicyStatementInput_arn                                            smithy.SchemaExtensions
-	eAddPolicyStatementInput_statementId                                    smithy.SchemaExtensions
-	eAddPolicyStatementInput_effect                                         smithy.SchemaExtensions
-	eAddPolicyStatementInput_action                                         smithy.SchemaExtensions
-	eAddPolicyStatementInput_principal                                      smithy.SchemaExtensions
-	eAddPolicyStatementInput_condition                                      smithy.SchemaExtensions
-	eAddPolicyStatementOutput                                               smithy.SchemaExtensions
-	eAddPolicyStatementOutput_arn                                           smithy.SchemaExtensions
-	eAddPolicyStatementOutput_token                                         smithy.SchemaExtensions
-	eAddPolicyStatementOutput_policy                                        smithy.SchemaExtensions
-	eBatchDeleteUniqueIdInput                                               smithy.SchemaExtensions
-	eBatchDeleteUniqueIdInput_workflowName                                  smithy.SchemaExtensions
-	eBatchDeleteUniqueIdInput_inputSource                                   smithy.SchemaExtensions
-	eBatchDeleteUniqueIdInput_uniqueIds                                     smithy.SchemaExtensions
-	eBatchDeleteUniqueIdOutput                                              smithy.SchemaExtensions
-	eBatchDeleteUniqueIdOutput_status                                       smithy.SchemaExtensions
-	eBatchDeleteUniqueIdOutput_errors                                       smithy.SchemaExtensions
-	eBatchDeleteUniqueIdOutput_deleted                                      smithy.SchemaExtensions
-	eBatchDeleteUniqueIdOutput_disconnectedUniqueIds                        smithy.SchemaExtensions
-	eCreateIdMappingWorkflowInput                                           smithy.SchemaExtensions
-	eCreateIdMappingWorkflowInput_workflowName                              smithy.SchemaExtensions
-	eCreateIdMappingWorkflowInput_description                               smithy.SchemaExtensions
-	eCreateIdMappingWorkflowInput_inputSourceConfig                         smithy.SchemaExtensions
-	eCreateIdMappingWorkflowInput_outputSourceConfig                        smithy.SchemaExtensions
-	eCreateIdMappingWorkflowInput_idMappingTechniques                       smithy.SchemaExtensions
-	eCreateIdMappingWorkflowInput_incrementalRunConfig                      smithy.SchemaExtensions
-	eCreateIdMappingWorkflowInput_roleArn                                   smithy.SchemaExtensions
-	eCreateIdMappingWorkflowInput_tags                                      smithy.SchemaExtensions
-	eCreateIdMappingWorkflowOutput                                          smithy.SchemaExtensions
-	eCreateIdMappingWorkflowOutput_workflowName                             smithy.SchemaExtensions
-	eCreateIdMappingWorkflowOutput_workflowArn                              smithy.SchemaExtensions
-	eCreateIdMappingWorkflowOutput_description                              smithy.SchemaExtensions
-	eCreateIdMappingWorkflowOutput_inputSourceConfig                        smithy.SchemaExtensions
-	eCreateIdMappingWorkflowOutput_outputSourceConfig                       smithy.SchemaExtensions
-	eCreateIdMappingWorkflowOutput_idMappingTechniques                      smithy.SchemaExtensions
-	eCreateIdMappingWorkflowOutput_incrementalRunConfig                     smithy.SchemaExtensions
-	eCreateIdMappingWorkflowOutput_roleArn                                  smithy.SchemaExtensions
-	eCreateIdNamespaceInput                                                 smithy.SchemaExtensions
-	eCreateIdNamespaceInput_idNamespaceName                                 smithy.SchemaExtensions
-	eCreateIdNamespaceInput_description                                     smithy.SchemaExtensions
-	eCreateIdNamespaceInput_inputSourceConfig                               smithy.SchemaExtensions
-	eCreateIdNamespaceInput_idMappingWorkflowProperties                     smithy.SchemaExtensions
-	eCreateIdNamespaceInput_type                                            smithy.SchemaExtensions
-	eCreateIdNamespaceInput_roleArn                                         smithy.SchemaExtensions
-	eCreateIdNamespaceInput_tags                                            smithy.SchemaExtensions
-	eCreateIdNamespaceOutput                                                smithy.SchemaExtensions
-	eCreateIdNamespaceOutput_idNamespaceName                                smithy.SchemaExtensions
-	eCreateIdNamespaceOutput_idNamespaceArn                                 smithy.SchemaExtensions
-	eCreateIdNamespaceOutput_description                                    smithy.SchemaExtensions
-	eCreateIdNamespaceOutput_inputSourceConfig                              smithy.SchemaExtensions
-	eCreateIdNamespaceOutput_idMappingWorkflowProperties                    smithy.SchemaExtensions
-	eCreateIdNamespaceOutput_type                                           smithy.SchemaExtensions
-	eCreateIdNamespaceOutput_roleArn                                        smithy.SchemaExtensions
-	eCreateIdNamespaceOutput_createdAt                                      smithy.SchemaExtensions
-	eCreateIdNamespaceOutput_updatedAt                                      smithy.SchemaExtensions
-	eCreateIdNamespaceOutput_tags                                           smithy.SchemaExtensions
-	eCreateMatchingWorkflowInput                                            smithy.SchemaExtensions
-	eCreateMatchingWorkflowInput_workflowName                               smithy.SchemaExtensions
-	eCreateMatchingWorkflowInput_description                                smithy.SchemaExtensions
-	eCreateMatchingWorkflowInput_inputSourceConfig                          smithy.SchemaExtensions
-	eCreateMatchingWorkflowInput_outputSourceConfig                         smithy.SchemaExtensions
-	eCreateMatchingWorkflowInput_resolutionTechniques                       smithy.SchemaExtensions
-	eCreateMatchingWorkflowInput_incrementalRunConfig                       smithy.SchemaExtensions
-	eCreateMatchingWorkflowInput_roleArn                                    smithy.SchemaExtensions
-	eCreateMatchingWorkflowInput_tags                                       smithy.SchemaExtensions
-	eCreateMatchingWorkflowOutput                                           smithy.SchemaExtensions
-	eCreateMatchingWorkflowOutput_workflowName                              smithy.SchemaExtensions
-	eCreateMatchingWorkflowOutput_workflowArn                               smithy.SchemaExtensions
-	eCreateMatchingWorkflowOutput_description                               smithy.SchemaExtensions
-	eCreateMatchingWorkflowOutput_inputSourceConfig                         smithy.SchemaExtensions
-	eCreateMatchingWorkflowOutput_outputSourceConfig                        smithy.SchemaExtensions
-	eCreateMatchingWorkflowOutput_resolutionTechniques                      smithy.SchemaExtensions
-	eCreateMatchingWorkflowOutput_incrementalRunConfig                      smithy.SchemaExtensions
-	eCreateMatchingWorkflowOutput_roleArn                                   smithy.SchemaExtensions
-	eCreateSchemaMappingInput                                               smithy.SchemaExtensions
-	eCreateSchemaMappingInput_schemaName                                    smithy.SchemaExtensions
-	eCreateSchemaMappingInput_description                                   smithy.SchemaExtensions
-	eCreateSchemaMappingInput_mappedInputFields                             smithy.SchemaExtensions
-	eCreateSchemaMappingInput_tags                                          smithy.SchemaExtensions
-	eCreateSchemaMappingOutput                                              smithy.SchemaExtensions
-	eCreateSchemaMappingOutput_schemaName                                   smithy.SchemaExtensions
-	eCreateSchemaMappingOutput_schemaArn                                    smithy.SchemaExtensions
-	eCreateSchemaMappingOutput_description                                  smithy.SchemaExtensions
-	eCreateSchemaMappingOutput_mappedInputFields                            smithy.SchemaExtensions
-	eDeleteIdMappingWorkflowInput                                           smithy.SchemaExtensions
-	eDeleteIdMappingWorkflowInput_workflowName                              smithy.SchemaExtensions
-	eDeleteIdMappingWorkflowOutput                                          smithy.SchemaExtensions
-	eDeleteIdMappingWorkflowOutput_message                                  smithy.SchemaExtensions
-	eDeleteIdNamespaceInput                                                 smithy.SchemaExtensions
-	eDeleteIdNamespaceInput_idNamespaceName                                 smithy.SchemaExtensions
-	eDeleteIdNamespaceOutput                                                smithy.SchemaExtensions
-	eDeleteIdNamespaceOutput_message                                        smithy.SchemaExtensions
-	eDeleteMatchingWorkflowInput                                            smithy.SchemaExtensions
-	eDeleteMatchingWorkflowInput_workflowName                               smithy.SchemaExtensions
-	eDeleteMatchingWorkflowOutput                                           smithy.SchemaExtensions
-	eDeleteMatchingWorkflowOutput_message                                   smithy.SchemaExtensions
-	eDeletePolicyStatementInput                                             smithy.SchemaExtensions
-	eDeletePolicyStatementInput_arn                                         smithy.SchemaExtensions
-	eDeletePolicyStatementInput_statementId                                 smithy.SchemaExtensions
-	eDeletePolicyStatementOutput                                            smithy.SchemaExtensions
-	eDeletePolicyStatementOutput_arn                                        smithy.SchemaExtensions
-	eDeletePolicyStatementOutput_token                                      smithy.SchemaExtensions
-	eDeletePolicyStatementOutput_policy                                     smithy.SchemaExtensions
-	eDeleteSchemaMappingInput                                               smithy.SchemaExtensions
-	eDeleteSchemaMappingInput_schemaName                                    smithy.SchemaExtensions
-	eDeleteSchemaMappingOutput                                              smithy.SchemaExtensions
-	eDeleteSchemaMappingOutput_message                                      smithy.SchemaExtensions
-	eGenerateMatchIdInput                                                   smithy.SchemaExtensions
-	eGenerateMatchIdInput_workflowName                                      smithy.SchemaExtensions
-	eGenerateMatchIdInput_records                                           smithy.SchemaExtensions
-	eGenerateMatchIdInput_processingType                                    smithy.SchemaExtensions
-	eGenerateMatchIdOutput                                                  smithy.SchemaExtensions
-	eGenerateMatchIdOutput_matchGroups                                      smithy.SchemaExtensions
-	eGenerateMatchIdOutput_failedRecords                                    smithy.SchemaExtensions
-	eGetIdMappingJobInput                                                   smithy.SchemaExtensions
-	eGetIdMappingJobInput_workflowName                                      smithy.SchemaExtensions
-	eGetIdMappingJobInput_jobId                                             smithy.SchemaExtensions
-	eGetIdMappingJobOutput                                                  smithy.SchemaExtensions
-	eGetIdMappingJobOutput_jobId                                            smithy.SchemaExtensions
-	eGetIdMappingJobOutput_status                                           smithy.SchemaExtensions
-	eGetIdMappingJobOutput_startTime                                        smithy.SchemaExtensions
-	eGetIdMappingJobOutput_endTime                                          smithy.SchemaExtensions
-	eGetIdMappingJobOutput_metrics                                          smithy.SchemaExtensions
-	eGetIdMappingJobOutput_errorDetails                                     smithy.SchemaExtensions
-	eGetIdMappingJobOutput_outputSourceConfig                               smithy.SchemaExtensions
-	eGetIdMappingJobOutput_jobType                                          smithy.SchemaExtensions
-	eGetIdMappingWorkflowInput                                              smithy.SchemaExtensions
-	eGetIdMappingWorkflowInput_workflowName                                 smithy.SchemaExtensions
-	eGetIdMappingWorkflowOutput                                             smithy.SchemaExtensions
-	eGetIdMappingWorkflowOutput_workflowName                                smithy.SchemaExtensions
-	eGetIdMappingWorkflowOutput_workflowArn                                 smithy.SchemaExtensions
-	eGetIdMappingWorkflowOutput_description                                 smithy.SchemaExtensions
-	eGetIdMappingWorkflowOutput_inputSourceConfig                           smithy.SchemaExtensions
-	eGetIdMappingWorkflowOutput_outputSourceConfig                          smithy.SchemaExtensions
-	eGetIdMappingWorkflowOutput_idMappingTechniques                         smithy.SchemaExtensions
-	eGetIdMappingWorkflowOutput_createdAt                                   smithy.SchemaExtensions
-	eGetIdMappingWorkflowOutput_updatedAt                                   smithy.SchemaExtensions
-	eGetIdMappingWorkflowOutput_incrementalRunConfig                        smithy.SchemaExtensions
-	eGetIdMappingWorkflowOutput_roleArn                                     smithy.SchemaExtensions
-	eGetIdMappingWorkflowOutput_tags                                        smithy.SchemaExtensions
-	eGetIdNamespaceInput                                                    smithy.SchemaExtensions
-	eGetIdNamespaceInput_idNamespaceName                                    smithy.SchemaExtensions
-	eGetIdNamespaceOutput                                                   smithy.SchemaExtensions
-	eGetIdNamespaceOutput_idNamespaceName                                   smithy.SchemaExtensions
-	eGetIdNamespaceOutput_idNamespaceArn                                    smithy.SchemaExtensions
-	eGetIdNamespaceOutput_description                                       smithy.SchemaExtensions
-	eGetIdNamespaceOutput_inputSourceConfig                                 smithy.SchemaExtensions
-	eGetIdNamespaceOutput_idMappingWorkflowProperties                       smithy.SchemaExtensions
-	eGetIdNamespaceOutput_type                                              smithy.SchemaExtensions
-	eGetIdNamespaceOutput_roleArn                                           smithy.SchemaExtensions
-	eGetIdNamespaceOutput_createdAt                                         smithy.SchemaExtensions
-	eGetIdNamespaceOutput_updatedAt                                         smithy.SchemaExtensions
-	eGetIdNamespaceOutput_tags                                              smithy.SchemaExtensions
-	eGetMatchIdInput                                                        smithy.SchemaExtensions
-	eGetMatchIdInput_workflowName                                           smithy.SchemaExtensions
-	eGetMatchIdInput_record                                                 smithy.SchemaExtensions
-	eGetMatchIdInput_applyNormalization                                     smithy.SchemaExtensions
-	eGetMatchIdOutput                                                       smithy.SchemaExtensions
-	eGetMatchIdOutput_matchId                                               smithy.SchemaExtensions
-	eGetMatchIdOutput_matchRule                                             smithy.SchemaExtensions
-	eGetMatchingJobInput                                                    smithy.SchemaExtensions
-	eGetMatchingJobInput_workflowName                                       smithy.SchemaExtensions
-	eGetMatchingJobInput_jobId                                              smithy.SchemaExtensions
-	eGetMatchingJobOutput                                                   smithy.SchemaExtensions
-	eGetMatchingJobOutput_jobId                                             smithy.SchemaExtensions
-	eGetMatchingJobOutput_status                                            smithy.SchemaExtensions
-	eGetMatchingJobOutput_startTime                                         smithy.SchemaExtensions
-	eGetMatchingJobOutput_endTime                                           smithy.SchemaExtensions
-	eGetMatchingJobOutput_metrics                                           smithy.SchemaExtensions
-	eGetMatchingJobOutput_errorDetails                                      smithy.SchemaExtensions
-	eGetMatchingJobOutput_outputSourceConfig                                smithy.SchemaExtensions
-	eGetMatchingWorkflowInput                                               smithy.SchemaExtensions
-	eGetMatchingWorkflowInput_workflowName                                  smithy.SchemaExtensions
-	eGetMatchingWorkflowOutput                                              smithy.SchemaExtensions
-	eGetMatchingWorkflowOutput_workflowName                                 smithy.SchemaExtensions
-	eGetMatchingWorkflowOutput_workflowArn                                  smithy.SchemaExtensions
-	eGetMatchingWorkflowOutput_description                                  smithy.SchemaExtensions
-	eGetMatchingWorkflowOutput_inputSourceConfig                            smithy.SchemaExtensions
-	eGetMatchingWorkflowOutput_outputSourceConfig                           smithy.SchemaExtensions
-	eGetMatchingWorkflowOutput_resolutionTechniques                         smithy.SchemaExtensions
-	eGetMatchingWorkflowOutput_createdAt                                    smithy.SchemaExtensions
-	eGetMatchingWorkflowOutput_updatedAt                                    smithy.SchemaExtensions
-	eGetMatchingWorkflowOutput_incrementalRunConfig                         smithy.SchemaExtensions
-	eGetMatchingWorkflowOutput_roleArn                                      smithy.SchemaExtensions
-	eGetMatchingWorkflowOutput_tags                                         smithy.SchemaExtensions
-	eGetPolicyInput                                                         smithy.SchemaExtensions
-	eGetPolicyInput_arn                                                     smithy.SchemaExtensions
-	eGetPolicyOutput                                                        smithy.SchemaExtensions
-	eGetPolicyOutput_arn                                                    smithy.SchemaExtensions
-	eGetPolicyOutput_token                                                  smithy.SchemaExtensions
-	eGetPolicyOutput_policy                                                 smithy.SchemaExtensions
-	eGetProviderServiceInput                                                smithy.SchemaExtensions
-	eGetProviderServiceInput_providerName                                   smithy.SchemaExtensions
-	eGetProviderServiceInput_providerServiceName                            smithy.SchemaExtensions
-	eGetProviderServiceOutput                                               smithy.SchemaExtensions
-	eGetProviderServiceOutput_providerName                                  smithy.SchemaExtensions
-	eGetProviderServiceOutput_providerServiceName                           smithy.SchemaExtensions
-	eGetProviderServiceOutput_providerServiceDisplayName                    smithy.SchemaExtensions
-	eGetProviderServiceOutput_providerServiceType                           smithy.SchemaExtensions
-	eGetProviderServiceOutput_providerServiceArn                            smithy.SchemaExtensions
-	eGetProviderServiceOutput_providerConfigurationDefinition               smithy.SchemaExtensions
-	eGetProviderServiceOutput_providerIdNameSpaceConfiguration              smithy.SchemaExtensions
-	eGetProviderServiceOutput_providerJobConfiguration                      smithy.SchemaExtensions
-	eGetProviderServiceOutput_providerEndpointConfiguration                 smithy.SchemaExtensions
-	eGetProviderServiceOutput_anonymizedOutput                              smithy.SchemaExtensions
-	eGetProviderServiceOutput_providerEntityOutputDefinition                smithy.SchemaExtensions
-	eGetProviderServiceOutput_providerIntermediateDataAccessConfiguration   smithy.SchemaExtensions
-	eGetProviderServiceOutput_providerComponentSchema                       smithy.SchemaExtensions
-	eGetSchemaMappingInput                                                  smithy.SchemaExtensions
-	eGetSchemaMappingInput_schemaName                                       smithy.SchemaExtensions
-	eGetSchemaMappingOutput                                                 smithy.SchemaExtensions
-	eGetSchemaMappingOutput_schemaName                                      smithy.SchemaExtensions
-	eGetSchemaMappingOutput_schemaArn                                       smithy.SchemaExtensions
-	eGetSchemaMappingOutput_description                                     smithy.SchemaExtensions
-	eGetSchemaMappingOutput_mappedInputFields                               smithy.SchemaExtensions
-	eGetSchemaMappingOutput_createdAt                                       smithy.SchemaExtensions
-	eGetSchemaMappingOutput_updatedAt                                       smithy.SchemaExtensions
-	eGetSchemaMappingOutput_tags                                            smithy.SchemaExtensions
-	eGetSchemaMappingOutput_hasWorkflows                                    smithy.SchemaExtensions
-	eListIdMappingJobsInput                                                 smithy.SchemaExtensions
-	eListIdMappingJobsInput_workflowName                                    smithy.SchemaExtensions
-	eListIdMappingJobsInput_nextToken                                       smithy.SchemaExtensions
-	eListIdMappingJobsInput_maxResults                                      smithy.SchemaExtensions
-	eListIdMappingJobsOutput                                                smithy.SchemaExtensions
-	eListIdMappingJobsOutput_jobs                                           smithy.SchemaExtensions
-	eListIdMappingJobsOutput_nextToken                                      smithy.SchemaExtensions
-	eListIdMappingWorkflowsInput                                            smithy.SchemaExtensions
-	eListIdMappingWorkflowsInput_nextToken                                  smithy.SchemaExtensions
-	eListIdMappingWorkflowsInput_maxResults                                 smithy.SchemaExtensions
-	eListIdMappingWorkflowsOutput                                           smithy.SchemaExtensions
-	eListIdMappingWorkflowsOutput_workflowSummaries                         smithy.SchemaExtensions
-	eListIdMappingWorkflowsOutput_nextToken                                 smithy.SchemaExtensions
-	eListIdNamespacesInput                                                  smithy.SchemaExtensions
-	eListIdNamespacesInput_nextToken                                        smithy.SchemaExtensions
-	eListIdNamespacesInput_maxResults                                       smithy.SchemaExtensions
-	eListIdNamespacesOutput                                                 smithy.SchemaExtensions
-	eListIdNamespacesOutput_idNamespaceSummaries                            smithy.SchemaExtensions
-	eListIdNamespacesOutput_nextToken                                       smithy.SchemaExtensions
-	eListMatchingJobsInput                                                  smithy.SchemaExtensions
-	eListMatchingJobsInput_workflowName                                     smithy.SchemaExtensions
-	eListMatchingJobsInput_nextToken                                        smithy.SchemaExtensions
-	eListMatchingJobsInput_maxResults                                       smithy.SchemaExtensions
-	eListMatchingJobsOutput                                                 smithy.SchemaExtensions
-	eListMatchingJobsOutput_jobs                                            smithy.SchemaExtensions
-	eListMatchingJobsOutput_nextToken                                       smithy.SchemaExtensions
-	eListMatchingWorkflowsInput                                             smithy.SchemaExtensions
-	eListMatchingWorkflowsInput_nextToken                                   smithy.SchemaExtensions
-	eListMatchingWorkflowsInput_maxResults                                  smithy.SchemaExtensions
-	eListMatchingWorkflowsOutput                                            smithy.SchemaExtensions
-	eListMatchingWorkflowsOutput_workflowSummaries                          smithy.SchemaExtensions
-	eListMatchingWorkflowsOutput_nextToken                                  smithy.SchemaExtensions
-	eListProviderServicesInput                                              smithy.SchemaExtensions
-	eListProviderServicesInput_nextToken                                    smithy.SchemaExtensions
-	eListProviderServicesInput_maxResults                                   smithy.SchemaExtensions
-	eListProviderServicesInput_providerName                                 smithy.SchemaExtensions
-	eListProviderServicesOutput                                             smithy.SchemaExtensions
-	eListProviderServicesOutput_providerServiceSummaries                    smithy.SchemaExtensions
-	eListProviderServicesOutput_nextToken                                   smithy.SchemaExtensions
-	eListSchemaMappingsInput                                                smithy.SchemaExtensions
-	eListSchemaMappingsInput_nextToken                                      smithy.SchemaExtensions
-	eListSchemaMappingsInput_maxResults                                     smithy.SchemaExtensions
-	eListSchemaMappingsOutput                                               smithy.SchemaExtensions
-	eListSchemaMappingsOutput_schemaList                                    smithy.SchemaExtensions
-	eListSchemaMappingsOutput_nextToken                                     smithy.SchemaExtensions
-	eListTagsForResourceInput                                               smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                                   smithy.SchemaExtensions
-	eListTagsForResourceOutput                                              smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                                         smithy.SchemaExtensions
-	ePutPolicyInput                                                         smithy.SchemaExtensions
-	ePutPolicyInput_arn                                                     smithy.SchemaExtensions
-	ePutPolicyInput_token                                                   smithy.SchemaExtensions
-	ePutPolicyInput_policy                                                  smithy.SchemaExtensions
-	ePutPolicyOutput                                                        smithy.SchemaExtensions
-	ePutPolicyOutput_arn                                                    smithy.SchemaExtensions
-	ePutPolicyOutput_token                                                  smithy.SchemaExtensions
-	ePutPolicyOutput_policy                                                 smithy.SchemaExtensions
-	eStartIdMappingJobInput                                                 smithy.SchemaExtensions
-	eStartIdMappingJobInput_workflowName                                    smithy.SchemaExtensions
-	eStartIdMappingJobInput_outputSourceConfig                              smithy.SchemaExtensions
-	eStartIdMappingJobInput_jobType                                         smithy.SchemaExtensions
-	eStartIdMappingJobOutput                                                smithy.SchemaExtensions
-	eStartIdMappingJobOutput_jobId                                          smithy.SchemaExtensions
-	eStartIdMappingJobOutput_outputSourceConfig                             smithy.SchemaExtensions
-	eStartIdMappingJobOutput_jobType                                        smithy.SchemaExtensions
-	eStartMatchingJobInput                                                  smithy.SchemaExtensions
-	eStartMatchingJobInput_workflowName                                     smithy.SchemaExtensions
-	eStartMatchingJobOutput                                                 smithy.SchemaExtensions
-	eStartMatchingJobOutput_jobId                                           smithy.SchemaExtensions
-	eTagResourceInput                                                       smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                                           smithy.SchemaExtensions
-	eTagResourceInput_tags                                                  smithy.SchemaExtensions
-	eTagResourceOutput                                                      smithy.SchemaExtensions
-	eUntagResourceInput                                                     smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                                         smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                                             smithy.SchemaExtensions
-	eUntagResourceOutput                                                    smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowInput                                           smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowInput_workflowName                              smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowInput_description                               smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowInput_inputSourceConfig                         smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowInput_outputSourceConfig                        smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowInput_idMappingTechniques                       smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowInput_incrementalRunConfig                      smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowInput_roleArn                                   smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowOutput                                          smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowOutput_workflowName                             smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowOutput_workflowArn                              smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowOutput_description                              smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowOutput_inputSourceConfig                        smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowOutput_outputSourceConfig                       smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowOutput_idMappingTechniques                      smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowOutput_incrementalRunConfig                     smithy.SchemaExtensions
-	eUpdateIdMappingWorkflowOutput_roleArn                                  smithy.SchemaExtensions
-	eUpdateIdNamespaceInput                                                 smithy.SchemaExtensions
-	eUpdateIdNamespaceInput_idNamespaceName                                 smithy.SchemaExtensions
-	eUpdateIdNamespaceInput_description                                     smithy.SchemaExtensions
-	eUpdateIdNamespaceInput_inputSourceConfig                               smithy.SchemaExtensions
-	eUpdateIdNamespaceInput_idMappingWorkflowProperties                     smithy.SchemaExtensions
-	eUpdateIdNamespaceInput_roleArn                                         smithy.SchemaExtensions
-	eUpdateIdNamespaceOutput                                                smithy.SchemaExtensions
-	eUpdateIdNamespaceOutput_idNamespaceName                                smithy.SchemaExtensions
-	eUpdateIdNamespaceOutput_idNamespaceArn                                 smithy.SchemaExtensions
-	eUpdateIdNamespaceOutput_description                                    smithy.SchemaExtensions
-	eUpdateIdNamespaceOutput_inputSourceConfig                              smithy.SchemaExtensions
-	eUpdateIdNamespaceOutput_idMappingWorkflowProperties                    smithy.SchemaExtensions
-	eUpdateIdNamespaceOutput_type                                           smithy.SchemaExtensions
-	eUpdateIdNamespaceOutput_roleArn                                        smithy.SchemaExtensions
-	eUpdateIdNamespaceOutput_createdAt                                      smithy.SchemaExtensions
-	eUpdateIdNamespaceOutput_updatedAt                                      smithy.SchemaExtensions
-	eUpdateMatchingWorkflowInput                                            smithy.SchemaExtensions
-	eUpdateMatchingWorkflowInput_workflowName                               smithy.SchemaExtensions
-	eUpdateMatchingWorkflowInput_description                                smithy.SchemaExtensions
-	eUpdateMatchingWorkflowInput_inputSourceConfig                          smithy.SchemaExtensions
-	eUpdateMatchingWorkflowInput_outputSourceConfig                         smithy.SchemaExtensions
-	eUpdateMatchingWorkflowInput_resolutionTechniques                       smithy.SchemaExtensions
-	eUpdateMatchingWorkflowInput_incrementalRunConfig                       smithy.SchemaExtensions
-	eUpdateMatchingWorkflowInput_roleArn                                    smithy.SchemaExtensions
-	eUpdateMatchingWorkflowOutput                                           smithy.SchemaExtensions
-	eUpdateMatchingWorkflowOutput_workflowName                              smithy.SchemaExtensions
-	eUpdateMatchingWorkflowOutput_description                               smithy.SchemaExtensions
-	eUpdateMatchingWorkflowOutput_inputSourceConfig                         smithy.SchemaExtensions
-	eUpdateMatchingWorkflowOutput_outputSourceConfig                        smithy.SchemaExtensions
-	eUpdateMatchingWorkflowOutput_resolutionTechniques                      smithy.SchemaExtensions
-	eUpdateMatchingWorkflowOutput_incrementalRunConfig                      smithy.SchemaExtensions
-	eUpdateMatchingWorkflowOutput_roleArn                                   smithy.SchemaExtensions
-	eUpdateSchemaMappingInput                                               smithy.SchemaExtensions
-	eUpdateSchemaMappingInput_schemaName                                    smithy.SchemaExtensions
-	eUpdateSchemaMappingInput_description                                   smithy.SchemaExtensions
-	eUpdateSchemaMappingInput_mappedInputFields                             smithy.SchemaExtensions
-	eUpdateSchemaMappingOutput                                              smithy.SchemaExtensions
-	eUpdateSchemaMappingOutput_schemaName                                   smithy.SchemaExtensions
-	eUpdateSchemaMappingOutput_schemaArn                                    smithy.SchemaExtensions
-	eUpdateSchemaMappingOutput_description                                  smithy.SchemaExtensions
-	eUpdateSchemaMappingOutput_mappedInputFields                            smithy.SchemaExtensions
+const ns = "com.amazonaws.entityresolution"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAddPolicyStatement                          = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "AddPolicyStatement"}
-	iBatchDeleteUniqueId                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "BatchDeleteUniqueId"}
-	iCreateIdMappingWorkflow                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CreateIdMappingWorkflow"}
-	iCreateIdNamespace                           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CreateIdNamespace"}
-	iCreateMatchingWorkflow                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CreateMatchingWorkflow"}
-	iCreateSchemaMapping                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CreateSchemaMapping"}
-	iDeleteIdMappingWorkflow                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteIdMappingWorkflow"}
-	iDeleteIdNamespace                           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteIdNamespace"}
-	iDeleteMatchingWorkflow                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteMatchingWorkflow"}
-	iDeletePolicyStatement                       = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeletePolicyStatement"}
-	iDeleteSchemaMapping                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteSchemaMapping"}
-	iGenerateMatchId                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GenerateMatchId"}
-	iGetIdMappingJob                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetIdMappingJob"}
-	iGetIdMappingWorkflow                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetIdMappingWorkflow"}
-	iGetIdNamespace                              = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetIdNamespace"}
-	iGetMatchId                                  = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetMatchId"}
-	iGetMatchingJob                              = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetMatchingJob"}
-	iGetMatchingWorkflow                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetMatchingWorkflow"}
-	iGetPolicy                                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetPolicy"}
-	iGetProviderService                          = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetProviderService"}
-	iGetSchemaMapping                            = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetSchemaMapping"}
-	iListIdMappingJobs                           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListIdMappingJobs"}
-	iListIdMappingWorkflows                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListIdMappingWorkflows"}
-	iListIdNamespaces                            = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListIdNamespaces"}
-	iListMatchingJobs                            = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListMatchingJobs"}
-	iListMatchingWorkflows                       = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListMatchingWorkflows"}
-	iListProviderServices                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListProviderServices"}
-	iListSchemaMappings                          = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListSchemaMappings"}
-	iListTagsForResource                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListTagsForResource"}
-	iPutPolicy                                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "PutPolicy"}
-	iStartIdMappingJob                           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StartIdMappingJob"}
-	iStartMatchingJob                            = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StartMatchingJob"}
-	iTagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "TagResource"}
-	iUntagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UntagResource"}
-	iUpdateIdMappingWorkflow                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UpdateIdMappingWorkflow"}
-	iUpdateIdNamespace                           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UpdateIdNamespace"}
-	iUpdateMatchingWorkflow                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UpdateMatchingWorkflow"}
-	iUpdateSchemaMapping                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UpdateSchemaMapping"}
-	i_AWSVeniceService                           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "AWSVeniceService"}
-	iAccessDeniedException                       = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "AccessDeniedException"}
-	iAttributeMatchingModel                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "AttributeMatchingModel"}
-	i_AttributeName                              = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "AttributeName"}
-	i_AwsAccountId                               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "AwsAccountId"}
-	i_AwsAccountIdList                           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "AwsAccountIdList"}
-	iConflictException                           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ConflictException"}
-	i_CustomerProfilesDomainArn                  = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CustomerProfilesDomainArn"}
-	iCustomerProfilesIntegrationConfig           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CustomerProfilesIntegrationConfig"}
-	i_CustomerProfilesObjectTypeArn              = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CustomerProfilesObjectTypeArn"}
-	iDeletedUniqueId                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeletedUniqueId"}
-	i_DeletedUniqueIdList                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeletedUniqueIdList"}
-	iDeleteUniqueIdError                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteUniqueIdError"}
-	i_DeleteUniqueIdErrorsList                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteUniqueIdErrorsList"}
-	iDeleteUniqueIdErrorType                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteUniqueIdErrorType"}
-	iDeleteUniqueIdStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteUniqueIdStatus"}
-	i_Description                                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "Description"}
-	i_DisconnectedUniqueIdsList                  = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DisconnectedUniqueIdsList"}
-	i_EntityName                                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "EntityName"}
-	i_EntityNameOrIdMappingWorkflowArn           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "EntityNameOrIdMappingWorkflowArn"}
-	i_EntityNameOrIdNamespaceArn                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "EntityNameOrIdNamespaceArn"}
-	iErrorDetails                                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ErrorDetails"}
-	i_ErrorMessage                               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ErrorMessage"}
-	iExceedsLimitException                       = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ExceedsLimitException"}
-	iFailedRecord                                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "FailedRecord"}
-	i_FailedRecordsList                          = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "FailedRecordsList"}
-	i_HeaderSafeUniqueId                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "HeaderSafeUniqueId"}
-	iIdMappingIncrementalRunConfig               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingIncrementalRunConfig"}
-	iIdMappingIncrementalRunType                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingIncrementalRunType"}
-	iIdMappingJobMetrics                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingJobMetrics"}
-	iIdMappingJobOutputSource                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingJobOutputSource"}
-	i_IdMappingJobOutputSourceConfig             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingJobOutputSourceConfig"}
-	i_IdMappingRoleArn                           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingRoleArn"}
-	iIdMappingRuleBasedProperties                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingRuleBasedProperties"}
-	iIdMappingTechniques                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingTechniques"}
-	iIdMappingType                               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingType"}
-	i_IdMappingWorkflowArn                       = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingWorkflowArn"}
-	iIdMappingWorkflowInputSource                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingWorkflowInputSource"}
-	i_IdMappingWorkflowInputSourceConfig         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingWorkflowInputSourceConfig"}
-	i_IdMappingWorkflowList                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingWorkflowList"}
-	iIdMappingWorkflowOutputSource               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingWorkflowOutputSource"}
-	i_IdMappingWorkflowOutputSourceConfig        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingWorkflowOutputSourceConfig"}
-	iIdMappingWorkflowRuleDefinitionType         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingWorkflowRuleDefinitionType"}
-	i_IdMappingWorkflowRuleDefinitionTypeList    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingWorkflowRuleDefinitionTypeList"}
-	iIdMappingWorkflowSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdMappingWorkflowSummary"}
-	i_IdNamespaceArn                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdNamespaceArn"}
-	iIdNamespaceIdMappingWorkflowMetadata        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdNamespaceIdMappingWorkflowMetadata"}
-	i_IdNamespaceIdMappingWorkflowMetadataList   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdNamespaceIdMappingWorkflowMetadataList"}
-	iIdNamespaceIdMappingWorkflowProperties      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdNamespaceIdMappingWorkflowProperties"}
-	i_IdNamespaceIdMappingWorkflowPropertiesList = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdNamespaceIdMappingWorkflowPropertiesList"}
-	iIdNamespaceInputSource                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdNamespaceInputSource"}
-	i_IdNamespaceInputSourceConfig               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdNamespaceInputSourceConfig"}
-	i_IdNamespaceList                            = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdNamespaceList"}
-	iIdNamespaceSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdNamespaceSummary"}
-	iIdNamespaceType                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IdNamespaceType"}
-	iIncrementalRunConfig                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IncrementalRunConfig"}
-	iIncrementalRunType                          = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IncrementalRunType"}
-	iInputSource                                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "InputSource"}
-	i_InputSourceARN                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "InputSourceARN"}
-	i_InputSourceConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "InputSourceConfig"}
-	iIntermediateSourceConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "IntermediateSourceConfiguration"}
-	iInternalServerException                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "InternalServerException"}
-	i_JobId                                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "JobId"}
-	i_JobList                                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "JobList"}
-	iJobMetrics                                  = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "JobMetrics"}
-	iJobOutputSource                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "JobOutputSource"}
-	i_JobOutputSourceConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "JobOutputSourceConfig"}
-	iJobStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "JobStatus"}
-	iJobSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "JobSummary"}
-	iJobType                                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "JobType"}
-	i_KMSArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "KMSArn"}
-	iMatchedRecord                               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "MatchedRecord"}
-	i_MatchedRecordsList                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "MatchedRecordsList"}
-	iMatchGroup                                  = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "MatchGroup"}
-	i_MatchGroupsList                            = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "MatchGroupsList"}
-	iMatchingConfig                              = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "MatchingConfig"}
-	i_MatchingKeys                               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "MatchingKeys"}
-	i_MatchingWorkflowArn                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "MatchingWorkflowArn"}
-	i_MatchingWorkflowList                       = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "MatchingWorkflowList"}
-	iMatchingWorkflowSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "MatchingWorkflowSummary"}
-	iMatchPurpose                                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "MatchPurpose"}
-	iNamespaceProviderProperties                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "NamespaceProviderProperties"}
-	iNamespaceRuleBasedProperties                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "NamespaceRuleBasedProperties"}
-	i_NextToken                                  = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "NextToken"}
-	i_OptionalS3Path                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "OptionalS3Path"}
-	iOutputAttribute                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "OutputAttribute"}
-	i_OutputAttributes                           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "OutputAttributes"}
-	iOutputSource                                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "OutputSource"}
-	i_OutputSourceConfig                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "OutputSourceConfig"}
-	i_PolicyDocument                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "PolicyDocument"}
-	i_PolicyToken                                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "PolicyToken"}
-	iProcessingType                              = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProcessingType"}
-	iProviderComponentSchema                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProviderComponentSchema"}
-	iProviderEndpointConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProviderEndpointConfiguration"}
-	iProviderIdNameSpaceConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProviderIdNameSpaceConfiguration"}
-	iProviderIntermediateDataAccessConfiguration = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProviderIntermediateDataAccessConfiguration"}
-	iProviderMarketplaceConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProviderMarketplaceConfiguration"}
-	iProviderProperties                          = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProviderProperties"}
-	iProviderSchemaAttribute                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProviderSchemaAttribute"}
-	i_ProviderSchemaAttributes                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProviderSchemaAttributes"}
-	i_ProviderServiceArn                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProviderServiceArn"}
-	i_ProviderServiceDisplayName                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProviderServiceDisplayName"}
-	i_ProviderServiceList                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProviderServiceList"}
-	iProviderServiceSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ProviderServiceSummary"}
-	iRecord                                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "Record"}
-	i_RecordAttributeMap                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "RecordAttributeMap"}
-	i_RecordAttributeMapString255                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "RecordAttributeMapString255"}
-	i_RecordList                                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "RecordList"}
-	iRecordMatchingModel                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "RecordMatchingModel"}
-	i_RecordMatchingModelList                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "RecordMatchingModelList"}
-	i_RequiredBucketActionsList                  = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "RequiredBucketActionsList"}
-	iResolutionTechniques                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ResolutionTechniques"}
-	iResolutionType                              = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ResolutionType"}
-	iResourceNotFoundException                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ResourceNotFoundException"}
-	i_RoleArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "RoleArn"}
-	iRule                                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "Rule"}
-	iRuleBasedProperties                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "RuleBasedProperties"}
-	iRuleCondition                               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "RuleCondition"}
-	i_RuleConditionList                          = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "RuleConditionList"}
-	iRuleConditionProperties                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "RuleConditionProperties"}
-	i_RuleList                                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "RuleList"}
-	i_S3Path                                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "S3Path"}
-	iSchemaAttributeType                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "SchemaAttributeType"}
-	iSchemaInputAttribute                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "SchemaInputAttribute"}
-	i_SchemaInputAttributes                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "SchemaInputAttributes"}
-	i_SchemaList                                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "SchemaList"}
-	i_SchemaMappingArn                           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "SchemaMappingArn"}
-	i_SchemaMappingList                          = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "SchemaMappingList"}
-	iSchemaMappingSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "SchemaMappingSummary"}
-	i_Schemas                                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "Schemas"}
-	iServiceType                                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ServiceType"}
-	i_StatementAction                            = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StatementAction"}
-	i_StatementActionList                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StatementActionList"}
-	i_StatementCondition                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StatementCondition"}
-	iStatementEffect                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StatementEffect"}
-	i_StatementId                                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StatementId"}
-	i_StatementPrincipal                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StatementPrincipal"}
-	i_StatementPrincipalList                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StatementPrincipalList"}
-	i_TagKey                                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "TagKey"}
-	i_TagKeyList                                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "TagKeyList"}
-	i_TagMap                                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "TagMap"}
-	i_TagValue                                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "TagValue"}
-	iThrottlingException                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ThrottlingException"}
-	i_UniqueId                                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UniqueId"}
-	i_UniqueIdList                               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UniqueIdList"}
-	iValidationException                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ValidationException"}
-	i_VeniceGlobalArn                            = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "VeniceGlobalArn"}
-	iAddPolicyStatementInput                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "AddPolicyStatementInput"}
-	iAddPolicyStatementOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "AddPolicyStatementOutput"}
-	iBatchDeleteUniqueIdInput                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "BatchDeleteUniqueIdInput"}
-	iBatchDeleteUniqueIdOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "BatchDeleteUniqueIdOutput"}
-	iCreateIdMappingWorkflowInput                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CreateIdMappingWorkflowInput"}
-	iCreateIdMappingWorkflowOutput               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CreateIdMappingWorkflowOutput"}
-	iCreateIdNamespaceInput                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CreateIdNamespaceInput"}
-	iCreateIdNamespaceOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CreateIdNamespaceOutput"}
-	iCreateMatchingWorkflowInput                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CreateMatchingWorkflowInput"}
-	iCreateMatchingWorkflowOutput                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CreateMatchingWorkflowOutput"}
-	iCreateSchemaMappingInput                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CreateSchemaMappingInput"}
-	iCreateSchemaMappingOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "CreateSchemaMappingOutput"}
-	iDeleteIdMappingWorkflowInput                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteIdMappingWorkflowInput"}
-	iDeleteIdMappingWorkflowOutput               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteIdMappingWorkflowOutput"}
-	iDeleteIdNamespaceInput                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteIdNamespaceInput"}
-	iDeleteIdNamespaceOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteIdNamespaceOutput"}
-	iDeleteMatchingWorkflowInput                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteMatchingWorkflowInput"}
-	iDeleteMatchingWorkflowOutput                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteMatchingWorkflowOutput"}
-	iDeletePolicyStatementInput                  = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeletePolicyStatementInput"}
-	iDeletePolicyStatementOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeletePolicyStatementOutput"}
-	iDeleteSchemaMappingInput                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteSchemaMappingInput"}
-	iDeleteSchemaMappingOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "DeleteSchemaMappingOutput"}
-	iGenerateMatchIdInput                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GenerateMatchIdInput"}
-	iGenerateMatchIdOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GenerateMatchIdOutput"}
-	iGetIdMappingJobInput                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetIdMappingJobInput"}
-	iGetIdMappingJobOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetIdMappingJobOutput"}
-	iGetIdMappingWorkflowInput                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetIdMappingWorkflowInput"}
-	iGetIdMappingWorkflowOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetIdMappingWorkflowOutput"}
-	iGetIdNamespaceInput                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetIdNamespaceInput"}
-	iGetIdNamespaceOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetIdNamespaceOutput"}
-	iGetMatchIdInput                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetMatchIdInput"}
-	iGetMatchIdOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetMatchIdOutput"}
-	iGetMatchingJobInput                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetMatchingJobInput"}
-	iGetMatchingJobOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetMatchingJobOutput"}
-	iGetMatchingWorkflowInput                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetMatchingWorkflowInput"}
-	iGetMatchingWorkflowOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetMatchingWorkflowOutput"}
-	iGetPolicyInput                              = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetPolicyInput"}
-	iGetPolicyOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetPolicyOutput"}
-	iGetProviderServiceInput                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetProviderServiceInput"}
-	iGetProviderServiceOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetProviderServiceOutput"}
-	iGetSchemaMappingInput                       = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetSchemaMappingInput"}
-	iGetSchemaMappingOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "GetSchemaMappingOutput"}
-	iListIdMappingJobsInput                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListIdMappingJobsInput"}
-	iListIdMappingJobsOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListIdMappingJobsOutput"}
-	iListIdMappingWorkflowsInput                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListIdMappingWorkflowsInput"}
-	iListIdMappingWorkflowsOutput                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListIdMappingWorkflowsOutput"}
-	iListIdNamespacesInput                       = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListIdNamespacesInput"}
-	iListIdNamespacesOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListIdNamespacesOutput"}
-	iListMatchingJobsInput                       = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListMatchingJobsInput"}
-	iListMatchingJobsOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListMatchingJobsOutput"}
-	iListMatchingWorkflowsInput                  = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListMatchingWorkflowsInput"}
-	iListMatchingWorkflowsOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListMatchingWorkflowsOutput"}
-	iListProviderServicesInput                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListProviderServicesInput"}
-	iListProviderServicesOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListProviderServicesOutput"}
-	iListSchemaMappingsInput                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListSchemaMappingsInput"}
-	iListSchemaMappingsOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListSchemaMappingsOutput"}
-	iListTagsForResourceInput                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "ListTagsForResourceOutput"}
-	iPutPolicyInput                              = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "PutPolicyInput"}
-	iPutPolicyOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "PutPolicyOutput"}
-	iStartIdMappingJobInput                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StartIdMappingJobInput"}
-	iStartIdMappingJobOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StartIdMappingJobOutput"}
-	iStartMatchingJobInput                       = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StartMatchingJobInput"}
-	iStartMatchingJobOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "StartMatchingJobOutput"}
-	iTagResourceInput                            = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "TagResourceInput"}
-	iTagResourceOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "TagResourceOutput"}
-	iUntagResourceInput                          = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UntagResourceInput"}
-	iUntagResourceOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UntagResourceOutput"}
-	iUpdateIdMappingWorkflowInput                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UpdateIdMappingWorkflowInput"}
-	iUpdateIdMappingWorkflowOutput               = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UpdateIdMappingWorkflowOutput"}
-	iUpdateIdNamespaceInput                      = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UpdateIdNamespaceInput"}
-	iUpdateIdNamespaceOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UpdateIdNamespaceOutput"}
-	iUpdateMatchingWorkflowInput                 = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UpdateMatchingWorkflowInput"}
-	iUpdateMatchingWorkflowOutput                = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UpdateMatchingWorkflowOutput"}
-	iUpdateSchemaMappingInput                    = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UpdateSchemaMappingInput"}
-	iUpdateSchemaMappingOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.entityresolution", Name: "UpdateSchemaMappingOutput"}
-	pUnit                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pString                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pTimestamp                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBoolean                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pDocument                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eAaL6,
+	erpU5,
+	eMdDE,
+	emr7V,
+	egwI0,
+	ewU95,
+	eypIs,
+	emiAo,
+	e3RZt,
+	eIDMr,
+	eOc3Y,
+	e2tRe,
+	e2j65,
+	eSLgj,
+	eDmjx,
+	e0kmt,
+	eeCVT,
+	ewwtg,
+	ej9F0,
+	ePK8p,
+	eQWYy,
+	eoVjd,
+	exsMt,
+	e2l6x,
+	eCWz0,
+	eUgHQ,
+	eGIjX,
+	em1gQ,
+	eM9Sf,
+	ejLc3,
+	e5JFm,
+	ez4D9,
+	eTF9d,
+	edZFM,
+	ekRL3,
+	esx3Z,
+	eBBMt,
+	eqNiB,
+	eLi09,
+	erhKV, eeVOu,
+	ezsqH, eyZh6, ePefr,
+	eZPlI,
+	e4vtH,
+	efb6Q, e79Ks,
+	erXRE, eXdI4,
+	eENbR,
+	e2jkZ, eUHY0, ehihn,
+	eAnRt,
+	ebcgA, eNe8P,
+	exQby, eqFI3,
+	eLyYL, eNeW2, exLQe,
+	eQgbr, ewxcN,
+	eRZvl, e5WP2, eSeIP,
+	eEfTK, eWBdY, eBDzo,
+	eaKgY,
+	eFexC, eSEXr,
+	eZYsv,
+	eqp0a,
+	eRBx1,
+	e3WN5, e4Mwl,
+	euPT3,
+	epI1G, eJzn5, ebpLp, eNkrE,
+	euM7l, e6wXH, eNqMP, eV2BP,
+	ekjTu, eI8aw,
+	eXZxJ,
+	eG5w5, enjZU,
+	epy2s, e1xPX,
+	eALNH, ecryR, eue1v, edR8n, eeLCK, ezjcK, e59Iq, e8fUJ, ewc7t, en0pt, euPt4, eSzLt, eBfoX, eNxvd, eAB4y, eJrMq,
+	e8FOn, eaZ1K, e0yHR, e1YXa,
+	eztqt, e0isf,
+	e2faR,
+	eKlTK, ed8sW, e4aZa, ehMa4, echyB,
+	esPIs, eGAU3, ewaJd, e4EiV,
+	emG4R, efNLn, eYO0o,
+	elRLm,
+	eWnyd, e16rv, eKlh8, e1Oye,
+	enPCK, edfDX,
+	e4E2m, eyxrq,
+	ecXGQ, eRphW, eKRsg,
+	eailK, ejYYu,
+	ecP2F, eNsJw, eKYhZ,
+	e8aDO, echi5,
+	esbqc, eckCh, ec35j, eEyEn, eXqxQ,
+	ejEVW,
+	eSuPf, eeYJY,
+	eId0d, emrEF,
+	e597a, eOecd, eRErt, eQHUQ,
+	eAyaW, eFMcm,
+	eyzOR, eApuL, enfpJ,
+	eGDx8, eBmS5,
+	eMzOq, e5xnx,
+	ezITB, ePEom, eQb3M, ej4WI, ebJYx, eX7gW, eNrod, eVYP6,
+	eR4OP, exrLr, e9Crq,
+	eMjD8, eIfZl,
+	e9PQa, eAXHj,
+	eRytI, ee000, emZTX, eD9jm,
+	exXM1,
+	eewXa, euqZe,
+	eUZlH, e8myh,
+	ew1MU, eFXmQ,
+	e00Ac,
+	eADT9, eE5fw,
+	etfwf, etSUq, e3mNI, ewKoj, eCJ5H, eCkAo,
+	egYgh, epPXS, ej0yX, ecGqE,
+	eHzqN, eyNER,
+	euDlJ, eByrN, eDqPS, eVHJ7, elXgu,
+	ed2x4, e6Ev1, e6ZDF, eJ1mx, exIlx,
+	e1YPv, eGRbT, eID9S, eRXLU,
+	e7DIL,
+	eDRWH, eiz27, epVIn,
+	eUjeQ, eklVi,
+	eXUSd, ezzNE, eVl70, eQf1E,
+	eA3O5, e9zDY,
+	eXx0E, eCCe1,
+	ewsLl, eDDII,
+	eSlal,
+	enPP4, eeuM0,
+	eufkL, ejhu5, eK4v9, ebvZi, emdlm, eOwIq,
+	eUfb8, eKWd2, eSJJ3,
+	egMHt, eU7vh, evCZH,
+	eilnR, exxXR, egSen, entI0, e9uFY,
+	eEW8R,
+	eqHwD,
+	e6KMa, ebf5Y, egKBq,
+	eXqkH, eG81U,
+	eUfIU, eDNOx, eWQTP, eIZoJ, eHxWj, e451K,
+	epZCT, e6A9k,
+	eYAeA,
+	ekQRT,
+	ebZP5, eXM5E, efwdC, eW6i7,
+	eQZYQ, e4UrG, extwr,
+	es53N, eUm4n,
+	ewSGv, eGKQZ, eoWnb, eO8nO,
+	egXPe, eKNZH, eS3eP,
+	ejPb7, eMgrl, em5id, eBPTV, eErvu,
+	e7z4I, epj1i, ex2X3, egTbN,
+	e44t4, eIKEo, ecNpl, ebwqs, eL3hl,
+	eErja, e2GBI,
+	e8en7,
+	eUiXL,
+	eB3oB, eAE8C,
+	e2Yz8, eGaFr, ehDX8, eM3TC, eTqg9, e1FOM,
+	e9XKP, es9S0, ejYvm, eWibl,
+	egapz, ezzsq, eqQMO,
+	elT6A, eB49Y, eKCUy,
+	exGZd, eTb3M,
+	euWGg, eWHfk, eTWf7,
+	e4F90, e6ePr,
+	eQvYc, exVSD,
+	e04U7, eJ4nK, eY5li, ebfMi, eT8I6, eWmMj,
+	emwRX, essGY, eNPv5, erb44,
+	evunP, ezfzD,
+	eRsV6,
+	eBU3s, eArO6, eflD3,
+	ebMHJ, evCHH, eHDRM, eB9rw,
+	eVWnV, er0PX, erhOg,
+	ezKrK, ehf8Q,
+	e2sQ5, ejCkz, ecduj,
+	eak75, eQnRI,
+	e4fsj,
+	ezBR9, eNQoP, enYmR, eVoGA, eLldw, ebCYQ, eQpu6, e8fra, efEbq, ehiUe, eKlxd, efy4U, e9Zme, edrzv, et7dM, e8wBb, eP4Af, elYeU, ekbiN, eficu, evpFu, eo79z, ehUaG, eGq4B,
+	egypD, eYTxx, eawrl, eZtX7, eRPks, edNzz, e8qrO,
+	emFk3, eKLpx,
+	evQmH, e2ZsO,
+	eTOAG,
+	e6Udf, e4XJJ,
+	e0VQd, eD2kx, eGkjv, eEd8z, eVwkG, e0Css,
+	eUvDp, eevdO,
+	eOddX, eJoVr, e0Azv,
+	ebZbZ,
+	eSRjD, eBwsM,
+	eSZ1j,
+	eokWH, eA7HB, eWwFx,
+	ecaG8,
+	exuGb,
+	eEynN, e7u0H,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b,
+	eVOuZ,
+	eequj, eIji7,
+	eOfYK, eCVAt,
+	ems4p,
+	epbop, eXSNZ, eTZah, eKdx6, elHpz, e4Nq2, e2zfk,
+	ec05E, eP8rb, eDSwG, eShZD,
+	eb0s3, end0q, eOBIE, ebU6q,
+	elEfy, emmTT, ev0o7, eodch, eFzE3,
+	e8zp8, eb8Ax, eQkCm, e7bgK, eHljt, edSUo, e7US2, emP3l, ext7p,
+	eXXCn, eIKjR, e81MG, ed2YB, eQQT4, eyqg2, e33dH, eBtmo, elXJF,
+	e6U1D, eMI3R, efzJq, emIMf, eHP1v, eNT3a, eG499, eqX0a,
+	errcb, esTnE, eUBFq, eWyfw, eZVZ3, elnsJ, ejxk8, ep2j8, e1eSx, eL47Q, ec4ab,
+	eYQKr, e7LZW, epGpe, eTVno, e1cso, eJdxx, eTYAv, eGql2, elyuF,
+	e3zxz, e7ppy, e7kXX, eNS6c, ecfmE, ePkXF, eE2kn, eOlhC, eJO0m,
+	eTZpC, eUasu, esrOq, evEIH, eh2DX,
+	e2wKi, eDGZP, e1YlA, eBqx6, epwsc,
+	ehyDO, e8Ac6,
+	ewIh6, evhGK,
+	ebU5C, eh8b5,
+	eIyfK, eEng7,
+	eAsCg, eeaBd,
+	eOTQb, e8zaE,
+	ehdbK, eE060, eFHHS,
+	e7oeB, e5Tat, ejwhc, eRdLw,
+	ePpBM, eK8Bq,
+	eZ70x, e438O,
+	eKyhW, e1j1X, eZaFw, eRLtH,
+	esKrQ, eoqnw, efo1n,
+	ezbkg, eK0Sh, etby7,
+	euylw, e65xS, eu767, eHauN, ey4JW, exzAQ, erri4, eNFWe, eNKS6,
+	exQQV, eHOpe,
+	eRyTt, edarp, eV4RX, eCXGt, eKL2u, eW7Gz, ehUjL, ezqyL, eNRr1, eLg37, ehmHY, eHl5P,
+	ekpKO, eM7dM,
+	eWLGo, ewoli, eawSW, ecPsT, eOuz3, eoTZZ, e72k5, eCBaM, eZHW6, e8Vwb, eGGh2,
+	eCDCF, eZySx, ePUBP, eHMBF,
+	e7zHE, eeozI, ee9YS,
+	eDGCp, efimV, ezf4C,
+	emsTQ, eoDwk, e7QYu, eUNDw, evBO2, eDcKH, euhyH, eol2G,
+	ewTC9, eqgNX,
+	eU2ft, eTo82, eiNuF, e9SrI, esge3, en88L, eRTow, eJYnQ, eUBu4, eK01A, eqTPs, e4eTZ,
+	elpzs, exgAj,
+	eC1Vr, eAfot, evMj1, emgzP,
+	eH00O, ep3SA, ezECo,
+	e3PYK, eUi2H, eFna5, eNc7F, eGPhN, eTg17, eTtop, eRxvF, eg4Eg, ez9J9, enUGC, eodey, eGWhx, ef9ra,
+	eh5Ua, eML5I,
+	eYnRE, eyTAL, eXzz9, eDjPO, evE5P, eTqV9, esQoh, ehG67, e2njN,
+	eVSqw, eOF0J, e6Yuj, epi2W,
+	eXzU4, esfjp, ewwIj,
+	eoYKl, eSyQC, efrpb,
+	ei8Ns, etkhy, eCyDb,
+	e1yn8, eLlUu, eNHbM,
+	eUs6A, ebUmz, eSc7H,
+	efWq4, eMo1r, eIwWT, e6foD,
+	eAoDs, enWyX, e25re,
+	eGQWt, euL4H, ee4FS,
+	e8JXC, elpNA, etVaW,
+	ej4NB, eKWPR, eFpCt, eT7bH,
+	ei0t8, eKd22, ePS9L,
+	ew0ks, exAox, eCjoN,
+	e3ufL, eHgbo, ea5IC,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	eNbmB, eFZZB, eL3na, e0j69,
+	eYndF, eH7Hh, e5oLO, eCCkM,
+	exiFC, eYZT9, e6i3a, ewmp4,
+	e1psX, eekCy, eGNih, eWnFK,
+	eMSX2, ezHvT,
+	eNM2I, eILzm,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	eo3Ji, e62pX, eB3KV, en9WF, exiBh, ekByt, eJqaj, e9KRX,
+	eoPdT, ejcSs, e0ZSY, e0jdr, eGIp1, eCgpT, emvlf, e23MC, eRrmC,
+	e7lf6, eDiwq, eFVb9, euLpS, eUqM4, emik0,
+	e1Non, erZFf, eqgcv, evPdG, epEoQ, ejRJo, e1QaQ, eAIcY, eMGUP, e2yhh,
+	eFWHB, ecrVt, e766m, eho8G, eyJcq, eWYdz, evxm7, eWYmc,
+	eso2U, eCq2Q, eYgiW, eJzod, eBQxD, eUp2S, eoCT9, eca67,
+	e5B72, eFNg5, ejTNR, eSwYk,
+	eAGJY, eUM0y, e9JYD, ed2gT, eNkEx smithy.SchemaExtensions
+
+var iAaL6 = n("AddPolicyStatement")
+var irpU5 = n("BatchDeleteUniqueId")
+var iMdDE = n("CreateIdMappingWorkflow")
+var imr7V = n("CreateIdNamespace")
+var igwI0 = n("CreateMatchingWorkflow")
+var iwU95 = n("CreateSchemaMapping")
+var iypIs = n("DeleteIdMappingWorkflow")
+var imiAo = n("DeleteIdNamespace")
+var i3RZt = n("DeleteMatchingWorkflow")
+var iIDMr = n("DeletePolicyStatement")
+var iOc3Y = n("DeleteSchemaMapping")
+var i2tRe = n("GenerateMatchId")
+var i2j65 = n("GetIdMappingJob")
+var iSLgj = n("GetIdMappingWorkflow")
+var iDmjx = n("GetIdNamespace")
+var i0kmt = n("GetMatchId")
+var ieCVT = n("GetMatchingJob")
+var iwwtg = n("GetMatchingWorkflow")
+var ij9F0 = n("GetPolicy")
+var iPK8p = n("GetProviderService")
+var iQWYy = n("GetSchemaMapping")
+var ioVjd = n("ListIdMappingJobs")
+var ixsMt = n("ListIdMappingWorkflows")
+var i2l6x = n("ListIdNamespaces")
+var iCWz0 = n("ListMatchingJobs")
+var iUgHQ = n("ListMatchingWorkflows")
+var iGIjX = n("ListProviderServices")
+var im1gQ = n("ListSchemaMappings")
+var iM9Sf = n("ListTagsForResource")
+var ijLc3 = n("PutPolicy")
+var i5JFm = n("StartIdMappingJob")
+var iz4D9 = n("StartMatchingJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ikRL3 = n("UpdateIdMappingWorkflow")
+var isx3Z = n("UpdateIdNamespace")
+var iBBMt = n("UpdateMatchingWorkflow")
+var iqNiB = n("UpdateSchemaMapping")
+var iLi09 = n("AWSVeniceService")
+var irhKV = n("AccessDeniedException")
+var izsqH = n("AttributeMatchingModel")
+var iZPlI = n("AttributeName")
+var i4vtH = n("AwsAccountId")
+var ifb6Q = n("AwsAccountIdList")
+var irXRE = n("ConflictException")
+var iENbR = n("CustomerProfilesDomainArn")
+var i2jkZ = n("CustomerProfilesIntegrationConfig")
+var iAnRt = n("CustomerProfilesObjectTypeArn")
+var ibcgA = n("DeletedUniqueId")
+var ixQby = n("DeletedUniqueIdList")
+var iLyYL = n("DeleteUniqueIdError")
+var iQgbr = n("DeleteUniqueIdErrorsList")
+var iRZvl = n("DeleteUniqueIdErrorType")
+var iEfTK = n("DeleteUniqueIdStatus")
+var iaKgY = n("Description")
+var iFexC = n("DisconnectedUniqueIdsList")
+var iZYsv = n("EntityName")
+var iqp0a = n("EntityNameOrIdMappingWorkflowArn")
+var iRBx1 = n("EntityNameOrIdNamespaceArn")
+var i3WN5 = n("ErrorDetails")
+var iuPT3 = n("ErrorMessage")
+var ipI1G = n("ExceedsLimitException")
+var iuM7l = n("FailedRecord")
+var ikjTu = n("FailedRecordsList")
+var iXZxJ = n("HeaderSafeUniqueId")
+var iG5w5 = n("IdMappingIncrementalRunConfig")
+var ipy2s = n("IdMappingIncrementalRunType")
+var iALNH = n("IdMappingJobMetrics")
+var i8FOn = n("IdMappingJobOutputSource")
+var iztqt = n("IdMappingJobOutputSourceConfig")
+var i2faR = n("IdMappingRoleArn")
+var iKlTK = n("IdMappingRuleBasedProperties")
+var isPIs = n("IdMappingTechniques")
+var imG4R = n("IdMappingType")
+var ilRLm = n("IdMappingWorkflowArn")
+var iWnyd = n("IdMappingWorkflowInputSource")
+var inPCK = n("IdMappingWorkflowInputSourceConfig")
+var i4E2m = n("IdMappingWorkflowList")
+var icXGQ = n("IdMappingWorkflowOutputSource")
+var iailK = n("IdMappingWorkflowOutputSourceConfig")
+var icP2F = n("IdMappingWorkflowRuleDefinitionType")
+var i8aDO = n("IdMappingWorkflowRuleDefinitionTypeList")
+var isbqc = n("IdMappingWorkflowSummary")
+var ijEVW = n("IdNamespaceArn")
+var iSuPf = n("IdNamespaceIdMappingWorkflowMetadata")
+var iId0d = n("IdNamespaceIdMappingWorkflowMetadataList")
+var i597a = n("IdNamespaceIdMappingWorkflowProperties")
+var iAyaW = n("IdNamespaceIdMappingWorkflowPropertiesList")
+var iyzOR = n("IdNamespaceInputSource")
+var iGDx8 = n("IdNamespaceInputSourceConfig")
+var iMzOq = n("IdNamespaceList")
+var izITB = n("IdNamespaceSummary")
+var iR4OP = n("IdNamespaceType")
+var iMjD8 = n("IncrementalRunConfig")
+var i9PQa = n("IncrementalRunType")
+var iRytI = n("InputSource")
+var ixXM1 = n("InputSourceARN")
+var iewXa = n("InputSourceConfig")
+var iUZlH = n("IntermediateSourceConfiguration")
+var iw1MU = n("InternalServerException")
+var i00Ac = n("JobId")
+var iADT9 = n("JobList")
+var itfwf = n("JobMetrics")
+var igYgh = n("JobOutputSource")
+var iHzqN = n("JobOutputSourceConfig")
+var iuDlJ = n("JobStatus")
+var id2x4 = n("JobSummary")
+var i1YPv = n("JobType")
+var i7DIL = n("KMSArn")
+var iDRWH = n("MatchedRecord")
+var iUjeQ = n("MatchedRecordsList")
+var iXUSd = n("MatchGroup")
+var iA3O5 = n("MatchGroupsList")
+var iXx0E = n("MatchingConfig")
+var iwsLl = n("MatchingKeys")
+var iSlal = n("MatchingWorkflowArn")
+var inPP4 = n("MatchingWorkflowList")
+var iufkL = n("MatchingWorkflowSummary")
+var iUfb8 = n("MatchPurpose")
+var igMHt = n("NamespaceProviderProperties")
+var iilnR = n("NamespaceRuleBasedProperties")
+var iEW8R = n("NextToken")
+var iqHwD = n("OptionalS3Path")
+var i6KMa = n("OutputAttribute")
+var iXqkH = n("OutputAttributes")
+var iUfIU = n("OutputSource")
+var ipZCT = n("OutputSourceConfig")
+var iYAeA = n("PolicyDocument")
+var ikQRT = n("PolicyToken")
+var ibZP5 = n("ProcessingType")
+var iQZYQ = n("ProviderComponentSchema")
+var is53N = n("ProviderEndpointConfiguration")
+var iwSGv = n("ProviderIdNameSpaceConfiguration")
+var igXPe = n("ProviderIntermediateDataAccessConfiguration")
+var ijPb7 = n("ProviderMarketplaceConfiguration")
+var i7z4I = n("ProviderProperties")
+var i44t4 = n("ProviderSchemaAttribute")
+var iErja = n("ProviderSchemaAttributes")
+var i8en7 = n("ProviderServiceArn")
+var iUiXL = n("ProviderServiceDisplayName")
+var iB3oB = n("ProviderServiceList")
+var i2Yz8 = n("ProviderServiceSummary")
+var i9XKP = n("Record")
+var igapz = n("RecordAttributeMap")
+var ilT6A = n("RecordAttributeMapString255")
+var ixGZd = n("RecordList")
+var iuWGg = n("RecordMatchingModel")
+var i4F90 = n("RecordMatchingModelList")
+var iQvYc = n("RequiredBucketActionsList")
+var i04U7 = n("ResolutionTechniques")
+var imwRX = n("ResolutionType")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var iBU3s = n("Rule")
+var ibMHJ = n("RuleBasedProperties")
+var iVWnV = n("RuleCondition")
+var izKrK = n("RuleConditionList")
+var i2sQ5 = n("RuleConditionProperties")
+var iak75 = n("RuleList")
+var i4fsj = n("S3Path")
+var izBR9 = n("SchemaAttributeType")
+var igypD = n("SchemaInputAttribute")
+var imFk3 = n("SchemaInputAttributes")
+var ivQmH = n("SchemaList")
+var iTOAG = n("SchemaMappingArn")
+var i6Udf = n("SchemaMappingList")
+var i0VQd = n("SchemaMappingSummary")
+var iUvDp = n("Schemas")
+var iOddX = n("ServiceType")
+var ibZbZ = n("StatementAction")
+var iSRjD = n("StatementActionList")
+var iSZ1j = n("StatementCondition")
+var iokWH = n("StatementEffect")
+var icaG8 = n("StatementId")
+var ixuGb = n("StatementPrincipal")
+var iEynN = n("StatementPrincipalList")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iVOuZ = n("UniqueId")
+var iequj = n("UniqueIdList")
+var iOfYK = n("ValidationException")
+var ims4p = n("VeniceGlobalArn")
+var ipbop = n("AddPolicyStatementInput")
+var ic05E = n("AddPolicyStatementOutput")
+var ib0s3 = n("BatchDeleteUniqueIdInput")
+var ilEfy = n("BatchDeleteUniqueIdOutput")
+var i8zp8 = n("CreateIdMappingWorkflowInput")
+var iXXCn = n("CreateIdMappingWorkflowOutput")
+var i6U1D = n("CreateIdNamespaceInput")
+var irrcb = n("CreateIdNamespaceOutput")
+var iYQKr = n("CreateMatchingWorkflowInput")
+var i3zxz = n("CreateMatchingWorkflowOutput")
+var iTZpC = n("CreateSchemaMappingInput")
+var i2wKi = n("CreateSchemaMappingOutput")
+var ihyDO = n("DeleteIdMappingWorkflowInput")
+var iwIh6 = n("DeleteIdMappingWorkflowOutput")
+var ibU5C = n("DeleteIdNamespaceInput")
+var iIyfK = n("DeleteIdNamespaceOutput")
+var iAsCg = n("DeleteMatchingWorkflowInput")
+var iOTQb = n("DeleteMatchingWorkflowOutput")
+var ihdbK = n("DeletePolicyStatementInput")
+var i7oeB = n("DeletePolicyStatementOutput")
+var iPpBM = n("DeleteSchemaMappingInput")
+var iZ70x = n("DeleteSchemaMappingOutput")
+var iKyhW = n("GenerateMatchIdInput")
+var isKrQ = n("GenerateMatchIdOutput")
+var izbkg = n("GetIdMappingJobInput")
+var iuylw = n("GetIdMappingJobOutput")
+var ixQQV = n("GetIdMappingWorkflowInput")
+var iRyTt = n("GetIdMappingWorkflowOutput")
+var ikpKO = n("GetIdNamespaceInput")
+var iWLGo = n("GetIdNamespaceOutput")
+var iCDCF = n("GetMatchIdInput")
+var i7zHE = n("GetMatchIdOutput")
+var iDGCp = n("GetMatchingJobInput")
+var imsTQ = n("GetMatchingJobOutput")
+var iwTC9 = n("GetMatchingWorkflowInput")
+var iU2ft = n("GetMatchingWorkflowOutput")
+var ilpzs = n("GetPolicyInput")
+var iC1Vr = n("GetPolicyOutput")
+var iH00O = n("GetProviderServiceInput")
+var i3PYK = n("GetProviderServiceOutput")
+var ih5Ua = n("GetSchemaMappingInput")
+var iYnRE = n("GetSchemaMappingOutput")
+var iVSqw = n("ListIdMappingJobsInput")
+var iXzU4 = n("ListIdMappingJobsOutput")
+var ioYKl = n("ListIdMappingWorkflowsInput")
+var ii8Ns = n("ListIdMappingWorkflowsOutput")
+var i1yn8 = n("ListIdNamespacesInput")
+var iUs6A = n("ListIdNamespacesOutput")
+var ifWq4 = n("ListMatchingJobsInput")
+var iAoDs = n("ListMatchingJobsOutput")
+var iGQWt = n("ListMatchingWorkflowsInput")
+var i8JXC = n("ListMatchingWorkflowsOutput")
+var ij4NB = n("ListProviderServicesInput")
+var ii0t8 = n("ListProviderServicesOutput")
+var iw0ks = n("ListSchemaMappingsInput")
+var i3ufL = n("ListSchemaMappingsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iNbmB = n("PutPolicyInput")
+var iYndF = n("PutPolicyOutput")
+var ixiFC = n("StartIdMappingJobInput")
+var i1psX = n("StartIdMappingJobOutput")
+var iMSX2 = n("StartMatchingJobInput")
+var iNM2I = n("StartMatchingJobOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var io3Ji = n("UpdateIdMappingWorkflowInput")
+var ioPdT = n("UpdateIdMappingWorkflowOutput")
+var i7lf6 = n("UpdateIdNamespaceInput")
+var i1Non = n("UpdateIdNamespaceOutput")
+var iFWHB = n("UpdateMatchingWorkflowInput")
+var iso2U = n("UpdateMatchingWorkflowOutput")
+var i5B72 = n("UpdateSchemaMappingInput")
+var iAGJY = n("UpdateSchemaMappingOutput")
+var pUnit = p("Unit")
+var pString = p("String")
+var pInteger = p("Integer")
+var pTimestamp = p("Timestamp")
+var pBoolean = p("Boolean")
+var pDocument = p("Document")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/policies/{arn}/{statementId}",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/matchingworkflows/{workflowName}/uniqueids",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/idmappingworkflows",
-	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/idnamespaces",
+	URI:  "/idmappingworkflows",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/matchingworkflows",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/schemas",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/idmappingworkflows/{workflowName}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/idnamespaces/{idNamespaceName}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/matchingworkflows/{workflowName}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/policies/{arn}/{statementId}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/schemas/{schemaName}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/matchingworkflows/{workflowName}/generateMatches",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/idmappingworkflows/{workflowName}/jobs/{jobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/idmappingworkflows/{workflowName}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/idnamespaces/{idNamespaceName}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/matchingworkflows/{workflowName}/matches",
-	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/matchingworkflows/{workflowName}/jobs/{jobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/matchingworkflows/{workflowName}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/policies/{arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/providerservices/{providerName}/{providerServiceName}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/schemas/{schemaName}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/idmappingworkflows/{workflowName}/jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/idmappingworkflows",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/idnamespaces",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/matchingworkflows/{workflowName}/jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/matchingworkflows",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/providerservices",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/schemas",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/policies/{arn}",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/idmappingworkflows/{workflowName}/jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/matchingworkflows/{workflowName}/jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/idmappingworkflows/{workflowName}",
 	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/idnamespaces/{idNamespaceName}",
 	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/matchingworkflows/{workflowName}",
 	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/policies/{arn}/{statementId}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/schemas/{schemaName}",
 	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "inputSource"}}, DirectMask: 0x80}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "uniqueIds"}}, DirectMask: 0x80}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "providerName"}}, DirectMask: 0x10}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/matchingworkflows/{workflowName}/generateMatches",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/idmappingworkflows/{workflowName}/jobs/{jobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/idmappingworkflows/{workflowName}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/idnamespaces/{idNamespaceName}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/matchingworkflows/{workflowName}/matches",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/matchingworkflows/{workflowName}/jobs/{jobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/matchingworkflows/{workflowName}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/policies/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/providerservices/{providerName}/{providerServiceName}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/schemas/{schemaName}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/idmappingworkflows/{workflowName}/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/idmappingworkflows",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/idnamespaces",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/matchingworkflows/{workflowName}/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/matchingworkflows",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/providerservices",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/schemas",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/policies/{arn}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/idmappingworkflows/{workflowName}/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/matchingworkflows/{workflowName}/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/idmappingworkflows/{workflowName}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/idnamespaces/{idNamespaceName}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/matchingworkflows/{workflowName}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/schemas/{schemaName}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "inputSource"}}, DirectMask: 0x80}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "uniqueIds"}}, DirectMask: 0x80}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "providerName"}}, DirectMask: 0x10}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAttributeMatchingModel = smithy.SchemaMembers{List: []*smithy.Schema{&sAttributeMatchingModel_ONE_TO_ONE, &sAttributeMatchingModel_MANY_TO_MANY}}
-var m_AwsAccountIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AwsAccountIdList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mCustomerProfilesIntegrationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomerProfilesIntegrationConfig_domainArn, &sCustomerProfilesIntegrationConfig_objectTypeArn}}
-var mDeletedUniqueId = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletedUniqueId_uniqueId}}
-var m_DeletedUniqueIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeletedUniqueIdList_member}}
-var mDeleteUniqueIdError = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteUniqueIdError_uniqueId, &sDeleteUniqueIdError_errorType}}
-var m_DeleteUniqueIdErrorsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeleteUniqueIdErrorsList_member}}
-var mDeleteUniqueIdErrorType = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteUniqueIdErrorType_SERVICE_ERROR, &sDeleteUniqueIdErrorType_VALIDATION_ERROR}}
-var mDeleteUniqueIdStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteUniqueIdStatus_COMPLETED, &sDeleteUniqueIdStatus_ACCEPTED}}
-var m_DisconnectedUniqueIdsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DisconnectedUniqueIdsList_member}}
-var mErrorDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorDetails_errorMessage}}
-var mExceedsLimitException = smithy.SchemaMembers{List: []*smithy.Schema{&sExceedsLimitException_message, &sExceedsLimitException_quotaName, &sExceedsLimitException_quotaValue}}
-var mFailedRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sFailedRecord_inputSourceARN, &sFailedRecord_uniqueId, &sFailedRecord_errorMessage}}
-var m_FailedRecordsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FailedRecordsList_member}}
-var mIdMappingIncrementalRunConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sIdMappingIncrementalRunConfig_incrementalRunType}}
-var mIdMappingIncrementalRunType = smithy.SchemaMembers{List: []*smithy.Schema{&sIdMappingIncrementalRunType_ON_DEMAND}}
-var mIdMappingJobMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&sIdMappingJobMetrics_inputRecords, &sIdMappingJobMetrics_totalRecordsProcessed, &sIdMappingJobMetrics_recordsNotProcessed, &sIdMappingJobMetrics_deleteRecordsProcessed, &sIdMappingJobMetrics_totalMappedRecords, &sIdMappingJobMetrics_totalMappedSourceRecords, &sIdMappingJobMetrics_totalMappedTargetRecords, &sIdMappingJobMetrics_uniqueRecordsLoaded, &sIdMappingJobMetrics_newMappedRecords, &sIdMappingJobMetrics_newMappedSourceRecords, &sIdMappingJobMetrics_newMappedTargetRecords, &sIdMappingJobMetrics_newUniqueRecordsLoaded, &sIdMappingJobMetrics_mappedRecordsRemoved, &sIdMappingJobMetrics_mappedSourceRecordsRemoved, &sIdMappingJobMetrics_mappedTargetRecordsRemoved}, Hash: &hIdMappingJobMetrics}
-var mIdMappingJobOutputSource = smithy.SchemaMembers{List: []*smithy.Schema{&sIdMappingJobOutputSource_roleArn, &sIdMappingJobOutputSource_outputS3Path, &sIdMappingJobOutputSource_KMSArn}}
-var m_IdMappingJobOutputSourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdMappingJobOutputSourceConfig_member}}
-var mIdMappingRuleBasedProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sIdMappingRuleBasedProperties_rules, &sIdMappingRuleBasedProperties_ruleDefinitionType, &sIdMappingRuleBasedProperties_attributeMatchingModel, &sIdMappingRuleBasedProperties_recordMatchingModel}}
-var mIdMappingTechniques = smithy.SchemaMembers{List: []*smithy.Schema{&sIdMappingTechniques_idMappingType, &sIdMappingTechniques_ruleBasedProperties, &sIdMappingTechniques_providerProperties}}
-var mIdMappingType = smithy.SchemaMembers{List: []*smithy.Schema{&sIdMappingType_PROVIDER, &sIdMappingType_RULE_BASED}}
-var mIdMappingWorkflowInputSource = smithy.SchemaMembers{List: []*smithy.Schema{&sIdMappingWorkflowInputSource_inputSourceARN, &sIdMappingWorkflowInputSource_schemaName, &sIdMappingWorkflowInputSource_type}}
-var m_IdMappingWorkflowInputSourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdMappingWorkflowInputSourceConfig_member}}
-var m_IdMappingWorkflowList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdMappingWorkflowList_member}}
-var mIdMappingWorkflowOutputSource = smithy.SchemaMembers{List: []*smithy.Schema{&sIdMappingWorkflowOutputSource_KMSArn, &sIdMappingWorkflowOutputSource_outputS3Path}}
-var m_IdMappingWorkflowOutputSourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdMappingWorkflowOutputSourceConfig_member}}
-var mIdMappingWorkflowRuleDefinitionType = smithy.SchemaMembers{List: []*smithy.Schema{&sIdMappingWorkflowRuleDefinitionType_SOURCE, &sIdMappingWorkflowRuleDefinitionType_TARGET}}
-var m_IdMappingWorkflowRuleDefinitionTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdMappingWorkflowRuleDefinitionTypeList_member}}
-var mIdMappingWorkflowSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sIdMappingWorkflowSummary_workflowName, &sIdMappingWorkflowSummary_workflowArn, &sIdMappingWorkflowSummary_createdAt, &sIdMappingWorkflowSummary_updatedAt}}
-var mIdNamespaceIdMappingWorkflowMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sIdNamespaceIdMappingWorkflowMetadata_idMappingType}}
-var m_IdNamespaceIdMappingWorkflowMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdNamespaceIdMappingWorkflowMetadataList_member}}
-var mIdNamespaceIdMappingWorkflowProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sIdNamespaceIdMappingWorkflowProperties_idMappingType, &sIdNamespaceIdMappingWorkflowProperties_ruleBasedProperties, &sIdNamespaceIdMappingWorkflowProperties_providerProperties}}
-var m_IdNamespaceIdMappingWorkflowPropertiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdNamespaceIdMappingWorkflowPropertiesList_member}}
-var mIdNamespaceInputSource = smithy.SchemaMembers{List: []*smithy.Schema{&sIdNamespaceInputSource_inputSourceARN, &sIdNamespaceInputSource_schemaName}}
-var m_IdNamespaceInputSourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdNamespaceInputSourceConfig_member}}
-var m_IdNamespaceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdNamespaceList_member}}
-var mIdNamespaceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sIdNamespaceSummary_idNamespaceName, &sIdNamespaceSummary_idNamespaceArn, &sIdNamespaceSummary_description, &sIdNamespaceSummary_idMappingWorkflowProperties, &sIdNamespaceSummary_type, &sIdNamespaceSummary_createdAt, &sIdNamespaceSummary_updatedAt}}
-var mIdNamespaceType = smithy.SchemaMembers{List: []*smithy.Schema{&sIdNamespaceType_SOURCE, &sIdNamespaceType_TARGET}}
-var mIncrementalRunConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sIncrementalRunConfig_incrementalRunType}}
-var mIncrementalRunType = smithy.SchemaMembers{List: []*smithy.Schema{&sIncrementalRunType_IMMEDIATE}}
-var mInputSource = smithy.SchemaMembers{List: []*smithy.Schema{&sInputSource_inputSourceARN, &sInputSource_schemaName, &sInputSource_applyNormalization}}
-var m_InputSourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&s_InputSourceConfig_member}}
-var mIntermediateSourceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIntermediateSourceConfiguration_intermediateS3Path}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var m_JobList = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobList_member}}
-var mJobMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&sJobMetrics_inputRecords, &sJobMetrics_totalRecordsProcessed, &sJobMetrics_recordsNotProcessed, &sJobMetrics_deleteRecordsProcessed, &sJobMetrics_matchIDs}}
-var mJobOutputSource = smithy.SchemaMembers{List: []*smithy.Schema{&sJobOutputSource_roleArn, &sJobOutputSource_outputS3Path, &sJobOutputSource_KMSArn}}
-var m_JobOutputSourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobOutputSourceConfig_member}}
-var mJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sJobStatus_RUNNING, &sJobStatus_SUCCEEDED, &sJobStatus_FAILED, &sJobStatus_QUEUED}}
-var mJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sJobSummary_jobId, &sJobSummary_status, &sJobSummary_startTime, &sJobSummary_endTime}}
-var mJobType = smithy.SchemaMembers{List: []*smithy.Schema{&sJobType_BATCH, &sJobType_INCREMENTAL, &sJobType_DELETE_ONLY}}
-var mMatchedRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sMatchedRecord_inputSourceARN, &sMatchedRecord_recordId}}
-var m_MatchedRecordsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatchedRecordsList_member}}
-var mMatchGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sMatchGroup_records, &sMatchGroup_matchId, &sMatchGroup_matchRule}}
-var m_MatchGroupsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatchGroupsList_member}}
-var mMatchingConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sMatchingConfig_enableTransitiveMatching}}
-var m_MatchingKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatchingKeys_member}}
-var m_MatchingWorkflowList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatchingWorkflowList_member}}
-var mMatchingWorkflowSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMatchingWorkflowSummary_workflowName, &sMatchingWorkflowSummary_workflowArn, &sMatchingWorkflowSummary_createdAt, &sMatchingWorkflowSummary_updatedAt, &sMatchingWorkflowSummary_resolutionType}}
-var mMatchPurpose = smithy.SchemaMembers{List: []*smithy.Schema{&sMatchPurpose_IDENTIFIER_GENERATION, &sMatchPurpose_INDEXING}}
-var mNamespaceProviderProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sNamespaceProviderProperties_providerServiceArn, &sNamespaceProviderProperties_providerConfiguration}}
-var mNamespaceRuleBasedProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sNamespaceRuleBasedProperties_rules, &sNamespaceRuleBasedProperties_ruleDefinitionTypes, &sNamespaceRuleBasedProperties_attributeMatchingModel, &sNamespaceRuleBasedProperties_recordMatchingModels}}
-var mOutputAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputAttribute_name, &sOutputAttribute_hashed}}
-var m_OutputAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_OutputAttributes_member}}
-var mOutputSource = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputSource_KMSArn, &sOutputSource_outputS3Path, &sOutputSource_output, &sOutputSource_applyNormalization, &sOutputSource_customerProfilesIntegrationConfig}}
-var m_OutputSourceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&s_OutputSourceConfig_member}}
-var mProcessingType = smithy.SchemaMembers{List: []*smithy.Schema{&sProcessingType_CONSISTENT, &sProcessingType_EVENTUAL, &sProcessingType_EVENTUAL_NO_LOOKUP}}
-var mProviderComponentSchema = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderComponentSchema_schemas, &sProviderComponentSchema_providerSchemaAttributes}}
-var mProviderEndpointConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderEndpointConfiguration_marketplaceConfiguration}}
-var mProviderIdNameSpaceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderIdNameSpaceConfiguration_description, &sProviderIdNameSpaceConfiguration_providerTargetConfigurationDefinition, &sProviderIdNameSpaceConfiguration_providerSourceConfigurationDefinition}}
-var mProviderIntermediateDataAccessConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderIntermediateDataAccessConfiguration_awsAccountIds, &sProviderIntermediateDataAccessConfiguration_requiredBucketActions}}
-var mProviderMarketplaceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderMarketplaceConfiguration_dataSetId, &sProviderMarketplaceConfiguration_revisionId, &sProviderMarketplaceConfiguration_assetId, &sProviderMarketplaceConfiguration_listingId}}
-var mProviderProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderProperties_providerServiceArn, &sProviderProperties_providerConfiguration, &sProviderProperties_intermediateSourceConfiguration}}
-var mProviderSchemaAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderSchemaAttribute_fieldName, &sProviderSchemaAttribute_type, &sProviderSchemaAttribute_subType, &sProviderSchemaAttribute_hashing}}
-var m_ProviderSchemaAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProviderSchemaAttributes_member}}
-var m_ProviderServiceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProviderServiceList_member}}
-var mProviderServiceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderServiceSummary_providerServiceArn, &sProviderServiceSummary_providerName, &sProviderServiceSummary_providerServiceDisplayName, &sProviderServiceSummary_providerServiceName, &sProviderServiceSummary_providerServiceType}}
-var mRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sRecord_inputSourceARN, &sRecord_uniqueId, &sRecord_recordAttributeMap}}
-var m_RecordAttributeMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecordAttributeMap_key, &s_RecordAttributeMap_value}}
-var m_RecordAttributeMapString255 = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecordAttributeMapString255_key, &s_RecordAttributeMapString255_value}}
-var m_RecordList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecordList_member}}
-var mRecordMatchingModel = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordMatchingModel_ONE_SOURCE_TO_ONE_TARGET, &sRecordMatchingModel_MANY_SOURCE_TO_ONE_TARGET}}
-var m_RecordMatchingModelList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecordMatchingModelList_member}}
-var m_RequiredBucketActionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RequiredBucketActionsList_member}}
-var mResolutionTechniques = smithy.SchemaMembers{List: []*smithy.Schema{&sResolutionTechniques_resolutionType, &sResolutionTechniques_ruleBasedProperties, &sResolutionTechniques_ruleConditionProperties, &sResolutionTechniques_enableRealTimeMatching, &sResolutionTechniques_providerProperties}}
-var mResolutionType = smithy.SchemaMembers{List: []*smithy.Schema{&sResolutionType_RULE_MATCHING, &sResolutionType_ML_MATCHING, &sResolutionType_PROVIDER}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mRule = smithy.SchemaMembers{List: []*smithy.Schema{&sRule_ruleName, &sRule_matchingKeys}}
-var mRuleBasedProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleBasedProperties_rules, &sRuleBasedProperties_attributeMatchingModel, &sRuleBasedProperties_matchPurpose}}
-var mRuleCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleCondition_ruleName, &sRuleCondition_condition}}
-var m_RuleConditionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleConditionList_member}}
-var mRuleConditionProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleConditionProperties_rules, &sRuleConditionProperties_matchingConfig}}
-var m_RuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleList_member}}
-var mSchemaAttributeType = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaAttributeType_NAME, &sSchemaAttributeType_NAME_FIRST, &sSchemaAttributeType_NAME_MIDDLE, &sSchemaAttributeType_NAME_LAST, &sSchemaAttributeType_ADDRESS, &sSchemaAttributeType_ADDRESS_STREET1, &sSchemaAttributeType_ADDRESS_STREET2, &sSchemaAttributeType_ADDRESS_STREET3, &sSchemaAttributeType_ADDRESS_CITY, &sSchemaAttributeType_ADDRESS_STATE, &sSchemaAttributeType_ADDRESS_COUNTRY, &sSchemaAttributeType_ADDRESS_POSTALCODE, &sSchemaAttributeType_PHONE, &sSchemaAttributeType_PHONE_NUMBER, &sSchemaAttributeType_PHONE_COUNTRYCODE, &sSchemaAttributeType_EMAIL_ADDRESS, &sSchemaAttributeType_UNIQUE_ID, &sSchemaAttributeType_DATE, &sSchemaAttributeType_STRING, &sSchemaAttributeType_PROVIDER_ID, &sSchemaAttributeType_IPV4, &sSchemaAttributeType_IPV6, &sSchemaAttributeType_MAID}, Hash: &hSchemaAttributeType}
-var mSchemaInputAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaInputAttribute_fieldName, &sSchemaInputAttribute_type, &sSchemaInputAttribute_groupName, &sSchemaInputAttribute_matchKey, &sSchemaInputAttribute_subType, &sSchemaInputAttribute_hashed}}
-var m_SchemaInputAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_SchemaInputAttributes_member}}
-var m_SchemaList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SchemaList_member}}
-var m_SchemaMappingList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SchemaMappingList_member}}
-var mSchemaMappingSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSchemaMappingSummary_schemaName, &sSchemaMappingSummary_schemaArn, &sSchemaMappingSummary_createdAt, &sSchemaMappingSummary_updatedAt, &sSchemaMappingSummary_hasWorkflows}}
-var m_Schemas = smithy.SchemaMembers{List: []*smithy.Schema{&s_Schemas_member}}
-var mServiceType = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceType_ASSIGNMENT, &sServiceType_ID_MAPPING}}
-var m_StatementActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StatementActionList_member}}
-var mStatementEffect = smithy.SchemaMembers{List: []*smithy.Schema{&sStatementEffect_Allow, &sStatementEffect_Deny}}
-var m_StatementPrincipalList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StatementPrincipalList_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var m_UniqueIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UniqueIdList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mAddPolicyStatementInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddPolicyStatementInput_arn, &sAddPolicyStatementInput_statementId, &sAddPolicyStatementInput_effect, &sAddPolicyStatementInput_action, &sAddPolicyStatementInput_principal, &sAddPolicyStatementInput_condition}}
-var mAddPolicyStatementOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddPolicyStatementOutput_arn, &sAddPolicyStatementOutput_token, &sAddPolicyStatementOutput_policy}}
-var mBatchDeleteUniqueIdInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteUniqueIdInput_workflowName, &sBatchDeleteUniqueIdInput_inputSource, &sBatchDeleteUniqueIdInput_uniqueIds}}
-var mBatchDeleteUniqueIdOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteUniqueIdOutput_status, &sBatchDeleteUniqueIdOutput_errors, &sBatchDeleteUniqueIdOutput_deleted, &sBatchDeleteUniqueIdOutput_disconnectedUniqueIds}}
-var mCreateIdMappingWorkflowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIdMappingWorkflowInput_workflowName, &sCreateIdMappingWorkflowInput_description, &sCreateIdMappingWorkflowInput_inputSourceConfig, &sCreateIdMappingWorkflowInput_outputSourceConfig, &sCreateIdMappingWorkflowInput_idMappingTechniques, &sCreateIdMappingWorkflowInput_incrementalRunConfig, &sCreateIdMappingWorkflowInput_roleArn, &sCreateIdMappingWorkflowInput_tags}}
-var mCreateIdMappingWorkflowOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIdMappingWorkflowOutput_workflowName, &sCreateIdMappingWorkflowOutput_workflowArn, &sCreateIdMappingWorkflowOutput_description, &sCreateIdMappingWorkflowOutput_inputSourceConfig, &sCreateIdMappingWorkflowOutput_outputSourceConfig, &sCreateIdMappingWorkflowOutput_idMappingTechniques, &sCreateIdMappingWorkflowOutput_incrementalRunConfig, &sCreateIdMappingWorkflowOutput_roleArn}}
-var mCreateIdNamespaceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIdNamespaceInput_idNamespaceName, &sCreateIdNamespaceInput_description, &sCreateIdNamespaceInput_inputSourceConfig, &sCreateIdNamespaceInput_idMappingWorkflowProperties, &sCreateIdNamespaceInput_type, &sCreateIdNamespaceInput_roleArn, &sCreateIdNamespaceInput_tags}}
-var mCreateIdNamespaceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIdNamespaceOutput_idNamespaceName, &sCreateIdNamespaceOutput_idNamespaceArn, &sCreateIdNamespaceOutput_description, &sCreateIdNamespaceOutput_inputSourceConfig, &sCreateIdNamespaceOutput_idMappingWorkflowProperties, &sCreateIdNamespaceOutput_type, &sCreateIdNamespaceOutput_roleArn, &sCreateIdNamespaceOutput_createdAt, &sCreateIdNamespaceOutput_updatedAt, &sCreateIdNamespaceOutput_tags}, Hash: &hCreateIdNamespaceOutput}
-var mCreateMatchingWorkflowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMatchingWorkflowInput_workflowName, &sCreateMatchingWorkflowInput_description, &sCreateMatchingWorkflowInput_inputSourceConfig, &sCreateMatchingWorkflowInput_outputSourceConfig, &sCreateMatchingWorkflowInput_resolutionTechniques, &sCreateMatchingWorkflowInput_incrementalRunConfig, &sCreateMatchingWorkflowInput_roleArn, &sCreateMatchingWorkflowInput_tags}}
-var mCreateMatchingWorkflowOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMatchingWorkflowOutput_workflowName, &sCreateMatchingWorkflowOutput_workflowArn, &sCreateMatchingWorkflowOutput_description, &sCreateMatchingWorkflowOutput_inputSourceConfig, &sCreateMatchingWorkflowOutput_outputSourceConfig, &sCreateMatchingWorkflowOutput_resolutionTechniques, &sCreateMatchingWorkflowOutput_incrementalRunConfig, &sCreateMatchingWorkflowOutput_roleArn}}
-var mCreateSchemaMappingInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSchemaMappingInput_schemaName, &sCreateSchemaMappingInput_description, &sCreateSchemaMappingInput_mappedInputFields, &sCreateSchemaMappingInput_tags}}
-var mCreateSchemaMappingOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSchemaMappingOutput_schemaName, &sCreateSchemaMappingOutput_schemaArn, &sCreateSchemaMappingOutput_description, &sCreateSchemaMappingOutput_mappedInputFields}}
-var mDeleteIdMappingWorkflowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIdMappingWorkflowInput_workflowName}}
-var mDeleteIdMappingWorkflowOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIdMappingWorkflowOutput_message}}
-var mDeleteIdNamespaceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIdNamespaceInput_idNamespaceName}}
-var mDeleteIdNamespaceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIdNamespaceOutput_message}}
-var mDeleteMatchingWorkflowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMatchingWorkflowInput_workflowName}}
-var mDeleteMatchingWorkflowOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMatchingWorkflowOutput_message}}
-var mDeletePolicyStatementInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePolicyStatementInput_arn, &sDeletePolicyStatementInput_statementId}}
-var mDeletePolicyStatementOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePolicyStatementOutput_arn, &sDeletePolicyStatementOutput_token, &sDeletePolicyStatementOutput_policy}}
-var mDeleteSchemaMappingInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSchemaMappingInput_schemaName}}
-var mDeleteSchemaMappingOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSchemaMappingOutput_message}}
-var mGenerateMatchIdInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateMatchIdInput_workflowName, &sGenerateMatchIdInput_records, &sGenerateMatchIdInput_processingType}}
-var mGenerateMatchIdOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateMatchIdOutput_matchGroups, &sGenerateMatchIdOutput_failedRecords}}
-var mGetIdMappingJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIdMappingJobInput_workflowName, &sGetIdMappingJobInput_jobId}}
-var mGetIdMappingJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIdMappingJobOutput_jobId, &sGetIdMappingJobOutput_status, &sGetIdMappingJobOutput_startTime, &sGetIdMappingJobOutput_endTime, &sGetIdMappingJobOutput_metrics, &sGetIdMappingJobOutput_errorDetails, &sGetIdMappingJobOutput_outputSourceConfig, &sGetIdMappingJobOutput_jobType}}
-var mGetIdMappingWorkflowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIdMappingWorkflowInput_workflowName}}
-var mGetIdMappingWorkflowOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIdMappingWorkflowOutput_workflowName, &sGetIdMappingWorkflowOutput_workflowArn, &sGetIdMappingWorkflowOutput_description, &sGetIdMappingWorkflowOutput_inputSourceConfig, &sGetIdMappingWorkflowOutput_outputSourceConfig, &sGetIdMappingWorkflowOutput_idMappingTechniques, &sGetIdMappingWorkflowOutput_createdAt, &sGetIdMappingWorkflowOutput_updatedAt, &sGetIdMappingWorkflowOutput_incrementalRunConfig, &sGetIdMappingWorkflowOutput_roleArn, &sGetIdMappingWorkflowOutput_tags}, Hash: &hGetIdMappingWorkflowOutput}
-var mGetIdNamespaceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIdNamespaceInput_idNamespaceName}}
-var mGetIdNamespaceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIdNamespaceOutput_idNamespaceName, &sGetIdNamespaceOutput_idNamespaceArn, &sGetIdNamespaceOutput_description, &sGetIdNamespaceOutput_inputSourceConfig, &sGetIdNamespaceOutput_idMappingWorkflowProperties, &sGetIdNamespaceOutput_type, &sGetIdNamespaceOutput_roleArn, &sGetIdNamespaceOutput_createdAt, &sGetIdNamespaceOutput_updatedAt, &sGetIdNamespaceOutput_tags}, Hash: &hGetIdNamespaceOutput}
-var mGetMatchIdInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMatchIdInput_workflowName, &sGetMatchIdInput_record, &sGetMatchIdInput_applyNormalization}}
-var mGetMatchIdOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMatchIdOutput_matchId, &sGetMatchIdOutput_matchRule}}
-var mGetMatchingJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMatchingJobInput_workflowName, &sGetMatchingJobInput_jobId}}
-var mGetMatchingJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMatchingJobOutput_jobId, &sGetMatchingJobOutput_status, &sGetMatchingJobOutput_startTime, &sGetMatchingJobOutput_endTime, &sGetMatchingJobOutput_metrics, &sGetMatchingJobOutput_errorDetails, &sGetMatchingJobOutput_outputSourceConfig}}
-var mGetMatchingWorkflowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMatchingWorkflowInput_workflowName}}
-var mGetMatchingWorkflowOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMatchingWorkflowOutput_workflowName, &sGetMatchingWorkflowOutput_workflowArn, &sGetMatchingWorkflowOutput_description, &sGetMatchingWorkflowOutput_inputSourceConfig, &sGetMatchingWorkflowOutput_outputSourceConfig, &sGetMatchingWorkflowOutput_resolutionTechniques, &sGetMatchingWorkflowOutput_createdAt, &sGetMatchingWorkflowOutput_updatedAt, &sGetMatchingWorkflowOutput_incrementalRunConfig, &sGetMatchingWorkflowOutput_roleArn, &sGetMatchingWorkflowOutput_tags}, Hash: &hGetMatchingWorkflowOutput}
-var mGetPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPolicyInput_arn}}
-var mGetPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPolicyOutput_arn, &sGetPolicyOutput_token, &sGetPolicyOutput_policy}}
-var mGetProviderServiceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProviderServiceInput_providerName, &sGetProviderServiceInput_providerServiceName}}
-var mGetProviderServiceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProviderServiceOutput_providerName, &sGetProviderServiceOutput_providerServiceName, &sGetProviderServiceOutput_providerServiceDisplayName, &sGetProviderServiceOutput_providerServiceType, &sGetProviderServiceOutput_providerServiceArn, &sGetProviderServiceOutput_providerConfigurationDefinition, &sGetProviderServiceOutput_providerIdNameSpaceConfiguration, &sGetProviderServiceOutput_providerJobConfiguration, &sGetProviderServiceOutput_providerEndpointConfiguration, &sGetProviderServiceOutput_anonymizedOutput, &sGetProviderServiceOutput_providerEntityOutputDefinition, &sGetProviderServiceOutput_providerIntermediateDataAccessConfiguration, &sGetProviderServiceOutput_providerComponentSchema}, Hash: &hGetProviderServiceOutput}
-var mGetSchemaMappingInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSchemaMappingInput_schemaName}}
-var mGetSchemaMappingOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSchemaMappingOutput_schemaName, &sGetSchemaMappingOutput_schemaArn, &sGetSchemaMappingOutput_description, &sGetSchemaMappingOutput_mappedInputFields, &sGetSchemaMappingOutput_createdAt, &sGetSchemaMappingOutput_updatedAt, &sGetSchemaMappingOutput_tags, &sGetSchemaMappingOutput_hasWorkflows}}
-var mListIdMappingJobsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListIdMappingJobsInput_workflowName, &sListIdMappingJobsInput_nextToken, &sListIdMappingJobsInput_maxResults}}
-var mListIdMappingJobsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListIdMappingJobsOutput_jobs, &sListIdMappingJobsOutput_nextToken}}
-var mListIdMappingWorkflowsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListIdMappingWorkflowsInput_nextToken, &sListIdMappingWorkflowsInput_maxResults}}
-var mListIdMappingWorkflowsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListIdMappingWorkflowsOutput_workflowSummaries, &sListIdMappingWorkflowsOutput_nextToken}}
-var mListIdNamespacesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListIdNamespacesInput_nextToken, &sListIdNamespacesInput_maxResults}}
-var mListIdNamespacesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListIdNamespacesOutput_idNamespaceSummaries, &sListIdNamespacesOutput_nextToken}}
-var mListMatchingJobsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMatchingJobsInput_workflowName, &sListMatchingJobsInput_nextToken, &sListMatchingJobsInput_maxResults}}
-var mListMatchingJobsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMatchingJobsOutput_jobs, &sListMatchingJobsOutput_nextToken}}
-var mListMatchingWorkflowsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMatchingWorkflowsInput_nextToken, &sListMatchingWorkflowsInput_maxResults}}
-var mListMatchingWorkflowsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMatchingWorkflowsOutput_workflowSummaries, &sListMatchingWorkflowsOutput_nextToken}}
-var mListProviderServicesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListProviderServicesInput_nextToken, &sListProviderServicesInput_maxResults, &sListProviderServicesInput_providerName}}
-var mListProviderServicesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListProviderServicesOutput_providerServiceSummaries, &sListProviderServicesOutput_nextToken}}
-var mListSchemaMappingsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSchemaMappingsInput_nextToken, &sListSchemaMappingsInput_maxResults}}
-var mListSchemaMappingsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSchemaMappingsOutput_schemaList, &sListSchemaMappingsOutput_nextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
-var mPutPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutPolicyInput_arn, &sPutPolicyInput_token, &sPutPolicyInput_policy}}
-var mPutPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutPolicyOutput_arn, &sPutPolicyOutput_token, &sPutPolicyOutput_policy}}
-var mStartIdMappingJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartIdMappingJobInput_workflowName, &sStartIdMappingJobInput_outputSourceConfig, &sStartIdMappingJobInput_jobType}}
-var mStartIdMappingJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartIdMappingJobOutput_jobId, &sStartIdMappingJobOutput_outputSourceConfig, &sStartIdMappingJobOutput_jobType}}
-var mStartMatchingJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMatchingJobInput_workflowName}}
-var mStartMatchingJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMatchingJobOutput_jobId}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
-var mUpdateIdMappingWorkflowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIdMappingWorkflowInput_workflowName, &sUpdateIdMappingWorkflowInput_description, &sUpdateIdMappingWorkflowInput_inputSourceConfig, &sUpdateIdMappingWorkflowInput_outputSourceConfig, &sUpdateIdMappingWorkflowInput_idMappingTechniques, &sUpdateIdMappingWorkflowInput_incrementalRunConfig, &sUpdateIdMappingWorkflowInput_roleArn}}
-var mUpdateIdMappingWorkflowOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIdMappingWorkflowOutput_workflowName, &sUpdateIdMappingWorkflowOutput_workflowArn, &sUpdateIdMappingWorkflowOutput_description, &sUpdateIdMappingWorkflowOutput_inputSourceConfig, &sUpdateIdMappingWorkflowOutput_outputSourceConfig, &sUpdateIdMappingWorkflowOutput_idMappingTechniques, &sUpdateIdMappingWorkflowOutput_incrementalRunConfig, &sUpdateIdMappingWorkflowOutput_roleArn}}
-var mUpdateIdNamespaceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIdNamespaceInput_idNamespaceName, &sUpdateIdNamespaceInput_description, &sUpdateIdNamespaceInput_inputSourceConfig, &sUpdateIdNamespaceInput_idMappingWorkflowProperties, &sUpdateIdNamespaceInput_roleArn}}
-var mUpdateIdNamespaceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIdNamespaceOutput_idNamespaceName, &sUpdateIdNamespaceOutput_idNamespaceArn, &sUpdateIdNamespaceOutput_description, &sUpdateIdNamespaceOutput_inputSourceConfig, &sUpdateIdNamespaceOutput_idMappingWorkflowProperties, &sUpdateIdNamespaceOutput_type, &sUpdateIdNamespaceOutput_roleArn, &sUpdateIdNamespaceOutput_createdAt, &sUpdateIdNamespaceOutput_updatedAt}, Hash: &hUpdateIdNamespaceOutput}
-var mUpdateMatchingWorkflowInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMatchingWorkflowInput_workflowName, &sUpdateMatchingWorkflowInput_description, &sUpdateMatchingWorkflowInput_inputSourceConfig, &sUpdateMatchingWorkflowInput_outputSourceConfig, &sUpdateMatchingWorkflowInput_resolutionTechniques, &sUpdateMatchingWorkflowInput_incrementalRunConfig, &sUpdateMatchingWorkflowInput_roleArn}}
-var mUpdateMatchingWorkflowOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMatchingWorkflowOutput_workflowName, &sUpdateMatchingWorkflowOutput_description, &sUpdateMatchingWorkflowOutput_inputSourceConfig, &sUpdateMatchingWorkflowOutput_outputSourceConfig, &sUpdateMatchingWorkflowOutput_resolutionTechniques, &sUpdateMatchingWorkflowOutput_incrementalRunConfig, &sUpdateMatchingWorkflowOutput_roleArn}}
-var mUpdateSchemaMappingInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSchemaMappingInput_schemaName, &sUpdateSchemaMappingInput_description, &sUpdateSchemaMappingInput_mappedInputFields}}
-var mUpdateSchemaMappingOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSchemaMappingOutput_schemaName, &sUpdateSchemaMappingOutput_schemaArn, &sUpdateSchemaMappingOutput_description, &sUpdateSchemaMappingOutput_mappedInputFields}}
+var mrhKV = l(&seVOu)
+var mzsqH = l(&syZh6, &sPefr)
+var mfb6Q = l(&s79Ks)
+var mrXRE = l(&sXdI4)
+var m2jkZ = l(&sUHY0, &shihn)
+var mbcgA = l(&sNe8P)
+var mxQby = l(&sqFI3)
+var mLyYL = l(&sNeW2, &sxLQe)
+var mQgbr = l(&swxcN)
+var mRZvl = l(&s5WP2, &sSeIP)
+var mEfTK = l(&sWBdY, &sBDzo)
+var mFexC = l(&sSEXr)
+var m3WN5 = l(&s4Mwl)
+var mpI1G = l(&sJzn5, &sbpLp, &sNkrE)
+var muM7l = l(&s6wXH, &sNqMP, &sV2BP)
+var mkjTu = l(&sI8aw)
+var mG5w5 = l(&snjZU)
+var mpy2s = l(&s1xPX)
+var mALNH = lh(&hALNH, &scryR, &sue1v, &sdR8n, &seLCK, &szjcK, &s59Iq, &s8fUJ, &swc7t, &sn0pt, &suPt4, &sSzLt, &sBfoX, &sNxvd, &sAB4y, &sJrMq)
+var m8FOn = l(&saZ1K, &s0yHR, &s1YXa)
+var mztqt = l(&s0isf)
+var mKlTK = l(&sd8sW, &s4aZa, &shMa4, &schyB)
+var msPIs = l(&sGAU3, &swaJd, &s4EiV)
+var mmG4R = l(&sfNLn, &sYO0o)
+var mWnyd = l(&s16rv, &sKlh8, &s1Oye)
+var mnPCK = l(&sdfDX)
+var m4E2m = l(&syxrq)
+var mcXGQ = l(&sRphW, &sKRsg)
+var mailK = l(&sjYYu)
+var mcP2F = l(&sNsJw, &sKYhZ)
+var m8aDO = l(&schi5)
+var msbqc = l(&sckCh, &sc35j, &sEyEn, &sXqxQ)
+var mSuPf = l(&seYJY)
+var mId0d = l(&smrEF)
+var m597a = l(&sOecd, &sRErt, &sQHUQ)
+var mAyaW = l(&sFMcm)
+var myzOR = l(&sApuL, &snfpJ)
+var mGDx8 = l(&sBmS5)
+var mMzOq = l(&s5xnx)
+var mzITB = l(&sPEom, &sQb3M, &sj4WI, &sbJYx, &sX7gW, &sNrod, &sVYP6)
+var mR4OP = l(&sxrLr, &s9Crq)
+var mMjD8 = l(&sIfZl)
+var m9PQa = l(&sAXHj)
+var mRytI = l(&se000, &smZTX, &sD9jm)
+var mewXa = l(&suqZe)
+var mUZlH = l(&s8myh)
+var mw1MU = l(&sFXmQ)
+var mADT9 = l(&sE5fw)
+var mtfwf = l(&stSUq, &s3mNI, &swKoj, &sCJ5H, &sCkAo)
+var mgYgh = l(&spPXS, &sj0yX, &scGqE)
+var mHzqN = l(&syNER)
+var muDlJ = l(&sByrN, &sDqPS, &sVHJ7, &slXgu)
+var md2x4 = l(&s6Ev1, &s6ZDF, &sJ1mx, &sxIlx)
+var m1YPv = l(&sGRbT, &sID9S, &sRXLU)
+var mDRWH = l(&siz27, &spVIn)
+var mUjeQ = l(&sklVi)
+var mXUSd = l(&szzNE, &sVl70, &sQf1E)
+var mA3O5 = l(&s9zDY)
+var mXx0E = l(&sCCe1)
+var mwsLl = l(&sDDII)
+var mnPP4 = l(&seuM0)
+var mufkL = l(&sjhu5, &sK4v9, &sbvZi, &smdlm, &sOwIq)
+var mUfb8 = l(&sKWd2, &sSJJ3)
+var mgMHt = l(&sU7vh, &svCZH)
+var milnR = l(&sxxXR, &sgSen, &sntI0, &s9uFY)
+var m6KMa = l(&sbf5Y, &sgKBq)
+var mXqkH = l(&sG81U)
+var mUfIU = l(&sDNOx, &sWQTP, &sIZoJ, &sHxWj, &s451K)
+var mpZCT = l(&s6A9k)
+var mbZP5 = l(&sXM5E, &sfwdC, &sW6i7)
+var mQZYQ = l(&s4UrG, &sxtwr)
+var ms53N = l(&sUm4n)
+var mwSGv = l(&sGKQZ, &soWnb, &sO8nO)
+var mgXPe = l(&sKNZH, &sS3eP)
+var mjPb7 = l(&sMgrl, &sm5id, &sBPTV, &sErvu)
+var m7z4I = l(&spj1i, &sx2X3, &sgTbN)
+var m44t4 = l(&sIKEo, &scNpl, &sbwqs, &sL3hl)
+var mErja = l(&s2GBI)
+var mB3oB = l(&sAE8C)
+var m2Yz8 = l(&sGaFr, &shDX8, &sM3TC, &sTqg9, &s1FOM)
+var m9XKP = l(&ss9S0, &sjYvm, &sWibl)
+var mgapz = l(&szzsq, &sqQMO)
+var mlT6A = l(&sB49Y, &sKCUy)
+var mxGZd = l(&sTb3M)
+var muWGg = l(&sWHfk, &sTWf7)
+var m4F90 = l(&s6ePr)
+var mQvYc = l(&sxVSD)
+var m04U7 = l(&sJ4nK, &sY5li, &sbfMi, &sT8I6, &sWmMj)
+var mmwRX = l(&sssGY, &sNPv5, &srb44)
+var mvunP = l(&szfzD)
+var mBU3s = l(&sArO6, &sflD3)
+var mbMHJ = l(&svCHH, &sHDRM, &sB9rw)
+var mVWnV = l(&sr0PX, &srhOg)
+var mzKrK = l(&shf8Q)
+var m2sQ5 = l(&sjCkz, &scduj)
+var mak75 = l(&sQnRI)
+var mzBR9 = lh(&hzBR9, &sNQoP, &snYmR, &sVoGA, &sLldw, &sbCYQ, &sQpu6, &s8fra, &sfEbq, &shiUe, &sKlxd, &sfy4U, &s9Zme, &sdrzv, &st7dM, &s8wBb, &sP4Af, &slYeU, &skbiN, &sficu, &svpFu, &so79z, &shUaG, &sGq4B)
+var mgypD = l(&sYTxx, &sawrl, &sZtX7, &sRPks, &sdNzz, &s8qrO)
+var mmFk3 = l(&sKLpx)
+var mvQmH = l(&s2ZsO)
+var m6Udf = l(&s4XJJ)
+var m0VQd = l(&sD2kx, &sGkjv, &sEd8z, &sVwkG, &s0Css)
+var mUvDp = l(&sevdO)
+var mOddX = l(&sJoVr, &s0Azv)
+var mSRjD = l(&sBwsM)
+var mokWH = l(&sA7HB, &sWwFx)
+var mEynN = l(&s7u0H)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b)
+var mequj = l(&sIji7)
+var mOfYK = l(&sCVAt)
+var mpbop = l(&sXSNZ, &sTZah, &sKdx6, &slHpz, &s4Nq2, &s2zfk)
+var mc05E = l(&sP8rb, &sDSwG, &sShZD)
+var mb0s3 = l(&snd0q, &sOBIE, &sbU6q)
+var mlEfy = l(&smmTT, &sv0o7, &sodch, &sFzE3)
+var m8zp8 = l(&sb8Ax, &sQkCm, &s7bgK, &sHljt, &sdSUo, &s7US2, &smP3l, &sxt7p)
+var mXXCn = l(&sIKjR, &s81MG, &sd2YB, &sQQT4, &syqg2, &s33dH, &sBtmo, &slXJF)
+var m6U1D = l(&sMI3R, &sfzJq, &smIMf, &sHP1v, &sNT3a, &sG499, &sqX0a)
+var mrrcb = lh(&hrrcb, &ssTnE, &sUBFq, &sWyfw, &sZVZ3, &slnsJ, &sjxk8, &sp2j8, &s1eSx, &sL47Q, &sc4ab)
+var mYQKr = l(&s7LZW, &spGpe, &sTVno, &s1cso, &sJdxx, &sTYAv, &sGql2, &slyuF)
+var m3zxz = l(&s7ppy, &s7kXX, &sNS6c, &scfmE, &sPkXF, &sE2kn, &sOlhC, &sJO0m)
+var mTZpC = l(&sUasu, &ssrOq, &svEIH, &sh2DX)
+var m2wKi = l(&sDGZP, &s1YlA, &sBqx6, &spwsc)
+var mhyDO = l(&s8Ac6)
+var mwIh6 = l(&svhGK)
+var mbU5C = l(&sh8b5)
+var mIyfK = l(&sEng7)
+var mAsCg = l(&seaBd)
+var mOTQb = l(&s8zaE)
+var mhdbK = l(&sE060, &sFHHS)
+var m7oeB = l(&s5Tat, &sjwhc, &sRdLw)
+var mPpBM = l(&sK8Bq)
+var mZ70x = l(&s438O)
+var mKyhW = l(&s1j1X, &sZaFw, &sRLtH)
+var msKrQ = l(&soqnw, &sfo1n)
+var mzbkg = l(&sK0Sh, &stby7)
+var muylw = l(&s65xS, &su767, &sHauN, &sy4JW, &sxzAQ, &srri4, &sNFWe, &sNKS6)
+var mxQQV = l(&sHOpe)
+var mRyTt = lh(&hRyTt, &sdarp, &sV4RX, &sCXGt, &sKL2u, &sW7Gz, &shUjL, &szqyL, &sNRr1, &sLg37, &shmHY, &sHl5P)
+var mkpKO = l(&sM7dM)
+var mWLGo = lh(&hWLGo, &swoli, &sawSW, &scPsT, &sOuz3, &soTZZ, &s72k5, &sCBaM, &sZHW6, &s8Vwb, &sGGh2)
+var mCDCF = l(&sZySx, &sPUBP, &sHMBF)
+var m7zHE = l(&seozI, &se9YS)
+var mDGCp = l(&sfimV, &szf4C)
+var mmsTQ = l(&soDwk, &s7QYu, &sUNDw, &svBO2, &sDcKH, &suhyH, &sol2G)
+var mwTC9 = l(&sqgNX)
+var mU2ft = lh(&hU2ft, &sTo82, &siNuF, &s9SrI, &ssge3, &sn88L, &sRTow, &sJYnQ, &sUBu4, &sK01A, &sqTPs, &s4eTZ)
+var mlpzs = l(&sxgAj)
+var mC1Vr = l(&sAfot, &svMj1, &smgzP)
+var mH00O = l(&sp3SA, &szECo)
+var m3PYK = lh(&h3PYK, &sUi2H, &sFna5, &sNc7F, &sGPhN, &sTg17, &sTtop, &sRxvF, &sg4Eg, &sz9J9, &snUGC, &sodey, &sGWhx, &sf9ra)
+var mh5Ua = l(&sML5I)
+var mYnRE = l(&syTAL, &sXzz9, &sDjPO, &svE5P, &sTqV9, &ssQoh, &shG67, &s2njN)
+var mVSqw = l(&sOF0J, &s6Yuj, &spi2W)
+var mXzU4 = l(&ssfjp, &swwIj)
+var moYKl = l(&sSyQC, &sfrpb)
+var mi8Ns = l(&stkhy, &sCyDb)
+var m1yn8 = l(&sLlUu, &sNHbM)
+var mUs6A = l(&sbUmz, &sSc7H)
+var mfWq4 = l(&sMo1r, &sIwWT, &s6foD)
+var mAoDs = l(&snWyX, &s25re)
+var mGQWt = l(&suL4H, &se4FS)
+var m8JXC = l(&slpNA, &stVaW)
+var mj4NB = l(&sKWPR, &sFpCt, &sT7bH)
+var mi0t8 = l(&sKd22, &sPS9L)
+var mw0ks = l(&sxAox, &sCjoN)
+var m3ufL = l(&sHgbo, &sa5IC)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var mNbmB = l(&sFZZB, &sL3na, &s0j69)
+var mYndF = l(&sH7Hh, &s5oLO, &sCCkM)
+var mxiFC = l(&sYZT9, &s6i3a, &swmp4)
+var m1psX = l(&sekCy, &sGNih, &sWnFK)
+var mMSX2 = l(&szHvT)
+var mNM2I = l(&sILzm)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var mo3Ji = l(&s62pX, &sB3KV, &sn9WF, &sxiBh, &skByt, &sJqaj, &s9KRX)
+var moPdT = l(&sjcSs, &s0ZSY, &s0jdr, &sGIp1, &sCgpT, &smvlf, &s23MC, &sRrmC)
+var m7lf6 = l(&sDiwq, &sFVb9, &suLpS, &sUqM4, &smik0)
+var m1Non = lh(&h1Non, &srZFf, &sqgcv, &svPdG, &spEoQ, &sjRJo, &s1QaQ, &sAIcY, &sMGUP, &s2yhh)
+var mFWHB = l(&scrVt, &s766m, &sho8G, &syJcq, &sWYdz, &svxm7, &sWYmc)
+var mso2U = l(&sCq2Q, &sYgiW, &sJzod, &sBQxD, &sUp2S, &soCT9, &sca67)
+var m5B72 = l(&sFNg5, &sjTNR, &sSwYk)
+var mAGJY = l(&sUM0y, &s9JYD, &sd2gT, &sNkEx)
 
-var hIdMappingJobMetrics = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hALNH = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 2, 0, 0, 0, 0, 6, 4, 0, 10, 14, 11, 12, 0, 15, 8, 7, 0, 1, 0, 0, 0, 0, 13,
 	0, 9, 3, 0, 0, 0, 5, 0,
 }}
-var hSchemaAttributeType = smithy.MemberHash{Seed: 35, Slots: []uint16{
+var hzBR9 = smithy.MemberHash{Seed: 35, Slots: []uint16{
 	0, 19, 0, 11, 0, 0, 0, 9, 0, 0, 3, 13, 0, 0, 0, 12, 7, 0, 14, 2, 0, 0, 0, 0,
 	0, 0, 0, 4, 0, 0, 0, 0, 0, 22, 23, 10, 5, 0, 1, 0, 0, 18, 0, 0, 0, 0, 0, 20,
 	8, 0, 0, 6, 15, 0, 0, 16, 17, 21, 0, 0, 0, 0, 0, 0,
 }}
-var hCreateIdNamespaceOutput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hrrcb = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 8, 10, 2, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 4, 0, 1,
 	3, 0, 6, 7, 0, 0, 0, 0,
 }}
-var hGetIdMappingWorkflowOutput = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hRyTt = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	11, 0, 0, 0, 0, 0, 0, 0, 0, 9, 2, 7, 10, 5, 8, 0, 0, 0, 1, 0, 4, 0, 0, 0,
 	0, 6, 3, 0, 0, 0, 0, 0,
 }}
-var hGetIdNamespaceOutput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hWLGo = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 8, 10, 2, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 4, 0, 1,
 	3, 0, 6, 7, 0, 0, 0, 0,
 }}
-var hGetMatchingWorkflowOutput = smithy.MemberHash{Seed: 17, Slots: []uint16{
+var hU2ft = smithy.MemberHash{Seed: 17, Slots: []uint16{
 	0, 0, 11, 0, 0, 0, 0, 8, 0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 2, 9, 0, 0, 0, 4,
 	0, 0, 5, 3, 0, 10, 6, 0,
 }}
-var hGetProviderServiceOutput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h3PYK = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 1, 10, 0, 0, 0, 0, 0, 3, 13, 0, 12, 8, 4, 0, 11, 2, 5, 9, 0, 0, 6, 0, 0,
 	0, 0, 0, 0, 7, 0, 0, 0,
 }}
-var hUpdateIdNamespaceOutput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h1Non = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 8, 0, 2, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 4, 0, 1,
 	3, 0, 6, 7, 0, 0, 0, 0,
 }}
 
-var sAddPolicyStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddPolicyStatement, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAddPolicyStatement})
-var sBatchDeleteUniqueId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteUniqueId, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eBatchDeleteUniqueId})
-var sCreateIdMappingWorkflow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIdMappingWorkflow, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateIdMappingWorkflow})
-var sCreateIdNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIdNamespace, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateIdNamespace})
-var sCreateMatchingWorkflow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMatchingWorkflow, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateMatchingWorkflow})
-var sCreateSchemaMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSchemaMapping, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateSchemaMapping})
-var sDeleteIdMappingWorkflow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdMappingWorkflow, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIdMappingWorkflow})
-var sDeleteIdNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdNamespace, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIdNamespace})
-var sDeleteMatchingWorkflow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMatchingWorkflow, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMatchingWorkflow})
-var sDeletePolicyStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePolicyStatement, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeletePolicyStatement})
-var sDeleteSchemaMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSchemaMapping, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSchemaMapping})
-var sGenerateMatchId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMatchId, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGenerateMatchId})
-var sGetIdMappingJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdMappingJob, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetIdMappingJob})
-var sGetIdMappingWorkflow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdMappingWorkflow, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetIdMappingWorkflow})
-var sGetIdNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdNamespace, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetIdNamespace})
-var sGetMatchId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMatchId, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetMatchId})
-var sGetMatchingJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMatchingJob, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetMatchingJob})
-var sGetMatchingWorkflow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMatchingWorkflow, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetMatchingWorkflow})
-var sGetPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPolicy, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetPolicy})
-var sGetProviderService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProviderService, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetProviderService})
-var sGetSchemaMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSchemaMapping, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetSchemaMapping})
-var sListIdMappingJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdMappingJobs, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListIdMappingJobs})
-var sListIdMappingWorkflows = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdMappingWorkflows, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListIdMappingWorkflows})
-var sListIdNamespaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdNamespaces, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListIdNamespaces})
-var sListMatchingJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMatchingJobs, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListMatchingJobs})
-var sListMatchingWorkflows = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMatchingWorkflows, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListMatchingWorkflows})
-var sListProviderServices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProviderServices, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eListProviderServices})
-var sListSchemaMappings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemaMappings, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eListSchemaMappings})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPolicy, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &ePutPolicy})
-var sStartIdMappingJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartIdMappingJob, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eStartIdMappingJob})
-var sStartMatchingJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMatchingJob, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eStartMatchingJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateIdMappingWorkflow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIdMappingWorkflow, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eUpdateIdMappingWorkflow})
-var sUpdateIdNamespace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIdNamespace, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eUpdateIdNamespace})
-var sUpdateMatchingWorkflow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMatchingWorkflow, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMatchingWorkflow})
-var sUpdateSchemaMapping = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSchemaMapping, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSchemaMapping})
-var s_AWSVeniceService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSVeniceService, Type: smithy.ShapeTypeService, Ext: &e_AWSVeniceService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAttributeMatchingModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttributeMatchingModel, Members: &mAttributeMatchingModel, Type: smithy.ShapeTypeEnum, Ext: &eAttributeMatchingModel})
-var sAttributeMatchingModel_ONE_TO_ONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_TO_ONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttributeMatchingModel_ONE_TO_ONE})
-var sAttributeMatchingModel_MANY_TO_MANY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANY_TO_MANY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttributeMatchingModel_MANY_TO_MANY})
-var s_AttributeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_AttributeName})
-var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountId})
-var s_AwsAccountIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountIdList, Members: &m_AwsAccountIdList, Type: smithy.ShapeTypeList, Ext: &e_AwsAccountIdList})
-var s_AwsAccountIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountIdList_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_CustomerProfilesDomainArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerProfilesDomainArn, Type: smithy.ShapeTypeString, Ext: &e_CustomerProfilesDomainArn})
-var sCustomerProfilesIntegrationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomerProfilesIntegrationConfig, Members: &mCustomerProfilesIntegrationConfig, Type: smithy.ShapeTypeStructure, Ext: &eCustomerProfilesIntegrationConfig})
-var sCustomerProfilesIntegrationConfig_domainArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainArn", ID: &i_CustomerProfilesDomainArn, Type: smithy.ShapeTypeString, Ext: &eCustomerProfilesIntegrationConfig_domainArn})
-var sCustomerProfilesIntegrationConfig_objectTypeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "objectTypeArn", ID: &i_CustomerProfilesObjectTypeArn, Type: smithy.ShapeTypeString, Ext: &eCustomerProfilesIntegrationConfig_objectTypeArn})
-var s_CustomerProfilesObjectTypeArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerProfilesObjectTypeArn, Type: smithy.ShapeTypeString, Ext: &e_CustomerProfilesObjectTypeArn})
-var sDeletedUniqueId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletedUniqueId, Members: &mDeletedUniqueId, Type: smithy.ShapeTypeStructure, Ext: &eDeletedUniqueId})
-var sDeletedUniqueId_uniqueId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uniqueId", ID: &i_HeaderSafeUniqueId, Type: smithy.ShapeTypeString, Ext: &eDeletedUniqueId_uniqueId})
-var s_DeletedUniqueIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeletedUniqueIdList, Members: &m_DeletedUniqueIdList, Type: smithy.ShapeTypeList, Ext: &e_DeletedUniqueIdList})
-var s_DeletedUniqueIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeletedUniqueId, Members: &mDeletedUniqueId, Type: smithy.ShapeTypeStructure, Ext: &e_DeletedUniqueIdList_member})
-var sDeleteUniqueIdError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUniqueIdError, Members: &mDeleteUniqueIdError, Type: smithy.ShapeTypeStructure, Ext: &eDeleteUniqueIdError})
-var sDeleteUniqueIdError_uniqueId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uniqueId", ID: &i_HeaderSafeUniqueId, Type: smithy.ShapeTypeString, Ext: &eDeleteUniqueIdError_uniqueId})
-var sDeleteUniqueIdError_errorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorType", ID: &iDeleteUniqueIdErrorType, Members: &mDeleteUniqueIdErrorType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteUniqueIdError_errorType})
-var s_DeleteUniqueIdErrorsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeleteUniqueIdErrorsList, Members: &m_DeleteUniqueIdErrorsList, Type: smithy.ShapeTypeList, Ext: &e_DeleteUniqueIdErrorsList})
-var s_DeleteUniqueIdErrorsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeleteUniqueIdError, Members: &mDeleteUniqueIdError, Type: smithy.ShapeTypeStructure, Ext: &e_DeleteUniqueIdErrorsList_member})
-var sDeleteUniqueIdErrorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUniqueIdErrorType, Members: &mDeleteUniqueIdErrorType, Type: smithy.ShapeTypeEnum, Ext: &eDeleteUniqueIdErrorType})
-var sDeleteUniqueIdErrorType_SERVICE_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeleteUniqueIdErrorType_SERVICE_ERROR})
-var sDeleteUniqueIdErrorType_VALIDATION_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALIDATION_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeleteUniqueIdErrorType_VALIDATION_ERROR})
-var sDeleteUniqueIdStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUniqueIdStatus, Members: &mDeleteUniqueIdStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteUniqueIdStatus})
-var sDeleteUniqueIdStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeleteUniqueIdStatus_COMPLETED})
-var sDeleteUniqueIdStatus_ACCEPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCEPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeleteUniqueIdStatus_ACCEPTED})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_DisconnectedUniqueIdsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DisconnectedUniqueIdsList, Members: &m_DisconnectedUniqueIdsList, Type: smithy.ShapeTypeList, Ext: &e_DisconnectedUniqueIdsList})
-var s_DisconnectedUniqueIdsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_HeaderSafeUniqueId, Type: smithy.ShapeTypeString, Ext: &e_DisconnectedUniqueIdsList_member})
-var s_EntityName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &e_EntityName})
-var s_EntityNameOrIdMappingWorkflowArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityNameOrIdMappingWorkflowArn, Type: smithy.ShapeTypeString, Ext: &e_EntityNameOrIdMappingWorkflowArn})
-var s_EntityNameOrIdNamespaceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityNameOrIdNamespaceArn, Type: smithy.ShapeTypeString, Ext: &e_EntityNameOrIdNamespaceArn})
-var sErrorDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorDetails, Members: &mErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eErrorDetails})
-var sErrorDetails_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eErrorDetails_errorMessage})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sExceedsLimitException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExceedsLimitException, Members: &mExceedsLimitException, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eExceedsLimitException})
-var sExceedsLimitException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eExceedsLimitException_message})
-var sExceedsLimitException_quotaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExceedsLimitException_quotaName})
-var sExceedsLimitException_quotaValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaValue", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eExceedsLimitException_quotaValue})
-var sFailedRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailedRecord, Members: &mFailedRecord, Type: smithy.ShapeTypeStructure, Ext: &eFailedRecord})
-var sFailedRecord_inputSourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceARN", ID: &i_InputSourceARN, Type: smithy.ShapeTypeString, Ext: &eFailedRecord_inputSourceARN})
-var sFailedRecord_uniqueId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uniqueId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFailedRecord_uniqueId})
-var sFailedRecord_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eFailedRecord_errorMessage})
-var s_FailedRecordsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailedRecordsList, Members: &m_FailedRecordsList, Type: smithy.ShapeTypeList, Ext: &e_FailedRecordsList})
-var s_FailedRecordsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFailedRecord, Members: &mFailedRecord, Type: smithy.ShapeTypeStructure, Ext: &e_FailedRecordsList_member})
-var s_HeaderSafeUniqueId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HeaderSafeUniqueId, Type: smithy.ShapeTypeString, Ext: &e_HeaderSafeUniqueId})
-var sIdMappingIncrementalRunConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdMappingIncrementalRunConfig, Members: &mIdMappingIncrementalRunConfig, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingIncrementalRunConfig})
-var sIdMappingIncrementalRunConfig_incrementalRunType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incrementalRunType", ID: &iIdMappingIncrementalRunType, Members: &mIdMappingIncrementalRunType, Type: smithy.ShapeTypeEnum, Ext: &eIdMappingIncrementalRunConfig_incrementalRunType})
-var sIdMappingIncrementalRunType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdMappingIncrementalRunType, Members: &mIdMappingIncrementalRunType, Type: smithy.ShapeTypeEnum, Ext: &eIdMappingIncrementalRunType})
-var sIdMappingIncrementalRunType_ON_DEMAND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON_DEMAND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingIncrementalRunType_ON_DEMAND})
-var sIdMappingJobMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdMappingJobMetrics, Members: &mIdMappingJobMetrics, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingJobMetrics})
-var sIdMappingJobMetrics_inputRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputRecords", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_inputRecords})
-var sIdMappingJobMetrics_totalRecordsProcessed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalRecordsProcessed", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_totalRecordsProcessed})
-var sIdMappingJobMetrics_recordsNotProcessed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordsNotProcessed", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_recordsNotProcessed})
-var sIdMappingJobMetrics_deleteRecordsProcessed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteRecordsProcessed", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_deleteRecordsProcessed})
-var sIdMappingJobMetrics_totalMappedRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalMappedRecords", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_totalMappedRecords})
-var sIdMappingJobMetrics_totalMappedSourceRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalMappedSourceRecords", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_totalMappedSourceRecords})
-var sIdMappingJobMetrics_totalMappedTargetRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalMappedTargetRecords", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_totalMappedTargetRecords})
-var sIdMappingJobMetrics_uniqueRecordsLoaded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uniqueRecordsLoaded", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_uniqueRecordsLoaded})
-var sIdMappingJobMetrics_newMappedRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "newMappedRecords", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_newMappedRecords})
-var sIdMappingJobMetrics_newMappedSourceRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "newMappedSourceRecords", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_newMappedSourceRecords})
-var sIdMappingJobMetrics_newMappedTargetRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "newMappedTargetRecords", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_newMappedTargetRecords})
-var sIdMappingJobMetrics_newUniqueRecordsLoaded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "newUniqueRecordsLoaded", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_newUniqueRecordsLoaded})
-var sIdMappingJobMetrics_mappedRecordsRemoved = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappedRecordsRemoved", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_mappedRecordsRemoved})
-var sIdMappingJobMetrics_mappedSourceRecordsRemoved = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappedSourceRecordsRemoved", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_mappedSourceRecordsRemoved})
-var sIdMappingJobMetrics_mappedTargetRecordsRemoved = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappedTargetRecordsRemoved", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdMappingJobMetrics_mappedTargetRecordsRemoved})
-var sIdMappingJobOutputSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdMappingJobOutputSource, Members: &mIdMappingJobOutputSource, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingJobOutputSource})
-var sIdMappingJobOutputSource_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eIdMappingJobOutputSource_roleArn})
-var sIdMappingJobOutputSource_outputS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Path", ID: &i_S3Path, Type: smithy.ShapeTypeString, Ext: &eIdMappingJobOutputSource_outputS3Path})
-var sIdMappingJobOutputSource_KMSArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSArn", ID: &i_KMSArn, Type: smithy.ShapeTypeString, Ext: &eIdMappingJobOutputSource_KMSArn})
-var s_IdMappingJobOutputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdMappingJobOutputSourceConfig, Members: &m_IdMappingJobOutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &e_IdMappingJobOutputSourceConfig})
-var s_IdMappingJobOutputSourceConfig_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdMappingJobOutputSource, Members: &mIdMappingJobOutputSource, Type: smithy.ShapeTypeStructure, Ext: &e_IdMappingJobOutputSourceConfig_member})
-var s_IdMappingRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdMappingRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IdMappingRoleArn})
-var sIdMappingRuleBasedProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdMappingRuleBasedProperties, Members: &mIdMappingRuleBasedProperties, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingRuleBasedProperties})
-var sIdMappingRuleBasedProperties_rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rules", ID: &i_RuleList, Members: &m_RuleList, Type: smithy.ShapeTypeList, Ext: &eIdMappingRuleBasedProperties_rules})
-var sIdMappingRuleBasedProperties_ruleDefinitionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleDefinitionType", ID: &iIdMappingWorkflowRuleDefinitionType, Members: &mIdMappingWorkflowRuleDefinitionType, Type: smithy.ShapeTypeEnum, Ext: &eIdMappingRuleBasedProperties_ruleDefinitionType})
-var sIdMappingRuleBasedProperties_attributeMatchingModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeMatchingModel", ID: &iAttributeMatchingModel, Members: &mAttributeMatchingModel, Type: smithy.ShapeTypeEnum, Ext: &eIdMappingRuleBasedProperties_attributeMatchingModel})
-var sIdMappingRuleBasedProperties_recordMatchingModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordMatchingModel", ID: &iRecordMatchingModel, Members: &mRecordMatchingModel, Type: smithy.ShapeTypeEnum, Ext: &eIdMappingRuleBasedProperties_recordMatchingModel})
-var sIdMappingTechniques = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdMappingTechniques, Members: &mIdMappingTechniques, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingTechniques})
-var sIdMappingTechniques_idMappingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingType", ID: &iIdMappingType, Members: &mIdMappingType, Type: smithy.ShapeTypeEnum, Ext: &eIdMappingTechniques_idMappingType})
-var sIdMappingTechniques_ruleBasedProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleBasedProperties", ID: &iIdMappingRuleBasedProperties, Members: &mIdMappingRuleBasedProperties, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingTechniques_ruleBasedProperties})
-var sIdMappingTechniques_providerProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerProperties", ID: &iProviderProperties, Members: &mProviderProperties, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingTechniques_providerProperties})
-var sIdMappingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdMappingType, Members: &mIdMappingType, Type: smithy.ShapeTypeEnum, Ext: &eIdMappingType})
-var sIdMappingType_PROVIDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVIDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingType_PROVIDER})
-var sIdMappingType_RULE_BASED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RULE_BASED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingType_RULE_BASED})
-var s_IdMappingWorkflowArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdMappingWorkflowArn, Type: smithy.ShapeTypeString, Ext: &e_IdMappingWorkflowArn})
-var sIdMappingWorkflowInputSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdMappingWorkflowInputSource, Members: &mIdMappingWorkflowInputSource, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingWorkflowInputSource})
-var sIdMappingWorkflowInputSource_inputSourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceARN", ID: &i_InputSourceARN, Type: smithy.ShapeTypeString, Ext: &eIdMappingWorkflowInputSource_inputSourceARN})
-var sIdMappingWorkflowInputSource_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eIdMappingWorkflowInputSource_schemaName})
-var sIdMappingWorkflowInputSource_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iIdNamespaceType, Members: &mIdNamespaceType, Type: smithy.ShapeTypeEnum, Ext: &eIdMappingWorkflowInputSource_type})
-var s_IdMappingWorkflowInputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdMappingWorkflowInputSourceConfig, Members: &m_IdMappingWorkflowInputSourceConfig, Type: smithy.ShapeTypeList, Ext: &e_IdMappingWorkflowInputSourceConfig})
-var s_IdMappingWorkflowInputSourceConfig_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdMappingWorkflowInputSource, Members: &mIdMappingWorkflowInputSource, Type: smithy.ShapeTypeStructure, Ext: &e_IdMappingWorkflowInputSourceConfig_member})
-var s_IdMappingWorkflowList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdMappingWorkflowList, Members: &m_IdMappingWorkflowList, Type: smithy.ShapeTypeList, Ext: &e_IdMappingWorkflowList})
-var s_IdMappingWorkflowList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdMappingWorkflowSummary, Members: &mIdMappingWorkflowSummary, Type: smithy.ShapeTypeStructure, Ext: &e_IdMappingWorkflowList_member})
-var sIdMappingWorkflowOutputSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdMappingWorkflowOutputSource, Members: &mIdMappingWorkflowOutputSource, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingWorkflowOutputSource})
-var sIdMappingWorkflowOutputSource_KMSArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSArn", ID: &i_KMSArn, Type: smithy.ShapeTypeString, Ext: &eIdMappingWorkflowOutputSource_KMSArn})
-var sIdMappingWorkflowOutputSource_outputS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Path", ID: &i_S3Path, Type: smithy.ShapeTypeString, Ext: &eIdMappingWorkflowOutputSource_outputS3Path})
-var s_IdMappingWorkflowOutputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdMappingWorkflowOutputSourceConfig, Members: &m_IdMappingWorkflowOutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &e_IdMappingWorkflowOutputSourceConfig})
-var s_IdMappingWorkflowOutputSourceConfig_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdMappingWorkflowOutputSource, Members: &mIdMappingWorkflowOutputSource, Type: smithy.ShapeTypeStructure, Ext: &e_IdMappingWorkflowOutputSourceConfig_member})
-var sIdMappingWorkflowRuleDefinitionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdMappingWorkflowRuleDefinitionType, Members: &mIdMappingWorkflowRuleDefinitionType, Type: smithy.ShapeTypeEnum, Ext: &eIdMappingWorkflowRuleDefinitionType})
-var sIdMappingWorkflowRuleDefinitionType_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingWorkflowRuleDefinitionType_SOURCE})
-var sIdMappingWorkflowRuleDefinitionType_TARGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TARGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingWorkflowRuleDefinitionType_TARGET})
-var s_IdMappingWorkflowRuleDefinitionTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdMappingWorkflowRuleDefinitionTypeList, Members: &m_IdMappingWorkflowRuleDefinitionTypeList, Type: smithy.ShapeTypeList, Ext: &e_IdMappingWorkflowRuleDefinitionTypeList})
-var s_IdMappingWorkflowRuleDefinitionTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdMappingWorkflowRuleDefinitionType, Members: &mIdMappingWorkflowRuleDefinitionType, Type: smithy.ShapeTypeEnum, Ext: &e_IdMappingWorkflowRuleDefinitionTypeList_member})
-var sIdMappingWorkflowSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdMappingWorkflowSummary, Members: &mIdMappingWorkflowSummary, Type: smithy.ShapeTypeStructure, Ext: &eIdMappingWorkflowSummary})
-var sIdMappingWorkflowSummary_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eIdMappingWorkflowSummary_workflowName})
-var sIdMappingWorkflowSummary_workflowArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowArn", ID: &i_IdMappingWorkflowArn, Type: smithy.ShapeTypeString, Ext: &eIdMappingWorkflowSummary_workflowArn})
-var sIdMappingWorkflowSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIdMappingWorkflowSummary_createdAt})
-var sIdMappingWorkflowSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIdMappingWorkflowSummary_updatedAt})
-var s_IdNamespaceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdNamespaceArn, Type: smithy.ShapeTypeString, Ext: &e_IdNamespaceArn})
-var sIdNamespaceIdMappingWorkflowMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdNamespaceIdMappingWorkflowMetadata, Members: &mIdNamespaceIdMappingWorkflowMetadata, Type: smithy.ShapeTypeStructure, Ext: &eIdNamespaceIdMappingWorkflowMetadata})
-var sIdNamespaceIdMappingWorkflowMetadata_idMappingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingType", ID: &iIdMappingType, Members: &mIdMappingType, Type: smithy.ShapeTypeEnum, Ext: &eIdNamespaceIdMappingWorkflowMetadata_idMappingType})
-var s_IdNamespaceIdMappingWorkflowMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdNamespaceIdMappingWorkflowMetadataList, Members: &m_IdNamespaceIdMappingWorkflowMetadataList, Type: smithy.ShapeTypeList, Ext: &e_IdNamespaceIdMappingWorkflowMetadataList})
-var s_IdNamespaceIdMappingWorkflowMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdNamespaceIdMappingWorkflowMetadata, Members: &mIdNamespaceIdMappingWorkflowMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_IdNamespaceIdMappingWorkflowMetadataList_member})
-var sIdNamespaceIdMappingWorkflowProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdNamespaceIdMappingWorkflowProperties, Members: &mIdNamespaceIdMappingWorkflowProperties, Type: smithy.ShapeTypeStructure, Ext: &eIdNamespaceIdMappingWorkflowProperties})
-var sIdNamespaceIdMappingWorkflowProperties_idMappingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingType", ID: &iIdMappingType, Members: &mIdMappingType, Type: smithy.ShapeTypeEnum, Ext: &eIdNamespaceIdMappingWorkflowProperties_idMappingType})
-var sIdNamespaceIdMappingWorkflowProperties_ruleBasedProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleBasedProperties", ID: &iNamespaceRuleBasedProperties, Members: &mNamespaceRuleBasedProperties, Type: smithy.ShapeTypeStructure, Ext: &eIdNamespaceIdMappingWorkflowProperties_ruleBasedProperties})
-var sIdNamespaceIdMappingWorkflowProperties_providerProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerProperties", ID: &iNamespaceProviderProperties, Members: &mNamespaceProviderProperties, Type: smithy.ShapeTypeStructure, Ext: &eIdNamespaceIdMappingWorkflowProperties_providerProperties})
-var s_IdNamespaceIdMappingWorkflowPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdNamespaceIdMappingWorkflowPropertiesList, Members: &m_IdNamespaceIdMappingWorkflowPropertiesList, Type: smithy.ShapeTypeList, Ext: &e_IdNamespaceIdMappingWorkflowPropertiesList})
-var s_IdNamespaceIdMappingWorkflowPropertiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdNamespaceIdMappingWorkflowProperties, Members: &mIdNamespaceIdMappingWorkflowProperties, Type: smithy.ShapeTypeStructure, Ext: &e_IdNamespaceIdMappingWorkflowPropertiesList_member})
-var sIdNamespaceInputSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdNamespaceInputSource, Members: &mIdNamespaceInputSource, Type: smithy.ShapeTypeStructure, Ext: &eIdNamespaceInputSource})
-var sIdNamespaceInputSource_inputSourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceARN", ID: &i_InputSourceARN, Type: smithy.ShapeTypeString, Ext: &eIdNamespaceInputSource_inputSourceARN})
-var sIdNamespaceInputSource_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eIdNamespaceInputSource_schemaName})
-var s_IdNamespaceInputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdNamespaceInputSourceConfig, Members: &m_IdNamespaceInputSourceConfig, Type: smithy.ShapeTypeList, Ext: &e_IdNamespaceInputSourceConfig})
-var s_IdNamespaceInputSourceConfig_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdNamespaceInputSource, Members: &mIdNamespaceInputSource, Type: smithy.ShapeTypeStructure, Ext: &e_IdNamespaceInputSourceConfig_member})
-var s_IdNamespaceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdNamespaceList, Members: &m_IdNamespaceList, Type: smithy.ShapeTypeList, Ext: &e_IdNamespaceList})
-var s_IdNamespaceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdNamespaceSummary, Members: &mIdNamespaceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_IdNamespaceList_member})
-var sIdNamespaceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdNamespaceSummary, Members: &mIdNamespaceSummary, Type: smithy.ShapeTypeStructure, Ext: &eIdNamespaceSummary})
-var sIdNamespaceSummary_idNamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eIdNamespaceSummary_idNamespaceName})
-var sIdNamespaceSummary_idNamespaceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceArn", ID: &i_IdNamespaceArn, Type: smithy.ShapeTypeString, Ext: &eIdNamespaceSummary_idNamespaceArn})
-var sIdNamespaceSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eIdNamespaceSummary_description})
-var sIdNamespaceSummary_idMappingWorkflowProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingWorkflowProperties", ID: &i_IdNamespaceIdMappingWorkflowMetadataList, Members: &m_IdNamespaceIdMappingWorkflowMetadataList, Type: smithy.ShapeTypeList, Ext: &eIdNamespaceSummary_idMappingWorkflowProperties})
-var sIdNamespaceSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iIdNamespaceType, Members: &mIdNamespaceType, Type: smithy.ShapeTypeEnum, Ext: &eIdNamespaceSummary_type})
-var sIdNamespaceSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIdNamespaceSummary_createdAt})
-var sIdNamespaceSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIdNamespaceSummary_updatedAt})
-var sIdNamespaceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdNamespaceType, Members: &mIdNamespaceType, Type: smithy.ShapeTypeEnum, Ext: &eIdNamespaceType})
-var sIdNamespaceType_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdNamespaceType_SOURCE})
-var sIdNamespaceType_TARGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TARGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdNamespaceType_TARGET})
-var sIncrementalRunConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncrementalRunConfig, Members: &mIncrementalRunConfig, Type: smithy.ShapeTypeStructure, Ext: &eIncrementalRunConfig})
-var sIncrementalRunConfig_incrementalRunType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incrementalRunType", ID: &iIncrementalRunType, Members: &mIncrementalRunType, Type: smithy.ShapeTypeEnum, Ext: &eIncrementalRunConfig_incrementalRunType})
-var sIncrementalRunType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncrementalRunType, Members: &mIncrementalRunType, Type: smithy.ShapeTypeEnum, Ext: &eIncrementalRunType})
-var sIncrementalRunType_IMMEDIATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMMEDIATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIncrementalRunType_IMMEDIATE})
-var sInputSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputSource, Members: &mInputSource, Type: smithy.ShapeTypeStructure, Ext: &eInputSource})
-var sInputSource_inputSourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceARN", ID: &i_InputSourceARN, Type: smithy.ShapeTypeString, Ext: &eInputSource_inputSourceARN})
-var sInputSource_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eInputSource_schemaName})
-var sInputSource_applyNormalization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applyNormalization", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eInputSource_applyNormalization})
-var s_InputSourceARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InputSourceARN, Type: smithy.ShapeTypeString, Ext: &e_InputSourceARN})
-var s_InputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InputSourceConfig, Members: &m_InputSourceConfig, Type: smithy.ShapeTypeList, Ext: &e_InputSourceConfig})
-var s_InputSourceConfig_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInputSource, Members: &mInputSource, Type: smithy.ShapeTypeStructure, Ext: &e_InputSourceConfig_member})
-var sIntermediateSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntermediateSourceConfiguration, Members: &mIntermediateSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIntermediateSourceConfiguration})
-var sIntermediateSourceConfiguration_intermediateS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intermediateS3Path", ID: &i_S3Path, Type: smithy.ShapeTypeString, Ext: &eIntermediateSourceConfiguration_intermediateS3Path})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t41, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_JobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &e_JobId})
-var s_JobList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobList, Members: &m_JobList, Type: smithy.ShapeTypeList, Ext: &e_JobList})
-var s_JobList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_JobList_member})
-var sJobMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobMetrics, Members: &mJobMetrics, Type: smithy.ShapeTypeStructure, Ext: &eJobMetrics})
-var sJobMetrics_inputRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputRecords", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eJobMetrics_inputRecords})
-var sJobMetrics_totalRecordsProcessed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalRecordsProcessed", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eJobMetrics_totalRecordsProcessed})
-var sJobMetrics_recordsNotProcessed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordsNotProcessed", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eJobMetrics_recordsNotProcessed})
-var sJobMetrics_deleteRecordsProcessed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteRecordsProcessed", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eJobMetrics_deleteRecordsProcessed})
-var sJobMetrics_matchIDs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchIDs", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eJobMetrics_matchIDs})
-var sJobOutputSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobOutputSource, Members: &mJobOutputSource, Type: smithy.ShapeTypeStructure, Ext: &eJobOutputSource})
-var sJobOutputSource_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eJobOutputSource_roleArn})
-var sJobOutputSource_outputS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Path", ID: &i_S3Path, Type: smithy.ShapeTypeString, Ext: &eJobOutputSource_outputS3Path})
-var sJobOutputSource_KMSArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSArn", ID: &i_KMSArn, Type: smithy.ShapeTypeString, Ext: &eJobOutputSource_KMSArn})
-var s_JobOutputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobOutputSourceConfig, Members: &m_JobOutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &e_JobOutputSourceConfig})
-var s_JobOutputSourceConfig_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobOutputSource, Members: &mJobOutputSource, Type: smithy.ShapeTypeStructure, Ext: &e_JobOutputSourceConfig_member})
-var sJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eJobStatus})
-var sJobStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_RUNNING})
-var sJobStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_SUCCEEDED})
-var sJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_FAILED})
-var sJobStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_QUEUED})
-var sJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobSummary, Members: &mJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eJobSummary})
-var sJobSummary_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eJobSummary_jobId})
-var sJobSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eJobSummary_status})
-var sJobSummary_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eJobSummary_startTime})
-var sJobSummary_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eJobSummary_endTime})
-var sJobType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobType, Members: &mJobType, Type: smithy.ShapeTypeEnum, Ext: &eJobType})
-var sJobType_BATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobType_BATCH})
-var sJobType_INCREMENTAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCREMENTAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobType_INCREMENTAL})
-var sJobType_DELETE_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobType_DELETE_ONLY})
-var s_KMSArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KMSArn, Type: smithy.ShapeTypeString, Ext: &e_KMSArn})
-var sMatchedRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatchedRecord, Members: &mMatchedRecord, Type: smithy.ShapeTypeStructure, Ext: &eMatchedRecord})
-var sMatchedRecord_inputSourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceARN", ID: &i_InputSourceARN, Type: smithy.ShapeTypeString, Ext: &eMatchedRecord_inputSourceARN})
-var sMatchedRecord_recordId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMatchedRecord_recordId})
-var s_MatchedRecordsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatchedRecordsList, Members: &m_MatchedRecordsList, Type: smithy.ShapeTypeList, Ext: &e_MatchedRecordsList})
-var s_MatchedRecordsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMatchedRecord, Members: &mMatchedRecord, Type: smithy.ShapeTypeStructure, Ext: &e_MatchedRecordsList_member})
-var sMatchGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatchGroup, Members: &mMatchGroup, Type: smithy.ShapeTypeStructure, Ext: &eMatchGroup})
-var sMatchGroup_records = smithy.NewStaticSchema(smithy.StaticSchema{Member: "records", ID: &i_MatchedRecordsList, Members: &m_MatchedRecordsList, Type: smithy.ShapeTypeList, Ext: &eMatchGroup_records})
-var sMatchGroup_matchId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMatchGroup_matchId})
-var sMatchGroup_matchRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchRule", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMatchGroup_matchRule})
-var s_MatchGroupsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatchGroupsList, Members: &m_MatchGroupsList, Type: smithy.ShapeTypeList, Ext: &e_MatchGroupsList})
-var s_MatchGroupsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMatchGroup, Members: &mMatchGroup, Type: smithy.ShapeTypeStructure, Ext: &e_MatchGroupsList_member})
-var sMatchingConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatchingConfig, Members: &mMatchingConfig, Type: smithy.ShapeTypeStructure, Ext: &eMatchingConfig})
-var sMatchingConfig_enableTransitiveMatching = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableTransitiveMatching", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMatchingConfig_enableTransitiveMatching})
-var s_MatchingKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatchingKeys, Members: &m_MatchingKeys, Type: smithy.ShapeTypeList, Ext: &e_MatchingKeys})
-var s_MatchingKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &e_MatchingKeys_member})
-var s_MatchingWorkflowArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatchingWorkflowArn, Type: smithy.ShapeTypeString, Ext: &e_MatchingWorkflowArn})
-var s_MatchingWorkflowList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatchingWorkflowList, Members: &m_MatchingWorkflowList, Type: smithy.ShapeTypeList, Ext: &e_MatchingWorkflowList})
-var s_MatchingWorkflowList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMatchingWorkflowSummary, Members: &mMatchingWorkflowSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MatchingWorkflowList_member})
-var sMatchingWorkflowSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatchingWorkflowSummary, Members: &mMatchingWorkflowSummary, Type: smithy.ShapeTypeStructure, Ext: &eMatchingWorkflowSummary})
-var sMatchingWorkflowSummary_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eMatchingWorkflowSummary_workflowName})
-var sMatchingWorkflowSummary_workflowArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowArn", ID: &i_MatchingWorkflowArn, Type: smithy.ShapeTypeString, Ext: &eMatchingWorkflowSummary_workflowArn})
-var sMatchingWorkflowSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMatchingWorkflowSummary_createdAt})
-var sMatchingWorkflowSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMatchingWorkflowSummary_updatedAt})
-var sMatchingWorkflowSummary_resolutionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolutionType", ID: &iResolutionType, Members: &mResolutionType, Type: smithy.ShapeTypeEnum, Ext: &eMatchingWorkflowSummary_resolutionType})
-var sMatchPurpose = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatchPurpose, Members: &mMatchPurpose, Type: smithy.ShapeTypeEnum, Ext: &eMatchPurpose})
-var sMatchPurpose_IDENTIFIER_GENERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTIFIER_GENERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMatchPurpose_IDENTIFIER_GENERATION})
-var sMatchPurpose_INDEXING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDEXING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMatchPurpose_INDEXING})
-var sNamespaceProviderProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamespaceProviderProperties, Members: &mNamespaceProviderProperties, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceProviderProperties})
-var sNamespaceProviderProperties_providerServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerServiceArn", ID: &i_ProviderServiceArn, Type: smithy.ShapeTypeString, Ext: &eNamespaceProviderProperties_providerServiceArn})
-var sNamespaceProviderProperties_providerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerConfiguration", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eNamespaceProviderProperties_providerConfiguration})
-var sNamespaceRuleBasedProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNamespaceRuleBasedProperties, Members: &mNamespaceRuleBasedProperties, Type: smithy.ShapeTypeStructure, Ext: &eNamespaceRuleBasedProperties})
-var sNamespaceRuleBasedProperties_rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rules", ID: &i_RuleList, Members: &m_RuleList, Type: smithy.ShapeTypeList, Ext: &eNamespaceRuleBasedProperties_rules})
-var sNamespaceRuleBasedProperties_ruleDefinitionTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleDefinitionTypes", ID: &i_IdMappingWorkflowRuleDefinitionTypeList, Members: &m_IdMappingWorkflowRuleDefinitionTypeList, Type: smithy.ShapeTypeList, Ext: &eNamespaceRuleBasedProperties_ruleDefinitionTypes})
-var sNamespaceRuleBasedProperties_attributeMatchingModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeMatchingModel", ID: &iAttributeMatchingModel, Members: &mAttributeMatchingModel, Type: smithy.ShapeTypeEnum, Ext: &eNamespaceRuleBasedProperties_attributeMatchingModel})
-var sNamespaceRuleBasedProperties_recordMatchingModels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordMatchingModels", ID: &i_RecordMatchingModelList, Members: &m_RecordMatchingModelList, Type: smithy.ShapeTypeList, Ext: &eNamespaceRuleBasedProperties_recordMatchingModels})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_OptionalS3Path = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OptionalS3Path, Type: smithy.ShapeTypeString, Ext: &e_OptionalS3Path})
-var sOutputAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputAttribute, Members: &mOutputAttribute, Type: smithy.ShapeTypeStructure, Ext: &eOutputAttribute})
-var sOutputAttribute_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eOutputAttribute_name})
-var sOutputAttribute_hashed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hashed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eOutputAttribute_hashed})
-var s_OutputAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputAttributes, Members: &m_OutputAttributes, Type: smithy.ShapeTypeList, Ext: &e_OutputAttributes})
-var s_OutputAttributes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOutputAttribute, Members: &mOutputAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_OutputAttributes_member})
-var sOutputSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputSource, Members: &mOutputSource, Type: smithy.ShapeTypeStructure, Ext: &eOutputSource})
-var sOutputSource_KMSArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSArn", ID: &i_KMSArn, Type: smithy.ShapeTypeString, Ext: &eOutputSource_KMSArn})
-var sOutputSource_outputS3Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputS3Path", ID: &i_OptionalS3Path, Type: smithy.ShapeTypeString, Ext: &eOutputSource_outputS3Path})
-var sOutputSource_output = smithy.NewStaticSchema(smithy.StaticSchema{Member: "output", ID: &i_OutputAttributes, Members: &m_OutputAttributes, Type: smithy.ShapeTypeList, Ext: &eOutputSource_output})
-var sOutputSource_applyNormalization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applyNormalization", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eOutputSource_applyNormalization})
-var sOutputSource_customerProfilesIntegrationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerProfilesIntegrationConfig", ID: &iCustomerProfilesIntegrationConfig, Members: &mCustomerProfilesIntegrationConfig, Type: smithy.ShapeTypeStructure, Ext: &eOutputSource_customerProfilesIntegrationConfig})
-var s_OutputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputSourceConfig, Members: &m_OutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &e_OutputSourceConfig})
-var s_OutputSourceConfig_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOutputSource, Members: &mOutputSource, Type: smithy.ShapeTypeStructure, Ext: &e_OutputSourceConfig_member})
-var s_PolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &e_PolicyDocument})
-var s_PolicyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyToken, Type: smithy.ShapeTypeString, Ext: &e_PolicyToken})
-var sProcessingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProcessingType, Members: &mProcessingType, Type: smithy.ShapeTypeEnum, Ext: &eProcessingType})
-var sProcessingType_CONSISTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONSISTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessingType_CONSISTENT})
-var sProcessingType_EVENTUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENTUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessingType_EVENTUAL})
-var sProcessingType_EVENTUAL_NO_LOOKUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENTUAL_NO_LOOKUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessingType_EVENTUAL_NO_LOOKUP})
-var sProviderComponentSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderComponentSchema, Members: &mProviderComponentSchema, Type: smithy.ShapeTypeStructure, Ext: &eProviderComponentSchema})
-var sProviderComponentSchema_schemas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemas", ID: &i_Schemas, Members: &m_Schemas, Type: smithy.ShapeTypeList, Ext: &eProviderComponentSchema_schemas})
-var sProviderComponentSchema_providerSchemaAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerSchemaAttributes", ID: &i_ProviderSchemaAttributes, Members: &m_ProviderSchemaAttributes, Type: smithy.ShapeTypeList, Ext: &eProviderComponentSchema_providerSchemaAttributes})
-var sProviderEndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderEndpointConfiguration, Members: &mProviderEndpointConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eProviderEndpointConfiguration})
-var sProviderEndpointConfiguration_marketplaceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marketplaceConfiguration", ID: &iProviderMarketplaceConfiguration, Members: &mProviderMarketplaceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProviderEndpointConfiguration_marketplaceConfiguration})
-var sProviderIdNameSpaceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderIdNameSpaceConfiguration, Members: &mProviderIdNameSpaceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProviderIdNameSpaceConfiguration})
-var sProviderIdNameSpaceConfiguration_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProviderIdNameSpaceConfiguration_description})
-var sProviderIdNameSpaceConfiguration_providerTargetConfigurationDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerTargetConfigurationDefinition", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eProviderIdNameSpaceConfiguration_providerTargetConfigurationDefinition})
-var sProviderIdNameSpaceConfiguration_providerSourceConfigurationDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerSourceConfigurationDefinition", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eProviderIdNameSpaceConfiguration_providerSourceConfigurationDefinition})
-var sProviderIntermediateDataAccessConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderIntermediateDataAccessConfiguration, Members: &mProviderIntermediateDataAccessConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProviderIntermediateDataAccessConfiguration})
-var sProviderIntermediateDataAccessConfiguration_awsAccountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsAccountIds", ID: &i_AwsAccountIdList, Members: &m_AwsAccountIdList, Type: smithy.ShapeTypeList, Ext: &eProviderIntermediateDataAccessConfiguration_awsAccountIds})
-var sProviderIntermediateDataAccessConfiguration_requiredBucketActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredBucketActions", ID: &i_RequiredBucketActionsList, Members: &m_RequiredBucketActionsList, Type: smithy.ShapeTypeList, Ext: &eProviderIntermediateDataAccessConfiguration_requiredBucketActions})
-var sProviderMarketplaceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderMarketplaceConfiguration, Members: &mProviderMarketplaceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProviderMarketplaceConfiguration})
-var sProviderMarketplaceConfiguration_dataSetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataSetId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProviderMarketplaceConfiguration_dataSetId})
-var sProviderMarketplaceConfiguration_revisionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revisionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProviderMarketplaceConfiguration_revisionId})
-var sProviderMarketplaceConfiguration_assetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assetId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProviderMarketplaceConfiguration_assetId})
-var sProviderMarketplaceConfiguration_listingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "listingId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProviderMarketplaceConfiguration_listingId})
-var sProviderProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderProperties, Members: &mProviderProperties, Type: smithy.ShapeTypeStructure, Ext: &eProviderProperties})
-var sProviderProperties_providerServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerServiceArn", ID: &i_ProviderServiceArn, Type: smithy.ShapeTypeString, Ext: &eProviderProperties_providerServiceArn})
-var sProviderProperties_providerConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerConfiguration", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eProviderProperties_providerConfiguration})
-var sProviderProperties_intermediateSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intermediateSourceConfiguration", ID: &iIntermediateSourceConfiguration, Members: &mIntermediateSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProviderProperties_intermediateSourceConfiguration})
-var sProviderSchemaAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderSchemaAttribute, Members: &mProviderSchemaAttribute, Type: smithy.ShapeTypeStructure, Ext: &eProviderSchemaAttribute})
-var sProviderSchemaAttribute_fieldName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldName", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eProviderSchemaAttribute_fieldName})
-var sProviderSchemaAttribute_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iSchemaAttributeType, Members: &mSchemaAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eProviderSchemaAttribute_type})
-var sProviderSchemaAttribute_subType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subType", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eProviderSchemaAttribute_subType})
-var sProviderSchemaAttribute_hashing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hashing", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eProviderSchemaAttribute_hashing})
-var s_ProviderSchemaAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProviderSchemaAttributes, Members: &m_ProviderSchemaAttributes, Type: smithy.ShapeTypeList, Ext: &e_ProviderSchemaAttributes})
-var s_ProviderSchemaAttributes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProviderSchemaAttribute, Members: &mProviderSchemaAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_ProviderSchemaAttributes_member})
-var s_ProviderServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProviderServiceArn, Type: smithy.ShapeTypeString, Ext: &e_ProviderServiceArn})
-var s_ProviderServiceDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProviderServiceDisplayName, Type: smithy.ShapeTypeString, Ext: &e_ProviderServiceDisplayName})
-var s_ProviderServiceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProviderServiceList, Members: &m_ProviderServiceList, Type: smithy.ShapeTypeList, Ext: &e_ProviderServiceList})
-var s_ProviderServiceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProviderServiceSummary, Members: &mProviderServiceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProviderServiceList_member})
-var sProviderServiceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderServiceSummary, Members: &mProviderServiceSummary, Type: smithy.ShapeTypeStructure, Ext: &eProviderServiceSummary})
-var sProviderServiceSummary_providerServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerServiceArn", ID: &i_ProviderServiceArn, Type: smithy.ShapeTypeString, Ext: &eProviderServiceSummary_providerServiceArn})
-var sProviderServiceSummary_providerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eProviderServiceSummary_providerName})
-var sProviderServiceSummary_providerServiceDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerServiceDisplayName", ID: &i_ProviderServiceDisplayName, Type: smithy.ShapeTypeString, Ext: &eProviderServiceSummary_providerServiceDisplayName})
-var sProviderServiceSummary_providerServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerServiceName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eProviderServiceSummary_providerServiceName})
-var sProviderServiceSummary_providerServiceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerServiceType", ID: &iServiceType, Members: &mServiceType, Type: smithy.ShapeTypeEnum, Ext: &eProviderServiceSummary_providerServiceType})
-var sRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecord, Members: &mRecord, Type: smithy.ShapeTypeStructure, Ext: &eRecord})
-var sRecord_inputSourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceARN", ID: &i_InputSourceARN, Type: smithy.ShapeTypeString, Ext: &eRecord_inputSourceARN})
-var sRecord_uniqueId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uniqueId", ID: &i_UniqueId, Type: smithy.ShapeTypeString, Ext: &eRecord_uniqueId})
-var sRecord_recordAttributeMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordAttributeMap", ID: &i_RecordAttributeMapString255, Members: &m_RecordAttributeMapString255, Traits: &t42, Type: smithy.ShapeTypeMap, Ext: &eRecord_recordAttributeMap})
-var s_RecordAttributeMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordAttributeMap, Members: &m_RecordAttributeMap, Traits: &t43, Type: smithy.ShapeTypeMap, Ext: &e_RecordAttributeMap})
-var s_RecordAttributeMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RecordAttributeMap_key})
-var s_RecordAttributeMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RecordAttributeMap_value})
-var s_RecordAttributeMapString255 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordAttributeMapString255, Members: &m_RecordAttributeMapString255, Traits: &t43, Type: smithy.ShapeTypeMap, Ext: &e_RecordAttributeMapString255})
-var s_RecordAttributeMapString255_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RecordAttributeMapString255_key})
-var s_RecordAttributeMapString255_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RecordAttributeMapString255_value})
-var s_RecordList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordList, Members: &m_RecordList, Type: smithy.ShapeTypeList, Ext: &e_RecordList})
-var s_RecordList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecord, Members: &mRecord, Type: smithy.ShapeTypeStructure, Ext: &e_RecordList_member})
-var sRecordMatchingModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordMatchingModel, Members: &mRecordMatchingModel, Type: smithy.ShapeTypeEnum, Ext: &eRecordMatchingModel})
-var sRecordMatchingModel_ONE_SOURCE_TO_ONE_TARGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_SOURCE_TO_ONE_TARGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordMatchingModel_ONE_SOURCE_TO_ONE_TARGET})
-var sRecordMatchingModel_MANY_SOURCE_TO_ONE_TARGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANY_SOURCE_TO_ONE_TARGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordMatchingModel_MANY_SOURCE_TO_ONE_TARGET})
-var s_RecordMatchingModelList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordMatchingModelList, Members: &m_RecordMatchingModelList, Type: smithy.ShapeTypeList, Ext: &e_RecordMatchingModelList})
-var s_RecordMatchingModelList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecordMatchingModel, Members: &mRecordMatchingModel, Type: smithy.ShapeTypeEnum, Ext: &e_RecordMatchingModelList_member})
-var s_RequiredBucketActionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequiredBucketActionsList, Members: &m_RequiredBucketActionsList, Type: smithy.ShapeTypeList, Ext: &e_RequiredBucketActionsList})
-var s_RequiredBucketActionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RequiredBucketActionsList_member})
-var sResolutionTechniques = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResolutionTechniques, Members: &mResolutionTechniques, Type: smithy.ShapeTypeStructure, Ext: &eResolutionTechniques})
-var sResolutionTechniques_resolutionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolutionType", ID: &iResolutionType, Members: &mResolutionType, Type: smithy.ShapeTypeEnum, Ext: &eResolutionTechniques_resolutionType})
-var sResolutionTechniques_ruleBasedProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleBasedProperties", ID: &iRuleBasedProperties, Members: &mRuleBasedProperties, Type: smithy.ShapeTypeStructure, Ext: &eResolutionTechniques_ruleBasedProperties})
-var sResolutionTechniques_ruleConditionProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleConditionProperties", ID: &iRuleConditionProperties, Members: &mRuleConditionProperties, Type: smithy.ShapeTypeStructure, Ext: &eResolutionTechniques_ruleConditionProperties})
-var sResolutionTechniques_enableRealTimeMatching = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableRealTimeMatching", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eResolutionTechniques_enableRealTimeMatching})
-var sResolutionTechniques_providerProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerProperties", ID: &iProviderProperties, Members: &mProviderProperties, Type: smithy.ShapeTypeStructure, Ext: &eResolutionTechniques_providerProperties})
-var sResolutionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResolutionType, Members: &mResolutionType, Type: smithy.ShapeTypeEnum, Ext: &eResolutionType})
-var sResolutionType_RULE_MATCHING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RULE_MATCHING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResolutionType_RULE_MATCHING})
-var sResolutionType_ML_MATCHING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_MATCHING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResolutionType_ML_MATCHING})
-var sResolutionType_PROVIDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVIDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResolutionType_PROVIDER})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &eRule})
-var sRule_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRule_ruleName})
-var sRule_matchingKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchingKeys", ID: &i_MatchingKeys, Members: &m_MatchingKeys, Type: smithy.ShapeTypeList, Ext: &eRule_matchingKeys})
-var sRuleBasedProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleBasedProperties, Members: &mRuleBasedProperties, Type: smithy.ShapeTypeStructure, Ext: &eRuleBasedProperties})
-var sRuleBasedProperties_rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rules", ID: &i_RuleList, Members: &m_RuleList, Type: smithy.ShapeTypeList, Ext: &eRuleBasedProperties_rules})
-var sRuleBasedProperties_attributeMatchingModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeMatchingModel", ID: &iAttributeMatchingModel, Members: &mAttributeMatchingModel, Type: smithy.ShapeTypeEnum, Ext: &eRuleBasedProperties_attributeMatchingModel})
-var sRuleBasedProperties_matchPurpose = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchPurpose", ID: &iMatchPurpose, Members: &mMatchPurpose, Type: smithy.ShapeTypeEnum, Ext: &eRuleBasedProperties_matchPurpose})
-var sRuleCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleCondition, Members: &mRuleCondition, Type: smithy.ShapeTypeStructure, Ext: &eRuleCondition})
-var sRuleCondition_ruleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ruleName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRuleCondition_ruleName})
-var sRuleCondition_condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "condition", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRuleCondition_condition})
-var s_RuleConditionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleConditionList, Members: &m_RuleConditionList, Type: smithy.ShapeTypeList, Ext: &e_RuleConditionList})
-var s_RuleConditionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuleCondition, Members: &mRuleCondition, Type: smithy.ShapeTypeStructure, Ext: &e_RuleConditionList_member})
-var sRuleConditionProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleConditionProperties, Members: &mRuleConditionProperties, Type: smithy.ShapeTypeStructure, Ext: &eRuleConditionProperties})
-var sRuleConditionProperties_rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rules", ID: &i_RuleConditionList, Members: &m_RuleConditionList, Type: smithy.ShapeTypeList, Ext: &eRuleConditionProperties_rules})
-var sRuleConditionProperties_matchingConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchingConfig", ID: &iMatchingConfig, Members: &mMatchingConfig, Type: smithy.ShapeTypeStructure, Ext: &eRuleConditionProperties_matchingConfig})
-var s_RuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleList, Members: &m_RuleList, Type: smithy.ShapeTypeList, Ext: &e_RuleList})
-var s_RuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeStructure, Ext: &e_RuleList_member})
-var s_S3Path = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Path, Type: smithy.ShapeTypeString, Ext: &e_S3Path})
-var sSchemaAttributeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaAttributeType, Members: &mSchemaAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eSchemaAttributeType})
-var sSchemaAttributeType_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_NAME})
-var sSchemaAttributeType_NAME_FIRST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME_FIRST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_NAME_FIRST})
-var sSchemaAttributeType_NAME_MIDDLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME_MIDDLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_NAME_MIDDLE})
-var sSchemaAttributeType_NAME_LAST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME_LAST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_NAME_LAST})
-var sSchemaAttributeType_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_ADDRESS})
-var sSchemaAttributeType_ADDRESS_STREET1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS_STREET1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_ADDRESS_STREET1})
-var sSchemaAttributeType_ADDRESS_STREET2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS_STREET2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_ADDRESS_STREET2})
-var sSchemaAttributeType_ADDRESS_STREET3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS_STREET3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_ADDRESS_STREET3})
-var sSchemaAttributeType_ADDRESS_CITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS_CITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_ADDRESS_CITY})
-var sSchemaAttributeType_ADDRESS_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_ADDRESS_STATE})
-var sSchemaAttributeType_ADDRESS_COUNTRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS_COUNTRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_ADDRESS_COUNTRY})
-var sSchemaAttributeType_ADDRESS_POSTALCODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS_POSTALCODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_ADDRESS_POSTALCODE})
-var sSchemaAttributeType_PHONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_PHONE})
-var sSchemaAttributeType_PHONE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_PHONE_NUMBER})
-var sSchemaAttributeType_PHONE_COUNTRYCODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONE_COUNTRYCODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_PHONE_COUNTRYCODE})
-var sSchemaAttributeType_EMAIL_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_EMAIL_ADDRESS})
-var sSchemaAttributeType_UNIQUE_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNIQUE_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_UNIQUE_ID})
-var sSchemaAttributeType_DATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_DATE})
-var sSchemaAttributeType_STRING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_STRING})
-var sSchemaAttributeType_PROVIDER_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVIDER_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_PROVIDER_ID})
-var sSchemaAttributeType_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_IPV4})
-var sSchemaAttributeType_IPV6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV6", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_IPV6})
-var sSchemaAttributeType_MAID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchemaAttributeType_MAID})
-var sSchemaInputAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaInputAttribute, Members: &mSchemaInputAttribute, Type: smithy.ShapeTypeStructure, Ext: &eSchemaInputAttribute})
-var sSchemaInputAttribute_fieldName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldName", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eSchemaInputAttribute_fieldName})
-var sSchemaInputAttribute_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iSchemaAttributeType, Members: &mSchemaAttributeType, Type: smithy.ShapeTypeEnum, Ext: &eSchemaInputAttribute_type})
-var sSchemaInputAttribute_groupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupName", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eSchemaInputAttribute_groupName})
-var sSchemaInputAttribute_matchKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchKey", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eSchemaInputAttribute_matchKey})
-var sSchemaInputAttribute_subType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subType", ID: &i_AttributeName, Type: smithy.ShapeTypeString, Ext: &eSchemaInputAttribute_subType})
-var sSchemaInputAttribute_hashed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hashed", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSchemaInputAttribute_hashed})
-var s_SchemaInputAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaInputAttributes, Members: &m_SchemaInputAttributes, Type: smithy.ShapeTypeList, Ext: &e_SchemaInputAttributes})
-var s_SchemaInputAttributes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSchemaInputAttribute, Members: &mSchemaInputAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_SchemaInputAttributes_member})
-var s_SchemaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaList, Members: &m_SchemaList, Type: smithy.ShapeTypeList, Ext: &e_SchemaList})
-var s_SchemaList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SchemaList_member})
-var s_SchemaMappingArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaMappingArn, Type: smithy.ShapeTypeString, Ext: &e_SchemaMappingArn})
-var s_SchemaMappingList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SchemaMappingList, Members: &m_SchemaMappingList, Type: smithy.ShapeTypeList, Ext: &e_SchemaMappingList})
-var s_SchemaMappingList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSchemaMappingSummary, Members: &mSchemaMappingSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SchemaMappingList_member})
-var sSchemaMappingSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchemaMappingSummary, Members: &mSchemaMappingSummary, Type: smithy.ShapeTypeStructure, Ext: &eSchemaMappingSummary})
-var sSchemaMappingSummary_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eSchemaMappingSummary_schemaName})
-var sSchemaMappingSummary_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_SchemaMappingArn, Type: smithy.ShapeTypeString, Ext: &eSchemaMappingSummary_schemaArn})
-var sSchemaMappingSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSchemaMappingSummary_createdAt})
-var sSchemaMappingSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSchemaMappingSummary_updatedAt})
-var sSchemaMappingSummary_hasWorkflows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasWorkflows", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSchemaMappingSummary_hasWorkflows})
-var s_Schemas = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Schemas, Members: &m_Schemas, Type: smithy.ShapeTypeList, Ext: &e_Schemas})
-var s_Schemas_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SchemaList, Members: &m_SchemaList, Type: smithy.ShapeTypeList, Ext: &e_Schemas_member})
-var sServiceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceType, Members: &mServiceType, Type: smithy.ShapeTypeEnum, Ext: &eServiceType})
-var sServiceType_ASSIGNMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSIGNMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceType_ASSIGNMENT})
-var sServiceType_ID_MAPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ID_MAPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceType_ID_MAPPING})
-var s_StatementAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatementAction, Type: smithy.ShapeTypeString, Ext: &e_StatementAction})
-var s_StatementActionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatementActionList, Members: &m_StatementActionList, Type: smithy.ShapeTypeList, Ext: &e_StatementActionList})
-var s_StatementActionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StatementAction, Type: smithy.ShapeTypeString, Ext: &e_StatementActionList_member})
-var s_StatementCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatementCondition, Type: smithy.ShapeTypeString, Ext: &e_StatementCondition})
-var sStatementEffect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatementEffect, Members: &mStatementEffect, Type: smithy.ShapeTypeEnum, Ext: &eStatementEffect})
-var sStatementEffect_Allow = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Allow", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatementEffect_Allow})
-var sStatementEffect_Deny = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deny", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatementEffect_Deny})
-var s_StatementId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatementId, Type: smithy.ShapeTypeString, Ext: &e_StatementId})
-var s_StatementPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatementPrincipal, Type: smithy.ShapeTypeString, Ext: &e_StatementPrincipal})
-var s_StatementPrincipalList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatementPrincipalList, Members: &m_StatementPrincipalList, Type: smithy.ShapeTypeList, Ext: &e_StatementPrincipalList})
-var s_StatementPrincipalList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StatementPrincipal, Type: smithy.ShapeTypeString, Ext: &e_StatementPrincipalList_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_UniqueId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UniqueId, Type: smithy.ShapeTypeString, Ext: &e_UniqueId})
-var s_UniqueIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UniqueIdList, Members: &m_UniqueIdList, Type: smithy.ShapeTypeList, Ext: &e_UniqueIdList})
-var s_UniqueIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_HeaderSafeUniqueId, Type: smithy.ShapeTypeString, Ext: &e_UniqueIdList_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_VeniceGlobalArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VeniceGlobalArn, Type: smithy.ShapeTypeString, Ext: &e_VeniceGlobalArn})
-var sAddPolicyStatementInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddPolicyStatementInput, Members: &mAddPolicyStatementInput, Type: smithy.ShapeTypeStructure, Ext: &eAddPolicyStatementInput})
-var sAddPolicyStatementInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_VeniceGlobalArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eAddPolicyStatementInput_arn})
-var sAddPolicyStatementInput_statementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statementId", ID: &i_StatementId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eAddPolicyStatementInput_statementId})
-var sAddPolicyStatementInput_effect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effect", ID: &iStatementEffect, Members: &mStatementEffect, Type: smithy.ShapeTypeEnum, Ext: &eAddPolicyStatementInput_effect})
-var sAddPolicyStatementInput_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &i_StatementActionList, Members: &m_StatementActionList, Type: smithy.ShapeTypeList, Ext: &eAddPolicyStatementInput_action})
-var sAddPolicyStatementInput_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &i_StatementPrincipalList, Members: &m_StatementPrincipalList, Type: smithy.ShapeTypeList, Ext: &eAddPolicyStatementInput_principal})
-var sAddPolicyStatementInput_condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "condition", ID: &i_StatementCondition, Type: smithy.ShapeTypeString, Ext: &eAddPolicyStatementInput_condition})
-var sAddPolicyStatementOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddPolicyStatementOutput, Members: &mAddPolicyStatementOutput, Type: smithy.ShapeTypeStructure, Ext: &eAddPolicyStatementOutput})
-var sAddPolicyStatementOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_VeniceGlobalArn, Type: smithy.ShapeTypeString, Ext: &eAddPolicyStatementOutput_arn})
-var sAddPolicyStatementOutput_token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "token", ID: &i_PolicyToken, Type: smithy.ShapeTypeString, Ext: &eAddPolicyStatementOutput_token})
-var sAddPolicyStatementOutput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eAddPolicyStatementOutput_policy})
-var sBatchDeleteUniqueIdInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteUniqueIdInput, Members: &mBatchDeleteUniqueIdInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteUniqueIdInput})
-var sBatchDeleteUniqueIdInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteUniqueIdInput_workflowName})
-var sBatchDeleteUniqueIdInput_inputSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSource", ID: &pString, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteUniqueIdInput_inputSource})
-var sBatchDeleteUniqueIdInput_uniqueIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uniqueIds", ID: &i_UniqueIdList, Members: &m_UniqueIdList, Traits: &t48, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteUniqueIdInput_uniqueIds})
-var sBatchDeleteUniqueIdOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteUniqueIdOutput, Members: &mBatchDeleteUniqueIdOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteUniqueIdOutput})
-var sBatchDeleteUniqueIdOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iDeleteUniqueIdStatus, Members: &mDeleteUniqueIdStatus, Type: smithy.ShapeTypeEnum, Ext: &eBatchDeleteUniqueIdOutput_status})
-var sBatchDeleteUniqueIdOutput_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_DeleteUniqueIdErrorsList, Members: &m_DeleteUniqueIdErrorsList, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteUniqueIdOutput_errors})
-var sBatchDeleteUniqueIdOutput_deleted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleted", ID: &i_DeletedUniqueIdList, Members: &m_DeletedUniqueIdList, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteUniqueIdOutput_deleted})
-var sBatchDeleteUniqueIdOutput_disconnectedUniqueIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "disconnectedUniqueIds", ID: &i_DisconnectedUniqueIdsList, Members: &m_DisconnectedUniqueIdsList, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteUniqueIdOutput_disconnectedUniqueIds})
-var sCreateIdMappingWorkflowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIdMappingWorkflowInput, Members: &mCreateIdMappingWorkflowInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdMappingWorkflowInput})
-var sCreateIdMappingWorkflowInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateIdMappingWorkflowInput_workflowName})
-var sCreateIdMappingWorkflowInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateIdMappingWorkflowInput_description})
-var sCreateIdMappingWorkflowInput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_IdMappingWorkflowInputSourceConfig, Members: &m_IdMappingWorkflowInputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eCreateIdMappingWorkflowInput_inputSourceConfig})
-var sCreateIdMappingWorkflowInput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_IdMappingWorkflowOutputSourceConfig, Members: &m_IdMappingWorkflowOutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eCreateIdMappingWorkflowInput_outputSourceConfig})
-var sCreateIdMappingWorkflowInput_idMappingTechniques = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingTechniques", ID: &iIdMappingTechniques, Members: &mIdMappingTechniques, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdMappingWorkflowInput_idMappingTechniques})
-var sCreateIdMappingWorkflowInput_incrementalRunConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incrementalRunConfig", ID: &iIdMappingIncrementalRunConfig, Members: &mIdMappingIncrementalRunConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdMappingWorkflowInput_incrementalRunConfig})
-var sCreateIdMappingWorkflowInput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_IdMappingRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateIdMappingWorkflowInput_roleArn})
-var sCreateIdMappingWorkflowInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateIdMappingWorkflowInput_tags})
-var sCreateIdMappingWorkflowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIdMappingWorkflowOutput, Members: &mCreateIdMappingWorkflowOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdMappingWorkflowOutput})
-var sCreateIdMappingWorkflowOutput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateIdMappingWorkflowOutput_workflowName})
-var sCreateIdMappingWorkflowOutput_workflowArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowArn", ID: &i_IdMappingWorkflowArn, Type: smithy.ShapeTypeString, Ext: &eCreateIdMappingWorkflowOutput_workflowArn})
-var sCreateIdMappingWorkflowOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateIdMappingWorkflowOutput_description})
-var sCreateIdMappingWorkflowOutput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_IdMappingWorkflowInputSourceConfig, Members: &m_IdMappingWorkflowInputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eCreateIdMappingWorkflowOutput_inputSourceConfig})
-var sCreateIdMappingWorkflowOutput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_IdMappingWorkflowOutputSourceConfig, Members: &m_IdMappingWorkflowOutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eCreateIdMappingWorkflowOutput_outputSourceConfig})
-var sCreateIdMappingWorkflowOutput_idMappingTechniques = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingTechniques", ID: &iIdMappingTechniques, Members: &mIdMappingTechniques, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdMappingWorkflowOutput_idMappingTechniques})
-var sCreateIdMappingWorkflowOutput_incrementalRunConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incrementalRunConfig", ID: &iIdMappingIncrementalRunConfig, Members: &mIdMappingIncrementalRunConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdMappingWorkflowOutput_incrementalRunConfig})
-var sCreateIdMappingWorkflowOutput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_IdMappingRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateIdMappingWorkflowOutput_roleArn})
-var sCreateIdNamespaceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIdNamespaceInput, Members: &mCreateIdNamespaceInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdNamespaceInput})
-var sCreateIdNamespaceInput_idNamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateIdNamespaceInput_idNamespaceName})
-var sCreateIdNamespaceInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateIdNamespaceInput_description})
-var sCreateIdNamespaceInput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_IdNamespaceInputSourceConfig, Members: &m_IdNamespaceInputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eCreateIdNamespaceInput_inputSourceConfig})
-var sCreateIdNamespaceInput_idMappingWorkflowProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingWorkflowProperties", ID: &i_IdNamespaceIdMappingWorkflowPropertiesList, Members: &m_IdNamespaceIdMappingWorkflowPropertiesList, Type: smithy.ShapeTypeList, Ext: &eCreateIdNamespaceInput_idMappingWorkflowProperties})
-var sCreateIdNamespaceInput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iIdNamespaceType, Members: &mIdNamespaceType, Type: smithy.ShapeTypeEnum, Ext: &eCreateIdNamespaceInput_type})
-var sCreateIdNamespaceInput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateIdNamespaceInput_roleArn})
-var sCreateIdNamespaceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateIdNamespaceInput_tags})
-var sCreateIdNamespaceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIdNamespaceOutput, Members: &mCreateIdNamespaceOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdNamespaceOutput})
-var sCreateIdNamespaceOutput_idNamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateIdNamespaceOutput_idNamespaceName})
-var sCreateIdNamespaceOutput_idNamespaceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceArn", ID: &i_IdNamespaceArn, Type: smithy.ShapeTypeString, Ext: &eCreateIdNamespaceOutput_idNamespaceArn})
-var sCreateIdNamespaceOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateIdNamespaceOutput_description})
-var sCreateIdNamespaceOutput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_IdNamespaceInputSourceConfig, Members: &m_IdNamespaceInputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eCreateIdNamespaceOutput_inputSourceConfig})
-var sCreateIdNamespaceOutput_idMappingWorkflowProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingWorkflowProperties", ID: &i_IdNamespaceIdMappingWorkflowPropertiesList, Members: &m_IdNamespaceIdMappingWorkflowPropertiesList, Type: smithy.ShapeTypeList, Ext: &eCreateIdNamespaceOutput_idMappingWorkflowProperties})
-var sCreateIdNamespaceOutput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iIdNamespaceType, Members: &mIdNamespaceType, Type: smithy.ShapeTypeEnum, Ext: &eCreateIdNamespaceOutput_type})
-var sCreateIdNamespaceOutput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateIdNamespaceOutput_roleArn})
-var sCreateIdNamespaceOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateIdNamespaceOutput_createdAt})
-var sCreateIdNamespaceOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateIdNamespaceOutput_updatedAt})
-var sCreateIdNamespaceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateIdNamespaceOutput_tags})
-var sCreateMatchingWorkflowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMatchingWorkflowInput, Members: &mCreateMatchingWorkflowInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMatchingWorkflowInput})
-var sCreateMatchingWorkflowInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateMatchingWorkflowInput_workflowName})
-var sCreateMatchingWorkflowInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateMatchingWorkflowInput_description})
-var sCreateMatchingWorkflowInput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_InputSourceConfig, Members: &m_InputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eCreateMatchingWorkflowInput_inputSourceConfig})
-var sCreateMatchingWorkflowInput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_OutputSourceConfig, Members: &m_OutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eCreateMatchingWorkflowInput_outputSourceConfig})
-var sCreateMatchingWorkflowInput_resolutionTechniques = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolutionTechniques", ID: &iResolutionTechniques, Members: &mResolutionTechniques, Type: smithy.ShapeTypeStructure, Ext: &eCreateMatchingWorkflowInput_resolutionTechniques})
-var sCreateMatchingWorkflowInput_incrementalRunConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incrementalRunConfig", ID: &iIncrementalRunConfig, Members: &mIncrementalRunConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateMatchingWorkflowInput_incrementalRunConfig})
-var sCreateMatchingWorkflowInput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateMatchingWorkflowInput_roleArn})
-var sCreateMatchingWorkflowInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateMatchingWorkflowInput_tags})
-var sCreateMatchingWorkflowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMatchingWorkflowOutput, Members: &mCreateMatchingWorkflowOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMatchingWorkflowOutput})
-var sCreateMatchingWorkflowOutput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateMatchingWorkflowOutput_workflowName})
-var sCreateMatchingWorkflowOutput_workflowArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowArn", ID: &i_MatchingWorkflowArn, Type: smithy.ShapeTypeString, Ext: &eCreateMatchingWorkflowOutput_workflowArn})
-var sCreateMatchingWorkflowOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateMatchingWorkflowOutput_description})
-var sCreateMatchingWorkflowOutput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_InputSourceConfig, Members: &m_InputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eCreateMatchingWorkflowOutput_inputSourceConfig})
-var sCreateMatchingWorkflowOutput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_OutputSourceConfig, Members: &m_OutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eCreateMatchingWorkflowOutput_outputSourceConfig})
-var sCreateMatchingWorkflowOutput_resolutionTechniques = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolutionTechniques", ID: &iResolutionTechniques, Members: &mResolutionTechniques, Type: smithy.ShapeTypeStructure, Ext: &eCreateMatchingWorkflowOutput_resolutionTechniques})
-var sCreateMatchingWorkflowOutput_incrementalRunConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incrementalRunConfig", ID: &iIncrementalRunConfig, Members: &mIncrementalRunConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateMatchingWorkflowOutput_incrementalRunConfig})
-var sCreateMatchingWorkflowOutput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateMatchingWorkflowOutput_roleArn})
-var sCreateSchemaMappingInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSchemaMappingInput, Members: &mCreateSchemaMappingInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSchemaMappingInput})
-var sCreateSchemaMappingInput_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateSchemaMappingInput_schemaName})
-var sCreateSchemaMappingInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateSchemaMappingInput_description})
-var sCreateSchemaMappingInput_mappedInputFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappedInputFields", ID: &i_SchemaInputAttributes, Members: &m_SchemaInputAttributes, Type: smithy.ShapeTypeList, Ext: &eCreateSchemaMappingInput_mappedInputFields})
-var sCreateSchemaMappingInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateSchemaMappingInput_tags})
-var sCreateSchemaMappingOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSchemaMappingOutput, Members: &mCreateSchemaMappingOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateSchemaMappingOutput})
-var sCreateSchemaMappingOutput_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eCreateSchemaMappingOutput_schemaName})
-var sCreateSchemaMappingOutput_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_SchemaMappingArn, Type: smithy.ShapeTypeString, Ext: &eCreateSchemaMappingOutput_schemaArn})
-var sCreateSchemaMappingOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateSchemaMappingOutput_description})
-var sCreateSchemaMappingOutput_mappedInputFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappedInputFields", ID: &i_SchemaInputAttributes, Members: &m_SchemaInputAttributes, Type: smithy.ShapeTypeList, Ext: &eCreateSchemaMappingOutput_mappedInputFields})
-var sDeleteIdMappingWorkflowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdMappingWorkflowInput, Members: &mDeleteIdMappingWorkflowInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIdMappingWorkflowInput})
-var sDeleteIdMappingWorkflowInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteIdMappingWorkflowInput_workflowName})
-var sDeleteIdMappingWorkflowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdMappingWorkflowOutput, Members: &mDeleteIdMappingWorkflowOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIdMappingWorkflowOutput})
-var sDeleteIdMappingWorkflowOutput_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteIdMappingWorkflowOutput_message})
-var sDeleteIdNamespaceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdNamespaceInput, Members: &mDeleteIdNamespaceInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIdNamespaceInput})
-var sDeleteIdNamespaceInput_idNamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteIdNamespaceInput_idNamespaceName})
-var sDeleteIdNamespaceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdNamespaceOutput, Members: &mDeleteIdNamespaceOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIdNamespaceOutput})
-var sDeleteIdNamespaceOutput_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteIdNamespaceOutput_message})
-var sDeleteMatchingWorkflowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMatchingWorkflowInput, Members: &mDeleteMatchingWorkflowInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMatchingWorkflowInput})
-var sDeleteMatchingWorkflowInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteMatchingWorkflowInput_workflowName})
-var sDeleteMatchingWorkflowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMatchingWorkflowOutput, Members: &mDeleteMatchingWorkflowOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMatchingWorkflowOutput})
-var sDeleteMatchingWorkflowOutput_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteMatchingWorkflowOutput_message})
-var sDeletePolicyStatementInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePolicyStatementInput, Members: &mDeletePolicyStatementInput, Type: smithy.ShapeTypeStructure, Ext: &eDeletePolicyStatementInput})
-var sDeletePolicyStatementInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_VeniceGlobalArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeletePolicyStatementInput_arn})
-var sDeletePolicyStatementInput_statementId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statementId", ID: &i_StatementId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeletePolicyStatementInput_statementId})
-var sDeletePolicyStatementOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePolicyStatementOutput, Members: &mDeletePolicyStatementOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeletePolicyStatementOutput})
-var sDeletePolicyStatementOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_VeniceGlobalArn, Type: smithy.ShapeTypeString, Ext: &eDeletePolicyStatementOutput_arn})
-var sDeletePolicyStatementOutput_token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "token", ID: &i_PolicyToken, Type: smithy.ShapeTypeString, Ext: &eDeletePolicyStatementOutput_token})
-var sDeletePolicyStatementOutput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eDeletePolicyStatementOutput_policy})
-var sDeleteSchemaMappingInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSchemaMappingInput, Members: &mDeleteSchemaMappingInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSchemaMappingInput})
-var sDeleteSchemaMappingInput_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eDeleteSchemaMappingInput_schemaName})
-var sDeleteSchemaMappingOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSchemaMappingOutput, Members: &mDeleteSchemaMappingOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSchemaMappingOutput})
-var sDeleteSchemaMappingOutput_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDeleteSchemaMappingOutput_message})
-var sGenerateMatchIdInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMatchIdInput, Members: &mGenerateMatchIdInput, Type: smithy.ShapeTypeStructure, Ext: &eGenerateMatchIdInput})
-var sGenerateMatchIdInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGenerateMatchIdInput_workflowName})
-var sGenerateMatchIdInput_records = smithy.NewStaticSchema(smithy.StaticSchema{Member: "records", ID: &i_RecordList, Members: &m_RecordList, Type: smithy.ShapeTypeList, Ext: &eGenerateMatchIdInput_records})
-var sGenerateMatchIdInput_processingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "processingType", ID: &iProcessingType, Members: &mProcessingType, Type: smithy.ShapeTypeEnum, Ext: &eGenerateMatchIdInput_processingType})
-var sGenerateMatchIdOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMatchIdOutput, Members: &mGenerateMatchIdOutput, Type: smithy.ShapeTypeStructure, Ext: &eGenerateMatchIdOutput})
-var sGenerateMatchIdOutput_matchGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchGroups", ID: &i_MatchGroupsList, Members: &m_MatchGroupsList, Type: smithy.ShapeTypeList, Ext: &eGenerateMatchIdOutput_matchGroups})
-var sGenerateMatchIdOutput_failedRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failedRecords", ID: &i_FailedRecordsList, Members: &m_FailedRecordsList, Type: smithy.ShapeTypeList, Ext: &eGenerateMatchIdOutput_failedRecords})
-var sGetIdMappingJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdMappingJobInput, Members: &mGetIdMappingJobInput, Type: smithy.ShapeTypeStructure, Ext: &eGetIdMappingJobInput})
-var sGetIdMappingJobInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityNameOrIdMappingWorkflowArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetIdMappingJobInput_workflowName})
-var sGetIdMappingJobInput_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetIdMappingJobInput_jobId})
-var sGetIdMappingJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdMappingJobOutput, Members: &mGetIdMappingJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetIdMappingJobOutput})
-var sGetIdMappingJobOutput_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eGetIdMappingJobOutput_jobId})
-var sGetIdMappingJobOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetIdMappingJobOutput_status})
-var sGetIdMappingJobOutput_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetIdMappingJobOutput_startTime})
-var sGetIdMappingJobOutput_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetIdMappingJobOutput_endTime})
-var sGetIdMappingJobOutput_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &iIdMappingJobMetrics, Members: &mIdMappingJobMetrics, Type: smithy.ShapeTypeStructure, Ext: &eGetIdMappingJobOutput_metrics})
-var sGetIdMappingJobOutput_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &iErrorDetails, Members: &mErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetIdMappingJobOutput_errorDetails})
-var sGetIdMappingJobOutput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_IdMappingJobOutputSourceConfig, Members: &m_IdMappingJobOutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eGetIdMappingJobOutput_outputSourceConfig})
-var sGetIdMappingJobOutput_jobType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobType", ID: &iJobType, Members: &mJobType, Type: smithy.ShapeTypeEnum, Ext: &eGetIdMappingJobOutput_jobType})
-var sGetIdMappingWorkflowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdMappingWorkflowInput, Members: &mGetIdMappingWorkflowInput, Type: smithy.ShapeTypeStructure, Ext: &eGetIdMappingWorkflowInput})
-var sGetIdMappingWorkflowInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetIdMappingWorkflowInput_workflowName})
-var sGetIdMappingWorkflowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdMappingWorkflowOutput, Members: &mGetIdMappingWorkflowOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetIdMappingWorkflowOutput})
-var sGetIdMappingWorkflowOutput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eGetIdMappingWorkflowOutput_workflowName})
-var sGetIdMappingWorkflowOutput_workflowArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowArn", ID: &i_IdMappingWorkflowArn, Type: smithy.ShapeTypeString, Ext: &eGetIdMappingWorkflowOutput_workflowArn})
-var sGetIdMappingWorkflowOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetIdMappingWorkflowOutput_description})
-var sGetIdMappingWorkflowOutput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_IdMappingWorkflowInputSourceConfig, Members: &m_IdMappingWorkflowInputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eGetIdMappingWorkflowOutput_inputSourceConfig})
-var sGetIdMappingWorkflowOutput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_IdMappingWorkflowOutputSourceConfig, Members: &m_IdMappingWorkflowOutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eGetIdMappingWorkflowOutput_outputSourceConfig})
-var sGetIdMappingWorkflowOutput_idMappingTechniques = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingTechniques", ID: &iIdMappingTechniques, Members: &mIdMappingTechniques, Type: smithy.ShapeTypeStructure, Ext: &eGetIdMappingWorkflowOutput_idMappingTechniques})
-var sGetIdMappingWorkflowOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetIdMappingWorkflowOutput_createdAt})
-var sGetIdMappingWorkflowOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetIdMappingWorkflowOutput_updatedAt})
-var sGetIdMappingWorkflowOutput_incrementalRunConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incrementalRunConfig", ID: &iIdMappingIncrementalRunConfig, Members: &mIdMappingIncrementalRunConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetIdMappingWorkflowOutput_incrementalRunConfig})
-var sGetIdMappingWorkflowOutput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_IdMappingRoleArn, Type: smithy.ShapeTypeString, Ext: &eGetIdMappingWorkflowOutput_roleArn})
-var sGetIdMappingWorkflowOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetIdMappingWorkflowOutput_tags})
-var sGetIdNamespaceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdNamespaceInput, Members: &mGetIdNamespaceInput, Type: smithy.ShapeTypeStructure, Ext: &eGetIdNamespaceInput})
-var sGetIdNamespaceInput_idNamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceName", ID: &i_EntityNameOrIdNamespaceArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetIdNamespaceInput_idNamespaceName})
-var sGetIdNamespaceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdNamespaceOutput, Members: &mGetIdNamespaceOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetIdNamespaceOutput})
-var sGetIdNamespaceOutput_idNamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eGetIdNamespaceOutput_idNamespaceName})
-var sGetIdNamespaceOutput_idNamespaceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceArn", ID: &i_IdNamespaceArn, Type: smithy.ShapeTypeString, Ext: &eGetIdNamespaceOutput_idNamespaceArn})
-var sGetIdNamespaceOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetIdNamespaceOutput_description})
-var sGetIdNamespaceOutput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_IdNamespaceInputSourceConfig, Members: &m_IdNamespaceInputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eGetIdNamespaceOutput_inputSourceConfig})
-var sGetIdNamespaceOutput_idMappingWorkflowProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingWorkflowProperties", ID: &i_IdNamespaceIdMappingWorkflowPropertiesList, Members: &m_IdNamespaceIdMappingWorkflowPropertiesList, Type: smithy.ShapeTypeList, Ext: &eGetIdNamespaceOutput_idMappingWorkflowProperties})
-var sGetIdNamespaceOutput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iIdNamespaceType, Members: &mIdNamespaceType, Type: smithy.ShapeTypeEnum, Ext: &eGetIdNamespaceOutput_type})
-var sGetIdNamespaceOutput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eGetIdNamespaceOutput_roleArn})
-var sGetIdNamespaceOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetIdNamespaceOutput_createdAt})
-var sGetIdNamespaceOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetIdNamespaceOutput_updatedAt})
-var sGetIdNamespaceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetIdNamespaceOutput_tags})
-var sGetMatchIdInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMatchIdInput, Members: &mGetMatchIdInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMatchIdInput})
-var sGetMatchIdInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetMatchIdInput_workflowName})
-var sGetMatchIdInput_record = smithy.NewStaticSchema(smithy.StaticSchema{Member: "record", ID: &i_RecordAttributeMap, Members: &m_RecordAttributeMap, Traits: &t42, Type: smithy.ShapeTypeMap, Ext: &eGetMatchIdInput_record})
-var sGetMatchIdInput_applyNormalization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "applyNormalization", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetMatchIdInput_applyNormalization})
-var sGetMatchIdOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMatchIdOutput, Members: &mGetMatchIdOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMatchIdOutput})
-var sGetMatchIdOutput_matchId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetMatchIdOutput_matchId})
-var sGetMatchIdOutput_matchRule = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchRule", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetMatchIdOutput_matchRule})
-var sGetMatchingJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMatchingJobInput, Members: &mGetMatchingJobInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMatchingJobInput})
-var sGetMatchingJobInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetMatchingJobInput_workflowName})
-var sGetMatchingJobInput_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetMatchingJobInput_jobId})
-var sGetMatchingJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMatchingJobOutput, Members: &mGetMatchingJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMatchingJobOutput})
-var sGetMatchingJobOutput_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eGetMatchingJobOutput_jobId})
-var sGetMatchingJobOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetMatchingJobOutput_status})
-var sGetMatchingJobOutput_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMatchingJobOutput_startTime})
-var sGetMatchingJobOutput_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMatchingJobOutput_endTime})
-var sGetMatchingJobOutput_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &iJobMetrics, Members: &mJobMetrics, Type: smithy.ShapeTypeStructure, Ext: &eGetMatchingJobOutput_metrics})
-var sGetMatchingJobOutput_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &iErrorDetails, Members: &mErrorDetails, Type: smithy.ShapeTypeStructure, Ext: &eGetMatchingJobOutput_errorDetails})
-var sGetMatchingJobOutput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_JobOutputSourceConfig, Members: &m_JobOutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eGetMatchingJobOutput_outputSourceConfig})
-var sGetMatchingWorkflowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMatchingWorkflowInput, Members: &mGetMatchingWorkflowInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMatchingWorkflowInput})
-var sGetMatchingWorkflowInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetMatchingWorkflowInput_workflowName})
-var sGetMatchingWorkflowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMatchingWorkflowOutput, Members: &mGetMatchingWorkflowOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMatchingWorkflowOutput})
-var sGetMatchingWorkflowOutput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eGetMatchingWorkflowOutput_workflowName})
-var sGetMatchingWorkflowOutput_workflowArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowArn", ID: &i_MatchingWorkflowArn, Type: smithy.ShapeTypeString, Ext: &eGetMatchingWorkflowOutput_workflowArn})
-var sGetMatchingWorkflowOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetMatchingWorkflowOutput_description})
-var sGetMatchingWorkflowOutput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_InputSourceConfig, Members: &m_InputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eGetMatchingWorkflowOutput_inputSourceConfig})
-var sGetMatchingWorkflowOutput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_OutputSourceConfig, Members: &m_OutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eGetMatchingWorkflowOutput_outputSourceConfig})
-var sGetMatchingWorkflowOutput_resolutionTechniques = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolutionTechniques", ID: &iResolutionTechniques, Members: &mResolutionTechniques, Type: smithy.ShapeTypeStructure, Ext: &eGetMatchingWorkflowOutput_resolutionTechniques})
-var sGetMatchingWorkflowOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMatchingWorkflowOutput_createdAt})
-var sGetMatchingWorkflowOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMatchingWorkflowOutput_updatedAt})
-var sGetMatchingWorkflowOutput_incrementalRunConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incrementalRunConfig", ID: &iIncrementalRunConfig, Members: &mIncrementalRunConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetMatchingWorkflowOutput_incrementalRunConfig})
-var sGetMatchingWorkflowOutput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetMatchingWorkflowOutput_roleArn})
-var sGetMatchingWorkflowOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetMatchingWorkflowOutput_tags})
-var sGetPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPolicyInput, Members: &mGetPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetPolicyInput})
-var sGetPolicyInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_VeniceGlobalArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetPolicyInput_arn})
-var sGetPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPolicyOutput, Members: &mGetPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetPolicyOutput})
-var sGetPolicyOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_VeniceGlobalArn, Type: smithy.ShapeTypeString, Ext: &eGetPolicyOutput_arn})
-var sGetPolicyOutput_token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "token", ID: &i_PolicyToken, Type: smithy.ShapeTypeString, Ext: &eGetPolicyOutput_token})
-var sGetPolicyOutput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &eGetPolicyOutput_policy})
-var sGetProviderServiceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProviderServiceInput, Members: &mGetProviderServiceInput, Type: smithy.ShapeTypeStructure, Ext: &eGetProviderServiceInput})
-var sGetProviderServiceInput_providerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetProviderServiceInput_providerName})
-var sGetProviderServiceInput_providerServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerServiceName", ID: &i_ProviderServiceArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetProviderServiceInput_providerServiceName})
-var sGetProviderServiceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProviderServiceOutput, Members: &mGetProviderServiceOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetProviderServiceOutput})
-var sGetProviderServiceOutput_providerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eGetProviderServiceOutput_providerName})
-var sGetProviderServiceOutput_providerServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerServiceName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eGetProviderServiceOutput_providerServiceName})
-var sGetProviderServiceOutput_providerServiceDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerServiceDisplayName", ID: &i_ProviderServiceDisplayName, Type: smithy.ShapeTypeString, Ext: &eGetProviderServiceOutput_providerServiceDisplayName})
-var sGetProviderServiceOutput_providerServiceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerServiceType", ID: &iServiceType, Members: &mServiceType, Type: smithy.ShapeTypeEnum, Ext: &eGetProviderServiceOutput_providerServiceType})
-var sGetProviderServiceOutput_providerServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerServiceArn", ID: &i_ProviderServiceArn, Type: smithy.ShapeTypeString, Ext: &eGetProviderServiceOutput_providerServiceArn})
-var sGetProviderServiceOutput_providerConfigurationDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerConfigurationDefinition", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eGetProviderServiceOutput_providerConfigurationDefinition})
-var sGetProviderServiceOutput_providerIdNameSpaceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerIdNameSpaceConfiguration", ID: &iProviderIdNameSpaceConfiguration, Members: &mProviderIdNameSpaceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetProviderServiceOutput_providerIdNameSpaceConfiguration})
-var sGetProviderServiceOutput_providerJobConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerJobConfiguration", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eGetProviderServiceOutput_providerJobConfiguration})
-var sGetProviderServiceOutput_providerEndpointConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerEndpointConfiguration", ID: &iProviderEndpointConfiguration, Members: &mProviderEndpointConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetProviderServiceOutput_providerEndpointConfiguration})
-var sGetProviderServiceOutput_anonymizedOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "anonymizedOutput", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetProviderServiceOutput_anonymizedOutput})
-var sGetProviderServiceOutput_providerEntityOutputDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerEntityOutputDefinition", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eGetProviderServiceOutput_providerEntityOutputDefinition})
-var sGetProviderServiceOutput_providerIntermediateDataAccessConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerIntermediateDataAccessConfiguration", ID: &iProviderIntermediateDataAccessConfiguration, Members: &mProviderIntermediateDataAccessConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetProviderServiceOutput_providerIntermediateDataAccessConfiguration})
-var sGetProviderServiceOutput_providerComponentSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerComponentSchema", ID: &iProviderComponentSchema, Members: &mProviderComponentSchema, Type: smithy.ShapeTypeStructure, Ext: &eGetProviderServiceOutput_providerComponentSchema})
-var sGetSchemaMappingInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSchemaMappingInput, Members: &mGetSchemaMappingInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSchemaMappingInput})
-var sGetSchemaMappingInput_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetSchemaMappingInput_schemaName})
-var sGetSchemaMappingOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSchemaMappingOutput, Members: &mGetSchemaMappingOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSchemaMappingOutput})
-var sGetSchemaMappingOutput_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eGetSchemaMappingOutput_schemaName})
-var sGetSchemaMappingOutput_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_SchemaMappingArn, Type: smithy.ShapeTypeString, Ext: &eGetSchemaMappingOutput_schemaArn})
-var sGetSchemaMappingOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetSchemaMappingOutput_description})
-var sGetSchemaMappingOutput_mappedInputFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappedInputFields", ID: &i_SchemaInputAttributes, Members: &m_SchemaInputAttributes, Type: smithy.ShapeTypeList, Ext: &eGetSchemaMappingOutput_mappedInputFields})
-var sGetSchemaMappingOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSchemaMappingOutput_createdAt})
-var sGetSchemaMappingOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSchemaMappingOutput_updatedAt})
-var sGetSchemaMappingOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetSchemaMappingOutput_tags})
-var sGetSchemaMappingOutput_hasWorkflows = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasWorkflows", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetSchemaMappingOutput_hasWorkflows})
-var sListIdMappingJobsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdMappingJobsInput, Members: &mListIdMappingJobsInput, Type: smithy.ShapeTypeStructure, Ext: &eListIdMappingJobsInput})
-var sListIdMappingJobsInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityNameOrIdMappingWorkflowArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListIdMappingJobsInput_workflowName})
-var sListIdMappingJobsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListIdMappingJobsInput_nextToken})
-var sListIdMappingJobsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eListIdMappingJobsInput_maxResults})
-var sListIdMappingJobsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdMappingJobsOutput, Members: &mListIdMappingJobsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListIdMappingJobsOutput})
-var sListIdMappingJobsOutput_jobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobs", ID: &i_JobList, Members: &m_JobList, Type: smithy.ShapeTypeList, Ext: &eListIdMappingJobsOutput_jobs})
-var sListIdMappingJobsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIdMappingJobsOutput_nextToken})
-var sListIdMappingWorkflowsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdMappingWorkflowsInput, Members: &mListIdMappingWorkflowsInput, Type: smithy.ShapeTypeStructure, Ext: &eListIdMappingWorkflowsInput})
-var sListIdMappingWorkflowsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListIdMappingWorkflowsInput_nextToken})
-var sListIdMappingWorkflowsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eListIdMappingWorkflowsInput_maxResults})
-var sListIdMappingWorkflowsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdMappingWorkflowsOutput, Members: &mListIdMappingWorkflowsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListIdMappingWorkflowsOutput})
-var sListIdMappingWorkflowsOutput_workflowSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowSummaries", ID: &i_IdMappingWorkflowList, Members: &m_IdMappingWorkflowList, Type: smithy.ShapeTypeList, Ext: &eListIdMappingWorkflowsOutput_workflowSummaries})
-var sListIdMappingWorkflowsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIdMappingWorkflowsOutput_nextToken})
-var sListIdNamespacesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdNamespacesInput, Members: &mListIdNamespacesInput, Type: smithy.ShapeTypeStructure, Ext: &eListIdNamespacesInput})
-var sListIdNamespacesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListIdNamespacesInput_nextToken})
-var sListIdNamespacesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eListIdNamespacesInput_maxResults})
-var sListIdNamespacesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdNamespacesOutput, Members: &mListIdNamespacesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListIdNamespacesOutput})
-var sListIdNamespacesOutput_idNamespaceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceSummaries", ID: &i_IdNamespaceList, Members: &m_IdNamespaceList, Type: smithy.ShapeTypeList, Ext: &eListIdNamespacesOutput_idNamespaceSummaries})
-var sListIdNamespacesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIdNamespacesOutput_nextToken})
-var sListMatchingJobsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMatchingJobsInput, Members: &mListMatchingJobsInput, Type: smithy.ShapeTypeStructure, Ext: &eListMatchingJobsInput})
-var sListMatchingJobsInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListMatchingJobsInput_workflowName})
-var sListMatchingJobsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListMatchingJobsInput_nextToken})
-var sListMatchingJobsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eListMatchingJobsInput_maxResults})
-var sListMatchingJobsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMatchingJobsOutput, Members: &mListMatchingJobsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMatchingJobsOutput})
-var sListMatchingJobsOutput_jobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobs", ID: &i_JobList, Members: &m_JobList, Type: smithy.ShapeTypeList, Ext: &eListMatchingJobsOutput_jobs})
-var sListMatchingJobsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMatchingJobsOutput_nextToken})
-var sListMatchingWorkflowsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMatchingWorkflowsInput, Members: &mListMatchingWorkflowsInput, Type: smithy.ShapeTypeStructure, Ext: &eListMatchingWorkflowsInput})
-var sListMatchingWorkflowsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListMatchingWorkflowsInput_nextToken})
-var sListMatchingWorkflowsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eListMatchingWorkflowsInput_maxResults})
-var sListMatchingWorkflowsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMatchingWorkflowsOutput, Members: &mListMatchingWorkflowsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMatchingWorkflowsOutput})
-var sListMatchingWorkflowsOutput_workflowSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowSummaries", ID: &i_MatchingWorkflowList, Members: &m_MatchingWorkflowList, Type: smithy.ShapeTypeList, Ext: &eListMatchingWorkflowsOutput_workflowSummaries})
-var sListMatchingWorkflowsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMatchingWorkflowsOutput_nextToken})
-var sListProviderServicesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProviderServicesInput, Members: &mListProviderServicesInput, Type: smithy.ShapeTypeStructure, Ext: &eListProviderServicesInput})
-var sListProviderServicesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListProviderServicesInput_nextToken})
-var sListProviderServicesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eListProviderServicesInput_maxResults})
-var sListProviderServicesInput_providerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerName", ID: &i_EntityName, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eListProviderServicesInput_providerName})
-var sListProviderServicesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProviderServicesOutput, Members: &mListProviderServicesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListProviderServicesOutput})
-var sListProviderServicesOutput_providerServiceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "providerServiceSummaries", ID: &i_ProviderServiceList, Members: &m_ProviderServiceList, Type: smithy.ShapeTypeList, Ext: &eListProviderServicesOutput_providerServiceSummaries})
-var sListProviderServicesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProviderServicesOutput_nextToken})
-var sListSchemaMappingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemaMappingsInput, Members: &mListSchemaMappingsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSchemaMappingsInput})
-var sListSchemaMappingsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eListSchemaMappingsInput_nextToken})
-var sListSchemaMappingsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eListSchemaMappingsInput_maxResults})
-var sListSchemaMappingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSchemaMappingsOutput, Members: &mListSchemaMappingsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSchemaMappingsOutput})
-var sListSchemaMappingsOutput_schemaList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaList", ID: &i_SchemaMappingList, Members: &m_SchemaMappingList, Type: smithy.ShapeTypeList, Ext: &eListSchemaMappingsOutput_schemaList})
-var sListSchemaMappingsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSchemaMappingsOutput_nextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_VeniceGlobalArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_tags})
-var sPutPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPolicyInput, Members: &mPutPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &ePutPolicyInput})
-var sPutPolicyInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_VeniceGlobalArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &ePutPolicyInput_arn})
-var sPutPolicyInput_token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "token", ID: &i_PolicyToken, Type: smithy.ShapeTypeString, Ext: &ePutPolicyInput_token})
-var sPutPolicyInput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &ePutPolicyInput_policy})
-var sPutPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutPolicyOutput, Members: &mPutPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutPolicyOutput})
-var sPutPolicyOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_VeniceGlobalArn, Type: smithy.ShapeTypeString, Ext: &ePutPolicyOutput_arn})
-var sPutPolicyOutput_token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "token", ID: &i_PolicyToken, Type: smithy.ShapeTypeString, Ext: &ePutPolicyOutput_token})
-var sPutPolicyOutput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_PolicyDocument, Type: smithy.ShapeTypeString, Ext: &ePutPolicyOutput_policy})
-var sStartIdMappingJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartIdMappingJobInput, Members: &mStartIdMappingJobInput, Type: smithy.ShapeTypeStructure, Ext: &eStartIdMappingJobInput})
-var sStartIdMappingJobInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityNameOrIdMappingWorkflowArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eStartIdMappingJobInput_workflowName})
-var sStartIdMappingJobInput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_IdMappingJobOutputSourceConfig, Members: &m_IdMappingJobOutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eStartIdMappingJobInput_outputSourceConfig})
-var sStartIdMappingJobInput_jobType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobType", ID: &iJobType, Members: &mJobType, Type: smithy.ShapeTypeEnum, Ext: &eStartIdMappingJobInput_jobType})
-var sStartIdMappingJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartIdMappingJobOutput, Members: &mStartIdMappingJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartIdMappingJobOutput})
-var sStartIdMappingJobOutput_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartIdMappingJobOutput_jobId})
-var sStartIdMappingJobOutput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_IdMappingJobOutputSourceConfig, Members: &m_IdMappingJobOutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eStartIdMappingJobOutput_outputSourceConfig})
-var sStartIdMappingJobOutput_jobType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobType", ID: &iJobType, Members: &mJobType, Type: smithy.ShapeTypeEnum, Ext: &eStartIdMappingJobOutput_jobType})
-var sStartMatchingJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMatchingJobInput, Members: &mStartMatchingJobInput, Type: smithy.ShapeTypeStructure, Ext: &eStartMatchingJobInput})
-var sStartMatchingJobInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eStartMatchingJobInput_workflowName})
-var sStartMatchingJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMatchingJobOutput, Members: &mStartMatchingJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartMatchingJobOutput})
-var sStartMatchingJobOutput_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartMatchingJobOutput_jobId})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_VeniceGlobalArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_VeniceGlobalArn, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t52, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateIdMappingWorkflowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIdMappingWorkflowInput, Members: &mUpdateIdMappingWorkflowInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIdMappingWorkflowInput})
-var sUpdateIdMappingWorkflowInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateIdMappingWorkflowInput_workflowName})
-var sUpdateIdMappingWorkflowInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateIdMappingWorkflowInput_description})
-var sUpdateIdMappingWorkflowInput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_IdMappingWorkflowInputSourceConfig, Members: &m_IdMappingWorkflowInputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eUpdateIdMappingWorkflowInput_inputSourceConfig})
-var sUpdateIdMappingWorkflowInput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_IdMappingWorkflowOutputSourceConfig, Members: &m_IdMappingWorkflowOutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eUpdateIdMappingWorkflowInput_outputSourceConfig})
-var sUpdateIdMappingWorkflowInput_idMappingTechniques = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingTechniques", ID: &iIdMappingTechniques, Members: &mIdMappingTechniques, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIdMappingWorkflowInput_idMappingTechniques})
-var sUpdateIdMappingWorkflowInput_incrementalRunConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incrementalRunConfig", ID: &iIdMappingIncrementalRunConfig, Members: &mIdMappingIncrementalRunConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIdMappingWorkflowInput_incrementalRunConfig})
-var sUpdateIdMappingWorkflowInput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_IdMappingRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateIdMappingWorkflowInput_roleArn})
-var sUpdateIdMappingWorkflowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIdMappingWorkflowOutput, Members: &mUpdateIdMappingWorkflowOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIdMappingWorkflowOutput})
-var sUpdateIdMappingWorkflowOutput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eUpdateIdMappingWorkflowOutput_workflowName})
-var sUpdateIdMappingWorkflowOutput_workflowArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowArn", ID: &i_IdMappingWorkflowArn, Type: smithy.ShapeTypeString, Ext: &eUpdateIdMappingWorkflowOutput_workflowArn})
-var sUpdateIdMappingWorkflowOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateIdMappingWorkflowOutput_description})
-var sUpdateIdMappingWorkflowOutput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_IdMappingWorkflowInputSourceConfig, Members: &m_IdMappingWorkflowInputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eUpdateIdMappingWorkflowOutput_inputSourceConfig})
-var sUpdateIdMappingWorkflowOutput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_IdMappingWorkflowOutputSourceConfig, Members: &m_IdMappingWorkflowOutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eUpdateIdMappingWorkflowOutput_outputSourceConfig})
-var sUpdateIdMappingWorkflowOutput_idMappingTechniques = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingTechniques", ID: &iIdMappingTechniques, Members: &mIdMappingTechniques, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIdMappingWorkflowOutput_idMappingTechniques})
-var sUpdateIdMappingWorkflowOutput_incrementalRunConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incrementalRunConfig", ID: &iIdMappingIncrementalRunConfig, Members: &mIdMappingIncrementalRunConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIdMappingWorkflowOutput_incrementalRunConfig})
-var sUpdateIdMappingWorkflowOutput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_IdMappingRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateIdMappingWorkflowOutput_roleArn})
-var sUpdateIdNamespaceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIdNamespaceInput, Members: &mUpdateIdNamespaceInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIdNamespaceInput})
-var sUpdateIdNamespaceInput_idNamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateIdNamespaceInput_idNamespaceName})
-var sUpdateIdNamespaceInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateIdNamespaceInput_description})
-var sUpdateIdNamespaceInput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_IdNamespaceInputSourceConfig, Members: &m_IdNamespaceInputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eUpdateIdNamespaceInput_inputSourceConfig})
-var sUpdateIdNamespaceInput_idMappingWorkflowProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingWorkflowProperties", ID: &i_IdNamespaceIdMappingWorkflowPropertiesList, Members: &m_IdNamespaceIdMappingWorkflowPropertiesList, Type: smithy.ShapeTypeList, Ext: &eUpdateIdNamespaceInput_idMappingWorkflowProperties})
-var sUpdateIdNamespaceInput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateIdNamespaceInput_roleArn})
-var sUpdateIdNamespaceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIdNamespaceOutput, Members: &mUpdateIdNamespaceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIdNamespaceOutput})
-var sUpdateIdNamespaceOutput_idNamespaceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eUpdateIdNamespaceOutput_idNamespaceName})
-var sUpdateIdNamespaceOutput_idNamespaceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idNamespaceArn", ID: &i_IdNamespaceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateIdNamespaceOutput_idNamespaceArn})
-var sUpdateIdNamespaceOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateIdNamespaceOutput_description})
-var sUpdateIdNamespaceOutput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_IdNamespaceInputSourceConfig, Members: &m_IdNamespaceInputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eUpdateIdNamespaceOutput_inputSourceConfig})
-var sUpdateIdNamespaceOutput_idMappingWorkflowProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idMappingWorkflowProperties", ID: &i_IdNamespaceIdMappingWorkflowPropertiesList, Members: &m_IdNamespaceIdMappingWorkflowPropertiesList, Type: smithy.ShapeTypeList, Ext: &eUpdateIdNamespaceOutput_idMappingWorkflowProperties})
-var sUpdateIdNamespaceOutput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iIdNamespaceType, Members: &mIdNamespaceType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateIdNamespaceOutput_type})
-var sUpdateIdNamespaceOutput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateIdNamespaceOutput_roleArn})
-var sUpdateIdNamespaceOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateIdNamespaceOutput_createdAt})
-var sUpdateIdNamespaceOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateIdNamespaceOutput_updatedAt})
-var sUpdateMatchingWorkflowInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMatchingWorkflowInput, Members: &mUpdateMatchingWorkflowInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMatchingWorkflowInput})
-var sUpdateMatchingWorkflowInput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateMatchingWorkflowInput_workflowName})
-var sUpdateMatchingWorkflowInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateMatchingWorkflowInput_description})
-var sUpdateMatchingWorkflowInput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_InputSourceConfig, Members: &m_InputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eUpdateMatchingWorkflowInput_inputSourceConfig})
-var sUpdateMatchingWorkflowInput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_OutputSourceConfig, Members: &m_OutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eUpdateMatchingWorkflowInput_outputSourceConfig})
-var sUpdateMatchingWorkflowInput_resolutionTechniques = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolutionTechniques", ID: &iResolutionTechniques, Members: &mResolutionTechniques, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMatchingWorkflowInput_resolutionTechniques})
-var sUpdateMatchingWorkflowInput_incrementalRunConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incrementalRunConfig", ID: &iIncrementalRunConfig, Members: &mIncrementalRunConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMatchingWorkflowInput_incrementalRunConfig})
-var sUpdateMatchingWorkflowInput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateMatchingWorkflowInput_roleArn})
-var sUpdateMatchingWorkflowOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMatchingWorkflowOutput, Members: &mUpdateMatchingWorkflowOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMatchingWorkflowOutput})
-var sUpdateMatchingWorkflowOutput_workflowName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workflowName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eUpdateMatchingWorkflowOutput_workflowName})
-var sUpdateMatchingWorkflowOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateMatchingWorkflowOutput_description})
-var sUpdateMatchingWorkflowOutput_inputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceConfig", ID: &i_InputSourceConfig, Members: &m_InputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eUpdateMatchingWorkflowOutput_inputSourceConfig})
-var sUpdateMatchingWorkflowOutput_outputSourceConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSourceConfig", ID: &i_OutputSourceConfig, Members: &m_OutputSourceConfig, Type: smithy.ShapeTypeList, Ext: &eUpdateMatchingWorkflowOutput_outputSourceConfig})
-var sUpdateMatchingWorkflowOutput_resolutionTechniques = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolutionTechniques", ID: &iResolutionTechniques, Members: &mResolutionTechniques, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMatchingWorkflowOutput_resolutionTechniques})
-var sUpdateMatchingWorkflowOutput_incrementalRunConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incrementalRunConfig", ID: &iIncrementalRunConfig, Members: &mIncrementalRunConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMatchingWorkflowOutput_incrementalRunConfig})
-var sUpdateMatchingWorkflowOutput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateMatchingWorkflowOutput_roleArn})
-var sUpdateSchemaMappingInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSchemaMappingInput, Members: &mUpdateSchemaMappingInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSchemaMappingInput})
-var sUpdateSchemaMappingInput_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_EntityName, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eUpdateSchemaMappingInput_schemaName})
-var sUpdateSchemaMappingInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateSchemaMappingInput_description})
-var sUpdateSchemaMappingInput_mappedInputFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappedInputFields", ID: &i_SchemaInputAttributes, Members: &m_SchemaInputAttributes, Type: smithy.ShapeTypeList, Ext: &eUpdateSchemaMappingInput_mappedInputFields})
-var sUpdateSchemaMappingOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSchemaMappingOutput, Members: &mUpdateSchemaMappingOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSchemaMappingOutput})
-var sUpdateSchemaMappingOutput_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eUpdateSchemaMappingOutput_schemaName})
-var sUpdateSchemaMappingOutput_schemaArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaArn", ID: &i_SchemaMappingArn, Type: smithy.ShapeTypeString, Ext: &eUpdateSchemaMappingOutput_schemaArn})
-var sUpdateSchemaMappingOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateSchemaMappingOutput_description})
-var sUpdateSchemaMappingOutput_mappedInputFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mappedInputFields", ID: &i_SchemaInputAttributes, Members: &m_SchemaInputAttributes, Type: smithy.ShapeTypeList, Ext: &eUpdateSchemaMappingOutput_mappedInputFields})
-
-var AddPolicyStatement = &sAddPolicyStatement
-
-var BatchDeleteUniqueId = &sBatchDeleteUniqueId
-
-var CreateIdMappingWorkflow = &sCreateIdMappingWorkflow
-
-var CreateIdNamespace = &sCreateIdNamespace
-
-var CreateMatchingWorkflow = &sCreateMatchingWorkflow
-
-var CreateSchemaMapping = &sCreateSchemaMapping
-
-var DeleteIdMappingWorkflow = &sDeleteIdMappingWorkflow
-
-var DeleteIdNamespace = &sDeleteIdNamespace
-
-var DeleteMatchingWorkflow = &sDeleteMatchingWorkflow
-
-var DeletePolicyStatement = &sDeletePolicyStatement
-
-var DeleteSchemaMapping = &sDeleteSchemaMapping
-
-var GenerateMatchId = &sGenerateMatchId
-
-var GetIdMappingJob = &sGetIdMappingJob
-
-var GetIdMappingWorkflow = &sGetIdMappingWorkflow
-
-var GetIdNamespace = &sGetIdNamespace
-
-var GetMatchId = &sGetMatchId
-
-var GetMatchingJob = &sGetMatchingJob
-
-var GetMatchingWorkflow = &sGetMatchingWorkflow
-
-var GetPolicy = &sGetPolicy
-
-var GetProviderService = &sGetProviderService
-
-var GetSchemaMapping = &sGetSchemaMapping
-
-var ListIdMappingJobs = &sListIdMappingJobs
-
-var ListIdMappingWorkflows = &sListIdMappingWorkflows
-
-var ListIdNamespaces = &sListIdNamespaces
-
-var ListMatchingJobs = &sListMatchingJobs
-
-var ListMatchingWorkflows = &sListMatchingWorkflows
-
-var ListProviderServices = &sListProviderServices
-
-var ListSchemaMappings = &sListSchemaMappings
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutPolicy = &sPutPolicy
-
-var StartIdMappingJob = &sStartIdMappingJob
-
-var StartMatchingJob = &sStartMatchingJob
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateIdMappingWorkflow = &sUpdateIdMappingWorkflow
-
-var UpdateIdNamespace = &sUpdateIdNamespace
-
-var UpdateMatchingWorkflow = &sUpdateMatchingWorkflow
-
-var UpdateSchemaMapping = &sUpdateSchemaMapping
-
-var _AWSVeniceService = &s_AWSVeniceService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AttributeMatchingModel = &sAttributeMatchingModel
-var AttributeMatchingModel_ONE_TO_ONE = &sAttributeMatchingModel_ONE_TO_ONE
-var AttributeMatchingModel_MANY_TO_MANY = &sAttributeMatchingModel_MANY_TO_MANY
-
-var _AttributeName = &s_AttributeName
-
-var _AwsAccountId = &s_AwsAccountId
-
-var _AwsAccountIdList = &s_AwsAccountIdList
-var _AwsAccountIdList_member = &s_AwsAccountIdList_member
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var _CustomerProfilesDomainArn = &s_CustomerProfilesDomainArn
-
-var CustomerProfilesIntegrationConfig = &sCustomerProfilesIntegrationConfig
-var CustomerProfilesIntegrationConfig_domainArn = &sCustomerProfilesIntegrationConfig_domainArn
-var CustomerProfilesIntegrationConfig_objectTypeArn = &sCustomerProfilesIntegrationConfig_objectTypeArn
-
-var _CustomerProfilesObjectTypeArn = &s_CustomerProfilesObjectTypeArn
-
-var DeletedUniqueId = &sDeletedUniqueId
-var DeletedUniqueId_uniqueId = &sDeletedUniqueId_uniqueId
-
-var _DeletedUniqueIdList = &s_DeletedUniqueIdList
-var _DeletedUniqueIdList_member = &s_DeletedUniqueIdList_member
-
-var DeleteUniqueIdError = &sDeleteUniqueIdError
-var DeleteUniqueIdError_uniqueId = &sDeleteUniqueIdError_uniqueId
-var DeleteUniqueIdError_errorType = &sDeleteUniqueIdError_errorType
-
-var _DeleteUniqueIdErrorsList = &s_DeleteUniqueIdErrorsList
-var _DeleteUniqueIdErrorsList_member = &s_DeleteUniqueIdErrorsList_member
-
-var DeleteUniqueIdErrorType = &sDeleteUniqueIdErrorType
-var DeleteUniqueIdErrorType_SERVICE_ERROR = &sDeleteUniqueIdErrorType_SERVICE_ERROR
-var DeleteUniqueIdErrorType_VALIDATION_ERROR = &sDeleteUniqueIdErrorType_VALIDATION_ERROR
-
-var DeleteUniqueIdStatus = &sDeleteUniqueIdStatus
-var DeleteUniqueIdStatus_COMPLETED = &sDeleteUniqueIdStatus_COMPLETED
-var DeleteUniqueIdStatus_ACCEPTED = &sDeleteUniqueIdStatus_ACCEPTED
-
-var _Description = &s_Description
-
-var _DisconnectedUniqueIdsList = &s_DisconnectedUniqueIdsList
-var _DisconnectedUniqueIdsList_member = &s_DisconnectedUniqueIdsList_member
-
-var _EntityName = &s_EntityName
-
-var _EntityNameOrIdMappingWorkflowArn = &s_EntityNameOrIdMappingWorkflowArn
-
-var _EntityNameOrIdNamespaceArn = &s_EntityNameOrIdNamespaceArn
-
-var ErrorDetails = &sErrorDetails
-var ErrorDetails_errorMessage = &sErrorDetails_errorMessage
-
-var _ErrorMessage = &s_ErrorMessage
-
-var ExceedsLimitException = &sExceedsLimitException
-var ExceedsLimitException_message = &sExceedsLimitException_message
-var ExceedsLimitException_quotaName = &sExceedsLimitException_quotaName
-var ExceedsLimitException_quotaValue = &sExceedsLimitException_quotaValue
-
-var FailedRecord = &sFailedRecord
-var FailedRecord_inputSourceARN = &sFailedRecord_inputSourceARN
-var FailedRecord_uniqueId = &sFailedRecord_uniqueId
-var FailedRecord_errorMessage = &sFailedRecord_errorMessage
-
-var _FailedRecordsList = &s_FailedRecordsList
-var _FailedRecordsList_member = &s_FailedRecordsList_member
-
-var _HeaderSafeUniqueId = &s_HeaderSafeUniqueId
-
-var IdMappingIncrementalRunConfig = &sIdMappingIncrementalRunConfig
-var IdMappingIncrementalRunConfig_incrementalRunType = &sIdMappingIncrementalRunConfig_incrementalRunType
-
-var IdMappingIncrementalRunType = &sIdMappingIncrementalRunType
-var IdMappingIncrementalRunType_ON_DEMAND = &sIdMappingIncrementalRunType_ON_DEMAND
-
-var IdMappingJobMetrics = &sIdMappingJobMetrics
-var IdMappingJobMetrics_inputRecords = &sIdMappingJobMetrics_inputRecords
-var IdMappingJobMetrics_totalRecordsProcessed = &sIdMappingJobMetrics_totalRecordsProcessed
-var IdMappingJobMetrics_recordsNotProcessed = &sIdMappingJobMetrics_recordsNotProcessed
-var IdMappingJobMetrics_deleteRecordsProcessed = &sIdMappingJobMetrics_deleteRecordsProcessed
-var IdMappingJobMetrics_totalMappedRecords = &sIdMappingJobMetrics_totalMappedRecords
-var IdMappingJobMetrics_totalMappedSourceRecords = &sIdMappingJobMetrics_totalMappedSourceRecords
-var IdMappingJobMetrics_totalMappedTargetRecords = &sIdMappingJobMetrics_totalMappedTargetRecords
-var IdMappingJobMetrics_uniqueRecordsLoaded = &sIdMappingJobMetrics_uniqueRecordsLoaded
-var IdMappingJobMetrics_newMappedRecords = &sIdMappingJobMetrics_newMappedRecords
-var IdMappingJobMetrics_newMappedSourceRecords = &sIdMappingJobMetrics_newMappedSourceRecords
-var IdMappingJobMetrics_newMappedTargetRecords = &sIdMappingJobMetrics_newMappedTargetRecords
-var IdMappingJobMetrics_newUniqueRecordsLoaded = &sIdMappingJobMetrics_newUniqueRecordsLoaded
-var IdMappingJobMetrics_mappedRecordsRemoved = &sIdMappingJobMetrics_mappedRecordsRemoved
-var IdMappingJobMetrics_mappedSourceRecordsRemoved = &sIdMappingJobMetrics_mappedSourceRecordsRemoved
-var IdMappingJobMetrics_mappedTargetRecordsRemoved = &sIdMappingJobMetrics_mappedTargetRecordsRemoved
-
-var IdMappingJobOutputSource = &sIdMappingJobOutputSource
-var IdMappingJobOutputSource_roleArn = &sIdMappingJobOutputSource_roleArn
-var IdMappingJobOutputSource_outputS3Path = &sIdMappingJobOutputSource_outputS3Path
-var IdMappingJobOutputSource_KMSArn = &sIdMappingJobOutputSource_KMSArn
-
-var _IdMappingJobOutputSourceConfig = &s_IdMappingJobOutputSourceConfig
-var _IdMappingJobOutputSourceConfig_member = &s_IdMappingJobOutputSourceConfig_member
-
-var _IdMappingRoleArn = &s_IdMappingRoleArn
-
-var IdMappingRuleBasedProperties = &sIdMappingRuleBasedProperties
-var IdMappingRuleBasedProperties_rules = &sIdMappingRuleBasedProperties_rules
-var IdMappingRuleBasedProperties_ruleDefinitionType = &sIdMappingRuleBasedProperties_ruleDefinitionType
-var IdMappingRuleBasedProperties_attributeMatchingModel = &sIdMappingRuleBasedProperties_attributeMatchingModel
-var IdMappingRuleBasedProperties_recordMatchingModel = &sIdMappingRuleBasedProperties_recordMatchingModel
-
-var IdMappingTechniques = &sIdMappingTechniques
-var IdMappingTechniques_idMappingType = &sIdMappingTechniques_idMappingType
-var IdMappingTechniques_ruleBasedProperties = &sIdMappingTechniques_ruleBasedProperties
-var IdMappingTechniques_providerProperties = &sIdMappingTechniques_providerProperties
-
-var IdMappingType = &sIdMappingType
-var IdMappingType_PROVIDER = &sIdMappingType_PROVIDER
-var IdMappingType_RULE_BASED = &sIdMappingType_RULE_BASED
-
-var _IdMappingWorkflowArn = &s_IdMappingWorkflowArn
-
-var IdMappingWorkflowInputSource = &sIdMappingWorkflowInputSource
-var IdMappingWorkflowInputSource_inputSourceARN = &sIdMappingWorkflowInputSource_inputSourceARN
-var IdMappingWorkflowInputSource_schemaName = &sIdMappingWorkflowInputSource_schemaName
-var IdMappingWorkflowInputSource_type = &sIdMappingWorkflowInputSource_type
-
-var _IdMappingWorkflowInputSourceConfig = &s_IdMappingWorkflowInputSourceConfig
-var _IdMappingWorkflowInputSourceConfig_member = &s_IdMappingWorkflowInputSourceConfig_member
-
-var _IdMappingWorkflowList = &s_IdMappingWorkflowList
-var _IdMappingWorkflowList_member = &s_IdMappingWorkflowList_member
-
-var IdMappingWorkflowOutputSource = &sIdMappingWorkflowOutputSource
-var IdMappingWorkflowOutputSource_KMSArn = &sIdMappingWorkflowOutputSource_KMSArn
-var IdMappingWorkflowOutputSource_outputS3Path = &sIdMappingWorkflowOutputSource_outputS3Path
-
-var _IdMappingWorkflowOutputSourceConfig = &s_IdMappingWorkflowOutputSourceConfig
-var _IdMappingWorkflowOutputSourceConfig_member = &s_IdMappingWorkflowOutputSourceConfig_member
-
-var IdMappingWorkflowRuleDefinitionType = &sIdMappingWorkflowRuleDefinitionType
-var IdMappingWorkflowRuleDefinitionType_SOURCE = &sIdMappingWorkflowRuleDefinitionType_SOURCE
-var IdMappingWorkflowRuleDefinitionType_TARGET = &sIdMappingWorkflowRuleDefinitionType_TARGET
-
-var _IdMappingWorkflowRuleDefinitionTypeList = &s_IdMappingWorkflowRuleDefinitionTypeList
-var _IdMappingWorkflowRuleDefinitionTypeList_member = &s_IdMappingWorkflowRuleDefinitionTypeList_member
-
-var IdMappingWorkflowSummary = &sIdMappingWorkflowSummary
-var IdMappingWorkflowSummary_workflowName = &sIdMappingWorkflowSummary_workflowName
-var IdMappingWorkflowSummary_workflowArn = &sIdMappingWorkflowSummary_workflowArn
-var IdMappingWorkflowSummary_createdAt = &sIdMappingWorkflowSummary_createdAt
-var IdMappingWorkflowSummary_updatedAt = &sIdMappingWorkflowSummary_updatedAt
-
-var _IdNamespaceArn = &s_IdNamespaceArn
-
-var IdNamespaceIdMappingWorkflowMetadata = &sIdNamespaceIdMappingWorkflowMetadata
-var IdNamespaceIdMappingWorkflowMetadata_idMappingType = &sIdNamespaceIdMappingWorkflowMetadata_idMappingType
-
-var _IdNamespaceIdMappingWorkflowMetadataList = &s_IdNamespaceIdMappingWorkflowMetadataList
-var _IdNamespaceIdMappingWorkflowMetadataList_member = &s_IdNamespaceIdMappingWorkflowMetadataList_member
-
-var IdNamespaceIdMappingWorkflowProperties = &sIdNamespaceIdMappingWorkflowProperties
-var IdNamespaceIdMappingWorkflowProperties_idMappingType = &sIdNamespaceIdMappingWorkflowProperties_idMappingType
-var IdNamespaceIdMappingWorkflowProperties_ruleBasedProperties = &sIdNamespaceIdMappingWorkflowProperties_ruleBasedProperties
-var IdNamespaceIdMappingWorkflowProperties_providerProperties = &sIdNamespaceIdMappingWorkflowProperties_providerProperties
-
-var _IdNamespaceIdMappingWorkflowPropertiesList = &s_IdNamespaceIdMappingWorkflowPropertiesList
-var _IdNamespaceIdMappingWorkflowPropertiesList_member = &s_IdNamespaceIdMappingWorkflowPropertiesList_member
-
-var IdNamespaceInputSource = &sIdNamespaceInputSource
-var IdNamespaceInputSource_inputSourceARN = &sIdNamespaceInputSource_inputSourceARN
-var IdNamespaceInputSource_schemaName = &sIdNamespaceInputSource_schemaName
-
-var _IdNamespaceInputSourceConfig = &s_IdNamespaceInputSourceConfig
-var _IdNamespaceInputSourceConfig_member = &s_IdNamespaceInputSourceConfig_member
-
-var _IdNamespaceList = &s_IdNamespaceList
-var _IdNamespaceList_member = &s_IdNamespaceList_member
-
-var IdNamespaceSummary = &sIdNamespaceSummary
-var IdNamespaceSummary_idNamespaceName = &sIdNamespaceSummary_idNamespaceName
-var IdNamespaceSummary_idNamespaceArn = &sIdNamespaceSummary_idNamespaceArn
-var IdNamespaceSummary_description = &sIdNamespaceSummary_description
-var IdNamespaceSummary_idMappingWorkflowProperties = &sIdNamespaceSummary_idMappingWorkflowProperties
-var IdNamespaceSummary_type = &sIdNamespaceSummary_type
-var IdNamespaceSummary_createdAt = &sIdNamespaceSummary_createdAt
-var IdNamespaceSummary_updatedAt = &sIdNamespaceSummary_updatedAt
-
-var IdNamespaceType = &sIdNamespaceType
-var IdNamespaceType_SOURCE = &sIdNamespaceType_SOURCE
-var IdNamespaceType_TARGET = &sIdNamespaceType_TARGET
-
-var IncrementalRunConfig = &sIncrementalRunConfig
-var IncrementalRunConfig_incrementalRunType = &sIncrementalRunConfig_incrementalRunType
-
-var IncrementalRunType = &sIncrementalRunType
-var IncrementalRunType_IMMEDIATE = &sIncrementalRunType_IMMEDIATE
-
-var InputSource = &sInputSource
-var InputSource_inputSourceARN = &sInputSource_inputSourceARN
-var InputSource_schemaName = &sInputSource_schemaName
-var InputSource_applyNormalization = &sInputSource_applyNormalization
-
-var _InputSourceARN = &s_InputSourceARN
-
-var _InputSourceConfig = &s_InputSourceConfig
-var _InputSourceConfig_member = &s_InputSourceConfig_member
-
-var IntermediateSourceConfiguration = &sIntermediateSourceConfiguration
-var IntermediateSourceConfiguration_intermediateS3Path = &sIntermediateSourceConfiguration_intermediateS3Path
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _JobId = &s_JobId
-
-var _JobList = &s_JobList
-var _JobList_member = &s_JobList_member
-
-var JobMetrics = &sJobMetrics
-var JobMetrics_inputRecords = &sJobMetrics_inputRecords
-var JobMetrics_totalRecordsProcessed = &sJobMetrics_totalRecordsProcessed
-var JobMetrics_recordsNotProcessed = &sJobMetrics_recordsNotProcessed
-var JobMetrics_deleteRecordsProcessed = &sJobMetrics_deleteRecordsProcessed
-var JobMetrics_matchIDs = &sJobMetrics_matchIDs
-
-var JobOutputSource = &sJobOutputSource
-var JobOutputSource_roleArn = &sJobOutputSource_roleArn
-var JobOutputSource_outputS3Path = &sJobOutputSource_outputS3Path
-var JobOutputSource_KMSArn = &sJobOutputSource_KMSArn
-
-var _JobOutputSourceConfig = &s_JobOutputSourceConfig
-var _JobOutputSourceConfig_member = &s_JobOutputSourceConfig_member
-
-var JobStatus = &sJobStatus
-var JobStatus_RUNNING = &sJobStatus_RUNNING
-var JobStatus_SUCCEEDED = &sJobStatus_SUCCEEDED
-var JobStatus_FAILED = &sJobStatus_FAILED
-var JobStatus_QUEUED = &sJobStatus_QUEUED
-
-var JobSummary = &sJobSummary
-var JobSummary_jobId = &sJobSummary_jobId
-var JobSummary_status = &sJobSummary_status
-var JobSummary_startTime = &sJobSummary_startTime
-var JobSummary_endTime = &sJobSummary_endTime
-
-var JobType = &sJobType
-var JobType_BATCH = &sJobType_BATCH
-var JobType_INCREMENTAL = &sJobType_INCREMENTAL
-var JobType_DELETE_ONLY = &sJobType_DELETE_ONLY
-
-var _KMSArn = &s_KMSArn
-
-var MatchedRecord = &sMatchedRecord
-var MatchedRecord_inputSourceARN = &sMatchedRecord_inputSourceARN
-var MatchedRecord_recordId = &sMatchedRecord_recordId
-
-var _MatchedRecordsList = &s_MatchedRecordsList
-var _MatchedRecordsList_member = &s_MatchedRecordsList_member
-
-var MatchGroup = &sMatchGroup
-var MatchGroup_records = &sMatchGroup_records
-var MatchGroup_matchId = &sMatchGroup_matchId
-var MatchGroup_matchRule = &sMatchGroup_matchRule
-
-var _MatchGroupsList = &s_MatchGroupsList
-var _MatchGroupsList_member = &s_MatchGroupsList_member
-
-var MatchingConfig = &sMatchingConfig
-var MatchingConfig_enableTransitiveMatching = &sMatchingConfig_enableTransitiveMatching
-
-var _MatchingKeys = &s_MatchingKeys
-var _MatchingKeys_member = &s_MatchingKeys_member
-
-var _MatchingWorkflowArn = &s_MatchingWorkflowArn
-
-var _MatchingWorkflowList = &s_MatchingWorkflowList
-var _MatchingWorkflowList_member = &s_MatchingWorkflowList_member
-
-var MatchingWorkflowSummary = &sMatchingWorkflowSummary
-var MatchingWorkflowSummary_workflowName = &sMatchingWorkflowSummary_workflowName
-var MatchingWorkflowSummary_workflowArn = &sMatchingWorkflowSummary_workflowArn
-var MatchingWorkflowSummary_createdAt = &sMatchingWorkflowSummary_createdAt
-var MatchingWorkflowSummary_updatedAt = &sMatchingWorkflowSummary_updatedAt
-var MatchingWorkflowSummary_resolutionType = &sMatchingWorkflowSummary_resolutionType
-
-var MatchPurpose = &sMatchPurpose
-var MatchPurpose_IDENTIFIER_GENERATION = &sMatchPurpose_IDENTIFIER_GENERATION
-var MatchPurpose_INDEXING = &sMatchPurpose_INDEXING
-
-var NamespaceProviderProperties = &sNamespaceProviderProperties
-var NamespaceProviderProperties_providerServiceArn = &sNamespaceProviderProperties_providerServiceArn
-var NamespaceProviderProperties_providerConfiguration = &sNamespaceProviderProperties_providerConfiguration
-
-var NamespaceRuleBasedProperties = &sNamespaceRuleBasedProperties
-var NamespaceRuleBasedProperties_rules = &sNamespaceRuleBasedProperties_rules
-var NamespaceRuleBasedProperties_ruleDefinitionTypes = &sNamespaceRuleBasedProperties_ruleDefinitionTypes
-var NamespaceRuleBasedProperties_attributeMatchingModel = &sNamespaceRuleBasedProperties_attributeMatchingModel
-var NamespaceRuleBasedProperties_recordMatchingModels = &sNamespaceRuleBasedProperties_recordMatchingModels
-
-var _NextToken = &s_NextToken
-
-var _OptionalS3Path = &s_OptionalS3Path
-
-var OutputAttribute = &sOutputAttribute
-var OutputAttribute_name = &sOutputAttribute_name
-var OutputAttribute_hashed = &sOutputAttribute_hashed
-
-var _OutputAttributes = &s_OutputAttributes
-var _OutputAttributes_member = &s_OutputAttributes_member
-
-var OutputSource = &sOutputSource
-var OutputSource_KMSArn = &sOutputSource_KMSArn
-var OutputSource_outputS3Path = &sOutputSource_outputS3Path
-var OutputSource_output = &sOutputSource_output
-var OutputSource_applyNormalization = &sOutputSource_applyNormalization
-var OutputSource_customerProfilesIntegrationConfig = &sOutputSource_customerProfilesIntegrationConfig
-
-var _OutputSourceConfig = &s_OutputSourceConfig
-var _OutputSourceConfig_member = &s_OutputSourceConfig_member
-
-var _PolicyDocument = &s_PolicyDocument
-
-var _PolicyToken = &s_PolicyToken
-
-var ProcessingType = &sProcessingType
-var ProcessingType_CONSISTENT = &sProcessingType_CONSISTENT
-var ProcessingType_EVENTUAL = &sProcessingType_EVENTUAL
-var ProcessingType_EVENTUAL_NO_LOOKUP = &sProcessingType_EVENTUAL_NO_LOOKUP
-
-var ProviderComponentSchema = &sProviderComponentSchema
-var ProviderComponentSchema_schemas = &sProviderComponentSchema_schemas
-var ProviderComponentSchema_providerSchemaAttributes = &sProviderComponentSchema_providerSchemaAttributes
-
-var ProviderEndpointConfiguration = &sProviderEndpointConfiguration
-var ProviderEndpointConfiguration_marketplaceConfiguration = &sProviderEndpointConfiguration_marketplaceConfiguration
-
-var ProviderIdNameSpaceConfiguration = &sProviderIdNameSpaceConfiguration
-var ProviderIdNameSpaceConfiguration_description = &sProviderIdNameSpaceConfiguration_description
-var ProviderIdNameSpaceConfiguration_providerTargetConfigurationDefinition = &sProviderIdNameSpaceConfiguration_providerTargetConfigurationDefinition
-var ProviderIdNameSpaceConfiguration_providerSourceConfigurationDefinition = &sProviderIdNameSpaceConfiguration_providerSourceConfigurationDefinition
-
-var ProviderIntermediateDataAccessConfiguration = &sProviderIntermediateDataAccessConfiguration
-var ProviderIntermediateDataAccessConfiguration_awsAccountIds = &sProviderIntermediateDataAccessConfiguration_awsAccountIds
-var ProviderIntermediateDataAccessConfiguration_requiredBucketActions = &sProviderIntermediateDataAccessConfiguration_requiredBucketActions
-
-var ProviderMarketplaceConfiguration = &sProviderMarketplaceConfiguration
-var ProviderMarketplaceConfiguration_dataSetId = &sProviderMarketplaceConfiguration_dataSetId
-var ProviderMarketplaceConfiguration_revisionId = &sProviderMarketplaceConfiguration_revisionId
-var ProviderMarketplaceConfiguration_assetId = &sProviderMarketplaceConfiguration_assetId
-var ProviderMarketplaceConfiguration_listingId = &sProviderMarketplaceConfiguration_listingId
-
-var ProviderProperties = &sProviderProperties
-var ProviderProperties_providerServiceArn = &sProviderProperties_providerServiceArn
-var ProviderProperties_providerConfiguration = &sProviderProperties_providerConfiguration
-var ProviderProperties_intermediateSourceConfiguration = &sProviderProperties_intermediateSourceConfiguration
-
-var ProviderSchemaAttribute = &sProviderSchemaAttribute
-var ProviderSchemaAttribute_fieldName = &sProviderSchemaAttribute_fieldName
-var ProviderSchemaAttribute_type = &sProviderSchemaAttribute_type
-var ProviderSchemaAttribute_subType = &sProviderSchemaAttribute_subType
-var ProviderSchemaAttribute_hashing = &sProviderSchemaAttribute_hashing
-
-var _ProviderSchemaAttributes = &s_ProviderSchemaAttributes
-var _ProviderSchemaAttributes_member = &s_ProviderSchemaAttributes_member
-
-var _ProviderServiceArn = &s_ProviderServiceArn
-
-var _ProviderServiceDisplayName = &s_ProviderServiceDisplayName
-
-var _ProviderServiceList = &s_ProviderServiceList
-var _ProviderServiceList_member = &s_ProviderServiceList_member
-
-var ProviderServiceSummary = &sProviderServiceSummary
-var ProviderServiceSummary_providerServiceArn = &sProviderServiceSummary_providerServiceArn
-var ProviderServiceSummary_providerName = &sProviderServiceSummary_providerName
-var ProviderServiceSummary_providerServiceDisplayName = &sProviderServiceSummary_providerServiceDisplayName
-var ProviderServiceSummary_providerServiceName = &sProviderServiceSummary_providerServiceName
-var ProviderServiceSummary_providerServiceType = &sProviderServiceSummary_providerServiceType
-
-var Record = &sRecord
-var Record_inputSourceARN = &sRecord_inputSourceARN
-var Record_uniqueId = &sRecord_uniqueId
-var Record_recordAttributeMap = &sRecord_recordAttributeMap
-
-var _RecordAttributeMap = &s_RecordAttributeMap
-var _RecordAttributeMap_key = &s_RecordAttributeMap_key
-var _RecordAttributeMap_value = &s_RecordAttributeMap_value
-
-var _RecordAttributeMapString255 = &s_RecordAttributeMapString255
-var _RecordAttributeMapString255_key = &s_RecordAttributeMapString255_key
-var _RecordAttributeMapString255_value = &s_RecordAttributeMapString255_value
-
-var _RecordList = &s_RecordList
-var _RecordList_member = &s_RecordList_member
-
-var RecordMatchingModel = &sRecordMatchingModel
-var RecordMatchingModel_ONE_SOURCE_TO_ONE_TARGET = &sRecordMatchingModel_ONE_SOURCE_TO_ONE_TARGET
-var RecordMatchingModel_MANY_SOURCE_TO_ONE_TARGET = &sRecordMatchingModel_MANY_SOURCE_TO_ONE_TARGET
-
-var _RecordMatchingModelList = &s_RecordMatchingModelList
-var _RecordMatchingModelList_member = &s_RecordMatchingModelList_member
-
-var _RequiredBucketActionsList = &s_RequiredBucketActionsList
-var _RequiredBucketActionsList_member = &s_RequiredBucketActionsList_member
-
-var ResolutionTechniques = &sResolutionTechniques
-var ResolutionTechniques_resolutionType = &sResolutionTechniques_resolutionType
-var ResolutionTechniques_ruleBasedProperties = &sResolutionTechniques_ruleBasedProperties
-var ResolutionTechniques_ruleConditionProperties = &sResolutionTechniques_ruleConditionProperties
-var ResolutionTechniques_enableRealTimeMatching = &sResolutionTechniques_enableRealTimeMatching
-var ResolutionTechniques_providerProperties = &sResolutionTechniques_providerProperties
-
-var ResolutionType = &sResolutionType
-var ResolutionType_RULE_MATCHING = &sResolutionType_RULE_MATCHING
-var ResolutionType_ML_MATCHING = &sResolutionType_ML_MATCHING
-var ResolutionType_PROVIDER = &sResolutionType_PROVIDER
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _RoleArn = &s_RoleArn
-
-var Rule = &sRule
-var Rule_ruleName = &sRule_ruleName
-var Rule_matchingKeys = &sRule_matchingKeys
-
-var RuleBasedProperties = &sRuleBasedProperties
-var RuleBasedProperties_rules = &sRuleBasedProperties_rules
-var RuleBasedProperties_attributeMatchingModel = &sRuleBasedProperties_attributeMatchingModel
-var RuleBasedProperties_matchPurpose = &sRuleBasedProperties_matchPurpose
-
-var RuleCondition = &sRuleCondition
-var RuleCondition_ruleName = &sRuleCondition_ruleName
-var RuleCondition_condition = &sRuleCondition_condition
-
-var _RuleConditionList = &s_RuleConditionList
-var _RuleConditionList_member = &s_RuleConditionList_member
-
-var RuleConditionProperties = &sRuleConditionProperties
-var RuleConditionProperties_rules = &sRuleConditionProperties_rules
-var RuleConditionProperties_matchingConfig = &sRuleConditionProperties_matchingConfig
-
-var _RuleList = &s_RuleList
-var _RuleList_member = &s_RuleList_member
-
-var _S3Path = &s_S3Path
-
-var SchemaAttributeType = &sSchemaAttributeType
-var SchemaAttributeType_NAME = &sSchemaAttributeType_NAME
-var SchemaAttributeType_NAME_FIRST = &sSchemaAttributeType_NAME_FIRST
-var SchemaAttributeType_NAME_MIDDLE = &sSchemaAttributeType_NAME_MIDDLE
-var SchemaAttributeType_NAME_LAST = &sSchemaAttributeType_NAME_LAST
-var SchemaAttributeType_ADDRESS = &sSchemaAttributeType_ADDRESS
-var SchemaAttributeType_ADDRESS_STREET1 = &sSchemaAttributeType_ADDRESS_STREET1
-var SchemaAttributeType_ADDRESS_STREET2 = &sSchemaAttributeType_ADDRESS_STREET2
-var SchemaAttributeType_ADDRESS_STREET3 = &sSchemaAttributeType_ADDRESS_STREET3
-var SchemaAttributeType_ADDRESS_CITY = &sSchemaAttributeType_ADDRESS_CITY
-var SchemaAttributeType_ADDRESS_STATE = &sSchemaAttributeType_ADDRESS_STATE
-var SchemaAttributeType_ADDRESS_COUNTRY = &sSchemaAttributeType_ADDRESS_COUNTRY
-var SchemaAttributeType_ADDRESS_POSTALCODE = &sSchemaAttributeType_ADDRESS_POSTALCODE
-var SchemaAttributeType_PHONE = &sSchemaAttributeType_PHONE
-var SchemaAttributeType_PHONE_NUMBER = &sSchemaAttributeType_PHONE_NUMBER
-var SchemaAttributeType_PHONE_COUNTRYCODE = &sSchemaAttributeType_PHONE_COUNTRYCODE
-var SchemaAttributeType_EMAIL_ADDRESS = &sSchemaAttributeType_EMAIL_ADDRESS
-var SchemaAttributeType_UNIQUE_ID = &sSchemaAttributeType_UNIQUE_ID
-var SchemaAttributeType_DATE = &sSchemaAttributeType_DATE
-var SchemaAttributeType_STRING = &sSchemaAttributeType_STRING
-var SchemaAttributeType_PROVIDER_ID = &sSchemaAttributeType_PROVIDER_ID
-var SchemaAttributeType_IPV4 = &sSchemaAttributeType_IPV4
-var SchemaAttributeType_IPV6 = &sSchemaAttributeType_IPV6
-var SchemaAttributeType_MAID = &sSchemaAttributeType_MAID
-
-var SchemaInputAttribute = &sSchemaInputAttribute
-var SchemaInputAttribute_fieldName = &sSchemaInputAttribute_fieldName
-var SchemaInputAttribute_type = &sSchemaInputAttribute_type
-var SchemaInputAttribute_groupName = &sSchemaInputAttribute_groupName
-var SchemaInputAttribute_matchKey = &sSchemaInputAttribute_matchKey
-var SchemaInputAttribute_subType = &sSchemaInputAttribute_subType
-var SchemaInputAttribute_hashed = &sSchemaInputAttribute_hashed
-
-var _SchemaInputAttributes = &s_SchemaInputAttributes
-var _SchemaInputAttributes_member = &s_SchemaInputAttributes_member
-
-var _SchemaList = &s_SchemaList
-var _SchemaList_member = &s_SchemaList_member
-
-var _SchemaMappingArn = &s_SchemaMappingArn
-
-var _SchemaMappingList = &s_SchemaMappingList
-var _SchemaMappingList_member = &s_SchemaMappingList_member
-
-var SchemaMappingSummary = &sSchemaMappingSummary
-var SchemaMappingSummary_schemaName = &sSchemaMappingSummary_schemaName
-var SchemaMappingSummary_schemaArn = &sSchemaMappingSummary_schemaArn
-var SchemaMappingSummary_createdAt = &sSchemaMappingSummary_createdAt
-var SchemaMappingSummary_updatedAt = &sSchemaMappingSummary_updatedAt
-var SchemaMappingSummary_hasWorkflows = &sSchemaMappingSummary_hasWorkflows
-
-var _Schemas = &s_Schemas
-var _Schemas_member = &s_Schemas_member
-
-var ServiceType = &sServiceType
-var ServiceType_ASSIGNMENT = &sServiceType_ASSIGNMENT
-var ServiceType_ID_MAPPING = &sServiceType_ID_MAPPING
-
-var _StatementAction = &s_StatementAction
-
-var _StatementActionList = &s_StatementActionList
-var _StatementActionList_member = &s_StatementActionList_member
-
-var _StatementCondition = &s_StatementCondition
-
-var StatementEffect = &sStatementEffect
-var StatementEffect_Allow = &sStatementEffect_Allow
-var StatementEffect_Deny = &sStatementEffect_Deny
-
-var _StatementId = &s_StatementId
-
-var _StatementPrincipal = &s_StatementPrincipal
-
-var _StatementPrincipalList = &s_StatementPrincipalList
-var _StatementPrincipalList_member = &s_StatementPrincipalList_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var _UniqueId = &s_UniqueId
-
-var _UniqueIdList = &s_UniqueIdList
-var _UniqueIdList_member = &s_UniqueIdList_member
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _VeniceGlobalArn = &s_VeniceGlobalArn
-
-var AddPolicyStatementInput = &sAddPolicyStatementInput
-var AddPolicyStatementInput_arn = &sAddPolicyStatementInput_arn
-var AddPolicyStatementInput_statementId = &sAddPolicyStatementInput_statementId
-var AddPolicyStatementInput_effect = &sAddPolicyStatementInput_effect
-var AddPolicyStatementInput_action = &sAddPolicyStatementInput_action
-var AddPolicyStatementInput_principal = &sAddPolicyStatementInput_principal
-var AddPolicyStatementInput_condition = &sAddPolicyStatementInput_condition
-
-var AddPolicyStatementOutput = &sAddPolicyStatementOutput
-var AddPolicyStatementOutput_arn = &sAddPolicyStatementOutput_arn
-var AddPolicyStatementOutput_token = &sAddPolicyStatementOutput_token
-var AddPolicyStatementOutput_policy = &sAddPolicyStatementOutput_policy
-
-var BatchDeleteUniqueIdInput = &sBatchDeleteUniqueIdInput
-var BatchDeleteUniqueIdInput_workflowName = &sBatchDeleteUniqueIdInput_workflowName
-var BatchDeleteUniqueIdInput_inputSource = &sBatchDeleteUniqueIdInput_inputSource
-var BatchDeleteUniqueIdInput_uniqueIds = &sBatchDeleteUniqueIdInput_uniqueIds
-
-var BatchDeleteUniqueIdOutput = &sBatchDeleteUniqueIdOutput
-var BatchDeleteUniqueIdOutput_status = &sBatchDeleteUniqueIdOutput_status
-var BatchDeleteUniqueIdOutput_errors = &sBatchDeleteUniqueIdOutput_errors
-var BatchDeleteUniqueIdOutput_deleted = &sBatchDeleteUniqueIdOutput_deleted
-var BatchDeleteUniqueIdOutput_disconnectedUniqueIds = &sBatchDeleteUniqueIdOutput_disconnectedUniqueIds
-
-var CreateIdMappingWorkflowInput = &sCreateIdMappingWorkflowInput
-var CreateIdMappingWorkflowInput_workflowName = &sCreateIdMappingWorkflowInput_workflowName
-var CreateIdMappingWorkflowInput_description = &sCreateIdMappingWorkflowInput_description
-var CreateIdMappingWorkflowInput_inputSourceConfig = &sCreateIdMappingWorkflowInput_inputSourceConfig
-var CreateIdMappingWorkflowInput_outputSourceConfig = &sCreateIdMappingWorkflowInput_outputSourceConfig
-var CreateIdMappingWorkflowInput_idMappingTechniques = &sCreateIdMappingWorkflowInput_idMappingTechniques
-var CreateIdMappingWorkflowInput_incrementalRunConfig = &sCreateIdMappingWorkflowInput_incrementalRunConfig
-var CreateIdMappingWorkflowInput_roleArn = &sCreateIdMappingWorkflowInput_roleArn
-var CreateIdMappingWorkflowInput_tags = &sCreateIdMappingWorkflowInput_tags
-
-var CreateIdMappingWorkflowOutput = &sCreateIdMappingWorkflowOutput
-var CreateIdMappingWorkflowOutput_workflowName = &sCreateIdMappingWorkflowOutput_workflowName
-var CreateIdMappingWorkflowOutput_workflowArn = &sCreateIdMappingWorkflowOutput_workflowArn
-var CreateIdMappingWorkflowOutput_description = &sCreateIdMappingWorkflowOutput_description
-var CreateIdMappingWorkflowOutput_inputSourceConfig = &sCreateIdMappingWorkflowOutput_inputSourceConfig
-var CreateIdMappingWorkflowOutput_outputSourceConfig = &sCreateIdMappingWorkflowOutput_outputSourceConfig
-var CreateIdMappingWorkflowOutput_idMappingTechniques = &sCreateIdMappingWorkflowOutput_idMappingTechniques
-var CreateIdMappingWorkflowOutput_incrementalRunConfig = &sCreateIdMappingWorkflowOutput_incrementalRunConfig
-var CreateIdMappingWorkflowOutput_roleArn = &sCreateIdMappingWorkflowOutput_roleArn
-
-var CreateIdNamespaceInput = &sCreateIdNamespaceInput
-var CreateIdNamespaceInput_idNamespaceName = &sCreateIdNamespaceInput_idNamespaceName
-var CreateIdNamespaceInput_description = &sCreateIdNamespaceInput_description
-var CreateIdNamespaceInput_inputSourceConfig = &sCreateIdNamespaceInput_inputSourceConfig
-var CreateIdNamespaceInput_idMappingWorkflowProperties = &sCreateIdNamespaceInput_idMappingWorkflowProperties
-var CreateIdNamespaceInput_type = &sCreateIdNamespaceInput_type
-var CreateIdNamespaceInput_roleArn = &sCreateIdNamespaceInput_roleArn
-var CreateIdNamespaceInput_tags = &sCreateIdNamespaceInput_tags
-
-var CreateIdNamespaceOutput = &sCreateIdNamespaceOutput
-var CreateIdNamespaceOutput_idNamespaceName = &sCreateIdNamespaceOutput_idNamespaceName
-var CreateIdNamespaceOutput_idNamespaceArn = &sCreateIdNamespaceOutput_idNamespaceArn
-var CreateIdNamespaceOutput_description = &sCreateIdNamespaceOutput_description
-var CreateIdNamespaceOutput_inputSourceConfig = &sCreateIdNamespaceOutput_inputSourceConfig
-var CreateIdNamespaceOutput_idMappingWorkflowProperties = &sCreateIdNamespaceOutput_idMappingWorkflowProperties
-var CreateIdNamespaceOutput_type = &sCreateIdNamespaceOutput_type
-var CreateIdNamespaceOutput_roleArn = &sCreateIdNamespaceOutput_roleArn
-var CreateIdNamespaceOutput_createdAt = &sCreateIdNamespaceOutput_createdAt
-var CreateIdNamespaceOutput_updatedAt = &sCreateIdNamespaceOutput_updatedAt
-var CreateIdNamespaceOutput_tags = &sCreateIdNamespaceOutput_tags
-
-var CreateMatchingWorkflowInput = &sCreateMatchingWorkflowInput
-var CreateMatchingWorkflowInput_workflowName = &sCreateMatchingWorkflowInput_workflowName
-var CreateMatchingWorkflowInput_description = &sCreateMatchingWorkflowInput_description
-var CreateMatchingWorkflowInput_inputSourceConfig = &sCreateMatchingWorkflowInput_inputSourceConfig
-var CreateMatchingWorkflowInput_outputSourceConfig = &sCreateMatchingWorkflowInput_outputSourceConfig
-var CreateMatchingWorkflowInput_resolutionTechniques = &sCreateMatchingWorkflowInput_resolutionTechniques
-var CreateMatchingWorkflowInput_incrementalRunConfig = &sCreateMatchingWorkflowInput_incrementalRunConfig
-var CreateMatchingWorkflowInput_roleArn = &sCreateMatchingWorkflowInput_roleArn
-var CreateMatchingWorkflowInput_tags = &sCreateMatchingWorkflowInput_tags
-
-var CreateMatchingWorkflowOutput = &sCreateMatchingWorkflowOutput
-var CreateMatchingWorkflowOutput_workflowName = &sCreateMatchingWorkflowOutput_workflowName
-var CreateMatchingWorkflowOutput_workflowArn = &sCreateMatchingWorkflowOutput_workflowArn
-var CreateMatchingWorkflowOutput_description = &sCreateMatchingWorkflowOutput_description
-var CreateMatchingWorkflowOutput_inputSourceConfig = &sCreateMatchingWorkflowOutput_inputSourceConfig
-var CreateMatchingWorkflowOutput_outputSourceConfig = &sCreateMatchingWorkflowOutput_outputSourceConfig
-var CreateMatchingWorkflowOutput_resolutionTechniques = &sCreateMatchingWorkflowOutput_resolutionTechniques
-var CreateMatchingWorkflowOutput_incrementalRunConfig = &sCreateMatchingWorkflowOutput_incrementalRunConfig
-var CreateMatchingWorkflowOutput_roleArn = &sCreateMatchingWorkflowOutput_roleArn
-
-var CreateSchemaMappingInput = &sCreateSchemaMappingInput
-var CreateSchemaMappingInput_schemaName = &sCreateSchemaMappingInput_schemaName
-var CreateSchemaMappingInput_description = &sCreateSchemaMappingInput_description
-var CreateSchemaMappingInput_mappedInputFields = &sCreateSchemaMappingInput_mappedInputFields
-var CreateSchemaMappingInput_tags = &sCreateSchemaMappingInput_tags
-
-var CreateSchemaMappingOutput = &sCreateSchemaMappingOutput
-var CreateSchemaMappingOutput_schemaName = &sCreateSchemaMappingOutput_schemaName
-var CreateSchemaMappingOutput_schemaArn = &sCreateSchemaMappingOutput_schemaArn
-var CreateSchemaMappingOutput_description = &sCreateSchemaMappingOutput_description
-var CreateSchemaMappingOutput_mappedInputFields = &sCreateSchemaMappingOutput_mappedInputFields
-
-var DeleteIdMappingWorkflowInput = &sDeleteIdMappingWorkflowInput
-var DeleteIdMappingWorkflowInput_workflowName = &sDeleteIdMappingWorkflowInput_workflowName
-
-var DeleteIdMappingWorkflowOutput = &sDeleteIdMappingWorkflowOutput
-var DeleteIdMappingWorkflowOutput_message = &sDeleteIdMappingWorkflowOutput_message
-
-var DeleteIdNamespaceInput = &sDeleteIdNamespaceInput
-var DeleteIdNamespaceInput_idNamespaceName = &sDeleteIdNamespaceInput_idNamespaceName
-
-var DeleteIdNamespaceOutput = &sDeleteIdNamespaceOutput
-var DeleteIdNamespaceOutput_message = &sDeleteIdNamespaceOutput_message
-
-var DeleteMatchingWorkflowInput = &sDeleteMatchingWorkflowInput
-var DeleteMatchingWorkflowInput_workflowName = &sDeleteMatchingWorkflowInput_workflowName
-
-var DeleteMatchingWorkflowOutput = &sDeleteMatchingWorkflowOutput
-var DeleteMatchingWorkflowOutput_message = &sDeleteMatchingWorkflowOutput_message
-
-var DeletePolicyStatementInput = &sDeletePolicyStatementInput
-var DeletePolicyStatementInput_arn = &sDeletePolicyStatementInput_arn
-var DeletePolicyStatementInput_statementId = &sDeletePolicyStatementInput_statementId
-
-var DeletePolicyStatementOutput = &sDeletePolicyStatementOutput
-var DeletePolicyStatementOutput_arn = &sDeletePolicyStatementOutput_arn
-var DeletePolicyStatementOutput_token = &sDeletePolicyStatementOutput_token
-var DeletePolicyStatementOutput_policy = &sDeletePolicyStatementOutput_policy
-
-var DeleteSchemaMappingInput = &sDeleteSchemaMappingInput
-var DeleteSchemaMappingInput_schemaName = &sDeleteSchemaMappingInput_schemaName
-
-var DeleteSchemaMappingOutput = &sDeleteSchemaMappingOutput
-var DeleteSchemaMappingOutput_message = &sDeleteSchemaMappingOutput_message
-
-var GenerateMatchIdInput = &sGenerateMatchIdInput
-var GenerateMatchIdInput_workflowName = &sGenerateMatchIdInput_workflowName
-var GenerateMatchIdInput_records = &sGenerateMatchIdInput_records
-var GenerateMatchIdInput_processingType = &sGenerateMatchIdInput_processingType
-
-var GenerateMatchIdOutput = &sGenerateMatchIdOutput
-var GenerateMatchIdOutput_matchGroups = &sGenerateMatchIdOutput_matchGroups
-var GenerateMatchIdOutput_failedRecords = &sGenerateMatchIdOutput_failedRecords
-
-var GetIdMappingJobInput = &sGetIdMappingJobInput
-var GetIdMappingJobInput_workflowName = &sGetIdMappingJobInput_workflowName
-var GetIdMappingJobInput_jobId = &sGetIdMappingJobInput_jobId
-
-var GetIdMappingJobOutput = &sGetIdMappingJobOutput
-var GetIdMappingJobOutput_jobId = &sGetIdMappingJobOutput_jobId
-var GetIdMappingJobOutput_status = &sGetIdMappingJobOutput_status
-var GetIdMappingJobOutput_startTime = &sGetIdMappingJobOutput_startTime
-var GetIdMappingJobOutput_endTime = &sGetIdMappingJobOutput_endTime
-var GetIdMappingJobOutput_metrics = &sGetIdMappingJobOutput_metrics
-var GetIdMappingJobOutput_errorDetails = &sGetIdMappingJobOutput_errorDetails
-var GetIdMappingJobOutput_outputSourceConfig = &sGetIdMappingJobOutput_outputSourceConfig
-var GetIdMappingJobOutput_jobType = &sGetIdMappingJobOutput_jobType
-
-var GetIdMappingWorkflowInput = &sGetIdMappingWorkflowInput
-var GetIdMappingWorkflowInput_workflowName = &sGetIdMappingWorkflowInput_workflowName
-
-var GetIdMappingWorkflowOutput = &sGetIdMappingWorkflowOutput
-var GetIdMappingWorkflowOutput_workflowName = &sGetIdMappingWorkflowOutput_workflowName
-var GetIdMappingWorkflowOutput_workflowArn = &sGetIdMappingWorkflowOutput_workflowArn
-var GetIdMappingWorkflowOutput_description = &sGetIdMappingWorkflowOutput_description
-var GetIdMappingWorkflowOutput_inputSourceConfig = &sGetIdMappingWorkflowOutput_inputSourceConfig
-var GetIdMappingWorkflowOutput_outputSourceConfig = &sGetIdMappingWorkflowOutput_outputSourceConfig
-var GetIdMappingWorkflowOutput_idMappingTechniques = &sGetIdMappingWorkflowOutput_idMappingTechniques
-var GetIdMappingWorkflowOutput_createdAt = &sGetIdMappingWorkflowOutput_createdAt
-var GetIdMappingWorkflowOutput_updatedAt = &sGetIdMappingWorkflowOutput_updatedAt
-var GetIdMappingWorkflowOutput_incrementalRunConfig = &sGetIdMappingWorkflowOutput_incrementalRunConfig
-var GetIdMappingWorkflowOutput_roleArn = &sGetIdMappingWorkflowOutput_roleArn
-var GetIdMappingWorkflowOutput_tags = &sGetIdMappingWorkflowOutput_tags
-
-var GetIdNamespaceInput = &sGetIdNamespaceInput
-var GetIdNamespaceInput_idNamespaceName = &sGetIdNamespaceInput_idNamespaceName
-
-var GetIdNamespaceOutput = &sGetIdNamespaceOutput
-var GetIdNamespaceOutput_idNamespaceName = &sGetIdNamespaceOutput_idNamespaceName
-var GetIdNamespaceOutput_idNamespaceArn = &sGetIdNamespaceOutput_idNamespaceArn
-var GetIdNamespaceOutput_description = &sGetIdNamespaceOutput_description
-var GetIdNamespaceOutput_inputSourceConfig = &sGetIdNamespaceOutput_inputSourceConfig
-var GetIdNamespaceOutput_idMappingWorkflowProperties = &sGetIdNamespaceOutput_idMappingWorkflowProperties
-var GetIdNamespaceOutput_type = &sGetIdNamespaceOutput_type
-var GetIdNamespaceOutput_roleArn = &sGetIdNamespaceOutput_roleArn
-var GetIdNamespaceOutput_createdAt = &sGetIdNamespaceOutput_createdAt
-var GetIdNamespaceOutput_updatedAt = &sGetIdNamespaceOutput_updatedAt
-var GetIdNamespaceOutput_tags = &sGetIdNamespaceOutput_tags
-
-var GetMatchIdInput = &sGetMatchIdInput
-var GetMatchIdInput_workflowName = &sGetMatchIdInput_workflowName
-var GetMatchIdInput_record = &sGetMatchIdInput_record
-var GetMatchIdInput_applyNormalization = &sGetMatchIdInput_applyNormalization
-
-var GetMatchIdOutput = &sGetMatchIdOutput
-var GetMatchIdOutput_matchId = &sGetMatchIdOutput_matchId
-var GetMatchIdOutput_matchRule = &sGetMatchIdOutput_matchRule
-
-var GetMatchingJobInput = &sGetMatchingJobInput
-var GetMatchingJobInput_workflowName = &sGetMatchingJobInput_workflowName
-var GetMatchingJobInput_jobId = &sGetMatchingJobInput_jobId
-
-var GetMatchingJobOutput = &sGetMatchingJobOutput
-var GetMatchingJobOutput_jobId = &sGetMatchingJobOutput_jobId
-var GetMatchingJobOutput_status = &sGetMatchingJobOutput_status
-var GetMatchingJobOutput_startTime = &sGetMatchingJobOutput_startTime
-var GetMatchingJobOutput_endTime = &sGetMatchingJobOutput_endTime
-var GetMatchingJobOutput_metrics = &sGetMatchingJobOutput_metrics
-var GetMatchingJobOutput_errorDetails = &sGetMatchingJobOutput_errorDetails
-var GetMatchingJobOutput_outputSourceConfig = &sGetMatchingJobOutput_outputSourceConfig
-
-var GetMatchingWorkflowInput = &sGetMatchingWorkflowInput
-var GetMatchingWorkflowInput_workflowName = &sGetMatchingWorkflowInput_workflowName
-
-var GetMatchingWorkflowOutput = &sGetMatchingWorkflowOutput
-var GetMatchingWorkflowOutput_workflowName = &sGetMatchingWorkflowOutput_workflowName
-var GetMatchingWorkflowOutput_workflowArn = &sGetMatchingWorkflowOutput_workflowArn
-var GetMatchingWorkflowOutput_description = &sGetMatchingWorkflowOutput_description
-var GetMatchingWorkflowOutput_inputSourceConfig = &sGetMatchingWorkflowOutput_inputSourceConfig
-var GetMatchingWorkflowOutput_outputSourceConfig = &sGetMatchingWorkflowOutput_outputSourceConfig
-var GetMatchingWorkflowOutput_resolutionTechniques = &sGetMatchingWorkflowOutput_resolutionTechniques
-var GetMatchingWorkflowOutput_createdAt = &sGetMatchingWorkflowOutput_createdAt
-var GetMatchingWorkflowOutput_updatedAt = &sGetMatchingWorkflowOutput_updatedAt
-var GetMatchingWorkflowOutput_incrementalRunConfig = &sGetMatchingWorkflowOutput_incrementalRunConfig
-var GetMatchingWorkflowOutput_roleArn = &sGetMatchingWorkflowOutput_roleArn
-var GetMatchingWorkflowOutput_tags = &sGetMatchingWorkflowOutput_tags
-
-var GetPolicyInput = &sGetPolicyInput
-var GetPolicyInput_arn = &sGetPolicyInput_arn
-
-var GetPolicyOutput = &sGetPolicyOutput
-var GetPolicyOutput_arn = &sGetPolicyOutput_arn
-var GetPolicyOutput_token = &sGetPolicyOutput_token
-var GetPolicyOutput_policy = &sGetPolicyOutput_policy
-
-var GetProviderServiceInput = &sGetProviderServiceInput
-var GetProviderServiceInput_providerName = &sGetProviderServiceInput_providerName
-var GetProviderServiceInput_providerServiceName = &sGetProviderServiceInput_providerServiceName
-
-var GetProviderServiceOutput = &sGetProviderServiceOutput
-var GetProviderServiceOutput_providerName = &sGetProviderServiceOutput_providerName
-var GetProviderServiceOutput_providerServiceName = &sGetProviderServiceOutput_providerServiceName
-var GetProviderServiceOutput_providerServiceDisplayName = &sGetProviderServiceOutput_providerServiceDisplayName
-var GetProviderServiceOutput_providerServiceType = &sGetProviderServiceOutput_providerServiceType
-var GetProviderServiceOutput_providerServiceArn = &sGetProviderServiceOutput_providerServiceArn
-var GetProviderServiceOutput_providerConfigurationDefinition = &sGetProviderServiceOutput_providerConfigurationDefinition
-var GetProviderServiceOutput_providerIdNameSpaceConfiguration = &sGetProviderServiceOutput_providerIdNameSpaceConfiguration
-var GetProviderServiceOutput_providerJobConfiguration = &sGetProviderServiceOutput_providerJobConfiguration
-var GetProviderServiceOutput_providerEndpointConfiguration = &sGetProviderServiceOutput_providerEndpointConfiguration
-var GetProviderServiceOutput_anonymizedOutput = &sGetProviderServiceOutput_anonymizedOutput
-var GetProviderServiceOutput_providerEntityOutputDefinition = &sGetProviderServiceOutput_providerEntityOutputDefinition
-var GetProviderServiceOutput_providerIntermediateDataAccessConfiguration = &sGetProviderServiceOutput_providerIntermediateDataAccessConfiguration
-var GetProviderServiceOutput_providerComponentSchema = &sGetProviderServiceOutput_providerComponentSchema
-
-var GetSchemaMappingInput = &sGetSchemaMappingInput
-var GetSchemaMappingInput_schemaName = &sGetSchemaMappingInput_schemaName
-
-var GetSchemaMappingOutput = &sGetSchemaMappingOutput
-var GetSchemaMappingOutput_schemaName = &sGetSchemaMappingOutput_schemaName
-var GetSchemaMappingOutput_schemaArn = &sGetSchemaMappingOutput_schemaArn
-var GetSchemaMappingOutput_description = &sGetSchemaMappingOutput_description
-var GetSchemaMappingOutput_mappedInputFields = &sGetSchemaMappingOutput_mappedInputFields
-var GetSchemaMappingOutput_createdAt = &sGetSchemaMappingOutput_createdAt
-var GetSchemaMappingOutput_updatedAt = &sGetSchemaMappingOutput_updatedAt
-var GetSchemaMappingOutput_tags = &sGetSchemaMappingOutput_tags
-var GetSchemaMappingOutput_hasWorkflows = &sGetSchemaMappingOutput_hasWorkflows
-
-var ListIdMappingJobsInput = &sListIdMappingJobsInput
-var ListIdMappingJobsInput_workflowName = &sListIdMappingJobsInput_workflowName
-var ListIdMappingJobsInput_nextToken = &sListIdMappingJobsInput_nextToken
-var ListIdMappingJobsInput_maxResults = &sListIdMappingJobsInput_maxResults
-
-var ListIdMappingJobsOutput = &sListIdMappingJobsOutput
-var ListIdMappingJobsOutput_jobs = &sListIdMappingJobsOutput_jobs
-var ListIdMappingJobsOutput_nextToken = &sListIdMappingJobsOutput_nextToken
-
-var ListIdMappingWorkflowsInput = &sListIdMappingWorkflowsInput
-var ListIdMappingWorkflowsInput_nextToken = &sListIdMappingWorkflowsInput_nextToken
-var ListIdMappingWorkflowsInput_maxResults = &sListIdMappingWorkflowsInput_maxResults
-
-var ListIdMappingWorkflowsOutput = &sListIdMappingWorkflowsOutput
-var ListIdMappingWorkflowsOutput_workflowSummaries = &sListIdMappingWorkflowsOutput_workflowSummaries
-var ListIdMappingWorkflowsOutput_nextToken = &sListIdMappingWorkflowsOutput_nextToken
-
-var ListIdNamespacesInput = &sListIdNamespacesInput
-var ListIdNamespacesInput_nextToken = &sListIdNamespacesInput_nextToken
-var ListIdNamespacesInput_maxResults = &sListIdNamespacesInput_maxResults
-
-var ListIdNamespacesOutput = &sListIdNamespacesOutput
-var ListIdNamespacesOutput_idNamespaceSummaries = &sListIdNamespacesOutput_idNamespaceSummaries
-var ListIdNamespacesOutput_nextToken = &sListIdNamespacesOutput_nextToken
-
-var ListMatchingJobsInput = &sListMatchingJobsInput
-var ListMatchingJobsInput_workflowName = &sListMatchingJobsInput_workflowName
-var ListMatchingJobsInput_nextToken = &sListMatchingJobsInput_nextToken
-var ListMatchingJobsInput_maxResults = &sListMatchingJobsInput_maxResults
-
-var ListMatchingJobsOutput = &sListMatchingJobsOutput
-var ListMatchingJobsOutput_jobs = &sListMatchingJobsOutput_jobs
-var ListMatchingJobsOutput_nextToken = &sListMatchingJobsOutput_nextToken
-
-var ListMatchingWorkflowsInput = &sListMatchingWorkflowsInput
-var ListMatchingWorkflowsInput_nextToken = &sListMatchingWorkflowsInput_nextToken
-var ListMatchingWorkflowsInput_maxResults = &sListMatchingWorkflowsInput_maxResults
-
-var ListMatchingWorkflowsOutput = &sListMatchingWorkflowsOutput
-var ListMatchingWorkflowsOutput_workflowSummaries = &sListMatchingWorkflowsOutput_workflowSummaries
-var ListMatchingWorkflowsOutput_nextToken = &sListMatchingWorkflowsOutput_nextToken
-
-var ListProviderServicesInput = &sListProviderServicesInput
-var ListProviderServicesInput_nextToken = &sListProviderServicesInput_nextToken
-var ListProviderServicesInput_maxResults = &sListProviderServicesInput_maxResults
-var ListProviderServicesInput_providerName = &sListProviderServicesInput_providerName
-
-var ListProviderServicesOutput = &sListProviderServicesOutput
-var ListProviderServicesOutput_providerServiceSummaries = &sListProviderServicesOutput_providerServiceSummaries
-var ListProviderServicesOutput_nextToken = &sListProviderServicesOutput_nextToken
-
-var ListSchemaMappingsInput = &sListSchemaMappingsInput
-var ListSchemaMappingsInput_nextToken = &sListSchemaMappingsInput_nextToken
-var ListSchemaMappingsInput_maxResults = &sListSchemaMappingsInput_maxResults
-
-var ListSchemaMappingsOutput = &sListSchemaMappingsOutput
-var ListSchemaMappingsOutput_schemaList = &sListSchemaMappingsOutput_schemaList
-var ListSchemaMappingsOutput_nextToken = &sListSchemaMappingsOutput_nextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-
-var PutPolicyInput = &sPutPolicyInput
-var PutPolicyInput_arn = &sPutPolicyInput_arn
-var PutPolicyInput_token = &sPutPolicyInput_token
-var PutPolicyInput_policy = &sPutPolicyInput_policy
-
-var PutPolicyOutput = &sPutPolicyOutput
-var PutPolicyOutput_arn = &sPutPolicyOutput_arn
-var PutPolicyOutput_token = &sPutPolicyOutput_token
-var PutPolicyOutput_policy = &sPutPolicyOutput_policy
-
-var StartIdMappingJobInput = &sStartIdMappingJobInput
-var StartIdMappingJobInput_workflowName = &sStartIdMappingJobInput_workflowName
-var StartIdMappingJobInput_outputSourceConfig = &sStartIdMappingJobInput_outputSourceConfig
-var StartIdMappingJobInput_jobType = &sStartIdMappingJobInput_jobType
-
-var StartIdMappingJobOutput = &sStartIdMappingJobOutput
-var StartIdMappingJobOutput_jobId = &sStartIdMappingJobOutput_jobId
-var StartIdMappingJobOutput_outputSourceConfig = &sStartIdMappingJobOutput_outputSourceConfig
-var StartIdMappingJobOutput_jobType = &sStartIdMappingJobOutput_jobType
-
-var StartMatchingJobInput = &sStartMatchingJobInput
-var StartMatchingJobInput_workflowName = &sStartMatchingJobInput_workflowName
-
-var StartMatchingJobOutput = &sStartMatchingJobOutput
-var StartMatchingJobOutput_jobId = &sStartMatchingJobOutput_jobId
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateIdMappingWorkflowInput = &sUpdateIdMappingWorkflowInput
-var UpdateIdMappingWorkflowInput_workflowName = &sUpdateIdMappingWorkflowInput_workflowName
-var UpdateIdMappingWorkflowInput_description = &sUpdateIdMappingWorkflowInput_description
-var UpdateIdMappingWorkflowInput_inputSourceConfig = &sUpdateIdMappingWorkflowInput_inputSourceConfig
-var UpdateIdMappingWorkflowInput_outputSourceConfig = &sUpdateIdMappingWorkflowInput_outputSourceConfig
-var UpdateIdMappingWorkflowInput_idMappingTechniques = &sUpdateIdMappingWorkflowInput_idMappingTechniques
-var UpdateIdMappingWorkflowInput_incrementalRunConfig = &sUpdateIdMappingWorkflowInput_incrementalRunConfig
-var UpdateIdMappingWorkflowInput_roleArn = &sUpdateIdMappingWorkflowInput_roleArn
-
-var UpdateIdMappingWorkflowOutput = &sUpdateIdMappingWorkflowOutput
-var UpdateIdMappingWorkflowOutput_workflowName = &sUpdateIdMappingWorkflowOutput_workflowName
-var UpdateIdMappingWorkflowOutput_workflowArn = &sUpdateIdMappingWorkflowOutput_workflowArn
-var UpdateIdMappingWorkflowOutput_description = &sUpdateIdMappingWorkflowOutput_description
-var UpdateIdMappingWorkflowOutput_inputSourceConfig = &sUpdateIdMappingWorkflowOutput_inputSourceConfig
-var UpdateIdMappingWorkflowOutput_outputSourceConfig = &sUpdateIdMappingWorkflowOutput_outputSourceConfig
-var UpdateIdMappingWorkflowOutput_idMappingTechniques = &sUpdateIdMappingWorkflowOutput_idMappingTechniques
-var UpdateIdMappingWorkflowOutput_incrementalRunConfig = &sUpdateIdMappingWorkflowOutput_incrementalRunConfig
-var UpdateIdMappingWorkflowOutput_roleArn = &sUpdateIdMappingWorkflowOutput_roleArn
-
-var UpdateIdNamespaceInput = &sUpdateIdNamespaceInput
-var UpdateIdNamespaceInput_idNamespaceName = &sUpdateIdNamespaceInput_idNamespaceName
-var UpdateIdNamespaceInput_description = &sUpdateIdNamespaceInput_description
-var UpdateIdNamespaceInput_inputSourceConfig = &sUpdateIdNamespaceInput_inputSourceConfig
-var UpdateIdNamespaceInput_idMappingWorkflowProperties = &sUpdateIdNamespaceInput_idMappingWorkflowProperties
-var UpdateIdNamespaceInput_roleArn = &sUpdateIdNamespaceInput_roleArn
-
-var UpdateIdNamespaceOutput = &sUpdateIdNamespaceOutput
-var UpdateIdNamespaceOutput_idNamespaceName = &sUpdateIdNamespaceOutput_idNamespaceName
-var UpdateIdNamespaceOutput_idNamespaceArn = &sUpdateIdNamespaceOutput_idNamespaceArn
-var UpdateIdNamespaceOutput_description = &sUpdateIdNamespaceOutput_description
-var UpdateIdNamespaceOutput_inputSourceConfig = &sUpdateIdNamespaceOutput_inputSourceConfig
-var UpdateIdNamespaceOutput_idMappingWorkflowProperties = &sUpdateIdNamespaceOutput_idMappingWorkflowProperties
-var UpdateIdNamespaceOutput_type = &sUpdateIdNamespaceOutput_type
-var UpdateIdNamespaceOutput_roleArn = &sUpdateIdNamespaceOutput_roleArn
-var UpdateIdNamespaceOutput_createdAt = &sUpdateIdNamespaceOutput_createdAt
-var UpdateIdNamespaceOutput_updatedAt = &sUpdateIdNamespaceOutput_updatedAt
-
-var UpdateMatchingWorkflowInput = &sUpdateMatchingWorkflowInput
-var UpdateMatchingWorkflowInput_workflowName = &sUpdateMatchingWorkflowInput_workflowName
-var UpdateMatchingWorkflowInput_description = &sUpdateMatchingWorkflowInput_description
-var UpdateMatchingWorkflowInput_inputSourceConfig = &sUpdateMatchingWorkflowInput_inputSourceConfig
-var UpdateMatchingWorkflowInput_outputSourceConfig = &sUpdateMatchingWorkflowInput_outputSourceConfig
-var UpdateMatchingWorkflowInput_resolutionTechniques = &sUpdateMatchingWorkflowInput_resolutionTechniques
-var UpdateMatchingWorkflowInput_incrementalRunConfig = &sUpdateMatchingWorkflowInput_incrementalRunConfig
-var UpdateMatchingWorkflowInput_roleArn = &sUpdateMatchingWorkflowInput_roleArn
-
-var UpdateMatchingWorkflowOutput = &sUpdateMatchingWorkflowOutput
-var UpdateMatchingWorkflowOutput_workflowName = &sUpdateMatchingWorkflowOutput_workflowName
-var UpdateMatchingWorkflowOutput_description = &sUpdateMatchingWorkflowOutput_description
-var UpdateMatchingWorkflowOutput_inputSourceConfig = &sUpdateMatchingWorkflowOutput_inputSourceConfig
-var UpdateMatchingWorkflowOutput_outputSourceConfig = &sUpdateMatchingWorkflowOutput_outputSourceConfig
-var UpdateMatchingWorkflowOutput_resolutionTechniques = &sUpdateMatchingWorkflowOutput_resolutionTechniques
-var UpdateMatchingWorkflowOutput_incrementalRunConfig = &sUpdateMatchingWorkflowOutput_incrementalRunConfig
-var UpdateMatchingWorkflowOutput_roleArn = &sUpdateMatchingWorkflowOutput_roleArn
-
-var UpdateSchemaMappingInput = &sUpdateSchemaMappingInput
-var UpdateSchemaMappingInput_schemaName = &sUpdateSchemaMappingInput_schemaName
-var UpdateSchemaMappingInput_description = &sUpdateSchemaMappingInput_description
-var UpdateSchemaMappingInput_mappedInputFields = &sUpdateSchemaMappingInput_mappedInputFields
-
-var UpdateSchemaMappingOutput = &sUpdateSchemaMappingOutput
-var UpdateSchemaMappingOutput_schemaName = &sUpdateSchemaMappingOutput_schemaName
-var UpdateSchemaMappingOutput_schemaArn = &sUpdateSchemaMappingOutput_schemaArn
-var UpdateSchemaMappingOutput_description = &sUpdateSchemaMappingOutput_description
-var UpdateSchemaMappingOutput_mappedInputFields = &sUpdateSchemaMappingOutput_mappedInputFields
-
-var AWSVeniceService = &smithy.ServiceSchema{Schema: &s_AWSVeniceService, Version: "2018-05-10"}
+var sAaL6 = s(&iAaL6, nil, &t1, kO, &eAaL6)
+var srpU5 = s(&irpU5, nil, &t2, kO, &erpU5)
+var sMdDE = s(&iMdDE, nil, &t3, kO, &eMdDE)
+var smr7V = s(&imr7V, nil, &t4, kO, &emr7V)
+var sgwI0 = s(&igwI0, nil, &t5, kO, &egwI0)
+var swU95 = s(&iwU95, nil, &t6, kO, &ewU95)
+var sypIs = s(&iypIs, nil, &t7, kO, &eypIs)
+var smiAo = s(&imiAo, nil, &t8, kO, &emiAo)
+var s3RZt = s(&i3RZt, nil, &t9, kO, &e3RZt)
+var sIDMr = s(&iIDMr, nil, &t10, kO, &eIDMr)
+var sOc3Y = s(&iOc3Y, nil, &t11, kO, &eOc3Y)
+var s2tRe = s(&i2tRe, nil, &t12, kO, &e2tRe)
+var s2j65 = s(&i2j65, nil, &t13, kO, &e2j65)
+var sSLgj = s(&iSLgj, nil, &t14, kO, &eSLgj)
+var sDmjx = s(&iDmjx, nil, &t15, kO, &eDmjx)
+var s0kmt = s(&i0kmt, nil, &t16, kO, &e0kmt)
+var seCVT = s(&ieCVT, nil, &t17, kO, &eeCVT)
+var swwtg = s(&iwwtg, nil, &t18, kO, &ewwtg)
+var sj9F0 = s(&ij9F0, nil, &t19, kO, &ej9F0)
+var sPK8p = s(&iPK8p, nil, &t20, kO, &ePK8p)
+var sQWYy = s(&iQWYy, nil, &t21, kO, &eQWYy)
+var soVjd = s(&ioVjd, nil, &t22, kO, &eoVjd)
+var sxsMt = s(&ixsMt, nil, &t23, kO, &exsMt)
+var s2l6x = s(&i2l6x, nil, &t24, kO, &e2l6x)
+var sCWz0 = s(&iCWz0, nil, &t25, kO, &eCWz0)
+var sUgHQ = s(&iUgHQ, nil, &t26, kO, &eUgHQ)
+var sGIjX = s(&iGIjX, nil, &t27, kO, &eGIjX)
+var sm1gQ = s(&im1gQ, nil, &t28, kO, &em1gQ)
+var sM9Sf = s(&iM9Sf, nil, &t29, kO, &eM9Sf)
+var sjLc3 = s(&ijLc3, nil, &t30, kO, &ejLc3)
+var s5JFm = s(&i5JFm, nil, &t31, kO, &e5JFm)
+var sz4D9 = s(&iz4D9, nil, &t32, kO, &ez4D9)
+var sTF9d = s(&iTF9d, nil, &t33, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t34, kO, &edZFM)
+var skRL3 = s(&ikRL3, nil, &t35, kO, &ekRL3)
+var ssx3Z = s(&isx3Z, nil, &t36, kO, &esx3Z)
+var sBBMt = s(&iBBMt, nil, &t37, kO, &eBBMt)
+var sqNiB = s(&iqNiB, nil, &t38, kO, &eqNiB)
+var sLi09 = s(&iLi09, nil, nil, kV, &eLi09)
+var srhKV = s(&irhKV, &mrhKV, &t39, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var szsqH = s(&izsqH, &mzsqH, nil, ke, &ezsqH)
+var syZh6 = f("ONE_TO_ONE", &pUnit, nil, nil, kT, &eyZh6)
+var sPefr = f("MANY_TO_MANY", &pUnit, nil, nil, kT, &ePefr)
+var sZPlI = s(&iZPlI, nil, nil, ks, &eZPlI)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sfb6Q = s(&ifb6Q, &mfb6Q, nil, kL, &efb6Q)
+var s79Ks = f("member", &i4vtH, nil, nil, ks, &e79Ks)
+var srXRE = s(&irXRE, &mrXRE, &t40, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var sENbR = s(&iENbR, nil, nil, ks, &eENbR)
+var s2jkZ = s(&i2jkZ, &m2jkZ, nil, kT, &e2jkZ)
+var sUHY0 = f("domainArn", &iENbR, nil, nil, ks, &eUHY0)
+var shihn = f("objectTypeArn", &iAnRt, nil, nil, ks, &ehihn)
+var sAnRt = s(&iAnRt, nil, nil, ks, &eAnRt)
+var sbcgA = s(&ibcgA, &mbcgA, nil, kT, &ebcgA)
+var sNe8P = f("uniqueId", &iXZxJ, nil, nil, ks, &eNe8P)
+var sxQby = s(&ixQby, &mxQby, nil, kL, &exQby)
+var sqFI3 = f("member", &ibcgA, &mbcgA, nil, kT, &eqFI3)
+var sLyYL = s(&iLyYL, &mLyYL, nil, kT, &eLyYL)
+var sNeW2 = f("uniqueId", &iXZxJ, nil, nil, ks, &eNeW2)
+var sxLQe = f("errorType", &iRZvl, &mRZvl, nil, ke, &exLQe)
+var sQgbr = s(&iQgbr, &mQgbr, nil, kL, &eQgbr)
+var swxcN = f("member", &iLyYL, &mLyYL, nil, kT, &ewxcN)
+var sRZvl = s(&iRZvl, &mRZvl, nil, ke, &eRZvl)
+var s5WP2 = f("SERVICE_ERROR", &pUnit, nil, nil, kT, &e5WP2)
+var sSeIP = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &eSeIP)
+var sEfTK = s(&iEfTK, &mEfTK, nil, ke, &eEfTK)
+var sWBdY = f("COMPLETED", &pUnit, nil, nil, kT, &eWBdY)
+var sBDzo = f("ACCEPTED", &pUnit, nil, nil, kT, &eBDzo)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sFexC = s(&iFexC, &mFexC, nil, kL, &eFexC)
+var sSEXr = f("member", &iXZxJ, nil, nil, ks, &eSEXr)
+var sZYsv = s(&iZYsv, nil, nil, ks, &eZYsv)
+var sqp0a = s(&iqp0a, nil, nil, ks, &eqp0a)
+var sRBx1 = s(&iRBx1, nil, nil, ks, &eRBx1)
+var s3WN5 = s(&i3WN5, &m3WN5, nil, kT, &e3WN5)
+var s4Mwl = f("errorMessage", &iuPT3, nil, nil, ks, &e4Mwl)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var spI1G = s(&ipI1G, &mpI1G, &t41, kT, &epI1G)
+var sJzn5 = f("message", &iuPT3, nil, nil, ks, &eJzn5)
+var sbpLp = f("quotaName", &pString, nil, nil, ks, &ebpLp)
+var sNkrE = f("quotaValue", &pInteger, nil, nil, ki, &eNkrE)
+var suM7l = s(&iuM7l, &muM7l, nil, kT, &euM7l)
+var s6wXH = f("inputSourceARN", &ixXM1, nil, nil, ks, &e6wXH)
+var sNqMP = f("uniqueId", &pString, nil, nil, ks, &eNqMP)
+var sV2BP = f("errorMessage", &iuPT3, nil, nil, ks, &eV2BP)
+var skjTu = s(&ikjTu, &mkjTu, nil, kL, &ekjTu)
+var sI8aw = f("member", &iuM7l, &muM7l, nil, kT, &eI8aw)
+var sXZxJ = s(&iXZxJ, nil, nil, ks, &eXZxJ)
+var sG5w5 = s(&iG5w5, &mG5w5, nil, kT, &eG5w5)
+var snjZU = f("incrementalRunType", &ipy2s, &mpy2s, nil, ke, &enjZU)
+var spy2s = s(&ipy2s, &mpy2s, nil, ke, &epy2s)
+var s1xPX = f("ON_DEMAND", &pUnit, nil, nil, kT, &e1xPX)
+var sALNH = s(&iALNH, &mALNH, nil, kT, &eALNH)
+var scryR = f("inputRecords", &pInteger, nil, nil, ki, &ecryR)
+var sue1v = f("totalRecordsProcessed", &pInteger, nil, nil, ki, &eue1v)
+var sdR8n = f("recordsNotProcessed", &pInteger, nil, nil, ki, &edR8n)
+var seLCK = f("deleteRecordsProcessed", &pInteger, nil, nil, ki, &eeLCK)
+var szjcK = f("totalMappedRecords", &pInteger, nil, nil, ki, &ezjcK)
+var s59Iq = f("totalMappedSourceRecords", &pInteger, nil, nil, ki, &e59Iq)
+var s8fUJ = f("totalMappedTargetRecords", &pInteger, nil, nil, ki, &e8fUJ)
+var swc7t = f("uniqueRecordsLoaded", &pInteger, nil, nil, ki, &ewc7t)
+var sn0pt = f("newMappedRecords", &pInteger, nil, nil, ki, &en0pt)
+var suPt4 = f("newMappedSourceRecords", &pInteger, nil, nil, ki, &euPt4)
+var sSzLt = f("newMappedTargetRecords", &pInteger, nil, nil, ki, &eSzLt)
+var sBfoX = f("newUniqueRecordsLoaded", &pInteger, nil, nil, ki, &eBfoX)
+var sNxvd = f("mappedRecordsRemoved", &pInteger, nil, nil, ki, &eNxvd)
+var sAB4y = f("mappedSourceRecordsRemoved", &pInteger, nil, nil, ki, &eAB4y)
+var sJrMq = f("mappedTargetRecordsRemoved", &pInteger, nil, nil, ki, &eJrMq)
+var s8FOn = s(&i8FOn, &m8FOn, nil, kT, &e8FOn)
+var saZ1K = f("roleArn", &iRsV6, nil, nil, ks, &eaZ1K)
+var s0yHR = f("outputS3Path", &i4fsj, nil, nil, ks, &e0yHR)
+var s1YXa = f("KMSArn", &i7DIL, nil, nil, ks, &e1YXa)
+var sztqt = s(&iztqt, &mztqt, nil, kL, &eztqt)
+var s0isf = f("member", &i8FOn, &m8FOn, nil, kT, &e0isf)
+var s2faR = s(&i2faR, nil, nil, ks, &e2faR)
+var sKlTK = s(&iKlTK, &mKlTK, nil, kT, &eKlTK)
+var sd8sW = f("rules", &iak75, &mak75, nil, kL, &ed8sW)
+var s4aZa = f("ruleDefinitionType", &icP2F, &mcP2F, nil, ke, &e4aZa)
+var shMa4 = f("attributeMatchingModel", &izsqH, &mzsqH, nil, ke, &ehMa4)
+var schyB = f("recordMatchingModel", &iuWGg, &muWGg, nil, ke, &echyB)
+var ssPIs = s(&isPIs, &msPIs, nil, kT, &esPIs)
+var sGAU3 = f("idMappingType", &imG4R, &mmG4R, nil, ke, &eGAU3)
+var swaJd = f("ruleBasedProperties", &iKlTK, &mKlTK, nil, kT, &ewaJd)
+var s4EiV = f("providerProperties", &i7z4I, &m7z4I, nil, kT, &e4EiV)
+var smG4R = s(&imG4R, &mmG4R, nil, ke, &emG4R)
+var sfNLn = f("PROVIDER", &pUnit, nil, nil, kT, &efNLn)
+var sYO0o = f("RULE_BASED", &pUnit, nil, nil, kT, &eYO0o)
+var slRLm = s(&ilRLm, nil, nil, ks, &elRLm)
+var sWnyd = s(&iWnyd, &mWnyd, nil, kT, &eWnyd)
+var s16rv = f("inputSourceARN", &ixXM1, nil, nil, ks, &e16rv)
+var sKlh8 = f("schemaName", &iZYsv, nil, nil, ks, &eKlh8)
+var s1Oye = f("type", &iR4OP, &mR4OP, nil, ke, &e1Oye)
+var snPCK = s(&inPCK, &mnPCK, nil, kL, &enPCK)
+var sdfDX = f("member", &iWnyd, &mWnyd, nil, kT, &edfDX)
+var s4E2m = s(&i4E2m, &m4E2m, nil, kL, &e4E2m)
+var syxrq = f("member", &isbqc, &msbqc, nil, kT, &eyxrq)
+var scXGQ = s(&icXGQ, &mcXGQ, nil, kT, &ecXGQ)
+var sRphW = f("KMSArn", &i7DIL, nil, nil, ks, &eRphW)
+var sKRsg = f("outputS3Path", &i4fsj, nil, nil, ks, &eKRsg)
+var sailK = s(&iailK, &mailK, nil, kL, &eailK)
+var sjYYu = f("member", &icXGQ, &mcXGQ, nil, kT, &ejYYu)
+var scP2F = s(&icP2F, &mcP2F, nil, ke, &ecP2F)
+var sNsJw = f("SOURCE", &pUnit, nil, nil, kT, &eNsJw)
+var sKYhZ = f("TARGET", &pUnit, nil, nil, kT, &eKYhZ)
+var s8aDO = s(&i8aDO, &m8aDO, nil, kL, &e8aDO)
+var schi5 = f("member", &icP2F, &mcP2F, nil, ke, &echi5)
+var ssbqc = s(&isbqc, &msbqc, nil, kT, &esbqc)
+var sckCh = f("workflowName", &iZYsv, nil, nil, ks, &eckCh)
+var sc35j = f("workflowArn", &ilRLm, nil, nil, ks, &ec35j)
+var sEyEn = f("createdAt", &pTimestamp, nil, nil, kt, &eEyEn)
+var sXqxQ = f("updatedAt", &pTimestamp, nil, nil, kt, &eXqxQ)
+var sjEVW = s(&ijEVW, nil, nil, ks, &ejEVW)
+var sSuPf = s(&iSuPf, &mSuPf, nil, kT, &eSuPf)
+var seYJY = f("idMappingType", &imG4R, &mmG4R, nil, ke, &eeYJY)
+var sId0d = s(&iId0d, &mId0d, nil, kL, &eId0d)
+var smrEF = f("member", &iSuPf, &mSuPf, nil, kT, &emrEF)
+var s597a = s(&i597a, &m597a, nil, kT, &e597a)
+var sOecd = f("idMappingType", &imG4R, &mmG4R, nil, ke, &eOecd)
+var sRErt = f("ruleBasedProperties", &iilnR, &milnR, nil, kT, &eRErt)
+var sQHUQ = f("providerProperties", &igMHt, &mgMHt, nil, kT, &eQHUQ)
+var sAyaW = s(&iAyaW, &mAyaW, nil, kL, &eAyaW)
+var sFMcm = f("member", &i597a, &m597a, nil, kT, &eFMcm)
+var syzOR = s(&iyzOR, &myzOR, nil, kT, &eyzOR)
+var sApuL = f("inputSourceARN", &ixXM1, nil, nil, ks, &eApuL)
+var snfpJ = f("schemaName", &iZYsv, nil, nil, ks, &enfpJ)
+var sGDx8 = s(&iGDx8, &mGDx8, nil, kL, &eGDx8)
+var sBmS5 = f("member", &iyzOR, &myzOR, nil, kT, &eBmS5)
+var sMzOq = s(&iMzOq, &mMzOq, nil, kL, &eMzOq)
+var s5xnx = f("member", &izITB, &mzITB, nil, kT, &e5xnx)
+var szITB = s(&izITB, &mzITB, nil, kT, &ezITB)
+var sPEom = f("idNamespaceName", &iZYsv, nil, nil, ks, &ePEom)
+var sQb3M = f("idNamespaceArn", &ijEVW, nil, nil, ks, &eQb3M)
+var sj4WI = f("description", &iaKgY, nil, nil, ks, &ej4WI)
+var sbJYx = f("idMappingWorkflowProperties", &iId0d, &mId0d, nil, kL, &ebJYx)
+var sX7gW = f("type", &iR4OP, &mR4OP, nil, ke, &eX7gW)
+var sNrod = f("createdAt", &pTimestamp, nil, nil, kt, &eNrod)
+var sVYP6 = f("updatedAt", &pTimestamp, nil, nil, kt, &eVYP6)
+var sR4OP = s(&iR4OP, &mR4OP, nil, ke, &eR4OP)
+var sxrLr = f("SOURCE", &pUnit, nil, nil, kT, &exrLr)
+var s9Crq = f("TARGET", &pUnit, nil, nil, kT, &e9Crq)
+var sMjD8 = s(&iMjD8, &mMjD8, nil, kT, &eMjD8)
+var sIfZl = f("incrementalRunType", &i9PQa, &m9PQa, nil, ke, &eIfZl)
+var s9PQa = s(&i9PQa, &m9PQa, nil, ke, &e9PQa)
+var sAXHj = f("IMMEDIATE", &pUnit, nil, nil, kT, &eAXHj)
+var sRytI = s(&iRytI, &mRytI, nil, kT, &eRytI)
+var se000 = f("inputSourceARN", &ixXM1, nil, nil, ks, &ee000)
+var smZTX = f("schemaName", &iZYsv, nil, nil, ks, &emZTX)
+var sD9jm = f("applyNormalization", &pBoolean, nil, nil, kz, &eD9jm)
+var sxXM1 = s(&ixXM1, nil, nil, ks, &exXM1)
+var sewXa = s(&iewXa, &mewXa, nil, kL, &eewXa)
+var suqZe = f("member", &iRytI, &mRytI, nil, kT, &euqZe)
+var sUZlH = s(&iUZlH, &mUZlH, nil, kT, &eUZlH)
+var s8myh = f("intermediateS3Path", &i4fsj, nil, nil, ks, &e8myh)
+var sw1MU = s(&iw1MU, &mw1MU, &t42, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, nil, ks, &eFXmQ)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sADT9 = s(&iADT9, &mADT9, nil, kL, &eADT9)
+var sE5fw = f("member", &id2x4, &md2x4, nil, kT, &eE5fw)
+var stfwf = s(&itfwf, &mtfwf, nil, kT, &etfwf)
+var stSUq = f("inputRecords", &pInteger, nil, nil, ki, &etSUq)
+var s3mNI = f("totalRecordsProcessed", &pInteger, nil, nil, ki, &e3mNI)
+var swKoj = f("recordsNotProcessed", &pInteger, nil, nil, ki, &ewKoj)
+var sCJ5H = f("deleteRecordsProcessed", &pInteger, nil, nil, ki, &eCJ5H)
+var sCkAo = f("matchIDs", &pInteger, nil, nil, ki, &eCkAo)
+var sgYgh = s(&igYgh, &mgYgh, nil, kT, &egYgh)
+var spPXS = f("roleArn", &iRsV6, nil, nil, ks, &epPXS)
+var sj0yX = f("outputS3Path", &i4fsj, nil, nil, ks, &ej0yX)
+var scGqE = f("KMSArn", &i7DIL, nil, nil, ks, &ecGqE)
+var sHzqN = s(&iHzqN, &mHzqN, nil, kL, &eHzqN)
+var syNER = f("member", &igYgh, &mgYgh, nil, kT, &eyNER)
+var suDlJ = s(&iuDlJ, &muDlJ, nil, ke, &euDlJ)
+var sByrN = f("RUNNING", &pUnit, nil, nil, kT, &eByrN)
+var sDqPS = f("SUCCEEDED", &pUnit, nil, nil, kT, &eDqPS)
+var sVHJ7 = f("FAILED", &pUnit, nil, nil, kT, &eVHJ7)
+var slXgu = f("QUEUED", &pUnit, nil, nil, kT, &elXgu)
+var sd2x4 = s(&id2x4, &md2x4, nil, kT, &ed2x4)
+var s6Ev1 = f("jobId", &i00Ac, nil, nil, ks, &e6Ev1)
+var s6ZDF = f("status", &iuDlJ, &muDlJ, nil, ke, &e6ZDF)
+var sJ1mx = f("startTime", &pTimestamp, nil, nil, kt, &eJ1mx)
+var sxIlx = f("endTime", &pTimestamp, nil, nil, kt, &exIlx)
+var s1YPv = s(&i1YPv, &m1YPv, nil, ke, &e1YPv)
+var sGRbT = f("BATCH", &pUnit, nil, nil, kT, &eGRbT)
+var sID9S = f("INCREMENTAL", &pUnit, nil, nil, kT, &eID9S)
+var sRXLU = f("DELETE_ONLY", &pUnit, nil, nil, kT, &eRXLU)
+var s7DIL = s(&i7DIL, nil, nil, ks, &e7DIL)
+var sDRWH = s(&iDRWH, &mDRWH, nil, kT, &eDRWH)
+var siz27 = f("inputSourceARN", &ixXM1, nil, nil, ks, &eiz27)
+var spVIn = f("recordId", &pString, nil, nil, ks, &epVIn)
+var sUjeQ = s(&iUjeQ, &mUjeQ, nil, kL, &eUjeQ)
+var sklVi = f("member", &iDRWH, &mDRWH, nil, kT, &eklVi)
+var sXUSd = s(&iXUSd, &mXUSd, nil, kT, &eXUSd)
+var szzNE = f("records", &iUjeQ, &mUjeQ, nil, kL, &ezzNE)
+var sVl70 = f("matchId", &pString, nil, nil, ks, &eVl70)
+var sQf1E = f("matchRule", &pString, nil, nil, ks, &eQf1E)
+var sA3O5 = s(&iA3O5, &mA3O5, nil, kL, &eA3O5)
+var s9zDY = f("member", &iXUSd, &mXUSd, nil, kT, &e9zDY)
+var sXx0E = s(&iXx0E, &mXx0E, nil, kT, &eXx0E)
+var sCCe1 = f("enableTransitiveMatching", &pBoolean, nil, nil, kz, &eCCe1)
+var swsLl = s(&iwsLl, &mwsLl, nil, kL, &ewsLl)
+var sDDII = f("member", &iZPlI, nil, nil, ks, &eDDII)
+var sSlal = s(&iSlal, nil, nil, ks, &eSlal)
+var snPP4 = s(&inPP4, &mnPP4, nil, kL, &enPP4)
+var seuM0 = f("member", &iufkL, &mufkL, nil, kT, &eeuM0)
+var sufkL = s(&iufkL, &mufkL, nil, kT, &eufkL)
+var sjhu5 = f("workflowName", &iZYsv, nil, nil, ks, &ejhu5)
+var sK4v9 = f("workflowArn", &iSlal, nil, nil, ks, &eK4v9)
+var sbvZi = f("createdAt", &pTimestamp, nil, nil, kt, &ebvZi)
+var smdlm = f("updatedAt", &pTimestamp, nil, nil, kt, &emdlm)
+var sOwIq = f("resolutionType", &imwRX, &mmwRX, nil, ke, &eOwIq)
+var sUfb8 = s(&iUfb8, &mUfb8, nil, ke, &eUfb8)
+var sKWd2 = f("IDENTIFIER_GENERATION", &pUnit, nil, nil, kT, &eKWd2)
+var sSJJ3 = f("INDEXING", &pUnit, nil, nil, kT, &eSJJ3)
+var sgMHt = s(&igMHt, &mgMHt, nil, kT, &egMHt)
+var sU7vh = f("providerServiceArn", &i8en7, nil, nil, ks, &eU7vh)
+var svCZH = f("providerConfiguration", &pDocument, nil, nil, kd, &evCZH)
+var silnR = s(&iilnR, &milnR, nil, kT, &eilnR)
+var sxxXR = f("rules", &iak75, &mak75, nil, kL, &exxXR)
+var sgSen = f("ruleDefinitionTypes", &i8aDO, &m8aDO, nil, kL, &egSen)
+var sntI0 = f("attributeMatchingModel", &izsqH, &mzsqH, nil, ke, &entI0)
+var s9uFY = f("recordMatchingModels", &i4F90, &m4F90, nil, kL, &e9uFY)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sqHwD = s(&iqHwD, nil, nil, ks, &eqHwD)
+var s6KMa = s(&i6KMa, &m6KMa, nil, kT, &e6KMa)
+var sbf5Y = f("name", &iZPlI, nil, nil, ks, &ebf5Y)
+var sgKBq = f("hashed", &pBoolean, nil, nil, kz, &egKBq)
+var sXqkH = s(&iXqkH, &mXqkH, nil, kL, &eXqkH)
+var sG81U = f("member", &i6KMa, &m6KMa, nil, kT, &eG81U)
+var sUfIU = s(&iUfIU, &mUfIU, nil, kT, &eUfIU)
+var sDNOx = f("KMSArn", &i7DIL, nil, nil, ks, &eDNOx)
+var sWQTP = f("outputS3Path", &iqHwD, nil, nil, ks, &eWQTP)
+var sIZoJ = f("output", &iXqkH, &mXqkH, nil, kL, &eIZoJ)
+var sHxWj = f("applyNormalization", &pBoolean, nil, nil, kz, &eHxWj)
+var s451K = f("customerProfilesIntegrationConfig", &i2jkZ, &m2jkZ, nil, kT, &e451K)
+var spZCT = s(&ipZCT, &mpZCT, nil, kL, &epZCT)
+var s6A9k = f("member", &iUfIU, &mUfIU, nil, kT, &e6A9k)
+var sYAeA = s(&iYAeA, nil, nil, ks, &eYAeA)
+var skQRT = s(&ikQRT, nil, nil, ks, &ekQRT)
+var sbZP5 = s(&ibZP5, &mbZP5, nil, ke, &ebZP5)
+var sXM5E = f("CONSISTENT", &pUnit, nil, nil, kT, &eXM5E)
+var sfwdC = f("EVENTUAL", &pUnit, nil, nil, kT, &efwdC)
+var sW6i7 = f("EVENTUAL_NO_LOOKUP", &pUnit, nil, nil, kT, &eW6i7)
+var sQZYQ = s(&iQZYQ, &mQZYQ, nil, kT, &eQZYQ)
+var s4UrG = f("schemas", &iUvDp, &mUvDp, nil, kL, &e4UrG)
+var sxtwr = f("providerSchemaAttributes", &iErja, &mErja, nil, kL, &extwr)
+var ss53N = s(&is53N, &ms53N, nil, kU, &es53N)
+var sUm4n = f("marketplaceConfiguration", &ijPb7, &mjPb7, nil, kT, &eUm4n)
+var swSGv = s(&iwSGv, &mwSGv, nil, kT, &ewSGv)
+var sGKQZ = f("description", &pString, nil, nil, ks, &eGKQZ)
+var soWnb = f("providerTargetConfigurationDefinition", &pDocument, nil, nil, kd, &eoWnb)
+var sO8nO = f("providerSourceConfigurationDefinition", &pDocument, nil, nil, kd, &eO8nO)
+var sgXPe = s(&igXPe, &mgXPe, nil, kT, &egXPe)
+var sKNZH = f("awsAccountIds", &ifb6Q, &mfb6Q, nil, kL, &eKNZH)
+var sS3eP = f("requiredBucketActions", &iQvYc, &mQvYc, nil, kL, &eS3eP)
+var sjPb7 = s(&ijPb7, &mjPb7, nil, kT, &ejPb7)
+var sMgrl = f("dataSetId", &pString, nil, nil, ks, &eMgrl)
+var sm5id = f("revisionId", &pString, nil, nil, ks, &em5id)
+var sBPTV = f("assetId", &pString, nil, nil, ks, &eBPTV)
+var sErvu = f("listingId", &pString, nil, nil, ks, &eErvu)
+var s7z4I = s(&i7z4I, &m7z4I, nil, kT, &e7z4I)
+var spj1i = f("providerServiceArn", &i8en7, nil, nil, ks, &epj1i)
+var sx2X3 = f("providerConfiguration", &pDocument, nil, nil, kd, &ex2X3)
+var sgTbN = f("intermediateSourceConfiguration", &iUZlH, &mUZlH, nil, kT, &egTbN)
+var s44t4 = s(&i44t4, &m44t4, nil, kT, &e44t4)
+var sIKEo = f("fieldName", &iZPlI, nil, nil, ks, &eIKEo)
+var scNpl = f("type", &izBR9, &mzBR9, nil, ke, &ecNpl)
+var sbwqs = f("subType", &iZPlI, nil, nil, ks, &ebwqs)
+var sL3hl = f("hashing", &pBoolean, nil, nil, kz, &eL3hl)
+var sErja = s(&iErja, &mErja, nil, kL, &eErja)
+var s2GBI = f("member", &i44t4, &m44t4, nil, kT, &e2GBI)
+var s8en7 = s(&i8en7, nil, nil, ks, &e8en7)
+var sUiXL = s(&iUiXL, nil, nil, ks, &eUiXL)
+var sB3oB = s(&iB3oB, &mB3oB, nil, kL, &eB3oB)
+var sAE8C = f("member", &i2Yz8, &m2Yz8, nil, kT, &eAE8C)
+var s2Yz8 = s(&i2Yz8, &m2Yz8, nil, kT, &e2Yz8)
+var sGaFr = f("providerServiceArn", &i8en7, nil, nil, ks, &eGaFr)
+var shDX8 = f("providerName", &iZYsv, nil, nil, ks, &ehDX8)
+var sM3TC = f("providerServiceDisplayName", &iUiXL, nil, nil, ks, &eM3TC)
+var sTqg9 = f("providerServiceName", &iZYsv, nil, nil, ks, &eTqg9)
+var s1FOM = f("providerServiceType", &iOddX, &mOddX, nil, ke, &e1FOM)
+var s9XKP = s(&i9XKP, &m9XKP, nil, kT, &e9XKP)
+var ss9S0 = f("inputSourceARN", &ixXM1, nil, nil, ks, &es9S0)
+var sjYvm = f("uniqueId", &iVOuZ, nil, nil, ks, &ejYvm)
+var sWibl = f("recordAttributeMap", &ilT6A, &mlT6A, &t43, kM, &eWibl)
+var sgapz = s(&igapz, &mgapz, &t44, kM, &egapz)
+var szzsq = f("key", &pString, nil, nil, ks, &ezzsq)
+var sqQMO = f("value", &pString, nil, nil, ks, &eqQMO)
+var slT6A = s(&ilT6A, &mlT6A, &t44, kM, &elT6A)
+var sB49Y = f("key", &pString, nil, nil, ks, &eB49Y)
+var sKCUy = f("value", &pString, nil, nil, ks, &eKCUy)
+var sxGZd = s(&ixGZd, &mxGZd, nil, kL, &exGZd)
+var sTb3M = f("member", &i9XKP, &m9XKP, nil, kT, &eTb3M)
+var suWGg = s(&iuWGg, &muWGg, nil, ke, &euWGg)
+var sWHfk = f("ONE_SOURCE_TO_ONE_TARGET", &pUnit, nil, nil, kT, &eWHfk)
+var sTWf7 = f("MANY_SOURCE_TO_ONE_TARGET", &pUnit, nil, nil, kT, &eTWf7)
+var s4F90 = s(&i4F90, &m4F90, nil, kL, &e4F90)
+var s6ePr = f("member", &iuWGg, &muWGg, nil, ke, &e6ePr)
+var sQvYc = s(&iQvYc, &mQvYc, nil, kL, &eQvYc)
+var sxVSD = f("member", &pString, nil, nil, ks, &exVSD)
+var s04U7 = s(&i04U7, &m04U7, nil, kT, &e04U7)
+var sJ4nK = f("resolutionType", &imwRX, &mmwRX, nil, ke, &eJ4nK)
+var sY5li = f("ruleBasedProperties", &ibMHJ, &mbMHJ, nil, kT, &eY5li)
+var sbfMi = f("ruleConditionProperties", &i2sQ5, &m2sQ5, nil, kT, &ebfMi)
+var sT8I6 = f("enableRealTimeMatching", &pBoolean, nil, nil, kz, &eT8I6)
+var sWmMj = f("providerProperties", &i7z4I, &m7z4I, nil, kT, &eWmMj)
+var smwRX = s(&imwRX, &mmwRX, nil, ke, &emwRX)
+var sssGY = f("RULE_MATCHING", &pUnit, nil, nil, kT, &essGY)
+var sNPv5 = f("ML_MATCHING", &pUnit, nil, nil, kT, &eNPv5)
+var srb44 = f("PROVIDER", &pUnit, nil, nil, kT, &erb44)
+var svunP = s(&ivunP, &mvunP, &t45, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sBU3s = s(&iBU3s, &mBU3s, nil, kT, &eBU3s)
+var sArO6 = f("ruleName", &pString, nil, nil, ks, &eArO6)
+var sflD3 = f("matchingKeys", &iwsLl, &mwsLl, nil, kL, &eflD3)
+var sbMHJ = s(&ibMHJ, &mbMHJ, nil, kT, &ebMHJ)
+var svCHH = f("rules", &iak75, &mak75, nil, kL, &evCHH)
+var sHDRM = f("attributeMatchingModel", &izsqH, &mzsqH, nil, ke, &eHDRM)
+var sB9rw = f("matchPurpose", &iUfb8, &mUfb8, nil, ke, &eB9rw)
+var sVWnV = s(&iVWnV, &mVWnV, nil, kT, &eVWnV)
+var sr0PX = f("ruleName", &pString, nil, nil, ks, &er0PX)
+var srhOg = f("condition", &pString, nil, nil, ks, &erhOg)
+var szKrK = s(&izKrK, &mzKrK, nil, kL, &ezKrK)
+var shf8Q = f("member", &iVWnV, &mVWnV, nil, kT, &ehf8Q)
+var s2sQ5 = s(&i2sQ5, &m2sQ5, nil, kT, &e2sQ5)
+var sjCkz = f("rules", &izKrK, &mzKrK, nil, kL, &ejCkz)
+var scduj = f("matchingConfig", &iXx0E, &mXx0E, nil, kT, &ecduj)
+var sak75 = s(&iak75, &mak75, nil, kL, &eak75)
+var sQnRI = f("member", &iBU3s, &mBU3s, nil, kT, &eQnRI)
+var s4fsj = s(&i4fsj, nil, nil, ks, &e4fsj)
+var szBR9 = s(&izBR9, &mzBR9, nil, ke, &ezBR9)
+var sNQoP = f("NAME", &pUnit, nil, nil, kT, &eNQoP)
+var snYmR = f("NAME_FIRST", &pUnit, nil, nil, kT, &enYmR)
+var sVoGA = f("NAME_MIDDLE", &pUnit, nil, nil, kT, &eVoGA)
+var sLldw = f("NAME_LAST", &pUnit, nil, nil, kT, &eLldw)
+var sbCYQ = f("ADDRESS", &pUnit, nil, nil, kT, &ebCYQ)
+var sQpu6 = f("ADDRESS_STREET1", &pUnit, nil, nil, kT, &eQpu6)
+var s8fra = f("ADDRESS_STREET2", &pUnit, nil, nil, kT, &e8fra)
+var sfEbq = f("ADDRESS_STREET3", &pUnit, nil, nil, kT, &efEbq)
+var shiUe = f("ADDRESS_CITY", &pUnit, nil, nil, kT, &ehiUe)
+var sKlxd = f("ADDRESS_STATE", &pUnit, nil, nil, kT, &eKlxd)
+var sfy4U = f("ADDRESS_COUNTRY", &pUnit, nil, nil, kT, &efy4U)
+var s9Zme = f("ADDRESS_POSTALCODE", &pUnit, nil, nil, kT, &e9Zme)
+var sdrzv = f("PHONE", &pUnit, nil, nil, kT, &edrzv)
+var st7dM = f("PHONE_NUMBER", &pUnit, nil, nil, kT, &et7dM)
+var s8wBb = f("PHONE_COUNTRYCODE", &pUnit, nil, nil, kT, &e8wBb)
+var sP4Af = f("EMAIL_ADDRESS", &pUnit, nil, nil, kT, &eP4Af)
+var slYeU = f("UNIQUE_ID", &pUnit, nil, nil, kT, &elYeU)
+var skbiN = f("DATE", &pUnit, nil, nil, kT, &ekbiN)
+var sficu = f("STRING", &pUnit, nil, nil, kT, &eficu)
+var svpFu = f("PROVIDER_ID", &pUnit, nil, nil, kT, &evpFu)
+var so79z = f("IPV4", &pUnit, nil, nil, kT, &eo79z)
+var shUaG = f("IPV6", &pUnit, nil, nil, kT, &ehUaG)
+var sGq4B = f("MAID", &pUnit, nil, nil, kT, &eGq4B)
+var sgypD = s(&igypD, &mgypD, nil, kT, &egypD)
+var sYTxx = f("fieldName", &iZPlI, nil, nil, ks, &eYTxx)
+var sawrl = f("type", &izBR9, &mzBR9, nil, ke, &eawrl)
+var sZtX7 = f("groupName", &iZPlI, nil, nil, ks, &eZtX7)
+var sRPks = f("matchKey", &iZPlI, nil, nil, ks, &eRPks)
+var sdNzz = f("subType", &iZPlI, nil, nil, ks, &edNzz)
+var s8qrO = f("hashed", &pBoolean, nil, nil, kz, &e8qrO)
+var smFk3 = s(&imFk3, &mmFk3, nil, kL, &emFk3)
+var sKLpx = f("member", &igypD, &mgypD, nil, kT, &eKLpx)
+var svQmH = s(&ivQmH, &mvQmH, nil, kL, &evQmH)
+var s2ZsO = f("member", &pString, nil, nil, ks, &e2ZsO)
+var sTOAG = s(&iTOAG, nil, nil, ks, &eTOAG)
+var s6Udf = s(&i6Udf, &m6Udf, nil, kL, &e6Udf)
+var s4XJJ = f("member", &i0VQd, &m0VQd, nil, kT, &e4XJJ)
+var s0VQd = s(&i0VQd, &m0VQd, nil, kT, &e0VQd)
+var sD2kx = f("schemaName", &iZYsv, nil, nil, ks, &eD2kx)
+var sGkjv = f("schemaArn", &iTOAG, nil, nil, ks, &eGkjv)
+var sEd8z = f("createdAt", &pTimestamp, nil, nil, kt, &eEd8z)
+var sVwkG = f("updatedAt", &pTimestamp, nil, nil, kt, &eVwkG)
+var s0Css = f("hasWorkflows", &pBoolean, nil, nil, kz, &e0Css)
+var sUvDp = s(&iUvDp, &mUvDp, nil, kL, &eUvDp)
+var sevdO = f("member", &ivQmH, &mvQmH, nil, kL, &eevdO)
+var sOddX = s(&iOddX, &mOddX, nil, ke, &eOddX)
+var sJoVr = f("ASSIGNMENT", &pUnit, nil, nil, kT, &eJoVr)
+var s0Azv = f("ID_MAPPING", &pUnit, nil, nil, kT, &e0Azv)
+var sbZbZ = s(&ibZbZ, nil, nil, ks, &ebZbZ)
+var sSRjD = s(&iSRjD, &mSRjD, nil, kL, &eSRjD)
+var sBwsM = f("member", &ibZbZ, nil, nil, ks, &eBwsM)
+var sSZ1j = s(&iSZ1j, nil, nil, ks, &eSZ1j)
+var sokWH = s(&iokWH, &mokWH, nil, ke, &eokWH)
+var sA7HB = f("Allow", &pUnit, nil, nil, kT, &eA7HB)
+var sWwFx = f("Deny", &pUnit, nil, nil, kT, &eWwFx)
+var scaG8 = s(&icaG8, nil, nil, ks, &ecaG8)
+var sxuGb = s(&ixuGb, nil, nil, ks, &exuGb)
+var sEynN = s(&iEynN, &mEynN, nil, kL, &eEynN)
+var s7u0H = f("member", &ixuGb, nil, nil, ks, &e7u0H)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t46, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var sVOuZ = s(&iVOuZ, nil, nil, ks, &eVOuZ)
+var sequj = s(&iequj, &mequj, nil, kL, &eequj)
+var sIji7 = f("member", &iXZxJ, nil, nil, ks, &eIji7)
+var sOfYK = s(&iOfYK, &mOfYK, &t40, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var sms4p = s(&ims4p, nil, nil, ks, &ems4p)
+var spbop = s(&ipbop, &mpbop, nil, kT, &epbop)
+var sXSNZ = f("arn", &ims4p, nil, &t47, ks, &eXSNZ)
+var sTZah = f("statementId", &icaG8, nil, &t47, ks, &eTZah)
+var sKdx6 = f("effect", &iokWH, &mokWH, nil, ke, &eKdx6)
+var slHpz = f("action", &iSRjD, &mSRjD, nil, kL, &elHpz)
+var s4Nq2 = f("principal", &iEynN, &mEynN, nil, kL, &e4Nq2)
+var s2zfk = f("condition", &iSZ1j, nil, nil, ks, &e2zfk)
+var sc05E = s(&ic05E, &mc05E, nil, kT, &ec05E)
+var sP8rb = f("arn", &ims4p, nil, nil, ks, &eP8rb)
+var sDSwG = f("token", &ikQRT, nil, nil, ks, &eDSwG)
+var sShZD = f("policy", &iYAeA, nil, nil, ks, &eShZD)
+var sb0s3 = s(&ib0s3, &mb0s3, nil, kT, &eb0s3)
+var snd0q = f("workflowName", &iZYsv, nil, &t47, ks, &end0q)
+var sOBIE = f("inputSource", &pString, nil, &t48, ks, &eOBIE)
+var sbU6q = f("uniqueIds", &iequj, &mequj, &t49, kL, &ebU6q)
+var slEfy = s(&ilEfy, &mlEfy, nil, kT, &elEfy)
+var smmTT = f("status", &iEfTK, &mEfTK, nil, ke, &emmTT)
+var sv0o7 = f("errors", &iQgbr, &mQgbr, nil, kL, &ev0o7)
+var sodch = f("deleted", &ixQby, &mxQby, nil, kL, &eodch)
+var sFzE3 = f("disconnectedUniqueIds", &iFexC, &mFexC, nil, kL, &eFzE3)
+var s8zp8 = s(&i8zp8, &m8zp8, nil, kT, &e8zp8)
+var sb8Ax = f("workflowName", &iZYsv, nil, nil, ks, &eb8Ax)
+var sQkCm = f("description", &iaKgY, nil, nil, ks, &eQkCm)
+var s7bgK = f("inputSourceConfig", &inPCK, &mnPCK, nil, kL, &e7bgK)
+var sHljt = f("outputSourceConfig", &iailK, &mailK, nil, kL, &eHljt)
+var sdSUo = f("idMappingTechniques", &isPIs, &msPIs, nil, kT, &edSUo)
+var s7US2 = f("incrementalRunConfig", &iG5w5, &mG5w5, nil, kT, &e7US2)
+var smP3l = f("roleArn", &i2faR, nil, nil, ks, &emP3l)
+var sxt7p = f("tags", &i3suJ, &m3suJ, nil, kM, &ext7p)
+var sXXCn = s(&iXXCn, &mXXCn, nil, kT, &eXXCn)
+var sIKjR = f("workflowName", &iZYsv, nil, nil, ks, &eIKjR)
+var s81MG = f("workflowArn", &ilRLm, nil, nil, ks, &e81MG)
+var sd2YB = f("description", &iaKgY, nil, nil, ks, &ed2YB)
+var sQQT4 = f("inputSourceConfig", &inPCK, &mnPCK, nil, kL, &eQQT4)
+var syqg2 = f("outputSourceConfig", &iailK, &mailK, nil, kL, &eyqg2)
+var s33dH = f("idMappingTechniques", &isPIs, &msPIs, nil, kT, &e33dH)
+var sBtmo = f("incrementalRunConfig", &iG5w5, &mG5w5, nil, kT, &eBtmo)
+var slXJF = f("roleArn", &i2faR, nil, nil, ks, &elXJF)
+var s6U1D = s(&i6U1D, &m6U1D, nil, kT, &e6U1D)
+var sMI3R = f("idNamespaceName", &iZYsv, nil, nil, ks, &eMI3R)
+var sfzJq = f("description", &iaKgY, nil, nil, ks, &efzJq)
+var smIMf = f("inputSourceConfig", &iGDx8, &mGDx8, nil, kL, &emIMf)
+var sHP1v = f("idMappingWorkflowProperties", &iAyaW, &mAyaW, nil, kL, &eHP1v)
+var sNT3a = f("type", &iR4OP, &mR4OP, nil, ke, &eNT3a)
+var sG499 = f("roleArn", &iRsV6, nil, nil, ks, &eG499)
+var sqX0a = f("tags", &i3suJ, &m3suJ, nil, kM, &eqX0a)
+var srrcb = s(&irrcb, &mrrcb, nil, kT, &errcb)
+var ssTnE = f("idNamespaceName", &iZYsv, nil, nil, ks, &esTnE)
+var sUBFq = f("idNamespaceArn", &ijEVW, nil, nil, ks, &eUBFq)
+var sWyfw = f("description", &iaKgY, nil, nil, ks, &eWyfw)
+var sZVZ3 = f("inputSourceConfig", &iGDx8, &mGDx8, nil, kL, &eZVZ3)
+var slnsJ = f("idMappingWorkflowProperties", &iAyaW, &mAyaW, nil, kL, &elnsJ)
+var sjxk8 = f("type", &iR4OP, &mR4OP, nil, ke, &ejxk8)
+var sp2j8 = f("roleArn", &iRsV6, nil, nil, ks, &ep2j8)
+var s1eSx = f("createdAt", &pTimestamp, nil, nil, kt, &e1eSx)
+var sL47Q = f("updatedAt", &pTimestamp, nil, nil, kt, &eL47Q)
+var sc4ab = f("tags", &i3suJ, &m3suJ, nil, kM, &ec4ab)
+var sYQKr = s(&iYQKr, &mYQKr, nil, kT, &eYQKr)
+var s7LZW = f("workflowName", &iZYsv, nil, nil, ks, &e7LZW)
+var spGpe = f("description", &iaKgY, nil, nil, ks, &epGpe)
+var sTVno = f("inputSourceConfig", &iewXa, &mewXa, nil, kL, &eTVno)
+var s1cso = f("outputSourceConfig", &ipZCT, &mpZCT, nil, kL, &e1cso)
+var sJdxx = f("resolutionTechniques", &i04U7, &m04U7, nil, kT, &eJdxx)
+var sTYAv = f("incrementalRunConfig", &iMjD8, &mMjD8, nil, kT, &eTYAv)
+var sGql2 = f("roleArn", &pString, nil, nil, ks, &eGql2)
+var slyuF = f("tags", &i3suJ, &m3suJ, nil, kM, &elyuF)
+var s3zxz = s(&i3zxz, &m3zxz, nil, kT, &e3zxz)
+var s7ppy = f("workflowName", &iZYsv, nil, nil, ks, &e7ppy)
+var s7kXX = f("workflowArn", &iSlal, nil, nil, ks, &e7kXX)
+var sNS6c = f("description", &iaKgY, nil, nil, ks, &eNS6c)
+var scfmE = f("inputSourceConfig", &iewXa, &mewXa, nil, kL, &ecfmE)
+var sPkXF = f("outputSourceConfig", &ipZCT, &mpZCT, nil, kL, &ePkXF)
+var sE2kn = f("resolutionTechniques", &i04U7, &m04U7, nil, kT, &eE2kn)
+var sOlhC = f("incrementalRunConfig", &iMjD8, &mMjD8, nil, kT, &eOlhC)
+var sJO0m = f("roleArn", &pString, nil, nil, ks, &eJO0m)
+var sTZpC = s(&iTZpC, &mTZpC, nil, kT, &eTZpC)
+var sUasu = f("schemaName", &iZYsv, nil, nil, ks, &eUasu)
+var ssrOq = f("description", &iaKgY, nil, nil, ks, &esrOq)
+var svEIH = f("mappedInputFields", &imFk3, &mmFk3, nil, kL, &evEIH)
+var sh2DX = f("tags", &i3suJ, &m3suJ, nil, kM, &eh2DX)
+var s2wKi = s(&i2wKi, &m2wKi, nil, kT, &e2wKi)
+var sDGZP = f("schemaName", &iZYsv, nil, nil, ks, &eDGZP)
+var s1YlA = f("schemaArn", &iTOAG, nil, nil, ks, &e1YlA)
+var sBqx6 = f("description", &iaKgY, nil, nil, ks, &eBqx6)
+var spwsc = f("mappedInputFields", &imFk3, &mmFk3, nil, kL, &epwsc)
+var shyDO = s(&ihyDO, &mhyDO, nil, kT, &ehyDO)
+var s8Ac6 = f("workflowName", &iZYsv, nil, &t47, ks, &e8Ac6)
+var swIh6 = s(&iwIh6, &mwIh6, nil, kT, &ewIh6)
+var svhGK = f("message", &pString, nil, nil, ks, &evhGK)
+var sbU5C = s(&ibU5C, &mbU5C, nil, kT, &ebU5C)
+var sh8b5 = f("idNamespaceName", &iZYsv, nil, &t47, ks, &eh8b5)
+var sIyfK = s(&iIyfK, &mIyfK, nil, kT, &eIyfK)
+var sEng7 = f("message", &pString, nil, nil, ks, &eEng7)
+var sAsCg = s(&iAsCg, &mAsCg, nil, kT, &eAsCg)
+var seaBd = f("workflowName", &iZYsv, nil, &t47, ks, &eeaBd)
+var sOTQb = s(&iOTQb, &mOTQb, nil, kT, &eOTQb)
+var s8zaE = f("message", &pString, nil, nil, ks, &e8zaE)
+var shdbK = s(&ihdbK, &mhdbK, nil, kT, &ehdbK)
+var sE060 = f("arn", &ims4p, nil, &t47, ks, &eE060)
+var sFHHS = f("statementId", &icaG8, nil, &t47, ks, &eFHHS)
+var s7oeB = s(&i7oeB, &m7oeB, nil, kT, &e7oeB)
+var s5Tat = f("arn", &ims4p, nil, nil, ks, &e5Tat)
+var sjwhc = f("token", &ikQRT, nil, nil, ks, &ejwhc)
+var sRdLw = f("policy", &iYAeA, nil, nil, ks, &eRdLw)
+var sPpBM = s(&iPpBM, &mPpBM, nil, kT, &ePpBM)
+var sK8Bq = f("schemaName", &iZYsv, nil, &t47, ks, &eK8Bq)
+var sZ70x = s(&iZ70x, &mZ70x, nil, kT, &eZ70x)
+var s438O = f("message", &pString, nil, nil, ks, &e438O)
+var sKyhW = s(&iKyhW, &mKyhW, nil, kT, &eKyhW)
+var s1j1X = f("workflowName", &iZYsv, nil, &t47, ks, &e1j1X)
+var sZaFw = f("records", &ixGZd, &mxGZd, nil, kL, &eZaFw)
+var sRLtH = f("processingType", &ibZP5, &mbZP5, nil, ke, &eRLtH)
+var ssKrQ = s(&isKrQ, &msKrQ, nil, kT, &esKrQ)
+var soqnw = f("matchGroups", &iA3O5, &mA3O5, nil, kL, &eoqnw)
+var sfo1n = f("failedRecords", &ikjTu, &mkjTu, nil, kL, &efo1n)
+var szbkg = s(&izbkg, &mzbkg, nil, kT, &ezbkg)
+var sK0Sh = f("workflowName", &iqp0a, nil, &t47, ks, &eK0Sh)
+var stby7 = f("jobId", &i00Ac, nil, &t47, ks, &etby7)
+var suylw = s(&iuylw, &muylw, nil, kT, &euylw)
+var s65xS = f("jobId", &i00Ac, nil, nil, ks, &e65xS)
+var su767 = f("status", &iuDlJ, &muDlJ, nil, ke, &eu767)
+var sHauN = f("startTime", &pTimestamp, nil, nil, kt, &eHauN)
+var sy4JW = f("endTime", &pTimestamp, nil, nil, kt, &ey4JW)
+var sxzAQ = f("metrics", &iALNH, &mALNH, nil, kT, &exzAQ)
+var srri4 = f("errorDetails", &i3WN5, &m3WN5, nil, kT, &erri4)
+var sNFWe = f("outputSourceConfig", &iztqt, &mztqt, nil, kL, &eNFWe)
+var sNKS6 = f("jobType", &i1YPv, &m1YPv, nil, ke, &eNKS6)
+var sxQQV = s(&ixQQV, &mxQQV, nil, kT, &exQQV)
+var sHOpe = f("workflowName", &iZYsv, nil, &t47, ks, &eHOpe)
+var sRyTt = s(&iRyTt, &mRyTt, nil, kT, &eRyTt)
+var sdarp = f("workflowName", &iZYsv, nil, nil, ks, &edarp)
+var sV4RX = f("workflowArn", &ilRLm, nil, nil, ks, &eV4RX)
+var sCXGt = f("description", &iaKgY, nil, nil, ks, &eCXGt)
+var sKL2u = f("inputSourceConfig", &inPCK, &mnPCK, nil, kL, &eKL2u)
+var sW7Gz = f("outputSourceConfig", &iailK, &mailK, nil, kL, &eW7Gz)
+var shUjL = f("idMappingTechniques", &isPIs, &msPIs, nil, kT, &ehUjL)
+var szqyL = f("createdAt", &pTimestamp, nil, nil, kt, &ezqyL)
+var sNRr1 = f("updatedAt", &pTimestamp, nil, nil, kt, &eNRr1)
+var sLg37 = f("incrementalRunConfig", &iG5w5, &mG5w5, nil, kT, &eLg37)
+var shmHY = f("roleArn", &i2faR, nil, nil, ks, &ehmHY)
+var sHl5P = f("tags", &i3suJ, &m3suJ, nil, kM, &eHl5P)
+var skpKO = s(&ikpKO, &mkpKO, nil, kT, &ekpKO)
+var sM7dM = f("idNamespaceName", &iRBx1, nil, &t47, ks, &eM7dM)
+var sWLGo = s(&iWLGo, &mWLGo, nil, kT, &eWLGo)
+var swoli = f("idNamespaceName", &iZYsv, nil, nil, ks, &ewoli)
+var sawSW = f("idNamespaceArn", &ijEVW, nil, nil, ks, &eawSW)
+var scPsT = f("description", &iaKgY, nil, nil, ks, &ecPsT)
+var sOuz3 = f("inputSourceConfig", &iGDx8, &mGDx8, nil, kL, &eOuz3)
+var soTZZ = f("idMappingWorkflowProperties", &iAyaW, &mAyaW, nil, kL, &eoTZZ)
+var s72k5 = f("type", &iR4OP, &mR4OP, nil, ke, &e72k5)
+var sCBaM = f("roleArn", &iRsV6, nil, nil, ks, &eCBaM)
+var sZHW6 = f("createdAt", &pTimestamp, nil, nil, kt, &eZHW6)
+var s8Vwb = f("updatedAt", &pTimestamp, nil, nil, kt, &e8Vwb)
+var sGGh2 = f("tags", &i3suJ, &m3suJ, nil, kM, &eGGh2)
+var sCDCF = s(&iCDCF, &mCDCF, nil, kT, &eCDCF)
+var sZySx = f("workflowName", &iZYsv, nil, &t47, ks, &eZySx)
+var sPUBP = f("record", &igapz, &mgapz, &t43, kM, &ePUBP)
+var sHMBF = f("applyNormalization", &pBoolean, nil, nil, kz, &eHMBF)
+var s7zHE = s(&i7zHE, &m7zHE, nil, kT, &e7zHE)
+var seozI = f("matchId", &pString, nil, nil, ks, &eeozI)
+var se9YS = f("matchRule", &pString, nil, nil, ks, &ee9YS)
+var sDGCp = s(&iDGCp, &mDGCp, nil, kT, &eDGCp)
+var sfimV = f("workflowName", &iZYsv, nil, &t47, ks, &efimV)
+var szf4C = f("jobId", &i00Ac, nil, &t47, ks, &ezf4C)
+var smsTQ = s(&imsTQ, &mmsTQ, nil, kT, &emsTQ)
+var soDwk = f("jobId", &i00Ac, nil, nil, ks, &eoDwk)
+var s7QYu = f("status", &iuDlJ, &muDlJ, nil, ke, &e7QYu)
+var sUNDw = f("startTime", &pTimestamp, nil, nil, kt, &eUNDw)
+var svBO2 = f("endTime", &pTimestamp, nil, nil, kt, &evBO2)
+var sDcKH = f("metrics", &itfwf, &mtfwf, nil, kT, &eDcKH)
+var suhyH = f("errorDetails", &i3WN5, &m3WN5, nil, kT, &euhyH)
+var sol2G = f("outputSourceConfig", &iHzqN, &mHzqN, nil, kL, &eol2G)
+var swTC9 = s(&iwTC9, &mwTC9, nil, kT, &ewTC9)
+var sqgNX = f("workflowName", &iZYsv, nil, &t47, ks, &eqgNX)
+var sU2ft = s(&iU2ft, &mU2ft, nil, kT, &eU2ft)
+var sTo82 = f("workflowName", &iZYsv, nil, nil, ks, &eTo82)
+var siNuF = f("workflowArn", &iSlal, nil, nil, ks, &eiNuF)
+var s9SrI = f("description", &iaKgY, nil, nil, ks, &e9SrI)
+var ssge3 = f("inputSourceConfig", &iewXa, &mewXa, nil, kL, &esge3)
+var sn88L = f("outputSourceConfig", &ipZCT, &mpZCT, nil, kL, &en88L)
+var sRTow = f("resolutionTechniques", &i04U7, &m04U7, nil, kT, &eRTow)
+var sJYnQ = f("createdAt", &pTimestamp, nil, nil, kt, &eJYnQ)
+var sUBu4 = f("updatedAt", &pTimestamp, nil, nil, kt, &eUBu4)
+var sK01A = f("incrementalRunConfig", &iMjD8, &mMjD8, nil, kT, &eK01A)
+var sqTPs = f("roleArn", &pString, nil, nil, ks, &eqTPs)
+var s4eTZ = f("tags", &i3suJ, &m3suJ, nil, kM, &e4eTZ)
+var slpzs = s(&ilpzs, &mlpzs, nil, kT, &elpzs)
+var sxgAj = f("arn", &ims4p, nil, &t47, ks, &exgAj)
+var sC1Vr = s(&iC1Vr, &mC1Vr, nil, kT, &eC1Vr)
+var sAfot = f("arn", &ims4p, nil, nil, ks, &eAfot)
+var svMj1 = f("token", &ikQRT, nil, nil, ks, &evMj1)
+var smgzP = f("policy", &iYAeA, nil, nil, ks, &emgzP)
+var sH00O = s(&iH00O, &mH00O, nil, kT, &eH00O)
+var sp3SA = f("providerName", &iZYsv, nil, &t47, ks, &ep3SA)
+var szECo = f("providerServiceName", &i8en7, nil, &t47, ks, &ezECo)
+var s3PYK = s(&i3PYK, &m3PYK, nil, kT, &e3PYK)
+var sUi2H = f("providerName", &iZYsv, nil, nil, ks, &eUi2H)
+var sFna5 = f("providerServiceName", &iZYsv, nil, nil, ks, &eFna5)
+var sNc7F = f("providerServiceDisplayName", &iUiXL, nil, nil, ks, &eNc7F)
+var sGPhN = f("providerServiceType", &iOddX, &mOddX, nil, ke, &eGPhN)
+var sTg17 = f("providerServiceArn", &i8en7, nil, nil, ks, &eTg17)
+var sTtop = f("providerConfigurationDefinition", &pDocument, nil, nil, kd, &eTtop)
+var sRxvF = f("providerIdNameSpaceConfiguration", &iwSGv, &mwSGv, nil, kT, &eRxvF)
+var sg4Eg = f("providerJobConfiguration", &pDocument, nil, nil, kd, &eg4Eg)
+var sz9J9 = f("providerEndpointConfiguration", &is53N, &ms53N, nil, kU, &ez9J9)
+var snUGC = f("anonymizedOutput", &pBoolean, nil, nil, kz, &enUGC)
+var sodey = f("providerEntityOutputDefinition", &pDocument, nil, nil, kd, &eodey)
+var sGWhx = f("providerIntermediateDataAccessConfiguration", &igXPe, &mgXPe, nil, kT, &eGWhx)
+var sf9ra = f("providerComponentSchema", &iQZYQ, &mQZYQ, nil, kT, &ef9ra)
+var sh5Ua = s(&ih5Ua, &mh5Ua, nil, kT, &eh5Ua)
+var sML5I = f("schemaName", &iZYsv, nil, &t47, ks, &eML5I)
+var sYnRE = s(&iYnRE, &mYnRE, nil, kT, &eYnRE)
+var syTAL = f("schemaName", &iZYsv, nil, nil, ks, &eyTAL)
+var sXzz9 = f("schemaArn", &iTOAG, nil, nil, ks, &eXzz9)
+var sDjPO = f("description", &iaKgY, nil, nil, ks, &eDjPO)
+var svE5P = f("mappedInputFields", &imFk3, &mmFk3, nil, kL, &evE5P)
+var sTqV9 = f("createdAt", &pTimestamp, nil, nil, kt, &eTqV9)
+var ssQoh = f("updatedAt", &pTimestamp, nil, nil, kt, &esQoh)
+var shG67 = f("tags", &i3suJ, &m3suJ, nil, kM, &ehG67)
+var s2njN = f("hasWorkflows", &pBoolean, nil, nil, kz, &e2njN)
+var sVSqw = s(&iVSqw, &mVSqw, nil, kT, &eVSqw)
+var sOF0J = f("workflowName", &iqp0a, nil, &t47, ks, &eOF0J)
+var s6Yuj = f("nextToken", &iEW8R, nil, &t50, ks, &e6Yuj)
+var spi2W = f("maxResults", &pInteger, nil, &t51, ki, &epi2W)
+var sXzU4 = s(&iXzU4, &mXzU4, nil, kT, &eXzU4)
+var ssfjp = f("jobs", &iADT9, &mADT9, nil, kL, &esfjp)
+var swwIj = f("nextToken", &iEW8R, nil, nil, ks, &ewwIj)
+var soYKl = s(&ioYKl, &moYKl, nil, kT, &eoYKl)
+var sSyQC = f("nextToken", &iEW8R, nil, &t50, ks, &eSyQC)
+var sfrpb = f("maxResults", &pInteger, nil, &t51, ki, &efrpb)
+var si8Ns = s(&ii8Ns, &mi8Ns, nil, kT, &ei8Ns)
+var stkhy = f("workflowSummaries", &i4E2m, &m4E2m, nil, kL, &etkhy)
+var sCyDb = f("nextToken", &iEW8R, nil, nil, ks, &eCyDb)
+var s1yn8 = s(&i1yn8, &m1yn8, nil, kT, &e1yn8)
+var sLlUu = f("nextToken", &iEW8R, nil, &t50, ks, &eLlUu)
+var sNHbM = f("maxResults", &pInteger, nil, &t51, ki, &eNHbM)
+var sUs6A = s(&iUs6A, &mUs6A, nil, kT, &eUs6A)
+var sbUmz = f("idNamespaceSummaries", &iMzOq, &mMzOq, nil, kL, &ebUmz)
+var sSc7H = f("nextToken", &iEW8R, nil, nil, ks, &eSc7H)
+var sfWq4 = s(&ifWq4, &mfWq4, nil, kT, &efWq4)
+var sMo1r = f("workflowName", &iZYsv, nil, &t47, ks, &eMo1r)
+var sIwWT = f("nextToken", &iEW8R, nil, &t50, ks, &eIwWT)
+var s6foD = f("maxResults", &pInteger, nil, &t51, ki, &e6foD)
+var sAoDs = s(&iAoDs, &mAoDs, nil, kT, &eAoDs)
+var snWyX = f("jobs", &iADT9, &mADT9, nil, kL, &enWyX)
+var s25re = f("nextToken", &iEW8R, nil, nil, ks, &e25re)
+var sGQWt = s(&iGQWt, &mGQWt, nil, kT, &eGQWt)
+var suL4H = f("nextToken", &iEW8R, nil, &t50, ks, &euL4H)
+var se4FS = f("maxResults", &pInteger, nil, &t51, ki, &ee4FS)
+var s8JXC = s(&i8JXC, &m8JXC, nil, kT, &e8JXC)
+var slpNA = f("workflowSummaries", &inPP4, &mnPP4, nil, kL, &elpNA)
+var stVaW = f("nextToken", &iEW8R, nil, nil, ks, &etVaW)
+var sj4NB = s(&ij4NB, &mj4NB, nil, kT, &ej4NB)
+var sKWPR = f("nextToken", &iEW8R, nil, &t50, ks, &eKWPR)
+var sFpCt = f("maxResults", &pInteger, nil, &t51, ki, &eFpCt)
+var sT7bH = f("providerName", &iZYsv, nil, &t52, ks, &eT7bH)
+var si0t8 = s(&ii0t8, &mi0t8, nil, kT, &ei0t8)
+var sKd22 = f("providerServiceSummaries", &iB3oB, &mB3oB, nil, kL, &eKd22)
+var sPS9L = f("nextToken", &iEW8R, nil, nil, ks, &ePS9L)
+var sw0ks = s(&iw0ks, &mw0ks, nil, kT, &ew0ks)
+var sxAox = f("nextToken", &iEW8R, nil, &t50, ks, &exAox)
+var sCjoN = f("maxResults", &pInteger, nil, &t51, ki, &eCjoN)
+var s3ufL = s(&i3ufL, &m3ufL, nil, kT, &e3ufL)
+var sHgbo = f("schemaList", &i6Udf, &m6Udf, nil, kL, &eHgbo)
+var sa5IC = f("nextToken", &iEW8R, nil, nil, ks, &ea5IC)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ims4p, nil, &t47, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &i3suJ, &m3suJ, nil, kM, &e1hHY)
+var sNbmB = s(&iNbmB, &mNbmB, nil, kT, &eNbmB)
+var sFZZB = f("arn", &ims4p, nil, &t47, ks, &eFZZB)
+var sL3na = f("token", &ikQRT, nil, nil, ks, &eL3na)
+var s0j69 = f("policy", &iYAeA, nil, nil, ks, &e0j69)
+var sYndF = s(&iYndF, &mYndF, nil, kT, &eYndF)
+var sH7Hh = f("arn", &ims4p, nil, nil, ks, &eH7Hh)
+var s5oLO = f("token", &ikQRT, nil, nil, ks, &e5oLO)
+var sCCkM = f("policy", &iYAeA, nil, nil, ks, &eCCkM)
+var sxiFC = s(&ixiFC, &mxiFC, nil, kT, &exiFC)
+var sYZT9 = f("workflowName", &iqp0a, nil, &t47, ks, &eYZT9)
+var s6i3a = f("outputSourceConfig", &iztqt, &mztqt, nil, kL, &e6i3a)
+var swmp4 = f("jobType", &i1YPv, &m1YPv, nil, ke, &ewmp4)
+var s1psX = s(&i1psX, &m1psX, nil, kT, &e1psX)
+var sekCy = f("jobId", &i00Ac, nil, nil, ks, &eekCy)
+var sGNih = f("outputSourceConfig", &iztqt, &mztqt, nil, kL, &eGNih)
+var sWnFK = f("jobType", &i1YPv, &m1YPv, nil, ke, &eWnFK)
+var sMSX2 = s(&iMSX2, &mMSX2, nil, kT, &eMSX2)
+var szHvT = f("workflowName", &iZYsv, nil, &t47, ks, &ezHvT)
+var sNM2I = s(&iNM2I, &mNM2I, nil, kT, &eNM2I)
+var sILzm = f("jobId", &i00Ac, nil, nil, ks, &eILzm)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ims4p, nil, &t47, ks, &esAPj)
+var sYvO8 = f("tags", &i3suJ, &m3suJ, nil, kM, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ims4p, nil, &t47, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t53, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var so3Ji = s(&io3Ji, &mo3Ji, nil, kT, &eo3Ji)
+var s62pX = f("workflowName", &iZYsv, nil, &t47, ks, &e62pX)
+var sB3KV = f("description", &iaKgY, nil, nil, ks, &eB3KV)
+var sn9WF = f("inputSourceConfig", &inPCK, &mnPCK, nil, kL, &en9WF)
+var sxiBh = f("outputSourceConfig", &iailK, &mailK, nil, kL, &exiBh)
+var skByt = f("idMappingTechniques", &isPIs, &msPIs, nil, kT, &ekByt)
+var sJqaj = f("incrementalRunConfig", &iG5w5, &mG5w5, nil, kT, &eJqaj)
+var s9KRX = f("roleArn", &i2faR, nil, nil, ks, &e9KRX)
+var soPdT = s(&ioPdT, &moPdT, nil, kT, &eoPdT)
+var sjcSs = f("workflowName", &iZYsv, nil, nil, ks, &ejcSs)
+var s0ZSY = f("workflowArn", &ilRLm, nil, nil, ks, &e0ZSY)
+var s0jdr = f("description", &iaKgY, nil, nil, ks, &e0jdr)
+var sGIp1 = f("inputSourceConfig", &inPCK, &mnPCK, nil, kL, &eGIp1)
+var sCgpT = f("outputSourceConfig", &iailK, &mailK, nil, kL, &eCgpT)
+var smvlf = f("idMappingTechniques", &isPIs, &msPIs, nil, kT, &emvlf)
+var s23MC = f("incrementalRunConfig", &iG5w5, &mG5w5, nil, kT, &e23MC)
+var sRrmC = f("roleArn", &i2faR, nil, nil, ks, &eRrmC)
+var s7lf6 = s(&i7lf6, &m7lf6, nil, kT, &e7lf6)
+var sDiwq = f("idNamespaceName", &iZYsv, nil, &t47, ks, &eDiwq)
+var sFVb9 = f("description", &iaKgY, nil, nil, ks, &eFVb9)
+var suLpS = f("inputSourceConfig", &iGDx8, &mGDx8, nil, kL, &euLpS)
+var sUqM4 = f("idMappingWorkflowProperties", &iAyaW, &mAyaW, nil, kL, &eUqM4)
+var smik0 = f("roleArn", &iRsV6, nil, nil, ks, &emik0)
+var s1Non = s(&i1Non, &m1Non, nil, kT, &e1Non)
+var srZFf = f("idNamespaceName", &iZYsv, nil, nil, ks, &erZFf)
+var sqgcv = f("idNamespaceArn", &ijEVW, nil, nil, ks, &eqgcv)
+var svPdG = f("description", &iaKgY, nil, nil, ks, &evPdG)
+var spEoQ = f("inputSourceConfig", &iGDx8, &mGDx8, nil, kL, &epEoQ)
+var sjRJo = f("idMappingWorkflowProperties", &iAyaW, &mAyaW, nil, kL, &ejRJo)
+var s1QaQ = f("type", &iR4OP, &mR4OP, nil, ke, &e1QaQ)
+var sAIcY = f("roleArn", &iRsV6, nil, nil, ks, &eAIcY)
+var sMGUP = f("createdAt", &pTimestamp, nil, nil, kt, &eMGUP)
+var s2yhh = f("updatedAt", &pTimestamp, nil, nil, kt, &e2yhh)
+var sFWHB = s(&iFWHB, &mFWHB, nil, kT, &eFWHB)
+var scrVt = f("workflowName", &iZYsv, nil, &t47, ks, &ecrVt)
+var s766m = f("description", &iaKgY, nil, nil, ks, &e766m)
+var sho8G = f("inputSourceConfig", &iewXa, &mewXa, nil, kL, &eho8G)
+var syJcq = f("outputSourceConfig", &ipZCT, &mpZCT, nil, kL, &eyJcq)
+var sWYdz = f("resolutionTechniques", &i04U7, &m04U7, nil, kT, &eWYdz)
+var svxm7 = f("incrementalRunConfig", &iMjD8, &mMjD8, nil, kT, &evxm7)
+var sWYmc = f("roleArn", &pString, nil, nil, ks, &eWYmc)
+var sso2U = s(&iso2U, &mso2U, nil, kT, &eso2U)
+var sCq2Q = f("workflowName", &iZYsv, nil, nil, ks, &eCq2Q)
+var sYgiW = f("description", &iaKgY, nil, nil, ks, &eYgiW)
+var sJzod = f("inputSourceConfig", &iewXa, &mewXa, nil, kL, &eJzod)
+var sBQxD = f("outputSourceConfig", &ipZCT, &mpZCT, nil, kL, &eBQxD)
+var sUp2S = f("resolutionTechniques", &i04U7, &m04U7, nil, kT, &eUp2S)
+var soCT9 = f("incrementalRunConfig", &iMjD8, &mMjD8, nil, kT, &eoCT9)
+var sca67 = f("roleArn", &pString, nil, nil, ks, &eca67)
+var s5B72 = s(&i5B72, &m5B72, nil, kT, &e5B72)
+var sFNg5 = f("schemaName", &iZYsv, nil, &t47, ks, &eFNg5)
+var sjTNR = f("description", &iaKgY, nil, nil, ks, &ejTNR)
+var sSwYk = f("mappedInputFields", &imFk3, &mmFk3, nil, kL, &eSwYk)
+var sAGJY = s(&iAGJY, &mAGJY, nil, kT, &eAGJY)
+var sUM0y = f("schemaName", &iZYsv, nil, nil, ks, &eUM0y)
+var s9JYD = f("schemaArn", &iTOAG, nil, nil, ks, &e9JYD)
+var sd2gT = f("description", &iaKgY, nil, nil, ks, &ed2gT)
+var sNkEx = f("mappedInputFields", &imFk3, &mmFk3, nil, kL, &eNkEx)
+
+var AddPolicyStatement = &sAaL6
+
+var BatchDeleteUniqueId = &srpU5
+
+var CreateIdMappingWorkflow = &sMdDE
+
+var CreateIdNamespace = &smr7V
+
+var CreateMatchingWorkflow = &sgwI0
+
+var CreateSchemaMapping = &swU95
+
+var DeleteIdMappingWorkflow = &sypIs
+
+var DeleteIdNamespace = &smiAo
+
+var DeleteMatchingWorkflow = &s3RZt
+
+var DeletePolicyStatement = &sIDMr
+
+var DeleteSchemaMapping = &sOc3Y
+
+var GenerateMatchId = &s2tRe
+
+var GetIdMappingJob = &s2j65
+
+var GetIdMappingWorkflow = &sSLgj
+
+var GetIdNamespace = &sDmjx
+
+var GetMatchId = &s0kmt
+
+var GetMatchingJob = &seCVT
+
+var GetMatchingWorkflow = &swwtg
+
+var GetPolicy = &sj9F0
+
+var GetProviderService = &sPK8p
+
+var GetSchemaMapping = &sQWYy
+
+var ListIdMappingJobs = &soVjd
+
+var ListIdMappingWorkflows = &sxsMt
+
+var ListIdNamespaces = &s2l6x
+
+var ListMatchingJobs = &sCWz0
+
+var ListMatchingWorkflows = &sUgHQ
+
+var ListProviderServices = &sGIjX
+
+var ListSchemaMappings = &sm1gQ
+
+var ListTagsForResource = &sM9Sf
+
+var PutPolicy = &sjLc3
+
+var StartIdMappingJob = &s5JFm
+
+var StartMatchingJob = &sz4D9
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateIdMappingWorkflow = &skRL3
+
+var UpdateIdNamespace = &ssx3Z
+
+var UpdateMatchingWorkflow = &sBBMt
+
+var UpdateSchemaMapping = &sqNiB
+
+var _AWSVeniceService = &sLi09
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AttributeMatchingModel = &szsqH
+var AttributeMatchingModel_ONE_TO_ONE = &syZh6
+var AttributeMatchingModel_MANY_TO_MANY = &sPefr
+
+var _AttributeName = &sZPlI
+
+var _AwsAccountId = &s4vtH
+
+var _AwsAccountIdList = &sfb6Q
+var _AwsAccountIdList_member = &s79Ks
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _CustomerProfilesDomainArn = &sENbR
+
+var CustomerProfilesIntegrationConfig = &s2jkZ
+var CustomerProfilesIntegrationConfig_domainArn = &sUHY0
+var CustomerProfilesIntegrationConfig_objectTypeArn = &shihn
+
+var _CustomerProfilesObjectTypeArn = &sAnRt
+
+var DeletedUniqueId = &sbcgA
+var DeletedUniqueId_uniqueId = &sNe8P
+
+var _DeletedUniqueIdList = &sxQby
+var _DeletedUniqueIdList_member = &sqFI3
+
+var DeleteUniqueIdError = &sLyYL
+var DeleteUniqueIdError_uniqueId = &sNeW2
+var DeleteUniqueIdError_errorType = &sxLQe
+
+var _DeleteUniqueIdErrorsList = &sQgbr
+var _DeleteUniqueIdErrorsList_member = &swxcN
+
+var DeleteUniqueIdErrorType = &sRZvl
+var DeleteUniqueIdErrorType_SERVICE_ERROR = &s5WP2
+var DeleteUniqueIdErrorType_VALIDATION_ERROR = &sSeIP
+
+var DeleteUniqueIdStatus = &sEfTK
+var DeleteUniqueIdStatus_COMPLETED = &sWBdY
+var DeleteUniqueIdStatus_ACCEPTED = &sBDzo
+
+var _Description = &saKgY
+
+var _DisconnectedUniqueIdsList = &sFexC
+var _DisconnectedUniqueIdsList_member = &sSEXr
+
+var _EntityName = &sZYsv
+
+var _EntityNameOrIdMappingWorkflowArn = &sqp0a
+
+var _EntityNameOrIdNamespaceArn = &sRBx1
+
+var ErrorDetails = &s3WN5
+var ErrorDetails_errorMessage = &s4Mwl
+
+var _ErrorMessage = &suPT3
+
+var ExceedsLimitException = &spI1G
+var ExceedsLimitException_message = &sJzn5
+var ExceedsLimitException_quotaName = &sbpLp
+var ExceedsLimitException_quotaValue = &sNkrE
+
+var FailedRecord = &suM7l
+var FailedRecord_inputSourceARN = &s6wXH
+var FailedRecord_uniqueId = &sNqMP
+var FailedRecord_errorMessage = &sV2BP
+
+var _FailedRecordsList = &skjTu
+var _FailedRecordsList_member = &sI8aw
+
+var _HeaderSafeUniqueId = &sXZxJ
+
+var IdMappingIncrementalRunConfig = &sG5w5
+var IdMappingIncrementalRunConfig_incrementalRunType = &snjZU
+
+var IdMappingIncrementalRunType = &spy2s
+var IdMappingIncrementalRunType_ON_DEMAND = &s1xPX
+
+var IdMappingJobMetrics = &sALNH
+var IdMappingJobMetrics_inputRecords = &scryR
+var IdMappingJobMetrics_totalRecordsProcessed = &sue1v
+var IdMappingJobMetrics_recordsNotProcessed = &sdR8n
+var IdMappingJobMetrics_deleteRecordsProcessed = &seLCK
+var IdMappingJobMetrics_totalMappedRecords = &szjcK
+var IdMappingJobMetrics_totalMappedSourceRecords = &s59Iq
+var IdMappingJobMetrics_totalMappedTargetRecords = &s8fUJ
+var IdMappingJobMetrics_uniqueRecordsLoaded = &swc7t
+var IdMappingJobMetrics_newMappedRecords = &sn0pt
+var IdMappingJobMetrics_newMappedSourceRecords = &suPt4
+var IdMappingJobMetrics_newMappedTargetRecords = &sSzLt
+var IdMappingJobMetrics_newUniqueRecordsLoaded = &sBfoX
+var IdMappingJobMetrics_mappedRecordsRemoved = &sNxvd
+var IdMappingJobMetrics_mappedSourceRecordsRemoved = &sAB4y
+var IdMappingJobMetrics_mappedTargetRecordsRemoved = &sJrMq
+
+var IdMappingJobOutputSource = &s8FOn
+var IdMappingJobOutputSource_roleArn = &saZ1K
+var IdMappingJobOutputSource_outputS3Path = &s0yHR
+var IdMappingJobOutputSource_KMSArn = &s1YXa
+
+var _IdMappingJobOutputSourceConfig = &sztqt
+var _IdMappingJobOutputSourceConfig_member = &s0isf
+
+var _IdMappingRoleArn = &s2faR
+
+var IdMappingRuleBasedProperties = &sKlTK
+var IdMappingRuleBasedProperties_rules = &sd8sW
+var IdMappingRuleBasedProperties_ruleDefinitionType = &s4aZa
+var IdMappingRuleBasedProperties_attributeMatchingModel = &shMa4
+var IdMappingRuleBasedProperties_recordMatchingModel = &schyB
+
+var IdMappingTechniques = &ssPIs
+var IdMappingTechniques_idMappingType = &sGAU3
+var IdMappingTechniques_ruleBasedProperties = &swaJd
+var IdMappingTechniques_providerProperties = &s4EiV
+
+var IdMappingType = &smG4R
+var IdMappingType_PROVIDER = &sfNLn
+var IdMappingType_RULE_BASED = &sYO0o
+
+var _IdMappingWorkflowArn = &slRLm
+
+var IdMappingWorkflowInputSource = &sWnyd
+var IdMappingWorkflowInputSource_inputSourceARN = &s16rv
+var IdMappingWorkflowInputSource_schemaName = &sKlh8
+var IdMappingWorkflowInputSource_type = &s1Oye
+
+var _IdMappingWorkflowInputSourceConfig = &snPCK
+var _IdMappingWorkflowInputSourceConfig_member = &sdfDX
+
+var _IdMappingWorkflowList = &s4E2m
+var _IdMappingWorkflowList_member = &syxrq
+
+var IdMappingWorkflowOutputSource = &scXGQ
+var IdMappingWorkflowOutputSource_KMSArn = &sRphW
+var IdMappingWorkflowOutputSource_outputS3Path = &sKRsg
+
+var _IdMappingWorkflowOutputSourceConfig = &sailK
+var _IdMappingWorkflowOutputSourceConfig_member = &sjYYu
+
+var IdMappingWorkflowRuleDefinitionType = &scP2F
+var IdMappingWorkflowRuleDefinitionType_SOURCE = &sNsJw
+var IdMappingWorkflowRuleDefinitionType_TARGET = &sKYhZ
+
+var _IdMappingWorkflowRuleDefinitionTypeList = &s8aDO
+var _IdMappingWorkflowRuleDefinitionTypeList_member = &schi5
+
+var IdMappingWorkflowSummary = &ssbqc
+var IdMappingWorkflowSummary_workflowName = &sckCh
+var IdMappingWorkflowSummary_workflowArn = &sc35j
+var IdMappingWorkflowSummary_createdAt = &sEyEn
+var IdMappingWorkflowSummary_updatedAt = &sXqxQ
+
+var _IdNamespaceArn = &sjEVW
+
+var IdNamespaceIdMappingWorkflowMetadata = &sSuPf
+var IdNamespaceIdMappingWorkflowMetadata_idMappingType = &seYJY
+
+var _IdNamespaceIdMappingWorkflowMetadataList = &sId0d
+var _IdNamespaceIdMappingWorkflowMetadataList_member = &smrEF
+
+var IdNamespaceIdMappingWorkflowProperties = &s597a
+var IdNamespaceIdMappingWorkflowProperties_idMappingType = &sOecd
+var IdNamespaceIdMappingWorkflowProperties_ruleBasedProperties = &sRErt
+var IdNamespaceIdMappingWorkflowProperties_providerProperties = &sQHUQ
+
+var _IdNamespaceIdMappingWorkflowPropertiesList = &sAyaW
+var _IdNamespaceIdMappingWorkflowPropertiesList_member = &sFMcm
+
+var IdNamespaceInputSource = &syzOR
+var IdNamespaceInputSource_inputSourceARN = &sApuL
+var IdNamespaceInputSource_schemaName = &snfpJ
+
+var _IdNamespaceInputSourceConfig = &sGDx8
+var _IdNamespaceInputSourceConfig_member = &sBmS5
+
+var _IdNamespaceList = &sMzOq
+var _IdNamespaceList_member = &s5xnx
+
+var IdNamespaceSummary = &szITB
+var IdNamespaceSummary_idNamespaceName = &sPEom
+var IdNamespaceSummary_idNamespaceArn = &sQb3M
+var IdNamespaceSummary_description = &sj4WI
+var IdNamespaceSummary_idMappingWorkflowProperties = &sbJYx
+var IdNamespaceSummary_type = &sX7gW
+var IdNamespaceSummary_createdAt = &sNrod
+var IdNamespaceSummary_updatedAt = &sVYP6
+
+var IdNamespaceType = &sR4OP
+var IdNamespaceType_SOURCE = &sxrLr
+var IdNamespaceType_TARGET = &s9Crq
+
+var IncrementalRunConfig = &sMjD8
+var IncrementalRunConfig_incrementalRunType = &sIfZl
+
+var IncrementalRunType = &s9PQa
+var IncrementalRunType_IMMEDIATE = &sAXHj
+
+var InputSource = &sRytI
+var InputSource_inputSourceARN = &se000
+var InputSource_schemaName = &smZTX
+var InputSource_applyNormalization = &sD9jm
+
+var _InputSourceARN = &sxXM1
+
+var _InputSourceConfig = &sewXa
+var _InputSourceConfig_member = &suqZe
+
+var IntermediateSourceConfiguration = &sUZlH
+var IntermediateSourceConfiguration_intermediateS3Path = &s8myh
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _JobId = &s00Ac
+
+var _JobList = &sADT9
+var _JobList_member = &sE5fw
+
+var JobMetrics = &stfwf
+var JobMetrics_inputRecords = &stSUq
+var JobMetrics_totalRecordsProcessed = &s3mNI
+var JobMetrics_recordsNotProcessed = &swKoj
+var JobMetrics_deleteRecordsProcessed = &sCJ5H
+var JobMetrics_matchIDs = &sCkAo
+
+var JobOutputSource = &sgYgh
+var JobOutputSource_roleArn = &spPXS
+var JobOutputSource_outputS3Path = &sj0yX
+var JobOutputSource_KMSArn = &scGqE
+
+var _JobOutputSourceConfig = &sHzqN
+var _JobOutputSourceConfig_member = &syNER
+
+var JobStatus = &suDlJ
+var JobStatus_RUNNING = &sByrN
+var JobStatus_SUCCEEDED = &sDqPS
+var JobStatus_FAILED = &sVHJ7
+var JobStatus_QUEUED = &slXgu
+
+var JobSummary = &sd2x4
+var JobSummary_jobId = &s6Ev1
+var JobSummary_status = &s6ZDF
+var JobSummary_startTime = &sJ1mx
+var JobSummary_endTime = &sxIlx
+
+var JobType = &s1YPv
+var JobType_BATCH = &sGRbT
+var JobType_INCREMENTAL = &sID9S
+var JobType_DELETE_ONLY = &sRXLU
+
+var _KMSArn = &s7DIL
+
+var MatchedRecord = &sDRWH
+var MatchedRecord_inputSourceARN = &siz27
+var MatchedRecord_recordId = &spVIn
+
+var _MatchedRecordsList = &sUjeQ
+var _MatchedRecordsList_member = &sklVi
+
+var MatchGroup = &sXUSd
+var MatchGroup_records = &szzNE
+var MatchGroup_matchId = &sVl70
+var MatchGroup_matchRule = &sQf1E
+
+var _MatchGroupsList = &sA3O5
+var _MatchGroupsList_member = &s9zDY
+
+var MatchingConfig = &sXx0E
+var MatchingConfig_enableTransitiveMatching = &sCCe1
+
+var _MatchingKeys = &swsLl
+var _MatchingKeys_member = &sDDII
+
+var _MatchingWorkflowArn = &sSlal
+
+var _MatchingWorkflowList = &snPP4
+var _MatchingWorkflowList_member = &seuM0
+
+var MatchingWorkflowSummary = &sufkL
+var MatchingWorkflowSummary_workflowName = &sjhu5
+var MatchingWorkflowSummary_workflowArn = &sK4v9
+var MatchingWorkflowSummary_createdAt = &sbvZi
+var MatchingWorkflowSummary_updatedAt = &smdlm
+var MatchingWorkflowSummary_resolutionType = &sOwIq
+
+var MatchPurpose = &sUfb8
+var MatchPurpose_IDENTIFIER_GENERATION = &sKWd2
+var MatchPurpose_INDEXING = &sSJJ3
+
+var NamespaceProviderProperties = &sgMHt
+var NamespaceProviderProperties_providerServiceArn = &sU7vh
+var NamespaceProviderProperties_providerConfiguration = &svCZH
+
+var NamespaceRuleBasedProperties = &silnR
+var NamespaceRuleBasedProperties_rules = &sxxXR
+var NamespaceRuleBasedProperties_ruleDefinitionTypes = &sgSen
+var NamespaceRuleBasedProperties_attributeMatchingModel = &sntI0
+var NamespaceRuleBasedProperties_recordMatchingModels = &s9uFY
+
+var _NextToken = &sEW8R
+
+var _OptionalS3Path = &sqHwD
+
+var OutputAttribute = &s6KMa
+var OutputAttribute_name = &sbf5Y
+var OutputAttribute_hashed = &sgKBq
+
+var _OutputAttributes = &sXqkH
+var _OutputAttributes_member = &sG81U
+
+var OutputSource = &sUfIU
+var OutputSource_KMSArn = &sDNOx
+var OutputSource_outputS3Path = &sWQTP
+var OutputSource_output = &sIZoJ
+var OutputSource_applyNormalization = &sHxWj
+var OutputSource_customerProfilesIntegrationConfig = &s451K
+
+var _OutputSourceConfig = &spZCT
+var _OutputSourceConfig_member = &s6A9k
+
+var _PolicyDocument = &sYAeA
+
+var _PolicyToken = &skQRT
+
+var ProcessingType = &sbZP5
+var ProcessingType_CONSISTENT = &sXM5E
+var ProcessingType_EVENTUAL = &sfwdC
+var ProcessingType_EVENTUAL_NO_LOOKUP = &sW6i7
+
+var ProviderComponentSchema = &sQZYQ
+var ProviderComponentSchema_schemas = &s4UrG
+var ProviderComponentSchema_providerSchemaAttributes = &sxtwr
+
+var ProviderEndpointConfiguration = &ss53N
+var ProviderEndpointConfiguration_marketplaceConfiguration = &sUm4n
+
+var ProviderIdNameSpaceConfiguration = &swSGv
+var ProviderIdNameSpaceConfiguration_description = &sGKQZ
+var ProviderIdNameSpaceConfiguration_providerTargetConfigurationDefinition = &soWnb
+var ProviderIdNameSpaceConfiguration_providerSourceConfigurationDefinition = &sO8nO
+
+var ProviderIntermediateDataAccessConfiguration = &sgXPe
+var ProviderIntermediateDataAccessConfiguration_awsAccountIds = &sKNZH
+var ProviderIntermediateDataAccessConfiguration_requiredBucketActions = &sS3eP
+
+var ProviderMarketplaceConfiguration = &sjPb7
+var ProviderMarketplaceConfiguration_dataSetId = &sMgrl
+var ProviderMarketplaceConfiguration_revisionId = &sm5id
+var ProviderMarketplaceConfiguration_assetId = &sBPTV
+var ProviderMarketplaceConfiguration_listingId = &sErvu
+
+var ProviderProperties = &s7z4I
+var ProviderProperties_providerServiceArn = &spj1i
+var ProviderProperties_providerConfiguration = &sx2X3
+var ProviderProperties_intermediateSourceConfiguration = &sgTbN
+
+var ProviderSchemaAttribute = &s44t4
+var ProviderSchemaAttribute_fieldName = &sIKEo
+var ProviderSchemaAttribute_type = &scNpl
+var ProviderSchemaAttribute_subType = &sbwqs
+var ProviderSchemaAttribute_hashing = &sL3hl
+
+var _ProviderSchemaAttributes = &sErja
+var _ProviderSchemaAttributes_member = &s2GBI
+
+var _ProviderServiceArn = &s8en7
+
+var _ProviderServiceDisplayName = &sUiXL
+
+var _ProviderServiceList = &sB3oB
+var _ProviderServiceList_member = &sAE8C
+
+var ProviderServiceSummary = &s2Yz8
+var ProviderServiceSummary_providerServiceArn = &sGaFr
+var ProviderServiceSummary_providerName = &shDX8
+var ProviderServiceSummary_providerServiceDisplayName = &sM3TC
+var ProviderServiceSummary_providerServiceName = &sTqg9
+var ProviderServiceSummary_providerServiceType = &s1FOM
+
+var Record = &s9XKP
+var Record_inputSourceARN = &ss9S0
+var Record_uniqueId = &sjYvm
+var Record_recordAttributeMap = &sWibl
+
+var _RecordAttributeMap = &sgapz
+var _RecordAttributeMap_key = &szzsq
+var _RecordAttributeMap_value = &sqQMO
+
+var _RecordAttributeMapString255 = &slT6A
+var _RecordAttributeMapString255_key = &sB49Y
+var _RecordAttributeMapString255_value = &sKCUy
+
+var _RecordList = &sxGZd
+var _RecordList_member = &sTb3M
+
+var RecordMatchingModel = &suWGg
+var RecordMatchingModel_ONE_SOURCE_TO_ONE_TARGET = &sWHfk
+var RecordMatchingModel_MANY_SOURCE_TO_ONE_TARGET = &sTWf7
+
+var _RecordMatchingModelList = &s4F90
+var _RecordMatchingModelList_member = &s6ePr
+
+var _RequiredBucketActionsList = &sQvYc
+var _RequiredBucketActionsList_member = &sxVSD
+
+var ResolutionTechniques = &s04U7
+var ResolutionTechniques_resolutionType = &sJ4nK
+var ResolutionTechniques_ruleBasedProperties = &sY5li
+var ResolutionTechniques_ruleConditionProperties = &sbfMi
+var ResolutionTechniques_enableRealTimeMatching = &sT8I6
+var ResolutionTechniques_providerProperties = &sWmMj
+
+var ResolutionType = &smwRX
+var ResolutionType_RULE_MATCHING = &sssGY
+var ResolutionType_ML_MATCHING = &sNPv5
+var ResolutionType_PROVIDER = &srb44
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var Rule = &sBU3s
+var Rule_ruleName = &sArO6
+var Rule_matchingKeys = &sflD3
+
+var RuleBasedProperties = &sbMHJ
+var RuleBasedProperties_rules = &svCHH
+var RuleBasedProperties_attributeMatchingModel = &sHDRM
+var RuleBasedProperties_matchPurpose = &sB9rw
+
+var RuleCondition = &sVWnV
+var RuleCondition_ruleName = &sr0PX
+var RuleCondition_condition = &srhOg
+
+var _RuleConditionList = &szKrK
+var _RuleConditionList_member = &shf8Q
+
+var RuleConditionProperties = &s2sQ5
+var RuleConditionProperties_rules = &sjCkz
+var RuleConditionProperties_matchingConfig = &scduj
+
+var _RuleList = &sak75
+var _RuleList_member = &sQnRI
+
+var _S3Path = &s4fsj
+
+var SchemaAttributeType = &szBR9
+var SchemaAttributeType_NAME = &sNQoP
+var SchemaAttributeType_NAME_FIRST = &snYmR
+var SchemaAttributeType_NAME_MIDDLE = &sVoGA
+var SchemaAttributeType_NAME_LAST = &sLldw
+var SchemaAttributeType_ADDRESS = &sbCYQ
+var SchemaAttributeType_ADDRESS_STREET1 = &sQpu6
+var SchemaAttributeType_ADDRESS_STREET2 = &s8fra
+var SchemaAttributeType_ADDRESS_STREET3 = &sfEbq
+var SchemaAttributeType_ADDRESS_CITY = &shiUe
+var SchemaAttributeType_ADDRESS_STATE = &sKlxd
+var SchemaAttributeType_ADDRESS_COUNTRY = &sfy4U
+var SchemaAttributeType_ADDRESS_POSTALCODE = &s9Zme
+var SchemaAttributeType_PHONE = &sdrzv
+var SchemaAttributeType_PHONE_NUMBER = &st7dM
+var SchemaAttributeType_PHONE_COUNTRYCODE = &s8wBb
+var SchemaAttributeType_EMAIL_ADDRESS = &sP4Af
+var SchemaAttributeType_UNIQUE_ID = &slYeU
+var SchemaAttributeType_DATE = &skbiN
+var SchemaAttributeType_STRING = &sficu
+var SchemaAttributeType_PROVIDER_ID = &svpFu
+var SchemaAttributeType_IPV4 = &so79z
+var SchemaAttributeType_IPV6 = &shUaG
+var SchemaAttributeType_MAID = &sGq4B
+
+var SchemaInputAttribute = &sgypD
+var SchemaInputAttribute_fieldName = &sYTxx
+var SchemaInputAttribute_type = &sawrl
+var SchemaInputAttribute_groupName = &sZtX7
+var SchemaInputAttribute_matchKey = &sRPks
+var SchemaInputAttribute_subType = &sdNzz
+var SchemaInputAttribute_hashed = &s8qrO
+
+var _SchemaInputAttributes = &smFk3
+var _SchemaInputAttributes_member = &sKLpx
+
+var _SchemaList = &svQmH
+var _SchemaList_member = &s2ZsO
+
+var _SchemaMappingArn = &sTOAG
+
+var _SchemaMappingList = &s6Udf
+var _SchemaMappingList_member = &s4XJJ
+
+var SchemaMappingSummary = &s0VQd
+var SchemaMappingSummary_schemaName = &sD2kx
+var SchemaMappingSummary_schemaArn = &sGkjv
+var SchemaMappingSummary_createdAt = &sEd8z
+var SchemaMappingSummary_updatedAt = &sVwkG
+var SchemaMappingSummary_hasWorkflows = &s0Css
+
+var _Schemas = &sUvDp
+var _Schemas_member = &sevdO
+
+var ServiceType = &sOddX
+var ServiceType_ASSIGNMENT = &sJoVr
+var ServiceType_ID_MAPPING = &s0Azv
+
+var _StatementAction = &sbZbZ
+
+var _StatementActionList = &sSRjD
+var _StatementActionList_member = &sBwsM
+
+var _StatementCondition = &sSZ1j
+
+var StatementEffect = &sokWH
+var StatementEffect_Allow = &sA7HB
+var StatementEffect_Deny = &sWwFx
+
+var _StatementId = &scaG8
+
+var _StatementPrincipal = &sxuGb
+
+var _StatementPrincipalList = &sEynN
+var _StatementPrincipalList_member = &s7u0H
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _UniqueId = &sVOuZ
+
+var _UniqueIdList = &sequj
+var _UniqueIdList_member = &sIji7
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _VeniceGlobalArn = &sms4p
+
+var AddPolicyStatementInput = &spbop
+var AddPolicyStatementInput_arn = &sXSNZ
+var AddPolicyStatementInput_statementId = &sTZah
+var AddPolicyStatementInput_effect = &sKdx6
+var AddPolicyStatementInput_action = &slHpz
+var AddPolicyStatementInput_principal = &s4Nq2
+var AddPolicyStatementInput_condition = &s2zfk
+
+var AddPolicyStatementOutput = &sc05E
+var AddPolicyStatementOutput_arn = &sP8rb
+var AddPolicyStatementOutput_token = &sDSwG
+var AddPolicyStatementOutput_policy = &sShZD
+
+var BatchDeleteUniqueIdInput = &sb0s3
+var BatchDeleteUniqueIdInput_workflowName = &snd0q
+var BatchDeleteUniqueIdInput_inputSource = &sOBIE
+var BatchDeleteUniqueIdInput_uniqueIds = &sbU6q
+
+var BatchDeleteUniqueIdOutput = &slEfy
+var BatchDeleteUniqueIdOutput_status = &smmTT
+var BatchDeleteUniqueIdOutput_errors = &sv0o7
+var BatchDeleteUniqueIdOutput_deleted = &sodch
+var BatchDeleteUniqueIdOutput_disconnectedUniqueIds = &sFzE3
+
+var CreateIdMappingWorkflowInput = &s8zp8
+var CreateIdMappingWorkflowInput_workflowName = &sb8Ax
+var CreateIdMappingWorkflowInput_description = &sQkCm
+var CreateIdMappingWorkflowInput_inputSourceConfig = &s7bgK
+var CreateIdMappingWorkflowInput_outputSourceConfig = &sHljt
+var CreateIdMappingWorkflowInput_idMappingTechniques = &sdSUo
+var CreateIdMappingWorkflowInput_incrementalRunConfig = &s7US2
+var CreateIdMappingWorkflowInput_roleArn = &smP3l
+var CreateIdMappingWorkflowInput_tags = &sxt7p
+
+var CreateIdMappingWorkflowOutput = &sXXCn
+var CreateIdMappingWorkflowOutput_workflowName = &sIKjR
+var CreateIdMappingWorkflowOutput_workflowArn = &s81MG
+var CreateIdMappingWorkflowOutput_description = &sd2YB
+var CreateIdMappingWorkflowOutput_inputSourceConfig = &sQQT4
+var CreateIdMappingWorkflowOutput_outputSourceConfig = &syqg2
+var CreateIdMappingWorkflowOutput_idMappingTechniques = &s33dH
+var CreateIdMappingWorkflowOutput_incrementalRunConfig = &sBtmo
+var CreateIdMappingWorkflowOutput_roleArn = &slXJF
+
+var CreateIdNamespaceInput = &s6U1D
+var CreateIdNamespaceInput_idNamespaceName = &sMI3R
+var CreateIdNamespaceInput_description = &sfzJq
+var CreateIdNamespaceInput_inputSourceConfig = &smIMf
+var CreateIdNamespaceInput_idMappingWorkflowProperties = &sHP1v
+var CreateIdNamespaceInput_type = &sNT3a
+var CreateIdNamespaceInput_roleArn = &sG499
+var CreateIdNamespaceInput_tags = &sqX0a
+
+var CreateIdNamespaceOutput = &srrcb
+var CreateIdNamespaceOutput_idNamespaceName = &ssTnE
+var CreateIdNamespaceOutput_idNamespaceArn = &sUBFq
+var CreateIdNamespaceOutput_description = &sWyfw
+var CreateIdNamespaceOutput_inputSourceConfig = &sZVZ3
+var CreateIdNamespaceOutput_idMappingWorkflowProperties = &slnsJ
+var CreateIdNamespaceOutput_type = &sjxk8
+var CreateIdNamespaceOutput_roleArn = &sp2j8
+var CreateIdNamespaceOutput_createdAt = &s1eSx
+var CreateIdNamespaceOutput_updatedAt = &sL47Q
+var CreateIdNamespaceOutput_tags = &sc4ab
+
+var CreateMatchingWorkflowInput = &sYQKr
+var CreateMatchingWorkflowInput_workflowName = &s7LZW
+var CreateMatchingWorkflowInput_description = &spGpe
+var CreateMatchingWorkflowInput_inputSourceConfig = &sTVno
+var CreateMatchingWorkflowInput_outputSourceConfig = &s1cso
+var CreateMatchingWorkflowInput_resolutionTechniques = &sJdxx
+var CreateMatchingWorkflowInput_incrementalRunConfig = &sTYAv
+var CreateMatchingWorkflowInput_roleArn = &sGql2
+var CreateMatchingWorkflowInput_tags = &slyuF
+
+var CreateMatchingWorkflowOutput = &s3zxz
+var CreateMatchingWorkflowOutput_workflowName = &s7ppy
+var CreateMatchingWorkflowOutput_workflowArn = &s7kXX
+var CreateMatchingWorkflowOutput_description = &sNS6c
+var CreateMatchingWorkflowOutput_inputSourceConfig = &scfmE
+var CreateMatchingWorkflowOutput_outputSourceConfig = &sPkXF
+var CreateMatchingWorkflowOutput_resolutionTechniques = &sE2kn
+var CreateMatchingWorkflowOutput_incrementalRunConfig = &sOlhC
+var CreateMatchingWorkflowOutput_roleArn = &sJO0m
+
+var CreateSchemaMappingInput = &sTZpC
+var CreateSchemaMappingInput_schemaName = &sUasu
+var CreateSchemaMappingInput_description = &ssrOq
+var CreateSchemaMappingInput_mappedInputFields = &svEIH
+var CreateSchemaMappingInput_tags = &sh2DX
+
+var CreateSchemaMappingOutput = &s2wKi
+var CreateSchemaMappingOutput_schemaName = &sDGZP
+var CreateSchemaMappingOutput_schemaArn = &s1YlA
+var CreateSchemaMappingOutput_description = &sBqx6
+var CreateSchemaMappingOutput_mappedInputFields = &spwsc
+
+var DeleteIdMappingWorkflowInput = &shyDO
+var DeleteIdMappingWorkflowInput_workflowName = &s8Ac6
+
+var DeleteIdMappingWorkflowOutput = &swIh6
+var DeleteIdMappingWorkflowOutput_message = &svhGK
+
+var DeleteIdNamespaceInput = &sbU5C
+var DeleteIdNamespaceInput_idNamespaceName = &sh8b5
+
+var DeleteIdNamespaceOutput = &sIyfK
+var DeleteIdNamespaceOutput_message = &sEng7
+
+var DeleteMatchingWorkflowInput = &sAsCg
+var DeleteMatchingWorkflowInput_workflowName = &seaBd
+
+var DeleteMatchingWorkflowOutput = &sOTQb
+var DeleteMatchingWorkflowOutput_message = &s8zaE
+
+var DeletePolicyStatementInput = &shdbK
+var DeletePolicyStatementInput_arn = &sE060
+var DeletePolicyStatementInput_statementId = &sFHHS
+
+var DeletePolicyStatementOutput = &s7oeB
+var DeletePolicyStatementOutput_arn = &s5Tat
+var DeletePolicyStatementOutput_token = &sjwhc
+var DeletePolicyStatementOutput_policy = &sRdLw
+
+var DeleteSchemaMappingInput = &sPpBM
+var DeleteSchemaMappingInput_schemaName = &sK8Bq
+
+var DeleteSchemaMappingOutput = &sZ70x
+var DeleteSchemaMappingOutput_message = &s438O
+
+var GenerateMatchIdInput = &sKyhW
+var GenerateMatchIdInput_workflowName = &s1j1X
+var GenerateMatchIdInput_records = &sZaFw
+var GenerateMatchIdInput_processingType = &sRLtH
+
+var GenerateMatchIdOutput = &ssKrQ
+var GenerateMatchIdOutput_matchGroups = &soqnw
+var GenerateMatchIdOutput_failedRecords = &sfo1n
+
+var GetIdMappingJobInput = &szbkg
+var GetIdMappingJobInput_workflowName = &sK0Sh
+var GetIdMappingJobInput_jobId = &stby7
+
+var GetIdMappingJobOutput = &suylw
+var GetIdMappingJobOutput_jobId = &s65xS
+var GetIdMappingJobOutput_status = &su767
+var GetIdMappingJobOutput_startTime = &sHauN
+var GetIdMappingJobOutput_endTime = &sy4JW
+var GetIdMappingJobOutput_metrics = &sxzAQ
+var GetIdMappingJobOutput_errorDetails = &srri4
+var GetIdMappingJobOutput_outputSourceConfig = &sNFWe
+var GetIdMappingJobOutput_jobType = &sNKS6
+
+var GetIdMappingWorkflowInput = &sxQQV
+var GetIdMappingWorkflowInput_workflowName = &sHOpe
+
+var GetIdMappingWorkflowOutput = &sRyTt
+var GetIdMappingWorkflowOutput_workflowName = &sdarp
+var GetIdMappingWorkflowOutput_workflowArn = &sV4RX
+var GetIdMappingWorkflowOutput_description = &sCXGt
+var GetIdMappingWorkflowOutput_inputSourceConfig = &sKL2u
+var GetIdMappingWorkflowOutput_outputSourceConfig = &sW7Gz
+var GetIdMappingWorkflowOutput_idMappingTechniques = &shUjL
+var GetIdMappingWorkflowOutput_createdAt = &szqyL
+var GetIdMappingWorkflowOutput_updatedAt = &sNRr1
+var GetIdMappingWorkflowOutput_incrementalRunConfig = &sLg37
+var GetIdMappingWorkflowOutput_roleArn = &shmHY
+var GetIdMappingWorkflowOutput_tags = &sHl5P
+
+var GetIdNamespaceInput = &skpKO
+var GetIdNamespaceInput_idNamespaceName = &sM7dM
+
+var GetIdNamespaceOutput = &sWLGo
+var GetIdNamespaceOutput_idNamespaceName = &swoli
+var GetIdNamespaceOutput_idNamespaceArn = &sawSW
+var GetIdNamespaceOutput_description = &scPsT
+var GetIdNamespaceOutput_inputSourceConfig = &sOuz3
+var GetIdNamespaceOutput_idMappingWorkflowProperties = &soTZZ
+var GetIdNamespaceOutput_type = &s72k5
+var GetIdNamespaceOutput_roleArn = &sCBaM
+var GetIdNamespaceOutput_createdAt = &sZHW6
+var GetIdNamespaceOutput_updatedAt = &s8Vwb
+var GetIdNamespaceOutput_tags = &sGGh2
+
+var GetMatchIdInput = &sCDCF
+var GetMatchIdInput_workflowName = &sZySx
+var GetMatchIdInput_record = &sPUBP
+var GetMatchIdInput_applyNormalization = &sHMBF
+
+var GetMatchIdOutput = &s7zHE
+var GetMatchIdOutput_matchId = &seozI
+var GetMatchIdOutput_matchRule = &se9YS
+
+var GetMatchingJobInput = &sDGCp
+var GetMatchingJobInput_workflowName = &sfimV
+var GetMatchingJobInput_jobId = &szf4C
+
+var GetMatchingJobOutput = &smsTQ
+var GetMatchingJobOutput_jobId = &soDwk
+var GetMatchingJobOutput_status = &s7QYu
+var GetMatchingJobOutput_startTime = &sUNDw
+var GetMatchingJobOutput_endTime = &svBO2
+var GetMatchingJobOutput_metrics = &sDcKH
+var GetMatchingJobOutput_errorDetails = &suhyH
+var GetMatchingJobOutput_outputSourceConfig = &sol2G
+
+var GetMatchingWorkflowInput = &swTC9
+var GetMatchingWorkflowInput_workflowName = &sqgNX
+
+var GetMatchingWorkflowOutput = &sU2ft
+var GetMatchingWorkflowOutput_workflowName = &sTo82
+var GetMatchingWorkflowOutput_workflowArn = &siNuF
+var GetMatchingWorkflowOutput_description = &s9SrI
+var GetMatchingWorkflowOutput_inputSourceConfig = &ssge3
+var GetMatchingWorkflowOutput_outputSourceConfig = &sn88L
+var GetMatchingWorkflowOutput_resolutionTechniques = &sRTow
+var GetMatchingWorkflowOutput_createdAt = &sJYnQ
+var GetMatchingWorkflowOutput_updatedAt = &sUBu4
+var GetMatchingWorkflowOutput_incrementalRunConfig = &sK01A
+var GetMatchingWorkflowOutput_roleArn = &sqTPs
+var GetMatchingWorkflowOutput_tags = &s4eTZ
+
+var GetPolicyInput = &slpzs
+var GetPolicyInput_arn = &sxgAj
+
+var GetPolicyOutput = &sC1Vr
+var GetPolicyOutput_arn = &sAfot
+var GetPolicyOutput_token = &svMj1
+var GetPolicyOutput_policy = &smgzP
+
+var GetProviderServiceInput = &sH00O
+var GetProviderServiceInput_providerName = &sp3SA
+var GetProviderServiceInput_providerServiceName = &szECo
+
+var GetProviderServiceOutput = &s3PYK
+var GetProviderServiceOutput_providerName = &sUi2H
+var GetProviderServiceOutput_providerServiceName = &sFna5
+var GetProviderServiceOutput_providerServiceDisplayName = &sNc7F
+var GetProviderServiceOutput_providerServiceType = &sGPhN
+var GetProviderServiceOutput_providerServiceArn = &sTg17
+var GetProviderServiceOutput_providerConfigurationDefinition = &sTtop
+var GetProviderServiceOutput_providerIdNameSpaceConfiguration = &sRxvF
+var GetProviderServiceOutput_providerJobConfiguration = &sg4Eg
+var GetProviderServiceOutput_providerEndpointConfiguration = &sz9J9
+var GetProviderServiceOutput_anonymizedOutput = &snUGC
+var GetProviderServiceOutput_providerEntityOutputDefinition = &sodey
+var GetProviderServiceOutput_providerIntermediateDataAccessConfiguration = &sGWhx
+var GetProviderServiceOutput_providerComponentSchema = &sf9ra
+
+var GetSchemaMappingInput = &sh5Ua
+var GetSchemaMappingInput_schemaName = &sML5I
+
+var GetSchemaMappingOutput = &sYnRE
+var GetSchemaMappingOutput_schemaName = &syTAL
+var GetSchemaMappingOutput_schemaArn = &sXzz9
+var GetSchemaMappingOutput_description = &sDjPO
+var GetSchemaMappingOutput_mappedInputFields = &svE5P
+var GetSchemaMappingOutput_createdAt = &sTqV9
+var GetSchemaMappingOutput_updatedAt = &ssQoh
+var GetSchemaMappingOutput_tags = &shG67
+var GetSchemaMappingOutput_hasWorkflows = &s2njN
+
+var ListIdMappingJobsInput = &sVSqw
+var ListIdMappingJobsInput_workflowName = &sOF0J
+var ListIdMappingJobsInput_nextToken = &s6Yuj
+var ListIdMappingJobsInput_maxResults = &spi2W
+
+var ListIdMappingJobsOutput = &sXzU4
+var ListIdMappingJobsOutput_jobs = &ssfjp
+var ListIdMappingJobsOutput_nextToken = &swwIj
+
+var ListIdMappingWorkflowsInput = &soYKl
+var ListIdMappingWorkflowsInput_nextToken = &sSyQC
+var ListIdMappingWorkflowsInput_maxResults = &sfrpb
+
+var ListIdMappingWorkflowsOutput = &si8Ns
+var ListIdMappingWorkflowsOutput_workflowSummaries = &stkhy
+var ListIdMappingWorkflowsOutput_nextToken = &sCyDb
+
+var ListIdNamespacesInput = &s1yn8
+var ListIdNamespacesInput_nextToken = &sLlUu
+var ListIdNamespacesInput_maxResults = &sNHbM
+
+var ListIdNamespacesOutput = &sUs6A
+var ListIdNamespacesOutput_idNamespaceSummaries = &sbUmz
+var ListIdNamespacesOutput_nextToken = &sSc7H
+
+var ListMatchingJobsInput = &sfWq4
+var ListMatchingJobsInput_workflowName = &sMo1r
+var ListMatchingJobsInput_nextToken = &sIwWT
+var ListMatchingJobsInput_maxResults = &s6foD
+
+var ListMatchingJobsOutput = &sAoDs
+var ListMatchingJobsOutput_jobs = &snWyX
+var ListMatchingJobsOutput_nextToken = &s25re
+
+var ListMatchingWorkflowsInput = &sGQWt
+var ListMatchingWorkflowsInput_nextToken = &suL4H
+var ListMatchingWorkflowsInput_maxResults = &se4FS
+
+var ListMatchingWorkflowsOutput = &s8JXC
+var ListMatchingWorkflowsOutput_workflowSummaries = &slpNA
+var ListMatchingWorkflowsOutput_nextToken = &stVaW
+
+var ListProviderServicesInput = &sj4NB
+var ListProviderServicesInput_nextToken = &sKWPR
+var ListProviderServicesInput_maxResults = &sFpCt
+var ListProviderServicesInput_providerName = &sT7bH
+
+var ListProviderServicesOutput = &si0t8
+var ListProviderServicesOutput_providerServiceSummaries = &sKd22
+var ListProviderServicesOutput_nextToken = &sPS9L
+
+var ListSchemaMappingsInput = &sw0ks
+var ListSchemaMappingsInput_nextToken = &sxAox
+var ListSchemaMappingsInput_maxResults = &sCjoN
+
+var ListSchemaMappingsOutput = &s3ufL
+var ListSchemaMappingsOutput_schemaList = &sHgbo
+var ListSchemaMappingsOutput_nextToken = &sa5IC
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var PutPolicyInput = &sNbmB
+var PutPolicyInput_arn = &sFZZB
+var PutPolicyInput_token = &sL3na
+var PutPolicyInput_policy = &s0j69
+
+var PutPolicyOutput = &sYndF
+var PutPolicyOutput_arn = &sH7Hh
+var PutPolicyOutput_token = &s5oLO
+var PutPolicyOutput_policy = &sCCkM
+
+var StartIdMappingJobInput = &sxiFC
+var StartIdMappingJobInput_workflowName = &sYZT9
+var StartIdMappingJobInput_outputSourceConfig = &s6i3a
+var StartIdMappingJobInput_jobType = &swmp4
+
+var StartIdMappingJobOutput = &s1psX
+var StartIdMappingJobOutput_jobId = &sekCy
+var StartIdMappingJobOutput_outputSourceConfig = &sGNih
+var StartIdMappingJobOutput_jobType = &sWnFK
+
+var StartMatchingJobInput = &sMSX2
+var StartMatchingJobInput_workflowName = &szHvT
+
+var StartMatchingJobOutput = &sNM2I
+var StartMatchingJobOutput_jobId = &sILzm
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateIdMappingWorkflowInput = &so3Ji
+var UpdateIdMappingWorkflowInput_workflowName = &s62pX
+var UpdateIdMappingWorkflowInput_description = &sB3KV
+var UpdateIdMappingWorkflowInput_inputSourceConfig = &sn9WF
+var UpdateIdMappingWorkflowInput_outputSourceConfig = &sxiBh
+var UpdateIdMappingWorkflowInput_idMappingTechniques = &skByt
+var UpdateIdMappingWorkflowInput_incrementalRunConfig = &sJqaj
+var UpdateIdMappingWorkflowInput_roleArn = &s9KRX
+
+var UpdateIdMappingWorkflowOutput = &soPdT
+var UpdateIdMappingWorkflowOutput_workflowName = &sjcSs
+var UpdateIdMappingWorkflowOutput_workflowArn = &s0ZSY
+var UpdateIdMappingWorkflowOutput_description = &s0jdr
+var UpdateIdMappingWorkflowOutput_inputSourceConfig = &sGIp1
+var UpdateIdMappingWorkflowOutput_outputSourceConfig = &sCgpT
+var UpdateIdMappingWorkflowOutput_idMappingTechniques = &smvlf
+var UpdateIdMappingWorkflowOutput_incrementalRunConfig = &s23MC
+var UpdateIdMappingWorkflowOutput_roleArn = &sRrmC
+
+var UpdateIdNamespaceInput = &s7lf6
+var UpdateIdNamespaceInput_idNamespaceName = &sDiwq
+var UpdateIdNamespaceInput_description = &sFVb9
+var UpdateIdNamespaceInput_inputSourceConfig = &suLpS
+var UpdateIdNamespaceInput_idMappingWorkflowProperties = &sUqM4
+var UpdateIdNamespaceInput_roleArn = &smik0
+
+var UpdateIdNamespaceOutput = &s1Non
+var UpdateIdNamespaceOutput_idNamespaceName = &srZFf
+var UpdateIdNamespaceOutput_idNamespaceArn = &sqgcv
+var UpdateIdNamespaceOutput_description = &svPdG
+var UpdateIdNamespaceOutput_inputSourceConfig = &spEoQ
+var UpdateIdNamespaceOutput_idMappingWorkflowProperties = &sjRJo
+var UpdateIdNamespaceOutput_type = &s1QaQ
+var UpdateIdNamespaceOutput_roleArn = &sAIcY
+var UpdateIdNamespaceOutput_createdAt = &sMGUP
+var UpdateIdNamespaceOutput_updatedAt = &s2yhh
+
+var UpdateMatchingWorkflowInput = &sFWHB
+var UpdateMatchingWorkflowInput_workflowName = &scrVt
+var UpdateMatchingWorkflowInput_description = &s766m
+var UpdateMatchingWorkflowInput_inputSourceConfig = &sho8G
+var UpdateMatchingWorkflowInput_outputSourceConfig = &syJcq
+var UpdateMatchingWorkflowInput_resolutionTechniques = &sWYdz
+var UpdateMatchingWorkflowInput_incrementalRunConfig = &svxm7
+var UpdateMatchingWorkflowInput_roleArn = &sWYmc
+
+var UpdateMatchingWorkflowOutput = &sso2U
+var UpdateMatchingWorkflowOutput_workflowName = &sCq2Q
+var UpdateMatchingWorkflowOutput_description = &sYgiW
+var UpdateMatchingWorkflowOutput_inputSourceConfig = &sJzod
+var UpdateMatchingWorkflowOutput_outputSourceConfig = &sBQxD
+var UpdateMatchingWorkflowOutput_resolutionTechniques = &sUp2S
+var UpdateMatchingWorkflowOutput_incrementalRunConfig = &soCT9
+var UpdateMatchingWorkflowOutput_roleArn = &sca67
+
+var UpdateSchemaMappingInput = &s5B72
+var UpdateSchemaMappingInput_schemaName = &sFNg5
+var UpdateSchemaMappingInput_description = &sjTNR
+var UpdateSchemaMappingInput_mappedInputFields = &sSwYk
+
+var UpdateSchemaMappingOutput = &sAGJY
+var UpdateSchemaMappingOutput_schemaName = &sUM0y
+var UpdateSchemaMappingOutput_schemaArn = &s9JYD
+var UpdateSchemaMappingOutput_description = &sd2gT
+var UpdateSchemaMappingOutput_mappedInputFields = &sNkEx
+
+var AWSVeniceService = &smithy.ServiceSchema{Schema: &sLi09, Version: "2018-05-10"}

@@ -7,437 +7,399 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetDeployments                                 smithy.SchemaExtensions
-	eGetDeviceRegistration                          smithy.SchemaExtensions
-	eSendHeartbeat                                  smithy.SchemaExtensions
-	e_AmazonSageMakerEdge                           smithy.SchemaExtensions
-	e_CacheTTLSeconds                               smithy.SchemaExtensions
-	eChecksum                                       smithy.SchemaExtensions
-	eChecksum_Type                                  smithy.SchemaExtensions
-	eChecksum_Sum                                   smithy.SchemaExtensions
-	e_ChecksumString                                smithy.SchemaExtensions
-	eChecksumType                                   smithy.SchemaExtensions
-	eChecksumType_Sha1                              smithy.SchemaExtensions
-	eDefinition                                     smithy.SchemaExtensions
-	eDefinition_ModelHandle                         smithy.SchemaExtensions
-	eDefinition_S3Url                               smithy.SchemaExtensions
-	eDefinition_Checksum                            smithy.SchemaExtensions
-	eDefinition_State                               smithy.SchemaExtensions
-	e_Definitions                                   smithy.SchemaExtensions
-	e_Definitions_member                            smithy.SchemaExtensions
-	eDeploymentModel                                smithy.SchemaExtensions
-	eDeploymentModel_ModelHandle                    smithy.SchemaExtensions
-	eDeploymentModel_ModelName                      smithy.SchemaExtensions
-	eDeploymentModel_ModelVersion                   smithy.SchemaExtensions
-	eDeploymentModel_DesiredState                   smithy.SchemaExtensions
-	eDeploymentModel_State                          smithy.SchemaExtensions
-	eDeploymentModel_Status                         smithy.SchemaExtensions
-	eDeploymentModel_StatusReason                   smithy.SchemaExtensions
-	eDeploymentModel_RollbackFailureReason          smithy.SchemaExtensions
-	e_DeploymentModels                              smithy.SchemaExtensions
-	e_DeploymentModels_member                       smithy.SchemaExtensions
-	eDeploymentResult                               smithy.SchemaExtensions
-	eDeploymentResult_DeploymentName                smithy.SchemaExtensions
-	eDeploymentResult_DeploymentStatus              smithy.SchemaExtensions
-	eDeploymentResult_DeploymentStatusMessage       smithy.SchemaExtensions
-	eDeploymentResult_DeploymentStartTime           smithy.SchemaExtensions
-	eDeploymentResult_DeploymentEndTime             smithy.SchemaExtensions
-	eDeploymentResult_DeploymentModels              smithy.SchemaExtensions
-	eDeploymentStatus                               smithy.SchemaExtensions
-	eDeploymentStatus_Success                       smithy.SchemaExtensions
-	eDeploymentStatus_Fail                          smithy.SchemaExtensions
-	eDeploymentType                                 smithy.SchemaExtensions
-	eDeploymentType_Model                           smithy.SchemaExtensions
-	e_DeviceFleetName                               smithy.SchemaExtensions
-	e_DeviceName                                    smithy.SchemaExtensions
-	e_DeviceRegistration                            smithy.SchemaExtensions
-	e_Dimension                                     smithy.SchemaExtensions
-	eEdgeDeployment                                 smithy.SchemaExtensions
-	eEdgeDeployment_DeploymentName                  smithy.SchemaExtensions
-	eEdgeDeployment_Type                            smithy.SchemaExtensions
-	eEdgeDeployment_FailureHandlingPolicy           smithy.SchemaExtensions
-	eEdgeDeployment_Definitions                     smithy.SchemaExtensions
-	e_EdgeDeployments                               smithy.SchemaExtensions
-	e_EdgeDeployments_member                        smithy.SchemaExtensions
-	eEdgeMetric                                     smithy.SchemaExtensions
-	eEdgeMetric_Dimension                           smithy.SchemaExtensions
-	eEdgeMetric_MetricName                          smithy.SchemaExtensions
-	eEdgeMetric_Value                               smithy.SchemaExtensions
-	eEdgeMetric_Timestamp                           smithy.SchemaExtensions
-	e_EdgeMetrics                                   smithy.SchemaExtensions
-	e_EdgeMetrics_member                            smithy.SchemaExtensions
-	e_EntityName                                    smithy.SchemaExtensions
-	e_ErrorMessage                                  smithy.SchemaExtensions
-	eFailureHandlingPolicy                          smithy.SchemaExtensions
-	eFailureHandlingPolicy_RollbackOnFailure        smithy.SchemaExtensions
-	eFailureHandlingPolicy_DoNothing                smithy.SchemaExtensions
-	eInternalServiceException                       smithy.SchemaExtensions
-	eInternalServiceException_Message               smithy.SchemaExtensions
-	e_Metric                                        smithy.SchemaExtensions
-	eModel                                          smithy.SchemaExtensions
-	eModel_ModelName                                smithy.SchemaExtensions
-	eModel_ModelVersion                             smithy.SchemaExtensions
-	eModel_LatestSampleTime                         smithy.SchemaExtensions
-	eModel_LatestInference                          smithy.SchemaExtensions
-	eModel_ModelMetrics                             smithy.SchemaExtensions
-	e_ModelName                                     smithy.SchemaExtensions
-	e_Models                                        smithy.SchemaExtensions
-	e_Models_member                                 smithy.SchemaExtensions
-	eModelState                                     smithy.SchemaExtensions
-	eModelState_Deploy                              smithy.SchemaExtensions
-	eModelState_Undeploy                            smithy.SchemaExtensions
-	e_S3Uri                                         smithy.SchemaExtensions
-	e_String                                        smithy.SchemaExtensions
-	e_Timestamp                                     smithy.SchemaExtensions
-	e_Value                                         smithy.SchemaExtensions
-	e_Version                                       smithy.SchemaExtensions
-	eGetDeploymentsRequest                          smithy.SchemaExtensions
-	eGetDeploymentsRequest_DeviceName               smithy.SchemaExtensions
-	eGetDeploymentsRequest_DeviceFleetName          smithy.SchemaExtensions
-	eGetDeploymentsResult                           smithy.SchemaExtensions
-	eGetDeploymentsResult_Deployments               smithy.SchemaExtensions
-	eGetDeviceRegistrationRequest                   smithy.SchemaExtensions
-	eGetDeviceRegistrationRequest_DeviceName        smithy.SchemaExtensions
-	eGetDeviceRegistrationRequest_DeviceFleetName   smithy.SchemaExtensions
-	eGetDeviceRegistrationResult                    smithy.SchemaExtensions
-	eGetDeviceRegistrationResult_DeviceRegistration smithy.SchemaExtensions
-	eGetDeviceRegistrationResult_CacheTTL           smithy.SchemaExtensions
-	eSendHeartbeatRequest                           smithy.SchemaExtensions
-	eSendHeartbeatRequest_AgentMetrics              smithy.SchemaExtensions
-	eSendHeartbeatRequest_Models                    smithy.SchemaExtensions
-	eSendHeartbeatRequest_AgentVersion              smithy.SchemaExtensions
-	eSendHeartbeatRequest_DeviceName                smithy.SchemaExtensions
-	eSendHeartbeatRequest_DeviceFleetName           smithy.SchemaExtensions
-	eSendHeartbeatRequest_DeploymentResult          smithy.SchemaExtensions
+const ns = "com.amazonaws.sagemakeredge"
+
+const (
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iGetDeployments               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "GetDeployments"}
-	iGetDeviceRegistration        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "GetDeviceRegistration"}
-	iSendHeartbeat                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "SendHeartbeat"}
-	i_AmazonSageMakerEdge         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "AmazonSageMakerEdge"}
-	i_CacheTTLSeconds             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "CacheTTLSeconds"}
-	iChecksum                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "Checksum"}
-	i_ChecksumString              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "ChecksumString"}
-	iChecksumType                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "ChecksumType"}
-	iDefinition                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "Definition"}
-	i_Definitions                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "Definitions"}
-	iDeploymentModel              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "DeploymentModel"}
-	i_DeploymentModels            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "DeploymentModels"}
-	iDeploymentResult             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "DeploymentResult"}
-	iDeploymentStatus             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "DeploymentStatus"}
-	iDeploymentType               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "DeploymentType"}
-	i_DeviceFleetName             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "DeviceFleetName"}
-	i_DeviceName                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "DeviceName"}
-	i_DeviceRegistration          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "DeviceRegistration"}
-	i_Dimension                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "Dimension"}
-	iEdgeDeployment               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "EdgeDeployment"}
-	i_EdgeDeployments             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "EdgeDeployments"}
-	iEdgeMetric                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "EdgeMetric"}
-	i_EdgeMetrics                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "EdgeMetrics"}
-	i_EntityName                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "EntityName"}
-	i_ErrorMessage                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "ErrorMessage"}
-	iFailureHandlingPolicy        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "FailureHandlingPolicy"}
-	iInternalServiceException     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "InternalServiceException"}
-	i_Metric                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "Metric"}
-	iModel                        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "Model"}
-	i_ModelName                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "ModelName"}
-	i_Models                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "Models"}
-	iModelState                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "ModelState"}
-	i_S3Uri                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "S3Uri"}
-	i_String                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "String"}
-	i_Timestamp                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "Timestamp"}
-	i_Value                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "Value"}
-	i_Version                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "Version"}
-	iGetDeploymentsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "GetDeploymentsRequest"}
-	iGetDeploymentsResult         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "GetDeploymentsResult"}
-	iGetDeviceRegistrationRequest = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "GetDeviceRegistrationRequest"}
-	iGetDeviceRegistrationResult  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "GetDeviceRegistrationResult"}
-	iSendHeartbeatRequest         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakeredge", Name: "SendHeartbeatRequest"}
-	pUnit                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eSD2l,
+	emMFx,
+	eDSHD,
+	eeSKF,
+	eDoUe,
+	eG1dN, e0tpL, edpya,
+	esTjk,
+	eXDOJ, eeKu9,
+	eHrpK, ePIyj, eyqe9, eZAlq, e2Yu2,
+	emdbV, ePJQ4,
+	eqRjT, ejATU, eNxYN, ezcGj, eo60N, ePELL, eYqfn, elLly, em0iA,
+	ePl0P, eONrM,
+	ec43t, el65V, eN1Vw, e2FtK, egTWo, eYUef, edday,
+	ePj2I, eMkOE, es9NI,
+	e1MY9, eZOue,
+	eC8xT,
+	esalA,
+	eZIZd,
+	eI8LL,
+	eARiD, ewpqY, eSpYu, e2oqp, ex3K4,
+	ebCht, e4APF,
+	exJAk, eVioF, e3CM0, eSz6l, e0dTt,
+	eeGTO, eIDT3,
+	eZYsv,
+	euPT3,
+	eqUJU, e9oZk, eJ8ey,
+	eyoPS, eJENV,
+	ekC6l,
+	el9pL, e4HxG, ebOrf, e5Rms, e1rYC, ecaIQ,
+	esi64,
+	e0fAm, eTRme,
+	eZ1Kp, eQRZe, eH8Os,
+	eo8vO,
+	eLdlk,
+	enIVj,
+	e6R8s,
+	eo6Dg,
+	eVpQg, eNjIC, e9alS,
+	eaTo1, eRrwZ,
+	eoJZS, ePh6D, etnRs,
+	eZwqd, e8dYh, etNzw,
+	e1ozN, eiZXv, evoT5, e6Sgs, eYDYT, eGDZm, e4h75 smithy.SchemaExtensions
+
+var iSD2l = n("GetDeployments")
+var imMFx = n("GetDeviceRegistration")
+var iDSHD = n("SendHeartbeat")
+var ieSKF = n("AmazonSageMakerEdge")
+var iDoUe = n("CacheTTLSeconds")
+var iG1dN = n("Checksum")
+var isTjk = n("ChecksumString")
+var iXDOJ = n("ChecksumType")
+var iHrpK = n("Definition")
+var imdbV = n("Definitions")
+var iqRjT = n("DeploymentModel")
+var iPl0P = n("DeploymentModels")
+var ic43t = n("DeploymentResult")
+var iPj2I = n("DeploymentStatus")
+var i1MY9 = n("DeploymentType")
+var iC8xT = n("DeviceFleetName")
+var isalA = n("DeviceName")
+var iZIZd = n("DeviceRegistration")
+var iI8LL = n("Dimension")
+var iARiD = n("EdgeDeployment")
+var ibCht = n("EdgeDeployments")
+var ixJAk = n("EdgeMetric")
+var ieGTO = n("EdgeMetrics")
+var iZYsv = n("EntityName")
+var iuPT3 = n("ErrorMessage")
+var iqUJU = n("FailureHandlingPolicy")
+var iyoPS = n("InternalServiceException")
+var ikC6l = n("Metric")
+var il9pL = n("Model")
+var isi64 = n("ModelName")
+var i0fAm = n("Models")
+var iZ1Kp = n("ModelState")
+var io8vO = n("S3Uri")
+var iLdlk = n("String")
+var inIVj = n("Timestamp")
+var i6R8s = n("Value")
+var io6Dg = n("Version")
+var iVpQg = n("GetDeploymentsRequest")
+var iaTo1 = n("GetDeploymentsResult")
+var ioJZS = n("GetDeviceRegistrationRequest")
+var iZwqd = n("GetDeviceRegistrationResult")
+var i1ozN = n("SendHeartbeatRequest")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetDeployments",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetDeviceRegistration",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/SendHeartbeat",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t4 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
 
-var mChecksum = smithy.SchemaMembers{List: []*smithy.Schema{&sChecksum_Type, &sChecksum_Sum}}
-var mChecksumType = smithy.SchemaMembers{List: []*smithy.Schema{&sChecksumType_Sha1}}
-var mDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sDefinition_ModelHandle, &sDefinition_S3Url, &sDefinition_Checksum, &sDefinition_State}}
-var m_Definitions = smithy.SchemaMembers{List: []*smithy.Schema{&s_Definitions_member}}
-var mDeploymentModel = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentModel_ModelHandle, &sDeploymentModel_ModelName, &sDeploymentModel_ModelVersion, &sDeploymentModel_DesiredState, &sDeploymentModel_State, &sDeploymentModel_Status, &sDeploymentModel_StatusReason, &sDeploymentModel_RollbackFailureReason}}
-var m_DeploymentModels = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeploymentModels_member}}
-var mDeploymentResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentResult_DeploymentName, &sDeploymentResult_DeploymentStatus, &sDeploymentResult_DeploymentStatusMessage, &sDeploymentResult_DeploymentStartTime, &sDeploymentResult_DeploymentEndTime, &sDeploymentResult_DeploymentModels}}
-var mDeploymentStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentStatus_Success, &sDeploymentStatus_Fail}}
-var mDeploymentType = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentType_Model}}
-var mEdgeDeployment = smithy.SchemaMembers{List: []*smithy.Schema{&sEdgeDeployment_DeploymentName, &sEdgeDeployment_Type, &sEdgeDeployment_FailureHandlingPolicy, &sEdgeDeployment_Definitions}}
-var m_EdgeDeployments = smithy.SchemaMembers{List: []*smithy.Schema{&s_EdgeDeployments_member}}
-var mEdgeMetric = smithy.SchemaMembers{List: []*smithy.Schema{&sEdgeMetric_Dimension, &sEdgeMetric_MetricName, &sEdgeMetric_Value, &sEdgeMetric_Timestamp}}
-var m_EdgeMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&s_EdgeMetrics_member}}
-var mFailureHandlingPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureHandlingPolicy_RollbackOnFailure, &sFailureHandlingPolicy_DoNothing}}
-var mInternalServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceException_Message}}
-var mModel = smithy.SchemaMembers{List: []*smithy.Schema{&sModel_ModelName, &sModel_ModelVersion, &sModel_LatestSampleTime, &sModel_LatestInference, &sModel_ModelMetrics}}
-var m_Models = smithy.SchemaMembers{List: []*smithy.Schema{&s_Models_member}}
-var mModelState = smithy.SchemaMembers{List: []*smithy.Schema{&sModelState_Deploy, &sModelState_Undeploy}}
-var mGetDeploymentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeploymentsRequest_DeviceName, &sGetDeploymentsRequest_DeviceFleetName}}
-var mGetDeploymentsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeploymentsResult_Deployments}}
-var mGetDeviceRegistrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeviceRegistrationRequest_DeviceName, &sGetDeviceRegistrationRequest_DeviceFleetName}}
-var mGetDeviceRegistrationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeviceRegistrationResult_DeviceRegistration, &sGetDeviceRegistrationResult_CacheTTL}}
-var mSendHeartbeatRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendHeartbeatRequest_AgentMetrics, &sSendHeartbeatRequest_Models, &sSendHeartbeatRequest_AgentVersion, &sSendHeartbeatRequest_DeviceName, &sSendHeartbeatRequest_DeviceFleetName, &sSendHeartbeatRequest_DeploymentResult}}
+var mG1dN = l(&s0tpL, &sdpya)
+var mXDOJ = l(&seKu9)
+var mHrpK = l(&sPIyj, &syqe9, &sZAlq, &s2Yu2)
+var mmdbV = l(&sPJQ4)
+var mqRjT = l(&sjATU, &sNxYN, &szcGj, &so60N, &sPELL, &sYqfn, &slLly, &sm0iA)
+var mPl0P = l(&sONrM)
+var mc43t = l(&sl65V, &sN1Vw, &s2FtK, &sgTWo, &sYUef, &sdday)
+var mPj2I = l(&sMkOE, &ss9NI)
+var m1MY9 = l(&sZOue)
+var mARiD = l(&swpqY, &sSpYu, &s2oqp, &sx3K4)
+var mbCht = l(&s4APF)
+var mxJAk = l(&sVioF, &s3CM0, &sSz6l, &s0dTt)
+var meGTO = l(&sIDT3)
+var mqUJU = l(&s9oZk, &sJ8ey)
+var myoPS = l(&sJENV)
+var ml9pL = l(&s4HxG, &sbOrf, &s5Rms, &s1rYC, &scaIQ)
+var m0fAm = l(&sTRme)
+var mZ1Kp = l(&sQRZe, &sH8Os)
+var mVpQg = l(&sNjIC, &s9alS)
+var maTo1 = l(&sRrwZ)
+var moJZS = l(&sPh6D, &stnRs)
+var mZwqd = l(&s8dYh, &stNzw)
+var m1ozN = l(&siZXv, &svoT5, &s6Sgs, &sYDYT, &sGDZm, &s4h75)
 
-var sGetDeployments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeployments, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetDeployments})
-var sGetDeviceRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeviceRegistration, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetDeviceRegistration})
-var sSendHeartbeat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendHeartbeat, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eSendHeartbeat})
-var s_AmazonSageMakerEdge = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonSageMakerEdge, Type: smithy.ShapeTypeService, Ext: &e_AmazonSageMakerEdge})
-var s_CacheTTLSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CacheTTLSeconds, Type: smithy.ShapeTypeString, Ext: &e_CacheTTLSeconds})
-var sChecksum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChecksum, Members: &mChecksum, Type: smithy.ShapeTypeStructure, Ext: &eChecksum})
-var sChecksum_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iChecksumType, Members: &mChecksumType, Type: smithy.ShapeTypeEnum, Ext: &eChecksum_Type})
-var sChecksum_Sum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sum", ID: &i_ChecksumString, Type: smithy.ShapeTypeString, Ext: &eChecksum_Sum})
-var s_ChecksumString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChecksumString, Type: smithy.ShapeTypeString, Ext: &e_ChecksumString})
-var sChecksumType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChecksumType, Members: &mChecksumType, Type: smithy.ShapeTypeEnum, Ext: &eChecksumType})
-var sChecksumType_Sha1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sha1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChecksumType_Sha1})
-var sDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefinition, Members: &mDefinition, Type: smithy.ShapeTypeStructure, Ext: &eDefinition})
-var sDefinition_ModelHandle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelHandle", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eDefinition_ModelHandle})
-var sDefinition_S3Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Url", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eDefinition_S3Url})
-var sDefinition_Checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Checksum", ID: &iChecksum, Members: &mChecksum, Type: smithy.ShapeTypeStructure, Ext: &eDefinition_Checksum})
-var sDefinition_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iModelState, Members: &mModelState, Type: smithy.ShapeTypeEnum, Ext: &eDefinition_State})
-var s_Definitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Definitions, Members: &m_Definitions, Type: smithy.ShapeTypeList, Ext: &e_Definitions})
-var s_Definitions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDefinition, Members: &mDefinition, Type: smithy.ShapeTypeStructure, Ext: &e_Definitions_member})
-var sDeploymentModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentModel, Members: &mDeploymentModel, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentModel})
-var sDeploymentModel_ModelHandle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelHandle", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eDeploymentModel_ModelHandle})
-var sDeploymentModel_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eDeploymentModel_ModelName})
-var sDeploymentModel_ModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eDeploymentModel_ModelVersion})
-var sDeploymentModel_DesiredState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DesiredState", ID: &iModelState, Members: &mModelState, Type: smithy.ShapeTypeEnum, Ext: &eDeploymentModel_DesiredState})
-var sDeploymentModel_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iModelState, Members: &mModelState, Type: smithy.ShapeTypeEnum, Ext: &eDeploymentModel_State})
-var sDeploymentModel_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDeploymentStatus, Members: &mDeploymentStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeploymentModel_Status})
-var sDeploymentModel_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeploymentModel_StatusReason})
-var sDeploymentModel_RollbackFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RollbackFailureReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeploymentModel_RollbackFailureReason})
-var s_DeploymentModels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentModels, Members: &m_DeploymentModels, Type: smithy.ShapeTypeList, Ext: &e_DeploymentModels})
-var s_DeploymentModels_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeploymentModel, Members: &mDeploymentModel, Type: smithy.ShapeTypeStructure, Ext: &e_DeploymentModels_member})
-var sDeploymentResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentResult, Members: &mDeploymentResult, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentResult})
-var sDeploymentResult_DeploymentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeploymentName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eDeploymentResult_DeploymentName})
-var sDeploymentResult_DeploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeploymentStatus", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eDeploymentResult_DeploymentStatus})
-var sDeploymentResult_DeploymentStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeploymentStatusMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDeploymentResult_DeploymentStatusMessage})
-var sDeploymentResult_DeploymentStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeploymentStartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeploymentResult_DeploymentStartTime})
-var sDeploymentResult_DeploymentEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeploymentEndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeploymentResult_DeploymentEndTime})
-var sDeploymentResult_DeploymentModels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeploymentModels", ID: &i_DeploymentModels, Members: &m_DeploymentModels, Type: smithy.ShapeTypeList, Ext: &eDeploymentResult_DeploymentModels})
-var sDeploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentStatus, Members: &mDeploymentStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeploymentStatus})
-var sDeploymentStatus_Success = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Success", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentStatus_Success})
-var sDeploymentStatus_Fail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fail", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentStatus_Fail})
-var sDeploymentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentType, Members: &mDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eDeploymentType})
-var sDeploymentType_Model = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Model", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentType_Model})
-var s_DeviceFleetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceFleetName, Type: smithy.ShapeTypeString, Ext: &e_DeviceFleetName})
-var s_DeviceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &e_DeviceName})
-var s_DeviceRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeviceRegistration, Type: smithy.ShapeTypeString, Ext: &e_DeviceRegistration})
-var s_Dimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Dimension, Type: smithy.ShapeTypeString, Ext: &e_Dimension})
-var sEdgeDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEdgeDeployment, Members: &mEdgeDeployment, Type: smithy.ShapeTypeStructure, Ext: &eEdgeDeployment})
-var sEdgeDeployment_DeploymentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeploymentName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eEdgeDeployment_DeploymentName})
-var sEdgeDeployment_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iDeploymentType, Members: &mDeploymentType, Type: smithy.ShapeTypeEnum, Ext: &eEdgeDeployment_Type})
-var sEdgeDeployment_FailureHandlingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureHandlingPolicy", ID: &iFailureHandlingPolicy, Members: &mFailureHandlingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eEdgeDeployment_FailureHandlingPolicy})
-var sEdgeDeployment_Definitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Definitions", ID: &i_Definitions, Members: &m_Definitions, Type: smithy.ShapeTypeList, Ext: &eEdgeDeployment_Definitions})
-var s_EdgeDeployments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EdgeDeployments, Members: &m_EdgeDeployments, Type: smithy.ShapeTypeList, Ext: &e_EdgeDeployments})
-var s_EdgeDeployments_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEdgeDeployment, Members: &mEdgeDeployment, Type: smithy.ShapeTypeStructure, Ext: &e_EdgeDeployments_member})
-var sEdgeMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEdgeMetric, Members: &mEdgeMetric, Type: smithy.ShapeTypeStructure, Ext: &eEdgeMetric})
-var sEdgeMetric_Dimension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dimension", ID: &i_Dimension, Type: smithy.ShapeTypeString, Ext: &eEdgeMetric_Dimension})
-var sEdgeMetric_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricName", ID: &i_Metric, Type: smithy.ShapeTypeString, Ext: &eEdgeMetric_MetricName})
-var sEdgeMetric_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_Value, Type: smithy.ShapeTypeDouble, Ext: &eEdgeMetric_Value})
-var sEdgeMetric_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEdgeMetric_Timestamp})
-var s_EdgeMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EdgeMetrics, Members: &m_EdgeMetrics, Type: smithy.ShapeTypeList, Ext: &e_EdgeMetrics})
-var s_EdgeMetrics_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEdgeMetric, Members: &mEdgeMetric, Type: smithy.ShapeTypeStructure, Ext: &e_EdgeMetrics_member})
-var s_EntityName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &e_EntityName})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sFailureHandlingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailureHandlingPolicy, Members: &mFailureHandlingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eFailureHandlingPolicy})
-var sFailureHandlingPolicy_RollbackOnFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RollbackOnFailure", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureHandlingPolicy_RollbackOnFailure})
-var sFailureHandlingPolicy_DoNothing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DoNothing", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureHandlingPolicy_DoNothing})
-var sInternalServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceException, Members: &mInternalServiceException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceException})
-var sInternalServiceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServiceException_Message})
-var s_Metric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Metric, Type: smithy.ShapeTypeString, Ext: &e_Metric})
-var sModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModel, Members: &mModel, Type: smithy.ShapeTypeStructure, Ext: &eModel})
-var sModel_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eModel_ModelName})
-var sModel_ModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eModel_ModelVersion})
-var sModel_LatestSampleTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestSampleTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eModel_LatestSampleTime})
-var sModel_LatestInference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestInference", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eModel_LatestInference})
-var sModel_ModelMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelMetrics", ID: &i_EdgeMetrics, Members: &m_EdgeMetrics, Type: smithy.ShapeTypeList, Ext: &eModel_ModelMetrics})
-var s_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &e_ModelName})
-var s_Models = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Models, Members: &m_Models, Type: smithy.ShapeTypeList, Ext: &e_Models})
-var s_Models_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iModel, Members: &mModel, Type: smithy.ShapeTypeStructure, Ext: &e_Models_member})
-var sModelState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelState, Members: &mModelState, Type: smithy.ShapeTypeEnum, Ext: &eModelState})
-var sModelState_Deploy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deploy", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelState_Deploy})
-var sModelState_Undeploy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Undeploy", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelState_Undeploy})
-var s_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &e_S3Uri})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_Value = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Value, Type: smithy.ShapeTypeDouble, Ext: &e_Value})
-var s_Version = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &e_Version})
-var sGetDeploymentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentsRequest, Members: &mGetDeploymentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentsRequest})
-var sGetDeploymentsRequest_DeviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceName", ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentsRequest_DeviceName})
-var sGetDeploymentsRequest_DeviceFleetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceFleetName", ID: &i_DeviceFleetName, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentsRequest_DeviceFleetName})
-var sGetDeploymentsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentsResult, Members: &mGetDeploymentsResult, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentsResult})
-var sGetDeploymentsResult_Deployments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Deployments", ID: &i_EdgeDeployments, Members: &m_EdgeDeployments, Type: smithy.ShapeTypeList, Ext: &eGetDeploymentsResult_Deployments})
-var sGetDeviceRegistrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeviceRegistrationRequest, Members: &mGetDeviceRegistrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDeviceRegistrationRequest})
-var sGetDeviceRegistrationRequest_DeviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceName", ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &eGetDeviceRegistrationRequest_DeviceName})
-var sGetDeviceRegistrationRequest_DeviceFleetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceFleetName", ID: &i_DeviceFleetName, Type: smithy.ShapeTypeString, Ext: &eGetDeviceRegistrationRequest_DeviceFleetName})
-var sGetDeviceRegistrationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeviceRegistrationResult, Members: &mGetDeviceRegistrationResult, Type: smithy.ShapeTypeStructure, Ext: &eGetDeviceRegistrationResult})
-var sGetDeviceRegistrationResult_DeviceRegistration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceRegistration", ID: &i_DeviceRegistration, Type: smithy.ShapeTypeString, Ext: &eGetDeviceRegistrationResult_DeviceRegistration})
-var sGetDeviceRegistrationResult_CacheTTL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CacheTTL", ID: &i_CacheTTLSeconds, Type: smithy.ShapeTypeString, Ext: &eGetDeviceRegistrationResult_CacheTTL})
-var sSendHeartbeatRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendHeartbeatRequest, Members: &mSendHeartbeatRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendHeartbeatRequest})
-var sSendHeartbeatRequest_AgentMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentMetrics", ID: &i_EdgeMetrics, Members: &m_EdgeMetrics, Type: smithy.ShapeTypeList, Ext: &eSendHeartbeatRequest_AgentMetrics})
-var sSendHeartbeatRequest_Models = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Models", ID: &i_Models, Members: &m_Models, Type: smithy.ShapeTypeList, Ext: &eSendHeartbeatRequest_Models})
-var sSendHeartbeatRequest_AgentVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eSendHeartbeatRequest_AgentVersion})
-var sSendHeartbeatRequest_DeviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceName", ID: &i_DeviceName, Type: smithy.ShapeTypeString, Ext: &eSendHeartbeatRequest_DeviceName})
-var sSendHeartbeatRequest_DeviceFleetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeviceFleetName", ID: &i_DeviceFleetName, Type: smithy.ShapeTypeString, Ext: &eSendHeartbeatRequest_DeviceFleetName})
-var sSendHeartbeatRequest_DeploymentResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeploymentResult", ID: &iDeploymentResult, Members: &mDeploymentResult, Type: smithy.ShapeTypeStructure, Ext: &eSendHeartbeatRequest_DeploymentResult})
+var sSD2l = s(&iSD2l, nil, &t1, kO, &eSD2l)
+var smMFx = s(&imMFx, nil, &t2, kO, &emMFx)
+var sDSHD = s(&iDSHD, nil, &t3, kO, &eDSHD)
+var seSKF = s(&ieSKF, nil, nil, kV, &eeSKF)
+var sDoUe = s(&iDoUe, nil, nil, ks, &eDoUe)
+var sG1dN = s(&iG1dN, &mG1dN, nil, kT, &eG1dN)
+var s0tpL = f("Type", &iXDOJ, &mXDOJ, nil, ke, &e0tpL)
+var sdpya = f("Sum", &isTjk, nil, nil, ks, &edpya)
+var ssTjk = s(&isTjk, nil, nil, ks, &esTjk)
+var sXDOJ = s(&iXDOJ, &mXDOJ, nil, ke, &eXDOJ)
+var seKu9 = f("Sha1", &pUnit, nil, nil, kT, &eeKu9)
+var sHrpK = s(&iHrpK, &mHrpK, nil, kT, &eHrpK)
+var sPIyj = f("ModelHandle", &iZYsv, nil, nil, ks, &ePIyj)
+var syqe9 = f("S3Url", &io8vO, nil, nil, ks, &eyqe9)
+var sZAlq = f("Checksum", &iG1dN, &mG1dN, nil, kT, &eZAlq)
+var s2Yu2 = f("State", &iZ1Kp, &mZ1Kp, nil, ke, &e2Yu2)
+var smdbV = s(&imdbV, &mmdbV, nil, kL, &emdbV)
+var sPJQ4 = f("member", &iHrpK, &mHrpK, nil, kT, &ePJQ4)
+var sqRjT = s(&iqRjT, &mqRjT, nil, kT, &eqRjT)
+var sjATU = f("ModelHandle", &iZYsv, nil, nil, ks, &ejATU)
+var sNxYN = f("ModelName", &isi64, nil, nil, ks, &eNxYN)
+var szcGj = f("ModelVersion", &io6Dg, nil, nil, ks, &ezcGj)
+var so60N = f("DesiredState", &iZ1Kp, &mZ1Kp, nil, ke, &eo60N)
+var sPELL = f("State", &iZ1Kp, &mZ1Kp, nil, ke, &ePELL)
+var sYqfn = f("Status", &iPj2I, &mPj2I, nil, ke, &eYqfn)
+var slLly = f("StatusReason", &iLdlk, nil, nil, ks, &elLly)
+var sm0iA = f("RollbackFailureReason", &iLdlk, nil, nil, ks, &em0iA)
+var sPl0P = s(&iPl0P, &mPl0P, nil, kL, &ePl0P)
+var sONrM = f("member", &iqRjT, &mqRjT, nil, kT, &eONrM)
+var sc43t = s(&ic43t, &mc43t, nil, kT, &ec43t)
+var sl65V = f("DeploymentName", &iZYsv, nil, nil, ks, &el65V)
+var sN1Vw = f("DeploymentStatus", &iZYsv, nil, nil, ks, &eN1Vw)
+var s2FtK = f("DeploymentStatusMessage", &iLdlk, nil, nil, ks, &e2FtK)
+var sgTWo = f("DeploymentStartTime", &inIVj, nil, nil, kt, &egTWo)
+var sYUef = f("DeploymentEndTime", &inIVj, nil, nil, kt, &eYUef)
+var sdday = f("DeploymentModels", &iPl0P, &mPl0P, nil, kL, &edday)
+var sPj2I = s(&iPj2I, &mPj2I, nil, ke, &ePj2I)
+var sMkOE = f("Success", &pUnit, nil, nil, kT, &eMkOE)
+var ss9NI = f("Fail", &pUnit, nil, nil, kT, &es9NI)
+var s1MY9 = s(&i1MY9, &m1MY9, nil, ke, &e1MY9)
+var sZOue = f("Model", &pUnit, nil, nil, kT, &eZOue)
+var sC8xT = s(&iC8xT, nil, nil, ks, &eC8xT)
+var ssalA = s(&isalA, nil, nil, ks, &esalA)
+var sZIZd = s(&iZIZd, nil, nil, ks, &eZIZd)
+var sI8LL = s(&iI8LL, nil, nil, ks, &eI8LL)
+var sARiD = s(&iARiD, &mARiD, nil, kT, &eARiD)
+var swpqY = f("DeploymentName", &iZYsv, nil, nil, ks, &ewpqY)
+var sSpYu = f("Type", &i1MY9, &m1MY9, nil, ke, &eSpYu)
+var s2oqp = f("FailureHandlingPolicy", &iqUJU, &mqUJU, nil, ke, &e2oqp)
+var sx3K4 = f("Definitions", &imdbV, &mmdbV, nil, kL, &ex3K4)
+var sbCht = s(&ibCht, &mbCht, nil, kL, &ebCht)
+var s4APF = f("member", &iARiD, &mARiD, nil, kT, &e4APF)
+var sxJAk = s(&ixJAk, &mxJAk, nil, kT, &exJAk)
+var sVioF = f("Dimension", &iI8LL, nil, nil, ks, &eVioF)
+var s3CM0 = f("MetricName", &ikC6l, nil, nil, ks, &e3CM0)
+var sSz6l = f("Value", &i6R8s, nil, nil, kx, &eSz6l)
+var s0dTt = f("Timestamp", &inIVj, nil, nil, kt, &e0dTt)
+var seGTO = s(&ieGTO, &meGTO, nil, kL, &eeGTO)
+var sIDT3 = f("member", &ixJAk, &mxJAk, nil, kT, &eIDT3)
+var sZYsv = s(&iZYsv, nil, nil, ks, &eZYsv)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sqUJU = s(&iqUJU, &mqUJU, nil, ke, &eqUJU)
+var s9oZk = f("RollbackOnFailure", &pUnit, nil, nil, kT, &e9oZk)
+var sJ8ey = f("DoNothing", &pUnit, nil, nil, kT, &eJ8ey)
+var syoPS = s(&iyoPS, &myoPS, &t4, kT, &eyoPS)
+var sJENV = f("Message", &iuPT3, nil, nil, ks, &eJENV)
+var skC6l = s(&ikC6l, nil, nil, ks, &ekC6l)
+var sl9pL = s(&il9pL, &ml9pL, nil, kT, &el9pL)
+var s4HxG = f("ModelName", &isi64, nil, nil, ks, &e4HxG)
+var sbOrf = f("ModelVersion", &io6Dg, nil, nil, ks, &ebOrf)
+var s5Rms = f("LatestSampleTime", &inIVj, nil, nil, kt, &e5Rms)
+var s1rYC = f("LatestInference", &inIVj, nil, nil, kt, &e1rYC)
+var scaIQ = f("ModelMetrics", &ieGTO, &meGTO, nil, kL, &ecaIQ)
+var ssi64 = s(&isi64, nil, nil, ks, &esi64)
+var s0fAm = s(&i0fAm, &m0fAm, nil, kL, &e0fAm)
+var sTRme = f("member", &il9pL, &ml9pL, nil, kT, &eTRme)
+var sZ1Kp = s(&iZ1Kp, &mZ1Kp, nil, ke, &eZ1Kp)
+var sQRZe = f("Deploy", &pUnit, nil, nil, kT, &eQRZe)
+var sH8Os = f("Undeploy", &pUnit, nil, nil, kT, &eH8Os)
+var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var s6R8s = s(&i6R8s, nil, nil, kx, &e6R8s)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var sVpQg = s(&iVpQg, &mVpQg, nil, kT, &eVpQg)
+var sNjIC = f("DeviceName", &isalA, nil, nil, ks, &eNjIC)
+var s9alS = f("DeviceFleetName", &iC8xT, nil, nil, ks, &e9alS)
+var saTo1 = s(&iaTo1, &maTo1, nil, kT, &eaTo1)
+var sRrwZ = f("Deployments", &ibCht, &mbCht, nil, kL, &eRrwZ)
+var soJZS = s(&ioJZS, &moJZS, nil, kT, &eoJZS)
+var sPh6D = f("DeviceName", &isalA, nil, nil, ks, &ePh6D)
+var stnRs = f("DeviceFleetName", &iC8xT, nil, nil, ks, &etnRs)
+var sZwqd = s(&iZwqd, &mZwqd, nil, kT, &eZwqd)
+var s8dYh = f("DeviceRegistration", &iZIZd, nil, nil, ks, &e8dYh)
+var stNzw = f("CacheTTL", &iDoUe, nil, nil, ks, &etNzw)
+var s1ozN = s(&i1ozN, &m1ozN, nil, kT, &e1ozN)
+var siZXv = f("AgentMetrics", &ieGTO, &meGTO, nil, kL, &eiZXv)
+var svoT5 = f("Models", &i0fAm, &m0fAm, nil, kL, &evoT5)
+var s6Sgs = f("AgentVersion", &io6Dg, nil, nil, ks, &e6Sgs)
+var sYDYT = f("DeviceName", &isalA, nil, nil, ks, &eYDYT)
+var sGDZm = f("DeviceFleetName", &iC8xT, nil, nil, ks, &eGDZm)
+var s4h75 = f("DeploymentResult", &ic43t, &mc43t, nil, kT, &e4h75)
 
-var GetDeployments = &sGetDeployments
+var GetDeployments = &sSD2l
 
-var GetDeviceRegistration = &sGetDeviceRegistration
+var GetDeviceRegistration = &smMFx
 
-var SendHeartbeat = &sSendHeartbeat
+var SendHeartbeat = &sDSHD
 
-var _AmazonSageMakerEdge = &s_AmazonSageMakerEdge
+var _AmazonSageMakerEdge = &seSKF
 
-var _CacheTTLSeconds = &s_CacheTTLSeconds
+var _CacheTTLSeconds = &sDoUe
 
-var Checksum = &sChecksum
-var Checksum_Type = &sChecksum_Type
-var Checksum_Sum = &sChecksum_Sum
+var Checksum = &sG1dN
+var Checksum_Type = &s0tpL
+var Checksum_Sum = &sdpya
 
-var _ChecksumString = &s_ChecksumString
+var _ChecksumString = &ssTjk
 
-var ChecksumType = &sChecksumType
-var ChecksumType_Sha1 = &sChecksumType_Sha1
+var ChecksumType = &sXDOJ
+var ChecksumType_Sha1 = &seKu9
 
-var Definition = &sDefinition
-var Definition_ModelHandle = &sDefinition_ModelHandle
-var Definition_S3Url = &sDefinition_S3Url
-var Definition_Checksum = &sDefinition_Checksum
-var Definition_State = &sDefinition_State
+var Definition = &sHrpK
+var Definition_ModelHandle = &sPIyj
+var Definition_S3Url = &syqe9
+var Definition_Checksum = &sZAlq
+var Definition_State = &s2Yu2
 
-var _Definitions = &s_Definitions
-var _Definitions_member = &s_Definitions_member
+var _Definitions = &smdbV
+var _Definitions_member = &sPJQ4
 
-var DeploymentModel = &sDeploymentModel
-var DeploymentModel_ModelHandle = &sDeploymentModel_ModelHandle
-var DeploymentModel_ModelName = &sDeploymentModel_ModelName
-var DeploymentModel_ModelVersion = &sDeploymentModel_ModelVersion
-var DeploymentModel_DesiredState = &sDeploymentModel_DesiredState
-var DeploymentModel_State = &sDeploymentModel_State
-var DeploymentModel_Status = &sDeploymentModel_Status
-var DeploymentModel_StatusReason = &sDeploymentModel_StatusReason
-var DeploymentModel_RollbackFailureReason = &sDeploymentModel_RollbackFailureReason
+var DeploymentModel = &sqRjT
+var DeploymentModel_ModelHandle = &sjATU
+var DeploymentModel_ModelName = &sNxYN
+var DeploymentModel_ModelVersion = &szcGj
+var DeploymentModel_DesiredState = &so60N
+var DeploymentModel_State = &sPELL
+var DeploymentModel_Status = &sYqfn
+var DeploymentModel_StatusReason = &slLly
+var DeploymentModel_RollbackFailureReason = &sm0iA
 
-var _DeploymentModels = &s_DeploymentModels
-var _DeploymentModels_member = &s_DeploymentModels_member
+var _DeploymentModels = &sPl0P
+var _DeploymentModels_member = &sONrM
 
-var DeploymentResult = &sDeploymentResult
-var DeploymentResult_DeploymentName = &sDeploymentResult_DeploymentName
-var DeploymentResult_DeploymentStatus = &sDeploymentResult_DeploymentStatus
-var DeploymentResult_DeploymentStatusMessage = &sDeploymentResult_DeploymentStatusMessage
-var DeploymentResult_DeploymentStartTime = &sDeploymentResult_DeploymentStartTime
-var DeploymentResult_DeploymentEndTime = &sDeploymentResult_DeploymentEndTime
-var DeploymentResult_DeploymentModels = &sDeploymentResult_DeploymentModels
+var DeploymentResult = &sc43t
+var DeploymentResult_DeploymentName = &sl65V
+var DeploymentResult_DeploymentStatus = &sN1Vw
+var DeploymentResult_DeploymentStatusMessage = &s2FtK
+var DeploymentResult_DeploymentStartTime = &sgTWo
+var DeploymentResult_DeploymentEndTime = &sYUef
+var DeploymentResult_DeploymentModels = &sdday
 
-var DeploymentStatus = &sDeploymentStatus
-var DeploymentStatus_Success = &sDeploymentStatus_Success
-var DeploymentStatus_Fail = &sDeploymentStatus_Fail
+var DeploymentStatus = &sPj2I
+var DeploymentStatus_Success = &sMkOE
+var DeploymentStatus_Fail = &ss9NI
 
-var DeploymentType = &sDeploymentType
-var DeploymentType_Model = &sDeploymentType_Model
+var DeploymentType = &s1MY9
+var DeploymentType_Model = &sZOue
 
-var _DeviceFleetName = &s_DeviceFleetName
+var _DeviceFleetName = &sC8xT
 
-var _DeviceName = &s_DeviceName
+var _DeviceName = &ssalA
 
-var _DeviceRegistration = &s_DeviceRegistration
+var _DeviceRegistration = &sZIZd
 
-var _Dimension = &s_Dimension
+var _Dimension = &sI8LL
 
-var EdgeDeployment = &sEdgeDeployment
-var EdgeDeployment_DeploymentName = &sEdgeDeployment_DeploymentName
-var EdgeDeployment_Type = &sEdgeDeployment_Type
-var EdgeDeployment_FailureHandlingPolicy = &sEdgeDeployment_FailureHandlingPolicy
-var EdgeDeployment_Definitions = &sEdgeDeployment_Definitions
+var EdgeDeployment = &sARiD
+var EdgeDeployment_DeploymentName = &swpqY
+var EdgeDeployment_Type = &sSpYu
+var EdgeDeployment_FailureHandlingPolicy = &s2oqp
+var EdgeDeployment_Definitions = &sx3K4
 
-var _EdgeDeployments = &s_EdgeDeployments
-var _EdgeDeployments_member = &s_EdgeDeployments_member
+var _EdgeDeployments = &sbCht
+var _EdgeDeployments_member = &s4APF
 
-var EdgeMetric = &sEdgeMetric
-var EdgeMetric_Dimension = &sEdgeMetric_Dimension
-var EdgeMetric_MetricName = &sEdgeMetric_MetricName
-var EdgeMetric_Value = &sEdgeMetric_Value
-var EdgeMetric_Timestamp = &sEdgeMetric_Timestamp
+var EdgeMetric = &sxJAk
+var EdgeMetric_Dimension = &sVioF
+var EdgeMetric_MetricName = &s3CM0
+var EdgeMetric_Value = &sSz6l
+var EdgeMetric_Timestamp = &s0dTt
 
-var _EdgeMetrics = &s_EdgeMetrics
-var _EdgeMetrics_member = &s_EdgeMetrics_member
+var _EdgeMetrics = &seGTO
+var _EdgeMetrics_member = &sIDT3
 
-var _EntityName = &s_EntityName
+var _EntityName = &sZYsv
 
-var _ErrorMessage = &s_ErrorMessage
+var _ErrorMessage = &suPT3
 
-var FailureHandlingPolicy = &sFailureHandlingPolicy
-var FailureHandlingPolicy_RollbackOnFailure = &sFailureHandlingPolicy_RollbackOnFailure
-var FailureHandlingPolicy_DoNothing = &sFailureHandlingPolicy_DoNothing
+var FailureHandlingPolicy = &sqUJU
+var FailureHandlingPolicy_RollbackOnFailure = &s9oZk
+var FailureHandlingPolicy_DoNothing = &sJ8ey
 
-var InternalServiceException = &sInternalServiceException
-var InternalServiceException_Message = &sInternalServiceException_Message
+var InternalServiceException = &syoPS
+var InternalServiceException_Message = &sJENV
 
-var _Metric = &s_Metric
+var _Metric = &skC6l
 
-var Model = &sModel
-var Model_ModelName = &sModel_ModelName
-var Model_ModelVersion = &sModel_ModelVersion
-var Model_LatestSampleTime = &sModel_LatestSampleTime
-var Model_LatestInference = &sModel_LatestInference
-var Model_ModelMetrics = &sModel_ModelMetrics
+var Model = &sl9pL
+var Model_ModelName = &s4HxG
+var Model_ModelVersion = &sbOrf
+var Model_LatestSampleTime = &s5Rms
+var Model_LatestInference = &s1rYC
+var Model_ModelMetrics = &scaIQ
 
-var _ModelName = &s_ModelName
+var _ModelName = &ssi64
 
-var _Models = &s_Models
-var _Models_member = &s_Models_member
+var _Models = &s0fAm
+var _Models_member = &sTRme
 
-var ModelState = &sModelState
-var ModelState_Deploy = &sModelState_Deploy
-var ModelState_Undeploy = &sModelState_Undeploy
+var ModelState = &sZ1Kp
+var ModelState_Deploy = &sQRZe
+var ModelState_Undeploy = &sH8Os
 
-var _S3Uri = &s_S3Uri
+var _S3Uri = &so8vO
 
-var _String = &s_String
+var _String = &sLdlk
 
-var _Timestamp = &s_Timestamp
+var _Timestamp = &snIVj
 
-var _Value = &s_Value
+var _Value = &s6R8s
 
-var _Version = &s_Version
+var _Version = &so6Dg
 
-var GetDeploymentsRequest = &sGetDeploymentsRequest
-var GetDeploymentsRequest_DeviceName = &sGetDeploymentsRequest_DeviceName
-var GetDeploymentsRequest_DeviceFleetName = &sGetDeploymentsRequest_DeviceFleetName
+var GetDeploymentsRequest = &sVpQg
+var GetDeploymentsRequest_DeviceName = &sNjIC
+var GetDeploymentsRequest_DeviceFleetName = &s9alS
 
-var GetDeploymentsResult = &sGetDeploymentsResult
-var GetDeploymentsResult_Deployments = &sGetDeploymentsResult_Deployments
+var GetDeploymentsResult = &saTo1
+var GetDeploymentsResult_Deployments = &sRrwZ
 
-var GetDeviceRegistrationRequest = &sGetDeviceRegistrationRequest
-var GetDeviceRegistrationRequest_DeviceName = &sGetDeviceRegistrationRequest_DeviceName
-var GetDeviceRegistrationRequest_DeviceFleetName = &sGetDeviceRegistrationRequest_DeviceFleetName
+var GetDeviceRegistrationRequest = &soJZS
+var GetDeviceRegistrationRequest_DeviceName = &sPh6D
+var GetDeviceRegistrationRequest_DeviceFleetName = &stnRs
 
-var GetDeviceRegistrationResult = &sGetDeviceRegistrationResult
-var GetDeviceRegistrationResult_DeviceRegistration = &sGetDeviceRegistrationResult_DeviceRegistration
-var GetDeviceRegistrationResult_CacheTTL = &sGetDeviceRegistrationResult_CacheTTL
+var GetDeviceRegistrationResult = &sZwqd
+var GetDeviceRegistrationResult_DeviceRegistration = &s8dYh
+var GetDeviceRegistrationResult_CacheTTL = &stNzw
 
-var SendHeartbeatRequest = &sSendHeartbeatRequest
-var SendHeartbeatRequest_AgentMetrics = &sSendHeartbeatRequest_AgentMetrics
-var SendHeartbeatRequest_Models = &sSendHeartbeatRequest_Models
-var SendHeartbeatRequest_AgentVersion = &sSendHeartbeatRequest_AgentVersion
-var SendHeartbeatRequest_DeviceName = &sSendHeartbeatRequest_DeviceName
-var SendHeartbeatRequest_DeviceFleetName = &sSendHeartbeatRequest_DeviceFleetName
-var SendHeartbeatRequest_DeploymentResult = &sSendHeartbeatRequest_DeploymentResult
+var SendHeartbeatRequest = &s1ozN
+var SendHeartbeatRequest_AgentMetrics = &siZXv
+var SendHeartbeatRequest_Models = &svoT5
+var SendHeartbeatRequest_AgentVersion = &s6Sgs
+var SendHeartbeatRequest_DeviceName = &sYDYT
+var SendHeartbeatRequest_DeviceFleetName = &sGDZm
+var SendHeartbeatRequest_DeploymentResult = &s4h75
 
-var AmazonSageMakerEdge = &smithy.ServiceSchema{Schema: &s_AmazonSageMakerEdge, Version: "2020-09-23"}
+var AmazonSageMakerEdge = &smithy.ServiceSchema{Schema: &seSKF, Version: "2020-09-23"}

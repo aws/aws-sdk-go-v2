@@ -7,836 +7,469 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAmendBenefitApplication                                                  smithy.SchemaExtensions
-	eAssociateBenefitApplicationResource                                      smithy.SchemaExtensions
-	eCancelBenefitApplication                                                 smithy.SchemaExtensions
-	eCreateBenefitApplication                                                 smithy.SchemaExtensions
-	eDisassociateBenefitApplicationResource                                   smithy.SchemaExtensions
-	eGetBenefit                                                               smithy.SchemaExtensions
-	eGetBenefitAllocation                                                     smithy.SchemaExtensions
-	eGetBenefitApplication                                                    smithy.SchemaExtensions
-	eListBenefitAllocations                                                   smithy.SchemaExtensions
-	eListBenefitApplications                                                  smithy.SchemaExtensions
-	eListBenefits                                                             smithy.SchemaExtensions
-	eListTagsForResource                                                      smithy.SchemaExtensions
-	eRecallBenefitApplication                                                 smithy.SchemaExtensions
-	eSubmitBenefitApplication                                                 smithy.SchemaExtensions
-	eTagResource                                                              smithy.SchemaExtensions
-	eUntagResource                                                            smithy.SchemaExtensions
-	eUpdateBenefitApplication                                                 smithy.SchemaExtensions
-	e_PartnerCentralBenefitsService                                           smithy.SchemaExtensions
-	eAccessDeniedException                                                    smithy.SchemaExtensions
-	eAccessDeniedException_Message                                            smithy.SchemaExtensions
-	eAccessDetails                                                            smithy.SchemaExtensions
-	eAccessDetails_Description                                                smithy.SchemaExtensions
-	eAmendment                                                                smithy.SchemaExtensions
-	eAmendment_FieldPath                                                      smithy.SchemaExtensions
-	eAmendment_NewValue                                                       smithy.SchemaExtensions
-	e_AmendmentList                                                           smithy.SchemaExtensions
-	e_AmendmentList_member                                                    smithy.SchemaExtensions
-	e_Arn                                                                     smithy.SchemaExtensions
-	e_Arns                                                                    smithy.SchemaExtensions
-	e_Arns_member                                                             smithy.SchemaExtensions
-	eAssociatedResource                                                       smithy.SchemaExtensions
-	eAssociatedResource_ResourceType                                          smithy.SchemaExtensions
-	eAssociatedResource_ResourceIdentifier                                    smithy.SchemaExtensions
-	eAssociatedResource_ResourceArn                                           smithy.SchemaExtensions
-	e_AssociatedResources                                                     smithy.SchemaExtensions
-	e_AssociatedResources_member                                              smithy.SchemaExtensions
-	e_Attributes                                                              smithy.SchemaExtensions
-	e_Attributes_key                                                          smithy.SchemaExtensions
-	e_Attributes_value                                                        smithy.SchemaExtensions
-	e_BenefitAllocationArn                                                    smithy.SchemaExtensions
-	e_BenefitAllocationId                                                     smithy.SchemaExtensions
-	e_BenefitAllocationIdentifier                                             smithy.SchemaExtensions
-	e_BenefitAllocationName                                                   smithy.SchemaExtensions
-	eBenefitAllocationStatus                                                  smithy.SchemaExtensions
-	eBenefitAllocationStatus_ACTIVE                                           smithy.SchemaExtensions
-	eBenefitAllocationStatus_INACTIVE                                         smithy.SchemaExtensions
-	eBenefitAllocationStatus_FULFILLED                                        smithy.SchemaExtensions
-	e_BenefitAllocationStatusList                                             smithy.SchemaExtensions
-	e_BenefitAllocationStatusList_member                                      smithy.SchemaExtensions
-	e_BenefitAllocationSummaries                                              smithy.SchemaExtensions
-	e_BenefitAllocationSummaries_member                                       smithy.SchemaExtensions
-	eBenefitAllocationSummary                                                 smithy.SchemaExtensions
-	eBenefitAllocationSummary_Id                                              smithy.SchemaExtensions
-	eBenefitAllocationSummary_Catalog                                         smithy.SchemaExtensions
-	eBenefitAllocationSummary_Arn                                             smithy.SchemaExtensions
-	eBenefitAllocationSummary_Status                                          smithy.SchemaExtensions
-	eBenefitAllocationSummary_StatusReason                                    smithy.SchemaExtensions
-	eBenefitAllocationSummary_Name                                            smithy.SchemaExtensions
-	eBenefitAllocationSummary_BenefitId                                       smithy.SchemaExtensions
-	eBenefitAllocationSummary_BenefitApplicationId                            smithy.SchemaExtensions
-	eBenefitAllocationSummary_FulfillmentTypes                                smithy.SchemaExtensions
-	eBenefitAllocationSummary_CreatedAt                                       smithy.SchemaExtensions
-	eBenefitAllocationSummary_ExpiresAt                                       smithy.SchemaExtensions
-	eBenefitAllocationSummary_ApplicableBenefitIds                            smithy.SchemaExtensions
-	e_BenefitApplicationDescription                                           smithy.SchemaExtensions
-	e_BenefitApplicationId                                                    smithy.SchemaExtensions
-	e_BenefitApplicationIdentifier                                            smithy.SchemaExtensions
-	e_BenefitApplicationIdentifierList                                        smithy.SchemaExtensions
-	e_BenefitApplicationIdentifierList_member                                 smithy.SchemaExtensions
-	e_BenefitApplicationName                                                  smithy.SchemaExtensions
-	e_BenefitApplicationStage                                                 smithy.SchemaExtensions
-	eBenefitApplicationStatus                                                 smithy.SchemaExtensions
-	eBenefitApplicationStatus_PENDING_SUBMISSION                              smithy.SchemaExtensions
-	eBenefitApplicationStatus_IN_REVIEW                                       smithy.SchemaExtensions
-	eBenefitApplicationStatus_ACTION_REQUIRED                                 smithy.SchemaExtensions
-	eBenefitApplicationStatus_APPROVED                                        smithy.SchemaExtensions
-	eBenefitApplicationStatus_REJECTED                                        smithy.SchemaExtensions
-	eBenefitApplicationStatus_CANCELED                                        smithy.SchemaExtensions
-	e_BenefitApplicationSummaries                                             smithy.SchemaExtensions
-	e_BenefitApplicationSummaries_member                                      smithy.SchemaExtensions
-	eBenefitApplicationSummary                                                smithy.SchemaExtensions
-	eBenefitApplicationSummary_Catalog                                        smithy.SchemaExtensions
-	eBenefitApplicationSummary_Name                                           smithy.SchemaExtensions
-	eBenefitApplicationSummary_Id                                             smithy.SchemaExtensions
-	eBenefitApplicationSummary_Arn                                            smithy.SchemaExtensions
-	eBenefitApplicationSummary_BenefitId                                      smithy.SchemaExtensions
-	eBenefitApplicationSummary_Programs                                       smithy.SchemaExtensions
-	eBenefitApplicationSummary_FulfillmentTypes                               smithy.SchemaExtensions
-	eBenefitApplicationSummary_Status                                         smithy.SchemaExtensions
-	eBenefitApplicationSummary_Stage                                          smithy.SchemaExtensions
-	eBenefitApplicationSummary_CreatedAt                                      smithy.SchemaExtensions
-	eBenefitApplicationSummary_UpdatedAt                                      smithy.SchemaExtensions
-	eBenefitApplicationSummary_BenefitApplicationDetails                      smithy.SchemaExtensions
-	eBenefitApplicationSummary_AssociatedResources                            smithy.SchemaExtensions
-	e_BenefitId                                                               smithy.SchemaExtensions
-	e_BenefitIdentifiers                                                      smithy.SchemaExtensions
-	e_BenefitIdentifiers_member                                               smithy.SchemaExtensions
-	e_BenefitIds                                                              smithy.SchemaExtensions
-	e_BenefitIds_member                                                       smithy.SchemaExtensions
-	eBenefitStatus                                                            smithy.SchemaExtensions
-	eBenefitStatus_ACTIVE                                                     smithy.SchemaExtensions
-	eBenefitStatus_INACTIVE                                                   smithy.SchemaExtensions
-	e_BenefitStatuses                                                         smithy.SchemaExtensions
-	e_BenefitStatuses_member                                                  smithy.SchemaExtensions
-	e_BenefitSummaries                                                        smithy.SchemaExtensions
-	e_BenefitSummaries_member                                                 smithy.SchemaExtensions
-	eBenefitSummary                                                           smithy.SchemaExtensions
-	eBenefitSummary_Id                                                        smithy.SchemaExtensions
-	eBenefitSummary_Catalog                                                   smithy.SchemaExtensions
-	eBenefitSummary_Arn                                                       smithy.SchemaExtensions
-	eBenefitSummary_Name                                                      smithy.SchemaExtensions
-	eBenefitSummary_Description                                               smithy.SchemaExtensions
-	eBenefitSummary_Programs                                                  smithy.SchemaExtensions
-	eBenefitSummary_FulfillmentTypes                                          smithy.SchemaExtensions
-	eBenefitSummary_Status                                                    smithy.SchemaExtensions
-	e_CatalogName                                                             smithy.SchemaExtensions
-	eConflictException                                                        smithy.SchemaExtensions
-	eConflictException_Message                                                smithy.SchemaExtensions
-	eConsumableDetails                                                        smithy.SchemaExtensions
-	eConsumableDetails_AllocatedAmount                                        smithy.SchemaExtensions
-	eConsumableDetails_RemainingAmount                                        smithy.SchemaExtensions
-	eConsumableDetails_UtilizedAmount                                         smithy.SchemaExtensions
-	eConsumableDetails_IssuanceDetails                                        smithy.SchemaExtensions
-	eContact                                                                  smithy.SchemaExtensions
-	eContact_Email                                                            smithy.SchemaExtensions
-	eContact_FirstName                                                        smithy.SchemaExtensions
-	eContact_LastName                                                         smithy.SchemaExtensions
-	eContact_BusinessTitle                                                    smithy.SchemaExtensions
-	eContact_Phone                                                            smithy.SchemaExtensions
-	e_ContactEmail                                                            smithy.SchemaExtensions
-	e_ContactFirstName                                                        smithy.SchemaExtensions
-	e_ContactLastName                                                         smithy.SchemaExtensions
-	e_ContactPhone                                                            smithy.SchemaExtensions
-	e_Contacts                                                                smithy.SchemaExtensions
-	e_Contacts_member                                                         smithy.SchemaExtensions
-	eCreditCode                                                               smithy.SchemaExtensions
-	eCreditCode_AwsAccountId                                                  smithy.SchemaExtensions
-	eCreditCode_Value                                                         smithy.SchemaExtensions
-	eCreditCode_AwsCreditCode                                                 smithy.SchemaExtensions
-	eCreditCode_Status                                                        smithy.SchemaExtensions
-	eCreditCode_IssuedAt                                                      smithy.SchemaExtensions
-	eCreditCode_ExpiresAt                                                     smithy.SchemaExtensions
-	e_CreditCodes                                                             smithy.SchemaExtensions
-	e_CreditCodes_member                                                      smithy.SchemaExtensions
-	eCreditDetails                                                            smithy.SchemaExtensions
-	eCreditDetails_AllocatedAmount                                            smithy.SchemaExtensions
-	eCreditDetails_IssuedAmount                                               smithy.SchemaExtensions
-	eCreditDetails_Codes                                                      smithy.SchemaExtensions
-	eCurrencyCode                                                             smithy.SchemaExtensions
-	eCurrencyCode_AED                                                         smithy.SchemaExtensions
-	eCurrencyCode_AMD                                                         smithy.SchemaExtensions
-	eCurrencyCode_ARS                                                         smithy.SchemaExtensions
-	eCurrencyCode_AUD                                                         smithy.SchemaExtensions
-	eCurrencyCode_AWG                                                         smithy.SchemaExtensions
-	eCurrencyCode_AZN                                                         smithy.SchemaExtensions
-	eCurrencyCode_BBD                                                         smithy.SchemaExtensions
-	eCurrencyCode_BDT                                                         smithy.SchemaExtensions
-	eCurrencyCode_BGN                                                         smithy.SchemaExtensions
-	eCurrencyCode_BMD                                                         smithy.SchemaExtensions
-	eCurrencyCode_BND                                                         smithy.SchemaExtensions
-	eCurrencyCode_BOB                                                         smithy.SchemaExtensions
-	eCurrencyCode_BRL                                                         smithy.SchemaExtensions
-	eCurrencyCode_BSD                                                         smithy.SchemaExtensions
-	eCurrencyCode_BYR                                                         smithy.SchemaExtensions
-	eCurrencyCode_BZD                                                         smithy.SchemaExtensions
-	eCurrencyCode_CAD                                                         smithy.SchemaExtensions
-	eCurrencyCode_CHF                                                         smithy.SchemaExtensions
-	eCurrencyCode_CLP                                                         smithy.SchemaExtensions
-	eCurrencyCode_CNY                                                         smithy.SchemaExtensions
-	eCurrencyCode_COP                                                         smithy.SchemaExtensions
-	eCurrencyCode_CRC                                                         smithy.SchemaExtensions
-	eCurrencyCode_CZK                                                         smithy.SchemaExtensions
-	eCurrencyCode_DKK                                                         smithy.SchemaExtensions
-	eCurrencyCode_DOP                                                         smithy.SchemaExtensions
-	eCurrencyCode_EEK                                                         smithy.SchemaExtensions
-	eCurrencyCode_EGP                                                         smithy.SchemaExtensions
-	eCurrencyCode_EUR                                                         smithy.SchemaExtensions
-	eCurrencyCode_GBP                                                         smithy.SchemaExtensions
-	eCurrencyCode_GEL                                                         smithy.SchemaExtensions
-	eCurrencyCode_GHS                                                         smithy.SchemaExtensions
-	eCurrencyCode_GTQ                                                         smithy.SchemaExtensions
-	eCurrencyCode_GYD                                                         smithy.SchemaExtensions
-	eCurrencyCode_HKD                                                         smithy.SchemaExtensions
-	eCurrencyCode_HNL                                                         smithy.SchemaExtensions
-	eCurrencyCode_HRK                                                         smithy.SchemaExtensions
-	eCurrencyCode_HTG                                                         smithy.SchemaExtensions
-	eCurrencyCode_HUF                                                         smithy.SchemaExtensions
-	eCurrencyCode_IDR                                                         smithy.SchemaExtensions
-	eCurrencyCode_ILS                                                         smithy.SchemaExtensions
-	eCurrencyCode_INR                                                         smithy.SchemaExtensions
-	eCurrencyCode_ISK                                                         smithy.SchemaExtensions
-	eCurrencyCode_JMD                                                         smithy.SchemaExtensions
-	eCurrencyCode_JPY                                                         smithy.SchemaExtensions
-	eCurrencyCode_KES                                                         smithy.SchemaExtensions
-	eCurrencyCode_KHR                                                         smithy.SchemaExtensions
-	eCurrencyCode_KRW                                                         smithy.SchemaExtensions
-	eCurrencyCode_KYD                                                         smithy.SchemaExtensions
-	eCurrencyCode_KZT                                                         smithy.SchemaExtensions
-	eCurrencyCode_LBP                                                         smithy.SchemaExtensions
-	eCurrencyCode_LKR                                                         smithy.SchemaExtensions
-	eCurrencyCode_LTL                                                         smithy.SchemaExtensions
-	eCurrencyCode_LVL                                                         smithy.SchemaExtensions
-	eCurrencyCode_MAD                                                         smithy.SchemaExtensions
-	eCurrencyCode_MNT                                                         smithy.SchemaExtensions
-	eCurrencyCode_MOP                                                         smithy.SchemaExtensions
-	eCurrencyCode_MUR                                                         smithy.SchemaExtensions
-	eCurrencyCode_MVR                                                         smithy.SchemaExtensions
-	eCurrencyCode_MXN                                                         smithy.SchemaExtensions
-	eCurrencyCode_MYR                                                         smithy.SchemaExtensions
-	eCurrencyCode_NAD                                                         smithy.SchemaExtensions
-	eCurrencyCode_NGN                                                         smithy.SchemaExtensions
-	eCurrencyCode_NIO                                                         smithy.SchemaExtensions
-	eCurrencyCode_NOK                                                         smithy.SchemaExtensions
-	eCurrencyCode_NZD                                                         smithy.SchemaExtensions
-	eCurrencyCode_PAB                                                         smithy.SchemaExtensions
-	eCurrencyCode_PEN                                                         smithy.SchemaExtensions
-	eCurrencyCode_PHP                                                         smithy.SchemaExtensions
-	eCurrencyCode_PKR                                                         smithy.SchemaExtensions
-	eCurrencyCode_PLN                                                         smithy.SchemaExtensions
-	eCurrencyCode_PYG                                                         smithy.SchemaExtensions
-	eCurrencyCode_QAR                                                         smithy.SchemaExtensions
-	eCurrencyCode_RON                                                         smithy.SchemaExtensions
-	eCurrencyCode_RUB                                                         smithy.SchemaExtensions
-	eCurrencyCode_SAR                                                         smithy.SchemaExtensions
-	eCurrencyCode_SEK                                                         smithy.SchemaExtensions
-	eCurrencyCode_SGD                                                         smithy.SchemaExtensions
-	eCurrencyCode_SIT                                                         smithy.SchemaExtensions
-	eCurrencyCode_SKK                                                         smithy.SchemaExtensions
-	eCurrencyCode_THB                                                         smithy.SchemaExtensions
-	eCurrencyCode_TND                                                         smithy.SchemaExtensions
-	eCurrencyCode_TRY                                                         smithy.SchemaExtensions
-	eCurrencyCode_TTD                                                         smithy.SchemaExtensions
-	eCurrencyCode_TWD                                                         smithy.SchemaExtensions
-	eCurrencyCode_TZS                                                         smithy.SchemaExtensions
-	eCurrencyCode_UAH                                                         smithy.SchemaExtensions
-	eCurrencyCode_USD                                                         smithy.SchemaExtensions
-	eCurrencyCode_UYU                                                         smithy.SchemaExtensions
-	eCurrencyCode_UZS                                                         smithy.SchemaExtensions
-	eCurrencyCode_VND                                                         smithy.SchemaExtensions
-	eCurrencyCode_XAF                                                         smithy.SchemaExtensions
-	eCurrencyCode_XCD                                                         smithy.SchemaExtensions
-	eCurrencyCode_XOF                                                         smithy.SchemaExtensions
-	eCurrencyCode_XPF                                                         smithy.SchemaExtensions
-	eCurrencyCode_ZAR                                                         smithy.SchemaExtensions
-	eDisbursementDetails                                                      smithy.SchemaExtensions
-	eDisbursementDetails_DisbursedAmount                                      smithy.SchemaExtensions
-	eDisbursementDetails_IssuanceDetails                                      smithy.SchemaExtensions
-	eFileDetail                                                               smithy.SchemaExtensions
-	eFileDetail_FileURI                                                       smithy.SchemaExtensions
-	eFileDetail_BusinessUseCase                                               smithy.SchemaExtensions
-	eFileDetail_FileName                                                      smithy.SchemaExtensions
-	eFileDetail_FileStatus                                                    smithy.SchemaExtensions
-	eFileDetail_FileStatusReason                                              smithy.SchemaExtensions
-	eFileDetail_FileType                                                      smithy.SchemaExtensions
-	eFileDetail_CreatedBy                                                     smithy.SchemaExtensions
-	eFileDetail_CreatedAt                                                     smithy.SchemaExtensions
-	e_FileDetails                                                             smithy.SchemaExtensions
-	e_FileDetails_member                                                      smithy.SchemaExtensions
-	eFileInput                                                                smithy.SchemaExtensions
-	eFileInput_FileURI                                                        smithy.SchemaExtensions
-	eFileInput_BusinessUseCase                                                smithy.SchemaExtensions
-	e_FileInputDetails                                                        smithy.SchemaExtensions
-	e_FileInputDetails_member                                                 smithy.SchemaExtensions
-	eFileType                                                                 smithy.SchemaExtensions
-	eFileType_DOC                                                             smithy.SchemaExtensions
-	eFileType_DOCX                                                            smithy.SchemaExtensions
-	eFileType_XLSX                                                            smithy.SchemaExtensions
-	eFileType_PPTX                                                            smithy.SchemaExtensions
-	eFileType_PDF                                                             smithy.SchemaExtensions
-	eFileType_PNG                                                             smithy.SchemaExtensions
-	eFileType_JPG                                                             smithy.SchemaExtensions
-	eFileType_SVG                                                             smithy.SchemaExtensions
-	eFileType_CSV                                                             smithy.SchemaExtensions
-	e_FileURI                                                                 smithy.SchemaExtensions
-	eFulfillmentDetails                                                       smithy.SchemaExtensions
-	eFulfillmentDetails_DisbursementDetails                                   smithy.SchemaExtensions
-	eFulfillmentDetails_ConsumableDetails                                     smithy.SchemaExtensions
-	eFulfillmentDetails_CreditDetails                                         smithy.SchemaExtensions
-	eFulfillmentDetails_AccessDetails                                         smithy.SchemaExtensions
-	eFulfillmentType                                                          smithy.SchemaExtensions
-	eFulfillmentType_CREDITS                                                  smithy.SchemaExtensions
-	eFulfillmentType_CASH                                                     smithy.SchemaExtensions
-	eFulfillmentType_ACCESS                                                   smithy.SchemaExtensions
-	e_FulfillmentTypes                                                        smithy.SchemaExtensions
-	e_FulfillmentTypes_member                                                 smithy.SchemaExtensions
-	eInternalServerException                                                  smithy.SchemaExtensions
-	eInternalServerException_Message                                          smithy.SchemaExtensions
-	eIssuanceDetail                                                           smithy.SchemaExtensions
-	eIssuanceDetail_IssuanceId                                                smithy.SchemaExtensions
-	eIssuanceDetail_IssuanceAmount                                            smithy.SchemaExtensions
-	eIssuanceDetail_IssuedAt                                                  smithy.SchemaExtensions
-	eMonetaryValue                                                            smithy.SchemaExtensions
-	eMonetaryValue_Amount                                                     smithy.SchemaExtensions
-	eMonetaryValue_CurrencyCode                                               smithy.SchemaExtensions
-	e_Program                                                                 smithy.SchemaExtensions
-	e_Programs                                                                smithy.SchemaExtensions
-	e_Programs_member                                                         smithy.SchemaExtensions
-	eResourceNotFoundException                                                smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                        smithy.SchemaExtensions
-	eResourceType                                                             smithy.SchemaExtensions
-	eResourceType_OPPORTUNITY                                                 smithy.SchemaExtensions
-	eResourceType_BENEFIT_ALLOCATION                                          smithy.SchemaExtensions
-	eServiceQuotaExceededException                                            smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                                    smithy.SchemaExtensions
-	eServiceQuotaExceededException_ResourceId                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_ResourceType                               smithy.SchemaExtensions
-	eServiceQuotaExceededException_QuotaCode                                  smithy.SchemaExtensions
-	e_Stages                                                                  smithy.SchemaExtensions
-	e_Stages_member                                                           smithy.SchemaExtensions
-	e_Statuses                                                                smithy.SchemaExtensions
-	e_Statuses_member                                                         smithy.SchemaExtensions
-	e_StatusReasonCode                                                        smithy.SchemaExtensions
-	e_StatusReasonCodes                                                       smithy.SchemaExtensions
-	e_StatusReasonCodes_member                                                smithy.SchemaExtensions
-	eTag                                                                      smithy.SchemaExtensions
-	eTag_Key                                                                  smithy.SchemaExtensions
-	eTag_Value                                                                smithy.SchemaExtensions
-	e_TaggableResourceArn                                                     smithy.SchemaExtensions
-	e_TagKey                                                                  smithy.SchemaExtensions
-	e_TagKeyList                                                              smithy.SchemaExtensions
-	e_TagKeyList_member                                                       smithy.SchemaExtensions
-	e_Tags                                                                    smithy.SchemaExtensions
-	e_Tags_member                                                             smithy.SchemaExtensions
-	e_TagValue                                                                smithy.SchemaExtensions
-	eThrottlingException                                                      smithy.SchemaExtensions
-	eThrottlingException_Message                                              smithy.SchemaExtensions
-	e_Timestamp                                                               smithy.SchemaExtensions
-	eValidationException                                                      smithy.SchemaExtensions
-	eValidationException_Message                                              smithy.SchemaExtensions
-	eValidationException_Reason                                               smithy.SchemaExtensions
-	eValidationException_FieldList                                            smithy.SchemaExtensions
-	eValidationExceptionErrorCode                                             smithy.SchemaExtensions
-	eValidationExceptionErrorCode_REQUIRED_FIELD_MISSING                      smithy.SchemaExtensions
-	eValidationExceptionErrorCode_INVALID_ENUM_VALUE                          smithy.SchemaExtensions
-	eValidationExceptionErrorCode_INVALID_STRING_FORMAT                       smithy.SchemaExtensions
-	eValidationExceptionErrorCode_INVALID_VALUE                               smithy.SchemaExtensions
-	eValidationExceptionErrorCode_NOT_ENOUGH_VALUES                           smithy.SchemaExtensions
-	eValidationExceptionErrorCode_TOO_MANY_VALUES                             smithy.SchemaExtensions
-	eValidationExceptionErrorCode_INVALID_RESOURCE_STATE                      smithy.SchemaExtensions
-	eValidationExceptionErrorCode_DUPLICATE_KEY_VALUE                         smithy.SchemaExtensions
-	eValidationExceptionErrorCode_VALUE_OUT_OF_RANGE                          smithy.SchemaExtensions
-	eValidationExceptionErrorCode_ACTION_NOT_PERMITTED                        smithy.SchemaExtensions
-	eValidationExceptionField                                                 smithy.SchemaExtensions
-	eValidationExceptionField_Name                                            smithy.SchemaExtensions
-	eValidationExceptionField_Message                                         smithy.SchemaExtensions
-	eValidationExceptionField_Code                                            smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                            smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                     smithy.SchemaExtensions
-	eValidationExceptionReason                                                smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION                              smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                                   smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED                        smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                          smithy.SchemaExtensions
-	eValidationExceptionReason_BUSINESS_VALIDATION_FAILED                     smithy.SchemaExtensions
-	eAmendBenefitApplicationInput                                             smithy.SchemaExtensions
-	eAmendBenefitApplicationInput_Catalog                                     smithy.SchemaExtensions
-	eAmendBenefitApplicationInput_ClientToken                                 smithy.SchemaExtensions
-	eAmendBenefitApplicationInput_Revision                                    smithy.SchemaExtensions
-	eAmendBenefitApplicationInput_Identifier                                  smithy.SchemaExtensions
-	eAmendBenefitApplicationInput_AmendmentReason                             smithy.SchemaExtensions
-	eAmendBenefitApplicationInput_Amendments                                  smithy.SchemaExtensions
-	eAmendBenefitApplicationOutput                                            smithy.SchemaExtensions
-	eAssociateBenefitApplicationResourceInput                                 smithy.SchemaExtensions
-	eAssociateBenefitApplicationResourceInput_Catalog                         smithy.SchemaExtensions
-	eAssociateBenefitApplicationResourceInput_BenefitApplicationIdentifier    smithy.SchemaExtensions
-	eAssociateBenefitApplicationResourceInput_ResourceArn                     smithy.SchemaExtensions
-	eAssociateBenefitApplicationResourceOutput                                smithy.SchemaExtensions
-	eAssociateBenefitApplicationResourceOutput_Id                             smithy.SchemaExtensions
-	eAssociateBenefitApplicationResourceOutput_Arn                            smithy.SchemaExtensions
-	eAssociateBenefitApplicationResourceOutput_Revision                       smithy.SchemaExtensions
-	eCancelBenefitApplicationInput                                            smithy.SchemaExtensions
-	eCancelBenefitApplicationInput_Catalog                                    smithy.SchemaExtensions
-	eCancelBenefitApplicationInput_ClientToken                                smithy.SchemaExtensions
-	eCancelBenefitApplicationInput_Identifier                                 smithy.SchemaExtensions
-	eCancelBenefitApplicationInput_Reason                                     smithy.SchemaExtensions
-	eCancelBenefitApplicationOutput                                           smithy.SchemaExtensions
-	eCreateBenefitApplicationInput                                            smithy.SchemaExtensions
-	eCreateBenefitApplicationInput_Catalog                                    smithy.SchemaExtensions
-	eCreateBenefitApplicationInput_ClientToken                                smithy.SchemaExtensions
-	eCreateBenefitApplicationInput_Name                                       smithy.SchemaExtensions
-	eCreateBenefitApplicationInput_Description                                smithy.SchemaExtensions
-	eCreateBenefitApplicationInput_BenefitIdentifier                          smithy.SchemaExtensions
-	eCreateBenefitApplicationInput_FulfillmentTypes                           smithy.SchemaExtensions
-	eCreateBenefitApplicationInput_BenefitApplicationDetails                  smithy.SchemaExtensions
-	eCreateBenefitApplicationInput_Tags                                       smithy.SchemaExtensions
-	eCreateBenefitApplicationInput_AssociatedResources                        smithy.SchemaExtensions
-	eCreateBenefitApplicationInput_PartnerContacts                            smithy.SchemaExtensions
-	eCreateBenefitApplicationInput_FileDetails                                smithy.SchemaExtensions
-	eCreateBenefitApplicationOutput                                           smithy.SchemaExtensions
-	eCreateBenefitApplicationOutput_Id                                        smithy.SchemaExtensions
-	eCreateBenefitApplicationOutput_Arn                                       smithy.SchemaExtensions
-	eCreateBenefitApplicationOutput_Revision                                  smithy.SchemaExtensions
-	eDisassociateBenefitApplicationResourceInput                              smithy.SchemaExtensions
-	eDisassociateBenefitApplicationResourceInput_Catalog                      smithy.SchemaExtensions
-	eDisassociateBenefitApplicationResourceInput_BenefitApplicationIdentifier smithy.SchemaExtensions
-	eDisassociateBenefitApplicationResourceInput_ResourceArn                  smithy.SchemaExtensions
-	eDisassociateBenefitApplicationResourceOutput                             smithy.SchemaExtensions
-	eDisassociateBenefitApplicationResourceOutput_Id                          smithy.SchemaExtensions
-	eDisassociateBenefitApplicationResourceOutput_Arn                         smithy.SchemaExtensions
-	eDisassociateBenefitApplicationResourceOutput_Revision                    smithy.SchemaExtensions
-	eGetBenefitAllocationInput                                                smithy.SchemaExtensions
-	eGetBenefitAllocationInput_Catalog                                        smithy.SchemaExtensions
-	eGetBenefitAllocationInput_Identifier                                     smithy.SchemaExtensions
-	eGetBenefitAllocationOutput                                               smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_Id                                            smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_Catalog                                       smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_Arn                                           smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_Name                                          smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_Description                                   smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_Status                                        smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_StatusReason                                  smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_BenefitApplicationId                          smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_BenefitId                                     smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_FulfillmentType                               smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_ApplicableBenefitIds                          smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_FulfillmentDetail                             smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_CreatedAt                                     smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_UpdatedAt                                     smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_StartsAt                                      smithy.SchemaExtensions
-	eGetBenefitAllocationOutput_ExpiresAt                                     smithy.SchemaExtensions
-	eGetBenefitApplicationInput                                               smithy.SchemaExtensions
-	eGetBenefitApplicationInput_Catalog                                       smithy.SchemaExtensions
-	eGetBenefitApplicationInput_Identifier                                    smithy.SchemaExtensions
-	eGetBenefitApplicationOutput                                              smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_Id                                           smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_Arn                                          smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_Catalog                                      smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_BenefitId                                    smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_Name                                         smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_Description                                  smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_FulfillmentTypes                             smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_BenefitApplicationDetails                    smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_Programs                                     smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_Status                                       smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_Stage                                        smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_StatusReason                                 smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_StatusReasonCode                             smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_StatusReasonCodes                            smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_CreatedAt                                    smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_UpdatedAt                                    smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_Revision                                     smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_AssociatedResources                          smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_PartnerContacts                              smithy.SchemaExtensions
-	eGetBenefitApplicationOutput_FileDetails                                  smithy.SchemaExtensions
-	eGetBenefitInput                                                          smithy.SchemaExtensions
-	eGetBenefitInput_Catalog                                                  smithy.SchemaExtensions
-	eGetBenefitInput_Identifier                                               smithy.SchemaExtensions
-	eGetBenefitOutput                                                         smithy.SchemaExtensions
-	eGetBenefitOutput_Id                                                      smithy.SchemaExtensions
-	eGetBenefitOutput_Catalog                                                 smithy.SchemaExtensions
-	eGetBenefitOutput_Arn                                                     smithy.SchemaExtensions
-	eGetBenefitOutput_Name                                                    smithy.SchemaExtensions
-	eGetBenefitOutput_Description                                             smithy.SchemaExtensions
-	eGetBenefitOutput_Programs                                                smithy.SchemaExtensions
-	eGetBenefitOutput_FulfillmentTypes                                        smithy.SchemaExtensions
-	eGetBenefitOutput_BenefitRequestSchema                                    smithy.SchemaExtensions
-	eGetBenefitOutput_Status                                                  smithy.SchemaExtensions
-	eListBenefitAllocationsInput                                              smithy.SchemaExtensions
-	eListBenefitAllocationsInput_Catalog                                      smithy.SchemaExtensions
-	eListBenefitAllocationsInput_FulfillmentTypes                             smithy.SchemaExtensions
-	eListBenefitAllocationsInput_BenefitIdentifiers                           smithy.SchemaExtensions
-	eListBenefitAllocationsInput_BenefitApplicationIdentifiers                smithy.SchemaExtensions
-	eListBenefitAllocationsInput_Status                                       smithy.SchemaExtensions
-	eListBenefitAllocationsInput_MaxResults                                   smithy.SchemaExtensions
-	eListBenefitAllocationsInput_NextToken                                    smithy.SchemaExtensions
-	eListBenefitAllocationsOutput                                             smithy.SchemaExtensions
-	eListBenefitAllocationsOutput_BenefitAllocationSummaries                  smithy.SchemaExtensions
-	eListBenefitAllocationsOutput_NextToken                                   smithy.SchemaExtensions
-	eListBenefitApplicationsInput                                             smithy.SchemaExtensions
-	eListBenefitApplicationsInput_Catalog                                     smithy.SchemaExtensions
-	eListBenefitApplicationsInput_Programs                                    smithy.SchemaExtensions
-	eListBenefitApplicationsInput_FulfillmentTypes                            smithy.SchemaExtensions
-	eListBenefitApplicationsInput_BenefitIdentifiers                          smithy.SchemaExtensions
-	eListBenefitApplicationsInput_Status                                      smithy.SchemaExtensions
-	eListBenefitApplicationsInput_Stages                                      smithy.SchemaExtensions
-	eListBenefitApplicationsInput_AssociatedResources                         smithy.SchemaExtensions
-	eListBenefitApplicationsInput_AssociatedResourceArns                      smithy.SchemaExtensions
-	eListBenefitApplicationsInput_MaxResults                                  smithy.SchemaExtensions
-	eListBenefitApplicationsInput_NextToken                                   smithy.SchemaExtensions
-	eListBenefitApplicationsOutput                                            smithy.SchemaExtensions
-	eListBenefitApplicationsOutput_BenefitApplicationSummaries                smithy.SchemaExtensions
-	eListBenefitApplicationsOutput_NextToken                                  smithy.SchemaExtensions
-	eListBenefitsInput                                                        smithy.SchemaExtensions
-	eListBenefitsInput_Catalog                                                smithy.SchemaExtensions
-	eListBenefitsInput_Programs                                               smithy.SchemaExtensions
-	eListBenefitsInput_FulfillmentTypes                                       smithy.SchemaExtensions
-	eListBenefitsInput_Status                                                 smithy.SchemaExtensions
-	eListBenefitsInput_MaxResults                                             smithy.SchemaExtensions
-	eListBenefitsInput_NextToken                                              smithy.SchemaExtensions
-	eListBenefitsOutput                                                       smithy.SchemaExtensions
-	eListBenefitsOutput_BenefitSummaries                                      smithy.SchemaExtensions
-	eListBenefitsOutput_NextToken                                             smithy.SchemaExtensions
-	eListTagsForResourceRequest                                               smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                   smithy.SchemaExtensions
-	eListTagsForResourceResponse                                              smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                         smithy.SchemaExtensions
-	eRecallBenefitApplicationInput                                            smithy.SchemaExtensions
-	eRecallBenefitApplicationInput_Catalog                                    smithy.SchemaExtensions
-	eRecallBenefitApplicationInput_ClientToken                                smithy.SchemaExtensions
-	eRecallBenefitApplicationInput_Identifier                                 smithy.SchemaExtensions
-	eRecallBenefitApplicationInput_Reason                                     smithy.SchemaExtensions
-	eRecallBenefitApplicationOutput                                           smithy.SchemaExtensions
-	eSubmitBenefitApplicationInput                                            smithy.SchemaExtensions
-	eSubmitBenefitApplicationInput_Catalog                                    smithy.SchemaExtensions
-	eSubmitBenefitApplicationInput_Identifier                                 smithy.SchemaExtensions
-	eSubmitBenefitApplicationOutput                                           smithy.SchemaExtensions
-	eTagResourceRequest                                                       smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                           smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                  smithy.SchemaExtensions
-	eTagResourceResponse                                                      smithy.SchemaExtensions
-	eUntagResourceRequest                                                     smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                         smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                             smithy.SchemaExtensions
-	eUntagResourceResponse                                                    smithy.SchemaExtensions
-	eUpdateBenefitApplicationInput                                            smithy.SchemaExtensions
-	eUpdateBenefitApplicationInput_Catalog                                    smithy.SchemaExtensions
-	eUpdateBenefitApplicationInput_ClientToken                                smithy.SchemaExtensions
-	eUpdateBenefitApplicationInput_Name                                       smithy.SchemaExtensions
-	eUpdateBenefitApplicationInput_Description                                smithy.SchemaExtensions
-	eUpdateBenefitApplicationInput_Identifier                                 smithy.SchemaExtensions
-	eUpdateBenefitApplicationInput_Revision                                   smithy.SchemaExtensions
-	eUpdateBenefitApplicationInput_BenefitApplicationDetails                  smithy.SchemaExtensions
-	eUpdateBenefitApplicationInput_PartnerContacts                            smithy.SchemaExtensions
-	eUpdateBenefitApplicationInput_FileDetails                                smithy.SchemaExtensions
-	eUpdateBenefitApplicationOutput                                           smithy.SchemaExtensions
-	eUpdateBenefitApplicationOutput_Id                                        smithy.SchemaExtensions
-	eUpdateBenefitApplicationOutput_Arn                                       smithy.SchemaExtensions
-	eUpdateBenefitApplicationOutput_Revision                                  smithy.SchemaExtensions
+const ns = "com.amazonaws.partnercentralbenefits"
+
+const (
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAmendBenefitApplication                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "AmendBenefitApplication"}
-	iAssociateBenefitApplicationResource          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "AssociateBenefitApplicationResource"}
-	iCancelBenefitApplication                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "CancelBenefitApplication"}
-	iCreateBenefitApplication                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "CreateBenefitApplication"}
-	iDisassociateBenefitApplicationResource       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "DisassociateBenefitApplicationResource"}
-	iGetBenefit                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "GetBenefit"}
-	iGetBenefitAllocation                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "GetBenefitAllocation"}
-	iGetBenefitApplication                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "GetBenefitApplication"}
-	iListBenefitAllocations                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ListBenefitAllocations"}
-	iListBenefitApplications                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ListBenefitApplications"}
-	iListBenefits                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ListBenefits"}
-	iListTagsForResource                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ListTagsForResource"}
-	iRecallBenefitApplication                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "RecallBenefitApplication"}
-	iSubmitBenefitApplication                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "SubmitBenefitApplication"}
-	iTagResource                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "TagResource"}
-	iUntagResource                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "UntagResource"}
-	iUpdateBenefitApplication                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "UpdateBenefitApplication"}
-	i_PartnerCentralBenefitsService               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "PartnerCentralBenefitsService"}
-	iAccessDeniedException                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "AccessDeniedException"}
-	iAccessDetails                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "AccessDetails"}
-	iAmendment                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Amendment"}
-	i_AmendmentList                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "AmendmentList"}
-	i_Arn                                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Arn"}
-	i_Arns                                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Arns"}
-	iAssociatedResource                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "AssociatedResource"}
-	i_AssociatedResources                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "AssociatedResources"}
-	i_Attributes                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Attributes"}
-	i_BenefitAllocationArn                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitAllocationArn"}
-	i_BenefitAllocationId                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitAllocationId"}
-	i_BenefitAllocationIdentifier                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitAllocationIdentifier"}
-	i_BenefitAllocationName                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitAllocationName"}
-	iBenefitAllocationStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitAllocationStatus"}
-	i_BenefitAllocationStatusList                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitAllocationStatusList"}
-	i_BenefitAllocationSummaries                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitAllocationSummaries"}
-	iBenefitAllocationSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitAllocationSummary"}
-	i_BenefitApplicationDescription               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitApplicationDescription"}
-	i_BenefitApplicationId                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitApplicationId"}
-	i_BenefitApplicationIdentifier                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitApplicationIdentifier"}
-	i_BenefitApplicationIdentifierList            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitApplicationIdentifierList"}
-	i_BenefitApplicationName                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitApplicationName"}
-	i_BenefitApplicationStage                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitApplicationStage"}
-	iBenefitApplicationStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitApplicationStatus"}
-	i_BenefitApplicationSummaries                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitApplicationSummaries"}
-	iBenefitApplicationSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitApplicationSummary"}
-	i_BenefitId                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitId"}
-	i_BenefitIdentifiers                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitIdentifiers"}
-	i_BenefitIds                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitIds"}
-	iBenefitStatus                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitStatus"}
-	i_BenefitStatuses                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitStatuses"}
-	i_BenefitSummaries                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitSummaries"}
-	iBenefitSummary                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "BenefitSummary"}
-	i_CatalogName                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "CatalogName"}
-	iConflictException                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ConflictException"}
-	iConsumableDetails                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ConsumableDetails"}
-	iContact                                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Contact"}
-	i_ContactEmail                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ContactEmail"}
-	i_ContactFirstName                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ContactFirstName"}
-	i_ContactLastName                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ContactLastName"}
-	i_ContactPhone                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ContactPhone"}
-	i_Contacts                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Contacts"}
-	iCreditCode                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "CreditCode"}
-	i_CreditCodes                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "CreditCodes"}
-	iCreditDetails                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "CreditDetails"}
-	iCurrencyCode                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "CurrencyCode"}
-	iDisbursementDetails                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "DisbursementDetails"}
-	iFileDetail                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "FileDetail"}
-	i_FileDetails                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "FileDetails"}
-	iFileInput                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "FileInput"}
-	i_FileInputDetails                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "FileInputDetails"}
-	iFileType                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "FileType"}
-	i_FileURI                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "FileURI"}
-	iFulfillmentDetails                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "FulfillmentDetails"}
-	iFulfillmentType                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "FulfillmentType"}
-	i_FulfillmentTypes                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "FulfillmentTypes"}
-	iInternalServerException                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "InternalServerException"}
-	iIssuanceDetail                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "IssuanceDetail"}
-	iMonetaryValue                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "MonetaryValue"}
-	i_Program                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Program"}
-	i_Programs                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Programs"}
-	iResourceNotFoundException                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ResourceNotFoundException"}
-	iResourceType                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ResourceType"}
-	iServiceQuotaExceededException                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ServiceQuotaExceededException"}
-	i_Stages                                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Stages"}
-	i_Statuses                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Statuses"}
-	i_StatusReasonCode                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "StatusReasonCode"}
-	i_StatusReasonCodes                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "StatusReasonCodes"}
-	iTag                                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Tag"}
-	i_TaggableResourceArn                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "TaggableResourceArn"}
-	i_TagKey                                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "TagKey"}
-	i_TagKeyList                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "TagKeyList"}
-	i_Tags                                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Tags"}
-	i_TagValue                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "TagValue"}
-	iThrottlingException                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ThrottlingException"}
-	i_Timestamp                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "Timestamp"}
-	iValidationException                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ValidationException"}
-	iValidationExceptionErrorCode                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ValidationExceptionErrorCode"}
-	iValidationExceptionField                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ValidationExceptionReason"}
-	iAmendBenefitApplicationInput                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "AmendBenefitApplicationInput"}
-	iAmendBenefitApplicationOutput                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "AmendBenefitApplicationOutput"}
-	iAssociateBenefitApplicationResourceInput     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "AssociateBenefitApplicationResourceInput"}
-	iAssociateBenefitApplicationResourceOutput    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "AssociateBenefitApplicationResourceOutput"}
-	iCancelBenefitApplicationInput                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "CancelBenefitApplicationInput"}
-	iCancelBenefitApplicationOutput               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "CancelBenefitApplicationOutput"}
-	iCreateBenefitApplicationInput                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "CreateBenefitApplicationInput"}
-	iCreateBenefitApplicationOutput               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "CreateBenefitApplicationOutput"}
-	iDisassociateBenefitApplicationResourceInput  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "DisassociateBenefitApplicationResourceInput"}
-	iDisassociateBenefitApplicationResourceOutput = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "DisassociateBenefitApplicationResourceOutput"}
-	iGetBenefitAllocationInput                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "GetBenefitAllocationInput"}
-	iGetBenefitAllocationOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "GetBenefitAllocationOutput"}
-	iGetBenefitApplicationInput                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "GetBenefitApplicationInput"}
-	iGetBenefitApplicationOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "GetBenefitApplicationOutput"}
-	iGetBenefitInput                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "GetBenefitInput"}
-	iGetBenefitOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "GetBenefitOutput"}
-	iListBenefitAllocationsInput                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ListBenefitAllocationsInput"}
-	iListBenefitAllocationsOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ListBenefitAllocationsOutput"}
-	iListBenefitApplicationsInput                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ListBenefitApplicationsInput"}
-	iListBenefitApplicationsOutput                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ListBenefitApplicationsOutput"}
-	iListBenefitsInput                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ListBenefitsInput"}
-	iListBenefitsOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ListBenefitsOutput"}
-	iListTagsForResourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "ListTagsForResourceResponse"}
-	iRecallBenefitApplicationInput                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "RecallBenefitApplicationInput"}
-	iRecallBenefitApplicationOutput               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "RecallBenefitApplicationOutput"}
-	iSubmitBenefitApplicationInput                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "SubmitBenefitApplicationInput"}
-	iSubmitBenefitApplicationOutput               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "SubmitBenefitApplicationOutput"}
-	iTagResourceRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "TagResourceRequest"}
-	iTagResourceResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "TagResourceResponse"}
-	iUntagResourceRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "UntagResourceResponse"}
-	iUpdateBenefitApplicationInput                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "UpdateBenefitApplicationInput"}
-	iUpdateBenefitApplicationOutput               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralbenefits", Name: "UpdateBenefitApplicationOutput"}
-	pString                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pDocument                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
-	pInteger                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eP8ji,
+	e7DFs,
+	eQeyc,
+	eWRbS,
+	elCC2,
+	er5KX,
+	e6RkH,
+	eE7nO,
+	egnkP,
+	eadIZ,
+	eBRLp,
+	eM9Sf,
+	e9kzd,
+	egEsw,
+	eTF9d,
+	edZFM,
+	erXyJ,
+	eVzaq,
+	erhKV, exSnA,
+	eT5SX, epo7h,
+	eazQG, eNHc2, ebRzA,
+	e3jXY, eBDTv,
+	ec9eP,
+	euFst, ebMJf,
+	eYiFb, ei71A, eGIyY, ejNNU,
+	ep4PP, egtWZ,
+	eOwgy, e33l8, eIOXc,
+	eEOB5,
+	e7qmn,
+	eeVij,
+	elCh1,
+	e8pIh, eg2iF, eZpmp, eenz3,
+	exdG7, eXGtv,
+	e1Ilt, ebsBM,
+	e8T1o, eJ6Bk, eYTXj, e1t1o, eMxmq, e9AdH, e7Sw4, epxvL, emQBh, e9dmH, ePqMU, eExWb, eaA4P,
+	ek3sG,
+	e7BHi,
+	eEekD,
+	eSIjT, e8k7W,
+	eexPd,
+	eJJeK,
+	euqwe, eGhLy, ecg6i, emGC2, eNhgL, ejmJY, e9TkW,
+	eywEM, eKA9k,
+	eZxkz, eoDqr, eU4Wh, eCFDn, eThOY, eHU04, ewyfz, ewYNv, egvZv, eP6Nb, e5Da0, efZKs, eaBbF, eRvyE,
+	eJuTg,
+	eT4We, edUGZ,
+	elnXT, eXnAM,
+	eaxuB, ewifT, eOMKd,
+	eFDUn, eV0wL,
+	eQopU, eTi7W,
+	ezk2z, etTg3, eQreZ, eRIP2, eKG7G, eDOtR, eOMgi, ez6e1, eKu7I,
+	eolCF,
+	erXRE, eNc7w,
+	eE364, eLROW, ef4GJ, eh7sF, e9uUP,
+	ezwvF, e4sG1, esSBz, e095e, emOAo, eAE17,
+	eGRkB,
+	eawBU,
+	eWn6X,
+	eIhcz,
+	elM4s, eqyyD,
+	eAa8X, eiGCf, exGNC, evvUf, e5KYn, eixaS, e1kuo,
+	e6myu, eYem0,
+	eCQHI, eJX3S, endHg, et48Q,
+	eFV2L, em7y1, eGSRa, eD1Ct, eAibF, eJz2N, ecdbQ, e6Joo, eivVy, etnRE, epH1U, e2Zsz, e1DFe, eyX03, exgKT, edl2l, etEk6, ecUz9, ehny0, eLjbT, ey79F, eJhpo, eKxKx, e7WkB, enuIp, e8pkK, eNhrb, e62RC, eYoCm, eZahr, ePlGZ, e33dn, eETtW, eBGpj, eO2fs, ev8o4, eU8ql, e8j64, ewnff, eIoCH, e5Ut2, eqsg1, eVsm3, ecCnP, erwpZ, ebpaD, ebBw3, eWHvy, eU474, eGqQL, epWhT, eu9HJ, eve8Y, eTRS5, eeMWm, eK6To, eY0w4, e6EIi, eX5j1, esRBX, e0kIO, eU7Ei, eTWZ0, ekT3d, eXk64, esgkr, ev4jt, eWsxl, epA68, epSS7, eS0Dr, etslw, eFjaZ, eIQ7N, el6C3, evgRJ, ezdGO, eFVDH, emAMU, estR1, ethkz, eWxiH, eSHzn, eJ38d, eEY0K, eZUvR, eNxNZ, eSgwr, eVMOK, edBkR, eFRYk, e6CrK, exn0l, e1BSX, eOQq2, en6F8,
+	eR6Ko, eO448, ex5US,
+	evYcn, edqqt, e1wxS, eCftL, eFxIP, e5Dfo, eUiK6, eYP8N, ekL5V,
+	eoqdw, eTQjr,
+	e1gKb, ehT1t, eWMlR,
+	eifhi, eWqTb,
+	eZFQz, ef1XQ, enKxx, eexFP, eXZOh, eJQnj, eYNEP, eILLV, e1yrd, e6Rvx,
+	eX3iz,
+	ewnsD, edD13, eXpi6, eDjbC, eygu1,
+	e7mWi, eB7ne, ep0PJ, e3qN0,
+	e4uwx, esVpz,
+	ew1MU, evx6u,
+	eYEds, e2zaZ, eoKZm, e9PKK,
+	emqJR, eP54f, e5XMQ,
+	eeL38,
+	eIUUi, efsiQ,
+	evunP, eYgrR,
+	e7i0o, e81nq, evc3T,
+	e0a0b, eCqnO, eqrVz, eMaID, ee66I,
+	eKlEh, el4p7,
+	ebUUd, e3pIz,
+	eWNaZ,
+	eUcGY, eUxnU,
+	e40B7, etmIz, eevSQ,
+	evEEy,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, egBAt,
+	eH8rv,
+	eOkKV, emGb8,
+	enIVj,
+	eOfYK, ed9Ix, eD5fK, exS1L,
+	eSEsy, eG5xq, epj0v, eB79A, eKRXA, e8a6R, eqOPq, erAZ1, eSGBp, eAOuc, eaUdv,
+	eaupK, eOabi, eDjRF, eo1ke,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct, ehOBy,
+	en4rD, eMUy9, e0swp, eif0S, ev9ta, eNlnQ, ezomx,
+	ema9V,
+	e3vO7, ee53e, eupEk, e0eR8,
+	eLdxs, egmg4, epbWQ, eyKEP,
+	eog7j, e0RQH, e6eER, eF5qJ, e9XzS,
+	e0a2F,
+	e4zK7, ensFG, eNS9v, eu19G, eVCbc, eDbL3, eq4RP, eu00n, eC3hF, eNtlf, eIYdM, ewBzJ,
+	eCnY3, eC8yd, eEL4f, eW0fM,
+	e4eVG, esSd9, erdGp, eGu8V,
+	eOs47, eSJ3L, eWc8x, eQ5fG,
+	egEkd, e0WpK, e6hzK,
+	eF36I, eKkHL, eCsUK, eWxLy, ecBII, eUqJe, eyvnQ, e5QYB, e7E9R, ef0Pi, ebiE1, eqE08, ehfMK, eEFCD, eWxpX, eSclK, eRVpz,
+	eZcXe, e9uHW, eRAgg,
+	eEdvl, e8mnf, e8FUP, eTvxS, eVu7B, eXymN, eIt1v, eKZ5g, eoD7n, exRSD, ex857, eAQdK, elVMx, efFtI, eYFdN, eZNtn, eAVDq, ev3ub, eGPZ3, e729H, e7D8B,
+	eVIfJ, eo4gO, eVvyr,
+	esFui, eEjjV, e7JTf, ee11P, e5KRz, epEjE, eYkkA, epSZh, ekA0h, e1K92,
+	eCkSL, e4S57, eVBuv, ebP2r, emWVy, eCEDq, eNAXx, eH5fC,
+	e0BU5, eiN6B, ee1ps,
+	e9Ny0, eCLTB, eDXyX, eQrTw, eNhi4, e15Ow, eDIJt, eJHMw, efruU, eGvky, eWn3F,
+	e4Xhr, eLCXY, eCDk4,
+	e0rsP, e1IUc, ePzS0, eFDOz, efJmi, eo7CF, eYK8v,
+	erQf5, eBIqI, e3YeR,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	e5ij1, ePnJI, eZaNm, eFRbj, e1lfC,
+	eON2C,
+	eosQv, eD7xy, eTBrP,
+	ea20g,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eGgxA, eSffT, eqS6B, ee8dl, ewNUm, eHwao, eyZtT, e7yK0, evChq, ei3y7,
+	eYpzi, e7yhp, eTws0, eIBlh smithy.SchemaExtensions
+
+var iP8ji = n("AmendBenefitApplication")
+var i7DFs = n("AssociateBenefitApplicationResource")
+var iQeyc = n("CancelBenefitApplication")
+var iWRbS = n("CreateBenefitApplication")
+var ilCC2 = n("DisassociateBenefitApplicationResource")
+var ir5KX = n("GetBenefit")
+var i6RkH = n("GetBenefitAllocation")
+var iE7nO = n("GetBenefitApplication")
+var ignkP = n("ListBenefitAllocations")
+var iadIZ = n("ListBenefitApplications")
+var iBRLp = n("ListBenefits")
+var iM9Sf = n("ListTagsForResource")
+var i9kzd = n("RecallBenefitApplication")
+var igEsw = n("SubmitBenefitApplication")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var irXyJ = n("UpdateBenefitApplication")
+var iVzaq = n("PartnerCentralBenefitsService")
+var irhKV = n("AccessDeniedException")
+var iT5SX = n("AccessDetails")
+var iazQG = n("Amendment")
+var i3jXY = n("AmendmentList")
+var ic9eP = n("Arn")
+var iuFst = n("Arns")
+var iYiFb = n("AssociatedResource")
+var ip4PP = n("AssociatedResources")
+var iOwgy = n("Attributes")
+var iEOB5 = n("BenefitAllocationArn")
+var i7qmn = n("BenefitAllocationId")
+var ieVij = n("BenefitAllocationIdentifier")
+var ilCh1 = n("BenefitAllocationName")
+var i8pIh = n("BenefitAllocationStatus")
+var ixdG7 = n("BenefitAllocationStatusList")
+var i1Ilt = n("BenefitAllocationSummaries")
+var i8T1o = n("BenefitAllocationSummary")
+var ik3sG = n("BenefitApplicationDescription")
+var i7BHi = n("BenefitApplicationId")
+var iEekD = n("BenefitApplicationIdentifier")
+var iSIjT = n("BenefitApplicationIdentifierList")
+var iexPd = n("BenefitApplicationName")
+var iJJeK = n("BenefitApplicationStage")
+var iuqwe = n("BenefitApplicationStatus")
+var iywEM = n("BenefitApplicationSummaries")
+var iZxkz = n("BenefitApplicationSummary")
+var iJuTg = n("BenefitId")
+var iT4We = n("BenefitIdentifiers")
+var ilnXT = n("BenefitIds")
+var iaxuB = n("BenefitStatus")
+var iFDUn = n("BenefitStatuses")
+var iQopU = n("BenefitSummaries")
+var izk2z = n("BenefitSummary")
+var iolCF = n("CatalogName")
+var irXRE = n("ConflictException")
+var iE364 = n("ConsumableDetails")
+var izwvF = n("Contact")
+var iGRkB = n("ContactEmail")
+var iawBU = n("ContactFirstName")
+var iWn6X = n("ContactLastName")
+var iIhcz = n("ContactPhone")
+var ilM4s = n("Contacts")
+var iAa8X = n("CreditCode")
+var i6myu = n("CreditCodes")
+var iCQHI = n("CreditDetails")
+var iFV2L = n("CurrencyCode")
+var iR6Ko = n("DisbursementDetails")
+var ivYcn = n("FileDetail")
+var ioqdw = n("FileDetails")
+var i1gKb = n("FileInput")
+var iifhi = n("FileInputDetails")
+var iZFQz = n("FileType")
+var iX3iz = n("FileURI")
+var iwnsD = n("FulfillmentDetails")
+var i7mWi = n("FulfillmentType")
+var i4uwx = n("FulfillmentTypes")
+var iw1MU = n("InternalServerException")
+var iYEds = n("IssuanceDetail")
+var imqJR = n("MonetaryValue")
+var ieL38 = n("Program")
+var iIUUi = n("Programs")
+var ivunP = n("ResourceNotFoundException")
+var i7i0o = n("ResourceType")
+var i0a0b = n("ServiceQuotaExceededException")
+var iKlEh = n("Stages")
+var ibUUd = n("Statuses")
+var iWNaZ = n("StatusReasonCode")
+var iUcGY = n("StatusReasonCodes")
+var i40B7 = n("Tag")
+var ivEEy = n("TaggableResourceArn")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iOfYK = n("ValidationException")
+var iSEsy = n("ValidationExceptionErrorCode")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var in4rD = n("AmendBenefitApplicationInput")
+var ima9V = n("AmendBenefitApplicationOutput")
+var i3vO7 = n("AssociateBenefitApplicationResourceInput")
+var iLdxs = n("AssociateBenefitApplicationResourceOutput")
+var iog7j = n("CancelBenefitApplicationInput")
+var i0a2F = n("CancelBenefitApplicationOutput")
+var i4zK7 = n("CreateBenefitApplicationInput")
+var iCnY3 = n("CreateBenefitApplicationOutput")
+var i4eVG = n("DisassociateBenefitApplicationResourceInput")
+var iOs47 = n("DisassociateBenefitApplicationResourceOutput")
+var igEkd = n("GetBenefitAllocationInput")
+var iF36I = n("GetBenefitAllocationOutput")
+var iZcXe = n("GetBenefitApplicationInput")
+var iEdvl = n("GetBenefitApplicationOutput")
+var iVIfJ = n("GetBenefitInput")
+var isFui = n("GetBenefitOutput")
+var iCkSL = n("ListBenefitAllocationsInput")
+var i0BU5 = n("ListBenefitAllocationsOutput")
+var i9Ny0 = n("ListBenefitApplicationsInput")
+var i4Xhr = n("ListBenefitApplicationsOutput")
+var i0rsP = n("ListBenefitsInput")
+var irQf5 = n("ListBenefitsOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i5ij1 = n("RecallBenefitApplicationInput")
+var iON2C = n("RecallBenefitApplicationOutput")
+var iosQv = n("SubmitBenefitApplicationInput")
+var ia20g = n("SubmitBenefitApplicationOutput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iGgxA = n("UpdateBenefitApplicationInput")
+var iYpzi = n("UpdateBenefitApplicationOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pDocument = p("Document")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/AmendBenefitApplication",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/AssociateBenefitApplicationResource",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CancelBenefitApplication",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateBenefitApplication",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DisassociateBenefitApplicationResource",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetBenefit",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetBenefitAllocation",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetBenefitApplication",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListBenefitAllocations",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListBenefitApplications",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListBenefits",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListTagsForResource",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/RecallBenefitApplication",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/SubmitBenefitApplication",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/TagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UntagResource",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateBenefitApplication",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAccessDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDetails_Description}}
-var mAmendment = smithy.SchemaMembers{List: []*smithy.Schema{&sAmendment_FieldPath, &sAmendment_NewValue}}
-var m_AmendmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AmendmentList_member}}
-var m_Arns = smithy.SchemaMembers{List: []*smithy.Schema{&s_Arns_member}}
-var mAssociatedResource = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociatedResource_ResourceType, &sAssociatedResource_ResourceIdentifier, &sAssociatedResource_ResourceArn}}
-var m_AssociatedResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociatedResources_member}}
-var m_Attributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Attributes_key, &s_Attributes_value}}
-var mBenefitAllocationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sBenefitAllocationStatus_ACTIVE, &sBenefitAllocationStatus_INACTIVE, &sBenefitAllocationStatus_FULFILLED}}
-var m_BenefitAllocationStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BenefitAllocationStatusList_member}}
-var m_BenefitAllocationSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_BenefitAllocationSummaries_member}}
-var mBenefitAllocationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sBenefitAllocationSummary_Id, &sBenefitAllocationSummary_Catalog, &sBenefitAllocationSummary_Arn, &sBenefitAllocationSummary_Status, &sBenefitAllocationSummary_StatusReason, &sBenefitAllocationSummary_Name, &sBenefitAllocationSummary_BenefitId, &sBenefitAllocationSummary_BenefitApplicationId, &sBenefitAllocationSummary_FulfillmentTypes, &sBenefitAllocationSummary_CreatedAt, &sBenefitAllocationSummary_ExpiresAt, &sBenefitAllocationSummary_ApplicableBenefitIds}, Hash: &hBenefitAllocationSummary}
-var m_BenefitApplicationIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BenefitApplicationIdentifierList_member}}
-var mBenefitApplicationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sBenefitApplicationStatus_PENDING_SUBMISSION, &sBenefitApplicationStatus_IN_REVIEW, &sBenefitApplicationStatus_ACTION_REQUIRED, &sBenefitApplicationStatus_APPROVED, &sBenefitApplicationStatus_REJECTED, &sBenefitApplicationStatus_CANCELED}}
-var m_BenefitApplicationSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_BenefitApplicationSummaries_member}}
-var mBenefitApplicationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sBenefitApplicationSummary_Catalog, &sBenefitApplicationSummary_Name, &sBenefitApplicationSummary_Id, &sBenefitApplicationSummary_Arn, &sBenefitApplicationSummary_BenefitId, &sBenefitApplicationSummary_Programs, &sBenefitApplicationSummary_FulfillmentTypes, &sBenefitApplicationSummary_Status, &sBenefitApplicationSummary_Stage, &sBenefitApplicationSummary_CreatedAt, &sBenefitApplicationSummary_UpdatedAt, &sBenefitApplicationSummary_BenefitApplicationDetails, &sBenefitApplicationSummary_AssociatedResources}, Hash: &hBenefitApplicationSummary}
-var m_BenefitIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_BenefitIdentifiers_member}}
-var m_BenefitIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_BenefitIds_member}}
-var mBenefitStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sBenefitStatus_ACTIVE, &sBenefitStatus_INACTIVE}}
-var m_BenefitStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_BenefitStatuses_member}}
-var m_BenefitSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_BenefitSummaries_member}}
-var mBenefitSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sBenefitSummary_Id, &sBenefitSummary_Catalog, &sBenefitSummary_Arn, &sBenefitSummary_Name, &sBenefitSummary_Description, &sBenefitSummary_Programs, &sBenefitSummary_FulfillmentTypes, &sBenefitSummary_Status}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mConsumableDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sConsumableDetails_AllocatedAmount, &sConsumableDetails_RemainingAmount, &sConsumableDetails_UtilizedAmount, &sConsumableDetails_IssuanceDetails}}
-var mContact = smithy.SchemaMembers{List: []*smithy.Schema{&sContact_Email, &sContact_FirstName, &sContact_LastName, &sContact_BusinessTitle, &sContact_Phone}}
-var m_Contacts = smithy.SchemaMembers{List: []*smithy.Schema{&s_Contacts_member}}
-var mCreditCode = smithy.SchemaMembers{List: []*smithy.Schema{&sCreditCode_AwsAccountId, &sCreditCode_Value, &sCreditCode_AwsCreditCode, &sCreditCode_Status, &sCreditCode_IssuedAt, &sCreditCode_ExpiresAt}}
-var m_CreditCodes = smithy.SchemaMembers{List: []*smithy.Schema{&s_CreditCodes_member}}
-var mCreditDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCreditDetails_AllocatedAmount, &sCreditDetails_IssuedAmount, &sCreditDetails_Codes}}
-var mCurrencyCode = smithy.SchemaMembers{List: []*smithy.Schema{&sCurrencyCode_AED, &sCurrencyCode_AMD, &sCurrencyCode_ARS, &sCurrencyCode_AUD, &sCurrencyCode_AWG, &sCurrencyCode_AZN, &sCurrencyCode_BBD, &sCurrencyCode_BDT, &sCurrencyCode_BGN, &sCurrencyCode_BMD, &sCurrencyCode_BND, &sCurrencyCode_BOB, &sCurrencyCode_BRL, &sCurrencyCode_BSD, &sCurrencyCode_BYR, &sCurrencyCode_BZD, &sCurrencyCode_CAD, &sCurrencyCode_CHF, &sCurrencyCode_CLP, &sCurrencyCode_CNY, &sCurrencyCode_COP, &sCurrencyCode_CRC, &sCurrencyCode_CZK, &sCurrencyCode_DKK, &sCurrencyCode_DOP, &sCurrencyCode_EEK, &sCurrencyCode_EGP, &sCurrencyCode_EUR, &sCurrencyCode_GBP, &sCurrencyCode_GEL, &sCurrencyCode_GHS, &sCurrencyCode_GTQ, &sCurrencyCode_GYD, &sCurrencyCode_HKD, &sCurrencyCode_HNL, &sCurrencyCode_HRK, &sCurrencyCode_HTG, &sCurrencyCode_HUF, &sCurrencyCode_IDR, &sCurrencyCode_ILS, &sCurrencyCode_INR, &sCurrencyCode_ISK, &sCurrencyCode_JMD, &sCurrencyCode_JPY, &sCurrencyCode_KES, &sCurrencyCode_KHR, &sCurrencyCode_KRW, &sCurrencyCode_KYD, &sCurrencyCode_KZT, &sCurrencyCode_LBP, &sCurrencyCode_LKR, &sCurrencyCode_LTL, &sCurrencyCode_LVL, &sCurrencyCode_MAD, &sCurrencyCode_MNT, &sCurrencyCode_MOP, &sCurrencyCode_MUR, &sCurrencyCode_MVR, &sCurrencyCode_MXN, &sCurrencyCode_MYR, &sCurrencyCode_NAD, &sCurrencyCode_NGN, &sCurrencyCode_NIO, &sCurrencyCode_NOK, &sCurrencyCode_NZD, &sCurrencyCode_PAB, &sCurrencyCode_PEN, &sCurrencyCode_PHP, &sCurrencyCode_PKR, &sCurrencyCode_PLN, &sCurrencyCode_PYG, &sCurrencyCode_QAR, &sCurrencyCode_RON, &sCurrencyCode_RUB, &sCurrencyCode_SAR, &sCurrencyCode_SEK, &sCurrencyCode_SGD, &sCurrencyCode_SIT, &sCurrencyCode_SKK, &sCurrencyCode_THB, &sCurrencyCode_TND, &sCurrencyCode_TRY, &sCurrencyCode_TTD, &sCurrencyCode_TWD, &sCurrencyCode_TZS, &sCurrencyCode_UAH, &sCurrencyCode_USD, &sCurrencyCode_UYU, &sCurrencyCode_UZS, &sCurrencyCode_VND, &sCurrencyCode_XAF, &sCurrencyCode_XCD, &sCurrencyCode_XOF, &sCurrencyCode_XPF, &sCurrencyCode_ZAR}, Hash: &hCurrencyCode}
-var mDisbursementDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sDisbursementDetails_DisbursedAmount, &sDisbursementDetails_IssuanceDetails}}
-var mFileDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sFileDetail_FileURI, &sFileDetail_BusinessUseCase, &sFileDetail_FileName, &sFileDetail_FileStatus, &sFileDetail_FileStatusReason, &sFileDetail_FileType, &sFileDetail_CreatedBy, &sFileDetail_CreatedAt}}
-var m_FileDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileDetails_member}}
-var mFileInput = smithy.SchemaMembers{List: []*smithy.Schema{&sFileInput_FileURI, &sFileInput_BusinessUseCase}}
-var m_FileInputDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_FileInputDetails_member}}
-var mFileType = smithy.SchemaMembers{List: []*smithy.Schema{&sFileType_DOC, &sFileType_DOCX, &sFileType_XLSX, &sFileType_PPTX, &sFileType_PDF, &sFileType_PNG, &sFileType_JPG, &sFileType_SVG, &sFileType_CSV}, Hash: &hFileType}
-var mFulfillmentDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sFulfillmentDetails_DisbursementDetails, &sFulfillmentDetails_ConsumableDetails, &sFulfillmentDetails_CreditDetails, &sFulfillmentDetails_AccessDetails}}
-var mFulfillmentType = smithy.SchemaMembers{List: []*smithy.Schema{&sFulfillmentType_CREDITS, &sFulfillmentType_CASH, &sFulfillmentType_ACCESS}}
-var m_FulfillmentTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_FulfillmentTypes_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mIssuanceDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sIssuanceDetail_IssuanceId, &sIssuanceDetail_IssuanceAmount, &sIssuanceDetail_IssuedAt}}
-var mMonetaryValue = smithy.SchemaMembers{List: []*smithy.Schema{&sMonetaryValue_Amount, &sMonetaryValue_CurrencyCode}}
-var m_Programs = smithy.SchemaMembers{List: []*smithy.Schema{&s_Programs_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_OPPORTUNITY, &sResourceType_BENEFIT_ALLOCATION}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_ResourceId, &sServiceQuotaExceededException_ResourceType, &sServiceQuotaExceededException_QuotaCode}}
-var m_Stages = smithy.SchemaMembers{List: []*smithy.Schema{&s_Stages_member}}
-var m_Statuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_Statuses_member}}
-var m_StatusReasonCodes = smithy.SchemaMembers{List: []*smithy.Schema{&s_StatusReasonCodes_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason, &sValidationException_FieldList}}
-var mValidationExceptionErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionErrorCode_REQUIRED_FIELD_MISSING, &sValidationExceptionErrorCode_INVALID_ENUM_VALUE, &sValidationExceptionErrorCode_INVALID_STRING_FORMAT, &sValidationExceptionErrorCode_INVALID_VALUE, &sValidationExceptionErrorCode_NOT_ENOUGH_VALUES, &sValidationExceptionErrorCode_TOO_MANY_VALUES, &sValidationExceptionErrorCode_INVALID_RESOURCE_STATE, &sValidationExceptionErrorCode_DUPLICATE_KEY_VALUE, &sValidationExceptionErrorCode_VALUE_OUT_OF_RANGE, &sValidationExceptionErrorCode_ACTION_NOT_PERMITTED}, Hash: &hValidationExceptionErrorCode}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_Name, &sValidationExceptionField_Message, &sValidationExceptionField_Code}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER, &sValidationExceptionReason_BUSINESS_VALIDATION_FAILED}}
-var mAmendBenefitApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAmendBenefitApplicationInput_Catalog, &sAmendBenefitApplicationInput_ClientToken, &sAmendBenefitApplicationInput_Revision, &sAmendBenefitApplicationInput_Identifier, &sAmendBenefitApplicationInput_AmendmentReason, &sAmendBenefitApplicationInput_Amendments}}
-var mAssociateBenefitApplicationResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateBenefitApplicationResourceInput_Catalog, &sAssociateBenefitApplicationResourceInput_BenefitApplicationIdentifier, &sAssociateBenefitApplicationResourceInput_ResourceArn}}
-var mAssociateBenefitApplicationResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateBenefitApplicationResourceOutput_Id, &sAssociateBenefitApplicationResourceOutput_Arn, &sAssociateBenefitApplicationResourceOutput_Revision}}
-var mCancelBenefitApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelBenefitApplicationInput_Catalog, &sCancelBenefitApplicationInput_ClientToken, &sCancelBenefitApplicationInput_Identifier, &sCancelBenefitApplicationInput_Reason}}
-var mCreateBenefitApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBenefitApplicationInput_Catalog, &sCreateBenefitApplicationInput_ClientToken, &sCreateBenefitApplicationInput_Name, &sCreateBenefitApplicationInput_Description, &sCreateBenefitApplicationInput_BenefitIdentifier, &sCreateBenefitApplicationInput_FulfillmentTypes, &sCreateBenefitApplicationInput_BenefitApplicationDetails, &sCreateBenefitApplicationInput_Tags, &sCreateBenefitApplicationInput_AssociatedResources, &sCreateBenefitApplicationInput_PartnerContacts, &sCreateBenefitApplicationInput_FileDetails}, Hash: &hCreateBenefitApplicationInput}
-var mCreateBenefitApplicationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBenefitApplicationOutput_Id, &sCreateBenefitApplicationOutput_Arn, &sCreateBenefitApplicationOutput_Revision}}
-var mDisassociateBenefitApplicationResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateBenefitApplicationResourceInput_Catalog, &sDisassociateBenefitApplicationResourceInput_BenefitApplicationIdentifier, &sDisassociateBenefitApplicationResourceInput_ResourceArn}}
-var mDisassociateBenefitApplicationResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateBenefitApplicationResourceOutput_Id, &sDisassociateBenefitApplicationResourceOutput_Arn, &sDisassociateBenefitApplicationResourceOutput_Revision}}
-var mGetBenefitAllocationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBenefitAllocationInput_Catalog, &sGetBenefitAllocationInput_Identifier}}
-var mGetBenefitAllocationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBenefitAllocationOutput_Id, &sGetBenefitAllocationOutput_Catalog, &sGetBenefitAllocationOutput_Arn, &sGetBenefitAllocationOutput_Name, &sGetBenefitAllocationOutput_Description, &sGetBenefitAllocationOutput_Status, &sGetBenefitAllocationOutput_StatusReason, &sGetBenefitAllocationOutput_BenefitApplicationId, &sGetBenefitAllocationOutput_BenefitId, &sGetBenefitAllocationOutput_FulfillmentType, &sGetBenefitAllocationOutput_ApplicableBenefitIds, &sGetBenefitAllocationOutput_FulfillmentDetail, &sGetBenefitAllocationOutput_CreatedAt, &sGetBenefitAllocationOutput_UpdatedAt, &sGetBenefitAllocationOutput_StartsAt, &sGetBenefitAllocationOutput_ExpiresAt}, Hash: &hGetBenefitAllocationOutput}
-var mGetBenefitApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBenefitApplicationInput_Catalog, &sGetBenefitApplicationInput_Identifier}}
-var mGetBenefitApplicationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBenefitApplicationOutput_Id, &sGetBenefitApplicationOutput_Arn, &sGetBenefitApplicationOutput_Catalog, &sGetBenefitApplicationOutput_BenefitId, &sGetBenefitApplicationOutput_Name, &sGetBenefitApplicationOutput_Description, &sGetBenefitApplicationOutput_FulfillmentTypes, &sGetBenefitApplicationOutput_BenefitApplicationDetails, &sGetBenefitApplicationOutput_Programs, &sGetBenefitApplicationOutput_Status, &sGetBenefitApplicationOutput_Stage, &sGetBenefitApplicationOutput_StatusReason, &sGetBenefitApplicationOutput_StatusReasonCode, &sGetBenefitApplicationOutput_StatusReasonCodes, &sGetBenefitApplicationOutput_CreatedAt, &sGetBenefitApplicationOutput_UpdatedAt, &sGetBenefitApplicationOutput_Revision, &sGetBenefitApplicationOutput_AssociatedResources, &sGetBenefitApplicationOutput_PartnerContacts, &sGetBenefitApplicationOutput_FileDetails}, Hash: &hGetBenefitApplicationOutput}
-var mGetBenefitInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBenefitInput_Catalog, &sGetBenefitInput_Identifier}}
-var mGetBenefitOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBenefitOutput_Id, &sGetBenefitOutput_Catalog, &sGetBenefitOutput_Arn, &sGetBenefitOutput_Name, &sGetBenefitOutput_Description, &sGetBenefitOutput_Programs, &sGetBenefitOutput_FulfillmentTypes, &sGetBenefitOutput_BenefitRequestSchema, &sGetBenefitOutput_Status}, Hash: &hGetBenefitOutput}
-var mListBenefitAllocationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBenefitAllocationsInput_Catalog, &sListBenefitAllocationsInput_FulfillmentTypes, &sListBenefitAllocationsInput_BenefitIdentifiers, &sListBenefitAllocationsInput_BenefitApplicationIdentifiers, &sListBenefitAllocationsInput_Status, &sListBenefitAllocationsInput_MaxResults, &sListBenefitAllocationsInput_NextToken}}
-var mListBenefitAllocationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBenefitAllocationsOutput_BenefitAllocationSummaries, &sListBenefitAllocationsOutput_NextToken}}
-var mListBenefitApplicationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBenefitApplicationsInput_Catalog, &sListBenefitApplicationsInput_Programs, &sListBenefitApplicationsInput_FulfillmentTypes, &sListBenefitApplicationsInput_BenefitIdentifiers, &sListBenefitApplicationsInput_Status, &sListBenefitApplicationsInput_Stages, &sListBenefitApplicationsInput_AssociatedResources, &sListBenefitApplicationsInput_AssociatedResourceArns, &sListBenefitApplicationsInput_MaxResults, &sListBenefitApplicationsInput_NextToken}, Hash: &hListBenefitApplicationsInput}
-var mListBenefitApplicationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBenefitApplicationsOutput_BenefitApplicationSummaries, &sListBenefitApplicationsOutput_NextToken}}
-var mListBenefitsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBenefitsInput_Catalog, &sListBenefitsInput_Programs, &sListBenefitsInput_FulfillmentTypes, &sListBenefitsInput_Status, &sListBenefitsInput_MaxResults, &sListBenefitsInput_NextToken}}
-var mListBenefitsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListBenefitsOutput_BenefitSummaries, &sListBenefitsOutput_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mRecallBenefitApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRecallBenefitApplicationInput_Catalog, &sRecallBenefitApplicationInput_ClientToken, &sRecallBenefitApplicationInput_Identifier, &sRecallBenefitApplicationInput_Reason}}
-var mSubmitBenefitApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSubmitBenefitApplicationInput_Catalog, &sSubmitBenefitApplicationInput_Identifier}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateBenefitApplicationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBenefitApplicationInput_Catalog, &sUpdateBenefitApplicationInput_ClientToken, &sUpdateBenefitApplicationInput_Name, &sUpdateBenefitApplicationInput_Description, &sUpdateBenefitApplicationInput_Identifier, &sUpdateBenefitApplicationInput_Revision, &sUpdateBenefitApplicationInput_BenefitApplicationDetails, &sUpdateBenefitApplicationInput_PartnerContacts, &sUpdateBenefitApplicationInput_FileDetails}, Hash: &hUpdateBenefitApplicationInput}
-var mUpdateBenefitApplicationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBenefitApplicationOutput_Id, &sUpdateBenefitApplicationOutput_Arn, &sUpdateBenefitApplicationOutput_Revision}}
+var mrhKV = l(&sxSnA)
+var mT5SX = l(&spo7h)
+var mazQG = l(&sNHc2, &sbRzA)
+var m3jXY = l(&sBDTv)
+var muFst = l(&sbMJf)
+var mYiFb = l(&si71A, &sGIyY, &sjNNU)
+var mp4PP = l(&sgtWZ)
+var mOwgy = l(&s33l8, &sIOXc)
+var m8pIh = l(&sg2iF, &sZpmp, &senz3)
+var mxdG7 = l(&sXGtv)
+var m1Ilt = l(&sbsBM)
+var m8T1o = lh(&h8T1o, &sJ6Bk, &sYTXj, &s1t1o, &sMxmq, &s9AdH, &s7Sw4, &spxvL, &smQBh, &s9dmH, &sPqMU, &sExWb, &saA4P)
+var mSIjT = l(&s8k7W)
+var muqwe = l(&sGhLy, &scg6i, &smGC2, &sNhgL, &sjmJY, &s9TkW)
+var mywEM = l(&sKA9k)
+var mZxkz = lh(&hZxkz, &soDqr, &sU4Wh, &sCFDn, &sThOY, &sHU04, &swyfz, &swYNv, &sgvZv, &sP6Nb, &s5Da0, &sfZKs, &saBbF, &sRvyE)
+var mT4We = l(&sdUGZ)
+var mlnXT = l(&sXnAM)
+var maxuB = l(&swifT, &sOMKd)
+var mFDUn = l(&sV0wL)
+var mQopU = l(&sTi7W)
+var mzk2z = l(&stTg3, &sQreZ, &sRIP2, &sKG7G, &sDOtR, &sOMgi, &sz6e1, &sKu7I)
+var mrXRE = l(&sNc7w)
+var mE364 = l(&sLROW, &sf4GJ, &sh7sF, &s9uUP)
+var mzwvF = l(&s4sG1, &ssSBz, &s095e, &smOAo, &sAE17)
+var mlM4s = l(&sqyyD)
+var mAa8X = l(&siGCf, &sxGNC, &svvUf, &s5KYn, &sixaS, &s1kuo)
+var m6myu = l(&sYem0)
+var mCQHI = l(&sJX3S, &sndHg, &st48Q)
+var mFV2L = lh(&hFV2L, &sm7y1, &sGSRa, &sD1Ct, &sAibF, &sJz2N, &scdbQ, &s6Joo, &sivVy, &stnRE, &spH1U, &s2Zsz, &s1DFe, &syX03, &sxgKT, &sdl2l, &stEk6, &scUz9, &shny0, &sLjbT, &sy79F, &sJhpo, &sKxKx, &s7WkB, &snuIp, &s8pkK, &sNhrb, &s62RC, &sYoCm, &sZahr, &sPlGZ, &s33dn, &sETtW, &sBGpj, &sO2fs, &sv8o4, &sU8ql, &s8j64, &swnff, &sIoCH, &s5Ut2, &sqsg1, &sVsm3, &scCnP, &srwpZ, &sbpaD, &sbBw3, &sWHvy, &sU474, &sGqQL, &spWhT, &su9HJ, &sve8Y, &sTRS5, &seMWm, &sK6To, &sY0w4, &s6EIi, &sX5j1, &ssRBX, &s0kIO, &sU7Ei, &sTWZ0, &skT3d, &sXk64, &ssgkr, &sv4jt, &sWsxl, &spA68, &spSS7, &sS0Dr, &stslw, &sFjaZ, &sIQ7N, &sl6C3, &svgRJ, &szdGO, &sFVDH, &smAMU, &sstR1, &sthkz, &sWxiH, &sSHzn, &sJ38d, &sEY0K, &sZUvR, &sNxNZ, &sSgwr, &sVMOK, &sdBkR, &sFRYk, &s6CrK, &sxn0l, &s1BSX, &sOQq2, &sn6F8)
+var mR6Ko = l(&sO448, &sx5US)
+var mvYcn = l(&sdqqt, &s1wxS, &sCftL, &sFxIP, &s5Dfo, &sUiK6, &sYP8N, &skL5V)
+var moqdw = l(&sTQjr)
+var m1gKb = l(&shT1t, &sWMlR)
+var mifhi = l(&sWqTb)
+var mZFQz = lh(&hZFQz, &sf1XQ, &snKxx, &sexFP, &sXZOh, &sJQnj, &sYNEP, &sILLV, &s1yrd, &s6Rvx)
+var mwnsD = l(&sdD13, &sXpi6, &sDjbC, &sygu1)
+var m7mWi = l(&sB7ne, &sp0PJ, &s3qN0)
+var m4uwx = l(&ssVpz)
+var mw1MU = l(&svx6u)
+var mYEds = l(&s2zaZ, &soKZm, &s9PKK)
+var mmqJR = l(&sP54f, &s5XMQ)
+var mIUUi = l(&sfsiQ)
+var mvunP = l(&sYgrR)
+var m7i0o = l(&s81nq, &svc3T)
+var m0a0b = l(&sCqnO, &sqrVz, &sMaID, &se66I)
+var mKlEh = l(&sl4p7)
+var mbUUd = l(&s3pIz)
+var mUcGY = l(&sUxnU)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sgBAt)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix, &sD5fK, &sxS1L)
+var mSEsy = lh(&hSEsy, &sG5xq, &spj0v, &sB79A, &sKRXA, &s8a6R, &sqOPq, &srAZ1, &sSGBp, &sAOuc, &saUdv)
+var maupK = l(&sOabi, &sDjRF, &so1ke)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct, &shOBy)
+var mn4rD = l(&sMUy9, &s0swp, &sif0S, &sv9ta, &sNlnQ, &szomx)
+var m3vO7 = l(&se53e, &supEk, &s0eR8)
+var mLdxs = l(&sgmg4, &spbWQ, &syKEP)
+var mog7j = l(&s0RQH, &s6eER, &sF5qJ, &s9XzS)
+var m4zK7 = lh(&h4zK7, &snsFG, &sNS9v, &su19G, &sVCbc, &sDbL3, &sq4RP, &su00n, &sC3hF, &sNtlf, &sIYdM, &swBzJ)
+var mCnY3 = l(&sC8yd, &sEL4f, &sW0fM)
+var m4eVG = l(&ssSd9, &srdGp, &sGu8V)
+var mOs47 = l(&sSJ3L, &sWc8x, &sQ5fG)
+var mgEkd = l(&s0WpK, &s6hzK)
+var mF36I = lh(&hF36I, &sKkHL, &sCsUK, &sWxLy, &scBII, &sUqJe, &syvnQ, &s5QYB, &s7E9R, &sf0Pi, &sbiE1, &sqE08, &shfMK, &sEFCD, &sWxpX, &sSclK, &sRVpz)
+var mZcXe = l(&s9uHW, &sRAgg)
+var mEdvl = lh(&hEdvl, &s8mnf, &s8FUP, &sTvxS, &sVu7B, &sXymN, &sIt1v, &sKZ5g, &soD7n, &sxRSD, &sx857, &sAQdK, &slVMx, &sfFtI, &sYFdN, &sZNtn, &sAVDq, &sv3ub, &sGPZ3, &s729H, &s7D8B)
+var mVIfJ = l(&so4gO, &sVvyr)
+var msFui = lh(&hsFui, &sEjjV, &s7JTf, &se11P, &s5KRz, &spEjE, &sYkkA, &spSZh, &skA0h, &s1K92)
+var mCkSL = l(&s4S57, &sVBuv, &sbP2r, &smWVy, &sCEDq, &sNAXx, &sH5fC)
+var m0BU5 = l(&siN6B, &se1ps)
+var m9Ny0 = lh(&h9Ny0, &sCLTB, &sDXyX, &sQrTw, &sNhi4, &s15Ow, &sDIJt, &sJHMw, &sfruU, &sGvky, &sWn3F)
+var m4Xhr = l(&sLCXY, &sCDk4)
+var m0rsP = l(&s1IUc, &sPzS0, &sFDOz, &sfJmi, &so7CF, &sYK8v)
+var mrQf5 = l(&sBIqI, &s3YeR)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var m5ij1 = l(&sPnJI, &sZaNm, &sFRbj, &s1lfC)
+var mosQv = l(&sD7xy, &sTBrP)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mGgxA = lh(&hGgxA, &sSffT, &sqS6B, &se8dl, &swNUm, &sHwao, &syZtT, &s7yK0, &svChq, &si3y7)
+var mYpzi = l(&s7yhp, &sTws0, &sIBlh)
 
-var hBenefitAllocationSummary = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var h8T1o = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	6, 0, 0, 0, 0, 0, 0, 0, 0, 12, 7, 0, 10, 8, 11, 9, 3, 5, 0, 1, 2, 0, 0, 0,
 	4, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hBenefitApplicationSummary = smithy.MemberHash{Seed: 71, Slots: []uint16{
+var hZxkz = smithy.MemberHash{Seed: 71, Slots: []uint16{
 	0, 0, 0, 13, 0, 0, 0, 0, 4, 0, 12, 0, 0, 10, 0, 3, 0, 0, 11, 0, 9, 0, 6, 0,
 	1, 8, 5, 0, 7, 0, 0, 2,
 }}
-var hCurrencyCode = smithy.MemberHash{Seed: 22613, Slots: []uint16{
+var hFV2L = smithy.MemberHash{Seed: 22613, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 42, 20, 83, 56, 0, 0, 44, 0, 0, 0, 39, 0, 0, 35, 0, 0,
 	0, 0, 0, 8, 0, 0, 93, 0, 0, 0, 33, 0, 77, 74, 0, 0, 0, 0, 70, 0, 67, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 0, 0, 5, 0, 0, 90, 0, 88, 0, 0, 36, 0, 0, 26,
@@ -860,1228 +493,1228 @@ var hCurrencyCode = smithy.MemberHash{Seed: 22613, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63, 78, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 73,
 	0, 0, 0, 0, 40, 0, 80, 0,
 }}
-var hFileType = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hZFQz = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 9, 0, 7, 0, 4, 0, 0, 6, 0, 0, 0, 0, 0, 0, 1, 3, 5, 0, 8, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 2, 0,
 }}
-var hValidationExceptionErrorCode = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hSEsy = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	2, 8, 0, 3, 0, 0, 0, 6, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 5, 10,
 	0, 0, 9, 0, 0, 7, 0, 0,
 }}
-var hCreateBenefitApplicationInput = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var h4zK7 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 3, 5, 6, 9, 2, 0, 7, 0, 0, 0, 10, 0, 0, 11, 0, 0, 0, 4, 0,
 	0, 0, 0, 1, 0, 0, 0, 8,
 }}
-var hGetBenefitAllocationOutput = smithy.MemberHash{Seed: 185, Slots: []uint16{
+var hF36I = smithy.MemberHash{Seed: 185, Slots: []uint16{
 	8, 12, 6, 0, 10, 2, 0, 0, 16, 1, 15, 14, 0, 0, 4, 0, 0, 0, 11, 0, 7, 13, 0, 0,
 	5, 0, 0, 0, 9, 0, 0, 3,
 }}
-var hGetBenefitApplicationOutput = smithy.MemberHash{Seed: 70, Slots: []uint16{
+var hEdvl = smithy.MemberHash{Seed: 70, Slots: []uint16{
 	0, 0, 20, 0, 0, 0, 10, 0, 0, 2, 17, 0, 0, 0, 4, 14, 0, 18, 0, 3, 7, 13, 19, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 15, 6, 0, 0, 0, 0, 0, 16, 12, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 9, 0, 0, 0, 11, 0, 0, 1, 0, 5, 0, 0,
 }}
-var hGetBenefitOutput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hsFui = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	7, 6, 0, 0, 0, 0, 5, 0, 0, 2, 0, 0, 8, 1, 4, 0, 0, 0, 0, 0, 0, 0, 3, 0,
 	9, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hListBenefitApplicationsInput = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var h9Ny0 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 3, 7, 2, 0, 0, 4, 0, 5, 8, 0, 0, 0, 0, 9, 0, 0, 0,
 	0, 0, 0, 1, 10, 0, 6, 0,
 }}
-var hUpdateBenefitApplicationInput = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hGgxA = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 6, 0, 0, 1, 7, 0, 4, 0, 0, 0, 0, 5, 3, 8, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 9, 2, 0, 0, 0, 0,
 }}
 
-var sAmendBenefitApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmendBenefitApplication, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAmendBenefitApplication})
-var sAssociateBenefitApplicationResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateBenefitApplicationResource, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eAssociateBenefitApplicationResource})
-var sCancelBenefitApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelBenefitApplication, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCancelBenefitApplication})
-var sCreateBenefitApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBenefitApplication, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateBenefitApplication})
-var sDisassociateBenefitApplicationResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateBenefitApplicationResource, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateBenefitApplicationResource})
-var sGetBenefit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBenefit, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetBenefit})
-var sGetBenefitAllocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBenefitAllocation, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetBenefitAllocation})
-var sGetBenefitApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBenefitApplication, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetBenefitApplication})
-var sListBenefitAllocations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBenefitAllocations, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListBenefitAllocations})
-var sListBenefitApplications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBenefitApplications, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListBenefitApplications})
-var sListBenefits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBenefits, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListBenefits})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRecallBenefitApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecallBenefitApplication, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eRecallBenefitApplication})
-var sSubmitBenefitApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubmitBenefitApplication, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eSubmitBenefitApplication})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateBenefitApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBenefitApplication, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBenefitApplication})
-var s_PartnerCentralBenefitsService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartnerCentralBenefitsService, Type: smithy.ShapeTypeService, Ext: &e_PartnerCentralBenefitsService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAccessDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDetails, Members: &mAccessDetails, Type: smithy.ShapeTypeStructure, Ext: &eAccessDetails})
-var sAccessDetails_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDetails_Description})
-var sAmendment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmendment, Members: &mAmendment, Type: smithy.ShapeTypeStructure, Ext: &eAmendment})
-var sAmendment_FieldPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldPath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmendment_FieldPath})
-var sAmendment_NewValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmendment_NewValue})
-var s_AmendmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmendmentList, Members: &m_AmendmentList, Type: smithy.ShapeTypeList, Ext: &e_AmendmentList})
-var s_AmendmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAmendment, Members: &mAmendment, Type: smithy.ShapeTypeStructure, Ext: &e_AmendmentList_member})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_Arns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &e_Arns})
-var s_Arns_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arns_member})
-var sAssociatedResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociatedResource, Members: &mAssociatedResource, Type: smithy.ShapeTypeStructure, Ext: &eAssociatedResource})
-var sAssociatedResource_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eAssociatedResource_ResourceType})
-var sAssociatedResource_ResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssociatedResource_ResourceIdentifier})
-var sAssociatedResource_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAssociatedResource_ResourceArn})
-var s_AssociatedResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedResources, Members: &m_AssociatedResources, Type: smithy.ShapeTypeList, Ext: &e_AssociatedResources})
-var s_AssociatedResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssociatedResource, Members: &mAssociatedResource, Type: smithy.ShapeTypeStructure, Ext: &e_AssociatedResources_member})
-var s_Attributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &e_Attributes})
-var s_Attributes_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Attributes_key})
-var s_Attributes_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Attributes_value})
-var s_BenefitAllocationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitAllocationArn, Type: smithy.ShapeTypeString, Ext: &e_BenefitAllocationArn})
-var s_BenefitAllocationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitAllocationId, Type: smithy.ShapeTypeString, Ext: &e_BenefitAllocationId})
-var s_BenefitAllocationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitAllocationIdentifier, Type: smithy.ShapeTypeString, Ext: &e_BenefitAllocationIdentifier})
-var s_BenefitAllocationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitAllocationName, Type: smithy.ShapeTypeString, Ext: &e_BenefitAllocationName})
-var sBenefitAllocationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBenefitAllocationStatus, Members: &mBenefitAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eBenefitAllocationStatus})
-var sBenefitAllocationStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBenefitAllocationStatus_ACTIVE})
-var sBenefitAllocationStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBenefitAllocationStatus_INACTIVE})
-var sBenefitAllocationStatus_FULFILLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULFILLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBenefitAllocationStatus_FULFILLED})
-var s_BenefitAllocationStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitAllocationStatusList, Members: &m_BenefitAllocationStatusList, Type: smithy.ShapeTypeList, Ext: &e_BenefitAllocationStatusList})
-var s_BenefitAllocationStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBenefitAllocationStatus, Members: &mBenefitAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &e_BenefitAllocationStatusList_member})
-var s_BenefitAllocationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitAllocationSummaries, Members: &m_BenefitAllocationSummaries, Type: smithy.ShapeTypeList, Ext: &e_BenefitAllocationSummaries})
-var s_BenefitAllocationSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBenefitAllocationSummary, Members: &mBenefitAllocationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_BenefitAllocationSummaries_member})
-var sBenefitAllocationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBenefitAllocationSummary, Members: &mBenefitAllocationSummary, Type: smithy.ShapeTypeStructure, Ext: &eBenefitAllocationSummary})
-var sBenefitAllocationSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_BenefitAllocationId, Type: smithy.ShapeTypeString, Ext: &eBenefitAllocationSummary_Id})
-var sBenefitAllocationSummary_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eBenefitAllocationSummary_Catalog})
-var sBenefitAllocationSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBenefitAllocationSummary_Arn})
-var sBenefitAllocationSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iBenefitAllocationStatus, Members: &mBenefitAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eBenefitAllocationSummary_Status})
-var sBenefitAllocationSummary_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBenefitAllocationSummary_StatusReason})
-var sBenefitAllocationSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_BenefitAllocationName, Type: smithy.ShapeTypeString, Ext: &eBenefitAllocationSummary_Name})
-var sBenefitAllocationSummary_BenefitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitId", ID: &i_BenefitId, Type: smithy.ShapeTypeString, Ext: &eBenefitAllocationSummary_BenefitId})
-var sBenefitAllocationSummary_BenefitApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitApplicationId", ID: &i_BenefitApplicationId, Type: smithy.ShapeTypeString, Ext: &eBenefitAllocationSummary_BenefitApplicationId})
-var sBenefitAllocationSummary_FulfillmentTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FulfillmentTypes", ID: &i_FulfillmentTypes, Members: &m_FulfillmentTypes, Type: smithy.ShapeTypeList, Ext: &eBenefitAllocationSummary_FulfillmentTypes})
-var sBenefitAllocationSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eBenefitAllocationSummary_CreatedAt})
-var sBenefitAllocationSummary_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eBenefitAllocationSummary_ExpiresAt})
-var sBenefitAllocationSummary_ApplicableBenefitIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicableBenefitIds", ID: &i_BenefitIds, Members: &m_BenefitIds, Type: smithy.ShapeTypeList, Ext: &eBenefitAllocationSummary_ApplicableBenefitIds})
-var s_BenefitApplicationDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitApplicationDescription, Type: smithy.ShapeTypeString, Ext: &e_BenefitApplicationDescription})
-var s_BenefitApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitApplicationId, Type: smithy.ShapeTypeString, Ext: &e_BenefitApplicationId})
-var s_BenefitApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitApplicationIdentifier, Type: smithy.ShapeTypeString, Ext: &e_BenefitApplicationIdentifier})
-var s_BenefitApplicationIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitApplicationIdentifierList, Members: &m_BenefitApplicationIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_BenefitApplicationIdentifierList})
-var s_BenefitApplicationIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_BenefitApplicationIdentifier, Type: smithy.ShapeTypeString, Ext: &e_BenefitApplicationIdentifierList_member})
-var s_BenefitApplicationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitApplicationName, Type: smithy.ShapeTypeString, Ext: &e_BenefitApplicationName})
-var s_BenefitApplicationStage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitApplicationStage, Type: smithy.ShapeTypeString, Ext: &e_BenefitApplicationStage})
-var sBenefitApplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBenefitApplicationStatus, Members: &mBenefitApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eBenefitApplicationStatus})
-var sBenefitApplicationStatus_PENDING_SUBMISSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_SUBMISSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBenefitApplicationStatus_PENDING_SUBMISSION})
-var sBenefitApplicationStatus_IN_REVIEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_REVIEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBenefitApplicationStatus_IN_REVIEW})
-var sBenefitApplicationStatus_ACTION_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTION_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBenefitApplicationStatus_ACTION_REQUIRED})
-var sBenefitApplicationStatus_APPROVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPROVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBenefitApplicationStatus_APPROVED})
-var sBenefitApplicationStatus_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBenefitApplicationStatus_REJECTED})
-var sBenefitApplicationStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBenefitApplicationStatus_CANCELED})
-var s_BenefitApplicationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitApplicationSummaries, Members: &m_BenefitApplicationSummaries, Type: smithy.ShapeTypeList, Ext: &e_BenefitApplicationSummaries})
-var s_BenefitApplicationSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBenefitApplicationSummary, Members: &mBenefitApplicationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_BenefitApplicationSummaries_member})
-var sBenefitApplicationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBenefitApplicationSummary, Members: &mBenefitApplicationSummary, Type: smithy.ShapeTypeStructure, Ext: &eBenefitApplicationSummary})
-var sBenefitApplicationSummary_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eBenefitApplicationSummary_Catalog})
-var sBenefitApplicationSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_BenefitApplicationName, Type: smithy.ShapeTypeString, Ext: &eBenefitApplicationSummary_Name})
-var sBenefitApplicationSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_BenefitApplicationId, Type: smithy.ShapeTypeString, Ext: &eBenefitApplicationSummary_Id})
-var sBenefitApplicationSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBenefitApplicationSummary_Arn})
-var sBenefitApplicationSummary_BenefitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitId", ID: &i_BenefitId, Type: smithy.ShapeTypeString, Ext: &eBenefitApplicationSummary_BenefitId})
-var sBenefitApplicationSummary_Programs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Programs", ID: &i_Programs, Members: &m_Programs, Type: smithy.ShapeTypeList, Ext: &eBenefitApplicationSummary_Programs})
-var sBenefitApplicationSummary_FulfillmentTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FulfillmentTypes", ID: &i_FulfillmentTypes, Members: &m_FulfillmentTypes, Type: smithy.ShapeTypeList, Ext: &eBenefitApplicationSummary_FulfillmentTypes})
-var sBenefitApplicationSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iBenefitApplicationStatus, Members: &mBenefitApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eBenefitApplicationSummary_Status})
-var sBenefitApplicationSummary_Stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stage", ID: &i_BenefitApplicationStage, Type: smithy.ShapeTypeString, Ext: &eBenefitApplicationSummary_Stage})
-var sBenefitApplicationSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eBenefitApplicationSummary_CreatedAt})
-var sBenefitApplicationSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eBenefitApplicationSummary_UpdatedAt})
-var sBenefitApplicationSummary_BenefitApplicationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitApplicationDetails", ID: &i_Attributes, Members: &m_Attributes, Type: smithy.ShapeTypeMap, Ext: &eBenefitApplicationSummary_BenefitApplicationDetails})
-var sBenefitApplicationSummary_AssociatedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedResources", ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &eBenefitApplicationSummary_AssociatedResources})
-var s_BenefitId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitId, Type: smithy.ShapeTypeString, Ext: &e_BenefitId})
-var s_BenefitIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitIdentifiers, Members: &m_BenefitIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_BenefitIdentifiers})
-var s_BenefitIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_BenefitId, Type: smithy.ShapeTypeString, Ext: &e_BenefitIdentifiers_member})
-var s_BenefitIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitIds, Members: &m_BenefitIds, Type: smithy.ShapeTypeList, Ext: &e_BenefitIds})
-var s_BenefitIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_BenefitId, Type: smithy.ShapeTypeString, Ext: &e_BenefitIds_member})
-var sBenefitStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBenefitStatus, Members: &mBenefitStatus, Type: smithy.ShapeTypeEnum, Ext: &eBenefitStatus})
-var sBenefitStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBenefitStatus_ACTIVE})
-var sBenefitStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBenefitStatus_INACTIVE})
-var s_BenefitStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitStatuses, Members: &m_BenefitStatuses, Type: smithy.ShapeTypeList, Ext: &e_BenefitStatuses})
-var s_BenefitStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBenefitStatus, Members: &mBenefitStatus, Type: smithy.ShapeTypeEnum, Ext: &e_BenefitStatuses_member})
-var s_BenefitSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BenefitSummaries, Members: &m_BenefitSummaries, Type: smithy.ShapeTypeList, Ext: &e_BenefitSummaries})
-var s_BenefitSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBenefitSummary, Members: &mBenefitSummary, Type: smithy.ShapeTypeStructure, Ext: &e_BenefitSummaries_member})
-var sBenefitSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBenefitSummary, Members: &mBenefitSummary, Type: smithy.ShapeTypeStructure, Ext: &eBenefitSummary})
-var sBenefitSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBenefitSummary_Id})
-var sBenefitSummary_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eBenefitSummary_Catalog})
-var sBenefitSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBenefitSummary_Arn})
-var sBenefitSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBenefitSummary_Name})
-var sBenefitSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBenefitSummary_Description})
-var sBenefitSummary_Programs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Programs", ID: &i_Programs, Members: &m_Programs, Type: smithy.ShapeTypeList, Ext: &eBenefitSummary_Programs})
-var sBenefitSummary_FulfillmentTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FulfillmentTypes", ID: &i_FulfillmentTypes, Members: &m_FulfillmentTypes, Type: smithy.ShapeTypeList, Ext: &eBenefitSummary_FulfillmentTypes})
-var sBenefitSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iBenefitStatus, Members: &mBenefitStatus, Type: smithy.ShapeTypeEnum, Ext: &eBenefitSummary_Status})
-var s_CatalogName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &e_CatalogName})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConsumableDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConsumableDetails, Members: &mConsumableDetails, Type: smithy.ShapeTypeStructure, Ext: &eConsumableDetails})
-var sConsumableDetails_AllocatedAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllocatedAmount", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eConsumableDetails_AllocatedAmount})
-var sConsumableDetails_RemainingAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RemainingAmount", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eConsumableDetails_RemainingAmount})
-var sConsumableDetails_UtilizedAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UtilizedAmount", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eConsumableDetails_UtilizedAmount})
-var sConsumableDetails_IssuanceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuanceDetails", ID: &iIssuanceDetail, Members: &mIssuanceDetail, Type: smithy.ShapeTypeStructure, Ext: &eConsumableDetails_IssuanceDetails})
-var sContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContact, Members: &mContact, Type: smithy.ShapeTypeStructure, Ext: &eContact})
-var sContact_Email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Email", ID: &i_ContactEmail, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eContact_Email})
-var sContact_FirstName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FirstName", ID: &i_ContactFirstName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eContact_FirstName})
-var sContact_LastName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastName", ID: &i_ContactLastName, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eContact_LastName})
-var sContact_BusinessTitle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BusinessTitle", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContact_BusinessTitle})
-var sContact_Phone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Phone", ID: &i_ContactPhone, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eContact_Phone})
-var s_ContactEmail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactEmail, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_ContactEmail})
-var s_ContactFirstName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactFirstName, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_ContactFirstName})
-var s_ContactLastName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactLastName, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_ContactLastName})
-var s_ContactPhone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactPhone, Traits: &t21, Type: smithy.ShapeTypeString, Ext: &e_ContactPhone})
-var s_Contacts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Contacts, Members: &m_Contacts, Type: smithy.ShapeTypeList, Ext: &e_Contacts})
-var s_Contacts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContact, Members: &mContact, Type: smithy.ShapeTypeStructure, Ext: &e_Contacts_member})
-var sCreditCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreditCode, Members: &mCreditCode, Type: smithy.ShapeTypeStructure, Ext: &eCreditCode})
-var sCreditCode_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsAccountId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreditCode_AwsAccountId})
-var sCreditCode_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eCreditCode_Value})
-var sCreditCode_AwsCreditCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsCreditCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreditCode_AwsCreditCode})
-var sCreditCode_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iBenefitAllocationStatus, Members: &mBenefitAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreditCode_Status})
-var sCreditCode_IssuedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuedAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eCreditCode_IssuedAt})
-var sCreditCode_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eCreditCode_ExpiresAt})
-var s_CreditCodes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreditCodes, Members: &m_CreditCodes, Type: smithy.ShapeTypeList, Ext: &e_CreditCodes})
-var s_CreditCodes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCreditCode, Members: &mCreditCode, Type: smithy.ShapeTypeStructure, Ext: &e_CreditCodes_member})
-var sCreditDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreditDetails, Members: &mCreditDetails, Type: smithy.ShapeTypeStructure, Ext: &eCreditDetails})
-var sCreditDetails_AllocatedAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllocatedAmount", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eCreditDetails_AllocatedAmount})
-var sCreditDetails_IssuedAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuedAmount", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eCreditDetails_IssuedAmount})
-var sCreditDetails_Codes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Codes", ID: &i_CreditCodes, Members: &m_CreditCodes, Type: smithy.ShapeTypeList, Ext: &eCreditDetails_Codes})
-var sCurrencyCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCurrencyCode, Members: &mCurrencyCode, Type: smithy.ShapeTypeEnum, Ext: &eCurrencyCode})
-var sCurrencyCode_AED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_AED})
-var sCurrencyCode_AMD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_AMD})
-var sCurrencyCode_ARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_ARS})
-var sCurrencyCode_AUD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_AUD})
-var sCurrencyCode_AWG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_AWG})
-var sCurrencyCode_AZN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AZN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_AZN})
-var sCurrencyCode_BBD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BBD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_BBD})
-var sCurrencyCode_BDT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BDT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_BDT})
-var sCurrencyCode_BGN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BGN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_BGN})
-var sCurrencyCode_BMD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BMD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_BMD})
-var sCurrencyCode_BND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_BND})
-var sCurrencyCode_BOB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_BOB})
-var sCurrencyCode_BRL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BRL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_BRL})
-var sCurrencyCode_BSD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BSD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_BSD})
-var sCurrencyCode_BYR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_BYR})
-var sCurrencyCode_BZD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BZD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_BZD})
-var sCurrencyCode_CAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_CAD})
-var sCurrencyCode_CHF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_CHF})
-var sCurrencyCode_CLP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_CLP})
-var sCurrencyCode_CNY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CNY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_CNY})
-var sCurrencyCode_COP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_COP})
-var sCurrencyCode_CRC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_CRC})
-var sCurrencyCode_CZK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CZK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_CZK})
-var sCurrencyCode_DKK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DKK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_DKK})
-var sCurrencyCode_DOP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_DOP})
-var sCurrencyCode_EEK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EEK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_EEK})
-var sCurrencyCode_EGP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EGP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_EGP})
-var sCurrencyCode_EUR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EUR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_EUR})
-var sCurrencyCode_GBP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GBP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_GBP})
-var sCurrencyCode_GEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_GEL})
-var sCurrencyCode_GHS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GHS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_GHS})
-var sCurrencyCode_GTQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GTQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_GTQ})
-var sCurrencyCode_GYD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GYD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_GYD})
-var sCurrencyCode_HKD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HKD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_HKD})
-var sCurrencyCode_HNL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HNL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_HNL})
-var sCurrencyCode_HRK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HRK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_HRK})
-var sCurrencyCode_HTG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_HTG})
-var sCurrencyCode_HUF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HUF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_HUF})
-var sCurrencyCode_IDR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_IDR})
-var sCurrencyCode_ILS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ILS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_ILS})
-var sCurrencyCode_INR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_INR})
-var sCurrencyCode_ISK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_ISK})
-var sCurrencyCode_JMD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JMD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_JMD})
-var sCurrencyCode_JPY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JPY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_JPY})
-var sCurrencyCode_KES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_KES})
-var sCurrencyCode_KHR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KHR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_KHR})
-var sCurrencyCode_KRW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KRW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_KRW})
-var sCurrencyCode_KYD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KYD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_KYD})
-var sCurrencyCode_KZT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KZT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_KZT})
-var sCurrencyCode_LBP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LBP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_LBP})
-var sCurrencyCode_LKR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LKR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_LKR})
-var sCurrencyCode_LTL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LTL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_LTL})
-var sCurrencyCode_LVL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LVL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_LVL})
-var sCurrencyCode_MAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_MAD})
-var sCurrencyCode_MNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_MNT})
-var sCurrencyCode_MOP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MOP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_MOP})
-var sCurrencyCode_MUR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MUR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_MUR})
-var sCurrencyCode_MVR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MVR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_MVR})
-var sCurrencyCode_MXN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MXN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_MXN})
-var sCurrencyCode_MYR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MYR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_MYR})
-var sCurrencyCode_NAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_NAD})
-var sCurrencyCode_NGN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NGN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_NGN})
-var sCurrencyCode_NIO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NIO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_NIO})
-var sCurrencyCode_NOK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_NOK})
-var sCurrencyCode_NZD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NZD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_NZD})
-var sCurrencyCode_PAB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_PAB})
-var sCurrencyCode_PEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_PEN})
-var sCurrencyCode_PHP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_PHP})
-var sCurrencyCode_PKR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PKR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_PKR})
-var sCurrencyCode_PLN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PLN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_PLN})
-var sCurrencyCode_PYG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PYG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_PYG})
-var sCurrencyCode_QAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_QAR})
-var sCurrencyCode_RON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_RON})
-var sCurrencyCode_RUB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_RUB})
-var sCurrencyCode_SAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_SAR})
-var sCurrencyCode_SEK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_SEK})
-var sCurrencyCode_SGD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SGD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_SGD})
-var sCurrencyCode_SIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_SIT})
-var sCurrencyCode_SKK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SKK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_SKK})
-var sCurrencyCode_THB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_THB})
-var sCurrencyCode_TND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_TND})
-var sCurrencyCode_TRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_TRY})
-var sCurrencyCode_TTD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TTD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_TTD})
-var sCurrencyCode_TWD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TWD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_TWD})
-var sCurrencyCode_TZS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TZS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_TZS})
-var sCurrencyCode_UAH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UAH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_UAH})
-var sCurrencyCode_USD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_USD})
-var sCurrencyCode_UYU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UYU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_UYU})
-var sCurrencyCode_UZS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UZS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_UZS})
-var sCurrencyCode_VND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_VND})
-var sCurrencyCode_XAF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XAF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_XAF})
-var sCurrencyCode_XCD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XCD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_XCD})
-var sCurrencyCode_XOF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XOF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_XOF})
-var sCurrencyCode_XPF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XPF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_XPF})
-var sCurrencyCode_ZAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyCode_ZAR})
-var sDisbursementDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisbursementDetails, Members: &mDisbursementDetails, Type: smithy.ShapeTypeStructure, Ext: &eDisbursementDetails})
-var sDisbursementDetails_DisbursedAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisbursedAmount", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eDisbursementDetails_DisbursedAmount})
-var sDisbursementDetails_IssuanceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuanceDetails", ID: &iIssuanceDetail, Members: &mIssuanceDetail, Type: smithy.ShapeTypeStructure, Ext: &eDisbursementDetails_IssuanceDetails})
-var sFileDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileDetail, Members: &mFileDetail, Type: smithy.ShapeTypeStructure, Ext: &eFileDetail})
-var sFileDetail_FileURI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileURI", ID: &i_FileURI, Type: smithy.ShapeTypeString, Ext: &eFileDetail_FileURI})
-var sFileDetail_BusinessUseCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BusinessUseCase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFileDetail_BusinessUseCase})
-var sFileDetail_FileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFileDetail_FileName})
-var sFileDetail_FileStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileStatus", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFileDetail_FileStatus})
-var sFileDetail_FileStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileStatusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFileDetail_FileStatusReason})
-var sFileDetail_FileType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileType", ID: &iFileType, Members: &mFileType, Type: smithy.ShapeTypeEnum, Ext: &eFileDetail_FileType})
-var sFileDetail_CreatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFileDetail_CreatedBy})
-var sFileDetail_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eFileDetail_CreatedAt})
-var s_FileDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileDetails, Members: &m_FileDetails, Type: smithy.ShapeTypeList, Ext: &e_FileDetails})
-var s_FileDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFileDetail, Members: &mFileDetail, Type: smithy.ShapeTypeStructure, Ext: &e_FileDetails_member})
-var sFileInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileInput, Members: &mFileInput, Type: smithy.ShapeTypeStructure, Ext: &eFileInput})
-var sFileInput_FileURI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileURI", ID: &i_FileURI, Type: smithy.ShapeTypeString, Ext: &eFileInput_FileURI})
-var sFileInput_BusinessUseCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BusinessUseCase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFileInput_BusinessUseCase})
-var s_FileInputDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileInputDetails, Members: &m_FileInputDetails, Type: smithy.ShapeTypeList, Ext: &e_FileInputDetails})
-var s_FileInputDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFileInput, Members: &mFileInput, Type: smithy.ShapeTypeStructure, Ext: &e_FileInputDetails_member})
-var sFileType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileType, Members: &mFileType, Type: smithy.ShapeTypeEnum, Ext: &eFileType})
-var sFileType_DOC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileType_DOC})
-var sFileType_DOCX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileType_DOCX})
-var sFileType_XLSX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XLSX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileType_XLSX})
-var sFileType_PPTX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PPTX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileType_PPTX})
-var sFileType_PDF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PDF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileType_PDF})
-var sFileType_PNG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PNG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileType_PNG})
-var sFileType_JPG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JPG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileType_JPG})
-var sFileType_SVG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SVG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileType_SVG})
-var sFileType_CSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileType_CSV})
-var s_FileURI = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileURI, Type: smithy.ShapeTypeString, Ext: &e_FileURI})
-var sFulfillmentDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFulfillmentDetails, Members: &mFulfillmentDetails, Type: smithy.ShapeTypeUnion, Ext: &eFulfillmentDetails})
-var sFulfillmentDetails_DisbursementDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisbursementDetails", ID: &iDisbursementDetails, Members: &mDisbursementDetails, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentDetails_DisbursementDetails})
-var sFulfillmentDetails_ConsumableDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConsumableDetails", ID: &iConsumableDetails, Members: &mConsumableDetails, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentDetails_ConsumableDetails})
-var sFulfillmentDetails_CreditDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreditDetails", ID: &iCreditDetails, Members: &mCreditDetails, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentDetails_CreditDetails})
-var sFulfillmentDetails_AccessDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessDetails", ID: &iAccessDetails, Members: &mAccessDetails, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentDetails_AccessDetails})
-var sFulfillmentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFulfillmentType, Members: &mFulfillmentType, Type: smithy.ShapeTypeEnum, Ext: &eFulfillmentType})
-var sFulfillmentType_CREDITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentType_CREDITS})
-var sFulfillmentType_CASH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CASH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentType_CASH})
-var sFulfillmentType_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentType_ACCESS})
-var s_FulfillmentTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FulfillmentTypes, Members: &m_FulfillmentTypes, Type: smithy.ShapeTypeList, Ext: &e_FulfillmentTypes})
-var s_FulfillmentTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFulfillmentType, Members: &mFulfillmentType, Type: smithy.ShapeTypeEnum, Ext: &e_FulfillmentTypes_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sIssuanceDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIssuanceDetail, Members: &mIssuanceDetail, Type: smithy.ShapeTypeStructure, Ext: &eIssuanceDetail})
-var sIssuanceDetail_IssuanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuanceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eIssuanceDetail_IssuanceId})
-var sIssuanceDetail_IssuanceAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuanceAmount", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eIssuanceDetail_IssuanceAmount})
-var sIssuanceDetail_IssuedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuedAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eIssuanceDetail_IssuedAt})
-var sMonetaryValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eMonetaryValue})
-var sMonetaryValue_Amount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Amount", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMonetaryValue_Amount})
-var sMonetaryValue_CurrencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrencyCode", ID: &iCurrencyCode, Members: &mCurrencyCode, Type: smithy.ShapeTypeEnum, Ext: &eMonetaryValue_CurrencyCode})
-var s_Program = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Program, Type: smithy.ShapeTypeString, Ext: &e_Program})
-var s_Programs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Programs, Members: &m_Programs, Type: smithy.ShapeTypeList, Ext: &e_Programs})
-var s_Programs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Program, Type: smithy.ShapeTypeString, Ext: &e_Programs_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_OPPORTUNITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPPORTUNITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_OPPORTUNITY})
-var sResourceType_BENEFIT_ALLOCATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BENEFIT_ALLOCATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_BENEFIT_ALLOCATION})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceQuotaExceededException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceId})
-var sServiceQuotaExceededException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceType})
-var sServiceQuotaExceededException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_QuotaCode})
-var s_Stages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Stages, Members: &m_Stages, Type: smithy.ShapeTypeList, Ext: &e_Stages})
-var s_Stages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_BenefitApplicationStage, Type: smithy.ShapeTypeString, Ext: &e_Stages_member})
-var s_Statuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Statuses, Members: &m_Statuses, Type: smithy.ShapeTypeList, Ext: &e_Statuses})
-var s_Statuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBenefitApplicationStatus, Members: &mBenefitApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &e_Statuses_member})
-var s_StatusReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusReasonCode, Type: smithy.ShapeTypeString, Ext: &e_StatusReasonCode})
-var s_StatusReasonCodes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusReasonCodes, Members: &m_StatusReasonCodes, Type: smithy.ShapeTypeList, Ext: &e_StatusReasonCodes})
-var s_StatusReasonCodes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StatusReasonCode, Type: smithy.ShapeTypeString, Ext: &e_StatusReasonCodes_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TaggableResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &e_TaggableResourceArn})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &e_Tags})
-var s_Tags_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_Tags_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Traits: &t26, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
-var sValidationException_FieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_FieldList})
-var sValidationExceptionErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionErrorCode, Members: &mValidationExceptionErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionErrorCode})
-var sValidationExceptionErrorCode_REQUIRED_FIELD_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRED_FIELD_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_REQUIRED_FIELD_MISSING})
-var sValidationExceptionErrorCode_INVALID_ENUM_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ENUM_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_INVALID_ENUM_VALUE})
-var sValidationExceptionErrorCode_INVALID_STRING_FORMAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_STRING_FORMAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_INVALID_STRING_FORMAT})
-var sValidationExceptionErrorCode_INVALID_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_INVALID_VALUE})
-var sValidationExceptionErrorCode_NOT_ENOUGH_VALUES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_ENOUGH_VALUES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_NOT_ENOUGH_VALUES})
-var sValidationExceptionErrorCode_TOO_MANY_VALUES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOO_MANY_VALUES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_TOO_MANY_VALUES})
-var sValidationExceptionErrorCode_INVALID_RESOURCE_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_RESOURCE_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_INVALID_RESOURCE_STATE})
-var sValidationExceptionErrorCode_DUPLICATE_KEY_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUPLICATE_KEY_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_DUPLICATE_KEY_VALUE})
-var sValidationExceptionErrorCode_VALUE_OUT_OF_RANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALUE_OUT_OF_RANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_VALUE_OUT_OF_RANGE})
-var sValidationExceptionErrorCode_ACTION_NOT_PERMITTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTION_NOT_PERMITTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionErrorCode_ACTION_NOT_PERMITTED})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Name})
-var sValidationExceptionField_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Message})
-var sValidationExceptionField_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iValidationExceptionErrorCode, Members: &mValidationExceptionErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionField_Code})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sValidationExceptionReason_BUSINESS_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSINESS_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_BUSINESS_VALIDATION_FAILED})
-var sAmendBenefitApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmendBenefitApplicationInput, Members: &mAmendBenefitApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eAmendBenefitApplicationInput})
-var sAmendBenefitApplicationInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eAmendBenefitApplicationInput_Catalog})
-var sAmendBenefitApplicationInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmendBenefitApplicationInput_ClientToken})
-var sAmendBenefitApplicationInput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmendBenefitApplicationInput_Revision})
-var sAmendBenefitApplicationInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_BenefitApplicationIdentifier, Type: smithy.ShapeTypeString, Ext: &eAmendBenefitApplicationInput_Identifier})
-var sAmendBenefitApplicationInput_AmendmentReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmendmentReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAmendBenefitApplicationInput_AmendmentReason})
-var sAmendBenefitApplicationInput_Amendments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Amendments", ID: &i_AmendmentList, Members: &m_AmendmentList, Type: smithy.ShapeTypeList, Ext: &eAmendBenefitApplicationInput_Amendments})
-var sAmendBenefitApplicationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmendBenefitApplicationOutput, Type: smithy.ShapeTypeStructure, Ext: &eAmendBenefitApplicationOutput})
-var sAssociateBenefitApplicationResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateBenefitApplicationResourceInput, Members: &mAssociateBenefitApplicationResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateBenefitApplicationResourceInput})
-var sAssociateBenefitApplicationResourceInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eAssociateBenefitApplicationResourceInput_Catalog})
-var sAssociateBenefitApplicationResourceInput_BenefitApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitApplicationIdentifier", ID: &i_BenefitApplicationIdentifier, Type: smithy.ShapeTypeString, Ext: &eAssociateBenefitApplicationResourceInput_BenefitApplicationIdentifier})
-var sAssociateBenefitApplicationResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAssociateBenefitApplicationResourceInput_ResourceArn})
-var sAssociateBenefitApplicationResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateBenefitApplicationResourceOutput, Members: &mAssociateBenefitApplicationResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateBenefitApplicationResourceOutput})
-var sAssociateBenefitApplicationResourceOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_BenefitApplicationId, Type: smithy.ShapeTypeString, Ext: &eAssociateBenefitApplicationResourceOutput_Id})
-var sAssociateBenefitApplicationResourceOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssociateBenefitApplicationResourceOutput_Arn})
-var sAssociateBenefitApplicationResourceOutput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssociateBenefitApplicationResourceOutput_Revision})
-var sCancelBenefitApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelBenefitApplicationInput, Members: &mCancelBenefitApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eCancelBenefitApplicationInput})
-var sCancelBenefitApplicationInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eCancelBenefitApplicationInput_Catalog})
-var sCancelBenefitApplicationInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCancelBenefitApplicationInput_ClientToken})
-var sCancelBenefitApplicationInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_BenefitApplicationIdentifier, Type: smithy.ShapeTypeString, Ext: &eCancelBenefitApplicationInput_Identifier})
-var sCancelBenefitApplicationInput_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCancelBenefitApplicationInput_Reason})
-var sCancelBenefitApplicationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelBenefitApplicationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCancelBenefitApplicationOutput})
-var sCreateBenefitApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBenefitApplicationInput, Members: &mCreateBenefitApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBenefitApplicationInput})
-var sCreateBenefitApplicationInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eCreateBenefitApplicationInput_Catalog})
-var sCreateBenefitApplicationInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateBenefitApplicationInput_ClientToken})
-var sCreateBenefitApplicationInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_BenefitApplicationName, Type: smithy.ShapeTypeString, Ext: &eCreateBenefitApplicationInput_Name})
-var sCreateBenefitApplicationInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_BenefitApplicationDescription, Type: smithy.ShapeTypeString, Ext: &eCreateBenefitApplicationInput_Description})
-var sCreateBenefitApplicationInput_BenefitIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateBenefitApplicationInput_BenefitIdentifier})
-var sCreateBenefitApplicationInput_FulfillmentTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FulfillmentTypes", ID: &i_FulfillmentTypes, Members: &m_FulfillmentTypes, Type: smithy.ShapeTypeList, Ext: &eCreateBenefitApplicationInput_FulfillmentTypes})
-var sCreateBenefitApplicationInput_BenefitApplicationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitApplicationDetails", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eCreateBenefitApplicationInput_BenefitApplicationDetails})
-var sCreateBenefitApplicationInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eCreateBenefitApplicationInput_Tags})
-var sCreateBenefitApplicationInput_AssociatedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedResources", ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &eCreateBenefitApplicationInput_AssociatedResources})
-var sCreateBenefitApplicationInput_PartnerContacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartnerContacts", ID: &i_Contacts, Members: &m_Contacts, Type: smithy.ShapeTypeList, Ext: &eCreateBenefitApplicationInput_PartnerContacts})
-var sCreateBenefitApplicationInput_FileDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileDetails", ID: &i_FileInputDetails, Members: &m_FileInputDetails, Type: smithy.ShapeTypeList, Ext: &eCreateBenefitApplicationInput_FileDetails})
-var sCreateBenefitApplicationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBenefitApplicationOutput, Members: &mCreateBenefitApplicationOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateBenefitApplicationOutput})
-var sCreateBenefitApplicationOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_BenefitApplicationId, Type: smithy.ShapeTypeString, Ext: &eCreateBenefitApplicationOutput_Id})
-var sCreateBenefitApplicationOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateBenefitApplicationOutput_Arn})
-var sCreateBenefitApplicationOutput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateBenefitApplicationOutput_Revision})
-var sDisassociateBenefitApplicationResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateBenefitApplicationResourceInput, Members: &mDisassociateBenefitApplicationResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateBenefitApplicationResourceInput})
-var sDisassociateBenefitApplicationResourceInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eDisassociateBenefitApplicationResourceInput_Catalog})
-var sDisassociateBenefitApplicationResourceInput_BenefitApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitApplicationIdentifier", ID: &i_BenefitApplicationIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisassociateBenefitApplicationResourceInput_BenefitApplicationIdentifier})
-var sDisassociateBenefitApplicationResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDisassociateBenefitApplicationResourceInput_ResourceArn})
-var sDisassociateBenefitApplicationResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateBenefitApplicationResourceOutput, Members: &mDisassociateBenefitApplicationResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateBenefitApplicationResourceOutput})
-var sDisassociateBenefitApplicationResourceOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_BenefitApplicationId, Type: smithy.ShapeTypeString, Ext: &eDisassociateBenefitApplicationResourceOutput_Id})
-var sDisassociateBenefitApplicationResourceOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDisassociateBenefitApplicationResourceOutput_Arn})
-var sDisassociateBenefitApplicationResourceOutput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDisassociateBenefitApplicationResourceOutput_Revision})
-var sGetBenefitAllocationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBenefitAllocationInput, Members: &mGetBenefitAllocationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetBenefitAllocationInput})
-var sGetBenefitAllocationInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eGetBenefitAllocationInput_Catalog})
-var sGetBenefitAllocationInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_BenefitAllocationIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetBenefitAllocationInput_Identifier})
-var sGetBenefitAllocationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBenefitAllocationOutput, Members: &mGetBenefitAllocationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetBenefitAllocationOutput})
-var sGetBenefitAllocationOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_BenefitAllocationId, Type: smithy.ShapeTypeString, Ext: &eGetBenefitAllocationOutput_Id})
-var sGetBenefitAllocationOutput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eGetBenefitAllocationOutput_Catalog})
-var sGetBenefitAllocationOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_BenefitAllocationArn, Type: smithy.ShapeTypeString, Ext: &eGetBenefitAllocationOutput_Arn})
-var sGetBenefitAllocationOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBenefitAllocationOutput_Name})
-var sGetBenefitAllocationOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBenefitAllocationOutput_Description})
-var sGetBenefitAllocationOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iBenefitAllocationStatus, Members: &mBenefitAllocationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetBenefitAllocationOutput_Status})
-var sGetBenefitAllocationOutput_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBenefitAllocationOutput_StatusReason})
-var sGetBenefitAllocationOutput_BenefitApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitApplicationId", ID: &i_BenefitApplicationId, Type: smithy.ShapeTypeString, Ext: &eGetBenefitAllocationOutput_BenefitApplicationId})
-var sGetBenefitAllocationOutput_BenefitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitId", ID: &i_BenefitId, Type: smithy.ShapeTypeString, Ext: &eGetBenefitAllocationOutput_BenefitId})
-var sGetBenefitAllocationOutput_FulfillmentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FulfillmentType", ID: &iFulfillmentType, Members: &mFulfillmentType, Type: smithy.ShapeTypeEnum, Ext: &eGetBenefitAllocationOutput_FulfillmentType})
-var sGetBenefitAllocationOutput_ApplicableBenefitIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicableBenefitIds", ID: &i_BenefitIdentifiers, Members: &m_BenefitIdentifiers, Type: smithy.ShapeTypeList, Ext: &eGetBenefitAllocationOutput_ApplicableBenefitIds})
-var sGetBenefitAllocationOutput_FulfillmentDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FulfillmentDetail", ID: &iFulfillmentDetails, Members: &mFulfillmentDetails, Type: smithy.ShapeTypeUnion, Ext: &eGetBenefitAllocationOutput_FulfillmentDetail})
-var sGetBenefitAllocationOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBenefitAllocationOutput_CreatedAt})
-var sGetBenefitAllocationOutput_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBenefitAllocationOutput_UpdatedAt})
-var sGetBenefitAllocationOutput_StartsAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartsAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBenefitAllocationOutput_StartsAt})
-var sGetBenefitAllocationOutput_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBenefitAllocationOutput_ExpiresAt})
-var sGetBenefitApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBenefitApplicationInput, Members: &mGetBenefitApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetBenefitApplicationInput})
-var sGetBenefitApplicationInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eGetBenefitApplicationInput_Catalog})
-var sGetBenefitApplicationInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_BenefitApplicationIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetBenefitApplicationInput_Identifier})
-var sGetBenefitApplicationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBenefitApplicationOutput, Members: &mGetBenefitApplicationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetBenefitApplicationOutput})
-var sGetBenefitApplicationOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_BenefitApplicationId, Type: smithy.ShapeTypeString, Ext: &eGetBenefitApplicationOutput_Id})
-var sGetBenefitApplicationOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetBenefitApplicationOutput_Arn})
-var sGetBenefitApplicationOutput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eGetBenefitApplicationOutput_Catalog})
-var sGetBenefitApplicationOutput_BenefitId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitId", ID: &i_BenefitId, Type: smithy.ShapeTypeString, Ext: &eGetBenefitApplicationOutput_BenefitId})
-var sGetBenefitApplicationOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_BenefitApplicationName, Type: smithy.ShapeTypeString, Ext: &eGetBenefitApplicationOutput_Name})
-var sGetBenefitApplicationOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_BenefitApplicationDescription, Type: smithy.ShapeTypeString, Ext: &eGetBenefitApplicationOutput_Description})
-var sGetBenefitApplicationOutput_FulfillmentTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FulfillmentTypes", ID: &i_FulfillmentTypes, Members: &m_FulfillmentTypes, Type: smithy.ShapeTypeList, Ext: &eGetBenefitApplicationOutput_FulfillmentTypes})
-var sGetBenefitApplicationOutput_BenefitApplicationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitApplicationDetails", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eGetBenefitApplicationOutput_BenefitApplicationDetails})
-var sGetBenefitApplicationOutput_Programs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Programs", ID: &i_Programs, Members: &m_Programs, Type: smithy.ShapeTypeList, Ext: &eGetBenefitApplicationOutput_Programs})
-var sGetBenefitApplicationOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iBenefitApplicationStatus, Members: &mBenefitApplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetBenefitApplicationOutput_Status})
-var sGetBenefitApplicationOutput_Stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stage", ID: &i_BenefitApplicationStage, Type: smithy.ShapeTypeString, Ext: &eGetBenefitApplicationOutput_Stage})
-var sGetBenefitApplicationOutput_StatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBenefitApplicationOutput_StatusReason})
-var sGetBenefitApplicationOutput_StatusReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReasonCode", ID: &i_StatusReasonCode, Type: smithy.ShapeTypeString, Ext: &eGetBenefitApplicationOutput_StatusReasonCode})
-var sGetBenefitApplicationOutput_StatusReasonCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusReasonCodes", ID: &i_StatusReasonCodes, Members: &m_StatusReasonCodes, Type: smithy.ShapeTypeList, Ext: &eGetBenefitApplicationOutput_StatusReasonCodes})
-var sGetBenefitApplicationOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBenefitApplicationOutput_CreatedAt})
-var sGetBenefitApplicationOutput_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Traits: &t18, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBenefitApplicationOutput_UpdatedAt})
-var sGetBenefitApplicationOutput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBenefitApplicationOutput_Revision})
-var sGetBenefitApplicationOutput_AssociatedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedResources", ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &eGetBenefitApplicationOutput_AssociatedResources})
-var sGetBenefitApplicationOutput_PartnerContacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartnerContacts", ID: &i_Contacts, Members: &m_Contacts, Type: smithy.ShapeTypeList, Ext: &eGetBenefitApplicationOutput_PartnerContacts})
-var sGetBenefitApplicationOutput_FileDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileDetails", ID: &i_FileDetails, Members: &m_FileDetails, Type: smithy.ShapeTypeList, Ext: &eGetBenefitApplicationOutput_FileDetails})
-var sGetBenefitInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBenefitInput, Members: &mGetBenefitInput, Type: smithy.ShapeTypeStructure, Ext: &eGetBenefitInput})
-var sGetBenefitInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eGetBenefitInput_Catalog})
-var sGetBenefitInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBenefitInput_Identifier})
-var sGetBenefitOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBenefitOutput, Members: &mGetBenefitOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetBenefitOutput})
-var sGetBenefitOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBenefitOutput_Id})
-var sGetBenefitOutput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eGetBenefitOutput_Catalog})
-var sGetBenefitOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBenefitOutput_Arn})
-var sGetBenefitOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBenefitOutput_Name})
-var sGetBenefitOutput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetBenefitOutput_Description})
-var sGetBenefitOutput_Programs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Programs", ID: &i_Programs, Members: &m_Programs, Type: smithy.ShapeTypeList, Ext: &eGetBenefitOutput_Programs})
-var sGetBenefitOutput_FulfillmentTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FulfillmentTypes", ID: &i_FulfillmentTypes, Members: &m_FulfillmentTypes, Type: smithy.ShapeTypeList, Ext: &eGetBenefitOutput_FulfillmentTypes})
-var sGetBenefitOutput_BenefitRequestSchema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitRequestSchema", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eGetBenefitOutput_BenefitRequestSchema})
-var sGetBenefitOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iBenefitStatus, Members: &mBenefitStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetBenefitOutput_Status})
-var sListBenefitAllocationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBenefitAllocationsInput, Members: &mListBenefitAllocationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListBenefitAllocationsInput})
-var sListBenefitAllocationsInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eListBenefitAllocationsInput_Catalog})
-var sListBenefitAllocationsInput_FulfillmentTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FulfillmentTypes", ID: &i_FulfillmentTypes, Members: &m_FulfillmentTypes, Type: smithy.ShapeTypeList, Ext: &eListBenefitAllocationsInput_FulfillmentTypes})
-var sListBenefitAllocationsInput_BenefitIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitIdentifiers", ID: &i_BenefitIdentifiers, Members: &m_BenefitIdentifiers, Type: smithy.ShapeTypeList, Ext: &eListBenefitAllocationsInput_BenefitIdentifiers})
-var sListBenefitAllocationsInput_BenefitApplicationIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitApplicationIdentifiers", ID: &i_BenefitApplicationIdentifierList, Members: &m_BenefitApplicationIdentifierList, Type: smithy.ShapeTypeList, Ext: &eListBenefitAllocationsInput_BenefitApplicationIdentifiers})
-var sListBenefitAllocationsInput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_BenefitAllocationStatusList, Members: &m_BenefitAllocationStatusList, Type: smithy.ShapeTypeList, Ext: &eListBenefitAllocationsInput_Status})
-var sListBenefitAllocationsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListBenefitAllocationsInput_MaxResults})
-var sListBenefitAllocationsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListBenefitAllocationsInput_NextToken})
-var sListBenefitAllocationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBenefitAllocationsOutput, Members: &mListBenefitAllocationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListBenefitAllocationsOutput})
-var sListBenefitAllocationsOutput_BenefitAllocationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitAllocationSummaries", ID: &i_BenefitAllocationSummaries, Members: &m_BenefitAllocationSummaries, Type: smithy.ShapeTypeList, Ext: &eListBenefitAllocationsOutput_BenefitAllocationSummaries})
-var sListBenefitAllocationsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListBenefitAllocationsOutput_NextToken})
-var sListBenefitApplicationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBenefitApplicationsInput, Members: &mListBenefitApplicationsInput, Type: smithy.ShapeTypeStructure, Ext: &eListBenefitApplicationsInput})
-var sListBenefitApplicationsInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eListBenefitApplicationsInput_Catalog})
-var sListBenefitApplicationsInput_Programs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Programs", ID: &i_Programs, Members: &m_Programs, Type: smithy.ShapeTypeList, Ext: &eListBenefitApplicationsInput_Programs})
-var sListBenefitApplicationsInput_FulfillmentTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FulfillmentTypes", ID: &i_FulfillmentTypes, Members: &m_FulfillmentTypes, Type: smithy.ShapeTypeList, Ext: &eListBenefitApplicationsInput_FulfillmentTypes})
-var sListBenefitApplicationsInput_BenefitIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitIdentifiers", ID: &i_BenefitIdentifiers, Members: &m_BenefitIdentifiers, Type: smithy.ShapeTypeList, Ext: &eListBenefitApplicationsInput_BenefitIdentifiers})
-var sListBenefitApplicationsInput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_Statuses, Members: &m_Statuses, Type: smithy.ShapeTypeList, Ext: &eListBenefitApplicationsInput_Status})
-var sListBenefitApplicationsInput_Stages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Stages", ID: &i_Stages, Members: &m_Stages, Type: smithy.ShapeTypeList, Ext: &eListBenefitApplicationsInput_Stages})
-var sListBenefitApplicationsInput_AssociatedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedResources", ID: &i_AssociatedResources, Members: &m_AssociatedResources, Type: smithy.ShapeTypeList, Ext: &eListBenefitApplicationsInput_AssociatedResources})
-var sListBenefitApplicationsInput_AssociatedResourceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedResourceArns", ID: &i_Arns, Members: &m_Arns, Type: smithy.ShapeTypeList, Ext: &eListBenefitApplicationsInput_AssociatedResourceArns})
-var sListBenefitApplicationsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListBenefitApplicationsInput_MaxResults})
-var sListBenefitApplicationsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListBenefitApplicationsInput_NextToken})
-var sListBenefitApplicationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBenefitApplicationsOutput, Members: &mListBenefitApplicationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListBenefitApplicationsOutput})
-var sListBenefitApplicationsOutput_BenefitApplicationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitApplicationSummaries", ID: &i_BenefitApplicationSummaries, Members: &m_BenefitApplicationSummaries, Type: smithy.ShapeTypeList, Ext: &eListBenefitApplicationsOutput_BenefitApplicationSummaries})
-var sListBenefitApplicationsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListBenefitApplicationsOutput_NextToken})
-var sListBenefitsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBenefitsInput, Members: &mListBenefitsInput, Type: smithy.ShapeTypeStructure, Ext: &eListBenefitsInput})
-var sListBenefitsInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eListBenefitsInput_Catalog})
-var sListBenefitsInput_Programs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Programs", ID: &i_Programs, Members: &m_Programs, Type: smithy.ShapeTypeList, Ext: &eListBenefitsInput_Programs})
-var sListBenefitsInput_FulfillmentTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FulfillmentTypes", ID: &i_FulfillmentTypes, Members: &m_FulfillmentTypes, Type: smithy.ShapeTypeList, Ext: &eListBenefitsInput_FulfillmentTypes})
-var sListBenefitsInput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_BenefitStatuses, Members: &m_BenefitStatuses, Type: smithy.ShapeTypeList, Ext: &eListBenefitsInput_Status})
-var sListBenefitsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListBenefitsInput_MaxResults})
-var sListBenefitsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListBenefitsInput_NextToken})
-var sListBenefitsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBenefitsOutput, Members: &mListBenefitsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListBenefitsOutput})
-var sListBenefitsOutput_BenefitSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitSummaries", ID: &i_BenefitSummaries, Members: &m_BenefitSummaries, Type: smithy.ShapeTypeList, Ext: &eListBenefitsOutput_BenefitSummaries})
-var sListBenefitsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListBenefitsOutput_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sRecallBenefitApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecallBenefitApplicationInput, Members: &mRecallBenefitApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eRecallBenefitApplicationInput})
-var sRecallBenefitApplicationInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eRecallBenefitApplicationInput_Catalog})
-var sRecallBenefitApplicationInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecallBenefitApplicationInput_ClientToken})
-var sRecallBenefitApplicationInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_BenefitApplicationIdentifier, Type: smithy.ShapeTypeString, Ext: &eRecallBenefitApplicationInput_Identifier})
-var sRecallBenefitApplicationInput_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecallBenefitApplicationInput_Reason})
-var sRecallBenefitApplicationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecallBenefitApplicationOutput, Type: smithy.ShapeTypeStructure, Ext: &eRecallBenefitApplicationOutput})
-var sSubmitBenefitApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubmitBenefitApplicationInput, Members: &mSubmitBenefitApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eSubmitBenefitApplicationInput})
-var sSubmitBenefitApplicationInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eSubmitBenefitApplicationInput_Catalog})
-var sSubmitBenefitApplicationInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_BenefitApplicationIdentifier, Type: smithy.ShapeTypeString, Ext: &eSubmitBenefitApplicationInput_Identifier})
-var sSubmitBenefitApplicationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubmitBenefitApplicationOutput, Type: smithy.ShapeTypeStructure, Ext: &eSubmitBenefitApplicationOutput})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateBenefitApplicationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBenefitApplicationInput, Members: &mUpdateBenefitApplicationInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBenefitApplicationInput})
-var sUpdateBenefitApplicationInput_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &i_CatalogName, Type: smithy.ShapeTypeString, Ext: &eUpdateBenefitApplicationInput_Catalog})
-var sUpdateBenefitApplicationInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateBenefitApplicationInput_ClientToken})
-var sUpdateBenefitApplicationInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_BenefitApplicationName, Type: smithy.ShapeTypeString, Ext: &eUpdateBenefitApplicationInput_Name})
-var sUpdateBenefitApplicationInput_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_BenefitApplicationDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateBenefitApplicationInput_Description})
-var sUpdateBenefitApplicationInput_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_BenefitApplicationIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateBenefitApplicationInput_Identifier})
-var sUpdateBenefitApplicationInput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateBenefitApplicationInput_Revision})
-var sUpdateBenefitApplicationInput_BenefitApplicationDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BenefitApplicationDetails", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eUpdateBenefitApplicationInput_BenefitApplicationDetails})
-var sUpdateBenefitApplicationInput_PartnerContacts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartnerContacts", ID: &i_Contacts, Members: &m_Contacts, Type: smithy.ShapeTypeList, Ext: &eUpdateBenefitApplicationInput_PartnerContacts})
-var sUpdateBenefitApplicationInput_FileDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileDetails", ID: &i_FileInputDetails, Members: &m_FileInputDetails, Type: smithy.ShapeTypeList, Ext: &eUpdateBenefitApplicationInput_FileDetails})
-var sUpdateBenefitApplicationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBenefitApplicationOutput, Members: &mUpdateBenefitApplicationOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBenefitApplicationOutput})
-var sUpdateBenefitApplicationOutput_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_BenefitApplicationId, Type: smithy.ShapeTypeString, Ext: &eUpdateBenefitApplicationOutput_Id})
-var sUpdateBenefitApplicationOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateBenefitApplicationOutput_Arn})
-var sUpdateBenefitApplicationOutput_Revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Revision", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateBenefitApplicationOutput_Revision})
-
-var AmendBenefitApplication = &sAmendBenefitApplication
-
-var AssociateBenefitApplicationResource = &sAssociateBenefitApplicationResource
-
-var CancelBenefitApplication = &sCancelBenefitApplication
-
-var CreateBenefitApplication = &sCreateBenefitApplication
-
-var DisassociateBenefitApplicationResource = &sDisassociateBenefitApplicationResource
-
-var GetBenefit = &sGetBenefit
-
-var GetBenefitAllocation = &sGetBenefitAllocation
-
-var GetBenefitApplication = &sGetBenefitApplication
-
-var ListBenefitAllocations = &sListBenefitAllocations
-
-var ListBenefitApplications = &sListBenefitApplications
-
-var ListBenefits = &sListBenefits
-
-var ListTagsForResource = &sListTagsForResource
-
-var RecallBenefitApplication = &sRecallBenefitApplication
-
-var SubmitBenefitApplication = &sSubmitBenefitApplication
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateBenefitApplication = &sUpdateBenefitApplication
-
-var _PartnerCentralBenefitsService = &s_PartnerCentralBenefitsService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AccessDetails = &sAccessDetails
-var AccessDetails_Description = &sAccessDetails_Description
-
-var Amendment = &sAmendment
-var Amendment_FieldPath = &sAmendment_FieldPath
-var Amendment_NewValue = &sAmendment_NewValue
-
-var _AmendmentList = &s_AmendmentList
-var _AmendmentList_member = &s_AmendmentList_member
-
-var _Arn = &s_Arn
-
-var _Arns = &s_Arns
-var _Arns_member = &s_Arns_member
-
-var AssociatedResource = &sAssociatedResource
-var AssociatedResource_ResourceType = &sAssociatedResource_ResourceType
-var AssociatedResource_ResourceIdentifier = &sAssociatedResource_ResourceIdentifier
-var AssociatedResource_ResourceArn = &sAssociatedResource_ResourceArn
-
-var _AssociatedResources = &s_AssociatedResources
-var _AssociatedResources_member = &s_AssociatedResources_member
-
-var _Attributes = &s_Attributes
-var _Attributes_key = &s_Attributes_key
-var _Attributes_value = &s_Attributes_value
-
-var _BenefitAllocationArn = &s_BenefitAllocationArn
-
-var _BenefitAllocationId = &s_BenefitAllocationId
-
-var _BenefitAllocationIdentifier = &s_BenefitAllocationIdentifier
-
-var _BenefitAllocationName = &s_BenefitAllocationName
-
-var BenefitAllocationStatus = &sBenefitAllocationStatus
-var BenefitAllocationStatus_ACTIVE = &sBenefitAllocationStatus_ACTIVE
-var BenefitAllocationStatus_INACTIVE = &sBenefitAllocationStatus_INACTIVE
-var BenefitAllocationStatus_FULFILLED = &sBenefitAllocationStatus_FULFILLED
-
-var _BenefitAllocationStatusList = &s_BenefitAllocationStatusList
-var _BenefitAllocationStatusList_member = &s_BenefitAllocationStatusList_member
-
-var _BenefitAllocationSummaries = &s_BenefitAllocationSummaries
-var _BenefitAllocationSummaries_member = &s_BenefitAllocationSummaries_member
-
-var BenefitAllocationSummary = &sBenefitAllocationSummary
-var BenefitAllocationSummary_Id = &sBenefitAllocationSummary_Id
-var BenefitAllocationSummary_Catalog = &sBenefitAllocationSummary_Catalog
-var BenefitAllocationSummary_Arn = &sBenefitAllocationSummary_Arn
-var BenefitAllocationSummary_Status = &sBenefitAllocationSummary_Status
-var BenefitAllocationSummary_StatusReason = &sBenefitAllocationSummary_StatusReason
-var BenefitAllocationSummary_Name = &sBenefitAllocationSummary_Name
-var BenefitAllocationSummary_BenefitId = &sBenefitAllocationSummary_BenefitId
-var BenefitAllocationSummary_BenefitApplicationId = &sBenefitAllocationSummary_BenefitApplicationId
-var BenefitAllocationSummary_FulfillmentTypes = &sBenefitAllocationSummary_FulfillmentTypes
-var BenefitAllocationSummary_CreatedAt = &sBenefitAllocationSummary_CreatedAt
-var BenefitAllocationSummary_ExpiresAt = &sBenefitAllocationSummary_ExpiresAt
-var BenefitAllocationSummary_ApplicableBenefitIds = &sBenefitAllocationSummary_ApplicableBenefitIds
-
-var _BenefitApplicationDescription = &s_BenefitApplicationDescription
-
-var _BenefitApplicationId = &s_BenefitApplicationId
-
-var _BenefitApplicationIdentifier = &s_BenefitApplicationIdentifier
-
-var _BenefitApplicationIdentifierList = &s_BenefitApplicationIdentifierList
-var _BenefitApplicationIdentifierList_member = &s_BenefitApplicationIdentifierList_member
-
-var _BenefitApplicationName = &s_BenefitApplicationName
-
-var _BenefitApplicationStage = &s_BenefitApplicationStage
-
-var BenefitApplicationStatus = &sBenefitApplicationStatus
-var BenefitApplicationStatus_PENDING_SUBMISSION = &sBenefitApplicationStatus_PENDING_SUBMISSION
-var BenefitApplicationStatus_IN_REVIEW = &sBenefitApplicationStatus_IN_REVIEW
-var BenefitApplicationStatus_ACTION_REQUIRED = &sBenefitApplicationStatus_ACTION_REQUIRED
-var BenefitApplicationStatus_APPROVED = &sBenefitApplicationStatus_APPROVED
-var BenefitApplicationStatus_REJECTED = &sBenefitApplicationStatus_REJECTED
-var BenefitApplicationStatus_CANCELED = &sBenefitApplicationStatus_CANCELED
-
-var _BenefitApplicationSummaries = &s_BenefitApplicationSummaries
-var _BenefitApplicationSummaries_member = &s_BenefitApplicationSummaries_member
-
-var BenefitApplicationSummary = &sBenefitApplicationSummary
-var BenefitApplicationSummary_Catalog = &sBenefitApplicationSummary_Catalog
-var BenefitApplicationSummary_Name = &sBenefitApplicationSummary_Name
-var BenefitApplicationSummary_Id = &sBenefitApplicationSummary_Id
-var BenefitApplicationSummary_Arn = &sBenefitApplicationSummary_Arn
-var BenefitApplicationSummary_BenefitId = &sBenefitApplicationSummary_BenefitId
-var BenefitApplicationSummary_Programs = &sBenefitApplicationSummary_Programs
-var BenefitApplicationSummary_FulfillmentTypes = &sBenefitApplicationSummary_FulfillmentTypes
-var BenefitApplicationSummary_Status = &sBenefitApplicationSummary_Status
-var BenefitApplicationSummary_Stage = &sBenefitApplicationSummary_Stage
-var BenefitApplicationSummary_CreatedAt = &sBenefitApplicationSummary_CreatedAt
-var BenefitApplicationSummary_UpdatedAt = &sBenefitApplicationSummary_UpdatedAt
-var BenefitApplicationSummary_BenefitApplicationDetails = &sBenefitApplicationSummary_BenefitApplicationDetails
-var BenefitApplicationSummary_AssociatedResources = &sBenefitApplicationSummary_AssociatedResources
-
-var _BenefitId = &s_BenefitId
-
-var _BenefitIdentifiers = &s_BenefitIdentifiers
-var _BenefitIdentifiers_member = &s_BenefitIdentifiers_member
-
-var _BenefitIds = &s_BenefitIds
-var _BenefitIds_member = &s_BenefitIds_member
-
-var BenefitStatus = &sBenefitStatus
-var BenefitStatus_ACTIVE = &sBenefitStatus_ACTIVE
-var BenefitStatus_INACTIVE = &sBenefitStatus_INACTIVE
-
-var _BenefitStatuses = &s_BenefitStatuses
-var _BenefitStatuses_member = &s_BenefitStatuses_member
-
-var _BenefitSummaries = &s_BenefitSummaries
-var _BenefitSummaries_member = &s_BenefitSummaries_member
-
-var BenefitSummary = &sBenefitSummary
-var BenefitSummary_Id = &sBenefitSummary_Id
-var BenefitSummary_Catalog = &sBenefitSummary_Catalog
-var BenefitSummary_Arn = &sBenefitSummary_Arn
-var BenefitSummary_Name = &sBenefitSummary_Name
-var BenefitSummary_Description = &sBenefitSummary_Description
-var BenefitSummary_Programs = &sBenefitSummary_Programs
-var BenefitSummary_FulfillmentTypes = &sBenefitSummary_FulfillmentTypes
-var BenefitSummary_Status = &sBenefitSummary_Status
-
-var _CatalogName = &s_CatalogName
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var ConsumableDetails = &sConsumableDetails
-var ConsumableDetails_AllocatedAmount = &sConsumableDetails_AllocatedAmount
-var ConsumableDetails_RemainingAmount = &sConsumableDetails_RemainingAmount
-var ConsumableDetails_UtilizedAmount = &sConsumableDetails_UtilizedAmount
-var ConsumableDetails_IssuanceDetails = &sConsumableDetails_IssuanceDetails
-
-var Contact = &sContact
-var Contact_Email = &sContact_Email
-var Contact_FirstName = &sContact_FirstName
-var Contact_LastName = &sContact_LastName
-var Contact_BusinessTitle = &sContact_BusinessTitle
-var Contact_Phone = &sContact_Phone
-
-var _ContactEmail = &s_ContactEmail
-
-var _ContactFirstName = &s_ContactFirstName
-
-var _ContactLastName = &s_ContactLastName
-
-var _ContactPhone = &s_ContactPhone
-
-var _Contacts = &s_Contacts
-var _Contacts_member = &s_Contacts_member
-
-var CreditCode = &sCreditCode
-var CreditCode_AwsAccountId = &sCreditCode_AwsAccountId
-var CreditCode_Value = &sCreditCode_Value
-var CreditCode_AwsCreditCode = &sCreditCode_AwsCreditCode
-var CreditCode_Status = &sCreditCode_Status
-var CreditCode_IssuedAt = &sCreditCode_IssuedAt
-var CreditCode_ExpiresAt = &sCreditCode_ExpiresAt
-
-var _CreditCodes = &s_CreditCodes
-var _CreditCodes_member = &s_CreditCodes_member
-
-var CreditDetails = &sCreditDetails
-var CreditDetails_AllocatedAmount = &sCreditDetails_AllocatedAmount
-var CreditDetails_IssuedAmount = &sCreditDetails_IssuedAmount
-var CreditDetails_Codes = &sCreditDetails_Codes
-
-var CurrencyCode = &sCurrencyCode
-var CurrencyCode_AED = &sCurrencyCode_AED
-var CurrencyCode_AMD = &sCurrencyCode_AMD
-var CurrencyCode_ARS = &sCurrencyCode_ARS
-var CurrencyCode_AUD = &sCurrencyCode_AUD
-var CurrencyCode_AWG = &sCurrencyCode_AWG
-var CurrencyCode_AZN = &sCurrencyCode_AZN
-var CurrencyCode_BBD = &sCurrencyCode_BBD
-var CurrencyCode_BDT = &sCurrencyCode_BDT
-var CurrencyCode_BGN = &sCurrencyCode_BGN
-var CurrencyCode_BMD = &sCurrencyCode_BMD
-var CurrencyCode_BND = &sCurrencyCode_BND
-var CurrencyCode_BOB = &sCurrencyCode_BOB
-var CurrencyCode_BRL = &sCurrencyCode_BRL
-var CurrencyCode_BSD = &sCurrencyCode_BSD
-var CurrencyCode_BYR = &sCurrencyCode_BYR
-var CurrencyCode_BZD = &sCurrencyCode_BZD
-var CurrencyCode_CAD = &sCurrencyCode_CAD
-var CurrencyCode_CHF = &sCurrencyCode_CHF
-var CurrencyCode_CLP = &sCurrencyCode_CLP
-var CurrencyCode_CNY = &sCurrencyCode_CNY
-var CurrencyCode_COP = &sCurrencyCode_COP
-var CurrencyCode_CRC = &sCurrencyCode_CRC
-var CurrencyCode_CZK = &sCurrencyCode_CZK
-var CurrencyCode_DKK = &sCurrencyCode_DKK
-var CurrencyCode_DOP = &sCurrencyCode_DOP
-var CurrencyCode_EEK = &sCurrencyCode_EEK
-var CurrencyCode_EGP = &sCurrencyCode_EGP
-var CurrencyCode_EUR = &sCurrencyCode_EUR
-var CurrencyCode_GBP = &sCurrencyCode_GBP
-var CurrencyCode_GEL = &sCurrencyCode_GEL
-var CurrencyCode_GHS = &sCurrencyCode_GHS
-var CurrencyCode_GTQ = &sCurrencyCode_GTQ
-var CurrencyCode_GYD = &sCurrencyCode_GYD
-var CurrencyCode_HKD = &sCurrencyCode_HKD
-var CurrencyCode_HNL = &sCurrencyCode_HNL
-var CurrencyCode_HRK = &sCurrencyCode_HRK
-var CurrencyCode_HTG = &sCurrencyCode_HTG
-var CurrencyCode_HUF = &sCurrencyCode_HUF
-var CurrencyCode_IDR = &sCurrencyCode_IDR
-var CurrencyCode_ILS = &sCurrencyCode_ILS
-var CurrencyCode_INR = &sCurrencyCode_INR
-var CurrencyCode_ISK = &sCurrencyCode_ISK
-var CurrencyCode_JMD = &sCurrencyCode_JMD
-var CurrencyCode_JPY = &sCurrencyCode_JPY
-var CurrencyCode_KES = &sCurrencyCode_KES
-var CurrencyCode_KHR = &sCurrencyCode_KHR
-var CurrencyCode_KRW = &sCurrencyCode_KRW
-var CurrencyCode_KYD = &sCurrencyCode_KYD
-var CurrencyCode_KZT = &sCurrencyCode_KZT
-var CurrencyCode_LBP = &sCurrencyCode_LBP
-var CurrencyCode_LKR = &sCurrencyCode_LKR
-var CurrencyCode_LTL = &sCurrencyCode_LTL
-var CurrencyCode_LVL = &sCurrencyCode_LVL
-var CurrencyCode_MAD = &sCurrencyCode_MAD
-var CurrencyCode_MNT = &sCurrencyCode_MNT
-var CurrencyCode_MOP = &sCurrencyCode_MOP
-var CurrencyCode_MUR = &sCurrencyCode_MUR
-var CurrencyCode_MVR = &sCurrencyCode_MVR
-var CurrencyCode_MXN = &sCurrencyCode_MXN
-var CurrencyCode_MYR = &sCurrencyCode_MYR
-var CurrencyCode_NAD = &sCurrencyCode_NAD
-var CurrencyCode_NGN = &sCurrencyCode_NGN
-var CurrencyCode_NIO = &sCurrencyCode_NIO
-var CurrencyCode_NOK = &sCurrencyCode_NOK
-var CurrencyCode_NZD = &sCurrencyCode_NZD
-var CurrencyCode_PAB = &sCurrencyCode_PAB
-var CurrencyCode_PEN = &sCurrencyCode_PEN
-var CurrencyCode_PHP = &sCurrencyCode_PHP
-var CurrencyCode_PKR = &sCurrencyCode_PKR
-var CurrencyCode_PLN = &sCurrencyCode_PLN
-var CurrencyCode_PYG = &sCurrencyCode_PYG
-var CurrencyCode_QAR = &sCurrencyCode_QAR
-var CurrencyCode_RON = &sCurrencyCode_RON
-var CurrencyCode_RUB = &sCurrencyCode_RUB
-var CurrencyCode_SAR = &sCurrencyCode_SAR
-var CurrencyCode_SEK = &sCurrencyCode_SEK
-var CurrencyCode_SGD = &sCurrencyCode_SGD
-var CurrencyCode_SIT = &sCurrencyCode_SIT
-var CurrencyCode_SKK = &sCurrencyCode_SKK
-var CurrencyCode_THB = &sCurrencyCode_THB
-var CurrencyCode_TND = &sCurrencyCode_TND
-var CurrencyCode_TRY = &sCurrencyCode_TRY
-var CurrencyCode_TTD = &sCurrencyCode_TTD
-var CurrencyCode_TWD = &sCurrencyCode_TWD
-var CurrencyCode_TZS = &sCurrencyCode_TZS
-var CurrencyCode_UAH = &sCurrencyCode_UAH
-var CurrencyCode_USD = &sCurrencyCode_USD
-var CurrencyCode_UYU = &sCurrencyCode_UYU
-var CurrencyCode_UZS = &sCurrencyCode_UZS
-var CurrencyCode_VND = &sCurrencyCode_VND
-var CurrencyCode_XAF = &sCurrencyCode_XAF
-var CurrencyCode_XCD = &sCurrencyCode_XCD
-var CurrencyCode_XOF = &sCurrencyCode_XOF
-var CurrencyCode_XPF = &sCurrencyCode_XPF
-var CurrencyCode_ZAR = &sCurrencyCode_ZAR
-
-var DisbursementDetails = &sDisbursementDetails
-var DisbursementDetails_DisbursedAmount = &sDisbursementDetails_DisbursedAmount
-var DisbursementDetails_IssuanceDetails = &sDisbursementDetails_IssuanceDetails
-
-var FileDetail = &sFileDetail
-var FileDetail_FileURI = &sFileDetail_FileURI
-var FileDetail_BusinessUseCase = &sFileDetail_BusinessUseCase
-var FileDetail_FileName = &sFileDetail_FileName
-var FileDetail_FileStatus = &sFileDetail_FileStatus
-var FileDetail_FileStatusReason = &sFileDetail_FileStatusReason
-var FileDetail_FileType = &sFileDetail_FileType
-var FileDetail_CreatedBy = &sFileDetail_CreatedBy
-var FileDetail_CreatedAt = &sFileDetail_CreatedAt
-
-var _FileDetails = &s_FileDetails
-var _FileDetails_member = &s_FileDetails_member
-
-var FileInput = &sFileInput
-var FileInput_FileURI = &sFileInput_FileURI
-var FileInput_BusinessUseCase = &sFileInput_BusinessUseCase
-
-var _FileInputDetails = &s_FileInputDetails
-var _FileInputDetails_member = &s_FileInputDetails_member
-
-var FileType = &sFileType
-var FileType_DOC = &sFileType_DOC
-var FileType_DOCX = &sFileType_DOCX
-var FileType_XLSX = &sFileType_XLSX
-var FileType_PPTX = &sFileType_PPTX
-var FileType_PDF = &sFileType_PDF
-var FileType_PNG = &sFileType_PNG
-var FileType_JPG = &sFileType_JPG
-var FileType_SVG = &sFileType_SVG
-var FileType_CSV = &sFileType_CSV
-
-var _FileURI = &s_FileURI
-
-var FulfillmentDetails = &sFulfillmentDetails
-var FulfillmentDetails_DisbursementDetails = &sFulfillmentDetails_DisbursementDetails
-var FulfillmentDetails_ConsumableDetails = &sFulfillmentDetails_ConsumableDetails
-var FulfillmentDetails_CreditDetails = &sFulfillmentDetails_CreditDetails
-var FulfillmentDetails_AccessDetails = &sFulfillmentDetails_AccessDetails
-
-var FulfillmentType = &sFulfillmentType
-var FulfillmentType_CREDITS = &sFulfillmentType_CREDITS
-var FulfillmentType_CASH = &sFulfillmentType_CASH
-var FulfillmentType_ACCESS = &sFulfillmentType_ACCESS
-
-var _FulfillmentTypes = &s_FulfillmentTypes
-var _FulfillmentTypes_member = &s_FulfillmentTypes_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var IssuanceDetail = &sIssuanceDetail
-var IssuanceDetail_IssuanceId = &sIssuanceDetail_IssuanceId
-var IssuanceDetail_IssuanceAmount = &sIssuanceDetail_IssuanceAmount
-var IssuanceDetail_IssuedAt = &sIssuanceDetail_IssuedAt
-
-var MonetaryValue = &sMonetaryValue
-var MonetaryValue_Amount = &sMonetaryValue_Amount
-var MonetaryValue_CurrencyCode = &sMonetaryValue_CurrencyCode
-
-var _Program = &s_Program
-
-var _Programs = &s_Programs
-var _Programs_member = &s_Programs_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var ResourceType = &sResourceType
-var ResourceType_OPPORTUNITY = &sResourceType_OPPORTUNITY
-var ResourceType_BENEFIT_ALLOCATION = &sResourceType_BENEFIT_ALLOCATION
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-var ServiceQuotaExceededException_ResourceId = &sServiceQuotaExceededException_ResourceId
-var ServiceQuotaExceededException_ResourceType = &sServiceQuotaExceededException_ResourceType
-var ServiceQuotaExceededException_QuotaCode = &sServiceQuotaExceededException_QuotaCode
-
-var _Stages = &s_Stages
-var _Stages_member = &s_Stages_member
-
-var _Statuses = &s_Statuses
-var _Statuses_member = &s_Statuses_member
-
-var _StatusReasonCode = &s_StatusReasonCode
-
-var _StatusReasonCodes = &s_StatusReasonCodes
-var _StatusReasonCodes_member = &s_StatusReasonCodes_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TaggableResourceArn = &s_TaggableResourceArn
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_member = &s_Tags_member
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var _Timestamp = &s_Timestamp
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-var ValidationException_Reason = &sValidationException_Reason
-var ValidationException_FieldList = &sValidationException_FieldList
-
-var ValidationExceptionErrorCode = &sValidationExceptionErrorCode
-var ValidationExceptionErrorCode_REQUIRED_FIELD_MISSING = &sValidationExceptionErrorCode_REQUIRED_FIELD_MISSING
-var ValidationExceptionErrorCode_INVALID_ENUM_VALUE = &sValidationExceptionErrorCode_INVALID_ENUM_VALUE
-var ValidationExceptionErrorCode_INVALID_STRING_FORMAT = &sValidationExceptionErrorCode_INVALID_STRING_FORMAT
-var ValidationExceptionErrorCode_INVALID_VALUE = &sValidationExceptionErrorCode_INVALID_VALUE
-var ValidationExceptionErrorCode_NOT_ENOUGH_VALUES = &sValidationExceptionErrorCode_NOT_ENOUGH_VALUES
-var ValidationExceptionErrorCode_TOO_MANY_VALUES = &sValidationExceptionErrorCode_TOO_MANY_VALUES
-var ValidationExceptionErrorCode_INVALID_RESOURCE_STATE = &sValidationExceptionErrorCode_INVALID_RESOURCE_STATE
-var ValidationExceptionErrorCode_DUPLICATE_KEY_VALUE = &sValidationExceptionErrorCode_DUPLICATE_KEY_VALUE
-var ValidationExceptionErrorCode_VALUE_OUT_OF_RANGE = &sValidationExceptionErrorCode_VALUE_OUT_OF_RANGE
-var ValidationExceptionErrorCode_ACTION_NOT_PERMITTED = &sValidationExceptionErrorCode_ACTION_NOT_PERMITTED
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_Name = &sValidationExceptionField_Name
-var ValidationExceptionField_Message = &sValidationExceptionField_Message
-var ValidationExceptionField_Code = &sValidationExceptionField_Code
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-var ValidationExceptionReason_BUSINESS_VALIDATION_FAILED = &sValidationExceptionReason_BUSINESS_VALIDATION_FAILED
-
-var AmendBenefitApplicationInput = &sAmendBenefitApplicationInput
-var AmendBenefitApplicationInput_Catalog = &sAmendBenefitApplicationInput_Catalog
-var AmendBenefitApplicationInput_ClientToken = &sAmendBenefitApplicationInput_ClientToken
-var AmendBenefitApplicationInput_Revision = &sAmendBenefitApplicationInput_Revision
-var AmendBenefitApplicationInput_Identifier = &sAmendBenefitApplicationInput_Identifier
-var AmendBenefitApplicationInput_AmendmentReason = &sAmendBenefitApplicationInput_AmendmentReason
-var AmendBenefitApplicationInput_Amendments = &sAmendBenefitApplicationInput_Amendments
-
-var AmendBenefitApplicationOutput = &sAmendBenefitApplicationOutput
-
-var AssociateBenefitApplicationResourceInput = &sAssociateBenefitApplicationResourceInput
-var AssociateBenefitApplicationResourceInput_Catalog = &sAssociateBenefitApplicationResourceInput_Catalog
-var AssociateBenefitApplicationResourceInput_BenefitApplicationIdentifier = &sAssociateBenefitApplicationResourceInput_BenefitApplicationIdentifier
-var AssociateBenefitApplicationResourceInput_ResourceArn = &sAssociateBenefitApplicationResourceInput_ResourceArn
-
-var AssociateBenefitApplicationResourceOutput = &sAssociateBenefitApplicationResourceOutput
-var AssociateBenefitApplicationResourceOutput_Id = &sAssociateBenefitApplicationResourceOutput_Id
-var AssociateBenefitApplicationResourceOutput_Arn = &sAssociateBenefitApplicationResourceOutput_Arn
-var AssociateBenefitApplicationResourceOutput_Revision = &sAssociateBenefitApplicationResourceOutput_Revision
-
-var CancelBenefitApplicationInput = &sCancelBenefitApplicationInput
-var CancelBenefitApplicationInput_Catalog = &sCancelBenefitApplicationInput_Catalog
-var CancelBenefitApplicationInput_ClientToken = &sCancelBenefitApplicationInput_ClientToken
-var CancelBenefitApplicationInput_Identifier = &sCancelBenefitApplicationInput_Identifier
-var CancelBenefitApplicationInput_Reason = &sCancelBenefitApplicationInput_Reason
-
-var CancelBenefitApplicationOutput = &sCancelBenefitApplicationOutput
-
-var CreateBenefitApplicationInput = &sCreateBenefitApplicationInput
-var CreateBenefitApplicationInput_Catalog = &sCreateBenefitApplicationInput_Catalog
-var CreateBenefitApplicationInput_ClientToken = &sCreateBenefitApplicationInput_ClientToken
-var CreateBenefitApplicationInput_Name = &sCreateBenefitApplicationInput_Name
-var CreateBenefitApplicationInput_Description = &sCreateBenefitApplicationInput_Description
-var CreateBenefitApplicationInput_BenefitIdentifier = &sCreateBenefitApplicationInput_BenefitIdentifier
-var CreateBenefitApplicationInput_FulfillmentTypes = &sCreateBenefitApplicationInput_FulfillmentTypes
-var CreateBenefitApplicationInput_BenefitApplicationDetails = &sCreateBenefitApplicationInput_BenefitApplicationDetails
-var CreateBenefitApplicationInput_Tags = &sCreateBenefitApplicationInput_Tags
-var CreateBenefitApplicationInput_AssociatedResources = &sCreateBenefitApplicationInput_AssociatedResources
-var CreateBenefitApplicationInput_PartnerContacts = &sCreateBenefitApplicationInput_PartnerContacts
-var CreateBenefitApplicationInput_FileDetails = &sCreateBenefitApplicationInput_FileDetails
-
-var CreateBenefitApplicationOutput = &sCreateBenefitApplicationOutput
-var CreateBenefitApplicationOutput_Id = &sCreateBenefitApplicationOutput_Id
-var CreateBenefitApplicationOutput_Arn = &sCreateBenefitApplicationOutput_Arn
-var CreateBenefitApplicationOutput_Revision = &sCreateBenefitApplicationOutput_Revision
-
-var DisassociateBenefitApplicationResourceInput = &sDisassociateBenefitApplicationResourceInput
-var DisassociateBenefitApplicationResourceInput_Catalog = &sDisassociateBenefitApplicationResourceInput_Catalog
-var DisassociateBenefitApplicationResourceInput_BenefitApplicationIdentifier = &sDisassociateBenefitApplicationResourceInput_BenefitApplicationIdentifier
-var DisassociateBenefitApplicationResourceInput_ResourceArn = &sDisassociateBenefitApplicationResourceInput_ResourceArn
-
-var DisassociateBenefitApplicationResourceOutput = &sDisassociateBenefitApplicationResourceOutput
-var DisassociateBenefitApplicationResourceOutput_Id = &sDisassociateBenefitApplicationResourceOutput_Id
-var DisassociateBenefitApplicationResourceOutput_Arn = &sDisassociateBenefitApplicationResourceOutput_Arn
-var DisassociateBenefitApplicationResourceOutput_Revision = &sDisassociateBenefitApplicationResourceOutput_Revision
-
-var GetBenefitAllocationInput = &sGetBenefitAllocationInput
-var GetBenefitAllocationInput_Catalog = &sGetBenefitAllocationInput_Catalog
-var GetBenefitAllocationInput_Identifier = &sGetBenefitAllocationInput_Identifier
-
-var GetBenefitAllocationOutput = &sGetBenefitAllocationOutput
-var GetBenefitAllocationOutput_Id = &sGetBenefitAllocationOutput_Id
-var GetBenefitAllocationOutput_Catalog = &sGetBenefitAllocationOutput_Catalog
-var GetBenefitAllocationOutput_Arn = &sGetBenefitAllocationOutput_Arn
-var GetBenefitAllocationOutput_Name = &sGetBenefitAllocationOutput_Name
-var GetBenefitAllocationOutput_Description = &sGetBenefitAllocationOutput_Description
-var GetBenefitAllocationOutput_Status = &sGetBenefitAllocationOutput_Status
-var GetBenefitAllocationOutput_StatusReason = &sGetBenefitAllocationOutput_StatusReason
-var GetBenefitAllocationOutput_BenefitApplicationId = &sGetBenefitAllocationOutput_BenefitApplicationId
-var GetBenefitAllocationOutput_BenefitId = &sGetBenefitAllocationOutput_BenefitId
-var GetBenefitAllocationOutput_FulfillmentType = &sGetBenefitAllocationOutput_FulfillmentType
-var GetBenefitAllocationOutput_ApplicableBenefitIds = &sGetBenefitAllocationOutput_ApplicableBenefitIds
-var GetBenefitAllocationOutput_FulfillmentDetail = &sGetBenefitAllocationOutput_FulfillmentDetail
-var GetBenefitAllocationOutput_CreatedAt = &sGetBenefitAllocationOutput_CreatedAt
-var GetBenefitAllocationOutput_UpdatedAt = &sGetBenefitAllocationOutput_UpdatedAt
-var GetBenefitAllocationOutput_StartsAt = &sGetBenefitAllocationOutput_StartsAt
-var GetBenefitAllocationOutput_ExpiresAt = &sGetBenefitAllocationOutput_ExpiresAt
-
-var GetBenefitApplicationInput = &sGetBenefitApplicationInput
-var GetBenefitApplicationInput_Catalog = &sGetBenefitApplicationInput_Catalog
-var GetBenefitApplicationInput_Identifier = &sGetBenefitApplicationInput_Identifier
-
-var GetBenefitApplicationOutput = &sGetBenefitApplicationOutput
-var GetBenefitApplicationOutput_Id = &sGetBenefitApplicationOutput_Id
-var GetBenefitApplicationOutput_Arn = &sGetBenefitApplicationOutput_Arn
-var GetBenefitApplicationOutput_Catalog = &sGetBenefitApplicationOutput_Catalog
-var GetBenefitApplicationOutput_BenefitId = &sGetBenefitApplicationOutput_BenefitId
-var GetBenefitApplicationOutput_Name = &sGetBenefitApplicationOutput_Name
-var GetBenefitApplicationOutput_Description = &sGetBenefitApplicationOutput_Description
-var GetBenefitApplicationOutput_FulfillmentTypes = &sGetBenefitApplicationOutput_FulfillmentTypes
-var GetBenefitApplicationOutput_BenefitApplicationDetails = &sGetBenefitApplicationOutput_BenefitApplicationDetails
-var GetBenefitApplicationOutput_Programs = &sGetBenefitApplicationOutput_Programs
-var GetBenefitApplicationOutput_Status = &sGetBenefitApplicationOutput_Status
-var GetBenefitApplicationOutput_Stage = &sGetBenefitApplicationOutput_Stage
-var GetBenefitApplicationOutput_StatusReason = &sGetBenefitApplicationOutput_StatusReason
-var GetBenefitApplicationOutput_StatusReasonCode = &sGetBenefitApplicationOutput_StatusReasonCode
-var GetBenefitApplicationOutput_StatusReasonCodes = &sGetBenefitApplicationOutput_StatusReasonCodes
-var GetBenefitApplicationOutput_CreatedAt = &sGetBenefitApplicationOutput_CreatedAt
-var GetBenefitApplicationOutput_UpdatedAt = &sGetBenefitApplicationOutput_UpdatedAt
-var GetBenefitApplicationOutput_Revision = &sGetBenefitApplicationOutput_Revision
-var GetBenefitApplicationOutput_AssociatedResources = &sGetBenefitApplicationOutput_AssociatedResources
-var GetBenefitApplicationOutput_PartnerContacts = &sGetBenefitApplicationOutput_PartnerContacts
-var GetBenefitApplicationOutput_FileDetails = &sGetBenefitApplicationOutput_FileDetails
-
-var GetBenefitInput = &sGetBenefitInput
-var GetBenefitInput_Catalog = &sGetBenefitInput_Catalog
-var GetBenefitInput_Identifier = &sGetBenefitInput_Identifier
-
-var GetBenefitOutput = &sGetBenefitOutput
-var GetBenefitOutput_Id = &sGetBenefitOutput_Id
-var GetBenefitOutput_Catalog = &sGetBenefitOutput_Catalog
-var GetBenefitOutput_Arn = &sGetBenefitOutput_Arn
-var GetBenefitOutput_Name = &sGetBenefitOutput_Name
-var GetBenefitOutput_Description = &sGetBenefitOutput_Description
-var GetBenefitOutput_Programs = &sGetBenefitOutput_Programs
-var GetBenefitOutput_FulfillmentTypes = &sGetBenefitOutput_FulfillmentTypes
-var GetBenefitOutput_BenefitRequestSchema = &sGetBenefitOutput_BenefitRequestSchema
-var GetBenefitOutput_Status = &sGetBenefitOutput_Status
-
-var ListBenefitAllocationsInput = &sListBenefitAllocationsInput
-var ListBenefitAllocationsInput_Catalog = &sListBenefitAllocationsInput_Catalog
-var ListBenefitAllocationsInput_FulfillmentTypes = &sListBenefitAllocationsInput_FulfillmentTypes
-var ListBenefitAllocationsInput_BenefitIdentifiers = &sListBenefitAllocationsInput_BenefitIdentifiers
-var ListBenefitAllocationsInput_BenefitApplicationIdentifiers = &sListBenefitAllocationsInput_BenefitApplicationIdentifiers
-var ListBenefitAllocationsInput_Status = &sListBenefitAllocationsInput_Status
-var ListBenefitAllocationsInput_MaxResults = &sListBenefitAllocationsInput_MaxResults
-var ListBenefitAllocationsInput_NextToken = &sListBenefitAllocationsInput_NextToken
-
-var ListBenefitAllocationsOutput = &sListBenefitAllocationsOutput
-var ListBenefitAllocationsOutput_BenefitAllocationSummaries = &sListBenefitAllocationsOutput_BenefitAllocationSummaries
-var ListBenefitAllocationsOutput_NextToken = &sListBenefitAllocationsOutput_NextToken
-
-var ListBenefitApplicationsInput = &sListBenefitApplicationsInput
-var ListBenefitApplicationsInput_Catalog = &sListBenefitApplicationsInput_Catalog
-var ListBenefitApplicationsInput_Programs = &sListBenefitApplicationsInput_Programs
-var ListBenefitApplicationsInput_FulfillmentTypes = &sListBenefitApplicationsInput_FulfillmentTypes
-var ListBenefitApplicationsInput_BenefitIdentifiers = &sListBenefitApplicationsInput_BenefitIdentifiers
-var ListBenefitApplicationsInput_Status = &sListBenefitApplicationsInput_Status
-var ListBenefitApplicationsInput_Stages = &sListBenefitApplicationsInput_Stages
-var ListBenefitApplicationsInput_AssociatedResources = &sListBenefitApplicationsInput_AssociatedResources
-var ListBenefitApplicationsInput_AssociatedResourceArns = &sListBenefitApplicationsInput_AssociatedResourceArns
-var ListBenefitApplicationsInput_MaxResults = &sListBenefitApplicationsInput_MaxResults
-var ListBenefitApplicationsInput_NextToken = &sListBenefitApplicationsInput_NextToken
-
-var ListBenefitApplicationsOutput = &sListBenefitApplicationsOutput
-var ListBenefitApplicationsOutput_BenefitApplicationSummaries = &sListBenefitApplicationsOutput_BenefitApplicationSummaries
-var ListBenefitApplicationsOutput_NextToken = &sListBenefitApplicationsOutput_NextToken
-
-var ListBenefitsInput = &sListBenefitsInput
-var ListBenefitsInput_Catalog = &sListBenefitsInput_Catalog
-var ListBenefitsInput_Programs = &sListBenefitsInput_Programs
-var ListBenefitsInput_FulfillmentTypes = &sListBenefitsInput_FulfillmentTypes
-var ListBenefitsInput_Status = &sListBenefitsInput_Status
-var ListBenefitsInput_MaxResults = &sListBenefitsInput_MaxResults
-var ListBenefitsInput_NextToken = &sListBenefitsInput_NextToken
-
-var ListBenefitsOutput = &sListBenefitsOutput
-var ListBenefitsOutput_BenefitSummaries = &sListBenefitsOutput_BenefitSummaries
-var ListBenefitsOutput_NextToken = &sListBenefitsOutput_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var RecallBenefitApplicationInput = &sRecallBenefitApplicationInput
-var RecallBenefitApplicationInput_Catalog = &sRecallBenefitApplicationInput_Catalog
-var RecallBenefitApplicationInput_ClientToken = &sRecallBenefitApplicationInput_ClientToken
-var RecallBenefitApplicationInput_Identifier = &sRecallBenefitApplicationInput_Identifier
-var RecallBenefitApplicationInput_Reason = &sRecallBenefitApplicationInput_Reason
-
-var RecallBenefitApplicationOutput = &sRecallBenefitApplicationOutput
-
-var SubmitBenefitApplicationInput = &sSubmitBenefitApplicationInput
-var SubmitBenefitApplicationInput_Catalog = &sSubmitBenefitApplicationInput_Catalog
-var SubmitBenefitApplicationInput_Identifier = &sSubmitBenefitApplicationInput_Identifier
-
-var SubmitBenefitApplicationOutput = &sSubmitBenefitApplicationOutput
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateBenefitApplicationInput = &sUpdateBenefitApplicationInput
-var UpdateBenefitApplicationInput_Catalog = &sUpdateBenefitApplicationInput_Catalog
-var UpdateBenefitApplicationInput_ClientToken = &sUpdateBenefitApplicationInput_ClientToken
-var UpdateBenefitApplicationInput_Name = &sUpdateBenefitApplicationInput_Name
-var UpdateBenefitApplicationInput_Description = &sUpdateBenefitApplicationInput_Description
-var UpdateBenefitApplicationInput_Identifier = &sUpdateBenefitApplicationInput_Identifier
-var UpdateBenefitApplicationInput_Revision = &sUpdateBenefitApplicationInput_Revision
-var UpdateBenefitApplicationInput_BenefitApplicationDetails = &sUpdateBenefitApplicationInput_BenefitApplicationDetails
-var UpdateBenefitApplicationInput_PartnerContacts = &sUpdateBenefitApplicationInput_PartnerContacts
-var UpdateBenefitApplicationInput_FileDetails = &sUpdateBenefitApplicationInput_FileDetails
-
-var UpdateBenefitApplicationOutput = &sUpdateBenefitApplicationOutput
-var UpdateBenefitApplicationOutput_Id = &sUpdateBenefitApplicationOutput_Id
-var UpdateBenefitApplicationOutput_Arn = &sUpdateBenefitApplicationOutput_Arn
-var UpdateBenefitApplicationOutput_Revision = &sUpdateBenefitApplicationOutput_Revision
-
-var PartnerCentralBenefitsService = &smithy.ServiceSchema{Schema: &s_PartnerCentralBenefitsService, Version: "2018-05-10"}
+var sP8ji = s(&iP8ji, nil, &t1, kO, &eP8ji)
+var s7DFs = s(&i7DFs, nil, &t2, kO, &e7DFs)
+var sQeyc = s(&iQeyc, nil, &t3, kO, &eQeyc)
+var sWRbS = s(&iWRbS, nil, &t4, kO, &eWRbS)
+var slCC2 = s(&ilCC2, nil, &t5, kO, &elCC2)
+var sr5KX = s(&ir5KX, nil, &t6, kO, &er5KX)
+var s6RkH = s(&i6RkH, nil, &t7, kO, &e6RkH)
+var sE7nO = s(&iE7nO, nil, &t8, kO, &eE7nO)
+var sgnkP = s(&ignkP, nil, &t9, kO, &egnkP)
+var sadIZ = s(&iadIZ, nil, &t10, kO, &eadIZ)
+var sBRLp = s(&iBRLp, nil, &t11, kO, &eBRLp)
+var sM9Sf = s(&iM9Sf, nil, &t12, kO, &eM9Sf)
+var s9kzd = s(&i9kzd, nil, &t13, kO, &e9kzd)
+var sgEsw = s(&igEsw, nil, &t14, kO, &egEsw)
+var sTF9d = s(&iTF9d, nil, &t15, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t16, kO, &edZFM)
+var srXyJ = s(&irXyJ, nil, &t17, kO, &erXyJ)
+var sVzaq = s(&iVzaq, nil, nil, kV, &eVzaq)
+var srhKV = s(&irhKV, &mrhKV, &t18, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var sT5SX = s(&iT5SX, &mT5SX, nil, kT, &eT5SX)
+var spo7h = f("Description", &pString, nil, nil, ks, &epo7h)
+var sazQG = s(&iazQG, &mazQG, nil, kT, &eazQG)
+var sNHc2 = f("FieldPath", &pString, nil, nil, ks, &eNHc2)
+var sbRzA = f("NewValue", &pString, nil, nil, ks, &ebRzA)
+var s3jXY = s(&i3jXY, &m3jXY, nil, kL, &e3jXY)
+var sBDTv = f("member", &iazQG, &mazQG, nil, kT, &eBDTv)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var suFst = s(&iuFst, &muFst, nil, kL, &euFst)
+var sbMJf = f("member", &ic9eP, nil, nil, ks, &ebMJf)
+var sYiFb = s(&iYiFb, &mYiFb, nil, kT, &eYiFb)
+var si71A = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &ei71A)
+var sGIyY = f("ResourceIdentifier", &pString, nil, nil, ks, &eGIyY)
+var sjNNU = f("ResourceArn", &ic9eP, nil, nil, ks, &ejNNU)
+var sp4PP = s(&ip4PP, &mp4PP, nil, kL, &ep4PP)
+var sgtWZ = f("member", &iYiFb, &mYiFb, nil, kT, &egtWZ)
+var sOwgy = s(&iOwgy, &mOwgy, nil, kM, &eOwgy)
+var s33l8 = f("key", &pString, nil, nil, ks, &e33l8)
+var sIOXc = f("value", &pString, nil, nil, ks, &eIOXc)
+var sEOB5 = s(&iEOB5, nil, nil, ks, &eEOB5)
+var s7qmn = s(&i7qmn, nil, nil, ks, &e7qmn)
+var seVij = s(&ieVij, nil, nil, ks, &eeVij)
+var slCh1 = s(&ilCh1, nil, nil, ks, &elCh1)
+var s8pIh = s(&i8pIh, &m8pIh, nil, ke, &e8pIh)
+var sg2iF = f("ACTIVE", &pUnit, nil, nil, kT, &eg2iF)
+var sZpmp = f("INACTIVE", &pUnit, nil, nil, kT, &eZpmp)
+var senz3 = f("FULFILLED", &pUnit, nil, nil, kT, &eenz3)
+var sxdG7 = s(&ixdG7, &mxdG7, nil, kL, &exdG7)
+var sXGtv = f("member", &i8pIh, &m8pIh, nil, ke, &eXGtv)
+var s1Ilt = s(&i1Ilt, &m1Ilt, nil, kL, &e1Ilt)
+var sbsBM = f("member", &i8T1o, &m8T1o, nil, kT, &ebsBM)
+var s8T1o = s(&i8T1o, &m8T1o, nil, kT, &e8T1o)
+var sJ6Bk = f("Id", &i7qmn, nil, nil, ks, &eJ6Bk)
+var sYTXj = f("Catalog", &iolCF, nil, nil, ks, &eYTXj)
+var s1t1o = f("Arn", &pString, nil, nil, ks, &e1t1o)
+var sMxmq = f("Status", &i8pIh, &m8pIh, nil, ke, &eMxmq)
+var s9AdH = f("StatusReason", &pString, nil, nil, ks, &e9AdH)
+var s7Sw4 = f("Name", &ilCh1, nil, nil, ks, &e7Sw4)
+var spxvL = f("BenefitId", &iJuTg, nil, nil, ks, &epxvL)
+var smQBh = f("BenefitApplicationId", &i7BHi, nil, nil, ks, &emQBh)
+var s9dmH = f("FulfillmentTypes", &i4uwx, &m4uwx, nil, kL, &e9dmH)
+var sPqMU = f("CreatedAt", &inIVj, nil, &t19, kt, &ePqMU)
+var sExWb = f("ExpiresAt", &inIVj, nil, &t19, kt, &eExWb)
+var saA4P = f("ApplicableBenefitIds", &ilnXT, &mlnXT, nil, kL, &eaA4P)
+var sk3sG = s(&ik3sG, nil, nil, ks, &ek3sG)
+var s7BHi = s(&i7BHi, nil, nil, ks, &e7BHi)
+var sEekD = s(&iEekD, nil, nil, ks, &eEekD)
+var sSIjT = s(&iSIjT, &mSIjT, nil, kL, &eSIjT)
+var s8k7W = f("member", &iEekD, nil, nil, ks, &e8k7W)
+var sexPd = s(&iexPd, nil, nil, ks, &eexPd)
+var sJJeK = s(&iJJeK, nil, nil, ks, &eJJeK)
+var suqwe = s(&iuqwe, &muqwe, nil, ke, &euqwe)
+var sGhLy = f("PENDING_SUBMISSION", &pUnit, nil, nil, kT, &eGhLy)
+var scg6i = f("IN_REVIEW", &pUnit, nil, nil, kT, &ecg6i)
+var smGC2 = f("ACTION_REQUIRED", &pUnit, nil, nil, kT, &emGC2)
+var sNhgL = f("APPROVED", &pUnit, nil, nil, kT, &eNhgL)
+var sjmJY = f("REJECTED", &pUnit, nil, nil, kT, &ejmJY)
+var s9TkW = f("CANCELED", &pUnit, nil, nil, kT, &e9TkW)
+var sywEM = s(&iywEM, &mywEM, nil, kL, &eywEM)
+var sKA9k = f("member", &iZxkz, &mZxkz, nil, kT, &eKA9k)
+var sZxkz = s(&iZxkz, &mZxkz, nil, kT, &eZxkz)
+var soDqr = f("Catalog", &iolCF, nil, nil, ks, &eoDqr)
+var sU4Wh = f("Name", &iexPd, nil, nil, ks, &eU4Wh)
+var sCFDn = f("Id", &i7BHi, nil, nil, ks, &eCFDn)
+var sThOY = f("Arn", &pString, nil, nil, ks, &eThOY)
+var sHU04 = f("BenefitId", &iJuTg, nil, nil, ks, &eHU04)
+var swyfz = f("Programs", &iIUUi, &mIUUi, nil, kL, &ewyfz)
+var swYNv = f("FulfillmentTypes", &i4uwx, &m4uwx, nil, kL, &ewYNv)
+var sgvZv = f("Status", &iuqwe, &muqwe, nil, ke, &egvZv)
+var sP6Nb = f("Stage", &iJJeK, nil, nil, ks, &eP6Nb)
+var s5Da0 = f("CreatedAt", &inIVj, nil, &t19, kt, &e5Da0)
+var sfZKs = f("UpdatedAt", &inIVj, nil, &t19, kt, &efZKs)
+var saBbF = f("BenefitApplicationDetails", &iOwgy, &mOwgy, nil, kM, &eaBbF)
+var sRvyE = f("AssociatedResources", &iuFst, &muFst, nil, kL, &eRvyE)
+var sJuTg = s(&iJuTg, nil, nil, ks, &eJuTg)
+var sT4We = s(&iT4We, &mT4We, nil, kL, &eT4We)
+var sdUGZ = f("member", &iJuTg, nil, nil, ks, &edUGZ)
+var slnXT = s(&ilnXT, &mlnXT, nil, kL, &elnXT)
+var sXnAM = f("member", &iJuTg, nil, nil, ks, &eXnAM)
+var saxuB = s(&iaxuB, &maxuB, nil, ke, &eaxuB)
+var swifT = f("ACTIVE", &pUnit, nil, nil, kT, &ewifT)
+var sOMKd = f("INACTIVE", &pUnit, nil, nil, kT, &eOMKd)
+var sFDUn = s(&iFDUn, &mFDUn, nil, kL, &eFDUn)
+var sV0wL = f("member", &iaxuB, &maxuB, nil, ke, &eV0wL)
+var sQopU = s(&iQopU, &mQopU, nil, kL, &eQopU)
+var sTi7W = f("member", &izk2z, &mzk2z, nil, kT, &eTi7W)
+var szk2z = s(&izk2z, &mzk2z, nil, kT, &ezk2z)
+var stTg3 = f("Id", &pString, nil, nil, ks, &etTg3)
+var sQreZ = f("Catalog", &iolCF, nil, nil, ks, &eQreZ)
+var sRIP2 = f("Arn", &pString, nil, nil, ks, &eRIP2)
+var sKG7G = f("Name", &pString, nil, nil, ks, &eKG7G)
+var sDOtR = f("Description", &pString, nil, nil, ks, &eDOtR)
+var sOMgi = f("Programs", &iIUUi, &mIUUi, nil, kL, &eOMgi)
+var sz6e1 = f("FulfillmentTypes", &i4uwx, &m4uwx, nil, kL, &ez6e1)
+var sKu7I = f("Status", &iaxuB, &maxuB, nil, ke, &eKu7I)
+var solCF = s(&iolCF, nil, nil, ks, &eolCF)
+var srXRE = s(&irXRE, &mrXRE, &t20, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var sE364 = s(&iE364, &mE364, nil, kT, &eE364)
+var sLROW = f("AllocatedAmount", &imqJR, &mmqJR, nil, kT, &eLROW)
+var sf4GJ = f("RemainingAmount", &imqJR, &mmqJR, nil, kT, &ef4GJ)
+var sh7sF = f("UtilizedAmount", &imqJR, &mmqJR, nil, kT, &eh7sF)
+var s9uUP = f("IssuanceDetails", &iYEds, &mYEds, nil, kT, &e9uUP)
+var szwvF = s(&izwvF, &mzwvF, nil, kT, &ezwvF)
+var s4sG1 = f("Email", &iGRkB, nil, &t21, ks, &e4sG1)
+var ssSBz = f("FirstName", &iawBU, nil, &t21, ks, &esSBz)
+var s095e = f("LastName", &iWn6X, nil, &t21, ks, &e095e)
+var smOAo = f("BusinessTitle", &pString, nil, nil, ks, &emOAo)
+var sAE17 = f("Phone", &iIhcz, nil, &t21, ks, &eAE17)
+var sGRkB = s(&iGRkB, nil, &t22, ks, &eGRkB)
+var sawBU = s(&iawBU, nil, &t22, ks, &eawBU)
+var sWn6X = s(&iWn6X, nil, &t22, ks, &eWn6X)
+var sIhcz = s(&iIhcz, nil, &t22, ks, &eIhcz)
+var slM4s = s(&ilM4s, &mlM4s, nil, kL, &elM4s)
+var sqyyD = f("member", &izwvF, &mzwvF, nil, kT, &eqyyD)
+var sAa8X = s(&iAa8X, &mAa8X, nil, kT, &eAa8X)
+var siGCf = f("AwsAccountId", &pString, nil, nil, ks, &eiGCf)
+var sxGNC = f("Value", &imqJR, &mmqJR, nil, kT, &exGNC)
+var svvUf = f("AwsCreditCode", &pString, nil, nil, ks, &evvUf)
+var s5KYn = f("Status", &i8pIh, &m8pIh, nil, ke, &e5KYn)
+var sixaS = f("IssuedAt", &inIVj, nil, &t19, kt, &eixaS)
+var s1kuo = f("ExpiresAt", &inIVj, nil, &t19, kt, &e1kuo)
+var s6myu = s(&i6myu, &m6myu, nil, kL, &e6myu)
+var sYem0 = f("member", &iAa8X, &mAa8X, nil, kT, &eYem0)
+var sCQHI = s(&iCQHI, &mCQHI, nil, kT, &eCQHI)
+var sJX3S = f("AllocatedAmount", &imqJR, &mmqJR, nil, kT, &eJX3S)
+var sndHg = f("IssuedAmount", &imqJR, &mmqJR, nil, kT, &endHg)
+var st48Q = f("Codes", &i6myu, &m6myu, nil, kL, &et48Q)
+var sFV2L = s(&iFV2L, &mFV2L, nil, ke, &eFV2L)
+var sm7y1 = f("AED", &pUnit, nil, nil, kT, &em7y1)
+var sGSRa = f("AMD", &pUnit, nil, nil, kT, &eGSRa)
+var sD1Ct = f("ARS", &pUnit, nil, nil, kT, &eD1Ct)
+var sAibF = f("AUD", &pUnit, nil, nil, kT, &eAibF)
+var sJz2N = f("AWG", &pUnit, nil, nil, kT, &eJz2N)
+var scdbQ = f("AZN", &pUnit, nil, nil, kT, &ecdbQ)
+var s6Joo = f("BBD", &pUnit, nil, nil, kT, &e6Joo)
+var sivVy = f("BDT", &pUnit, nil, nil, kT, &eivVy)
+var stnRE = f("BGN", &pUnit, nil, nil, kT, &etnRE)
+var spH1U = f("BMD", &pUnit, nil, nil, kT, &epH1U)
+var s2Zsz = f("BND", &pUnit, nil, nil, kT, &e2Zsz)
+var s1DFe = f("BOB", &pUnit, nil, nil, kT, &e1DFe)
+var syX03 = f("BRL", &pUnit, nil, nil, kT, &eyX03)
+var sxgKT = f("BSD", &pUnit, nil, nil, kT, &exgKT)
+var sdl2l = f("BYR", &pUnit, nil, nil, kT, &edl2l)
+var stEk6 = f("BZD", &pUnit, nil, nil, kT, &etEk6)
+var scUz9 = f("CAD", &pUnit, nil, nil, kT, &ecUz9)
+var shny0 = f("CHF", &pUnit, nil, nil, kT, &ehny0)
+var sLjbT = f("CLP", &pUnit, nil, nil, kT, &eLjbT)
+var sy79F = f("CNY", &pUnit, nil, nil, kT, &ey79F)
+var sJhpo = f("COP", &pUnit, nil, nil, kT, &eJhpo)
+var sKxKx = f("CRC", &pUnit, nil, nil, kT, &eKxKx)
+var s7WkB = f("CZK", &pUnit, nil, nil, kT, &e7WkB)
+var snuIp = f("DKK", &pUnit, nil, nil, kT, &enuIp)
+var s8pkK = f("DOP", &pUnit, nil, nil, kT, &e8pkK)
+var sNhrb = f("EEK", &pUnit, nil, nil, kT, &eNhrb)
+var s62RC = f("EGP", &pUnit, nil, nil, kT, &e62RC)
+var sYoCm = f("EUR", &pUnit, nil, nil, kT, &eYoCm)
+var sZahr = f("GBP", &pUnit, nil, nil, kT, &eZahr)
+var sPlGZ = f("GEL", &pUnit, nil, nil, kT, &ePlGZ)
+var s33dn = f("GHS", &pUnit, nil, nil, kT, &e33dn)
+var sETtW = f("GTQ", &pUnit, nil, nil, kT, &eETtW)
+var sBGpj = f("GYD", &pUnit, nil, nil, kT, &eBGpj)
+var sO2fs = f("HKD", &pUnit, nil, nil, kT, &eO2fs)
+var sv8o4 = f("HNL", &pUnit, nil, nil, kT, &ev8o4)
+var sU8ql = f("HRK", &pUnit, nil, nil, kT, &eU8ql)
+var s8j64 = f("HTG", &pUnit, nil, nil, kT, &e8j64)
+var swnff = f("HUF", &pUnit, nil, nil, kT, &ewnff)
+var sIoCH = f("IDR", &pUnit, nil, nil, kT, &eIoCH)
+var s5Ut2 = f("ILS", &pUnit, nil, nil, kT, &e5Ut2)
+var sqsg1 = f("INR", &pUnit, nil, nil, kT, &eqsg1)
+var sVsm3 = f("ISK", &pUnit, nil, nil, kT, &eVsm3)
+var scCnP = f("JMD", &pUnit, nil, nil, kT, &ecCnP)
+var srwpZ = f("JPY", &pUnit, nil, nil, kT, &erwpZ)
+var sbpaD = f("KES", &pUnit, nil, nil, kT, &ebpaD)
+var sbBw3 = f("KHR", &pUnit, nil, nil, kT, &ebBw3)
+var sWHvy = f("KRW", &pUnit, nil, nil, kT, &eWHvy)
+var sU474 = f("KYD", &pUnit, nil, nil, kT, &eU474)
+var sGqQL = f("KZT", &pUnit, nil, nil, kT, &eGqQL)
+var spWhT = f("LBP", &pUnit, nil, nil, kT, &epWhT)
+var su9HJ = f("LKR", &pUnit, nil, nil, kT, &eu9HJ)
+var sve8Y = f("LTL", &pUnit, nil, nil, kT, &eve8Y)
+var sTRS5 = f("LVL", &pUnit, nil, nil, kT, &eTRS5)
+var seMWm = f("MAD", &pUnit, nil, nil, kT, &eeMWm)
+var sK6To = f("MNT", &pUnit, nil, nil, kT, &eK6To)
+var sY0w4 = f("MOP", &pUnit, nil, nil, kT, &eY0w4)
+var s6EIi = f("MUR", &pUnit, nil, nil, kT, &e6EIi)
+var sX5j1 = f("MVR", &pUnit, nil, nil, kT, &eX5j1)
+var ssRBX = f("MXN", &pUnit, nil, nil, kT, &esRBX)
+var s0kIO = f("MYR", &pUnit, nil, nil, kT, &e0kIO)
+var sU7Ei = f("NAD", &pUnit, nil, nil, kT, &eU7Ei)
+var sTWZ0 = f("NGN", &pUnit, nil, nil, kT, &eTWZ0)
+var skT3d = f("NIO", &pUnit, nil, nil, kT, &ekT3d)
+var sXk64 = f("NOK", &pUnit, nil, nil, kT, &eXk64)
+var ssgkr = f("NZD", &pUnit, nil, nil, kT, &esgkr)
+var sv4jt = f("PAB", &pUnit, nil, nil, kT, &ev4jt)
+var sWsxl = f("PEN", &pUnit, nil, nil, kT, &eWsxl)
+var spA68 = f("PHP", &pUnit, nil, nil, kT, &epA68)
+var spSS7 = f("PKR", &pUnit, nil, nil, kT, &epSS7)
+var sS0Dr = f("PLN", &pUnit, nil, nil, kT, &eS0Dr)
+var stslw = f("PYG", &pUnit, nil, nil, kT, &etslw)
+var sFjaZ = f("QAR", &pUnit, nil, nil, kT, &eFjaZ)
+var sIQ7N = f("RON", &pUnit, nil, nil, kT, &eIQ7N)
+var sl6C3 = f("RUB", &pUnit, nil, nil, kT, &el6C3)
+var svgRJ = f("SAR", &pUnit, nil, nil, kT, &evgRJ)
+var szdGO = f("SEK", &pUnit, nil, nil, kT, &ezdGO)
+var sFVDH = f("SGD", &pUnit, nil, nil, kT, &eFVDH)
+var smAMU = f("SIT", &pUnit, nil, nil, kT, &emAMU)
+var sstR1 = f("SKK", &pUnit, nil, nil, kT, &estR1)
+var sthkz = f("THB", &pUnit, nil, nil, kT, &ethkz)
+var sWxiH = f("TND", &pUnit, nil, nil, kT, &eWxiH)
+var sSHzn = f("TRY", &pUnit, nil, nil, kT, &eSHzn)
+var sJ38d = f("TTD", &pUnit, nil, nil, kT, &eJ38d)
+var sEY0K = f("TWD", &pUnit, nil, nil, kT, &eEY0K)
+var sZUvR = f("TZS", &pUnit, nil, nil, kT, &eZUvR)
+var sNxNZ = f("UAH", &pUnit, nil, nil, kT, &eNxNZ)
+var sSgwr = f("USD", &pUnit, nil, nil, kT, &eSgwr)
+var sVMOK = f("UYU", &pUnit, nil, nil, kT, &eVMOK)
+var sdBkR = f("UZS", &pUnit, nil, nil, kT, &edBkR)
+var sFRYk = f("VND", &pUnit, nil, nil, kT, &eFRYk)
+var s6CrK = f("XAF", &pUnit, nil, nil, kT, &e6CrK)
+var sxn0l = f("XCD", &pUnit, nil, nil, kT, &exn0l)
+var s1BSX = f("XOF", &pUnit, nil, nil, kT, &e1BSX)
+var sOQq2 = f("XPF", &pUnit, nil, nil, kT, &eOQq2)
+var sn6F8 = f("ZAR", &pUnit, nil, nil, kT, &en6F8)
+var sR6Ko = s(&iR6Ko, &mR6Ko, nil, kT, &eR6Ko)
+var sO448 = f("DisbursedAmount", &imqJR, &mmqJR, nil, kT, &eO448)
+var sx5US = f("IssuanceDetails", &iYEds, &mYEds, nil, kT, &ex5US)
+var svYcn = s(&ivYcn, &mvYcn, nil, kT, &evYcn)
+var sdqqt = f("FileURI", &iX3iz, nil, nil, ks, &edqqt)
+var s1wxS = f("BusinessUseCase", &pString, nil, nil, ks, &e1wxS)
+var sCftL = f("FileName", &pString, nil, nil, ks, &eCftL)
+var sFxIP = f("FileStatus", &pString, nil, nil, ks, &eFxIP)
+var s5Dfo = f("FileStatusReason", &pString, nil, nil, ks, &e5Dfo)
+var sUiK6 = f("FileType", &iZFQz, &mZFQz, nil, ke, &eUiK6)
+var sYP8N = f("CreatedBy", &pString, nil, nil, ks, &eYP8N)
+var skL5V = f("CreatedAt", &inIVj, nil, &t19, kt, &ekL5V)
+var soqdw = s(&ioqdw, &moqdw, nil, kL, &eoqdw)
+var sTQjr = f("member", &ivYcn, &mvYcn, nil, kT, &eTQjr)
+var s1gKb = s(&i1gKb, &m1gKb, nil, kT, &e1gKb)
+var shT1t = f("FileURI", &iX3iz, nil, nil, ks, &ehT1t)
+var sWMlR = f("BusinessUseCase", &pString, nil, nil, ks, &eWMlR)
+var sifhi = s(&iifhi, &mifhi, nil, kL, &eifhi)
+var sWqTb = f("member", &i1gKb, &m1gKb, nil, kT, &eWqTb)
+var sZFQz = s(&iZFQz, &mZFQz, nil, ke, &eZFQz)
+var sf1XQ = f("DOC", &pUnit, nil, nil, kT, &ef1XQ)
+var snKxx = f("DOCX", &pUnit, nil, nil, kT, &enKxx)
+var sexFP = f("XLSX", &pUnit, nil, nil, kT, &eexFP)
+var sXZOh = f("PPTX", &pUnit, nil, nil, kT, &eXZOh)
+var sJQnj = f("PDF", &pUnit, nil, nil, kT, &eJQnj)
+var sYNEP = f("PNG", &pUnit, nil, nil, kT, &eYNEP)
+var sILLV = f("JPG", &pUnit, nil, nil, kT, &eILLV)
+var s1yrd = f("SVG", &pUnit, nil, nil, kT, &e1yrd)
+var s6Rvx = f("CSV", &pUnit, nil, nil, kT, &e6Rvx)
+var sX3iz = s(&iX3iz, nil, nil, ks, &eX3iz)
+var swnsD = s(&iwnsD, &mwnsD, nil, kU, &ewnsD)
+var sdD13 = f("DisbursementDetails", &iR6Ko, &mR6Ko, nil, kT, &edD13)
+var sXpi6 = f("ConsumableDetails", &iE364, &mE364, nil, kT, &eXpi6)
+var sDjbC = f("CreditDetails", &iCQHI, &mCQHI, nil, kT, &eDjbC)
+var sygu1 = f("AccessDetails", &iT5SX, &mT5SX, nil, kT, &eygu1)
+var s7mWi = s(&i7mWi, &m7mWi, nil, ke, &e7mWi)
+var sB7ne = f("CREDITS", &pUnit, nil, nil, kT, &eB7ne)
+var sp0PJ = f("CASH", &pUnit, nil, nil, kT, &ep0PJ)
+var s3qN0 = f("ACCESS", &pUnit, nil, nil, kT, &e3qN0)
+var s4uwx = s(&i4uwx, &m4uwx, nil, kL, &e4uwx)
+var ssVpz = f("member", &i7mWi, &m7mWi, nil, ke, &esVpz)
+var sw1MU = s(&iw1MU, &mw1MU, &t23, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var sYEds = s(&iYEds, &mYEds, nil, kT, &eYEds)
+var s2zaZ = f("IssuanceId", &pString, nil, nil, ks, &e2zaZ)
+var soKZm = f("IssuanceAmount", &imqJR, &mmqJR, nil, kT, &eoKZm)
+var s9PKK = f("IssuedAt", &inIVj, nil, &t19, kt, &e9PKK)
+var smqJR = s(&imqJR, &mmqJR, nil, kT, &emqJR)
+var sP54f = f("Amount", &pString, nil, nil, ks, &eP54f)
+var s5XMQ = f("CurrencyCode", &iFV2L, &mFV2L, nil, ke, &e5XMQ)
+var seL38 = s(&ieL38, nil, nil, ks, &eeL38)
+var sIUUi = s(&iIUUi, &mIUUi, nil, kL, &eIUUi)
+var sfsiQ = f("member", &ieL38, nil, nil, ks, &efsiQ)
+var svunP = s(&ivunP, &mvunP, &t24, kT, &evunP)
+var sYgrR = f("Message", &pString, nil, nil, ks, &eYgrR)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var s81nq = f("OPPORTUNITY", &pUnit, nil, nil, kT, &e81nq)
+var svc3T = f("BENEFIT_ALLOCATION", &pUnit, nil, nil, kT, &evc3T)
+var s0a0b = s(&i0a0b, &m0a0b, &t25, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
+var sqrVz = f("ResourceId", &pString, nil, nil, ks, &eqrVz)
+var sMaID = f("ResourceType", &pString, nil, nil, ks, &eMaID)
+var se66I = f("QuotaCode", &pString, nil, nil, ks, &ee66I)
+var sKlEh = s(&iKlEh, &mKlEh, nil, kL, &eKlEh)
+var sl4p7 = f("member", &iJJeK, nil, nil, ks, &el4p7)
+var sbUUd = s(&ibUUd, &mbUUd, nil, kL, &ebUUd)
+var s3pIz = f("member", &iuqwe, &muqwe, nil, ke, &e3pIz)
+var sWNaZ = s(&iWNaZ, nil, nil, ks, &eWNaZ)
+var sUcGY = s(&iUcGY, &mUcGY, nil, kL, &eUcGY)
+var sUxnU = f("member", &iWNaZ, nil, nil, ks, &eUxnU)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var svEEy = s(&ivEEy, nil, nil, ks, &evEEy)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t26, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var snIVj = s(&inIVj, nil, &t27, kt, &enIVj)
+var sOfYK = s(&iOfYK, &mOfYK, &t28, kT, &eOfYK)
+var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sxS1L = f("FieldList", &iin10, &min10, nil, kL, &exS1L)
+var sSEsy = s(&iSEsy, &mSEsy, nil, ke, &eSEsy)
+var sG5xq = f("REQUIRED_FIELD_MISSING", &pUnit, nil, nil, kT, &eG5xq)
+var spj0v = f("INVALID_ENUM_VALUE", &pUnit, nil, nil, kT, &epj0v)
+var sB79A = f("INVALID_STRING_FORMAT", &pUnit, nil, nil, kT, &eB79A)
+var sKRXA = f("INVALID_VALUE", &pUnit, nil, nil, kT, &eKRXA)
+var s8a6R = f("NOT_ENOUGH_VALUES", &pUnit, nil, nil, kT, &e8a6R)
+var sqOPq = f("TOO_MANY_VALUES", &pUnit, nil, nil, kT, &eqOPq)
+var srAZ1 = f("INVALID_RESOURCE_STATE", &pUnit, nil, nil, kT, &erAZ1)
+var sSGBp = f("DUPLICATE_KEY_VALUE", &pUnit, nil, nil, kT, &eSGBp)
+var sAOuc = f("VALUE_OUT_OF_RANGE", &pUnit, nil, nil, kT, &eAOuc)
+var saUdv = f("ACTION_NOT_PERMITTED", &pUnit, nil, nil, kT, &eaUdv)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOabi = f("Name", &pString, nil, nil, ks, &eOabi)
+var sDjRF = f("Message", &pString, nil, nil, ks, &eDjRF)
+var so1ke = f("Code", &iSEsy, &mSEsy, nil, ke, &eo1ke)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var shOBy = f("BUSINESS_VALIDATION_FAILED", &pUnit, nil, nil, kT, &ehOBy)
+var sn4rD = s(&in4rD, &mn4rD, nil, kT, &en4rD)
+var sMUy9 = f("Catalog", &iolCF, nil, nil, ks, &eMUy9)
+var s0swp = f("ClientToken", &pString, nil, nil, ks, &e0swp)
+var sif0S = f("Revision", &pString, nil, nil, ks, &eif0S)
+var sv9ta = f("Identifier", &iEekD, nil, nil, ks, &ev9ta)
+var sNlnQ = f("AmendmentReason", &pString, nil, nil, ks, &eNlnQ)
+var szomx = f("Amendments", &i3jXY, &m3jXY, nil, kL, &ezomx)
+var sma9V = s(&ima9V, nil, nil, kT, &ema9V)
+var s3vO7 = s(&i3vO7, &m3vO7, nil, kT, &e3vO7)
+var se53e = f("Catalog", &iolCF, nil, nil, ks, &ee53e)
+var supEk = f("BenefitApplicationIdentifier", &iEekD, nil, nil, ks, &eupEk)
+var s0eR8 = f("ResourceArn", &ic9eP, nil, nil, ks, &e0eR8)
+var sLdxs = s(&iLdxs, &mLdxs, nil, kT, &eLdxs)
+var sgmg4 = f("Id", &i7BHi, nil, nil, ks, &egmg4)
+var spbWQ = f("Arn", &pString, nil, nil, ks, &epbWQ)
+var syKEP = f("Revision", &pString, nil, nil, ks, &eyKEP)
+var sog7j = s(&iog7j, &mog7j, nil, kT, &eog7j)
+var s0RQH = f("Catalog", &iolCF, nil, nil, ks, &e0RQH)
+var s6eER = f("ClientToken", &pString, nil, nil, ks, &e6eER)
+var sF5qJ = f("Identifier", &iEekD, nil, nil, ks, &eF5qJ)
+var s9XzS = f("Reason", &pString, nil, nil, ks, &e9XzS)
+var s0a2F = s(&i0a2F, nil, nil, kT, &e0a2F)
+var s4zK7 = s(&i4zK7, &m4zK7, nil, kT, &e4zK7)
+var snsFG = f("Catalog", &iolCF, nil, nil, ks, &ensFG)
+var sNS9v = f("ClientToken", &pString, nil, nil, ks, &eNS9v)
+var su19G = f("Name", &iexPd, nil, nil, ks, &eu19G)
+var sVCbc = f("Description", &ik3sG, nil, nil, ks, &eVCbc)
+var sDbL3 = f("BenefitIdentifier", &pString, nil, nil, ks, &eDbL3)
+var sq4RP = f("FulfillmentTypes", &i4uwx, &m4uwx, nil, kL, &eq4RP)
+var su00n = f("BenefitApplicationDetails", &pDocument, nil, nil, kd, &eu00n)
+var sC3hF = f("Tags", &ioKcR, &moKcR, nil, kL, &eC3hF)
+var sNtlf = f("AssociatedResources", &iuFst, &muFst, nil, kL, &eNtlf)
+var sIYdM = f("PartnerContacts", &ilM4s, &mlM4s, nil, kL, &eIYdM)
+var swBzJ = f("FileDetails", &iifhi, &mifhi, nil, kL, &ewBzJ)
+var sCnY3 = s(&iCnY3, &mCnY3, nil, kT, &eCnY3)
+var sC8yd = f("Id", &i7BHi, nil, nil, ks, &eC8yd)
+var sEL4f = f("Arn", &pString, nil, nil, ks, &eEL4f)
+var sW0fM = f("Revision", &pString, nil, nil, ks, &eW0fM)
+var s4eVG = s(&i4eVG, &m4eVG, nil, kT, &e4eVG)
+var ssSd9 = f("Catalog", &iolCF, nil, nil, ks, &esSd9)
+var srdGp = f("BenefitApplicationIdentifier", &iEekD, nil, nil, ks, &erdGp)
+var sGu8V = f("ResourceArn", &ic9eP, nil, nil, ks, &eGu8V)
+var sOs47 = s(&iOs47, &mOs47, nil, kT, &eOs47)
+var sSJ3L = f("Id", &i7BHi, nil, nil, ks, &eSJ3L)
+var sWc8x = f("Arn", &pString, nil, nil, ks, &eWc8x)
+var sQ5fG = f("Revision", &pString, nil, nil, ks, &eQ5fG)
+var sgEkd = s(&igEkd, &mgEkd, nil, kT, &egEkd)
+var s0WpK = f("Catalog", &iolCF, nil, nil, ks, &e0WpK)
+var s6hzK = f("Identifier", &ieVij, nil, nil, ks, &e6hzK)
+var sF36I = s(&iF36I, &mF36I, nil, kT, &eF36I)
+var sKkHL = f("Id", &i7qmn, nil, nil, ks, &eKkHL)
+var sCsUK = f("Catalog", &iolCF, nil, nil, ks, &eCsUK)
+var sWxLy = f("Arn", &iEOB5, nil, nil, ks, &eWxLy)
+var scBII = f("Name", &pString, nil, nil, ks, &ecBII)
+var sUqJe = f("Description", &pString, nil, nil, ks, &eUqJe)
+var syvnQ = f("Status", &i8pIh, &m8pIh, nil, ke, &eyvnQ)
+var s5QYB = f("StatusReason", &pString, nil, nil, ks, &e5QYB)
+var s7E9R = f("BenefitApplicationId", &i7BHi, nil, nil, ks, &e7E9R)
+var sf0Pi = f("BenefitId", &iJuTg, nil, nil, ks, &ef0Pi)
+var sbiE1 = f("FulfillmentType", &i7mWi, &m7mWi, nil, ke, &ebiE1)
+var sqE08 = f("ApplicableBenefitIds", &iT4We, &mT4We, nil, kL, &eqE08)
+var shfMK = f("FulfillmentDetail", &iwnsD, &mwnsD, nil, kU, &ehfMK)
+var sEFCD = f("CreatedAt", &inIVj, nil, &t19, kt, &eEFCD)
+var sWxpX = f("UpdatedAt", &inIVj, nil, &t19, kt, &eWxpX)
+var sSclK = f("StartsAt", &inIVj, nil, &t19, kt, &eSclK)
+var sRVpz = f("ExpiresAt", &inIVj, nil, &t19, kt, &eRVpz)
+var sZcXe = s(&iZcXe, &mZcXe, nil, kT, &eZcXe)
+var s9uHW = f("Catalog", &iolCF, nil, nil, ks, &e9uHW)
+var sRAgg = f("Identifier", &iEekD, nil, nil, ks, &eRAgg)
+var sEdvl = s(&iEdvl, &mEdvl, nil, kT, &eEdvl)
+var s8mnf = f("Id", &i7BHi, nil, nil, ks, &e8mnf)
+var s8FUP = f("Arn", &ic9eP, nil, nil, ks, &e8FUP)
+var sTvxS = f("Catalog", &iolCF, nil, nil, ks, &eTvxS)
+var sVu7B = f("BenefitId", &iJuTg, nil, nil, ks, &eVu7B)
+var sXymN = f("Name", &iexPd, nil, nil, ks, &eXymN)
+var sIt1v = f("Description", &ik3sG, nil, nil, ks, &eIt1v)
+var sKZ5g = f("FulfillmentTypes", &i4uwx, &m4uwx, nil, kL, &eKZ5g)
+var soD7n = f("BenefitApplicationDetails", &pDocument, nil, nil, kd, &eoD7n)
+var sxRSD = f("Programs", &iIUUi, &mIUUi, nil, kL, &exRSD)
+var sx857 = f("Status", &iuqwe, &muqwe, nil, ke, &ex857)
+var sAQdK = f("Stage", &iJJeK, nil, nil, ks, &eAQdK)
+var slVMx = f("StatusReason", &pString, nil, nil, ks, &elVMx)
+var sfFtI = f("StatusReasonCode", &iWNaZ, nil, nil, ks, &efFtI)
+var sYFdN = f("StatusReasonCodes", &iUcGY, &mUcGY, nil, kL, &eYFdN)
+var sZNtn = f("CreatedAt", &inIVj, nil, &t19, kt, &eZNtn)
+var sAVDq = f("UpdatedAt", &inIVj, nil, &t19, kt, &eAVDq)
+var sv3ub = f("Revision", &pString, nil, nil, ks, &ev3ub)
+var sGPZ3 = f("AssociatedResources", &iuFst, &muFst, nil, kL, &eGPZ3)
+var s729H = f("PartnerContacts", &ilM4s, &mlM4s, nil, kL, &e729H)
+var s7D8B = f("FileDetails", &ioqdw, &moqdw, nil, kL, &e7D8B)
+var sVIfJ = s(&iVIfJ, &mVIfJ, nil, kT, &eVIfJ)
+var so4gO = f("Catalog", &iolCF, nil, nil, ks, &eo4gO)
+var sVvyr = f("Identifier", &pString, nil, nil, ks, &eVvyr)
+var ssFui = s(&isFui, &msFui, nil, kT, &esFui)
+var sEjjV = f("Id", &pString, nil, nil, ks, &eEjjV)
+var s7JTf = f("Catalog", &iolCF, nil, nil, ks, &e7JTf)
+var se11P = f("Arn", &pString, nil, nil, ks, &ee11P)
+var s5KRz = f("Name", &pString, nil, nil, ks, &e5KRz)
+var spEjE = f("Description", &pString, nil, nil, ks, &epEjE)
+var sYkkA = f("Programs", &iIUUi, &mIUUi, nil, kL, &eYkkA)
+var spSZh = f("FulfillmentTypes", &i4uwx, &m4uwx, nil, kL, &epSZh)
+var skA0h = f("BenefitRequestSchema", &pDocument, nil, nil, kd, &ekA0h)
+var s1K92 = f("Status", &iaxuB, &maxuB, nil, ke, &e1K92)
+var sCkSL = s(&iCkSL, &mCkSL, nil, kT, &eCkSL)
+var s4S57 = f("Catalog", &iolCF, nil, nil, ks, &e4S57)
+var sVBuv = f("FulfillmentTypes", &i4uwx, &m4uwx, nil, kL, &eVBuv)
+var sbP2r = f("BenefitIdentifiers", &iT4We, &mT4We, nil, kL, &ebP2r)
+var smWVy = f("BenefitApplicationIdentifiers", &iSIjT, &mSIjT, nil, kL, &emWVy)
+var sCEDq = f("Status", &ixdG7, &mxdG7, nil, kL, &eCEDq)
+var sNAXx = f("MaxResults", &pInteger, nil, nil, ki, &eNAXx)
+var sH5fC = f("NextToken", &pString, nil, nil, ks, &eH5fC)
+var s0BU5 = s(&i0BU5, &m0BU5, nil, kT, &e0BU5)
+var siN6B = f("BenefitAllocationSummaries", &i1Ilt, &m1Ilt, nil, kL, &eiN6B)
+var se1ps = f("NextToken", &pString, nil, nil, ks, &ee1ps)
+var s9Ny0 = s(&i9Ny0, &m9Ny0, nil, kT, &e9Ny0)
+var sCLTB = f("Catalog", &iolCF, nil, nil, ks, &eCLTB)
+var sDXyX = f("Programs", &iIUUi, &mIUUi, nil, kL, &eDXyX)
+var sQrTw = f("FulfillmentTypes", &i4uwx, &m4uwx, nil, kL, &eQrTw)
+var sNhi4 = f("BenefitIdentifiers", &iT4We, &mT4We, nil, kL, &eNhi4)
+var s15Ow = f("Status", &ibUUd, &mbUUd, nil, kL, &e15Ow)
+var sDIJt = f("Stages", &iKlEh, &mKlEh, nil, kL, &eDIJt)
+var sJHMw = f("AssociatedResources", &ip4PP, &mp4PP, nil, kL, &eJHMw)
+var sfruU = f("AssociatedResourceArns", &iuFst, &muFst, nil, kL, &efruU)
+var sGvky = f("MaxResults", &pInteger, nil, nil, ki, &eGvky)
+var sWn3F = f("NextToken", &pString, nil, nil, ks, &eWn3F)
+var s4Xhr = s(&i4Xhr, &m4Xhr, nil, kT, &e4Xhr)
+var sLCXY = f("BenefitApplicationSummaries", &iywEM, &mywEM, nil, kL, &eLCXY)
+var sCDk4 = f("NextToken", &pString, nil, nil, ks, &eCDk4)
+var s0rsP = s(&i0rsP, &m0rsP, nil, kT, &e0rsP)
+var s1IUc = f("Catalog", &iolCF, nil, nil, ks, &e1IUc)
+var sPzS0 = f("Programs", &iIUUi, &mIUUi, nil, kL, &ePzS0)
+var sFDOz = f("FulfillmentTypes", &i4uwx, &m4uwx, nil, kL, &eFDOz)
+var sfJmi = f("Status", &iFDUn, &mFDUn, nil, kL, &efJmi)
+var so7CF = f("MaxResults", &pInteger, nil, nil, ki, &eo7CF)
+var sYK8v = f("NextToken", &pString, nil, nil, ks, &eYK8v)
+var srQf5 = s(&irQf5, &mrQf5, nil, kT, &erQf5)
+var sBIqI = f("BenefitSummaries", &iQopU, &mQopU, nil, kL, &eBIqI)
+var s3YeR = f("NextToken", &pString, nil, nil, ks, &e3YeR)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ivEEy, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kL, &eHWdi)
+var s5ij1 = s(&i5ij1, &m5ij1, nil, kT, &e5ij1)
+var sPnJI = f("Catalog", &iolCF, nil, nil, ks, &ePnJI)
+var sZaNm = f("ClientToken", &pString, nil, nil, ks, &eZaNm)
+var sFRbj = f("Identifier", &iEekD, nil, nil, ks, &eFRbj)
+var s1lfC = f("Reason", &pString, nil, nil, ks, &e1lfC)
+var sON2C = s(&iON2C, nil, nil, kT, &eON2C)
+var sosQv = s(&iosQv, &mosQv, nil, kT, &eosQv)
+var sD7xy = f("Catalog", &iolCF, nil, nil, ks, &eD7xy)
+var sTBrP = f("Identifier", &iEekD, nil, nil, ks, &eTBrP)
+var sa20g = s(&ia20g, nil, nil, kT, &ea20g)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ivEEy, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ivEEy, nil, nil, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sGgxA = s(&iGgxA, &mGgxA, nil, kT, &eGgxA)
+var sSffT = f("Catalog", &iolCF, nil, nil, ks, &eSffT)
+var sqS6B = f("ClientToken", &pString, nil, nil, ks, &eqS6B)
+var se8dl = f("Name", &iexPd, nil, nil, ks, &ee8dl)
+var swNUm = f("Description", &ik3sG, nil, nil, ks, &ewNUm)
+var sHwao = f("Identifier", &iEekD, nil, nil, ks, &eHwao)
+var syZtT = f("Revision", &pString, nil, nil, ks, &eyZtT)
+var s7yK0 = f("BenefitApplicationDetails", &pDocument, nil, nil, kd, &e7yK0)
+var svChq = f("PartnerContacts", &ilM4s, &mlM4s, nil, kL, &evChq)
+var si3y7 = f("FileDetails", &iifhi, &mifhi, nil, kL, &ei3y7)
+var sYpzi = s(&iYpzi, &mYpzi, nil, kT, &eYpzi)
+var s7yhp = f("Id", &i7BHi, nil, nil, ks, &e7yhp)
+var sTws0 = f("Arn", &pString, nil, nil, ks, &eTws0)
+var sIBlh = f("Revision", &pString, nil, nil, ks, &eIBlh)
+
+var AmendBenefitApplication = &sP8ji
+
+var AssociateBenefitApplicationResource = &s7DFs
+
+var CancelBenefitApplication = &sQeyc
+
+var CreateBenefitApplication = &sWRbS
+
+var DisassociateBenefitApplicationResource = &slCC2
+
+var GetBenefit = &sr5KX
+
+var GetBenefitAllocation = &s6RkH
+
+var GetBenefitApplication = &sE7nO
+
+var ListBenefitAllocations = &sgnkP
+
+var ListBenefitApplications = &sadIZ
+
+var ListBenefits = &sBRLp
+
+var ListTagsForResource = &sM9Sf
+
+var RecallBenefitApplication = &s9kzd
+
+var SubmitBenefitApplication = &sgEsw
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateBenefitApplication = &srXyJ
+
+var _PartnerCentralBenefitsService = &sVzaq
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AccessDetails = &sT5SX
+var AccessDetails_Description = &spo7h
+
+var Amendment = &sazQG
+var Amendment_FieldPath = &sNHc2
+var Amendment_NewValue = &sbRzA
+
+var _AmendmentList = &s3jXY
+var _AmendmentList_member = &sBDTv
+
+var _Arn = &sc9eP
+
+var _Arns = &suFst
+var _Arns_member = &sbMJf
+
+var AssociatedResource = &sYiFb
+var AssociatedResource_ResourceType = &si71A
+var AssociatedResource_ResourceIdentifier = &sGIyY
+var AssociatedResource_ResourceArn = &sjNNU
+
+var _AssociatedResources = &sp4PP
+var _AssociatedResources_member = &sgtWZ
+
+var _Attributes = &sOwgy
+var _Attributes_key = &s33l8
+var _Attributes_value = &sIOXc
+
+var _BenefitAllocationArn = &sEOB5
+
+var _BenefitAllocationId = &s7qmn
+
+var _BenefitAllocationIdentifier = &seVij
+
+var _BenefitAllocationName = &slCh1
+
+var BenefitAllocationStatus = &s8pIh
+var BenefitAllocationStatus_ACTIVE = &sg2iF
+var BenefitAllocationStatus_INACTIVE = &sZpmp
+var BenefitAllocationStatus_FULFILLED = &senz3
+
+var _BenefitAllocationStatusList = &sxdG7
+var _BenefitAllocationStatusList_member = &sXGtv
+
+var _BenefitAllocationSummaries = &s1Ilt
+var _BenefitAllocationSummaries_member = &sbsBM
+
+var BenefitAllocationSummary = &s8T1o
+var BenefitAllocationSummary_Id = &sJ6Bk
+var BenefitAllocationSummary_Catalog = &sYTXj
+var BenefitAllocationSummary_Arn = &s1t1o
+var BenefitAllocationSummary_Status = &sMxmq
+var BenefitAllocationSummary_StatusReason = &s9AdH
+var BenefitAllocationSummary_Name = &s7Sw4
+var BenefitAllocationSummary_BenefitId = &spxvL
+var BenefitAllocationSummary_BenefitApplicationId = &smQBh
+var BenefitAllocationSummary_FulfillmentTypes = &s9dmH
+var BenefitAllocationSummary_CreatedAt = &sPqMU
+var BenefitAllocationSummary_ExpiresAt = &sExWb
+var BenefitAllocationSummary_ApplicableBenefitIds = &saA4P
+
+var _BenefitApplicationDescription = &sk3sG
+
+var _BenefitApplicationId = &s7BHi
+
+var _BenefitApplicationIdentifier = &sEekD
+
+var _BenefitApplicationIdentifierList = &sSIjT
+var _BenefitApplicationIdentifierList_member = &s8k7W
+
+var _BenefitApplicationName = &sexPd
+
+var _BenefitApplicationStage = &sJJeK
+
+var BenefitApplicationStatus = &suqwe
+var BenefitApplicationStatus_PENDING_SUBMISSION = &sGhLy
+var BenefitApplicationStatus_IN_REVIEW = &scg6i
+var BenefitApplicationStatus_ACTION_REQUIRED = &smGC2
+var BenefitApplicationStatus_APPROVED = &sNhgL
+var BenefitApplicationStatus_REJECTED = &sjmJY
+var BenefitApplicationStatus_CANCELED = &s9TkW
+
+var _BenefitApplicationSummaries = &sywEM
+var _BenefitApplicationSummaries_member = &sKA9k
+
+var BenefitApplicationSummary = &sZxkz
+var BenefitApplicationSummary_Catalog = &soDqr
+var BenefitApplicationSummary_Name = &sU4Wh
+var BenefitApplicationSummary_Id = &sCFDn
+var BenefitApplicationSummary_Arn = &sThOY
+var BenefitApplicationSummary_BenefitId = &sHU04
+var BenefitApplicationSummary_Programs = &swyfz
+var BenefitApplicationSummary_FulfillmentTypes = &swYNv
+var BenefitApplicationSummary_Status = &sgvZv
+var BenefitApplicationSummary_Stage = &sP6Nb
+var BenefitApplicationSummary_CreatedAt = &s5Da0
+var BenefitApplicationSummary_UpdatedAt = &sfZKs
+var BenefitApplicationSummary_BenefitApplicationDetails = &saBbF
+var BenefitApplicationSummary_AssociatedResources = &sRvyE
+
+var _BenefitId = &sJuTg
+
+var _BenefitIdentifiers = &sT4We
+var _BenefitIdentifiers_member = &sdUGZ
+
+var _BenefitIds = &slnXT
+var _BenefitIds_member = &sXnAM
+
+var BenefitStatus = &saxuB
+var BenefitStatus_ACTIVE = &swifT
+var BenefitStatus_INACTIVE = &sOMKd
+
+var _BenefitStatuses = &sFDUn
+var _BenefitStatuses_member = &sV0wL
+
+var _BenefitSummaries = &sQopU
+var _BenefitSummaries_member = &sTi7W
+
+var BenefitSummary = &szk2z
+var BenefitSummary_Id = &stTg3
+var BenefitSummary_Catalog = &sQreZ
+var BenefitSummary_Arn = &sRIP2
+var BenefitSummary_Name = &sKG7G
+var BenefitSummary_Description = &sDOtR
+var BenefitSummary_Programs = &sOMgi
+var BenefitSummary_FulfillmentTypes = &sz6e1
+var BenefitSummary_Status = &sKu7I
+
+var _CatalogName = &solCF
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ConsumableDetails = &sE364
+var ConsumableDetails_AllocatedAmount = &sLROW
+var ConsumableDetails_RemainingAmount = &sf4GJ
+var ConsumableDetails_UtilizedAmount = &sh7sF
+var ConsumableDetails_IssuanceDetails = &s9uUP
+
+var Contact = &szwvF
+var Contact_Email = &s4sG1
+var Contact_FirstName = &ssSBz
+var Contact_LastName = &s095e
+var Contact_BusinessTitle = &smOAo
+var Contact_Phone = &sAE17
+
+var _ContactEmail = &sGRkB
+
+var _ContactFirstName = &sawBU
+
+var _ContactLastName = &sWn6X
+
+var _ContactPhone = &sIhcz
+
+var _Contacts = &slM4s
+var _Contacts_member = &sqyyD
+
+var CreditCode = &sAa8X
+var CreditCode_AwsAccountId = &siGCf
+var CreditCode_Value = &sxGNC
+var CreditCode_AwsCreditCode = &svvUf
+var CreditCode_Status = &s5KYn
+var CreditCode_IssuedAt = &sixaS
+var CreditCode_ExpiresAt = &s1kuo
+
+var _CreditCodes = &s6myu
+var _CreditCodes_member = &sYem0
+
+var CreditDetails = &sCQHI
+var CreditDetails_AllocatedAmount = &sJX3S
+var CreditDetails_IssuedAmount = &sndHg
+var CreditDetails_Codes = &st48Q
+
+var CurrencyCode = &sFV2L
+var CurrencyCode_AED = &sm7y1
+var CurrencyCode_AMD = &sGSRa
+var CurrencyCode_ARS = &sD1Ct
+var CurrencyCode_AUD = &sAibF
+var CurrencyCode_AWG = &sJz2N
+var CurrencyCode_AZN = &scdbQ
+var CurrencyCode_BBD = &s6Joo
+var CurrencyCode_BDT = &sivVy
+var CurrencyCode_BGN = &stnRE
+var CurrencyCode_BMD = &spH1U
+var CurrencyCode_BND = &s2Zsz
+var CurrencyCode_BOB = &s1DFe
+var CurrencyCode_BRL = &syX03
+var CurrencyCode_BSD = &sxgKT
+var CurrencyCode_BYR = &sdl2l
+var CurrencyCode_BZD = &stEk6
+var CurrencyCode_CAD = &scUz9
+var CurrencyCode_CHF = &shny0
+var CurrencyCode_CLP = &sLjbT
+var CurrencyCode_CNY = &sy79F
+var CurrencyCode_COP = &sJhpo
+var CurrencyCode_CRC = &sKxKx
+var CurrencyCode_CZK = &s7WkB
+var CurrencyCode_DKK = &snuIp
+var CurrencyCode_DOP = &s8pkK
+var CurrencyCode_EEK = &sNhrb
+var CurrencyCode_EGP = &s62RC
+var CurrencyCode_EUR = &sYoCm
+var CurrencyCode_GBP = &sZahr
+var CurrencyCode_GEL = &sPlGZ
+var CurrencyCode_GHS = &s33dn
+var CurrencyCode_GTQ = &sETtW
+var CurrencyCode_GYD = &sBGpj
+var CurrencyCode_HKD = &sO2fs
+var CurrencyCode_HNL = &sv8o4
+var CurrencyCode_HRK = &sU8ql
+var CurrencyCode_HTG = &s8j64
+var CurrencyCode_HUF = &swnff
+var CurrencyCode_IDR = &sIoCH
+var CurrencyCode_ILS = &s5Ut2
+var CurrencyCode_INR = &sqsg1
+var CurrencyCode_ISK = &sVsm3
+var CurrencyCode_JMD = &scCnP
+var CurrencyCode_JPY = &srwpZ
+var CurrencyCode_KES = &sbpaD
+var CurrencyCode_KHR = &sbBw3
+var CurrencyCode_KRW = &sWHvy
+var CurrencyCode_KYD = &sU474
+var CurrencyCode_KZT = &sGqQL
+var CurrencyCode_LBP = &spWhT
+var CurrencyCode_LKR = &su9HJ
+var CurrencyCode_LTL = &sve8Y
+var CurrencyCode_LVL = &sTRS5
+var CurrencyCode_MAD = &seMWm
+var CurrencyCode_MNT = &sK6To
+var CurrencyCode_MOP = &sY0w4
+var CurrencyCode_MUR = &s6EIi
+var CurrencyCode_MVR = &sX5j1
+var CurrencyCode_MXN = &ssRBX
+var CurrencyCode_MYR = &s0kIO
+var CurrencyCode_NAD = &sU7Ei
+var CurrencyCode_NGN = &sTWZ0
+var CurrencyCode_NIO = &skT3d
+var CurrencyCode_NOK = &sXk64
+var CurrencyCode_NZD = &ssgkr
+var CurrencyCode_PAB = &sv4jt
+var CurrencyCode_PEN = &sWsxl
+var CurrencyCode_PHP = &spA68
+var CurrencyCode_PKR = &spSS7
+var CurrencyCode_PLN = &sS0Dr
+var CurrencyCode_PYG = &stslw
+var CurrencyCode_QAR = &sFjaZ
+var CurrencyCode_RON = &sIQ7N
+var CurrencyCode_RUB = &sl6C3
+var CurrencyCode_SAR = &svgRJ
+var CurrencyCode_SEK = &szdGO
+var CurrencyCode_SGD = &sFVDH
+var CurrencyCode_SIT = &smAMU
+var CurrencyCode_SKK = &sstR1
+var CurrencyCode_THB = &sthkz
+var CurrencyCode_TND = &sWxiH
+var CurrencyCode_TRY = &sSHzn
+var CurrencyCode_TTD = &sJ38d
+var CurrencyCode_TWD = &sEY0K
+var CurrencyCode_TZS = &sZUvR
+var CurrencyCode_UAH = &sNxNZ
+var CurrencyCode_USD = &sSgwr
+var CurrencyCode_UYU = &sVMOK
+var CurrencyCode_UZS = &sdBkR
+var CurrencyCode_VND = &sFRYk
+var CurrencyCode_XAF = &s6CrK
+var CurrencyCode_XCD = &sxn0l
+var CurrencyCode_XOF = &s1BSX
+var CurrencyCode_XPF = &sOQq2
+var CurrencyCode_ZAR = &sn6F8
+
+var DisbursementDetails = &sR6Ko
+var DisbursementDetails_DisbursedAmount = &sO448
+var DisbursementDetails_IssuanceDetails = &sx5US
+
+var FileDetail = &svYcn
+var FileDetail_FileURI = &sdqqt
+var FileDetail_BusinessUseCase = &s1wxS
+var FileDetail_FileName = &sCftL
+var FileDetail_FileStatus = &sFxIP
+var FileDetail_FileStatusReason = &s5Dfo
+var FileDetail_FileType = &sUiK6
+var FileDetail_CreatedBy = &sYP8N
+var FileDetail_CreatedAt = &skL5V
+
+var _FileDetails = &soqdw
+var _FileDetails_member = &sTQjr
+
+var FileInput = &s1gKb
+var FileInput_FileURI = &shT1t
+var FileInput_BusinessUseCase = &sWMlR
+
+var _FileInputDetails = &sifhi
+var _FileInputDetails_member = &sWqTb
+
+var FileType = &sZFQz
+var FileType_DOC = &sf1XQ
+var FileType_DOCX = &snKxx
+var FileType_XLSX = &sexFP
+var FileType_PPTX = &sXZOh
+var FileType_PDF = &sJQnj
+var FileType_PNG = &sYNEP
+var FileType_JPG = &sILLV
+var FileType_SVG = &s1yrd
+var FileType_CSV = &s6Rvx
+
+var _FileURI = &sX3iz
+
+var FulfillmentDetails = &swnsD
+var FulfillmentDetails_DisbursementDetails = &sdD13
+var FulfillmentDetails_ConsumableDetails = &sXpi6
+var FulfillmentDetails_CreditDetails = &sDjbC
+var FulfillmentDetails_AccessDetails = &sygu1
+
+var FulfillmentType = &s7mWi
+var FulfillmentType_CREDITS = &sB7ne
+var FulfillmentType_CASH = &sp0PJ
+var FulfillmentType_ACCESS = &s3qN0
+
+var _FulfillmentTypes = &s4uwx
+var _FulfillmentTypes_member = &ssVpz
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var IssuanceDetail = &sYEds
+var IssuanceDetail_IssuanceId = &s2zaZ
+var IssuanceDetail_IssuanceAmount = &soKZm
+var IssuanceDetail_IssuedAt = &s9PKK
+
+var MonetaryValue = &smqJR
+var MonetaryValue_Amount = &sP54f
+var MonetaryValue_CurrencyCode = &s5XMQ
+
+var _Program = &seL38
+
+var _Programs = &sIUUi
+var _Programs_member = &sfsiQ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ResourceType = &s7i0o
+var ResourceType_OPPORTUNITY = &s81nq
+var ResourceType_BENEFIT_ALLOCATION = &svc3T
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_ResourceId = &sqrVz
+var ServiceQuotaExceededException_ResourceType = &sMaID
+var ServiceQuotaExceededException_QuotaCode = &se66I
+
+var _Stages = &sKlEh
+var _Stages_member = &sl4p7
+
+var _Statuses = &sbUUd
+var _Statuses_member = &s3pIz
+
+var _StatusReasonCode = &sWNaZ
+
+var _StatusReasonCodes = &sUcGY
+var _StatusReasonCodes_member = &sUxnU
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TaggableResourceArn = &svEEy
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Timestamp = &snIVj
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+var ValidationException_FieldList = &sxS1L
+
+var ValidationExceptionErrorCode = &sSEsy
+var ValidationExceptionErrorCode_REQUIRED_FIELD_MISSING = &sG5xq
+var ValidationExceptionErrorCode_INVALID_ENUM_VALUE = &spj0v
+var ValidationExceptionErrorCode_INVALID_STRING_FORMAT = &sB79A
+var ValidationExceptionErrorCode_INVALID_VALUE = &sKRXA
+var ValidationExceptionErrorCode_NOT_ENOUGH_VALUES = &s8a6R
+var ValidationExceptionErrorCode_TOO_MANY_VALUES = &sqOPq
+var ValidationExceptionErrorCode_INVALID_RESOURCE_STATE = &srAZ1
+var ValidationExceptionErrorCode_DUPLICATE_KEY_VALUE = &sSGBp
+var ValidationExceptionErrorCode_VALUE_OUT_OF_RANGE = &sAOuc
+var ValidationExceptionErrorCode_ACTION_NOT_PERMITTED = &saUdv
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_Name = &sOabi
+var ValidationExceptionField_Message = &sDjRF
+var ValidationExceptionField_Code = &so1ke
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+var ValidationExceptionReason_BUSINESS_VALIDATION_FAILED = &shOBy
+
+var AmendBenefitApplicationInput = &sn4rD
+var AmendBenefitApplicationInput_Catalog = &sMUy9
+var AmendBenefitApplicationInput_ClientToken = &s0swp
+var AmendBenefitApplicationInput_Revision = &sif0S
+var AmendBenefitApplicationInput_Identifier = &sv9ta
+var AmendBenefitApplicationInput_AmendmentReason = &sNlnQ
+var AmendBenefitApplicationInput_Amendments = &szomx
+
+var AmendBenefitApplicationOutput = &sma9V
+
+var AssociateBenefitApplicationResourceInput = &s3vO7
+var AssociateBenefitApplicationResourceInput_Catalog = &se53e
+var AssociateBenefitApplicationResourceInput_BenefitApplicationIdentifier = &supEk
+var AssociateBenefitApplicationResourceInput_ResourceArn = &s0eR8
+
+var AssociateBenefitApplicationResourceOutput = &sLdxs
+var AssociateBenefitApplicationResourceOutput_Id = &sgmg4
+var AssociateBenefitApplicationResourceOutput_Arn = &spbWQ
+var AssociateBenefitApplicationResourceOutput_Revision = &syKEP
+
+var CancelBenefitApplicationInput = &sog7j
+var CancelBenefitApplicationInput_Catalog = &s0RQH
+var CancelBenefitApplicationInput_ClientToken = &s6eER
+var CancelBenefitApplicationInput_Identifier = &sF5qJ
+var CancelBenefitApplicationInput_Reason = &s9XzS
+
+var CancelBenefitApplicationOutput = &s0a2F
+
+var CreateBenefitApplicationInput = &s4zK7
+var CreateBenefitApplicationInput_Catalog = &snsFG
+var CreateBenefitApplicationInput_ClientToken = &sNS9v
+var CreateBenefitApplicationInput_Name = &su19G
+var CreateBenefitApplicationInput_Description = &sVCbc
+var CreateBenefitApplicationInput_BenefitIdentifier = &sDbL3
+var CreateBenefitApplicationInput_FulfillmentTypes = &sq4RP
+var CreateBenefitApplicationInput_BenefitApplicationDetails = &su00n
+var CreateBenefitApplicationInput_Tags = &sC3hF
+var CreateBenefitApplicationInput_AssociatedResources = &sNtlf
+var CreateBenefitApplicationInput_PartnerContacts = &sIYdM
+var CreateBenefitApplicationInput_FileDetails = &swBzJ
+
+var CreateBenefitApplicationOutput = &sCnY3
+var CreateBenefitApplicationOutput_Id = &sC8yd
+var CreateBenefitApplicationOutput_Arn = &sEL4f
+var CreateBenefitApplicationOutput_Revision = &sW0fM
+
+var DisassociateBenefitApplicationResourceInput = &s4eVG
+var DisassociateBenefitApplicationResourceInput_Catalog = &ssSd9
+var DisassociateBenefitApplicationResourceInput_BenefitApplicationIdentifier = &srdGp
+var DisassociateBenefitApplicationResourceInput_ResourceArn = &sGu8V
+
+var DisassociateBenefitApplicationResourceOutput = &sOs47
+var DisassociateBenefitApplicationResourceOutput_Id = &sSJ3L
+var DisassociateBenefitApplicationResourceOutput_Arn = &sWc8x
+var DisassociateBenefitApplicationResourceOutput_Revision = &sQ5fG
+
+var GetBenefitAllocationInput = &sgEkd
+var GetBenefitAllocationInput_Catalog = &s0WpK
+var GetBenefitAllocationInput_Identifier = &s6hzK
+
+var GetBenefitAllocationOutput = &sF36I
+var GetBenefitAllocationOutput_Id = &sKkHL
+var GetBenefitAllocationOutput_Catalog = &sCsUK
+var GetBenefitAllocationOutput_Arn = &sWxLy
+var GetBenefitAllocationOutput_Name = &scBII
+var GetBenefitAllocationOutput_Description = &sUqJe
+var GetBenefitAllocationOutput_Status = &syvnQ
+var GetBenefitAllocationOutput_StatusReason = &s5QYB
+var GetBenefitAllocationOutput_BenefitApplicationId = &s7E9R
+var GetBenefitAllocationOutput_BenefitId = &sf0Pi
+var GetBenefitAllocationOutput_FulfillmentType = &sbiE1
+var GetBenefitAllocationOutput_ApplicableBenefitIds = &sqE08
+var GetBenefitAllocationOutput_FulfillmentDetail = &shfMK
+var GetBenefitAllocationOutput_CreatedAt = &sEFCD
+var GetBenefitAllocationOutput_UpdatedAt = &sWxpX
+var GetBenefitAllocationOutput_StartsAt = &sSclK
+var GetBenefitAllocationOutput_ExpiresAt = &sRVpz
+
+var GetBenefitApplicationInput = &sZcXe
+var GetBenefitApplicationInput_Catalog = &s9uHW
+var GetBenefitApplicationInput_Identifier = &sRAgg
+
+var GetBenefitApplicationOutput = &sEdvl
+var GetBenefitApplicationOutput_Id = &s8mnf
+var GetBenefitApplicationOutput_Arn = &s8FUP
+var GetBenefitApplicationOutput_Catalog = &sTvxS
+var GetBenefitApplicationOutput_BenefitId = &sVu7B
+var GetBenefitApplicationOutput_Name = &sXymN
+var GetBenefitApplicationOutput_Description = &sIt1v
+var GetBenefitApplicationOutput_FulfillmentTypes = &sKZ5g
+var GetBenefitApplicationOutput_BenefitApplicationDetails = &soD7n
+var GetBenefitApplicationOutput_Programs = &sxRSD
+var GetBenefitApplicationOutput_Status = &sx857
+var GetBenefitApplicationOutput_Stage = &sAQdK
+var GetBenefitApplicationOutput_StatusReason = &slVMx
+var GetBenefitApplicationOutput_StatusReasonCode = &sfFtI
+var GetBenefitApplicationOutput_StatusReasonCodes = &sYFdN
+var GetBenefitApplicationOutput_CreatedAt = &sZNtn
+var GetBenefitApplicationOutput_UpdatedAt = &sAVDq
+var GetBenefitApplicationOutput_Revision = &sv3ub
+var GetBenefitApplicationOutput_AssociatedResources = &sGPZ3
+var GetBenefitApplicationOutput_PartnerContacts = &s729H
+var GetBenefitApplicationOutput_FileDetails = &s7D8B
+
+var GetBenefitInput = &sVIfJ
+var GetBenefitInput_Catalog = &so4gO
+var GetBenefitInput_Identifier = &sVvyr
+
+var GetBenefitOutput = &ssFui
+var GetBenefitOutput_Id = &sEjjV
+var GetBenefitOutput_Catalog = &s7JTf
+var GetBenefitOutput_Arn = &se11P
+var GetBenefitOutput_Name = &s5KRz
+var GetBenefitOutput_Description = &spEjE
+var GetBenefitOutput_Programs = &sYkkA
+var GetBenefitOutput_FulfillmentTypes = &spSZh
+var GetBenefitOutput_BenefitRequestSchema = &skA0h
+var GetBenefitOutput_Status = &s1K92
+
+var ListBenefitAllocationsInput = &sCkSL
+var ListBenefitAllocationsInput_Catalog = &s4S57
+var ListBenefitAllocationsInput_FulfillmentTypes = &sVBuv
+var ListBenefitAllocationsInput_BenefitIdentifiers = &sbP2r
+var ListBenefitAllocationsInput_BenefitApplicationIdentifiers = &smWVy
+var ListBenefitAllocationsInput_Status = &sCEDq
+var ListBenefitAllocationsInput_MaxResults = &sNAXx
+var ListBenefitAllocationsInput_NextToken = &sH5fC
+
+var ListBenefitAllocationsOutput = &s0BU5
+var ListBenefitAllocationsOutput_BenefitAllocationSummaries = &siN6B
+var ListBenefitAllocationsOutput_NextToken = &se1ps
+
+var ListBenefitApplicationsInput = &s9Ny0
+var ListBenefitApplicationsInput_Catalog = &sCLTB
+var ListBenefitApplicationsInput_Programs = &sDXyX
+var ListBenefitApplicationsInput_FulfillmentTypes = &sQrTw
+var ListBenefitApplicationsInput_BenefitIdentifiers = &sNhi4
+var ListBenefitApplicationsInput_Status = &s15Ow
+var ListBenefitApplicationsInput_Stages = &sDIJt
+var ListBenefitApplicationsInput_AssociatedResources = &sJHMw
+var ListBenefitApplicationsInput_AssociatedResourceArns = &sfruU
+var ListBenefitApplicationsInput_MaxResults = &sGvky
+var ListBenefitApplicationsInput_NextToken = &sWn3F
+
+var ListBenefitApplicationsOutput = &s4Xhr
+var ListBenefitApplicationsOutput_BenefitApplicationSummaries = &sLCXY
+var ListBenefitApplicationsOutput_NextToken = &sCDk4
+
+var ListBenefitsInput = &s0rsP
+var ListBenefitsInput_Catalog = &s1IUc
+var ListBenefitsInput_Programs = &sPzS0
+var ListBenefitsInput_FulfillmentTypes = &sFDOz
+var ListBenefitsInput_Status = &sfJmi
+var ListBenefitsInput_MaxResults = &so7CF
+var ListBenefitsInput_NextToken = &sYK8v
+
+var ListBenefitsOutput = &srQf5
+var ListBenefitsOutput_BenefitSummaries = &sBIqI
+var ListBenefitsOutput_NextToken = &s3YeR
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RecallBenefitApplicationInput = &s5ij1
+var RecallBenefitApplicationInput_Catalog = &sPnJI
+var RecallBenefitApplicationInput_ClientToken = &sZaNm
+var RecallBenefitApplicationInput_Identifier = &sFRbj
+var RecallBenefitApplicationInput_Reason = &s1lfC
+
+var RecallBenefitApplicationOutput = &sON2C
+
+var SubmitBenefitApplicationInput = &sosQv
+var SubmitBenefitApplicationInput_Catalog = &sD7xy
+var SubmitBenefitApplicationInput_Identifier = &sTBrP
+
+var SubmitBenefitApplicationOutput = &sa20g
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateBenefitApplicationInput = &sGgxA
+var UpdateBenefitApplicationInput_Catalog = &sSffT
+var UpdateBenefitApplicationInput_ClientToken = &sqS6B
+var UpdateBenefitApplicationInput_Name = &se8dl
+var UpdateBenefitApplicationInput_Description = &swNUm
+var UpdateBenefitApplicationInput_Identifier = &sHwao
+var UpdateBenefitApplicationInput_Revision = &syZtT
+var UpdateBenefitApplicationInput_BenefitApplicationDetails = &s7yK0
+var UpdateBenefitApplicationInput_PartnerContacts = &svChq
+var UpdateBenefitApplicationInput_FileDetails = &si3y7
+
+var UpdateBenefitApplicationOutput = &sYpzi
+var UpdateBenefitApplicationOutput_Id = &s7yhp
+var UpdateBenefitApplicationOutput_Arn = &sTws0
+var UpdateBenefitApplicationOutput_Revision = &sIBlh
+
+var PartnerCentralBenefitsService = &smithy.ServiceSchema{Schema: &sVzaq, Version: "2018-05-10"}

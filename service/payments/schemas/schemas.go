@@ -7,1157 +7,990 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchGetFinancialRecord                                   smithy.SchemaExtensions
-	eGetAccountBalance                                         smithy.SchemaExtensions
-	eGetFinancialRecord                                        smithy.SchemaExtensions
-	eGetPaymentInstrument                                      smithy.SchemaExtensions
-	eListFinancialRecords                                      smithy.SchemaExtensions
-	eListPaymentInstruments                                    smithy.SchemaExtensions
-	e_AWSPayments                                              smithy.SchemaExtensions
-	eAccessDeniedException                                     smithy.SchemaExtensions
-	eAccessDeniedException_message                             smithy.SchemaExtensions
-	eAccessDeniedException_reason                              smithy.SchemaExtensions
-	eAccessDeniedExceptionReason                               smithy.SchemaExtensions
-	eAccessDeniedExceptionReason_NOT_AUTHORIZED                smithy.SchemaExtensions
-	eAccessDeniedExceptionReason_INVALID_ACCOUNT_STATE         smithy.SchemaExtensions
-	eAccessDeniedExceptionReason_OTHER                         smithy.SchemaExtensions
-	eAccountBalance                                            smithy.SchemaExtensions
-	eAccountBalance_amount                                     smithy.SchemaExtensions
-	eAccountBalance_merchantOfRecord                           smithy.SchemaExtensions
-	e_AccountBalanceList                                       smithy.SchemaExtensions
-	e_AccountBalanceList_member                                smithy.SchemaExtensions
-	e_AccountHolderName                                        smithy.SchemaExtensions
-	eBalances                                                  smithy.SchemaExtensions
-	eBalances_outstanding                                      smithy.SchemaExtensions
-	eBalances_processing                                       smithy.SchemaExtensions
-	eBalances_settled                                          smithy.SchemaExtensions
-	eBalances_canceled                                         smithy.SchemaExtensions
-	eBalanceType                                               smithy.SchemaExtensions
-	eBalanceType_INVOICES_DUE                                  smithy.SchemaExtensions
-	eBalanceType_INVOICES_PAST_DUE                             smithy.SchemaExtensions
-	eBalanceType_OUTSTANDING_CREDIT_MEMOS                      smithy.SchemaExtensions
-	e_BankAccountNumberTail                                    smithy.SchemaExtensions
-	eBankAccountType                                           smithy.SchemaExtensions
-	eBankAccountType_CHECKING                                  smithy.SchemaExtensions
-	eBankAccountType_SAVINGS                                   smithy.SchemaExtensions
-	e_BankCode                                                 smithy.SchemaExtensions
-	e_BankName                                                 smithy.SchemaExtensions
-	eBatchErrorCode                                            smithy.SchemaExtensions
-	eBatchErrorCode_NOT_FOUND                                  smithy.SchemaExtensions
-	eBatchErrorCode_INTERNAL_ERROR                             smithy.SchemaExtensions
-	eBillingPeriod                                             smithy.SchemaExtensions
-	eBillingPeriod_startDate                                   smithy.SchemaExtensions
-	eBillingPeriod_endDate                                     smithy.SchemaExtensions
-	eBusinessUnit                                              smithy.SchemaExtensions
-	eBusinessUnit_merchantOfRecord                             smithy.SchemaExtensions
-	eBusinessUnit_lineOfBusiness                               smithy.SchemaExtensions
-	eCard                                                      smithy.SchemaExtensions
-	eCard_brand                                                smithy.SchemaExtensions
-	eCard_last4                                                smithy.SchemaExtensions
-	eCard_expirationMonth                                      smithy.SchemaExtensions
-	eCard_expirationYear                                       smithy.SchemaExtensions
-	eCard_cardType                                             smithy.SchemaExtensions
-	eCard_issuingBank                                          smithy.SchemaExtensions
-	eCard_issuerCountry                                        smithy.SchemaExtensions
-	eCardBrand                                                 smithy.SchemaExtensions
-	eCardBrand_VISA                                            smithy.SchemaExtensions
-	eCardBrand_MASTERCARD                                      smithy.SchemaExtensions
-	eCardBrand_AMEX                                            smithy.SchemaExtensions
-	eCardBrand_DISCOVER                                        smithy.SchemaExtensions
-	eCardBrand_JCB                                             smithy.SchemaExtensions
-	eCardBrand_RUPAY                                           smithy.SchemaExtensions
-	eCardBrand_CHINA_UNIONPAY                                  smithy.SchemaExtensions
-	eCardType                                                  smithy.SchemaExtensions
-	eCardType_CREDIT                                           smithy.SchemaExtensions
-	eCardType_DEBIT                                            smithy.SchemaExtensions
-	eCnBankRedirect                                            smithy.SchemaExtensions
-	eCnBankRedirect_bankCode                                   smithy.SchemaExtensions
-	e_CountryCode                                              smithy.SchemaExtensions
-	eCreditMemoDetails                                         smithy.SchemaExtensions
-	eCreditMemoDetails_invoiceId                               smithy.SchemaExtensions
-	eCreditMemoDetails_billingPeriod                           smithy.SchemaExtensions
-	eCurrencyAmount                                            smithy.SchemaExtensions
-	eCurrencyAmount_value                                      smithy.SchemaExtensions
-	eCurrencyAmount_currency                                   smithy.SchemaExtensions
-	e_CurrencyCode                                             smithy.SchemaExtensions
-	e_DecimalString                                            smithy.SchemaExtensions
-	e_DisplayLabel                                             smithy.SchemaExtensions
-	eDueStatus                                                 smithy.SchemaExtensions
-	eDueStatus_DUE                                             smithy.SchemaExtensions
-	eDueStatus_PAST_DUE                                        smithy.SchemaExtensions
-	e_ExpirationMonth                                          smithy.SchemaExtensions
-	e_ExpirationYear                                           smithy.SchemaExtensions
-	eFinancialRecord                                           smithy.SchemaExtensions
-	eFinancialRecord_id                                        smithy.SchemaExtensions
-	eFinancialRecord_type                                      smithy.SchemaExtensions
-	eFinancialRecord_businessUnit                              smithy.SchemaExtensions
-	eFinancialRecord_amount                                    smithy.SchemaExtensions
-	eFinancialRecord_balances                                  smithy.SchemaExtensions
-	eFinancialRecord_settlementStatus                          smithy.SchemaExtensions
-	eFinancialRecord_status                                    smithy.SchemaExtensions
-	eFinancialRecord_issuedAt                                  smithy.SchemaExtensions
-	eFinancialRecord_closedAt                                  smithy.SchemaExtensions
-	eFinancialRecord_details                                   smithy.SchemaExtensions
-	eFinancialRecordDetails                                    smithy.SchemaExtensions
-	eFinancialRecordDetails_invoiceDetails                     smithy.SchemaExtensions
-	eFinancialRecordDetails_creditMemoDetails                  smithy.SchemaExtensions
-	eFinancialRecordError                                      smithy.SchemaExtensions
-	eFinancialRecordError_key                                  smithy.SchemaExtensions
-	eFinancialRecordError_code                                 smithy.SchemaExtensions
-	eFinancialRecordError_message                              smithy.SchemaExtensions
-	e_FinancialRecordErrorList                                 smithy.SchemaExtensions
-	e_FinancialRecordErrorList_member                          smithy.SchemaExtensions
-	e_FinancialRecordId                                        smithy.SchemaExtensions
-	e_FinancialRecordIdentifier                                smithy.SchemaExtensions
-	eFinancialRecordKey                                        smithy.SchemaExtensions
-	eFinancialRecordKey_identifier                             smithy.SchemaExtensions
-	eFinancialRecordKey_invoiceIdentifier                      smithy.SchemaExtensions
-	e_FinancialRecordKeyList                                   smithy.SchemaExtensions
-	e_FinancialRecordKeyList_member                            smithy.SchemaExtensions
-	e_FinancialRecordList                                      smithy.SchemaExtensions
-	e_FinancialRecordList_member                               smithy.SchemaExtensions
-	eFinancialRecordSortField                                  smithy.SchemaExtensions
-	eFinancialRecordSortField_ISSUED_AT                        smithy.SchemaExtensions
-	eFinancialRecordStatus                                     smithy.SchemaExtensions
-	eFinancialRecordStatus_OUTSTANDING                         smithy.SchemaExtensions
-	eFinancialRecordStatus_PROCESSING                          smithy.SchemaExtensions
-	eFinancialRecordStatus_SETTLED                             smithy.SchemaExtensions
-	eFinancialRecordStatus_CANCELED                            smithy.SchemaExtensions
-	eFinancialRecordSummary                                    smithy.SchemaExtensions
-	eFinancialRecordSummary_id                                 smithy.SchemaExtensions
-	eFinancialRecordSummary_type                               smithy.SchemaExtensions
-	eFinancialRecordSummary_businessUnit                       smithy.SchemaExtensions
-	eFinancialRecordSummary_amount                             smithy.SchemaExtensions
-	eFinancialRecordSummary_balances                           smithy.SchemaExtensions
-	eFinancialRecordSummary_settlementStatus                   smithy.SchemaExtensions
-	eFinancialRecordSummary_status                             smithy.SchemaExtensions
-	eFinancialRecordSummary_issuedAt                           smithy.SchemaExtensions
-	eFinancialRecordSummary_closedAt                           smithy.SchemaExtensions
-	e_FinancialRecordSummaryList                               smithy.SchemaExtensions
-	e_FinancialRecordSummaryList_member                        smithy.SchemaExtensions
-	eFinancialRecordType                                       smithy.SchemaExtensions
-	eFinancialRecordType_INVOICE                               smithy.SchemaExtensions
-	eFinancialRecordType_CREDIT_MEMO                           smithy.SchemaExtensions
-	e_FinancialRecordTypeList                                  smithy.SchemaExtensions
-	e_FinancialRecordTypeList_member                           smithy.SchemaExtensions
-	eInNetBanking                                              smithy.SchemaExtensions
-	eInNetBanking_bankCode                                     smithy.SchemaExtensions
-	eInNetBanking_bankName                                     smithy.SchemaExtensions
-	eInternalServerException                                   smithy.SchemaExtensions
-	eInternalServerException_message                           smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds                 smithy.SchemaExtensions
-	eInvoiceDetails                                            smithy.SchemaExtensions
-	eInvoiceDetails_invoiceId                                  smithy.SchemaExtensions
-	eInvoiceDetails_dueStatus                                  smithy.SchemaExtensions
-	eInvoiceDetails_billingPeriod                              smithy.SchemaExtensions
-	eInvoiceDetails_dueDate                                    smithy.SchemaExtensions
-	eInvoiceDetails_paymentTerms                               smithy.SchemaExtensions
-	eInvoiceDetails_invoiceFrequency                           smithy.SchemaExtensions
-	eInvoiceFrequency                                          smithy.SchemaExtensions
-	eInvoiceFrequency_ONE_TIME                                 smithy.SchemaExtensions
-	eInvoiceFrequency_RECURRING                                smithy.SchemaExtensions
-	e_InvoiceId                                                smithy.SchemaExtensions
-	e_Last4                                                    smithy.SchemaExtensions
-	eLineOfBusiness                                            smithy.SchemaExtensions
-	eLineOfBusiness_AWS_CLOUD_SERVICES                         smithy.SchemaExtensions
-	eLineOfBusiness_PROSERVE_MARKETING_AND_TRAINING            smithy.SchemaExtensions
-	eLineOfBusiness_AWS_MARKETPLACE                            smithy.SchemaExtensions
-	e_MaxResults                                               smithy.SchemaExtensions
-	e_MerchantOfRecord                                         smithy.SchemaExtensions
-	e_PaginationToken                                          smithy.SchemaExtensions
-	ePaymentInstrument                                         smithy.SchemaExtensions
-	ePaymentInstrument_arn                                     smithy.SchemaExtensions
-	ePaymentInstrument_paymentMethod                           smithy.SchemaExtensions
-	ePaymentInstrument_status                                  smithy.SchemaExtensions
-	ePaymentInstrument_details                                 smithy.SchemaExtensions
-	ePaymentInstrument_createdAt                               smithy.SchemaExtensions
-	ePaymentInstrument_updatedAt                               smithy.SchemaExtensions
-	e_PaymentInstrumentArn                                     smithy.SchemaExtensions
-	ePaymentInstrumentDetails                                  smithy.SchemaExtensions
-	ePaymentInstrumentDetails_card                             smithy.SchemaExtensions
-	ePaymentInstrumentDetails_usAchBankAccount                 smithy.SchemaExtensions
-	ePaymentInstrumentDetails_sepaBankAccount                  smithy.SchemaExtensions
-	ePaymentInstrumentDetails_ukBacsBankAccount                smithy.SchemaExtensions
-	ePaymentInstrumentDetails_inNetBanking                     smithy.SchemaExtensions
-	ePaymentInstrumentDetails_cnBankRedirect                   smithy.SchemaExtensions
-	ePaymentInstrumentDetails_upi                              smithy.SchemaExtensions
-	e_PaymentInstrumentId                                      smithy.SchemaExtensions
-	e_PaymentInstrumentIdentifier                              smithy.SchemaExtensions
-	ePaymentInstrumentStatus                                   smithy.SchemaExtensions
-	ePaymentInstrumentStatus_ACTIVE                            smithy.SchemaExtensions
-	ePaymentInstrumentStatus_PENDING_SETUP                     smithy.SchemaExtensions
-	ePaymentInstrumentStatus_SETUP_IN_PROGRESS                 smithy.SchemaExtensions
-	ePaymentInstrumentStatus_INVALID                           smithy.SchemaExtensions
-	ePaymentInstrumentSummary                                  smithy.SchemaExtensions
-	ePaymentInstrumentSummary_id                               smithy.SchemaExtensions
-	ePaymentInstrumentSummary_arn                              smithy.SchemaExtensions
-	ePaymentInstrumentSummary_paymentMethod                    smithy.SchemaExtensions
-	ePaymentInstrumentSummary_status                           smithy.SchemaExtensions
-	ePaymentInstrumentSummary_createdAt                        smithy.SchemaExtensions
-	ePaymentInstrumentSummary_updatedAt                        smithy.SchemaExtensions
-	e_PaymentInstrumentSummaryList                             smithy.SchemaExtensions
-	e_PaymentInstrumentSummaryList_member                      smithy.SchemaExtensions
-	ePaymentMethod                                             smithy.SchemaExtensions
-	ePaymentMethod_CARD                                        smithy.SchemaExtensions
-	ePaymentMethod_US_ACH_BANK_ACCOUNT                         smithy.SchemaExtensions
-	ePaymentMethod_SEPA_BANK_ACCOUNT                           smithy.SchemaExtensions
-	ePaymentMethod_UK_BACS_BANK_ACCOUNT                        smithy.SchemaExtensions
-	ePaymentMethod_IN_NET_BANKING                              smithy.SchemaExtensions
-	ePaymentMethod_CN_BANK_REDIRECT                            smithy.SchemaExtensions
-	ePaymentMethod_UPI                                         smithy.SchemaExtensions
-	ePaymentMethod_PIX                                         smithy.SchemaExtensions
-	ePaymentMethod_PAY_BY_INVOICE                              smithy.SchemaExtensions
-	e_PaymentTerms                                             smithy.SchemaExtensions
-	eResourceNotFoundException                                 smithy.SchemaExtensions
-	eResourceNotFoundException_message                         smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                      smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                    smithy.SchemaExtensions
-	eSepaBankAccount                                           smithy.SchemaExtensions
-	eSepaBankAccount_accountNumberTail                         smithy.SchemaExtensions
-	eSepaBankAccount_accountHolderName                         smithy.SchemaExtensions
-	eSepaBankAccount_bankName                                  smithy.SchemaExtensions
-	eSepaBankAccount_accountType                               smithy.SchemaExtensions
-	eSettlementStatus                                          smithy.SchemaExtensions
-	eSettlementStatus_OPEN                                     smithy.SchemaExtensions
-	eSettlementStatus_CLOSED                                   smithy.SchemaExtensions
-	e_SettlementStatusList                                     smithy.SchemaExtensions
-	e_SettlementStatusList_member                              smithy.SchemaExtensions
-	eSortOrder                                                 smithy.SchemaExtensions
-	eSortOrder_ASCENDING                                       smithy.SchemaExtensions
-	eSortOrder_DESCENDING                                      smithy.SchemaExtensions
-	eThrottlingException                                       smithy.SchemaExtensions
-	eThrottlingException_message                               smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                     smithy.SchemaExtensions
-	eUkBacsBankAccount                                         smithy.SchemaExtensions
-	eUkBacsBankAccount_accountNumberTail                       smithy.SchemaExtensions
-	eUkBacsBankAccount_accountHolderName                       smithy.SchemaExtensions
-	eUkBacsBankAccount_bankName                                smithy.SchemaExtensions
-	eUkBacsBankAccount_accountType                             smithy.SchemaExtensions
-	eUpi                                                       smithy.SchemaExtensions
-	eUpi_appName                                               smithy.SchemaExtensions
-	eUsAchBankAccount                                          smithy.SchemaExtensions
-	eUsAchBankAccount_accountNumberTail                        smithy.SchemaExtensions
-	eUsAchBankAccount_accountHolderName                        smithy.SchemaExtensions
-	eUsAchBankAccount_bankName                                 smithy.SchemaExtensions
-	eUsAchBankAccount_accountType                              smithy.SchemaExtensions
-	eValidationException                                       smithy.SchemaExtensions
-	eValidationException_message                               smithy.SchemaExtensions
-	eValidationException_reason                                smithy.SchemaExtensions
-	eValidationException_fieldList                             smithy.SchemaExtensions
-	eValidationExceptionField                                  smithy.SchemaExtensions
-	eValidationExceptionField_name                             smithy.SchemaExtensions
-	eValidationExceptionField_message                          smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                             smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                      smithy.SchemaExtensions
-	e_ValidationExceptionFieldName                             smithy.SchemaExtensions
-	eValidationExceptionReason                                 smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                    smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED         smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_PAGINATION_TOKEN        smithy.SchemaExtensions
-	eValidationExceptionReason_UNSUPPORTED_ACTION              smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                           smithy.SchemaExtensions
-	eBatchGetFinancialRecordRequest                            smithy.SchemaExtensions
-	eBatchGetFinancialRecordRequest_keys                       smithy.SchemaExtensions
-	eBatchGetFinancialRecordResponse                           smithy.SchemaExtensions
-	eBatchGetFinancialRecordResponse_financialRecords          smithy.SchemaExtensions
-	eBatchGetFinancialRecordResponse_errors                    smithy.SchemaExtensions
-	eGetAccountBalanceRequest                                  smithy.SchemaExtensions
-	eGetAccountBalanceRequest_balanceType                      smithy.SchemaExtensions
-	eGetAccountBalanceRequest_nextToken                        smithy.SchemaExtensions
-	eGetAccountBalanceRequest_maxResults                       smithy.SchemaExtensions
-	eGetAccountBalanceResponse                                 smithy.SchemaExtensions
-	eGetAccountBalanceResponse_accountBalances                 smithy.SchemaExtensions
-	eGetAccountBalanceResponse_nextToken                       smithy.SchemaExtensions
-	eGetFinancialRecordRequest                                 smithy.SchemaExtensions
-	eGetFinancialRecordRequest_identifier                      smithy.SchemaExtensions
-	eGetFinancialRecordRequest_invoiceIdentifier               smithy.SchemaExtensions
-	eGetFinancialRecordResponse                                smithy.SchemaExtensions
-	eGetFinancialRecordResponse_financialRecord                smithy.SchemaExtensions
-	eGetPaymentInstrumentRequest                               smithy.SchemaExtensions
-	eGetPaymentInstrumentRequest_identifier                    smithy.SchemaExtensions
-	eGetPaymentInstrumentResponse                              smithy.SchemaExtensions
-	eGetPaymentInstrumentResponse_paymentInstrument            smithy.SchemaExtensions
-	eListFinancialRecordsRequest                               smithy.SchemaExtensions
-	eListFinancialRecordsRequest_types                         smithy.SchemaExtensions
-	eListFinancialRecordsRequest_settlementStatuses            smithy.SchemaExtensions
-	eListFinancialRecordsRequest_issuedAfter                   smithy.SchemaExtensions
-	eListFinancialRecordsRequest_issuedBefore                  smithy.SchemaExtensions
-	eListFinancialRecordsRequest_sortBy                        smithy.SchemaExtensions
-	eListFinancialRecordsRequest_sortOrder                     smithy.SchemaExtensions
-	eListFinancialRecordsRequest_nextToken                     smithy.SchemaExtensions
-	eListFinancialRecordsRequest_maxResults                    smithy.SchemaExtensions
-	eListFinancialRecordsResponse                              smithy.SchemaExtensions
-	eListFinancialRecordsResponse_financialRecordSummaries     smithy.SchemaExtensions
-	eListFinancialRecordsResponse_nextToken                    smithy.SchemaExtensions
-	eListPaymentInstrumentsRequest                             smithy.SchemaExtensions
-	eListPaymentInstrumentsRequest_nextToken                   smithy.SchemaExtensions
-	eListPaymentInstrumentsRequest_maxResults                  smithy.SchemaExtensions
-	eListPaymentInstrumentsResponse                            smithy.SchemaExtensions
-	eListPaymentInstrumentsResponse_paymentInstrumentSummaries smithy.SchemaExtensions
-	eListPaymentInstrumentsResponse_nextToken                  smithy.SchemaExtensions
+const ns = "com.amazonaws.payments"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iBatchGetFinancialRecord         = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "BatchGetFinancialRecord"}
-	iGetAccountBalance               = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "GetAccountBalance"}
-	iGetFinancialRecord              = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "GetFinancialRecord"}
-	iGetPaymentInstrument            = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "GetPaymentInstrument"}
-	iListFinancialRecords            = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ListFinancialRecords"}
-	iListPaymentInstruments          = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ListPaymentInstruments"}
-	i_AWSPayments                    = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "AWSPayments"}
-	iAccessDeniedException           = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "AccessDeniedException"}
-	iAccessDeniedExceptionReason     = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "AccessDeniedExceptionReason"}
-	iAccountBalance                  = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "AccountBalance"}
-	i_AccountBalanceList             = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "AccountBalanceList"}
-	i_AccountHolderName              = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "AccountHolderName"}
-	iBalances                        = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "Balances"}
-	iBalanceType                     = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "BalanceType"}
-	i_BankAccountNumberTail          = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "BankAccountNumberTail"}
-	iBankAccountType                 = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "BankAccountType"}
-	i_BankCode                       = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "BankCode"}
-	i_BankName                       = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "BankName"}
-	iBatchErrorCode                  = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "BatchErrorCode"}
-	iBillingPeriod                   = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "BillingPeriod"}
-	iBusinessUnit                    = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "BusinessUnit"}
-	iCard                            = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "Card"}
-	iCardBrand                       = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "CardBrand"}
-	iCardType                        = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "CardType"}
-	iCnBankRedirect                  = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "CnBankRedirect"}
-	i_CountryCode                    = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "CountryCode"}
-	iCreditMemoDetails               = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "CreditMemoDetails"}
-	iCurrencyAmount                  = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "CurrencyAmount"}
-	i_CurrencyCode                   = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "CurrencyCode"}
-	i_DecimalString                  = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "DecimalString"}
-	i_DisplayLabel                   = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "DisplayLabel"}
-	iDueStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "DueStatus"}
-	i_ExpirationMonth                = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ExpirationMonth"}
-	i_ExpirationYear                 = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ExpirationYear"}
-	iFinancialRecord                 = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecord"}
-	iFinancialRecordDetails          = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordDetails"}
-	iFinancialRecordError            = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordError"}
-	i_FinancialRecordErrorList       = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordErrorList"}
-	i_FinancialRecordId              = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordId"}
-	i_FinancialRecordIdentifier      = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordIdentifier"}
-	iFinancialRecordKey              = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordKey"}
-	i_FinancialRecordKeyList         = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordKeyList"}
-	i_FinancialRecordList            = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordList"}
-	iFinancialRecordSortField        = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordSortField"}
-	iFinancialRecordStatus           = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordStatus"}
-	iFinancialRecordSummary          = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordSummary"}
-	i_FinancialRecordSummaryList     = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordSummaryList"}
-	iFinancialRecordType             = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordType"}
-	i_FinancialRecordTypeList        = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "FinancialRecordTypeList"}
-	iInNetBanking                    = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "InNetBanking"}
-	iInternalServerException         = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "InternalServerException"}
-	iInvoiceDetails                  = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "InvoiceDetails"}
-	iInvoiceFrequency                = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "InvoiceFrequency"}
-	i_InvoiceId                      = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "InvoiceId"}
-	i_Last4                          = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "Last4"}
-	iLineOfBusiness                  = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "LineOfBusiness"}
-	i_MaxResults                     = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "MaxResults"}
-	i_MerchantOfRecord               = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "MerchantOfRecord"}
-	i_PaginationToken                = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "PaginationToken"}
-	iPaymentInstrument               = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "PaymentInstrument"}
-	i_PaymentInstrumentArn           = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "PaymentInstrumentArn"}
-	iPaymentInstrumentDetails        = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "PaymentInstrumentDetails"}
-	i_PaymentInstrumentId            = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "PaymentInstrumentId"}
-	i_PaymentInstrumentIdentifier    = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "PaymentInstrumentIdentifier"}
-	iPaymentInstrumentStatus         = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "PaymentInstrumentStatus"}
-	iPaymentInstrumentSummary        = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "PaymentInstrumentSummary"}
-	i_PaymentInstrumentSummaryList   = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "PaymentInstrumentSummaryList"}
-	iPaymentMethod                   = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "PaymentMethod"}
-	i_PaymentTerms                   = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "PaymentTerms"}
-	iResourceNotFoundException       = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ResourceNotFoundException"}
-	iSepaBankAccount                 = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "SepaBankAccount"}
-	iSettlementStatus                = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "SettlementStatus"}
-	i_SettlementStatusList           = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "SettlementStatusList"}
-	iSortOrder                       = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "SortOrder"}
-	iThrottlingException             = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ThrottlingException"}
-	iUkBacsBankAccount               = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "UkBacsBankAccount"}
-	iUpi                             = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "Upi"}
-	iUsAchBankAccount                = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "UsAchBankAccount"}
-	iValidationException             = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ValidationException"}
-	iValidationExceptionField        = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList   = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ValidationExceptionFieldList"}
-	i_ValidationExceptionFieldName   = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ValidationExceptionFieldName"}
-	iValidationExceptionReason       = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ValidationExceptionReason"}
-	iBatchGetFinancialRecordRequest  = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "BatchGetFinancialRecordRequest"}
-	iBatchGetFinancialRecordResponse = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "BatchGetFinancialRecordResponse"}
-	iGetAccountBalanceRequest        = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "GetAccountBalanceRequest"}
-	iGetAccountBalanceResponse       = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "GetAccountBalanceResponse"}
-	iGetFinancialRecordRequest       = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "GetFinancialRecordRequest"}
-	iGetFinancialRecordResponse      = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "GetFinancialRecordResponse"}
-	iGetPaymentInstrumentRequest     = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "GetPaymentInstrumentRequest"}
-	iGetPaymentInstrumentResponse    = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "GetPaymentInstrumentResponse"}
-	iListFinancialRecordsRequest     = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ListFinancialRecordsRequest"}
-	iListFinancialRecordsResponse    = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ListFinancialRecordsResponse"}
-	iListPaymentInstrumentsRequest   = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ListPaymentInstrumentsRequest"}
-	iListPaymentInstrumentsResponse  = smithy.ShapeName{Namespace: "com.amazonaws.payments", Name: "ListPaymentInstrumentsResponse"}
-	pString                          = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message, &sAccessDeniedException_reason}}
-var mAccessDeniedExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedExceptionReason_NOT_AUTHORIZED, &sAccessDeniedExceptionReason_INVALID_ACCOUNT_STATE, &sAccessDeniedExceptionReason_OTHER}}
-var mAccountBalance = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountBalance_amount, &sAccountBalance_merchantOfRecord}}
-var m_AccountBalanceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountBalanceList_member}}
-var mBalances = smithy.SchemaMembers{List: []*smithy.Schema{&sBalances_outstanding, &sBalances_processing, &sBalances_settled, &sBalances_canceled}}
-var mBalanceType = smithy.SchemaMembers{List: []*smithy.Schema{&sBalanceType_INVOICES_DUE, &sBalanceType_INVOICES_PAST_DUE, &sBalanceType_OUTSTANDING_CREDIT_MEMOS}}
-var mBankAccountType = smithy.SchemaMembers{List: []*smithy.Schema{&sBankAccountType_CHECKING, &sBankAccountType_SAVINGS}}
-var mBatchErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchErrorCode_NOT_FOUND, &sBatchErrorCode_INTERNAL_ERROR}}
-var mBillingPeriod = smithy.SchemaMembers{List: []*smithy.Schema{&sBillingPeriod_startDate, &sBillingPeriod_endDate}}
-var mBusinessUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sBusinessUnit_merchantOfRecord, &sBusinessUnit_lineOfBusiness}}
-var mCard = smithy.SchemaMembers{List: []*smithy.Schema{&sCard_brand, &sCard_last4, &sCard_expirationMonth, &sCard_expirationYear, &sCard_cardType, &sCard_issuingBank, &sCard_issuerCountry}}
-var mCardBrand = smithy.SchemaMembers{List: []*smithy.Schema{&sCardBrand_VISA, &sCardBrand_MASTERCARD, &sCardBrand_AMEX, &sCardBrand_DISCOVER, &sCardBrand_JCB, &sCardBrand_RUPAY, &sCardBrand_CHINA_UNIONPAY}}
-var mCardType = smithy.SchemaMembers{List: []*smithy.Schema{&sCardType_CREDIT, &sCardType_DEBIT}}
-var mCnBankRedirect = smithy.SchemaMembers{List: []*smithy.Schema{&sCnBankRedirect_bankCode}}
-var mCreditMemoDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCreditMemoDetails_invoiceId, &sCreditMemoDetails_billingPeriod}}
-var mCurrencyAmount = smithy.SchemaMembers{List: []*smithy.Schema{&sCurrencyAmount_value, &sCurrencyAmount_currency}}
-var mDueStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDueStatus_DUE, &sDueStatus_PAST_DUE}}
-var mFinancialRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sFinancialRecord_id, &sFinancialRecord_type, &sFinancialRecord_businessUnit, &sFinancialRecord_amount, &sFinancialRecord_balances, &sFinancialRecord_settlementStatus, &sFinancialRecord_status, &sFinancialRecord_issuedAt, &sFinancialRecord_closedAt, &sFinancialRecord_details}, Hash: &hFinancialRecord}
-var mFinancialRecordDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sFinancialRecordDetails_invoiceDetails, &sFinancialRecordDetails_creditMemoDetails}}
-var mFinancialRecordError = smithy.SchemaMembers{List: []*smithy.Schema{&sFinancialRecordError_key, &sFinancialRecordError_code, &sFinancialRecordError_message}}
-var m_FinancialRecordErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FinancialRecordErrorList_member}}
-var mFinancialRecordKey = smithy.SchemaMembers{List: []*smithy.Schema{&sFinancialRecordKey_identifier, &sFinancialRecordKey_invoiceIdentifier}}
-var m_FinancialRecordKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FinancialRecordKeyList_member}}
-var m_FinancialRecordList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FinancialRecordList_member}}
-var mFinancialRecordSortField = smithy.SchemaMembers{List: []*smithy.Schema{&sFinancialRecordSortField_ISSUED_AT}}
-var mFinancialRecordStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sFinancialRecordStatus_OUTSTANDING, &sFinancialRecordStatus_PROCESSING, &sFinancialRecordStatus_SETTLED, &sFinancialRecordStatus_CANCELED}}
-var mFinancialRecordSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFinancialRecordSummary_id, &sFinancialRecordSummary_type, &sFinancialRecordSummary_businessUnit, &sFinancialRecordSummary_amount, &sFinancialRecordSummary_balances, &sFinancialRecordSummary_settlementStatus, &sFinancialRecordSummary_status, &sFinancialRecordSummary_issuedAt, &sFinancialRecordSummary_closedAt}, Hash: &hFinancialRecordSummary}
-var m_FinancialRecordSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FinancialRecordSummaryList_member}}
-var mFinancialRecordType = smithy.SchemaMembers{List: []*smithy.Schema{&sFinancialRecordType_INVOICE, &sFinancialRecordType_CREDIT_MEMO}}
-var m_FinancialRecordTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FinancialRecordTypeList_member}}
-var mInNetBanking = smithy.SchemaMembers{List: []*smithy.Schema{&sInNetBanking_bankCode, &sInNetBanking_bankName}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mInvoiceDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sInvoiceDetails_invoiceId, &sInvoiceDetails_dueStatus, &sInvoiceDetails_billingPeriod, &sInvoiceDetails_dueDate, &sInvoiceDetails_paymentTerms, &sInvoiceDetails_invoiceFrequency}}
-var mInvoiceFrequency = smithy.SchemaMembers{List: []*smithy.Schema{&sInvoiceFrequency_ONE_TIME, &sInvoiceFrequency_RECURRING}}
-var mLineOfBusiness = smithy.SchemaMembers{List: []*smithy.Schema{&sLineOfBusiness_AWS_CLOUD_SERVICES, &sLineOfBusiness_PROSERVE_MARKETING_AND_TRAINING, &sLineOfBusiness_AWS_MARKETPLACE}}
-var mPaymentInstrument = smithy.SchemaMembers{List: []*smithy.Schema{&sPaymentInstrument_arn, &sPaymentInstrument_paymentMethod, &sPaymentInstrument_status, &sPaymentInstrument_details, &sPaymentInstrument_createdAt, &sPaymentInstrument_updatedAt}}
-var mPaymentInstrumentDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sPaymentInstrumentDetails_card, &sPaymentInstrumentDetails_usAchBankAccount, &sPaymentInstrumentDetails_sepaBankAccount, &sPaymentInstrumentDetails_ukBacsBankAccount, &sPaymentInstrumentDetails_inNetBanking, &sPaymentInstrumentDetails_cnBankRedirect, &sPaymentInstrumentDetails_upi}}
-var mPaymentInstrumentStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPaymentInstrumentStatus_ACTIVE, &sPaymentInstrumentStatus_PENDING_SETUP, &sPaymentInstrumentStatus_SETUP_IN_PROGRESS, &sPaymentInstrumentStatus_INVALID}}
-var mPaymentInstrumentSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPaymentInstrumentSummary_id, &sPaymentInstrumentSummary_arn, &sPaymentInstrumentSummary_paymentMethod, &sPaymentInstrumentSummary_status, &sPaymentInstrumentSummary_createdAt, &sPaymentInstrumentSummary_updatedAt}}
-var m_PaymentInstrumentSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PaymentInstrumentSummaryList_member}}
-var mPaymentMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sPaymentMethod_CARD, &sPaymentMethod_US_ACH_BANK_ACCOUNT, &sPaymentMethod_SEPA_BANK_ACCOUNT, &sPaymentMethod_UK_BACS_BANK_ACCOUNT, &sPaymentMethod_IN_NET_BANKING, &sPaymentMethod_CN_BANK_REDIRECT, &sPaymentMethod_UPI, &sPaymentMethod_PIX, &sPaymentMethod_PAY_BY_INVOICE}, Hash: &hPaymentMethod}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mSepaBankAccount = smithy.SchemaMembers{List: []*smithy.Schema{&sSepaBankAccount_accountNumberTail, &sSepaBankAccount_accountHolderName, &sSepaBankAccount_bankName, &sSepaBankAccount_accountType}}
-var mSettlementStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSettlementStatus_OPEN, &sSettlementStatus_CLOSED}}
-var m_SettlementStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SettlementStatusList_member}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASCENDING, &sSortOrder_DESCENDING}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mUkBacsBankAccount = smithy.SchemaMembers{List: []*smithy.Schema{&sUkBacsBankAccount_accountNumberTail, &sUkBacsBankAccount_accountHolderName, &sUkBacsBankAccount_bankName, &sUkBacsBankAccount_accountType}}
-var mUpi = smithy.SchemaMembers{List: []*smithy.Schema{&sUpi_appName}}
-var mUsAchBankAccount = smithy.SchemaMembers{List: []*smithy.Schema{&sUsAchBankAccount_accountNumberTail, &sUsAchBankAccount_accountHolderName, &sUsAchBankAccount_bankName, &sUsAchBankAccount_accountType}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_INVALID_PAGINATION_TOKEN, &sValidationExceptionReason_UNSUPPORTED_ACTION, &sValidationExceptionReason_OTHER}}
-var mBatchGetFinancialRecordRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetFinancialRecordRequest_keys}}
-var mBatchGetFinancialRecordResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetFinancialRecordResponse_financialRecords, &sBatchGetFinancialRecordResponse_errors}}
-var mGetAccountBalanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountBalanceRequest_balanceType, &sGetAccountBalanceRequest_nextToken, &sGetAccountBalanceRequest_maxResults}}
-var mGetAccountBalanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountBalanceResponse_accountBalances, &sGetAccountBalanceResponse_nextToken}}
-var mGetFinancialRecordRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFinancialRecordRequest_identifier, &sGetFinancialRecordRequest_invoiceIdentifier}}
-var mGetFinancialRecordResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFinancialRecordResponse_financialRecord}}
-var mGetPaymentInstrumentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPaymentInstrumentRequest_identifier}}
-var mGetPaymentInstrumentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPaymentInstrumentResponse_paymentInstrument}}
-var mListFinancialRecordsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListFinancialRecordsRequest_types, &sListFinancialRecordsRequest_settlementStatuses, &sListFinancialRecordsRequest_issuedAfter, &sListFinancialRecordsRequest_issuedBefore, &sListFinancialRecordsRequest_sortBy, &sListFinancialRecordsRequest_sortOrder, &sListFinancialRecordsRequest_nextToken, &sListFinancialRecordsRequest_maxResults}}
-var mListFinancialRecordsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListFinancialRecordsResponse_financialRecordSummaries, &sListFinancialRecordsResponse_nextToken}}
-var mListPaymentInstrumentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPaymentInstrumentsRequest_nextToken, &sListPaymentInstrumentsRequest_maxResults}}
-var mListPaymentInstrumentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPaymentInstrumentsResponse_paymentInstrumentSummaries, &sListPaymentInstrumentsResponse_nextToken}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hFinancialRecord = smithy.MemberHash{Seed: 6, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eL8MF,
+	eFDC1,
+	eihqt,
+	ee8FX,
+	edsNN,
+	eMd2j,
+	eGN1e,
+	erhKV, eeVOu, eJlvb,
+	eL5m1, ece7U, ee1y4, eHqxZ,
+	eOGqh, eN9jl, ea9mu,
+	elQwy, e5oKH,
+	er7dJ,
+	ePK6B, eDiiz, eZcmr, ej5kk, ePsOo,
+	eRcf8, esgUQ, ehKpj, eWPkP,
+	eiv82,
+	eJBJs, e5xo2, eMP5j,
+	ek0sd,
+	e7Bya,
+	ep1sW, eTaeK, eWTPT,
+	e3StE, e96DM, eZnqO,
+	ejstw, eVtBW, eNZnG,
+	emljc, eTqE8, e0iis, evvA1, e6Ux1, ee10G, eoVB7, emCZv,
+	eO4m0, eAFeJ, eoRbX, eiCWg, epg3k, eabJs, eeFD5, e1Ua2,
+	eWHrE, eA5pF, ehvEV,
+	embzA, eiqop,
+	eMJqC,
+	eT4SQ, e2o4S, esN0M,
+	egSDs, eHbEI, ehIvg,
+	equlV,
+	eZ5gm,
+	evUtH,
+	ekD69, eaSMp, eBAtI,
+	eEreD,
+	eb1Lm,
+	erD5I, eSIfq, eY8G7, edC81, eWRGU, eLTqe, ea0Ns, eS6VI, edCkU, eo3ln, ea8JL,
+	eA079, eYJNI, eDSUI,
+	e03JR, etrLi, eUoet, eMqLq,
+	e5S9d, eXfyd,
+	eqxxV,
+	eUEwb,
+	eJ3Zb, eY09C, e7X9h,
+	ecn2D, eniV7,
+	eixWV, e2euo,
+	eW2sD, e6vd2,
+	ecIMh, ezRqp, epMbX, e01oA, eMXAN,
+	eyfch, e2d0k, e1u79, elMXN, eAwwv, e3LzD, e7dFB, e1ga7, e09zX, eEQwC,
+	ed09u, eA6F7,
+	eH9I1, eEeR7, e1T1R,
+	efpKL, ex9dv,
+	enV87, elTWo, e7PeO,
+	ew1MU, eFXmQ, eYgVK,
+	eq6qn, euLlE, eCVeM, eN6uN, elmvG, eEyfd, eWAg8,
+	exR38, eu6FV, e4hDL,
+	e7ggK,
+	elMc7,
+	ehlOb, eRmQ4, efOpw, ekRt2,
+	eXYwW,
+	eCENC,
+	eMfLZ,
+	eu3K9, eVOqc, etTWw, eWmHI, eZuuP, epkxQ, eeWFE,
+	ek6qR,
+	e0C5D, eYOps, erF5q, eGWfR, eFrJx, e5avk, erbKl, ei4Jd,
+	eDyZ0,
+	eaBo9,
+	eUEV9, e2KLn, eu5Sm, ey0zR, evWWi,
+	e3YQH, eEnTH, eFWyC, ei57W, eZMfB, eBMkA, ewhEe,
+	eU2D3, e9CUc,
+	e50v6, eAdZb, ehuPU, eSJsY, ebmJ5, eaQeG, eFi1W, eN48d, eJcOK, eNk16,
+	etpEU,
+	evunP, ezfzD, eZmpz, eG52Y,
+	e74l9, er92a, eFnbl, e3phF, eHzSo,
+	eLC2z, e2c1J, edAon,
+	e2wDr, eE3e5,
+	eUAS0, e3j2g, eDAXC,
+	eOkKV, eJb8b, ezMF9,
+	e89kz, eSbfY, eUljr, ezk3L, eA4mq,
+	e6gTu, ecatI,
+	eltBn, eV3rD, erMob, e9LmL, eapg0,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	ejrCM,
+	eKUWJ, e8IQy, eY0BF, eAUby, edaHP, eaUct,
+	etxcs, eknV5,
+	eLTFb, eZqsj, e0dQV,
+	eT8n7, eOnDv, eeDhW, elXop,
+	eeNOF, eu7Wq, ewq2M,
+	eB7Je, eLOEX, eqyid,
+	eYylV, eOL5C,
+	emyxl, ecViZ,
+	elxA3, eFFwH,
+	ecUvG, e1JFe, eUxml, e3NRs, eZCDl, eZNRz, eg5Ct, eChWi, eB9Dv,
+	egqDx, ebKoq, eGs5g,
+	e2O4L, eXnVV, e96Ty,
+	eJngb, erI4V, efe4X smithy.SchemaExtensions
+
+var iL8MF = n("BatchGetFinancialRecord")
+var iFDC1 = n("GetAccountBalance")
+var iihqt = n("GetFinancialRecord")
+var ie8FX = n("GetPaymentInstrument")
+var idsNN = n("ListFinancialRecords")
+var iMd2j = n("ListPaymentInstruments")
+var iGN1e = n("AWSPayments")
+var irhKV = n("AccessDeniedException")
+var iL5m1 = n("AccessDeniedExceptionReason")
+var iOGqh = n("AccountBalance")
+var ilQwy = n("AccountBalanceList")
+var ir7dJ = n("AccountHolderName")
+var iPK6B = n("Balances")
+var iRcf8 = n("BalanceType")
+var iiv82 = n("BankAccountNumberTail")
+var iJBJs = n("BankAccountType")
+var ik0sd = n("BankCode")
+var i7Bya = n("BankName")
+var ip1sW = n("BatchErrorCode")
+var i3StE = n("BillingPeriod")
+var ijstw = n("BusinessUnit")
+var imljc = n("Card")
+var iO4m0 = n("CardBrand")
+var iWHrE = n("CardType")
+var imbzA = n("CnBankRedirect")
+var iMJqC = n("CountryCode")
+var iT4SQ = n("CreditMemoDetails")
+var igSDs = n("CurrencyAmount")
+var iqulV = n("CurrencyCode")
+var iZ5gm = n("DecimalString")
+var ivUtH = n("DisplayLabel")
+var ikD69 = n("DueStatus")
+var iEreD = n("ExpirationMonth")
+var ib1Lm = n("ExpirationYear")
+var irD5I = n("FinancialRecord")
+var iA079 = n("FinancialRecordDetails")
+var i03JR = n("FinancialRecordError")
+var i5S9d = n("FinancialRecordErrorList")
+var iqxxV = n("FinancialRecordId")
+var iUEwb = n("FinancialRecordIdentifier")
+var iJ3Zb = n("FinancialRecordKey")
+var icn2D = n("FinancialRecordKeyList")
+var iixWV = n("FinancialRecordList")
+var iW2sD = n("FinancialRecordSortField")
+var icIMh = n("FinancialRecordStatus")
+var iyfch = n("FinancialRecordSummary")
+var id09u = n("FinancialRecordSummaryList")
+var iH9I1 = n("FinancialRecordType")
+var ifpKL = n("FinancialRecordTypeList")
+var inV87 = n("InNetBanking")
+var iw1MU = n("InternalServerException")
+var iq6qn = n("InvoiceDetails")
+var ixR38 = n("InvoiceFrequency")
+var i7ggK = n("InvoiceId")
+var ilMc7 = n("Last4")
+var ihlOb = n("LineOfBusiness")
+var iXYwW = n("MaxResults")
+var iCENC = n("MerchantOfRecord")
+var iMfLZ = n("PaginationToken")
+var iu3K9 = n("PaymentInstrument")
+var ik6qR = n("PaymentInstrumentArn")
+var i0C5D = n("PaymentInstrumentDetails")
+var iDyZ0 = n("PaymentInstrumentId")
+var iaBo9 = n("PaymentInstrumentIdentifier")
+var iUEV9 = n("PaymentInstrumentStatus")
+var i3YQH = n("PaymentInstrumentSummary")
+var iU2D3 = n("PaymentInstrumentSummaryList")
+var i50v6 = n("PaymentMethod")
+var itpEU = n("PaymentTerms")
+var ivunP = n("ResourceNotFoundException")
+var i74l9 = n("SepaBankAccount")
+var iLC2z = n("SettlementStatus")
+var i2wDr = n("SettlementStatusList")
+var iUAS0 = n("SortOrder")
+var iOkKV = n("ThrottlingException")
+var i89kz = n("UkBacsBankAccount")
+var i6gTu = n("Upi")
+var iltBn = n("UsAchBankAccount")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var ijrCM = n("ValidationExceptionFieldName")
+var iKUWJ = n("ValidationExceptionReason")
+var itxcs = n("BatchGetFinancialRecordRequest")
+var iLTFb = n("BatchGetFinancialRecordResponse")
+var iT8n7 = n("GetAccountBalanceRequest")
+var ieNOF = n("GetAccountBalanceResponse")
+var iB7Je = n("GetFinancialRecordRequest")
+var iYylV = n("GetFinancialRecordResponse")
+var imyxl = n("GetPaymentInstrumentRequest")
+var ilxA3 = n("GetPaymentInstrumentResponse")
+var icUvG = n("ListFinancialRecordsRequest")
+var igqDx = n("ListFinancialRecordsResponse")
+var i2O4L = n("ListPaymentInstrumentsRequest")
+var iJngb = n("ListPaymentInstrumentsResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&seVOu, &sJlvb)
+var mL5m1 = l(&sce7U, &se1y4, &sHqxZ)
+var mOGqh = l(&sN9jl, &sa9mu)
+var mlQwy = l(&s5oKH)
+var mPK6B = l(&sDiiz, &sZcmr, &sj5kk, &sPsOo)
+var mRcf8 = l(&ssgUQ, &shKpj, &sWPkP)
+var mJBJs = l(&s5xo2, &sMP5j)
+var mp1sW = l(&sTaeK, &sWTPT)
+var m3StE = l(&s96DM, &sZnqO)
+var mjstw = l(&sVtBW, &sNZnG)
+var mmljc = l(&sTqE8, &s0iis, &svvA1, &s6Ux1, &se10G, &soVB7, &smCZv)
+var mO4m0 = l(&sAFeJ, &soRbX, &siCWg, &spg3k, &sabJs, &seFD5, &s1Ua2)
+var mWHrE = l(&sA5pF, &shvEV)
+var mmbzA = l(&siqop)
+var mT4SQ = l(&s2o4S, &ssN0M)
+var mgSDs = l(&sHbEI, &shIvg)
+var mkD69 = l(&saSMp, &sBAtI)
+var mrD5I = lh(&hrD5I, &sSIfq, &sY8G7, &sdC81, &sWRGU, &sLTqe, &sa0Ns, &sS6VI, &sdCkU, &so3ln, &sa8JL)
+var mA079 = l(&sYJNI, &sDSUI)
+var m03JR = l(&strLi, &sUoet, &sMqLq)
+var m5S9d = l(&sXfyd)
+var mJ3Zb = l(&sY09C, &s7X9h)
+var mcn2D = l(&sniV7)
+var mixWV = l(&s2euo)
+var mW2sD = l(&s6vd2)
+var mcIMh = l(&szRqp, &spMbX, &s01oA, &sMXAN)
+var myfch = lh(&hyfch, &s2d0k, &s1u79, &slMXN, &sAwwv, &s3LzD, &s7dFB, &s1ga7, &s09zX, &sEQwC)
+var md09u = l(&sA6F7)
+var mH9I1 = l(&sEeR7, &s1T1R)
+var mfpKL = l(&sx9dv)
+var mnV87 = l(&slTWo, &s7PeO)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mq6qn = l(&suLlE, &sCVeM, &sN6uN, &slmvG, &sEyfd, &sWAg8)
+var mxR38 = l(&su6FV, &s4hDL)
+var mhlOb = l(&sRmQ4, &sfOpw, &skRt2)
+var mu3K9 = l(&sVOqc, &stTWw, &sWmHI, &sZuuP, &spkxQ, &seWFE)
+var m0C5D = l(&sYOps, &srF5q, &sGWfR, &sFrJx, &s5avk, &srbKl, &si4Jd)
+var mUEV9 = l(&s2KLn, &su5Sm, &sy0zR, &svWWi)
+var m3YQH = l(&sEnTH, &sFWyC, &si57W, &sZMfB, &sBMkA, &swhEe)
+var mU2D3 = l(&s9CUc)
+var m50v6 = lh(&h50v6, &sAdZb, &shuPU, &sSJsY, &sbmJ5, &saQeG, &sFi1W, &sN48d, &sJcOK, &sNk16)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var m74l9 = l(&sr92a, &sFnbl, &s3phF, &sHzSo)
+var mLC2z = l(&s2c1J, &sdAon)
+var m2wDr = l(&sE3e5)
+var mUAS0 = l(&s3j2g, &sDAXC)
+var mOkKV = l(&sJb8b, &szMF9)
+var m89kz = l(&sSbfY, &sUljr, &szk3L, &sA4mq)
+var m6gTu = l(&scatI)
+var mltBn = l(&sV3rD, &srMob, &s9LmL, &sapg0)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&s8IQy, &sY0BF, &sAUby, &sdaHP, &saUct)
+var mtxcs = l(&sknV5)
+var mLTFb = l(&sZqsj, &s0dQV)
+var mT8n7 = l(&sOnDv, &seDhW, &slXop)
+var meNOF = l(&su7Wq, &swq2M)
+var mB7Je = l(&sLOEX, &sqyid)
+var mYylV = l(&sOL5C)
+var mmyxl = l(&scViZ)
+var mlxA3 = l(&sFFwH)
+var mcUvG = l(&s1JFe, &sUxml, &s3NRs, &sZCDl, &sZNRz, &sg5Ct, &sChWi, &sB9Dv)
+var mgqDx = l(&sbKoq, &sGs5g)
+var m2O4L = l(&sXnVV, &s96Ty)
+var mJngb = l(&srI4V, &sfe4X)
+
+var hrD5I = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 2, 7, 0, 0, 0, 0, 0, 0, 0, 10, 4, 0, 0, 3, 0, 9, 0, 0,
 	0, 0, 0, 6, 8, 1, 0, 5,
 }}
-var hFinancialRecordSummary = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hyfch = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	1, 0, 0, 0, 0, 6, 3, 0, 0, 7, 8, 0, 0, 0, 0, 2, 0, 0, 0, 5, 0, 0, 4, 0,
 	0, 0, 0, 0, 0, 0, 0, 9,
 }}
-var hPaymentMethod = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h50v6 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 3, 9, 1, 2, 0, 0, 7, 0, 0, 0, 0, 5, 0, 8, 0, 0, 0, 4, 0, 6,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
 
-var sBatchGetFinancialRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetFinancialRecord, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetFinancialRecord})
-var sGetAccountBalance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountBalance, Type: smithy.ShapeTypeOperation, Ext: &eGetAccountBalance})
-var sGetFinancialRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFinancialRecord, Type: smithy.ShapeTypeOperation, Ext: &eGetFinancialRecord})
-var sGetPaymentInstrument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPaymentInstrument, Type: smithy.ShapeTypeOperation, Ext: &eGetPaymentInstrument})
-var sListFinancialRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFinancialRecords, Type: smithy.ShapeTypeOperation, Ext: &eListFinancialRecords})
-var sListPaymentInstruments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPaymentInstruments, Type: smithy.ShapeTypeOperation, Ext: &eListPaymentInstruments})
-var s_AWSPayments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSPayments, Type: smithy.ShapeTypeService, Ext: &e_AWSPayments})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccessDeniedException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iAccessDeniedExceptionReason, Members: &mAccessDeniedExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedException_reason})
-var sAccessDeniedExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedExceptionReason, Members: &mAccessDeniedExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedExceptionReason})
-var sAccessDeniedExceptionReason_NOT_AUTHORIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_AUTHORIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedExceptionReason_NOT_AUTHORIZED})
-var sAccessDeniedExceptionReason_INVALID_ACCOUNT_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ACCOUNT_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedExceptionReason_INVALID_ACCOUNT_STATE})
-var sAccessDeniedExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedExceptionReason_OTHER})
-var sAccountBalance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountBalance, Members: &mAccountBalance, Type: smithy.ShapeTypeStructure, Ext: &eAccountBalance})
-var sAccountBalance_amount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amount", ID: &iCurrencyAmount, Members: &mCurrencyAmount, Type: smithy.ShapeTypeStructure, Ext: &eAccountBalance_amount})
-var sAccountBalance_merchantOfRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "merchantOfRecord", ID: &i_MerchantOfRecord, Type: smithy.ShapeTypeString, Ext: &eAccountBalance_merchantOfRecord})
-var s_AccountBalanceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountBalanceList, Members: &m_AccountBalanceList, Type: smithy.ShapeTypeList, Ext: &e_AccountBalanceList})
-var s_AccountBalanceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountBalance, Members: &mAccountBalance, Type: smithy.ShapeTypeStructure, Ext: &e_AccountBalanceList_member})
-var s_AccountHolderName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountHolderName, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_AccountHolderName})
-var sBalances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBalances, Members: &mBalances, Type: smithy.ShapeTypeStructure, Ext: &eBalances})
-var sBalances_outstanding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outstanding", ID: &iCurrencyAmount, Members: &mCurrencyAmount, Type: smithy.ShapeTypeStructure, Ext: &eBalances_outstanding})
-var sBalances_processing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "processing", ID: &iCurrencyAmount, Members: &mCurrencyAmount, Type: smithy.ShapeTypeStructure, Ext: &eBalances_processing})
-var sBalances_settled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "settled", ID: &iCurrencyAmount, Members: &mCurrencyAmount, Type: smithy.ShapeTypeStructure, Ext: &eBalances_settled})
-var sBalances_canceled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "canceled", ID: &iCurrencyAmount, Members: &mCurrencyAmount, Type: smithy.ShapeTypeStructure, Ext: &eBalances_canceled})
-var sBalanceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBalanceType, Members: &mBalanceType, Type: smithy.ShapeTypeEnum, Ext: &eBalanceType})
-var sBalanceType_INVOICES_DUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVOICES_DUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBalanceType_INVOICES_DUE})
-var sBalanceType_INVOICES_PAST_DUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVOICES_PAST_DUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBalanceType_INVOICES_PAST_DUE})
-var sBalanceType_OUTSTANDING_CREDIT_MEMOS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUTSTANDING_CREDIT_MEMOS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBalanceType_OUTSTANDING_CREDIT_MEMOS})
-var s_BankAccountNumberTail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BankAccountNumberTail, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_BankAccountNumberTail})
-var sBankAccountType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBankAccountType, Members: &mBankAccountType, Type: smithy.ShapeTypeEnum, Ext: &eBankAccountType})
-var sBankAccountType_CHECKING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHECKING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBankAccountType_CHECKING})
-var sBankAccountType_SAVINGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAVINGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBankAccountType_SAVINGS})
-var s_BankCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BankCode, Type: smithy.ShapeTypeString, Ext: &e_BankCode})
-var s_BankName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BankName, Type: smithy.ShapeTypeString, Ext: &e_BankName})
-var sBatchErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchErrorCode, Members: &mBatchErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eBatchErrorCode})
-var sBatchErrorCode_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchErrorCode_NOT_FOUND})
-var sBatchErrorCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchErrorCode_INTERNAL_ERROR})
-var sBillingPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBillingPeriod, Members: &mBillingPeriod, Type: smithy.ShapeTypeStructure, Ext: &eBillingPeriod})
-var sBillingPeriod_startDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBillingPeriod_startDate})
-var sBillingPeriod_endDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBillingPeriod_endDate})
-var sBusinessUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBusinessUnit, Members: &mBusinessUnit, Type: smithy.ShapeTypeStructure, Ext: &eBusinessUnit})
-var sBusinessUnit_merchantOfRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "merchantOfRecord", ID: &i_MerchantOfRecord, Type: smithy.ShapeTypeString, Ext: &eBusinessUnit_merchantOfRecord})
-var sBusinessUnit_lineOfBusiness = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lineOfBusiness", ID: &iLineOfBusiness, Members: &mLineOfBusiness, Type: smithy.ShapeTypeEnum, Ext: &eBusinessUnit_lineOfBusiness})
-var sCard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCard, Members: &mCard, Type: smithy.ShapeTypeStructure, Ext: &eCard})
-var sCard_brand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "brand", ID: &iCardBrand, Members: &mCardBrand, Type: smithy.ShapeTypeEnum, Ext: &eCard_brand})
-var sCard_last4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "last4", ID: &i_Last4, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCard_last4})
-var sCard_expirationMonth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationMonth", ID: &i_ExpirationMonth, Traits: &t2, Type: smithy.ShapeTypeInteger, Ext: &eCard_expirationMonth})
-var sCard_expirationYear = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expirationYear", ID: &i_ExpirationYear, Traits: &t2, Type: smithy.ShapeTypeInteger, Ext: &eCard_expirationYear})
-var sCard_cardType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cardType", ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eCard_cardType})
-var sCard_issuingBank = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issuingBank", ID: &i_BankName, Type: smithy.ShapeTypeString, Ext: &eCard_issuingBank})
-var sCard_issuerCountry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issuerCountry", ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &eCard_issuerCountry})
-var sCardBrand = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCardBrand, Members: &mCardBrand, Type: smithy.ShapeTypeEnum, Ext: &eCardBrand})
-var sCardBrand_VISA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VISA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardBrand_VISA})
-var sCardBrand_MASTERCARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MASTERCARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardBrand_MASTERCARD})
-var sCardBrand_AMEX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMEX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardBrand_AMEX})
-var sCardBrand_DISCOVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISCOVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardBrand_DISCOVER})
-var sCardBrand_JCB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JCB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardBrand_JCB})
-var sCardBrand_RUPAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUPAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardBrand_RUPAY})
-var sCardBrand_CHINA_UNIONPAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHINA_UNIONPAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardBrand_CHINA_UNIONPAY})
-var sCardType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eCardType})
-var sCardType_CREDIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardType_CREDIT})
-var sCardType_DEBIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEBIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardType_DEBIT})
-var sCnBankRedirect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCnBankRedirect, Members: &mCnBankRedirect, Type: smithy.ShapeTypeStructure, Ext: &eCnBankRedirect})
-var sCnBankRedirect_bankCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bankCode", ID: &i_BankCode, Type: smithy.ShapeTypeString, Ext: &eCnBankRedirect_bankCode})
-var s_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &e_CountryCode})
-var sCreditMemoDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreditMemoDetails, Members: &mCreditMemoDetails, Type: smithy.ShapeTypeStructure, Ext: &eCreditMemoDetails})
-var sCreditMemoDetails_invoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invoiceId", ID: &i_InvoiceId, Type: smithy.ShapeTypeString, Ext: &eCreditMemoDetails_invoiceId})
-var sCreditMemoDetails_billingPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingPeriod", ID: &iBillingPeriod, Members: &mBillingPeriod, Type: smithy.ShapeTypeStructure, Ext: &eCreditMemoDetails_billingPeriod})
-var sCurrencyAmount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCurrencyAmount, Members: &mCurrencyAmount, Type: smithy.ShapeTypeStructure, Ext: &eCurrencyAmount})
-var sCurrencyAmount_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_DecimalString, Type: smithy.ShapeTypeString, Ext: &eCurrencyAmount_value})
-var sCurrencyAmount_currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currency", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &eCurrencyAmount_currency})
-var s_CurrencyCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &e_CurrencyCode})
-var s_DecimalString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DecimalString, Type: smithy.ShapeTypeString, Ext: &e_DecimalString})
-var s_DisplayLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DisplayLabel, Type: smithy.ShapeTypeString, Ext: &e_DisplayLabel})
-var sDueStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDueStatus, Members: &mDueStatus, Type: smithy.ShapeTypeEnum, Ext: &eDueStatus})
-var sDueStatus_DUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDueStatus_DUE})
-var sDueStatus_PAST_DUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAST_DUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDueStatus_PAST_DUE})
-var s_ExpirationMonth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpirationMonth, Traits: &t1, Type: smithy.ShapeTypeInteger, Ext: &e_ExpirationMonth})
-var s_ExpirationYear = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpirationYear, Traits: &t1, Type: smithy.ShapeTypeInteger, Ext: &e_ExpirationYear})
-var sFinancialRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFinancialRecord, Members: &mFinancialRecord, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecord})
-var sFinancialRecord_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FinancialRecordId, Type: smithy.ShapeTypeString, Ext: &eFinancialRecord_id})
-var sFinancialRecord_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iFinancialRecordType, Members: &mFinancialRecordType, Type: smithy.ShapeTypeEnum, Ext: &eFinancialRecord_type})
-var sFinancialRecord_businessUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessUnit", ID: &iBusinessUnit, Members: &mBusinessUnit, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecord_businessUnit})
-var sFinancialRecord_amount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amount", ID: &iCurrencyAmount, Members: &mCurrencyAmount, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecord_amount})
-var sFinancialRecord_balances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "balances", ID: &iBalances, Members: &mBalances, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecord_balances})
-var sFinancialRecord_settlementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "settlementStatus", ID: &iSettlementStatus, Members: &mSettlementStatus, Type: smithy.ShapeTypeEnum, Ext: &eFinancialRecord_settlementStatus})
-var sFinancialRecord_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iFinancialRecordStatus, Members: &mFinancialRecordStatus, Type: smithy.ShapeTypeEnum, Ext: &eFinancialRecord_status})
-var sFinancialRecord_issuedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issuedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFinancialRecord_issuedAt})
-var sFinancialRecord_closedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "closedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFinancialRecord_closedAt})
-var sFinancialRecord_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &iFinancialRecordDetails, Members: &mFinancialRecordDetails, Type: smithy.ShapeTypeUnion, Ext: &eFinancialRecord_details})
-var sFinancialRecordDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFinancialRecordDetails, Members: &mFinancialRecordDetails, Type: smithy.ShapeTypeUnion, Ext: &eFinancialRecordDetails})
-var sFinancialRecordDetails_invoiceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invoiceDetails", ID: &iInvoiceDetails, Members: &mInvoiceDetails, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordDetails_invoiceDetails})
-var sFinancialRecordDetails_creditMemoDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creditMemoDetails", ID: &iCreditMemoDetails, Members: &mCreditMemoDetails, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordDetails_creditMemoDetails})
-var sFinancialRecordError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFinancialRecordError, Members: &mFinancialRecordError, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordError})
-var sFinancialRecordError_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iFinancialRecordKey, Members: &mFinancialRecordKey, Type: smithy.ShapeTypeUnion, Ext: &eFinancialRecordError_key})
-var sFinancialRecordError_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &iBatchErrorCode, Members: &mBatchErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eFinancialRecordError_code})
-var sFinancialRecordError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFinancialRecordError_message})
-var s_FinancialRecordErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FinancialRecordErrorList, Members: &m_FinancialRecordErrorList, Type: smithy.ShapeTypeList, Ext: &e_FinancialRecordErrorList})
-var s_FinancialRecordErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFinancialRecordError, Members: &mFinancialRecordError, Type: smithy.ShapeTypeStructure, Ext: &e_FinancialRecordErrorList_member})
-var s_FinancialRecordId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FinancialRecordId, Type: smithy.ShapeTypeString, Ext: &e_FinancialRecordId})
-var s_FinancialRecordIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FinancialRecordIdentifier, Type: smithy.ShapeTypeString, Ext: &e_FinancialRecordIdentifier})
-var sFinancialRecordKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFinancialRecordKey, Members: &mFinancialRecordKey, Type: smithy.ShapeTypeUnion, Ext: &eFinancialRecordKey})
-var sFinancialRecordKey_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_FinancialRecordIdentifier, Type: smithy.ShapeTypeString, Ext: &eFinancialRecordKey_identifier})
-var sFinancialRecordKey_invoiceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invoiceIdentifier", ID: &i_InvoiceId, Type: smithy.ShapeTypeString, Ext: &eFinancialRecordKey_invoiceIdentifier})
-var s_FinancialRecordKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FinancialRecordKeyList, Members: &m_FinancialRecordKeyList, Type: smithy.ShapeTypeList, Ext: &e_FinancialRecordKeyList})
-var s_FinancialRecordKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFinancialRecordKey, Members: &mFinancialRecordKey, Type: smithy.ShapeTypeUnion, Ext: &e_FinancialRecordKeyList_member})
-var s_FinancialRecordList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FinancialRecordList, Members: &m_FinancialRecordList, Type: smithy.ShapeTypeList, Ext: &e_FinancialRecordList})
-var s_FinancialRecordList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFinancialRecord, Members: &mFinancialRecord, Type: smithy.ShapeTypeStructure, Ext: &e_FinancialRecordList_member})
-var sFinancialRecordSortField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFinancialRecordSortField, Members: &mFinancialRecordSortField, Type: smithy.ShapeTypeEnum, Ext: &eFinancialRecordSortField})
-var sFinancialRecordSortField_ISSUED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISSUED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordSortField_ISSUED_AT})
-var sFinancialRecordStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFinancialRecordStatus, Members: &mFinancialRecordStatus, Type: smithy.ShapeTypeEnum, Ext: &eFinancialRecordStatus})
-var sFinancialRecordStatus_OUTSTANDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUTSTANDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordStatus_OUTSTANDING})
-var sFinancialRecordStatus_PROCESSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordStatus_PROCESSING})
-var sFinancialRecordStatus_SETTLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SETTLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordStatus_SETTLED})
-var sFinancialRecordStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordStatus_CANCELED})
-var sFinancialRecordSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFinancialRecordSummary, Members: &mFinancialRecordSummary, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordSummary})
-var sFinancialRecordSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FinancialRecordId, Type: smithy.ShapeTypeString, Ext: &eFinancialRecordSummary_id})
-var sFinancialRecordSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iFinancialRecordType, Members: &mFinancialRecordType, Type: smithy.ShapeTypeEnum, Ext: &eFinancialRecordSummary_type})
-var sFinancialRecordSummary_businessUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessUnit", ID: &iBusinessUnit, Members: &mBusinessUnit, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordSummary_businessUnit})
-var sFinancialRecordSummary_amount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amount", ID: &iCurrencyAmount, Members: &mCurrencyAmount, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordSummary_amount})
-var sFinancialRecordSummary_balances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "balances", ID: &iBalances, Members: &mBalances, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordSummary_balances})
-var sFinancialRecordSummary_settlementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "settlementStatus", ID: &iSettlementStatus, Members: &mSettlementStatus, Type: smithy.ShapeTypeEnum, Ext: &eFinancialRecordSummary_settlementStatus})
-var sFinancialRecordSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iFinancialRecordStatus, Members: &mFinancialRecordStatus, Type: smithy.ShapeTypeEnum, Ext: &eFinancialRecordSummary_status})
-var sFinancialRecordSummary_issuedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issuedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFinancialRecordSummary_issuedAt})
-var sFinancialRecordSummary_closedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "closedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFinancialRecordSummary_closedAt})
-var s_FinancialRecordSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FinancialRecordSummaryList, Members: &m_FinancialRecordSummaryList, Type: smithy.ShapeTypeList, Ext: &e_FinancialRecordSummaryList})
-var s_FinancialRecordSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFinancialRecordSummary, Members: &mFinancialRecordSummary, Type: smithy.ShapeTypeStructure, Ext: &e_FinancialRecordSummaryList_member})
-var sFinancialRecordType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFinancialRecordType, Members: &mFinancialRecordType, Type: smithy.ShapeTypeEnum, Ext: &eFinancialRecordType})
-var sFinancialRecordType_INVOICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVOICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordType_INVOICE})
-var sFinancialRecordType_CREDIT_MEMO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_MEMO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFinancialRecordType_CREDIT_MEMO})
-var s_FinancialRecordTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FinancialRecordTypeList, Members: &m_FinancialRecordTypeList, Type: smithy.ShapeTypeList, Ext: &e_FinancialRecordTypeList})
-var s_FinancialRecordTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFinancialRecordType, Members: &mFinancialRecordType, Type: smithy.ShapeTypeEnum, Ext: &e_FinancialRecordTypeList_member})
-var sInNetBanking = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInNetBanking, Members: &mInNetBanking, Type: smithy.ShapeTypeStructure, Ext: &eInNetBanking})
-var sInNetBanking_bankCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bankCode", ID: &i_BankCode, Type: smithy.ShapeTypeString, Ext: &eInNetBanking_bankCode})
-var sInNetBanking_bankName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bankName", ID: &i_BankName, Type: smithy.ShapeTypeString, Ext: &eInNetBanking_bankName})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var sInvoiceDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvoiceDetails, Members: &mInvoiceDetails, Type: smithy.ShapeTypeStructure, Ext: &eInvoiceDetails})
-var sInvoiceDetails_invoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invoiceId", ID: &i_InvoiceId, Type: smithy.ShapeTypeString, Ext: &eInvoiceDetails_invoiceId})
-var sInvoiceDetails_dueStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dueStatus", ID: &iDueStatus, Members: &mDueStatus, Type: smithy.ShapeTypeEnum, Ext: &eInvoiceDetails_dueStatus})
-var sInvoiceDetails_billingPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingPeriod", ID: &iBillingPeriod, Members: &mBillingPeriod, Type: smithy.ShapeTypeStructure, Ext: &eInvoiceDetails_billingPeriod})
-var sInvoiceDetails_dueDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dueDate", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eInvoiceDetails_dueDate})
-var sInvoiceDetails_paymentTerms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentTerms", ID: &i_PaymentTerms, Type: smithy.ShapeTypeString, Ext: &eInvoiceDetails_paymentTerms})
-var sInvoiceDetails_invoiceFrequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invoiceFrequency", ID: &iInvoiceFrequency, Members: &mInvoiceFrequency, Type: smithy.ShapeTypeEnum, Ext: &eInvoiceDetails_invoiceFrequency})
-var sInvoiceFrequency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvoiceFrequency, Members: &mInvoiceFrequency, Type: smithy.ShapeTypeEnum, Ext: &eInvoiceFrequency})
-var sInvoiceFrequency_ONE_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvoiceFrequency_ONE_TIME})
-var sInvoiceFrequency_RECURRING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECURRING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInvoiceFrequency_RECURRING})
-var s_InvoiceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InvoiceId, Type: smithy.ShapeTypeString, Ext: &e_InvoiceId})
-var s_Last4 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Last4, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_Last4})
-var sLineOfBusiness = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLineOfBusiness, Members: &mLineOfBusiness, Type: smithy.ShapeTypeEnum, Ext: &eLineOfBusiness})
-var sLineOfBusiness_AWS_CLOUD_SERVICES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_CLOUD_SERVICES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLineOfBusiness_AWS_CLOUD_SERVICES})
-var sLineOfBusiness_PROSERVE_MARKETING_AND_TRAINING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROSERVE_MARKETING_AND_TRAINING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLineOfBusiness_PROSERVE_MARKETING_AND_TRAINING})
-var sLineOfBusiness_AWS_MARKETPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_MARKETPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLineOfBusiness_AWS_MARKETPLACE})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MerchantOfRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MerchantOfRecord, Type: smithy.ShapeTypeString, Ext: &e_MerchantOfRecord})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sPaymentInstrument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaymentInstrument, Members: &mPaymentInstrument, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrument})
-var sPaymentInstrument_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_PaymentInstrumentArn, Type: smithy.ShapeTypeString, Ext: &ePaymentInstrument_arn})
-var sPaymentInstrument_paymentMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentMethod", ID: &iPaymentMethod, Members: &mPaymentMethod, Type: smithy.ShapeTypeEnum, Ext: &ePaymentInstrument_paymentMethod})
-var sPaymentInstrument_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iPaymentInstrumentStatus, Members: &mPaymentInstrumentStatus, Type: smithy.ShapeTypeEnum, Ext: &ePaymentInstrument_status})
-var sPaymentInstrument_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &iPaymentInstrumentDetails, Members: &mPaymentInstrumentDetails, Type: smithy.ShapeTypeUnion, Ext: &ePaymentInstrument_details})
-var sPaymentInstrument_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePaymentInstrument_createdAt})
-var sPaymentInstrument_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePaymentInstrument_updatedAt})
-var s_PaymentInstrumentArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaymentInstrumentArn, Type: smithy.ShapeTypeString, Ext: &e_PaymentInstrumentArn})
-var sPaymentInstrumentDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaymentInstrumentDetails, Members: &mPaymentInstrumentDetails, Type: smithy.ShapeTypeUnion, Ext: &ePaymentInstrumentDetails})
-var sPaymentInstrumentDetails_card = smithy.NewStaticSchema(smithy.StaticSchema{Member: "card", ID: &iCard, Members: &mCard, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrumentDetails_card})
-var sPaymentInstrumentDetails_usAchBankAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usAchBankAccount", ID: &iUsAchBankAccount, Members: &mUsAchBankAccount, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrumentDetails_usAchBankAccount})
-var sPaymentInstrumentDetails_sepaBankAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sepaBankAccount", ID: &iSepaBankAccount, Members: &mSepaBankAccount, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrumentDetails_sepaBankAccount})
-var sPaymentInstrumentDetails_ukBacsBankAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ukBacsBankAccount", ID: &iUkBacsBankAccount, Members: &mUkBacsBankAccount, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrumentDetails_ukBacsBankAccount})
-var sPaymentInstrumentDetails_inNetBanking = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inNetBanking", ID: &iInNetBanking, Members: &mInNetBanking, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrumentDetails_inNetBanking})
-var sPaymentInstrumentDetails_cnBankRedirect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cnBankRedirect", ID: &iCnBankRedirect, Members: &mCnBankRedirect, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrumentDetails_cnBankRedirect})
-var sPaymentInstrumentDetails_upi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upi", ID: &iUpi, Members: &mUpi, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrumentDetails_upi})
-var s_PaymentInstrumentId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaymentInstrumentId, Type: smithy.ShapeTypeString, Ext: &e_PaymentInstrumentId})
-var s_PaymentInstrumentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaymentInstrumentIdentifier, Type: smithy.ShapeTypeString, Ext: &e_PaymentInstrumentIdentifier})
-var sPaymentInstrumentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaymentInstrumentStatus, Members: &mPaymentInstrumentStatus, Type: smithy.ShapeTypeEnum, Ext: &ePaymentInstrumentStatus})
-var sPaymentInstrumentStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrumentStatus_ACTIVE})
-var sPaymentInstrumentStatus_PENDING_SETUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_SETUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrumentStatus_PENDING_SETUP})
-var sPaymentInstrumentStatus_SETUP_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SETUP_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrumentStatus_SETUP_IN_PROGRESS})
-var sPaymentInstrumentStatus_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrumentStatus_INVALID})
-var sPaymentInstrumentSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaymentInstrumentSummary, Members: &mPaymentInstrumentSummary, Type: smithy.ShapeTypeStructure, Ext: &ePaymentInstrumentSummary})
-var sPaymentInstrumentSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_PaymentInstrumentId, Type: smithy.ShapeTypeString, Ext: &ePaymentInstrumentSummary_id})
-var sPaymentInstrumentSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_PaymentInstrumentArn, Type: smithy.ShapeTypeString, Ext: &ePaymentInstrumentSummary_arn})
-var sPaymentInstrumentSummary_paymentMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentMethod", ID: &iPaymentMethod, Members: &mPaymentMethod, Type: smithy.ShapeTypeEnum, Ext: &ePaymentInstrumentSummary_paymentMethod})
-var sPaymentInstrumentSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iPaymentInstrumentStatus, Members: &mPaymentInstrumentStatus, Type: smithy.ShapeTypeEnum, Ext: &ePaymentInstrumentSummary_status})
-var sPaymentInstrumentSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePaymentInstrumentSummary_createdAt})
-var sPaymentInstrumentSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePaymentInstrumentSummary_updatedAt})
-var s_PaymentInstrumentSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaymentInstrumentSummaryList, Members: &m_PaymentInstrumentSummaryList, Type: smithy.ShapeTypeList, Ext: &e_PaymentInstrumentSummaryList})
-var s_PaymentInstrumentSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPaymentInstrumentSummary, Members: &mPaymentInstrumentSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PaymentInstrumentSummaryList_member})
-var sPaymentMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaymentMethod, Members: &mPaymentMethod, Type: smithy.ShapeTypeEnum, Ext: &ePaymentMethod})
-var sPaymentMethod_CARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentMethod_CARD})
-var sPaymentMethod_US_ACH_BANK_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_ACH_BANK_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentMethod_US_ACH_BANK_ACCOUNT})
-var sPaymentMethod_SEPA_BANK_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEPA_BANK_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentMethod_SEPA_BANK_ACCOUNT})
-var sPaymentMethod_UK_BACS_BANK_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_BACS_BANK_ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentMethod_UK_BACS_BANK_ACCOUNT})
-var sPaymentMethod_IN_NET_BANKING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_NET_BANKING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentMethod_IN_NET_BANKING})
-var sPaymentMethod_CN_BANK_REDIRECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CN_BANK_REDIRECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentMethod_CN_BANK_REDIRECT})
-var sPaymentMethod_UPI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentMethod_UPI})
-var sPaymentMethod_PIX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PIX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentMethod_PIX})
-var sPaymentMethod_PAY_BY_INVOICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAY_BY_INVOICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentMethod_PAY_BY_INVOICE})
-var s_PaymentTerms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaymentTerms, Type: smithy.ShapeTypeString, Ext: &e_PaymentTerms})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sSepaBankAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSepaBankAccount, Members: &mSepaBankAccount, Type: smithy.ShapeTypeStructure, Ext: &eSepaBankAccount})
-var sSepaBankAccount_accountNumberTail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountNumberTail", ID: &i_BankAccountNumberTail, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eSepaBankAccount_accountNumberTail})
-var sSepaBankAccount_accountHolderName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountHolderName", ID: &i_AccountHolderName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eSepaBankAccount_accountHolderName})
-var sSepaBankAccount_bankName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bankName", ID: &i_BankName, Type: smithy.ShapeTypeString, Ext: &eSepaBankAccount_bankName})
-var sSepaBankAccount_accountType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountType", ID: &iBankAccountType, Members: &mBankAccountType, Type: smithy.ShapeTypeEnum, Ext: &eSepaBankAccount_accountType})
-var sSettlementStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSettlementStatus, Members: &mSettlementStatus, Type: smithy.ShapeTypeEnum, Ext: &eSettlementStatus})
-var sSettlementStatus_OPEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSettlementStatus_OPEN})
-var sSettlementStatus_CLOSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSettlementStatus_CLOSED})
-var s_SettlementStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SettlementStatusList, Members: &m_SettlementStatusList, Type: smithy.ShapeTypeList, Ext: &e_SettlementStatusList})
-var s_SettlementStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSettlementStatus, Members: &mSettlementStatus, Type: smithy.ShapeTypeEnum, Ext: &e_SettlementStatusList_member})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASCENDING})
-var sSortOrder_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESCENDING})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sUkBacsBankAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUkBacsBankAccount, Members: &mUkBacsBankAccount, Type: smithy.ShapeTypeStructure, Ext: &eUkBacsBankAccount})
-var sUkBacsBankAccount_accountNumberTail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountNumberTail", ID: &i_BankAccountNumberTail, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUkBacsBankAccount_accountNumberTail})
-var sUkBacsBankAccount_accountHolderName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountHolderName", ID: &i_AccountHolderName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUkBacsBankAccount_accountHolderName})
-var sUkBacsBankAccount_bankName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bankName", ID: &i_BankName, Type: smithy.ShapeTypeString, Ext: &eUkBacsBankAccount_bankName})
-var sUkBacsBankAccount_accountType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountType", ID: &iBankAccountType, Members: &mBankAccountType, Type: smithy.ShapeTypeEnum, Ext: &eUkBacsBankAccount_accountType})
-var sUpi = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpi, Members: &mUpi, Type: smithy.ShapeTypeStructure, Ext: &eUpi})
-var sUpi_appName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appName", ID: &i_DisplayLabel, Type: smithy.ShapeTypeString, Ext: &eUpi_appName})
-var sUsAchBankAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsAchBankAccount, Members: &mUsAchBankAccount, Type: smithy.ShapeTypeStructure, Ext: &eUsAchBankAccount})
-var sUsAchBankAccount_accountNumberTail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountNumberTail", ID: &i_BankAccountNumberTail, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUsAchBankAccount_accountNumberTail})
-var sUsAchBankAccount_accountHolderName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountHolderName", ID: &i_AccountHolderName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUsAchBankAccount_accountHolderName})
-var sUsAchBankAccount_bankName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bankName", ID: &i_BankName, Type: smithy.ShapeTypeString, Ext: &eUsAchBankAccount_bankName})
-var sUsAchBankAccount_accountType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountType", ID: &iBankAccountType, Members: &mBankAccountType, Type: smithy.ShapeTypeEnum, Ext: &eUsAchBankAccount_accountType})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ValidationExceptionFieldName, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidationExceptionFieldName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldName, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionFieldName})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_INVALID_PAGINATION_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_PAGINATION_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_PAGINATION_TOKEN})
-var sValidationExceptionReason_UNSUPPORTED_ACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_ACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNSUPPORTED_ACTION})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sBatchGetFinancialRecordRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetFinancialRecordRequest, Members: &mBatchGetFinancialRecordRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetFinancialRecordRequest})
-var sBatchGetFinancialRecordRequest_keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keys", ID: &i_FinancialRecordKeyList, Members: &m_FinancialRecordKeyList, Type: smithy.ShapeTypeList, Ext: &eBatchGetFinancialRecordRequest_keys})
-var sBatchGetFinancialRecordResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetFinancialRecordResponse, Members: &mBatchGetFinancialRecordResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetFinancialRecordResponse})
-var sBatchGetFinancialRecordResponse_financialRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "financialRecords", ID: &i_FinancialRecordList, Members: &m_FinancialRecordList, Type: smithy.ShapeTypeList, Ext: &eBatchGetFinancialRecordResponse_financialRecords})
-var sBatchGetFinancialRecordResponse_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_FinancialRecordErrorList, Members: &m_FinancialRecordErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchGetFinancialRecordResponse_errors})
-var sGetAccountBalanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountBalanceRequest, Members: &mGetAccountBalanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountBalanceRequest})
-var sGetAccountBalanceRequest_balanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "balanceType", ID: &iBalanceType, Members: &mBalanceType, Type: smithy.ShapeTypeEnum, Ext: &eGetAccountBalanceRequest_balanceType})
-var sGetAccountBalanceRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetAccountBalanceRequest_nextToken})
-var sGetAccountBalanceRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetAccountBalanceRequest_maxResults})
-var sGetAccountBalanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountBalanceResponse, Members: &mGetAccountBalanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountBalanceResponse})
-var sGetAccountBalanceResponse_accountBalances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountBalances", ID: &i_AccountBalanceList, Members: &m_AccountBalanceList, Type: smithy.ShapeTypeList, Ext: &eGetAccountBalanceResponse_accountBalances})
-var sGetAccountBalanceResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetAccountBalanceResponse_nextToken})
-var sGetFinancialRecordRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFinancialRecordRequest, Members: &mGetFinancialRecordRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFinancialRecordRequest})
-var sGetFinancialRecordRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_FinancialRecordIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetFinancialRecordRequest_identifier})
-var sGetFinancialRecordRequest_invoiceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invoiceIdentifier", ID: &i_InvoiceId, Type: smithy.ShapeTypeString, Ext: &eGetFinancialRecordRequest_invoiceIdentifier})
-var sGetFinancialRecordResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFinancialRecordResponse, Members: &mGetFinancialRecordResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFinancialRecordResponse})
-var sGetFinancialRecordResponse_financialRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "financialRecord", ID: &iFinancialRecord, Members: &mFinancialRecord, Type: smithy.ShapeTypeStructure, Ext: &eGetFinancialRecordResponse_financialRecord})
-var sGetPaymentInstrumentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPaymentInstrumentRequest, Members: &mGetPaymentInstrumentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPaymentInstrumentRequest})
-var sGetPaymentInstrumentRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_PaymentInstrumentIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetPaymentInstrumentRequest_identifier})
-var sGetPaymentInstrumentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPaymentInstrumentResponse, Members: &mGetPaymentInstrumentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPaymentInstrumentResponse})
-var sGetPaymentInstrumentResponse_paymentInstrument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentInstrument", ID: &iPaymentInstrument, Members: &mPaymentInstrument, Type: smithy.ShapeTypeStructure, Ext: &eGetPaymentInstrumentResponse_paymentInstrument})
-var sListFinancialRecordsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFinancialRecordsRequest, Members: &mListFinancialRecordsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFinancialRecordsRequest})
-var sListFinancialRecordsRequest_types = smithy.NewStaticSchema(smithy.StaticSchema{Member: "types", ID: &i_FinancialRecordTypeList, Members: &m_FinancialRecordTypeList, Type: smithy.ShapeTypeList, Ext: &eListFinancialRecordsRequest_types})
-var sListFinancialRecordsRequest_settlementStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "settlementStatuses", ID: &i_SettlementStatusList, Members: &m_SettlementStatusList, Type: smithy.ShapeTypeList, Ext: &eListFinancialRecordsRequest_settlementStatuses})
-var sListFinancialRecordsRequest_issuedAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issuedAfter", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListFinancialRecordsRequest_issuedAfter})
-var sListFinancialRecordsRequest_issuedBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "issuedBefore", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListFinancialRecordsRequest_issuedBefore})
-var sListFinancialRecordsRequest_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iFinancialRecordSortField, Members: &mFinancialRecordSortField, Type: smithy.ShapeTypeEnum, Ext: &eListFinancialRecordsRequest_sortBy})
-var sListFinancialRecordsRequest_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListFinancialRecordsRequest_sortOrder})
-var sListFinancialRecordsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListFinancialRecordsRequest_nextToken})
-var sListFinancialRecordsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListFinancialRecordsRequest_maxResults})
-var sListFinancialRecordsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFinancialRecordsResponse, Members: &mListFinancialRecordsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFinancialRecordsResponse})
-var sListFinancialRecordsResponse_financialRecordSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "financialRecordSummaries", ID: &i_FinancialRecordSummaryList, Members: &m_FinancialRecordSummaryList, Type: smithy.ShapeTypeList, Ext: &eListFinancialRecordsResponse_financialRecordSummaries})
-var sListFinancialRecordsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListFinancialRecordsResponse_nextToken})
-var sListPaymentInstrumentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPaymentInstrumentsRequest, Members: &mListPaymentInstrumentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPaymentInstrumentsRequest})
-var sListPaymentInstrumentsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPaymentInstrumentsRequest_nextToken})
-var sListPaymentInstrumentsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListPaymentInstrumentsRequest_maxResults})
-var sListPaymentInstrumentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPaymentInstrumentsResponse, Members: &mListPaymentInstrumentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPaymentInstrumentsResponse})
-var sListPaymentInstrumentsResponse_paymentInstrumentSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentInstrumentSummaries", ID: &i_PaymentInstrumentSummaryList, Members: &m_PaymentInstrumentSummaryList, Type: smithy.ShapeTypeList, Ext: &eListPaymentInstrumentsResponse_paymentInstrumentSummaries})
-var sListPaymentInstrumentsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPaymentInstrumentsResponse_nextToken})
-
-var BatchGetFinancialRecord = &sBatchGetFinancialRecord
-
-var GetAccountBalance = &sGetAccountBalance
-
-var GetFinancialRecord = &sGetFinancialRecord
-
-var GetPaymentInstrument = &sGetPaymentInstrument
-
-var ListFinancialRecords = &sListFinancialRecords
-
-var ListPaymentInstruments = &sListPaymentInstruments
-
-var _AWSPayments = &s_AWSPayments
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-var AccessDeniedException_reason = &sAccessDeniedException_reason
-
-var AccessDeniedExceptionReason = &sAccessDeniedExceptionReason
-var AccessDeniedExceptionReason_NOT_AUTHORIZED = &sAccessDeniedExceptionReason_NOT_AUTHORIZED
-var AccessDeniedExceptionReason_INVALID_ACCOUNT_STATE = &sAccessDeniedExceptionReason_INVALID_ACCOUNT_STATE
-var AccessDeniedExceptionReason_OTHER = &sAccessDeniedExceptionReason_OTHER
-
-var AccountBalance = &sAccountBalance
-var AccountBalance_amount = &sAccountBalance_amount
-var AccountBalance_merchantOfRecord = &sAccountBalance_merchantOfRecord
-
-var _AccountBalanceList = &s_AccountBalanceList
-var _AccountBalanceList_member = &s_AccountBalanceList_member
-
-var _AccountHolderName = &s_AccountHolderName
-
-var Balances = &sBalances
-var Balances_outstanding = &sBalances_outstanding
-var Balances_processing = &sBalances_processing
-var Balances_settled = &sBalances_settled
-var Balances_canceled = &sBalances_canceled
-
-var BalanceType = &sBalanceType
-var BalanceType_INVOICES_DUE = &sBalanceType_INVOICES_DUE
-var BalanceType_INVOICES_PAST_DUE = &sBalanceType_INVOICES_PAST_DUE
-var BalanceType_OUTSTANDING_CREDIT_MEMOS = &sBalanceType_OUTSTANDING_CREDIT_MEMOS
-
-var _BankAccountNumberTail = &s_BankAccountNumberTail
-
-var BankAccountType = &sBankAccountType
-var BankAccountType_CHECKING = &sBankAccountType_CHECKING
-var BankAccountType_SAVINGS = &sBankAccountType_SAVINGS
-
-var _BankCode = &s_BankCode
-
-var _BankName = &s_BankName
-
-var BatchErrorCode = &sBatchErrorCode
-var BatchErrorCode_NOT_FOUND = &sBatchErrorCode_NOT_FOUND
-var BatchErrorCode_INTERNAL_ERROR = &sBatchErrorCode_INTERNAL_ERROR
-
-var BillingPeriod = &sBillingPeriod
-var BillingPeriod_startDate = &sBillingPeriod_startDate
-var BillingPeriod_endDate = &sBillingPeriod_endDate
-
-var BusinessUnit = &sBusinessUnit
-var BusinessUnit_merchantOfRecord = &sBusinessUnit_merchantOfRecord
-var BusinessUnit_lineOfBusiness = &sBusinessUnit_lineOfBusiness
-
-var Card = &sCard
-var Card_brand = &sCard_brand
-var Card_last4 = &sCard_last4
-var Card_expirationMonth = &sCard_expirationMonth
-var Card_expirationYear = &sCard_expirationYear
-var Card_cardType = &sCard_cardType
-var Card_issuingBank = &sCard_issuingBank
-var Card_issuerCountry = &sCard_issuerCountry
-
-var CardBrand = &sCardBrand
-var CardBrand_VISA = &sCardBrand_VISA
-var CardBrand_MASTERCARD = &sCardBrand_MASTERCARD
-var CardBrand_AMEX = &sCardBrand_AMEX
-var CardBrand_DISCOVER = &sCardBrand_DISCOVER
-var CardBrand_JCB = &sCardBrand_JCB
-var CardBrand_RUPAY = &sCardBrand_RUPAY
-var CardBrand_CHINA_UNIONPAY = &sCardBrand_CHINA_UNIONPAY
-
-var CardType = &sCardType
-var CardType_CREDIT = &sCardType_CREDIT
-var CardType_DEBIT = &sCardType_DEBIT
-
-var CnBankRedirect = &sCnBankRedirect
-var CnBankRedirect_bankCode = &sCnBankRedirect_bankCode
-
-var _CountryCode = &s_CountryCode
-
-var CreditMemoDetails = &sCreditMemoDetails
-var CreditMemoDetails_invoiceId = &sCreditMemoDetails_invoiceId
-var CreditMemoDetails_billingPeriod = &sCreditMemoDetails_billingPeriod
-
-var CurrencyAmount = &sCurrencyAmount
-var CurrencyAmount_value = &sCurrencyAmount_value
-var CurrencyAmount_currency = &sCurrencyAmount_currency
-
-var _CurrencyCode = &s_CurrencyCode
-
-var _DecimalString = &s_DecimalString
-
-var _DisplayLabel = &s_DisplayLabel
-
-var DueStatus = &sDueStatus
-var DueStatus_DUE = &sDueStatus_DUE
-var DueStatus_PAST_DUE = &sDueStatus_PAST_DUE
-
-var _ExpirationMonth = &s_ExpirationMonth
-
-var _ExpirationYear = &s_ExpirationYear
-
-var FinancialRecord = &sFinancialRecord
-var FinancialRecord_id = &sFinancialRecord_id
-var FinancialRecord_type = &sFinancialRecord_type
-var FinancialRecord_businessUnit = &sFinancialRecord_businessUnit
-var FinancialRecord_amount = &sFinancialRecord_amount
-var FinancialRecord_balances = &sFinancialRecord_balances
-var FinancialRecord_settlementStatus = &sFinancialRecord_settlementStatus
-var FinancialRecord_status = &sFinancialRecord_status
-var FinancialRecord_issuedAt = &sFinancialRecord_issuedAt
-var FinancialRecord_closedAt = &sFinancialRecord_closedAt
-var FinancialRecord_details = &sFinancialRecord_details
-
-var FinancialRecordDetails = &sFinancialRecordDetails
-var FinancialRecordDetails_invoiceDetails = &sFinancialRecordDetails_invoiceDetails
-var FinancialRecordDetails_creditMemoDetails = &sFinancialRecordDetails_creditMemoDetails
-
-var FinancialRecordError = &sFinancialRecordError
-var FinancialRecordError_key = &sFinancialRecordError_key
-var FinancialRecordError_code = &sFinancialRecordError_code
-var FinancialRecordError_message = &sFinancialRecordError_message
-
-var _FinancialRecordErrorList = &s_FinancialRecordErrorList
-var _FinancialRecordErrorList_member = &s_FinancialRecordErrorList_member
-
-var _FinancialRecordId = &s_FinancialRecordId
-
-var _FinancialRecordIdentifier = &s_FinancialRecordIdentifier
-
-var FinancialRecordKey = &sFinancialRecordKey
-var FinancialRecordKey_identifier = &sFinancialRecordKey_identifier
-var FinancialRecordKey_invoiceIdentifier = &sFinancialRecordKey_invoiceIdentifier
-
-var _FinancialRecordKeyList = &s_FinancialRecordKeyList
-var _FinancialRecordKeyList_member = &s_FinancialRecordKeyList_member
-
-var _FinancialRecordList = &s_FinancialRecordList
-var _FinancialRecordList_member = &s_FinancialRecordList_member
-
-var FinancialRecordSortField = &sFinancialRecordSortField
-var FinancialRecordSortField_ISSUED_AT = &sFinancialRecordSortField_ISSUED_AT
-
-var FinancialRecordStatus = &sFinancialRecordStatus
-var FinancialRecordStatus_OUTSTANDING = &sFinancialRecordStatus_OUTSTANDING
-var FinancialRecordStatus_PROCESSING = &sFinancialRecordStatus_PROCESSING
-var FinancialRecordStatus_SETTLED = &sFinancialRecordStatus_SETTLED
-var FinancialRecordStatus_CANCELED = &sFinancialRecordStatus_CANCELED
-
-var FinancialRecordSummary = &sFinancialRecordSummary
-var FinancialRecordSummary_id = &sFinancialRecordSummary_id
-var FinancialRecordSummary_type = &sFinancialRecordSummary_type
-var FinancialRecordSummary_businessUnit = &sFinancialRecordSummary_businessUnit
-var FinancialRecordSummary_amount = &sFinancialRecordSummary_amount
-var FinancialRecordSummary_balances = &sFinancialRecordSummary_balances
-var FinancialRecordSummary_settlementStatus = &sFinancialRecordSummary_settlementStatus
-var FinancialRecordSummary_status = &sFinancialRecordSummary_status
-var FinancialRecordSummary_issuedAt = &sFinancialRecordSummary_issuedAt
-var FinancialRecordSummary_closedAt = &sFinancialRecordSummary_closedAt
-
-var _FinancialRecordSummaryList = &s_FinancialRecordSummaryList
-var _FinancialRecordSummaryList_member = &s_FinancialRecordSummaryList_member
-
-var FinancialRecordType = &sFinancialRecordType
-var FinancialRecordType_INVOICE = &sFinancialRecordType_INVOICE
-var FinancialRecordType_CREDIT_MEMO = &sFinancialRecordType_CREDIT_MEMO
-
-var _FinancialRecordTypeList = &s_FinancialRecordTypeList
-var _FinancialRecordTypeList_member = &s_FinancialRecordTypeList_member
-
-var InNetBanking = &sInNetBanking
-var InNetBanking_bankCode = &sInNetBanking_bankCode
-var InNetBanking_bankName = &sInNetBanking_bankName
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var InvoiceDetails = &sInvoiceDetails
-var InvoiceDetails_invoiceId = &sInvoiceDetails_invoiceId
-var InvoiceDetails_dueStatus = &sInvoiceDetails_dueStatus
-var InvoiceDetails_billingPeriod = &sInvoiceDetails_billingPeriod
-var InvoiceDetails_dueDate = &sInvoiceDetails_dueDate
-var InvoiceDetails_paymentTerms = &sInvoiceDetails_paymentTerms
-var InvoiceDetails_invoiceFrequency = &sInvoiceDetails_invoiceFrequency
-
-var InvoiceFrequency = &sInvoiceFrequency
-var InvoiceFrequency_ONE_TIME = &sInvoiceFrequency_ONE_TIME
-var InvoiceFrequency_RECURRING = &sInvoiceFrequency_RECURRING
-
-var _InvoiceId = &s_InvoiceId
-
-var _Last4 = &s_Last4
-
-var LineOfBusiness = &sLineOfBusiness
-var LineOfBusiness_AWS_CLOUD_SERVICES = &sLineOfBusiness_AWS_CLOUD_SERVICES
-var LineOfBusiness_PROSERVE_MARKETING_AND_TRAINING = &sLineOfBusiness_PROSERVE_MARKETING_AND_TRAINING
-var LineOfBusiness_AWS_MARKETPLACE = &sLineOfBusiness_AWS_MARKETPLACE
-
-var _MaxResults = &s_MaxResults
-
-var _MerchantOfRecord = &s_MerchantOfRecord
-
-var _PaginationToken = &s_PaginationToken
-
-var PaymentInstrument = &sPaymentInstrument
-var PaymentInstrument_arn = &sPaymentInstrument_arn
-var PaymentInstrument_paymentMethod = &sPaymentInstrument_paymentMethod
-var PaymentInstrument_status = &sPaymentInstrument_status
-var PaymentInstrument_details = &sPaymentInstrument_details
-var PaymentInstrument_createdAt = &sPaymentInstrument_createdAt
-var PaymentInstrument_updatedAt = &sPaymentInstrument_updatedAt
-
-var _PaymentInstrumentArn = &s_PaymentInstrumentArn
-
-var PaymentInstrumentDetails = &sPaymentInstrumentDetails
-var PaymentInstrumentDetails_card = &sPaymentInstrumentDetails_card
-var PaymentInstrumentDetails_usAchBankAccount = &sPaymentInstrumentDetails_usAchBankAccount
-var PaymentInstrumentDetails_sepaBankAccount = &sPaymentInstrumentDetails_sepaBankAccount
-var PaymentInstrumentDetails_ukBacsBankAccount = &sPaymentInstrumentDetails_ukBacsBankAccount
-var PaymentInstrumentDetails_inNetBanking = &sPaymentInstrumentDetails_inNetBanking
-var PaymentInstrumentDetails_cnBankRedirect = &sPaymentInstrumentDetails_cnBankRedirect
-var PaymentInstrumentDetails_upi = &sPaymentInstrumentDetails_upi
-
-var _PaymentInstrumentId = &s_PaymentInstrumentId
-
-var _PaymentInstrumentIdentifier = &s_PaymentInstrumentIdentifier
-
-var PaymentInstrumentStatus = &sPaymentInstrumentStatus
-var PaymentInstrumentStatus_ACTIVE = &sPaymentInstrumentStatus_ACTIVE
-var PaymentInstrumentStatus_PENDING_SETUP = &sPaymentInstrumentStatus_PENDING_SETUP
-var PaymentInstrumentStatus_SETUP_IN_PROGRESS = &sPaymentInstrumentStatus_SETUP_IN_PROGRESS
-var PaymentInstrumentStatus_INVALID = &sPaymentInstrumentStatus_INVALID
-
-var PaymentInstrumentSummary = &sPaymentInstrumentSummary
-var PaymentInstrumentSummary_id = &sPaymentInstrumentSummary_id
-var PaymentInstrumentSummary_arn = &sPaymentInstrumentSummary_arn
-var PaymentInstrumentSummary_paymentMethod = &sPaymentInstrumentSummary_paymentMethod
-var PaymentInstrumentSummary_status = &sPaymentInstrumentSummary_status
-var PaymentInstrumentSummary_createdAt = &sPaymentInstrumentSummary_createdAt
-var PaymentInstrumentSummary_updatedAt = &sPaymentInstrumentSummary_updatedAt
-
-var _PaymentInstrumentSummaryList = &s_PaymentInstrumentSummaryList
-var _PaymentInstrumentSummaryList_member = &s_PaymentInstrumentSummaryList_member
-
-var PaymentMethod = &sPaymentMethod
-var PaymentMethod_CARD = &sPaymentMethod_CARD
-var PaymentMethod_US_ACH_BANK_ACCOUNT = &sPaymentMethod_US_ACH_BANK_ACCOUNT
-var PaymentMethod_SEPA_BANK_ACCOUNT = &sPaymentMethod_SEPA_BANK_ACCOUNT
-var PaymentMethod_UK_BACS_BANK_ACCOUNT = &sPaymentMethod_UK_BACS_BANK_ACCOUNT
-var PaymentMethod_IN_NET_BANKING = &sPaymentMethod_IN_NET_BANKING
-var PaymentMethod_CN_BANK_REDIRECT = &sPaymentMethod_CN_BANK_REDIRECT
-var PaymentMethod_UPI = &sPaymentMethod_UPI
-var PaymentMethod_PIX = &sPaymentMethod_PIX
-var PaymentMethod_PAY_BY_INVOICE = &sPaymentMethod_PAY_BY_INVOICE
-
-var _PaymentTerms = &s_PaymentTerms
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var SepaBankAccount = &sSepaBankAccount
-var SepaBankAccount_accountNumberTail = &sSepaBankAccount_accountNumberTail
-var SepaBankAccount_accountHolderName = &sSepaBankAccount_accountHolderName
-var SepaBankAccount_bankName = &sSepaBankAccount_bankName
-var SepaBankAccount_accountType = &sSepaBankAccount_accountType
-
-var SettlementStatus = &sSettlementStatus
-var SettlementStatus_OPEN = &sSettlementStatus_OPEN
-var SettlementStatus_CLOSED = &sSettlementStatus_CLOSED
-
-var _SettlementStatusList = &s_SettlementStatusList
-var _SettlementStatusList_member = &s_SettlementStatusList_member
-
-var SortOrder = &sSortOrder
-var SortOrder_ASCENDING = &sSortOrder_ASCENDING
-var SortOrder_DESCENDING = &sSortOrder_DESCENDING
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var UkBacsBankAccount = &sUkBacsBankAccount
-var UkBacsBankAccount_accountNumberTail = &sUkBacsBankAccount_accountNumberTail
-var UkBacsBankAccount_accountHolderName = &sUkBacsBankAccount_accountHolderName
-var UkBacsBankAccount_bankName = &sUkBacsBankAccount_bankName
-var UkBacsBankAccount_accountType = &sUkBacsBankAccount_accountType
-
-var Upi = &sUpi
-var Upi_appName = &sUpi_appName
-
-var UsAchBankAccount = &sUsAchBankAccount
-var UsAchBankAccount_accountNumberTail = &sUsAchBankAccount_accountNumberTail
-var UsAchBankAccount_accountHolderName = &sUsAchBankAccount_accountHolderName
-var UsAchBankAccount_bankName = &sUsAchBankAccount_bankName
-var UsAchBankAccount_accountType = &sUsAchBankAccount_accountType
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidationExceptionFieldName = &s_ValidationExceptionFieldName
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_INVALID_PAGINATION_TOKEN = &sValidationExceptionReason_INVALID_PAGINATION_TOKEN
-var ValidationExceptionReason_UNSUPPORTED_ACTION = &sValidationExceptionReason_UNSUPPORTED_ACTION
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var BatchGetFinancialRecordRequest = &sBatchGetFinancialRecordRequest
-var BatchGetFinancialRecordRequest_keys = &sBatchGetFinancialRecordRequest_keys
-
-var BatchGetFinancialRecordResponse = &sBatchGetFinancialRecordResponse
-var BatchGetFinancialRecordResponse_financialRecords = &sBatchGetFinancialRecordResponse_financialRecords
-var BatchGetFinancialRecordResponse_errors = &sBatchGetFinancialRecordResponse_errors
-
-var GetAccountBalanceRequest = &sGetAccountBalanceRequest
-var GetAccountBalanceRequest_balanceType = &sGetAccountBalanceRequest_balanceType
-var GetAccountBalanceRequest_nextToken = &sGetAccountBalanceRequest_nextToken
-var GetAccountBalanceRequest_maxResults = &sGetAccountBalanceRequest_maxResults
-
-var GetAccountBalanceResponse = &sGetAccountBalanceResponse
-var GetAccountBalanceResponse_accountBalances = &sGetAccountBalanceResponse_accountBalances
-var GetAccountBalanceResponse_nextToken = &sGetAccountBalanceResponse_nextToken
-
-var GetFinancialRecordRequest = &sGetFinancialRecordRequest
-var GetFinancialRecordRequest_identifier = &sGetFinancialRecordRequest_identifier
-var GetFinancialRecordRequest_invoiceIdentifier = &sGetFinancialRecordRequest_invoiceIdentifier
-
-var GetFinancialRecordResponse = &sGetFinancialRecordResponse
-var GetFinancialRecordResponse_financialRecord = &sGetFinancialRecordResponse_financialRecord
-
-var GetPaymentInstrumentRequest = &sGetPaymentInstrumentRequest
-var GetPaymentInstrumentRequest_identifier = &sGetPaymentInstrumentRequest_identifier
-
-var GetPaymentInstrumentResponse = &sGetPaymentInstrumentResponse
-var GetPaymentInstrumentResponse_paymentInstrument = &sGetPaymentInstrumentResponse_paymentInstrument
-
-var ListFinancialRecordsRequest = &sListFinancialRecordsRequest
-var ListFinancialRecordsRequest_types = &sListFinancialRecordsRequest_types
-var ListFinancialRecordsRequest_settlementStatuses = &sListFinancialRecordsRequest_settlementStatuses
-var ListFinancialRecordsRequest_issuedAfter = &sListFinancialRecordsRequest_issuedAfter
-var ListFinancialRecordsRequest_issuedBefore = &sListFinancialRecordsRequest_issuedBefore
-var ListFinancialRecordsRequest_sortBy = &sListFinancialRecordsRequest_sortBy
-var ListFinancialRecordsRequest_sortOrder = &sListFinancialRecordsRequest_sortOrder
-var ListFinancialRecordsRequest_nextToken = &sListFinancialRecordsRequest_nextToken
-var ListFinancialRecordsRequest_maxResults = &sListFinancialRecordsRequest_maxResults
-
-var ListFinancialRecordsResponse = &sListFinancialRecordsResponse
-var ListFinancialRecordsResponse_financialRecordSummaries = &sListFinancialRecordsResponse_financialRecordSummaries
-var ListFinancialRecordsResponse_nextToken = &sListFinancialRecordsResponse_nextToken
-
-var ListPaymentInstrumentsRequest = &sListPaymentInstrumentsRequest
-var ListPaymentInstrumentsRequest_nextToken = &sListPaymentInstrumentsRequest_nextToken
-var ListPaymentInstrumentsRequest_maxResults = &sListPaymentInstrumentsRequest_maxResults
-
-var ListPaymentInstrumentsResponse = &sListPaymentInstrumentsResponse
-var ListPaymentInstrumentsResponse_paymentInstrumentSummaries = &sListPaymentInstrumentsResponse_paymentInstrumentSummaries
-var ListPaymentInstrumentsResponse_nextToken = &sListPaymentInstrumentsResponse_nextToken
-
-var AWSPayments = &smithy.ServiceSchema{Schema: &s_AWSPayments, Version: "2026-09-23"}
+var sL8MF = s(&iL8MF, nil, nil, kO, &eL8MF)
+var sFDC1 = s(&iFDC1, nil, nil, kO, &eFDC1)
+var sihqt = s(&iihqt, nil, nil, kO, &eihqt)
+var se8FX = s(&ie8FX, nil, nil, kO, &ee8FX)
+var sdsNN = s(&idsNN, nil, nil, kO, &edsNN)
+var sMd2j = s(&iMd2j, nil, nil, kO, &eMd2j)
+var sGN1e = s(&iGN1e, nil, nil, kV, &eGN1e)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sJlvb = f("reason", &iL5m1, &mL5m1, nil, ke, &eJlvb)
+var sL5m1 = s(&iL5m1, &mL5m1, nil, ke, &eL5m1)
+var sce7U = f("NOT_AUTHORIZED", &pUnit, nil, nil, kT, &ece7U)
+var se1y4 = f("INVALID_ACCOUNT_STATE", &pUnit, nil, nil, kT, &ee1y4)
+var sHqxZ = f("OTHER", &pUnit, nil, nil, kT, &eHqxZ)
+var sOGqh = s(&iOGqh, &mOGqh, nil, kT, &eOGqh)
+var sN9jl = f("amount", &igSDs, &mgSDs, nil, kT, &eN9jl)
+var sa9mu = f("merchantOfRecord", &iCENC, nil, nil, ks, &ea9mu)
+var slQwy = s(&ilQwy, &mlQwy, nil, kL, &elQwy)
+var s5oKH = f("member", &iOGqh, &mOGqh, nil, kT, &e5oKH)
+var sr7dJ = s(&ir7dJ, nil, &t2, ks, &er7dJ)
+var sPK6B = s(&iPK6B, &mPK6B, nil, kT, &ePK6B)
+var sDiiz = f("outstanding", &igSDs, &mgSDs, nil, kT, &eDiiz)
+var sZcmr = f("processing", &igSDs, &mgSDs, nil, kT, &eZcmr)
+var sj5kk = f("settled", &igSDs, &mgSDs, nil, kT, &ej5kk)
+var sPsOo = f("canceled", &igSDs, &mgSDs, nil, kT, &ePsOo)
+var sRcf8 = s(&iRcf8, &mRcf8, nil, ke, &eRcf8)
+var ssgUQ = f("INVOICES_DUE", &pUnit, nil, nil, kT, &esgUQ)
+var shKpj = f("INVOICES_PAST_DUE", &pUnit, nil, nil, kT, &ehKpj)
+var sWPkP = f("OUTSTANDING_CREDIT_MEMOS", &pUnit, nil, nil, kT, &eWPkP)
+var siv82 = s(&iiv82, nil, &t2, ks, &eiv82)
+var sJBJs = s(&iJBJs, &mJBJs, nil, ke, &eJBJs)
+var s5xo2 = f("CHECKING", &pUnit, nil, nil, kT, &e5xo2)
+var sMP5j = f("SAVINGS", &pUnit, nil, nil, kT, &eMP5j)
+var sk0sd = s(&ik0sd, nil, nil, ks, &ek0sd)
+var s7Bya = s(&i7Bya, nil, nil, ks, &e7Bya)
+var sp1sW = s(&ip1sW, &mp1sW, nil, ke, &ep1sW)
+var sTaeK = f("NOT_FOUND", &pUnit, nil, nil, kT, &eTaeK)
+var sWTPT = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eWTPT)
+var s3StE = s(&i3StE, &m3StE, nil, kT, &e3StE)
+var s96DM = f("startDate", &pTimestamp, nil, nil, kt, &e96DM)
+var sZnqO = f("endDate", &pTimestamp, nil, nil, kt, &eZnqO)
+var sjstw = s(&ijstw, &mjstw, nil, kT, &ejstw)
+var sVtBW = f("merchantOfRecord", &iCENC, nil, nil, ks, &eVtBW)
+var sNZnG = f("lineOfBusiness", &ihlOb, &mhlOb, nil, ke, &eNZnG)
+var smljc = s(&imljc, &mmljc, nil, kT, &emljc)
+var sTqE8 = f("brand", &iO4m0, &mO4m0, nil, ke, &eTqE8)
+var s0iis = f("last4", &ilMc7, nil, &t3, ks, &e0iis)
+var svvA1 = f("expirationMonth", &iEreD, nil, &t3, ki, &evvA1)
+var s6Ux1 = f("expirationYear", &ib1Lm, nil, &t3, ki, &e6Ux1)
+var se10G = f("cardType", &iWHrE, &mWHrE, nil, ke, &ee10G)
+var soVB7 = f("issuingBank", &i7Bya, nil, nil, ks, &eoVB7)
+var smCZv = f("issuerCountry", &iMJqC, nil, nil, ks, &emCZv)
+var sO4m0 = s(&iO4m0, &mO4m0, nil, ke, &eO4m0)
+var sAFeJ = f("VISA", &pUnit, nil, nil, kT, &eAFeJ)
+var soRbX = f("MASTERCARD", &pUnit, nil, nil, kT, &eoRbX)
+var siCWg = f("AMEX", &pUnit, nil, nil, kT, &eiCWg)
+var spg3k = f("DISCOVER", &pUnit, nil, nil, kT, &epg3k)
+var sabJs = f("JCB", &pUnit, nil, nil, kT, &eabJs)
+var seFD5 = f("RUPAY", &pUnit, nil, nil, kT, &eeFD5)
+var s1Ua2 = f("CHINA_UNIONPAY", &pUnit, nil, nil, kT, &e1Ua2)
+var sWHrE = s(&iWHrE, &mWHrE, nil, ke, &eWHrE)
+var sA5pF = f("CREDIT", &pUnit, nil, nil, kT, &eA5pF)
+var shvEV = f("DEBIT", &pUnit, nil, nil, kT, &ehvEV)
+var smbzA = s(&imbzA, &mmbzA, nil, kT, &embzA)
+var siqop = f("bankCode", &ik0sd, nil, nil, ks, &eiqop)
+var sMJqC = s(&iMJqC, nil, nil, ks, &eMJqC)
+var sT4SQ = s(&iT4SQ, &mT4SQ, nil, kT, &eT4SQ)
+var s2o4S = f("invoiceId", &i7ggK, nil, nil, ks, &e2o4S)
+var ssN0M = f("billingPeriod", &i3StE, &m3StE, nil, kT, &esN0M)
+var sgSDs = s(&igSDs, &mgSDs, nil, kT, &egSDs)
+var sHbEI = f("value", &iZ5gm, nil, nil, ks, &eHbEI)
+var shIvg = f("currency", &iqulV, nil, nil, ks, &ehIvg)
+var squlV = s(&iqulV, nil, nil, ks, &equlV)
+var sZ5gm = s(&iZ5gm, nil, nil, ks, &eZ5gm)
+var svUtH = s(&ivUtH, nil, nil, ks, &evUtH)
+var skD69 = s(&ikD69, &mkD69, nil, ke, &ekD69)
+var saSMp = f("DUE", &pUnit, nil, nil, kT, &eaSMp)
+var sBAtI = f("PAST_DUE", &pUnit, nil, nil, kT, &eBAtI)
+var sEreD = s(&iEreD, nil, &t2, ki, &eEreD)
+var sb1Lm = s(&ib1Lm, nil, &t2, ki, &eb1Lm)
+var srD5I = s(&irD5I, &mrD5I, nil, kT, &erD5I)
+var sSIfq = f("id", &iqxxV, nil, nil, ks, &eSIfq)
+var sY8G7 = f("type", &iH9I1, &mH9I1, nil, ke, &eY8G7)
+var sdC81 = f("businessUnit", &ijstw, &mjstw, nil, kT, &edC81)
+var sWRGU = f("amount", &igSDs, &mgSDs, nil, kT, &eWRGU)
+var sLTqe = f("balances", &iPK6B, &mPK6B, nil, kT, &eLTqe)
+var sa0Ns = f("settlementStatus", &iLC2z, &mLC2z, nil, ke, &ea0Ns)
+var sS6VI = f("status", &icIMh, &mcIMh, nil, ke, &eS6VI)
+var sdCkU = f("issuedAt", &pTimestamp, nil, nil, kt, &edCkU)
+var so3ln = f("closedAt", &pTimestamp, nil, nil, kt, &eo3ln)
+var sa8JL = f("details", &iA079, &mA079, nil, kU, &ea8JL)
+var sA079 = s(&iA079, &mA079, nil, kU, &eA079)
+var sYJNI = f("invoiceDetails", &iq6qn, &mq6qn, nil, kT, &eYJNI)
+var sDSUI = f("creditMemoDetails", &iT4SQ, &mT4SQ, nil, kT, &eDSUI)
+var s03JR = s(&i03JR, &m03JR, nil, kT, &e03JR)
+var strLi = f("key", &iJ3Zb, &mJ3Zb, nil, kU, &etrLi)
+var sUoet = f("code", &ip1sW, &mp1sW, nil, ke, &eUoet)
+var sMqLq = f("message", &pString, nil, nil, ks, &eMqLq)
+var s5S9d = s(&i5S9d, &m5S9d, nil, kL, &e5S9d)
+var sXfyd = f("member", &i03JR, &m03JR, nil, kT, &eXfyd)
+var sqxxV = s(&iqxxV, nil, nil, ks, &eqxxV)
+var sUEwb = s(&iUEwb, nil, nil, ks, &eUEwb)
+var sJ3Zb = s(&iJ3Zb, &mJ3Zb, nil, kU, &eJ3Zb)
+var sY09C = f("identifier", &iUEwb, nil, nil, ks, &eY09C)
+var s7X9h = f("invoiceIdentifier", &i7ggK, nil, nil, ks, &e7X9h)
+var scn2D = s(&icn2D, &mcn2D, nil, kL, &ecn2D)
+var sniV7 = f("member", &iJ3Zb, &mJ3Zb, nil, kU, &eniV7)
+var sixWV = s(&iixWV, &mixWV, nil, kL, &eixWV)
+var s2euo = f("member", &irD5I, &mrD5I, nil, kT, &e2euo)
+var sW2sD = s(&iW2sD, &mW2sD, nil, ke, &eW2sD)
+var s6vd2 = f("ISSUED_AT", &pUnit, nil, nil, kT, &e6vd2)
+var scIMh = s(&icIMh, &mcIMh, nil, ke, &ecIMh)
+var szRqp = f("OUTSTANDING", &pUnit, nil, nil, kT, &ezRqp)
+var spMbX = f("PROCESSING", &pUnit, nil, nil, kT, &epMbX)
+var s01oA = f("SETTLED", &pUnit, nil, nil, kT, &e01oA)
+var sMXAN = f("CANCELED", &pUnit, nil, nil, kT, &eMXAN)
+var syfch = s(&iyfch, &myfch, nil, kT, &eyfch)
+var s2d0k = f("id", &iqxxV, nil, nil, ks, &e2d0k)
+var s1u79 = f("type", &iH9I1, &mH9I1, nil, ke, &e1u79)
+var slMXN = f("businessUnit", &ijstw, &mjstw, nil, kT, &elMXN)
+var sAwwv = f("amount", &igSDs, &mgSDs, nil, kT, &eAwwv)
+var s3LzD = f("balances", &iPK6B, &mPK6B, nil, kT, &e3LzD)
+var s7dFB = f("settlementStatus", &iLC2z, &mLC2z, nil, ke, &e7dFB)
+var s1ga7 = f("status", &icIMh, &mcIMh, nil, ke, &e1ga7)
+var s09zX = f("issuedAt", &pTimestamp, nil, nil, kt, &e09zX)
+var sEQwC = f("closedAt", &pTimestamp, nil, nil, kt, &eEQwC)
+var sd09u = s(&id09u, &md09u, nil, kL, &ed09u)
+var sA6F7 = f("member", &iyfch, &myfch, nil, kT, &eA6F7)
+var sH9I1 = s(&iH9I1, &mH9I1, nil, ke, &eH9I1)
+var sEeR7 = f("INVOICE", &pUnit, nil, nil, kT, &eEeR7)
+var s1T1R = f("CREDIT_MEMO", &pUnit, nil, nil, kT, &e1T1R)
+var sfpKL = s(&ifpKL, &mfpKL, nil, kL, &efpKL)
+var sx9dv = f("member", &iH9I1, &mH9I1, nil, ke, &ex9dv)
+var snV87 = s(&inV87, &mnV87, nil, kT, &enV87)
+var slTWo = f("bankCode", &ik0sd, nil, nil, ks, &elTWo)
+var s7PeO = f("bankName", &i7Bya, nil, nil, ks, &e7PeO)
+var sw1MU = s(&iw1MU, &mw1MU, &t4, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, nil, ki, &eYgVK)
+var sq6qn = s(&iq6qn, &mq6qn, nil, kT, &eq6qn)
+var suLlE = f("invoiceId", &i7ggK, nil, nil, ks, &euLlE)
+var sCVeM = f("dueStatus", &ikD69, &mkD69, nil, ke, &eCVeM)
+var sN6uN = f("billingPeriod", &i3StE, &m3StE, nil, kT, &eN6uN)
+var slmvG = f("dueDate", &pTimestamp, nil, nil, kt, &elmvG)
+var sEyfd = f("paymentTerms", &itpEU, nil, nil, ks, &eEyfd)
+var sWAg8 = f("invoiceFrequency", &ixR38, &mxR38, nil, ke, &eWAg8)
+var sxR38 = s(&ixR38, &mxR38, nil, ke, &exR38)
+var su6FV = f("ONE_TIME", &pUnit, nil, nil, kT, &eu6FV)
+var s4hDL = f("RECURRING", &pUnit, nil, nil, kT, &e4hDL)
+var s7ggK = s(&i7ggK, nil, nil, ks, &e7ggK)
+var slMc7 = s(&ilMc7, nil, &t2, ks, &elMc7)
+var shlOb = s(&ihlOb, &mhlOb, nil, ke, &ehlOb)
+var sRmQ4 = f("AWS_CLOUD_SERVICES", &pUnit, nil, nil, kT, &eRmQ4)
+var sfOpw = f("PROSERVE_MARKETING_AND_TRAINING", &pUnit, nil, nil, kT, &efOpw)
+var skRt2 = f("AWS_MARKETPLACE", &pUnit, nil, nil, kT, &ekRt2)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sCENC = s(&iCENC, nil, nil, ks, &eCENC)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var su3K9 = s(&iu3K9, &mu3K9, nil, kT, &eu3K9)
+var sVOqc = f("arn", &ik6qR, nil, nil, ks, &eVOqc)
+var stTWw = f("paymentMethod", &i50v6, &m50v6, nil, ke, &etTWw)
+var sWmHI = f("status", &iUEV9, &mUEV9, nil, ke, &eWmHI)
+var sZuuP = f("details", &i0C5D, &m0C5D, nil, kU, &eZuuP)
+var spkxQ = f("createdAt", &pTimestamp, nil, nil, kt, &epkxQ)
+var seWFE = f("updatedAt", &pTimestamp, nil, nil, kt, &eeWFE)
+var sk6qR = s(&ik6qR, nil, nil, ks, &ek6qR)
+var s0C5D = s(&i0C5D, &m0C5D, nil, kU, &e0C5D)
+var sYOps = f("card", &imljc, &mmljc, nil, kT, &eYOps)
+var srF5q = f("usAchBankAccount", &iltBn, &mltBn, nil, kT, &erF5q)
+var sGWfR = f("sepaBankAccount", &i74l9, &m74l9, nil, kT, &eGWfR)
+var sFrJx = f("ukBacsBankAccount", &i89kz, &m89kz, nil, kT, &eFrJx)
+var s5avk = f("inNetBanking", &inV87, &mnV87, nil, kT, &e5avk)
+var srbKl = f("cnBankRedirect", &imbzA, &mmbzA, nil, kT, &erbKl)
+var si4Jd = f("upi", &i6gTu, &m6gTu, nil, kT, &ei4Jd)
+var sDyZ0 = s(&iDyZ0, nil, nil, ks, &eDyZ0)
+var saBo9 = s(&iaBo9, nil, nil, ks, &eaBo9)
+var sUEV9 = s(&iUEV9, &mUEV9, nil, ke, &eUEV9)
+var s2KLn = f("ACTIVE", &pUnit, nil, nil, kT, &e2KLn)
+var su5Sm = f("PENDING_SETUP", &pUnit, nil, nil, kT, &eu5Sm)
+var sy0zR = f("SETUP_IN_PROGRESS", &pUnit, nil, nil, kT, &ey0zR)
+var svWWi = f("INVALID", &pUnit, nil, nil, kT, &evWWi)
+var s3YQH = s(&i3YQH, &m3YQH, nil, kT, &e3YQH)
+var sEnTH = f("id", &iDyZ0, nil, nil, ks, &eEnTH)
+var sFWyC = f("arn", &ik6qR, nil, nil, ks, &eFWyC)
+var si57W = f("paymentMethod", &i50v6, &m50v6, nil, ke, &ei57W)
+var sZMfB = f("status", &iUEV9, &mUEV9, nil, ke, &eZMfB)
+var sBMkA = f("createdAt", &pTimestamp, nil, nil, kt, &eBMkA)
+var swhEe = f("updatedAt", &pTimestamp, nil, nil, kt, &ewhEe)
+var sU2D3 = s(&iU2D3, &mU2D3, nil, kL, &eU2D3)
+var s9CUc = f("member", &i3YQH, &m3YQH, nil, kT, &e9CUc)
+var s50v6 = s(&i50v6, &m50v6, nil, ke, &e50v6)
+var sAdZb = f("CARD", &pUnit, nil, nil, kT, &eAdZb)
+var shuPU = f("US_ACH_BANK_ACCOUNT", &pUnit, nil, nil, kT, &ehuPU)
+var sSJsY = f("SEPA_BANK_ACCOUNT", &pUnit, nil, nil, kT, &eSJsY)
+var sbmJ5 = f("UK_BACS_BANK_ACCOUNT", &pUnit, nil, nil, kT, &ebmJ5)
+var saQeG = f("IN_NET_BANKING", &pUnit, nil, nil, kT, &eaQeG)
+var sFi1W = f("CN_BANK_REDIRECT", &pUnit, nil, nil, kT, &eFi1W)
+var sN48d = f("UPI", &pUnit, nil, nil, kT, &eN48d)
+var sJcOK = f("PIX", &pUnit, nil, nil, kT, &eJcOK)
+var sNk16 = f("PAY_BY_INVOICE", &pUnit, nil, nil, kT, &eNk16)
+var stpEU = s(&itpEU, nil, nil, ks, &etpEU)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var s74l9 = s(&i74l9, &m74l9, nil, kT, &e74l9)
+var sr92a = f("accountNumberTail", &iiv82, nil, &t3, ks, &er92a)
+var sFnbl = f("accountHolderName", &ir7dJ, nil, &t3, ks, &eFnbl)
+var s3phF = f("bankName", &i7Bya, nil, nil, ks, &e3phF)
+var sHzSo = f("accountType", &iJBJs, &mJBJs, nil, ke, &eHzSo)
+var sLC2z = s(&iLC2z, &mLC2z, nil, ke, &eLC2z)
+var s2c1J = f("OPEN", &pUnit, nil, nil, kT, &e2c1J)
+var sdAon = f("CLOSED", &pUnit, nil, nil, kT, &edAon)
+var s2wDr = s(&i2wDr, &m2wDr, nil, kL, &e2wDr)
+var sE3e5 = f("member", &iLC2z, &mLC2z, nil, ke, &eE3e5)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
+var sOkKV = s(&iOkKV, &mOkKV, &t6, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, nil, ki, &ezMF9)
+var s89kz = s(&i89kz, &m89kz, nil, kT, &e89kz)
+var sSbfY = f("accountNumberTail", &iiv82, nil, &t3, ks, &eSbfY)
+var sUljr = f("accountHolderName", &ir7dJ, nil, &t3, ks, &eUljr)
+var szk3L = f("bankName", &i7Bya, nil, nil, ks, &ezk3L)
+var sA4mq = f("accountType", &iJBJs, &mJBJs, nil, ke, &eA4mq)
+var s6gTu = s(&i6gTu, &m6gTu, nil, kT, &e6gTu)
+var scatI = f("appName", &ivUtH, nil, nil, ks, &ecatI)
+var sltBn = s(&iltBn, &mltBn, nil, kT, &eltBn)
+var sV3rD = f("accountNumberTail", &iiv82, nil, &t3, ks, &eV3rD)
+var srMob = f("accountHolderName", &ir7dJ, nil, &t3, ks, &erMob)
+var s9LmL = f("bankName", &i7Bya, nil, nil, ks, &e9LmL)
+var sapg0 = f("accountType", &iJBJs, &mJBJs, nil, ke, &eapg0)
+var sOfYK = s(&iOfYK, &mOfYK, &t7, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &ijrCM, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sjrCM = s(&ijrCM, nil, nil, ks, &ejrCM)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var sAUby = f("INVALID_PAGINATION_TOKEN", &pUnit, nil, nil, kT, &eAUby)
+var sdaHP = f("UNSUPPORTED_ACTION", &pUnit, nil, nil, kT, &edaHP)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var stxcs = s(&itxcs, &mtxcs, nil, kT, &etxcs)
+var sknV5 = f("keys", &icn2D, &mcn2D, nil, kL, &eknV5)
+var sLTFb = s(&iLTFb, &mLTFb, nil, kT, &eLTFb)
+var sZqsj = f("financialRecords", &iixWV, &mixWV, nil, kL, &eZqsj)
+var s0dQV = f("errors", &i5S9d, &m5S9d, nil, kL, &e0dQV)
+var sT8n7 = s(&iT8n7, &mT8n7, nil, kT, &eT8n7)
+var sOnDv = f("balanceType", &iRcf8, &mRcf8, nil, ke, &eOnDv)
+var seDhW = f("nextToken", &iMfLZ, nil, nil, ks, &eeDhW)
+var slXop = f("maxResults", &iXYwW, nil, nil, ki, &elXop)
+var seNOF = s(&ieNOF, &meNOF, nil, kT, &eeNOF)
+var su7Wq = f("accountBalances", &ilQwy, &mlQwy, nil, kL, &eu7Wq)
+var swq2M = f("nextToken", &iMfLZ, nil, nil, ks, &ewq2M)
+var sB7Je = s(&iB7Je, &mB7Je, nil, kT, &eB7Je)
+var sLOEX = f("identifier", &iUEwb, nil, nil, ks, &eLOEX)
+var sqyid = f("invoiceIdentifier", &i7ggK, nil, nil, ks, &eqyid)
+var sYylV = s(&iYylV, &mYylV, nil, kT, &eYylV)
+var sOL5C = f("financialRecord", &irD5I, &mrD5I, nil, kT, &eOL5C)
+var smyxl = s(&imyxl, &mmyxl, nil, kT, &emyxl)
+var scViZ = f("identifier", &iaBo9, nil, nil, ks, &ecViZ)
+var slxA3 = s(&ilxA3, &mlxA3, nil, kT, &elxA3)
+var sFFwH = f("paymentInstrument", &iu3K9, &mu3K9, nil, kT, &eFFwH)
+var scUvG = s(&icUvG, &mcUvG, nil, kT, &ecUvG)
+var s1JFe = f("types", &ifpKL, &mfpKL, nil, kL, &e1JFe)
+var sUxml = f("settlementStatuses", &i2wDr, &m2wDr, nil, kL, &eUxml)
+var s3NRs = f("issuedAfter", &pTimestamp, nil, nil, kt, &e3NRs)
+var sZCDl = f("issuedBefore", &pTimestamp, nil, nil, kt, &eZCDl)
+var sZNRz = f("sortBy", &iW2sD, &mW2sD, nil, ke, &eZNRz)
+var sg5Ct = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &eg5Ct)
+var sChWi = f("nextToken", &iMfLZ, nil, nil, ks, &eChWi)
+var sB9Dv = f("maxResults", &iXYwW, nil, nil, ki, &eB9Dv)
+var sgqDx = s(&igqDx, &mgqDx, nil, kT, &egqDx)
+var sbKoq = f("financialRecordSummaries", &id09u, &md09u, nil, kL, &ebKoq)
+var sGs5g = f("nextToken", &iMfLZ, nil, nil, ks, &eGs5g)
+var s2O4L = s(&i2O4L, &m2O4L, nil, kT, &e2O4L)
+var sXnVV = f("nextToken", &iMfLZ, nil, nil, ks, &eXnVV)
+var s96Ty = f("maxResults", &iXYwW, nil, nil, ki, &e96Ty)
+var sJngb = s(&iJngb, &mJngb, nil, kT, &eJngb)
+var srI4V = f("paymentInstrumentSummaries", &iU2D3, &mU2D3, nil, kL, &erI4V)
+var sfe4X = f("nextToken", &iMfLZ, nil, nil, ks, &efe4X)
+
+var BatchGetFinancialRecord = &sL8MF
+
+var GetAccountBalance = &sFDC1
+
+var GetFinancialRecord = &sihqt
+
+var GetPaymentInstrument = &se8FX
+
+var ListFinancialRecords = &sdsNN
+
+var ListPaymentInstruments = &sMd2j
+
+var _AWSPayments = &sGN1e
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+var AccessDeniedException_reason = &sJlvb
+
+var AccessDeniedExceptionReason = &sL5m1
+var AccessDeniedExceptionReason_NOT_AUTHORIZED = &sce7U
+var AccessDeniedExceptionReason_INVALID_ACCOUNT_STATE = &se1y4
+var AccessDeniedExceptionReason_OTHER = &sHqxZ
+
+var AccountBalance = &sOGqh
+var AccountBalance_amount = &sN9jl
+var AccountBalance_merchantOfRecord = &sa9mu
+
+var _AccountBalanceList = &slQwy
+var _AccountBalanceList_member = &s5oKH
+
+var _AccountHolderName = &sr7dJ
+
+var Balances = &sPK6B
+var Balances_outstanding = &sDiiz
+var Balances_processing = &sZcmr
+var Balances_settled = &sj5kk
+var Balances_canceled = &sPsOo
+
+var BalanceType = &sRcf8
+var BalanceType_INVOICES_DUE = &ssgUQ
+var BalanceType_INVOICES_PAST_DUE = &shKpj
+var BalanceType_OUTSTANDING_CREDIT_MEMOS = &sWPkP
+
+var _BankAccountNumberTail = &siv82
+
+var BankAccountType = &sJBJs
+var BankAccountType_CHECKING = &s5xo2
+var BankAccountType_SAVINGS = &sMP5j
+
+var _BankCode = &sk0sd
+
+var _BankName = &s7Bya
+
+var BatchErrorCode = &sp1sW
+var BatchErrorCode_NOT_FOUND = &sTaeK
+var BatchErrorCode_INTERNAL_ERROR = &sWTPT
+
+var BillingPeriod = &s3StE
+var BillingPeriod_startDate = &s96DM
+var BillingPeriod_endDate = &sZnqO
+
+var BusinessUnit = &sjstw
+var BusinessUnit_merchantOfRecord = &sVtBW
+var BusinessUnit_lineOfBusiness = &sNZnG
+
+var Card = &smljc
+var Card_brand = &sTqE8
+var Card_last4 = &s0iis
+var Card_expirationMonth = &svvA1
+var Card_expirationYear = &s6Ux1
+var Card_cardType = &se10G
+var Card_issuingBank = &soVB7
+var Card_issuerCountry = &smCZv
+
+var CardBrand = &sO4m0
+var CardBrand_VISA = &sAFeJ
+var CardBrand_MASTERCARD = &soRbX
+var CardBrand_AMEX = &siCWg
+var CardBrand_DISCOVER = &spg3k
+var CardBrand_JCB = &sabJs
+var CardBrand_RUPAY = &seFD5
+var CardBrand_CHINA_UNIONPAY = &s1Ua2
+
+var CardType = &sWHrE
+var CardType_CREDIT = &sA5pF
+var CardType_DEBIT = &shvEV
+
+var CnBankRedirect = &smbzA
+var CnBankRedirect_bankCode = &siqop
+
+var _CountryCode = &sMJqC
+
+var CreditMemoDetails = &sT4SQ
+var CreditMemoDetails_invoiceId = &s2o4S
+var CreditMemoDetails_billingPeriod = &ssN0M
+
+var CurrencyAmount = &sgSDs
+var CurrencyAmount_value = &sHbEI
+var CurrencyAmount_currency = &shIvg
+
+var _CurrencyCode = &squlV
+
+var _DecimalString = &sZ5gm
+
+var _DisplayLabel = &svUtH
+
+var DueStatus = &skD69
+var DueStatus_DUE = &saSMp
+var DueStatus_PAST_DUE = &sBAtI
+
+var _ExpirationMonth = &sEreD
+
+var _ExpirationYear = &sb1Lm
+
+var FinancialRecord = &srD5I
+var FinancialRecord_id = &sSIfq
+var FinancialRecord_type = &sY8G7
+var FinancialRecord_businessUnit = &sdC81
+var FinancialRecord_amount = &sWRGU
+var FinancialRecord_balances = &sLTqe
+var FinancialRecord_settlementStatus = &sa0Ns
+var FinancialRecord_status = &sS6VI
+var FinancialRecord_issuedAt = &sdCkU
+var FinancialRecord_closedAt = &so3ln
+var FinancialRecord_details = &sa8JL
+
+var FinancialRecordDetails = &sA079
+var FinancialRecordDetails_invoiceDetails = &sYJNI
+var FinancialRecordDetails_creditMemoDetails = &sDSUI
+
+var FinancialRecordError = &s03JR
+var FinancialRecordError_key = &strLi
+var FinancialRecordError_code = &sUoet
+var FinancialRecordError_message = &sMqLq
+
+var _FinancialRecordErrorList = &s5S9d
+var _FinancialRecordErrorList_member = &sXfyd
+
+var _FinancialRecordId = &sqxxV
+
+var _FinancialRecordIdentifier = &sUEwb
+
+var FinancialRecordKey = &sJ3Zb
+var FinancialRecordKey_identifier = &sY09C
+var FinancialRecordKey_invoiceIdentifier = &s7X9h
+
+var _FinancialRecordKeyList = &scn2D
+var _FinancialRecordKeyList_member = &sniV7
+
+var _FinancialRecordList = &sixWV
+var _FinancialRecordList_member = &s2euo
+
+var FinancialRecordSortField = &sW2sD
+var FinancialRecordSortField_ISSUED_AT = &s6vd2
+
+var FinancialRecordStatus = &scIMh
+var FinancialRecordStatus_OUTSTANDING = &szRqp
+var FinancialRecordStatus_PROCESSING = &spMbX
+var FinancialRecordStatus_SETTLED = &s01oA
+var FinancialRecordStatus_CANCELED = &sMXAN
+
+var FinancialRecordSummary = &syfch
+var FinancialRecordSummary_id = &s2d0k
+var FinancialRecordSummary_type = &s1u79
+var FinancialRecordSummary_businessUnit = &slMXN
+var FinancialRecordSummary_amount = &sAwwv
+var FinancialRecordSummary_balances = &s3LzD
+var FinancialRecordSummary_settlementStatus = &s7dFB
+var FinancialRecordSummary_status = &s1ga7
+var FinancialRecordSummary_issuedAt = &s09zX
+var FinancialRecordSummary_closedAt = &sEQwC
+
+var _FinancialRecordSummaryList = &sd09u
+var _FinancialRecordSummaryList_member = &sA6F7
+
+var FinancialRecordType = &sH9I1
+var FinancialRecordType_INVOICE = &sEeR7
+var FinancialRecordType_CREDIT_MEMO = &s1T1R
+
+var _FinancialRecordTypeList = &sfpKL
+var _FinancialRecordTypeList_member = &sx9dv
+
+var InNetBanking = &snV87
+var InNetBanking_bankCode = &slTWo
+var InNetBanking_bankName = &s7PeO
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var InvoiceDetails = &sq6qn
+var InvoiceDetails_invoiceId = &suLlE
+var InvoiceDetails_dueStatus = &sCVeM
+var InvoiceDetails_billingPeriod = &sN6uN
+var InvoiceDetails_dueDate = &slmvG
+var InvoiceDetails_paymentTerms = &sEyfd
+var InvoiceDetails_invoiceFrequency = &sWAg8
+
+var InvoiceFrequency = &sxR38
+var InvoiceFrequency_ONE_TIME = &su6FV
+var InvoiceFrequency_RECURRING = &s4hDL
+
+var _InvoiceId = &s7ggK
+
+var _Last4 = &slMc7
+
+var LineOfBusiness = &shlOb
+var LineOfBusiness_AWS_CLOUD_SERVICES = &sRmQ4
+var LineOfBusiness_PROSERVE_MARKETING_AND_TRAINING = &sfOpw
+var LineOfBusiness_AWS_MARKETPLACE = &skRt2
+
+var _MaxResults = &sXYwW
+
+var _MerchantOfRecord = &sCENC
+
+var _PaginationToken = &sMfLZ
+
+var PaymentInstrument = &su3K9
+var PaymentInstrument_arn = &sVOqc
+var PaymentInstrument_paymentMethod = &stTWw
+var PaymentInstrument_status = &sWmHI
+var PaymentInstrument_details = &sZuuP
+var PaymentInstrument_createdAt = &spkxQ
+var PaymentInstrument_updatedAt = &seWFE
+
+var _PaymentInstrumentArn = &sk6qR
+
+var PaymentInstrumentDetails = &s0C5D
+var PaymentInstrumentDetails_card = &sYOps
+var PaymentInstrumentDetails_usAchBankAccount = &srF5q
+var PaymentInstrumentDetails_sepaBankAccount = &sGWfR
+var PaymentInstrumentDetails_ukBacsBankAccount = &sFrJx
+var PaymentInstrumentDetails_inNetBanking = &s5avk
+var PaymentInstrumentDetails_cnBankRedirect = &srbKl
+var PaymentInstrumentDetails_upi = &si4Jd
+
+var _PaymentInstrumentId = &sDyZ0
+
+var _PaymentInstrumentIdentifier = &saBo9
+
+var PaymentInstrumentStatus = &sUEV9
+var PaymentInstrumentStatus_ACTIVE = &s2KLn
+var PaymentInstrumentStatus_PENDING_SETUP = &su5Sm
+var PaymentInstrumentStatus_SETUP_IN_PROGRESS = &sy0zR
+var PaymentInstrumentStatus_INVALID = &svWWi
+
+var PaymentInstrumentSummary = &s3YQH
+var PaymentInstrumentSummary_id = &sEnTH
+var PaymentInstrumentSummary_arn = &sFWyC
+var PaymentInstrumentSummary_paymentMethod = &si57W
+var PaymentInstrumentSummary_status = &sZMfB
+var PaymentInstrumentSummary_createdAt = &sBMkA
+var PaymentInstrumentSummary_updatedAt = &swhEe
+
+var _PaymentInstrumentSummaryList = &sU2D3
+var _PaymentInstrumentSummaryList_member = &s9CUc
+
+var PaymentMethod = &s50v6
+var PaymentMethod_CARD = &sAdZb
+var PaymentMethod_US_ACH_BANK_ACCOUNT = &shuPU
+var PaymentMethod_SEPA_BANK_ACCOUNT = &sSJsY
+var PaymentMethod_UK_BACS_BANK_ACCOUNT = &sbmJ5
+var PaymentMethod_IN_NET_BANKING = &saQeG
+var PaymentMethod_CN_BANK_REDIRECT = &sFi1W
+var PaymentMethod_UPI = &sN48d
+var PaymentMethod_PIX = &sJcOK
+var PaymentMethod_PAY_BY_INVOICE = &sNk16
+
+var _PaymentTerms = &stpEU
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var SepaBankAccount = &s74l9
+var SepaBankAccount_accountNumberTail = &sr92a
+var SepaBankAccount_accountHolderName = &sFnbl
+var SepaBankAccount_bankName = &s3phF
+var SepaBankAccount_accountType = &sHzSo
+
+var SettlementStatus = &sLC2z
+var SettlementStatus_OPEN = &s2c1J
+var SettlementStatus_CLOSED = &sdAon
+
+var _SettlementStatusList = &s2wDr
+var _SettlementStatusList_member = &sE3e5
+
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var UkBacsBankAccount = &s89kz
+var UkBacsBankAccount_accountNumberTail = &sSbfY
+var UkBacsBankAccount_accountHolderName = &sUljr
+var UkBacsBankAccount_bankName = &szk3L
+var UkBacsBankAccount_accountType = &sA4mq
+
+var Upi = &s6gTu
+var Upi_appName = &scatI
+
+var UsAchBankAccount = &sltBn
+var UsAchBankAccount_accountNumberTail = &sV3rD
+var UsAchBankAccount_accountHolderName = &srMob
+var UsAchBankAccount_bankName = &s9LmL
+var UsAchBankAccount_accountType = &sapg0
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionFieldName = &sjrCM
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_INVALID_PAGINATION_TOKEN = &sAUby
+var ValidationExceptionReason_UNSUPPORTED_ACTION = &sdaHP
+var ValidationExceptionReason_OTHER = &saUct
+
+var BatchGetFinancialRecordRequest = &stxcs
+var BatchGetFinancialRecordRequest_keys = &sknV5
+
+var BatchGetFinancialRecordResponse = &sLTFb
+var BatchGetFinancialRecordResponse_financialRecords = &sZqsj
+var BatchGetFinancialRecordResponse_errors = &s0dQV
+
+var GetAccountBalanceRequest = &sT8n7
+var GetAccountBalanceRequest_balanceType = &sOnDv
+var GetAccountBalanceRequest_nextToken = &seDhW
+var GetAccountBalanceRequest_maxResults = &slXop
+
+var GetAccountBalanceResponse = &seNOF
+var GetAccountBalanceResponse_accountBalances = &su7Wq
+var GetAccountBalanceResponse_nextToken = &swq2M
+
+var GetFinancialRecordRequest = &sB7Je
+var GetFinancialRecordRequest_identifier = &sLOEX
+var GetFinancialRecordRequest_invoiceIdentifier = &sqyid
+
+var GetFinancialRecordResponse = &sYylV
+var GetFinancialRecordResponse_financialRecord = &sOL5C
+
+var GetPaymentInstrumentRequest = &smyxl
+var GetPaymentInstrumentRequest_identifier = &scViZ
+
+var GetPaymentInstrumentResponse = &slxA3
+var GetPaymentInstrumentResponse_paymentInstrument = &sFFwH
+
+var ListFinancialRecordsRequest = &scUvG
+var ListFinancialRecordsRequest_types = &s1JFe
+var ListFinancialRecordsRequest_settlementStatuses = &sUxml
+var ListFinancialRecordsRequest_issuedAfter = &s3NRs
+var ListFinancialRecordsRequest_issuedBefore = &sZCDl
+var ListFinancialRecordsRequest_sortBy = &sZNRz
+var ListFinancialRecordsRequest_sortOrder = &sg5Ct
+var ListFinancialRecordsRequest_nextToken = &sChWi
+var ListFinancialRecordsRequest_maxResults = &sB9Dv
+
+var ListFinancialRecordsResponse = &sgqDx
+var ListFinancialRecordsResponse_financialRecordSummaries = &sbKoq
+var ListFinancialRecordsResponse_nextToken = &sGs5g
+
+var ListPaymentInstrumentsRequest = &s2O4L
+var ListPaymentInstrumentsRequest_nextToken = &sXnVV
+var ListPaymentInstrumentsRequest_maxResults = &s96Ty
+
+var ListPaymentInstrumentsResponse = &sJngb
+var ListPaymentInstrumentsResponse_paymentInstrumentSummaries = &srI4V
+var ListPaymentInstrumentsResponse_nextToken = &sfe4X
+
+var AWSPayments = &smithy.ServiceSchema{Schema: &sGN1e, Version: "2026-09-23"}

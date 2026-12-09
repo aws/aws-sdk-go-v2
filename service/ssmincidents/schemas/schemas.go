@@ -7,2273 +7,1979 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchGetIncidentFindings                                    smithy.SchemaExtensions
-	eCreateReplicationSet                                        smithy.SchemaExtensions
-	eCreateResponsePlan                                          smithy.SchemaExtensions
-	eCreateTimelineEvent                                         smithy.SchemaExtensions
-	eDeleteIncidentRecord                                        smithy.SchemaExtensions
-	eDeleteReplicationSet                                        smithy.SchemaExtensions
-	eDeleteResourcePolicy                                        smithy.SchemaExtensions
-	eDeleteResponsePlan                                          smithy.SchemaExtensions
-	eDeleteTimelineEvent                                         smithy.SchemaExtensions
-	eGetIncidentRecord                                           smithy.SchemaExtensions
-	eGetReplicationSet                                           smithy.SchemaExtensions
-	eGetResourcePolicies                                         smithy.SchemaExtensions
-	eGetResponsePlan                                             smithy.SchemaExtensions
-	eGetTimelineEvent                                            smithy.SchemaExtensions
-	eListIncidentFindings                                        smithy.SchemaExtensions
-	eListIncidentRecords                                         smithy.SchemaExtensions
-	eListRelatedItems                                            smithy.SchemaExtensions
-	eListReplicationSets                                         smithy.SchemaExtensions
-	eListResponsePlans                                           smithy.SchemaExtensions
-	eListTagsForResource                                         smithy.SchemaExtensions
-	eListTimelineEvents                                          smithy.SchemaExtensions
-	ePutResourcePolicy                                           smithy.SchemaExtensions
-	eStartIncident                                               smithy.SchemaExtensions
-	eTagResource                                                 smithy.SchemaExtensions
-	eUntagResource                                               smithy.SchemaExtensions
-	eUpdateDeletionProtection                                    smithy.SchemaExtensions
-	eUpdateIncidentRecord                                        smithy.SchemaExtensions
-	eUpdateRelatedItems                                          smithy.SchemaExtensions
-	eUpdateReplicationSet                                        smithy.SchemaExtensions
-	eUpdateResponsePlan                                          smithy.SchemaExtensions
-	eUpdateTimelineEvent                                         smithy.SchemaExtensions
-	e_SSMIncidents                                               smithy.SchemaExtensions
-	eAccessDeniedException                                       smithy.SchemaExtensions
-	eAccessDeniedException_message                               smithy.SchemaExtensions
-	eAction                                                      smithy.SchemaExtensions
-	eAction_ssmAutomation                                        smithy.SchemaExtensions
-	e_ActionsList                                                smithy.SchemaExtensions
-	e_ActionsList_member                                         smithy.SchemaExtensions
-	eAddRegionAction                                             smithy.SchemaExtensions
-	eAddRegionAction_regionName                                  smithy.SchemaExtensions
-	eAddRegionAction_sseKmsKeyId                                 smithy.SchemaExtensions
-	e_Arn                                                        smithy.SchemaExtensions
-	eAttributeValueList                                          smithy.SchemaExtensions
-	eAttributeValueList_stringValues                             smithy.SchemaExtensions
-	eAttributeValueList_integerValues                            smithy.SchemaExtensions
-	eAutomationExecution                                         smithy.SchemaExtensions
-	eAutomationExecution_ssmExecutionArn                         smithy.SchemaExtensions
-	e_AutomationExecutionSet                                     smithy.SchemaExtensions
-	e_AutomationExecutionSet_member                              smithy.SchemaExtensions
-	eBatchGetIncidentFindingsError                               smithy.SchemaExtensions
-	eBatchGetIncidentFindingsError_findingId                     smithy.SchemaExtensions
-	eBatchGetIncidentFindingsError_code                          smithy.SchemaExtensions
-	eBatchGetIncidentFindingsError_message                       smithy.SchemaExtensions
-	e_BatchGetIncidentFindingsErrorList                          smithy.SchemaExtensions
-	e_BatchGetIncidentFindingsErrorList_member                   smithy.SchemaExtensions
-	e_ChatbotSnsConfigurationSet                                 smithy.SchemaExtensions
-	e_ChatbotSnsConfigurationSet_member                          smithy.SchemaExtensions
-	eChatChannel                                                 smithy.SchemaExtensions
-	eChatChannel_empty                                           smithy.SchemaExtensions
-	eChatChannel_chatbotSns                                      smithy.SchemaExtensions
-	e_ClientToken                                                smithy.SchemaExtensions
-	eCloudFormationStackUpdate                                   smithy.SchemaExtensions
-	eCloudFormationStackUpdate_startTime                         smithy.SchemaExtensions
-	eCloudFormationStackUpdate_endTime                           smithy.SchemaExtensions
-	eCloudFormationStackUpdate_stackArn                          smithy.SchemaExtensions
-	eCodeDeployDeployment                                        smithy.SchemaExtensions
-	eCodeDeployDeployment_startTime                              smithy.SchemaExtensions
-	eCodeDeployDeployment_endTime                                smithy.SchemaExtensions
-	eCodeDeployDeployment_deploymentGroupArn                     smithy.SchemaExtensions
-	eCodeDeployDeployment_deploymentId                           smithy.SchemaExtensions
-	eCondition                                                   smithy.SchemaExtensions
-	eCondition_before                                            smithy.SchemaExtensions
-	eCondition_after                                             smithy.SchemaExtensions
-	eCondition_equals                                            smithy.SchemaExtensions
-	eConflictException                                           smithy.SchemaExtensions
-	eConflictException_message                                   smithy.SchemaExtensions
-	eConflictException_resourceIdentifier                        smithy.SchemaExtensions
-	eConflictException_resourceType                              smithy.SchemaExtensions
-	eConflictException_retryAfter                                smithy.SchemaExtensions
-	e_DedupeString                                               smithy.SchemaExtensions
-	eDeleteRegionAction                                          smithy.SchemaExtensions
-	eDeleteRegionAction_regionName                               smithy.SchemaExtensions
-	e_DynamicSsmParameters                                       smithy.SchemaExtensions
-	e_DynamicSsmParameters_key                                   smithy.SchemaExtensions
-	e_DynamicSsmParameters_value                                 smithy.SchemaExtensions
-	eDynamicSsmParameterValue                                    smithy.SchemaExtensions
-	eDynamicSsmParameterValue_variable                           smithy.SchemaExtensions
-	eEmptyChatChannel                                            smithy.SchemaExtensions
-	e_EngagementSet                                              smithy.SchemaExtensions
-	e_EngagementSet_member                                       smithy.SchemaExtensions
-	e_EventData                                                  smithy.SchemaExtensions
-	eEventReference                                              smithy.SchemaExtensions
-	eEventReference_resource                                     smithy.SchemaExtensions
-	eEventReference_relatedItemId                                smithy.SchemaExtensions
-	e_EventReferenceList                                         smithy.SchemaExtensions
-	e_EventReferenceList_member                                  smithy.SchemaExtensions
-	eEventSummary                                                smithy.SchemaExtensions
-	eEventSummary_incidentRecordArn                              smithy.SchemaExtensions
-	eEventSummary_eventId                                        smithy.SchemaExtensions
-	eEventSummary_eventTime                                      smithy.SchemaExtensions
-	eEventSummary_eventUpdatedTime                               smithy.SchemaExtensions
-	eEventSummary_eventType                                      smithy.SchemaExtensions
-	eEventSummary_eventReferences                                smithy.SchemaExtensions
-	e_EventSummaryList                                           smithy.SchemaExtensions
-	e_EventSummaryList_member                                    smithy.SchemaExtensions
-	e_ExceptionMessage                                           smithy.SchemaExtensions
-	eFilter                                                      smithy.SchemaExtensions
-	eFilter_key                                                  smithy.SchemaExtensions
-	eFilter_condition                                            smithy.SchemaExtensions
-	e_FilterList                                                 smithy.SchemaExtensions
-	e_FilterList_member                                          smithy.SchemaExtensions
-	eFinding                                                     smithy.SchemaExtensions
-	eFinding_id                                                  smithy.SchemaExtensions
-	eFinding_creationTime                                        smithy.SchemaExtensions
-	eFinding_lastModifiedTime                                    smithy.SchemaExtensions
-	eFinding_details                                             smithy.SchemaExtensions
-	eFindingDetails                                              smithy.SchemaExtensions
-	eFindingDetails_codeDeployDeployment                         smithy.SchemaExtensions
-	eFindingDetails_cloudFormationStackUpdate                    smithy.SchemaExtensions
-	e_FindingId                                                  smithy.SchemaExtensions
-	e_FindingIdList                                              smithy.SchemaExtensions
-	e_FindingIdList_member                                       smithy.SchemaExtensions
-	e_FindingList                                                smithy.SchemaExtensions
-	e_FindingList_member                                         smithy.SchemaExtensions
-	eFindingSummary                                              smithy.SchemaExtensions
-	eFindingSummary_id                                           smithy.SchemaExtensions
-	eFindingSummary_lastModifiedTime                             smithy.SchemaExtensions
-	e_FindingSummaryList                                         smithy.SchemaExtensions
-	e_FindingSummaryList_member                                  smithy.SchemaExtensions
-	e_GeneratedId                                                smithy.SchemaExtensions
-	e_Impact                                                     smithy.SchemaExtensions
-	eIncidentRecord                                              smithy.SchemaExtensions
-	eIncidentRecord_arn                                          smithy.SchemaExtensions
-	eIncidentRecord_title                                        smithy.SchemaExtensions
-	eIncidentRecord_summary                                      smithy.SchemaExtensions
-	eIncidentRecord_status                                       smithy.SchemaExtensions
-	eIncidentRecord_impact                                       smithy.SchemaExtensions
-	eIncidentRecord_creationTime                                 smithy.SchemaExtensions
-	eIncidentRecord_resolvedTime                                 smithy.SchemaExtensions
-	eIncidentRecord_lastModifiedTime                             smithy.SchemaExtensions
-	eIncidentRecord_lastModifiedBy                               smithy.SchemaExtensions
-	eIncidentRecord_automationExecutions                         smithy.SchemaExtensions
-	eIncidentRecord_incidentRecordSource                         smithy.SchemaExtensions
-	eIncidentRecord_dedupeString                                 smithy.SchemaExtensions
-	eIncidentRecord_chatChannel                                  smithy.SchemaExtensions
-	eIncidentRecord_notificationTargets                          smithy.SchemaExtensions
-	eIncidentRecordSource                                        smithy.SchemaExtensions
-	eIncidentRecordSource_createdBy                              smithy.SchemaExtensions
-	eIncidentRecordSource_invokedBy                              smithy.SchemaExtensions
-	eIncidentRecordSource_resourceArn                            smithy.SchemaExtensions
-	eIncidentRecordSource_source                                 smithy.SchemaExtensions
-	e_IncidentRecordStatus                                       smithy.SchemaExtensions
-	eIncidentRecordSummary                                       smithy.SchemaExtensions
-	eIncidentRecordSummary_arn                                   smithy.SchemaExtensions
-	eIncidentRecordSummary_title                                 smithy.SchemaExtensions
-	eIncidentRecordSummary_status                                smithy.SchemaExtensions
-	eIncidentRecordSummary_impact                                smithy.SchemaExtensions
-	eIncidentRecordSummary_creationTime                          smithy.SchemaExtensions
-	eIncidentRecordSummary_resolvedTime                          smithy.SchemaExtensions
-	eIncidentRecordSummary_incidentRecordSource                  smithy.SchemaExtensions
-	e_IncidentRecordSummaryList                                  smithy.SchemaExtensions
-	e_IncidentRecordSummaryList_member                           smithy.SchemaExtensions
-	e_IncidentSource                                             smithy.SchemaExtensions
-	e_IncidentSummary                                            smithy.SchemaExtensions
-	eIncidentTemplate                                            smithy.SchemaExtensions
-	eIncidentTemplate_title                                      smithy.SchemaExtensions
-	eIncidentTemplate_impact                                     smithy.SchemaExtensions
-	eIncidentTemplate_summary                                    smithy.SchemaExtensions
-	eIncidentTemplate_dedupeString                               smithy.SchemaExtensions
-	eIncidentTemplate_notificationTargets                        smithy.SchemaExtensions
-	eIncidentTemplate_incidentTags                               smithy.SchemaExtensions
-	e_IncidentTitle                                              smithy.SchemaExtensions
-	e_IntegerList                                                smithy.SchemaExtensions
-	e_IntegerList_member                                         smithy.SchemaExtensions
-	eIntegration                                                 smithy.SchemaExtensions
-	eIntegration_pagerDutyConfiguration                          smithy.SchemaExtensions
-	e_Integrations                                               smithy.SchemaExtensions
-	e_Integrations_member                                        smithy.SchemaExtensions
-	eInternalServerException                                     smithy.SchemaExtensions
-	eInternalServerException_message                             smithy.SchemaExtensions
-	eItemIdentifier                                              smithy.SchemaExtensions
-	eItemIdentifier_value                                        smithy.SchemaExtensions
-	eItemIdentifier_type                                         smithy.SchemaExtensions
-	e_ItemType                                                   smithy.SchemaExtensions
-	eItemValue                                                   smithy.SchemaExtensions
-	eItemValue_arn                                               smithy.SchemaExtensions
-	eItemValue_url                                               smithy.SchemaExtensions
-	eItemValue_metricDefinition                                  smithy.SchemaExtensions
-	eItemValue_pagerDutyIncidentDetail                           smithy.SchemaExtensions
-	e_MaxResults                                                 smithy.SchemaExtensions
-	e_MetricDefinition                                           smithy.SchemaExtensions
-	e_NextToken                                                  smithy.SchemaExtensions
-	eNotificationTargetItem                                      smithy.SchemaExtensions
-	eNotificationTargetItem_snsTopicArn                          smithy.SchemaExtensions
-	e_NotificationTargetSet                                      smithy.SchemaExtensions
-	e_NotificationTargetSet_member                               smithy.SchemaExtensions
-	ePagerDutyConfiguration                                      smithy.SchemaExtensions
-	ePagerDutyConfiguration_name                                 smithy.SchemaExtensions
-	ePagerDutyConfiguration_secretId                             smithy.SchemaExtensions
-	ePagerDutyConfiguration_pagerDutyIncidentConfiguration       smithy.SchemaExtensions
-	ePagerDutyIncidentConfiguration                              smithy.SchemaExtensions
-	ePagerDutyIncidentConfiguration_serviceId                    smithy.SchemaExtensions
-	ePagerDutyIncidentDetail                                     smithy.SchemaExtensions
-	ePagerDutyIncidentDetail_id                                  smithy.SchemaExtensions
-	ePagerDutyIncidentDetail_autoResolve                         smithy.SchemaExtensions
-	ePagerDutyIncidentDetail_secretId                            smithy.SchemaExtensions
-	e_Policy                                                     smithy.SchemaExtensions
-	e_PolicyId                                                   smithy.SchemaExtensions
-	e_RawData                                                    smithy.SchemaExtensions
-	eRegionInfo                                                  smithy.SchemaExtensions
-	eRegionInfo_sseKmsKeyId                                      smithy.SchemaExtensions
-	eRegionInfo_status                                           smithy.SchemaExtensions
-	eRegionInfo_statusMessage                                    smithy.SchemaExtensions
-	eRegionInfo_statusUpdateDateTime                             smithy.SchemaExtensions
-	e_RegionInfoMap                                              smithy.SchemaExtensions
-	e_RegionInfoMap_key                                          smithy.SchemaExtensions
-	e_RegionInfoMap_value                                        smithy.SchemaExtensions
-	e_RegionMapInput                                             smithy.SchemaExtensions
-	e_RegionMapInput_key                                         smithy.SchemaExtensions
-	e_RegionMapInput_value                                       smithy.SchemaExtensions
-	eRegionMapInputValue                                         smithy.SchemaExtensions
-	eRegionMapInputValue_sseKmsKeyId                             smithy.SchemaExtensions
-	e_RegionName                                                 smithy.SchemaExtensions
-	e_RegionStatus                                               smithy.SchemaExtensions
-	eRelatedItem                                                 smithy.SchemaExtensions
-	eRelatedItem_identifier                                      smithy.SchemaExtensions
-	eRelatedItem_title                                           smithy.SchemaExtensions
-	eRelatedItem_generatedId                                     smithy.SchemaExtensions
-	e_RelatedItemList                                            smithy.SchemaExtensions
-	e_RelatedItemList_member                                     smithy.SchemaExtensions
-	eRelatedItemsUpdate                                          smithy.SchemaExtensions
-	eRelatedItemsUpdate_itemToAdd                                smithy.SchemaExtensions
-	eRelatedItemsUpdate_itemToRemove                             smithy.SchemaExtensions
-	eReplicationSet                                              smithy.SchemaExtensions
-	eReplicationSet_arn                                          smithy.SchemaExtensions
-	eReplicationSet_regionMap                                    smithy.SchemaExtensions
-	eReplicationSet_status                                       smithy.SchemaExtensions
-	eReplicationSet_deletionProtected                            smithy.SchemaExtensions
-	eReplicationSet_createdTime                                  smithy.SchemaExtensions
-	eReplicationSet_createdBy                                    smithy.SchemaExtensions
-	eReplicationSet_lastModifiedTime                             smithy.SchemaExtensions
-	eReplicationSet_lastModifiedBy                               smithy.SchemaExtensions
-	e_ReplicationSetArnList                                      smithy.SchemaExtensions
-	e_ReplicationSetArnList_member                               smithy.SchemaExtensions
-	e_ReplicationSetStatus                                       smithy.SchemaExtensions
-	eResourceNotFoundException                                   smithy.SchemaExtensions
-	eResourceNotFoundException_message                           smithy.SchemaExtensions
-	eResourceNotFoundException_resourceIdentifier                smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                      smithy.SchemaExtensions
-	eResourcePolicy                                              smithy.SchemaExtensions
-	eResourcePolicy_policyDocument                               smithy.SchemaExtensions
-	eResourcePolicy_policyId                                     smithy.SchemaExtensions
-	eResourcePolicy_ramResourceShareRegion                       smithy.SchemaExtensions
-	e_ResourcePolicyList                                         smithy.SchemaExtensions
-	e_ResourcePolicyList_member                                  smithy.SchemaExtensions
-	e_ResourceType                                               smithy.SchemaExtensions
-	e_ResponsePlanDisplayName                                    smithy.SchemaExtensions
-	e_ResponsePlanName                                           smithy.SchemaExtensions
-	eResponsePlanSummary                                         smithy.SchemaExtensions
-	eResponsePlanSummary_arn                                     smithy.SchemaExtensions
-	eResponsePlanSummary_name                                    smithy.SchemaExtensions
-	eResponsePlanSummary_displayName                             smithy.SchemaExtensions
-	e_ResponsePlanSummaryList                                    smithy.SchemaExtensions
-	e_ResponsePlanSummaryList_member                             smithy.SchemaExtensions
-	e_RoleArn                                                    smithy.SchemaExtensions
-	e_ServiceCode                                                smithy.SchemaExtensions
-	e_ServicePrincipal                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException                               smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                       smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceIdentifier            smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                     smithy.SchemaExtensions
-	e_SnsArn                                                     smithy.SchemaExtensions
-	e_SortOrder                                                  smithy.SchemaExtensions
-	e_SseKmsKey                                                  smithy.SchemaExtensions
-	eSsmAutomation                                               smithy.SchemaExtensions
-	eSsmAutomation_roleArn                                       smithy.SchemaExtensions
-	eSsmAutomation_documentName                                  smithy.SchemaExtensions
-	eSsmAutomation_documentVersion                               smithy.SchemaExtensions
-	eSsmAutomation_targetAccount                                 smithy.SchemaExtensions
-	eSsmAutomation_parameters                                    smithy.SchemaExtensions
-	eSsmAutomation_dynamicParameters                             smithy.SchemaExtensions
-	e_SsmContactsArn                                             smithy.SchemaExtensions
-	e_SsmParameters                                              smithy.SchemaExtensions
-	e_SsmParameters_key                                          smithy.SchemaExtensions
-	e_SsmParameters_value                                        smithy.SchemaExtensions
-	e_SsmParameterValues                                         smithy.SchemaExtensions
-	e_SsmParameterValues_member                                  smithy.SchemaExtensions
-	e_SsmTargetAccount                                           smithy.SchemaExtensions
-	e_StringList                                                 smithy.SchemaExtensions
-	e_StringList_member                                          smithy.SchemaExtensions
-	e_TagKey                                                     smithy.SchemaExtensions
-	e_TagKeyList                                                 smithy.SchemaExtensions
-	e_TagKeyList_member                                          smithy.SchemaExtensions
-	e_TagMap                                                     smithy.SchemaExtensions
-	e_TagMap_key                                                 smithy.SchemaExtensions
-	e_TagMap_value                                               smithy.SchemaExtensions
-	e_TagMapUpdate                                               smithy.SchemaExtensions
-	e_TagMapUpdate_key                                           smithy.SchemaExtensions
-	e_TagMapUpdate_value                                         smithy.SchemaExtensions
-	e_TagValue                                                   smithy.SchemaExtensions
-	eThrottlingException                                         smithy.SchemaExtensions
-	eThrottlingException_message                                 smithy.SchemaExtensions
-	eThrottlingException_serviceCode                             smithy.SchemaExtensions
-	eThrottlingException_quotaCode                               smithy.SchemaExtensions
-	eTimelineEvent                                               smithy.SchemaExtensions
-	eTimelineEvent_incidentRecordArn                             smithy.SchemaExtensions
-	eTimelineEvent_eventId                                       smithy.SchemaExtensions
-	eTimelineEvent_eventTime                                     smithy.SchemaExtensions
-	eTimelineEvent_eventUpdatedTime                              smithy.SchemaExtensions
-	eTimelineEvent_eventType                                     smithy.SchemaExtensions
-	eTimelineEvent_eventData                                     smithy.SchemaExtensions
-	eTimelineEvent_eventReferences                               smithy.SchemaExtensions
-	e_TimelineEventSort                                          smithy.SchemaExtensions
-	e_TimelineEventType                                          smithy.SchemaExtensions
-	eTriggerDetails                                              smithy.SchemaExtensions
-	eTriggerDetails_source                                       smithy.SchemaExtensions
-	eTriggerDetails_triggerArn                                   smithy.SchemaExtensions
-	eTriggerDetails_timestamp                                    smithy.SchemaExtensions
-	eTriggerDetails_rawData                                      smithy.SchemaExtensions
-	e_UpdateActionList                                           smithy.SchemaExtensions
-	e_UpdateActionList_member                                    smithy.SchemaExtensions
-	eUpdateReplicationSetAction                                  smithy.SchemaExtensions
-	eUpdateReplicationSetAction_addRegionAction                  smithy.SchemaExtensions
-	eUpdateReplicationSetAction_deleteRegionAction               smithy.SchemaExtensions
-	e_Url                                                        smithy.SchemaExtensions
-	e_UUID                                                       smithy.SchemaExtensions
-	eValidationException                                         smithy.SchemaExtensions
-	eValidationException_message                                 smithy.SchemaExtensions
-	e_VariableType                                               smithy.SchemaExtensions
-	eBatchGetIncidentFindingsInput                               smithy.SchemaExtensions
-	eBatchGetIncidentFindingsInput_incidentRecordArn             smithy.SchemaExtensions
-	eBatchGetIncidentFindingsInput_findingIds                    smithy.SchemaExtensions
-	eBatchGetIncidentFindingsOutput                              smithy.SchemaExtensions
-	eBatchGetIncidentFindingsOutput_findings                     smithy.SchemaExtensions
-	eBatchGetIncidentFindingsOutput_errors                       smithy.SchemaExtensions
-	eCreateReplicationSetInput                                   smithy.SchemaExtensions
-	eCreateReplicationSetInput_regions                           smithy.SchemaExtensions
-	eCreateReplicationSetInput_clientToken                       smithy.SchemaExtensions
-	eCreateReplicationSetInput_tags                              smithy.SchemaExtensions
-	eCreateReplicationSetOutput                                  smithy.SchemaExtensions
-	eCreateReplicationSetOutput_arn                              smithy.SchemaExtensions
-	eCreateResponsePlanInput                                     smithy.SchemaExtensions
-	eCreateResponsePlanInput_clientToken                         smithy.SchemaExtensions
-	eCreateResponsePlanInput_name                                smithy.SchemaExtensions
-	eCreateResponsePlanInput_displayName                         smithy.SchemaExtensions
-	eCreateResponsePlanInput_incidentTemplate                    smithy.SchemaExtensions
-	eCreateResponsePlanInput_chatChannel                         smithy.SchemaExtensions
-	eCreateResponsePlanInput_engagements                         smithy.SchemaExtensions
-	eCreateResponsePlanInput_actions                             smithy.SchemaExtensions
-	eCreateResponsePlanInput_tags                                smithy.SchemaExtensions
-	eCreateResponsePlanInput_integrations                        smithy.SchemaExtensions
-	eCreateResponsePlanOutput                                    smithy.SchemaExtensions
-	eCreateResponsePlanOutput_arn                                smithy.SchemaExtensions
-	eCreateTimelineEventInput                                    smithy.SchemaExtensions
-	eCreateTimelineEventInput_clientToken                        smithy.SchemaExtensions
-	eCreateTimelineEventInput_incidentRecordArn                  smithy.SchemaExtensions
-	eCreateTimelineEventInput_eventTime                          smithy.SchemaExtensions
-	eCreateTimelineEventInput_eventType                          smithy.SchemaExtensions
-	eCreateTimelineEventInput_eventData                          smithy.SchemaExtensions
-	eCreateTimelineEventInput_eventReferences                    smithy.SchemaExtensions
-	eCreateTimelineEventOutput                                   smithy.SchemaExtensions
-	eCreateTimelineEventOutput_incidentRecordArn                 smithy.SchemaExtensions
-	eCreateTimelineEventOutput_eventId                           smithy.SchemaExtensions
-	eDeleteIncidentRecordInput                                   smithy.SchemaExtensions
-	eDeleteIncidentRecordInput_arn                               smithy.SchemaExtensions
-	eDeleteIncidentRecordOutput                                  smithy.SchemaExtensions
-	eDeleteReplicationSetInput                                   smithy.SchemaExtensions
-	eDeleteReplicationSetInput_arn                               smithy.SchemaExtensions
-	eDeleteReplicationSetOutput                                  smithy.SchemaExtensions
-	eDeleteResourcePolicyInput                                   smithy.SchemaExtensions
-	eDeleteResourcePolicyInput_resourceArn                       smithy.SchemaExtensions
-	eDeleteResourcePolicyInput_policyId                          smithy.SchemaExtensions
-	eDeleteResourcePolicyOutput                                  smithy.SchemaExtensions
-	eDeleteResponsePlanInput                                     smithy.SchemaExtensions
-	eDeleteResponsePlanInput_arn                                 smithy.SchemaExtensions
-	eDeleteResponsePlanOutput                                    smithy.SchemaExtensions
-	eDeleteTimelineEventInput                                    smithy.SchemaExtensions
-	eDeleteTimelineEventInput_incidentRecordArn                  smithy.SchemaExtensions
-	eDeleteTimelineEventInput_eventId                            smithy.SchemaExtensions
-	eDeleteTimelineEventOutput                                   smithy.SchemaExtensions
-	eGetIncidentRecordInput                                      smithy.SchemaExtensions
-	eGetIncidentRecordInput_arn                                  smithy.SchemaExtensions
-	eGetIncidentRecordOutput                                     smithy.SchemaExtensions
-	eGetIncidentRecordOutput_incidentRecord                      smithy.SchemaExtensions
-	eGetReplicationSetInput                                      smithy.SchemaExtensions
-	eGetReplicationSetInput_arn                                  smithy.SchemaExtensions
-	eGetReplicationSetOutput                                     smithy.SchemaExtensions
-	eGetReplicationSetOutput_replicationSet                      smithy.SchemaExtensions
-	eGetResourcePoliciesInput                                    smithy.SchemaExtensions
-	eGetResourcePoliciesInput_resourceArn                        smithy.SchemaExtensions
-	eGetResourcePoliciesInput_maxResults                         smithy.SchemaExtensions
-	eGetResourcePoliciesInput_nextToken                          smithy.SchemaExtensions
-	eGetResourcePoliciesOutput                                   smithy.SchemaExtensions
-	eGetResourcePoliciesOutput_resourcePolicies                  smithy.SchemaExtensions
-	eGetResourcePoliciesOutput_nextToken                         smithy.SchemaExtensions
-	eGetResponsePlanInput                                        smithy.SchemaExtensions
-	eGetResponsePlanInput_arn                                    smithy.SchemaExtensions
-	eGetResponsePlanOutput                                       smithy.SchemaExtensions
-	eGetResponsePlanOutput_arn                                   smithy.SchemaExtensions
-	eGetResponsePlanOutput_name                                  smithy.SchemaExtensions
-	eGetResponsePlanOutput_displayName                           smithy.SchemaExtensions
-	eGetResponsePlanOutput_incidentTemplate                      smithy.SchemaExtensions
-	eGetResponsePlanOutput_chatChannel                           smithy.SchemaExtensions
-	eGetResponsePlanOutput_engagements                           smithy.SchemaExtensions
-	eGetResponsePlanOutput_actions                               smithy.SchemaExtensions
-	eGetResponsePlanOutput_integrations                          smithy.SchemaExtensions
-	eGetTimelineEventInput                                       smithy.SchemaExtensions
-	eGetTimelineEventInput_incidentRecordArn                     smithy.SchemaExtensions
-	eGetTimelineEventInput_eventId                               smithy.SchemaExtensions
-	eGetTimelineEventOutput                                      smithy.SchemaExtensions
-	eGetTimelineEventOutput_event                                smithy.SchemaExtensions
-	eListIncidentFindingsInput                                   smithy.SchemaExtensions
-	eListIncidentFindingsInput_incidentRecordArn                 smithy.SchemaExtensions
-	eListIncidentFindingsInput_maxResults                        smithy.SchemaExtensions
-	eListIncidentFindingsInput_nextToken                         smithy.SchemaExtensions
-	eListIncidentFindingsOutput                                  smithy.SchemaExtensions
-	eListIncidentFindingsOutput_findings                         smithy.SchemaExtensions
-	eListIncidentFindingsOutput_nextToken                        smithy.SchemaExtensions
-	eListIncidentRecordsInput                                    smithy.SchemaExtensions
-	eListIncidentRecordsInput_filters                            smithy.SchemaExtensions
-	eListIncidentRecordsInput_maxResults                         smithy.SchemaExtensions
-	eListIncidentRecordsInput_nextToken                          smithy.SchemaExtensions
-	eListIncidentRecordsOutput                                   smithy.SchemaExtensions
-	eListIncidentRecordsOutput_incidentRecordSummaries           smithy.SchemaExtensions
-	eListIncidentRecordsOutput_nextToken                         smithy.SchemaExtensions
-	eListRelatedItemsInput                                       smithy.SchemaExtensions
-	eListRelatedItemsInput_incidentRecordArn                     smithy.SchemaExtensions
-	eListRelatedItemsInput_maxResults                            smithy.SchemaExtensions
-	eListRelatedItemsInput_nextToken                             smithy.SchemaExtensions
-	eListRelatedItemsOutput                                      smithy.SchemaExtensions
-	eListRelatedItemsOutput_relatedItems                         smithy.SchemaExtensions
-	eListRelatedItemsOutput_nextToken                            smithy.SchemaExtensions
-	eListReplicationSetsInput                                    smithy.SchemaExtensions
-	eListReplicationSetsInput_maxResults                         smithy.SchemaExtensions
-	eListReplicationSetsInput_nextToken                          smithy.SchemaExtensions
-	eListReplicationSetsOutput                                   smithy.SchemaExtensions
-	eListReplicationSetsOutput_replicationSetArns                smithy.SchemaExtensions
-	eListReplicationSetsOutput_nextToken                         smithy.SchemaExtensions
-	eListResponsePlansInput                                      smithy.SchemaExtensions
-	eListResponsePlansInput_maxResults                           smithy.SchemaExtensions
-	eListResponsePlansInput_nextToken                            smithy.SchemaExtensions
-	eListResponsePlansOutput                                     smithy.SchemaExtensions
-	eListResponsePlansOutput_responsePlanSummaries               smithy.SchemaExtensions
-	eListResponsePlansOutput_nextToken                           smithy.SchemaExtensions
-	eListTagsForResourceRequest                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                      smithy.SchemaExtensions
-	eListTagsForResourceResponse                                 smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                            smithy.SchemaExtensions
-	eListTimelineEventsInput                                     smithy.SchemaExtensions
-	eListTimelineEventsInput_incidentRecordArn                   smithy.SchemaExtensions
-	eListTimelineEventsInput_filters                             smithy.SchemaExtensions
-	eListTimelineEventsInput_sortBy                              smithy.SchemaExtensions
-	eListTimelineEventsInput_sortOrder                           smithy.SchemaExtensions
-	eListTimelineEventsInput_maxResults                          smithy.SchemaExtensions
-	eListTimelineEventsInput_nextToken                           smithy.SchemaExtensions
-	eListTimelineEventsOutput                                    smithy.SchemaExtensions
-	eListTimelineEventsOutput_eventSummaries                     smithy.SchemaExtensions
-	eListTimelineEventsOutput_nextToken                          smithy.SchemaExtensions
-	ePutResourcePolicyInput                                      smithy.SchemaExtensions
-	ePutResourcePolicyInput_resourceArn                          smithy.SchemaExtensions
-	ePutResourcePolicyInput_policy                               smithy.SchemaExtensions
-	ePutResourcePolicyOutput                                     smithy.SchemaExtensions
-	ePutResourcePolicyOutput_policyId                            smithy.SchemaExtensions
-	eStartIncidentInput                                          smithy.SchemaExtensions
-	eStartIncidentInput_clientToken                              smithy.SchemaExtensions
-	eStartIncidentInput_responsePlanArn                          smithy.SchemaExtensions
-	eStartIncidentInput_title                                    smithy.SchemaExtensions
-	eStartIncidentInput_impact                                   smithy.SchemaExtensions
-	eStartIncidentInput_triggerDetails                           smithy.SchemaExtensions
-	eStartIncidentInput_relatedItems                             smithy.SchemaExtensions
-	eStartIncidentOutput                                         smithy.SchemaExtensions
-	eStartIncidentOutput_incidentRecordArn                       smithy.SchemaExtensions
-	eTagResourceRequest                                          smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                              smithy.SchemaExtensions
-	eTagResourceRequest_tags                                     smithy.SchemaExtensions
-	eTagResourceResponse                                         smithy.SchemaExtensions
-	eUntagResourceRequest                                        smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                            smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                smithy.SchemaExtensions
-	eUntagResourceResponse                                       smithy.SchemaExtensions
-	eUpdateDeletionProtectionInput                               smithy.SchemaExtensions
-	eUpdateDeletionProtectionInput_arn                           smithy.SchemaExtensions
-	eUpdateDeletionProtectionInput_deletionProtected             smithy.SchemaExtensions
-	eUpdateDeletionProtectionInput_clientToken                   smithy.SchemaExtensions
-	eUpdateDeletionProtectionOutput                              smithy.SchemaExtensions
-	eUpdateIncidentRecordInput                                   smithy.SchemaExtensions
-	eUpdateIncidentRecordInput_clientToken                       smithy.SchemaExtensions
-	eUpdateIncidentRecordInput_arn                               smithy.SchemaExtensions
-	eUpdateIncidentRecordInput_title                             smithy.SchemaExtensions
-	eUpdateIncidentRecordInput_summary                           smithy.SchemaExtensions
-	eUpdateIncidentRecordInput_impact                            smithy.SchemaExtensions
-	eUpdateIncidentRecordInput_status                            smithy.SchemaExtensions
-	eUpdateIncidentRecordInput_chatChannel                       smithy.SchemaExtensions
-	eUpdateIncidentRecordInput_notificationTargets               smithy.SchemaExtensions
-	eUpdateIncidentRecordOutput                                  smithy.SchemaExtensions
-	eUpdateRelatedItemsInput                                     smithy.SchemaExtensions
-	eUpdateRelatedItemsInput_clientToken                         smithy.SchemaExtensions
-	eUpdateRelatedItemsInput_incidentRecordArn                   smithy.SchemaExtensions
-	eUpdateRelatedItemsInput_relatedItemsUpdate                  smithy.SchemaExtensions
-	eUpdateRelatedItemsOutput                                    smithy.SchemaExtensions
-	eUpdateReplicationSetInput                                   smithy.SchemaExtensions
-	eUpdateReplicationSetInput_arn                               smithy.SchemaExtensions
-	eUpdateReplicationSetInput_actions                           smithy.SchemaExtensions
-	eUpdateReplicationSetInput_clientToken                       smithy.SchemaExtensions
-	eUpdateReplicationSetOutput                                  smithy.SchemaExtensions
-	eUpdateResponsePlanInput                                     smithy.SchemaExtensions
-	eUpdateResponsePlanInput_clientToken                         smithy.SchemaExtensions
-	eUpdateResponsePlanInput_arn                                 smithy.SchemaExtensions
-	eUpdateResponsePlanInput_displayName                         smithy.SchemaExtensions
-	eUpdateResponsePlanInput_incidentTemplateTitle               smithy.SchemaExtensions
-	eUpdateResponsePlanInput_incidentTemplateImpact              smithy.SchemaExtensions
-	eUpdateResponsePlanInput_incidentTemplateSummary             smithy.SchemaExtensions
-	eUpdateResponsePlanInput_incidentTemplateDedupeString        smithy.SchemaExtensions
-	eUpdateResponsePlanInput_incidentTemplateNotificationTargets smithy.SchemaExtensions
-	eUpdateResponsePlanInput_chatChannel                         smithy.SchemaExtensions
-	eUpdateResponsePlanInput_engagements                         smithy.SchemaExtensions
-	eUpdateResponsePlanInput_actions                             smithy.SchemaExtensions
-	eUpdateResponsePlanInput_incidentTemplateTags                smithy.SchemaExtensions
-	eUpdateResponsePlanInput_integrations                        smithy.SchemaExtensions
-	eUpdateResponsePlanOutput                                    smithy.SchemaExtensions
-	eUpdateTimelineEventInput                                    smithy.SchemaExtensions
-	eUpdateTimelineEventInput_clientToken                        smithy.SchemaExtensions
-	eUpdateTimelineEventInput_incidentRecordArn                  smithy.SchemaExtensions
-	eUpdateTimelineEventInput_eventId                            smithy.SchemaExtensions
-	eUpdateTimelineEventInput_eventTime                          smithy.SchemaExtensions
-	eUpdateTimelineEventInput_eventType                          smithy.SchemaExtensions
-	eUpdateTimelineEventInput_eventData                          smithy.SchemaExtensions
-	eUpdateTimelineEventInput_eventReferences                    smithy.SchemaExtensions
-	eUpdateTimelineEventOutput                                   smithy.SchemaExtensions
+const ns = "com.amazonaws.ssmincidents"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iBatchGetIncidentFindings           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "BatchGetIncidentFindings"}
-	iCreateReplicationSet               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "CreateReplicationSet"}
-	iCreateResponsePlan                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "CreateResponsePlan"}
-	iCreateTimelineEvent                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "CreateTimelineEvent"}
-	iDeleteIncidentRecord               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteIncidentRecord"}
-	iDeleteReplicationSet               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteReplicationSet"}
-	iDeleteResourcePolicy               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteResourcePolicy"}
-	iDeleteResponsePlan                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteResponsePlan"}
-	iDeleteTimelineEvent                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteTimelineEvent"}
-	iGetIncidentRecord                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetIncidentRecord"}
-	iGetReplicationSet                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetReplicationSet"}
-	iGetResourcePolicies                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetResourcePolicies"}
-	iGetResponsePlan                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetResponsePlan"}
-	iGetTimelineEvent                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetTimelineEvent"}
-	iListIncidentFindings               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListIncidentFindings"}
-	iListIncidentRecords                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListIncidentRecords"}
-	iListRelatedItems                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListRelatedItems"}
-	iListReplicationSets                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListReplicationSets"}
-	iListResponsePlans                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListResponsePlans"}
-	iListTagsForResource                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListTagsForResource"}
-	iListTimelineEvents                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListTimelineEvents"}
-	iPutResourcePolicy                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "PutResourcePolicy"}
-	iStartIncident                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "StartIncident"}
-	iTagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "TagResource"}
-	iUntagResource                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UntagResource"}
-	iUpdateDeletionProtection           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateDeletionProtection"}
-	iUpdateIncidentRecord               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateIncidentRecord"}
-	iUpdateRelatedItems                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateRelatedItems"}
-	iUpdateReplicationSet               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateReplicationSet"}
-	iUpdateResponsePlan                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateResponsePlan"}
-	iUpdateTimelineEvent                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateTimelineEvent"}
-	i_SSMIncidents                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "SSMIncidents"}
-	iAccessDeniedException              = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "AccessDeniedException"}
-	iAction                             = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "Action"}
-	i_ActionsList                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ActionsList"}
-	iAddRegionAction                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "AddRegionAction"}
-	i_Arn                               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "Arn"}
-	iAttributeValueList                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "AttributeValueList"}
-	iAutomationExecution                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "AutomationExecution"}
-	i_AutomationExecutionSet            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "AutomationExecutionSet"}
-	iBatchGetIncidentFindingsError      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "BatchGetIncidentFindingsError"}
-	i_BatchGetIncidentFindingsErrorList = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "BatchGetIncidentFindingsErrorList"}
-	i_ChatbotSnsConfigurationSet        = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ChatbotSnsConfigurationSet"}
-	iChatChannel                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ChatChannel"}
-	i_ClientToken                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ClientToken"}
-	iCloudFormationStackUpdate          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "CloudFormationStackUpdate"}
-	iCodeDeployDeployment               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "CodeDeployDeployment"}
-	iCondition                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "Condition"}
-	iConflictException                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ConflictException"}
-	i_DedupeString                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DedupeString"}
-	iDeleteRegionAction                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteRegionAction"}
-	i_DynamicSsmParameters              = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DynamicSsmParameters"}
-	iDynamicSsmParameterValue           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DynamicSsmParameterValue"}
-	iEmptyChatChannel                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "EmptyChatChannel"}
-	i_EngagementSet                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "EngagementSet"}
-	i_EventData                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "EventData"}
-	iEventReference                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "EventReference"}
-	i_EventReferenceList                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "EventReferenceList"}
-	iEventSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "EventSummary"}
-	i_EventSummaryList                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "EventSummaryList"}
-	i_ExceptionMessage                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ExceptionMessage"}
-	iFilter                             = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "Filter"}
-	i_FilterList                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "FilterList"}
-	iFinding                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "Finding"}
-	iFindingDetails                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "FindingDetails"}
-	i_FindingId                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "FindingId"}
-	i_FindingIdList                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "FindingIdList"}
-	i_FindingList                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "FindingList"}
-	iFindingSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "FindingSummary"}
-	i_FindingSummaryList                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "FindingSummaryList"}
-	i_GeneratedId                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GeneratedId"}
-	i_Impact                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "Impact"}
-	iIncidentRecord                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "IncidentRecord"}
-	iIncidentRecordSource               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "IncidentRecordSource"}
-	i_IncidentRecordStatus              = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "IncidentRecordStatus"}
-	iIncidentRecordSummary              = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "IncidentRecordSummary"}
-	i_IncidentRecordSummaryList         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "IncidentRecordSummaryList"}
-	i_IncidentSource                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "IncidentSource"}
-	i_IncidentSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "IncidentSummary"}
-	iIncidentTemplate                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "IncidentTemplate"}
-	i_IncidentTitle                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "IncidentTitle"}
-	i_IntegerList                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "IntegerList"}
-	iIntegration                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "Integration"}
-	i_Integrations                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "Integrations"}
-	iInternalServerException            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "InternalServerException"}
-	iItemIdentifier                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ItemIdentifier"}
-	i_ItemType                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ItemType"}
-	iItemValue                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ItemValue"}
-	i_MaxResults                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "MaxResults"}
-	i_MetricDefinition                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "MetricDefinition"}
-	i_NextToken                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "NextToken"}
-	iNotificationTargetItem             = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "NotificationTargetItem"}
-	i_NotificationTargetSet             = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "NotificationTargetSet"}
-	iPagerDutyConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "PagerDutyConfiguration"}
-	iPagerDutyIncidentConfiguration     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "PagerDutyIncidentConfiguration"}
-	iPagerDutyIncidentDetail            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "PagerDutyIncidentDetail"}
-	i_Policy                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "Policy"}
-	i_PolicyId                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "PolicyId"}
-	i_RawData                           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "RawData"}
-	iRegionInfo                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "RegionInfo"}
-	i_RegionInfoMap                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "RegionInfoMap"}
-	i_RegionMapInput                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "RegionMapInput"}
-	iRegionMapInputValue                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "RegionMapInputValue"}
-	i_RegionName                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "RegionName"}
-	i_RegionStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "RegionStatus"}
-	iRelatedItem                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "RelatedItem"}
-	i_RelatedItemList                   = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "RelatedItemList"}
-	iRelatedItemsUpdate                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "RelatedItemsUpdate"}
-	iReplicationSet                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ReplicationSet"}
-	i_ReplicationSetArnList             = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ReplicationSetArnList"}
-	i_ReplicationSetStatus              = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ReplicationSetStatus"}
-	iResourceNotFoundException          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ResourceNotFoundException"}
-	iResourcePolicy                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ResourcePolicy"}
-	i_ResourcePolicyList                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ResourcePolicyList"}
-	i_ResourceType                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ResourceType"}
-	i_ResponsePlanDisplayName           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ResponsePlanDisplayName"}
-	i_ResponsePlanName                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ResponsePlanName"}
-	iResponsePlanSummary                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ResponsePlanSummary"}
-	i_ResponsePlanSummaryList           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ResponsePlanSummaryList"}
-	i_RoleArn                           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "RoleArn"}
-	i_ServiceCode                       = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ServiceCode"}
-	i_ServicePrincipal                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ServicePrincipal"}
-	iServiceQuotaExceededException      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ServiceQuotaExceededException"}
-	i_SnsArn                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "SnsArn"}
-	i_SortOrder                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "SortOrder"}
-	i_SseKmsKey                         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "SseKmsKey"}
-	iSsmAutomation                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "SsmAutomation"}
-	i_SsmContactsArn                    = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "SsmContactsArn"}
-	i_SsmParameters                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "SsmParameters"}
-	i_SsmParameterValues                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "SsmParameterValues"}
-	i_SsmTargetAccount                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "SsmTargetAccount"}
-	i_StringList                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "StringList"}
-	i_TagKey                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "TagKey"}
-	i_TagKeyList                        = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "TagKeyList"}
-	i_TagMap                            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "TagMap"}
-	i_TagMapUpdate                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "TagMapUpdate"}
-	i_TagValue                          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "TagValue"}
-	iThrottlingException                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ThrottlingException"}
-	iTimelineEvent                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "TimelineEvent"}
-	i_TimelineEventSort                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "TimelineEventSort"}
-	i_TimelineEventType                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "TimelineEventType"}
-	iTriggerDetails                     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "TriggerDetails"}
-	i_UpdateActionList                  = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateActionList"}
-	iUpdateReplicationSetAction         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateReplicationSetAction"}
-	i_Url                               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "Url"}
-	i_UUID                              = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UUID"}
-	iValidationException                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ValidationException"}
-	i_VariableType                      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "VariableType"}
-	iBatchGetIncidentFindingsInput      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "BatchGetIncidentFindingsInput"}
-	iBatchGetIncidentFindingsOutput     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "BatchGetIncidentFindingsOutput"}
-	iCreateReplicationSetInput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "CreateReplicationSetInput"}
-	iCreateReplicationSetOutput         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "CreateReplicationSetOutput"}
-	iCreateResponsePlanInput            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "CreateResponsePlanInput"}
-	iCreateResponsePlanOutput           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "CreateResponsePlanOutput"}
-	iCreateTimelineEventInput           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "CreateTimelineEventInput"}
-	iCreateTimelineEventOutput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "CreateTimelineEventOutput"}
-	iDeleteIncidentRecordInput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteIncidentRecordInput"}
-	iDeleteIncidentRecordOutput         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteIncidentRecordOutput"}
-	iDeleteReplicationSetInput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteReplicationSetInput"}
-	iDeleteReplicationSetOutput         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteReplicationSetOutput"}
-	iDeleteResourcePolicyInput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteResourcePolicyInput"}
-	iDeleteResourcePolicyOutput         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteResourcePolicyOutput"}
-	iDeleteResponsePlanInput            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteResponsePlanInput"}
-	iDeleteResponsePlanOutput           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteResponsePlanOutput"}
-	iDeleteTimelineEventInput           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteTimelineEventInput"}
-	iDeleteTimelineEventOutput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "DeleteTimelineEventOutput"}
-	iGetIncidentRecordInput             = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetIncidentRecordInput"}
-	iGetIncidentRecordOutput            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetIncidentRecordOutput"}
-	iGetReplicationSetInput             = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetReplicationSetInput"}
-	iGetReplicationSetOutput            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetReplicationSetOutput"}
-	iGetResourcePoliciesInput           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetResourcePoliciesInput"}
-	iGetResourcePoliciesOutput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetResourcePoliciesOutput"}
-	iGetResponsePlanInput               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetResponsePlanInput"}
-	iGetResponsePlanOutput              = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetResponsePlanOutput"}
-	iGetTimelineEventInput              = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetTimelineEventInput"}
-	iGetTimelineEventOutput             = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "GetTimelineEventOutput"}
-	iListIncidentFindingsInput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListIncidentFindingsInput"}
-	iListIncidentFindingsOutput         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListIncidentFindingsOutput"}
-	iListIncidentRecordsInput           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListIncidentRecordsInput"}
-	iListIncidentRecordsOutput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListIncidentRecordsOutput"}
-	iListRelatedItemsInput              = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListRelatedItemsInput"}
-	iListRelatedItemsOutput             = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListRelatedItemsOutput"}
-	iListReplicationSetsInput           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListReplicationSetsInput"}
-	iListReplicationSetsOutput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListReplicationSetsOutput"}
-	iListResponsePlansInput             = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListResponsePlansInput"}
-	iListResponsePlansOutput            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListResponsePlansOutput"}
-	iListTagsForResourceRequest         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse        = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListTagsForResourceResponse"}
-	iListTimelineEventsInput            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListTimelineEventsInput"}
-	iListTimelineEventsOutput           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "ListTimelineEventsOutput"}
-	iPutResourcePolicyInput             = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "PutResourcePolicyInput"}
-	iPutResourcePolicyOutput            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "PutResourcePolicyOutput"}
-	iStartIncidentInput                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "StartIncidentInput"}
-	iStartIncidentOutput                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "StartIncidentOutput"}
-	iTagResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "TagResourceRequest"}
-	iTagResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "TagResourceResponse"}
-	iUntagResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UntagResourceRequest"}
-	iUntagResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UntagResourceResponse"}
-	iUpdateDeletionProtectionInput      = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateDeletionProtectionInput"}
-	iUpdateDeletionProtectionOutput     = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateDeletionProtectionOutput"}
-	iUpdateIncidentRecordInput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateIncidentRecordInput"}
-	iUpdateIncidentRecordOutput         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateIncidentRecordOutput"}
-	iUpdateRelatedItemsInput            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateRelatedItemsInput"}
-	iUpdateRelatedItemsOutput           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateRelatedItemsOutput"}
-	iUpdateReplicationSetInput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateReplicationSetInput"}
-	iUpdateReplicationSetOutput         = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateReplicationSetOutput"}
-	iUpdateResponsePlanInput            = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateResponsePlanInput"}
-	iUpdateResponsePlanOutput           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateResponsePlanOutput"}
-	iUpdateTimelineEventInput           = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateTimelineEventInput"}
-	iUpdateTimelineEventOutput          = smithy.ShapeName{Namespace: "com.amazonaws.ssmincidents", Name: "UpdateTimelineEventOutput"}
-	pString                             = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var exQY9,
+	e8Nyv,
+	eY8YL,
+	eaW7r,
+	e65Ow,
+	emw57,
+	e3kzo,
+	ejq9W,
+	eJZEz,
+	eqdQN,
+	ehuBN,
+	ef1ZT,
+	eQQhd,
+	eeGFF,
+	euIoH,
+	etpGI,
+	eBgEW,
+	eGM24,
+	eJl9d,
+	eM9Sf,
+	eYzLb,
+	eoTjO,
+	e6wc0,
+	eTF9d,
+	edZFM,
+	e6hKW,
+	eIEeN,
+	edcV5,
+	ewzLN,
+	eJ8PT,
+	egUS3,
+	eXYR9,
+	erhKV, eeVOu,
+	ewjkT, eUTMC,
+	em9Ez, ehDMX,
+	eFKKj, eS8Hf, eVwgN,
+	ec9eP,
+	eCUtn, eOs1T, eD8eD,
+	eskrC, eOjIY,
+	e1L2e, en8ZL,
+	eju7E, eV1Po, eyCsm, ennrS,
+	euSGc, esdhj,
+	eA4ir, e3olr,
+	e01x2, eXeik, e30VU,
+	eMQq9,
+	eHqgg, e5Cgo, ezbsK, euTVY,
+	eoVEd, eFEvt, ezvzl, egPWg, eAD2o,
+	erMfe, evKeb, e7kSw, eH21y,
+	erXRE, eXdI4, eMb9l, erLQn, eGw2O,
+	eWdKA,
+	esrBZ, edOim,
+	eepVH, eZIvt, e629C,
+	eeW7b, eBH5g,
+	evaz7,
+	e9i2d, eIEfy,
+	eMKMZ,
+	eQQLb, ekKWj, eO39S,
+	ekcun, eNpav,
+	ejCWa, esAOL, e4GWx, eBmqK, ezmR2, e1E0O, eHsTl,
+	ei7TF, e5enW,
+	e9iqi,
+	eq2Rq, eSW9v, eRSoe,
+	eWXeG, eYLE4,
+	effV4, eurcx, eCHFk, eK5ri, e4L59,
+	e6KDa, eQx6g, enqGH,
+	eELjV,
+	eZySW, e5V67,
+	eT4I8, eVLVJ,
+	emmrx, eh6Lr, eG2sd,
+	ety5D, eCtzJ,
+	e5AfH,
+	edICR,
+	eMFMX, eTOQI, eb6lO, eVEcE, e6o1t, eKlNn, eheWR, erEfL, eTixY, esUuP, ebb7S, eUcDf, eP0tp, e0qH6, ehdMn,
+	eryap, eU2Pg, eJiyl, eViRa, eRGz3,
+	eb8mp,
+	eYI13, e4S69, eMH8Q, e38ou, eqAFX, eH1Nd, eQBpq, eDNJL,
+	e8v3N, efwEV,
+	eNAfI,
+	efxRd,
+	eLBZt, e3blL, epOsH, eXkxS, e1Hi7, eH0Hi, ecisK,
+	eh3pa,
+	eXs6v, eZgJy,
+	eIbdj, eTV8E,
+	eoHP4, efhvZ,
+	ew1MU, eFXmQ,
+	eEbuE, ezKsD, e5xDv,
+	eOizP,
+	ea6Ns, eIkmZ, eOKJj, ewh0d, eRqrF,
+	eXYwW,
+	el9BI,
+	eEW8R,
+	eWJ8g, ea15o,
+	ersvX, eqwiZ,
+	eSyv8, egmDT, eya30, e8yo9,
+	eg7MX, eCCrq,
+	e7wSu, ecKAQ, eR4wi, eQEKw,
+	eSqGL,
+	eIkLb,
+	e5rx8,
+	e814e, eYV0u, eYykU, ej6HR, eShXC,
+	erCjR, eQqlR, eU43N,
+	eueUP, eQ0fK, e7KWz,
+	eHh5S, e8KpG,
+	eBeaJ,
+	ensaH,
+	e1xU9, e2mVE, es54G, elzNZ,
+	eqMZF, ehkdc,
+	e9QmW, ejeWY, e2wD4,
+	eKKbk, etC6m, eJ0v0, erPiv, eUbfj, eW7ms, eR2S9, e77Z1, erA2V,
+	eqaH1, epxfP,
+	eIJgW,
+	evunP, ezfzD, e1s1E, eG52Y,
+	e0E6U, e1Vbh, eVYwT, eOGG7,
+	eFCgr, etVyf,
+	egfo9,
+	ePs5u,
+	ef8Aa,
+	eYBqe, enL7V, e9TNd, eiFBq,
+	ecKOm, ep5ag,
+	eRsV6,
+	eVWJv,
+	eIfy4,
+	e0a0b, eqpX5, eHC5n, es6ug, ecihz, eIfFT,
+	e69x3,
+	eUl7Y,
+	eBdzT,
+	eUSNG, eFlHl, eFmFo, ewOdf, e2rSv, e8ZLP, ensqB,
+	ePkLf,
+	exXd9, evgwp, e4SbI,
+	eMLtv, eSygv,
+	ezURv,
+	e8AwC, eC1Gl,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	euFH7, ebuE9, e28tn,
+	eH8rv,
+	eOkKV, eJb8b, e5seQ, egRGk,
+	eiCcC, eYnna, e8gRS, ew1fH, eV2sP, eoZTu, eUxKP, eef3N,
+	ezqvU,
+	eAgFO,
+	euxK3, etjPj, eXN9e, eAJt7, eqoaY,
+	ejpRz, eQSn9,
+	e1PaA, exFzm, ecBum,
+	e0vDA,
+	eInXU,
+	eOfYK, eCVAt,
+	e04xD,
+	eOBtp, e32hF, eY0Cu,
+	eJVmo, eUz1A, euoji,
+	eN1se, e4rdJ, evjcI, e2Kia,
+	ebB7T, e91rZ,
+	erLFG, eHc3O, eSlVi, eYMN9, eUjh4, evLw7, e3yQU, ezsDR, e8BbU, esgFP,
+	ezIqo, eW9UZ,
+	e1GZt, emMc0, eV20A, eW4F4, eBTqn, e8IFl, evqC2,
+	eYTWI, et6jb, evCMC,
+	eP9OO, ezNRq,
+	eS5xf,
+	e6JG1, eQinP,
+	eitGM,
+	ehSOs, e9atv, eqXQq,
+	etFn3,
+	eSa7Z, e2P3B,
+	eUcqA,
+	edq5B, extnj, eD50a,
+	eopjl,
+	e6tWh, evsKh,
+	eG5M2, em2ZK,
+	eTk9I, efP5t,
+	e29a4, eUH8H,
+	eHSOI, eWDA0, eME5X, eR1KJ,
+	eHlFo, eYFMe, erkdU,
+	eTr7y, ehqTZ,
+	ebM9T, ejff7, eMLKS, etMFD, eT2kn, epkIO, egRRM, eNfpr, e6OzY,
+	exmkj, epleH, eS6WY,
+	eB5Wk, eNU6N,
+	eIMdh, eHZBq, e1UYw, eLEPb,
+	eqZ9x, eTdMr, eSKe2,
+	eWwmw, eNSu6, eyNGk, efmCZ,
+	ecxnt, eCoSD, eW0O6,
+	eAIK1, evdsb, eH2UR, eZpPW,
+	eL3qQ, eQQC4, ekksV,
+	eGPrJ, ePOBM, eGTLV,
+	eCZoZ, eRD24, eFUC9,
+	eB7du, e3tcR, eCuiJ,
+	eVUEW, ebIUr, eFxzk,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eli9w, eI7te, eD76x, ec2pI, ebxvI, eipJN, eW4a1,
+	ejMrN, e08ZW, eyvrE,
+	ecZFH, ekYep, e4CHA,
+	e6Gts, eKfil,
+	ecjAp, eWqzT, eP7tK, e8RqB, eZ8nE, eeFY4, etNHd,
+	egMP3, elxEV,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eYIXS, eugpS, erLmO, euYLM,
+	eVimt,
+	e2QvP, ez5oY, e6lHl, eH7gU, eYIYh, eVJkG, efe11, ezq26, eRy7Q,
+	eWPbw,
+	eCC34, es3ok, eGa9f, ew7IU,
+	eq524,
+	eB7yQ, eTct4, ef6jc, eX4We,
+	ei5mi,
+	eV21C, eqyqr, eo9aP, ej2Xd, ez1dE, e4kur, eMaES, eRWoV, e6HAG, eJlew, eoxDY, ejbF0, eeEnC, em7DJ,
+	eZwrE,
+	epR0U, eELqJ, eyKfK, erCNL, eMfPa, eajDy, eOcJo, emDub,
+	e1HGF smithy.SchemaExtensions
+
+var ixQY9 = n("BatchGetIncidentFindings")
+var i8Nyv = n("CreateReplicationSet")
+var iY8YL = n("CreateResponsePlan")
+var iaW7r = n("CreateTimelineEvent")
+var i65Ow = n("DeleteIncidentRecord")
+var imw57 = n("DeleteReplicationSet")
+var i3kzo = n("DeleteResourcePolicy")
+var ijq9W = n("DeleteResponsePlan")
+var iJZEz = n("DeleteTimelineEvent")
+var iqdQN = n("GetIncidentRecord")
+var ihuBN = n("GetReplicationSet")
+var if1ZT = n("GetResourcePolicies")
+var iQQhd = n("GetResponsePlan")
+var ieGFF = n("GetTimelineEvent")
+var iuIoH = n("ListIncidentFindings")
+var itpGI = n("ListIncidentRecords")
+var iBgEW = n("ListRelatedItems")
+var iGM24 = n("ListReplicationSets")
+var iJl9d = n("ListResponsePlans")
+var iM9Sf = n("ListTagsForResource")
+var iYzLb = n("ListTimelineEvents")
+var ioTjO = n("PutResourcePolicy")
+var i6wc0 = n("StartIncident")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i6hKW = n("UpdateDeletionProtection")
+var iIEeN = n("UpdateIncidentRecord")
+var idcV5 = n("UpdateRelatedItems")
+var iwzLN = n("UpdateReplicationSet")
+var iJ8PT = n("UpdateResponsePlan")
+var igUS3 = n("UpdateTimelineEvent")
+var iXYR9 = n("SSMIncidents")
+var irhKV = n("AccessDeniedException")
+var iwjkT = n("Action")
+var im9Ez = n("ActionsList")
+var iFKKj = n("AddRegionAction")
+var ic9eP = n("Arn")
+var iCUtn = n("AttributeValueList")
+var iskrC = n("AutomationExecution")
+var i1L2e = n("AutomationExecutionSet")
+var iju7E = n("BatchGetIncidentFindingsError")
+var iuSGc = n("BatchGetIncidentFindingsErrorList")
+var iA4ir = n("ChatbotSnsConfigurationSet")
+var i01x2 = n("ChatChannel")
+var iMQq9 = n("ClientToken")
+var iHqgg = n("CloudFormationStackUpdate")
+var ioVEd = n("CodeDeployDeployment")
+var irMfe = n("Condition")
+var irXRE = n("ConflictException")
+var iWdKA = n("DedupeString")
+var isrBZ = n("DeleteRegionAction")
+var iepVH = n("DynamicSsmParameters")
+var ieW7b = n("DynamicSsmParameterValue")
+var ivaz7 = n("EmptyChatChannel")
+var i9i2d = n("EngagementSet")
+var iMKMZ = n("EventData")
+var iQQLb = n("EventReference")
+var ikcun = n("EventReferenceList")
+var ijCWa = n("EventSummary")
+var ii7TF = n("EventSummaryList")
+var i9iqi = n("ExceptionMessage")
+var iq2Rq = n("Filter")
+var iWXeG = n("FilterList")
+var iffV4 = n("Finding")
+var i6KDa = n("FindingDetails")
+var iELjV = n("FindingId")
+var iZySW = n("FindingIdList")
+var iT4I8 = n("FindingList")
+var immrx = n("FindingSummary")
+var ity5D = n("FindingSummaryList")
+var i5AfH = n("GeneratedId")
+var idICR = n("Impact")
+var iMFMX = n("IncidentRecord")
+var iryap = n("IncidentRecordSource")
+var ib8mp = n("IncidentRecordStatus")
+var iYI13 = n("IncidentRecordSummary")
+var i8v3N = n("IncidentRecordSummaryList")
+var iNAfI = n("IncidentSource")
+var ifxRd = n("IncidentSummary")
+var iLBZt = n("IncidentTemplate")
+var ih3pa = n("IncidentTitle")
+var iXs6v = n("IntegerList")
+var iIbdj = n("Integration")
+var ioHP4 = n("Integrations")
+var iw1MU = n("InternalServerException")
+var iEbuE = n("ItemIdentifier")
+var iOizP = n("ItemType")
+var ia6Ns = n("ItemValue")
+var iXYwW = n("MaxResults")
+var il9BI = n("MetricDefinition")
+var iEW8R = n("NextToken")
+var iWJ8g = n("NotificationTargetItem")
+var irsvX = n("NotificationTargetSet")
+var iSyv8 = n("PagerDutyConfiguration")
+var ig7MX = n("PagerDutyIncidentConfiguration")
+var i7wSu = n("PagerDutyIncidentDetail")
+var iSqGL = n("Policy")
+var iIkLb = n("PolicyId")
+var i5rx8 = n("RawData")
+var i814e = n("RegionInfo")
+var irCjR = n("RegionInfoMap")
+var iueUP = n("RegionMapInput")
+var iHh5S = n("RegionMapInputValue")
+var iBeaJ = n("RegionName")
+var insaH = n("RegionStatus")
+var i1xU9 = n("RelatedItem")
+var iqMZF = n("RelatedItemList")
+var i9QmW = n("RelatedItemsUpdate")
+var iKKbk = n("ReplicationSet")
+var iqaH1 = n("ReplicationSetArnList")
+var iIJgW = n("ReplicationSetStatus")
+var ivunP = n("ResourceNotFoundException")
+var i0E6U = n("ResourcePolicy")
+var iFCgr = n("ResourcePolicyList")
+var igfo9 = n("ResourceType")
+var iPs5u = n("ResponsePlanDisplayName")
+var if8Aa = n("ResponsePlanName")
+var iYBqe = n("ResponsePlanSummary")
+var icKOm = n("ResponsePlanSummaryList")
+var iRsV6 = n("RoleArn")
+var iVWJv = n("ServiceCode")
+var iIfy4 = n("ServicePrincipal")
+var i0a0b = n("ServiceQuotaExceededException")
+var i69x3 = n("SnsArn")
+var iUl7Y = n("SortOrder")
+var iBdzT = n("SseKmsKey")
+var iUSNG = n("SsmAutomation")
+var iPkLf = n("SsmContactsArn")
+var ixXd9 = n("SsmParameters")
+var iMLtv = n("SsmParameterValues")
+var izURv = n("SsmTargetAccount")
+var i8AwC = n("StringList")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iuFH7 = n("TagMapUpdate")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iiCcC = n("TimelineEvent")
+var izqvU = n("TimelineEventSort")
+var iAgFO = n("TimelineEventType")
+var iuxK3 = n("TriggerDetails")
+var ijpRz = n("UpdateActionList")
+var i1PaA = n("UpdateReplicationSetAction")
+var i0vDA = n("Url")
+var iInXU = n("UUID")
+var iOfYK = n("ValidationException")
+var i04xD = n("VariableType")
+var iOBtp = n("BatchGetIncidentFindingsInput")
+var iJVmo = n("BatchGetIncidentFindingsOutput")
+var iN1se = n("CreateReplicationSetInput")
+var ibB7T = n("CreateReplicationSetOutput")
+var irLFG = n("CreateResponsePlanInput")
+var izIqo = n("CreateResponsePlanOutput")
+var i1GZt = n("CreateTimelineEventInput")
+var iYTWI = n("CreateTimelineEventOutput")
+var iP9OO = n("DeleteIncidentRecordInput")
+var iS5xf = n("DeleteIncidentRecordOutput")
+var i6JG1 = n("DeleteReplicationSetInput")
+var iitGM = n("DeleteReplicationSetOutput")
+var ihSOs = n("DeleteResourcePolicyInput")
+var itFn3 = n("DeleteResourcePolicyOutput")
+var iSa7Z = n("DeleteResponsePlanInput")
+var iUcqA = n("DeleteResponsePlanOutput")
+var idq5B = n("DeleteTimelineEventInput")
+var iopjl = n("DeleteTimelineEventOutput")
+var i6tWh = n("GetIncidentRecordInput")
+var iG5M2 = n("GetIncidentRecordOutput")
+var iTk9I = n("GetReplicationSetInput")
+var i29a4 = n("GetReplicationSetOutput")
+var iHSOI = n("GetResourcePoliciesInput")
+var iHlFo = n("GetResourcePoliciesOutput")
+var iTr7y = n("GetResponsePlanInput")
+var ibM9T = n("GetResponsePlanOutput")
+var ixmkj = n("GetTimelineEventInput")
+var iB5Wk = n("GetTimelineEventOutput")
+var iIMdh = n("ListIncidentFindingsInput")
+var iqZ9x = n("ListIncidentFindingsOutput")
+var iWwmw = n("ListIncidentRecordsInput")
+var icxnt = n("ListIncidentRecordsOutput")
+var iAIK1 = n("ListRelatedItemsInput")
+var iL3qQ = n("ListRelatedItemsOutput")
+var iGPrJ = n("ListReplicationSetsInput")
+var iCZoZ = n("ListReplicationSetsOutput")
+var iB7du = n("ListResponsePlansInput")
+var iVUEW = n("ListResponsePlansOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ili9w = n("ListTimelineEventsInput")
+var ijMrN = n("ListTimelineEventsOutput")
+var icZFH = n("PutResourcePolicyInput")
+var i6Gts = n("PutResourcePolicyOutput")
+var icjAp = n("StartIncidentInput")
+var igMP3 = n("StartIncidentOutput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iYIXS = n("UpdateDeletionProtectionInput")
+var iVimt = n("UpdateDeletionProtectionOutput")
+var i2QvP = n("UpdateIncidentRecordInput")
+var iWPbw = n("UpdateIncidentRecordOutput")
+var iCC34 = n("UpdateRelatedItemsInput")
+var iq524 = n("UpdateRelatedItemsOutput")
+var iB7yQ = n("UpdateReplicationSetInput")
+var ii5mi = n("UpdateReplicationSetOutput")
+var iV21C = n("UpdateResponsePlanInput")
+var iZwrE = n("UpdateResponsePlanOutput")
+var ipR0U = n("UpdateTimelineEventInput")
+var i1HGF = n("UpdateTimelineEventOutput")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/batchGetIncidentFindings",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/createReplicationSet",
 	Code: 201}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/createResponsePlan",
 	Code: 201}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/createTimelineEvent",
 	Code: 201}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/deleteIncidentRecord",
 	Code: 204}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/deleteReplicationSet",
 	Code: 204}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/deleteResourcePolicy",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/deleteResponsePlan",
 	Code: 204}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/deleteTimelineEvent",
 	Code: 204}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/getIncidentRecord",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/getReplicationSet",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getResourcePolicies",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/getResponsePlan",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/getTimelineEvent",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listIncidentFindings",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listIncidentRecords",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listRelatedItems",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listReplicationSets",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listResponsePlans",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listTimelineEvents",
 	Code: 200}}, DirectMask: 0x2}
 var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/putResourcePolicy",
+	URI:  "/listTimelineEvents",
 	Code: 200}}, DirectMask: 0x2}
 var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/startIncident",
+	URI:  "/putResourcePolicy",
 	Code: 200}}, DirectMask: 0x2}
 var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/startIncident",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/updateDeletionProtection",
 	Code: 204}}, DirectMask: 0x2}
 var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/updateIncidentRecord",
+	URI:  "/updateDeletionProtection",
 	Code: 204}}, DirectMask: 0x2}
 var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/updateRelatedItems",
+	URI:  "/updateIncidentRecord",
 	Code: 204}}, DirectMask: 0x2}
 var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/updateReplicationSet",
+	URI:  "/updateRelatedItems",
 	Code: 204}}, DirectMask: 0x2}
 var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/updateResponsePlan",
+	URI:  "/updateReplicationSet",
 	Code: 204}}, DirectMask: 0x2}
 var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/updateResponsePlan",
+	Code: 204}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/updateTimelineEvent",
 	Code: 204}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}}, DirectMask: 0x10}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "incidentRecordArn"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "eventId"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "incidentRecordArn"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "eventId"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAction = smithy.SchemaMembers{List: []*smithy.Schema{&sAction_ssmAutomation}}
-var m_ActionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActionsList_member}}
-var mAddRegionAction = smithy.SchemaMembers{List: []*smithy.Schema{&sAddRegionAction_regionName, &sAddRegionAction_sseKmsKeyId}}
-var mAttributeValueList = smithy.SchemaMembers{List: []*smithy.Schema{&sAttributeValueList_stringValues, &sAttributeValueList_integerValues}}
-var mAutomationExecution = smithy.SchemaMembers{List: []*smithy.Schema{&sAutomationExecution_ssmExecutionArn}}
-var m_AutomationExecutionSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_AutomationExecutionSet_member}}
-var mBatchGetIncidentFindingsError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetIncidentFindingsError_findingId, &sBatchGetIncidentFindingsError_code, &sBatchGetIncidentFindingsError_message}}
-var m_BatchGetIncidentFindingsErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchGetIncidentFindingsErrorList_member}}
-var m_ChatbotSnsConfigurationSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChatbotSnsConfigurationSet_member}}
-var mChatChannel = smithy.SchemaMembers{List: []*smithy.Schema{&sChatChannel_empty, &sChatChannel_chatbotSns}}
-var mCloudFormationStackUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudFormationStackUpdate_startTime, &sCloudFormationStackUpdate_endTime, &sCloudFormationStackUpdate_stackArn}}
-var mCodeDeployDeployment = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeDeployDeployment_startTime, &sCodeDeployDeployment_endTime, &sCodeDeployDeployment_deploymentGroupArn, &sCodeDeployDeployment_deploymentId}}
-var mCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sCondition_before, &sCondition_after, &sCondition_equals}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceIdentifier, &sConflictException_resourceType, &sConflictException_retryAfter}}
-var mDeleteRegionAction = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRegionAction_regionName}}
-var m_DynamicSsmParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_DynamicSsmParameters_key, &s_DynamicSsmParameters_value}}
-var mDynamicSsmParameterValue = smithy.SchemaMembers{List: []*smithy.Schema{&sDynamicSsmParameterValue_variable}}
-var m_EngagementSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_EngagementSet_member}}
-var mEventReference = smithy.SchemaMembers{List: []*smithy.Schema{&sEventReference_resource, &sEventReference_relatedItemId}}
-var m_EventReferenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventReferenceList_member}}
-var mEventSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEventSummary_incidentRecordArn, &sEventSummary_eventId, &sEventSummary_eventTime, &sEventSummary_eventUpdatedTime, &sEventSummary_eventType, &sEventSummary_eventReferences}}
-var m_EventSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventSummaryList_member}}
-var mFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sFilter_key, &sFilter_condition}}
-var m_FilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterList_member}}
-var mFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sFinding_id, &sFinding_creationTime, &sFinding_lastModifiedTime, &sFinding_details}}
-var mFindingDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingDetails_codeDeployDeployment, &sFindingDetails_cloudFormationStackUpdate}}
-var m_FindingIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FindingIdList_member}}
-var m_FindingList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FindingList_member}}
-var mFindingSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingSummary_id, &sFindingSummary_lastModifiedTime}}
-var m_FindingSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FindingSummaryList_member}}
-var mIncidentRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sIncidentRecord_arn, &sIncidentRecord_title, &sIncidentRecord_summary, &sIncidentRecord_status, &sIncidentRecord_impact, &sIncidentRecord_creationTime, &sIncidentRecord_resolvedTime, &sIncidentRecord_lastModifiedTime, &sIncidentRecord_lastModifiedBy, &sIncidentRecord_automationExecutions, &sIncidentRecord_incidentRecordSource, &sIncidentRecord_dedupeString, &sIncidentRecord_chatChannel, &sIncidentRecord_notificationTargets}, Hash: &hIncidentRecord}
-var mIncidentRecordSource = smithy.SchemaMembers{List: []*smithy.Schema{&sIncidentRecordSource_createdBy, &sIncidentRecordSource_invokedBy, &sIncidentRecordSource_resourceArn, &sIncidentRecordSource_source}}
-var mIncidentRecordSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sIncidentRecordSummary_arn, &sIncidentRecordSummary_title, &sIncidentRecordSummary_status, &sIncidentRecordSummary_impact, &sIncidentRecordSummary_creationTime, &sIncidentRecordSummary_resolvedTime, &sIncidentRecordSummary_incidentRecordSource}}
-var m_IncidentRecordSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IncidentRecordSummaryList_member}}
-var mIncidentTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sIncidentTemplate_title, &sIncidentTemplate_impact, &sIncidentTemplate_summary, &sIncidentTemplate_dedupeString, &sIncidentTemplate_notificationTargets, &sIncidentTemplate_incidentTags}}
-var m_IntegerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntegerList_member}}
-var mIntegration = smithy.SchemaMembers{List: []*smithy.Schema{&sIntegration_pagerDutyConfiguration}}
-var m_Integrations = smithy.SchemaMembers{List: []*smithy.Schema{&s_Integrations_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mItemIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sItemIdentifier_value, &sItemIdentifier_type}}
-var mItemValue = smithy.SchemaMembers{List: []*smithy.Schema{&sItemValue_arn, &sItemValue_url, &sItemValue_metricDefinition, &sItemValue_pagerDutyIncidentDetail}}
-var mNotificationTargetItem = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationTargetItem_snsTopicArn}}
-var m_NotificationTargetSet = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationTargetSet_member}}
-var mPagerDutyConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPagerDutyConfiguration_name, &sPagerDutyConfiguration_secretId, &sPagerDutyConfiguration_pagerDutyIncidentConfiguration}}
-var mPagerDutyIncidentConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPagerDutyIncidentConfiguration_serviceId}}
-var mPagerDutyIncidentDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sPagerDutyIncidentDetail_id, &sPagerDutyIncidentDetail_autoResolve, &sPagerDutyIncidentDetail_secretId}}
-var mRegionInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionInfo_sseKmsKeyId, &sRegionInfo_status, &sRegionInfo_statusMessage, &sRegionInfo_statusUpdateDateTime}}
-var m_RegionInfoMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionInfoMap_key, &s_RegionInfoMap_value}}
-var m_RegionMapInput = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionMapInput_key, &s_RegionMapInput_value}}
-var mRegionMapInputValue = smithy.SchemaMembers{List: []*smithy.Schema{&sRegionMapInputValue_sseKmsKeyId}}
-var mRelatedItem = smithy.SchemaMembers{List: []*smithy.Schema{&sRelatedItem_identifier, &sRelatedItem_title, &sRelatedItem_generatedId}}
-var m_RelatedItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RelatedItemList_member}}
-var mRelatedItemsUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sRelatedItemsUpdate_itemToAdd, &sRelatedItemsUpdate_itemToRemove}}
-var mReplicationSet = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationSet_arn, &sReplicationSet_regionMap, &sReplicationSet_status, &sReplicationSet_deletionProtected, &sReplicationSet_createdTime, &sReplicationSet_createdBy, &sReplicationSet_lastModifiedTime, &sReplicationSet_lastModifiedBy}}
-var m_ReplicationSetArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationSetArnList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceIdentifier, &sResourceNotFoundException_resourceType}}
-var mResourcePolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sResourcePolicy_policyDocument, &sResourcePolicy_policyId, &sResourcePolicy_ramResourceShareRegion}}
-var m_ResourcePolicyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourcePolicyList_member}}
-var mResponsePlanSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sResponsePlanSummary_arn, &sResponsePlanSummary_name, &sResponsePlanSummary_displayName}}
-var m_ResponsePlanSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResponsePlanSummaryList_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceIdentifier, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mSsmAutomation = smithy.SchemaMembers{List: []*smithy.Schema{&sSsmAutomation_roleArn, &sSsmAutomation_documentName, &sSsmAutomation_documentVersion, &sSsmAutomation_targetAccount, &sSsmAutomation_parameters, &sSsmAutomation_dynamicParameters}}
-var m_SsmParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_SsmParameters_key, &s_SsmParameters_value}}
-var m_SsmParameterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_SsmParameterValues_member}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var m_TagMapUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMapUpdate_key, &s_TagMapUpdate_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode}}
-var mTimelineEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sTimelineEvent_incidentRecordArn, &sTimelineEvent_eventId, &sTimelineEvent_eventTime, &sTimelineEvent_eventUpdatedTime, &sTimelineEvent_eventType, &sTimelineEvent_eventData, &sTimelineEvent_eventReferences}}
-var mTriggerDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sTriggerDetails_source, &sTriggerDetails_triggerArn, &sTriggerDetails_timestamp, &sTriggerDetails_rawData}}
-var m_UpdateActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateActionList_member}}
-var mUpdateReplicationSetAction = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateReplicationSetAction_addRegionAction, &sUpdateReplicationSetAction_deleteRegionAction}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mBatchGetIncidentFindingsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetIncidentFindingsInput_incidentRecordArn, &sBatchGetIncidentFindingsInput_findingIds}}
-var mBatchGetIncidentFindingsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetIncidentFindingsOutput_findings, &sBatchGetIncidentFindingsOutput_errors}}
-var mCreateReplicationSetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateReplicationSetInput_regions, &sCreateReplicationSetInput_clientToken, &sCreateReplicationSetInput_tags}}
-var mCreateReplicationSetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateReplicationSetOutput_arn}}
-var mCreateResponsePlanInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateResponsePlanInput_clientToken, &sCreateResponsePlanInput_name, &sCreateResponsePlanInput_displayName, &sCreateResponsePlanInput_incidentTemplate, &sCreateResponsePlanInput_chatChannel, &sCreateResponsePlanInput_engagements, &sCreateResponsePlanInput_actions, &sCreateResponsePlanInput_tags, &sCreateResponsePlanInput_integrations}, Hash: &hCreateResponsePlanInput}
-var mCreateResponsePlanOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateResponsePlanOutput_arn}}
-var mCreateTimelineEventInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTimelineEventInput_clientToken, &sCreateTimelineEventInput_incidentRecordArn, &sCreateTimelineEventInput_eventTime, &sCreateTimelineEventInput_eventType, &sCreateTimelineEventInput_eventData, &sCreateTimelineEventInput_eventReferences}}
-var mCreateTimelineEventOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTimelineEventOutput_incidentRecordArn, &sCreateTimelineEventOutput_eventId}}
-var mDeleteIncidentRecordInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIncidentRecordInput_arn}}
-var mDeleteReplicationSetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteReplicationSetInput_arn}}
-var mDeleteResourcePolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourcePolicyInput_resourceArn, &sDeleteResourcePolicyInput_policyId}}
-var mDeleteResponsePlanInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResponsePlanInput_arn}}
-var mDeleteTimelineEventInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTimelineEventInput_incidentRecordArn, &sDeleteTimelineEventInput_eventId}}
-var mGetIncidentRecordInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIncidentRecordInput_arn}}
-var mGetIncidentRecordOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIncidentRecordOutput_incidentRecord}}
-var mGetReplicationSetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReplicationSetInput_arn}}
-var mGetReplicationSetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetReplicationSetOutput_replicationSet}}
-var mGetResourcePoliciesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePoliciesInput_resourceArn, &sGetResourcePoliciesInput_maxResults, &sGetResourcePoliciesInput_nextToken}}
-var mGetResourcePoliciesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePoliciesOutput_resourcePolicies, &sGetResourcePoliciesOutput_nextToken}}
-var mGetResponsePlanInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResponsePlanInput_arn}}
-var mGetResponsePlanOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResponsePlanOutput_arn, &sGetResponsePlanOutput_name, &sGetResponsePlanOutput_displayName, &sGetResponsePlanOutput_incidentTemplate, &sGetResponsePlanOutput_chatChannel, &sGetResponsePlanOutput_engagements, &sGetResponsePlanOutput_actions, &sGetResponsePlanOutput_integrations}}
-var mGetTimelineEventInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTimelineEventInput_incidentRecordArn, &sGetTimelineEventInput_eventId}}
-var mGetTimelineEventOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTimelineEventOutput_event}}
-var mListIncidentFindingsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListIncidentFindingsInput_incidentRecordArn, &sListIncidentFindingsInput_maxResults, &sListIncidentFindingsInput_nextToken}}
-var mListIncidentFindingsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListIncidentFindingsOutput_findings, &sListIncidentFindingsOutput_nextToken}}
-var mListIncidentRecordsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListIncidentRecordsInput_filters, &sListIncidentRecordsInput_maxResults, &sListIncidentRecordsInput_nextToken}}
-var mListIncidentRecordsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListIncidentRecordsOutput_incidentRecordSummaries, &sListIncidentRecordsOutput_nextToken}}
-var mListRelatedItemsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRelatedItemsInput_incidentRecordArn, &sListRelatedItemsInput_maxResults, &sListRelatedItemsInput_nextToken}}
-var mListRelatedItemsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRelatedItemsOutput_relatedItems, &sListRelatedItemsOutput_nextToken}}
-var mListReplicationSetsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListReplicationSetsInput_maxResults, &sListReplicationSetsInput_nextToken}}
-var mListReplicationSetsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListReplicationSetsOutput_replicationSetArns, &sListReplicationSetsOutput_nextToken}}
-var mListResponsePlansInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListResponsePlansInput_maxResults, &sListResponsePlansInput_nextToken}}
-var mListResponsePlansOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListResponsePlansOutput_responsePlanSummaries, &sListResponsePlansOutput_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mListTimelineEventsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTimelineEventsInput_incidentRecordArn, &sListTimelineEventsInput_filters, &sListTimelineEventsInput_sortBy, &sListTimelineEventsInput_sortOrder, &sListTimelineEventsInput_maxResults, &sListTimelineEventsInput_nextToken}}
-var mListTimelineEventsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTimelineEventsOutput_eventSummaries, &sListTimelineEventsOutput_nextToken}}
-var mPutResourcePolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyInput_resourceArn, &sPutResourcePolicyInput_policy}}
-var mPutResourcePolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyOutput_policyId}}
-var mStartIncidentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartIncidentInput_clientToken, &sStartIncidentInput_responsePlanArn, &sStartIncidentInput_title, &sStartIncidentInput_impact, &sStartIncidentInput_triggerDetails, &sStartIncidentInput_relatedItems}}
-var mStartIncidentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartIncidentOutput_incidentRecordArn}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateDeletionProtectionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDeletionProtectionInput_arn, &sUpdateDeletionProtectionInput_deletionProtected, &sUpdateDeletionProtectionInput_clientToken}}
-var mUpdateIncidentRecordInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateIncidentRecordInput_clientToken, &sUpdateIncidentRecordInput_arn, &sUpdateIncidentRecordInput_title, &sUpdateIncidentRecordInput_summary, &sUpdateIncidentRecordInput_impact, &sUpdateIncidentRecordInput_status, &sUpdateIncidentRecordInput_chatChannel, &sUpdateIncidentRecordInput_notificationTargets}}
-var mUpdateRelatedItemsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRelatedItemsInput_clientToken, &sUpdateRelatedItemsInput_incidentRecordArn, &sUpdateRelatedItemsInput_relatedItemsUpdate}}
-var mUpdateReplicationSetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateReplicationSetInput_arn, &sUpdateReplicationSetInput_actions, &sUpdateReplicationSetInput_clientToken}}
-var mUpdateResponsePlanInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResponsePlanInput_clientToken, &sUpdateResponsePlanInput_arn, &sUpdateResponsePlanInput_displayName, &sUpdateResponsePlanInput_incidentTemplateTitle, &sUpdateResponsePlanInput_incidentTemplateImpact, &sUpdateResponsePlanInput_incidentTemplateSummary, &sUpdateResponsePlanInput_incidentTemplateDedupeString, &sUpdateResponsePlanInput_incidentTemplateNotificationTargets, &sUpdateResponsePlanInput_chatChannel, &sUpdateResponsePlanInput_engagements, &sUpdateResponsePlanInput_actions, &sUpdateResponsePlanInput_incidentTemplateTags, &sUpdateResponsePlanInput_integrations}, Hash: &hUpdateResponsePlanInput}
-var mUpdateTimelineEventInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTimelineEventInput_clientToken, &sUpdateTimelineEventInput_incidentRecordArn, &sUpdateTimelineEventInput_eventId, &sUpdateTimelineEventInput_eventTime, &sUpdateTimelineEventInput_eventType, &sUpdateTimelineEventInput_eventData, &sUpdateTimelineEventInput_eventReferences}}
+var mrhKV = l(&seVOu)
+var mwjkT = l(&sUTMC)
+var mm9Ez = l(&shDMX)
+var mFKKj = l(&sS8Hf, &sVwgN)
+var mCUtn = l(&sOs1T, &sD8eD)
+var mskrC = l(&sOjIY)
+var m1L2e = l(&sn8ZL)
+var mju7E = l(&sV1Po, &syCsm, &snnrS)
+var muSGc = l(&ssdhj)
+var mA4ir = l(&s3olr)
+var m01x2 = l(&sXeik, &s30VU)
+var mHqgg = l(&s5Cgo, &szbsK, &suTVY)
+var moVEd = l(&sFEvt, &szvzl, &sgPWg, &sAD2o)
+var mrMfe = l(&svKeb, &s7kSw, &sH21y)
+var mrXRE = l(&sXdI4, &sMb9l, &srLQn, &sGw2O)
+var msrBZ = l(&sdOim)
+var mepVH = l(&sZIvt, &s629C)
+var meW7b = l(&sBH5g)
+var m9i2d = l(&sIEfy)
+var mQQLb = l(&skKWj, &sO39S)
+var mkcun = l(&sNpav)
+var mjCWa = l(&ssAOL, &s4GWx, &sBmqK, &szmR2, &s1E0O, &sHsTl)
+var mi7TF = l(&s5enW)
+var mq2Rq = l(&sSW9v, &sRSoe)
+var mWXeG = l(&sYLE4)
+var mffV4 = l(&surcx, &sCHFk, &sK5ri, &s4L59)
+var m6KDa = l(&sQx6g, &snqGH)
+var mZySW = l(&s5V67)
+var mT4I8 = l(&sVLVJ)
+var mmmrx = l(&sh6Lr, &sG2sd)
+var mty5D = l(&sCtzJ)
+var mMFMX = lh(&hMFMX, &sTOQI, &sb6lO, &sVEcE, &s6o1t, &sKlNn, &sheWR, &srEfL, &sTixY, &ssUuP, &sbb7S, &sUcDf, &sP0tp, &s0qH6, &shdMn)
+var mryap = l(&sU2Pg, &sJiyl, &sViRa, &sRGz3)
+var mYI13 = l(&s4S69, &sMH8Q, &s38ou, &sqAFX, &sH1Nd, &sQBpq, &sDNJL)
+var m8v3N = l(&sfwEV)
+var mLBZt = l(&s3blL, &spOsH, &sXkxS, &s1Hi7, &sH0Hi, &scisK)
+var mXs6v = l(&sZgJy)
+var mIbdj = l(&sTV8E)
+var moHP4 = l(&sfhvZ)
+var mw1MU = l(&sFXmQ)
+var mEbuE = l(&szKsD, &s5xDv)
+var ma6Ns = l(&sIkmZ, &sOKJj, &swh0d, &sRqrF)
+var mWJ8g = l(&sa15o)
+var mrsvX = l(&sqwiZ)
+var mSyv8 = l(&sgmDT, &sya30, &s8yo9)
+var mg7MX = l(&sCCrq)
+var m7wSu = l(&scKAQ, &sR4wi, &sQEKw)
+var m814e = l(&sYV0u, &sYykU, &sj6HR, &sShXC)
+var mrCjR = l(&sQqlR, &sU43N)
+var mueUP = l(&sQ0fK, &s7KWz)
+var mHh5S = l(&s8KpG)
+var m1xU9 = l(&s2mVE, &ss54G, &slzNZ)
+var mqMZF = l(&shkdc)
+var m9QmW = l(&sjeWY, &s2wD4)
+var mKKbk = l(&stC6m, &sJ0v0, &srPiv, &sUbfj, &sW7ms, &sR2S9, &s77Z1, &srA2V)
+var mqaH1 = l(&spxfP)
+var mvunP = l(&szfzD, &s1s1E, &sG52Y)
+var m0E6U = l(&s1Vbh, &sVYwT, &sOGG7)
+var mFCgr = l(&stVyf)
+var mYBqe = l(&snL7V, &s9TNd, &siFBq)
+var mcKOm = l(&sp5ag)
+var m0a0b = l(&sqpX5, &sHC5n, &ss6ug, &scihz, &sIfFT)
+var mUSNG = l(&sFlHl, &sFmFo, &swOdf, &s2rSv, &s8ZLP, &snsqB)
+var mxXd9 = l(&svgwp, &s4SbI)
+var mMLtv = l(&sSygv)
+var m8AwC = l(&sC1Gl)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var muFH7 = l(&sbuE9, &s28tn)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk)
+var miCcC = l(&sYnna, &s8gRS, &sw1fH, &sV2sP, &soZTu, &sUxKP, &sef3N)
+var muxK3 = l(&stjPj, &sXN9e, &sAJt7, &sqoaY)
+var mjpRz = l(&sQSn9)
+var m1PaA = l(&sxFzm, &scBum)
+var mOfYK = l(&sCVAt)
+var mOBtp = l(&s32hF, &sY0Cu)
+var mJVmo = l(&sUz1A, &suoji)
+var mN1se = l(&s4rdJ, &svjcI, &s2Kia)
+var mbB7T = l(&s91rZ)
+var mrLFG = lh(&hrLFG, &sHc3O, &sSlVi, &sYMN9, &sUjh4, &svLw7, &s3yQU, &szsDR, &s8BbU, &ssgFP)
+var mzIqo = l(&sW9UZ)
+var m1GZt = l(&smMc0, &sV20A, &sW4F4, &sBTqn, &s8IFl, &svqC2)
+var mYTWI = l(&st6jb, &svCMC)
+var mP9OO = l(&szNRq)
+var m6JG1 = l(&sQinP)
+var mhSOs = l(&s9atv, &sqXQq)
+var mSa7Z = l(&s2P3B)
+var mdq5B = l(&sxtnj, &sD50a)
+var m6tWh = l(&svsKh)
+var mG5M2 = l(&sm2ZK)
+var mTk9I = l(&sfP5t)
+var m29a4 = l(&sUH8H)
+var mHSOI = l(&sWDA0, &sME5X, &sR1KJ)
+var mHlFo = l(&sYFMe, &srkdU)
+var mTr7y = l(&shqTZ)
+var mbM9T = l(&sjff7, &sMLKS, &stMFD, &sT2kn, &spkIO, &sgRRM, &sNfpr, &s6OzY)
+var mxmkj = l(&spleH, &sS6WY)
+var mB5Wk = l(&sNU6N)
+var mIMdh = l(&sHZBq, &s1UYw, &sLEPb)
+var mqZ9x = l(&sTdMr, &sSKe2)
+var mWwmw = l(&sNSu6, &syNGk, &sfmCZ)
+var mcxnt = l(&sCoSD, &sW0O6)
+var mAIK1 = l(&svdsb, &sH2UR, &sZpPW)
+var mL3qQ = l(&sQQC4, &skksV)
+var mGPrJ = l(&sPOBM, &sGTLV)
+var mCZoZ = l(&sRD24, &sFUC9)
+var mB7du = l(&s3tcR, &sCuiJ)
+var mVUEW = l(&sbIUr, &sFxzk)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mli9w = l(&sI7te, &sD76x, &sc2pI, &sbxvI, &sipJN, &sW4a1)
+var mjMrN = l(&s08ZW, &syvrE)
+var mcZFH = l(&skYep, &s4CHA)
+var m6Gts = l(&sKfil)
+var mcjAp = l(&sWqzT, &sP7tK, &s8RqB, &sZ8nE, &seFY4, &stNHd)
+var mgMP3 = l(&slxEV)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mYIXS = l(&sugpS, &srLmO, &suYLM)
+var m2QvP = l(&sz5oY, &s6lHl, &sH7gU, &sYIYh, &sVJkG, &sfe11, &szq26, &sRy7Q)
+var mCC34 = l(&ss3ok, &sGa9f, &sw7IU)
+var mB7yQ = l(&sTct4, &sf6jc, &sX4We)
+var mV21C = lh(&hV21C, &sqyqr, &so9aP, &sj2Xd, &sz1dE, &s4kur, &sMaES, &sRWoV, &s6HAG, &sJlew, &soxDY, &sjbF0, &seEnC, &sm7DJ)
+var mpR0U = l(&sELqJ, &syKfK, &srCNL, &sMfPa, &sajDy, &sOcJo, &smDub)
 
-var hIncidentRecord = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hMFMX = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 11, 0, 8, 0, 0, 0, 0, 0, 5, 0, 2, 13, 0, 0, 0, 0, 12, 10, 0, 0, 0, 6, 0,
 	4, 14, 0, 9, 3, 7, 1, 0,
 }}
-var hCreateResponsePlanInput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hrLFG = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 0, 7, 0, 8, 0, 2, 0, 0, 0, 0, 0, 0, 6, 0, 4, 0, 0, 0, 3, 0, 0, 5, 9,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hUpdateResponsePlanInput = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hV21C = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 2, 0, 12, 0, 7, 0, 0, 4, 11, 0, 6, 0, 0, 8, 0, 5, 0, 0, 1, 0, 0, 10, 0,
 	0, 9, 13, 3, 0, 0, 0, 0,
 }}
 
-var sBatchGetIncidentFindings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetIncidentFindings, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetIncidentFindings})
-var sCreateReplicationSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateReplicationSet, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateReplicationSet})
-var sCreateResponsePlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResponsePlan, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateResponsePlan})
-var sCreateTimelineEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTimelineEvent, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateTimelineEvent})
-var sDeleteIncidentRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIncidentRecord, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIncidentRecord})
-var sDeleteReplicationSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReplicationSet, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteReplicationSet})
-var sDeleteResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicy, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourcePolicy})
-var sDeleteResponsePlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResponsePlan, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResponsePlan})
-var sDeleteTimelineEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTimelineEvent, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTimelineEvent})
-var sGetIncidentRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIncidentRecord, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetIncidentRecord})
-var sGetReplicationSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReplicationSet, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetReplicationSet})
-var sGetResourcePolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicies, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetResourcePolicies})
-var sGetResponsePlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResponsePlan, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetResponsePlan})
-var sGetTimelineEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTimelineEvent, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetTimelineEvent})
-var sListIncidentFindings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIncidentFindings, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListIncidentFindings})
-var sListIncidentRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIncidentRecords, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListIncidentRecords})
-var sListRelatedItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRelatedItems, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListRelatedItems})
-var sListReplicationSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReplicationSets, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListReplicationSets})
-var sListResponsePlans = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResponsePlans, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListResponsePlans})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTimelineEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTimelineEvents, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListTimelineEvents})
-var sPutResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicy, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &ePutResourcePolicy})
-var sStartIncident = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartIncident, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eStartIncident})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateDeletionProtection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDeletionProtection, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDeletionProtection})
-var sUpdateIncidentRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIncidentRecord, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eUpdateIncidentRecord})
-var sUpdateRelatedItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRelatedItems, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRelatedItems})
-var sUpdateReplicationSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReplicationSet, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUpdateReplicationSet})
-var sUpdateResponsePlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResponsePlan, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateResponsePlan})
-var sUpdateTimelineEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTimelineEvent, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTimelineEvent})
-var s_SSMIncidents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SSMIncidents, Type: smithy.ShapeTypeService, Ext: &e_SSMIncidents})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeUnion, Ext: &eAction})
-var sAction_ssmAutomation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ssmAutomation", ID: &iSsmAutomation, Members: &mSsmAutomation, Type: smithy.ShapeTypeStructure, Ext: &eAction_ssmAutomation})
-var s_ActionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &e_ActionsList})
-var s_ActionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeUnion, Ext: &e_ActionsList_member})
-var sAddRegionAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddRegionAction, Members: &mAddRegionAction, Type: smithy.ShapeTypeStructure, Ext: &eAddRegionAction})
-var sAddRegionAction_regionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eAddRegionAction_regionName})
-var sAddRegionAction_sseKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sseKmsKeyId", ID: &i_SseKmsKey, Type: smithy.ShapeTypeString, Ext: &eAddRegionAction_sseKmsKeyId})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sAttributeValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttributeValueList, Members: &mAttributeValueList, Type: smithy.ShapeTypeUnion, Ext: &eAttributeValueList})
-var sAttributeValueList_stringValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stringValues", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eAttributeValueList_stringValues})
-var sAttributeValueList_integerValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "integerValues", ID: &i_IntegerList, Members: &m_IntegerList, Type: smithy.ShapeTypeList, Ext: &eAttributeValueList_integerValues})
-var sAutomationExecution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutomationExecution, Members: &mAutomationExecution, Type: smithy.ShapeTypeUnion, Ext: &eAutomationExecution})
-var sAutomationExecution_ssmExecutionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ssmExecutionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eAutomationExecution_ssmExecutionArn})
-var s_AutomationExecutionSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutomationExecutionSet, Members: &m_AutomationExecutionSet, Type: smithy.ShapeTypeList, Ext: &e_AutomationExecutionSet})
-var s_AutomationExecutionSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAutomationExecution, Members: &mAutomationExecution, Type: smithy.ShapeTypeUnion, Ext: &e_AutomationExecutionSet_member})
-var sBatchGetIncidentFindingsError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetIncidentFindingsError, Members: &mBatchGetIncidentFindingsError, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetIncidentFindingsError})
-var sBatchGetIncidentFindingsError_findingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingId", ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &eBatchGetIncidentFindingsError_findingId})
-var sBatchGetIncidentFindingsError_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchGetIncidentFindingsError_code})
-var sBatchGetIncidentFindingsError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchGetIncidentFindingsError_message})
-var s_BatchGetIncidentFindingsErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchGetIncidentFindingsErrorList, Members: &m_BatchGetIncidentFindingsErrorList, Type: smithy.ShapeTypeList, Ext: &e_BatchGetIncidentFindingsErrorList})
-var s_BatchGetIncidentFindingsErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchGetIncidentFindingsError, Members: &mBatchGetIncidentFindingsError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchGetIncidentFindingsErrorList_member})
-var s_ChatbotSnsConfigurationSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChatbotSnsConfigurationSet, Members: &m_ChatbotSnsConfigurationSet, Type: smithy.ShapeTypeList, Ext: &e_ChatbotSnsConfigurationSet})
-var s_ChatbotSnsConfigurationSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SnsArn, Type: smithy.ShapeTypeString, Ext: &e_ChatbotSnsConfigurationSet_member})
-var sChatChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChatChannel, Members: &mChatChannel, Type: smithy.ShapeTypeUnion, Ext: &eChatChannel})
-var sChatChannel_empty = smithy.NewStaticSchema(smithy.StaticSchema{Member: "empty", ID: &iEmptyChatChannel, Type: smithy.ShapeTypeStructure, Ext: &eChatChannel_empty})
-var sChatChannel_chatbotSns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chatbotSns", ID: &i_ChatbotSnsConfigurationSet, Members: &m_ChatbotSnsConfigurationSet, Type: smithy.ShapeTypeList, Ext: &eChatChannel_chatbotSns})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sCloudFormationStackUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudFormationStackUpdate, Members: &mCloudFormationStackUpdate, Type: smithy.ShapeTypeStructure, Ext: &eCloudFormationStackUpdate})
-var sCloudFormationStackUpdate_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCloudFormationStackUpdate_startTime})
-var sCloudFormationStackUpdate_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCloudFormationStackUpdate_endTime})
-var sCloudFormationStackUpdate_stackArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stackArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCloudFormationStackUpdate_stackArn})
-var sCodeDeployDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeDeployDeployment, Members: &mCodeDeployDeployment, Type: smithy.ShapeTypeStructure, Ext: &eCodeDeployDeployment})
-var sCodeDeployDeployment_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCodeDeployDeployment_startTime})
-var sCodeDeployDeployment_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCodeDeployDeployment_endTime})
-var sCodeDeployDeployment_deploymentGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentGroupArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCodeDeployDeployment_deploymentGroupArn})
-var sCodeDeployDeployment_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCodeDeployDeployment_deploymentId})
-var sCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCondition, Members: &mCondition, Type: smithy.ShapeTypeUnion, Ext: &eCondition})
-var sCondition_before = smithy.NewStaticSchema(smithy.StaticSchema{Member: "before", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCondition_before})
-var sCondition_after = smithy.NewStaticSchema(smithy.StaticSchema{Member: "after", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCondition_after})
-var sCondition_equals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "equals", ID: &iAttributeValueList, Members: &mAttributeValueList, Type: smithy.ShapeTypeUnion, Ext: &eCondition_equals})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceIdentifier})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sConflictException_retryAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfter", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eConflictException_retryAfter})
-var s_DedupeString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DedupeString, Type: smithy.ShapeTypeString, Ext: &e_DedupeString})
-var sDeleteRegionAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRegionAction, Members: &mDeleteRegionAction, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRegionAction})
-var sDeleteRegionAction_regionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regionName", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &eDeleteRegionAction_regionName})
-var s_DynamicSsmParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DynamicSsmParameters, Members: &m_DynamicSsmParameters, Type: smithy.ShapeTypeMap, Ext: &e_DynamicSsmParameters})
-var s_DynamicSsmParameters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_DynamicSsmParameters_key})
-var s_DynamicSsmParameters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iDynamicSsmParameterValue, Members: &mDynamicSsmParameterValue, Type: smithy.ShapeTypeUnion, Ext: &e_DynamicSsmParameters_value})
-var sDynamicSsmParameterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDynamicSsmParameterValue, Members: &mDynamicSsmParameterValue, Type: smithy.ShapeTypeUnion, Ext: &eDynamicSsmParameterValue})
-var sDynamicSsmParameterValue_variable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "variable", ID: &i_VariableType, Type: smithy.ShapeTypeString, Ext: &eDynamicSsmParameterValue_variable})
-var sEmptyChatChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmptyChatChannel, Type: smithy.ShapeTypeStructure, Ext: &eEmptyChatChannel})
-var s_EngagementSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EngagementSet, Members: &m_EngagementSet, Type: smithy.ShapeTypeList, Ext: &e_EngagementSet})
-var s_EngagementSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &e_EngagementSet_member})
-var s_EventData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventData, Type: smithy.ShapeTypeString, Ext: &e_EventData})
-var sEventReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventReference, Members: &mEventReference, Type: smithy.ShapeTypeUnion, Ext: &eEventReference})
-var sEventReference_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEventReference_resource})
-var sEventReference_relatedItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedItemId", ID: &i_GeneratedId, Type: smithy.ShapeTypeString, Ext: &eEventReference_relatedItemId})
-var s_EventReferenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventReferenceList, Members: &m_EventReferenceList, Type: smithy.ShapeTypeList, Ext: &e_EventReferenceList})
-var s_EventReferenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventReference, Members: &mEventReference, Type: smithy.ShapeTypeUnion, Ext: &e_EventReferenceList_member})
-var sEventSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventSummary, Members: &mEventSummary, Type: smithy.ShapeTypeStructure, Ext: &eEventSummary})
-var sEventSummary_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEventSummary_incidentRecordArn})
-var sEventSummary_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eEventSummary_eventId})
-var sEventSummary_eventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEventSummary_eventTime})
-var sEventSummary_eventUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventUpdatedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEventSummary_eventUpdatedTime})
-var sEventSummary_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_TimelineEventType, Type: smithy.ShapeTypeString, Ext: &eEventSummary_eventType})
-var sEventSummary_eventReferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventReferences", ID: &i_EventReferenceList, Members: &m_EventReferenceList, Type: smithy.ShapeTypeList, Ext: &eEventSummary_eventReferences})
-var s_EventSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventSummaryList, Members: &m_EventSummaryList, Type: smithy.ShapeTypeList, Ext: &e_EventSummaryList})
-var s_EventSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventSummary, Members: &mEventSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EventSummaryList_member})
-var s_ExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ExceptionMessage})
-var sFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eFilter})
-var sFilter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilter_key})
-var sFilter_condition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "condition", ID: &iCondition, Members: &mCondition, Type: smithy.ShapeTypeUnion, Ext: &eFilter_condition})
-var s_FilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &e_FilterList})
-var s_FilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &e_FilterList_member})
-var sFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFinding, Members: &mFinding, Type: smithy.ShapeTypeStructure, Ext: &eFinding})
-var sFinding_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &eFinding_id})
-var sFinding_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFinding_creationTime})
-var sFinding_lastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFinding_lastModifiedTime})
-var sFinding_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &iFindingDetails, Members: &mFindingDetails, Type: smithy.ShapeTypeUnion, Ext: &eFinding_details})
-var sFindingDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingDetails, Members: &mFindingDetails, Type: smithy.ShapeTypeUnion, Ext: &eFindingDetails})
-var sFindingDetails_codeDeployDeployment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeDeployDeployment", ID: &iCodeDeployDeployment, Members: &mCodeDeployDeployment, Type: smithy.ShapeTypeStructure, Ext: &eFindingDetails_codeDeployDeployment})
-var sFindingDetails_cloudFormationStackUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudFormationStackUpdate", ID: &iCloudFormationStackUpdate, Members: &mCloudFormationStackUpdate, Type: smithy.ShapeTypeStructure, Ext: &eFindingDetails_cloudFormationStackUpdate})
-var s_FindingId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &e_FindingId})
-var s_FindingIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingIdList, Members: &m_FindingIdList, Type: smithy.ShapeTypeList, Ext: &e_FindingIdList})
-var s_FindingIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &e_FindingIdList_member})
-var s_FindingList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingList, Members: &m_FindingList, Type: smithy.ShapeTypeList, Ext: &e_FindingList})
-var s_FindingList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFinding, Members: &mFinding, Type: smithy.ShapeTypeStructure, Ext: &e_FindingList_member})
-var sFindingSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFindingSummary, Members: &mFindingSummary, Type: smithy.ShapeTypeStructure, Ext: &eFindingSummary})
-var sFindingSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_FindingId, Type: smithy.ShapeTypeString, Ext: &eFindingSummary_id})
-var sFindingSummary_lastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFindingSummary_lastModifiedTime})
-var s_FindingSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FindingSummaryList, Members: &m_FindingSummaryList, Type: smithy.ShapeTypeList, Ext: &e_FindingSummaryList})
-var s_FindingSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFindingSummary, Members: &mFindingSummary, Type: smithy.ShapeTypeStructure, Ext: &e_FindingSummaryList_member})
-var s_GeneratedId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GeneratedId, Type: smithy.ShapeTypeString, Ext: &e_GeneratedId})
-var s_Impact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Impact, Type: smithy.ShapeTypeInteger, Ext: &e_Impact})
-var sIncidentRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncidentRecord, Members: &mIncidentRecord, Type: smithy.ShapeTypeStructure, Ext: &eIncidentRecord})
-var sIncidentRecord_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eIncidentRecord_arn})
-var sIncidentRecord_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_IncidentTitle, Type: smithy.ShapeTypeString, Ext: &eIncidentRecord_title})
-var sIncidentRecord_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &i_IncidentSummary, Type: smithy.ShapeTypeString, Ext: &eIncidentRecord_summary})
-var sIncidentRecord_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_IncidentRecordStatus, Type: smithy.ShapeTypeString, Ext: &eIncidentRecord_status})
-var sIncidentRecord_impact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "impact", ID: &i_Impact, Type: smithy.ShapeTypeInteger, Ext: &eIncidentRecord_impact})
-var sIncidentRecord_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIncidentRecord_creationTime})
-var sIncidentRecord_resolvedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIncidentRecord_resolvedTime})
-var sIncidentRecord_lastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIncidentRecord_lastModifiedTime})
-var sIncidentRecord_lastModifiedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedBy", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eIncidentRecord_lastModifiedBy})
-var sIncidentRecord_automationExecutions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "automationExecutions", ID: &i_AutomationExecutionSet, Members: &m_AutomationExecutionSet, Type: smithy.ShapeTypeList, Ext: &eIncidentRecord_automationExecutions})
-var sIncidentRecord_incidentRecordSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordSource", ID: &iIncidentRecordSource, Members: &mIncidentRecordSource, Type: smithy.ShapeTypeStructure, Ext: &eIncidentRecord_incidentRecordSource})
-var sIncidentRecord_dedupeString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dedupeString", ID: &i_DedupeString, Type: smithy.ShapeTypeString, Ext: &eIncidentRecord_dedupeString})
-var sIncidentRecord_chatChannel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chatChannel", ID: &iChatChannel, Members: &mChatChannel, Type: smithy.ShapeTypeUnion, Ext: &eIncidentRecord_chatChannel})
-var sIncidentRecord_notificationTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationTargets", ID: &i_NotificationTargetSet, Members: &m_NotificationTargetSet, Type: smithy.ShapeTypeList, Ext: &eIncidentRecord_notificationTargets})
-var sIncidentRecordSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncidentRecordSource, Members: &mIncidentRecordSource, Type: smithy.ShapeTypeStructure, Ext: &eIncidentRecordSource})
-var sIncidentRecordSource_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eIncidentRecordSource_createdBy})
-var sIncidentRecordSource_invokedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invokedBy", ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &eIncidentRecordSource_invokedBy})
-var sIncidentRecordSource_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eIncidentRecordSource_resourceArn})
-var sIncidentRecordSource_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &i_IncidentSource, Type: smithy.ShapeTypeString, Ext: &eIncidentRecordSource_source})
-var s_IncidentRecordStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncidentRecordStatus, Type: smithy.ShapeTypeString, Ext: &e_IncidentRecordStatus})
-var sIncidentRecordSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncidentRecordSummary, Members: &mIncidentRecordSummary, Type: smithy.ShapeTypeStructure, Ext: &eIncidentRecordSummary})
-var sIncidentRecordSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eIncidentRecordSummary_arn})
-var sIncidentRecordSummary_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_IncidentTitle, Type: smithy.ShapeTypeString, Ext: &eIncidentRecordSummary_title})
-var sIncidentRecordSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_IncidentRecordStatus, Type: smithy.ShapeTypeString, Ext: &eIncidentRecordSummary_status})
-var sIncidentRecordSummary_impact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "impact", ID: &i_Impact, Type: smithy.ShapeTypeInteger, Ext: &eIncidentRecordSummary_impact})
-var sIncidentRecordSummary_creationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIncidentRecordSummary_creationTime})
-var sIncidentRecordSummary_resolvedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIncidentRecordSummary_resolvedTime})
-var sIncidentRecordSummary_incidentRecordSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordSource", ID: &iIncidentRecordSource, Members: &mIncidentRecordSource, Type: smithy.ShapeTypeStructure, Ext: &eIncidentRecordSummary_incidentRecordSource})
-var s_IncidentRecordSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncidentRecordSummaryList, Members: &m_IncidentRecordSummaryList, Type: smithy.ShapeTypeList, Ext: &e_IncidentRecordSummaryList})
-var s_IncidentRecordSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIncidentRecordSummary, Members: &mIncidentRecordSummary, Type: smithy.ShapeTypeStructure, Ext: &e_IncidentRecordSummaryList_member})
-var s_IncidentSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncidentSource, Type: smithy.ShapeTypeString, Ext: &e_IncidentSource})
-var s_IncidentSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncidentSummary, Type: smithy.ShapeTypeString, Ext: &e_IncidentSummary})
-var sIncidentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncidentTemplate, Members: &mIncidentTemplate, Type: smithy.ShapeTypeStructure, Ext: &eIncidentTemplate})
-var sIncidentTemplate_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_IncidentTitle, Type: smithy.ShapeTypeString, Ext: &eIncidentTemplate_title})
-var sIncidentTemplate_impact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "impact", ID: &i_Impact, Type: smithy.ShapeTypeInteger, Ext: &eIncidentTemplate_impact})
-var sIncidentTemplate_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &i_IncidentSummary, Type: smithy.ShapeTypeString, Ext: &eIncidentTemplate_summary})
-var sIncidentTemplate_dedupeString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dedupeString", ID: &i_DedupeString, Type: smithy.ShapeTypeString, Ext: &eIncidentTemplate_dedupeString})
-var sIncidentTemplate_notificationTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationTargets", ID: &i_NotificationTargetSet, Members: &m_NotificationTargetSet, Type: smithy.ShapeTypeList, Ext: &eIncidentTemplate_notificationTargets})
-var sIncidentTemplate_incidentTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentTags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eIncidentTemplate_incidentTags})
-var s_IncidentTitle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IncidentTitle, Type: smithy.ShapeTypeString, Ext: &e_IncidentTitle})
-var s_IntegerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerList, Members: &m_IntegerList, Type: smithy.ShapeTypeList, Ext: &e_IntegerList})
-var s_IntegerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerList_member})
-var sIntegration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntegration, Members: &mIntegration, Type: smithy.ShapeTypeUnion, Ext: &eIntegration})
-var sIntegration_pagerDutyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pagerDutyConfiguration", ID: &iPagerDutyConfiguration, Members: &mPagerDutyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIntegration_pagerDutyConfiguration})
-var s_Integrations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integrations, Members: &m_Integrations, Type: smithy.ShapeTypeList, Ext: &e_Integrations})
-var s_Integrations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIntegration, Members: &mIntegration, Type: smithy.ShapeTypeUnion, Ext: &e_Integrations_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sItemIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iItemIdentifier, Members: &mItemIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eItemIdentifier})
-var sItemIdentifier_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iItemValue, Members: &mItemValue, Type: smithy.ShapeTypeUnion, Ext: &eItemIdentifier_value})
-var sItemIdentifier_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_ItemType, Type: smithy.ShapeTypeString, Ext: &eItemIdentifier_type})
-var s_ItemType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ItemType, Type: smithy.ShapeTypeString, Ext: &e_ItemType})
-var sItemValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iItemValue, Members: &mItemValue, Type: smithy.ShapeTypeUnion, Ext: &eItemValue})
-var sItemValue_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eItemValue_arn})
-var sItemValue_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eItemValue_url})
-var sItemValue_metricDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricDefinition", ID: &i_MetricDefinition, Type: smithy.ShapeTypeString, Ext: &eItemValue_metricDefinition})
-var sItemValue_pagerDutyIncidentDetail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pagerDutyIncidentDetail", ID: &iPagerDutyIncidentDetail, Members: &mPagerDutyIncidentDetail, Type: smithy.ShapeTypeStructure, Ext: &eItemValue_pagerDutyIncidentDetail})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MetricDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDefinition, Type: smithy.ShapeTypeString, Ext: &e_MetricDefinition})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNotificationTargetItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationTargetItem, Members: &mNotificationTargetItem, Type: smithy.ShapeTypeUnion, Ext: &eNotificationTargetItem})
-var sNotificationTargetItem_snsTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snsTopicArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eNotificationTargetItem_snsTopicArn})
-var s_NotificationTargetSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationTargetSet, Members: &m_NotificationTargetSet, Type: smithy.ShapeTypeList, Ext: &e_NotificationTargetSet})
-var s_NotificationTargetSet_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotificationTargetItem, Members: &mNotificationTargetItem, Type: smithy.ShapeTypeUnion, Ext: &e_NotificationTargetSet_member})
-var sPagerDutyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPagerDutyConfiguration, Members: &mPagerDutyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePagerDutyConfiguration})
-var sPagerDutyConfiguration_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePagerDutyConfiguration_name})
-var sPagerDutyConfiguration_secretId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePagerDutyConfiguration_secretId})
-var sPagerDutyConfiguration_pagerDutyIncidentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pagerDutyIncidentConfiguration", ID: &iPagerDutyIncidentConfiguration, Members: &mPagerDutyIncidentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePagerDutyConfiguration_pagerDutyIncidentConfiguration})
-var sPagerDutyIncidentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPagerDutyIncidentConfiguration, Members: &mPagerDutyIncidentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePagerDutyIncidentConfiguration})
-var sPagerDutyIncidentConfiguration_serviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePagerDutyIncidentConfiguration_serviceId})
-var sPagerDutyIncidentDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPagerDutyIncidentDetail, Members: &mPagerDutyIncidentDetail, Type: smithy.ShapeTypeStructure, Ext: &ePagerDutyIncidentDetail})
-var sPagerDutyIncidentDetail_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePagerDutyIncidentDetail_id})
-var sPagerDutyIncidentDetail_autoResolve = smithy.NewStaticSchema(smithy.StaticSchema{Member: "autoResolve", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePagerDutyIncidentDetail_autoResolve})
-var sPagerDutyIncidentDetail_secretId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePagerDutyIncidentDetail_secretId})
-var s_Policy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Policy, Type: smithy.ShapeTypeString, Ext: &e_Policy})
-var s_PolicyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &e_PolicyId})
-var s_RawData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RawData, Type: smithy.ShapeTypeString, Ext: &e_RawData})
-var sRegionInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionInfo, Members: &mRegionInfo, Type: smithy.ShapeTypeStructure, Ext: &eRegionInfo})
-var sRegionInfo_sseKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sseKmsKeyId", ID: &i_SseKmsKey, Type: smithy.ShapeTypeString, Ext: &eRegionInfo_sseKmsKeyId})
-var sRegionInfo_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_RegionStatus, Type: smithy.ShapeTypeString, Ext: &eRegionInfo_status})
-var sRegionInfo_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegionInfo_statusMessage})
-var sRegionInfo_statusUpdateDateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusUpdateDateTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRegionInfo_statusUpdateDateTime})
-var s_RegionInfoMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionInfoMap, Members: &m_RegionInfoMap, Type: smithy.ShapeTypeMap, Ext: &e_RegionInfoMap})
-var s_RegionInfoMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &e_RegionInfoMap_key})
-var s_RegionInfoMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iRegionInfo, Members: &mRegionInfo, Type: smithy.ShapeTypeStructure, Ext: &e_RegionInfoMap_value})
-var s_RegionMapInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionMapInput, Members: &m_RegionMapInput, Type: smithy.ShapeTypeMap, Ext: &e_RegionMapInput})
-var s_RegionMapInput_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &e_RegionMapInput_key})
-var s_RegionMapInput_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iRegionMapInputValue, Members: &mRegionMapInputValue, Type: smithy.ShapeTypeStructure, Ext: &e_RegionMapInput_value})
-var sRegionMapInputValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegionMapInputValue, Members: &mRegionMapInputValue, Type: smithy.ShapeTypeStructure, Ext: &eRegionMapInputValue})
-var sRegionMapInputValue_sseKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sseKmsKeyId", ID: &i_SseKmsKey, Type: smithy.ShapeTypeString, Ext: &eRegionMapInputValue_sseKmsKeyId})
-var s_RegionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionName, Type: smithy.ShapeTypeString, Ext: &e_RegionName})
-var s_RegionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionStatus, Type: smithy.ShapeTypeString, Ext: &e_RegionStatus})
-var sRelatedItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelatedItem, Members: &mRelatedItem, Type: smithy.ShapeTypeStructure, Ext: &eRelatedItem})
-var sRelatedItem_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &iItemIdentifier, Members: &mItemIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eRelatedItem_identifier})
-var sRelatedItem_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRelatedItem_title})
-var sRelatedItem_generatedId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "generatedId", ID: &i_GeneratedId, Type: smithy.ShapeTypeString, Ext: &eRelatedItem_generatedId})
-var s_RelatedItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelatedItemList, Members: &m_RelatedItemList, Type: smithy.ShapeTypeList, Ext: &e_RelatedItemList})
-var s_RelatedItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRelatedItem, Members: &mRelatedItem, Type: smithy.ShapeTypeStructure, Ext: &e_RelatedItemList_member})
-var sRelatedItemsUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelatedItemsUpdate, Members: &mRelatedItemsUpdate, Type: smithy.ShapeTypeUnion, Ext: &eRelatedItemsUpdate})
-var sRelatedItemsUpdate_itemToAdd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "itemToAdd", ID: &iRelatedItem, Members: &mRelatedItem, Type: smithy.ShapeTypeStructure, Ext: &eRelatedItemsUpdate_itemToAdd})
-var sRelatedItemsUpdate_itemToRemove = smithy.NewStaticSchema(smithy.StaticSchema{Member: "itemToRemove", ID: &iItemIdentifier, Members: &mItemIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eRelatedItemsUpdate_itemToRemove})
-var sReplicationSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationSet, Members: &mReplicationSet, Type: smithy.ShapeTypeStructure, Ext: &eReplicationSet})
-var sReplicationSet_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eReplicationSet_arn})
-var sReplicationSet_regionMap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regionMap", ID: &i_RegionInfoMap, Members: &m_RegionInfoMap, Type: smithy.ShapeTypeMap, Ext: &eReplicationSet_regionMap})
-var sReplicationSet_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ReplicationSetStatus, Type: smithy.ShapeTypeString, Ext: &eReplicationSet_status})
-var sReplicationSet_deletionProtected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtected", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eReplicationSet_deletionProtected})
-var sReplicationSet_createdTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eReplicationSet_createdTime})
-var sReplicationSet_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eReplicationSet_createdBy})
-var sReplicationSet_lastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eReplicationSet_lastModifiedTime})
-var sReplicationSet_lastModifiedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedBy", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eReplicationSet_lastModifiedBy})
-var s_ReplicationSetArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationSetArnList, Members: &m_ReplicationSetArnList, Type: smithy.ShapeTypeList, Ext: &e_ReplicationSetArnList})
-var s_ReplicationSetArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_ReplicationSetArnList_member})
-var s_ReplicationSetStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationSetStatus, Type: smithy.ShapeTypeString, Ext: &e_ReplicationSetStatus})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceIdentifier})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourcePolicy, Members: &mResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &eResourcePolicy})
-var sResourcePolicy_policyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDocument", ID: &i_Policy, Type: smithy.ShapeTypeString, Ext: &eResourcePolicy_policyDocument})
-var sResourcePolicy_policyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eResourcePolicy_policyId})
-var sResourcePolicy_ramResourceShareRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ramResourceShareRegion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourcePolicy_ramResourceShareRegion})
-var s_ResourcePolicyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcePolicyList, Members: &m_ResourcePolicyList, Type: smithy.ShapeTypeList, Ext: &e_ResourcePolicyList})
-var s_ResourcePolicyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourcePolicy, Members: &mResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &e_ResourcePolicyList_member})
-var s_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceType})
-var s_ResponsePlanDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponsePlanDisplayName, Type: smithy.ShapeTypeString, Ext: &e_ResponsePlanDisplayName})
-var s_ResponsePlanName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponsePlanName, Type: smithy.ShapeTypeString, Ext: &e_ResponsePlanName})
-var sResponsePlanSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponsePlanSummary, Members: &mResponsePlanSummary, Type: smithy.ShapeTypeStructure, Ext: &eResponsePlanSummary})
-var sResponsePlanSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eResponsePlanSummary_arn})
-var sResponsePlanSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResponsePlanName, Type: smithy.ShapeTypeString, Ext: &eResponsePlanSummary_name})
-var sResponsePlanSummary_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ResponsePlanDisplayName, Type: smithy.ShapeTypeString, Ext: &eResponsePlanSummary_displayName})
-var s_ResponsePlanSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponsePlanSummaryList, Members: &m_ResponsePlanSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ResponsePlanSummaryList})
-var s_ResponsePlanSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResponsePlanSummary, Members: &mResponsePlanSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ResponsePlanSummaryList_member})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var s_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &e_ServiceCode})
-var s_ServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &e_ServicePrincipal})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceIdentifier})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var s_SnsArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SnsArn, Type: smithy.ShapeTypeString, Ext: &e_SnsArn})
-var s_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SortOrder, Type: smithy.ShapeTypeString, Ext: &e_SortOrder})
-var s_SseKmsKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SseKmsKey, Type: smithy.ShapeTypeString, Ext: &e_SseKmsKey})
-var sSsmAutomation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSsmAutomation, Members: &mSsmAutomation, Type: smithy.ShapeTypeStructure, Ext: &eSsmAutomation})
-var sSsmAutomation_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eSsmAutomation_roleArn})
-var sSsmAutomation_documentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documentName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSsmAutomation_documentName})
-var sSsmAutomation_documentVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documentVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSsmAutomation_documentVersion})
-var sSsmAutomation_targetAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetAccount", ID: &i_SsmTargetAccount, Type: smithy.ShapeTypeString, Ext: &eSsmAutomation_targetAccount})
-var sSsmAutomation_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_SsmParameters, Members: &m_SsmParameters, Type: smithy.ShapeTypeMap, Ext: &eSsmAutomation_parameters})
-var sSsmAutomation_dynamicParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dynamicParameters", ID: &i_DynamicSsmParameters, Members: &m_DynamicSsmParameters, Type: smithy.ShapeTypeMap, Ext: &eSsmAutomation_dynamicParameters})
-var s_SsmContactsArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SsmContactsArn, Type: smithy.ShapeTypeString, Ext: &e_SsmContactsArn})
-var s_SsmParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SsmParameters, Members: &m_SsmParameters, Type: smithy.ShapeTypeMap, Ext: &e_SsmParameters})
-var s_SsmParameters_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SsmParameters_key})
-var s_SsmParameters_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_SsmParameterValues, Members: &m_SsmParameterValues, Type: smithy.ShapeTypeList, Ext: &e_SsmParameters_value})
-var s_SsmParameterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SsmParameterValues, Members: &m_SsmParameterValues, Type: smithy.ShapeTypeList, Ext: &e_SsmParameterValues})
-var s_SsmParameterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SsmParameterValues_member})
-var s_SsmTargetAccount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SsmTargetAccount, Type: smithy.ShapeTypeString, Ext: &e_SsmTargetAccount})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagMapUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMapUpdate, Members: &m_TagMapUpdate, Type: smithy.ShapeTypeMap, Ext: &e_TagMapUpdate})
-var s_TagMapUpdate_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMapUpdate_key})
-var s_TagMapUpdate_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMapUpdate_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &i_ServiceCode, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sTimelineEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimelineEvent, Members: &mTimelineEvent, Type: smithy.ShapeTypeStructure, Ext: &eTimelineEvent})
-var sTimelineEvent_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTimelineEvent_incidentRecordArn})
-var sTimelineEvent_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eTimelineEvent_eventId})
-var sTimelineEvent_eventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimelineEvent_eventTime})
-var sTimelineEvent_eventUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventUpdatedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimelineEvent_eventUpdatedTime})
-var sTimelineEvent_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_TimelineEventType, Type: smithy.ShapeTypeString, Ext: &eTimelineEvent_eventType})
-var sTimelineEvent_eventData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventData", ID: &i_EventData, Type: smithy.ShapeTypeString, Ext: &eTimelineEvent_eventData})
-var sTimelineEvent_eventReferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventReferences", ID: &i_EventReferenceList, Members: &m_EventReferenceList, Type: smithy.ShapeTypeList, Ext: &eTimelineEvent_eventReferences})
-var s_TimelineEventSort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimelineEventSort, Type: smithy.ShapeTypeString, Ext: &e_TimelineEventSort})
-var s_TimelineEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimelineEventType, Type: smithy.ShapeTypeString, Ext: &e_TimelineEventType})
-var sTriggerDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTriggerDetails, Members: &mTriggerDetails, Type: smithy.ShapeTypeStructure, Ext: &eTriggerDetails})
-var sTriggerDetails_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &i_IncidentSource, Type: smithy.ShapeTypeString, Ext: &eTriggerDetails_source})
-var sTriggerDetails_triggerArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "triggerArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTriggerDetails_triggerArn})
-var sTriggerDetails_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTriggerDetails_timestamp})
-var sTriggerDetails_rawData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rawData", ID: &i_RawData, Type: smithy.ShapeTypeString, Ext: &eTriggerDetails_rawData})
-var s_UpdateActionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateActionList, Members: &m_UpdateActionList, Type: smithy.ShapeTypeList, Ext: &e_UpdateActionList})
-var s_UpdateActionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdateReplicationSetAction, Members: &mUpdateReplicationSetAction, Type: smithy.ShapeTypeUnion, Ext: &e_UpdateActionList_member})
-var sUpdateReplicationSetAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReplicationSetAction, Members: &mUpdateReplicationSetAction, Type: smithy.ShapeTypeUnion, Ext: &eUpdateReplicationSetAction})
-var sUpdateReplicationSetAction_addRegionAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addRegionAction", ID: &iAddRegionAction, Members: &mAddRegionAction, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReplicationSetAction_addRegionAction})
-var sUpdateReplicationSetAction_deleteRegionAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deleteRegionAction", ID: &iDeleteRegionAction, Members: &mDeleteRegionAction, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReplicationSetAction_deleteRegionAction})
-var s_Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &e_Url})
-var s_UUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_UUID})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_VariableType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VariableType, Type: smithy.ShapeTypeString, Ext: &e_VariableType})
-var sBatchGetIncidentFindingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetIncidentFindingsInput, Members: &mBatchGetIncidentFindingsInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetIncidentFindingsInput})
-var sBatchGetIncidentFindingsInput_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchGetIncidentFindingsInput_incidentRecordArn})
-var sBatchGetIncidentFindingsInput_findingIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingIds", ID: &i_FindingIdList, Members: &m_FindingIdList, Type: smithy.ShapeTypeList, Ext: &eBatchGetIncidentFindingsInput_findingIds})
-var sBatchGetIncidentFindingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetIncidentFindingsOutput, Members: &mBatchGetIncidentFindingsOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetIncidentFindingsOutput})
-var sBatchGetIncidentFindingsOutput_findings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findings", ID: &i_FindingList, Members: &m_FindingList, Type: smithy.ShapeTypeList, Ext: &eBatchGetIncidentFindingsOutput_findings})
-var sBatchGetIncidentFindingsOutput_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_BatchGetIncidentFindingsErrorList, Members: &m_BatchGetIncidentFindingsErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchGetIncidentFindingsOutput_errors})
-var sCreateReplicationSetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateReplicationSetInput, Members: &mCreateReplicationSetInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateReplicationSetInput})
-var sCreateReplicationSetInput_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionMapInput, Members: &m_RegionMapInput, Type: smithy.ShapeTypeMap, Ext: &eCreateReplicationSetInput_regions})
-var sCreateReplicationSetInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateReplicationSetInput_clientToken})
-var sCreateReplicationSetInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateReplicationSetInput_tags})
-var sCreateReplicationSetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateReplicationSetOutput, Members: &mCreateReplicationSetOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateReplicationSetOutput})
-var sCreateReplicationSetOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateReplicationSetOutput_arn})
-var sCreateResponsePlanInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResponsePlanInput, Members: &mCreateResponsePlanInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateResponsePlanInput})
-var sCreateResponsePlanInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateResponsePlanInput_clientToken})
-var sCreateResponsePlanInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResponsePlanName, Type: smithy.ShapeTypeString, Ext: &eCreateResponsePlanInput_name})
-var sCreateResponsePlanInput_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ResponsePlanDisplayName, Type: smithy.ShapeTypeString, Ext: &eCreateResponsePlanInput_displayName})
-var sCreateResponsePlanInput_incidentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentTemplate", ID: &iIncidentTemplate, Members: &mIncidentTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCreateResponsePlanInput_incidentTemplate})
-var sCreateResponsePlanInput_chatChannel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chatChannel", ID: &iChatChannel, Members: &mChatChannel, Type: smithy.ShapeTypeUnion, Ext: &eCreateResponsePlanInput_chatChannel})
-var sCreateResponsePlanInput_engagements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engagements", ID: &i_EngagementSet, Members: &m_EngagementSet, Type: smithy.ShapeTypeList, Ext: &eCreateResponsePlanInput_engagements})
-var sCreateResponsePlanInput_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &eCreateResponsePlanInput_actions})
-var sCreateResponsePlanInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateResponsePlanInput_tags})
-var sCreateResponsePlanInput_integrations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "integrations", ID: &i_Integrations, Members: &m_Integrations, Type: smithy.ShapeTypeList, Ext: &eCreateResponsePlanInput_integrations})
-var sCreateResponsePlanOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResponsePlanOutput, Members: &mCreateResponsePlanOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateResponsePlanOutput})
-var sCreateResponsePlanOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateResponsePlanOutput_arn})
-var sCreateTimelineEventInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTimelineEventInput, Members: &mCreateTimelineEventInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTimelineEventInput})
-var sCreateTimelineEventInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateTimelineEventInput_clientToken})
-var sCreateTimelineEventInput_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateTimelineEventInput_incidentRecordArn})
-var sCreateTimelineEventInput_eventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateTimelineEventInput_eventTime})
-var sCreateTimelineEventInput_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_TimelineEventType, Type: smithy.ShapeTypeString, Ext: &eCreateTimelineEventInput_eventType})
-var sCreateTimelineEventInput_eventData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventData", ID: &i_EventData, Type: smithy.ShapeTypeString, Ext: &eCreateTimelineEventInput_eventData})
-var sCreateTimelineEventInput_eventReferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventReferences", ID: &i_EventReferenceList, Members: &m_EventReferenceList, Type: smithy.ShapeTypeList, Ext: &eCreateTimelineEventInput_eventReferences})
-var sCreateTimelineEventOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTimelineEventOutput, Members: &mCreateTimelineEventOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTimelineEventOutput})
-var sCreateTimelineEventOutput_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateTimelineEventOutput_incidentRecordArn})
-var sCreateTimelineEventOutput_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateTimelineEventOutput_eventId})
-var sDeleteIncidentRecordInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIncidentRecordInput, Members: &mDeleteIncidentRecordInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIncidentRecordInput})
-var sDeleteIncidentRecordInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteIncidentRecordInput_arn})
-var sDeleteIncidentRecordOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIncidentRecordOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIncidentRecordOutput})
-var sDeleteReplicationSetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReplicationSetInput, Members: &mDeleteReplicationSetInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReplicationSetInput})
-var sDeleteReplicationSetInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eDeleteReplicationSetInput_arn})
-var sDeleteReplicationSetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteReplicationSetOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteReplicationSetOutput})
-var sDeleteResourcePolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyInput, Members: &mDeleteResourcePolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyInput})
-var sDeleteResourcePolicyInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyInput_resourceArn})
-var sDeleteResourcePolicyInput_policyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyInput_policyId})
-var sDeleteResourcePolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyOutput})
-var sDeleteResponsePlanInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResponsePlanInput, Members: &mDeleteResponsePlanInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResponsePlanInput})
-var sDeleteResponsePlanInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteResponsePlanInput_arn})
-var sDeleteResponsePlanOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResponsePlanOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResponsePlanOutput})
-var sDeleteTimelineEventInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTimelineEventInput, Members: &mDeleteTimelineEventInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTimelineEventInput})
-var sDeleteTimelineEventInput_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeleteTimelineEventInput_incidentRecordArn})
-var sDeleteTimelineEventInput_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDeleteTimelineEventInput_eventId})
-var sDeleteTimelineEventOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTimelineEventOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTimelineEventOutput})
-var sGetIncidentRecordInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIncidentRecordInput, Members: &mGetIncidentRecordInput, Type: smithy.ShapeTypeStructure, Ext: &eGetIncidentRecordInput})
-var sGetIncidentRecordInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetIncidentRecordInput_arn})
-var sGetIncidentRecordOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIncidentRecordOutput, Members: &mGetIncidentRecordOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetIncidentRecordOutput})
-var sGetIncidentRecordOutput_incidentRecord = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecord", ID: &iIncidentRecord, Members: &mIncidentRecord, Type: smithy.ShapeTypeStructure, Ext: &eGetIncidentRecordOutput_incidentRecord})
-var sGetReplicationSetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReplicationSetInput, Members: &mGetReplicationSetInput, Type: smithy.ShapeTypeStructure, Ext: &eGetReplicationSetInput})
-var sGetReplicationSetInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetReplicationSetInput_arn})
-var sGetReplicationSetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetReplicationSetOutput, Members: &mGetReplicationSetOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetReplicationSetOutput})
-var sGetReplicationSetOutput_replicationSet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationSet", ID: &iReplicationSet, Members: &mReplicationSet, Type: smithy.ShapeTypeStructure, Ext: &eGetReplicationSetOutput_replicationSet})
-var sGetResourcePoliciesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePoliciesInput, Members: &mGetResourcePoliciesInput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePoliciesInput})
-var sGetResourcePoliciesInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetResourcePoliciesInput_resourceArn})
-var sGetResourcePoliciesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetResourcePoliciesInput_maxResults})
-var sGetResourcePoliciesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetResourcePoliciesInput_nextToken})
-var sGetResourcePoliciesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePoliciesOutput, Members: &mGetResourcePoliciesOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePoliciesOutput})
-var sGetResourcePoliciesOutput_resourcePolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcePolicies", ID: &i_ResourcePolicyList, Members: &m_ResourcePolicyList, Type: smithy.ShapeTypeList, Ext: &eGetResourcePoliciesOutput_resourcePolicies})
-var sGetResourcePoliciesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetResourcePoliciesOutput_nextToken})
-var sGetResponsePlanInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResponsePlanInput, Members: &mGetResponsePlanInput, Type: smithy.ShapeTypeStructure, Ext: &eGetResponsePlanInput})
-var sGetResponsePlanInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eGetResponsePlanInput_arn})
-var sGetResponsePlanOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResponsePlanOutput, Members: &mGetResponsePlanOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetResponsePlanOutput})
-var sGetResponsePlanOutput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetResponsePlanOutput_arn})
-var sGetResponsePlanOutput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResponsePlanName, Type: smithy.ShapeTypeString, Ext: &eGetResponsePlanOutput_name})
-var sGetResponsePlanOutput_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ResponsePlanDisplayName, Type: smithy.ShapeTypeString, Ext: &eGetResponsePlanOutput_displayName})
-var sGetResponsePlanOutput_incidentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentTemplate", ID: &iIncidentTemplate, Members: &mIncidentTemplate, Type: smithy.ShapeTypeStructure, Ext: &eGetResponsePlanOutput_incidentTemplate})
-var sGetResponsePlanOutput_chatChannel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chatChannel", ID: &iChatChannel, Members: &mChatChannel, Type: smithy.ShapeTypeUnion, Ext: &eGetResponsePlanOutput_chatChannel})
-var sGetResponsePlanOutput_engagements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engagements", ID: &i_EngagementSet, Members: &m_EngagementSet, Type: smithy.ShapeTypeList, Ext: &eGetResponsePlanOutput_engagements})
-var sGetResponsePlanOutput_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &eGetResponsePlanOutput_actions})
-var sGetResponsePlanOutput_integrations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "integrations", ID: &i_Integrations, Members: &m_Integrations, Type: smithy.ShapeTypeList, Ext: &eGetResponsePlanOutput_integrations})
-var sGetTimelineEventInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTimelineEventInput, Members: &mGetTimelineEventInput, Type: smithy.ShapeTypeStructure, Ext: &eGetTimelineEventInput})
-var sGetTimelineEventInput_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eGetTimelineEventInput_incidentRecordArn})
-var sGetTimelineEventInput_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_UUID, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eGetTimelineEventInput_eventId})
-var sGetTimelineEventOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTimelineEventOutput, Members: &mGetTimelineEventOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetTimelineEventOutput})
-var sGetTimelineEventOutput_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &iTimelineEvent, Members: &mTimelineEvent, Type: smithy.ShapeTypeStructure, Ext: &eGetTimelineEventOutput_event})
-var sListIncidentFindingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIncidentFindingsInput, Members: &mListIncidentFindingsInput, Type: smithy.ShapeTypeStructure, Ext: &eListIncidentFindingsInput})
-var sListIncidentFindingsInput_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListIncidentFindingsInput_incidentRecordArn})
-var sListIncidentFindingsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListIncidentFindingsInput_maxResults})
-var sListIncidentFindingsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIncidentFindingsInput_nextToken})
-var sListIncidentFindingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIncidentFindingsOutput, Members: &mListIncidentFindingsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListIncidentFindingsOutput})
-var sListIncidentFindingsOutput_findings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findings", ID: &i_FindingSummaryList, Members: &m_FindingSummaryList, Type: smithy.ShapeTypeList, Ext: &eListIncidentFindingsOutput_findings})
-var sListIncidentFindingsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIncidentFindingsOutput_nextToken})
-var sListIncidentRecordsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIncidentRecordsInput, Members: &mListIncidentRecordsInput, Type: smithy.ShapeTypeStructure, Ext: &eListIncidentRecordsInput})
-var sListIncidentRecordsInput_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eListIncidentRecordsInput_filters})
-var sListIncidentRecordsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListIncidentRecordsInput_maxResults})
-var sListIncidentRecordsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIncidentRecordsInput_nextToken})
-var sListIncidentRecordsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIncidentRecordsOutput, Members: &mListIncidentRecordsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListIncidentRecordsOutput})
-var sListIncidentRecordsOutput_incidentRecordSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordSummaries", ID: &i_IncidentRecordSummaryList, Members: &m_IncidentRecordSummaryList, Type: smithy.ShapeTypeList, Ext: &eListIncidentRecordsOutput_incidentRecordSummaries})
-var sListIncidentRecordsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListIncidentRecordsOutput_nextToken})
-var sListRelatedItemsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRelatedItemsInput, Members: &mListRelatedItemsInput, Type: smithy.ShapeTypeStructure, Ext: &eListRelatedItemsInput})
-var sListRelatedItemsInput_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListRelatedItemsInput_incidentRecordArn})
-var sListRelatedItemsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRelatedItemsInput_maxResults})
-var sListRelatedItemsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRelatedItemsInput_nextToken})
-var sListRelatedItemsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRelatedItemsOutput, Members: &mListRelatedItemsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListRelatedItemsOutput})
-var sListRelatedItemsOutput_relatedItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedItems", ID: &i_RelatedItemList, Members: &m_RelatedItemList, Type: smithy.ShapeTypeList, Ext: &eListRelatedItemsOutput_relatedItems})
-var sListRelatedItemsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRelatedItemsOutput_nextToken})
-var sListReplicationSetsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReplicationSetsInput, Members: &mListReplicationSetsInput, Type: smithy.ShapeTypeStructure, Ext: &eListReplicationSetsInput})
-var sListReplicationSetsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListReplicationSetsInput_maxResults})
-var sListReplicationSetsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListReplicationSetsInput_nextToken})
-var sListReplicationSetsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReplicationSetsOutput, Members: &mListReplicationSetsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListReplicationSetsOutput})
-var sListReplicationSetsOutput_replicationSetArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "replicationSetArns", ID: &i_ReplicationSetArnList, Members: &m_ReplicationSetArnList, Type: smithy.ShapeTypeList, Ext: &eListReplicationSetsOutput_replicationSetArns})
-var sListReplicationSetsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListReplicationSetsOutput_nextToken})
-var sListResponsePlansInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResponsePlansInput, Members: &mListResponsePlansInput, Type: smithy.ShapeTypeStructure, Ext: &eListResponsePlansInput})
-var sListResponsePlansInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListResponsePlansInput_maxResults})
-var sListResponsePlansInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListResponsePlansInput_nextToken})
-var sListResponsePlansOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResponsePlansOutput, Members: &mListResponsePlansOutput, Type: smithy.ShapeTypeStructure, Ext: &eListResponsePlansOutput})
-var sListResponsePlansOutput_responsePlanSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responsePlanSummaries", ID: &i_ResponsePlanSummaryList, Members: &m_ResponsePlanSummaryList, Type: smithy.ShapeTypeList, Ext: &eListResponsePlansOutput_responsePlanSummaries})
-var sListResponsePlansOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListResponsePlansOutput_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sListTimelineEventsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTimelineEventsInput, Members: &mListTimelineEventsInput, Type: smithy.ShapeTypeStructure, Ext: &eListTimelineEventsInput})
-var sListTimelineEventsInput_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListTimelineEventsInput_incidentRecordArn})
-var sListTimelineEventsInput_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eListTimelineEventsInput_filters})
-var sListTimelineEventsInput_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &i_TimelineEventSort, Type: smithy.ShapeTypeString, Ext: &eListTimelineEventsInput_sortBy})
-var sListTimelineEventsInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &i_SortOrder, Type: smithy.ShapeTypeString, Ext: &eListTimelineEventsInput_sortOrder})
-var sListTimelineEventsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListTimelineEventsInput_maxResults})
-var sListTimelineEventsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTimelineEventsInput_nextToken})
-var sListTimelineEventsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTimelineEventsOutput, Members: &mListTimelineEventsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTimelineEventsOutput})
-var sListTimelineEventsOutput_eventSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventSummaries", ID: &i_EventSummaryList, Members: &m_EventSummaryList, Type: smithy.ShapeTypeList, Ext: &eListTimelineEventsOutput_eventSummaries})
-var sListTimelineEventsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTimelineEventsOutput_nextToken})
-var sPutResourcePolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyInput, Members: &mPutResourcePolicyInput, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyInput})
-var sPutResourcePolicyInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyInput_resourceArn})
-var sPutResourcePolicyInput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &i_Policy, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyInput_policy})
-var sPutResourcePolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyOutput, Members: &mPutResourcePolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyOutput})
-var sPutResourcePolicyOutput_policyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyId", ID: &i_PolicyId, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyOutput_policyId})
-var sStartIncidentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartIncidentInput, Members: &mStartIncidentInput, Type: smithy.ShapeTypeStructure, Ext: &eStartIncidentInput})
-var sStartIncidentInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartIncidentInput_clientToken})
-var sStartIncidentInput_responsePlanArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responsePlanArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStartIncidentInput_responsePlanArn})
-var sStartIncidentInput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_IncidentTitle, Type: smithy.ShapeTypeString, Ext: &eStartIncidentInput_title})
-var sStartIncidentInput_impact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "impact", ID: &i_Impact, Type: smithy.ShapeTypeInteger, Ext: &eStartIncidentInput_impact})
-var sStartIncidentInput_triggerDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "triggerDetails", ID: &iTriggerDetails, Members: &mTriggerDetails, Type: smithy.ShapeTypeStructure, Ext: &eStartIncidentInput_triggerDetails})
-var sStartIncidentInput_relatedItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedItems", ID: &i_RelatedItemList, Members: &m_RelatedItemList, Type: smithy.ShapeTypeList, Ext: &eStartIncidentInput_relatedItems})
-var sStartIncidentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartIncidentOutput, Members: &mStartIncidentOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartIncidentOutput})
-var sStartIncidentOutput_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eStartIncidentOutput_incidentRecordArn})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t43, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateDeletionProtectionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDeletionProtectionInput, Members: &mUpdateDeletionProtectionInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDeletionProtectionInput})
-var sUpdateDeletionProtectionInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateDeletionProtectionInput_arn})
-var sUpdateDeletionProtectionInput_deletionProtected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletionProtected", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateDeletionProtectionInput_deletionProtected})
-var sUpdateDeletionProtectionInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateDeletionProtectionInput_clientToken})
-var sUpdateDeletionProtectionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDeletionProtectionOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDeletionProtectionOutput})
-var sUpdateIncidentRecordInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIncidentRecordInput, Members: &mUpdateIncidentRecordInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIncidentRecordInput})
-var sUpdateIncidentRecordInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateIncidentRecordInput_clientToken})
-var sUpdateIncidentRecordInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateIncidentRecordInput_arn})
-var sUpdateIncidentRecordInput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_IncidentTitle, Type: smithy.ShapeTypeString, Ext: &eUpdateIncidentRecordInput_title})
-var sUpdateIncidentRecordInput_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &i_IncidentSummary, Type: smithy.ShapeTypeString, Ext: &eUpdateIncidentRecordInput_summary})
-var sUpdateIncidentRecordInput_impact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "impact", ID: &i_Impact, Type: smithy.ShapeTypeInteger, Ext: &eUpdateIncidentRecordInput_impact})
-var sUpdateIncidentRecordInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_IncidentRecordStatus, Type: smithy.ShapeTypeString, Ext: &eUpdateIncidentRecordInput_status})
-var sUpdateIncidentRecordInput_chatChannel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chatChannel", ID: &iChatChannel, Members: &mChatChannel, Type: smithy.ShapeTypeUnion, Ext: &eUpdateIncidentRecordInput_chatChannel})
-var sUpdateIncidentRecordInput_notificationTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationTargets", ID: &i_NotificationTargetSet, Members: &m_NotificationTargetSet, Type: smithy.ShapeTypeList, Ext: &eUpdateIncidentRecordInput_notificationTargets})
-var sUpdateIncidentRecordOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateIncidentRecordOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateIncidentRecordOutput})
-var sUpdateRelatedItemsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRelatedItemsInput, Members: &mUpdateRelatedItemsInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRelatedItemsInput})
-var sUpdateRelatedItemsInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateRelatedItemsInput_clientToken})
-var sUpdateRelatedItemsInput_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateRelatedItemsInput_incidentRecordArn})
-var sUpdateRelatedItemsInput_relatedItemsUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relatedItemsUpdate", ID: &iRelatedItemsUpdate, Members: &mRelatedItemsUpdate, Type: smithy.ShapeTypeUnion, Ext: &eUpdateRelatedItemsInput_relatedItemsUpdate})
-var sUpdateRelatedItemsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRelatedItemsOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRelatedItemsOutput})
-var sUpdateReplicationSetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReplicationSetInput, Members: &mUpdateReplicationSetInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReplicationSetInput})
-var sUpdateReplicationSetInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationSetInput_arn})
-var sUpdateReplicationSetInput_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_UpdateActionList, Members: &m_UpdateActionList, Type: smithy.ShapeTypeList, Ext: &eUpdateReplicationSetInput_actions})
-var sUpdateReplicationSetInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateReplicationSetInput_clientToken})
-var sUpdateReplicationSetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateReplicationSetOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateReplicationSetOutput})
-var sUpdateResponsePlanInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResponsePlanInput, Members: &mUpdateResponsePlanInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResponsePlanInput})
-var sUpdateResponsePlanInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateResponsePlanInput_clientToken})
-var sUpdateResponsePlanInput_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateResponsePlanInput_arn})
-var sUpdateResponsePlanInput_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_ResponsePlanDisplayName, Type: smithy.ShapeTypeString, Ext: &eUpdateResponsePlanInput_displayName})
-var sUpdateResponsePlanInput_incidentTemplateTitle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentTemplateTitle", ID: &i_IncidentTitle, Type: smithy.ShapeTypeString, Ext: &eUpdateResponsePlanInput_incidentTemplateTitle})
-var sUpdateResponsePlanInput_incidentTemplateImpact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentTemplateImpact", ID: &i_Impact, Type: smithy.ShapeTypeInteger, Ext: &eUpdateResponsePlanInput_incidentTemplateImpact})
-var sUpdateResponsePlanInput_incidentTemplateSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentTemplateSummary", ID: &i_IncidentSummary, Type: smithy.ShapeTypeString, Ext: &eUpdateResponsePlanInput_incidentTemplateSummary})
-var sUpdateResponsePlanInput_incidentTemplateDedupeString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentTemplateDedupeString", ID: &i_DedupeString, Type: smithy.ShapeTypeString, Ext: &eUpdateResponsePlanInput_incidentTemplateDedupeString})
-var sUpdateResponsePlanInput_incidentTemplateNotificationTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentTemplateNotificationTargets", ID: &i_NotificationTargetSet, Members: &m_NotificationTargetSet, Type: smithy.ShapeTypeList, Ext: &eUpdateResponsePlanInput_incidentTemplateNotificationTargets})
-var sUpdateResponsePlanInput_chatChannel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chatChannel", ID: &iChatChannel, Members: &mChatChannel, Type: smithy.ShapeTypeUnion, Ext: &eUpdateResponsePlanInput_chatChannel})
-var sUpdateResponsePlanInput_engagements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "engagements", ID: &i_EngagementSet, Members: &m_EngagementSet, Type: smithy.ShapeTypeList, Ext: &eUpdateResponsePlanInput_engagements})
-var sUpdateResponsePlanInput_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_ActionsList, Members: &m_ActionsList, Type: smithy.ShapeTypeList, Ext: &eUpdateResponsePlanInput_actions})
-var sUpdateResponsePlanInput_incidentTemplateTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentTemplateTags", ID: &i_TagMapUpdate, Members: &m_TagMapUpdate, Type: smithy.ShapeTypeMap, Ext: &eUpdateResponsePlanInput_incidentTemplateTags})
-var sUpdateResponsePlanInput_integrations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "integrations", ID: &i_Integrations, Members: &m_Integrations, Type: smithy.ShapeTypeList, Ext: &eUpdateResponsePlanInput_integrations})
-var sUpdateResponsePlanOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResponsePlanOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResponsePlanOutput})
-var sUpdateTimelineEventInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTimelineEventInput, Members: &mUpdateTimelineEventInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTimelineEventInput})
-var sUpdateTimelineEventInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateTimelineEventInput_clientToken})
-var sUpdateTimelineEventInput_incidentRecordArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "incidentRecordArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateTimelineEventInput_incidentRecordArn})
-var sUpdateTimelineEventInput_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateTimelineEventInput_eventId})
-var sUpdateTimelineEventInput_eventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateTimelineEventInput_eventTime})
-var sUpdateTimelineEventInput_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_TimelineEventType, Type: smithy.ShapeTypeString, Ext: &eUpdateTimelineEventInput_eventType})
-var sUpdateTimelineEventInput_eventData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventData", ID: &i_EventData, Type: smithy.ShapeTypeString, Ext: &eUpdateTimelineEventInput_eventData})
-var sUpdateTimelineEventInput_eventReferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventReferences", ID: &i_EventReferenceList, Members: &m_EventReferenceList, Type: smithy.ShapeTypeList, Ext: &eUpdateTimelineEventInput_eventReferences})
-var sUpdateTimelineEventOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTimelineEventOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTimelineEventOutput})
-
-var BatchGetIncidentFindings = &sBatchGetIncidentFindings
-
-var CreateReplicationSet = &sCreateReplicationSet
-
-var CreateResponsePlan = &sCreateResponsePlan
-
-var CreateTimelineEvent = &sCreateTimelineEvent
-
-var DeleteIncidentRecord = &sDeleteIncidentRecord
-
-var DeleteReplicationSet = &sDeleteReplicationSet
-
-var DeleteResourcePolicy = &sDeleteResourcePolicy
-
-var DeleteResponsePlan = &sDeleteResponsePlan
-
-var DeleteTimelineEvent = &sDeleteTimelineEvent
-
-var GetIncidentRecord = &sGetIncidentRecord
-
-var GetReplicationSet = &sGetReplicationSet
-
-var GetResourcePolicies = &sGetResourcePolicies
-
-var GetResponsePlan = &sGetResponsePlan
-
-var GetTimelineEvent = &sGetTimelineEvent
-
-var ListIncidentFindings = &sListIncidentFindings
-
-var ListIncidentRecords = &sListIncidentRecords
-
-var ListRelatedItems = &sListRelatedItems
-
-var ListReplicationSets = &sListReplicationSets
-
-var ListResponsePlans = &sListResponsePlans
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTimelineEvents = &sListTimelineEvents
-
-var PutResourcePolicy = &sPutResourcePolicy
-
-var StartIncident = &sStartIncident
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateDeletionProtection = &sUpdateDeletionProtection
-
-var UpdateIncidentRecord = &sUpdateIncidentRecord
-
-var UpdateRelatedItems = &sUpdateRelatedItems
-
-var UpdateReplicationSet = &sUpdateReplicationSet
-
-var UpdateResponsePlan = &sUpdateResponsePlan
-
-var UpdateTimelineEvent = &sUpdateTimelineEvent
-
-var _SSMIncidents = &s_SSMIncidents
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var Action = &sAction
-var Action_ssmAutomation = &sAction_ssmAutomation
-
-var _ActionsList = &s_ActionsList
-var _ActionsList_member = &s_ActionsList_member
-
-var AddRegionAction = &sAddRegionAction
-var AddRegionAction_regionName = &sAddRegionAction_regionName
-var AddRegionAction_sseKmsKeyId = &sAddRegionAction_sseKmsKeyId
-
-var _Arn = &s_Arn
-
-var AttributeValueList = &sAttributeValueList
-var AttributeValueList_stringValues = &sAttributeValueList_stringValues
-var AttributeValueList_integerValues = &sAttributeValueList_integerValues
-
-var AutomationExecution = &sAutomationExecution
-var AutomationExecution_ssmExecutionArn = &sAutomationExecution_ssmExecutionArn
-
-var _AutomationExecutionSet = &s_AutomationExecutionSet
-var _AutomationExecutionSet_member = &s_AutomationExecutionSet_member
-
-var BatchGetIncidentFindingsError = &sBatchGetIncidentFindingsError
-var BatchGetIncidentFindingsError_findingId = &sBatchGetIncidentFindingsError_findingId
-var BatchGetIncidentFindingsError_code = &sBatchGetIncidentFindingsError_code
-var BatchGetIncidentFindingsError_message = &sBatchGetIncidentFindingsError_message
-
-var _BatchGetIncidentFindingsErrorList = &s_BatchGetIncidentFindingsErrorList
-var _BatchGetIncidentFindingsErrorList_member = &s_BatchGetIncidentFindingsErrorList_member
-
-var _ChatbotSnsConfigurationSet = &s_ChatbotSnsConfigurationSet
-var _ChatbotSnsConfigurationSet_member = &s_ChatbotSnsConfigurationSet_member
-
-var ChatChannel = &sChatChannel
-var ChatChannel_empty = &sChatChannel_empty
-var ChatChannel_chatbotSns = &sChatChannel_chatbotSns
-
-var _ClientToken = &s_ClientToken
-
-var CloudFormationStackUpdate = &sCloudFormationStackUpdate
-var CloudFormationStackUpdate_startTime = &sCloudFormationStackUpdate_startTime
-var CloudFormationStackUpdate_endTime = &sCloudFormationStackUpdate_endTime
-var CloudFormationStackUpdate_stackArn = &sCloudFormationStackUpdate_stackArn
-
-var CodeDeployDeployment = &sCodeDeployDeployment
-var CodeDeployDeployment_startTime = &sCodeDeployDeployment_startTime
-var CodeDeployDeployment_endTime = &sCodeDeployDeployment_endTime
-var CodeDeployDeployment_deploymentGroupArn = &sCodeDeployDeployment_deploymentGroupArn
-var CodeDeployDeployment_deploymentId = &sCodeDeployDeployment_deploymentId
-
-var Condition = &sCondition
-var Condition_before = &sCondition_before
-var Condition_after = &sCondition_after
-var Condition_equals = &sCondition_equals
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceIdentifier = &sConflictException_resourceIdentifier
-var ConflictException_resourceType = &sConflictException_resourceType
-var ConflictException_retryAfter = &sConflictException_retryAfter
-
-var _DedupeString = &s_DedupeString
-
-var DeleteRegionAction = &sDeleteRegionAction
-var DeleteRegionAction_regionName = &sDeleteRegionAction_regionName
-
-var _DynamicSsmParameters = &s_DynamicSsmParameters
-var _DynamicSsmParameters_key = &s_DynamicSsmParameters_key
-var _DynamicSsmParameters_value = &s_DynamicSsmParameters_value
-
-var DynamicSsmParameterValue = &sDynamicSsmParameterValue
-var DynamicSsmParameterValue_variable = &sDynamicSsmParameterValue_variable
-
-var EmptyChatChannel = &sEmptyChatChannel
-
-var _EngagementSet = &s_EngagementSet
-var _EngagementSet_member = &s_EngagementSet_member
-
-var _EventData = &s_EventData
-
-var EventReference = &sEventReference
-var EventReference_resource = &sEventReference_resource
-var EventReference_relatedItemId = &sEventReference_relatedItemId
-
-var _EventReferenceList = &s_EventReferenceList
-var _EventReferenceList_member = &s_EventReferenceList_member
-
-var EventSummary = &sEventSummary
-var EventSummary_incidentRecordArn = &sEventSummary_incidentRecordArn
-var EventSummary_eventId = &sEventSummary_eventId
-var EventSummary_eventTime = &sEventSummary_eventTime
-var EventSummary_eventUpdatedTime = &sEventSummary_eventUpdatedTime
-var EventSummary_eventType = &sEventSummary_eventType
-var EventSummary_eventReferences = &sEventSummary_eventReferences
-
-var _EventSummaryList = &s_EventSummaryList
-var _EventSummaryList_member = &s_EventSummaryList_member
-
-var _ExceptionMessage = &s_ExceptionMessage
-
-var Filter = &sFilter
-var Filter_key = &sFilter_key
-var Filter_condition = &sFilter_condition
-
-var _FilterList = &s_FilterList
-var _FilterList_member = &s_FilterList_member
-
-var Finding = &sFinding
-var Finding_id = &sFinding_id
-var Finding_creationTime = &sFinding_creationTime
-var Finding_lastModifiedTime = &sFinding_lastModifiedTime
-var Finding_details = &sFinding_details
-
-var FindingDetails = &sFindingDetails
-var FindingDetails_codeDeployDeployment = &sFindingDetails_codeDeployDeployment
-var FindingDetails_cloudFormationStackUpdate = &sFindingDetails_cloudFormationStackUpdate
-
-var _FindingId = &s_FindingId
-
-var _FindingIdList = &s_FindingIdList
-var _FindingIdList_member = &s_FindingIdList_member
-
-var _FindingList = &s_FindingList
-var _FindingList_member = &s_FindingList_member
-
-var FindingSummary = &sFindingSummary
-var FindingSummary_id = &sFindingSummary_id
-var FindingSummary_lastModifiedTime = &sFindingSummary_lastModifiedTime
-
-var _FindingSummaryList = &s_FindingSummaryList
-var _FindingSummaryList_member = &s_FindingSummaryList_member
-
-var _GeneratedId = &s_GeneratedId
-
-var _Impact = &s_Impact
-
-var IncidentRecord = &sIncidentRecord
-var IncidentRecord_arn = &sIncidentRecord_arn
-var IncidentRecord_title = &sIncidentRecord_title
-var IncidentRecord_summary = &sIncidentRecord_summary
-var IncidentRecord_status = &sIncidentRecord_status
-var IncidentRecord_impact = &sIncidentRecord_impact
-var IncidentRecord_creationTime = &sIncidentRecord_creationTime
-var IncidentRecord_resolvedTime = &sIncidentRecord_resolvedTime
-var IncidentRecord_lastModifiedTime = &sIncidentRecord_lastModifiedTime
-var IncidentRecord_lastModifiedBy = &sIncidentRecord_lastModifiedBy
-var IncidentRecord_automationExecutions = &sIncidentRecord_automationExecutions
-var IncidentRecord_incidentRecordSource = &sIncidentRecord_incidentRecordSource
-var IncidentRecord_dedupeString = &sIncidentRecord_dedupeString
-var IncidentRecord_chatChannel = &sIncidentRecord_chatChannel
-var IncidentRecord_notificationTargets = &sIncidentRecord_notificationTargets
-
-var IncidentRecordSource = &sIncidentRecordSource
-var IncidentRecordSource_createdBy = &sIncidentRecordSource_createdBy
-var IncidentRecordSource_invokedBy = &sIncidentRecordSource_invokedBy
-var IncidentRecordSource_resourceArn = &sIncidentRecordSource_resourceArn
-var IncidentRecordSource_source = &sIncidentRecordSource_source
-
-var _IncidentRecordStatus = &s_IncidentRecordStatus
-
-var IncidentRecordSummary = &sIncidentRecordSummary
-var IncidentRecordSummary_arn = &sIncidentRecordSummary_arn
-var IncidentRecordSummary_title = &sIncidentRecordSummary_title
-var IncidentRecordSummary_status = &sIncidentRecordSummary_status
-var IncidentRecordSummary_impact = &sIncidentRecordSummary_impact
-var IncidentRecordSummary_creationTime = &sIncidentRecordSummary_creationTime
-var IncidentRecordSummary_resolvedTime = &sIncidentRecordSummary_resolvedTime
-var IncidentRecordSummary_incidentRecordSource = &sIncidentRecordSummary_incidentRecordSource
-
-var _IncidentRecordSummaryList = &s_IncidentRecordSummaryList
-var _IncidentRecordSummaryList_member = &s_IncidentRecordSummaryList_member
-
-var _IncidentSource = &s_IncidentSource
-
-var _IncidentSummary = &s_IncidentSummary
-
-var IncidentTemplate = &sIncidentTemplate
-var IncidentTemplate_title = &sIncidentTemplate_title
-var IncidentTemplate_impact = &sIncidentTemplate_impact
-var IncidentTemplate_summary = &sIncidentTemplate_summary
-var IncidentTemplate_dedupeString = &sIncidentTemplate_dedupeString
-var IncidentTemplate_notificationTargets = &sIncidentTemplate_notificationTargets
-var IncidentTemplate_incidentTags = &sIncidentTemplate_incidentTags
-
-var _IncidentTitle = &s_IncidentTitle
-
-var _IntegerList = &s_IntegerList
-var _IntegerList_member = &s_IntegerList_member
-
-var Integration = &sIntegration
-var Integration_pagerDutyConfiguration = &sIntegration_pagerDutyConfiguration
-
-var _Integrations = &s_Integrations
-var _Integrations_member = &s_Integrations_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var ItemIdentifier = &sItemIdentifier
-var ItemIdentifier_value = &sItemIdentifier_value
-var ItemIdentifier_type = &sItemIdentifier_type
-
-var _ItemType = &s_ItemType
-
-var ItemValue = &sItemValue
-var ItemValue_arn = &sItemValue_arn
-var ItemValue_url = &sItemValue_url
-var ItemValue_metricDefinition = &sItemValue_metricDefinition
-var ItemValue_pagerDutyIncidentDetail = &sItemValue_pagerDutyIncidentDetail
-
-var _MaxResults = &s_MaxResults
-
-var _MetricDefinition = &s_MetricDefinition
-
-var _NextToken = &s_NextToken
-
-var NotificationTargetItem = &sNotificationTargetItem
-var NotificationTargetItem_snsTopicArn = &sNotificationTargetItem_snsTopicArn
-
-var _NotificationTargetSet = &s_NotificationTargetSet
-var _NotificationTargetSet_member = &s_NotificationTargetSet_member
-
-var PagerDutyConfiguration = &sPagerDutyConfiguration
-var PagerDutyConfiguration_name = &sPagerDutyConfiguration_name
-var PagerDutyConfiguration_secretId = &sPagerDutyConfiguration_secretId
-var PagerDutyConfiguration_pagerDutyIncidentConfiguration = &sPagerDutyConfiguration_pagerDutyIncidentConfiguration
-
-var PagerDutyIncidentConfiguration = &sPagerDutyIncidentConfiguration
-var PagerDutyIncidentConfiguration_serviceId = &sPagerDutyIncidentConfiguration_serviceId
-
-var PagerDutyIncidentDetail = &sPagerDutyIncidentDetail
-var PagerDutyIncidentDetail_id = &sPagerDutyIncidentDetail_id
-var PagerDutyIncidentDetail_autoResolve = &sPagerDutyIncidentDetail_autoResolve
-var PagerDutyIncidentDetail_secretId = &sPagerDutyIncidentDetail_secretId
-
-var _Policy = &s_Policy
-
-var _PolicyId = &s_PolicyId
-
-var _RawData = &s_RawData
-
-var RegionInfo = &sRegionInfo
-var RegionInfo_sseKmsKeyId = &sRegionInfo_sseKmsKeyId
-var RegionInfo_status = &sRegionInfo_status
-var RegionInfo_statusMessage = &sRegionInfo_statusMessage
-var RegionInfo_statusUpdateDateTime = &sRegionInfo_statusUpdateDateTime
-
-var _RegionInfoMap = &s_RegionInfoMap
-var _RegionInfoMap_key = &s_RegionInfoMap_key
-var _RegionInfoMap_value = &s_RegionInfoMap_value
-
-var _RegionMapInput = &s_RegionMapInput
-var _RegionMapInput_key = &s_RegionMapInput_key
-var _RegionMapInput_value = &s_RegionMapInput_value
-
-var RegionMapInputValue = &sRegionMapInputValue
-var RegionMapInputValue_sseKmsKeyId = &sRegionMapInputValue_sseKmsKeyId
-
-var _RegionName = &s_RegionName
-
-var _RegionStatus = &s_RegionStatus
-
-var RelatedItem = &sRelatedItem
-var RelatedItem_identifier = &sRelatedItem_identifier
-var RelatedItem_title = &sRelatedItem_title
-var RelatedItem_generatedId = &sRelatedItem_generatedId
-
-var _RelatedItemList = &s_RelatedItemList
-var _RelatedItemList_member = &s_RelatedItemList_member
-
-var RelatedItemsUpdate = &sRelatedItemsUpdate
-var RelatedItemsUpdate_itemToAdd = &sRelatedItemsUpdate_itemToAdd
-var RelatedItemsUpdate_itemToRemove = &sRelatedItemsUpdate_itemToRemove
-
-var ReplicationSet = &sReplicationSet
-var ReplicationSet_arn = &sReplicationSet_arn
-var ReplicationSet_regionMap = &sReplicationSet_regionMap
-var ReplicationSet_status = &sReplicationSet_status
-var ReplicationSet_deletionProtected = &sReplicationSet_deletionProtected
-var ReplicationSet_createdTime = &sReplicationSet_createdTime
-var ReplicationSet_createdBy = &sReplicationSet_createdBy
-var ReplicationSet_lastModifiedTime = &sReplicationSet_lastModifiedTime
-var ReplicationSet_lastModifiedBy = &sReplicationSet_lastModifiedBy
-
-var _ReplicationSetArnList = &s_ReplicationSetArnList
-var _ReplicationSetArnList_member = &s_ReplicationSetArnList_member
-
-var _ReplicationSetStatus = &s_ReplicationSetStatus
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceIdentifier = &sResourceNotFoundException_resourceIdentifier
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var ResourcePolicy = &sResourcePolicy
-var ResourcePolicy_policyDocument = &sResourcePolicy_policyDocument
-var ResourcePolicy_policyId = &sResourcePolicy_policyId
-var ResourcePolicy_ramResourceShareRegion = &sResourcePolicy_ramResourceShareRegion
-
-var _ResourcePolicyList = &s_ResourcePolicyList
-var _ResourcePolicyList_member = &s_ResourcePolicyList_member
-
-var _ResourceType = &s_ResourceType
-
-var _ResponsePlanDisplayName = &s_ResponsePlanDisplayName
-
-var _ResponsePlanName = &s_ResponsePlanName
-
-var ResponsePlanSummary = &sResponsePlanSummary
-var ResponsePlanSummary_arn = &sResponsePlanSummary_arn
-var ResponsePlanSummary_name = &sResponsePlanSummary_name
-var ResponsePlanSummary_displayName = &sResponsePlanSummary_displayName
-
-var _ResponsePlanSummaryList = &s_ResponsePlanSummaryList
-var _ResponsePlanSummaryList_member = &s_ResponsePlanSummaryList_member
-
-var _RoleArn = &s_RoleArn
-
-var _ServiceCode = &s_ServiceCode
-
-var _ServicePrincipal = &s_ServicePrincipal
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceIdentifier = &sServiceQuotaExceededException_resourceIdentifier
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var _SnsArn = &s_SnsArn
-
-var _SortOrder = &s_SortOrder
-
-var _SseKmsKey = &s_SseKmsKey
-
-var SsmAutomation = &sSsmAutomation
-var SsmAutomation_roleArn = &sSsmAutomation_roleArn
-var SsmAutomation_documentName = &sSsmAutomation_documentName
-var SsmAutomation_documentVersion = &sSsmAutomation_documentVersion
-var SsmAutomation_targetAccount = &sSsmAutomation_targetAccount
-var SsmAutomation_parameters = &sSsmAutomation_parameters
-var SsmAutomation_dynamicParameters = &sSsmAutomation_dynamicParameters
-
-var _SsmContactsArn = &s_SsmContactsArn
-
-var _SsmParameters = &s_SsmParameters
-var _SsmParameters_key = &s_SsmParameters_key
-var _SsmParameters_value = &s_SsmParameters_value
-
-var _SsmParameterValues = &s_SsmParameterValues
-var _SsmParameterValues_member = &s_SsmParameterValues_member
-
-var _SsmTargetAccount = &s_SsmTargetAccount
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagMapUpdate = &s_TagMapUpdate
-var _TagMapUpdate_key = &s_TagMapUpdate_key
-var _TagMapUpdate_value = &s_TagMapUpdate_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-
-var TimelineEvent = &sTimelineEvent
-var TimelineEvent_incidentRecordArn = &sTimelineEvent_incidentRecordArn
-var TimelineEvent_eventId = &sTimelineEvent_eventId
-var TimelineEvent_eventTime = &sTimelineEvent_eventTime
-var TimelineEvent_eventUpdatedTime = &sTimelineEvent_eventUpdatedTime
-var TimelineEvent_eventType = &sTimelineEvent_eventType
-var TimelineEvent_eventData = &sTimelineEvent_eventData
-var TimelineEvent_eventReferences = &sTimelineEvent_eventReferences
-
-var _TimelineEventSort = &s_TimelineEventSort
-
-var _TimelineEventType = &s_TimelineEventType
-
-var TriggerDetails = &sTriggerDetails
-var TriggerDetails_source = &sTriggerDetails_source
-var TriggerDetails_triggerArn = &sTriggerDetails_triggerArn
-var TriggerDetails_timestamp = &sTriggerDetails_timestamp
-var TriggerDetails_rawData = &sTriggerDetails_rawData
-
-var _UpdateActionList = &s_UpdateActionList
-var _UpdateActionList_member = &s_UpdateActionList_member
-
-var UpdateReplicationSetAction = &sUpdateReplicationSetAction
-var UpdateReplicationSetAction_addRegionAction = &sUpdateReplicationSetAction_addRegionAction
-var UpdateReplicationSetAction_deleteRegionAction = &sUpdateReplicationSetAction_deleteRegionAction
-
-var _Url = &s_Url
-
-var _UUID = &s_UUID
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _VariableType = &s_VariableType
-
-var BatchGetIncidentFindingsInput = &sBatchGetIncidentFindingsInput
-var BatchGetIncidentFindingsInput_incidentRecordArn = &sBatchGetIncidentFindingsInput_incidentRecordArn
-var BatchGetIncidentFindingsInput_findingIds = &sBatchGetIncidentFindingsInput_findingIds
-
-var BatchGetIncidentFindingsOutput = &sBatchGetIncidentFindingsOutput
-var BatchGetIncidentFindingsOutput_findings = &sBatchGetIncidentFindingsOutput_findings
-var BatchGetIncidentFindingsOutput_errors = &sBatchGetIncidentFindingsOutput_errors
-
-var CreateReplicationSetInput = &sCreateReplicationSetInput
-var CreateReplicationSetInput_regions = &sCreateReplicationSetInput_regions
-var CreateReplicationSetInput_clientToken = &sCreateReplicationSetInput_clientToken
-var CreateReplicationSetInput_tags = &sCreateReplicationSetInput_tags
-
-var CreateReplicationSetOutput = &sCreateReplicationSetOutput
-var CreateReplicationSetOutput_arn = &sCreateReplicationSetOutput_arn
-
-var CreateResponsePlanInput = &sCreateResponsePlanInput
-var CreateResponsePlanInput_clientToken = &sCreateResponsePlanInput_clientToken
-var CreateResponsePlanInput_name = &sCreateResponsePlanInput_name
-var CreateResponsePlanInput_displayName = &sCreateResponsePlanInput_displayName
-var CreateResponsePlanInput_incidentTemplate = &sCreateResponsePlanInput_incidentTemplate
-var CreateResponsePlanInput_chatChannel = &sCreateResponsePlanInput_chatChannel
-var CreateResponsePlanInput_engagements = &sCreateResponsePlanInput_engagements
-var CreateResponsePlanInput_actions = &sCreateResponsePlanInput_actions
-var CreateResponsePlanInput_tags = &sCreateResponsePlanInput_tags
-var CreateResponsePlanInput_integrations = &sCreateResponsePlanInput_integrations
-
-var CreateResponsePlanOutput = &sCreateResponsePlanOutput
-var CreateResponsePlanOutput_arn = &sCreateResponsePlanOutput_arn
-
-var CreateTimelineEventInput = &sCreateTimelineEventInput
-var CreateTimelineEventInput_clientToken = &sCreateTimelineEventInput_clientToken
-var CreateTimelineEventInput_incidentRecordArn = &sCreateTimelineEventInput_incidentRecordArn
-var CreateTimelineEventInput_eventTime = &sCreateTimelineEventInput_eventTime
-var CreateTimelineEventInput_eventType = &sCreateTimelineEventInput_eventType
-var CreateTimelineEventInput_eventData = &sCreateTimelineEventInput_eventData
-var CreateTimelineEventInput_eventReferences = &sCreateTimelineEventInput_eventReferences
-
-var CreateTimelineEventOutput = &sCreateTimelineEventOutput
-var CreateTimelineEventOutput_incidentRecordArn = &sCreateTimelineEventOutput_incidentRecordArn
-var CreateTimelineEventOutput_eventId = &sCreateTimelineEventOutput_eventId
-
-var DeleteIncidentRecordInput = &sDeleteIncidentRecordInput
-var DeleteIncidentRecordInput_arn = &sDeleteIncidentRecordInput_arn
-
-var DeleteIncidentRecordOutput = &sDeleteIncidentRecordOutput
-
-var DeleteReplicationSetInput = &sDeleteReplicationSetInput
-var DeleteReplicationSetInput_arn = &sDeleteReplicationSetInput_arn
-
-var DeleteReplicationSetOutput = &sDeleteReplicationSetOutput
-
-var DeleteResourcePolicyInput = &sDeleteResourcePolicyInput
-var DeleteResourcePolicyInput_resourceArn = &sDeleteResourcePolicyInput_resourceArn
-var DeleteResourcePolicyInput_policyId = &sDeleteResourcePolicyInput_policyId
-
-var DeleteResourcePolicyOutput = &sDeleteResourcePolicyOutput
-
-var DeleteResponsePlanInput = &sDeleteResponsePlanInput
-var DeleteResponsePlanInput_arn = &sDeleteResponsePlanInput_arn
-
-var DeleteResponsePlanOutput = &sDeleteResponsePlanOutput
-
-var DeleteTimelineEventInput = &sDeleteTimelineEventInput
-var DeleteTimelineEventInput_incidentRecordArn = &sDeleteTimelineEventInput_incidentRecordArn
-var DeleteTimelineEventInput_eventId = &sDeleteTimelineEventInput_eventId
-
-var DeleteTimelineEventOutput = &sDeleteTimelineEventOutput
-
-var GetIncidentRecordInput = &sGetIncidentRecordInput
-var GetIncidentRecordInput_arn = &sGetIncidentRecordInput_arn
-
-var GetIncidentRecordOutput = &sGetIncidentRecordOutput
-var GetIncidentRecordOutput_incidentRecord = &sGetIncidentRecordOutput_incidentRecord
-
-var GetReplicationSetInput = &sGetReplicationSetInput
-var GetReplicationSetInput_arn = &sGetReplicationSetInput_arn
-
-var GetReplicationSetOutput = &sGetReplicationSetOutput
-var GetReplicationSetOutput_replicationSet = &sGetReplicationSetOutput_replicationSet
-
-var GetResourcePoliciesInput = &sGetResourcePoliciesInput
-var GetResourcePoliciesInput_resourceArn = &sGetResourcePoliciesInput_resourceArn
-var GetResourcePoliciesInput_maxResults = &sGetResourcePoliciesInput_maxResults
-var GetResourcePoliciesInput_nextToken = &sGetResourcePoliciesInput_nextToken
-
-var GetResourcePoliciesOutput = &sGetResourcePoliciesOutput
-var GetResourcePoliciesOutput_resourcePolicies = &sGetResourcePoliciesOutput_resourcePolicies
-var GetResourcePoliciesOutput_nextToken = &sGetResourcePoliciesOutput_nextToken
-
-var GetResponsePlanInput = &sGetResponsePlanInput
-var GetResponsePlanInput_arn = &sGetResponsePlanInput_arn
-
-var GetResponsePlanOutput = &sGetResponsePlanOutput
-var GetResponsePlanOutput_arn = &sGetResponsePlanOutput_arn
-var GetResponsePlanOutput_name = &sGetResponsePlanOutput_name
-var GetResponsePlanOutput_displayName = &sGetResponsePlanOutput_displayName
-var GetResponsePlanOutput_incidentTemplate = &sGetResponsePlanOutput_incidentTemplate
-var GetResponsePlanOutput_chatChannel = &sGetResponsePlanOutput_chatChannel
-var GetResponsePlanOutput_engagements = &sGetResponsePlanOutput_engagements
-var GetResponsePlanOutput_actions = &sGetResponsePlanOutput_actions
-var GetResponsePlanOutput_integrations = &sGetResponsePlanOutput_integrations
-
-var GetTimelineEventInput = &sGetTimelineEventInput
-var GetTimelineEventInput_incidentRecordArn = &sGetTimelineEventInput_incidentRecordArn
-var GetTimelineEventInput_eventId = &sGetTimelineEventInput_eventId
-
-var GetTimelineEventOutput = &sGetTimelineEventOutput
-var GetTimelineEventOutput_event = &sGetTimelineEventOutput_event
-
-var ListIncidentFindingsInput = &sListIncidentFindingsInput
-var ListIncidentFindingsInput_incidentRecordArn = &sListIncidentFindingsInput_incidentRecordArn
-var ListIncidentFindingsInput_maxResults = &sListIncidentFindingsInput_maxResults
-var ListIncidentFindingsInput_nextToken = &sListIncidentFindingsInput_nextToken
-
-var ListIncidentFindingsOutput = &sListIncidentFindingsOutput
-var ListIncidentFindingsOutput_findings = &sListIncidentFindingsOutput_findings
-var ListIncidentFindingsOutput_nextToken = &sListIncidentFindingsOutput_nextToken
-
-var ListIncidentRecordsInput = &sListIncidentRecordsInput
-var ListIncidentRecordsInput_filters = &sListIncidentRecordsInput_filters
-var ListIncidentRecordsInput_maxResults = &sListIncidentRecordsInput_maxResults
-var ListIncidentRecordsInput_nextToken = &sListIncidentRecordsInput_nextToken
-
-var ListIncidentRecordsOutput = &sListIncidentRecordsOutput
-var ListIncidentRecordsOutput_incidentRecordSummaries = &sListIncidentRecordsOutput_incidentRecordSummaries
-var ListIncidentRecordsOutput_nextToken = &sListIncidentRecordsOutput_nextToken
-
-var ListRelatedItemsInput = &sListRelatedItemsInput
-var ListRelatedItemsInput_incidentRecordArn = &sListRelatedItemsInput_incidentRecordArn
-var ListRelatedItemsInput_maxResults = &sListRelatedItemsInput_maxResults
-var ListRelatedItemsInput_nextToken = &sListRelatedItemsInput_nextToken
-
-var ListRelatedItemsOutput = &sListRelatedItemsOutput
-var ListRelatedItemsOutput_relatedItems = &sListRelatedItemsOutput_relatedItems
-var ListRelatedItemsOutput_nextToken = &sListRelatedItemsOutput_nextToken
-
-var ListReplicationSetsInput = &sListReplicationSetsInput
-var ListReplicationSetsInput_maxResults = &sListReplicationSetsInput_maxResults
-var ListReplicationSetsInput_nextToken = &sListReplicationSetsInput_nextToken
-
-var ListReplicationSetsOutput = &sListReplicationSetsOutput
-var ListReplicationSetsOutput_replicationSetArns = &sListReplicationSetsOutput_replicationSetArns
-var ListReplicationSetsOutput_nextToken = &sListReplicationSetsOutput_nextToken
-
-var ListResponsePlansInput = &sListResponsePlansInput
-var ListResponsePlansInput_maxResults = &sListResponsePlansInput_maxResults
-var ListResponsePlansInput_nextToken = &sListResponsePlansInput_nextToken
-
-var ListResponsePlansOutput = &sListResponsePlansOutput
-var ListResponsePlansOutput_responsePlanSummaries = &sListResponsePlansOutput_responsePlanSummaries
-var ListResponsePlansOutput_nextToken = &sListResponsePlansOutput_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var ListTimelineEventsInput = &sListTimelineEventsInput
-var ListTimelineEventsInput_incidentRecordArn = &sListTimelineEventsInput_incidentRecordArn
-var ListTimelineEventsInput_filters = &sListTimelineEventsInput_filters
-var ListTimelineEventsInput_sortBy = &sListTimelineEventsInput_sortBy
-var ListTimelineEventsInput_sortOrder = &sListTimelineEventsInput_sortOrder
-var ListTimelineEventsInput_maxResults = &sListTimelineEventsInput_maxResults
-var ListTimelineEventsInput_nextToken = &sListTimelineEventsInput_nextToken
-
-var ListTimelineEventsOutput = &sListTimelineEventsOutput
-var ListTimelineEventsOutput_eventSummaries = &sListTimelineEventsOutput_eventSummaries
-var ListTimelineEventsOutput_nextToken = &sListTimelineEventsOutput_nextToken
-
-var PutResourcePolicyInput = &sPutResourcePolicyInput
-var PutResourcePolicyInput_resourceArn = &sPutResourcePolicyInput_resourceArn
-var PutResourcePolicyInput_policy = &sPutResourcePolicyInput_policy
-
-var PutResourcePolicyOutput = &sPutResourcePolicyOutput
-var PutResourcePolicyOutput_policyId = &sPutResourcePolicyOutput_policyId
-
-var StartIncidentInput = &sStartIncidentInput
-var StartIncidentInput_clientToken = &sStartIncidentInput_clientToken
-var StartIncidentInput_responsePlanArn = &sStartIncidentInput_responsePlanArn
-var StartIncidentInput_title = &sStartIncidentInput_title
-var StartIncidentInput_impact = &sStartIncidentInput_impact
-var StartIncidentInput_triggerDetails = &sStartIncidentInput_triggerDetails
-var StartIncidentInput_relatedItems = &sStartIncidentInput_relatedItems
-
-var StartIncidentOutput = &sStartIncidentOutput
-var StartIncidentOutput_incidentRecordArn = &sStartIncidentOutput_incidentRecordArn
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateDeletionProtectionInput = &sUpdateDeletionProtectionInput
-var UpdateDeletionProtectionInput_arn = &sUpdateDeletionProtectionInput_arn
-var UpdateDeletionProtectionInput_deletionProtected = &sUpdateDeletionProtectionInput_deletionProtected
-var UpdateDeletionProtectionInput_clientToken = &sUpdateDeletionProtectionInput_clientToken
-
-var UpdateDeletionProtectionOutput = &sUpdateDeletionProtectionOutput
-
-var UpdateIncidentRecordInput = &sUpdateIncidentRecordInput
-var UpdateIncidentRecordInput_clientToken = &sUpdateIncidentRecordInput_clientToken
-var UpdateIncidentRecordInput_arn = &sUpdateIncidentRecordInput_arn
-var UpdateIncidentRecordInput_title = &sUpdateIncidentRecordInput_title
-var UpdateIncidentRecordInput_summary = &sUpdateIncidentRecordInput_summary
-var UpdateIncidentRecordInput_impact = &sUpdateIncidentRecordInput_impact
-var UpdateIncidentRecordInput_status = &sUpdateIncidentRecordInput_status
-var UpdateIncidentRecordInput_chatChannel = &sUpdateIncidentRecordInput_chatChannel
-var UpdateIncidentRecordInput_notificationTargets = &sUpdateIncidentRecordInput_notificationTargets
-
-var UpdateIncidentRecordOutput = &sUpdateIncidentRecordOutput
-
-var UpdateRelatedItemsInput = &sUpdateRelatedItemsInput
-var UpdateRelatedItemsInput_clientToken = &sUpdateRelatedItemsInput_clientToken
-var UpdateRelatedItemsInput_incidentRecordArn = &sUpdateRelatedItemsInput_incidentRecordArn
-var UpdateRelatedItemsInput_relatedItemsUpdate = &sUpdateRelatedItemsInput_relatedItemsUpdate
-
-var UpdateRelatedItemsOutput = &sUpdateRelatedItemsOutput
-
-var UpdateReplicationSetInput = &sUpdateReplicationSetInput
-var UpdateReplicationSetInput_arn = &sUpdateReplicationSetInput_arn
-var UpdateReplicationSetInput_actions = &sUpdateReplicationSetInput_actions
-var UpdateReplicationSetInput_clientToken = &sUpdateReplicationSetInput_clientToken
-
-var UpdateReplicationSetOutput = &sUpdateReplicationSetOutput
-
-var UpdateResponsePlanInput = &sUpdateResponsePlanInput
-var UpdateResponsePlanInput_clientToken = &sUpdateResponsePlanInput_clientToken
-var UpdateResponsePlanInput_arn = &sUpdateResponsePlanInput_arn
-var UpdateResponsePlanInput_displayName = &sUpdateResponsePlanInput_displayName
-var UpdateResponsePlanInput_incidentTemplateTitle = &sUpdateResponsePlanInput_incidentTemplateTitle
-var UpdateResponsePlanInput_incidentTemplateImpact = &sUpdateResponsePlanInput_incidentTemplateImpact
-var UpdateResponsePlanInput_incidentTemplateSummary = &sUpdateResponsePlanInput_incidentTemplateSummary
-var UpdateResponsePlanInput_incidentTemplateDedupeString = &sUpdateResponsePlanInput_incidentTemplateDedupeString
-var UpdateResponsePlanInput_incidentTemplateNotificationTargets = &sUpdateResponsePlanInput_incidentTemplateNotificationTargets
-var UpdateResponsePlanInput_chatChannel = &sUpdateResponsePlanInput_chatChannel
-var UpdateResponsePlanInput_engagements = &sUpdateResponsePlanInput_engagements
-var UpdateResponsePlanInput_actions = &sUpdateResponsePlanInput_actions
-var UpdateResponsePlanInput_incidentTemplateTags = &sUpdateResponsePlanInput_incidentTemplateTags
-var UpdateResponsePlanInput_integrations = &sUpdateResponsePlanInput_integrations
-
-var UpdateResponsePlanOutput = &sUpdateResponsePlanOutput
-
-var UpdateTimelineEventInput = &sUpdateTimelineEventInput
-var UpdateTimelineEventInput_clientToken = &sUpdateTimelineEventInput_clientToken
-var UpdateTimelineEventInput_incidentRecordArn = &sUpdateTimelineEventInput_incidentRecordArn
-var UpdateTimelineEventInput_eventId = &sUpdateTimelineEventInput_eventId
-var UpdateTimelineEventInput_eventTime = &sUpdateTimelineEventInput_eventTime
-var UpdateTimelineEventInput_eventType = &sUpdateTimelineEventInput_eventType
-var UpdateTimelineEventInput_eventData = &sUpdateTimelineEventInput_eventData
-var UpdateTimelineEventInput_eventReferences = &sUpdateTimelineEventInput_eventReferences
-
-var UpdateTimelineEventOutput = &sUpdateTimelineEventOutput
-
-var SSMIncidents = &smithy.ServiceSchema{Schema: &s_SSMIncidents, Version: "2018-05-10"}
+var sxQY9 = s(&ixQY9, nil, &t1, kO, &exQY9)
+var s8Nyv = s(&i8Nyv, nil, &t2, kO, &e8Nyv)
+var sY8YL = s(&iY8YL, nil, &t3, kO, &eY8YL)
+var saW7r = s(&iaW7r, nil, &t4, kO, &eaW7r)
+var s65Ow = s(&i65Ow, nil, &t5, kO, &e65Ow)
+var smw57 = s(&imw57, nil, &t6, kO, &emw57)
+var s3kzo = s(&i3kzo, nil, &t7, kO, &e3kzo)
+var sjq9W = s(&ijq9W, nil, &t8, kO, &ejq9W)
+var sJZEz = s(&iJZEz, nil, &t9, kO, &eJZEz)
+var sqdQN = s(&iqdQN, nil, &t10, kO, &eqdQN)
+var shuBN = s(&ihuBN, nil, &t11, kO, &ehuBN)
+var sf1ZT = s(&if1ZT, nil, &t12, kO, &ef1ZT)
+var sQQhd = s(&iQQhd, nil, &t13, kO, &eQQhd)
+var seGFF = s(&ieGFF, nil, &t14, kO, &eeGFF)
+var suIoH = s(&iuIoH, nil, &t15, kO, &euIoH)
+var stpGI = s(&itpGI, nil, &t16, kO, &etpGI)
+var sBgEW = s(&iBgEW, nil, &t17, kO, &eBgEW)
+var sGM24 = s(&iGM24, nil, &t18, kO, &eGM24)
+var sJl9d = s(&iJl9d, nil, &t19, kO, &eJl9d)
+var sM9Sf = s(&iM9Sf, nil, &t20, kO, &eM9Sf)
+var sYzLb = s(&iYzLb, nil, &t21, kO, &eYzLb)
+var soTjO = s(&ioTjO, nil, &t22, kO, &eoTjO)
+var s6wc0 = s(&i6wc0, nil, &t23, kO, &e6wc0)
+var sTF9d = s(&iTF9d, nil, &t24, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t25, kO, &edZFM)
+var s6hKW = s(&i6hKW, nil, &t26, kO, &e6hKW)
+var sIEeN = s(&iIEeN, nil, &t27, kO, &eIEeN)
+var sdcV5 = s(&idcV5, nil, &t28, kO, &edcV5)
+var swzLN = s(&iwzLN, nil, &t29, kO, &ewzLN)
+var sJ8PT = s(&iJ8PT, nil, &t30, kO, &eJ8PT)
+var sgUS3 = s(&igUS3, nil, &t31, kO, &egUS3)
+var sXYR9 = s(&iXYR9, nil, nil, kV, &eXYR9)
+var srhKV = s(&irhKV, &mrhKV, &t32, kT, &erhKV)
+var seVOu = f("message", &i9iqi, nil, nil, ks, &eeVOu)
+var swjkT = s(&iwjkT, &mwjkT, nil, kU, &ewjkT)
+var sUTMC = f("ssmAutomation", &iUSNG, &mUSNG, nil, kT, &eUTMC)
+var sm9Ez = s(&im9Ez, &mm9Ez, nil, kL, &em9Ez)
+var shDMX = f("member", &iwjkT, &mwjkT, nil, kU, &ehDMX)
+var sFKKj = s(&iFKKj, &mFKKj, nil, kT, &eFKKj)
+var sS8Hf = f("regionName", &iBeaJ, nil, nil, ks, &eS8Hf)
+var sVwgN = f("sseKmsKeyId", &iBdzT, nil, nil, ks, &eVwgN)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sCUtn = s(&iCUtn, &mCUtn, nil, kU, &eCUtn)
+var sOs1T = f("stringValues", &i8AwC, &m8AwC, nil, kL, &eOs1T)
+var sD8eD = f("integerValues", &iXs6v, &mXs6v, nil, kL, &eD8eD)
+var sskrC = s(&iskrC, &mskrC, nil, kU, &eskrC)
+var sOjIY = f("ssmExecutionArn", &ic9eP, nil, nil, ks, &eOjIY)
+var s1L2e = s(&i1L2e, &m1L2e, nil, kL, &e1L2e)
+var sn8ZL = f("member", &iskrC, &mskrC, nil, kU, &en8ZL)
+var sju7E = s(&iju7E, &mju7E, nil, kT, &eju7E)
+var sV1Po = f("findingId", &iELjV, nil, nil, ks, &eV1Po)
+var syCsm = f("code", &pString, nil, nil, ks, &eyCsm)
+var snnrS = f("message", &pString, nil, nil, ks, &ennrS)
+var suSGc = s(&iuSGc, &muSGc, nil, kL, &euSGc)
+var ssdhj = f("member", &iju7E, &mju7E, nil, kT, &esdhj)
+var sA4ir = s(&iA4ir, &mA4ir, nil, kL, &eA4ir)
+var s3olr = f("member", &i69x3, nil, nil, ks, &e3olr)
+var s01x2 = s(&i01x2, &m01x2, nil, kU, &e01x2)
+var sXeik = f("empty", &ivaz7, nil, nil, kT, &eXeik)
+var s30VU = f("chatbotSns", &iA4ir, &mA4ir, nil, kL, &e30VU)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sHqgg = s(&iHqgg, &mHqgg, nil, kT, &eHqgg)
+var s5Cgo = f("startTime", &pTimestamp, nil, nil, kt, &e5Cgo)
+var szbsK = f("endTime", &pTimestamp, nil, nil, kt, &ezbsK)
+var suTVY = f("stackArn", &ic9eP, nil, nil, ks, &euTVY)
+var soVEd = s(&ioVEd, &moVEd, nil, kT, &eoVEd)
+var sFEvt = f("startTime", &pTimestamp, nil, nil, kt, &eFEvt)
+var szvzl = f("endTime", &pTimestamp, nil, nil, kt, &ezvzl)
+var sgPWg = f("deploymentGroupArn", &ic9eP, nil, nil, ks, &egPWg)
+var sAD2o = f("deploymentId", &pString, nil, nil, ks, &eAD2o)
+var srMfe = s(&irMfe, &mrMfe, nil, kU, &erMfe)
+var svKeb = f("before", &pTimestamp, nil, nil, kt, &evKeb)
+var s7kSw = f("after", &pTimestamp, nil, nil, kt, &e7kSw)
+var sH21y = f("equals", &iCUtn, &mCUtn, nil, kU, &eH21y)
+var srXRE = s(&irXRE, &mrXRE, &t33, kT, &erXRE)
+var sXdI4 = f("message", &i9iqi, nil, nil, ks, &eXdI4)
+var sMb9l = f("resourceIdentifier", &pString, nil, nil, ks, &eMb9l)
+var srLQn = f("resourceType", &igfo9, nil, nil, ks, &erLQn)
+var sGw2O = f("retryAfter", &pTimestamp, nil, nil, kt, &eGw2O)
+var sWdKA = s(&iWdKA, nil, nil, ks, &eWdKA)
+var ssrBZ = s(&isrBZ, &msrBZ, nil, kT, &esrBZ)
+var sdOim = f("regionName", &iBeaJ, nil, nil, ks, &edOim)
+var sepVH = s(&iepVH, &mepVH, nil, kM, &eepVH)
+var sZIvt = f("key", &pString, nil, nil, ks, &eZIvt)
+var s629C = f("value", &ieW7b, &meW7b, nil, kU, &e629C)
+var seW7b = s(&ieW7b, &meW7b, nil, kU, &eeW7b)
+var sBH5g = f("variable", &i04xD, nil, nil, ks, &eBH5g)
+var svaz7 = s(&ivaz7, nil, nil, kT, &evaz7)
+var s9i2d = s(&i9i2d, &m9i2d, nil, kL, &e9i2d)
+var sIEfy = f("member", &iPkLf, nil, nil, ks, &eIEfy)
+var sMKMZ = s(&iMKMZ, nil, nil, ks, &eMKMZ)
+var sQQLb = s(&iQQLb, &mQQLb, nil, kU, &eQQLb)
+var skKWj = f("resource", &ic9eP, nil, nil, ks, &ekKWj)
+var sO39S = f("relatedItemId", &i5AfH, nil, nil, ks, &eO39S)
+var skcun = s(&ikcun, &mkcun, nil, kL, &ekcun)
+var sNpav = f("member", &iQQLb, &mQQLb, nil, kU, &eNpav)
+var sjCWa = s(&ijCWa, &mjCWa, nil, kT, &ejCWa)
+var ssAOL = f("incidentRecordArn", &ic9eP, nil, nil, ks, &esAOL)
+var s4GWx = f("eventId", &iInXU, nil, nil, ks, &e4GWx)
+var sBmqK = f("eventTime", &pTimestamp, nil, nil, kt, &eBmqK)
+var szmR2 = f("eventUpdatedTime", &pTimestamp, nil, nil, kt, &ezmR2)
+var s1E0O = f("eventType", &iAgFO, nil, nil, ks, &e1E0O)
+var sHsTl = f("eventReferences", &ikcun, &mkcun, nil, kL, &eHsTl)
+var si7TF = s(&ii7TF, &mi7TF, nil, kL, &ei7TF)
+var s5enW = f("member", &ijCWa, &mjCWa, nil, kT, &e5enW)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sSW9v = f("key", &pString, nil, nil, ks, &eSW9v)
+var sRSoe = f("condition", &irMfe, &mrMfe, nil, kU, &eRSoe)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var sffV4 = s(&iffV4, &mffV4, nil, kT, &effV4)
+var surcx = f("id", &iELjV, nil, nil, ks, &eurcx)
+var sCHFk = f("creationTime", &pTimestamp, nil, nil, kt, &eCHFk)
+var sK5ri = f("lastModifiedTime", &pTimestamp, nil, nil, kt, &eK5ri)
+var s4L59 = f("details", &i6KDa, &m6KDa, nil, kU, &e4L59)
+var s6KDa = s(&i6KDa, &m6KDa, nil, kU, &e6KDa)
+var sQx6g = f("codeDeployDeployment", &ioVEd, &moVEd, nil, kT, &eQx6g)
+var snqGH = f("cloudFormationStackUpdate", &iHqgg, &mHqgg, nil, kT, &enqGH)
+var sELjV = s(&iELjV, nil, nil, ks, &eELjV)
+var sZySW = s(&iZySW, &mZySW, nil, kL, &eZySW)
+var s5V67 = f("member", &iELjV, nil, nil, ks, &e5V67)
+var sT4I8 = s(&iT4I8, &mT4I8, nil, kL, &eT4I8)
+var sVLVJ = f("member", &iffV4, &mffV4, nil, kT, &eVLVJ)
+var smmrx = s(&immrx, &mmmrx, nil, kT, &emmrx)
+var sh6Lr = f("id", &iELjV, nil, nil, ks, &eh6Lr)
+var sG2sd = f("lastModifiedTime", &pTimestamp, nil, nil, kt, &eG2sd)
+var sty5D = s(&ity5D, &mty5D, nil, kL, &ety5D)
+var sCtzJ = f("member", &immrx, &mmmrx, nil, kT, &eCtzJ)
+var s5AfH = s(&i5AfH, nil, nil, ks, &e5AfH)
+var sdICR = s(&idICR, nil, nil, ki, &edICR)
+var sMFMX = s(&iMFMX, &mMFMX, nil, kT, &eMFMX)
+var sTOQI = f("arn", &ic9eP, nil, nil, ks, &eTOQI)
+var sb6lO = f("title", &ih3pa, nil, nil, ks, &eb6lO)
+var sVEcE = f("summary", &ifxRd, nil, nil, ks, &eVEcE)
+var s6o1t = f("status", &ib8mp, nil, nil, ks, &e6o1t)
+var sKlNn = f("impact", &idICR, nil, nil, ki, &eKlNn)
+var sheWR = f("creationTime", &pTimestamp, nil, nil, kt, &eheWR)
+var srEfL = f("resolvedTime", &pTimestamp, nil, nil, kt, &erEfL)
+var sTixY = f("lastModifiedTime", &pTimestamp, nil, nil, kt, &eTixY)
+var ssUuP = f("lastModifiedBy", &ic9eP, nil, nil, ks, &esUuP)
+var sbb7S = f("automationExecutions", &i1L2e, &m1L2e, nil, kL, &ebb7S)
+var sUcDf = f("incidentRecordSource", &iryap, &mryap, nil, kT, &eUcDf)
+var sP0tp = f("dedupeString", &iWdKA, nil, nil, ks, &eP0tp)
+var s0qH6 = f("chatChannel", &i01x2, &m01x2, nil, kU, &e0qH6)
+var shdMn = f("notificationTargets", &irsvX, &mrsvX, nil, kL, &ehdMn)
+var sryap = s(&iryap, &mryap, nil, kT, &eryap)
+var sU2Pg = f("createdBy", &ic9eP, nil, nil, ks, &eU2Pg)
+var sJiyl = f("invokedBy", &iIfy4, nil, nil, ks, &eJiyl)
+var sViRa = f("resourceArn", &ic9eP, nil, nil, ks, &eViRa)
+var sRGz3 = f("source", &iNAfI, nil, nil, ks, &eRGz3)
+var sb8mp = s(&ib8mp, nil, nil, ks, &eb8mp)
+var sYI13 = s(&iYI13, &mYI13, nil, kT, &eYI13)
+var s4S69 = f("arn", &ic9eP, nil, nil, ks, &e4S69)
+var sMH8Q = f("title", &ih3pa, nil, nil, ks, &eMH8Q)
+var s38ou = f("status", &ib8mp, nil, nil, ks, &e38ou)
+var sqAFX = f("impact", &idICR, nil, nil, ki, &eqAFX)
+var sH1Nd = f("creationTime", &pTimestamp, nil, nil, kt, &eH1Nd)
+var sQBpq = f("resolvedTime", &pTimestamp, nil, nil, kt, &eQBpq)
+var sDNJL = f("incidentRecordSource", &iryap, &mryap, nil, kT, &eDNJL)
+var s8v3N = s(&i8v3N, &m8v3N, nil, kL, &e8v3N)
+var sfwEV = f("member", &iYI13, &mYI13, nil, kT, &efwEV)
+var sNAfI = s(&iNAfI, nil, nil, ks, &eNAfI)
+var sfxRd = s(&ifxRd, nil, nil, ks, &efxRd)
+var sLBZt = s(&iLBZt, &mLBZt, nil, kT, &eLBZt)
+var s3blL = f("title", &ih3pa, nil, nil, ks, &e3blL)
+var spOsH = f("impact", &idICR, nil, nil, ki, &epOsH)
+var sXkxS = f("summary", &ifxRd, nil, nil, ks, &eXkxS)
+var s1Hi7 = f("dedupeString", &iWdKA, nil, nil, ks, &e1Hi7)
+var sH0Hi = f("notificationTargets", &irsvX, &mrsvX, nil, kL, &eH0Hi)
+var scisK = f("incidentTags", &i3suJ, &m3suJ, nil, kM, &ecisK)
+var sh3pa = s(&ih3pa, nil, nil, ks, &eh3pa)
+var sXs6v = s(&iXs6v, &mXs6v, nil, kL, &eXs6v)
+var sZgJy = f("member", &pInteger, nil, nil, ki, &eZgJy)
+var sIbdj = s(&iIbdj, &mIbdj, nil, kU, &eIbdj)
+var sTV8E = f("pagerDutyConfiguration", &iSyv8, &mSyv8, nil, kT, &eTV8E)
+var soHP4 = s(&ioHP4, &moHP4, nil, kL, &eoHP4)
+var sfhvZ = f("member", &iIbdj, &mIbdj, nil, kU, &efhvZ)
+var sw1MU = s(&iw1MU, &mw1MU, &t34, kT, &ew1MU)
+var sFXmQ = f("message", &i9iqi, nil, nil, ks, &eFXmQ)
+var sEbuE = s(&iEbuE, &mEbuE, nil, kT, &eEbuE)
+var szKsD = f("value", &ia6Ns, &ma6Ns, nil, kU, &ezKsD)
+var s5xDv = f("type", &iOizP, nil, nil, ks, &e5xDv)
+var sOizP = s(&iOizP, nil, nil, ks, &eOizP)
+var sa6Ns = s(&ia6Ns, &ma6Ns, nil, kU, &ea6Ns)
+var sIkmZ = f("arn", &ic9eP, nil, nil, ks, &eIkmZ)
+var sOKJj = f("url", &i0vDA, nil, nil, ks, &eOKJj)
+var swh0d = f("metricDefinition", &il9BI, nil, nil, ks, &ewh0d)
+var sRqrF = f("pagerDutyIncidentDetail", &i7wSu, &m7wSu, nil, kT, &eRqrF)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sl9BI = s(&il9BI, nil, nil, ks, &el9BI)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sWJ8g = s(&iWJ8g, &mWJ8g, nil, kU, &eWJ8g)
+var sa15o = f("snsTopicArn", &ic9eP, nil, nil, ks, &ea15o)
+var srsvX = s(&irsvX, &mrsvX, nil, kL, &ersvX)
+var sqwiZ = f("member", &iWJ8g, &mWJ8g, nil, kU, &eqwiZ)
+var sSyv8 = s(&iSyv8, &mSyv8, nil, kT, &eSyv8)
+var sgmDT = f("name", &pString, nil, nil, ks, &egmDT)
+var sya30 = f("secretId", &pString, nil, nil, ks, &eya30)
+var s8yo9 = f("pagerDutyIncidentConfiguration", &ig7MX, &mg7MX, nil, kT, &e8yo9)
+var sg7MX = s(&ig7MX, &mg7MX, nil, kT, &eg7MX)
+var sCCrq = f("serviceId", &pString, nil, nil, ks, &eCCrq)
+var s7wSu = s(&i7wSu, &m7wSu, nil, kT, &e7wSu)
+var scKAQ = f("id", &pString, nil, nil, ks, &ecKAQ)
+var sR4wi = f("autoResolve", &pBoolean, nil, nil, kz, &eR4wi)
+var sQEKw = f("secretId", &pString, nil, nil, ks, &eQEKw)
+var sSqGL = s(&iSqGL, nil, nil, ks, &eSqGL)
+var sIkLb = s(&iIkLb, nil, nil, ks, &eIkLb)
+var s5rx8 = s(&i5rx8, nil, nil, ks, &e5rx8)
+var s814e = s(&i814e, &m814e, nil, kT, &e814e)
+var sYV0u = f("sseKmsKeyId", &iBdzT, nil, nil, ks, &eYV0u)
+var sYykU = f("status", &insaH, nil, nil, ks, &eYykU)
+var sj6HR = f("statusMessage", &pString, nil, nil, ks, &ej6HR)
+var sShXC = f("statusUpdateDateTime", &pTimestamp, nil, nil, kt, &eShXC)
+var srCjR = s(&irCjR, &mrCjR, nil, kM, &erCjR)
+var sQqlR = f("key", &iBeaJ, nil, nil, ks, &eQqlR)
+var sU43N = f("value", &i814e, &m814e, nil, kT, &eU43N)
+var sueUP = s(&iueUP, &mueUP, nil, kM, &eueUP)
+var sQ0fK = f("key", &iBeaJ, nil, nil, ks, &eQ0fK)
+var s7KWz = f("value", &iHh5S, &mHh5S, nil, kT, &e7KWz)
+var sHh5S = s(&iHh5S, &mHh5S, nil, kT, &eHh5S)
+var s8KpG = f("sseKmsKeyId", &iBdzT, nil, nil, ks, &e8KpG)
+var sBeaJ = s(&iBeaJ, nil, nil, ks, &eBeaJ)
+var snsaH = s(&insaH, nil, nil, ks, &ensaH)
+var s1xU9 = s(&i1xU9, &m1xU9, nil, kT, &e1xU9)
+var s2mVE = f("identifier", &iEbuE, &mEbuE, nil, kT, &e2mVE)
+var ss54G = f("title", &pString, nil, nil, ks, &es54G)
+var slzNZ = f("generatedId", &i5AfH, nil, nil, ks, &elzNZ)
+var sqMZF = s(&iqMZF, &mqMZF, nil, kL, &eqMZF)
+var shkdc = f("member", &i1xU9, &m1xU9, nil, kT, &ehkdc)
+var s9QmW = s(&i9QmW, &m9QmW, nil, kU, &e9QmW)
+var sjeWY = f("itemToAdd", &i1xU9, &m1xU9, nil, kT, &ejeWY)
+var s2wD4 = f("itemToRemove", &iEbuE, &mEbuE, nil, kT, &e2wD4)
+var sKKbk = s(&iKKbk, &mKKbk, nil, kT, &eKKbk)
+var stC6m = f("arn", &ic9eP, nil, nil, ks, &etC6m)
+var sJ0v0 = f("regionMap", &irCjR, &mrCjR, nil, kM, &eJ0v0)
+var srPiv = f("status", &iIJgW, nil, nil, ks, &erPiv)
+var sUbfj = f("deletionProtected", &pBoolean, nil, nil, kz, &eUbfj)
+var sW7ms = f("createdTime", &pTimestamp, nil, nil, kt, &eW7ms)
+var sR2S9 = f("createdBy", &ic9eP, nil, nil, ks, &eR2S9)
+var s77Z1 = f("lastModifiedTime", &pTimestamp, nil, nil, kt, &e77Z1)
+var srA2V = f("lastModifiedBy", &ic9eP, nil, nil, ks, &erA2V)
+var sqaH1 = s(&iqaH1, &mqaH1, nil, kL, &eqaH1)
+var spxfP = f("member", &ic9eP, nil, nil, ks, &epxfP)
+var sIJgW = s(&iIJgW, nil, nil, ks, &eIJgW)
+var svunP = s(&ivunP, &mvunP, &t35, kT, &evunP)
+var szfzD = f("message", &i9iqi, nil, nil, ks, &ezfzD)
+var s1s1E = f("resourceIdentifier", &pString, nil, nil, ks, &e1s1E)
+var sG52Y = f("resourceType", &igfo9, nil, nil, ks, &eG52Y)
+var s0E6U = s(&i0E6U, &m0E6U, nil, kT, &e0E6U)
+var s1Vbh = f("policyDocument", &iSqGL, nil, nil, ks, &e1Vbh)
+var sVYwT = f("policyId", &iIkLb, nil, nil, ks, &eVYwT)
+var sOGG7 = f("ramResourceShareRegion", &pString, nil, nil, ks, &eOGG7)
+var sFCgr = s(&iFCgr, &mFCgr, nil, kL, &eFCgr)
+var stVyf = f("member", &i0E6U, &m0E6U, nil, kT, &etVyf)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sPs5u = s(&iPs5u, nil, nil, ks, &ePs5u)
+var sf8Aa = s(&if8Aa, nil, nil, ks, &ef8Aa)
+var sYBqe = s(&iYBqe, &mYBqe, nil, kT, &eYBqe)
+var snL7V = f("arn", &ic9eP, nil, nil, ks, &enL7V)
+var s9TNd = f("name", &if8Aa, nil, nil, ks, &e9TNd)
+var siFBq = f("displayName", &iPs5u, nil, nil, ks, &eiFBq)
+var scKOm = s(&icKOm, &mcKOm, nil, kL, &ecKOm)
+var sp5ag = f("member", &iYBqe, &mYBqe, nil, kT, &ep5ag)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sVWJv = s(&iVWJv, nil, nil, ks, &eVWJv)
+var sIfy4 = s(&iIfy4, nil, nil, ks, &eIfy4)
+var s0a0b = s(&i0a0b, &m0a0b, &t36, kT, &e0a0b)
+var sqpX5 = f("message", &i9iqi, nil, nil, ks, &eqpX5)
+var sHC5n = f("resourceIdentifier", &pString, nil, nil, ks, &eHC5n)
+var ss6ug = f("resourceType", &igfo9, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &iVWJv, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var s69x3 = s(&i69x3, nil, nil, ks, &e69x3)
+var sUl7Y = s(&iUl7Y, nil, nil, ks, &eUl7Y)
+var sBdzT = s(&iBdzT, nil, nil, ks, &eBdzT)
+var sUSNG = s(&iUSNG, &mUSNG, nil, kT, &eUSNG)
+var sFlHl = f("roleArn", &iRsV6, nil, nil, ks, &eFlHl)
+var sFmFo = f("documentName", &pString, nil, nil, ks, &eFmFo)
+var swOdf = f("documentVersion", &pString, nil, nil, ks, &ewOdf)
+var s2rSv = f("targetAccount", &izURv, nil, nil, ks, &e2rSv)
+var s8ZLP = f("parameters", &ixXd9, &mxXd9, nil, kM, &e8ZLP)
+var snsqB = f("dynamicParameters", &iepVH, &mepVH, nil, kM, &ensqB)
+var sPkLf = s(&iPkLf, nil, nil, ks, &ePkLf)
+var sxXd9 = s(&ixXd9, &mxXd9, nil, kM, &exXd9)
+var svgwp = f("key", &pString, nil, nil, ks, &evgwp)
+var s4SbI = f("value", &iMLtv, &mMLtv, nil, kL, &e4SbI)
+var sMLtv = s(&iMLtv, &mMLtv, nil, kL, &eMLtv)
+var sSygv = f("member", &pString, nil, nil, ks, &eSygv)
+var szURv = s(&izURv, nil, nil, ks, &ezURv)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var suFH7 = s(&iuFH7, &muFH7, nil, kM, &euFH7)
+var sbuE9 = f("key", &inU9A, nil, nil, ks, &ebuE9)
+var s28tn = f("value", &iH8rv, nil, nil, ks, &e28tn)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t37, kT, &eOkKV)
+var sJb8b = f("message", &i9iqi, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &iVWJv, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var siCcC = s(&iiCcC, &miCcC, nil, kT, &eiCcC)
+var sYnna = f("incidentRecordArn", &ic9eP, nil, nil, ks, &eYnna)
+var s8gRS = f("eventId", &iInXU, nil, nil, ks, &e8gRS)
+var sw1fH = f("eventTime", &pTimestamp, nil, nil, kt, &ew1fH)
+var sV2sP = f("eventUpdatedTime", &pTimestamp, nil, nil, kt, &eV2sP)
+var soZTu = f("eventType", &iAgFO, nil, nil, ks, &eoZTu)
+var sUxKP = f("eventData", &iMKMZ, nil, nil, ks, &eUxKP)
+var sef3N = f("eventReferences", &ikcun, &mkcun, nil, kL, &eef3N)
+var szqvU = s(&izqvU, nil, nil, ks, &ezqvU)
+var sAgFO = s(&iAgFO, nil, nil, ks, &eAgFO)
+var suxK3 = s(&iuxK3, &muxK3, nil, kT, &euxK3)
+var stjPj = f("source", &iNAfI, nil, nil, ks, &etjPj)
+var sXN9e = f("triggerArn", &ic9eP, nil, nil, ks, &eXN9e)
+var sAJt7 = f("timestamp", &pTimestamp, nil, nil, kt, &eAJt7)
+var sqoaY = f("rawData", &i5rx8, nil, nil, ks, &eqoaY)
+var sjpRz = s(&ijpRz, &mjpRz, nil, kL, &ejpRz)
+var sQSn9 = f("member", &i1PaA, &m1PaA, nil, kU, &eQSn9)
+var s1PaA = s(&i1PaA, &m1PaA, nil, kU, &e1PaA)
+var sxFzm = f("addRegionAction", &iFKKj, &mFKKj, nil, kT, &exFzm)
+var scBum = f("deleteRegionAction", &isrBZ, &msrBZ, nil, kT, &ecBum)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sOfYK = s(&iOfYK, &mOfYK, &t38, kT, &eOfYK)
+var sCVAt = f("message", &i9iqi, nil, nil, ks, &eCVAt)
+var s04xD = s(&i04xD, nil, nil, ks, &e04xD)
+var sOBtp = s(&iOBtp, &mOBtp, nil, kT, &eOBtp)
+var s32hF = f("incidentRecordArn", &ic9eP, nil, nil, ks, &e32hF)
+var sY0Cu = f("findingIds", &iZySW, &mZySW, nil, kL, &eY0Cu)
+var sJVmo = s(&iJVmo, &mJVmo, nil, kT, &eJVmo)
+var sUz1A = f("findings", &iT4I8, &mT4I8, nil, kL, &eUz1A)
+var suoji = f("errors", &iuSGc, &muSGc, nil, kL, &euoji)
+var sN1se = s(&iN1se, &mN1se, nil, kT, &eN1se)
+var s4rdJ = f("regions", &iueUP, &mueUP, nil, kM, &e4rdJ)
+var svjcI = f("clientToken", &iMQq9, nil, nil, ks, &evjcI)
+var s2Kia = f("tags", &i3suJ, &m3suJ, nil, kM, &e2Kia)
+var sbB7T = s(&ibB7T, &mbB7T, nil, kT, &ebB7T)
+var s91rZ = f("arn", &ic9eP, nil, nil, ks, &e91rZ)
+var srLFG = s(&irLFG, &mrLFG, nil, kT, &erLFG)
+var sHc3O = f("clientToken", &iMQq9, nil, nil, ks, &eHc3O)
+var sSlVi = f("name", &if8Aa, nil, nil, ks, &eSlVi)
+var sYMN9 = f("displayName", &iPs5u, nil, nil, ks, &eYMN9)
+var sUjh4 = f("incidentTemplate", &iLBZt, &mLBZt, nil, kT, &eUjh4)
+var svLw7 = f("chatChannel", &i01x2, &m01x2, nil, kU, &evLw7)
+var s3yQU = f("engagements", &i9i2d, &m9i2d, nil, kL, &e3yQU)
+var szsDR = f("actions", &im9Ez, &mm9Ez, nil, kL, &ezsDR)
+var s8BbU = f("tags", &i3suJ, &m3suJ, nil, kM, &e8BbU)
+var ssgFP = f("integrations", &ioHP4, &moHP4, nil, kL, &esgFP)
+var szIqo = s(&izIqo, &mzIqo, nil, kT, &ezIqo)
+var sW9UZ = f("arn", &ic9eP, nil, nil, ks, &eW9UZ)
+var s1GZt = s(&i1GZt, &m1GZt, nil, kT, &e1GZt)
+var smMc0 = f("clientToken", &iMQq9, nil, nil, ks, &emMc0)
+var sV20A = f("incidentRecordArn", &ic9eP, nil, nil, ks, &eV20A)
+var sW4F4 = f("eventTime", &pTimestamp, nil, nil, kt, &eW4F4)
+var sBTqn = f("eventType", &iAgFO, nil, nil, ks, &eBTqn)
+var s8IFl = f("eventData", &iMKMZ, nil, nil, ks, &e8IFl)
+var svqC2 = f("eventReferences", &ikcun, &mkcun, nil, kL, &evqC2)
+var sYTWI = s(&iYTWI, &mYTWI, nil, kT, &eYTWI)
+var st6jb = f("incidentRecordArn", &ic9eP, nil, nil, ks, &et6jb)
+var svCMC = f("eventId", &iInXU, nil, nil, ks, &evCMC)
+var sP9OO = s(&iP9OO, &mP9OO, nil, kT, &eP9OO)
+var szNRq = f("arn", &ic9eP, nil, nil, ks, &ezNRq)
+var sS5xf = s(&iS5xf, nil, nil, kT, &eS5xf)
+var s6JG1 = s(&i6JG1, &m6JG1, nil, kT, &e6JG1)
+var sQinP = f("arn", &ic9eP, nil, &t39, ks, &eQinP)
+var sitGM = s(&iitGM, nil, nil, kT, &eitGM)
+var shSOs = s(&ihSOs, &mhSOs, nil, kT, &ehSOs)
+var s9atv = f("resourceArn", &ic9eP, nil, nil, ks, &e9atv)
+var sqXQq = f("policyId", &iIkLb, nil, nil, ks, &eqXQq)
+var stFn3 = s(&itFn3, nil, nil, kT, &etFn3)
+var sSa7Z = s(&iSa7Z, &mSa7Z, nil, kT, &eSa7Z)
+var s2P3B = f("arn", &ic9eP, nil, nil, ks, &e2P3B)
+var sUcqA = s(&iUcqA, nil, nil, kT, &eUcqA)
+var sdq5B = s(&idq5B, &mdq5B, nil, kT, &edq5B)
+var sxtnj = f("incidentRecordArn", &ic9eP, nil, nil, ks, &extnj)
+var sD50a = f("eventId", &iInXU, nil, nil, ks, &eD50a)
+var sopjl = s(&iopjl, nil, nil, kT, &eopjl)
+var s6tWh = s(&i6tWh, &m6tWh, nil, kT, &e6tWh)
+var svsKh = f("arn", &ic9eP, nil, &t39, ks, &evsKh)
+var sG5M2 = s(&iG5M2, &mG5M2, nil, kT, &eG5M2)
+var sm2ZK = f("incidentRecord", &iMFMX, &mMFMX, nil, kT, &em2ZK)
+var sTk9I = s(&iTk9I, &mTk9I, nil, kT, &eTk9I)
+var sfP5t = f("arn", &ic9eP, nil, &t39, ks, &efP5t)
+var s29a4 = s(&i29a4, &m29a4, nil, kT, &e29a4)
+var sUH8H = f("replicationSet", &iKKbk, &mKKbk, nil, kT, &eUH8H)
+var sHSOI = s(&iHSOI, &mHSOI, nil, kT, &eHSOI)
+var sWDA0 = f("resourceArn", &ic9eP, nil, &t40, ks, &eWDA0)
+var sME5X = f("maxResults", &iXYwW, nil, nil, ki, &eME5X)
+var sR1KJ = f("nextToken", &iEW8R, nil, nil, ks, &eR1KJ)
+var sHlFo = s(&iHlFo, &mHlFo, nil, kT, &eHlFo)
+var sYFMe = f("resourcePolicies", &iFCgr, &mFCgr, nil, kL, &eYFMe)
+var srkdU = f("nextToken", &iEW8R, nil, nil, ks, &erkdU)
+var sTr7y = s(&iTr7y, &mTr7y, nil, kT, &eTr7y)
+var shqTZ = f("arn", &ic9eP, nil, &t39, ks, &ehqTZ)
+var sbM9T = s(&ibM9T, &mbM9T, nil, kT, &ebM9T)
+var sjff7 = f("arn", &ic9eP, nil, nil, ks, &ejff7)
+var sMLKS = f("name", &if8Aa, nil, nil, ks, &eMLKS)
+var stMFD = f("displayName", &iPs5u, nil, nil, ks, &etMFD)
+var sT2kn = f("incidentTemplate", &iLBZt, &mLBZt, nil, kT, &eT2kn)
+var spkIO = f("chatChannel", &i01x2, &m01x2, nil, kU, &epkIO)
+var sgRRM = f("engagements", &i9i2d, &m9i2d, nil, kL, &egRRM)
+var sNfpr = f("actions", &im9Ez, &mm9Ez, nil, kL, &eNfpr)
+var s6OzY = f("integrations", &ioHP4, &moHP4, nil, kL, &e6OzY)
+var sxmkj = s(&ixmkj, &mxmkj, nil, kT, &exmkj)
+var spleH = f("incidentRecordArn", &ic9eP, nil, &t41, ks, &epleH)
+var sS6WY = f("eventId", &iInXU, nil, &t42, ks, &eS6WY)
+var sB5Wk = s(&iB5Wk, &mB5Wk, nil, kT, &eB5Wk)
+var sNU6N = f("event", &iiCcC, &miCcC, nil, kT, &eNU6N)
+var sIMdh = s(&iIMdh, &mIMdh, nil, kT, &eIMdh)
+var sHZBq = f("incidentRecordArn", &ic9eP, nil, nil, ks, &eHZBq)
+var s1UYw = f("maxResults", &pInteger, nil, nil, ki, &e1UYw)
+var sLEPb = f("nextToken", &iEW8R, nil, nil, ks, &eLEPb)
+var sqZ9x = s(&iqZ9x, &mqZ9x, nil, kT, &eqZ9x)
+var sTdMr = f("findings", &ity5D, &mty5D, nil, kL, &eTdMr)
+var sSKe2 = f("nextToken", &iEW8R, nil, nil, ks, &eSKe2)
+var sWwmw = s(&iWwmw, &mWwmw, nil, kT, &eWwmw)
+var sNSu6 = f("filters", &iWXeG, &mWXeG, nil, kL, &eNSu6)
+var syNGk = f("maxResults", &iXYwW, nil, nil, ki, &eyNGk)
+var sfmCZ = f("nextToken", &iEW8R, nil, nil, ks, &efmCZ)
+var scxnt = s(&icxnt, &mcxnt, nil, kT, &ecxnt)
+var sCoSD = f("incidentRecordSummaries", &i8v3N, &m8v3N, nil, kL, &eCoSD)
+var sW0O6 = f("nextToken", &iEW8R, nil, nil, ks, &eW0O6)
+var sAIK1 = s(&iAIK1, &mAIK1, nil, kT, &eAIK1)
+var svdsb = f("incidentRecordArn", &ic9eP, nil, nil, ks, &evdsb)
+var sH2UR = f("maxResults", &iXYwW, nil, nil, ki, &eH2UR)
+var sZpPW = f("nextToken", &iEW8R, nil, nil, ks, &eZpPW)
+var sL3qQ = s(&iL3qQ, &mL3qQ, nil, kT, &eL3qQ)
+var sQQC4 = f("relatedItems", &iqMZF, &mqMZF, nil, kL, &eQQC4)
+var skksV = f("nextToken", &iEW8R, nil, nil, ks, &ekksV)
+var sGPrJ = s(&iGPrJ, &mGPrJ, nil, kT, &eGPrJ)
+var sPOBM = f("maxResults", &iXYwW, nil, nil, ki, &ePOBM)
+var sGTLV = f("nextToken", &iEW8R, nil, nil, ks, &eGTLV)
+var sCZoZ = s(&iCZoZ, &mCZoZ, nil, kT, &eCZoZ)
+var sRD24 = f("replicationSetArns", &iqaH1, &mqaH1, nil, kL, &eRD24)
+var sFUC9 = f("nextToken", &iEW8R, nil, nil, ks, &eFUC9)
+var sB7du = s(&iB7du, &mB7du, nil, kT, &eB7du)
+var s3tcR = f("maxResults", &iXYwW, nil, nil, ki, &e3tcR)
+var sCuiJ = f("nextToken", &iEW8R, nil, nil, ks, &eCuiJ)
+var sVUEW = s(&iVUEW, &mVUEW, nil, kT, &eVUEW)
+var sbIUr = f("responsePlanSummaries", &icKOm, &mcKOm, nil, kL, &ebIUr)
+var sFxzk = f("nextToken", &iEW8R, nil, nil, ks, &eFxzk)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &pString, nil, &t43, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sli9w = s(&ili9w, &mli9w, nil, kT, &eli9w)
+var sI7te = f("incidentRecordArn", &ic9eP, nil, nil, ks, &eI7te)
+var sD76x = f("filters", &iWXeG, &mWXeG, nil, kL, &eD76x)
+var sc2pI = f("sortBy", &izqvU, nil, nil, ks, &ec2pI)
+var sbxvI = f("sortOrder", &iUl7Y, nil, nil, ks, &ebxvI)
+var sipJN = f("maxResults", &iXYwW, nil, nil, ki, &eipJN)
+var sW4a1 = f("nextToken", &iEW8R, nil, nil, ks, &eW4a1)
+var sjMrN = s(&ijMrN, &mjMrN, nil, kT, &ejMrN)
+var s08ZW = f("eventSummaries", &ii7TF, &mi7TF, nil, kL, &e08ZW)
+var syvrE = f("nextToken", &iEW8R, nil, nil, ks, &eyvrE)
+var scZFH = s(&icZFH, &mcZFH, nil, kT, &ecZFH)
+var skYep = f("resourceArn", &ic9eP, nil, nil, ks, &ekYep)
+var s4CHA = f("policy", &iSqGL, nil, nil, ks, &e4CHA)
+var s6Gts = s(&i6Gts, &m6Gts, nil, kT, &e6Gts)
+var sKfil = f("policyId", &iIkLb, nil, nil, ks, &eKfil)
+var scjAp = s(&icjAp, &mcjAp, nil, kT, &ecjAp)
+var sWqzT = f("clientToken", &iMQq9, nil, nil, ks, &eWqzT)
+var sP7tK = f("responsePlanArn", &ic9eP, nil, nil, ks, &eP7tK)
+var s8RqB = f("title", &ih3pa, nil, nil, ks, &e8RqB)
+var sZ8nE = f("impact", &idICR, nil, nil, ki, &eZ8nE)
+var seFY4 = f("triggerDetails", &iuxK3, &muxK3, nil, kT, &eeFY4)
+var stNHd = f("relatedItems", &iqMZF, &mqMZF, nil, kL, &etNHd)
+var sgMP3 = s(&igMP3, &mgMP3, nil, kT, &egMP3)
+var slxEV = f("incidentRecordArn", &ic9eP, nil, nil, ks, &elxEV)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &pString, nil, &t43, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &pString, nil, &t43, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t44, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sYIXS = s(&iYIXS, &mYIXS, nil, kT, &eYIXS)
+var sugpS = f("arn", &ic9eP, nil, nil, ks, &eugpS)
+var srLmO = f("deletionProtected", &pBoolean, nil, nil, kz, &erLmO)
+var suYLM = f("clientToken", &iMQq9, nil, nil, ks, &euYLM)
+var sVimt = s(&iVimt, nil, nil, kT, &eVimt)
+var s2QvP = s(&i2QvP, &m2QvP, nil, kT, &e2QvP)
+var sz5oY = f("clientToken", &iMQq9, nil, nil, ks, &ez5oY)
+var s6lHl = f("arn", &ic9eP, nil, nil, ks, &e6lHl)
+var sH7gU = f("title", &ih3pa, nil, nil, ks, &eH7gU)
+var sYIYh = f("summary", &ifxRd, nil, nil, ks, &eYIYh)
+var sVJkG = f("impact", &idICR, nil, nil, ki, &eVJkG)
+var sfe11 = f("status", &ib8mp, nil, nil, ks, &efe11)
+var szq26 = f("chatChannel", &i01x2, &m01x2, nil, kU, &ezq26)
+var sRy7Q = f("notificationTargets", &irsvX, &mrsvX, nil, kL, &eRy7Q)
+var sWPbw = s(&iWPbw, nil, nil, kT, &eWPbw)
+var sCC34 = s(&iCC34, &mCC34, nil, kT, &eCC34)
+var ss3ok = f("clientToken", &iMQq9, nil, nil, ks, &es3ok)
+var sGa9f = f("incidentRecordArn", &ic9eP, nil, nil, ks, &eGa9f)
+var sw7IU = f("relatedItemsUpdate", &i9QmW, &m9QmW, nil, kU, &ew7IU)
+var sq524 = s(&iq524, nil, nil, kT, &eq524)
+var sB7yQ = s(&iB7yQ, &mB7yQ, nil, kT, &eB7yQ)
+var sTct4 = f("arn", &ic9eP, nil, nil, ks, &eTct4)
+var sf6jc = f("actions", &ijpRz, &mjpRz, nil, kL, &ef6jc)
+var sX4We = f("clientToken", &iMQq9, nil, nil, ks, &eX4We)
+var si5mi = s(&ii5mi, nil, nil, kT, &ei5mi)
+var sV21C = s(&iV21C, &mV21C, nil, kT, &eV21C)
+var sqyqr = f("clientToken", &iMQq9, nil, nil, ks, &eqyqr)
+var so9aP = f("arn", &ic9eP, nil, nil, ks, &eo9aP)
+var sj2Xd = f("displayName", &iPs5u, nil, nil, ks, &ej2Xd)
+var sz1dE = f("incidentTemplateTitle", &ih3pa, nil, nil, ks, &ez1dE)
+var s4kur = f("incidentTemplateImpact", &idICR, nil, nil, ki, &e4kur)
+var sMaES = f("incidentTemplateSummary", &ifxRd, nil, nil, ks, &eMaES)
+var sRWoV = f("incidentTemplateDedupeString", &iWdKA, nil, nil, ks, &eRWoV)
+var s6HAG = f("incidentTemplateNotificationTargets", &irsvX, &mrsvX, nil, kL, &e6HAG)
+var sJlew = f("chatChannel", &i01x2, &m01x2, nil, kU, &eJlew)
+var soxDY = f("engagements", &i9i2d, &m9i2d, nil, kL, &eoxDY)
+var sjbF0 = f("actions", &im9Ez, &mm9Ez, nil, kL, &ejbF0)
+var seEnC = f("incidentTemplateTags", &iuFH7, &muFH7, nil, kM, &eeEnC)
+var sm7DJ = f("integrations", &ioHP4, &moHP4, nil, kL, &em7DJ)
+var sZwrE = s(&iZwrE, nil, nil, kT, &eZwrE)
+var spR0U = s(&ipR0U, &mpR0U, nil, kT, &epR0U)
+var sELqJ = f("clientToken", &iMQq9, nil, nil, ks, &eELqJ)
+var syKfK = f("incidentRecordArn", &ic9eP, nil, nil, ks, &eyKfK)
+var srCNL = f("eventId", &iInXU, nil, nil, ks, &erCNL)
+var sMfPa = f("eventTime", &pTimestamp, nil, nil, kt, &eMfPa)
+var sajDy = f("eventType", &iAgFO, nil, nil, ks, &eajDy)
+var sOcJo = f("eventData", &iMKMZ, nil, nil, ks, &eOcJo)
+var smDub = f("eventReferences", &ikcun, &mkcun, nil, kL, &emDub)
+var s1HGF = s(&i1HGF, nil, nil, kT, &e1HGF)
+
+var BatchGetIncidentFindings = &sxQY9
+
+var CreateReplicationSet = &s8Nyv
+
+var CreateResponsePlan = &sY8YL
+
+var CreateTimelineEvent = &saW7r
+
+var DeleteIncidentRecord = &s65Ow
+
+var DeleteReplicationSet = &smw57
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteResponsePlan = &sjq9W
+
+var DeleteTimelineEvent = &sJZEz
+
+var GetIncidentRecord = &sqdQN
+
+var GetReplicationSet = &shuBN
+
+var GetResourcePolicies = &sf1ZT
+
+var GetResponsePlan = &sQQhd
+
+var GetTimelineEvent = &seGFF
+
+var ListIncidentFindings = &suIoH
+
+var ListIncidentRecords = &stpGI
+
+var ListRelatedItems = &sBgEW
+
+var ListReplicationSets = &sGM24
+
+var ListResponsePlans = &sJl9d
+
+var ListTagsForResource = &sM9Sf
+
+var ListTimelineEvents = &sYzLb
+
+var PutResourcePolicy = &soTjO
+
+var StartIncident = &s6wc0
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDeletionProtection = &s6hKW
+
+var UpdateIncidentRecord = &sIEeN
+
+var UpdateRelatedItems = &sdcV5
+
+var UpdateReplicationSet = &swzLN
+
+var UpdateResponsePlan = &sJ8PT
+
+var UpdateTimelineEvent = &sgUS3
+
+var _SSMIncidents = &sXYR9
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var Action = &swjkT
+var Action_ssmAutomation = &sUTMC
+
+var _ActionsList = &sm9Ez
+var _ActionsList_member = &shDMX
+
+var AddRegionAction = &sFKKj
+var AddRegionAction_regionName = &sS8Hf
+var AddRegionAction_sseKmsKeyId = &sVwgN
+
+var _Arn = &sc9eP
+
+var AttributeValueList = &sCUtn
+var AttributeValueList_stringValues = &sOs1T
+var AttributeValueList_integerValues = &sD8eD
+
+var AutomationExecution = &sskrC
+var AutomationExecution_ssmExecutionArn = &sOjIY
+
+var _AutomationExecutionSet = &s1L2e
+var _AutomationExecutionSet_member = &sn8ZL
+
+var BatchGetIncidentFindingsError = &sju7E
+var BatchGetIncidentFindingsError_findingId = &sV1Po
+var BatchGetIncidentFindingsError_code = &syCsm
+var BatchGetIncidentFindingsError_message = &snnrS
+
+var _BatchGetIncidentFindingsErrorList = &suSGc
+var _BatchGetIncidentFindingsErrorList_member = &ssdhj
+
+var _ChatbotSnsConfigurationSet = &sA4ir
+var _ChatbotSnsConfigurationSet_member = &s3olr
+
+var ChatChannel = &s01x2
+var ChatChannel_empty = &sXeik
+var ChatChannel_chatbotSns = &s30VU
+
+var _ClientToken = &sMQq9
+
+var CloudFormationStackUpdate = &sHqgg
+var CloudFormationStackUpdate_startTime = &s5Cgo
+var CloudFormationStackUpdate_endTime = &szbsK
+var CloudFormationStackUpdate_stackArn = &suTVY
+
+var CodeDeployDeployment = &soVEd
+var CodeDeployDeployment_startTime = &sFEvt
+var CodeDeployDeployment_endTime = &szvzl
+var CodeDeployDeployment_deploymentGroupArn = &sgPWg
+var CodeDeployDeployment_deploymentId = &sAD2o
+
+var Condition = &srMfe
+var Condition_before = &svKeb
+var Condition_after = &s7kSw
+var Condition_equals = &sH21y
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceIdentifier = &sMb9l
+var ConflictException_resourceType = &srLQn
+var ConflictException_retryAfter = &sGw2O
+
+var _DedupeString = &sWdKA
+
+var DeleteRegionAction = &ssrBZ
+var DeleteRegionAction_regionName = &sdOim
+
+var _DynamicSsmParameters = &sepVH
+var _DynamicSsmParameters_key = &sZIvt
+var _DynamicSsmParameters_value = &s629C
+
+var DynamicSsmParameterValue = &seW7b
+var DynamicSsmParameterValue_variable = &sBH5g
+
+var EmptyChatChannel = &svaz7
+
+var _EngagementSet = &s9i2d
+var _EngagementSet_member = &sIEfy
+
+var _EventData = &sMKMZ
+
+var EventReference = &sQQLb
+var EventReference_resource = &skKWj
+var EventReference_relatedItemId = &sO39S
+
+var _EventReferenceList = &skcun
+var _EventReferenceList_member = &sNpav
+
+var EventSummary = &sjCWa
+var EventSummary_incidentRecordArn = &ssAOL
+var EventSummary_eventId = &s4GWx
+var EventSummary_eventTime = &sBmqK
+var EventSummary_eventUpdatedTime = &szmR2
+var EventSummary_eventType = &s1E0O
+var EventSummary_eventReferences = &sHsTl
+
+var _EventSummaryList = &si7TF
+var _EventSummaryList_member = &s5enW
+
+var _ExceptionMessage = &s9iqi
+
+var Filter = &sq2Rq
+var Filter_key = &sSW9v
+var Filter_condition = &sRSoe
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var Finding = &sffV4
+var Finding_id = &surcx
+var Finding_creationTime = &sCHFk
+var Finding_lastModifiedTime = &sK5ri
+var Finding_details = &s4L59
+
+var FindingDetails = &s6KDa
+var FindingDetails_codeDeployDeployment = &sQx6g
+var FindingDetails_cloudFormationStackUpdate = &snqGH
+
+var _FindingId = &sELjV
+
+var _FindingIdList = &sZySW
+var _FindingIdList_member = &s5V67
+
+var _FindingList = &sT4I8
+var _FindingList_member = &sVLVJ
+
+var FindingSummary = &smmrx
+var FindingSummary_id = &sh6Lr
+var FindingSummary_lastModifiedTime = &sG2sd
+
+var _FindingSummaryList = &sty5D
+var _FindingSummaryList_member = &sCtzJ
+
+var _GeneratedId = &s5AfH
+
+var _Impact = &sdICR
+
+var IncidentRecord = &sMFMX
+var IncidentRecord_arn = &sTOQI
+var IncidentRecord_title = &sb6lO
+var IncidentRecord_summary = &sVEcE
+var IncidentRecord_status = &s6o1t
+var IncidentRecord_impact = &sKlNn
+var IncidentRecord_creationTime = &sheWR
+var IncidentRecord_resolvedTime = &srEfL
+var IncidentRecord_lastModifiedTime = &sTixY
+var IncidentRecord_lastModifiedBy = &ssUuP
+var IncidentRecord_automationExecutions = &sbb7S
+var IncidentRecord_incidentRecordSource = &sUcDf
+var IncidentRecord_dedupeString = &sP0tp
+var IncidentRecord_chatChannel = &s0qH6
+var IncidentRecord_notificationTargets = &shdMn
+
+var IncidentRecordSource = &sryap
+var IncidentRecordSource_createdBy = &sU2Pg
+var IncidentRecordSource_invokedBy = &sJiyl
+var IncidentRecordSource_resourceArn = &sViRa
+var IncidentRecordSource_source = &sRGz3
+
+var _IncidentRecordStatus = &sb8mp
+
+var IncidentRecordSummary = &sYI13
+var IncidentRecordSummary_arn = &s4S69
+var IncidentRecordSummary_title = &sMH8Q
+var IncidentRecordSummary_status = &s38ou
+var IncidentRecordSummary_impact = &sqAFX
+var IncidentRecordSummary_creationTime = &sH1Nd
+var IncidentRecordSummary_resolvedTime = &sQBpq
+var IncidentRecordSummary_incidentRecordSource = &sDNJL
+
+var _IncidentRecordSummaryList = &s8v3N
+var _IncidentRecordSummaryList_member = &sfwEV
+
+var _IncidentSource = &sNAfI
+
+var _IncidentSummary = &sfxRd
+
+var IncidentTemplate = &sLBZt
+var IncidentTemplate_title = &s3blL
+var IncidentTemplate_impact = &spOsH
+var IncidentTemplate_summary = &sXkxS
+var IncidentTemplate_dedupeString = &s1Hi7
+var IncidentTemplate_notificationTargets = &sH0Hi
+var IncidentTemplate_incidentTags = &scisK
+
+var _IncidentTitle = &sh3pa
+
+var _IntegerList = &sXs6v
+var _IntegerList_member = &sZgJy
+
+var Integration = &sIbdj
+var Integration_pagerDutyConfiguration = &sTV8E
+
+var _Integrations = &soHP4
+var _Integrations_member = &sfhvZ
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var ItemIdentifier = &sEbuE
+var ItemIdentifier_value = &szKsD
+var ItemIdentifier_type = &s5xDv
+
+var _ItemType = &sOizP
+
+var ItemValue = &sa6Ns
+var ItemValue_arn = &sIkmZ
+var ItemValue_url = &sOKJj
+var ItemValue_metricDefinition = &swh0d
+var ItemValue_pagerDutyIncidentDetail = &sRqrF
+
+var _MaxResults = &sXYwW
+
+var _MetricDefinition = &sl9BI
+
+var _NextToken = &sEW8R
+
+var NotificationTargetItem = &sWJ8g
+var NotificationTargetItem_snsTopicArn = &sa15o
+
+var _NotificationTargetSet = &srsvX
+var _NotificationTargetSet_member = &sqwiZ
+
+var PagerDutyConfiguration = &sSyv8
+var PagerDutyConfiguration_name = &sgmDT
+var PagerDutyConfiguration_secretId = &sya30
+var PagerDutyConfiguration_pagerDutyIncidentConfiguration = &s8yo9
+
+var PagerDutyIncidentConfiguration = &sg7MX
+var PagerDutyIncidentConfiguration_serviceId = &sCCrq
+
+var PagerDutyIncidentDetail = &s7wSu
+var PagerDutyIncidentDetail_id = &scKAQ
+var PagerDutyIncidentDetail_autoResolve = &sR4wi
+var PagerDutyIncidentDetail_secretId = &sQEKw
+
+var _Policy = &sSqGL
+
+var _PolicyId = &sIkLb
+
+var _RawData = &s5rx8
+
+var RegionInfo = &s814e
+var RegionInfo_sseKmsKeyId = &sYV0u
+var RegionInfo_status = &sYykU
+var RegionInfo_statusMessage = &sj6HR
+var RegionInfo_statusUpdateDateTime = &sShXC
+
+var _RegionInfoMap = &srCjR
+var _RegionInfoMap_key = &sQqlR
+var _RegionInfoMap_value = &sU43N
+
+var _RegionMapInput = &sueUP
+var _RegionMapInput_key = &sQ0fK
+var _RegionMapInput_value = &s7KWz
+
+var RegionMapInputValue = &sHh5S
+var RegionMapInputValue_sseKmsKeyId = &s8KpG
+
+var _RegionName = &sBeaJ
+
+var _RegionStatus = &snsaH
+
+var RelatedItem = &s1xU9
+var RelatedItem_identifier = &s2mVE
+var RelatedItem_title = &ss54G
+var RelatedItem_generatedId = &slzNZ
+
+var _RelatedItemList = &sqMZF
+var _RelatedItemList_member = &shkdc
+
+var RelatedItemsUpdate = &s9QmW
+var RelatedItemsUpdate_itemToAdd = &sjeWY
+var RelatedItemsUpdate_itemToRemove = &s2wD4
+
+var ReplicationSet = &sKKbk
+var ReplicationSet_arn = &stC6m
+var ReplicationSet_regionMap = &sJ0v0
+var ReplicationSet_status = &srPiv
+var ReplicationSet_deletionProtected = &sUbfj
+var ReplicationSet_createdTime = &sW7ms
+var ReplicationSet_createdBy = &sR2S9
+var ReplicationSet_lastModifiedTime = &s77Z1
+var ReplicationSet_lastModifiedBy = &srA2V
+
+var _ReplicationSetArnList = &sqaH1
+var _ReplicationSetArnList_member = &spxfP
+
+var _ReplicationSetStatus = &sIJgW
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceIdentifier = &s1s1E
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ResourcePolicy = &s0E6U
+var ResourcePolicy_policyDocument = &s1Vbh
+var ResourcePolicy_policyId = &sVYwT
+var ResourcePolicy_ramResourceShareRegion = &sOGG7
+
+var _ResourcePolicyList = &sFCgr
+var _ResourcePolicyList_member = &stVyf
+
+var _ResourceType = &sgfo9
+
+var _ResponsePlanDisplayName = &sPs5u
+
+var _ResponsePlanName = &sf8Aa
+
+var ResponsePlanSummary = &sYBqe
+var ResponsePlanSummary_arn = &snL7V
+var ResponsePlanSummary_name = &s9TNd
+var ResponsePlanSummary_displayName = &siFBq
+
+var _ResponsePlanSummaryList = &scKOm
+var _ResponsePlanSummaryList_member = &sp5ag
+
+var _RoleArn = &sRsV6
+
+var _ServiceCode = &sVWJv
+
+var _ServicePrincipal = &sIfy4
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceIdentifier = &sHC5n
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _SnsArn = &s69x3
+
+var _SortOrder = &sUl7Y
+
+var _SseKmsKey = &sBdzT
+
+var SsmAutomation = &sUSNG
+var SsmAutomation_roleArn = &sFlHl
+var SsmAutomation_documentName = &sFmFo
+var SsmAutomation_documentVersion = &swOdf
+var SsmAutomation_targetAccount = &s2rSv
+var SsmAutomation_parameters = &s8ZLP
+var SsmAutomation_dynamicParameters = &snsqB
+
+var _SsmContactsArn = &sPkLf
+
+var _SsmParameters = &sxXd9
+var _SsmParameters_key = &svgwp
+var _SsmParameters_value = &s4SbI
+
+var _SsmParameterValues = &sMLtv
+var _SsmParameterValues_member = &sSygv
+
+var _SsmTargetAccount = &szURv
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagMapUpdate = &suFH7
+var _TagMapUpdate_key = &sbuE9
+var _TagMapUpdate_value = &s28tn
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+
+var TimelineEvent = &siCcC
+var TimelineEvent_incidentRecordArn = &sYnna
+var TimelineEvent_eventId = &s8gRS
+var TimelineEvent_eventTime = &sw1fH
+var TimelineEvent_eventUpdatedTime = &sV2sP
+var TimelineEvent_eventType = &soZTu
+var TimelineEvent_eventData = &sUxKP
+var TimelineEvent_eventReferences = &sef3N
+
+var _TimelineEventSort = &szqvU
+
+var _TimelineEventType = &sAgFO
+
+var TriggerDetails = &suxK3
+var TriggerDetails_source = &stjPj
+var TriggerDetails_triggerArn = &sXN9e
+var TriggerDetails_timestamp = &sAJt7
+var TriggerDetails_rawData = &sqoaY
+
+var _UpdateActionList = &sjpRz
+var _UpdateActionList_member = &sQSn9
+
+var UpdateReplicationSetAction = &s1PaA
+var UpdateReplicationSetAction_addRegionAction = &sxFzm
+var UpdateReplicationSetAction_deleteRegionAction = &scBum
+
+var _Url = &s0vDA
+
+var _UUID = &sInXU
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _VariableType = &s04xD
+
+var BatchGetIncidentFindingsInput = &sOBtp
+var BatchGetIncidentFindingsInput_incidentRecordArn = &s32hF
+var BatchGetIncidentFindingsInput_findingIds = &sY0Cu
+
+var BatchGetIncidentFindingsOutput = &sJVmo
+var BatchGetIncidentFindingsOutput_findings = &sUz1A
+var BatchGetIncidentFindingsOutput_errors = &suoji
+
+var CreateReplicationSetInput = &sN1se
+var CreateReplicationSetInput_regions = &s4rdJ
+var CreateReplicationSetInput_clientToken = &svjcI
+var CreateReplicationSetInput_tags = &s2Kia
+
+var CreateReplicationSetOutput = &sbB7T
+var CreateReplicationSetOutput_arn = &s91rZ
+
+var CreateResponsePlanInput = &srLFG
+var CreateResponsePlanInput_clientToken = &sHc3O
+var CreateResponsePlanInput_name = &sSlVi
+var CreateResponsePlanInput_displayName = &sYMN9
+var CreateResponsePlanInput_incidentTemplate = &sUjh4
+var CreateResponsePlanInput_chatChannel = &svLw7
+var CreateResponsePlanInput_engagements = &s3yQU
+var CreateResponsePlanInput_actions = &szsDR
+var CreateResponsePlanInput_tags = &s8BbU
+var CreateResponsePlanInput_integrations = &ssgFP
+
+var CreateResponsePlanOutput = &szIqo
+var CreateResponsePlanOutput_arn = &sW9UZ
+
+var CreateTimelineEventInput = &s1GZt
+var CreateTimelineEventInput_clientToken = &smMc0
+var CreateTimelineEventInput_incidentRecordArn = &sV20A
+var CreateTimelineEventInput_eventTime = &sW4F4
+var CreateTimelineEventInput_eventType = &sBTqn
+var CreateTimelineEventInput_eventData = &s8IFl
+var CreateTimelineEventInput_eventReferences = &svqC2
+
+var CreateTimelineEventOutput = &sYTWI
+var CreateTimelineEventOutput_incidentRecordArn = &st6jb
+var CreateTimelineEventOutput_eventId = &svCMC
+
+var DeleteIncidentRecordInput = &sP9OO
+var DeleteIncidentRecordInput_arn = &szNRq
+
+var DeleteIncidentRecordOutput = &sS5xf
+
+var DeleteReplicationSetInput = &s6JG1
+var DeleteReplicationSetInput_arn = &sQinP
+
+var DeleteReplicationSetOutput = &sitGM
+
+var DeleteResourcePolicyInput = &shSOs
+var DeleteResourcePolicyInput_resourceArn = &s9atv
+var DeleteResourcePolicyInput_policyId = &sqXQq
+
+var DeleteResourcePolicyOutput = &stFn3
+
+var DeleteResponsePlanInput = &sSa7Z
+var DeleteResponsePlanInput_arn = &s2P3B
+
+var DeleteResponsePlanOutput = &sUcqA
+
+var DeleteTimelineEventInput = &sdq5B
+var DeleteTimelineEventInput_incidentRecordArn = &sxtnj
+var DeleteTimelineEventInput_eventId = &sD50a
+
+var DeleteTimelineEventOutput = &sopjl
+
+var GetIncidentRecordInput = &s6tWh
+var GetIncidentRecordInput_arn = &svsKh
+
+var GetIncidentRecordOutput = &sG5M2
+var GetIncidentRecordOutput_incidentRecord = &sm2ZK
+
+var GetReplicationSetInput = &sTk9I
+var GetReplicationSetInput_arn = &sfP5t
+
+var GetReplicationSetOutput = &s29a4
+var GetReplicationSetOutput_replicationSet = &sUH8H
+
+var GetResourcePoliciesInput = &sHSOI
+var GetResourcePoliciesInput_resourceArn = &sWDA0
+var GetResourcePoliciesInput_maxResults = &sME5X
+var GetResourcePoliciesInput_nextToken = &sR1KJ
+
+var GetResourcePoliciesOutput = &sHlFo
+var GetResourcePoliciesOutput_resourcePolicies = &sYFMe
+var GetResourcePoliciesOutput_nextToken = &srkdU
+
+var GetResponsePlanInput = &sTr7y
+var GetResponsePlanInput_arn = &shqTZ
+
+var GetResponsePlanOutput = &sbM9T
+var GetResponsePlanOutput_arn = &sjff7
+var GetResponsePlanOutput_name = &sMLKS
+var GetResponsePlanOutput_displayName = &stMFD
+var GetResponsePlanOutput_incidentTemplate = &sT2kn
+var GetResponsePlanOutput_chatChannel = &spkIO
+var GetResponsePlanOutput_engagements = &sgRRM
+var GetResponsePlanOutput_actions = &sNfpr
+var GetResponsePlanOutput_integrations = &s6OzY
+
+var GetTimelineEventInput = &sxmkj
+var GetTimelineEventInput_incidentRecordArn = &spleH
+var GetTimelineEventInput_eventId = &sS6WY
+
+var GetTimelineEventOutput = &sB5Wk
+var GetTimelineEventOutput_event = &sNU6N
+
+var ListIncidentFindingsInput = &sIMdh
+var ListIncidentFindingsInput_incidentRecordArn = &sHZBq
+var ListIncidentFindingsInput_maxResults = &s1UYw
+var ListIncidentFindingsInput_nextToken = &sLEPb
+
+var ListIncidentFindingsOutput = &sqZ9x
+var ListIncidentFindingsOutput_findings = &sTdMr
+var ListIncidentFindingsOutput_nextToken = &sSKe2
+
+var ListIncidentRecordsInput = &sWwmw
+var ListIncidentRecordsInput_filters = &sNSu6
+var ListIncidentRecordsInput_maxResults = &syNGk
+var ListIncidentRecordsInput_nextToken = &sfmCZ
+
+var ListIncidentRecordsOutput = &scxnt
+var ListIncidentRecordsOutput_incidentRecordSummaries = &sCoSD
+var ListIncidentRecordsOutput_nextToken = &sW0O6
+
+var ListRelatedItemsInput = &sAIK1
+var ListRelatedItemsInput_incidentRecordArn = &svdsb
+var ListRelatedItemsInput_maxResults = &sH2UR
+var ListRelatedItemsInput_nextToken = &sZpPW
+
+var ListRelatedItemsOutput = &sL3qQ
+var ListRelatedItemsOutput_relatedItems = &sQQC4
+var ListRelatedItemsOutput_nextToken = &skksV
+
+var ListReplicationSetsInput = &sGPrJ
+var ListReplicationSetsInput_maxResults = &sPOBM
+var ListReplicationSetsInput_nextToken = &sGTLV
+
+var ListReplicationSetsOutput = &sCZoZ
+var ListReplicationSetsOutput_replicationSetArns = &sRD24
+var ListReplicationSetsOutput_nextToken = &sFUC9
+
+var ListResponsePlansInput = &sB7du
+var ListResponsePlansInput_maxResults = &s3tcR
+var ListResponsePlansInput_nextToken = &sCuiJ
+
+var ListResponsePlansOutput = &sVUEW
+var ListResponsePlansOutput_responsePlanSummaries = &sbIUr
+var ListResponsePlansOutput_nextToken = &sFxzk
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListTimelineEventsInput = &sli9w
+var ListTimelineEventsInput_incidentRecordArn = &sI7te
+var ListTimelineEventsInput_filters = &sD76x
+var ListTimelineEventsInput_sortBy = &sc2pI
+var ListTimelineEventsInput_sortOrder = &sbxvI
+var ListTimelineEventsInput_maxResults = &sipJN
+var ListTimelineEventsInput_nextToken = &sW4a1
+
+var ListTimelineEventsOutput = &sjMrN
+var ListTimelineEventsOutput_eventSummaries = &s08ZW
+var ListTimelineEventsOutput_nextToken = &syvrE
+
+var PutResourcePolicyInput = &scZFH
+var PutResourcePolicyInput_resourceArn = &skYep
+var PutResourcePolicyInput_policy = &s4CHA
+
+var PutResourcePolicyOutput = &s6Gts
+var PutResourcePolicyOutput_policyId = &sKfil
+
+var StartIncidentInput = &scjAp
+var StartIncidentInput_clientToken = &sWqzT
+var StartIncidentInput_responsePlanArn = &sP7tK
+var StartIncidentInput_title = &s8RqB
+var StartIncidentInput_impact = &sZ8nE
+var StartIncidentInput_triggerDetails = &seFY4
+var StartIncidentInput_relatedItems = &stNHd
+
+var StartIncidentOutput = &sgMP3
+var StartIncidentOutput_incidentRecordArn = &slxEV
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateDeletionProtectionInput = &sYIXS
+var UpdateDeletionProtectionInput_arn = &sugpS
+var UpdateDeletionProtectionInput_deletionProtected = &srLmO
+var UpdateDeletionProtectionInput_clientToken = &suYLM
+
+var UpdateDeletionProtectionOutput = &sVimt
+
+var UpdateIncidentRecordInput = &s2QvP
+var UpdateIncidentRecordInput_clientToken = &sz5oY
+var UpdateIncidentRecordInput_arn = &s6lHl
+var UpdateIncidentRecordInput_title = &sH7gU
+var UpdateIncidentRecordInput_summary = &sYIYh
+var UpdateIncidentRecordInput_impact = &sVJkG
+var UpdateIncidentRecordInput_status = &sfe11
+var UpdateIncidentRecordInput_chatChannel = &szq26
+var UpdateIncidentRecordInput_notificationTargets = &sRy7Q
+
+var UpdateIncidentRecordOutput = &sWPbw
+
+var UpdateRelatedItemsInput = &sCC34
+var UpdateRelatedItemsInput_clientToken = &ss3ok
+var UpdateRelatedItemsInput_incidentRecordArn = &sGa9f
+var UpdateRelatedItemsInput_relatedItemsUpdate = &sw7IU
+
+var UpdateRelatedItemsOutput = &sq524
+
+var UpdateReplicationSetInput = &sB7yQ
+var UpdateReplicationSetInput_arn = &sTct4
+var UpdateReplicationSetInput_actions = &sf6jc
+var UpdateReplicationSetInput_clientToken = &sX4We
+
+var UpdateReplicationSetOutput = &si5mi
+
+var UpdateResponsePlanInput = &sV21C
+var UpdateResponsePlanInput_clientToken = &sqyqr
+var UpdateResponsePlanInput_arn = &so9aP
+var UpdateResponsePlanInput_displayName = &sj2Xd
+var UpdateResponsePlanInput_incidentTemplateTitle = &sz1dE
+var UpdateResponsePlanInput_incidentTemplateImpact = &s4kur
+var UpdateResponsePlanInput_incidentTemplateSummary = &sMaES
+var UpdateResponsePlanInput_incidentTemplateDedupeString = &sRWoV
+var UpdateResponsePlanInput_incidentTemplateNotificationTargets = &s6HAG
+var UpdateResponsePlanInput_chatChannel = &sJlew
+var UpdateResponsePlanInput_engagements = &soxDY
+var UpdateResponsePlanInput_actions = &sjbF0
+var UpdateResponsePlanInput_incidentTemplateTags = &seEnC
+var UpdateResponsePlanInput_integrations = &sm7DJ
+
+var UpdateResponsePlanOutput = &sZwrE
+
+var UpdateTimelineEventInput = &spR0U
+var UpdateTimelineEventInput_clientToken = &sELqJ
+var UpdateTimelineEventInput_incidentRecordArn = &syKfK
+var UpdateTimelineEventInput_eventId = &srCNL
+var UpdateTimelineEventInput_eventTime = &sMfPa
+var UpdateTimelineEventInput_eventType = &sajDy
+var UpdateTimelineEventInput_eventData = &sOcJo
+var UpdateTimelineEventInput_eventReferences = &smDub
+
+var UpdateTimelineEventOutput = &s1HGF
+
+var SSMIncidents = &smithy.ServiceSchema{Schema: &sXYR9, Version: "2018-05-10"}

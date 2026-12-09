@@ -7,939 +7,819 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eExecuteSamplingOperation                                         smithy.SchemaExtensions
-	eExecuteTrainingOperation                                         smithy.SchemaExtensions
-	eGetSamplingOperationResult                                       smithy.SchemaExtensions
-	eGetTrainingOperationResult                                       smithy.SchemaExtensions
-	eSampleTrainingSession                                            smithy.SchemaExtensions
-	eSampleTrainingSessionWithResponseStream                          smithy.SchemaExtensions
-	e_LegoRouterService                                               smithy.SchemaExtensions
-	eAdamParamsConfig                                                 smithy.SchemaExtensions
-	eAdamParamsConfig_learningRate                                    smithy.SchemaExtensions
-	eAdamParamsConfig_beta1                                           smithy.SchemaExtensions
-	eAdamParamsConfig_beta2                                           smithy.SchemaExtensions
-	eAdamParamsConfig_eps                                             smithy.SchemaExtensions
-	eAdamParamsConfig_weightDecay                                     smithy.SchemaExtensions
-	eAdamParamsConfig_gradClipNorm                                    smithy.SchemaExtensions
-	eAdamParamsConfig_loraPlusLrRatio                                 smithy.SchemaExtensions
-	e_ClientToken                                                     smithy.SchemaExtensions
-	eComputeLogprobsConfig                                            smithy.SchemaExtensions
-	eComputeLogprobsConfig_prompt                                     smithy.SchemaExtensions
-	eComputeLogprobsConfig_modelPackageArn                            smithy.SchemaExtensions
-	eComputeLogprobsResult                                            smithy.SchemaExtensions
-	eComputeLogprobsResult_logprobs                                   smithy.SchemaExtensions
-	eConflictException                                                smithy.SchemaExtensions
-	eConflictException_message                                        smithy.SchemaExtensions
-	eDatum                                                            smithy.SchemaExtensions
-	eDatum_modelInput                                                 smithy.SchemaExtensions
-	eDatum_lossFnInputs                                               smithy.SchemaExtensions
-	e_DatumList                                                       smithy.SchemaExtensions
-	e_DatumList_member                                                smithy.SchemaExtensions
-	e_DoubleList                                                      smithy.SchemaExtensions
-	e_DoubleList_member                                               smithy.SchemaExtensions
-	eEncodedTextChunk                                                 smithy.SchemaExtensions
-	eEncodedTextChunk_tokens                                          smithy.SchemaExtensions
-	eEncodedTextChunk_type                                            smithy.SchemaExtensions
-	e_EncodedTextChunkList                                            smithy.SchemaExtensions
-	e_EncodedTextChunkList_member                                     smithy.SchemaExtensions
-	eEncodedTextChunkType                                             smithy.SchemaExtensions
-	eEncodedTextChunkType_ENCODED_TEXT                                smithy.SchemaExtensions
-	eForwardBackwardConfig                                            smithy.SchemaExtensions
-	eForwardBackwardConfig_lossFnName                                 smithy.SchemaExtensions
-	eForwardBackwardConfig_datumList                                  smithy.SchemaExtensions
-	eForwardBackwardConfig_lossFnConfig                               smithy.SchemaExtensions
-	eForwardBackwardResult                                            smithy.SchemaExtensions
-	eForwardBackwardResult_lossFnOutputType                           smithy.SchemaExtensions
-	eForwardBackwardResult_lossFnOutputs                              smithy.SchemaExtensions
-	eForwardBackwardResult_metrics                                    smithy.SchemaExtensions
-	eForwardBackwardResult_tokenUsage                                 smithy.SchemaExtensions
-	eForwardConfig                                                    smithy.SchemaExtensions
-	eForwardConfig_lossFnName                                         smithy.SchemaExtensions
-	eForwardConfig_datumList                                          smithy.SchemaExtensions
-	eForwardConfig_lossFnConfig                                       smithy.SchemaExtensions
-	eForwardResult                                                    smithy.SchemaExtensions
-	eForwardResult_lossFnOutputType                                   smithy.SchemaExtensions
-	eForwardResult_lossFnOutputs                                      smithy.SchemaExtensions
-	eForwardResult_metrics                                            smithy.SchemaExtensions
-	eForwardResult_tokenUsage                                         smithy.SchemaExtensions
-	e_InferenceBody                                                   smithy.SchemaExtensions
-	e_IntegerList                                                     smithy.SchemaExtensions
-	e_IntegerList_member                                              smithy.SchemaExtensions
-	eInternalServerException                                          smithy.SchemaExtensions
-	eInternalServerException_message                                  smithy.SchemaExtensions
-	eLoadStateConfig                                                  smithy.SchemaExtensions
-	eLoadStateConfig_modelPackageArn                                  smithy.SchemaExtensions
-	eLoadStateConfig_loadOptimizer                                    smithy.SchemaExtensions
-	eLoadStateResult                                                  smithy.SchemaExtensions
-	eLoadWeightsForSamplingConfig                                     smithy.SchemaExtensions
-	eLoadWeightsForSamplingConfig_modelPackageArn                     smithy.SchemaExtensions
-	eLoadWeightsForSamplingResult                                     smithy.SchemaExtensions
-	eLossFnName                                                       smithy.SchemaExtensions
-	eLossFnName_CROSS_ENTROPY                                         smithy.SchemaExtensions
-	eLossFnName_IMPORTANCE_SAMPLING                                   smithy.SchemaExtensions
-	eLossFnName_PPO                                                   smithy.SchemaExtensions
-	eLossFnName_CISPO                                                 smithy.SchemaExtensions
-	e_MetricsMap                                                      smithy.SchemaExtensions
-	e_MetricsMap_key                                                  smithy.SchemaExtensions
-	e_MetricsMap_value                                                smithy.SchemaExtensions
-	eModelInput                                                       smithy.SchemaExtensions
-	eModelInput_chunks                                                smithy.SchemaExtensions
-	eOperationConfig                                                  smithy.SchemaExtensions
-	eOperationConfig_forward                                          smithy.SchemaExtensions
-	eOperationConfig_forwardBackward                                  smithy.SchemaExtensions
-	eOperationConfig_optimizerStep                                    smithy.SchemaExtensions
-	eOperationConfig_saveWeights                                      smithy.SchemaExtensions
-	eOperationConfig_saveState                                        smithy.SchemaExtensions
-	eOperationConfig_loadState                                        smithy.SchemaExtensions
-	e_OperationId                                                     smithy.SchemaExtensions
-	eOperationResult                                                  smithy.SchemaExtensions
-	eOperationResult_forward                                          smithy.SchemaExtensions
-	eOperationResult_forwardBackward                                  smithy.SchemaExtensions
-	eOperationResult_optimizerStep                                    smithy.SchemaExtensions
-	eOperationResult_saveWeights                                      smithy.SchemaExtensions
-	eOperationResult_saveState                                        smithy.SchemaExtensions
-	eOperationResult_loadState                                        smithy.SchemaExtensions
-	eOptimizerStepConfig                                              smithy.SchemaExtensions
-	eOptimizerStepConfig_adamParamsConfig                             smithy.SchemaExtensions
-	eOptimizerStepResult                                              smithy.SchemaExtensions
-	eOptimizerStepResult_metrics                                      smithy.SchemaExtensions
-	eRequestStatus                                                    smithy.SchemaExtensions
-	eRequestStatus_PENDING                                            smithy.SchemaExtensions
-	eRequestStatus_IN_PROGRESS                                        smithy.SchemaExtensions
-	eRequestStatus_COMPLETED                                          smithy.SchemaExtensions
-	eRequestStatus_FAILED                                             smithy.SchemaExtensions
-	eRequestStatus_SKIPPED                                            smithy.SchemaExtensions
-	eResourceNotFoundException                                        smithy.SchemaExtensions
-	eResourceNotFoundException_message                                smithy.SchemaExtensions
-	eSampleConfig                                                     smithy.SchemaExtensions
-	eSampleConfig_prompt                                              smithy.SchemaExtensions
-	eSampleConfig_numSamples                                          smithy.SchemaExtensions
-	eSampleConfig_samplingParams                                      smithy.SchemaExtensions
-	eSampleConfig_includePromptLogprobs                               smithy.SchemaExtensions
-	eSampleConfig_topkPromptLogprobs                                  smithy.SchemaExtensions
-	eSampleConfig_modelPackageArn                                     smithy.SchemaExtensions
-	eSampledSequence                                                  smithy.SchemaExtensions
-	eSampledSequence_stopReason                                       smithy.SchemaExtensions
-	eSampledSequence_tokens                                           smithy.SchemaExtensions
-	eSampledSequence_logprobs                                         smithy.SchemaExtensions
-	eSampledSequence_tokenUsage                                       smithy.SchemaExtensions
-	e_SampledSequenceList                                             smithy.SchemaExtensions
-	e_SampledSequenceList_member                                      smithy.SchemaExtensions
-	eSampleOperationConfig                                            smithy.SchemaExtensions
-	eSampleOperationConfig_sample                                     smithy.SchemaExtensions
-	eSampleOperationConfig_computeLogprobs                            smithy.SchemaExtensions
-	eSampleOperationConfig_loadWeightsForSampling                     smithy.SchemaExtensions
-	eSampleOperationResult                                            smithy.SchemaExtensions
-	eSampleOperationResult_sample                                     smithy.SchemaExtensions
-	eSampleOperationResult_computeLogprobs                            smithy.SchemaExtensions
-	eSampleOperationResult_loadWeightsForSampling                     smithy.SchemaExtensions
-	eSampleResponse                                                   smithy.SchemaExtensions
-	eSampleResponse_sequences                                         smithy.SchemaExtensions
-	eSampleResponse_promptLogprobs                                    smithy.SchemaExtensions
-	eSampleResponse_topkPromptLogprobs                                smithy.SchemaExtensions
-	e_SampleResponseStream                                            smithy.SchemaExtensions
-	eSampleTokenUsage                                                 smithy.SchemaExtensions
-	eSampleTokenUsage_prefill                                         smithy.SchemaExtensions
-	eSampleTokenUsage_decode                                          smithy.SchemaExtensions
-	eSamplingParams                                                   smithy.SchemaExtensions
-	eSamplingParams_maxTokens                                         smithy.SchemaExtensions
-	eSamplingParams_temperature                                       smithy.SchemaExtensions
-	eSamplingParams_topK                                              smithy.SchemaExtensions
-	eSamplingParams_topP                                              smithy.SchemaExtensions
-	eSamplingParams_seed                                              smithy.SchemaExtensions
-	eSamplingParams_stop                                              smithy.SchemaExtensions
-	eSaveStateConfig                                                  smithy.SchemaExtensions
-	eSaveStateConfig_description                                      smithy.SchemaExtensions
-	eSaveStateResult                                                  smithy.SchemaExtensions
-	eSaveStateResult_modelPackageArn                                  smithy.SchemaExtensions
-	eSaveWeightsConfig                                                smithy.SchemaExtensions
-	eSaveWeightsConfig_mergeWeights                                   smithy.SchemaExtensions
-	eSaveWeightsConfig_description                                    smithy.SchemaExtensions
-	eSaveWeightsResult                                                smithy.SchemaExtensions
-	eSaveWeightsResult_modelPackageArn                                smithy.SchemaExtensions
-	e_SequenceNumber                                                  smithy.SchemaExtensions
-	eStopReason                                                       smithy.SchemaExtensions
-	eStopReason_STOP                                                  smithy.SchemaExtensions
-	eStopReason_LENGTH                                                smithy.SchemaExtensions
-	e_StopSequenceList                                                smithy.SchemaExtensions
-	e_StopSequenceList_member                                         smithy.SchemaExtensions
-	eTensorData                                                       smithy.SchemaExtensions
-	eTensorData_data                                                  smithy.SchemaExtensions
-	eTensorData_dtype                                                 smithy.SchemaExtensions
-	eTensorData_shape                                                 smithy.SchemaExtensions
-	e_TensorDataMap                                                   smithy.SchemaExtensions
-	e_TensorDataMap_key                                               smithy.SchemaExtensions
-	e_TensorDataMap_value                                             smithy.SchemaExtensions
-	e_TensorDataMapList                                               smithy.SchemaExtensions
-	e_TensorDataMapList_member                                        smithy.SchemaExtensions
-	eThrottlingException                                              smithy.SchemaExtensions
-	eThrottlingException_message                                      smithy.SchemaExtensions
-	eTokenLogprob                                                     smithy.SchemaExtensions
-	eTokenLogprob_tokenId                                             smithy.SchemaExtensions
-	eTokenLogprob_logprob                                             smithy.SchemaExtensions
-	e_TokenLogprobList                                                smithy.SchemaExtensions
-	e_TokenLogprobList_member                                         smithy.SchemaExtensions
-	e_TopkPromptLogprobsList                                          smithy.SchemaExtensions
-	e_TopkPromptLogprobsList_member                                   smithy.SchemaExtensions
-	e_TrainingSessionName                                             smithy.SchemaExtensions
-	eTrainingTokenUsage                                               smithy.SchemaExtensions
-	eTrainingTokenUsage_trainingTokens                                smithy.SchemaExtensions
-	eValidationException                                              smithy.SchemaExtensions
-	eValidationException_message                                      smithy.SchemaExtensions
-	eExecuteSamplingOperationInput                                    smithy.SchemaExtensions
-	eExecuteSamplingOperationInput_trainingSessionName                smithy.SchemaExtensions
-	eExecuteSamplingOperationInput_operationConfig                    smithy.SchemaExtensions
-	eExecuteSamplingOperationOutput                                   smithy.SchemaExtensions
-	eExecuteSamplingOperationOutput_operationId                       smithy.SchemaExtensions
-	eExecuteTrainingOperationInput                                    smithy.SchemaExtensions
-	eExecuteTrainingOperationInput_trainingSessionName                smithy.SchemaExtensions
-	eExecuteTrainingOperationInput_sequenceNumber                     smithy.SchemaExtensions
-	eExecuteTrainingOperationInput_clientToken                        smithy.SchemaExtensions
-	eExecuteTrainingOperationInput_operationConfig                    smithy.SchemaExtensions
-	eExecuteTrainingOperationOutput                                   smithy.SchemaExtensions
-	eExecuteTrainingOperationOutput_operationId                       smithy.SchemaExtensions
-	eGetSamplingOperationResultInput                                  smithy.SchemaExtensions
-	eGetSamplingOperationResultInput_trainingSessionName              smithy.SchemaExtensions
-	eGetSamplingOperationResultInput_operationId                      smithy.SchemaExtensions
-	eGetSamplingOperationResultOutput                                 smithy.SchemaExtensions
-	eGetSamplingOperationResultOutput_status                          smithy.SchemaExtensions
-	eGetSamplingOperationResultOutput_operationResult                 smithy.SchemaExtensions
-	eGetSamplingOperationResultOutput_errorDetails                    smithy.SchemaExtensions
-	eGetTrainingOperationResultInput                                  smithy.SchemaExtensions
-	eGetTrainingOperationResultInput_trainingSessionName              smithy.SchemaExtensions
-	eGetTrainingOperationResultInput_operationId                      smithy.SchemaExtensions
-	eGetTrainingOperationResultOutput                                 smithy.SchemaExtensions
-	eGetTrainingOperationResultOutput_status                          smithy.SchemaExtensions
-	eGetTrainingOperationResultOutput_operationResult                 smithy.SchemaExtensions
-	eGetTrainingOperationResultOutput_errorDetails                    smithy.SchemaExtensions
-	eGetTrainingOperationResultOutput_tokenUsage                      smithy.SchemaExtensions
-	eSampleTrainingSessionInput                                       smithy.SchemaExtensions
-	eSampleTrainingSessionInput_trainingSessionName                   smithy.SchemaExtensions
-	eSampleTrainingSessionInput_contentType                           smithy.SchemaExtensions
-	eSampleTrainingSessionInput_accept                                smithy.SchemaExtensions
-	eSampleTrainingSessionInput_modelPackageArn                       smithy.SchemaExtensions
-	eSampleTrainingSessionInput_body                                  smithy.SchemaExtensions
-	eSampleTrainingSessionOutput                                      smithy.SchemaExtensions
-	eSampleTrainingSessionOutput_contentType                          smithy.SchemaExtensions
-	eSampleTrainingSessionOutput_body                                 smithy.SchemaExtensions
-	eSampleTrainingSessionWithResponseStreamInput                     smithy.SchemaExtensions
-	eSampleTrainingSessionWithResponseStreamInput_trainingSessionName smithy.SchemaExtensions
-	eSampleTrainingSessionWithResponseStreamInput_contentType         smithy.SchemaExtensions
-	eSampleTrainingSessionWithResponseStreamInput_accept              smithy.SchemaExtensions
-	eSampleTrainingSessionWithResponseStreamInput_modelPackageArn     smithy.SchemaExtensions
-	eSampleTrainingSessionWithResponseStreamInput_body                smithy.SchemaExtensions
-	eSampleTrainingSessionWithResponseStreamOutput                    smithy.SchemaExtensions
-	eSampleTrainingSessionWithResponseStreamOutput_contentType        smithy.SchemaExtensions
-	eSampleTrainingSessionWithResponseStreamOutput_body               smithy.SchemaExtensions
+const ns = "com.amazonaws.sagemakertrainingsessionruntime"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iExecuteSamplingOperation                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ExecuteSamplingOperation"}
-	iExecuteTrainingOperation                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ExecuteTrainingOperation"}
-	iGetSamplingOperationResult                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "GetSamplingOperationResult"}
-	iGetTrainingOperationResult                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "GetTrainingOperationResult"}
-	iSampleTrainingSession                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampleTrainingSession"}
-	iSampleTrainingSessionWithResponseStream       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampleTrainingSessionWithResponseStream"}
-	i_LegoRouterService                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "LegoRouterService"}
-	iAdamParamsConfig                              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "AdamParamsConfig"}
-	i_ClientToken                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ClientToken"}
-	iComputeLogprobsConfig                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ComputeLogprobsConfig"}
-	iComputeLogprobsResult                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ComputeLogprobsResult"}
-	iConflictException                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ConflictException"}
-	iDatum                                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "Datum"}
-	i_DatumList                                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "DatumList"}
-	i_DoubleList                                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "DoubleList"}
-	iEncodedTextChunk                              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "EncodedTextChunk"}
-	i_EncodedTextChunkList                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "EncodedTextChunkList"}
-	iEncodedTextChunkType                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "EncodedTextChunkType"}
-	iForwardBackwardConfig                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ForwardBackwardConfig"}
-	iForwardBackwardResult                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ForwardBackwardResult"}
-	iForwardConfig                                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ForwardConfig"}
-	iForwardResult                                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ForwardResult"}
-	i_InferenceBody                                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "InferenceBody"}
-	i_IntegerList                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "IntegerList"}
-	iInternalServerException                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "InternalServerException"}
-	iLoadStateConfig                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "LoadStateConfig"}
-	iLoadStateResult                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "LoadStateResult"}
-	iLoadWeightsForSamplingConfig                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "LoadWeightsForSamplingConfig"}
-	iLoadWeightsForSamplingResult                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "LoadWeightsForSamplingResult"}
-	iLossFnName                                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "LossFnName"}
-	i_MetricsMap                                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "MetricsMap"}
-	iModelInput                                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ModelInput"}
-	iOperationConfig                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "OperationConfig"}
-	i_OperationId                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "OperationId"}
-	iOperationResult                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "OperationResult"}
-	iOptimizerStepConfig                           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "OptimizerStepConfig"}
-	iOptimizerStepResult                           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "OptimizerStepResult"}
-	iRequestStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "RequestStatus"}
-	iResourceNotFoundException                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ResourceNotFoundException"}
-	iSampleConfig                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampleConfig"}
-	iSampledSequence                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampledSequence"}
-	i_SampledSequenceList                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampledSequenceList"}
-	iSampleOperationConfig                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampleOperationConfig"}
-	iSampleOperationResult                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampleOperationResult"}
-	iSampleResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampleResponse"}
-	i_SampleResponseStream                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampleResponseStream"}
-	iSampleTokenUsage                              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampleTokenUsage"}
-	iSamplingParams                                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SamplingParams"}
-	iSaveStateConfig                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SaveStateConfig"}
-	iSaveStateResult                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SaveStateResult"}
-	iSaveWeightsConfig                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SaveWeightsConfig"}
-	iSaveWeightsResult                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SaveWeightsResult"}
-	i_SequenceNumber                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SequenceNumber"}
-	iStopReason                                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "StopReason"}
-	i_StopSequenceList                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "StopSequenceList"}
-	iTensorData                                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "TensorData"}
-	i_TensorDataMap                                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "TensorDataMap"}
-	i_TensorDataMapList                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "TensorDataMapList"}
-	iThrottlingException                           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ThrottlingException"}
-	iTokenLogprob                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "TokenLogprob"}
-	i_TokenLogprobList                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "TokenLogprobList"}
-	i_TopkPromptLogprobsList                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "TopkPromptLogprobsList"}
-	i_TrainingSessionName                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "TrainingSessionName"}
-	iTrainingTokenUsage                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "TrainingTokenUsage"}
-	iValidationException                           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ValidationException"}
-	iExecuteSamplingOperationInput                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ExecuteSamplingOperationInput"}
-	iExecuteSamplingOperationOutput                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ExecuteSamplingOperationOutput"}
-	iExecuteTrainingOperationInput                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ExecuteTrainingOperationInput"}
-	iExecuteTrainingOperationOutput                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "ExecuteTrainingOperationOutput"}
-	iGetSamplingOperationResultInput               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "GetSamplingOperationResultInput"}
-	iGetSamplingOperationResultOutput              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "GetSamplingOperationResultOutput"}
-	iGetTrainingOperationResultInput               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "GetTrainingOperationResultInput"}
-	iGetTrainingOperationResultOutput              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "GetTrainingOperationResultOutput"}
-	iSampleTrainingSessionInput                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampleTrainingSessionInput"}
-	iSampleTrainingSessionOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampleTrainingSessionOutput"}
-	iSampleTrainingSessionWithResponseStreamInput  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampleTrainingSessionWithResponseStreamInput"}
-	iSampleTrainingSessionWithResponseStreamOutput = smithy.ShapeName{Namespace: "com.amazonaws.sagemakertrainingsessionruntime", Name: "SampleTrainingSessionWithResponseStreamOutput"}
-	pDouble                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pString                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pDocument                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
-	pInteger                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var e7OW2,
+	e1AGY,
+	ehXbP,
+	eSbAm,
+	enGKi,
+	eDUtw,
+	e9Xdk,
+	ewPza, eO5nR, es0lU, eG8Kc, eKEIY, eXBHz, e6spL, eeLMS,
+	eMQq9,
+	euT5C, e3viJ, eMfkk,
+	eukIU, eDXQL,
+	erXRE, eXdI4,
+	ep3Bf, eH9lG, eSCLV,
+	e9nZc, e4RQ4,
+	e22zs, edJfl,
+	eKvz8, erzQ9, ePKw2,
+	ezCYw, exsQR,
+	emAI0, eLERk,
+	exeiL, emd35, egZ7V, eNQEO,
+	e5OzC, ehjs0, eZdS3, eZ18u, eI3br,
+	eV5nN, eAyDQ, e6VfL, eEtAh,
+	eF4k3, eI5YS, eUkjL, e9iwr, ey285,
+	eZMrS,
+	eXs6v, eZgJy,
+	ew1MU, eFXmQ,
+	ejwev, eaDhM, ec3nW,
+	edxDp,
+	eoYDj, eJHBb,
+	ecBC5,
+	ep5eZ, etKu8, e9Ure, eZDYs, efwgc,
+	e4Lsk, eiuAF, eiXqZ,
+	efuCH, e2QFy,
+	e6tc7, e7GiR, eUyMG, eOShI, egto1, eZn8j, elRN7,
+	ePpGq,
+	e8qhO, e2xYO, e4vVj, eA6cC, emvV4, eLaPb, eFKDK,
+	eWokn, eWqwt,
+	esKZf, ejG6u,
+	eD7Yg, etwOc, eowTv, elSOd, evSel, eGhV8,
+	evunP, ezfzD,
+	eHMUZ, emOZu, elL7K, eaNE0, eeIoK, eGeWc, eyKRN,
+	ekLpX, er0eK, eyTYN, eG33k, eCySj,
+	eXvjI, e3vlj,
+	eLEHJ, eowZo, ehywF, euPSF,
+	eOfwS, edCAo, emOcc, ed4gc,
+	eQYK6, eGMiI, ezOlE, em5lk,
+	eXek8,
+	exYj6, ew4o6, eg3i2,
+	ehkgT, eZZOv, erea8, eOp9F, eb7vV, e5S9Q, eNL4W,
+	esO9N, exEYh,
+	eVqqH, eQS3q,
+	e1ucN, epVTO, eVblD,
+	eK3lg, emi1c,
+	eumV2,
+	edlmr, edH17, e95HD,
+	e5V0T, eDRky,
+	eUpO2, eImm2, ecn56, ectkU,
+	ejq41, ewMda, e3eSY,
+	ey4cl, eldw0,
+	eOkKV, eJb8b,
+	eYf3h, edaPn, eYEdQ,
+	eLG6h, eHwHG,
+	egc9H, emAu1,
+	et39F,
+	espUo, eEzld,
+	eOfYK, eCVAt,
+	eXKKa, eKAL8, eOC1o,
+	eOM8h, e5ApK,
+	e2Bua, eDXEb, en9dX, eJZ57, eCk5A,
+	ecIyQ, eb0x9,
+	eldUu, eEt0P, eoAow,
+	ec9wX, ekQnK, ewyxR, egwhy,
+	ep5Hk, e2zZY, eZuz3,
+	emLMM, eRTGi, eamFH, egDl2, eaGbG,
+	eTzgY, el34p, eSb1Y, eHa4F, eD8vw, eL9gh,
+	eE3q0, eVUWe, e7udJ,
+	eH9CP, eGmIZ, eXTUQ, e0I1h, e5RXm, eNfko,
+	eZ2IN, eEi2I, e9Mcr smithy.SchemaExtensions
+
+var i7OW2 = n("ExecuteSamplingOperation")
+var i1AGY = n("ExecuteTrainingOperation")
+var ihXbP = n("GetSamplingOperationResult")
+var iSbAm = n("GetTrainingOperationResult")
+var inGKi = n("SampleTrainingSession")
+var iDUtw = n("SampleTrainingSessionWithResponseStream")
+var i9Xdk = n("LegoRouterService")
+var iwPza = n("AdamParamsConfig")
+var iMQq9 = n("ClientToken")
+var iuT5C = n("ComputeLogprobsConfig")
+var iukIU = n("ComputeLogprobsResult")
+var irXRE = n("ConflictException")
+var ip3Bf = n("Datum")
+var i9nZc = n("DatumList")
+var i22zs = n("DoubleList")
+var iKvz8 = n("EncodedTextChunk")
+var izCYw = n("EncodedTextChunkList")
+var imAI0 = n("EncodedTextChunkType")
+var ixeiL = n("ForwardBackwardConfig")
+var i5OzC = n("ForwardBackwardResult")
+var iV5nN = n("ForwardConfig")
+var iF4k3 = n("ForwardResult")
+var iZMrS = n("InferenceBody")
+var iXs6v = n("IntegerList")
+var iw1MU = n("InternalServerException")
+var ijwev = n("LoadStateConfig")
+var idxDp = n("LoadStateResult")
+var ioYDj = n("LoadWeightsForSamplingConfig")
+var icBC5 = n("LoadWeightsForSamplingResult")
+var ip5eZ = n("LossFnName")
+var i4Lsk = n("MetricsMap")
+var ifuCH = n("ModelInput")
+var i6tc7 = n("OperationConfig")
+var iPpGq = n("OperationId")
+var i8qhO = n("OperationResult")
+var iWokn = n("OptimizerStepConfig")
+var isKZf = n("OptimizerStepResult")
+var iD7Yg = n("RequestStatus")
+var ivunP = n("ResourceNotFoundException")
+var iHMUZ = n("SampleConfig")
+var ikLpX = n("SampledSequence")
+var iXvjI = n("SampledSequenceList")
+var iLEHJ = n("SampleOperationConfig")
+var iOfwS = n("SampleOperationResult")
+var iQYK6 = n("SampleResponse")
+var iXek8 = n("SampleResponseStream")
+var ixYj6 = n("SampleTokenUsage")
+var ihkgT = n("SamplingParams")
+var isO9N = n("SaveStateConfig")
+var iVqqH = n("SaveStateResult")
+var i1ucN = n("SaveWeightsConfig")
+var iK3lg = n("SaveWeightsResult")
+var iumV2 = n("SequenceNumber")
+var idlmr = n("StopReason")
+var i5V0T = n("StopSequenceList")
+var iUpO2 = n("TensorData")
+var ijq41 = n("TensorDataMap")
+var iy4cl = n("TensorDataMapList")
+var iOkKV = n("ThrottlingException")
+var iYf3h = n("TokenLogprob")
+var iLG6h = n("TokenLogprobList")
+var igc9H = n("TopkPromptLogprobsList")
+var it39F = n("TrainingSessionName")
+var ispUo = n("TrainingTokenUsage")
+var iOfYK = n("ValidationException")
+var iXKKa = n("ExecuteSamplingOperationInput")
+var iOM8h = n("ExecuteSamplingOperationOutput")
+var i2Bua = n("ExecuteTrainingOperationInput")
+var icIyQ = n("ExecuteTrainingOperationOutput")
+var ildUu = n("GetSamplingOperationResultInput")
+var ic9wX = n("GetSamplingOperationResultOutput")
+var ip5Hk = n("GetTrainingOperationResultInput")
+var imLMM = n("GetTrainingOperationResultOutput")
+var iTzgY = n("SampleTrainingSessionInput")
+var iE3q0 = n("SampleTrainingSessionOutput")
+var iH9CP = n("SampleTrainingSessionWithResponseStreamInput")
+var iZ2IN = n("SampleTrainingSessionWithResponseStreamOutput")
+var pDouble = p("Double")
+var pString = p("String")
+var pUnit = p("Unit")
+var pDocument = p("Document")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/training-sessions/{trainingSessionName}/sampling-operations",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/training-sessions/{trainingSessionName}/operations",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/training-sessions/{trainingSessionName}/sampling-operations/{operationId}",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/training-sessions/{trainingSessionName}/operations/{operationId}",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/training-sessions/{trainingSessionName}/sample",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/training-sessions/{trainingSessionName}/sample-with-response-stream",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}, &smithytraits.MediaType{Type: "text/event-stream"}}, DirectMask: 0x60100}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept"}}, DirectMask: 0x80}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Model-Package"}}, DirectMask: 0x80}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}, &smithytraits.MediaType{Type: "text/event-stream"}}, DirectMask: 0x800}
-
-var mAdamParamsConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAdamParamsConfig_learningRate, &sAdamParamsConfig_beta1, &sAdamParamsConfig_beta2, &sAdamParamsConfig_eps, &sAdamParamsConfig_weightDecay, &sAdamParamsConfig_gradClipNorm, &sAdamParamsConfig_loraPlusLrRatio}}
-var mComputeLogprobsConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeLogprobsConfig_prompt, &sComputeLogprobsConfig_modelPackageArn}}
-var mComputeLogprobsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeLogprobsResult_logprobs}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mDatum = smithy.SchemaMembers{List: []*smithy.Schema{&sDatum_modelInput, &sDatum_lossFnInputs}}
-var m_DatumList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DatumList_member}}
-var m_DoubleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DoubleList_member}}
-var mEncodedTextChunk = smithy.SchemaMembers{List: []*smithy.Schema{&sEncodedTextChunk_tokens, &sEncodedTextChunk_type}}
-var m_EncodedTextChunkList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EncodedTextChunkList_member}}
-var mEncodedTextChunkType = smithy.SchemaMembers{List: []*smithy.Schema{&sEncodedTextChunkType_ENCODED_TEXT}}
-var mForwardBackwardConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sForwardBackwardConfig_lossFnName, &sForwardBackwardConfig_datumList, &sForwardBackwardConfig_lossFnConfig}}
-var mForwardBackwardResult = smithy.SchemaMembers{List: []*smithy.Schema{&sForwardBackwardResult_lossFnOutputType, &sForwardBackwardResult_lossFnOutputs, &sForwardBackwardResult_metrics, &sForwardBackwardResult_tokenUsage}}
-var mForwardConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sForwardConfig_lossFnName, &sForwardConfig_datumList, &sForwardConfig_lossFnConfig}}
-var mForwardResult = smithy.SchemaMembers{List: []*smithy.Schema{&sForwardResult_lossFnOutputType, &sForwardResult_lossFnOutputs, &sForwardResult_metrics, &sForwardResult_tokenUsage}}
-var m_IntegerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntegerList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLoadStateConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sLoadStateConfig_modelPackageArn, &sLoadStateConfig_loadOptimizer}}
-var mLoadWeightsForSamplingConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sLoadWeightsForSamplingConfig_modelPackageArn}}
-var mLossFnName = smithy.SchemaMembers{List: []*smithy.Schema{&sLossFnName_CROSS_ENTROPY, &sLossFnName_IMPORTANCE_SAMPLING, &sLossFnName_PPO, &sLossFnName_CISPO}}
-var m_MetricsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricsMap_key, &s_MetricsMap_value}}
-var mModelInput = smithy.SchemaMembers{List: []*smithy.Schema{&sModelInput_chunks}}
-var mOperationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationConfig_forward, &sOperationConfig_forwardBackward, &sOperationConfig_optimizerStep, &sOperationConfig_saveWeights, &sOperationConfig_saveState, &sOperationConfig_loadState}}
-var mOperationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationResult_forward, &sOperationResult_forwardBackward, &sOperationResult_optimizerStep, &sOperationResult_saveWeights, &sOperationResult_saveState, &sOperationResult_loadState}}
-var mOptimizerStepConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOptimizerStepConfig_adamParamsConfig}}
-var mOptimizerStepResult = smithy.SchemaMembers{List: []*smithy.Schema{&sOptimizerStepResult_metrics}}
-var mRequestStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestStatus_PENDING, &sRequestStatus_IN_PROGRESS, &sRequestStatus_COMPLETED, &sRequestStatus_FAILED, &sRequestStatus_SKIPPED}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mSampleConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleConfig_prompt, &sSampleConfig_numSamples, &sSampleConfig_samplingParams, &sSampleConfig_includePromptLogprobs, &sSampleConfig_topkPromptLogprobs, &sSampleConfig_modelPackageArn}}
-var mSampledSequence = smithy.SchemaMembers{List: []*smithy.Schema{&sSampledSequence_stopReason, &sSampledSequence_tokens, &sSampledSequence_logprobs, &sSampledSequence_tokenUsage}}
-var m_SampledSequenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SampledSequenceList_member}}
-var mSampleOperationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleOperationConfig_sample, &sSampleOperationConfig_computeLogprobs, &sSampleOperationConfig_loadWeightsForSampling}}
-var mSampleOperationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleOperationResult_sample, &sSampleOperationResult_computeLogprobs, &sSampleOperationResult_loadWeightsForSampling}}
-var mSampleResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleResponse_sequences, &sSampleResponse_promptLogprobs, &sSampleResponse_topkPromptLogprobs}}
-var mSampleTokenUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleTokenUsage_prefill, &sSampleTokenUsage_decode}}
-var mSamplingParams = smithy.SchemaMembers{List: []*smithy.Schema{&sSamplingParams_maxTokens, &sSamplingParams_temperature, &sSamplingParams_topK, &sSamplingParams_topP, &sSamplingParams_seed, &sSamplingParams_stop}}
-var mSaveStateConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sSaveStateConfig_description}}
-var mSaveStateResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSaveStateResult_modelPackageArn}}
-var mSaveWeightsConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sSaveWeightsConfig_mergeWeights, &sSaveWeightsConfig_description}}
-var mSaveWeightsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSaveWeightsResult_modelPackageArn}}
-var mStopReason = smithy.SchemaMembers{List: []*smithy.Schema{&sStopReason_STOP, &sStopReason_LENGTH}}
-var m_StopSequenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StopSequenceList_member}}
-var mTensorData = smithy.SchemaMembers{List: []*smithy.Schema{&sTensorData_data, &sTensorData_dtype, &sTensorData_shape}}
-var m_TensorDataMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TensorDataMap_key, &s_TensorDataMap_value}}
-var m_TensorDataMapList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TensorDataMapList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mTokenLogprob = smithy.SchemaMembers{List: []*smithy.Schema{&sTokenLogprob_tokenId, &sTokenLogprob_logprob}}
-var m_TokenLogprobList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TokenLogprobList_member}}
-var m_TopkPromptLogprobsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TopkPromptLogprobsList_member}}
-var mTrainingTokenUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sTrainingTokenUsage_trainingTokens}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mExecuteSamplingOperationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sExecuteSamplingOperationInput_trainingSessionName, &sExecuteSamplingOperationInput_operationConfig}}
-var mExecuteSamplingOperationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sExecuteSamplingOperationOutput_operationId}}
-var mExecuteTrainingOperationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sExecuteTrainingOperationInput_trainingSessionName, &sExecuteTrainingOperationInput_sequenceNumber, &sExecuteTrainingOperationInput_clientToken, &sExecuteTrainingOperationInput_operationConfig}}
-var mExecuteTrainingOperationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sExecuteTrainingOperationOutput_operationId}}
-var mGetSamplingOperationResultInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSamplingOperationResultInput_trainingSessionName, &sGetSamplingOperationResultInput_operationId}}
-var mGetSamplingOperationResultOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSamplingOperationResultOutput_status, &sGetSamplingOperationResultOutput_operationResult, &sGetSamplingOperationResultOutput_errorDetails}}
-var mGetTrainingOperationResultInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTrainingOperationResultInput_trainingSessionName, &sGetTrainingOperationResultInput_operationId}}
-var mGetTrainingOperationResultOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTrainingOperationResultOutput_status, &sGetTrainingOperationResultOutput_operationResult, &sGetTrainingOperationResultOutput_errorDetails, &sGetTrainingOperationResultOutput_tokenUsage}}
-var mSampleTrainingSessionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleTrainingSessionInput_trainingSessionName, &sSampleTrainingSessionInput_contentType, &sSampleTrainingSessionInput_accept, &sSampleTrainingSessionInput_modelPackageArn, &sSampleTrainingSessionInput_body}}
-var mSampleTrainingSessionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleTrainingSessionOutput_contentType, &sSampleTrainingSessionOutput_body}}
-var mSampleTrainingSessionWithResponseStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleTrainingSessionWithResponseStreamInput_trainingSessionName, &sSampleTrainingSessionWithResponseStreamInput_contentType, &sSampleTrainingSessionWithResponseStreamInput_accept, &sSampleTrainingSessionWithResponseStreamInput_modelPackageArn, &sSampleTrainingSessionWithResponseStreamInput_body}}
-var mSampleTrainingSessionWithResponseStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSampleTrainingSessionWithResponseStreamOutput_contentType, &sSampleTrainingSessionWithResponseStreamOutput_body}}
-
-var sExecuteSamplingOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteSamplingOperation, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eExecuteSamplingOperation})
-var sExecuteTrainingOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteTrainingOperation, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eExecuteTrainingOperation})
-var sGetSamplingOperationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSamplingOperationResult, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetSamplingOperationResult})
-var sGetTrainingOperationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrainingOperationResult, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetTrainingOperationResult})
-var sSampleTrainingSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleTrainingSession, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eSampleTrainingSession})
-var sSampleTrainingSessionWithResponseStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleTrainingSessionWithResponseStream, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eSampleTrainingSessionWithResponseStream})
-var s_LegoRouterService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LegoRouterService, Type: smithy.ShapeTypeService, Ext: &e_LegoRouterService})
-var sAdamParamsConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdamParamsConfig, Members: &mAdamParamsConfig, Type: smithy.ShapeTypeStructure, Ext: &eAdamParamsConfig})
-var sAdamParamsConfig_learningRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "learningRate", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eAdamParamsConfig_learningRate})
-var sAdamParamsConfig_beta1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "beta1", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eAdamParamsConfig_beta1})
-var sAdamParamsConfig_beta2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "beta2", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eAdamParamsConfig_beta2})
-var sAdamParamsConfig_eps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eps", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eAdamParamsConfig_eps})
-var sAdamParamsConfig_weightDecay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weightDecay", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eAdamParamsConfig_weightDecay})
-var sAdamParamsConfig_gradClipNorm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gradClipNorm", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eAdamParamsConfig_gradClipNorm})
-var sAdamParamsConfig_loraPlusLrRatio = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loraPlusLrRatio", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eAdamParamsConfig_loraPlusLrRatio})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sComputeLogprobsConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeLogprobsConfig, Members: &mComputeLogprobsConfig, Type: smithy.ShapeTypeStructure, Ext: &eComputeLogprobsConfig})
-var sComputeLogprobsConfig_prompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prompt", ID: &iModelInput, Members: &mModelInput, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eComputeLogprobsConfig_prompt})
-var sComputeLogprobsConfig_modelPackageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelPackageArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeLogprobsConfig_modelPackageArn})
-var sComputeLogprobsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeLogprobsResult, Members: &mComputeLogprobsResult, Type: smithy.ShapeTypeStructure, Ext: &eComputeLogprobsResult})
-var sComputeLogprobsResult_logprobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logprobs", ID: &i_DoubleList, Members: &m_DoubleList, Type: smithy.ShapeTypeList, Ext: &eComputeLogprobsResult_logprobs})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sDatum = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatum, Members: &mDatum, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eDatum})
-var sDatum_modelInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelInput", ID: &iModelInput, Members: &mModelInput, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eDatum_modelInput})
-var sDatum_lossFnInputs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lossFnInputs", ID: &i_TensorDataMap, Members: &m_TensorDataMap, Type: smithy.ShapeTypeMap, Ext: &eDatum_lossFnInputs})
-var s_DatumList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DatumList, Members: &m_DatumList, Type: smithy.ShapeTypeList, Ext: &e_DatumList})
-var s_DatumList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDatum, Members: &mDatum, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &e_DatumList_member})
-var s_DoubleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DoubleList, Members: &m_DoubleList, Type: smithy.ShapeTypeList, Ext: &e_DoubleList})
-var s_DoubleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &e_DoubleList_member})
-var sEncodedTextChunk = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncodedTextChunk, Members: &mEncodedTextChunk, Type: smithy.ShapeTypeStructure, Ext: &eEncodedTextChunk})
-var sEncodedTextChunk_tokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokens", ID: &i_IntegerList, Members: &m_IntegerList, Type: smithy.ShapeTypeList, Ext: &eEncodedTextChunk_tokens})
-var sEncodedTextChunk_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iEncodedTextChunkType, Members: &mEncodedTextChunkType, Type: smithy.ShapeTypeEnum, Ext: &eEncodedTextChunk_type})
-var s_EncodedTextChunkList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncodedTextChunkList, Members: &m_EncodedTextChunkList, Type: smithy.ShapeTypeList, Ext: &e_EncodedTextChunkList})
-var s_EncodedTextChunkList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEncodedTextChunk, Members: &mEncodedTextChunk, Type: smithy.ShapeTypeStructure, Ext: &e_EncodedTextChunkList_member})
-var sEncodedTextChunkType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncodedTextChunkType, Members: &mEncodedTextChunkType, Type: smithy.ShapeTypeEnum, Ext: &eEncodedTextChunkType})
-var sEncodedTextChunkType_ENCODED_TEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENCODED_TEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncodedTextChunkType_ENCODED_TEXT})
-var sForwardBackwardConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForwardBackwardConfig, Members: &mForwardBackwardConfig, Type: smithy.ShapeTypeStructure, Ext: &eForwardBackwardConfig})
-var sForwardBackwardConfig_lossFnName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lossFnName", ID: &iLossFnName, Members: &mLossFnName, Type: smithy.ShapeTypeEnum, Ext: &eForwardBackwardConfig_lossFnName})
-var sForwardBackwardConfig_datumList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datumList", ID: &i_DatumList, Members: &m_DatumList, Type: smithy.ShapeTypeList, Ext: &eForwardBackwardConfig_datumList})
-var sForwardBackwardConfig_lossFnConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lossFnConfig", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eForwardBackwardConfig_lossFnConfig})
-var sForwardBackwardResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForwardBackwardResult, Members: &mForwardBackwardResult, Type: smithy.ShapeTypeStructure, Ext: &eForwardBackwardResult})
-var sForwardBackwardResult_lossFnOutputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lossFnOutputType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eForwardBackwardResult_lossFnOutputType})
-var sForwardBackwardResult_lossFnOutputs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lossFnOutputs", ID: &i_TensorDataMapList, Members: &m_TensorDataMapList, Type: smithy.ShapeTypeList, Ext: &eForwardBackwardResult_lossFnOutputs})
-var sForwardBackwardResult_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &i_MetricsMap, Members: &m_MetricsMap, Type: smithy.ShapeTypeMap, Ext: &eForwardBackwardResult_metrics})
-var sForwardBackwardResult_tokenUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenUsage", ID: &iTrainingTokenUsage, Members: &mTrainingTokenUsage, Type: smithy.ShapeTypeStructure, Ext: &eForwardBackwardResult_tokenUsage})
-var sForwardConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForwardConfig, Members: &mForwardConfig, Type: smithy.ShapeTypeStructure, Ext: &eForwardConfig})
-var sForwardConfig_lossFnName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lossFnName", ID: &iLossFnName, Members: &mLossFnName, Type: smithy.ShapeTypeEnum, Ext: &eForwardConfig_lossFnName})
-var sForwardConfig_datumList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datumList", ID: &i_DatumList, Members: &m_DatumList, Type: smithy.ShapeTypeList, Ext: &eForwardConfig_datumList})
-var sForwardConfig_lossFnConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lossFnConfig", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eForwardConfig_lossFnConfig})
-var sForwardResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForwardResult, Members: &mForwardResult, Type: smithy.ShapeTypeStructure, Ext: &eForwardResult})
-var sForwardResult_lossFnOutputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lossFnOutputType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eForwardResult_lossFnOutputType})
-var sForwardResult_lossFnOutputs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lossFnOutputs", ID: &i_TensorDataMapList, Members: &m_TensorDataMapList, Type: smithy.ShapeTypeList, Ext: &eForwardResult_lossFnOutputs})
-var sForwardResult_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &i_MetricsMap, Members: &m_MetricsMap, Type: smithy.ShapeTypeMap, Ext: &eForwardResult_metrics})
-var sForwardResult_tokenUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenUsage", ID: &iTrainingTokenUsage, Members: &mTrainingTokenUsage, Type: smithy.ShapeTypeStructure, Ext: &eForwardResult_tokenUsage})
-var s_InferenceBody = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InferenceBody, Traits: &t8, Type: smithy.ShapeTypeBlob, Ext: &e_InferenceBody})
-var s_IntegerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerList, Members: &m_IntegerList, Type: smithy.ShapeTypeList, Ext: &e_IntegerList})
-var s_IntegerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerList_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sLoadStateConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoadStateConfig, Members: &mLoadStateConfig, Type: smithy.ShapeTypeStructure, Ext: &eLoadStateConfig})
-var sLoadStateConfig_modelPackageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelPackageArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLoadStateConfig_modelPackageArn})
-var sLoadStateConfig_loadOptimizer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loadOptimizer", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLoadStateConfig_loadOptimizer})
-var sLoadStateResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoadStateResult, Type: smithy.ShapeTypeStructure, Ext: &eLoadStateResult})
-var sLoadWeightsForSamplingConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoadWeightsForSamplingConfig, Members: &mLoadWeightsForSamplingConfig, Type: smithy.ShapeTypeStructure, Ext: &eLoadWeightsForSamplingConfig})
-var sLoadWeightsForSamplingConfig_modelPackageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelPackageArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLoadWeightsForSamplingConfig_modelPackageArn})
-var sLoadWeightsForSamplingResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoadWeightsForSamplingResult, Type: smithy.ShapeTypeStructure, Ext: &eLoadWeightsForSamplingResult})
-var sLossFnName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLossFnName, Members: &mLossFnName, Type: smithy.ShapeTypeEnum, Ext: &eLossFnName})
-var sLossFnName_CROSS_ENTROPY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CROSS_ENTROPY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLossFnName_CROSS_ENTROPY})
-var sLossFnName_IMPORTANCE_SAMPLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORTANCE_SAMPLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLossFnName_IMPORTANCE_SAMPLING})
-var sLossFnName_PPO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PPO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLossFnName_PPO})
-var sLossFnName_CISPO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CISPO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLossFnName_CISPO})
-var s_MetricsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricsMap, Members: &m_MetricsMap, Type: smithy.ShapeTypeMap, Ext: &e_MetricsMap})
-var s_MetricsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_MetricsMap_key})
-var s_MetricsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &e_MetricsMap_value})
-var sModelInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelInput, Members: &mModelInput, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eModelInput})
-var sModelInput_chunks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chunks", ID: &i_EncodedTextChunkList, Members: &m_EncodedTextChunkList, Type: smithy.ShapeTypeList, Ext: &eModelInput_chunks})
-var sOperationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationConfig, Members: &mOperationConfig, Type: smithy.ShapeTypeUnion, Ext: &eOperationConfig})
-var sOperationConfig_forward = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forward", ID: &iForwardConfig, Members: &mForwardConfig, Type: smithy.ShapeTypeStructure, Ext: &eOperationConfig_forward})
-var sOperationConfig_forwardBackward = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forwardBackward", ID: &iForwardBackwardConfig, Members: &mForwardBackwardConfig, Type: smithy.ShapeTypeStructure, Ext: &eOperationConfig_forwardBackward})
-var sOperationConfig_optimizerStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "optimizerStep", ID: &iOptimizerStepConfig, Members: &mOptimizerStepConfig, Type: smithy.ShapeTypeStructure, Ext: &eOperationConfig_optimizerStep})
-var sOperationConfig_saveWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "saveWeights", ID: &iSaveWeightsConfig, Members: &mSaveWeightsConfig, Type: smithy.ShapeTypeStructure, Ext: &eOperationConfig_saveWeights})
-var sOperationConfig_saveState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "saveState", ID: &iSaveStateConfig, Members: &mSaveStateConfig, Type: smithy.ShapeTypeStructure, Ext: &eOperationConfig_saveState})
-var sOperationConfig_loadState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loadState", ID: &iLoadStateConfig, Members: &mLoadStateConfig, Type: smithy.ShapeTypeStructure, Ext: &eOperationConfig_loadState})
-var s_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &e_OperationId})
-var sOperationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationResult, Members: &mOperationResult, Type: smithy.ShapeTypeUnion, Ext: &eOperationResult})
-var sOperationResult_forward = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forward", ID: &iForwardResult, Members: &mForwardResult, Type: smithy.ShapeTypeStructure, Ext: &eOperationResult_forward})
-var sOperationResult_forwardBackward = smithy.NewStaticSchema(smithy.StaticSchema{Member: "forwardBackward", ID: &iForwardBackwardResult, Members: &mForwardBackwardResult, Type: smithy.ShapeTypeStructure, Ext: &eOperationResult_forwardBackward})
-var sOperationResult_optimizerStep = smithy.NewStaticSchema(smithy.StaticSchema{Member: "optimizerStep", ID: &iOptimizerStepResult, Members: &mOptimizerStepResult, Type: smithy.ShapeTypeStructure, Ext: &eOperationResult_optimizerStep})
-var sOperationResult_saveWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "saveWeights", ID: &iSaveWeightsResult, Members: &mSaveWeightsResult, Type: smithy.ShapeTypeStructure, Ext: &eOperationResult_saveWeights})
-var sOperationResult_saveState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "saveState", ID: &iSaveStateResult, Members: &mSaveStateResult, Type: smithy.ShapeTypeStructure, Ext: &eOperationResult_saveState})
-var sOperationResult_loadState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loadState", ID: &iLoadStateResult, Type: smithy.ShapeTypeStructure, Ext: &eOperationResult_loadState})
-var sOptimizerStepConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOptimizerStepConfig, Members: &mOptimizerStepConfig, Type: smithy.ShapeTypeStructure, Ext: &eOptimizerStepConfig})
-var sOptimizerStepConfig_adamParamsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adamParamsConfig", ID: &iAdamParamsConfig, Members: &mAdamParamsConfig, Type: smithy.ShapeTypeStructure, Ext: &eOptimizerStepConfig_adamParamsConfig})
-var sOptimizerStepResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOptimizerStepResult, Members: &mOptimizerStepResult, Type: smithy.ShapeTypeStructure, Ext: &eOptimizerStepResult})
-var sOptimizerStepResult_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &i_MetricsMap, Members: &m_MetricsMap, Type: smithy.ShapeTypeMap, Ext: &eOptimizerStepResult_metrics})
-var sRequestStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestStatus, Members: &mRequestStatus, Type: smithy.ShapeTypeEnum, Ext: &eRequestStatus})
-var sRequestStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestStatus_PENDING})
-var sRequestStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestStatus_IN_PROGRESS})
-var sRequestStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestStatus_COMPLETED})
-var sRequestStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestStatus_FAILED})
-var sRequestStatus_SKIPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SKIPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestStatus_SKIPPED})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sSampleConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleConfig, Members: &mSampleConfig, Type: smithy.ShapeTypeStructure, Ext: &eSampleConfig})
-var sSampleConfig_prompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prompt", ID: &iModelInput, Members: &mModelInput, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eSampleConfig_prompt})
-var sSampleConfig_numSamples = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numSamples", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSampleConfig_numSamples})
-var sSampleConfig_samplingParams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "samplingParams", ID: &iSamplingParams, Members: &mSamplingParams, Type: smithy.ShapeTypeStructure, Ext: &eSampleConfig_samplingParams})
-var sSampleConfig_includePromptLogprobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includePromptLogprobs", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSampleConfig_includePromptLogprobs})
-var sSampleConfig_topkPromptLogprobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topkPromptLogprobs", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSampleConfig_topkPromptLogprobs})
-var sSampleConfig_modelPackageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelPackageArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSampleConfig_modelPackageArn})
-var sSampledSequence = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampledSequence, Members: &mSampledSequence, Type: smithy.ShapeTypeStructure, Ext: &eSampledSequence})
-var sSampledSequence_stopReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stopReason", ID: &iStopReason, Members: &mStopReason, Type: smithy.ShapeTypeEnum, Ext: &eSampledSequence_stopReason})
-var sSampledSequence_tokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokens", ID: &i_IntegerList, Members: &m_IntegerList, Type: smithy.ShapeTypeList, Ext: &eSampledSequence_tokens})
-var sSampledSequence_logprobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logprobs", ID: &i_DoubleList, Members: &m_DoubleList, Type: smithy.ShapeTypeList, Ext: &eSampledSequence_logprobs})
-var sSampledSequence_tokenUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenUsage", ID: &iSampleTokenUsage, Members: &mSampleTokenUsage, Type: smithy.ShapeTypeStructure, Ext: &eSampledSequence_tokenUsage})
-var s_SampledSequenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SampledSequenceList, Members: &m_SampledSequenceList, Type: smithy.ShapeTypeList, Ext: &e_SampledSequenceList})
-var s_SampledSequenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSampledSequence, Members: &mSampledSequence, Type: smithy.ShapeTypeStructure, Ext: &e_SampledSequenceList_member})
-var sSampleOperationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleOperationConfig, Members: &mSampleOperationConfig, Type: smithy.ShapeTypeUnion, Ext: &eSampleOperationConfig})
-var sSampleOperationConfig_sample = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sample", ID: &iSampleConfig, Members: &mSampleConfig, Type: smithy.ShapeTypeStructure, Ext: &eSampleOperationConfig_sample})
-var sSampleOperationConfig_computeLogprobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeLogprobs", ID: &iComputeLogprobsConfig, Members: &mComputeLogprobsConfig, Type: smithy.ShapeTypeStructure, Ext: &eSampleOperationConfig_computeLogprobs})
-var sSampleOperationConfig_loadWeightsForSampling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loadWeightsForSampling", ID: &iLoadWeightsForSamplingConfig, Members: &mLoadWeightsForSamplingConfig, Type: smithy.ShapeTypeStructure, Ext: &eSampleOperationConfig_loadWeightsForSampling})
-var sSampleOperationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleOperationResult, Members: &mSampleOperationResult, Type: smithy.ShapeTypeUnion, Ext: &eSampleOperationResult})
-var sSampleOperationResult_sample = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sample", ID: &iSampleResponse, Members: &mSampleResponse, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eSampleOperationResult_sample})
-var sSampleOperationResult_computeLogprobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeLogprobs", ID: &iComputeLogprobsResult, Members: &mComputeLogprobsResult, Type: smithy.ShapeTypeStructure, Ext: &eSampleOperationResult_computeLogprobs})
-var sSampleOperationResult_loadWeightsForSampling = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loadWeightsForSampling", ID: &iLoadWeightsForSamplingResult, Type: smithy.ShapeTypeStructure, Ext: &eSampleOperationResult_loadWeightsForSampling})
-var sSampleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleResponse, Members: &mSampleResponse, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eSampleResponse})
-var sSampleResponse_sequences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sequences", ID: &i_SampledSequenceList, Members: &m_SampledSequenceList, Type: smithy.ShapeTypeList, Ext: &eSampleResponse_sequences})
-var sSampleResponse_promptLogprobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "promptLogprobs", ID: &i_DoubleList, Members: &m_DoubleList, Type: smithy.ShapeTypeList, Ext: &eSampleResponse_promptLogprobs})
-var sSampleResponse_topkPromptLogprobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topkPromptLogprobs", ID: &i_TopkPromptLogprobsList, Members: &m_TopkPromptLogprobsList, Type: smithy.ShapeTypeList, Ext: &eSampleResponse_topkPromptLogprobs})
-var s_SampleResponseStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SampleResponseStream, Traits: &t11, Type: smithy.ShapeTypeBlob, Ext: &e_SampleResponseStream})
-var sSampleTokenUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleTokenUsage, Members: &mSampleTokenUsage, Type: smithy.ShapeTypeStructure, Ext: &eSampleTokenUsage})
-var sSampleTokenUsage_prefill = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prefill", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSampleTokenUsage_prefill})
-var sSampleTokenUsage_decode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decode", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSampleTokenUsage_decode})
-var sSamplingParams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSamplingParams, Members: &mSamplingParams, Type: smithy.ShapeTypeStructure, Ext: &eSamplingParams})
-var sSamplingParams_maxTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxTokens", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSamplingParams_maxTokens})
-var sSamplingParams_temperature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "temperature", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSamplingParams_temperature})
-var sSamplingParams_topK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topK", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSamplingParams_topK})
-var sSamplingParams_topP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topP", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSamplingParams_topP})
-var sSamplingParams_seed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "seed", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSamplingParams_seed})
-var sSamplingParams_stop = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stop", ID: &i_StopSequenceList, Members: &m_StopSequenceList, Type: smithy.ShapeTypeList, Ext: &eSamplingParams_stop})
-var sSaveStateConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSaveStateConfig, Members: &mSaveStateConfig, Type: smithy.ShapeTypeStructure, Ext: &eSaveStateConfig})
-var sSaveStateConfig_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSaveStateConfig_description})
-var sSaveStateResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSaveStateResult, Members: &mSaveStateResult, Type: smithy.ShapeTypeStructure, Ext: &eSaveStateResult})
-var sSaveStateResult_modelPackageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelPackageArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSaveStateResult_modelPackageArn})
-var sSaveWeightsConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSaveWeightsConfig, Members: &mSaveWeightsConfig, Type: smithy.ShapeTypeStructure, Ext: &eSaveWeightsConfig})
-var sSaveWeightsConfig_mergeWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mergeWeights", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSaveWeightsConfig_mergeWeights})
-var sSaveWeightsConfig_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSaveWeightsConfig_description})
-var sSaveWeightsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSaveWeightsResult, Members: &mSaveWeightsResult, Type: smithy.ShapeTypeStructure, Ext: &eSaveWeightsResult})
-var sSaveWeightsResult_modelPackageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelPackageArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSaveWeightsResult_modelPackageArn})
-var s_SequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SequenceNumber, Type: smithy.ShapeTypeInteger, Ext: &e_SequenceNumber})
-var sStopReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopReason, Members: &mStopReason, Type: smithy.ShapeTypeEnum, Ext: &eStopReason})
-var sStopReason_STOP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStopReason_STOP})
-var sStopReason_LENGTH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LENGTH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStopReason_LENGTH})
-var s_StopSequenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StopSequenceList, Members: &m_StopSequenceList, Type: smithy.ShapeTypeList, Ext: &e_StopSequenceList})
-var s_StopSequenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StopSequenceList_member})
-var sTensorData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTensorData, Members: &mTensorData, Type: smithy.ShapeTypeStructure, Ext: &eTensorData})
-var sTensorData_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eTensorData_data})
-var sTensorData_dtype = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dtype", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTensorData_dtype})
-var sTensorData_shape = smithy.NewStaticSchema(smithy.StaticSchema{Member: "shape", ID: &i_IntegerList, Members: &m_IntegerList, Type: smithy.ShapeTypeList, Ext: &eTensorData_shape})
-var s_TensorDataMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TensorDataMap, Members: &m_TensorDataMap, Type: smithy.ShapeTypeMap, Ext: &e_TensorDataMap})
-var s_TensorDataMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TensorDataMap_key})
-var s_TensorDataMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iTensorData, Members: &mTensorData, Type: smithy.ShapeTypeStructure, Ext: &e_TensorDataMap_value})
-var s_TensorDataMapList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TensorDataMapList, Members: &m_TensorDataMapList, Type: smithy.ShapeTypeList, Ext: &e_TensorDataMapList})
-var s_TensorDataMapList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TensorDataMap, Members: &m_TensorDataMap, Type: smithy.ShapeTypeMap, Ext: &e_TensorDataMapList_member})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sTokenLogprob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTokenLogprob, Members: &mTokenLogprob, Type: smithy.ShapeTypeStructure, Ext: &eTokenLogprob})
-var sTokenLogprob_tokenId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenId", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTokenLogprob_tokenId})
-var sTokenLogprob_logprob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logprob", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eTokenLogprob_logprob})
-var s_TokenLogprobList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TokenLogprobList, Members: &m_TokenLogprobList, Type: smithy.ShapeTypeList, Ext: &e_TokenLogprobList})
-var s_TokenLogprobList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTokenLogprob, Members: &mTokenLogprob, Type: smithy.ShapeTypeStructure, Ext: &e_TokenLogprobList_member})
-var s_TopkPromptLogprobsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TopkPromptLogprobsList, Members: &m_TopkPromptLogprobsList, Type: smithy.ShapeTypeList, Ext: &e_TopkPromptLogprobsList})
-var s_TopkPromptLogprobsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TokenLogprobList, Members: &m_TokenLogprobList, Type: smithy.ShapeTypeList, Ext: &e_TopkPromptLogprobsList_member})
-var s_TrainingSessionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrainingSessionName, Type: smithy.ShapeTypeString, Ext: &e_TrainingSessionName})
-var sTrainingTokenUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrainingTokenUsage, Members: &mTrainingTokenUsage, Type: smithy.ShapeTypeStructure, Ext: &eTrainingTokenUsage})
-var sTrainingTokenUsage_trainingTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingTokens", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTrainingTokenUsage_trainingTokens})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sExecuteSamplingOperationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteSamplingOperationInput, Members: &mExecuteSamplingOperationInput, Type: smithy.ShapeTypeStructure, Ext: &eExecuteSamplingOperationInput})
-var sExecuteSamplingOperationInput_trainingSessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingSessionName", ID: &i_TrainingSessionName, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eExecuteSamplingOperationInput_trainingSessionName})
-var sExecuteSamplingOperationInput_operationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationConfig", ID: &iSampleOperationConfig, Members: &mSampleOperationConfig, Type: smithy.ShapeTypeUnion, Ext: &eExecuteSamplingOperationInput_operationConfig})
-var sExecuteSamplingOperationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteSamplingOperationOutput, Members: &mExecuteSamplingOperationOutput, Type: smithy.ShapeTypeStructure, Ext: &eExecuteSamplingOperationOutput})
-var sExecuteSamplingOperationOutput_operationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eExecuteSamplingOperationOutput_operationId})
-var sExecuteTrainingOperationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteTrainingOperationInput, Members: &mExecuteTrainingOperationInput, Type: smithy.ShapeTypeStructure, Ext: &eExecuteTrainingOperationInput})
-var sExecuteTrainingOperationInput_trainingSessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingSessionName", ID: &i_TrainingSessionName, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eExecuteTrainingOperationInput_trainingSessionName})
-var sExecuteTrainingOperationInput_sequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sequenceNumber", ID: &i_SequenceNumber, Type: smithy.ShapeTypeInteger, Ext: &eExecuteTrainingOperationInput_sequenceNumber})
-var sExecuteTrainingOperationInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eExecuteTrainingOperationInput_clientToken})
-var sExecuteTrainingOperationInput_operationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationConfig", ID: &iOperationConfig, Members: &mOperationConfig, Type: smithy.ShapeTypeUnion, Ext: &eExecuteTrainingOperationInput_operationConfig})
-var sExecuteTrainingOperationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteTrainingOperationOutput, Members: &mExecuteTrainingOperationOutput, Type: smithy.ShapeTypeStructure, Ext: &eExecuteTrainingOperationOutput})
-var sExecuteTrainingOperationOutput_operationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationId", ID: &i_OperationId, Type: smithy.ShapeTypeString, Ext: &eExecuteTrainingOperationOutput_operationId})
-var sGetSamplingOperationResultInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSamplingOperationResultInput, Members: &mGetSamplingOperationResultInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSamplingOperationResultInput})
-var sGetSamplingOperationResultInput_trainingSessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingSessionName", ID: &i_TrainingSessionName, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eGetSamplingOperationResultInput_trainingSessionName})
-var sGetSamplingOperationResultInput_operationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationId", ID: &i_OperationId, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eGetSamplingOperationResultInput_operationId})
-var sGetSamplingOperationResultOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSamplingOperationResultOutput, Members: &mGetSamplingOperationResultOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSamplingOperationResultOutput})
-var sGetSamplingOperationResultOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRequestStatus, Members: &mRequestStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetSamplingOperationResultOutput_status})
-var sGetSamplingOperationResultOutput_operationResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationResult", ID: &iSampleOperationResult, Members: &mSampleOperationResult, Type: smithy.ShapeTypeUnion, Ext: &eGetSamplingOperationResultOutput_operationResult})
-var sGetSamplingOperationResultOutput_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetSamplingOperationResultOutput_errorDetails})
-var sGetTrainingOperationResultInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrainingOperationResultInput, Members: &mGetTrainingOperationResultInput, Type: smithy.ShapeTypeStructure, Ext: &eGetTrainingOperationResultInput})
-var sGetTrainingOperationResultInput_trainingSessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingSessionName", ID: &i_TrainingSessionName, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eGetTrainingOperationResultInput_trainingSessionName})
-var sGetTrainingOperationResultInput_operationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationId", ID: &i_OperationId, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eGetTrainingOperationResultInput_operationId})
-var sGetTrainingOperationResultOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTrainingOperationResultOutput, Members: &mGetTrainingOperationResultOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetTrainingOperationResultOutput})
-var sGetTrainingOperationResultOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iRequestStatus, Members: &mRequestStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetTrainingOperationResultOutput_status})
-var sGetTrainingOperationResultOutput_operationResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operationResult", ID: &iOperationResult, Members: &mOperationResult, Type: smithy.ShapeTypeUnion, Ext: &eGetTrainingOperationResultOutput_operationResult})
-var sGetTrainingOperationResultOutput_errorDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorDetails", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetTrainingOperationResultOutput_errorDetails})
-var sGetTrainingOperationResultOutput_tokenUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenUsage", ID: &iTrainingTokenUsage, Members: &mTrainingTokenUsage, Type: smithy.ShapeTypeStructure, Ext: &eGetTrainingOperationResultOutput_tokenUsage})
-var sSampleTrainingSessionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleTrainingSessionInput, Members: &mSampleTrainingSessionInput, Type: smithy.ShapeTypeStructure, Ext: &eSampleTrainingSessionInput})
-var sSampleTrainingSessionInput_trainingSessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingSessionName", ID: &i_TrainingSessionName, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eSampleTrainingSessionInput_trainingSessionName})
-var sSampleTrainingSessionInput_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &pString, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eSampleTrainingSessionInput_contentType})
-var sSampleTrainingSessionInput_accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accept", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eSampleTrainingSessionInput_accept})
-var sSampleTrainingSessionInput_modelPackageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelPackageArn", ID: &pString, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eSampleTrainingSessionInput_modelPackageArn})
-var sSampleTrainingSessionInput_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_InferenceBody, Traits: &t18, Type: smithy.ShapeTypeBlob, Ext: &eSampleTrainingSessionInput_body})
-var sSampleTrainingSessionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleTrainingSessionOutput, Members: &mSampleTrainingSessionOutput, Type: smithy.ShapeTypeStructure, Ext: &eSampleTrainingSessionOutput})
-var sSampleTrainingSessionOutput_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &pString, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eSampleTrainingSessionOutput_contentType})
-var sSampleTrainingSessionOutput_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_InferenceBody, Traits: &t18, Type: smithy.ShapeTypeBlob, Ext: &eSampleTrainingSessionOutput_body})
-var sSampleTrainingSessionWithResponseStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleTrainingSessionWithResponseStreamInput, Members: &mSampleTrainingSessionWithResponseStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eSampleTrainingSessionWithResponseStreamInput})
-var sSampleTrainingSessionWithResponseStreamInput_trainingSessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trainingSessionName", ID: &i_TrainingSessionName, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eSampleTrainingSessionWithResponseStreamInput_trainingSessionName})
-var sSampleTrainingSessionWithResponseStreamInput_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &pString, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eSampleTrainingSessionWithResponseStreamInput_contentType})
-var sSampleTrainingSessionWithResponseStreamInput_accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accept", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eSampleTrainingSessionWithResponseStreamInput_accept})
-var sSampleTrainingSessionWithResponseStreamInput_modelPackageArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelPackageArn", ID: &pString, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eSampleTrainingSessionWithResponseStreamInput_modelPackageArn})
-var sSampleTrainingSessionWithResponseStreamInput_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_InferenceBody, Traits: &t18, Type: smithy.ShapeTypeBlob, Ext: &eSampleTrainingSessionWithResponseStreamInput_body})
-var sSampleTrainingSessionWithResponseStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSampleTrainingSessionWithResponseStreamOutput, Members: &mSampleTrainingSessionWithResponseStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eSampleTrainingSessionWithResponseStreamOutput})
-var sSampleTrainingSessionWithResponseStreamOutput_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &pString, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eSampleTrainingSessionWithResponseStreamOutput_contentType})
-var sSampleTrainingSessionWithResponseStreamOutput_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_SampleResponseStream, Traits: &t19, Type: smithy.ShapeTypeBlob, Ext: &eSampleTrainingSessionWithResponseStreamOutput_body})
-
-var ExecuteSamplingOperation = &sExecuteSamplingOperation
-
-var ExecuteTrainingOperation = &sExecuteTrainingOperation
-
-var GetSamplingOperationResult = &sGetSamplingOperationResult
-
-var GetTrainingOperationResult = &sGetTrainingOperationResult
-
-var SampleTrainingSession = &sSampleTrainingSession
-
-var SampleTrainingSessionWithResponseStream = &sSampleTrainingSessionWithResponseStream
-
-var _LegoRouterService = &s_LegoRouterService
-
-var AdamParamsConfig = &sAdamParamsConfig
-var AdamParamsConfig_learningRate = &sAdamParamsConfig_learningRate
-var AdamParamsConfig_beta1 = &sAdamParamsConfig_beta1
-var AdamParamsConfig_beta2 = &sAdamParamsConfig_beta2
-var AdamParamsConfig_eps = &sAdamParamsConfig_eps
-var AdamParamsConfig_weightDecay = &sAdamParamsConfig_weightDecay
-var AdamParamsConfig_gradClipNorm = &sAdamParamsConfig_gradClipNorm
-var AdamParamsConfig_loraPlusLrRatio = &sAdamParamsConfig_loraPlusLrRatio
-
-var _ClientToken = &s_ClientToken
-
-var ComputeLogprobsConfig = &sComputeLogprobsConfig
-var ComputeLogprobsConfig_prompt = &sComputeLogprobsConfig_prompt
-var ComputeLogprobsConfig_modelPackageArn = &sComputeLogprobsConfig_modelPackageArn
-
-var ComputeLogprobsResult = &sComputeLogprobsResult
-var ComputeLogprobsResult_logprobs = &sComputeLogprobsResult_logprobs
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var Datum = &sDatum
-var Datum_modelInput = &sDatum_modelInput
-var Datum_lossFnInputs = &sDatum_lossFnInputs
-
-var _DatumList = &s_DatumList
-var _DatumList_member = &s_DatumList_member
-
-var _DoubleList = &s_DoubleList
-var _DoubleList_member = &s_DoubleList_member
-
-var EncodedTextChunk = &sEncodedTextChunk
-var EncodedTextChunk_tokens = &sEncodedTextChunk_tokens
-var EncodedTextChunk_type = &sEncodedTextChunk_type
-
-var _EncodedTextChunkList = &s_EncodedTextChunkList
-var _EncodedTextChunkList_member = &s_EncodedTextChunkList_member
-
-var EncodedTextChunkType = &sEncodedTextChunkType
-var EncodedTextChunkType_ENCODED_TEXT = &sEncodedTextChunkType_ENCODED_TEXT
-
-var ForwardBackwardConfig = &sForwardBackwardConfig
-var ForwardBackwardConfig_lossFnName = &sForwardBackwardConfig_lossFnName
-var ForwardBackwardConfig_datumList = &sForwardBackwardConfig_datumList
-var ForwardBackwardConfig_lossFnConfig = &sForwardBackwardConfig_lossFnConfig
-
-var ForwardBackwardResult = &sForwardBackwardResult
-var ForwardBackwardResult_lossFnOutputType = &sForwardBackwardResult_lossFnOutputType
-var ForwardBackwardResult_lossFnOutputs = &sForwardBackwardResult_lossFnOutputs
-var ForwardBackwardResult_metrics = &sForwardBackwardResult_metrics
-var ForwardBackwardResult_tokenUsage = &sForwardBackwardResult_tokenUsage
-
-var ForwardConfig = &sForwardConfig
-var ForwardConfig_lossFnName = &sForwardConfig_lossFnName
-var ForwardConfig_datumList = &sForwardConfig_datumList
-var ForwardConfig_lossFnConfig = &sForwardConfig_lossFnConfig
-
-var ForwardResult = &sForwardResult
-var ForwardResult_lossFnOutputType = &sForwardResult_lossFnOutputType
-var ForwardResult_lossFnOutputs = &sForwardResult_lossFnOutputs
-var ForwardResult_metrics = &sForwardResult_metrics
-var ForwardResult_tokenUsage = &sForwardResult_tokenUsage
-
-var _InferenceBody = &s_InferenceBody
-
-var _IntegerList = &s_IntegerList
-var _IntegerList_member = &s_IntegerList_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var LoadStateConfig = &sLoadStateConfig
-var LoadStateConfig_modelPackageArn = &sLoadStateConfig_modelPackageArn
-var LoadStateConfig_loadOptimizer = &sLoadStateConfig_loadOptimizer
-
-var LoadStateResult = &sLoadStateResult
-
-var LoadWeightsForSamplingConfig = &sLoadWeightsForSamplingConfig
-var LoadWeightsForSamplingConfig_modelPackageArn = &sLoadWeightsForSamplingConfig_modelPackageArn
-
-var LoadWeightsForSamplingResult = &sLoadWeightsForSamplingResult
-
-var LossFnName = &sLossFnName
-var LossFnName_CROSS_ENTROPY = &sLossFnName_CROSS_ENTROPY
-var LossFnName_IMPORTANCE_SAMPLING = &sLossFnName_IMPORTANCE_SAMPLING
-var LossFnName_PPO = &sLossFnName_PPO
-var LossFnName_CISPO = &sLossFnName_CISPO
-
-var _MetricsMap = &s_MetricsMap
-var _MetricsMap_key = &s_MetricsMap_key
-var _MetricsMap_value = &s_MetricsMap_value
-
-var ModelInput = &sModelInput
-var ModelInput_chunks = &sModelInput_chunks
-
-var OperationConfig = &sOperationConfig
-var OperationConfig_forward = &sOperationConfig_forward
-var OperationConfig_forwardBackward = &sOperationConfig_forwardBackward
-var OperationConfig_optimizerStep = &sOperationConfig_optimizerStep
-var OperationConfig_saveWeights = &sOperationConfig_saveWeights
-var OperationConfig_saveState = &sOperationConfig_saveState
-var OperationConfig_loadState = &sOperationConfig_loadState
-
-var _OperationId = &s_OperationId
-
-var OperationResult = &sOperationResult
-var OperationResult_forward = &sOperationResult_forward
-var OperationResult_forwardBackward = &sOperationResult_forwardBackward
-var OperationResult_optimizerStep = &sOperationResult_optimizerStep
-var OperationResult_saveWeights = &sOperationResult_saveWeights
-var OperationResult_saveState = &sOperationResult_saveState
-var OperationResult_loadState = &sOperationResult_loadState
-
-var OptimizerStepConfig = &sOptimizerStepConfig
-var OptimizerStepConfig_adamParamsConfig = &sOptimizerStepConfig_adamParamsConfig
-
-var OptimizerStepResult = &sOptimizerStepResult
-var OptimizerStepResult_metrics = &sOptimizerStepResult_metrics
-
-var RequestStatus = &sRequestStatus
-var RequestStatus_PENDING = &sRequestStatus_PENDING
-var RequestStatus_IN_PROGRESS = &sRequestStatus_IN_PROGRESS
-var RequestStatus_COMPLETED = &sRequestStatus_COMPLETED
-var RequestStatus_FAILED = &sRequestStatus_FAILED
-var RequestStatus_SKIPPED = &sRequestStatus_SKIPPED
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var SampleConfig = &sSampleConfig
-var SampleConfig_prompt = &sSampleConfig_prompt
-var SampleConfig_numSamples = &sSampleConfig_numSamples
-var SampleConfig_samplingParams = &sSampleConfig_samplingParams
-var SampleConfig_includePromptLogprobs = &sSampleConfig_includePromptLogprobs
-var SampleConfig_topkPromptLogprobs = &sSampleConfig_topkPromptLogprobs
-var SampleConfig_modelPackageArn = &sSampleConfig_modelPackageArn
-
-var SampledSequence = &sSampledSequence
-var SampledSequence_stopReason = &sSampledSequence_stopReason
-var SampledSequence_tokens = &sSampledSequence_tokens
-var SampledSequence_logprobs = &sSampledSequence_logprobs
-var SampledSequence_tokenUsage = &sSampledSequence_tokenUsage
-
-var _SampledSequenceList = &s_SampledSequenceList
-var _SampledSequenceList_member = &s_SampledSequenceList_member
-
-var SampleOperationConfig = &sSampleOperationConfig
-var SampleOperationConfig_sample = &sSampleOperationConfig_sample
-var SampleOperationConfig_computeLogprobs = &sSampleOperationConfig_computeLogprobs
-var SampleOperationConfig_loadWeightsForSampling = &sSampleOperationConfig_loadWeightsForSampling
-
-var SampleOperationResult = &sSampleOperationResult
-var SampleOperationResult_sample = &sSampleOperationResult_sample
-var SampleOperationResult_computeLogprobs = &sSampleOperationResult_computeLogprobs
-var SampleOperationResult_loadWeightsForSampling = &sSampleOperationResult_loadWeightsForSampling
-
-var SampleResponse = &sSampleResponse
-var SampleResponse_sequences = &sSampleResponse_sequences
-var SampleResponse_promptLogprobs = &sSampleResponse_promptLogprobs
-var SampleResponse_topkPromptLogprobs = &sSampleResponse_topkPromptLogprobs
-
-var _SampleResponseStream = &s_SampleResponseStream
-
-var SampleTokenUsage = &sSampleTokenUsage
-var SampleTokenUsage_prefill = &sSampleTokenUsage_prefill
-var SampleTokenUsage_decode = &sSampleTokenUsage_decode
-
-var SamplingParams = &sSamplingParams
-var SamplingParams_maxTokens = &sSamplingParams_maxTokens
-var SamplingParams_temperature = &sSamplingParams_temperature
-var SamplingParams_topK = &sSamplingParams_topK
-var SamplingParams_topP = &sSamplingParams_topP
-var SamplingParams_seed = &sSamplingParams_seed
-var SamplingParams_stop = &sSamplingParams_stop
-
-var SaveStateConfig = &sSaveStateConfig
-var SaveStateConfig_description = &sSaveStateConfig_description
-
-var SaveStateResult = &sSaveStateResult
-var SaveStateResult_modelPackageArn = &sSaveStateResult_modelPackageArn
-
-var SaveWeightsConfig = &sSaveWeightsConfig
-var SaveWeightsConfig_mergeWeights = &sSaveWeightsConfig_mergeWeights
-var SaveWeightsConfig_description = &sSaveWeightsConfig_description
-
-var SaveWeightsResult = &sSaveWeightsResult
-var SaveWeightsResult_modelPackageArn = &sSaveWeightsResult_modelPackageArn
-
-var _SequenceNumber = &s_SequenceNumber
-
-var StopReason = &sStopReason
-var StopReason_STOP = &sStopReason_STOP
-var StopReason_LENGTH = &sStopReason_LENGTH
-
-var _StopSequenceList = &s_StopSequenceList
-var _StopSequenceList_member = &s_StopSequenceList_member
-
-var TensorData = &sTensorData
-var TensorData_data = &sTensorData_data
-var TensorData_dtype = &sTensorData_dtype
-var TensorData_shape = &sTensorData_shape
-
-var _TensorDataMap = &s_TensorDataMap
-var _TensorDataMap_key = &s_TensorDataMap_key
-var _TensorDataMap_value = &s_TensorDataMap_value
-
-var _TensorDataMapList = &s_TensorDataMapList
-var _TensorDataMapList_member = &s_TensorDataMapList_member
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var TokenLogprob = &sTokenLogprob
-var TokenLogprob_tokenId = &sTokenLogprob_tokenId
-var TokenLogprob_logprob = &sTokenLogprob_logprob
-
-var _TokenLogprobList = &s_TokenLogprobList
-var _TokenLogprobList_member = &s_TokenLogprobList_member
-
-var _TopkPromptLogprobsList = &s_TopkPromptLogprobsList
-var _TopkPromptLogprobsList_member = &s_TopkPromptLogprobsList_member
-
-var _TrainingSessionName = &s_TrainingSessionName
-
-var TrainingTokenUsage = &sTrainingTokenUsage
-var TrainingTokenUsage_trainingTokens = &sTrainingTokenUsage_trainingTokens
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var ExecuteSamplingOperationInput = &sExecuteSamplingOperationInput
-var ExecuteSamplingOperationInput_trainingSessionName = &sExecuteSamplingOperationInput_trainingSessionName
-var ExecuteSamplingOperationInput_operationConfig = &sExecuteSamplingOperationInput_operationConfig
-
-var ExecuteSamplingOperationOutput = &sExecuteSamplingOperationOutput
-var ExecuteSamplingOperationOutput_operationId = &sExecuteSamplingOperationOutput_operationId
-
-var ExecuteTrainingOperationInput = &sExecuteTrainingOperationInput
-var ExecuteTrainingOperationInput_trainingSessionName = &sExecuteTrainingOperationInput_trainingSessionName
-var ExecuteTrainingOperationInput_sequenceNumber = &sExecuteTrainingOperationInput_sequenceNumber
-var ExecuteTrainingOperationInput_clientToken = &sExecuteTrainingOperationInput_clientToken
-var ExecuteTrainingOperationInput_operationConfig = &sExecuteTrainingOperationInput_operationConfig
-
-var ExecuteTrainingOperationOutput = &sExecuteTrainingOperationOutput
-var ExecuteTrainingOperationOutput_operationId = &sExecuteTrainingOperationOutput_operationId
-
-var GetSamplingOperationResultInput = &sGetSamplingOperationResultInput
-var GetSamplingOperationResultInput_trainingSessionName = &sGetSamplingOperationResultInput_trainingSessionName
-var GetSamplingOperationResultInput_operationId = &sGetSamplingOperationResultInput_operationId
-
-var GetSamplingOperationResultOutput = &sGetSamplingOperationResultOutput
-var GetSamplingOperationResultOutput_status = &sGetSamplingOperationResultOutput_status
-var GetSamplingOperationResultOutput_operationResult = &sGetSamplingOperationResultOutput_operationResult
-var GetSamplingOperationResultOutput_errorDetails = &sGetSamplingOperationResultOutput_errorDetails
-
-var GetTrainingOperationResultInput = &sGetTrainingOperationResultInput
-var GetTrainingOperationResultInput_trainingSessionName = &sGetTrainingOperationResultInput_trainingSessionName
-var GetTrainingOperationResultInput_operationId = &sGetTrainingOperationResultInput_operationId
-
-var GetTrainingOperationResultOutput = &sGetTrainingOperationResultOutput
-var GetTrainingOperationResultOutput_status = &sGetTrainingOperationResultOutput_status
-var GetTrainingOperationResultOutput_operationResult = &sGetTrainingOperationResultOutput_operationResult
-var GetTrainingOperationResultOutput_errorDetails = &sGetTrainingOperationResultOutput_errorDetails
-var GetTrainingOperationResultOutput_tokenUsage = &sGetTrainingOperationResultOutput_tokenUsage
-
-var SampleTrainingSessionInput = &sSampleTrainingSessionInput
-var SampleTrainingSessionInput_trainingSessionName = &sSampleTrainingSessionInput_trainingSessionName
-var SampleTrainingSessionInput_contentType = &sSampleTrainingSessionInput_contentType
-var SampleTrainingSessionInput_accept = &sSampleTrainingSessionInput_accept
-var SampleTrainingSessionInput_modelPackageArn = &sSampleTrainingSessionInput_modelPackageArn
-var SampleTrainingSessionInput_body = &sSampleTrainingSessionInput_body
-
-var SampleTrainingSessionOutput = &sSampleTrainingSessionOutput
-var SampleTrainingSessionOutput_contentType = &sSampleTrainingSessionOutput_contentType
-var SampleTrainingSessionOutput_body = &sSampleTrainingSessionOutput_body
-
-var SampleTrainingSessionWithResponseStreamInput = &sSampleTrainingSessionWithResponseStreamInput
-var SampleTrainingSessionWithResponseStreamInput_trainingSessionName = &sSampleTrainingSessionWithResponseStreamInput_trainingSessionName
-var SampleTrainingSessionWithResponseStreamInput_contentType = &sSampleTrainingSessionWithResponseStreamInput_contentType
-var SampleTrainingSessionWithResponseStreamInput_accept = &sSampleTrainingSessionWithResponseStreamInput_accept
-var SampleTrainingSessionWithResponseStreamInput_modelPackageArn = &sSampleTrainingSessionWithResponseStreamInput_modelPackageArn
-var SampleTrainingSessionWithResponseStreamInput_body = &sSampleTrainingSessionWithResponseStreamInput_body
-
-var SampleTrainingSessionWithResponseStreamOutput = &sSampleTrainingSessionWithResponseStreamOutput
-var SampleTrainingSessionWithResponseStreamOutput_contentType = &sSampleTrainingSessionWithResponseStreamOutput_contentType
-var SampleTrainingSessionWithResponseStreamOutput_body = &sSampleTrainingSessionWithResponseStreamOutput_body
-
-var LegoRouterService = &smithy.ServiceSchema{Schema: &s_LegoRouterService, Version: "2025-02-10"}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}, &smithytraits.MediaType{Type: "text/event-stream"}}, DirectMask: 0x60100}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept"}}, DirectMask: 0x80}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Model-Package"}}, DirectMask: 0x80}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}, &smithytraits.MediaType{Type: "text/event-stream"}}, DirectMask: 0x800}
+
+var mwPza = l(&sO5nR, &ss0lU, &sG8Kc, &sKEIY, &sXBHz, &s6spL, &seLMS)
+var muT5C = l(&s3viJ, &sMfkk)
+var mukIU = l(&sDXQL)
+var mrXRE = l(&sXdI4)
+var mp3Bf = l(&sH9lG, &sSCLV)
+var m9nZc = l(&s4RQ4)
+var m22zs = l(&sdJfl)
+var mKvz8 = l(&srzQ9, &sPKw2)
+var mzCYw = l(&sxsQR)
+var mmAI0 = l(&sLERk)
+var mxeiL = l(&smd35, &sgZ7V, &sNQEO)
+var m5OzC = l(&shjs0, &sZdS3, &sZ18u, &sI3br)
+var mV5nN = l(&sAyDQ, &s6VfL, &sEtAh)
+var mF4k3 = l(&sI5YS, &sUkjL, &s9iwr, &sy285)
+var mXs6v = l(&sZgJy)
+var mw1MU = l(&sFXmQ)
+var mjwev = l(&saDhM, &sc3nW)
+var moYDj = l(&sJHBb)
+var mp5eZ = l(&stKu8, &s9Ure, &sZDYs, &sfwgc)
+var m4Lsk = l(&siuAF, &siXqZ)
+var mfuCH = l(&s2QFy)
+var m6tc7 = l(&s7GiR, &sUyMG, &sOShI, &sgto1, &sZn8j, &slRN7)
+var m8qhO = l(&s2xYO, &s4vVj, &sA6cC, &smvV4, &sLaPb, &sFKDK)
+var mWokn = l(&sWqwt)
+var msKZf = l(&sjG6u)
+var mD7Yg = l(&stwOc, &sowTv, &slSOd, &svSel, &sGhV8)
+var mvunP = l(&szfzD)
+var mHMUZ = l(&smOZu, &slL7K, &saNE0, &seIoK, &sGeWc, &syKRN)
+var mkLpX = l(&sr0eK, &syTYN, &sG33k, &sCySj)
+var mXvjI = l(&s3vlj)
+var mLEHJ = l(&sowZo, &shywF, &suPSF)
+var mOfwS = l(&sdCAo, &smOcc, &sd4gc)
+var mQYK6 = l(&sGMiI, &szOlE, &sm5lk)
+var mxYj6 = l(&sw4o6, &sg3i2)
+var mhkgT = l(&sZZOv, &srea8, &sOp9F, &sb7vV, &s5S9Q, &sNL4W)
+var msO9N = l(&sxEYh)
+var mVqqH = l(&sQS3q)
+var m1ucN = l(&spVTO, &sVblD)
+var mK3lg = l(&smi1c)
+var mdlmr = l(&sdH17, &s95HD)
+var m5V0T = l(&sDRky)
+var mUpO2 = l(&sImm2, &scn56, &sctkU)
+var mjq41 = l(&swMda, &s3eSY)
+var my4cl = l(&sldw0)
+var mOkKV = l(&sJb8b)
+var mYf3h = l(&sdaPn, &sYEdQ)
+var mLG6h = l(&sHwHG)
+var mgc9H = l(&smAu1)
+var mspUo = l(&sEzld)
+var mOfYK = l(&sCVAt)
+var mXKKa = l(&sKAL8, &sOC1o)
+var mOM8h = l(&s5ApK)
+var m2Bua = l(&sDXEb, &sn9dX, &sJZ57, &sCk5A)
+var mcIyQ = l(&sb0x9)
+var mldUu = l(&sEt0P, &soAow)
+var mc9wX = l(&skQnK, &swyxR, &sgwhy)
+var mp5Hk = l(&s2zZY, &sZuz3)
+var mmLMM = l(&sRTGi, &samFH, &sgDl2, &saGbG)
+var mTzgY = l(&sl34p, &sSb1Y, &sHa4F, &sD8vw, &sL9gh)
+var mE3q0 = l(&sVUWe, &s7udJ)
+var mH9CP = l(&sGmIZ, &sXTUQ, &s0I1h, &s5RXm, &sNfko)
+var mZ2IN = l(&sEi2I, &s9Mcr)
+
+var s7OW2 = s(&i7OW2, nil, &t1, kO, &e7OW2)
+var s1AGY = s(&i1AGY, nil, &t2, kO, &e1AGY)
+var shXbP = s(&ihXbP, nil, &t3, kO, &ehXbP)
+var sSbAm = s(&iSbAm, nil, &t4, kO, &eSbAm)
+var snGKi = s(&inGKi, nil, &t5, kO, &enGKi)
+var sDUtw = s(&iDUtw, nil, &t6, kO, &eDUtw)
+var s9Xdk = s(&i9Xdk, nil, nil, kV, &e9Xdk)
+var swPza = s(&iwPza, &mwPza, nil, kT, &ewPza)
+var sO5nR = f("learningRate", &pDouble, nil, nil, kx, &eO5nR)
+var ss0lU = f("beta1", &pDouble, nil, nil, kx, &es0lU)
+var sG8Kc = f("beta2", &pDouble, nil, nil, kx, &eG8Kc)
+var sKEIY = f("eps", &pDouble, nil, nil, kx, &eKEIY)
+var sXBHz = f("weightDecay", &pDouble, nil, nil, kx, &eXBHz)
+var s6spL = f("gradClipNorm", &pDouble, nil, nil, kx, &e6spL)
+var seLMS = f("loraPlusLrRatio", &pDouble, nil, nil, kx, &eeLMS)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var suT5C = s(&iuT5C, &muT5C, nil, kT, &euT5C)
+var s3viJ = f("prompt", &ifuCH, &mfuCH, &t7, kT, &e3viJ)
+var sMfkk = f("modelPackageArn", &pString, nil, nil, ks, &eMfkk)
+var sukIU = s(&iukIU, &mukIU, nil, kT, &eukIU)
+var sDXQL = f("logprobs", &i22zs, &m22zs, nil, kL, &eDXQL)
+var srXRE = s(&irXRE, &mrXRE, &t8, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sp3Bf = s(&ip3Bf, &mp3Bf, &t9, kT, &ep3Bf)
+var sH9lG = f("modelInput", &ifuCH, &mfuCH, &t7, kT, &eH9lG)
+var sSCLV = f("lossFnInputs", &ijq41, &mjq41, nil, kM, &eSCLV)
+var s9nZc = s(&i9nZc, &m9nZc, nil, kL, &e9nZc)
+var s4RQ4 = f("member", &ip3Bf, &mp3Bf, &t7, kT, &e4RQ4)
+var s22zs = s(&i22zs, &m22zs, nil, kL, &e22zs)
+var sdJfl = f("member", &pDouble, nil, nil, kx, &edJfl)
+var sKvz8 = s(&iKvz8, &mKvz8, nil, kT, &eKvz8)
+var srzQ9 = f("tokens", &iXs6v, &mXs6v, nil, kL, &erzQ9)
+var sPKw2 = f("type", &imAI0, &mmAI0, nil, ke, &ePKw2)
+var szCYw = s(&izCYw, &mzCYw, nil, kL, &ezCYw)
+var sxsQR = f("member", &iKvz8, &mKvz8, nil, kT, &exsQR)
+var smAI0 = s(&imAI0, &mmAI0, nil, ke, &emAI0)
+var sLERk = f("ENCODED_TEXT", &pUnit, nil, nil, kT, &eLERk)
+var sxeiL = s(&ixeiL, &mxeiL, nil, kT, &exeiL)
+var smd35 = f("lossFnName", &ip5eZ, &mp5eZ, nil, ke, &emd35)
+var sgZ7V = f("datumList", &i9nZc, &m9nZc, nil, kL, &egZ7V)
+var sNQEO = f("lossFnConfig", &pDocument, nil, nil, kd, &eNQEO)
+var s5OzC = s(&i5OzC, &m5OzC, nil, kT, &e5OzC)
+var shjs0 = f("lossFnOutputType", &pString, nil, nil, ks, &ehjs0)
+var sZdS3 = f("lossFnOutputs", &iy4cl, &my4cl, nil, kL, &eZdS3)
+var sZ18u = f("metrics", &i4Lsk, &m4Lsk, nil, kM, &eZ18u)
+var sI3br = f("tokenUsage", &ispUo, &mspUo, nil, kT, &eI3br)
+var sV5nN = s(&iV5nN, &mV5nN, nil, kT, &eV5nN)
+var sAyDQ = f("lossFnName", &ip5eZ, &mp5eZ, nil, ke, &eAyDQ)
+var s6VfL = f("datumList", &i9nZc, &m9nZc, nil, kL, &e6VfL)
+var sEtAh = f("lossFnConfig", &pDocument, nil, nil, kd, &eEtAh)
+var sF4k3 = s(&iF4k3, &mF4k3, nil, kT, &eF4k3)
+var sI5YS = f("lossFnOutputType", &pString, nil, nil, ks, &eI5YS)
+var sUkjL = f("lossFnOutputs", &iy4cl, &my4cl, nil, kL, &eUkjL)
+var s9iwr = f("metrics", &i4Lsk, &m4Lsk, nil, kM, &e9iwr)
+var sy285 = f("tokenUsage", &ispUo, &mspUo, nil, kT, &ey285)
+var sZMrS = s(&iZMrS, nil, &t9, kb, &eZMrS)
+var sXs6v = s(&iXs6v, &mXs6v, nil, kL, &eXs6v)
+var sZgJy = f("member", &pInteger, nil, nil, ki, &eZgJy)
+var sw1MU = s(&iw1MU, &mw1MU, &t10, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sjwev = s(&ijwev, &mjwev, nil, kT, &ejwev)
+var saDhM = f("modelPackageArn", &pString, nil, nil, ks, &eaDhM)
+var sc3nW = f("loadOptimizer", &pBoolean, nil, nil, kz, &ec3nW)
+var sdxDp = s(&idxDp, nil, nil, kT, &edxDp)
+var soYDj = s(&ioYDj, &moYDj, nil, kT, &eoYDj)
+var sJHBb = f("modelPackageArn", &pString, nil, nil, ks, &eJHBb)
+var scBC5 = s(&icBC5, nil, nil, kT, &ecBC5)
+var sp5eZ = s(&ip5eZ, &mp5eZ, nil, ke, &ep5eZ)
+var stKu8 = f("CROSS_ENTROPY", &pUnit, nil, nil, kT, &etKu8)
+var s9Ure = f("IMPORTANCE_SAMPLING", &pUnit, nil, nil, kT, &e9Ure)
+var sZDYs = f("PPO", &pUnit, nil, nil, kT, &eZDYs)
+var sfwgc = f("CISPO", &pUnit, nil, nil, kT, &efwgc)
+var s4Lsk = s(&i4Lsk, &m4Lsk, nil, kM, &e4Lsk)
+var siuAF = f("key", &pString, nil, nil, ks, &eiuAF)
+var siXqZ = f("value", &pDouble, nil, nil, kx, &eiXqZ)
+var sfuCH = s(&ifuCH, &mfuCH, &t9, kT, &efuCH)
+var s2QFy = f("chunks", &izCYw, &mzCYw, nil, kL, &e2QFy)
+var s6tc7 = s(&i6tc7, &m6tc7, nil, kU, &e6tc7)
+var s7GiR = f("forward", &iV5nN, &mV5nN, nil, kT, &e7GiR)
+var sUyMG = f("forwardBackward", &ixeiL, &mxeiL, nil, kT, &eUyMG)
+var sOShI = f("optimizerStep", &iWokn, &mWokn, nil, kT, &eOShI)
+var sgto1 = f("saveWeights", &i1ucN, &m1ucN, nil, kT, &egto1)
+var sZn8j = f("saveState", &isO9N, &msO9N, nil, kT, &eZn8j)
+var slRN7 = f("loadState", &ijwev, &mjwev, nil, kT, &elRN7)
+var sPpGq = s(&iPpGq, nil, nil, ks, &ePpGq)
+var s8qhO = s(&i8qhO, &m8qhO, nil, kU, &e8qhO)
+var s2xYO = f("forward", &iF4k3, &mF4k3, nil, kT, &e2xYO)
+var s4vVj = f("forwardBackward", &i5OzC, &m5OzC, nil, kT, &e4vVj)
+var sA6cC = f("optimizerStep", &isKZf, &msKZf, nil, kT, &eA6cC)
+var smvV4 = f("saveWeights", &iK3lg, &mK3lg, nil, kT, &emvV4)
+var sLaPb = f("saveState", &iVqqH, &mVqqH, nil, kT, &eLaPb)
+var sFKDK = f("loadState", &idxDp, nil, nil, kT, &eFKDK)
+var sWokn = s(&iWokn, &mWokn, nil, kT, &eWokn)
+var sWqwt = f("adamParamsConfig", &iwPza, &mwPza, nil, kT, &eWqwt)
+var ssKZf = s(&isKZf, &msKZf, nil, kT, &esKZf)
+var sjG6u = f("metrics", &i4Lsk, &m4Lsk, nil, kM, &ejG6u)
+var sD7Yg = s(&iD7Yg, &mD7Yg, nil, ke, &eD7Yg)
+var stwOc = f("PENDING", &pUnit, nil, nil, kT, &etwOc)
+var sowTv = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eowTv)
+var slSOd = f("COMPLETED", &pUnit, nil, nil, kT, &elSOd)
+var svSel = f("FAILED", &pUnit, nil, nil, kT, &evSel)
+var sGhV8 = f("SKIPPED", &pUnit, nil, nil, kT, &eGhV8)
+var svunP = s(&ivunP, &mvunP, &t11, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sHMUZ = s(&iHMUZ, &mHMUZ, nil, kT, &eHMUZ)
+var smOZu = f("prompt", &ifuCH, &mfuCH, &t7, kT, &emOZu)
+var slL7K = f("numSamples", &pInteger, nil, nil, ki, &elL7K)
+var saNE0 = f("samplingParams", &ihkgT, &mhkgT, nil, kT, &eaNE0)
+var seIoK = f("includePromptLogprobs", &pBoolean, nil, nil, kz, &eeIoK)
+var sGeWc = f("topkPromptLogprobs", &pInteger, nil, nil, ki, &eGeWc)
+var syKRN = f("modelPackageArn", &pString, nil, nil, ks, &eyKRN)
+var skLpX = s(&ikLpX, &mkLpX, nil, kT, &ekLpX)
+var sr0eK = f("stopReason", &idlmr, &mdlmr, nil, ke, &er0eK)
+var syTYN = f("tokens", &iXs6v, &mXs6v, nil, kL, &eyTYN)
+var sG33k = f("logprobs", &i22zs, &m22zs, nil, kL, &eG33k)
+var sCySj = f("tokenUsage", &ixYj6, &mxYj6, nil, kT, &eCySj)
+var sXvjI = s(&iXvjI, &mXvjI, nil, kL, &eXvjI)
+var s3vlj = f("member", &ikLpX, &mkLpX, nil, kT, &e3vlj)
+var sLEHJ = s(&iLEHJ, &mLEHJ, nil, kU, &eLEHJ)
+var sowZo = f("sample", &iHMUZ, &mHMUZ, nil, kT, &eowZo)
+var shywF = f("computeLogprobs", &iuT5C, &muT5C, nil, kT, &ehywF)
+var suPSF = f("loadWeightsForSampling", &ioYDj, &moYDj, nil, kT, &euPSF)
+var sOfwS = s(&iOfwS, &mOfwS, nil, kU, &eOfwS)
+var sdCAo = f("sample", &iQYK6, &mQYK6, &t7, kT, &edCAo)
+var smOcc = f("computeLogprobs", &iukIU, &mukIU, nil, kT, &emOcc)
+var sd4gc = f("loadWeightsForSampling", &icBC5, nil, nil, kT, &ed4gc)
+var sQYK6 = s(&iQYK6, &mQYK6, &t9, kT, &eQYK6)
+var sGMiI = f("sequences", &iXvjI, &mXvjI, nil, kL, &eGMiI)
+var szOlE = f("promptLogprobs", &i22zs, &m22zs, nil, kL, &ezOlE)
+var sm5lk = f("topkPromptLogprobs", &igc9H, &mgc9H, nil, kL, &em5lk)
+var sXek8 = s(&iXek8, nil, &t12, kb, &eXek8)
+var sxYj6 = s(&ixYj6, &mxYj6, nil, kT, &exYj6)
+var sw4o6 = f("prefill", &pInteger, nil, nil, ki, &ew4o6)
+var sg3i2 = f("decode", &pInteger, nil, nil, ki, &eg3i2)
+var shkgT = s(&ihkgT, &mhkgT, nil, kT, &ehkgT)
+var sZZOv = f("maxTokens", &pInteger, nil, nil, ki, &eZZOv)
+var srea8 = f("temperature", &pDouble, nil, nil, kx, &erea8)
+var sOp9F = f("topK", &pInteger, nil, nil, ki, &eOp9F)
+var sb7vV = f("topP", &pDouble, nil, nil, kx, &eb7vV)
+var s5S9Q = f("seed", &pInteger, nil, nil, ki, &e5S9Q)
+var sNL4W = f("stop", &i5V0T, &m5V0T, nil, kL, &eNL4W)
+var ssO9N = s(&isO9N, &msO9N, nil, kT, &esO9N)
+var sxEYh = f("description", &pString, nil, nil, ks, &exEYh)
+var sVqqH = s(&iVqqH, &mVqqH, nil, kT, &eVqqH)
+var sQS3q = f("modelPackageArn", &pString, nil, nil, ks, &eQS3q)
+var s1ucN = s(&i1ucN, &m1ucN, nil, kT, &e1ucN)
+var spVTO = f("mergeWeights", &pBoolean, nil, nil, kz, &epVTO)
+var sVblD = f("description", &pString, nil, nil, ks, &eVblD)
+var sK3lg = s(&iK3lg, &mK3lg, nil, kT, &eK3lg)
+var smi1c = f("modelPackageArn", &pString, nil, nil, ks, &emi1c)
+var sumV2 = s(&iumV2, nil, nil, ki, &eumV2)
+var sdlmr = s(&idlmr, &mdlmr, nil, ke, &edlmr)
+var sdH17 = f("STOP", &pUnit, nil, nil, kT, &edH17)
+var s95HD = f("LENGTH", &pUnit, nil, nil, kT, &e95HD)
+var s5V0T = s(&i5V0T, &m5V0T, nil, kL, &e5V0T)
+var sDRky = f("member", &pString, nil, nil, ks, &eDRky)
+var sUpO2 = s(&iUpO2, &mUpO2, nil, kT, &eUpO2)
+var sImm2 = f("data", &pDocument, nil, nil, kd, &eImm2)
+var scn56 = f("dtype", &pString, nil, nil, ks, &ecn56)
+var sctkU = f("shape", &iXs6v, &mXs6v, nil, kL, &ectkU)
+var sjq41 = s(&ijq41, &mjq41, nil, kM, &ejq41)
+var swMda = f("key", &pString, nil, nil, ks, &ewMda)
+var s3eSY = f("value", &iUpO2, &mUpO2, nil, kT, &e3eSY)
+var sy4cl = s(&iy4cl, &my4cl, nil, kL, &ey4cl)
+var sldw0 = f("member", &ijq41, &mjq41, nil, kM, &eldw0)
+var sOkKV = s(&iOkKV, &mOkKV, &t13, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sYf3h = s(&iYf3h, &mYf3h, nil, kT, &eYf3h)
+var sdaPn = f("tokenId", &pInteger, nil, nil, ki, &edaPn)
+var sYEdQ = f("logprob", &pDouble, nil, nil, kx, &eYEdQ)
+var sLG6h = s(&iLG6h, &mLG6h, nil, kL, &eLG6h)
+var sHwHG = f("member", &iYf3h, &mYf3h, nil, kT, &eHwHG)
+var sgc9H = s(&igc9H, &mgc9H, nil, kL, &egc9H)
+var smAu1 = f("member", &iLG6h, &mLG6h, nil, kL, &emAu1)
+var st39F = s(&it39F, nil, nil, ks, &et39F)
+var sspUo = s(&ispUo, &mspUo, nil, kT, &espUo)
+var sEzld = f("trainingTokens", &pInteger, nil, nil, ki, &eEzld)
+var sOfYK = s(&iOfYK, &mOfYK, &t14, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sXKKa = s(&iXKKa, &mXKKa, nil, kT, &eXKKa)
+var sKAL8 = f("trainingSessionName", &it39F, nil, &t15, ks, &eKAL8)
+var sOC1o = f("operationConfig", &iLEHJ, &mLEHJ, nil, kU, &eOC1o)
+var sOM8h = s(&iOM8h, &mOM8h, nil, kT, &eOM8h)
+var s5ApK = f("operationId", &iPpGq, nil, nil, ks, &e5ApK)
+var s2Bua = s(&i2Bua, &m2Bua, nil, kT, &e2Bua)
+var sDXEb = f("trainingSessionName", &it39F, nil, &t15, ks, &eDXEb)
+var sn9dX = f("sequenceNumber", &iumV2, nil, nil, ki, &en9dX)
+var sJZ57 = f("clientToken", &iMQq9, nil, nil, ks, &eJZ57)
+var sCk5A = f("operationConfig", &i6tc7, &m6tc7, nil, kU, &eCk5A)
+var scIyQ = s(&icIyQ, &mcIyQ, nil, kT, &ecIyQ)
+var sb0x9 = f("operationId", &iPpGq, nil, nil, ks, &eb0x9)
+var sldUu = s(&ildUu, &mldUu, nil, kT, &eldUu)
+var sEt0P = f("trainingSessionName", &it39F, nil, &t15, ks, &eEt0P)
+var soAow = f("operationId", &iPpGq, nil, &t15, ks, &eoAow)
+var sc9wX = s(&ic9wX, &mc9wX, nil, kT, &ec9wX)
+var skQnK = f("status", &iD7Yg, &mD7Yg, nil, ke, &ekQnK)
+var swyxR = f("operationResult", &iOfwS, &mOfwS, nil, kU, &ewyxR)
+var sgwhy = f("errorDetails", &pString, nil, nil, ks, &egwhy)
+var sp5Hk = s(&ip5Hk, &mp5Hk, nil, kT, &ep5Hk)
+var s2zZY = f("trainingSessionName", &it39F, nil, &t15, ks, &e2zZY)
+var sZuz3 = f("operationId", &iPpGq, nil, &t15, ks, &eZuz3)
+var smLMM = s(&imLMM, &mmLMM, nil, kT, &emLMM)
+var sRTGi = f("status", &iD7Yg, &mD7Yg, nil, ke, &eRTGi)
+var samFH = f("operationResult", &i8qhO, &m8qhO, nil, kU, &eamFH)
+var sgDl2 = f("errorDetails", &pString, nil, nil, ks, &egDl2)
+var saGbG = f("tokenUsage", &ispUo, &mspUo, nil, kT, &eaGbG)
+var sTzgY = s(&iTzgY, &mTzgY, nil, kT, &eTzgY)
+var sl34p = f("trainingSessionName", &it39F, nil, &t15, ks, &el34p)
+var sSb1Y = f("contentType", &pString, nil, &t16, ks, &eSb1Y)
+var sHa4F = f("accept", &pString, nil, &t17, ks, &eHa4F)
+var sD8vw = f("modelPackageArn", &pString, nil, &t18, ks, &eD8vw)
+var sL9gh = f("body", &iZMrS, nil, &t19, kb, &eL9gh)
+var sE3q0 = s(&iE3q0, &mE3q0, nil, kT, &eE3q0)
+var sVUWe = f("contentType", &pString, nil, &t16, ks, &eVUWe)
+var s7udJ = f("body", &iZMrS, nil, &t19, kb, &e7udJ)
+var sH9CP = s(&iH9CP, &mH9CP, nil, kT, &eH9CP)
+var sGmIZ = f("trainingSessionName", &it39F, nil, &t15, ks, &eGmIZ)
+var sXTUQ = f("contentType", &pString, nil, &t16, ks, &eXTUQ)
+var s0I1h = f("accept", &pString, nil, &t17, ks, &e0I1h)
+var s5RXm = f("modelPackageArn", &pString, nil, &t18, ks, &e5RXm)
+var sNfko = f("body", &iZMrS, nil, &t19, kb, &eNfko)
+var sZ2IN = s(&iZ2IN, &mZ2IN, nil, kT, &eZ2IN)
+var sEi2I = f("contentType", &pString, nil, &t16, ks, &eEi2I)
+var s9Mcr = f("body", &iXek8, nil, &t20, kb, &e9Mcr)
+
+var ExecuteSamplingOperation = &s7OW2
+
+var ExecuteTrainingOperation = &s1AGY
+
+var GetSamplingOperationResult = &shXbP
+
+var GetTrainingOperationResult = &sSbAm
+
+var SampleTrainingSession = &snGKi
+
+var SampleTrainingSessionWithResponseStream = &sDUtw
+
+var _LegoRouterService = &s9Xdk
+
+var AdamParamsConfig = &swPza
+var AdamParamsConfig_learningRate = &sO5nR
+var AdamParamsConfig_beta1 = &ss0lU
+var AdamParamsConfig_beta2 = &sG8Kc
+var AdamParamsConfig_eps = &sKEIY
+var AdamParamsConfig_weightDecay = &sXBHz
+var AdamParamsConfig_gradClipNorm = &s6spL
+var AdamParamsConfig_loraPlusLrRatio = &seLMS
+
+var _ClientToken = &sMQq9
+
+var ComputeLogprobsConfig = &suT5C
+var ComputeLogprobsConfig_prompt = &s3viJ
+var ComputeLogprobsConfig_modelPackageArn = &sMfkk
+
+var ComputeLogprobsResult = &sukIU
+var ComputeLogprobsResult_logprobs = &sDXQL
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var Datum = &sp3Bf
+var Datum_modelInput = &sH9lG
+var Datum_lossFnInputs = &sSCLV
+
+var _DatumList = &s9nZc
+var _DatumList_member = &s4RQ4
+
+var _DoubleList = &s22zs
+var _DoubleList_member = &sdJfl
+
+var EncodedTextChunk = &sKvz8
+var EncodedTextChunk_tokens = &srzQ9
+var EncodedTextChunk_type = &sPKw2
+
+var _EncodedTextChunkList = &szCYw
+var _EncodedTextChunkList_member = &sxsQR
+
+var EncodedTextChunkType = &smAI0
+var EncodedTextChunkType_ENCODED_TEXT = &sLERk
+
+var ForwardBackwardConfig = &sxeiL
+var ForwardBackwardConfig_lossFnName = &smd35
+var ForwardBackwardConfig_datumList = &sgZ7V
+var ForwardBackwardConfig_lossFnConfig = &sNQEO
+
+var ForwardBackwardResult = &s5OzC
+var ForwardBackwardResult_lossFnOutputType = &shjs0
+var ForwardBackwardResult_lossFnOutputs = &sZdS3
+var ForwardBackwardResult_metrics = &sZ18u
+var ForwardBackwardResult_tokenUsage = &sI3br
+
+var ForwardConfig = &sV5nN
+var ForwardConfig_lossFnName = &sAyDQ
+var ForwardConfig_datumList = &s6VfL
+var ForwardConfig_lossFnConfig = &sEtAh
+
+var ForwardResult = &sF4k3
+var ForwardResult_lossFnOutputType = &sI5YS
+var ForwardResult_lossFnOutputs = &sUkjL
+var ForwardResult_metrics = &s9iwr
+var ForwardResult_tokenUsage = &sy285
+
+var _InferenceBody = &sZMrS
+
+var _IntegerList = &sXs6v
+var _IntegerList_member = &sZgJy
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var LoadStateConfig = &sjwev
+var LoadStateConfig_modelPackageArn = &saDhM
+var LoadStateConfig_loadOptimizer = &sc3nW
+
+var LoadStateResult = &sdxDp
+
+var LoadWeightsForSamplingConfig = &soYDj
+var LoadWeightsForSamplingConfig_modelPackageArn = &sJHBb
+
+var LoadWeightsForSamplingResult = &scBC5
+
+var LossFnName = &sp5eZ
+var LossFnName_CROSS_ENTROPY = &stKu8
+var LossFnName_IMPORTANCE_SAMPLING = &s9Ure
+var LossFnName_PPO = &sZDYs
+var LossFnName_CISPO = &sfwgc
+
+var _MetricsMap = &s4Lsk
+var _MetricsMap_key = &siuAF
+var _MetricsMap_value = &siXqZ
+
+var ModelInput = &sfuCH
+var ModelInput_chunks = &s2QFy
+
+var OperationConfig = &s6tc7
+var OperationConfig_forward = &s7GiR
+var OperationConfig_forwardBackward = &sUyMG
+var OperationConfig_optimizerStep = &sOShI
+var OperationConfig_saveWeights = &sgto1
+var OperationConfig_saveState = &sZn8j
+var OperationConfig_loadState = &slRN7
+
+var _OperationId = &sPpGq
+
+var OperationResult = &s8qhO
+var OperationResult_forward = &s2xYO
+var OperationResult_forwardBackward = &s4vVj
+var OperationResult_optimizerStep = &sA6cC
+var OperationResult_saveWeights = &smvV4
+var OperationResult_saveState = &sLaPb
+var OperationResult_loadState = &sFKDK
+
+var OptimizerStepConfig = &sWokn
+var OptimizerStepConfig_adamParamsConfig = &sWqwt
+
+var OptimizerStepResult = &ssKZf
+var OptimizerStepResult_metrics = &sjG6u
+
+var RequestStatus = &sD7Yg
+var RequestStatus_PENDING = &stwOc
+var RequestStatus_IN_PROGRESS = &sowTv
+var RequestStatus_COMPLETED = &slSOd
+var RequestStatus_FAILED = &svSel
+var RequestStatus_SKIPPED = &sGhV8
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var SampleConfig = &sHMUZ
+var SampleConfig_prompt = &smOZu
+var SampleConfig_numSamples = &slL7K
+var SampleConfig_samplingParams = &saNE0
+var SampleConfig_includePromptLogprobs = &seIoK
+var SampleConfig_topkPromptLogprobs = &sGeWc
+var SampleConfig_modelPackageArn = &syKRN
+
+var SampledSequence = &skLpX
+var SampledSequence_stopReason = &sr0eK
+var SampledSequence_tokens = &syTYN
+var SampledSequence_logprobs = &sG33k
+var SampledSequence_tokenUsage = &sCySj
+
+var _SampledSequenceList = &sXvjI
+var _SampledSequenceList_member = &s3vlj
+
+var SampleOperationConfig = &sLEHJ
+var SampleOperationConfig_sample = &sowZo
+var SampleOperationConfig_computeLogprobs = &shywF
+var SampleOperationConfig_loadWeightsForSampling = &suPSF
+
+var SampleOperationResult = &sOfwS
+var SampleOperationResult_sample = &sdCAo
+var SampleOperationResult_computeLogprobs = &smOcc
+var SampleOperationResult_loadWeightsForSampling = &sd4gc
+
+var SampleResponse = &sQYK6
+var SampleResponse_sequences = &sGMiI
+var SampleResponse_promptLogprobs = &szOlE
+var SampleResponse_topkPromptLogprobs = &sm5lk
+
+var _SampleResponseStream = &sXek8
+
+var SampleTokenUsage = &sxYj6
+var SampleTokenUsage_prefill = &sw4o6
+var SampleTokenUsage_decode = &sg3i2
+
+var SamplingParams = &shkgT
+var SamplingParams_maxTokens = &sZZOv
+var SamplingParams_temperature = &srea8
+var SamplingParams_topK = &sOp9F
+var SamplingParams_topP = &sb7vV
+var SamplingParams_seed = &s5S9Q
+var SamplingParams_stop = &sNL4W
+
+var SaveStateConfig = &ssO9N
+var SaveStateConfig_description = &sxEYh
+
+var SaveStateResult = &sVqqH
+var SaveStateResult_modelPackageArn = &sQS3q
+
+var SaveWeightsConfig = &s1ucN
+var SaveWeightsConfig_mergeWeights = &spVTO
+var SaveWeightsConfig_description = &sVblD
+
+var SaveWeightsResult = &sK3lg
+var SaveWeightsResult_modelPackageArn = &smi1c
+
+var _SequenceNumber = &sumV2
+
+var StopReason = &sdlmr
+var StopReason_STOP = &sdH17
+var StopReason_LENGTH = &s95HD
+
+var _StopSequenceList = &s5V0T
+var _StopSequenceList_member = &sDRky
+
+var TensorData = &sUpO2
+var TensorData_data = &sImm2
+var TensorData_dtype = &scn56
+var TensorData_shape = &sctkU
+
+var _TensorDataMap = &sjq41
+var _TensorDataMap_key = &swMda
+var _TensorDataMap_value = &s3eSY
+
+var _TensorDataMapList = &sy4cl
+var _TensorDataMapList_member = &sldw0
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var TokenLogprob = &sYf3h
+var TokenLogprob_tokenId = &sdaPn
+var TokenLogprob_logprob = &sYEdQ
+
+var _TokenLogprobList = &sLG6h
+var _TokenLogprobList_member = &sHwHG
+
+var _TopkPromptLogprobsList = &sgc9H
+var _TopkPromptLogprobsList_member = &smAu1
+
+var _TrainingSessionName = &st39F
+
+var TrainingTokenUsage = &sspUo
+var TrainingTokenUsage_trainingTokens = &sEzld
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var ExecuteSamplingOperationInput = &sXKKa
+var ExecuteSamplingOperationInput_trainingSessionName = &sKAL8
+var ExecuteSamplingOperationInput_operationConfig = &sOC1o
+
+var ExecuteSamplingOperationOutput = &sOM8h
+var ExecuteSamplingOperationOutput_operationId = &s5ApK
+
+var ExecuteTrainingOperationInput = &s2Bua
+var ExecuteTrainingOperationInput_trainingSessionName = &sDXEb
+var ExecuteTrainingOperationInput_sequenceNumber = &sn9dX
+var ExecuteTrainingOperationInput_clientToken = &sJZ57
+var ExecuteTrainingOperationInput_operationConfig = &sCk5A
+
+var ExecuteTrainingOperationOutput = &scIyQ
+var ExecuteTrainingOperationOutput_operationId = &sb0x9
+
+var GetSamplingOperationResultInput = &sldUu
+var GetSamplingOperationResultInput_trainingSessionName = &sEt0P
+var GetSamplingOperationResultInput_operationId = &soAow
+
+var GetSamplingOperationResultOutput = &sc9wX
+var GetSamplingOperationResultOutput_status = &skQnK
+var GetSamplingOperationResultOutput_operationResult = &swyxR
+var GetSamplingOperationResultOutput_errorDetails = &sgwhy
+
+var GetTrainingOperationResultInput = &sp5Hk
+var GetTrainingOperationResultInput_trainingSessionName = &s2zZY
+var GetTrainingOperationResultInput_operationId = &sZuz3
+
+var GetTrainingOperationResultOutput = &smLMM
+var GetTrainingOperationResultOutput_status = &sRTGi
+var GetTrainingOperationResultOutput_operationResult = &samFH
+var GetTrainingOperationResultOutput_errorDetails = &sgDl2
+var GetTrainingOperationResultOutput_tokenUsage = &saGbG
+
+var SampleTrainingSessionInput = &sTzgY
+var SampleTrainingSessionInput_trainingSessionName = &sl34p
+var SampleTrainingSessionInput_contentType = &sSb1Y
+var SampleTrainingSessionInput_accept = &sHa4F
+var SampleTrainingSessionInput_modelPackageArn = &sD8vw
+var SampleTrainingSessionInput_body = &sL9gh
+
+var SampleTrainingSessionOutput = &sE3q0
+var SampleTrainingSessionOutput_contentType = &sVUWe
+var SampleTrainingSessionOutput_body = &s7udJ
+
+var SampleTrainingSessionWithResponseStreamInput = &sH9CP
+var SampleTrainingSessionWithResponseStreamInput_trainingSessionName = &sGmIZ
+var SampleTrainingSessionWithResponseStreamInput_contentType = &sXTUQ
+var SampleTrainingSessionWithResponseStreamInput_accept = &s0I1h
+var SampleTrainingSessionWithResponseStreamInput_modelPackageArn = &s5RXm
+var SampleTrainingSessionWithResponseStreamInput_body = &sNfko
+
+var SampleTrainingSessionWithResponseStreamOutput = &sZ2IN
+var SampleTrainingSessionWithResponseStreamOutput_contentType = &sEi2I
+var SampleTrainingSessionWithResponseStreamOutput_body = &s9Mcr
+
+var LegoRouterService = &smithy.ServiceSchema{Schema: &s9Xdk, Version: "2025-02-10"}

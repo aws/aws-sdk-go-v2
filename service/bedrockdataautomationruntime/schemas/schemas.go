@@ -7,650 +7,595 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetDataAutomationStatus                                      smithy.SchemaExtensions
-	eInvokeDataAutomation                                         smithy.SchemaExtensions
-	eInvokeDataAutomationAsync                                    smithy.SchemaExtensions
-	eListTagsForResource                                          smithy.SchemaExtensions
-	eTagResource                                                  smithy.SchemaExtensions
-	eUntagResource                                                smithy.SchemaExtensions
-	e_AmazonBedrockKeystoneRuntimeService                         smithy.SchemaExtensions
-	eAccessDeniedException                                        smithy.SchemaExtensions
-	eAccessDeniedException_message                                smithy.SchemaExtensions
-	eAssetProcessingConfiguration                                 smithy.SchemaExtensions
-	eAssetProcessingConfiguration_video                           smithy.SchemaExtensions
-	eAutomationJobStatus                                          smithy.SchemaExtensions
-	eAutomationJobStatus_CREATED                                  smithy.SchemaExtensions
-	eAutomationJobStatus_IN_PROGRESS                              smithy.SchemaExtensions
-	eAutomationJobStatus_SUCCESS                                  smithy.SchemaExtensions
-	eAutomationJobStatus_SERVICE_ERROR                            smithy.SchemaExtensions
-	eAutomationJobStatus_CLIENT_ERROR                             smithy.SchemaExtensions
-	eBlueprint                                                    smithy.SchemaExtensions
-	eBlueprint_blueprintArn                                       smithy.SchemaExtensions
-	eBlueprint_version                                            smithy.SchemaExtensions
-	eBlueprint_stage                                              smithy.SchemaExtensions
-	e_BlueprintArn                                                smithy.SchemaExtensions
-	e_BlueprintList                                               smithy.SchemaExtensions
-	e_BlueprintList_member                                        smithy.SchemaExtensions
-	eBlueprintStage                                               smithy.SchemaExtensions
-	eBlueprintStage_DEVELOPMENT                                   smithy.SchemaExtensions
-	eBlueprintStage_LIVE                                          smithy.SchemaExtensions
-	e_BlueprintVersion                                            smithy.SchemaExtensions
-	eCustomOutputStatus                                           smithy.SchemaExtensions
-	eCustomOutputStatus_MATCH                                     smithy.SchemaExtensions
-	eCustomOutputStatus_NO_MATCH                                  smithy.SchemaExtensions
-	e_DataAutomationArn                                           smithy.SchemaExtensions
-	eDataAutomationConfiguration                                  smithy.SchemaExtensions
-	eDataAutomationConfiguration_dataAutomationProjectArn         smithy.SchemaExtensions
-	eDataAutomationConfiguration_stage                            smithy.SchemaExtensions
-	e_DataAutomationProfileArn                                    smithy.SchemaExtensions
-	eDataAutomationStage                                          smithy.SchemaExtensions
-	eDataAutomationStage_LIVE                                     smithy.SchemaExtensions
-	eDataAutomationStage_DEVELOPMENT                              smithy.SchemaExtensions
-	eEncryptionConfiguration                                      smithy.SchemaExtensions
-	eEncryptionConfiguration_kmsKeyId                             smithy.SchemaExtensions
-	eEncryptionConfiguration_kmsEncryptionContext                 smithy.SchemaExtensions
-	e_EncryptionContextKey                                        smithy.SchemaExtensions
-	e_EncryptionContextMap                                        smithy.SchemaExtensions
-	e_EncryptionContextMap_key                                    smithy.SchemaExtensions
-	e_EncryptionContextMap_value                                  smithy.SchemaExtensions
-	e_EncryptionContextValue                                      smithy.SchemaExtensions
-	eEventBridgeConfiguration                                     smithy.SchemaExtensions
-	eEventBridgeConfiguration_eventBridgeEnabled                  smithy.SchemaExtensions
-	e_IdempotencyToken                                            smithy.SchemaExtensions
-	eInputConfiguration                                           smithy.SchemaExtensions
-	eInputConfiguration_s3Uri                                     smithy.SchemaExtensions
-	eInputConfiguration_assetProcessingConfiguration              smithy.SchemaExtensions
-	eInternalServerException                                      smithy.SchemaExtensions
-	eInternalServerException_message                              smithy.SchemaExtensions
-	e_InvocationArn                                               smithy.SchemaExtensions
-	e_KMSKeyId                                                    smithy.SchemaExtensions
-	e_NonBlankString                                              smithy.SchemaExtensions
-	eNotificationConfiguration                                    smithy.SchemaExtensions
-	eNotificationConfiguration_eventBridgeConfiguration           smithy.SchemaExtensions
-	eOutputConfiguration                                          smithy.SchemaExtensions
-	eOutputConfiguration_s3Uri                                    smithy.SchemaExtensions
-	eOutputSegment                                                smithy.SchemaExtensions
-	eOutputSegment_customOutputStatus                             smithy.SchemaExtensions
-	eOutputSegment_customOutput                                   smithy.SchemaExtensions
-	eOutputSegment_standardOutput                                 smithy.SchemaExtensions
-	e_OutputSegmentList                                           smithy.SchemaExtensions
-	e_OutputSegmentList_member                                    smithy.SchemaExtensions
-	eResourceNotFoundException                                    smithy.SchemaExtensions
-	eResourceNotFoundException_message                            smithy.SchemaExtensions
-	e_S3Uri                                                       smithy.SchemaExtensions
-	eSemanticModality                                             smithy.SchemaExtensions
-	eSemanticModality_DOCUMENT                                    smithy.SchemaExtensions
-	eSemanticModality_IMAGE                                       smithy.SchemaExtensions
-	eSemanticModality_AUDIO                                       smithy.SchemaExtensions
-	eSemanticModality_VIDEO                                       smithy.SchemaExtensions
-	eServiceQuotaExceededException                                smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                        smithy.SchemaExtensions
-	eServiceUnavailableException                                  smithy.SchemaExtensions
-	eServiceUnavailableException_message                          smithy.SchemaExtensions
-	eSyncInputConfiguration                                       smithy.SchemaExtensions
-	eSyncInputConfiguration_bytes                                 smithy.SchemaExtensions
-	eSyncInputConfiguration_s3Uri                                 smithy.SchemaExtensions
-	eTag                                                          smithy.SchemaExtensions
-	eTag_key                                                      smithy.SchemaExtensions
-	eTag_value                                                    smithy.SchemaExtensions
-	e_TaggableResourceArn                                         smithy.SchemaExtensions
-	e_TagKey                                                      smithy.SchemaExtensions
-	e_TagKeyList                                                  smithy.SchemaExtensions
-	e_TagKeyList_member                                           smithy.SchemaExtensions
-	e_TagList                                                     smithy.SchemaExtensions
-	e_TagList_member                                              smithy.SchemaExtensions
-	e_TagValue                                                    smithy.SchemaExtensions
-	eThrottlingException                                          smithy.SchemaExtensions
-	eThrottlingException_message                                  smithy.SchemaExtensions
-	eTimestampSegment                                             smithy.SchemaExtensions
-	eTimestampSegment_startTimeMillis                             smithy.SchemaExtensions
-	eTimestampSegment_endTimeMillis                               smithy.SchemaExtensions
-	eValidationException                                          smithy.SchemaExtensions
-	eValidationException_message                                  smithy.SchemaExtensions
-	eVideoAssetProcessingConfiguration                            smithy.SchemaExtensions
-	eVideoAssetProcessingConfiguration_segmentConfiguration       smithy.SchemaExtensions
-	eVideoSegmentConfiguration                                    smithy.SchemaExtensions
-	eVideoSegmentConfiguration_timestampSegment                   smithy.SchemaExtensions
-	eGetDataAutomationStatusRequest                               smithy.SchemaExtensions
-	eGetDataAutomationStatusRequest_invocationArn                 smithy.SchemaExtensions
-	eGetDataAutomationStatusResponse                              smithy.SchemaExtensions
-	eGetDataAutomationStatusResponse_status                       smithy.SchemaExtensions
-	eGetDataAutomationStatusResponse_errorType                    smithy.SchemaExtensions
-	eGetDataAutomationStatusResponse_errorMessage                 smithy.SchemaExtensions
-	eGetDataAutomationStatusResponse_outputConfiguration          smithy.SchemaExtensions
-	eGetDataAutomationStatusResponse_jobSubmissionTime            smithy.SchemaExtensions
-	eGetDataAutomationStatusResponse_jobCompletionTime            smithy.SchemaExtensions
-	eGetDataAutomationStatusResponse_jobDurationInSeconds         smithy.SchemaExtensions
-	eInvokeDataAutomationAsyncRequest                             smithy.SchemaExtensions
-	eInvokeDataAutomationAsyncRequest_clientToken                 smithy.SchemaExtensions
-	eInvokeDataAutomationAsyncRequest_inputConfiguration          smithy.SchemaExtensions
-	eInvokeDataAutomationAsyncRequest_outputConfiguration         smithy.SchemaExtensions
-	eInvokeDataAutomationAsyncRequest_dataAutomationConfiguration smithy.SchemaExtensions
-	eInvokeDataAutomationAsyncRequest_encryptionConfiguration     smithy.SchemaExtensions
-	eInvokeDataAutomationAsyncRequest_notificationConfiguration   smithy.SchemaExtensions
-	eInvokeDataAutomationAsyncRequest_blueprints                  smithy.SchemaExtensions
-	eInvokeDataAutomationAsyncRequest_dataAutomationProfileArn    smithy.SchemaExtensions
-	eInvokeDataAutomationAsyncRequest_tags                        smithy.SchemaExtensions
-	eInvokeDataAutomationAsyncResponse                            smithy.SchemaExtensions
-	eInvokeDataAutomationAsyncResponse_invocationArn              smithy.SchemaExtensions
-	eInvokeDataAutomationRequest                                  smithy.SchemaExtensions
-	eInvokeDataAutomationRequest_inputConfiguration               smithy.SchemaExtensions
-	eInvokeDataAutomationRequest_dataAutomationConfiguration      smithy.SchemaExtensions
-	eInvokeDataAutomationRequest_blueprints                       smithy.SchemaExtensions
-	eInvokeDataAutomationRequest_dataAutomationProfileArn         smithy.SchemaExtensions
-	eInvokeDataAutomationRequest_encryptionConfiguration          smithy.SchemaExtensions
-	eInvokeDataAutomationRequest_outputConfiguration              smithy.SchemaExtensions
-	eInvokeDataAutomationResponse                                 smithy.SchemaExtensions
-	eInvokeDataAutomationResponse_outputConfiguration             smithy.SchemaExtensions
-	eInvokeDataAutomationResponse_semanticModality                smithy.SchemaExtensions
-	eInvokeDataAutomationResponse_outputSegments                  smithy.SchemaExtensions
-	eListTagsForResourceRequest                                   smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceARN                       smithy.SchemaExtensions
-	eListTagsForResourceResponse                                  smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                             smithy.SchemaExtensions
-	eTagResourceRequest                                           smithy.SchemaExtensions
-	eTagResourceRequest_resourceARN                               smithy.SchemaExtensions
-	eTagResourceRequest_tags                                      smithy.SchemaExtensions
-	eTagResourceResponse                                          smithy.SchemaExtensions
-	eUntagResourceRequest                                         smithy.SchemaExtensions
-	eUntagResourceRequest_resourceARN                             smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                 smithy.SchemaExtensions
-	eUntagResourceResponse                                        smithy.SchemaExtensions
+const ns = "com.amazonaws.bedrockdataautomationruntime"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iGetDataAutomationStatus              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "GetDataAutomationStatus"}
-	iInvokeDataAutomation                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "InvokeDataAutomation"}
-	iInvokeDataAutomationAsync            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "InvokeDataAutomationAsync"}
-	iListTagsForResource                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "ListTagsForResource"}
-	iTagResource                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "TagResource"}
-	iUntagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "UntagResource"}
-	i_AmazonBedrockKeystoneRuntimeService = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "AmazonBedrockKeystoneRuntimeService"}
-	iAccessDeniedException                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "AccessDeniedException"}
-	iAssetProcessingConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "AssetProcessingConfiguration"}
-	iAutomationJobStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "AutomationJobStatus"}
-	iBlueprint                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "Blueprint"}
-	i_BlueprintArn                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "BlueprintArn"}
-	i_BlueprintList                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "BlueprintList"}
-	iBlueprintStage                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "BlueprintStage"}
-	i_BlueprintVersion                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "BlueprintVersion"}
-	iCustomOutputStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "CustomOutputStatus"}
-	i_DataAutomationArn                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "DataAutomationArn"}
-	iDataAutomationConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "DataAutomationConfiguration"}
-	i_DataAutomationProfileArn            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "DataAutomationProfileArn"}
-	iDataAutomationStage                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "DataAutomationStage"}
-	iEncryptionConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "EncryptionConfiguration"}
-	i_EncryptionContextKey                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "EncryptionContextKey"}
-	i_EncryptionContextMap                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "EncryptionContextMap"}
-	i_EncryptionContextValue              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "EncryptionContextValue"}
-	iEventBridgeConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "EventBridgeConfiguration"}
-	i_IdempotencyToken                    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "IdempotencyToken"}
-	iInputConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "InputConfiguration"}
-	iInternalServerException              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "InternalServerException"}
-	i_InvocationArn                       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "InvocationArn"}
-	i_KMSKeyId                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "KMSKeyId"}
-	i_NonBlankString                      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "NonBlankString"}
-	iNotificationConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "NotificationConfiguration"}
-	iOutputConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "OutputConfiguration"}
-	iOutputSegment                        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "OutputSegment"}
-	i_OutputSegmentList                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "OutputSegmentList"}
-	iResourceNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "ResourceNotFoundException"}
-	i_S3Uri                               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "S3Uri"}
-	iSemanticModality                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "SemanticModality"}
-	iServiceQuotaExceededException        = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "ServiceQuotaExceededException"}
-	iServiceUnavailableException          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "ServiceUnavailableException"}
-	iSyncInputConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "SyncInputConfiguration"}
-	iTag                                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "Tag"}
-	i_TaggableResourceArn                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "TaggableResourceArn"}
-	i_TagKey                              = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "TagKey"}
-	i_TagKeyList                          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "TagKeyList"}
-	i_TagList                             = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "TagList"}
-	i_TagValue                            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "TagValue"}
-	iThrottlingException                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "ThrottlingException"}
-	iTimestampSegment                     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "TimestampSegment"}
-	iValidationException                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "ValidationException"}
-	iVideoAssetProcessingConfiguration    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "VideoAssetProcessingConfiguration"}
-	iVideoSegmentConfiguration            = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "VideoSegmentConfiguration"}
-	iGetDataAutomationStatusRequest       = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "GetDataAutomationStatusRequest"}
-	iGetDataAutomationStatusResponse      = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "GetDataAutomationStatusResponse"}
-	iInvokeDataAutomationAsyncRequest     = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "InvokeDataAutomationAsyncRequest"}
-	iInvokeDataAutomationAsyncResponse    = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "InvokeDataAutomationAsyncResponse"}
-	iInvokeDataAutomationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "InvokeDataAutomationRequest"}
-	iInvokeDataAutomationResponse         = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "InvokeDataAutomationResponse"}
-	iListTagsForResourceRequest           = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse          = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "ListTagsForResourceResponse"}
-	iTagResourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "TagResourceRequest"}
-	iTagResourceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "TagResourceResponse"}
-	iUntagResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.bedrockdataautomationruntime", Name: "UntagResourceResponse"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBoolean                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pString                               = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pBlob                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Blob"}
-	pLong                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pTimestamp                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAssetProcessingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAssetProcessingConfiguration_video}}
-var mAutomationJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAutomationJobStatus_CREATED, &sAutomationJobStatus_IN_PROGRESS, &sAutomationJobStatus_SUCCESS, &sAutomationJobStatus_SERVICE_ERROR, &sAutomationJobStatus_CLIENT_ERROR}}
-var mBlueprint = smithy.SchemaMembers{List: []*smithy.Schema{&sBlueprint_blueprintArn, &sBlueprint_version, &sBlueprint_stage}}
-var m_BlueprintList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BlueprintList_member}}
-var mBlueprintStage = smithy.SchemaMembers{List: []*smithy.Schema{&sBlueprintStage_DEVELOPMENT, &sBlueprintStage_LIVE}}
-var mCustomOutputStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomOutputStatus_MATCH, &sCustomOutputStatus_NO_MATCH}}
-var mDataAutomationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDataAutomationConfiguration_dataAutomationProjectArn, &sDataAutomationConfiguration_stage}}
-var mDataAutomationStage = smithy.SchemaMembers{List: []*smithy.Schema{&sDataAutomationStage_LIVE, &sDataAutomationStage_DEVELOPMENT}}
-var mEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfiguration_kmsKeyId, &sEncryptionConfiguration_kmsEncryptionContext}}
-var m_EncryptionContextMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_EncryptionContextMap_key, &s_EncryptionContextMap_value}}
-var mEventBridgeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEventBridgeConfiguration_eventBridgeEnabled}}
-var mInputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInputConfiguration_s3Uri, &sInputConfiguration_assetProcessingConfiguration}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mNotificationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationConfiguration_eventBridgeConfiguration}}
-var mOutputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputConfiguration_s3Uri}}
-var mOutputSegment = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputSegment_customOutputStatus, &sOutputSegment_customOutput, &sOutputSegment_standardOutput}}
-var m_OutputSegmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OutputSegmentList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mSemanticModality = smithy.SchemaMembers{List: []*smithy.Schema{&sSemanticModality_DOCUMENT, &sSemanticModality_IMAGE, &sSemanticModality_AUDIO, &sSemanticModality_VIDEO}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message}}
-var mSyncInputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSyncInputConfiguration_bytes, &sSyncInputConfiguration_s3Uri}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mTimestampSegment = smithy.SchemaMembers{List: []*smithy.Schema{&sTimestampSegment_startTimeMillis, &sTimestampSegment_endTimeMillis}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mVideoAssetProcessingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sVideoAssetProcessingConfiguration_segmentConfiguration}}
-var mVideoSegmentConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sVideoSegmentConfiguration_timestampSegment}}
-var mGetDataAutomationStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataAutomationStatusRequest_invocationArn}}
-var mGetDataAutomationStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataAutomationStatusResponse_status, &sGetDataAutomationStatusResponse_errorType, &sGetDataAutomationStatusResponse_errorMessage, &sGetDataAutomationStatusResponse_outputConfiguration, &sGetDataAutomationStatusResponse_jobSubmissionTime, &sGetDataAutomationStatusResponse_jobCompletionTime, &sGetDataAutomationStatusResponse_jobDurationInSeconds}}
-var mInvokeDataAutomationAsyncRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeDataAutomationAsyncRequest_clientToken, &sInvokeDataAutomationAsyncRequest_inputConfiguration, &sInvokeDataAutomationAsyncRequest_outputConfiguration, &sInvokeDataAutomationAsyncRequest_dataAutomationConfiguration, &sInvokeDataAutomationAsyncRequest_encryptionConfiguration, &sInvokeDataAutomationAsyncRequest_notificationConfiguration, &sInvokeDataAutomationAsyncRequest_blueprints, &sInvokeDataAutomationAsyncRequest_dataAutomationProfileArn, &sInvokeDataAutomationAsyncRequest_tags}, Hash: &hInvokeDataAutomationAsyncRequest}
-var mInvokeDataAutomationAsyncResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeDataAutomationAsyncResponse_invocationArn}}
-var mInvokeDataAutomationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeDataAutomationRequest_inputConfiguration, &sInvokeDataAutomationRequest_dataAutomationConfiguration, &sInvokeDataAutomationRequest_blueprints, &sInvokeDataAutomationRequest_dataAutomationProfileArn, &sInvokeDataAutomationRequest_encryptionConfiguration, &sInvokeDataAutomationRequest_outputConfiguration}}
-var mInvokeDataAutomationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeDataAutomationResponse_outputConfiguration, &sInvokeDataAutomationResponse_semanticModality, &sInvokeDataAutomationResponse_outputSegments}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceARN}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceARN, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceARN, &sUntagResourceRequest_tagKeys}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hInvokeDataAutomationAsyncRequest = smithy.MemberHash{Seed: 9, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e7dZN,
+	euGMs,
+	efZ15,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	eDe1P,
+	erhKV, eeVOu,
+	eyQtG, eflEB,
+	emjSv, eWZwR, enzrk, eF4gK, eyRP4, eca5k,
+	e3Nx1, e0B46, ev09w, eADWe,
+	e7JPD,
+	eZ8c5, eshMu,
+	el17D, eXavK, e603A,
+	eCAO4,
+	enJxg, ehJUW, e0cas,
+	eWJa8,
+	epWOh, ePP2h, esfwt,
+	ersY3,
+	eRmlp, ehVrA, ewQa3,
+	eNS4F, evddC, eEmSw,
+	ewlxS,
+	eu1Eh, ewaZJ, ewSxB,
+	ePyOF,
+	ebskc, emeTE,
+	eeXvk,
+	ePLdu, eApDc, elCSJ,
+	ew1MU, eFXmQ,
+	ezcsq,
+	eB9xG,
+	egn5x,
+	eRe31, eceiK,
+	ed70u, ey2CB,
+	eOTtA, erjQ2, em5PC, eM1nR,
+	e82mQ, eZR5s,
+	evunP, ezfzD,
+	eo8vO,
+	eYAuN, efLGz, eYUc3, eJvY4, euQ25,
+	e0a0b, eqpX5,
+	eywKk, elNco,
+	e5v4c, ePBr5, eLqDf,
+	e40B7, e0SLl, eLq6I,
+	evEEy,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, eJb8b,
+	eta8Q, eaGcE, eipJD,
+	eOfYK, eCVAt,
+	eaFWu, e9ZrE,
+	eys8z, e2VpG,
+	euhSK, erWqG,
+	eETbc, e7w2y, eDR71, en2vl, eyuSU, esUwh, e1EDz, eyOb5,
+	eHPi2, emURS, eJFvv, eRXRt, elT08, elj76, e4aVG, eVGCU, eY1q1, eydg6,
+	eCArR, eEbfa,
+	eeU60, eMxx1, e7rH4, e34GV, ePgkw, e0hLP, e9pZk,
+	enJXw, e7uWv, e1jat, e1DPK,
+	ehTxW, egkcz,
+	eafXZ, eHWdi,
+	eHpCO, eJEGj, eTwZT,
+	euaLD,
+	eHL0K, ezRKm, e38Ee,
+	eR4oi smithy.SchemaExtensions
+
+var i7dZN = n("GetDataAutomationStatus")
+var iuGMs = n("InvokeDataAutomation")
+var ifZ15 = n("InvokeDataAutomationAsync")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iDe1P = n("AmazonBedrockKeystoneRuntimeService")
+var irhKV = n("AccessDeniedException")
+var iyQtG = n("AssetProcessingConfiguration")
+var imjSv = n("AutomationJobStatus")
+var i3Nx1 = n("Blueprint")
+var i7JPD = n("BlueprintArn")
+var iZ8c5 = n("BlueprintList")
+var il17D = n("BlueprintStage")
+var iCAO4 = n("BlueprintVersion")
+var inJxg = n("CustomOutputStatus")
+var iWJa8 = n("DataAutomationArn")
+var ipWOh = n("DataAutomationConfiguration")
+var irsY3 = n("DataAutomationProfileArn")
+var iRmlp = n("DataAutomationStage")
+var iNS4F = n("EncryptionConfiguration")
+var iwlxS = n("EncryptionContextKey")
+var iu1Eh = n("EncryptionContextMap")
+var iPyOF = n("EncryptionContextValue")
+var ibskc = n("EventBridgeConfiguration")
+var ieXvk = n("IdempotencyToken")
+var iPLdu = n("InputConfiguration")
+var iw1MU = n("InternalServerException")
+var izcsq = n("InvocationArn")
+var iB9xG = n("KMSKeyId")
+var ign5x = n("NonBlankString")
+var iRe31 = n("NotificationConfiguration")
+var id70u = n("OutputConfiguration")
+var iOTtA = n("OutputSegment")
+var i82mQ = n("OutputSegmentList")
+var ivunP = n("ResourceNotFoundException")
+var io8vO = n("S3Uri")
+var iYAuN = n("SemanticModality")
+var i0a0b = n("ServiceQuotaExceededException")
+var iywKk = n("ServiceUnavailableException")
+var i5v4c = n("SyncInputConfiguration")
+var i40B7 = n("Tag")
+var ivEEy = n("TaggableResourceArn")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var ita8Q = n("TimestampSegment")
+var iOfYK = n("ValidationException")
+var iaFWu = n("VideoAssetProcessingConfiguration")
+var iys8z = n("VideoSegmentConfiguration")
+var iuhSK = n("GetDataAutomationStatusRequest")
+var iETbc = n("GetDataAutomationStatusResponse")
+var iHPi2 = n("InvokeDataAutomationAsyncRequest")
+var iCArR = n("InvokeDataAutomationAsyncResponse")
+var ieU60 = n("InvokeDataAutomationRequest")
+var inJXw = n("InvokeDataAutomationResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+var pString = p("String")
+var pBlob = p("Blob")
+var pLong = p("Long")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+
+var mrhKV = l(&seVOu)
+var myQtG = l(&sflEB)
+var mmjSv = l(&sWZwR, &snzrk, &sF4gK, &syRP4, &sca5k)
+var m3Nx1 = l(&s0B46, &sv09w, &sADWe)
+var mZ8c5 = l(&sshMu)
+var ml17D = l(&sXavK, &s603A)
+var mnJxg = l(&shJUW, &s0cas)
+var mpWOh = l(&sPP2h, &ssfwt)
+var mRmlp = l(&shVrA, &swQa3)
+var mNS4F = l(&svddC, &sEmSw)
+var mu1Eh = l(&swaZJ, &swSxB)
+var mbskc = l(&smeTE)
+var mPLdu = l(&sApDc, &slCSJ)
+var mw1MU = l(&sFXmQ)
+var mRe31 = l(&sceiK)
+var md70u = l(&sy2CB)
+var mOTtA = l(&srjQ2, &sm5PC, &sM1nR)
+var m82mQ = l(&sZR5s)
+var mvunP = l(&szfzD)
+var mYAuN = l(&sfLGz, &sYUc3, &sJvY4, &suQ25)
+var m0a0b = l(&sqpX5)
+var mywKk = l(&slNco)
+var m5v4c = l(&sPBr5, &sLqDf)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&sJb8b)
+var mta8Q = l(&saGcE, &sipJD)
+var mOfYK = l(&sCVAt)
+var maFWu = l(&s9ZrE)
+var mys8z = l(&s2VpG)
+var muhSK = l(&srWqG)
+var mETbc = l(&s7w2y, &sDR71, &sn2vl, &syuSU, &ssUwh, &s1EDz, &syOb5)
+var mHPi2 = lh(&hHPi2, &smURS, &sJFvv, &sRXRt, &slT08, &slj76, &s4aVG, &sVGCU, &sY1q1, &sydg6)
+var mCArR = l(&sEbfa)
+var meU60 = l(&sMxx1, &s7rH4, &s34GV, &sPgkw, &s0hLP, &s9pZk)
+var mnJXw = l(&s7uWv, &s1jat, &s1DPK)
+var mhTxW = l(&sgkcz)
+var mafXZ = l(&sHWdi)
+var mHpCO = l(&sJEGj, &sTwZT)
+var mHL0K = l(&szRKm, &s38Ee)
+
+var hHPi2 = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 2, 0, 0, 0, 5, 4, 0, 0, 0, 0, 0, 0, 8, 1, 0, 0, 0, 6, 0, 0, 0, 9,
 	0, 0, 7, 0, 3, 0, 0, 0,
 }}
 
-var sGetDataAutomationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataAutomationStatus, Type: smithy.ShapeTypeOperation, Ext: &eGetDataAutomationStatus})
-var sInvokeDataAutomation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeDataAutomation, Type: smithy.ShapeTypeOperation, Ext: &eInvokeDataAutomation})
-var sInvokeDataAutomationAsync = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeDataAutomationAsync, Type: smithy.ShapeTypeOperation, Ext: &eInvokeDataAutomationAsync})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_AmazonBedrockKeystoneRuntimeService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonBedrockKeystoneRuntimeService, Type: smithy.ShapeTypeService, Ext: &e_AmazonBedrockKeystoneRuntimeService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAssetProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssetProcessingConfiguration, Members: &mAssetProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAssetProcessingConfiguration})
-var sAssetProcessingConfiguration_video = smithy.NewStaticSchema(smithy.StaticSchema{Member: "video", ID: &iVideoAssetProcessingConfiguration, Members: &mVideoAssetProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAssetProcessingConfiguration_video})
-var sAutomationJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutomationJobStatus, Members: &mAutomationJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eAutomationJobStatus})
-var sAutomationJobStatus_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomationJobStatus_CREATED})
-var sAutomationJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomationJobStatus_IN_PROGRESS})
-var sAutomationJobStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomationJobStatus_SUCCESS})
-var sAutomationJobStatus_SERVICE_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomationJobStatus_SERVICE_ERROR})
-var sAutomationJobStatus_CLIENT_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLIENT_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutomationJobStatus_CLIENT_ERROR})
-var sBlueprint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlueprint, Members: &mBlueprint, Type: smithy.ShapeTypeStructure, Ext: &eBlueprint})
-var sBlueprint_blueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eBlueprint_blueprintArn})
-var sBlueprint_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_BlueprintVersion, Type: smithy.ShapeTypeString, Ext: &eBlueprint_version})
-var sBlueprint_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iBlueprintStage, Members: &mBlueprintStage, Type: smithy.ShapeTypeEnum, Ext: &eBlueprint_stage})
-var s_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &e_BlueprintArn})
-var s_BlueprintList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlueprintList, Members: &m_BlueprintList, Type: smithy.ShapeTypeList, Ext: &e_BlueprintList})
-var s_BlueprintList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBlueprint, Members: &mBlueprint, Type: smithy.ShapeTypeStructure, Ext: &e_BlueprintList_member})
-var sBlueprintStage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlueprintStage, Members: &mBlueprintStage, Type: smithy.ShapeTypeEnum, Ext: &eBlueprintStage})
-var sBlueprintStage_DEVELOPMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVELOPMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlueprintStage_DEVELOPMENT})
-var sBlueprintStage_LIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlueprintStage_LIVE})
-var s_BlueprintVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlueprintVersion, Type: smithy.ShapeTypeString, Ext: &e_BlueprintVersion})
-var sCustomOutputStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomOutputStatus, Members: &mCustomOutputStatus, Type: smithy.ShapeTypeEnum, Ext: &eCustomOutputStatus})
-var sCustomOutputStatus_MATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomOutputStatus_MATCH})
-var sCustomOutputStatus_NO_MATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_MATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomOutputStatus_NO_MATCH})
-var s_DataAutomationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataAutomationArn, Type: smithy.ShapeTypeString, Ext: &e_DataAutomationArn})
-var sDataAutomationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataAutomationConfiguration, Members: &mDataAutomationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDataAutomationConfiguration})
-var sDataAutomationConfiguration_dataAutomationProjectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataAutomationProjectArn", ID: &i_DataAutomationArn, Type: smithy.ShapeTypeString, Ext: &eDataAutomationConfiguration_dataAutomationProjectArn})
-var sDataAutomationConfiguration_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iDataAutomationStage, Members: &mDataAutomationStage, Type: smithy.ShapeTypeEnum, Ext: &eDataAutomationConfiguration_stage})
-var s_DataAutomationProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataAutomationProfileArn, Type: smithy.ShapeTypeString, Ext: &e_DataAutomationProfileArn})
-var sDataAutomationStage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataAutomationStage, Members: &mDataAutomationStage, Type: smithy.ShapeTypeEnum, Ext: &eDataAutomationStage})
-var sDataAutomationStage_LIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataAutomationStage_LIVE})
-var sDataAutomationStage_DEVELOPMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEVELOPMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataAutomationStage_DEVELOPMENT})
-var sEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration})
-var sEncryptionConfiguration_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfiguration_kmsKeyId})
-var sEncryptionConfiguration_kmsEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsEncryptionContext", ID: &i_EncryptionContextMap, Members: &m_EncryptionContextMap, Type: smithy.ShapeTypeMap, Ext: &eEncryptionConfiguration_kmsEncryptionContext})
-var s_EncryptionContextKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContextKey, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextKey})
-var s_EncryptionContextMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContextMap, Members: &m_EncryptionContextMap, Type: smithy.ShapeTypeMap, Ext: &e_EncryptionContextMap})
-var s_EncryptionContextMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EncryptionContextKey, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextMap_key})
-var s_EncryptionContextMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EncryptionContextValue, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextMap_value})
-var s_EncryptionContextValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContextValue, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextValue})
-var sEventBridgeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventBridgeConfiguration, Members: &mEventBridgeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEventBridgeConfiguration})
-var sEventBridgeConfiguration_eventBridgeEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventBridgeEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eEventBridgeConfiguration_eventBridgeEnabled})
-var s_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyToken})
-var sInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputConfiguration, Members: &mInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInputConfiguration})
-var sInputConfiguration_s3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eInputConfiguration_s3Uri})
-var sInputConfiguration_assetProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assetProcessingConfiguration", ID: &iAssetProcessingConfiguration, Members: &mAssetProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInputConfiguration_assetProcessingConfiguration})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_InvocationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InvocationArn, Type: smithy.ShapeTypeString, Ext: &e_InvocationArn})
-var s_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &e_KMSKeyId})
-var s_NonBlankString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &e_NonBlankString})
-var sNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationConfiguration, Members: &mNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNotificationConfiguration})
-var sNotificationConfiguration_eventBridgeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventBridgeConfiguration", ID: &iEventBridgeConfiguration, Members: &mEventBridgeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNotificationConfiguration_eventBridgeConfiguration})
-var sOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputConfiguration, Members: &mOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eOutputConfiguration})
-var sOutputConfiguration_s3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eOutputConfiguration_s3Uri})
-var sOutputSegment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputSegment, Members: &mOutputSegment, Type: smithy.ShapeTypeStructure, Ext: &eOutputSegment})
-var sOutputSegment_customOutputStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customOutputStatus", ID: &iCustomOutputStatus, Members: &mCustomOutputStatus, Type: smithy.ShapeTypeEnum, Ext: &eOutputSegment_customOutputStatus})
-var sOutputSegment_customOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customOutput", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOutputSegment_customOutput})
-var sOutputSegment_standardOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "standardOutput", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOutputSegment_standardOutput})
-var s_OutputSegmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputSegmentList, Members: &m_OutputSegmentList, Type: smithy.ShapeTypeList, Ext: &e_OutputSegmentList})
-var s_OutputSegmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOutputSegment, Members: &mOutputSegment, Type: smithy.ShapeTypeStructure, Ext: &e_OutputSegmentList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var s_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &e_S3Uri})
-var sSemanticModality = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSemanticModality, Members: &mSemanticModality, Type: smithy.ShapeTypeEnum, Ext: &eSemanticModality})
-var sSemanticModality_DOCUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSemanticModality_DOCUMENT})
-var sSemanticModality_IMAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSemanticModality_IMAGE})
-var sSemanticModality_AUDIO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUDIO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSemanticModality_AUDIO})
-var sSemanticModality_VIDEO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VIDEO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSemanticModality_VIDEO})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
-var sSyncInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSyncInputConfiguration, Members: &mSyncInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSyncInputConfiguration})
-var sSyncInputConfiguration_bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bytes", ID: &pBlob, Type: smithy.ShapeTypeBlob, Ext: &eSyncInputConfiguration_bytes})
-var sSyncInputConfiguration_s3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eSyncInputConfiguration_s3Uri})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TaggableResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &e_TaggableResourceArn})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sTimestampSegment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimestampSegment, Members: &mTimestampSegment, Type: smithy.ShapeTypeStructure, Ext: &eTimestampSegment})
-var sTimestampSegment_startTimeMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTimeMillis", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eTimestampSegment_startTimeMillis})
-var sTimestampSegment_endTimeMillis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTimeMillis", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eTimestampSegment_endTimeMillis})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_NonBlankString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sVideoAssetProcessingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVideoAssetProcessingConfiguration, Members: &mVideoAssetProcessingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eVideoAssetProcessingConfiguration})
-var sVideoAssetProcessingConfiguration_segmentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "segmentConfiguration", ID: &iVideoSegmentConfiguration, Members: &mVideoSegmentConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eVideoAssetProcessingConfiguration_segmentConfiguration})
-var sVideoSegmentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVideoSegmentConfiguration, Members: &mVideoSegmentConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eVideoSegmentConfiguration})
-var sVideoSegmentConfiguration_timestampSegment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestampSegment", ID: &iTimestampSegment, Members: &mTimestampSegment, Type: smithy.ShapeTypeStructure, Ext: &eVideoSegmentConfiguration_timestampSegment})
-var sGetDataAutomationStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataAutomationStatusRequest, Members: &mGetDataAutomationStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDataAutomationStatusRequest})
-var sGetDataAutomationStatusRequest_invocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invocationArn", ID: &i_InvocationArn, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &eGetDataAutomationStatusRequest_invocationArn})
-var sGetDataAutomationStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataAutomationStatusResponse, Members: &mGetDataAutomationStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDataAutomationStatusResponse})
-var sGetDataAutomationStatusResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAutomationJobStatus, Members: &mAutomationJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDataAutomationStatusResponse_status})
-var sGetDataAutomationStatusResponse_errorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDataAutomationStatusResponse_errorType})
-var sGetDataAutomationStatusResponse_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDataAutomationStatusResponse_errorMessage})
-var sGetDataAutomationStatusResponse_outputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputConfiguration", ID: &iOutputConfiguration, Members: &mOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetDataAutomationStatusResponse_outputConfiguration})
-var sGetDataAutomationStatusResponse_jobSubmissionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobSubmissionTime", ID: &pTimestamp, Traits: &t8, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataAutomationStatusResponse_jobSubmissionTime})
-var sGetDataAutomationStatusResponse_jobCompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobCompletionTime", ID: &pTimestamp, Traits: &t8, Type: smithy.ShapeTypeTimestamp, Ext: &eGetDataAutomationStatusResponse_jobCompletionTime})
-var sGetDataAutomationStatusResponse_jobDurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobDurationInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetDataAutomationStatusResponse_jobDurationInSeconds})
-var sInvokeDataAutomationAsyncRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeDataAutomationAsyncRequest, Members: &mInvokeDataAutomationAsyncRequest, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationAsyncRequest})
-var sInvokeDataAutomationAsyncRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eInvokeDataAutomationAsyncRequest_clientToken})
-var sInvokeDataAutomationAsyncRequest_inputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputConfiguration", ID: &iInputConfiguration, Members: &mInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationAsyncRequest_inputConfiguration})
-var sInvokeDataAutomationAsyncRequest_outputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputConfiguration", ID: &iOutputConfiguration, Members: &mOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationAsyncRequest_outputConfiguration})
-var sInvokeDataAutomationAsyncRequest_dataAutomationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataAutomationConfiguration", ID: &iDataAutomationConfiguration, Members: &mDataAutomationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationAsyncRequest_dataAutomationConfiguration})
-var sInvokeDataAutomationAsyncRequest_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationAsyncRequest_encryptionConfiguration})
-var sInvokeDataAutomationAsyncRequest_notificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notificationConfiguration", ID: &iNotificationConfiguration, Members: &mNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationAsyncRequest_notificationConfiguration})
-var sInvokeDataAutomationAsyncRequest_blueprints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blueprints", ID: &i_BlueprintList, Members: &m_BlueprintList, Type: smithy.ShapeTypeList, Ext: &eInvokeDataAutomationAsyncRequest_blueprints})
-var sInvokeDataAutomationAsyncRequest_dataAutomationProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataAutomationProfileArn", ID: &i_DataAutomationProfileArn, Type: smithy.ShapeTypeString, Ext: &eInvokeDataAutomationAsyncRequest_dataAutomationProfileArn})
-var sInvokeDataAutomationAsyncRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eInvokeDataAutomationAsyncRequest_tags})
-var sInvokeDataAutomationAsyncResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeDataAutomationAsyncResponse, Members: &mInvokeDataAutomationAsyncResponse, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationAsyncResponse})
-var sInvokeDataAutomationAsyncResponse_invocationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invocationArn", ID: &i_InvocationArn, Type: smithy.ShapeTypeString, Ext: &eInvokeDataAutomationAsyncResponse_invocationArn})
-var sInvokeDataAutomationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeDataAutomationRequest, Members: &mInvokeDataAutomationRequest, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationRequest})
-var sInvokeDataAutomationRequest_inputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputConfiguration", ID: &iSyncInputConfiguration, Members: &mSyncInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationRequest_inputConfiguration})
-var sInvokeDataAutomationRequest_dataAutomationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataAutomationConfiguration", ID: &iDataAutomationConfiguration, Members: &mDataAutomationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationRequest_dataAutomationConfiguration})
-var sInvokeDataAutomationRequest_blueprints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blueprints", ID: &i_BlueprintList, Members: &m_BlueprintList, Type: smithy.ShapeTypeList, Ext: &eInvokeDataAutomationRequest_blueprints})
-var sInvokeDataAutomationRequest_dataAutomationProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataAutomationProfileArn", ID: &i_DataAutomationProfileArn, Type: smithy.ShapeTypeString, Ext: &eInvokeDataAutomationRequest_dataAutomationProfileArn})
-var sInvokeDataAutomationRequest_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationRequest_encryptionConfiguration})
-var sInvokeDataAutomationRequest_outputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputConfiguration", ID: &iOutputConfiguration, Members: &mOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationRequest_outputConfiguration})
-var sInvokeDataAutomationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeDataAutomationResponse, Members: &mInvokeDataAutomationResponse, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationResponse})
-var sInvokeDataAutomationResponse_outputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputConfiguration", ID: &iOutputConfiguration, Members: &mOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInvokeDataAutomationResponse_outputConfiguration})
-var sInvokeDataAutomationResponse_semanticModality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "semanticModality", ID: &iSemanticModality, Members: &mSemanticModality, Type: smithy.ShapeTypeEnum, Ext: &eInvokeDataAutomationResponse_semanticModality})
-var sInvokeDataAutomationResponse_outputSegments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSegments", ID: &i_OutputSegmentList, Members: &m_OutputSegmentList, Type: smithy.ShapeTypeList, Ext: &eInvokeDataAutomationResponse_outputSegments})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceARN", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceARN})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceARN", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceARN})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceARN", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceARN})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-
-var GetDataAutomationStatus = &sGetDataAutomationStatus
-
-var InvokeDataAutomation = &sInvokeDataAutomation
-
-var InvokeDataAutomationAsync = &sInvokeDataAutomationAsync
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _AmazonBedrockKeystoneRuntimeService = &s_AmazonBedrockKeystoneRuntimeService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AssetProcessingConfiguration = &sAssetProcessingConfiguration
-var AssetProcessingConfiguration_video = &sAssetProcessingConfiguration_video
-
-var AutomationJobStatus = &sAutomationJobStatus
-var AutomationJobStatus_CREATED = &sAutomationJobStatus_CREATED
-var AutomationJobStatus_IN_PROGRESS = &sAutomationJobStatus_IN_PROGRESS
-var AutomationJobStatus_SUCCESS = &sAutomationJobStatus_SUCCESS
-var AutomationJobStatus_SERVICE_ERROR = &sAutomationJobStatus_SERVICE_ERROR
-var AutomationJobStatus_CLIENT_ERROR = &sAutomationJobStatus_CLIENT_ERROR
-
-var Blueprint = &sBlueprint
-var Blueprint_blueprintArn = &sBlueprint_blueprintArn
-var Blueprint_version = &sBlueprint_version
-var Blueprint_stage = &sBlueprint_stage
-
-var _BlueprintArn = &s_BlueprintArn
-
-var _BlueprintList = &s_BlueprintList
-var _BlueprintList_member = &s_BlueprintList_member
-
-var BlueprintStage = &sBlueprintStage
-var BlueprintStage_DEVELOPMENT = &sBlueprintStage_DEVELOPMENT
-var BlueprintStage_LIVE = &sBlueprintStage_LIVE
+var s7dZN = s(&i7dZN, nil, nil, kO, &e7dZN)
+var suGMs = s(&iuGMs, nil, nil, kO, &euGMs)
+var sfZ15 = s(&ifZ15, nil, nil, kO, &efZ15)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sDe1P = s(&iDe1P, nil, nil, kV, &eDe1P)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &ign5x, nil, nil, ks, &eeVOu)
+var syQtG = s(&iyQtG, &myQtG, nil, kT, &eyQtG)
+var sflEB = f("video", &iaFWu, &maFWu, nil, kT, &eflEB)
+var smjSv = s(&imjSv, &mmjSv, nil, ke, &emjSv)
+var sWZwR = f("CREATED", &pUnit, nil, nil, kT, &eWZwR)
+var snzrk = f("IN_PROGRESS", &pUnit, nil, nil, kT, &enzrk)
+var sF4gK = f("SUCCESS", &pUnit, nil, nil, kT, &eF4gK)
+var syRP4 = f("SERVICE_ERROR", &pUnit, nil, nil, kT, &eyRP4)
+var sca5k = f("CLIENT_ERROR", &pUnit, nil, nil, kT, &eca5k)
+var s3Nx1 = s(&i3Nx1, &m3Nx1, nil, kT, &e3Nx1)
+var s0B46 = f("blueprintArn", &i7JPD, nil, nil, ks, &e0B46)
+var sv09w = f("version", &iCAO4, nil, nil, ks, &ev09w)
+var sADWe = f("stage", &il17D, &ml17D, nil, ke, &eADWe)
+var s7JPD = s(&i7JPD, nil, nil, ks, &e7JPD)
+var sZ8c5 = s(&iZ8c5, &mZ8c5, nil, kL, &eZ8c5)
+var sshMu = f("member", &i3Nx1, &m3Nx1, nil, kT, &eshMu)
+var sl17D = s(&il17D, &ml17D, nil, ke, &el17D)
+var sXavK = f("DEVELOPMENT", &pUnit, nil, nil, kT, &eXavK)
+var s603A = f("LIVE", &pUnit, nil, nil, kT, &e603A)
+var sCAO4 = s(&iCAO4, nil, nil, ks, &eCAO4)
+var snJxg = s(&inJxg, &mnJxg, nil, ke, &enJxg)
+var shJUW = f("MATCH", &pUnit, nil, nil, kT, &ehJUW)
+var s0cas = f("NO_MATCH", &pUnit, nil, nil, kT, &e0cas)
+var sWJa8 = s(&iWJa8, nil, nil, ks, &eWJa8)
+var spWOh = s(&ipWOh, &mpWOh, nil, kT, &epWOh)
+var sPP2h = f("dataAutomationProjectArn", &iWJa8, nil, nil, ks, &ePP2h)
+var ssfwt = f("stage", &iRmlp, &mRmlp, nil, ke, &esfwt)
+var srsY3 = s(&irsY3, nil, nil, ks, &ersY3)
+var sRmlp = s(&iRmlp, &mRmlp, nil, ke, &eRmlp)
+var shVrA = f("LIVE", &pUnit, nil, nil, kT, &ehVrA)
+var swQa3 = f("DEVELOPMENT", &pUnit, nil, nil, kT, &ewQa3)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var svddC = f("kmsKeyId", &iB9xG, nil, nil, ks, &evddC)
+var sEmSw = f("kmsEncryptionContext", &iu1Eh, &mu1Eh, nil, kM, &eEmSw)
+var swlxS = s(&iwlxS, nil, nil, ks, &ewlxS)
+var su1Eh = s(&iu1Eh, &mu1Eh, nil, kM, &eu1Eh)
+var swaZJ = f("key", &iwlxS, nil, nil, ks, &ewaZJ)
+var swSxB = f("value", &iPyOF, nil, nil, ks, &ewSxB)
+var sPyOF = s(&iPyOF, nil, nil, ks, &ePyOF)
+var sbskc = s(&ibskc, &mbskc, nil, kT, &ebskc)
+var smeTE = f("eventBridgeEnabled", &pBoolean, nil, nil, kz, &emeTE)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var sPLdu = s(&iPLdu, &mPLdu, nil, kT, &ePLdu)
+var sApDc = f("s3Uri", &io8vO, nil, nil, ks, &eApDc)
+var slCSJ = f("assetProcessingConfiguration", &iyQtG, &myQtG, nil, kT, &elCSJ)
+var sw1MU = s(&iw1MU, &mw1MU, &t2, kT, &ew1MU)
+var sFXmQ = f("message", &ign5x, nil, nil, ks, &eFXmQ)
+var szcsq = s(&izcsq, nil, nil, ks, &ezcsq)
+var sB9xG = s(&iB9xG, nil, nil, ks, &eB9xG)
+var sgn5x = s(&ign5x, nil, nil, ks, &egn5x)
+var sRe31 = s(&iRe31, &mRe31, nil, kT, &eRe31)
+var sceiK = f("eventBridgeConfiguration", &ibskc, &mbskc, nil, kT, &eceiK)
+var sd70u = s(&id70u, &md70u, nil, kT, &ed70u)
+var sy2CB = f("s3Uri", &io8vO, nil, nil, ks, &ey2CB)
+var sOTtA = s(&iOTtA, &mOTtA, nil, kT, &eOTtA)
+var srjQ2 = f("customOutputStatus", &inJxg, &mnJxg, nil, ke, &erjQ2)
+var sm5PC = f("customOutput", &pString, nil, nil, ks, &em5PC)
+var sM1nR = f("standardOutput", &pString, nil, nil, ks, &eM1nR)
+var s82mQ = s(&i82mQ, &m82mQ, nil, kL, &e82mQ)
+var sZR5s = f("member", &iOTtA, &mOTtA, nil, kT, &eZR5s)
+var svunP = s(&ivunP, &mvunP, &t3, kT, &evunP)
+var szfzD = f("message", &ign5x, nil, nil, ks, &ezfzD)
+var so8vO = s(&io8vO, nil, nil, ks, &eo8vO)
+var sYAuN = s(&iYAuN, &mYAuN, nil, ke, &eYAuN)
+var sfLGz = f("DOCUMENT", &pUnit, nil, nil, kT, &efLGz)
+var sYUc3 = f("IMAGE", &pUnit, nil, nil, kT, &eYUc3)
+var sJvY4 = f("AUDIO", &pUnit, nil, nil, kT, &eJvY4)
+var suQ25 = f("VIDEO", &pUnit, nil, nil, kT, &euQ25)
+var s0a0b = s(&i0a0b, &m0a0b, &t4, kT, &e0a0b)
+var sqpX5 = f("message", &ign5x, nil, nil, ks, &eqpX5)
+var sywKk = s(&iywKk, &mywKk, &t5, kT, &eywKk)
+var slNco = f("message", &ign5x, nil, nil, ks, &elNco)
+var s5v4c = s(&i5v4c, &m5v4c, nil, kT, &e5v4c)
+var sPBr5 = f("bytes", &pBlob, nil, nil, kb, &ePBr5)
+var sLqDf = f("s3Uri", &io8vO, nil, nil, ks, &eLqDf)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var svEEy = s(&ivEEy, nil, nil, ks, &evEEy)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t6, kT, &eOkKV)
+var sJb8b = f("message", &ign5x, nil, nil, ks, &eJb8b)
+var sta8Q = s(&ita8Q, &mta8Q, nil, kT, &eta8Q)
+var saGcE = f("startTimeMillis", &pLong, nil, nil, kl, &eaGcE)
+var sipJD = f("endTimeMillis", &pLong, nil, nil, kl, &eipJD)
+var sOfYK = s(&iOfYK, &mOfYK, &t7, kT, &eOfYK)
+var sCVAt = f("message", &ign5x, nil, nil, ks, &eCVAt)
+var saFWu = s(&iaFWu, &maFWu, nil, kT, &eaFWu)
+var s9ZrE = f("segmentConfiguration", &iys8z, &mys8z, nil, kU, &e9ZrE)
+var sys8z = s(&iys8z, &mys8z, nil, kU, &eys8z)
+var s2VpG = f("timestampSegment", &ita8Q, &mta8Q, nil, kT, &e2VpG)
+var suhSK = s(&iuhSK, &muhSK, nil, kT, &euhSK)
+var srWqG = f("invocationArn", &izcsq, nil, &t8, ks, &erWqG)
+var sETbc = s(&iETbc, &mETbc, nil, kT, &eETbc)
+var s7w2y = f("status", &imjSv, &mmjSv, nil, ke, &e7w2y)
+var sDR71 = f("errorType", &pString, nil, nil, ks, &eDR71)
+var sn2vl = f("errorMessage", &pString, nil, nil, ks, &en2vl)
+var syuSU = f("outputConfiguration", &id70u, &md70u, nil, kT, &eyuSU)
+var ssUwh = f("jobSubmissionTime", &pTimestamp, nil, &t9, kt, &esUwh)
+var s1EDz = f("jobCompletionTime", &pTimestamp, nil, &t9, kt, &e1EDz)
+var syOb5 = f("jobDurationInSeconds", &pInteger, nil, nil, ki, &eyOb5)
+var sHPi2 = s(&iHPi2, &mHPi2, nil, kT, &eHPi2)
+var smURS = f("clientToken", &ieXvk, nil, nil, ks, &emURS)
+var sJFvv = f("inputConfiguration", &iPLdu, &mPLdu, nil, kT, &eJFvv)
+var sRXRt = f("outputConfiguration", &id70u, &md70u, nil, kT, &eRXRt)
+var slT08 = f("dataAutomationConfiguration", &ipWOh, &mpWOh, nil, kT, &elT08)
+var slj76 = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &elj76)
+var s4aVG = f("notificationConfiguration", &iRe31, &mRe31, nil, kT, &e4aVG)
+var sVGCU = f("blueprints", &iZ8c5, &mZ8c5, nil, kL, &eVGCU)
+var sY1q1 = f("dataAutomationProfileArn", &irsY3, nil, nil, ks, &eY1q1)
+var sydg6 = f("tags", &ivT8A, &mvT8A, nil, kL, &eydg6)
+var sCArR = s(&iCArR, &mCArR, nil, kT, &eCArR)
+var sEbfa = f("invocationArn", &izcsq, nil, nil, ks, &eEbfa)
+var seU60 = s(&ieU60, &meU60, nil, kT, &eeU60)
+var sMxx1 = f("inputConfiguration", &i5v4c, &m5v4c, nil, kT, &eMxx1)
+var s7rH4 = f("dataAutomationConfiguration", &ipWOh, &mpWOh, nil, kT, &e7rH4)
+var s34GV = f("blueprints", &iZ8c5, &mZ8c5, nil, kL, &e34GV)
+var sPgkw = f("dataAutomationProfileArn", &irsY3, nil, nil, ks, &ePgkw)
+var s0hLP = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &e0hLP)
+var s9pZk = f("outputConfiguration", &id70u, &md70u, nil, kT, &e9pZk)
+var snJXw = s(&inJXw, &mnJXw, nil, kT, &enJXw)
+var s7uWv = f("outputConfiguration", &id70u, &md70u, nil, kT, &e7uWv)
+var s1jat = f("semanticModality", &iYAuN, &mYAuN, nil, ke, &e1jat)
+var s1DPK = f("outputSegments", &i82mQ, &m82mQ, nil, kL, &e1DPK)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sgkcz = f("resourceARN", &ivEEy, nil, nil, ks, &egkcz)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sJEGj = f("resourceARN", &ivEEy, nil, nil, ks, &eJEGj)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var szRKm = f("resourceARN", &ivEEy, nil, nil, ks, &ezRKm)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var GetDataAutomationStatus = &s7dZN
+
+var InvokeDataAutomation = &suGMs
+
+var InvokeDataAutomationAsync = &sfZ15
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _AmazonBedrockKeystoneRuntimeService = &sDe1P
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AssetProcessingConfiguration = &syQtG
+var AssetProcessingConfiguration_video = &sflEB
+
+var AutomationJobStatus = &smjSv
+var AutomationJobStatus_CREATED = &sWZwR
+var AutomationJobStatus_IN_PROGRESS = &snzrk
+var AutomationJobStatus_SUCCESS = &sF4gK
+var AutomationJobStatus_SERVICE_ERROR = &syRP4
+var AutomationJobStatus_CLIENT_ERROR = &sca5k
+
+var Blueprint = &s3Nx1
+var Blueprint_blueprintArn = &s0B46
+var Blueprint_version = &sv09w
+var Blueprint_stage = &sADWe
+
+var _BlueprintArn = &s7JPD
+
+var _BlueprintList = &sZ8c5
+var _BlueprintList_member = &sshMu
+
+var BlueprintStage = &sl17D
+var BlueprintStage_DEVELOPMENT = &sXavK
+var BlueprintStage_LIVE = &s603A
 
-var _BlueprintVersion = &s_BlueprintVersion
+var _BlueprintVersion = &sCAO4
 
-var CustomOutputStatus = &sCustomOutputStatus
-var CustomOutputStatus_MATCH = &sCustomOutputStatus_MATCH
-var CustomOutputStatus_NO_MATCH = &sCustomOutputStatus_NO_MATCH
+var CustomOutputStatus = &snJxg
+var CustomOutputStatus_MATCH = &shJUW
+var CustomOutputStatus_NO_MATCH = &s0cas
 
-var _DataAutomationArn = &s_DataAutomationArn
+var _DataAutomationArn = &sWJa8
 
-var DataAutomationConfiguration = &sDataAutomationConfiguration
-var DataAutomationConfiguration_dataAutomationProjectArn = &sDataAutomationConfiguration_dataAutomationProjectArn
-var DataAutomationConfiguration_stage = &sDataAutomationConfiguration_stage
+var DataAutomationConfiguration = &spWOh
+var DataAutomationConfiguration_dataAutomationProjectArn = &sPP2h
+var DataAutomationConfiguration_stage = &ssfwt
 
-var _DataAutomationProfileArn = &s_DataAutomationProfileArn
+var _DataAutomationProfileArn = &srsY3
 
-var DataAutomationStage = &sDataAutomationStage
-var DataAutomationStage_LIVE = &sDataAutomationStage_LIVE
-var DataAutomationStage_DEVELOPMENT = &sDataAutomationStage_DEVELOPMENT
+var DataAutomationStage = &sRmlp
+var DataAutomationStage_LIVE = &shVrA
+var DataAutomationStage_DEVELOPMENT = &swQa3
 
-var EncryptionConfiguration = &sEncryptionConfiguration
-var EncryptionConfiguration_kmsKeyId = &sEncryptionConfiguration_kmsKeyId
-var EncryptionConfiguration_kmsEncryptionContext = &sEncryptionConfiguration_kmsEncryptionContext
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_kmsKeyId = &svddC
+var EncryptionConfiguration_kmsEncryptionContext = &sEmSw
 
-var _EncryptionContextKey = &s_EncryptionContextKey
+var _EncryptionContextKey = &swlxS
 
-var _EncryptionContextMap = &s_EncryptionContextMap
-var _EncryptionContextMap_key = &s_EncryptionContextMap_key
-var _EncryptionContextMap_value = &s_EncryptionContextMap_value
+var _EncryptionContextMap = &su1Eh
+var _EncryptionContextMap_key = &swaZJ
+var _EncryptionContextMap_value = &swSxB
 
-var _EncryptionContextValue = &s_EncryptionContextValue
+var _EncryptionContextValue = &sPyOF
 
-var EventBridgeConfiguration = &sEventBridgeConfiguration
-var EventBridgeConfiguration_eventBridgeEnabled = &sEventBridgeConfiguration_eventBridgeEnabled
-
-var _IdempotencyToken = &s_IdempotencyToken
-
-var InputConfiguration = &sInputConfiguration
-var InputConfiguration_s3Uri = &sInputConfiguration_s3Uri
-var InputConfiguration_assetProcessingConfiguration = &sInputConfiguration_assetProcessingConfiguration
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _InvocationArn = &s_InvocationArn
-
-var _KMSKeyId = &s_KMSKeyId
-
-var _NonBlankString = &s_NonBlankString
-
-var NotificationConfiguration = &sNotificationConfiguration
-var NotificationConfiguration_eventBridgeConfiguration = &sNotificationConfiguration_eventBridgeConfiguration
-
-var OutputConfiguration = &sOutputConfiguration
-var OutputConfiguration_s3Uri = &sOutputConfiguration_s3Uri
-
-var OutputSegment = &sOutputSegment
-var OutputSegment_customOutputStatus = &sOutputSegment_customOutputStatus
-var OutputSegment_customOutput = &sOutputSegment_customOutput
-var OutputSegment_standardOutput = &sOutputSegment_standardOutput
-
-var _OutputSegmentList = &s_OutputSegmentList
-var _OutputSegmentList_member = &s_OutputSegmentList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var _S3Uri = &s_S3Uri
-
-var SemanticModality = &sSemanticModality
-var SemanticModality_DOCUMENT = &sSemanticModality_DOCUMENT
-var SemanticModality_IMAGE = &sSemanticModality_IMAGE
-var SemanticModality_AUDIO = &sSemanticModality_AUDIO
-var SemanticModality_VIDEO = &sSemanticModality_VIDEO
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_message = &sServiceUnavailableException_message
-
-var SyncInputConfiguration = &sSyncInputConfiguration
-var SyncInputConfiguration_bytes = &sSyncInputConfiguration_bytes
-var SyncInputConfiguration_s3Uri = &sSyncInputConfiguration_s3Uri
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TaggableResourceArn = &s_TaggableResourceArn
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var TimestampSegment = &sTimestampSegment
-var TimestampSegment_startTimeMillis = &sTimestampSegment_startTimeMillis
-var TimestampSegment_endTimeMillis = &sTimestampSegment_endTimeMillis
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var VideoAssetProcessingConfiguration = &sVideoAssetProcessingConfiguration
-var VideoAssetProcessingConfiguration_segmentConfiguration = &sVideoAssetProcessingConfiguration_segmentConfiguration
-
-var VideoSegmentConfiguration = &sVideoSegmentConfiguration
-var VideoSegmentConfiguration_timestampSegment = &sVideoSegmentConfiguration_timestampSegment
-
-var GetDataAutomationStatusRequest = &sGetDataAutomationStatusRequest
-var GetDataAutomationStatusRequest_invocationArn = &sGetDataAutomationStatusRequest_invocationArn
-
-var GetDataAutomationStatusResponse = &sGetDataAutomationStatusResponse
-var GetDataAutomationStatusResponse_status = &sGetDataAutomationStatusResponse_status
-var GetDataAutomationStatusResponse_errorType = &sGetDataAutomationStatusResponse_errorType
-var GetDataAutomationStatusResponse_errorMessage = &sGetDataAutomationStatusResponse_errorMessage
-var GetDataAutomationStatusResponse_outputConfiguration = &sGetDataAutomationStatusResponse_outputConfiguration
-var GetDataAutomationStatusResponse_jobSubmissionTime = &sGetDataAutomationStatusResponse_jobSubmissionTime
-var GetDataAutomationStatusResponse_jobCompletionTime = &sGetDataAutomationStatusResponse_jobCompletionTime
-var GetDataAutomationStatusResponse_jobDurationInSeconds = &sGetDataAutomationStatusResponse_jobDurationInSeconds
-
-var InvokeDataAutomationAsyncRequest = &sInvokeDataAutomationAsyncRequest
-var InvokeDataAutomationAsyncRequest_clientToken = &sInvokeDataAutomationAsyncRequest_clientToken
-var InvokeDataAutomationAsyncRequest_inputConfiguration = &sInvokeDataAutomationAsyncRequest_inputConfiguration
-var InvokeDataAutomationAsyncRequest_outputConfiguration = &sInvokeDataAutomationAsyncRequest_outputConfiguration
-var InvokeDataAutomationAsyncRequest_dataAutomationConfiguration = &sInvokeDataAutomationAsyncRequest_dataAutomationConfiguration
-var InvokeDataAutomationAsyncRequest_encryptionConfiguration = &sInvokeDataAutomationAsyncRequest_encryptionConfiguration
-var InvokeDataAutomationAsyncRequest_notificationConfiguration = &sInvokeDataAutomationAsyncRequest_notificationConfiguration
-var InvokeDataAutomationAsyncRequest_blueprints = &sInvokeDataAutomationAsyncRequest_blueprints
-var InvokeDataAutomationAsyncRequest_dataAutomationProfileArn = &sInvokeDataAutomationAsyncRequest_dataAutomationProfileArn
-var InvokeDataAutomationAsyncRequest_tags = &sInvokeDataAutomationAsyncRequest_tags
-
-var InvokeDataAutomationAsyncResponse = &sInvokeDataAutomationAsyncResponse
-var InvokeDataAutomationAsyncResponse_invocationArn = &sInvokeDataAutomationAsyncResponse_invocationArn
-
-var InvokeDataAutomationRequest = &sInvokeDataAutomationRequest
-var InvokeDataAutomationRequest_inputConfiguration = &sInvokeDataAutomationRequest_inputConfiguration
-var InvokeDataAutomationRequest_dataAutomationConfiguration = &sInvokeDataAutomationRequest_dataAutomationConfiguration
-var InvokeDataAutomationRequest_blueprints = &sInvokeDataAutomationRequest_blueprints
-var InvokeDataAutomationRequest_dataAutomationProfileArn = &sInvokeDataAutomationRequest_dataAutomationProfileArn
-var InvokeDataAutomationRequest_encryptionConfiguration = &sInvokeDataAutomationRequest_encryptionConfiguration
-var InvokeDataAutomationRequest_outputConfiguration = &sInvokeDataAutomationRequest_outputConfiguration
-
-var InvokeDataAutomationResponse = &sInvokeDataAutomationResponse
-var InvokeDataAutomationResponse_outputConfiguration = &sInvokeDataAutomationResponse_outputConfiguration
-var InvokeDataAutomationResponse_semanticModality = &sInvokeDataAutomationResponse_semanticModality
-var InvokeDataAutomationResponse_outputSegments = &sInvokeDataAutomationResponse_outputSegments
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceARN = &sListTagsForResourceRequest_resourceARN
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceARN = &sTagResourceRequest_resourceARN
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceARN = &sUntagResourceRequest_resourceARN
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var AmazonBedrockKeystoneRuntimeService = &smithy.ServiceSchema{Schema: &s_AmazonBedrockKeystoneRuntimeService, Version: "2024-06-13"}
+var EventBridgeConfiguration = &sbskc
+var EventBridgeConfiguration_eventBridgeEnabled = &smeTE
+
+var _IdempotencyToken = &seXvk
+
+var InputConfiguration = &sPLdu
+var InputConfiguration_s3Uri = &sApDc
+var InputConfiguration_assetProcessingConfiguration = &slCSJ
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _InvocationArn = &szcsq
+
+var _KMSKeyId = &sB9xG
+
+var _NonBlankString = &sgn5x
+
+var NotificationConfiguration = &sRe31
+var NotificationConfiguration_eventBridgeConfiguration = &sceiK
+
+var OutputConfiguration = &sd70u
+var OutputConfiguration_s3Uri = &sy2CB
+
+var OutputSegment = &sOTtA
+var OutputSegment_customOutputStatus = &srjQ2
+var OutputSegment_customOutput = &sm5PC
+var OutputSegment_standardOutput = &sM1nR
+
+var _OutputSegmentList = &s82mQ
+var _OutputSegmentList_member = &sZR5s
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _S3Uri = &so8vO
+
+var SemanticModality = &sYAuN
+var SemanticModality_DOCUMENT = &sfLGz
+var SemanticModality_IMAGE = &sYUc3
+var SemanticModality_AUDIO = &sJvY4
+var SemanticModality_VIDEO = &suQ25
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+
+var SyncInputConfiguration = &s5v4c
+var SyncInputConfiguration_bytes = &sPBr5
+var SyncInputConfiguration_s3Uri = &sLqDf
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TaggableResourceArn = &svEEy
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var TimestampSegment = &sta8Q
+var TimestampSegment_startTimeMillis = &saGcE
+var TimestampSegment_endTimeMillis = &sipJD
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var VideoAssetProcessingConfiguration = &saFWu
+var VideoAssetProcessingConfiguration_segmentConfiguration = &s9ZrE
+
+var VideoSegmentConfiguration = &sys8z
+var VideoSegmentConfiguration_timestampSegment = &s2VpG
+
+var GetDataAutomationStatusRequest = &suhSK
+var GetDataAutomationStatusRequest_invocationArn = &srWqG
+
+var GetDataAutomationStatusResponse = &sETbc
+var GetDataAutomationStatusResponse_status = &s7w2y
+var GetDataAutomationStatusResponse_errorType = &sDR71
+var GetDataAutomationStatusResponse_errorMessage = &sn2vl
+var GetDataAutomationStatusResponse_outputConfiguration = &syuSU
+var GetDataAutomationStatusResponse_jobSubmissionTime = &ssUwh
+var GetDataAutomationStatusResponse_jobCompletionTime = &s1EDz
+var GetDataAutomationStatusResponse_jobDurationInSeconds = &syOb5
+
+var InvokeDataAutomationAsyncRequest = &sHPi2
+var InvokeDataAutomationAsyncRequest_clientToken = &smURS
+var InvokeDataAutomationAsyncRequest_inputConfiguration = &sJFvv
+var InvokeDataAutomationAsyncRequest_outputConfiguration = &sRXRt
+var InvokeDataAutomationAsyncRequest_dataAutomationConfiguration = &slT08
+var InvokeDataAutomationAsyncRequest_encryptionConfiguration = &slj76
+var InvokeDataAutomationAsyncRequest_notificationConfiguration = &s4aVG
+var InvokeDataAutomationAsyncRequest_blueprints = &sVGCU
+var InvokeDataAutomationAsyncRequest_dataAutomationProfileArn = &sY1q1
+var InvokeDataAutomationAsyncRequest_tags = &sydg6
+
+var InvokeDataAutomationAsyncResponse = &sCArR
+var InvokeDataAutomationAsyncResponse_invocationArn = &sEbfa
+
+var InvokeDataAutomationRequest = &seU60
+var InvokeDataAutomationRequest_inputConfiguration = &sMxx1
+var InvokeDataAutomationRequest_dataAutomationConfiguration = &s7rH4
+var InvokeDataAutomationRequest_blueprints = &s34GV
+var InvokeDataAutomationRequest_dataAutomationProfileArn = &sPgkw
+var InvokeDataAutomationRequest_encryptionConfiguration = &s0hLP
+var InvokeDataAutomationRequest_outputConfiguration = &s9pZk
+
+var InvokeDataAutomationResponse = &snJXw
+var InvokeDataAutomationResponse_outputConfiguration = &s7uWv
+var InvokeDataAutomationResponse_semanticModality = &s1jat
+var InvokeDataAutomationResponse_outputSegments = &s1DPK
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceARN = &sgkcz
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceARN = &sJEGj
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceARN = &szRKm
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var AmazonBedrockKeystoneRuntimeService = &smithy.ServiceSchema{Schema: &sDe1P, Version: "2024-06-13"}

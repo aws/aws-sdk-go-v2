@@ -7,2060 +7,1754 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCancelSession                                                  smithy.SchemaExtensions
-	eCreateApprovalTeam                                             smithy.SchemaExtensions
-	eCreateIdentitySource                                           smithy.SchemaExtensions
-	eDeleteIdentitySource                                           smithy.SchemaExtensions
-	eDeleteInactiveApprovalTeamVersion                              smithy.SchemaExtensions
-	eGetApprovalTeam                                                smithy.SchemaExtensions
-	eGetIdentitySource                                              smithy.SchemaExtensions
-	eGetPolicyVersion                                               smithy.SchemaExtensions
-	eGetResourcePolicy                                              smithy.SchemaExtensions
-	eGetSession                                                     smithy.SchemaExtensions
-	eListApprovalTeams                                              smithy.SchemaExtensions
-	eListIdentitySources                                            smithy.SchemaExtensions
-	eListPolicies                                                   smithy.SchemaExtensions
-	eListPolicyVersions                                             smithy.SchemaExtensions
-	eListResourcePolicies                                           smithy.SchemaExtensions
-	eListSessions                                                   smithy.SchemaExtensions
-	eListTagsForResource                                            smithy.SchemaExtensions
-	eStartActiveApprovalTeamDeletion                                smithy.SchemaExtensions
-	eStartApprovalTeamBaseline                                      smithy.SchemaExtensions
-	eTagResource                                                    smithy.SchemaExtensions
-	eUntagResource                                                  smithy.SchemaExtensions
-	eUpdateApprovalTeam                                             smithy.SchemaExtensions
-	e_AWSFluffyCoreService                                          smithy.SchemaExtensions
-	eAccessDeniedException                                          smithy.SchemaExtensions
-	eAccessDeniedException_Message                                  smithy.SchemaExtensions
-	e_AccountId                                                     smithy.SchemaExtensions
-	eActionCompletionStrategy                                       smithy.SchemaExtensions
-	eActionCompletionStrategy_AUTO_COMPLETION_UPON_APPROVAL         smithy.SchemaExtensions
-	e_ActionName                                                    smithy.SchemaExtensions
-	eAdditionalSecurityRequirement                                  smithy.SchemaExtensions
-	eAdditionalSecurityRequirement_APPROVER_VERIFICATION_REQUIRED   smithy.SchemaExtensions
-	e_AdditionalSecurityRequirements                                smithy.SchemaExtensions
-	e_AdditionalSecurityRequirements_member                         smithy.SchemaExtensions
-	eApprovalStrategy                                               smithy.SchemaExtensions
-	eApprovalStrategy_MofN                                          smithy.SchemaExtensions
-	eApprovalStrategyResponse                                       smithy.SchemaExtensions
-	eApprovalStrategyResponse_MofN                                  smithy.SchemaExtensions
-	e_ApprovalTeamArn                                               smithy.SchemaExtensions
-	e_ApprovalTeamName                                              smithy.SchemaExtensions
-	eApprovalTeamRequestApprover                                    smithy.SchemaExtensions
-	eApprovalTeamRequestApprover_PrimaryIdentityId                  smithy.SchemaExtensions
-	eApprovalTeamRequestApprover_PrimaryIdentitySourceArn           smithy.SchemaExtensions
-	e_ApprovalTeamRequestApprovers                                  smithy.SchemaExtensions
-	e_ApprovalTeamRequestApprovers_member                           smithy.SchemaExtensions
-	eApprovalTeamStatus                                             smithy.SchemaExtensions
-	eApprovalTeamStatus_ACTIVE                                      smithy.SchemaExtensions
-	eApprovalTeamStatus_INACTIVE                                    smithy.SchemaExtensions
-	eApprovalTeamStatus_DELETING                                    smithy.SchemaExtensions
-	eApprovalTeamStatus_PENDING                                     smithy.SchemaExtensions
-	eApprovalTeamStatusCode                                         smithy.SchemaExtensions
-	eApprovalTeamStatusCode_VALIDATING                              smithy.SchemaExtensions
-	eApprovalTeamStatusCode_PENDING_ACTIVATION                      smithy.SchemaExtensions
-	eApprovalTeamStatusCode_FAILED_VALIDATION                       smithy.SchemaExtensions
-	eApprovalTeamStatusCode_FAILED_ACTIVATION                       smithy.SchemaExtensions
-	eApprovalTeamStatusCode_UPDATE_PENDING_APPROVAL                 smithy.SchemaExtensions
-	eApprovalTeamStatusCode_UPDATE_PENDING_ACTIVATION               smithy.SchemaExtensions
-	eApprovalTeamStatusCode_UPDATE_FAILED_APPROVAL                  smithy.SchemaExtensions
-	eApprovalTeamStatusCode_UPDATE_FAILED_ACTIVATION                smithy.SchemaExtensions
-	eApprovalTeamStatusCode_UPDATE_FAILED_VALIDATION                smithy.SchemaExtensions
-	eApprovalTeamStatusCode_DELETE_PENDING_APPROVAL                 smithy.SchemaExtensions
-	eApprovalTeamStatusCode_DELETE_FAILED_APPROVAL                  smithy.SchemaExtensions
-	eApprovalTeamStatusCode_DELETE_FAILED_VALIDATION                smithy.SchemaExtensions
-	eApproverLastActivity                                           smithy.SchemaExtensions
-	eApproverLastActivity_VOTED                                     smithy.SchemaExtensions
-	eApproverLastActivity_BASELINED                                 smithy.SchemaExtensions
-	eApproverLastActivity_RESPONDED_TO_INVITATION                   smithy.SchemaExtensions
-	eConflictException                                              smithy.SchemaExtensions
-	eConflictException_Message                                      smithy.SchemaExtensions
-	e_Description                                                   smithy.SchemaExtensions
-	eFilter                                                         smithy.SchemaExtensions
-	eFilter_FieldName                                               smithy.SchemaExtensions
-	eFilter_Operator                                                smithy.SchemaExtensions
-	eFilter_Value                                                   smithy.SchemaExtensions
-	eFilterField                                                    smithy.SchemaExtensions
-	eFilterField_ACTION_NAME                                        smithy.SchemaExtensions
-	eFilterField_APPROVAL_TEAM_NAME                                 smithy.SchemaExtensions
-	eFilterField_VOTING_TIME                                        smithy.SchemaExtensions
-	eFilterField_VOTE                                               smithy.SchemaExtensions
-	eFilterField_SESSION_STATUS                                     smithy.SchemaExtensions
-	eFilterField_INITIATION_TIME                                    smithy.SchemaExtensions
-	e_Filters                                                       smithy.SchemaExtensions
-	e_Filters_member                                                smithy.SchemaExtensions
-	eGetApprovalTeamResponseApprover                                smithy.SchemaExtensions
-	eGetApprovalTeamResponseApprover_ApproverId                     smithy.SchemaExtensions
-	eGetApprovalTeamResponseApprover_ResponseTime                   smithy.SchemaExtensions
-	eGetApprovalTeamResponseApprover_PrimaryIdentityId              smithy.SchemaExtensions
-	eGetApprovalTeamResponseApprover_PrimaryIdentitySourceArn       smithy.SchemaExtensions
-	eGetApprovalTeamResponseApprover_PrimaryIdentityStatus          smithy.SchemaExtensions
-	eGetApprovalTeamResponseApprover_LastActivity                   smithy.SchemaExtensions
-	eGetApprovalTeamResponseApprover_LastActivityTime               smithy.SchemaExtensions
-	eGetApprovalTeamResponseApprover_PendingBaselineSessionArn      smithy.SchemaExtensions
-	eGetApprovalTeamResponseApprover_MfaMethods                     smithy.SchemaExtensions
-	e_GetApprovalTeamResponseApprovers                              smithy.SchemaExtensions
-	e_GetApprovalTeamResponseApprovers_member                       smithy.SchemaExtensions
-	eGetSessionResponseApproverResponse                             smithy.SchemaExtensions
-	eGetSessionResponseApproverResponse_ApproverId                  smithy.SchemaExtensions
-	eGetSessionResponseApproverResponse_IdentitySourceArn           smithy.SchemaExtensions
-	eGetSessionResponseApproverResponse_IdentityId                  smithy.SchemaExtensions
-	eGetSessionResponseApproverResponse_Response                    smithy.SchemaExtensions
-	eGetSessionResponseApproverResponse_ResponseTime                smithy.SchemaExtensions
-	e_GetSessionResponseApproverResponses                           smithy.SchemaExtensions
-	e_GetSessionResponseApproverResponses_member                    smithy.SchemaExtensions
-	eIamIdentityCenter                                              smithy.SchemaExtensions
-	eIamIdentityCenter_InstanceArn                                  smithy.SchemaExtensions
-	eIamIdentityCenter_Region                                       smithy.SchemaExtensions
-	eIamIdentityCenterForGet                                        smithy.SchemaExtensions
-	eIamIdentityCenterForGet_InstanceArn                            smithy.SchemaExtensions
-	eIamIdentityCenterForGet_ApprovalPortalUrl                      smithy.SchemaExtensions
-	eIamIdentityCenterForGet_Region                                 smithy.SchemaExtensions
-	eIamIdentityCenterForList                                       smithy.SchemaExtensions
-	eIamIdentityCenterForList_InstanceArn                           smithy.SchemaExtensions
-	eIamIdentityCenterForList_ApprovalPortalUrl                     smithy.SchemaExtensions
-	eIamIdentityCenterForList_Region                                smithy.SchemaExtensions
-	e_IdcInstanceArn                                                smithy.SchemaExtensions
-	e_IdentityId                                                    smithy.SchemaExtensions
-	eIdentitySourceForList                                          smithy.SchemaExtensions
-	eIdentitySourceForList_IdentitySourceType                       smithy.SchemaExtensions
-	eIdentitySourceForList_IdentitySourceParameters                 smithy.SchemaExtensions
-	eIdentitySourceForList_IdentitySourceArn                        smithy.SchemaExtensions
-	eIdentitySourceForList_CreationTime                             smithy.SchemaExtensions
-	eIdentitySourceForList_Status                                   smithy.SchemaExtensions
-	eIdentitySourceForList_StatusCode                               smithy.SchemaExtensions
-	eIdentitySourceForList_StatusMessage                            smithy.SchemaExtensions
-	eIdentitySourceParameters                                       smithy.SchemaExtensions
-	eIdentitySourceParameters_IamIdentityCenter                     smithy.SchemaExtensions
-	eIdentitySourceParametersForGet                                 smithy.SchemaExtensions
-	eIdentitySourceParametersForGet_IamIdentityCenter               smithy.SchemaExtensions
-	eIdentitySourceParametersForList                                smithy.SchemaExtensions
-	eIdentitySourceParametersForList_IamIdentityCenter              smithy.SchemaExtensions
-	e_IdentitySources                                               smithy.SchemaExtensions
-	e_IdentitySources_member                                        smithy.SchemaExtensions
-	eIdentitySourceStatus                                           smithy.SchemaExtensions
-	eIdentitySourceStatus_CREATING                                  smithy.SchemaExtensions
-	eIdentitySourceStatus_ACTIVE                                    smithy.SchemaExtensions
-	eIdentitySourceStatus_DELETING                                  smithy.SchemaExtensions
-	eIdentitySourceStatus_ERROR                                     smithy.SchemaExtensions
-	eIdentitySourceStatusCode                                       smithy.SchemaExtensions
-	eIdentitySourceStatusCode_ACCESS_DENIED                         smithy.SchemaExtensions
-	eIdentitySourceStatusCode_DELETION_FAILED                       smithy.SchemaExtensions
-	eIdentitySourceStatusCode_IDC_INSTANCE_NOT_FOUND                smithy.SchemaExtensions
-	eIdentitySourceStatusCode_IDC_INSTANCE_NOT_VALID                smithy.SchemaExtensions
-	eIdentitySourceType                                             smithy.SchemaExtensions
-	eIdentitySourceType_IAM_IDENTITY_CENTER                         smithy.SchemaExtensions
-	eIdentityStatus                                                 smithy.SchemaExtensions
-	eIdentityStatus_PENDING                                         smithy.SchemaExtensions
-	eIdentityStatus_ACCEPTED                                        smithy.SchemaExtensions
-	eIdentityStatus_REJECTED                                        smithy.SchemaExtensions
-	eIdentityStatus_INVALID                                         smithy.SchemaExtensions
-	eInternalServerException                                        smithy.SchemaExtensions
-	eInternalServerException_Message                                smithy.SchemaExtensions
-	eInvalidParameterException                                      smithy.SchemaExtensions
-	eInvalidParameterException_Message                              smithy.SchemaExtensions
-	e_IsoTimestamp                                                  smithy.SchemaExtensions
-	eListApprovalTeamsResponseApprovalTeam                          smithy.SchemaExtensions
-	eListApprovalTeamsResponseApprovalTeam_CreationTime             smithy.SchemaExtensions
-	eListApprovalTeamsResponseApprovalTeam_ApprovalStrategy         smithy.SchemaExtensions
-	eListApprovalTeamsResponseApprovalTeam_NumberOfApprovers        smithy.SchemaExtensions
-	eListApprovalTeamsResponseApprovalTeam_Arn                      smithy.SchemaExtensions
-	eListApprovalTeamsResponseApprovalTeam_Name                     smithy.SchemaExtensions
-	eListApprovalTeamsResponseApprovalTeam_Description              smithy.SchemaExtensions
-	eListApprovalTeamsResponseApprovalTeam_Status                   smithy.SchemaExtensions
-	eListApprovalTeamsResponseApprovalTeam_StatusCode               smithy.SchemaExtensions
-	eListApprovalTeamsResponseApprovalTeam_StatusMessage            smithy.SchemaExtensions
-	e_ListApprovalTeamsResponseApprovalTeams                        smithy.SchemaExtensions
-	e_ListApprovalTeamsResponseApprovalTeams_member                 smithy.SchemaExtensions
-	e_ListResourcePoliciesResponseResourcePolicies                  smithy.SchemaExtensions
-	e_ListResourcePoliciesResponseResourcePolicies_member           smithy.SchemaExtensions
-	eListResourcePoliciesResponseResourcePolicy                     smithy.SchemaExtensions
-	eListResourcePoliciesResponseResourcePolicy_PolicyArn           smithy.SchemaExtensions
-	eListResourcePoliciesResponseResourcePolicy_PolicyType          smithy.SchemaExtensions
-	eListResourcePoliciesResponseResourcePolicy_PolicyName          smithy.SchemaExtensions
-	eListSessionsResponseSession                                    smithy.SchemaExtensions
-	eListSessionsResponseSession_SessionArn                         smithy.SchemaExtensions
-	eListSessionsResponseSession_ApprovalTeamName                   smithy.SchemaExtensions
-	eListSessionsResponseSession_ApprovalTeamArn                    smithy.SchemaExtensions
-	eListSessionsResponseSession_InitiationTime                     smithy.SchemaExtensions
-	eListSessionsResponseSession_ExpirationTime                     smithy.SchemaExtensions
-	eListSessionsResponseSession_CompletionTime                     smithy.SchemaExtensions
-	eListSessionsResponseSession_Description                        smithy.SchemaExtensions
-	eListSessionsResponseSession_ActionName                         smithy.SchemaExtensions
-	eListSessionsResponseSession_ProtectedResourceArn               smithy.SchemaExtensions
-	eListSessionsResponseSession_RequesterServicePrincipal          smithy.SchemaExtensions
-	eListSessionsResponseSession_RequesterPrincipalArn              smithy.SchemaExtensions
-	eListSessionsResponseSession_RequesterRegion                    smithy.SchemaExtensions
-	eListSessionsResponseSession_RequesterAccountId                 smithy.SchemaExtensions
-	eListSessionsResponseSession_Status                             smithy.SchemaExtensions
-	eListSessionsResponseSession_StatusCode                         smithy.SchemaExtensions
-	eListSessionsResponseSession_StatusMessage                      smithy.SchemaExtensions
-	eListSessionsResponseSession_ActionCompletionStrategy           smithy.SchemaExtensions
-	eListSessionsResponseSession_AdditionalSecurityRequirements     smithy.SchemaExtensions
-	e_ListSessionsResponseSessions                                  smithy.SchemaExtensions
-	e_ListSessionsResponseSessions_member                           smithy.SchemaExtensions
-	e_MaxResults                                                    smithy.SchemaExtensions
-	e_Message                                                       smithy.SchemaExtensions
-	eMfaMethod                                                      smithy.SchemaExtensions
-	eMfaMethod_Type                                                 smithy.SchemaExtensions
-	eMfaMethod_SyncStatus                                           smithy.SchemaExtensions
-	e_MfaMethods                                                    smithy.SchemaExtensions
-	e_MfaMethods_member                                             smithy.SchemaExtensions
-	eMfaSyncStatus                                                  smithy.SchemaExtensions
-	eMfaSyncStatus_IN_SYNC                                          smithy.SchemaExtensions
-	eMfaSyncStatus_OUT_OF_SYNC                                      smithy.SchemaExtensions
-	eMfaType                                                        smithy.SchemaExtensions
-	eMfaType_EMAIL_OTP                                              smithy.SchemaExtensions
-	eMofNApprovalStrategy                                           smithy.SchemaExtensions
-	eMofNApprovalStrategy_MinApprovalsRequired                      smithy.SchemaExtensions
-	eOperator                                                       smithy.SchemaExtensions
-	eOperator_EQUALS                                                smithy.SchemaExtensions
-	eOperator_NOT_EQUALS                                            smithy.SchemaExtensions
-	eOperator_GREATER_THAN                                          smithy.SchemaExtensions
-	eOperator_LESS_THAN                                             smithy.SchemaExtensions
-	eOperator_GREATER_THAN_OR_EQUAL_TO                              smithy.SchemaExtensions
-	eOperator_LESS_THAN_OR_EQUAL_TO                                 smithy.SchemaExtensions
-	eOperator_CONTAINS                                              smithy.SchemaExtensions
-	eOperator_DOES_NOT_CONTAIN                                      smithy.SchemaExtensions
-	eOperator_BETWEEN                                               smithy.SchemaExtensions
-	e_ParticipantId                                                 smithy.SchemaExtensions
-	ePendingUpdate                                                  smithy.SchemaExtensions
-	ePendingUpdate_VersionId                                        smithy.SchemaExtensions
-	ePendingUpdate_Description                                      smithy.SchemaExtensions
-	ePendingUpdate_ApprovalStrategy                                 smithy.SchemaExtensions
-	ePendingUpdate_NumberOfApprovers                                smithy.SchemaExtensions
-	ePendingUpdate_Status                                           smithy.SchemaExtensions
-	ePendingUpdate_StatusCode                                       smithy.SchemaExtensions
-	ePendingUpdate_StatusMessage                                    smithy.SchemaExtensions
-	ePendingUpdate_Approvers                                        smithy.SchemaExtensions
-	ePendingUpdate_UpdateInitiationTime                             smithy.SchemaExtensions
-	e_Policies                                                      smithy.SchemaExtensions
-	e_Policies_member                                               smithy.SchemaExtensions
-	e_PoliciesReferences                                            smithy.SchemaExtensions
-	e_PoliciesReferences_member                                     smithy.SchemaExtensions
-	ePolicy                                                         smithy.SchemaExtensions
-	ePolicy_Arn                                                     smithy.SchemaExtensions
-	ePolicy_DefaultVersion                                          smithy.SchemaExtensions
-	ePolicy_PolicyType                                              smithy.SchemaExtensions
-	ePolicy_Name                                                    smithy.SchemaExtensions
-	e_PolicyDocument                                                smithy.SchemaExtensions
-	e_PolicyName                                                    smithy.SchemaExtensions
-	ePolicyReference                                                smithy.SchemaExtensions
-	ePolicyReference_PolicyArn                                      smithy.SchemaExtensions
-	ePolicyStatus                                                   smithy.SchemaExtensions
-	ePolicyStatus_ATTACHABLE                                        smithy.SchemaExtensions
-	ePolicyStatus_DEPRECATED                                        smithy.SchemaExtensions
-	ePolicyType                                                     smithy.SchemaExtensions
-	ePolicyType_AWS_MANAGED                                         smithy.SchemaExtensions
-	ePolicyType_AWS_RAM                                             smithy.SchemaExtensions
-	ePolicyVersion                                                  smithy.SchemaExtensions
-	ePolicyVersion_Arn                                              smithy.SchemaExtensions
-	ePolicyVersion_PolicyArn                                        smithy.SchemaExtensions
-	ePolicyVersion_VersionId                                        smithy.SchemaExtensions
-	ePolicyVersion_PolicyType                                       smithy.SchemaExtensions
-	ePolicyVersion_IsDefault                                        smithy.SchemaExtensions
-	ePolicyVersion_Name                                             smithy.SchemaExtensions
-	ePolicyVersion_Status                                           smithy.SchemaExtensions
-	ePolicyVersion_CreationTime                                     smithy.SchemaExtensions
-	ePolicyVersion_LastUpdatedTime                                  smithy.SchemaExtensions
-	ePolicyVersion_Document                                         smithy.SchemaExtensions
-	e_PolicyVersionId                                               smithy.SchemaExtensions
-	e_PolicyVersions                                                smithy.SchemaExtensions
-	e_PolicyVersions_member                                         smithy.SchemaExtensions
-	ePolicyVersionSummary                                           smithy.SchemaExtensions
-	ePolicyVersionSummary_Arn                                       smithy.SchemaExtensions
-	ePolicyVersionSummary_PolicyArn                                 smithy.SchemaExtensions
-	ePolicyVersionSummary_VersionId                                 smithy.SchemaExtensions
-	ePolicyVersionSummary_PolicyType                                smithy.SchemaExtensions
-	ePolicyVersionSummary_IsDefault                                 smithy.SchemaExtensions
-	ePolicyVersionSummary_Name                                      smithy.SchemaExtensions
-	ePolicyVersionSummary_Status                                    smithy.SchemaExtensions
-	ePolicyVersionSummary_CreationTime                              smithy.SchemaExtensions
-	ePolicyVersionSummary_LastUpdatedTime                           smithy.SchemaExtensions
-	e_QualifiedPolicyArn                                            smithy.SchemaExtensions
-	e_Region                                                        smithy.SchemaExtensions
-	e_RequesterComment                                              smithy.SchemaExtensions
-	eResourceNotFoundException                                      smithy.SchemaExtensions
-	eResourceNotFoundException_Message                              smithy.SchemaExtensions
-	e_ServicePrincipal                                              smithy.SchemaExtensions
-	eServiceQuotaExceededException                                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                          smithy.SchemaExtensions
-	e_SessionArn                                                    smithy.SchemaExtensions
-	eSessionExecutionStatus                                         smithy.SchemaExtensions
-	eSessionExecutionStatus_EXECUTED                                smithy.SchemaExtensions
-	eSessionExecutionStatus_FAILED                                  smithy.SchemaExtensions
-	eSessionExecutionStatus_PENDING                                 smithy.SchemaExtensions
-	e_SessionKey                                                    smithy.SchemaExtensions
-	e_SessionMetadata                                               smithy.SchemaExtensions
-	e_SessionMetadata_key                                           smithy.SchemaExtensions
-	e_SessionMetadata_value                                         smithy.SchemaExtensions
-	eSessionResponse                                                smithy.SchemaExtensions
-	eSessionResponse_APPROVED                                       smithy.SchemaExtensions
-	eSessionResponse_REJECTED                                       smithy.SchemaExtensions
-	eSessionResponse_NO_RESPONSE                                    smithy.SchemaExtensions
-	eSessionStatus                                                  smithy.SchemaExtensions
-	eSessionStatus_PENDING                                          smithy.SchemaExtensions
-	eSessionStatus_CANCELLED                                        smithy.SchemaExtensions
-	eSessionStatus_APPROVED                                         smithy.SchemaExtensions
-	eSessionStatus_FAILED                                           smithy.SchemaExtensions
-	eSessionStatus_CREATING                                         smithy.SchemaExtensions
-	eSessionStatusCode                                              smithy.SchemaExtensions
-	eSessionStatusCode_REJECTED                                     smithy.SchemaExtensions
-	eSessionStatusCode_EXPIRED                                      smithy.SchemaExtensions
-	eSessionStatusCode_CONFIGURATION_CHANGED                        smithy.SchemaExtensions
-	eSessionStatusCode_ALL_APPROVERS_IN_SESSION                     smithy.SchemaExtensions
-	e_SessionValue                                                  smithy.SchemaExtensions
-	e_StartApprovalTeamBaselineApproverIds                          smithy.SchemaExtensions
-	e_StartApprovalTeamBaselineApproverIds_member                   smithy.SchemaExtensions
-	e_String                                                        smithy.SchemaExtensions
-	e_TagKey                                                        smithy.SchemaExtensions
-	e_TagKeyList                                                    smithy.SchemaExtensions
-	e_TagKeyList_member                                             smithy.SchemaExtensions
-	e_Tags                                                          smithy.SchemaExtensions
-	e_Tags_key                                                      smithy.SchemaExtensions
-	e_Tags_value                                                    smithy.SchemaExtensions
-	e_TagValue                                                      smithy.SchemaExtensions
-	eThrottlingException                                            smithy.SchemaExtensions
-	eThrottlingException_Message                                    smithy.SchemaExtensions
-	e_Token                                                         smithy.SchemaExtensions
-	eTooManyTagsException                                           smithy.SchemaExtensions
-	eTooManyTagsException_Message                                   smithy.SchemaExtensions
-	eTooManyTagsException_ResourceName                              smithy.SchemaExtensions
-	e_UnqualifiedPolicyArn                                          smithy.SchemaExtensions
-	eUpdateAction                                                   smithy.SchemaExtensions
-	eUpdateAction_SYNCHRONIZE_MFA_DEVICES                           smithy.SchemaExtensions
-	e_UpdateActions                                                 smithy.SchemaExtensions
-	e_UpdateActions_member                                          smithy.SchemaExtensions
-	eValidationException                                            smithy.SchemaExtensions
-	eValidationException_Message                                    smithy.SchemaExtensions
-	eCancelSessionRequest                                           smithy.SchemaExtensions
-	eCancelSessionRequest_SessionArn                                smithy.SchemaExtensions
-	eCancelSessionResponse                                          smithy.SchemaExtensions
-	eCreateApprovalTeamRequest                                      smithy.SchemaExtensions
-	eCreateApprovalTeamRequest_ClientToken                          smithy.SchemaExtensions
-	eCreateApprovalTeamRequest_ApprovalStrategy                     smithy.SchemaExtensions
-	eCreateApprovalTeamRequest_Approvers                            smithy.SchemaExtensions
-	eCreateApprovalTeamRequest_Description                          smithy.SchemaExtensions
-	eCreateApprovalTeamRequest_Policies                             smithy.SchemaExtensions
-	eCreateApprovalTeamRequest_Name                                 smithy.SchemaExtensions
-	eCreateApprovalTeamRequest_Tags                                 smithy.SchemaExtensions
-	eCreateApprovalTeamResponse                                     smithy.SchemaExtensions
-	eCreateApprovalTeamResponse_CreationTime                        smithy.SchemaExtensions
-	eCreateApprovalTeamResponse_Arn                                 smithy.SchemaExtensions
-	eCreateApprovalTeamResponse_Name                                smithy.SchemaExtensions
-	eCreateApprovalTeamResponse_VersionId                           smithy.SchemaExtensions
-	eCreateIdentitySourceRequest                                    smithy.SchemaExtensions
-	eCreateIdentitySourceRequest_IdentitySourceParameters           smithy.SchemaExtensions
-	eCreateIdentitySourceRequest_ClientToken                        smithy.SchemaExtensions
-	eCreateIdentitySourceRequest_Tags                               smithy.SchemaExtensions
-	eCreateIdentitySourceResponse                                   smithy.SchemaExtensions
-	eCreateIdentitySourceResponse_IdentitySourceType                smithy.SchemaExtensions
-	eCreateIdentitySourceResponse_IdentitySourceArn                 smithy.SchemaExtensions
-	eCreateIdentitySourceResponse_CreationTime                      smithy.SchemaExtensions
-	eDeleteIdentitySourceRequest                                    smithy.SchemaExtensions
-	eDeleteIdentitySourceRequest_IdentitySourceArn                  smithy.SchemaExtensions
-	eDeleteInactiveApprovalTeamVersionRequest                       smithy.SchemaExtensions
-	eDeleteInactiveApprovalTeamVersionRequest_Arn                   smithy.SchemaExtensions
-	eDeleteInactiveApprovalTeamVersionRequest_VersionId             smithy.SchemaExtensions
-	eDeleteInactiveApprovalTeamVersionResponse                      smithy.SchemaExtensions
-	eGetApprovalTeamRequest                                         smithy.SchemaExtensions
-	eGetApprovalTeamRequest_Arn                                     smithy.SchemaExtensions
-	eGetApprovalTeamResponse                                        smithy.SchemaExtensions
-	eGetApprovalTeamResponse_CreationTime                           smithy.SchemaExtensions
-	eGetApprovalTeamResponse_ApprovalStrategy                       smithy.SchemaExtensions
-	eGetApprovalTeamResponse_NumberOfApprovers                      smithy.SchemaExtensions
-	eGetApprovalTeamResponse_Approvers                              smithy.SchemaExtensions
-	eGetApprovalTeamResponse_Arn                                    smithy.SchemaExtensions
-	eGetApprovalTeamResponse_Description                            smithy.SchemaExtensions
-	eGetApprovalTeamResponse_Name                                   smithy.SchemaExtensions
-	eGetApprovalTeamResponse_Status                                 smithy.SchemaExtensions
-	eGetApprovalTeamResponse_StatusCode                             smithy.SchemaExtensions
-	eGetApprovalTeamResponse_StatusMessage                          smithy.SchemaExtensions
-	eGetApprovalTeamResponse_UpdateSessionArn                       smithy.SchemaExtensions
-	eGetApprovalTeamResponse_VersionId                              smithy.SchemaExtensions
-	eGetApprovalTeamResponse_Policies                               smithy.SchemaExtensions
-	eGetApprovalTeamResponse_LastUpdateTime                         smithy.SchemaExtensions
-	eGetApprovalTeamResponse_PendingUpdate                          smithy.SchemaExtensions
-	eGetIdentitySourceRequest                                       smithy.SchemaExtensions
-	eGetIdentitySourceRequest_IdentitySourceArn                     smithy.SchemaExtensions
-	eGetIdentitySourceResponse                                      smithy.SchemaExtensions
-	eGetIdentitySourceResponse_IdentitySourceType                   smithy.SchemaExtensions
-	eGetIdentitySourceResponse_IdentitySourceParameters             smithy.SchemaExtensions
-	eGetIdentitySourceResponse_IdentitySourceArn                    smithy.SchemaExtensions
-	eGetIdentitySourceResponse_CreationTime                         smithy.SchemaExtensions
-	eGetIdentitySourceResponse_Status                               smithy.SchemaExtensions
-	eGetIdentitySourceResponse_StatusCode                           smithy.SchemaExtensions
-	eGetIdentitySourceResponse_StatusMessage                        smithy.SchemaExtensions
-	eGetPolicyVersionRequest                                        smithy.SchemaExtensions
-	eGetPolicyVersionRequest_PolicyVersionArn                       smithy.SchemaExtensions
-	eGetPolicyVersionResponse                                       smithy.SchemaExtensions
-	eGetPolicyVersionResponse_PolicyVersion                         smithy.SchemaExtensions
-	eGetResourcePolicyRequest                                       smithy.SchemaExtensions
-	eGetResourcePolicyRequest_ResourceArn                           smithy.SchemaExtensions
-	eGetResourcePolicyRequest_PolicyName                            smithy.SchemaExtensions
-	eGetResourcePolicyRequest_PolicyType                            smithy.SchemaExtensions
-	eGetResourcePolicyResponse                                      smithy.SchemaExtensions
-	eGetResourcePolicyResponse_ResourceArn                          smithy.SchemaExtensions
-	eGetResourcePolicyResponse_PolicyType                           smithy.SchemaExtensions
-	eGetResourcePolicyResponse_PolicyVersionArn                     smithy.SchemaExtensions
-	eGetResourcePolicyResponse_PolicyName                           smithy.SchemaExtensions
-	eGetResourcePolicyResponse_PolicyDocument                       smithy.SchemaExtensions
-	eGetSessionRequest                                              smithy.SchemaExtensions
-	eGetSessionRequest_SessionArn                                   smithy.SchemaExtensions
-	eGetSessionResponse                                             smithy.SchemaExtensions
-	eGetSessionResponse_SessionArn                                  smithy.SchemaExtensions
-	eGetSessionResponse_ApprovalTeamArn                             smithy.SchemaExtensions
-	eGetSessionResponse_ApprovalTeamName                            smithy.SchemaExtensions
-	eGetSessionResponse_ProtectedResourceArn                        smithy.SchemaExtensions
-	eGetSessionResponse_ApprovalStrategy                            smithy.SchemaExtensions
-	eGetSessionResponse_NumberOfApprovers                           smithy.SchemaExtensions
-	eGetSessionResponse_InitiationTime                              smithy.SchemaExtensions
-	eGetSessionResponse_ExpirationTime                              smithy.SchemaExtensions
-	eGetSessionResponse_CompletionTime                              smithy.SchemaExtensions
-	eGetSessionResponse_Description                                 smithy.SchemaExtensions
-	eGetSessionResponse_Metadata                                    smithy.SchemaExtensions
-	eGetSessionResponse_Status                                      smithy.SchemaExtensions
-	eGetSessionResponse_StatusCode                                  smithy.SchemaExtensions
-	eGetSessionResponse_StatusMessage                               smithy.SchemaExtensions
-	eGetSessionResponse_ExecutionStatus                             smithy.SchemaExtensions
-	eGetSessionResponse_ActionName                                  smithy.SchemaExtensions
-	eGetSessionResponse_RequesterServicePrincipal                   smithy.SchemaExtensions
-	eGetSessionResponse_RequesterPrincipalArn                       smithy.SchemaExtensions
-	eGetSessionResponse_RequesterAccountId                          smithy.SchemaExtensions
-	eGetSessionResponse_RequesterRegion                             smithy.SchemaExtensions
-	eGetSessionResponse_RequesterComment                            smithy.SchemaExtensions
-	eGetSessionResponse_ActionCompletionStrategy                    smithy.SchemaExtensions
-	eGetSessionResponse_ApproverResponses                           smithy.SchemaExtensions
-	eGetSessionResponse_AdditionalSecurityRequirements              smithy.SchemaExtensions
-	eListApprovalTeamsRequest                                       smithy.SchemaExtensions
-	eListApprovalTeamsRequest_MaxResults                            smithy.SchemaExtensions
-	eListApprovalTeamsRequest_NextToken                             smithy.SchemaExtensions
-	eListApprovalTeamsResponse                                      smithy.SchemaExtensions
-	eListApprovalTeamsResponse_NextToken                            smithy.SchemaExtensions
-	eListApprovalTeamsResponse_ApprovalTeams                        smithy.SchemaExtensions
-	eListIdentitySourcesRequest                                     smithy.SchemaExtensions
-	eListIdentitySourcesRequest_MaxResults                          smithy.SchemaExtensions
-	eListIdentitySourcesRequest_NextToken                           smithy.SchemaExtensions
-	eListIdentitySourcesResponse                                    smithy.SchemaExtensions
-	eListIdentitySourcesResponse_NextToken                          smithy.SchemaExtensions
-	eListIdentitySourcesResponse_IdentitySources                    smithy.SchemaExtensions
-	eListPoliciesRequest                                            smithy.SchemaExtensions
-	eListPoliciesRequest_MaxResults                                 smithy.SchemaExtensions
-	eListPoliciesRequest_NextToken                                  smithy.SchemaExtensions
-	eListPoliciesResponse                                           smithy.SchemaExtensions
-	eListPoliciesResponse_NextToken                                 smithy.SchemaExtensions
-	eListPoliciesResponse_Policies                                  smithy.SchemaExtensions
-	eListPolicyVersionsRequest                                      smithy.SchemaExtensions
-	eListPolicyVersionsRequest_MaxResults                           smithy.SchemaExtensions
-	eListPolicyVersionsRequest_NextToken                            smithy.SchemaExtensions
-	eListPolicyVersionsRequest_PolicyArn                            smithy.SchemaExtensions
-	eListPolicyVersionsResponse                                     smithy.SchemaExtensions
-	eListPolicyVersionsResponse_NextToken                           smithy.SchemaExtensions
-	eListPolicyVersionsResponse_PolicyVersions                      smithy.SchemaExtensions
-	eListResourcePoliciesRequest                                    smithy.SchemaExtensions
-	eListResourcePoliciesRequest_ResourceArn                        smithy.SchemaExtensions
-	eListResourcePoliciesRequest_MaxResults                         smithy.SchemaExtensions
-	eListResourcePoliciesRequest_NextToken                          smithy.SchemaExtensions
-	eListResourcePoliciesResponse                                   smithy.SchemaExtensions
-	eListResourcePoliciesResponse_NextToken                         smithy.SchemaExtensions
-	eListResourcePoliciesResponse_ResourcePolicies                  smithy.SchemaExtensions
-	eListSessionsRequest                                            smithy.SchemaExtensions
-	eListSessionsRequest_ApprovalTeamArn                            smithy.SchemaExtensions
-	eListSessionsRequest_MaxResults                                 smithy.SchemaExtensions
-	eListSessionsRequest_NextToken                                  smithy.SchemaExtensions
-	eListSessionsRequest_Filters                                    smithy.SchemaExtensions
-	eListSessionsResponse                                           smithy.SchemaExtensions
-	eListSessionsResponse_NextToken                                 smithy.SchemaExtensions
-	eListSessionsResponse_Sessions                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest                                     smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                         smithy.SchemaExtensions
-	eListTagsForResourceResponse                                    smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                               smithy.SchemaExtensions
-	eStartActiveApprovalTeamDeletionRequest                         smithy.SchemaExtensions
-	eStartActiveApprovalTeamDeletionRequest_PendingWindowDays       smithy.SchemaExtensions
-	eStartActiveApprovalTeamDeletionRequest_Arn                     smithy.SchemaExtensions
-	eStartActiveApprovalTeamDeletionResponse                        smithy.SchemaExtensions
-	eStartActiveApprovalTeamDeletionResponse_DeletionCompletionTime smithy.SchemaExtensions
-	eStartActiveApprovalTeamDeletionResponse_DeletionStartTime      smithy.SchemaExtensions
-	eStartApprovalTeamBaselineRequest                               smithy.SchemaExtensions
-	eStartApprovalTeamBaselineRequest_Arn                           smithy.SchemaExtensions
-	eStartApprovalTeamBaselineRequest_ApproverIds                   smithy.SchemaExtensions
-	eStartApprovalTeamBaselineResponse                              smithy.SchemaExtensions
-	eStartApprovalTeamBaselineResponse_BaselineSessionArn           smithy.SchemaExtensions
-	eTagResourceRequest                                             smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                 smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                        smithy.SchemaExtensions
-	eTagResourceResponse                                            smithy.SchemaExtensions
-	eUntagResourceRequest                                           smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                               smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                   smithy.SchemaExtensions
-	eUntagResourceResponse                                          smithy.SchemaExtensions
-	eUpdateApprovalTeamRequest                                      smithy.SchemaExtensions
-	eUpdateApprovalTeamRequest_ApprovalStrategy                     smithy.SchemaExtensions
-	eUpdateApprovalTeamRequest_Approvers                            smithy.SchemaExtensions
-	eUpdateApprovalTeamRequest_Description                          smithy.SchemaExtensions
-	eUpdateApprovalTeamRequest_Arn                                  smithy.SchemaExtensions
-	eUpdateApprovalTeamRequest_UpdateActions                        smithy.SchemaExtensions
-	eUpdateApprovalTeamResponse                                     smithy.SchemaExtensions
-	eUpdateApprovalTeamResponse_VersionId                           smithy.SchemaExtensions
+const ns = "com.amazonaws.mpa"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCancelSession                                 = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "CancelSession"}
-	iCreateApprovalTeam                            = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "CreateApprovalTeam"}
-	iCreateIdentitySource                          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "CreateIdentitySource"}
-	iDeleteIdentitySource                          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "DeleteIdentitySource"}
-	iDeleteInactiveApprovalTeamVersion             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "DeleteInactiveApprovalTeamVersion"}
-	iGetApprovalTeam                               = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetApprovalTeam"}
-	iGetIdentitySource                             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetIdentitySource"}
-	iGetPolicyVersion                              = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetPolicyVersion"}
-	iGetResourcePolicy                             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetResourcePolicy"}
-	iGetSession                                    = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetSession"}
-	iListApprovalTeams                             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListApprovalTeams"}
-	iListIdentitySources                           = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListIdentitySources"}
-	iListPolicies                                  = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListPolicies"}
-	iListPolicyVersions                            = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListPolicyVersions"}
-	iListResourcePolicies                          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListResourcePolicies"}
-	iListSessions                                  = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListSessions"}
-	iListTagsForResource                           = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListTagsForResource"}
-	iStartActiveApprovalTeamDeletion               = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "StartActiveApprovalTeamDeletion"}
-	iStartApprovalTeamBaseline                     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "StartApprovalTeamBaseline"}
-	iTagResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "TagResource"}
-	iUntagResource                                 = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "UntagResource"}
-	iUpdateApprovalTeam                            = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "UpdateApprovalTeam"}
-	i_AWSFluffyCoreService                         = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "AWSFluffyCoreService"}
-	iAccessDeniedException                         = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "AccessDeniedException"}
-	i_AccountId                                    = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "AccountId"}
-	iActionCompletionStrategy                      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ActionCompletionStrategy"}
-	i_ActionName                                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ActionName"}
-	iAdditionalSecurityRequirement                 = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "AdditionalSecurityRequirement"}
-	i_AdditionalSecurityRequirements               = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "AdditionalSecurityRequirements"}
-	iApprovalStrategy                              = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ApprovalStrategy"}
-	iApprovalStrategyResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ApprovalStrategyResponse"}
-	i_ApprovalTeamArn                              = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ApprovalTeamArn"}
-	i_ApprovalTeamName                             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ApprovalTeamName"}
-	iApprovalTeamRequestApprover                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ApprovalTeamRequestApprover"}
-	i_ApprovalTeamRequestApprovers                 = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ApprovalTeamRequestApprovers"}
-	iApprovalTeamStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ApprovalTeamStatus"}
-	iApprovalTeamStatusCode                        = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ApprovalTeamStatusCode"}
-	iApproverLastActivity                          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ApproverLastActivity"}
-	iConflictException                             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ConflictException"}
-	i_Description                                  = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "Description"}
-	iFilter                                        = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "Filter"}
-	iFilterField                                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "FilterField"}
-	i_Filters                                      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "Filters"}
-	iGetApprovalTeamResponseApprover               = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetApprovalTeamResponseApprover"}
-	i_GetApprovalTeamResponseApprovers             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetApprovalTeamResponseApprovers"}
-	iGetSessionResponseApproverResponse            = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetSessionResponseApproverResponse"}
-	i_GetSessionResponseApproverResponses          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetSessionResponseApproverResponses"}
-	iIamIdentityCenter                             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IamIdentityCenter"}
-	iIamIdentityCenterForGet                       = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IamIdentityCenterForGet"}
-	iIamIdentityCenterForList                      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IamIdentityCenterForList"}
-	i_IdcInstanceArn                               = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IdcInstanceArn"}
-	i_IdentityId                                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IdentityId"}
-	iIdentitySourceForList                         = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IdentitySourceForList"}
-	iIdentitySourceParameters                      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IdentitySourceParameters"}
-	iIdentitySourceParametersForGet                = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IdentitySourceParametersForGet"}
-	iIdentitySourceParametersForList               = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IdentitySourceParametersForList"}
-	i_IdentitySources                              = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IdentitySources"}
-	iIdentitySourceStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IdentitySourceStatus"}
-	iIdentitySourceStatusCode                      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IdentitySourceStatusCode"}
-	iIdentitySourceType                            = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IdentitySourceType"}
-	iIdentityStatus                                = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IdentityStatus"}
-	iInternalServerException                       = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "InternalServerException"}
-	iInvalidParameterException                     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "InvalidParameterException"}
-	i_IsoTimestamp                                 = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "IsoTimestamp"}
-	iListApprovalTeamsResponseApprovalTeam         = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListApprovalTeamsResponseApprovalTeam"}
-	i_ListApprovalTeamsResponseApprovalTeams       = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListApprovalTeamsResponseApprovalTeams"}
-	i_ListResourcePoliciesResponseResourcePolicies = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListResourcePoliciesResponseResourcePolicies"}
-	iListResourcePoliciesResponseResourcePolicy    = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListResourcePoliciesResponseResourcePolicy"}
-	iListSessionsResponseSession                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListSessionsResponseSession"}
-	i_ListSessionsResponseSessions                 = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListSessionsResponseSessions"}
-	i_MaxResults                                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "MaxResults"}
-	i_Message                                      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "Message"}
-	iMfaMethod                                     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "MfaMethod"}
-	i_MfaMethods                                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "MfaMethods"}
-	iMfaSyncStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "MfaSyncStatus"}
-	iMfaType                                       = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "MfaType"}
-	iMofNApprovalStrategy                          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "MofNApprovalStrategy"}
-	iOperator                                      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "Operator"}
-	i_ParticipantId                                = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ParticipantId"}
-	iPendingUpdate                                 = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "PendingUpdate"}
-	i_Policies                                     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "Policies"}
-	i_PoliciesReferences                           = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "PoliciesReferences"}
-	iPolicy                                        = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "Policy"}
-	i_PolicyDocument                               = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "PolicyDocument"}
-	i_PolicyName                                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "PolicyName"}
-	iPolicyReference                               = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "PolicyReference"}
-	iPolicyStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "PolicyStatus"}
-	iPolicyType                                    = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "PolicyType"}
-	iPolicyVersion                                 = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "PolicyVersion"}
-	i_PolicyVersionId                              = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "PolicyVersionId"}
-	i_PolicyVersions                               = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "PolicyVersions"}
-	iPolicyVersionSummary                          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "PolicyVersionSummary"}
-	i_QualifiedPolicyArn                           = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "QualifiedPolicyArn"}
-	i_Region                                       = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "Region"}
-	i_RequesterComment                             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "RequesterComment"}
-	iResourceNotFoundException                     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ResourceNotFoundException"}
-	i_ServicePrincipal                             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ServicePrincipal"}
-	iServiceQuotaExceededException                 = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ServiceQuotaExceededException"}
-	i_SessionArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "SessionArn"}
-	iSessionExecutionStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "SessionExecutionStatus"}
-	i_SessionKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "SessionKey"}
-	i_SessionMetadata                              = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "SessionMetadata"}
-	iSessionResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "SessionResponse"}
-	iSessionStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "SessionStatus"}
-	iSessionStatusCode                             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "SessionStatusCode"}
-	i_SessionValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "SessionValue"}
-	i_StartApprovalTeamBaselineApproverIds         = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "StartApprovalTeamBaselineApproverIds"}
-	i_String                                       = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "String"}
-	i_TagKey                                       = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "TagKey"}
-	i_TagKeyList                                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "TagKeyList"}
-	i_Tags                                         = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "Tags"}
-	i_TagValue                                     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "TagValue"}
-	iThrottlingException                           = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ThrottlingException"}
-	i_Token                                        = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "Token"}
-	iTooManyTagsException                          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "TooManyTagsException"}
-	i_UnqualifiedPolicyArn                         = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "UnqualifiedPolicyArn"}
-	iUpdateAction                                  = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "UpdateAction"}
-	i_UpdateActions                                = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "UpdateActions"}
-	iValidationException                           = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ValidationException"}
-	iCancelSessionRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "CancelSessionRequest"}
-	iCancelSessionResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "CancelSessionResponse"}
-	iCreateApprovalTeamRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "CreateApprovalTeamRequest"}
-	iCreateApprovalTeamResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "CreateApprovalTeamResponse"}
-	iCreateIdentitySourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "CreateIdentitySourceRequest"}
-	iCreateIdentitySourceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "CreateIdentitySourceResponse"}
-	iDeleteIdentitySourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "DeleteIdentitySourceRequest"}
-	iDeleteInactiveApprovalTeamVersionRequest      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "DeleteInactiveApprovalTeamVersionRequest"}
-	iDeleteInactiveApprovalTeamVersionResponse     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "DeleteInactiveApprovalTeamVersionResponse"}
-	iGetApprovalTeamRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetApprovalTeamRequest"}
-	iGetApprovalTeamResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetApprovalTeamResponse"}
-	iGetIdentitySourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetIdentitySourceRequest"}
-	iGetIdentitySourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetIdentitySourceResponse"}
-	iGetPolicyVersionRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetPolicyVersionRequest"}
-	iGetPolicyVersionResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetPolicyVersionResponse"}
-	iGetResourcePolicyRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetResourcePolicyRequest"}
-	iGetResourcePolicyResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetResourcePolicyResponse"}
-	iGetSessionRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetSessionRequest"}
-	iGetSessionResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "GetSessionResponse"}
-	iListApprovalTeamsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListApprovalTeamsRequest"}
-	iListApprovalTeamsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListApprovalTeamsResponse"}
-	iListIdentitySourcesRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListIdentitySourcesRequest"}
-	iListIdentitySourcesResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListIdentitySourcesResponse"}
-	iListPoliciesRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListPoliciesRequest"}
-	iListPoliciesResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListPoliciesResponse"}
-	iListPolicyVersionsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListPolicyVersionsRequest"}
-	iListPolicyVersionsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListPolicyVersionsResponse"}
-	iListResourcePoliciesRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListResourcePoliciesRequest"}
-	iListResourcePoliciesResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListResourcePoliciesResponse"}
-	iListSessionsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListSessionsRequest"}
-	iListSessionsResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListSessionsResponse"}
-	iListTagsForResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "ListTagsForResourceResponse"}
-	iStartActiveApprovalTeamDeletionRequest        = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "StartActiveApprovalTeamDeletionRequest"}
-	iStartActiveApprovalTeamDeletionResponse       = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "StartActiveApprovalTeamDeletionResponse"}
-	iStartApprovalTeamBaselineRequest              = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "StartApprovalTeamBaselineRequest"}
-	iStartApprovalTeamBaselineResponse             = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "StartApprovalTeamBaselineResponse"}
-	iTagResourceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "TagResourceRequest"}
-	iTagResourceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "TagResourceResponse"}
-	iUntagResourceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "UntagResourceResponse"}
-	iUpdateApprovalTeamRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "UpdateApprovalTeamRequest"}
-	iUpdateApprovalTeamResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.mpa", Name: "UpdateApprovalTeamResponse"}
-	pUnit                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eED5W,
+	eQZjA,
+	eXK9r,
+	eCfln,
+	egT8H,
+	e51ca,
+	eVBzf,
+	elvLk,
+	ebnaL,
+	edSlP,
+	eapzc,
+	enVwe,
+	eA37y,
+	edzP6,
+	eOPoH,
+	eR5oh,
+	eM9Sf,
+	eF4mw,
+	eRNNm,
+	eTF9d,
+	edZFM,
+	eoWMo,
+	eB8Ny,
+	erhKV, exSnA,
+	eB6R6,
+	e0zx9, emLYj,
+	eLBcq,
+	eJ4Kz, e45wL,
+	e4qOi, eQM2w,
+	ePvEw, ecoTN,
+	e7ZHs, eDXjy,
+	eScDy,
+	eCwL6,
+	eCW2d, e3oKu, eJeMj,
+	eiFKv, eo14t,
+	eVQyX, efmOX, eLypO, eUsQw, e1hVG,
+	eHkZ3, ef5Oc, e2VvO, e0oV2, eQjCU, e0qtG, e6gaD, eNAMn, evZIi, eSx8h, ezX4t, e7dvM, eRxck,
+	enTbX, eBWSo, eoM5h, ehKIJ,
+	erXRE, eNc7w,
+	eaKgY,
+	eq2Rq, ewf80, ejKJU, etTb4,
+	egZil, e2dEz, ePgFD, eLhkI, eHSwz, emTNZ, e9OZJ,
+	e0Bz0, eCgzy,
+	emT05, e5fNe, e6IO1, eLIrW, ew7OD, e9Wkb, e8pkF, eml0u, ejLmZ, eEBMJ,
+	egRob, e6JYH,
+	e2I8F, e2KpB, eD26M, epRXT, ew3aK, eyr1J,
+	eogKt, euKly,
+	e1Itb, egg1g, eaye3,
+	efGRC, e4wZv, eoTCs, e4ltF,
+	eZyZE, eUzGn, ecYq6, eU2YY,
+	euCAn,
+	eNgEp,
+	e8CNo, eCzou, eZKH0, eJ1uf, ecSxO, ecnj4, eXswr, eU52W,
+	eT6q2, eJROv,
+	epLbx, eNOdA,
+	eBVwd, e0shu,
+	e2lUG, enfpX,
+	eZaKN, eNhs6, enyjl, ef1cL, eaZWg,
+	e0mPG, eheiS, e4nvO, eN15K, e4iJ9,
+	eWGzF, eDMLP,
+	eR4JW, e88vf, eCM5b, eeBOa, ejbfO,
+	ew1MU, evx6u,
+	eYGNY, elPnG,
+	es2aV,
+	e7XCr, e0fMI, e6op3, eJw5j, eZb4y, ek71R, eHqCO, elCwq, eYIdr, eTWB1,
+	et31O, eW6oc,
+	eH42O, eTDpN,
+	e4WRB, eWMWD, e0ckM, e2net,
+	eQ88J, eKH1U, eDPut, ewvwv, eozci, e54UD, ei8KU, e5yuv, ef9mp, ejYXZ, eG7mI, ezPtu, eIoPi, eJ7Az, eOswV, ebdSR, eqQaw, eoPh8, ecVib,
+	ep7lq, eB9zN,
+	eXYwW,
+	eJJJN,
+	eKDWR, epkEK, eHi5F,
+	eJ3yi, eiC8e,
+	ed9P6, eoRrV, emwYh,
+	eRu04, eQVT6,
+	e7cTX, emRnP,
+	eTQcV, eZ5kM, eZOQk, eXGy6, e4wKz, eR9JR, ejm2U, eiLB9, erKXN, extWX,
+	e6D9j,
+	e699b, eG0Xc, emWH3, e6Ctl, eEhxh, eiMNB, eWeFx, evaMs, elK8V, e9vzW,
+	eL2I3, etFmQ,
+	eS40g, ec0Tq,
+	eUcoS, ephvp, eZ20x, eNq81, eQC9r,
+	eYAeA,
+	e6xO3,
+	eYgwU, eHbbL,
+	elRUw, ec64l, e0Zad,
+	eKfar, e4AtZ, ewO0S,
+	eSjlh, evd8u, eKFUg, eFUPC, eJLZp, e73Jr, eB0cl, e1iCS, enS0h, eAvQ8, ezAgk,
+	e2mIo,
+	eyRH4, eRQOM,
+	e5bor, eyCrh, eF1Cq, ejDRx, edAjH, e1FxU, eZJdH, eGIJN, ebAta, eCRbF,
+	eImFE,
+	esvEb,
+	eop70,
+	evunP, eYgrR,
+	eIfy4,
+	e0a0b, eCqnO,
+	eMAhf,
+	eTjJj, eEJC2, eqz7l, eUYdL,
+	eFlID,
+	eWbe1, exnWu, endIq,
+	eRd45, eUvG7, eZ6cL, eCAub,
+	e9xxh, erkpR, eInbM, egujh, eZwnh, eQjUs,
+	ehCM6, eL0AS, eut3P, eqnLF, efCaS,
+	eZxfw,
+	e1RmM, ervYK,
+	eLdlk,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eOkKV, emGb8,
+	eu3R1,
+	eMPOC, e6tpU, e2GQJ,
+	eA5xQ,
+	e0znI, e7pA4,
+	ejOFa, eqQrb,
+	eOfYK, ed9Ix,
+	e85mA, enpge,
+	e4AYT,
+	e1Tfe, ewkQM, eM9xV, eSG2E, eT6F4, eavSY, eySJA, e3tId,
+	eE7JA, eAje4, e3B4M, e16Du, eZUKa,
+	eO1rA, ewZ8j, eFbI2, eKwTq,
+	eaARp, eQXD4, enpj3, egVie,
+	eh2EI, ePQ5E,
+	eN6Tt, eIRzu, eSrVg,
+	e5rUm,
+	ePD29, ePn5w,
+	eLoB3, e8u7S, e0uG8, eRhw3, el3Vl, e3dzp, eOR88, eyt0m, eiWTO, e1gR5, eHakj, ev1GL, eziwE, eQDUj, eiNsC, eNtMI,
+	ejH8Q, escnp,
+	egfJp, eFMVN, eJZkW, eIEpe, e9oJD, eYXN2, eIcP3, eScng,
+	euZlQ, e4fI5,
+	eYsdN, eGHJQ,
+	eibBv, escNp, emAOy, eSqkd,
+	ePhhM, eqa0C, eOQe9, e7ALo, ep73U, ec3ix,
+	eNEXQ, eENTA,
+	e1wt8, ejgOv, eyg36, eM9w0, eMvwN, egkwJ, ecFUG, e0Yji, ePekw, eqsCI, emiXZ, eMtpP, e4Y2r, eOyl7, ePNVN, eQrZr, eUIeo, eJBc8, eFDTo, eK2Z6, eGzFn, eSZT3, eqvgu, eLufP, ee6CG,
+	ekp1t, eC58X, eGDKg,
+	eYyXe, exqmo, e1jo9,
+	ei5oD, ekM04, eSGyU,
+	elAhs, ehsOu, eBhSu,
+	e233X, ergXB, et1I9,
+	eQmkH, egMZc, eqbFJ,
+	emqVe, eKm2B, eS3CN, eWe0e,
+	erBne, eTr16, eUHlj,
+	el2Eh, e5pKW, ej4Om, eh4lh,
+	eU67G, evtd6, eI0Ao,
+	eKRoi, e0Msr, ewhvw, e2Rch, eeC0x,
+	eB541, eXU8c, eZpbW,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	el58v, eqd7J, e3CTJ,
+	eiOwi, eDZoE, ezc4G,
+	edpw1, evZrn, eUMt1,
+	e1x7E, e5X05,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	e0kvA, eOOFJ, eUvpA, eBD70, e1hZq, eXMRo,
+	elJIe, eKpkb smithy.SchemaExtensions
+
+var iED5W = n("CancelSession")
+var iQZjA = n("CreateApprovalTeam")
+var iXK9r = n("CreateIdentitySource")
+var iCfln = n("DeleteIdentitySource")
+var igT8H = n("DeleteInactiveApprovalTeamVersion")
+var i51ca = n("GetApprovalTeam")
+var iVBzf = n("GetIdentitySource")
+var ilvLk = n("GetPolicyVersion")
+var ibnaL = n("GetResourcePolicy")
+var idSlP = n("GetSession")
+var iapzc = n("ListApprovalTeams")
+var inVwe = n("ListIdentitySources")
+var iA37y = n("ListPolicies")
+var idzP6 = n("ListPolicyVersions")
+var iOPoH = n("ListResourcePolicies")
+var iR5oh = n("ListSessions")
+var iM9Sf = n("ListTagsForResource")
+var iF4mw = n("StartActiveApprovalTeamDeletion")
+var iRNNm = n("StartApprovalTeamBaseline")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ioWMo = n("UpdateApprovalTeam")
+var iB8Ny = n("AWSFluffyCoreService")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var i0zx9 = n("ActionCompletionStrategy")
+var iLBcq = n("ActionName")
+var iJ4Kz = n("AdditionalSecurityRequirement")
+var i4qOi = n("AdditionalSecurityRequirements")
+var iPvEw = n("ApprovalStrategy")
+var i7ZHs = n("ApprovalStrategyResponse")
+var iScDy = n("ApprovalTeamArn")
+var iCwL6 = n("ApprovalTeamName")
+var iCW2d = n("ApprovalTeamRequestApprover")
+var iiFKv = n("ApprovalTeamRequestApprovers")
+var iVQyX = n("ApprovalTeamStatus")
+var iHkZ3 = n("ApprovalTeamStatusCode")
+var inTbX = n("ApproverLastActivity")
+var irXRE = n("ConflictException")
+var iaKgY = n("Description")
+var iq2Rq = n("Filter")
+var igZil = n("FilterField")
+var i0Bz0 = n("Filters")
+var imT05 = n("GetApprovalTeamResponseApprover")
+var igRob = n("GetApprovalTeamResponseApprovers")
+var i2I8F = n("GetSessionResponseApproverResponse")
+var iogKt = n("GetSessionResponseApproverResponses")
+var i1Itb = n("IamIdentityCenter")
+var ifGRC = n("IamIdentityCenterForGet")
+var iZyZE = n("IamIdentityCenterForList")
+var iuCAn = n("IdcInstanceArn")
+var iNgEp = n("IdentityId")
+var i8CNo = n("IdentitySourceForList")
+var iT6q2 = n("IdentitySourceParameters")
+var ipLbx = n("IdentitySourceParametersForGet")
+var iBVwd = n("IdentitySourceParametersForList")
+var i2lUG = n("IdentitySources")
+var iZaKN = n("IdentitySourceStatus")
+var i0mPG = n("IdentitySourceStatusCode")
+var iWGzF = n("IdentitySourceType")
+var iR4JW = n("IdentityStatus")
+var iw1MU = n("InternalServerException")
+var iYGNY = n("InvalidParameterException")
+var is2aV = n("IsoTimestamp")
+var i7XCr = n("ListApprovalTeamsResponseApprovalTeam")
+var it31O = n("ListApprovalTeamsResponseApprovalTeams")
+var iH42O = n("ListResourcePoliciesResponseResourcePolicies")
+var i4WRB = n("ListResourcePoliciesResponseResourcePolicy")
+var iQ88J = n("ListSessionsResponseSession")
+var ip7lq = n("ListSessionsResponseSessions")
+var iXYwW = n("MaxResults")
+var iJJJN = n("Message")
+var iKDWR = n("MfaMethod")
+var iJ3yi = n("MfaMethods")
+var id9P6 = n("MfaSyncStatus")
+var iRu04 = n("MfaType")
+var i7cTX = n("MofNApprovalStrategy")
+var iTQcV = n("Operator")
+var i6D9j = n("ParticipantId")
+var i699b = n("PendingUpdate")
+var iL2I3 = n("Policies")
+var iS40g = n("PoliciesReferences")
+var iUcoS = n("Policy")
+var iYAeA = n("PolicyDocument")
+var i6xO3 = n("PolicyName")
+var iYgwU = n("PolicyReference")
+var ilRUw = n("PolicyStatus")
+var iKfar = n("PolicyType")
+var iSjlh = n("PolicyVersion")
+var i2mIo = n("PolicyVersionId")
+var iyRH4 = n("PolicyVersions")
+var i5bor = n("PolicyVersionSummary")
+var iImFE = n("QualifiedPolicyArn")
+var isvEb = n("Region")
+var iop70 = n("RequesterComment")
+var ivunP = n("ResourceNotFoundException")
+var iIfy4 = n("ServicePrincipal")
+var i0a0b = n("ServiceQuotaExceededException")
+var iMAhf = n("SessionArn")
+var iTjJj = n("SessionExecutionStatus")
+var iFlID = n("SessionKey")
+var iWbe1 = n("SessionMetadata")
+var iRd45 = n("SessionResponse")
+var i9xxh = n("SessionStatus")
+var ihCM6 = n("SessionStatusCode")
+var iZxfw = n("SessionValue")
+var i1RmM = n("StartApprovalTeamBaselineApproverIds")
+var iLdlk = n("String")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iu3R1 = n("Token")
+var iMPOC = n("TooManyTagsException")
+var iA5xQ = n("UnqualifiedPolicyArn")
+var i0znI = n("UpdateAction")
+var ijOFa = n("UpdateActions")
+var iOfYK = n("ValidationException")
+var i85mA = n("CancelSessionRequest")
+var i4AYT = n("CancelSessionResponse")
+var i1Tfe = n("CreateApprovalTeamRequest")
+var iE7JA = n("CreateApprovalTeamResponse")
+var iO1rA = n("CreateIdentitySourceRequest")
+var iaARp = n("CreateIdentitySourceResponse")
+var ih2EI = n("DeleteIdentitySourceRequest")
+var iN6Tt = n("DeleteInactiveApprovalTeamVersionRequest")
+var i5rUm = n("DeleteInactiveApprovalTeamVersionResponse")
+var iPD29 = n("GetApprovalTeamRequest")
+var iLoB3 = n("GetApprovalTeamResponse")
+var ijH8Q = n("GetIdentitySourceRequest")
+var igfJp = n("GetIdentitySourceResponse")
+var iuZlQ = n("GetPolicyVersionRequest")
+var iYsdN = n("GetPolicyVersionResponse")
+var iibBv = n("GetResourcePolicyRequest")
+var iPhhM = n("GetResourcePolicyResponse")
+var iNEXQ = n("GetSessionRequest")
+var i1wt8 = n("GetSessionResponse")
+var ikp1t = n("ListApprovalTeamsRequest")
+var iYyXe = n("ListApprovalTeamsResponse")
+var ii5oD = n("ListIdentitySourcesRequest")
+var ilAhs = n("ListIdentitySourcesResponse")
+var i233X = n("ListPoliciesRequest")
+var iQmkH = n("ListPoliciesResponse")
+var imqVe = n("ListPolicyVersionsRequest")
+var irBne = n("ListPolicyVersionsResponse")
+var il2Eh = n("ListResourcePoliciesRequest")
+var iU67G = n("ListResourcePoliciesResponse")
+var iKRoi = n("ListSessionsRequest")
+var iB541 = n("ListSessionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var il58v = n("StartActiveApprovalTeamDeletionRequest")
+var iiOwi = n("StartActiveApprovalTeamDeletionResponse")
+var idpw1 = n("StartApprovalTeamBaselineRequest")
+var i1x7E = n("StartApprovalTeamBaselineResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i0kvA = n("UpdateApprovalTeamRequest")
+var ilJIe = n("UpdateApprovalTeamResponse")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/sessions/{SessionArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/approval-teams",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/approval-teams",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/identity-sources",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/identity-sources/{IdentitySourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/approval-teams/{Arn}/{VersionId}",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/approval-teams/{Arn}",
-	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/identity-sources/{IdentitySourceArn}",
+	URI:  "/approval-teams/{Arn}",
 	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/identity-sources/{IdentitySourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/policy-versions/{PolicyVersionArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetResourcePolicy",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/sessions/{SessionArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/approval-teams/?List",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/identity-sources/?List",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/policies/?List",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/policies/{PolicyArn}/?List",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/resource-policies/{ResourceArn}/?List",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/approval-teams/{ApprovalTeamArn}/sessions/?List",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/approval-teams/{Arn}?Delete",
 	Code: 200}}, DirectMask: 0x2}
 var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/approval-teams/{Arn}?Delete",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/approval-teams/{Arn}/baseline",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/approval-teams/{Arn}",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mActionCompletionStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sActionCompletionStrategy_AUTO_COMPLETION_UPON_APPROVAL}}
-var mAdditionalSecurityRequirement = smithy.SchemaMembers{List: []*smithy.Schema{&sAdditionalSecurityRequirement_APPROVER_VERIFICATION_REQUIRED}}
-var m_AdditionalSecurityRequirements = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdditionalSecurityRequirements_member}}
-var mApprovalStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sApprovalStrategy_MofN}}
-var mApprovalStrategyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sApprovalStrategyResponse_MofN}}
-var mApprovalTeamRequestApprover = smithy.SchemaMembers{List: []*smithy.Schema{&sApprovalTeamRequestApprover_PrimaryIdentityId, &sApprovalTeamRequestApprover_PrimaryIdentitySourceArn}}
-var m_ApprovalTeamRequestApprovers = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApprovalTeamRequestApprovers_member}}
-var mApprovalTeamStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sApprovalTeamStatus_ACTIVE, &sApprovalTeamStatus_INACTIVE, &sApprovalTeamStatus_DELETING, &sApprovalTeamStatus_PENDING}}
-var mApprovalTeamStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sApprovalTeamStatusCode_VALIDATING, &sApprovalTeamStatusCode_PENDING_ACTIVATION, &sApprovalTeamStatusCode_FAILED_VALIDATION, &sApprovalTeamStatusCode_FAILED_ACTIVATION, &sApprovalTeamStatusCode_UPDATE_PENDING_APPROVAL, &sApprovalTeamStatusCode_UPDATE_PENDING_ACTIVATION, &sApprovalTeamStatusCode_UPDATE_FAILED_APPROVAL, &sApprovalTeamStatusCode_UPDATE_FAILED_ACTIVATION, &sApprovalTeamStatusCode_UPDATE_FAILED_VALIDATION, &sApprovalTeamStatusCode_DELETE_PENDING_APPROVAL, &sApprovalTeamStatusCode_DELETE_FAILED_APPROVAL, &sApprovalTeamStatusCode_DELETE_FAILED_VALIDATION}, Hash: &hApprovalTeamStatusCode}
-var mApproverLastActivity = smithy.SchemaMembers{List: []*smithy.Schema{&sApproverLastActivity_VOTED, &sApproverLastActivity_BASELINED, &sApproverLastActivity_RESPONDED_TO_INVITATION}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sFilter_FieldName, &sFilter_Operator, &sFilter_Value}}
-var mFilterField = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterField_ACTION_NAME, &sFilterField_APPROVAL_TEAM_NAME, &sFilterField_VOTING_TIME, &sFilterField_VOTE, &sFilterField_SESSION_STATUS, &sFilterField_INITIATION_TIME}}
-var m_Filters = smithy.SchemaMembers{List: []*smithy.Schema{&s_Filters_member}}
-var mGetApprovalTeamResponseApprover = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApprovalTeamResponseApprover_ApproverId, &sGetApprovalTeamResponseApprover_ResponseTime, &sGetApprovalTeamResponseApprover_PrimaryIdentityId, &sGetApprovalTeamResponseApprover_PrimaryIdentitySourceArn, &sGetApprovalTeamResponseApprover_PrimaryIdentityStatus, &sGetApprovalTeamResponseApprover_LastActivity, &sGetApprovalTeamResponseApprover_LastActivityTime, &sGetApprovalTeamResponseApprover_PendingBaselineSessionArn, &sGetApprovalTeamResponseApprover_MfaMethods}, Hash: &hGetApprovalTeamResponseApprover}
-var m_GetApprovalTeamResponseApprovers = smithy.SchemaMembers{List: []*smithy.Schema{&s_GetApprovalTeamResponseApprovers_member}}
-var mGetSessionResponseApproverResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionResponseApproverResponse_ApproverId, &sGetSessionResponseApproverResponse_IdentitySourceArn, &sGetSessionResponseApproverResponse_IdentityId, &sGetSessionResponseApproverResponse_Response, &sGetSessionResponseApproverResponse_ResponseTime}}
-var m_GetSessionResponseApproverResponses = smithy.SchemaMembers{List: []*smithy.Schema{&s_GetSessionResponseApproverResponses_member}}
-var mIamIdentityCenter = smithy.SchemaMembers{List: []*smithy.Schema{&sIamIdentityCenter_InstanceArn, &sIamIdentityCenter_Region}}
-var mIamIdentityCenterForGet = smithy.SchemaMembers{List: []*smithy.Schema{&sIamIdentityCenterForGet_InstanceArn, &sIamIdentityCenterForGet_ApprovalPortalUrl, &sIamIdentityCenterForGet_Region}}
-var mIamIdentityCenterForList = smithy.SchemaMembers{List: []*smithy.Schema{&sIamIdentityCenterForList_InstanceArn, &sIamIdentityCenterForList_ApprovalPortalUrl, &sIamIdentityCenterForList_Region}}
-var mIdentitySourceForList = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentitySourceForList_IdentitySourceType, &sIdentitySourceForList_IdentitySourceParameters, &sIdentitySourceForList_IdentitySourceArn, &sIdentitySourceForList_CreationTime, &sIdentitySourceForList_Status, &sIdentitySourceForList_StatusCode, &sIdentitySourceForList_StatusMessage}}
-var mIdentitySourceParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentitySourceParameters_IamIdentityCenter}}
-var mIdentitySourceParametersForGet = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentitySourceParametersForGet_IamIdentityCenter}}
-var mIdentitySourceParametersForList = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentitySourceParametersForList_IamIdentityCenter}}
-var m_IdentitySources = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdentitySources_member}}
-var mIdentitySourceStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentitySourceStatus_CREATING, &sIdentitySourceStatus_ACTIVE, &sIdentitySourceStatus_DELETING, &sIdentitySourceStatus_ERROR}}
-var mIdentitySourceStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentitySourceStatusCode_ACCESS_DENIED, &sIdentitySourceStatusCode_DELETION_FAILED, &sIdentitySourceStatusCode_IDC_INSTANCE_NOT_FOUND, &sIdentitySourceStatusCode_IDC_INSTANCE_NOT_VALID}}
-var mIdentitySourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentitySourceType_IAM_IDENTITY_CENTER}}
-var mIdentityStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityStatus_PENDING, &sIdentityStatus_ACCEPTED, &sIdentityStatus_REJECTED, &sIdentityStatus_INVALID}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_Message}}
-var mListApprovalTeamsResponseApprovalTeam = smithy.SchemaMembers{List: []*smithy.Schema{&sListApprovalTeamsResponseApprovalTeam_CreationTime, &sListApprovalTeamsResponseApprovalTeam_ApprovalStrategy, &sListApprovalTeamsResponseApprovalTeam_NumberOfApprovers, &sListApprovalTeamsResponseApprovalTeam_Arn, &sListApprovalTeamsResponseApprovalTeam_Name, &sListApprovalTeamsResponseApprovalTeam_Description, &sListApprovalTeamsResponseApprovalTeam_Status, &sListApprovalTeamsResponseApprovalTeam_StatusCode, &sListApprovalTeamsResponseApprovalTeam_StatusMessage}, Hash: &hListApprovalTeamsResponseApprovalTeam}
-var m_ListApprovalTeamsResponseApprovalTeams = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListApprovalTeamsResponseApprovalTeams_member}}
-var m_ListResourcePoliciesResponseResourcePolicies = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListResourcePoliciesResponseResourcePolicies_member}}
-var mListResourcePoliciesResponseResourcePolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourcePoliciesResponseResourcePolicy_PolicyArn, &sListResourcePoliciesResponseResourcePolicy_PolicyType, &sListResourcePoliciesResponseResourcePolicy_PolicyName}}
-var mListSessionsResponseSession = smithy.SchemaMembers{List: []*smithy.Schema{&sListSessionsResponseSession_SessionArn, &sListSessionsResponseSession_ApprovalTeamName, &sListSessionsResponseSession_ApprovalTeamArn, &sListSessionsResponseSession_InitiationTime, &sListSessionsResponseSession_ExpirationTime, &sListSessionsResponseSession_CompletionTime, &sListSessionsResponseSession_Description, &sListSessionsResponseSession_ActionName, &sListSessionsResponseSession_ProtectedResourceArn, &sListSessionsResponseSession_RequesterServicePrincipal, &sListSessionsResponseSession_RequesterPrincipalArn, &sListSessionsResponseSession_RequesterRegion, &sListSessionsResponseSession_RequesterAccountId, &sListSessionsResponseSession_Status, &sListSessionsResponseSession_StatusCode, &sListSessionsResponseSession_StatusMessage, &sListSessionsResponseSession_ActionCompletionStrategy, &sListSessionsResponseSession_AdditionalSecurityRequirements}, Hash: &hListSessionsResponseSession}
-var m_ListSessionsResponseSessions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListSessionsResponseSessions_member}}
-var mMfaMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sMfaMethod_Type, &sMfaMethod_SyncStatus}}
-var m_MfaMethods = smithy.SchemaMembers{List: []*smithy.Schema{&s_MfaMethods_member}}
-var mMfaSyncStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sMfaSyncStatus_IN_SYNC, &sMfaSyncStatus_OUT_OF_SYNC}}
-var mMfaType = smithy.SchemaMembers{List: []*smithy.Schema{&sMfaType_EMAIL_OTP}}
-var mMofNApprovalStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sMofNApprovalStrategy_MinApprovalsRequired}}
-var mOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sOperator_EQUALS, &sOperator_NOT_EQUALS, &sOperator_GREATER_THAN, &sOperator_LESS_THAN, &sOperator_GREATER_THAN_OR_EQUAL_TO, &sOperator_LESS_THAN_OR_EQUAL_TO, &sOperator_CONTAINS, &sOperator_DOES_NOT_CONTAIN, &sOperator_BETWEEN}, Hash: &hOperator}
-var mPendingUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sPendingUpdate_VersionId, &sPendingUpdate_Description, &sPendingUpdate_ApprovalStrategy, &sPendingUpdate_NumberOfApprovers, &sPendingUpdate_Status, &sPendingUpdate_StatusCode, &sPendingUpdate_StatusMessage, &sPendingUpdate_Approvers, &sPendingUpdate_UpdateInitiationTime}, Hash: &hPendingUpdate}
-var m_Policies = smithy.SchemaMembers{List: []*smithy.Schema{&s_Policies_member}}
-var m_PoliciesReferences = smithy.SchemaMembers{List: []*smithy.Schema{&s_PoliciesReferences_member}}
-var mPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicy_Arn, &sPolicy_DefaultVersion, &sPolicy_PolicyType, &sPolicy_Name}}
-var mPolicyReference = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyReference_PolicyArn}}
-var mPolicyStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyStatus_ATTACHABLE, &sPolicyStatus_DEPRECATED}}
-var mPolicyType = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyType_AWS_MANAGED, &sPolicyType_AWS_RAM}}
-var mPolicyVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyVersion_Arn, &sPolicyVersion_PolicyArn, &sPolicyVersion_VersionId, &sPolicyVersion_PolicyType, &sPolicyVersion_IsDefault, &sPolicyVersion_Name, &sPolicyVersion_Status, &sPolicyVersion_CreationTime, &sPolicyVersion_LastUpdatedTime, &sPolicyVersion_Document}, Hash: &hPolicyVersion}
-var m_PolicyVersions = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyVersions_member}}
-var mPolicyVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyVersionSummary_Arn, &sPolicyVersionSummary_PolicyArn, &sPolicyVersionSummary_VersionId, &sPolicyVersionSummary_PolicyType, &sPolicyVersionSummary_IsDefault, &sPolicyVersionSummary_Name, &sPolicyVersionSummary_Status, &sPolicyVersionSummary_CreationTime, &sPolicyVersionSummary_LastUpdatedTime}, Hash: &hPolicyVersionSummary}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mSessionExecutionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionExecutionStatus_EXECUTED, &sSessionExecutionStatus_FAILED, &sSessionExecutionStatus_PENDING}}
-var m_SessionMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&s_SessionMetadata_key, &s_SessionMetadata_value}}
-var mSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionResponse_APPROVED, &sSessionResponse_REJECTED, &sSessionResponse_NO_RESPONSE}}
-var mSessionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionStatus_PENDING, &sSessionStatus_CANCELLED, &sSessionStatus_APPROVED, &sSessionStatus_FAILED, &sSessionStatus_CREATING}}
-var mSessionStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionStatusCode_REJECTED, &sSessionStatusCode_EXPIRED, &sSessionStatusCode_CONFIGURATION_CHANGED, &sSessionStatusCode_ALL_APPROVERS_IN_SESSION}}
-var m_StartApprovalTeamBaselineApproverIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_StartApprovalTeamBaselineApproverIds_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mTooManyTagsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyTagsException_Message, &sTooManyTagsException_ResourceName}}
-var mUpdateAction = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAction_SYNCHRONIZE_MFA_DEVICES}}
-var m_UpdateActions = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateActions_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mCancelSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelSessionRequest_SessionArn}}
-var mCreateApprovalTeamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApprovalTeamRequest_ClientToken, &sCreateApprovalTeamRequest_ApprovalStrategy, &sCreateApprovalTeamRequest_Approvers, &sCreateApprovalTeamRequest_Description, &sCreateApprovalTeamRequest_Policies, &sCreateApprovalTeamRequest_Name, &sCreateApprovalTeamRequest_Tags}}
-var mCreateApprovalTeamResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApprovalTeamResponse_CreationTime, &sCreateApprovalTeamResponse_Arn, &sCreateApprovalTeamResponse_Name, &sCreateApprovalTeamResponse_VersionId}}
-var mCreateIdentitySourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIdentitySourceRequest_IdentitySourceParameters, &sCreateIdentitySourceRequest_ClientToken, &sCreateIdentitySourceRequest_Tags}}
-var mCreateIdentitySourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIdentitySourceResponse_IdentitySourceType, &sCreateIdentitySourceResponse_IdentitySourceArn, &sCreateIdentitySourceResponse_CreationTime}}
-var mDeleteIdentitySourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIdentitySourceRequest_IdentitySourceArn}}
-var mDeleteInactiveApprovalTeamVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInactiveApprovalTeamVersionRequest_Arn, &sDeleteInactiveApprovalTeamVersionRequest_VersionId}}
-var mGetApprovalTeamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApprovalTeamRequest_Arn}}
-var mGetApprovalTeamResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApprovalTeamResponse_CreationTime, &sGetApprovalTeamResponse_ApprovalStrategy, &sGetApprovalTeamResponse_NumberOfApprovers, &sGetApprovalTeamResponse_Approvers, &sGetApprovalTeamResponse_Arn, &sGetApprovalTeamResponse_Description, &sGetApprovalTeamResponse_Name, &sGetApprovalTeamResponse_Status, &sGetApprovalTeamResponse_StatusCode, &sGetApprovalTeamResponse_StatusMessage, &sGetApprovalTeamResponse_UpdateSessionArn, &sGetApprovalTeamResponse_VersionId, &sGetApprovalTeamResponse_Policies, &sGetApprovalTeamResponse_LastUpdateTime, &sGetApprovalTeamResponse_PendingUpdate}, Hash: &hGetApprovalTeamResponse}
-var mGetIdentitySourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIdentitySourceRequest_IdentitySourceArn}}
-var mGetIdentitySourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIdentitySourceResponse_IdentitySourceType, &sGetIdentitySourceResponse_IdentitySourceParameters, &sGetIdentitySourceResponse_IdentitySourceArn, &sGetIdentitySourceResponse_CreationTime, &sGetIdentitySourceResponse_Status, &sGetIdentitySourceResponse_StatusCode, &sGetIdentitySourceResponse_StatusMessage}}
-var mGetPolicyVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPolicyVersionRequest_PolicyVersionArn}}
-var mGetPolicyVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPolicyVersionResponse_PolicyVersion}}
-var mGetResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyRequest_ResourceArn, &sGetResourcePolicyRequest_PolicyName, &sGetResourcePolicyRequest_PolicyType}}
-var mGetResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyResponse_ResourceArn, &sGetResourcePolicyResponse_PolicyType, &sGetResourcePolicyResponse_PolicyVersionArn, &sGetResourcePolicyResponse_PolicyName, &sGetResourcePolicyResponse_PolicyDocument}}
-var mGetSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionRequest_SessionArn}}
-var mGetSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSessionResponse_SessionArn, &sGetSessionResponse_ApprovalTeamArn, &sGetSessionResponse_ApprovalTeamName, &sGetSessionResponse_ProtectedResourceArn, &sGetSessionResponse_ApprovalStrategy, &sGetSessionResponse_NumberOfApprovers, &sGetSessionResponse_InitiationTime, &sGetSessionResponse_ExpirationTime, &sGetSessionResponse_CompletionTime, &sGetSessionResponse_Description, &sGetSessionResponse_Metadata, &sGetSessionResponse_Status, &sGetSessionResponse_StatusCode, &sGetSessionResponse_StatusMessage, &sGetSessionResponse_ExecutionStatus, &sGetSessionResponse_ActionName, &sGetSessionResponse_RequesterServicePrincipal, &sGetSessionResponse_RequesterPrincipalArn, &sGetSessionResponse_RequesterAccountId, &sGetSessionResponse_RequesterRegion, &sGetSessionResponse_RequesterComment, &sGetSessionResponse_ActionCompletionStrategy, &sGetSessionResponse_ApproverResponses, &sGetSessionResponse_AdditionalSecurityRequirements}, Hash: &hGetSessionResponse}
-var mListApprovalTeamsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApprovalTeamsRequest_MaxResults, &sListApprovalTeamsRequest_NextToken}}
-var mListApprovalTeamsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApprovalTeamsResponse_NextToken, &sListApprovalTeamsResponse_ApprovalTeams}}
-var mListIdentitySourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListIdentitySourcesRequest_MaxResults, &sListIdentitySourcesRequest_NextToken}}
-var mListIdentitySourcesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListIdentitySourcesResponse_NextToken, &sListIdentitySourcesResponse_IdentitySources}}
-var mListPoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPoliciesRequest_MaxResults, &sListPoliciesRequest_NextToken}}
-var mListPoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPoliciesResponse_NextToken, &sListPoliciesResponse_Policies}}
-var mListPolicyVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPolicyVersionsRequest_MaxResults, &sListPolicyVersionsRequest_NextToken, &sListPolicyVersionsRequest_PolicyArn}}
-var mListPolicyVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPolicyVersionsResponse_NextToken, &sListPolicyVersionsResponse_PolicyVersions}}
-var mListResourcePoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourcePoliciesRequest_ResourceArn, &sListResourcePoliciesRequest_MaxResults, &sListResourcePoliciesRequest_NextToken}}
-var mListResourcePoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourcePoliciesResponse_NextToken, &sListResourcePoliciesResponse_ResourcePolicies}}
-var mListSessionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSessionsRequest_ApprovalTeamArn, &sListSessionsRequest_MaxResults, &sListSessionsRequest_NextToken, &sListSessionsRequest_Filters}}
-var mListSessionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSessionsResponse_NextToken, &sListSessionsResponse_Sessions}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mStartActiveApprovalTeamDeletionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartActiveApprovalTeamDeletionRequest_PendingWindowDays, &sStartActiveApprovalTeamDeletionRequest_Arn}}
-var mStartActiveApprovalTeamDeletionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartActiveApprovalTeamDeletionResponse_DeletionCompletionTime, &sStartActiveApprovalTeamDeletionResponse_DeletionStartTime}}
-var mStartApprovalTeamBaselineRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartApprovalTeamBaselineRequest_Arn, &sStartApprovalTeamBaselineRequest_ApproverIds}}
-var mStartApprovalTeamBaselineResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartApprovalTeamBaselineResponse_BaselineSessionArn}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateApprovalTeamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApprovalTeamRequest_ApprovalStrategy, &sUpdateApprovalTeamRequest_Approvers, &sUpdateApprovalTeamRequest_Description, &sUpdateApprovalTeamRequest_Arn, &sUpdateApprovalTeamRequest_UpdateActions}}
-var mUpdateApprovalTeamResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApprovalTeamResponse_VersionId}}
+var mrhKV = l(&sxSnA)
+var m0zx9 = l(&smLYj)
+var mJ4Kz = l(&s45wL)
+var m4qOi = l(&sQM2w)
+var mPvEw = l(&scoTN)
+var m7ZHs = l(&sDXjy)
+var mCW2d = l(&s3oKu, &sJeMj)
+var miFKv = l(&so14t)
+var mVQyX = l(&sfmOX, &sLypO, &sUsQw, &s1hVG)
+var mHkZ3 = lh(&hHkZ3, &sf5Oc, &s2VvO, &s0oV2, &sQjCU, &s0qtG, &s6gaD, &sNAMn, &svZIi, &sSx8h, &szX4t, &s7dvM, &sRxck)
+var mnTbX = l(&sBWSo, &soM5h, &shKIJ)
+var mrXRE = l(&sNc7w)
+var mq2Rq = l(&swf80, &sjKJU, &stTb4)
+var mgZil = l(&s2dEz, &sPgFD, &sLhkI, &sHSwz, &smTNZ, &s9OZJ)
+var m0Bz0 = l(&sCgzy)
+var mmT05 = lh(&hmT05, &s5fNe, &s6IO1, &sLIrW, &sw7OD, &s9Wkb, &s8pkF, &sml0u, &sjLmZ, &sEBMJ)
+var mgRob = l(&s6JYH)
+var m2I8F = l(&s2KpB, &sD26M, &spRXT, &sw3aK, &syr1J)
+var mogKt = l(&suKly)
+var m1Itb = l(&sgg1g, &saye3)
+var mfGRC = l(&s4wZv, &soTCs, &s4ltF)
+var mZyZE = l(&sUzGn, &scYq6, &sU2YY)
+var m8CNo = l(&sCzou, &sZKH0, &sJ1uf, &scSxO, &scnj4, &sXswr, &sU52W)
+var mT6q2 = l(&sJROv)
+var mpLbx = l(&sNOdA)
+var mBVwd = l(&s0shu)
+var m2lUG = l(&snfpX)
+var mZaKN = l(&sNhs6, &snyjl, &sf1cL, &saZWg)
+var m0mPG = l(&sheiS, &s4nvO, &sN15K, &s4iJ9)
+var mWGzF = l(&sDMLP)
+var mR4JW = l(&s88vf, &sCM5b, &seBOa, &sjbfO)
+var mw1MU = l(&svx6u)
+var mYGNY = l(&slPnG)
+var m7XCr = lh(&h7XCr, &s0fMI, &s6op3, &sJw5j, &sZb4y, &sk71R, &sHqCO, &slCwq, &sYIdr, &sTWB1)
+var mt31O = l(&sW6oc)
+var mH42O = l(&sTDpN)
+var m4WRB = l(&sWMWD, &s0ckM, &s2net)
+var mQ88J = lh(&hQ88J, &sKH1U, &sDPut, &swvwv, &sozci, &s54UD, &si8KU, &s5yuv, &sf9mp, &sjYXZ, &sG7mI, &szPtu, &sIoPi, &sJ7Az, &sOswV, &sbdSR, &sqQaw, &soPh8, &scVib)
+var mp7lq = l(&sB9zN)
+var mKDWR = l(&spkEK, &sHi5F)
+var mJ3yi = l(&siC8e)
+var md9P6 = l(&soRrV, &smwYh)
+var mRu04 = l(&sQVT6)
+var m7cTX = l(&smRnP)
+var mTQcV = lh(&hTQcV, &sZ5kM, &sZOQk, &sXGy6, &s4wKz, &sR9JR, &sjm2U, &siLB9, &srKXN, &sxtWX)
+var m699b = lh(&h699b, &sG0Xc, &smWH3, &s6Ctl, &sEhxh, &siMNB, &sWeFx, &svaMs, &slK8V, &s9vzW)
+var mL2I3 = l(&stFmQ)
+var mS40g = l(&sc0Tq)
+var mUcoS = l(&sphvp, &sZ20x, &sNq81, &sQC9r)
+var mYgwU = l(&sHbbL)
+var mlRUw = l(&sc64l, &s0Zad)
+var mKfar = l(&s4AtZ, &swO0S)
+var mSjlh = lh(&hSjlh, &svd8u, &sKFUg, &sFUPC, &sJLZp, &s73Jr, &sB0cl, &s1iCS, &snS0h, &sAvQ8, &szAgk)
+var myRH4 = l(&sRQOM)
+var m5bor = lh(&h5bor, &syCrh, &sF1Cq, &sjDRx, &sdAjH, &s1FxU, &sZJdH, &sGIJN, &sbAta, &sCRbF)
+var mvunP = l(&sYgrR)
+var m0a0b = l(&sCqnO)
+var mTjJj = l(&sEJC2, &sqz7l, &sUYdL)
+var mWbe1 = l(&sxnWu, &sndIq)
+var mRd45 = l(&sUvG7, &sZ6cL, &sCAub)
+var m9xxh = l(&srkpR, &sInbM, &sgujh, &sZwnh, &sQjUs)
+var mhCM6 = l(&sL0AS, &sut3P, &sqnLF, &sfCaS)
+var m1RmM = l(&srvYK)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mOkKV = l(&smGb8)
+var mMPOC = l(&s6tpU, &s2GQJ)
+var m0znI = l(&s7pA4)
+var mjOFa = l(&sqQrb)
+var mOfYK = l(&sd9Ix)
+var m85mA = l(&snpge)
+var m1Tfe = l(&swkQM, &sM9xV, &sSG2E, &sT6F4, &savSY, &sySJA, &s3tId)
+var mE7JA = l(&sAje4, &s3B4M, &s16Du, &sZUKa)
+var mO1rA = l(&swZ8j, &sFbI2, &sKwTq)
+var maARp = l(&sQXD4, &snpj3, &sgVie)
+var mh2EI = l(&sPQ5E)
+var mN6Tt = l(&sIRzu, &sSrVg)
+var mPD29 = l(&sPn5w)
+var mLoB3 = lh(&hLoB3, &s8u7S, &s0uG8, &sRhw3, &sl3Vl, &s3dzp, &sOR88, &syt0m, &siWTO, &s1gR5, &sHakj, &sv1GL, &sziwE, &sQDUj, &siNsC, &sNtMI)
+var mjH8Q = l(&sscnp)
+var mgfJp = l(&sFMVN, &sJZkW, &sIEpe, &s9oJD, &sYXN2, &sIcP3, &sScng)
+var muZlQ = l(&s4fI5)
+var mYsdN = l(&sGHJQ)
+var mibBv = l(&sscNp, &smAOy, &sSqkd)
+var mPhhM = l(&sqa0C, &sOQe9, &s7ALo, &sp73U, &sc3ix)
+var mNEXQ = l(&sENTA)
+var m1wt8 = lh(&h1wt8, &sjgOv, &syg36, &sM9w0, &sMvwN, &sgkwJ, &scFUG, &s0Yji, &sPekw, &sqsCI, &smiXZ, &sMtpP, &s4Y2r, &sOyl7, &sPNVN, &sQrZr, &sUIeo, &sJBc8, &sFDTo, &sK2Z6, &sGzFn, &sSZT3, &sqvgu, &sLufP, &se6CG)
+var mkp1t = l(&sC58X, &sGDKg)
+var mYyXe = l(&sxqmo, &s1jo9)
+var mi5oD = l(&skM04, &sSGyU)
+var mlAhs = l(&shsOu, &sBhSu)
+var m233X = l(&srgXB, &st1I9)
+var mQmkH = l(&sgMZc, &sqbFJ)
+var mmqVe = l(&sKm2B, &sS3CN, &sWe0e)
+var mrBne = l(&sTr16, &sUHlj)
+var ml2Eh = l(&s5pKW, &sj4Om, &sh4lh)
+var mU67G = l(&svtd6, &sI0Ao)
+var mKRoi = l(&s0Msr, &swhvw, &s2Rch, &seC0x)
+var mB541 = l(&sXU8c, &sZpbW)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var ml58v = l(&sqd7J, &s3CTJ)
+var miOwi = l(&sDZoE, &szc4G)
+var mdpw1 = l(&svZrn, &sUMt1)
+var m1x7E = l(&s5X05)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var m0kvA = l(&sOOFJ, &sUvpA, &sBD70, &s1hZq, &sXMRo)
+var mlJIe = l(&sKpkb)
 
-var hApprovalTeamStatusCode = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hHkZ3 = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	8, 12, 0, 0, 0, 10, 9, 0, 0, 7, 0, 11, 0, 0, 0, 6, 0, 0, 0, 0, 4, 2, 0, 0,
 	5, 0, 0, 3, 0, 0, 1, 0,
 }}
-var hGetApprovalTeamResponseApprover = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hmT05 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 7, 6, 0, 0, 9, 5, 1, 0, 0, 0, 0, 2,
 	0, 0, 3, 0, 0, 0, 0, 0,
 }}
-var hListApprovalTeamsResponseApprovalTeam = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h7XCr = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 3, 0, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 9, 0, 0, 6, 4, 0, 0,
 	0, 8, 0, 0, 0, 7, 0, 0,
 }}
-var hListSessionsResponseSession = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hQ88J = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 8, 14, 0, 10, 0, 0, 18, 16, 2, 0, 0, 0, 0, 0, 7, 13, 0, 17, 0, 0, 0, 0,
 	0, 0, 0, 15, 0, 0, 9, 0, 0, 0, 5, 3, 0, 6, 0, 1, 0, 0, 0, 0, 0, 11, 0, 0,
 	0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4,
 }}
-var hOperator = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hTQcV = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	4, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 3, 9, 0, 0, 7, 0, 0, 0, 0, 0,
 	5, 0, 0, 0, 8, 0, 0, 0,
 }}
-var hPendingUpdate = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h699b = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 6, 0, 1, 0, 0, 0, 5, 0, 8, 0, 0, 0, 0, 0, 7, 0, 0, 0, 4, 0, 0, 0, 9,
 	0, 0, 0, 3, 0, 0, 0, 2,
 }}
-var hPolicyVersion = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hSjlh = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 6, 4, 0, 2, 0, 10, 0, 0, 1, 3,
 	7, 0, 0, 8, 0, 5, 0, 0,
 }}
-var hPolicyVersionSummary = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h5bor = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 6, 4, 0, 2, 0, 0, 0, 0, 1, 3,
 	7, 0, 0, 8, 0, 5, 0, 0,
 }}
-var hGetApprovalTeamResponse = smithy.MemberHash{Seed: 132, Slots: []uint16{
+var hLoB3 = smithy.MemberHash{Seed: 132, Slots: []uint16{
 	0, 5, 10, 0, 0, 0, 0, 13, 0, 3, 0, 11, 0, 0, 1, 0, 4, 0, 15, 0, 7, 6, 12, 8,
 	0, 0, 9, 0, 14, 2, 0, 0,
 }}
-var hGetSessionResponse = smithy.MemberHash{Seed: 450, Slots: []uint16{
+var h1wt8 = smithy.MemberHash{Seed: 450, Slots: []uint16{
 	19, 12, 0, 0, 7, 21, 6, 0, 15, 0, 24, 16, 0, 0, 0, 20, 0, 18, 0, 0, 23, 0, 0, 22,
 	0, 14, 0, 0, 0, 0, 0, 0, 13, 10, 0, 0, 0, 11, 1, 8, 17, 0, 0, 0, 0, 0, 0, 5,
 	2, 0, 0, 0, 0, 0, 4, 0, 0, 3, 9, 0, 0, 0, 0, 0,
 }}
 
-var sCancelSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelSession, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCancelSession})
-var sCreateApprovalTeam = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApprovalTeam, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateApprovalTeam})
-var sCreateIdentitySource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIdentitySource, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateIdentitySource})
-var sDeleteIdentitySource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdentitySource, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIdentitySource})
-var sDeleteInactiveApprovalTeamVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInactiveApprovalTeamVersion, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteInactiveApprovalTeamVersion})
-var sGetApprovalTeam = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApprovalTeam, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetApprovalTeam})
-var sGetIdentitySource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdentitySource, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetIdentitySource})
-var sGetPolicyVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPolicyVersion, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetPolicyVersion})
-var sGetResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicy, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetResourcePolicy})
-var sGetSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSession, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetSession})
-var sListApprovalTeams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApprovalTeams, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListApprovalTeams})
-var sListIdentitySources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdentitySources, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListIdentitySources})
-var sListPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicies, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListPolicies})
-var sListPolicyVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyVersions, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListPolicyVersions})
-var sListResourcePolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourcePolicies, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListResourcePolicies})
-var sListSessions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessions, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListSessions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sStartActiveApprovalTeamDeletion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartActiveApprovalTeamDeletion, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eStartActiveApprovalTeamDeletion})
-var sStartApprovalTeamBaseline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartApprovalTeamBaseline, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eStartApprovalTeamBaseline})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateApprovalTeam = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApprovalTeam, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eUpdateApprovalTeam})
-var s_AWSFluffyCoreService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSFluffyCoreService, Type: smithy.ShapeTypeService, Ext: &e_AWSFluffyCoreService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var sActionCompletionStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionCompletionStrategy, Members: &mActionCompletionStrategy, Type: smithy.ShapeTypeEnum, Ext: &eActionCompletionStrategy})
-var sActionCompletionStrategy_AUTO_COMPLETION_UPON_APPROVAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTO_COMPLETION_UPON_APPROVAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionCompletionStrategy_AUTO_COMPLETION_UPON_APPROVAL})
-var s_ActionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &e_ActionName})
-var sAdditionalSecurityRequirement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdditionalSecurityRequirement, Members: &mAdditionalSecurityRequirement, Type: smithy.ShapeTypeEnum, Ext: &eAdditionalSecurityRequirement})
-var sAdditionalSecurityRequirement_APPROVER_VERIFICATION_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPROVER_VERIFICATION_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalSecurityRequirement_APPROVER_VERIFICATION_REQUIRED})
-var s_AdditionalSecurityRequirements = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdditionalSecurityRequirements, Members: &m_AdditionalSecurityRequirements, Type: smithy.ShapeTypeList, Ext: &e_AdditionalSecurityRequirements})
-var s_AdditionalSecurityRequirements_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdditionalSecurityRequirement, Members: &mAdditionalSecurityRequirement, Type: smithy.ShapeTypeEnum, Ext: &e_AdditionalSecurityRequirements_member})
-var sApprovalStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApprovalStrategy, Members: &mApprovalStrategy, Type: smithy.ShapeTypeUnion, Ext: &eApprovalStrategy})
-var sApprovalStrategy_MofN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MofN", ID: &iMofNApprovalStrategy, Members: &mMofNApprovalStrategy, Type: smithy.ShapeTypeStructure, Ext: &eApprovalStrategy_MofN})
-var sApprovalStrategyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApprovalStrategyResponse, Members: &mApprovalStrategyResponse, Type: smithy.ShapeTypeUnion, Ext: &eApprovalStrategyResponse})
-var sApprovalStrategyResponse_MofN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MofN", ID: &iMofNApprovalStrategy, Members: &mMofNApprovalStrategy, Type: smithy.ShapeTypeStructure, Ext: &eApprovalStrategyResponse_MofN})
-var s_ApprovalTeamArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApprovalTeamArn, Type: smithy.ShapeTypeString, Ext: &e_ApprovalTeamArn})
-var s_ApprovalTeamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApprovalTeamName, Type: smithy.ShapeTypeString, Ext: &e_ApprovalTeamName})
-var sApprovalTeamRequestApprover = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApprovalTeamRequestApprover, Members: &mApprovalTeamRequestApprover, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamRequestApprover})
-var sApprovalTeamRequestApprover_PrimaryIdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryIdentityId", ID: &i_IdentityId, Type: smithy.ShapeTypeString, Ext: &eApprovalTeamRequestApprover_PrimaryIdentityId})
-var sApprovalTeamRequestApprover_PrimaryIdentitySourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryIdentitySourceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eApprovalTeamRequestApprover_PrimaryIdentitySourceArn})
-var s_ApprovalTeamRequestApprovers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApprovalTeamRequestApprovers, Members: &m_ApprovalTeamRequestApprovers, Type: smithy.ShapeTypeList, Ext: &e_ApprovalTeamRequestApprovers})
-var s_ApprovalTeamRequestApprovers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApprovalTeamRequestApprover, Members: &mApprovalTeamRequestApprover, Type: smithy.ShapeTypeStructure, Ext: &e_ApprovalTeamRequestApprovers_member})
-var sApprovalTeamStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApprovalTeamStatus, Members: &mApprovalTeamStatus, Type: smithy.ShapeTypeEnum, Ext: &eApprovalTeamStatus})
-var sApprovalTeamStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatus_ACTIVE})
-var sApprovalTeamStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatus_INACTIVE})
-var sApprovalTeamStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatus_DELETING})
-var sApprovalTeamStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatus_PENDING})
-var sApprovalTeamStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApprovalTeamStatusCode, Members: &mApprovalTeamStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eApprovalTeamStatusCode})
-var sApprovalTeamStatusCode_VALIDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALIDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatusCode_VALIDATING})
-var sApprovalTeamStatusCode_PENDING_ACTIVATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_ACTIVATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatusCode_PENDING_ACTIVATION})
-var sApprovalTeamStatusCode_FAILED_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatusCode_FAILED_VALIDATION})
-var sApprovalTeamStatusCode_FAILED_ACTIVATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_ACTIVATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatusCode_FAILED_ACTIVATION})
-var sApprovalTeamStatusCode_UPDATE_PENDING_APPROVAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_PENDING_APPROVAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatusCode_UPDATE_PENDING_APPROVAL})
-var sApprovalTeamStatusCode_UPDATE_PENDING_ACTIVATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_PENDING_ACTIVATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatusCode_UPDATE_PENDING_ACTIVATION})
-var sApprovalTeamStatusCode_UPDATE_FAILED_APPROVAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED_APPROVAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatusCode_UPDATE_FAILED_APPROVAL})
-var sApprovalTeamStatusCode_UPDATE_FAILED_ACTIVATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED_ACTIVATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatusCode_UPDATE_FAILED_ACTIVATION})
-var sApprovalTeamStatusCode_UPDATE_FAILED_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatusCode_UPDATE_FAILED_VALIDATION})
-var sApprovalTeamStatusCode_DELETE_PENDING_APPROVAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_PENDING_APPROVAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatusCode_DELETE_PENDING_APPROVAL})
-var sApprovalTeamStatusCode_DELETE_FAILED_APPROVAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED_APPROVAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatusCode_DELETE_FAILED_APPROVAL})
-var sApprovalTeamStatusCode_DELETE_FAILED_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalTeamStatusCode_DELETE_FAILED_VALIDATION})
-var sApproverLastActivity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApproverLastActivity, Members: &mApproverLastActivity, Type: smithy.ShapeTypeEnum, Ext: &eApproverLastActivity})
-var sApproverLastActivity_VOTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApproverLastActivity_VOTED})
-var sApproverLastActivity_BASELINED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BASELINED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApproverLastActivity_BASELINED})
-var sApproverLastActivity_RESPONDED_TO_INVITATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESPONDED_TO_INVITATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApproverLastActivity_RESPONDED_TO_INVITATION})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var sFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eFilter})
-var sFilter_FieldName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldName", ID: &iFilterField, Members: &mFilterField, Type: smithy.ShapeTypeEnum, Ext: &eFilter_FieldName})
-var sFilter_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iOperator, Members: &mOperator, Type: smithy.ShapeTypeEnum, Ext: &eFilter_Operator})
-var sFilter_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eFilter_Value})
-var sFilterField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterField, Members: &mFilterField, Type: smithy.ShapeTypeEnum, Ext: &eFilterField})
-var sFilterField_ACTION_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTION_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterField_ACTION_NAME})
-var sFilterField_APPROVAL_TEAM_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPROVAL_TEAM_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterField_APPROVAL_TEAM_NAME})
-var sFilterField_VOTING_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOTING_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterField_VOTING_TIME})
-var sFilterField_VOTE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOTE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterField_VOTE})
-var sFilterField_SESSION_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SESSION_STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterField_SESSION_STATUS})
-var sFilterField_INITIATION_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INITIATION_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterField_INITIATION_TIME})
-var s_Filters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Filters, Members: &m_Filters, Type: smithy.ShapeTypeList, Ext: &e_Filters})
-var s_Filters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &e_Filters_member})
-var sGetApprovalTeamResponseApprover = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApprovalTeamResponseApprover, Members: &mGetApprovalTeamResponseApprover, Type: smithy.ShapeTypeStructure, Ext: &eGetApprovalTeamResponseApprover})
-var sGetApprovalTeamResponseApprover_ApproverId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApproverId", ID: &i_ParticipantId, Type: smithy.ShapeTypeString, Ext: &eGetApprovalTeamResponseApprover_ApproverId})
-var sGetApprovalTeamResponseApprover_ResponseTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApprovalTeamResponseApprover_ResponseTime})
-var sGetApprovalTeamResponseApprover_PrimaryIdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryIdentityId", ID: &i_IdentityId, Type: smithy.ShapeTypeString, Ext: &eGetApprovalTeamResponseApprover_PrimaryIdentityId})
-var sGetApprovalTeamResponseApprover_PrimaryIdentitySourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryIdentitySourceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetApprovalTeamResponseApprover_PrimaryIdentitySourceArn})
-var sGetApprovalTeamResponseApprover_PrimaryIdentityStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryIdentityStatus", ID: &iIdentityStatus, Members: &mIdentityStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetApprovalTeamResponseApprover_PrimaryIdentityStatus})
-var sGetApprovalTeamResponseApprover_LastActivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastActivity", ID: &iApproverLastActivity, Members: &mApproverLastActivity, Type: smithy.ShapeTypeEnum, Ext: &eGetApprovalTeamResponseApprover_LastActivity})
-var sGetApprovalTeamResponseApprover_LastActivityTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastActivityTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApprovalTeamResponseApprover_LastActivityTime})
-var sGetApprovalTeamResponseApprover_PendingBaselineSessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingBaselineSessionArn", ID: &i_SessionArn, Type: smithy.ShapeTypeString, Ext: &eGetApprovalTeamResponseApprover_PendingBaselineSessionArn})
-var sGetApprovalTeamResponseApprover_MfaMethods = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MfaMethods", ID: &i_MfaMethods, Members: &m_MfaMethods, Type: smithy.ShapeTypeList, Ext: &eGetApprovalTeamResponseApprover_MfaMethods})
-var s_GetApprovalTeamResponseApprovers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetApprovalTeamResponseApprovers, Members: &m_GetApprovalTeamResponseApprovers, Type: smithy.ShapeTypeList, Ext: &e_GetApprovalTeamResponseApprovers})
-var s_GetApprovalTeamResponseApprovers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGetApprovalTeamResponseApprover, Members: &mGetApprovalTeamResponseApprover, Type: smithy.ShapeTypeStructure, Ext: &e_GetApprovalTeamResponseApprovers_member})
-var sGetSessionResponseApproverResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionResponseApproverResponse, Members: &mGetSessionResponseApproverResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionResponseApproverResponse})
-var sGetSessionResponseApproverResponse_ApproverId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApproverId", ID: &i_ParticipantId, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponseApproverResponse_ApproverId})
-var sGetSessionResponseApproverResponse_IdentitySourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySourceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponseApproverResponse_IdentitySourceArn})
-var sGetSessionResponseApproverResponse_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityId", ID: &i_IdentityId, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponseApproverResponse_IdentityId})
-var sGetSessionResponseApproverResponse_Response = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Response", ID: &iSessionResponse, Members: &mSessionResponse, Type: smithy.ShapeTypeEnum, Ext: &eGetSessionResponseApproverResponse_Response})
-var sGetSessionResponseApproverResponse_ResponseTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResponseTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSessionResponseApproverResponse_ResponseTime})
-var s_GetSessionResponseApproverResponses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetSessionResponseApproverResponses, Members: &m_GetSessionResponseApproverResponses, Type: smithy.ShapeTypeList, Ext: &e_GetSessionResponseApproverResponses})
-var s_GetSessionResponseApproverResponses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGetSessionResponseApproverResponse, Members: &mGetSessionResponseApproverResponse, Type: smithy.ShapeTypeStructure, Ext: &e_GetSessionResponseApproverResponses_member})
-var sIamIdentityCenter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIamIdentityCenter, Members: &mIamIdentityCenter, Type: smithy.ShapeTypeStructure, Ext: &eIamIdentityCenter})
-var sIamIdentityCenter_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_IdcInstanceArn, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenter_InstanceArn})
-var sIamIdentityCenter_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenter_Region})
-var sIamIdentityCenterForGet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIamIdentityCenterForGet, Members: &mIamIdentityCenterForGet, Type: smithy.ShapeTypeStructure, Ext: &eIamIdentityCenterForGet})
-var sIamIdentityCenterForGet_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenterForGet_InstanceArn})
-var sIamIdentityCenterForGet_ApprovalPortalUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalPortalUrl", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenterForGet_ApprovalPortalUrl})
-var sIamIdentityCenterForGet_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenterForGet_Region})
-var sIamIdentityCenterForList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIamIdentityCenterForList, Members: &mIamIdentityCenterForList, Type: smithy.ShapeTypeStructure, Ext: &eIamIdentityCenterForList})
-var sIamIdentityCenterForList_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenterForList_InstanceArn})
-var sIamIdentityCenterForList_ApprovalPortalUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalPortalUrl", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenterForList_ApprovalPortalUrl})
-var sIamIdentityCenterForList_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIamIdentityCenterForList_Region})
-var s_IdcInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdcInstanceArn, Type: smithy.ShapeTypeString, Ext: &e_IdcInstanceArn})
-var s_IdentityId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityId, Type: smithy.ShapeTypeString, Ext: &e_IdentityId})
-var sIdentitySourceForList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentitySourceForList, Members: &mIdentitySourceForList, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceForList})
-var sIdentitySourceForList_IdentitySourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySourceType", ID: &iIdentitySourceType, Members: &mIdentitySourceType, Type: smithy.ShapeTypeEnum, Ext: &eIdentitySourceForList_IdentitySourceType})
-var sIdentitySourceForList_IdentitySourceParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySourceParameters", ID: &iIdentitySourceParametersForList, Members: &mIdentitySourceParametersForList, Type: smithy.ShapeTypeUnion, Ext: &eIdentitySourceForList_IdentitySourceParameters})
-var sIdentitySourceForList_IdentitySourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySourceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIdentitySourceForList_IdentitySourceArn})
-var sIdentitySourceForList_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eIdentitySourceForList_CreationTime})
-var sIdentitySourceForList_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iIdentitySourceStatus, Members: &mIdentitySourceStatus, Type: smithy.ShapeTypeEnum, Ext: &eIdentitySourceForList_Status})
-var sIdentitySourceForList_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &iIdentitySourceStatusCode, Members: &mIdentitySourceStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eIdentitySourceForList_StatusCode})
-var sIdentitySourceForList_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIdentitySourceForList_StatusMessage})
-var sIdentitySourceParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentitySourceParameters, Members: &mIdentitySourceParameters, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceParameters})
-var sIdentitySourceParameters_IamIdentityCenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamIdentityCenter", ID: &iIamIdentityCenter, Members: &mIamIdentityCenter, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceParameters_IamIdentityCenter})
-var sIdentitySourceParametersForGet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentitySourceParametersForGet, Members: &mIdentitySourceParametersForGet, Type: smithy.ShapeTypeUnion, Ext: &eIdentitySourceParametersForGet})
-var sIdentitySourceParametersForGet_IamIdentityCenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamIdentityCenter", ID: &iIamIdentityCenterForGet, Members: &mIamIdentityCenterForGet, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceParametersForGet_IamIdentityCenter})
-var sIdentitySourceParametersForList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentitySourceParametersForList, Members: &mIdentitySourceParametersForList, Type: smithy.ShapeTypeUnion, Ext: &eIdentitySourceParametersForList})
-var sIdentitySourceParametersForList_IamIdentityCenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamIdentityCenter", ID: &iIamIdentityCenterForList, Members: &mIamIdentityCenterForList, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceParametersForList_IamIdentityCenter})
-var s_IdentitySources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentitySources, Members: &m_IdentitySources, Type: smithy.ShapeTypeList, Ext: &e_IdentitySources})
-var s_IdentitySources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdentitySourceForList, Members: &mIdentitySourceForList, Type: smithy.ShapeTypeStructure, Ext: &e_IdentitySources_member})
-var sIdentitySourceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentitySourceStatus, Members: &mIdentitySourceStatus, Type: smithy.ShapeTypeEnum, Ext: &eIdentitySourceStatus})
-var sIdentitySourceStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceStatus_CREATING})
-var sIdentitySourceStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceStatus_ACTIVE})
-var sIdentitySourceStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceStatus_DELETING})
-var sIdentitySourceStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceStatus_ERROR})
-var sIdentitySourceStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentitySourceStatusCode, Members: &mIdentitySourceStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eIdentitySourceStatusCode})
-var sIdentitySourceStatusCode_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceStatusCode_ACCESS_DENIED})
-var sIdentitySourceStatusCode_DELETION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceStatusCode_DELETION_FAILED})
-var sIdentitySourceStatusCode_IDC_INSTANCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDC_INSTANCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceStatusCode_IDC_INSTANCE_NOT_FOUND})
-var sIdentitySourceStatusCode_IDC_INSTANCE_NOT_VALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDC_INSTANCE_NOT_VALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceStatusCode_IDC_INSTANCE_NOT_VALID})
-var sIdentitySourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentitySourceType, Members: &mIdentitySourceType, Type: smithy.ShapeTypeEnum, Ext: &eIdentitySourceType})
-var sIdentitySourceType_IAM_IDENTITY_CENTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IAM_IDENTITY_CENTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentitySourceType_IAM_IDENTITY_CENTER})
-var sIdentityStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityStatus, Members: &mIdentityStatus, Type: smithy.ShapeTypeEnum, Ext: &eIdentityStatus})
-var sIdentityStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentityStatus_PENDING})
-var sIdentityStatus_ACCEPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCEPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentityStatus_ACCEPTED})
-var sIdentityStatus_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentityStatus_REJECTED})
-var sIdentityStatus_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIdentityStatus_INVALID})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_Message})
-var s_IsoTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IsoTimestamp, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &e_IsoTimestamp})
-var sListApprovalTeamsResponseApprovalTeam = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApprovalTeamsResponseApprovalTeam, Members: &mListApprovalTeamsResponseApprovalTeam, Type: smithy.ShapeTypeStructure, Ext: &eListApprovalTeamsResponseApprovalTeam})
-var sListApprovalTeamsResponseApprovalTeam_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eListApprovalTeamsResponseApprovalTeam_CreationTime})
-var sListApprovalTeamsResponseApprovalTeam_ApprovalStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalStrategy", ID: &iApprovalStrategyResponse, Members: &mApprovalStrategyResponse, Type: smithy.ShapeTypeUnion, Ext: &eListApprovalTeamsResponseApprovalTeam_ApprovalStrategy})
-var sListApprovalTeamsResponseApprovalTeam_NumberOfApprovers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfApprovers", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListApprovalTeamsResponseApprovalTeam_NumberOfApprovers})
-var sListApprovalTeamsResponseApprovalTeam_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ApprovalTeamArn, Type: smithy.ShapeTypeString, Ext: &eListApprovalTeamsResponseApprovalTeam_Arn})
-var sListApprovalTeamsResponseApprovalTeam_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ApprovalTeamName, Type: smithy.ShapeTypeString, Ext: &eListApprovalTeamsResponseApprovalTeam_Name})
-var sListApprovalTeamsResponseApprovalTeam_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListApprovalTeamsResponseApprovalTeam_Description})
-var sListApprovalTeamsResponseApprovalTeam_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iApprovalTeamStatus, Members: &mApprovalTeamStatus, Type: smithy.ShapeTypeEnum, Ext: &eListApprovalTeamsResponseApprovalTeam_Status})
-var sListApprovalTeamsResponseApprovalTeam_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &iApprovalTeamStatusCode, Members: &mApprovalTeamStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eListApprovalTeamsResponseApprovalTeam_StatusCode})
-var sListApprovalTeamsResponseApprovalTeam_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eListApprovalTeamsResponseApprovalTeam_StatusMessage})
-var s_ListApprovalTeamsResponseApprovalTeams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListApprovalTeamsResponseApprovalTeams, Members: &m_ListApprovalTeamsResponseApprovalTeams, Type: smithy.ShapeTypeList, Ext: &e_ListApprovalTeamsResponseApprovalTeams})
-var s_ListApprovalTeamsResponseApprovalTeams_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListApprovalTeamsResponseApprovalTeam, Members: &mListApprovalTeamsResponseApprovalTeam, Type: smithy.ShapeTypeStructure, Ext: &e_ListApprovalTeamsResponseApprovalTeams_member})
-var s_ListResourcePoliciesResponseResourcePolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListResourcePoliciesResponseResourcePolicies, Members: &m_ListResourcePoliciesResponseResourcePolicies, Type: smithy.ShapeTypeList, Ext: &e_ListResourcePoliciesResponseResourcePolicies})
-var s_ListResourcePoliciesResponseResourcePolicies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListResourcePoliciesResponseResourcePolicy, Members: &mListResourcePoliciesResponseResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &e_ListResourcePoliciesResponseResourcePolicies_member})
-var sListResourcePoliciesResponseResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourcePoliciesResponseResourcePolicy, Members: &mListResourcePoliciesResponseResourcePolicy, Type: smithy.ShapeTypeStructure, Ext: &eListResourcePoliciesResponseResourcePolicy})
-var sListResourcePoliciesResponseResourcePolicy_PolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListResourcePoliciesResponseResourcePolicy_PolicyArn})
-var sListResourcePoliciesResponseResourcePolicy_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &eListResourcePoliciesResponseResourcePolicy_PolicyType})
-var sListResourcePoliciesResponseResourcePolicy_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListResourcePoliciesResponseResourcePolicy_PolicyName})
-var sListSessionsResponseSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessionsResponseSession, Members: &mListSessionsResponseSession, Type: smithy.ShapeTypeStructure, Ext: &eListSessionsResponseSession})
-var sListSessionsResponseSession_SessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionArn", ID: &i_SessionArn, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponseSession_SessionArn})
-var sListSessionsResponseSession_ApprovalTeamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalTeamName", ID: &i_ApprovalTeamName, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponseSession_ApprovalTeamName})
-var sListSessionsResponseSession_ApprovalTeamArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalTeamArn", ID: &i_ApprovalTeamArn, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponseSession_ApprovalTeamArn})
-var sListSessionsResponseSession_InitiationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eListSessionsResponseSession_InitiationTime})
-var sListSessionsResponseSession_ExpirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eListSessionsResponseSession_ExpirationTime})
-var sListSessionsResponseSession_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eListSessionsResponseSession_CompletionTime})
-var sListSessionsResponseSession_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponseSession_Description})
-var sListSessionsResponseSession_ActionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionName", ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponseSession_ActionName})
-var sListSessionsResponseSession_ProtectedResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectedResourceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponseSession_ProtectedResourceArn})
-var sListSessionsResponseSession_RequesterServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterServicePrincipal", ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponseSession_RequesterServicePrincipal})
-var sListSessionsResponseSession_RequesterPrincipalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterPrincipalArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponseSession_RequesterPrincipalArn})
-var sListSessionsResponseSession_RequesterRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponseSession_RequesterRegion})
-var sListSessionsResponseSession_RequesterAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponseSession_RequesterAccountId})
-var sListSessionsResponseSession_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSessionStatus, Members: &mSessionStatus, Type: smithy.ShapeTypeEnum, Ext: &eListSessionsResponseSession_Status})
-var sListSessionsResponseSession_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &iSessionStatusCode, Members: &mSessionStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eListSessionsResponseSession_StatusCode})
-var sListSessionsResponseSession_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponseSession_StatusMessage})
-var sListSessionsResponseSession_ActionCompletionStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionCompletionStrategy", ID: &iActionCompletionStrategy, Members: &mActionCompletionStrategy, Type: smithy.ShapeTypeEnum, Ext: &eListSessionsResponseSession_ActionCompletionStrategy})
-var sListSessionsResponseSession_AdditionalSecurityRequirements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalSecurityRequirements", ID: &i_AdditionalSecurityRequirements, Members: &m_AdditionalSecurityRequirements, Type: smithy.ShapeTypeList, Ext: &eListSessionsResponseSession_AdditionalSecurityRequirements})
-var s_ListSessionsResponseSessions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListSessionsResponseSessions, Members: &m_ListSessionsResponseSessions, Type: smithy.ShapeTypeList, Ext: &e_ListSessionsResponseSessions})
-var s_ListSessionsResponseSessions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListSessionsResponseSession, Members: &mListSessionsResponseSession, Type: smithy.ShapeTypeStructure, Ext: &e_ListSessionsResponseSessions_member})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
-var sMfaMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMfaMethod, Members: &mMfaMethod, Type: smithy.ShapeTypeStructure, Ext: &eMfaMethod})
-var sMfaMethod_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iMfaType, Members: &mMfaType, Type: smithy.ShapeTypeEnum, Ext: &eMfaMethod_Type})
-var sMfaMethod_SyncStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SyncStatus", ID: &iMfaSyncStatus, Members: &mMfaSyncStatus, Type: smithy.ShapeTypeEnum, Ext: &eMfaMethod_SyncStatus})
-var s_MfaMethods = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MfaMethods, Members: &m_MfaMethods, Type: smithy.ShapeTypeList, Ext: &e_MfaMethods})
-var s_MfaMethods_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMfaMethod, Members: &mMfaMethod, Type: smithy.ShapeTypeStructure, Ext: &e_MfaMethods_member})
-var sMfaSyncStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMfaSyncStatus, Members: &mMfaSyncStatus, Type: smithy.ShapeTypeEnum, Ext: &eMfaSyncStatus})
-var sMfaSyncStatus_IN_SYNC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_SYNC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMfaSyncStatus_IN_SYNC})
-var sMfaSyncStatus_OUT_OF_SYNC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUT_OF_SYNC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMfaSyncStatus_OUT_OF_SYNC})
-var sMfaType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMfaType, Members: &mMfaType, Type: smithy.ShapeTypeEnum, Ext: &eMfaType})
-var sMfaType_EMAIL_OTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL_OTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMfaType_EMAIL_OTP})
-var sMofNApprovalStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMofNApprovalStrategy, Members: &mMofNApprovalStrategy, Type: smithy.ShapeTypeStructure, Ext: &eMofNApprovalStrategy})
-var sMofNApprovalStrategy_MinApprovalsRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinApprovalsRequired", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMofNApprovalStrategy_MinApprovalsRequired})
-var sOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperator, Members: &mOperator, Type: smithy.ShapeTypeEnum, Ext: &eOperator})
-var sOperator_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_EQUALS})
-var sOperator_NOT_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_NOT_EQUALS})
-var sOperator_GREATER_THAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GREATER_THAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_GREATER_THAN})
-var sOperator_LESS_THAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LESS_THAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_LESS_THAN})
-var sOperator_GREATER_THAN_OR_EQUAL_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GREATER_THAN_OR_EQUAL_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_GREATER_THAN_OR_EQUAL_TO})
-var sOperator_LESS_THAN_OR_EQUAL_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LESS_THAN_OR_EQUAL_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_LESS_THAN_OR_EQUAL_TO})
-var sOperator_CONTAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_CONTAINS})
-var sOperator_DOES_NOT_CONTAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOES_NOT_CONTAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_DOES_NOT_CONTAIN})
-var sOperator_BETWEEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BETWEEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperator_BETWEEN})
-var s_ParticipantId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParticipantId, Type: smithy.ShapeTypeString, Ext: &e_ParticipantId})
-var sPendingUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPendingUpdate, Members: &mPendingUpdate, Type: smithy.ShapeTypeStructure, Ext: &ePendingUpdate})
-var sPendingUpdate_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePendingUpdate_VersionId})
-var sPendingUpdate_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePendingUpdate_Description})
-var sPendingUpdate_ApprovalStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalStrategy", ID: &iApprovalStrategyResponse, Members: &mApprovalStrategyResponse, Type: smithy.ShapeTypeUnion, Ext: &ePendingUpdate_ApprovalStrategy})
-var sPendingUpdate_NumberOfApprovers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfApprovers", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &ePendingUpdate_NumberOfApprovers})
-var sPendingUpdate_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iApprovalTeamStatus, Members: &mApprovalTeamStatus, Type: smithy.ShapeTypeEnum, Ext: &ePendingUpdate_Status})
-var sPendingUpdate_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &iApprovalTeamStatusCode, Members: &mApprovalTeamStatusCode, Type: smithy.ShapeTypeEnum, Ext: &ePendingUpdate_StatusCode})
-var sPendingUpdate_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &ePendingUpdate_StatusMessage})
-var sPendingUpdate_Approvers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Approvers", ID: &i_GetApprovalTeamResponseApprovers, Members: &m_GetApprovalTeamResponseApprovers, Type: smithy.ShapeTypeList, Ext: &ePendingUpdate_Approvers})
-var sPendingUpdate_UpdateInitiationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateInitiationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &ePendingUpdate_UpdateInitiationTime})
-var s_Policies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Policies, Members: &m_Policies, Type: smithy.ShapeTypeList, Ext: &e_Policies})
-var s_Policies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicy, Members: &mPolicy, Type: smithy.ShapeTypeStructure, Ext: &e_Policies_member})
-var s_PoliciesReferences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PoliciesReferences, Members: &m_PoliciesReferences, Type: smithy.ShapeTypeList, Ext: &e_PoliciesReferences})
-var s_PoliciesReferences_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyReference, Members: &mPolicyReference, Type: smithy.ShapeTypeStructure, Ext: &e_PoliciesReferences_member})
-var sPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicy, Members: &mPolicy, Type: smithy.ShapeTypeStructure, Ext: &ePolicy})
-var sPolicy_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_UnqualifiedPolicyArn, Type: smithy.ShapeTypeString, Ext: &ePolicy_Arn})
-var sPolicy_DefaultVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultVersion", ID: &i_PolicyVersionId, Type: smithy.ShapeTypeInteger, Ext: &ePolicy_DefaultVersion})
-var sPolicy_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &ePolicy_PolicyType})
-var sPolicy_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &ePolicy_Name})
-var s_PolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyDocument, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_PolicyDocument})
-var s_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &e_PolicyName})
-var sPolicyReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyReference, Members: &mPolicyReference, Type: smithy.ShapeTypeStructure, Ext: &ePolicyReference})
-var sPolicyReference_PolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyArn", ID: &i_QualifiedPolicyArn, Type: smithy.ShapeTypeString, Ext: &ePolicyReference_PolicyArn})
-var sPolicyStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyStatus, Members: &mPolicyStatus, Type: smithy.ShapeTypeEnum, Ext: &ePolicyStatus})
-var sPolicyStatus_ATTACHABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ATTACHABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyStatus_ATTACHABLE})
-var sPolicyStatus_DEPRECATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPRECATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyStatus_DEPRECATED})
-var sPolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &ePolicyType})
-var sPolicyType_AWS_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_AWS_MANAGED})
-var sPolicyType_AWS_RAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_RAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_AWS_RAM})
-var sPolicyVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyVersion, Members: &mPolicyVersion, Type: smithy.ShapeTypeStructure, Ext: &ePolicyVersion})
-var sPolicyVersion_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_QualifiedPolicyArn, Type: smithy.ShapeTypeString, Ext: &ePolicyVersion_Arn})
-var sPolicyVersion_PolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyArn", ID: &i_UnqualifiedPolicyArn, Type: smithy.ShapeTypeString, Ext: &ePolicyVersion_PolicyArn})
-var sPolicyVersion_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_PolicyVersionId, Type: smithy.ShapeTypeInteger, Ext: &ePolicyVersion_VersionId})
-var sPolicyVersion_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &ePolicyVersion_PolicyType})
-var sPolicyVersion_IsDefault = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsDefault", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePolicyVersion_IsDefault})
-var sPolicyVersion_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &ePolicyVersion_Name})
-var sPolicyVersion_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPolicyStatus, Members: &mPolicyStatus, Type: smithy.ShapeTypeEnum, Ext: &ePolicyVersion_Status})
-var sPolicyVersion_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &ePolicyVersion_CreationTime})
-var sPolicyVersion_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &ePolicyVersion_LastUpdatedTime})
-var sPolicyVersion_Document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Document", ID: &i_PolicyDocument, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &ePolicyVersion_Document})
-var s_PolicyVersionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyVersionId, Type: smithy.ShapeTypeInteger, Ext: &e_PolicyVersionId})
-var s_PolicyVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyVersions, Members: &m_PolicyVersions, Type: smithy.ShapeTypeList, Ext: &e_PolicyVersions})
-var s_PolicyVersions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyVersionSummary, Members: &mPolicyVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyVersions_member})
-var sPolicyVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyVersionSummary, Members: &mPolicyVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &ePolicyVersionSummary})
-var sPolicyVersionSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_QualifiedPolicyArn, Type: smithy.ShapeTypeString, Ext: &ePolicyVersionSummary_Arn})
-var sPolicyVersionSummary_PolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyArn", ID: &i_UnqualifiedPolicyArn, Type: smithy.ShapeTypeString, Ext: &ePolicyVersionSummary_PolicyArn})
-var sPolicyVersionSummary_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_PolicyVersionId, Type: smithy.ShapeTypeInteger, Ext: &ePolicyVersionSummary_VersionId})
-var sPolicyVersionSummary_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &ePolicyVersionSummary_PolicyType})
-var sPolicyVersionSummary_IsDefault = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsDefault", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePolicyVersionSummary_IsDefault})
-var sPolicyVersionSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &ePolicyVersionSummary_Name})
-var sPolicyVersionSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iPolicyStatus, Members: &mPolicyStatus, Type: smithy.ShapeTypeEnum, Ext: &ePolicyVersionSummary_Status})
-var sPolicyVersionSummary_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &ePolicyVersionSummary_CreationTime})
-var sPolicyVersionSummary_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &ePolicyVersionSummary_LastUpdatedTime})
-var s_QualifiedPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QualifiedPolicyArn, Type: smithy.ShapeTypeString, Ext: &e_QualifiedPolicyArn})
-var s_Region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_Region})
-var s_RequesterComment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequesterComment, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_RequesterComment})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_ServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &e_ServicePrincipal})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var s_SessionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionArn, Type: smithy.ShapeTypeString, Ext: &e_SessionArn})
-var sSessionExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionExecutionStatus, Members: &mSessionExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eSessionExecutionStatus})
-var sSessionExecutionStatus_EXECUTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXECUTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionExecutionStatus_EXECUTED})
-var sSessionExecutionStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionExecutionStatus_FAILED})
-var sSessionExecutionStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionExecutionStatus_PENDING})
-var s_SessionKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionKey, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_SessionKey})
-var s_SessionMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionMetadata, Members: &m_SessionMetadata, Traits: &t24, Type: smithy.ShapeTypeMap, Ext: &e_SessionMetadata})
-var s_SessionMetadata_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_SessionKey, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &e_SessionMetadata_key})
-var s_SessionMetadata_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_SessionValue, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &e_SessionMetadata_value})
-var sSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionResponse, Members: &mSessionResponse, Type: smithy.ShapeTypeEnum, Ext: &eSessionResponse})
-var sSessionResponse_APPROVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPROVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionResponse_APPROVED})
-var sSessionResponse_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionResponse_REJECTED})
-var sSessionResponse_NO_RESPONSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_RESPONSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionResponse_NO_RESPONSE})
-var sSessionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionStatus, Members: &mSessionStatus, Type: smithy.ShapeTypeEnum, Ext: &eSessionStatus})
-var sSessionStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionStatus_PENDING})
-var sSessionStatus_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionStatus_CANCELLED})
-var sSessionStatus_APPROVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPROVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionStatus_APPROVED})
-var sSessionStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionStatus_FAILED})
-var sSessionStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionStatus_CREATING})
-var sSessionStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionStatusCode, Members: &mSessionStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eSessionStatusCode})
-var sSessionStatusCode_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionStatusCode_REJECTED})
-var sSessionStatusCode_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionStatusCode_EXPIRED})
-var sSessionStatusCode_CONFIGURATION_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFIGURATION_CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionStatusCode_CONFIGURATION_CHANGED})
-var sSessionStatusCode_ALL_APPROVERS_IN_SESSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL_APPROVERS_IN_SESSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionStatusCode_ALL_APPROVERS_IN_SESSION})
-var s_SessionValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionValue, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_SessionValue})
-var s_StartApprovalTeamBaselineApproverIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartApprovalTeamBaselineApproverIds, Members: &m_StartApprovalTeamBaselineApproverIds, Type: smithy.ShapeTypeList, Ext: &e_StartApprovalTeamBaselineApproverIds})
-var s_StartApprovalTeamBaselineApproverIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ParticipantId, Type: smithy.ShapeTypeString, Ext: &e_StartApprovalTeamBaselineApproverIds_member})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t24, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Traits: &t24, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var sTooManyTagsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyTagsException, Members: &mTooManyTagsException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eTooManyTagsException})
-var sTooManyTagsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_Message})
-var sTooManyTagsException_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTooManyTagsException_ResourceName})
-var s_UnqualifiedPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnqualifiedPolicyArn, Type: smithy.ShapeTypeString, Ext: &e_UnqualifiedPolicyArn})
-var sUpdateAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAction, Members: &mUpdateAction, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAction})
-var sUpdateAction_SYNCHRONIZE_MFA_DEVICES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYNCHRONIZE_MFA_DEVICES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAction_SYNCHRONIZE_MFA_DEVICES})
-var s_UpdateActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateActions, Members: &m_UpdateActions, Type: smithy.ShapeTypeList, Ext: &e_UpdateActions})
-var s_UpdateActions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdateAction, Members: &mUpdateAction, Type: smithy.ShapeTypeEnum, Ext: &e_UpdateActions_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sCancelSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelSessionRequest, Members: &mCancelSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelSessionRequest})
-var sCancelSessionRequest_SessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionArn", ID: &i_SessionArn, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eCancelSessionRequest_SessionArn})
-var sCancelSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelSessionResponse})
-var sCreateApprovalTeamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApprovalTeamRequest, Members: &mCreateApprovalTeamRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateApprovalTeamRequest})
-var sCreateApprovalTeamRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eCreateApprovalTeamRequest_ClientToken})
-var sCreateApprovalTeamRequest_ApprovalStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalStrategy", ID: &iApprovalStrategy, Members: &mApprovalStrategy, Type: smithy.ShapeTypeUnion, Ext: &eCreateApprovalTeamRequest_ApprovalStrategy})
-var sCreateApprovalTeamRequest_Approvers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Approvers", ID: &i_ApprovalTeamRequestApprovers, Members: &m_ApprovalTeamRequestApprovers, Type: smithy.ShapeTypeList, Ext: &eCreateApprovalTeamRequest_Approvers})
-var sCreateApprovalTeamRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eCreateApprovalTeamRequest_Description})
-var sCreateApprovalTeamRequest_Policies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policies", ID: &i_PoliciesReferences, Members: &m_PoliciesReferences, Type: smithy.ShapeTypeList, Ext: &eCreateApprovalTeamRequest_Policies})
-var sCreateApprovalTeamRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ApprovalTeamName, Type: smithy.ShapeTypeString, Ext: &eCreateApprovalTeamRequest_Name})
-var sCreateApprovalTeamRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t29, Type: smithy.ShapeTypeMap, Ext: &eCreateApprovalTeamRequest_Tags})
-var sCreateApprovalTeamResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApprovalTeamResponse, Members: &mCreateApprovalTeamResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateApprovalTeamResponse})
-var sCreateApprovalTeamResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateApprovalTeamResponse_CreationTime})
-var sCreateApprovalTeamResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ApprovalTeamArn, Type: smithy.ShapeTypeString, Ext: &eCreateApprovalTeamResponse_Arn})
-var sCreateApprovalTeamResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateApprovalTeamResponse_Name})
-var sCreateApprovalTeamResponse_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateApprovalTeamResponse_VersionId})
-var sCreateIdentitySourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIdentitySourceRequest, Members: &mCreateIdentitySourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdentitySourceRequest})
-var sCreateIdentitySourceRequest_IdentitySourceParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySourceParameters", ID: &iIdentitySourceParameters, Members: &mIdentitySourceParameters, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdentitySourceRequest_IdentitySourceParameters})
-var sCreateIdentitySourceRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eCreateIdentitySourceRequest_ClientToken})
-var sCreateIdentitySourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t29, Type: smithy.ShapeTypeMap, Ext: &eCreateIdentitySourceRequest_Tags})
-var sCreateIdentitySourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIdentitySourceResponse, Members: &mCreateIdentitySourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateIdentitySourceResponse})
-var sCreateIdentitySourceResponse_IdentitySourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySourceType", ID: &iIdentitySourceType, Members: &mIdentitySourceType, Type: smithy.ShapeTypeEnum, Ext: &eCreateIdentitySourceResponse_IdentitySourceType})
-var sCreateIdentitySourceResponse_IdentitySourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySourceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateIdentitySourceResponse_IdentitySourceArn})
-var sCreateIdentitySourceResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateIdentitySourceResponse_CreationTime})
-var sDeleteIdentitySourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIdentitySourceRequest, Members: &mDeleteIdentitySourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIdentitySourceRequest})
-var sDeleteIdentitySourceRequest_IdentitySourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySourceArn", ID: &i_String, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDeleteIdentitySourceRequest_IdentitySourceArn})
-var sDeleteInactiveApprovalTeamVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInactiveApprovalTeamVersionRequest, Members: &mDeleteInactiveApprovalTeamVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInactiveApprovalTeamVersionRequest})
-var sDeleteInactiveApprovalTeamVersionRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ApprovalTeamArn, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDeleteInactiveApprovalTeamVersionRequest_Arn})
-var sDeleteInactiveApprovalTeamVersionRequest_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_String, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eDeleteInactiveApprovalTeamVersionRequest_VersionId})
-var sDeleteInactiveApprovalTeamVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInactiveApprovalTeamVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteInactiveApprovalTeamVersionResponse})
-var sGetApprovalTeamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApprovalTeamRequest, Members: &mGetApprovalTeamRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetApprovalTeamRequest})
-var sGetApprovalTeamRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ApprovalTeamArn, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eGetApprovalTeamRequest_Arn})
-var sGetApprovalTeamResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApprovalTeamResponse, Members: &mGetApprovalTeamResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApprovalTeamResponse})
-var sGetApprovalTeamResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApprovalTeamResponse_CreationTime})
-var sGetApprovalTeamResponse_ApprovalStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalStrategy", ID: &iApprovalStrategyResponse, Members: &mApprovalStrategyResponse, Type: smithy.ShapeTypeUnion, Ext: &eGetApprovalTeamResponse_ApprovalStrategy})
-var sGetApprovalTeamResponse_NumberOfApprovers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfApprovers", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetApprovalTeamResponse_NumberOfApprovers})
-var sGetApprovalTeamResponse_Approvers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Approvers", ID: &i_GetApprovalTeamResponseApprovers, Members: &m_GetApprovalTeamResponseApprovers, Type: smithy.ShapeTypeList, Ext: &eGetApprovalTeamResponse_Approvers})
-var sGetApprovalTeamResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetApprovalTeamResponse_Arn})
-var sGetApprovalTeamResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetApprovalTeamResponse_Description})
-var sGetApprovalTeamResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetApprovalTeamResponse_Name})
-var sGetApprovalTeamResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iApprovalTeamStatus, Members: &mApprovalTeamStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetApprovalTeamResponse_Status})
-var sGetApprovalTeamResponse_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &iApprovalTeamStatusCode, Members: &mApprovalTeamStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eGetApprovalTeamResponse_StatusCode})
-var sGetApprovalTeamResponse_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eGetApprovalTeamResponse_StatusMessage})
-var sGetApprovalTeamResponse_UpdateSessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateSessionArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetApprovalTeamResponse_UpdateSessionArn})
-var sGetApprovalTeamResponse_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetApprovalTeamResponse_VersionId})
-var sGetApprovalTeamResponse_Policies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policies", ID: &i_PoliciesReferences, Members: &m_PoliciesReferences, Type: smithy.ShapeTypeList, Ext: &eGetApprovalTeamResponse_Policies})
-var sGetApprovalTeamResponse_LastUpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApprovalTeamResponse_LastUpdateTime})
-var sGetApprovalTeamResponse_PendingUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingUpdate", ID: &iPendingUpdate, Members: &mPendingUpdate, Type: smithy.ShapeTypeStructure, Ext: &eGetApprovalTeamResponse_PendingUpdate})
-var sGetIdentitySourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdentitySourceRequest, Members: &mGetIdentitySourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIdentitySourceRequest})
-var sGetIdentitySourceRequest_IdentitySourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySourceArn", ID: &i_String, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eGetIdentitySourceRequest_IdentitySourceArn})
-var sGetIdentitySourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIdentitySourceResponse, Members: &mGetIdentitySourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIdentitySourceResponse})
-var sGetIdentitySourceResponse_IdentitySourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySourceType", ID: &iIdentitySourceType, Members: &mIdentitySourceType, Type: smithy.ShapeTypeEnum, Ext: &eGetIdentitySourceResponse_IdentitySourceType})
-var sGetIdentitySourceResponse_IdentitySourceParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySourceParameters", ID: &iIdentitySourceParametersForGet, Members: &mIdentitySourceParametersForGet, Type: smithy.ShapeTypeUnion, Ext: &eGetIdentitySourceResponse_IdentitySourceParameters})
-var sGetIdentitySourceResponse_IdentitySourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySourceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetIdentitySourceResponse_IdentitySourceArn})
-var sGetIdentitySourceResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eGetIdentitySourceResponse_CreationTime})
-var sGetIdentitySourceResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iIdentitySourceStatus, Members: &mIdentitySourceStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetIdentitySourceResponse_Status})
-var sGetIdentitySourceResponse_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &iIdentitySourceStatusCode, Members: &mIdentitySourceStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eGetIdentitySourceResponse_StatusCode})
-var sGetIdentitySourceResponse_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetIdentitySourceResponse_StatusMessage})
-var sGetPolicyVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPolicyVersionRequest, Members: &mGetPolicyVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPolicyVersionRequest})
-var sGetPolicyVersionRequest_PolicyVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyVersionArn", ID: &i_QualifiedPolicyArn, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eGetPolicyVersionRequest_PolicyVersionArn})
-var sGetPolicyVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPolicyVersionResponse, Members: &mGetPolicyVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPolicyVersionResponse})
-var sGetPolicyVersionResponse_PolicyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyVersion", ID: &iPolicyVersion, Members: &mPolicyVersion, Type: smithy.ShapeTypeStructure, Ext: &eGetPolicyVersionResponse_PolicyVersion})
-var sGetResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyRequest, Members: &mGetResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyRequest})
-var sGetResourcePolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyRequest_ResourceArn})
-var sGetResourcePolicyRequest_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyRequest_PolicyName})
-var sGetResourcePolicyRequest_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &eGetResourcePolicyRequest_PolicyType})
-var sGetResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyResponse, Members: &mGetResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyResponse})
-var sGetResourcePolicyResponse_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_ResourceArn})
-var sGetResourcePolicyResponse_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyType", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &eGetResourcePolicyResponse_PolicyType})
-var sGetResourcePolicyResponse_PolicyVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyVersionArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_PolicyVersionArn})
-var sGetResourcePolicyResponse_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_PolicyName, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_PolicyName})
-var sGetResourcePolicyResponse_PolicyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyDocument", ID: &i_PolicyDocument, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_PolicyDocument})
-var sGetSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionRequest, Members: &mGetSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionRequest})
-var sGetSessionRequest_SessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionArn", ID: &i_SessionArn, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eGetSessionRequest_SessionArn})
-var sGetSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSessionResponse, Members: &mGetSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSessionResponse})
-var sGetSessionResponse_SessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionArn", ID: &i_SessionArn, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_SessionArn})
-var sGetSessionResponse_ApprovalTeamArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalTeamArn", ID: &i_ApprovalTeamArn, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_ApprovalTeamArn})
-var sGetSessionResponse_ApprovalTeamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalTeamName", ID: &i_ApprovalTeamName, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_ApprovalTeamName})
-var sGetSessionResponse_ProtectedResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectedResourceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_ProtectedResourceArn})
-var sGetSessionResponse_ApprovalStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalStrategy", ID: &iApprovalStrategyResponse, Members: &mApprovalStrategyResponse, Type: smithy.ShapeTypeUnion, Ext: &eGetSessionResponse_ApprovalStrategy})
-var sGetSessionResponse_NumberOfApprovers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfApprovers", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetSessionResponse_NumberOfApprovers})
-var sGetSessionResponse_InitiationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitiationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSessionResponse_InitiationTime})
-var sGetSessionResponse_ExpirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSessionResponse_ExpirationTime})
-var sGetSessionResponse_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSessionResponse_CompletionTime})
-var sGetSessionResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_Description})
-var sGetSessionResponse_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &i_SessionMetadata, Members: &m_SessionMetadata, Traits: &t29, Type: smithy.ShapeTypeMap, Ext: &eGetSessionResponse_Metadata})
-var sGetSessionResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSessionStatus, Members: &mSessionStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetSessionResponse_Status})
-var sGetSessionResponse_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &iSessionStatusCode, Members: &mSessionStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eGetSessionResponse_StatusCode})
-var sGetSessionResponse_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_StatusMessage})
-var sGetSessionResponse_ExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionStatus", ID: &iSessionExecutionStatus, Members: &mSessionExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetSessionResponse_ExecutionStatus})
-var sGetSessionResponse_ActionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionName", ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_ActionName})
-var sGetSessionResponse_RequesterServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterServicePrincipal", ID: &i_ServicePrincipal, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_RequesterServicePrincipal})
-var sGetSessionResponse_RequesterPrincipalArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterPrincipalArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_RequesterPrincipalArn})
-var sGetSessionResponse_RequesterAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_RequesterAccountId})
-var sGetSessionResponse_RequesterRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_RequesterRegion})
-var sGetSessionResponse_RequesterComment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequesterComment", ID: &i_RequesterComment, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eGetSessionResponse_RequesterComment})
-var sGetSessionResponse_ActionCompletionStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActionCompletionStrategy", ID: &iActionCompletionStrategy, Members: &mActionCompletionStrategy, Type: smithy.ShapeTypeEnum, Ext: &eGetSessionResponse_ActionCompletionStrategy})
-var sGetSessionResponse_ApproverResponses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApproverResponses", ID: &i_GetSessionResponseApproverResponses, Members: &m_GetSessionResponseApproverResponses, Type: smithy.ShapeTypeList, Ext: &eGetSessionResponse_ApproverResponses})
-var sGetSessionResponse_AdditionalSecurityRequirements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalSecurityRequirements", ID: &i_AdditionalSecurityRequirements, Members: &m_AdditionalSecurityRequirements, Type: smithy.ShapeTypeList, Ext: &eGetSessionResponse_AdditionalSecurityRequirements})
-var sListApprovalTeamsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApprovalTeamsRequest, Members: &mListApprovalTeamsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApprovalTeamsRequest})
-var sListApprovalTeamsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eListApprovalTeamsRequest_MaxResults})
-var sListApprovalTeamsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListApprovalTeamsRequest_NextToken})
-var sListApprovalTeamsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApprovalTeamsResponse, Members: &mListApprovalTeamsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApprovalTeamsResponse})
-var sListApprovalTeamsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListApprovalTeamsResponse_NextToken})
-var sListApprovalTeamsResponse_ApprovalTeams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalTeams", ID: &i_ListApprovalTeamsResponseApprovalTeams, Members: &m_ListApprovalTeamsResponseApprovalTeams, Type: smithy.ShapeTypeList, Ext: &eListApprovalTeamsResponse_ApprovalTeams})
-var sListIdentitySourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdentitySourcesRequest, Members: &mListIdentitySourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListIdentitySourcesRequest})
-var sListIdentitySourcesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eListIdentitySourcesRequest_MaxResults})
-var sListIdentitySourcesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListIdentitySourcesRequest_NextToken})
-var sListIdentitySourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListIdentitySourcesResponse, Members: &mListIdentitySourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListIdentitySourcesResponse})
-var sListIdentitySourcesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListIdentitySourcesResponse_NextToken})
-var sListIdentitySourcesResponse_IdentitySources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentitySources", ID: &i_IdentitySources, Members: &m_IdentitySources, Type: smithy.ShapeTypeList, Ext: &eListIdentitySourcesResponse_IdentitySources})
-var sListPoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPoliciesRequest, Members: &mListPoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPoliciesRequest})
-var sListPoliciesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eListPoliciesRequest_MaxResults})
-var sListPoliciesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListPoliciesRequest_NextToken})
-var sListPoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPoliciesResponse, Members: &mListPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPoliciesResponse})
-var sListPoliciesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListPoliciesResponse_NextToken})
-var sListPoliciesResponse_Policies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policies", ID: &i_Policies, Members: &m_Policies, Type: smithy.ShapeTypeList, Ext: &eListPoliciesResponse_Policies})
-var sListPolicyVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyVersionsRequest, Members: &mListPolicyVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPolicyVersionsRequest})
-var sListPolicyVersionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eListPolicyVersionsRequest_MaxResults})
-var sListPolicyVersionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListPolicyVersionsRequest_NextToken})
-var sListPolicyVersionsRequest_PolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyArn", ID: &i_UnqualifiedPolicyArn, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListPolicyVersionsRequest_PolicyArn})
-var sListPolicyVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyVersionsResponse, Members: &mListPolicyVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPolicyVersionsResponse})
-var sListPolicyVersionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListPolicyVersionsResponse_NextToken})
-var sListPolicyVersionsResponse_PolicyVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyVersions", ID: &i_PolicyVersions, Members: &m_PolicyVersions, Type: smithy.ShapeTypeList, Ext: &eListPolicyVersionsResponse_PolicyVersions})
-var sListResourcePoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourcePoliciesRequest, Members: &mListResourcePoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListResourcePoliciesRequest})
-var sListResourcePoliciesRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_String, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListResourcePoliciesRequest_ResourceArn})
-var sListResourcePoliciesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t34, Type: smithy.ShapeTypeInteger, Ext: &eListResourcePoliciesRequest_MaxResults})
-var sListResourcePoliciesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListResourcePoliciesRequest_NextToken})
-var sListResourcePoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourcePoliciesResponse, Members: &mListResourcePoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListResourcePoliciesResponse})
-var sListResourcePoliciesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListResourcePoliciesResponse_NextToken})
-var sListResourcePoliciesResponse_ResourcePolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePolicies", ID: &i_ListResourcePoliciesResponseResourcePolicies, Members: &m_ListResourcePoliciesResponseResourcePolicies, Type: smithy.ShapeTypeList, Ext: &eListResourcePoliciesResponse_ResourcePolicies})
-var sListSessionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessionsRequest, Members: &mListSessionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSessionsRequest})
-var sListSessionsRequest_ApprovalTeamArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalTeamArn", ID: &i_ApprovalTeamArn, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_ApprovalTeamArn})
-var sListSessionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListSessionsRequest_MaxResults})
-var sListSessionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListSessionsRequest_NextToken})
-var sListSessionsRequest_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_Filters, Members: &m_Filters, Type: smithy.ShapeTypeList, Ext: &eListSessionsRequest_Filters})
-var sListSessionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSessionsResponse, Members: &mListSessionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSessionsResponse})
-var sListSessionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListSessionsResponse_NextToken})
-var sListSessionsResponse_Sessions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sessions", ID: &i_ListSessionsResponseSessions, Members: &m_ListSessionsResponseSessions, Type: smithy.ShapeTypeList, Ext: &eListSessionsResponse_Sessions})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_String, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t29, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sStartActiveApprovalTeamDeletionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartActiveApprovalTeamDeletionRequest, Members: &mStartActiveApprovalTeamDeletionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartActiveApprovalTeamDeletionRequest})
-var sStartActiveApprovalTeamDeletionRequest_PendingWindowDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingWindowDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eStartActiveApprovalTeamDeletionRequest_PendingWindowDays})
-var sStartActiveApprovalTeamDeletionRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ApprovalTeamArn, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eStartActiveApprovalTeamDeletionRequest_Arn})
-var sStartActiveApprovalTeamDeletionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartActiveApprovalTeamDeletionResponse, Members: &mStartActiveApprovalTeamDeletionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartActiveApprovalTeamDeletionResponse})
-var sStartActiveApprovalTeamDeletionResponse_DeletionCompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletionCompletionTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eStartActiveApprovalTeamDeletionResponse_DeletionCompletionTime})
-var sStartActiveApprovalTeamDeletionResponse_DeletionStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletionStartTime", ID: &i_IsoTimestamp, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &eStartActiveApprovalTeamDeletionResponse_DeletionStartTime})
-var sStartApprovalTeamBaselineRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartApprovalTeamBaselineRequest, Members: &mStartApprovalTeamBaselineRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartApprovalTeamBaselineRequest})
-var sStartApprovalTeamBaselineRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ApprovalTeamArn, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eStartApprovalTeamBaselineRequest_Arn})
-var sStartApprovalTeamBaselineRequest_ApproverIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApproverIds", ID: &i_StartApprovalTeamBaselineApproverIds, Members: &m_StartApprovalTeamBaselineApproverIds, Type: smithy.ShapeTypeList, Ext: &eStartApprovalTeamBaselineRequest_ApproverIds})
-var sStartApprovalTeamBaselineResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartApprovalTeamBaselineResponse, Members: &mStartApprovalTeamBaselineResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartApprovalTeamBaselineResponse})
-var sStartApprovalTeamBaselineResponse_BaselineSessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BaselineSessionArn", ID: &i_SessionArn, Type: smithy.ShapeTypeString, Ext: &eStartApprovalTeamBaselineResponse_BaselineSessionArn})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_String, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_Tags, Members: &m_Tags, Traits: &t29, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_String, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t29, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateApprovalTeamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApprovalTeamRequest, Members: &mUpdateApprovalTeamRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApprovalTeamRequest})
-var sUpdateApprovalTeamRequest_ApprovalStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalStrategy", ID: &iApprovalStrategy, Members: &mApprovalStrategy, Type: smithy.ShapeTypeUnion, Ext: &eUpdateApprovalTeamRequest_ApprovalStrategy})
-var sUpdateApprovalTeamRequest_Approvers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Approvers", ID: &i_ApprovalTeamRequestApprovers, Members: &m_ApprovalTeamRequestApprovers, Type: smithy.ShapeTypeList, Ext: &eUpdateApprovalTeamRequest_Approvers})
-var sUpdateApprovalTeamRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eUpdateApprovalTeamRequest_Description})
-var sUpdateApprovalTeamRequest_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ApprovalTeamArn, Traits: &t33, Type: smithy.ShapeTypeString, Ext: &eUpdateApprovalTeamRequest_Arn})
-var sUpdateApprovalTeamRequest_UpdateActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdateActions", ID: &i_UpdateActions, Members: &m_UpdateActions, Type: smithy.ShapeTypeList, Ext: &eUpdateApprovalTeamRequest_UpdateActions})
-var sUpdateApprovalTeamResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApprovalTeamResponse, Members: &mUpdateApprovalTeamResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApprovalTeamResponse})
-var sUpdateApprovalTeamResponse_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUpdateApprovalTeamResponse_VersionId})
-
-var CancelSession = &sCancelSession
-
-var CreateApprovalTeam = &sCreateApprovalTeam
-
-var CreateIdentitySource = &sCreateIdentitySource
-
-var DeleteIdentitySource = &sDeleteIdentitySource
-
-var DeleteInactiveApprovalTeamVersion = &sDeleteInactiveApprovalTeamVersion
-
-var GetApprovalTeam = &sGetApprovalTeam
-
-var GetIdentitySource = &sGetIdentitySource
-
-var GetPolicyVersion = &sGetPolicyVersion
-
-var GetResourcePolicy = &sGetResourcePolicy
-
-var GetSession = &sGetSession
-
-var ListApprovalTeams = &sListApprovalTeams
-
-var ListIdentitySources = &sListIdentitySources
-
-var ListPolicies = &sListPolicies
-
-var ListPolicyVersions = &sListPolicyVersions
-
-var ListResourcePolicies = &sListResourcePolicies
-
-var ListSessions = &sListSessions
-
-var ListTagsForResource = &sListTagsForResource
-
-var StartActiveApprovalTeamDeletion = &sStartActiveApprovalTeamDeletion
-
-var StartApprovalTeamBaseline = &sStartApprovalTeamBaseline
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateApprovalTeam = &sUpdateApprovalTeam
-
-var _AWSFluffyCoreService = &s_AWSFluffyCoreService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _AccountId = &s_AccountId
-
-var ActionCompletionStrategy = &sActionCompletionStrategy
-var ActionCompletionStrategy_AUTO_COMPLETION_UPON_APPROVAL = &sActionCompletionStrategy_AUTO_COMPLETION_UPON_APPROVAL
-
-var _ActionName = &s_ActionName
-
-var AdditionalSecurityRequirement = &sAdditionalSecurityRequirement
-var AdditionalSecurityRequirement_APPROVER_VERIFICATION_REQUIRED = &sAdditionalSecurityRequirement_APPROVER_VERIFICATION_REQUIRED
-
-var _AdditionalSecurityRequirements = &s_AdditionalSecurityRequirements
-var _AdditionalSecurityRequirements_member = &s_AdditionalSecurityRequirements_member
-
-var ApprovalStrategy = &sApprovalStrategy
-var ApprovalStrategy_MofN = &sApprovalStrategy_MofN
-
-var ApprovalStrategyResponse = &sApprovalStrategyResponse
-var ApprovalStrategyResponse_MofN = &sApprovalStrategyResponse_MofN
-
-var _ApprovalTeamArn = &s_ApprovalTeamArn
-
-var _ApprovalTeamName = &s_ApprovalTeamName
-
-var ApprovalTeamRequestApprover = &sApprovalTeamRequestApprover
-var ApprovalTeamRequestApprover_PrimaryIdentityId = &sApprovalTeamRequestApprover_PrimaryIdentityId
-var ApprovalTeamRequestApprover_PrimaryIdentitySourceArn = &sApprovalTeamRequestApprover_PrimaryIdentitySourceArn
-
-var _ApprovalTeamRequestApprovers = &s_ApprovalTeamRequestApprovers
-var _ApprovalTeamRequestApprovers_member = &s_ApprovalTeamRequestApprovers_member
-
-var ApprovalTeamStatus = &sApprovalTeamStatus
-var ApprovalTeamStatus_ACTIVE = &sApprovalTeamStatus_ACTIVE
-var ApprovalTeamStatus_INACTIVE = &sApprovalTeamStatus_INACTIVE
-var ApprovalTeamStatus_DELETING = &sApprovalTeamStatus_DELETING
-var ApprovalTeamStatus_PENDING = &sApprovalTeamStatus_PENDING
-
-var ApprovalTeamStatusCode = &sApprovalTeamStatusCode
-var ApprovalTeamStatusCode_VALIDATING = &sApprovalTeamStatusCode_VALIDATING
-var ApprovalTeamStatusCode_PENDING_ACTIVATION = &sApprovalTeamStatusCode_PENDING_ACTIVATION
-var ApprovalTeamStatusCode_FAILED_VALIDATION = &sApprovalTeamStatusCode_FAILED_VALIDATION
-var ApprovalTeamStatusCode_FAILED_ACTIVATION = &sApprovalTeamStatusCode_FAILED_ACTIVATION
-var ApprovalTeamStatusCode_UPDATE_PENDING_APPROVAL = &sApprovalTeamStatusCode_UPDATE_PENDING_APPROVAL
-var ApprovalTeamStatusCode_UPDATE_PENDING_ACTIVATION = &sApprovalTeamStatusCode_UPDATE_PENDING_ACTIVATION
-var ApprovalTeamStatusCode_UPDATE_FAILED_APPROVAL = &sApprovalTeamStatusCode_UPDATE_FAILED_APPROVAL
-var ApprovalTeamStatusCode_UPDATE_FAILED_ACTIVATION = &sApprovalTeamStatusCode_UPDATE_FAILED_ACTIVATION
-var ApprovalTeamStatusCode_UPDATE_FAILED_VALIDATION = &sApprovalTeamStatusCode_UPDATE_FAILED_VALIDATION
-var ApprovalTeamStatusCode_DELETE_PENDING_APPROVAL = &sApprovalTeamStatusCode_DELETE_PENDING_APPROVAL
-var ApprovalTeamStatusCode_DELETE_FAILED_APPROVAL = &sApprovalTeamStatusCode_DELETE_FAILED_APPROVAL
-var ApprovalTeamStatusCode_DELETE_FAILED_VALIDATION = &sApprovalTeamStatusCode_DELETE_FAILED_VALIDATION
-
-var ApproverLastActivity = &sApproverLastActivity
-var ApproverLastActivity_VOTED = &sApproverLastActivity_VOTED
-var ApproverLastActivity_BASELINED = &sApproverLastActivity_BASELINED
-var ApproverLastActivity_RESPONDED_TO_INVITATION = &sApproverLastActivity_RESPONDED_TO_INVITATION
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var _Description = &s_Description
-
-var Filter = &sFilter
-var Filter_FieldName = &sFilter_FieldName
-var Filter_Operator = &sFilter_Operator
-var Filter_Value = &sFilter_Value
-
-var FilterField = &sFilterField
-var FilterField_ACTION_NAME = &sFilterField_ACTION_NAME
-var FilterField_APPROVAL_TEAM_NAME = &sFilterField_APPROVAL_TEAM_NAME
-var FilterField_VOTING_TIME = &sFilterField_VOTING_TIME
-var FilterField_VOTE = &sFilterField_VOTE
-var FilterField_SESSION_STATUS = &sFilterField_SESSION_STATUS
-var FilterField_INITIATION_TIME = &sFilterField_INITIATION_TIME
-
-var _Filters = &s_Filters
-var _Filters_member = &s_Filters_member
-
-var GetApprovalTeamResponseApprover = &sGetApprovalTeamResponseApprover
-var GetApprovalTeamResponseApprover_ApproverId = &sGetApprovalTeamResponseApprover_ApproverId
-var GetApprovalTeamResponseApprover_ResponseTime = &sGetApprovalTeamResponseApprover_ResponseTime
-var GetApprovalTeamResponseApprover_PrimaryIdentityId = &sGetApprovalTeamResponseApprover_PrimaryIdentityId
-var GetApprovalTeamResponseApprover_PrimaryIdentitySourceArn = &sGetApprovalTeamResponseApprover_PrimaryIdentitySourceArn
-var GetApprovalTeamResponseApprover_PrimaryIdentityStatus = &sGetApprovalTeamResponseApprover_PrimaryIdentityStatus
-var GetApprovalTeamResponseApprover_LastActivity = &sGetApprovalTeamResponseApprover_LastActivity
-var GetApprovalTeamResponseApprover_LastActivityTime = &sGetApprovalTeamResponseApprover_LastActivityTime
-var GetApprovalTeamResponseApprover_PendingBaselineSessionArn = &sGetApprovalTeamResponseApprover_PendingBaselineSessionArn
-var GetApprovalTeamResponseApprover_MfaMethods = &sGetApprovalTeamResponseApprover_MfaMethods
-
-var _GetApprovalTeamResponseApprovers = &s_GetApprovalTeamResponseApprovers
-var _GetApprovalTeamResponseApprovers_member = &s_GetApprovalTeamResponseApprovers_member
-
-var GetSessionResponseApproverResponse = &sGetSessionResponseApproverResponse
-var GetSessionResponseApproverResponse_ApproverId = &sGetSessionResponseApproverResponse_ApproverId
-var GetSessionResponseApproverResponse_IdentitySourceArn = &sGetSessionResponseApproverResponse_IdentitySourceArn
-var GetSessionResponseApproverResponse_IdentityId = &sGetSessionResponseApproverResponse_IdentityId
-var GetSessionResponseApproverResponse_Response = &sGetSessionResponseApproverResponse_Response
-var GetSessionResponseApproverResponse_ResponseTime = &sGetSessionResponseApproverResponse_ResponseTime
-
-var _GetSessionResponseApproverResponses = &s_GetSessionResponseApproverResponses
-var _GetSessionResponseApproverResponses_member = &s_GetSessionResponseApproverResponses_member
-
-var IamIdentityCenter = &sIamIdentityCenter
-var IamIdentityCenter_InstanceArn = &sIamIdentityCenter_InstanceArn
-var IamIdentityCenter_Region = &sIamIdentityCenter_Region
-
-var IamIdentityCenterForGet = &sIamIdentityCenterForGet
-var IamIdentityCenterForGet_InstanceArn = &sIamIdentityCenterForGet_InstanceArn
-var IamIdentityCenterForGet_ApprovalPortalUrl = &sIamIdentityCenterForGet_ApprovalPortalUrl
-var IamIdentityCenterForGet_Region = &sIamIdentityCenterForGet_Region
-
-var IamIdentityCenterForList = &sIamIdentityCenterForList
-var IamIdentityCenterForList_InstanceArn = &sIamIdentityCenterForList_InstanceArn
-var IamIdentityCenterForList_ApprovalPortalUrl = &sIamIdentityCenterForList_ApprovalPortalUrl
-var IamIdentityCenterForList_Region = &sIamIdentityCenterForList_Region
-
-var _IdcInstanceArn = &s_IdcInstanceArn
-
-var _IdentityId = &s_IdentityId
-
-var IdentitySourceForList = &sIdentitySourceForList
-var IdentitySourceForList_IdentitySourceType = &sIdentitySourceForList_IdentitySourceType
-var IdentitySourceForList_IdentitySourceParameters = &sIdentitySourceForList_IdentitySourceParameters
-var IdentitySourceForList_IdentitySourceArn = &sIdentitySourceForList_IdentitySourceArn
-var IdentitySourceForList_CreationTime = &sIdentitySourceForList_CreationTime
-var IdentitySourceForList_Status = &sIdentitySourceForList_Status
-var IdentitySourceForList_StatusCode = &sIdentitySourceForList_StatusCode
-var IdentitySourceForList_StatusMessage = &sIdentitySourceForList_StatusMessage
-
-var IdentitySourceParameters = &sIdentitySourceParameters
-var IdentitySourceParameters_IamIdentityCenter = &sIdentitySourceParameters_IamIdentityCenter
-
-var IdentitySourceParametersForGet = &sIdentitySourceParametersForGet
-var IdentitySourceParametersForGet_IamIdentityCenter = &sIdentitySourceParametersForGet_IamIdentityCenter
-
-var IdentitySourceParametersForList = &sIdentitySourceParametersForList
-var IdentitySourceParametersForList_IamIdentityCenter = &sIdentitySourceParametersForList_IamIdentityCenter
-
-var _IdentitySources = &s_IdentitySources
-var _IdentitySources_member = &s_IdentitySources_member
-
-var IdentitySourceStatus = &sIdentitySourceStatus
-var IdentitySourceStatus_CREATING = &sIdentitySourceStatus_CREATING
-var IdentitySourceStatus_ACTIVE = &sIdentitySourceStatus_ACTIVE
-var IdentitySourceStatus_DELETING = &sIdentitySourceStatus_DELETING
-var IdentitySourceStatus_ERROR = &sIdentitySourceStatus_ERROR
-
-var IdentitySourceStatusCode = &sIdentitySourceStatusCode
-var IdentitySourceStatusCode_ACCESS_DENIED = &sIdentitySourceStatusCode_ACCESS_DENIED
-var IdentitySourceStatusCode_DELETION_FAILED = &sIdentitySourceStatusCode_DELETION_FAILED
-var IdentitySourceStatusCode_IDC_INSTANCE_NOT_FOUND = &sIdentitySourceStatusCode_IDC_INSTANCE_NOT_FOUND
-var IdentitySourceStatusCode_IDC_INSTANCE_NOT_VALID = &sIdentitySourceStatusCode_IDC_INSTANCE_NOT_VALID
-
-var IdentitySourceType = &sIdentitySourceType
-var IdentitySourceType_IAM_IDENTITY_CENTER = &sIdentitySourceType_IAM_IDENTITY_CENTER
-
-var IdentityStatus = &sIdentityStatus
-var IdentityStatus_PENDING = &sIdentityStatus_PENDING
-var IdentityStatus_ACCEPTED = &sIdentityStatus_ACCEPTED
-var IdentityStatus_REJECTED = &sIdentityStatus_REJECTED
-var IdentityStatus_INVALID = &sIdentityStatus_INVALID
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_Message = &sInvalidParameterException_Message
-
-var _IsoTimestamp = &s_IsoTimestamp
-
-var ListApprovalTeamsResponseApprovalTeam = &sListApprovalTeamsResponseApprovalTeam
-var ListApprovalTeamsResponseApprovalTeam_CreationTime = &sListApprovalTeamsResponseApprovalTeam_CreationTime
-var ListApprovalTeamsResponseApprovalTeam_ApprovalStrategy = &sListApprovalTeamsResponseApprovalTeam_ApprovalStrategy
-var ListApprovalTeamsResponseApprovalTeam_NumberOfApprovers = &sListApprovalTeamsResponseApprovalTeam_NumberOfApprovers
-var ListApprovalTeamsResponseApprovalTeam_Arn = &sListApprovalTeamsResponseApprovalTeam_Arn
-var ListApprovalTeamsResponseApprovalTeam_Name = &sListApprovalTeamsResponseApprovalTeam_Name
-var ListApprovalTeamsResponseApprovalTeam_Description = &sListApprovalTeamsResponseApprovalTeam_Description
-var ListApprovalTeamsResponseApprovalTeam_Status = &sListApprovalTeamsResponseApprovalTeam_Status
-var ListApprovalTeamsResponseApprovalTeam_StatusCode = &sListApprovalTeamsResponseApprovalTeam_StatusCode
-var ListApprovalTeamsResponseApprovalTeam_StatusMessage = &sListApprovalTeamsResponseApprovalTeam_StatusMessage
-
-var _ListApprovalTeamsResponseApprovalTeams = &s_ListApprovalTeamsResponseApprovalTeams
-var _ListApprovalTeamsResponseApprovalTeams_member = &s_ListApprovalTeamsResponseApprovalTeams_member
-
-var _ListResourcePoliciesResponseResourcePolicies = &s_ListResourcePoliciesResponseResourcePolicies
-var _ListResourcePoliciesResponseResourcePolicies_member = &s_ListResourcePoliciesResponseResourcePolicies_member
-
-var ListResourcePoliciesResponseResourcePolicy = &sListResourcePoliciesResponseResourcePolicy
-var ListResourcePoliciesResponseResourcePolicy_PolicyArn = &sListResourcePoliciesResponseResourcePolicy_PolicyArn
-var ListResourcePoliciesResponseResourcePolicy_PolicyType = &sListResourcePoliciesResponseResourcePolicy_PolicyType
-var ListResourcePoliciesResponseResourcePolicy_PolicyName = &sListResourcePoliciesResponseResourcePolicy_PolicyName
-
-var ListSessionsResponseSession = &sListSessionsResponseSession
-var ListSessionsResponseSession_SessionArn = &sListSessionsResponseSession_SessionArn
-var ListSessionsResponseSession_ApprovalTeamName = &sListSessionsResponseSession_ApprovalTeamName
-var ListSessionsResponseSession_ApprovalTeamArn = &sListSessionsResponseSession_ApprovalTeamArn
-var ListSessionsResponseSession_InitiationTime = &sListSessionsResponseSession_InitiationTime
-var ListSessionsResponseSession_ExpirationTime = &sListSessionsResponseSession_ExpirationTime
-var ListSessionsResponseSession_CompletionTime = &sListSessionsResponseSession_CompletionTime
-var ListSessionsResponseSession_Description = &sListSessionsResponseSession_Description
-var ListSessionsResponseSession_ActionName = &sListSessionsResponseSession_ActionName
-var ListSessionsResponseSession_ProtectedResourceArn = &sListSessionsResponseSession_ProtectedResourceArn
-var ListSessionsResponseSession_RequesterServicePrincipal = &sListSessionsResponseSession_RequesterServicePrincipal
-var ListSessionsResponseSession_RequesterPrincipalArn = &sListSessionsResponseSession_RequesterPrincipalArn
-var ListSessionsResponseSession_RequesterRegion = &sListSessionsResponseSession_RequesterRegion
-var ListSessionsResponseSession_RequesterAccountId = &sListSessionsResponseSession_RequesterAccountId
-var ListSessionsResponseSession_Status = &sListSessionsResponseSession_Status
-var ListSessionsResponseSession_StatusCode = &sListSessionsResponseSession_StatusCode
-var ListSessionsResponseSession_StatusMessage = &sListSessionsResponseSession_StatusMessage
-var ListSessionsResponseSession_ActionCompletionStrategy = &sListSessionsResponseSession_ActionCompletionStrategy
-var ListSessionsResponseSession_AdditionalSecurityRequirements = &sListSessionsResponseSession_AdditionalSecurityRequirements
-
-var _ListSessionsResponseSessions = &s_ListSessionsResponseSessions
-var _ListSessionsResponseSessions_member = &s_ListSessionsResponseSessions_member
-
-var _MaxResults = &s_MaxResults
-
-var _Message = &s_Message
-
-var MfaMethod = &sMfaMethod
-var MfaMethod_Type = &sMfaMethod_Type
-var MfaMethod_SyncStatus = &sMfaMethod_SyncStatus
-
-var _MfaMethods = &s_MfaMethods
-var _MfaMethods_member = &s_MfaMethods_member
-
-var MfaSyncStatus = &sMfaSyncStatus
-var MfaSyncStatus_IN_SYNC = &sMfaSyncStatus_IN_SYNC
-var MfaSyncStatus_OUT_OF_SYNC = &sMfaSyncStatus_OUT_OF_SYNC
-
-var MfaType = &sMfaType
-var MfaType_EMAIL_OTP = &sMfaType_EMAIL_OTP
-
-var MofNApprovalStrategy = &sMofNApprovalStrategy
-var MofNApprovalStrategy_MinApprovalsRequired = &sMofNApprovalStrategy_MinApprovalsRequired
-
-var Operator = &sOperator
-var Operator_EQUALS = &sOperator_EQUALS
-var Operator_NOT_EQUALS = &sOperator_NOT_EQUALS
-var Operator_GREATER_THAN = &sOperator_GREATER_THAN
-var Operator_LESS_THAN = &sOperator_LESS_THAN
-var Operator_GREATER_THAN_OR_EQUAL_TO = &sOperator_GREATER_THAN_OR_EQUAL_TO
-var Operator_LESS_THAN_OR_EQUAL_TO = &sOperator_LESS_THAN_OR_EQUAL_TO
-var Operator_CONTAINS = &sOperator_CONTAINS
-var Operator_DOES_NOT_CONTAIN = &sOperator_DOES_NOT_CONTAIN
-var Operator_BETWEEN = &sOperator_BETWEEN
-
-var _ParticipantId = &s_ParticipantId
-
-var PendingUpdate = &sPendingUpdate
-var PendingUpdate_VersionId = &sPendingUpdate_VersionId
-var PendingUpdate_Description = &sPendingUpdate_Description
-var PendingUpdate_ApprovalStrategy = &sPendingUpdate_ApprovalStrategy
-var PendingUpdate_NumberOfApprovers = &sPendingUpdate_NumberOfApprovers
-var PendingUpdate_Status = &sPendingUpdate_Status
-var PendingUpdate_StatusCode = &sPendingUpdate_StatusCode
-var PendingUpdate_StatusMessage = &sPendingUpdate_StatusMessage
-var PendingUpdate_Approvers = &sPendingUpdate_Approvers
-var PendingUpdate_UpdateInitiationTime = &sPendingUpdate_UpdateInitiationTime
-
-var _Policies = &s_Policies
-var _Policies_member = &s_Policies_member
-
-var _PoliciesReferences = &s_PoliciesReferences
-var _PoliciesReferences_member = &s_PoliciesReferences_member
-
-var Policy = &sPolicy
-var Policy_Arn = &sPolicy_Arn
-var Policy_DefaultVersion = &sPolicy_DefaultVersion
-var Policy_PolicyType = &sPolicy_PolicyType
-var Policy_Name = &sPolicy_Name
-
-var _PolicyDocument = &s_PolicyDocument
-
-var _PolicyName = &s_PolicyName
-
-var PolicyReference = &sPolicyReference
-var PolicyReference_PolicyArn = &sPolicyReference_PolicyArn
-
-var PolicyStatus = &sPolicyStatus
-var PolicyStatus_ATTACHABLE = &sPolicyStatus_ATTACHABLE
-var PolicyStatus_DEPRECATED = &sPolicyStatus_DEPRECATED
-
-var PolicyType = &sPolicyType
-var PolicyType_AWS_MANAGED = &sPolicyType_AWS_MANAGED
-var PolicyType_AWS_RAM = &sPolicyType_AWS_RAM
-
-var PolicyVersion = &sPolicyVersion
-var PolicyVersion_Arn = &sPolicyVersion_Arn
-var PolicyVersion_PolicyArn = &sPolicyVersion_PolicyArn
-var PolicyVersion_VersionId = &sPolicyVersion_VersionId
-var PolicyVersion_PolicyType = &sPolicyVersion_PolicyType
-var PolicyVersion_IsDefault = &sPolicyVersion_IsDefault
-var PolicyVersion_Name = &sPolicyVersion_Name
-var PolicyVersion_Status = &sPolicyVersion_Status
-var PolicyVersion_CreationTime = &sPolicyVersion_CreationTime
-var PolicyVersion_LastUpdatedTime = &sPolicyVersion_LastUpdatedTime
-var PolicyVersion_Document = &sPolicyVersion_Document
-
-var _PolicyVersionId = &s_PolicyVersionId
-
-var _PolicyVersions = &s_PolicyVersions
-var _PolicyVersions_member = &s_PolicyVersions_member
-
-var PolicyVersionSummary = &sPolicyVersionSummary
-var PolicyVersionSummary_Arn = &sPolicyVersionSummary_Arn
-var PolicyVersionSummary_PolicyArn = &sPolicyVersionSummary_PolicyArn
-var PolicyVersionSummary_VersionId = &sPolicyVersionSummary_VersionId
-var PolicyVersionSummary_PolicyType = &sPolicyVersionSummary_PolicyType
-var PolicyVersionSummary_IsDefault = &sPolicyVersionSummary_IsDefault
-var PolicyVersionSummary_Name = &sPolicyVersionSummary_Name
-var PolicyVersionSummary_Status = &sPolicyVersionSummary_Status
-var PolicyVersionSummary_CreationTime = &sPolicyVersionSummary_CreationTime
-var PolicyVersionSummary_LastUpdatedTime = &sPolicyVersionSummary_LastUpdatedTime
-
-var _QualifiedPolicyArn = &s_QualifiedPolicyArn
-
-var _Region = &s_Region
-
-var _RequesterComment = &s_RequesterComment
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _ServicePrincipal = &s_ServicePrincipal
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var _SessionArn = &s_SessionArn
-
-var SessionExecutionStatus = &sSessionExecutionStatus
-var SessionExecutionStatus_EXECUTED = &sSessionExecutionStatus_EXECUTED
-var SessionExecutionStatus_FAILED = &sSessionExecutionStatus_FAILED
-var SessionExecutionStatus_PENDING = &sSessionExecutionStatus_PENDING
-
-var _SessionKey = &s_SessionKey
-
-var _SessionMetadata = &s_SessionMetadata
-var _SessionMetadata_key = &s_SessionMetadata_key
-var _SessionMetadata_value = &s_SessionMetadata_value
-
-var SessionResponse = &sSessionResponse
-var SessionResponse_APPROVED = &sSessionResponse_APPROVED
-var SessionResponse_REJECTED = &sSessionResponse_REJECTED
-var SessionResponse_NO_RESPONSE = &sSessionResponse_NO_RESPONSE
-
-var SessionStatus = &sSessionStatus
-var SessionStatus_PENDING = &sSessionStatus_PENDING
-var SessionStatus_CANCELLED = &sSessionStatus_CANCELLED
-var SessionStatus_APPROVED = &sSessionStatus_APPROVED
-var SessionStatus_FAILED = &sSessionStatus_FAILED
-var SessionStatus_CREATING = &sSessionStatus_CREATING
-
-var SessionStatusCode = &sSessionStatusCode
-var SessionStatusCode_REJECTED = &sSessionStatusCode_REJECTED
-var SessionStatusCode_EXPIRED = &sSessionStatusCode_EXPIRED
-var SessionStatusCode_CONFIGURATION_CHANGED = &sSessionStatusCode_CONFIGURATION_CHANGED
-var SessionStatusCode_ALL_APPROVERS_IN_SESSION = &sSessionStatusCode_ALL_APPROVERS_IN_SESSION
-
-var _SessionValue = &s_SessionValue
-
-var _StartApprovalTeamBaselineApproverIds = &s_StartApprovalTeamBaselineApproverIds
-var _StartApprovalTeamBaselineApproverIds_member = &s_StartApprovalTeamBaselineApproverIds_member
-
-var _String = &s_String
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var _Token = &s_Token
-
-var TooManyTagsException = &sTooManyTagsException
-var TooManyTagsException_Message = &sTooManyTagsException_Message
-var TooManyTagsException_ResourceName = &sTooManyTagsException_ResourceName
-
-var _UnqualifiedPolicyArn = &s_UnqualifiedPolicyArn
-
-var UpdateAction = &sUpdateAction
-var UpdateAction_SYNCHRONIZE_MFA_DEVICES = &sUpdateAction_SYNCHRONIZE_MFA_DEVICES
-
-var _UpdateActions = &s_UpdateActions
-var _UpdateActions_member = &s_UpdateActions_member
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var CancelSessionRequest = &sCancelSessionRequest
-var CancelSessionRequest_SessionArn = &sCancelSessionRequest_SessionArn
-
-var CancelSessionResponse = &sCancelSessionResponse
-
-var CreateApprovalTeamRequest = &sCreateApprovalTeamRequest
-var CreateApprovalTeamRequest_ClientToken = &sCreateApprovalTeamRequest_ClientToken
-var CreateApprovalTeamRequest_ApprovalStrategy = &sCreateApprovalTeamRequest_ApprovalStrategy
-var CreateApprovalTeamRequest_Approvers = &sCreateApprovalTeamRequest_Approvers
-var CreateApprovalTeamRequest_Description = &sCreateApprovalTeamRequest_Description
-var CreateApprovalTeamRequest_Policies = &sCreateApprovalTeamRequest_Policies
-var CreateApprovalTeamRequest_Name = &sCreateApprovalTeamRequest_Name
-var CreateApprovalTeamRequest_Tags = &sCreateApprovalTeamRequest_Tags
-
-var CreateApprovalTeamResponse = &sCreateApprovalTeamResponse
-var CreateApprovalTeamResponse_CreationTime = &sCreateApprovalTeamResponse_CreationTime
-var CreateApprovalTeamResponse_Arn = &sCreateApprovalTeamResponse_Arn
-var CreateApprovalTeamResponse_Name = &sCreateApprovalTeamResponse_Name
-var CreateApprovalTeamResponse_VersionId = &sCreateApprovalTeamResponse_VersionId
-
-var CreateIdentitySourceRequest = &sCreateIdentitySourceRequest
-var CreateIdentitySourceRequest_IdentitySourceParameters = &sCreateIdentitySourceRequest_IdentitySourceParameters
-var CreateIdentitySourceRequest_ClientToken = &sCreateIdentitySourceRequest_ClientToken
-var CreateIdentitySourceRequest_Tags = &sCreateIdentitySourceRequest_Tags
-
-var CreateIdentitySourceResponse = &sCreateIdentitySourceResponse
-var CreateIdentitySourceResponse_IdentitySourceType = &sCreateIdentitySourceResponse_IdentitySourceType
-var CreateIdentitySourceResponse_IdentitySourceArn = &sCreateIdentitySourceResponse_IdentitySourceArn
-var CreateIdentitySourceResponse_CreationTime = &sCreateIdentitySourceResponse_CreationTime
-
-var DeleteIdentitySourceRequest = &sDeleteIdentitySourceRequest
-var DeleteIdentitySourceRequest_IdentitySourceArn = &sDeleteIdentitySourceRequest_IdentitySourceArn
-
-var DeleteInactiveApprovalTeamVersionRequest = &sDeleteInactiveApprovalTeamVersionRequest
-var DeleteInactiveApprovalTeamVersionRequest_Arn = &sDeleteInactiveApprovalTeamVersionRequest_Arn
-var DeleteInactiveApprovalTeamVersionRequest_VersionId = &sDeleteInactiveApprovalTeamVersionRequest_VersionId
-
-var DeleteInactiveApprovalTeamVersionResponse = &sDeleteInactiveApprovalTeamVersionResponse
-
-var GetApprovalTeamRequest = &sGetApprovalTeamRequest
-var GetApprovalTeamRequest_Arn = &sGetApprovalTeamRequest_Arn
-
-var GetApprovalTeamResponse = &sGetApprovalTeamResponse
-var GetApprovalTeamResponse_CreationTime = &sGetApprovalTeamResponse_CreationTime
-var GetApprovalTeamResponse_ApprovalStrategy = &sGetApprovalTeamResponse_ApprovalStrategy
-var GetApprovalTeamResponse_NumberOfApprovers = &sGetApprovalTeamResponse_NumberOfApprovers
-var GetApprovalTeamResponse_Approvers = &sGetApprovalTeamResponse_Approvers
-var GetApprovalTeamResponse_Arn = &sGetApprovalTeamResponse_Arn
-var GetApprovalTeamResponse_Description = &sGetApprovalTeamResponse_Description
-var GetApprovalTeamResponse_Name = &sGetApprovalTeamResponse_Name
-var GetApprovalTeamResponse_Status = &sGetApprovalTeamResponse_Status
-var GetApprovalTeamResponse_StatusCode = &sGetApprovalTeamResponse_StatusCode
-var GetApprovalTeamResponse_StatusMessage = &sGetApprovalTeamResponse_StatusMessage
-var GetApprovalTeamResponse_UpdateSessionArn = &sGetApprovalTeamResponse_UpdateSessionArn
-var GetApprovalTeamResponse_VersionId = &sGetApprovalTeamResponse_VersionId
-var GetApprovalTeamResponse_Policies = &sGetApprovalTeamResponse_Policies
-var GetApprovalTeamResponse_LastUpdateTime = &sGetApprovalTeamResponse_LastUpdateTime
-var GetApprovalTeamResponse_PendingUpdate = &sGetApprovalTeamResponse_PendingUpdate
-
-var GetIdentitySourceRequest = &sGetIdentitySourceRequest
-var GetIdentitySourceRequest_IdentitySourceArn = &sGetIdentitySourceRequest_IdentitySourceArn
-
-var GetIdentitySourceResponse = &sGetIdentitySourceResponse
-var GetIdentitySourceResponse_IdentitySourceType = &sGetIdentitySourceResponse_IdentitySourceType
-var GetIdentitySourceResponse_IdentitySourceParameters = &sGetIdentitySourceResponse_IdentitySourceParameters
-var GetIdentitySourceResponse_IdentitySourceArn = &sGetIdentitySourceResponse_IdentitySourceArn
-var GetIdentitySourceResponse_CreationTime = &sGetIdentitySourceResponse_CreationTime
-var GetIdentitySourceResponse_Status = &sGetIdentitySourceResponse_Status
-var GetIdentitySourceResponse_StatusCode = &sGetIdentitySourceResponse_StatusCode
-var GetIdentitySourceResponse_StatusMessage = &sGetIdentitySourceResponse_StatusMessage
-
-var GetPolicyVersionRequest = &sGetPolicyVersionRequest
-var GetPolicyVersionRequest_PolicyVersionArn = &sGetPolicyVersionRequest_PolicyVersionArn
-
-var GetPolicyVersionResponse = &sGetPolicyVersionResponse
-var GetPolicyVersionResponse_PolicyVersion = &sGetPolicyVersionResponse_PolicyVersion
-
-var GetResourcePolicyRequest = &sGetResourcePolicyRequest
-var GetResourcePolicyRequest_ResourceArn = &sGetResourcePolicyRequest_ResourceArn
-var GetResourcePolicyRequest_PolicyName = &sGetResourcePolicyRequest_PolicyName
-var GetResourcePolicyRequest_PolicyType = &sGetResourcePolicyRequest_PolicyType
-
-var GetResourcePolicyResponse = &sGetResourcePolicyResponse
-var GetResourcePolicyResponse_ResourceArn = &sGetResourcePolicyResponse_ResourceArn
-var GetResourcePolicyResponse_PolicyType = &sGetResourcePolicyResponse_PolicyType
-var GetResourcePolicyResponse_PolicyVersionArn = &sGetResourcePolicyResponse_PolicyVersionArn
-var GetResourcePolicyResponse_PolicyName = &sGetResourcePolicyResponse_PolicyName
-var GetResourcePolicyResponse_PolicyDocument = &sGetResourcePolicyResponse_PolicyDocument
-
-var GetSessionRequest = &sGetSessionRequest
-var GetSessionRequest_SessionArn = &sGetSessionRequest_SessionArn
-
-var GetSessionResponse = &sGetSessionResponse
-var GetSessionResponse_SessionArn = &sGetSessionResponse_SessionArn
-var GetSessionResponse_ApprovalTeamArn = &sGetSessionResponse_ApprovalTeamArn
-var GetSessionResponse_ApprovalTeamName = &sGetSessionResponse_ApprovalTeamName
-var GetSessionResponse_ProtectedResourceArn = &sGetSessionResponse_ProtectedResourceArn
-var GetSessionResponse_ApprovalStrategy = &sGetSessionResponse_ApprovalStrategy
-var GetSessionResponse_NumberOfApprovers = &sGetSessionResponse_NumberOfApprovers
-var GetSessionResponse_InitiationTime = &sGetSessionResponse_InitiationTime
-var GetSessionResponse_ExpirationTime = &sGetSessionResponse_ExpirationTime
-var GetSessionResponse_CompletionTime = &sGetSessionResponse_CompletionTime
-var GetSessionResponse_Description = &sGetSessionResponse_Description
-var GetSessionResponse_Metadata = &sGetSessionResponse_Metadata
-var GetSessionResponse_Status = &sGetSessionResponse_Status
-var GetSessionResponse_StatusCode = &sGetSessionResponse_StatusCode
-var GetSessionResponse_StatusMessage = &sGetSessionResponse_StatusMessage
-var GetSessionResponse_ExecutionStatus = &sGetSessionResponse_ExecutionStatus
-var GetSessionResponse_ActionName = &sGetSessionResponse_ActionName
-var GetSessionResponse_RequesterServicePrincipal = &sGetSessionResponse_RequesterServicePrincipal
-var GetSessionResponse_RequesterPrincipalArn = &sGetSessionResponse_RequesterPrincipalArn
-var GetSessionResponse_RequesterAccountId = &sGetSessionResponse_RequesterAccountId
-var GetSessionResponse_RequesterRegion = &sGetSessionResponse_RequesterRegion
-var GetSessionResponse_RequesterComment = &sGetSessionResponse_RequesterComment
-var GetSessionResponse_ActionCompletionStrategy = &sGetSessionResponse_ActionCompletionStrategy
-var GetSessionResponse_ApproverResponses = &sGetSessionResponse_ApproverResponses
-var GetSessionResponse_AdditionalSecurityRequirements = &sGetSessionResponse_AdditionalSecurityRequirements
-
-var ListApprovalTeamsRequest = &sListApprovalTeamsRequest
-var ListApprovalTeamsRequest_MaxResults = &sListApprovalTeamsRequest_MaxResults
-var ListApprovalTeamsRequest_NextToken = &sListApprovalTeamsRequest_NextToken
-
-var ListApprovalTeamsResponse = &sListApprovalTeamsResponse
-var ListApprovalTeamsResponse_NextToken = &sListApprovalTeamsResponse_NextToken
-var ListApprovalTeamsResponse_ApprovalTeams = &sListApprovalTeamsResponse_ApprovalTeams
-
-var ListIdentitySourcesRequest = &sListIdentitySourcesRequest
-var ListIdentitySourcesRequest_MaxResults = &sListIdentitySourcesRequest_MaxResults
-var ListIdentitySourcesRequest_NextToken = &sListIdentitySourcesRequest_NextToken
-
-var ListIdentitySourcesResponse = &sListIdentitySourcesResponse
-var ListIdentitySourcesResponse_NextToken = &sListIdentitySourcesResponse_NextToken
-var ListIdentitySourcesResponse_IdentitySources = &sListIdentitySourcesResponse_IdentitySources
-
-var ListPoliciesRequest = &sListPoliciesRequest
-var ListPoliciesRequest_MaxResults = &sListPoliciesRequest_MaxResults
-var ListPoliciesRequest_NextToken = &sListPoliciesRequest_NextToken
-
-var ListPoliciesResponse = &sListPoliciesResponse
-var ListPoliciesResponse_NextToken = &sListPoliciesResponse_NextToken
-var ListPoliciesResponse_Policies = &sListPoliciesResponse_Policies
-
-var ListPolicyVersionsRequest = &sListPolicyVersionsRequest
-var ListPolicyVersionsRequest_MaxResults = &sListPolicyVersionsRequest_MaxResults
-var ListPolicyVersionsRequest_NextToken = &sListPolicyVersionsRequest_NextToken
-var ListPolicyVersionsRequest_PolicyArn = &sListPolicyVersionsRequest_PolicyArn
-
-var ListPolicyVersionsResponse = &sListPolicyVersionsResponse
-var ListPolicyVersionsResponse_NextToken = &sListPolicyVersionsResponse_NextToken
-var ListPolicyVersionsResponse_PolicyVersions = &sListPolicyVersionsResponse_PolicyVersions
-
-var ListResourcePoliciesRequest = &sListResourcePoliciesRequest
-var ListResourcePoliciesRequest_ResourceArn = &sListResourcePoliciesRequest_ResourceArn
-var ListResourcePoliciesRequest_MaxResults = &sListResourcePoliciesRequest_MaxResults
-var ListResourcePoliciesRequest_NextToken = &sListResourcePoliciesRequest_NextToken
-
-var ListResourcePoliciesResponse = &sListResourcePoliciesResponse
-var ListResourcePoliciesResponse_NextToken = &sListResourcePoliciesResponse_NextToken
-var ListResourcePoliciesResponse_ResourcePolicies = &sListResourcePoliciesResponse_ResourcePolicies
-
-var ListSessionsRequest = &sListSessionsRequest
-var ListSessionsRequest_ApprovalTeamArn = &sListSessionsRequest_ApprovalTeamArn
-var ListSessionsRequest_MaxResults = &sListSessionsRequest_MaxResults
-var ListSessionsRequest_NextToken = &sListSessionsRequest_NextToken
-var ListSessionsRequest_Filters = &sListSessionsRequest_Filters
-
-var ListSessionsResponse = &sListSessionsResponse
-var ListSessionsResponse_NextToken = &sListSessionsResponse_NextToken
-var ListSessionsResponse_Sessions = &sListSessionsResponse_Sessions
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var StartActiveApprovalTeamDeletionRequest = &sStartActiveApprovalTeamDeletionRequest
-var StartActiveApprovalTeamDeletionRequest_PendingWindowDays = &sStartActiveApprovalTeamDeletionRequest_PendingWindowDays
-var StartActiveApprovalTeamDeletionRequest_Arn = &sStartActiveApprovalTeamDeletionRequest_Arn
-
-var StartActiveApprovalTeamDeletionResponse = &sStartActiveApprovalTeamDeletionResponse
-var StartActiveApprovalTeamDeletionResponse_DeletionCompletionTime = &sStartActiveApprovalTeamDeletionResponse_DeletionCompletionTime
-var StartActiveApprovalTeamDeletionResponse_DeletionStartTime = &sStartActiveApprovalTeamDeletionResponse_DeletionStartTime
-
-var StartApprovalTeamBaselineRequest = &sStartApprovalTeamBaselineRequest
-var StartApprovalTeamBaselineRequest_Arn = &sStartApprovalTeamBaselineRequest_Arn
-var StartApprovalTeamBaselineRequest_ApproverIds = &sStartApprovalTeamBaselineRequest_ApproverIds
-
-var StartApprovalTeamBaselineResponse = &sStartApprovalTeamBaselineResponse
-var StartApprovalTeamBaselineResponse_BaselineSessionArn = &sStartApprovalTeamBaselineResponse_BaselineSessionArn
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateApprovalTeamRequest = &sUpdateApprovalTeamRequest
-var UpdateApprovalTeamRequest_ApprovalStrategy = &sUpdateApprovalTeamRequest_ApprovalStrategy
-var UpdateApprovalTeamRequest_Approvers = &sUpdateApprovalTeamRequest_Approvers
-var UpdateApprovalTeamRequest_Description = &sUpdateApprovalTeamRequest_Description
-var UpdateApprovalTeamRequest_Arn = &sUpdateApprovalTeamRequest_Arn
-var UpdateApprovalTeamRequest_UpdateActions = &sUpdateApprovalTeamRequest_UpdateActions
-
-var UpdateApprovalTeamResponse = &sUpdateApprovalTeamResponse
-var UpdateApprovalTeamResponse_VersionId = &sUpdateApprovalTeamResponse_VersionId
-
-var AWSFluffyCoreService = &smithy.ServiceSchema{Schema: &s_AWSFluffyCoreService, Version: "2022-07-26"}
+var sED5W = s(&iED5W, nil, &t1, kO, &eED5W)
+var sQZjA = s(&iQZjA, nil, &t2, kO, &eQZjA)
+var sXK9r = s(&iXK9r, nil, &t3, kO, &eXK9r)
+var sCfln = s(&iCfln, nil, &t4, kO, &eCfln)
+var sgT8H = s(&igT8H, nil, &t5, kO, &egT8H)
+var s51ca = s(&i51ca, nil, &t6, kO, &e51ca)
+var sVBzf = s(&iVBzf, nil, &t7, kO, &eVBzf)
+var slvLk = s(&ilvLk, nil, &t8, kO, &elvLk)
+var sbnaL = s(&ibnaL, nil, &t9, kO, &ebnaL)
+var sdSlP = s(&idSlP, nil, &t10, kO, &edSlP)
+var sapzc = s(&iapzc, nil, &t11, kO, &eapzc)
+var snVwe = s(&inVwe, nil, &t12, kO, &enVwe)
+var sA37y = s(&iA37y, nil, &t13, kO, &eA37y)
+var sdzP6 = s(&idzP6, nil, &t14, kO, &edzP6)
+var sOPoH = s(&iOPoH, nil, &t15, kO, &eOPoH)
+var sR5oh = s(&iR5oh, nil, &t16, kO, &eR5oh)
+var sM9Sf = s(&iM9Sf, nil, &t17, kO, &eM9Sf)
+var sF4mw = s(&iF4mw, nil, &t18, kO, &eF4mw)
+var sRNNm = s(&iRNNm, nil, &t19, kO, &eRNNm)
+var sTF9d = s(&iTF9d, nil, &t20, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t21, kO, &edZFM)
+var soWMo = s(&ioWMo, nil, &t22, kO, &eoWMo)
+var sB8Ny = s(&iB8Ny, nil, nil, kV, &eB8Ny)
+var srhKV = s(&irhKV, &mrhKV, &t23, kT, &erhKV)
+var sxSnA = f("Message", &iLdlk, nil, nil, ks, &exSnA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var s0zx9 = s(&i0zx9, &m0zx9, nil, ke, &e0zx9)
+var smLYj = f("AUTO_COMPLETION_UPON_APPROVAL", &pUnit, nil, nil, kT, &emLYj)
+var sLBcq = s(&iLBcq, nil, nil, ks, &eLBcq)
+var sJ4Kz = s(&iJ4Kz, &mJ4Kz, nil, ke, &eJ4Kz)
+var s45wL = f("APPROVER_VERIFICATION_REQUIRED", &pUnit, nil, nil, kT, &e45wL)
+var s4qOi = s(&i4qOi, &m4qOi, nil, kL, &e4qOi)
+var sQM2w = f("member", &iJ4Kz, &mJ4Kz, nil, ke, &eQM2w)
+var sPvEw = s(&iPvEw, &mPvEw, nil, kU, &ePvEw)
+var scoTN = f("MofN", &i7cTX, &m7cTX, nil, kT, &ecoTN)
+var s7ZHs = s(&i7ZHs, &m7ZHs, nil, kU, &e7ZHs)
+var sDXjy = f("MofN", &i7cTX, &m7cTX, nil, kT, &eDXjy)
+var sScDy = s(&iScDy, nil, nil, ks, &eScDy)
+var sCwL6 = s(&iCwL6, nil, nil, ks, &eCwL6)
+var sCW2d = s(&iCW2d, &mCW2d, nil, kT, &eCW2d)
+var s3oKu = f("PrimaryIdentityId", &iNgEp, nil, nil, ks, &e3oKu)
+var sJeMj = f("PrimaryIdentitySourceArn", &iLdlk, nil, nil, ks, &eJeMj)
+var siFKv = s(&iiFKv, &miFKv, nil, kL, &eiFKv)
+var so14t = f("member", &iCW2d, &mCW2d, nil, kT, &eo14t)
+var sVQyX = s(&iVQyX, &mVQyX, nil, ke, &eVQyX)
+var sfmOX = f("ACTIVE", &pUnit, nil, nil, kT, &efmOX)
+var sLypO = f("INACTIVE", &pUnit, nil, nil, kT, &eLypO)
+var sUsQw = f("DELETING", &pUnit, nil, nil, kT, &eUsQw)
+var s1hVG = f("PENDING", &pUnit, nil, nil, kT, &e1hVG)
+var sHkZ3 = s(&iHkZ3, &mHkZ3, nil, ke, &eHkZ3)
+var sf5Oc = f("VALIDATING", &pUnit, nil, nil, kT, &ef5Oc)
+var s2VvO = f("PENDING_ACTIVATION", &pUnit, nil, nil, kT, &e2VvO)
+var s0oV2 = f("FAILED_VALIDATION", &pUnit, nil, nil, kT, &e0oV2)
+var sQjCU = f("FAILED_ACTIVATION", &pUnit, nil, nil, kT, &eQjCU)
+var s0qtG = f("UPDATE_PENDING_APPROVAL", &pUnit, nil, nil, kT, &e0qtG)
+var s6gaD = f("UPDATE_PENDING_ACTIVATION", &pUnit, nil, nil, kT, &e6gaD)
+var sNAMn = f("UPDATE_FAILED_APPROVAL", &pUnit, nil, nil, kT, &eNAMn)
+var svZIi = f("UPDATE_FAILED_ACTIVATION", &pUnit, nil, nil, kT, &evZIi)
+var sSx8h = f("UPDATE_FAILED_VALIDATION", &pUnit, nil, nil, kT, &eSx8h)
+var szX4t = f("DELETE_PENDING_APPROVAL", &pUnit, nil, nil, kT, &ezX4t)
+var s7dvM = f("DELETE_FAILED_APPROVAL", &pUnit, nil, nil, kT, &e7dvM)
+var sRxck = f("DELETE_FAILED_VALIDATION", &pUnit, nil, nil, kT, &eRxck)
+var snTbX = s(&inTbX, &mnTbX, nil, ke, &enTbX)
+var sBWSo = f("VOTED", &pUnit, nil, nil, kT, &eBWSo)
+var soM5h = f("BASELINED", &pUnit, nil, nil, kT, &eoM5h)
+var shKIJ = f("RESPONDED_TO_INVITATION", &pUnit, nil, nil, kT, &ehKIJ)
+var srXRE = s(&irXRE, &mrXRE, &t24, kT, &erXRE)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var saKgY = s(&iaKgY, nil, &t25, ks, &eaKgY)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var swf80 = f("FieldName", &igZil, &mgZil, nil, ke, &ewf80)
+var sjKJU = f("Operator", &iTQcV, &mTQcV, nil, ke, &ejKJU)
+var stTb4 = f("Value", &iLdlk, nil, nil, ks, &etTb4)
+var sgZil = s(&igZil, &mgZil, nil, ke, &egZil)
+var s2dEz = f("ACTION_NAME", &pUnit, nil, nil, kT, &e2dEz)
+var sPgFD = f("APPROVAL_TEAM_NAME", &pUnit, nil, nil, kT, &ePgFD)
+var sLhkI = f("VOTING_TIME", &pUnit, nil, nil, kT, &eLhkI)
+var sHSwz = f("VOTE", &pUnit, nil, nil, kT, &eHSwz)
+var smTNZ = f("SESSION_STATUS", &pUnit, nil, nil, kT, &emTNZ)
+var s9OZJ = f("INITIATION_TIME", &pUnit, nil, nil, kT, &e9OZJ)
+var s0Bz0 = s(&i0Bz0, &m0Bz0, nil, kL, &e0Bz0)
+var sCgzy = f("member", &iq2Rq, &mq2Rq, nil, kT, &eCgzy)
+var smT05 = s(&imT05, &mmT05, nil, kT, &emT05)
+var s5fNe = f("ApproverId", &i6D9j, nil, nil, ks, &e5fNe)
+var s6IO1 = f("ResponseTime", &is2aV, nil, &t26, kt, &e6IO1)
+var sLIrW = f("PrimaryIdentityId", &iNgEp, nil, nil, ks, &eLIrW)
+var sw7OD = f("PrimaryIdentitySourceArn", &iLdlk, nil, nil, ks, &ew7OD)
+var s9Wkb = f("PrimaryIdentityStatus", &iR4JW, &mR4JW, nil, ke, &e9Wkb)
+var s8pkF = f("LastActivity", &inTbX, &mnTbX, nil, ke, &e8pkF)
+var sml0u = f("LastActivityTime", &is2aV, nil, &t26, kt, &eml0u)
+var sjLmZ = f("PendingBaselineSessionArn", &iMAhf, nil, nil, ks, &ejLmZ)
+var sEBMJ = f("MfaMethods", &iJ3yi, &mJ3yi, nil, kL, &eEBMJ)
+var sgRob = s(&igRob, &mgRob, nil, kL, &egRob)
+var s6JYH = f("member", &imT05, &mmT05, nil, kT, &e6JYH)
+var s2I8F = s(&i2I8F, &m2I8F, nil, kT, &e2I8F)
+var s2KpB = f("ApproverId", &i6D9j, nil, nil, ks, &e2KpB)
+var sD26M = f("IdentitySourceArn", &iLdlk, nil, nil, ks, &eD26M)
+var spRXT = f("IdentityId", &iNgEp, nil, nil, ks, &epRXT)
+var sw3aK = f("Response", &iRd45, &mRd45, nil, ke, &ew3aK)
+var syr1J = f("ResponseTime", &is2aV, nil, &t26, kt, &eyr1J)
+var sogKt = s(&iogKt, &mogKt, nil, kL, &eogKt)
+var suKly = f("member", &i2I8F, &m2I8F, nil, kT, &euKly)
+var s1Itb = s(&i1Itb, &m1Itb, nil, kT, &e1Itb)
+var sgg1g = f("InstanceArn", &iuCAn, nil, nil, ks, &egg1g)
+var saye3 = f("Region", &iLdlk, nil, nil, ks, &eaye3)
+var sfGRC = s(&ifGRC, &mfGRC, nil, kT, &efGRC)
+var s4wZv = f("InstanceArn", &iLdlk, nil, nil, ks, &e4wZv)
+var soTCs = f("ApprovalPortalUrl", &iLdlk, nil, nil, ks, &eoTCs)
+var s4ltF = f("Region", &iLdlk, nil, nil, ks, &e4ltF)
+var sZyZE = s(&iZyZE, &mZyZE, nil, kT, &eZyZE)
+var sUzGn = f("InstanceArn", &iLdlk, nil, nil, ks, &eUzGn)
+var scYq6 = f("ApprovalPortalUrl", &iLdlk, nil, nil, ks, &ecYq6)
+var sU2YY = f("Region", &iLdlk, nil, nil, ks, &eU2YY)
+var suCAn = s(&iuCAn, nil, nil, ks, &euCAn)
+var sNgEp = s(&iNgEp, nil, nil, ks, &eNgEp)
+var s8CNo = s(&i8CNo, &m8CNo, nil, kT, &e8CNo)
+var sCzou = f("IdentitySourceType", &iWGzF, &mWGzF, nil, ke, &eCzou)
+var sZKH0 = f("IdentitySourceParameters", &iBVwd, &mBVwd, nil, kU, &eZKH0)
+var sJ1uf = f("IdentitySourceArn", &iLdlk, nil, nil, ks, &eJ1uf)
+var scSxO = f("CreationTime", &is2aV, nil, &t26, kt, &ecSxO)
+var scnj4 = f("Status", &iZaKN, &mZaKN, nil, ke, &ecnj4)
+var sXswr = f("StatusCode", &i0mPG, &m0mPG, nil, ke, &eXswr)
+var sU52W = f("StatusMessage", &iLdlk, nil, nil, ks, &eU52W)
+var sT6q2 = s(&iT6q2, &mT6q2, nil, kT, &eT6q2)
+var sJROv = f("IamIdentityCenter", &i1Itb, &m1Itb, nil, kT, &eJROv)
+var spLbx = s(&ipLbx, &mpLbx, nil, kU, &epLbx)
+var sNOdA = f("IamIdentityCenter", &ifGRC, &mfGRC, nil, kT, &eNOdA)
+var sBVwd = s(&iBVwd, &mBVwd, nil, kU, &eBVwd)
+var s0shu = f("IamIdentityCenter", &iZyZE, &mZyZE, nil, kT, &e0shu)
+var s2lUG = s(&i2lUG, &m2lUG, nil, kL, &e2lUG)
+var snfpX = f("member", &i8CNo, &m8CNo, nil, kT, &enfpX)
+var sZaKN = s(&iZaKN, &mZaKN, nil, ke, &eZaKN)
+var sNhs6 = f("CREATING", &pUnit, nil, nil, kT, &eNhs6)
+var snyjl = f("ACTIVE", &pUnit, nil, nil, kT, &enyjl)
+var sf1cL = f("DELETING", &pUnit, nil, nil, kT, &ef1cL)
+var saZWg = f("ERROR", &pUnit, nil, nil, kT, &eaZWg)
+var s0mPG = s(&i0mPG, &m0mPG, nil, ke, &e0mPG)
+var sheiS = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &eheiS)
+var s4nvO = f("DELETION_FAILED", &pUnit, nil, nil, kT, &e4nvO)
+var sN15K = f("IDC_INSTANCE_NOT_FOUND", &pUnit, nil, nil, kT, &eN15K)
+var s4iJ9 = f("IDC_INSTANCE_NOT_VALID", &pUnit, nil, nil, kT, &e4iJ9)
+var sWGzF = s(&iWGzF, &mWGzF, nil, ke, &eWGzF)
+var sDMLP = f("IAM_IDENTITY_CENTER", &pUnit, nil, nil, kT, &eDMLP)
+var sR4JW = s(&iR4JW, &mR4JW, nil, ke, &eR4JW)
+var s88vf = f("PENDING", &pUnit, nil, nil, kT, &e88vf)
+var sCM5b = f("ACCEPTED", &pUnit, nil, nil, kT, &eCM5b)
+var seBOa = f("REJECTED", &pUnit, nil, nil, kT, &eeBOa)
+var sjbfO = f("INVALID", &pUnit, nil, nil, kT, &ejbfO)
+var sw1MU = s(&iw1MU, &mw1MU, &t27, kT, &ew1MU)
+var svx6u = f("Message", &iLdlk, nil, nil, ks, &evx6u)
+var sYGNY = s(&iYGNY, &mYGNY, &t28, kT, &eYGNY)
+var slPnG = f("Message", &iLdlk, nil, nil, ks, &elPnG)
+var ss2aV = s(&is2aV, nil, &t29, kt, &es2aV)
+var s7XCr = s(&i7XCr, &m7XCr, nil, kT, &e7XCr)
+var s0fMI = f("CreationTime", &is2aV, nil, &t26, kt, &e0fMI)
+var s6op3 = f("ApprovalStrategy", &i7ZHs, &m7ZHs, nil, kU, &e6op3)
+var sJw5j = f("NumberOfApprovers", &pInteger, nil, nil, ki, &eJw5j)
+var sZb4y = f("Arn", &iScDy, nil, nil, ks, &eZb4y)
+var sk71R = f("Name", &iCwL6, nil, nil, ks, &ek71R)
+var sHqCO = f("Description", &iaKgY, nil, &t30, ks, &eHqCO)
+var slCwq = f("Status", &iVQyX, &mVQyX, nil, ke, &elCwq)
+var sYIdr = f("StatusCode", &iHkZ3, &mHkZ3, nil, ke, &eYIdr)
+var sTWB1 = f("StatusMessage", &iJJJN, nil, nil, ks, &eTWB1)
+var st31O = s(&it31O, &mt31O, nil, kL, &et31O)
+var sW6oc = f("member", &i7XCr, &m7XCr, nil, kT, &eW6oc)
+var sH42O = s(&iH42O, &mH42O, nil, kL, &eH42O)
+var sTDpN = f("member", &i4WRB, &m4WRB, nil, kT, &eTDpN)
+var s4WRB = s(&i4WRB, &m4WRB, nil, kT, &e4WRB)
+var sWMWD = f("PolicyArn", &iLdlk, nil, nil, ks, &eWMWD)
+var s0ckM = f("PolicyType", &iKfar, &mKfar, nil, ke, &e0ckM)
+var s2net = f("PolicyName", &iLdlk, nil, nil, ks, &e2net)
+var sQ88J = s(&iQ88J, &mQ88J, nil, kT, &eQ88J)
+var sKH1U = f("SessionArn", &iMAhf, nil, nil, ks, &eKH1U)
+var sDPut = f("ApprovalTeamName", &iCwL6, nil, nil, ks, &eDPut)
+var swvwv = f("ApprovalTeamArn", &iScDy, nil, nil, ks, &ewvwv)
+var sozci = f("InitiationTime", &is2aV, nil, &t26, kt, &eozci)
+var s54UD = f("ExpirationTime", &is2aV, nil, &t26, kt, &e54UD)
+var si8KU = f("CompletionTime", &is2aV, nil, &t26, kt, &ei8KU)
+var s5yuv = f("Description", &iaKgY, nil, &t30, ks, &e5yuv)
+var sf9mp = f("ActionName", &iLBcq, nil, nil, ks, &ef9mp)
+var sjYXZ = f("ProtectedResourceArn", &iLdlk, nil, nil, ks, &ejYXZ)
+var sG7mI = f("RequesterServicePrincipal", &iIfy4, nil, nil, ks, &eG7mI)
+var szPtu = f("RequesterPrincipalArn", &iLdlk, nil, nil, ks, &ezPtu)
+var sIoPi = f("RequesterRegion", &isvEb, nil, nil, ks, &eIoPi)
+var sJ7Az = f("RequesterAccountId", &iB6R6, nil, nil, ks, &eJ7Az)
+var sOswV = f("Status", &i9xxh, &m9xxh, nil, ke, &eOswV)
+var sbdSR = f("StatusCode", &ihCM6, &mhCM6, nil, ke, &ebdSR)
+var sqQaw = f("StatusMessage", &iJJJN, nil, nil, ks, &eqQaw)
+var soPh8 = f("ActionCompletionStrategy", &i0zx9, &m0zx9, nil, ke, &eoPh8)
+var scVib = f("AdditionalSecurityRequirements", &i4qOi, &m4qOi, nil, kL, &ecVib)
+var sp7lq = s(&ip7lq, &mp7lq, nil, kL, &ep7lq)
+var sB9zN = f("member", &iQ88J, &mQ88J, nil, kT, &eB9zN)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sKDWR = s(&iKDWR, &mKDWR, nil, kT, &eKDWR)
+var spkEK = f("Type", &iRu04, &mRu04, nil, ke, &epkEK)
+var sHi5F = f("SyncStatus", &id9P6, &md9P6, nil, ke, &eHi5F)
+var sJ3yi = s(&iJ3yi, &mJ3yi, nil, kL, &eJ3yi)
+var siC8e = f("member", &iKDWR, &mKDWR, nil, kT, &eiC8e)
+var sd9P6 = s(&id9P6, &md9P6, nil, ke, &ed9P6)
+var soRrV = f("IN_SYNC", &pUnit, nil, nil, kT, &eoRrV)
+var smwYh = f("OUT_OF_SYNC", &pUnit, nil, nil, kT, &emwYh)
+var sRu04 = s(&iRu04, &mRu04, nil, ke, &eRu04)
+var sQVT6 = f("EMAIL_OTP", &pUnit, nil, nil, kT, &eQVT6)
+var s7cTX = s(&i7cTX, &m7cTX, nil, kT, &e7cTX)
+var smRnP = f("MinApprovalsRequired", &pInteger, nil, nil, ki, &emRnP)
+var sTQcV = s(&iTQcV, &mTQcV, nil, ke, &eTQcV)
+var sZ5kM = f("EQUALS", &pUnit, nil, nil, kT, &eZ5kM)
+var sZOQk = f("NOT_EQUALS", &pUnit, nil, nil, kT, &eZOQk)
+var sXGy6 = f("GREATER_THAN", &pUnit, nil, nil, kT, &eXGy6)
+var s4wKz = f("LESS_THAN", &pUnit, nil, nil, kT, &e4wKz)
+var sR9JR = f("GREATER_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eR9JR)
+var sjm2U = f("LESS_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &ejm2U)
+var siLB9 = f("CONTAINS", &pUnit, nil, nil, kT, &eiLB9)
+var srKXN = f("DOES_NOT_CONTAIN", &pUnit, nil, nil, kT, &erKXN)
+var sxtWX = f("BETWEEN", &pUnit, nil, nil, kT, &extWX)
+var s6D9j = s(&i6D9j, nil, nil, ks, &e6D9j)
+var s699b = s(&i699b, &m699b, nil, kT, &e699b)
+var sG0Xc = f("VersionId", &iLdlk, nil, nil, ks, &eG0Xc)
+var smWH3 = f("Description", &iLdlk, nil, nil, ks, &emWH3)
+var s6Ctl = f("ApprovalStrategy", &i7ZHs, &m7ZHs, nil, kU, &e6Ctl)
+var sEhxh = f("NumberOfApprovers", &pInteger, nil, nil, ki, &eEhxh)
+var siMNB = f("Status", &iVQyX, &mVQyX, nil, ke, &eiMNB)
+var sWeFx = f("StatusCode", &iHkZ3, &mHkZ3, nil, ke, &eWeFx)
+var svaMs = f("StatusMessage", &iJJJN, nil, nil, ks, &evaMs)
+var slK8V = f("Approvers", &igRob, &mgRob, nil, kL, &elK8V)
+var s9vzW = f("UpdateInitiationTime", &is2aV, nil, &t26, kt, &e9vzW)
+var sL2I3 = s(&iL2I3, &mL2I3, nil, kL, &eL2I3)
+var stFmQ = f("member", &iUcoS, &mUcoS, nil, kT, &etFmQ)
+var sS40g = s(&iS40g, &mS40g, nil, kL, &eS40g)
+var sc0Tq = f("member", &iYgwU, &mYgwU, nil, kT, &ec0Tq)
+var sUcoS = s(&iUcoS, &mUcoS, nil, kT, &eUcoS)
+var sphvp = f("Arn", &iA5xQ, nil, nil, ks, &ephvp)
+var sZ20x = f("DefaultVersion", &i2mIo, nil, nil, ki, &eZ20x)
+var sNq81 = f("PolicyType", &iKfar, &mKfar, nil, ke, &eNq81)
+var sQC9r = f("Name", &i6xO3, nil, nil, ks, &eQC9r)
+var sYAeA = s(&iYAeA, nil, &t25, ks, &eYAeA)
+var s6xO3 = s(&i6xO3, nil, nil, ks, &e6xO3)
+var sYgwU = s(&iYgwU, &mYgwU, nil, kT, &eYgwU)
+var sHbbL = f("PolicyArn", &iImFE, nil, nil, ks, &eHbbL)
+var slRUw = s(&ilRUw, &mlRUw, nil, ke, &elRUw)
+var sc64l = f("ATTACHABLE", &pUnit, nil, nil, kT, &ec64l)
+var s0Zad = f("DEPRECATED", &pUnit, nil, nil, kT, &e0Zad)
+var sKfar = s(&iKfar, &mKfar, nil, ke, &eKfar)
+var s4AtZ = f("AWS_MANAGED", &pUnit, nil, nil, kT, &e4AtZ)
+var swO0S = f("AWS_RAM", &pUnit, nil, nil, kT, &ewO0S)
+var sSjlh = s(&iSjlh, &mSjlh, nil, kT, &eSjlh)
+var svd8u = f("Arn", &iImFE, nil, nil, ks, &evd8u)
+var sKFUg = f("PolicyArn", &iA5xQ, nil, nil, ks, &eKFUg)
+var sFUPC = f("VersionId", &i2mIo, nil, nil, ki, &eFUPC)
+var sJLZp = f("PolicyType", &iKfar, &mKfar, nil, ke, &eJLZp)
+var s73Jr = f("IsDefault", &pBoolean, nil, nil, kz, &e73Jr)
+var sB0cl = f("Name", &i6xO3, nil, nil, ks, &eB0cl)
+var s1iCS = f("Status", &ilRUw, &mlRUw, nil, ke, &e1iCS)
+var snS0h = f("CreationTime", &is2aV, nil, &t26, kt, &enS0h)
+var sAvQ8 = f("LastUpdatedTime", &is2aV, nil, &t26, kt, &eAvQ8)
+var szAgk = f("Document", &iYAeA, nil, &t30, ks, &ezAgk)
+var s2mIo = s(&i2mIo, nil, nil, ki, &e2mIo)
+var syRH4 = s(&iyRH4, &myRH4, nil, kL, &eyRH4)
+var sRQOM = f("member", &i5bor, &m5bor, nil, kT, &eRQOM)
+var s5bor = s(&i5bor, &m5bor, nil, kT, &e5bor)
+var syCrh = f("Arn", &iImFE, nil, nil, ks, &eyCrh)
+var sF1Cq = f("PolicyArn", &iA5xQ, nil, nil, ks, &eF1Cq)
+var sjDRx = f("VersionId", &i2mIo, nil, nil, ki, &ejDRx)
+var sdAjH = f("PolicyType", &iKfar, &mKfar, nil, ke, &edAjH)
+var s1FxU = f("IsDefault", &pBoolean, nil, nil, kz, &e1FxU)
+var sZJdH = f("Name", &i6xO3, nil, nil, ks, &eZJdH)
+var sGIJN = f("Status", &ilRUw, &mlRUw, nil, ke, &eGIJN)
+var sbAta = f("CreationTime", &is2aV, nil, &t26, kt, &ebAta)
+var sCRbF = f("LastUpdatedTime", &is2aV, nil, &t26, kt, &eCRbF)
+var sImFE = s(&iImFE, nil, nil, ks, &eImFE)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var sop70 = s(&iop70, nil, &t25, ks, &eop70)
+var svunP = s(&ivunP, &mvunP, &t31, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var sIfy4 = s(&iIfy4, nil, nil, ks, &eIfy4)
+var s0a0b = s(&i0a0b, &m0a0b, &t32, kT, &e0a0b)
+var sCqnO = f("Message", &iLdlk, nil, nil, ks, &eCqnO)
+var sMAhf = s(&iMAhf, nil, nil, ks, &eMAhf)
+var sTjJj = s(&iTjJj, &mTjJj, nil, ke, &eTjJj)
+var sEJC2 = f("EXECUTED", &pUnit, nil, nil, kT, &eEJC2)
+var sqz7l = f("FAILED", &pUnit, nil, nil, kT, &eqz7l)
+var sUYdL = f("PENDING", &pUnit, nil, nil, kT, &eUYdL)
+var sFlID = s(&iFlID, nil, &t25, ks, &eFlID)
+var sWbe1 = s(&iWbe1, &mWbe1, &t25, kM, &eWbe1)
+var sxnWu = f("key", &iFlID, nil, &t30, ks, &exnWu)
+var sndIq = f("value", &iZxfw, nil, &t30, ks, &endIq)
+var sRd45 = s(&iRd45, &mRd45, nil, ke, &eRd45)
+var sUvG7 = f("APPROVED", &pUnit, nil, nil, kT, &eUvG7)
+var sZ6cL = f("REJECTED", &pUnit, nil, nil, kT, &eZ6cL)
+var sCAub = f("NO_RESPONSE", &pUnit, nil, nil, kT, &eCAub)
+var s9xxh = s(&i9xxh, &m9xxh, nil, ke, &e9xxh)
+var srkpR = f("PENDING", &pUnit, nil, nil, kT, &erkpR)
+var sInbM = f("CANCELLED", &pUnit, nil, nil, kT, &eInbM)
+var sgujh = f("APPROVED", &pUnit, nil, nil, kT, &egujh)
+var sZwnh = f("FAILED", &pUnit, nil, nil, kT, &eZwnh)
+var sQjUs = f("CREATING", &pUnit, nil, nil, kT, &eQjUs)
+var shCM6 = s(&ihCM6, &mhCM6, nil, ke, &ehCM6)
+var sL0AS = f("REJECTED", &pUnit, nil, nil, kT, &eL0AS)
+var sut3P = f("EXPIRED", &pUnit, nil, nil, kT, &eut3P)
+var sqnLF = f("CONFIGURATION_CHANGED", &pUnit, nil, nil, kT, &eqnLF)
+var sfCaS = f("ALL_APPROVERS_IN_SESSION", &pUnit, nil, nil, kT, &efCaS)
+var sZxfw = s(&iZxfw, nil, &t25, ks, &eZxfw)
+var s1RmM = s(&i1RmM, &m1RmM, nil, kL, &e1RmM)
+var srvYK = f("member", &i6D9j, nil, nil, ks, &ervYK)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var snU9A = s(&inU9A, nil, &t25, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, &t25, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, &t30, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, &t25, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, &t30, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, &t30, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, &t25, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t33, kT, &eOkKV)
+var smGb8 = f("Message", &iLdlk, nil, nil, ks, &emGb8)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var sMPOC = s(&iMPOC, &mMPOC, &t28, kT, &eMPOC)
+var s6tpU = f("Message", &iLdlk, nil, nil, ks, &e6tpU)
+var s2GQJ = f("ResourceName", &iLdlk, nil, nil, ks, &e2GQJ)
+var sA5xQ = s(&iA5xQ, nil, nil, ks, &eA5xQ)
+var s0znI = s(&i0znI, &m0znI, nil, ke, &e0znI)
+var s7pA4 = f("SYNCHRONIZE_MFA_DEVICES", &pUnit, nil, nil, kT, &e7pA4)
+var sjOFa = s(&ijOFa, &mjOFa, nil, kL, &ejOFa)
+var sqQrb = f("member", &i0znI, &m0znI, nil, ke, &eqQrb)
+var sOfYK = s(&iOfYK, &mOfYK, &t28, kT, &eOfYK)
+var sd9Ix = f("Message", &iLdlk, nil, nil, ks, &ed9Ix)
+var s85mA = s(&i85mA, &m85mA, nil, kT, &e85mA)
+var snpge = f("SessionArn", &iMAhf, nil, &t34, ks, &enpge)
+var s4AYT = s(&i4AYT, nil, nil, kT, &e4AYT)
+var s1Tfe = s(&i1Tfe, &m1Tfe, nil, kT, &e1Tfe)
+var swkQM = f("ClientToken", &iu3R1, nil, nil, ks, &ewkQM)
+var sM9xV = f("ApprovalStrategy", &iPvEw, &mPvEw, nil, kU, &eM9xV)
+var sSG2E = f("Approvers", &iiFKv, &miFKv, nil, kL, &eSG2E)
+var sT6F4 = f("Description", &iaKgY, nil, &t30, ks, &eT6F4)
+var savSY = f("Policies", &iS40g, &mS40g, nil, kL, &eavSY)
+var sySJA = f("Name", &iCwL6, nil, nil, ks, &eySJA)
+var s3tId = f("Tags", &ioKcR, &moKcR, &t30, kM, &e3tId)
+var sE7JA = s(&iE7JA, &mE7JA, nil, kT, &eE7JA)
+var sAje4 = f("CreationTime", &is2aV, nil, &t26, kt, &eAje4)
+var s3B4M = f("Arn", &iScDy, nil, nil, ks, &e3B4M)
+var s16Du = f("Name", &iLdlk, nil, nil, ks, &e16Du)
+var sZUKa = f("VersionId", &iLdlk, nil, nil, ks, &eZUKa)
+var sO1rA = s(&iO1rA, &mO1rA, nil, kT, &eO1rA)
+var swZ8j = f("IdentitySourceParameters", &iT6q2, &mT6q2, nil, kT, &ewZ8j)
+var sFbI2 = f("ClientToken", &iu3R1, nil, nil, ks, &eFbI2)
+var sKwTq = f("Tags", &ioKcR, &moKcR, &t30, kM, &eKwTq)
+var saARp = s(&iaARp, &maARp, nil, kT, &eaARp)
+var sQXD4 = f("IdentitySourceType", &iWGzF, &mWGzF, nil, ke, &eQXD4)
+var snpj3 = f("IdentitySourceArn", &iLdlk, nil, nil, ks, &enpj3)
+var sgVie = f("CreationTime", &is2aV, nil, &t26, kt, &egVie)
+var sh2EI = s(&ih2EI, &mh2EI, nil, kT, &eh2EI)
+var sPQ5E = f("IdentitySourceArn", &iLdlk, nil, &t34, ks, &ePQ5E)
+var sN6Tt = s(&iN6Tt, &mN6Tt, nil, kT, &eN6Tt)
+var sIRzu = f("Arn", &iScDy, nil, &t34, ks, &eIRzu)
+var sSrVg = f("VersionId", &iLdlk, nil, &t34, ks, &eSrVg)
+var s5rUm = s(&i5rUm, nil, nil, kT, &e5rUm)
+var sPD29 = s(&iPD29, &mPD29, nil, kT, &ePD29)
+var sPn5w = f("Arn", &iScDy, nil, &t34, ks, &ePn5w)
+var sLoB3 = s(&iLoB3, &mLoB3, nil, kT, &eLoB3)
+var s8u7S = f("CreationTime", &is2aV, nil, &t26, kt, &e8u7S)
+var s0uG8 = f("ApprovalStrategy", &i7ZHs, &m7ZHs, nil, kU, &e0uG8)
+var sRhw3 = f("NumberOfApprovers", &pInteger, nil, nil, ki, &eRhw3)
+var sl3Vl = f("Approvers", &igRob, &mgRob, nil, kL, &el3Vl)
+var s3dzp = f("Arn", &iLdlk, nil, nil, ks, &e3dzp)
+var sOR88 = f("Description", &iaKgY, nil, &t30, ks, &eOR88)
+var syt0m = f("Name", &iLdlk, nil, nil, ks, &eyt0m)
+var siWTO = f("Status", &iVQyX, &mVQyX, nil, ke, &eiWTO)
+var s1gR5 = f("StatusCode", &iHkZ3, &mHkZ3, nil, ke, &e1gR5)
+var sHakj = f("StatusMessage", &iJJJN, nil, nil, ks, &eHakj)
+var sv1GL = f("UpdateSessionArn", &iLdlk, nil, nil, ks, &ev1GL)
+var sziwE = f("VersionId", &iLdlk, nil, nil, ks, &eziwE)
+var sQDUj = f("Policies", &iS40g, &mS40g, nil, kL, &eQDUj)
+var siNsC = f("LastUpdateTime", &is2aV, nil, &t26, kt, &eiNsC)
+var sNtMI = f("PendingUpdate", &i699b, &m699b, nil, kT, &eNtMI)
+var sjH8Q = s(&ijH8Q, &mjH8Q, nil, kT, &ejH8Q)
+var sscnp = f("IdentitySourceArn", &iLdlk, nil, &t34, ks, &escnp)
+var sgfJp = s(&igfJp, &mgfJp, nil, kT, &egfJp)
+var sFMVN = f("IdentitySourceType", &iWGzF, &mWGzF, nil, ke, &eFMVN)
+var sJZkW = f("IdentitySourceParameters", &ipLbx, &mpLbx, nil, kU, &eJZkW)
+var sIEpe = f("IdentitySourceArn", &iLdlk, nil, nil, ks, &eIEpe)
+var s9oJD = f("CreationTime", &is2aV, nil, &t26, kt, &e9oJD)
+var sYXN2 = f("Status", &iZaKN, &mZaKN, nil, ke, &eYXN2)
+var sIcP3 = f("StatusCode", &i0mPG, &m0mPG, nil, ke, &eIcP3)
+var sScng = f("StatusMessage", &iLdlk, nil, nil, ks, &eScng)
+var suZlQ = s(&iuZlQ, &muZlQ, nil, kT, &euZlQ)
+var s4fI5 = f("PolicyVersionArn", &iImFE, nil, &t34, ks, &e4fI5)
+var sYsdN = s(&iYsdN, &mYsdN, nil, kT, &eYsdN)
+var sGHJQ = f("PolicyVersion", &iSjlh, &mSjlh, nil, kT, &eGHJQ)
+var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
+var sscNp = f("ResourceArn", &iLdlk, nil, nil, ks, &escNp)
+var smAOy = f("PolicyName", &iLdlk, nil, nil, ks, &emAOy)
+var sSqkd = f("PolicyType", &iKfar, &mKfar, nil, ke, &eSqkd)
+var sPhhM = s(&iPhhM, &mPhhM, nil, kT, &ePhhM)
+var sqa0C = f("ResourceArn", &iLdlk, nil, nil, ks, &eqa0C)
+var sOQe9 = f("PolicyType", &iKfar, &mKfar, nil, ke, &eOQe9)
+var s7ALo = f("PolicyVersionArn", &iLdlk, nil, nil, ks, &e7ALo)
+var sp73U = f("PolicyName", &i6xO3, nil, nil, ks, &ep73U)
+var sc3ix = f("PolicyDocument", &iYAeA, nil, &t30, ks, &ec3ix)
+var sNEXQ = s(&iNEXQ, &mNEXQ, nil, kT, &eNEXQ)
+var sENTA = f("SessionArn", &iMAhf, nil, &t34, ks, &eENTA)
+var s1wt8 = s(&i1wt8, &m1wt8, nil, kT, &e1wt8)
+var sjgOv = f("SessionArn", &iMAhf, nil, nil, ks, &ejgOv)
+var syg36 = f("ApprovalTeamArn", &iScDy, nil, nil, ks, &eyg36)
+var sM9w0 = f("ApprovalTeamName", &iCwL6, nil, nil, ks, &eM9w0)
+var sMvwN = f("ProtectedResourceArn", &iLdlk, nil, nil, ks, &eMvwN)
+var sgkwJ = f("ApprovalStrategy", &i7ZHs, &m7ZHs, nil, kU, &egkwJ)
+var scFUG = f("NumberOfApprovers", &pInteger, nil, nil, ki, &ecFUG)
+var s0Yji = f("InitiationTime", &is2aV, nil, &t26, kt, &e0Yji)
+var sPekw = f("ExpirationTime", &is2aV, nil, &t26, kt, &ePekw)
+var sqsCI = f("CompletionTime", &is2aV, nil, &t26, kt, &eqsCI)
+var smiXZ = f("Description", &iaKgY, nil, &t30, ks, &emiXZ)
+var sMtpP = f("Metadata", &iWbe1, &mWbe1, &t30, kM, &eMtpP)
+var s4Y2r = f("Status", &i9xxh, &m9xxh, nil, ke, &e4Y2r)
+var sOyl7 = f("StatusCode", &ihCM6, &mhCM6, nil, ke, &eOyl7)
+var sPNVN = f("StatusMessage", &iJJJN, nil, nil, ks, &ePNVN)
+var sQrZr = f("ExecutionStatus", &iTjJj, &mTjJj, nil, ke, &eQrZr)
+var sUIeo = f("ActionName", &iLBcq, nil, nil, ks, &eUIeo)
+var sJBc8 = f("RequesterServicePrincipal", &iIfy4, nil, nil, ks, &eJBc8)
+var sFDTo = f("RequesterPrincipalArn", &iLdlk, nil, nil, ks, &eFDTo)
+var sK2Z6 = f("RequesterAccountId", &iB6R6, nil, nil, ks, &eK2Z6)
+var sGzFn = f("RequesterRegion", &isvEb, nil, nil, ks, &eGzFn)
+var sSZT3 = f("RequesterComment", &iop70, nil, &t30, ks, &eSZT3)
+var sqvgu = f("ActionCompletionStrategy", &i0zx9, &m0zx9, nil, ke, &eqvgu)
+var sLufP = f("ApproverResponses", &iogKt, &mogKt, nil, kL, &eLufP)
+var se6CG = f("AdditionalSecurityRequirements", &i4qOi, &m4qOi, nil, kL, &ee6CG)
+var skp1t = s(&ikp1t, &mkp1t, nil, kT, &ekp1t)
+var sC58X = f("MaxResults", &iXYwW, nil, &t35, ki, &eC58X)
+var sGDKg = f("NextToken", &iu3R1, nil, &t36, ks, &eGDKg)
+var sYyXe = s(&iYyXe, &mYyXe, nil, kT, &eYyXe)
+var sxqmo = f("NextToken", &iu3R1, nil, nil, ks, &exqmo)
+var s1jo9 = f("ApprovalTeams", &it31O, &mt31O, nil, kL, &e1jo9)
+var si5oD = s(&ii5oD, &mi5oD, nil, kT, &ei5oD)
+var skM04 = f("MaxResults", &iXYwW, nil, &t35, ki, &ekM04)
+var sSGyU = f("NextToken", &iu3R1, nil, &t36, ks, &eSGyU)
+var slAhs = s(&ilAhs, &mlAhs, nil, kT, &elAhs)
+var shsOu = f("NextToken", &iu3R1, nil, nil, ks, &ehsOu)
+var sBhSu = f("IdentitySources", &i2lUG, &m2lUG, nil, kL, &eBhSu)
+var s233X = s(&i233X, &m233X, nil, kT, &e233X)
+var srgXB = f("MaxResults", &iXYwW, nil, &t35, ki, &ergXB)
+var st1I9 = f("NextToken", &iu3R1, nil, &t36, ks, &et1I9)
+var sQmkH = s(&iQmkH, &mQmkH, nil, kT, &eQmkH)
+var sgMZc = f("NextToken", &iu3R1, nil, nil, ks, &egMZc)
+var sqbFJ = f("Policies", &iL2I3, &mL2I3, nil, kL, &eqbFJ)
+var smqVe = s(&imqVe, &mmqVe, nil, kT, &emqVe)
+var sKm2B = f("MaxResults", &iXYwW, nil, &t35, ki, &eKm2B)
+var sS3CN = f("NextToken", &iu3R1, nil, &t36, ks, &eS3CN)
+var sWe0e = f("PolicyArn", &iA5xQ, nil, &t34, ks, &eWe0e)
+var srBne = s(&irBne, &mrBne, nil, kT, &erBne)
+var sTr16 = f("NextToken", &iu3R1, nil, nil, ks, &eTr16)
+var sUHlj = f("PolicyVersions", &iyRH4, &myRH4, nil, kL, &eUHlj)
+var sl2Eh = s(&il2Eh, &ml2Eh, nil, kT, &el2Eh)
+var s5pKW = f("ResourceArn", &iLdlk, nil, &t34, ks, &e5pKW)
+var sj4Om = f("MaxResults", &iXYwW, nil, &t35, ki, &ej4Om)
+var sh4lh = f("NextToken", &iu3R1, nil, &t36, ks, &eh4lh)
+var sU67G = s(&iU67G, &mU67G, nil, kT, &eU67G)
+var svtd6 = f("NextToken", &iu3R1, nil, nil, ks, &evtd6)
+var sI0Ao = f("ResourcePolicies", &iH42O, &mH42O, nil, kL, &eI0Ao)
+var sKRoi = s(&iKRoi, &mKRoi, nil, kT, &eKRoi)
+var s0Msr = f("ApprovalTeamArn", &iScDy, nil, &t34, ks, &e0Msr)
+var swhvw = f("MaxResults", &iXYwW, nil, nil, ki, &ewhvw)
+var s2Rch = f("NextToken", &iu3R1, nil, nil, ks, &e2Rch)
+var seC0x = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &eeC0x)
+var sB541 = s(&iB541, &mB541, nil, kT, &eB541)
+var sXU8c = f("NextToken", &iu3R1, nil, nil, ks, &eXU8c)
+var sZpbW = f("Sessions", &ip7lq, &mp7lq, nil, kL, &eZpbW)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iLdlk, nil, &t34, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ioKcR, &moKcR, &t30, kM, &eXaSM)
+var sl58v = s(&il58v, &ml58v, nil, kT, &el58v)
+var sqd7J = f("PendingWindowDays", &pInteger, nil, nil, ki, &eqd7J)
+var s3CTJ = f("Arn", &iScDy, nil, &t34, ks, &e3CTJ)
+var siOwi = s(&iiOwi, &miOwi, nil, kT, &eiOwi)
+var sDZoE = f("DeletionCompletionTime", &is2aV, nil, &t26, kt, &eDZoE)
+var szc4G = f("DeletionStartTime", &is2aV, nil, &t26, kt, &ezc4G)
+var sdpw1 = s(&idpw1, &mdpw1, nil, kT, &edpw1)
+var svZrn = f("Arn", &iScDy, nil, &t34, ks, &evZrn)
+var sUMt1 = f("ApproverIds", &i1RmM, &m1RmM, nil, kL, &eUMt1)
+var s1x7E = s(&i1x7E, &m1x7E, nil, kT, &e1x7E)
+var s5X05 = f("BaselineSessionArn", &iMAhf, nil, nil, ks, &e5X05)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iLdlk, nil, &t34, ks, &eRXzc)
+var seLaW = f("Tags", &ioKcR, &moKcR, &t30, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iLdlk, nil, &t34, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t30, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s0kvA = s(&i0kvA, &m0kvA, nil, kT, &e0kvA)
+var sOOFJ = f("ApprovalStrategy", &iPvEw, &mPvEw, nil, kU, &eOOFJ)
+var sUvpA = f("Approvers", &iiFKv, &miFKv, nil, kL, &eUvpA)
+var sBD70 = f("Description", &iaKgY, nil, &t30, ks, &eBD70)
+var s1hZq = f("Arn", &iScDy, nil, &t34, ks, &e1hZq)
+var sXMRo = f("UpdateActions", &ijOFa, &mjOFa, nil, kL, &eXMRo)
+var slJIe = s(&ilJIe, &mlJIe, nil, kT, &elJIe)
+var sKpkb = f("VersionId", &iLdlk, nil, nil, ks, &eKpkb)
+
+var CancelSession = &sED5W
+
+var CreateApprovalTeam = &sQZjA
+
+var CreateIdentitySource = &sXK9r
+
+var DeleteIdentitySource = &sCfln
+
+var DeleteInactiveApprovalTeamVersion = &sgT8H
+
+var GetApprovalTeam = &s51ca
+
+var GetIdentitySource = &sVBzf
+
+var GetPolicyVersion = &slvLk
+
+var GetResourcePolicy = &sbnaL
+
+var GetSession = &sdSlP
+
+var ListApprovalTeams = &sapzc
+
+var ListIdentitySources = &snVwe
+
+var ListPolicies = &sA37y
+
+var ListPolicyVersions = &sdzP6
+
+var ListResourcePolicies = &sOPoH
+
+var ListSessions = &sR5oh
+
+var ListTagsForResource = &sM9Sf
+
+var StartActiveApprovalTeamDeletion = &sF4mw
+
+var StartApprovalTeamBaseline = &sRNNm
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateApprovalTeam = &soWMo
+
+var _AWSFluffyCoreService = &sB8Ny
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountId = &sB6R6
+
+var ActionCompletionStrategy = &s0zx9
+var ActionCompletionStrategy_AUTO_COMPLETION_UPON_APPROVAL = &smLYj
+
+var _ActionName = &sLBcq
+
+var AdditionalSecurityRequirement = &sJ4Kz
+var AdditionalSecurityRequirement_APPROVER_VERIFICATION_REQUIRED = &s45wL
+
+var _AdditionalSecurityRequirements = &s4qOi
+var _AdditionalSecurityRequirements_member = &sQM2w
+
+var ApprovalStrategy = &sPvEw
+var ApprovalStrategy_MofN = &scoTN
+
+var ApprovalStrategyResponse = &s7ZHs
+var ApprovalStrategyResponse_MofN = &sDXjy
+
+var _ApprovalTeamArn = &sScDy
+
+var _ApprovalTeamName = &sCwL6
+
+var ApprovalTeamRequestApprover = &sCW2d
+var ApprovalTeamRequestApprover_PrimaryIdentityId = &s3oKu
+var ApprovalTeamRequestApprover_PrimaryIdentitySourceArn = &sJeMj
+
+var _ApprovalTeamRequestApprovers = &siFKv
+var _ApprovalTeamRequestApprovers_member = &so14t
+
+var ApprovalTeamStatus = &sVQyX
+var ApprovalTeamStatus_ACTIVE = &sfmOX
+var ApprovalTeamStatus_INACTIVE = &sLypO
+var ApprovalTeamStatus_DELETING = &sUsQw
+var ApprovalTeamStatus_PENDING = &s1hVG
+
+var ApprovalTeamStatusCode = &sHkZ3
+var ApprovalTeamStatusCode_VALIDATING = &sf5Oc
+var ApprovalTeamStatusCode_PENDING_ACTIVATION = &s2VvO
+var ApprovalTeamStatusCode_FAILED_VALIDATION = &s0oV2
+var ApprovalTeamStatusCode_FAILED_ACTIVATION = &sQjCU
+var ApprovalTeamStatusCode_UPDATE_PENDING_APPROVAL = &s0qtG
+var ApprovalTeamStatusCode_UPDATE_PENDING_ACTIVATION = &s6gaD
+var ApprovalTeamStatusCode_UPDATE_FAILED_APPROVAL = &sNAMn
+var ApprovalTeamStatusCode_UPDATE_FAILED_ACTIVATION = &svZIi
+var ApprovalTeamStatusCode_UPDATE_FAILED_VALIDATION = &sSx8h
+var ApprovalTeamStatusCode_DELETE_PENDING_APPROVAL = &szX4t
+var ApprovalTeamStatusCode_DELETE_FAILED_APPROVAL = &s7dvM
+var ApprovalTeamStatusCode_DELETE_FAILED_VALIDATION = &sRxck
+
+var ApproverLastActivity = &snTbX
+var ApproverLastActivity_VOTED = &sBWSo
+var ApproverLastActivity_BASELINED = &soM5h
+var ApproverLastActivity_RESPONDED_TO_INVITATION = &shKIJ
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _Description = &saKgY
+
+var Filter = &sq2Rq
+var Filter_FieldName = &swf80
+var Filter_Operator = &sjKJU
+var Filter_Value = &stTb4
+
+var FilterField = &sgZil
+var FilterField_ACTION_NAME = &s2dEz
+var FilterField_APPROVAL_TEAM_NAME = &sPgFD
+var FilterField_VOTING_TIME = &sLhkI
+var FilterField_VOTE = &sHSwz
+var FilterField_SESSION_STATUS = &smTNZ
+var FilterField_INITIATION_TIME = &s9OZJ
+
+var _Filters = &s0Bz0
+var _Filters_member = &sCgzy
+
+var GetApprovalTeamResponseApprover = &smT05
+var GetApprovalTeamResponseApprover_ApproverId = &s5fNe
+var GetApprovalTeamResponseApprover_ResponseTime = &s6IO1
+var GetApprovalTeamResponseApprover_PrimaryIdentityId = &sLIrW
+var GetApprovalTeamResponseApprover_PrimaryIdentitySourceArn = &sw7OD
+var GetApprovalTeamResponseApprover_PrimaryIdentityStatus = &s9Wkb
+var GetApprovalTeamResponseApprover_LastActivity = &s8pkF
+var GetApprovalTeamResponseApprover_LastActivityTime = &sml0u
+var GetApprovalTeamResponseApprover_PendingBaselineSessionArn = &sjLmZ
+var GetApprovalTeamResponseApprover_MfaMethods = &sEBMJ
+
+var _GetApprovalTeamResponseApprovers = &sgRob
+var _GetApprovalTeamResponseApprovers_member = &s6JYH
+
+var GetSessionResponseApproverResponse = &s2I8F
+var GetSessionResponseApproverResponse_ApproverId = &s2KpB
+var GetSessionResponseApproverResponse_IdentitySourceArn = &sD26M
+var GetSessionResponseApproverResponse_IdentityId = &spRXT
+var GetSessionResponseApproverResponse_Response = &sw3aK
+var GetSessionResponseApproverResponse_ResponseTime = &syr1J
+
+var _GetSessionResponseApproverResponses = &sogKt
+var _GetSessionResponseApproverResponses_member = &suKly
+
+var IamIdentityCenter = &s1Itb
+var IamIdentityCenter_InstanceArn = &sgg1g
+var IamIdentityCenter_Region = &saye3
+
+var IamIdentityCenterForGet = &sfGRC
+var IamIdentityCenterForGet_InstanceArn = &s4wZv
+var IamIdentityCenterForGet_ApprovalPortalUrl = &soTCs
+var IamIdentityCenterForGet_Region = &s4ltF
+
+var IamIdentityCenterForList = &sZyZE
+var IamIdentityCenterForList_InstanceArn = &sUzGn
+var IamIdentityCenterForList_ApprovalPortalUrl = &scYq6
+var IamIdentityCenterForList_Region = &sU2YY
+
+var _IdcInstanceArn = &suCAn
+
+var _IdentityId = &sNgEp
+
+var IdentitySourceForList = &s8CNo
+var IdentitySourceForList_IdentitySourceType = &sCzou
+var IdentitySourceForList_IdentitySourceParameters = &sZKH0
+var IdentitySourceForList_IdentitySourceArn = &sJ1uf
+var IdentitySourceForList_CreationTime = &scSxO
+var IdentitySourceForList_Status = &scnj4
+var IdentitySourceForList_StatusCode = &sXswr
+var IdentitySourceForList_StatusMessage = &sU52W
+
+var IdentitySourceParameters = &sT6q2
+var IdentitySourceParameters_IamIdentityCenter = &sJROv
+
+var IdentitySourceParametersForGet = &spLbx
+var IdentitySourceParametersForGet_IamIdentityCenter = &sNOdA
+
+var IdentitySourceParametersForList = &sBVwd
+var IdentitySourceParametersForList_IamIdentityCenter = &s0shu
+
+var _IdentitySources = &s2lUG
+var _IdentitySources_member = &snfpX
+
+var IdentitySourceStatus = &sZaKN
+var IdentitySourceStatus_CREATING = &sNhs6
+var IdentitySourceStatus_ACTIVE = &snyjl
+var IdentitySourceStatus_DELETING = &sf1cL
+var IdentitySourceStatus_ERROR = &saZWg
+
+var IdentitySourceStatusCode = &s0mPG
+var IdentitySourceStatusCode_ACCESS_DENIED = &sheiS
+var IdentitySourceStatusCode_DELETION_FAILED = &s4nvO
+var IdentitySourceStatusCode_IDC_INSTANCE_NOT_FOUND = &sN15K
+var IdentitySourceStatusCode_IDC_INSTANCE_NOT_VALID = &s4iJ9
+
+var IdentitySourceType = &sWGzF
+var IdentitySourceType_IAM_IDENTITY_CENTER = &sDMLP
+
+var IdentityStatus = &sR4JW
+var IdentityStatus_PENDING = &s88vf
+var IdentityStatus_ACCEPTED = &sCM5b
+var IdentityStatus_REJECTED = &seBOa
+var IdentityStatus_INVALID = &sjbfO
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_Message = &slPnG
+
+var _IsoTimestamp = &ss2aV
+
+var ListApprovalTeamsResponseApprovalTeam = &s7XCr
+var ListApprovalTeamsResponseApprovalTeam_CreationTime = &s0fMI
+var ListApprovalTeamsResponseApprovalTeam_ApprovalStrategy = &s6op3
+var ListApprovalTeamsResponseApprovalTeam_NumberOfApprovers = &sJw5j
+var ListApprovalTeamsResponseApprovalTeam_Arn = &sZb4y
+var ListApprovalTeamsResponseApprovalTeam_Name = &sk71R
+var ListApprovalTeamsResponseApprovalTeam_Description = &sHqCO
+var ListApprovalTeamsResponseApprovalTeam_Status = &slCwq
+var ListApprovalTeamsResponseApprovalTeam_StatusCode = &sYIdr
+var ListApprovalTeamsResponseApprovalTeam_StatusMessage = &sTWB1
+
+var _ListApprovalTeamsResponseApprovalTeams = &st31O
+var _ListApprovalTeamsResponseApprovalTeams_member = &sW6oc
+
+var _ListResourcePoliciesResponseResourcePolicies = &sH42O
+var _ListResourcePoliciesResponseResourcePolicies_member = &sTDpN
+
+var ListResourcePoliciesResponseResourcePolicy = &s4WRB
+var ListResourcePoliciesResponseResourcePolicy_PolicyArn = &sWMWD
+var ListResourcePoliciesResponseResourcePolicy_PolicyType = &s0ckM
+var ListResourcePoliciesResponseResourcePolicy_PolicyName = &s2net
+
+var ListSessionsResponseSession = &sQ88J
+var ListSessionsResponseSession_SessionArn = &sKH1U
+var ListSessionsResponseSession_ApprovalTeamName = &sDPut
+var ListSessionsResponseSession_ApprovalTeamArn = &swvwv
+var ListSessionsResponseSession_InitiationTime = &sozci
+var ListSessionsResponseSession_ExpirationTime = &s54UD
+var ListSessionsResponseSession_CompletionTime = &si8KU
+var ListSessionsResponseSession_Description = &s5yuv
+var ListSessionsResponseSession_ActionName = &sf9mp
+var ListSessionsResponseSession_ProtectedResourceArn = &sjYXZ
+var ListSessionsResponseSession_RequesterServicePrincipal = &sG7mI
+var ListSessionsResponseSession_RequesterPrincipalArn = &szPtu
+var ListSessionsResponseSession_RequesterRegion = &sIoPi
+var ListSessionsResponseSession_RequesterAccountId = &sJ7Az
+var ListSessionsResponseSession_Status = &sOswV
+var ListSessionsResponseSession_StatusCode = &sbdSR
+var ListSessionsResponseSession_StatusMessage = &sqQaw
+var ListSessionsResponseSession_ActionCompletionStrategy = &soPh8
+var ListSessionsResponseSession_AdditionalSecurityRequirements = &scVib
+
+var _ListSessionsResponseSessions = &sp7lq
+var _ListSessionsResponseSessions_member = &sB9zN
+
+var _MaxResults = &sXYwW
+
+var _Message = &sJJJN
+
+var MfaMethod = &sKDWR
+var MfaMethod_Type = &spkEK
+var MfaMethod_SyncStatus = &sHi5F
+
+var _MfaMethods = &sJ3yi
+var _MfaMethods_member = &siC8e
+
+var MfaSyncStatus = &sd9P6
+var MfaSyncStatus_IN_SYNC = &soRrV
+var MfaSyncStatus_OUT_OF_SYNC = &smwYh
+
+var MfaType = &sRu04
+var MfaType_EMAIL_OTP = &sQVT6
+
+var MofNApprovalStrategy = &s7cTX
+var MofNApprovalStrategy_MinApprovalsRequired = &smRnP
+
+var Operator = &sTQcV
+var Operator_EQUALS = &sZ5kM
+var Operator_NOT_EQUALS = &sZOQk
+var Operator_GREATER_THAN = &sXGy6
+var Operator_LESS_THAN = &s4wKz
+var Operator_GREATER_THAN_OR_EQUAL_TO = &sR9JR
+var Operator_LESS_THAN_OR_EQUAL_TO = &sjm2U
+var Operator_CONTAINS = &siLB9
+var Operator_DOES_NOT_CONTAIN = &srKXN
+var Operator_BETWEEN = &sxtWX
+
+var _ParticipantId = &s6D9j
+
+var PendingUpdate = &s699b
+var PendingUpdate_VersionId = &sG0Xc
+var PendingUpdate_Description = &smWH3
+var PendingUpdate_ApprovalStrategy = &s6Ctl
+var PendingUpdate_NumberOfApprovers = &sEhxh
+var PendingUpdate_Status = &siMNB
+var PendingUpdate_StatusCode = &sWeFx
+var PendingUpdate_StatusMessage = &svaMs
+var PendingUpdate_Approvers = &slK8V
+var PendingUpdate_UpdateInitiationTime = &s9vzW
+
+var _Policies = &sL2I3
+var _Policies_member = &stFmQ
+
+var _PoliciesReferences = &sS40g
+var _PoliciesReferences_member = &sc0Tq
+
+var Policy = &sUcoS
+var Policy_Arn = &sphvp
+var Policy_DefaultVersion = &sZ20x
+var Policy_PolicyType = &sNq81
+var Policy_Name = &sQC9r
+
+var _PolicyDocument = &sYAeA
+
+var _PolicyName = &s6xO3
+
+var PolicyReference = &sYgwU
+var PolicyReference_PolicyArn = &sHbbL
+
+var PolicyStatus = &slRUw
+var PolicyStatus_ATTACHABLE = &sc64l
+var PolicyStatus_DEPRECATED = &s0Zad
+
+var PolicyType = &sKfar
+var PolicyType_AWS_MANAGED = &s4AtZ
+var PolicyType_AWS_RAM = &swO0S
+
+var PolicyVersion = &sSjlh
+var PolicyVersion_Arn = &svd8u
+var PolicyVersion_PolicyArn = &sKFUg
+var PolicyVersion_VersionId = &sFUPC
+var PolicyVersion_PolicyType = &sJLZp
+var PolicyVersion_IsDefault = &s73Jr
+var PolicyVersion_Name = &sB0cl
+var PolicyVersion_Status = &s1iCS
+var PolicyVersion_CreationTime = &snS0h
+var PolicyVersion_LastUpdatedTime = &sAvQ8
+var PolicyVersion_Document = &szAgk
+
+var _PolicyVersionId = &s2mIo
+
+var _PolicyVersions = &syRH4
+var _PolicyVersions_member = &sRQOM
+
+var PolicyVersionSummary = &s5bor
+var PolicyVersionSummary_Arn = &syCrh
+var PolicyVersionSummary_PolicyArn = &sF1Cq
+var PolicyVersionSummary_VersionId = &sjDRx
+var PolicyVersionSummary_PolicyType = &sdAjH
+var PolicyVersionSummary_IsDefault = &s1FxU
+var PolicyVersionSummary_Name = &sZJdH
+var PolicyVersionSummary_Status = &sGIJN
+var PolicyVersionSummary_CreationTime = &sbAta
+var PolicyVersionSummary_LastUpdatedTime = &sCRbF
+
+var _QualifiedPolicyArn = &sImFE
+
+var _Region = &ssvEb
+
+var _RequesterComment = &sop70
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ServicePrincipal = &sIfy4
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var _SessionArn = &sMAhf
+
+var SessionExecutionStatus = &sTjJj
+var SessionExecutionStatus_EXECUTED = &sEJC2
+var SessionExecutionStatus_FAILED = &sqz7l
+var SessionExecutionStatus_PENDING = &sUYdL
+
+var _SessionKey = &sFlID
+
+var _SessionMetadata = &sWbe1
+var _SessionMetadata_key = &sxnWu
+var _SessionMetadata_value = &sndIq
+
+var SessionResponse = &sRd45
+var SessionResponse_APPROVED = &sUvG7
+var SessionResponse_REJECTED = &sZ6cL
+var SessionResponse_NO_RESPONSE = &sCAub
+
+var SessionStatus = &s9xxh
+var SessionStatus_PENDING = &srkpR
+var SessionStatus_CANCELLED = &sInbM
+var SessionStatus_APPROVED = &sgujh
+var SessionStatus_FAILED = &sZwnh
+var SessionStatus_CREATING = &sQjUs
+
+var SessionStatusCode = &shCM6
+var SessionStatusCode_REJECTED = &sL0AS
+var SessionStatusCode_EXPIRED = &sut3P
+var SessionStatusCode_CONFIGURATION_CHANGED = &sqnLF
+var SessionStatusCode_ALL_APPROVERS_IN_SESSION = &sfCaS
+
+var _SessionValue = &sZxfw
+
+var _StartApprovalTeamBaselineApproverIds = &s1RmM
+var _StartApprovalTeamBaselineApproverIds_member = &srvYK
+
+var _String = &sLdlk
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Token = &su3R1
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_Message = &s6tpU
+var TooManyTagsException_ResourceName = &s2GQJ
+
+var _UnqualifiedPolicyArn = &sA5xQ
+
+var UpdateAction = &s0znI
+var UpdateAction_SYNCHRONIZE_MFA_DEVICES = &s7pA4
+
+var _UpdateActions = &sjOFa
+var _UpdateActions_member = &sqQrb
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var CancelSessionRequest = &s85mA
+var CancelSessionRequest_SessionArn = &snpge
+
+var CancelSessionResponse = &s4AYT
+
+var CreateApprovalTeamRequest = &s1Tfe
+var CreateApprovalTeamRequest_ClientToken = &swkQM
+var CreateApprovalTeamRequest_ApprovalStrategy = &sM9xV
+var CreateApprovalTeamRequest_Approvers = &sSG2E
+var CreateApprovalTeamRequest_Description = &sT6F4
+var CreateApprovalTeamRequest_Policies = &savSY
+var CreateApprovalTeamRequest_Name = &sySJA
+var CreateApprovalTeamRequest_Tags = &s3tId
+
+var CreateApprovalTeamResponse = &sE7JA
+var CreateApprovalTeamResponse_CreationTime = &sAje4
+var CreateApprovalTeamResponse_Arn = &s3B4M
+var CreateApprovalTeamResponse_Name = &s16Du
+var CreateApprovalTeamResponse_VersionId = &sZUKa
+
+var CreateIdentitySourceRequest = &sO1rA
+var CreateIdentitySourceRequest_IdentitySourceParameters = &swZ8j
+var CreateIdentitySourceRequest_ClientToken = &sFbI2
+var CreateIdentitySourceRequest_Tags = &sKwTq
+
+var CreateIdentitySourceResponse = &saARp
+var CreateIdentitySourceResponse_IdentitySourceType = &sQXD4
+var CreateIdentitySourceResponse_IdentitySourceArn = &snpj3
+var CreateIdentitySourceResponse_CreationTime = &sgVie
+
+var DeleteIdentitySourceRequest = &sh2EI
+var DeleteIdentitySourceRequest_IdentitySourceArn = &sPQ5E
+
+var DeleteInactiveApprovalTeamVersionRequest = &sN6Tt
+var DeleteInactiveApprovalTeamVersionRequest_Arn = &sIRzu
+var DeleteInactiveApprovalTeamVersionRequest_VersionId = &sSrVg
+
+var DeleteInactiveApprovalTeamVersionResponse = &s5rUm
+
+var GetApprovalTeamRequest = &sPD29
+var GetApprovalTeamRequest_Arn = &sPn5w
+
+var GetApprovalTeamResponse = &sLoB3
+var GetApprovalTeamResponse_CreationTime = &s8u7S
+var GetApprovalTeamResponse_ApprovalStrategy = &s0uG8
+var GetApprovalTeamResponse_NumberOfApprovers = &sRhw3
+var GetApprovalTeamResponse_Approvers = &sl3Vl
+var GetApprovalTeamResponse_Arn = &s3dzp
+var GetApprovalTeamResponse_Description = &sOR88
+var GetApprovalTeamResponse_Name = &syt0m
+var GetApprovalTeamResponse_Status = &siWTO
+var GetApprovalTeamResponse_StatusCode = &s1gR5
+var GetApprovalTeamResponse_StatusMessage = &sHakj
+var GetApprovalTeamResponse_UpdateSessionArn = &sv1GL
+var GetApprovalTeamResponse_VersionId = &sziwE
+var GetApprovalTeamResponse_Policies = &sQDUj
+var GetApprovalTeamResponse_LastUpdateTime = &siNsC
+var GetApprovalTeamResponse_PendingUpdate = &sNtMI
+
+var GetIdentitySourceRequest = &sjH8Q
+var GetIdentitySourceRequest_IdentitySourceArn = &sscnp
+
+var GetIdentitySourceResponse = &sgfJp
+var GetIdentitySourceResponse_IdentitySourceType = &sFMVN
+var GetIdentitySourceResponse_IdentitySourceParameters = &sJZkW
+var GetIdentitySourceResponse_IdentitySourceArn = &sIEpe
+var GetIdentitySourceResponse_CreationTime = &s9oJD
+var GetIdentitySourceResponse_Status = &sYXN2
+var GetIdentitySourceResponse_StatusCode = &sIcP3
+var GetIdentitySourceResponse_StatusMessage = &sScng
+
+var GetPolicyVersionRequest = &suZlQ
+var GetPolicyVersionRequest_PolicyVersionArn = &s4fI5
+
+var GetPolicyVersionResponse = &sYsdN
+var GetPolicyVersionResponse_PolicyVersion = &sGHJQ
+
+var GetResourcePolicyRequest = &sibBv
+var GetResourcePolicyRequest_ResourceArn = &sscNp
+var GetResourcePolicyRequest_PolicyName = &smAOy
+var GetResourcePolicyRequest_PolicyType = &sSqkd
+
+var GetResourcePolicyResponse = &sPhhM
+var GetResourcePolicyResponse_ResourceArn = &sqa0C
+var GetResourcePolicyResponse_PolicyType = &sOQe9
+var GetResourcePolicyResponse_PolicyVersionArn = &s7ALo
+var GetResourcePolicyResponse_PolicyName = &sp73U
+var GetResourcePolicyResponse_PolicyDocument = &sc3ix
+
+var GetSessionRequest = &sNEXQ
+var GetSessionRequest_SessionArn = &sENTA
+
+var GetSessionResponse = &s1wt8
+var GetSessionResponse_SessionArn = &sjgOv
+var GetSessionResponse_ApprovalTeamArn = &syg36
+var GetSessionResponse_ApprovalTeamName = &sM9w0
+var GetSessionResponse_ProtectedResourceArn = &sMvwN
+var GetSessionResponse_ApprovalStrategy = &sgkwJ
+var GetSessionResponse_NumberOfApprovers = &scFUG
+var GetSessionResponse_InitiationTime = &s0Yji
+var GetSessionResponse_ExpirationTime = &sPekw
+var GetSessionResponse_CompletionTime = &sqsCI
+var GetSessionResponse_Description = &smiXZ
+var GetSessionResponse_Metadata = &sMtpP
+var GetSessionResponse_Status = &s4Y2r
+var GetSessionResponse_StatusCode = &sOyl7
+var GetSessionResponse_StatusMessage = &sPNVN
+var GetSessionResponse_ExecutionStatus = &sQrZr
+var GetSessionResponse_ActionName = &sUIeo
+var GetSessionResponse_RequesterServicePrincipal = &sJBc8
+var GetSessionResponse_RequesterPrincipalArn = &sFDTo
+var GetSessionResponse_RequesterAccountId = &sK2Z6
+var GetSessionResponse_RequesterRegion = &sGzFn
+var GetSessionResponse_RequesterComment = &sSZT3
+var GetSessionResponse_ActionCompletionStrategy = &sqvgu
+var GetSessionResponse_ApproverResponses = &sLufP
+var GetSessionResponse_AdditionalSecurityRequirements = &se6CG
+
+var ListApprovalTeamsRequest = &skp1t
+var ListApprovalTeamsRequest_MaxResults = &sC58X
+var ListApprovalTeamsRequest_NextToken = &sGDKg
+
+var ListApprovalTeamsResponse = &sYyXe
+var ListApprovalTeamsResponse_NextToken = &sxqmo
+var ListApprovalTeamsResponse_ApprovalTeams = &s1jo9
+
+var ListIdentitySourcesRequest = &si5oD
+var ListIdentitySourcesRequest_MaxResults = &skM04
+var ListIdentitySourcesRequest_NextToken = &sSGyU
+
+var ListIdentitySourcesResponse = &slAhs
+var ListIdentitySourcesResponse_NextToken = &shsOu
+var ListIdentitySourcesResponse_IdentitySources = &sBhSu
+
+var ListPoliciesRequest = &s233X
+var ListPoliciesRequest_MaxResults = &srgXB
+var ListPoliciesRequest_NextToken = &st1I9
+
+var ListPoliciesResponse = &sQmkH
+var ListPoliciesResponse_NextToken = &sgMZc
+var ListPoliciesResponse_Policies = &sqbFJ
+
+var ListPolicyVersionsRequest = &smqVe
+var ListPolicyVersionsRequest_MaxResults = &sKm2B
+var ListPolicyVersionsRequest_NextToken = &sS3CN
+var ListPolicyVersionsRequest_PolicyArn = &sWe0e
+
+var ListPolicyVersionsResponse = &srBne
+var ListPolicyVersionsResponse_NextToken = &sTr16
+var ListPolicyVersionsResponse_PolicyVersions = &sUHlj
+
+var ListResourcePoliciesRequest = &sl2Eh
+var ListResourcePoliciesRequest_ResourceArn = &s5pKW
+var ListResourcePoliciesRequest_MaxResults = &sj4Om
+var ListResourcePoliciesRequest_NextToken = &sh4lh
+
+var ListResourcePoliciesResponse = &sU67G
+var ListResourcePoliciesResponse_NextToken = &svtd6
+var ListResourcePoliciesResponse_ResourcePolicies = &sI0Ao
+
+var ListSessionsRequest = &sKRoi
+var ListSessionsRequest_ApprovalTeamArn = &s0Msr
+var ListSessionsRequest_MaxResults = &swhvw
+var ListSessionsRequest_NextToken = &s2Rch
+var ListSessionsRequest_Filters = &seC0x
+
+var ListSessionsResponse = &sB541
+var ListSessionsResponse_NextToken = &sXU8c
+var ListSessionsResponse_Sessions = &sZpbW
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var StartActiveApprovalTeamDeletionRequest = &sl58v
+var StartActiveApprovalTeamDeletionRequest_PendingWindowDays = &sqd7J
+var StartActiveApprovalTeamDeletionRequest_Arn = &s3CTJ
+
+var StartActiveApprovalTeamDeletionResponse = &siOwi
+var StartActiveApprovalTeamDeletionResponse_DeletionCompletionTime = &sDZoE
+var StartActiveApprovalTeamDeletionResponse_DeletionStartTime = &szc4G
+
+var StartApprovalTeamBaselineRequest = &sdpw1
+var StartApprovalTeamBaselineRequest_Arn = &svZrn
+var StartApprovalTeamBaselineRequest_ApproverIds = &sUMt1
+
+var StartApprovalTeamBaselineResponse = &s1x7E
+var StartApprovalTeamBaselineResponse_BaselineSessionArn = &s5X05
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateApprovalTeamRequest = &s0kvA
+var UpdateApprovalTeamRequest_ApprovalStrategy = &sOOFJ
+var UpdateApprovalTeamRequest_Approvers = &sUvpA
+var UpdateApprovalTeamRequest_Description = &sBD70
+var UpdateApprovalTeamRequest_Arn = &s1hZq
+var UpdateApprovalTeamRequest_UpdateActions = &sXMRo
+
+var UpdateApprovalTeamResponse = &slJIe
+var UpdateApprovalTeamResponse_VersionId = &sKpkb
+
+var AWSFluffyCoreService = &smithy.ServiceSchema{Schema: &sB8Ny, Version: "2022-07-26"}

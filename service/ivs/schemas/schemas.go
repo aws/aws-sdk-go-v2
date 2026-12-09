@@ -7,3344 +7,2864 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchGetChannel                                                                       smithy.SchemaExtensions
-	eBatchGetStreamKey                                                                     smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocation                                                     smithy.SchemaExtensions
-	eCreateAdConfiguration                                                                 smithy.SchemaExtensions
-	eCreateChannel                                                                         smithy.SchemaExtensions
-	eCreateFailoverSlateConfiguration                                                      smithy.SchemaExtensions
-	eCreatePlaybackRestrictionPolicy                                                       smithy.SchemaExtensions
-	eCreateRecordingConfiguration                                                          smithy.SchemaExtensions
-	eCreateStreamKey                                                                       smithy.SchemaExtensions
-	eDeleteAdConfiguration                                                                 smithy.SchemaExtensions
-	eDeleteChannel                                                                         smithy.SchemaExtensions
-	eDeleteFailoverSlateConfiguration                                                      smithy.SchemaExtensions
-	eDeletePlaybackKeyPair                                                                 smithy.SchemaExtensions
-	eDeletePlaybackRestrictionPolicy                                                       smithy.SchemaExtensions
-	eDeleteRecordingConfiguration                                                          smithy.SchemaExtensions
-	eDeleteStreamKey                                                                       smithy.SchemaExtensions
-	eGetAdConfiguration                                                                    smithy.SchemaExtensions
-	eGetChannel                                                                            smithy.SchemaExtensions
-	eGetFailoverSlateConfiguration                                                         smithy.SchemaExtensions
-	eGetPlaybackKeyPair                                                                    smithy.SchemaExtensions
-	eGetPlaybackRestrictionPolicy                                                          smithy.SchemaExtensions
-	eGetRecordingConfiguration                                                             smithy.SchemaExtensions
-	eGetStream                                                                             smithy.SchemaExtensions
-	eGetStreamKey                                                                          smithy.SchemaExtensions
-	eGetStreamSession                                                                      smithy.SchemaExtensions
-	eImportPlaybackKeyPair                                                                 smithy.SchemaExtensions
-	eInsertAdBreak                                                                         smithy.SchemaExtensions
-	eListAdConfigurations                                                                  smithy.SchemaExtensions
-	eListChannels                                                                          smithy.SchemaExtensions
-	eListFailoverSlateConfigurations                                                       smithy.SchemaExtensions
-	eListPlaybackKeyPairs                                                                  smithy.SchemaExtensions
-	eListPlaybackRestrictionPolicies                                                       smithy.SchemaExtensions
-	eListRecordingConfigurations                                                           smithy.SchemaExtensions
-	eListStreamKeys                                                                        smithy.SchemaExtensions
-	eListStreams                                                                           smithy.SchemaExtensions
-	eListStreamSessions                                                                    smithy.SchemaExtensions
-	eListTagsForResource                                                                   smithy.SchemaExtensions
-	ePutMetadata                                                                           smithy.SchemaExtensions
-	eStartViewerSessionRevocation                                                          smithy.SchemaExtensions
-	eStopStream                                                                            smithy.SchemaExtensions
-	eTagResource                                                                           smithy.SchemaExtensions
-	eUntagResource                                                                         smithy.SchemaExtensions
-	eUpdateAdConfiguration                                                                 smithy.SchemaExtensions
-	eUpdateChannel                                                                         smithy.SchemaExtensions
-	eUpdateFailoverSlateConfiguration                                                      smithy.SchemaExtensions
-	eUpdatePlaybackRestrictionPolicy                                                       smithy.SchemaExtensions
-	e_AmazonInteractiveVideoService                                                        smithy.SchemaExtensions
-	eAccessDeniedException                                                                 smithy.SchemaExtensions
-	eAccessDeniedException_accessControlAllowOrigin                                        smithy.SchemaExtensions
-	eAccessDeniedException_accessControlExposeHeaders                                      smithy.SchemaExtensions
-	eAccessDeniedException_cacheControl                                                    smithy.SchemaExtensions
-	eAccessDeniedException_contentSecurityPolicy                                           smithy.SchemaExtensions
-	eAccessDeniedException_strictTransportSecurity                                         smithy.SchemaExtensions
-	eAccessDeniedException_xContentTypeOptions                                             smithy.SchemaExtensions
-	eAccessDeniedException_xFrameOptions                                                   smithy.SchemaExtensions
-	eAccessDeniedException_xAmznErrorType                                                  smithy.SchemaExtensions
-	eAccessDeniedException_exceptionMessage                                                smithy.SchemaExtensions
-	e_AdBreakId                                                                            smithy.SchemaExtensions
-	eAdConfiguration                                                                       smithy.SchemaExtensions
-	eAdConfiguration_arn                                                                   smithy.SchemaExtensions
-	eAdConfiguration_name                                                                  smithy.SchemaExtensions
-	eAdConfiguration_mediaTailorPlaybackConfigurations                                     smithy.SchemaExtensions
-	eAdConfiguration_postRollConfiguration                                                 smithy.SchemaExtensions
-	eAdConfiguration_tags                                                                  smithy.SchemaExtensions
-	e_AdConfigurationArn                                                                   smithy.SchemaExtensions
-	e_AdConfigurationList                                                                  smithy.SchemaExtensions
-	e_AdConfigurationList_member                                                           smithy.SchemaExtensions
-	e_AdConfigurationName                                                                  smithy.SchemaExtensions
-	eAdConfigurationSummary                                                                smithy.SchemaExtensions
-	eAdConfigurationSummary_arn                                                            smithy.SchemaExtensions
-	eAdConfigurationSummary_name                                                           smithy.SchemaExtensions
-	eAdConfigurationSummary_mediaTailorPlaybackConfigurations                              smithy.SchemaExtensions
-	eAdConfigurationSummary_postRollConfiguration                                          smithy.SchemaExtensions
-	eAdConfigurationSummary_tags                                                           smithy.SchemaExtensions
-	e_AdDurationSeconds                                                                    smithy.SchemaExtensions
-	eAudioConfiguration                                                                    smithy.SchemaExtensions
-	eAudioConfiguration_codec                                                              smithy.SchemaExtensions
-	eAudioConfiguration_targetBitrate                                                      smithy.SchemaExtensions
-	eAudioConfiguration_sampleRate                                                         smithy.SchemaExtensions
-	eAudioConfiguration_channels                                                           smithy.SchemaExtensions
-	eAudioConfiguration_track                                                              smithy.SchemaExtensions
-	e_AudioConfigurationList                                                               smithy.SchemaExtensions
-	e_AudioConfigurationList_member                                                        smithy.SchemaExtensions
-	eBatchError                                                                            smithy.SchemaExtensions
-	eBatchError_arn                                                                        smithy.SchemaExtensions
-	eBatchError_code                                                                       smithy.SchemaExtensions
-	eBatchError_message                                                                    smithy.SchemaExtensions
-	e_BatchErrors                                                                          smithy.SchemaExtensions
-	e_BatchErrors_member                                                                   smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationError                                                smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationError_channelArn                                     smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationError_viewerId                                       smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationError_code                                           smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationError_message                                        smithy.SchemaExtensions
-	e_BatchStartViewerSessionRevocationErrors                                              smithy.SchemaExtensions
-	e_BatchStartViewerSessionRevocationErrors_member                                       smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationViewerSession                                        smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationViewerSession_channelArn                             smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationViewerSession_viewerId                               smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationViewerSession_viewerSessionVersionsLessThanOrEqualTo smithy.SchemaExtensions
-	e_BatchStartViewerSessionRevocationViewerSessionList                                   smithy.SchemaExtensions
-	e_BatchStartViewerSessionRevocationViewerSessionList_member                            smithy.SchemaExtensions
-	e_Boolean                                                                              smithy.SchemaExtensions
-	eChannel                                                                               smithy.SchemaExtensions
-	eChannel_arn                                                                           smithy.SchemaExtensions
-	eChannel_name                                                                          smithy.SchemaExtensions
-	eChannel_latencyMode                                                                   smithy.SchemaExtensions
-	eChannel_type                                                                          smithy.SchemaExtensions
-	eChannel_recordingConfigurationArn                                                     smithy.SchemaExtensions
-	eChannel_ingestEndpoint                                                                smithy.SchemaExtensions
-	eChannel_playbackUrl                                                                   smithy.SchemaExtensions
-	eChannel_authorized                                                                    smithy.SchemaExtensions
-	eChannel_tags                                                                          smithy.SchemaExtensions
-	eChannel_insecureIngest                                                                smithy.SchemaExtensions
-	eChannel_preset                                                                        smithy.SchemaExtensions
-	eChannel_srt                                                                           smithy.SchemaExtensions
-	eChannel_playbackRestrictionPolicyArn                                                  smithy.SchemaExtensions
-	eChannel_multitrackInputConfiguration                                                  smithy.SchemaExtensions
-	eChannel_containerFormat                                                               smithy.SchemaExtensions
-	eChannel_adConfigurationArn                                                            smithy.SchemaExtensions
-	eChannel_failoverSlateConfigurationArn                                                 smithy.SchemaExtensions
-	e_ChannelAdConfigurationArn                                                            smithy.SchemaExtensions
-	e_ChannelArn                                                                           smithy.SchemaExtensions
-	e_ChannelArnList                                                                       smithy.SchemaExtensions
-	e_ChannelArnList_member                                                                smithy.SchemaExtensions
-	e_ChannelFailoverSlateConfigurationArn                                                 smithy.SchemaExtensions
-	e_ChannelLatencyMode                                                                   smithy.SchemaExtensions
-	e_ChannelList                                                                          smithy.SchemaExtensions
-	e_ChannelList_member                                                                   smithy.SchemaExtensions
-	e_ChannelName                                                                          smithy.SchemaExtensions
-	eChannelNotBroadcasting                                                                smithy.SchemaExtensions
-	eChannelNotBroadcasting_accessControlAllowOrigin                                       smithy.SchemaExtensions
-	eChannelNotBroadcasting_accessControlExposeHeaders                                     smithy.SchemaExtensions
-	eChannelNotBroadcasting_cacheControl                                                   smithy.SchemaExtensions
-	eChannelNotBroadcasting_contentSecurityPolicy                                          smithy.SchemaExtensions
-	eChannelNotBroadcasting_strictTransportSecurity                                        smithy.SchemaExtensions
-	eChannelNotBroadcasting_xContentTypeOptions                                            smithy.SchemaExtensions
-	eChannelNotBroadcasting_xFrameOptions                                                  smithy.SchemaExtensions
-	eChannelNotBroadcasting_xAmznErrorType                                                 smithy.SchemaExtensions
-	eChannelNotBroadcasting_exceptionMessage                                               smithy.SchemaExtensions
-	e_ChannelPlaybackRestrictionPolicyArn                                                  smithy.SchemaExtensions
-	e_ChannelRecordingConfigurationArn                                                     smithy.SchemaExtensions
-	e_Channels                                                                             smithy.SchemaExtensions
-	e_Channels_member                                                                      smithy.SchemaExtensions
-	eChannelSummary                                                                        smithy.SchemaExtensions
-	eChannelSummary_arn                                                                    smithy.SchemaExtensions
-	eChannelSummary_name                                                                   smithy.SchemaExtensions
-	eChannelSummary_latencyMode                                                            smithy.SchemaExtensions
-	eChannelSummary_authorized                                                             smithy.SchemaExtensions
-	eChannelSummary_recordingConfigurationArn                                              smithy.SchemaExtensions
-	eChannelSummary_tags                                                                   smithy.SchemaExtensions
-	eChannelSummary_insecureIngest                                                         smithy.SchemaExtensions
-	eChannelSummary_type                                                                   smithy.SchemaExtensions
-	eChannelSummary_preset                                                                 smithy.SchemaExtensions
-	eChannelSummary_playbackRestrictionPolicyArn                                           smithy.SchemaExtensions
-	eChannelSummary_adConfigurationArn                                                     smithy.SchemaExtensions
-	eChannelSummary_failoverSlateConfigurationArn                                          smithy.SchemaExtensions
-	eChannelType                                                                           smithy.SchemaExtensions
-	eChannelType_BasicChannelType                                                          smithy.SchemaExtensions
-	eChannelType_StandardChannelType                                                       smithy.SchemaExtensions
-	eChannelType_AdvancedSDChannelType                                                     smithy.SchemaExtensions
-	eChannelType_AdvancedHDChannelType                                                     smithy.SchemaExtensions
-	eConflictException                                                                     smithy.SchemaExtensions
-	eConflictException_accessControlAllowOrigin                                            smithy.SchemaExtensions
-	eConflictException_accessControlExposeHeaders                                          smithy.SchemaExtensions
-	eConflictException_cacheControl                                                        smithy.SchemaExtensions
-	eConflictException_contentSecurityPolicy                                               smithy.SchemaExtensions
-	eConflictException_strictTransportSecurity                                             smithy.SchemaExtensions
-	eConflictException_xContentTypeOptions                                                 smithy.SchemaExtensions
-	eConflictException_xFrameOptions                                                       smithy.SchemaExtensions
-	eConflictException_xAmznErrorType                                                      smithy.SchemaExtensions
-	eConflictException_exceptionMessage                                                    smithy.SchemaExtensions
-	e_ContainerFormat                                                                      smithy.SchemaExtensions
-	eDestinationConfiguration                                                              smithy.SchemaExtensions
-	eDestinationConfiguration_s3                                                           smithy.SchemaExtensions
-	e_errorCode                                                                            smithy.SchemaExtensions
-	e_errorMessage                                                                         smithy.SchemaExtensions
-	e_FailoverSlateActivationThresholdSeconds                                              smithy.SchemaExtensions
-	eFailoverSlateConfiguration                                                            smithy.SchemaExtensions
-	eFailoverSlateConfiguration_arn                                                        smithy.SchemaExtensions
-	eFailoverSlateConfiguration_name                                                       smithy.SchemaExtensions
-	eFailoverSlateConfiguration_activationThresholdSeconds                                 smithy.SchemaExtensions
-	eFailoverSlateConfiguration_minSlateDisplaySeconds                                     smithy.SchemaExtensions
-	eFailoverSlateConfiguration_maxSlateDisplaySeconds                                     smithy.SchemaExtensions
-	eFailoverSlateConfiguration_state                                                      smithy.SchemaExtensions
-	eFailoverSlateConfiguration_tags                                                       smithy.SchemaExtensions
-	e_FailoverSlateConfigurationArn                                                        smithy.SchemaExtensions
-	e_FailoverSlateConfigurationList                                                       smithy.SchemaExtensions
-	e_FailoverSlateConfigurationList_member                                                smithy.SchemaExtensions
-	e_FailoverSlateConfigurationName                                                       smithy.SchemaExtensions
-	e_FailoverSlateConfigurationState                                                      smithy.SchemaExtensions
-	eFailoverSlateConfigurationSummary                                                     smithy.SchemaExtensions
-	eFailoverSlateConfigurationSummary_arn                                                 smithy.SchemaExtensions
-	eFailoverSlateConfigurationSummary_name                                                smithy.SchemaExtensions
-	eFailoverSlateConfigurationSummary_activationThresholdSeconds                          smithy.SchemaExtensions
-	eFailoverSlateConfigurationSummary_minSlateDisplaySeconds                              smithy.SchemaExtensions
-	eFailoverSlateConfigurationSummary_maxSlateDisplaySeconds                              smithy.SchemaExtensions
-	eFailoverSlateConfigurationSummary_state                                               smithy.SchemaExtensions
-	eFailoverSlateConfigurationSummary_tags                                                smithy.SchemaExtensions
-	e_FailoverSlateMaxDisplaySeconds                                                       smithy.SchemaExtensions
-	e_FailoverSlateMinDisplaySeconds                                                       smithy.SchemaExtensions
-	eIngestConfiguration                                                                   smithy.SchemaExtensions
-	eIngestConfiguration_video                                                             smithy.SchemaExtensions
-	eIngestConfiguration_audio                                                             smithy.SchemaExtensions
-	eIngestConfigurations                                                                  smithy.SchemaExtensions
-	eIngestConfigurations_videoConfigurations                                              smithy.SchemaExtensions
-	eIngestConfigurations_audioConfigurations                                              smithy.SchemaExtensions
-	e_IngestEndpoint                                                                       smithy.SchemaExtensions
-	e_InsecureIngest                                                                       smithy.SchemaExtensions
-	e_Integer                                                                              smithy.SchemaExtensions
-	eInternalServerException                                                               smithy.SchemaExtensions
-	eInternalServerException_accessControlAllowOrigin                                      smithy.SchemaExtensions
-	eInternalServerException_accessControlExposeHeaders                                    smithy.SchemaExtensions
-	eInternalServerException_cacheControl                                                  smithy.SchemaExtensions
-	eInternalServerException_contentSecurityPolicy                                         smithy.SchemaExtensions
-	eInternalServerException_strictTransportSecurity                                       smithy.SchemaExtensions
-	eInternalServerException_xContentTypeOptions                                           smithy.SchemaExtensions
-	eInternalServerException_xFrameOptions                                                 smithy.SchemaExtensions
-	eInternalServerException_xAmznErrorType                                                smithy.SchemaExtensions
-	eInternalServerException_exceptionMessage                                              smithy.SchemaExtensions
-	e_IsAuthorized                                                                         smithy.SchemaExtensions
-	e_IsMultitrackInputEnabled                                                             smithy.SchemaExtensions
-	e_MaxAdConfigurationResults                                                            smithy.SchemaExtensions
-	e_MaxChannelResults                                                                    smithy.SchemaExtensions
-	e_MaxFailoverSlateConfigurationResults                                                 smithy.SchemaExtensions
-	e_MaxPlaybackKeyPairResults                                                            smithy.SchemaExtensions
-	e_MaxPlaybackRestrictionPolicyResults                                                  smithy.SchemaExtensions
-	e_MaxRecordingConfigurationResults                                                     smithy.SchemaExtensions
-	e_MaxStreamKeyResults                                                                  smithy.SchemaExtensions
-	e_MaxStreamResults                                                                     smithy.SchemaExtensions
-	eMediaTailorPlaybackConfiguration                                                      smithy.SchemaExtensions
-	eMediaTailorPlaybackConfiguration_playbackConfigurationArn                             smithy.SchemaExtensions
-	e_MediaTailorPlaybackConfigurationArn                                                  smithy.SchemaExtensions
-	e_MediaTailorPlaybackConfigurationsList                                                smithy.SchemaExtensions
-	e_MediaTailorPlaybackConfigurationsList_member                                         smithy.SchemaExtensions
-	eMultitrackInputConfiguration                                                          smithy.SchemaExtensions
-	eMultitrackInputConfiguration_enabled                                                  smithy.SchemaExtensions
-	eMultitrackInputConfiguration_policy                                                   smithy.SchemaExtensions
-	eMultitrackInputConfiguration_maximumResolution                                        smithy.SchemaExtensions
-	eMultitrackMaximumResolution                                                           smithy.SchemaExtensions
-	eMultitrackMaximumResolution_SD                                                        smithy.SchemaExtensions
-	eMultitrackMaximumResolution_HD                                                        smithy.SchemaExtensions
-	eMultitrackMaximumResolution_FULL_HD                                                   smithy.SchemaExtensions
-	eMultitrackPolicy                                                                      smithy.SchemaExtensions
-	eMultitrackPolicy_ALLOW                                                                smithy.SchemaExtensions
-	eMultitrackPolicy_REQUIRE                                                              smithy.SchemaExtensions
-	e_PaginationToken                                                                      smithy.SchemaExtensions
-	ePendingVerification                                                                   smithy.SchemaExtensions
-	ePendingVerification_accessControlAllowOrigin                                          smithy.SchemaExtensions
-	ePendingVerification_accessControlExposeHeaders                                        smithy.SchemaExtensions
-	ePendingVerification_cacheControl                                                      smithy.SchemaExtensions
-	ePendingVerification_contentSecurityPolicy                                             smithy.SchemaExtensions
-	ePendingVerification_strictTransportSecurity                                           smithy.SchemaExtensions
-	ePendingVerification_xContentTypeOptions                                               smithy.SchemaExtensions
-	ePendingVerification_xFrameOptions                                                     smithy.SchemaExtensions
-	ePendingVerification_xAmznErrorType                                                    smithy.SchemaExtensions
-	ePendingVerification_exceptionMessage                                                  smithy.SchemaExtensions
-	ePlaybackKeyPair                                                                       smithy.SchemaExtensions
-	ePlaybackKeyPair_arn                                                                   smithy.SchemaExtensions
-	ePlaybackKeyPair_name                                                                  smithy.SchemaExtensions
-	ePlaybackKeyPair_fingerprint                                                           smithy.SchemaExtensions
-	ePlaybackKeyPair_tags                                                                  smithy.SchemaExtensions
-	e_PlaybackKeyPairArn                                                                   smithy.SchemaExtensions
-	e_PlaybackKeyPairFingerprint                                                           smithy.SchemaExtensions
-	e_PlaybackKeyPairList                                                                  smithy.SchemaExtensions
-	e_PlaybackKeyPairList_member                                                           smithy.SchemaExtensions
-	e_PlaybackKeyPairName                                                                  smithy.SchemaExtensions
-	ePlaybackKeyPairSummary                                                                smithy.SchemaExtensions
-	ePlaybackKeyPairSummary_arn                                                            smithy.SchemaExtensions
-	ePlaybackKeyPairSummary_name                                                           smithy.SchemaExtensions
-	ePlaybackKeyPairSummary_tags                                                           smithy.SchemaExtensions
-	e_PlaybackPublicKeyMaterial                                                            smithy.SchemaExtensions
-	ePlaybackRestrictionPolicy                                                             smithy.SchemaExtensions
-	ePlaybackRestrictionPolicy_arn                                                         smithy.SchemaExtensions
-	ePlaybackRestrictionPolicy_allowedCountries                                            smithy.SchemaExtensions
-	ePlaybackRestrictionPolicy_allowedOrigins                                              smithy.SchemaExtensions
-	ePlaybackRestrictionPolicy_enableStrictOriginEnforcement                               smithy.SchemaExtensions
-	ePlaybackRestrictionPolicy_name                                                        smithy.SchemaExtensions
-	ePlaybackRestrictionPolicy_tags                                                        smithy.SchemaExtensions
-	e_PlaybackRestrictionPolicyAllowedCountry                                              smithy.SchemaExtensions
-	e_PlaybackRestrictionPolicyAllowedCountryList                                          smithy.SchemaExtensions
-	e_PlaybackRestrictionPolicyAllowedCountryList_member                                   smithy.SchemaExtensions
-	e_PlaybackRestrictionPolicyAllowedOrigin                                               smithy.SchemaExtensions
-	e_PlaybackRestrictionPolicyAllowedOriginList                                           smithy.SchemaExtensions
-	e_PlaybackRestrictionPolicyAllowedOriginList_member                                    smithy.SchemaExtensions
-	e_PlaybackRestrictionPolicyArn                                                         smithy.SchemaExtensions
-	e_PlaybackRestrictionPolicyEnableStrictOriginEnforcement                               smithy.SchemaExtensions
-	e_PlaybackRestrictionPolicyList                                                        smithy.SchemaExtensions
-	e_PlaybackRestrictionPolicyList_member                                                 smithy.SchemaExtensions
-	e_PlaybackRestrictionPolicyName                                                        smithy.SchemaExtensions
-	ePlaybackRestrictionPolicySummary                                                      smithy.SchemaExtensions
-	ePlaybackRestrictionPolicySummary_arn                                                  smithy.SchemaExtensions
-	ePlaybackRestrictionPolicySummary_allowedCountries                                     smithy.SchemaExtensions
-	ePlaybackRestrictionPolicySummary_allowedOrigins                                       smithy.SchemaExtensions
-	ePlaybackRestrictionPolicySummary_enableStrictOriginEnforcement                        smithy.SchemaExtensions
-	ePlaybackRestrictionPolicySummary_name                                                 smithy.SchemaExtensions
-	ePlaybackRestrictionPolicySummary_tags                                                 smithy.SchemaExtensions
-	e_PlaybackURL                                                                          smithy.SchemaExtensions
-	ePostRollConfiguration                                                                 smithy.SchemaExtensions
-	ePostRollConfiguration_durationSeconds                                                 smithy.SchemaExtensions
-	ePostRollConfiguration_enabled                                                         smithy.SchemaExtensions
-	eRecordingConfiguration                                                                smithy.SchemaExtensions
-	eRecordingConfiguration_arn                                                            smithy.SchemaExtensions
-	eRecordingConfiguration_name                                                           smithy.SchemaExtensions
-	eRecordingConfiguration_destinationConfiguration                                       smithy.SchemaExtensions
-	eRecordingConfiguration_state                                                          smithy.SchemaExtensions
-	eRecordingConfiguration_tags                                                           smithy.SchemaExtensions
-	eRecordingConfiguration_thumbnailConfiguration                                         smithy.SchemaExtensions
-	eRecordingConfiguration_recordingReconnectWindowSeconds                                smithy.SchemaExtensions
-	eRecordingConfiguration_renditionConfiguration                                         smithy.SchemaExtensions
-	e_RecordingConfigurationArn                                                            smithy.SchemaExtensions
-	e_RecordingConfigurationList                                                           smithy.SchemaExtensions
-	e_RecordingConfigurationList_member                                                    smithy.SchemaExtensions
-	e_RecordingConfigurationName                                                           smithy.SchemaExtensions
-	e_RecordingConfigurationState                                                          smithy.SchemaExtensions
-	eRecordingConfigurationSummary                                                         smithy.SchemaExtensions
-	eRecordingConfigurationSummary_arn                                                     smithy.SchemaExtensions
-	eRecordingConfigurationSummary_name                                                    smithy.SchemaExtensions
-	eRecordingConfigurationSummary_destinationConfiguration                                smithy.SchemaExtensions
-	eRecordingConfigurationSummary_state                                                   smithy.SchemaExtensions
-	eRecordingConfigurationSummary_tags                                                    smithy.SchemaExtensions
-	e_RecordingMode                                                                        smithy.SchemaExtensions
-	e_RecordingReconnectWindowSeconds                                                      smithy.SchemaExtensions
-	eRenditionConfiguration                                                                smithy.SchemaExtensions
-	eRenditionConfiguration_renditionSelection                                             smithy.SchemaExtensions
-	eRenditionConfiguration_renditions                                                     smithy.SchemaExtensions
-	eRenditionConfigurationRendition                                                       smithy.SchemaExtensions
-	eRenditionConfigurationRendition_SD                                                    smithy.SchemaExtensions
-	eRenditionConfigurationRendition_HD                                                    smithy.SchemaExtensions
-	eRenditionConfigurationRendition_FULL_HD                                               smithy.SchemaExtensions
-	eRenditionConfigurationRendition_LOWEST_RESOLUTION                                     smithy.SchemaExtensions
-	e_RenditionConfigurationRenditionList                                                  smithy.SchemaExtensions
-	e_RenditionConfigurationRenditionList_member                                           smithy.SchemaExtensions
-	e_RenditionConfigurationRenditionSelection                                             smithy.SchemaExtensions
-	e_ResourceArn                                                                          smithy.SchemaExtensions
-	eResourceNotFoundException                                                             smithy.SchemaExtensions
-	eResourceNotFoundException_accessControlAllowOrigin                                    smithy.SchemaExtensions
-	eResourceNotFoundException_accessControlExposeHeaders                                  smithy.SchemaExtensions
-	eResourceNotFoundException_cacheControl                                                smithy.SchemaExtensions
-	eResourceNotFoundException_contentSecurityPolicy                                       smithy.SchemaExtensions
-	eResourceNotFoundException_strictTransportSecurity                                     smithy.SchemaExtensions
-	eResourceNotFoundException_xContentTypeOptions                                         smithy.SchemaExtensions
-	eResourceNotFoundException_xFrameOptions                                               smithy.SchemaExtensions
-	eResourceNotFoundException_xAmznErrorType                                              smithy.SchemaExtensions
-	eResourceNotFoundException_exceptionMessage                                            smithy.SchemaExtensions
-	e_S3DestinationBucketName                                                              smithy.SchemaExtensions
-	eS3DestinationConfiguration                                                            smithy.SchemaExtensions
-	eS3DestinationConfiguration_bucketName                                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_accessControlAllowOrigin                                smithy.SchemaExtensions
-	eServiceQuotaExceededException_accessControlExposeHeaders                              smithy.SchemaExtensions
-	eServiceQuotaExceededException_cacheControl                                            smithy.SchemaExtensions
-	eServiceQuotaExceededException_contentSecurityPolicy                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_strictTransportSecurity                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_xContentTypeOptions                                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_xFrameOptions                                           smithy.SchemaExtensions
-	eServiceQuotaExceededException_xAmznErrorType                                          smithy.SchemaExtensions
-	eServiceQuotaExceededException_exceptionMessage                                        smithy.SchemaExtensions
-	eServiceUnavailable                                                                    smithy.SchemaExtensions
-	eServiceUnavailable_accessControlAllowOrigin                                           smithy.SchemaExtensions
-	eServiceUnavailable_accessControlExposeHeaders                                         smithy.SchemaExtensions
-	eServiceUnavailable_cacheControl                                                       smithy.SchemaExtensions
-	eServiceUnavailable_contentSecurityPolicy                                              smithy.SchemaExtensions
-	eServiceUnavailable_strictTransportSecurity                                            smithy.SchemaExtensions
-	eServiceUnavailable_xContentTypeOptions                                                smithy.SchemaExtensions
-	eServiceUnavailable_xFrameOptions                                                      smithy.SchemaExtensions
-	eServiceUnavailable_xAmznErrorType                                                     smithy.SchemaExtensions
-	eServiceUnavailable_exceptionMessage                                                   smithy.SchemaExtensions
-	eSrt                                                                                   smithy.SchemaExtensions
-	eSrt_endpoint                                                                          smithy.SchemaExtensions
-	eSrt_passphrase                                                                        smithy.SchemaExtensions
-	e_SrtEndpoint                                                                          smithy.SchemaExtensions
-	e_SrtPassphrase                                                                        smithy.SchemaExtensions
-	eStream                                                                                smithy.SchemaExtensions
-	eStream_channelArn                                                                     smithy.SchemaExtensions
-	eStream_streamId                                                                       smithy.SchemaExtensions
-	eStream_playbackUrl                                                                    smithy.SchemaExtensions
-	eStream_startTime                                                                      smithy.SchemaExtensions
-	eStream_state                                                                          smithy.SchemaExtensions
-	eStream_health                                                                         smithy.SchemaExtensions
-	eStream_viewerCount                                                                    smithy.SchemaExtensions
-	eStreamEvent                                                                           smithy.SchemaExtensions
-	eStreamEvent_name                                                                      smithy.SchemaExtensions
-	eStreamEvent_type                                                                      smithy.SchemaExtensions
-	eStreamEvent_eventTime                                                                 smithy.SchemaExtensions
-	eStreamEvent_code                                                                      smithy.SchemaExtensions
-	e_StreamEvents                                                                         smithy.SchemaExtensions
-	e_StreamEvents_member                                                                  smithy.SchemaExtensions
-	eStreamFilters                                                                         smithy.SchemaExtensions
-	eStreamFilters_health                                                                  smithy.SchemaExtensions
-	e_StreamHealth                                                                         smithy.SchemaExtensions
-	e_StreamId                                                                             smithy.SchemaExtensions
-	eStreamKey                                                                             smithy.SchemaExtensions
-	eStreamKey_arn                                                                         smithy.SchemaExtensions
-	eStreamKey_value                                                                       smithy.SchemaExtensions
-	eStreamKey_channelArn                                                                  smithy.SchemaExtensions
-	eStreamKey_tags                                                                        smithy.SchemaExtensions
-	e_StreamKeyArn                                                                         smithy.SchemaExtensions
-	e_StreamKeyArnList                                                                     smithy.SchemaExtensions
-	e_StreamKeyArnList_member                                                              smithy.SchemaExtensions
-	e_StreamKeyList                                                                        smithy.SchemaExtensions
-	e_StreamKeyList_member                                                                 smithy.SchemaExtensions
-	e_StreamKeys                                                                           smithy.SchemaExtensions
-	e_StreamKeys_member                                                                    smithy.SchemaExtensions
-	eStreamKeySummary                                                                      smithy.SchemaExtensions
-	eStreamKeySummary_arn                                                                  smithy.SchemaExtensions
-	eStreamKeySummary_channelArn                                                           smithy.SchemaExtensions
-	eStreamKeySummary_tags                                                                 smithy.SchemaExtensions
-	e_StreamKeyValue                                                                       smithy.SchemaExtensions
-	e_StreamList                                                                           smithy.SchemaExtensions
-	e_StreamList_member                                                                    smithy.SchemaExtensions
-	e_StreamMetadata                                                                       smithy.SchemaExtensions
-	eStreamSession                                                                         smithy.SchemaExtensions
-	eStreamSession_streamId                                                                smithy.SchemaExtensions
-	eStreamSession_startTime                                                               smithy.SchemaExtensions
-	eStreamSession_endTime                                                                 smithy.SchemaExtensions
-	eStreamSession_channel                                                                 smithy.SchemaExtensions
-	eStreamSession_ingestConfiguration                                                     smithy.SchemaExtensions
-	eStreamSession_ingestConfigurations                                                    smithy.SchemaExtensions
-	eStreamSession_recordingConfiguration                                                  smithy.SchemaExtensions
-	eStreamSession_truncatedEvents                                                         smithy.SchemaExtensions
-	eStreamSession_failoverSlateConfiguration                                              smithy.SchemaExtensions
-	e_StreamSessionList                                                                    smithy.SchemaExtensions
-	e_StreamSessionList_member                                                             smithy.SchemaExtensions
-	eStreamSessionSummary                                                                  smithy.SchemaExtensions
-	eStreamSessionSummary_streamId                                                         smithy.SchemaExtensions
-	eStreamSessionSummary_startTime                                                        smithy.SchemaExtensions
-	eStreamSessionSummary_endTime                                                          smithy.SchemaExtensions
-	eStreamSessionSummary_hasErrorEvent                                                    smithy.SchemaExtensions
-	e_StreamStartTime                                                                      smithy.SchemaExtensions
-	e_StreamState                                                                          smithy.SchemaExtensions
-	eStreamSummary                                                                         smithy.SchemaExtensions
-	eStreamSummary_channelArn                                                              smithy.SchemaExtensions
-	eStreamSummary_streamId                                                                smithy.SchemaExtensions
-	eStreamSummary_state                                                                   smithy.SchemaExtensions
-	eStreamSummary_health                                                                  smithy.SchemaExtensions
-	eStreamSummary_viewerCount                                                             smithy.SchemaExtensions
-	eStreamSummary_startTime                                                               smithy.SchemaExtensions
-	eStreamUnavailable                                                                     smithy.SchemaExtensions
-	eStreamUnavailable_accessControlAllowOrigin                                            smithy.SchemaExtensions
-	eStreamUnavailable_accessControlExposeHeaders                                          smithy.SchemaExtensions
-	eStreamUnavailable_cacheControl                                                        smithy.SchemaExtensions
-	eStreamUnavailable_contentSecurityPolicy                                               smithy.SchemaExtensions
-	eStreamUnavailable_strictTransportSecurity                                             smithy.SchemaExtensions
-	eStreamUnavailable_xContentTypeOptions                                                 smithy.SchemaExtensions
-	eStreamUnavailable_xFrameOptions                                                       smithy.SchemaExtensions
-	eStreamUnavailable_xAmznErrorType                                                      smithy.SchemaExtensions
-	eStreamUnavailable_exceptionMessage                                                    smithy.SchemaExtensions
-	e_StreamViewerCount                                                                    smithy.SchemaExtensions
-	e_String                                                                               smithy.SchemaExtensions
-	e_TagKey                                                                               smithy.SchemaExtensions
-	e_TagKeyList                                                                           smithy.SchemaExtensions
-	e_TagKeyList_member                                                                    smithy.SchemaExtensions
-	e_Tags                                                                                 smithy.SchemaExtensions
-	e_Tags_key                                                                             smithy.SchemaExtensions
-	e_Tags_value                                                                           smithy.SchemaExtensions
-	e_TagValue                                                                             smithy.SchemaExtensions
-	e_TargetIntervalSeconds                                                                smithy.SchemaExtensions
-	eThrottlingException                                                                   smithy.SchemaExtensions
-	eThrottlingException_accessControlAllowOrigin                                          smithy.SchemaExtensions
-	eThrottlingException_accessControlExposeHeaders                                        smithy.SchemaExtensions
-	eThrottlingException_cacheControl                                                      smithy.SchemaExtensions
-	eThrottlingException_contentSecurityPolicy                                             smithy.SchemaExtensions
-	eThrottlingException_strictTransportSecurity                                           smithy.SchemaExtensions
-	eThrottlingException_xContentTypeOptions                                               smithy.SchemaExtensions
-	eThrottlingException_xFrameOptions                                                     smithy.SchemaExtensions
-	eThrottlingException_xAmznErrorType                                                    smithy.SchemaExtensions
-	eThrottlingException_exceptionMessage                                                  smithy.SchemaExtensions
-	eThumbnailConfiguration                                                                smithy.SchemaExtensions
-	eThumbnailConfiguration_recordingMode                                                  smithy.SchemaExtensions
-	eThumbnailConfiguration_targetIntervalSeconds                                          smithy.SchemaExtensions
-	eThumbnailConfiguration_resolution                                                     smithy.SchemaExtensions
-	eThumbnailConfiguration_storage                                                        smithy.SchemaExtensions
-	eThumbnailConfigurationResolution                                                      smithy.SchemaExtensions
-	eThumbnailConfigurationResolution_SD                                                   smithy.SchemaExtensions
-	eThumbnailConfigurationResolution_HD                                                   smithy.SchemaExtensions
-	eThumbnailConfigurationResolution_FULL_HD                                              smithy.SchemaExtensions
-	eThumbnailConfigurationResolution_LOWEST_RESOLUTION                                    smithy.SchemaExtensions
-	e_ThumbnailConfigurationStorage                                                        smithy.SchemaExtensions
-	e_ThumbnailConfigurationStorageList                                                    smithy.SchemaExtensions
-	e_ThumbnailConfigurationStorageList_member                                             smithy.SchemaExtensions
-	e_Time                                                                                 smithy.SchemaExtensions
-	eTranscodePreset                                                                       smithy.SchemaExtensions
-	eTranscodePreset_HigherBandwidthTranscodePreset                                        smithy.SchemaExtensions
-	eTranscodePreset_ConstrainedBandwidthTranscodePreset                                   smithy.SchemaExtensions
-	eValidationException                                                                   smithy.SchemaExtensions
-	eValidationException_accessControlAllowOrigin                                          smithy.SchemaExtensions
-	eValidationException_accessControlExposeHeaders                                        smithy.SchemaExtensions
-	eValidationException_cacheControl                                                      smithy.SchemaExtensions
-	eValidationException_contentSecurityPolicy                                             smithy.SchemaExtensions
-	eValidationException_strictTransportSecurity                                           smithy.SchemaExtensions
-	eValidationException_xContentTypeOptions                                               smithy.SchemaExtensions
-	eValidationException_xFrameOptions                                                     smithy.SchemaExtensions
-	eValidationException_xAmznErrorType                                                    smithy.SchemaExtensions
-	eValidationException_exceptionMessage                                                  smithy.SchemaExtensions
-	eVideoConfiguration                                                                    smithy.SchemaExtensions
-	eVideoConfiguration_avcProfile                                                         smithy.SchemaExtensions
-	eVideoConfiguration_avcLevel                                                           smithy.SchemaExtensions
-	eVideoConfiguration_codec                                                              smithy.SchemaExtensions
-	eVideoConfiguration_encoder                                                            smithy.SchemaExtensions
-	eVideoConfiguration_targetBitrate                                                      smithy.SchemaExtensions
-	eVideoConfiguration_targetFramerate                                                    smithy.SchemaExtensions
-	eVideoConfiguration_videoHeight                                                        smithy.SchemaExtensions
-	eVideoConfiguration_videoWidth                                                         smithy.SchemaExtensions
-	eVideoConfiguration_level                                                              smithy.SchemaExtensions
-	eVideoConfiguration_track                                                              smithy.SchemaExtensions
-	eVideoConfiguration_profile                                                            smithy.SchemaExtensions
-	e_VideoConfigurationList                                                               smithy.SchemaExtensions
-	e_VideoConfigurationList_member                                                        smithy.SchemaExtensions
-	e_ViewerId                                                                             smithy.SchemaExtensions
-	e_ViewerSessionVersion                                                                 smithy.SchemaExtensions
-	eBatchGetChannelRequest                                                                smithy.SchemaExtensions
-	eBatchGetChannelRequest_arns                                                           smithy.SchemaExtensions
-	eBatchGetChannelResponse                                                               smithy.SchemaExtensions
-	eBatchGetChannelResponse_accessControlAllowOrigin                                      smithy.SchemaExtensions
-	eBatchGetChannelResponse_accessControlExposeHeaders                                    smithy.SchemaExtensions
-	eBatchGetChannelResponse_cacheControl                                                  smithy.SchemaExtensions
-	eBatchGetChannelResponse_contentSecurityPolicy                                         smithy.SchemaExtensions
-	eBatchGetChannelResponse_strictTransportSecurity                                       smithy.SchemaExtensions
-	eBatchGetChannelResponse_xContentTypeOptions                                           smithy.SchemaExtensions
-	eBatchGetChannelResponse_xFrameOptions                                                 smithy.SchemaExtensions
-	eBatchGetChannelResponse_channels                                                      smithy.SchemaExtensions
-	eBatchGetChannelResponse_errors                                                        smithy.SchemaExtensions
-	eBatchGetStreamKeyRequest                                                              smithy.SchemaExtensions
-	eBatchGetStreamKeyRequest_arns                                                         smithy.SchemaExtensions
-	eBatchGetStreamKeyResponse                                                             smithy.SchemaExtensions
-	eBatchGetStreamKeyResponse_accessControlAllowOrigin                                    smithy.SchemaExtensions
-	eBatchGetStreamKeyResponse_accessControlExposeHeaders                                  smithy.SchemaExtensions
-	eBatchGetStreamKeyResponse_cacheControl                                                smithy.SchemaExtensions
-	eBatchGetStreamKeyResponse_contentSecurityPolicy                                       smithy.SchemaExtensions
-	eBatchGetStreamKeyResponse_strictTransportSecurity                                     smithy.SchemaExtensions
-	eBatchGetStreamKeyResponse_xContentTypeOptions                                         smithy.SchemaExtensions
-	eBatchGetStreamKeyResponse_xFrameOptions                                               smithy.SchemaExtensions
-	eBatchGetStreamKeyResponse_streamKeys                                                  smithy.SchemaExtensions
-	eBatchGetStreamKeyResponse_errors                                                      smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationRequest                                              smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationRequest_viewerSessions                               smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationResponse                                             smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationResponse_accessControlAllowOrigin                    smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationResponse_accessControlExposeHeaders                  smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationResponse_cacheControl                                smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationResponse_contentSecurityPolicy                       smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationResponse_strictTransportSecurity                     smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationResponse_xContentTypeOptions                         smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationResponse_xFrameOptions                               smithy.SchemaExtensions
-	eBatchStartViewerSessionRevocationResponse_errors                                      smithy.SchemaExtensions
-	eCreateAdConfigurationRequest                                                          smithy.SchemaExtensions
-	eCreateAdConfigurationRequest_name                                                     smithy.SchemaExtensions
-	eCreateAdConfigurationRequest_mediaTailorPlaybackConfigurations                        smithy.SchemaExtensions
-	eCreateAdConfigurationRequest_postRollConfiguration                                    smithy.SchemaExtensions
-	eCreateAdConfigurationRequest_tags                                                     smithy.SchemaExtensions
-	eCreateAdConfigurationResponse                                                         smithy.SchemaExtensions
-	eCreateAdConfigurationResponse_adConfiguration                                         smithy.SchemaExtensions
-	eCreateChannelRequest                                                                  smithy.SchemaExtensions
-	eCreateChannelRequest_name                                                             smithy.SchemaExtensions
-	eCreateChannelRequest_latencyMode                                                      smithy.SchemaExtensions
-	eCreateChannelRequest_type                                                             smithy.SchemaExtensions
-	eCreateChannelRequest_authorized                                                       smithy.SchemaExtensions
-	eCreateChannelRequest_recordingConfigurationArn                                        smithy.SchemaExtensions
-	eCreateChannelRequest_tags                                                             smithy.SchemaExtensions
-	eCreateChannelRequest_insecureIngest                                                   smithy.SchemaExtensions
-	eCreateChannelRequest_preset                                                           smithy.SchemaExtensions
-	eCreateChannelRequest_playbackRestrictionPolicyArn                                     smithy.SchemaExtensions
-	eCreateChannelRequest_multitrackInputConfiguration                                     smithy.SchemaExtensions
-	eCreateChannelRequest_containerFormat                                                  smithy.SchemaExtensions
-	eCreateChannelRequest_adConfigurationArn                                               smithy.SchemaExtensions
-	eCreateChannelRequest_failoverSlateConfigurationArn                                    smithy.SchemaExtensions
-	eCreateChannelResponse                                                                 smithy.SchemaExtensions
-	eCreateChannelResponse_channel                                                         smithy.SchemaExtensions
-	eCreateChannelResponse_streamKey                                                       smithy.SchemaExtensions
-	eCreateFailoverSlateConfigurationRequest                                               smithy.SchemaExtensions
-	eCreateFailoverSlateConfigurationRequest_name                                          smithy.SchemaExtensions
-	eCreateFailoverSlateConfigurationRequest_activationThresholdSeconds                    smithy.SchemaExtensions
-	eCreateFailoverSlateConfigurationRequest_minSlateDisplaySeconds                        smithy.SchemaExtensions
-	eCreateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds                        smithy.SchemaExtensions
-	eCreateFailoverSlateConfigurationRequest_tags                                          smithy.SchemaExtensions
-	eCreateFailoverSlateConfigurationResponse                                              smithy.SchemaExtensions
-	eCreateFailoverSlateConfigurationResponse_failoverSlateConfiguration                   smithy.SchemaExtensions
-	eCreatePlaybackRestrictionPolicyRequest                                                smithy.SchemaExtensions
-	eCreatePlaybackRestrictionPolicyRequest_allowedCountries                               smithy.SchemaExtensions
-	eCreatePlaybackRestrictionPolicyRequest_allowedOrigins                                 smithy.SchemaExtensions
-	eCreatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement                  smithy.SchemaExtensions
-	eCreatePlaybackRestrictionPolicyRequest_name                                           smithy.SchemaExtensions
-	eCreatePlaybackRestrictionPolicyRequest_tags                                           smithy.SchemaExtensions
-	eCreatePlaybackRestrictionPolicyResponse                                               smithy.SchemaExtensions
-	eCreatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy                     smithy.SchemaExtensions
-	eCreateRecordingConfigurationRequest                                                   smithy.SchemaExtensions
-	eCreateRecordingConfigurationRequest_name                                              smithy.SchemaExtensions
-	eCreateRecordingConfigurationRequest_destinationConfiguration                          smithy.SchemaExtensions
-	eCreateRecordingConfigurationRequest_tags                                              smithy.SchemaExtensions
-	eCreateRecordingConfigurationRequest_thumbnailConfiguration                            smithy.SchemaExtensions
-	eCreateRecordingConfigurationRequest_recordingReconnectWindowSeconds                   smithy.SchemaExtensions
-	eCreateRecordingConfigurationRequest_renditionConfiguration                            smithy.SchemaExtensions
-	eCreateRecordingConfigurationResponse                                                  smithy.SchemaExtensions
-	eCreateRecordingConfigurationResponse_recordingConfiguration                           smithy.SchemaExtensions
-	eCreateStreamKeyRequest                                                                smithy.SchemaExtensions
-	eCreateStreamKeyRequest_channelArn                                                     smithy.SchemaExtensions
-	eCreateStreamKeyRequest_tags                                                           smithy.SchemaExtensions
-	eCreateStreamKeyResponse                                                               smithy.SchemaExtensions
-	eCreateStreamKeyResponse_streamKey                                                     smithy.SchemaExtensions
-	eDeleteAdConfigurationRequest                                                          smithy.SchemaExtensions
-	eDeleteAdConfigurationRequest_arn                                                      smithy.SchemaExtensions
-	eDeleteChannelRequest                                                                  smithy.SchemaExtensions
-	eDeleteChannelRequest_arn                                                              smithy.SchemaExtensions
-	eDeleteFailoverSlateConfigurationRequest                                               smithy.SchemaExtensions
-	eDeleteFailoverSlateConfigurationRequest_arn                                           smithy.SchemaExtensions
-	eDeletePlaybackKeyPairRequest                                                          smithy.SchemaExtensions
-	eDeletePlaybackKeyPairRequest_arn                                                      smithy.SchemaExtensions
-	eDeletePlaybackKeyPairResponse                                                         smithy.SchemaExtensions
-	eDeletePlaybackRestrictionPolicyRequest                                                smithy.SchemaExtensions
-	eDeletePlaybackRestrictionPolicyRequest_arn                                            smithy.SchemaExtensions
-	eDeleteRecordingConfigurationRequest                                                   smithy.SchemaExtensions
-	eDeleteRecordingConfigurationRequest_arn                                               smithy.SchemaExtensions
-	eDeleteStreamKeyRequest                                                                smithy.SchemaExtensions
-	eDeleteStreamKeyRequest_arn                                                            smithy.SchemaExtensions
-	eGetAdConfigurationRequest                                                             smithy.SchemaExtensions
-	eGetAdConfigurationRequest_arn                                                         smithy.SchemaExtensions
-	eGetAdConfigurationResponse                                                            smithy.SchemaExtensions
-	eGetAdConfigurationResponse_adConfiguration                                            smithy.SchemaExtensions
-	eGetChannelRequest                                                                     smithy.SchemaExtensions
-	eGetChannelRequest_arn                                                                 smithy.SchemaExtensions
-	eGetChannelResponse                                                                    smithy.SchemaExtensions
-	eGetChannelResponse_channel                                                            smithy.SchemaExtensions
-	eGetFailoverSlateConfigurationRequest                                                  smithy.SchemaExtensions
-	eGetFailoverSlateConfigurationRequest_arn                                              smithy.SchemaExtensions
-	eGetFailoverSlateConfigurationResponse                                                 smithy.SchemaExtensions
-	eGetFailoverSlateConfigurationResponse_failoverSlateConfiguration                      smithy.SchemaExtensions
-	eGetPlaybackKeyPairRequest                                                             smithy.SchemaExtensions
-	eGetPlaybackKeyPairRequest_arn                                                         smithy.SchemaExtensions
-	eGetPlaybackKeyPairResponse                                                            smithy.SchemaExtensions
-	eGetPlaybackKeyPairResponse_keyPair                                                    smithy.SchemaExtensions
-	eGetPlaybackRestrictionPolicyRequest                                                   smithy.SchemaExtensions
-	eGetPlaybackRestrictionPolicyRequest_arn                                               smithy.SchemaExtensions
-	eGetPlaybackRestrictionPolicyResponse                                                  smithy.SchemaExtensions
-	eGetPlaybackRestrictionPolicyResponse_playbackRestrictionPolicy                        smithy.SchemaExtensions
-	eGetRecordingConfigurationRequest                                                      smithy.SchemaExtensions
-	eGetRecordingConfigurationRequest_arn                                                  smithy.SchemaExtensions
-	eGetRecordingConfigurationResponse                                                     smithy.SchemaExtensions
-	eGetRecordingConfigurationResponse_recordingConfiguration                              smithy.SchemaExtensions
-	eGetStreamRequest                                                                      smithy.SchemaExtensions
-	eGetStreamRequest_channelArn                                                           smithy.SchemaExtensions
-	eGetStreamKeyRequest                                                                   smithy.SchemaExtensions
-	eGetStreamKeyRequest_arn                                                               smithy.SchemaExtensions
-	eGetStreamKeyResponse                                                                  smithy.SchemaExtensions
-	eGetStreamKeyResponse_streamKey                                                        smithy.SchemaExtensions
-	eGetStreamResponse                                                                     smithy.SchemaExtensions
-	eGetStreamResponse_stream                                                              smithy.SchemaExtensions
-	eGetStreamSessionRequest                                                               smithy.SchemaExtensions
-	eGetStreamSessionRequest_channelArn                                                    smithy.SchemaExtensions
-	eGetStreamSessionRequest_streamId                                                      smithy.SchemaExtensions
-	eGetStreamSessionResponse                                                              smithy.SchemaExtensions
-	eGetStreamSessionResponse_streamSession                                                smithy.SchemaExtensions
-	eImportPlaybackKeyPairRequest                                                          smithy.SchemaExtensions
-	eImportPlaybackKeyPairRequest_publicKeyMaterial                                        smithy.SchemaExtensions
-	eImportPlaybackKeyPairRequest_name                                                     smithy.SchemaExtensions
-	eImportPlaybackKeyPairRequest_tags                                                     smithy.SchemaExtensions
-	eImportPlaybackKeyPairResponse                                                         smithy.SchemaExtensions
-	eImportPlaybackKeyPairResponse_keyPair                                                 smithy.SchemaExtensions
-	eInsertAdBreakRequest                                                                  smithy.SchemaExtensions
-	eInsertAdBreakRequest_channelArn                                                       smithy.SchemaExtensions
-	eInsertAdBreakRequest_durationSeconds                                                  smithy.SchemaExtensions
-	eInsertAdBreakRequest_adBreakId                                                        smithy.SchemaExtensions
-	eInsertAdBreakRequest_targetStartAt                                                    smithy.SchemaExtensions
-	eInsertAdBreakResponse                                                                 smithy.SchemaExtensions
-	eInsertAdBreakResponse_adBreakId                                                       smithy.SchemaExtensions
-	eInsertAdBreakResponse_targetStartAt                                                   smithy.SchemaExtensions
-	eListAdConfigurationsRequest                                                           smithy.SchemaExtensions
-	eListAdConfigurationsRequest_nextToken                                                 smithy.SchemaExtensions
-	eListAdConfigurationsRequest_maxResults                                                smithy.SchemaExtensions
-	eListAdConfigurationsResponse                                                          smithy.SchemaExtensions
-	eListAdConfigurationsResponse_adConfigurations                                         smithy.SchemaExtensions
-	eListAdConfigurationsResponse_nextToken                                                smithy.SchemaExtensions
-	eListChannelsRequest                                                                   smithy.SchemaExtensions
-	eListChannelsRequest_filterByName                                                      smithy.SchemaExtensions
-	eListChannelsRequest_filterByRecordingConfigurationArn                                 smithy.SchemaExtensions
-	eListChannelsRequest_filterByPlaybackRestrictionPolicyArn                              smithy.SchemaExtensions
-	eListChannelsRequest_filterByAdConfigurationArn                                        smithy.SchemaExtensions
-	eListChannelsRequest_filterByFailoverSlateConfigurationArn                             smithy.SchemaExtensions
-	eListChannelsRequest_nextToken                                                         smithy.SchemaExtensions
-	eListChannelsRequest_maxResults                                                        smithy.SchemaExtensions
-	eListChannelsResponse                                                                  smithy.SchemaExtensions
-	eListChannelsResponse_channels                                                         smithy.SchemaExtensions
-	eListChannelsResponse_nextToken                                                        smithy.SchemaExtensions
-	eListFailoverSlateConfigurationsRequest                                                smithy.SchemaExtensions
-	eListFailoverSlateConfigurationsRequest_nextToken                                      smithy.SchemaExtensions
-	eListFailoverSlateConfigurationsRequest_maxResults                                     smithy.SchemaExtensions
-	eListFailoverSlateConfigurationsResponse                                               smithy.SchemaExtensions
-	eListFailoverSlateConfigurationsResponse_failoverSlateConfigurations                   smithy.SchemaExtensions
-	eListFailoverSlateConfigurationsResponse_nextToken                                     smithy.SchemaExtensions
-	eListPlaybackKeyPairsRequest                                                           smithy.SchemaExtensions
-	eListPlaybackKeyPairsRequest_nextToken                                                 smithy.SchemaExtensions
-	eListPlaybackKeyPairsRequest_maxResults                                                smithy.SchemaExtensions
-	eListPlaybackKeyPairsResponse                                                          smithy.SchemaExtensions
-	eListPlaybackKeyPairsResponse_keyPairs                                                 smithy.SchemaExtensions
-	eListPlaybackKeyPairsResponse_nextToken                                                smithy.SchemaExtensions
-	eListPlaybackRestrictionPoliciesRequest                                                smithy.SchemaExtensions
-	eListPlaybackRestrictionPoliciesRequest_nextToken                                      smithy.SchemaExtensions
-	eListPlaybackRestrictionPoliciesRequest_maxResults                                     smithy.SchemaExtensions
-	eListPlaybackRestrictionPoliciesResponse                                               smithy.SchemaExtensions
-	eListPlaybackRestrictionPoliciesResponse_playbackRestrictionPolicies                   smithy.SchemaExtensions
-	eListPlaybackRestrictionPoliciesResponse_nextToken                                     smithy.SchemaExtensions
-	eListRecordingConfigurationsRequest                                                    smithy.SchemaExtensions
-	eListRecordingConfigurationsRequest_nextToken                                          smithy.SchemaExtensions
-	eListRecordingConfigurationsRequest_maxResults                                         smithy.SchemaExtensions
-	eListRecordingConfigurationsResponse                                                   smithy.SchemaExtensions
-	eListRecordingConfigurationsResponse_recordingConfigurations                           smithy.SchemaExtensions
-	eListRecordingConfigurationsResponse_nextToken                                         smithy.SchemaExtensions
-	eListStreamKeysRequest                                                                 smithy.SchemaExtensions
-	eListStreamKeysRequest_channelArn                                                      smithy.SchemaExtensions
-	eListStreamKeysRequest_nextToken                                                       smithy.SchemaExtensions
-	eListStreamKeysRequest_maxResults                                                      smithy.SchemaExtensions
-	eListStreamKeysResponse                                                                smithy.SchemaExtensions
-	eListStreamKeysResponse_streamKeys                                                     smithy.SchemaExtensions
-	eListStreamKeysResponse_nextToken                                                      smithy.SchemaExtensions
-	eListStreamSessionsRequest                                                             smithy.SchemaExtensions
-	eListStreamSessionsRequest_channelArn                                                  smithy.SchemaExtensions
-	eListStreamSessionsRequest_nextToken                                                   smithy.SchemaExtensions
-	eListStreamSessionsRequest_maxResults                                                  smithy.SchemaExtensions
-	eListStreamSessionsResponse                                                            smithy.SchemaExtensions
-	eListStreamSessionsResponse_streamSessions                                             smithy.SchemaExtensions
-	eListStreamSessionsResponse_nextToken                                                  smithy.SchemaExtensions
-	eListStreamsRequest                                                                    smithy.SchemaExtensions
-	eListStreamsRequest_filterBy                                                           smithy.SchemaExtensions
-	eListStreamsRequest_nextToken                                                          smithy.SchemaExtensions
-	eListStreamsRequest_maxResults                                                         smithy.SchemaExtensions
-	eListStreamsResponse                                                                   smithy.SchemaExtensions
-	eListStreamsResponse_streams                                                           smithy.SchemaExtensions
-	eListStreamsResponse_nextToken                                                         smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                            smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                                smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                           smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                                      smithy.SchemaExtensions
-	ePutMetadataRequest                                                                    smithy.SchemaExtensions
-	ePutMetadataRequest_channelArn                                                         smithy.SchemaExtensions
-	ePutMetadataRequest_metadata                                                           smithy.SchemaExtensions
-	eStartViewerSessionRevocationRequest                                                   smithy.SchemaExtensions
-	eStartViewerSessionRevocationRequest_channelArn                                        smithy.SchemaExtensions
-	eStartViewerSessionRevocationRequest_viewerId                                          smithy.SchemaExtensions
-	eStartViewerSessionRevocationRequest_viewerSessionVersionsLessThanOrEqualTo            smithy.SchemaExtensions
-	eStartViewerSessionRevocationResponse                                                  smithy.SchemaExtensions
-	eStopStreamRequest                                                                     smithy.SchemaExtensions
-	eStopStreamRequest_channelArn                                                          smithy.SchemaExtensions
-	eStopStreamResponse                                                                    smithy.SchemaExtensions
-	eTagResourceRequest                                                                    smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                                        smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                               smithy.SchemaExtensions
-	eTagResourceResponse                                                                   smithy.SchemaExtensions
-	eUntagResourceRequest                                                                  smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                                      smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                                          smithy.SchemaExtensions
-	eUntagResourceResponse                                                                 smithy.SchemaExtensions
-	eUpdateAdConfigurationRequest                                                          smithy.SchemaExtensions
-	eUpdateAdConfigurationRequest_arn                                                      smithy.SchemaExtensions
-	eUpdateAdConfigurationRequest_name                                                     smithy.SchemaExtensions
-	eUpdateAdConfigurationRequest_mediaTailorPlaybackConfigurations                        smithy.SchemaExtensions
-	eUpdateAdConfigurationRequest_postRollConfiguration                                    smithy.SchemaExtensions
-	eUpdateAdConfigurationResponse                                                         smithy.SchemaExtensions
-	eUpdateAdConfigurationResponse_adConfiguration                                         smithy.SchemaExtensions
-	eUpdateChannelRequest                                                                  smithy.SchemaExtensions
-	eUpdateChannelRequest_arn                                                              smithy.SchemaExtensions
-	eUpdateChannelRequest_name                                                             smithy.SchemaExtensions
-	eUpdateChannelRequest_latencyMode                                                      smithy.SchemaExtensions
-	eUpdateChannelRequest_type                                                             smithy.SchemaExtensions
-	eUpdateChannelRequest_authorized                                                       smithy.SchemaExtensions
-	eUpdateChannelRequest_recordingConfigurationArn                                        smithy.SchemaExtensions
-	eUpdateChannelRequest_insecureIngest                                                   smithy.SchemaExtensions
-	eUpdateChannelRequest_preset                                                           smithy.SchemaExtensions
-	eUpdateChannelRequest_playbackRestrictionPolicyArn                                     smithy.SchemaExtensions
-	eUpdateChannelRequest_multitrackInputConfiguration                                     smithy.SchemaExtensions
-	eUpdateChannelRequest_containerFormat                                                  smithy.SchemaExtensions
-	eUpdateChannelRequest_adConfigurationArn                                               smithy.SchemaExtensions
-	eUpdateChannelRequest_failoverSlateConfigurationArn                                    smithy.SchemaExtensions
-	eUpdateChannelResponse                                                                 smithy.SchemaExtensions
-	eUpdateChannelResponse_channel                                                         smithy.SchemaExtensions
-	eUpdateFailoverSlateConfigurationRequest                                               smithy.SchemaExtensions
-	eUpdateFailoverSlateConfigurationRequest_arn                                           smithy.SchemaExtensions
-	eUpdateFailoverSlateConfigurationRequest_name                                          smithy.SchemaExtensions
-	eUpdateFailoverSlateConfigurationRequest_activationThresholdSeconds                    smithy.SchemaExtensions
-	eUpdateFailoverSlateConfigurationRequest_minSlateDisplaySeconds                        smithy.SchemaExtensions
-	eUpdateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds                        smithy.SchemaExtensions
-	eUpdateFailoverSlateConfigurationResponse                                              smithy.SchemaExtensions
-	eUpdateFailoverSlateConfigurationResponse_failoverSlateConfiguration                   smithy.SchemaExtensions
-	eUpdatePlaybackRestrictionPolicyRequest                                                smithy.SchemaExtensions
-	eUpdatePlaybackRestrictionPolicyRequest_arn                                            smithy.SchemaExtensions
-	eUpdatePlaybackRestrictionPolicyRequest_allowedCountries                               smithy.SchemaExtensions
-	eUpdatePlaybackRestrictionPolicyRequest_allowedOrigins                                 smithy.SchemaExtensions
-	eUpdatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement                  smithy.SchemaExtensions
-	eUpdatePlaybackRestrictionPolicyRequest_name                                           smithy.SchemaExtensions
-	eUpdatePlaybackRestrictionPolicyResponse                                               smithy.SchemaExtensions
-	eUpdatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy                     smithy.SchemaExtensions
+const ns = "com.amazonaws.ivs"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iBatchGetChannel                                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchGetChannel"}
-	iBatchGetStreamKey                                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchGetStreamKey"}
-	iBatchStartViewerSessionRevocation                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchStartViewerSessionRevocation"}
-	iCreateAdConfiguration                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateAdConfiguration"}
-	iCreateChannel                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateChannel"}
-	iCreateFailoverSlateConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateFailoverSlateConfiguration"}
-	iCreatePlaybackRestrictionPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreatePlaybackRestrictionPolicy"}
-	iCreateRecordingConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateRecordingConfiguration"}
-	iCreateStreamKey                                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateStreamKey"}
-	iDeleteAdConfiguration                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeleteAdConfiguration"}
-	iDeleteChannel                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeleteChannel"}
-	iDeleteFailoverSlateConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeleteFailoverSlateConfiguration"}
-	iDeletePlaybackKeyPair                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeletePlaybackKeyPair"}
-	iDeletePlaybackRestrictionPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeletePlaybackRestrictionPolicy"}
-	iDeleteRecordingConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeleteRecordingConfiguration"}
-	iDeleteStreamKey                                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeleteStreamKey"}
-	iGetAdConfiguration                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetAdConfiguration"}
-	iGetChannel                                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetChannel"}
-	iGetFailoverSlateConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetFailoverSlateConfiguration"}
-	iGetPlaybackKeyPair                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetPlaybackKeyPair"}
-	iGetPlaybackRestrictionPolicy                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetPlaybackRestrictionPolicy"}
-	iGetRecordingConfiguration                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetRecordingConfiguration"}
-	iGetStream                                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetStream"}
-	iGetStreamKey                                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetStreamKey"}
-	iGetStreamSession                                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetStreamSession"}
-	iImportPlaybackKeyPair                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ImportPlaybackKeyPair"}
-	iInsertAdBreak                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "InsertAdBreak"}
-	iListAdConfigurations                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListAdConfigurations"}
-	iListChannels                                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListChannels"}
-	iListFailoverSlateConfigurations                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListFailoverSlateConfigurations"}
-	iListPlaybackKeyPairs                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListPlaybackKeyPairs"}
-	iListPlaybackRestrictionPolicies                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListPlaybackRestrictionPolicies"}
-	iListRecordingConfigurations                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListRecordingConfigurations"}
-	iListStreamKeys                                          = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListStreamKeys"}
-	iListStreams                                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListStreams"}
-	iListStreamSessions                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListStreamSessions"}
-	iListTagsForResource                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListTagsForResource"}
-	iPutMetadata                                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PutMetadata"}
-	iStartViewerSessionRevocation                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StartViewerSessionRevocation"}
-	iStopStream                                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StopStream"}
-	iTagResource                                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "TagResource"}
-	iUntagResource                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UntagResource"}
-	iUpdateAdConfiguration                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UpdateAdConfiguration"}
-	iUpdateChannel                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UpdateChannel"}
-	iUpdateFailoverSlateConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UpdateFailoverSlateConfiguration"}
-	iUpdatePlaybackRestrictionPolicy                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UpdatePlaybackRestrictionPolicy"}
-	i_AmazonInteractiveVideoService                          = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "AmazonInteractiveVideoService"}
-	iAccessDeniedException                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "AccessDeniedException"}
-	i_AdBreakId                                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "AdBreakId"}
-	iAdConfiguration                                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "AdConfiguration"}
-	i_AdConfigurationArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "AdConfigurationArn"}
-	i_AdConfigurationList                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "AdConfigurationList"}
-	i_AdConfigurationName                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "AdConfigurationName"}
-	iAdConfigurationSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "AdConfigurationSummary"}
-	i_AdDurationSeconds                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "AdDurationSeconds"}
-	iAudioConfiguration                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "AudioConfiguration"}
-	i_AudioConfigurationList                                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "AudioConfigurationList"}
-	iBatchError                                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchError"}
-	i_BatchErrors                                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchErrors"}
-	iBatchStartViewerSessionRevocationError                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchStartViewerSessionRevocationError"}
-	i_BatchStartViewerSessionRevocationErrors                = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchStartViewerSessionRevocationErrors"}
-	iBatchStartViewerSessionRevocationViewerSession          = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchStartViewerSessionRevocationViewerSession"}
-	i_BatchStartViewerSessionRevocationViewerSessionList     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchStartViewerSessionRevocationViewerSessionList"}
-	i_Boolean                                                = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "Boolean"}
-	iChannel                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "Channel"}
-	i_ChannelAdConfigurationArn                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ChannelAdConfigurationArn"}
-	i_ChannelArn                                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ChannelArn"}
-	i_ChannelArnList                                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ChannelArnList"}
-	i_ChannelFailoverSlateConfigurationArn                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ChannelFailoverSlateConfigurationArn"}
-	i_ChannelLatencyMode                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ChannelLatencyMode"}
-	i_ChannelList                                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ChannelList"}
-	i_ChannelName                                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ChannelName"}
-	iChannelNotBroadcasting                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ChannelNotBroadcasting"}
-	i_ChannelPlaybackRestrictionPolicyArn                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ChannelPlaybackRestrictionPolicyArn"}
-	i_ChannelRecordingConfigurationArn                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ChannelRecordingConfigurationArn"}
-	i_Channels                                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "Channels"}
-	iChannelSummary                                          = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ChannelSummary"}
-	iChannelType                                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ChannelType"}
-	iConflictException                                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ConflictException"}
-	i_ContainerFormat                                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ContainerFormat"}
-	iDestinationConfiguration                                = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DestinationConfiguration"}
-	i_errorCode                                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "errorCode"}
-	i_errorMessage                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "errorMessage"}
-	i_FailoverSlateActivationThresholdSeconds                = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "FailoverSlateActivationThresholdSeconds"}
-	iFailoverSlateConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "FailoverSlateConfiguration"}
-	i_FailoverSlateConfigurationArn                          = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "FailoverSlateConfigurationArn"}
-	i_FailoverSlateConfigurationList                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "FailoverSlateConfigurationList"}
-	i_FailoverSlateConfigurationName                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "FailoverSlateConfigurationName"}
-	i_FailoverSlateConfigurationState                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "FailoverSlateConfigurationState"}
-	iFailoverSlateConfigurationSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "FailoverSlateConfigurationSummary"}
-	i_FailoverSlateMaxDisplaySeconds                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "FailoverSlateMaxDisplaySeconds"}
-	i_FailoverSlateMinDisplaySeconds                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "FailoverSlateMinDisplaySeconds"}
-	iIngestConfiguration                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "IngestConfiguration"}
-	iIngestConfigurations                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "IngestConfigurations"}
-	i_IngestEndpoint                                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "IngestEndpoint"}
-	i_InsecureIngest                                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "InsecureIngest"}
-	i_Integer                                                = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "Integer"}
-	iInternalServerException                                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "InternalServerException"}
-	i_IsAuthorized                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "IsAuthorized"}
-	i_IsMultitrackInputEnabled                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "IsMultitrackInputEnabled"}
-	i_MaxAdConfigurationResults                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MaxAdConfigurationResults"}
-	i_MaxChannelResults                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MaxChannelResults"}
-	i_MaxFailoverSlateConfigurationResults                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MaxFailoverSlateConfigurationResults"}
-	i_MaxPlaybackKeyPairResults                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MaxPlaybackKeyPairResults"}
-	i_MaxPlaybackRestrictionPolicyResults                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MaxPlaybackRestrictionPolicyResults"}
-	i_MaxRecordingConfigurationResults                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MaxRecordingConfigurationResults"}
-	i_MaxStreamKeyResults                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MaxStreamKeyResults"}
-	i_MaxStreamResults                                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MaxStreamResults"}
-	iMediaTailorPlaybackConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MediaTailorPlaybackConfiguration"}
-	i_MediaTailorPlaybackConfigurationArn                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MediaTailorPlaybackConfigurationArn"}
-	i_MediaTailorPlaybackConfigurationsList                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MediaTailorPlaybackConfigurationsList"}
-	iMultitrackInputConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MultitrackInputConfiguration"}
-	iMultitrackMaximumResolution                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MultitrackMaximumResolution"}
-	iMultitrackPolicy                                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "MultitrackPolicy"}
-	i_PaginationToken                                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PaginationToken"}
-	iPendingVerification                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PendingVerification"}
-	iPlaybackKeyPair                                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackKeyPair"}
-	i_PlaybackKeyPairArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackKeyPairArn"}
-	i_PlaybackKeyPairFingerprint                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackKeyPairFingerprint"}
-	i_PlaybackKeyPairList                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackKeyPairList"}
-	i_PlaybackKeyPairName                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackKeyPairName"}
-	iPlaybackKeyPairSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackKeyPairSummary"}
-	i_PlaybackPublicKeyMaterial                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackPublicKeyMaterial"}
-	iPlaybackRestrictionPolicy                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackRestrictionPolicy"}
-	i_PlaybackRestrictionPolicyAllowedCountry                = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackRestrictionPolicyAllowedCountry"}
-	i_PlaybackRestrictionPolicyAllowedCountryList            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackRestrictionPolicyAllowedCountryList"}
-	i_PlaybackRestrictionPolicyAllowedOrigin                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackRestrictionPolicyAllowedOrigin"}
-	i_PlaybackRestrictionPolicyAllowedOriginList             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackRestrictionPolicyAllowedOriginList"}
-	i_PlaybackRestrictionPolicyArn                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackRestrictionPolicyArn"}
-	i_PlaybackRestrictionPolicyEnableStrictOriginEnforcement = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackRestrictionPolicyEnableStrictOriginEnforcement"}
-	i_PlaybackRestrictionPolicyList                          = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackRestrictionPolicyList"}
-	i_PlaybackRestrictionPolicyName                          = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackRestrictionPolicyName"}
-	iPlaybackRestrictionPolicySummary                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackRestrictionPolicySummary"}
-	i_PlaybackURL                                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PlaybackURL"}
-	iPostRollConfiguration                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PostRollConfiguration"}
-	iRecordingConfiguration                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "RecordingConfiguration"}
-	i_RecordingConfigurationArn                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "RecordingConfigurationArn"}
-	i_RecordingConfigurationList                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "RecordingConfigurationList"}
-	i_RecordingConfigurationName                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "RecordingConfigurationName"}
-	i_RecordingConfigurationState                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "RecordingConfigurationState"}
-	iRecordingConfigurationSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "RecordingConfigurationSummary"}
-	i_RecordingMode                                          = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "RecordingMode"}
-	i_RecordingReconnectWindowSeconds                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "RecordingReconnectWindowSeconds"}
-	iRenditionConfiguration                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "RenditionConfiguration"}
-	iRenditionConfigurationRendition                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "RenditionConfigurationRendition"}
-	i_RenditionConfigurationRenditionList                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "RenditionConfigurationRenditionList"}
-	i_RenditionConfigurationRenditionSelection               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "RenditionConfigurationRenditionSelection"}
-	i_ResourceArn                                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ResourceArn"}
-	iResourceNotFoundException                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ResourceNotFoundException"}
-	i_S3DestinationBucketName                                = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "S3DestinationBucketName"}
-	iS3DestinationConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "S3DestinationConfiguration"}
-	iServiceQuotaExceededException                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ServiceQuotaExceededException"}
-	iServiceUnavailable                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ServiceUnavailable"}
-	iSrt                                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "Srt"}
-	i_SrtEndpoint                                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "SrtEndpoint"}
-	i_SrtPassphrase                                          = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "SrtPassphrase"}
-	iStream                                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "Stream"}
-	iStreamEvent                                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamEvent"}
-	i_StreamEvents                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamEvents"}
-	iStreamFilters                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamFilters"}
-	i_StreamHealth                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamHealth"}
-	i_StreamId                                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamId"}
-	iStreamKey                                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamKey"}
-	i_StreamKeyArn                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamKeyArn"}
-	i_StreamKeyArnList                                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamKeyArnList"}
-	i_StreamKeyList                                          = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamKeyList"}
-	i_StreamKeys                                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamKeys"}
-	iStreamKeySummary                                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamKeySummary"}
-	i_StreamKeyValue                                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamKeyValue"}
-	i_StreamList                                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamList"}
-	i_StreamMetadata                                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamMetadata"}
-	iStreamSession                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamSession"}
-	i_StreamSessionList                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamSessionList"}
-	iStreamSessionSummary                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamSessionSummary"}
-	i_StreamStartTime                                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamStartTime"}
-	i_StreamState                                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamState"}
-	iStreamSummary                                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamSummary"}
-	iStreamUnavailable                                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamUnavailable"}
-	i_StreamViewerCount                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StreamViewerCount"}
-	i_String                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "String"}
-	i_TagKey                                                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "TagKey"}
-	i_TagKeyList                                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "TagKeyList"}
-	i_Tags                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "Tags"}
-	i_TagValue                                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "TagValue"}
-	i_TargetIntervalSeconds                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "TargetIntervalSeconds"}
-	iThrottlingException                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ThrottlingException"}
-	iThumbnailConfiguration                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ThumbnailConfiguration"}
-	iThumbnailConfigurationResolution                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ThumbnailConfigurationResolution"}
-	i_ThumbnailConfigurationStorage                          = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ThumbnailConfigurationStorage"}
-	i_ThumbnailConfigurationStorageList                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ThumbnailConfigurationStorageList"}
-	i_Time                                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "Time"}
-	iTranscodePreset                                         = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "TranscodePreset"}
-	iValidationException                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ValidationException"}
-	iVideoConfiguration                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "VideoConfiguration"}
-	i_VideoConfigurationList                                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "VideoConfigurationList"}
-	i_ViewerId                                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ViewerId"}
-	i_ViewerSessionVersion                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ViewerSessionVersion"}
-	iBatchGetChannelRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchGetChannelRequest"}
-	iBatchGetChannelResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchGetChannelResponse"}
-	iBatchGetStreamKeyRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchGetStreamKeyRequest"}
-	iBatchGetStreamKeyResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchGetStreamKeyResponse"}
-	iBatchStartViewerSessionRevocationRequest                = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchStartViewerSessionRevocationRequest"}
-	iBatchStartViewerSessionRevocationResponse               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "BatchStartViewerSessionRevocationResponse"}
-	iCreateAdConfigurationRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateAdConfigurationRequest"}
-	iCreateAdConfigurationResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateAdConfigurationResponse"}
-	iCreateChannelRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateChannelRequest"}
-	iCreateChannelResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateChannelResponse"}
-	iCreateFailoverSlateConfigurationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateFailoverSlateConfigurationRequest"}
-	iCreateFailoverSlateConfigurationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateFailoverSlateConfigurationResponse"}
-	iCreatePlaybackRestrictionPolicyRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreatePlaybackRestrictionPolicyRequest"}
-	iCreatePlaybackRestrictionPolicyResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreatePlaybackRestrictionPolicyResponse"}
-	iCreateRecordingConfigurationRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateRecordingConfigurationRequest"}
-	iCreateRecordingConfigurationResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateRecordingConfigurationResponse"}
-	iCreateStreamKeyRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateStreamKeyRequest"}
-	iCreateStreamKeyResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "CreateStreamKeyResponse"}
-	iDeleteAdConfigurationRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeleteAdConfigurationRequest"}
-	iDeleteChannelRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeleteChannelRequest"}
-	iDeleteFailoverSlateConfigurationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeleteFailoverSlateConfigurationRequest"}
-	iDeletePlaybackKeyPairRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeletePlaybackKeyPairRequest"}
-	iDeletePlaybackKeyPairResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeletePlaybackKeyPairResponse"}
-	iDeletePlaybackRestrictionPolicyRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeletePlaybackRestrictionPolicyRequest"}
-	iDeleteRecordingConfigurationRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeleteRecordingConfigurationRequest"}
-	iDeleteStreamKeyRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "DeleteStreamKeyRequest"}
-	iGetAdConfigurationRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetAdConfigurationRequest"}
-	iGetAdConfigurationResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetAdConfigurationResponse"}
-	iGetChannelRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetChannelRequest"}
-	iGetChannelResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetChannelResponse"}
-	iGetFailoverSlateConfigurationRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetFailoverSlateConfigurationRequest"}
-	iGetFailoverSlateConfigurationResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetFailoverSlateConfigurationResponse"}
-	iGetPlaybackKeyPairRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetPlaybackKeyPairRequest"}
-	iGetPlaybackKeyPairResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetPlaybackKeyPairResponse"}
-	iGetPlaybackRestrictionPolicyRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetPlaybackRestrictionPolicyRequest"}
-	iGetPlaybackRestrictionPolicyResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetPlaybackRestrictionPolicyResponse"}
-	iGetRecordingConfigurationRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetRecordingConfigurationRequest"}
-	iGetRecordingConfigurationResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetRecordingConfigurationResponse"}
-	iGetStreamRequest                                        = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetStreamRequest"}
-	iGetStreamKeyRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetStreamKeyRequest"}
-	iGetStreamKeyResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetStreamKeyResponse"}
-	iGetStreamResponse                                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetStreamResponse"}
-	iGetStreamSessionRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetStreamSessionRequest"}
-	iGetStreamSessionResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "GetStreamSessionResponse"}
-	iImportPlaybackKeyPairRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ImportPlaybackKeyPairRequest"}
-	iImportPlaybackKeyPairResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ImportPlaybackKeyPairResponse"}
-	iInsertAdBreakRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "InsertAdBreakRequest"}
-	iInsertAdBreakResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "InsertAdBreakResponse"}
-	iListAdConfigurationsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListAdConfigurationsRequest"}
-	iListAdConfigurationsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListAdConfigurationsResponse"}
-	iListChannelsRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListChannelsRequest"}
-	iListChannelsResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListChannelsResponse"}
-	iListFailoverSlateConfigurationsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListFailoverSlateConfigurationsRequest"}
-	iListFailoverSlateConfigurationsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListFailoverSlateConfigurationsResponse"}
-	iListPlaybackKeyPairsRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListPlaybackKeyPairsRequest"}
-	iListPlaybackKeyPairsResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListPlaybackKeyPairsResponse"}
-	iListPlaybackRestrictionPoliciesRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListPlaybackRestrictionPoliciesRequest"}
-	iListPlaybackRestrictionPoliciesResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListPlaybackRestrictionPoliciesResponse"}
-	iListRecordingConfigurationsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListRecordingConfigurationsRequest"}
-	iListRecordingConfigurationsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListRecordingConfigurationsResponse"}
-	iListStreamKeysRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListStreamKeysRequest"}
-	iListStreamKeysResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListStreamKeysResponse"}
-	iListStreamSessionsRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListStreamSessionsRequest"}
-	iListStreamSessionsResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListStreamSessionsResponse"}
-	iListStreamsRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListStreamsRequest"}
-	iListStreamsResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListStreamsResponse"}
-	iListTagsForResourceRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "ListTagsForResourceResponse"}
-	iPutMetadataRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "PutMetadataRequest"}
-	iStartViewerSessionRevocationRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StartViewerSessionRevocationRequest"}
-	iStartViewerSessionRevocationResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StartViewerSessionRevocationResponse"}
-	iStopStreamRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StopStreamRequest"}
-	iStopStreamResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "StopStreamResponse"}
-	iTagResourceRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "TagResourceRequest"}
-	iTagResourceResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "TagResourceResponse"}
-	iUntagResourceRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UntagResourceResponse"}
-	iUpdateAdConfigurationRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UpdateAdConfigurationRequest"}
-	iUpdateAdConfigurationResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UpdateAdConfigurationResponse"}
-	iUpdateChannelRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UpdateChannelRequest"}
-	iUpdateChannelResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UpdateChannelResponse"}
-	iUpdateFailoverSlateConfigurationRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UpdateFailoverSlateConfigurationRequest"}
-	iUpdateFailoverSlateConfigurationResponse                = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UpdateFailoverSlateConfigurationResponse"}
-	iUpdatePlaybackRestrictionPolicyRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UpdatePlaybackRestrictionPolicyRequest"}
-	iUpdatePlaybackRestrictionPolicyResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.ivs", Name: "UpdatePlaybackRestrictionPolicyResponse"}
-	pUnit                                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e3MRK,
+	ekx9z,
+	e5cjK,
+	etJte,
+	el2tk,
+	efw2Q,
+	eMHnc,
+	eL036,
+	eZrHQ,
+	eP8qh,
+	eNjYG,
+	ekz2E,
+	eH6Pw,
+	ejix2,
+	eLnMp,
+	eSFI4,
+	eIorI,
+	e9TDX,
+	ei3fk,
+	exiUl,
+	e98P3,
+	ew1XL,
+	e2nRY,
+	eZEER,
+	eGr6D,
+	eGEuo,
+	eEx3S,
+	eYas0,
+	e6PzG,
+	e8x1D,
+	ecC1M,
+	egO8F,
+	e5RZF,
+	eoWN4,
+	egfaK,
+	e5xRe,
+	eM9Sf,
+	ejJsA,
+	el9UC,
+	eg04E,
+	eTF9d,
+	edZFM,
+	eczex,
+	eY72D,
+	esXfN,
+	eFgWh,
+	erEvC,
+	erhKV, eImiq, er1Om, e7eCi, eBfAQ, e3pci, eZSWT, ebVHl, ei8b6, eWb3J,
+	eee2R,
+	egwTR, ea4WF, e1Z6T, eYKae, eLsRN, ex0r0,
+	eXN9y,
+	er356, ezb7W,
+	erLCb,
+	e3qOp, eKheM, eAWXM, e6Vbc, eSRHz, eW13C,
+	e02a1,
+	ek7mX, eENTU, eODVz, eEtpL, ec5gx, eu5Z0,
+	eEGlN, evfub,
+	eQjWr, eRYkS, eE5ko, eqDbb,
+	e8QRD, ebDCy,
+	enmHG, eIdrh, eZZsd, eOak0, emqLu,
+	eF58Y, eY7EG,
+	eMfsc, esPKq, e6he9, endv7,
+	eTuGx, e5RaH,
+	eQ92R,
+	emc8J, eWaV2, eQCQE, eu9ii, eJEL8, es93d, ewM0i, etjMh, emjc8, ev2KN, e8nuf, eSej1, eOHkJ, eXrKw, eYQqO, epirR, eJqV9, enY8C,
+	ew7g9,
+	ejmCI,
+	eEC3E, edvDa,
+	e5VmW,
+	ejJph,
+	eX02K, eZZez,
+	eOosH,
+	edTdj, e50Is, e3VWy, e8v8G, e2MNk, eWlEj, ee2uf, eMvht, en1kV, eptlx,
+	eb59S,
+	eUbrp,
+	eR0QY, eBnMm,
+	ezm9q, eJfA4, e4NQK, eUBdN, e0QpT, eOoBt, eU3hn, e4RJC, ePwVM, ensv1, egx3V, eea8O, eXZV5,
+	eQCGo, eyTP1, eTmi7, e64hh, es0ge,
+	erXRE, esaTu, eYaAy, erRCY, eM8Zv, eX0py, eKGU6, eH7Sq, exTXM, eYMsC,
+	eUbxI,
+	ebQK4, eIQ4e,
+	ebJCX,
+	elIeI,
+	eQ3PR,
+	e7UBt, eskMf, eRC7u, elezn, edGvk, eVZCE, emdeb, epYRk,
+	ex7W9,
+	eSur3, eXn3V,
+	ecxuF,
+	eiAjy,
+	ecpTT, e0j5C, ebeS3, eysMq, e41uU, eaSSZ, efRbA, eK1j0,
+	etYaN,
+	eeLHZ,
+	eWYjB, eLgYj, eu79K,
+	eZ5f0, el6N9, e5I6A,
+	eQekf,
+	egM92,
+	eaffA,
+	ew1MU, exJ9U, escST, eBQe3, ezrDR, eYcsQ, eaOUD, e31sY, ernjm, eGcYM,
+	eqRcS,
+	eVYEL,
+	eeKPg,
+	e1B25,
+	ebEHI,
+	eiMCh,
+	e23nw,
+	egg6P,
+	eaxIg,
+	eeXeQ,
+	eVFto, ehtJR,
+	egkNr,
+	ewVLH, erC5s,
+	elqgq, e8Q7q, epBqO, ewRpZ,
+	e7bzH, e6qtS, eNgBD, eA1cv,
+	eQOLn, eiZs5, eP0CJ,
+	eMfLZ,
+	eCioX, e3D6w, eN3i0, egxt2, e8NVN, eu6iQ, eMt4k, eDk9u, eErti, eiMvP,
+	ezU5x, elHb5, e2qit, eCaq3, e8gEm,
+	eqXHL,
+	e19R2,
+	eTr4q, eYuKr,
+	e1ZaD,
+	eTaQq, elVzk, eNuIA, eg0Hn,
+	eL0Ya,
+	exWKF, etkZX, exYer, eOb8p, epYHM, eBzEW, eaMSZ,
+	eSf2c,
+	eKS43, eKyy4,
+	eSE8l,
+	eAMOi, exG91,
+	eEhCp,
+	eN0RE,
+	eaZIa, eaoib,
+	er2oz,
+	eUlma, elpVw, eiM9V, eCLe3, e1UkP, eQUBR, et5rU,
+	ec8rt,
+	ery6Q, emOBQ, elfso,
+	enW7H, eQKOd, eQy2U, e8geZ, eysYM, eyUIG, eLS37, ePm9K, e1u54,
+	eIetT,
+	eCYZU, e2rPp,
+	eF4jh,
+	eoPow,
+	eSLxD, eAeXp, ezJoY, esyFw, eoaf6, e7hbX,
+	e2eWB,
+	evF5Y,
+	eOHlA, ebJSb, eoMCm,
+	eDhHf, eBDdv, ey3JQ, e5ahk, epvw1,
+	ewVGK, eG08Y,
+	evrgS,
+	eL3Ec,
+	evunP, eCQyP, eVleM, eWSyO, eFSQe, eHjYk, ezhOb, e2VAB, eelsr, eQLTC,
+	exA1A,
+	exPup, e0oW6,
+	e0a0b, ezrlk, eNB9T, ewrZy, eNhFS, eoiLD, e74h5, ekKYN, etIqu, e1xMW,
+	eiYo5, eI5u9, efEpF, elhar, eurJF, emIfB, e84m9, ezz7L, eQalY, emGjF,
+	eZZtd, e1svd, eoWp9,
+	eDypU,
+	eA4Kt,
+	e9qRu, exQvx, eX3KI, e6fml, ehRqO, eiLvM, eCjYH, eiKKD,
+	ektGY, esGBj, eyTcc, eAXRU, ezLd6,
+	eSQUQ, elMfW,
+	eblv9, ejlsx,
+	eVkFT,
+	eCgeb,
+	ezkh7, ezftt, egOca, ecRum, ezC7w,
+	eskpj,
+	ePqEp, emxWx,
+	eDNBe, eLzwG,
+	eP7Mi, eEDUx,
+	e7zXz, e0hrX, egfRC, eXcyr,
+	e4rDi,
+	eWK4S, eYrTe,
+	ey9xA,
+	e48iG, eqkdZ, enKOT, eFx5N, evHYv, eUhPh, eWAEa, eHKEJ, ezj8q, ekjBO,
+	eioho, eeaZt,
+	emYpt, e8FBL, eDvrr, eYQ3l, eU76R,
+	eeau8,
+	ecY7p,
+	evr84, eLptL, eNQaT, eImj3, emaHP, ekbKq, eTV19,
+	euNhS, eYe1s, eGHh5, eokQM, edKl1, epthQ, eP6jV, ezWeO, e1Wnl, e2Fc0,
+	eQWje,
+	eLdlk,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eecoc,
+	eOkKV, ePzIQ, eOk5D, eX5iO, e7aUM, eUdww, eerFl, eObln, eSwGs, ea5C3,
+	evSjF, e9Px9, eS2cs, e71dC, ezv1b,
+	emXuH, envhD, eW5s5, ewMDH, ec0ms,
+	ewOmm,
+	ewGmf, e297T,
+	elmv1,
+	ecE1m, egBMc, eo1DK,
+	eOfYK, edWqR, eup1J, e0tfA, e0LHj, en2PE, eV34X, ej2k0, eZQqo, eVXn0,
+	eU30o, e1ppq, e1Aux, eHyPb, etHtL, e28Or, eFlDp, eMDYR, ev2yI, eK66A, el2wd, enW5v,
+	eqGIB, eSV2u,
+	eZnRs,
+	eLonn,
+	eDkc8, ebs8Z,
+	ebJTP, e0YFz, eQx3X, ewquT, eDHBQ, e1kp7, eg3zA, eG3Mr, eoKvI, eajci,
+	e74ku, eX2y0,
+	egzxX, eSjvD, efpUW, eyrWz, egnl0, eavFd, elPBw, eFv2o, erijo, elkhv,
+	e6ROu, e2HCF,
+	eb1Zx, e42wJ, eWdD6, eLxoT, ewDRL, eOZb0, etLLf, es5Ox, eCSHb,
+	ey2Cf, eYpsQ, ee2nQ, eA5PQ, ewSIz,
+	eFGYb, e55Vj,
+	eWkiP, eKMKM, ed3Ks, el4Z7, eoPPO, edIgl, eJOkW, earl7, eqpft, eLX0I, eteaK, eDvzN, eJOex, etBnO,
+	eZHE2, eJgNe, exurT,
+	e5R3m, eeXKu, eyM9g, eFl2Y, e3xUk, eSSFZ,
+	eGLib, eo5b3,
+	eNNyV, erkPR, exAJ6, eNqCk, euB98, eRpCY,
+	eSRhZ, ejHbU,
+	eb0Eg, e8a1e, eM09V, e5dig, equfs, eDHK7, eDEgK,
+	epwH8, eWnEt,
+	eg230, eR0P4, eamr8,
+	eRAX2, ePMQc,
+	etKyw, edITc,
+	exNKM, eEleM,
+	esTdm, eRNzE,
+	eUGTU, elppG,
+	eQJef,
+	eMXvy, egaGB,
+	eLFAD, eZAQh,
+	eWVOv, etjI5,
+	eBf5p, eDHaT,
+	egJja, eMPLY,
+	e3aIK, etJB6,
+	ezkv4, ebbIW,
+	eQGho, e2K3C,
+	ejVo5, ekO5P,
+	eoeC8, eFJcV,
+	eYtu3, eC5xE,
+	erQbd, e34On,
+	e4vxu, eCaWJ,
+	elIfG, elfya,
+	eE8fK, eioh6,
+	eNHCN, ehnNv,
+	eUupI, eqUkR,
+	evMnF, e2QH7,
+	eFJ3M, e0Fgi,
+	e9ARw, evEfN, ebSzV,
+	e8P0A, e5JHK,
+	e1n0g, ea3wI, e0iZh, eTfuZ,
+	eEt9n, ei6lH,
+	e1r77, eguc6, e8Lpd, engpP, esEUy,
+	eYBdB, eQD50, eB47t,
+	e9eu4, eicc4, e0mKN,
+	eTlHV, eHlEe, e86Gv,
+	etQWf, esErH, eUbvI, eN0hH, e0Jck, eVTSj, eb0Uz, eCPgG,
+	ezPjx, eXGaR, eXy9a,
+	ek0Q7, eWLHj, eCdnj,
+	eb2Wo, eBx33, eBnR7,
+	eDK9O, eJnSD, ebPps,
+	e1GuE, exseY, eWhhw,
+	eBzEK, eV0uk, e9pN9,
+	e2uBJ, eujYE, eHLsG,
+	elMMT, ewaE9, ewAUh,
+	ekl79, eNQmo, e9oO4,
+	ek7Ah, eyo1W, ezBDX, es240,
+	eqZNz, eG0yX, eLoS1,
+	eYfnv, ejrqj, eYFjX, ej5s0,
+	eoJi2, eGy4P, etwDb,
+	eEo0U, e2fqJ, e7vMO, elcwl,
+	eqyHK, eb0Vo, eASZl,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	emgG6, eV6K7, egWnY,
+	expwK, e5YRP, e3kQc, eMYhB,
+	eq2ah,
+	eo6VO, e6h4K,
+	ePlVX,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	epvci, eWpcX, eM2Ch, edHXU, eLfnN,
+	eiVmn, eBMan,
+	e3XIt, egxcM, e5ww8, esNAn, eyJg0, eUQoC, eJpjG, eNWUp, esnAq, eTeVu, efTtW, eLIMk, ePLBa, eiGW7,
+	e17Dc, et7Bt,
+	e3ccz, evMF3, eXAzq, eJH0W, ePf5h, eOIRJ,
+	eaYUp, ecjtd,
+	eZfLK, e82Po, e8245, ebCQq, eEaIg, ecvSm,
+	eOyso, esrtP smithy.SchemaExtensions
+
+var i3MRK = n("BatchGetChannel")
+var ikx9z = n("BatchGetStreamKey")
+var i5cjK = n("BatchStartViewerSessionRevocation")
+var itJte = n("CreateAdConfiguration")
+var il2tk = n("CreateChannel")
+var ifw2Q = n("CreateFailoverSlateConfiguration")
+var iMHnc = n("CreatePlaybackRestrictionPolicy")
+var iL036 = n("CreateRecordingConfiguration")
+var iZrHQ = n("CreateStreamKey")
+var iP8qh = n("DeleteAdConfiguration")
+var iNjYG = n("DeleteChannel")
+var ikz2E = n("DeleteFailoverSlateConfiguration")
+var iH6Pw = n("DeletePlaybackKeyPair")
+var ijix2 = n("DeletePlaybackRestrictionPolicy")
+var iLnMp = n("DeleteRecordingConfiguration")
+var iSFI4 = n("DeleteStreamKey")
+var iIorI = n("GetAdConfiguration")
+var i9TDX = n("GetChannel")
+var ii3fk = n("GetFailoverSlateConfiguration")
+var ixiUl = n("GetPlaybackKeyPair")
+var i98P3 = n("GetPlaybackRestrictionPolicy")
+var iw1XL = n("GetRecordingConfiguration")
+var i2nRY = n("GetStream")
+var iZEER = n("GetStreamKey")
+var iGr6D = n("GetStreamSession")
+var iGEuo = n("ImportPlaybackKeyPair")
+var iEx3S = n("InsertAdBreak")
+var iYas0 = n("ListAdConfigurations")
+var i6PzG = n("ListChannels")
+var i8x1D = n("ListFailoverSlateConfigurations")
+var icC1M = n("ListPlaybackKeyPairs")
+var igO8F = n("ListPlaybackRestrictionPolicies")
+var i5RZF = n("ListRecordingConfigurations")
+var ioWN4 = n("ListStreamKeys")
+var igfaK = n("ListStreams")
+var i5xRe = n("ListStreamSessions")
+var iM9Sf = n("ListTagsForResource")
+var ijJsA = n("PutMetadata")
+var il9UC = n("StartViewerSessionRevocation")
+var ig04E = n("StopStream")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iczex = n("UpdateAdConfiguration")
+var iY72D = n("UpdateChannel")
+var isXfN = n("UpdateFailoverSlateConfiguration")
+var iFgWh = n("UpdatePlaybackRestrictionPolicy")
+var irEvC = n("AmazonInteractiveVideoService")
+var irhKV = n("AccessDeniedException")
+var iee2R = n("AdBreakId")
+var igwTR = n("AdConfiguration")
+var iXN9y = n("AdConfigurationArn")
+var ir356 = n("AdConfigurationList")
+var irLCb = n("AdConfigurationName")
+var i3qOp = n("AdConfigurationSummary")
+var i02a1 = n("AdDurationSeconds")
+var ik7mX = n("AudioConfiguration")
+var iEGlN = n("AudioConfigurationList")
+var iQjWr = n("BatchError")
+var i8QRD = n("BatchErrors")
+var inmHG = n("BatchStartViewerSessionRevocationError")
+var iF58Y = n("BatchStartViewerSessionRevocationErrors")
+var iMfsc = n("BatchStartViewerSessionRevocationViewerSession")
+var iTuGx = n("BatchStartViewerSessionRevocationViewerSessionList")
+var iQ92R = n("Boolean")
+var imc8J = n("Channel")
+var iw7g9 = n("ChannelAdConfigurationArn")
+var ijmCI = n("ChannelArn")
+var iEC3E = n("ChannelArnList")
+var i5VmW = n("ChannelFailoverSlateConfigurationArn")
+var ijJph = n("ChannelLatencyMode")
+var iX02K = n("ChannelList")
+var iOosH = n("ChannelName")
+var idTdj = n("ChannelNotBroadcasting")
+var ib59S = n("ChannelPlaybackRestrictionPolicyArn")
+var iUbrp = n("ChannelRecordingConfigurationArn")
+var iR0QY = n("Channels")
+var izm9q = n("ChannelSummary")
+var iQCGo = n("ChannelType")
+var irXRE = n("ConflictException")
+var iUbxI = n("ContainerFormat")
+var ibQK4 = n("DestinationConfiguration")
+var ibJCX = n("errorCode")
+var ilIeI = n("errorMessage")
+var iQ3PR = n("FailoverSlateActivationThresholdSeconds")
+var i7UBt = n("FailoverSlateConfiguration")
+var ix7W9 = n("FailoverSlateConfigurationArn")
+var iSur3 = n("FailoverSlateConfigurationList")
+var icxuF = n("FailoverSlateConfigurationName")
+var iiAjy = n("FailoverSlateConfigurationState")
+var icpTT = n("FailoverSlateConfigurationSummary")
+var itYaN = n("FailoverSlateMaxDisplaySeconds")
+var ieLHZ = n("FailoverSlateMinDisplaySeconds")
+var iWYjB = n("IngestConfiguration")
+var iZ5f0 = n("IngestConfigurations")
+var iQekf = n("IngestEndpoint")
+var igM92 = n("InsecureIngest")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var iqRcS = n("IsAuthorized")
+var iVYEL = n("IsMultitrackInputEnabled")
+var ieKPg = n("MaxAdConfigurationResults")
+var i1B25 = n("MaxChannelResults")
+var ibEHI = n("MaxFailoverSlateConfigurationResults")
+var iiMCh = n("MaxPlaybackKeyPairResults")
+var i23nw = n("MaxPlaybackRestrictionPolicyResults")
+var igg6P = n("MaxRecordingConfigurationResults")
+var iaxIg = n("MaxStreamKeyResults")
+var ieXeQ = n("MaxStreamResults")
+var iVFto = n("MediaTailorPlaybackConfiguration")
+var igkNr = n("MediaTailorPlaybackConfigurationArn")
+var iwVLH = n("MediaTailorPlaybackConfigurationsList")
+var ilqgq = n("MultitrackInputConfiguration")
+var i7bzH = n("MultitrackMaximumResolution")
+var iQOLn = n("MultitrackPolicy")
+var iMfLZ = n("PaginationToken")
+var iCioX = n("PendingVerification")
+var izU5x = n("PlaybackKeyPair")
+var iqXHL = n("PlaybackKeyPairArn")
+var i19R2 = n("PlaybackKeyPairFingerprint")
+var iTr4q = n("PlaybackKeyPairList")
+var i1ZaD = n("PlaybackKeyPairName")
+var iTaQq = n("PlaybackKeyPairSummary")
+var iL0Ya = n("PlaybackPublicKeyMaterial")
+var ixWKF = n("PlaybackRestrictionPolicy")
+var iSf2c = n("PlaybackRestrictionPolicyAllowedCountry")
+var iKS43 = n("PlaybackRestrictionPolicyAllowedCountryList")
+var iSE8l = n("PlaybackRestrictionPolicyAllowedOrigin")
+var iAMOi = n("PlaybackRestrictionPolicyAllowedOriginList")
+var iEhCp = n("PlaybackRestrictionPolicyArn")
+var iN0RE = n("PlaybackRestrictionPolicyEnableStrictOriginEnforcement")
+var iaZIa = n("PlaybackRestrictionPolicyList")
+var ir2oz = n("PlaybackRestrictionPolicyName")
+var iUlma = n("PlaybackRestrictionPolicySummary")
+var ic8rt = n("PlaybackURL")
+var iry6Q = n("PostRollConfiguration")
+var inW7H = n("RecordingConfiguration")
+var iIetT = n("RecordingConfigurationArn")
+var iCYZU = n("RecordingConfigurationList")
+var iF4jh = n("RecordingConfigurationName")
+var ioPow = n("RecordingConfigurationState")
+var iSLxD = n("RecordingConfigurationSummary")
+var i2eWB = n("RecordingMode")
+var ivF5Y = n("RecordingReconnectWindowSeconds")
+var iOHlA = n("RenditionConfiguration")
+var iDhHf = n("RenditionConfigurationRendition")
+var iwVGK = n("RenditionConfigurationRenditionList")
+var ivrgS = n("RenditionConfigurationRenditionSelection")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var ixA1A = n("S3DestinationBucketName")
+var ixPup = n("S3DestinationConfiguration")
+var i0a0b = n("ServiceQuotaExceededException")
+var iiYo5 = n("ServiceUnavailable")
+var iZZtd = n("Srt")
+var iDypU = n("SrtEndpoint")
+var iA4Kt = n("SrtPassphrase")
+var i9qRu = n("Stream")
+var iktGY = n("StreamEvent")
+var iSQUQ = n("StreamEvents")
+var iblv9 = n("StreamFilters")
+var iVkFT = n("StreamHealth")
+var iCgeb = n("StreamId")
+var izkh7 = n("StreamKey")
+var iskpj = n("StreamKeyArn")
+var iPqEp = n("StreamKeyArnList")
+var iDNBe = n("StreamKeyList")
+var iP7Mi = n("StreamKeys")
+var i7zXz = n("StreamKeySummary")
+var i4rDi = n("StreamKeyValue")
+var iWK4S = n("StreamList")
+var iy9xA = n("StreamMetadata")
+var i48iG = n("StreamSession")
+var iioho = n("StreamSessionList")
+var imYpt = n("StreamSessionSummary")
+var ieau8 = n("StreamStartTime")
+var icY7p = n("StreamState")
+var ivr84 = n("StreamSummary")
+var iuNhS = n("StreamUnavailable")
+var iQWje = n("StreamViewerCount")
+var iLdlk = n("String")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iecoc = n("TargetIntervalSeconds")
+var iOkKV = n("ThrottlingException")
+var ivSjF = n("ThumbnailConfiguration")
+var imXuH = n("ThumbnailConfigurationResolution")
+var iwOmm = n("ThumbnailConfigurationStorage")
+var iwGmf = n("ThumbnailConfigurationStorageList")
+var ilmv1 = n("Time")
+var icE1m = n("TranscodePreset")
+var iOfYK = n("ValidationException")
+var iU30o = n("VideoConfiguration")
+var iqGIB = n("VideoConfigurationList")
+var iZnRs = n("ViewerId")
+var iLonn = n("ViewerSessionVersion")
+var iDkc8 = n("BatchGetChannelRequest")
+var ibJTP = n("BatchGetChannelResponse")
+var i74ku = n("BatchGetStreamKeyRequest")
+var igzxX = n("BatchGetStreamKeyResponse")
+var i6ROu = n("BatchStartViewerSessionRevocationRequest")
+var ib1Zx = n("BatchStartViewerSessionRevocationResponse")
+var iy2Cf = n("CreateAdConfigurationRequest")
+var iFGYb = n("CreateAdConfigurationResponse")
+var iWkiP = n("CreateChannelRequest")
+var iZHE2 = n("CreateChannelResponse")
+var i5R3m = n("CreateFailoverSlateConfigurationRequest")
+var iGLib = n("CreateFailoverSlateConfigurationResponse")
+var iNNyV = n("CreatePlaybackRestrictionPolicyRequest")
+var iSRhZ = n("CreatePlaybackRestrictionPolicyResponse")
+var ib0Eg = n("CreateRecordingConfigurationRequest")
+var ipwH8 = n("CreateRecordingConfigurationResponse")
+var ig230 = n("CreateStreamKeyRequest")
+var iRAX2 = n("CreateStreamKeyResponse")
+var itKyw = n("DeleteAdConfigurationRequest")
+var ixNKM = n("DeleteChannelRequest")
+var isTdm = n("DeleteFailoverSlateConfigurationRequest")
+var iUGTU = n("DeletePlaybackKeyPairRequest")
+var iQJef = n("DeletePlaybackKeyPairResponse")
+var iMXvy = n("DeletePlaybackRestrictionPolicyRequest")
+var iLFAD = n("DeleteRecordingConfigurationRequest")
+var iWVOv = n("DeleteStreamKeyRequest")
+var iBf5p = n("GetAdConfigurationRequest")
+var igJja = n("GetAdConfigurationResponse")
+var i3aIK = n("GetChannelRequest")
+var izkv4 = n("GetChannelResponse")
+var iQGho = n("GetFailoverSlateConfigurationRequest")
+var ijVo5 = n("GetFailoverSlateConfigurationResponse")
+var ioeC8 = n("GetPlaybackKeyPairRequest")
+var iYtu3 = n("GetPlaybackKeyPairResponse")
+var irQbd = n("GetPlaybackRestrictionPolicyRequest")
+var i4vxu = n("GetPlaybackRestrictionPolicyResponse")
+var ilIfG = n("GetRecordingConfigurationRequest")
+var iE8fK = n("GetRecordingConfigurationResponse")
+var iNHCN = n("GetStreamRequest")
+var iUupI = n("GetStreamKeyRequest")
+var ivMnF = n("GetStreamKeyResponse")
+var iFJ3M = n("GetStreamResponse")
+var i9ARw = n("GetStreamSessionRequest")
+var i8P0A = n("GetStreamSessionResponse")
+var i1n0g = n("ImportPlaybackKeyPairRequest")
+var iEt9n = n("ImportPlaybackKeyPairResponse")
+var i1r77 = n("InsertAdBreakRequest")
+var iYBdB = n("InsertAdBreakResponse")
+var i9eu4 = n("ListAdConfigurationsRequest")
+var iTlHV = n("ListAdConfigurationsResponse")
+var itQWf = n("ListChannelsRequest")
+var izPjx = n("ListChannelsResponse")
+var ik0Q7 = n("ListFailoverSlateConfigurationsRequest")
+var ib2Wo = n("ListFailoverSlateConfigurationsResponse")
+var iDK9O = n("ListPlaybackKeyPairsRequest")
+var i1GuE = n("ListPlaybackKeyPairsResponse")
+var iBzEK = n("ListPlaybackRestrictionPoliciesRequest")
+var i2uBJ = n("ListPlaybackRestrictionPoliciesResponse")
+var ilMMT = n("ListRecordingConfigurationsRequest")
+var ikl79 = n("ListRecordingConfigurationsResponse")
+var ik7Ah = n("ListStreamKeysRequest")
+var iqZNz = n("ListStreamKeysResponse")
+var iYfnv = n("ListStreamSessionsRequest")
+var ioJi2 = n("ListStreamSessionsResponse")
+var iEo0U = n("ListStreamsRequest")
+var iqyHK = n("ListStreamsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var imgG6 = n("PutMetadataRequest")
+var ixpwK = n("StartViewerSessionRevocationRequest")
+var iq2ah = n("StartViewerSessionRevocationResponse")
+var io6VO = n("StopStreamRequest")
+var iPlVX = n("StopStreamResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ipvci = n("UpdateAdConfigurationRequest")
+var iiVmn = n("UpdateAdConfigurationResponse")
+var i3XIt = n("UpdateChannelRequest")
+var i17Dc = n("UpdateChannelResponse")
+var i3ccz = n("UpdateFailoverSlateConfigurationRequest")
+var iaYUp = n("UpdateFailoverSlateConfigurationResponse")
+var iZfLK = n("UpdatePlaybackRestrictionPolicyRequest")
+var iOyso = n("UpdatePlaybackRestrictionPolicyResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/BatchGetChannel",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/BatchGetStreamKey",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/BatchStartViewerSessionRevocation",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateAdConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateChannel",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateFailoverSlateConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreatePlaybackRestrictionPolicy",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateRecordingConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateStreamKey",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteAdConfiguration",
 	Code: 204}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteChannel",
 	Code: 204}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteFailoverSlateConfiguration",
 	Code: 204}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeletePlaybackKeyPair",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeletePlaybackRestrictionPolicy",
 	Code: 204}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteRecordingConfiguration",
 	Code: 204}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteStreamKey",
 	Code: 204}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetAdConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetChannel",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetFailoverSlateConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetPlaybackKeyPair",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetPlaybackRestrictionPolicy",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetRecordingConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetStream",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetStreamKey",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetStreamSession",
 	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ImportPlaybackKeyPair",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/InsertAdBreak",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListAdConfigurations",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListChannels",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListFailoverSlateConfigurations",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListPlaybackKeyPairs",
 	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListPlaybackRestrictionPolicies",
 	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListRecordingConfigurations",
 	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListStreamKeys",
 	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListStreams",
 	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListStreamSessions",
 	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/PutMetadata",
 	Code: 204}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/StartViewerSessionRevocation",
 	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/StopStream",
 	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/UpdateAdConfiguration",
 	Code: 200}}, DirectMask: 0x2}
 var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/UpdateChannel",
+	URI:  "/UpdateAdConfiguration",
 	Code: 200}}, DirectMask: 0x2}
 var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/UpdateFailoverSlateConfiguration",
+	URI:  "/UpdateChannel",
 	Code: 200}}, DirectMask: 0x2}
 var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/UpdateFailoverSlateConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdatePlaybackRestrictionPolicy",
 	Code: 200}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"}}, DirectMask: 0x80}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"}}, DirectMask: 0x80}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Cache-Control"}}, DirectMask: 0x80}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"}}, DirectMask: 0x80}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"}}, DirectMask: 0x80}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"}}, DirectMask: 0x80}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Frame-Options"}}, DirectMask: 0x80}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"}}, DirectMask: 0x80}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"}}, DirectMask: 0x80}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"}}, DirectMask: 0x80}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Cache-Control"}}, DirectMask: 0x80}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"}}, DirectMask: 0x80}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"}}, DirectMask: 0x80}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"}}, DirectMask: 0x80}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Frame-Options"}}, DirectMask: 0x80}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"}}, DirectMask: 0x80}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_accessControlAllowOrigin, &sAccessDeniedException_accessControlExposeHeaders, &sAccessDeniedException_cacheControl, &sAccessDeniedException_contentSecurityPolicy, &sAccessDeniedException_strictTransportSecurity, &sAccessDeniedException_xContentTypeOptions, &sAccessDeniedException_xFrameOptions, &sAccessDeniedException_xAmznErrorType, &sAccessDeniedException_exceptionMessage}, Hash: &hAccessDeniedException}
-var mAdConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAdConfiguration_arn, &sAdConfiguration_name, &sAdConfiguration_mediaTailorPlaybackConfigurations, &sAdConfiguration_postRollConfiguration, &sAdConfiguration_tags}}
-var m_AdConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdConfigurationList_member}}
-var mAdConfigurationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAdConfigurationSummary_arn, &sAdConfigurationSummary_name, &sAdConfigurationSummary_mediaTailorPlaybackConfigurations, &sAdConfigurationSummary_postRollConfiguration, &sAdConfigurationSummary_tags}}
-var mAudioConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAudioConfiguration_codec, &sAudioConfiguration_targetBitrate, &sAudioConfiguration_sampleRate, &sAudioConfiguration_channels, &sAudioConfiguration_track}}
-var m_AudioConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AudioConfigurationList_member}}
-var mBatchError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchError_arn, &sBatchError_code, &sBatchError_message}}
-var m_BatchErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchErrors_member}}
-var mBatchStartViewerSessionRevocationError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchStartViewerSessionRevocationError_channelArn, &sBatchStartViewerSessionRevocationError_viewerId, &sBatchStartViewerSessionRevocationError_code, &sBatchStartViewerSessionRevocationError_message}}
-var m_BatchStartViewerSessionRevocationErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchStartViewerSessionRevocationErrors_member}}
-var mBatchStartViewerSessionRevocationViewerSession = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchStartViewerSessionRevocationViewerSession_channelArn, &sBatchStartViewerSessionRevocationViewerSession_viewerId, &sBatchStartViewerSessionRevocationViewerSession_viewerSessionVersionsLessThanOrEqualTo}}
-var m_BatchStartViewerSessionRevocationViewerSessionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchStartViewerSessionRevocationViewerSessionList_member}}
-var mChannel = smithy.SchemaMembers{List: []*smithy.Schema{&sChannel_arn, &sChannel_name, &sChannel_latencyMode, &sChannel_type, &sChannel_recordingConfigurationArn, &sChannel_ingestEndpoint, &sChannel_playbackUrl, &sChannel_authorized, &sChannel_tags, &sChannel_insecureIngest, &sChannel_preset, &sChannel_srt, &sChannel_playbackRestrictionPolicyArn, &sChannel_multitrackInputConfiguration, &sChannel_containerFormat, &sChannel_adConfigurationArn, &sChannel_failoverSlateConfigurationArn}, Hash: &hChannel}
-var m_ChannelArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelArnList_member}}
-var m_ChannelList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelList_member}}
-var mChannelNotBroadcasting = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelNotBroadcasting_accessControlAllowOrigin, &sChannelNotBroadcasting_accessControlExposeHeaders, &sChannelNotBroadcasting_cacheControl, &sChannelNotBroadcasting_contentSecurityPolicy, &sChannelNotBroadcasting_strictTransportSecurity, &sChannelNotBroadcasting_xContentTypeOptions, &sChannelNotBroadcasting_xFrameOptions, &sChannelNotBroadcasting_xAmznErrorType, &sChannelNotBroadcasting_exceptionMessage}, Hash: &hChannelNotBroadcasting}
-var m_Channels = smithy.SchemaMembers{List: []*smithy.Schema{&s_Channels_member}}
-var mChannelSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelSummary_arn, &sChannelSummary_name, &sChannelSummary_latencyMode, &sChannelSummary_authorized, &sChannelSummary_recordingConfigurationArn, &sChannelSummary_tags, &sChannelSummary_insecureIngest, &sChannelSummary_type, &sChannelSummary_preset, &sChannelSummary_playbackRestrictionPolicyArn, &sChannelSummary_adConfigurationArn, &sChannelSummary_failoverSlateConfigurationArn}, Hash: &hChannelSummary}
-var mChannelType = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelType_BasicChannelType, &sChannelType_StandardChannelType, &sChannelType_AdvancedSDChannelType, &sChannelType_AdvancedHDChannelType}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_accessControlAllowOrigin, &sConflictException_accessControlExposeHeaders, &sConflictException_cacheControl, &sConflictException_contentSecurityPolicy, &sConflictException_strictTransportSecurity, &sConflictException_xContentTypeOptions, &sConflictException_xFrameOptions, &sConflictException_xAmznErrorType, &sConflictException_exceptionMessage}, Hash: &hConflictException}
-var mDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDestinationConfiguration_s3}}
-var mFailoverSlateConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sFailoverSlateConfiguration_arn, &sFailoverSlateConfiguration_name, &sFailoverSlateConfiguration_activationThresholdSeconds, &sFailoverSlateConfiguration_minSlateDisplaySeconds, &sFailoverSlateConfiguration_maxSlateDisplaySeconds, &sFailoverSlateConfiguration_state, &sFailoverSlateConfiguration_tags}}
-var m_FailoverSlateConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FailoverSlateConfigurationList_member}}
-var mFailoverSlateConfigurationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sFailoverSlateConfigurationSummary_arn, &sFailoverSlateConfigurationSummary_name, &sFailoverSlateConfigurationSummary_activationThresholdSeconds, &sFailoverSlateConfigurationSummary_minSlateDisplaySeconds, &sFailoverSlateConfigurationSummary_maxSlateDisplaySeconds, &sFailoverSlateConfigurationSummary_state, &sFailoverSlateConfigurationSummary_tags}}
-var mIngestConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestConfiguration_video, &sIngestConfiguration_audio}}
-var mIngestConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&sIngestConfigurations_videoConfigurations, &sIngestConfigurations_audioConfigurations}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_accessControlAllowOrigin, &sInternalServerException_accessControlExposeHeaders, &sInternalServerException_cacheControl, &sInternalServerException_contentSecurityPolicy, &sInternalServerException_strictTransportSecurity, &sInternalServerException_xContentTypeOptions, &sInternalServerException_xFrameOptions, &sInternalServerException_xAmznErrorType, &sInternalServerException_exceptionMessage}, Hash: &hInternalServerException}
-var mMediaTailorPlaybackConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMediaTailorPlaybackConfiguration_playbackConfigurationArn}}
-var m_MediaTailorPlaybackConfigurationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MediaTailorPlaybackConfigurationsList_member}}
-var mMultitrackInputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMultitrackInputConfiguration_enabled, &sMultitrackInputConfiguration_policy, &sMultitrackInputConfiguration_maximumResolution}}
-var mMultitrackMaximumResolution = smithy.SchemaMembers{List: []*smithy.Schema{&sMultitrackMaximumResolution_SD, &sMultitrackMaximumResolution_HD, &sMultitrackMaximumResolution_FULL_HD}}
-var mMultitrackPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sMultitrackPolicy_ALLOW, &sMultitrackPolicy_REQUIRE}}
-var mPendingVerification = smithy.SchemaMembers{List: []*smithy.Schema{&sPendingVerification_accessControlAllowOrigin, &sPendingVerification_accessControlExposeHeaders, &sPendingVerification_cacheControl, &sPendingVerification_contentSecurityPolicy, &sPendingVerification_strictTransportSecurity, &sPendingVerification_xContentTypeOptions, &sPendingVerification_xFrameOptions, &sPendingVerification_xAmznErrorType, &sPendingVerification_exceptionMessage}, Hash: &hPendingVerification}
-var mPlaybackKeyPair = smithy.SchemaMembers{List: []*smithy.Schema{&sPlaybackKeyPair_arn, &sPlaybackKeyPair_name, &sPlaybackKeyPair_fingerprint, &sPlaybackKeyPair_tags}}
-var m_PlaybackKeyPairList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PlaybackKeyPairList_member}}
-var mPlaybackKeyPairSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPlaybackKeyPairSummary_arn, &sPlaybackKeyPairSummary_name, &sPlaybackKeyPairSummary_tags}}
-var mPlaybackRestrictionPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sPlaybackRestrictionPolicy_arn, &sPlaybackRestrictionPolicy_allowedCountries, &sPlaybackRestrictionPolicy_allowedOrigins, &sPlaybackRestrictionPolicy_enableStrictOriginEnforcement, &sPlaybackRestrictionPolicy_name, &sPlaybackRestrictionPolicy_tags}}
-var m_PlaybackRestrictionPolicyAllowedCountryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PlaybackRestrictionPolicyAllowedCountryList_member}}
-var m_PlaybackRestrictionPolicyAllowedOriginList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PlaybackRestrictionPolicyAllowedOriginList_member}}
-var m_PlaybackRestrictionPolicyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PlaybackRestrictionPolicyList_member}}
-var mPlaybackRestrictionPolicySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPlaybackRestrictionPolicySummary_arn, &sPlaybackRestrictionPolicySummary_allowedCountries, &sPlaybackRestrictionPolicySummary_allowedOrigins, &sPlaybackRestrictionPolicySummary_enableStrictOriginEnforcement, &sPlaybackRestrictionPolicySummary_name, &sPlaybackRestrictionPolicySummary_tags}}
-var mPostRollConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPostRollConfiguration_durationSeconds, &sPostRollConfiguration_enabled}}
-var mRecordingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordingConfiguration_arn, &sRecordingConfiguration_name, &sRecordingConfiguration_destinationConfiguration, &sRecordingConfiguration_state, &sRecordingConfiguration_tags, &sRecordingConfiguration_thumbnailConfiguration, &sRecordingConfiguration_recordingReconnectWindowSeconds, &sRecordingConfiguration_renditionConfiguration}}
-var m_RecordingConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecordingConfigurationList_member}}
-var mRecordingConfigurationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordingConfigurationSummary_arn, &sRecordingConfigurationSummary_name, &sRecordingConfigurationSummary_destinationConfiguration, &sRecordingConfigurationSummary_state, &sRecordingConfigurationSummary_tags}}
-var mRenditionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRenditionConfiguration_renditionSelection, &sRenditionConfiguration_renditions}}
-var mRenditionConfigurationRendition = smithy.SchemaMembers{List: []*smithy.Schema{&sRenditionConfigurationRendition_SD, &sRenditionConfigurationRendition_HD, &sRenditionConfigurationRendition_FULL_HD, &sRenditionConfigurationRendition_LOWEST_RESOLUTION}}
-var m_RenditionConfigurationRenditionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RenditionConfigurationRenditionList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_accessControlAllowOrigin, &sResourceNotFoundException_accessControlExposeHeaders, &sResourceNotFoundException_cacheControl, &sResourceNotFoundException_contentSecurityPolicy, &sResourceNotFoundException_strictTransportSecurity, &sResourceNotFoundException_xContentTypeOptions, &sResourceNotFoundException_xFrameOptions, &sResourceNotFoundException_xAmznErrorType, &sResourceNotFoundException_exceptionMessage}, Hash: &hResourceNotFoundException}
-var mS3DestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3DestinationConfiguration_bucketName}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_accessControlAllowOrigin, &sServiceQuotaExceededException_accessControlExposeHeaders, &sServiceQuotaExceededException_cacheControl, &sServiceQuotaExceededException_contentSecurityPolicy, &sServiceQuotaExceededException_strictTransportSecurity, &sServiceQuotaExceededException_xContentTypeOptions, &sServiceQuotaExceededException_xFrameOptions, &sServiceQuotaExceededException_xAmznErrorType, &sServiceQuotaExceededException_exceptionMessage}, Hash: &hServiceQuotaExceededException}
-var mServiceUnavailable = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailable_accessControlAllowOrigin, &sServiceUnavailable_accessControlExposeHeaders, &sServiceUnavailable_cacheControl, &sServiceUnavailable_contentSecurityPolicy, &sServiceUnavailable_strictTransportSecurity, &sServiceUnavailable_xContentTypeOptions, &sServiceUnavailable_xFrameOptions, &sServiceUnavailable_xAmznErrorType, &sServiceUnavailable_exceptionMessage}, Hash: &hServiceUnavailable}
-var mSrt = smithy.SchemaMembers{List: []*smithy.Schema{&sSrt_endpoint, &sSrt_passphrase}}
-var mStream = smithy.SchemaMembers{List: []*smithy.Schema{&sStream_channelArn, &sStream_streamId, &sStream_playbackUrl, &sStream_startTime, &sStream_state, &sStream_health, &sStream_viewerCount}}
-var mStreamEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamEvent_name, &sStreamEvent_type, &sStreamEvent_eventTime, &sStreamEvent_code}}
-var m_StreamEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreamEvents_member}}
-var mStreamFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamFilters_health}}
-var mStreamKey = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamKey_arn, &sStreamKey_value, &sStreamKey_channelArn, &sStreamKey_tags}}
-var m_StreamKeyArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreamKeyArnList_member}}
-var m_StreamKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreamKeyList_member}}
-var m_StreamKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreamKeys_member}}
-var mStreamKeySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamKeySummary_arn, &sStreamKeySummary_channelArn, &sStreamKeySummary_tags}}
-var m_StreamList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreamList_member}}
-var mStreamSession = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamSession_streamId, &sStreamSession_startTime, &sStreamSession_endTime, &sStreamSession_channel, &sStreamSession_ingestConfiguration, &sStreamSession_ingestConfigurations, &sStreamSession_recordingConfiguration, &sStreamSession_truncatedEvents, &sStreamSession_failoverSlateConfiguration}, Hash: &hStreamSession}
-var m_StreamSessionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StreamSessionList_member}}
-var mStreamSessionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamSessionSummary_streamId, &sStreamSessionSummary_startTime, &sStreamSessionSummary_endTime, &sStreamSessionSummary_hasErrorEvent}}
-var mStreamSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamSummary_channelArn, &sStreamSummary_streamId, &sStreamSummary_state, &sStreamSummary_health, &sStreamSummary_viewerCount, &sStreamSummary_startTime}}
-var mStreamUnavailable = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamUnavailable_accessControlAllowOrigin, &sStreamUnavailable_accessControlExposeHeaders, &sStreamUnavailable_cacheControl, &sStreamUnavailable_contentSecurityPolicy, &sStreamUnavailable_strictTransportSecurity, &sStreamUnavailable_xContentTypeOptions, &sStreamUnavailable_xFrameOptions, &sStreamUnavailable_xAmznErrorType, &sStreamUnavailable_exceptionMessage}, Hash: &hStreamUnavailable}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_accessControlAllowOrigin, &sThrottlingException_accessControlExposeHeaders, &sThrottlingException_cacheControl, &sThrottlingException_contentSecurityPolicy, &sThrottlingException_strictTransportSecurity, &sThrottlingException_xContentTypeOptions, &sThrottlingException_xFrameOptions, &sThrottlingException_xAmznErrorType, &sThrottlingException_exceptionMessage}, Hash: &hThrottlingException}
-var mThumbnailConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sThumbnailConfiguration_recordingMode, &sThumbnailConfiguration_targetIntervalSeconds, &sThumbnailConfiguration_resolution, &sThumbnailConfiguration_storage}}
-var mThumbnailConfigurationResolution = smithy.SchemaMembers{List: []*smithy.Schema{&sThumbnailConfigurationResolution_SD, &sThumbnailConfigurationResolution_HD, &sThumbnailConfigurationResolution_FULL_HD, &sThumbnailConfigurationResolution_LOWEST_RESOLUTION}}
-var m_ThumbnailConfigurationStorageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ThumbnailConfigurationStorageList_member}}
-var mTranscodePreset = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscodePreset_HigherBandwidthTranscodePreset, &sTranscodePreset_ConstrainedBandwidthTranscodePreset}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_accessControlAllowOrigin, &sValidationException_accessControlExposeHeaders, &sValidationException_cacheControl, &sValidationException_contentSecurityPolicy, &sValidationException_strictTransportSecurity, &sValidationException_xContentTypeOptions, &sValidationException_xFrameOptions, &sValidationException_xAmznErrorType, &sValidationException_exceptionMessage}, Hash: &hValidationException}
-var mVideoConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sVideoConfiguration_avcProfile, &sVideoConfiguration_avcLevel, &sVideoConfiguration_codec, &sVideoConfiguration_encoder, &sVideoConfiguration_targetBitrate, &sVideoConfiguration_targetFramerate, &sVideoConfiguration_videoHeight, &sVideoConfiguration_videoWidth, &sVideoConfiguration_level, &sVideoConfiguration_track, &sVideoConfiguration_profile}, Hash: &hVideoConfiguration}
-var m_VideoConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VideoConfigurationList_member}}
-var mBatchGetChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetChannelRequest_arns}}
-var mBatchGetChannelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetChannelResponse_accessControlAllowOrigin, &sBatchGetChannelResponse_accessControlExposeHeaders, &sBatchGetChannelResponse_cacheControl, &sBatchGetChannelResponse_contentSecurityPolicy, &sBatchGetChannelResponse_strictTransportSecurity, &sBatchGetChannelResponse_xContentTypeOptions, &sBatchGetChannelResponse_xFrameOptions, &sBatchGetChannelResponse_channels, &sBatchGetChannelResponse_errors}, Hash: &hBatchGetChannelResponse}
-var mBatchGetStreamKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetStreamKeyRequest_arns}}
-var mBatchGetStreamKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetStreamKeyResponse_accessControlAllowOrigin, &sBatchGetStreamKeyResponse_accessControlExposeHeaders, &sBatchGetStreamKeyResponse_cacheControl, &sBatchGetStreamKeyResponse_contentSecurityPolicy, &sBatchGetStreamKeyResponse_strictTransportSecurity, &sBatchGetStreamKeyResponse_xContentTypeOptions, &sBatchGetStreamKeyResponse_xFrameOptions, &sBatchGetStreamKeyResponse_streamKeys, &sBatchGetStreamKeyResponse_errors}, Hash: &hBatchGetStreamKeyResponse}
-var mBatchStartViewerSessionRevocationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchStartViewerSessionRevocationRequest_viewerSessions}}
-var mBatchStartViewerSessionRevocationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchStartViewerSessionRevocationResponse_accessControlAllowOrigin, &sBatchStartViewerSessionRevocationResponse_accessControlExposeHeaders, &sBatchStartViewerSessionRevocationResponse_cacheControl, &sBatchStartViewerSessionRevocationResponse_contentSecurityPolicy, &sBatchStartViewerSessionRevocationResponse_strictTransportSecurity, &sBatchStartViewerSessionRevocationResponse_xContentTypeOptions, &sBatchStartViewerSessionRevocationResponse_xFrameOptions, &sBatchStartViewerSessionRevocationResponse_errors}}
-var mCreateAdConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAdConfigurationRequest_name, &sCreateAdConfigurationRequest_mediaTailorPlaybackConfigurations, &sCreateAdConfigurationRequest_postRollConfiguration, &sCreateAdConfigurationRequest_tags}}
-var mCreateAdConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAdConfigurationResponse_adConfiguration}}
-var mCreateChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelRequest_name, &sCreateChannelRequest_latencyMode, &sCreateChannelRequest_type, &sCreateChannelRequest_authorized, &sCreateChannelRequest_recordingConfigurationArn, &sCreateChannelRequest_tags, &sCreateChannelRequest_insecureIngest, &sCreateChannelRequest_preset, &sCreateChannelRequest_playbackRestrictionPolicyArn, &sCreateChannelRequest_multitrackInputConfiguration, &sCreateChannelRequest_containerFormat, &sCreateChannelRequest_adConfigurationArn, &sCreateChannelRequest_failoverSlateConfigurationArn}, Hash: &hCreateChannelRequest}
-var mCreateChannelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChannelResponse_channel, &sCreateChannelResponse_streamKey}}
-var mCreateFailoverSlateConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFailoverSlateConfigurationRequest_name, &sCreateFailoverSlateConfigurationRequest_activationThresholdSeconds, &sCreateFailoverSlateConfigurationRequest_minSlateDisplaySeconds, &sCreateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds, &sCreateFailoverSlateConfigurationRequest_tags}}
-var mCreateFailoverSlateConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateFailoverSlateConfigurationResponse_failoverSlateConfiguration}}
-var mCreatePlaybackRestrictionPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePlaybackRestrictionPolicyRequest_allowedCountries, &sCreatePlaybackRestrictionPolicyRequest_allowedOrigins, &sCreatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement, &sCreatePlaybackRestrictionPolicyRequest_name, &sCreatePlaybackRestrictionPolicyRequest_tags}}
-var mCreatePlaybackRestrictionPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy}}
-var mCreateRecordingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRecordingConfigurationRequest_name, &sCreateRecordingConfigurationRequest_destinationConfiguration, &sCreateRecordingConfigurationRequest_tags, &sCreateRecordingConfigurationRequest_thumbnailConfiguration, &sCreateRecordingConfigurationRequest_recordingReconnectWindowSeconds, &sCreateRecordingConfigurationRequest_renditionConfiguration}}
-var mCreateRecordingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRecordingConfigurationResponse_recordingConfiguration}}
-var mCreateStreamKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStreamKeyRequest_channelArn, &sCreateStreamKeyRequest_tags}}
-var mCreateStreamKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateStreamKeyResponse_streamKey}}
-var mDeleteAdConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAdConfigurationRequest_arn}}
-var mDeleteChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteChannelRequest_arn}}
-var mDeleteFailoverSlateConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteFailoverSlateConfigurationRequest_arn}}
-var mDeletePlaybackKeyPairRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePlaybackKeyPairRequest_arn}}
-var mDeletePlaybackRestrictionPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePlaybackRestrictionPolicyRequest_arn}}
-var mDeleteRecordingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRecordingConfigurationRequest_arn}}
-var mDeleteStreamKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteStreamKeyRequest_arn}}
-var mGetAdConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAdConfigurationRequest_arn}}
-var mGetAdConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAdConfigurationResponse_adConfiguration}}
-var mGetChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelRequest_arn}}
-var mGetChannelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetChannelResponse_channel}}
-var mGetFailoverSlateConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFailoverSlateConfigurationRequest_arn}}
-var mGetFailoverSlateConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFailoverSlateConfigurationResponse_failoverSlateConfiguration}}
-var mGetPlaybackKeyPairRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlaybackKeyPairRequest_arn}}
-var mGetPlaybackKeyPairResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlaybackKeyPairResponse_keyPair}}
-var mGetPlaybackRestrictionPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlaybackRestrictionPolicyRequest_arn}}
-var mGetPlaybackRestrictionPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlaybackRestrictionPolicyResponse_playbackRestrictionPolicy}}
-var mGetRecordingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecordingConfigurationRequest_arn}}
-var mGetRecordingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecordingConfigurationResponse_recordingConfiguration}}
-var mGetStreamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamRequest_channelArn}}
-var mGetStreamKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamKeyRequest_arn}}
-var mGetStreamKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamKeyResponse_streamKey}}
-var mGetStreamResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamResponse_stream}}
-var mGetStreamSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamSessionRequest_channelArn, &sGetStreamSessionRequest_streamId}}
-var mGetStreamSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetStreamSessionResponse_streamSession}}
-var mImportPlaybackKeyPairRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sImportPlaybackKeyPairRequest_publicKeyMaterial, &sImportPlaybackKeyPairRequest_name, &sImportPlaybackKeyPairRequest_tags}}
-var mImportPlaybackKeyPairResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sImportPlaybackKeyPairResponse_keyPair}}
-var mInsertAdBreakRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInsertAdBreakRequest_channelArn, &sInsertAdBreakRequest_durationSeconds, &sInsertAdBreakRequest_adBreakId, &sInsertAdBreakRequest_targetStartAt}}
-var mInsertAdBreakResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sInsertAdBreakResponse_adBreakId, &sInsertAdBreakResponse_targetStartAt}}
-var mListAdConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAdConfigurationsRequest_nextToken, &sListAdConfigurationsRequest_maxResults}}
-var mListAdConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAdConfigurationsResponse_adConfigurations, &sListAdConfigurationsResponse_nextToken}}
-var mListChannelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelsRequest_filterByName, &sListChannelsRequest_filterByRecordingConfigurationArn, &sListChannelsRequest_filterByPlaybackRestrictionPolicyArn, &sListChannelsRequest_filterByAdConfigurationArn, &sListChannelsRequest_filterByFailoverSlateConfigurationArn, &sListChannelsRequest_nextToken, &sListChannelsRequest_maxResults}}
-var mListChannelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListChannelsResponse_channels, &sListChannelsResponse_nextToken}}
-var mListFailoverSlateConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListFailoverSlateConfigurationsRequest_nextToken, &sListFailoverSlateConfigurationsRequest_maxResults}}
-var mListFailoverSlateConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListFailoverSlateConfigurationsResponse_failoverSlateConfigurations, &sListFailoverSlateConfigurationsResponse_nextToken}}
-var mListPlaybackKeyPairsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPlaybackKeyPairsRequest_nextToken, &sListPlaybackKeyPairsRequest_maxResults}}
-var mListPlaybackKeyPairsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPlaybackKeyPairsResponse_keyPairs, &sListPlaybackKeyPairsResponse_nextToken}}
-var mListPlaybackRestrictionPoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPlaybackRestrictionPoliciesRequest_nextToken, &sListPlaybackRestrictionPoliciesRequest_maxResults}}
-var mListPlaybackRestrictionPoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPlaybackRestrictionPoliciesResponse_playbackRestrictionPolicies, &sListPlaybackRestrictionPoliciesResponse_nextToken}}
-var mListRecordingConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecordingConfigurationsRequest_nextToken, &sListRecordingConfigurationsRequest_maxResults}}
-var mListRecordingConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecordingConfigurationsResponse_recordingConfigurations, &sListRecordingConfigurationsResponse_nextToken}}
-var mListStreamKeysRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamKeysRequest_channelArn, &sListStreamKeysRequest_nextToken, &sListStreamKeysRequest_maxResults}}
-var mListStreamKeysResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamKeysResponse_streamKeys, &sListStreamKeysResponse_nextToken}}
-var mListStreamSessionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamSessionsRequest_channelArn, &sListStreamSessionsRequest_nextToken, &sListStreamSessionsRequest_maxResults}}
-var mListStreamSessionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamSessionsResponse_streamSessions, &sListStreamSessionsResponse_nextToken}}
-var mListStreamsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamsRequest_filterBy, &sListStreamsRequest_nextToken, &sListStreamsRequest_maxResults}}
-var mListStreamsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListStreamsResponse_streams, &sListStreamsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mPutMetadataRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMetadataRequest_channelArn, &sPutMetadataRequest_metadata}}
-var mStartViewerSessionRevocationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartViewerSessionRevocationRequest_channelArn, &sStartViewerSessionRevocationRequest_viewerId, &sStartViewerSessionRevocationRequest_viewerSessionVersionsLessThanOrEqualTo}}
-var mStopStreamRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopStreamRequest_channelArn}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateAdConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAdConfigurationRequest_arn, &sUpdateAdConfigurationRequest_name, &sUpdateAdConfigurationRequest_mediaTailorPlaybackConfigurations, &sUpdateAdConfigurationRequest_postRollConfiguration}}
-var mUpdateAdConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAdConfigurationResponse_adConfiguration}}
-var mUpdateChannelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChannelRequest_arn, &sUpdateChannelRequest_name, &sUpdateChannelRequest_latencyMode, &sUpdateChannelRequest_type, &sUpdateChannelRequest_authorized, &sUpdateChannelRequest_recordingConfigurationArn, &sUpdateChannelRequest_insecureIngest, &sUpdateChannelRequest_preset, &sUpdateChannelRequest_playbackRestrictionPolicyArn, &sUpdateChannelRequest_multitrackInputConfiguration, &sUpdateChannelRequest_containerFormat, &sUpdateChannelRequest_adConfigurationArn, &sUpdateChannelRequest_failoverSlateConfigurationArn}, Hash: &hUpdateChannelRequest}
-var mUpdateChannelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateChannelResponse_channel}}
-var mUpdateFailoverSlateConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFailoverSlateConfigurationRequest_arn, &sUpdateFailoverSlateConfigurationRequest_name, &sUpdateFailoverSlateConfigurationRequest_activationThresholdSeconds, &sUpdateFailoverSlateConfigurationRequest_minSlateDisplaySeconds, &sUpdateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds}}
-var mUpdateFailoverSlateConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateFailoverSlateConfigurationResponse_failoverSlateConfiguration}}
-var mUpdatePlaybackRestrictionPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePlaybackRestrictionPolicyRequest_arn, &sUpdatePlaybackRestrictionPolicyRequest_allowedCountries, &sUpdatePlaybackRestrictionPolicyRequest_allowedOrigins, &sUpdatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement, &sUpdatePlaybackRestrictionPolicyRequest_name}}
-var mUpdatePlaybackRestrictionPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy}}
+var mrhKV = lh(&hrhKV, &sImiq, &sr1Om, &s7eCi, &sBfAQ, &s3pci, &sZSWT, &sbVHl, &si8b6, &sWb3J)
+var mgwTR = l(&sa4WF, &s1Z6T, &sYKae, &sLsRN, &sx0r0)
+var mr356 = l(&szb7W)
+var m3qOp = l(&sKheM, &sAWXM, &s6Vbc, &sSRHz, &sW13C)
+var mk7mX = l(&sENTU, &sODVz, &sEtpL, &sc5gx, &su5Z0)
+var mEGlN = l(&svfub)
+var mQjWr = l(&sRYkS, &sE5ko, &sqDbb)
+var m8QRD = l(&sbDCy)
+var mnmHG = l(&sIdrh, &sZZsd, &sOak0, &smqLu)
+var mF58Y = l(&sY7EG)
+var mMfsc = l(&ssPKq, &s6he9, &sndv7)
+var mTuGx = l(&s5RaH)
+var mmc8J = lh(&hmc8J, &sWaV2, &sQCQE, &su9ii, &sJEL8, &ss93d, &swM0i, &stjMh, &smjc8, &sv2KN, &s8nuf, &sSej1, &sOHkJ, &sXrKw, &sYQqO, &spirR, &sJqV9, &snY8C)
+var mEC3E = l(&sdvDa)
+var mX02K = l(&sZZez)
+var mdTdj = lh(&hdTdj, &s50Is, &s3VWy, &s8v8G, &s2MNk, &sWlEj, &se2uf, &sMvht, &sn1kV, &sptlx)
+var mR0QY = l(&sBnMm)
+var mzm9q = lh(&hzm9q, &sJfA4, &s4NQK, &sUBdN, &s0QpT, &sOoBt, &sU3hn, &s4RJC, &sPwVM, &snsv1, &sgx3V, &sea8O, &sXZV5)
+var mQCGo = l(&syTP1, &sTmi7, &s64hh, &ss0ge)
+var mrXRE = lh(&hrXRE, &ssaTu, &sYaAy, &srRCY, &sM8Zv, &sX0py, &sKGU6, &sH7Sq, &sxTXM, &sYMsC)
+var mbQK4 = l(&sIQ4e)
+var m7UBt = l(&sskMf, &sRC7u, &slezn, &sdGvk, &sVZCE, &smdeb, &spYRk)
+var mSur3 = l(&sXn3V)
+var mcpTT = l(&s0j5C, &sbeS3, &sysMq, &s41uU, &saSSZ, &sfRbA, &sK1j0)
+var mWYjB = l(&sLgYj, &su79K)
+var mZ5f0 = l(&sl6N9, &s5I6A)
+var mw1MU = lh(&hw1MU, &sxJ9U, &sscST, &sBQe3, &szrDR, &sYcsQ, &saOUD, &s31sY, &srnjm, &sGcYM)
+var mVFto = l(&shtJR)
+var mwVLH = l(&srC5s)
+var mlqgq = l(&s8Q7q, &spBqO, &swRpZ)
+var m7bzH = l(&s6qtS, &sNgBD, &sA1cv)
+var mQOLn = l(&siZs5, &sP0CJ)
+var mCioX = lh(&hCioX, &s3D6w, &sN3i0, &sgxt2, &s8NVN, &su6iQ, &sMt4k, &sDk9u, &sErti, &siMvP)
+var mzU5x = l(&slHb5, &s2qit, &sCaq3, &s8gEm)
+var mTr4q = l(&sYuKr)
+var mTaQq = l(&slVzk, &sNuIA, &sg0Hn)
+var mxWKF = l(&stkZX, &sxYer, &sOb8p, &spYHM, &sBzEW, &saMSZ)
+var mKS43 = l(&sKyy4)
+var mAMOi = l(&sxG91)
+var maZIa = l(&saoib)
+var mUlma = l(&slpVw, &siM9V, &sCLe3, &s1UkP, &sQUBR, &st5rU)
+var mry6Q = l(&smOBQ, &slfso)
+var mnW7H = l(&sQKOd, &sQy2U, &s8geZ, &sysYM, &syUIG, &sLS37, &sPm9K, &s1u54)
+var mCYZU = l(&s2rPp)
+var mSLxD = l(&sAeXp, &szJoY, &ssyFw, &soaf6, &s7hbX)
+var mOHlA = l(&sbJSb, &soMCm)
+var mDhHf = l(&sBDdv, &sy3JQ, &s5ahk, &spvw1)
+var mwVGK = l(&sG08Y)
+var mvunP = lh(&hvunP, &sCQyP, &sVleM, &sWSyO, &sFSQe, &sHjYk, &szhOb, &s2VAB, &selsr, &sQLTC)
+var mxPup = l(&s0oW6)
+var m0a0b = lh(&h0a0b, &szrlk, &sNB9T, &swrZy, &sNhFS, &soiLD, &s74h5, &skKYN, &stIqu, &s1xMW)
+var miYo5 = lh(&hiYo5, &sI5u9, &sfEpF, &slhar, &surJF, &smIfB, &s84m9, &szz7L, &sQalY, &smGjF)
+var mZZtd = l(&s1svd, &soWp9)
+var m9qRu = l(&sxQvx, &sX3KI, &s6fml, &shRqO, &siLvM, &sCjYH, &siKKD)
+var mktGY = l(&ssGBj, &syTcc, &sAXRU, &szLd6)
+var mSQUQ = l(&slMfW)
+var mblv9 = l(&sjlsx)
+var mzkh7 = l(&szftt, &sgOca, &scRum, &szC7w)
+var mPqEp = l(&smxWx)
+var mDNBe = l(&sLzwG)
+var mP7Mi = l(&sEDUx)
+var m7zXz = l(&s0hrX, &sgfRC, &sXcyr)
+var mWK4S = l(&sYrTe)
+var m48iG = lh(&h48iG, &sqkdZ, &snKOT, &sFx5N, &svHYv, &sUhPh, &sWAEa, &sHKEJ, &szj8q, &skjBO)
+var mioho = l(&seaZt)
+var mmYpt = l(&s8FBL, &sDvrr, &sYQ3l, &sU76R)
+var mvr84 = l(&sLptL, &sNQaT, &sImj3, &smaHP, &skbKq, &sTV19)
+var muNhS = lh(&huNhS, &sYe1s, &sGHh5, &sokQM, &sdKl1, &spthQ, &sP6jV, &szWeO, &s1Wnl, &s2Fc0)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mOkKV = lh(&hOkKV, &sPzIQ, &sOk5D, &sX5iO, &s7aUM, &sUdww, &serFl, &sObln, &sSwGs, &sa5C3)
+var mvSjF = l(&s9Px9, &sS2cs, &s71dC, &szv1b)
+var mmXuH = l(&snvhD, &sW5s5, &swMDH, &sc0ms)
+var mwGmf = l(&s297T)
+var mcE1m = l(&sgBMc, &so1DK)
+var mOfYK = lh(&hOfYK, &sdWqR, &sup1J, &s0tfA, &s0LHj, &sn2PE, &sV34X, &sj2k0, &sZQqo, &sVXn0)
+var mU30o = lh(&hU30o, &s1ppq, &s1Aux, &sHyPb, &stHtL, &s28Or, &sFlDp, &sMDYR, &sv2yI, &sK66A, &sl2wd, &snW5v)
+var mqGIB = l(&sSV2u)
+var mDkc8 = l(&sbs8Z)
+var mbJTP = lh(&hbJTP, &s0YFz, &sQx3X, &swquT, &sDHBQ, &s1kp7, &sg3zA, &sG3Mr, &soKvI, &sajci)
+var m74ku = l(&sX2y0)
+var mgzxX = lh(&hgzxX, &sSjvD, &sfpUW, &syrWz, &sgnl0, &savFd, &slPBw, &sFv2o, &srijo, &slkhv)
+var m6ROu = l(&s2HCF)
+var mb1Zx = l(&s42wJ, &sWdD6, &sLxoT, &swDRL, &sOZb0, &stLLf, &ss5Ox, &sCSHb)
+var my2Cf = l(&sYpsQ, &se2nQ, &sA5PQ, &swSIz)
+var mFGYb = l(&s55Vj)
+var mWkiP = lh(&hWkiP, &sKMKM, &sd3Ks, &sl4Z7, &soPPO, &sdIgl, &sJOkW, &sarl7, &sqpft, &sLX0I, &steaK, &sDvzN, &sJOex, &stBnO)
+var mZHE2 = l(&sJgNe, &sxurT)
+var m5R3m = l(&seXKu, &syM9g, &sFl2Y, &s3xUk, &sSSFZ)
+var mGLib = l(&so5b3)
+var mNNyV = l(&srkPR, &sxAJ6, &sNqCk, &suB98, &sRpCY)
+var mSRhZ = l(&sjHbU)
+var mb0Eg = l(&s8a1e, &sM09V, &s5dig, &squfs, &sDHK7, &sDEgK)
+var mpwH8 = l(&sWnEt)
+var mg230 = l(&sR0P4, &samr8)
+var mRAX2 = l(&sPMQc)
+var mtKyw = l(&sdITc)
+var mxNKM = l(&sEleM)
+var msTdm = l(&sRNzE)
+var mUGTU = l(&slppG)
+var mMXvy = l(&sgaGB)
+var mLFAD = l(&sZAQh)
+var mWVOv = l(&stjI5)
+var mBf5p = l(&sDHaT)
+var mgJja = l(&sMPLY)
+var m3aIK = l(&stJB6)
+var mzkv4 = l(&sbbIW)
+var mQGho = l(&s2K3C)
+var mjVo5 = l(&skO5P)
+var moeC8 = l(&sFJcV)
+var mYtu3 = l(&sC5xE)
+var mrQbd = l(&s34On)
+var m4vxu = l(&sCaWJ)
+var mlIfG = l(&slfya)
+var mE8fK = l(&sioh6)
+var mNHCN = l(&shnNv)
+var mUupI = l(&sqUkR)
+var mvMnF = l(&s2QH7)
+var mFJ3M = l(&s0Fgi)
+var m9ARw = l(&svEfN, &sbSzV)
+var m8P0A = l(&s5JHK)
+var m1n0g = l(&sa3wI, &s0iZh, &sTfuZ)
+var mEt9n = l(&si6lH)
+var m1r77 = l(&sguc6, &s8Lpd, &sngpP, &ssEUy)
+var mYBdB = l(&sQD50, &sB47t)
+var m9eu4 = l(&sicc4, &s0mKN)
+var mTlHV = l(&sHlEe, &s86Gv)
+var mtQWf = l(&ssErH, &sUbvI, &sN0hH, &s0Jck, &sVTSj, &sb0Uz, &sCPgG)
+var mzPjx = l(&sXGaR, &sXy9a)
+var mk0Q7 = l(&sWLHj, &sCdnj)
+var mb2Wo = l(&sBx33, &sBnR7)
+var mDK9O = l(&sJnSD, &sbPps)
+var m1GuE = l(&sxseY, &sWhhw)
+var mBzEK = l(&sV0uk, &s9pN9)
+var m2uBJ = l(&sujYE, &sHLsG)
+var mlMMT = l(&swaE9, &swAUh)
+var mkl79 = l(&sNQmo, &s9oO4)
+var mk7Ah = l(&syo1W, &szBDX, &ss240)
+var mqZNz = l(&sG0yX, &sLoS1)
+var mYfnv = l(&sjrqj, &sYFjX, &sj5s0)
+var moJi2 = l(&sGy4P, &stwDb)
+var mEo0U = l(&s2fqJ, &s7vMO, &slcwl)
+var mqyHK = l(&sb0Vo, &sASZl)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mmgG6 = l(&sV6K7, &sgWnY)
+var mxpwK = l(&s5YRP, &s3kQc, &sMYhB)
+var mo6VO = l(&s6h4K)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mpvci = l(&sWpcX, &sM2Ch, &sdHXU, &sLfnN)
+var miVmn = l(&sBMan)
+var m3XIt = lh(&h3XIt, &sgxcM, &s5ww8, &ssNAn, &syJg0, &sUQoC, &sJpjG, &sNWUp, &ssnAq, &sTeVu, &sfTtW, &sLIMk, &sPLBa, &siGW7)
+var m17Dc = l(&st7Bt)
+var m3ccz = l(&svMF3, &sXAzq, &sJH0W, &sPf5h, &sOIRJ)
+var maYUp = l(&scjtd)
+var mZfLK = l(&s82Po, &s8245, &sbCQq, &sEaIg, &scvSm)
+var mOyso = l(&ssrtP)
 
-var hAccessDeniedException = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hrhKV = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 8, 0,
 }}
-var hChannel = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hmc8J = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 0, 13, 0, 0, 0, 2, 0, 0, 7, 0, 0, 0, 0, 0, 5, 0, 16, 0, 0, 0, 0, 0, 0,
 	0, 10, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 8, 0, 6, 0, 0, 0, 0, 0, 0,
 	12, 0, 0, 0, 14, 0, 0, 3, 0, 11, 0, 15, 17, 0, 0, 0,
 }}
-var hChannelNotBroadcasting = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hdTdj = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 8, 0,
 }}
-var hChannelSummary = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hzm9q = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 0, 0, 0, 10, 3, 0, 0, 12, 9, 0, 7, 4, 11, 1, 0, 5, 0, 0, 0, 0, 0, 2, 0,
 	0, 0, 0, 0, 8, 0, 6, 0,
 }}
-var hConflictException = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hrXRE = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 8, 0,
 }}
-var hInternalServerException = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hw1MU = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 8, 0,
 }}
-var hPendingVerification = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hCioX = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 8, 0,
 }}
-var hResourceNotFoundException = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hvunP = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 8, 0,
 }}
-var hServiceQuotaExceededException = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h0a0b = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 8, 0,
 }}
-var hServiceUnavailable = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hiYo5 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 8, 0,
 }}
-var hStreamSession = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h48iG = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 9, 0, 0, 3, 0, 6, 4, 0, 0, 8, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0,
 	0, 0, 0, 0, 0, 0, 1, 0,
 }}
-var hStreamUnavailable = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var huNhS = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 8, 0,
 }}
-var hThrottlingException = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hOkKV = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 8, 0,
 }}
-var hValidationException = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hOfYK = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 8, 0,
 }}
-var hVideoConfiguration = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hU30o = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 1, 4, 0, 8, 0, 0, 0, 2, 0, 11, 0, 0, 0, 0, 0, 0, 3, 0, 0, 5, 0, 0, 0,
 	0, 0, 6, 0, 10, 0, 9, 7,
 }}
-var hBatchGetChannelResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hbJTP = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 7, 9, 0, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 0, 0,
 }}
-var hBatchGetStreamKeyResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hgzxX = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 7, 9, 8, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
 	6, 0, 0, 0, 4, 5, 0, 0,
 }}
-var hCreateChannelRequest = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hWkiP = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 0, 11, 0, 2, 0, 0, 10, 0, 0, 12, 0, 1, 0, 0, 0, 0, 0, 9, 4, 0, 0, 3, 8,
 	6, 0, 0, 5, 7, 0, 0, 13,
 }}
-var hUpdateChannelRequest = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var h3XIt = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 0, 0, 0, 9, 3, 0, 0, 13, 8, 0, 7, 5, 12, 1, 0, 6, 0, 0, 0, 0, 0, 2, 0,
 	0, 10, 0, 0, 4, 11, 0, 0,
 }}
 
-var sBatchGetChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetChannel, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetChannel})
-var sBatchGetStreamKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetStreamKey, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetStreamKey})
-var sBatchStartViewerSessionRevocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchStartViewerSessionRevocation, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eBatchStartViewerSessionRevocation})
-var sCreateAdConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAdConfiguration, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateAdConfiguration})
-var sCreateChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannel, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateChannel})
-var sCreateFailoverSlateConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFailoverSlateConfiguration, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateFailoverSlateConfiguration})
-var sCreatePlaybackRestrictionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlaybackRestrictionPolicy, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreatePlaybackRestrictionPolicy})
-var sCreateRecordingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecordingConfiguration, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eCreateRecordingConfiguration})
-var sCreateStreamKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamKey, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eCreateStreamKey})
-var sDeleteAdConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAdConfiguration, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAdConfiguration})
-var sDeleteChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannel, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteChannel})
-var sDeleteFailoverSlateConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFailoverSlateConfiguration, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteFailoverSlateConfiguration})
-var sDeletePlaybackKeyPair = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePlaybackKeyPair, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeletePlaybackKeyPair})
-var sDeletePlaybackRestrictionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePlaybackRestrictionPolicy, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeletePlaybackRestrictionPolicy})
-var sDeleteRecordingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecordingConfiguration, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRecordingConfiguration})
-var sDeleteStreamKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteStreamKey, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eDeleteStreamKey})
-var sGetAdConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAdConfiguration, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetAdConfiguration})
-var sGetChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannel, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetChannel})
-var sGetFailoverSlateConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFailoverSlateConfiguration, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetFailoverSlateConfiguration})
-var sGetPlaybackKeyPair = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaybackKeyPair, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetPlaybackKeyPair})
-var sGetPlaybackRestrictionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaybackRestrictionPolicy, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetPlaybackRestrictionPolicy})
-var sGetRecordingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecordingConfiguration, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eGetRecordingConfiguration})
-var sGetStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStream, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eGetStream})
-var sGetStreamKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamKey, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eGetStreamKey})
-var sGetStreamSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamSession, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eGetStreamSession})
-var sImportPlaybackKeyPair = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportPlaybackKeyPair, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eImportPlaybackKeyPair})
-var sInsertAdBreak = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsertAdBreak, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eInsertAdBreak})
-var sListAdConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAdConfigurations, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eListAdConfigurations})
-var sListChannels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannels, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eListChannels})
-var sListFailoverSlateConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFailoverSlateConfigurations, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eListFailoverSlateConfigurations})
-var sListPlaybackKeyPairs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlaybackKeyPairs, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eListPlaybackKeyPairs})
-var sListPlaybackRestrictionPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlaybackRestrictionPolicies, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eListPlaybackRestrictionPolicies})
-var sListRecordingConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecordingConfigurations, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eListRecordingConfigurations})
-var sListStreamKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamKeys, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eListStreamKeys})
-var sListStreams = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreams, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eListStreams})
-var sListStreamSessions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamSessions, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eListStreamSessions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetadata, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &ePutMetadata})
-var sStartViewerSessionRevocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartViewerSessionRevocation, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eStartViewerSessionRevocation})
-var sStopStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopStream, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eStopStream})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAdConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAdConfiguration, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAdConfiguration})
-var sUpdateChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannel, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eUpdateChannel})
-var sUpdateFailoverSlateConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFailoverSlateConfiguration, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eUpdateFailoverSlateConfiguration})
-var sUpdatePlaybackRestrictionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePlaybackRestrictionPolicy, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePlaybackRestrictionPolicy})
-var s_AmazonInteractiveVideoService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonInteractiveVideoService, Type: smithy.ShapeTypeService, Ext: &e_AmazonInteractiveVideoService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_accessControlAllowOrigin})
-var sAccessDeniedException_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_accessControlExposeHeaders})
-var sAccessDeniedException_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_cacheControl})
-var sAccessDeniedException_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_contentSecurityPolicy})
-var sAccessDeniedException_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_strictTransportSecurity})
-var sAccessDeniedException_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_xContentTypeOptions})
-var sAccessDeniedException_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_xFrameOptions})
-var sAccessDeniedException_xAmznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmznErrorType", ID: &i_String, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_xAmznErrorType})
-var sAccessDeniedException_exceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionMessage", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_exceptionMessage})
-var s_AdBreakId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdBreakId, Type: smithy.ShapeTypeString, Ext: &e_AdBreakId})
-var sAdConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdConfiguration, Members: &mAdConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAdConfiguration})
-var sAdConfiguration_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AdConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eAdConfiguration_arn})
-var sAdConfiguration_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AdConfigurationName, Type: smithy.ShapeTypeString, Ext: &eAdConfiguration_name})
-var sAdConfiguration_mediaTailorPlaybackConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaTailorPlaybackConfigurations", ID: &i_MediaTailorPlaybackConfigurationsList, Members: &m_MediaTailorPlaybackConfigurationsList, Type: smithy.ShapeTypeList, Ext: &eAdConfiguration_mediaTailorPlaybackConfigurations})
-var sAdConfiguration_postRollConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postRollConfiguration", ID: &iPostRollConfiguration, Members: &mPostRollConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAdConfiguration_postRollConfiguration})
-var sAdConfiguration_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eAdConfiguration_tags})
-var s_AdConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_AdConfigurationArn})
-var s_AdConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdConfigurationList, Members: &m_AdConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_AdConfigurationList})
-var s_AdConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdConfigurationSummary, Members: &mAdConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AdConfigurationList_member})
-var s_AdConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdConfigurationName, Type: smithy.ShapeTypeString, Ext: &e_AdConfigurationName})
-var sAdConfigurationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdConfigurationSummary, Members: &mAdConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &eAdConfigurationSummary})
-var sAdConfigurationSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AdConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eAdConfigurationSummary_arn})
-var sAdConfigurationSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AdConfigurationName, Type: smithy.ShapeTypeString, Ext: &eAdConfigurationSummary_name})
-var sAdConfigurationSummary_mediaTailorPlaybackConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaTailorPlaybackConfigurations", ID: &i_MediaTailorPlaybackConfigurationsList, Members: &m_MediaTailorPlaybackConfigurationsList, Type: smithy.ShapeTypeList, Ext: &eAdConfigurationSummary_mediaTailorPlaybackConfigurations})
-var sAdConfigurationSummary_postRollConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postRollConfiguration", ID: &iPostRollConfiguration, Members: &mPostRollConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAdConfigurationSummary_postRollConfiguration})
-var sAdConfigurationSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eAdConfigurationSummary_tags})
-var s_AdDurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdDurationSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_AdDurationSeconds})
-var sAudioConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAudioConfiguration, Members: &mAudioConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAudioConfiguration})
-var sAudioConfiguration_codec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codec", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAudioConfiguration_codec})
-var sAudioConfiguration_targetBitrate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetBitrate", ID: &i_Integer, Type: smithy.ShapeTypeLong, Ext: &eAudioConfiguration_targetBitrate})
-var sAudioConfiguration_sampleRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleRate", ID: &i_Integer, Type: smithy.ShapeTypeLong, Ext: &eAudioConfiguration_sampleRate})
-var sAudioConfiguration_channels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channels", ID: &i_Integer, Type: smithy.ShapeTypeLong, Ext: &eAudioConfiguration_channels})
-var sAudioConfiguration_track = smithy.NewStaticSchema(smithy.StaticSchema{Member: "track", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAudioConfiguration_track})
-var s_AudioConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AudioConfigurationList, Members: &m_AudioConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_AudioConfigurationList})
-var s_AudioConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAudioConfiguration, Members: &mAudioConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_AudioConfigurationList_member})
-var sBatchError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchError, Members: &mBatchError, Type: smithy.ShapeTypeStructure, Ext: &eBatchError})
-var sBatchError_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eBatchError_arn})
-var sBatchError_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_errorCode, Type: smithy.ShapeTypeString, Ext: &eBatchError_code})
-var sBatchError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eBatchError_message})
-var s_BatchErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchErrors, Members: &m_BatchErrors, Type: smithy.ShapeTypeList, Ext: &e_BatchErrors})
-var s_BatchErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchError, Members: &mBatchError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchErrors_member})
-var sBatchStartViewerSessionRevocationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchStartViewerSessionRevocationError, Members: &mBatchStartViewerSessionRevocationError, Type: smithy.ShapeTypeStructure, Ext: &eBatchStartViewerSessionRevocationError})
-var sBatchStartViewerSessionRevocationError_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationError_channelArn})
-var sBatchStartViewerSessionRevocationError_viewerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "viewerId", ID: &i_ViewerId, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationError_viewerId})
-var sBatchStartViewerSessionRevocationError_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_errorCode, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationError_code})
-var sBatchStartViewerSessionRevocationError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationError_message})
-var s_BatchStartViewerSessionRevocationErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchStartViewerSessionRevocationErrors, Members: &m_BatchStartViewerSessionRevocationErrors, Type: smithy.ShapeTypeList, Ext: &e_BatchStartViewerSessionRevocationErrors})
-var s_BatchStartViewerSessionRevocationErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchStartViewerSessionRevocationError, Members: &mBatchStartViewerSessionRevocationError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchStartViewerSessionRevocationErrors_member})
-var sBatchStartViewerSessionRevocationViewerSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchStartViewerSessionRevocationViewerSession, Members: &mBatchStartViewerSessionRevocationViewerSession, Type: smithy.ShapeTypeStructure, Ext: &eBatchStartViewerSessionRevocationViewerSession})
-var sBatchStartViewerSessionRevocationViewerSession_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationViewerSession_channelArn})
-var sBatchStartViewerSessionRevocationViewerSession_viewerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "viewerId", ID: &i_ViewerId, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationViewerSession_viewerId})
-var sBatchStartViewerSessionRevocationViewerSession_viewerSessionVersionsLessThanOrEqualTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "viewerSessionVersionsLessThanOrEqualTo", ID: &i_ViewerSessionVersion, Type: smithy.ShapeTypeInteger, Ext: &eBatchStartViewerSessionRevocationViewerSession_viewerSessionVersionsLessThanOrEqualTo})
-var s_BatchStartViewerSessionRevocationViewerSessionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchStartViewerSessionRevocationViewerSessionList, Members: &m_BatchStartViewerSessionRevocationViewerSessionList, Type: smithy.ShapeTypeList, Ext: &e_BatchStartViewerSessionRevocationViewerSessionList})
-var s_BatchStartViewerSessionRevocationViewerSessionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchStartViewerSessionRevocationViewerSession, Members: &mBatchStartViewerSessionRevocationViewerSession, Type: smithy.ShapeTypeStructure, Ext: &e_BatchStartViewerSessionRevocationViewerSessionList_member})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannel, Members: &mChannel, Type: smithy.ShapeTypeStructure, Ext: &eChannel})
-var sChannel_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eChannel_arn})
-var sChannel_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eChannel_name})
-var sChannel_latencyMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latencyMode", ID: &i_ChannelLatencyMode, Type: smithy.ShapeTypeString, Ext: &eChannel_latencyMode})
-var sChannel_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eChannel_type})
-var sChannel_recordingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordingConfigurationArn", ID: &i_ChannelRecordingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eChannel_recordingConfigurationArn})
-var sChannel_ingestEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestEndpoint", ID: &i_IngestEndpoint, Type: smithy.ShapeTypeString, Ext: &eChannel_ingestEndpoint})
-var sChannel_playbackUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "playbackUrl", ID: &i_PlaybackURL, Type: smithy.ShapeTypeString, Ext: &eChannel_playbackUrl})
-var sChannel_authorized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorized", ID: &i_IsAuthorized, Type: smithy.ShapeTypeBoolean, Ext: &eChannel_authorized})
-var sChannel_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eChannel_tags})
-var sChannel_insecureIngest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insecureIngest", ID: &i_InsecureIngest, Type: smithy.ShapeTypeBoolean, Ext: &eChannel_insecureIngest})
-var sChannel_preset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preset", ID: &iTranscodePreset, Members: &mTranscodePreset, Type: smithy.ShapeTypeEnum, Ext: &eChannel_preset})
-var sChannel_srt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "srt", ID: &iSrt, Members: &mSrt, Type: smithy.ShapeTypeStructure, Ext: &eChannel_srt})
-var sChannel_playbackRestrictionPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "playbackRestrictionPolicyArn", ID: &i_ChannelPlaybackRestrictionPolicyArn, Type: smithy.ShapeTypeString, Ext: &eChannel_playbackRestrictionPolicyArn})
-var sChannel_multitrackInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "multitrackInputConfiguration", ID: &iMultitrackInputConfiguration, Members: &mMultitrackInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eChannel_multitrackInputConfiguration})
-var sChannel_containerFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "containerFormat", ID: &i_ContainerFormat, Type: smithy.ShapeTypeString, Ext: &eChannel_containerFormat})
-var sChannel_adConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adConfigurationArn", ID: &i_ChannelAdConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eChannel_adConfigurationArn})
-var sChannel_failoverSlateConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverSlateConfigurationArn", ID: &i_ChannelFailoverSlateConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eChannel_failoverSlateConfigurationArn})
-var s_ChannelAdConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelAdConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_ChannelAdConfigurationArn})
-var s_ChannelArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &e_ChannelArn})
-var s_ChannelArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelArnList, Members: &m_ChannelArnList, Type: smithy.ShapeTypeList, Ext: &e_ChannelArnList})
-var s_ChannelArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &e_ChannelArnList_member})
-var s_ChannelFailoverSlateConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelFailoverSlateConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_ChannelFailoverSlateConfigurationArn})
-var s_ChannelLatencyMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelLatencyMode, Type: smithy.ShapeTypeString, Ext: &e_ChannelLatencyMode})
-var s_ChannelList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelList, Members: &m_ChannelList, Type: smithy.ShapeTypeList, Ext: &e_ChannelList})
-var s_ChannelList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannelSummary, Members: &mChannelSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ChannelList_member})
-var s_ChannelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &e_ChannelName})
-var sChannelNotBroadcasting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelNotBroadcasting, Members: &mChannelNotBroadcasting, Traits: &t55, Type: smithy.ShapeTypeStructure, Ext: &eChannelNotBroadcasting})
-var sChannelNotBroadcasting_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eChannelNotBroadcasting_accessControlAllowOrigin})
-var sChannelNotBroadcasting_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eChannelNotBroadcasting_accessControlExposeHeaders})
-var sChannelNotBroadcasting_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eChannelNotBroadcasting_cacheControl})
-var sChannelNotBroadcasting_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eChannelNotBroadcasting_contentSecurityPolicy})
-var sChannelNotBroadcasting_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eChannelNotBroadcasting_strictTransportSecurity})
-var sChannelNotBroadcasting_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eChannelNotBroadcasting_xContentTypeOptions})
-var sChannelNotBroadcasting_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eChannelNotBroadcasting_xFrameOptions})
-var sChannelNotBroadcasting_xAmznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmznErrorType", ID: &i_String, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eChannelNotBroadcasting_xAmznErrorType})
-var sChannelNotBroadcasting_exceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionMessage", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eChannelNotBroadcasting_exceptionMessage})
-var s_ChannelPlaybackRestrictionPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelPlaybackRestrictionPolicyArn, Type: smithy.ShapeTypeString, Ext: &e_ChannelPlaybackRestrictionPolicyArn})
-var s_ChannelRecordingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelRecordingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_ChannelRecordingConfigurationArn})
-var s_Channels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Channels, Members: &m_Channels, Type: smithy.ShapeTypeList, Ext: &e_Channels})
-var s_Channels_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannel, Members: &mChannel, Type: smithy.ShapeTypeStructure, Ext: &e_Channels_member})
-var sChannelSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelSummary, Members: &mChannelSummary, Type: smithy.ShapeTypeStructure, Ext: &eChannelSummary})
-var sChannelSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eChannelSummary_arn})
-var sChannelSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eChannelSummary_name})
-var sChannelSummary_latencyMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latencyMode", ID: &i_ChannelLatencyMode, Type: smithy.ShapeTypeString, Ext: &eChannelSummary_latencyMode})
-var sChannelSummary_authorized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorized", ID: &i_IsAuthorized, Type: smithy.ShapeTypeBoolean, Ext: &eChannelSummary_authorized})
-var sChannelSummary_recordingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordingConfigurationArn", ID: &i_ChannelRecordingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eChannelSummary_recordingConfigurationArn})
-var sChannelSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eChannelSummary_tags})
-var sChannelSummary_insecureIngest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insecureIngest", ID: &i_InsecureIngest, Type: smithy.ShapeTypeBoolean, Ext: &eChannelSummary_insecureIngest})
-var sChannelSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eChannelSummary_type})
-var sChannelSummary_preset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preset", ID: &iTranscodePreset, Members: &mTranscodePreset, Type: smithy.ShapeTypeEnum, Ext: &eChannelSummary_preset})
-var sChannelSummary_playbackRestrictionPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "playbackRestrictionPolicyArn", ID: &i_ChannelPlaybackRestrictionPolicyArn, Type: smithy.ShapeTypeString, Ext: &eChannelSummary_playbackRestrictionPolicyArn})
-var sChannelSummary_adConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adConfigurationArn", ID: &i_ChannelAdConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eChannelSummary_adConfigurationArn})
-var sChannelSummary_failoverSlateConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverSlateConfigurationArn", ID: &i_ChannelFailoverSlateConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eChannelSummary_failoverSlateConfigurationArn})
-var sChannelType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eChannelType})
-var sChannelType_BasicChannelType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BasicChannelType", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_BasicChannelType})
-var sChannelType_StandardChannelType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StandardChannelType", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_StandardChannelType})
-var sChannelType_AdvancedSDChannelType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedSDChannelType", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_AdvancedSDChannelType})
-var sChannelType_AdvancedHDChannelType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdvancedHDChannelType", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_AdvancedHDChannelType})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t56, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eConflictException_accessControlAllowOrigin})
-var sConflictException_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eConflictException_accessControlExposeHeaders})
-var sConflictException_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eConflictException_cacheControl})
-var sConflictException_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eConflictException_contentSecurityPolicy})
-var sConflictException_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eConflictException_strictTransportSecurity})
-var sConflictException_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eConflictException_xContentTypeOptions})
-var sConflictException_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eConflictException_xFrameOptions})
-var sConflictException_xAmznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmznErrorType", ID: &i_String, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eConflictException_xAmznErrorType})
-var sConflictException_exceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionMessage", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_exceptionMessage})
-var s_ContainerFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContainerFormat, Type: smithy.ShapeTypeString, Ext: &e_ContainerFormat})
-var sDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDestinationConfiguration})
-var sDestinationConfiguration_s3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDestinationConfiguration_s3})
-var s_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorCode, Type: smithy.ShapeTypeString, Ext: &e_errorCode})
-var s_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &e_errorMessage})
-var s_FailoverSlateActivationThresholdSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailoverSlateActivationThresholdSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_FailoverSlateActivationThresholdSeconds})
-var sFailoverSlateConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailoverSlateConfiguration, Members: &mFailoverSlateConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eFailoverSlateConfiguration})
-var sFailoverSlateConfiguration_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_FailoverSlateConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eFailoverSlateConfiguration_arn})
-var sFailoverSlateConfiguration_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FailoverSlateConfigurationName, Type: smithy.ShapeTypeString, Ext: &eFailoverSlateConfiguration_name})
-var sFailoverSlateConfiguration_activationThresholdSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activationThresholdSeconds", ID: &i_FailoverSlateActivationThresholdSeconds, Type: smithy.ShapeTypeInteger, Ext: &eFailoverSlateConfiguration_activationThresholdSeconds})
-var sFailoverSlateConfiguration_minSlateDisplaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minSlateDisplaySeconds", ID: &i_FailoverSlateMinDisplaySeconds, Type: smithy.ShapeTypeInteger, Ext: &eFailoverSlateConfiguration_minSlateDisplaySeconds})
-var sFailoverSlateConfiguration_maxSlateDisplaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxSlateDisplaySeconds", ID: &i_FailoverSlateMaxDisplaySeconds, Type: smithy.ShapeTypeInteger, Ext: &eFailoverSlateConfiguration_maxSlateDisplaySeconds})
-var sFailoverSlateConfiguration_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_FailoverSlateConfigurationState, Type: smithy.ShapeTypeString, Ext: &eFailoverSlateConfiguration_state})
-var sFailoverSlateConfiguration_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eFailoverSlateConfiguration_tags})
-var s_FailoverSlateConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailoverSlateConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_FailoverSlateConfigurationArn})
-var s_FailoverSlateConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailoverSlateConfigurationList, Members: &m_FailoverSlateConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_FailoverSlateConfigurationList})
-var s_FailoverSlateConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFailoverSlateConfigurationSummary, Members: &mFailoverSlateConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_FailoverSlateConfigurationList_member})
-var s_FailoverSlateConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailoverSlateConfigurationName, Type: smithy.ShapeTypeString, Ext: &e_FailoverSlateConfigurationName})
-var s_FailoverSlateConfigurationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailoverSlateConfigurationState, Type: smithy.ShapeTypeString, Ext: &e_FailoverSlateConfigurationState})
-var sFailoverSlateConfigurationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailoverSlateConfigurationSummary, Members: &mFailoverSlateConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &eFailoverSlateConfigurationSummary})
-var sFailoverSlateConfigurationSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_FailoverSlateConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eFailoverSlateConfigurationSummary_arn})
-var sFailoverSlateConfigurationSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FailoverSlateConfigurationName, Type: smithy.ShapeTypeString, Ext: &eFailoverSlateConfigurationSummary_name})
-var sFailoverSlateConfigurationSummary_activationThresholdSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activationThresholdSeconds", ID: &i_FailoverSlateActivationThresholdSeconds, Type: smithy.ShapeTypeInteger, Ext: &eFailoverSlateConfigurationSummary_activationThresholdSeconds})
-var sFailoverSlateConfigurationSummary_minSlateDisplaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minSlateDisplaySeconds", ID: &i_FailoverSlateMinDisplaySeconds, Type: smithy.ShapeTypeInteger, Ext: &eFailoverSlateConfigurationSummary_minSlateDisplaySeconds})
-var sFailoverSlateConfigurationSummary_maxSlateDisplaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxSlateDisplaySeconds", ID: &i_FailoverSlateMaxDisplaySeconds, Type: smithy.ShapeTypeInteger, Ext: &eFailoverSlateConfigurationSummary_maxSlateDisplaySeconds})
-var sFailoverSlateConfigurationSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_FailoverSlateConfigurationState, Type: smithy.ShapeTypeString, Ext: &eFailoverSlateConfigurationSummary_state})
-var sFailoverSlateConfigurationSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eFailoverSlateConfigurationSummary_tags})
-var s_FailoverSlateMaxDisplaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailoverSlateMaxDisplaySeconds, Type: smithy.ShapeTypeInteger, Ext: &e_FailoverSlateMaxDisplaySeconds})
-var s_FailoverSlateMinDisplaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailoverSlateMinDisplaySeconds, Type: smithy.ShapeTypeInteger, Ext: &e_FailoverSlateMinDisplaySeconds})
-var sIngestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestConfiguration, Members: &mIngestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngestConfiguration})
-var sIngestConfiguration_video = smithy.NewStaticSchema(smithy.StaticSchema{Member: "video", ID: &iVideoConfiguration, Members: &mVideoConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngestConfiguration_video})
-var sIngestConfiguration_audio = smithy.NewStaticSchema(smithy.StaticSchema{Member: "audio", ID: &iAudioConfiguration, Members: &mAudioConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngestConfiguration_audio})
-var sIngestConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngestConfigurations, Members: &mIngestConfigurations, Type: smithy.ShapeTypeStructure, Ext: &eIngestConfigurations})
-var sIngestConfigurations_videoConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "videoConfigurations", ID: &i_VideoConfigurationList, Members: &m_VideoConfigurationList, Type: smithy.ShapeTypeList, Ext: &eIngestConfigurations_videoConfigurations})
-var sIngestConfigurations_audioConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "audioConfigurations", ID: &i_AudioConfigurationList, Members: &m_AudioConfigurationList, Type: smithy.ShapeTypeList, Ext: &eIngestConfigurations_audioConfigurations})
-var s_IngestEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IngestEndpoint, Type: smithy.ShapeTypeString, Ext: &e_IngestEndpoint})
-var s_InsecureIngest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InsecureIngest, Type: smithy.ShapeTypeBoolean, Ext: &e_InsecureIngest})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeLong, Ext: &e_Integer})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t57, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_accessControlAllowOrigin})
-var sInternalServerException_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_accessControlExposeHeaders})
-var sInternalServerException_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_cacheControl})
-var sInternalServerException_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_contentSecurityPolicy})
-var sInternalServerException_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_strictTransportSecurity})
-var sInternalServerException_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_xContentTypeOptions})
-var sInternalServerException_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_xFrameOptions})
-var sInternalServerException_xAmznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmznErrorType", ID: &i_String, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_xAmznErrorType})
-var sInternalServerException_exceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionMessage", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_exceptionMessage})
-var s_IsAuthorized = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IsAuthorized, Type: smithy.ShapeTypeBoolean, Ext: &e_IsAuthorized})
-var s_IsMultitrackInputEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IsMultitrackInputEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_IsMultitrackInputEnabled})
-var s_MaxAdConfigurationResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxAdConfigurationResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxAdConfigurationResults})
-var s_MaxChannelResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxChannelResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxChannelResults})
-var s_MaxFailoverSlateConfigurationResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxFailoverSlateConfigurationResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxFailoverSlateConfigurationResults})
-var s_MaxPlaybackKeyPairResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxPlaybackKeyPairResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxPlaybackKeyPairResults})
-var s_MaxPlaybackRestrictionPolicyResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxPlaybackRestrictionPolicyResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxPlaybackRestrictionPolicyResults})
-var s_MaxRecordingConfigurationResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxRecordingConfigurationResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxRecordingConfigurationResults})
-var s_MaxStreamKeyResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxStreamKeyResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxStreamKeyResults})
-var s_MaxStreamResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxStreamResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxStreamResults})
-var sMediaTailorPlaybackConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMediaTailorPlaybackConfiguration, Members: &mMediaTailorPlaybackConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMediaTailorPlaybackConfiguration})
-var sMediaTailorPlaybackConfiguration_playbackConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "playbackConfigurationArn", ID: &i_MediaTailorPlaybackConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eMediaTailorPlaybackConfiguration_playbackConfigurationArn})
-var s_MediaTailorPlaybackConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediaTailorPlaybackConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_MediaTailorPlaybackConfigurationArn})
-var s_MediaTailorPlaybackConfigurationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediaTailorPlaybackConfigurationsList, Members: &m_MediaTailorPlaybackConfigurationsList, Type: smithy.ShapeTypeList, Ext: &e_MediaTailorPlaybackConfigurationsList})
-var s_MediaTailorPlaybackConfigurationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMediaTailorPlaybackConfiguration, Members: &mMediaTailorPlaybackConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_MediaTailorPlaybackConfigurationsList_member})
-var sMultitrackInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMultitrackInputConfiguration, Members: &mMultitrackInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMultitrackInputConfiguration})
-var sMultitrackInputConfiguration_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &i_IsMultitrackInputEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eMultitrackInputConfiguration_enabled})
-var sMultitrackInputConfiguration_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iMultitrackPolicy, Members: &mMultitrackPolicy, Type: smithy.ShapeTypeEnum, Ext: &eMultitrackInputConfiguration_policy})
-var sMultitrackInputConfiguration_maximumResolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumResolution", ID: &iMultitrackMaximumResolution, Members: &mMultitrackMaximumResolution, Type: smithy.ShapeTypeEnum, Ext: &eMultitrackInputConfiguration_maximumResolution})
-var sMultitrackMaximumResolution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMultitrackMaximumResolution, Members: &mMultitrackMaximumResolution, Type: smithy.ShapeTypeEnum, Ext: &eMultitrackMaximumResolution})
-var sMultitrackMaximumResolution_SD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultitrackMaximumResolution_SD})
-var sMultitrackMaximumResolution_HD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultitrackMaximumResolution_HD})
-var sMultitrackMaximumResolution_FULL_HD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL_HD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultitrackMaximumResolution_FULL_HD})
-var sMultitrackPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMultitrackPolicy, Members: &mMultitrackPolicy, Type: smithy.ShapeTypeEnum, Ext: &eMultitrackPolicy})
-var sMultitrackPolicy_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultitrackPolicy_ALLOW})
-var sMultitrackPolicy_REQUIRE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultitrackPolicy_REQUIRE})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sPendingVerification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPendingVerification, Members: &mPendingVerification, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &ePendingVerification})
-var sPendingVerification_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &ePendingVerification_accessControlAllowOrigin})
-var sPendingVerification_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &ePendingVerification_accessControlExposeHeaders})
-var sPendingVerification_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &ePendingVerification_cacheControl})
-var sPendingVerification_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &ePendingVerification_contentSecurityPolicy})
-var sPendingVerification_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &ePendingVerification_strictTransportSecurity})
-var sPendingVerification_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePendingVerification_xContentTypeOptions})
-var sPendingVerification_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &ePendingVerification_xFrameOptions})
-var sPendingVerification_xAmznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmznErrorType", ID: &i_String, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &ePendingVerification_xAmznErrorType})
-var sPendingVerification_exceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionMessage", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &ePendingVerification_exceptionMessage})
-var sPlaybackKeyPair = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlaybackKeyPair, Members: &mPlaybackKeyPair, Type: smithy.ShapeTypeStructure, Ext: &ePlaybackKeyPair})
-var sPlaybackKeyPair_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_PlaybackKeyPairArn, Type: smithy.ShapeTypeString, Ext: &ePlaybackKeyPair_arn})
-var sPlaybackKeyPair_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PlaybackKeyPairName, Type: smithy.ShapeTypeString, Ext: &ePlaybackKeyPair_name})
-var sPlaybackKeyPair_fingerprint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fingerprint", ID: &i_PlaybackKeyPairFingerprint, Type: smithy.ShapeTypeString, Ext: &ePlaybackKeyPair_fingerprint})
-var sPlaybackKeyPair_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &ePlaybackKeyPair_tags})
-var s_PlaybackKeyPairArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackKeyPairArn, Type: smithy.ShapeTypeString, Ext: &e_PlaybackKeyPairArn})
-var s_PlaybackKeyPairFingerprint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackKeyPairFingerprint, Type: smithy.ShapeTypeString, Ext: &e_PlaybackKeyPairFingerprint})
-var s_PlaybackKeyPairList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackKeyPairList, Members: &m_PlaybackKeyPairList, Type: smithy.ShapeTypeList, Ext: &e_PlaybackKeyPairList})
-var s_PlaybackKeyPairList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPlaybackKeyPairSummary, Members: &mPlaybackKeyPairSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PlaybackKeyPairList_member})
-var s_PlaybackKeyPairName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackKeyPairName, Type: smithy.ShapeTypeString, Ext: &e_PlaybackKeyPairName})
-var sPlaybackKeyPairSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlaybackKeyPairSummary, Members: &mPlaybackKeyPairSummary, Type: smithy.ShapeTypeStructure, Ext: &ePlaybackKeyPairSummary})
-var sPlaybackKeyPairSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_PlaybackKeyPairArn, Type: smithy.ShapeTypeString, Ext: &ePlaybackKeyPairSummary_arn})
-var sPlaybackKeyPairSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PlaybackKeyPairName, Type: smithy.ShapeTypeString, Ext: &ePlaybackKeyPairSummary_name})
-var sPlaybackKeyPairSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &ePlaybackKeyPairSummary_tags})
-var s_PlaybackPublicKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackPublicKeyMaterial, Type: smithy.ShapeTypeString, Ext: &e_PlaybackPublicKeyMaterial})
-var sPlaybackRestrictionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlaybackRestrictionPolicy, Members: &mPlaybackRestrictionPolicy, Type: smithy.ShapeTypeStructure, Ext: &ePlaybackRestrictionPolicy})
-var sPlaybackRestrictionPolicy_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_PlaybackRestrictionPolicyArn, Type: smithy.ShapeTypeString, Ext: &ePlaybackRestrictionPolicy_arn})
-var sPlaybackRestrictionPolicy_allowedCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedCountries", ID: &i_PlaybackRestrictionPolicyAllowedCountryList, Members: &m_PlaybackRestrictionPolicyAllowedCountryList, Type: smithy.ShapeTypeList, Ext: &ePlaybackRestrictionPolicy_allowedCountries})
-var sPlaybackRestrictionPolicy_allowedOrigins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedOrigins", ID: &i_PlaybackRestrictionPolicyAllowedOriginList, Members: &m_PlaybackRestrictionPolicyAllowedOriginList, Type: smithy.ShapeTypeList, Ext: &ePlaybackRestrictionPolicy_allowedOrigins})
-var sPlaybackRestrictionPolicy_enableStrictOriginEnforcement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableStrictOriginEnforcement", ID: &i_PlaybackRestrictionPolicyEnableStrictOriginEnforcement, Type: smithy.ShapeTypeBoolean, Ext: &ePlaybackRestrictionPolicy_enableStrictOriginEnforcement})
-var sPlaybackRestrictionPolicy_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PlaybackRestrictionPolicyName, Type: smithy.ShapeTypeString, Ext: &ePlaybackRestrictionPolicy_name})
-var sPlaybackRestrictionPolicy_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &ePlaybackRestrictionPolicy_tags})
-var s_PlaybackRestrictionPolicyAllowedCountry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackRestrictionPolicyAllowedCountry, Type: smithy.ShapeTypeString, Ext: &e_PlaybackRestrictionPolicyAllowedCountry})
-var s_PlaybackRestrictionPolicyAllowedCountryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackRestrictionPolicyAllowedCountryList, Members: &m_PlaybackRestrictionPolicyAllowedCountryList, Type: smithy.ShapeTypeList, Ext: &e_PlaybackRestrictionPolicyAllowedCountryList})
-var s_PlaybackRestrictionPolicyAllowedCountryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PlaybackRestrictionPolicyAllowedCountry, Type: smithy.ShapeTypeString, Ext: &e_PlaybackRestrictionPolicyAllowedCountryList_member})
-var s_PlaybackRestrictionPolicyAllowedOrigin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackRestrictionPolicyAllowedOrigin, Type: smithy.ShapeTypeString, Ext: &e_PlaybackRestrictionPolicyAllowedOrigin})
-var s_PlaybackRestrictionPolicyAllowedOriginList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackRestrictionPolicyAllowedOriginList, Members: &m_PlaybackRestrictionPolicyAllowedOriginList, Type: smithy.ShapeTypeList, Ext: &e_PlaybackRestrictionPolicyAllowedOriginList})
-var s_PlaybackRestrictionPolicyAllowedOriginList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PlaybackRestrictionPolicyAllowedOrigin, Type: smithy.ShapeTypeString, Ext: &e_PlaybackRestrictionPolicyAllowedOriginList_member})
-var s_PlaybackRestrictionPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackRestrictionPolicyArn, Type: smithy.ShapeTypeString, Ext: &e_PlaybackRestrictionPolicyArn})
-var s_PlaybackRestrictionPolicyEnableStrictOriginEnforcement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackRestrictionPolicyEnableStrictOriginEnforcement, Type: smithy.ShapeTypeBoolean, Ext: &e_PlaybackRestrictionPolicyEnableStrictOriginEnforcement})
-var s_PlaybackRestrictionPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackRestrictionPolicyList, Members: &m_PlaybackRestrictionPolicyList, Type: smithy.ShapeTypeList, Ext: &e_PlaybackRestrictionPolicyList})
-var s_PlaybackRestrictionPolicyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPlaybackRestrictionPolicySummary, Members: &mPlaybackRestrictionPolicySummary, Type: smithy.ShapeTypeStructure, Ext: &e_PlaybackRestrictionPolicyList_member})
-var s_PlaybackRestrictionPolicyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackRestrictionPolicyName, Type: smithy.ShapeTypeString, Ext: &e_PlaybackRestrictionPolicyName})
-var sPlaybackRestrictionPolicySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlaybackRestrictionPolicySummary, Members: &mPlaybackRestrictionPolicySummary, Type: smithy.ShapeTypeStructure, Ext: &ePlaybackRestrictionPolicySummary})
-var sPlaybackRestrictionPolicySummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_PlaybackRestrictionPolicyArn, Type: smithy.ShapeTypeString, Ext: &ePlaybackRestrictionPolicySummary_arn})
-var sPlaybackRestrictionPolicySummary_allowedCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedCountries", ID: &i_PlaybackRestrictionPolicyAllowedCountryList, Members: &m_PlaybackRestrictionPolicyAllowedCountryList, Type: smithy.ShapeTypeList, Ext: &ePlaybackRestrictionPolicySummary_allowedCountries})
-var sPlaybackRestrictionPolicySummary_allowedOrigins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedOrigins", ID: &i_PlaybackRestrictionPolicyAllowedOriginList, Members: &m_PlaybackRestrictionPolicyAllowedOriginList, Type: smithy.ShapeTypeList, Ext: &ePlaybackRestrictionPolicySummary_allowedOrigins})
-var sPlaybackRestrictionPolicySummary_enableStrictOriginEnforcement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableStrictOriginEnforcement", ID: &i_PlaybackRestrictionPolicyEnableStrictOriginEnforcement, Type: smithy.ShapeTypeBoolean, Ext: &ePlaybackRestrictionPolicySummary_enableStrictOriginEnforcement})
-var sPlaybackRestrictionPolicySummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PlaybackRestrictionPolicyName, Type: smithy.ShapeTypeString, Ext: &ePlaybackRestrictionPolicySummary_name})
-var sPlaybackRestrictionPolicySummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &ePlaybackRestrictionPolicySummary_tags})
-var s_PlaybackURL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaybackURL, Type: smithy.ShapeTypeString, Ext: &e_PlaybackURL})
-var sPostRollConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPostRollConfiguration, Members: &mPostRollConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePostRollConfiguration})
-var sPostRollConfiguration_durationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationSeconds", ID: &i_AdDurationSeconds, Type: smithy.ShapeTypeInteger, Ext: &ePostRollConfiguration_durationSeconds})
-var sPostRollConfiguration_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePostRollConfiguration_enabled})
-var sRecordingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordingConfiguration, Members: &mRecordingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRecordingConfiguration})
-var sRecordingConfiguration_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RecordingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eRecordingConfiguration_arn})
-var sRecordingConfiguration_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RecordingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eRecordingConfiguration_name})
-var sRecordingConfiguration_destinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfiguration", ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRecordingConfiguration_destinationConfiguration})
-var sRecordingConfiguration_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_RecordingConfigurationState, Type: smithy.ShapeTypeString, Ext: &eRecordingConfiguration_state})
-var sRecordingConfiguration_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eRecordingConfiguration_tags})
-var sRecordingConfiguration_thumbnailConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thumbnailConfiguration", ID: &iThumbnailConfiguration, Members: &mThumbnailConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRecordingConfiguration_thumbnailConfiguration})
-var sRecordingConfiguration_recordingReconnectWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordingReconnectWindowSeconds", ID: &i_RecordingReconnectWindowSeconds, Type: smithy.ShapeTypeInteger, Ext: &eRecordingConfiguration_recordingReconnectWindowSeconds})
-var sRecordingConfiguration_renditionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "renditionConfiguration", ID: &iRenditionConfiguration, Members: &mRenditionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRecordingConfiguration_renditionConfiguration})
-var s_RecordingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_RecordingConfigurationArn})
-var s_RecordingConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordingConfigurationList, Members: &m_RecordingConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_RecordingConfigurationList})
-var s_RecordingConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecordingConfigurationSummary, Members: &mRecordingConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RecordingConfigurationList_member})
-var s_RecordingConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordingConfigurationName, Type: smithy.ShapeTypeString, Ext: &e_RecordingConfigurationName})
-var s_RecordingConfigurationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordingConfigurationState, Type: smithy.ShapeTypeString, Ext: &e_RecordingConfigurationState})
-var sRecordingConfigurationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordingConfigurationSummary, Members: &mRecordingConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecordingConfigurationSummary})
-var sRecordingConfigurationSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RecordingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eRecordingConfigurationSummary_arn})
-var sRecordingConfigurationSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RecordingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eRecordingConfigurationSummary_name})
-var sRecordingConfigurationSummary_destinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfiguration", ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRecordingConfigurationSummary_destinationConfiguration})
-var sRecordingConfigurationSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_RecordingConfigurationState, Type: smithy.ShapeTypeString, Ext: &eRecordingConfigurationSummary_state})
-var sRecordingConfigurationSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eRecordingConfigurationSummary_tags})
-var s_RecordingMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordingMode, Type: smithy.ShapeTypeString, Ext: &e_RecordingMode})
-var s_RecordingReconnectWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordingReconnectWindowSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_RecordingReconnectWindowSeconds})
-var sRenditionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenditionConfiguration, Members: &mRenditionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRenditionConfiguration})
-var sRenditionConfiguration_renditionSelection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "renditionSelection", ID: &i_RenditionConfigurationRenditionSelection, Type: smithy.ShapeTypeString, Ext: &eRenditionConfiguration_renditionSelection})
-var sRenditionConfiguration_renditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "renditions", ID: &i_RenditionConfigurationRenditionList, Members: &m_RenditionConfigurationRenditionList, Type: smithy.ShapeTypeList, Ext: &eRenditionConfiguration_renditions})
-var sRenditionConfigurationRendition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRenditionConfigurationRendition, Members: &mRenditionConfigurationRendition, Type: smithy.ShapeTypeEnum, Ext: &eRenditionConfigurationRendition})
-var sRenditionConfigurationRendition_SD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRenditionConfigurationRendition_SD})
-var sRenditionConfigurationRendition_HD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRenditionConfigurationRendition_HD})
-var sRenditionConfigurationRendition_FULL_HD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL_HD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRenditionConfigurationRendition_FULL_HD})
-var sRenditionConfigurationRendition_LOWEST_RESOLUTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOWEST_RESOLUTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRenditionConfigurationRendition_LOWEST_RESOLUTION})
-var s_RenditionConfigurationRenditionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RenditionConfigurationRenditionList, Members: &m_RenditionConfigurationRenditionList, Type: smithy.ShapeTypeList, Ext: &e_RenditionConfigurationRenditionList})
-var s_RenditionConfigurationRenditionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRenditionConfigurationRendition, Members: &mRenditionConfigurationRendition, Type: smithy.ShapeTypeEnum, Ext: &e_RenditionConfigurationRenditionList_member})
-var s_RenditionConfigurationRenditionSelection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RenditionConfigurationRenditionSelection, Type: smithy.ShapeTypeString, Ext: &e_RenditionConfigurationRenditionSelection})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t55, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_accessControlAllowOrigin})
-var sResourceNotFoundException_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_accessControlExposeHeaders})
-var sResourceNotFoundException_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_cacheControl})
-var sResourceNotFoundException_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_contentSecurityPolicy})
-var sResourceNotFoundException_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_strictTransportSecurity})
-var sResourceNotFoundException_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_xContentTypeOptions})
-var sResourceNotFoundException_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_xFrameOptions})
-var sResourceNotFoundException_xAmznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmznErrorType", ID: &i_String, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_xAmznErrorType})
-var sResourceNotFoundException_exceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionMessage", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_exceptionMessage})
-var s_S3DestinationBucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3DestinationBucketName, Type: smithy.ShapeTypeString, Ext: &e_S3DestinationBucketName})
-var sS3DestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationConfiguration})
-var sS3DestinationConfiguration_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &i_S3DestinationBucketName, Type: smithy.ShapeTypeString, Ext: &eS3DestinationConfiguration_bucketName})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t58, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_accessControlAllowOrigin})
-var sServiceQuotaExceededException_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_accessControlExposeHeaders})
-var sServiceQuotaExceededException_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_cacheControl})
-var sServiceQuotaExceededException_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_contentSecurityPolicy})
-var sServiceQuotaExceededException_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_strictTransportSecurity})
-var sServiceQuotaExceededException_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_xContentTypeOptions})
-var sServiceQuotaExceededException_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_xFrameOptions})
-var sServiceQuotaExceededException_xAmznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmznErrorType", ID: &i_String, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_xAmznErrorType})
-var sServiceQuotaExceededException_exceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionMessage", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_exceptionMessage})
-var sServiceUnavailable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailable, Members: &mServiceUnavailable, Traits: &t59, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailable})
-var sServiceUnavailable_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailable_accessControlAllowOrigin})
-var sServiceUnavailable_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailable_accessControlExposeHeaders})
-var sServiceUnavailable_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailable_cacheControl})
-var sServiceUnavailable_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailable_contentSecurityPolicy})
-var sServiceUnavailable_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailable_strictTransportSecurity})
-var sServiceUnavailable_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailable_xContentTypeOptions})
-var sServiceUnavailable_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailable_xFrameOptions})
-var sServiceUnavailable_xAmznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmznErrorType", ID: &i_String, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailable_xAmznErrorType})
-var sServiceUnavailable_exceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionMessage", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailable_exceptionMessage})
-var sSrt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSrt, Members: &mSrt, Type: smithy.ShapeTypeStructure, Ext: &eSrt})
-var sSrt_endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoint", ID: &i_SrtEndpoint, Type: smithy.ShapeTypeString, Ext: &eSrt_endpoint})
-var sSrt_passphrase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "passphrase", ID: &i_SrtPassphrase, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eSrt_passphrase})
-var s_SrtEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SrtEndpoint, Type: smithy.ShapeTypeString, Ext: &e_SrtEndpoint})
-var s_SrtPassphrase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SrtPassphrase, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &e_SrtPassphrase})
-var sStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStream, Members: &mStream, Type: smithy.ShapeTypeStructure, Ext: &eStream})
-var sStream_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eStream_channelArn})
-var sStream_streamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamId", ID: &i_StreamId, Type: smithy.ShapeTypeString, Ext: &eStream_streamId})
-var sStream_playbackUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "playbackUrl", ID: &i_PlaybackURL, Type: smithy.ShapeTypeString, Ext: &eStream_playbackUrl})
-var sStream_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StreamStartTime, Traits: &t62, Type: smithy.ShapeTypeTimestamp, Ext: &eStream_startTime})
-var sStream_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_StreamState, Type: smithy.ShapeTypeString, Ext: &eStream_state})
-var sStream_health = smithy.NewStaticSchema(smithy.StaticSchema{Member: "health", ID: &i_StreamHealth, Type: smithy.ShapeTypeString, Ext: &eStream_health})
-var sStream_viewerCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "viewerCount", ID: &i_StreamViewerCount, Type: smithy.ShapeTypeLong, Ext: &eStream_viewerCount})
-var sStreamEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamEvent, Members: &mStreamEvent, Type: smithy.ShapeTypeStructure, Ext: &eStreamEvent})
-var sStreamEvent_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStreamEvent_name})
-var sStreamEvent_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStreamEvent_type})
-var sStreamEvent_eventTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTime", ID: &i_Time, Traits: &t62, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamEvent_eventTime})
-var sStreamEvent_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStreamEvent_code})
-var s_StreamEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamEvents, Members: &m_StreamEvents, Type: smithy.ShapeTypeList, Ext: &e_StreamEvents})
-var s_StreamEvents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStreamEvent, Members: &mStreamEvent, Type: smithy.ShapeTypeStructure, Ext: &e_StreamEvents_member})
-var sStreamFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamFilters, Members: &mStreamFilters, Type: smithy.ShapeTypeStructure, Ext: &eStreamFilters})
-var sStreamFilters_health = smithy.NewStaticSchema(smithy.StaticSchema{Member: "health", ID: &i_StreamHealth, Type: smithy.ShapeTypeString, Ext: &eStreamFilters_health})
-var s_StreamHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamHealth, Type: smithy.ShapeTypeString, Ext: &e_StreamHealth})
-var s_StreamId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamId, Type: smithy.ShapeTypeString, Ext: &e_StreamId})
-var sStreamKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamKey, Members: &mStreamKey, Type: smithy.ShapeTypeStructure, Ext: &eStreamKey})
-var sStreamKey_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_StreamKeyArn, Type: smithy.ShapeTypeString, Ext: &eStreamKey_arn})
-var sStreamKey_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_StreamKeyValue, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eStreamKey_value})
-var sStreamKey_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eStreamKey_channelArn})
-var sStreamKey_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eStreamKey_tags})
-var s_StreamKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamKeyArn, Type: smithy.ShapeTypeString, Ext: &e_StreamKeyArn})
-var s_StreamKeyArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamKeyArnList, Members: &m_StreamKeyArnList, Type: smithy.ShapeTypeList, Ext: &e_StreamKeyArnList})
-var s_StreamKeyArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StreamKeyArn, Type: smithy.ShapeTypeString, Ext: &e_StreamKeyArnList_member})
-var s_StreamKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamKeyList, Members: &m_StreamKeyList, Type: smithy.ShapeTypeList, Ext: &e_StreamKeyList})
-var s_StreamKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStreamKeySummary, Members: &mStreamKeySummary, Type: smithy.ShapeTypeStructure, Ext: &e_StreamKeyList_member})
-var s_StreamKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamKeys, Members: &m_StreamKeys, Type: smithy.ShapeTypeList, Ext: &e_StreamKeys})
-var s_StreamKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStreamKey, Members: &mStreamKey, Type: smithy.ShapeTypeStructure, Ext: &e_StreamKeys_member})
-var sStreamKeySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamKeySummary, Members: &mStreamKeySummary, Type: smithy.ShapeTypeStructure, Ext: &eStreamKeySummary})
-var sStreamKeySummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_StreamKeyArn, Type: smithy.ShapeTypeString, Ext: &eStreamKeySummary_arn})
-var sStreamKeySummary_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eStreamKeySummary_channelArn})
-var sStreamKeySummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eStreamKeySummary_tags})
-var s_StreamKeyValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamKeyValue, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &e_StreamKeyValue})
-var s_StreamList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamList, Members: &m_StreamList, Type: smithy.ShapeTypeList, Ext: &e_StreamList})
-var s_StreamList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStreamSummary, Members: &mStreamSummary, Type: smithy.ShapeTypeStructure, Ext: &e_StreamList_member})
-var s_StreamMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamMetadata, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &e_StreamMetadata})
-var sStreamSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamSession, Members: &mStreamSession, Type: smithy.ShapeTypeStructure, Ext: &eStreamSession})
-var sStreamSession_streamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamId", ID: &i_StreamId, Type: smithy.ShapeTypeString, Ext: &eStreamSession_streamId})
-var sStreamSession_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Time, Traits: &t62, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamSession_startTime})
-var sStreamSession_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Time, Traits: &t62, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamSession_endTime})
-var sStreamSession_channel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channel", ID: &iChannel, Members: &mChannel, Type: smithy.ShapeTypeStructure, Ext: &eStreamSession_channel})
-var sStreamSession_ingestConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestConfiguration", ID: &iIngestConfiguration, Members: &mIngestConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStreamSession_ingestConfiguration})
-var sStreamSession_ingestConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ingestConfigurations", ID: &iIngestConfigurations, Members: &mIngestConfigurations, Type: smithy.ShapeTypeStructure, Ext: &eStreamSession_ingestConfigurations})
-var sStreamSession_recordingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordingConfiguration", ID: &iRecordingConfiguration, Members: &mRecordingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStreamSession_recordingConfiguration})
-var sStreamSession_truncatedEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "truncatedEvents", ID: &i_StreamEvents, Members: &m_StreamEvents, Type: smithy.ShapeTypeList, Ext: &eStreamSession_truncatedEvents})
-var sStreamSession_failoverSlateConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverSlateConfiguration", ID: &iFailoverSlateConfiguration, Members: &mFailoverSlateConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStreamSession_failoverSlateConfiguration})
-var s_StreamSessionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamSessionList, Members: &m_StreamSessionList, Type: smithy.ShapeTypeList, Ext: &e_StreamSessionList})
-var s_StreamSessionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStreamSessionSummary, Members: &mStreamSessionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_StreamSessionList_member})
-var sStreamSessionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamSessionSummary, Members: &mStreamSessionSummary, Type: smithy.ShapeTypeStructure, Ext: &eStreamSessionSummary})
-var sStreamSessionSummary_streamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamId", ID: &i_StreamId, Type: smithy.ShapeTypeString, Ext: &eStreamSessionSummary_streamId})
-var sStreamSessionSummary_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_Time, Traits: &t62, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamSessionSummary_startTime})
-var sStreamSessionSummary_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &i_Time, Traits: &t62, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamSessionSummary_endTime})
-var sStreamSessionSummary_hasErrorEvent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hasErrorEvent", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eStreamSessionSummary_hasErrorEvent})
-var s_StreamStartTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamStartTime, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &e_StreamStartTime})
-var s_StreamState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamState, Type: smithy.ShapeTypeString, Ext: &e_StreamState})
-var sStreamSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamSummary, Members: &mStreamSummary, Type: smithy.ShapeTypeStructure, Ext: &eStreamSummary})
-var sStreamSummary_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eStreamSummary_channelArn})
-var sStreamSummary_streamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamId", ID: &i_StreamId, Type: smithy.ShapeTypeString, Ext: &eStreamSummary_streamId})
-var sStreamSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_StreamState, Type: smithy.ShapeTypeString, Ext: &eStreamSummary_state})
-var sStreamSummary_health = smithy.NewStaticSchema(smithy.StaticSchema{Member: "health", ID: &i_StreamHealth, Type: smithy.ShapeTypeString, Ext: &eStreamSummary_health})
-var sStreamSummary_viewerCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "viewerCount", ID: &i_StreamViewerCount, Type: smithy.ShapeTypeLong, Ext: &eStreamSummary_viewerCount})
-var sStreamSummary_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &i_StreamStartTime, Traits: &t62, Type: smithy.ShapeTypeTimestamp, Ext: &eStreamSummary_startTime})
-var sStreamUnavailable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamUnavailable, Members: &mStreamUnavailable, Traits: &t59, Type: smithy.ShapeTypeStructure, Ext: &eStreamUnavailable})
-var sStreamUnavailable_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eStreamUnavailable_accessControlAllowOrigin})
-var sStreamUnavailable_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eStreamUnavailable_accessControlExposeHeaders})
-var sStreamUnavailable_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eStreamUnavailable_cacheControl})
-var sStreamUnavailable_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eStreamUnavailable_contentSecurityPolicy})
-var sStreamUnavailable_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eStreamUnavailable_strictTransportSecurity})
-var sStreamUnavailable_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eStreamUnavailable_xContentTypeOptions})
-var sStreamUnavailable_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eStreamUnavailable_xFrameOptions})
-var sStreamUnavailable_xAmznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmznErrorType", ID: &i_String, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eStreamUnavailable_xAmznErrorType})
-var sStreamUnavailable_exceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionMessage", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eStreamUnavailable_exceptionMessage})
-var s_StreamViewerCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamViewerCount, Type: smithy.ShapeTypeLong, Ext: &e_StreamViewerCount})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TargetIntervalSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetIntervalSeconds, Type: smithy.ShapeTypeLong, Ext: &e_TargetIntervalSeconds})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t64, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_accessControlAllowOrigin})
-var sThrottlingException_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_accessControlExposeHeaders})
-var sThrottlingException_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_cacheControl})
-var sThrottlingException_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_contentSecurityPolicy})
-var sThrottlingException_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_strictTransportSecurity})
-var sThrottlingException_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_xContentTypeOptions})
-var sThrottlingException_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_xFrameOptions})
-var sThrottlingException_xAmznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmznErrorType", ID: &i_String, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_xAmznErrorType})
-var sThrottlingException_exceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionMessage", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_exceptionMessage})
-var sThumbnailConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThumbnailConfiguration, Members: &mThumbnailConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eThumbnailConfiguration})
-var sThumbnailConfiguration_recordingMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordingMode", ID: &i_RecordingMode, Type: smithy.ShapeTypeString, Ext: &eThumbnailConfiguration_recordingMode})
-var sThumbnailConfiguration_targetIntervalSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIntervalSeconds", ID: &i_TargetIntervalSeconds, Type: smithy.ShapeTypeLong, Ext: &eThumbnailConfiguration_targetIntervalSeconds})
-var sThumbnailConfiguration_resolution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolution", ID: &iThumbnailConfigurationResolution, Members: &mThumbnailConfigurationResolution, Type: smithy.ShapeTypeEnum, Ext: &eThumbnailConfiguration_resolution})
-var sThumbnailConfiguration_storage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storage", ID: &i_ThumbnailConfigurationStorageList, Members: &m_ThumbnailConfigurationStorageList, Type: smithy.ShapeTypeList, Ext: &eThumbnailConfiguration_storage})
-var sThumbnailConfigurationResolution = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThumbnailConfigurationResolution, Members: &mThumbnailConfigurationResolution, Type: smithy.ShapeTypeEnum, Ext: &eThumbnailConfigurationResolution})
-var sThumbnailConfigurationResolution_SD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThumbnailConfigurationResolution_SD})
-var sThumbnailConfigurationResolution_HD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThumbnailConfigurationResolution_HD})
-var sThumbnailConfigurationResolution_FULL_HD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL_HD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThumbnailConfigurationResolution_FULL_HD})
-var sThumbnailConfigurationResolution_LOWEST_RESOLUTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOWEST_RESOLUTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThumbnailConfigurationResolution_LOWEST_RESOLUTION})
-var s_ThumbnailConfigurationStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThumbnailConfigurationStorage, Type: smithy.ShapeTypeString, Ext: &e_ThumbnailConfigurationStorage})
-var s_ThumbnailConfigurationStorageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThumbnailConfigurationStorageList, Members: &m_ThumbnailConfigurationStorageList, Type: smithy.ShapeTypeList, Ext: &e_ThumbnailConfigurationStorageList})
-var s_ThumbnailConfigurationStorageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ThumbnailConfigurationStorage, Type: smithy.ShapeTypeString, Ext: &e_ThumbnailConfigurationStorageList_member})
-var s_Time = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Time, Traits: &t63, Type: smithy.ShapeTypeTimestamp, Ext: &e_Time})
-var sTranscodePreset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscodePreset, Members: &mTranscodePreset, Type: smithy.ShapeTypeEnum, Ext: &eTranscodePreset})
-var sTranscodePreset_HigherBandwidthTranscodePreset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HigherBandwidthTranscodePreset", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranscodePreset_HigherBandwidthTranscodePreset})
-var sTranscodePreset_ConstrainedBandwidthTranscodePreset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConstrainedBandwidthTranscodePreset", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranscodePreset_ConstrainedBandwidthTranscodePreset})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t65, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eValidationException_accessControlAllowOrigin})
-var sValidationException_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eValidationException_accessControlExposeHeaders})
-var sValidationException_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eValidationException_cacheControl})
-var sValidationException_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eValidationException_contentSecurityPolicy})
-var sValidationException_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eValidationException_strictTransportSecurity})
-var sValidationException_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eValidationException_xContentTypeOptions})
-var sValidationException_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eValidationException_xFrameOptions})
-var sValidationException_xAmznErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xAmznErrorType", ID: &i_String, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eValidationException_xAmznErrorType})
-var sValidationException_exceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exceptionMessage", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_exceptionMessage})
-var sVideoConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVideoConfiguration, Members: &mVideoConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eVideoConfiguration})
-var sVideoConfiguration_avcProfile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "avcProfile", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVideoConfiguration_avcProfile})
-var sVideoConfiguration_avcLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "avcLevel", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVideoConfiguration_avcLevel})
-var sVideoConfiguration_codec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codec", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVideoConfiguration_codec})
-var sVideoConfiguration_encoder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encoder", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVideoConfiguration_encoder})
-var sVideoConfiguration_targetBitrate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetBitrate", ID: &i_Integer, Type: smithy.ShapeTypeLong, Ext: &eVideoConfiguration_targetBitrate})
-var sVideoConfiguration_targetFramerate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetFramerate", ID: &i_Integer, Type: smithy.ShapeTypeLong, Ext: &eVideoConfiguration_targetFramerate})
-var sVideoConfiguration_videoHeight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "videoHeight", ID: &i_Integer, Type: smithy.ShapeTypeLong, Ext: &eVideoConfiguration_videoHeight})
-var sVideoConfiguration_videoWidth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "videoWidth", ID: &i_Integer, Type: smithy.ShapeTypeLong, Ext: &eVideoConfiguration_videoWidth})
-var sVideoConfiguration_level = smithy.NewStaticSchema(smithy.StaticSchema{Member: "level", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVideoConfiguration_level})
-var sVideoConfiguration_track = smithy.NewStaticSchema(smithy.StaticSchema{Member: "track", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVideoConfiguration_track})
-var sVideoConfiguration_profile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profile", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVideoConfiguration_profile})
-var s_VideoConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VideoConfigurationList, Members: &m_VideoConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_VideoConfigurationList})
-var s_VideoConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVideoConfiguration, Members: &mVideoConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_VideoConfigurationList_member})
-var s_ViewerId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ViewerId, Type: smithy.ShapeTypeString, Ext: &e_ViewerId})
-var s_ViewerSessionVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ViewerSessionVersion, Type: smithy.ShapeTypeInteger, Ext: &e_ViewerSessionVersion})
-var sBatchGetChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetChannelRequest, Members: &mBatchGetChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetChannelRequest})
-var sBatchGetChannelRequest_arns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arns", ID: &i_ChannelArnList, Members: &m_ChannelArnList, Type: smithy.ShapeTypeList, Ext: &eBatchGetChannelRequest_arns})
-var sBatchGetChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetChannelResponse, Members: &mBatchGetChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetChannelResponse})
-var sBatchGetChannelResponse_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eBatchGetChannelResponse_accessControlAllowOrigin})
-var sBatchGetChannelResponse_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eBatchGetChannelResponse_accessControlExposeHeaders})
-var sBatchGetChannelResponse_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eBatchGetChannelResponse_cacheControl})
-var sBatchGetChannelResponse_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eBatchGetChannelResponse_contentSecurityPolicy})
-var sBatchGetChannelResponse_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eBatchGetChannelResponse_strictTransportSecurity})
-var sBatchGetChannelResponse_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eBatchGetChannelResponse_xContentTypeOptions})
-var sBatchGetChannelResponse_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eBatchGetChannelResponse_xFrameOptions})
-var sBatchGetChannelResponse_channels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channels", ID: &i_Channels, Members: &m_Channels, Type: smithy.ShapeTypeList, Ext: &eBatchGetChannelResponse_channels})
-var sBatchGetChannelResponse_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_BatchErrors, Members: &m_BatchErrors, Type: smithy.ShapeTypeList, Ext: &eBatchGetChannelResponse_errors})
-var sBatchGetStreamKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetStreamKeyRequest, Members: &mBatchGetStreamKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetStreamKeyRequest})
-var sBatchGetStreamKeyRequest_arns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arns", ID: &i_StreamKeyArnList, Members: &m_StreamKeyArnList, Type: smithy.ShapeTypeList, Ext: &eBatchGetStreamKeyRequest_arns})
-var sBatchGetStreamKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetStreamKeyResponse, Members: &mBatchGetStreamKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetStreamKeyResponse})
-var sBatchGetStreamKeyResponse_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eBatchGetStreamKeyResponse_accessControlAllowOrigin})
-var sBatchGetStreamKeyResponse_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eBatchGetStreamKeyResponse_accessControlExposeHeaders})
-var sBatchGetStreamKeyResponse_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eBatchGetStreamKeyResponse_cacheControl})
-var sBatchGetStreamKeyResponse_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eBatchGetStreamKeyResponse_contentSecurityPolicy})
-var sBatchGetStreamKeyResponse_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eBatchGetStreamKeyResponse_strictTransportSecurity})
-var sBatchGetStreamKeyResponse_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eBatchGetStreamKeyResponse_xContentTypeOptions})
-var sBatchGetStreamKeyResponse_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eBatchGetStreamKeyResponse_xFrameOptions})
-var sBatchGetStreamKeyResponse_streamKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamKeys", ID: &i_StreamKeys, Members: &m_StreamKeys, Type: smithy.ShapeTypeList, Ext: &eBatchGetStreamKeyResponse_streamKeys})
-var sBatchGetStreamKeyResponse_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_BatchErrors, Members: &m_BatchErrors, Type: smithy.ShapeTypeList, Ext: &eBatchGetStreamKeyResponse_errors})
-var sBatchStartViewerSessionRevocationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchStartViewerSessionRevocationRequest, Members: &mBatchStartViewerSessionRevocationRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchStartViewerSessionRevocationRequest})
-var sBatchStartViewerSessionRevocationRequest_viewerSessions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "viewerSessions", ID: &i_BatchStartViewerSessionRevocationViewerSessionList, Members: &m_BatchStartViewerSessionRevocationViewerSessionList, Type: smithy.ShapeTypeList, Ext: &eBatchStartViewerSessionRevocationRequest_viewerSessions})
-var sBatchStartViewerSessionRevocationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchStartViewerSessionRevocationResponse, Members: &mBatchStartViewerSessionRevocationResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchStartViewerSessionRevocationResponse})
-var sBatchStartViewerSessionRevocationResponse_accessControlAllowOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlAllowOrigin", ID: &i_String, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationResponse_accessControlAllowOrigin})
-var sBatchStartViewerSessionRevocationResponse_accessControlExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessControlExposeHeaders", ID: &i_String, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationResponse_accessControlExposeHeaders})
-var sBatchStartViewerSessionRevocationResponse_cacheControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cacheControl", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationResponse_cacheControl})
-var sBatchStartViewerSessionRevocationResponse_contentSecurityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentSecurityPolicy", ID: &i_String, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationResponse_contentSecurityPolicy})
-var sBatchStartViewerSessionRevocationResponse_strictTransportSecurity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strictTransportSecurity", ID: &i_String, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationResponse_strictTransportSecurity})
-var sBatchStartViewerSessionRevocationResponse_xContentTypeOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xContentTypeOptions", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationResponse_xContentTypeOptions})
-var sBatchStartViewerSessionRevocationResponse_xFrameOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xFrameOptions", ID: &i_String, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eBatchStartViewerSessionRevocationResponse_xFrameOptions})
-var sBatchStartViewerSessionRevocationResponse_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_BatchStartViewerSessionRevocationErrors, Members: &m_BatchStartViewerSessionRevocationErrors, Type: smithy.ShapeTypeList, Ext: &eBatchStartViewerSessionRevocationResponse_errors})
-var sCreateAdConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAdConfigurationRequest, Members: &mCreateAdConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAdConfigurationRequest})
-var sCreateAdConfigurationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AdConfigurationName, Type: smithy.ShapeTypeString, Ext: &eCreateAdConfigurationRequest_name})
-var sCreateAdConfigurationRequest_mediaTailorPlaybackConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaTailorPlaybackConfigurations", ID: &i_MediaTailorPlaybackConfigurationsList, Members: &m_MediaTailorPlaybackConfigurationsList, Type: smithy.ShapeTypeList, Ext: &eCreateAdConfigurationRequest_mediaTailorPlaybackConfigurations})
-var sCreateAdConfigurationRequest_postRollConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postRollConfiguration", ID: &iPostRollConfiguration, Members: &mPostRollConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateAdConfigurationRequest_postRollConfiguration})
-var sCreateAdConfigurationRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateAdConfigurationRequest_tags})
-var sCreateAdConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAdConfigurationResponse, Members: &mCreateAdConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAdConfigurationResponse})
-var sCreateAdConfigurationResponse_adConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adConfiguration", ID: &iAdConfiguration, Members: &mAdConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateAdConfigurationResponse_adConfiguration})
-var sCreateChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelRequest, Members: &mCreateChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelRequest})
-var sCreateChannelRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_name})
-var sCreateChannelRequest_latencyMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latencyMode", ID: &i_ChannelLatencyMode, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_latencyMode})
-var sCreateChannelRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eCreateChannelRequest_type})
-var sCreateChannelRequest_authorized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorized", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateChannelRequest_authorized})
-var sCreateChannelRequest_recordingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordingConfigurationArn", ID: &i_ChannelRecordingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_recordingConfigurationArn})
-var sCreateChannelRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateChannelRequest_tags})
-var sCreateChannelRequest_insecureIngest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insecureIngest", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateChannelRequest_insecureIngest})
-var sCreateChannelRequest_preset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preset", ID: &iTranscodePreset, Members: &mTranscodePreset, Type: smithy.ShapeTypeEnum, Ext: &eCreateChannelRequest_preset})
-var sCreateChannelRequest_playbackRestrictionPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "playbackRestrictionPolicyArn", ID: &i_ChannelPlaybackRestrictionPolicyArn, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_playbackRestrictionPolicyArn})
-var sCreateChannelRequest_multitrackInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "multitrackInputConfiguration", ID: &iMultitrackInputConfiguration, Members: &mMultitrackInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelRequest_multitrackInputConfiguration})
-var sCreateChannelRequest_containerFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "containerFormat", ID: &i_ContainerFormat, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_containerFormat})
-var sCreateChannelRequest_adConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adConfigurationArn", ID: &i_ChannelAdConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_adConfigurationArn})
-var sCreateChannelRequest_failoverSlateConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverSlateConfigurationArn", ID: &i_ChannelFailoverSlateConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eCreateChannelRequest_failoverSlateConfigurationArn})
-var sCreateChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChannelResponse, Members: &mCreateChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelResponse})
-var sCreateChannelResponse_channel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channel", ID: &iChannel, Members: &mChannel, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelResponse_channel})
-var sCreateChannelResponse_streamKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamKey", ID: &iStreamKey, Members: &mStreamKey, Type: smithy.ShapeTypeStructure, Ext: &eCreateChannelResponse_streamKey})
-var sCreateFailoverSlateConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFailoverSlateConfigurationRequest, Members: &mCreateFailoverSlateConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateFailoverSlateConfigurationRequest})
-var sCreateFailoverSlateConfigurationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FailoverSlateConfigurationName, Type: smithy.ShapeTypeString, Ext: &eCreateFailoverSlateConfigurationRequest_name})
-var sCreateFailoverSlateConfigurationRequest_activationThresholdSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activationThresholdSeconds", ID: &i_FailoverSlateActivationThresholdSeconds, Type: smithy.ShapeTypeInteger, Ext: &eCreateFailoverSlateConfigurationRequest_activationThresholdSeconds})
-var sCreateFailoverSlateConfigurationRequest_minSlateDisplaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minSlateDisplaySeconds", ID: &i_FailoverSlateMinDisplaySeconds, Type: smithy.ShapeTypeInteger, Ext: &eCreateFailoverSlateConfigurationRequest_minSlateDisplaySeconds})
-var sCreateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxSlateDisplaySeconds", ID: &i_FailoverSlateMaxDisplaySeconds, Type: smithy.ShapeTypeInteger, Ext: &eCreateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds})
-var sCreateFailoverSlateConfigurationRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateFailoverSlateConfigurationRequest_tags})
-var sCreateFailoverSlateConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateFailoverSlateConfigurationResponse, Members: &mCreateFailoverSlateConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateFailoverSlateConfigurationResponse})
-var sCreateFailoverSlateConfigurationResponse_failoverSlateConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverSlateConfiguration", ID: &iFailoverSlateConfiguration, Members: &mFailoverSlateConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateFailoverSlateConfigurationResponse_failoverSlateConfiguration})
-var sCreatePlaybackRestrictionPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlaybackRestrictionPolicyRequest, Members: &mCreatePlaybackRestrictionPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlaybackRestrictionPolicyRequest})
-var sCreatePlaybackRestrictionPolicyRequest_allowedCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedCountries", ID: &i_PlaybackRestrictionPolicyAllowedCountryList, Members: &m_PlaybackRestrictionPolicyAllowedCountryList, Type: smithy.ShapeTypeList, Ext: &eCreatePlaybackRestrictionPolicyRequest_allowedCountries})
-var sCreatePlaybackRestrictionPolicyRequest_allowedOrigins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedOrigins", ID: &i_PlaybackRestrictionPolicyAllowedOriginList, Members: &m_PlaybackRestrictionPolicyAllowedOriginList, Type: smithy.ShapeTypeList, Ext: &eCreatePlaybackRestrictionPolicyRequest_allowedOrigins})
-var sCreatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableStrictOriginEnforcement", ID: &i_PlaybackRestrictionPolicyEnableStrictOriginEnforcement, Type: smithy.ShapeTypeBoolean, Ext: &eCreatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement})
-var sCreatePlaybackRestrictionPolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PlaybackRestrictionPolicyName, Type: smithy.ShapeTypeString, Ext: &eCreatePlaybackRestrictionPolicyRequest_name})
-var sCreatePlaybackRestrictionPolicyRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreatePlaybackRestrictionPolicyRequest_tags})
-var sCreatePlaybackRestrictionPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlaybackRestrictionPolicyResponse, Members: &mCreatePlaybackRestrictionPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlaybackRestrictionPolicyResponse})
-var sCreatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "playbackRestrictionPolicy", ID: &iPlaybackRestrictionPolicy, Members: &mPlaybackRestrictionPolicy, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy})
-var sCreateRecordingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecordingConfigurationRequest, Members: &mCreateRecordingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecordingConfigurationRequest})
-var sCreateRecordingConfigurationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RecordingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eCreateRecordingConfigurationRequest_name})
-var sCreateRecordingConfigurationRequest_destinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfiguration", ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecordingConfigurationRequest_destinationConfiguration})
-var sCreateRecordingConfigurationRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateRecordingConfigurationRequest_tags})
-var sCreateRecordingConfigurationRequest_thumbnailConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "thumbnailConfiguration", ID: &iThumbnailConfiguration, Members: &mThumbnailConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecordingConfigurationRequest_thumbnailConfiguration})
-var sCreateRecordingConfigurationRequest_recordingReconnectWindowSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordingReconnectWindowSeconds", ID: &i_RecordingReconnectWindowSeconds, Type: smithy.ShapeTypeInteger, Ext: &eCreateRecordingConfigurationRequest_recordingReconnectWindowSeconds})
-var sCreateRecordingConfigurationRequest_renditionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "renditionConfiguration", ID: &iRenditionConfiguration, Members: &mRenditionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecordingConfigurationRequest_renditionConfiguration})
-var sCreateRecordingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRecordingConfigurationResponse, Members: &mCreateRecordingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecordingConfigurationResponse})
-var sCreateRecordingConfigurationResponse_recordingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordingConfiguration", ID: &iRecordingConfiguration, Members: &mRecordingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateRecordingConfigurationResponse_recordingConfiguration})
-var sCreateStreamKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamKeyRequest, Members: &mCreateStreamKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamKeyRequest})
-var sCreateStreamKeyRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eCreateStreamKeyRequest_channelArn})
-var sCreateStreamKeyRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateStreamKeyRequest_tags})
-var sCreateStreamKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateStreamKeyResponse, Members: &mCreateStreamKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamKeyResponse})
-var sCreateStreamKeyResponse_streamKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamKey", ID: &iStreamKey, Members: &mStreamKey, Type: smithy.ShapeTypeStructure, Ext: &eCreateStreamKeyResponse_streamKey})
-var sDeleteAdConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAdConfigurationRequest, Members: &mDeleteAdConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAdConfigurationRequest})
-var sDeleteAdConfigurationRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AdConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteAdConfigurationRequest_arn})
-var sDeleteChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteChannelRequest, Members: &mDeleteChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteChannelRequest})
-var sDeleteChannelRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eDeleteChannelRequest_arn})
-var sDeleteFailoverSlateConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteFailoverSlateConfigurationRequest, Members: &mDeleteFailoverSlateConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteFailoverSlateConfigurationRequest})
-var sDeleteFailoverSlateConfigurationRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_FailoverSlateConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteFailoverSlateConfigurationRequest_arn})
-var sDeletePlaybackKeyPairRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePlaybackKeyPairRequest, Members: &mDeletePlaybackKeyPairRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePlaybackKeyPairRequest})
-var sDeletePlaybackKeyPairRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_PlaybackKeyPairArn, Type: smithy.ShapeTypeString, Ext: &eDeletePlaybackKeyPairRequest_arn})
-var sDeletePlaybackKeyPairResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePlaybackKeyPairResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeletePlaybackKeyPairResponse})
-var sDeletePlaybackRestrictionPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePlaybackRestrictionPolicyRequest, Members: &mDeletePlaybackRestrictionPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeletePlaybackRestrictionPolicyRequest})
-var sDeletePlaybackRestrictionPolicyRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_PlaybackRestrictionPolicyArn, Type: smithy.ShapeTypeString, Ext: &eDeletePlaybackRestrictionPolicyRequest_arn})
-var sDeleteRecordingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRecordingConfigurationRequest, Members: &mDeleteRecordingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRecordingConfigurationRequest})
-var sDeleteRecordingConfigurationRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RecordingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eDeleteRecordingConfigurationRequest_arn})
-var sDeleteStreamKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteStreamKeyRequest, Members: &mDeleteStreamKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteStreamKeyRequest})
-var sDeleteStreamKeyRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_StreamKeyArn, Type: smithy.ShapeTypeString, Ext: &eDeleteStreamKeyRequest_arn})
-var sGetAdConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAdConfigurationRequest, Members: &mGetAdConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAdConfigurationRequest})
-var sGetAdConfigurationRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AdConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eGetAdConfigurationRequest_arn})
-var sGetAdConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAdConfigurationResponse, Members: &mGetAdConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAdConfigurationResponse})
-var sGetAdConfigurationResponse_adConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adConfiguration", ID: &iAdConfiguration, Members: &mAdConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetAdConfigurationResponse_adConfiguration})
-var sGetChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelRequest, Members: &mGetChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelRequest})
-var sGetChannelRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eGetChannelRequest_arn})
-var sGetChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetChannelResponse, Members: &mGetChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelResponse})
-var sGetChannelResponse_channel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channel", ID: &iChannel, Members: &mChannel, Type: smithy.ShapeTypeStructure, Ext: &eGetChannelResponse_channel})
-var sGetFailoverSlateConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFailoverSlateConfigurationRequest, Members: &mGetFailoverSlateConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFailoverSlateConfigurationRequest})
-var sGetFailoverSlateConfigurationRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_FailoverSlateConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eGetFailoverSlateConfigurationRequest_arn})
-var sGetFailoverSlateConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFailoverSlateConfigurationResponse, Members: &mGetFailoverSlateConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFailoverSlateConfigurationResponse})
-var sGetFailoverSlateConfigurationResponse_failoverSlateConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverSlateConfiguration", ID: &iFailoverSlateConfiguration, Members: &mFailoverSlateConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetFailoverSlateConfigurationResponse_failoverSlateConfiguration})
-var sGetPlaybackKeyPairRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaybackKeyPairRequest, Members: &mGetPlaybackKeyPairRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaybackKeyPairRequest})
-var sGetPlaybackKeyPairRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_PlaybackKeyPairArn, Type: smithy.ShapeTypeString, Ext: &eGetPlaybackKeyPairRequest_arn})
-var sGetPlaybackKeyPairResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaybackKeyPairResponse, Members: &mGetPlaybackKeyPairResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaybackKeyPairResponse})
-var sGetPlaybackKeyPairResponse_keyPair = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyPair", ID: &iPlaybackKeyPair, Members: &mPlaybackKeyPair, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaybackKeyPairResponse_keyPair})
-var sGetPlaybackRestrictionPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaybackRestrictionPolicyRequest, Members: &mGetPlaybackRestrictionPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaybackRestrictionPolicyRequest})
-var sGetPlaybackRestrictionPolicyRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_PlaybackRestrictionPolicyArn, Type: smithy.ShapeTypeString, Ext: &eGetPlaybackRestrictionPolicyRequest_arn})
-var sGetPlaybackRestrictionPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlaybackRestrictionPolicyResponse, Members: &mGetPlaybackRestrictionPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaybackRestrictionPolicyResponse})
-var sGetPlaybackRestrictionPolicyResponse_playbackRestrictionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "playbackRestrictionPolicy", ID: &iPlaybackRestrictionPolicy, Members: &mPlaybackRestrictionPolicy, Type: smithy.ShapeTypeStructure, Ext: &eGetPlaybackRestrictionPolicyResponse_playbackRestrictionPolicy})
-var sGetRecordingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecordingConfigurationRequest, Members: &mGetRecordingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRecordingConfigurationRequest})
-var sGetRecordingConfigurationRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RecordingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eGetRecordingConfigurationRequest_arn})
-var sGetRecordingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecordingConfigurationResponse, Members: &mGetRecordingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRecordingConfigurationResponse})
-var sGetRecordingConfigurationResponse_recordingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordingConfiguration", ID: &iRecordingConfiguration, Members: &mRecordingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetRecordingConfigurationResponse_recordingConfiguration})
-var sGetStreamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamRequest, Members: &mGetStreamRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamRequest})
-var sGetStreamRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eGetStreamRequest_channelArn})
-var sGetStreamKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamKeyRequest, Members: &mGetStreamKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamKeyRequest})
-var sGetStreamKeyRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_StreamKeyArn, Type: smithy.ShapeTypeString, Ext: &eGetStreamKeyRequest_arn})
-var sGetStreamKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamKeyResponse, Members: &mGetStreamKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamKeyResponse})
-var sGetStreamKeyResponse_streamKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamKey", ID: &iStreamKey, Members: &mStreamKey, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamKeyResponse_streamKey})
-var sGetStreamResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamResponse, Members: &mGetStreamResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamResponse})
-var sGetStreamResponse_stream = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stream", ID: &iStream, Members: &mStream, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamResponse_stream})
-var sGetStreamSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamSessionRequest, Members: &mGetStreamSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamSessionRequest})
-var sGetStreamSessionRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionRequest_channelArn})
-var sGetStreamSessionRequest_streamId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamId", ID: &i_StreamId, Type: smithy.ShapeTypeString, Ext: &eGetStreamSessionRequest_streamId})
-var sGetStreamSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetStreamSessionResponse, Members: &mGetStreamSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamSessionResponse})
-var sGetStreamSessionResponse_streamSession = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamSession", ID: &iStreamSession, Members: &mStreamSession, Type: smithy.ShapeTypeStructure, Ext: &eGetStreamSessionResponse_streamSession})
-var sImportPlaybackKeyPairRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportPlaybackKeyPairRequest, Members: &mImportPlaybackKeyPairRequest, Type: smithy.ShapeTypeStructure, Ext: &eImportPlaybackKeyPairRequest})
-var sImportPlaybackKeyPairRequest_publicKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publicKeyMaterial", ID: &i_PlaybackPublicKeyMaterial, Type: smithy.ShapeTypeString, Ext: &eImportPlaybackKeyPairRequest_publicKeyMaterial})
-var sImportPlaybackKeyPairRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PlaybackKeyPairName, Type: smithy.ShapeTypeString, Ext: &eImportPlaybackKeyPairRequest_name})
-var sImportPlaybackKeyPairRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eImportPlaybackKeyPairRequest_tags})
-var sImportPlaybackKeyPairResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportPlaybackKeyPairResponse, Members: &mImportPlaybackKeyPairResponse, Type: smithy.ShapeTypeStructure, Ext: &eImportPlaybackKeyPairResponse})
-var sImportPlaybackKeyPairResponse_keyPair = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyPair", ID: &iPlaybackKeyPair, Members: &mPlaybackKeyPair, Type: smithy.ShapeTypeStructure, Ext: &eImportPlaybackKeyPairResponse_keyPair})
-var sInsertAdBreakRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsertAdBreakRequest, Members: &mInsertAdBreakRequest, Type: smithy.ShapeTypeStructure, Ext: &eInsertAdBreakRequest})
-var sInsertAdBreakRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eInsertAdBreakRequest_channelArn})
-var sInsertAdBreakRequest_durationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "durationSeconds", ID: &i_AdDurationSeconds, Type: smithy.ShapeTypeInteger, Ext: &eInsertAdBreakRequest_durationSeconds})
-var sInsertAdBreakRequest_adBreakId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adBreakId", ID: &i_AdBreakId, Type: smithy.ShapeTypeString, Ext: &eInsertAdBreakRequest_adBreakId})
-var sInsertAdBreakRequest_targetStartAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetStartAt", ID: &i_Time, Traits: &t62, Type: smithy.ShapeTypeTimestamp, Ext: &eInsertAdBreakRequest_targetStartAt})
-var sInsertAdBreakResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsertAdBreakResponse, Members: &mInsertAdBreakResponse, Type: smithy.ShapeTypeStructure, Ext: &eInsertAdBreakResponse})
-var sInsertAdBreakResponse_adBreakId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adBreakId", ID: &i_AdBreakId, Type: smithy.ShapeTypeString, Ext: &eInsertAdBreakResponse_adBreakId})
-var sInsertAdBreakResponse_targetStartAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetStartAt", ID: &i_Time, Traits: &t62, Type: smithy.ShapeTypeTimestamp, Ext: &eInsertAdBreakResponse_targetStartAt})
-var sListAdConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAdConfigurationsRequest, Members: &mListAdConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAdConfigurationsRequest})
-var sListAdConfigurationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAdConfigurationsRequest_nextToken})
-var sListAdConfigurationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxAdConfigurationResults, Type: smithy.ShapeTypeInteger, Ext: &eListAdConfigurationsRequest_maxResults})
-var sListAdConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAdConfigurationsResponse, Members: &mListAdConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAdConfigurationsResponse})
-var sListAdConfigurationsResponse_adConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adConfigurations", ID: &i_AdConfigurationList, Members: &m_AdConfigurationList, Type: smithy.ShapeTypeList, Ext: &eListAdConfigurationsResponse_adConfigurations})
-var sListAdConfigurationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAdConfigurationsResponse_nextToken})
-var sListChannelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelsRequest, Members: &mListChannelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListChannelsRequest})
-var sListChannelsRequest_filterByName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterByName", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eListChannelsRequest_filterByName})
-var sListChannelsRequest_filterByRecordingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterByRecordingConfigurationArn", ID: &i_ChannelRecordingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eListChannelsRequest_filterByRecordingConfigurationArn})
-var sListChannelsRequest_filterByPlaybackRestrictionPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterByPlaybackRestrictionPolicyArn", ID: &i_ChannelPlaybackRestrictionPolicyArn, Type: smithy.ShapeTypeString, Ext: &eListChannelsRequest_filterByPlaybackRestrictionPolicyArn})
-var sListChannelsRequest_filterByAdConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterByAdConfigurationArn", ID: &i_ChannelAdConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eListChannelsRequest_filterByAdConfigurationArn})
-var sListChannelsRequest_filterByFailoverSlateConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterByFailoverSlateConfigurationArn", ID: &i_ChannelFailoverSlateConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eListChannelsRequest_filterByFailoverSlateConfigurationArn})
-var sListChannelsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListChannelsRequest_nextToken})
-var sListChannelsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxChannelResults, Type: smithy.ShapeTypeInteger, Ext: &eListChannelsRequest_maxResults})
-var sListChannelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListChannelsResponse, Members: &mListChannelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListChannelsResponse})
-var sListChannelsResponse_channels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channels", ID: &i_ChannelList, Members: &m_ChannelList, Type: smithy.ShapeTypeList, Ext: &eListChannelsResponse_channels})
-var sListChannelsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListChannelsResponse_nextToken})
-var sListFailoverSlateConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFailoverSlateConfigurationsRequest, Members: &mListFailoverSlateConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFailoverSlateConfigurationsRequest})
-var sListFailoverSlateConfigurationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListFailoverSlateConfigurationsRequest_nextToken})
-var sListFailoverSlateConfigurationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxFailoverSlateConfigurationResults, Type: smithy.ShapeTypeInteger, Ext: &eListFailoverSlateConfigurationsRequest_maxResults})
-var sListFailoverSlateConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFailoverSlateConfigurationsResponse, Members: &mListFailoverSlateConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFailoverSlateConfigurationsResponse})
-var sListFailoverSlateConfigurationsResponse_failoverSlateConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverSlateConfigurations", ID: &i_FailoverSlateConfigurationList, Members: &m_FailoverSlateConfigurationList, Type: smithy.ShapeTypeList, Ext: &eListFailoverSlateConfigurationsResponse_failoverSlateConfigurations})
-var sListFailoverSlateConfigurationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListFailoverSlateConfigurationsResponse_nextToken})
-var sListPlaybackKeyPairsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlaybackKeyPairsRequest, Members: &mListPlaybackKeyPairsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPlaybackKeyPairsRequest})
-var sListPlaybackKeyPairsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPlaybackKeyPairsRequest_nextToken})
-var sListPlaybackKeyPairsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPlaybackKeyPairResults, Type: smithy.ShapeTypeInteger, Ext: &eListPlaybackKeyPairsRequest_maxResults})
-var sListPlaybackKeyPairsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlaybackKeyPairsResponse, Members: &mListPlaybackKeyPairsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPlaybackKeyPairsResponse})
-var sListPlaybackKeyPairsResponse_keyPairs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "keyPairs", ID: &i_PlaybackKeyPairList, Members: &m_PlaybackKeyPairList, Type: smithy.ShapeTypeList, Ext: &eListPlaybackKeyPairsResponse_keyPairs})
-var sListPlaybackKeyPairsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPlaybackKeyPairsResponse_nextToken})
-var sListPlaybackRestrictionPoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlaybackRestrictionPoliciesRequest, Members: &mListPlaybackRestrictionPoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPlaybackRestrictionPoliciesRequest})
-var sListPlaybackRestrictionPoliciesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPlaybackRestrictionPoliciesRequest_nextToken})
-var sListPlaybackRestrictionPoliciesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPlaybackRestrictionPolicyResults, Type: smithy.ShapeTypeInteger, Ext: &eListPlaybackRestrictionPoliciesRequest_maxResults})
-var sListPlaybackRestrictionPoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlaybackRestrictionPoliciesResponse, Members: &mListPlaybackRestrictionPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPlaybackRestrictionPoliciesResponse})
-var sListPlaybackRestrictionPoliciesResponse_playbackRestrictionPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "playbackRestrictionPolicies", ID: &i_PlaybackRestrictionPolicyList, Members: &m_PlaybackRestrictionPolicyList, Type: smithy.ShapeTypeList, Ext: &eListPlaybackRestrictionPoliciesResponse_playbackRestrictionPolicies})
-var sListPlaybackRestrictionPoliciesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListPlaybackRestrictionPoliciesResponse_nextToken})
-var sListRecordingConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecordingConfigurationsRequest, Members: &mListRecordingConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecordingConfigurationsRequest})
-var sListRecordingConfigurationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRecordingConfigurationsRequest_nextToken})
-var sListRecordingConfigurationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxRecordingConfigurationResults, Type: smithy.ShapeTypeInteger, Ext: &eListRecordingConfigurationsRequest_maxResults})
-var sListRecordingConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecordingConfigurationsResponse, Members: &mListRecordingConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecordingConfigurationsResponse})
-var sListRecordingConfigurationsResponse_recordingConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordingConfigurations", ID: &i_RecordingConfigurationList, Members: &m_RecordingConfigurationList, Type: smithy.ShapeTypeList, Ext: &eListRecordingConfigurationsResponse_recordingConfigurations})
-var sListRecordingConfigurationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRecordingConfigurationsResponse_nextToken})
-var sListStreamKeysRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamKeysRequest, Members: &mListStreamKeysRequest, Type: smithy.ShapeTypeStructure, Ext: &eListStreamKeysRequest})
-var sListStreamKeysRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eListStreamKeysRequest_channelArn})
-var sListStreamKeysRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListStreamKeysRequest_nextToken})
-var sListStreamKeysRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxStreamKeyResults, Type: smithy.ShapeTypeInteger, Ext: &eListStreamKeysRequest_maxResults})
-var sListStreamKeysResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamKeysResponse, Members: &mListStreamKeysResponse, Type: smithy.ShapeTypeStructure, Ext: &eListStreamKeysResponse})
-var sListStreamKeysResponse_streamKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamKeys", ID: &i_StreamKeyList, Members: &m_StreamKeyList, Type: smithy.ShapeTypeList, Ext: &eListStreamKeysResponse_streamKeys})
-var sListStreamKeysResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListStreamKeysResponse_nextToken})
-var sListStreamSessionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamSessionsRequest, Members: &mListStreamSessionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListStreamSessionsRequest})
-var sListStreamSessionsRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eListStreamSessionsRequest_channelArn})
-var sListStreamSessionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListStreamSessionsRequest_nextToken})
-var sListStreamSessionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxStreamResults, Type: smithy.ShapeTypeInteger, Ext: &eListStreamSessionsRequest_maxResults})
-var sListStreamSessionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamSessionsResponse, Members: &mListStreamSessionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListStreamSessionsResponse})
-var sListStreamSessionsResponse_streamSessions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streamSessions", ID: &i_StreamSessionList, Members: &m_StreamSessionList, Type: smithy.ShapeTypeList, Ext: &eListStreamSessionsResponse_streamSessions})
-var sListStreamSessionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListStreamSessionsResponse_nextToken})
-var sListStreamsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamsRequest, Members: &mListStreamsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListStreamsRequest})
-var sListStreamsRequest_filterBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterBy", ID: &iStreamFilters, Members: &mStreamFilters, Type: smithy.ShapeTypeStructure, Ext: &eListStreamsRequest_filterBy})
-var sListStreamsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListStreamsRequest_nextToken})
-var sListStreamsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxStreamResults, Type: smithy.ShapeTypeInteger, Ext: &eListStreamsRequest_maxResults})
-var sListStreamsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListStreamsResponse, Members: &mListStreamsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListStreamsResponse})
-var sListStreamsResponse_streams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "streams", ID: &i_StreamList, Members: &m_StreamList, Type: smithy.ShapeTypeList, Ext: &eListStreamsResponse_streams})
-var sListStreamsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListStreamsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sPutMetadataRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetadataRequest, Members: &mPutMetadataRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutMetadataRequest})
-var sPutMetadataRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &ePutMetadataRequest_channelArn})
-var sPutMetadataRequest_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_StreamMetadata, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &ePutMetadataRequest_metadata})
-var sStartViewerSessionRevocationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartViewerSessionRevocationRequest, Members: &mStartViewerSessionRevocationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartViewerSessionRevocationRequest})
-var sStartViewerSessionRevocationRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eStartViewerSessionRevocationRequest_channelArn})
-var sStartViewerSessionRevocationRequest_viewerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "viewerId", ID: &i_ViewerId, Type: smithy.ShapeTypeString, Ext: &eStartViewerSessionRevocationRequest_viewerId})
-var sStartViewerSessionRevocationRequest_viewerSessionVersionsLessThanOrEqualTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "viewerSessionVersionsLessThanOrEqualTo", ID: &i_ViewerSessionVersion, Type: smithy.ShapeTypeInteger, Ext: &eStartViewerSessionRevocationRequest_viewerSessionVersionsLessThanOrEqualTo})
-var sStartViewerSessionRevocationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartViewerSessionRevocationResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartViewerSessionRevocationResponse})
-var sStopStreamRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopStreamRequest, Members: &mStopStreamRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopStreamRequest})
-var sStopStreamRequest_channelArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channelArn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eStopStreamRequest_channelArn})
-var sStopStreamResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopStreamResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopStreamResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t66, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t67, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateAdConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAdConfigurationRequest, Members: &mUpdateAdConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAdConfigurationRequest})
-var sUpdateAdConfigurationRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AdConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateAdConfigurationRequest_arn})
-var sUpdateAdConfigurationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AdConfigurationName, Type: smithy.ShapeTypeString, Ext: &eUpdateAdConfigurationRequest_name})
-var sUpdateAdConfigurationRequest_mediaTailorPlaybackConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mediaTailorPlaybackConfigurations", ID: &i_MediaTailorPlaybackConfigurationsList, Members: &m_MediaTailorPlaybackConfigurationsList, Type: smithy.ShapeTypeList, Ext: &eUpdateAdConfigurationRequest_mediaTailorPlaybackConfigurations})
-var sUpdateAdConfigurationRequest_postRollConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postRollConfiguration", ID: &iPostRollConfiguration, Members: &mPostRollConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAdConfigurationRequest_postRollConfiguration})
-var sUpdateAdConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAdConfigurationResponse, Members: &mUpdateAdConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAdConfigurationResponse})
-var sUpdateAdConfigurationResponse_adConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adConfiguration", ID: &iAdConfiguration, Members: &mAdConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAdConfigurationResponse_adConfiguration})
-var sUpdateChannelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannelRequest, Members: &mUpdateChannelRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelRequest})
-var sUpdateChannelRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ChannelArn, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_arn})
-var sUpdateChannelRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ChannelName, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_name})
-var sUpdateChannelRequest_latencyMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latencyMode", ID: &i_ChannelLatencyMode, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_latencyMode})
-var sUpdateChannelRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateChannelRequest_type})
-var sUpdateChannelRequest_authorized = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorized", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateChannelRequest_authorized})
-var sUpdateChannelRequest_recordingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordingConfigurationArn", ID: &i_ChannelRecordingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_recordingConfigurationArn})
-var sUpdateChannelRequest_insecureIngest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insecureIngest", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateChannelRequest_insecureIngest})
-var sUpdateChannelRequest_preset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preset", ID: &iTranscodePreset, Members: &mTranscodePreset, Type: smithy.ShapeTypeEnum, Ext: &eUpdateChannelRequest_preset})
-var sUpdateChannelRequest_playbackRestrictionPolicyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "playbackRestrictionPolicyArn", ID: &i_ChannelPlaybackRestrictionPolicyArn, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_playbackRestrictionPolicyArn})
-var sUpdateChannelRequest_multitrackInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "multitrackInputConfiguration", ID: &iMultitrackInputConfiguration, Members: &mMultitrackInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelRequest_multitrackInputConfiguration})
-var sUpdateChannelRequest_containerFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "containerFormat", ID: &i_ContainerFormat, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_containerFormat})
-var sUpdateChannelRequest_adConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "adConfigurationArn", ID: &i_ChannelAdConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_adConfigurationArn})
-var sUpdateChannelRequest_failoverSlateConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverSlateConfigurationArn", ID: &i_ChannelFailoverSlateConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateChannelRequest_failoverSlateConfigurationArn})
-var sUpdateChannelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateChannelResponse, Members: &mUpdateChannelResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelResponse})
-var sUpdateChannelResponse_channel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "channel", ID: &iChannel, Members: &mChannel, Type: smithy.ShapeTypeStructure, Ext: &eUpdateChannelResponse_channel})
-var sUpdateFailoverSlateConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFailoverSlateConfigurationRequest, Members: &mUpdateFailoverSlateConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFailoverSlateConfigurationRequest})
-var sUpdateFailoverSlateConfigurationRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_FailoverSlateConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateFailoverSlateConfigurationRequest_arn})
-var sUpdateFailoverSlateConfigurationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FailoverSlateConfigurationName, Type: smithy.ShapeTypeString, Ext: &eUpdateFailoverSlateConfigurationRequest_name})
-var sUpdateFailoverSlateConfigurationRequest_activationThresholdSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activationThresholdSeconds", ID: &i_FailoverSlateActivationThresholdSeconds, Type: smithy.ShapeTypeInteger, Ext: &eUpdateFailoverSlateConfigurationRequest_activationThresholdSeconds})
-var sUpdateFailoverSlateConfigurationRequest_minSlateDisplaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minSlateDisplaySeconds", ID: &i_FailoverSlateMinDisplaySeconds, Type: smithy.ShapeTypeInteger, Ext: &eUpdateFailoverSlateConfigurationRequest_minSlateDisplaySeconds})
-var sUpdateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxSlateDisplaySeconds", ID: &i_FailoverSlateMaxDisplaySeconds, Type: smithy.ShapeTypeInteger, Ext: &eUpdateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds})
-var sUpdateFailoverSlateConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFailoverSlateConfigurationResponse, Members: &mUpdateFailoverSlateConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFailoverSlateConfigurationResponse})
-var sUpdateFailoverSlateConfigurationResponse_failoverSlateConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failoverSlateConfiguration", ID: &iFailoverSlateConfiguration, Members: &mFailoverSlateConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateFailoverSlateConfigurationResponse_failoverSlateConfiguration})
-var sUpdatePlaybackRestrictionPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePlaybackRestrictionPolicyRequest, Members: &mUpdatePlaybackRestrictionPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePlaybackRestrictionPolicyRequest})
-var sUpdatePlaybackRestrictionPolicyRequest_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_PlaybackRestrictionPolicyArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePlaybackRestrictionPolicyRequest_arn})
-var sUpdatePlaybackRestrictionPolicyRequest_allowedCountries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedCountries", ID: &i_PlaybackRestrictionPolicyAllowedCountryList, Members: &m_PlaybackRestrictionPolicyAllowedCountryList, Type: smithy.ShapeTypeList, Ext: &eUpdatePlaybackRestrictionPolicyRequest_allowedCountries})
-var sUpdatePlaybackRestrictionPolicyRequest_allowedOrigins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowedOrigins", ID: &i_PlaybackRestrictionPolicyAllowedOriginList, Members: &m_PlaybackRestrictionPolicyAllowedOriginList, Type: smithy.ShapeTypeList, Ext: &eUpdatePlaybackRestrictionPolicyRequest_allowedOrigins})
-var sUpdatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableStrictOriginEnforcement", ID: &i_PlaybackRestrictionPolicyEnableStrictOriginEnforcement, Type: smithy.ShapeTypeBoolean, Ext: &eUpdatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement})
-var sUpdatePlaybackRestrictionPolicyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_PlaybackRestrictionPolicyName, Type: smithy.ShapeTypeString, Ext: &eUpdatePlaybackRestrictionPolicyRequest_name})
-var sUpdatePlaybackRestrictionPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePlaybackRestrictionPolicyResponse, Members: &mUpdatePlaybackRestrictionPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePlaybackRestrictionPolicyResponse})
-var sUpdatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "playbackRestrictionPolicy", ID: &iPlaybackRestrictionPolicy, Members: &mPlaybackRestrictionPolicy, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy})
-
-var BatchGetChannel = &sBatchGetChannel
-
-var BatchGetStreamKey = &sBatchGetStreamKey
-
-var BatchStartViewerSessionRevocation = &sBatchStartViewerSessionRevocation
-
-var CreateAdConfiguration = &sCreateAdConfiguration
-
-var CreateChannel = &sCreateChannel
-
-var CreateFailoverSlateConfiguration = &sCreateFailoverSlateConfiguration
-
-var CreatePlaybackRestrictionPolicy = &sCreatePlaybackRestrictionPolicy
-
-var CreateRecordingConfiguration = &sCreateRecordingConfiguration
-
-var CreateStreamKey = &sCreateStreamKey
-
-var DeleteAdConfiguration = &sDeleteAdConfiguration
-
-var DeleteChannel = &sDeleteChannel
-
-var DeleteFailoverSlateConfiguration = &sDeleteFailoverSlateConfiguration
-
-var DeletePlaybackKeyPair = &sDeletePlaybackKeyPair
-
-var DeletePlaybackRestrictionPolicy = &sDeletePlaybackRestrictionPolicy
-
-var DeleteRecordingConfiguration = &sDeleteRecordingConfiguration
-
-var DeleteStreamKey = &sDeleteStreamKey
-
-var GetAdConfiguration = &sGetAdConfiguration
-
-var GetChannel = &sGetChannel
-
-var GetFailoverSlateConfiguration = &sGetFailoverSlateConfiguration
-
-var GetPlaybackKeyPair = &sGetPlaybackKeyPair
-
-var GetPlaybackRestrictionPolicy = &sGetPlaybackRestrictionPolicy
-
-var GetRecordingConfiguration = &sGetRecordingConfiguration
-
-var GetStream = &sGetStream
-
-var GetStreamKey = &sGetStreamKey
-
-var GetStreamSession = &sGetStreamSession
-
-var ImportPlaybackKeyPair = &sImportPlaybackKeyPair
-
-var InsertAdBreak = &sInsertAdBreak
-
-var ListAdConfigurations = &sListAdConfigurations
-
-var ListChannels = &sListChannels
-
-var ListFailoverSlateConfigurations = &sListFailoverSlateConfigurations
-
-var ListPlaybackKeyPairs = &sListPlaybackKeyPairs
-
-var ListPlaybackRestrictionPolicies = &sListPlaybackRestrictionPolicies
-
-var ListRecordingConfigurations = &sListRecordingConfigurations
-
-var ListStreamKeys = &sListStreamKeys
-
-var ListStreams = &sListStreams
-
-var ListStreamSessions = &sListStreamSessions
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutMetadata = &sPutMetadata
-
-var StartViewerSessionRevocation = &sStartViewerSessionRevocation
-
-var StopStream = &sStopStream
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateAdConfiguration = &sUpdateAdConfiguration
-
-var UpdateChannel = &sUpdateChannel
-
-var UpdateFailoverSlateConfiguration = &sUpdateFailoverSlateConfiguration
-
-var UpdatePlaybackRestrictionPolicy = &sUpdatePlaybackRestrictionPolicy
-
-var _AmazonInteractiveVideoService = &s_AmazonInteractiveVideoService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_accessControlAllowOrigin = &sAccessDeniedException_accessControlAllowOrigin
-var AccessDeniedException_accessControlExposeHeaders = &sAccessDeniedException_accessControlExposeHeaders
-var AccessDeniedException_cacheControl = &sAccessDeniedException_cacheControl
-var AccessDeniedException_contentSecurityPolicy = &sAccessDeniedException_contentSecurityPolicy
-var AccessDeniedException_strictTransportSecurity = &sAccessDeniedException_strictTransportSecurity
-var AccessDeniedException_xContentTypeOptions = &sAccessDeniedException_xContentTypeOptions
-var AccessDeniedException_xFrameOptions = &sAccessDeniedException_xFrameOptions
-var AccessDeniedException_xAmznErrorType = &sAccessDeniedException_xAmznErrorType
-var AccessDeniedException_exceptionMessage = &sAccessDeniedException_exceptionMessage
-
-var _AdBreakId = &s_AdBreakId
-
-var AdConfiguration = &sAdConfiguration
-var AdConfiguration_arn = &sAdConfiguration_arn
-var AdConfiguration_name = &sAdConfiguration_name
-var AdConfiguration_mediaTailorPlaybackConfigurations = &sAdConfiguration_mediaTailorPlaybackConfigurations
-var AdConfiguration_postRollConfiguration = &sAdConfiguration_postRollConfiguration
-var AdConfiguration_tags = &sAdConfiguration_tags
-
-var _AdConfigurationArn = &s_AdConfigurationArn
-
-var _AdConfigurationList = &s_AdConfigurationList
-var _AdConfigurationList_member = &s_AdConfigurationList_member
-
-var _AdConfigurationName = &s_AdConfigurationName
-
-var AdConfigurationSummary = &sAdConfigurationSummary
-var AdConfigurationSummary_arn = &sAdConfigurationSummary_arn
-var AdConfigurationSummary_name = &sAdConfigurationSummary_name
-var AdConfigurationSummary_mediaTailorPlaybackConfigurations = &sAdConfigurationSummary_mediaTailorPlaybackConfigurations
-var AdConfigurationSummary_postRollConfiguration = &sAdConfigurationSummary_postRollConfiguration
-var AdConfigurationSummary_tags = &sAdConfigurationSummary_tags
-
-var _AdDurationSeconds = &s_AdDurationSeconds
-
-var AudioConfiguration = &sAudioConfiguration
-var AudioConfiguration_codec = &sAudioConfiguration_codec
-var AudioConfiguration_targetBitrate = &sAudioConfiguration_targetBitrate
-var AudioConfiguration_sampleRate = &sAudioConfiguration_sampleRate
-var AudioConfiguration_channels = &sAudioConfiguration_channels
-var AudioConfiguration_track = &sAudioConfiguration_track
-
-var _AudioConfigurationList = &s_AudioConfigurationList
-var _AudioConfigurationList_member = &s_AudioConfigurationList_member
-
-var BatchError = &sBatchError
-var BatchError_arn = &sBatchError_arn
-var BatchError_code = &sBatchError_code
-var BatchError_message = &sBatchError_message
-
-var _BatchErrors = &s_BatchErrors
-var _BatchErrors_member = &s_BatchErrors_member
-
-var BatchStartViewerSessionRevocationError = &sBatchStartViewerSessionRevocationError
-var BatchStartViewerSessionRevocationError_channelArn = &sBatchStartViewerSessionRevocationError_channelArn
-var BatchStartViewerSessionRevocationError_viewerId = &sBatchStartViewerSessionRevocationError_viewerId
-var BatchStartViewerSessionRevocationError_code = &sBatchStartViewerSessionRevocationError_code
-var BatchStartViewerSessionRevocationError_message = &sBatchStartViewerSessionRevocationError_message
-
-var _BatchStartViewerSessionRevocationErrors = &s_BatchStartViewerSessionRevocationErrors
-var _BatchStartViewerSessionRevocationErrors_member = &s_BatchStartViewerSessionRevocationErrors_member
-
-var BatchStartViewerSessionRevocationViewerSession = &sBatchStartViewerSessionRevocationViewerSession
-var BatchStartViewerSessionRevocationViewerSession_channelArn = &sBatchStartViewerSessionRevocationViewerSession_channelArn
-var BatchStartViewerSessionRevocationViewerSession_viewerId = &sBatchStartViewerSessionRevocationViewerSession_viewerId
-var BatchStartViewerSessionRevocationViewerSession_viewerSessionVersionsLessThanOrEqualTo = &sBatchStartViewerSessionRevocationViewerSession_viewerSessionVersionsLessThanOrEqualTo
-
-var _BatchStartViewerSessionRevocationViewerSessionList = &s_BatchStartViewerSessionRevocationViewerSessionList
-var _BatchStartViewerSessionRevocationViewerSessionList_member = &s_BatchStartViewerSessionRevocationViewerSessionList_member
-
-var _Boolean = &s_Boolean
-
-var Channel = &sChannel
-var Channel_arn = &sChannel_arn
-var Channel_name = &sChannel_name
-var Channel_latencyMode = &sChannel_latencyMode
-var Channel_type = &sChannel_type
-var Channel_recordingConfigurationArn = &sChannel_recordingConfigurationArn
-var Channel_ingestEndpoint = &sChannel_ingestEndpoint
-var Channel_playbackUrl = &sChannel_playbackUrl
-var Channel_authorized = &sChannel_authorized
-var Channel_tags = &sChannel_tags
-var Channel_insecureIngest = &sChannel_insecureIngest
-var Channel_preset = &sChannel_preset
-var Channel_srt = &sChannel_srt
-var Channel_playbackRestrictionPolicyArn = &sChannel_playbackRestrictionPolicyArn
-var Channel_multitrackInputConfiguration = &sChannel_multitrackInputConfiguration
-var Channel_containerFormat = &sChannel_containerFormat
-var Channel_adConfigurationArn = &sChannel_adConfigurationArn
-var Channel_failoverSlateConfigurationArn = &sChannel_failoverSlateConfigurationArn
-
-var _ChannelAdConfigurationArn = &s_ChannelAdConfigurationArn
-
-var _ChannelArn = &s_ChannelArn
-
-var _ChannelArnList = &s_ChannelArnList
-var _ChannelArnList_member = &s_ChannelArnList_member
-
-var _ChannelFailoverSlateConfigurationArn = &s_ChannelFailoverSlateConfigurationArn
-
-var _ChannelLatencyMode = &s_ChannelLatencyMode
-
-var _ChannelList = &s_ChannelList
-var _ChannelList_member = &s_ChannelList_member
-
-var _ChannelName = &s_ChannelName
-
-var ChannelNotBroadcasting = &sChannelNotBroadcasting
-var ChannelNotBroadcasting_accessControlAllowOrigin = &sChannelNotBroadcasting_accessControlAllowOrigin
-var ChannelNotBroadcasting_accessControlExposeHeaders = &sChannelNotBroadcasting_accessControlExposeHeaders
-var ChannelNotBroadcasting_cacheControl = &sChannelNotBroadcasting_cacheControl
-var ChannelNotBroadcasting_contentSecurityPolicy = &sChannelNotBroadcasting_contentSecurityPolicy
-var ChannelNotBroadcasting_strictTransportSecurity = &sChannelNotBroadcasting_strictTransportSecurity
-var ChannelNotBroadcasting_xContentTypeOptions = &sChannelNotBroadcasting_xContentTypeOptions
-var ChannelNotBroadcasting_xFrameOptions = &sChannelNotBroadcasting_xFrameOptions
-var ChannelNotBroadcasting_xAmznErrorType = &sChannelNotBroadcasting_xAmznErrorType
-var ChannelNotBroadcasting_exceptionMessage = &sChannelNotBroadcasting_exceptionMessage
-
-var _ChannelPlaybackRestrictionPolicyArn = &s_ChannelPlaybackRestrictionPolicyArn
-
-var _ChannelRecordingConfigurationArn = &s_ChannelRecordingConfigurationArn
-
-var _Channels = &s_Channels
-var _Channels_member = &s_Channels_member
-
-var ChannelSummary = &sChannelSummary
-var ChannelSummary_arn = &sChannelSummary_arn
-var ChannelSummary_name = &sChannelSummary_name
-var ChannelSummary_latencyMode = &sChannelSummary_latencyMode
-var ChannelSummary_authorized = &sChannelSummary_authorized
-var ChannelSummary_recordingConfigurationArn = &sChannelSummary_recordingConfigurationArn
-var ChannelSummary_tags = &sChannelSummary_tags
-var ChannelSummary_insecureIngest = &sChannelSummary_insecureIngest
-var ChannelSummary_type = &sChannelSummary_type
-var ChannelSummary_preset = &sChannelSummary_preset
-var ChannelSummary_playbackRestrictionPolicyArn = &sChannelSummary_playbackRestrictionPolicyArn
-var ChannelSummary_adConfigurationArn = &sChannelSummary_adConfigurationArn
-var ChannelSummary_failoverSlateConfigurationArn = &sChannelSummary_failoverSlateConfigurationArn
-
-var ChannelType = &sChannelType
-var ChannelType_BasicChannelType = &sChannelType_BasicChannelType
-var ChannelType_StandardChannelType = &sChannelType_StandardChannelType
-var ChannelType_AdvancedSDChannelType = &sChannelType_AdvancedSDChannelType
-var ChannelType_AdvancedHDChannelType = &sChannelType_AdvancedHDChannelType
-
-var ConflictException = &sConflictException
-var ConflictException_accessControlAllowOrigin = &sConflictException_accessControlAllowOrigin
-var ConflictException_accessControlExposeHeaders = &sConflictException_accessControlExposeHeaders
-var ConflictException_cacheControl = &sConflictException_cacheControl
-var ConflictException_contentSecurityPolicy = &sConflictException_contentSecurityPolicy
-var ConflictException_strictTransportSecurity = &sConflictException_strictTransportSecurity
-var ConflictException_xContentTypeOptions = &sConflictException_xContentTypeOptions
-var ConflictException_xFrameOptions = &sConflictException_xFrameOptions
-var ConflictException_xAmznErrorType = &sConflictException_xAmznErrorType
-var ConflictException_exceptionMessage = &sConflictException_exceptionMessage
-
-var _ContainerFormat = &s_ContainerFormat
-
-var DestinationConfiguration = &sDestinationConfiguration
-var DestinationConfiguration_s3 = &sDestinationConfiguration_s3
-
-var _errorCode = &s_errorCode
-
-var _errorMessage = &s_errorMessage
-
-var _FailoverSlateActivationThresholdSeconds = &s_FailoverSlateActivationThresholdSeconds
-
-var FailoverSlateConfiguration = &sFailoverSlateConfiguration
-var FailoverSlateConfiguration_arn = &sFailoverSlateConfiguration_arn
-var FailoverSlateConfiguration_name = &sFailoverSlateConfiguration_name
-var FailoverSlateConfiguration_activationThresholdSeconds = &sFailoverSlateConfiguration_activationThresholdSeconds
-var FailoverSlateConfiguration_minSlateDisplaySeconds = &sFailoverSlateConfiguration_minSlateDisplaySeconds
-var FailoverSlateConfiguration_maxSlateDisplaySeconds = &sFailoverSlateConfiguration_maxSlateDisplaySeconds
-var FailoverSlateConfiguration_state = &sFailoverSlateConfiguration_state
-var FailoverSlateConfiguration_tags = &sFailoverSlateConfiguration_tags
-
-var _FailoverSlateConfigurationArn = &s_FailoverSlateConfigurationArn
-
-var _FailoverSlateConfigurationList = &s_FailoverSlateConfigurationList
-var _FailoverSlateConfigurationList_member = &s_FailoverSlateConfigurationList_member
-
-var _FailoverSlateConfigurationName = &s_FailoverSlateConfigurationName
-
-var _FailoverSlateConfigurationState = &s_FailoverSlateConfigurationState
-
-var FailoverSlateConfigurationSummary = &sFailoverSlateConfigurationSummary
-var FailoverSlateConfigurationSummary_arn = &sFailoverSlateConfigurationSummary_arn
-var FailoverSlateConfigurationSummary_name = &sFailoverSlateConfigurationSummary_name
-var FailoverSlateConfigurationSummary_activationThresholdSeconds = &sFailoverSlateConfigurationSummary_activationThresholdSeconds
-var FailoverSlateConfigurationSummary_minSlateDisplaySeconds = &sFailoverSlateConfigurationSummary_minSlateDisplaySeconds
-var FailoverSlateConfigurationSummary_maxSlateDisplaySeconds = &sFailoverSlateConfigurationSummary_maxSlateDisplaySeconds
-var FailoverSlateConfigurationSummary_state = &sFailoverSlateConfigurationSummary_state
-var FailoverSlateConfigurationSummary_tags = &sFailoverSlateConfigurationSummary_tags
-
-var _FailoverSlateMaxDisplaySeconds = &s_FailoverSlateMaxDisplaySeconds
-
-var _FailoverSlateMinDisplaySeconds = &s_FailoverSlateMinDisplaySeconds
-
-var IngestConfiguration = &sIngestConfiguration
-var IngestConfiguration_video = &sIngestConfiguration_video
-var IngestConfiguration_audio = &sIngestConfiguration_audio
-
-var IngestConfigurations = &sIngestConfigurations
-var IngestConfigurations_videoConfigurations = &sIngestConfigurations_videoConfigurations
-var IngestConfigurations_audioConfigurations = &sIngestConfigurations_audioConfigurations
-
-var _IngestEndpoint = &s_IngestEndpoint
-
-var _InsecureIngest = &s_InsecureIngest
-
-var _Integer = &s_Integer
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_accessControlAllowOrigin = &sInternalServerException_accessControlAllowOrigin
-var InternalServerException_accessControlExposeHeaders = &sInternalServerException_accessControlExposeHeaders
-var InternalServerException_cacheControl = &sInternalServerException_cacheControl
-var InternalServerException_contentSecurityPolicy = &sInternalServerException_contentSecurityPolicy
-var InternalServerException_strictTransportSecurity = &sInternalServerException_strictTransportSecurity
-var InternalServerException_xContentTypeOptions = &sInternalServerException_xContentTypeOptions
-var InternalServerException_xFrameOptions = &sInternalServerException_xFrameOptions
-var InternalServerException_xAmznErrorType = &sInternalServerException_xAmznErrorType
-var InternalServerException_exceptionMessage = &sInternalServerException_exceptionMessage
-
-var _IsAuthorized = &s_IsAuthorized
-
-var _IsMultitrackInputEnabled = &s_IsMultitrackInputEnabled
-
-var _MaxAdConfigurationResults = &s_MaxAdConfigurationResults
-
-var _MaxChannelResults = &s_MaxChannelResults
-
-var _MaxFailoverSlateConfigurationResults = &s_MaxFailoverSlateConfigurationResults
-
-var _MaxPlaybackKeyPairResults = &s_MaxPlaybackKeyPairResults
-
-var _MaxPlaybackRestrictionPolicyResults = &s_MaxPlaybackRestrictionPolicyResults
-
-var _MaxRecordingConfigurationResults = &s_MaxRecordingConfigurationResults
-
-var _MaxStreamKeyResults = &s_MaxStreamKeyResults
-
-var _MaxStreamResults = &s_MaxStreamResults
-
-var MediaTailorPlaybackConfiguration = &sMediaTailorPlaybackConfiguration
-var MediaTailorPlaybackConfiguration_playbackConfigurationArn = &sMediaTailorPlaybackConfiguration_playbackConfigurationArn
-
-var _MediaTailorPlaybackConfigurationArn = &s_MediaTailorPlaybackConfigurationArn
-
-var _MediaTailorPlaybackConfigurationsList = &s_MediaTailorPlaybackConfigurationsList
-var _MediaTailorPlaybackConfigurationsList_member = &s_MediaTailorPlaybackConfigurationsList_member
-
-var MultitrackInputConfiguration = &sMultitrackInputConfiguration
-var MultitrackInputConfiguration_enabled = &sMultitrackInputConfiguration_enabled
-var MultitrackInputConfiguration_policy = &sMultitrackInputConfiguration_policy
-var MultitrackInputConfiguration_maximumResolution = &sMultitrackInputConfiguration_maximumResolution
-
-var MultitrackMaximumResolution = &sMultitrackMaximumResolution
-var MultitrackMaximumResolution_SD = &sMultitrackMaximumResolution_SD
-var MultitrackMaximumResolution_HD = &sMultitrackMaximumResolution_HD
-var MultitrackMaximumResolution_FULL_HD = &sMultitrackMaximumResolution_FULL_HD
-
-var MultitrackPolicy = &sMultitrackPolicy
-var MultitrackPolicy_ALLOW = &sMultitrackPolicy_ALLOW
-var MultitrackPolicy_REQUIRE = &sMultitrackPolicy_REQUIRE
-
-var _PaginationToken = &s_PaginationToken
-
-var PendingVerification = &sPendingVerification
-var PendingVerification_accessControlAllowOrigin = &sPendingVerification_accessControlAllowOrigin
-var PendingVerification_accessControlExposeHeaders = &sPendingVerification_accessControlExposeHeaders
-var PendingVerification_cacheControl = &sPendingVerification_cacheControl
-var PendingVerification_contentSecurityPolicy = &sPendingVerification_contentSecurityPolicy
-var PendingVerification_strictTransportSecurity = &sPendingVerification_strictTransportSecurity
-var PendingVerification_xContentTypeOptions = &sPendingVerification_xContentTypeOptions
-var PendingVerification_xFrameOptions = &sPendingVerification_xFrameOptions
-var PendingVerification_xAmznErrorType = &sPendingVerification_xAmznErrorType
-var PendingVerification_exceptionMessage = &sPendingVerification_exceptionMessage
-
-var PlaybackKeyPair = &sPlaybackKeyPair
-var PlaybackKeyPair_arn = &sPlaybackKeyPair_arn
-var PlaybackKeyPair_name = &sPlaybackKeyPair_name
-var PlaybackKeyPair_fingerprint = &sPlaybackKeyPair_fingerprint
-var PlaybackKeyPair_tags = &sPlaybackKeyPair_tags
-
-var _PlaybackKeyPairArn = &s_PlaybackKeyPairArn
-
-var _PlaybackKeyPairFingerprint = &s_PlaybackKeyPairFingerprint
-
-var _PlaybackKeyPairList = &s_PlaybackKeyPairList
-var _PlaybackKeyPairList_member = &s_PlaybackKeyPairList_member
-
-var _PlaybackKeyPairName = &s_PlaybackKeyPairName
-
-var PlaybackKeyPairSummary = &sPlaybackKeyPairSummary
-var PlaybackKeyPairSummary_arn = &sPlaybackKeyPairSummary_arn
-var PlaybackKeyPairSummary_name = &sPlaybackKeyPairSummary_name
-var PlaybackKeyPairSummary_tags = &sPlaybackKeyPairSummary_tags
-
-var _PlaybackPublicKeyMaterial = &s_PlaybackPublicKeyMaterial
-
-var PlaybackRestrictionPolicy = &sPlaybackRestrictionPolicy
-var PlaybackRestrictionPolicy_arn = &sPlaybackRestrictionPolicy_arn
-var PlaybackRestrictionPolicy_allowedCountries = &sPlaybackRestrictionPolicy_allowedCountries
-var PlaybackRestrictionPolicy_allowedOrigins = &sPlaybackRestrictionPolicy_allowedOrigins
-var PlaybackRestrictionPolicy_enableStrictOriginEnforcement = &sPlaybackRestrictionPolicy_enableStrictOriginEnforcement
-var PlaybackRestrictionPolicy_name = &sPlaybackRestrictionPolicy_name
-var PlaybackRestrictionPolicy_tags = &sPlaybackRestrictionPolicy_tags
-
-var _PlaybackRestrictionPolicyAllowedCountry = &s_PlaybackRestrictionPolicyAllowedCountry
-
-var _PlaybackRestrictionPolicyAllowedCountryList = &s_PlaybackRestrictionPolicyAllowedCountryList
-var _PlaybackRestrictionPolicyAllowedCountryList_member = &s_PlaybackRestrictionPolicyAllowedCountryList_member
-
-var _PlaybackRestrictionPolicyAllowedOrigin = &s_PlaybackRestrictionPolicyAllowedOrigin
-
-var _PlaybackRestrictionPolicyAllowedOriginList = &s_PlaybackRestrictionPolicyAllowedOriginList
-var _PlaybackRestrictionPolicyAllowedOriginList_member = &s_PlaybackRestrictionPolicyAllowedOriginList_member
-
-var _PlaybackRestrictionPolicyArn = &s_PlaybackRestrictionPolicyArn
-
-var _PlaybackRestrictionPolicyEnableStrictOriginEnforcement = &s_PlaybackRestrictionPolicyEnableStrictOriginEnforcement
-
-var _PlaybackRestrictionPolicyList = &s_PlaybackRestrictionPolicyList
-var _PlaybackRestrictionPolicyList_member = &s_PlaybackRestrictionPolicyList_member
-
-var _PlaybackRestrictionPolicyName = &s_PlaybackRestrictionPolicyName
-
-var PlaybackRestrictionPolicySummary = &sPlaybackRestrictionPolicySummary
-var PlaybackRestrictionPolicySummary_arn = &sPlaybackRestrictionPolicySummary_arn
-var PlaybackRestrictionPolicySummary_allowedCountries = &sPlaybackRestrictionPolicySummary_allowedCountries
-var PlaybackRestrictionPolicySummary_allowedOrigins = &sPlaybackRestrictionPolicySummary_allowedOrigins
-var PlaybackRestrictionPolicySummary_enableStrictOriginEnforcement = &sPlaybackRestrictionPolicySummary_enableStrictOriginEnforcement
-var PlaybackRestrictionPolicySummary_name = &sPlaybackRestrictionPolicySummary_name
-var PlaybackRestrictionPolicySummary_tags = &sPlaybackRestrictionPolicySummary_tags
-
-var _PlaybackURL = &s_PlaybackURL
-
-var PostRollConfiguration = &sPostRollConfiguration
-var PostRollConfiguration_durationSeconds = &sPostRollConfiguration_durationSeconds
-var PostRollConfiguration_enabled = &sPostRollConfiguration_enabled
-
-var RecordingConfiguration = &sRecordingConfiguration
-var RecordingConfiguration_arn = &sRecordingConfiguration_arn
-var RecordingConfiguration_name = &sRecordingConfiguration_name
-var RecordingConfiguration_destinationConfiguration = &sRecordingConfiguration_destinationConfiguration
-var RecordingConfiguration_state = &sRecordingConfiguration_state
-var RecordingConfiguration_tags = &sRecordingConfiguration_tags
-var RecordingConfiguration_thumbnailConfiguration = &sRecordingConfiguration_thumbnailConfiguration
-var RecordingConfiguration_recordingReconnectWindowSeconds = &sRecordingConfiguration_recordingReconnectWindowSeconds
-var RecordingConfiguration_renditionConfiguration = &sRecordingConfiguration_renditionConfiguration
-
-var _RecordingConfigurationArn = &s_RecordingConfigurationArn
-
-var _RecordingConfigurationList = &s_RecordingConfigurationList
-var _RecordingConfigurationList_member = &s_RecordingConfigurationList_member
-
-var _RecordingConfigurationName = &s_RecordingConfigurationName
-
-var _RecordingConfigurationState = &s_RecordingConfigurationState
-
-var RecordingConfigurationSummary = &sRecordingConfigurationSummary
-var RecordingConfigurationSummary_arn = &sRecordingConfigurationSummary_arn
-var RecordingConfigurationSummary_name = &sRecordingConfigurationSummary_name
-var RecordingConfigurationSummary_destinationConfiguration = &sRecordingConfigurationSummary_destinationConfiguration
-var RecordingConfigurationSummary_state = &sRecordingConfigurationSummary_state
-var RecordingConfigurationSummary_tags = &sRecordingConfigurationSummary_tags
-
-var _RecordingMode = &s_RecordingMode
-
-var _RecordingReconnectWindowSeconds = &s_RecordingReconnectWindowSeconds
-
-var RenditionConfiguration = &sRenditionConfiguration
-var RenditionConfiguration_renditionSelection = &sRenditionConfiguration_renditionSelection
-var RenditionConfiguration_renditions = &sRenditionConfiguration_renditions
-
-var RenditionConfigurationRendition = &sRenditionConfigurationRendition
-var RenditionConfigurationRendition_SD = &sRenditionConfigurationRendition_SD
-var RenditionConfigurationRendition_HD = &sRenditionConfigurationRendition_HD
-var RenditionConfigurationRendition_FULL_HD = &sRenditionConfigurationRendition_FULL_HD
-var RenditionConfigurationRendition_LOWEST_RESOLUTION = &sRenditionConfigurationRendition_LOWEST_RESOLUTION
-
-var _RenditionConfigurationRenditionList = &s_RenditionConfigurationRenditionList
-var _RenditionConfigurationRenditionList_member = &s_RenditionConfigurationRenditionList_member
-
-var _RenditionConfigurationRenditionSelection = &s_RenditionConfigurationRenditionSelection
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_accessControlAllowOrigin = &sResourceNotFoundException_accessControlAllowOrigin
-var ResourceNotFoundException_accessControlExposeHeaders = &sResourceNotFoundException_accessControlExposeHeaders
-var ResourceNotFoundException_cacheControl = &sResourceNotFoundException_cacheControl
-var ResourceNotFoundException_contentSecurityPolicy = &sResourceNotFoundException_contentSecurityPolicy
-var ResourceNotFoundException_strictTransportSecurity = &sResourceNotFoundException_strictTransportSecurity
-var ResourceNotFoundException_xContentTypeOptions = &sResourceNotFoundException_xContentTypeOptions
-var ResourceNotFoundException_xFrameOptions = &sResourceNotFoundException_xFrameOptions
-var ResourceNotFoundException_xAmznErrorType = &sResourceNotFoundException_xAmznErrorType
-var ResourceNotFoundException_exceptionMessage = &sResourceNotFoundException_exceptionMessage
-
-var _S3DestinationBucketName = &s_S3DestinationBucketName
-
-var S3DestinationConfiguration = &sS3DestinationConfiguration
-var S3DestinationConfiguration_bucketName = &sS3DestinationConfiguration_bucketName
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_accessControlAllowOrigin = &sServiceQuotaExceededException_accessControlAllowOrigin
-var ServiceQuotaExceededException_accessControlExposeHeaders = &sServiceQuotaExceededException_accessControlExposeHeaders
-var ServiceQuotaExceededException_cacheControl = &sServiceQuotaExceededException_cacheControl
-var ServiceQuotaExceededException_contentSecurityPolicy = &sServiceQuotaExceededException_contentSecurityPolicy
-var ServiceQuotaExceededException_strictTransportSecurity = &sServiceQuotaExceededException_strictTransportSecurity
-var ServiceQuotaExceededException_xContentTypeOptions = &sServiceQuotaExceededException_xContentTypeOptions
-var ServiceQuotaExceededException_xFrameOptions = &sServiceQuotaExceededException_xFrameOptions
-var ServiceQuotaExceededException_xAmznErrorType = &sServiceQuotaExceededException_xAmznErrorType
-var ServiceQuotaExceededException_exceptionMessage = &sServiceQuotaExceededException_exceptionMessage
-
-var ServiceUnavailable = &sServiceUnavailable
-var ServiceUnavailable_accessControlAllowOrigin = &sServiceUnavailable_accessControlAllowOrigin
-var ServiceUnavailable_accessControlExposeHeaders = &sServiceUnavailable_accessControlExposeHeaders
-var ServiceUnavailable_cacheControl = &sServiceUnavailable_cacheControl
-var ServiceUnavailable_contentSecurityPolicy = &sServiceUnavailable_contentSecurityPolicy
-var ServiceUnavailable_strictTransportSecurity = &sServiceUnavailable_strictTransportSecurity
-var ServiceUnavailable_xContentTypeOptions = &sServiceUnavailable_xContentTypeOptions
-var ServiceUnavailable_xFrameOptions = &sServiceUnavailable_xFrameOptions
-var ServiceUnavailable_xAmznErrorType = &sServiceUnavailable_xAmznErrorType
-var ServiceUnavailable_exceptionMessage = &sServiceUnavailable_exceptionMessage
-
-var Srt = &sSrt
-var Srt_endpoint = &sSrt_endpoint
-var Srt_passphrase = &sSrt_passphrase
-
-var _SrtEndpoint = &s_SrtEndpoint
-
-var _SrtPassphrase = &s_SrtPassphrase
-
-var Stream = &sStream
-var Stream_channelArn = &sStream_channelArn
-var Stream_streamId = &sStream_streamId
-var Stream_playbackUrl = &sStream_playbackUrl
-var Stream_startTime = &sStream_startTime
-var Stream_state = &sStream_state
-var Stream_health = &sStream_health
-var Stream_viewerCount = &sStream_viewerCount
-
-var StreamEvent = &sStreamEvent
-var StreamEvent_name = &sStreamEvent_name
-var StreamEvent_type = &sStreamEvent_type
-var StreamEvent_eventTime = &sStreamEvent_eventTime
-var StreamEvent_code = &sStreamEvent_code
-
-var _StreamEvents = &s_StreamEvents
-var _StreamEvents_member = &s_StreamEvents_member
-
-var StreamFilters = &sStreamFilters
-var StreamFilters_health = &sStreamFilters_health
-
-var _StreamHealth = &s_StreamHealth
-
-var _StreamId = &s_StreamId
-
-var StreamKey = &sStreamKey
-var StreamKey_arn = &sStreamKey_arn
-var StreamKey_value = &sStreamKey_value
-var StreamKey_channelArn = &sStreamKey_channelArn
-var StreamKey_tags = &sStreamKey_tags
-
-var _StreamKeyArn = &s_StreamKeyArn
-
-var _StreamKeyArnList = &s_StreamKeyArnList
-var _StreamKeyArnList_member = &s_StreamKeyArnList_member
-
-var _StreamKeyList = &s_StreamKeyList
-var _StreamKeyList_member = &s_StreamKeyList_member
-
-var _StreamKeys = &s_StreamKeys
-var _StreamKeys_member = &s_StreamKeys_member
-
-var StreamKeySummary = &sStreamKeySummary
-var StreamKeySummary_arn = &sStreamKeySummary_arn
-var StreamKeySummary_channelArn = &sStreamKeySummary_channelArn
-var StreamKeySummary_tags = &sStreamKeySummary_tags
-
-var _StreamKeyValue = &s_StreamKeyValue
-
-var _StreamList = &s_StreamList
-var _StreamList_member = &s_StreamList_member
-
-var _StreamMetadata = &s_StreamMetadata
-
-var StreamSession = &sStreamSession
-var StreamSession_streamId = &sStreamSession_streamId
-var StreamSession_startTime = &sStreamSession_startTime
-var StreamSession_endTime = &sStreamSession_endTime
-var StreamSession_channel = &sStreamSession_channel
-var StreamSession_ingestConfiguration = &sStreamSession_ingestConfiguration
-var StreamSession_ingestConfigurations = &sStreamSession_ingestConfigurations
-var StreamSession_recordingConfiguration = &sStreamSession_recordingConfiguration
-var StreamSession_truncatedEvents = &sStreamSession_truncatedEvents
-var StreamSession_failoverSlateConfiguration = &sStreamSession_failoverSlateConfiguration
-
-var _StreamSessionList = &s_StreamSessionList
-var _StreamSessionList_member = &s_StreamSessionList_member
-
-var StreamSessionSummary = &sStreamSessionSummary
-var StreamSessionSummary_streamId = &sStreamSessionSummary_streamId
-var StreamSessionSummary_startTime = &sStreamSessionSummary_startTime
-var StreamSessionSummary_endTime = &sStreamSessionSummary_endTime
-var StreamSessionSummary_hasErrorEvent = &sStreamSessionSummary_hasErrorEvent
-
-var _StreamStartTime = &s_StreamStartTime
-
-var _StreamState = &s_StreamState
-
-var StreamSummary = &sStreamSummary
-var StreamSummary_channelArn = &sStreamSummary_channelArn
-var StreamSummary_streamId = &sStreamSummary_streamId
-var StreamSummary_state = &sStreamSummary_state
-var StreamSummary_health = &sStreamSummary_health
-var StreamSummary_viewerCount = &sStreamSummary_viewerCount
-var StreamSummary_startTime = &sStreamSummary_startTime
-
-var StreamUnavailable = &sStreamUnavailable
-var StreamUnavailable_accessControlAllowOrigin = &sStreamUnavailable_accessControlAllowOrigin
-var StreamUnavailable_accessControlExposeHeaders = &sStreamUnavailable_accessControlExposeHeaders
-var StreamUnavailable_cacheControl = &sStreamUnavailable_cacheControl
-var StreamUnavailable_contentSecurityPolicy = &sStreamUnavailable_contentSecurityPolicy
-var StreamUnavailable_strictTransportSecurity = &sStreamUnavailable_strictTransportSecurity
-var StreamUnavailable_xContentTypeOptions = &sStreamUnavailable_xContentTypeOptions
-var StreamUnavailable_xFrameOptions = &sStreamUnavailable_xFrameOptions
-var StreamUnavailable_xAmznErrorType = &sStreamUnavailable_xAmznErrorType
-var StreamUnavailable_exceptionMessage = &sStreamUnavailable_exceptionMessage
-
-var _StreamViewerCount = &s_StreamViewerCount
-
-var _String = &s_String
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var _TagValue = &s_TagValue
-
-var _TargetIntervalSeconds = &s_TargetIntervalSeconds
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_accessControlAllowOrigin = &sThrottlingException_accessControlAllowOrigin
-var ThrottlingException_accessControlExposeHeaders = &sThrottlingException_accessControlExposeHeaders
-var ThrottlingException_cacheControl = &sThrottlingException_cacheControl
-var ThrottlingException_contentSecurityPolicy = &sThrottlingException_contentSecurityPolicy
-var ThrottlingException_strictTransportSecurity = &sThrottlingException_strictTransportSecurity
-var ThrottlingException_xContentTypeOptions = &sThrottlingException_xContentTypeOptions
-var ThrottlingException_xFrameOptions = &sThrottlingException_xFrameOptions
-var ThrottlingException_xAmznErrorType = &sThrottlingException_xAmznErrorType
-var ThrottlingException_exceptionMessage = &sThrottlingException_exceptionMessage
-
-var ThumbnailConfiguration = &sThumbnailConfiguration
-var ThumbnailConfiguration_recordingMode = &sThumbnailConfiguration_recordingMode
-var ThumbnailConfiguration_targetIntervalSeconds = &sThumbnailConfiguration_targetIntervalSeconds
-var ThumbnailConfiguration_resolution = &sThumbnailConfiguration_resolution
-var ThumbnailConfiguration_storage = &sThumbnailConfiguration_storage
-
-var ThumbnailConfigurationResolution = &sThumbnailConfigurationResolution
-var ThumbnailConfigurationResolution_SD = &sThumbnailConfigurationResolution_SD
-var ThumbnailConfigurationResolution_HD = &sThumbnailConfigurationResolution_HD
-var ThumbnailConfigurationResolution_FULL_HD = &sThumbnailConfigurationResolution_FULL_HD
-var ThumbnailConfigurationResolution_LOWEST_RESOLUTION = &sThumbnailConfigurationResolution_LOWEST_RESOLUTION
-
-var _ThumbnailConfigurationStorage = &s_ThumbnailConfigurationStorage
-
-var _ThumbnailConfigurationStorageList = &s_ThumbnailConfigurationStorageList
-var _ThumbnailConfigurationStorageList_member = &s_ThumbnailConfigurationStorageList_member
-
-var _Time = &s_Time
-
-var TranscodePreset = &sTranscodePreset
-var TranscodePreset_HigherBandwidthTranscodePreset = &sTranscodePreset_HigherBandwidthTranscodePreset
-var TranscodePreset_ConstrainedBandwidthTranscodePreset = &sTranscodePreset_ConstrainedBandwidthTranscodePreset
-
-var ValidationException = &sValidationException
-var ValidationException_accessControlAllowOrigin = &sValidationException_accessControlAllowOrigin
-var ValidationException_accessControlExposeHeaders = &sValidationException_accessControlExposeHeaders
-var ValidationException_cacheControl = &sValidationException_cacheControl
-var ValidationException_contentSecurityPolicy = &sValidationException_contentSecurityPolicy
-var ValidationException_strictTransportSecurity = &sValidationException_strictTransportSecurity
-var ValidationException_xContentTypeOptions = &sValidationException_xContentTypeOptions
-var ValidationException_xFrameOptions = &sValidationException_xFrameOptions
-var ValidationException_xAmznErrorType = &sValidationException_xAmznErrorType
-var ValidationException_exceptionMessage = &sValidationException_exceptionMessage
-
-var VideoConfiguration = &sVideoConfiguration
-var VideoConfiguration_avcProfile = &sVideoConfiguration_avcProfile
-var VideoConfiguration_avcLevel = &sVideoConfiguration_avcLevel
-var VideoConfiguration_codec = &sVideoConfiguration_codec
-var VideoConfiguration_encoder = &sVideoConfiguration_encoder
-var VideoConfiguration_targetBitrate = &sVideoConfiguration_targetBitrate
-var VideoConfiguration_targetFramerate = &sVideoConfiguration_targetFramerate
-var VideoConfiguration_videoHeight = &sVideoConfiguration_videoHeight
-var VideoConfiguration_videoWidth = &sVideoConfiguration_videoWidth
-var VideoConfiguration_level = &sVideoConfiguration_level
-var VideoConfiguration_track = &sVideoConfiguration_track
-var VideoConfiguration_profile = &sVideoConfiguration_profile
-
-var _VideoConfigurationList = &s_VideoConfigurationList
-var _VideoConfigurationList_member = &s_VideoConfigurationList_member
-
-var _ViewerId = &s_ViewerId
-
-var _ViewerSessionVersion = &s_ViewerSessionVersion
-
-var BatchGetChannelRequest = &sBatchGetChannelRequest
-var BatchGetChannelRequest_arns = &sBatchGetChannelRequest_arns
-
-var BatchGetChannelResponse = &sBatchGetChannelResponse
-var BatchGetChannelResponse_accessControlAllowOrigin = &sBatchGetChannelResponse_accessControlAllowOrigin
-var BatchGetChannelResponse_accessControlExposeHeaders = &sBatchGetChannelResponse_accessControlExposeHeaders
-var BatchGetChannelResponse_cacheControl = &sBatchGetChannelResponse_cacheControl
-var BatchGetChannelResponse_contentSecurityPolicy = &sBatchGetChannelResponse_contentSecurityPolicy
-var BatchGetChannelResponse_strictTransportSecurity = &sBatchGetChannelResponse_strictTransportSecurity
-var BatchGetChannelResponse_xContentTypeOptions = &sBatchGetChannelResponse_xContentTypeOptions
-var BatchGetChannelResponse_xFrameOptions = &sBatchGetChannelResponse_xFrameOptions
-var BatchGetChannelResponse_channels = &sBatchGetChannelResponse_channels
-var BatchGetChannelResponse_errors = &sBatchGetChannelResponse_errors
-
-var BatchGetStreamKeyRequest = &sBatchGetStreamKeyRequest
-var BatchGetStreamKeyRequest_arns = &sBatchGetStreamKeyRequest_arns
-
-var BatchGetStreamKeyResponse = &sBatchGetStreamKeyResponse
-var BatchGetStreamKeyResponse_accessControlAllowOrigin = &sBatchGetStreamKeyResponse_accessControlAllowOrigin
-var BatchGetStreamKeyResponse_accessControlExposeHeaders = &sBatchGetStreamKeyResponse_accessControlExposeHeaders
-var BatchGetStreamKeyResponse_cacheControl = &sBatchGetStreamKeyResponse_cacheControl
-var BatchGetStreamKeyResponse_contentSecurityPolicy = &sBatchGetStreamKeyResponse_contentSecurityPolicy
-var BatchGetStreamKeyResponse_strictTransportSecurity = &sBatchGetStreamKeyResponse_strictTransportSecurity
-var BatchGetStreamKeyResponse_xContentTypeOptions = &sBatchGetStreamKeyResponse_xContentTypeOptions
-var BatchGetStreamKeyResponse_xFrameOptions = &sBatchGetStreamKeyResponse_xFrameOptions
-var BatchGetStreamKeyResponse_streamKeys = &sBatchGetStreamKeyResponse_streamKeys
-var BatchGetStreamKeyResponse_errors = &sBatchGetStreamKeyResponse_errors
-
-var BatchStartViewerSessionRevocationRequest = &sBatchStartViewerSessionRevocationRequest
-var BatchStartViewerSessionRevocationRequest_viewerSessions = &sBatchStartViewerSessionRevocationRequest_viewerSessions
-
-var BatchStartViewerSessionRevocationResponse = &sBatchStartViewerSessionRevocationResponse
-var BatchStartViewerSessionRevocationResponse_accessControlAllowOrigin = &sBatchStartViewerSessionRevocationResponse_accessControlAllowOrigin
-var BatchStartViewerSessionRevocationResponse_accessControlExposeHeaders = &sBatchStartViewerSessionRevocationResponse_accessControlExposeHeaders
-var BatchStartViewerSessionRevocationResponse_cacheControl = &sBatchStartViewerSessionRevocationResponse_cacheControl
-var BatchStartViewerSessionRevocationResponse_contentSecurityPolicy = &sBatchStartViewerSessionRevocationResponse_contentSecurityPolicy
-var BatchStartViewerSessionRevocationResponse_strictTransportSecurity = &sBatchStartViewerSessionRevocationResponse_strictTransportSecurity
-var BatchStartViewerSessionRevocationResponse_xContentTypeOptions = &sBatchStartViewerSessionRevocationResponse_xContentTypeOptions
-var BatchStartViewerSessionRevocationResponse_xFrameOptions = &sBatchStartViewerSessionRevocationResponse_xFrameOptions
-var BatchStartViewerSessionRevocationResponse_errors = &sBatchStartViewerSessionRevocationResponse_errors
-
-var CreateAdConfigurationRequest = &sCreateAdConfigurationRequest
-var CreateAdConfigurationRequest_name = &sCreateAdConfigurationRequest_name
-var CreateAdConfigurationRequest_mediaTailorPlaybackConfigurations = &sCreateAdConfigurationRequest_mediaTailorPlaybackConfigurations
-var CreateAdConfigurationRequest_postRollConfiguration = &sCreateAdConfigurationRequest_postRollConfiguration
-var CreateAdConfigurationRequest_tags = &sCreateAdConfigurationRequest_tags
-
-var CreateAdConfigurationResponse = &sCreateAdConfigurationResponse
-var CreateAdConfigurationResponse_adConfiguration = &sCreateAdConfigurationResponse_adConfiguration
-
-var CreateChannelRequest = &sCreateChannelRequest
-var CreateChannelRequest_name = &sCreateChannelRequest_name
-var CreateChannelRequest_latencyMode = &sCreateChannelRequest_latencyMode
-var CreateChannelRequest_type = &sCreateChannelRequest_type
-var CreateChannelRequest_authorized = &sCreateChannelRequest_authorized
-var CreateChannelRequest_recordingConfigurationArn = &sCreateChannelRequest_recordingConfigurationArn
-var CreateChannelRequest_tags = &sCreateChannelRequest_tags
-var CreateChannelRequest_insecureIngest = &sCreateChannelRequest_insecureIngest
-var CreateChannelRequest_preset = &sCreateChannelRequest_preset
-var CreateChannelRequest_playbackRestrictionPolicyArn = &sCreateChannelRequest_playbackRestrictionPolicyArn
-var CreateChannelRequest_multitrackInputConfiguration = &sCreateChannelRequest_multitrackInputConfiguration
-var CreateChannelRequest_containerFormat = &sCreateChannelRequest_containerFormat
-var CreateChannelRequest_adConfigurationArn = &sCreateChannelRequest_adConfigurationArn
-var CreateChannelRequest_failoverSlateConfigurationArn = &sCreateChannelRequest_failoverSlateConfigurationArn
-
-var CreateChannelResponse = &sCreateChannelResponse
-var CreateChannelResponse_channel = &sCreateChannelResponse_channel
-var CreateChannelResponse_streamKey = &sCreateChannelResponse_streamKey
-
-var CreateFailoverSlateConfigurationRequest = &sCreateFailoverSlateConfigurationRequest
-var CreateFailoverSlateConfigurationRequest_name = &sCreateFailoverSlateConfigurationRequest_name
-var CreateFailoverSlateConfigurationRequest_activationThresholdSeconds = &sCreateFailoverSlateConfigurationRequest_activationThresholdSeconds
-var CreateFailoverSlateConfigurationRequest_minSlateDisplaySeconds = &sCreateFailoverSlateConfigurationRequest_minSlateDisplaySeconds
-var CreateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds = &sCreateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds
-var CreateFailoverSlateConfigurationRequest_tags = &sCreateFailoverSlateConfigurationRequest_tags
-
-var CreateFailoverSlateConfigurationResponse = &sCreateFailoverSlateConfigurationResponse
-var CreateFailoverSlateConfigurationResponse_failoverSlateConfiguration = &sCreateFailoverSlateConfigurationResponse_failoverSlateConfiguration
-
-var CreatePlaybackRestrictionPolicyRequest = &sCreatePlaybackRestrictionPolicyRequest
-var CreatePlaybackRestrictionPolicyRequest_allowedCountries = &sCreatePlaybackRestrictionPolicyRequest_allowedCountries
-var CreatePlaybackRestrictionPolicyRequest_allowedOrigins = &sCreatePlaybackRestrictionPolicyRequest_allowedOrigins
-var CreatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement = &sCreatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement
-var CreatePlaybackRestrictionPolicyRequest_name = &sCreatePlaybackRestrictionPolicyRequest_name
-var CreatePlaybackRestrictionPolicyRequest_tags = &sCreatePlaybackRestrictionPolicyRequest_tags
-
-var CreatePlaybackRestrictionPolicyResponse = &sCreatePlaybackRestrictionPolicyResponse
-var CreatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy = &sCreatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy
-
-var CreateRecordingConfigurationRequest = &sCreateRecordingConfigurationRequest
-var CreateRecordingConfigurationRequest_name = &sCreateRecordingConfigurationRequest_name
-var CreateRecordingConfigurationRequest_destinationConfiguration = &sCreateRecordingConfigurationRequest_destinationConfiguration
-var CreateRecordingConfigurationRequest_tags = &sCreateRecordingConfigurationRequest_tags
-var CreateRecordingConfigurationRequest_thumbnailConfiguration = &sCreateRecordingConfigurationRequest_thumbnailConfiguration
-var CreateRecordingConfigurationRequest_recordingReconnectWindowSeconds = &sCreateRecordingConfigurationRequest_recordingReconnectWindowSeconds
-var CreateRecordingConfigurationRequest_renditionConfiguration = &sCreateRecordingConfigurationRequest_renditionConfiguration
-
-var CreateRecordingConfigurationResponse = &sCreateRecordingConfigurationResponse
-var CreateRecordingConfigurationResponse_recordingConfiguration = &sCreateRecordingConfigurationResponse_recordingConfiguration
-
-var CreateStreamKeyRequest = &sCreateStreamKeyRequest
-var CreateStreamKeyRequest_channelArn = &sCreateStreamKeyRequest_channelArn
-var CreateStreamKeyRequest_tags = &sCreateStreamKeyRequest_tags
-
-var CreateStreamKeyResponse = &sCreateStreamKeyResponse
-var CreateStreamKeyResponse_streamKey = &sCreateStreamKeyResponse_streamKey
-
-var DeleteAdConfigurationRequest = &sDeleteAdConfigurationRequest
-var DeleteAdConfigurationRequest_arn = &sDeleteAdConfigurationRequest_arn
-
-var DeleteChannelRequest = &sDeleteChannelRequest
-var DeleteChannelRequest_arn = &sDeleteChannelRequest_arn
-
-var DeleteFailoverSlateConfigurationRequest = &sDeleteFailoverSlateConfigurationRequest
-var DeleteFailoverSlateConfigurationRequest_arn = &sDeleteFailoverSlateConfigurationRequest_arn
-
-var DeletePlaybackKeyPairRequest = &sDeletePlaybackKeyPairRequest
-var DeletePlaybackKeyPairRequest_arn = &sDeletePlaybackKeyPairRequest_arn
-
-var DeletePlaybackKeyPairResponse = &sDeletePlaybackKeyPairResponse
-
-var DeletePlaybackRestrictionPolicyRequest = &sDeletePlaybackRestrictionPolicyRequest
-var DeletePlaybackRestrictionPolicyRequest_arn = &sDeletePlaybackRestrictionPolicyRequest_arn
-
-var DeleteRecordingConfigurationRequest = &sDeleteRecordingConfigurationRequest
-var DeleteRecordingConfigurationRequest_arn = &sDeleteRecordingConfigurationRequest_arn
-
-var DeleteStreamKeyRequest = &sDeleteStreamKeyRequest
-var DeleteStreamKeyRequest_arn = &sDeleteStreamKeyRequest_arn
-
-var GetAdConfigurationRequest = &sGetAdConfigurationRequest
-var GetAdConfigurationRequest_arn = &sGetAdConfigurationRequest_arn
-
-var GetAdConfigurationResponse = &sGetAdConfigurationResponse
-var GetAdConfigurationResponse_adConfiguration = &sGetAdConfigurationResponse_adConfiguration
-
-var GetChannelRequest = &sGetChannelRequest
-var GetChannelRequest_arn = &sGetChannelRequest_arn
-
-var GetChannelResponse = &sGetChannelResponse
-var GetChannelResponse_channel = &sGetChannelResponse_channel
-
-var GetFailoverSlateConfigurationRequest = &sGetFailoverSlateConfigurationRequest
-var GetFailoverSlateConfigurationRequest_arn = &sGetFailoverSlateConfigurationRequest_arn
-
-var GetFailoverSlateConfigurationResponse = &sGetFailoverSlateConfigurationResponse
-var GetFailoverSlateConfigurationResponse_failoverSlateConfiguration = &sGetFailoverSlateConfigurationResponse_failoverSlateConfiguration
-
-var GetPlaybackKeyPairRequest = &sGetPlaybackKeyPairRequest
-var GetPlaybackKeyPairRequest_arn = &sGetPlaybackKeyPairRequest_arn
-
-var GetPlaybackKeyPairResponse = &sGetPlaybackKeyPairResponse
-var GetPlaybackKeyPairResponse_keyPair = &sGetPlaybackKeyPairResponse_keyPair
-
-var GetPlaybackRestrictionPolicyRequest = &sGetPlaybackRestrictionPolicyRequest
-var GetPlaybackRestrictionPolicyRequest_arn = &sGetPlaybackRestrictionPolicyRequest_arn
-
-var GetPlaybackRestrictionPolicyResponse = &sGetPlaybackRestrictionPolicyResponse
-var GetPlaybackRestrictionPolicyResponse_playbackRestrictionPolicy = &sGetPlaybackRestrictionPolicyResponse_playbackRestrictionPolicy
-
-var GetRecordingConfigurationRequest = &sGetRecordingConfigurationRequest
-var GetRecordingConfigurationRequest_arn = &sGetRecordingConfigurationRequest_arn
-
-var GetRecordingConfigurationResponse = &sGetRecordingConfigurationResponse
-var GetRecordingConfigurationResponse_recordingConfiguration = &sGetRecordingConfigurationResponse_recordingConfiguration
-
-var GetStreamRequest = &sGetStreamRequest
-var GetStreamRequest_channelArn = &sGetStreamRequest_channelArn
-
-var GetStreamKeyRequest = &sGetStreamKeyRequest
-var GetStreamKeyRequest_arn = &sGetStreamKeyRequest_arn
-
-var GetStreamKeyResponse = &sGetStreamKeyResponse
-var GetStreamKeyResponse_streamKey = &sGetStreamKeyResponse_streamKey
-
-var GetStreamResponse = &sGetStreamResponse
-var GetStreamResponse_stream = &sGetStreamResponse_stream
-
-var GetStreamSessionRequest = &sGetStreamSessionRequest
-var GetStreamSessionRequest_channelArn = &sGetStreamSessionRequest_channelArn
-var GetStreamSessionRequest_streamId = &sGetStreamSessionRequest_streamId
-
-var GetStreamSessionResponse = &sGetStreamSessionResponse
-var GetStreamSessionResponse_streamSession = &sGetStreamSessionResponse_streamSession
-
-var ImportPlaybackKeyPairRequest = &sImportPlaybackKeyPairRequest
-var ImportPlaybackKeyPairRequest_publicKeyMaterial = &sImportPlaybackKeyPairRequest_publicKeyMaterial
-var ImportPlaybackKeyPairRequest_name = &sImportPlaybackKeyPairRequest_name
-var ImportPlaybackKeyPairRequest_tags = &sImportPlaybackKeyPairRequest_tags
-
-var ImportPlaybackKeyPairResponse = &sImportPlaybackKeyPairResponse
-var ImportPlaybackKeyPairResponse_keyPair = &sImportPlaybackKeyPairResponse_keyPair
-
-var InsertAdBreakRequest = &sInsertAdBreakRequest
-var InsertAdBreakRequest_channelArn = &sInsertAdBreakRequest_channelArn
-var InsertAdBreakRequest_durationSeconds = &sInsertAdBreakRequest_durationSeconds
-var InsertAdBreakRequest_adBreakId = &sInsertAdBreakRequest_adBreakId
-var InsertAdBreakRequest_targetStartAt = &sInsertAdBreakRequest_targetStartAt
-
-var InsertAdBreakResponse = &sInsertAdBreakResponse
-var InsertAdBreakResponse_adBreakId = &sInsertAdBreakResponse_adBreakId
-var InsertAdBreakResponse_targetStartAt = &sInsertAdBreakResponse_targetStartAt
-
-var ListAdConfigurationsRequest = &sListAdConfigurationsRequest
-var ListAdConfigurationsRequest_nextToken = &sListAdConfigurationsRequest_nextToken
-var ListAdConfigurationsRequest_maxResults = &sListAdConfigurationsRequest_maxResults
-
-var ListAdConfigurationsResponse = &sListAdConfigurationsResponse
-var ListAdConfigurationsResponse_adConfigurations = &sListAdConfigurationsResponse_adConfigurations
-var ListAdConfigurationsResponse_nextToken = &sListAdConfigurationsResponse_nextToken
-
-var ListChannelsRequest = &sListChannelsRequest
-var ListChannelsRequest_filterByName = &sListChannelsRequest_filterByName
-var ListChannelsRequest_filterByRecordingConfigurationArn = &sListChannelsRequest_filterByRecordingConfigurationArn
-var ListChannelsRequest_filterByPlaybackRestrictionPolicyArn = &sListChannelsRequest_filterByPlaybackRestrictionPolicyArn
-var ListChannelsRequest_filterByAdConfigurationArn = &sListChannelsRequest_filterByAdConfigurationArn
-var ListChannelsRequest_filterByFailoverSlateConfigurationArn = &sListChannelsRequest_filterByFailoverSlateConfigurationArn
-var ListChannelsRequest_nextToken = &sListChannelsRequest_nextToken
-var ListChannelsRequest_maxResults = &sListChannelsRequest_maxResults
-
-var ListChannelsResponse = &sListChannelsResponse
-var ListChannelsResponse_channels = &sListChannelsResponse_channels
-var ListChannelsResponse_nextToken = &sListChannelsResponse_nextToken
-
-var ListFailoverSlateConfigurationsRequest = &sListFailoverSlateConfigurationsRequest
-var ListFailoverSlateConfigurationsRequest_nextToken = &sListFailoverSlateConfigurationsRequest_nextToken
-var ListFailoverSlateConfigurationsRequest_maxResults = &sListFailoverSlateConfigurationsRequest_maxResults
-
-var ListFailoverSlateConfigurationsResponse = &sListFailoverSlateConfigurationsResponse
-var ListFailoverSlateConfigurationsResponse_failoverSlateConfigurations = &sListFailoverSlateConfigurationsResponse_failoverSlateConfigurations
-var ListFailoverSlateConfigurationsResponse_nextToken = &sListFailoverSlateConfigurationsResponse_nextToken
-
-var ListPlaybackKeyPairsRequest = &sListPlaybackKeyPairsRequest
-var ListPlaybackKeyPairsRequest_nextToken = &sListPlaybackKeyPairsRequest_nextToken
-var ListPlaybackKeyPairsRequest_maxResults = &sListPlaybackKeyPairsRequest_maxResults
-
-var ListPlaybackKeyPairsResponse = &sListPlaybackKeyPairsResponse
-var ListPlaybackKeyPairsResponse_keyPairs = &sListPlaybackKeyPairsResponse_keyPairs
-var ListPlaybackKeyPairsResponse_nextToken = &sListPlaybackKeyPairsResponse_nextToken
-
-var ListPlaybackRestrictionPoliciesRequest = &sListPlaybackRestrictionPoliciesRequest
-var ListPlaybackRestrictionPoliciesRequest_nextToken = &sListPlaybackRestrictionPoliciesRequest_nextToken
-var ListPlaybackRestrictionPoliciesRequest_maxResults = &sListPlaybackRestrictionPoliciesRequest_maxResults
-
-var ListPlaybackRestrictionPoliciesResponse = &sListPlaybackRestrictionPoliciesResponse
-var ListPlaybackRestrictionPoliciesResponse_playbackRestrictionPolicies = &sListPlaybackRestrictionPoliciesResponse_playbackRestrictionPolicies
-var ListPlaybackRestrictionPoliciesResponse_nextToken = &sListPlaybackRestrictionPoliciesResponse_nextToken
-
-var ListRecordingConfigurationsRequest = &sListRecordingConfigurationsRequest
-var ListRecordingConfigurationsRequest_nextToken = &sListRecordingConfigurationsRequest_nextToken
-var ListRecordingConfigurationsRequest_maxResults = &sListRecordingConfigurationsRequest_maxResults
-
-var ListRecordingConfigurationsResponse = &sListRecordingConfigurationsResponse
-var ListRecordingConfigurationsResponse_recordingConfigurations = &sListRecordingConfigurationsResponse_recordingConfigurations
-var ListRecordingConfigurationsResponse_nextToken = &sListRecordingConfigurationsResponse_nextToken
-
-var ListStreamKeysRequest = &sListStreamKeysRequest
-var ListStreamKeysRequest_channelArn = &sListStreamKeysRequest_channelArn
-var ListStreamKeysRequest_nextToken = &sListStreamKeysRequest_nextToken
-var ListStreamKeysRequest_maxResults = &sListStreamKeysRequest_maxResults
-
-var ListStreamKeysResponse = &sListStreamKeysResponse
-var ListStreamKeysResponse_streamKeys = &sListStreamKeysResponse_streamKeys
-var ListStreamKeysResponse_nextToken = &sListStreamKeysResponse_nextToken
-
-var ListStreamSessionsRequest = &sListStreamSessionsRequest
-var ListStreamSessionsRequest_channelArn = &sListStreamSessionsRequest_channelArn
-var ListStreamSessionsRequest_nextToken = &sListStreamSessionsRequest_nextToken
-var ListStreamSessionsRequest_maxResults = &sListStreamSessionsRequest_maxResults
-
-var ListStreamSessionsResponse = &sListStreamSessionsResponse
-var ListStreamSessionsResponse_streamSessions = &sListStreamSessionsResponse_streamSessions
-var ListStreamSessionsResponse_nextToken = &sListStreamSessionsResponse_nextToken
-
-var ListStreamsRequest = &sListStreamsRequest
-var ListStreamsRequest_filterBy = &sListStreamsRequest_filterBy
-var ListStreamsRequest_nextToken = &sListStreamsRequest_nextToken
-var ListStreamsRequest_maxResults = &sListStreamsRequest_maxResults
-
-var ListStreamsResponse = &sListStreamsResponse
-var ListStreamsResponse_streams = &sListStreamsResponse_streams
-var ListStreamsResponse_nextToken = &sListStreamsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var PutMetadataRequest = &sPutMetadataRequest
-var PutMetadataRequest_channelArn = &sPutMetadataRequest_channelArn
-var PutMetadataRequest_metadata = &sPutMetadataRequest_metadata
-
-var StartViewerSessionRevocationRequest = &sStartViewerSessionRevocationRequest
-var StartViewerSessionRevocationRequest_channelArn = &sStartViewerSessionRevocationRequest_channelArn
-var StartViewerSessionRevocationRequest_viewerId = &sStartViewerSessionRevocationRequest_viewerId
-var StartViewerSessionRevocationRequest_viewerSessionVersionsLessThanOrEqualTo = &sStartViewerSessionRevocationRequest_viewerSessionVersionsLessThanOrEqualTo
-
-var StartViewerSessionRevocationResponse = &sStartViewerSessionRevocationResponse
-
-var StopStreamRequest = &sStopStreamRequest
-var StopStreamRequest_channelArn = &sStopStreamRequest_channelArn
-
-var StopStreamResponse = &sStopStreamResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateAdConfigurationRequest = &sUpdateAdConfigurationRequest
-var UpdateAdConfigurationRequest_arn = &sUpdateAdConfigurationRequest_arn
-var UpdateAdConfigurationRequest_name = &sUpdateAdConfigurationRequest_name
-var UpdateAdConfigurationRequest_mediaTailorPlaybackConfigurations = &sUpdateAdConfigurationRequest_mediaTailorPlaybackConfigurations
-var UpdateAdConfigurationRequest_postRollConfiguration = &sUpdateAdConfigurationRequest_postRollConfiguration
-
-var UpdateAdConfigurationResponse = &sUpdateAdConfigurationResponse
-var UpdateAdConfigurationResponse_adConfiguration = &sUpdateAdConfigurationResponse_adConfiguration
-
-var UpdateChannelRequest = &sUpdateChannelRequest
-var UpdateChannelRequest_arn = &sUpdateChannelRequest_arn
-var UpdateChannelRequest_name = &sUpdateChannelRequest_name
-var UpdateChannelRequest_latencyMode = &sUpdateChannelRequest_latencyMode
-var UpdateChannelRequest_type = &sUpdateChannelRequest_type
-var UpdateChannelRequest_authorized = &sUpdateChannelRequest_authorized
-var UpdateChannelRequest_recordingConfigurationArn = &sUpdateChannelRequest_recordingConfigurationArn
-var UpdateChannelRequest_insecureIngest = &sUpdateChannelRequest_insecureIngest
-var UpdateChannelRequest_preset = &sUpdateChannelRequest_preset
-var UpdateChannelRequest_playbackRestrictionPolicyArn = &sUpdateChannelRequest_playbackRestrictionPolicyArn
-var UpdateChannelRequest_multitrackInputConfiguration = &sUpdateChannelRequest_multitrackInputConfiguration
-var UpdateChannelRequest_containerFormat = &sUpdateChannelRequest_containerFormat
-var UpdateChannelRequest_adConfigurationArn = &sUpdateChannelRequest_adConfigurationArn
-var UpdateChannelRequest_failoverSlateConfigurationArn = &sUpdateChannelRequest_failoverSlateConfigurationArn
-
-var UpdateChannelResponse = &sUpdateChannelResponse
-var UpdateChannelResponse_channel = &sUpdateChannelResponse_channel
-
-var UpdateFailoverSlateConfigurationRequest = &sUpdateFailoverSlateConfigurationRequest
-var UpdateFailoverSlateConfigurationRequest_arn = &sUpdateFailoverSlateConfigurationRequest_arn
-var UpdateFailoverSlateConfigurationRequest_name = &sUpdateFailoverSlateConfigurationRequest_name
-var UpdateFailoverSlateConfigurationRequest_activationThresholdSeconds = &sUpdateFailoverSlateConfigurationRequest_activationThresholdSeconds
-var UpdateFailoverSlateConfigurationRequest_minSlateDisplaySeconds = &sUpdateFailoverSlateConfigurationRequest_minSlateDisplaySeconds
-var UpdateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds = &sUpdateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds
-
-var UpdateFailoverSlateConfigurationResponse = &sUpdateFailoverSlateConfigurationResponse
-var UpdateFailoverSlateConfigurationResponse_failoverSlateConfiguration = &sUpdateFailoverSlateConfigurationResponse_failoverSlateConfiguration
-
-var UpdatePlaybackRestrictionPolicyRequest = &sUpdatePlaybackRestrictionPolicyRequest
-var UpdatePlaybackRestrictionPolicyRequest_arn = &sUpdatePlaybackRestrictionPolicyRequest_arn
-var UpdatePlaybackRestrictionPolicyRequest_allowedCountries = &sUpdatePlaybackRestrictionPolicyRequest_allowedCountries
-var UpdatePlaybackRestrictionPolicyRequest_allowedOrigins = &sUpdatePlaybackRestrictionPolicyRequest_allowedOrigins
-var UpdatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement = &sUpdatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement
-var UpdatePlaybackRestrictionPolicyRequest_name = &sUpdatePlaybackRestrictionPolicyRequest_name
-
-var UpdatePlaybackRestrictionPolicyResponse = &sUpdatePlaybackRestrictionPolicyResponse
-var UpdatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy = &sUpdatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy
-
-var AmazonInteractiveVideoService = &smithy.ServiceSchema{Schema: &s_AmazonInteractiveVideoService, Version: "2020-07-14"}
+var s3MRK = s(&i3MRK, nil, &t1, kO, &e3MRK)
+var skx9z = s(&ikx9z, nil, &t2, kO, &ekx9z)
+var s5cjK = s(&i5cjK, nil, &t3, kO, &e5cjK)
+var stJte = s(&itJte, nil, &t4, kO, &etJte)
+var sl2tk = s(&il2tk, nil, &t5, kO, &el2tk)
+var sfw2Q = s(&ifw2Q, nil, &t6, kO, &efw2Q)
+var sMHnc = s(&iMHnc, nil, &t7, kO, &eMHnc)
+var sL036 = s(&iL036, nil, &t8, kO, &eL036)
+var sZrHQ = s(&iZrHQ, nil, &t9, kO, &eZrHQ)
+var sP8qh = s(&iP8qh, nil, &t10, kO, &eP8qh)
+var sNjYG = s(&iNjYG, nil, &t11, kO, &eNjYG)
+var skz2E = s(&ikz2E, nil, &t12, kO, &ekz2E)
+var sH6Pw = s(&iH6Pw, nil, &t13, kO, &eH6Pw)
+var sjix2 = s(&ijix2, nil, &t14, kO, &ejix2)
+var sLnMp = s(&iLnMp, nil, &t15, kO, &eLnMp)
+var sSFI4 = s(&iSFI4, nil, &t16, kO, &eSFI4)
+var sIorI = s(&iIorI, nil, &t17, kO, &eIorI)
+var s9TDX = s(&i9TDX, nil, &t18, kO, &e9TDX)
+var si3fk = s(&ii3fk, nil, &t19, kO, &ei3fk)
+var sxiUl = s(&ixiUl, nil, &t20, kO, &exiUl)
+var s98P3 = s(&i98P3, nil, &t21, kO, &e98P3)
+var sw1XL = s(&iw1XL, nil, &t22, kO, &ew1XL)
+var s2nRY = s(&i2nRY, nil, &t23, kO, &e2nRY)
+var sZEER = s(&iZEER, nil, &t24, kO, &eZEER)
+var sGr6D = s(&iGr6D, nil, &t25, kO, &eGr6D)
+var sGEuo = s(&iGEuo, nil, &t26, kO, &eGEuo)
+var sEx3S = s(&iEx3S, nil, &t27, kO, &eEx3S)
+var sYas0 = s(&iYas0, nil, &t28, kO, &eYas0)
+var s6PzG = s(&i6PzG, nil, &t29, kO, &e6PzG)
+var s8x1D = s(&i8x1D, nil, &t30, kO, &e8x1D)
+var scC1M = s(&icC1M, nil, &t31, kO, &ecC1M)
+var sgO8F = s(&igO8F, nil, &t32, kO, &egO8F)
+var s5RZF = s(&i5RZF, nil, &t33, kO, &e5RZF)
+var soWN4 = s(&ioWN4, nil, &t34, kO, &eoWN4)
+var sgfaK = s(&igfaK, nil, &t35, kO, &egfaK)
+var s5xRe = s(&i5xRe, nil, &t36, kO, &e5xRe)
+var sM9Sf = s(&iM9Sf, nil, &t37, kO, &eM9Sf)
+var sjJsA = s(&ijJsA, nil, &t38, kO, &ejJsA)
+var sl9UC = s(&il9UC, nil, &t39, kO, &el9UC)
+var sg04E = s(&ig04E, nil, &t40, kO, &eg04E)
+var sTF9d = s(&iTF9d, nil, &t41, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t42, kO, &edZFM)
+var sczex = s(&iczex, nil, &t43, kO, &eczex)
+var sY72D = s(&iY72D, nil, &t44, kO, &eY72D)
+var ssXfN = s(&isXfN, nil, &t45, kO, &esXfN)
+var sFgWh = s(&iFgWh, nil, &t46, kO, &eFgWh)
+var srEvC = s(&irEvC, nil, nil, kV, &erEvC)
+var srhKV = s(&irhKV, &mrhKV, &t47, kT, &erhKV)
+var sImiq = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &eImiq)
+var sr1Om = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &er1Om)
+var s7eCi = f("cacheControl", &iLdlk, nil, &t50, ks, &e7eCi)
+var sBfAQ = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &eBfAQ)
+var s3pci = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &e3pci)
+var sZSWT = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &eZSWT)
+var sbVHl = f("xFrameOptions", &iLdlk, nil, &t54, ks, &ebVHl)
+var si8b6 = f("xAmznErrorType", &iLdlk, nil, &t55, ks, &ei8b6)
+var sWb3J = f("exceptionMessage", &ilIeI, nil, nil, ks, &eWb3J)
+var see2R = s(&iee2R, nil, nil, ks, &eee2R)
+var sgwTR = s(&igwTR, &mgwTR, nil, kT, &egwTR)
+var sa4WF = f("arn", &iXN9y, nil, nil, ks, &ea4WF)
+var s1Z6T = f("name", &irLCb, nil, nil, ks, &e1Z6T)
+var sYKae = f("mediaTailorPlaybackConfigurations", &iwVLH, &mwVLH, nil, kL, &eYKae)
+var sLsRN = f("postRollConfiguration", &iry6Q, &mry6Q, nil, kT, &eLsRN)
+var sx0r0 = f("tags", &ioKcR, &moKcR, nil, kM, &ex0r0)
+var sXN9y = s(&iXN9y, nil, nil, ks, &eXN9y)
+var sr356 = s(&ir356, &mr356, nil, kL, &er356)
+var szb7W = f("member", &i3qOp, &m3qOp, nil, kT, &ezb7W)
+var srLCb = s(&irLCb, nil, nil, ks, &erLCb)
+var s3qOp = s(&i3qOp, &m3qOp, nil, kT, &e3qOp)
+var sKheM = f("arn", &iXN9y, nil, nil, ks, &eKheM)
+var sAWXM = f("name", &irLCb, nil, nil, ks, &eAWXM)
+var s6Vbc = f("mediaTailorPlaybackConfigurations", &iwVLH, &mwVLH, nil, kL, &e6Vbc)
+var sSRHz = f("postRollConfiguration", &iry6Q, &mry6Q, nil, kT, &eSRHz)
+var sW13C = f("tags", &ioKcR, &moKcR, nil, kM, &eW13C)
+var s02a1 = s(&i02a1, nil, nil, ki, &e02a1)
+var sk7mX = s(&ik7mX, &mk7mX, nil, kT, &ek7mX)
+var sENTU = f("codec", &iLdlk, nil, nil, ks, &eENTU)
+var sODVz = f("targetBitrate", &iaffA, nil, nil, kl, &eODVz)
+var sEtpL = f("sampleRate", &iaffA, nil, nil, kl, &eEtpL)
+var sc5gx = f("channels", &iaffA, nil, nil, kl, &ec5gx)
+var su5Z0 = f("track", &iLdlk, nil, nil, ks, &eu5Z0)
+var sEGlN = s(&iEGlN, &mEGlN, nil, kL, &eEGlN)
+var svfub = f("member", &ik7mX, &mk7mX, nil, kT, &evfub)
+var sQjWr = s(&iQjWr, &mQjWr, nil, kT, &eQjWr)
+var sRYkS = f("arn", &iL3Ec, nil, nil, ks, &eRYkS)
+var sE5ko = f("code", &ibJCX, nil, nil, ks, &eE5ko)
+var sqDbb = f("message", &ilIeI, nil, nil, ks, &eqDbb)
+var s8QRD = s(&i8QRD, &m8QRD, nil, kL, &e8QRD)
+var sbDCy = f("member", &iQjWr, &mQjWr, nil, kT, &ebDCy)
+var snmHG = s(&inmHG, &mnmHG, nil, kT, &enmHG)
+var sIdrh = f("channelArn", &ijmCI, nil, nil, ks, &eIdrh)
+var sZZsd = f("viewerId", &iZnRs, nil, nil, ks, &eZZsd)
+var sOak0 = f("code", &ibJCX, nil, nil, ks, &eOak0)
+var smqLu = f("message", &ilIeI, nil, nil, ks, &emqLu)
+var sF58Y = s(&iF58Y, &mF58Y, nil, kL, &eF58Y)
+var sY7EG = f("member", &inmHG, &mnmHG, nil, kT, &eY7EG)
+var sMfsc = s(&iMfsc, &mMfsc, nil, kT, &eMfsc)
+var ssPKq = f("channelArn", &ijmCI, nil, nil, ks, &esPKq)
+var s6he9 = f("viewerId", &iZnRs, nil, nil, ks, &e6he9)
+var sndv7 = f("viewerSessionVersionsLessThanOrEqualTo", &iLonn, nil, nil, ki, &endv7)
+var sTuGx = s(&iTuGx, &mTuGx, nil, kL, &eTuGx)
+var s5RaH = f("member", &iMfsc, &mMfsc, nil, kT, &e5RaH)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var smc8J = s(&imc8J, &mmc8J, nil, kT, &emc8J)
+var sWaV2 = f("arn", &ijmCI, nil, nil, ks, &eWaV2)
+var sQCQE = f("name", &iOosH, nil, nil, ks, &eQCQE)
+var su9ii = f("latencyMode", &ijJph, nil, nil, ks, &eu9ii)
+var sJEL8 = f("type", &iQCGo, &mQCGo, nil, ke, &eJEL8)
+var ss93d = f("recordingConfigurationArn", &iUbrp, nil, nil, ks, &es93d)
+var swM0i = f("ingestEndpoint", &iQekf, nil, nil, ks, &ewM0i)
+var stjMh = f("playbackUrl", &ic8rt, nil, nil, ks, &etjMh)
+var smjc8 = f("authorized", &iqRcS, nil, nil, kz, &emjc8)
+var sv2KN = f("tags", &ioKcR, &moKcR, nil, kM, &ev2KN)
+var s8nuf = f("insecureIngest", &igM92, nil, nil, kz, &e8nuf)
+var sSej1 = f("preset", &icE1m, &mcE1m, nil, ke, &eSej1)
+var sOHkJ = f("srt", &iZZtd, &mZZtd, nil, kT, &eOHkJ)
+var sXrKw = f("playbackRestrictionPolicyArn", &ib59S, nil, nil, ks, &eXrKw)
+var sYQqO = f("multitrackInputConfiguration", &ilqgq, &mlqgq, nil, kT, &eYQqO)
+var spirR = f("containerFormat", &iUbxI, nil, nil, ks, &epirR)
+var sJqV9 = f("adConfigurationArn", &iw7g9, nil, nil, ks, &eJqV9)
+var snY8C = f("failoverSlateConfigurationArn", &i5VmW, nil, nil, ks, &enY8C)
+var sw7g9 = s(&iw7g9, nil, nil, ks, &ew7g9)
+var sjmCI = s(&ijmCI, nil, nil, ks, &ejmCI)
+var sEC3E = s(&iEC3E, &mEC3E, nil, kL, &eEC3E)
+var sdvDa = f("member", &ijmCI, nil, nil, ks, &edvDa)
+var s5VmW = s(&i5VmW, nil, nil, ks, &e5VmW)
+var sjJph = s(&ijJph, nil, nil, ks, &ejJph)
+var sX02K = s(&iX02K, &mX02K, nil, kL, &eX02K)
+var sZZez = f("member", &izm9q, &mzm9q, nil, kT, &eZZez)
+var sOosH = s(&iOosH, nil, nil, ks, &eOosH)
+var sdTdj = s(&idTdj, &mdTdj, &t56, kT, &edTdj)
+var s50Is = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &e50Is)
+var s3VWy = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &e3VWy)
+var s8v8G = f("cacheControl", &iLdlk, nil, &t50, ks, &e8v8G)
+var s2MNk = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &e2MNk)
+var sWlEj = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &eWlEj)
+var se2uf = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &ee2uf)
+var sMvht = f("xFrameOptions", &iLdlk, nil, &t54, ks, &eMvht)
+var sn1kV = f("xAmznErrorType", &iLdlk, nil, &t55, ks, &en1kV)
+var sptlx = f("exceptionMessage", &ilIeI, nil, nil, ks, &eptlx)
+var sb59S = s(&ib59S, nil, nil, ks, &eb59S)
+var sUbrp = s(&iUbrp, nil, nil, ks, &eUbrp)
+var sR0QY = s(&iR0QY, &mR0QY, nil, kL, &eR0QY)
+var sBnMm = f("member", &imc8J, &mmc8J, nil, kT, &eBnMm)
+var szm9q = s(&izm9q, &mzm9q, nil, kT, &ezm9q)
+var sJfA4 = f("arn", &ijmCI, nil, nil, ks, &eJfA4)
+var s4NQK = f("name", &iOosH, nil, nil, ks, &e4NQK)
+var sUBdN = f("latencyMode", &ijJph, nil, nil, ks, &eUBdN)
+var s0QpT = f("authorized", &iqRcS, nil, nil, kz, &e0QpT)
+var sOoBt = f("recordingConfigurationArn", &iUbrp, nil, nil, ks, &eOoBt)
+var sU3hn = f("tags", &ioKcR, &moKcR, nil, kM, &eU3hn)
+var s4RJC = f("insecureIngest", &igM92, nil, nil, kz, &e4RJC)
+var sPwVM = f("type", &iQCGo, &mQCGo, nil, ke, &ePwVM)
+var snsv1 = f("preset", &icE1m, &mcE1m, nil, ke, &ensv1)
+var sgx3V = f("playbackRestrictionPolicyArn", &ib59S, nil, nil, ks, &egx3V)
+var sea8O = f("adConfigurationArn", &iw7g9, nil, nil, ks, &eea8O)
+var sXZV5 = f("failoverSlateConfigurationArn", &i5VmW, nil, nil, ks, &eXZV5)
+var sQCGo = s(&iQCGo, &mQCGo, nil, ke, &eQCGo)
+var syTP1 = f("BasicChannelType", &pUnit, nil, nil, kT, &eyTP1)
+var sTmi7 = f("StandardChannelType", &pUnit, nil, nil, kT, &eTmi7)
+var s64hh = f("AdvancedSDChannelType", &pUnit, nil, nil, kT, &e64hh)
+var ss0ge = f("AdvancedHDChannelType", &pUnit, nil, nil, kT, &es0ge)
+var srXRE = s(&irXRE, &mrXRE, &t57, kT, &erXRE)
+var ssaTu = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &esaTu)
+var sYaAy = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &eYaAy)
+var srRCY = f("cacheControl", &iLdlk, nil, &t50, ks, &erRCY)
+var sM8Zv = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &eM8Zv)
+var sX0py = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &eX0py)
+var sKGU6 = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &eKGU6)
+var sH7Sq = f("xFrameOptions", &iLdlk, nil, &t54, ks, &eH7Sq)
+var sxTXM = f("xAmznErrorType", &iLdlk, nil, &t55, ks, &exTXM)
+var sYMsC = f("exceptionMessage", &ilIeI, nil, nil, ks, &eYMsC)
+var sUbxI = s(&iUbxI, nil, nil, ks, &eUbxI)
+var sbQK4 = s(&ibQK4, &mbQK4, nil, kT, &ebQK4)
+var sIQ4e = f("s3", &ixPup, &mxPup, nil, kT, &eIQ4e)
+var sbJCX = s(&ibJCX, nil, nil, ks, &ebJCX)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var sQ3PR = s(&iQ3PR, nil, nil, ki, &eQ3PR)
+var s7UBt = s(&i7UBt, &m7UBt, nil, kT, &e7UBt)
+var sskMf = f("arn", &ix7W9, nil, nil, ks, &eskMf)
+var sRC7u = f("name", &icxuF, nil, nil, ks, &eRC7u)
+var slezn = f("activationThresholdSeconds", &iQ3PR, nil, nil, ki, &elezn)
+var sdGvk = f("minSlateDisplaySeconds", &ieLHZ, nil, nil, ki, &edGvk)
+var sVZCE = f("maxSlateDisplaySeconds", &itYaN, nil, nil, ki, &eVZCE)
+var smdeb = f("state", &iiAjy, nil, nil, ks, &emdeb)
+var spYRk = f("tags", &ioKcR, &moKcR, nil, kM, &epYRk)
+var sx7W9 = s(&ix7W9, nil, nil, ks, &ex7W9)
+var sSur3 = s(&iSur3, &mSur3, nil, kL, &eSur3)
+var sXn3V = f("member", &icpTT, &mcpTT, nil, kT, &eXn3V)
+var scxuF = s(&icxuF, nil, nil, ks, &ecxuF)
+var siAjy = s(&iiAjy, nil, nil, ks, &eiAjy)
+var scpTT = s(&icpTT, &mcpTT, nil, kT, &ecpTT)
+var s0j5C = f("arn", &ix7W9, nil, nil, ks, &e0j5C)
+var sbeS3 = f("name", &icxuF, nil, nil, ks, &ebeS3)
+var sysMq = f("activationThresholdSeconds", &iQ3PR, nil, nil, ki, &eysMq)
+var s41uU = f("minSlateDisplaySeconds", &ieLHZ, nil, nil, ki, &e41uU)
+var saSSZ = f("maxSlateDisplaySeconds", &itYaN, nil, nil, ki, &eaSSZ)
+var sfRbA = f("state", &iiAjy, nil, nil, ks, &efRbA)
+var sK1j0 = f("tags", &ioKcR, &moKcR, nil, kM, &eK1j0)
+var stYaN = s(&itYaN, nil, nil, ki, &etYaN)
+var seLHZ = s(&ieLHZ, nil, nil, ki, &eeLHZ)
+var sWYjB = s(&iWYjB, &mWYjB, nil, kT, &eWYjB)
+var sLgYj = f("video", &iU30o, &mU30o, nil, kT, &eLgYj)
+var su79K = f("audio", &ik7mX, &mk7mX, nil, kT, &eu79K)
+var sZ5f0 = s(&iZ5f0, &mZ5f0, nil, kT, &eZ5f0)
+var sl6N9 = f("videoConfigurations", &iqGIB, &mqGIB, nil, kL, &el6N9)
+var s5I6A = f("audioConfigurations", &iEGlN, &mEGlN, nil, kL, &e5I6A)
+var sQekf = s(&iQekf, nil, nil, ks, &eQekf)
+var sgM92 = s(&igM92, nil, nil, kz, &egM92)
+var saffA = s(&iaffA, nil, nil, kl, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t58, kT, &ew1MU)
+var sxJ9U = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &exJ9U)
+var sscST = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &escST)
+var sBQe3 = f("cacheControl", &iLdlk, nil, &t50, ks, &eBQe3)
+var szrDR = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &ezrDR)
+var sYcsQ = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &eYcsQ)
+var saOUD = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &eaOUD)
+var s31sY = f("xFrameOptions", &iLdlk, nil, &t54, ks, &e31sY)
+var srnjm = f("xAmznErrorType", &iLdlk, nil, &t55, ks, &ernjm)
+var sGcYM = f("exceptionMessage", &ilIeI, nil, nil, ks, &eGcYM)
+var sqRcS = s(&iqRcS, nil, nil, kz, &eqRcS)
+var sVYEL = s(&iVYEL, nil, nil, kz, &eVYEL)
+var seKPg = s(&ieKPg, nil, nil, ki, &eeKPg)
+var s1B25 = s(&i1B25, nil, nil, ki, &e1B25)
+var sbEHI = s(&ibEHI, nil, nil, ki, &ebEHI)
+var siMCh = s(&iiMCh, nil, nil, ki, &eiMCh)
+var s23nw = s(&i23nw, nil, nil, ki, &e23nw)
+var sgg6P = s(&igg6P, nil, nil, ki, &egg6P)
+var saxIg = s(&iaxIg, nil, nil, ki, &eaxIg)
+var seXeQ = s(&ieXeQ, nil, nil, ki, &eeXeQ)
+var sVFto = s(&iVFto, &mVFto, nil, kT, &eVFto)
+var shtJR = f("playbackConfigurationArn", &igkNr, nil, nil, ks, &ehtJR)
+var sgkNr = s(&igkNr, nil, nil, ks, &egkNr)
+var swVLH = s(&iwVLH, &mwVLH, nil, kL, &ewVLH)
+var srC5s = f("member", &iVFto, &mVFto, nil, kT, &erC5s)
+var slqgq = s(&ilqgq, &mlqgq, nil, kT, &elqgq)
+var s8Q7q = f("enabled", &iVYEL, nil, nil, kz, &e8Q7q)
+var spBqO = f("policy", &iQOLn, &mQOLn, nil, ke, &epBqO)
+var swRpZ = f("maximumResolution", &i7bzH, &m7bzH, nil, ke, &ewRpZ)
+var s7bzH = s(&i7bzH, &m7bzH, nil, ke, &e7bzH)
+var s6qtS = f("SD", &pUnit, nil, nil, kT, &e6qtS)
+var sNgBD = f("HD", &pUnit, nil, nil, kT, &eNgBD)
+var sA1cv = f("FULL_HD", &pUnit, nil, nil, kT, &eA1cv)
+var sQOLn = s(&iQOLn, &mQOLn, nil, ke, &eQOLn)
+var siZs5 = f("ALLOW", &pUnit, nil, nil, kT, &eiZs5)
+var sP0CJ = f("REQUIRE", &pUnit, nil, nil, kT, &eP0CJ)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sCioX = s(&iCioX, &mCioX, &t47, kT, &eCioX)
+var s3D6w = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &e3D6w)
+var sN3i0 = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &eN3i0)
+var sgxt2 = f("cacheControl", &iLdlk, nil, &t50, ks, &egxt2)
+var s8NVN = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &e8NVN)
+var su6iQ = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &eu6iQ)
+var sMt4k = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &eMt4k)
+var sDk9u = f("xFrameOptions", &iLdlk, nil, &t54, ks, &eDk9u)
+var sErti = f("xAmznErrorType", &iLdlk, nil, &t55, ks, &eErti)
+var siMvP = f("exceptionMessage", &ilIeI, nil, nil, ks, &eiMvP)
+var szU5x = s(&izU5x, &mzU5x, nil, kT, &ezU5x)
+var slHb5 = f("arn", &iqXHL, nil, nil, ks, &elHb5)
+var s2qit = f("name", &i1ZaD, nil, nil, ks, &e2qit)
+var sCaq3 = f("fingerprint", &i19R2, nil, nil, ks, &eCaq3)
+var s8gEm = f("tags", &ioKcR, &moKcR, nil, kM, &e8gEm)
+var sqXHL = s(&iqXHL, nil, nil, ks, &eqXHL)
+var s19R2 = s(&i19R2, nil, nil, ks, &e19R2)
+var sTr4q = s(&iTr4q, &mTr4q, nil, kL, &eTr4q)
+var sYuKr = f("member", &iTaQq, &mTaQq, nil, kT, &eYuKr)
+var s1ZaD = s(&i1ZaD, nil, nil, ks, &e1ZaD)
+var sTaQq = s(&iTaQq, &mTaQq, nil, kT, &eTaQq)
+var slVzk = f("arn", &iqXHL, nil, nil, ks, &elVzk)
+var sNuIA = f("name", &i1ZaD, nil, nil, ks, &eNuIA)
+var sg0Hn = f("tags", &ioKcR, &moKcR, nil, kM, &eg0Hn)
+var sL0Ya = s(&iL0Ya, nil, nil, ks, &eL0Ya)
+var sxWKF = s(&ixWKF, &mxWKF, nil, kT, &exWKF)
+var stkZX = f("arn", &iEhCp, nil, nil, ks, &etkZX)
+var sxYer = f("allowedCountries", &iKS43, &mKS43, nil, kL, &exYer)
+var sOb8p = f("allowedOrigins", &iAMOi, &mAMOi, nil, kL, &eOb8p)
+var spYHM = f("enableStrictOriginEnforcement", &iN0RE, nil, nil, kz, &epYHM)
+var sBzEW = f("name", &ir2oz, nil, nil, ks, &eBzEW)
+var saMSZ = f("tags", &ioKcR, &moKcR, nil, kM, &eaMSZ)
+var sSf2c = s(&iSf2c, nil, nil, ks, &eSf2c)
+var sKS43 = s(&iKS43, &mKS43, nil, kL, &eKS43)
+var sKyy4 = f("member", &iSf2c, nil, nil, ks, &eKyy4)
+var sSE8l = s(&iSE8l, nil, nil, ks, &eSE8l)
+var sAMOi = s(&iAMOi, &mAMOi, nil, kL, &eAMOi)
+var sxG91 = f("member", &iSE8l, nil, nil, ks, &exG91)
+var sEhCp = s(&iEhCp, nil, nil, ks, &eEhCp)
+var sN0RE = s(&iN0RE, nil, nil, kz, &eN0RE)
+var saZIa = s(&iaZIa, &maZIa, nil, kL, &eaZIa)
+var saoib = f("member", &iUlma, &mUlma, nil, kT, &eaoib)
+var sr2oz = s(&ir2oz, nil, nil, ks, &er2oz)
+var sUlma = s(&iUlma, &mUlma, nil, kT, &eUlma)
+var slpVw = f("arn", &iEhCp, nil, nil, ks, &elpVw)
+var siM9V = f("allowedCountries", &iKS43, &mKS43, nil, kL, &eiM9V)
+var sCLe3 = f("allowedOrigins", &iAMOi, &mAMOi, nil, kL, &eCLe3)
+var s1UkP = f("enableStrictOriginEnforcement", &iN0RE, nil, nil, kz, &e1UkP)
+var sQUBR = f("name", &ir2oz, nil, nil, ks, &eQUBR)
+var st5rU = f("tags", &ioKcR, &moKcR, nil, kM, &et5rU)
+var sc8rt = s(&ic8rt, nil, nil, ks, &ec8rt)
+var sry6Q = s(&iry6Q, &mry6Q, nil, kT, &ery6Q)
+var smOBQ = f("durationSeconds", &i02a1, nil, nil, ki, &emOBQ)
+var slfso = f("enabled", &iQ92R, nil, nil, kz, &elfso)
+var snW7H = s(&inW7H, &mnW7H, nil, kT, &enW7H)
+var sQKOd = f("arn", &iIetT, nil, nil, ks, &eQKOd)
+var sQy2U = f("name", &iF4jh, nil, nil, ks, &eQy2U)
+var s8geZ = f("destinationConfiguration", &ibQK4, &mbQK4, nil, kT, &e8geZ)
+var sysYM = f("state", &ioPow, nil, nil, ks, &eysYM)
+var syUIG = f("tags", &ioKcR, &moKcR, nil, kM, &eyUIG)
+var sLS37 = f("thumbnailConfiguration", &ivSjF, &mvSjF, nil, kT, &eLS37)
+var sPm9K = f("recordingReconnectWindowSeconds", &ivF5Y, nil, nil, ki, &ePm9K)
+var s1u54 = f("renditionConfiguration", &iOHlA, &mOHlA, nil, kT, &e1u54)
+var sIetT = s(&iIetT, nil, nil, ks, &eIetT)
+var sCYZU = s(&iCYZU, &mCYZU, nil, kL, &eCYZU)
+var s2rPp = f("member", &iSLxD, &mSLxD, nil, kT, &e2rPp)
+var sF4jh = s(&iF4jh, nil, nil, ks, &eF4jh)
+var soPow = s(&ioPow, nil, nil, ks, &eoPow)
+var sSLxD = s(&iSLxD, &mSLxD, nil, kT, &eSLxD)
+var sAeXp = f("arn", &iIetT, nil, nil, ks, &eAeXp)
+var szJoY = f("name", &iF4jh, nil, nil, ks, &ezJoY)
+var ssyFw = f("destinationConfiguration", &ibQK4, &mbQK4, nil, kT, &esyFw)
+var soaf6 = f("state", &ioPow, nil, nil, ks, &eoaf6)
+var s7hbX = f("tags", &ioKcR, &moKcR, nil, kM, &e7hbX)
+var s2eWB = s(&i2eWB, nil, nil, ks, &e2eWB)
+var svF5Y = s(&ivF5Y, nil, nil, ki, &evF5Y)
+var sOHlA = s(&iOHlA, &mOHlA, nil, kT, &eOHlA)
+var sbJSb = f("renditionSelection", &ivrgS, nil, nil, ks, &ebJSb)
+var soMCm = f("renditions", &iwVGK, &mwVGK, nil, kL, &eoMCm)
+var sDhHf = s(&iDhHf, &mDhHf, nil, ke, &eDhHf)
+var sBDdv = f("SD", &pUnit, nil, nil, kT, &eBDdv)
+var sy3JQ = f("HD", &pUnit, nil, nil, kT, &ey3JQ)
+var s5ahk = f("FULL_HD", &pUnit, nil, nil, kT, &e5ahk)
+var spvw1 = f("LOWEST_RESOLUTION", &pUnit, nil, nil, kT, &epvw1)
+var swVGK = s(&iwVGK, &mwVGK, nil, kL, &ewVGK)
+var sG08Y = f("member", &iDhHf, &mDhHf, nil, ke, &eG08Y)
+var svrgS = s(&ivrgS, nil, nil, ks, &evrgS)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t56, kT, &evunP)
+var sCQyP = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &eCQyP)
+var sVleM = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &eVleM)
+var sWSyO = f("cacheControl", &iLdlk, nil, &t50, ks, &eWSyO)
+var sFSQe = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &eFSQe)
+var sHjYk = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &eHjYk)
+var szhOb = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &ezhOb)
+var s2VAB = f("xFrameOptions", &iLdlk, nil, &t54, ks, &e2VAB)
+var selsr = f("xAmznErrorType", &iLdlk, nil, &t55, ks, &eelsr)
+var sQLTC = f("exceptionMessage", &ilIeI, nil, nil, ks, &eQLTC)
+var sxA1A = s(&ixA1A, nil, nil, ks, &exA1A)
+var sxPup = s(&ixPup, &mxPup, nil, kT, &exPup)
+var s0oW6 = f("bucketName", &ixA1A, nil, nil, ks, &e0oW6)
+var s0a0b = s(&i0a0b, &m0a0b, &t59, kT, &e0a0b)
+var szrlk = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &ezrlk)
+var sNB9T = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &eNB9T)
+var swrZy = f("cacheControl", &iLdlk, nil, &t50, ks, &ewrZy)
+var sNhFS = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &eNhFS)
+var soiLD = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &eoiLD)
+var s74h5 = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &e74h5)
+var skKYN = f("xFrameOptions", &iLdlk, nil, &t54, ks, &ekKYN)
+var stIqu = f("xAmznErrorType", &iLdlk, nil, &t55, ks, &etIqu)
+var s1xMW = f("exceptionMessage", &ilIeI, nil, nil, ks, &e1xMW)
+var siYo5 = s(&iiYo5, &miYo5, &t60, kT, &eiYo5)
+var sI5u9 = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &eI5u9)
+var sfEpF = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &efEpF)
+var slhar = f("cacheControl", &iLdlk, nil, &t50, ks, &elhar)
+var surJF = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &eurJF)
+var smIfB = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &emIfB)
+var s84m9 = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &e84m9)
+var szz7L = f("xFrameOptions", &iLdlk, nil, &t54, ks, &ezz7L)
+var sQalY = f("xAmznErrorType", &iLdlk, nil, &t55, ks, &eQalY)
+var smGjF = f("exceptionMessage", &ilIeI, nil, nil, ks, &emGjF)
+var sZZtd = s(&iZZtd, &mZZtd, nil, kT, &eZZtd)
+var s1svd = f("endpoint", &iDypU, nil, nil, ks, &e1svd)
+var soWp9 = f("passphrase", &iA4Kt, nil, &t61, ks, &eoWp9)
+var sDypU = s(&iDypU, nil, nil, ks, &eDypU)
+var sA4Kt = s(&iA4Kt, nil, &t62, ks, &eA4Kt)
+var s9qRu = s(&i9qRu, &m9qRu, nil, kT, &e9qRu)
+var sxQvx = f("channelArn", &ijmCI, nil, nil, ks, &exQvx)
+var sX3KI = f("streamId", &iCgeb, nil, nil, ks, &eX3KI)
+var s6fml = f("playbackUrl", &ic8rt, nil, nil, ks, &e6fml)
+var shRqO = f("startTime", &ieau8, nil, &t63, kt, &ehRqO)
+var siLvM = f("state", &icY7p, nil, nil, ks, &eiLvM)
+var sCjYH = f("health", &iVkFT, nil, nil, ks, &eCjYH)
+var siKKD = f("viewerCount", &iQWje, nil, nil, kl, &eiKKD)
+var sktGY = s(&iktGY, &mktGY, nil, kT, &ektGY)
+var ssGBj = f("name", &iLdlk, nil, nil, ks, &esGBj)
+var syTcc = f("type", &iLdlk, nil, nil, ks, &eyTcc)
+var sAXRU = f("eventTime", &ilmv1, nil, &t63, kt, &eAXRU)
+var szLd6 = f("code", &iLdlk, nil, nil, ks, &ezLd6)
+var sSQUQ = s(&iSQUQ, &mSQUQ, nil, kL, &eSQUQ)
+var slMfW = f("member", &iktGY, &mktGY, nil, kT, &elMfW)
+var sblv9 = s(&iblv9, &mblv9, nil, kT, &eblv9)
+var sjlsx = f("health", &iVkFT, nil, nil, ks, &ejlsx)
+var sVkFT = s(&iVkFT, nil, nil, ks, &eVkFT)
+var sCgeb = s(&iCgeb, nil, nil, ks, &eCgeb)
+var szkh7 = s(&izkh7, &mzkh7, nil, kT, &ezkh7)
+var szftt = f("arn", &iskpj, nil, nil, ks, &ezftt)
+var sgOca = f("value", &i4rDi, nil, &t61, ks, &egOca)
+var scRum = f("channelArn", &ijmCI, nil, nil, ks, &ecRum)
+var szC7w = f("tags", &ioKcR, &moKcR, nil, kM, &ezC7w)
+var sskpj = s(&iskpj, nil, nil, ks, &eskpj)
+var sPqEp = s(&iPqEp, &mPqEp, nil, kL, &ePqEp)
+var smxWx = f("member", &iskpj, nil, nil, ks, &emxWx)
+var sDNBe = s(&iDNBe, &mDNBe, nil, kL, &eDNBe)
+var sLzwG = f("member", &i7zXz, &m7zXz, nil, kT, &eLzwG)
+var sP7Mi = s(&iP7Mi, &mP7Mi, nil, kL, &eP7Mi)
+var sEDUx = f("member", &izkh7, &mzkh7, nil, kT, &eEDUx)
+var s7zXz = s(&i7zXz, &m7zXz, nil, kT, &e7zXz)
+var s0hrX = f("arn", &iskpj, nil, nil, ks, &e0hrX)
+var sgfRC = f("channelArn", &ijmCI, nil, nil, ks, &egfRC)
+var sXcyr = f("tags", &ioKcR, &moKcR, nil, kM, &eXcyr)
+var s4rDi = s(&i4rDi, nil, &t62, ks, &e4rDi)
+var sWK4S = s(&iWK4S, &mWK4S, nil, kL, &eWK4S)
+var sYrTe = f("member", &ivr84, &mvr84, nil, kT, &eYrTe)
+var sy9xA = s(&iy9xA, nil, &t62, ks, &ey9xA)
+var s48iG = s(&i48iG, &m48iG, nil, kT, &e48iG)
+var sqkdZ = f("streamId", &iCgeb, nil, nil, ks, &eqkdZ)
+var snKOT = f("startTime", &ilmv1, nil, &t63, kt, &enKOT)
+var sFx5N = f("endTime", &ilmv1, nil, &t63, kt, &eFx5N)
+var svHYv = f("channel", &imc8J, &mmc8J, nil, kT, &evHYv)
+var sUhPh = f("ingestConfiguration", &iWYjB, &mWYjB, nil, kT, &eUhPh)
+var sWAEa = f("ingestConfigurations", &iZ5f0, &mZ5f0, nil, kT, &eWAEa)
+var sHKEJ = f("recordingConfiguration", &inW7H, &mnW7H, nil, kT, &eHKEJ)
+var szj8q = f("truncatedEvents", &iSQUQ, &mSQUQ, nil, kL, &ezj8q)
+var skjBO = f("failoverSlateConfiguration", &i7UBt, &m7UBt, nil, kT, &ekjBO)
+var sioho = s(&iioho, &mioho, nil, kL, &eioho)
+var seaZt = f("member", &imYpt, &mmYpt, nil, kT, &eeaZt)
+var smYpt = s(&imYpt, &mmYpt, nil, kT, &emYpt)
+var s8FBL = f("streamId", &iCgeb, nil, nil, ks, &e8FBL)
+var sDvrr = f("startTime", &ilmv1, nil, &t63, kt, &eDvrr)
+var sYQ3l = f("endTime", &ilmv1, nil, &t63, kt, &eYQ3l)
+var sU76R = f("hasErrorEvent", &iQ92R, nil, nil, kz, &eU76R)
+var seau8 = s(&ieau8, nil, &t64, kt, &eeau8)
+var scY7p = s(&icY7p, nil, nil, ks, &ecY7p)
+var svr84 = s(&ivr84, &mvr84, nil, kT, &evr84)
+var sLptL = f("channelArn", &ijmCI, nil, nil, ks, &eLptL)
+var sNQaT = f("streamId", &iCgeb, nil, nil, ks, &eNQaT)
+var sImj3 = f("state", &icY7p, nil, nil, ks, &eImj3)
+var smaHP = f("health", &iVkFT, nil, nil, ks, &emaHP)
+var skbKq = f("viewerCount", &iQWje, nil, nil, kl, &ekbKq)
+var sTV19 = f("startTime", &ieau8, nil, &t63, kt, &eTV19)
+var suNhS = s(&iuNhS, &muNhS, &t60, kT, &euNhS)
+var sYe1s = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &eYe1s)
+var sGHh5 = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &eGHh5)
+var sokQM = f("cacheControl", &iLdlk, nil, &t50, ks, &eokQM)
+var sdKl1 = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &edKl1)
+var spthQ = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &epthQ)
+var sP6jV = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &eP6jV)
+var szWeO = f("xFrameOptions", &iLdlk, nil, &t54, ks, &ezWeO)
+var s1Wnl = f("xAmznErrorType", &iLdlk, nil, &t55, ks, &e1Wnl)
+var s2Fc0 = f("exceptionMessage", &ilIeI, nil, nil, ks, &e2Fc0)
+var sQWje = s(&iQWje, nil, nil, kl, &eQWje)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var secoc = s(&iecoc, nil, nil, kl, &eecoc)
+var sOkKV = s(&iOkKV, &mOkKV, &t65, kT, &eOkKV)
+var sPzIQ = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &ePzIQ)
+var sOk5D = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &eOk5D)
+var sX5iO = f("cacheControl", &iLdlk, nil, &t50, ks, &eX5iO)
+var s7aUM = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &e7aUM)
+var sUdww = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &eUdww)
+var serFl = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &eerFl)
+var sObln = f("xFrameOptions", &iLdlk, nil, &t54, ks, &eObln)
+var sSwGs = f("xAmznErrorType", &iLdlk, nil, &t55, ks, &eSwGs)
+var sa5C3 = f("exceptionMessage", &ilIeI, nil, nil, ks, &ea5C3)
+var svSjF = s(&ivSjF, &mvSjF, nil, kT, &evSjF)
+var s9Px9 = f("recordingMode", &i2eWB, nil, nil, ks, &e9Px9)
+var sS2cs = f("targetIntervalSeconds", &iecoc, nil, nil, kl, &eS2cs)
+var s71dC = f("resolution", &imXuH, &mmXuH, nil, ke, &e71dC)
+var szv1b = f("storage", &iwGmf, &mwGmf, nil, kL, &ezv1b)
+var smXuH = s(&imXuH, &mmXuH, nil, ke, &emXuH)
+var snvhD = f("SD", &pUnit, nil, nil, kT, &envhD)
+var sW5s5 = f("HD", &pUnit, nil, nil, kT, &eW5s5)
+var swMDH = f("FULL_HD", &pUnit, nil, nil, kT, &ewMDH)
+var sc0ms = f("LOWEST_RESOLUTION", &pUnit, nil, nil, kT, &ec0ms)
+var swOmm = s(&iwOmm, nil, nil, ks, &ewOmm)
+var swGmf = s(&iwGmf, &mwGmf, nil, kL, &ewGmf)
+var s297T = f("member", &iwOmm, nil, nil, ks, &e297T)
+var slmv1 = s(&ilmv1, nil, &t64, kt, &elmv1)
+var scE1m = s(&icE1m, &mcE1m, nil, ke, &ecE1m)
+var sgBMc = f("HigherBandwidthTranscodePreset", &pUnit, nil, nil, kT, &egBMc)
+var so1DK = f("ConstrainedBandwidthTranscodePreset", &pUnit, nil, nil, kT, &eo1DK)
+var sOfYK = s(&iOfYK, &mOfYK, &t66, kT, &eOfYK)
+var sdWqR = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &edWqR)
+var sup1J = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &eup1J)
+var s0tfA = f("cacheControl", &iLdlk, nil, &t50, ks, &e0tfA)
+var s0LHj = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &e0LHj)
+var sn2PE = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &en2PE)
+var sV34X = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &eV34X)
+var sj2k0 = f("xFrameOptions", &iLdlk, nil, &t54, ks, &ej2k0)
+var sZQqo = f("xAmznErrorType", &iLdlk, nil, &t55, ks, &eZQqo)
+var sVXn0 = f("exceptionMessage", &ilIeI, nil, nil, ks, &eVXn0)
+var sU30o = s(&iU30o, &mU30o, nil, kT, &eU30o)
+var s1ppq = f("avcProfile", &iLdlk, nil, nil, ks, &e1ppq)
+var s1Aux = f("avcLevel", &iLdlk, nil, nil, ks, &e1Aux)
+var sHyPb = f("codec", &iLdlk, nil, nil, ks, &eHyPb)
+var stHtL = f("encoder", &iLdlk, nil, nil, ks, &etHtL)
+var s28Or = f("targetBitrate", &iaffA, nil, nil, kl, &e28Or)
+var sFlDp = f("targetFramerate", &iaffA, nil, nil, kl, &eFlDp)
+var sMDYR = f("videoHeight", &iaffA, nil, nil, kl, &eMDYR)
+var sv2yI = f("videoWidth", &iaffA, nil, nil, kl, &ev2yI)
+var sK66A = f("level", &iLdlk, nil, nil, ks, &eK66A)
+var sl2wd = f("track", &iLdlk, nil, nil, ks, &el2wd)
+var snW5v = f("profile", &iLdlk, nil, nil, ks, &enW5v)
+var sqGIB = s(&iqGIB, &mqGIB, nil, kL, &eqGIB)
+var sSV2u = f("member", &iU30o, &mU30o, nil, kT, &eSV2u)
+var sZnRs = s(&iZnRs, nil, nil, ks, &eZnRs)
+var sLonn = s(&iLonn, nil, nil, ki, &eLonn)
+var sDkc8 = s(&iDkc8, &mDkc8, nil, kT, &eDkc8)
+var sbs8Z = f("arns", &iEC3E, &mEC3E, nil, kL, &ebs8Z)
+var sbJTP = s(&ibJTP, &mbJTP, nil, kT, &ebJTP)
+var s0YFz = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &e0YFz)
+var sQx3X = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &eQx3X)
+var swquT = f("cacheControl", &iLdlk, nil, &t50, ks, &ewquT)
+var sDHBQ = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &eDHBQ)
+var s1kp7 = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &e1kp7)
+var sg3zA = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &eg3zA)
+var sG3Mr = f("xFrameOptions", &iLdlk, nil, &t54, ks, &eG3Mr)
+var soKvI = f("channels", &iR0QY, &mR0QY, nil, kL, &eoKvI)
+var sajci = f("errors", &i8QRD, &m8QRD, nil, kL, &eajci)
+var s74ku = s(&i74ku, &m74ku, nil, kT, &e74ku)
+var sX2y0 = f("arns", &iPqEp, &mPqEp, nil, kL, &eX2y0)
+var sgzxX = s(&igzxX, &mgzxX, nil, kT, &egzxX)
+var sSjvD = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &eSjvD)
+var sfpUW = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &efpUW)
+var syrWz = f("cacheControl", &iLdlk, nil, &t50, ks, &eyrWz)
+var sgnl0 = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &egnl0)
+var savFd = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &eavFd)
+var slPBw = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &elPBw)
+var sFv2o = f("xFrameOptions", &iLdlk, nil, &t54, ks, &eFv2o)
+var srijo = f("streamKeys", &iP7Mi, &mP7Mi, nil, kL, &erijo)
+var slkhv = f("errors", &i8QRD, &m8QRD, nil, kL, &elkhv)
+var s6ROu = s(&i6ROu, &m6ROu, nil, kT, &e6ROu)
+var s2HCF = f("viewerSessions", &iTuGx, &mTuGx, nil, kL, &e2HCF)
+var sb1Zx = s(&ib1Zx, &mb1Zx, nil, kT, &eb1Zx)
+var s42wJ = f("accessControlAllowOrigin", &iLdlk, nil, &t48, ks, &e42wJ)
+var sWdD6 = f("accessControlExposeHeaders", &iLdlk, nil, &t49, ks, &eWdD6)
+var sLxoT = f("cacheControl", &iLdlk, nil, &t50, ks, &eLxoT)
+var swDRL = f("contentSecurityPolicy", &iLdlk, nil, &t51, ks, &ewDRL)
+var sOZb0 = f("strictTransportSecurity", &iLdlk, nil, &t52, ks, &eOZb0)
+var stLLf = f("xContentTypeOptions", &iLdlk, nil, &t53, ks, &etLLf)
+var ss5Ox = f("xFrameOptions", &iLdlk, nil, &t54, ks, &es5Ox)
+var sCSHb = f("errors", &iF58Y, &mF58Y, nil, kL, &eCSHb)
+var sy2Cf = s(&iy2Cf, &my2Cf, nil, kT, &ey2Cf)
+var sYpsQ = f("name", &irLCb, nil, nil, ks, &eYpsQ)
+var se2nQ = f("mediaTailorPlaybackConfigurations", &iwVLH, &mwVLH, nil, kL, &ee2nQ)
+var sA5PQ = f("postRollConfiguration", &iry6Q, &mry6Q, nil, kT, &eA5PQ)
+var swSIz = f("tags", &ioKcR, &moKcR, nil, kM, &ewSIz)
+var sFGYb = s(&iFGYb, &mFGYb, nil, kT, &eFGYb)
+var s55Vj = f("adConfiguration", &igwTR, &mgwTR, nil, kT, &e55Vj)
+var sWkiP = s(&iWkiP, &mWkiP, nil, kT, &eWkiP)
+var sKMKM = f("name", &iOosH, nil, nil, ks, &eKMKM)
+var sd3Ks = f("latencyMode", &ijJph, nil, nil, ks, &ed3Ks)
+var sl4Z7 = f("type", &iQCGo, &mQCGo, nil, ke, &el4Z7)
+var soPPO = f("authorized", &iQ92R, nil, nil, kz, &eoPPO)
+var sdIgl = f("recordingConfigurationArn", &iUbrp, nil, nil, ks, &edIgl)
+var sJOkW = f("tags", &ioKcR, &moKcR, nil, kM, &eJOkW)
+var sarl7 = f("insecureIngest", &iQ92R, nil, nil, kz, &earl7)
+var sqpft = f("preset", &icE1m, &mcE1m, nil, ke, &eqpft)
+var sLX0I = f("playbackRestrictionPolicyArn", &ib59S, nil, nil, ks, &eLX0I)
+var steaK = f("multitrackInputConfiguration", &ilqgq, &mlqgq, nil, kT, &eteaK)
+var sDvzN = f("containerFormat", &iUbxI, nil, nil, ks, &eDvzN)
+var sJOex = f("adConfigurationArn", &iw7g9, nil, nil, ks, &eJOex)
+var stBnO = f("failoverSlateConfigurationArn", &i5VmW, nil, nil, ks, &etBnO)
+var sZHE2 = s(&iZHE2, &mZHE2, nil, kT, &eZHE2)
+var sJgNe = f("channel", &imc8J, &mmc8J, nil, kT, &eJgNe)
+var sxurT = f("streamKey", &izkh7, &mzkh7, nil, kT, &exurT)
+var s5R3m = s(&i5R3m, &m5R3m, nil, kT, &e5R3m)
+var seXKu = f("name", &icxuF, nil, nil, ks, &eeXKu)
+var syM9g = f("activationThresholdSeconds", &iQ3PR, nil, nil, ki, &eyM9g)
+var sFl2Y = f("minSlateDisplaySeconds", &ieLHZ, nil, nil, ki, &eFl2Y)
+var s3xUk = f("maxSlateDisplaySeconds", &itYaN, nil, nil, ki, &e3xUk)
+var sSSFZ = f("tags", &ioKcR, &moKcR, nil, kM, &eSSFZ)
+var sGLib = s(&iGLib, &mGLib, nil, kT, &eGLib)
+var so5b3 = f("failoverSlateConfiguration", &i7UBt, &m7UBt, nil, kT, &eo5b3)
+var sNNyV = s(&iNNyV, &mNNyV, nil, kT, &eNNyV)
+var srkPR = f("allowedCountries", &iKS43, &mKS43, nil, kL, &erkPR)
+var sxAJ6 = f("allowedOrigins", &iAMOi, &mAMOi, nil, kL, &exAJ6)
+var sNqCk = f("enableStrictOriginEnforcement", &iN0RE, nil, nil, kz, &eNqCk)
+var suB98 = f("name", &ir2oz, nil, nil, ks, &euB98)
+var sRpCY = f("tags", &ioKcR, &moKcR, nil, kM, &eRpCY)
+var sSRhZ = s(&iSRhZ, &mSRhZ, nil, kT, &eSRhZ)
+var sjHbU = f("playbackRestrictionPolicy", &ixWKF, &mxWKF, nil, kT, &ejHbU)
+var sb0Eg = s(&ib0Eg, &mb0Eg, nil, kT, &eb0Eg)
+var s8a1e = f("name", &iF4jh, nil, nil, ks, &e8a1e)
+var sM09V = f("destinationConfiguration", &ibQK4, &mbQK4, nil, kT, &eM09V)
+var s5dig = f("tags", &ioKcR, &moKcR, nil, kM, &e5dig)
+var squfs = f("thumbnailConfiguration", &ivSjF, &mvSjF, nil, kT, &equfs)
+var sDHK7 = f("recordingReconnectWindowSeconds", &ivF5Y, nil, nil, ki, &eDHK7)
+var sDEgK = f("renditionConfiguration", &iOHlA, &mOHlA, nil, kT, &eDEgK)
+var spwH8 = s(&ipwH8, &mpwH8, nil, kT, &epwH8)
+var sWnEt = f("recordingConfiguration", &inW7H, &mnW7H, nil, kT, &eWnEt)
+var sg230 = s(&ig230, &mg230, nil, kT, &eg230)
+var sR0P4 = f("channelArn", &ijmCI, nil, nil, ks, &eR0P4)
+var samr8 = f("tags", &ioKcR, &moKcR, nil, kM, &eamr8)
+var sRAX2 = s(&iRAX2, &mRAX2, nil, kT, &eRAX2)
+var sPMQc = f("streamKey", &izkh7, &mzkh7, nil, kT, &ePMQc)
+var stKyw = s(&itKyw, &mtKyw, nil, kT, &etKyw)
+var sdITc = f("arn", &iXN9y, nil, nil, ks, &edITc)
+var sxNKM = s(&ixNKM, &mxNKM, nil, kT, &exNKM)
+var sEleM = f("arn", &ijmCI, nil, nil, ks, &eEleM)
+var ssTdm = s(&isTdm, &msTdm, nil, kT, &esTdm)
+var sRNzE = f("arn", &ix7W9, nil, nil, ks, &eRNzE)
+var sUGTU = s(&iUGTU, &mUGTU, nil, kT, &eUGTU)
+var slppG = f("arn", &iqXHL, nil, nil, ks, &elppG)
+var sQJef = s(&iQJef, nil, nil, kT, &eQJef)
+var sMXvy = s(&iMXvy, &mMXvy, nil, kT, &eMXvy)
+var sgaGB = f("arn", &iEhCp, nil, nil, ks, &egaGB)
+var sLFAD = s(&iLFAD, &mLFAD, nil, kT, &eLFAD)
+var sZAQh = f("arn", &iIetT, nil, nil, ks, &eZAQh)
+var sWVOv = s(&iWVOv, &mWVOv, nil, kT, &eWVOv)
+var stjI5 = f("arn", &iskpj, nil, nil, ks, &etjI5)
+var sBf5p = s(&iBf5p, &mBf5p, nil, kT, &eBf5p)
+var sDHaT = f("arn", &iXN9y, nil, nil, ks, &eDHaT)
+var sgJja = s(&igJja, &mgJja, nil, kT, &egJja)
+var sMPLY = f("adConfiguration", &igwTR, &mgwTR, nil, kT, &eMPLY)
+var s3aIK = s(&i3aIK, &m3aIK, nil, kT, &e3aIK)
+var stJB6 = f("arn", &ijmCI, nil, nil, ks, &etJB6)
+var szkv4 = s(&izkv4, &mzkv4, nil, kT, &ezkv4)
+var sbbIW = f("channel", &imc8J, &mmc8J, nil, kT, &ebbIW)
+var sQGho = s(&iQGho, &mQGho, nil, kT, &eQGho)
+var s2K3C = f("arn", &ix7W9, nil, nil, ks, &e2K3C)
+var sjVo5 = s(&ijVo5, &mjVo5, nil, kT, &ejVo5)
+var skO5P = f("failoverSlateConfiguration", &i7UBt, &m7UBt, nil, kT, &ekO5P)
+var soeC8 = s(&ioeC8, &moeC8, nil, kT, &eoeC8)
+var sFJcV = f("arn", &iqXHL, nil, nil, ks, &eFJcV)
+var sYtu3 = s(&iYtu3, &mYtu3, nil, kT, &eYtu3)
+var sC5xE = f("keyPair", &izU5x, &mzU5x, nil, kT, &eC5xE)
+var srQbd = s(&irQbd, &mrQbd, nil, kT, &erQbd)
+var s34On = f("arn", &iEhCp, nil, nil, ks, &e34On)
+var s4vxu = s(&i4vxu, &m4vxu, nil, kT, &e4vxu)
+var sCaWJ = f("playbackRestrictionPolicy", &ixWKF, &mxWKF, nil, kT, &eCaWJ)
+var slIfG = s(&ilIfG, &mlIfG, nil, kT, &elIfG)
+var slfya = f("arn", &iIetT, nil, nil, ks, &elfya)
+var sE8fK = s(&iE8fK, &mE8fK, nil, kT, &eE8fK)
+var sioh6 = f("recordingConfiguration", &inW7H, &mnW7H, nil, kT, &eioh6)
+var sNHCN = s(&iNHCN, &mNHCN, nil, kT, &eNHCN)
+var shnNv = f("channelArn", &ijmCI, nil, nil, ks, &ehnNv)
+var sUupI = s(&iUupI, &mUupI, nil, kT, &eUupI)
+var sqUkR = f("arn", &iskpj, nil, nil, ks, &eqUkR)
+var svMnF = s(&ivMnF, &mvMnF, nil, kT, &evMnF)
+var s2QH7 = f("streamKey", &izkh7, &mzkh7, nil, kT, &e2QH7)
+var sFJ3M = s(&iFJ3M, &mFJ3M, nil, kT, &eFJ3M)
+var s0Fgi = f("stream", &i9qRu, &m9qRu, nil, kT, &e0Fgi)
+var s9ARw = s(&i9ARw, &m9ARw, nil, kT, &e9ARw)
+var svEfN = f("channelArn", &ijmCI, nil, nil, ks, &evEfN)
+var sbSzV = f("streamId", &iCgeb, nil, nil, ks, &ebSzV)
+var s8P0A = s(&i8P0A, &m8P0A, nil, kT, &e8P0A)
+var s5JHK = f("streamSession", &i48iG, &m48iG, nil, kT, &e5JHK)
+var s1n0g = s(&i1n0g, &m1n0g, nil, kT, &e1n0g)
+var sa3wI = f("publicKeyMaterial", &iL0Ya, nil, nil, ks, &ea3wI)
+var s0iZh = f("name", &i1ZaD, nil, nil, ks, &e0iZh)
+var sTfuZ = f("tags", &ioKcR, &moKcR, nil, kM, &eTfuZ)
+var sEt9n = s(&iEt9n, &mEt9n, nil, kT, &eEt9n)
+var si6lH = f("keyPair", &izU5x, &mzU5x, nil, kT, &ei6lH)
+var s1r77 = s(&i1r77, &m1r77, nil, kT, &e1r77)
+var sguc6 = f("channelArn", &ijmCI, nil, nil, ks, &eguc6)
+var s8Lpd = f("durationSeconds", &i02a1, nil, nil, ki, &e8Lpd)
+var sngpP = f("adBreakId", &iee2R, nil, nil, ks, &engpP)
+var ssEUy = f("targetStartAt", &ilmv1, nil, &t63, kt, &esEUy)
+var sYBdB = s(&iYBdB, &mYBdB, nil, kT, &eYBdB)
+var sQD50 = f("adBreakId", &iee2R, nil, nil, ks, &eQD50)
+var sB47t = f("targetStartAt", &ilmv1, nil, &t63, kt, &eB47t)
+var s9eu4 = s(&i9eu4, &m9eu4, nil, kT, &e9eu4)
+var sicc4 = f("nextToken", &iMfLZ, nil, nil, ks, &eicc4)
+var s0mKN = f("maxResults", &ieKPg, nil, nil, ki, &e0mKN)
+var sTlHV = s(&iTlHV, &mTlHV, nil, kT, &eTlHV)
+var sHlEe = f("adConfigurations", &ir356, &mr356, nil, kL, &eHlEe)
+var s86Gv = f("nextToken", &iMfLZ, nil, nil, ks, &e86Gv)
+var stQWf = s(&itQWf, &mtQWf, nil, kT, &etQWf)
+var ssErH = f("filterByName", &iOosH, nil, nil, ks, &esErH)
+var sUbvI = f("filterByRecordingConfigurationArn", &iUbrp, nil, nil, ks, &eUbvI)
+var sN0hH = f("filterByPlaybackRestrictionPolicyArn", &ib59S, nil, nil, ks, &eN0hH)
+var s0Jck = f("filterByAdConfigurationArn", &iw7g9, nil, nil, ks, &e0Jck)
+var sVTSj = f("filterByFailoverSlateConfigurationArn", &i5VmW, nil, nil, ks, &eVTSj)
+var sb0Uz = f("nextToken", &iMfLZ, nil, nil, ks, &eb0Uz)
+var sCPgG = f("maxResults", &i1B25, nil, nil, ki, &eCPgG)
+var szPjx = s(&izPjx, &mzPjx, nil, kT, &ezPjx)
+var sXGaR = f("channels", &iX02K, &mX02K, nil, kL, &eXGaR)
+var sXy9a = f("nextToken", &iMfLZ, nil, nil, ks, &eXy9a)
+var sk0Q7 = s(&ik0Q7, &mk0Q7, nil, kT, &ek0Q7)
+var sWLHj = f("nextToken", &iMfLZ, nil, nil, ks, &eWLHj)
+var sCdnj = f("maxResults", &ibEHI, nil, nil, ki, &eCdnj)
+var sb2Wo = s(&ib2Wo, &mb2Wo, nil, kT, &eb2Wo)
+var sBx33 = f("failoverSlateConfigurations", &iSur3, &mSur3, nil, kL, &eBx33)
+var sBnR7 = f("nextToken", &iMfLZ, nil, nil, ks, &eBnR7)
+var sDK9O = s(&iDK9O, &mDK9O, nil, kT, &eDK9O)
+var sJnSD = f("nextToken", &iMfLZ, nil, nil, ks, &eJnSD)
+var sbPps = f("maxResults", &iiMCh, nil, nil, ki, &ebPps)
+var s1GuE = s(&i1GuE, &m1GuE, nil, kT, &e1GuE)
+var sxseY = f("keyPairs", &iTr4q, &mTr4q, nil, kL, &exseY)
+var sWhhw = f("nextToken", &iMfLZ, nil, nil, ks, &eWhhw)
+var sBzEK = s(&iBzEK, &mBzEK, nil, kT, &eBzEK)
+var sV0uk = f("nextToken", &iMfLZ, nil, nil, ks, &eV0uk)
+var s9pN9 = f("maxResults", &i23nw, nil, nil, ki, &e9pN9)
+var s2uBJ = s(&i2uBJ, &m2uBJ, nil, kT, &e2uBJ)
+var sujYE = f("playbackRestrictionPolicies", &iaZIa, &maZIa, nil, kL, &eujYE)
+var sHLsG = f("nextToken", &iMfLZ, nil, nil, ks, &eHLsG)
+var slMMT = s(&ilMMT, &mlMMT, nil, kT, &elMMT)
+var swaE9 = f("nextToken", &iMfLZ, nil, nil, ks, &ewaE9)
+var swAUh = f("maxResults", &igg6P, nil, nil, ki, &ewAUh)
+var skl79 = s(&ikl79, &mkl79, nil, kT, &ekl79)
+var sNQmo = f("recordingConfigurations", &iCYZU, &mCYZU, nil, kL, &eNQmo)
+var s9oO4 = f("nextToken", &iMfLZ, nil, nil, ks, &e9oO4)
+var sk7Ah = s(&ik7Ah, &mk7Ah, nil, kT, &ek7Ah)
+var syo1W = f("channelArn", &ijmCI, nil, nil, ks, &eyo1W)
+var szBDX = f("nextToken", &iMfLZ, nil, nil, ks, &ezBDX)
+var ss240 = f("maxResults", &iaxIg, nil, nil, ki, &es240)
+var sqZNz = s(&iqZNz, &mqZNz, nil, kT, &eqZNz)
+var sG0yX = f("streamKeys", &iDNBe, &mDNBe, nil, kL, &eG0yX)
+var sLoS1 = f("nextToken", &iMfLZ, nil, nil, ks, &eLoS1)
+var sYfnv = s(&iYfnv, &mYfnv, nil, kT, &eYfnv)
+var sjrqj = f("channelArn", &ijmCI, nil, nil, ks, &ejrqj)
+var sYFjX = f("nextToken", &iMfLZ, nil, nil, ks, &eYFjX)
+var sj5s0 = f("maxResults", &ieXeQ, nil, nil, ki, &ej5s0)
+var soJi2 = s(&ioJi2, &moJi2, nil, kT, &eoJi2)
+var sGy4P = f("streamSessions", &iioho, &mioho, nil, kL, &eGy4P)
+var stwDb = f("nextToken", &iMfLZ, nil, nil, ks, &etwDb)
+var sEo0U = s(&iEo0U, &mEo0U, nil, kT, &eEo0U)
+var s2fqJ = f("filterBy", &iblv9, &mblv9, nil, kT, &e2fqJ)
+var s7vMO = f("nextToken", &iMfLZ, nil, nil, ks, &e7vMO)
+var slcwl = f("maxResults", &ieXeQ, nil, nil, ki, &elcwl)
+var sqyHK = s(&iqyHK, &mqyHK, nil, kT, &eqyHK)
+var sb0Vo = f("streams", &iWK4S, &mWK4S, nil, kL, &eb0Vo)
+var sASZl = f("nextToken", &iMfLZ, nil, nil, ks, &eASZl)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iL3Ec, nil, &t67, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kM, &eHWdi)
+var smgG6 = s(&imgG6, &mmgG6, nil, kT, &emgG6)
+var sV6K7 = f("channelArn", &ijmCI, nil, nil, ks, &eV6K7)
+var sgWnY = f("metadata", &iy9xA, nil, &t61, ks, &egWnY)
+var sxpwK = s(&ixpwK, &mxpwK, nil, kT, &expwK)
+var s5YRP = f("channelArn", &ijmCI, nil, nil, ks, &e5YRP)
+var s3kQc = f("viewerId", &iZnRs, nil, nil, ks, &e3kQc)
+var sMYhB = f("viewerSessionVersionsLessThanOrEqualTo", &iLonn, nil, nil, ki, &eMYhB)
+var sq2ah = s(&iq2ah, nil, nil, kT, &eq2ah)
+var so6VO = s(&io6VO, &mo6VO, nil, kT, &eo6VO)
+var s6h4K = f("channelArn", &ijmCI, nil, nil, ks, &e6h4K)
+var sPlVX = s(&iPlVX, nil, nil, kT, &ePlVX)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iL3Ec, nil, &t67, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iL3Ec, nil, &t67, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t68, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var spvci = s(&ipvci, &mpvci, nil, kT, &epvci)
+var sWpcX = f("arn", &iXN9y, nil, nil, ks, &eWpcX)
+var sM2Ch = f("name", &irLCb, nil, nil, ks, &eM2Ch)
+var sdHXU = f("mediaTailorPlaybackConfigurations", &iwVLH, &mwVLH, nil, kL, &edHXU)
+var sLfnN = f("postRollConfiguration", &iry6Q, &mry6Q, nil, kT, &eLfnN)
+var siVmn = s(&iiVmn, &miVmn, nil, kT, &eiVmn)
+var sBMan = f("adConfiguration", &igwTR, &mgwTR, nil, kT, &eBMan)
+var s3XIt = s(&i3XIt, &m3XIt, nil, kT, &e3XIt)
+var sgxcM = f("arn", &ijmCI, nil, nil, ks, &egxcM)
+var s5ww8 = f("name", &iOosH, nil, nil, ks, &e5ww8)
+var ssNAn = f("latencyMode", &ijJph, nil, nil, ks, &esNAn)
+var syJg0 = f("type", &iQCGo, &mQCGo, nil, ke, &eyJg0)
+var sUQoC = f("authorized", &iQ92R, nil, nil, kz, &eUQoC)
+var sJpjG = f("recordingConfigurationArn", &iUbrp, nil, nil, ks, &eJpjG)
+var sNWUp = f("insecureIngest", &iQ92R, nil, nil, kz, &eNWUp)
+var ssnAq = f("preset", &icE1m, &mcE1m, nil, ke, &esnAq)
+var sTeVu = f("playbackRestrictionPolicyArn", &ib59S, nil, nil, ks, &eTeVu)
+var sfTtW = f("multitrackInputConfiguration", &ilqgq, &mlqgq, nil, kT, &efTtW)
+var sLIMk = f("containerFormat", &iUbxI, nil, nil, ks, &eLIMk)
+var sPLBa = f("adConfigurationArn", &iw7g9, nil, nil, ks, &ePLBa)
+var siGW7 = f("failoverSlateConfigurationArn", &i5VmW, nil, nil, ks, &eiGW7)
+var s17Dc = s(&i17Dc, &m17Dc, nil, kT, &e17Dc)
+var st7Bt = f("channel", &imc8J, &mmc8J, nil, kT, &et7Bt)
+var s3ccz = s(&i3ccz, &m3ccz, nil, kT, &e3ccz)
+var svMF3 = f("arn", &ix7W9, nil, nil, ks, &evMF3)
+var sXAzq = f("name", &icxuF, nil, nil, ks, &eXAzq)
+var sJH0W = f("activationThresholdSeconds", &iQ3PR, nil, nil, ki, &eJH0W)
+var sPf5h = f("minSlateDisplaySeconds", &ieLHZ, nil, nil, ki, &ePf5h)
+var sOIRJ = f("maxSlateDisplaySeconds", &itYaN, nil, nil, ki, &eOIRJ)
+var saYUp = s(&iaYUp, &maYUp, nil, kT, &eaYUp)
+var scjtd = f("failoverSlateConfiguration", &i7UBt, &m7UBt, nil, kT, &ecjtd)
+var sZfLK = s(&iZfLK, &mZfLK, nil, kT, &eZfLK)
+var s82Po = f("arn", &iEhCp, nil, nil, ks, &e82Po)
+var s8245 = f("allowedCountries", &iKS43, &mKS43, nil, kL, &e8245)
+var sbCQq = f("allowedOrigins", &iAMOi, &mAMOi, nil, kL, &ebCQq)
+var sEaIg = f("enableStrictOriginEnforcement", &iN0RE, nil, nil, kz, &eEaIg)
+var scvSm = f("name", &ir2oz, nil, nil, ks, &ecvSm)
+var sOyso = s(&iOyso, &mOyso, nil, kT, &eOyso)
+var ssrtP = f("playbackRestrictionPolicy", &ixWKF, &mxWKF, nil, kT, &esrtP)
+
+var BatchGetChannel = &s3MRK
+
+var BatchGetStreamKey = &skx9z
+
+var BatchStartViewerSessionRevocation = &s5cjK
+
+var CreateAdConfiguration = &stJte
+
+var CreateChannel = &sl2tk
+
+var CreateFailoverSlateConfiguration = &sfw2Q
+
+var CreatePlaybackRestrictionPolicy = &sMHnc
+
+var CreateRecordingConfiguration = &sL036
+
+var CreateStreamKey = &sZrHQ
+
+var DeleteAdConfiguration = &sP8qh
+
+var DeleteChannel = &sNjYG
+
+var DeleteFailoverSlateConfiguration = &skz2E
+
+var DeletePlaybackKeyPair = &sH6Pw
+
+var DeletePlaybackRestrictionPolicy = &sjix2
+
+var DeleteRecordingConfiguration = &sLnMp
+
+var DeleteStreamKey = &sSFI4
+
+var GetAdConfiguration = &sIorI
+
+var GetChannel = &s9TDX
+
+var GetFailoverSlateConfiguration = &si3fk
+
+var GetPlaybackKeyPair = &sxiUl
+
+var GetPlaybackRestrictionPolicy = &s98P3
+
+var GetRecordingConfiguration = &sw1XL
+
+var GetStream = &s2nRY
+
+var GetStreamKey = &sZEER
+
+var GetStreamSession = &sGr6D
+
+var ImportPlaybackKeyPair = &sGEuo
+
+var InsertAdBreak = &sEx3S
+
+var ListAdConfigurations = &sYas0
+
+var ListChannels = &s6PzG
+
+var ListFailoverSlateConfigurations = &s8x1D
+
+var ListPlaybackKeyPairs = &scC1M
+
+var ListPlaybackRestrictionPolicies = &sgO8F
+
+var ListRecordingConfigurations = &s5RZF
+
+var ListStreamKeys = &soWN4
+
+var ListStreams = &sgfaK
+
+var ListStreamSessions = &s5xRe
+
+var ListTagsForResource = &sM9Sf
+
+var PutMetadata = &sjJsA
+
+var StartViewerSessionRevocation = &sl9UC
+
+var StopStream = &sg04E
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAdConfiguration = &sczex
+
+var UpdateChannel = &sY72D
+
+var UpdateFailoverSlateConfiguration = &ssXfN
+
+var UpdatePlaybackRestrictionPolicy = &sFgWh
+
+var _AmazonInteractiveVideoService = &srEvC
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_accessControlAllowOrigin = &sImiq
+var AccessDeniedException_accessControlExposeHeaders = &sr1Om
+var AccessDeniedException_cacheControl = &s7eCi
+var AccessDeniedException_contentSecurityPolicy = &sBfAQ
+var AccessDeniedException_strictTransportSecurity = &s3pci
+var AccessDeniedException_xContentTypeOptions = &sZSWT
+var AccessDeniedException_xFrameOptions = &sbVHl
+var AccessDeniedException_xAmznErrorType = &si8b6
+var AccessDeniedException_exceptionMessage = &sWb3J
+
+var _AdBreakId = &see2R
+
+var AdConfiguration = &sgwTR
+var AdConfiguration_arn = &sa4WF
+var AdConfiguration_name = &s1Z6T
+var AdConfiguration_mediaTailorPlaybackConfigurations = &sYKae
+var AdConfiguration_postRollConfiguration = &sLsRN
+var AdConfiguration_tags = &sx0r0
+
+var _AdConfigurationArn = &sXN9y
+
+var _AdConfigurationList = &sr356
+var _AdConfigurationList_member = &szb7W
+
+var _AdConfigurationName = &srLCb
+
+var AdConfigurationSummary = &s3qOp
+var AdConfigurationSummary_arn = &sKheM
+var AdConfigurationSummary_name = &sAWXM
+var AdConfigurationSummary_mediaTailorPlaybackConfigurations = &s6Vbc
+var AdConfigurationSummary_postRollConfiguration = &sSRHz
+var AdConfigurationSummary_tags = &sW13C
+
+var _AdDurationSeconds = &s02a1
+
+var AudioConfiguration = &sk7mX
+var AudioConfiguration_codec = &sENTU
+var AudioConfiguration_targetBitrate = &sODVz
+var AudioConfiguration_sampleRate = &sEtpL
+var AudioConfiguration_channels = &sc5gx
+var AudioConfiguration_track = &su5Z0
+
+var _AudioConfigurationList = &sEGlN
+var _AudioConfigurationList_member = &svfub
+
+var BatchError = &sQjWr
+var BatchError_arn = &sRYkS
+var BatchError_code = &sE5ko
+var BatchError_message = &sqDbb
+
+var _BatchErrors = &s8QRD
+var _BatchErrors_member = &sbDCy
+
+var BatchStartViewerSessionRevocationError = &snmHG
+var BatchStartViewerSessionRevocationError_channelArn = &sIdrh
+var BatchStartViewerSessionRevocationError_viewerId = &sZZsd
+var BatchStartViewerSessionRevocationError_code = &sOak0
+var BatchStartViewerSessionRevocationError_message = &smqLu
+
+var _BatchStartViewerSessionRevocationErrors = &sF58Y
+var _BatchStartViewerSessionRevocationErrors_member = &sY7EG
+
+var BatchStartViewerSessionRevocationViewerSession = &sMfsc
+var BatchStartViewerSessionRevocationViewerSession_channelArn = &ssPKq
+var BatchStartViewerSessionRevocationViewerSession_viewerId = &s6he9
+var BatchStartViewerSessionRevocationViewerSession_viewerSessionVersionsLessThanOrEqualTo = &sndv7
+
+var _BatchStartViewerSessionRevocationViewerSessionList = &sTuGx
+var _BatchStartViewerSessionRevocationViewerSessionList_member = &s5RaH
+
+var _Boolean = &sQ92R
+
+var Channel = &smc8J
+var Channel_arn = &sWaV2
+var Channel_name = &sQCQE
+var Channel_latencyMode = &su9ii
+var Channel_type = &sJEL8
+var Channel_recordingConfigurationArn = &ss93d
+var Channel_ingestEndpoint = &swM0i
+var Channel_playbackUrl = &stjMh
+var Channel_authorized = &smjc8
+var Channel_tags = &sv2KN
+var Channel_insecureIngest = &s8nuf
+var Channel_preset = &sSej1
+var Channel_srt = &sOHkJ
+var Channel_playbackRestrictionPolicyArn = &sXrKw
+var Channel_multitrackInputConfiguration = &sYQqO
+var Channel_containerFormat = &spirR
+var Channel_adConfigurationArn = &sJqV9
+var Channel_failoverSlateConfigurationArn = &snY8C
+
+var _ChannelAdConfigurationArn = &sw7g9
+
+var _ChannelArn = &sjmCI
+
+var _ChannelArnList = &sEC3E
+var _ChannelArnList_member = &sdvDa
+
+var _ChannelFailoverSlateConfigurationArn = &s5VmW
+
+var _ChannelLatencyMode = &sjJph
+
+var _ChannelList = &sX02K
+var _ChannelList_member = &sZZez
+
+var _ChannelName = &sOosH
+
+var ChannelNotBroadcasting = &sdTdj
+var ChannelNotBroadcasting_accessControlAllowOrigin = &s50Is
+var ChannelNotBroadcasting_accessControlExposeHeaders = &s3VWy
+var ChannelNotBroadcasting_cacheControl = &s8v8G
+var ChannelNotBroadcasting_contentSecurityPolicy = &s2MNk
+var ChannelNotBroadcasting_strictTransportSecurity = &sWlEj
+var ChannelNotBroadcasting_xContentTypeOptions = &se2uf
+var ChannelNotBroadcasting_xFrameOptions = &sMvht
+var ChannelNotBroadcasting_xAmznErrorType = &sn1kV
+var ChannelNotBroadcasting_exceptionMessage = &sptlx
+
+var _ChannelPlaybackRestrictionPolicyArn = &sb59S
+
+var _ChannelRecordingConfigurationArn = &sUbrp
+
+var _Channels = &sR0QY
+var _Channels_member = &sBnMm
+
+var ChannelSummary = &szm9q
+var ChannelSummary_arn = &sJfA4
+var ChannelSummary_name = &s4NQK
+var ChannelSummary_latencyMode = &sUBdN
+var ChannelSummary_authorized = &s0QpT
+var ChannelSummary_recordingConfigurationArn = &sOoBt
+var ChannelSummary_tags = &sU3hn
+var ChannelSummary_insecureIngest = &s4RJC
+var ChannelSummary_type = &sPwVM
+var ChannelSummary_preset = &snsv1
+var ChannelSummary_playbackRestrictionPolicyArn = &sgx3V
+var ChannelSummary_adConfigurationArn = &sea8O
+var ChannelSummary_failoverSlateConfigurationArn = &sXZV5
+
+var ChannelType = &sQCGo
+var ChannelType_BasicChannelType = &syTP1
+var ChannelType_StandardChannelType = &sTmi7
+var ChannelType_AdvancedSDChannelType = &s64hh
+var ChannelType_AdvancedHDChannelType = &ss0ge
+
+var ConflictException = &srXRE
+var ConflictException_accessControlAllowOrigin = &ssaTu
+var ConflictException_accessControlExposeHeaders = &sYaAy
+var ConflictException_cacheControl = &srRCY
+var ConflictException_contentSecurityPolicy = &sM8Zv
+var ConflictException_strictTransportSecurity = &sX0py
+var ConflictException_xContentTypeOptions = &sKGU6
+var ConflictException_xFrameOptions = &sH7Sq
+var ConflictException_xAmznErrorType = &sxTXM
+var ConflictException_exceptionMessage = &sYMsC
+
+var _ContainerFormat = &sUbxI
+
+var DestinationConfiguration = &sbQK4
+var DestinationConfiguration_s3 = &sIQ4e
+
+var _errorCode = &sbJCX
+
+var _errorMessage = &slIeI
+
+var _FailoverSlateActivationThresholdSeconds = &sQ3PR
+
+var FailoverSlateConfiguration = &s7UBt
+var FailoverSlateConfiguration_arn = &sskMf
+var FailoverSlateConfiguration_name = &sRC7u
+var FailoverSlateConfiguration_activationThresholdSeconds = &slezn
+var FailoverSlateConfiguration_minSlateDisplaySeconds = &sdGvk
+var FailoverSlateConfiguration_maxSlateDisplaySeconds = &sVZCE
+var FailoverSlateConfiguration_state = &smdeb
+var FailoverSlateConfiguration_tags = &spYRk
+
+var _FailoverSlateConfigurationArn = &sx7W9
+
+var _FailoverSlateConfigurationList = &sSur3
+var _FailoverSlateConfigurationList_member = &sXn3V
+
+var _FailoverSlateConfigurationName = &scxuF
+
+var _FailoverSlateConfigurationState = &siAjy
+
+var FailoverSlateConfigurationSummary = &scpTT
+var FailoverSlateConfigurationSummary_arn = &s0j5C
+var FailoverSlateConfigurationSummary_name = &sbeS3
+var FailoverSlateConfigurationSummary_activationThresholdSeconds = &sysMq
+var FailoverSlateConfigurationSummary_minSlateDisplaySeconds = &s41uU
+var FailoverSlateConfigurationSummary_maxSlateDisplaySeconds = &saSSZ
+var FailoverSlateConfigurationSummary_state = &sfRbA
+var FailoverSlateConfigurationSummary_tags = &sK1j0
+
+var _FailoverSlateMaxDisplaySeconds = &stYaN
+
+var _FailoverSlateMinDisplaySeconds = &seLHZ
+
+var IngestConfiguration = &sWYjB
+var IngestConfiguration_video = &sLgYj
+var IngestConfiguration_audio = &su79K
+
+var IngestConfigurations = &sZ5f0
+var IngestConfigurations_videoConfigurations = &sl6N9
+var IngestConfigurations_audioConfigurations = &s5I6A
+
+var _IngestEndpoint = &sQekf
+
+var _InsecureIngest = &sgM92
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_accessControlAllowOrigin = &sxJ9U
+var InternalServerException_accessControlExposeHeaders = &sscST
+var InternalServerException_cacheControl = &sBQe3
+var InternalServerException_contentSecurityPolicy = &szrDR
+var InternalServerException_strictTransportSecurity = &sYcsQ
+var InternalServerException_xContentTypeOptions = &saOUD
+var InternalServerException_xFrameOptions = &s31sY
+var InternalServerException_xAmznErrorType = &srnjm
+var InternalServerException_exceptionMessage = &sGcYM
+
+var _IsAuthorized = &sqRcS
+
+var _IsMultitrackInputEnabled = &sVYEL
+
+var _MaxAdConfigurationResults = &seKPg
+
+var _MaxChannelResults = &s1B25
+
+var _MaxFailoverSlateConfigurationResults = &sbEHI
+
+var _MaxPlaybackKeyPairResults = &siMCh
+
+var _MaxPlaybackRestrictionPolicyResults = &s23nw
+
+var _MaxRecordingConfigurationResults = &sgg6P
+
+var _MaxStreamKeyResults = &saxIg
+
+var _MaxStreamResults = &seXeQ
+
+var MediaTailorPlaybackConfiguration = &sVFto
+var MediaTailorPlaybackConfiguration_playbackConfigurationArn = &shtJR
+
+var _MediaTailorPlaybackConfigurationArn = &sgkNr
+
+var _MediaTailorPlaybackConfigurationsList = &swVLH
+var _MediaTailorPlaybackConfigurationsList_member = &srC5s
+
+var MultitrackInputConfiguration = &slqgq
+var MultitrackInputConfiguration_enabled = &s8Q7q
+var MultitrackInputConfiguration_policy = &spBqO
+var MultitrackInputConfiguration_maximumResolution = &swRpZ
+
+var MultitrackMaximumResolution = &s7bzH
+var MultitrackMaximumResolution_SD = &s6qtS
+var MultitrackMaximumResolution_HD = &sNgBD
+var MultitrackMaximumResolution_FULL_HD = &sA1cv
+
+var MultitrackPolicy = &sQOLn
+var MultitrackPolicy_ALLOW = &siZs5
+var MultitrackPolicy_REQUIRE = &sP0CJ
+
+var _PaginationToken = &sMfLZ
+
+var PendingVerification = &sCioX
+var PendingVerification_accessControlAllowOrigin = &s3D6w
+var PendingVerification_accessControlExposeHeaders = &sN3i0
+var PendingVerification_cacheControl = &sgxt2
+var PendingVerification_contentSecurityPolicy = &s8NVN
+var PendingVerification_strictTransportSecurity = &su6iQ
+var PendingVerification_xContentTypeOptions = &sMt4k
+var PendingVerification_xFrameOptions = &sDk9u
+var PendingVerification_xAmznErrorType = &sErti
+var PendingVerification_exceptionMessage = &siMvP
+
+var PlaybackKeyPair = &szU5x
+var PlaybackKeyPair_arn = &slHb5
+var PlaybackKeyPair_name = &s2qit
+var PlaybackKeyPair_fingerprint = &sCaq3
+var PlaybackKeyPair_tags = &s8gEm
+
+var _PlaybackKeyPairArn = &sqXHL
+
+var _PlaybackKeyPairFingerprint = &s19R2
+
+var _PlaybackKeyPairList = &sTr4q
+var _PlaybackKeyPairList_member = &sYuKr
+
+var _PlaybackKeyPairName = &s1ZaD
+
+var PlaybackKeyPairSummary = &sTaQq
+var PlaybackKeyPairSummary_arn = &slVzk
+var PlaybackKeyPairSummary_name = &sNuIA
+var PlaybackKeyPairSummary_tags = &sg0Hn
+
+var _PlaybackPublicKeyMaterial = &sL0Ya
+
+var PlaybackRestrictionPolicy = &sxWKF
+var PlaybackRestrictionPolicy_arn = &stkZX
+var PlaybackRestrictionPolicy_allowedCountries = &sxYer
+var PlaybackRestrictionPolicy_allowedOrigins = &sOb8p
+var PlaybackRestrictionPolicy_enableStrictOriginEnforcement = &spYHM
+var PlaybackRestrictionPolicy_name = &sBzEW
+var PlaybackRestrictionPolicy_tags = &saMSZ
+
+var _PlaybackRestrictionPolicyAllowedCountry = &sSf2c
+
+var _PlaybackRestrictionPolicyAllowedCountryList = &sKS43
+var _PlaybackRestrictionPolicyAllowedCountryList_member = &sKyy4
+
+var _PlaybackRestrictionPolicyAllowedOrigin = &sSE8l
+
+var _PlaybackRestrictionPolicyAllowedOriginList = &sAMOi
+var _PlaybackRestrictionPolicyAllowedOriginList_member = &sxG91
+
+var _PlaybackRestrictionPolicyArn = &sEhCp
+
+var _PlaybackRestrictionPolicyEnableStrictOriginEnforcement = &sN0RE
+
+var _PlaybackRestrictionPolicyList = &saZIa
+var _PlaybackRestrictionPolicyList_member = &saoib
+
+var _PlaybackRestrictionPolicyName = &sr2oz
+
+var PlaybackRestrictionPolicySummary = &sUlma
+var PlaybackRestrictionPolicySummary_arn = &slpVw
+var PlaybackRestrictionPolicySummary_allowedCountries = &siM9V
+var PlaybackRestrictionPolicySummary_allowedOrigins = &sCLe3
+var PlaybackRestrictionPolicySummary_enableStrictOriginEnforcement = &s1UkP
+var PlaybackRestrictionPolicySummary_name = &sQUBR
+var PlaybackRestrictionPolicySummary_tags = &st5rU
+
+var _PlaybackURL = &sc8rt
+
+var PostRollConfiguration = &sry6Q
+var PostRollConfiguration_durationSeconds = &smOBQ
+var PostRollConfiguration_enabled = &slfso
+
+var RecordingConfiguration = &snW7H
+var RecordingConfiguration_arn = &sQKOd
+var RecordingConfiguration_name = &sQy2U
+var RecordingConfiguration_destinationConfiguration = &s8geZ
+var RecordingConfiguration_state = &sysYM
+var RecordingConfiguration_tags = &syUIG
+var RecordingConfiguration_thumbnailConfiguration = &sLS37
+var RecordingConfiguration_recordingReconnectWindowSeconds = &sPm9K
+var RecordingConfiguration_renditionConfiguration = &s1u54
+
+var _RecordingConfigurationArn = &sIetT
+
+var _RecordingConfigurationList = &sCYZU
+var _RecordingConfigurationList_member = &s2rPp
+
+var _RecordingConfigurationName = &sF4jh
+
+var _RecordingConfigurationState = &soPow
+
+var RecordingConfigurationSummary = &sSLxD
+var RecordingConfigurationSummary_arn = &sAeXp
+var RecordingConfigurationSummary_name = &szJoY
+var RecordingConfigurationSummary_destinationConfiguration = &ssyFw
+var RecordingConfigurationSummary_state = &soaf6
+var RecordingConfigurationSummary_tags = &s7hbX
+
+var _RecordingMode = &s2eWB
+
+var _RecordingReconnectWindowSeconds = &svF5Y
+
+var RenditionConfiguration = &sOHlA
+var RenditionConfiguration_renditionSelection = &sbJSb
+var RenditionConfiguration_renditions = &soMCm
+
+var RenditionConfigurationRendition = &sDhHf
+var RenditionConfigurationRendition_SD = &sBDdv
+var RenditionConfigurationRendition_HD = &sy3JQ
+var RenditionConfigurationRendition_FULL_HD = &s5ahk
+var RenditionConfigurationRendition_LOWEST_RESOLUTION = &spvw1
+
+var _RenditionConfigurationRenditionList = &swVGK
+var _RenditionConfigurationRenditionList_member = &sG08Y
+
+var _RenditionConfigurationRenditionSelection = &svrgS
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_accessControlAllowOrigin = &sCQyP
+var ResourceNotFoundException_accessControlExposeHeaders = &sVleM
+var ResourceNotFoundException_cacheControl = &sWSyO
+var ResourceNotFoundException_contentSecurityPolicy = &sFSQe
+var ResourceNotFoundException_strictTransportSecurity = &sHjYk
+var ResourceNotFoundException_xContentTypeOptions = &szhOb
+var ResourceNotFoundException_xFrameOptions = &s2VAB
+var ResourceNotFoundException_xAmznErrorType = &selsr
+var ResourceNotFoundException_exceptionMessage = &sQLTC
+
+var _S3DestinationBucketName = &sxA1A
+
+var S3DestinationConfiguration = &sxPup
+var S3DestinationConfiguration_bucketName = &s0oW6
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_accessControlAllowOrigin = &szrlk
+var ServiceQuotaExceededException_accessControlExposeHeaders = &sNB9T
+var ServiceQuotaExceededException_cacheControl = &swrZy
+var ServiceQuotaExceededException_contentSecurityPolicy = &sNhFS
+var ServiceQuotaExceededException_strictTransportSecurity = &soiLD
+var ServiceQuotaExceededException_xContentTypeOptions = &s74h5
+var ServiceQuotaExceededException_xFrameOptions = &skKYN
+var ServiceQuotaExceededException_xAmznErrorType = &stIqu
+var ServiceQuotaExceededException_exceptionMessage = &s1xMW
+
+var ServiceUnavailable = &siYo5
+var ServiceUnavailable_accessControlAllowOrigin = &sI5u9
+var ServiceUnavailable_accessControlExposeHeaders = &sfEpF
+var ServiceUnavailable_cacheControl = &slhar
+var ServiceUnavailable_contentSecurityPolicy = &surJF
+var ServiceUnavailable_strictTransportSecurity = &smIfB
+var ServiceUnavailable_xContentTypeOptions = &s84m9
+var ServiceUnavailable_xFrameOptions = &szz7L
+var ServiceUnavailable_xAmznErrorType = &sQalY
+var ServiceUnavailable_exceptionMessage = &smGjF
+
+var Srt = &sZZtd
+var Srt_endpoint = &s1svd
+var Srt_passphrase = &soWp9
+
+var _SrtEndpoint = &sDypU
+
+var _SrtPassphrase = &sA4Kt
+
+var Stream = &s9qRu
+var Stream_channelArn = &sxQvx
+var Stream_streamId = &sX3KI
+var Stream_playbackUrl = &s6fml
+var Stream_startTime = &shRqO
+var Stream_state = &siLvM
+var Stream_health = &sCjYH
+var Stream_viewerCount = &siKKD
+
+var StreamEvent = &sktGY
+var StreamEvent_name = &ssGBj
+var StreamEvent_type = &syTcc
+var StreamEvent_eventTime = &sAXRU
+var StreamEvent_code = &szLd6
+
+var _StreamEvents = &sSQUQ
+var _StreamEvents_member = &slMfW
+
+var StreamFilters = &sblv9
+var StreamFilters_health = &sjlsx
+
+var _StreamHealth = &sVkFT
+
+var _StreamId = &sCgeb
+
+var StreamKey = &szkh7
+var StreamKey_arn = &szftt
+var StreamKey_value = &sgOca
+var StreamKey_channelArn = &scRum
+var StreamKey_tags = &szC7w
+
+var _StreamKeyArn = &sskpj
+
+var _StreamKeyArnList = &sPqEp
+var _StreamKeyArnList_member = &smxWx
+
+var _StreamKeyList = &sDNBe
+var _StreamKeyList_member = &sLzwG
+
+var _StreamKeys = &sP7Mi
+var _StreamKeys_member = &sEDUx
+
+var StreamKeySummary = &s7zXz
+var StreamKeySummary_arn = &s0hrX
+var StreamKeySummary_channelArn = &sgfRC
+var StreamKeySummary_tags = &sXcyr
+
+var _StreamKeyValue = &s4rDi
+
+var _StreamList = &sWK4S
+var _StreamList_member = &sYrTe
+
+var _StreamMetadata = &sy9xA
+
+var StreamSession = &s48iG
+var StreamSession_streamId = &sqkdZ
+var StreamSession_startTime = &snKOT
+var StreamSession_endTime = &sFx5N
+var StreamSession_channel = &svHYv
+var StreamSession_ingestConfiguration = &sUhPh
+var StreamSession_ingestConfigurations = &sWAEa
+var StreamSession_recordingConfiguration = &sHKEJ
+var StreamSession_truncatedEvents = &szj8q
+var StreamSession_failoverSlateConfiguration = &skjBO
+
+var _StreamSessionList = &sioho
+var _StreamSessionList_member = &seaZt
+
+var StreamSessionSummary = &smYpt
+var StreamSessionSummary_streamId = &s8FBL
+var StreamSessionSummary_startTime = &sDvrr
+var StreamSessionSummary_endTime = &sYQ3l
+var StreamSessionSummary_hasErrorEvent = &sU76R
+
+var _StreamStartTime = &seau8
+
+var _StreamState = &scY7p
+
+var StreamSummary = &svr84
+var StreamSummary_channelArn = &sLptL
+var StreamSummary_streamId = &sNQaT
+var StreamSummary_state = &sImj3
+var StreamSummary_health = &smaHP
+var StreamSummary_viewerCount = &skbKq
+var StreamSummary_startTime = &sTV19
+
+var StreamUnavailable = &suNhS
+var StreamUnavailable_accessControlAllowOrigin = &sYe1s
+var StreamUnavailable_accessControlExposeHeaders = &sGHh5
+var StreamUnavailable_cacheControl = &sokQM
+var StreamUnavailable_contentSecurityPolicy = &sdKl1
+var StreamUnavailable_strictTransportSecurity = &spthQ
+var StreamUnavailable_xContentTypeOptions = &sP6jV
+var StreamUnavailable_xFrameOptions = &szWeO
+var StreamUnavailable_xAmznErrorType = &s1Wnl
+var StreamUnavailable_exceptionMessage = &s2Fc0
+
+var _StreamViewerCount = &sQWje
+
+var _String = &sLdlk
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var _TargetIntervalSeconds = &secoc
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_accessControlAllowOrigin = &sPzIQ
+var ThrottlingException_accessControlExposeHeaders = &sOk5D
+var ThrottlingException_cacheControl = &sX5iO
+var ThrottlingException_contentSecurityPolicy = &s7aUM
+var ThrottlingException_strictTransportSecurity = &sUdww
+var ThrottlingException_xContentTypeOptions = &serFl
+var ThrottlingException_xFrameOptions = &sObln
+var ThrottlingException_xAmznErrorType = &sSwGs
+var ThrottlingException_exceptionMessage = &sa5C3
+
+var ThumbnailConfiguration = &svSjF
+var ThumbnailConfiguration_recordingMode = &s9Px9
+var ThumbnailConfiguration_targetIntervalSeconds = &sS2cs
+var ThumbnailConfiguration_resolution = &s71dC
+var ThumbnailConfiguration_storage = &szv1b
+
+var ThumbnailConfigurationResolution = &smXuH
+var ThumbnailConfigurationResolution_SD = &snvhD
+var ThumbnailConfigurationResolution_HD = &sW5s5
+var ThumbnailConfigurationResolution_FULL_HD = &swMDH
+var ThumbnailConfigurationResolution_LOWEST_RESOLUTION = &sc0ms
+
+var _ThumbnailConfigurationStorage = &swOmm
+
+var _ThumbnailConfigurationStorageList = &swGmf
+var _ThumbnailConfigurationStorageList_member = &s297T
+
+var _Time = &slmv1
+
+var TranscodePreset = &scE1m
+var TranscodePreset_HigherBandwidthTranscodePreset = &sgBMc
+var TranscodePreset_ConstrainedBandwidthTranscodePreset = &so1DK
+
+var ValidationException = &sOfYK
+var ValidationException_accessControlAllowOrigin = &sdWqR
+var ValidationException_accessControlExposeHeaders = &sup1J
+var ValidationException_cacheControl = &s0tfA
+var ValidationException_contentSecurityPolicy = &s0LHj
+var ValidationException_strictTransportSecurity = &sn2PE
+var ValidationException_xContentTypeOptions = &sV34X
+var ValidationException_xFrameOptions = &sj2k0
+var ValidationException_xAmznErrorType = &sZQqo
+var ValidationException_exceptionMessage = &sVXn0
+
+var VideoConfiguration = &sU30o
+var VideoConfiguration_avcProfile = &s1ppq
+var VideoConfiguration_avcLevel = &s1Aux
+var VideoConfiguration_codec = &sHyPb
+var VideoConfiguration_encoder = &stHtL
+var VideoConfiguration_targetBitrate = &s28Or
+var VideoConfiguration_targetFramerate = &sFlDp
+var VideoConfiguration_videoHeight = &sMDYR
+var VideoConfiguration_videoWidth = &sv2yI
+var VideoConfiguration_level = &sK66A
+var VideoConfiguration_track = &sl2wd
+var VideoConfiguration_profile = &snW5v
+
+var _VideoConfigurationList = &sqGIB
+var _VideoConfigurationList_member = &sSV2u
+
+var _ViewerId = &sZnRs
+
+var _ViewerSessionVersion = &sLonn
+
+var BatchGetChannelRequest = &sDkc8
+var BatchGetChannelRequest_arns = &sbs8Z
+
+var BatchGetChannelResponse = &sbJTP
+var BatchGetChannelResponse_accessControlAllowOrigin = &s0YFz
+var BatchGetChannelResponse_accessControlExposeHeaders = &sQx3X
+var BatchGetChannelResponse_cacheControl = &swquT
+var BatchGetChannelResponse_contentSecurityPolicy = &sDHBQ
+var BatchGetChannelResponse_strictTransportSecurity = &s1kp7
+var BatchGetChannelResponse_xContentTypeOptions = &sg3zA
+var BatchGetChannelResponse_xFrameOptions = &sG3Mr
+var BatchGetChannelResponse_channels = &soKvI
+var BatchGetChannelResponse_errors = &sajci
+
+var BatchGetStreamKeyRequest = &s74ku
+var BatchGetStreamKeyRequest_arns = &sX2y0
+
+var BatchGetStreamKeyResponse = &sgzxX
+var BatchGetStreamKeyResponse_accessControlAllowOrigin = &sSjvD
+var BatchGetStreamKeyResponse_accessControlExposeHeaders = &sfpUW
+var BatchGetStreamKeyResponse_cacheControl = &syrWz
+var BatchGetStreamKeyResponse_contentSecurityPolicy = &sgnl0
+var BatchGetStreamKeyResponse_strictTransportSecurity = &savFd
+var BatchGetStreamKeyResponse_xContentTypeOptions = &slPBw
+var BatchGetStreamKeyResponse_xFrameOptions = &sFv2o
+var BatchGetStreamKeyResponse_streamKeys = &srijo
+var BatchGetStreamKeyResponse_errors = &slkhv
+
+var BatchStartViewerSessionRevocationRequest = &s6ROu
+var BatchStartViewerSessionRevocationRequest_viewerSessions = &s2HCF
+
+var BatchStartViewerSessionRevocationResponse = &sb1Zx
+var BatchStartViewerSessionRevocationResponse_accessControlAllowOrigin = &s42wJ
+var BatchStartViewerSessionRevocationResponse_accessControlExposeHeaders = &sWdD6
+var BatchStartViewerSessionRevocationResponse_cacheControl = &sLxoT
+var BatchStartViewerSessionRevocationResponse_contentSecurityPolicy = &swDRL
+var BatchStartViewerSessionRevocationResponse_strictTransportSecurity = &sOZb0
+var BatchStartViewerSessionRevocationResponse_xContentTypeOptions = &stLLf
+var BatchStartViewerSessionRevocationResponse_xFrameOptions = &ss5Ox
+var BatchStartViewerSessionRevocationResponse_errors = &sCSHb
+
+var CreateAdConfigurationRequest = &sy2Cf
+var CreateAdConfigurationRequest_name = &sYpsQ
+var CreateAdConfigurationRequest_mediaTailorPlaybackConfigurations = &se2nQ
+var CreateAdConfigurationRequest_postRollConfiguration = &sA5PQ
+var CreateAdConfigurationRequest_tags = &swSIz
+
+var CreateAdConfigurationResponse = &sFGYb
+var CreateAdConfigurationResponse_adConfiguration = &s55Vj
+
+var CreateChannelRequest = &sWkiP
+var CreateChannelRequest_name = &sKMKM
+var CreateChannelRequest_latencyMode = &sd3Ks
+var CreateChannelRequest_type = &sl4Z7
+var CreateChannelRequest_authorized = &soPPO
+var CreateChannelRequest_recordingConfigurationArn = &sdIgl
+var CreateChannelRequest_tags = &sJOkW
+var CreateChannelRequest_insecureIngest = &sarl7
+var CreateChannelRequest_preset = &sqpft
+var CreateChannelRequest_playbackRestrictionPolicyArn = &sLX0I
+var CreateChannelRequest_multitrackInputConfiguration = &steaK
+var CreateChannelRequest_containerFormat = &sDvzN
+var CreateChannelRequest_adConfigurationArn = &sJOex
+var CreateChannelRequest_failoverSlateConfigurationArn = &stBnO
+
+var CreateChannelResponse = &sZHE2
+var CreateChannelResponse_channel = &sJgNe
+var CreateChannelResponse_streamKey = &sxurT
+
+var CreateFailoverSlateConfigurationRequest = &s5R3m
+var CreateFailoverSlateConfigurationRequest_name = &seXKu
+var CreateFailoverSlateConfigurationRequest_activationThresholdSeconds = &syM9g
+var CreateFailoverSlateConfigurationRequest_minSlateDisplaySeconds = &sFl2Y
+var CreateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds = &s3xUk
+var CreateFailoverSlateConfigurationRequest_tags = &sSSFZ
+
+var CreateFailoverSlateConfigurationResponse = &sGLib
+var CreateFailoverSlateConfigurationResponse_failoverSlateConfiguration = &so5b3
+
+var CreatePlaybackRestrictionPolicyRequest = &sNNyV
+var CreatePlaybackRestrictionPolicyRequest_allowedCountries = &srkPR
+var CreatePlaybackRestrictionPolicyRequest_allowedOrigins = &sxAJ6
+var CreatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement = &sNqCk
+var CreatePlaybackRestrictionPolicyRequest_name = &suB98
+var CreatePlaybackRestrictionPolicyRequest_tags = &sRpCY
+
+var CreatePlaybackRestrictionPolicyResponse = &sSRhZ
+var CreatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy = &sjHbU
+
+var CreateRecordingConfigurationRequest = &sb0Eg
+var CreateRecordingConfigurationRequest_name = &s8a1e
+var CreateRecordingConfigurationRequest_destinationConfiguration = &sM09V
+var CreateRecordingConfigurationRequest_tags = &s5dig
+var CreateRecordingConfigurationRequest_thumbnailConfiguration = &squfs
+var CreateRecordingConfigurationRequest_recordingReconnectWindowSeconds = &sDHK7
+var CreateRecordingConfigurationRequest_renditionConfiguration = &sDEgK
+
+var CreateRecordingConfigurationResponse = &spwH8
+var CreateRecordingConfigurationResponse_recordingConfiguration = &sWnEt
+
+var CreateStreamKeyRequest = &sg230
+var CreateStreamKeyRequest_channelArn = &sR0P4
+var CreateStreamKeyRequest_tags = &samr8
+
+var CreateStreamKeyResponse = &sRAX2
+var CreateStreamKeyResponse_streamKey = &sPMQc
+
+var DeleteAdConfigurationRequest = &stKyw
+var DeleteAdConfigurationRequest_arn = &sdITc
+
+var DeleteChannelRequest = &sxNKM
+var DeleteChannelRequest_arn = &sEleM
+
+var DeleteFailoverSlateConfigurationRequest = &ssTdm
+var DeleteFailoverSlateConfigurationRequest_arn = &sRNzE
+
+var DeletePlaybackKeyPairRequest = &sUGTU
+var DeletePlaybackKeyPairRequest_arn = &slppG
+
+var DeletePlaybackKeyPairResponse = &sQJef
+
+var DeletePlaybackRestrictionPolicyRequest = &sMXvy
+var DeletePlaybackRestrictionPolicyRequest_arn = &sgaGB
+
+var DeleteRecordingConfigurationRequest = &sLFAD
+var DeleteRecordingConfigurationRequest_arn = &sZAQh
+
+var DeleteStreamKeyRequest = &sWVOv
+var DeleteStreamKeyRequest_arn = &stjI5
+
+var GetAdConfigurationRequest = &sBf5p
+var GetAdConfigurationRequest_arn = &sDHaT
+
+var GetAdConfigurationResponse = &sgJja
+var GetAdConfigurationResponse_adConfiguration = &sMPLY
+
+var GetChannelRequest = &s3aIK
+var GetChannelRequest_arn = &stJB6
+
+var GetChannelResponse = &szkv4
+var GetChannelResponse_channel = &sbbIW
+
+var GetFailoverSlateConfigurationRequest = &sQGho
+var GetFailoverSlateConfigurationRequest_arn = &s2K3C
+
+var GetFailoverSlateConfigurationResponse = &sjVo5
+var GetFailoverSlateConfigurationResponse_failoverSlateConfiguration = &skO5P
+
+var GetPlaybackKeyPairRequest = &soeC8
+var GetPlaybackKeyPairRequest_arn = &sFJcV
+
+var GetPlaybackKeyPairResponse = &sYtu3
+var GetPlaybackKeyPairResponse_keyPair = &sC5xE
+
+var GetPlaybackRestrictionPolicyRequest = &srQbd
+var GetPlaybackRestrictionPolicyRequest_arn = &s34On
+
+var GetPlaybackRestrictionPolicyResponse = &s4vxu
+var GetPlaybackRestrictionPolicyResponse_playbackRestrictionPolicy = &sCaWJ
+
+var GetRecordingConfigurationRequest = &slIfG
+var GetRecordingConfigurationRequest_arn = &slfya
+
+var GetRecordingConfigurationResponse = &sE8fK
+var GetRecordingConfigurationResponse_recordingConfiguration = &sioh6
+
+var GetStreamRequest = &sNHCN
+var GetStreamRequest_channelArn = &shnNv
+
+var GetStreamKeyRequest = &sUupI
+var GetStreamKeyRequest_arn = &sqUkR
+
+var GetStreamKeyResponse = &svMnF
+var GetStreamKeyResponse_streamKey = &s2QH7
+
+var GetStreamResponse = &sFJ3M
+var GetStreamResponse_stream = &s0Fgi
+
+var GetStreamSessionRequest = &s9ARw
+var GetStreamSessionRequest_channelArn = &svEfN
+var GetStreamSessionRequest_streamId = &sbSzV
+
+var GetStreamSessionResponse = &s8P0A
+var GetStreamSessionResponse_streamSession = &s5JHK
+
+var ImportPlaybackKeyPairRequest = &s1n0g
+var ImportPlaybackKeyPairRequest_publicKeyMaterial = &sa3wI
+var ImportPlaybackKeyPairRequest_name = &s0iZh
+var ImportPlaybackKeyPairRequest_tags = &sTfuZ
+
+var ImportPlaybackKeyPairResponse = &sEt9n
+var ImportPlaybackKeyPairResponse_keyPair = &si6lH
+
+var InsertAdBreakRequest = &s1r77
+var InsertAdBreakRequest_channelArn = &sguc6
+var InsertAdBreakRequest_durationSeconds = &s8Lpd
+var InsertAdBreakRequest_adBreakId = &sngpP
+var InsertAdBreakRequest_targetStartAt = &ssEUy
+
+var InsertAdBreakResponse = &sYBdB
+var InsertAdBreakResponse_adBreakId = &sQD50
+var InsertAdBreakResponse_targetStartAt = &sB47t
+
+var ListAdConfigurationsRequest = &s9eu4
+var ListAdConfigurationsRequest_nextToken = &sicc4
+var ListAdConfigurationsRequest_maxResults = &s0mKN
+
+var ListAdConfigurationsResponse = &sTlHV
+var ListAdConfigurationsResponse_adConfigurations = &sHlEe
+var ListAdConfigurationsResponse_nextToken = &s86Gv
+
+var ListChannelsRequest = &stQWf
+var ListChannelsRequest_filterByName = &ssErH
+var ListChannelsRequest_filterByRecordingConfigurationArn = &sUbvI
+var ListChannelsRequest_filterByPlaybackRestrictionPolicyArn = &sN0hH
+var ListChannelsRequest_filterByAdConfigurationArn = &s0Jck
+var ListChannelsRequest_filterByFailoverSlateConfigurationArn = &sVTSj
+var ListChannelsRequest_nextToken = &sb0Uz
+var ListChannelsRequest_maxResults = &sCPgG
+
+var ListChannelsResponse = &szPjx
+var ListChannelsResponse_channels = &sXGaR
+var ListChannelsResponse_nextToken = &sXy9a
+
+var ListFailoverSlateConfigurationsRequest = &sk0Q7
+var ListFailoverSlateConfigurationsRequest_nextToken = &sWLHj
+var ListFailoverSlateConfigurationsRequest_maxResults = &sCdnj
+
+var ListFailoverSlateConfigurationsResponse = &sb2Wo
+var ListFailoverSlateConfigurationsResponse_failoverSlateConfigurations = &sBx33
+var ListFailoverSlateConfigurationsResponse_nextToken = &sBnR7
+
+var ListPlaybackKeyPairsRequest = &sDK9O
+var ListPlaybackKeyPairsRequest_nextToken = &sJnSD
+var ListPlaybackKeyPairsRequest_maxResults = &sbPps
+
+var ListPlaybackKeyPairsResponse = &s1GuE
+var ListPlaybackKeyPairsResponse_keyPairs = &sxseY
+var ListPlaybackKeyPairsResponse_nextToken = &sWhhw
+
+var ListPlaybackRestrictionPoliciesRequest = &sBzEK
+var ListPlaybackRestrictionPoliciesRequest_nextToken = &sV0uk
+var ListPlaybackRestrictionPoliciesRequest_maxResults = &s9pN9
+
+var ListPlaybackRestrictionPoliciesResponse = &s2uBJ
+var ListPlaybackRestrictionPoliciesResponse_playbackRestrictionPolicies = &sujYE
+var ListPlaybackRestrictionPoliciesResponse_nextToken = &sHLsG
+
+var ListRecordingConfigurationsRequest = &slMMT
+var ListRecordingConfigurationsRequest_nextToken = &swaE9
+var ListRecordingConfigurationsRequest_maxResults = &swAUh
+
+var ListRecordingConfigurationsResponse = &skl79
+var ListRecordingConfigurationsResponse_recordingConfigurations = &sNQmo
+var ListRecordingConfigurationsResponse_nextToken = &s9oO4
+
+var ListStreamKeysRequest = &sk7Ah
+var ListStreamKeysRequest_channelArn = &syo1W
+var ListStreamKeysRequest_nextToken = &szBDX
+var ListStreamKeysRequest_maxResults = &ss240
+
+var ListStreamKeysResponse = &sqZNz
+var ListStreamKeysResponse_streamKeys = &sG0yX
+var ListStreamKeysResponse_nextToken = &sLoS1
+
+var ListStreamSessionsRequest = &sYfnv
+var ListStreamSessionsRequest_channelArn = &sjrqj
+var ListStreamSessionsRequest_nextToken = &sYFjX
+var ListStreamSessionsRequest_maxResults = &sj5s0
+
+var ListStreamSessionsResponse = &soJi2
+var ListStreamSessionsResponse_streamSessions = &sGy4P
+var ListStreamSessionsResponse_nextToken = &stwDb
+
+var ListStreamsRequest = &sEo0U
+var ListStreamsRequest_filterBy = &s2fqJ
+var ListStreamsRequest_nextToken = &s7vMO
+var ListStreamsRequest_maxResults = &slcwl
+
+var ListStreamsResponse = &sqyHK
+var ListStreamsResponse_streams = &sb0Vo
+var ListStreamsResponse_nextToken = &sASZl
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var PutMetadataRequest = &smgG6
+var PutMetadataRequest_channelArn = &sV6K7
+var PutMetadataRequest_metadata = &sgWnY
+
+var StartViewerSessionRevocationRequest = &sxpwK
+var StartViewerSessionRevocationRequest_channelArn = &s5YRP
+var StartViewerSessionRevocationRequest_viewerId = &s3kQc
+var StartViewerSessionRevocationRequest_viewerSessionVersionsLessThanOrEqualTo = &sMYhB
+
+var StartViewerSessionRevocationResponse = &sq2ah
+
+var StopStreamRequest = &so6VO
+var StopStreamRequest_channelArn = &s6h4K
+
+var StopStreamResponse = &sPlVX
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAdConfigurationRequest = &spvci
+var UpdateAdConfigurationRequest_arn = &sWpcX
+var UpdateAdConfigurationRequest_name = &sM2Ch
+var UpdateAdConfigurationRequest_mediaTailorPlaybackConfigurations = &sdHXU
+var UpdateAdConfigurationRequest_postRollConfiguration = &sLfnN
+
+var UpdateAdConfigurationResponse = &siVmn
+var UpdateAdConfigurationResponse_adConfiguration = &sBMan
+
+var UpdateChannelRequest = &s3XIt
+var UpdateChannelRequest_arn = &sgxcM
+var UpdateChannelRequest_name = &s5ww8
+var UpdateChannelRequest_latencyMode = &ssNAn
+var UpdateChannelRequest_type = &syJg0
+var UpdateChannelRequest_authorized = &sUQoC
+var UpdateChannelRequest_recordingConfigurationArn = &sJpjG
+var UpdateChannelRequest_insecureIngest = &sNWUp
+var UpdateChannelRequest_preset = &ssnAq
+var UpdateChannelRequest_playbackRestrictionPolicyArn = &sTeVu
+var UpdateChannelRequest_multitrackInputConfiguration = &sfTtW
+var UpdateChannelRequest_containerFormat = &sLIMk
+var UpdateChannelRequest_adConfigurationArn = &sPLBa
+var UpdateChannelRequest_failoverSlateConfigurationArn = &siGW7
+
+var UpdateChannelResponse = &s17Dc
+var UpdateChannelResponse_channel = &st7Bt
+
+var UpdateFailoverSlateConfigurationRequest = &s3ccz
+var UpdateFailoverSlateConfigurationRequest_arn = &svMF3
+var UpdateFailoverSlateConfigurationRequest_name = &sXAzq
+var UpdateFailoverSlateConfigurationRequest_activationThresholdSeconds = &sJH0W
+var UpdateFailoverSlateConfigurationRequest_minSlateDisplaySeconds = &sPf5h
+var UpdateFailoverSlateConfigurationRequest_maxSlateDisplaySeconds = &sOIRJ
+
+var UpdateFailoverSlateConfigurationResponse = &saYUp
+var UpdateFailoverSlateConfigurationResponse_failoverSlateConfiguration = &scjtd
+
+var UpdatePlaybackRestrictionPolicyRequest = &sZfLK
+var UpdatePlaybackRestrictionPolicyRequest_arn = &s82Po
+var UpdatePlaybackRestrictionPolicyRequest_allowedCountries = &s8245
+var UpdatePlaybackRestrictionPolicyRequest_allowedOrigins = &sbCQq
+var UpdatePlaybackRestrictionPolicyRequest_enableStrictOriginEnforcement = &sEaIg
+var UpdatePlaybackRestrictionPolicyRequest_name = &scvSm
+
+var UpdatePlaybackRestrictionPolicyResponse = &sOyso
+var UpdatePlaybackRestrictionPolicyResponse_playbackRestrictionPolicy = &ssrtP
+
+var AmazonInteractiveVideoService = &smithy.ServiceSchema{Schema: &srEvC, Version: "2020-07-14"}

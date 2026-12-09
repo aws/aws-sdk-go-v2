@@ -7,226 +7,215 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssumeRoleForPodIdentity                                     smithy.SchemaExtensions
-	e_EKSAuthFrontend                                             smithy.SchemaExtensions
-	eAccessDeniedException                                        smithy.SchemaExtensions
-	eAccessDeniedException_message                                smithy.SchemaExtensions
-	eAssumedRoleUser                                              smithy.SchemaExtensions
-	eAssumedRoleUser_arn                                          smithy.SchemaExtensions
-	eAssumedRoleUser_assumeRoleId                                 smithy.SchemaExtensions
-	e_ClusterName                                                 smithy.SchemaExtensions
-	eCredentials                                                  smithy.SchemaExtensions
-	eCredentials_sessionToken                                     smithy.SchemaExtensions
-	eCredentials_secretAccessKey                                  smithy.SchemaExtensions
-	eCredentials_accessKeyId                                      smithy.SchemaExtensions
-	eCredentials_expiration                                       smithy.SchemaExtensions
-	eExpiredTokenException                                        smithy.SchemaExtensions
-	eExpiredTokenException_message                                smithy.SchemaExtensions
-	eInternalServerException                                      smithy.SchemaExtensions
-	eInternalServerException_message                              smithy.SchemaExtensions
-	eInvalidParameterException                                    smithy.SchemaExtensions
-	eInvalidParameterException_message                            smithy.SchemaExtensions
-	eInvalidRequestException                                      smithy.SchemaExtensions
-	eInvalidRequestException_message                              smithy.SchemaExtensions
-	eInvalidTokenException                                        smithy.SchemaExtensions
-	eInvalidTokenException_message                                smithy.SchemaExtensions
-	e_JwtToken                                                    smithy.SchemaExtensions
-	ePodIdentityAssociation                                       smithy.SchemaExtensions
-	ePodIdentityAssociation_associationArn                        smithy.SchemaExtensions
-	ePodIdentityAssociation_associationId                         smithy.SchemaExtensions
-	eResourceNotFoundException                                    smithy.SchemaExtensions
-	eResourceNotFoundException_message                            smithy.SchemaExtensions
-	eServiceUnavailableException                                  smithy.SchemaExtensions
-	eServiceUnavailableException_message                          smithy.SchemaExtensions
-	eSubject                                                      smithy.SchemaExtensions
-	eSubject_namespace                                            smithy.SchemaExtensions
-	eSubject_serviceAccount                                       smithy.SchemaExtensions
-	eThrottlingException                                          smithy.SchemaExtensions
-	eThrottlingException_message                                  smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityRequest                              smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityRequest_clusterName                  smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityRequest_token                        smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityRequest_eksNodeName                  smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityRequest_instanceId                   smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityRequest_zone                         smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityResponse                             smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityResponse_subject                     smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityResponse_audience                    smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityResponse_podIdentityAssociation      smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityResponse_assumedRoleUser             smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityResponse_credentials                 smithy.SchemaExtensions
-	eAssumeRoleForPodIdentityResponse_workloadIdentityProviderArn smithy.SchemaExtensions
+const ns = "com.amazonaws.eksauth"
+
+const (
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssumeRoleForPodIdentity         = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "AssumeRoleForPodIdentity"}
-	i_EKSAuthFrontend                 = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "EKSAuthFrontend"}
-	iAccessDeniedException            = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "AccessDeniedException"}
-	iAssumedRoleUser                  = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "AssumedRoleUser"}
-	i_ClusterName                     = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "ClusterName"}
-	iCredentials                      = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "Credentials"}
-	iExpiredTokenException            = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "ExpiredTokenException"}
-	iInternalServerException          = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "InternalServerException"}
-	iInvalidParameterException        = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "InvalidParameterException"}
-	iInvalidRequestException          = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "InvalidRequestException"}
-	iInvalidTokenException            = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "InvalidTokenException"}
-	i_JwtToken                        = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "JwtToken"}
-	iPodIdentityAssociation           = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "PodIdentityAssociation"}
-	iResourceNotFoundException        = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "ResourceNotFoundException"}
-	iServiceUnavailableException      = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "ServiceUnavailableException"}
-	iSubject                          = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "Subject"}
-	iThrottlingException              = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "ThrottlingException"}
-	iAssumeRoleForPodIdentityRequest  = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "AssumeRoleForPodIdentityRequest"}
-	iAssumeRoleForPodIdentityResponse = smithy.ShapeName{Namespace: "com.amazonaws.eksauth", Name: "AssumeRoleForPodIdentityResponse"}
-	pString                           = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var e0op1,
+	e8Q50,
+	erhKV, eeVOu,
+	eBwMw, eQ0Sn, eAUoM,
+	epQ6x,
+	eC5T6, eM9Tg, emcVc, edWul, er6Jy,
+	esqvO, ecNb3,
+	ew1MU, eFXmQ,
+	eYGNY, e0pch,
+	eZR0K, eqwdQ,
+	ezIee, eiJC2,
+	eNVP7,
+	eXj54, e0YFi, ecDpk,
+	evunP, ezfzD,
+	eywKk, elNco,
+	eXdnx, elcCu, ewLmy,
+	eOkKV, eJb8b,
+	ezF2j, eqE9E, ecj94, ewjUk, eFnBl, ecR6b,
+	eWTSk, enDmU, eZ5NS, eoXJ8, elQCw, eAfvS, eCa2V smithy.SchemaExtensions
+
+var i0op1 = n("AssumeRoleForPodIdentity")
+var i8Q50 = n("EKSAuthFrontend")
+var irhKV = n("AccessDeniedException")
+var iBwMw = n("AssumedRoleUser")
+var ipQ6x = n("ClusterName")
+var iC5T6 = n("Credentials")
+var isqvO = n("ExpiredTokenException")
+var iw1MU = n("InternalServerException")
+var iYGNY = n("InvalidParameterException")
+var iZR0K = n("InvalidRequestException")
+var izIee = n("InvalidTokenException")
+var iNVP7 = n("JwtToken")
+var iXj54 = n("PodIdentityAssociation")
+var ivunP = n("ResourceNotFoundException")
+var iywKk = n("ServiceUnavailableException")
+var iXdnx = n("Subject")
+var iOkKV = n("ThrottlingException")
+var izF2j = n("AssumeRoleForPodIdentityRequest")
+var iWTSk = n("AssumeRoleForPodIdentityResponse")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/clusters/{clusterName}/assume-role-for-pod-identity",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAssumedRoleUser = smithy.SchemaMembers{List: []*smithy.Schema{&sAssumedRoleUser_arn, &sAssumedRoleUser_assumeRoleId}}
-var mCredentials = smithy.SchemaMembers{List: []*smithy.Schema{&sCredentials_sessionToken, &sCredentials_secretAccessKey, &sCredentials_accessKeyId, &sCredentials_expiration}}
-var mExpiredTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sExpiredTokenException_message}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_message}}
-var mInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRequestException_message}}
-var mInvalidTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidTokenException_message}}
-var mPodIdentityAssociation = smithy.SchemaMembers{List: []*smithy.Schema{&sPodIdentityAssociation_associationArn, &sPodIdentityAssociation_associationId}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message}}
-var mSubject = smithy.SchemaMembers{List: []*smithy.Schema{&sSubject_namespace, &sSubject_serviceAccount}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mAssumeRoleForPodIdentityRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssumeRoleForPodIdentityRequest_clusterName, &sAssumeRoleForPodIdentityRequest_token, &sAssumeRoleForPodIdentityRequest_eksNodeName, &sAssumeRoleForPodIdentityRequest_instanceId, &sAssumeRoleForPodIdentityRequest_zone}}
-var mAssumeRoleForPodIdentityResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssumeRoleForPodIdentityResponse_subject, &sAssumeRoleForPodIdentityResponse_audience, &sAssumeRoleForPodIdentityResponse_podIdentityAssociation, &sAssumeRoleForPodIdentityResponse_assumedRoleUser, &sAssumeRoleForPodIdentityResponse_credentials, &sAssumeRoleForPodIdentityResponse_workloadIdentityProviderArn}}
+var mrhKV = l(&seVOu)
+var mBwMw = l(&sQ0Sn, &sAUoM)
+var mC5T6 = l(&sM9Tg, &smcVc, &sdWul, &sr6Jy)
+var msqvO = l(&scNb3)
+var mw1MU = l(&sFXmQ)
+var mYGNY = l(&s0pch)
+var mZR0K = l(&sqwdQ)
+var mzIee = l(&siJC2)
+var mXj54 = l(&s0YFi, &scDpk)
+var mvunP = l(&szfzD)
+var mywKk = l(&slNco)
+var mXdnx = l(&slcCu, &swLmy)
+var mOkKV = l(&sJb8b)
+var mzF2j = l(&sqE9E, &scj94, &swjUk, &sFnBl, &scR6b)
+var mWTSk = l(&snDmU, &sZ5NS, &soXJ8, &slQCw, &sAfvS, &sCa2V)
 
-var sAssumeRoleForPodIdentity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssumeRoleForPodIdentity, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssumeRoleForPodIdentity})
-var s_EKSAuthFrontend = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EKSAuthFrontend, Type: smithy.ShapeTypeService, Ext: &e_EKSAuthFrontend})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAssumedRoleUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssumedRoleUser, Members: &mAssumedRoleUser, Type: smithy.ShapeTypeStructure, Ext: &eAssumedRoleUser})
-var sAssumedRoleUser_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssumedRoleUser_arn})
-var sAssumedRoleUser_assumeRoleId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assumeRoleId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssumedRoleUser_assumeRoleId})
-var s_ClusterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterName, Type: smithy.ShapeTypeString, Ext: &e_ClusterName})
-var sCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredentials, Members: &mCredentials, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eCredentials})
-var sCredentials_sessionToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCredentials_sessionToken})
-var sCredentials_secretAccessKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretAccessKey", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCredentials_secretAccessKey})
-var sCredentials_accessKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCredentials_accessKeyId})
-var sCredentials_expiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiration", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCredentials_expiration})
-var sExpiredTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpiredTokenException, Members: &mExpiredTokenException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eExpiredTokenException})
-var sExpiredTokenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExpiredTokenException_message})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_message})
-var sInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRequestException, Members: &mInvalidRequestException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRequestException})
-var sInvalidRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_message})
-var sInvalidTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidTokenException, Members: &mInvalidTokenException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidTokenException})
-var sInvalidTokenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidTokenException_message})
-var s_JwtToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JwtToken, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_JwtToken})
-var sPodIdentityAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPodIdentityAssociation, Members: &mPodIdentityAssociation, Type: smithy.ShapeTypeStructure, Ext: &ePodIdentityAssociation})
-var sPodIdentityAssociation_associationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associationArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePodIdentityAssociation_associationArn})
-var sPodIdentityAssociation_associationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associationId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePodIdentityAssociation_associationId})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
-var sSubject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubject, Members: &mSubject, Type: smithy.ShapeTypeStructure, Ext: &eSubject})
-var sSubject_namespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespace", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubject_namespace})
-var sSubject_serviceAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceAccount", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubject_serviceAccount})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sAssumeRoleForPodIdentityRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssumeRoleForPodIdentityRequest, Members: &mAssumeRoleForPodIdentityRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssumeRoleForPodIdentityRequest})
-var sAssumeRoleForPodIdentityRequest_clusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterName", ID: &i_ClusterName, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &eAssumeRoleForPodIdentityRequest_clusterName})
-var sAssumeRoleForPodIdentityRequest_token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "token", ID: &i_JwtToken, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &eAssumeRoleForPodIdentityRequest_token})
-var sAssumeRoleForPodIdentityRequest_eksNodeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eksNodeName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssumeRoleForPodIdentityRequest_eksNodeName})
-var sAssumeRoleForPodIdentityRequest_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssumeRoleForPodIdentityRequest_instanceId})
-var sAssumeRoleForPodIdentityRequest_zone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zone", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssumeRoleForPodIdentityRequest_zone})
-var sAssumeRoleForPodIdentityResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssumeRoleForPodIdentityResponse, Members: &mAssumeRoleForPodIdentityResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssumeRoleForPodIdentityResponse})
-var sAssumeRoleForPodIdentityResponse_subject = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subject", ID: &iSubject, Members: &mSubject, Type: smithy.ShapeTypeStructure, Ext: &eAssumeRoleForPodIdentityResponse_subject})
-var sAssumeRoleForPodIdentityResponse_audience = smithy.NewStaticSchema(smithy.StaticSchema{Member: "audience", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssumeRoleForPodIdentityResponse_audience})
-var sAssumeRoleForPodIdentityResponse_podIdentityAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "podIdentityAssociation", ID: &iPodIdentityAssociation, Members: &mPodIdentityAssociation, Type: smithy.ShapeTypeStructure, Ext: &eAssumeRoleForPodIdentityResponse_podIdentityAssociation})
-var sAssumeRoleForPodIdentityResponse_assumedRoleUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assumedRoleUser", ID: &iAssumedRoleUser, Members: &mAssumedRoleUser, Type: smithy.ShapeTypeStructure, Ext: &eAssumeRoleForPodIdentityResponse_assumedRoleUser})
-var sAssumeRoleForPodIdentityResponse_credentials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentials", ID: &iCredentials, Members: &mCredentials, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eAssumeRoleForPodIdentityResponse_credentials})
-var sAssumeRoleForPodIdentityResponse_workloadIdentityProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workloadIdentityProviderArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssumeRoleForPodIdentityResponse_workloadIdentityProviderArn})
+var s0op1 = s(&i0op1, nil, &t1, kO, &e0op1)
+var s8Q50 = s(&i8Q50, nil, nil, kV, &e8Q50)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sBwMw = s(&iBwMw, &mBwMw, nil, kT, &eBwMw)
+var sQ0Sn = f("arn", &pString, nil, nil, ks, &eQ0Sn)
+var sAUoM = f("assumeRoleId", &pString, nil, nil, ks, &eAUoM)
+var spQ6x = s(&ipQ6x, nil, nil, ks, &epQ6x)
+var sC5T6 = s(&iC5T6, &mC5T6, &t3, kT, &eC5T6)
+var sM9Tg = f("sessionToken", &pString, nil, nil, ks, &eM9Tg)
+var smcVc = f("secretAccessKey", &pString, nil, nil, ks, &emcVc)
+var sdWul = f("accessKeyId", &pString, nil, nil, ks, &edWul)
+var sr6Jy = f("expiration", &pTimestamp, nil, nil, kt, &er6Jy)
+var ssqvO = s(&isqvO, &msqvO, &t2, kT, &esqvO)
+var scNb3 = f("message", &pString, nil, nil, ks, &ecNb3)
+var sw1MU = s(&iw1MU, &mw1MU, &t4, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYGNY = s(&iYGNY, &mYGNY, &t2, kT, &eYGNY)
+var s0pch = f("message", &pString, nil, nil, ks, &e0pch)
+var sZR0K = s(&iZR0K, &mZR0K, &t2, kT, &eZR0K)
+var sqwdQ = f("message", &pString, nil, nil, ks, &eqwdQ)
+var szIee = s(&izIee, &mzIee, &t2, kT, &ezIee)
+var siJC2 = f("message", &pString, nil, nil, ks, &eiJC2)
+var sNVP7 = s(&iNVP7, nil, &t3, ks, &eNVP7)
+var sXj54 = s(&iXj54, &mXj54, nil, kT, &eXj54)
+var s0YFi = f("associationArn", &pString, nil, nil, ks, &e0YFi)
+var scDpk = f("associationId", &pString, nil, nil, ks, &ecDpk)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sywKk = s(&iywKk, &mywKk, &t6, kT, &eywKk)
+var slNco = f("message", &pString, nil, nil, ks, &elNco)
+var sXdnx = s(&iXdnx, &mXdnx, nil, kT, &eXdnx)
+var slcCu = f("namespace", &pString, nil, nil, ks, &elcCu)
+var swLmy = f("serviceAccount", &pString, nil, nil, ks, &ewLmy)
+var sOkKV = s(&iOkKV, &mOkKV, &t7, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szF2j = s(&izF2j, &mzF2j, nil, kT, &ezF2j)
+var sqE9E = f("clusterName", &ipQ6x, nil, &t8, ks, &eqE9E)
+var scj94 = f("token", &iNVP7, nil, &t9, ks, &ecj94)
+var swjUk = f("eksNodeName", &pString, nil, nil, ks, &ewjUk)
+var sFnBl = f("instanceId", &pString, nil, nil, ks, &eFnBl)
+var scR6b = f("zone", &pString, nil, nil, ks, &ecR6b)
+var sWTSk = s(&iWTSk, &mWTSk, nil, kT, &eWTSk)
+var snDmU = f("subject", &iXdnx, &mXdnx, nil, kT, &enDmU)
+var sZ5NS = f("audience", &pString, nil, nil, ks, &eZ5NS)
+var soXJ8 = f("podIdentityAssociation", &iXj54, &mXj54, nil, kT, &eoXJ8)
+var slQCw = f("assumedRoleUser", &iBwMw, &mBwMw, nil, kT, &elQCw)
+var sAfvS = f("credentials", &iC5T6, &mC5T6, &t9, kT, &eAfvS)
+var sCa2V = f("workloadIdentityProviderArn", &pString, nil, nil, ks, &eCa2V)
 
-var AssumeRoleForPodIdentity = &sAssumeRoleForPodIdentity
+var AssumeRoleForPodIdentity = &s0op1
 
-var _EKSAuthFrontend = &s_EKSAuthFrontend
+var _EKSAuthFrontend = &s8Q50
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var AssumedRoleUser = &sAssumedRoleUser
-var AssumedRoleUser_arn = &sAssumedRoleUser_arn
-var AssumedRoleUser_assumeRoleId = &sAssumedRoleUser_assumeRoleId
+var AssumedRoleUser = &sBwMw
+var AssumedRoleUser_arn = &sQ0Sn
+var AssumedRoleUser_assumeRoleId = &sAUoM
 
-var _ClusterName = &s_ClusterName
+var _ClusterName = &spQ6x
 
-var Credentials = &sCredentials
-var Credentials_sessionToken = &sCredentials_sessionToken
-var Credentials_secretAccessKey = &sCredentials_secretAccessKey
-var Credentials_accessKeyId = &sCredentials_accessKeyId
-var Credentials_expiration = &sCredentials_expiration
+var Credentials = &sC5T6
+var Credentials_sessionToken = &sM9Tg
+var Credentials_secretAccessKey = &smcVc
+var Credentials_accessKeyId = &sdWul
+var Credentials_expiration = &sr6Jy
 
-var ExpiredTokenException = &sExpiredTokenException
-var ExpiredTokenException_message = &sExpiredTokenException_message
+var ExpiredTokenException = &ssqvO
+var ExpiredTokenException_message = &scNb3
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
 
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_message = &sInvalidParameterException_message
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
 
-var InvalidRequestException = &sInvalidRequestException
-var InvalidRequestException_message = &sInvalidRequestException_message
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_message = &sqwdQ
 
-var InvalidTokenException = &sInvalidTokenException
-var InvalidTokenException_message = &sInvalidTokenException_message
+var InvalidTokenException = &szIee
+var InvalidTokenException_message = &siJC2
 
-var _JwtToken = &s_JwtToken
+var _JwtToken = &sNVP7
 
-var PodIdentityAssociation = &sPodIdentityAssociation
-var PodIdentityAssociation_associationArn = &sPodIdentityAssociation_associationArn
-var PodIdentityAssociation_associationId = &sPodIdentityAssociation_associationId
+var PodIdentityAssociation = &sXj54
+var PodIdentityAssociation_associationArn = &s0YFi
+var PodIdentityAssociation_associationId = &scDpk
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
 
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_message = &sServiceUnavailableException_message
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
 
-var Subject = &sSubject
-var Subject_namespace = &sSubject_namespace
-var Subject_serviceAccount = &sSubject_serviceAccount
+var Subject = &sXdnx
+var Subject_namespace = &slcCu
+var Subject_serviceAccount = &swLmy
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
 
-var AssumeRoleForPodIdentityRequest = &sAssumeRoleForPodIdentityRequest
-var AssumeRoleForPodIdentityRequest_clusterName = &sAssumeRoleForPodIdentityRequest_clusterName
-var AssumeRoleForPodIdentityRequest_token = &sAssumeRoleForPodIdentityRequest_token
-var AssumeRoleForPodIdentityRequest_eksNodeName = &sAssumeRoleForPodIdentityRequest_eksNodeName
-var AssumeRoleForPodIdentityRequest_instanceId = &sAssumeRoleForPodIdentityRequest_instanceId
-var AssumeRoleForPodIdentityRequest_zone = &sAssumeRoleForPodIdentityRequest_zone
+var AssumeRoleForPodIdentityRequest = &szF2j
+var AssumeRoleForPodIdentityRequest_clusterName = &sqE9E
+var AssumeRoleForPodIdentityRequest_token = &scj94
+var AssumeRoleForPodIdentityRequest_eksNodeName = &swjUk
+var AssumeRoleForPodIdentityRequest_instanceId = &sFnBl
+var AssumeRoleForPodIdentityRequest_zone = &scR6b
 
-var AssumeRoleForPodIdentityResponse = &sAssumeRoleForPodIdentityResponse
-var AssumeRoleForPodIdentityResponse_subject = &sAssumeRoleForPodIdentityResponse_subject
-var AssumeRoleForPodIdentityResponse_audience = &sAssumeRoleForPodIdentityResponse_audience
-var AssumeRoleForPodIdentityResponse_podIdentityAssociation = &sAssumeRoleForPodIdentityResponse_podIdentityAssociation
-var AssumeRoleForPodIdentityResponse_assumedRoleUser = &sAssumeRoleForPodIdentityResponse_assumedRoleUser
-var AssumeRoleForPodIdentityResponse_credentials = &sAssumeRoleForPodIdentityResponse_credentials
-var AssumeRoleForPodIdentityResponse_workloadIdentityProviderArn = &sAssumeRoleForPodIdentityResponse_workloadIdentityProviderArn
+var AssumeRoleForPodIdentityResponse = &sWTSk
+var AssumeRoleForPodIdentityResponse_subject = &snDmU
+var AssumeRoleForPodIdentityResponse_audience = &sZ5NS
+var AssumeRoleForPodIdentityResponse_podIdentityAssociation = &soXJ8
+var AssumeRoleForPodIdentityResponse_assumedRoleUser = &slQCw
+var AssumeRoleForPodIdentityResponse_credentials = &sAfvS
+var AssumeRoleForPodIdentityResponse_workloadIdentityProviderArn = &sCa2V
 
-var EKSAuthFrontend = &smithy.ServiceSchema{Schema: &s_EKSAuthFrontend, Version: "2023-11-26"}
+var EKSAuthFrontend = &smithy.ServiceSchema{Schema: &s8Q50, Version: "2023-11-26"}

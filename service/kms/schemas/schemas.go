@@ -7,4034 +7,3375 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCancelKeyDeletion                                                      smithy.SchemaExtensions
-	eConnectCustomKeyStore                                                  smithy.SchemaExtensions
-	eCreateAlias                                                            smithy.SchemaExtensions
-	eCreateCustomKeyStore                                                   smithy.SchemaExtensions
-	eCreateGrant                                                            smithy.SchemaExtensions
-	eCreateKey                                                              smithy.SchemaExtensions
-	eDecapsulate                                                            smithy.SchemaExtensions
-	eDecrypt                                                                smithy.SchemaExtensions
-	eDeleteAlias                                                            smithy.SchemaExtensions
-	eDeleteCustomKeyStore                                                   smithy.SchemaExtensions
-	eDeleteImportedKeyMaterial                                              smithy.SchemaExtensions
-	eDeriveSharedSecret                                                     smithy.SchemaExtensions
-	eDescribeCustomKeyStores                                                smithy.SchemaExtensions
-	eDescribeKey                                                            smithy.SchemaExtensions
-	eDisableKey                                                             smithy.SchemaExtensions
-	eDisableKeyRotation                                                     smithy.SchemaExtensions
-	eDisconnectCustomKeyStore                                               smithy.SchemaExtensions
-	eEnableKey                                                              smithy.SchemaExtensions
-	eEnableKeyRotation                                                      smithy.SchemaExtensions
-	eEncapsulate                                                            smithy.SchemaExtensions
-	eEncrypt                                                                smithy.SchemaExtensions
-	eGenerateDataKey                                                        smithy.SchemaExtensions
-	eGenerateDataKeyPair                                                    smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintext                                    smithy.SchemaExtensions
-	eGenerateDataKeyWithoutPlaintext                                        smithy.SchemaExtensions
-	eGenerateMac                                                            smithy.SchemaExtensions
-	eGenerateRandom                                                         smithy.SchemaExtensions
-	eGetKeyLastUsage                                                        smithy.SchemaExtensions
-	eGetKeyPolicy                                                           smithy.SchemaExtensions
-	eGetKeyRotationStatus                                                   smithy.SchemaExtensions
-	eGetParametersForImport                                                 smithy.SchemaExtensions
-	eGetPublicKey                                                           smithy.SchemaExtensions
-	eImportKeyMaterial                                                      smithy.SchemaExtensions
-	eListAliases                                                            smithy.SchemaExtensions
-	eListGrants                                                             smithy.SchemaExtensions
-	eListKeyPolicies                                                        smithy.SchemaExtensions
-	eListKeyRotations                                                       smithy.SchemaExtensions
-	eListKeys                                                               smithy.SchemaExtensions
-	eListResourceTags                                                       smithy.SchemaExtensions
-	eListRetirableGrants                                                    smithy.SchemaExtensions
-	ePutKeyPolicy                                                           smithy.SchemaExtensions
-	eReEncrypt                                                              smithy.SchemaExtensions
-	eReplicateKey                                                           smithy.SchemaExtensions
-	eRetireGrant                                                            smithy.SchemaExtensions
-	eRevokeGrant                                                            smithy.SchemaExtensions
-	eRotateKeyOnDemand                                                      smithy.SchemaExtensions
-	eScheduleKeyDeletion                                                    smithy.SchemaExtensions
-	eSign                                                                   smithy.SchemaExtensions
-	eTagResource                                                            smithy.SchemaExtensions
-	eUntagResource                                                          smithy.SchemaExtensions
-	eUpdateAlias                                                            smithy.SchemaExtensions
-	eUpdateCustomKeyStore                                                   smithy.SchemaExtensions
-	eUpdateKeyDescription                                                   smithy.SchemaExtensions
-	eUpdatePrimaryRegion                                                    smithy.SchemaExtensions
-	eVerify                                                                 smithy.SchemaExtensions
-	eVerifyMac                                                              smithy.SchemaExtensions
-	e_TrentService                                                          smithy.SchemaExtensions
-	e_AccountIdType                                                         smithy.SchemaExtensions
-	eAlgorithmSpec                                                          smithy.SchemaExtensions
-	eAlgorithmSpec_RSAES_PKCS1_V1_5                                         smithy.SchemaExtensions
-	eAlgorithmSpec_RSAES_OAEP_SHA_1                                         smithy.SchemaExtensions
-	eAlgorithmSpec_RSAES_OAEP_SHA_256                                       smithy.SchemaExtensions
-	eAlgorithmSpec_RSA_AES_KEY_WRAP_SHA_1                                   smithy.SchemaExtensions
-	eAlgorithmSpec_RSA_AES_KEY_WRAP_SHA_256                                 smithy.SchemaExtensions
-	eAlgorithmSpec_SM2PKE                                                   smithy.SchemaExtensions
-	e_AliasList                                                             smithy.SchemaExtensions
-	e_AliasList_member                                                      smithy.SchemaExtensions
-	eAliasListEntry                                                         smithy.SchemaExtensions
-	eAliasListEntry_AliasName                                               smithy.SchemaExtensions
-	eAliasListEntry_AliasArn                                                smithy.SchemaExtensions
-	eAliasListEntry_TargetKeyId                                             smithy.SchemaExtensions
-	eAliasListEntry_CreationDate                                            smithy.SchemaExtensions
-	eAliasListEntry_LastUpdatedDate                                         smithy.SchemaExtensions
-	e_AliasNameType                                                         smithy.SchemaExtensions
-	eAlreadyExistsException                                                 smithy.SchemaExtensions
-	eAlreadyExistsException_message                                         smithy.SchemaExtensions
-	e_ArnType                                                               smithy.SchemaExtensions
-	e_AttestationDocumentType                                               smithy.SchemaExtensions
-	e_AWSAccountIdType                                                      smithy.SchemaExtensions
-	e_BackingKeyIdResponseType                                              smithy.SchemaExtensions
-	e_BackingKeyIdType                                                      smithy.SchemaExtensions
-	e_BooleanType                                                           smithy.SchemaExtensions
-	e_CiphertextType                                                        smithy.SchemaExtensions
-	e_CloudHsmClusterIdType                                                 smithy.SchemaExtensions
-	eCloudHsmClusterInUseException                                          smithy.SchemaExtensions
-	eCloudHsmClusterInUseException_message                                  smithy.SchemaExtensions
-	eCloudHsmClusterInvalidConfigurationException                           smithy.SchemaExtensions
-	eCloudHsmClusterInvalidConfigurationException_message                   smithy.SchemaExtensions
-	eCloudHsmClusterNotActiveException                                      smithy.SchemaExtensions
-	eCloudHsmClusterNotActiveException_message                              smithy.SchemaExtensions
-	eCloudHsmClusterNotFoundException                                       smithy.SchemaExtensions
-	eCloudHsmClusterNotFoundException_message                               smithy.SchemaExtensions
-	eCloudHsmClusterNotRelatedException                                     smithy.SchemaExtensions
-	eCloudHsmClusterNotRelatedException_message                             smithy.SchemaExtensions
-	e_CloudTrailEventIdType                                                 smithy.SchemaExtensions
-	eConflictException                                                      smithy.SchemaExtensions
-	eConflictException_message                                              smithy.SchemaExtensions
-	eConnectionErrorCodeType                                                smithy.SchemaExtensions
-	eConnectionErrorCodeType_INVALID_CREDENTIALS                            smithy.SchemaExtensions
-	eConnectionErrorCodeType_CLUSTER_NOT_FOUND                              smithy.SchemaExtensions
-	eConnectionErrorCodeType_NETWORK_ERRORS                                 smithy.SchemaExtensions
-	eConnectionErrorCodeType_INTERNAL_ERROR                                 smithy.SchemaExtensions
-	eConnectionErrorCodeType_INSUFFICIENT_CLOUDHSM_HSMS                     smithy.SchemaExtensions
-	eConnectionErrorCodeType_USER_LOCKED_OUT                                smithy.SchemaExtensions
-	eConnectionErrorCodeType_USER_NOT_FOUND                                 smithy.SchemaExtensions
-	eConnectionErrorCodeType_USER_LOGGED_IN                                 smithy.SchemaExtensions
-	eConnectionErrorCodeType_SUBNET_NOT_FOUND                               smithy.SchemaExtensions
-	eConnectionErrorCodeType_INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET          smithy.SchemaExtensions
-	eConnectionErrorCodeType_XKS_PROXY_ACCESS_DENIED                        smithy.SchemaExtensions
-	eConnectionErrorCodeType_XKS_PROXY_NOT_REACHABLE                        smithy.SchemaExtensions
-	eConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND             smithy.SchemaExtensions
-	eConnectionErrorCodeType_XKS_PROXY_INVALID_RESPONSE                     smithy.SchemaExtensions
-	eConnectionErrorCodeType_XKS_PROXY_INVALID_CONFIGURATION                smithy.SchemaExtensions
-	eConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION smithy.SchemaExtensions
-	eConnectionErrorCodeType_XKS_PROXY_TIMED_OUT                            smithy.SchemaExtensions
-	eConnectionErrorCodeType_XKS_PROXY_INVALID_TLS_CONFIGURATION            smithy.SchemaExtensions
-	eConnectionStateType                                                    smithy.SchemaExtensions
-	eConnectionStateType_CONNECTED                                          smithy.SchemaExtensions
-	eConnectionStateType_CONNECTING                                         smithy.SchemaExtensions
-	eConnectionStateType_FAILED                                             smithy.SchemaExtensions
-	eConnectionStateType_DISCONNECTED                                       smithy.SchemaExtensions
-	eConnectionStateType_DISCONNECTING                                      smithy.SchemaExtensions
-	eCustomerMasterKeySpec                                                  smithy.SchemaExtensions
-	eCustomerMasterKeySpec_RSA_2048                                         smithy.SchemaExtensions
-	eCustomerMasterKeySpec_RSA_3072                                         smithy.SchemaExtensions
-	eCustomerMasterKeySpec_RSA_4096                                         smithy.SchemaExtensions
-	eCustomerMasterKeySpec_ECC_NIST_P256                                    smithy.SchemaExtensions
-	eCustomerMasterKeySpec_ECC_NIST_P384                                    smithy.SchemaExtensions
-	eCustomerMasterKeySpec_ECC_NIST_P521                                    smithy.SchemaExtensions
-	eCustomerMasterKeySpec_ECC_SECG_P256K1                                  smithy.SchemaExtensions
-	eCustomerMasterKeySpec_SYMMETRIC_DEFAULT                                smithy.SchemaExtensions
-	eCustomerMasterKeySpec_HMAC_224                                         smithy.SchemaExtensions
-	eCustomerMasterKeySpec_HMAC_256                                         smithy.SchemaExtensions
-	eCustomerMasterKeySpec_HMAC_384                                         smithy.SchemaExtensions
-	eCustomerMasterKeySpec_HMAC_512                                         smithy.SchemaExtensions
-	eCustomerMasterKeySpec_SM2                                              smithy.SchemaExtensions
-	eCustomKeyStoreHasCMKsException                                         smithy.SchemaExtensions
-	eCustomKeyStoreHasCMKsException_message                                 smithy.SchemaExtensions
-	e_CustomKeyStoreIdType                                                  smithy.SchemaExtensions
-	eCustomKeyStoreInvalidStateException                                    smithy.SchemaExtensions
-	eCustomKeyStoreInvalidStateException_message                            smithy.SchemaExtensions
-	eCustomKeyStoreNameInUseException                                       smithy.SchemaExtensions
-	eCustomKeyStoreNameInUseException_message                               smithy.SchemaExtensions
-	e_CustomKeyStoreNameType                                                smithy.SchemaExtensions
-	eCustomKeyStoreNotFoundException                                        smithy.SchemaExtensions
-	eCustomKeyStoreNotFoundException_message                                smithy.SchemaExtensions
-	e_CustomKeyStoresList                                                   smithy.SchemaExtensions
-	e_CustomKeyStoresList_member                                            smithy.SchemaExtensions
-	eCustomKeyStoresListEntry                                               smithy.SchemaExtensions
-	eCustomKeyStoresListEntry_CustomKeyStoreId                              smithy.SchemaExtensions
-	eCustomKeyStoresListEntry_CustomKeyStoreName                            smithy.SchemaExtensions
-	eCustomKeyStoresListEntry_CloudHsmClusterId                             smithy.SchemaExtensions
-	eCustomKeyStoresListEntry_TrustAnchorCertificate                        smithy.SchemaExtensions
-	eCustomKeyStoresListEntry_ConnectionState                               smithy.SchemaExtensions
-	eCustomKeyStoresListEntry_ConnectionErrorCode                           smithy.SchemaExtensions
-	eCustomKeyStoresListEntry_CreationDate                                  smithy.SchemaExtensions
-	eCustomKeyStoresListEntry_CustomKeyStoreType                            smithy.SchemaExtensions
-	eCustomKeyStoresListEntry_XksProxyConfiguration                         smithy.SchemaExtensions
-	eCustomKeyStoreType                                                     smithy.SchemaExtensions
-	eCustomKeyStoreType_AWS_CLOUDHSM                                        smithy.SchemaExtensions
-	eCustomKeyStoreType_EXTERNAL_KEY_STORE                                  smithy.SchemaExtensions
-	eDataKeyPairSpec                                                        smithy.SchemaExtensions
-	eDataKeyPairSpec_RSA_2048                                               smithy.SchemaExtensions
-	eDataKeyPairSpec_RSA_3072                                               smithy.SchemaExtensions
-	eDataKeyPairSpec_RSA_4096                                               smithy.SchemaExtensions
-	eDataKeyPairSpec_ECC_NIST_P256                                          smithy.SchemaExtensions
-	eDataKeyPairSpec_ECC_NIST_P384                                          smithy.SchemaExtensions
-	eDataKeyPairSpec_ECC_NIST_P521                                          smithy.SchemaExtensions
-	eDataKeyPairSpec_ECC_SECG_P256K1                                        smithy.SchemaExtensions
-	eDataKeyPairSpec_SM2                                                    smithy.SchemaExtensions
-	eDataKeyPairSpec_ECC_NIST_EDWARDS25519                                  smithy.SchemaExtensions
-	eDataKeyPairSpec_ML_KEM_512                                             smithy.SchemaExtensions
-	eDataKeyPairSpec_ML_KEM_768                                             smithy.SchemaExtensions
-	eDataKeyPairSpec_ML_KEM_1024                                            smithy.SchemaExtensions
-	eDataKeySpec                                                            smithy.SchemaExtensions
-	eDataKeySpec_AES_256                                                    smithy.SchemaExtensions
-	eDataKeySpec_AES_128                                                    smithy.SchemaExtensions
-	e_DateType                                                              smithy.SchemaExtensions
-	eDependencyTimeoutException                                             smithy.SchemaExtensions
-	eDependencyTimeoutException_message                                     smithy.SchemaExtensions
-	e_DescriptionType                                                       smithy.SchemaExtensions
-	eDisabledException                                                      smithy.SchemaExtensions
-	eDisabledException_message                                              smithy.SchemaExtensions
-	e_DryRunModifierList                                                    smithy.SchemaExtensions
-	e_DryRunModifierList_member                                             smithy.SchemaExtensions
-	eDryRunModifierType                                                     smithy.SchemaExtensions
-	eDryRunModifierType_IGNORE_CIPHERTEXT                                   smithy.SchemaExtensions
-	eDryRunOperationException                                               smithy.SchemaExtensions
-	eDryRunOperationException_message                                       smithy.SchemaExtensions
-	eEncapsulationAlgorithmSpec                                             smithy.SchemaExtensions
-	eEncapsulationAlgorithmSpec_ML_KEM                                      smithy.SchemaExtensions
-	e_EncapsulationAlgorithmSpecList                                        smithy.SchemaExtensions
-	e_EncapsulationAlgorithmSpecList_member                                 smithy.SchemaExtensions
-	eEncryptionAlgorithmSpec                                                smithy.SchemaExtensions
-	eEncryptionAlgorithmSpec_SYMMETRIC_DEFAULT                              smithy.SchemaExtensions
-	eEncryptionAlgorithmSpec_RSAES_OAEP_SHA_1                               smithy.SchemaExtensions
-	eEncryptionAlgorithmSpec_RSAES_OAEP_SHA_256                             smithy.SchemaExtensions
-	eEncryptionAlgorithmSpec_SM2PKE                                         smithy.SchemaExtensions
-	e_EncryptionAlgorithmSpecList                                           smithy.SchemaExtensions
-	e_EncryptionAlgorithmSpecList_member                                    smithy.SchemaExtensions
-	e_EncryptionContextKey                                                  smithy.SchemaExtensions
-	e_EncryptionContextType                                                 smithy.SchemaExtensions
-	e_EncryptionContextType_key                                             smithy.SchemaExtensions
-	e_EncryptionContextType_value                                           smithy.SchemaExtensions
-	e_EncryptionContextValue                                                smithy.SchemaExtensions
-	e_ErrorMessageType                                                      smithy.SchemaExtensions
-	eExpirationModelType                                                    smithy.SchemaExtensions
-	eExpirationModelType_KEY_MATERIAL_EXPIRES                               smithy.SchemaExtensions
-	eExpirationModelType_KEY_MATERIAL_DOES_NOT_EXPIRE                       smithy.SchemaExtensions
-	eExpiredImportTokenException                                            smithy.SchemaExtensions
-	eExpiredImportTokenException_message                                    smithy.SchemaExtensions
-	eGrantConstraints                                                       smithy.SchemaExtensions
-	eGrantConstraints_EncryptionContextSubset                               smithy.SchemaExtensions
-	eGrantConstraints_EncryptionContextEquals                               smithy.SchemaExtensions
-	eGrantConstraints_SourceArn                                             smithy.SchemaExtensions
-	e_GrantConstraintSourceArnType                                          smithy.SchemaExtensions
-	e_GrantIdType                                                           smithy.SchemaExtensions
-	e_GrantList                                                             smithy.SchemaExtensions
-	e_GrantList_member                                                      smithy.SchemaExtensions
-	eGrantListEntry                                                         smithy.SchemaExtensions
-	eGrantListEntry_KeyId                                                   smithy.SchemaExtensions
-	eGrantListEntry_GrantId                                                 smithy.SchemaExtensions
-	eGrantListEntry_Name                                                    smithy.SchemaExtensions
-	eGrantListEntry_CreationDate                                            smithy.SchemaExtensions
-	eGrantListEntry_GranteePrincipal                                        smithy.SchemaExtensions
-	eGrantListEntry_RetiringPrincipal                                       smithy.SchemaExtensions
-	eGrantListEntry_IssuingAccount                                          smithy.SchemaExtensions
-	eGrantListEntry_Operations                                              smithy.SchemaExtensions
-	eGrantListEntry_Constraints                                             smithy.SchemaExtensions
-	eGrantListEntry_GranteeServicePrincipal                                 smithy.SchemaExtensions
-	eGrantListEntry_RetiringServicePrincipal                                smithy.SchemaExtensions
-	e_GrantNameType                                                         smithy.SchemaExtensions
-	eGrantOperation                                                         smithy.SchemaExtensions
-	eGrantOperation_Decrypt                                                 smithy.SchemaExtensions
-	eGrantOperation_Encrypt                                                 smithy.SchemaExtensions
-	eGrantOperation_GenerateDataKey                                         smithy.SchemaExtensions
-	eGrantOperation_GenerateDataKeyWithoutPlaintext                         smithy.SchemaExtensions
-	eGrantOperation_ReEncryptFrom                                           smithy.SchemaExtensions
-	eGrantOperation_ReEncryptTo                                             smithy.SchemaExtensions
-	eGrantOperation_Sign                                                    smithy.SchemaExtensions
-	eGrantOperation_Verify                                                  smithy.SchemaExtensions
-	eGrantOperation_GetPublicKey                                            smithy.SchemaExtensions
-	eGrantOperation_CreateGrant                                             smithy.SchemaExtensions
-	eGrantOperation_RetireGrant                                             smithy.SchemaExtensions
-	eGrantOperation_DescribeKey                                             smithy.SchemaExtensions
-	eGrantOperation_GenerateDataKeyPair                                     smithy.SchemaExtensions
-	eGrantOperation_GenerateDataKeyPairWithoutPlaintext                     smithy.SchemaExtensions
-	eGrantOperation_GenerateMac                                             smithy.SchemaExtensions
-	eGrantOperation_VerifyMac                                               smithy.SchemaExtensions
-	eGrantOperation_DeriveSharedSecret                                      smithy.SchemaExtensions
-	eGrantOperation_Encapsulate                                             smithy.SchemaExtensions
-	eGrantOperation_Decapsulate                                             smithy.SchemaExtensions
-	e_GrantOperationList                                                    smithy.SchemaExtensions
-	e_GrantOperationList_member                                             smithy.SchemaExtensions
-	e_GrantTokenList                                                        smithy.SchemaExtensions
-	e_GrantTokenList_member                                                 smithy.SchemaExtensions
-	e_GrantTokenType                                                        smithy.SchemaExtensions
-	eImportState                                                            smithy.SchemaExtensions
-	eImportState_IMPORTED                                                   smithy.SchemaExtensions
-	eImportState_PENDING_IMPORT                                             smithy.SchemaExtensions
-	eImportType                                                             smithy.SchemaExtensions
-	eImportType_NEW_KEY_MATERIAL                                            smithy.SchemaExtensions
-	eImportType_EXISTING_KEY_MATERIAL                                       smithy.SchemaExtensions
-	eIncludeKeyMaterial                                                     smithy.SchemaExtensions
-	eIncludeKeyMaterial_ALL_KEY_MATERIAL                                    smithy.SchemaExtensions
-	eIncludeKeyMaterial_ROTATIONS_ONLY                                      smithy.SchemaExtensions
-	eIncorrectKeyException                                                  smithy.SchemaExtensions
-	eIncorrectKeyException_message                                          smithy.SchemaExtensions
-	eIncorrectKeyMaterialException                                          smithy.SchemaExtensions
-	eIncorrectKeyMaterialException_message                                  smithy.SchemaExtensions
-	eIncorrectTrustAnchorException                                          smithy.SchemaExtensions
-	eIncorrectTrustAnchorException_message                                  smithy.SchemaExtensions
-	eInvalidAliasNameException                                              smithy.SchemaExtensions
-	eInvalidAliasNameException_message                                      smithy.SchemaExtensions
-	eInvalidArnException                                                    smithy.SchemaExtensions
-	eInvalidArnException_message                                            smithy.SchemaExtensions
-	eInvalidCiphertextException                                             smithy.SchemaExtensions
-	eInvalidCiphertextException_message                                     smithy.SchemaExtensions
-	eInvalidGrantIdException                                                smithy.SchemaExtensions
-	eInvalidGrantIdException_message                                        smithy.SchemaExtensions
-	eInvalidGrantTokenException                                             smithy.SchemaExtensions
-	eInvalidGrantTokenException_message                                     smithy.SchemaExtensions
-	eInvalidImportTokenException                                            smithy.SchemaExtensions
-	eInvalidImportTokenException_message                                    smithy.SchemaExtensions
-	eInvalidKeyUsageException                                               smithy.SchemaExtensions
-	eInvalidKeyUsageException_message                                       smithy.SchemaExtensions
-	eInvalidMarkerException                                                 smithy.SchemaExtensions
-	eInvalidMarkerException_message                                         smithy.SchemaExtensions
-	eKeyAgreementAlgorithmSpec                                              smithy.SchemaExtensions
-	eKeyAgreementAlgorithmSpec_ECDH                                         smithy.SchemaExtensions
-	e_KeyAgreementAlgorithmSpecList                                         smithy.SchemaExtensions
-	e_KeyAgreementAlgorithmSpecList_member                                  smithy.SchemaExtensions
-	eKeyEncryptionMechanism                                                 smithy.SchemaExtensions
-	eKeyEncryptionMechanism_RSAES_OAEP_SHA_256                              smithy.SchemaExtensions
-	e_KeyIdType                                                             smithy.SchemaExtensions
-	eKeyLastUsageData                                                       smithy.SchemaExtensions
-	eKeyLastUsageData_Operation                                             smithy.SchemaExtensions
-	eKeyLastUsageData_Timestamp                                             smithy.SchemaExtensions
-	eKeyLastUsageData_CloudTrailEventId                                     smithy.SchemaExtensions
-	eKeyLastUsageData_KmsRequestId                                          smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation                                          smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_Decrypt                                  smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_DeriveSharedSecret                       smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_Encrypt                                  smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_GenerateDataKey                          smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_GenerateDataKeyPair                      smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_GenerateDataKeyPairWithoutPlaintext      smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_GenerateDataKeyWithoutPlaintext          smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_GenerateMac                              smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_ReEncrypt                                smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_Sign                                     smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_Verify                                   smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_VerifyMac                                smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_Encapsulate                              smithy.SchemaExtensions
-	eKeyLastUsageTrackingOperation_Decapsulate                              smithy.SchemaExtensions
-	e_KeyList                                                               smithy.SchemaExtensions
-	e_KeyList_member                                                        smithy.SchemaExtensions
-	eKeyListEntry                                                           smithy.SchemaExtensions
-	eKeyListEntry_KeyId                                                     smithy.SchemaExtensions
-	eKeyListEntry_KeyArn                                                    smithy.SchemaExtensions
-	eKeyManagerType                                                         smithy.SchemaExtensions
-	eKeyManagerType_AWS                                                     smithy.SchemaExtensions
-	eKeyManagerType_CUSTOMER                                                smithy.SchemaExtensions
-	e_KeyMaterialDescriptionType                                            smithy.SchemaExtensions
-	eKeyMaterialState                                                       smithy.SchemaExtensions
-	eKeyMaterialState_NON_CURRENT                                           smithy.SchemaExtensions
-	eKeyMaterialState_CURRENT                                               smithy.SchemaExtensions
-	eKeyMaterialState_PENDING_ROTATION                                      smithy.SchemaExtensions
-	eKeyMaterialState_PENDING_MULTI_REGION_IMPORT_AND_ROTATION              smithy.SchemaExtensions
-	eKeyMetadata                                                            smithy.SchemaExtensions
-	eKeyMetadata_AWSAccountId                                               smithy.SchemaExtensions
-	eKeyMetadata_KeyId                                                      smithy.SchemaExtensions
-	eKeyMetadata_Arn                                                        smithy.SchemaExtensions
-	eKeyMetadata_CreationDate                                               smithy.SchemaExtensions
-	eKeyMetadata_Enabled                                                    smithy.SchemaExtensions
-	eKeyMetadata_Description                                                smithy.SchemaExtensions
-	eKeyMetadata_KeyUsage                                                   smithy.SchemaExtensions
-	eKeyMetadata_KeyState                                                   smithy.SchemaExtensions
-	eKeyMetadata_DeletionDate                                               smithy.SchemaExtensions
-	eKeyMetadata_ValidTo                                                    smithy.SchemaExtensions
-	eKeyMetadata_Origin                                                     smithy.SchemaExtensions
-	eKeyMetadata_CustomKeyStoreId                                           smithy.SchemaExtensions
-	eKeyMetadata_CloudHsmClusterId                                          smithy.SchemaExtensions
-	eKeyMetadata_ExpirationModel                                            smithy.SchemaExtensions
-	eKeyMetadata_KeyManager                                                 smithy.SchemaExtensions
-	eKeyMetadata_CustomerMasterKeySpec                                      smithy.SchemaExtensions
-	eKeyMetadata_KeySpec                                                    smithy.SchemaExtensions
-	eKeyMetadata_EncryptionAlgorithms                                       smithy.SchemaExtensions
-	eKeyMetadata_SigningAlgorithms                                          smithy.SchemaExtensions
-	eKeyMetadata_KeyAgreementAlgorithms                                     smithy.SchemaExtensions
-	eKeyMetadata_EncapsulationAlgorithms                                    smithy.SchemaExtensions
-	eKeyMetadata_MultiRegion                                                smithy.SchemaExtensions
-	eKeyMetadata_MultiRegionConfiguration                                   smithy.SchemaExtensions
-	eKeyMetadata_PendingDeletionWindowInDays                                smithy.SchemaExtensions
-	eKeyMetadata_MacAlgorithms                                              smithy.SchemaExtensions
-	eKeyMetadata_XksKeyConfiguration                                        smithy.SchemaExtensions
-	eKeyMetadata_CurrentKeyMaterialId                                       smithy.SchemaExtensions
-	eKeySpec                                                                smithy.SchemaExtensions
-	eKeySpec_RSA_2048                                                       smithy.SchemaExtensions
-	eKeySpec_RSA_3072                                                       smithy.SchemaExtensions
-	eKeySpec_RSA_4096                                                       smithy.SchemaExtensions
-	eKeySpec_ECC_NIST_P256                                                  smithy.SchemaExtensions
-	eKeySpec_ECC_NIST_P384                                                  smithy.SchemaExtensions
-	eKeySpec_ECC_NIST_P521                                                  smithy.SchemaExtensions
-	eKeySpec_ECC_SECG_P256K1                                                smithy.SchemaExtensions
-	eKeySpec_SYMMETRIC_DEFAULT                                              smithy.SchemaExtensions
-	eKeySpec_HMAC_224                                                       smithy.SchemaExtensions
-	eKeySpec_HMAC_256                                                       smithy.SchemaExtensions
-	eKeySpec_HMAC_384                                                       smithy.SchemaExtensions
-	eKeySpec_HMAC_512                                                       smithy.SchemaExtensions
-	eKeySpec_SM2                                                            smithy.SchemaExtensions
-	eKeySpec_ML_DSA_44                                                      smithy.SchemaExtensions
-	eKeySpec_ML_DSA_65                                                      smithy.SchemaExtensions
-	eKeySpec_ML_DSA_87                                                      smithy.SchemaExtensions
-	eKeySpec_ECC_NIST_EDWARDS25519                                          smithy.SchemaExtensions
-	eKeySpec_ML_KEM_512                                                     smithy.SchemaExtensions
-	eKeySpec_ML_KEM_768                                                     smithy.SchemaExtensions
-	eKeySpec_ML_KEM_1024                                                    smithy.SchemaExtensions
-	eKeyState                                                               smithy.SchemaExtensions
-	eKeyState_Creating                                                      smithy.SchemaExtensions
-	eKeyState_Enabled                                                       smithy.SchemaExtensions
-	eKeyState_Disabled                                                      smithy.SchemaExtensions
-	eKeyState_PendingDeletion                                               smithy.SchemaExtensions
-	eKeyState_PendingImport                                                 smithy.SchemaExtensions
-	eKeyState_PendingReplicaDeletion                                        smithy.SchemaExtensions
-	eKeyState_Unavailable                                                   smithy.SchemaExtensions
-	eKeyState_Updating                                                      smithy.SchemaExtensions
-	e_KeyStorePasswordType                                                  smithy.SchemaExtensions
-	eKeyUnavailableException                                                smithy.SchemaExtensions
-	eKeyUnavailableException_message                                        smithy.SchemaExtensions
-	eKeyUsageType                                                           smithy.SchemaExtensions
-	eKeyUsageType_SIGN_VERIFY                                               smithy.SchemaExtensions
-	eKeyUsageType_ENCRYPT_DECRYPT                                           smithy.SchemaExtensions
-	eKeyUsageType_GENERATE_VERIFY_MAC                                       smithy.SchemaExtensions
-	eKeyUsageType_KEY_AGREEMENT                                             smithy.SchemaExtensions
-	eKeyUsageType_ENCAPSULATE_DECAPSULATE                                   smithy.SchemaExtensions
-	eKMSInternalException                                                   smithy.SchemaExtensions
-	eKMSInternalException_message                                           smithy.SchemaExtensions
-	eKMSInvalidMacException                                                 smithy.SchemaExtensions
-	eKMSInvalidMacException_message                                         smithy.SchemaExtensions
-	eKMSInvalidSignatureException                                           smithy.SchemaExtensions
-	eKMSInvalidSignatureException_message                                   smithy.SchemaExtensions
-	eKMSInvalidStateException                                               smithy.SchemaExtensions
-	eKMSInvalidStateException_message                                       smithy.SchemaExtensions
-	e_KmsRequestIdType                                                      smithy.SchemaExtensions
-	eLimitExceededException                                                 smithy.SchemaExtensions
-	eLimitExceededException_message                                         smithy.SchemaExtensions
-	e_LimitType                                                             smithy.SchemaExtensions
-	eMacAlgorithmSpec                                                       smithy.SchemaExtensions
-	eMacAlgorithmSpec_HMAC_SHA_224                                          smithy.SchemaExtensions
-	eMacAlgorithmSpec_HMAC_SHA_256                                          smithy.SchemaExtensions
-	eMacAlgorithmSpec_HMAC_SHA_384                                          smithy.SchemaExtensions
-	eMacAlgorithmSpec_HMAC_SHA_512                                          smithy.SchemaExtensions
-	e_MacAlgorithmSpecList                                                  smithy.SchemaExtensions
-	e_MacAlgorithmSpecList_member                                           smithy.SchemaExtensions
-	eMalformedPolicyDocumentException                                       smithy.SchemaExtensions
-	eMalformedPolicyDocumentException_message                               smithy.SchemaExtensions
-	e_MarkerType                                                            smithy.SchemaExtensions
-	eMessageType                                                            smithy.SchemaExtensions
-	eMessageType_RAW                                                        smithy.SchemaExtensions
-	eMessageType_DIGEST                                                     smithy.SchemaExtensions
-	eMessageType_EXTERNAL_MU                                                smithy.SchemaExtensions
-	eMultiRegionConfiguration                                               smithy.SchemaExtensions
-	eMultiRegionConfiguration_MultiRegionKeyType                            smithy.SchemaExtensions
-	eMultiRegionConfiguration_PrimaryKey                                    smithy.SchemaExtensions
-	eMultiRegionConfiguration_ReplicaKeys                                   smithy.SchemaExtensions
-	eMultiRegionKey                                                         smithy.SchemaExtensions
-	eMultiRegionKey_Arn                                                     smithy.SchemaExtensions
-	eMultiRegionKey_Region                                                  smithy.SchemaExtensions
-	e_MultiRegionKeyList                                                    smithy.SchemaExtensions
-	e_MultiRegionKeyList_member                                             smithy.SchemaExtensions
-	eMultiRegionKeyType                                                     smithy.SchemaExtensions
-	eMultiRegionKeyType_PRIMARY                                             smithy.SchemaExtensions
-	eMultiRegionKeyType_REPLICA                                             smithy.SchemaExtensions
-	eNotFoundException                                                      smithy.SchemaExtensions
-	eNotFoundException_message                                              smithy.SchemaExtensions
-	e_NullableBooleanType                                                   smithy.SchemaExtensions
-	e_NumberOfBytesType                                                     smithy.SchemaExtensions
-	eOriginType                                                             smithy.SchemaExtensions
-	eOriginType_AWS_KMS                                                     smithy.SchemaExtensions
-	eOriginType_EXTERNAL                                                    smithy.SchemaExtensions
-	eOriginType_AWS_CLOUDHSM                                                smithy.SchemaExtensions
-	eOriginType_EXTERNAL_KEY_STORE                                          smithy.SchemaExtensions
-	e_PendingWindowInDaysType                                               smithy.SchemaExtensions
-	e_PlaintextType                                                         smithy.SchemaExtensions
-	e_PolicyNameList                                                        smithy.SchemaExtensions
-	e_PolicyNameList_member                                                 smithy.SchemaExtensions
-	e_PolicyNameType                                                        smithy.SchemaExtensions
-	e_PolicyType                                                            smithy.SchemaExtensions
-	e_PrincipalIdType                                                       smithy.SchemaExtensions
-	e_PublicKeyType                                                         smithy.SchemaExtensions
-	eRecipientInfo                                                          smithy.SchemaExtensions
-	eRecipientInfo_KeyEncryptionAlgorithm                                   smithy.SchemaExtensions
-	eRecipientInfo_AttestationDocument                                      smithy.SchemaExtensions
-	e_RegionType                                                            smithy.SchemaExtensions
-	e_ResourceOwnersList                                                    smithy.SchemaExtensions
-	e_ResourceOwnersList_member                                             smithy.SchemaExtensions
-	eResourceOwnerType                                                      smithy.SchemaExtensions
-	eResourceOwnerType_SELF                                                 smithy.SchemaExtensions
-	eResourceOwnerType_OTHER_ACCOUNTS_VIA_RAM                               smithy.SchemaExtensions
-	e_RotationPeriodInDaysType                                              smithy.SchemaExtensions
-	e_RotationsList                                                         smithy.SchemaExtensions
-	e_RotationsList_member                                                  smithy.SchemaExtensions
-	eRotationsListEntry                                                     smithy.SchemaExtensions
-	eRotationsListEntry_KeyId                                               smithy.SchemaExtensions
-	eRotationsListEntry_KeyMaterialId                                       smithy.SchemaExtensions
-	eRotationsListEntry_KeyMaterialDescription                              smithy.SchemaExtensions
-	eRotationsListEntry_ImportState                                         smithy.SchemaExtensions
-	eRotationsListEntry_KeyMaterialState                                    smithy.SchemaExtensions
-	eRotationsListEntry_ExpirationModel                                     smithy.SchemaExtensions
-	eRotationsListEntry_ValidTo                                             smithy.SchemaExtensions
-	eRotationsListEntry_RotationDate                                        smithy.SchemaExtensions
-	eRotationsListEntry_RotationType                                        smithy.SchemaExtensions
-	eRotationType                                                           smithy.SchemaExtensions
-	eRotationType_AUTOMATIC                                                 smithy.SchemaExtensions
-	eRotationType_ON_DEMAND                                                 smithy.SchemaExtensions
-	e_ServicePrincipalType                                                  smithy.SchemaExtensions
-	eSigningAlgorithmSpec                                                   smithy.SchemaExtensions
-	eSigningAlgorithmSpec_RSASSA_PSS_SHA_256                                smithy.SchemaExtensions
-	eSigningAlgorithmSpec_RSASSA_PSS_SHA_384                                smithy.SchemaExtensions
-	eSigningAlgorithmSpec_RSASSA_PSS_SHA_512                                smithy.SchemaExtensions
-	eSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_256                         smithy.SchemaExtensions
-	eSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_384                         smithy.SchemaExtensions
-	eSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_512                         smithy.SchemaExtensions
-	eSigningAlgorithmSpec_ECDSA_SHA_256                                     smithy.SchemaExtensions
-	eSigningAlgorithmSpec_ECDSA_SHA_384                                     smithy.SchemaExtensions
-	eSigningAlgorithmSpec_ECDSA_SHA_512                                     smithy.SchemaExtensions
-	eSigningAlgorithmSpec_SM2DSA                                            smithy.SchemaExtensions
-	eSigningAlgorithmSpec_ML_DSA_SHAKE_256                                  smithy.SchemaExtensions
-	eSigningAlgorithmSpec_ED25519_SHA_512                                   smithy.SchemaExtensions
-	eSigningAlgorithmSpec_ED25519_PH_SHA_512                                smithy.SchemaExtensions
-	e_SigningAlgorithmSpecList                                              smithy.SchemaExtensions
-	e_SigningAlgorithmSpecList_member                                       smithy.SchemaExtensions
-	eTag                                                                    smithy.SchemaExtensions
-	eTag_TagKey                                                             smithy.SchemaExtensions
-	eTag_TagValue                                                           smithy.SchemaExtensions
-	eTagException                                                           smithy.SchemaExtensions
-	eTagException_message                                                   smithy.SchemaExtensions
-	e_TagKeyList                                                            smithy.SchemaExtensions
-	e_TagKeyList_member                                                     smithy.SchemaExtensions
-	e_TagKeyType                                                            smithy.SchemaExtensions
-	e_TagList                                                               smithy.SchemaExtensions
-	e_TagList_member                                                        smithy.SchemaExtensions
-	e_TagValueType                                                          smithy.SchemaExtensions
-	e_TrustAnchorCertificateType                                            smithy.SchemaExtensions
-	eUnsupportedOperationException                                          smithy.SchemaExtensions
-	eUnsupportedOperationException_message                                  smithy.SchemaExtensions
-	eWrappingKeySpec                                                        smithy.SchemaExtensions
-	eWrappingKeySpec_RSA_2048                                               smithy.SchemaExtensions
-	eWrappingKeySpec_RSA_3072                                               smithy.SchemaExtensions
-	eWrappingKeySpec_RSA_4096                                               smithy.SchemaExtensions
-	eWrappingKeySpec_SM2                                                    smithy.SchemaExtensions
-	eXksKeyAlreadyInUseException                                            smithy.SchemaExtensions
-	eXksKeyAlreadyInUseException_message                                    smithy.SchemaExtensions
-	eXksKeyConfigurationType                                                smithy.SchemaExtensions
-	eXksKeyConfigurationType_Id                                             smithy.SchemaExtensions
-	e_XksKeyIdType                                                          smithy.SchemaExtensions
-	eXksKeyInvalidConfigurationException                                    smithy.SchemaExtensions
-	eXksKeyInvalidConfigurationException_message                            smithy.SchemaExtensions
-	eXksKeyNotFoundException                                                smithy.SchemaExtensions
-	eXksKeyNotFoundException_message                                        smithy.SchemaExtensions
-	e_XksProxyAuthenticationAccessKeyIdType                                 smithy.SchemaExtensions
-	eXksProxyAuthenticationCredentialType                                   smithy.SchemaExtensions
-	eXksProxyAuthenticationCredentialType_AccessKeyId                       smithy.SchemaExtensions
-	eXksProxyAuthenticationCredentialType_RawSecretAccessKey                smithy.SchemaExtensions
-	e_XksProxyAuthenticationRawSecretAccessKeyType                          smithy.SchemaExtensions
-	eXksProxyConfigurationType                                              smithy.SchemaExtensions
-	eXksProxyConfigurationType_Connectivity                                 smithy.SchemaExtensions
-	eXksProxyConfigurationType_AccessKeyId                                  smithy.SchemaExtensions
-	eXksProxyConfigurationType_UriEndpoint                                  smithy.SchemaExtensions
-	eXksProxyConfigurationType_UriPath                                      smithy.SchemaExtensions
-	eXksProxyConfigurationType_VpcEndpointServiceName                       smithy.SchemaExtensions
-	eXksProxyConfigurationType_VpcEndpointServiceOwner                      smithy.SchemaExtensions
-	eXksProxyConnectivityType                                               smithy.SchemaExtensions
-	eXksProxyConnectivityType_PUBLIC_ENDPOINT                               smithy.SchemaExtensions
-	eXksProxyConnectivityType_VPC_ENDPOINT_SERVICE                          smithy.SchemaExtensions
-	eXksProxyIncorrectAuthenticationCredentialException                     smithy.SchemaExtensions
-	eXksProxyIncorrectAuthenticationCredentialException_message             smithy.SchemaExtensions
-	eXksProxyInvalidConfigurationException                                  smithy.SchemaExtensions
-	eXksProxyInvalidConfigurationException_message                          smithy.SchemaExtensions
-	eXksProxyInvalidResponseException                                       smithy.SchemaExtensions
-	eXksProxyInvalidResponseException_message                               smithy.SchemaExtensions
-	eXksProxyUriEndpointInUseException                                      smithy.SchemaExtensions
-	eXksProxyUriEndpointInUseException_message                              smithy.SchemaExtensions
-	e_XksProxyUriEndpointType                                               smithy.SchemaExtensions
-	eXksProxyUriInUseException                                              smithy.SchemaExtensions
-	eXksProxyUriInUseException_message                                      smithy.SchemaExtensions
-	e_XksProxyUriPathType                                                   smithy.SchemaExtensions
-	eXksProxyUriUnreachableException                                        smithy.SchemaExtensions
-	eXksProxyUriUnreachableException_message                                smithy.SchemaExtensions
-	eXksProxyVpcEndpointServiceInUseException                               smithy.SchemaExtensions
-	eXksProxyVpcEndpointServiceInUseException_message                       smithy.SchemaExtensions
-	eXksProxyVpcEndpointServiceInvalidConfigurationException                smithy.SchemaExtensions
-	eXksProxyVpcEndpointServiceInvalidConfigurationException_message        smithy.SchemaExtensions
-	e_XksProxyVpcEndpointServiceNameType                                    smithy.SchemaExtensions
-	eXksProxyVpcEndpointServiceNotFoundException                            smithy.SchemaExtensions
-	eXksProxyVpcEndpointServiceNotFoundException_message                    smithy.SchemaExtensions
-	eCancelKeyDeletionRequest                                               smithy.SchemaExtensions
-	eCancelKeyDeletionRequest_KeyId                                         smithy.SchemaExtensions
-	eCancelKeyDeletionResponse                                              smithy.SchemaExtensions
-	eCancelKeyDeletionResponse_KeyId                                        smithy.SchemaExtensions
-	eConnectCustomKeyStoreRequest                                           smithy.SchemaExtensions
-	eConnectCustomKeyStoreRequest_CustomKeyStoreId                          smithy.SchemaExtensions
-	eConnectCustomKeyStoreResponse                                          smithy.SchemaExtensions
-	eCreateAliasRequest                                                     smithy.SchemaExtensions
-	eCreateAliasRequest_AliasName                                           smithy.SchemaExtensions
-	eCreateAliasRequest_TargetKeyId                                         smithy.SchemaExtensions
-	eCreateCustomKeyStoreRequest                                            smithy.SchemaExtensions
-	eCreateCustomKeyStoreRequest_CustomKeyStoreName                         smithy.SchemaExtensions
-	eCreateCustomKeyStoreRequest_CloudHsmClusterId                          smithy.SchemaExtensions
-	eCreateCustomKeyStoreRequest_TrustAnchorCertificate                     smithy.SchemaExtensions
-	eCreateCustomKeyStoreRequest_KeyStorePassword                           smithy.SchemaExtensions
-	eCreateCustomKeyStoreRequest_CustomKeyStoreType                         smithy.SchemaExtensions
-	eCreateCustomKeyStoreRequest_XksProxyUriEndpoint                        smithy.SchemaExtensions
-	eCreateCustomKeyStoreRequest_XksProxyUriPath                            smithy.SchemaExtensions
-	eCreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName             smithy.SchemaExtensions
-	eCreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner            smithy.SchemaExtensions
-	eCreateCustomKeyStoreRequest_XksProxyAuthenticationCredential           smithy.SchemaExtensions
-	eCreateCustomKeyStoreRequest_XksProxyConnectivity                       smithy.SchemaExtensions
-	eCreateCustomKeyStoreResponse                                           smithy.SchemaExtensions
-	eCreateCustomKeyStoreResponse_CustomKeyStoreId                          smithy.SchemaExtensions
-	eCreateGrantRequest                                                     smithy.SchemaExtensions
-	eCreateGrantRequest_KeyId                                               smithy.SchemaExtensions
-	eCreateGrantRequest_GranteePrincipal                                    smithy.SchemaExtensions
-	eCreateGrantRequest_RetiringPrincipal                                   smithy.SchemaExtensions
-	eCreateGrantRequest_Operations                                          smithy.SchemaExtensions
-	eCreateGrantRequest_Constraints                                         smithy.SchemaExtensions
-	eCreateGrantRequest_GrantTokens                                         smithy.SchemaExtensions
-	eCreateGrantRequest_Name                                                smithy.SchemaExtensions
-	eCreateGrantRequest_DryRun                                              smithy.SchemaExtensions
-	eCreateGrantRequest_GranteeServicePrincipal                             smithy.SchemaExtensions
-	eCreateGrantRequest_RetiringServicePrincipal                            smithy.SchemaExtensions
-	eCreateGrantResponse                                                    smithy.SchemaExtensions
-	eCreateGrantResponse_GrantToken                                         smithy.SchemaExtensions
-	eCreateGrantResponse_GrantId                                            smithy.SchemaExtensions
-	eCreateKeyRequest                                                       smithy.SchemaExtensions
-	eCreateKeyRequest_Policy                                                smithy.SchemaExtensions
-	eCreateKeyRequest_Description                                           smithy.SchemaExtensions
-	eCreateKeyRequest_KeyUsage                                              smithy.SchemaExtensions
-	eCreateKeyRequest_CustomerMasterKeySpec                                 smithy.SchemaExtensions
-	eCreateKeyRequest_KeySpec                                               smithy.SchemaExtensions
-	eCreateKeyRequest_Origin                                                smithy.SchemaExtensions
-	eCreateKeyRequest_CustomKeyStoreId                                      smithy.SchemaExtensions
-	eCreateKeyRequest_BypassPolicyLockoutSafetyCheck                        smithy.SchemaExtensions
-	eCreateKeyRequest_Tags                                                  smithy.SchemaExtensions
-	eCreateKeyRequest_MultiRegion                                           smithy.SchemaExtensions
-	eCreateKeyRequest_XksKeyId                                              smithy.SchemaExtensions
-	eCreateKeyResponse                                                      smithy.SchemaExtensions
-	eCreateKeyResponse_KeyMetadata                                          smithy.SchemaExtensions
-	eDecapsulateRequest                                                     smithy.SchemaExtensions
-	eDecapsulateRequest_KeyId                                               smithy.SchemaExtensions
-	eDecapsulateRequest_SharedSecretCiphertextBlob                          smithy.SchemaExtensions
-	eDecapsulateRequest_EncapsulationAlgorithm                              smithy.SchemaExtensions
-	eDecapsulateRequest_GrantTokens                                         smithy.SchemaExtensions
-	eDecapsulateRequest_DryRun                                              smithy.SchemaExtensions
-	eDecapsulateResponse                                                    smithy.SchemaExtensions
-	eDecapsulateResponse_KeyId                                              smithy.SchemaExtensions
-	eDecapsulateResponse_SharedSecret                                       smithy.SchemaExtensions
-	eDecapsulateResponse_EncapsulationAlgorithm                             smithy.SchemaExtensions
-	eDecryptRequest                                                         smithy.SchemaExtensions
-	eDecryptRequest_CiphertextBlob                                          smithy.SchemaExtensions
-	eDecryptRequest_EncryptionContext                                       smithy.SchemaExtensions
-	eDecryptRequest_GrantTokens                                             smithy.SchemaExtensions
-	eDecryptRequest_KeyId                                                   smithy.SchemaExtensions
-	eDecryptRequest_EncryptionAlgorithm                                     smithy.SchemaExtensions
-	eDecryptRequest_Recipient                                               smithy.SchemaExtensions
-	eDecryptRequest_DryRun                                                  smithy.SchemaExtensions
-	eDecryptRequest_DryRunModifiers                                         smithy.SchemaExtensions
-	eDecryptResponse                                                        smithy.SchemaExtensions
-	eDecryptResponse_KeyId                                                  smithy.SchemaExtensions
-	eDecryptResponse_Plaintext                                              smithy.SchemaExtensions
-	eDecryptResponse_EncryptionAlgorithm                                    smithy.SchemaExtensions
-	eDecryptResponse_CiphertextForRecipient                                 smithy.SchemaExtensions
-	eDecryptResponse_KeyMaterialId                                          smithy.SchemaExtensions
-	eDeleteAliasRequest                                                     smithy.SchemaExtensions
-	eDeleteAliasRequest_AliasName                                           smithy.SchemaExtensions
-	eDeleteCustomKeyStoreRequest                                            smithy.SchemaExtensions
-	eDeleteCustomKeyStoreRequest_CustomKeyStoreId                           smithy.SchemaExtensions
-	eDeleteCustomKeyStoreResponse                                           smithy.SchemaExtensions
-	eDeleteImportedKeyMaterialRequest                                       smithy.SchemaExtensions
-	eDeleteImportedKeyMaterialRequest_KeyId                                 smithy.SchemaExtensions
-	eDeleteImportedKeyMaterialRequest_KeyMaterialId                         smithy.SchemaExtensions
-	eDeleteImportedKeyMaterialResponse                                      smithy.SchemaExtensions
-	eDeleteImportedKeyMaterialResponse_KeyId                                smithy.SchemaExtensions
-	eDeleteImportedKeyMaterialResponse_KeyMaterialId                        smithy.SchemaExtensions
-	eDeriveSharedSecretRequest                                              smithy.SchemaExtensions
-	eDeriveSharedSecretRequest_KeyId                                        smithy.SchemaExtensions
-	eDeriveSharedSecretRequest_KeyAgreementAlgorithm                        smithy.SchemaExtensions
-	eDeriveSharedSecretRequest_PublicKey                                    smithy.SchemaExtensions
-	eDeriveSharedSecretRequest_GrantTokens                                  smithy.SchemaExtensions
-	eDeriveSharedSecretRequest_DryRun                                       smithy.SchemaExtensions
-	eDeriveSharedSecretRequest_Recipient                                    smithy.SchemaExtensions
-	eDeriveSharedSecretResponse                                             smithy.SchemaExtensions
-	eDeriveSharedSecretResponse_KeyId                                       smithy.SchemaExtensions
-	eDeriveSharedSecretResponse_SharedSecret                                smithy.SchemaExtensions
-	eDeriveSharedSecretResponse_CiphertextForRecipient                      smithy.SchemaExtensions
-	eDeriveSharedSecretResponse_KeyAgreementAlgorithm                       smithy.SchemaExtensions
-	eDeriveSharedSecretResponse_KeyOrigin                                   smithy.SchemaExtensions
-	eDescribeCustomKeyStoresRequest                                         smithy.SchemaExtensions
-	eDescribeCustomKeyStoresRequest_CustomKeyStoreId                        smithy.SchemaExtensions
-	eDescribeCustomKeyStoresRequest_CustomKeyStoreName                      smithy.SchemaExtensions
-	eDescribeCustomKeyStoresRequest_Limit                                   smithy.SchemaExtensions
-	eDescribeCustomKeyStoresRequest_Marker                                  smithy.SchemaExtensions
-	eDescribeCustomKeyStoresResponse                                        smithy.SchemaExtensions
-	eDescribeCustomKeyStoresResponse_CustomKeyStores                        smithy.SchemaExtensions
-	eDescribeCustomKeyStoresResponse_NextMarker                             smithy.SchemaExtensions
-	eDescribeCustomKeyStoresResponse_Truncated                              smithy.SchemaExtensions
-	eDescribeKeyRequest                                                     smithy.SchemaExtensions
-	eDescribeKeyRequest_KeyId                                               smithy.SchemaExtensions
-	eDescribeKeyRequest_GrantTokens                                         smithy.SchemaExtensions
-	eDescribeKeyResponse                                                    smithy.SchemaExtensions
-	eDescribeKeyResponse_KeyMetadata                                        smithy.SchemaExtensions
-	eDisableKeyRequest                                                      smithy.SchemaExtensions
-	eDisableKeyRequest_KeyId                                                smithy.SchemaExtensions
-	eDisableKeyRotationRequest                                              smithy.SchemaExtensions
-	eDisableKeyRotationRequest_KeyId                                        smithy.SchemaExtensions
-	eDisconnectCustomKeyStoreRequest                                        smithy.SchemaExtensions
-	eDisconnectCustomKeyStoreRequest_CustomKeyStoreId                       smithy.SchemaExtensions
-	eDisconnectCustomKeyStoreResponse                                       smithy.SchemaExtensions
-	eEnableKeyRequest                                                       smithy.SchemaExtensions
-	eEnableKeyRequest_KeyId                                                 smithy.SchemaExtensions
-	eEnableKeyRotationRequest                                               smithy.SchemaExtensions
-	eEnableKeyRotationRequest_KeyId                                         smithy.SchemaExtensions
-	eEnableKeyRotationRequest_RotationPeriodInDays                          smithy.SchemaExtensions
-	eEncapsulateRequest                                                     smithy.SchemaExtensions
-	eEncapsulateRequest_KeyId                                               smithy.SchemaExtensions
-	eEncapsulateRequest_EncapsulationAlgorithm                              smithy.SchemaExtensions
-	eEncapsulateRequest_GrantTokens                                         smithy.SchemaExtensions
-	eEncapsulateRequest_DryRun                                              smithy.SchemaExtensions
-	eEncapsulateResponse                                                    smithy.SchemaExtensions
-	eEncapsulateResponse_KeyId                                              smithy.SchemaExtensions
-	eEncapsulateResponse_SharedSecret                                       smithy.SchemaExtensions
-	eEncapsulateResponse_SharedSecretCiphertextBlob                         smithy.SchemaExtensions
-	eEncapsulateResponse_EncapsulationAlgorithm                             smithy.SchemaExtensions
-	eEncryptRequest                                                         smithy.SchemaExtensions
-	eEncryptRequest_KeyId                                                   smithy.SchemaExtensions
-	eEncryptRequest_Plaintext                                               smithy.SchemaExtensions
-	eEncryptRequest_EncryptionContext                                       smithy.SchemaExtensions
-	eEncryptRequest_GrantTokens                                             smithy.SchemaExtensions
-	eEncryptRequest_EncryptionAlgorithm                                     smithy.SchemaExtensions
-	eEncryptRequest_DryRun                                                  smithy.SchemaExtensions
-	eEncryptResponse                                                        smithy.SchemaExtensions
-	eEncryptResponse_CiphertextBlob                                         smithy.SchemaExtensions
-	eEncryptResponse_KeyId                                                  smithy.SchemaExtensions
-	eEncryptResponse_EncryptionAlgorithm                                    smithy.SchemaExtensions
-	eGenerateDataKeyRequest                                                 smithy.SchemaExtensions
-	eGenerateDataKeyRequest_KeyId                                           smithy.SchemaExtensions
-	eGenerateDataKeyRequest_EncryptionContext                               smithy.SchemaExtensions
-	eGenerateDataKeyRequest_NumberOfBytes                                   smithy.SchemaExtensions
-	eGenerateDataKeyRequest_KeySpec                                         smithy.SchemaExtensions
-	eGenerateDataKeyRequest_GrantTokens                                     smithy.SchemaExtensions
-	eGenerateDataKeyRequest_Recipient                                       smithy.SchemaExtensions
-	eGenerateDataKeyRequest_DryRun                                          smithy.SchemaExtensions
-	eGenerateDataKeyResponse                                                smithy.SchemaExtensions
-	eGenerateDataKeyResponse_CiphertextBlob                                 smithy.SchemaExtensions
-	eGenerateDataKeyResponse_Plaintext                                      smithy.SchemaExtensions
-	eGenerateDataKeyResponse_KeyId                                          smithy.SchemaExtensions
-	eGenerateDataKeyResponse_CiphertextForRecipient                         smithy.SchemaExtensions
-	eGenerateDataKeyResponse_KeyMaterialId                                  smithy.SchemaExtensions
-	eGenerateDataKeyPairRequest                                             smithy.SchemaExtensions
-	eGenerateDataKeyPairRequest_EncryptionContext                           smithy.SchemaExtensions
-	eGenerateDataKeyPairRequest_KeyId                                       smithy.SchemaExtensions
-	eGenerateDataKeyPairRequest_KeyPairSpec                                 smithy.SchemaExtensions
-	eGenerateDataKeyPairRequest_GrantTokens                                 smithy.SchemaExtensions
-	eGenerateDataKeyPairRequest_Recipient                                   smithy.SchemaExtensions
-	eGenerateDataKeyPairRequest_DryRun                                      smithy.SchemaExtensions
-	eGenerateDataKeyPairResponse                                            smithy.SchemaExtensions
-	eGenerateDataKeyPairResponse_PrivateKeyCiphertextBlob                   smithy.SchemaExtensions
-	eGenerateDataKeyPairResponse_PrivateKeyPlaintext                        smithy.SchemaExtensions
-	eGenerateDataKeyPairResponse_PublicKey                                  smithy.SchemaExtensions
-	eGenerateDataKeyPairResponse_KeyId                                      smithy.SchemaExtensions
-	eGenerateDataKeyPairResponse_KeyPairSpec                                smithy.SchemaExtensions
-	eGenerateDataKeyPairResponse_CiphertextForRecipient                     smithy.SchemaExtensions
-	eGenerateDataKeyPairResponse_KeyMaterialId                              smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintextRequest                             smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintextRequest_EncryptionContext           smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintextRequest_KeyId                       smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintextRequest_KeyPairSpec                 smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintextRequest_GrantTokens                 smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintextRequest_DryRun                      smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintextResponse                            smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintextResponse_PrivateKeyCiphertextBlob   smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintextResponse_PublicKey                  smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintextResponse_KeyId                      smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintextResponse_KeyPairSpec                smithy.SchemaExtensions
-	eGenerateDataKeyPairWithoutPlaintextResponse_KeyMaterialId              smithy.SchemaExtensions
-	eGenerateDataKeyWithoutPlaintextRequest                                 smithy.SchemaExtensions
-	eGenerateDataKeyWithoutPlaintextRequest_KeyId                           smithy.SchemaExtensions
-	eGenerateDataKeyWithoutPlaintextRequest_EncryptionContext               smithy.SchemaExtensions
-	eGenerateDataKeyWithoutPlaintextRequest_KeySpec                         smithy.SchemaExtensions
-	eGenerateDataKeyWithoutPlaintextRequest_NumberOfBytes                   smithy.SchemaExtensions
-	eGenerateDataKeyWithoutPlaintextRequest_GrantTokens                     smithy.SchemaExtensions
-	eGenerateDataKeyWithoutPlaintextRequest_DryRun                          smithy.SchemaExtensions
-	eGenerateDataKeyWithoutPlaintextResponse                                smithy.SchemaExtensions
-	eGenerateDataKeyWithoutPlaintextResponse_CiphertextBlob                 smithy.SchemaExtensions
-	eGenerateDataKeyWithoutPlaintextResponse_KeyId                          smithy.SchemaExtensions
-	eGenerateDataKeyWithoutPlaintextResponse_KeyMaterialId                  smithy.SchemaExtensions
-	eGenerateMacRequest                                                     smithy.SchemaExtensions
-	eGenerateMacRequest_Message                                             smithy.SchemaExtensions
-	eGenerateMacRequest_KeyId                                               smithy.SchemaExtensions
-	eGenerateMacRequest_MacAlgorithm                                        smithy.SchemaExtensions
-	eGenerateMacRequest_GrantTokens                                         smithy.SchemaExtensions
-	eGenerateMacRequest_DryRun                                              smithy.SchemaExtensions
-	eGenerateMacResponse                                                    smithy.SchemaExtensions
-	eGenerateMacResponse_Mac                                                smithy.SchemaExtensions
-	eGenerateMacResponse_MacAlgorithm                                       smithy.SchemaExtensions
-	eGenerateMacResponse_KeyId                                              smithy.SchemaExtensions
-	eGenerateRandomRequest                                                  smithy.SchemaExtensions
-	eGenerateRandomRequest_NumberOfBytes                                    smithy.SchemaExtensions
-	eGenerateRandomRequest_CustomKeyStoreId                                 smithy.SchemaExtensions
-	eGenerateRandomRequest_Recipient                                        smithy.SchemaExtensions
-	eGenerateRandomResponse                                                 smithy.SchemaExtensions
-	eGenerateRandomResponse_Plaintext                                       smithy.SchemaExtensions
-	eGenerateRandomResponse_CiphertextForRecipient                          smithy.SchemaExtensions
-	eGetKeyLastUsageRequest                                                 smithy.SchemaExtensions
-	eGetKeyLastUsageRequest_KeyId                                           smithy.SchemaExtensions
-	eGetKeyLastUsageResponse                                                smithy.SchemaExtensions
-	eGetKeyLastUsageResponse_KeyId                                          smithy.SchemaExtensions
-	eGetKeyLastUsageResponse_KeyLastUsage                                   smithy.SchemaExtensions
-	eGetKeyLastUsageResponse_TrackingStartDate                              smithy.SchemaExtensions
-	eGetKeyLastUsageResponse_KeyCreationDate                                smithy.SchemaExtensions
-	eGetKeyPolicyRequest                                                    smithy.SchemaExtensions
-	eGetKeyPolicyRequest_KeyId                                              smithy.SchemaExtensions
-	eGetKeyPolicyRequest_PolicyName                                         smithy.SchemaExtensions
-	eGetKeyPolicyResponse                                                   smithy.SchemaExtensions
-	eGetKeyPolicyResponse_Policy                                            smithy.SchemaExtensions
-	eGetKeyPolicyResponse_PolicyName                                        smithy.SchemaExtensions
-	eGetKeyRotationStatusRequest                                            smithy.SchemaExtensions
-	eGetKeyRotationStatusRequest_KeyId                                      smithy.SchemaExtensions
-	eGetKeyRotationStatusResponse                                           smithy.SchemaExtensions
-	eGetKeyRotationStatusResponse_KeyRotationEnabled                        smithy.SchemaExtensions
-	eGetKeyRotationStatusResponse_KeyId                                     smithy.SchemaExtensions
-	eGetKeyRotationStatusResponse_RotationPeriodInDays                      smithy.SchemaExtensions
-	eGetKeyRotationStatusResponse_NextRotationDate                          smithy.SchemaExtensions
-	eGetKeyRotationStatusResponse_OnDemandRotationStartDate                 smithy.SchemaExtensions
-	eGetParametersForImportRequest                                          smithy.SchemaExtensions
-	eGetParametersForImportRequest_KeyId                                    smithy.SchemaExtensions
-	eGetParametersForImportRequest_WrappingAlgorithm                        smithy.SchemaExtensions
-	eGetParametersForImportRequest_WrappingKeySpec                          smithy.SchemaExtensions
-	eGetParametersForImportResponse                                         smithy.SchemaExtensions
-	eGetParametersForImportResponse_KeyId                                   smithy.SchemaExtensions
-	eGetParametersForImportResponse_ImportToken                             smithy.SchemaExtensions
-	eGetParametersForImportResponse_PublicKey                               smithy.SchemaExtensions
-	eGetParametersForImportResponse_ParametersValidTo                       smithy.SchemaExtensions
-	eGetPublicKeyRequest                                                    smithy.SchemaExtensions
-	eGetPublicKeyRequest_KeyId                                              smithy.SchemaExtensions
-	eGetPublicKeyRequest_GrantTokens                                        smithy.SchemaExtensions
-	eGetPublicKeyResponse                                                   smithy.SchemaExtensions
-	eGetPublicKeyResponse_KeyId                                             smithy.SchemaExtensions
-	eGetPublicKeyResponse_PublicKey                                         smithy.SchemaExtensions
-	eGetPublicKeyResponse_CustomerMasterKeySpec                             smithy.SchemaExtensions
-	eGetPublicKeyResponse_KeySpec                                           smithy.SchemaExtensions
-	eGetPublicKeyResponse_KeyUsage                                          smithy.SchemaExtensions
-	eGetPublicKeyResponse_EncryptionAlgorithms                              smithy.SchemaExtensions
-	eGetPublicKeyResponse_SigningAlgorithms                                 smithy.SchemaExtensions
-	eGetPublicKeyResponse_KeyAgreementAlgorithms                            smithy.SchemaExtensions
-	eGetPublicKeyResponse_EncapsulationAlgorithms                           smithy.SchemaExtensions
-	eImportKeyMaterialRequest                                               smithy.SchemaExtensions
-	eImportKeyMaterialRequest_KeyId                                         smithy.SchemaExtensions
-	eImportKeyMaterialRequest_ImportToken                                   smithy.SchemaExtensions
-	eImportKeyMaterialRequest_EncryptedKeyMaterial                          smithy.SchemaExtensions
-	eImportKeyMaterialRequest_ValidTo                                       smithy.SchemaExtensions
-	eImportKeyMaterialRequest_ExpirationModel                               smithy.SchemaExtensions
-	eImportKeyMaterialRequest_ImportType                                    smithy.SchemaExtensions
-	eImportKeyMaterialRequest_KeyMaterialDescription                        smithy.SchemaExtensions
-	eImportKeyMaterialRequest_KeyMaterialId                                 smithy.SchemaExtensions
-	eImportKeyMaterialResponse                                              smithy.SchemaExtensions
-	eImportKeyMaterialResponse_KeyId                                        smithy.SchemaExtensions
-	eImportKeyMaterialResponse_KeyMaterialId                                smithy.SchemaExtensions
-	eListAliasesRequest                                                     smithy.SchemaExtensions
-	eListAliasesRequest_KeyId                                               smithy.SchemaExtensions
-	eListAliasesRequest_Limit                                               smithy.SchemaExtensions
-	eListAliasesRequest_Marker                                              smithy.SchemaExtensions
-	eListAliasesResponse                                                    smithy.SchemaExtensions
-	eListAliasesResponse_Aliases                                            smithy.SchemaExtensions
-	eListAliasesResponse_NextMarker                                         smithy.SchemaExtensions
-	eListAliasesResponse_Truncated                                          smithy.SchemaExtensions
-	eListGrantsRequest                                                      smithy.SchemaExtensions
-	eListGrantsRequest_Limit                                                smithy.SchemaExtensions
-	eListGrantsRequest_Marker                                               smithy.SchemaExtensions
-	eListGrantsRequest_KeyId                                                smithy.SchemaExtensions
-	eListGrantsRequest_GrantId                                              smithy.SchemaExtensions
-	eListGrantsRequest_GranteePrincipal                                     smithy.SchemaExtensions
-	eListGrantsRequest_GranteeServicePrincipal                              smithy.SchemaExtensions
-	eListGrantsResponse                                                     smithy.SchemaExtensions
-	eListGrantsResponse_Grants                                              smithy.SchemaExtensions
-	eListGrantsResponse_NextMarker                                          smithy.SchemaExtensions
-	eListGrantsResponse_Truncated                                           smithy.SchemaExtensions
-	eListKeyPoliciesRequest                                                 smithy.SchemaExtensions
-	eListKeyPoliciesRequest_KeyId                                           smithy.SchemaExtensions
-	eListKeyPoliciesRequest_Limit                                           smithy.SchemaExtensions
-	eListKeyPoliciesRequest_Marker                                          smithy.SchemaExtensions
-	eListKeyPoliciesResponse                                                smithy.SchemaExtensions
-	eListKeyPoliciesResponse_PolicyNames                                    smithy.SchemaExtensions
-	eListKeyPoliciesResponse_NextMarker                                     smithy.SchemaExtensions
-	eListKeyPoliciesResponse_Truncated                                      smithy.SchemaExtensions
-	eListKeyRotationsRequest                                                smithy.SchemaExtensions
-	eListKeyRotationsRequest_KeyId                                          smithy.SchemaExtensions
-	eListKeyRotationsRequest_IncludeKeyMaterial                             smithy.SchemaExtensions
-	eListKeyRotationsRequest_Limit                                          smithy.SchemaExtensions
-	eListKeyRotationsRequest_Marker                                         smithy.SchemaExtensions
-	eListKeyRotationsResponse                                               smithy.SchemaExtensions
-	eListKeyRotationsResponse_Rotations                                     smithy.SchemaExtensions
-	eListKeyRotationsResponse_NextMarker                                    smithy.SchemaExtensions
-	eListKeyRotationsResponse_Truncated                                     smithy.SchemaExtensions
-	eListKeysRequest                                                        smithy.SchemaExtensions
-	eListKeysRequest_Limit                                                  smithy.SchemaExtensions
-	eListKeysRequest_Marker                                                 smithy.SchemaExtensions
-	eListKeysRequest_ResourceOwners                                         smithy.SchemaExtensions
-	eListKeysResponse                                                       smithy.SchemaExtensions
-	eListKeysResponse_Keys                                                  smithy.SchemaExtensions
-	eListKeysResponse_NextMarker                                            smithy.SchemaExtensions
-	eListKeysResponse_Truncated                                             smithy.SchemaExtensions
-	eListResourceTagsRequest                                                smithy.SchemaExtensions
-	eListResourceTagsRequest_KeyId                                          smithy.SchemaExtensions
-	eListResourceTagsRequest_Limit                                          smithy.SchemaExtensions
-	eListResourceTagsRequest_Marker                                         smithy.SchemaExtensions
-	eListResourceTagsResponse                                               smithy.SchemaExtensions
-	eListResourceTagsResponse_Tags                                          smithy.SchemaExtensions
-	eListResourceTagsResponse_NextMarker                                    smithy.SchemaExtensions
-	eListResourceTagsResponse_Truncated                                     smithy.SchemaExtensions
-	eListRetirableGrantsRequest                                             smithy.SchemaExtensions
-	eListRetirableGrantsRequest_Limit                                       smithy.SchemaExtensions
-	eListRetirableGrantsRequest_Marker                                      smithy.SchemaExtensions
-	eListRetirableGrantsRequest_RetiringPrincipal                           smithy.SchemaExtensions
-	eListRetirableGrantsRequest_RetiringServicePrincipal                    smithy.SchemaExtensions
-	ePutKeyPolicyRequest                                                    smithy.SchemaExtensions
-	ePutKeyPolicyRequest_KeyId                                              smithy.SchemaExtensions
-	ePutKeyPolicyRequest_PolicyName                                         smithy.SchemaExtensions
-	ePutKeyPolicyRequest_Policy                                             smithy.SchemaExtensions
-	ePutKeyPolicyRequest_BypassPolicyLockoutSafetyCheck                     smithy.SchemaExtensions
-	eReEncryptRequest                                                       smithy.SchemaExtensions
-	eReEncryptRequest_CiphertextBlob                                        smithy.SchemaExtensions
-	eReEncryptRequest_SourceEncryptionContext                               smithy.SchemaExtensions
-	eReEncryptRequest_SourceKeyId                                           smithy.SchemaExtensions
-	eReEncryptRequest_DestinationKeyId                                      smithy.SchemaExtensions
-	eReEncryptRequest_DestinationEncryptionContext                          smithy.SchemaExtensions
-	eReEncryptRequest_SourceEncryptionAlgorithm                             smithy.SchemaExtensions
-	eReEncryptRequest_DestinationEncryptionAlgorithm                        smithy.SchemaExtensions
-	eReEncryptRequest_GrantTokens                                           smithy.SchemaExtensions
-	eReEncryptRequest_DryRun                                                smithy.SchemaExtensions
-	eReEncryptRequest_DryRunModifiers                                       smithy.SchemaExtensions
-	eReEncryptResponse                                                      smithy.SchemaExtensions
-	eReEncryptResponse_CiphertextBlob                                       smithy.SchemaExtensions
-	eReEncryptResponse_SourceKeyId                                          smithy.SchemaExtensions
-	eReEncryptResponse_KeyId                                                smithy.SchemaExtensions
-	eReEncryptResponse_SourceEncryptionAlgorithm                            smithy.SchemaExtensions
-	eReEncryptResponse_DestinationEncryptionAlgorithm                       smithy.SchemaExtensions
-	eReEncryptResponse_SourceKeyMaterialId                                  smithy.SchemaExtensions
-	eReEncryptResponse_DestinationKeyMaterialId                             smithy.SchemaExtensions
-	eReplicateKeyRequest                                                    smithy.SchemaExtensions
-	eReplicateKeyRequest_KeyId                                              smithy.SchemaExtensions
-	eReplicateKeyRequest_ReplicaRegion                                      smithy.SchemaExtensions
-	eReplicateKeyRequest_Policy                                             smithy.SchemaExtensions
-	eReplicateKeyRequest_BypassPolicyLockoutSafetyCheck                     smithy.SchemaExtensions
-	eReplicateKeyRequest_Description                                        smithy.SchemaExtensions
-	eReplicateKeyRequest_Tags                                               smithy.SchemaExtensions
-	eReplicateKeyResponse                                                   smithy.SchemaExtensions
-	eReplicateKeyResponse_ReplicaKeyMetadata                                smithy.SchemaExtensions
-	eReplicateKeyResponse_ReplicaPolicy                                     smithy.SchemaExtensions
-	eReplicateKeyResponse_ReplicaTags                                       smithy.SchemaExtensions
-	eRetireGrantRequest                                                     smithy.SchemaExtensions
-	eRetireGrantRequest_GrantToken                                          smithy.SchemaExtensions
-	eRetireGrantRequest_KeyId                                               smithy.SchemaExtensions
-	eRetireGrantRequest_GrantId                                             smithy.SchemaExtensions
-	eRetireGrantRequest_DryRun                                              smithy.SchemaExtensions
-	eRevokeGrantRequest                                                     smithy.SchemaExtensions
-	eRevokeGrantRequest_KeyId                                               smithy.SchemaExtensions
-	eRevokeGrantRequest_GrantId                                             smithy.SchemaExtensions
-	eRevokeGrantRequest_DryRun                                              smithy.SchemaExtensions
-	eRotateKeyOnDemandRequest                                               smithy.SchemaExtensions
-	eRotateKeyOnDemandRequest_KeyId                                         smithy.SchemaExtensions
-	eRotateKeyOnDemandResponse                                              smithy.SchemaExtensions
-	eRotateKeyOnDemandResponse_KeyId                                        smithy.SchemaExtensions
-	eScheduleKeyDeletionRequest                                             smithy.SchemaExtensions
-	eScheduleKeyDeletionRequest_KeyId                                       smithy.SchemaExtensions
-	eScheduleKeyDeletionRequest_PendingWindowInDays                         smithy.SchemaExtensions
-	eScheduleKeyDeletionResponse                                            smithy.SchemaExtensions
-	eScheduleKeyDeletionResponse_KeyId                                      smithy.SchemaExtensions
-	eScheduleKeyDeletionResponse_DeletionDate                               smithy.SchemaExtensions
-	eScheduleKeyDeletionResponse_KeyState                                   smithy.SchemaExtensions
-	eScheduleKeyDeletionResponse_PendingWindowInDays                        smithy.SchemaExtensions
-	eSignRequest                                                            smithy.SchemaExtensions
-	eSignRequest_KeyId                                                      smithy.SchemaExtensions
-	eSignRequest_Message                                                    smithy.SchemaExtensions
-	eSignRequest_MessageType                                                smithy.SchemaExtensions
-	eSignRequest_GrantTokens                                                smithy.SchemaExtensions
-	eSignRequest_SigningAlgorithm                                           smithy.SchemaExtensions
-	eSignRequest_DryRun                                                     smithy.SchemaExtensions
-	eSignResponse                                                           smithy.SchemaExtensions
-	eSignResponse_KeyId                                                     smithy.SchemaExtensions
-	eSignResponse_Signature                                                 smithy.SchemaExtensions
-	eSignResponse_SigningAlgorithm                                          smithy.SchemaExtensions
-	eTagResourceRequest                                                     smithy.SchemaExtensions
-	eTagResourceRequest_KeyId                                               smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                                smithy.SchemaExtensions
-	eUntagResourceRequest                                                   smithy.SchemaExtensions
-	eUntagResourceRequest_KeyId                                             smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                           smithy.SchemaExtensions
-	eUpdateAliasRequest                                                     smithy.SchemaExtensions
-	eUpdateAliasRequest_AliasName                                           smithy.SchemaExtensions
-	eUpdateAliasRequest_TargetKeyId                                         smithy.SchemaExtensions
-	eUpdateCustomKeyStoreRequest                                            smithy.SchemaExtensions
-	eUpdateCustomKeyStoreRequest_CustomKeyStoreId                           smithy.SchemaExtensions
-	eUpdateCustomKeyStoreRequest_NewCustomKeyStoreName                      smithy.SchemaExtensions
-	eUpdateCustomKeyStoreRequest_KeyStorePassword                           smithy.SchemaExtensions
-	eUpdateCustomKeyStoreRequest_CloudHsmClusterId                          smithy.SchemaExtensions
-	eUpdateCustomKeyStoreRequest_XksProxyUriEndpoint                        smithy.SchemaExtensions
-	eUpdateCustomKeyStoreRequest_XksProxyUriPath                            smithy.SchemaExtensions
-	eUpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName             smithy.SchemaExtensions
-	eUpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner            smithy.SchemaExtensions
-	eUpdateCustomKeyStoreRequest_XksProxyAuthenticationCredential           smithy.SchemaExtensions
-	eUpdateCustomKeyStoreRequest_XksProxyConnectivity                       smithy.SchemaExtensions
-	eUpdateCustomKeyStoreResponse                                           smithy.SchemaExtensions
-	eUpdateKeyDescriptionRequest                                            smithy.SchemaExtensions
-	eUpdateKeyDescriptionRequest_KeyId                                      smithy.SchemaExtensions
-	eUpdateKeyDescriptionRequest_Description                                smithy.SchemaExtensions
-	eUpdatePrimaryRegionRequest                                             smithy.SchemaExtensions
-	eUpdatePrimaryRegionRequest_KeyId                                       smithy.SchemaExtensions
-	eUpdatePrimaryRegionRequest_PrimaryRegion                               smithy.SchemaExtensions
-	eVerifyRequest                                                          smithy.SchemaExtensions
-	eVerifyRequest_KeyId                                                    smithy.SchemaExtensions
-	eVerifyRequest_Message                                                  smithy.SchemaExtensions
-	eVerifyRequest_MessageType                                              smithy.SchemaExtensions
-	eVerifyRequest_Signature                                                smithy.SchemaExtensions
-	eVerifyRequest_SigningAlgorithm                                         smithy.SchemaExtensions
-	eVerifyRequest_GrantTokens                                              smithy.SchemaExtensions
-	eVerifyRequest_DryRun                                                   smithy.SchemaExtensions
-	eVerifyMacRequest                                                       smithy.SchemaExtensions
-	eVerifyMacRequest_Message                                               smithy.SchemaExtensions
-	eVerifyMacRequest_KeyId                                                 smithy.SchemaExtensions
-	eVerifyMacRequest_MacAlgorithm                                          smithy.SchemaExtensions
-	eVerifyMacRequest_Mac                                                   smithy.SchemaExtensions
-	eVerifyMacRequest_GrantTokens                                           smithy.SchemaExtensions
-	eVerifyMacRequest_DryRun                                                smithy.SchemaExtensions
-	eVerifyMacResponse                                                      smithy.SchemaExtensions
-	eVerifyMacResponse_KeyId                                                smithy.SchemaExtensions
-	eVerifyMacResponse_MacValid                                             smithy.SchemaExtensions
-	eVerifyMacResponse_MacAlgorithm                                         smithy.SchemaExtensions
-	eVerifyResponse                                                         smithy.SchemaExtensions
-	eVerifyResponse_KeyId                                                   smithy.SchemaExtensions
-	eVerifyResponse_SignatureValid                                          smithy.SchemaExtensions
-	eVerifyResponse_SigningAlgorithm                                        smithy.SchemaExtensions
+const ns = "com.amazonaws.kms"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCancelKeyDeletion                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CancelKeyDeletion"}
-	iConnectCustomKeyStore                                   = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ConnectCustomKeyStore"}
-	iCreateAlias                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CreateAlias"}
-	iCreateCustomKeyStore                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CreateCustomKeyStore"}
-	iCreateGrant                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CreateGrant"}
-	iCreateKey                                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CreateKey"}
-	iDecapsulate                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "Decapsulate"}
-	iDecrypt                                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "Decrypt"}
-	iDeleteAlias                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DeleteAlias"}
-	iDeleteCustomKeyStore                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DeleteCustomKeyStore"}
-	iDeleteImportedKeyMaterial                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DeleteImportedKeyMaterial"}
-	iDeriveSharedSecret                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DeriveSharedSecret"}
-	iDescribeCustomKeyStores                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DescribeCustomKeyStores"}
-	iDescribeKey                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DescribeKey"}
-	iDisableKey                                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DisableKey"}
-	iDisableKeyRotation                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DisableKeyRotation"}
-	iDisconnectCustomKeyStore                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DisconnectCustomKeyStore"}
-	iEnableKey                                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EnableKey"}
-	iEnableKeyRotation                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EnableKeyRotation"}
-	iEncapsulate                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "Encapsulate"}
-	iEncrypt                                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "Encrypt"}
-	iGenerateDataKey                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateDataKey"}
-	iGenerateDataKeyPair                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateDataKeyPair"}
-	iGenerateDataKeyPairWithoutPlaintext                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateDataKeyPairWithoutPlaintext"}
-	iGenerateDataKeyWithoutPlaintext                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateDataKeyWithoutPlaintext"}
-	iGenerateMac                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateMac"}
-	iGenerateRandom                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateRandom"}
-	iGetKeyLastUsage                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetKeyLastUsage"}
-	iGetKeyPolicy                                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetKeyPolicy"}
-	iGetKeyRotationStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetKeyRotationStatus"}
-	iGetParametersForImport                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetParametersForImport"}
-	iGetPublicKey                                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetPublicKey"}
-	iImportKeyMaterial                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ImportKeyMaterial"}
-	iListAliases                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListAliases"}
-	iListGrants                                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListGrants"}
-	iListKeyPolicies                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListKeyPolicies"}
-	iListKeyRotations                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListKeyRotations"}
-	iListKeys                                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListKeys"}
-	iListResourceTags                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListResourceTags"}
-	iListRetirableGrants                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListRetirableGrants"}
-	iPutKeyPolicy                                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "PutKeyPolicy"}
-	iReEncrypt                                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ReEncrypt"}
-	iReplicateKey                                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ReplicateKey"}
-	iRetireGrant                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RetireGrant"}
-	iRevokeGrant                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RevokeGrant"}
-	iRotateKeyOnDemand                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RotateKeyOnDemand"}
-	iScheduleKeyDeletion                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ScheduleKeyDeletion"}
-	iSign                                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "Sign"}
-	iTagResource                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "TagResource"}
-	iUntagResource                                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "UntagResource"}
-	iUpdateAlias                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "UpdateAlias"}
-	iUpdateCustomKeyStore                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "UpdateCustomKeyStore"}
-	iUpdateKeyDescription                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "UpdateKeyDescription"}
-	iUpdatePrimaryRegion                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "UpdatePrimaryRegion"}
-	iVerify                                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "Verify"}
-	iVerifyMac                                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "VerifyMac"}
-	i_TrentService                                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "TrentService"}
-	i_AccountIdType                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "AccountIdType"}
-	iAlgorithmSpec                                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "AlgorithmSpec"}
-	i_AliasList                                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "AliasList"}
-	iAliasListEntry                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "AliasListEntry"}
-	i_AliasNameType                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "AliasNameType"}
-	iAlreadyExistsException                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "AlreadyExistsException"}
-	i_ArnType                                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ArnType"}
-	i_AttestationDocumentType                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "AttestationDocumentType"}
-	i_AWSAccountIdType                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "AWSAccountIdType"}
-	i_BackingKeyIdResponseType                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "BackingKeyIdResponseType"}
-	i_BackingKeyIdType                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "BackingKeyIdType"}
-	i_BooleanType                                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "BooleanType"}
-	i_CiphertextType                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CiphertextType"}
-	i_CloudHsmClusterIdType                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CloudHsmClusterIdType"}
-	iCloudHsmClusterInUseException                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CloudHsmClusterInUseException"}
-	iCloudHsmClusterInvalidConfigurationException            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CloudHsmClusterInvalidConfigurationException"}
-	iCloudHsmClusterNotActiveException                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CloudHsmClusterNotActiveException"}
-	iCloudHsmClusterNotFoundException                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CloudHsmClusterNotFoundException"}
-	iCloudHsmClusterNotRelatedException                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CloudHsmClusterNotRelatedException"}
-	i_CloudTrailEventIdType                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CloudTrailEventIdType"}
-	iConflictException                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ConflictException"}
-	iConnectionErrorCodeType                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ConnectionErrorCodeType"}
-	iConnectionStateType                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ConnectionStateType"}
-	iCustomerMasterKeySpec                                   = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CustomerMasterKeySpec"}
-	iCustomKeyStoreHasCMKsException                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CustomKeyStoreHasCMKsException"}
-	i_CustomKeyStoreIdType                                   = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CustomKeyStoreIdType"}
-	iCustomKeyStoreInvalidStateException                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CustomKeyStoreInvalidStateException"}
-	iCustomKeyStoreNameInUseException                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CustomKeyStoreNameInUseException"}
-	i_CustomKeyStoreNameType                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CustomKeyStoreNameType"}
-	iCustomKeyStoreNotFoundException                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CustomKeyStoreNotFoundException"}
-	i_CustomKeyStoresList                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CustomKeyStoresList"}
-	iCustomKeyStoresListEntry                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CustomKeyStoresListEntry"}
-	iCustomKeyStoreType                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CustomKeyStoreType"}
-	iDataKeyPairSpec                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DataKeyPairSpec"}
-	iDataKeySpec                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DataKeySpec"}
-	i_DateType                                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DateType"}
-	iDependencyTimeoutException                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DependencyTimeoutException"}
-	i_DescriptionType                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DescriptionType"}
-	iDisabledException                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DisabledException"}
-	i_DryRunModifierList                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DryRunModifierList"}
-	iDryRunModifierType                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DryRunModifierType"}
-	iDryRunOperationException                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DryRunOperationException"}
-	iEncapsulationAlgorithmSpec                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EncapsulationAlgorithmSpec"}
-	i_EncapsulationAlgorithmSpecList                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EncapsulationAlgorithmSpecList"}
-	iEncryptionAlgorithmSpec                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EncryptionAlgorithmSpec"}
-	i_EncryptionAlgorithmSpecList                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EncryptionAlgorithmSpecList"}
-	i_EncryptionContextKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EncryptionContextKey"}
-	i_EncryptionContextType                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EncryptionContextType"}
-	i_EncryptionContextValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EncryptionContextValue"}
-	i_ErrorMessageType                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ErrorMessageType"}
-	iExpirationModelType                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ExpirationModelType"}
-	iExpiredImportTokenException                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ExpiredImportTokenException"}
-	iGrantConstraints                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GrantConstraints"}
-	i_GrantConstraintSourceArnType                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GrantConstraintSourceArnType"}
-	i_GrantIdType                                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GrantIdType"}
-	i_GrantList                                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GrantList"}
-	iGrantListEntry                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GrantListEntry"}
-	i_GrantNameType                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GrantNameType"}
-	iGrantOperation                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GrantOperation"}
-	i_GrantOperationList                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GrantOperationList"}
-	i_GrantTokenList                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GrantTokenList"}
-	i_GrantTokenType                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GrantTokenType"}
-	iImportState                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ImportState"}
-	iImportType                                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ImportType"}
-	iIncludeKeyMaterial                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "IncludeKeyMaterial"}
-	iIncorrectKeyException                                   = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "IncorrectKeyException"}
-	iIncorrectKeyMaterialException                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "IncorrectKeyMaterialException"}
-	iIncorrectTrustAnchorException                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "IncorrectTrustAnchorException"}
-	iInvalidAliasNameException                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "InvalidAliasNameException"}
-	iInvalidArnException                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "InvalidArnException"}
-	iInvalidCiphertextException                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "InvalidCiphertextException"}
-	iInvalidGrantIdException                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "InvalidGrantIdException"}
-	iInvalidGrantTokenException                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "InvalidGrantTokenException"}
-	iInvalidImportTokenException                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "InvalidImportTokenException"}
-	iInvalidKeyUsageException                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "InvalidKeyUsageException"}
-	iInvalidMarkerException                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "InvalidMarkerException"}
-	iKeyAgreementAlgorithmSpec                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyAgreementAlgorithmSpec"}
-	i_KeyAgreementAlgorithmSpecList                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyAgreementAlgorithmSpecList"}
-	iKeyEncryptionMechanism                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyEncryptionMechanism"}
-	i_KeyIdType                                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyIdType"}
-	iKeyLastUsageData                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyLastUsageData"}
-	iKeyLastUsageTrackingOperation                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyLastUsageTrackingOperation"}
-	i_KeyList                                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyList"}
-	iKeyListEntry                                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyListEntry"}
-	iKeyManagerType                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyManagerType"}
-	i_KeyMaterialDescriptionType                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyMaterialDescriptionType"}
-	iKeyMaterialState                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyMaterialState"}
-	iKeyMetadata                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyMetadata"}
-	iKeySpec                                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeySpec"}
-	iKeyState                                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyState"}
-	i_KeyStorePasswordType                                   = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyStorePasswordType"}
-	iKeyUnavailableException                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyUnavailableException"}
-	iKeyUsageType                                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KeyUsageType"}
-	iKMSInternalException                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KMSInternalException"}
-	iKMSInvalidMacException                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KMSInvalidMacException"}
-	iKMSInvalidSignatureException                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KMSInvalidSignatureException"}
-	iKMSInvalidStateException                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KMSInvalidStateException"}
-	i_KmsRequestIdType                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "KmsRequestIdType"}
-	iLimitExceededException                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "LimitExceededException"}
-	i_LimitType                                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "LimitType"}
-	iMacAlgorithmSpec                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "MacAlgorithmSpec"}
-	i_MacAlgorithmSpecList                                   = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "MacAlgorithmSpecList"}
-	iMalformedPolicyDocumentException                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "MalformedPolicyDocumentException"}
-	i_MarkerType                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "MarkerType"}
-	iMessageType                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "MessageType"}
-	iMultiRegionConfiguration                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "MultiRegionConfiguration"}
-	iMultiRegionKey                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "MultiRegionKey"}
-	i_MultiRegionKeyList                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "MultiRegionKeyList"}
-	iMultiRegionKeyType                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "MultiRegionKeyType"}
-	iNotFoundException                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "NotFoundException"}
-	i_NullableBooleanType                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "NullableBooleanType"}
-	i_NumberOfBytesType                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "NumberOfBytesType"}
-	iOriginType                                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "OriginType"}
-	i_PendingWindowInDaysType                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "PendingWindowInDaysType"}
-	i_PlaintextType                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "PlaintextType"}
-	i_PolicyNameList                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "PolicyNameList"}
-	i_PolicyNameType                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "PolicyNameType"}
-	i_PolicyType                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "PolicyType"}
-	i_PrincipalIdType                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "PrincipalIdType"}
-	i_PublicKeyType                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "PublicKeyType"}
-	iRecipientInfo                                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RecipientInfo"}
-	i_RegionType                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RegionType"}
-	i_ResourceOwnersList                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ResourceOwnersList"}
-	iResourceOwnerType                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ResourceOwnerType"}
-	i_RotationPeriodInDaysType                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RotationPeriodInDaysType"}
-	i_RotationsList                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RotationsList"}
-	iRotationsListEntry                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RotationsListEntry"}
-	iRotationType                                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RotationType"}
-	i_ServicePrincipalType                                   = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ServicePrincipalType"}
-	iSigningAlgorithmSpec                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "SigningAlgorithmSpec"}
-	i_SigningAlgorithmSpecList                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "SigningAlgorithmSpecList"}
-	iTag                                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "Tag"}
-	iTagException                                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "TagException"}
-	i_TagKeyList                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "TagKeyList"}
-	i_TagKeyType                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "TagKeyType"}
-	i_TagList                                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "TagList"}
-	i_TagValueType                                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "TagValueType"}
-	i_TrustAnchorCertificateType                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "TrustAnchorCertificateType"}
-	iUnsupportedOperationException                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "UnsupportedOperationException"}
-	iWrappingKeySpec                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "WrappingKeySpec"}
-	iXksKeyAlreadyInUseException                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksKeyAlreadyInUseException"}
-	iXksKeyConfigurationType                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksKeyConfigurationType"}
-	i_XksKeyIdType                                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksKeyIdType"}
-	iXksKeyInvalidConfigurationException                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksKeyInvalidConfigurationException"}
-	iXksKeyNotFoundException                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksKeyNotFoundException"}
-	i_XksProxyAuthenticationAccessKeyIdType                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyAuthenticationAccessKeyIdType"}
-	iXksProxyAuthenticationCredentialType                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyAuthenticationCredentialType"}
-	i_XksProxyAuthenticationRawSecretAccessKeyType           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyAuthenticationRawSecretAccessKeyType"}
-	iXksProxyConfigurationType                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyConfigurationType"}
-	iXksProxyConnectivityType                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyConnectivityType"}
-	iXksProxyIncorrectAuthenticationCredentialException      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyIncorrectAuthenticationCredentialException"}
-	iXksProxyInvalidConfigurationException                   = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyInvalidConfigurationException"}
-	iXksProxyInvalidResponseException                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyInvalidResponseException"}
-	iXksProxyUriEndpointInUseException                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyUriEndpointInUseException"}
-	i_XksProxyUriEndpointType                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyUriEndpointType"}
-	iXksProxyUriInUseException                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyUriInUseException"}
-	i_XksProxyUriPathType                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyUriPathType"}
-	iXksProxyUriUnreachableException                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyUriUnreachableException"}
-	iXksProxyVpcEndpointServiceInUseException                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyVpcEndpointServiceInUseException"}
-	iXksProxyVpcEndpointServiceInvalidConfigurationException = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyVpcEndpointServiceInvalidConfigurationException"}
-	i_XksProxyVpcEndpointServiceNameType                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyVpcEndpointServiceNameType"}
-	iXksProxyVpcEndpointServiceNotFoundException             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "XksProxyVpcEndpointServiceNotFoundException"}
-	iCancelKeyDeletionRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CancelKeyDeletionRequest"}
-	iCancelKeyDeletionResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CancelKeyDeletionResponse"}
-	iConnectCustomKeyStoreRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ConnectCustomKeyStoreRequest"}
-	iConnectCustomKeyStoreResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ConnectCustomKeyStoreResponse"}
-	iCreateAliasRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CreateAliasRequest"}
-	iCreateCustomKeyStoreRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CreateCustomKeyStoreRequest"}
-	iCreateCustomKeyStoreResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CreateCustomKeyStoreResponse"}
-	iCreateGrantRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CreateGrantRequest"}
-	iCreateGrantResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CreateGrantResponse"}
-	iCreateKeyRequest                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CreateKeyRequest"}
-	iCreateKeyResponse                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "CreateKeyResponse"}
-	iDecapsulateRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DecapsulateRequest"}
-	iDecapsulateResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DecapsulateResponse"}
-	iDecryptRequest                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DecryptRequest"}
-	iDecryptResponse                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DecryptResponse"}
-	iDeleteAliasRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DeleteAliasRequest"}
-	iDeleteCustomKeyStoreRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DeleteCustomKeyStoreRequest"}
-	iDeleteCustomKeyStoreResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DeleteCustomKeyStoreResponse"}
-	iDeleteImportedKeyMaterialRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DeleteImportedKeyMaterialRequest"}
-	iDeleteImportedKeyMaterialResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DeleteImportedKeyMaterialResponse"}
-	iDeriveSharedSecretRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DeriveSharedSecretRequest"}
-	iDeriveSharedSecretResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DeriveSharedSecretResponse"}
-	iDescribeCustomKeyStoresRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DescribeCustomKeyStoresRequest"}
-	iDescribeCustomKeyStoresResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DescribeCustomKeyStoresResponse"}
-	iDescribeKeyRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DescribeKeyRequest"}
-	iDescribeKeyResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DescribeKeyResponse"}
-	iDisableKeyRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DisableKeyRequest"}
-	iDisableKeyRotationRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DisableKeyRotationRequest"}
-	iDisconnectCustomKeyStoreRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DisconnectCustomKeyStoreRequest"}
-	iDisconnectCustomKeyStoreResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "DisconnectCustomKeyStoreResponse"}
-	iEnableKeyRequest                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EnableKeyRequest"}
-	iEnableKeyRotationRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EnableKeyRotationRequest"}
-	iEncapsulateRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EncapsulateRequest"}
-	iEncapsulateResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EncapsulateResponse"}
-	iEncryptRequest                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EncryptRequest"}
-	iEncryptResponse                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "EncryptResponse"}
-	iGenerateDataKeyRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateDataKeyRequest"}
-	iGenerateDataKeyResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateDataKeyResponse"}
-	iGenerateDataKeyPairRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateDataKeyPairRequest"}
-	iGenerateDataKeyPairResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateDataKeyPairResponse"}
-	iGenerateDataKeyPairWithoutPlaintextRequest              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateDataKeyPairWithoutPlaintextRequest"}
-	iGenerateDataKeyPairWithoutPlaintextResponse             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateDataKeyPairWithoutPlaintextResponse"}
-	iGenerateDataKeyWithoutPlaintextRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateDataKeyWithoutPlaintextRequest"}
-	iGenerateDataKeyWithoutPlaintextResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateDataKeyWithoutPlaintextResponse"}
-	iGenerateMacRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateMacRequest"}
-	iGenerateMacResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateMacResponse"}
-	iGenerateRandomRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateRandomRequest"}
-	iGenerateRandomResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GenerateRandomResponse"}
-	iGetKeyLastUsageRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetKeyLastUsageRequest"}
-	iGetKeyLastUsageResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetKeyLastUsageResponse"}
-	iGetKeyPolicyRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetKeyPolicyRequest"}
-	iGetKeyPolicyResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetKeyPolicyResponse"}
-	iGetKeyRotationStatusRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetKeyRotationStatusRequest"}
-	iGetKeyRotationStatusResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetKeyRotationStatusResponse"}
-	iGetParametersForImportRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetParametersForImportRequest"}
-	iGetParametersForImportResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetParametersForImportResponse"}
-	iGetPublicKeyRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetPublicKeyRequest"}
-	iGetPublicKeyResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "GetPublicKeyResponse"}
-	iImportKeyMaterialRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ImportKeyMaterialRequest"}
-	iImportKeyMaterialResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ImportKeyMaterialResponse"}
-	iListAliasesRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListAliasesRequest"}
-	iListAliasesResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListAliasesResponse"}
-	iListGrantsRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListGrantsRequest"}
-	iListGrantsResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListGrantsResponse"}
-	iListKeyPoliciesRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListKeyPoliciesRequest"}
-	iListKeyPoliciesResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListKeyPoliciesResponse"}
-	iListKeyRotationsRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListKeyRotationsRequest"}
-	iListKeyRotationsResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListKeyRotationsResponse"}
-	iListKeysRequest                                         = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListKeysRequest"}
-	iListKeysResponse                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListKeysResponse"}
-	iListResourceTagsRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListResourceTagsRequest"}
-	iListResourceTagsResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListResourceTagsResponse"}
-	iListRetirableGrantsRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ListRetirableGrantsRequest"}
-	iPutKeyPolicyRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "PutKeyPolicyRequest"}
-	iReEncryptRequest                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ReEncryptRequest"}
-	iReEncryptResponse                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ReEncryptResponse"}
-	iReplicateKeyRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ReplicateKeyRequest"}
-	iReplicateKeyResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ReplicateKeyResponse"}
-	iRetireGrantRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RetireGrantRequest"}
-	iRevokeGrantRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RevokeGrantRequest"}
-	iRotateKeyOnDemandRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RotateKeyOnDemandRequest"}
-	iRotateKeyOnDemandResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "RotateKeyOnDemandResponse"}
-	iScheduleKeyDeletionRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ScheduleKeyDeletionRequest"}
-	iScheduleKeyDeletionResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "ScheduleKeyDeletionResponse"}
-	iSignRequest                                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "SignRequest"}
-	iSignResponse                                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "SignResponse"}
-	iTagResourceRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "TagResourceRequest"}
-	iUntagResourceRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "UntagResourceRequest"}
-	iUpdateAliasRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "UpdateAliasRequest"}
-	iUpdateCustomKeyStoreRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "UpdateCustomKeyStoreRequest"}
-	iUpdateCustomKeyStoreResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "UpdateCustomKeyStoreResponse"}
-	iUpdateKeyDescriptionRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "UpdateKeyDescriptionRequest"}
-	iUpdatePrimaryRegionRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "UpdatePrimaryRegionRequest"}
-	iVerifyRequest                                           = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "VerifyRequest"}
-	iVerifyMacRequest                                        = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "VerifyMacRequest"}
-	iVerifyMacResponse                                       = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "VerifyMacResponse"}
-	iVerifyResponse                                          = smithy.ShapeName{Namespace: "com.amazonaws.kms", Name: "VerifyResponse"}
-	pUnit                                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://trent.amazonaws.com/doc/2014-11-01/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AlreadyExists",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eIqIr,
+	elMkx,
+	evstQ,
+	e9VjJ,
+	eYiYo,
+	eXfSL,
+	egK0I,
+	e647G,
+	eqPmR,
+	eIh2B,
+	eOR9K,
+	em4a0,
+	eNfYY,
+	eEUEY,
+	ebP2K,
+	esoP7,
+	e8dqv,
+	ejqAo,
+	ec17o,
+	eEdn7,
+	eqUaY,
+	emg3j,
+	e1YxY,
+	e8F2Y,
+	eHSC9,
+	e58sK,
+	e7O2N,
+	ebDic,
+	eCpJR,
+	eqQs9,
+	en976,
+	exk0E,
+	eImQl,
+	eNM4Z,
+	euNqo,
+	ehRmc,
+	erNrO,
+	exwQA,
+	ei4hA,
+	euwA0,
+	e6Ayq,
+	eF5Pq,
+	ekUdD,
+	eAl4I,
+	exM7Q,
+	ePaTt,
+	eqNJ9,
+	eWse2,
+	eTF9d,
+	edZFM,
+	e99uP,
+	er5MH,
+	ennAo,
+	epFb1,
+	e4tuv,
+	eYo4E,
+	eQdEh,
+	eSujJ,
+	eGjgi, esxXq, eBw0i, eWewM, eCXVK, eyrIf, efTCW,
+	efr3J, ezQ5h,
+	eCbFD, ekjoK, e2YKi, e6BYp, eZKkI, edSZA,
+	eZbbc,
+	ev1yG, eKdGq,
+	eUcDb,
+	eZBOg,
+	eTB5D,
+	eObgJ,
+	eyVy1,
+	e0Rrf,
+	euZCe,
+	enow9,
+	epMU7, e0ilq,
+	eWHaf, eRUnW,
+	eJ3Jb, e5HH4,
+	ebTIl, ectg3,
+	ewKfh, eXjY7,
+	eTCzS,
+	erXRE, eXdI4,
+	e42X2, eJpaY, ee0zf, eI9Ek, eclLu, eDHaq, eG8iI, ersFH, eiSNh, ew1io, efR1D, eZyRp, etYG5, eA5ww, e0Dsi, eaQSD, eNRnv, egqQj, exfvR,
+	esKdY, eJ5Lg, eaXzm, eb2N6, ejm9R, eFIPj,
+	ecpXN, eUChI, e43YP, eYf29, e0LPS, efGZa, e9Su3, eOVJ3, epKa0, egS4q, evu5g, ejnLg, eaiJ6, ei7cv,
+	eHj67, eovts,
+	eg14O,
+	eJVBF, eErlp,
+	em4Qm, eUcGa,
+	egTpf,
+	elBPG, eAkUn,
+	eW7gi, eAjOg,
+	eti2y, eLv8e, eV0NP, e9yxG, eudf5, eiowb, eLOlq, eOS6u, esRro, eqp7u,
+	eVNUi, ez77X, eB2WF,
+	eL82X, ezfHN, egGZW, eUQVe, eXZyn, eaxZC, ewRLV, eeLuX, eJRbe, eWHbc, e5iLq, eK9os, e1N3p,
+	eDqEH, eM5eh, eRt7x,
+	erPZ3,
+	epNyY, eUYv6,
+	eRQsW,
+	eWisu, eSclK,
+	e1gdk, euupL,
+	egckw, eq0g4,
+	eyjoR, enj2s,
+	eMANI, ewaRw,
+	ekVfe, eCPSf,
+	enm0Z, ehZPd, e3JDv, eQK1W, eseFL,
+	ejicf, eMwD8,
+	ewlxS,
+	eQdik, eWEoF, e1opr,
+	ePyOF,
+	e36x9,
+	ePuvo, e4x4P, eXRXo,
+	eT5DI, eVvG5,
+	eJmUz, ebMz4, er9Ot, eB38i,
+	eFEiL,
+	e0xUy,
+	e2xwE, eZVLw,
+	eACMr, eG5yF, ehSWf, ezZad, ecZyh, eA9iO, et8a2, eRQ2k, eBGFf, eclVu, ed3V3, eE4Pi,
+	etrFf,
+	eX58j, emv1l, ekdRo, egUTT, epjPT, eKrxJ, end1A, enGbP, eIVsQ, eQUtg, eazmo, eh0vN, eULrV, ebWwm, eRWsa, eMHHm, evbLT, eP21y, ekvt6, eKgzb,
+	eJnAj, e9lwp,
+	eyccU, eF5wF,
+	eoliC,
+	e3z09, eEGpr, ee6Kd,
+	e3Q8L, eHQWu, eM77h,
+	eO6tD, ehDB2, esjxP,
+	eALZg, e2047,
+	eqR4B, eMSKl,
+	eRXoa, edu0d,
+	ehHXy, e4HSl,
+	emrvz, eRUKZ,
+	eXUkr, eMMAw,
+	ejAsl, eWmKx,
+	exlxv, e1WQm,
+	elydk, eDqca,
+	eJDDQ, eWUkq,
+	e9cHh, e9leZ,
+	epHh7, erD9h,
+	e5n8z, espuZ,
+	eEPEN, esqkB,
+	eycoz,
+	eKcc1, eZ7iO, ead4n, eQDRE, e4bIU,
+	eDvtf, eNsZm, eWe2N, e6Kfc, eVgs3, elSOD, eD42q, eL88C, eaY05, eOCfY, ePALf, ePVQ4, ecZBQ, eWQGj, ewVyP,
+	e7tu7, ejgF5,
+	exp3Y, e4uFx, eKodP,
+	eyJpd, eOyV5, eCZqc,
+	erkdy,
+	enrRu, eHCQe, eFliX, ew8sG, exHS5,
+	eKCz4, e7VM2, euMFK, ejy1t, eEPz1, eQj8u, eNb5M, edF8E, eBwn1, eGGh3, ekkLW, eexba, e9MWZ, eIVl8, eYS51, eLhiq, ebEz7, eZf8F, eGED4, eP3cy, eIgIU, empjO, epc6Y, ehkNQ, eDUCy, evWDi, eBkt8, eKgkE,
+	euCoo, e4gPg, eFwql, eQnDE, edlGA, eFECe, eQIcL, ev9ej, en5Ld, etWRB, eVmb1, eIk3J, eOV49, ekr4t, egpMl, eNOPG, eu9jD, ebAAh, ew7R4, eayH9, eiKC1,
+	eKK44, ea9mY, eanYL, ekWCt, e7yuL, eU8kS, ewScz, eFqci, e6k8i,
+	eBQIc,
+	eFYkX, etUhP,
+	ePF81, edNE0, eEarG, eDEPM, e1BHx, eW7wZ,
+	enFyw, eQX9t,
+	eFgjH, evRjj,
+	ejYhF, eFPSj,
+	eYKTU, eK8Fn,
+	ejo0i,
+	eeC8n, ejZ9s,
+	e8xR9,
+	emp5D, eNd3J, eSwPG, enB8q, e5rUr,
+	ejHRf, eOMBW,
+	eKoCC, eJjdu,
+	ejP8g,
+	eo6JB, e1TXv, etPA9, ewk0T,
+	eesoT, eqbQM, e3yKf, eiFv8,
+	e2usy, e9qzf, eGiJm,
+	ekJDR, eEiOo,
+	ebdhy, efF9j, ewW84,
+	eoXX2, eQXVR,
+	eSaVs,
+	ely5M,
+	eoMKc, eIWYE, emVTl, edWpX, e8hNh,
+	e2Tu0,
+	eSB5M,
+	eZoju, emLfv,
+	eGkJK,
+	emgcs,
+	eVhQY,
+	eBRTz,
+	evTtF, egfIh, e5Ti2,
+	e2EfP,
+	eeuak, eBq8j,
+	evXNv, e7sIl, eDAax,
+	eAf4z,
+	eQNmj, erpoZ,
+	etHBt, eUPy1, eI33k, euJBb, eOKCQ, e7dZz, e04G9, eDVE4, eVgiq, eZklw,
+	eu8vF, eElR6, ekY0Z,
+	eRQP0,
+	e9qnV, eyeim, ew45N, eHjyN, e05ND, eGB46, eIi49, eumP2, eJ5eo, ecnNd, exHRq, eQdhS, eZm52, eB4J5,
+	eqvIN, ekPeF,
+	e40B7, e0QEC, eJ5xh,
+	e66S5, emVaC,
+	eB7IJ, euv5f,
+	e4mvy,
+	evT8A, euvtv,
+	edqK5,
+	eBWSs,
+	e1xfn, eCawu,
+	eM1Ad, ezVRr, eeO1e, ePNeO, e0pPQ,
+	e2VIz, ep7Sx,
+	evwDf, eaN4P,
+	eT120,
+	e8FHe, eUyxu,
+	eanyK, e1Wlq,
+	ekBzG,
+	e8QVm, e2dGk, eFuXC,
+	eJ2Yy,
+	eI5iT, eaq6U, eyL5V, ecKMX, eInif, eumZ9, enFW7,
+	eLR46, ev2os, evA23,
+	ePdAP, edD9Z,
+	eCRV5, ejdE6,
+	eslSR, eI0h6,
+	erVq6, evPvJ,
+	eUrND,
+	eVLMX, eIgAY,
+	eaCTI,
+	eUomY, eUzEA,
+	e013i, e7XUB,
+	edAUX, eRQYI,
+	eTBp8,
+	e0CGc, eI5Fl,
+	eWNta, eQcpQ,
+	et00L, egp1S,
+	eJI3o, e2gXT,
+	ePfH8,
+	egPqT, eXARn, e7J2j,
+	eT5Zj, ehEcp, eTfMz, exN4z, elntN, epobs, eGN8z, eNktQ, e1pLt, ejt25, eVtW6, evVML,
+	e8USr, edhJH,
+	efLyN, e17sh, eRMBc, eHmpW, elD3N, enqYN, eQhza, e0sFw, etTm3, eTdHF, eaU5J,
+	eEdPH, eDGYN, e7WZr,
+	ejPKy, eAsZY, eBkSq, eYVrn, eBbRn, eV73V, eQrzv, eV6Ja, e3cl6, eeJaE, ete9L, eyhCV,
+	ePhlE, euM4C,
+	ey0kE, eRFR9, eYxwr, exk09, eedXb, eeKhl,
+	e0g4z, el3gz, eTLRX, ePrk1,
+	eXROV, eXBjQ, egzZz, etL2q, ets0C, ez6DG, ec21a, eJGcf, e9uWq,
+	en5Ec, eb7rj, eOXwD, eLxHq, e8OTT, ePaEh,
+	efJne, e4zwL,
+	ezCXY, eCBuK,
+	esOv6,
+	emWOV, eEjTX, epKxI,
+	ed26n, eY4yq, eUgtO,
+	ekId1, e8vyd, eULku, e5uRK, ekfMB, eOjwn, e8l8g,
+	eN3jV, eom6x, eFfOD, eUAcA, e2hOV, eZIMl,
+	eiBei, eXBnR, ebFqB, eMDZ2, ennAf,
+	eZHJK, eAMlg, e63rE, epmwg,
+	e5Fqs, ev5Tg, eFmaM,
+	eFVPj, eWz19,
+	eicJC, e7AoF,
+	eLmm7, eMVrG,
+	e7xtS, eoq5y,
+	eCloW,
+	eEz9P, evPWe,
+	enZu7, eknFT, exOXO,
+	eanfz, ejyRi, eFNPZ, eUuY2, eY0gf,
+	eIlUt, eyjpL, eIrt4, egHpH, entSQ,
+	eeCTA, eZkQB, ennft, e1BM7, e7GEX, eJjA1, ehbhG,
+	eVbSJ, es7J7, eatki, eWV3z,
+	eR1B7, exys7, ea0v3, eCvPo, eHIVl, e0Tvk, e5AYJ, eFhxp,
+	eQsma, ebCWs, eVVy7, e1Qlj, eRVDv, eo0CN,
+	ezYKY, eJDl5, eicfB, eriVY, eLg08, ejyeb, eYBmG,
+	e2Bey, evJWb, ekMV5, ebsv2, exgxl, ewLnY, eOlak, e9Fe3,
+	eRVeJ, eYHlJ, eZcgc, eM79k, efMlK, eFyGZ,
+	e0IMg, eAmXc, eCGEl, ebJ7i, eKWgC, em3P9,
+	e7wUU, eyIPl, eHFtD, exUcB, ewmBd, e26O4, e2OYM,
+	e4WdT, eTVyj, eXrPR, ej2y2,
+	e49jE, eyvox, ezZ2e, eWX9m, eK9YC, eG7oP,
+	epI9U, etdRY, eDUgm, eVemr,
+	eEJT2, ey3gS, egPQc, eAGFl,
+	emDLo, eZnMq, eWOOu,
+	ejCJK, e9iRX,
+	eOLif, eBUBt, eyddT, eEkDA, eSdxC,
+	eHtmd, efj4P, exbIE,
+	e6LzS, egBQP, e2YrC,
+	e8Q8c, eOGZP,
+	eGru7, eFafr, eXlB9, esd1a, elX9B, eecZF,
+	e1GZX, ebzmL, e34QW, ewjJo,
+	eFoai, e1Xgp, elocJ, egzB5, ekNaa,
+	e0WxJ, e8BY9, eyVhp,
+	e4T6d, eTQ4U, ege0q, eHisp, eg8xE, e8R0I, eXAoJ, ewuK4, eXGZk, e9r5U,
+	efPML, eFAXS, edncy, eyV3X, eXMQv, eYAAo, eWo46, eCn5N, eUxhn,
+	eReGs, eWiRI, e8jcD,
+	eCC8E, eywcP, eTlx5, eX87F,
+	ePOHz, eElri, eo8Da, e0XJa,
+	e3KlJ, eGznp, e6Pxo, et1dg, e0u50, eGS3b, e8Il5,
+	exHpW, eaJ3t, emfhI, erYUa,
+	eLo6s, eemfv, epu1x, eXm9J,
+	esQOZ, el62L, ekwXV, eCdnQ,
+	eo8qM, esc14, ekCoS, epApU, eVDcc,
+	eGXvS, eQwxz, eiW3e, e8j2V,
+	eY5Nc, eyWTp, eUa7s, ejvzZ,
+	egRSB, emKOP, eGRmC, eDkTe,
+	eYD5j, eiKZR, efJnK, enpkC,
+	eKp61, ewjgQ, eHi0M, eqWqc,
+	eg7lO, eGDu8, e1tT9, eGiJI, edYNq,
+	eQuDP, eB3BQ, ecbXN, efT0q, elFMZ,
+	eSdkj, e09XF, e9YQ4, eu3nV, epILD, eg1jy, eSuZ6, eyHJM, evvU0, ez9MP, eqNK8,
+	eryKO, ej7dc, ekbuG, eJTJS, elnkT, egulH, eBwyt, eLBMA,
+	e9CG8, erq1p, eNVa2, ejGcj, el2Kj, eXDLV, e5FFr,
+	ewDM7, ekC7t, eyngL, eR9Yh,
+	eKK48, etnqO, e1YmI, eylGu, exgWV,
+	eVw9T, emioF, eQLbA, eA4gN,
+	eWXAJ, e6RO7,
+	e6g5u, enQj5,
+	e1ojI, eVIUj, ePzVQ,
+	eSajt, e36cx, evSIi, ef124, eg6DI,
+	esxd5, eL2zB, eUdoP, eCpf9, eiam6, enorG, ecdNy,
+	eCg5l, egMFe, eSyCP, edpPz,
+	eHpCO, eFm4A, eeLaW,
+	eHL0K, e4E8a, eK3Vp,
+	eOiCX, eperW, e5hEJ,
+	ea05r, eug1w, eqLph, etiuk, eDL5K, eq3SA, eB179, eHe45, eKdu7, eu8P3, eFBrs,
+	ecKVV,
+	ekitU, e3uSw, epnht,
+	eOO9W, eZVlC, eRGLy,
+	euF4x, ewivm, eeabU, eaG6e, eXjT4, evUJZ, e7maJ, exv49,
+	ebviC, eyWEv, eVxNd, eznqt, exY4K, e8Nme, eeOsg,
+	e33Zy, eAiOQ, ev7EW, et1PP,
+	eg4Pt, e4BeA, ehkNV, enfxC smithy.SchemaExtensions
+
+var iIqIr = n("CancelKeyDeletion")
+var ilMkx = n("ConnectCustomKeyStore")
+var ivstQ = n("CreateAlias")
+var i9VjJ = n("CreateCustomKeyStore")
+var iYiYo = n("CreateGrant")
+var iXfSL = n("CreateKey")
+var igK0I = n("Decapsulate")
+var i647G = n("Decrypt")
+var iqPmR = n("DeleteAlias")
+var iIh2B = n("DeleteCustomKeyStore")
+var iOR9K = n("DeleteImportedKeyMaterial")
+var im4a0 = n("DeriveSharedSecret")
+var iNfYY = n("DescribeCustomKeyStores")
+var iEUEY = n("DescribeKey")
+var ibP2K = n("DisableKey")
+var isoP7 = n("DisableKeyRotation")
+var i8dqv = n("DisconnectCustomKeyStore")
+var ijqAo = n("EnableKey")
+var ic17o = n("EnableKeyRotation")
+var iEdn7 = n("Encapsulate")
+var iqUaY = n("Encrypt")
+var img3j = n("GenerateDataKey")
+var i1YxY = n("GenerateDataKeyPair")
+var i8F2Y = n("GenerateDataKeyPairWithoutPlaintext")
+var iHSC9 = n("GenerateDataKeyWithoutPlaintext")
+var i58sK = n("GenerateMac")
+var i7O2N = n("GenerateRandom")
+var ibDic = n("GetKeyLastUsage")
+var iCpJR = n("GetKeyPolicy")
+var iqQs9 = n("GetKeyRotationStatus")
+var in976 = n("GetParametersForImport")
+var ixk0E = n("GetPublicKey")
+var iImQl = n("ImportKeyMaterial")
+var iNM4Z = n("ListAliases")
+var iuNqo = n("ListGrants")
+var ihRmc = n("ListKeyPolicies")
+var irNrO = n("ListKeyRotations")
+var ixwQA = n("ListKeys")
+var ii4hA = n("ListResourceTags")
+var iuwA0 = n("ListRetirableGrants")
+var i6Ayq = n("PutKeyPolicy")
+var iF5Pq = n("ReEncrypt")
+var ikUdD = n("ReplicateKey")
+var iAl4I = n("RetireGrant")
+var ixM7Q = n("RevokeGrant")
+var iPaTt = n("RotateKeyOnDemand")
+var iqNJ9 = n("ScheduleKeyDeletion")
+var iWse2 = n("Sign")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i99uP = n("UpdateAlias")
+var ir5MH = n("UpdateCustomKeyStore")
+var innAo = n("UpdateKeyDescription")
+var ipFb1 = n("UpdatePrimaryRegion")
+var i4tuv = n("Verify")
+var iYo4E = n("VerifyMac")
+var iQdEh = n("TrentService")
+var iSujJ = n("AccountIdType")
+var iGjgi = n("AlgorithmSpec")
+var ifr3J = n("AliasList")
+var iCbFD = n("AliasListEntry")
+var iZbbc = n("AliasNameType")
+var iv1yG = n("AlreadyExistsException")
+var iUcDb = n("ArnType")
+var iZBOg = n("AttestationDocumentType")
+var iTB5D = n("AWSAccountIdType")
+var iObgJ = n("BackingKeyIdResponseType")
+var iyVy1 = n("BackingKeyIdType")
+var i0Rrf = n("BooleanType")
+var iuZCe = n("CiphertextType")
+var inow9 = n("CloudHsmClusterIdType")
+var ipMU7 = n("CloudHsmClusterInUseException")
+var iWHaf = n("CloudHsmClusterInvalidConfigurationException")
+var iJ3Jb = n("CloudHsmClusterNotActiveException")
+var ibTIl = n("CloudHsmClusterNotFoundException")
+var iwKfh = n("CloudHsmClusterNotRelatedException")
+var iTCzS = n("CloudTrailEventIdType")
+var irXRE = n("ConflictException")
+var i42X2 = n("ConnectionErrorCodeType")
+var isKdY = n("ConnectionStateType")
+var icpXN = n("CustomerMasterKeySpec")
+var iHj67 = n("CustomKeyStoreHasCMKsException")
+var ig14O = n("CustomKeyStoreIdType")
+var iJVBF = n("CustomKeyStoreInvalidStateException")
+var im4Qm = n("CustomKeyStoreNameInUseException")
+var igTpf = n("CustomKeyStoreNameType")
+var ilBPG = n("CustomKeyStoreNotFoundException")
+var iW7gi = n("CustomKeyStoresList")
+var iti2y = n("CustomKeyStoresListEntry")
+var iVNUi = n("CustomKeyStoreType")
+var iL82X = n("DataKeyPairSpec")
+var iDqEH = n("DataKeySpec")
+var irPZ3 = n("DateType")
+var ipNyY = n("DependencyTimeoutException")
+var iRQsW = n("DescriptionType")
+var iWisu = n("DisabledException")
+var i1gdk = n("DryRunModifierList")
+var igckw = n("DryRunModifierType")
+var iyjoR = n("DryRunOperationException")
+var iMANI = n("EncapsulationAlgorithmSpec")
+var ikVfe = n("EncapsulationAlgorithmSpecList")
+var inm0Z = n("EncryptionAlgorithmSpec")
+var ijicf = n("EncryptionAlgorithmSpecList")
+var iwlxS = n("EncryptionContextKey")
+var iQdik = n("EncryptionContextType")
+var iPyOF = n("EncryptionContextValue")
+var i36x9 = n("ErrorMessageType")
+var iPuvo = n("ExpirationModelType")
+var iT5DI = n("ExpiredImportTokenException")
+var iJmUz = n("GrantConstraints")
+var iFEiL = n("GrantConstraintSourceArnType")
+var i0xUy = n("GrantIdType")
+var i2xwE = n("GrantList")
+var iACMr = n("GrantListEntry")
+var itrFf = n("GrantNameType")
+var iX58j = n("GrantOperation")
+var iJnAj = n("GrantOperationList")
+var iyccU = n("GrantTokenList")
+var ioliC = n("GrantTokenType")
+var i3z09 = n("ImportState")
+var i3Q8L = n("ImportType")
+var iO6tD = n("IncludeKeyMaterial")
+var iALZg = n("IncorrectKeyException")
+var iqR4B = n("IncorrectKeyMaterialException")
+var iRXoa = n("IncorrectTrustAnchorException")
+var ihHXy = n("InvalidAliasNameException")
+var imrvz = n("InvalidArnException")
+var iXUkr = n("InvalidCiphertextException")
+var ijAsl = n("InvalidGrantIdException")
+var ixlxv = n("InvalidGrantTokenException")
+var ilydk = n("InvalidImportTokenException")
+var iJDDQ = n("InvalidKeyUsageException")
+var i9cHh = n("InvalidMarkerException")
+var ipHh7 = n("KeyAgreementAlgorithmSpec")
+var i5n8z = n("KeyAgreementAlgorithmSpecList")
+var iEPEN = n("KeyEncryptionMechanism")
+var iycoz = n("KeyIdType")
+var iKcc1 = n("KeyLastUsageData")
+var iDvtf = n("KeyLastUsageTrackingOperation")
+var i7tu7 = n("KeyList")
+var ixp3Y = n("KeyListEntry")
+var iyJpd = n("KeyManagerType")
+var irkdy = n("KeyMaterialDescriptionType")
+var inrRu = n("KeyMaterialState")
+var iKCz4 = n("KeyMetadata")
+var iuCoo = n("KeySpec")
+var iKK44 = n("KeyState")
+var iBQIc = n("KeyStorePasswordType")
+var iFYkX = n("KeyUnavailableException")
+var iPF81 = n("KeyUsageType")
+var inFyw = n("KMSInternalException")
+var iFgjH = n("KMSInvalidMacException")
+var ijYhF = n("KMSInvalidSignatureException")
+var iYKTU = n("KMSInvalidStateException")
+var ijo0i = n("KmsRequestIdType")
+var ieC8n = n("LimitExceededException")
+var i8xR9 = n("LimitType")
+var imp5D = n("MacAlgorithmSpec")
+var ijHRf = n("MacAlgorithmSpecList")
+var iKoCC = n("MalformedPolicyDocumentException")
+var ijP8g = n("MarkerType")
+var io6JB = n("MessageType")
+var iesoT = n("MultiRegionConfiguration")
+var i2usy = n("MultiRegionKey")
+var ikJDR = n("MultiRegionKeyList")
+var ibdhy = n("MultiRegionKeyType")
+var ioXX2 = n("NotFoundException")
+var iSaVs = n("NullableBooleanType")
+var ily5M = n("NumberOfBytesType")
+var ioMKc = n("OriginType")
+var i2Tu0 = n("PendingWindowInDaysType")
+var iSB5M = n("PlaintextType")
+var iZoju = n("PolicyNameList")
+var iGkJK = n("PolicyNameType")
+var imgcs = n("PolicyType")
+var iVhQY = n("PrincipalIdType")
+var iBRTz = n("PublicKeyType")
+var ivTtF = n("RecipientInfo")
+var i2EfP = n("RegionType")
+var ieuak = n("ResourceOwnersList")
+var ivXNv = n("ResourceOwnerType")
+var iAf4z = n("RotationPeriodInDaysType")
+var iQNmj = n("RotationsList")
+var itHBt = n("RotationsListEntry")
+var iu8vF = n("RotationType")
+var iRQP0 = n("ServicePrincipalType")
+var i9qnV = n("SigningAlgorithmSpec")
+var iqvIN = n("SigningAlgorithmSpecList")
+var i40B7 = n("Tag")
+var i66S5 = n("TagException")
+var iB7IJ = n("TagKeyList")
+var i4mvy = n("TagKeyType")
+var ivT8A = n("TagList")
+var idqK5 = n("TagValueType")
+var iBWSs = n("TrustAnchorCertificateType")
+var i1xfn = n("UnsupportedOperationException")
+var iM1Ad = n("WrappingKeySpec")
+var i2VIz = n("XksKeyAlreadyInUseException")
+var ivwDf = n("XksKeyConfigurationType")
+var iT120 = n("XksKeyIdType")
+var i8FHe = n("XksKeyInvalidConfigurationException")
+var ianyK = n("XksKeyNotFoundException")
+var ikBzG = n("XksProxyAuthenticationAccessKeyIdType")
+var i8QVm = n("XksProxyAuthenticationCredentialType")
+var iJ2Yy = n("XksProxyAuthenticationRawSecretAccessKeyType")
+var iI5iT = n("XksProxyConfigurationType")
+var iLR46 = n("XksProxyConnectivityType")
+var iPdAP = n("XksProxyIncorrectAuthenticationCredentialException")
+var iCRV5 = n("XksProxyInvalidConfigurationException")
+var islSR = n("XksProxyInvalidResponseException")
+var irVq6 = n("XksProxyUriEndpointInUseException")
+var iUrND = n("XksProxyUriEndpointType")
+var iVLMX = n("XksProxyUriInUseException")
+var iaCTI = n("XksProxyUriPathType")
+var iUomY = n("XksProxyUriUnreachableException")
+var i013i = n("XksProxyVpcEndpointServiceInUseException")
+var idAUX = n("XksProxyVpcEndpointServiceInvalidConfigurationException")
+var iTBp8 = n("XksProxyVpcEndpointServiceNameType")
+var i0CGc = n("XksProxyVpcEndpointServiceNotFoundException")
+var iWNta = n("CancelKeyDeletionRequest")
+var it00L = n("CancelKeyDeletionResponse")
+var iJI3o = n("ConnectCustomKeyStoreRequest")
+var iPfH8 = n("ConnectCustomKeyStoreResponse")
+var igPqT = n("CreateAliasRequest")
+var iT5Zj = n("CreateCustomKeyStoreRequest")
+var i8USr = n("CreateCustomKeyStoreResponse")
+var ifLyN = n("CreateGrantRequest")
+var iEdPH = n("CreateGrantResponse")
+var ijPKy = n("CreateKeyRequest")
+var iPhlE = n("CreateKeyResponse")
+var iy0kE = n("DecapsulateRequest")
+var i0g4z = n("DecapsulateResponse")
+var iXROV = n("DecryptRequest")
+var in5Ec = n("DecryptResponse")
+var ifJne = n("DeleteAliasRequest")
+var izCXY = n("DeleteCustomKeyStoreRequest")
+var isOv6 = n("DeleteCustomKeyStoreResponse")
+var imWOV = n("DeleteImportedKeyMaterialRequest")
+var id26n = n("DeleteImportedKeyMaterialResponse")
+var ikId1 = n("DeriveSharedSecretRequest")
+var iN3jV = n("DeriveSharedSecretResponse")
+var iiBei = n("DescribeCustomKeyStoresRequest")
+var iZHJK = n("DescribeCustomKeyStoresResponse")
+var i5Fqs = n("DescribeKeyRequest")
+var iFVPj = n("DescribeKeyResponse")
+var iicJC = n("DisableKeyRequest")
+var iLmm7 = n("DisableKeyRotationRequest")
+var i7xtS = n("DisconnectCustomKeyStoreRequest")
+var iCloW = n("DisconnectCustomKeyStoreResponse")
+var iEz9P = n("EnableKeyRequest")
+var inZu7 = n("EnableKeyRotationRequest")
+var ianfz = n("EncapsulateRequest")
+var iIlUt = n("EncapsulateResponse")
+var ieCTA = n("EncryptRequest")
+var iVbSJ = n("EncryptResponse")
+var iR1B7 = n("GenerateDataKeyRequest")
+var iQsma = n("GenerateDataKeyResponse")
+var izYKY = n("GenerateDataKeyPairRequest")
+var i2Bey = n("GenerateDataKeyPairResponse")
+var iRVeJ = n("GenerateDataKeyPairWithoutPlaintextRequest")
+var i0IMg = n("GenerateDataKeyPairWithoutPlaintextResponse")
+var i7wUU = n("GenerateDataKeyWithoutPlaintextRequest")
+var i4WdT = n("GenerateDataKeyWithoutPlaintextResponse")
+var i49jE = n("GenerateMacRequest")
+var ipI9U = n("GenerateMacResponse")
+var iEJT2 = n("GenerateRandomRequest")
+var imDLo = n("GenerateRandomResponse")
+var ijCJK = n("GetKeyLastUsageRequest")
+var iOLif = n("GetKeyLastUsageResponse")
+var iHtmd = n("GetKeyPolicyRequest")
+var i6LzS = n("GetKeyPolicyResponse")
+var i8Q8c = n("GetKeyRotationStatusRequest")
+var iGru7 = n("GetKeyRotationStatusResponse")
+var i1GZX = n("GetParametersForImportRequest")
+var iFoai = n("GetParametersForImportResponse")
+var i0WxJ = n("GetPublicKeyRequest")
+var i4T6d = n("GetPublicKeyResponse")
+var ifPML = n("ImportKeyMaterialRequest")
+var iReGs = n("ImportKeyMaterialResponse")
+var iCC8E = n("ListAliasesRequest")
+var iPOHz = n("ListAliasesResponse")
+var i3KlJ = n("ListGrantsRequest")
+var ixHpW = n("ListGrantsResponse")
+var iLo6s = n("ListKeyPoliciesRequest")
+var isQOZ = n("ListKeyPoliciesResponse")
+var io8qM = n("ListKeyRotationsRequest")
+var iGXvS = n("ListKeyRotationsResponse")
+var iY5Nc = n("ListKeysRequest")
+var igRSB = n("ListKeysResponse")
+var iYD5j = n("ListResourceTagsRequest")
+var iKp61 = n("ListResourceTagsResponse")
+var ig7lO = n("ListRetirableGrantsRequest")
+var iQuDP = n("PutKeyPolicyRequest")
+var iSdkj = n("ReEncryptRequest")
+var iryKO = n("ReEncryptResponse")
+var i9CG8 = n("ReplicateKeyRequest")
+var iwDM7 = n("ReplicateKeyResponse")
+var iKK48 = n("RetireGrantRequest")
+var iVw9T = n("RevokeGrantRequest")
+var iWXAJ = n("RotateKeyOnDemandRequest")
+var i6g5u = n("RotateKeyOnDemandResponse")
+var i1ojI = n("ScheduleKeyDeletionRequest")
+var iSajt = n("ScheduleKeyDeletionResponse")
+var isxd5 = n("SignRequest")
+var iCg5l = n("SignResponse")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var iOiCX = n("UpdateAliasRequest")
+var ia05r = n("UpdateCustomKeyStoreRequest")
+var icKVV = n("UpdateCustomKeyStoreResponse")
+var ikitU = n("UpdateKeyDescriptionRequest")
+var iOO9W = n("UpdatePrimaryRegionRequest")
+var iuF4x = n("VerifyRequest")
+var ibviC = n("VerifyMacRequest")
+var i33Zy = n("VerifyMacResponse")
+var ig4Pt = n("VerifyResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://trent.amazonaws.com/doc/2014-11-01/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AlreadyExists",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudHsmClusterInUseException",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudHsmClusterInUseException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudHsmClusterInvalidConfigurationException",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudHsmClusterInvalidConfigurationException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudHsmClusterNotActiveException",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudHsmClusterNotActiveException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudHsmClusterNotFoundException",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudHsmClusterNotFoundException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudHsmClusterNotRelatedException",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CloudHsmClusterNotRelatedException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConflictException",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConflictException",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CustomKeyStoreHasCMKsException",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CustomKeyStoreHasCMKsException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CustomKeyStoreInvalidStateException",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CustomKeyStoreInvalidStateException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CustomKeyStoreNameInUseException",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CustomKeyStoreNameInUseException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CustomKeyStoreNotFoundException",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "CustomKeyStoreNotFoundException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DependencyTimeout",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DependencyTimeout",
 	StatusCode: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Disabled",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Disabled",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DryRunOperation",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DryRunOperation",
 	StatusCode: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ExpiredImportTokenException",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ExpiredImportTokenException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "IncorrectKeyException",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "IncorrectKeyException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "IncorrectKeyMaterialException",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "IncorrectKeyMaterialException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "IncorrectTrustAnchorException",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "IncorrectTrustAnchorException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidAliasName",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidAliasName",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidArn",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidArn",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidCiphertext",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidCiphertext",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidGrantId",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidGrantId",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidGrantToken",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidGrantToken",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidImportTokenException",
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidImportTokenException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidKeyUsage",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidKeyUsage",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidMarker",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidMarker",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KeyUnavailable",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KeyUnavailable",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSInternal",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSInternal",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSInvalidMac",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSInvalidMac",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSInvalidSignature",
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSInvalidSignature",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSInvalidStateException",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "KMSInvalidStateException",
 	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceeded",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "LimitExceeded",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MalformedPolicyDocument",
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MalformedPolicyDocument",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NotFound",
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NotFound",
 	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagException",
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UnsupportedOperation",
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UnsupportedOperation",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksKeyAlreadyInUse",
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksKeyAlreadyInUse",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksKeyInvalidConfiguration",
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksKeyInvalidConfiguration",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksKeyNotFoundException",
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksKeyNotFoundException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyIncorrectAuthenticationCredentialException",
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyIncorrectAuthenticationCredentialException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyInvalidConfigurationException",
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyInvalidConfigurationException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyInvalidResponseException",
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyInvalidResponseException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyUriEndpointInUseException",
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyUriEndpointInUseException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyUriInUseException",
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyUriInUseException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyUriUnreachableException",
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyUriUnreachableException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyVpcEndpointServiceInUseException",
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyVpcEndpointServiceInUseException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyVpcEndpointServiceInvalidConfigurationException",
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyVpcEndpointServiceInvalidConfigurationException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyVpcEndpointServiceNotFoundException",
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "XksProxyVpcEndpointServiceNotFoundException",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
-var mAlgorithmSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sAlgorithmSpec_RSAES_PKCS1_V1_5, &sAlgorithmSpec_RSAES_OAEP_SHA_1, &sAlgorithmSpec_RSAES_OAEP_SHA_256, &sAlgorithmSpec_RSA_AES_KEY_WRAP_SHA_1, &sAlgorithmSpec_RSA_AES_KEY_WRAP_SHA_256, &sAlgorithmSpec_SM2PKE}}
-var m_AliasList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AliasList_member}}
-var mAliasListEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sAliasListEntry_AliasName, &sAliasListEntry_AliasArn, &sAliasListEntry_TargetKeyId, &sAliasListEntry_CreationDate, &sAliasListEntry_LastUpdatedDate}}
-var mAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sAlreadyExistsException_message}}
-var mCloudHsmClusterInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudHsmClusterInUseException_message}}
-var mCloudHsmClusterInvalidConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudHsmClusterInvalidConfigurationException_message}}
-var mCloudHsmClusterNotActiveException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudHsmClusterNotActiveException_message}}
-var mCloudHsmClusterNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudHsmClusterNotFoundException_message}}
-var mCloudHsmClusterNotRelatedException = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudHsmClusterNotRelatedException_message}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mConnectionErrorCodeType = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionErrorCodeType_INVALID_CREDENTIALS, &sConnectionErrorCodeType_CLUSTER_NOT_FOUND, &sConnectionErrorCodeType_NETWORK_ERRORS, &sConnectionErrorCodeType_INTERNAL_ERROR, &sConnectionErrorCodeType_INSUFFICIENT_CLOUDHSM_HSMS, &sConnectionErrorCodeType_USER_LOCKED_OUT, &sConnectionErrorCodeType_USER_NOT_FOUND, &sConnectionErrorCodeType_USER_LOGGED_IN, &sConnectionErrorCodeType_SUBNET_NOT_FOUND, &sConnectionErrorCodeType_INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET, &sConnectionErrorCodeType_XKS_PROXY_ACCESS_DENIED, &sConnectionErrorCodeType_XKS_PROXY_NOT_REACHABLE, &sConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND, &sConnectionErrorCodeType_XKS_PROXY_INVALID_RESPONSE, &sConnectionErrorCodeType_XKS_PROXY_INVALID_CONFIGURATION, &sConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION, &sConnectionErrorCodeType_XKS_PROXY_TIMED_OUT, &sConnectionErrorCodeType_XKS_PROXY_INVALID_TLS_CONFIGURATION}, Hash: &hConnectionErrorCodeType}
-var mConnectionStateType = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionStateType_CONNECTED, &sConnectionStateType_CONNECTING, &sConnectionStateType_FAILED, &sConnectionStateType_DISCONNECTED, &sConnectionStateType_DISCONNECTING}}
-var mCustomerMasterKeySpec = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomerMasterKeySpec_RSA_2048, &sCustomerMasterKeySpec_RSA_3072, &sCustomerMasterKeySpec_RSA_4096, &sCustomerMasterKeySpec_ECC_NIST_P256, &sCustomerMasterKeySpec_ECC_NIST_P384, &sCustomerMasterKeySpec_ECC_NIST_P521, &sCustomerMasterKeySpec_ECC_SECG_P256K1, &sCustomerMasterKeySpec_SYMMETRIC_DEFAULT, &sCustomerMasterKeySpec_HMAC_224, &sCustomerMasterKeySpec_HMAC_256, &sCustomerMasterKeySpec_HMAC_384, &sCustomerMasterKeySpec_HMAC_512, &sCustomerMasterKeySpec_SM2}, Hash: &hCustomerMasterKeySpec}
-var mCustomKeyStoreHasCMKsException = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomKeyStoreHasCMKsException_message}}
-var mCustomKeyStoreInvalidStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomKeyStoreInvalidStateException_message}}
-var mCustomKeyStoreNameInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomKeyStoreNameInUseException_message}}
-var mCustomKeyStoreNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomKeyStoreNotFoundException_message}}
-var m_CustomKeyStoresList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomKeyStoresList_member}}
-var mCustomKeyStoresListEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomKeyStoresListEntry_CustomKeyStoreId, &sCustomKeyStoresListEntry_CustomKeyStoreName, &sCustomKeyStoresListEntry_CloudHsmClusterId, &sCustomKeyStoresListEntry_TrustAnchorCertificate, &sCustomKeyStoresListEntry_ConnectionState, &sCustomKeyStoresListEntry_ConnectionErrorCode, &sCustomKeyStoresListEntry_CreationDate, &sCustomKeyStoresListEntry_CustomKeyStoreType, &sCustomKeyStoresListEntry_XksProxyConfiguration}, Hash: &hCustomKeyStoresListEntry}
-var mCustomKeyStoreType = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomKeyStoreType_AWS_CLOUDHSM, &sCustomKeyStoreType_EXTERNAL_KEY_STORE}}
-var mDataKeyPairSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sDataKeyPairSpec_RSA_2048, &sDataKeyPairSpec_RSA_3072, &sDataKeyPairSpec_RSA_4096, &sDataKeyPairSpec_ECC_NIST_P256, &sDataKeyPairSpec_ECC_NIST_P384, &sDataKeyPairSpec_ECC_NIST_P521, &sDataKeyPairSpec_ECC_SECG_P256K1, &sDataKeyPairSpec_SM2, &sDataKeyPairSpec_ECC_NIST_EDWARDS25519, &sDataKeyPairSpec_ML_KEM_512, &sDataKeyPairSpec_ML_KEM_768, &sDataKeyPairSpec_ML_KEM_1024}, Hash: &hDataKeyPairSpec}
-var mDataKeySpec = smithy.SchemaMembers{List: []*smithy.Schema{&sDataKeySpec_AES_256, &sDataKeySpec_AES_128}}
-var mDependencyTimeoutException = smithy.SchemaMembers{List: []*smithy.Schema{&sDependencyTimeoutException_message}}
-var mDisabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sDisabledException_message}}
-var m_DryRunModifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DryRunModifierList_member}}
-var mDryRunModifierType = smithy.SchemaMembers{List: []*smithy.Schema{&sDryRunModifierType_IGNORE_CIPHERTEXT}}
-var mDryRunOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sDryRunOperationException_message}}
-var mEncapsulationAlgorithmSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sEncapsulationAlgorithmSpec_ML_KEM}}
-var m_EncapsulationAlgorithmSpecList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EncapsulationAlgorithmSpecList_member}}
-var mEncryptionAlgorithmSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionAlgorithmSpec_SYMMETRIC_DEFAULT, &sEncryptionAlgorithmSpec_RSAES_OAEP_SHA_1, &sEncryptionAlgorithmSpec_RSAES_OAEP_SHA_256, &sEncryptionAlgorithmSpec_SM2PKE}}
-var m_EncryptionAlgorithmSpecList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EncryptionAlgorithmSpecList_member}}
-var m_EncryptionContextType = smithy.SchemaMembers{List: []*smithy.Schema{&s_EncryptionContextType_key, &s_EncryptionContextType_value}}
-var mExpirationModelType = smithy.SchemaMembers{List: []*smithy.Schema{&sExpirationModelType_KEY_MATERIAL_EXPIRES, &sExpirationModelType_KEY_MATERIAL_DOES_NOT_EXPIRE}}
-var mExpiredImportTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sExpiredImportTokenException_message}}
-var mGrantConstraints = smithy.SchemaMembers{List: []*smithy.Schema{&sGrantConstraints_EncryptionContextSubset, &sGrantConstraints_EncryptionContextEquals, &sGrantConstraints_SourceArn}}
-var m_GrantList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GrantList_member}}
-var mGrantListEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sGrantListEntry_KeyId, &sGrantListEntry_GrantId, &sGrantListEntry_Name, &sGrantListEntry_CreationDate, &sGrantListEntry_GranteePrincipal, &sGrantListEntry_RetiringPrincipal, &sGrantListEntry_IssuingAccount, &sGrantListEntry_Operations, &sGrantListEntry_Constraints, &sGrantListEntry_GranteeServicePrincipal, &sGrantListEntry_RetiringServicePrincipal}, Hash: &hGrantListEntry}
-var mGrantOperation = smithy.SchemaMembers{List: []*smithy.Schema{&sGrantOperation_Decrypt, &sGrantOperation_Encrypt, &sGrantOperation_GenerateDataKey, &sGrantOperation_GenerateDataKeyWithoutPlaintext, &sGrantOperation_ReEncryptFrom, &sGrantOperation_ReEncryptTo, &sGrantOperation_Sign, &sGrantOperation_Verify, &sGrantOperation_GetPublicKey, &sGrantOperation_CreateGrant, &sGrantOperation_RetireGrant, &sGrantOperation_DescribeKey, &sGrantOperation_GenerateDataKeyPair, &sGrantOperation_GenerateDataKeyPairWithoutPlaintext, &sGrantOperation_GenerateMac, &sGrantOperation_VerifyMac, &sGrantOperation_DeriveSharedSecret, &sGrantOperation_Encapsulate, &sGrantOperation_Decapsulate}, Hash: &hGrantOperation}
-var m_GrantOperationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GrantOperationList_member}}
-var m_GrantTokenList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GrantTokenList_member}}
-var mImportState = smithy.SchemaMembers{List: []*smithy.Schema{&sImportState_IMPORTED, &sImportState_PENDING_IMPORT}}
-var mImportType = smithy.SchemaMembers{List: []*smithy.Schema{&sImportType_NEW_KEY_MATERIAL, &sImportType_EXISTING_KEY_MATERIAL}}
-var mIncludeKeyMaterial = smithy.SchemaMembers{List: []*smithy.Schema{&sIncludeKeyMaterial_ALL_KEY_MATERIAL, &sIncludeKeyMaterial_ROTATIONS_ONLY}}
-var mIncorrectKeyException = smithy.SchemaMembers{List: []*smithy.Schema{&sIncorrectKeyException_message}}
-var mIncorrectKeyMaterialException = smithy.SchemaMembers{List: []*smithy.Schema{&sIncorrectKeyMaterialException_message}}
-var mIncorrectTrustAnchorException = smithy.SchemaMembers{List: []*smithy.Schema{&sIncorrectTrustAnchorException_message}}
-var mInvalidAliasNameException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidAliasNameException_message}}
-var mInvalidArnException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidArnException_message}}
-var mInvalidCiphertextException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidCiphertextException_message}}
-var mInvalidGrantIdException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidGrantIdException_message}}
-var mInvalidGrantTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidGrantTokenException_message}}
-var mInvalidImportTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidImportTokenException_message}}
-var mInvalidKeyUsageException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidKeyUsageException_message}}
-var mInvalidMarkerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidMarkerException_message}}
-var mKeyAgreementAlgorithmSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyAgreementAlgorithmSpec_ECDH}}
-var m_KeyAgreementAlgorithmSpecList = smithy.SchemaMembers{List: []*smithy.Schema{&s_KeyAgreementAlgorithmSpecList_member}}
-var mKeyEncryptionMechanism = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyEncryptionMechanism_RSAES_OAEP_SHA_256}}
-var mKeyLastUsageData = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyLastUsageData_Operation, &sKeyLastUsageData_Timestamp, &sKeyLastUsageData_CloudTrailEventId, &sKeyLastUsageData_KmsRequestId}}
-var mKeyLastUsageTrackingOperation = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyLastUsageTrackingOperation_Decrypt, &sKeyLastUsageTrackingOperation_DeriveSharedSecret, &sKeyLastUsageTrackingOperation_Encrypt, &sKeyLastUsageTrackingOperation_GenerateDataKey, &sKeyLastUsageTrackingOperation_GenerateDataKeyPair, &sKeyLastUsageTrackingOperation_GenerateDataKeyPairWithoutPlaintext, &sKeyLastUsageTrackingOperation_GenerateDataKeyWithoutPlaintext, &sKeyLastUsageTrackingOperation_GenerateMac, &sKeyLastUsageTrackingOperation_ReEncrypt, &sKeyLastUsageTrackingOperation_Sign, &sKeyLastUsageTrackingOperation_Verify, &sKeyLastUsageTrackingOperation_VerifyMac, &sKeyLastUsageTrackingOperation_Encapsulate, &sKeyLastUsageTrackingOperation_Decapsulate}, Hash: &hKeyLastUsageTrackingOperation}
-var m_KeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_KeyList_member}}
-var mKeyListEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyListEntry_KeyId, &sKeyListEntry_KeyArn}}
-var mKeyManagerType = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyManagerType_AWS, &sKeyManagerType_CUSTOMER}}
-var mKeyMaterialState = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyMaterialState_NON_CURRENT, &sKeyMaterialState_CURRENT, &sKeyMaterialState_PENDING_ROTATION, &sKeyMaterialState_PENDING_MULTI_REGION_IMPORT_AND_ROTATION}}
-var mKeyMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyMetadata_AWSAccountId, &sKeyMetadata_KeyId, &sKeyMetadata_Arn, &sKeyMetadata_CreationDate, &sKeyMetadata_Enabled, &sKeyMetadata_Description, &sKeyMetadata_KeyUsage, &sKeyMetadata_KeyState, &sKeyMetadata_DeletionDate, &sKeyMetadata_ValidTo, &sKeyMetadata_Origin, &sKeyMetadata_CustomKeyStoreId, &sKeyMetadata_CloudHsmClusterId, &sKeyMetadata_ExpirationModel, &sKeyMetadata_KeyManager, &sKeyMetadata_CustomerMasterKeySpec, &sKeyMetadata_KeySpec, &sKeyMetadata_EncryptionAlgorithms, &sKeyMetadata_SigningAlgorithms, &sKeyMetadata_KeyAgreementAlgorithms, &sKeyMetadata_EncapsulationAlgorithms, &sKeyMetadata_MultiRegion, &sKeyMetadata_MultiRegionConfiguration, &sKeyMetadata_PendingDeletionWindowInDays, &sKeyMetadata_MacAlgorithms, &sKeyMetadata_XksKeyConfiguration, &sKeyMetadata_CurrentKeyMaterialId}, Hash: &hKeyMetadata}
-var mKeySpec = smithy.SchemaMembers{List: []*smithy.Schema{&sKeySpec_RSA_2048, &sKeySpec_RSA_3072, &sKeySpec_RSA_4096, &sKeySpec_ECC_NIST_P256, &sKeySpec_ECC_NIST_P384, &sKeySpec_ECC_NIST_P521, &sKeySpec_ECC_SECG_P256K1, &sKeySpec_SYMMETRIC_DEFAULT, &sKeySpec_HMAC_224, &sKeySpec_HMAC_256, &sKeySpec_HMAC_384, &sKeySpec_HMAC_512, &sKeySpec_SM2, &sKeySpec_ML_DSA_44, &sKeySpec_ML_DSA_65, &sKeySpec_ML_DSA_87, &sKeySpec_ECC_NIST_EDWARDS25519, &sKeySpec_ML_KEM_512, &sKeySpec_ML_KEM_768, &sKeySpec_ML_KEM_1024}, Hash: &hKeySpec}
-var mKeyState = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyState_Creating, &sKeyState_Enabled, &sKeyState_Disabled, &sKeyState_PendingDeletion, &sKeyState_PendingImport, &sKeyState_PendingReplicaDeletion, &sKeyState_Unavailable, &sKeyState_Updating}}
-var mKeyUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyUnavailableException_message}}
-var mKeyUsageType = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyUsageType_SIGN_VERIFY, &sKeyUsageType_ENCRYPT_DECRYPT, &sKeyUsageType_GENERATE_VERIFY_MAC, &sKeyUsageType_KEY_AGREEMENT, &sKeyUsageType_ENCAPSULATE_DECAPSULATE}}
-var mKMSInternalException = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSInternalException_message}}
-var mKMSInvalidMacException = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSInvalidMacException_message}}
-var mKMSInvalidSignatureException = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSInvalidSignatureException_message}}
-var mKMSInvalidStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sKMSInvalidStateException_message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var mMacAlgorithmSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sMacAlgorithmSpec_HMAC_SHA_224, &sMacAlgorithmSpec_HMAC_SHA_256, &sMacAlgorithmSpec_HMAC_SHA_384, &sMacAlgorithmSpec_HMAC_SHA_512}}
-var m_MacAlgorithmSpecList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MacAlgorithmSpecList_member}}
-var mMalformedPolicyDocumentException = smithy.SchemaMembers{List: []*smithy.Schema{&sMalformedPolicyDocumentException_message}}
-var mMessageType = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageType_RAW, &sMessageType_DIGEST, &sMessageType_EXTERNAL_MU}}
-var mMultiRegionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMultiRegionConfiguration_MultiRegionKeyType, &sMultiRegionConfiguration_PrimaryKey, &sMultiRegionConfiguration_ReplicaKeys}}
-var mMultiRegionKey = smithy.SchemaMembers{List: []*smithy.Schema{&sMultiRegionKey_Arn, &sMultiRegionKey_Region}}
-var m_MultiRegionKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MultiRegionKeyList_member}}
-var mMultiRegionKeyType = smithy.SchemaMembers{List: []*smithy.Schema{&sMultiRegionKeyType_PRIMARY, &sMultiRegionKeyType_REPLICA}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_message}}
-var mOriginType = smithy.SchemaMembers{List: []*smithy.Schema{&sOriginType_AWS_KMS, &sOriginType_EXTERNAL, &sOriginType_AWS_CLOUDHSM, &sOriginType_EXTERNAL_KEY_STORE}}
-var m_PolicyNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyNameList_member}}
-var mRecipientInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sRecipientInfo_KeyEncryptionAlgorithm, &sRecipientInfo_AttestationDocument}}
-var m_ResourceOwnersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceOwnersList_member}}
-var mResourceOwnerType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceOwnerType_SELF, &sResourceOwnerType_OTHER_ACCOUNTS_VIA_RAM}}
-var m_RotationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RotationsList_member}}
-var mRotationsListEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sRotationsListEntry_KeyId, &sRotationsListEntry_KeyMaterialId, &sRotationsListEntry_KeyMaterialDescription, &sRotationsListEntry_ImportState, &sRotationsListEntry_KeyMaterialState, &sRotationsListEntry_ExpirationModel, &sRotationsListEntry_ValidTo, &sRotationsListEntry_RotationDate, &sRotationsListEntry_RotationType}, Hash: &hRotationsListEntry}
-var mRotationType = smithy.SchemaMembers{List: []*smithy.Schema{&sRotationType_AUTOMATIC, &sRotationType_ON_DEMAND}}
-var mSigningAlgorithmSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sSigningAlgorithmSpec_RSASSA_PSS_SHA_256, &sSigningAlgorithmSpec_RSASSA_PSS_SHA_384, &sSigningAlgorithmSpec_RSASSA_PSS_SHA_512, &sSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_256, &sSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_384, &sSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_512, &sSigningAlgorithmSpec_ECDSA_SHA_256, &sSigningAlgorithmSpec_ECDSA_SHA_384, &sSigningAlgorithmSpec_ECDSA_SHA_512, &sSigningAlgorithmSpec_SM2DSA, &sSigningAlgorithmSpec_ML_DSA_SHAKE_256, &sSigningAlgorithmSpec_ED25519_SHA_512, &sSigningAlgorithmSpec_ED25519_PH_SHA_512}, Hash: &hSigningAlgorithmSpec}
-var m_SigningAlgorithmSpecList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SigningAlgorithmSpecList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_TagKey, &sTag_TagValue}}
-var mTagException = smithy.SchemaMembers{List: []*smithy.Schema{&sTagException_message}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mUnsupportedOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedOperationException_message}}
-var mWrappingKeySpec = smithy.SchemaMembers{List: []*smithy.Schema{&sWrappingKeySpec_RSA_2048, &sWrappingKeySpec_RSA_3072, &sWrappingKeySpec_RSA_4096, &sWrappingKeySpec_SM2}}
-var mXksKeyAlreadyInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sXksKeyAlreadyInUseException_message}}
-var mXksKeyConfigurationType = smithy.SchemaMembers{List: []*smithy.Schema{&sXksKeyConfigurationType_Id}}
-var mXksKeyInvalidConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sXksKeyInvalidConfigurationException_message}}
-var mXksKeyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sXksKeyNotFoundException_message}}
-var mXksProxyAuthenticationCredentialType = smithy.SchemaMembers{List: []*smithy.Schema{&sXksProxyAuthenticationCredentialType_AccessKeyId, &sXksProxyAuthenticationCredentialType_RawSecretAccessKey}}
-var mXksProxyConfigurationType = smithy.SchemaMembers{List: []*smithy.Schema{&sXksProxyConfigurationType_Connectivity, &sXksProxyConfigurationType_AccessKeyId, &sXksProxyConfigurationType_UriEndpoint, &sXksProxyConfigurationType_UriPath, &sXksProxyConfigurationType_VpcEndpointServiceName, &sXksProxyConfigurationType_VpcEndpointServiceOwner}}
-var mXksProxyConnectivityType = smithy.SchemaMembers{List: []*smithy.Schema{&sXksProxyConnectivityType_PUBLIC_ENDPOINT, &sXksProxyConnectivityType_VPC_ENDPOINT_SERVICE}}
-var mXksProxyIncorrectAuthenticationCredentialException = smithy.SchemaMembers{List: []*smithy.Schema{&sXksProxyIncorrectAuthenticationCredentialException_message}}
-var mXksProxyInvalidConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sXksProxyInvalidConfigurationException_message}}
-var mXksProxyInvalidResponseException = smithy.SchemaMembers{List: []*smithy.Schema{&sXksProxyInvalidResponseException_message}}
-var mXksProxyUriEndpointInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sXksProxyUriEndpointInUseException_message}}
-var mXksProxyUriInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sXksProxyUriInUseException_message}}
-var mXksProxyUriUnreachableException = smithy.SchemaMembers{List: []*smithy.Schema{&sXksProxyUriUnreachableException_message}}
-var mXksProxyVpcEndpointServiceInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sXksProxyVpcEndpointServiceInUseException_message}}
-var mXksProxyVpcEndpointServiceInvalidConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sXksProxyVpcEndpointServiceInvalidConfigurationException_message}}
-var mXksProxyVpcEndpointServiceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sXksProxyVpcEndpointServiceNotFoundException_message}}
-var mCancelKeyDeletionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelKeyDeletionRequest_KeyId}}
-var mCancelKeyDeletionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelKeyDeletionResponse_KeyId}}
-var mConnectCustomKeyStoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectCustomKeyStoreRequest_CustomKeyStoreId}}
-var mCreateAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAliasRequest_AliasName, &sCreateAliasRequest_TargetKeyId}}
-var mCreateCustomKeyStoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCustomKeyStoreRequest_CustomKeyStoreName, &sCreateCustomKeyStoreRequest_CloudHsmClusterId, &sCreateCustomKeyStoreRequest_TrustAnchorCertificate, &sCreateCustomKeyStoreRequest_KeyStorePassword, &sCreateCustomKeyStoreRequest_CustomKeyStoreType, &sCreateCustomKeyStoreRequest_XksProxyUriEndpoint, &sCreateCustomKeyStoreRequest_XksProxyUriPath, &sCreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName, &sCreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner, &sCreateCustomKeyStoreRequest_XksProxyAuthenticationCredential, &sCreateCustomKeyStoreRequest_XksProxyConnectivity}, Hash: &hCreateCustomKeyStoreRequest}
-var mCreateCustomKeyStoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCustomKeyStoreResponse_CustomKeyStoreId}}
-var mCreateGrantRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGrantRequest_KeyId, &sCreateGrantRequest_GranteePrincipal, &sCreateGrantRequest_RetiringPrincipal, &sCreateGrantRequest_Operations, &sCreateGrantRequest_Constraints, &sCreateGrantRequest_GrantTokens, &sCreateGrantRequest_Name, &sCreateGrantRequest_DryRun, &sCreateGrantRequest_GranteeServicePrincipal, &sCreateGrantRequest_RetiringServicePrincipal}, Hash: &hCreateGrantRequest}
-var mCreateGrantResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateGrantResponse_GrantToken, &sCreateGrantResponse_GrantId}}
-var mCreateKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateKeyRequest_Policy, &sCreateKeyRequest_Description, &sCreateKeyRequest_KeyUsage, &sCreateKeyRequest_CustomerMasterKeySpec, &sCreateKeyRequest_KeySpec, &sCreateKeyRequest_Origin, &sCreateKeyRequest_CustomKeyStoreId, &sCreateKeyRequest_BypassPolicyLockoutSafetyCheck, &sCreateKeyRequest_Tags, &sCreateKeyRequest_MultiRegion, &sCreateKeyRequest_XksKeyId}, Hash: &hCreateKeyRequest}
-var mCreateKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateKeyResponse_KeyMetadata}}
-var mDecapsulateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDecapsulateRequest_KeyId, &sDecapsulateRequest_SharedSecretCiphertextBlob, &sDecapsulateRequest_EncapsulationAlgorithm, &sDecapsulateRequest_GrantTokens, &sDecapsulateRequest_DryRun}}
-var mDecapsulateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDecapsulateResponse_KeyId, &sDecapsulateResponse_SharedSecret, &sDecapsulateResponse_EncapsulationAlgorithm}}
-var mDecryptRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDecryptRequest_CiphertextBlob, &sDecryptRequest_EncryptionContext, &sDecryptRequest_GrantTokens, &sDecryptRequest_KeyId, &sDecryptRequest_EncryptionAlgorithm, &sDecryptRequest_Recipient, &sDecryptRequest_DryRun, &sDecryptRequest_DryRunModifiers}}
-var mDecryptResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDecryptResponse_KeyId, &sDecryptResponse_Plaintext, &sDecryptResponse_EncryptionAlgorithm, &sDecryptResponse_CiphertextForRecipient, &sDecryptResponse_KeyMaterialId}}
-var mDeleteAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAliasRequest_AliasName}}
-var mDeleteCustomKeyStoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCustomKeyStoreRequest_CustomKeyStoreId}}
-var mDeleteImportedKeyMaterialRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteImportedKeyMaterialRequest_KeyId, &sDeleteImportedKeyMaterialRequest_KeyMaterialId}}
-var mDeleteImportedKeyMaterialResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteImportedKeyMaterialResponse_KeyId, &sDeleteImportedKeyMaterialResponse_KeyMaterialId}}
-var mDeriveSharedSecretRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeriveSharedSecretRequest_KeyId, &sDeriveSharedSecretRequest_KeyAgreementAlgorithm, &sDeriveSharedSecretRequest_PublicKey, &sDeriveSharedSecretRequest_GrantTokens, &sDeriveSharedSecretRequest_DryRun, &sDeriveSharedSecretRequest_Recipient}}
-var mDeriveSharedSecretResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeriveSharedSecretResponse_KeyId, &sDeriveSharedSecretResponse_SharedSecret, &sDeriveSharedSecretResponse_CiphertextForRecipient, &sDeriveSharedSecretResponse_KeyAgreementAlgorithm, &sDeriveSharedSecretResponse_KeyOrigin}}
-var mDescribeCustomKeyStoresRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCustomKeyStoresRequest_CustomKeyStoreId, &sDescribeCustomKeyStoresRequest_CustomKeyStoreName, &sDescribeCustomKeyStoresRequest_Limit, &sDescribeCustomKeyStoresRequest_Marker}}
-var mDescribeCustomKeyStoresResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCustomKeyStoresResponse_CustomKeyStores, &sDescribeCustomKeyStoresResponse_NextMarker, &sDescribeCustomKeyStoresResponse_Truncated}}
-var mDescribeKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeKeyRequest_KeyId, &sDescribeKeyRequest_GrantTokens}}
-var mDescribeKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeKeyResponse_KeyMetadata}}
-var mDisableKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableKeyRequest_KeyId}}
-var mDisableKeyRotationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableKeyRotationRequest_KeyId}}
-var mDisconnectCustomKeyStoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisconnectCustomKeyStoreRequest_CustomKeyStoreId}}
-var mEnableKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableKeyRequest_KeyId}}
-var mEnableKeyRotationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableKeyRotationRequest_KeyId, &sEnableKeyRotationRequest_RotationPeriodInDays}}
-var mEncapsulateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEncapsulateRequest_KeyId, &sEncapsulateRequest_EncapsulationAlgorithm, &sEncapsulateRequest_GrantTokens, &sEncapsulateRequest_DryRun}}
-var mEncapsulateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sEncapsulateResponse_KeyId, &sEncapsulateResponse_SharedSecret, &sEncapsulateResponse_SharedSecretCiphertextBlob, &sEncapsulateResponse_EncapsulationAlgorithm}}
-var mEncryptRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptRequest_KeyId, &sEncryptRequest_Plaintext, &sEncryptRequest_EncryptionContext, &sEncryptRequest_GrantTokens, &sEncryptRequest_EncryptionAlgorithm, &sEncryptRequest_DryRun}}
-var mEncryptResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptResponse_CiphertextBlob, &sEncryptResponse_KeyId, &sEncryptResponse_EncryptionAlgorithm}}
-var mGenerateDataKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateDataKeyRequest_KeyId, &sGenerateDataKeyRequest_EncryptionContext, &sGenerateDataKeyRequest_NumberOfBytes, &sGenerateDataKeyRequest_KeySpec, &sGenerateDataKeyRequest_GrantTokens, &sGenerateDataKeyRequest_Recipient, &sGenerateDataKeyRequest_DryRun}}
-var mGenerateDataKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateDataKeyResponse_CiphertextBlob, &sGenerateDataKeyResponse_Plaintext, &sGenerateDataKeyResponse_KeyId, &sGenerateDataKeyResponse_CiphertextForRecipient, &sGenerateDataKeyResponse_KeyMaterialId}}
-var mGenerateDataKeyPairRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateDataKeyPairRequest_EncryptionContext, &sGenerateDataKeyPairRequest_KeyId, &sGenerateDataKeyPairRequest_KeyPairSpec, &sGenerateDataKeyPairRequest_GrantTokens, &sGenerateDataKeyPairRequest_Recipient, &sGenerateDataKeyPairRequest_DryRun}}
-var mGenerateDataKeyPairResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateDataKeyPairResponse_PrivateKeyCiphertextBlob, &sGenerateDataKeyPairResponse_PrivateKeyPlaintext, &sGenerateDataKeyPairResponse_PublicKey, &sGenerateDataKeyPairResponse_KeyId, &sGenerateDataKeyPairResponse_KeyPairSpec, &sGenerateDataKeyPairResponse_CiphertextForRecipient, &sGenerateDataKeyPairResponse_KeyMaterialId}}
-var mGenerateDataKeyPairWithoutPlaintextRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateDataKeyPairWithoutPlaintextRequest_EncryptionContext, &sGenerateDataKeyPairWithoutPlaintextRequest_KeyId, &sGenerateDataKeyPairWithoutPlaintextRequest_KeyPairSpec, &sGenerateDataKeyPairWithoutPlaintextRequest_GrantTokens, &sGenerateDataKeyPairWithoutPlaintextRequest_DryRun}}
-var mGenerateDataKeyPairWithoutPlaintextResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateDataKeyPairWithoutPlaintextResponse_PrivateKeyCiphertextBlob, &sGenerateDataKeyPairWithoutPlaintextResponse_PublicKey, &sGenerateDataKeyPairWithoutPlaintextResponse_KeyId, &sGenerateDataKeyPairWithoutPlaintextResponse_KeyPairSpec, &sGenerateDataKeyPairWithoutPlaintextResponse_KeyMaterialId}}
-var mGenerateDataKeyWithoutPlaintextRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateDataKeyWithoutPlaintextRequest_KeyId, &sGenerateDataKeyWithoutPlaintextRequest_EncryptionContext, &sGenerateDataKeyWithoutPlaintextRequest_KeySpec, &sGenerateDataKeyWithoutPlaintextRequest_NumberOfBytes, &sGenerateDataKeyWithoutPlaintextRequest_GrantTokens, &sGenerateDataKeyWithoutPlaintextRequest_DryRun}}
-var mGenerateDataKeyWithoutPlaintextResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateDataKeyWithoutPlaintextResponse_CiphertextBlob, &sGenerateDataKeyWithoutPlaintextResponse_KeyId, &sGenerateDataKeyWithoutPlaintextResponse_KeyMaterialId}}
-var mGenerateMacRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateMacRequest_Message, &sGenerateMacRequest_KeyId, &sGenerateMacRequest_MacAlgorithm, &sGenerateMacRequest_GrantTokens, &sGenerateMacRequest_DryRun}}
-var mGenerateMacResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateMacResponse_Mac, &sGenerateMacResponse_MacAlgorithm, &sGenerateMacResponse_KeyId}}
-var mGenerateRandomRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateRandomRequest_NumberOfBytes, &sGenerateRandomRequest_CustomKeyStoreId, &sGenerateRandomRequest_Recipient}}
-var mGenerateRandomResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateRandomResponse_Plaintext, &sGenerateRandomResponse_CiphertextForRecipient}}
-var mGetKeyLastUsageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetKeyLastUsageRequest_KeyId}}
-var mGetKeyLastUsageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetKeyLastUsageResponse_KeyId, &sGetKeyLastUsageResponse_KeyLastUsage, &sGetKeyLastUsageResponse_TrackingStartDate, &sGetKeyLastUsageResponse_KeyCreationDate}}
-var mGetKeyPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetKeyPolicyRequest_KeyId, &sGetKeyPolicyRequest_PolicyName}}
-var mGetKeyPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetKeyPolicyResponse_Policy, &sGetKeyPolicyResponse_PolicyName}}
-var mGetKeyRotationStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetKeyRotationStatusRequest_KeyId}}
-var mGetKeyRotationStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetKeyRotationStatusResponse_KeyRotationEnabled, &sGetKeyRotationStatusResponse_KeyId, &sGetKeyRotationStatusResponse_RotationPeriodInDays, &sGetKeyRotationStatusResponse_NextRotationDate, &sGetKeyRotationStatusResponse_OnDemandRotationStartDate}}
-var mGetParametersForImportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetParametersForImportRequest_KeyId, &sGetParametersForImportRequest_WrappingAlgorithm, &sGetParametersForImportRequest_WrappingKeySpec}}
-var mGetParametersForImportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetParametersForImportResponse_KeyId, &sGetParametersForImportResponse_ImportToken, &sGetParametersForImportResponse_PublicKey, &sGetParametersForImportResponse_ParametersValidTo}}
-var mGetPublicKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPublicKeyRequest_KeyId, &sGetPublicKeyRequest_GrantTokens}}
-var mGetPublicKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPublicKeyResponse_KeyId, &sGetPublicKeyResponse_PublicKey, &sGetPublicKeyResponse_CustomerMasterKeySpec, &sGetPublicKeyResponse_KeySpec, &sGetPublicKeyResponse_KeyUsage, &sGetPublicKeyResponse_EncryptionAlgorithms, &sGetPublicKeyResponse_SigningAlgorithms, &sGetPublicKeyResponse_KeyAgreementAlgorithms, &sGetPublicKeyResponse_EncapsulationAlgorithms}, Hash: &hGetPublicKeyResponse}
-var mImportKeyMaterialRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sImportKeyMaterialRequest_KeyId, &sImportKeyMaterialRequest_ImportToken, &sImportKeyMaterialRequest_EncryptedKeyMaterial, &sImportKeyMaterialRequest_ValidTo, &sImportKeyMaterialRequest_ExpirationModel, &sImportKeyMaterialRequest_ImportType, &sImportKeyMaterialRequest_KeyMaterialDescription, &sImportKeyMaterialRequest_KeyMaterialId}}
-var mImportKeyMaterialResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sImportKeyMaterialResponse_KeyId, &sImportKeyMaterialResponse_KeyMaterialId}}
-var mListAliasesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAliasesRequest_KeyId, &sListAliasesRequest_Limit, &sListAliasesRequest_Marker}}
-var mListAliasesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAliasesResponse_Aliases, &sListAliasesResponse_NextMarker, &sListAliasesResponse_Truncated}}
-var mListGrantsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListGrantsRequest_Limit, &sListGrantsRequest_Marker, &sListGrantsRequest_KeyId, &sListGrantsRequest_GrantId, &sListGrantsRequest_GranteePrincipal, &sListGrantsRequest_GranteeServicePrincipal}}
-var mListGrantsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListGrantsResponse_Grants, &sListGrantsResponse_NextMarker, &sListGrantsResponse_Truncated}}
-var mListKeyPoliciesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListKeyPoliciesRequest_KeyId, &sListKeyPoliciesRequest_Limit, &sListKeyPoliciesRequest_Marker}}
-var mListKeyPoliciesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListKeyPoliciesResponse_PolicyNames, &sListKeyPoliciesResponse_NextMarker, &sListKeyPoliciesResponse_Truncated}}
-var mListKeyRotationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListKeyRotationsRequest_KeyId, &sListKeyRotationsRequest_IncludeKeyMaterial, &sListKeyRotationsRequest_Limit, &sListKeyRotationsRequest_Marker}}
-var mListKeyRotationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListKeyRotationsResponse_Rotations, &sListKeyRotationsResponse_NextMarker, &sListKeyRotationsResponse_Truncated}}
-var mListKeysRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListKeysRequest_Limit, &sListKeysRequest_Marker, &sListKeysRequest_ResourceOwners}}
-var mListKeysResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListKeysResponse_Keys, &sListKeysResponse_NextMarker, &sListKeysResponse_Truncated}}
-var mListResourceTagsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceTagsRequest_KeyId, &sListResourceTagsRequest_Limit, &sListResourceTagsRequest_Marker}}
-var mListResourceTagsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceTagsResponse_Tags, &sListResourceTagsResponse_NextMarker, &sListResourceTagsResponse_Truncated}}
-var mListRetirableGrantsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRetirableGrantsRequest_Limit, &sListRetirableGrantsRequest_Marker, &sListRetirableGrantsRequest_RetiringPrincipal, &sListRetirableGrantsRequest_RetiringServicePrincipal}}
-var mPutKeyPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutKeyPolicyRequest_KeyId, &sPutKeyPolicyRequest_PolicyName, &sPutKeyPolicyRequest_Policy, &sPutKeyPolicyRequest_BypassPolicyLockoutSafetyCheck}}
-var mReEncryptRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sReEncryptRequest_CiphertextBlob, &sReEncryptRequest_SourceEncryptionContext, &sReEncryptRequest_SourceKeyId, &sReEncryptRequest_DestinationKeyId, &sReEncryptRequest_DestinationEncryptionContext, &sReEncryptRequest_SourceEncryptionAlgorithm, &sReEncryptRequest_DestinationEncryptionAlgorithm, &sReEncryptRequest_GrantTokens, &sReEncryptRequest_DryRun, &sReEncryptRequest_DryRunModifiers}, Hash: &hReEncryptRequest}
-var mReEncryptResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sReEncryptResponse_CiphertextBlob, &sReEncryptResponse_SourceKeyId, &sReEncryptResponse_KeyId, &sReEncryptResponse_SourceEncryptionAlgorithm, &sReEncryptResponse_DestinationEncryptionAlgorithm, &sReEncryptResponse_SourceKeyMaterialId, &sReEncryptResponse_DestinationKeyMaterialId}}
-var mReplicateKeyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicateKeyRequest_KeyId, &sReplicateKeyRequest_ReplicaRegion, &sReplicateKeyRequest_Policy, &sReplicateKeyRequest_BypassPolicyLockoutSafetyCheck, &sReplicateKeyRequest_Description, &sReplicateKeyRequest_Tags}}
-var mReplicateKeyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicateKeyResponse_ReplicaKeyMetadata, &sReplicateKeyResponse_ReplicaPolicy, &sReplicateKeyResponse_ReplicaTags}}
-var mRetireGrantRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRetireGrantRequest_GrantToken, &sRetireGrantRequest_KeyId, &sRetireGrantRequest_GrantId, &sRetireGrantRequest_DryRun}}
-var mRevokeGrantRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRevokeGrantRequest_KeyId, &sRevokeGrantRequest_GrantId, &sRevokeGrantRequest_DryRun}}
-var mRotateKeyOnDemandRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRotateKeyOnDemandRequest_KeyId}}
-var mRotateKeyOnDemandResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRotateKeyOnDemandResponse_KeyId}}
-var mScheduleKeyDeletionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleKeyDeletionRequest_KeyId, &sScheduleKeyDeletionRequest_PendingWindowInDays}}
-var mScheduleKeyDeletionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduleKeyDeletionResponse_KeyId, &sScheduleKeyDeletionResponse_DeletionDate, &sScheduleKeyDeletionResponse_KeyState, &sScheduleKeyDeletionResponse_PendingWindowInDays}}
-var mSignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSignRequest_KeyId, &sSignRequest_Message, &sSignRequest_MessageType, &sSignRequest_GrantTokens, &sSignRequest_SigningAlgorithm, &sSignRequest_DryRun}}
-var mSignResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSignResponse_KeyId, &sSignResponse_Signature, &sSignResponse_SigningAlgorithm}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_KeyId, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_KeyId, &sUntagResourceRequest_TagKeys}}
-var mUpdateAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAliasRequest_AliasName, &sUpdateAliasRequest_TargetKeyId}}
-var mUpdateCustomKeyStoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCustomKeyStoreRequest_CustomKeyStoreId, &sUpdateCustomKeyStoreRequest_NewCustomKeyStoreName, &sUpdateCustomKeyStoreRequest_KeyStorePassword, &sUpdateCustomKeyStoreRequest_CloudHsmClusterId, &sUpdateCustomKeyStoreRequest_XksProxyUriEndpoint, &sUpdateCustomKeyStoreRequest_XksProxyUriPath, &sUpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName, &sUpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner, &sUpdateCustomKeyStoreRequest_XksProxyAuthenticationCredential, &sUpdateCustomKeyStoreRequest_XksProxyConnectivity}, Hash: &hUpdateCustomKeyStoreRequest}
-var mUpdateKeyDescriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateKeyDescriptionRequest_KeyId, &sUpdateKeyDescriptionRequest_Description}}
-var mUpdatePrimaryRegionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePrimaryRegionRequest_KeyId, &sUpdatePrimaryRegionRequest_PrimaryRegion}}
-var mVerifyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyRequest_KeyId, &sVerifyRequest_Message, &sVerifyRequest_MessageType, &sVerifyRequest_Signature, &sVerifyRequest_SigningAlgorithm, &sVerifyRequest_GrantTokens, &sVerifyRequest_DryRun}}
-var mVerifyMacRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyMacRequest_Message, &sVerifyMacRequest_KeyId, &sVerifyMacRequest_MacAlgorithm, &sVerifyMacRequest_Mac, &sVerifyMacRequest_GrantTokens, &sVerifyMacRequest_DryRun}}
-var mVerifyMacResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyMacResponse_KeyId, &sVerifyMacResponse_MacValid, &sVerifyMacResponse_MacAlgorithm}}
-var mVerifyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyResponse_KeyId, &sVerifyResponse_SignatureValid, &sVerifyResponse_SigningAlgorithm}}
+var mGjgi = l(&ssxXq, &sBw0i, &sWewM, &sCXVK, &syrIf, &sfTCW)
+var mfr3J = l(&szQ5h)
+var mCbFD = l(&skjoK, &s2YKi, &s6BYp, &sZKkI, &sdSZA)
+var mv1yG = l(&sKdGq)
+var mpMU7 = l(&s0ilq)
+var mWHaf = l(&sRUnW)
+var mJ3Jb = l(&s5HH4)
+var mbTIl = l(&sctg3)
+var mwKfh = l(&sXjY7)
+var mrXRE = l(&sXdI4)
+var m42X2 = lh(&h42X2, &sJpaY, &se0zf, &sI9Ek, &sclLu, &sDHaq, &sG8iI, &srsFH, &siSNh, &sw1io, &sfR1D, &sZyRp, &stYG5, &sA5ww, &s0Dsi, &saQSD, &sNRnv, &sgqQj, &sxfvR)
+var msKdY = l(&sJ5Lg, &saXzm, &sb2N6, &sjm9R, &sFIPj)
+var mcpXN = lh(&hcpXN, &sUChI, &s43YP, &sYf29, &s0LPS, &sfGZa, &s9Su3, &sOVJ3, &spKa0, &sgS4q, &svu5g, &sjnLg, &saiJ6, &si7cv)
+var mHj67 = l(&sovts)
+var mJVBF = l(&sErlp)
+var mm4Qm = l(&sUcGa)
+var mlBPG = l(&sAkUn)
+var mW7gi = l(&sAjOg)
+var mti2y = lh(&hti2y, &sLv8e, &sV0NP, &s9yxG, &sudf5, &siowb, &sLOlq, &sOS6u, &ssRro, &sqp7u)
+var mVNUi = l(&sz77X, &sB2WF)
+var mL82X = lh(&hL82X, &szfHN, &sgGZW, &sUQVe, &sXZyn, &saxZC, &swRLV, &seLuX, &sJRbe, &sWHbc, &s5iLq, &sK9os, &s1N3p)
+var mDqEH = l(&sM5eh, &sRt7x)
+var mpNyY = l(&sUYv6)
+var mWisu = l(&sSclK)
+var m1gdk = l(&suupL)
+var mgckw = l(&sq0g4)
+var myjoR = l(&snj2s)
+var mMANI = l(&swaRw)
+var mkVfe = l(&sCPSf)
+var mnm0Z = l(&shZPd, &s3JDv, &sQK1W, &sseFL)
+var mjicf = l(&sMwD8)
+var mQdik = l(&sWEoF, &s1opr)
+var mPuvo = l(&s4x4P, &sXRXo)
+var mT5DI = l(&sVvG5)
+var mJmUz = l(&sbMz4, &sr9Ot, &sB38i)
+var m2xwE = l(&sZVLw)
+var mACMr = lh(&hACMr, &sG5yF, &shSWf, &szZad, &scZyh, &sA9iO, &st8a2, &sRQ2k, &sBGFf, &sclVu, &sd3V3, &sE4Pi)
+var mX58j = lh(&hX58j, &smv1l, &skdRo, &sgUTT, &spjPT, &sKrxJ, &snd1A, &snGbP, &sIVsQ, &sQUtg, &sazmo, &sh0vN, &sULrV, &sbWwm, &sRWsa, &sMHHm, &svbLT, &sP21y, &skvt6, &sKgzb)
+var mJnAj = l(&s9lwp)
+var myccU = l(&sF5wF)
+var m3z09 = l(&sEGpr, &se6Kd)
+var m3Q8L = l(&sHQWu, &sM77h)
+var mO6tD = l(&shDB2, &ssjxP)
+var mALZg = l(&s2047)
+var mqR4B = l(&sMSKl)
+var mRXoa = l(&sdu0d)
+var mhHXy = l(&s4HSl)
+var mmrvz = l(&sRUKZ)
+var mXUkr = l(&sMMAw)
+var mjAsl = l(&sWmKx)
+var mxlxv = l(&s1WQm)
+var mlydk = l(&sDqca)
+var mJDDQ = l(&sWUkq)
+var m9cHh = l(&s9leZ)
+var mpHh7 = l(&srD9h)
+var m5n8z = l(&sspuZ)
+var mEPEN = l(&ssqkB)
+var mKcc1 = l(&sZ7iO, &sad4n, &sQDRE, &s4bIU)
+var mDvtf = lh(&hDvtf, &sNsZm, &sWe2N, &s6Kfc, &sVgs3, &slSOD, &sD42q, &sL88C, &saY05, &sOCfY, &sPALf, &sPVQ4, &scZBQ, &sWQGj, &swVyP)
+var m7tu7 = l(&sjgF5)
+var mxp3Y = l(&s4uFx, &sKodP)
+var myJpd = l(&sOyV5, &sCZqc)
+var mnrRu = l(&sHCQe, &sFliX, &sw8sG, &sxHS5)
+var mKCz4 = lh(&hKCz4, &s7VM2, &suMFK, &sjy1t, &sEPz1, &sQj8u, &sNb5M, &sdF8E, &sBwn1, &sGGh3, &skkLW, &sexba, &s9MWZ, &sIVl8, &sYS51, &sLhiq, &sbEz7, &sZf8F, &sGED4, &sP3cy, &sIgIU, &smpjO, &spc6Y, &shkNQ, &sDUCy, &svWDi, &sBkt8, &sKgkE)
+var muCoo = lh(&huCoo, &s4gPg, &sFwql, &sQnDE, &sdlGA, &sFECe, &sQIcL, &sv9ej, &sn5Ld, &stWRB, &sVmb1, &sIk3J, &sOV49, &skr4t, &sgpMl, &sNOPG, &su9jD, &sbAAh, &sw7R4, &sayH9, &siKC1)
+var mKK44 = l(&sa9mY, &sanYL, &skWCt, &s7yuL, &sU8kS, &swScz, &sFqci, &s6k8i)
+var mFYkX = l(&stUhP)
+var mPF81 = l(&sdNE0, &sEarG, &sDEPM, &s1BHx, &sW7wZ)
+var mnFyw = l(&sQX9t)
+var mFgjH = l(&svRjj)
+var mjYhF = l(&sFPSj)
+var mYKTU = l(&sK8Fn)
+var meC8n = l(&sjZ9s)
+var mmp5D = l(&sNd3J, &sSwPG, &snB8q, &s5rUr)
+var mjHRf = l(&sOMBW)
+var mKoCC = l(&sJjdu)
+var mo6JB = l(&s1TXv, &stPA9, &swk0T)
+var mesoT = l(&sqbQM, &s3yKf, &siFv8)
+var m2usy = l(&s9qzf, &sGiJm)
+var mkJDR = l(&sEiOo)
+var mbdhy = l(&sfF9j, &swW84)
+var moXX2 = l(&sQXVR)
+var moMKc = l(&sIWYE, &smVTl, &sdWpX, &s8hNh)
+var mZoju = l(&smLfv)
+var mvTtF = l(&sgfIh, &s5Ti2)
+var meuak = l(&sBq8j)
+var mvXNv = l(&s7sIl, &sDAax)
+var mQNmj = l(&srpoZ)
+var mtHBt = lh(&htHBt, &sUPy1, &sI33k, &suJBb, &sOKCQ, &s7dZz, &s04G9, &sDVE4, &sVgiq, &sZklw)
+var mu8vF = l(&sElR6, &skY0Z)
+var m9qnV = lh(&h9qnV, &syeim, &sw45N, &sHjyN, &s05ND, &sGB46, &sIi49, &sumP2, &sJ5eo, &scnNd, &sxHRq, &sQdhS, &sZm52, &sB4J5)
+var mqvIN = l(&skPeF)
+var m40B7 = l(&s0QEC, &sJ5xh)
+var m66S5 = l(&smVaC)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m1xfn = l(&sCawu)
+var mM1Ad = l(&szVRr, &seO1e, &sPNeO, &s0pPQ)
+var m2VIz = l(&sp7Sx)
+var mvwDf = l(&saN4P)
+var m8FHe = l(&sUyxu)
+var manyK = l(&s1Wlq)
+var m8QVm = l(&s2dGk, &sFuXC)
+var mI5iT = l(&saq6U, &syL5V, &scKMX, &sInif, &sumZ9, &snFW7)
+var mLR46 = l(&sv2os, &svA23)
+var mPdAP = l(&sdD9Z)
+var mCRV5 = l(&sjdE6)
+var mslSR = l(&sI0h6)
+var mrVq6 = l(&svPvJ)
+var mVLMX = l(&sIgAY)
+var mUomY = l(&sUzEA)
+var m013i = l(&s7XUB)
+var mdAUX = l(&sRQYI)
+var m0CGc = l(&sI5Fl)
+var mWNta = l(&sQcpQ)
+var mt00L = l(&sgp1S)
+var mJI3o = l(&s2gXT)
+var mgPqT = l(&sXARn, &s7J2j)
+var mT5Zj = lh(&hT5Zj, &shEcp, &sTfMz, &sxN4z, &slntN, &spobs, &sGN8z, &sNktQ, &s1pLt, &sjt25, &sVtW6, &svVML)
+var m8USr = l(&sdhJH)
+var mfLyN = lh(&hfLyN, &s17sh, &sRMBc, &sHmpW, &slD3N, &snqYN, &sQhza, &s0sFw, &stTm3, &sTdHF, &saU5J)
+var mEdPH = l(&sDGYN, &s7WZr)
+var mjPKy = lh(&hjPKy, &sAsZY, &sBkSq, &sYVrn, &sBbRn, &sV73V, &sQrzv, &sV6Ja, &s3cl6, &seJaE, &ste9L, &syhCV)
+var mPhlE = l(&suM4C)
+var my0kE = l(&sRFR9, &sYxwr, &sxk09, &sedXb, &seKhl)
+var m0g4z = l(&sl3gz, &sTLRX, &sPrk1)
+var mXROV = l(&sXBjQ, &sgzZz, &stL2q, &sts0C, &sz6DG, &sc21a, &sJGcf, &s9uWq)
+var mn5Ec = l(&sb7rj, &sOXwD, &sLxHq, &s8OTT, &sPaEh)
+var mfJne = l(&s4zwL)
+var mzCXY = l(&sCBuK)
+var mmWOV = l(&sEjTX, &spKxI)
+var md26n = l(&sY4yq, &sUgtO)
+var mkId1 = l(&s8vyd, &sULku, &s5uRK, &skfMB, &sOjwn, &s8l8g)
+var mN3jV = l(&som6x, &sFfOD, &sUAcA, &s2hOV, &sZIMl)
+var miBei = l(&sXBnR, &sbFqB, &sMDZ2, &snnAf)
+var mZHJK = l(&sAMlg, &s63rE, &spmwg)
+var m5Fqs = l(&sv5Tg, &sFmaM)
+var mFVPj = l(&sWz19)
+var micJC = l(&s7AoF)
+var mLmm7 = l(&sMVrG)
+var m7xtS = l(&soq5y)
+var mEz9P = l(&svPWe)
+var mnZu7 = l(&sknFT, &sxOXO)
+var manfz = l(&sjyRi, &sFNPZ, &sUuY2, &sY0gf)
+var mIlUt = l(&syjpL, &sIrt4, &sgHpH, &sntSQ)
+var meCTA = l(&sZkQB, &snnft, &s1BM7, &s7GEX, &sJjA1, &shbhG)
+var mVbSJ = l(&ss7J7, &satki, &sWV3z)
+var mR1B7 = l(&sxys7, &sa0v3, &sCvPo, &sHIVl, &s0Tvk, &s5AYJ, &sFhxp)
+var mQsma = l(&sbCWs, &sVVy7, &s1Qlj, &sRVDv, &so0CN)
+var mzYKY = l(&sJDl5, &sicfB, &sriVY, &sLg08, &sjyeb, &sYBmG)
+var m2Bey = l(&svJWb, &skMV5, &sbsv2, &sxgxl, &swLnY, &sOlak, &s9Fe3)
+var mRVeJ = l(&sYHlJ, &sZcgc, &sM79k, &sfMlK, &sFyGZ)
+var m0IMg = l(&sAmXc, &sCGEl, &sbJ7i, &sKWgC, &sm3P9)
+var m7wUU = l(&syIPl, &sHFtD, &sxUcB, &swmBd, &s26O4, &s2OYM)
+var m4WdT = l(&sTVyj, &sXrPR, &sj2y2)
+var m49jE = l(&syvox, &szZ2e, &sWX9m, &sK9YC, &sG7oP)
+var mpI9U = l(&stdRY, &sDUgm, &sVemr)
+var mEJT2 = l(&sy3gS, &sgPQc, &sAGFl)
+var mmDLo = l(&sZnMq, &sWOOu)
+var mjCJK = l(&s9iRX)
+var mOLif = l(&sBUBt, &syddT, &sEkDA, &sSdxC)
+var mHtmd = l(&sfj4P, &sxbIE)
+var m6LzS = l(&sgBQP, &s2YrC)
+var m8Q8c = l(&sOGZP)
+var mGru7 = l(&sFafr, &sXlB9, &ssd1a, &slX9B, &secZF)
+var m1GZX = l(&sbzmL, &s34QW, &swjJo)
+var mFoai = l(&s1Xgp, &slocJ, &sgzB5, &skNaa)
+var m0WxJ = l(&s8BY9, &syVhp)
+var m4T6d = lh(&h4T6d, &sTQ4U, &sge0q, &sHisp, &sg8xE, &s8R0I, &sXAoJ, &swuK4, &sXGZk, &s9r5U)
+var mfPML = l(&sFAXS, &sdncy, &syV3X, &sXMQv, &sYAAo, &sWo46, &sCn5N, &sUxhn)
+var mReGs = l(&sWiRI, &s8jcD)
+var mCC8E = l(&sywcP, &sTlx5, &sX87F)
+var mPOHz = l(&sElri, &so8Da, &s0XJa)
+var m3KlJ = l(&sGznp, &s6Pxo, &st1dg, &s0u50, &sGS3b, &s8Il5)
+var mxHpW = l(&saJ3t, &smfhI, &srYUa)
+var mLo6s = l(&semfv, &spu1x, &sXm9J)
+var msQOZ = l(&sl62L, &skwXV, &sCdnQ)
+var mo8qM = l(&ssc14, &skCoS, &spApU, &sVDcc)
+var mGXvS = l(&sQwxz, &siW3e, &s8j2V)
+var mY5Nc = l(&syWTp, &sUa7s, &sjvzZ)
+var mgRSB = l(&smKOP, &sGRmC, &sDkTe)
+var mYD5j = l(&siKZR, &sfJnK, &snpkC)
+var mKp61 = l(&swjgQ, &sHi0M, &sqWqc)
+var mg7lO = l(&sGDu8, &s1tT9, &sGiJI, &sdYNq)
+var mQuDP = l(&sB3BQ, &scbXN, &sfT0q, &slFMZ)
+var mSdkj = lh(&hSdkj, &s09XF, &s9YQ4, &su3nV, &spILD, &sg1jy, &sSuZ6, &syHJM, &svvU0, &sz9MP, &sqNK8)
+var mryKO = l(&sj7dc, &skbuG, &sJTJS, &slnkT, &sgulH, &sBwyt, &sLBMA)
+var m9CG8 = l(&srq1p, &sNVa2, &sjGcj, &sl2Kj, &sXDLV, &s5FFr)
+var mwDM7 = l(&skC7t, &syngL, &sR9Yh)
+var mKK48 = l(&stnqO, &s1YmI, &sylGu, &sxgWV)
+var mVw9T = l(&smioF, &sQLbA, &sA4gN)
+var mWXAJ = l(&s6RO7)
+var m6g5u = l(&snQj5)
+var m1ojI = l(&sVIUj, &sPzVQ)
+var mSajt = l(&s36cx, &svSIi, &sf124, &sg6DI)
+var msxd5 = l(&sL2zB, &sUdoP, &sCpf9, &siam6, &snorG, &scdNy)
+var mCg5l = l(&sgMFe, &sSyCP, &sdpPz)
+var mHpCO = l(&sFm4A, &seLaW)
+var mHL0K = l(&s4E8a, &sK3Vp)
+var mOiCX = l(&sperW, &s5hEJ)
+var ma05r = lh(&ha05r, &sug1w, &sqLph, &stiuk, &sDL5K, &sq3SA, &sB179, &sHe45, &sKdu7, &su8P3, &sFBrs)
+var mkitU = l(&s3uSw, &spnht)
+var mOO9W = l(&sZVlC, &sRGLy)
+var muF4x = l(&swivm, &seabU, &saG6e, &sXjT4, &svUJZ, &s7maJ, &sxv49)
+var mbviC = l(&syWEv, &sVxNd, &sznqt, &sxY4K, &s8Nme, &seOsg)
+var m33Zy = l(&sAiOQ, &sv7EW, &st1PP)
+var mg4Pt = l(&s4BeA, &shkNV, &snfxC)
 
-var hConnectionErrorCodeType = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var h42X2 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	14, 0, 8, 0, 2, 0, 0, 0, 5, 0, 0, 0, 7, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 6,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 13, 18, 0, 0, 0, 12, 0, 0, 16, 0, 0,
 	0, 0, 9, 0, 0, 0, 11, 10, 0, 0, 1, 0, 0, 15, 0, 4,
 }}
-var hCustomerMasterKeySpec = smithy.MemberHash{Seed: 42, Slots: []uint16{
+var hcpXN = smithy.MemberHash{Seed: 42, Slots: []uint16{
 	0, 6, 0, 0, 5, 0, 1, 9, 0, 0, 0, 7, 0, 0, 0, 10, 0, 0, 13, 0, 4, 12, 0, 8,
 	11, 0, 0, 3, 0, 0, 2, 0,
 }}
-var hCustomKeyStoresListEntry = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hti2y = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 0, 9, 3, 1, 4, 0, 0, 0, 6, 0, 5, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0,
 	0, 0, 0, 2, 0, 0, 0, 7,
 }}
-var hDataKeyPairSpec = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hL82X = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	7, 0, 12, 0, 0, 0, 0, 0, 9, 0, 0, 6, 0, 1, 5, 0, 0, 3, 0, 0, 2, 0, 0, 0,
 	0, 0, 0, 8, 11, 10, 4, 0,
 }}
-var hGrantListEntry = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hACMr = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 5, 0, 7, 1, 0, 0, 0, 9, 3, 0, 0, 0, 11, 10, 0, 4, 0, 0,
 	0, 0, 0, 6, 0, 8, 2, 0,
 }}
-var hGrantOperation = smithy.MemberHash{Seed: 19, Slots: []uint16{
+var hX58j = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	7, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 5, 0, 0, 0, 15, 0, 0, 16, 0, 0, 0, 0, 0,
 	14, 13, 0, 10, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 19, 0, 0, 0, 18, 0, 0,
 	0, 0, 0, 0, 8, 12, 3, 0, 9, 0, 0, 4, 11, 2, 0, 1,
 }}
-var hKeyLastUsageTrackingOperation = smithy.MemberHash{Seed: 19, Slots: []uint16{
+var hDvtf = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	10, 0, 0, 0, 0, 9, 2, 0, 0, 14, 0, 0, 0, 13, 0, 8, 0, 0, 12, 0, 11, 0, 4, 0,
 	6, 5, 0, 7, 0, 3, 0, 1,
 }}
-var hKeyMetadata = smithy.MemberHash{Seed: 943, Slots: []uint16{
+var hKCz4 = smithy.MemberHash{Seed: 943, Slots: []uint16{
 	12, 0, 0, 2, 0, 0, 19, 0, 0, 0, 0, 7, 0, 0, 0, 11, 23, 0, 0, 27, 0, 0, 25, 10,
 	20, 9, 0, 0, 8, 6, 14, 5, 0, 0, 0, 0, 21, 18, 0, 0, 0, 0, 0, 1, 0, 17, 0, 0,
 	3, 0, 24, 22, 15, 0, 0, 0, 4, 0, 16, 13, 0, 0, 0, 26,
 }}
-var hKeySpec = smithy.MemberHash{Seed: 27, Slots: []uint16{
+var huCoo = smithy.MemberHash{Seed: 27, Slots: []uint16{
 	9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 6, 0,
 	0, 8, 5, 0, 0, 16, 0, 0, 7, 0, 0, 0, 0, 2, 0, 11, 3, 13, 4, 0, 0, 0, 0, 0,
 	19, 18, 12, 0, 20, 0, 0, 0, 0, 0, 17, 10, 1, 0, 14, 0,
 }}
-var hRotationsListEntry = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var htHBt = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 6, 0, 7, 1, 4, 0, 5, 0, 0, 8, 0, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 9, 0,
 }}
-var hSigningAlgorithmSpec = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var h9qnV = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 9, 10, 0, 0, 0, 0, 13, 0, 0, 1, 0, 3, 11, 0, 12, 7, 0, 0, 0, 5, 0, 2, 0,
 	0, 4, 8, 0, 6, 0, 0, 0,
 }}
-var hCreateCustomKeyStoreRequest = smithy.MemberHash{Seed: 26, Slots: []uint16{
+var hT5Zj = smithy.MemberHash{Seed: 26, Slots: []uint16{
 	0, 9, 6, 0, 0, 0, 7, 2, 0, 0, 0, 0, 0, 0, 5, 0, 4, 10, 0, 0, 0, 8, 0, 0,
 	11, 1, 0, 3, 0, 0, 0, 0,
 }}
-var hCreateGrantRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hfLyN = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 5, 7, 0, 8, 0, 10, 9, 0, 0, 0, 6,
 	0, 0, 0, 3, 0, 4, 0, 0,
 }}
-var hCreateKeyRequest = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hjPKy = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 10, 11, 0, 6, 0, 2, 0, 0, 0, 0, 0, 0, 5, 0, 3, 8, 0, 0,
 	7, 1, 9, 0, 0, 0, 4, 0,
 }}
-var hGetPublicKeyResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h4T6d = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 7, 0, 0, 0, 0, 9, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 4, 0, 5, 0, 6, 2,
 	0, 0, 0, 0, 0, 0, 3, 8,
 }}
-var hReEncryptRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hSdkj = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 5, 0, 7, 0, 0, 10, 0, 0, 0, 9, 0, 2, 8, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0,
 	1, 3, 0, 0, 6, 0, 0, 0,
 }}
-var hUpdateCustomKeyStoreRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var ha05r = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 2, 9, 7, 8, 3, 0, 0, 6, 10, 0, 0, 0, 0, 0, 0, 0, 5, 0,
 	0, 0, 0, 0, 0, 4, 1, 0,
 }}
 
-var sCancelKeyDeletion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelKeyDeletion, Type: smithy.ShapeTypeOperation, Ext: &eCancelKeyDeletion})
-var sConnectCustomKeyStore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectCustomKeyStore, Type: smithy.ShapeTypeOperation, Ext: &eConnectCustomKeyStore})
-var sCreateAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAlias, Type: smithy.ShapeTypeOperation, Ext: &eCreateAlias})
-var sCreateCustomKeyStore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCustomKeyStore, Type: smithy.ShapeTypeOperation, Ext: &eCreateCustomKeyStore})
-var sCreateGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGrant, Type: smithy.ShapeTypeOperation, Ext: &eCreateGrant})
-var sCreateKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateKey, Type: smithy.ShapeTypeOperation, Ext: &eCreateKey})
-var sDecapsulate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecapsulate, Type: smithy.ShapeTypeOperation, Ext: &eDecapsulate})
-var sDecrypt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecrypt, Type: smithy.ShapeTypeOperation, Ext: &eDecrypt})
-var sDeleteAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAlias, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAlias})
-var sDeleteCustomKeyStore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCustomKeyStore, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCustomKeyStore})
-var sDeleteImportedKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteImportedKeyMaterial, Type: smithy.ShapeTypeOperation, Ext: &eDeleteImportedKeyMaterial})
-var sDeriveSharedSecret = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeriveSharedSecret, Type: smithy.ShapeTypeOperation, Ext: &eDeriveSharedSecret})
-var sDescribeCustomKeyStores = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCustomKeyStores, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCustomKeyStores})
-var sDescribeKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeKey, Type: smithy.ShapeTypeOperation, Ext: &eDescribeKey})
-var sDisableKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableKey, Type: smithy.ShapeTypeOperation, Ext: &eDisableKey})
-var sDisableKeyRotation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableKeyRotation, Type: smithy.ShapeTypeOperation, Ext: &eDisableKeyRotation})
-var sDisconnectCustomKeyStore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisconnectCustomKeyStore, Type: smithy.ShapeTypeOperation, Ext: &eDisconnectCustomKeyStore})
-var sEnableKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableKey, Type: smithy.ShapeTypeOperation, Ext: &eEnableKey})
-var sEnableKeyRotation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableKeyRotation, Type: smithy.ShapeTypeOperation, Ext: &eEnableKeyRotation})
-var sEncapsulate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncapsulate, Type: smithy.ShapeTypeOperation, Ext: &eEncapsulate})
-var sEncrypt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncrypt, Type: smithy.ShapeTypeOperation, Ext: &eEncrypt})
-var sGenerateDataKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataKey, Type: smithy.ShapeTypeOperation, Ext: &eGenerateDataKey})
-var sGenerateDataKeyPair = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataKeyPair, Type: smithy.ShapeTypeOperation, Ext: &eGenerateDataKeyPair})
-var sGenerateDataKeyPairWithoutPlaintext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataKeyPairWithoutPlaintext, Type: smithy.ShapeTypeOperation, Ext: &eGenerateDataKeyPairWithoutPlaintext})
-var sGenerateDataKeyWithoutPlaintext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataKeyWithoutPlaintext, Type: smithy.ShapeTypeOperation, Ext: &eGenerateDataKeyWithoutPlaintext})
-var sGenerateMac = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMac, Type: smithy.ShapeTypeOperation, Ext: &eGenerateMac})
-var sGenerateRandom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateRandom, Type: smithy.ShapeTypeOperation, Ext: &eGenerateRandom})
-var sGetKeyLastUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetKeyLastUsage, Type: smithy.ShapeTypeOperation, Ext: &eGetKeyLastUsage})
-var sGetKeyPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetKeyPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetKeyPolicy})
-var sGetKeyRotationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetKeyRotationStatus, Type: smithy.ShapeTypeOperation, Ext: &eGetKeyRotationStatus})
-var sGetParametersForImport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetParametersForImport, Type: smithy.ShapeTypeOperation, Ext: &eGetParametersForImport})
-var sGetPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPublicKey, Type: smithy.ShapeTypeOperation, Ext: &eGetPublicKey})
-var sImportKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportKeyMaterial, Type: smithy.ShapeTypeOperation, Ext: &eImportKeyMaterial})
-var sListAliases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAliases, Type: smithy.ShapeTypeOperation, Ext: &eListAliases})
-var sListGrants = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGrants, Type: smithy.ShapeTypeOperation, Ext: &eListGrants})
-var sListKeyPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeyPolicies, Type: smithy.ShapeTypeOperation, Ext: &eListKeyPolicies})
-var sListKeyRotations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeyRotations, Type: smithy.ShapeTypeOperation, Ext: &eListKeyRotations})
-var sListKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeys, Type: smithy.ShapeTypeOperation, Ext: &eListKeys})
-var sListResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceTags, Type: smithy.ShapeTypeOperation, Ext: &eListResourceTags})
-var sListRetirableGrants = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRetirableGrants, Type: smithy.ShapeTypeOperation, Ext: &eListRetirableGrants})
-var sPutKeyPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutKeyPolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutKeyPolicy})
-var sReEncrypt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReEncrypt, Type: smithy.ShapeTypeOperation, Ext: &eReEncrypt})
-var sReplicateKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicateKey, Type: smithy.ShapeTypeOperation, Ext: &eReplicateKey})
-var sRetireGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetireGrant, Type: smithy.ShapeTypeOperation, Ext: &eRetireGrant})
-var sRevokeGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeGrant, Type: smithy.ShapeTypeOperation, Ext: &eRevokeGrant})
-var sRotateKeyOnDemand = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRotateKeyOnDemand, Type: smithy.ShapeTypeOperation, Ext: &eRotateKeyOnDemand})
-var sScheduleKeyDeletion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleKeyDeletion, Type: smithy.ShapeTypeOperation, Ext: &eScheduleKeyDeletion})
-var sSign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSign, Type: smithy.ShapeTypeOperation, Ext: &eSign})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAlias, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAlias})
-var sUpdateCustomKeyStore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCustomKeyStore, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCustomKeyStore})
-var sUpdateKeyDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateKeyDescription, Type: smithy.ShapeTypeOperation, Ext: &eUpdateKeyDescription})
-var sUpdatePrimaryRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePrimaryRegion, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePrimaryRegion})
-var sVerify = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerify, Type: smithy.ShapeTypeOperation, Ext: &eVerify})
-var sVerifyMac = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyMac, Type: smithy.ShapeTypeOperation, Ext: &eVerifyMac})
-var s_TrentService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrentService, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_TrentService})
-var s_AccountIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountIdType, Type: smithy.ShapeTypeString, Ext: &e_AccountIdType})
-var sAlgorithmSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlgorithmSpec, Members: &mAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eAlgorithmSpec})
-var sAlgorithmSpec_RSAES_PKCS1_V1_5 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSAES_PKCS1_V1_5", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmSpec_RSAES_PKCS1_V1_5})
-var sAlgorithmSpec_RSAES_OAEP_SHA_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSAES_OAEP_SHA_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmSpec_RSAES_OAEP_SHA_1})
-var sAlgorithmSpec_RSAES_OAEP_SHA_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSAES_OAEP_SHA_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmSpec_RSAES_OAEP_SHA_256})
-var sAlgorithmSpec_RSA_AES_KEY_WRAP_SHA_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_AES_KEY_WRAP_SHA_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmSpec_RSA_AES_KEY_WRAP_SHA_1})
-var sAlgorithmSpec_RSA_AES_KEY_WRAP_SHA_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_AES_KEY_WRAP_SHA_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmSpec_RSA_AES_KEY_WRAP_SHA_256})
-var sAlgorithmSpec_SM2PKE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SM2PKE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAlgorithmSpec_SM2PKE})
-var s_AliasList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AliasList, Members: &m_AliasList, Type: smithy.ShapeTypeList, Ext: &e_AliasList})
-var s_AliasList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAliasListEntry, Members: &mAliasListEntry, Type: smithy.ShapeTypeStructure, Ext: &e_AliasList_member})
-var sAliasListEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAliasListEntry, Members: &mAliasListEntry, Type: smithy.ShapeTypeStructure, Ext: &eAliasListEntry})
-var sAliasListEntry_AliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AliasName", ID: &i_AliasNameType, Type: smithy.ShapeTypeString, Ext: &eAliasListEntry_AliasName})
-var sAliasListEntry_AliasArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AliasArn", ID: &i_ArnType, Type: smithy.ShapeTypeString, Ext: &eAliasListEntry_AliasArn})
-var sAliasListEntry_TargetKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetKeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eAliasListEntry_TargetKeyId})
-var sAliasListEntry_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eAliasListEntry_CreationDate})
-var sAliasListEntry_LastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedDate", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eAliasListEntry_LastUpdatedDate})
-var s_AliasNameType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AliasNameType, Type: smithy.ShapeTypeString, Ext: &e_AliasNameType})
-var sAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlreadyExistsException, Members: &mAlreadyExistsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAlreadyExistsException})
-var sAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eAlreadyExistsException_message})
-var s_ArnType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArnType, Type: smithy.ShapeTypeString, Ext: &e_ArnType})
-var s_AttestationDocumentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttestationDocumentType, Type: smithy.ShapeTypeBlob, Ext: &e_AttestationDocumentType})
-var s_AWSAccountIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSAccountIdType, Type: smithy.ShapeTypeString, Ext: &e_AWSAccountIdType})
-var s_BackingKeyIdResponseType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BackingKeyIdResponseType, Type: smithy.ShapeTypeString, Ext: &e_BackingKeyIdResponseType})
-var s_BackingKeyIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &e_BackingKeyIdType})
-var s_BooleanType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &e_BooleanType})
-var s_CiphertextType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &e_CiphertextType})
-var s_CloudHsmClusterIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudHsmClusterIdType, Type: smithy.ShapeTypeString, Ext: &e_CloudHsmClusterIdType})
-var sCloudHsmClusterInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudHsmClusterInUseException, Members: &mCloudHsmClusterInUseException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eCloudHsmClusterInUseException})
-var sCloudHsmClusterInUseException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eCloudHsmClusterInUseException_message})
-var sCloudHsmClusterInvalidConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudHsmClusterInvalidConfigurationException, Members: &mCloudHsmClusterInvalidConfigurationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eCloudHsmClusterInvalidConfigurationException})
-var sCloudHsmClusterInvalidConfigurationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eCloudHsmClusterInvalidConfigurationException_message})
-var sCloudHsmClusterNotActiveException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudHsmClusterNotActiveException, Members: &mCloudHsmClusterNotActiveException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eCloudHsmClusterNotActiveException})
-var sCloudHsmClusterNotActiveException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eCloudHsmClusterNotActiveException_message})
-var sCloudHsmClusterNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudHsmClusterNotFoundException, Members: &mCloudHsmClusterNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eCloudHsmClusterNotFoundException})
-var sCloudHsmClusterNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eCloudHsmClusterNotFoundException_message})
-var sCloudHsmClusterNotRelatedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudHsmClusterNotRelatedException, Members: &mCloudHsmClusterNotRelatedException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eCloudHsmClusterNotRelatedException})
-var sCloudHsmClusterNotRelatedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eCloudHsmClusterNotRelatedException_message})
-var s_CloudTrailEventIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudTrailEventIdType, Type: smithy.ShapeTypeString, Ext: &e_CloudTrailEventIdType})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConnectionErrorCodeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionErrorCodeType, Members: &mConnectionErrorCodeType, Type: smithy.ShapeTypeEnum, Ext: &eConnectionErrorCodeType})
-var sConnectionErrorCodeType_INVALID_CREDENTIALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_CREDENTIALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_INVALID_CREDENTIALS})
-var sConnectionErrorCodeType_CLUSTER_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLUSTER_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_CLUSTER_NOT_FOUND})
-var sConnectionErrorCodeType_NETWORK_ERRORS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NETWORK_ERRORS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_NETWORK_ERRORS})
-var sConnectionErrorCodeType_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_INTERNAL_ERROR})
-var sConnectionErrorCodeType_INSUFFICIENT_CLOUDHSM_HSMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_CLOUDHSM_HSMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_INSUFFICIENT_CLOUDHSM_HSMS})
-var sConnectionErrorCodeType_USER_LOCKED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER_LOCKED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_USER_LOCKED_OUT})
-var sConnectionErrorCodeType_USER_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_USER_NOT_FOUND})
-var sConnectionErrorCodeType_USER_LOGGED_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER_LOGGED_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_USER_LOGGED_IN})
-var sConnectionErrorCodeType_SUBNET_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBNET_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_SUBNET_NOT_FOUND})
-var sConnectionErrorCodeType_INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET})
-var sConnectionErrorCodeType_XKS_PROXY_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XKS_PROXY_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_XKS_PROXY_ACCESS_DENIED})
-var sConnectionErrorCodeType_XKS_PROXY_NOT_REACHABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XKS_PROXY_NOT_REACHABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_XKS_PROXY_NOT_REACHABLE})
-var sConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND})
-var sConnectionErrorCodeType_XKS_PROXY_INVALID_RESPONSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XKS_PROXY_INVALID_RESPONSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_XKS_PROXY_INVALID_RESPONSE})
-var sConnectionErrorCodeType_XKS_PROXY_INVALID_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XKS_PROXY_INVALID_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_XKS_PROXY_INVALID_CONFIGURATION})
-var sConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION})
-var sConnectionErrorCodeType_XKS_PROXY_TIMED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XKS_PROXY_TIMED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_XKS_PROXY_TIMED_OUT})
-var sConnectionErrorCodeType_XKS_PROXY_INVALID_TLS_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XKS_PROXY_INVALID_TLS_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionErrorCodeType_XKS_PROXY_INVALID_TLS_CONFIGURATION})
-var sConnectionStateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionStateType, Members: &mConnectionStateType, Type: smithy.ShapeTypeEnum, Ext: &eConnectionStateType})
-var sConnectionStateType_CONNECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionStateType_CONNECTED})
-var sConnectionStateType_CONNECTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionStateType_CONNECTING})
-var sConnectionStateType_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionStateType_FAILED})
-var sConnectionStateType_DISCONNECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISCONNECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionStateType_DISCONNECTED})
-var sConnectionStateType_DISCONNECTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISCONNECTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionStateType_DISCONNECTING})
-var sCustomerMasterKeySpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomerMasterKeySpec, Members: &mCustomerMasterKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eCustomerMasterKeySpec})
-var sCustomerMasterKeySpec_RSA_2048 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_2048", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_RSA_2048})
-var sCustomerMasterKeySpec_RSA_3072 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_3072", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_RSA_3072})
-var sCustomerMasterKeySpec_RSA_4096 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_4096", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_RSA_4096})
-var sCustomerMasterKeySpec_ECC_NIST_P256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_NIST_P256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_ECC_NIST_P256})
-var sCustomerMasterKeySpec_ECC_NIST_P384 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_NIST_P384", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_ECC_NIST_P384})
-var sCustomerMasterKeySpec_ECC_NIST_P521 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_NIST_P521", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_ECC_NIST_P521})
-var sCustomerMasterKeySpec_ECC_SECG_P256K1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_SECG_P256K1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_ECC_SECG_P256K1})
-var sCustomerMasterKeySpec_SYMMETRIC_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYMMETRIC_DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_SYMMETRIC_DEFAULT})
-var sCustomerMasterKeySpec_HMAC_224 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_224", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_HMAC_224})
-var sCustomerMasterKeySpec_HMAC_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_HMAC_256})
-var sCustomerMasterKeySpec_HMAC_384 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_384", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_HMAC_384})
-var sCustomerMasterKeySpec_HMAC_512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_HMAC_512})
-var sCustomerMasterKeySpec_SM2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SM2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerMasterKeySpec_SM2})
-var sCustomKeyStoreHasCMKsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomKeyStoreHasCMKsException, Members: &mCustomKeyStoreHasCMKsException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eCustomKeyStoreHasCMKsException})
-var sCustomKeyStoreHasCMKsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eCustomKeyStoreHasCMKsException_message})
-var s_CustomKeyStoreIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomKeyStoreIdType, Type: smithy.ShapeTypeString, Ext: &e_CustomKeyStoreIdType})
-var sCustomKeyStoreInvalidStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomKeyStoreInvalidStateException, Members: &mCustomKeyStoreInvalidStateException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eCustomKeyStoreInvalidStateException})
-var sCustomKeyStoreInvalidStateException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eCustomKeyStoreInvalidStateException_message})
-var sCustomKeyStoreNameInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomKeyStoreNameInUseException, Members: &mCustomKeyStoreNameInUseException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eCustomKeyStoreNameInUseException})
-var sCustomKeyStoreNameInUseException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eCustomKeyStoreNameInUseException_message})
-var s_CustomKeyStoreNameType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomKeyStoreNameType, Type: smithy.ShapeTypeString, Ext: &e_CustomKeyStoreNameType})
-var sCustomKeyStoreNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomKeyStoreNotFoundException, Members: &mCustomKeyStoreNotFoundException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eCustomKeyStoreNotFoundException})
-var sCustomKeyStoreNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eCustomKeyStoreNotFoundException_message})
-var s_CustomKeyStoresList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomKeyStoresList, Members: &m_CustomKeyStoresList, Type: smithy.ShapeTypeList, Ext: &e_CustomKeyStoresList})
-var s_CustomKeyStoresList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCustomKeyStoresListEntry, Members: &mCustomKeyStoresListEntry, Type: smithy.ShapeTypeStructure, Ext: &e_CustomKeyStoresList_member})
-var sCustomKeyStoresListEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomKeyStoresListEntry, Members: &mCustomKeyStoresListEntry, Type: smithy.ShapeTypeStructure, Ext: &eCustomKeyStoresListEntry})
-var sCustomKeyStoresListEntry_CustomKeyStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreId", ID: &i_CustomKeyStoreIdType, Type: smithy.ShapeTypeString, Ext: &eCustomKeyStoresListEntry_CustomKeyStoreId})
-var sCustomKeyStoresListEntry_CustomKeyStoreName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreName", ID: &i_CustomKeyStoreNameType, Type: smithy.ShapeTypeString, Ext: &eCustomKeyStoresListEntry_CustomKeyStoreName})
-var sCustomKeyStoresListEntry_CloudHsmClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudHsmClusterId", ID: &i_CloudHsmClusterIdType, Type: smithy.ShapeTypeString, Ext: &eCustomKeyStoresListEntry_CloudHsmClusterId})
-var sCustomKeyStoresListEntry_TrustAnchorCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustAnchorCertificate", ID: &i_TrustAnchorCertificateType, Type: smithy.ShapeTypeString, Ext: &eCustomKeyStoresListEntry_TrustAnchorCertificate})
-var sCustomKeyStoresListEntry_ConnectionState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionState", ID: &iConnectionStateType, Members: &mConnectionStateType, Type: smithy.ShapeTypeEnum, Ext: &eCustomKeyStoresListEntry_ConnectionState})
-var sCustomKeyStoresListEntry_ConnectionErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionErrorCode", ID: &iConnectionErrorCodeType, Members: &mConnectionErrorCodeType, Type: smithy.ShapeTypeEnum, Ext: &eCustomKeyStoresListEntry_ConnectionErrorCode})
-var sCustomKeyStoresListEntry_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eCustomKeyStoresListEntry_CreationDate})
-var sCustomKeyStoresListEntry_CustomKeyStoreType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreType", ID: &iCustomKeyStoreType, Members: &mCustomKeyStoreType, Type: smithy.ShapeTypeEnum, Ext: &eCustomKeyStoresListEntry_CustomKeyStoreType})
-var sCustomKeyStoresListEntry_XksProxyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyConfiguration", ID: &iXksProxyConfigurationType, Members: &mXksProxyConfigurationType, Type: smithy.ShapeTypeStructure, Ext: &eCustomKeyStoresListEntry_XksProxyConfiguration})
-var sCustomKeyStoreType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomKeyStoreType, Members: &mCustomKeyStoreType, Type: smithy.ShapeTypeEnum, Ext: &eCustomKeyStoreType})
-var sCustomKeyStoreType_AWS_CLOUDHSM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_CLOUDHSM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomKeyStoreType_AWS_CLOUDHSM})
-var sCustomKeyStoreType_EXTERNAL_KEY_STORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_KEY_STORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomKeyStoreType_EXTERNAL_KEY_STORE})
-var sDataKeyPairSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataKeyPairSpec, Members: &mDataKeyPairSpec, Type: smithy.ShapeTypeEnum, Ext: &eDataKeyPairSpec})
-var sDataKeyPairSpec_RSA_2048 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_2048", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeyPairSpec_RSA_2048})
-var sDataKeyPairSpec_RSA_3072 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_3072", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeyPairSpec_RSA_3072})
-var sDataKeyPairSpec_RSA_4096 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_4096", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeyPairSpec_RSA_4096})
-var sDataKeyPairSpec_ECC_NIST_P256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_NIST_P256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeyPairSpec_ECC_NIST_P256})
-var sDataKeyPairSpec_ECC_NIST_P384 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_NIST_P384", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeyPairSpec_ECC_NIST_P384})
-var sDataKeyPairSpec_ECC_NIST_P521 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_NIST_P521", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeyPairSpec_ECC_NIST_P521})
-var sDataKeyPairSpec_ECC_SECG_P256K1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_SECG_P256K1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeyPairSpec_ECC_SECG_P256K1})
-var sDataKeyPairSpec_SM2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SM2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeyPairSpec_SM2})
-var sDataKeyPairSpec_ECC_NIST_EDWARDS25519 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_NIST_EDWARDS25519", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeyPairSpec_ECC_NIST_EDWARDS25519})
-var sDataKeyPairSpec_ML_KEM_512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_KEM_512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeyPairSpec_ML_KEM_512})
-var sDataKeyPairSpec_ML_KEM_768 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_KEM_768", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeyPairSpec_ML_KEM_768})
-var sDataKeyPairSpec_ML_KEM_1024 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_KEM_1024", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeyPairSpec_ML_KEM_1024})
-var sDataKeySpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataKeySpec, Members: &mDataKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eDataKeySpec})
-var sDataKeySpec_AES_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AES_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeySpec_AES_256})
-var sDataKeySpec_AES_128 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AES_128", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDataKeySpec_AES_128})
-var s_DateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateType})
-var sDependencyTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDependencyTimeoutException, Members: &mDependencyTimeoutException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eDependencyTimeoutException})
-var sDependencyTimeoutException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eDependencyTimeoutException_message})
-var s_DescriptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescriptionType, Type: smithy.ShapeTypeString, Ext: &e_DescriptionType})
-var sDisabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisabledException, Members: &mDisabledException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eDisabledException})
-var sDisabledException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eDisabledException_message})
-var s_DryRunModifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DryRunModifierList, Members: &m_DryRunModifierList, Type: smithy.ShapeTypeList, Ext: &e_DryRunModifierList})
-var s_DryRunModifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDryRunModifierType, Members: &mDryRunModifierType, Type: smithy.ShapeTypeEnum, Ext: &e_DryRunModifierList_member})
-var sDryRunModifierType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDryRunModifierType, Members: &mDryRunModifierType, Type: smithy.ShapeTypeEnum, Ext: &eDryRunModifierType})
-var sDryRunModifierType_IGNORE_CIPHERTEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IGNORE_CIPHERTEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDryRunModifierType_IGNORE_CIPHERTEXT})
-var sDryRunOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDryRunOperationException, Members: &mDryRunOperationException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eDryRunOperationException})
-var sDryRunOperationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eDryRunOperationException_message})
-var sEncapsulationAlgorithmSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncapsulationAlgorithmSpec, Members: &mEncapsulationAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eEncapsulationAlgorithmSpec})
-var sEncapsulationAlgorithmSpec_ML_KEM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_KEM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncapsulationAlgorithmSpec_ML_KEM})
-var s_EncapsulationAlgorithmSpecList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncapsulationAlgorithmSpecList, Members: &m_EncapsulationAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &e_EncapsulationAlgorithmSpecList})
-var s_EncapsulationAlgorithmSpecList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEncapsulationAlgorithmSpec, Members: &mEncapsulationAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &e_EncapsulationAlgorithmSpecList_member})
-var sEncryptionAlgorithmSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionAlgorithmSpec, Members: &mEncryptionAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionAlgorithmSpec})
-var sEncryptionAlgorithmSpec_SYMMETRIC_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYMMETRIC_DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionAlgorithmSpec_SYMMETRIC_DEFAULT})
-var sEncryptionAlgorithmSpec_RSAES_OAEP_SHA_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSAES_OAEP_SHA_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionAlgorithmSpec_RSAES_OAEP_SHA_1})
-var sEncryptionAlgorithmSpec_RSAES_OAEP_SHA_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSAES_OAEP_SHA_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionAlgorithmSpec_RSAES_OAEP_SHA_256})
-var sEncryptionAlgorithmSpec_SM2PKE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SM2PKE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionAlgorithmSpec_SM2PKE})
-var s_EncryptionAlgorithmSpecList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionAlgorithmSpecList, Members: &m_EncryptionAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &e_EncryptionAlgorithmSpecList})
-var s_EncryptionAlgorithmSpecList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEncryptionAlgorithmSpec, Members: &mEncryptionAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &e_EncryptionAlgorithmSpecList_member})
-var s_EncryptionContextKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContextKey, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextKey})
-var s_EncryptionContextType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContextType, Members: &m_EncryptionContextType, Type: smithy.ShapeTypeMap, Ext: &e_EncryptionContextType})
-var s_EncryptionContextType_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EncryptionContextKey, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextType_key})
-var s_EncryptionContextType_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EncryptionContextValue, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextType_value})
-var s_EncryptionContextValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContextValue, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextValue})
-var s_ErrorMessageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessageType})
-var sExpirationModelType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpirationModelType, Members: &mExpirationModelType, Type: smithy.ShapeTypeEnum, Ext: &eExpirationModelType})
-var sExpirationModelType_KEY_MATERIAL_EXPIRES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_MATERIAL_EXPIRES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExpirationModelType_KEY_MATERIAL_EXPIRES})
-var sExpirationModelType_KEY_MATERIAL_DOES_NOT_EXPIRE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_MATERIAL_DOES_NOT_EXPIRE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExpirationModelType_KEY_MATERIAL_DOES_NOT_EXPIRE})
-var sExpiredImportTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpiredImportTokenException, Members: &mExpiredImportTokenException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eExpiredImportTokenException})
-var sExpiredImportTokenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eExpiredImportTokenException_message})
-var sGrantConstraints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGrantConstraints, Members: &mGrantConstraints, Type: smithy.ShapeTypeStructure, Ext: &eGrantConstraints})
-var sGrantConstraints_EncryptionContextSubset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionContextSubset", ID: &i_EncryptionContextType, Members: &m_EncryptionContextType, Type: smithy.ShapeTypeMap, Ext: &eGrantConstraints_EncryptionContextSubset})
-var sGrantConstraints_EncryptionContextEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionContextEquals", ID: &i_EncryptionContextType, Members: &m_EncryptionContextType, Type: smithy.ShapeTypeMap, Ext: &eGrantConstraints_EncryptionContextEquals})
-var sGrantConstraints_SourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceArn", ID: &i_GrantConstraintSourceArnType, Type: smithy.ShapeTypeString, Ext: &eGrantConstraints_SourceArn})
-var s_GrantConstraintSourceArnType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GrantConstraintSourceArnType, Type: smithy.ShapeTypeString, Ext: &e_GrantConstraintSourceArnType})
-var s_GrantIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GrantIdType, Type: smithy.ShapeTypeString, Ext: &e_GrantIdType})
-var s_GrantList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GrantList, Members: &m_GrantList, Type: smithy.ShapeTypeList, Ext: &e_GrantList})
-var s_GrantList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGrantListEntry, Members: &mGrantListEntry, Type: smithy.ShapeTypeStructure, Ext: &e_GrantList_member})
-var sGrantListEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGrantListEntry, Members: &mGrantListEntry, Type: smithy.ShapeTypeStructure, Ext: &eGrantListEntry})
-var sGrantListEntry_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGrantListEntry_KeyId})
-var sGrantListEntry_GrantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantId", ID: &i_GrantIdType, Type: smithy.ShapeTypeString, Ext: &eGrantListEntry_GrantId})
-var sGrantListEntry_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_GrantNameType, Type: smithy.ShapeTypeString, Ext: &eGrantListEntry_Name})
-var sGrantListEntry_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eGrantListEntry_CreationDate})
-var sGrantListEntry_GranteePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GranteePrincipal", ID: &i_PrincipalIdType, Type: smithy.ShapeTypeString, Ext: &eGrantListEntry_GranteePrincipal})
-var sGrantListEntry_RetiringPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetiringPrincipal", ID: &i_PrincipalIdType, Type: smithy.ShapeTypeString, Ext: &eGrantListEntry_RetiringPrincipal})
-var sGrantListEntry_IssuingAccount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IssuingAccount", ID: &i_PrincipalIdType, Type: smithy.ShapeTypeString, Ext: &eGrantListEntry_IssuingAccount})
-var sGrantListEntry_Operations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operations", ID: &i_GrantOperationList, Members: &m_GrantOperationList, Type: smithy.ShapeTypeList, Ext: &eGrantListEntry_Operations})
-var sGrantListEntry_Constraints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Constraints", ID: &iGrantConstraints, Members: &mGrantConstraints, Type: smithy.ShapeTypeStructure, Ext: &eGrantListEntry_Constraints})
-var sGrantListEntry_GranteeServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GranteeServicePrincipal", ID: &i_ServicePrincipalType, Type: smithy.ShapeTypeString, Ext: &eGrantListEntry_GranteeServicePrincipal})
-var sGrantListEntry_RetiringServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetiringServicePrincipal", ID: &i_ServicePrincipalType, Type: smithy.ShapeTypeString, Ext: &eGrantListEntry_RetiringServicePrincipal})
-var s_GrantNameType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GrantNameType, Type: smithy.ShapeTypeString, Ext: &e_GrantNameType})
-var sGrantOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGrantOperation, Members: &mGrantOperation, Type: smithy.ShapeTypeEnum, Ext: &eGrantOperation})
-var sGrantOperation_Decrypt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Decrypt", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_Decrypt})
-var sGrantOperation_Encrypt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encrypt", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_Encrypt})
-var sGrantOperation_GenerateDataKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerateDataKey", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_GenerateDataKey})
-var sGrantOperation_GenerateDataKeyWithoutPlaintext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerateDataKeyWithoutPlaintext", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_GenerateDataKeyWithoutPlaintext})
-var sGrantOperation_ReEncryptFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReEncryptFrom", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_ReEncryptFrom})
-var sGrantOperation_ReEncryptTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReEncryptTo", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_ReEncryptTo})
-var sGrantOperation_Sign = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sign", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_Sign})
-var sGrantOperation_Verify = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Verify", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_Verify})
-var sGrantOperation_GetPublicKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GetPublicKey", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_GetPublicKey})
-var sGrantOperation_CreateGrant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateGrant", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_CreateGrant})
-var sGrantOperation_RetireGrant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetireGrant", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_RetireGrant})
-var sGrantOperation_DescribeKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DescribeKey", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_DescribeKey})
-var sGrantOperation_GenerateDataKeyPair = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerateDataKeyPair", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_GenerateDataKeyPair})
-var sGrantOperation_GenerateDataKeyPairWithoutPlaintext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerateDataKeyPairWithoutPlaintext", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_GenerateDataKeyPairWithoutPlaintext})
-var sGrantOperation_GenerateMac = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerateMac", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_GenerateMac})
-var sGrantOperation_VerifyMac = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerifyMac", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_VerifyMac})
-var sGrantOperation_DeriveSharedSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeriveSharedSecret", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_DeriveSharedSecret})
-var sGrantOperation_Encapsulate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encapsulate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_Encapsulate})
-var sGrantOperation_Decapsulate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Decapsulate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGrantOperation_Decapsulate})
-var s_GrantOperationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GrantOperationList, Members: &m_GrantOperationList, Type: smithy.ShapeTypeList, Ext: &e_GrantOperationList})
-var s_GrantOperationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGrantOperation, Members: &mGrantOperation, Type: smithy.ShapeTypeEnum, Ext: &e_GrantOperationList_member})
-var s_GrantTokenList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &e_GrantTokenList})
-var s_GrantTokenList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_GrantTokenType, Type: smithy.ShapeTypeString, Ext: &e_GrantTokenList_member})
-var s_GrantTokenType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GrantTokenType, Type: smithy.ShapeTypeString, Ext: &e_GrantTokenType})
-var sImportState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportState, Members: &mImportState, Type: smithy.ShapeTypeEnum, Ext: &eImportState})
-var sImportState_IMPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportState_IMPORTED})
-var sImportState_PENDING_IMPORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_IMPORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportState_PENDING_IMPORT})
-var sImportType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportType, Members: &mImportType, Type: smithy.ShapeTypeEnum, Ext: &eImportType})
-var sImportType_NEW_KEY_MATERIAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEW_KEY_MATERIAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportType_NEW_KEY_MATERIAL})
-var sImportType_EXISTING_KEY_MATERIAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXISTING_KEY_MATERIAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportType_EXISTING_KEY_MATERIAL})
-var sIncludeKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncludeKeyMaterial, Members: &mIncludeKeyMaterial, Type: smithy.ShapeTypeEnum, Ext: &eIncludeKeyMaterial})
-var sIncludeKeyMaterial_ALL_KEY_MATERIAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL_KEY_MATERIAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIncludeKeyMaterial_ALL_KEY_MATERIAL})
-var sIncludeKeyMaterial_ROTATIONS_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROTATIONS_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIncludeKeyMaterial_ROTATIONS_ONLY})
-var sIncorrectKeyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncorrectKeyException, Members: &mIncorrectKeyException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eIncorrectKeyException})
-var sIncorrectKeyException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eIncorrectKeyException_message})
-var sIncorrectKeyMaterialException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncorrectKeyMaterialException, Members: &mIncorrectKeyMaterialException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eIncorrectKeyMaterialException})
-var sIncorrectKeyMaterialException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eIncorrectKeyMaterialException_message})
-var sIncorrectTrustAnchorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncorrectTrustAnchorException, Members: &mIncorrectTrustAnchorException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eIncorrectTrustAnchorException})
-var sIncorrectTrustAnchorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eIncorrectTrustAnchorException_message})
-var sInvalidAliasNameException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidAliasNameException, Members: &mInvalidAliasNameException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eInvalidAliasNameException})
-var sInvalidAliasNameException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eInvalidAliasNameException_message})
-var sInvalidArnException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidArnException, Members: &mInvalidArnException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eInvalidArnException})
-var sInvalidArnException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eInvalidArnException_message})
-var sInvalidCiphertextException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidCiphertextException, Members: &mInvalidCiphertextException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eInvalidCiphertextException})
-var sInvalidCiphertextException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eInvalidCiphertextException_message})
-var sInvalidGrantIdException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidGrantIdException, Members: &mInvalidGrantIdException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eInvalidGrantIdException})
-var sInvalidGrantIdException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eInvalidGrantIdException_message})
-var sInvalidGrantTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidGrantTokenException, Members: &mInvalidGrantTokenException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eInvalidGrantTokenException})
-var sInvalidGrantTokenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eInvalidGrantTokenException_message})
-var sInvalidImportTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidImportTokenException, Members: &mInvalidImportTokenException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eInvalidImportTokenException})
-var sInvalidImportTokenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eInvalidImportTokenException_message})
-var sInvalidKeyUsageException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidKeyUsageException, Members: &mInvalidKeyUsageException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eInvalidKeyUsageException})
-var sInvalidKeyUsageException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eInvalidKeyUsageException_message})
-var sInvalidMarkerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidMarkerException, Members: &mInvalidMarkerException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eInvalidMarkerException})
-var sInvalidMarkerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eInvalidMarkerException_message})
-var sKeyAgreementAlgorithmSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyAgreementAlgorithmSpec, Members: &mKeyAgreementAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eKeyAgreementAlgorithmSpec})
-var sKeyAgreementAlgorithmSpec_ECDH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECDH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyAgreementAlgorithmSpec_ECDH})
-var s_KeyAgreementAlgorithmSpecList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyAgreementAlgorithmSpecList, Members: &m_KeyAgreementAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &e_KeyAgreementAlgorithmSpecList})
-var s_KeyAgreementAlgorithmSpecList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iKeyAgreementAlgorithmSpec, Members: &mKeyAgreementAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &e_KeyAgreementAlgorithmSpecList_member})
-var sKeyEncryptionMechanism = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyEncryptionMechanism, Members: &mKeyEncryptionMechanism, Type: smithy.ShapeTypeEnum, Ext: &eKeyEncryptionMechanism})
-var sKeyEncryptionMechanism_RSAES_OAEP_SHA_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSAES_OAEP_SHA_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyEncryptionMechanism_RSAES_OAEP_SHA_256})
-var s_KeyIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &e_KeyIdType})
-var sKeyLastUsageData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyLastUsageData, Members: &mKeyLastUsageData, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageData})
-var sKeyLastUsageData_Operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operation", ID: &iKeyLastUsageTrackingOperation, Members: &mKeyLastUsageTrackingOperation, Type: smithy.ShapeTypeEnum, Ext: &eKeyLastUsageData_Operation})
-var sKeyLastUsageData_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timestamp", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eKeyLastUsageData_Timestamp})
-var sKeyLastUsageData_CloudTrailEventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudTrailEventId", ID: &i_CloudTrailEventIdType, Type: smithy.ShapeTypeString, Ext: &eKeyLastUsageData_CloudTrailEventId})
-var sKeyLastUsageData_KmsRequestId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsRequestId", ID: &i_KmsRequestIdType, Type: smithy.ShapeTypeString, Ext: &eKeyLastUsageData_KmsRequestId})
-var sKeyLastUsageTrackingOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyLastUsageTrackingOperation, Members: &mKeyLastUsageTrackingOperation, Type: smithy.ShapeTypeEnum, Ext: &eKeyLastUsageTrackingOperation})
-var sKeyLastUsageTrackingOperation_Decrypt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Decrypt", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_Decrypt})
-var sKeyLastUsageTrackingOperation_DeriveSharedSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeriveSharedSecret", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_DeriveSharedSecret})
-var sKeyLastUsageTrackingOperation_Encrypt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encrypt", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_Encrypt})
-var sKeyLastUsageTrackingOperation_GenerateDataKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerateDataKey", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_GenerateDataKey})
-var sKeyLastUsageTrackingOperation_GenerateDataKeyPair = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerateDataKeyPair", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_GenerateDataKeyPair})
-var sKeyLastUsageTrackingOperation_GenerateDataKeyPairWithoutPlaintext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerateDataKeyPairWithoutPlaintext", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_GenerateDataKeyPairWithoutPlaintext})
-var sKeyLastUsageTrackingOperation_GenerateDataKeyWithoutPlaintext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerateDataKeyWithoutPlaintext", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_GenerateDataKeyWithoutPlaintext})
-var sKeyLastUsageTrackingOperation_GenerateMac = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerateMac", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_GenerateMac})
-var sKeyLastUsageTrackingOperation_ReEncrypt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReEncrypt", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_ReEncrypt})
-var sKeyLastUsageTrackingOperation_Sign = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sign", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_Sign})
-var sKeyLastUsageTrackingOperation_Verify = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Verify", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_Verify})
-var sKeyLastUsageTrackingOperation_VerifyMac = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerifyMac", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_VerifyMac})
-var sKeyLastUsageTrackingOperation_Encapsulate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encapsulate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_Encapsulate})
-var sKeyLastUsageTrackingOperation_Decapsulate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Decapsulate", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyLastUsageTrackingOperation_Decapsulate})
-var s_KeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyList, Members: &m_KeyList, Type: smithy.ShapeTypeList, Ext: &e_KeyList})
-var s_KeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iKeyListEntry, Members: &mKeyListEntry, Type: smithy.ShapeTypeStructure, Ext: &e_KeyList_member})
-var sKeyListEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyListEntry, Members: &mKeyListEntry, Type: smithy.ShapeTypeStructure, Ext: &eKeyListEntry})
-var sKeyListEntry_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eKeyListEntry_KeyId})
-var sKeyListEntry_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_ArnType, Type: smithy.ShapeTypeString, Ext: &eKeyListEntry_KeyArn})
-var sKeyManagerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyManagerType, Members: &mKeyManagerType, Type: smithy.ShapeTypeEnum, Ext: &eKeyManagerType})
-var sKeyManagerType_AWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyManagerType_AWS})
-var sKeyManagerType_CUSTOMER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyManagerType_CUSTOMER})
-var s_KeyMaterialDescriptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyMaterialDescriptionType, Type: smithy.ShapeTypeString, Ext: &e_KeyMaterialDescriptionType})
-var sKeyMaterialState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyMaterialState, Members: &mKeyMaterialState, Type: smithy.ShapeTypeEnum, Ext: &eKeyMaterialState})
-var sKeyMaterialState_NON_CURRENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_CURRENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyMaterialState_NON_CURRENT})
-var sKeyMaterialState_CURRENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CURRENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyMaterialState_CURRENT})
-var sKeyMaterialState_PENDING_ROTATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_ROTATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyMaterialState_PENDING_ROTATION})
-var sKeyMaterialState_PENDING_MULTI_REGION_IMPORT_AND_ROTATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_MULTI_REGION_IMPORT_AND_ROTATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyMaterialState_PENDING_MULTI_REGION_IMPORT_AND_ROTATION})
-var sKeyMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyMetadata, Members: &mKeyMetadata, Type: smithy.ShapeTypeStructure, Ext: &eKeyMetadata})
-var sKeyMetadata_AWSAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWSAccountId", ID: &i_AWSAccountIdType, Type: smithy.ShapeTypeString, Ext: &eKeyMetadata_AWSAccountId})
-var sKeyMetadata_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eKeyMetadata_KeyId})
-var sKeyMetadata_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ArnType, Type: smithy.ShapeTypeString, Ext: &eKeyMetadata_Arn})
-var sKeyMetadata_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eKeyMetadata_CreationDate})
-var sKeyMetadata_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eKeyMetadata_Enabled})
-var sKeyMetadata_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionType, Type: smithy.ShapeTypeString, Ext: &eKeyMetadata_Description})
-var sKeyMetadata_KeyUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyUsage", ID: &iKeyUsageType, Members: &mKeyUsageType, Type: smithy.ShapeTypeEnum, Ext: &eKeyMetadata_KeyUsage})
-var sKeyMetadata_KeyState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyState", ID: &iKeyState, Members: &mKeyState, Type: smithy.ShapeTypeEnum, Ext: &eKeyMetadata_KeyState})
-var sKeyMetadata_DeletionDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletionDate", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eKeyMetadata_DeletionDate})
-var sKeyMetadata_ValidTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidTo", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eKeyMetadata_ValidTo})
-var sKeyMetadata_Origin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Origin", ID: &iOriginType, Members: &mOriginType, Type: smithy.ShapeTypeEnum, Ext: &eKeyMetadata_Origin})
-var sKeyMetadata_CustomKeyStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreId", ID: &i_CustomKeyStoreIdType, Type: smithy.ShapeTypeString, Ext: &eKeyMetadata_CustomKeyStoreId})
-var sKeyMetadata_CloudHsmClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudHsmClusterId", ID: &i_CloudHsmClusterIdType, Type: smithy.ShapeTypeString, Ext: &eKeyMetadata_CloudHsmClusterId})
-var sKeyMetadata_ExpirationModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationModel", ID: &iExpirationModelType, Members: &mExpirationModelType, Type: smithy.ShapeTypeEnum, Ext: &eKeyMetadata_ExpirationModel})
-var sKeyMetadata_KeyManager = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyManager", ID: &iKeyManagerType, Members: &mKeyManagerType, Type: smithy.ShapeTypeEnum, Ext: &eKeyMetadata_KeyManager})
-var sKeyMetadata_CustomerMasterKeySpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerMasterKeySpec", ID: &iCustomerMasterKeySpec, Members: &mCustomerMasterKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eKeyMetadata_CustomerMasterKeySpec})
-var sKeyMetadata_KeySpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeySpec", ID: &iKeySpec, Members: &mKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eKeyMetadata_KeySpec})
-var sKeyMetadata_EncryptionAlgorithms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionAlgorithms", ID: &i_EncryptionAlgorithmSpecList, Members: &m_EncryptionAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &eKeyMetadata_EncryptionAlgorithms})
-var sKeyMetadata_SigningAlgorithms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SigningAlgorithms", ID: &i_SigningAlgorithmSpecList, Members: &m_SigningAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &eKeyMetadata_SigningAlgorithms})
-var sKeyMetadata_KeyAgreementAlgorithms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAgreementAlgorithms", ID: &i_KeyAgreementAlgorithmSpecList, Members: &m_KeyAgreementAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &eKeyMetadata_KeyAgreementAlgorithms})
-var sKeyMetadata_EncapsulationAlgorithms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncapsulationAlgorithms", ID: &i_EncapsulationAlgorithmSpecList, Members: &m_EncapsulationAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &eKeyMetadata_EncapsulationAlgorithms})
-var sKeyMetadata_MultiRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiRegion", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eKeyMetadata_MultiRegion})
-var sKeyMetadata_MultiRegionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiRegionConfiguration", ID: &iMultiRegionConfiguration, Members: &mMultiRegionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eKeyMetadata_MultiRegionConfiguration})
-var sKeyMetadata_PendingDeletionWindowInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingDeletionWindowInDays", ID: &i_PendingWindowInDaysType, Type: smithy.ShapeTypeInteger, Ext: &eKeyMetadata_PendingDeletionWindowInDays})
-var sKeyMetadata_MacAlgorithms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MacAlgorithms", ID: &i_MacAlgorithmSpecList, Members: &m_MacAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &eKeyMetadata_MacAlgorithms})
-var sKeyMetadata_XksKeyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksKeyConfiguration", ID: &iXksKeyConfigurationType, Members: &mXksKeyConfigurationType, Type: smithy.ShapeTypeStructure, Ext: &eKeyMetadata_XksKeyConfiguration})
-var sKeyMetadata_CurrentKeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentKeyMaterialId", ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &eKeyMetadata_CurrentKeyMaterialId})
-var sKeySpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeySpec, Members: &mKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eKeySpec})
-var sKeySpec_RSA_2048 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_2048", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_RSA_2048})
-var sKeySpec_RSA_3072 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_3072", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_RSA_3072})
-var sKeySpec_RSA_4096 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_4096", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_RSA_4096})
-var sKeySpec_ECC_NIST_P256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_NIST_P256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_ECC_NIST_P256})
-var sKeySpec_ECC_NIST_P384 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_NIST_P384", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_ECC_NIST_P384})
-var sKeySpec_ECC_NIST_P521 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_NIST_P521", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_ECC_NIST_P521})
-var sKeySpec_ECC_SECG_P256K1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_SECG_P256K1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_ECC_SECG_P256K1})
-var sKeySpec_SYMMETRIC_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYMMETRIC_DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_SYMMETRIC_DEFAULT})
-var sKeySpec_HMAC_224 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_224", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_HMAC_224})
-var sKeySpec_HMAC_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_HMAC_256})
-var sKeySpec_HMAC_384 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_384", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_HMAC_384})
-var sKeySpec_HMAC_512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_HMAC_512})
-var sKeySpec_SM2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SM2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_SM2})
-var sKeySpec_ML_DSA_44 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_DSA_44", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_ML_DSA_44})
-var sKeySpec_ML_DSA_65 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_DSA_65", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_ML_DSA_65})
-var sKeySpec_ML_DSA_87 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_DSA_87", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_ML_DSA_87})
-var sKeySpec_ECC_NIST_EDWARDS25519 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECC_NIST_EDWARDS25519", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_ECC_NIST_EDWARDS25519})
-var sKeySpec_ML_KEM_512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_KEM_512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_ML_KEM_512})
-var sKeySpec_ML_KEM_768 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_KEM_768", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_ML_KEM_768})
-var sKeySpec_ML_KEM_1024 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_KEM_1024", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeySpec_ML_KEM_1024})
-var sKeyState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyState, Members: &mKeyState, Type: smithy.ShapeTypeEnum, Ext: &eKeyState})
-var sKeyState_Creating = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Creating", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyState_Creating})
-var sKeyState_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyState_Enabled})
-var sKeyState_Disabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disabled", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyState_Disabled})
-var sKeyState_PendingDeletion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingDeletion", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyState_PendingDeletion})
-var sKeyState_PendingImport = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingImport", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyState_PendingImport})
-var sKeyState_PendingReplicaDeletion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingReplicaDeletion", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyState_PendingReplicaDeletion})
-var sKeyState_Unavailable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unavailable", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyState_Unavailable})
-var sKeyState_Updating = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Updating", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyState_Updating})
-var s_KeyStorePasswordType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyStorePasswordType, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &e_KeyStorePasswordType})
-var sKeyUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyUnavailableException, Members: &mKeyUnavailableException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eKeyUnavailableException})
-var sKeyUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eKeyUnavailableException_message})
-var sKeyUsageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyUsageType, Members: &mKeyUsageType, Type: smithy.ShapeTypeEnum, Ext: &eKeyUsageType})
-var sKeyUsageType_SIGN_VERIFY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIGN_VERIFY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageType_SIGN_VERIFY})
-var sKeyUsageType_ENCRYPT_DECRYPT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENCRYPT_DECRYPT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageType_ENCRYPT_DECRYPT})
-var sKeyUsageType_GENERATE_VERIFY_MAC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERATE_VERIFY_MAC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageType_GENERATE_VERIFY_MAC})
-var sKeyUsageType_KEY_AGREEMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_AGREEMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageType_KEY_AGREEMENT})
-var sKeyUsageType_ENCAPSULATE_DECAPSULATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENCAPSULATE_DECAPSULATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyUsageType_ENCAPSULATE_DECAPSULATE})
-var sKMSInternalException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSInternalException, Members: &mKMSInternalException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eKMSInternalException})
-var sKMSInternalException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eKMSInternalException_message})
-var sKMSInvalidMacException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSInvalidMacException, Members: &mKMSInvalidMacException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eKMSInvalidMacException})
-var sKMSInvalidMacException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eKMSInvalidMacException_message})
-var sKMSInvalidSignatureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSInvalidSignatureException, Members: &mKMSInvalidSignatureException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eKMSInvalidSignatureException})
-var sKMSInvalidSignatureException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eKMSInvalidSignatureException_message})
-var sKMSInvalidStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKMSInvalidStateException, Members: &mKMSInvalidStateException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eKMSInvalidStateException})
-var sKMSInvalidStateException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eKMSInvalidStateException_message})
-var s_KmsRequestIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsRequestIdType, Type: smithy.ShapeTypeString, Ext: &e_KmsRequestIdType})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_LimitType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LimitType, Type: smithy.ShapeTypeInteger, Ext: &e_LimitType})
-var sMacAlgorithmSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMacAlgorithmSpec, Members: &mMacAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eMacAlgorithmSpec})
-var sMacAlgorithmSpec_HMAC_SHA_224 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_SHA_224", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithmSpec_HMAC_SHA_224})
-var sMacAlgorithmSpec_HMAC_SHA_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_SHA_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithmSpec_HMAC_SHA_256})
-var sMacAlgorithmSpec_HMAC_SHA_384 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_SHA_384", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithmSpec_HMAC_SHA_384})
-var sMacAlgorithmSpec_HMAC_SHA_512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_SHA_512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithmSpec_HMAC_SHA_512})
-var s_MacAlgorithmSpecList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MacAlgorithmSpecList, Members: &m_MacAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &e_MacAlgorithmSpecList})
-var s_MacAlgorithmSpecList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMacAlgorithmSpec, Members: &mMacAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &e_MacAlgorithmSpecList_member})
-var sMalformedPolicyDocumentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMalformedPolicyDocumentException, Members: &mMalformedPolicyDocumentException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eMalformedPolicyDocumentException})
-var sMalformedPolicyDocumentException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eMalformedPolicyDocumentException_message})
-var s_MarkerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &e_MarkerType})
-var sMessageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageType, Members: &mMessageType, Type: smithy.ShapeTypeEnum, Ext: &eMessageType})
-var sMessageType_RAW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RAW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMessageType_RAW})
-var sMessageType_DIGEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DIGEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMessageType_DIGEST})
-var sMessageType_EXTERNAL_MU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_MU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMessageType_EXTERNAL_MU})
-var sMultiRegionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMultiRegionConfiguration, Members: &mMultiRegionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMultiRegionConfiguration})
-var sMultiRegionConfiguration_MultiRegionKeyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiRegionKeyType", ID: &iMultiRegionKeyType, Members: &mMultiRegionKeyType, Type: smithy.ShapeTypeEnum, Ext: &eMultiRegionConfiguration_MultiRegionKeyType})
-var sMultiRegionConfiguration_PrimaryKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryKey", ID: &iMultiRegionKey, Members: &mMultiRegionKey, Type: smithy.ShapeTypeStructure, Ext: &eMultiRegionConfiguration_PrimaryKey})
-var sMultiRegionConfiguration_ReplicaKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicaKeys", ID: &i_MultiRegionKeyList, Members: &m_MultiRegionKeyList, Type: smithy.ShapeTypeList, Ext: &eMultiRegionConfiguration_ReplicaKeys})
-var sMultiRegionKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMultiRegionKey, Members: &mMultiRegionKey, Type: smithy.ShapeTypeStructure, Ext: &eMultiRegionKey})
-var sMultiRegionKey_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ArnType, Type: smithy.ShapeTypeString, Ext: &eMultiRegionKey_Arn})
-var sMultiRegionKey_Region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Region", ID: &i_RegionType, Type: smithy.ShapeTypeString, Ext: &eMultiRegionKey_Region})
-var s_MultiRegionKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MultiRegionKeyList, Members: &m_MultiRegionKeyList, Type: smithy.ShapeTypeList, Ext: &e_MultiRegionKeyList})
-var s_MultiRegionKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMultiRegionKey, Members: &mMultiRegionKey, Type: smithy.ShapeTypeStructure, Ext: &e_MultiRegionKeyList_member})
-var sMultiRegionKeyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMultiRegionKeyType, Members: &mMultiRegionKeyType, Type: smithy.ShapeTypeEnum, Ext: &eMultiRegionKeyType})
-var sMultiRegionKeyType_PRIMARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIMARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultiRegionKeyType_PRIMARY})
-var sMultiRegionKeyType_REPLICA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLICA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMultiRegionKeyType_REPLICA})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_message})
-var s_NullableBooleanType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &e_NullableBooleanType})
-var s_NumberOfBytesType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberOfBytesType, Type: smithy.ShapeTypeInteger, Ext: &e_NumberOfBytesType})
-var sOriginType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOriginType, Members: &mOriginType, Type: smithy.ShapeTypeEnum, Ext: &eOriginType})
-var sOriginType_AWS_KMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_KMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOriginType_AWS_KMS})
-var sOriginType_EXTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOriginType_EXTERNAL})
-var sOriginType_AWS_CLOUDHSM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_CLOUDHSM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOriginType_AWS_CLOUDHSM})
-var sOriginType_EXTERNAL_KEY_STORE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTERNAL_KEY_STORE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOriginType_EXTERNAL_KEY_STORE})
-var s_PendingWindowInDaysType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PendingWindowInDaysType, Type: smithy.ShapeTypeInteger, Ext: &e_PendingWindowInDaysType})
-var s_PlaintextType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlaintextType, Traits: &t27, Type: smithy.ShapeTypeBlob, Ext: &e_PlaintextType})
-var s_PolicyNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyNameList, Members: &m_PolicyNameList, Type: smithy.ShapeTypeList, Ext: &e_PolicyNameList})
-var s_PolicyNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PolicyNameType, Type: smithy.ShapeTypeString, Ext: &e_PolicyNameList_member})
-var s_PolicyNameType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyNameType, Type: smithy.ShapeTypeString, Ext: &e_PolicyNameType})
-var s_PolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyType, Type: smithy.ShapeTypeString, Ext: &e_PolicyType})
-var s_PrincipalIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrincipalIdType, Type: smithy.ShapeTypeString, Ext: &e_PrincipalIdType})
-var s_PublicKeyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PublicKeyType, Type: smithy.ShapeTypeBlob, Ext: &e_PublicKeyType})
-var sRecipientInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecipientInfo, Members: &mRecipientInfo, Type: smithy.ShapeTypeStructure, Ext: &eRecipientInfo})
-var sRecipientInfo_KeyEncryptionAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyEncryptionAlgorithm", ID: &iKeyEncryptionMechanism, Members: &mKeyEncryptionMechanism, Type: smithy.ShapeTypeEnum, Ext: &eRecipientInfo_KeyEncryptionAlgorithm})
-var sRecipientInfo_AttestationDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttestationDocument", ID: &i_AttestationDocumentType, Type: smithy.ShapeTypeBlob, Ext: &eRecipientInfo_AttestationDocument})
-var s_RegionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionType, Type: smithy.ShapeTypeString, Ext: &e_RegionType})
-var s_ResourceOwnersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceOwnersList, Members: &m_ResourceOwnersList, Type: smithy.ShapeTypeList, Ext: &e_ResourceOwnersList})
-var s_ResourceOwnersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceOwnerType, Members: &mResourceOwnerType, Type: smithy.ShapeTypeEnum, Ext: &e_ResourceOwnersList_member})
-var sResourceOwnerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceOwnerType, Members: &mResourceOwnerType, Type: smithy.ShapeTypeEnum, Ext: &eResourceOwnerType})
-var sResourceOwnerType_SELF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SELF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceOwnerType_SELF})
-var sResourceOwnerType_OTHER_ACCOUNTS_VIA_RAM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER_ACCOUNTS_VIA_RAM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceOwnerType_OTHER_ACCOUNTS_VIA_RAM})
-var s_RotationPeriodInDaysType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RotationPeriodInDaysType, Type: smithy.ShapeTypeInteger, Ext: &e_RotationPeriodInDaysType})
-var s_RotationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RotationsList, Members: &m_RotationsList, Type: smithy.ShapeTypeList, Ext: &e_RotationsList})
-var s_RotationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRotationsListEntry, Members: &mRotationsListEntry, Type: smithy.ShapeTypeStructure, Ext: &e_RotationsList_member})
-var sRotationsListEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRotationsListEntry, Members: &mRotationsListEntry, Type: smithy.ShapeTypeStructure, Ext: &eRotationsListEntry})
-var sRotationsListEntry_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eRotationsListEntry_KeyId})
-var sRotationsListEntry_KeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialId", ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &eRotationsListEntry_KeyMaterialId})
-var sRotationsListEntry_KeyMaterialDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialDescription", ID: &i_KeyMaterialDescriptionType, Type: smithy.ShapeTypeString, Ext: &eRotationsListEntry_KeyMaterialDescription})
-var sRotationsListEntry_ImportState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportState", ID: &iImportState, Members: &mImportState, Type: smithy.ShapeTypeEnum, Ext: &eRotationsListEntry_ImportState})
-var sRotationsListEntry_KeyMaterialState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialState", ID: &iKeyMaterialState, Members: &mKeyMaterialState, Type: smithy.ShapeTypeEnum, Ext: &eRotationsListEntry_KeyMaterialState})
-var sRotationsListEntry_ExpirationModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationModel", ID: &iExpirationModelType, Members: &mExpirationModelType, Type: smithy.ShapeTypeEnum, Ext: &eRotationsListEntry_ExpirationModel})
-var sRotationsListEntry_ValidTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidTo", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eRotationsListEntry_ValidTo})
-var sRotationsListEntry_RotationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationDate", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eRotationsListEntry_RotationDate})
-var sRotationsListEntry_RotationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationType", ID: &iRotationType, Members: &mRotationType, Type: smithy.ShapeTypeEnum, Ext: &eRotationsListEntry_RotationType})
-var sRotationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRotationType, Members: &mRotationType, Type: smithy.ShapeTypeEnum, Ext: &eRotationType})
-var sRotationType_AUTOMATIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOMATIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRotationType_AUTOMATIC})
-var sRotationType_ON_DEMAND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON_DEMAND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRotationType_ON_DEMAND})
-var s_ServicePrincipalType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServicePrincipalType, Type: smithy.ShapeTypeString, Ext: &e_ServicePrincipalType})
-var sSigningAlgorithmSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSigningAlgorithmSpec, Members: &mSigningAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eSigningAlgorithmSpec})
-var sSigningAlgorithmSpec_RSASSA_PSS_SHA_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSASSA_PSS_SHA_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_RSASSA_PSS_SHA_256})
-var sSigningAlgorithmSpec_RSASSA_PSS_SHA_384 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSASSA_PSS_SHA_384", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_RSASSA_PSS_SHA_384})
-var sSigningAlgorithmSpec_RSASSA_PSS_SHA_512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSASSA_PSS_SHA_512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_RSASSA_PSS_SHA_512})
-var sSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSASSA_PKCS1_V1_5_SHA_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_256})
-var sSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_384 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSASSA_PKCS1_V1_5_SHA_384", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_384})
-var sSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSASSA_PKCS1_V1_5_SHA_512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_512})
-var sSigningAlgorithmSpec_ECDSA_SHA_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECDSA_SHA_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_ECDSA_SHA_256})
-var sSigningAlgorithmSpec_ECDSA_SHA_384 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECDSA_SHA_384", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_ECDSA_SHA_384})
-var sSigningAlgorithmSpec_ECDSA_SHA_512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECDSA_SHA_512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_ECDSA_SHA_512})
-var sSigningAlgorithmSpec_SM2DSA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SM2DSA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_SM2DSA})
-var sSigningAlgorithmSpec_ML_DSA_SHAKE_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_DSA_SHAKE_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_ML_DSA_SHAKE_256})
-var sSigningAlgorithmSpec_ED25519_SHA_512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ED25519_SHA_512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_ED25519_SHA_512})
-var sSigningAlgorithmSpec_ED25519_PH_SHA_512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ED25519_PH_SHA_512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSigningAlgorithmSpec_ED25519_PH_SHA_512})
-var s_SigningAlgorithmSpecList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SigningAlgorithmSpecList, Members: &m_SigningAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &e_SigningAlgorithmSpecList})
-var s_SigningAlgorithmSpecList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSigningAlgorithmSpec, Members: &mSigningAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &e_SigningAlgorithmSpecList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKey", ID: &i_TagKeyType, Type: smithy.ShapeTypeString, Ext: &eTag_TagKey})
-var sTag_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagValue", ID: &i_TagValueType, Type: smithy.ShapeTypeString, Ext: &eTag_TagValue})
-var sTagException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagException, Members: &mTagException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eTagException})
-var sTagException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eTagException_message})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKeyType, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagKeyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyType, Type: smithy.ShapeTypeString, Ext: &e_TagKeyType})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValueType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValueType, Type: smithy.ShapeTypeString, Ext: &e_TagValueType})
-var s_TrustAnchorCertificateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustAnchorCertificateType, Type: smithy.ShapeTypeString, Ext: &e_TrustAnchorCertificateType})
-var sUnsupportedOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedOperationException, Members: &mUnsupportedOperationException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedOperationException})
-var sUnsupportedOperationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eUnsupportedOperationException_message})
-var sWrappingKeySpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWrappingKeySpec, Members: &mWrappingKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eWrappingKeySpec})
-var sWrappingKeySpec_RSA_2048 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_2048", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWrappingKeySpec_RSA_2048})
-var sWrappingKeySpec_RSA_3072 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_3072", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWrappingKeySpec_RSA_3072})
-var sWrappingKeySpec_RSA_4096 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RSA_4096", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWrappingKeySpec_RSA_4096})
-var sWrappingKeySpec_SM2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SM2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWrappingKeySpec_SM2})
-var sXksKeyAlreadyInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksKeyAlreadyInUseException, Members: &mXksKeyAlreadyInUseException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eXksKeyAlreadyInUseException})
-var sXksKeyAlreadyInUseException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eXksKeyAlreadyInUseException_message})
-var sXksKeyConfigurationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksKeyConfigurationType, Members: &mXksKeyConfigurationType, Type: smithy.ShapeTypeStructure, Ext: &eXksKeyConfigurationType})
-var sXksKeyConfigurationType_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_XksKeyIdType, Type: smithy.ShapeTypeString, Ext: &eXksKeyConfigurationType_Id})
-var s_XksKeyIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XksKeyIdType, Type: smithy.ShapeTypeString, Ext: &e_XksKeyIdType})
-var sXksKeyInvalidConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksKeyInvalidConfigurationException, Members: &mXksKeyInvalidConfigurationException, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eXksKeyInvalidConfigurationException})
-var sXksKeyInvalidConfigurationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eXksKeyInvalidConfigurationException_message})
-var sXksKeyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksKeyNotFoundException, Members: &mXksKeyNotFoundException, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eXksKeyNotFoundException})
-var sXksKeyNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eXksKeyNotFoundException_message})
-var s_XksProxyAuthenticationAccessKeyIdType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XksProxyAuthenticationAccessKeyIdType, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &e_XksProxyAuthenticationAccessKeyIdType})
-var sXksProxyAuthenticationCredentialType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksProxyAuthenticationCredentialType, Members: &mXksProxyAuthenticationCredentialType, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyAuthenticationCredentialType})
-var sXksProxyAuthenticationCredentialType_AccessKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessKeyId", ID: &i_XksProxyAuthenticationAccessKeyIdType, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eXksProxyAuthenticationCredentialType_AccessKeyId})
-var sXksProxyAuthenticationCredentialType_RawSecretAccessKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RawSecretAccessKey", ID: &i_XksProxyAuthenticationRawSecretAccessKeyType, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eXksProxyAuthenticationCredentialType_RawSecretAccessKey})
-var s_XksProxyAuthenticationRawSecretAccessKeyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XksProxyAuthenticationRawSecretAccessKeyType, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &e_XksProxyAuthenticationRawSecretAccessKeyType})
-var sXksProxyConfigurationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksProxyConfigurationType, Members: &mXksProxyConfigurationType, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyConfigurationType})
-var sXksProxyConfigurationType_Connectivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Connectivity", ID: &iXksProxyConnectivityType, Members: &mXksProxyConnectivityType, Type: smithy.ShapeTypeEnum, Ext: &eXksProxyConfigurationType_Connectivity})
-var sXksProxyConfigurationType_AccessKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessKeyId", ID: &i_XksProxyAuthenticationAccessKeyIdType, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eXksProxyConfigurationType_AccessKeyId})
-var sXksProxyConfigurationType_UriEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriEndpoint", ID: &i_XksProxyUriEndpointType, Type: smithy.ShapeTypeString, Ext: &eXksProxyConfigurationType_UriEndpoint})
-var sXksProxyConfigurationType_UriPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriPath", ID: &i_XksProxyUriPathType, Type: smithy.ShapeTypeString, Ext: &eXksProxyConfigurationType_UriPath})
-var sXksProxyConfigurationType_VpcEndpointServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcEndpointServiceName", ID: &i_XksProxyVpcEndpointServiceNameType, Type: smithy.ShapeTypeString, Ext: &eXksProxyConfigurationType_VpcEndpointServiceName})
-var sXksProxyConfigurationType_VpcEndpointServiceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcEndpointServiceOwner", ID: &i_AccountIdType, Type: smithy.ShapeTypeString, Ext: &eXksProxyConfigurationType_VpcEndpointServiceOwner})
-var sXksProxyConnectivityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksProxyConnectivityType, Members: &mXksProxyConnectivityType, Type: smithy.ShapeTypeEnum, Ext: &eXksProxyConnectivityType})
-var sXksProxyConnectivityType_PUBLIC_ENDPOINT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC_ENDPOINT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyConnectivityType_PUBLIC_ENDPOINT})
-var sXksProxyConnectivityType_VPC_ENDPOINT_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC_ENDPOINT_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyConnectivityType_VPC_ENDPOINT_SERVICE})
-var sXksProxyIncorrectAuthenticationCredentialException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksProxyIncorrectAuthenticationCredentialException, Members: &mXksProxyIncorrectAuthenticationCredentialException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyIncorrectAuthenticationCredentialException})
-var sXksProxyIncorrectAuthenticationCredentialException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eXksProxyIncorrectAuthenticationCredentialException_message})
-var sXksProxyInvalidConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksProxyInvalidConfigurationException, Members: &mXksProxyInvalidConfigurationException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyInvalidConfigurationException})
-var sXksProxyInvalidConfigurationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eXksProxyInvalidConfigurationException_message})
-var sXksProxyInvalidResponseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksProxyInvalidResponseException, Members: &mXksProxyInvalidResponseException, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyInvalidResponseException})
-var sXksProxyInvalidResponseException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eXksProxyInvalidResponseException_message})
-var sXksProxyUriEndpointInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksProxyUriEndpointInUseException, Members: &mXksProxyUriEndpointInUseException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyUriEndpointInUseException})
-var sXksProxyUriEndpointInUseException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eXksProxyUriEndpointInUseException_message})
-var s_XksProxyUriEndpointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XksProxyUriEndpointType, Type: smithy.ShapeTypeString, Ext: &e_XksProxyUriEndpointType})
-var sXksProxyUriInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksProxyUriInUseException, Members: &mXksProxyUriInUseException, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyUriInUseException})
-var sXksProxyUriInUseException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eXksProxyUriInUseException_message})
-var s_XksProxyUriPathType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XksProxyUriPathType, Type: smithy.ShapeTypeString, Ext: &e_XksProxyUriPathType})
-var sXksProxyUriUnreachableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksProxyUriUnreachableException, Members: &mXksProxyUriUnreachableException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyUriUnreachableException})
-var sXksProxyUriUnreachableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eXksProxyUriUnreachableException_message})
-var sXksProxyVpcEndpointServiceInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksProxyVpcEndpointServiceInUseException, Members: &mXksProxyVpcEndpointServiceInUseException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyVpcEndpointServiceInUseException})
-var sXksProxyVpcEndpointServiceInUseException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eXksProxyVpcEndpointServiceInUseException_message})
-var sXksProxyVpcEndpointServiceInvalidConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksProxyVpcEndpointServiceInvalidConfigurationException, Members: &mXksProxyVpcEndpointServiceInvalidConfigurationException, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyVpcEndpointServiceInvalidConfigurationException})
-var sXksProxyVpcEndpointServiceInvalidConfigurationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eXksProxyVpcEndpointServiceInvalidConfigurationException_message})
-var s_XksProxyVpcEndpointServiceNameType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_XksProxyVpcEndpointServiceNameType, Type: smithy.ShapeTypeString, Ext: &e_XksProxyVpcEndpointServiceNameType})
-var sXksProxyVpcEndpointServiceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iXksProxyVpcEndpointServiceNotFoundException, Members: &mXksProxyVpcEndpointServiceNotFoundException, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eXksProxyVpcEndpointServiceNotFoundException})
-var sXksProxyVpcEndpointServiceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessageType, Type: smithy.ShapeTypeString, Ext: &eXksProxyVpcEndpointServiceNotFoundException_message})
-var sCancelKeyDeletionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelKeyDeletionRequest, Members: &mCancelKeyDeletionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelKeyDeletionRequest})
-var sCancelKeyDeletionRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eCancelKeyDeletionRequest_KeyId})
-var sCancelKeyDeletionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelKeyDeletionResponse, Members: &mCancelKeyDeletionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelKeyDeletionResponse})
-var sCancelKeyDeletionResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eCancelKeyDeletionResponse_KeyId})
-var sConnectCustomKeyStoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectCustomKeyStoreRequest, Members: &mConnectCustomKeyStoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eConnectCustomKeyStoreRequest})
-var sConnectCustomKeyStoreRequest_CustomKeyStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreId", ID: &i_CustomKeyStoreIdType, Type: smithy.ShapeTypeString, Ext: &eConnectCustomKeyStoreRequest_CustomKeyStoreId})
-var sConnectCustomKeyStoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectCustomKeyStoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eConnectCustomKeyStoreResponse})
-var sCreateAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAliasRequest, Members: &mCreateAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAliasRequest})
-var sCreateAliasRequest_AliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AliasName", ID: &i_AliasNameType, Type: smithy.ShapeTypeString, Ext: &eCreateAliasRequest_AliasName})
-var sCreateAliasRequest_TargetKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetKeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eCreateAliasRequest_TargetKeyId})
-var sCreateCustomKeyStoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCustomKeyStoreRequest, Members: &mCreateCustomKeyStoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCustomKeyStoreRequest})
-var sCreateCustomKeyStoreRequest_CustomKeyStoreName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreName", ID: &i_CustomKeyStoreNameType, Type: smithy.ShapeTypeString, Ext: &eCreateCustomKeyStoreRequest_CustomKeyStoreName})
-var sCreateCustomKeyStoreRequest_CloudHsmClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudHsmClusterId", ID: &i_CloudHsmClusterIdType, Type: smithy.ShapeTypeString, Ext: &eCreateCustomKeyStoreRequest_CloudHsmClusterId})
-var sCreateCustomKeyStoreRequest_TrustAnchorCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrustAnchorCertificate", ID: &i_TrustAnchorCertificateType, Type: smithy.ShapeTypeString, Ext: &eCreateCustomKeyStoreRequest_TrustAnchorCertificate})
-var sCreateCustomKeyStoreRequest_KeyStorePassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyStorePassword", ID: &i_KeyStorePasswordType, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eCreateCustomKeyStoreRequest_KeyStorePassword})
-var sCreateCustomKeyStoreRequest_CustomKeyStoreType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreType", ID: &iCustomKeyStoreType, Members: &mCustomKeyStoreType, Type: smithy.ShapeTypeEnum, Ext: &eCreateCustomKeyStoreRequest_CustomKeyStoreType})
-var sCreateCustomKeyStoreRequest_XksProxyUriEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyUriEndpoint", ID: &i_XksProxyUriEndpointType, Type: smithy.ShapeTypeString, Ext: &eCreateCustomKeyStoreRequest_XksProxyUriEndpoint})
-var sCreateCustomKeyStoreRequest_XksProxyUriPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyUriPath", ID: &i_XksProxyUriPathType, Type: smithy.ShapeTypeString, Ext: &eCreateCustomKeyStoreRequest_XksProxyUriPath})
-var sCreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyVpcEndpointServiceName", ID: &i_XksProxyVpcEndpointServiceNameType, Type: smithy.ShapeTypeString, Ext: &eCreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName})
-var sCreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyVpcEndpointServiceOwner", ID: &i_AccountIdType, Type: smithy.ShapeTypeString, Ext: &eCreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner})
-var sCreateCustomKeyStoreRequest_XksProxyAuthenticationCredential = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyAuthenticationCredential", ID: &iXksProxyAuthenticationCredentialType, Members: &mXksProxyAuthenticationCredentialType, Type: smithy.ShapeTypeStructure, Ext: &eCreateCustomKeyStoreRequest_XksProxyAuthenticationCredential})
-var sCreateCustomKeyStoreRequest_XksProxyConnectivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyConnectivity", ID: &iXksProxyConnectivityType, Members: &mXksProxyConnectivityType, Type: smithy.ShapeTypeEnum, Ext: &eCreateCustomKeyStoreRequest_XksProxyConnectivity})
-var sCreateCustomKeyStoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCustomKeyStoreResponse, Members: &mCreateCustomKeyStoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCustomKeyStoreResponse})
-var sCreateCustomKeyStoreResponse_CustomKeyStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreId", ID: &i_CustomKeyStoreIdType, Type: smithy.ShapeTypeString, Ext: &eCreateCustomKeyStoreResponse_CustomKeyStoreId})
-var sCreateGrantRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGrantRequest, Members: &mCreateGrantRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateGrantRequest})
-var sCreateGrantRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eCreateGrantRequest_KeyId})
-var sCreateGrantRequest_GranteePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GranteePrincipal", ID: &i_PrincipalIdType, Type: smithy.ShapeTypeString, Ext: &eCreateGrantRequest_GranteePrincipal})
-var sCreateGrantRequest_RetiringPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetiringPrincipal", ID: &i_PrincipalIdType, Type: smithy.ShapeTypeString, Ext: &eCreateGrantRequest_RetiringPrincipal})
-var sCreateGrantRequest_Operations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operations", ID: &i_GrantOperationList, Members: &m_GrantOperationList, Type: smithy.ShapeTypeList, Ext: &eCreateGrantRequest_Operations})
-var sCreateGrantRequest_Constraints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Constraints", ID: &iGrantConstraints, Members: &mGrantConstraints, Type: smithy.ShapeTypeStructure, Ext: &eCreateGrantRequest_Constraints})
-var sCreateGrantRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eCreateGrantRequest_GrantTokens})
-var sCreateGrantRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_GrantNameType, Type: smithy.ShapeTypeString, Ext: &eCreateGrantRequest_Name})
-var sCreateGrantRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eCreateGrantRequest_DryRun})
-var sCreateGrantRequest_GranteeServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GranteeServicePrincipal", ID: &i_ServicePrincipalType, Type: smithy.ShapeTypeString, Ext: &eCreateGrantRequest_GranteeServicePrincipal})
-var sCreateGrantRequest_RetiringServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetiringServicePrincipal", ID: &i_ServicePrincipalType, Type: smithy.ShapeTypeString, Ext: &eCreateGrantRequest_RetiringServicePrincipal})
-var sCreateGrantResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateGrantResponse, Members: &mCreateGrantResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateGrantResponse})
-var sCreateGrantResponse_GrantToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantToken", ID: &i_GrantTokenType, Type: smithy.ShapeTypeString, Ext: &eCreateGrantResponse_GrantToken})
-var sCreateGrantResponse_GrantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantId", ID: &i_GrantIdType, Type: smithy.ShapeTypeString, Ext: &eCreateGrantResponse_GrantId})
-var sCreateKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateKeyRequest, Members: &mCreateKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateKeyRequest})
-var sCreateKeyRequest_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_PolicyType, Type: smithy.ShapeTypeString, Ext: &eCreateKeyRequest_Policy})
-var sCreateKeyRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionType, Type: smithy.ShapeTypeString, Ext: &eCreateKeyRequest_Description})
-var sCreateKeyRequest_KeyUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyUsage", ID: &iKeyUsageType, Members: &mKeyUsageType, Type: smithy.ShapeTypeEnum, Ext: &eCreateKeyRequest_KeyUsage})
-var sCreateKeyRequest_CustomerMasterKeySpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerMasterKeySpec", ID: &iCustomerMasterKeySpec, Members: &mCustomerMasterKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eCreateKeyRequest_CustomerMasterKeySpec})
-var sCreateKeyRequest_KeySpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeySpec", ID: &iKeySpec, Members: &mKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eCreateKeyRequest_KeySpec})
-var sCreateKeyRequest_Origin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Origin", ID: &iOriginType, Members: &mOriginType, Type: smithy.ShapeTypeEnum, Ext: &eCreateKeyRequest_Origin})
-var sCreateKeyRequest_CustomKeyStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreId", ID: &i_CustomKeyStoreIdType, Type: smithy.ShapeTypeString, Ext: &eCreateKeyRequest_CustomKeyStoreId})
-var sCreateKeyRequest_BypassPolicyLockoutSafetyCheck = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BypassPolicyLockoutSafetyCheck", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eCreateKeyRequest_BypassPolicyLockoutSafetyCheck})
-var sCreateKeyRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateKeyRequest_Tags})
-var sCreateKeyRequest_MultiRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultiRegion", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eCreateKeyRequest_MultiRegion})
-var sCreateKeyRequest_XksKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksKeyId", ID: &i_XksKeyIdType, Type: smithy.ShapeTypeString, Ext: &eCreateKeyRequest_XksKeyId})
-var sCreateKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateKeyResponse, Members: &mCreateKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateKeyResponse})
-var sCreateKeyResponse_KeyMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMetadata", ID: &iKeyMetadata, Members: &mKeyMetadata, Type: smithy.ShapeTypeStructure, Ext: &eCreateKeyResponse_KeyMetadata})
-var sDecapsulateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecapsulateRequest, Members: &mDecapsulateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDecapsulateRequest})
-var sDecapsulateRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eDecapsulateRequest_KeyId})
-var sDecapsulateRequest_SharedSecretCiphertextBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedSecretCiphertextBlob", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eDecapsulateRequest_SharedSecretCiphertextBlob})
-var sDecapsulateRequest_EncapsulationAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncapsulationAlgorithm", ID: &iEncapsulationAlgorithmSpec, Members: &mEncapsulationAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eDecapsulateRequest_EncapsulationAlgorithm})
-var sDecapsulateRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eDecapsulateRequest_GrantTokens})
-var sDecapsulateRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eDecapsulateRequest_DryRun})
-var sDecapsulateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecapsulateResponse, Members: &mDecapsulateResponse, Type: smithy.ShapeTypeStructure, Ext: &eDecapsulateResponse})
-var sDecapsulateResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eDecapsulateResponse_KeyId})
-var sDecapsulateResponse_SharedSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedSecret", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eDecapsulateResponse_SharedSecret})
-var sDecapsulateResponse_EncapsulationAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncapsulationAlgorithm", ID: &iEncapsulationAlgorithmSpec, Members: &mEncapsulationAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eDecapsulateResponse_EncapsulationAlgorithm})
-var sDecryptRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecryptRequest, Members: &mDecryptRequest, Type: smithy.ShapeTypeStructure, Ext: &eDecryptRequest})
-var sDecryptRequest_CiphertextBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CiphertextBlob", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eDecryptRequest_CiphertextBlob})
-var sDecryptRequest_EncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionContext", ID: &i_EncryptionContextType, Members: &m_EncryptionContextType, Type: smithy.ShapeTypeMap, Ext: &eDecryptRequest_EncryptionContext})
-var sDecryptRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eDecryptRequest_GrantTokens})
-var sDecryptRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eDecryptRequest_KeyId})
-var sDecryptRequest_EncryptionAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionAlgorithm", ID: &iEncryptionAlgorithmSpec, Members: &mEncryptionAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eDecryptRequest_EncryptionAlgorithm})
-var sDecryptRequest_Recipient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recipient", ID: &iRecipientInfo, Members: &mRecipientInfo, Type: smithy.ShapeTypeStructure, Ext: &eDecryptRequest_Recipient})
-var sDecryptRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eDecryptRequest_DryRun})
-var sDecryptRequest_DryRunModifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRunModifiers", ID: &i_DryRunModifierList, Members: &m_DryRunModifierList, Type: smithy.ShapeTypeList, Ext: &eDecryptRequest_DryRunModifiers})
-var sDecryptResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecryptResponse, Members: &mDecryptResponse, Type: smithy.ShapeTypeStructure, Ext: &eDecryptResponse})
-var sDecryptResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eDecryptResponse_KeyId})
-var sDecryptResponse_Plaintext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Plaintext", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eDecryptResponse_Plaintext})
-var sDecryptResponse_EncryptionAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionAlgorithm", ID: &iEncryptionAlgorithmSpec, Members: &mEncryptionAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eDecryptResponse_EncryptionAlgorithm})
-var sDecryptResponse_CiphertextForRecipient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CiphertextForRecipient", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eDecryptResponse_CiphertextForRecipient})
-var sDecryptResponse_KeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialId", ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &eDecryptResponse_KeyMaterialId})
-var sDeleteAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAliasRequest, Members: &mDeleteAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAliasRequest})
-var sDeleteAliasRequest_AliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AliasName", ID: &i_AliasNameType, Type: smithy.ShapeTypeString, Ext: &eDeleteAliasRequest_AliasName})
-var sDeleteCustomKeyStoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCustomKeyStoreRequest, Members: &mDeleteCustomKeyStoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCustomKeyStoreRequest})
-var sDeleteCustomKeyStoreRequest_CustomKeyStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreId", ID: &i_CustomKeyStoreIdType, Type: smithy.ShapeTypeString, Ext: &eDeleteCustomKeyStoreRequest_CustomKeyStoreId})
-var sDeleteCustomKeyStoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCustomKeyStoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCustomKeyStoreResponse})
-var sDeleteImportedKeyMaterialRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteImportedKeyMaterialRequest, Members: &mDeleteImportedKeyMaterialRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteImportedKeyMaterialRequest})
-var sDeleteImportedKeyMaterialRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eDeleteImportedKeyMaterialRequest_KeyId})
-var sDeleteImportedKeyMaterialRequest_KeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialId", ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &eDeleteImportedKeyMaterialRequest_KeyMaterialId})
-var sDeleteImportedKeyMaterialResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteImportedKeyMaterialResponse, Members: &mDeleteImportedKeyMaterialResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteImportedKeyMaterialResponse})
-var sDeleteImportedKeyMaterialResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eDeleteImportedKeyMaterialResponse_KeyId})
-var sDeleteImportedKeyMaterialResponse_KeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialId", ID: &i_BackingKeyIdResponseType, Type: smithy.ShapeTypeString, Ext: &eDeleteImportedKeyMaterialResponse_KeyMaterialId})
-var sDeriveSharedSecretRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeriveSharedSecretRequest, Members: &mDeriveSharedSecretRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeriveSharedSecretRequest})
-var sDeriveSharedSecretRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eDeriveSharedSecretRequest_KeyId})
-var sDeriveSharedSecretRequest_KeyAgreementAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAgreementAlgorithm", ID: &iKeyAgreementAlgorithmSpec, Members: &mKeyAgreementAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eDeriveSharedSecretRequest_KeyAgreementAlgorithm})
-var sDeriveSharedSecretRequest_PublicKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKey", ID: &i_PublicKeyType, Type: smithy.ShapeTypeBlob, Ext: &eDeriveSharedSecretRequest_PublicKey})
-var sDeriveSharedSecretRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eDeriveSharedSecretRequest_GrantTokens})
-var sDeriveSharedSecretRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eDeriveSharedSecretRequest_DryRun})
-var sDeriveSharedSecretRequest_Recipient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recipient", ID: &iRecipientInfo, Members: &mRecipientInfo, Type: smithy.ShapeTypeStructure, Ext: &eDeriveSharedSecretRequest_Recipient})
-var sDeriveSharedSecretResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeriveSharedSecretResponse, Members: &mDeriveSharedSecretResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeriveSharedSecretResponse})
-var sDeriveSharedSecretResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eDeriveSharedSecretResponse_KeyId})
-var sDeriveSharedSecretResponse_SharedSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedSecret", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eDeriveSharedSecretResponse_SharedSecret})
-var sDeriveSharedSecretResponse_CiphertextForRecipient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CiphertextForRecipient", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eDeriveSharedSecretResponse_CiphertextForRecipient})
-var sDeriveSharedSecretResponse_KeyAgreementAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAgreementAlgorithm", ID: &iKeyAgreementAlgorithmSpec, Members: &mKeyAgreementAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eDeriveSharedSecretResponse_KeyAgreementAlgorithm})
-var sDeriveSharedSecretResponse_KeyOrigin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyOrigin", ID: &iOriginType, Members: &mOriginType, Type: smithy.ShapeTypeEnum, Ext: &eDeriveSharedSecretResponse_KeyOrigin})
-var sDescribeCustomKeyStoresRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCustomKeyStoresRequest, Members: &mDescribeCustomKeyStoresRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCustomKeyStoresRequest})
-var sDescribeCustomKeyStoresRequest_CustomKeyStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreId", ID: &i_CustomKeyStoreIdType, Type: smithy.ShapeTypeString, Ext: &eDescribeCustomKeyStoresRequest_CustomKeyStoreId})
-var sDescribeCustomKeyStoresRequest_CustomKeyStoreName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreName", ID: &i_CustomKeyStoreNameType, Type: smithy.ShapeTypeString, Ext: &eDescribeCustomKeyStoresRequest_CustomKeyStoreName})
-var sDescribeCustomKeyStoresRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Type: smithy.ShapeTypeInteger, Ext: &eDescribeCustomKeyStoresRequest_Limit})
-var sDescribeCustomKeyStoresRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eDescribeCustomKeyStoresRequest_Marker})
-var sDescribeCustomKeyStoresResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCustomKeyStoresResponse, Members: &mDescribeCustomKeyStoresResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCustomKeyStoresResponse})
-var sDescribeCustomKeyStoresResponse_CustomKeyStores = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStores", ID: &i_CustomKeyStoresList, Members: &m_CustomKeyStoresList, Type: smithy.ShapeTypeList, Ext: &eDescribeCustomKeyStoresResponse_CustomKeyStores})
-var sDescribeCustomKeyStoresResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eDescribeCustomKeyStoresResponse_NextMarker})
-var sDescribeCustomKeyStoresResponse_Truncated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Truncated", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eDescribeCustomKeyStoresResponse_Truncated})
-var sDescribeKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeKeyRequest, Members: &mDescribeKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeKeyRequest})
-var sDescribeKeyRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eDescribeKeyRequest_KeyId})
-var sDescribeKeyRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eDescribeKeyRequest_GrantTokens})
-var sDescribeKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeKeyResponse, Members: &mDescribeKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeKeyResponse})
-var sDescribeKeyResponse_KeyMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMetadata", ID: &iKeyMetadata, Members: &mKeyMetadata, Type: smithy.ShapeTypeStructure, Ext: &eDescribeKeyResponse_KeyMetadata})
-var sDisableKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableKeyRequest, Members: &mDisableKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableKeyRequest})
-var sDisableKeyRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eDisableKeyRequest_KeyId})
-var sDisableKeyRotationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableKeyRotationRequest, Members: &mDisableKeyRotationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableKeyRotationRequest})
-var sDisableKeyRotationRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eDisableKeyRotationRequest_KeyId})
-var sDisconnectCustomKeyStoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisconnectCustomKeyStoreRequest, Members: &mDisconnectCustomKeyStoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectCustomKeyStoreRequest})
-var sDisconnectCustomKeyStoreRequest_CustomKeyStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreId", ID: &i_CustomKeyStoreIdType, Type: smithy.ShapeTypeString, Ext: &eDisconnectCustomKeyStoreRequest_CustomKeyStoreId})
-var sDisconnectCustomKeyStoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisconnectCustomKeyStoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectCustomKeyStoreResponse})
-var sEnableKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableKeyRequest, Members: &mEnableKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableKeyRequest})
-var sEnableKeyRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eEnableKeyRequest_KeyId})
-var sEnableKeyRotationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableKeyRotationRequest, Members: &mEnableKeyRotationRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableKeyRotationRequest})
-var sEnableKeyRotationRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eEnableKeyRotationRequest_KeyId})
-var sEnableKeyRotationRequest_RotationPeriodInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationPeriodInDays", ID: &i_RotationPeriodInDaysType, Type: smithy.ShapeTypeInteger, Ext: &eEnableKeyRotationRequest_RotationPeriodInDays})
-var sEncapsulateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncapsulateRequest, Members: &mEncapsulateRequest, Type: smithy.ShapeTypeStructure, Ext: &eEncapsulateRequest})
-var sEncapsulateRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eEncapsulateRequest_KeyId})
-var sEncapsulateRequest_EncapsulationAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncapsulationAlgorithm", ID: &iEncapsulationAlgorithmSpec, Members: &mEncapsulationAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eEncapsulateRequest_EncapsulationAlgorithm})
-var sEncapsulateRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eEncapsulateRequest_GrantTokens})
-var sEncapsulateRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eEncapsulateRequest_DryRun})
-var sEncapsulateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncapsulateResponse, Members: &mEncapsulateResponse, Type: smithy.ShapeTypeStructure, Ext: &eEncapsulateResponse})
-var sEncapsulateResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eEncapsulateResponse_KeyId})
-var sEncapsulateResponse_SharedSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedSecret", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eEncapsulateResponse_SharedSecret})
-var sEncapsulateResponse_SharedSecretCiphertextBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedSecretCiphertextBlob", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eEncapsulateResponse_SharedSecretCiphertextBlob})
-var sEncapsulateResponse_EncapsulationAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncapsulationAlgorithm", ID: &iEncapsulationAlgorithmSpec, Members: &mEncapsulationAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eEncapsulateResponse_EncapsulationAlgorithm})
-var sEncryptRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptRequest, Members: &mEncryptRequest, Type: smithy.ShapeTypeStructure, Ext: &eEncryptRequest})
-var sEncryptRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eEncryptRequest_KeyId})
-var sEncryptRequest_Plaintext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Plaintext", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eEncryptRequest_Plaintext})
-var sEncryptRequest_EncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionContext", ID: &i_EncryptionContextType, Members: &m_EncryptionContextType, Type: smithy.ShapeTypeMap, Ext: &eEncryptRequest_EncryptionContext})
-var sEncryptRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eEncryptRequest_GrantTokens})
-var sEncryptRequest_EncryptionAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionAlgorithm", ID: &iEncryptionAlgorithmSpec, Members: &mEncryptionAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eEncryptRequest_EncryptionAlgorithm})
-var sEncryptRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eEncryptRequest_DryRun})
-var sEncryptResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptResponse, Members: &mEncryptResponse, Type: smithy.ShapeTypeStructure, Ext: &eEncryptResponse})
-var sEncryptResponse_CiphertextBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CiphertextBlob", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eEncryptResponse_CiphertextBlob})
-var sEncryptResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eEncryptResponse_KeyId})
-var sEncryptResponse_EncryptionAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionAlgorithm", ID: &iEncryptionAlgorithmSpec, Members: &mEncryptionAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eEncryptResponse_EncryptionAlgorithm})
-var sGenerateDataKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataKeyRequest, Members: &mGenerateDataKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateDataKeyRequest})
-var sGenerateDataKeyRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateDataKeyRequest_KeyId})
-var sGenerateDataKeyRequest_EncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionContext", ID: &i_EncryptionContextType, Members: &m_EncryptionContextType, Type: smithy.ShapeTypeMap, Ext: &eGenerateDataKeyRequest_EncryptionContext})
-var sGenerateDataKeyRequest_NumberOfBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfBytes", ID: &i_NumberOfBytesType, Type: smithy.ShapeTypeInteger, Ext: &eGenerateDataKeyRequest_NumberOfBytes})
-var sGenerateDataKeyRequest_KeySpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeySpec", ID: &iDataKeySpec, Members: &mDataKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eGenerateDataKeyRequest_KeySpec})
-var sGenerateDataKeyRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eGenerateDataKeyRequest_GrantTokens})
-var sGenerateDataKeyRequest_Recipient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recipient", ID: &iRecipientInfo, Members: &mRecipientInfo, Type: smithy.ShapeTypeStructure, Ext: &eGenerateDataKeyRequest_Recipient})
-var sGenerateDataKeyRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eGenerateDataKeyRequest_DryRun})
-var sGenerateDataKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataKeyResponse, Members: &mGenerateDataKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGenerateDataKeyResponse})
-var sGenerateDataKeyResponse_CiphertextBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CiphertextBlob", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eGenerateDataKeyResponse_CiphertextBlob})
-var sGenerateDataKeyResponse_Plaintext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Plaintext", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eGenerateDataKeyResponse_Plaintext})
-var sGenerateDataKeyResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateDataKeyResponse_KeyId})
-var sGenerateDataKeyResponse_CiphertextForRecipient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CiphertextForRecipient", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eGenerateDataKeyResponse_CiphertextForRecipient})
-var sGenerateDataKeyResponse_KeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialId", ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateDataKeyResponse_KeyMaterialId})
-var sGenerateDataKeyPairRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataKeyPairRequest, Members: &mGenerateDataKeyPairRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateDataKeyPairRequest})
-var sGenerateDataKeyPairRequest_EncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionContext", ID: &i_EncryptionContextType, Members: &m_EncryptionContextType, Type: smithy.ShapeTypeMap, Ext: &eGenerateDataKeyPairRequest_EncryptionContext})
-var sGenerateDataKeyPairRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateDataKeyPairRequest_KeyId})
-var sGenerateDataKeyPairRequest_KeyPairSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyPairSpec", ID: &iDataKeyPairSpec, Members: &mDataKeyPairSpec, Type: smithy.ShapeTypeEnum, Ext: &eGenerateDataKeyPairRequest_KeyPairSpec})
-var sGenerateDataKeyPairRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eGenerateDataKeyPairRequest_GrantTokens})
-var sGenerateDataKeyPairRequest_Recipient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recipient", ID: &iRecipientInfo, Members: &mRecipientInfo, Type: smithy.ShapeTypeStructure, Ext: &eGenerateDataKeyPairRequest_Recipient})
-var sGenerateDataKeyPairRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eGenerateDataKeyPairRequest_DryRun})
-var sGenerateDataKeyPairResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataKeyPairResponse, Members: &mGenerateDataKeyPairResponse, Type: smithy.ShapeTypeStructure, Ext: &eGenerateDataKeyPairResponse})
-var sGenerateDataKeyPairResponse_PrivateKeyCiphertextBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateKeyCiphertextBlob", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eGenerateDataKeyPairResponse_PrivateKeyCiphertextBlob})
-var sGenerateDataKeyPairResponse_PrivateKeyPlaintext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateKeyPlaintext", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eGenerateDataKeyPairResponse_PrivateKeyPlaintext})
-var sGenerateDataKeyPairResponse_PublicKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKey", ID: &i_PublicKeyType, Type: smithy.ShapeTypeBlob, Ext: &eGenerateDataKeyPairResponse_PublicKey})
-var sGenerateDataKeyPairResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateDataKeyPairResponse_KeyId})
-var sGenerateDataKeyPairResponse_KeyPairSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyPairSpec", ID: &iDataKeyPairSpec, Members: &mDataKeyPairSpec, Type: smithy.ShapeTypeEnum, Ext: &eGenerateDataKeyPairResponse_KeyPairSpec})
-var sGenerateDataKeyPairResponse_CiphertextForRecipient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CiphertextForRecipient", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eGenerateDataKeyPairResponse_CiphertextForRecipient})
-var sGenerateDataKeyPairResponse_KeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialId", ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateDataKeyPairResponse_KeyMaterialId})
-var sGenerateDataKeyPairWithoutPlaintextRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataKeyPairWithoutPlaintextRequest, Members: &mGenerateDataKeyPairWithoutPlaintextRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateDataKeyPairWithoutPlaintextRequest})
-var sGenerateDataKeyPairWithoutPlaintextRequest_EncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionContext", ID: &i_EncryptionContextType, Members: &m_EncryptionContextType, Type: smithy.ShapeTypeMap, Ext: &eGenerateDataKeyPairWithoutPlaintextRequest_EncryptionContext})
-var sGenerateDataKeyPairWithoutPlaintextRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateDataKeyPairWithoutPlaintextRequest_KeyId})
-var sGenerateDataKeyPairWithoutPlaintextRequest_KeyPairSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyPairSpec", ID: &iDataKeyPairSpec, Members: &mDataKeyPairSpec, Type: smithy.ShapeTypeEnum, Ext: &eGenerateDataKeyPairWithoutPlaintextRequest_KeyPairSpec})
-var sGenerateDataKeyPairWithoutPlaintextRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eGenerateDataKeyPairWithoutPlaintextRequest_GrantTokens})
-var sGenerateDataKeyPairWithoutPlaintextRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eGenerateDataKeyPairWithoutPlaintextRequest_DryRun})
-var sGenerateDataKeyPairWithoutPlaintextResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataKeyPairWithoutPlaintextResponse, Members: &mGenerateDataKeyPairWithoutPlaintextResponse, Type: smithy.ShapeTypeStructure, Ext: &eGenerateDataKeyPairWithoutPlaintextResponse})
-var sGenerateDataKeyPairWithoutPlaintextResponse_PrivateKeyCiphertextBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateKeyCiphertextBlob", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eGenerateDataKeyPairWithoutPlaintextResponse_PrivateKeyCiphertextBlob})
-var sGenerateDataKeyPairWithoutPlaintextResponse_PublicKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKey", ID: &i_PublicKeyType, Type: smithy.ShapeTypeBlob, Ext: &eGenerateDataKeyPairWithoutPlaintextResponse_PublicKey})
-var sGenerateDataKeyPairWithoutPlaintextResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateDataKeyPairWithoutPlaintextResponse_KeyId})
-var sGenerateDataKeyPairWithoutPlaintextResponse_KeyPairSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyPairSpec", ID: &iDataKeyPairSpec, Members: &mDataKeyPairSpec, Type: smithy.ShapeTypeEnum, Ext: &eGenerateDataKeyPairWithoutPlaintextResponse_KeyPairSpec})
-var sGenerateDataKeyPairWithoutPlaintextResponse_KeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialId", ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateDataKeyPairWithoutPlaintextResponse_KeyMaterialId})
-var sGenerateDataKeyWithoutPlaintextRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataKeyWithoutPlaintextRequest, Members: &mGenerateDataKeyWithoutPlaintextRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateDataKeyWithoutPlaintextRequest})
-var sGenerateDataKeyWithoutPlaintextRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateDataKeyWithoutPlaintextRequest_KeyId})
-var sGenerateDataKeyWithoutPlaintextRequest_EncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionContext", ID: &i_EncryptionContextType, Members: &m_EncryptionContextType, Type: smithy.ShapeTypeMap, Ext: &eGenerateDataKeyWithoutPlaintextRequest_EncryptionContext})
-var sGenerateDataKeyWithoutPlaintextRequest_KeySpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeySpec", ID: &iDataKeySpec, Members: &mDataKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eGenerateDataKeyWithoutPlaintextRequest_KeySpec})
-var sGenerateDataKeyWithoutPlaintextRequest_NumberOfBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfBytes", ID: &i_NumberOfBytesType, Type: smithy.ShapeTypeInteger, Ext: &eGenerateDataKeyWithoutPlaintextRequest_NumberOfBytes})
-var sGenerateDataKeyWithoutPlaintextRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eGenerateDataKeyWithoutPlaintextRequest_GrantTokens})
-var sGenerateDataKeyWithoutPlaintextRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eGenerateDataKeyWithoutPlaintextRequest_DryRun})
-var sGenerateDataKeyWithoutPlaintextResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateDataKeyWithoutPlaintextResponse, Members: &mGenerateDataKeyWithoutPlaintextResponse, Type: smithy.ShapeTypeStructure, Ext: &eGenerateDataKeyWithoutPlaintextResponse})
-var sGenerateDataKeyWithoutPlaintextResponse_CiphertextBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CiphertextBlob", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eGenerateDataKeyWithoutPlaintextResponse_CiphertextBlob})
-var sGenerateDataKeyWithoutPlaintextResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateDataKeyWithoutPlaintextResponse_KeyId})
-var sGenerateDataKeyWithoutPlaintextResponse_KeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialId", ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateDataKeyWithoutPlaintextResponse_KeyMaterialId})
-var sGenerateMacRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMacRequest, Members: &mGenerateMacRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateMacRequest})
-var sGenerateMacRequest_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eGenerateMacRequest_Message})
-var sGenerateMacRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateMacRequest_KeyId})
-var sGenerateMacRequest_MacAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MacAlgorithm", ID: &iMacAlgorithmSpec, Members: &mMacAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eGenerateMacRequest_MacAlgorithm})
-var sGenerateMacRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eGenerateMacRequest_GrantTokens})
-var sGenerateMacRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eGenerateMacRequest_DryRun})
-var sGenerateMacResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMacResponse, Members: &mGenerateMacResponse, Type: smithy.ShapeTypeStructure, Ext: &eGenerateMacResponse})
-var sGenerateMacResponse_Mac = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mac", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eGenerateMacResponse_Mac})
-var sGenerateMacResponse_MacAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MacAlgorithm", ID: &iMacAlgorithmSpec, Members: &mMacAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eGenerateMacResponse_MacAlgorithm})
-var sGenerateMacResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateMacResponse_KeyId})
-var sGenerateRandomRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateRandomRequest, Members: &mGenerateRandomRequest, Type: smithy.ShapeTypeStructure, Ext: &eGenerateRandomRequest})
-var sGenerateRandomRequest_NumberOfBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfBytes", ID: &i_NumberOfBytesType, Type: smithy.ShapeTypeInteger, Ext: &eGenerateRandomRequest_NumberOfBytes})
-var sGenerateRandomRequest_CustomKeyStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreId", ID: &i_CustomKeyStoreIdType, Type: smithy.ShapeTypeString, Ext: &eGenerateRandomRequest_CustomKeyStoreId})
-var sGenerateRandomRequest_Recipient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recipient", ID: &iRecipientInfo, Members: &mRecipientInfo, Type: smithy.ShapeTypeStructure, Ext: &eGenerateRandomRequest_Recipient})
-var sGenerateRandomResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateRandomResponse, Members: &mGenerateRandomResponse, Type: smithy.ShapeTypeStructure, Ext: &eGenerateRandomResponse})
-var sGenerateRandomResponse_Plaintext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Plaintext", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eGenerateRandomResponse_Plaintext})
-var sGenerateRandomResponse_CiphertextForRecipient = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CiphertextForRecipient", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eGenerateRandomResponse_CiphertextForRecipient})
-var sGetKeyLastUsageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetKeyLastUsageRequest, Members: &mGetKeyLastUsageRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetKeyLastUsageRequest})
-var sGetKeyLastUsageRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGetKeyLastUsageRequest_KeyId})
-var sGetKeyLastUsageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetKeyLastUsageResponse, Members: &mGetKeyLastUsageResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetKeyLastUsageResponse})
-var sGetKeyLastUsageResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGetKeyLastUsageResponse_KeyId})
-var sGetKeyLastUsageResponse_KeyLastUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyLastUsage", ID: &iKeyLastUsageData, Members: &mKeyLastUsageData, Type: smithy.ShapeTypeStructure, Ext: &eGetKeyLastUsageResponse_KeyLastUsage})
-var sGetKeyLastUsageResponse_TrackingStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackingStartDate", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eGetKeyLastUsageResponse_TrackingStartDate})
-var sGetKeyLastUsageResponse_KeyCreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCreationDate", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eGetKeyLastUsageResponse_KeyCreationDate})
-var sGetKeyPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetKeyPolicyRequest, Members: &mGetKeyPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetKeyPolicyRequest})
-var sGetKeyPolicyRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGetKeyPolicyRequest_KeyId})
-var sGetKeyPolicyRequest_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_PolicyNameType, Type: smithy.ShapeTypeString, Ext: &eGetKeyPolicyRequest_PolicyName})
-var sGetKeyPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetKeyPolicyResponse, Members: &mGetKeyPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetKeyPolicyResponse})
-var sGetKeyPolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_PolicyType, Type: smithy.ShapeTypeString, Ext: &eGetKeyPolicyResponse_Policy})
-var sGetKeyPolicyResponse_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_PolicyNameType, Type: smithy.ShapeTypeString, Ext: &eGetKeyPolicyResponse_PolicyName})
-var sGetKeyRotationStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetKeyRotationStatusRequest, Members: &mGetKeyRotationStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetKeyRotationStatusRequest})
-var sGetKeyRotationStatusRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGetKeyRotationStatusRequest_KeyId})
-var sGetKeyRotationStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetKeyRotationStatusResponse, Members: &mGetKeyRotationStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetKeyRotationStatusResponse})
-var sGetKeyRotationStatusResponse_KeyRotationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyRotationEnabled", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eGetKeyRotationStatusResponse_KeyRotationEnabled})
-var sGetKeyRotationStatusResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGetKeyRotationStatusResponse_KeyId})
-var sGetKeyRotationStatusResponse_RotationPeriodInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationPeriodInDays", ID: &i_RotationPeriodInDaysType, Type: smithy.ShapeTypeInteger, Ext: &eGetKeyRotationStatusResponse_RotationPeriodInDays})
-var sGetKeyRotationStatusResponse_NextRotationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextRotationDate", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eGetKeyRotationStatusResponse_NextRotationDate})
-var sGetKeyRotationStatusResponse_OnDemandRotationStartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OnDemandRotationStartDate", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eGetKeyRotationStatusResponse_OnDemandRotationStartDate})
-var sGetParametersForImportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetParametersForImportRequest, Members: &mGetParametersForImportRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetParametersForImportRequest})
-var sGetParametersForImportRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGetParametersForImportRequest_KeyId})
-var sGetParametersForImportRequest_WrappingAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WrappingAlgorithm", ID: &iAlgorithmSpec, Members: &mAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eGetParametersForImportRequest_WrappingAlgorithm})
-var sGetParametersForImportRequest_WrappingKeySpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WrappingKeySpec", ID: &iWrappingKeySpec, Members: &mWrappingKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eGetParametersForImportRequest_WrappingKeySpec})
-var sGetParametersForImportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetParametersForImportResponse, Members: &mGetParametersForImportResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetParametersForImportResponse})
-var sGetParametersForImportResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGetParametersForImportResponse_KeyId})
-var sGetParametersForImportResponse_ImportToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportToken", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eGetParametersForImportResponse_ImportToken})
-var sGetParametersForImportResponse_PublicKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKey", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eGetParametersForImportResponse_PublicKey})
-var sGetParametersForImportResponse_ParametersValidTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParametersValidTo", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eGetParametersForImportResponse_ParametersValidTo})
-var sGetPublicKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPublicKeyRequest, Members: &mGetPublicKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPublicKeyRequest})
-var sGetPublicKeyRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGetPublicKeyRequest_KeyId})
-var sGetPublicKeyRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eGetPublicKeyRequest_GrantTokens})
-var sGetPublicKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPublicKeyResponse, Members: &mGetPublicKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPublicKeyResponse})
-var sGetPublicKeyResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eGetPublicKeyResponse_KeyId})
-var sGetPublicKeyResponse_PublicKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKey", ID: &i_PublicKeyType, Type: smithy.ShapeTypeBlob, Ext: &eGetPublicKeyResponse_PublicKey})
-var sGetPublicKeyResponse_CustomerMasterKeySpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerMasterKeySpec", ID: &iCustomerMasterKeySpec, Members: &mCustomerMasterKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eGetPublicKeyResponse_CustomerMasterKeySpec})
-var sGetPublicKeyResponse_KeySpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeySpec", ID: &iKeySpec, Members: &mKeySpec, Type: smithy.ShapeTypeEnum, Ext: &eGetPublicKeyResponse_KeySpec})
-var sGetPublicKeyResponse_KeyUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyUsage", ID: &iKeyUsageType, Members: &mKeyUsageType, Type: smithy.ShapeTypeEnum, Ext: &eGetPublicKeyResponse_KeyUsage})
-var sGetPublicKeyResponse_EncryptionAlgorithms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionAlgorithms", ID: &i_EncryptionAlgorithmSpecList, Members: &m_EncryptionAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &eGetPublicKeyResponse_EncryptionAlgorithms})
-var sGetPublicKeyResponse_SigningAlgorithms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SigningAlgorithms", ID: &i_SigningAlgorithmSpecList, Members: &m_SigningAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &eGetPublicKeyResponse_SigningAlgorithms})
-var sGetPublicKeyResponse_KeyAgreementAlgorithms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAgreementAlgorithms", ID: &i_KeyAgreementAlgorithmSpecList, Members: &m_KeyAgreementAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &eGetPublicKeyResponse_KeyAgreementAlgorithms})
-var sGetPublicKeyResponse_EncapsulationAlgorithms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncapsulationAlgorithms", ID: &i_EncapsulationAlgorithmSpecList, Members: &m_EncapsulationAlgorithmSpecList, Type: smithy.ShapeTypeList, Ext: &eGetPublicKeyResponse_EncapsulationAlgorithms})
-var sImportKeyMaterialRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportKeyMaterialRequest, Members: &mImportKeyMaterialRequest, Type: smithy.ShapeTypeStructure, Ext: &eImportKeyMaterialRequest})
-var sImportKeyMaterialRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eImportKeyMaterialRequest_KeyId})
-var sImportKeyMaterialRequest_ImportToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportToken", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eImportKeyMaterialRequest_ImportToken})
-var sImportKeyMaterialRequest_EncryptedKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptedKeyMaterial", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eImportKeyMaterialRequest_EncryptedKeyMaterial})
-var sImportKeyMaterialRequest_ValidTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidTo", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eImportKeyMaterialRequest_ValidTo})
-var sImportKeyMaterialRequest_ExpirationModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationModel", ID: &iExpirationModelType, Members: &mExpirationModelType, Type: smithy.ShapeTypeEnum, Ext: &eImportKeyMaterialRequest_ExpirationModel})
-var sImportKeyMaterialRequest_ImportType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImportType", ID: &iImportType, Members: &mImportType, Type: smithy.ShapeTypeEnum, Ext: &eImportKeyMaterialRequest_ImportType})
-var sImportKeyMaterialRequest_KeyMaterialDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialDescription", ID: &i_KeyMaterialDescriptionType, Type: smithy.ShapeTypeString, Ext: &eImportKeyMaterialRequest_KeyMaterialDescription})
-var sImportKeyMaterialRequest_KeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialId", ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &eImportKeyMaterialRequest_KeyMaterialId})
-var sImportKeyMaterialResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportKeyMaterialResponse, Members: &mImportKeyMaterialResponse, Type: smithy.ShapeTypeStructure, Ext: &eImportKeyMaterialResponse})
-var sImportKeyMaterialResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eImportKeyMaterialResponse_KeyId})
-var sImportKeyMaterialResponse_KeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyMaterialId", ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &eImportKeyMaterialResponse_KeyMaterialId})
-var sListAliasesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAliasesRequest, Members: &mListAliasesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAliasesRequest})
-var sListAliasesRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eListAliasesRequest_KeyId})
-var sListAliasesRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Type: smithy.ShapeTypeInteger, Ext: &eListAliasesRequest_Limit})
-var sListAliasesRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListAliasesRequest_Marker})
-var sListAliasesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAliasesResponse, Members: &mListAliasesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAliasesResponse})
-var sListAliasesResponse_Aliases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Aliases", ID: &i_AliasList, Members: &m_AliasList, Type: smithy.ShapeTypeList, Ext: &eListAliasesResponse_Aliases})
-var sListAliasesResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListAliasesResponse_NextMarker})
-var sListAliasesResponse_Truncated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Truncated", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eListAliasesResponse_Truncated})
-var sListGrantsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGrantsRequest, Members: &mListGrantsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListGrantsRequest})
-var sListGrantsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Type: smithy.ShapeTypeInteger, Ext: &eListGrantsRequest_Limit})
-var sListGrantsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListGrantsRequest_Marker})
-var sListGrantsRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eListGrantsRequest_KeyId})
-var sListGrantsRequest_GrantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantId", ID: &i_GrantIdType, Type: smithy.ShapeTypeString, Ext: &eListGrantsRequest_GrantId})
-var sListGrantsRequest_GranteePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GranteePrincipal", ID: &i_PrincipalIdType, Type: smithy.ShapeTypeString, Ext: &eListGrantsRequest_GranteePrincipal})
-var sListGrantsRequest_GranteeServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GranteeServicePrincipal", ID: &i_ServicePrincipalType, Type: smithy.ShapeTypeString, Ext: &eListGrantsRequest_GranteeServicePrincipal})
-var sListGrantsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListGrantsResponse, Members: &mListGrantsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListGrantsResponse})
-var sListGrantsResponse_Grants = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Grants", ID: &i_GrantList, Members: &m_GrantList, Type: smithy.ShapeTypeList, Ext: &eListGrantsResponse_Grants})
-var sListGrantsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListGrantsResponse_NextMarker})
-var sListGrantsResponse_Truncated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Truncated", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eListGrantsResponse_Truncated})
-var sListKeyPoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeyPoliciesRequest, Members: &mListKeyPoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListKeyPoliciesRequest})
-var sListKeyPoliciesRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eListKeyPoliciesRequest_KeyId})
-var sListKeyPoliciesRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Type: smithy.ShapeTypeInteger, Ext: &eListKeyPoliciesRequest_Limit})
-var sListKeyPoliciesRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListKeyPoliciesRequest_Marker})
-var sListKeyPoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeyPoliciesResponse, Members: &mListKeyPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListKeyPoliciesResponse})
-var sListKeyPoliciesResponse_PolicyNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyNames", ID: &i_PolicyNameList, Members: &m_PolicyNameList, Type: smithy.ShapeTypeList, Ext: &eListKeyPoliciesResponse_PolicyNames})
-var sListKeyPoliciesResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListKeyPoliciesResponse_NextMarker})
-var sListKeyPoliciesResponse_Truncated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Truncated", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eListKeyPoliciesResponse_Truncated})
-var sListKeyRotationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeyRotationsRequest, Members: &mListKeyRotationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListKeyRotationsRequest})
-var sListKeyRotationsRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eListKeyRotationsRequest_KeyId})
-var sListKeyRotationsRequest_IncludeKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeKeyMaterial", ID: &iIncludeKeyMaterial, Members: &mIncludeKeyMaterial, Type: smithy.ShapeTypeEnum, Ext: &eListKeyRotationsRequest_IncludeKeyMaterial})
-var sListKeyRotationsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Type: smithy.ShapeTypeInteger, Ext: &eListKeyRotationsRequest_Limit})
-var sListKeyRotationsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListKeyRotationsRequest_Marker})
-var sListKeyRotationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeyRotationsResponse, Members: &mListKeyRotationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListKeyRotationsResponse})
-var sListKeyRotationsResponse_Rotations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rotations", ID: &i_RotationsList, Members: &m_RotationsList, Type: smithy.ShapeTypeList, Ext: &eListKeyRotationsResponse_Rotations})
-var sListKeyRotationsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListKeyRotationsResponse_NextMarker})
-var sListKeyRotationsResponse_Truncated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Truncated", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eListKeyRotationsResponse_Truncated})
-var sListKeysRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeysRequest, Members: &mListKeysRequest, Type: smithy.ShapeTypeStructure, Ext: &eListKeysRequest})
-var sListKeysRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Type: smithy.ShapeTypeInteger, Ext: &eListKeysRequest_Limit})
-var sListKeysRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListKeysRequest_Marker})
-var sListKeysRequest_ResourceOwners = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceOwners", ID: &i_ResourceOwnersList, Members: &m_ResourceOwnersList, Type: smithy.ShapeTypeList, Ext: &eListKeysRequest_ResourceOwners})
-var sListKeysResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListKeysResponse, Members: &mListKeysResponse, Type: smithy.ShapeTypeStructure, Ext: &eListKeysResponse})
-var sListKeysResponse_Keys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Keys", ID: &i_KeyList, Members: &m_KeyList, Type: smithy.ShapeTypeList, Ext: &eListKeysResponse_Keys})
-var sListKeysResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListKeysResponse_NextMarker})
-var sListKeysResponse_Truncated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Truncated", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eListKeysResponse_Truncated})
-var sListResourceTagsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceTagsRequest, Members: &mListResourceTagsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListResourceTagsRequest})
-var sListResourceTagsRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eListResourceTagsRequest_KeyId})
-var sListResourceTagsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Type: smithy.ShapeTypeInteger, Ext: &eListResourceTagsRequest_Limit})
-var sListResourceTagsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListResourceTagsRequest_Marker})
-var sListResourceTagsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceTagsResponse, Members: &mListResourceTagsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListResourceTagsResponse})
-var sListResourceTagsResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListResourceTagsResponse_Tags})
-var sListResourceTagsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListResourceTagsResponse_NextMarker})
-var sListResourceTagsResponse_Truncated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Truncated", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eListResourceTagsResponse_Truncated})
-var sListRetirableGrantsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRetirableGrantsRequest, Members: &mListRetirableGrantsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRetirableGrantsRequest})
-var sListRetirableGrantsRequest_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitType, Type: smithy.ShapeTypeInteger, Ext: &eListRetirableGrantsRequest_Limit})
-var sListRetirableGrantsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_MarkerType, Type: smithy.ShapeTypeString, Ext: &eListRetirableGrantsRequest_Marker})
-var sListRetirableGrantsRequest_RetiringPrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetiringPrincipal", ID: &i_PrincipalIdType, Type: smithy.ShapeTypeString, Ext: &eListRetirableGrantsRequest_RetiringPrincipal})
-var sListRetirableGrantsRequest_RetiringServicePrincipal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetiringServicePrincipal", ID: &i_ServicePrincipalType, Type: smithy.ShapeTypeString, Ext: &eListRetirableGrantsRequest_RetiringServicePrincipal})
-var sPutKeyPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutKeyPolicyRequest, Members: &mPutKeyPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutKeyPolicyRequest})
-var sPutKeyPolicyRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &ePutKeyPolicyRequest_KeyId})
-var sPutKeyPolicyRequest_PolicyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PolicyName", ID: &i_PolicyNameType, Type: smithy.ShapeTypeString, Ext: &ePutKeyPolicyRequest_PolicyName})
-var sPutKeyPolicyRequest_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_PolicyType, Type: smithy.ShapeTypeString, Ext: &ePutKeyPolicyRequest_Policy})
-var sPutKeyPolicyRequest_BypassPolicyLockoutSafetyCheck = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BypassPolicyLockoutSafetyCheck", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &ePutKeyPolicyRequest_BypassPolicyLockoutSafetyCheck})
-var sReEncryptRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReEncryptRequest, Members: &mReEncryptRequest, Type: smithy.ShapeTypeStructure, Ext: &eReEncryptRequest})
-var sReEncryptRequest_CiphertextBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CiphertextBlob", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eReEncryptRequest_CiphertextBlob})
-var sReEncryptRequest_SourceEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceEncryptionContext", ID: &i_EncryptionContextType, Members: &m_EncryptionContextType, Type: smithy.ShapeTypeMap, Ext: &eReEncryptRequest_SourceEncryptionContext})
-var sReEncryptRequest_SourceKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceKeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eReEncryptRequest_SourceKeyId})
-var sReEncryptRequest_DestinationKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationKeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eReEncryptRequest_DestinationKeyId})
-var sReEncryptRequest_DestinationEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationEncryptionContext", ID: &i_EncryptionContextType, Members: &m_EncryptionContextType, Type: smithy.ShapeTypeMap, Ext: &eReEncryptRequest_DestinationEncryptionContext})
-var sReEncryptRequest_SourceEncryptionAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceEncryptionAlgorithm", ID: &iEncryptionAlgorithmSpec, Members: &mEncryptionAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eReEncryptRequest_SourceEncryptionAlgorithm})
-var sReEncryptRequest_DestinationEncryptionAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationEncryptionAlgorithm", ID: &iEncryptionAlgorithmSpec, Members: &mEncryptionAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eReEncryptRequest_DestinationEncryptionAlgorithm})
-var sReEncryptRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eReEncryptRequest_GrantTokens})
-var sReEncryptRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eReEncryptRequest_DryRun})
-var sReEncryptRequest_DryRunModifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRunModifiers", ID: &i_DryRunModifierList, Members: &m_DryRunModifierList, Type: smithy.ShapeTypeList, Ext: &eReEncryptRequest_DryRunModifiers})
-var sReEncryptResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReEncryptResponse, Members: &mReEncryptResponse, Type: smithy.ShapeTypeStructure, Ext: &eReEncryptResponse})
-var sReEncryptResponse_CiphertextBlob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CiphertextBlob", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eReEncryptResponse_CiphertextBlob})
-var sReEncryptResponse_SourceKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceKeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eReEncryptResponse_SourceKeyId})
-var sReEncryptResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eReEncryptResponse_KeyId})
-var sReEncryptResponse_SourceEncryptionAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceEncryptionAlgorithm", ID: &iEncryptionAlgorithmSpec, Members: &mEncryptionAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eReEncryptResponse_SourceEncryptionAlgorithm})
-var sReEncryptResponse_DestinationEncryptionAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationEncryptionAlgorithm", ID: &iEncryptionAlgorithmSpec, Members: &mEncryptionAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eReEncryptResponse_DestinationEncryptionAlgorithm})
-var sReEncryptResponse_SourceKeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceKeyMaterialId", ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &eReEncryptResponse_SourceKeyMaterialId})
-var sReEncryptResponse_DestinationKeyMaterialId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationKeyMaterialId", ID: &i_BackingKeyIdType, Type: smithy.ShapeTypeString, Ext: &eReEncryptResponse_DestinationKeyMaterialId})
-var sReplicateKeyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicateKeyRequest, Members: &mReplicateKeyRequest, Type: smithy.ShapeTypeStructure, Ext: &eReplicateKeyRequest})
-var sReplicateKeyRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eReplicateKeyRequest_KeyId})
-var sReplicateKeyRequest_ReplicaRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicaRegion", ID: &i_RegionType, Type: smithy.ShapeTypeString, Ext: &eReplicateKeyRequest_ReplicaRegion})
-var sReplicateKeyRequest_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_PolicyType, Type: smithy.ShapeTypeString, Ext: &eReplicateKeyRequest_Policy})
-var sReplicateKeyRequest_BypassPolicyLockoutSafetyCheck = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BypassPolicyLockoutSafetyCheck", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eReplicateKeyRequest_BypassPolicyLockoutSafetyCheck})
-var sReplicateKeyRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionType, Type: smithy.ShapeTypeString, Ext: &eReplicateKeyRequest_Description})
-var sReplicateKeyRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eReplicateKeyRequest_Tags})
-var sReplicateKeyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicateKeyResponse, Members: &mReplicateKeyResponse, Type: smithy.ShapeTypeStructure, Ext: &eReplicateKeyResponse})
-var sReplicateKeyResponse_ReplicaKeyMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicaKeyMetadata", ID: &iKeyMetadata, Members: &mKeyMetadata, Type: smithy.ShapeTypeStructure, Ext: &eReplicateKeyResponse_ReplicaKeyMetadata})
-var sReplicateKeyResponse_ReplicaPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicaPolicy", ID: &i_PolicyType, Type: smithy.ShapeTypeString, Ext: &eReplicateKeyResponse_ReplicaPolicy})
-var sReplicateKeyResponse_ReplicaTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReplicaTags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eReplicateKeyResponse_ReplicaTags})
-var sRetireGrantRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRetireGrantRequest, Members: &mRetireGrantRequest, Type: smithy.ShapeTypeStructure, Ext: &eRetireGrantRequest})
-var sRetireGrantRequest_GrantToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantToken", ID: &i_GrantTokenType, Type: smithy.ShapeTypeString, Ext: &eRetireGrantRequest_GrantToken})
-var sRetireGrantRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eRetireGrantRequest_KeyId})
-var sRetireGrantRequest_GrantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantId", ID: &i_GrantIdType, Type: smithy.ShapeTypeString, Ext: &eRetireGrantRequest_GrantId})
-var sRetireGrantRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eRetireGrantRequest_DryRun})
-var sRevokeGrantRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevokeGrantRequest, Members: &mRevokeGrantRequest, Type: smithy.ShapeTypeStructure, Ext: &eRevokeGrantRequest})
-var sRevokeGrantRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eRevokeGrantRequest_KeyId})
-var sRevokeGrantRequest_GrantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantId", ID: &i_GrantIdType, Type: smithy.ShapeTypeString, Ext: &eRevokeGrantRequest_GrantId})
-var sRevokeGrantRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eRevokeGrantRequest_DryRun})
-var sRotateKeyOnDemandRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRotateKeyOnDemandRequest, Members: &mRotateKeyOnDemandRequest, Type: smithy.ShapeTypeStructure, Ext: &eRotateKeyOnDemandRequest})
-var sRotateKeyOnDemandRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eRotateKeyOnDemandRequest_KeyId})
-var sRotateKeyOnDemandResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRotateKeyOnDemandResponse, Members: &mRotateKeyOnDemandResponse, Type: smithy.ShapeTypeStructure, Ext: &eRotateKeyOnDemandResponse})
-var sRotateKeyOnDemandResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eRotateKeyOnDemandResponse_KeyId})
-var sScheduleKeyDeletionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleKeyDeletionRequest, Members: &mScheduleKeyDeletionRequest, Type: smithy.ShapeTypeStructure, Ext: &eScheduleKeyDeletionRequest})
-var sScheduleKeyDeletionRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eScheduleKeyDeletionRequest_KeyId})
-var sScheduleKeyDeletionRequest_PendingWindowInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingWindowInDays", ID: &i_PendingWindowInDaysType, Type: smithy.ShapeTypeInteger, Ext: &eScheduleKeyDeletionRequest_PendingWindowInDays})
-var sScheduleKeyDeletionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduleKeyDeletionResponse, Members: &mScheduleKeyDeletionResponse, Type: smithy.ShapeTypeStructure, Ext: &eScheduleKeyDeletionResponse})
-var sScheduleKeyDeletionResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eScheduleKeyDeletionResponse_KeyId})
-var sScheduleKeyDeletionResponse_DeletionDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletionDate", ID: &i_DateType, Type: smithy.ShapeTypeTimestamp, Ext: &eScheduleKeyDeletionResponse_DeletionDate})
-var sScheduleKeyDeletionResponse_KeyState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyState", ID: &iKeyState, Members: &mKeyState, Type: smithy.ShapeTypeEnum, Ext: &eScheduleKeyDeletionResponse_KeyState})
-var sScheduleKeyDeletionResponse_PendingWindowInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingWindowInDays", ID: &i_PendingWindowInDaysType, Type: smithy.ShapeTypeInteger, Ext: &eScheduleKeyDeletionResponse_PendingWindowInDays})
-var sSignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignRequest, Members: &mSignRequest, Type: smithy.ShapeTypeStructure, Ext: &eSignRequest})
-var sSignRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eSignRequest_KeyId})
-var sSignRequest_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eSignRequest_Message})
-var sSignRequest_MessageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageType", ID: &iMessageType, Members: &mMessageType, Type: smithy.ShapeTypeEnum, Ext: &eSignRequest_MessageType})
-var sSignRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eSignRequest_GrantTokens})
-var sSignRequest_SigningAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SigningAlgorithm", ID: &iSigningAlgorithmSpec, Members: &mSigningAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eSignRequest_SigningAlgorithm})
-var sSignRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eSignRequest_DryRun})
-var sSignResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignResponse, Members: &mSignResponse, Type: smithy.ShapeTypeStructure, Ext: &eSignResponse})
-var sSignResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eSignResponse_KeyId})
-var sSignResponse_Signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Signature", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eSignResponse_Signature})
-var sSignResponse_SigningAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SigningAlgorithm", ID: &iSigningAlgorithmSpec, Members: &mSigningAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eSignResponse_SigningAlgorithm})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_KeyId})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_KeyId})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUpdateAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAliasRequest, Members: &mUpdateAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAliasRequest})
-var sUpdateAliasRequest_AliasName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AliasName", ID: &i_AliasNameType, Type: smithy.ShapeTypeString, Ext: &eUpdateAliasRequest_AliasName})
-var sUpdateAliasRequest_TargetKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetKeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eUpdateAliasRequest_TargetKeyId})
-var sUpdateCustomKeyStoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCustomKeyStoreRequest, Members: &mUpdateCustomKeyStoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCustomKeyStoreRequest})
-var sUpdateCustomKeyStoreRequest_CustomKeyStoreId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomKeyStoreId", ID: &i_CustomKeyStoreIdType, Type: smithy.ShapeTypeString, Ext: &eUpdateCustomKeyStoreRequest_CustomKeyStoreId})
-var sUpdateCustomKeyStoreRequest_NewCustomKeyStoreName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewCustomKeyStoreName", ID: &i_CustomKeyStoreNameType, Type: smithy.ShapeTypeString, Ext: &eUpdateCustomKeyStoreRequest_NewCustomKeyStoreName})
-var sUpdateCustomKeyStoreRequest_KeyStorePassword = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyStorePassword", ID: &i_KeyStorePasswordType, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eUpdateCustomKeyStoreRequest_KeyStorePassword})
-var sUpdateCustomKeyStoreRequest_CloudHsmClusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudHsmClusterId", ID: &i_CloudHsmClusterIdType, Type: smithy.ShapeTypeString, Ext: &eUpdateCustomKeyStoreRequest_CloudHsmClusterId})
-var sUpdateCustomKeyStoreRequest_XksProxyUriEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyUriEndpoint", ID: &i_XksProxyUriEndpointType, Type: smithy.ShapeTypeString, Ext: &eUpdateCustomKeyStoreRequest_XksProxyUriEndpoint})
-var sUpdateCustomKeyStoreRequest_XksProxyUriPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyUriPath", ID: &i_XksProxyUriPathType, Type: smithy.ShapeTypeString, Ext: &eUpdateCustomKeyStoreRequest_XksProxyUriPath})
-var sUpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyVpcEndpointServiceName", ID: &i_XksProxyVpcEndpointServiceNameType, Type: smithy.ShapeTypeString, Ext: &eUpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName})
-var sUpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyVpcEndpointServiceOwner", ID: &i_AccountIdType, Type: smithy.ShapeTypeString, Ext: &eUpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner})
-var sUpdateCustomKeyStoreRequest_XksProxyAuthenticationCredential = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyAuthenticationCredential", ID: &iXksProxyAuthenticationCredentialType, Members: &mXksProxyAuthenticationCredentialType, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCustomKeyStoreRequest_XksProxyAuthenticationCredential})
-var sUpdateCustomKeyStoreRequest_XksProxyConnectivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "XksProxyConnectivity", ID: &iXksProxyConnectivityType, Members: &mXksProxyConnectivityType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateCustomKeyStoreRequest_XksProxyConnectivity})
-var sUpdateCustomKeyStoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCustomKeyStoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCustomKeyStoreResponse})
-var sUpdateKeyDescriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateKeyDescriptionRequest, Members: &mUpdateKeyDescriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateKeyDescriptionRequest})
-var sUpdateKeyDescriptionRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eUpdateKeyDescriptionRequest_KeyId})
-var sUpdateKeyDescriptionRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_DescriptionType, Type: smithy.ShapeTypeString, Ext: &eUpdateKeyDescriptionRequest_Description})
-var sUpdatePrimaryRegionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePrimaryRegionRequest, Members: &mUpdatePrimaryRegionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePrimaryRegionRequest})
-var sUpdatePrimaryRegionRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eUpdatePrimaryRegionRequest_KeyId})
-var sUpdatePrimaryRegionRequest_PrimaryRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryRegion", ID: &i_RegionType, Type: smithy.ShapeTypeString, Ext: &eUpdatePrimaryRegionRequest_PrimaryRegion})
-var sVerifyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyRequest, Members: &mVerifyRequest, Type: smithy.ShapeTypeStructure, Ext: &eVerifyRequest})
-var sVerifyRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eVerifyRequest_KeyId})
-var sVerifyRequest_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eVerifyRequest_Message})
-var sVerifyRequest_MessageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageType", ID: &iMessageType, Members: &mMessageType, Type: smithy.ShapeTypeEnum, Ext: &eVerifyRequest_MessageType})
-var sVerifyRequest_Signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Signature", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eVerifyRequest_Signature})
-var sVerifyRequest_SigningAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SigningAlgorithm", ID: &iSigningAlgorithmSpec, Members: &mSigningAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eVerifyRequest_SigningAlgorithm})
-var sVerifyRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eVerifyRequest_GrantTokens})
-var sVerifyRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eVerifyRequest_DryRun})
-var sVerifyMacRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyMacRequest, Members: &mVerifyMacRequest, Type: smithy.ShapeTypeStructure, Ext: &eVerifyMacRequest})
-var sVerifyMacRequest_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_PlaintextType, Traits: &t41, Type: smithy.ShapeTypeBlob, Ext: &eVerifyMacRequest_Message})
-var sVerifyMacRequest_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eVerifyMacRequest_KeyId})
-var sVerifyMacRequest_MacAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MacAlgorithm", ID: &iMacAlgorithmSpec, Members: &mMacAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eVerifyMacRequest_MacAlgorithm})
-var sVerifyMacRequest_Mac = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mac", ID: &i_CiphertextType, Type: smithy.ShapeTypeBlob, Ext: &eVerifyMacRequest_Mac})
-var sVerifyMacRequest_GrantTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GrantTokens", ID: &i_GrantTokenList, Members: &m_GrantTokenList, Type: smithy.ShapeTypeList, Ext: &eVerifyMacRequest_GrantTokens})
-var sVerifyMacRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_NullableBooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eVerifyMacRequest_DryRun})
-var sVerifyMacResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyMacResponse, Members: &mVerifyMacResponse, Type: smithy.ShapeTypeStructure, Ext: &eVerifyMacResponse})
-var sVerifyMacResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eVerifyMacResponse_KeyId})
-var sVerifyMacResponse_MacValid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MacValid", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eVerifyMacResponse_MacValid})
-var sVerifyMacResponse_MacAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MacAlgorithm", ID: &iMacAlgorithmSpec, Members: &mMacAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eVerifyMacResponse_MacAlgorithm})
-var sVerifyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyResponse, Members: &mVerifyResponse, Type: smithy.ShapeTypeStructure, Ext: &eVerifyResponse})
-var sVerifyResponse_KeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyId", ID: &i_KeyIdType, Type: smithy.ShapeTypeString, Ext: &eVerifyResponse_KeyId})
-var sVerifyResponse_SignatureValid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignatureValid", ID: &i_BooleanType, Type: smithy.ShapeTypeBoolean, Ext: &eVerifyResponse_SignatureValid})
-var sVerifyResponse_SigningAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SigningAlgorithm", ID: &iSigningAlgorithmSpec, Members: &mSigningAlgorithmSpec, Type: smithy.ShapeTypeEnum, Ext: &eVerifyResponse_SigningAlgorithm})
-
-var CancelKeyDeletion = &sCancelKeyDeletion
-
-var ConnectCustomKeyStore = &sConnectCustomKeyStore
-
-var CreateAlias = &sCreateAlias
-
-var CreateCustomKeyStore = &sCreateCustomKeyStore
-
-var CreateGrant = &sCreateGrant
-
-var CreateKey = &sCreateKey
-
-var Decapsulate = &sDecapsulate
-
-var Decrypt = &sDecrypt
-
-var DeleteAlias = &sDeleteAlias
-
-var DeleteCustomKeyStore = &sDeleteCustomKeyStore
-
-var DeleteImportedKeyMaterial = &sDeleteImportedKeyMaterial
-
-var DeriveSharedSecret = &sDeriveSharedSecret
-
-var DescribeCustomKeyStores = &sDescribeCustomKeyStores
-
-var DescribeKey = &sDescribeKey
-
-var DisableKey = &sDisableKey
-
-var DisableKeyRotation = &sDisableKeyRotation
-
-var DisconnectCustomKeyStore = &sDisconnectCustomKeyStore
-
-var EnableKey = &sEnableKey
-
-var EnableKeyRotation = &sEnableKeyRotation
-
-var Encapsulate = &sEncapsulate
-
-var Encrypt = &sEncrypt
-
-var GenerateDataKey = &sGenerateDataKey
-
-var GenerateDataKeyPair = &sGenerateDataKeyPair
-
-var GenerateDataKeyPairWithoutPlaintext = &sGenerateDataKeyPairWithoutPlaintext
-
-var GenerateDataKeyWithoutPlaintext = &sGenerateDataKeyWithoutPlaintext
-
-var GenerateMac = &sGenerateMac
-
-var GenerateRandom = &sGenerateRandom
-
-var GetKeyLastUsage = &sGetKeyLastUsage
-
-var GetKeyPolicy = &sGetKeyPolicy
-
-var GetKeyRotationStatus = &sGetKeyRotationStatus
-
-var GetParametersForImport = &sGetParametersForImport
-
-var GetPublicKey = &sGetPublicKey
-
-var ImportKeyMaterial = &sImportKeyMaterial
-
-var ListAliases = &sListAliases
-
-var ListGrants = &sListGrants
-
-var ListKeyPolicies = &sListKeyPolicies
-
-var ListKeyRotations = &sListKeyRotations
-
-var ListKeys = &sListKeys
-
-var ListResourceTags = &sListResourceTags
-
-var ListRetirableGrants = &sListRetirableGrants
-
-var PutKeyPolicy = &sPutKeyPolicy
-
-var ReEncrypt = &sReEncrypt
-
-var ReplicateKey = &sReplicateKey
-
-var RetireGrant = &sRetireGrant
-
-var RevokeGrant = &sRevokeGrant
-
-var RotateKeyOnDemand = &sRotateKeyOnDemand
-
-var ScheduleKeyDeletion = &sScheduleKeyDeletion
-
-var Sign = &sSign
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateAlias = &sUpdateAlias
-
-var UpdateCustomKeyStore = &sUpdateCustomKeyStore
-
-var UpdateKeyDescription = &sUpdateKeyDescription
-
-var UpdatePrimaryRegion = &sUpdatePrimaryRegion
-
-var Verify = &sVerify
-
-var VerifyMac = &sVerifyMac
-
-var _TrentService = &s_TrentService
-
-var _AccountIdType = &s_AccountIdType
-
-var AlgorithmSpec = &sAlgorithmSpec
-var AlgorithmSpec_RSAES_PKCS1_V1_5 = &sAlgorithmSpec_RSAES_PKCS1_V1_5
-var AlgorithmSpec_RSAES_OAEP_SHA_1 = &sAlgorithmSpec_RSAES_OAEP_SHA_1
-var AlgorithmSpec_RSAES_OAEP_SHA_256 = &sAlgorithmSpec_RSAES_OAEP_SHA_256
-var AlgorithmSpec_RSA_AES_KEY_WRAP_SHA_1 = &sAlgorithmSpec_RSA_AES_KEY_WRAP_SHA_1
-var AlgorithmSpec_RSA_AES_KEY_WRAP_SHA_256 = &sAlgorithmSpec_RSA_AES_KEY_WRAP_SHA_256
-var AlgorithmSpec_SM2PKE = &sAlgorithmSpec_SM2PKE
-
-var _AliasList = &s_AliasList
-var _AliasList_member = &s_AliasList_member
-
-var AliasListEntry = &sAliasListEntry
-var AliasListEntry_AliasName = &sAliasListEntry_AliasName
-var AliasListEntry_AliasArn = &sAliasListEntry_AliasArn
-var AliasListEntry_TargetKeyId = &sAliasListEntry_TargetKeyId
-var AliasListEntry_CreationDate = &sAliasListEntry_CreationDate
-var AliasListEntry_LastUpdatedDate = &sAliasListEntry_LastUpdatedDate
-
-var _AliasNameType = &s_AliasNameType
-
-var AlreadyExistsException = &sAlreadyExistsException
-var AlreadyExistsException_message = &sAlreadyExistsException_message
-
-var _ArnType = &s_ArnType
-
-var _AttestationDocumentType = &s_AttestationDocumentType
-
-var _AWSAccountIdType = &s_AWSAccountIdType
-
-var _BackingKeyIdResponseType = &s_BackingKeyIdResponseType
-
-var _BackingKeyIdType = &s_BackingKeyIdType
-
-var _BooleanType = &s_BooleanType
-
-var _CiphertextType = &s_CiphertextType
-
-var _CloudHsmClusterIdType = &s_CloudHsmClusterIdType
-
-var CloudHsmClusterInUseException = &sCloudHsmClusterInUseException
-var CloudHsmClusterInUseException_message = &sCloudHsmClusterInUseException_message
-
-var CloudHsmClusterInvalidConfigurationException = &sCloudHsmClusterInvalidConfigurationException
-var CloudHsmClusterInvalidConfigurationException_message = &sCloudHsmClusterInvalidConfigurationException_message
-
-var CloudHsmClusterNotActiveException = &sCloudHsmClusterNotActiveException
-var CloudHsmClusterNotActiveException_message = &sCloudHsmClusterNotActiveException_message
-
-var CloudHsmClusterNotFoundException = &sCloudHsmClusterNotFoundException
-var CloudHsmClusterNotFoundException_message = &sCloudHsmClusterNotFoundException_message
-
-var CloudHsmClusterNotRelatedException = &sCloudHsmClusterNotRelatedException
-var CloudHsmClusterNotRelatedException_message = &sCloudHsmClusterNotRelatedException_message
-
-var _CloudTrailEventIdType = &s_CloudTrailEventIdType
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var ConnectionErrorCodeType = &sConnectionErrorCodeType
-var ConnectionErrorCodeType_INVALID_CREDENTIALS = &sConnectionErrorCodeType_INVALID_CREDENTIALS
-var ConnectionErrorCodeType_CLUSTER_NOT_FOUND = &sConnectionErrorCodeType_CLUSTER_NOT_FOUND
-var ConnectionErrorCodeType_NETWORK_ERRORS = &sConnectionErrorCodeType_NETWORK_ERRORS
-var ConnectionErrorCodeType_INTERNAL_ERROR = &sConnectionErrorCodeType_INTERNAL_ERROR
-var ConnectionErrorCodeType_INSUFFICIENT_CLOUDHSM_HSMS = &sConnectionErrorCodeType_INSUFFICIENT_CLOUDHSM_HSMS
-var ConnectionErrorCodeType_USER_LOCKED_OUT = &sConnectionErrorCodeType_USER_LOCKED_OUT
-var ConnectionErrorCodeType_USER_NOT_FOUND = &sConnectionErrorCodeType_USER_NOT_FOUND
-var ConnectionErrorCodeType_USER_LOGGED_IN = &sConnectionErrorCodeType_USER_LOGGED_IN
-var ConnectionErrorCodeType_SUBNET_NOT_FOUND = &sConnectionErrorCodeType_SUBNET_NOT_FOUND
-var ConnectionErrorCodeType_INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET = &sConnectionErrorCodeType_INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET
-var ConnectionErrorCodeType_XKS_PROXY_ACCESS_DENIED = &sConnectionErrorCodeType_XKS_PROXY_ACCESS_DENIED
-var ConnectionErrorCodeType_XKS_PROXY_NOT_REACHABLE = &sConnectionErrorCodeType_XKS_PROXY_NOT_REACHABLE
-var ConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND = &sConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND
-var ConnectionErrorCodeType_XKS_PROXY_INVALID_RESPONSE = &sConnectionErrorCodeType_XKS_PROXY_INVALID_RESPONSE
-var ConnectionErrorCodeType_XKS_PROXY_INVALID_CONFIGURATION = &sConnectionErrorCodeType_XKS_PROXY_INVALID_CONFIGURATION
-var ConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION = &sConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION
-var ConnectionErrorCodeType_XKS_PROXY_TIMED_OUT = &sConnectionErrorCodeType_XKS_PROXY_TIMED_OUT
-var ConnectionErrorCodeType_XKS_PROXY_INVALID_TLS_CONFIGURATION = &sConnectionErrorCodeType_XKS_PROXY_INVALID_TLS_CONFIGURATION
-
-var ConnectionStateType = &sConnectionStateType
-var ConnectionStateType_CONNECTED = &sConnectionStateType_CONNECTED
-var ConnectionStateType_CONNECTING = &sConnectionStateType_CONNECTING
-var ConnectionStateType_FAILED = &sConnectionStateType_FAILED
-var ConnectionStateType_DISCONNECTED = &sConnectionStateType_DISCONNECTED
-var ConnectionStateType_DISCONNECTING = &sConnectionStateType_DISCONNECTING
-
-var CustomerMasterKeySpec = &sCustomerMasterKeySpec
-var CustomerMasterKeySpec_RSA_2048 = &sCustomerMasterKeySpec_RSA_2048
-var CustomerMasterKeySpec_RSA_3072 = &sCustomerMasterKeySpec_RSA_3072
-var CustomerMasterKeySpec_RSA_4096 = &sCustomerMasterKeySpec_RSA_4096
-var CustomerMasterKeySpec_ECC_NIST_P256 = &sCustomerMasterKeySpec_ECC_NIST_P256
-var CustomerMasterKeySpec_ECC_NIST_P384 = &sCustomerMasterKeySpec_ECC_NIST_P384
-var CustomerMasterKeySpec_ECC_NIST_P521 = &sCustomerMasterKeySpec_ECC_NIST_P521
-var CustomerMasterKeySpec_ECC_SECG_P256K1 = &sCustomerMasterKeySpec_ECC_SECG_P256K1
-var CustomerMasterKeySpec_SYMMETRIC_DEFAULT = &sCustomerMasterKeySpec_SYMMETRIC_DEFAULT
-var CustomerMasterKeySpec_HMAC_224 = &sCustomerMasterKeySpec_HMAC_224
-var CustomerMasterKeySpec_HMAC_256 = &sCustomerMasterKeySpec_HMAC_256
-var CustomerMasterKeySpec_HMAC_384 = &sCustomerMasterKeySpec_HMAC_384
-var CustomerMasterKeySpec_HMAC_512 = &sCustomerMasterKeySpec_HMAC_512
-var CustomerMasterKeySpec_SM2 = &sCustomerMasterKeySpec_SM2
-
-var CustomKeyStoreHasCMKsException = &sCustomKeyStoreHasCMKsException
-var CustomKeyStoreHasCMKsException_message = &sCustomKeyStoreHasCMKsException_message
-
-var _CustomKeyStoreIdType = &s_CustomKeyStoreIdType
-
-var CustomKeyStoreInvalidStateException = &sCustomKeyStoreInvalidStateException
-var CustomKeyStoreInvalidStateException_message = &sCustomKeyStoreInvalidStateException_message
-
-var CustomKeyStoreNameInUseException = &sCustomKeyStoreNameInUseException
-var CustomKeyStoreNameInUseException_message = &sCustomKeyStoreNameInUseException_message
-
-var _CustomKeyStoreNameType = &s_CustomKeyStoreNameType
-
-var CustomKeyStoreNotFoundException = &sCustomKeyStoreNotFoundException
-var CustomKeyStoreNotFoundException_message = &sCustomKeyStoreNotFoundException_message
-
-var _CustomKeyStoresList = &s_CustomKeyStoresList
-var _CustomKeyStoresList_member = &s_CustomKeyStoresList_member
-
-var CustomKeyStoresListEntry = &sCustomKeyStoresListEntry
-var CustomKeyStoresListEntry_CustomKeyStoreId = &sCustomKeyStoresListEntry_CustomKeyStoreId
-var CustomKeyStoresListEntry_CustomKeyStoreName = &sCustomKeyStoresListEntry_CustomKeyStoreName
-var CustomKeyStoresListEntry_CloudHsmClusterId = &sCustomKeyStoresListEntry_CloudHsmClusterId
-var CustomKeyStoresListEntry_TrustAnchorCertificate = &sCustomKeyStoresListEntry_TrustAnchorCertificate
-var CustomKeyStoresListEntry_ConnectionState = &sCustomKeyStoresListEntry_ConnectionState
-var CustomKeyStoresListEntry_ConnectionErrorCode = &sCustomKeyStoresListEntry_ConnectionErrorCode
-var CustomKeyStoresListEntry_CreationDate = &sCustomKeyStoresListEntry_CreationDate
-var CustomKeyStoresListEntry_CustomKeyStoreType = &sCustomKeyStoresListEntry_CustomKeyStoreType
-var CustomKeyStoresListEntry_XksProxyConfiguration = &sCustomKeyStoresListEntry_XksProxyConfiguration
-
-var CustomKeyStoreType = &sCustomKeyStoreType
-var CustomKeyStoreType_AWS_CLOUDHSM = &sCustomKeyStoreType_AWS_CLOUDHSM
-var CustomKeyStoreType_EXTERNAL_KEY_STORE = &sCustomKeyStoreType_EXTERNAL_KEY_STORE
-
-var DataKeyPairSpec = &sDataKeyPairSpec
-var DataKeyPairSpec_RSA_2048 = &sDataKeyPairSpec_RSA_2048
-var DataKeyPairSpec_RSA_3072 = &sDataKeyPairSpec_RSA_3072
-var DataKeyPairSpec_RSA_4096 = &sDataKeyPairSpec_RSA_4096
-var DataKeyPairSpec_ECC_NIST_P256 = &sDataKeyPairSpec_ECC_NIST_P256
-var DataKeyPairSpec_ECC_NIST_P384 = &sDataKeyPairSpec_ECC_NIST_P384
-var DataKeyPairSpec_ECC_NIST_P521 = &sDataKeyPairSpec_ECC_NIST_P521
-var DataKeyPairSpec_ECC_SECG_P256K1 = &sDataKeyPairSpec_ECC_SECG_P256K1
-var DataKeyPairSpec_SM2 = &sDataKeyPairSpec_SM2
-var DataKeyPairSpec_ECC_NIST_EDWARDS25519 = &sDataKeyPairSpec_ECC_NIST_EDWARDS25519
-var DataKeyPairSpec_ML_KEM_512 = &sDataKeyPairSpec_ML_KEM_512
-var DataKeyPairSpec_ML_KEM_768 = &sDataKeyPairSpec_ML_KEM_768
-var DataKeyPairSpec_ML_KEM_1024 = &sDataKeyPairSpec_ML_KEM_1024
-
-var DataKeySpec = &sDataKeySpec
-var DataKeySpec_AES_256 = &sDataKeySpec_AES_256
-var DataKeySpec_AES_128 = &sDataKeySpec_AES_128
-
-var _DateType = &s_DateType
-
-var DependencyTimeoutException = &sDependencyTimeoutException
-var DependencyTimeoutException_message = &sDependencyTimeoutException_message
-
-var _DescriptionType = &s_DescriptionType
-
-var DisabledException = &sDisabledException
-var DisabledException_message = &sDisabledException_message
-
-var _DryRunModifierList = &s_DryRunModifierList
-var _DryRunModifierList_member = &s_DryRunModifierList_member
-
-var DryRunModifierType = &sDryRunModifierType
-var DryRunModifierType_IGNORE_CIPHERTEXT = &sDryRunModifierType_IGNORE_CIPHERTEXT
-
-var DryRunOperationException = &sDryRunOperationException
-var DryRunOperationException_message = &sDryRunOperationException_message
-
-var EncapsulationAlgorithmSpec = &sEncapsulationAlgorithmSpec
-var EncapsulationAlgorithmSpec_ML_KEM = &sEncapsulationAlgorithmSpec_ML_KEM
-
-var _EncapsulationAlgorithmSpecList = &s_EncapsulationAlgorithmSpecList
-var _EncapsulationAlgorithmSpecList_member = &s_EncapsulationAlgorithmSpecList_member
-
-var EncryptionAlgorithmSpec = &sEncryptionAlgorithmSpec
-var EncryptionAlgorithmSpec_SYMMETRIC_DEFAULT = &sEncryptionAlgorithmSpec_SYMMETRIC_DEFAULT
-var EncryptionAlgorithmSpec_RSAES_OAEP_SHA_1 = &sEncryptionAlgorithmSpec_RSAES_OAEP_SHA_1
-var EncryptionAlgorithmSpec_RSAES_OAEP_SHA_256 = &sEncryptionAlgorithmSpec_RSAES_OAEP_SHA_256
-var EncryptionAlgorithmSpec_SM2PKE = &sEncryptionAlgorithmSpec_SM2PKE
-
-var _EncryptionAlgorithmSpecList = &s_EncryptionAlgorithmSpecList
-var _EncryptionAlgorithmSpecList_member = &s_EncryptionAlgorithmSpecList_member
-
-var _EncryptionContextKey = &s_EncryptionContextKey
-
-var _EncryptionContextType = &s_EncryptionContextType
-var _EncryptionContextType_key = &s_EncryptionContextType_key
-var _EncryptionContextType_value = &s_EncryptionContextType_value
-
-var _EncryptionContextValue = &s_EncryptionContextValue
-
-var _ErrorMessageType = &s_ErrorMessageType
-
-var ExpirationModelType = &sExpirationModelType
-var ExpirationModelType_KEY_MATERIAL_EXPIRES = &sExpirationModelType_KEY_MATERIAL_EXPIRES
-var ExpirationModelType_KEY_MATERIAL_DOES_NOT_EXPIRE = &sExpirationModelType_KEY_MATERIAL_DOES_NOT_EXPIRE
-
-var ExpiredImportTokenException = &sExpiredImportTokenException
-var ExpiredImportTokenException_message = &sExpiredImportTokenException_message
-
-var GrantConstraints = &sGrantConstraints
-var GrantConstraints_EncryptionContextSubset = &sGrantConstraints_EncryptionContextSubset
-var GrantConstraints_EncryptionContextEquals = &sGrantConstraints_EncryptionContextEquals
-var GrantConstraints_SourceArn = &sGrantConstraints_SourceArn
-
-var _GrantConstraintSourceArnType = &s_GrantConstraintSourceArnType
-
-var _GrantIdType = &s_GrantIdType
-
-var _GrantList = &s_GrantList
-var _GrantList_member = &s_GrantList_member
-
-var GrantListEntry = &sGrantListEntry
-var GrantListEntry_KeyId = &sGrantListEntry_KeyId
-var GrantListEntry_GrantId = &sGrantListEntry_GrantId
-var GrantListEntry_Name = &sGrantListEntry_Name
-var GrantListEntry_CreationDate = &sGrantListEntry_CreationDate
-var GrantListEntry_GranteePrincipal = &sGrantListEntry_GranteePrincipal
-var GrantListEntry_RetiringPrincipal = &sGrantListEntry_RetiringPrincipal
-var GrantListEntry_IssuingAccount = &sGrantListEntry_IssuingAccount
-var GrantListEntry_Operations = &sGrantListEntry_Operations
-var GrantListEntry_Constraints = &sGrantListEntry_Constraints
-var GrantListEntry_GranteeServicePrincipal = &sGrantListEntry_GranteeServicePrincipal
-var GrantListEntry_RetiringServicePrincipal = &sGrantListEntry_RetiringServicePrincipal
-
-var _GrantNameType = &s_GrantNameType
-
-var GrantOperation = &sGrantOperation
-var GrantOperation_Decrypt = &sGrantOperation_Decrypt
-var GrantOperation_Encrypt = &sGrantOperation_Encrypt
-var GrantOperation_GenerateDataKey = &sGrantOperation_GenerateDataKey
-var GrantOperation_GenerateDataKeyWithoutPlaintext = &sGrantOperation_GenerateDataKeyWithoutPlaintext
-var GrantOperation_ReEncryptFrom = &sGrantOperation_ReEncryptFrom
-var GrantOperation_ReEncryptTo = &sGrantOperation_ReEncryptTo
-var GrantOperation_Sign = &sGrantOperation_Sign
-var GrantOperation_Verify = &sGrantOperation_Verify
-var GrantOperation_GetPublicKey = &sGrantOperation_GetPublicKey
-var GrantOperation_CreateGrant = &sGrantOperation_CreateGrant
-var GrantOperation_RetireGrant = &sGrantOperation_RetireGrant
-var GrantOperation_DescribeKey = &sGrantOperation_DescribeKey
-var GrantOperation_GenerateDataKeyPair = &sGrantOperation_GenerateDataKeyPair
-var GrantOperation_GenerateDataKeyPairWithoutPlaintext = &sGrantOperation_GenerateDataKeyPairWithoutPlaintext
-var GrantOperation_GenerateMac = &sGrantOperation_GenerateMac
-var GrantOperation_VerifyMac = &sGrantOperation_VerifyMac
-var GrantOperation_DeriveSharedSecret = &sGrantOperation_DeriveSharedSecret
-var GrantOperation_Encapsulate = &sGrantOperation_Encapsulate
-var GrantOperation_Decapsulate = &sGrantOperation_Decapsulate
-
-var _GrantOperationList = &s_GrantOperationList
-var _GrantOperationList_member = &s_GrantOperationList_member
-
-var _GrantTokenList = &s_GrantTokenList
-var _GrantTokenList_member = &s_GrantTokenList_member
-
-var _GrantTokenType = &s_GrantTokenType
-
-var ImportState = &sImportState
-var ImportState_IMPORTED = &sImportState_IMPORTED
-var ImportState_PENDING_IMPORT = &sImportState_PENDING_IMPORT
-
-var ImportType = &sImportType
-var ImportType_NEW_KEY_MATERIAL = &sImportType_NEW_KEY_MATERIAL
-var ImportType_EXISTING_KEY_MATERIAL = &sImportType_EXISTING_KEY_MATERIAL
-
-var IncludeKeyMaterial = &sIncludeKeyMaterial
-var IncludeKeyMaterial_ALL_KEY_MATERIAL = &sIncludeKeyMaterial_ALL_KEY_MATERIAL
-var IncludeKeyMaterial_ROTATIONS_ONLY = &sIncludeKeyMaterial_ROTATIONS_ONLY
-
-var IncorrectKeyException = &sIncorrectKeyException
-var IncorrectKeyException_message = &sIncorrectKeyException_message
-
-var IncorrectKeyMaterialException = &sIncorrectKeyMaterialException
-var IncorrectKeyMaterialException_message = &sIncorrectKeyMaterialException_message
-
-var IncorrectTrustAnchorException = &sIncorrectTrustAnchorException
-var IncorrectTrustAnchorException_message = &sIncorrectTrustAnchorException_message
-
-var InvalidAliasNameException = &sInvalidAliasNameException
-var InvalidAliasNameException_message = &sInvalidAliasNameException_message
-
-var InvalidArnException = &sInvalidArnException
-var InvalidArnException_message = &sInvalidArnException_message
-
-var InvalidCiphertextException = &sInvalidCiphertextException
-var InvalidCiphertextException_message = &sInvalidCiphertextException_message
-
-var InvalidGrantIdException = &sInvalidGrantIdException
-var InvalidGrantIdException_message = &sInvalidGrantIdException_message
-
-var InvalidGrantTokenException = &sInvalidGrantTokenException
-var InvalidGrantTokenException_message = &sInvalidGrantTokenException_message
-
-var InvalidImportTokenException = &sInvalidImportTokenException
-var InvalidImportTokenException_message = &sInvalidImportTokenException_message
-
-var InvalidKeyUsageException = &sInvalidKeyUsageException
-var InvalidKeyUsageException_message = &sInvalidKeyUsageException_message
-
-var InvalidMarkerException = &sInvalidMarkerException
-var InvalidMarkerException_message = &sInvalidMarkerException_message
-
-var KeyAgreementAlgorithmSpec = &sKeyAgreementAlgorithmSpec
-var KeyAgreementAlgorithmSpec_ECDH = &sKeyAgreementAlgorithmSpec_ECDH
-
-var _KeyAgreementAlgorithmSpecList = &s_KeyAgreementAlgorithmSpecList
-var _KeyAgreementAlgorithmSpecList_member = &s_KeyAgreementAlgorithmSpecList_member
-
-var KeyEncryptionMechanism = &sKeyEncryptionMechanism
-var KeyEncryptionMechanism_RSAES_OAEP_SHA_256 = &sKeyEncryptionMechanism_RSAES_OAEP_SHA_256
-
-var _KeyIdType = &s_KeyIdType
-
-var KeyLastUsageData = &sKeyLastUsageData
-var KeyLastUsageData_Operation = &sKeyLastUsageData_Operation
-var KeyLastUsageData_Timestamp = &sKeyLastUsageData_Timestamp
-var KeyLastUsageData_CloudTrailEventId = &sKeyLastUsageData_CloudTrailEventId
-var KeyLastUsageData_KmsRequestId = &sKeyLastUsageData_KmsRequestId
-
-var KeyLastUsageTrackingOperation = &sKeyLastUsageTrackingOperation
-var KeyLastUsageTrackingOperation_Decrypt = &sKeyLastUsageTrackingOperation_Decrypt
-var KeyLastUsageTrackingOperation_DeriveSharedSecret = &sKeyLastUsageTrackingOperation_DeriveSharedSecret
-var KeyLastUsageTrackingOperation_Encrypt = &sKeyLastUsageTrackingOperation_Encrypt
-var KeyLastUsageTrackingOperation_GenerateDataKey = &sKeyLastUsageTrackingOperation_GenerateDataKey
-var KeyLastUsageTrackingOperation_GenerateDataKeyPair = &sKeyLastUsageTrackingOperation_GenerateDataKeyPair
-var KeyLastUsageTrackingOperation_GenerateDataKeyPairWithoutPlaintext = &sKeyLastUsageTrackingOperation_GenerateDataKeyPairWithoutPlaintext
-var KeyLastUsageTrackingOperation_GenerateDataKeyWithoutPlaintext = &sKeyLastUsageTrackingOperation_GenerateDataKeyWithoutPlaintext
-var KeyLastUsageTrackingOperation_GenerateMac = &sKeyLastUsageTrackingOperation_GenerateMac
-var KeyLastUsageTrackingOperation_ReEncrypt = &sKeyLastUsageTrackingOperation_ReEncrypt
-var KeyLastUsageTrackingOperation_Sign = &sKeyLastUsageTrackingOperation_Sign
-var KeyLastUsageTrackingOperation_Verify = &sKeyLastUsageTrackingOperation_Verify
-var KeyLastUsageTrackingOperation_VerifyMac = &sKeyLastUsageTrackingOperation_VerifyMac
-var KeyLastUsageTrackingOperation_Encapsulate = &sKeyLastUsageTrackingOperation_Encapsulate
-var KeyLastUsageTrackingOperation_Decapsulate = &sKeyLastUsageTrackingOperation_Decapsulate
-
-var _KeyList = &s_KeyList
-var _KeyList_member = &s_KeyList_member
-
-var KeyListEntry = &sKeyListEntry
-var KeyListEntry_KeyId = &sKeyListEntry_KeyId
-var KeyListEntry_KeyArn = &sKeyListEntry_KeyArn
-
-var KeyManagerType = &sKeyManagerType
-var KeyManagerType_AWS = &sKeyManagerType_AWS
-var KeyManagerType_CUSTOMER = &sKeyManagerType_CUSTOMER
-
-var _KeyMaterialDescriptionType = &s_KeyMaterialDescriptionType
-
-var KeyMaterialState = &sKeyMaterialState
-var KeyMaterialState_NON_CURRENT = &sKeyMaterialState_NON_CURRENT
-var KeyMaterialState_CURRENT = &sKeyMaterialState_CURRENT
-var KeyMaterialState_PENDING_ROTATION = &sKeyMaterialState_PENDING_ROTATION
-var KeyMaterialState_PENDING_MULTI_REGION_IMPORT_AND_ROTATION = &sKeyMaterialState_PENDING_MULTI_REGION_IMPORT_AND_ROTATION
-
-var KeyMetadata = &sKeyMetadata
-var KeyMetadata_AWSAccountId = &sKeyMetadata_AWSAccountId
-var KeyMetadata_KeyId = &sKeyMetadata_KeyId
-var KeyMetadata_Arn = &sKeyMetadata_Arn
-var KeyMetadata_CreationDate = &sKeyMetadata_CreationDate
-var KeyMetadata_Enabled = &sKeyMetadata_Enabled
-var KeyMetadata_Description = &sKeyMetadata_Description
-var KeyMetadata_KeyUsage = &sKeyMetadata_KeyUsage
-var KeyMetadata_KeyState = &sKeyMetadata_KeyState
-var KeyMetadata_DeletionDate = &sKeyMetadata_DeletionDate
-var KeyMetadata_ValidTo = &sKeyMetadata_ValidTo
-var KeyMetadata_Origin = &sKeyMetadata_Origin
-var KeyMetadata_CustomKeyStoreId = &sKeyMetadata_CustomKeyStoreId
-var KeyMetadata_CloudHsmClusterId = &sKeyMetadata_CloudHsmClusterId
-var KeyMetadata_ExpirationModel = &sKeyMetadata_ExpirationModel
-var KeyMetadata_KeyManager = &sKeyMetadata_KeyManager
-var KeyMetadata_CustomerMasterKeySpec = &sKeyMetadata_CustomerMasterKeySpec
-var KeyMetadata_KeySpec = &sKeyMetadata_KeySpec
-var KeyMetadata_EncryptionAlgorithms = &sKeyMetadata_EncryptionAlgorithms
-var KeyMetadata_SigningAlgorithms = &sKeyMetadata_SigningAlgorithms
-var KeyMetadata_KeyAgreementAlgorithms = &sKeyMetadata_KeyAgreementAlgorithms
-var KeyMetadata_EncapsulationAlgorithms = &sKeyMetadata_EncapsulationAlgorithms
-var KeyMetadata_MultiRegion = &sKeyMetadata_MultiRegion
-var KeyMetadata_MultiRegionConfiguration = &sKeyMetadata_MultiRegionConfiguration
-var KeyMetadata_PendingDeletionWindowInDays = &sKeyMetadata_PendingDeletionWindowInDays
-var KeyMetadata_MacAlgorithms = &sKeyMetadata_MacAlgorithms
-var KeyMetadata_XksKeyConfiguration = &sKeyMetadata_XksKeyConfiguration
-var KeyMetadata_CurrentKeyMaterialId = &sKeyMetadata_CurrentKeyMaterialId
-
-var KeySpec = &sKeySpec
-var KeySpec_RSA_2048 = &sKeySpec_RSA_2048
-var KeySpec_RSA_3072 = &sKeySpec_RSA_3072
-var KeySpec_RSA_4096 = &sKeySpec_RSA_4096
-var KeySpec_ECC_NIST_P256 = &sKeySpec_ECC_NIST_P256
-var KeySpec_ECC_NIST_P384 = &sKeySpec_ECC_NIST_P384
-var KeySpec_ECC_NIST_P521 = &sKeySpec_ECC_NIST_P521
-var KeySpec_ECC_SECG_P256K1 = &sKeySpec_ECC_SECG_P256K1
-var KeySpec_SYMMETRIC_DEFAULT = &sKeySpec_SYMMETRIC_DEFAULT
-var KeySpec_HMAC_224 = &sKeySpec_HMAC_224
-var KeySpec_HMAC_256 = &sKeySpec_HMAC_256
-var KeySpec_HMAC_384 = &sKeySpec_HMAC_384
-var KeySpec_HMAC_512 = &sKeySpec_HMAC_512
-var KeySpec_SM2 = &sKeySpec_SM2
-var KeySpec_ML_DSA_44 = &sKeySpec_ML_DSA_44
-var KeySpec_ML_DSA_65 = &sKeySpec_ML_DSA_65
-var KeySpec_ML_DSA_87 = &sKeySpec_ML_DSA_87
-var KeySpec_ECC_NIST_EDWARDS25519 = &sKeySpec_ECC_NIST_EDWARDS25519
-var KeySpec_ML_KEM_512 = &sKeySpec_ML_KEM_512
-var KeySpec_ML_KEM_768 = &sKeySpec_ML_KEM_768
-var KeySpec_ML_KEM_1024 = &sKeySpec_ML_KEM_1024
-
-var KeyState = &sKeyState
-var KeyState_Creating = &sKeyState_Creating
-var KeyState_Enabled = &sKeyState_Enabled
-var KeyState_Disabled = &sKeyState_Disabled
-var KeyState_PendingDeletion = &sKeyState_PendingDeletion
-var KeyState_PendingImport = &sKeyState_PendingImport
-var KeyState_PendingReplicaDeletion = &sKeyState_PendingReplicaDeletion
-var KeyState_Unavailable = &sKeyState_Unavailable
-var KeyState_Updating = &sKeyState_Updating
-
-var _KeyStorePasswordType = &s_KeyStorePasswordType
-
-var KeyUnavailableException = &sKeyUnavailableException
-var KeyUnavailableException_message = &sKeyUnavailableException_message
-
-var KeyUsageType = &sKeyUsageType
-var KeyUsageType_SIGN_VERIFY = &sKeyUsageType_SIGN_VERIFY
-var KeyUsageType_ENCRYPT_DECRYPT = &sKeyUsageType_ENCRYPT_DECRYPT
-var KeyUsageType_GENERATE_VERIFY_MAC = &sKeyUsageType_GENERATE_VERIFY_MAC
-var KeyUsageType_KEY_AGREEMENT = &sKeyUsageType_KEY_AGREEMENT
-var KeyUsageType_ENCAPSULATE_DECAPSULATE = &sKeyUsageType_ENCAPSULATE_DECAPSULATE
-
-var KMSInternalException = &sKMSInternalException
-var KMSInternalException_message = &sKMSInternalException_message
-
-var KMSInvalidMacException = &sKMSInvalidMacException
-var KMSInvalidMacException_message = &sKMSInvalidMacException_message
-
-var KMSInvalidSignatureException = &sKMSInvalidSignatureException
-var KMSInvalidSignatureException_message = &sKMSInvalidSignatureException_message
-
-var KMSInvalidStateException = &sKMSInvalidStateException
-var KMSInvalidStateException_message = &sKMSInvalidStateException_message
-
-var _KmsRequestIdType = &s_KmsRequestIdType
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _LimitType = &s_LimitType
-
-var MacAlgorithmSpec = &sMacAlgorithmSpec
-var MacAlgorithmSpec_HMAC_SHA_224 = &sMacAlgorithmSpec_HMAC_SHA_224
-var MacAlgorithmSpec_HMAC_SHA_256 = &sMacAlgorithmSpec_HMAC_SHA_256
-var MacAlgorithmSpec_HMAC_SHA_384 = &sMacAlgorithmSpec_HMAC_SHA_384
-var MacAlgorithmSpec_HMAC_SHA_512 = &sMacAlgorithmSpec_HMAC_SHA_512
-
-var _MacAlgorithmSpecList = &s_MacAlgorithmSpecList
-var _MacAlgorithmSpecList_member = &s_MacAlgorithmSpecList_member
-
-var MalformedPolicyDocumentException = &sMalformedPolicyDocumentException
-var MalformedPolicyDocumentException_message = &sMalformedPolicyDocumentException_message
-
-var _MarkerType = &s_MarkerType
-
-var MessageType = &sMessageType
-var MessageType_RAW = &sMessageType_RAW
-var MessageType_DIGEST = &sMessageType_DIGEST
-var MessageType_EXTERNAL_MU = &sMessageType_EXTERNAL_MU
-
-var MultiRegionConfiguration = &sMultiRegionConfiguration
-var MultiRegionConfiguration_MultiRegionKeyType = &sMultiRegionConfiguration_MultiRegionKeyType
-var MultiRegionConfiguration_PrimaryKey = &sMultiRegionConfiguration_PrimaryKey
-var MultiRegionConfiguration_ReplicaKeys = &sMultiRegionConfiguration_ReplicaKeys
-
-var MultiRegionKey = &sMultiRegionKey
-var MultiRegionKey_Arn = &sMultiRegionKey_Arn
-var MultiRegionKey_Region = &sMultiRegionKey_Region
-
-var _MultiRegionKeyList = &s_MultiRegionKeyList
-var _MultiRegionKeyList_member = &s_MultiRegionKeyList_member
-
-var MultiRegionKeyType = &sMultiRegionKeyType
-var MultiRegionKeyType_PRIMARY = &sMultiRegionKeyType_PRIMARY
-var MultiRegionKeyType_REPLICA = &sMultiRegionKeyType_REPLICA
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_message = &sNotFoundException_message
-
-var _NullableBooleanType = &s_NullableBooleanType
-
-var _NumberOfBytesType = &s_NumberOfBytesType
-
-var OriginType = &sOriginType
-var OriginType_AWS_KMS = &sOriginType_AWS_KMS
-var OriginType_EXTERNAL = &sOriginType_EXTERNAL
-var OriginType_AWS_CLOUDHSM = &sOriginType_AWS_CLOUDHSM
-var OriginType_EXTERNAL_KEY_STORE = &sOriginType_EXTERNAL_KEY_STORE
-
-var _PendingWindowInDaysType = &s_PendingWindowInDaysType
-
-var _PlaintextType = &s_PlaintextType
-
-var _PolicyNameList = &s_PolicyNameList
-var _PolicyNameList_member = &s_PolicyNameList_member
-
-var _PolicyNameType = &s_PolicyNameType
-
-var _PolicyType = &s_PolicyType
-
-var _PrincipalIdType = &s_PrincipalIdType
-
-var _PublicKeyType = &s_PublicKeyType
-
-var RecipientInfo = &sRecipientInfo
-var RecipientInfo_KeyEncryptionAlgorithm = &sRecipientInfo_KeyEncryptionAlgorithm
-var RecipientInfo_AttestationDocument = &sRecipientInfo_AttestationDocument
-
-var _RegionType = &s_RegionType
-
-var _ResourceOwnersList = &s_ResourceOwnersList
-var _ResourceOwnersList_member = &s_ResourceOwnersList_member
-
-var ResourceOwnerType = &sResourceOwnerType
-var ResourceOwnerType_SELF = &sResourceOwnerType_SELF
-var ResourceOwnerType_OTHER_ACCOUNTS_VIA_RAM = &sResourceOwnerType_OTHER_ACCOUNTS_VIA_RAM
-
-var _RotationPeriodInDaysType = &s_RotationPeriodInDaysType
-
-var _RotationsList = &s_RotationsList
-var _RotationsList_member = &s_RotationsList_member
-
-var RotationsListEntry = &sRotationsListEntry
-var RotationsListEntry_KeyId = &sRotationsListEntry_KeyId
-var RotationsListEntry_KeyMaterialId = &sRotationsListEntry_KeyMaterialId
-var RotationsListEntry_KeyMaterialDescription = &sRotationsListEntry_KeyMaterialDescription
-var RotationsListEntry_ImportState = &sRotationsListEntry_ImportState
-var RotationsListEntry_KeyMaterialState = &sRotationsListEntry_KeyMaterialState
-var RotationsListEntry_ExpirationModel = &sRotationsListEntry_ExpirationModel
-var RotationsListEntry_ValidTo = &sRotationsListEntry_ValidTo
-var RotationsListEntry_RotationDate = &sRotationsListEntry_RotationDate
-var RotationsListEntry_RotationType = &sRotationsListEntry_RotationType
-
-var RotationType = &sRotationType
-var RotationType_AUTOMATIC = &sRotationType_AUTOMATIC
-var RotationType_ON_DEMAND = &sRotationType_ON_DEMAND
-
-var _ServicePrincipalType = &s_ServicePrincipalType
-
-var SigningAlgorithmSpec = &sSigningAlgorithmSpec
-var SigningAlgorithmSpec_RSASSA_PSS_SHA_256 = &sSigningAlgorithmSpec_RSASSA_PSS_SHA_256
-var SigningAlgorithmSpec_RSASSA_PSS_SHA_384 = &sSigningAlgorithmSpec_RSASSA_PSS_SHA_384
-var SigningAlgorithmSpec_RSASSA_PSS_SHA_512 = &sSigningAlgorithmSpec_RSASSA_PSS_SHA_512
-var SigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_256 = &sSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_256
-var SigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_384 = &sSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_384
-var SigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_512 = &sSigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_512
-var SigningAlgorithmSpec_ECDSA_SHA_256 = &sSigningAlgorithmSpec_ECDSA_SHA_256
-var SigningAlgorithmSpec_ECDSA_SHA_384 = &sSigningAlgorithmSpec_ECDSA_SHA_384
-var SigningAlgorithmSpec_ECDSA_SHA_512 = &sSigningAlgorithmSpec_ECDSA_SHA_512
-var SigningAlgorithmSpec_SM2DSA = &sSigningAlgorithmSpec_SM2DSA
-var SigningAlgorithmSpec_ML_DSA_SHAKE_256 = &sSigningAlgorithmSpec_ML_DSA_SHAKE_256
-var SigningAlgorithmSpec_ED25519_SHA_512 = &sSigningAlgorithmSpec_ED25519_SHA_512
-var SigningAlgorithmSpec_ED25519_PH_SHA_512 = &sSigningAlgorithmSpec_ED25519_PH_SHA_512
-
-var _SigningAlgorithmSpecList = &s_SigningAlgorithmSpecList
-var _SigningAlgorithmSpecList_member = &s_SigningAlgorithmSpecList_member
-
-var Tag = &sTag
-var Tag_TagKey = &sTag_TagKey
-var Tag_TagValue = &sTag_TagValue
-
-var TagException = &sTagException
-var TagException_message = &sTagException_message
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagKeyType = &s_TagKeyType
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValueType = &s_TagValueType
-
-var _TrustAnchorCertificateType = &s_TrustAnchorCertificateType
-
-var UnsupportedOperationException = &sUnsupportedOperationException
-var UnsupportedOperationException_message = &sUnsupportedOperationException_message
-
-var WrappingKeySpec = &sWrappingKeySpec
-var WrappingKeySpec_RSA_2048 = &sWrappingKeySpec_RSA_2048
-var WrappingKeySpec_RSA_3072 = &sWrappingKeySpec_RSA_3072
-var WrappingKeySpec_RSA_4096 = &sWrappingKeySpec_RSA_4096
-var WrappingKeySpec_SM2 = &sWrappingKeySpec_SM2
-
-var XksKeyAlreadyInUseException = &sXksKeyAlreadyInUseException
-var XksKeyAlreadyInUseException_message = &sXksKeyAlreadyInUseException_message
-
-var XksKeyConfigurationType = &sXksKeyConfigurationType
-var XksKeyConfigurationType_Id = &sXksKeyConfigurationType_Id
-
-var _XksKeyIdType = &s_XksKeyIdType
-
-var XksKeyInvalidConfigurationException = &sXksKeyInvalidConfigurationException
-var XksKeyInvalidConfigurationException_message = &sXksKeyInvalidConfigurationException_message
-
-var XksKeyNotFoundException = &sXksKeyNotFoundException
-var XksKeyNotFoundException_message = &sXksKeyNotFoundException_message
-
-var _XksProxyAuthenticationAccessKeyIdType = &s_XksProxyAuthenticationAccessKeyIdType
-
-var XksProxyAuthenticationCredentialType = &sXksProxyAuthenticationCredentialType
-var XksProxyAuthenticationCredentialType_AccessKeyId = &sXksProxyAuthenticationCredentialType_AccessKeyId
-var XksProxyAuthenticationCredentialType_RawSecretAccessKey = &sXksProxyAuthenticationCredentialType_RawSecretAccessKey
-
-var _XksProxyAuthenticationRawSecretAccessKeyType = &s_XksProxyAuthenticationRawSecretAccessKeyType
-
-var XksProxyConfigurationType = &sXksProxyConfigurationType
-var XksProxyConfigurationType_Connectivity = &sXksProxyConfigurationType_Connectivity
-var XksProxyConfigurationType_AccessKeyId = &sXksProxyConfigurationType_AccessKeyId
-var XksProxyConfigurationType_UriEndpoint = &sXksProxyConfigurationType_UriEndpoint
-var XksProxyConfigurationType_UriPath = &sXksProxyConfigurationType_UriPath
-var XksProxyConfigurationType_VpcEndpointServiceName = &sXksProxyConfigurationType_VpcEndpointServiceName
-var XksProxyConfigurationType_VpcEndpointServiceOwner = &sXksProxyConfigurationType_VpcEndpointServiceOwner
-
-var XksProxyConnectivityType = &sXksProxyConnectivityType
-var XksProxyConnectivityType_PUBLIC_ENDPOINT = &sXksProxyConnectivityType_PUBLIC_ENDPOINT
-var XksProxyConnectivityType_VPC_ENDPOINT_SERVICE = &sXksProxyConnectivityType_VPC_ENDPOINT_SERVICE
-
-var XksProxyIncorrectAuthenticationCredentialException = &sXksProxyIncorrectAuthenticationCredentialException
-var XksProxyIncorrectAuthenticationCredentialException_message = &sXksProxyIncorrectAuthenticationCredentialException_message
-
-var XksProxyInvalidConfigurationException = &sXksProxyInvalidConfigurationException
-var XksProxyInvalidConfigurationException_message = &sXksProxyInvalidConfigurationException_message
-
-var XksProxyInvalidResponseException = &sXksProxyInvalidResponseException
-var XksProxyInvalidResponseException_message = &sXksProxyInvalidResponseException_message
-
-var XksProxyUriEndpointInUseException = &sXksProxyUriEndpointInUseException
-var XksProxyUriEndpointInUseException_message = &sXksProxyUriEndpointInUseException_message
-
-var _XksProxyUriEndpointType = &s_XksProxyUriEndpointType
-
-var XksProxyUriInUseException = &sXksProxyUriInUseException
-var XksProxyUriInUseException_message = &sXksProxyUriInUseException_message
-
-var _XksProxyUriPathType = &s_XksProxyUriPathType
-
-var XksProxyUriUnreachableException = &sXksProxyUriUnreachableException
-var XksProxyUriUnreachableException_message = &sXksProxyUriUnreachableException_message
-
-var XksProxyVpcEndpointServiceInUseException = &sXksProxyVpcEndpointServiceInUseException
-var XksProxyVpcEndpointServiceInUseException_message = &sXksProxyVpcEndpointServiceInUseException_message
-
-var XksProxyVpcEndpointServiceInvalidConfigurationException = &sXksProxyVpcEndpointServiceInvalidConfigurationException
-var XksProxyVpcEndpointServiceInvalidConfigurationException_message = &sXksProxyVpcEndpointServiceInvalidConfigurationException_message
-
-var _XksProxyVpcEndpointServiceNameType = &s_XksProxyVpcEndpointServiceNameType
-
-var XksProxyVpcEndpointServiceNotFoundException = &sXksProxyVpcEndpointServiceNotFoundException
-var XksProxyVpcEndpointServiceNotFoundException_message = &sXksProxyVpcEndpointServiceNotFoundException_message
-
-var CancelKeyDeletionRequest = &sCancelKeyDeletionRequest
-var CancelKeyDeletionRequest_KeyId = &sCancelKeyDeletionRequest_KeyId
-
-var CancelKeyDeletionResponse = &sCancelKeyDeletionResponse
-var CancelKeyDeletionResponse_KeyId = &sCancelKeyDeletionResponse_KeyId
-
-var ConnectCustomKeyStoreRequest = &sConnectCustomKeyStoreRequest
-var ConnectCustomKeyStoreRequest_CustomKeyStoreId = &sConnectCustomKeyStoreRequest_CustomKeyStoreId
-
-var ConnectCustomKeyStoreResponse = &sConnectCustomKeyStoreResponse
-
-var CreateAliasRequest = &sCreateAliasRequest
-var CreateAliasRequest_AliasName = &sCreateAliasRequest_AliasName
-var CreateAliasRequest_TargetKeyId = &sCreateAliasRequest_TargetKeyId
-
-var CreateCustomKeyStoreRequest = &sCreateCustomKeyStoreRequest
-var CreateCustomKeyStoreRequest_CustomKeyStoreName = &sCreateCustomKeyStoreRequest_CustomKeyStoreName
-var CreateCustomKeyStoreRequest_CloudHsmClusterId = &sCreateCustomKeyStoreRequest_CloudHsmClusterId
-var CreateCustomKeyStoreRequest_TrustAnchorCertificate = &sCreateCustomKeyStoreRequest_TrustAnchorCertificate
-var CreateCustomKeyStoreRequest_KeyStorePassword = &sCreateCustomKeyStoreRequest_KeyStorePassword
-var CreateCustomKeyStoreRequest_CustomKeyStoreType = &sCreateCustomKeyStoreRequest_CustomKeyStoreType
-var CreateCustomKeyStoreRequest_XksProxyUriEndpoint = &sCreateCustomKeyStoreRequest_XksProxyUriEndpoint
-var CreateCustomKeyStoreRequest_XksProxyUriPath = &sCreateCustomKeyStoreRequest_XksProxyUriPath
-var CreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName = &sCreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName
-var CreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner = &sCreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner
-var CreateCustomKeyStoreRequest_XksProxyAuthenticationCredential = &sCreateCustomKeyStoreRequest_XksProxyAuthenticationCredential
-var CreateCustomKeyStoreRequest_XksProxyConnectivity = &sCreateCustomKeyStoreRequest_XksProxyConnectivity
-
-var CreateCustomKeyStoreResponse = &sCreateCustomKeyStoreResponse
-var CreateCustomKeyStoreResponse_CustomKeyStoreId = &sCreateCustomKeyStoreResponse_CustomKeyStoreId
-
-var CreateGrantRequest = &sCreateGrantRequest
-var CreateGrantRequest_KeyId = &sCreateGrantRequest_KeyId
-var CreateGrantRequest_GranteePrincipal = &sCreateGrantRequest_GranteePrincipal
-var CreateGrantRequest_RetiringPrincipal = &sCreateGrantRequest_RetiringPrincipal
-var CreateGrantRequest_Operations = &sCreateGrantRequest_Operations
-var CreateGrantRequest_Constraints = &sCreateGrantRequest_Constraints
-var CreateGrantRequest_GrantTokens = &sCreateGrantRequest_GrantTokens
-var CreateGrantRequest_Name = &sCreateGrantRequest_Name
-var CreateGrantRequest_DryRun = &sCreateGrantRequest_DryRun
-var CreateGrantRequest_GranteeServicePrincipal = &sCreateGrantRequest_GranteeServicePrincipal
-var CreateGrantRequest_RetiringServicePrincipal = &sCreateGrantRequest_RetiringServicePrincipal
-
-var CreateGrantResponse = &sCreateGrantResponse
-var CreateGrantResponse_GrantToken = &sCreateGrantResponse_GrantToken
-var CreateGrantResponse_GrantId = &sCreateGrantResponse_GrantId
-
-var CreateKeyRequest = &sCreateKeyRequest
-var CreateKeyRequest_Policy = &sCreateKeyRequest_Policy
-var CreateKeyRequest_Description = &sCreateKeyRequest_Description
-var CreateKeyRequest_KeyUsage = &sCreateKeyRequest_KeyUsage
-var CreateKeyRequest_CustomerMasterKeySpec = &sCreateKeyRequest_CustomerMasterKeySpec
-var CreateKeyRequest_KeySpec = &sCreateKeyRequest_KeySpec
-var CreateKeyRequest_Origin = &sCreateKeyRequest_Origin
-var CreateKeyRequest_CustomKeyStoreId = &sCreateKeyRequest_CustomKeyStoreId
-var CreateKeyRequest_BypassPolicyLockoutSafetyCheck = &sCreateKeyRequest_BypassPolicyLockoutSafetyCheck
-var CreateKeyRequest_Tags = &sCreateKeyRequest_Tags
-var CreateKeyRequest_MultiRegion = &sCreateKeyRequest_MultiRegion
-var CreateKeyRequest_XksKeyId = &sCreateKeyRequest_XksKeyId
-
-var CreateKeyResponse = &sCreateKeyResponse
-var CreateKeyResponse_KeyMetadata = &sCreateKeyResponse_KeyMetadata
-
-var DecapsulateRequest = &sDecapsulateRequest
-var DecapsulateRequest_KeyId = &sDecapsulateRequest_KeyId
-var DecapsulateRequest_SharedSecretCiphertextBlob = &sDecapsulateRequest_SharedSecretCiphertextBlob
-var DecapsulateRequest_EncapsulationAlgorithm = &sDecapsulateRequest_EncapsulationAlgorithm
-var DecapsulateRequest_GrantTokens = &sDecapsulateRequest_GrantTokens
-var DecapsulateRequest_DryRun = &sDecapsulateRequest_DryRun
-
-var DecapsulateResponse = &sDecapsulateResponse
-var DecapsulateResponse_KeyId = &sDecapsulateResponse_KeyId
-var DecapsulateResponse_SharedSecret = &sDecapsulateResponse_SharedSecret
-var DecapsulateResponse_EncapsulationAlgorithm = &sDecapsulateResponse_EncapsulationAlgorithm
-
-var DecryptRequest = &sDecryptRequest
-var DecryptRequest_CiphertextBlob = &sDecryptRequest_CiphertextBlob
-var DecryptRequest_EncryptionContext = &sDecryptRequest_EncryptionContext
-var DecryptRequest_GrantTokens = &sDecryptRequest_GrantTokens
-var DecryptRequest_KeyId = &sDecryptRequest_KeyId
-var DecryptRequest_EncryptionAlgorithm = &sDecryptRequest_EncryptionAlgorithm
-var DecryptRequest_Recipient = &sDecryptRequest_Recipient
-var DecryptRequest_DryRun = &sDecryptRequest_DryRun
-var DecryptRequest_DryRunModifiers = &sDecryptRequest_DryRunModifiers
-
-var DecryptResponse = &sDecryptResponse
-var DecryptResponse_KeyId = &sDecryptResponse_KeyId
-var DecryptResponse_Plaintext = &sDecryptResponse_Plaintext
-var DecryptResponse_EncryptionAlgorithm = &sDecryptResponse_EncryptionAlgorithm
-var DecryptResponse_CiphertextForRecipient = &sDecryptResponse_CiphertextForRecipient
-var DecryptResponse_KeyMaterialId = &sDecryptResponse_KeyMaterialId
-
-var DeleteAliasRequest = &sDeleteAliasRequest
-var DeleteAliasRequest_AliasName = &sDeleteAliasRequest_AliasName
-
-var DeleteCustomKeyStoreRequest = &sDeleteCustomKeyStoreRequest
-var DeleteCustomKeyStoreRequest_CustomKeyStoreId = &sDeleteCustomKeyStoreRequest_CustomKeyStoreId
-
-var DeleteCustomKeyStoreResponse = &sDeleteCustomKeyStoreResponse
-
-var DeleteImportedKeyMaterialRequest = &sDeleteImportedKeyMaterialRequest
-var DeleteImportedKeyMaterialRequest_KeyId = &sDeleteImportedKeyMaterialRequest_KeyId
-var DeleteImportedKeyMaterialRequest_KeyMaterialId = &sDeleteImportedKeyMaterialRequest_KeyMaterialId
-
-var DeleteImportedKeyMaterialResponse = &sDeleteImportedKeyMaterialResponse
-var DeleteImportedKeyMaterialResponse_KeyId = &sDeleteImportedKeyMaterialResponse_KeyId
-var DeleteImportedKeyMaterialResponse_KeyMaterialId = &sDeleteImportedKeyMaterialResponse_KeyMaterialId
-
-var DeriveSharedSecretRequest = &sDeriveSharedSecretRequest
-var DeriveSharedSecretRequest_KeyId = &sDeriveSharedSecretRequest_KeyId
-var DeriveSharedSecretRequest_KeyAgreementAlgorithm = &sDeriveSharedSecretRequest_KeyAgreementAlgorithm
-var DeriveSharedSecretRequest_PublicKey = &sDeriveSharedSecretRequest_PublicKey
-var DeriveSharedSecretRequest_GrantTokens = &sDeriveSharedSecretRequest_GrantTokens
-var DeriveSharedSecretRequest_DryRun = &sDeriveSharedSecretRequest_DryRun
-var DeriveSharedSecretRequest_Recipient = &sDeriveSharedSecretRequest_Recipient
-
-var DeriveSharedSecretResponse = &sDeriveSharedSecretResponse
-var DeriveSharedSecretResponse_KeyId = &sDeriveSharedSecretResponse_KeyId
-var DeriveSharedSecretResponse_SharedSecret = &sDeriveSharedSecretResponse_SharedSecret
-var DeriveSharedSecretResponse_CiphertextForRecipient = &sDeriveSharedSecretResponse_CiphertextForRecipient
-var DeriveSharedSecretResponse_KeyAgreementAlgorithm = &sDeriveSharedSecretResponse_KeyAgreementAlgorithm
-var DeriveSharedSecretResponse_KeyOrigin = &sDeriveSharedSecretResponse_KeyOrigin
-
-var DescribeCustomKeyStoresRequest = &sDescribeCustomKeyStoresRequest
-var DescribeCustomKeyStoresRequest_CustomKeyStoreId = &sDescribeCustomKeyStoresRequest_CustomKeyStoreId
-var DescribeCustomKeyStoresRequest_CustomKeyStoreName = &sDescribeCustomKeyStoresRequest_CustomKeyStoreName
-var DescribeCustomKeyStoresRequest_Limit = &sDescribeCustomKeyStoresRequest_Limit
-var DescribeCustomKeyStoresRequest_Marker = &sDescribeCustomKeyStoresRequest_Marker
-
-var DescribeCustomKeyStoresResponse = &sDescribeCustomKeyStoresResponse
-var DescribeCustomKeyStoresResponse_CustomKeyStores = &sDescribeCustomKeyStoresResponse_CustomKeyStores
-var DescribeCustomKeyStoresResponse_NextMarker = &sDescribeCustomKeyStoresResponse_NextMarker
-var DescribeCustomKeyStoresResponse_Truncated = &sDescribeCustomKeyStoresResponse_Truncated
-
-var DescribeKeyRequest = &sDescribeKeyRequest
-var DescribeKeyRequest_KeyId = &sDescribeKeyRequest_KeyId
-var DescribeKeyRequest_GrantTokens = &sDescribeKeyRequest_GrantTokens
-
-var DescribeKeyResponse = &sDescribeKeyResponse
-var DescribeKeyResponse_KeyMetadata = &sDescribeKeyResponse_KeyMetadata
-
-var DisableKeyRequest = &sDisableKeyRequest
-var DisableKeyRequest_KeyId = &sDisableKeyRequest_KeyId
-
-var DisableKeyRotationRequest = &sDisableKeyRotationRequest
-var DisableKeyRotationRequest_KeyId = &sDisableKeyRotationRequest_KeyId
-
-var DisconnectCustomKeyStoreRequest = &sDisconnectCustomKeyStoreRequest
-var DisconnectCustomKeyStoreRequest_CustomKeyStoreId = &sDisconnectCustomKeyStoreRequest_CustomKeyStoreId
-
-var DisconnectCustomKeyStoreResponse = &sDisconnectCustomKeyStoreResponse
-
-var EnableKeyRequest = &sEnableKeyRequest
-var EnableKeyRequest_KeyId = &sEnableKeyRequest_KeyId
-
-var EnableKeyRotationRequest = &sEnableKeyRotationRequest
-var EnableKeyRotationRequest_KeyId = &sEnableKeyRotationRequest_KeyId
-var EnableKeyRotationRequest_RotationPeriodInDays = &sEnableKeyRotationRequest_RotationPeriodInDays
-
-var EncapsulateRequest = &sEncapsulateRequest
-var EncapsulateRequest_KeyId = &sEncapsulateRequest_KeyId
-var EncapsulateRequest_EncapsulationAlgorithm = &sEncapsulateRequest_EncapsulationAlgorithm
-var EncapsulateRequest_GrantTokens = &sEncapsulateRequest_GrantTokens
-var EncapsulateRequest_DryRun = &sEncapsulateRequest_DryRun
-
-var EncapsulateResponse = &sEncapsulateResponse
-var EncapsulateResponse_KeyId = &sEncapsulateResponse_KeyId
-var EncapsulateResponse_SharedSecret = &sEncapsulateResponse_SharedSecret
-var EncapsulateResponse_SharedSecretCiphertextBlob = &sEncapsulateResponse_SharedSecretCiphertextBlob
-var EncapsulateResponse_EncapsulationAlgorithm = &sEncapsulateResponse_EncapsulationAlgorithm
-
-var EncryptRequest = &sEncryptRequest
-var EncryptRequest_KeyId = &sEncryptRequest_KeyId
-var EncryptRequest_Plaintext = &sEncryptRequest_Plaintext
-var EncryptRequest_EncryptionContext = &sEncryptRequest_EncryptionContext
-var EncryptRequest_GrantTokens = &sEncryptRequest_GrantTokens
-var EncryptRequest_EncryptionAlgorithm = &sEncryptRequest_EncryptionAlgorithm
-var EncryptRequest_DryRun = &sEncryptRequest_DryRun
-
-var EncryptResponse = &sEncryptResponse
-var EncryptResponse_CiphertextBlob = &sEncryptResponse_CiphertextBlob
-var EncryptResponse_KeyId = &sEncryptResponse_KeyId
-var EncryptResponse_EncryptionAlgorithm = &sEncryptResponse_EncryptionAlgorithm
-
-var GenerateDataKeyRequest = &sGenerateDataKeyRequest
-var GenerateDataKeyRequest_KeyId = &sGenerateDataKeyRequest_KeyId
-var GenerateDataKeyRequest_EncryptionContext = &sGenerateDataKeyRequest_EncryptionContext
-var GenerateDataKeyRequest_NumberOfBytes = &sGenerateDataKeyRequest_NumberOfBytes
-var GenerateDataKeyRequest_KeySpec = &sGenerateDataKeyRequest_KeySpec
-var GenerateDataKeyRequest_GrantTokens = &sGenerateDataKeyRequest_GrantTokens
-var GenerateDataKeyRequest_Recipient = &sGenerateDataKeyRequest_Recipient
-var GenerateDataKeyRequest_DryRun = &sGenerateDataKeyRequest_DryRun
-
-var GenerateDataKeyResponse = &sGenerateDataKeyResponse
-var GenerateDataKeyResponse_CiphertextBlob = &sGenerateDataKeyResponse_CiphertextBlob
-var GenerateDataKeyResponse_Plaintext = &sGenerateDataKeyResponse_Plaintext
-var GenerateDataKeyResponse_KeyId = &sGenerateDataKeyResponse_KeyId
-var GenerateDataKeyResponse_CiphertextForRecipient = &sGenerateDataKeyResponse_CiphertextForRecipient
-var GenerateDataKeyResponse_KeyMaterialId = &sGenerateDataKeyResponse_KeyMaterialId
-
-var GenerateDataKeyPairRequest = &sGenerateDataKeyPairRequest
-var GenerateDataKeyPairRequest_EncryptionContext = &sGenerateDataKeyPairRequest_EncryptionContext
-var GenerateDataKeyPairRequest_KeyId = &sGenerateDataKeyPairRequest_KeyId
-var GenerateDataKeyPairRequest_KeyPairSpec = &sGenerateDataKeyPairRequest_KeyPairSpec
-var GenerateDataKeyPairRequest_GrantTokens = &sGenerateDataKeyPairRequest_GrantTokens
-var GenerateDataKeyPairRequest_Recipient = &sGenerateDataKeyPairRequest_Recipient
-var GenerateDataKeyPairRequest_DryRun = &sGenerateDataKeyPairRequest_DryRun
-
-var GenerateDataKeyPairResponse = &sGenerateDataKeyPairResponse
-var GenerateDataKeyPairResponse_PrivateKeyCiphertextBlob = &sGenerateDataKeyPairResponse_PrivateKeyCiphertextBlob
-var GenerateDataKeyPairResponse_PrivateKeyPlaintext = &sGenerateDataKeyPairResponse_PrivateKeyPlaintext
-var GenerateDataKeyPairResponse_PublicKey = &sGenerateDataKeyPairResponse_PublicKey
-var GenerateDataKeyPairResponse_KeyId = &sGenerateDataKeyPairResponse_KeyId
-var GenerateDataKeyPairResponse_KeyPairSpec = &sGenerateDataKeyPairResponse_KeyPairSpec
-var GenerateDataKeyPairResponse_CiphertextForRecipient = &sGenerateDataKeyPairResponse_CiphertextForRecipient
-var GenerateDataKeyPairResponse_KeyMaterialId = &sGenerateDataKeyPairResponse_KeyMaterialId
-
-var GenerateDataKeyPairWithoutPlaintextRequest = &sGenerateDataKeyPairWithoutPlaintextRequest
-var GenerateDataKeyPairWithoutPlaintextRequest_EncryptionContext = &sGenerateDataKeyPairWithoutPlaintextRequest_EncryptionContext
-var GenerateDataKeyPairWithoutPlaintextRequest_KeyId = &sGenerateDataKeyPairWithoutPlaintextRequest_KeyId
-var GenerateDataKeyPairWithoutPlaintextRequest_KeyPairSpec = &sGenerateDataKeyPairWithoutPlaintextRequest_KeyPairSpec
-var GenerateDataKeyPairWithoutPlaintextRequest_GrantTokens = &sGenerateDataKeyPairWithoutPlaintextRequest_GrantTokens
-var GenerateDataKeyPairWithoutPlaintextRequest_DryRun = &sGenerateDataKeyPairWithoutPlaintextRequest_DryRun
-
-var GenerateDataKeyPairWithoutPlaintextResponse = &sGenerateDataKeyPairWithoutPlaintextResponse
-var GenerateDataKeyPairWithoutPlaintextResponse_PrivateKeyCiphertextBlob = &sGenerateDataKeyPairWithoutPlaintextResponse_PrivateKeyCiphertextBlob
-var GenerateDataKeyPairWithoutPlaintextResponse_PublicKey = &sGenerateDataKeyPairWithoutPlaintextResponse_PublicKey
-var GenerateDataKeyPairWithoutPlaintextResponse_KeyId = &sGenerateDataKeyPairWithoutPlaintextResponse_KeyId
-var GenerateDataKeyPairWithoutPlaintextResponse_KeyPairSpec = &sGenerateDataKeyPairWithoutPlaintextResponse_KeyPairSpec
-var GenerateDataKeyPairWithoutPlaintextResponse_KeyMaterialId = &sGenerateDataKeyPairWithoutPlaintextResponse_KeyMaterialId
-
-var GenerateDataKeyWithoutPlaintextRequest = &sGenerateDataKeyWithoutPlaintextRequest
-var GenerateDataKeyWithoutPlaintextRequest_KeyId = &sGenerateDataKeyWithoutPlaintextRequest_KeyId
-var GenerateDataKeyWithoutPlaintextRequest_EncryptionContext = &sGenerateDataKeyWithoutPlaintextRequest_EncryptionContext
-var GenerateDataKeyWithoutPlaintextRequest_KeySpec = &sGenerateDataKeyWithoutPlaintextRequest_KeySpec
-var GenerateDataKeyWithoutPlaintextRequest_NumberOfBytes = &sGenerateDataKeyWithoutPlaintextRequest_NumberOfBytes
-var GenerateDataKeyWithoutPlaintextRequest_GrantTokens = &sGenerateDataKeyWithoutPlaintextRequest_GrantTokens
-var GenerateDataKeyWithoutPlaintextRequest_DryRun = &sGenerateDataKeyWithoutPlaintextRequest_DryRun
-
-var GenerateDataKeyWithoutPlaintextResponse = &sGenerateDataKeyWithoutPlaintextResponse
-var GenerateDataKeyWithoutPlaintextResponse_CiphertextBlob = &sGenerateDataKeyWithoutPlaintextResponse_CiphertextBlob
-var GenerateDataKeyWithoutPlaintextResponse_KeyId = &sGenerateDataKeyWithoutPlaintextResponse_KeyId
-var GenerateDataKeyWithoutPlaintextResponse_KeyMaterialId = &sGenerateDataKeyWithoutPlaintextResponse_KeyMaterialId
-
-var GenerateMacRequest = &sGenerateMacRequest
-var GenerateMacRequest_Message = &sGenerateMacRequest_Message
-var GenerateMacRequest_KeyId = &sGenerateMacRequest_KeyId
-var GenerateMacRequest_MacAlgorithm = &sGenerateMacRequest_MacAlgorithm
-var GenerateMacRequest_GrantTokens = &sGenerateMacRequest_GrantTokens
-var GenerateMacRequest_DryRun = &sGenerateMacRequest_DryRun
-
-var GenerateMacResponse = &sGenerateMacResponse
-var GenerateMacResponse_Mac = &sGenerateMacResponse_Mac
-var GenerateMacResponse_MacAlgorithm = &sGenerateMacResponse_MacAlgorithm
-var GenerateMacResponse_KeyId = &sGenerateMacResponse_KeyId
-
-var GenerateRandomRequest = &sGenerateRandomRequest
-var GenerateRandomRequest_NumberOfBytes = &sGenerateRandomRequest_NumberOfBytes
-var GenerateRandomRequest_CustomKeyStoreId = &sGenerateRandomRequest_CustomKeyStoreId
-var GenerateRandomRequest_Recipient = &sGenerateRandomRequest_Recipient
-
-var GenerateRandomResponse = &sGenerateRandomResponse
-var GenerateRandomResponse_Plaintext = &sGenerateRandomResponse_Plaintext
-var GenerateRandomResponse_CiphertextForRecipient = &sGenerateRandomResponse_CiphertextForRecipient
-
-var GetKeyLastUsageRequest = &sGetKeyLastUsageRequest
-var GetKeyLastUsageRequest_KeyId = &sGetKeyLastUsageRequest_KeyId
-
-var GetKeyLastUsageResponse = &sGetKeyLastUsageResponse
-var GetKeyLastUsageResponse_KeyId = &sGetKeyLastUsageResponse_KeyId
-var GetKeyLastUsageResponse_KeyLastUsage = &sGetKeyLastUsageResponse_KeyLastUsage
-var GetKeyLastUsageResponse_TrackingStartDate = &sGetKeyLastUsageResponse_TrackingStartDate
-var GetKeyLastUsageResponse_KeyCreationDate = &sGetKeyLastUsageResponse_KeyCreationDate
-
-var GetKeyPolicyRequest = &sGetKeyPolicyRequest
-var GetKeyPolicyRequest_KeyId = &sGetKeyPolicyRequest_KeyId
-var GetKeyPolicyRequest_PolicyName = &sGetKeyPolicyRequest_PolicyName
-
-var GetKeyPolicyResponse = &sGetKeyPolicyResponse
-var GetKeyPolicyResponse_Policy = &sGetKeyPolicyResponse_Policy
-var GetKeyPolicyResponse_PolicyName = &sGetKeyPolicyResponse_PolicyName
-
-var GetKeyRotationStatusRequest = &sGetKeyRotationStatusRequest
-var GetKeyRotationStatusRequest_KeyId = &sGetKeyRotationStatusRequest_KeyId
-
-var GetKeyRotationStatusResponse = &sGetKeyRotationStatusResponse
-var GetKeyRotationStatusResponse_KeyRotationEnabled = &sGetKeyRotationStatusResponse_KeyRotationEnabled
-var GetKeyRotationStatusResponse_KeyId = &sGetKeyRotationStatusResponse_KeyId
-var GetKeyRotationStatusResponse_RotationPeriodInDays = &sGetKeyRotationStatusResponse_RotationPeriodInDays
-var GetKeyRotationStatusResponse_NextRotationDate = &sGetKeyRotationStatusResponse_NextRotationDate
-var GetKeyRotationStatusResponse_OnDemandRotationStartDate = &sGetKeyRotationStatusResponse_OnDemandRotationStartDate
-
-var GetParametersForImportRequest = &sGetParametersForImportRequest
-var GetParametersForImportRequest_KeyId = &sGetParametersForImportRequest_KeyId
-var GetParametersForImportRequest_WrappingAlgorithm = &sGetParametersForImportRequest_WrappingAlgorithm
-var GetParametersForImportRequest_WrappingKeySpec = &sGetParametersForImportRequest_WrappingKeySpec
-
-var GetParametersForImportResponse = &sGetParametersForImportResponse
-var GetParametersForImportResponse_KeyId = &sGetParametersForImportResponse_KeyId
-var GetParametersForImportResponse_ImportToken = &sGetParametersForImportResponse_ImportToken
-var GetParametersForImportResponse_PublicKey = &sGetParametersForImportResponse_PublicKey
-var GetParametersForImportResponse_ParametersValidTo = &sGetParametersForImportResponse_ParametersValidTo
-
-var GetPublicKeyRequest = &sGetPublicKeyRequest
-var GetPublicKeyRequest_KeyId = &sGetPublicKeyRequest_KeyId
-var GetPublicKeyRequest_GrantTokens = &sGetPublicKeyRequest_GrantTokens
-
-var GetPublicKeyResponse = &sGetPublicKeyResponse
-var GetPublicKeyResponse_KeyId = &sGetPublicKeyResponse_KeyId
-var GetPublicKeyResponse_PublicKey = &sGetPublicKeyResponse_PublicKey
-var GetPublicKeyResponse_CustomerMasterKeySpec = &sGetPublicKeyResponse_CustomerMasterKeySpec
-var GetPublicKeyResponse_KeySpec = &sGetPublicKeyResponse_KeySpec
-var GetPublicKeyResponse_KeyUsage = &sGetPublicKeyResponse_KeyUsage
-var GetPublicKeyResponse_EncryptionAlgorithms = &sGetPublicKeyResponse_EncryptionAlgorithms
-var GetPublicKeyResponse_SigningAlgorithms = &sGetPublicKeyResponse_SigningAlgorithms
-var GetPublicKeyResponse_KeyAgreementAlgorithms = &sGetPublicKeyResponse_KeyAgreementAlgorithms
-var GetPublicKeyResponse_EncapsulationAlgorithms = &sGetPublicKeyResponse_EncapsulationAlgorithms
-
-var ImportKeyMaterialRequest = &sImportKeyMaterialRequest
-var ImportKeyMaterialRequest_KeyId = &sImportKeyMaterialRequest_KeyId
-var ImportKeyMaterialRequest_ImportToken = &sImportKeyMaterialRequest_ImportToken
-var ImportKeyMaterialRequest_EncryptedKeyMaterial = &sImportKeyMaterialRequest_EncryptedKeyMaterial
-var ImportKeyMaterialRequest_ValidTo = &sImportKeyMaterialRequest_ValidTo
-var ImportKeyMaterialRequest_ExpirationModel = &sImportKeyMaterialRequest_ExpirationModel
-var ImportKeyMaterialRequest_ImportType = &sImportKeyMaterialRequest_ImportType
-var ImportKeyMaterialRequest_KeyMaterialDescription = &sImportKeyMaterialRequest_KeyMaterialDescription
-var ImportKeyMaterialRequest_KeyMaterialId = &sImportKeyMaterialRequest_KeyMaterialId
-
-var ImportKeyMaterialResponse = &sImportKeyMaterialResponse
-var ImportKeyMaterialResponse_KeyId = &sImportKeyMaterialResponse_KeyId
-var ImportKeyMaterialResponse_KeyMaterialId = &sImportKeyMaterialResponse_KeyMaterialId
-
-var ListAliasesRequest = &sListAliasesRequest
-var ListAliasesRequest_KeyId = &sListAliasesRequest_KeyId
-var ListAliasesRequest_Limit = &sListAliasesRequest_Limit
-var ListAliasesRequest_Marker = &sListAliasesRequest_Marker
-
-var ListAliasesResponse = &sListAliasesResponse
-var ListAliasesResponse_Aliases = &sListAliasesResponse_Aliases
-var ListAliasesResponse_NextMarker = &sListAliasesResponse_NextMarker
-var ListAliasesResponse_Truncated = &sListAliasesResponse_Truncated
-
-var ListGrantsRequest = &sListGrantsRequest
-var ListGrantsRequest_Limit = &sListGrantsRequest_Limit
-var ListGrantsRequest_Marker = &sListGrantsRequest_Marker
-var ListGrantsRequest_KeyId = &sListGrantsRequest_KeyId
-var ListGrantsRequest_GrantId = &sListGrantsRequest_GrantId
-var ListGrantsRequest_GranteePrincipal = &sListGrantsRequest_GranteePrincipal
-var ListGrantsRequest_GranteeServicePrincipal = &sListGrantsRequest_GranteeServicePrincipal
-
-var ListGrantsResponse = &sListGrantsResponse
-var ListGrantsResponse_Grants = &sListGrantsResponse_Grants
-var ListGrantsResponse_NextMarker = &sListGrantsResponse_NextMarker
-var ListGrantsResponse_Truncated = &sListGrantsResponse_Truncated
-
-var ListKeyPoliciesRequest = &sListKeyPoliciesRequest
-var ListKeyPoliciesRequest_KeyId = &sListKeyPoliciesRequest_KeyId
-var ListKeyPoliciesRequest_Limit = &sListKeyPoliciesRequest_Limit
-var ListKeyPoliciesRequest_Marker = &sListKeyPoliciesRequest_Marker
-
-var ListKeyPoliciesResponse = &sListKeyPoliciesResponse
-var ListKeyPoliciesResponse_PolicyNames = &sListKeyPoliciesResponse_PolicyNames
-var ListKeyPoliciesResponse_NextMarker = &sListKeyPoliciesResponse_NextMarker
-var ListKeyPoliciesResponse_Truncated = &sListKeyPoliciesResponse_Truncated
-
-var ListKeyRotationsRequest = &sListKeyRotationsRequest
-var ListKeyRotationsRequest_KeyId = &sListKeyRotationsRequest_KeyId
-var ListKeyRotationsRequest_IncludeKeyMaterial = &sListKeyRotationsRequest_IncludeKeyMaterial
-var ListKeyRotationsRequest_Limit = &sListKeyRotationsRequest_Limit
-var ListKeyRotationsRequest_Marker = &sListKeyRotationsRequest_Marker
-
-var ListKeyRotationsResponse = &sListKeyRotationsResponse
-var ListKeyRotationsResponse_Rotations = &sListKeyRotationsResponse_Rotations
-var ListKeyRotationsResponse_NextMarker = &sListKeyRotationsResponse_NextMarker
-var ListKeyRotationsResponse_Truncated = &sListKeyRotationsResponse_Truncated
-
-var ListKeysRequest = &sListKeysRequest
-var ListKeysRequest_Limit = &sListKeysRequest_Limit
-var ListKeysRequest_Marker = &sListKeysRequest_Marker
-var ListKeysRequest_ResourceOwners = &sListKeysRequest_ResourceOwners
-
-var ListKeysResponse = &sListKeysResponse
-var ListKeysResponse_Keys = &sListKeysResponse_Keys
-var ListKeysResponse_NextMarker = &sListKeysResponse_NextMarker
-var ListKeysResponse_Truncated = &sListKeysResponse_Truncated
-
-var ListResourceTagsRequest = &sListResourceTagsRequest
-var ListResourceTagsRequest_KeyId = &sListResourceTagsRequest_KeyId
-var ListResourceTagsRequest_Limit = &sListResourceTagsRequest_Limit
-var ListResourceTagsRequest_Marker = &sListResourceTagsRequest_Marker
-
-var ListResourceTagsResponse = &sListResourceTagsResponse
-var ListResourceTagsResponse_Tags = &sListResourceTagsResponse_Tags
-var ListResourceTagsResponse_NextMarker = &sListResourceTagsResponse_NextMarker
-var ListResourceTagsResponse_Truncated = &sListResourceTagsResponse_Truncated
-
-var ListRetirableGrantsRequest = &sListRetirableGrantsRequest
-var ListRetirableGrantsRequest_Limit = &sListRetirableGrantsRequest_Limit
-var ListRetirableGrantsRequest_Marker = &sListRetirableGrantsRequest_Marker
-var ListRetirableGrantsRequest_RetiringPrincipal = &sListRetirableGrantsRequest_RetiringPrincipal
-var ListRetirableGrantsRequest_RetiringServicePrincipal = &sListRetirableGrantsRequest_RetiringServicePrincipal
-
-var PutKeyPolicyRequest = &sPutKeyPolicyRequest
-var PutKeyPolicyRequest_KeyId = &sPutKeyPolicyRequest_KeyId
-var PutKeyPolicyRequest_PolicyName = &sPutKeyPolicyRequest_PolicyName
-var PutKeyPolicyRequest_Policy = &sPutKeyPolicyRequest_Policy
-var PutKeyPolicyRequest_BypassPolicyLockoutSafetyCheck = &sPutKeyPolicyRequest_BypassPolicyLockoutSafetyCheck
-
-var ReEncryptRequest = &sReEncryptRequest
-var ReEncryptRequest_CiphertextBlob = &sReEncryptRequest_CiphertextBlob
-var ReEncryptRequest_SourceEncryptionContext = &sReEncryptRequest_SourceEncryptionContext
-var ReEncryptRequest_SourceKeyId = &sReEncryptRequest_SourceKeyId
-var ReEncryptRequest_DestinationKeyId = &sReEncryptRequest_DestinationKeyId
-var ReEncryptRequest_DestinationEncryptionContext = &sReEncryptRequest_DestinationEncryptionContext
-var ReEncryptRequest_SourceEncryptionAlgorithm = &sReEncryptRequest_SourceEncryptionAlgorithm
-var ReEncryptRequest_DestinationEncryptionAlgorithm = &sReEncryptRequest_DestinationEncryptionAlgorithm
-var ReEncryptRequest_GrantTokens = &sReEncryptRequest_GrantTokens
-var ReEncryptRequest_DryRun = &sReEncryptRequest_DryRun
-var ReEncryptRequest_DryRunModifiers = &sReEncryptRequest_DryRunModifiers
-
-var ReEncryptResponse = &sReEncryptResponse
-var ReEncryptResponse_CiphertextBlob = &sReEncryptResponse_CiphertextBlob
-var ReEncryptResponse_SourceKeyId = &sReEncryptResponse_SourceKeyId
-var ReEncryptResponse_KeyId = &sReEncryptResponse_KeyId
-var ReEncryptResponse_SourceEncryptionAlgorithm = &sReEncryptResponse_SourceEncryptionAlgorithm
-var ReEncryptResponse_DestinationEncryptionAlgorithm = &sReEncryptResponse_DestinationEncryptionAlgorithm
-var ReEncryptResponse_SourceKeyMaterialId = &sReEncryptResponse_SourceKeyMaterialId
-var ReEncryptResponse_DestinationKeyMaterialId = &sReEncryptResponse_DestinationKeyMaterialId
-
-var ReplicateKeyRequest = &sReplicateKeyRequest
-var ReplicateKeyRequest_KeyId = &sReplicateKeyRequest_KeyId
-var ReplicateKeyRequest_ReplicaRegion = &sReplicateKeyRequest_ReplicaRegion
-var ReplicateKeyRequest_Policy = &sReplicateKeyRequest_Policy
-var ReplicateKeyRequest_BypassPolicyLockoutSafetyCheck = &sReplicateKeyRequest_BypassPolicyLockoutSafetyCheck
-var ReplicateKeyRequest_Description = &sReplicateKeyRequest_Description
-var ReplicateKeyRequest_Tags = &sReplicateKeyRequest_Tags
-
-var ReplicateKeyResponse = &sReplicateKeyResponse
-var ReplicateKeyResponse_ReplicaKeyMetadata = &sReplicateKeyResponse_ReplicaKeyMetadata
-var ReplicateKeyResponse_ReplicaPolicy = &sReplicateKeyResponse_ReplicaPolicy
-var ReplicateKeyResponse_ReplicaTags = &sReplicateKeyResponse_ReplicaTags
-
-var RetireGrantRequest = &sRetireGrantRequest
-var RetireGrantRequest_GrantToken = &sRetireGrantRequest_GrantToken
-var RetireGrantRequest_KeyId = &sRetireGrantRequest_KeyId
-var RetireGrantRequest_GrantId = &sRetireGrantRequest_GrantId
-var RetireGrantRequest_DryRun = &sRetireGrantRequest_DryRun
-
-var RevokeGrantRequest = &sRevokeGrantRequest
-var RevokeGrantRequest_KeyId = &sRevokeGrantRequest_KeyId
-var RevokeGrantRequest_GrantId = &sRevokeGrantRequest_GrantId
-var RevokeGrantRequest_DryRun = &sRevokeGrantRequest_DryRun
-
-var RotateKeyOnDemandRequest = &sRotateKeyOnDemandRequest
-var RotateKeyOnDemandRequest_KeyId = &sRotateKeyOnDemandRequest_KeyId
-
-var RotateKeyOnDemandResponse = &sRotateKeyOnDemandResponse
-var RotateKeyOnDemandResponse_KeyId = &sRotateKeyOnDemandResponse_KeyId
-
-var ScheduleKeyDeletionRequest = &sScheduleKeyDeletionRequest
-var ScheduleKeyDeletionRequest_KeyId = &sScheduleKeyDeletionRequest_KeyId
-var ScheduleKeyDeletionRequest_PendingWindowInDays = &sScheduleKeyDeletionRequest_PendingWindowInDays
-
-var ScheduleKeyDeletionResponse = &sScheduleKeyDeletionResponse
-var ScheduleKeyDeletionResponse_KeyId = &sScheduleKeyDeletionResponse_KeyId
-var ScheduleKeyDeletionResponse_DeletionDate = &sScheduleKeyDeletionResponse_DeletionDate
-var ScheduleKeyDeletionResponse_KeyState = &sScheduleKeyDeletionResponse_KeyState
-var ScheduleKeyDeletionResponse_PendingWindowInDays = &sScheduleKeyDeletionResponse_PendingWindowInDays
-
-var SignRequest = &sSignRequest
-var SignRequest_KeyId = &sSignRequest_KeyId
-var SignRequest_Message = &sSignRequest_Message
-var SignRequest_MessageType = &sSignRequest_MessageType
-var SignRequest_GrantTokens = &sSignRequest_GrantTokens
-var SignRequest_SigningAlgorithm = &sSignRequest_SigningAlgorithm
-var SignRequest_DryRun = &sSignRequest_DryRun
-
-var SignResponse = &sSignResponse
-var SignResponse_KeyId = &sSignResponse_KeyId
-var SignResponse_Signature = &sSignResponse_Signature
-var SignResponse_SigningAlgorithm = &sSignResponse_SigningAlgorithm
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_KeyId = &sTagResourceRequest_KeyId
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_KeyId = &sUntagResourceRequest_KeyId
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UpdateAliasRequest = &sUpdateAliasRequest
-var UpdateAliasRequest_AliasName = &sUpdateAliasRequest_AliasName
-var UpdateAliasRequest_TargetKeyId = &sUpdateAliasRequest_TargetKeyId
-
-var UpdateCustomKeyStoreRequest = &sUpdateCustomKeyStoreRequest
-var UpdateCustomKeyStoreRequest_CustomKeyStoreId = &sUpdateCustomKeyStoreRequest_CustomKeyStoreId
-var UpdateCustomKeyStoreRequest_NewCustomKeyStoreName = &sUpdateCustomKeyStoreRequest_NewCustomKeyStoreName
-var UpdateCustomKeyStoreRequest_KeyStorePassword = &sUpdateCustomKeyStoreRequest_KeyStorePassword
-var UpdateCustomKeyStoreRequest_CloudHsmClusterId = &sUpdateCustomKeyStoreRequest_CloudHsmClusterId
-var UpdateCustomKeyStoreRequest_XksProxyUriEndpoint = &sUpdateCustomKeyStoreRequest_XksProxyUriEndpoint
-var UpdateCustomKeyStoreRequest_XksProxyUriPath = &sUpdateCustomKeyStoreRequest_XksProxyUriPath
-var UpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName = &sUpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName
-var UpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner = &sUpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner
-var UpdateCustomKeyStoreRequest_XksProxyAuthenticationCredential = &sUpdateCustomKeyStoreRequest_XksProxyAuthenticationCredential
-var UpdateCustomKeyStoreRequest_XksProxyConnectivity = &sUpdateCustomKeyStoreRequest_XksProxyConnectivity
-
-var UpdateCustomKeyStoreResponse = &sUpdateCustomKeyStoreResponse
-
-var UpdateKeyDescriptionRequest = &sUpdateKeyDescriptionRequest
-var UpdateKeyDescriptionRequest_KeyId = &sUpdateKeyDescriptionRequest_KeyId
-var UpdateKeyDescriptionRequest_Description = &sUpdateKeyDescriptionRequest_Description
-
-var UpdatePrimaryRegionRequest = &sUpdatePrimaryRegionRequest
-var UpdatePrimaryRegionRequest_KeyId = &sUpdatePrimaryRegionRequest_KeyId
-var UpdatePrimaryRegionRequest_PrimaryRegion = &sUpdatePrimaryRegionRequest_PrimaryRegion
-
-var VerifyRequest = &sVerifyRequest
-var VerifyRequest_KeyId = &sVerifyRequest_KeyId
-var VerifyRequest_Message = &sVerifyRequest_Message
-var VerifyRequest_MessageType = &sVerifyRequest_MessageType
-var VerifyRequest_Signature = &sVerifyRequest_Signature
-var VerifyRequest_SigningAlgorithm = &sVerifyRequest_SigningAlgorithm
-var VerifyRequest_GrantTokens = &sVerifyRequest_GrantTokens
-var VerifyRequest_DryRun = &sVerifyRequest_DryRun
-
-var VerifyMacRequest = &sVerifyMacRequest
-var VerifyMacRequest_Message = &sVerifyMacRequest_Message
-var VerifyMacRequest_KeyId = &sVerifyMacRequest_KeyId
-var VerifyMacRequest_MacAlgorithm = &sVerifyMacRequest_MacAlgorithm
-var VerifyMacRequest_Mac = &sVerifyMacRequest_Mac
-var VerifyMacRequest_GrantTokens = &sVerifyMacRequest_GrantTokens
-var VerifyMacRequest_DryRun = &sVerifyMacRequest_DryRun
-
-var VerifyMacResponse = &sVerifyMacResponse
-var VerifyMacResponse_KeyId = &sVerifyMacResponse_KeyId
-var VerifyMacResponse_MacValid = &sVerifyMacResponse_MacValid
-var VerifyMacResponse_MacAlgorithm = &sVerifyMacResponse_MacAlgorithm
-
-var VerifyResponse = &sVerifyResponse
-var VerifyResponse_KeyId = &sVerifyResponse_KeyId
-var VerifyResponse_SignatureValid = &sVerifyResponse_SignatureValid
-var VerifyResponse_SigningAlgorithm = &sVerifyResponse_SigningAlgorithm
-
-var TrentService = &smithy.ServiceSchema{Schema: &s_TrentService, Version: "2014-11-01"}
+var sIqIr = s(&iIqIr, nil, nil, kO, &eIqIr)
+var slMkx = s(&ilMkx, nil, nil, kO, &elMkx)
+var svstQ = s(&ivstQ, nil, nil, kO, &evstQ)
+var s9VjJ = s(&i9VjJ, nil, nil, kO, &e9VjJ)
+var sYiYo = s(&iYiYo, nil, nil, kO, &eYiYo)
+var sXfSL = s(&iXfSL, nil, nil, kO, &eXfSL)
+var sgK0I = s(&igK0I, nil, nil, kO, &egK0I)
+var s647G = s(&i647G, nil, nil, kO, &e647G)
+var sqPmR = s(&iqPmR, nil, nil, kO, &eqPmR)
+var sIh2B = s(&iIh2B, nil, nil, kO, &eIh2B)
+var sOR9K = s(&iOR9K, nil, nil, kO, &eOR9K)
+var sm4a0 = s(&im4a0, nil, nil, kO, &em4a0)
+var sNfYY = s(&iNfYY, nil, nil, kO, &eNfYY)
+var sEUEY = s(&iEUEY, nil, nil, kO, &eEUEY)
+var sbP2K = s(&ibP2K, nil, nil, kO, &ebP2K)
+var ssoP7 = s(&isoP7, nil, nil, kO, &esoP7)
+var s8dqv = s(&i8dqv, nil, nil, kO, &e8dqv)
+var sjqAo = s(&ijqAo, nil, nil, kO, &ejqAo)
+var sc17o = s(&ic17o, nil, nil, kO, &ec17o)
+var sEdn7 = s(&iEdn7, nil, nil, kO, &eEdn7)
+var sqUaY = s(&iqUaY, nil, nil, kO, &eqUaY)
+var smg3j = s(&img3j, nil, nil, kO, &emg3j)
+var s1YxY = s(&i1YxY, nil, nil, kO, &e1YxY)
+var s8F2Y = s(&i8F2Y, nil, nil, kO, &e8F2Y)
+var sHSC9 = s(&iHSC9, nil, nil, kO, &eHSC9)
+var s58sK = s(&i58sK, nil, nil, kO, &e58sK)
+var s7O2N = s(&i7O2N, nil, nil, kO, &e7O2N)
+var sbDic = s(&ibDic, nil, nil, kO, &ebDic)
+var sCpJR = s(&iCpJR, nil, nil, kO, &eCpJR)
+var sqQs9 = s(&iqQs9, nil, nil, kO, &eqQs9)
+var sn976 = s(&in976, nil, nil, kO, &en976)
+var sxk0E = s(&ixk0E, nil, nil, kO, &exk0E)
+var sImQl = s(&iImQl, nil, nil, kO, &eImQl)
+var sNM4Z = s(&iNM4Z, nil, nil, kO, &eNM4Z)
+var suNqo = s(&iuNqo, nil, nil, kO, &euNqo)
+var shRmc = s(&ihRmc, nil, nil, kO, &ehRmc)
+var srNrO = s(&irNrO, nil, nil, kO, &erNrO)
+var sxwQA = s(&ixwQA, nil, nil, kO, &exwQA)
+var si4hA = s(&ii4hA, nil, nil, kO, &ei4hA)
+var suwA0 = s(&iuwA0, nil, nil, kO, &euwA0)
+var s6Ayq = s(&i6Ayq, nil, nil, kO, &e6Ayq)
+var sF5Pq = s(&iF5Pq, nil, nil, kO, &eF5Pq)
+var skUdD = s(&ikUdD, nil, nil, kO, &ekUdD)
+var sAl4I = s(&iAl4I, nil, nil, kO, &eAl4I)
+var sxM7Q = s(&ixM7Q, nil, nil, kO, &exM7Q)
+var sPaTt = s(&iPaTt, nil, nil, kO, &ePaTt)
+var sqNJ9 = s(&iqNJ9, nil, nil, kO, &eqNJ9)
+var sWse2 = s(&iWse2, nil, nil, kO, &eWse2)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s99uP = s(&i99uP, nil, nil, kO, &e99uP)
+var sr5MH = s(&ir5MH, nil, nil, kO, &er5MH)
+var snnAo = s(&innAo, nil, nil, kO, &ennAo)
+var spFb1 = s(&ipFb1, nil, nil, kO, &epFb1)
+var s4tuv = s(&i4tuv, nil, nil, kO, &e4tuv)
+var sYo4E = s(&iYo4E, nil, nil, kO, &eYo4E)
+var sQdEh = s(&iQdEh, nil, &t1, kV, &eQdEh)
+var sSujJ = s(&iSujJ, nil, nil, ks, &eSujJ)
+var sGjgi = s(&iGjgi, &mGjgi, nil, ke, &eGjgi)
+var ssxXq = f("RSAES_PKCS1_V1_5", &pUnit, nil, nil, kT, &esxXq)
+var sBw0i = f("RSAES_OAEP_SHA_1", &pUnit, nil, nil, kT, &eBw0i)
+var sWewM = f("RSAES_OAEP_SHA_256", &pUnit, nil, nil, kT, &eWewM)
+var sCXVK = f("RSA_AES_KEY_WRAP_SHA_1", &pUnit, nil, nil, kT, &eCXVK)
+var syrIf = f("RSA_AES_KEY_WRAP_SHA_256", &pUnit, nil, nil, kT, &eyrIf)
+var sfTCW = f("SM2PKE", &pUnit, nil, nil, kT, &efTCW)
+var sfr3J = s(&ifr3J, &mfr3J, nil, kL, &efr3J)
+var szQ5h = f("member", &iCbFD, &mCbFD, nil, kT, &ezQ5h)
+var sCbFD = s(&iCbFD, &mCbFD, nil, kT, &eCbFD)
+var skjoK = f("AliasName", &iZbbc, nil, nil, ks, &ekjoK)
+var s2YKi = f("AliasArn", &iUcDb, nil, nil, ks, &e2YKi)
+var s6BYp = f("TargetKeyId", &iycoz, nil, nil, ks, &e6BYp)
+var sZKkI = f("CreationDate", &irPZ3, nil, nil, kt, &eZKkI)
+var sdSZA = f("LastUpdatedDate", &irPZ3, nil, nil, kt, &edSZA)
+var sZbbc = s(&iZbbc, nil, nil, ks, &eZbbc)
+var sv1yG = s(&iv1yG, &mv1yG, &t2, kT, &ev1yG)
+var sKdGq = f("message", &i36x9, nil, nil, ks, &eKdGq)
+var sUcDb = s(&iUcDb, nil, nil, ks, &eUcDb)
+var sZBOg = s(&iZBOg, nil, nil, kb, &eZBOg)
+var sTB5D = s(&iTB5D, nil, nil, ks, &eTB5D)
+var sObgJ = s(&iObgJ, nil, nil, ks, &eObgJ)
+var syVy1 = s(&iyVy1, nil, nil, ks, &eyVy1)
+var s0Rrf = s(&i0Rrf, nil, nil, kz, &e0Rrf)
+var suZCe = s(&iuZCe, nil, nil, kb, &euZCe)
+var snow9 = s(&inow9, nil, nil, ks, &enow9)
+var spMU7 = s(&ipMU7, &mpMU7, &t3, kT, &epMU7)
+var s0ilq = f("message", &i36x9, nil, nil, ks, &e0ilq)
+var sWHaf = s(&iWHaf, &mWHaf, &t4, kT, &eWHaf)
+var sRUnW = f("message", &i36x9, nil, nil, ks, &eRUnW)
+var sJ3Jb = s(&iJ3Jb, &mJ3Jb, &t5, kT, &eJ3Jb)
+var s5HH4 = f("message", &i36x9, nil, nil, ks, &e5HH4)
+var sbTIl = s(&ibTIl, &mbTIl, &t6, kT, &ebTIl)
+var sctg3 = f("message", &i36x9, nil, nil, ks, &ectg3)
+var swKfh = s(&iwKfh, &mwKfh, &t7, kT, &ewKfh)
+var sXjY7 = f("message", &i36x9, nil, nil, ks, &eXjY7)
+var sTCzS = s(&iTCzS, nil, nil, ks, &eTCzS)
+var srXRE = s(&irXRE, &mrXRE, &t8, kT, &erXRE)
+var sXdI4 = f("message", &i36x9, nil, nil, ks, &eXdI4)
+var s42X2 = s(&i42X2, &m42X2, nil, ke, &e42X2)
+var sJpaY = f("INVALID_CREDENTIALS", &pUnit, nil, nil, kT, &eJpaY)
+var se0zf = f("CLUSTER_NOT_FOUND", &pUnit, nil, nil, kT, &ee0zf)
+var sI9Ek = f("NETWORK_ERRORS", &pUnit, nil, nil, kT, &eI9Ek)
+var sclLu = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eclLu)
+var sDHaq = f("INSUFFICIENT_CLOUDHSM_HSMS", &pUnit, nil, nil, kT, &eDHaq)
+var sG8iI = f("USER_LOCKED_OUT", &pUnit, nil, nil, kT, &eG8iI)
+var srsFH = f("USER_NOT_FOUND", &pUnit, nil, nil, kT, &ersFH)
+var siSNh = f("USER_LOGGED_IN", &pUnit, nil, nil, kT, &eiSNh)
+var sw1io = f("SUBNET_NOT_FOUND", &pUnit, nil, nil, kT, &ew1io)
+var sfR1D = f("INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET", &pUnit, nil, nil, kT, &efR1D)
+var sZyRp = f("XKS_PROXY_ACCESS_DENIED", &pUnit, nil, nil, kT, &eZyRp)
+var stYG5 = f("XKS_PROXY_NOT_REACHABLE", &pUnit, nil, nil, kT, &etYG5)
+var sA5ww = f("XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND", &pUnit, nil, nil, kT, &eA5ww)
+var s0Dsi = f("XKS_PROXY_INVALID_RESPONSE", &pUnit, nil, nil, kT, &e0Dsi)
+var saQSD = f("XKS_PROXY_INVALID_CONFIGURATION", &pUnit, nil, nil, kT, &eaQSD)
+var sNRnv = f("XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION", &pUnit, nil, nil, kT, &eNRnv)
+var sgqQj = f("XKS_PROXY_TIMED_OUT", &pUnit, nil, nil, kT, &egqQj)
+var sxfvR = f("XKS_PROXY_INVALID_TLS_CONFIGURATION", &pUnit, nil, nil, kT, &exfvR)
+var ssKdY = s(&isKdY, &msKdY, nil, ke, &esKdY)
+var sJ5Lg = f("CONNECTED", &pUnit, nil, nil, kT, &eJ5Lg)
+var saXzm = f("CONNECTING", &pUnit, nil, nil, kT, &eaXzm)
+var sb2N6 = f("FAILED", &pUnit, nil, nil, kT, &eb2N6)
+var sjm9R = f("DISCONNECTED", &pUnit, nil, nil, kT, &ejm9R)
+var sFIPj = f("DISCONNECTING", &pUnit, nil, nil, kT, &eFIPj)
+var scpXN = s(&icpXN, &mcpXN, nil, ke, &ecpXN)
+var sUChI = f("RSA_2048", &pUnit, nil, nil, kT, &eUChI)
+var s43YP = f("RSA_3072", &pUnit, nil, nil, kT, &e43YP)
+var sYf29 = f("RSA_4096", &pUnit, nil, nil, kT, &eYf29)
+var s0LPS = f("ECC_NIST_P256", &pUnit, nil, nil, kT, &e0LPS)
+var sfGZa = f("ECC_NIST_P384", &pUnit, nil, nil, kT, &efGZa)
+var s9Su3 = f("ECC_NIST_P521", &pUnit, nil, nil, kT, &e9Su3)
+var sOVJ3 = f("ECC_SECG_P256K1", &pUnit, nil, nil, kT, &eOVJ3)
+var spKa0 = f("SYMMETRIC_DEFAULT", &pUnit, nil, nil, kT, &epKa0)
+var sgS4q = f("HMAC_224", &pUnit, nil, nil, kT, &egS4q)
+var svu5g = f("HMAC_256", &pUnit, nil, nil, kT, &evu5g)
+var sjnLg = f("HMAC_384", &pUnit, nil, nil, kT, &ejnLg)
+var saiJ6 = f("HMAC_512", &pUnit, nil, nil, kT, &eaiJ6)
+var si7cv = f("SM2", &pUnit, nil, nil, kT, &ei7cv)
+var sHj67 = s(&iHj67, &mHj67, &t9, kT, &eHj67)
+var sovts = f("message", &i36x9, nil, nil, ks, &eovts)
+var sg14O = s(&ig14O, nil, nil, ks, &eg14O)
+var sJVBF = s(&iJVBF, &mJVBF, &t10, kT, &eJVBF)
+var sErlp = f("message", &i36x9, nil, nil, ks, &eErlp)
+var sm4Qm = s(&im4Qm, &mm4Qm, &t11, kT, &em4Qm)
+var sUcGa = f("message", &i36x9, nil, nil, ks, &eUcGa)
+var sgTpf = s(&igTpf, nil, nil, ks, &egTpf)
+var slBPG = s(&ilBPG, &mlBPG, &t12, kT, &elBPG)
+var sAkUn = f("message", &i36x9, nil, nil, ks, &eAkUn)
+var sW7gi = s(&iW7gi, &mW7gi, nil, kL, &eW7gi)
+var sAjOg = f("member", &iti2y, &mti2y, nil, kT, &eAjOg)
+var sti2y = s(&iti2y, &mti2y, nil, kT, &eti2y)
+var sLv8e = f("CustomKeyStoreId", &ig14O, nil, nil, ks, &eLv8e)
+var sV0NP = f("CustomKeyStoreName", &igTpf, nil, nil, ks, &eV0NP)
+var s9yxG = f("CloudHsmClusterId", &inow9, nil, nil, ks, &e9yxG)
+var sudf5 = f("TrustAnchorCertificate", &iBWSs, nil, nil, ks, &eudf5)
+var siowb = f("ConnectionState", &isKdY, &msKdY, nil, ke, &eiowb)
+var sLOlq = f("ConnectionErrorCode", &i42X2, &m42X2, nil, ke, &eLOlq)
+var sOS6u = f("CreationDate", &irPZ3, nil, nil, kt, &eOS6u)
+var ssRro = f("CustomKeyStoreType", &iVNUi, &mVNUi, nil, ke, &esRro)
+var sqp7u = f("XksProxyConfiguration", &iI5iT, &mI5iT, nil, kT, &eqp7u)
+var sVNUi = s(&iVNUi, &mVNUi, nil, ke, &eVNUi)
+var sz77X = f("AWS_CLOUDHSM", &pUnit, nil, nil, kT, &ez77X)
+var sB2WF = f("EXTERNAL_KEY_STORE", &pUnit, nil, nil, kT, &eB2WF)
+var sL82X = s(&iL82X, &mL82X, nil, ke, &eL82X)
+var szfHN = f("RSA_2048", &pUnit, nil, nil, kT, &ezfHN)
+var sgGZW = f("RSA_3072", &pUnit, nil, nil, kT, &egGZW)
+var sUQVe = f("RSA_4096", &pUnit, nil, nil, kT, &eUQVe)
+var sXZyn = f("ECC_NIST_P256", &pUnit, nil, nil, kT, &eXZyn)
+var saxZC = f("ECC_NIST_P384", &pUnit, nil, nil, kT, &eaxZC)
+var swRLV = f("ECC_NIST_P521", &pUnit, nil, nil, kT, &ewRLV)
+var seLuX = f("ECC_SECG_P256K1", &pUnit, nil, nil, kT, &eeLuX)
+var sJRbe = f("SM2", &pUnit, nil, nil, kT, &eJRbe)
+var sWHbc = f("ECC_NIST_EDWARDS25519", &pUnit, nil, nil, kT, &eWHbc)
+var s5iLq = f("ML_KEM_512", &pUnit, nil, nil, kT, &e5iLq)
+var sK9os = f("ML_KEM_768", &pUnit, nil, nil, kT, &eK9os)
+var s1N3p = f("ML_KEM_1024", &pUnit, nil, nil, kT, &e1N3p)
+var sDqEH = s(&iDqEH, &mDqEH, nil, ke, &eDqEH)
+var sM5eh = f("AES_256", &pUnit, nil, nil, kT, &eM5eh)
+var sRt7x = f("AES_128", &pUnit, nil, nil, kT, &eRt7x)
+var srPZ3 = s(&irPZ3, nil, nil, kt, &erPZ3)
+var spNyY = s(&ipNyY, &mpNyY, &t13, kT, &epNyY)
+var sUYv6 = f("message", &i36x9, nil, nil, ks, &eUYv6)
+var sRQsW = s(&iRQsW, nil, nil, ks, &eRQsW)
+var sWisu = s(&iWisu, &mWisu, &t14, kT, &eWisu)
+var sSclK = f("message", &i36x9, nil, nil, ks, &eSclK)
+var s1gdk = s(&i1gdk, &m1gdk, nil, kL, &e1gdk)
+var suupL = f("member", &igckw, &mgckw, nil, ke, &euupL)
+var sgckw = s(&igckw, &mgckw, nil, ke, &egckw)
+var sq0g4 = f("IGNORE_CIPHERTEXT", &pUnit, nil, nil, kT, &eq0g4)
+var syjoR = s(&iyjoR, &myjoR, &t15, kT, &eyjoR)
+var snj2s = f("message", &i36x9, nil, nil, ks, &enj2s)
+var sMANI = s(&iMANI, &mMANI, nil, ke, &eMANI)
+var swaRw = f("ML_KEM", &pUnit, nil, nil, kT, &ewaRw)
+var skVfe = s(&ikVfe, &mkVfe, nil, kL, &ekVfe)
+var sCPSf = f("member", &iMANI, &mMANI, nil, ke, &eCPSf)
+var snm0Z = s(&inm0Z, &mnm0Z, nil, ke, &enm0Z)
+var shZPd = f("SYMMETRIC_DEFAULT", &pUnit, nil, nil, kT, &ehZPd)
+var s3JDv = f("RSAES_OAEP_SHA_1", &pUnit, nil, nil, kT, &e3JDv)
+var sQK1W = f("RSAES_OAEP_SHA_256", &pUnit, nil, nil, kT, &eQK1W)
+var sseFL = f("SM2PKE", &pUnit, nil, nil, kT, &eseFL)
+var sjicf = s(&ijicf, &mjicf, nil, kL, &ejicf)
+var sMwD8 = f("member", &inm0Z, &mnm0Z, nil, ke, &eMwD8)
+var swlxS = s(&iwlxS, nil, nil, ks, &ewlxS)
+var sQdik = s(&iQdik, &mQdik, nil, kM, &eQdik)
+var sWEoF = f("key", &iwlxS, nil, nil, ks, &eWEoF)
+var s1opr = f("value", &iPyOF, nil, nil, ks, &e1opr)
+var sPyOF = s(&iPyOF, nil, nil, ks, &ePyOF)
+var s36x9 = s(&i36x9, nil, nil, ks, &e36x9)
+var sPuvo = s(&iPuvo, &mPuvo, nil, ke, &ePuvo)
+var s4x4P = f("KEY_MATERIAL_EXPIRES", &pUnit, nil, nil, kT, &e4x4P)
+var sXRXo = f("KEY_MATERIAL_DOES_NOT_EXPIRE", &pUnit, nil, nil, kT, &eXRXo)
+var sT5DI = s(&iT5DI, &mT5DI, &t16, kT, &eT5DI)
+var sVvG5 = f("message", &i36x9, nil, nil, ks, &eVvG5)
+var sJmUz = s(&iJmUz, &mJmUz, nil, kT, &eJmUz)
+var sbMz4 = f("EncryptionContextSubset", &iQdik, &mQdik, nil, kM, &ebMz4)
+var sr9Ot = f("EncryptionContextEquals", &iQdik, &mQdik, nil, kM, &er9Ot)
+var sB38i = f("SourceArn", &iFEiL, nil, nil, ks, &eB38i)
+var sFEiL = s(&iFEiL, nil, nil, ks, &eFEiL)
+var s0xUy = s(&i0xUy, nil, nil, ks, &e0xUy)
+var s2xwE = s(&i2xwE, &m2xwE, nil, kL, &e2xwE)
+var sZVLw = f("member", &iACMr, &mACMr, nil, kT, &eZVLw)
+var sACMr = s(&iACMr, &mACMr, nil, kT, &eACMr)
+var sG5yF = f("KeyId", &iycoz, nil, nil, ks, &eG5yF)
+var shSWf = f("GrantId", &i0xUy, nil, nil, ks, &ehSWf)
+var szZad = f("Name", &itrFf, nil, nil, ks, &ezZad)
+var scZyh = f("CreationDate", &irPZ3, nil, nil, kt, &ecZyh)
+var sA9iO = f("GranteePrincipal", &iVhQY, nil, nil, ks, &eA9iO)
+var st8a2 = f("RetiringPrincipal", &iVhQY, nil, nil, ks, &et8a2)
+var sRQ2k = f("IssuingAccount", &iVhQY, nil, nil, ks, &eRQ2k)
+var sBGFf = f("Operations", &iJnAj, &mJnAj, nil, kL, &eBGFf)
+var sclVu = f("Constraints", &iJmUz, &mJmUz, nil, kT, &eclVu)
+var sd3V3 = f("GranteeServicePrincipal", &iRQP0, nil, nil, ks, &ed3V3)
+var sE4Pi = f("RetiringServicePrincipal", &iRQP0, nil, nil, ks, &eE4Pi)
+var strFf = s(&itrFf, nil, nil, ks, &etrFf)
+var sX58j = s(&iX58j, &mX58j, nil, ke, &eX58j)
+var smv1l = f("Decrypt", &pUnit, nil, nil, kT, &emv1l)
+var skdRo = f("Encrypt", &pUnit, nil, nil, kT, &ekdRo)
+var sgUTT = f("GenerateDataKey", &pUnit, nil, nil, kT, &egUTT)
+var spjPT = f("GenerateDataKeyWithoutPlaintext", &pUnit, nil, nil, kT, &epjPT)
+var sKrxJ = f("ReEncryptFrom", &pUnit, nil, nil, kT, &eKrxJ)
+var snd1A = f("ReEncryptTo", &pUnit, nil, nil, kT, &end1A)
+var snGbP = f("Sign", &pUnit, nil, nil, kT, &enGbP)
+var sIVsQ = f("Verify", &pUnit, nil, nil, kT, &eIVsQ)
+var sQUtg = f("GetPublicKey", &pUnit, nil, nil, kT, &eQUtg)
+var sazmo = f("CreateGrant", &pUnit, nil, nil, kT, &eazmo)
+var sh0vN = f("RetireGrant", &pUnit, nil, nil, kT, &eh0vN)
+var sULrV = f("DescribeKey", &pUnit, nil, nil, kT, &eULrV)
+var sbWwm = f("GenerateDataKeyPair", &pUnit, nil, nil, kT, &ebWwm)
+var sRWsa = f("GenerateDataKeyPairWithoutPlaintext", &pUnit, nil, nil, kT, &eRWsa)
+var sMHHm = f("GenerateMac", &pUnit, nil, nil, kT, &eMHHm)
+var svbLT = f("VerifyMac", &pUnit, nil, nil, kT, &evbLT)
+var sP21y = f("DeriveSharedSecret", &pUnit, nil, nil, kT, &eP21y)
+var skvt6 = f("Encapsulate", &pUnit, nil, nil, kT, &ekvt6)
+var sKgzb = f("Decapsulate", &pUnit, nil, nil, kT, &eKgzb)
+var sJnAj = s(&iJnAj, &mJnAj, nil, kL, &eJnAj)
+var s9lwp = f("member", &iX58j, &mX58j, nil, ke, &e9lwp)
+var syccU = s(&iyccU, &myccU, nil, kL, &eyccU)
+var sF5wF = f("member", &ioliC, nil, nil, ks, &eF5wF)
+var soliC = s(&ioliC, nil, nil, ks, &eoliC)
+var s3z09 = s(&i3z09, &m3z09, nil, ke, &e3z09)
+var sEGpr = f("IMPORTED", &pUnit, nil, nil, kT, &eEGpr)
+var se6Kd = f("PENDING_IMPORT", &pUnit, nil, nil, kT, &ee6Kd)
+var s3Q8L = s(&i3Q8L, &m3Q8L, nil, ke, &e3Q8L)
+var sHQWu = f("NEW_KEY_MATERIAL", &pUnit, nil, nil, kT, &eHQWu)
+var sM77h = f("EXISTING_KEY_MATERIAL", &pUnit, nil, nil, kT, &eM77h)
+var sO6tD = s(&iO6tD, &mO6tD, nil, ke, &eO6tD)
+var shDB2 = f("ALL_KEY_MATERIAL", &pUnit, nil, nil, kT, &ehDB2)
+var ssjxP = f("ROTATIONS_ONLY", &pUnit, nil, nil, kT, &esjxP)
+var sALZg = s(&iALZg, &mALZg, &t17, kT, &eALZg)
+var s2047 = f("message", &i36x9, nil, nil, ks, &e2047)
+var sqR4B = s(&iqR4B, &mqR4B, &t18, kT, &eqR4B)
+var sMSKl = f("message", &i36x9, nil, nil, ks, &eMSKl)
+var sRXoa = s(&iRXoa, &mRXoa, &t19, kT, &eRXoa)
+var sdu0d = f("message", &i36x9, nil, nil, ks, &edu0d)
+var shHXy = s(&ihHXy, &mhHXy, &t20, kT, &ehHXy)
+var s4HSl = f("message", &i36x9, nil, nil, ks, &e4HSl)
+var smrvz = s(&imrvz, &mmrvz, &t21, kT, &emrvz)
+var sRUKZ = f("message", &i36x9, nil, nil, ks, &eRUKZ)
+var sXUkr = s(&iXUkr, &mXUkr, &t22, kT, &eXUkr)
+var sMMAw = f("message", &i36x9, nil, nil, ks, &eMMAw)
+var sjAsl = s(&ijAsl, &mjAsl, &t23, kT, &ejAsl)
+var sWmKx = f("message", &i36x9, nil, nil, ks, &eWmKx)
+var sxlxv = s(&ixlxv, &mxlxv, &t24, kT, &exlxv)
+var s1WQm = f("message", &i36x9, nil, nil, ks, &e1WQm)
+var slydk = s(&ilydk, &mlydk, &t25, kT, &elydk)
+var sDqca = f("message", &i36x9, nil, nil, ks, &eDqca)
+var sJDDQ = s(&iJDDQ, &mJDDQ, &t26, kT, &eJDDQ)
+var sWUkq = f("message", &i36x9, nil, nil, ks, &eWUkq)
+var s9cHh = s(&i9cHh, &m9cHh, &t27, kT, &e9cHh)
+var s9leZ = f("message", &i36x9, nil, nil, ks, &e9leZ)
+var spHh7 = s(&ipHh7, &mpHh7, nil, ke, &epHh7)
+var srD9h = f("ECDH", &pUnit, nil, nil, kT, &erD9h)
+var s5n8z = s(&i5n8z, &m5n8z, nil, kL, &e5n8z)
+var sspuZ = f("member", &ipHh7, &mpHh7, nil, ke, &espuZ)
+var sEPEN = s(&iEPEN, &mEPEN, nil, ke, &eEPEN)
+var ssqkB = f("RSAES_OAEP_SHA_256", &pUnit, nil, nil, kT, &esqkB)
+var sycoz = s(&iycoz, nil, nil, ks, &eycoz)
+var sKcc1 = s(&iKcc1, &mKcc1, nil, kT, &eKcc1)
+var sZ7iO = f("Operation", &iDvtf, &mDvtf, nil, ke, &eZ7iO)
+var sad4n = f("Timestamp", &irPZ3, nil, nil, kt, &ead4n)
+var sQDRE = f("CloudTrailEventId", &iTCzS, nil, nil, ks, &eQDRE)
+var s4bIU = f("KmsRequestId", &ijo0i, nil, nil, ks, &e4bIU)
+var sDvtf = s(&iDvtf, &mDvtf, nil, ke, &eDvtf)
+var sNsZm = f("Decrypt", &pUnit, nil, nil, kT, &eNsZm)
+var sWe2N = f("DeriveSharedSecret", &pUnit, nil, nil, kT, &eWe2N)
+var s6Kfc = f("Encrypt", &pUnit, nil, nil, kT, &e6Kfc)
+var sVgs3 = f("GenerateDataKey", &pUnit, nil, nil, kT, &eVgs3)
+var slSOD = f("GenerateDataKeyPair", &pUnit, nil, nil, kT, &elSOD)
+var sD42q = f("GenerateDataKeyPairWithoutPlaintext", &pUnit, nil, nil, kT, &eD42q)
+var sL88C = f("GenerateDataKeyWithoutPlaintext", &pUnit, nil, nil, kT, &eL88C)
+var saY05 = f("GenerateMac", &pUnit, nil, nil, kT, &eaY05)
+var sOCfY = f("ReEncrypt", &pUnit, nil, nil, kT, &eOCfY)
+var sPALf = f("Sign", &pUnit, nil, nil, kT, &ePALf)
+var sPVQ4 = f("Verify", &pUnit, nil, nil, kT, &ePVQ4)
+var scZBQ = f("VerifyMac", &pUnit, nil, nil, kT, &ecZBQ)
+var sWQGj = f("Encapsulate", &pUnit, nil, nil, kT, &eWQGj)
+var swVyP = f("Decapsulate", &pUnit, nil, nil, kT, &ewVyP)
+var s7tu7 = s(&i7tu7, &m7tu7, nil, kL, &e7tu7)
+var sjgF5 = f("member", &ixp3Y, &mxp3Y, nil, kT, &ejgF5)
+var sxp3Y = s(&ixp3Y, &mxp3Y, nil, kT, &exp3Y)
+var s4uFx = f("KeyId", &iycoz, nil, nil, ks, &e4uFx)
+var sKodP = f("KeyArn", &iUcDb, nil, nil, ks, &eKodP)
+var syJpd = s(&iyJpd, &myJpd, nil, ke, &eyJpd)
+var sOyV5 = f("AWS", &pUnit, nil, nil, kT, &eOyV5)
+var sCZqc = f("CUSTOMER", &pUnit, nil, nil, kT, &eCZqc)
+var srkdy = s(&irkdy, nil, nil, ks, &erkdy)
+var snrRu = s(&inrRu, &mnrRu, nil, ke, &enrRu)
+var sHCQe = f("NON_CURRENT", &pUnit, nil, nil, kT, &eHCQe)
+var sFliX = f("CURRENT", &pUnit, nil, nil, kT, &eFliX)
+var sw8sG = f("PENDING_ROTATION", &pUnit, nil, nil, kT, &ew8sG)
+var sxHS5 = f("PENDING_MULTI_REGION_IMPORT_AND_ROTATION", &pUnit, nil, nil, kT, &exHS5)
+var sKCz4 = s(&iKCz4, &mKCz4, nil, kT, &eKCz4)
+var s7VM2 = f("AWSAccountId", &iTB5D, nil, nil, ks, &e7VM2)
+var suMFK = f("KeyId", &iycoz, nil, nil, ks, &euMFK)
+var sjy1t = f("Arn", &iUcDb, nil, nil, ks, &ejy1t)
+var sEPz1 = f("CreationDate", &irPZ3, nil, nil, kt, &eEPz1)
+var sQj8u = f("Enabled", &i0Rrf, nil, nil, kz, &eQj8u)
+var sNb5M = f("Description", &iRQsW, nil, nil, ks, &eNb5M)
+var sdF8E = f("KeyUsage", &iPF81, &mPF81, nil, ke, &edF8E)
+var sBwn1 = f("KeyState", &iKK44, &mKK44, nil, ke, &eBwn1)
+var sGGh3 = f("DeletionDate", &irPZ3, nil, nil, kt, &eGGh3)
+var skkLW = f("ValidTo", &irPZ3, nil, nil, kt, &ekkLW)
+var sexba = f("Origin", &ioMKc, &moMKc, nil, ke, &eexba)
+var s9MWZ = f("CustomKeyStoreId", &ig14O, nil, nil, ks, &e9MWZ)
+var sIVl8 = f("CloudHsmClusterId", &inow9, nil, nil, ks, &eIVl8)
+var sYS51 = f("ExpirationModel", &iPuvo, &mPuvo, nil, ke, &eYS51)
+var sLhiq = f("KeyManager", &iyJpd, &myJpd, nil, ke, &eLhiq)
+var sbEz7 = f("CustomerMasterKeySpec", &icpXN, &mcpXN, nil, ke, &ebEz7)
+var sZf8F = f("KeySpec", &iuCoo, &muCoo, nil, ke, &eZf8F)
+var sGED4 = f("EncryptionAlgorithms", &ijicf, &mjicf, nil, kL, &eGED4)
+var sP3cy = f("SigningAlgorithms", &iqvIN, &mqvIN, nil, kL, &eP3cy)
+var sIgIU = f("KeyAgreementAlgorithms", &i5n8z, &m5n8z, nil, kL, &eIgIU)
+var smpjO = f("EncapsulationAlgorithms", &ikVfe, &mkVfe, nil, kL, &empjO)
+var spc6Y = f("MultiRegion", &iSaVs, nil, nil, kz, &epc6Y)
+var shkNQ = f("MultiRegionConfiguration", &iesoT, &mesoT, nil, kT, &ehkNQ)
+var sDUCy = f("PendingDeletionWindowInDays", &i2Tu0, nil, nil, ki, &eDUCy)
+var svWDi = f("MacAlgorithms", &ijHRf, &mjHRf, nil, kL, &evWDi)
+var sBkt8 = f("XksKeyConfiguration", &ivwDf, &mvwDf, nil, kT, &eBkt8)
+var sKgkE = f("CurrentKeyMaterialId", &iyVy1, nil, nil, ks, &eKgkE)
+var suCoo = s(&iuCoo, &muCoo, nil, ke, &euCoo)
+var s4gPg = f("RSA_2048", &pUnit, nil, nil, kT, &e4gPg)
+var sFwql = f("RSA_3072", &pUnit, nil, nil, kT, &eFwql)
+var sQnDE = f("RSA_4096", &pUnit, nil, nil, kT, &eQnDE)
+var sdlGA = f("ECC_NIST_P256", &pUnit, nil, nil, kT, &edlGA)
+var sFECe = f("ECC_NIST_P384", &pUnit, nil, nil, kT, &eFECe)
+var sQIcL = f("ECC_NIST_P521", &pUnit, nil, nil, kT, &eQIcL)
+var sv9ej = f("ECC_SECG_P256K1", &pUnit, nil, nil, kT, &ev9ej)
+var sn5Ld = f("SYMMETRIC_DEFAULT", &pUnit, nil, nil, kT, &en5Ld)
+var stWRB = f("HMAC_224", &pUnit, nil, nil, kT, &etWRB)
+var sVmb1 = f("HMAC_256", &pUnit, nil, nil, kT, &eVmb1)
+var sIk3J = f("HMAC_384", &pUnit, nil, nil, kT, &eIk3J)
+var sOV49 = f("HMAC_512", &pUnit, nil, nil, kT, &eOV49)
+var skr4t = f("SM2", &pUnit, nil, nil, kT, &ekr4t)
+var sgpMl = f("ML_DSA_44", &pUnit, nil, nil, kT, &egpMl)
+var sNOPG = f("ML_DSA_65", &pUnit, nil, nil, kT, &eNOPG)
+var su9jD = f("ML_DSA_87", &pUnit, nil, nil, kT, &eu9jD)
+var sbAAh = f("ECC_NIST_EDWARDS25519", &pUnit, nil, nil, kT, &ebAAh)
+var sw7R4 = f("ML_KEM_512", &pUnit, nil, nil, kT, &ew7R4)
+var sayH9 = f("ML_KEM_768", &pUnit, nil, nil, kT, &eayH9)
+var siKC1 = f("ML_KEM_1024", &pUnit, nil, nil, kT, &eiKC1)
+var sKK44 = s(&iKK44, &mKK44, nil, ke, &eKK44)
+var sa9mY = f("Creating", &pUnit, nil, nil, kT, &ea9mY)
+var sanYL = f("Enabled", &pUnit, nil, nil, kT, &eanYL)
+var skWCt = f("Disabled", &pUnit, nil, nil, kT, &ekWCt)
+var s7yuL = f("PendingDeletion", &pUnit, nil, nil, kT, &e7yuL)
+var sU8kS = f("PendingImport", &pUnit, nil, nil, kT, &eU8kS)
+var swScz = f("PendingReplicaDeletion", &pUnit, nil, nil, kT, &ewScz)
+var sFqci = f("Unavailable", &pUnit, nil, nil, kT, &eFqci)
+var s6k8i = f("Updating", &pUnit, nil, nil, kT, &e6k8i)
+var sBQIc = s(&iBQIc, nil, &t28, ks, &eBQIc)
+var sFYkX = s(&iFYkX, &mFYkX, &t29, kT, &eFYkX)
+var stUhP = f("message", &i36x9, nil, nil, ks, &etUhP)
+var sPF81 = s(&iPF81, &mPF81, nil, ke, &ePF81)
+var sdNE0 = f("SIGN_VERIFY", &pUnit, nil, nil, kT, &edNE0)
+var sEarG = f("ENCRYPT_DECRYPT", &pUnit, nil, nil, kT, &eEarG)
+var sDEPM = f("GENERATE_VERIFY_MAC", &pUnit, nil, nil, kT, &eDEPM)
+var s1BHx = f("KEY_AGREEMENT", &pUnit, nil, nil, kT, &e1BHx)
+var sW7wZ = f("ENCAPSULATE_DECAPSULATE", &pUnit, nil, nil, kT, &eW7wZ)
+var snFyw = s(&inFyw, &mnFyw, &t30, kT, &enFyw)
+var sQX9t = f("message", &i36x9, nil, nil, ks, &eQX9t)
+var sFgjH = s(&iFgjH, &mFgjH, &t31, kT, &eFgjH)
+var svRjj = f("message", &i36x9, nil, nil, ks, &evRjj)
+var sjYhF = s(&ijYhF, &mjYhF, &t32, kT, &ejYhF)
+var sFPSj = f("message", &i36x9, nil, nil, ks, &eFPSj)
+var sYKTU = s(&iYKTU, &mYKTU, &t33, kT, &eYKTU)
+var sK8Fn = f("message", &i36x9, nil, nil, ks, &eK8Fn)
+var sjo0i = s(&ijo0i, nil, nil, ks, &ejo0i)
+var seC8n = s(&ieC8n, &meC8n, &t34, kT, &eeC8n)
+var sjZ9s = f("message", &i36x9, nil, nil, ks, &ejZ9s)
+var s8xR9 = s(&i8xR9, nil, nil, ki, &e8xR9)
+var smp5D = s(&imp5D, &mmp5D, nil, ke, &emp5D)
+var sNd3J = f("HMAC_SHA_224", &pUnit, nil, nil, kT, &eNd3J)
+var sSwPG = f("HMAC_SHA_256", &pUnit, nil, nil, kT, &eSwPG)
+var snB8q = f("HMAC_SHA_384", &pUnit, nil, nil, kT, &enB8q)
+var s5rUr = f("HMAC_SHA_512", &pUnit, nil, nil, kT, &e5rUr)
+var sjHRf = s(&ijHRf, &mjHRf, nil, kL, &ejHRf)
+var sOMBW = f("member", &imp5D, &mmp5D, nil, ke, &eOMBW)
+var sKoCC = s(&iKoCC, &mKoCC, &t35, kT, &eKoCC)
+var sJjdu = f("message", &i36x9, nil, nil, ks, &eJjdu)
+var sjP8g = s(&ijP8g, nil, nil, ks, &ejP8g)
+var so6JB = s(&io6JB, &mo6JB, nil, ke, &eo6JB)
+var s1TXv = f("RAW", &pUnit, nil, nil, kT, &e1TXv)
+var stPA9 = f("DIGEST", &pUnit, nil, nil, kT, &etPA9)
+var swk0T = f("EXTERNAL_MU", &pUnit, nil, nil, kT, &ewk0T)
+var sesoT = s(&iesoT, &mesoT, nil, kT, &eesoT)
+var sqbQM = f("MultiRegionKeyType", &ibdhy, &mbdhy, nil, ke, &eqbQM)
+var s3yKf = f("PrimaryKey", &i2usy, &m2usy, nil, kT, &e3yKf)
+var siFv8 = f("ReplicaKeys", &ikJDR, &mkJDR, nil, kL, &eiFv8)
+var s2usy = s(&i2usy, &m2usy, nil, kT, &e2usy)
+var s9qzf = f("Arn", &iUcDb, nil, nil, ks, &e9qzf)
+var sGiJm = f("Region", &i2EfP, nil, nil, ks, &eGiJm)
+var skJDR = s(&ikJDR, &mkJDR, nil, kL, &ekJDR)
+var sEiOo = f("member", &i2usy, &m2usy, nil, kT, &eEiOo)
+var sbdhy = s(&ibdhy, &mbdhy, nil, ke, &ebdhy)
+var sfF9j = f("PRIMARY", &pUnit, nil, nil, kT, &efF9j)
+var swW84 = f("REPLICA", &pUnit, nil, nil, kT, &ewW84)
+var soXX2 = s(&ioXX2, &moXX2, &t36, kT, &eoXX2)
+var sQXVR = f("message", &i36x9, nil, nil, ks, &eQXVR)
+var sSaVs = s(&iSaVs, nil, nil, kz, &eSaVs)
+var sly5M = s(&ily5M, nil, nil, ki, &ely5M)
+var soMKc = s(&ioMKc, &moMKc, nil, ke, &eoMKc)
+var sIWYE = f("AWS_KMS", &pUnit, nil, nil, kT, &eIWYE)
+var smVTl = f("EXTERNAL", &pUnit, nil, nil, kT, &emVTl)
+var sdWpX = f("AWS_CLOUDHSM", &pUnit, nil, nil, kT, &edWpX)
+var s8hNh = f("EXTERNAL_KEY_STORE", &pUnit, nil, nil, kT, &e8hNh)
+var s2Tu0 = s(&i2Tu0, nil, nil, ki, &e2Tu0)
+var sSB5M = s(&iSB5M, nil, &t28, kb, &eSB5M)
+var sZoju = s(&iZoju, &mZoju, nil, kL, &eZoju)
+var smLfv = f("member", &iGkJK, nil, nil, ks, &emLfv)
+var sGkJK = s(&iGkJK, nil, nil, ks, &eGkJK)
+var smgcs = s(&imgcs, nil, nil, ks, &emgcs)
+var sVhQY = s(&iVhQY, nil, nil, ks, &eVhQY)
+var sBRTz = s(&iBRTz, nil, nil, kb, &eBRTz)
+var svTtF = s(&ivTtF, &mvTtF, nil, kT, &evTtF)
+var sgfIh = f("KeyEncryptionAlgorithm", &iEPEN, &mEPEN, nil, ke, &egfIh)
+var s5Ti2 = f("AttestationDocument", &iZBOg, nil, nil, kb, &e5Ti2)
+var s2EfP = s(&i2EfP, nil, nil, ks, &e2EfP)
+var seuak = s(&ieuak, &meuak, nil, kL, &eeuak)
+var sBq8j = f("member", &ivXNv, &mvXNv, nil, ke, &eBq8j)
+var svXNv = s(&ivXNv, &mvXNv, nil, ke, &evXNv)
+var s7sIl = f("SELF", &pUnit, nil, nil, kT, &e7sIl)
+var sDAax = f("OTHER_ACCOUNTS_VIA_RAM", &pUnit, nil, nil, kT, &eDAax)
+var sAf4z = s(&iAf4z, nil, nil, ki, &eAf4z)
+var sQNmj = s(&iQNmj, &mQNmj, nil, kL, &eQNmj)
+var srpoZ = f("member", &itHBt, &mtHBt, nil, kT, &erpoZ)
+var stHBt = s(&itHBt, &mtHBt, nil, kT, &etHBt)
+var sUPy1 = f("KeyId", &iycoz, nil, nil, ks, &eUPy1)
+var sI33k = f("KeyMaterialId", &iyVy1, nil, nil, ks, &eI33k)
+var suJBb = f("KeyMaterialDescription", &irkdy, nil, nil, ks, &euJBb)
+var sOKCQ = f("ImportState", &i3z09, &m3z09, nil, ke, &eOKCQ)
+var s7dZz = f("KeyMaterialState", &inrRu, &mnrRu, nil, ke, &e7dZz)
+var s04G9 = f("ExpirationModel", &iPuvo, &mPuvo, nil, ke, &e04G9)
+var sDVE4 = f("ValidTo", &irPZ3, nil, nil, kt, &eDVE4)
+var sVgiq = f("RotationDate", &irPZ3, nil, nil, kt, &eVgiq)
+var sZklw = f("RotationType", &iu8vF, &mu8vF, nil, ke, &eZklw)
+var su8vF = s(&iu8vF, &mu8vF, nil, ke, &eu8vF)
+var sElR6 = f("AUTOMATIC", &pUnit, nil, nil, kT, &eElR6)
+var skY0Z = f("ON_DEMAND", &pUnit, nil, nil, kT, &ekY0Z)
+var sRQP0 = s(&iRQP0, nil, nil, ks, &eRQP0)
+var s9qnV = s(&i9qnV, &m9qnV, nil, ke, &e9qnV)
+var syeim = f("RSASSA_PSS_SHA_256", &pUnit, nil, nil, kT, &eyeim)
+var sw45N = f("RSASSA_PSS_SHA_384", &pUnit, nil, nil, kT, &ew45N)
+var sHjyN = f("RSASSA_PSS_SHA_512", &pUnit, nil, nil, kT, &eHjyN)
+var s05ND = f("RSASSA_PKCS1_V1_5_SHA_256", &pUnit, nil, nil, kT, &e05ND)
+var sGB46 = f("RSASSA_PKCS1_V1_5_SHA_384", &pUnit, nil, nil, kT, &eGB46)
+var sIi49 = f("RSASSA_PKCS1_V1_5_SHA_512", &pUnit, nil, nil, kT, &eIi49)
+var sumP2 = f("ECDSA_SHA_256", &pUnit, nil, nil, kT, &eumP2)
+var sJ5eo = f("ECDSA_SHA_384", &pUnit, nil, nil, kT, &eJ5eo)
+var scnNd = f("ECDSA_SHA_512", &pUnit, nil, nil, kT, &ecnNd)
+var sxHRq = f("SM2DSA", &pUnit, nil, nil, kT, &exHRq)
+var sQdhS = f("ML_DSA_SHAKE_256", &pUnit, nil, nil, kT, &eQdhS)
+var sZm52 = f("ED25519_SHA_512", &pUnit, nil, nil, kT, &eZm52)
+var sB4J5 = f("ED25519_PH_SHA_512", &pUnit, nil, nil, kT, &eB4J5)
+var sqvIN = s(&iqvIN, &mqvIN, nil, kL, &eqvIN)
+var skPeF = f("member", &i9qnV, &m9qnV, nil, ke, &ekPeF)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0QEC = f("TagKey", &i4mvy, nil, nil, ks, &e0QEC)
+var sJ5xh = f("TagValue", &idqK5, nil, nil, ks, &eJ5xh)
+var s66S5 = s(&i66S5, &m66S5, &t37, kT, &e66S5)
+var smVaC = f("message", &i36x9, nil, nil, ks, &emVaC)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &i4mvy, nil, nil, ks, &euv5f)
+var s4mvy = s(&i4mvy, nil, nil, ks, &e4mvy)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sdqK5 = s(&idqK5, nil, nil, ks, &edqK5)
+var sBWSs = s(&iBWSs, nil, nil, ks, &eBWSs)
+var s1xfn = s(&i1xfn, &m1xfn, &t38, kT, &e1xfn)
+var sCawu = f("message", &i36x9, nil, nil, ks, &eCawu)
+var sM1Ad = s(&iM1Ad, &mM1Ad, nil, ke, &eM1Ad)
+var szVRr = f("RSA_2048", &pUnit, nil, nil, kT, &ezVRr)
+var seO1e = f("RSA_3072", &pUnit, nil, nil, kT, &eeO1e)
+var sPNeO = f("RSA_4096", &pUnit, nil, nil, kT, &ePNeO)
+var s0pPQ = f("SM2", &pUnit, nil, nil, kT, &e0pPQ)
+var s2VIz = s(&i2VIz, &m2VIz, &t39, kT, &e2VIz)
+var sp7Sx = f("message", &i36x9, nil, nil, ks, &ep7Sx)
+var svwDf = s(&ivwDf, &mvwDf, nil, kT, &evwDf)
+var saN4P = f("Id", &iT120, nil, nil, ks, &eaN4P)
+var sT120 = s(&iT120, nil, nil, ks, &eT120)
+var s8FHe = s(&i8FHe, &m8FHe, &t40, kT, &e8FHe)
+var sUyxu = f("message", &i36x9, nil, nil, ks, &eUyxu)
+var sanyK = s(&ianyK, &manyK, &t41, kT, &eanyK)
+var s1Wlq = f("message", &i36x9, nil, nil, ks, &e1Wlq)
+var skBzG = s(&ikBzG, nil, &t28, ks, &ekBzG)
+var s8QVm = s(&i8QVm, &m8QVm, nil, kT, &e8QVm)
+var s2dGk = f("AccessKeyId", &ikBzG, nil, &t42, ks, &e2dGk)
+var sFuXC = f("RawSecretAccessKey", &iJ2Yy, nil, &t42, ks, &eFuXC)
+var sJ2Yy = s(&iJ2Yy, nil, &t28, ks, &eJ2Yy)
+var sI5iT = s(&iI5iT, &mI5iT, nil, kT, &eI5iT)
+var saq6U = f("Connectivity", &iLR46, &mLR46, nil, ke, &eaq6U)
+var syL5V = f("AccessKeyId", &ikBzG, nil, &t42, ks, &eyL5V)
+var scKMX = f("UriEndpoint", &iUrND, nil, nil, ks, &ecKMX)
+var sInif = f("UriPath", &iaCTI, nil, nil, ks, &eInif)
+var sumZ9 = f("VpcEndpointServiceName", &iTBp8, nil, nil, ks, &eumZ9)
+var snFW7 = f("VpcEndpointServiceOwner", &iSujJ, nil, nil, ks, &enFW7)
+var sLR46 = s(&iLR46, &mLR46, nil, ke, &eLR46)
+var sv2os = f("PUBLIC_ENDPOINT", &pUnit, nil, nil, kT, &ev2os)
+var svA23 = f("VPC_ENDPOINT_SERVICE", &pUnit, nil, nil, kT, &evA23)
+var sPdAP = s(&iPdAP, &mPdAP, &t43, kT, &ePdAP)
+var sdD9Z = f("message", &i36x9, nil, nil, ks, &edD9Z)
+var sCRV5 = s(&iCRV5, &mCRV5, &t44, kT, &eCRV5)
+var sjdE6 = f("message", &i36x9, nil, nil, ks, &ejdE6)
+var sslSR = s(&islSR, &mslSR, &t45, kT, &eslSR)
+var sI0h6 = f("message", &i36x9, nil, nil, ks, &eI0h6)
+var srVq6 = s(&irVq6, &mrVq6, &t46, kT, &erVq6)
+var svPvJ = f("message", &i36x9, nil, nil, ks, &evPvJ)
+var sUrND = s(&iUrND, nil, nil, ks, &eUrND)
+var sVLMX = s(&iVLMX, &mVLMX, &t47, kT, &eVLMX)
+var sIgAY = f("message", &i36x9, nil, nil, ks, &eIgAY)
+var saCTI = s(&iaCTI, nil, nil, ks, &eaCTI)
+var sUomY = s(&iUomY, &mUomY, &t48, kT, &eUomY)
+var sUzEA = f("message", &i36x9, nil, nil, ks, &eUzEA)
+var s013i = s(&i013i, &m013i, &t49, kT, &e013i)
+var s7XUB = f("message", &i36x9, nil, nil, ks, &e7XUB)
+var sdAUX = s(&idAUX, &mdAUX, &t50, kT, &edAUX)
+var sRQYI = f("message", &i36x9, nil, nil, ks, &eRQYI)
+var sTBp8 = s(&iTBp8, nil, nil, ks, &eTBp8)
+var s0CGc = s(&i0CGc, &m0CGc, &t51, kT, &e0CGc)
+var sI5Fl = f("message", &i36x9, nil, nil, ks, &eI5Fl)
+var sWNta = s(&iWNta, &mWNta, nil, kT, &eWNta)
+var sQcpQ = f("KeyId", &iycoz, nil, nil, ks, &eQcpQ)
+var st00L = s(&it00L, &mt00L, nil, kT, &et00L)
+var sgp1S = f("KeyId", &iycoz, nil, nil, ks, &egp1S)
+var sJI3o = s(&iJI3o, &mJI3o, nil, kT, &eJI3o)
+var s2gXT = f("CustomKeyStoreId", &ig14O, nil, nil, ks, &e2gXT)
+var sPfH8 = s(&iPfH8, nil, nil, kT, &ePfH8)
+var sgPqT = s(&igPqT, &mgPqT, nil, kT, &egPqT)
+var sXARn = f("AliasName", &iZbbc, nil, nil, ks, &eXARn)
+var s7J2j = f("TargetKeyId", &iycoz, nil, nil, ks, &e7J2j)
+var sT5Zj = s(&iT5Zj, &mT5Zj, nil, kT, &eT5Zj)
+var shEcp = f("CustomKeyStoreName", &igTpf, nil, nil, ks, &ehEcp)
+var sTfMz = f("CloudHsmClusterId", &inow9, nil, nil, ks, &eTfMz)
+var sxN4z = f("TrustAnchorCertificate", &iBWSs, nil, nil, ks, &exN4z)
+var slntN = f("KeyStorePassword", &iBQIc, nil, &t42, ks, &elntN)
+var spobs = f("CustomKeyStoreType", &iVNUi, &mVNUi, nil, ke, &epobs)
+var sGN8z = f("XksProxyUriEndpoint", &iUrND, nil, nil, ks, &eGN8z)
+var sNktQ = f("XksProxyUriPath", &iaCTI, nil, nil, ks, &eNktQ)
+var s1pLt = f("XksProxyVpcEndpointServiceName", &iTBp8, nil, nil, ks, &e1pLt)
+var sjt25 = f("XksProxyVpcEndpointServiceOwner", &iSujJ, nil, nil, ks, &ejt25)
+var sVtW6 = f("XksProxyAuthenticationCredential", &i8QVm, &m8QVm, nil, kT, &eVtW6)
+var svVML = f("XksProxyConnectivity", &iLR46, &mLR46, nil, ke, &evVML)
+var s8USr = s(&i8USr, &m8USr, nil, kT, &e8USr)
+var sdhJH = f("CustomKeyStoreId", &ig14O, nil, nil, ks, &edhJH)
+var sfLyN = s(&ifLyN, &mfLyN, nil, kT, &efLyN)
+var s17sh = f("KeyId", &iycoz, nil, nil, ks, &e17sh)
+var sRMBc = f("GranteePrincipal", &iVhQY, nil, nil, ks, &eRMBc)
+var sHmpW = f("RetiringPrincipal", &iVhQY, nil, nil, ks, &eHmpW)
+var slD3N = f("Operations", &iJnAj, &mJnAj, nil, kL, &elD3N)
+var snqYN = f("Constraints", &iJmUz, &mJmUz, nil, kT, &enqYN)
+var sQhza = f("GrantTokens", &iyccU, &myccU, nil, kL, &eQhza)
+var s0sFw = f("Name", &itrFf, nil, nil, ks, &e0sFw)
+var stTm3 = f("DryRun", &iSaVs, nil, nil, kz, &etTm3)
+var sTdHF = f("GranteeServicePrincipal", &iRQP0, nil, nil, ks, &eTdHF)
+var saU5J = f("RetiringServicePrincipal", &iRQP0, nil, nil, ks, &eaU5J)
+var sEdPH = s(&iEdPH, &mEdPH, nil, kT, &eEdPH)
+var sDGYN = f("GrantToken", &ioliC, nil, nil, ks, &eDGYN)
+var s7WZr = f("GrantId", &i0xUy, nil, nil, ks, &e7WZr)
+var sjPKy = s(&ijPKy, &mjPKy, nil, kT, &ejPKy)
+var sAsZY = f("Policy", &imgcs, nil, nil, ks, &eAsZY)
+var sBkSq = f("Description", &iRQsW, nil, nil, ks, &eBkSq)
+var sYVrn = f("KeyUsage", &iPF81, &mPF81, nil, ke, &eYVrn)
+var sBbRn = f("CustomerMasterKeySpec", &icpXN, &mcpXN, nil, ke, &eBbRn)
+var sV73V = f("KeySpec", &iuCoo, &muCoo, nil, ke, &eV73V)
+var sQrzv = f("Origin", &ioMKc, &moMKc, nil, ke, &eQrzv)
+var sV6Ja = f("CustomKeyStoreId", &ig14O, nil, nil, ks, &eV6Ja)
+var s3cl6 = f("BypassPolicyLockoutSafetyCheck", &i0Rrf, nil, nil, kz, &e3cl6)
+var seJaE = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeJaE)
+var ste9L = f("MultiRegion", &iSaVs, nil, nil, kz, &ete9L)
+var syhCV = f("XksKeyId", &iT120, nil, nil, ks, &eyhCV)
+var sPhlE = s(&iPhlE, &mPhlE, nil, kT, &ePhlE)
+var suM4C = f("KeyMetadata", &iKCz4, &mKCz4, nil, kT, &euM4C)
+var sy0kE = s(&iy0kE, &my0kE, nil, kT, &ey0kE)
+var sRFR9 = f("KeyId", &iycoz, nil, nil, ks, &eRFR9)
+var sYxwr = f("SharedSecretCiphertextBlob", &iuZCe, nil, nil, kb, &eYxwr)
+var sxk09 = f("EncapsulationAlgorithm", &iMANI, &mMANI, nil, ke, &exk09)
+var sedXb = f("GrantTokens", &iyccU, &myccU, nil, kL, &eedXb)
+var seKhl = f("DryRun", &iSaVs, nil, nil, kz, &eeKhl)
+var s0g4z = s(&i0g4z, &m0g4z, nil, kT, &e0g4z)
+var sl3gz = f("KeyId", &iycoz, nil, nil, ks, &el3gz)
+var sTLRX = f("SharedSecret", &iSB5M, nil, &t42, kb, &eTLRX)
+var sPrk1 = f("EncapsulationAlgorithm", &iMANI, &mMANI, nil, ke, &ePrk1)
+var sXROV = s(&iXROV, &mXROV, nil, kT, &eXROV)
+var sXBjQ = f("CiphertextBlob", &iuZCe, nil, nil, kb, &eXBjQ)
+var sgzZz = f("EncryptionContext", &iQdik, &mQdik, nil, kM, &egzZz)
+var stL2q = f("GrantTokens", &iyccU, &myccU, nil, kL, &etL2q)
+var sts0C = f("KeyId", &iycoz, nil, nil, ks, &ets0C)
+var sz6DG = f("EncryptionAlgorithm", &inm0Z, &mnm0Z, nil, ke, &ez6DG)
+var sc21a = f("Recipient", &ivTtF, &mvTtF, nil, kT, &ec21a)
+var sJGcf = f("DryRun", &iSaVs, nil, nil, kz, &eJGcf)
+var s9uWq = f("DryRunModifiers", &i1gdk, &m1gdk, nil, kL, &e9uWq)
+var sn5Ec = s(&in5Ec, &mn5Ec, nil, kT, &en5Ec)
+var sb7rj = f("KeyId", &iycoz, nil, nil, ks, &eb7rj)
+var sOXwD = f("Plaintext", &iSB5M, nil, &t42, kb, &eOXwD)
+var sLxHq = f("EncryptionAlgorithm", &inm0Z, &mnm0Z, nil, ke, &eLxHq)
+var s8OTT = f("CiphertextForRecipient", &iuZCe, nil, nil, kb, &e8OTT)
+var sPaEh = f("KeyMaterialId", &iyVy1, nil, nil, ks, &ePaEh)
+var sfJne = s(&ifJne, &mfJne, nil, kT, &efJne)
+var s4zwL = f("AliasName", &iZbbc, nil, nil, ks, &e4zwL)
+var szCXY = s(&izCXY, &mzCXY, nil, kT, &ezCXY)
+var sCBuK = f("CustomKeyStoreId", &ig14O, nil, nil, ks, &eCBuK)
+var ssOv6 = s(&isOv6, nil, nil, kT, &esOv6)
+var smWOV = s(&imWOV, &mmWOV, nil, kT, &emWOV)
+var sEjTX = f("KeyId", &iycoz, nil, nil, ks, &eEjTX)
+var spKxI = f("KeyMaterialId", &iyVy1, nil, nil, ks, &epKxI)
+var sd26n = s(&id26n, &md26n, nil, kT, &ed26n)
+var sY4yq = f("KeyId", &iycoz, nil, nil, ks, &eY4yq)
+var sUgtO = f("KeyMaterialId", &iObgJ, nil, nil, ks, &eUgtO)
+var skId1 = s(&ikId1, &mkId1, nil, kT, &ekId1)
+var s8vyd = f("KeyId", &iycoz, nil, nil, ks, &e8vyd)
+var sULku = f("KeyAgreementAlgorithm", &ipHh7, &mpHh7, nil, ke, &eULku)
+var s5uRK = f("PublicKey", &iBRTz, nil, nil, kb, &e5uRK)
+var skfMB = f("GrantTokens", &iyccU, &myccU, nil, kL, &ekfMB)
+var sOjwn = f("DryRun", &iSaVs, nil, nil, kz, &eOjwn)
+var s8l8g = f("Recipient", &ivTtF, &mvTtF, nil, kT, &e8l8g)
+var sN3jV = s(&iN3jV, &mN3jV, nil, kT, &eN3jV)
+var som6x = f("KeyId", &iycoz, nil, nil, ks, &eom6x)
+var sFfOD = f("SharedSecret", &iSB5M, nil, &t42, kb, &eFfOD)
+var sUAcA = f("CiphertextForRecipient", &iuZCe, nil, nil, kb, &eUAcA)
+var s2hOV = f("KeyAgreementAlgorithm", &ipHh7, &mpHh7, nil, ke, &e2hOV)
+var sZIMl = f("KeyOrigin", &ioMKc, &moMKc, nil, ke, &eZIMl)
+var siBei = s(&iiBei, &miBei, nil, kT, &eiBei)
+var sXBnR = f("CustomKeyStoreId", &ig14O, nil, nil, ks, &eXBnR)
+var sbFqB = f("CustomKeyStoreName", &igTpf, nil, nil, ks, &ebFqB)
+var sMDZ2 = f("Limit", &i8xR9, nil, nil, ki, &eMDZ2)
+var snnAf = f("Marker", &ijP8g, nil, nil, ks, &ennAf)
+var sZHJK = s(&iZHJK, &mZHJK, nil, kT, &eZHJK)
+var sAMlg = f("CustomKeyStores", &iW7gi, &mW7gi, nil, kL, &eAMlg)
+var s63rE = f("NextMarker", &ijP8g, nil, nil, ks, &e63rE)
+var spmwg = f("Truncated", &i0Rrf, nil, nil, kz, &epmwg)
+var s5Fqs = s(&i5Fqs, &m5Fqs, nil, kT, &e5Fqs)
+var sv5Tg = f("KeyId", &iycoz, nil, nil, ks, &ev5Tg)
+var sFmaM = f("GrantTokens", &iyccU, &myccU, nil, kL, &eFmaM)
+var sFVPj = s(&iFVPj, &mFVPj, nil, kT, &eFVPj)
+var sWz19 = f("KeyMetadata", &iKCz4, &mKCz4, nil, kT, &eWz19)
+var sicJC = s(&iicJC, &micJC, nil, kT, &eicJC)
+var s7AoF = f("KeyId", &iycoz, nil, nil, ks, &e7AoF)
+var sLmm7 = s(&iLmm7, &mLmm7, nil, kT, &eLmm7)
+var sMVrG = f("KeyId", &iycoz, nil, nil, ks, &eMVrG)
+var s7xtS = s(&i7xtS, &m7xtS, nil, kT, &e7xtS)
+var soq5y = f("CustomKeyStoreId", &ig14O, nil, nil, ks, &eoq5y)
+var sCloW = s(&iCloW, nil, nil, kT, &eCloW)
+var sEz9P = s(&iEz9P, &mEz9P, nil, kT, &eEz9P)
+var svPWe = f("KeyId", &iycoz, nil, nil, ks, &evPWe)
+var snZu7 = s(&inZu7, &mnZu7, nil, kT, &enZu7)
+var sknFT = f("KeyId", &iycoz, nil, nil, ks, &eknFT)
+var sxOXO = f("RotationPeriodInDays", &iAf4z, nil, nil, ki, &exOXO)
+var sanfz = s(&ianfz, &manfz, nil, kT, &eanfz)
+var sjyRi = f("KeyId", &iycoz, nil, nil, ks, &ejyRi)
+var sFNPZ = f("EncapsulationAlgorithm", &iMANI, &mMANI, nil, ke, &eFNPZ)
+var sUuY2 = f("GrantTokens", &iyccU, &myccU, nil, kL, &eUuY2)
+var sY0gf = f("DryRun", &iSaVs, nil, nil, kz, &eY0gf)
+var sIlUt = s(&iIlUt, &mIlUt, nil, kT, &eIlUt)
+var syjpL = f("KeyId", &iycoz, nil, nil, ks, &eyjpL)
+var sIrt4 = f("SharedSecret", &iSB5M, nil, &t42, kb, &eIrt4)
+var sgHpH = f("SharedSecretCiphertextBlob", &iuZCe, nil, nil, kb, &egHpH)
+var sntSQ = f("EncapsulationAlgorithm", &iMANI, &mMANI, nil, ke, &entSQ)
+var seCTA = s(&ieCTA, &meCTA, nil, kT, &eeCTA)
+var sZkQB = f("KeyId", &iycoz, nil, nil, ks, &eZkQB)
+var snnft = f("Plaintext", &iSB5M, nil, &t42, kb, &ennft)
+var s1BM7 = f("EncryptionContext", &iQdik, &mQdik, nil, kM, &e1BM7)
+var s7GEX = f("GrantTokens", &iyccU, &myccU, nil, kL, &e7GEX)
+var sJjA1 = f("EncryptionAlgorithm", &inm0Z, &mnm0Z, nil, ke, &eJjA1)
+var shbhG = f("DryRun", &iSaVs, nil, nil, kz, &ehbhG)
+var sVbSJ = s(&iVbSJ, &mVbSJ, nil, kT, &eVbSJ)
+var ss7J7 = f("CiphertextBlob", &iuZCe, nil, nil, kb, &es7J7)
+var satki = f("KeyId", &iycoz, nil, nil, ks, &eatki)
+var sWV3z = f("EncryptionAlgorithm", &inm0Z, &mnm0Z, nil, ke, &eWV3z)
+var sR1B7 = s(&iR1B7, &mR1B7, nil, kT, &eR1B7)
+var sxys7 = f("KeyId", &iycoz, nil, nil, ks, &exys7)
+var sa0v3 = f("EncryptionContext", &iQdik, &mQdik, nil, kM, &ea0v3)
+var sCvPo = f("NumberOfBytes", &ily5M, nil, nil, ki, &eCvPo)
+var sHIVl = f("KeySpec", &iDqEH, &mDqEH, nil, ke, &eHIVl)
+var s0Tvk = f("GrantTokens", &iyccU, &myccU, nil, kL, &e0Tvk)
+var s5AYJ = f("Recipient", &ivTtF, &mvTtF, nil, kT, &e5AYJ)
+var sFhxp = f("DryRun", &iSaVs, nil, nil, kz, &eFhxp)
+var sQsma = s(&iQsma, &mQsma, nil, kT, &eQsma)
+var sbCWs = f("CiphertextBlob", &iuZCe, nil, nil, kb, &ebCWs)
+var sVVy7 = f("Plaintext", &iSB5M, nil, &t42, kb, &eVVy7)
+var s1Qlj = f("KeyId", &iycoz, nil, nil, ks, &e1Qlj)
+var sRVDv = f("CiphertextForRecipient", &iuZCe, nil, nil, kb, &eRVDv)
+var so0CN = f("KeyMaterialId", &iyVy1, nil, nil, ks, &eo0CN)
+var szYKY = s(&izYKY, &mzYKY, nil, kT, &ezYKY)
+var sJDl5 = f("EncryptionContext", &iQdik, &mQdik, nil, kM, &eJDl5)
+var sicfB = f("KeyId", &iycoz, nil, nil, ks, &eicfB)
+var sriVY = f("KeyPairSpec", &iL82X, &mL82X, nil, ke, &eriVY)
+var sLg08 = f("GrantTokens", &iyccU, &myccU, nil, kL, &eLg08)
+var sjyeb = f("Recipient", &ivTtF, &mvTtF, nil, kT, &ejyeb)
+var sYBmG = f("DryRun", &iSaVs, nil, nil, kz, &eYBmG)
+var s2Bey = s(&i2Bey, &m2Bey, nil, kT, &e2Bey)
+var svJWb = f("PrivateKeyCiphertextBlob", &iuZCe, nil, nil, kb, &evJWb)
+var skMV5 = f("PrivateKeyPlaintext", &iSB5M, nil, &t42, kb, &ekMV5)
+var sbsv2 = f("PublicKey", &iBRTz, nil, nil, kb, &ebsv2)
+var sxgxl = f("KeyId", &iycoz, nil, nil, ks, &exgxl)
+var swLnY = f("KeyPairSpec", &iL82X, &mL82X, nil, ke, &ewLnY)
+var sOlak = f("CiphertextForRecipient", &iuZCe, nil, nil, kb, &eOlak)
+var s9Fe3 = f("KeyMaterialId", &iyVy1, nil, nil, ks, &e9Fe3)
+var sRVeJ = s(&iRVeJ, &mRVeJ, nil, kT, &eRVeJ)
+var sYHlJ = f("EncryptionContext", &iQdik, &mQdik, nil, kM, &eYHlJ)
+var sZcgc = f("KeyId", &iycoz, nil, nil, ks, &eZcgc)
+var sM79k = f("KeyPairSpec", &iL82X, &mL82X, nil, ke, &eM79k)
+var sfMlK = f("GrantTokens", &iyccU, &myccU, nil, kL, &efMlK)
+var sFyGZ = f("DryRun", &iSaVs, nil, nil, kz, &eFyGZ)
+var s0IMg = s(&i0IMg, &m0IMg, nil, kT, &e0IMg)
+var sAmXc = f("PrivateKeyCiphertextBlob", &iuZCe, nil, nil, kb, &eAmXc)
+var sCGEl = f("PublicKey", &iBRTz, nil, nil, kb, &eCGEl)
+var sbJ7i = f("KeyId", &iycoz, nil, nil, ks, &ebJ7i)
+var sKWgC = f("KeyPairSpec", &iL82X, &mL82X, nil, ke, &eKWgC)
+var sm3P9 = f("KeyMaterialId", &iyVy1, nil, nil, ks, &em3P9)
+var s7wUU = s(&i7wUU, &m7wUU, nil, kT, &e7wUU)
+var syIPl = f("KeyId", &iycoz, nil, nil, ks, &eyIPl)
+var sHFtD = f("EncryptionContext", &iQdik, &mQdik, nil, kM, &eHFtD)
+var sxUcB = f("KeySpec", &iDqEH, &mDqEH, nil, ke, &exUcB)
+var swmBd = f("NumberOfBytes", &ily5M, nil, nil, ki, &ewmBd)
+var s26O4 = f("GrantTokens", &iyccU, &myccU, nil, kL, &e26O4)
+var s2OYM = f("DryRun", &iSaVs, nil, nil, kz, &e2OYM)
+var s4WdT = s(&i4WdT, &m4WdT, nil, kT, &e4WdT)
+var sTVyj = f("CiphertextBlob", &iuZCe, nil, nil, kb, &eTVyj)
+var sXrPR = f("KeyId", &iycoz, nil, nil, ks, &eXrPR)
+var sj2y2 = f("KeyMaterialId", &iyVy1, nil, nil, ks, &ej2y2)
+var s49jE = s(&i49jE, &m49jE, nil, kT, &e49jE)
+var syvox = f("Message", &iSB5M, nil, &t42, kb, &eyvox)
+var szZ2e = f("KeyId", &iycoz, nil, nil, ks, &ezZ2e)
+var sWX9m = f("MacAlgorithm", &imp5D, &mmp5D, nil, ke, &eWX9m)
+var sK9YC = f("GrantTokens", &iyccU, &myccU, nil, kL, &eK9YC)
+var sG7oP = f("DryRun", &iSaVs, nil, nil, kz, &eG7oP)
+var spI9U = s(&ipI9U, &mpI9U, nil, kT, &epI9U)
+var stdRY = f("Mac", &iuZCe, nil, nil, kb, &etdRY)
+var sDUgm = f("MacAlgorithm", &imp5D, &mmp5D, nil, ke, &eDUgm)
+var sVemr = f("KeyId", &iycoz, nil, nil, ks, &eVemr)
+var sEJT2 = s(&iEJT2, &mEJT2, nil, kT, &eEJT2)
+var sy3gS = f("NumberOfBytes", &ily5M, nil, nil, ki, &ey3gS)
+var sgPQc = f("CustomKeyStoreId", &ig14O, nil, nil, ks, &egPQc)
+var sAGFl = f("Recipient", &ivTtF, &mvTtF, nil, kT, &eAGFl)
+var smDLo = s(&imDLo, &mmDLo, nil, kT, &emDLo)
+var sZnMq = f("Plaintext", &iSB5M, nil, &t42, kb, &eZnMq)
+var sWOOu = f("CiphertextForRecipient", &iuZCe, nil, nil, kb, &eWOOu)
+var sjCJK = s(&ijCJK, &mjCJK, nil, kT, &ejCJK)
+var s9iRX = f("KeyId", &iycoz, nil, nil, ks, &e9iRX)
+var sOLif = s(&iOLif, &mOLif, nil, kT, &eOLif)
+var sBUBt = f("KeyId", &iycoz, nil, nil, ks, &eBUBt)
+var syddT = f("KeyLastUsage", &iKcc1, &mKcc1, nil, kT, &eyddT)
+var sEkDA = f("TrackingStartDate", &irPZ3, nil, nil, kt, &eEkDA)
+var sSdxC = f("KeyCreationDate", &irPZ3, nil, nil, kt, &eSdxC)
+var sHtmd = s(&iHtmd, &mHtmd, nil, kT, &eHtmd)
+var sfj4P = f("KeyId", &iycoz, nil, nil, ks, &efj4P)
+var sxbIE = f("PolicyName", &iGkJK, nil, nil, ks, &exbIE)
+var s6LzS = s(&i6LzS, &m6LzS, nil, kT, &e6LzS)
+var sgBQP = f("Policy", &imgcs, nil, nil, ks, &egBQP)
+var s2YrC = f("PolicyName", &iGkJK, nil, nil, ks, &e2YrC)
+var s8Q8c = s(&i8Q8c, &m8Q8c, nil, kT, &e8Q8c)
+var sOGZP = f("KeyId", &iycoz, nil, nil, ks, &eOGZP)
+var sGru7 = s(&iGru7, &mGru7, nil, kT, &eGru7)
+var sFafr = f("KeyRotationEnabled", &i0Rrf, nil, nil, kz, &eFafr)
+var sXlB9 = f("KeyId", &iycoz, nil, nil, ks, &eXlB9)
+var ssd1a = f("RotationPeriodInDays", &iAf4z, nil, nil, ki, &esd1a)
+var slX9B = f("NextRotationDate", &irPZ3, nil, nil, kt, &elX9B)
+var secZF = f("OnDemandRotationStartDate", &irPZ3, nil, nil, kt, &eecZF)
+var s1GZX = s(&i1GZX, &m1GZX, nil, kT, &e1GZX)
+var sbzmL = f("KeyId", &iycoz, nil, nil, ks, &ebzmL)
+var s34QW = f("WrappingAlgorithm", &iGjgi, &mGjgi, nil, ke, &e34QW)
+var swjJo = f("WrappingKeySpec", &iM1Ad, &mM1Ad, nil, ke, &ewjJo)
+var sFoai = s(&iFoai, &mFoai, nil, kT, &eFoai)
+var s1Xgp = f("KeyId", &iycoz, nil, nil, ks, &e1Xgp)
+var slocJ = f("ImportToken", &iuZCe, nil, nil, kb, &elocJ)
+var sgzB5 = f("PublicKey", &iSB5M, nil, &t42, kb, &egzB5)
+var skNaa = f("ParametersValidTo", &irPZ3, nil, nil, kt, &ekNaa)
+var s0WxJ = s(&i0WxJ, &m0WxJ, nil, kT, &e0WxJ)
+var s8BY9 = f("KeyId", &iycoz, nil, nil, ks, &e8BY9)
+var syVhp = f("GrantTokens", &iyccU, &myccU, nil, kL, &eyVhp)
+var s4T6d = s(&i4T6d, &m4T6d, nil, kT, &e4T6d)
+var sTQ4U = f("KeyId", &iycoz, nil, nil, ks, &eTQ4U)
+var sge0q = f("PublicKey", &iBRTz, nil, nil, kb, &ege0q)
+var sHisp = f("CustomerMasterKeySpec", &icpXN, &mcpXN, nil, ke, &eHisp)
+var sg8xE = f("KeySpec", &iuCoo, &muCoo, nil, ke, &eg8xE)
+var s8R0I = f("KeyUsage", &iPF81, &mPF81, nil, ke, &e8R0I)
+var sXAoJ = f("EncryptionAlgorithms", &ijicf, &mjicf, nil, kL, &eXAoJ)
+var swuK4 = f("SigningAlgorithms", &iqvIN, &mqvIN, nil, kL, &ewuK4)
+var sXGZk = f("KeyAgreementAlgorithms", &i5n8z, &m5n8z, nil, kL, &eXGZk)
+var s9r5U = f("EncapsulationAlgorithms", &ikVfe, &mkVfe, nil, kL, &e9r5U)
+var sfPML = s(&ifPML, &mfPML, nil, kT, &efPML)
+var sFAXS = f("KeyId", &iycoz, nil, nil, ks, &eFAXS)
+var sdncy = f("ImportToken", &iuZCe, nil, nil, kb, &edncy)
+var syV3X = f("EncryptedKeyMaterial", &iuZCe, nil, nil, kb, &eyV3X)
+var sXMQv = f("ValidTo", &irPZ3, nil, nil, kt, &eXMQv)
+var sYAAo = f("ExpirationModel", &iPuvo, &mPuvo, nil, ke, &eYAAo)
+var sWo46 = f("ImportType", &i3Q8L, &m3Q8L, nil, ke, &eWo46)
+var sCn5N = f("KeyMaterialDescription", &irkdy, nil, nil, ks, &eCn5N)
+var sUxhn = f("KeyMaterialId", &iyVy1, nil, nil, ks, &eUxhn)
+var sReGs = s(&iReGs, &mReGs, nil, kT, &eReGs)
+var sWiRI = f("KeyId", &iycoz, nil, nil, ks, &eWiRI)
+var s8jcD = f("KeyMaterialId", &iyVy1, nil, nil, ks, &e8jcD)
+var sCC8E = s(&iCC8E, &mCC8E, nil, kT, &eCC8E)
+var sywcP = f("KeyId", &iycoz, nil, nil, ks, &eywcP)
+var sTlx5 = f("Limit", &i8xR9, nil, nil, ki, &eTlx5)
+var sX87F = f("Marker", &ijP8g, nil, nil, ks, &eX87F)
+var sPOHz = s(&iPOHz, &mPOHz, nil, kT, &ePOHz)
+var sElri = f("Aliases", &ifr3J, &mfr3J, nil, kL, &eElri)
+var so8Da = f("NextMarker", &ijP8g, nil, nil, ks, &eo8Da)
+var s0XJa = f("Truncated", &i0Rrf, nil, nil, kz, &e0XJa)
+var s3KlJ = s(&i3KlJ, &m3KlJ, nil, kT, &e3KlJ)
+var sGznp = f("Limit", &i8xR9, nil, nil, ki, &eGznp)
+var s6Pxo = f("Marker", &ijP8g, nil, nil, ks, &e6Pxo)
+var st1dg = f("KeyId", &iycoz, nil, nil, ks, &et1dg)
+var s0u50 = f("GrantId", &i0xUy, nil, nil, ks, &e0u50)
+var sGS3b = f("GranteePrincipal", &iVhQY, nil, nil, ks, &eGS3b)
+var s8Il5 = f("GranteeServicePrincipal", &iRQP0, nil, nil, ks, &e8Il5)
+var sxHpW = s(&ixHpW, &mxHpW, nil, kT, &exHpW)
+var saJ3t = f("Grants", &i2xwE, &m2xwE, nil, kL, &eaJ3t)
+var smfhI = f("NextMarker", &ijP8g, nil, nil, ks, &emfhI)
+var srYUa = f("Truncated", &i0Rrf, nil, nil, kz, &erYUa)
+var sLo6s = s(&iLo6s, &mLo6s, nil, kT, &eLo6s)
+var semfv = f("KeyId", &iycoz, nil, nil, ks, &eemfv)
+var spu1x = f("Limit", &i8xR9, nil, nil, ki, &epu1x)
+var sXm9J = f("Marker", &ijP8g, nil, nil, ks, &eXm9J)
+var ssQOZ = s(&isQOZ, &msQOZ, nil, kT, &esQOZ)
+var sl62L = f("PolicyNames", &iZoju, &mZoju, nil, kL, &el62L)
+var skwXV = f("NextMarker", &ijP8g, nil, nil, ks, &ekwXV)
+var sCdnQ = f("Truncated", &i0Rrf, nil, nil, kz, &eCdnQ)
+var so8qM = s(&io8qM, &mo8qM, nil, kT, &eo8qM)
+var ssc14 = f("KeyId", &iycoz, nil, nil, ks, &esc14)
+var skCoS = f("IncludeKeyMaterial", &iO6tD, &mO6tD, nil, ke, &ekCoS)
+var spApU = f("Limit", &i8xR9, nil, nil, ki, &epApU)
+var sVDcc = f("Marker", &ijP8g, nil, nil, ks, &eVDcc)
+var sGXvS = s(&iGXvS, &mGXvS, nil, kT, &eGXvS)
+var sQwxz = f("Rotations", &iQNmj, &mQNmj, nil, kL, &eQwxz)
+var siW3e = f("NextMarker", &ijP8g, nil, nil, ks, &eiW3e)
+var s8j2V = f("Truncated", &i0Rrf, nil, nil, kz, &e8j2V)
+var sY5Nc = s(&iY5Nc, &mY5Nc, nil, kT, &eY5Nc)
+var syWTp = f("Limit", &i8xR9, nil, nil, ki, &eyWTp)
+var sUa7s = f("Marker", &ijP8g, nil, nil, ks, &eUa7s)
+var sjvzZ = f("ResourceOwners", &ieuak, &meuak, nil, kL, &ejvzZ)
+var sgRSB = s(&igRSB, &mgRSB, nil, kT, &egRSB)
+var smKOP = f("Keys", &i7tu7, &m7tu7, nil, kL, &emKOP)
+var sGRmC = f("NextMarker", &ijP8g, nil, nil, ks, &eGRmC)
+var sDkTe = f("Truncated", &i0Rrf, nil, nil, kz, &eDkTe)
+var sYD5j = s(&iYD5j, &mYD5j, nil, kT, &eYD5j)
+var siKZR = f("KeyId", &iycoz, nil, nil, ks, &eiKZR)
+var sfJnK = f("Limit", &i8xR9, nil, nil, ki, &efJnK)
+var snpkC = f("Marker", &ijP8g, nil, nil, ks, &enpkC)
+var sKp61 = s(&iKp61, &mKp61, nil, kT, &eKp61)
+var swjgQ = f("Tags", &ivT8A, &mvT8A, nil, kL, &ewjgQ)
+var sHi0M = f("NextMarker", &ijP8g, nil, nil, ks, &eHi0M)
+var sqWqc = f("Truncated", &i0Rrf, nil, nil, kz, &eqWqc)
+var sg7lO = s(&ig7lO, &mg7lO, nil, kT, &eg7lO)
+var sGDu8 = f("Limit", &i8xR9, nil, nil, ki, &eGDu8)
+var s1tT9 = f("Marker", &ijP8g, nil, nil, ks, &e1tT9)
+var sGiJI = f("RetiringPrincipal", &iVhQY, nil, nil, ks, &eGiJI)
+var sdYNq = f("RetiringServicePrincipal", &iRQP0, nil, nil, ks, &edYNq)
+var sQuDP = s(&iQuDP, &mQuDP, nil, kT, &eQuDP)
+var sB3BQ = f("KeyId", &iycoz, nil, nil, ks, &eB3BQ)
+var scbXN = f("PolicyName", &iGkJK, nil, nil, ks, &ecbXN)
+var sfT0q = f("Policy", &imgcs, nil, nil, ks, &efT0q)
+var slFMZ = f("BypassPolicyLockoutSafetyCheck", &i0Rrf, nil, nil, kz, &elFMZ)
+var sSdkj = s(&iSdkj, &mSdkj, nil, kT, &eSdkj)
+var s09XF = f("CiphertextBlob", &iuZCe, nil, nil, kb, &e09XF)
+var s9YQ4 = f("SourceEncryptionContext", &iQdik, &mQdik, nil, kM, &e9YQ4)
+var su3nV = f("SourceKeyId", &iycoz, nil, nil, ks, &eu3nV)
+var spILD = f("DestinationKeyId", &iycoz, nil, nil, ks, &epILD)
+var sg1jy = f("DestinationEncryptionContext", &iQdik, &mQdik, nil, kM, &eg1jy)
+var sSuZ6 = f("SourceEncryptionAlgorithm", &inm0Z, &mnm0Z, nil, ke, &eSuZ6)
+var syHJM = f("DestinationEncryptionAlgorithm", &inm0Z, &mnm0Z, nil, ke, &eyHJM)
+var svvU0 = f("GrantTokens", &iyccU, &myccU, nil, kL, &evvU0)
+var sz9MP = f("DryRun", &iSaVs, nil, nil, kz, &ez9MP)
+var sqNK8 = f("DryRunModifiers", &i1gdk, &m1gdk, nil, kL, &eqNK8)
+var sryKO = s(&iryKO, &mryKO, nil, kT, &eryKO)
+var sj7dc = f("CiphertextBlob", &iuZCe, nil, nil, kb, &ej7dc)
+var skbuG = f("SourceKeyId", &iycoz, nil, nil, ks, &ekbuG)
+var sJTJS = f("KeyId", &iycoz, nil, nil, ks, &eJTJS)
+var slnkT = f("SourceEncryptionAlgorithm", &inm0Z, &mnm0Z, nil, ke, &elnkT)
+var sgulH = f("DestinationEncryptionAlgorithm", &inm0Z, &mnm0Z, nil, ke, &egulH)
+var sBwyt = f("SourceKeyMaterialId", &iyVy1, nil, nil, ks, &eBwyt)
+var sLBMA = f("DestinationKeyMaterialId", &iyVy1, nil, nil, ks, &eLBMA)
+var s9CG8 = s(&i9CG8, &m9CG8, nil, kT, &e9CG8)
+var srq1p = f("KeyId", &iycoz, nil, nil, ks, &erq1p)
+var sNVa2 = f("ReplicaRegion", &i2EfP, nil, nil, ks, &eNVa2)
+var sjGcj = f("Policy", &imgcs, nil, nil, ks, &ejGcj)
+var sl2Kj = f("BypassPolicyLockoutSafetyCheck", &i0Rrf, nil, nil, kz, &el2Kj)
+var sXDLV = f("Description", &iRQsW, nil, nil, ks, &eXDLV)
+var s5FFr = f("Tags", &ivT8A, &mvT8A, nil, kL, &e5FFr)
+var swDM7 = s(&iwDM7, &mwDM7, nil, kT, &ewDM7)
+var skC7t = f("ReplicaKeyMetadata", &iKCz4, &mKCz4, nil, kT, &ekC7t)
+var syngL = f("ReplicaPolicy", &imgcs, nil, nil, ks, &eyngL)
+var sR9Yh = f("ReplicaTags", &ivT8A, &mvT8A, nil, kL, &eR9Yh)
+var sKK48 = s(&iKK48, &mKK48, nil, kT, &eKK48)
+var stnqO = f("GrantToken", &ioliC, nil, nil, ks, &etnqO)
+var s1YmI = f("KeyId", &iycoz, nil, nil, ks, &e1YmI)
+var sylGu = f("GrantId", &i0xUy, nil, nil, ks, &eylGu)
+var sxgWV = f("DryRun", &iSaVs, nil, nil, kz, &exgWV)
+var sVw9T = s(&iVw9T, &mVw9T, nil, kT, &eVw9T)
+var smioF = f("KeyId", &iycoz, nil, nil, ks, &emioF)
+var sQLbA = f("GrantId", &i0xUy, nil, nil, ks, &eQLbA)
+var sA4gN = f("DryRun", &iSaVs, nil, nil, kz, &eA4gN)
+var sWXAJ = s(&iWXAJ, &mWXAJ, nil, kT, &eWXAJ)
+var s6RO7 = f("KeyId", &iycoz, nil, nil, ks, &e6RO7)
+var s6g5u = s(&i6g5u, &m6g5u, nil, kT, &e6g5u)
+var snQj5 = f("KeyId", &iycoz, nil, nil, ks, &enQj5)
+var s1ojI = s(&i1ojI, &m1ojI, nil, kT, &e1ojI)
+var sVIUj = f("KeyId", &iycoz, nil, nil, ks, &eVIUj)
+var sPzVQ = f("PendingWindowInDays", &i2Tu0, nil, nil, ki, &ePzVQ)
+var sSajt = s(&iSajt, &mSajt, nil, kT, &eSajt)
+var s36cx = f("KeyId", &iycoz, nil, nil, ks, &e36cx)
+var svSIi = f("DeletionDate", &irPZ3, nil, nil, kt, &evSIi)
+var sf124 = f("KeyState", &iKK44, &mKK44, nil, ke, &ef124)
+var sg6DI = f("PendingWindowInDays", &i2Tu0, nil, nil, ki, &eg6DI)
+var ssxd5 = s(&isxd5, &msxd5, nil, kT, &esxd5)
+var sL2zB = f("KeyId", &iycoz, nil, nil, ks, &eL2zB)
+var sUdoP = f("Message", &iSB5M, nil, &t42, kb, &eUdoP)
+var sCpf9 = f("MessageType", &io6JB, &mo6JB, nil, ke, &eCpf9)
+var siam6 = f("GrantTokens", &iyccU, &myccU, nil, kL, &eiam6)
+var snorG = f("SigningAlgorithm", &i9qnV, &m9qnV, nil, ke, &enorG)
+var scdNy = f("DryRun", &iSaVs, nil, nil, kz, &ecdNy)
+var sCg5l = s(&iCg5l, &mCg5l, nil, kT, &eCg5l)
+var sgMFe = f("KeyId", &iycoz, nil, nil, ks, &egMFe)
+var sSyCP = f("Signature", &iuZCe, nil, nil, kb, &eSyCP)
+var sdpPz = f("SigningAlgorithm", &i9qnV, &m9qnV, nil, ke, &edpPz)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sFm4A = f("KeyId", &iycoz, nil, nil, ks, &eFm4A)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s4E8a = f("KeyId", &iycoz, nil, nil, ks, &e4E8a)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sOiCX = s(&iOiCX, &mOiCX, nil, kT, &eOiCX)
+var sperW = f("AliasName", &iZbbc, nil, nil, ks, &eperW)
+var s5hEJ = f("TargetKeyId", &iycoz, nil, nil, ks, &e5hEJ)
+var sa05r = s(&ia05r, &ma05r, nil, kT, &ea05r)
+var sug1w = f("CustomKeyStoreId", &ig14O, nil, nil, ks, &eug1w)
+var sqLph = f("NewCustomKeyStoreName", &igTpf, nil, nil, ks, &eqLph)
+var stiuk = f("KeyStorePassword", &iBQIc, nil, &t42, ks, &etiuk)
+var sDL5K = f("CloudHsmClusterId", &inow9, nil, nil, ks, &eDL5K)
+var sq3SA = f("XksProxyUriEndpoint", &iUrND, nil, nil, ks, &eq3SA)
+var sB179 = f("XksProxyUriPath", &iaCTI, nil, nil, ks, &eB179)
+var sHe45 = f("XksProxyVpcEndpointServiceName", &iTBp8, nil, nil, ks, &eHe45)
+var sKdu7 = f("XksProxyVpcEndpointServiceOwner", &iSujJ, nil, nil, ks, &eKdu7)
+var su8P3 = f("XksProxyAuthenticationCredential", &i8QVm, &m8QVm, nil, kT, &eu8P3)
+var sFBrs = f("XksProxyConnectivity", &iLR46, &mLR46, nil, ke, &eFBrs)
+var scKVV = s(&icKVV, nil, nil, kT, &ecKVV)
+var skitU = s(&ikitU, &mkitU, nil, kT, &ekitU)
+var s3uSw = f("KeyId", &iycoz, nil, nil, ks, &e3uSw)
+var spnht = f("Description", &iRQsW, nil, nil, ks, &epnht)
+var sOO9W = s(&iOO9W, &mOO9W, nil, kT, &eOO9W)
+var sZVlC = f("KeyId", &iycoz, nil, nil, ks, &eZVlC)
+var sRGLy = f("PrimaryRegion", &i2EfP, nil, nil, ks, &eRGLy)
+var suF4x = s(&iuF4x, &muF4x, nil, kT, &euF4x)
+var swivm = f("KeyId", &iycoz, nil, nil, ks, &ewivm)
+var seabU = f("Message", &iSB5M, nil, &t42, kb, &eeabU)
+var saG6e = f("MessageType", &io6JB, &mo6JB, nil, ke, &eaG6e)
+var sXjT4 = f("Signature", &iuZCe, nil, nil, kb, &eXjT4)
+var svUJZ = f("SigningAlgorithm", &i9qnV, &m9qnV, nil, ke, &evUJZ)
+var s7maJ = f("GrantTokens", &iyccU, &myccU, nil, kL, &e7maJ)
+var sxv49 = f("DryRun", &iSaVs, nil, nil, kz, &exv49)
+var sbviC = s(&ibviC, &mbviC, nil, kT, &ebviC)
+var syWEv = f("Message", &iSB5M, nil, &t42, kb, &eyWEv)
+var sVxNd = f("KeyId", &iycoz, nil, nil, ks, &eVxNd)
+var sznqt = f("MacAlgorithm", &imp5D, &mmp5D, nil, ke, &eznqt)
+var sxY4K = f("Mac", &iuZCe, nil, nil, kb, &exY4K)
+var s8Nme = f("GrantTokens", &iyccU, &myccU, nil, kL, &e8Nme)
+var seOsg = f("DryRun", &iSaVs, nil, nil, kz, &eeOsg)
+var s33Zy = s(&i33Zy, &m33Zy, nil, kT, &e33Zy)
+var sAiOQ = f("KeyId", &iycoz, nil, nil, ks, &eAiOQ)
+var sv7EW = f("MacValid", &i0Rrf, nil, nil, kz, &ev7EW)
+var st1PP = f("MacAlgorithm", &imp5D, &mmp5D, nil, ke, &et1PP)
+var sg4Pt = s(&ig4Pt, &mg4Pt, nil, kT, &eg4Pt)
+var s4BeA = f("KeyId", &iycoz, nil, nil, ks, &e4BeA)
+var shkNV = f("SignatureValid", &i0Rrf, nil, nil, kz, &ehkNV)
+var snfxC = f("SigningAlgorithm", &i9qnV, &m9qnV, nil, ke, &enfxC)
+
+var CancelKeyDeletion = &sIqIr
+
+var ConnectCustomKeyStore = &slMkx
+
+var CreateAlias = &svstQ
+
+var CreateCustomKeyStore = &s9VjJ
+
+var CreateGrant = &sYiYo
+
+var CreateKey = &sXfSL
+
+var Decapsulate = &sgK0I
+
+var Decrypt = &s647G
+
+var DeleteAlias = &sqPmR
+
+var DeleteCustomKeyStore = &sIh2B
+
+var DeleteImportedKeyMaterial = &sOR9K
+
+var DeriveSharedSecret = &sm4a0
+
+var DescribeCustomKeyStores = &sNfYY
+
+var DescribeKey = &sEUEY
+
+var DisableKey = &sbP2K
+
+var DisableKeyRotation = &ssoP7
+
+var DisconnectCustomKeyStore = &s8dqv
+
+var EnableKey = &sjqAo
+
+var EnableKeyRotation = &sc17o
+
+var Encapsulate = &sEdn7
+
+var Encrypt = &sqUaY
+
+var GenerateDataKey = &smg3j
+
+var GenerateDataKeyPair = &s1YxY
+
+var GenerateDataKeyPairWithoutPlaintext = &s8F2Y
+
+var GenerateDataKeyWithoutPlaintext = &sHSC9
+
+var GenerateMac = &s58sK
+
+var GenerateRandom = &s7O2N
+
+var GetKeyLastUsage = &sbDic
+
+var GetKeyPolicy = &sCpJR
+
+var GetKeyRotationStatus = &sqQs9
+
+var GetParametersForImport = &sn976
+
+var GetPublicKey = &sxk0E
+
+var ImportKeyMaterial = &sImQl
+
+var ListAliases = &sNM4Z
+
+var ListGrants = &suNqo
+
+var ListKeyPolicies = &shRmc
+
+var ListKeyRotations = &srNrO
+
+var ListKeys = &sxwQA
+
+var ListResourceTags = &si4hA
+
+var ListRetirableGrants = &suwA0
+
+var PutKeyPolicy = &s6Ayq
+
+var ReEncrypt = &sF5Pq
+
+var ReplicateKey = &skUdD
+
+var RetireGrant = &sAl4I
+
+var RevokeGrant = &sxM7Q
+
+var RotateKeyOnDemand = &sPaTt
+
+var ScheduleKeyDeletion = &sqNJ9
+
+var Sign = &sWse2
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAlias = &s99uP
+
+var UpdateCustomKeyStore = &sr5MH
+
+var UpdateKeyDescription = &snnAo
+
+var UpdatePrimaryRegion = &spFb1
+
+var Verify = &s4tuv
+
+var VerifyMac = &sYo4E
+
+var _TrentService = &sQdEh
+
+var _AccountIdType = &sSujJ
+
+var AlgorithmSpec = &sGjgi
+var AlgorithmSpec_RSAES_PKCS1_V1_5 = &ssxXq
+var AlgorithmSpec_RSAES_OAEP_SHA_1 = &sBw0i
+var AlgorithmSpec_RSAES_OAEP_SHA_256 = &sWewM
+var AlgorithmSpec_RSA_AES_KEY_WRAP_SHA_1 = &sCXVK
+var AlgorithmSpec_RSA_AES_KEY_WRAP_SHA_256 = &syrIf
+var AlgorithmSpec_SM2PKE = &sfTCW
+
+var _AliasList = &sfr3J
+var _AliasList_member = &szQ5h
+
+var AliasListEntry = &sCbFD
+var AliasListEntry_AliasName = &skjoK
+var AliasListEntry_AliasArn = &s2YKi
+var AliasListEntry_TargetKeyId = &s6BYp
+var AliasListEntry_CreationDate = &sZKkI
+var AliasListEntry_LastUpdatedDate = &sdSZA
+
+var _AliasNameType = &sZbbc
+
+var AlreadyExistsException = &sv1yG
+var AlreadyExistsException_message = &sKdGq
+
+var _ArnType = &sUcDb
+
+var _AttestationDocumentType = &sZBOg
+
+var _AWSAccountIdType = &sTB5D
+
+var _BackingKeyIdResponseType = &sObgJ
+
+var _BackingKeyIdType = &syVy1
+
+var _BooleanType = &s0Rrf
+
+var _CiphertextType = &suZCe
+
+var _CloudHsmClusterIdType = &snow9
+
+var CloudHsmClusterInUseException = &spMU7
+var CloudHsmClusterInUseException_message = &s0ilq
+
+var CloudHsmClusterInvalidConfigurationException = &sWHaf
+var CloudHsmClusterInvalidConfigurationException_message = &sRUnW
+
+var CloudHsmClusterNotActiveException = &sJ3Jb
+var CloudHsmClusterNotActiveException_message = &s5HH4
+
+var CloudHsmClusterNotFoundException = &sbTIl
+var CloudHsmClusterNotFoundException_message = &sctg3
+
+var CloudHsmClusterNotRelatedException = &swKfh
+var CloudHsmClusterNotRelatedException_message = &sXjY7
+
+var _CloudTrailEventIdType = &sTCzS
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var ConnectionErrorCodeType = &s42X2
+var ConnectionErrorCodeType_INVALID_CREDENTIALS = &sJpaY
+var ConnectionErrorCodeType_CLUSTER_NOT_FOUND = &se0zf
+var ConnectionErrorCodeType_NETWORK_ERRORS = &sI9Ek
+var ConnectionErrorCodeType_INTERNAL_ERROR = &sclLu
+var ConnectionErrorCodeType_INSUFFICIENT_CLOUDHSM_HSMS = &sDHaq
+var ConnectionErrorCodeType_USER_LOCKED_OUT = &sG8iI
+var ConnectionErrorCodeType_USER_NOT_FOUND = &srsFH
+var ConnectionErrorCodeType_USER_LOGGED_IN = &siSNh
+var ConnectionErrorCodeType_SUBNET_NOT_FOUND = &sw1io
+var ConnectionErrorCodeType_INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET = &sfR1D
+var ConnectionErrorCodeType_XKS_PROXY_ACCESS_DENIED = &sZyRp
+var ConnectionErrorCodeType_XKS_PROXY_NOT_REACHABLE = &stYG5
+var ConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND = &sA5ww
+var ConnectionErrorCodeType_XKS_PROXY_INVALID_RESPONSE = &s0Dsi
+var ConnectionErrorCodeType_XKS_PROXY_INVALID_CONFIGURATION = &saQSD
+var ConnectionErrorCodeType_XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION = &sNRnv
+var ConnectionErrorCodeType_XKS_PROXY_TIMED_OUT = &sgqQj
+var ConnectionErrorCodeType_XKS_PROXY_INVALID_TLS_CONFIGURATION = &sxfvR
+
+var ConnectionStateType = &ssKdY
+var ConnectionStateType_CONNECTED = &sJ5Lg
+var ConnectionStateType_CONNECTING = &saXzm
+var ConnectionStateType_FAILED = &sb2N6
+var ConnectionStateType_DISCONNECTED = &sjm9R
+var ConnectionStateType_DISCONNECTING = &sFIPj
+
+var CustomerMasterKeySpec = &scpXN
+var CustomerMasterKeySpec_RSA_2048 = &sUChI
+var CustomerMasterKeySpec_RSA_3072 = &s43YP
+var CustomerMasterKeySpec_RSA_4096 = &sYf29
+var CustomerMasterKeySpec_ECC_NIST_P256 = &s0LPS
+var CustomerMasterKeySpec_ECC_NIST_P384 = &sfGZa
+var CustomerMasterKeySpec_ECC_NIST_P521 = &s9Su3
+var CustomerMasterKeySpec_ECC_SECG_P256K1 = &sOVJ3
+var CustomerMasterKeySpec_SYMMETRIC_DEFAULT = &spKa0
+var CustomerMasterKeySpec_HMAC_224 = &sgS4q
+var CustomerMasterKeySpec_HMAC_256 = &svu5g
+var CustomerMasterKeySpec_HMAC_384 = &sjnLg
+var CustomerMasterKeySpec_HMAC_512 = &saiJ6
+var CustomerMasterKeySpec_SM2 = &si7cv
+
+var CustomKeyStoreHasCMKsException = &sHj67
+var CustomKeyStoreHasCMKsException_message = &sovts
+
+var _CustomKeyStoreIdType = &sg14O
+
+var CustomKeyStoreInvalidStateException = &sJVBF
+var CustomKeyStoreInvalidStateException_message = &sErlp
+
+var CustomKeyStoreNameInUseException = &sm4Qm
+var CustomKeyStoreNameInUseException_message = &sUcGa
+
+var _CustomKeyStoreNameType = &sgTpf
+
+var CustomKeyStoreNotFoundException = &slBPG
+var CustomKeyStoreNotFoundException_message = &sAkUn
+
+var _CustomKeyStoresList = &sW7gi
+var _CustomKeyStoresList_member = &sAjOg
+
+var CustomKeyStoresListEntry = &sti2y
+var CustomKeyStoresListEntry_CustomKeyStoreId = &sLv8e
+var CustomKeyStoresListEntry_CustomKeyStoreName = &sV0NP
+var CustomKeyStoresListEntry_CloudHsmClusterId = &s9yxG
+var CustomKeyStoresListEntry_TrustAnchorCertificate = &sudf5
+var CustomKeyStoresListEntry_ConnectionState = &siowb
+var CustomKeyStoresListEntry_ConnectionErrorCode = &sLOlq
+var CustomKeyStoresListEntry_CreationDate = &sOS6u
+var CustomKeyStoresListEntry_CustomKeyStoreType = &ssRro
+var CustomKeyStoresListEntry_XksProxyConfiguration = &sqp7u
+
+var CustomKeyStoreType = &sVNUi
+var CustomKeyStoreType_AWS_CLOUDHSM = &sz77X
+var CustomKeyStoreType_EXTERNAL_KEY_STORE = &sB2WF
+
+var DataKeyPairSpec = &sL82X
+var DataKeyPairSpec_RSA_2048 = &szfHN
+var DataKeyPairSpec_RSA_3072 = &sgGZW
+var DataKeyPairSpec_RSA_4096 = &sUQVe
+var DataKeyPairSpec_ECC_NIST_P256 = &sXZyn
+var DataKeyPairSpec_ECC_NIST_P384 = &saxZC
+var DataKeyPairSpec_ECC_NIST_P521 = &swRLV
+var DataKeyPairSpec_ECC_SECG_P256K1 = &seLuX
+var DataKeyPairSpec_SM2 = &sJRbe
+var DataKeyPairSpec_ECC_NIST_EDWARDS25519 = &sWHbc
+var DataKeyPairSpec_ML_KEM_512 = &s5iLq
+var DataKeyPairSpec_ML_KEM_768 = &sK9os
+var DataKeyPairSpec_ML_KEM_1024 = &s1N3p
+
+var DataKeySpec = &sDqEH
+var DataKeySpec_AES_256 = &sM5eh
+var DataKeySpec_AES_128 = &sRt7x
+
+var _DateType = &srPZ3
+
+var DependencyTimeoutException = &spNyY
+var DependencyTimeoutException_message = &sUYv6
+
+var _DescriptionType = &sRQsW
+
+var DisabledException = &sWisu
+var DisabledException_message = &sSclK
+
+var _DryRunModifierList = &s1gdk
+var _DryRunModifierList_member = &suupL
+
+var DryRunModifierType = &sgckw
+var DryRunModifierType_IGNORE_CIPHERTEXT = &sq0g4
+
+var DryRunOperationException = &syjoR
+var DryRunOperationException_message = &snj2s
+
+var EncapsulationAlgorithmSpec = &sMANI
+var EncapsulationAlgorithmSpec_ML_KEM = &swaRw
+
+var _EncapsulationAlgorithmSpecList = &skVfe
+var _EncapsulationAlgorithmSpecList_member = &sCPSf
+
+var EncryptionAlgorithmSpec = &snm0Z
+var EncryptionAlgorithmSpec_SYMMETRIC_DEFAULT = &shZPd
+var EncryptionAlgorithmSpec_RSAES_OAEP_SHA_1 = &s3JDv
+var EncryptionAlgorithmSpec_RSAES_OAEP_SHA_256 = &sQK1W
+var EncryptionAlgorithmSpec_SM2PKE = &sseFL
+
+var _EncryptionAlgorithmSpecList = &sjicf
+var _EncryptionAlgorithmSpecList_member = &sMwD8
+
+var _EncryptionContextKey = &swlxS
+
+var _EncryptionContextType = &sQdik
+var _EncryptionContextType_key = &sWEoF
+var _EncryptionContextType_value = &s1opr
+
+var _EncryptionContextValue = &sPyOF
+
+var _ErrorMessageType = &s36x9
+
+var ExpirationModelType = &sPuvo
+var ExpirationModelType_KEY_MATERIAL_EXPIRES = &s4x4P
+var ExpirationModelType_KEY_MATERIAL_DOES_NOT_EXPIRE = &sXRXo
+
+var ExpiredImportTokenException = &sT5DI
+var ExpiredImportTokenException_message = &sVvG5
+
+var GrantConstraints = &sJmUz
+var GrantConstraints_EncryptionContextSubset = &sbMz4
+var GrantConstraints_EncryptionContextEquals = &sr9Ot
+var GrantConstraints_SourceArn = &sB38i
+
+var _GrantConstraintSourceArnType = &sFEiL
+
+var _GrantIdType = &s0xUy
+
+var _GrantList = &s2xwE
+var _GrantList_member = &sZVLw
+
+var GrantListEntry = &sACMr
+var GrantListEntry_KeyId = &sG5yF
+var GrantListEntry_GrantId = &shSWf
+var GrantListEntry_Name = &szZad
+var GrantListEntry_CreationDate = &scZyh
+var GrantListEntry_GranteePrincipal = &sA9iO
+var GrantListEntry_RetiringPrincipal = &st8a2
+var GrantListEntry_IssuingAccount = &sRQ2k
+var GrantListEntry_Operations = &sBGFf
+var GrantListEntry_Constraints = &sclVu
+var GrantListEntry_GranteeServicePrincipal = &sd3V3
+var GrantListEntry_RetiringServicePrincipal = &sE4Pi
+
+var _GrantNameType = &strFf
+
+var GrantOperation = &sX58j
+var GrantOperation_Decrypt = &smv1l
+var GrantOperation_Encrypt = &skdRo
+var GrantOperation_GenerateDataKey = &sgUTT
+var GrantOperation_GenerateDataKeyWithoutPlaintext = &spjPT
+var GrantOperation_ReEncryptFrom = &sKrxJ
+var GrantOperation_ReEncryptTo = &snd1A
+var GrantOperation_Sign = &snGbP
+var GrantOperation_Verify = &sIVsQ
+var GrantOperation_GetPublicKey = &sQUtg
+var GrantOperation_CreateGrant = &sazmo
+var GrantOperation_RetireGrant = &sh0vN
+var GrantOperation_DescribeKey = &sULrV
+var GrantOperation_GenerateDataKeyPair = &sbWwm
+var GrantOperation_GenerateDataKeyPairWithoutPlaintext = &sRWsa
+var GrantOperation_GenerateMac = &sMHHm
+var GrantOperation_VerifyMac = &svbLT
+var GrantOperation_DeriveSharedSecret = &sP21y
+var GrantOperation_Encapsulate = &skvt6
+var GrantOperation_Decapsulate = &sKgzb
+
+var _GrantOperationList = &sJnAj
+var _GrantOperationList_member = &s9lwp
+
+var _GrantTokenList = &syccU
+var _GrantTokenList_member = &sF5wF
+
+var _GrantTokenType = &soliC
+
+var ImportState = &s3z09
+var ImportState_IMPORTED = &sEGpr
+var ImportState_PENDING_IMPORT = &se6Kd
+
+var ImportType = &s3Q8L
+var ImportType_NEW_KEY_MATERIAL = &sHQWu
+var ImportType_EXISTING_KEY_MATERIAL = &sM77h
+
+var IncludeKeyMaterial = &sO6tD
+var IncludeKeyMaterial_ALL_KEY_MATERIAL = &shDB2
+var IncludeKeyMaterial_ROTATIONS_ONLY = &ssjxP
+
+var IncorrectKeyException = &sALZg
+var IncorrectKeyException_message = &s2047
+
+var IncorrectKeyMaterialException = &sqR4B
+var IncorrectKeyMaterialException_message = &sMSKl
+
+var IncorrectTrustAnchorException = &sRXoa
+var IncorrectTrustAnchorException_message = &sdu0d
+
+var InvalidAliasNameException = &shHXy
+var InvalidAliasNameException_message = &s4HSl
+
+var InvalidArnException = &smrvz
+var InvalidArnException_message = &sRUKZ
+
+var InvalidCiphertextException = &sXUkr
+var InvalidCiphertextException_message = &sMMAw
+
+var InvalidGrantIdException = &sjAsl
+var InvalidGrantIdException_message = &sWmKx
+
+var InvalidGrantTokenException = &sxlxv
+var InvalidGrantTokenException_message = &s1WQm
+
+var InvalidImportTokenException = &slydk
+var InvalidImportTokenException_message = &sDqca
+
+var InvalidKeyUsageException = &sJDDQ
+var InvalidKeyUsageException_message = &sWUkq
+
+var InvalidMarkerException = &s9cHh
+var InvalidMarkerException_message = &s9leZ
+
+var KeyAgreementAlgorithmSpec = &spHh7
+var KeyAgreementAlgorithmSpec_ECDH = &srD9h
+
+var _KeyAgreementAlgorithmSpecList = &s5n8z
+var _KeyAgreementAlgorithmSpecList_member = &sspuZ
+
+var KeyEncryptionMechanism = &sEPEN
+var KeyEncryptionMechanism_RSAES_OAEP_SHA_256 = &ssqkB
+
+var _KeyIdType = &sycoz
+
+var KeyLastUsageData = &sKcc1
+var KeyLastUsageData_Operation = &sZ7iO
+var KeyLastUsageData_Timestamp = &sad4n
+var KeyLastUsageData_CloudTrailEventId = &sQDRE
+var KeyLastUsageData_KmsRequestId = &s4bIU
+
+var KeyLastUsageTrackingOperation = &sDvtf
+var KeyLastUsageTrackingOperation_Decrypt = &sNsZm
+var KeyLastUsageTrackingOperation_DeriveSharedSecret = &sWe2N
+var KeyLastUsageTrackingOperation_Encrypt = &s6Kfc
+var KeyLastUsageTrackingOperation_GenerateDataKey = &sVgs3
+var KeyLastUsageTrackingOperation_GenerateDataKeyPair = &slSOD
+var KeyLastUsageTrackingOperation_GenerateDataKeyPairWithoutPlaintext = &sD42q
+var KeyLastUsageTrackingOperation_GenerateDataKeyWithoutPlaintext = &sL88C
+var KeyLastUsageTrackingOperation_GenerateMac = &saY05
+var KeyLastUsageTrackingOperation_ReEncrypt = &sOCfY
+var KeyLastUsageTrackingOperation_Sign = &sPALf
+var KeyLastUsageTrackingOperation_Verify = &sPVQ4
+var KeyLastUsageTrackingOperation_VerifyMac = &scZBQ
+var KeyLastUsageTrackingOperation_Encapsulate = &sWQGj
+var KeyLastUsageTrackingOperation_Decapsulate = &swVyP
+
+var _KeyList = &s7tu7
+var _KeyList_member = &sjgF5
+
+var KeyListEntry = &sxp3Y
+var KeyListEntry_KeyId = &s4uFx
+var KeyListEntry_KeyArn = &sKodP
+
+var KeyManagerType = &syJpd
+var KeyManagerType_AWS = &sOyV5
+var KeyManagerType_CUSTOMER = &sCZqc
+
+var _KeyMaterialDescriptionType = &srkdy
+
+var KeyMaterialState = &snrRu
+var KeyMaterialState_NON_CURRENT = &sHCQe
+var KeyMaterialState_CURRENT = &sFliX
+var KeyMaterialState_PENDING_ROTATION = &sw8sG
+var KeyMaterialState_PENDING_MULTI_REGION_IMPORT_AND_ROTATION = &sxHS5
+
+var KeyMetadata = &sKCz4
+var KeyMetadata_AWSAccountId = &s7VM2
+var KeyMetadata_KeyId = &suMFK
+var KeyMetadata_Arn = &sjy1t
+var KeyMetadata_CreationDate = &sEPz1
+var KeyMetadata_Enabled = &sQj8u
+var KeyMetadata_Description = &sNb5M
+var KeyMetadata_KeyUsage = &sdF8E
+var KeyMetadata_KeyState = &sBwn1
+var KeyMetadata_DeletionDate = &sGGh3
+var KeyMetadata_ValidTo = &skkLW
+var KeyMetadata_Origin = &sexba
+var KeyMetadata_CustomKeyStoreId = &s9MWZ
+var KeyMetadata_CloudHsmClusterId = &sIVl8
+var KeyMetadata_ExpirationModel = &sYS51
+var KeyMetadata_KeyManager = &sLhiq
+var KeyMetadata_CustomerMasterKeySpec = &sbEz7
+var KeyMetadata_KeySpec = &sZf8F
+var KeyMetadata_EncryptionAlgorithms = &sGED4
+var KeyMetadata_SigningAlgorithms = &sP3cy
+var KeyMetadata_KeyAgreementAlgorithms = &sIgIU
+var KeyMetadata_EncapsulationAlgorithms = &smpjO
+var KeyMetadata_MultiRegion = &spc6Y
+var KeyMetadata_MultiRegionConfiguration = &shkNQ
+var KeyMetadata_PendingDeletionWindowInDays = &sDUCy
+var KeyMetadata_MacAlgorithms = &svWDi
+var KeyMetadata_XksKeyConfiguration = &sBkt8
+var KeyMetadata_CurrentKeyMaterialId = &sKgkE
+
+var KeySpec = &suCoo
+var KeySpec_RSA_2048 = &s4gPg
+var KeySpec_RSA_3072 = &sFwql
+var KeySpec_RSA_4096 = &sQnDE
+var KeySpec_ECC_NIST_P256 = &sdlGA
+var KeySpec_ECC_NIST_P384 = &sFECe
+var KeySpec_ECC_NIST_P521 = &sQIcL
+var KeySpec_ECC_SECG_P256K1 = &sv9ej
+var KeySpec_SYMMETRIC_DEFAULT = &sn5Ld
+var KeySpec_HMAC_224 = &stWRB
+var KeySpec_HMAC_256 = &sVmb1
+var KeySpec_HMAC_384 = &sIk3J
+var KeySpec_HMAC_512 = &sOV49
+var KeySpec_SM2 = &skr4t
+var KeySpec_ML_DSA_44 = &sgpMl
+var KeySpec_ML_DSA_65 = &sNOPG
+var KeySpec_ML_DSA_87 = &su9jD
+var KeySpec_ECC_NIST_EDWARDS25519 = &sbAAh
+var KeySpec_ML_KEM_512 = &sw7R4
+var KeySpec_ML_KEM_768 = &sayH9
+var KeySpec_ML_KEM_1024 = &siKC1
+
+var KeyState = &sKK44
+var KeyState_Creating = &sa9mY
+var KeyState_Enabled = &sanYL
+var KeyState_Disabled = &skWCt
+var KeyState_PendingDeletion = &s7yuL
+var KeyState_PendingImport = &sU8kS
+var KeyState_PendingReplicaDeletion = &swScz
+var KeyState_Unavailable = &sFqci
+var KeyState_Updating = &s6k8i
+
+var _KeyStorePasswordType = &sBQIc
+
+var KeyUnavailableException = &sFYkX
+var KeyUnavailableException_message = &stUhP
+
+var KeyUsageType = &sPF81
+var KeyUsageType_SIGN_VERIFY = &sdNE0
+var KeyUsageType_ENCRYPT_DECRYPT = &sEarG
+var KeyUsageType_GENERATE_VERIFY_MAC = &sDEPM
+var KeyUsageType_KEY_AGREEMENT = &s1BHx
+var KeyUsageType_ENCAPSULATE_DECAPSULATE = &sW7wZ
+
+var KMSInternalException = &snFyw
+var KMSInternalException_message = &sQX9t
+
+var KMSInvalidMacException = &sFgjH
+var KMSInvalidMacException_message = &svRjj
+
+var KMSInvalidSignatureException = &sjYhF
+var KMSInvalidSignatureException_message = &sFPSj
+
+var KMSInvalidStateException = &sYKTU
+var KMSInvalidStateException_message = &sK8Fn
+
+var _KmsRequestIdType = &sjo0i
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _LimitType = &s8xR9
+
+var MacAlgorithmSpec = &smp5D
+var MacAlgorithmSpec_HMAC_SHA_224 = &sNd3J
+var MacAlgorithmSpec_HMAC_SHA_256 = &sSwPG
+var MacAlgorithmSpec_HMAC_SHA_384 = &snB8q
+var MacAlgorithmSpec_HMAC_SHA_512 = &s5rUr
+
+var _MacAlgorithmSpecList = &sjHRf
+var _MacAlgorithmSpecList_member = &sOMBW
+
+var MalformedPolicyDocumentException = &sKoCC
+var MalformedPolicyDocumentException_message = &sJjdu
+
+var _MarkerType = &sjP8g
+
+var MessageType = &so6JB
+var MessageType_RAW = &s1TXv
+var MessageType_DIGEST = &stPA9
+var MessageType_EXTERNAL_MU = &swk0T
+
+var MultiRegionConfiguration = &sesoT
+var MultiRegionConfiguration_MultiRegionKeyType = &sqbQM
+var MultiRegionConfiguration_PrimaryKey = &s3yKf
+var MultiRegionConfiguration_ReplicaKeys = &siFv8
+
+var MultiRegionKey = &s2usy
+var MultiRegionKey_Arn = &s9qzf
+var MultiRegionKey_Region = &sGiJm
+
+var _MultiRegionKeyList = &skJDR
+var _MultiRegionKeyList_member = &sEiOo
+
+var MultiRegionKeyType = &sbdhy
+var MultiRegionKeyType_PRIMARY = &sfF9j
+var MultiRegionKeyType_REPLICA = &swW84
+
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
+
+var _NullableBooleanType = &sSaVs
+
+var _NumberOfBytesType = &sly5M
+
+var OriginType = &soMKc
+var OriginType_AWS_KMS = &sIWYE
+var OriginType_EXTERNAL = &smVTl
+var OriginType_AWS_CLOUDHSM = &sdWpX
+var OriginType_EXTERNAL_KEY_STORE = &s8hNh
+
+var _PendingWindowInDaysType = &s2Tu0
+
+var _PlaintextType = &sSB5M
+
+var _PolicyNameList = &sZoju
+var _PolicyNameList_member = &smLfv
+
+var _PolicyNameType = &sGkJK
+
+var _PolicyType = &smgcs
+
+var _PrincipalIdType = &sVhQY
+
+var _PublicKeyType = &sBRTz
+
+var RecipientInfo = &svTtF
+var RecipientInfo_KeyEncryptionAlgorithm = &sgfIh
+var RecipientInfo_AttestationDocument = &s5Ti2
+
+var _RegionType = &s2EfP
+
+var _ResourceOwnersList = &seuak
+var _ResourceOwnersList_member = &sBq8j
+
+var ResourceOwnerType = &svXNv
+var ResourceOwnerType_SELF = &s7sIl
+var ResourceOwnerType_OTHER_ACCOUNTS_VIA_RAM = &sDAax
+
+var _RotationPeriodInDaysType = &sAf4z
+
+var _RotationsList = &sQNmj
+var _RotationsList_member = &srpoZ
+
+var RotationsListEntry = &stHBt
+var RotationsListEntry_KeyId = &sUPy1
+var RotationsListEntry_KeyMaterialId = &sI33k
+var RotationsListEntry_KeyMaterialDescription = &suJBb
+var RotationsListEntry_ImportState = &sOKCQ
+var RotationsListEntry_KeyMaterialState = &s7dZz
+var RotationsListEntry_ExpirationModel = &s04G9
+var RotationsListEntry_ValidTo = &sDVE4
+var RotationsListEntry_RotationDate = &sVgiq
+var RotationsListEntry_RotationType = &sZklw
+
+var RotationType = &su8vF
+var RotationType_AUTOMATIC = &sElR6
+var RotationType_ON_DEMAND = &skY0Z
+
+var _ServicePrincipalType = &sRQP0
+
+var SigningAlgorithmSpec = &s9qnV
+var SigningAlgorithmSpec_RSASSA_PSS_SHA_256 = &syeim
+var SigningAlgorithmSpec_RSASSA_PSS_SHA_384 = &sw45N
+var SigningAlgorithmSpec_RSASSA_PSS_SHA_512 = &sHjyN
+var SigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_256 = &s05ND
+var SigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_384 = &sGB46
+var SigningAlgorithmSpec_RSASSA_PKCS1_V1_5_SHA_512 = &sIi49
+var SigningAlgorithmSpec_ECDSA_SHA_256 = &sumP2
+var SigningAlgorithmSpec_ECDSA_SHA_384 = &sJ5eo
+var SigningAlgorithmSpec_ECDSA_SHA_512 = &scnNd
+var SigningAlgorithmSpec_SM2DSA = &sxHRq
+var SigningAlgorithmSpec_ML_DSA_SHAKE_256 = &sQdhS
+var SigningAlgorithmSpec_ED25519_SHA_512 = &sZm52
+var SigningAlgorithmSpec_ED25519_PH_SHA_512 = &sB4J5
+
+var _SigningAlgorithmSpecList = &sqvIN
+var _SigningAlgorithmSpecList_member = &skPeF
+
+var Tag = &s40B7
+var Tag_TagKey = &s0QEC
+var Tag_TagValue = &sJ5xh
+
+var TagException = &s66S5
+var TagException_message = &smVaC
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagKeyType = &s4mvy
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValueType = &sdqK5
+
+var _TrustAnchorCertificateType = &sBWSs
+
+var UnsupportedOperationException = &s1xfn
+var UnsupportedOperationException_message = &sCawu
+
+var WrappingKeySpec = &sM1Ad
+var WrappingKeySpec_RSA_2048 = &szVRr
+var WrappingKeySpec_RSA_3072 = &seO1e
+var WrappingKeySpec_RSA_4096 = &sPNeO
+var WrappingKeySpec_SM2 = &s0pPQ
+
+var XksKeyAlreadyInUseException = &s2VIz
+var XksKeyAlreadyInUseException_message = &sp7Sx
+
+var XksKeyConfigurationType = &svwDf
+var XksKeyConfigurationType_Id = &saN4P
+
+var _XksKeyIdType = &sT120
+
+var XksKeyInvalidConfigurationException = &s8FHe
+var XksKeyInvalidConfigurationException_message = &sUyxu
+
+var XksKeyNotFoundException = &sanyK
+var XksKeyNotFoundException_message = &s1Wlq
+
+var _XksProxyAuthenticationAccessKeyIdType = &skBzG
+
+var XksProxyAuthenticationCredentialType = &s8QVm
+var XksProxyAuthenticationCredentialType_AccessKeyId = &s2dGk
+var XksProxyAuthenticationCredentialType_RawSecretAccessKey = &sFuXC
+
+var _XksProxyAuthenticationRawSecretAccessKeyType = &sJ2Yy
+
+var XksProxyConfigurationType = &sI5iT
+var XksProxyConfigurationType_Connectivity = &saq6U
+var XksProxyConfigurationType_AccessKeyId = &syL5V
+var XksProxyConfigurationType_UriEndpoint = &scKMX
+var XksProxyConfigurationType_UriPath = &sInif
+var XksProxyConfigurationType_VpcEndpointServiceName = &sumZ9
+var XksProxyConfigurationType_VpcEndpointServiceOwner = &snFW7
+
+var XksProxyConnectivityType = &sLR46
+var XksProxyConnectivityType_PUBLIC_ENDPOINT = &sv2os
+var XksProxyConnectivityType_VPC_ENDPOINT_SERVICE = &svA23
+
+var XksProxyIncorrectAuthenticationCredentialException = &sPdAP
+var XksProxyIncorrectAuthenticationCredentialException_message = &sdD9Z
+
+var XksProxyInvalidConfigurationException = &sCRV5
+var XksProxyInvalidConfigurationException_message = &sjdE6
+
+var XksProxyInvalidResponseException = &sslSR
+var XksProxyInvalidResponseException_message = &sI0h6
+
+var XksProxyUriEndpointInUseException = &srVq6
+var XksProxyUriEndpointInUseException_message = &svPvJ
+
+var _XksProxyUriEndpointType = &sUrND
+
+var XksProxyUriInUseException = &sVLMX
+var XksProxyUriInUseException_message = &sIgAY
+
+var _XksProxyUriPathType = &saCTI
+
+var XksProxyUriUnreachableException = &sUomY
+var XksProxyUriUnreachableException_message = &sUzEA
+
+var XksProxyVpcEndpointServiceInUseException = &s013i
+var XksProxyVpcEndpointServiceInUseException_message = &s7XUB
+
+var XksProxyVpcEndpointServiceInvalidConfigurationException = &sdAUX
+var XksProxyVpcEndpointServiceInvalidConfigurationException_message = &sRQYI
+
+var _XksProxyVpcEndpointServiceNameType = &sTBp8
+
+var XksProxyVpcEndpointServiceNotFoundException = &s0CGc
+var XksProxyVpcEndpointServiceNotFoundException_message = &sI5Fl
+
+var CancelKeyDeletionRequest = &sWNta
+var CancelKeyDeletionRequest_KeyId = &sQcpQ
+
+var CancelKeyDeletionResponse = &st00L
+var CancelKeyDeletionResponse_KeyId = &sgp1S
+
+var ConnectCustomKeyStoreRequest = &sJI3o
+var ConnectCustomKeyStoreRequest_CustomKeyStoreId = &s2gXT
+
+var ConnectCustomKeyStoreResponse = &sPfH8
+
+var CreateAliasRequest = &sgPqT
+var CreateAliasRequest_AliasName = &sXARn
+var CreateAliasRequest_TargetKeyId = &s7J2j
+
+var CreateCustomKeyStoreRequest = &sT5Zj
+var CreateCustomKeyStoreRequest_CustomKeyStoreName = &shEcp
+var CreateCustomKeyStoreRequest_CloudHsmClusterId = &sTfMz
+var CreateCustomKeyStoreRequest_TrustAnchorCertificate = &sxN4z
+var CreateCustomKeyStoreRequest_KeyStorePassword = &slntN
+var CreateCustomKeyStoreRequest_CustomKeyStoreType = &spobs
+var CreateCustomKeyStoreRequest_XksProxyUriEndpoint = &sGN8z
+var CreateCustomKeyStoreRequest_XksProxyUriPath = &sNktQ
+var CreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName = &s1pLt
+var CreateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner = &sjt25
+var CreateCustomKeyStoreRequest_XksProxyAuthenticationCredential = &sVtW6
+var CreateCustomKeyStoreRequest_XksProxyConnectivity = &svVML
+
+var CreateCustomKeyStoreResponse = &s8USr
+var CreateCustomKeyStoreResponse_CustomKeyStoreId = &sdhJH
+
+var CreateGrantRequest = &sfLyN
+var CreateGrantRequest_KeyId = &s17sh
+var CreateGrantRequest_GranteePrincipal = &sRMBc
+var CreateGrantRequest_RetiringPrincipal = &sHmpW
+var CreateGrantRequest_Operations = &slD3N
+var CreateGrantRequest_Constraints = &snqYN
+var CreateGrantRequest_GrantTokens = &sQhza
+var CreateGrantRequest_Name = &s0sFw
+var CreateGrantRequest_DryRun = &stTm3
+var CreateGrantRequest_GranteeServicePrincipal = &sTdHF
+var CreateGrantRequest_RetiringServicePrincipal = &saU5J
+
+var CreateGrantResponse = &sEdPH
+var CreateGrantResponse_GrantToken = &sDGYN
+var CreateGrantResponse_GrantId = &s7WZr
+
+var CreateKeyRequest = &sjPKy
+var CreateKeyRequest_Policy = &sAsZY
+var CreateKeyRequest_Description = &sBkSq
+var CreateKeyRequest_KeyUsage = &sYVrn
+var CreateKeyRequest_CustomerMasterKeySpec = &sBbRn
+var CreateKeyRequest_KeySpec = &sV73V
+var CreateKeyRequest_Origin = &sQrzv
+var CreateKeyRequest_CustomKeyStoreId = &sV6Ja
+var CreateKeyRequest_BypassPolicyLockoutSafetyCheck = &s3cl6
+var CreateKeyRequest_Tags = &seJaE
+var CreateKeyRequest_MultiRegion = &ste9L
+var CreateKeyRequest_XksKeyId = &syhCV
+
+var CreateKeyResponse = &sPhlE
+var CreateKeyResponse_KeyMetadata = &suM4C
+
+var DecapsulateRequest = &sy0kE
+var DecapsulateRequest_KeyId = &sRFR9
+var DecapsulateRequest_SharedSecretCiphertextBlob = &sYxwr
+var DecapsulateRequest_EncapsulationAlgorithm = &sxk09
+var DecapsulateRequest_GrantTokens = &sedXb
+var DecapsulateRequest_DryRun = &seKhl
+
+var DecapsulateResponse = &s0g4z
+var DecapsulateResponse_KeyId = &sl3gz
+var DecapsulateResponse_SharedSecret = &sTLRX
+var DecapsulateResponse_EncapsulationAlgorithm = &sPrk1
+
+var DecryptRequest = &sXROV
+var DecryptRequest_CiphertextBlob = &sXBjQ
+var DecryptRequest_EncryptionContext = &sgzZz
+var DecryptRequest_GrantTokens = &stL2q
+var DecryptRequest_KeyId = &sts0C
+var DecryptRequest_EncryptionAlgorithm = &sz6DG
+var DecryptRequest_Recipient = &sc21a
+var DecryptRequest_DryRun = &sJGcf
+var DecryptRequest_DryRunModifiers = &s9uWq
+
+var DecryptResponse = &sn5Ec
+var DecryptResponse_KeyId = &sb7rj
+var DecryptResponse_Plaintext = &sOXwD
+var DecryptResponse_EncryptionAlgorithm = &sLxHq
+var DecryptResponse_CiphertextForRecipient = &s8OTT
+var DecryptResponse_KeyMaterialId = &sPaEh
+
+var DeleteAliasRequest = &sfJne
+var DeleteAliasRequest_AliasName = &s4zwL
+
+var DeleteCustomKeyStoreRequest = &szCXY
+var DeleteCustomKeyStoreRequest_CustomKeyStoreId = &sCBuK
+
+var DeleteCustomKeyStoreResponse = &ssOv6
+
+var DeleteImportedKeyMaterialRequest = &smWOV
+var DeleteImportedKeyMaterialRequest_KeyId = &sEjTX
+var DeleteImportedKeyMaterialRequest_KeyMaterialId = &spKxI
+
+var DeleteImportedKeyMaterialResponse = &sd26n
+var DeleteImportedKeyMaterialResponse_KeyId = &sY4yq
+var DeleteImportedKeyMaterialResponse_KeyMaterialId = &sUgtO
+
+var DeriveSharedSecretRequest = &skId1
+var DeriveSharedSecretRequest_KeyId = &s8vyd
+var DeriveSharedSecretRequest_KeyAgreementAlgorithm = &sULku
+var DeriveSharedSecretRequest_PublicKey = &s5uRK
+var DeriveSharedSecretRequest_GrantTokens = &skfMB
+var DeriveSharedSecretRequest_DryRun = &sOjwn
+var DeriveSharedSecretRequest_Recipient = &s8l8g
+
+var DeriveSharedSecretResponse = &sN3jV
+var DeriveSharedSecretResponse_KeyId = &som6x
+var DeriveSharedSecretResponse_SharedSecret = &sFfOD
+var DeriveSharedSecretResponse_CiphertextForRecipient = &sUAcA
+var DeriveSharedSecretResponse_KeyAgreementAlgorithm = &s2hOV
+var DeriveSharedSecretResponse_KeyOrigin = &sZIMl
+
+var DescribeCustomKeyStoresRequest = &siBei
+var DescribeCustomKeyStoresRequest_CustomKeyStoreId = &sXBnR
+var DescribeCustomKeyStoresRequest_CustomKeyStoreName = &sbFqB
+var DescribeCustomKeyStoresRequest_Limit = &sMDZ2
+var DescribeCustomKeyStoresRequest_Marker = &snnAf
+
+var DescribeCustomKeyStoresResponse = &sZHJK
+var DescribeCustomKeyStoresResponse_CustomKeyStores = &sAMlg
+var DescribeCustomKeyStoresResponse_NextMarker = &s63rE
+var DescribeCustomKeyStoresResponse_Truncated = &spmwg
+
+var DescribeKeyRequest = &s5Fqs
+var DescribeKeyRequest_KeyId = &sv5Tg
+var DescribeKeyRequest_GrantTokens = &sFmaM
+
+var DescribeKeyResponse = &sFVPj
+var DescribeKeyResponse_KeyMetadata = &sWz19
+
+var DisableKeyRequest = &sicJC
+var DisableKeyRequest_KeyId = &s7AoF
+
+var DisableKeyRotationRequest = &sLmm7
+var DisableKeyRotationRequest_KeyId = &sMVrG
+
+var DisconnectCustomKeyStoreRequest = &s7xtS
+var DisconnectCustomKeyStoreRequest_CustomKeyStoreId = &soq5y
+
+var DisconnectCustomKeyStoreResponse = &sCloW
+
+var EnableKeyRequest = &sEz9P
+var EnableKeyRequest_KeyId = &svPWe
+
+var EnableKeyRotationRequest = &snZu7
+var EnableKeyRotationRequest_KeyId = &sknFT
+var EnableKeyRotationRequest_RotationPeriodInDays = &sxOXO
+
+var EncapsulateRequest = &sanfz
+var EncapsulateRequest_KeyId = &sjyRi
+var EncapsulateRequest_EncapsulationAlgorithm = &sFNPZ
+var EncapsulateRequest_GrantTokens = &sUuY2
+var EncapsulateRequest_DryRun = &sY0gf
+
+var EncapsulateResponse = &sIlUt
+var EncapsulateResponse_KeyId = &syjpL
+var EncapsulateResponse_SharedSecret = &sIrt4
+var EncapsulateResponse_SharedSecretCiphertextBlob = &sgHpH
+var EncapsulateResponse_EncapsulationAlgorithm = &sntSQ
+
+var EncryptRequest = &seCTA
+var EncryptRequest_KeyId = &sZkQB
+var EncryptRequest_Plaintext = &snnft
+var EncryptRequest_EncryptionContext = &s1BM7
+var EncryptRequest_GrantTokens = &s7GEX
+var EncryptRequest_EncryptionAlgorithm = &sJjA1
+var EncryptRequest_DryRun = &shbhG
+
+var EncryptResponse = &sVbSJ
+var EncryptResponse_CiphertextBlob = &ss7J7
+var EncryptResponse_KeyId = &satki
+var EncryptResponse_EncryptionAlgorithm = &sWV3z
+
+var GenerateDataKeyRequest = &sR1B7
+var GenerateDataKeyRequest_KeyId = &sxys7
+var GenerateDataKeyRequest_EncryptionContext = &sa0v3
+var GenerateDataKeyRequest_NumberOfBytes = &sCvPo
+var GenerateDataKeyRequest_KeySpec = &sHIVl
+var GenerateDataKeyRequest_GrantTokens = &s0Tvk
+var GenerateDataKeyRequest_Recipient = &s5AYJ
+var GenerateDataKeyRequest_DryRun = &sFhxp
+
+var GenerateDataKeyResponse = &sQsma
+var GenerateDataKeyResponse_CiphertextBlob = &sbCWs
+var GenerateDataKeyResponse_Plaintext = &sVVy7
+var GenerateDataKeyResponse_KeyId = &s1Qlj
+var GenerateDataKeyResponse_CiphertextForRecipient = &sRVDv
+var GenerateDataKeyResponse_KeyMaterialId = &so0CN
+
+var GenerateDataKeyPairRequest = &szYKY
+var GenerateDataKeyPairRequest_EncryptionContext = &sJDl5
+var GenerateDataKeyPairRequest_KeyId = &sicfB
+var GenerateDataKeyPairRequest_KeyPairSpec = &sriVY
+var GenerateDataKeyPairRequest_GrantTokens = &sLg08
+var GenerateDataKeyPairRequest_Recipient = &sjyeb
+var GenerateDataKeyPairRequest_DryRun = &sYBmG
+
+var GenerateDataKeyPairResponse = &s2Bey
+var GenerateDataKeyPairResponse_PrivateKeyCiphertextBlob = &svJWb
+var GenerateDataKeyPairResponse_PrivateKeyPlaintext = &skMV5
+var GenerateDataKeyPairResponse_PublicKey = &sbsv2
+var GenerateDataKeyPairResponse_KeyId = &sxgxl
+var GenerateDataKeyPairResponse_KeyPairSpec = &swLnY
+var GenerateDataKeyPairResponse_CiphertextForRecipient = &sOlak
+var GenerateDataKeyPairResponse_KeyMaterialId = &s9Fe3
+
+var GenerateDataKeyPairWithoutPlaintextRequest = &sRVeJ
+var GenerateDataKeyPairWithoutPlaintextRequest_EncryptionContext = &sYHlJ
+var GenerateDataKeyPairWithoutPlaintextRequest_KeyId = &sZcgc
+var GenerateDataKeyPairWithoutPlaintextRequest_KeyPairSpec = &sM79k
+var GenerateDataKeyPairWithoutPlaintextRequest_GrantTokens = &sfMlK
+var GenerateDataKeyPairWithoutPlaintextRequest_DryRun = &sFyGZ
+
+var GenerateDataKeyPairWithoutPlaintextResponse = &s0IMg
+var GenerateDataKeyPairWithoutPlaintextResponse_PrivateKeyCiphertextBlob = &sAmXc
+var GenerateDataKeyPairWithoutPlaintextResponse_PublicKey = &sCGEl
+var GenerateDataKeyPairWithoutPlaintextResponse_KeyId = &sbJ7i
+var GenerateDataKeyPairWithoutPlaintextResponse_KeyPairSpec = &sKWgC
+var GenerateDataKeyPairWithoutPlaintextResponse_KeyMaterialId = &sm3P9
+
+var GenerateDataKeyWithoutPlaintextRequest = &s7wUU
+var GenerateDataKeyWithoutPlaintextRequest_KeyId = &syIPl
+var GenerateDataKeyWithoutPlaintextRequest_EncryptionContext = &sHFtD
+var GenerateDataKeyWithoutPlaintextRequest_KeySpec = &sxUcB
+var GenerateDataKeyWithoutPlaintextRequest_NumberOfBytes = &swmBd
+var GenerateDataKeyWithoutPlaintextRequest_GrantTokens = &s26O4
+var GenerateDataKeyWithoutPlaintextRequest_DryRun = &s2OYM
+
+var GenerateDataKeyWithoutPlaintextResponse = &s4WdT
+var GenerateDataKeyWithoutPlaintextResponse_CiphertextBlob = &sTVyj
+var GenerateDataKeyWithoutPlaintextResponse_KeyId = &sXrPR
+var GenerateDataKeyWithoutPlaintextResponse_KeyMaterialId = &sj2y2
+
+var GenerateMacRequest = &s49jE
+var GenerateMacRequest_Message = &syvox
+var GenerateMacRequest_KeyId = &szZ2e
+var GenerateMacRequest_MacAlgorithm = &sWX9m
+var GenerateMacRequest_GrantTokens = &sK9YC
+var GenerateMacRequest_DryRun = &sG7oP
+
+var GenerateMacResponse = &spI9U
+var GenerateMacResponse_Mac = &stdRY
+var GenerateMacResponse_MacAlgorithm = &sDUgm
+var GenerateMacResponse_KeyId = &sVemr
+
+var GenerateRandomRequest = &sEJT2
+var GenerateRandomRequest_NumberOfBytes = &sy3gS
+var GenerateRandomRequest_CustomKeyStoreId = &sgPQc
+var GenerateRandomRequest_Recipient = &sAGFl
+
+var GenerateRandomResponse = &smDLo
+var GenerateRandomResponse_Plaintext = &sZnMq
+var GenerateRandomResponse_CiphertextForRecipient = &sWOOu
+
+var GetKeyLastUsageRequest = &sjCJK
+var GetKeyLastUsageRequest_KeyId = &s9iRX
+
+var GetKeyLastUsageResponse = &sOLif
+var GetKeyLastUsageResponse_KeyId = &sBUBt
+var GetKeyLastUsageResponse_KeyLastUsage = &syddT
+var GetKeyLastUsageResponse_TrackingStartDate = &sEkDA
+var GetKeyLastUsageResponse_KeyCreationDate = &sSdxC
+
+var GetKeyPolicyRequest = &sHtmd
+var GetKeyPolicyRequest_KeyId = &sfj4P
+var GetKeyPolicyRequest_PolicyName = &sxbIE
+
+var GetKeyPolicyResponse = &s6LzS
+var GetKeyPolicyResponse_Policy = &sgBQP
+var GetKeyPolicyResponse_PolicyName = &s2YrC
+
+var GetKeyRotationStatusRequest = &s8Q8c
+var GetKeyRotationStatusRequest_KeyId = &sOGZP
+
+var GetKeyRotationStatusResponse = &sGru7
+var GetKeyRotationStatusResponse_KeyRotationEnabled = &sFafr
+var GetKeyRotationStatusResponse_KeyId = &sXlB9
+var GetKeyRotationStatusResponse_RotationPeriodInDays = &ssd1a
+var GetKeyRotationStatusResponse_NextRotationDate = &slX9B
+var GetKeyRotationStatusResponse_OnDemandRotationStartDate = &secZF
+
+var GetParametersForImportRequest = &s1GZX
+var GetParametersForImportRequest_KeyId = &sbzmL
+var GetParametersForImportRequest_WrappingAlgorithm = &s34QW
+var GetParametersForImportRequest_WrappingKeySpec = &swjJo
+
+var GetParametersForImportResponse = &sFoai
+var GetParametersForImportResponse_KeyId = &s1Xgp
+var GetParametersForImportResponse_ImportToken = &slocJ
+var GetParametersForImportResponse_PublicKey = &sgzB5
+var GetParametersForImportResponse_ParametersValidTo = &skNaa
+
+var GetPublicKeyRequest = &s0WxJ
+var GetPublicKeyRequest_KeyId = &s8BY9
+var GetPublicKeyRequest_GrantTokens = &syVhp
+
+var GetPublicKeyResponse = &s4T6d
+var GetPublicKeyResponse_KeyId = &sTQ4U
+var GetPublicKeyResponse_PublicKey = &sge0q
+var GetPublicKeyResponse_CustomerMasterKeySpec = &sHisp
+var GetPublicKeyResponse_KeySpec = &sg8xE
+var GetPublicKeyResponse_KeyUsage = &s8R0I
+var GetPublicKeyResponse_EncryptionAlgorithms = &sXAoJ
+var GetPublicKeyResponse_SigningAlgorithms = &swuK4
+var GetPublicKeyResponse_KeyAgreementAlgorithms = &sXGZk
+var GetPublicKeyResponse_EncapsulationAlgorithms = &s9r5U
+
+var ImportKeyMaterialRequest = &sfPML
+var ImportKeyMaterialRequest_KeyId = &sFAXS
+var ImportKeyMaterialRequest_ImportToken = &sdncy
+var ImportKeyMaterialRequest_EncryptedKeyMaterial = &syV3X
+var ImportKeyMaterialRequest_ValidTo = &sXMQv
+var ImportKeyMaterialRequest_ExpirationModel = &sYAAo
+var ImportKeyMaterialRequest_ImportType = &sWo46
+var ImportKeyMaterialRequest_KeyMaterialDescription = &sCn5N
+var ImportKeyMaterialRequest_KeyMaterialId = &sUxhn
+
+var ImportKeyMaterialResponse = &sReGs
+var ImportKeyMaterialResponse_KeyId = &sWiRI
+var ImportKeyMaterialResponse_KeyMaterialId = &s8jcD
+
+var ListAliasesRequest = &sCC8E
+var ListAliasesRequest_KeyId = &sywcP
+var ListAliasesRequest_Limit = &sTlx5
+var ListAliasesRequest_Marker = &sX87F
+
+var ListAliasesResponse = &sPOHz
+var ListAliasesResponse_Aliases = &sElri
+var ListAliasesResponse_NextMarker = &so8Da
+var ListAliasesResponse_Truncated = &s0XJa
+
+var ListGrantsRequest = &s3KlJ
+var ListGrantsRequest_Limit = &sGznp
+var ListGrantsRequest_Marker = &s6Pxo
+var ListGrantsRequest_KeyId = &st1dg
+var ListGrantsRequest_GrantId = &s0u50
+var ListGrantsRequest_GranteePrincipal = &sGS3b
+var ListGrantsRequest_GranteeServicePrincipal = &s8Il5
+
+var ListGrantsResponse = &sxHpW
+var ListGrantsResponse_Grants = &saJ3t
+var ListGrantsResponse_NextMarker = &smfhI
+var ListGrantsResponse_Truncated = &srYUa
+
+var ListKeyPoliciesRequest = &sLo6s
+var ListKeyPoliciesRequest_KeyId = &semfv
+var ListKeyPoliciesRequest_Limit = &spu1x
+var ListKeyPoliciesRequest_Marker = &sXm9J
+
+var ListKeyPoliciesResponse = &ssQOZ
+var ListKeyPoliciesResponse_PolicyNames = &sl62L
+var ListKeyPoliciesResponse_NextMarker = &skwXV
+var ListKeyPoliciesResponse_Truncated = &sCdnQ
+
+var ListKeyRotationsRequest = &so8qM
+var ListKeyRotationsRequest_KeyId = &ssc14
+var ListKeyRotationsRequest_IncludeKeyMaterial = &skCoS
+var ListKeyRotationsRequest_Limit = &spApU
+var ListKeyRotationsRequest_Marker = &sVDcc
+
+var ListKeyRotationsResponse = &sGXvS
+var ListKeyRotationsResponse_Rotations = &sQwxz
+var ListKeyRotationsResponse_NextMarker = &siW3e
+var ListKeyRotationsResponse_Truncated = &s8j2V
+
+var ListKeysRequest = &sY5Nc
+var ListKeysRequest_Limit = &syWTp
+var ListKeysRequest_Marker = &sUa7s
+var ListKeysRequest_ResourceOwners = &sjvzZ
+
+var ListKeysResponse = &sgRSB
+var ListKeysResponse_Keys = &smKOP
+var ListKeysResponse_NextMarker = &sGRmC
+var ListKeysResponse_Truncated = &sDkTe
+
+var ListResourceTagsRequest = &sYD5j
+var ListResourceTagsRequest_KeyId = &siKZR
+var ListResourceTagsRequest_Limit = &sfJnK
+var ListResourceTagsRequest_Marker = &snpkC
+
+var ListResourceTagsResponse = &sKp61
+var ListResourceTagsResponse_Tags = &swjgQ
+var ListResourceTagsResponse_NextMarker = &sHi0M
+var ListResourceTagsResponse_Truncated = &sqWqc
+
+var ListRetirableGrantsRequest = &sg7lO
+var ListRetirableGrantsRequest_Limit = &sGDu8
+var ListRetirableGrantsRequest_Marker = &s1tT9
+var ListRetirableGrantsRequest_RetiringPrincipal = &sGiJI
+var ListRetirableGrantsRequest_RetiringServicePrincipal = &sdYNq
+
+var PutKeyPolicyRequest = &sQuDP
+var PutKeyPolicyRequest_KeyId = &sB3BQ
+var PutKeyPolicyRequest_PolicyName = &scbXN
+var PutKeyPolicyRequest_Policy = &sfT0q
+var PutKeyPolicyRequest_BypassPolicyLockoutSafetyCheck = &slFMZ
+
+var ReEncryptRequest = &sSdkj
+var ReEncryptRequest_CiphertextBlob = &s09XF
+var ReEncryptRequest_SourceEncryptionContext = &s9YQ4
+var ReEncryptRequest_SourceKeyId = &su3nV
+var ReEncryptRequest_DestinationKeyId = &spILD
+var ReEncryptRequest_DestinationEncryptionContext = &sg1jy
+var ReEncryptRequest_SourceEncryptionAlgorithm = &sSuZ6
+var ReEncryptRequest_DestinationEncryptionAlgorithm = &syHJM
+var ReEncryptRequest_GrantTokens = &svvU0
+var ReEncryptRequest_DryRun = &sz9MP
+var ReEncryptRequest_DryRunModifiers = &sqNK8
+
+var ReEncryptResponse = &sryKO
+var ReEncryptResponse_CiphertextBlob = &sj7dc
+var ReEncryptResponse_SourceKeyId = &skbuG
+var ReEncryptResponse_KeyId = &sJTJS
+var ReEncryptResponse_SourceEncryptionAlgorithm = &slnkT
+var ReEncryptResponse_DestinationEncryptionAlgorithm = &sgulH
+var ReEncryptResponse_SourceKeyMaterialId = &sBwyt
+var ReEncryptResponse_DestinationKeyMaterialId = &sLBMA
+
+var ReplicateKeyRequest = &s9CG8
+var ReplicateKeyRequest_KeyId = &srq1p
+var ReplicateKeyRequest_ReplicaRegion = &sNVa2
+var ReplicateKeyRequest_Policy = &sjGcj
+var ReplicateKeyRequest_BypassPolicyLockoutSafetyCheck = &sl2Kj
+var ReplicateKeyRequest_Description = &sXDLV
+var ReplicateKeyRequest_Tags = &s5FFr
+
+var ReplicateKeyResponse = &swDM7
+var ReplicateKeyResponse_ReplicaKeyMetadata = &skC7t
+var ReplicateKeyResponse_ReplicaPolicy = &syngL
+var ReplicateKeyResponse_ReplicaTags = &sR9Yh
+
+var RetireGrantRequest = &sKK48
+var RetireGrantRequest_GrantToken = &stnqO
+var RetireGrantRequest_KeyId = &s1YmI
+var RetireGrantRequest_GrantId = &sylGu
+var RetireGrantRequest_DryRun = &sxgWV
+
+var RevokeGrantRequest = &sVw9T
+var RevokeGrantRequest_KeyId = &smioF
+var RevokeGrantRequest_GrantId = &sQLbA
+var RevokeGrantRequest_DryRun = &sA4gN
+
+var RotateKeyOnDemandRequest = &sWXAJ
+var RotateKeyOnDemandRequest_KeyId = &s6RO7
+
+var RotateKeyOnDemandResponse = &s6g5u
+var RotateKeyOnDemandResponse_KeyId = &snQj5
+
+var ScheduleKeyDeletionRequest = &s1ojI
+var ScheduleKeyDeletionRequest_KeyId = &sVIUj
+var ScheduleKeyDeletionRequest_PendingWindowInDays = &sPzVQ
+
+var ScheduleKeyDeletionResponse = &sSajt
+var ScheduleKeyDeletionResponse_KeyId = &s36cx
+var ScheduleKeyDeletionResponse_DeletionDate = &svSIi
+var ScheduleKeyDeletionResponse_KeyState = &sf124
+var ScheduleKeyDeletionResponse_PendingWindowInDays = &sg6DI
+
+var SignRequest = &ssxd5
+var SignRequest_KeyId = &sL2zB
+var SignRequest_Message = &sUdoP
+var SignRequest_MessageType = &sCpf9
+var SignRequest_GrantTokens = &siam6
+var SignRequest_SigningAlgorithm = &snorG
+var SignRequest_DryRun = &scdNy
+
+var SignResponse = &sCg5l
+var SignResponse_KeyId = &sgMFe
+var SignResponse_Signature = &sSyCP
+var SignResponse_SigningAlgorithm = &sdpPz
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_KeyId = &sFm4A
+var TagResourceRequest_Tags = &seLaW
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_KeyId = &s4E8a
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateAliasRequest = &sOiCX
+var UpdateAliasRequest_AliasName = &sperW
+var UpdateAliasRequest_TargetKeyId = &s5hEJ
+
+var UpdateCustomKeyStoreRequest = &sa05r
+var UpdateCustomKeyStoreRequest_CustomKeyStoreId = &sug1w
+var UpdateCustomKeyStoreRequest_NewCustomKeyStoreName = &sqLph
+var UpdateCustomKeyStoreRequest_KeyStorePassword = &stiuk
+var UpdateCustomKeyStoreRequest_CloudHsmClusterId = &sDL5K
+var UpdateCustomKeyStoreRequest_XksProxyUriEndpoint = &sq3SA
+var UpdateCustomKeyStoreRequest_XksProxyUriPath = &sB179
+var UpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceName = &sHe45
+var UpdateCustomKeyStoreRequest_XksProxyVpcEndpointServiceOwner = &sKdu7
+var UpdateCustomKeyStoreRequest_XksProxyAuthenticationCredential = &su8P3
+var UpdateCustomKeyStoreRequest_XksProxyConnectivity = &sFBrs
+
+var UpdateCustomKeyStoreResponse = &scKVV
+
+var UpdateKeyDescriptionRequest = &skitU
+var UpdateKeyDescriptionRequest_KeyId = &s3uSw
+var UpdateKeyDescriptionRequest_Description = &spnht
+
+var UpdatePrimaryRegionRequest = &sOO9W
+var UpdatePrimaryRegionRequest_KeyId = &sZVlC
+var UpdatePrimaryRegionRequest_PrimaryRegion = &sRGLy
+
+var VerifyRequest = &suF4x
+var VerifyRequest_KeyId = &swivm
+var VerifyRequest_Message = &seabU
+var VerifyRequest_MessageType = &saG6e
+var VerifyRequest_Signature = &sXjT4
+var VerifyRequest_SigningAlgorithm = &svUJZ
+var VerifyRequest_GrantTokens = &s7maJ
+var VerifyRequest_DryRun = &sxv49
+
+var VerifyMacRequest = &sbviC
+var VerifyMacRequest_Message = &syWEv
+var VerifyMacRequest_KeyId = &sVxNd
+var VerifyMacRequest_MacAlgorithm = &sznqt
+var VerifyMacRequest_Mac = &sxY4K
+var VerifyMacRequest_GrantTokens = &s8Nme
+var VerifyMacRequest_DryRun = &seOsg
+
+var VerifyMacResponse = &s33Zy
+var VerifyMacResponse_KeyId = &sAiOQ
+var VerifyMacResponse_MacValid = &sv7EW
+var VerifyMacResponse_MacAlgorithm = &st1PP
+
+var VerifyResponse = &sg4Pt
+var VerifyResponse_KeyId = &s4BeA
+var VerifyResponse_SignatureValid = &shkNV
+var VerifyResponse_SigningAlgorithm = &snfxC
+
+var TrentService = &smithy.ServiceSchema{Schema: &sQdEh, Version: "2014-11-01"}

@@ -7,1187 +7,1017 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetSearchJob                                         smithy.SchemaExtensions
-	eGetSearchResultExportJob                             smithy.SchemaExtensions
-	eListSearchJobBackups                                 smithy.SchemaExtensions
-	eListSearchJobResults                                 smithy.SchemaExtensions
-	eListSearchJobs                                       smithy.SchemaExtensions
-	eListSearchResultExportJobs                           smithy.SchemaExtensions
-	eListTagsForResource                                  smithy.SchemaExtensions
-	eStartSearchJob                                       smithy.SchemaExtensions
-	eStartSearchResultExportJob                           smithy.SchemaExtensions
-	eStopSearchJob                                        smithy.SchemaExtensions
-	eTagResource                                          smithy.SchemaExtensions
-	eUntagResource                                        smithy.SchemaExtensions
-	e_CryoBackupSearchService                             smithy.SchemaExtensions
-	eAccessDeniedException                                smithy.SchemaExtensions
-	eAccessDeniedException_message                        smithy.SchemaExtensions
-	eBackupCreationTimeFilter                             smithy.SchemaExtensions
-	eBackupCreationTimeFilter_CreatedAfter                smithy.SchemaExtensions
-	eBackupCreationTimeFilter_CreatedBefore               smithy.SchemaExtensions
-	eConflictException                                    smithy.SchemaExtensions
-	eConflictException_message                            smithy.SchemaExtensions
-	eConflictException_resourceId                         smithy.SchemaExtensions
-	eConflictException_resourceType                       smithy.SchemaExtensions
-	eCurrentSearchProgress                                smithy.SchemaExtensions
-	eCurrentSearchProgress_RecoveryPointsScannedCount     smithy.SchemaExtensions
-	eCurrentSearchProgress_ItemsScannedCount              smithy.SchemaExtensions
-	eCurrentSearchProgress_ItemsMatchedCount              smithy.SchemaExtensions
-	eEBSItemFilter                                        smithy.SchemaExtensions
-	eEBSItemFilter_FilePaths                              smithy.SchemaExtensions
-	eEBSItemFilter_Sizes                                  smithy.SchemaExtensions
-	eEBSItemFilter_CreationTimes                          smithy.SchemaExtensions
-	eEBSItemFilter_LastModificationTimes                  smithy.SchemaExtensions
-	e_EBSItemFilters                                      smithy.SchemaExtensions
-	e_EBSItemFilters_member                               smithy.SchemaExtensions
-	eEBSResultItem                                        smithy.SchemaExtensions
-	eEBSResultItem_BackupResourceArn                      smithy.SchemaExtensions
-	eEBSResultItem_SourceResourceArn                      smithy.SchemaExtensions
-	eEBSResultItem_BackupVaultName                        smithy.SchemaExtensions
-	eEBSResultItem_FileSystemIdentifier                   smithy.SchemaExtensions
-	eEBSResultItem_FilePath                               smithy.SchemaExtensions
-	eEBSResultItem_FileSize                               smithy.SchemaExtensions
-	eEBSResultItem_CreationTime                           smithy.SchemaExtensions
-	eEBSResultItem_LastModifiedTime                       smithy.SchemaExtensions
-	e_EncryptionKeyArn                                    smithy.SchemaExtensions
-	e_ExportJobArn                                        smithy.SchemaExtensions
-	eExportJobStatus                                      smithy.SchemaExtensions
-	eExportJobStatus_RUNNING                              smithy.SchemaExtensions
-	eExportJobStatus_FAILED                               smithy.SchemaExtensions
-	eExportJobStatus_COMPLETED                            smithy.SchemaExtensions
-	e_ExportJobSummaries                                  smithy.SchemaExtensions
-	e_ExportJobSummaries_member                           smithy.SchemaExtensions
-	eExportJobSummary                                     smithy.SchemaExtensions
-	eExportJobSummary_ExportJobIdentifier                 smithy.SchemaExtensions
-	eExportJobSummary_ExportJobArn                        smithy.SchemaExtensions
-	eExportJobSummary_Status                              smithy.SchemaExtensions
-	eExportJobSummary_CreationTime                        smithy.SchemaExtensions
-	eExportJobSummary_CompletionTime                      smithy.SchemaExtensions
-	eExportJobSummary_StatusMessage                       smithy.SchemaExtensions
-	eExportJobSummary_SearchJobArn                        smithy.SchemaExtensions
-	eExportSpecification                                  smithy.SchemaExtensions
-	eExportSpecification_s3ExportSpecification            smithy.SchemaExtensions
-	e_FilePath                                            smithy.SchemaExtensions
-	e_GenericId                                           smithy.SchemaExtensions
-	e_IamRoleArn                                          smithy.SchemaExtensions
-	eInternalServerException                              smithy.SchemaExtensions
-	eInternalServerException_message                      smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds            smithy.SchemaExtensions
-	eItemFilters                                          smithy.SchemaExtensions
-	eItemFilters_S3ItemFilters                            smithy.SchemaExtensions
-	eItemFilters_EBSItemFilters                           smithy.SchemaExtensions
-	eLongCondition                                        smithy.SchemaExtensions
-	eLongCondition_Value                                  smithy.SchemaExtensions
-	eLongCondition_Operator                               smithy.SchemaExtensions
-	e_LongConditionList                                   smithy.SchemaExtensions
-	e_LongConditionList_member                            smithy.SchemaExtensions
-	eLongConditionOperator                                smithy.SchemaExtensions
-	eLongConditionOperator_EQUALS_TO                      smithy.SchemaExtensions
-	eLongConditionOperator_NOT_EQUALS_TO                  smithy.SchemaExtensions
-	eLongConditionOperator_LESS_THAN_EQUAL_TO             smithy.SchemaExtensions
-	eLongConditionOperator_GREATER_THAN_EQUAL_TO          smithy.SchemaExtensions
-	e_ObjectKey                                           smithy.SchemaExtensions
-	e_RecoveryPoint                                       smithy.SchemaExtensions
-	e_RecoveryPointArnList                                smithy.SchemaExtensions
-	e_RecoveryPointArnList_member                         smithy.SchemaExtensions
-	e_ResourceArnList                                     smithy.SchemaExtensions
-	e_ResourceArnList_member                              smithy.SchemaExtensions
-	eResourceNotFoundException                            smithy.SchemaExtensions
-	eResourceNotFoundException_message                    smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                 smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType               smithy.SchemaExtensions
-	eResourceType                                         smithy.SchemaExtensions
-	eResourceType_S3                                      smithy.SchemaExtensions
-	eResourceType_EBS                                     smithy.SchemaExtensions
-	e_ResourceTypeList                                    smithy.SchemaExtensions
-	e_ResourceTypeList_member                             smithy.SchemaExtensions
-	eResultItem                                           smithy.SchemaExtensions
-	eResultItem_S3ResultItem                              smithy.SchemaExtensions
-	eResultItem_EBSResultItem                             smithy.SchemaExtensions
-	e_Results                                             smithy.SchemaExtensions
-	e_Results_member                                      smithy.SchemaExtensions
-	eS3ExportSpecification                                smithy.SchemaExtensions
-	eS3ExportSpecification_DestinationBucket              smithy.SchemaExtensions
-	eS3ExportSpecification_DestinationPrefix              smithy.SchemaExtensions
-	eS3ItemFilter                                         smithy.SchemaExtensions
-	eS3ItemFilter_ObjectKeys                              smithy.SchemaExtensions
-	eS3ItemFilter_Sizes                                   smithy.SchemaExtensions
-	eS3ItemFilter_CreationTimes                           smithy.SchemaExtensions
-	eS3ItemFilter_VersionIds                              smithy.SchemaExtensions
-	eS3ItemFilter_ETags                                   smithy.SchemaExtensions
-	e_S3ItemFilters                                       smithy.SchemaExtensions
-	e_S3ItemFilters_member                                smithy.SchemaExtensions
-	eS3ResultItem                                         smithy.SchemaExtensions
-	eS3ResultItem_BackupResourceArn                       smithy.SchemaExtensions
-	eS3ResultItem_SourceResourceArn                       smithy.SchemaExtensions
-	eS3ResultItem_BackupVaultName                         smithy.SchemaExtensions
-	eS3ResultItem_ObjectKey                               smithy.SchemaExtensions
-	eS3ResultItem_ObjectSize                              smithy.SchemaExtensions
-	eS3ResultItem_CreationTime                            smithy.SchemaExtensions
-	eS3ResultItem_ETag                                    smithy.SchemaExtensions
-	eS3ResultItem_VersionId                               smithy.SchemaExtensions
-	e_SearchJobArn                                        smithy.SchemaExtensions
-	eSearchJobBackupsResult                               smithy.SchemaExtensions
-	eSearchJobBackupsResult_Status                        smithy.SchemaExtensions
-	eSearchJobBackupsResult_StatusMessage                 smithy.SchemaExtensions
-	eSearchJobBackupsResult_ResourceType                  smithy.SchemaExtensions
-	eSearchJobBackupsResult_BackupResourceArn             smithy.SchemaExtensions
-	eSearchJobBackupsResult_SourceResourceArn             smithy.SchemaExtensions
-	eSearchJobBackupsResult_IndexCreationTime             smithy.SchemaExtensions
-	eSearchJobBackupsResult_BackupCreationTime            smithy.SchemaExtensions
-	e_SearchJobBackupsResults                             smithy.SchemaExtensions
-	e_SearchJobBackupsResults_member                      smithy.SchemaExtensions
-	e_SearchJobs                                          smithy.SchemaExtensions
-	e_SearchJobs_member                                   smithy.SchemaExtensions
-	eSearchJobState                                       smithy.SchemaExtensions
-	eSearchJobState_RUNNING                               smithy.SchemaExtensions
-	eSearchJobState_COMPLETED                             smithy.SchemaExtensions
-	eSearchJobState_STOPPING                              smithy.SchemaExtensions
-	eSearchJobState_STOPPED                               smithy.SchemaExtensions
-	eSearchJobState_FAILED                                smithy.SchemaExtensions
-	eSearchJobSummary                                     smithy.SchemaExtensions
-	eSearchJobSummary_SearchJobIdentifier                 smithy.SchemaExtensions
-	eSearchJobSummary_SearchJobArn                        smithy.SchemaExtensions
-	eSearchJobSummary_Name                                smithy.SchemaExtensions
-	eSearchJobSummary_Status                              smithy.SchemaExtensions
-	eSearchJobSummary_CreationTime                        smithy.SchemaExtensions
-	eSearchJobSummary_CompletionTime                      smithy.SchemaExtensions
-	eSearchJobSummary_SearchScopeSummary                  smithy.SchemaExtensions
-	eSearchJobSummary_StatusMessage                       smithy.SchemaExtensions
-	eSearchScope                                          smithy.SchemaExtensions
-	eSearchScope_BackupResourceTypes                      smithy.SchemaExtensions
-	eSearchScope_BackupResourceCreationTime               smithy.SchemaExtensions
-	eSearchScope_SourceResourceArns                       smithy.SchemaExtensions
-	eSearchScope_BackupResourceArns                       smithy.SchemaExtensions
-	eSearchScope_BackupResourceTags                       smithy.SchemaExtensions
-	eSearchScopeSummary                                   smithy.SchemaExtensions
-	eSearchScopeSummary_TotalRecoveryPointsToScanCount    smithy.SchemaExtensions
-	eSearchScopeSummary_TotalItemsToScanCount             smithy.SchemaExtensions
-	eServiceQuotaExceededException                        smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId             smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType           smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode            smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode              smithy.SchemaExtensions
-	eStringCondition                                      smithy.SchemaExtensions
-	eStringCondition_Value                                smithy.SchemaExtensions
-	eStringCondition_Operator                             smithy.SchemaExtensions
-	e_StringConditionList                                 smithy.SchemaExtensions
-	e_StringConditionList_member                          smithy.SchemaExtensions
-	eStringConditionOperator                              smithy.SchemaExtensions
-	eStringConditionOperator_EQUALS_TO                    smithy.SchemaExtensions
-	eStringConditionOperator_NOT_EQUALS_TO                smithy.SchemaExtensions
-	eStringConditionOperator_CONTAINS                     smithy.SchemaExtensions
-	eStringConditionOperator_DOES_NOT_CONTAIN             smithy.SchemaExtensions
-	eStringConditionOperator_BEGINS_WITH                  smithy.SchemaExtensions
-	eStringConditionOperator_ENDS_WITH                    smithy.SchemaExtensions
-	eStringConditionOperator_DOES_NOT_BEGIN_WITH          smithy.SchemaExtensions
-	eStringConditionOperator_DOES_NOT_END_WITH            smithy.SchemaExtensions
-	e_TagKeys                                             smithy.SchemaExtensions
-	e_TagKeys_member                                      smithy.SchemaExtensions
-	e_TagMap                                              smithy.SchemaExtensions
-	e_TagMap_key                                          smithy.SchemaExtensions
-	e_TagMap_value                                        smithy.SchemaExtensions
-	eThrottlingException                                  smithy.SchemaExtensions
-	eThrottlingException_message                          smithy.SchemaExtensions
-	eThrottlingException_serviceCode                      smithy.SchemaExtensions
-	eThrottlingException_quotaCode                        smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                smithy.SchemaExtensions
-	eTimeCondition                                        smithy.SchemaExtensions
-	eTimeCondition_Value                                  smithy.SchemaExtensions
-	eTimeCondition_Operator                               smithy.SchemaExtensions
-	e_TimeConditionList                                   smithy.SchemaExtensions
-	e_TimeConditionList_member                            smithy.SchemaExtensions
-	eTimeConditionOperator                                smithy.SchemaExtensions
-	eTimeConditionOperator_EQUALS_TO                      smithy.SchemaExtensions
-	eTimeConditionOperator_NOT_EQUALS_TO                  smithy.SchemaExtensions
-	eTimeConditionOperator_LESS_THAN_EQUAL_TO             smithy.SchemaExtensions
-	eTimeConditionOperator_GREATER_THAN_EQUAL_TO          smithy.SchemaExtensions
-	eValidationException                                  smithy.SchemaExtensions
-	eValidationException_message                          smithy.SchemaExtensions
-	eGetSearchJobInput                                    smithy.SchemaExtensions
-	eGetSearchJobInput_SearchJobIdentifier                smithy.SchemaExtensions
-	eGetSearchJobOutput                                   smithy.SchemaExtensions
-	eGetSearchJobOutput_Name                              smithy.SchemaExtensions
-	eGetSearchJobOutput_SearchScopeSummary                smithy.SchemaExtensions
-	eGetSearchJobOutput_CurrentSearchProgress             smithy.SchemaExtensions
-	eGetSearchJobOutput_StatusMessage                     smithy.SchemaExtensions
-	eGetSearchJobOutput_EncryptionKeyArn                  smithy.SchemaExtensions
-	eGetSearchJobOutput_CompletionTime                    smithy.SchemaExtensions
-	eGetSearchJobOutput_Status                            smithy.SchemaExtensions
-	eGetSearchJobOutput_SearchScope                       smithy.SchemaExtensions
-	eGetSearchJobOutput_ItemFilters                       smithy.SchemaExtensions
-	eGetSearchJobOutput_CreationTime                      smithy.SchemaExtensions
-	eGetSearchJobOutput_SearchJobIdentifier               smithy.SchemaExtensions
-	eGetSearchJobOutput_SearchJobArn                      smithy.SchemaExtensions
-	eGetSearchResultExportJobInput                        smithy.SchemaExtensions
-	eGetSearchResultExportJobInput_ExportJobIdentifier    smithy.SchemaExtensions
-	eGetSearchResultExportJobOutput                       smithy.SchemaExtensions
-	eGetSearchResultExportJobOutput_ExportJobIdentifier   smithy.SchemaExtensions
-	eGetSearchResultExportJobOutput_ExportJobArn          smithy.SchemaExtensions
-	eGetSearchResultExportJobOutput_Status                smithy.SchemaExtensions
-	eGetSearchResultExportJobOutput_CreationTime          smithy.SchemaExtensions
-	eGetSearchResultExportJobOutput_CompletionTime        smithy.SchemaExtensions
-	eGetSearchResultExportJobOutput_StatusMessage         smithy.SchemaExtensions
-	eGetSearchResultExportJobOutput_ExportSpecification   smithy.SchemaExtensions
-	eGetSearchResultExportJobOutput_SearchJobArn          smithy.SchemaExtensions
-	eListSearchJobBackupsInput                            smithy.SchemaExtensions
-	eListSearchJobBackupsInput_SearchJobIdentifier        smithy.SchemaExtensions
-	eListSearchJobBackupsInput_NextToken                  smithy.SchemaExtensions
-	eListSearchJobBackupsInput_MaxResults                 smithy.SchemaExtensions
-	eListSearchJobBackupsOutput                           smithy.SchemaExtensions
-	eListSearchJobBackupsOutput_Results                   smithy.SchemaExtensions
-	eListSearchJobBackupsOutput_NextToken                 smithy.SchemaExtensions
-	eListSearchJobResultsInput                            smithy.SchemaExtensions
-	eListSearchJobResultsInput_SearchJobIdentifier        smithy.SchemaExtensions
-	eListSearchJobResultsInput_NextToken                  smithy.SchemaExtensions
-	eListSearchJobResultsInput_MaxResults                 smithy.SchemaExtensions
-	eListSearchJobResultsOutput                           smithy.SchemaExtensions
-	eListSearchJobResultsOutput_Results                   smithy.SchemaExtensions
-	eListSearchJobResultsOutput_NextToken                 smithy.SchemaExtensions
-	eListSearchJobsInput                                  smithy.SchemaExtensions
-	eListSearchJobsInput_ByStatus                         smithy.SchemaExtensions
-	eListSearchJobsInput_NextToken                        smithy.SchemaExtensions
-	eListSearchJobsInput_MaxResults                       smithy.SchemaExtensions
-	eListSearchJobsOutput                                 smithy.SchemaExtensions
-	eListSearchJobsOutput_SearchJobs                      smithy.SchemaExtensions
-	eListSearchJobsOutput_NextToken                       smithy.SchemaExtensions
-	eListSearchResultExportJobsInput                      smithy.SchemaExtensions
-	eListSearchResultExportJobsInput_Status               smithy.SchemaExtensions
-	eListSearchResultExportJobsInput_SearchJobIdentifier  smithy.SchemaExtensions
-	eListSearchResultExportJobsInput_NextToken            smithy.SchemaExtensions
-	eListSearchResultExportJobsInput_MaxResults           smithy.SchemaExtensions
-	eListSearchResultExportJobsOutput                     smithy.SchemaExtensions
-	eListSearchResultExportJobsOutput_ExportJobs          smithy.SchemaExtensions
-	eListSearchResultExportJobsOutput_NextToken           smithy.SchemaExtensions
-	eListTagsForResourceRequest                           smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn               smithy.SchemaExtensions
-	eListTagsForResourceResponse                          smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                     smithy.SchemaExtensions
-	eStartSearchJobInput                                  smithy.SchemaExtensions
-	eStartSearchJobInput_Tags                             smithy.SchemaExtensions
-	eStartSearchJobInput_Name                             smithy.SchemaExtensions
-	eStartSearchJobInput_EncryptionKeyArn                 smithy.SchemaExtensions
-	eStartSearchJobInput_ClientToken                      smithy.SchemaExtensions
-	eStartSearchJobInput_SearchScope                      smithy.SchemaExtensions
-	eStartSearchJobInput_ItemFilters                      smithy.SchemaExtensions
-	eStartSearchJobOutput                                 smithy.SchemaExtensions
-	eStartSearchJobOutput_SearchJobArn                    smithy.SchemaExtensions
-	eStartSearchJobOutput_CreationTime                    smithy.SchemaExtensions
-	eStartSearchJobOutput_SearchJobIdentifier             smithy.SchemaExtensions
-	eStartSearchResultExportJobInput                      smithy.SchemaExtensions
-	eStartSearchResultExportJobInput_SearchJobIdentifier  smithy.SchemaExtensions
-	eStartSearchResultExportJobInput_ExportSpecification  smithy.SchemaExtensions
-	eStartSearchResultExportJobInput_ClientToken          smithy.SchemaExtensions
-	eStartSearchResultExportJobInput_Tags                 smithy.SchemaExtensions
-	eStartSearchResultExportJobInput_RoleArn              smithy.SchemaExtensions
-	eStartSearchResultExportJobOutput                     smithy.SchemaExtensions
-	eStartSearchResultExportJobOutput_ExportJobArn        smithy.SchemaExtensions
-	eStartSearchResultExportJobOutput_ExportJobIdentifier smithy.SchemaExtensions
-	eStopSearchJobInput                                   smithy.SchemaExtensions
-	eStopSearchJobInput_SearchJobIdentifier               smithy.SchemaExtensions
-	eStopSearchJobOutput                                  smithy.SchemaExtensions
-	eTagResourceRequest                                   smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                       smithy.SchemaExtensions
-	eTagResourceRequest_Tags                              smithy.SchemaExtensions
-	eTagResourceResponse                                  smithy.SchemaExtensions
-	eUntagResourceRequest                                 smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                     smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                         smithy.SchemaExtensions
-	eUntagResourceResponse                                smithy.SchemaExtensions
+const ns = "com.amazonaws.backupsearch"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iGetSearchJob                     = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "GetSearchJob"}
-	iGetSearchResultExportJob         = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "GetSearchResultExportJob"}
-	iListSearchJobBackups             = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListSearchJobBackups"}
-	iListSearchJobResults             = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListSearchJobResults"}
-	iListSearchJobs                   = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListSearchJobs"}
-	iListSearchResultExportJobs       = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListSearchResultExportJobs"}
-	iListTagsForResource              = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListTagsForResource"}
-	iStartSearchJob                   = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "StartSearchJob"}
-	iStartSearchResultExportJob       = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "StartSearchResultExportJob"}
-	iStopSearchJob                    = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "StopSearchJob"}
-	iTagResource                      = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "TagResource"}
-	iUntagResource                    = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "UntagResource"}
-	i_CryoBackupSearchService         = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "CryoBackupSearchService"}
-	iAccessDeniedException            = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "AccessDeniedException"}
-	iBackupCreationTimeFilter         = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "BackupCreationTimeFilter"}
-	iConflictException                = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ConflictException"}
-	iCurrentSearchProgress            = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "CurrentSearchProgress"}
-	iEBSItemFilter                    = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "EBSItemFilter"}
-	i_EBSItemFilters                  = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "EBSItemFilters"}
-	iEBSResultItem                    = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "EBSResultItem"}
-	i_EncryptionKeyArn                = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "EncryptionKeyArn"}
-	i_ExportJobArn                    = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ExportJobArn"}
-	iExportJobStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ExportJobStatus"}
-	i_ExportJobSummaries              = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ExportJobSummaries"}
-	iExportJobSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ExportJobSummary"}
-	iExportSpecification              = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ExportSpecification"}
-	i_FilePath                        = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "FilePath"}
-	i_GenericId                       = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "GenericId"}
-	i_IamRoleArn                      = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "IamRoleArn"}
-	iInternalServerException          = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "InternalServerException"}
-	iItemFilters                      = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ItemFilters"}
-	iLongCondition                    = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "LongCondition"}
-	i_LongConditionList               = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "LongConditionList"}
-	iLongConditionOperator            = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "LongConditionOperator"}
-	i_ObjectKey                       = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ObjectKey"}
-	i_RecoveryPoint                   = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "RecoveryPoint"}
-	i_RecoveryPointArnList            = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "RecoveryPointArnList"}
-	i_ResourceArnList                 = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ResourceArnList"}
-	iResourceNotFoundException        = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ResourceNotFoundException"}
-	iResourceType                     = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ResourceType"}
-	i_ResourceTypeList                = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ResourceTypeList"}
-	iResultItem                       = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ResultItem"}
-	i_Results                         = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "Results"}
-	iS3ExportSpecification            = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "S3ExportSpecification"}
-	iS3ItemFilter                     = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "S3ItemFilter"}
-	i_S3ItemFilters                   = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "S3ItemFilters"}
-	iS3ResultItem                     = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "S3ResultItem"}
-	i_SearchJobArn                    = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "SearchJobArn"}
-	iSearchJobBackupsResult           = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "SearchJobBackupsResult"}
-	i_SearchJobBackupsResults         = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "SearchJobBackupsResults"}
-	i_SearchJobs                      = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "SearchJobs"}
-	iSearchJobState                   = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "SearchJobState"}
-	iSearchJobSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "SearchJobSummary"}
-	iSearchScope                      = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "SearchScope"}
-	iSearchScopeSummary               = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "SearchScopeSummary"}
-	iServiceQuotaExceededException    = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ServiceQuotaExceededException"}
-	iStringCondition                  = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "StringCondition"}
-	i_StringConditionList             = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "StringConditionList"}
-	iStringConditionOperator          = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "StringConditionOperator"}
-	i_TagKeys                         = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "TagKeys"}
-	i_TagMap                          = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "TagMap"}
-	iThrottlingException              = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ThrottlingException"}
-	iTimeCondition                    = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "TimeCondition"}
-	i_TimeConditionList               = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "TimeConditionList"}
-	iTimeConditionOperator            = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "TimeConditionOperator"}
-	iValidationException              = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ValidationException"}
-	iGetSearchJobInput                = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "GetSearchJobInput"}
-	iGetSearchJobOutput               = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "GetSearchJobOutput"}
-	iGetSearchResultExportJobInput    = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "GetSearchResultExportJobInput"}
-	iGetSearchResultExportJobOutput   = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "GetSearchResultExportJobOutput"}
-	iListSearchJobBackupsInput        = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListSearchJobBackupsInput"}
-	iListSearchJobBackupsOutput       = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListSearchJobBackupsOutput"}
-	iListSearchJobResultsInput        = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListSearchJobResultsInput"}
-	iListSearchJobResultsOutput       = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListSearchJobResultsOutput"}
-	iListSearchJobsInput              = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListSearchJobsInput"}
-	iListSearchJobsOutput             = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListSearchJobsOutput"}
-	iListSearchResultExportJobsInput  = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListSearchResultExportJobsInput"}
-	iListSearchResultExportJobsOutput = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListSearchResultExportJobsOutput"}
-	iListTagsForResourceRequest       = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse      = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "ListTagsForResourceResponse"}
-	iStartSearchJobInput              = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "StartSearchJobInput"}
-	iStartSearchJobOutput             = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "StartSearchJobOutput"}
-	iStartSearchResultExportJobInput  = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "StartSearchResultExportJobInput"}
-	iStartSearchResultExportJobOutput = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "StartSearchResultExportJobOutput"}
-	iStopSearchJobInput               = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "StopSearchJobInput"}
-	iStopSearchJobOutput              = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "StopSearchJobOutput"}
-	iTagResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "TagResourceRequest"}
-	iTagResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "TagResourceResponse"}
-	iUntagResourceRequest             = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "UntagResourceRequest"}
-	iUntagResourceResponse            = smithy.ShapeName{Namespace: "com.amazonaws.backupsearch", Name: "UntagResourceResponse"}
-	pString                           = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pLong                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pUnit                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eeIRK,
+	e0Gcm,
+	eCTxs,
+	eAwzv,
+	e4LIm,
+	eEDj2,
+	eM9Sf,
+	e6F3r,
+	eofdT,
+	ee3GZ,
+	eTF9d,
+	edZFM,
+	e35Do,
+	erhKV, eeVOu,
+	eXNG7, e5k9u, el6Fm,
+	erXRE, eXdI4, euFRI, erLQn,
+	etk2u, enqJe, eKzgH, eQkfw,
+	epyPt, eVu2V, eHBSf, eq1Sz, eLvGg,
+	euKnC, ekvW5,
+	eB9KF, e2fKM, eozV7, esE3N, e7ixh, eAwa4, eGdCl, eNkgV, e8B0G,
+	eTd9M,
+	eE0hE,
+	eMH0n, ecwVi, ePm1Q, ehePZ,
+	edjA3, eoQdh,
+	ex1ax, eJSUx, eEBgV, eaaeh, eMHdq, eU8WN, eVIch, eGlYd,
+	eoI1t, eX632,
+	evDVM,
+	elV8Q,
+	eXW48,
+	ew1MU, eFXmQ, eYgVK,
+	eneXv, eOeZu, ey6Za,
+	eX7lm, emIYg, eo2vl,
+	eVebf, e9d2u,
+	eYIcH, eJqL3, e3fYR, e4jUA, euERW,
+	eNSWf,
+	eq7Co,
+	eXdPm, e9x4y,
+	e2wrj, el0QT,
+	evunP, ezfzD, eZmpz, eG52Y,
+	e7i0o, eYF5Y, ek90Y,
+	exM32, enu4E,
+	e6wPE, eQKCE, e2StG,
+	eQ0GH, e1Ra5,
+	eZhUn, eQnup, edKuH,
+	epvC5, eFR6k, e69rS, emx0E, eM7pQ, e2Bu3,
+	efA9J, edBJk,
+	en90f, eneUO, edPeu, eOtXW, eLoWS, eZ9ZP, eH5Vz, eCMl8, eSCCw,
+	eukh8,
+	eGP7h, efZS1, ecVrm, evnPn, eFP7X, eFfsv, eP9G0, eZpPS,
+	e0Xyw, eMGWS,
+	eKqCl, ekc8p,
+	egKIc, eqYRG, etFzT, eslx4, ecbWV, eKzEk,
+	et1sz, e5xRe, eVCz1, eQ1gn, e9vqi, eHPPB, eIZBZ, e7OwD, eIGut,
+	eOiwd, etxfI, eY6QB, eHTDo, eGrfJ, ehC4g,
+	eWKGs, eDHRf, e2HoL,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	eaS9w, eko2q, e332U,
+	e4VQG, ehpK3,
+	eMJup, e9EHF, efGYg, eqssa, e00jt, eMJVO, eWABF, edrJE, eFkFr,
+	eZ7sN, eliN7,
+	e3suJ, eKVhH, eC7qN,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	eOiCL, ed3Fz, e69YF,
+	ede6a, eYot9,
+	eq1y5, epJmu, ecS99, ewjFU, e0EXw,
+	eOfYK, eCVAt,
+	eZP1p, ewTjV,
+	eI5kZ, eEoW4, eN9hJ, esgf4, e86MP, e0zhS, etOZr, e1q8F, eQ9V4, eCkxy, ecY0N, e6nVp, eKnhv,
+	exSWR, ej8ge,
+	eMymz, et9uy, eqRfg, egzVK, eALIA, elYd5, eH40S, eCsER, ejXyk,
+	eFSPQ, e6h2K, eZKpV, ern75,
+	eBZFE, ejAf6, eyUwU,
+	eDocS, e3raW, eeqEv, eoQ8H,
+	emepZ, ekIFz, eKgkt,
+	eRwzr, eNuLP, eUyrg, ec4Un,
+	e54XT, euUtx, ew74x,
+	erYWL, eRhy8, exrw0, e0j3p, eFTsl,
+	e1GRp, eUMkp, eYCEw,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eeW9r, e5Gfe, eQhwM, e2dvf, e3By6, esgWm, eiFsa,
+	eoGBR, eCJkR, eRPS5, ezScQ,
+	e2fCS, eVgP1, eYhM0, eLc9l, ewiEF, eDYRY,
+	ex1l7, expq8, eAGZs,
+	eoqFG, ePzDC,
+	ekHST,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi smithy.SchemaExtensions
+
+var ieIRK = n("GetSearchJob")
+var i0Gcm = n("GetSearchResultExportJob")
+var iCTxs = n("ListSearchJobBackups")
+var iAwzv = n("ListSearchJobResults")
+var i4LIm = n("ListSearchJobs")
+var iEDj2 = n("ListSearchResultExportJobs")
+var iM9Sf = n("ListTagsForResource")
+var i6F3r = n("StartSearchJob")
+var iofdT = n("StartSearchResultExportJob")
+var ie3GZ = n("StopSearchJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i35Do = n("CryoBackupSearchService")
+var irhKV = n("AccessDeniedException")
+var iXNG7 = n("BackupCreationTimeFilter")
+var irXRE = n("ConflictException")
+var itk2u = n("CurrentSearchProgress")
+var ipyPt = n("EBSItemFilter")
+var iuKnC = n("EBSItemFilters")
+var iB9KF = n("EBSResultItem")
+var iTd9M = n("EncryptionKeyArn")
+var iE0hE = n("ExportJobArn")
+var iMH0n = n("ExportJobStatus")
+var idjA3 = n("ExportJobSummaries")
+var ix1ax = n("ExportJobSummary")
+var ioI1t = n("ExportSpecification")
+var ivDVM = n("FilePath")
+var ilV8Q = n("GenericId")
+var iXW48 = n("IamRoleArn")
+var iw1MU = n("InternalServerException")
+var ineXv = n("ItemFilters")
+var iX7lm = n("LongCondition")
+var iVebf = n("LongConditionList")
+var iYIcH = n("LongConditionOperator")
+var iNSWf = n("ObjectKey")
+var iq7Co = n("RecoveryPoint")
+var iXdPm = n("RecoveryPointArnList")
+var i2wrj = n("ResourceArnList")
+var ivunP = n("ResourceNotFoundException")
+var i7i0o = n("ResourceType")
+var ixM32 = n("ResourceTypeList")
+var i6wPE = n("ResultItem")
+var iQ0GH = n("Results")
+var iZhUn = n("S3ExportSpecification")
+var ipvC5 = n("S3ItemFilter")
+var ifA9J = n("S3ItemFilters")
+var in90f = n("S3ResultItem")
+var iukh8 = n("SearchJobArn")
+var iGP7h = n("SearchJobBackupsResult")
+var i0Xyw = n("SearchJobBackupsResults")
+var iKqCl = n("SearchJobs")
+var igKIc = n("SearchJobState")
+var it1sz = n("SearchJobSummary")
+var iOiwd = n("SearchScope")
+var iWKGs = n("SearchScopeSummary")
+var i0a0b = n("ServiceQuotaExceededException")
+var iaS9w = n("StringCondition")
+var i4VQG = n("StringConditionList")
+var iMJup = n("StringConditionOperator")
+var iZ7sN = n("TagKeys")
+var i3suJ = n("TagMap")
+var iOkKV = n("ThrottlingException")
+var iOiCL = n("TimeCondition")
+var ide6a = n("TimeConditionList")
+var iq1y5 = n("TimeConditionOperator")
+var iOfYK = n("ValidationException")
+var iZP1p = n("GetSearchJobInput")
+var iI5kZ = n("GetSearchJobOutput")
+var ixSWR = n("GetSearchResultExportJobInput")
+var iMymz = n("GetSearchResultExportJobOutput")
+var iFSPQ = n("ListSearchJobBackupsInput")
+var iBZFE = n("ListSearchJobBackupsOutput")
+var iDocS = n("ListSearchJobResultsInput")
+var imepZ = n("ListSearchJobResultsOutput")
+var iRwzr = n("ListSearchJobsInput")
+var i54XT = n("ListSearchJobsOutput")
+var irYWL = n("ListSearchResultExportJobsInput")
+var i1GRp = n("ListSearchResultExportJobsOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ieW9r = n("StartSearchJobInput")
+var ioGBR = n("StartSearchJobOutput")
+var i2fCS = n("StartSearchResultExportJobInput")
+var ix1l7 = n("StartSearchResultExportJobOutput")
+var ioqFG = n("StopSearchJobInput")
+var ikHST = n("StopSearchJobOutput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+var pLong = p("Long")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/search-jobs/{SearchJobIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/export-search-jobs/{ExportJobIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/search-jobs/{SearchJobIdentifier}/backups",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/search-jobs/{SearchJobIdentifier}/search-results",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/search-jobs",
-	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/export-search-jobs",
+	URI:  "/search-jobs",
 	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/search-jobs",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/export-search-jobs",
 	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/search-jobs",
+	Code: 200}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/export-search-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/search-jobs/{SearchJobIdentifier}/actions/cancel",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{ResourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Status"}}, DirectMask: 0x10}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SearchJobIdentifier"}}, DirectMask: 0x10}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Status"}}, DirectMask: 0x10}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SearchJobIdentifier"}}, DirectMask: 0x10}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mBackupCreationTimeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sBackupCreationTimeFilter_CreatedAfter, &sBackupCreationTimeFilter_CreatedBefore}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mCurrentSearchProgress = smithy.SchemaMembers{List: []*smithy.Schema{&sCurrentSearchProgress_RecoveryPointsScannedCount, &sCurrentSearchProgress_ItemsScannedCount, &sCurrentSearchProgress_ItemsMatchedCount}}
-var mEBSItemFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEBSItemFilter_FilePaths, &sEBSItemFilter_Sizes, &sEBSItemFilter_CreationTimes, &sEBSItemFilter_LastModificationTimes}}
-var m_EBSItemFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_EBSItemFilters_member}}
-var mEBSResultItem = smithy.SchemaMembers{List: []*smithy.Schema{&sEBSResultItem_BackupResourceArn, &sEBSResultItem_SourceResourceArn, &sEBSResultItem_BackupVaultName, &sEBSResultItem_FileSystemIdentifier, &sEBSResultItem_FilePath, &sEBSResultItem_FileSize, &sEBSResultItem_CreationTime, &sEBSResultItem_LastModifiedTime}}
-var mExportJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sExportJobStatus_RUNNING, &sExportJobStatus_FAILED, &sExportJobStatus_COMPLETED}}
-var m_ExportJobSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExportJobSummaries_member}}
-var mExportJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sExportJobSummary_ExportJobIdentifier, &sExportJobSummary_ExportJobArn, &sExportJobSummary_Status, &sExportJobSummary_CreationTime, &sExportJobSummary_CompletionTime, &sExportJobSummary_StatusMessage, &sExportJobSummary_SearchJobArn}}
-var mExportSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sExportSpecification_s3ExportSpecification}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var mItemFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sItemFilters_S3ItemFilters, &sItemFilters_EBSItemFilters}}
-var mLongCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sLongCondition_Value, &sLongCondition_Operator}}
-var m_LongConditionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LongConditionList_member}}
-var mLongConditionOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sLongConditionOperator_EQUALS_TO, &sLongConditionOperator_NOT_EQUALS_TO, &sLongConditionOperator_LESS_THAN_EQUAL_TO, &sLongConditionOperator_GREATER_THAN_EQUAL_TO}}
-var m_RecoveryPointArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecoveryPointArnList_member}}
-var m_ResourceArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceArnList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_S3, &sResourceType_EBS}}
-var m_ResourceTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTypeList_member}}
-var mResultItem = smithy.SchemaMembers{List: []*smithy.Schema{&sResultItem_S3ResultItem, &sResultItem_EBSResultItem}}
-var m_Results = smithy.SchemaMembers{List: []*smithy.Schema{&s_Results_member}}
-var mS3ExportSpecification = smithy.SchemaMembers{List: []*smithy.Schema{&sS3ExportSpecification_DestinationBucket, &sS3ExportSpecification_DestinationPrefix}}
-var mS3ItemFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sS3ItemFilter_ObjectKeys, &sS3ItemFilter_Sizes, &sS3ItemFilter_CreationTimes, &sS3ItemFilter_VersionIds, &sS3ItemFilter_ETags}}
-var m_S3ItemFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_S3ItemFilters_member}}
-var mS3ResultItem = smithy.SchemaMembers{List: []*smithy.Schema{&sS3ResultItem_BackupResourceArn, &sS3ResultItem_SourceResourceArn, &sS3ResultItem_BackupVaultName, &sS3ResultItem_ObjectKey, &sS3ResultItem_ObjectSize, &sS3ResultItem_CreationTime, &sS3ResultItem_ETag, &sS3ResultItem_VersionId}}
-var mSearchJobBackupsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchJobBackupsResult_Status, &sSearchJobBackupsResult_StatusMessage, &sSearchJobBackupsResult_ResourceType, &sSearchJobBackupsResult_BackupResourceArn, &sSearchJobBackupsResult_SourceResourceArn, &sSearchJobBackupsResult_IndexCreationTime, &sSearchJobBackupsResult_BackupCreationTime}}
-var m_SearchJobBackupsResults = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchJobBackupsResults_member}}
-var m_SearchJobs = smithy.SchemaMembers{List: []*smithy.Schema{&s_SearchJobs_member}}
-var mSearchJobState = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchJobState_RUNNING, &sSearchJobState_COMPLETED, &sSearchJobState_STOPPING, &sSearchJobState_STOPPED, &sSearchJobState_FAILED}}
-var mSearchJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchJobSummary_SearchJobIdentifier, &sSearchJobSummary_SearchJobArn, &sSearchJobSummary_Name, &sSearchJobSummary_Status, &sSearchJobSummary_CreationTime, &sSearchJobSummary_CompletionTime, &sSearchJobSummary_SearchScopeSummary, &sSearchJobSummary_StatusMessage}}
-var mSearchScope = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchScope_BackupResourceTypes, &sSearchScope_BackupResourceCreationTime, &sSearchScope_SourceResourceArns, &sSearchScope_BackupResourceArns, &sSearchScope_BackupResourceTags}}
-var mSearchScopeSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchScopeSummary_TotalRecoveryPointsToScanCount, &sSearchScopeSummary_TotalItemsToScanCount}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mStringCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sStringCondition_Value, &sStringCondition_Operator}}
-var m_StringConditionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringConditionList_member}}
-var mStringConditionOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sStringConditionOperator_EQUALS_TO, &sStringConditionOperator_NOT_EQUALS_TO, &sStringConditionOperator_CONTAINS, &sStringConditionOperator_DOES_NOT_CONTAIN, &sStringConditionOperator_BEGINS_WITH, &sStringConditionOperator_ENDS_WITH, &sStringConditionOperator_DOES_NOT_BEGIN_WITH, &sStringConditionOperator_DOES_NOT_END_WITH}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mTimeCondition = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeCondition_Value, &sTimeCondition_Operator}}
-var m_TimeConditionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TimeConditionList_member}}
-var mTimeConditionOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeConditionOperator_EQUALS_TO, &sTimeConditionOperator_NOT_EQUALS_TO, &sTimeConditionOperator_LESS_THAN_EQUAL_TO, &sTimeConditionOperator_GREATER_THAN_EQUAL_TO}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mGetSearchJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSearchJobInput_SearchJobIdentifier}}
-var mGetSearchJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSearchJobOutput_Name, &sGetSearchJobOutput_SearchScopeSummary, &sGetSearchJobOutput_CurrentSearchProgress, &sGetSearchJobOutput_StatusMessage, &sGetSearchJobOutput_EncryptionKeyArn, &sGetSearchJobOutput_CompletionTime, &sGetSearchJobOutput_Status, &sGetSearchJobOutput_SearchScope, &sGetSearchJobOutput_ItemFilters, &sGetSearchJobOutput_CreationTime, &sGetSearchJobOutput_SearchJobIdentifier, &sGetSearchJobOutput_SearchJobArn}, Hash: &hGetSearchJobOutput}
-var mGetSearchResultExportJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSearchResultExportJobInput_ExportJobIdentifier}}
-var mGetSearchResultExportJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSearchResultExportJobOutput_ExportJobIdentifier, &sGetSearchResultExportJobOutput_ExportJobArn, &sGetSearchResultExportJobOutput_Status, &sGetSearchResultExportJobOutput_CreationTime, &sGetSearchResultExportJobOutput_CompletionTime, &sGetSearchResultExportJobOutput_StatusMessage, &sGetSearchResultExportJobOutput_ExportSpecification, &sGetSearchResultExportJobOutput_SearchJobArn}}
-var mListSearchJobBackupsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSearchJobBackupsInput_SearchJobIdentifier, &sListSearchJobBackupsInput_NextToken, &sListSearchJobBackupsInput_MaxResults}}
-var mListSearchJobBackupsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSearchJobBackupsOutput_Results, &sListSearchJobBackupsOutput_NextToken}}
-var mListSearchJobResultsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSearchJobResultsInput_SearchJobIdentifier, &sListSearchJobResultsInput_NextToken, &sListSearchJobResultsInput_MaxResults}}
-var mListSearchJobResultsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSearchJobResultsOutput_Results, &sListSearchJobResultsOutput_NextToken}}
-var mListSearchJobsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSearchJobsInput_ByStatus, &sListSearchJobsInput_NextToken, &sListSearchJobsInput_MaxResults}}
-var mListSearchJobsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSearchJobsOutput_SearchJobs, &sListSearchJobsOutput_NextToken}}
-var mListSearchResultExportJobsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSearchResultExportJobsInput_Status, &sListSearchResultExportJobsInput_SearchJobIdentifier, &sListSearchResultExportJobsInput_NextToken, &sListSearchResultExportJobsInput_MaxResults}}
-var mListSearchResultExportJobsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListSearchResultExportJobsOutput_ExportJobs, &sListSearchResultExportJobsOutput_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mStartSearchJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSearchJobInput_Tags, &sStartSearchJobInput_Name, &sStartSearchJobInput_EncryptionKeyArn, &sStartSearchJobInput_ClientToken, &sStartSearchJobInput_SearchScope, &sStartSearchJobInput_ItemFilters}}
-var mStartSearchJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSearchJobOutput_SearchJobArn, &sStartSearchJobOutput_CreationTime, &sStartSearchJobOutput_SearchJobIdentifier}}
-var mStartSearchResultExportJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSearchResultExportJobInput_SearchJobIdentifier, &sStartSearchResultExportJobInput_ExportSpecification, &sStartSearchResultExportJobInput_ClientToken, &sStartSearchResultExportJobInput_Tags, &sStartSearchResultExportJobInput_RoleArn}}
-var mStartSearchResultExportJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartSearchResultExportJobOutput_ExportJobArn, &sStartSearchResultExportJobOutput_ExportJobIdentifier}}
-var mStopSearchJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopSearchJobInput_SearchJobIdentifier}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
+var mrhKV = l(&seVOu)
+var mXNG7 = l(&s5k9u, &sl6Fm)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mtk2u = l(&snqJe, &sKzgH, &sQkfw)
+var mpyPt = l(&sVu2V, &sHBSf, &sq1Sz, &sLvGg)
+var muKnC = l(&skvW5)
+var mB9KF = l(&s2fKM, &sozV7, &ssE3N, &s7ixh, &sAwa4, &sGdCl, &sNkgV, &s8B0G)
+var mMH0n = l(&scwVi, &sPm1Q, &shePZ)
+var mdjA3 = l(&soQdh)
+var mx1ax = l(&sJSUx, &sEBgV, &saaeh, &sMHdq, &sU8WN, &sVIch, &sGlYd)
+var moI1t = l(&sX632)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mneXv = l(&sOeZu, &sy6Za)
+var mX7lm = l(&smIYg, &so2vl)
+var mVebf = l(&s9d2u)
+var mYIcH = l(&sJqL3, &s3fYR, &s4jUA, &suERW)
+var mXdPm = l(&s9x4y)
+var m2wrj = l(&sl0QT)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var m7i0o = l(&sYF5Y, &sk90Y)
+var mxM32 = l(&snu4E)
+var m6wPE = l(&sQKCE, &s2StG)
+var mQ0GH = l(&s1Ra5)
+var mZhUn = l(&sQnup, &sdKuH)
+var mpvC5 = l(&sFR6k, &s69rS, &smx0E, &sM7pQ, &s2Bu3)
+var mfA9J = l(&sdBJk)
+var mn90f = l(&sneUO, &sdPeu, &sOtXW, &sLoWS, &sZ9ZP, &sH5Vz, &sCMl8, &sSCCw)
+var mGP7h = l(&sfZS1, &scVrm, &svnPn, &sFP7X, &sFfsv, &sP9G0, &sZpPS)
+var m0Xyw = l(&sMGWS)
+var mKqCl = l(&skc8p)
+var mgKIc = l(&sqYRG, &stFzT, &sslx4, &scbWV, &sKzEk)
+var mt1sz = l(&s5xRe, &sVCz1, &sQ1gn, &s9vqi, &sHPPB, &sIZBZ, &s7OwD, &sIGut)
+var mOiwd = l(&stxfI, &sY6QB, &sHTDo, &sGrfJ, &shC4g)
+var mWKGs = l(&sDHRf, &s2HoL)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var maS9w = l(&sko2q, &s332U)
+var m4VQG = l(&shpK3)
+var mMJup = l(&s9EHF, &sfGYg, &sqssa, &s00jt, &sMJVO, &sWABF, &sdrJE, &sFkFr)
+var mZ7sN = l(&sliN7)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mOiCL = l(&sd3Fz, &s69YF)
+var mde6a = l(&sYot9)
+var mq1y5 = l(&spJmu, &scS99, &swjFU, &s0EXw)
+var mOfYK = l(&sCVAt)
+var mZP1p = l(&swTjV)
+var mI5kZ = lh(&hI5kZ, &sEoW4, &sN9hJ, &ssgf4, &s86MP, &s0zhS, &stOZr, &s1q8F, &sQ9V4, &sCkxy, &scY0N, &s6nVp, &sKnhv)
+var mxSWR = l(&sj8ge)
+var mMymz = l(&st9uy, &sqRfg, &sgzVK, &sALIA, &slYd5, &sH40S, &sCsER, &sjXyk)
+var mFSPQ = l(&s6h2K, &sZKpV, &srn75)
+var mBZFE = l(&sjAf6, &syUwU)
+var mDocS = l(&s3raW, &seqEv, &soQ8H)
+var mmepZ = l(&skIFz, &sKgkt)
+var mRwzr = l(&sNuLP, &sUyrg, &sc4Un)
+var m54XT = l(&suUtx, &sw74x)
+var mrYWL = l(&sRhy8, &sxrw0, &s0j3p, &sFTsl)
+var m1GRp = l(&sUMkp, &sYCEw)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var meW9r = l(&s5Gfe, &sQhwM, &s2dvf, &s3By6, &ssgWm, &siFsa)
+var moGBR = l(&sCJkR, &sRPS5, &szScQ)
+var m2fCS = l(&sVgP1, &sYhM0, &sLc9l, &swiEF, &sDYRY)
+var mx1l7 = l(&sxpq8, &sAGZs)
+var moqFG = l(&sPzDC)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
 
-var hGetSearchJobOutput = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hI5kZ = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 1, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 12, 0, 0, 4, 11, 7, 0, 5,
 	0, 3, 0, 10, 0, 9, 6, 0,
 }}
 
-var sGetSearchJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSearchJob, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetSearchJob})
-var sGetSearchResultExportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSearchResultExportJob, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetSearchResultExportJob})
-var sListSearchJobBackups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSearchJobBackups, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eListSearchJobBackups})
-var sListSearchJobResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSearchJobResults, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eListSearchJobResults})
-var sListSearchJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSearchJobs, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eListSearchJobs})
-var sListSearchResultExportJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSearchResultExportJobs, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListSearchResultExportJobs})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sStartSearchJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSearchJob, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eStartSearchJob})
-var sStartSearchResultExportJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSearchResultExportJob, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eStartSearchResultExportJob})
-var sStopSearchJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSearchJob, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eStopSearchJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_CryoBackupSearchService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CryoBackupSearchService, Type: smithy.ShapeTypeService, Ext: &e_CryoBackupSearchService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sBackupCreationTimeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBackupCreationTimeFilter, Members: &mBackupCreationTimeFilter, Type: smithy.ShapeTypeStructure, Ext: &eBackupCreationTimeFilter})
-var sBackupCreationTimeFilter_CreatedAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAfter", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBackupCreationTimeFilter_CreatedAfter})
-var sBackupCreationTimeFilter_CreatedBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedBefore", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBackupCreationTimeFilter_CreatedBefore})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sCurrentSearchProgress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCurrentSearchProgress, Members: &mCurrentSearchProgress, Type: smithy.ShapeTypeStructure, Ext: &eCurrentSearchProgress})
-var sCurrentSearchProgress_RecoveryPointsScannedCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryPointsScannedCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCurrentSearchProgress_RecoveryPointsScannedCount})
-var sCurrentSearchProgress_ItemsScannedCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ItemsScannedCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eCurrentSearchProgress_ItemsScannedCount})
-var sCurrentSearchProgress_ItemsMatchedCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ItemsMatchedCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eCurrentSearchProgress_ItemsMatchedCount})
-var sEBSItemFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEBSItemFilter, Members: &mEBSItemFilter, Type: smithy.ShapeTypeStructure, Ext: &eEBSItemFilter})
-var sEBSItemFilter_FilePaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilePaths", ID: &i_StringConditionList, Members: &m_StringConditionList, Type: smithy.ShapeTypeList, Ext: &eEBSItemFilter_FilePaths})
-var sEBSItemFilter_Sizes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sizes", ID: &i_LongConditionList, Members: &m_LongConditionList, Type: smithy.ShapeTypeList, Ext: &eEBSItemFilter_Sizes})
-var sEBSItemFilter_CreationTimes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTimes", ID: &i_TimeConditionList, Members: &m_TimeConditionList, Type: smithy.ShapeTypeList, Ext: &eEBSItemFilter_CreationTimes})
-var sEBSItemFilter_LastModificationTimes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModificationTimes", ID: &i_TimeConditionList, Members: &m_TimeConditionList, Type: smithy.ShapeTypeList, Ext: &eEBSItemFilter_LastModificationTimes})
-var s_EBSItemFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EBSItemFilters, Members: &m_EBSItemFilters, Type: smithy.ShapeTypeList, Ext: &e_EBSItemFilters})
-var s_EBSItemFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEBSItemFilter, Members: &mEBSItemFilter, Type: smithy.ShapeTypeStructure, Ext: &e_EBSItemFilters_member})
-var sEBSResultItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEBSResultItem, Members: &mEBSResultItem, Type: smithy.ShapeTypeStructure, Ext: &eEBSResultItem})
-var sEBSResultItem_BackupResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupResourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEBSResultItem_BackupResourceArn})
-var sEBSResultItem_SourceResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceResourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEBSResultItem_SourceResourceArn})
-var sEBSResultItem_BackupVaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupVaultName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEBSResultItem_BackupVaultName})
-var sEBSResultItem_FileSystemIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSystemIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEBSResultItem_FileSystemIdentifier})
-var sEBSResultItem_FilePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilePath", ID: &i_FilePath, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eEBSResultItem_FilePath})
-var sEBSResultItem_FileSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileSize", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eEBSResultItem_FileSize})
-var sEBSResultItem_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEBSResultItem_CreationTime})
-var sEBSResultItem_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEBSResultItem_LastModifiedTime})
-var s_EncryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionKeyArn, Type: smithy.ShapeTypeString, Ext: &e_EncryptionKeyArn})
-var s_ExportJobArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportJobArn, Type: smithy.ShapeTypeString, Ext: &e_ExportJobArn})
-var sExportJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportJobStatus, Members: &mExportJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eExportJobStatus})
-var sExportJobStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportJobStatus_RUNNING})
-var sExportJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportJobStatus_FAILED})
-var sExportJobStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportJobStatus_COMPLETED})
-var s_ExportJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportJobSummaries, Members: &m_ExportJobSummaries, Type: smithy.ShapeTypeList, Ext: &e_ExportJobSummaries})
-var s_ExportJobSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExportJobSummary, Members: &mExportJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ExportJobSummaries_member})
-var sExportJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportJobSummary, Members: &mExportJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eExportJobSummary})
-var sExportJobSummary_ExportJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportJobIdentifier", ID: &i_GenericId, Type: smithy.ShapeTypeString, Ext: &eExportJobSummary_ExportJobIdentifier})
-var sExportJobSummary_ExportJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportJobArn", ID: &i_ExportJobArn, Type: smithy.ShapeTypeString, Ext: &eExportJobSummary_ExportJobArn})
-var sExportJobSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iExportJobStatus, Members: &mExportJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eExportJobSummary_Status})
-var sExportJobSummary_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eExportJobSummary_CreationTime})
-var sExportJobSummary_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eExportJobSummary_CompletionTime})
-var sExportJobSummary_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExportJobSummary_StatusMessage})
-var sExportJobSummary_SearchJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobArn", ID: &i_SearchJobArn, Type: smithy.ShapeTypeString, Ext: &eExportJobSummary_SearchJobArn})
-var sExportSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportSpecification, Members: &mExportSpecification, Type: smithy.ShapeTypeUnion, Ext: &eExportSpecification})
-var sExportSpecification_s3ExportSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3ExportSpecification", ID: &iS3ExportSpecification, Members: &mS3ExportSpecification, Type: smithy.ShapeTypeStructure, Ext: &eExportSpecification_s3ExportSpecification})
-var s_FilePath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilePath, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &e_FilePath})
-var s_GenericId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GenericId, Type: smithy.ShapeTypeString, Ext: &e_GenericId})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t17, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var sItemFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iItemFilters, Members: &mItemFilters, Type: smithy.ShapeTypeStructure, Ext: &eItemFilters})
-var sItemFilters_S3ItemFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3ItemFilters", ID: &i_S3ItemFilters, Members: &m_S3ItemFilters, Type: smithy.ShapeTypeList, Ext: &eItemFilters_S3ItemFilters})
-var sItemFilters_EBSItemFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EBSItemFilters", ID: &i_EBSItemFilters, Members: &m_EBSItemFilters, Type: smithy.ShapeTypeList, Ext: &eItemFilters_EBSItemFilters})
-var sLongCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLongCondition, Members: &mLongCondition, Type: smithy.ShapeTypeStructure, Ext: &eLongCondition})
-var sLongCondition_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eLongCondition_Value})
-var sLongCondition_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iLongConditionOperator, Members: &mLongConditionOperator, Type: smithy.ShapeTypeEnum, Ext: &eLongCondition_Operator})
-var s_LongConditionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LongConditionList, Members: &m_LongConditionList, Type: smithy.ShapeTypeList, Ext: &e_LongConditionList})
-var s_LongConditionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLongCondition, Members: &mLongCondition, Type: smithy.ShapeTypeStructure, Ext: &e_LongConditionList_member})
-var sLongConditionOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLongConditionOperator, Members: &mLongConditionOperator, Type: smithy.ShapeTypeEnum, Ext: &eLongConditionOperator})
-var sLongConditionOperator_EQUALS_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLongConditionOperator_EQUALS_TO})
-var sLongConditionOperator_NOT_EQUALS_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLongConditionOperator_NOT_EQUALS_TO})
-var sLongConditionOperator_LESS_THAN_EQUAL_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LESS_THAN_EQUAL_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLongConditionOperator_LESS_THAN_EQUAL_TO})
-var sLongConditionOperator_GREATER_THAN_EQUAL_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GREATER_THAN_EQUAL_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLongConditionOperator_GREATER_THAN_EQUAL_TO})
-var s_ObjectKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectKey, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &e_ObjectKey})
-var s_RecoveryPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPoint, Type: smithy.ShapeTypeString, Ext: &e_RecoveryPoint})
-var s_RecoveryPointArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecoveryPointArnList, Members: &m_RecoveryPointArnList, Type: smithy.ShapeTypeList, Ext: &e_RecoveryPointArnList})
-var s_RecoveryPointArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RecoveryPoint, Type: smithy.ShapeTypeString, Ext: &e_RecoveryPointArnList_member})
-var s_ResourceArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArnList, Members: &m_ResourceArnList, Type: smithy.ShapeTypeList, Ext: &e_ResourceArnList})
-var s_ResourceArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ResourceArnList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_S3})
-var sResourceType_EBS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EBS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_EBS})
-var s_ResourceTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTypeList, Members: &m_ResourceTypeList, Type: smithy.ShapeTypeList, Ext: &e_ResourceTypeList})
-var s_ResourceTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &e_ResourceTypeList_member})
-var sResultItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultItem, Members: &mResultItem, Type: smithy.ShapeTypeUnion, Ext: &eResultItem})
-var sResultItem_S3ResultItem = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3ResultItem", ID: &iS3ResultItem, Members: &mS3ResultItem, Type: smithy.ShapeTypeStructure, Ext: &eResultItem_S3ResultItem})
-var sResultItem_EBSResultItem = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EBSResultItem", ID: &iEBSResultItem, Members: &mEBSResultItem, Type: smithy.ShapeTypeStructure, Ext: &eResultItem_EBSResultItem})
-var s_Results = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Results, Members: &m_Results, Type: smithy.ShapeTypeList, Ext: &e_Results})
-var s_Results_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResultItem, Members: &mResultItem, Type: smithy.ShapeTypeUnion, Ext: &e_Results_member})
-var sS3ExportSpecification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3ExportSpecification, Members: &mS3ExportSpecification, Type: smithy.ShapeTypeStructure, Ext: &eS3ExportSpecification})
-var sS3ExportSpecification_DestinationBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationBucket", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3ExportSpecification_DestinationBucket})
-var sS3ExportSpecification_DestinationPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationPrefix", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3ExportSpecification_DestinationPrefix})
-var sS3ItemFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3ItemFilter, Members: &mS3ItemFilter, Type: smithy.ShapeTypeStructure, Ext: &eS3ItemFilter})
-var sS3ItemFilter_ObjectKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectKeys", ID: &i_StringConditionList, Members: &m_StringConditionList, Type: smithy.ShapeTypeList, Ext: &eS3ItemFilter_ObjectKeys})
-var sS3ItemFilter_Sizes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sizes", ID: &i_LongConditionList, Members: &m_LongConditionList, Type: smithy.ShapeTypeList, Ext: &eS3ItemFilter_Sizes})
-var sS3ItemFilter_CreationTimes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTimes", ID: &i_TimeConditionList, Members: &m_TimeConditionList, Type: smithy.ShapeTypeList, Ext: &eS3ItemFilter_CreationTimes})
-var sS3ItemFilter_VersionIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionIds", ID: &i_StringConditionList, Members: &m_StringConditionList, Type: smithy.ShapeTypeList, Ext: &eS3ItemFilter_VersionIds})
-var sS3ItemFilter_ETags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETags", ID: &i_StringConditionList, Members: &m_StringConditionList, Type: smithy.ShapeTypeList, Ext: &eS3ItemFilter_ETags})
-var s_S3ItemFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3ItemFilters, Members: &m_S3ItemFilters, Type: smithy.ShapeTypeList, Ext: &e_S3ItemFilters})
-var s_S3ItemFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iS3ItemFilter, Members: &mS3ItemFilter, Type: smithy.ShapeTypeStructure, Ext: &e_S3ItemFilters_member})
-var sS3ResultItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3ResultItem, Members: &mS3ResultItem, Type: smithy.ShapeTypeStructure, Ext: &eS3ResultItem})
-var sS3ResultItem_BackupResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupResourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3ResultItem_BackupResourceArn})
-var sS3ResultItem_SourceResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceResourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3ResultItem_SourceResourceArn})
-var sS3ResultItem_BackupVaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupVaultName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3ResultItem_BackupVaultName})
-var sS3ResultItem_ObjectKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectKey", ID: &i_ObjectKey, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eS3ResultItem_ObjectKey})
-var sS3ResultItem_ObjectSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectSize", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eS3ResultItem_ObjectSize})
-var sS3ResultItem_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eS3ResultItem_CreationTime})
-var sS3ResultItem_ETag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ETag", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3ResultItem_ETag})
-var sS3ResultItem_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3ResultItem_VersionId})
-var s_SearchJobArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchJobArn, Type: smithy.ShapeTypeString, Ext: &e_SearchJobArn})
-var sSearchJobBackupsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchJobBackupsResult, Members: &mSearchJobBackupsResult, Type: smithy.ShapeTypeStructure, Ext: &eSearchJobBackupsResult})
-var sSearchJobBackupsResult_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSearchJobState, Members: &mSearchJobState, Type: smithy.ShapeTypeEnum, Ext: &eSearchJobBackupsResult_Status})
-var sSearchJobBackupsResult_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchJobBackupsResult_StatusMessage})
-var sSearchJobBackupsResult_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eSearchJobBackupsResult_ResourceType})
-var sSearchJobBackupsResult_BackupResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupResourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchJobBackupsResult_BackupResourceArn})
-var sSearchJobBackupsResult_SourceResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceResourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchJobBackupsResult_SourceResourceArn})
-var sSearchJobBackupsResult_IndexCreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IndexCreationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSearchJobBackupsResult_IndexCreationTime})
-var sSearchJobBackupsResult_BackupCreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupCreationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSearchJobBackupsResult_BackupCreationTime})
-var s_SearchJobBackupsResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchJobBackupsResults, Members: &m_SearchJobBackupsResults, Type: smithy.ShapeTypeList, Ext: &e_SearchJobBackupsResults})
-var s_SearchJobBackupsResults_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchJobBackupsResult, Members: &mSearchJobBackupsResult, Type: smithy.ShapeTypeStructure, Ext: &e_SearchJobBackupsResults_member})
-var s_SearchJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchJobs, Members: &m_SearchJobs, Type: smithy.ShapeTypeList, Ext: &e_SearchJobs})
-var s_SearchJobs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSearchJobSummary, Members: &mSearchJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SearchJobs_member})
-var sSearchJobState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchJobState, Members: &mSearchJobState, Type: smithy.ShapeTypeEnum, Ext: &eSearchJobState})
-var sSearchJobState_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchJobState_RUNNING})
-var sSearchJobState_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchJobState_COMPLETED})
-var sSearchJobState_STOPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchJobState_STOPPING})
-var sSearchJobState_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchJobState_STOPPED})
-var sSearchJobState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSearchJobState_FAILED})
-var sSearchJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchJobSummary, Members: &mSearchJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eSearchJobSummary})
-var sSearchJobSummary_SearchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobIdentifier", ID: &i_GenericId, Type: smithy.ShapeTypeString, Ext: &eSearchJobSummary_SearchJobIdentifier})
-var sSearchJobSummary_SearchJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobArn", ID: &i_SearchJobArn, Type: smithy.ShapeTypeString, Ext: &eSearchJobSummary_SearchJobArn})
-var sSearchJobSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchJobSummary_Name})
-var sSearchJobSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSearchJobState, Members: &mSearchJobState, Type: smithy.ShapeTypeEnum, Ext: &eSearchJobSummary_Status})
-var sSearchJobSummary_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSearchJobSummary_CreationTime})
-var sSearchJobSummary_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSearchJobSummary_CompletionTime})
-var sSearchJobSummary_SearchScopeSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchScopeSummary", ID: &iSearchScopeSummary, Members: &mSearchScopeSummary, Type: smithy.ShapeTypeStructure, Ext: &eSearchJobSummary_SearchScopeSummary})
-var sSearchJobSummary_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSearchJobSummary_StatusMessage})
-var sSearchScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchScope, Members: &mSearchScope, Type: smithy.ShapeTypeStructure, Ext: &eSearchScope})
-var sSearchScope_BackupResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupResourceTypes", ID: &i_ResourceTypeList, Members: &m_ResourceTypeList, Type: smithy.ShapeTypeList, Ext: &eSearchScope_BackupResourceTypes})
-var sSearchScope_BackupResourceCreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupResourceCreationTime", ID: &iBackupCreationTimeFilter, Members: &mBackupCreationTimeFilter, Type: smithy.ShapeTypeStructure, Ext: &eSearchScope_BackupResourceCreationTime})
-var sSearchScope_SourceResourceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceResourceArns", ID: &i_ResourceArnList, Members: &m_ResourceArnList, Type: smithy.ShapeTypeList, Ext: &eSearchScope_SourceResourceArns})
-var sSearchScope_BackupResourceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupResourceArns", ID: &i_RecoveryPointArnList, Members: &m_RecoveryPointArnList, Type: smithy.ShapeTypeList, Ext: &eSearchScope_BackupResourceArns})
-var sSearchScope_BackupResourceTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupResourceTags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eSearchScope_BackupResourceTags})
-var sSearchScopeSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchScopeSummary, Members: &mSearchScopeSummary, Type: smithy.ShapeTypeStructure, Ext: &eSearchScopeSummary})
-var sSearchScopeSummary_TotalRecoveryPointsToScanCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalRecoveryPointsToScanCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchScopeSummary_TotalRecoveryPointsToScanCount})
-var sSearchScopeSummary_TotalItemsToScanCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalItemsToScanCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSearchScopeSummary_TotalItemsToScanCount})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var sStringCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStringCondition, Members: &mStringCondition, Type: smithy.ShapeTypeStructure, Ext: &eStringCondition})
-var sStringCondition_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStringCondition_Value})
-var sStringCondition_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iStringConditionOperator, Members: &mStringConditionOperator, Type: smithy.ShapeTypeEnum, Ext: &eStringCondition_Operator})
-var s_StringConditionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringConditionList, Members: &m_StringConditionList, Type: smithy.ShapeTypeList, Ext: &e_StringConditionList})
-var s_StringConditionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStringCondition, Members: &mStringCondition, Type: smithy.ShapeTypeStructure, Ext: &e_StringConditionList_member})
-var sStringConditionOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStringConditionOperator, Members: &mStringConditionOperator, Type: smithy.ShapeTypeEnum, Ext: &eStringConditionOperator})
-var sStringConditionOperator_EQUALS_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStringConditionOperator_EQUALS_TO})
-var sStringConditionOperator_NOT_EQUALS_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStringConditionOperator_NOT_EQUALS_TO})
-var sStringConditionOperator_CONTAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStringConditionOperator_CONTAINS})
-var sStringConditionOperator_DOES_NOT_CONTAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOES_NOT_CONTAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStringConditionOperator_DOES_NOT_CONTAIN})
-var sStringConditionOperator_BEGINS_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEGINS_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStringConditionOperator_BEGINS_WITH})
-var sStringConditionOperator_ENDS_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENDS_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStringConditionOperator_ENDS_WITH})
-var sStringConditionOperator_DOES_NOT_BEGIN_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOES_NOT_BEGIN_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStringConditionOperator_DOES_NOT_BEGIN_WITH})
-var sStringConditionOperator_DOES_NOT_END_WITH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOES_NOT_END_WITH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStringConditionOperator_DOES_NOT_END_WITH})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t17, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sTimeCondition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeCondition, Members: &mTimeCondition, Type: smithy.ShapeTypeStructure, Ext: &eTimeCondition})
-var sTimeCondition_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimeCondition_Value})
-var sTimeCondition_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &iTimeConditionOperator, Members: &mTimeConditionOperator, Type: smithy.ShapeTypeEnum, Ext: &eTimeCondition_Operator})
-var s_TimeConditionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeConditionList, Members: &m_TimeConditionList, Type: smithy.ShapeTypeList, Ext: &e_TimeConditionList})
-var s_TimeConditionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTimeCondition, Members: &mTimeCondition, Type: smithy.ShapeTypeStructure, Ext: &e_TimeConditionList_member})
-var sTimeConditionOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeConditionOperator, Members: &mTimeConditionOperator, Type: smithy.ShapeTypeEnum, Ext: &eTimeConditionOperator})
-var sTimeConditionOperator_EQUALS_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeConditionOperator_EQUALS_TO})
-var sTimeConditionOperator_NOT_EQUALS_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeConditionOperator_NOT_EQUALS_TO})
-var sTimeConditionOperator_LESS_THAN_EQUAL_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LESS_THAN_EQUAL_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeConditionOperator_LESS_THAN_EQUAL_TO})
-var sTimeConditionOperator_GREATER_THAN_EQUAL_TO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GREATER_THAN_EQUAL_TO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeConditionOperator_GREATER_THAN_EQUAL_TO})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sGetSearchJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSearchJobInput, Members: &mGetSearchJobInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSearchJobInput})
-var sGetSearchJobInput_SearchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobIdentifier", ID: &i_GenericId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetSearchJobInput_SearchJobIdentifier})
-var sGetSearchJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSearchJobOutput, Members: &mGetSearchJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSearchJobOutput})
-var sGetSearchJobOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetSearchJobOutput_Name})
-var sGetSearchJobOutput_SearchScopeSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchScopeSummary", ID: &iSearchScopeSummary, Members: &mSearchScopeSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetSearchJobOutput_SearchScopeSummary})
-var sGetSearchJobOutput_CurrentSearchProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentSearchProgress", ID: &iCurrentSearchProgress, Members: &mCurrentSearchProgress, Type: smithy.ShapeTypeStructure, Ext: &eGetSearchJobOutput_CurrentSearchProgress})
-var sGetSearchJobOutput_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetSearchJobOutput_StatusMessage})
-var sGetSearchJobOutput_EncryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKeyArn", ID: &i_EncryptionKeyArn, Type: smithy.ShapeTypeString, Ext: &eGetSearchJobOutput_EncryptionKeyArn})
-var sGetSearchJobOutput_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSearchJobOutput_CompletionTime})
-var sGetSearchJobOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSearchJobState, Members: &mSearchJobState, Type: smithy.ShapeTypeEnum, Ext: &eGetSearchJobOutput_Status})
-var sGetSearchJobOutput_SearchScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchScope", ID: &iSearchScope, Members: &mSearchScope, Type: smithy.ShapeTypeStructure, Ext: &eGetSearchJobOutput_SearchScope})
-var sGetSearchJobOutput_ItemFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ItemFilters", ID: &iItemFilters, Members: &mItemFilters, Type: smithy.ShapeTypeStructure, Ext: &eGetSearchJobOutput_ItemFilters})
-var sGetSearchJobOutput_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSearchJobOutput_CreationTime})
-var sGetSearchJobOutput_SearchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobIdentifier", ID: &i_GenericId, Type: smithy.ShapeTypeString, Ext: &eGetSearchJobOutput_SearchJobIdentifier})
-var sGetSearchJobOutput_SearchJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobArn", ID: &i_SearchJobArn, Type: smithy.ShapeTypeString, Ext: &eGetSearchJobOutput_SearchJobArn})
-var sGetSearchResultExportJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSearchResultExportJobInput, Members: &mGetSearchResultExportJobInput, Type: smithy.ShapeTypeStructure, Ext: &eGetSearchResultExportJobInput})
-var sGetSearchResultExportJobInput_ExportJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportJobIdentifier", ID: &i_GenericId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eGetSearchResultExportJobInput_ExportJobIdentifier})
-var sGetSearchResultExportJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSearchResultExportJobOutput, Members: &mGetSearchResultExportJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetSearchResultExportJobOutput})
-var sGetSearchResultExportJobOutput_ExportJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportJobIdentifier", ID: &i_GenericId, Type: smithy.ShapeTypeString, Ext: &eGetSearchResultExportJobOutput_ExportJobIdentifier})
-var sGetSearchResultExportJobOutput_ExportJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportJobArn", ID: &i_ExportJobArn, Type: smithy.ShapeTypeString, Ext: &eGetSearchResultExportJobOutput_ExportJobArn})
-var sGetSearchResultExportJobOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iExportJobStatus, Members: &mExportJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetSearchResultExportJobOutput_Status})
-var sGetSearchResultExportJobOutput_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSearchResultExportJobOutput_CreationTime})
-var sGetSearchResultExportJobOutput_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSearchResultExportJobOutput_CompletionTime})
-var sGetSearchResultExportJobOutput_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetSearchResultExportJobOutput_StatusMessage})
-var sGetSearchResultExportJobOutput_ExportSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportSpecification", ID: &iExportSpecification, Members: &mExportSpecification, Type: smithy.ShapeTypeUnion, Ext: &eGetSearchResultExportJobOutput_ExportSpecification})
-var sGetSearchResultExportJobOutput_SearchJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobArn", ID: &i_SearchJobArn, Type: smithy.ShapeTypeString, Ext: &eGetSearchResultExportJobOutput_SearchJobArn})
-var sListSearchJobBackupsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSearchJobBackupsInput, Members: &mListSearchJobBackupsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSearchJobBackupsInput})
-var sListSearchJobBackupsInput_SearchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobIdentifier", ID: &i_GenericId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListSearchJobBackupsInput_SearchJobIdentifier})
-var sListSearchJobBackupsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListSearchJobBackupsInput_NextToken})
-var sListSearchJobBackupsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eListSearchJobBackupsInput_MaxResults})
-var sListSearchJobBackupsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSearchJobBackupsOutput, Members: &mListSearchJobBackupsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSearchJobBackupsOutput})
-var sListSearchJobBackupsOutput_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_SearchJobBackupsResults, Members: &m_SearchJobBackupsResults, Type: smithy.ShapeTypeList, Ext: &eListSearchJobBackupsOutput_Results})
-var sListSearchJobBackupsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSearchJobBackupsOutput_NextToken})
-var sListSearchJobResultsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSearchJobResultsInput, Members: &mListSearchJobResultsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSearchJobResultsInput})
-var sListSearchJobResultsInput_SearchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobIdentifier", ID: &i_GenericId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListSearchJobResultsInput_SearchJobIdentifier})
-var sListSearchJobResultsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListSearchJobResultsInput_NextToken})
-var sListSearchJobResultsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t24, Type: smithy.ShapeTypeInteger, Ext: &eListSearchJobResultsInput_MaxResults})
-var sListSearchJobResultsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSearchJobResultsOutput, Members: &mListSearchJobResultsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSearchJobResultsOutput})
-var sListSearchJobResultsOutput_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_Results, Members: &m_Results, Type: smithy.ShapeTypeList, Ext: &eListSearchJobResultsOutput_Results})
-var sListSearchJobResultsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSearchJobResultsOutput_NextToken})
-var sListSearchJobsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSearchJobsInput, Members: &mListSearchJobsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSearchJobsInput})
-var sListSearchJobsInput_ByStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ByStatus", ID: &iSearchJobState, Members: &mSearchJobState, Traits: &t25, Type: smithy.ShapeTypeEnum, Ext: &eListSearchJobsInput_ByStatus})
-var sListSearchJobsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eListSearchJobsInput_NextToken})
-var sListSearchJobsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t27, Type: smithy.ShapeTypeInteger, Ext: &eListSearchJobsInput_MaxResults})
-var sListSearchJobsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSearchJobsOutput, Members: &mListSearchJobsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSearchJobsOutput})
-var sListSearchJobsOutput_SearchJobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobs", ID: &i_SearchJobs, Members: &m_SearchJobs, Type: smithy.ShapeTypeList, Ext: &eListSearchJobsOutput_SearchJobs})
-var sListSearchJobsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSearchJobsOutput_NextToken})
-var sListSearchResultExportJobsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSearchResultExportJobsInput, Members: &mListSearchResultExportJobsInput, Type: smithy.ShapeTypeStructure, Ext: &eListSearchResultExportJobsInput})
-var sListSearchResultExportJobsInput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iExportJobStatus, Members: &mExportJobStatus, Traits: &t25, Type: smithy.ShapeTypeEnum, Ext: &eListSearchResultExportJobsInput_Status})
-var sListSearchResultExportJobsInput_SearchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobIdentifier", ID: &i_GenericId, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListSearchResultExportJobsInput_SearchJobIdentifier})
-var sListSearchResultExportJobsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eListSearchResultExportJobsInput_NextToken})
-var sListSearchResultExportJobsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t27, Type: smithy.ShapeTypeInteger, Ext: &eListSearchResultExportJobsInput_MaxResults})
-var sListSearchResultExportJobsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSearchResultExportJobsOutput, Members: &mListSearchResultExportJobsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListSearchResultExportJobsOutput})
-var sListSearchResultExportJobsOutput_ExportJobs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportJobs", ID: &i_ExportJobSummaries, Members: &m_ExportJobSummaries, Type: smithy.ShapeTypeList, Ext: &eListSearchResultExportJobsOutput_ExportJobs})
-var sListSearchResultExportJobsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListSearchResultExportJobsOutput_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &pString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sStartSearchJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSearchJobInput, Members: &mStartSearchJobInput, Type: smithy.ShapeTypeStructure, Ext: &eStartSearchJobInput})
-var sStartSearchJobInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eStartSearchJobInput_Tags})
-var sStartSearchJobInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartSearchJobInput_Name})
-var sStartSearchJobInput_EncryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKeyArn", ID: &i_EncryptionKeyArn, Type: smithy.ShapeTypeString, Ext: &eStartSearchJobInput_EncryptionKeyArn})
-var sStartSearchJobInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartSearchJobInput_ClientToken})
-var sStartSearchJobInput_SearchScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchScope", ID: &iSearchScope, Members: &mSearchScope, Type: smithy.ShapeTypeStructure, Ext: &eStartSearchJobInput_SearchScope})
-var sStartSearchJobInput_ItemFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ItemFilters", ID: &iItemFilters, Members: &mItemFilters, Type: smithy.ShapeTypeStructure, Ext: &eStartSearchJobInput_ItemFilters})
-var sStartSearchJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSearchJobOutput, Members: &mStartSearchJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartSearchJobOutput})
-var sStartSearchJobOutput_SearchJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobArn", ID: &i_SearchJobArn, Type: smithy.ShapeTypeString, Ext: &eStartSearchJobOutput_SearchJobArn})
-var sStartSearchJobOutput_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartSearchJobOutput_CreationTime})
-var sStartSearchJobOutput_SearchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobIdentifier", ID: &i_GenericId, Type: smithy.ShapeTypeString, Ext: &eStartSearchJobOutput_SearchJobIdentifier})
-var sStartSearchResultExportJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSearchResultExportJobInput, Members: &mStartSearchResultExportJobInput, Type: smithy.ShapeTypeStructure, Ext: &eStartSearchResultExportJobInput})
-var sStartSearchResultExportJobInput_SearchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobIdentifier", ID: &i_GenericId, Type: smithy.ShapeTypeString, Ext: &eStartSearchResultExportJobInput_SearchJobIdentifier})
-var sStartSearchResultExportJobInput_ExportSpecification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportSpecification", ID: &iExportSpecification, Members: &mExportSpecification, Type: smithy.ShapeTypeUnion, Ext: &eStartSearchResultExportJobInput_ExportSpecification})
-var sStartSearchResultExportJobInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartSearchResultExportJobInput_ClientToken})
-var sStartSearchResultExportJobInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eStartSearchResultExportJobInput_Tags})
-var sStartSearchResultExportJobInput_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartSearchResultExportJobInput_RoleArn})
-var sStartSearchResultExportJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartSearchResultExportJobOutput, Members: &mStartSearchResultExportJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartSearchResultExportJobOutput})
-var sStartSearchResultExportJobOutput_ExportJobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportJobArn", ID: &i_ExportJobArn, Type: smithy.ShapeTypeString, Ext: &eStartSearchResultExportJobOutput_ExportJobArn})
-var sStartSearchResultExportJobOutput_ExportJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExportJobIdentifier", ID: &i_GenericId, Type: smithy.ShapeTypeString, Ext: &eStartSearchResultExportJobOutput_ExportJobIdentifier})
-var sStopSearchJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSearchJobInput, Members: &mStopSearchJobInput, Type: smithy.ShapeTypeStructure, Ext: &eStopSearchJobInput})
-var sStopSearchJobInput_SearchJobIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchJobIdentifier", ID: &i_GenericId, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eStopSearchJobInput_SearchJobIdentifier})
-var sStopSearchJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopSearchJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopSearchJobOutput})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &pString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &pString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t29, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-
-var GetSearchJob = &sGetSearchJob
-
-var GetSearchResultExportJob = &sGetSearchResultExportJob
-
-var ListSearchJobBackups = &sListSearchJobBackups
-
-var ListSearchJobResults = &sListSearchJobResults
-
-var ListSearchJobs = &sListSearchJobs
-
-var ListSearchResultExportJobs = &sListSearchResultExportJobs
-
-var ListTagsForResource = &sListTagsForResource
-
-var StartSearchJob = &sStartSearchJob
-
-var StartSearchResultExportJob = &sStartSearchResultExportJob
-
-var StopSearchJob = &sStopSearchJob
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _CryoBackupSearchService = &s_CryoBackupSearchService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var BackupCreationTimeFilter = &sBackupCreationTimeFilter
-var BackupCreationTimeFilter_CreatedAfter = &sBackupCreationTimeFilter_CreatedAfter
-var BackupCreationTimeFilter_CreatedBefore = &sBackupCreationTimeFilter_CreatedBefore
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var CurrentSearchProgress = &sCurrentSearchProgress
-var CurrentSearchProgress_RecoveryPointsScannedCount = &sCurrentSearchProgress_RecoveryPointsScannedCount
-var CurrentSearchProgress_ItemsScannedCount = &sCurrentSearchProgress_ItemsScannedCount
-var CurrentSearchProgress_ItemsMatchedCount = &sCurrentSearchProgress_ItemsMatchedCount
-
-var EBSItemFilter = &sEBSItemFilter
-var EBSItemFilter_FilePaths = &sEBSItemFilter_FilePaths
-var EBSItemFilter_Sizes = &sEBSItemFilter_Sizes
-var EBSItemFilter_CreationTimes = &sEBSItemFilter_CreationTimes
-var EBSItemFilter_LastModificationTimes = &sEBSItemFilter_LastModificationTimes
-
-var _EBSItemFilters = &s_EBSItemFilters
-var _EBSItemFilters_member = &s_EBSItemFilters_member
-
-var EBSResultItem = &sEBSResultItem
-var EBSResultItem_BackupResourceArn = &sEBSResultItem_BackupResourceArn
-var EBSResultItem_SourceResourceArn = &sEBSResultItem_SourceResourceArn
-var EBSResultItem_BackupVaultName = &sEBSResultItem_BackupVaultName
-var EBSResultItem_FileSystemIdentifier = &sEBSResultItem_FileSystemIdentifier
-var EBSResultItem_FilePath = &sEBSResultItem_FilePath
-var EBSResultItem_FileSize = &sEBSResultItem_FileSize
-var EBSResultItem_CreationTime = &sEBSResultItem_CreationTime
-var EBSResultItem_LastModifiedTime = &sEBSResultItem_LastModifiedTime
-
-var _EncryptionKeyArn = &s_EncryptionKeyArn
-
-var _ExportJobArn = &s_ExportJobArn
-
-var ExportJobStatus = &sExportJobStatus
-var ExportJobStatus_RUNNING = &sExportJobStatus_RUNNING
-var ExportJobStatus_FAILED = &sExportJobStatus_FAILED
-var ExportJobStatus_COMPLETED = &sExportJobStatus_COMPLETED
-
-var _ExportJobSummaries = &s_ExportJobSummaries
-var _ExportJobSummaries_member = &s_ExportJobSummaries_member
-
-var ExportJobSummary = &sExportJobSummary
-var ExportJobSummary_ExportJobIdentifier = &sExportJobSummary_ExportJobIdentifier
-var ExportJobSummary_ExportJobArn = &sExportJobSummary_ExportJobArn
-var ExportJobSummary_Status = &sExportJobSummary_Status
-var ExportJobSummary_CreationTime = &sExportJobSummary_CreationTime
-var ExportJobSummary_CompletionTime = &sExportJobSummary_CompletionTime
-var ExportJobSummary_StatusMessage = &sExportJobSummary_StatusMessage
-var ExportJobSummary_SearchJobArn = &sExportJobSummary_SearchJobArn
-
-var ExportSpecification = &sExportSpecification
-var ExportSpecification_s3ExportSpecification = &sExportSpecification_s3ExportSpecification
-
-var _FilePath = &s_FilePath
-
-var _GenericId = &s_GenericId
-
-var _IamRoleArn = &s_IamRoleArn
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var ItemFilters = &sItemFilters
-var ItemFilters_S3ItemFilters = &sItemFilters_S3ItemFilters
-var ItemFilters_EBSItemFilters = &sItemFilters_EBSItemFilters
-
-var LongCondition = &sLongCondition
-var LongCondition_Value = &sLongCondition_Value
-var LongCondition_Operator = &sLongCondition_Operator
-
-var _LongConditionList = &s_LongConditionList
-var _LongConditionList_member = &s_LongConditionList_member
-
-var LongConditionOperator = &sLongConditionOperator
-var LongConditionOperator_EQUALS_TO = &sLongConditionOperator_EQUALS_TO
-var LongConditionOperator_NOT_EQUALS_TO = &sLongConditionOperator_NOT_EQUALS_TO
-var LongConditionOperator_LESS_THAN_EQUAL_TO = &sLongConditionOperator_LESS_THAN_EQUAL_TO
-var LongConditionOperator_GREATER_THAN_EQUAL_TO = &sLongConditionOperator_GREATER_THAN_EQUAL_TO
-
-var _ObjectKey = &s_ObjectKey
-
-var _RecoveryPoint = &s_RecoveryPoint
-
-var _RecoveryPointArnList = &s_RecoveryPointArnList
-var _RecoveryPointArnList_member = &s_RecoveryPointArnList_member
-
-var _ResourceArnList = &s_ResourceArnList
-var _ResourceArnList_member = &s_ResourceArnList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var ResourceType = &sResourceType
-var ResourceType_S3 = &sResourceType_S3
-var ResourceType_EBS = &sResourceType_EBS
-
-var _ResourceTypeList = &s_ResourceTypeList
-var _ResourceTypeList_member = &s_ResourceTypeList_member
-
-var ResultItem = &sResultItem
-var ResultItem_S3ResultItem = &sResultItem_S3ResultItem
-var ResultItem_EBSResultItem = &sResultItem_EBSResultItem
-
-var _Results = &s_Results
-var _Results_member = &s_Results_member
-
-var S3ExportSpecification = &sS3ExportSpecification
-var S3ExportSpecification_DestinationBucket = &sS3ExportSpecification_DestinationBucket
-var S3ExportSpecification_DestinationPrefix = &sS3ExportSpecification_DestinationPrefix
-
-var S3ItemFilter = &sS3ItemFilter
-var S3ItemFilter_ObjectKeys = &sS3ItemFilter_ObjectKeys
-var S3ItemFilter_Sizes = &sS3ItemFilter_Sizes
-var S3ItemFilter_CreationTimes = &sS3ItemFilter_CreationTimes
-var S3ItemFilter_VersionIds = &sS3ItemFilter_VersionIds
-var S3ItemFilter_ETags = &sS3ItemFilter_ETags
-
-var _S3ItemFilters = &s_S3ItemFilters
-var _S3ItemFilters_member = &s_S3ItemFilters_member
-
-var S3ResultItem = &sS3ResultItem
-var S3ResultItem_BackupResourceArn = &sS3ResultItem_BackupResourceArn
-var S3ResultItem_SourceResourceArn = &sS3ResultItem_SourceResourceArn
-var S3ResultItem_BackupVaultName = &sS3ResultItem_BackupVaultName
-var S3ResultItem_ObjectKey = &sS3ResultItem_ObjectKey
-var S3ResultItem_ObjectSize = &sS3ResultItem_ObjectSize
-var S3ResultItem_CreationTime = &sS3ResultItem_CreationTime
-var S3ResultItem_ETag = &sS3ResultItem_ETag
-var S3ResultItem_VersionId = &sS3ResultItem_VersionId
-
-var _SearchJobArn = &s_SearchJobArn
-
-var SearchJobBackupsResult = &sSearchJobBackupsResult
-var SearchJobBackupsResult_Status = &sSearchJobBackupsResult_Status
-var SearchJobBackupsResult_StatusMessage = &sSearchJobBackupsResult_StatusMessage
-var SearchJobBackupsResult_ResourceType = &sSearchJobBackupsResult_ResourceType
-var SearchJobBackupsResult_BackupResourceArn = &sSearchJobBackupsResult_BackupResourceArn
-var SearchJobBackupsResult_SourceResourceArn = &sSearchJobBackupsResult_SourceResourceArn
-var SearchJobBackupsResult_IndexCreationTime = &sSearchJobBackupsResult_IndexCreationTime
-var SearchJobBackupsResult_BackupCreationTime = &sSearchJobBackupsResult_BackupCreationTime
-
-var _SearchJobBackupsResults = &s_SearchJobBackupsResults
-var _SearchJobBackupsResults_member = &s_SearchJobBackupsResults_member
-
-var _SearchJobs = &s_SearchJobs
-var _SearchJobs_member = &s_SearchJobs_member
-
-var SearchJobState = &sSearchJobState
-var SearchJobState_RUNNING = &sSearchJobState_RUNNING
-var SearchJobState_COMPLETED = &sSearchJobState_COMPLETED
-var SearchJobState_STOPPING = &sSearchJobState_STOPPING
-var SearchJobState_STOPPED = &sSearchJobState_STOPPED
-var SearchJobState_FAILED = &sSearchJobState_FAILED
-
-var SearchJobSummary = &sSearchJobSummary
-var SearchJobSummary_SearchJobIdentifier = &sSearchJobSummary_SearchJobIdentifier
-var SearchJobSummary_SearchJobArn = &sSearchJobSummary_SearchJobArn
-var SearchJobSummary_Name = &sSearchJobSummary_Name
-var SearchJobSummary_Status = &sSearchJobSummary_Status
-var SearchJobSummary_CreationTime = &sSearchJobSummary_CreationTime
-var SearchJobSummary_CompletionTime = &sSearchJobSummary_CompletionTime
-var SearchJobSummary_SearchScopeSummary = &sSearchJobSummary_SearchScopeSummary
-var SearchJobSummary_StatusMessage = &sSearchJobSummary_StatusMessage
-
-var SearchScope = &sSearchScope
-var SearchScope_BackupResourceTypes = &sSearchScope_BackupResourceTypes
-var SearchScope_BackupResourceCreationTime = &sSearchScope_BackupResourceCreationTime
-var SearchScope_SourceResourceArns = &sSearchScope_SourceResourceArns
-var SearchScope_BackupResourceArns = &sSearchScope_BackupResourceArns
-var SearchScope_BackupResourceTags = &sSearchScope_BackupResourceTags
-
-var SearchScopeSummary = &sSearchScopeSummary
-var SearchScopeSummary_TotalRecoveryPointsToScanCount = &sSearchScopeSummary_TotalRecoveryPointsToScanCount
-var SearchScopeSummary_TotalItemsToScanCount = &sSearchScopeSummary_TotalItemsToScanCount
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var StringCondition = &sStringCondition
-var StringCondition_Value = &sStringCondition_Value
-var StringCondition_Operator = &sStringCondition_Operator
-
-var _StringConditionList = &s_StringConditionList
-var _StringConditionList_member = &s_StringConditionList_member
-
-var StringConditionOperator = &sStringConditionOperator
-var StringConditionOperator_EQUALS_TO = &sStringConditionOperator_EQUALS_TO
-var StringConditionOperator_NOT_EQUALS_TO = &sStringConditionOperator_NOT_EQUALS_TO
-var StringConditionOperator_CONTAINS = &sStringConditionOperator_CONTAINS
-var StringConditionOperator_DOES_NOT_CONTAIN = &sStringConditionOperator_DOES_NOT_CONTAIN
-var StringConditionOperator_BEGINS_WITH = &sStringConditionOperator_BEGINS_WITH
-var StringConditionOperator_ENDS_WITH = &sStringConditionOperator_ENDS_WITH
-var StringConditionOperator_DOES_NOT_BEGIN_WITH = &sStringConditionOperator_DOES_NOT_BEGIN_WITH
-var StringConditionOperator_DOES_NOT_END_WITH = &sStringConditionOperator_DOES_NOT_END_WITH
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var TimeCondition = &sTimeCondition
-var TimeCondition_Value = &sTimeCondition_Value
-var TimeCondition_Operator = &sTimeCondition_Operator
-
-var _TimeConditionList = &s_TimeConditionList
-var _TimeConditionList_member = &s_TimeConditionList_member
-
-var TimeConditionOperator = &sTimeConditionOperator
-var TimeConditionOperator_EQUALS_TO = &sTimeConditionOperator_EQUALS_TO
-var TimeConditionOperator_NOT_EQUALS_TO = &sTimeConditionOperator_NOT_EQUALS_TO
-var TimeConditionOperator_LESS_THAN_EQUAL_TO = &sTimeConditionOperator_LESS_THAN_EQUAL_TO
-var TimeConditionOperator_GREATER_THAN_EQUAL_TO = &sTimeConditionOperator_GREATER_THAN_EQUAL_TO
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var GetSearchJobInput = &sGetSearchJobInput
-var GetSearchJobInput_SearchJobIdentifier = &sGetSearchJobInput_SearchJobIdentifier
-
-var GetSearchJobOutput = &sGetSearchJobOutput
-var GetSearchJobOutput_Name = &sGetSearchJobOutput_Name
-var GetSearchJobOutput_SearchScopeSummary = &sGetSearchJobOutput_SearchScopeSummary
-var GetSearchJobOutput_CurrentSearchProgress = &sGetSearchJobOutput_CurrentSearchProgress
-var GetSearchJobOutput_StatusMessage = &sGetSearchJobOutput_StatusMessage
-var GetSearchJobOutput_EncryptionKeyArn = &sGetSearchJobOutput_EncryptionKeyArn
-var GetSearchJobOutput_CompletionTime = &sGetSearchJobOutput_CompletionTime
-var GetSearchJobOutput_Status = &sGetSearchJobOutput_Status
-var GetSearchJobOutput_SearchScope = &sGetSearchJobOutput_SearchScope
-var GetSearchJobOutput_ItemFilters = &sGetSearchJobOutput_ItemFilters
-var GetSearchJobOutput_CreationTime = &sGetSearchJobOutput_CreationTime
-var GetSearchJobOutput_SearchJobIdentifier = &sGetSearchJobOutput_SearchJobIdentifier
-var GetSearchJobOutput_SearchJobArn = &sGetSearchJobOutput_SearchJobArn
-
-var GetSearchResultExportJobInput = &sGetSearchResultExportJobInput
-var GetSearchResultExportJobInput_ExportJobIdentifier = &sGetSearchResultExportJobInput_ExportJobIdentifier
-
-var GetSearchResultExportJobOutput = &sGetSearchResultExportJobOutput
-var GetSearchResultExportJobOutput_ExportJobIdentifier = &sGetSearchResultExportJobOutput_ExportJobIdentifier
-var GetSearchResultExportJobOutput_ExportJobArn = &sGetSearchResultExportJobOutput_ExportJobArn
-var GetSearchResultExportJobOutput_Status = &sGetSearchResultExportJobOutput_Status
-var GetSearchResultExportJobOutput_CreationTime = &sGetSearchResultExportJobOutput_CreationTime
-var GetSearchResultExportJobOutput_CompletionTime = &sGetSearchResultExportJobOutput_CompletionTime
-var GetSearchResultExportJobOutput_StatusMessage = &sGetSearchResultExportJobOutput_StatusMessage
-var GetSearchResultExportJobOutput_ExportSpecification = &sGetSearchResultExportJobOutput_ExportSpecification
-var GetSearchResultExportJobOutput_SearchJobArn = &sGetSearchResultExportJobOutput_SearchJobArn
-
-var ListSearchJobBackupsInput = &sListSearchJobBackupsInput
-var ListSearchJobBackupsInput_SearchJobIdentifier = &sListSearchJobBackupsInput_SearchJobIdentifier
-var ListSearchJobBackupsInput_NextToken = &sListSearchJobBackupsInput_NextToken
-var ListSearchJobBackupsInput_MaxResults = &sListSearchJobBackupsInput_MaxResults
-
-var ListSearchJobBackupsOutput = &sListSearchJobBackupsOutput
-var ListSearchJobBackupsOutput_Results = &sListSearchJobBackupsOutput_Results
-var ListSearchJobBackupsOutput_NextToken = &sListSearchJobBackupsOutput_NextToken
-
-var ListSearchJobResultsInput = &sListSearchJobResultsInput
-var ListSearchJobResultsInput_SearchJobIdentifier = &sListSearchJobResultsInput_SearchJobIdentifier
-var ListSearchJobResultsInput_NextToken = &sListSearchJobResultsInput_NextToken
-var ListSearchJobResultsInput_MaxResults = &sListSearchJobResultsInput_MaxResults
-
-var ListSearchJobResultsOutput = &sListSearchJobResultsOutput
-var ListSearchJobResultsOutput_Results = &sListSearchJobResultsOutput_Results
-var ListSearchJobResultsOutput_NextToken = &sListSearchJobResultsOutput_NextToken
-
-var ListSearchJobsInput = &sListSearchJobsInput
-var ListSearchJobsInput_ByStatus = &sListSearchJobsInput_ByStatus
-var ListSearchJobsInput_NextToken = &sListSearchJobsInput_NextToken
-var ListSearchJobsInput_MaxResults = &sListSearchJobsInput_MaxResults
-
-var ListSearchJobsOutput = &sListSearchJobsOutput
-var ListSearchJobsOutput_SearchJobs = &sListSearchJobsOutput_SearchJobs
-var ListSearchJobsOutput_NextToken = &sListSearchJobsOutput_NextToken
-
-var ListSearchResultExportJobsInput = &sListSearchResultExportJobsInput
-var ListSearchResultExportJobsInput_Status = &sListSearchResultExportJobsInput_Status
-var ListSearchResultExportJobsInput_SearchJobIdentifier = &sListSearchResultExportJobsInput_SearchJobIdentifier
-var ListSearchResultExportJobsInput_NextToken = &sListSearchResultExportJobsInput_NextToken
-var ListSearchResultExportJobsInput_MaxResults = &sListSearchResultExportJobsInput_MaxResults
-
-var ListSearchResultExportJobsOutput = &sListSearchResultExportJobsOutput
-var ListSearchResultExportJobsOutput_ExportJobs = &sListSearchResultExportJobsOutput_ExportJobs
-var ListSearchResultExportJobsOutput_NextToken = &sListSearchResultExportJobsOutput_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var StartSearchJobInput = &sStartSearchJobInput
-var StartSearchJobInput_Tags = &sStartSearchJobInput_Tags
-var StartSearchJobInput_Name = &sStartSearchJobInput_Name
-var StartSearchJobInput_EncryptionKeyArn = &sStartSearchJobInput_EncryptionKeyArn
-var StartSearchJobInput_ClientToken = &sStartSearchJobInput_ClientToken
-var StartSearchJobInput_SearchScope = &sStartSearchJobInput_SearchScope
-var StartSearchJobInput_ItemFilters = &sStartSearchJobInput_ItemFilters
-
-var StartSearchJobOutput = &sStartSearchJobOutput
-var StartSearchJobOutput_SearchJobArn = &sStartSearchJobOutput_SearchJobArn
-var StartSearchJobOutput_CreationTime = &sStartSearchJobOutput_CreationTime
-var StartSearchJobOutput_SearchJobIdentifier = &sStartSearchJobOutput_SearchJobIdentifier
-
-var StartSearchResultExportJobInput = &sStartSearchResultExportJobInput
-var StartSearchResultExportJobInput_SearchJobIdentifier = &sStartSearchResultExportJobInput_SearchJobIdentifier
-var StartSearchResultExportJobInput_ExportSpecification = &sStartSearchResultExportJobInput_ExportSpecification
-var StartSearchResultExportJobInput_ClientToken = &sStartSearchResultExportJobInput_ClientToken
-var StartSearchResultExportJobInput_Tags = &sStartSearchResultExportJobInput_Tags
-var StartSearchResultExportJobInput_RoleArn = &sStartSearchResultExportJobInput_RoleArn
-
-var StartSearchResultExportJobOutput = &sStartSearchResultExportJobOutput
-var StartSearchResultExportJobOutput_ExportJobArn = &sStartSearchResultExportJobOutput_ExportJobArn
-var StartSearchResultExportJobOutput_ExportJobIdentifier = &sStartSearchResultExportJobOutput_ExportJobIdentifier
-
-var StopSearchJobInput = &sStopSearchJobInput
-var StopSearchJobInput_SearchJobIdentifier = &sStopSearchJobInput_SearchJobIdentifier
-
-var StopSearchJobOutput = &sStopSearchJobOutput
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var CryoBackupSearchService = &smithy.ServiceSchema{Schema: &s_CryoBackupSearchService, Version: "2018-05-10"}
+var seIRK = s(&ieIRK, nil, &t1, kO, &eeIRK)
+var s0Gcm = s(&i0Gcm, nil, &t2, kO, &e0Gcm)
+var sCTxs = s(&iCTxs, nil, &t3, kO, &eCTxs)
+var sAwzv = s(&iAwzv, nil, &t4, kO, &eAwzv)
+var s4LIm = s(&i4LIm, nil, &t5, kO, &e4LIm)
+var sEDj2 = s(&iEDj2, nil, &t6, kO, &eEDj2)
+var sM9Sf = s(&iM9Sf, nil, &t7, kO, &eM9Sf)
+var s6F3r = s(&i6F3r, nil, &t8, kO, &e6F3r)
+var sofdT = s(&iofdT, nil, &t9, kO, &eofdT)
+var se3GZ = s(&ie3GZ, nil, &t10, kO, &ee3GZ)
+var sTF9d = s(&iTF9d, nil, &t11, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t12, kO, &edZFM)
+var s35Do = s(&i35Do, nil, nil, kV, &e35Do)
+var srhKV = s(&irhKV, &mrhKV, &t13, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sXNG7 = s(&iXNG7, &mXNG7, nil, kT, &eXNG7)
+var s5k9u = f("CreatedAfter", &pTimestamp, nil, nil, kt, &e5k9u)
+var sl6Fm = f("CreatedBefore", &pTimestamp, nil, nil, kt, &el6Fm)
+var srXRE = s(&irXRE, &mrXRE, &t14, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var stk2u = s(&itk2u, &mtk2u, nil, kT, &etk2u)
+var snqJe = f("RecoveryPointsScannedCount", &pInteger, nil, nil, ki, &enqJe)
+var sKzgH = f("ItemsScannedCount", &pLong, nil, nil, kl, &eKzgH)
+var sQkfw = f("ItemsMatchedCount", &pLong, nil, nil, kl, &eQkfw)
+var spyPt = s(&ipyPt, &mpyPt, nil, kT, &epyPt)
+var sVu2V = f("FilePaths", &i4VQG, &m4VQG, nil, kL, &eVu2V)
+var sHBSf = f("Sizes", &iVebf, &mVebf, nil, kL, &eHBSf)
+var sq1Sz = f("CreationTimes", &ide6a, &mde6a, nil, kL, &eq1Sz)
+var sLvGg = f("LastModificationTimes", &ide6a, &mde6a, nil, kL, &eLvGg)
+var suKnC = s(&iuKnC, &muKnC, nil, kL, &euKnC)
+var skvW5 = f("member", &ipyPt, &mpyPt, nil, kT, &ekvW5)
+var sB9KF = s(&iB9KF, &mB9KF, nil, kT, &eB9KF)
+var s2fKM = f("BackupResourceArn", &pString, nil, nil, ks, &e2fKM)
+var sozV7 = f("SourceResourceArn", &pString, nil, nil, ks, &eozV7)
+var ssE3N = f("BackupVaultName", &pString, nil, nil, ks, &esE3N)
+var s7ixh = f("FileSystemIdentifier", &pString, nil, nil, ks, &e7ixh)
+var sAwa4 = f("FilePath", &ivDVM, nil, &t15, ks, &eAwa4)
+var sGdCl = f("FileSize", &pLong, nil, nil, kl, &eGdCl)
+var sNkgV = f("CreationTime", &pTimestamp, nil, nil, kt, &eNkgV)
+var s8B0G = f("LastModifiedTime", &pTimestamp, nil, nil, kt, &e8B0G)
+var sTd9M = s(&iTd9M, nil, nil, ks, &eTd9M)
+var sE0hE = s(&iE0hE, nil, nil, ks, &eE0hE)
+var sMH0n = s(&iMH0n, &mMH0n, nil, ke, &eMH0n)
+var scwVi = f("RUNNING", &pUnit, nil, nil, kT, &ecwVi)
+var sPm1Q = f("FAILED", &pUnit, nil, nil, kT, &ePm1Q)
+var shePZ = f("COMPLETED", &pUnit, nil, nil, kT, &ehePZ)
+var sdjA3 = s(&idjA3, &mdjA3, nil, kL, &edjA3)
+var soQdh = f("member", &ix1ax, &mx1ax, nil, kT, &eoQdh)
+var sx1ax = s(&ix1ax, &mx1ax, nil, kT, &ex1ax)
+var sJSUx = f("ExportJobIdentifier", &ilV8Q, nil, nil, ks, &eJSUx)
+var sEBgV = f("ExportJobArn", &iE0hE, nil, nil, ks, &eEBgV)
+var saaeh = f("Status", &iMH0n, &mMH0n, nil, ke, &eaaeh)
+var sMHdq = f("CreationTime", &pTimestamp, nil, nil, kt, &eMHdq)
+var sU8WN = f("CompletionTime", &pTimestamp, nil, nil, kt, &eU8WN)
+var sVIch = f("StatusMessage", &pString, nil, nil, ks, &eVIch)
+var sGlYd = f("SearchJobArn", &iukh8, nil, nil, ks, &eGlYd)
+var soI1t = s(&ioI1t, &moI1t, nil, kU, &eoI1t)
+var sX632 = f("s3ExportSpecification", &iZhUn, &mZhUn, nil, kT, &eX632)
+var svDVM = s(&ivDVM, nil, &t16, ks, &evDVM)
+var slV8Q = s(&ilV8Q, nil, nil, ks, &elV8Q)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sw1MU = s(&iw1MU, &mw1MU, &t17, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t18, ki, &eYgVK)
+var sneXv = s(&ineXv, &mneXv, nil, kT, &eneXv)
+var sOeZu = f("S3ItemFilters", &ifA9J, &mfA9J, nil, kL, &eOeZu)
+var sy6Za = f("EBSItemFilters", &iuKnC, &muKnC, nil, kL, &ey6Za)
+var sX7lm = s(&iX7lm, &mX7lm, nil, kT, &eX7lm)
+var smIYg = f("Value", &pLong, nil, nil, kl, &emIYg)
+var so2vl = f("Operator", &iYIcH, &mYIcH, nil, ke, &eo2vl)
+var sVebf = s(&iVebf, &mVebf, nil, kL, &eVebf)
+var s9d2u = f("member", &iX7lm, &mX7lm, nil, kT, &e9d2u)
+var sYIcH = s(&iYIcH, &mYIcH, nil, ke, &eYIcH)
+var sJqL3 = f("EQUALS_TO", &pUnit, nil, nil, kT, &eJqL3)
+var s3fYR = f("NOT_EQUALS_TO", &pUnit, nil, nil, kT, &e3fYR)
+var s4jUA = f("LESS_THAN_EQUAL_TO", &pUnit, nil, nil, kT, &e4jUA)
+var suERW = f("GREATER_THAN_EQUAL_TO", &pUnit, nil, nil, kT, &euERW)
+var sNSWf = s(&iNSWf, nil, &t16, ks, &eNSWf)
+var sq7Co = s(&iq7Co, nil, nil, ks, &eq7Co)
+var sXdPm = s(&iXdPm, &mXdPm, nil, kL, &eXdPm)
+var s9x4y = f("member", &iq7Co, nil, nil, ks, &e9x4y)
+var s2wrj = s(&i2wrj, &m2wrj, nil, kL, &e2wrj)
+var sl0QT = f("member", &pString, nil, nil, ks, &el0QT)
+var svunP = s(&ivunP, &mvunP, &t19, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sYF5Y = f("S3", &pUnit, nil, nil, kT, &eYF5Y)
+var sk90Y = f("EBS", &pUnit, nil, nil, kT, &ek90Y)
+var sxM32 = s(&ixM32, &mxM32, nil, kL, &exM32)
+var snu4E = f("member", &i7i0o, &m7i0o, nil, ke, &enu4E)
+var s6wPE = s(&i6wPE, &m6wPE, nil, kU, &e6wPE)
+var sQKCE = f("S3ResultItem", &in90f, &mn90f, nil, kT, &eQKCE)
+var s2StG = f("EBSResultItem", &iB9KF, &mB9KF, nil, kT, &e2StG)
+var sQ0GH = s(&iQ0GH, &mQ0GH, nil, kL, &eQ0GH)
+var s1Ra5 = f("member", &i6wPE, &m6wPE, nil, kU, &e1Ra5)
+var sZhUn = s(&iZhUn, &mZhUn, nil, kT, &eZhUn)
+var sQnup = f("DestinationBucket", &pString, nil, nil, ks, &eQnup)
+var sdKuH = f("DestinationPrefix", &pString, nil, nil, ks, &edKuH)
+var spvC5 = s(&ipvC5, &mpvC5, nil, kT, &epvC5)
+var sFR6k = f("ObjectKeys", &i4VQG, &m4VQG, nil, kL, &eFR6k)
+var s69rS = f("Sizes", &iVebf, &mVebf, nil, kL, &e69rS)
+var smx0E = f("CreationTimes", &ide6a, &mde6a, nil, kL, &emx0E)
+var sM7pQ = f("VersionIds", &i4VQG, &m4VQG, nil, kL, &eM7pQ)
+var s2Bu3 = f("ETags", &i4VQG, &m4VQG, nil, kL, &e2Bu3)
+var sfA9J = s(&ifA9J, &mfA9J, nil, kL, &efA9J)
+var sdBJk = f("member", &ipvC5, &mpvC5, nil, kT, &edBJk)
+var sn90f = s(&in90f, &mn90f, nil, kT, &en90f)
+var sneUO = f("BackupResourceArn", &pString, nil, nil, ks, &eneUO)
+var sdPeu = f("SourceResourceArn", &pString, nil, nil, ks, &edPeu)
+var sOtXW = f("BackupVaultName", &pString, nil, nil, ks, &eOtXW)
+var sLoWS = f("ObjectKey", &iNSWf, nil, &t15, ks, &eLoWS)
+var sZ9ZP = f("ObjectSize", &pLong, nil, nil, kl, &eZ9ZP)
+var sH5Vz = f("CreationTime", &pTimestamp, nil, nil, kt, &eH5Vz)
+var sCMl8 = f("ETag", &pString, nil, nil, ks, &eCMl8)
+var sSCCw = f("VersionId", &pString, nil, nil, ks, &eSCCw)
+var sukh8 = s(&iukh8, nil, nil, ks, &eukh8)
+var sGP7h = s(&iGP7h, &mGP7h, nil, kT, &eGP7h)
+var sfZS1 = f("Status", &igKIc, &mgKIc, nil, ke, &efZS1)
+var scVrm = f("StatusMessage", &pString, nil, nil, ks, &ecVrm)
+var svnPn = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &evnPn)
+var sFP7X = f("BackupResourceArn", &pString, nil, nil, ks, &eFP7X)
+var sFfsv = f("SourceResourceArn", &pString, nil, nil, ks, &eFfsv)
+var sP9G0 = f("IndexCreationTime", &pTimestamp, nil, nil, kt, &eP9G0)
+var sZpPS = f("BackupCreationTime", &pTimestamp, nil, nil, kt, &eZpPS)
+var s0Xyw = s(&i0Xyw, &m0Xyw, nil, kL, &e0Xyw)
+var sMGWS = f("member", &iGP7h, &mGP7h, nil, kT, &eMGWS)
+var sKqCl = s(&iKqCl, &mKqCl, nil, kL, &eKqCl)
+var skc8p = f("member", &it1sz, &mt1sz, nil, kT, &ekc8p)
+var sgKIc = s(&igKIc, &mgKIc, nil, ke, &egKIc)
+var sqYRG = f("RUNNING", &pUnit, nil, nil, kT, &eqYRG)
+var stFzT = f("COMPLETED", &pUnit, nil, nil, kT, &etFzT)
+var sslx4 = f("STOPPING", &pUnit, nil, nil, kT, &eslx4)
+var scbWV = f("STOPPED", &pUnit, nil, nil, kT, &ecbWV)
+var sKzEk = f("FAILED", &pUnit, nil, nil, kT, &eKzEk)
+var st1sz = s(&it1sz, &mt1sz, nil, kT, &et1sz)
+var s5xRe = f("SearchJobIdentifier", &ilV8Q, nil, nil, ks, &e5xRe)
+var sVCz1 = f("SearchJobArn", &iukh8, nil, nil, ks, &eVCz1)
+var sQ1gn = f("Name", &pString, nil, nil, ks, &eQ1gn)
+var s9vqi = f("Status", &igKIc, &mgKIc, nil, ke, &e9vqi)
+var sHPPB = f("CreationTime", &pTimestamp, nil, nil, kt, &eHPPB)
+var sIZBZ = f("CompletionTime", &pTimestamp, nil, nil, kt, &eIZBZ)
+var s7OwD = f("SearchScopeSummary", &iWKGs, &mWKGs, nil, kT, &e7OwD)
+var sIGut = f("StatusMessage", &pString, nil, nil, ks, &eIGut)
+var sOiwd = s(&iOiwd, &mOiwd, nil, kT, &eOiwd)
+var stxfI = f("BackupResourceTypes", &ixM32, &mxM32, nil, kL, &etxfI)
+var sY6QB = f("BackupResourceCreationTime", &iXNG7, &mXNG7, nil, kT, &eY6QB)
+var sHTDo = f("SourceResourceArns", &i2wrj, &m2wrj, nil, kL, &eHTDo)
+var sGrfJ = f("BackupResourceArns", &iXdPm, &mXdPm, nil, kL, &eGrfJ)
+var shC4g = f("BackupResourceTags", &i3suJ, &m3suJ, nil, kM, &ehC4g)
+var sWKGs = s(&iWKGs, &mWKGs, nil, kT, &eWKGs)
+var sDHRf = f("TotalRecoveryPointsToScanCount", &pInteger, nil, nil, ki, &eDHRf)
+var s2HoL = f("TotalItemsToScanCount", &pLong, nil, nil, kl, &e2HoL)
+var s0a0b = s(&i0a0b, &m0a0b, &t20, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var saS9w = s(&iaS9w, &maS9w, nil, kT, &eaS9w)
+var sko2q = f("Value", &pString, nil, nil, ks, &eko2q)
+var s332U = f("Operator", &iMJup, &mMJup, nil, ke, &e332U)
+var s4VQG = s(&i4VQG, &m4VQG, nil, kL, &e4VQG)
+var shpK3 = f("member", &iaS9w, &maS9w, nil, kT, &ehpK3)
+var sMJup = s(&iMJup, &mMJup, nil, ke, &eMJup)
+var s9EHF = f("EQUALS_TO", &pUnit, nil, nil, kT, &e9EHF)
+var sfGYg = f("NOT_EQUALS_TO", &pUnit, nil, nil, kT, &efGYg)
+var sqssa = f("CONTAINS", &pUnit, nil, nil, kT, &eqssa)
+var s00jt = f("DOES_NOT_CONTAIN", &pUnit, nil, nil, kT, &e00jt)
+var sMJVO = f("BEGINS_WITH", &pUnit, nil, nil, kT, &eMJVO)
+var sWABF = f("ENDS_WITH", &pUnit, nil, nil, kT, &eWABF)
+var sdrJE = f("DOES_NOT_BEGIN_WITH", &pUnit, nil, nil, kT, &edrJE)
+var sFkFr = f("DOES_NOT_END_WITH", &pUnit, nil, nil, kT, &eFkFr)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &pString, nil, nil, ks, &eliN7)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &pString, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &pString, nil, nil, ks, &eC7qN)
+var sOkKV = s(&iOkKV, &mOkKV, &t21, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t18, ki, &ezMF9)
+var sOiCL = s(&iOiCL, &mOiCL, nil, kT, &eOiCL)
+var sd3Fz = f("Value", &pTimestamp, nil, nil, kt, &ed3Fz)
+var s69YF = f("Operator", &iq1y5, &mq1y5, nil, ke, &e69YF)
+var sde6a = s(&ide6a, &mde6a, nil, kL, &ede6a)
+var sYot9 = f("member", &iOiCL, &mOiCL, nil, kT, &eYot9)
+var sq1y5 = s(&iq1y5, &mq1y5, nil, ke, &eq1y5)
+var spJmu = f("EQUALS_TO", &pUnit, nil, nil, kT, &epJmu)
+var scS99 = f("NOT_EQUALS_TO", &pUnit, nil, nil, kT, &ecS99)
+var swjFU = f("LESS_THAN_EQUAL_TO", &pUnit, nil, nil, kT, &ewjFU)
+var s0EXw = f("GREATER_THAN_EQUAL_TO", &pUnit, nil, nil, kT, &e0EXw)
+var sOfYK = s(&iOfYK, &mOfYK, &t22, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sZP1p = s(&iZP1p, &mZP1p, nil, kT, &eZP1p)
+var swTjV = f("SearchJobIdentifier", &ilV8Q, nil, &t23, ks, &ewTjV)
+var sI5kZ = s(&iI5kZ, &mI5kZ, nil, kT, &eI5kZ)
+var sEoW4 = f("Name", &pString, nil, nil, ks, &eEoW4)
+var sN9hJ = f("SearchScopeSummary", &iWKGs, &mWKGs, nil, kT, &eN9hJ)
+var ssgf4 = f("CurrentSearchProgress", &itk2u, &mtk2u, nil, kT, &esgf4)
+var s86MP = f("StatusMessage", &pString, nil, nil, ks, &e86MP)
+var s0zhS = f("EncryptionKeyArn", &iTd9M, nil, nil, ks, &e0zhS)
+var stOZr = f("CompletionTime", &pTimestamp, nil, nil, kt, &etOZr)
+var s1q8F = f("Status", &igKIc, &mgKIc, nil, ke, &e1q8F)
+var sQ9V4 = f("SearchScope", &iOiwd, &mOiwd, nil, kT, &eQ9V4)
+var sCkxy = f("ItemFilters", &ineXv, &mneXv, nil, kT, &eCkxy)
+var scY0N = f("CreationTime", &pTimestamp, nil, nil, kt, &ecY0N)
+var s6nVp = f("SearchJobIdentifier", &ilV8Q, nil, nil, ks, &e6nVp)
+var sKnhv = f("SearchJobArn", &iukh8, nil, nil, ks, &eKnhv)
+var sxSWR = s(&ixSWR, &mxSWR, nil, kT, &exSWR)
+var sj8ge = f("ExportJobIdentifier", &ilV8Q, nil, &t23, ks, &ej8ge)
+var sMymz = s(&iMymz, &mMymz, nil, kT, &eMymz)
+var st9uy = f("ExportJobIdentifier", &ilV8Q, nil, nil, ks, &et9uy)
+var sqRfg = f("ExportJobArn", &iE0hE, nil, nil, ks, &eqRfg)
+var sgzVK = f("Status", &iMH0n, &mMH0n, nil, ke, &egzVK)
+var sALIA = f("CreationTime", &pTimestamp, nil, nil, kt, &eALIA)
+var slYd5 = f("CompletionTime", &pTimestamp, nil, nil, kt, &elYd5)
+var sH40S = f("StatusMessage", &pString, nil, nil, ks, &eH40S)
+var sCsER = f("ExportSpecification", &ioI1t, &moI1t, nil, kU, &eCsER)
+var sjXyk = f("SearchJobArn", &iukh8, nil, nil, ks, &ejXyk)
+var sFSPQ = s(&iFSPQ, &mFSPQ, nil, kT, &eFSPQ)
+var s6h2K = f("SearchJobIdentifier", &ilV8Q, nil, &t23, ks, &e6h2K)
+var sZKpV = f("NextToken", &pString, nil, &t24, ks, &eZKpV)
+var srn75 = f("MaxResults", &pInteger, nil, &t25, ki, &ern75)
+var sBZFE = s(&iBZFE, &mBZFE, nil, kT, &eBZFE)
+var sjAf6 = f("Results", &i0Xyw, &m0Xyw, nil, kL, &ejAf6)
+var syUwU = f("NextToken", &pString, nil, nil, ks, &eyUwU)
+var sDocS = s(&iDocS, &mDocS, nil, kT, &eDocS)
+var s3raW = f("SearchJobIdentifier", &ilV8Q, nil, &t23, ks, &e3raW)
+var seqEv = f("NextToken", &pString, nil, &t24, ks, &eeqEv)
+var soQ8H = f("MaxResults", &pInteger, nil, &t25, ki, &eoQ8H)
+var smepZ = s(&imepZ, &mmepZ, nil, kT, &emepZ)
+var skIFz = f("Results", &iQ0GH, &mQ0GH, nil, kL, &ekIFz)
+var sKgkt = f("NextToken", &pString, nil, nil, ks, &eKgkt)
+var sRwzr = s(&iRwzr, &mRwzr, nil, kT, &eRwzr)
+var sNuLP = f("ByStatus", &igKIc, &mgKIc, &t26, ke, &eNuLP)
+var sUyrg = f("NextToken", &pString, nil, &t27, ks, &eUyrg)
+var sc4Un = f("MaxResults", &pInteger, nil, &t28, ki, &ec4Un)
+var s54XT = s(&i54XT, &m54XT, nil, kT, &e54XT)
+var suUtx = f("SearchJobs", &iKqCl, &mKqCl, nil, kL, &euUtx)
+var sw74x = f("NextToken", &pString, nil, nil, ks, &ew74x)
+var srYWL = s(&irYWL, &mrYWL, nil, kT, &erYWL)
+var sRhy8 = f("Status", &iMH0n, &mMH0n, &t26, ke, &eRhy8)
+var sxrw0 = f("SearchJobIdentifier", &ilV8Q, nil, &t29, ks, &exrw0)
+var s0j3p = f("NextToken", &pString, nil, &t27, ks, &e0j3p)
+var sFTsl = f("MaxResults", &pInteger, nil, &t28, ki, &eFTsl)
+var s1GRp = s(&i1GRp, &m1GRp, nil, kT, &e1GRp)
+var sUMkp = f("ExportJobs", &idjA3, &mdjA3, nil, kL, &eUMkp)
+var sYCEw = f("NextToken", &pString, nil, nil, ks, &eYCEw)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &pString, nil, &t23, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, nil, kM, &eXaSM)
+var seW9r = s(&ieW9r, &meW9r, nil, kT, &eeW9r)
+var s5Gfe = f("Tags", &i3suJ, &m3suJ, nil, kM, &e5Gfe)
+var sQhwM = f("Name", &pString, nil, nil, ks, &eQhwM)
+var s2dvf = f("EncryptionKeyArn", &iTd9M, nil, nil, ks, &e2dvf)
+var s3By6 = f("ClientToken", &pString, nil, nil, ks, &e3By6)
+var ssgWm = f("SearchScope", &iOiwd, &mOiwd, nil, kT, &esgWm)
+var siFsa = f("ItemFilters", &ineXv, &mneXv, nil, kT, &eiFsa)
+var soGBR = s(&ioGBR, &moGBR, nil, kT, &eoGBR)
+var sCJkR = f("SearchJobArn", &iukh8, nil, nil, ks, &eCJkR)
+var sRPS5 = f("CreationTime", &pTimestamp, nil, nil, kt, &eRPS5)
+var szScQ = f("SearchJobIdentifier", &ilV8Q, nil, nil, ks, &ezScQ)
+var s2fCS = s(&i2fCS, &m2fCS, nil, kT, &e2fCS)
+var sVgP1 = f("SearchJobIdentifier", &ilV8Q, nil, nil, ks, &eVgP1)
+var sYhM0 = f("ExportSpecification", &ioI1t, &moI1t, nil, kU, &eYhM0)
+var sLc9l = f("ClientToken", &pString, nil, nil, ks, &eLc9l)
+var swiEF = f("Tags", &i3suJ, &m3suJ, nil, kM, &ewiEF)
+var sDYRY = f("RoleArn", &iXW48, nil, nil, ks, &eDYRY)
+var sx1l7 = s(&ix1l7, &mx1l7, nil, kT, &ex1l7)
+var sxpq8 = f("ExportJobArn", &iE0hE, nil, nil, ks, &expq8)
+var sAGZs = f("ExportJobIdentifier", &ilV8Q, nil, nil, ks, &eAGZs)
+var soqFG = s(&ioqFG, &moqFG, nil, kT, &eoqFG)
+var sPzDC = f("SearchJobIdentifier", &ilV8Q, nil, &t23, ks, &ePzDC)
+var skHST = s(&ikHST, nil, nil, kT, &ekHST)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &pString, nil, &t23, ks, &eRXzc)
+var seLaW = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &pString, nil, &t23, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iZ7sN, &mZ7sN, &t30, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var GetSearchJob = &seIRK
+
+var GetSearchResultExportJob = &s0Gcm
+
+var ListSearchJobBackups = &sCTxs
+
+var ListSearchJobResults = &sAwzv
+
+var ListSearchJobs = &s4LIm
+
+var ListSearchResultExportJobs = &sEDj2
+
+var ListTagsForResource = &sM9Sf
+
+var StartSearchJob = &s6F3r
+
+var StartSearchResultExportJob = &sofdT
+
+var StopSearchJob = &se3GZ
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _CryoBackupSearchService = &s35Do
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var BackupCreationTimeFilter = &sXNG7
+var BackupCreationTimeFilter_CreatedAfter = &s5k9u
+var BackupCreationTimeFilter_CreatedBefore = &sl6Fm
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var CurrentSearchProgress = &stk2u
+var CurrentSearchProgress_RecoveryPointsScannedCount = &snqJe
+var CurrentSearchProgress_ItemsScannedCount = &sKzgH
+var CurrentSearchProgress_ItemsMatchedCount = &sQkfw
+
+var EBSItemFilter = &spyPt
+var EBSItemFilter_FilePaths = &sVu2V
+var EBSItemFilter_Sizes = &sHBSf
+var EBSItemFilter_CreationTimes = &sq1Sz
+var EBSItemFilter_LastModificationTimes = &sLvGg
+
+var _EBSItemFilters = &suKnC
+var _EBSItemFilters_member = &skvW5
+
+var EBSResultItem = &sB9KF
+var EBSResultItem_BackupResourceArn = &s2fKM
+var EBSResultItem_SourceResourceArn = &sozV7
+var EBSResultItem_BackupVaultName = &ssE3N
+var EBSResultItem_FileSystemIdentifier = &s7ixh
+var EBSResultItem_FilePath = &sAwa4
+var EBSResultItem_FileSize = &sGdCl
+var EBSResultItem_CreationTime = &sNkgV
+var EBSResultItem_LastModifiedTime = &s8B0G
+
+var _EncryptionKeyArn = &sTd9M
+
+var _ExportJobArn = &sE0hE
+
+var ExportJobStatus = &sMH0n
+var ExportJobStatus_RUNNING = &scwVi
+var ExportJobStatus_FAILED = &sPm1Q
+var ExportJobStatus_COMPLETED = &shePZ
+
+var _ExportJobSummaries = &sdjA3
+var _ExportJobSummaries_member = &soQdh
+
+var ExportJobSummary = &sx1ax
+var ExportJobSummary_ExportJobIdentifier = &sJSUx
+var ExportJobSummary_ExportJobArn = &sEBgV
+var ExportJobSummary_Status = &saaeh
+var ExportJobSummary_CreationTime = &sMHdq
+var ExportJobSummary_CompletionTime = &sU8WN
+var ExportJobSummary_StatusMessage = &sVIch
+var ExportJobSummary_SearchJobArn = &sGlYd
+
+var ExportSpecification = &soI1t
+var ExportSpecification_s3ExportSpecification = &sX632
+
+var _FilePath = &svDVM
+
+var _GenericId = &slV8Q
+
+var _IamRoleArn = &sXW48
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var ItemFilters = &sneXv
+var ItemFilters_S3ItemFilters = &sOeZu
+var ItemFilters_EBSItemFilters = &sy6Za
+
+var LongCondition = &sX7lm
+var LongCondition_Value = &smIYg
+var LongCondition_Operator = &so2vl
+
+var _LongConditionList = &sVebf
+var _LongConditionList_member = &s9d2u
+
+var LongConditionOperator = &sYIcH
+var LongConditionOperator_EQUALS_TO = &sJqL3
+var LongConditionOperator_NOT_EQUALS_TO = &s3fYR
+var LongConditionOperator_LESS_THAN_EQUAL_TO = &s4jUA
+var LongConditionOperator_GREATER_THAN_EQUAL_TO = &suERW
+
+var _ObjectKey = &sNSWf
+
+var _RecoveryPoint = &sq7Co
+
+var _RecoveryPointArnList = &sXdPm
+var _RecoveryPointArnList_member = &s9x4y
+
+var _ResourceArnList = &s2wrj
+var _ResourceArnList_member = &sl0QT
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ResourceType = &s7i0o
+var ResourceType_S3 = &sYF5Y
+var ResourceType_EBS = &sk90Y
+
+var _ResourceTypeList = &sxM32
+var _ResourceTypeList_member = &snu4E
+
+var ResultItem = &s6wPE
+var ResultItem_S3ResultItem = &sQKCE
+var ResultItem_EBSResultItem = &s2StG
+
+var _Results = &sQ0GH
+var _Results_member = &s1Ra5
+
+var S3ExportSpecification = &sZhUn
+var S3ExportSpecification_DestinationBucket = &sQnup
+var S3ExportSpecification_DestinationPrefix = &sdKuH
+
+var S3ItemFilter = &spvC5
+var S3ItemFilter_ObjectKeys = &sFR6k
+var S3ItemFilter_Sizes = &s69rS
+var S3ItemFilter_CreationTimes = &smx0E
+var S3ItemFilter_VersionIds = &sM7pQ
+var S3ItemFilter_ETags = &s2Bu3
+
+var _S3ItemFilters = &sfA9J
+var _S3ItemFilters_member = &sdBJk
+
+var S3ResultItem = &sn90f
+var S3ResultItem_BackupResourceArn = &sneUO
+var S3ResultItem_SourceResourceArn = &sdPeu
+var S3ResultItem_BackupVaultName = &sOtXW
+var S3ResultItem_ObjectKey = &sLoWS
+var S3ResultItem_ObjectSize = &sZ9ZP
+var S3ResultItem_CreationTime = &sH5Vz
+var S3ResultItem_ETag = &sCMl8
+var S3ResultItem_VersionId = &sSCCw
+
+var _SearchJobArn = &sukh8
+
+var SearchJobBackupsResult = &sGP7h
+var SearchJobBackupsResult_Status = &sfZS1
+var SearchJobBackupsResult_StatusMessage = &scVrm
+var SearchJobBackupsResult_ResourceType = &svnPn
+var SearchJobBackupsResult_BackupResourceArn = &sFP7X
+var SearchJobBackupsResult_SourceResourceArn = &sFfsv
+var SearchJobBackupsResult_IndexCreationTime = &sP9G0
+var SearchJobBackupsResult_BackupCreationTime = &sZpPS
+
+var _SearchJobBackupsResults = &s0Xyw
+var _SearchJobBackupsResults_member = &sMGWS
+
+var _SearchJobs = &sKqCl
+var _SearchJobs_member = &skc8p
+
+var SearchJobState = &sgKIc
+var SearchJobState_RUNNING = &sqYRG
+var SearchJobState_COMPLETED = &stFzT
+var SearchJobState_STOPPING = &sslx4
+var SearchJobState_STOPPED = &scbWV
+var SearchJobState_FAILED = &sKzEk
+
+var SearchJobSummary = &st1sz
+var SearchJobSummary_SearchJobIdentifier = &s5xRe
+var SearchJobSummary_SearchJobArn = &sVCz1
+var SearchJobSummary_Name = &sQ1gn
+var SearchJobSummary_Status = &s9vqi
+var SearchJobSummary_CreationTime = &sHPPB
+var SearchJobSummary_CompletionTime = &sIZBZ
+var SearchJobSummary_SearchScopeSummary = &s7OwD
+var SearchJobSummary_StatusMessage = &sIGut
+
+var SearchScope = &sOiwd
+var SearchScope_BackupResourceTypes = &stxfI
+var SearchScope_BackupResourceCreationTime = &sY6QB
+var SearchScope_SourceResourceArns = &sHTDo
+var SearchScope_BackupResourceArns = &sGrfJ
+var SearchScope_BackupResourceTags = &shC4g
+
+var SearchScopeSummary = &sWKGs
+var SearchScopeSummary_TotalRecoveryPointsToScanCount = &sDHRf
+var SearchScopeSummary_TotalItemsToScanCount = &s2HoL
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var StringCondition = &saS9w
+var StringCondition_Value = &sko2q
+var StringCondition_Operator = &s332U
+
+var _StringConditionList = &s4VQG
+var _StringConditionList_member = &shpK3
+
+var StringConditionOperator = &sMJup
+var StringConditionOperator_EQUALS_TO = &s9EHF
+var StringConditionOperator_NOT_EQUALS_TO = &sfGYg
+var StringConditionOperator_CONTAINS = &sqssa
+var StringConditionOperator_DOES_NOT_CONTAIN = &s00jt
+var StringConditionOperator_BEGINS_WITH = &sMJVO
+var StringConditionOperator_ENDS_WITH = &sWABF
+var StringConditionOperator_DOES_NOT_BEGIN_WITH = &sdrJE
+var StringConditionOperator_DOES_NOT_END_WITH = &sFkFr
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var TimeCondition = &sOiCL
+var TimeCondition_Value = &sd3Fz
+var TimeCondition_Operator = &s69YF
+
+var _TimeConditionList = &sde6a
+var _TimeConditionList_member = &sYot9
+
+var TimeConditionOperator = &sq1y5
+var TimeConditionOperator_EQUALS_TO = &spJmu
+var TimeConditionOperator_NOT_EQUALS_TO = &scS99
+var TimeConditionOperator_LESS_THAN_EQUAL_TO = &swjFU
+var TimeConditionOperator_GREATER_THAN_EQUAL_TO = &s0EXw
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var GetSearchJobInput = &sZP1p
+var GetSearchJobInput_SearchJobIdentifier = &swTjV
+
+var GetSearchJobOutput = &sI5kZ
+var GetSearchJobOutput_Name = &sEoW4
+var GetSearchJobOutput_SearchScopeSummary = &sN9hJ
+var GetSearchJobOutput_CurrentSearchProgress = &ssgf4
+var GetSearchJobOutput_StatusMessage = &s86MP
+var GetSearchJobOutput_EncryptionKeyArn = &s0zhS
+var GetSearchJobOutput_CompletionTime = &stOZr
+var GetSearchJobOutput_Status = &s1q8F
+var GetSearchJobOutput_SearchScope = &sQ9V4
+var GetSearchJobOutput_ItemFilters = &sCkxy
+var GetSearchJobOutput_CreationTime = &scY0N
+var GetSearchJobOutput_SearchJobIdentifier = &s6nVp
+var GetSearchJobOutput_SearchJobArn = &sKnhv
+
+var GetSearchResultExportJobInput = &sxSWR
+var GetSearchResultExportJobInput_ExportJobIdentifier = &sj8ge
+
+var GetSearchResultExportJobOutput = &sMymz
+var GetSearchResultExportJobOutput_ExportJobIdentifier = &st9uy
+var GetSearchResultExportJobOutput_ExportJobArn = &sqRfg
+var GetSearchResultExportJobOutput_Status = &sgzVK
+var GetSearchResultExportJobOutput_CreationTime = &sALIA
+var GetSearchResultExportJobOutput_CompletionTime = &slYd5
+var GetSearchResultExportJobOutput_StatusMessage = &sH40S
+var GetSearchResultExportJobOutput_ExportSpecification = &sCsER
+var GetSearchResultExportJobOutput_SearchJobArn = &sjXyk
+
+var ListSearchJobBackupsInput = &sFSPQ
+var ListSearchJobBackupsInput_SearchJobIdentifier = &s6h2K
+var ListSearchJobBackupsInput_NextToken = &sZKpV
+var ListSearchJobBackupsInput_MaxResults = &srn75
+
+var ListSearchJobBackupsOutput = &sBZFE
+var ListSearchJobBackupsOutput_Results = &sjAf6
+var ListSearchJobBackupsOutput_NextToken = &syUwU
+
+var ListSearchJobResultsInput = &sDocS
+var ListSearchJobResultsInput_SearchJobIdentifier = &s3raW
+var ListSearchJobResultsInput_NextToken = &seqEv
+var ListSearchJobResultsInput_MaxResults = &soQ8H
+
+var ListSearchJobResultsOutput = &smepZ
+var ListSearchJobResultsOutput_Results = &skIFz
+var ListSearchJobResultsOutput_NextToken = &sKgkt
+
+var ListSearchJobsInput = &sRwzr
+var ListSearchJobsInput_ByStatus = &sNuLP
+var ListSearchJobsInput_NextToken = &sUyrg
+var ListSearchJobsInput_MaxResults = &sc4Un
+
+var ListSearchJobsOutput = &s54XT
+var ListSearchJobsOutput_SearchJobs = &suUtx
+var ListSearchJobsOutput_NextToken = &sw74x
+
+var ListSearchResultExportJobsInput = &srYWL
+var ListSearchResultExportJobsInput_Status = &sRhy8
+var ListSearchResultExportJobsInput_SearchJobIdentifier = &sxrw0
+var ListSearchResultExportJobsInput_NextToken = &s0j3p
+var ListSearchResultExportJobsInput_MaxResults = &sFTsl
+
+var ListSearchResultExportJobsOutput = &s1GRp
+var ListSearchResultExportJobsOutput_ExportJobs = &sUMkp
+var ListSearchResultExportJobsOutput_NextToken = &sYCEw
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var StartSearchJobInput = &seW9r
+var StartSearchJobInput_Tags = &s5Gfe
+var StartSearchJobInput_Name = &sQhwM
+var StartSearchJobInput_EncryptionKeyArn = &s2dvf
+var StartSearchJobInput_ClientToken = &s3By6
+var StartSearchJobInput_SearchScope = &ssgWm
+var StartSearchJobInput_ItemFilters = &siFsa
+
+var StartSearchJobOutput = &soGBR
+var StartSearchJobOutput_SearchJobArn = &sCJkR
+var StartSearchJobOutput_CreationTime = &sRPS5
+var StartSearchJobOutput_SearchJobIdentifier = &szScQ
+
+var StartSearchResultExportJobInput = &s2fCS
+var StartSearchResultExportJobInput_SearchJobIdentifier = &sVgP1
+var StartSearchResultExportJobInput_ExportSpecification = &sYhM0
+var StartSearchResultExportJobInput_ClientToken = &sLc9l
+var StartSearchResultExportJobInput_Tags = &swiEF
+var StartSearchResultExportJobInput_RoleArn = &sDYRY
+
+var StartSearchResultExportJobOutput = &sx1l7
+var StartSearchResultExportJobOutput_ExportJobArn = &sxpq8
+var StartSearchResultExportJobOutput_ExportJobIdentifier = &sAGZs
+
+var StopSearchJobInput = &soqFG
+var StopSearchJobInput_SearchJobIdentifier = &sPzDC
+
+var StopSearchJobOutput = &skHST
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var CryoBackupSearchService = &smithy.ServiceSchema{Schema: &s35Do, Version: "2018-05-10"}

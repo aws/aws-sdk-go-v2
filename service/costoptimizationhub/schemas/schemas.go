@@ -7,2221 +7,1806 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetPreferences                                                              smithy.SchemaExtensions
-	eGetRecommendation                                                           smithy.SchemaExtensions
-	eListEfficiencyMetrics                                                       smithy.SchemaExtensions
-	eListEnrollmentStatuses                                                      smithy.SchemaExtensions
-	eListRecommendations                                                         smithy.SchemaExtensions
-	eListRecommendationSummaries                                                 smithy.SchemaExtensions
-	eUpdateEnrollmentStatus                                                      smithy.SchemaExtensions
-	eUpdatePreferences                                                           smithy.SchemaExtensions
-	e_CostOptimizationHubService                                                 smithy.SchemaExtensions
-	eAccessDeniedException                                                       smithy.SchemaExtensions
-	eAccessDeniedException_message                                               smithy.SchemaExtensions
-	eAccountEnrollmentStatus                                                     smithy.SchemaExtensions
-	eAccountEnrollmentStatus_accountId                                           smithy.SchemaExtensions
-	eAccountEnrollmentStatus_status                                              smithy.SchemaExtensions
-	eAccountEnrollmentStatus_lastUpdatedTimestamp                                smithy.SchemaExtensions
-	eAccountEnrollmentStatus_createdTimestamp                                    smithy.SchemaExtensions
-	e_AccountEnrollmentStatuses                                                  smithy.SchemaExtensions
-	e_AccountEnrollmentStatuses_member                                           smithy.SchemaExtensions
-	e_AccountId                                                                  smithy.SchemaExtensions
-	e_AccountIdList                                                              smithy.SchemaExtensions
-	e_AccountIdList_member                                                       smithy.SchemaExtensions
-	eActionType                                                                  smithy.SchemaExtensions
-	eActionType_RIGHTSIZE                                                        smithy.SchemaExtensions
-	eActionType_STOP                                                             smithy.SchemaExtensions
-	eActionType_UPGRADE                                                          smithy.SchemaExtensions
-	eActionType_PURCHASE_SAVINGS_PLANS                                           smithy.SchemaExtensions
-	eActionType_PURCHASE_RESERVED_INSTANCES                                      smithy.SchemaExtensions
-	eActionType_MIGRATE_TO_GRAVITON                                              smithy.SchemaExtensions
-	eActionType_DELETE                                                           smithy.SchemaExtensions
-	eActionType_SCALE_IN                                                         smithy.SchemaExtensions
-	e_ActionTypeList                                                             smithy.SchemaExtensions
-	e_ActionTypeList_member                                                      smithy.SchemaExtensions
-	eAllocationStrategy                                                          smithy.SchemaExtensions
-	eAllocationStrategy_PRIORITIZED                                              smithy.SchemaExtensions
-	eAllocationStrategy_LOWEST_PRICE                                             smithy.SchemaExtensions
-	eAuroraDbClusterStorage                                                      smithy.SchemaExtensions
-	eAuroraDbClusterStorage_configuration                                        smithy.SchemaExtensions
-	eAuroraDbClusterStorage_costCalculation                                      smithy.SchemaExtensions
-	eAuroraDbClusterStorageConfiguration                                         smithy.SchemaExtensions
-	eAuroraDbClusterStorageConfiguration_storageType                             smithy.SchemaExtensions
-	eBlockStoragePerformanceConfiguration                                        smithy.SchemaExtensions
-	eBlockStoragePerformanceConfiguration_iops                                   smithy.SchemaExtensions
-	eBlockStoragePerformanceConfiguration_throughput                             smithy.SchemaExtensions
-	eComputeConfiguration                                                        smithy.SchemaExtensions
-	eComputeConfiguration_vCpu                                                   smithy.SchemaExtensions
-	eComputeConfiguration_memorySizeInMB                                         smithy.SchemaExtensions
-	eComputeConfiguration_architecture                                           smithy.SchemaExtensions
-	eComputeConfiguration_platform                                               smithy.SchemaExtensions
-	eComputeSavingsPlans                                                         smithy.SchemaExtensions
-	eComputeSavingsPlans_configuration                                           smithy.SchemaExtensions
-	eComputeSavingsPlans_costCalculation                                         smithy.SchemaExtensions
-	eComputeSavingsPlansConfiguration                                            smithy.SchemaExtensions
-	eComputeSavingsPlansConfiguration_accountScope                               smithy.SchemaExtensions
-	eComputeSavingsPlansConfiguration_term                                       smithy.SchemaExtensions
-	eComputeSavingsPlansConfiguration_paymentOption                              smithy.SchemaExtensions
-	eComputeSavingsPlansConfiguration_hourlyCommitment                           smithy.SchemaExtensions
-	e_Datetime                                                                   smithy.SchemaExtensions
-	eDbInstanceConfiguration                                                     smithy.SchemaExtensions
-	eDbInstanceConfiguration_dbInstanceClass                                     smithy.SchemaExtensions
-	eDocumentDbCluster                                                           smithy.SchemaExtensions
-	eDocumentDbCluster_costCalculation                                           smithy.SchemaExtensions
-	eDynamoDbReservedCapacity                                                    smithy.SchemaExtensions
-	eDynamoDbReservedCapacity_configuration                                      smithy.SchemaExtensions
-	eDynamoDbReservedCapacity_costCalculation                                    smithy.SchemaExtensions
-	eDynamoDbReservedCapacityConfiguration                                       smithy.SchemaExtensions
-	eDynamoDbReservedCapacityConfiguration_accountScope                          smithy.SchemaExtensions
-	eDynamoDbReservedCapacityConfiguration_service                               smithy.SchemaExtensions
-	eDynamoDbReservedCapacityConfiguration_term                                  smithy.SchemaExtensions
-	eDynamoDbReservedCapacityConfiguration_paymentOption                         smithy.SchemaExtensions
-	eDynamoDbReservedCapacityConfiguration_reservedInstancesRegion               smithy.SchemaExtensions
-	eDynamoDbReservedCapacityConfiguration_upfrontCost                           smithy.SchemaExtensions
-	eDynamoDbReservedCapacityConfiguration_monthlyRecurringCost                  smithy.SchemaExtensions
-	eDynamoDbReservedCapacityConfiguration_numberOfCapacityUnitsToPurchase       smithy.SchemaExtensions
-	eDynamoDbReservedCapacityConfiguration_capacityUnits                         smithy.SchemaExtensions
-	eDynamoDbTable                                                               smithy.SchemaExtensions
-	eDynamoDbTable_costCalculation                                               smithy.SchemaExtensions
-	eEbsVolume                                                                   smithy.SchemaExtensions
-	eEbsVolume_configuration                                                     smithy.SchemaExtensions
-	eEbsVolume_costCalculation                                                   smithy.SchemaExtensions
-	eEbsVolumeConfiguration                                                      smithy.SchemaExtensions
-	eEbsVolumeConfiguration_storage                                              smithy.SchemaExtensions
-	eEbsVolumeConfiguration_performance                                          smithy.SchemaExtensions
-	eEbsVolumeConfiguration_attachmentState                                      smithy.SchemaExtensions
-	eEc2AutoScalingGroup                                                         smithy.SchemaExtensions
-	eEc2AutoScalingGroup_configuration                                           smithy.SchemaExtensions
-	eEc2AutoScalingGroup_costCalculation                                         smithy.SchemaExtensions
-	eEc2AutoScalingGroupConfiguration                                            smithy.SchemaExtensions
-	eEc2AutoScalingGroupConfiguration_instance                                   smithy.SchemaExtensions
-	eEc2AutoScalingGroupConfiguration_mixedInstances                             smithy.SchemaExtensions
-	eEc2AutoScalingGroupConfiguration_type                                       smithy.SchemaExtensions
-	eEc2AutoScalingGroupConfiguration_allocationStrategy                         smithy.SchemaExtensions
-	eEc2AutoScalingGroupType                                                     smithy.SchemaExtensions
-	eEc2AutoScalingGroupType_SINGLE_INSTANCE_TYPE                                smithy.SchemaExtensions
-	eEc2AutoScalingGroupType_MIXED_INSTANCE_TYPES                                smithy.SchemaExtensions
-	eEc2Instance                                                                 smithy.SchemaExtensions
-	eEc2Instance_configuration                                                   smithy.SchemaExtensions
-	eEc2Instance_costCalculation                                                 smithy.SchemaExtensions
-	eEc2InstanceConfiguration                                                    smithy.SchemaExtensions
-	eEc2InstanceConfiguration_instance                                           smithy.SchemaExtensions
-	eEc2InstanceSavingsPlans                                                     smithy.SchemaExtensions
-	eEc2InstanceSavingsPlans_configuration                                       smithy.SchemaExtensions
-	eEc2InstanceSavingsPlans_costCalculation                                     smithy.SchemaExtensions
-	eEc2InstanceSavingsPlansConfiguration                                        smithy.SchemaExtensions
-	eEc2InstanceSavingsPlansConfiguration_accountScope                           smithy.SchemaExtensions
-	eEc2InstanceSavingsPlansConfiguration_term                                   smithy.SchemaExtensions
-	eEc2InstanceSavingsPlansConfiguration_paymentOption                          smithy.SchemaExtensions
-	eEc2InstanceSavingsPlansConfiguration_hourlyCommitment                       smithy.SchemaExtensions
-	eEc2InstanceSavingsPlansConfiguration_instanceFamily                         smithy.SchemaExtensions
-	eEc2InstanceSavingsPlansConfiguration_savingsPlansRegion                     smithy.SchemaExtensions
-	eEc2ReservedInstances                                                        smithy.SchemaExtensions
-	eEc2ReservedInstances_configuration                                          smithy.SchemaExtensions
-	eEc2ReservedInstances_costCalculation                                        smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration                                           smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_accountScope                              smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_service                                   smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_term                                      smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_paymentOption                             smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_reservedInstancesRegion                   smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_upfrontCost                               smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_monthlyRecurringCost                      smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_normalizedUnitsToPurchase                 smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_numberOfInstancesToPurchase               smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_offeringClass                             smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_instanceFamily                            smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_instanceType                              smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_currentGeneration                         smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_platform                                  smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_tenancy                                   smithy.SchemaExtensions
-	eEc2ReservedInstancesConfiguration_sizeFlexEligible                          smithy.SchemaExtensions
-	eEcsService                                                                  smithy.SchemaExtensions
-	eEcsService_configuration                                                    smithy.SchemaExtensions
-	eEcsService_costCalculation                                                  smithy.SchemaExtensions
-	eEcsServiceConfiguration                                                     smithy.SchemaExtensions
-	eEcsServiceConfiguration_compute                                             smithy.SchemaExtensions
-	eEfficiencyMetricsByGroup                                                    smithy.SchemaExtensions
-	eEfficiencyMetricsByGroup_metricsByTime                                      smithy.SchemaExtensions
-	eEfficiencyMetricsByGroup_group                                              smithy.SchemaExtensions
-	eEfficiencyMetricsByGroup_message                                            smithy.SchemaExtensions
-	e_EfficiencyMetricsByGroupList                                               smithy.SchemaExtensions
-	e_EfficiencyMetricsByGroupList_member                                        smithy.SchemaExtensions
-	eElastiCacheCluster                                                          smithy.SchemaExtensions
-	eElastiCacheCluster_costCalculation                                          smithy.SchemaExtensions
-	eElastiCacheReservedInstances                                                smithy.SchemaExtensions
-	eElastiCacheReservedInstances_configuration                                  smithy.SchemaExtensions
-	eElastiCacheReservedInstances_costCalculation                                smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration                                   smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_accountScope                      smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_service                           smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_term                              smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_paymentOption                     smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_reservedInstancesRegion           smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_upfrontCost                       smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_monthlyRecurringCost              smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_normalizedUnitsToPurchase         smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_numberOfInstancesToPurchase       smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_instanceFamily                    smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_instanceType                      smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_currentGeneration                 smithy.SchemaExtensions
-	eElastiCacheReservedInstancesConfiguration_sizeFlexEligible                  smithy.SchemaExtensions
-	eEnrollmentStatus                                                            smithy.SchemaExtensions
-	eEnrollmentStatus_ACTIVE                                                     smithy.SchemaExtensions
-	eEnrollmentStatus_INACTIVE                                                   smithy.SchemaExtensions
-	eEstimatedDiscounts                                                          smithy.SchemaExtensions
-	eEstimatedDiscounts_savingsPlansDiscount                                     smithy.SchemaExtensions
-	eEstimatedDiscounts_reservedInstancesDiscount                                smithy.SchemaExtensions
-	eEstimatedDiscounts_otherDiscount                                            smithy.SchemaExtensions
-	eFilter                                                                      smithy.SchemaExtensions
-	eFilter_restartNeeded                                                        smithy.SchemaExtensions
-	eFilter_rollbackPossible                                                     smithy.SchemaExtensions
-	eFilter_implementationEfforts                                                smithy.SchemaExtensions
-	eFilter_accountIds                                                           smithy.SchemaExtensions
-	eFilter_regions                                                              smithy.SchemaExtensions
-	eFilter_resourceTypes                                                        smithy.SchemaExtensions
-	eFilter_actionTypes                                                          smithy.SchemaExtensions
-	eFilter_tags                                                                 smithy.SchemaExtensions
-	eFilter_resourceIds                                                          smithy.SchemaExtensions
-	eFilter_resourceArns                                                         smithy.SchemaExtensions
-	eFilter_recommendationIds                                                    smithy.SchemaExtensions
-	eGranularityType                                                             smithy.SchemaExtensions
-	eGranularityType_DAILY                                                       smithy.SchemaExtensions
-	eGranularityType_MONTHLY                                                     smithy.SchemaExtensions
-	eImplementationEffort                                                        smithy.SchemaExtensions
-	eImplementationEffort_VERY_LOW                                               smithy.SchemaExtensions
-	eImplementationEffort_LOW                                                    smithy.SchemaExtensions
-	eImplementationEffort_MEDIUM                                                 smithy.SchemaExtensions
-	eImplementationEffort_HIGH                                                   smithy.SchemaExtensions
-	eImplementationEffort_VERY_HIGH                                              smithy.SchemaExtensions
-	e_ImplementationEffortList                                                   smithy.SchemaExtensions
-	e_ImplementationEffortList_member                                            smithy.SchemaExtensions
-	eInstanceConfiguration                                                       smithy.SchemaExtensions
-	eInstanceConfiguration_type                                                  smithy.SchemaExtensions
-	eInternalServerException                                                     smithy.SchemaExtensions
-	eInternalServerException_message                                             smithy.SchemaExtensions
-	eLambdaFunction                                                              smithy.SchemaExtensions
-	eLambdaFunction_configuration                                                smithy.SchemaExtensions
-	eLambdaFunction_costCalculation                                              smithy.SchemaExtensions
-	eLambdaFunctionConfiguration                                                 smithy.SchemaExtensions
-	eLambdaFunctionConfiguration_compute                                         smithy.SchemaExtensions
-	e_MaxResults                                                                 smithy.SchemaExtensions
-	eMemberAccountDiscountVisibility                                             smithy.SchemaExtensions
-	eMemberAccountDiscountVisibility_ALL                                         smithy.SchemaExtensions
-	eMemberAccountDiscountVisibility_NONE                                        smithy.SchemaExtensions
-	eMemoryDbCluster                                                             smithy.SchemaExtensions
-	eMemoryDbCluster_costCalculation                                             smithy.SchemaExtensions
-	eMemoryDbReservedInstances                                                   smithy.SchemaExtensions
-	eMemoryDbReservedInstances_configuration                                     smithy.SchemaExtensions
-	eMemoryDbReservedInstances_costCalculation                                   smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration                                      smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_accountScope                         smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_service                              smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_term                                 smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_paymentOption                        smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_reservedInstancesRegion              smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_upfrontCost                          smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_monthlyRecurringCost                 smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_normalizedUnitsToPurchase            smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_numberOfInstancesToPurchase          smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_instanceType                         smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_instanceFamily                       smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_sizeFlexEligible                     smithy.SchemaExtensions
-	eMemoryDbReservedInstancesConfiguration_currentGeneration                    smithy.SchemaExtensions
-	eMetricsByTime                                                               smithy.SchemaExtensions
-	eMetricsByTime_score                                                         smithy.SchemaExtensions
-	eMetricsByTime_savings                                                       smithy.SchemaExtensions
-	eMetricsByTime_spend                                                         smithy.SchemaExtensions
-	eMetricsByTime_timestamp                                                     smithy.SchemaExtensions
-	e_MetricsByTimeList                                                          smithy.SchemaExtensions
-	e_MetricsByTimeList_member                                                   smithy.SchemaExtensions
-	eMixedInstanceConfiguration                                                  smithy.SchemaExtensions
-	eMixedInstanceConfiguration_type                                             smithy.SchemaExtensions
-	e_MixedInstanceConfigurationList                                             smithy.SchemaExtensions
-	e_MixedInstanceConfigurationList_member                                      smithy.SchemaExtensions
-	eNatGateway                                                                  smithy.SchemaExtensions
-	eNatGateway_configuration                                                    smithy.SchemaExtensions
-	eNatGateway_costCalculation                                                  smithy.SchemaExtensions
-	eNatGatewayConfiguration                                                     smithy.SchemaExtensions
-	eNatGatewayConfiguration_activeConnectionCount                               smithy.SchemaExtensions
-	eNatGatewayConfiguration_packetsInFromSource                                 smithy.SchemaExtensions
-	eNatGatewayConfiguration_packetsInFromDestination                            smithy.SchemaExtensions
-	eOpenSearchReservedInstances                                                 smithy.SchemaExtensions
-	eOpenSearchReservedInstances_configuration                                   smithy.SchemaExtensions
-	eOpenSearchReservedInstances_costCalculation                                 smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration                                    smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration_accountScope                       smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration_service                            smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration_term                               smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration_paymentOption                      smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration_reservedInstancesRegion            smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration_upfrontCost                        smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration_monthlyRecurringCost               smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration_normalizedUnitsToPurchase          smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration_numberOfInstancesToPurchase        smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration_instanceType                       smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration_currentGeneration                  smithy.SchemaExtensions
-	eOpenSearchReservedInstancesConfiguration_sizeFlexEligible                   smithy.SchemaExtensions
-	eOrder                                                                       smithy.SchemaExtensions
-	eOrder_ASC                                                                   smithy.SchemaExtensions
-	eOrder_DESC                                                                  smithy.SchemaExtensions
-	eOrderBy                                                                     smithy.SchemaExtensions
-	eOrderBy_dimension                                                           smithy.SchemaExtensions
-	eOrderBy_order                                                               smithy.SchemaExtensions
-	ePaymentOption                                                               smithy.SchemaExtensions
-	ePaymentOption_ALL_UPFRONT                                                   smithy.SchemaExtensions
-	ePaymentOption_PARTIAL_UPFRONT                                               smithy.SchemaExtensions
-	ePaymentOption_NO_UPFRONT                                                    smithy.SchemaExtensions
-	ePreferredCommitment                                                         smithy.SchemaExtensions
-	ePreferredCommitment_term                                                    smithy.SchemaExtensions
-	ePreferredCommitment_paymentOption                                           smithy.SchemaExtensions
-	eRdsDbInstance                                                               smithy.SchemaExtensions
-	eRdsDbInstance_configuration                                                 smithy.SchemaExtensions
-	eRdsDbInstance_costCalculation                                               smithy.SchemaExtensions
-	eRdsDbInstanceConfiguration                                                  smithy.SchemaExtensions
-	eRdsDbInstanceConfiguration_instance                                         smithy.SchemaExtensions
-	eRdsDbInstanceStorage                                                        smithy.SchemaExtensions
-	eRdsDbInstanceStorage_configuration                                          smithy.SchemaExtensions
-	eRdsDbInstanceStorage_costCalculation                                        smithy.SchemaExtensions
-	eRdsDbInstanceStorageConfiguration                                           smithy.SchemaExtensions
-	eRdsDbInstanceStorageConfiguration_storageType                               smithy.SchemaExtensions
-	eRdsDbInstanceStorageConfiguration_allocatedStorageInGb                      smithy.SchemaExtensions
-	eRdsDbInstanceStorageConfiguration_iops                                      smithy.SchemaExtensions
-	eRdsDbInstanceStorageConfiguration_storageThroughput                         smithy.SchemaExtensions
-	eRdsReservedInstances                                                        smithy.SchemaExtensions
-	eRdsReservedInstances_configuration                                          smithy.SchemaExtensions
-	eRdsReservedInstances_costCalculation                                        smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration                                           smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_accountScope                              smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_service                                   smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_term                                      smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_paymentOption                             smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_reservedInstancesRegion                   smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_upfrontCost                               smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_monthlyRecurringCost                      smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_normalizedUnitsToPurchase                 smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_numberOfInstancesToPurchase               smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_instanceFamily                            smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_instanceType                              smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_sizeFlexEligible                          smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_currentGeneration                         smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_licenseModel                              smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_databaseEdition                           smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_databaseEngine                            smithy.SchemaExtensions
-	eRdsReservedInstancesConfiguration_deploymentOption                          smithy.SchemaExtensions
-	eRecommendation                                                              smithy.SchemaExtensions
-	eRecommendation_recommendationId                                             smithy.SchemaExtensions
-	eRecommendation_accountId                                                    smithy.SchemaExtensions
-	eRecommendation_region                                                       smithy.SchemaExtensions
-	eRecommendation_resourceId                                                   smithy.SchemaExtensions
-	eRecommendation_resourceArn                                                  smithy.SchemaExtensions
-	eRecommendation_currentResourceType                                          smithy.SchemaExtensions
-	eRecommendation_recommendedResourceType                                      smithy.SchemaExtensions
-	eRecommendation_estimatedMonthlySavings                                      smithy.SchemaExtensions
-	eRecommendation_estimatedSavingsPercentage                                   smithy.SchemaExtensions
-	eRecommendation_estimatedMonthlyCost                                         smithy.SchemaExtensions
-	eRecommendation_currencyCode                                                 smithy.SchemaExtensions
-	eRecommendation_implementationEffort                                         smithy.SchemaExtensions
-	eRecommendation_restartNeeded                                                smithy.SchemaExtensions
-	eRecommendation_actionType                                                   smithy.SchemaExtensions
-	eRecommendation_rollbackPossible                                             smithy.SchemaExtensions
-	eRecommendation_currentResourceSummary                                       smithy.SchemaExtensions
-	eRecommendation_recommendedResourceSummary                                   smithy.SchemaExtensions
-	eRecommendation_lastRefreshTimestamp                                         smithy.SchemaExtensions
-	eRecommendation_recommendationLookbackPeriodInDays                           smithy.SchemaExtensions
-	eRecommendation_source                                                       smithy.SchemaExtensions
-	eRecommendation_tags                                                         smithy.SchemaExtensions
-	e_RecommendationIdList                                                       smithy.SchemaExtensions
-	e_RecommendationIdList_member                                                smithy.SchemaExtensions
-	e_RecommendationList                                                         smithy.SchemaExtensions
-	e_RecommendationList_member                                                  smithy.SchemaExtensions
-	e_RecommendationSummariesList                                                smithy.SchemaExtensions
-	e_RecommendationSummariesList_member                                         smithy.SchemaExtensions
-	eRecommendationSummary                                                       smithy.SchemaExtensions
-	eRecommendationSummary_group                                                 smithy.SchemaExtensions
-	eRecommendationSummary_estimatedMonthlySavings                               smithy.SchemaExtensions
-	eRecommendationSummary_recommendationCount                                   smithy.SchemaExtensions
-	eRedshiftReservedInstances                                                   smithy.SchemaExtensions
-	eRedshiftReservedInstances_configuration                                     smithy.SchemaExtensions
-	eRedshiftReservedInstances_costCalculation                                   smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration                                      smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_accountScope                         smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_service                              smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_term                                 smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_paymentOption                        smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_reservedInstancesRegion              smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_upfrontCost                          smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_monthlyRecurringCost                 smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_normalizedUnitsToPurchase            smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_numberOfInstancesToPurchase          smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_instanceFamily                       smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_instanceType                         smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_sizeFlexEligible                     smithy.SchemaExtensions
-	eRedshiftReservedInstancesConfiguration_currentGeneration                    smithy.SchemaExtensions
-	e_RegionList                                                                 smithy.SchemaExtensions
-	e_RegionList_member                                                          smithy.SchemaExtensions
-	eReservedInstancesCostCalculation                                            smithy.SchemaExtensions
-	eReservedInstancesCostCalculation_pricing                                    smithy.SchemaExtensions
-	eReservedInstancesPricing                                                    smithy.SchemaExtensions
-	eReservedInstancesPricing_estimatedOnDemandCost                              smithy.SchemaExtensions
-	eReservedInstancesPricing_monthlyReservationEligibleCost                     smithy.SchemaExtensions
-	eReservedInstancesPricing_savingsPercentage                                  smithy.SchemaExtensions
-	eReservedInstancesPricing_estimatedMonthlyAmortizedReservationCost           smithy.SchemaExtensions
-	e_ResourceArnList                                                            smithy.SchemaExtensions
-	e_ResourceArnList_member                                                     smithy.SchemaExtensions
-	eResourceCostCalculation                                                     smithy.SchemaExtensions
-	eResourceCostCalculation_usages                                              smithy.SchemaExtensions
-	eResourceCostCalculation_pricing                                             smithy.SchemaExtensions
-	eResourceDetails                                                             smithy.SchemaExtensions
-	eResourceDetails_lambdaFunction                                              smithy.SchemaExtensions
-	eResourceDetails_ecsService                                                  smithy.SchemaExtensions
-	eResourceDetails_ec2Instance                                                 smithy.SchemaExtensions
-	eResourceDetails_ebsVolume                                                   smithy.SchemaExtensions
-	eResourceDetails_ec2AutoScalingGroup                                         smithy.SchemaExtensions
-	eResourceDetails_ec2ReservedInstances                                        smithy.SchemaExtensions
-	eResourceDetails_rdsReservedInstances                                        smithy.SchemaExtensions
-	eResourceDetails_elastiCacheReservedInstances                                smithy.SchemaExtensions
-	eResourceDetails_openSearchReservedInstances                                 smithy.SchemaExtensions
-	eResourceDetails_redshiftReservedInstances                                   smithy.SchemaExtensions
-	eResourceDetails_ec2InstanceSavingsPlans                                     smithy.SchemaExtensions
-	eResourceDetails_computeSavingsPlans                                         smithy.SchemaExtensions
-	eResourceDetails_sageMakerSavingsPlans                                       smithy.SchemaExtensions
-	eResourceDetails_rdsDbInstance                                               smithy.SchemaExtensions
-	eResourceDetails_rdsDbInstanceStorage                                        smithy.SchemaExtensions
-	eResourceDetails_auroraDbClusterStorage                                      smithy.SchemaExtensions
-	eResourceDetails_dynamoDbReservedCapacity                                    smithy.SchemaExtensions
-	eResourceDetails_memoryDbReservedInstances                                   smithy.SchemaExtensions
-	eResourceDetails_natGateway                                                  smithy.SchemaExtensions
-	eResourceDetails_dynamoDbTable                                               smithy.SchemaExtensions
-	eResourceDetails_elastiCacheCluster                                          smithy.SchemaExtensions
-	eResourceDetails_memoryDbCluster                                             smithy.SchemaExtensions
-	eResourceDetails_documentDbCluster                                           smithy.SchemaExtensions
-	eResourceDetails_workSpaces                                                  smithy.SchemaExtensions
-	eResourceDetails_sageMakerEndpoint                                           smithy.SchemaExtensions
-	e_ResourceIdList                                                             smithy.SchemaExtensions
-	e_ResourceIdList_member                                                      smithy.SchemaExtensions
-	eResourceNotFoundException                                                   smithy.SchemaExtensions
-	eResourceNotFoundException_message                                           smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                        smithy.SchemaExtensions
-	eResourcePricing                                                             smithy.SchemaExtensions
-	eResourcePricing_estimatedCostBeforeDiscounts                                smithy.SchemaExtensions
-	eResourcePricing_estimatedNetUnusedAmortizedCommitments                      smithy.SchemaExtensions
-	eResourcePricing_estimatedDiscounts                                          smithy.SchemaExtensions
-	eResourcePricing_estimatedCostAfterDiscounts                                 smithy.SchemaExtensions
-	eResourceType                                                                smithy.SchemaExtensions
-	eResourceType_EC2_INSTANCE                                                   smithy.SchemaExtensions
-	eResourceType_LAMBDA_FUNCTION                                                smithy.SchemaExtensions
-	eResourceType_EBS_VOLUME                                                     smithy.SchemaExtensions
-	eResourceType_ECS_SERVICE                                                    smithy.SchemaExtensions
-	eResourceType_EC2_AUTO_SCALING_GROUP                                         smithy.SchemaExtensions
-	eResourceType_EC2_INSTANCE_SAVINGS_PLANS                                     smithy.SchemaExtensions
-	eResourceType_COMPUTE_SAVINGS_PLANS                                          smithy.SchemaExtensions
-	eResourceType_SAGE_MAKER_SAVINGS_PLANS                                       smithy.SchemaExtensions
-	eResourceType_EC2_RESERVED_INSTANCES                                         smithy.SchemaExtensions
-	eResourceType_RDS_RESERVED_INSTANCES                                         smithy.SchemaExtensions
-	eResourceType_OPEN_SEARCH_RESERVED_INSTANCES                                 smithy.SchemaExtensions
-	eResourceType_REDSHIFT_RESERVED_INSTANCES                                    smithy.SchemaExtensions
-	eResourceType_ELASTI_CACHE_RESERVED_INSTANCES                                smithy.SchemaExtensions
-	eResourceType_RDS_DB_INSTANCE_STORAGE                                        smithy.SchemaExtensions
-	eResourceType_RDS_DB_INSTANCE                                                smithy.SchemaExtensions
-	eResourceType_AURORA_DB_CLUSTER_STORAGE                                      smithy.SchemaExtensions
-	eResourceType_DYNAMO_DB_RESERVED_CAPACITY                                    smithy.SchemaExtensions
-	eResourceType_MEMORY_DB_RESERVED_INSTANCES                                   smithy.SchemaExtensions
-	eResourceType_NAT_GATEWAY                                                    smithy.SchemaExtensions
-	eResourceType_DYNAMO_DB_TABLE                                                smithy.SchemaExtensions
-	eResourceType_ELASTI_CACHE_CLUSTER                                           smithy.SchemaExtensions
-	eResourceType_MEMORY_DB_CLUSTER                                              smithy.SchemaExtensions
-	eResourceType_DOCUMENT_DB_CLUSTER                                            smithy.SchemaExtensions
-	eResourceType_WORK_SPACES                                                    smithy.SchemaExtensions
-	eResourceType_SAGE_MAKER_ENDPOINT                                            smithy.SchemaExtensions
-	e_ResourceTypeList                                                           smithy.SchemaExtensions
-	e_ResourceTypeList_member                                                    smithy.SchemaExtensions
-	eSageMakerEndpoint                                                           smithy.SchemaExtensions
-	eSageMakerEndpoint_costCalculation                                           smithy.SchemaExtensions
-	eSageMakerSavingsPlans                                                       smithy.SchemaExtensions
-	eSageMakerSavingsPlans_configuration                                         smithy.SchemaExtensions
-	eSageMakerSavingsPlans_costCalculation                                       smithy.SchemaExtensions
-	eSageMakerSavingsPlansConfiguration                                          smithy.SchemaExtensions
-	eSageMakerSavingsPlansConfiguration_accountScope                             smithy.SchemaExtensions
-	eSageMakerSavingsPlansConfiguration_term                                     smithy.SchemaExtensions
-	eSageMakerSavingsPlansConfiguration_paymentOption                            smithy.SchemaExtensions
-	eSageMakerSavingsPlansConfiguration_hourlyCommitment                         smithy.SchemaExtensions
-	eSavingsEstimationMode                                                       smithy.SchemaExtensions
-	eSavingsEstimationMode_BEFORE_DISCOUNTS                                      smithy.SchemaExtensions
-	eSavingsEstimationMode_AFTER_DISCOUNTS                                       smithy.SchemaExtensions
-	eSavingsPlansCostCalculation                                                 smithy.SchemaExtensions
-	eSavingsPlansCostCalculation_pricing                                         smithy.SchemaExtensions
-	eSavingsPlansPricing                                                         smithy.SchemaExtensions
-	eSavingsPlansPricing_monthlySavingsPlansEligibleCost                         smithy.SchemaExtensions
-	eSavingsPlansPricing_estimatedMonthlyCommitment                              smithy.SchemaExtensions
-	eSavingsPlansPricing_savingsPercentage                                       smithy.SchemaExtensions
-	eSavingsPlansPricing_estimatedOnDemandCost                                   smithy.SchemaExtensions
-	eSource                                                                      smithy.SchemaExtensions
-	eSource_COMPUTE_OPTIMIZER                                                    smithy.SchemaExtensions
-	eSource_COST_EXPLORER                                                        smithy.SchemaExtensions
-	eStorageConfiguration                                                        smithy.SchemaExtensions
-	eStorageConfiguration_type                                                   smithy.SchemaExtensions
-	eStorageConfiguration_sizeInGb                                               smithy.SchemaExtensions
-	eSummaryMetrics                                                              smithy.SchemaExtensions
-	eSummaryMetrics_SAVINGS_PERCENTAGE                                           smithy.SchemaExtensions
-	e_SummaryMetricsList                                                         smithy.SchemaExtensions
-	e_SummaryMetricsList_member                                                  smithy.SchemaExtensions
-	eSummaryMetricsResult                                                        smithy.SchemaExtensions
-	eSummaryMetricsResult_savingsPercentage                                      smithy.SchemaExtensions
-	eTag                                                                         smithy.SchemaExtensions
-	eTag_key                                                                     smithy.SchemaExtensions
-	eTag_value                                                                   smithy.SchemaExtensions
-	e_TagList                                                                    smithy.SchemaExtensions
-	e_TagList_member                                                             smithy.SchemaExtensions
-	eTerm                                                                        smithy.SchemaExtensions
-	eTerm_ONE_YEAR                                                               smithy.SchemaExtensions
-	eTerm_THREE_YEARS                                                            smithy.SchemaExtensions
-	eThrottlingException                                                         smithy.SchemaExtensions
-	eThrottlingException_message                                                 smithy.SchemaExtensions
-	eTimePeriod                                                                  smithy.SchemaExtensions
-	eTimePeriod_start                                                            smithy.SchemaExtensions
-	eTimePeriod_end                                                              smithy.SchemaExtensions
-	eUsage                                                                       smithy.SchemaExtensions
-	eUsage_usageType                                                             smithy.SchemaExtensions
-	eUsage_usageAmount                                                           smithy.SchemaExtensions
-	eUsage_operation                                                             smithy.SchemaExtensions
-	eUsage_productCode                                                           smithy.SchemaExtensions
-	eUsage_unit                                                                  smithy.SchemaExtensions
-	e_UsageList                                                                  smithy.SchemaExtensions
-	e_UsageList_member                                                           smithy.SchemaExtensions
-	eValidationException                                                         smithy.SchemaExtensions
-	eValidationException_message                                                 smithy.SchemaExtensions
-	eValidationException_reason                                                  smithy.SchemaExtensions
-	eValidationException_fields                                                  smithy.SchemaExtensions
-	eValidationExceptionDetail                                                   smithy.SchemaExtensions
-	eValidationExceptionDetail_fieldName                                         smithy.SchemaExtensions
-	eValidationExceptionDetail_message                                           smithy.SchemaExtensions
-	e_ValidationExceptionDetails                                                 smithy.SchemaExtensions
-	e_ValidationExceptionDetails_member                                          smithy.SchemaExtensions
-	eValidationExceptionReason                                                   smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED                           smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                             smithy.SchemaExtensions
-	eWorkSpaces                                                                  smithy.SchemaExtensions
-	eWorkSpaces_costCalculation                                                  smithy.SchemaExtensions
-	eGetPreferencesRequest                                                       smithy.SchemaExtensions
-	eGetPreferencesResponse                                                      smithy.SchemaExtensions
-	eGetPreferencesResponse_savingsEstimationMode                                smithy.SchemaExtensions
-	eGetPreferencesResponse_memberAccountDiscountVisibility                      smithy.SchemaExtensions
-	eGetPreferencesResponse_preferredCommitment                                  smithy.SchemaExtensions
-	eGetRecommendationRequest                                                    smithy.SchemaExtensions
-	eGetRecommendationRequest_recommendationId                                   smithy.SchemaExtensions
-	eGetRecommendationResponse                                                   smithy.SchemaExtensions
-	eGetRecommendationResponse_recommendationId                                  smithy.SchemaExtensions
-	eGetRecommendationResponse_resourceId                                        smithy.SchemaExtensions
-	eGetRecommendationResponse_resourceArn                                       smithy.SchemaExtensions
-	eGetRecommendationResponse_accountId                                         smithy.SchemaExtensions
-	eGetRecommendationResponse_currencyCode                                      smithy.SchemaExtensions
-	eGetRecommendationResponse_recommendationLookbackPeriodInDays                smithy.SchemaExtensions
-	eGetRecommendationResponse_costCalculationLookbackPeriodInDays               smithy.SchemaExtensions
-	eGetRecommendationResponse_estimatedSavingsPercentage                        smithy.SchemaExtensions
-	eGetRecommendationResponse_estimatedSavingsOverCostCalculationLookbackPeriod smithy.SchemaExtensions
-	eGetRecommendationResponse_currentResourceType                               smithy.SchemaExtensions
-	eGetRecommendationResponse_recommendedResourceType                           smithy.SchemaExtensions
-	eGetRecommendationResponse_region                                            smithy.SchemaExtensions
-	eGetRecommendationResponse_source                                            smithy.SchemaExtensions
-	eGetRecommendationResponse_lastRefreshTimestamp                              smithy.SchemaExtensions
-	eGetRecommendationResponse_estimatedMonthlySavings                           smithy.SchemaExtensions
-	eGetRecommendationResponse_estimatedMonthlyCost                              smithy.SchemaExtensions
-	eGetRecommendationResponse_implementationEffort                              smithy.SchemaExtensions
-	eGetRecommendationResponse_restartNeeded                                     smithy.SchemaExtensions
-	eGetRecommendationResponse_actionType                                        smithy.SchemaExtensions
-	eGetRecommendationResponse_rollbackPossible                                  smithy.SchemaExtensions
-	eGetRecommendationResponse_currentResourceDetails                            smithy.SchemaExtensions
-	eGetRecommendationResponse_recommendedResourceDetails                        smithy.SchemaExtensions
-	eGetRecommendationResponse_tags                                              smithy.SchemaExtensions
-	eListEfficiencyMetricsRequest                                                smithy.SchemaExtensions
-	eListEfficiencyMetricsRequest_groupBy                                        smithy.SchemaExtensions
-	eListEfficiencyMetricsRequest_granularity                                    smithy.SchemaExtensions
-	eListEfficiencyMetricsRequest_timePeriod                                     smithy.SchemaExtensions
-	eListEfficiencyMetricsRequest_maxResults                                     smithy.SchemaExtensions
-	eListEfficiencyMetricsRequest_orderBy                                        smithy.SchemaExtensions
-	eListEfficiencyMetricsRequest_nextToken                                      smithy.SchemaExtensions
-	eListEfficiencyMetricsResponse                                               smithy.SchemaExtensions
-	eListEfficiencyMetricsResponse_efficiencyMetricsByGroup                      smithy.SchemaExtensions
-	eListEfficiencyMetricsResponse_nextToken                                     smithy.SchemaExtensions
-	eListEnrollmentStatusesRequest                                               smithy.SchemaExtensions
-	eListEnrollmentStatusesRequest_includeOrganizationInfo                       smithy.SchemaExtensions
-	eListEnrollmentStatusesRequest_accountId                                     smithy.SchemaExtensions
-	eListEnrollmentStatusesRequest_nextToken                                     smithy.SchemaExtensions
-	eListEnrollmentStatusesRequest_maxResults                                    smithy.SchemaExtensions
-	eListEnrollmentStatusesResponse                                              smithy.SchemaExtensions
-	eListEnrollmentStatusesResponse_items                                        smithy.SchemaExtensions
-	eListEnrollmentStatusesResponse_includeMemberAccounts                        smithy.SchemaExtensions
-	eListEnrollmentStatusesResponse_nextToken                                    smithy.SchemaExtensions
-	eListRecommendationsRequest                                                  smithy.SchemaExtensions
-	eListRecommendationsRequest_filter                                           smithy.SchemaExtensions
-	eListRecommendationsRequest_orderBy                                          smithy.SchemaExtensions
-	eListRecommendationsRequest_includeAllRecommendations                        smithy.SchemaExtensions
-	eListRecommendationsRequest_maxResults                                       smithy.SchemaExtensions
-	eListRecommendationsRequest_nextToken                                        smithy.SchemaExtensions
-	eListRecommendationsResponse                                                 smithy.SchemaExtensions
-	eListRecommendationsResponse_items                                           smithy.SchemaExtensions
-	eListRecommendationsResponse_nextToken                                       smithy.SchemaExtensions
-	eListRecommendationSummariesRequest                                          smithy.SchemaExtensions
-	eListRecommendationSummariesRequest_filter                                   smithy.SchemaExtensions
-	eListRecommendationSummariesRequest_groupBy                                  smithy.SchemaExtensions
-	eListRecommendationSummariesRequest_maxResults                               smithy.SchemaExtensions
-	eListRecommendationSummariesRequest_metrics                                  smithy.SchemaExtensions
-	eListRecommendationSummariesRequest_nextToken                                smithy.SchemaExtensions
-	eListRecommendationSummariesResponse                                         smithy.SchemaExtensions
-	eListRecommendationSummariesResponse_estimatedTotalDedupedSavings            smithy.SchemaExtensions
-	eListRecommendationSummariesResponse_items                                   smithy.SchemaExtensions
-	eListRecommendationSummariesResponse_groupBy                                 smithy.SchemaExtensions
-	eListRecommendationSummariesResponse_currencyCode                            smithy.SchemaExtensions
-	eListRecommendationSummariesResponse_metrics                                 smithy.SchemaExtensions
-	eListRecommendationSummariesResponse_nextToken                               smithy.SchemaExtensions
-	eUpdateEnrollmentStatusRequest                                               smithy.SchemaExtensions
-	eUpdateEnrollmentStatusRequest_status                                        smithy.SchemaExtensions
-	eUpdateEnrollmentStatusRequest_includeMemberAccounts                         smithy.SchemaExtensions
-	eUpdateEnrollmentStatusResponse                                              smithy.SchemaExtensions
-	eUpdateEnrollmentStatusResponse_status                                       smithy.SchemaExtensions
-	eUpdatePreferencesRequest                                                    smithy.SchemaExtensions
-	eUpdatePreferencesRequest_savingsEstimationMode                              smithy.SchemaExtensions
-	eUpdatePreferencesRequest_memberAccountDiscountVisibility                    smithy.SchemaExtensions
-	eUpdatePreferencesRequest_preferredCommitment                                smithy.SchemaExtensions
-	eUpdatePreferencesResponse                                                   smithy.SchemaExtensions
-	eUpdatePreferencesResponse_savingsEstimationMode                             smithy.SchemaExtensions
-	eUpdatePreferencesResponse_memberAccountDiscountVisibility                   smithy.SchemaExtensions
-	eUpdatePreferencesResponse_preferredCommitment                               smithy.SchemaExtensions
+const ns = "com.amazonaws.costoptimizationhub"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iGetPreferences                            = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "GetPreferences"}
-	iGetRecommendation                         = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "GetRecommendation"}
-	iListEfficiencyMetrics                     = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ListEfficiencyMetrics"}
-	iListEnrollmentStatuses                    = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ListEnrollmentStatuses"}
-	iListRecommendations                       = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ListRecommendations"}
-	iListRecommendationSummaries               = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ListRecommendationSummaries"}
-	iUpdateEnrollmentStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "UpdateEnrollmentStatus"}
-	iUpdatePreferences                         = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "UpdatePreferences"}
-	i_CostOptimizationHubService               = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "CostOptimizationHubService"}
-	iAccessDeniedException                     = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "AccessDeniedException"}
-	iAccountEnrollmentStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "AccountEnrollmentStatus"}
-	i_AccountEnrollmentStatuses                = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "AccountEnrollmentStatuses"}
-	i_AccountId                                = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "AccountId"}
-	i_AccountIdList                            = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "AccountIdList"}
-	iActionType                                = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ActionType"}
-	i_ActionTypeList                           = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ActionTypeList"}
-	iAllocationStrategy                        = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "AllocationStrategy"}
-	iAuroraDbClusterStorage                    = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "AuroraDbClusterStorage"}
-	iAuroraDbClusterStorageConfiguration       = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "AuroraDbClusterStorageConfiguration"}
-	iBlockStoragePerformanceConfiguration      = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "BlockStoragePerformanceConfiguration"}
-	iComputeConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ComputeConfiguration"}
-	iComputeSavingsPlans                       = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ComputeSavingsPlans"}
-	iComputeSavingsPlansConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ComputeSavingsPlansConfiguration"}
-	i_Datetime                                 = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Datetime"}
-	iDbInstanceConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "DbInstanceConfiguration"}
-	iDocumentDbCluster                         = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "DocumentDbCluster"}
-	iDynamoDbReservedCapacity                  = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "DynamoDbReservedCapacity"}
-	iDynamoDbReservedCapacityConfiguration     = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "DynamoDbReservedCapacityConfiguration"}
-	iDynamoDbTable                             = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "DynamoDbTable"}
-	iEbsVolume                                 = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "EbsVolume"}
-	iEbsVolumeConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "EbsVolumeConfiguration"}
-	iEc2AutoScalingGroup                       = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Ec2AutoScalingGroup"}
-	iEc2AutoScalingGroupConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Ec2AutoScalingGroupConfiguration"}
-	iEc2AutoScalingGroupType                   = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Ec2AutoScalingGroupType"}
-	iEc2Instance                               = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Ec2Instance"}
-	iEc2InstanceConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Ec2InstanceConfiguration"}
-	iEc2InstanceSavingsPlans                   = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Ec2InstanceSavingsPlans"}
-	iEc2InstanceSavingsPlansConfiguration      = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Ec2InstanceSavingsPlansConfiguration"}
-	iEc2ReservedInstances                      = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Ec2ReservedInstances"}
-	iEc2ReservedInstancesConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Ec2ReservedInstancesConfiguration"}
-	iEcsService                                = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "EcsService"}
-	iEcsServiceConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "EcsServiceConfiguration"}
-	iEfficiencyMetricsByGroup                  = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "EfficiencyMetricsByGroup"}
-	i_EfficiencyMetricsByGroupList             = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "EfficiencyMetricsByGroupList"}
-	iElastiCacheCluster                        = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ElastiCacheCluster"}
-	iElastiCacheReservedInstances              = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ElastiCacheReservedInstances"}
-	iElastiCacheReservedInstancesConfiguration = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ElastiCacheReservedInstancesConfiguration"}
-	iEnrollmentStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "EnrollmentStatus"}
-	iEstimatedDiscounts                        = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "EstimatedDiscounts"}
-	iFilter                                    = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Filter"}
-	iGranularityType                           = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "GranularityType"}
-	iImplementationEffort                      = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ImplementationEffort"}
-	i_ImplementationEffortList                 = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ImplementationEffortList"}
-	iInstanceConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "InstanceConfiguration"}
-	iInternalServerException                   = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "InternalServerException"}
-	iLambdaFunction                            = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "LambdaFunction"}
-	iLambdaFunctionConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "LambdaFunctionConfiguration"}
-	i_MaxResults                               = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "MaxResults"}
-	iMemberAccountDiscountVisibility           = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "MemberAccountDiscountVisibility"}
-	iMemoryDbCluster                           = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "MemoryDbCluster"}
-	iMemoryDbReservedInstances                 = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "MemoryDbReservedInstances"}
-	iMemoryDbReservedInstancesConfiguration    = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "MemoryDbReservedInstancesConfiguration"}
-	iMetricsByTime                             = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "MetricsByTime"}
-	i_MetricsByTimeList                        = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "MetricsByTimeList"}
-	iMixedInstanceConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "MixedInstanceConfiguration"}
-	i_MixedInstanceConfigurationList           = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "MixedInstanceConfigurationList"}
-	iNatGateway                                = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "NatGateway"}
-	iNatGatewayConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "NatGatewayConfiguration"}
-	iOpenSearchReservedInstances               = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "OpenSearchReservedInstances"}
-	iOpenSearchReservedInstancesConfiguration  = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "OpenSearchReservedInstancesConfiguration"}
-	iOrder                                     = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Order"}
-	iOrderBy                                   = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "OrderBy"}
-	iPaymentOption                             = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "PaymentOption"}
-	iPreferredCommitment                       = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "PreferredCommitment"}
-	iRdsDbInstance                             = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RdsDbInstance"}
-	iRdsDbInstanceConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RdsDbInstanceConfiguration"}
-	iRdsDbInstanceStorage                      = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RdsDbInstanceStorage"}
-	iRdsDbInstanceStorageConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RdsDbInstanceStorageConfiguration"}
-	iRdsReservedInstances                      = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RdsReservedInstances"}
-	iRdsReservedInstancesConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RdsReservedInstancesConfiguration"}
-	iRecommendation                            = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Recommendation"}
-	i_RecommendationIdList                     = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RecommendationIdList"}
-	i_RecommendationList                       = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RecommendationList"}
-	i_RecommendationSummariesList              = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RecommendationSummariesList"}
-	iRecommendationSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RecommendationSummary"}
-	iRedshiftReservedInstances                 = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RedshiftReservedInstances"}
-	iRedshiftReservedInstancesConfiguration    = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RedshiftReservedInstancesConfiguration"}
-	i_RegionList                               = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "RegionList"}
-	iReservedInstancesCostCalculation          = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ReservedInstancesCostCalculation"}
-	iReservedInstancesPricing                  = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ReservedInstancesPricing"}
-	i_ResourceArnList                          = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ResourceArnList"}
-	iResourceCostCalculation                   = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ResourceCostCalculation"}
-	iResourceDetails                           = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ResourceDetails"}
-	i_ResourceIdList                           = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ResourceIdList"}
-	iResourceNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ResourceNotFoundException"}
-	iResourcePricing                           = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ResourcePricing"}
-	iResourceType                              = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ResourceType"}
-	i_ResourceTypeList                         = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ResourceTypeList"}
-	iSageMakerEndpoint                         = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "SageMakerEndpoint"}
-	iSageMakerSavingsPlans                     = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "SageMakerSavingsPlans"}
-	iSageMakerSavingsPlansConfiguration        = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "SageMakerSavingsPlansConfiguration"}
-	iSavingsEstimationMode                     = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "SavingsEstimationMode"}
-	iSavingsPlansCostCalculation               = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "SavingsPlansCostCalculation"}
-	iSavingsPlansPricing                       = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "SavingsPlansPricing"}
-	iSource                                    = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Source"}
-	iStorageConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "StorageConfiguration"}
-	iSummaryMetrics                            = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "SummaryMetrics"}
-	i_SummaryMetricsList                       = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "SummaryMetricsList"}
-	iSummaryMetricsResult                      = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "SummaryMetricsResult"}
-	iTag                                       = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Tag"}
-	i_TagList                                  = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "TagList"}
-	iTerm                                      = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Term"}
-	iThrottlingException                       = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ThrottlingException"}
-	iTimePeriod                                = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "TimePeriod"}
-	iUsage                                     = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "Usage"}
-	i_UsageList                                = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "UsageList"}
-	iValidationException                       = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ValidationException"}
-	iValidationExceptionDetail                 = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ValidationExceptionDetail"}
-	i_ValidationExceptionDetails               = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ValidationExceptionDetails"}
-	iValidationExceptionReason                 = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ValidationExceptionReason"}
-	iWorkSpaces                                = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "WorkSpaces"}
-	iGetPreferencesRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "GetPreferencesRequest"}
-	iGetPreferencesResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "GetPreferencesResponse"}
-	iGetRecommendationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "GetRecommendationRequest"}
-	iGetRecommendationResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "GetRecommendationResponse"}
-	iListEfficiencyMetricsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ListEfficiencyMetricsRequest"}
-	iListEfficiencyMetricsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ListEfficiencyMetricsResponse"}
-	iListEnrollmentStatusesRequest             = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ListEnrollmentStatusesRequest"}
-	iListEnrollmentStatusesResponse            = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ListEnrollmentStatusesResponse"}
-	iListRecommendationsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ListRecommendationsRequest"}
-	iListRecommendationsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ListRecommendationsResponse"}
-	iListRecommendationSummariesRequest        = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ListRecommendationSummariesRequest"}
-	iListRecommendationSummariesResponse       = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "ListRecommendationSummariesResponse"}
-	iUpdateEnrollmentStatusRequest             = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "UpdateEnrollmentStatusRequest"}
-	iUpdateEnrollmentStatusResponse            = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "UpdateEnrollmentStatusResponse"}
-	iUpdatePreferencesRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "UpdatePreferencesRequest"}
-	iUpdatePreferencesResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.costoptimizationhub", Name: "UpdatePreferencesResponse"}
-	pString                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pDouble                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pInteger                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pLong                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pPrimitiveBoolean                          = smithy.ShapeName{Namespace: "smithy.api", Name: "PrimitiveBoolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAccountEnrollmentStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountEnrollmentStatus_accountId, &sAccountEnrollmentStatus_status, &sAccountEnrollmentStatus_lastUpdatedTimestamp, &sAccountEnrollmentStatus_createdTimestamp}}
-var m_AccountEnrollmentStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountEnrollmentStatuses_member}}
-var m_AccountIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountIdList_member}}
-var mActionType = smithy.SchemaMembers{List: []*smithy.Schema{&sActionType_RIGHTSIZE, &sActionType_STOP, &sActionType_UPGRADE, &sActionType_PURCHASE_SAVINGS_PLANS, &sActionType_PURCHASE_RESERVED_INSTANCES, &sActionType_MIGRATE_TO_GRAVITON, &sActionType_DELETE, &sActionType_SCALE_IN}}
-var m_ActionTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActionTypeList_member}}
-var mAllocationStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sAllocationStrategy_PRIORITIZED, &sAllocationStrategy_LOWEST_PRICE}}
-var mAuroraDbClusterStorage = smithy.SchemaMembers{List: []*smithy.Schema{&sAuroraDbClusterStorage_configuration, &sAuroraDbClusterStorage_costCalculation}}
-var mAuroraDbClusterStorageConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAuroraDbClusterStorageConfiguration_storageType}}
-var mBlockStoragePerformanceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sBlockStoragePerformanceConfiguration_iops, &sBlockStoragePerformanceConfiguration_throughput}}
-var mComputeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeConfiguration_vCpu, &sComputeConfiguration_memorySizeInMB, &sComputeConfiguration_architecture, &sComputeConfiguration_platform}}
-var mComputeSavingsPlans = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeSavingsPlans_configuration, &sComputeSavingsPlans_costCalculation}}
-var mComputeSavingsPlansConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeSavingsPlansConfiguration_accountScope, &sComputeSavingsPlansConfiguration_term, &sComputeSavingsPlansConfiguration_paymentOption, &sComputeSavingsPlansConfiguration_hourlyCommitment}}
-var mDbInstanceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDbInstanceConfiguration_dbInstanceClass}}
-var mDocumentDbCluster = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentDbCluster_costCalculation}}
-var mDynamoDbReservedCapacity = smithy.SchemaMembers{List: []*smithy.Schema{&sDynamoDbReservedCapacity_configuration, &sDynamoDbReservedCapacity_costCalculation}}
-var mDynamoDbReservedCapacityConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDynamoDbReservedCapacityConfiguration_accountScope, &sDynamoDbReservedCapacityConfiguration_service, &sDynamoDbReservedCapacityConfiguration_term, &sDynamoDbReservedCapacityConfiguration_paymentOption, &sDynamoDbReservedCapacityConfiguration_reservedInstancesRegion, &sDynamoDbReservedCapacityConfiguration_upfrontCost, &sDynamoDbReservedCapacityConfiguration_monthlyRecurringCost, &sDynamoDbReservedCapacityConfiguration_numberOfCapacityUnitsToPurchase, &sDynamoDbReservedCapacityConfiguration_capacityUnits}, Hash: &hDynamoDbReservedCapacityConfiguration}
-var mDynamoDbTable = smithy.SchemaMembers{List: []*smithy.Schema{&sDynamoDbTable_costCalculation}}
-var mEbsVolume = smithy.SchemaMembers{List: []*smithy.Schema{&sEbsVolume_configuration, &sEbsVolume_costCalculation}}
-var mEbsVolumeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEbsVolumeConfiguration_storage, &sEbsVolumeConfiguration_performance, &sEbsVolumeConfiguration_attachmentState}}
-var mEc2AutoScalingGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sEc2AutoScalingGroup_configuration, &sEc2AutoScalingGroup_costCalculation}}
-var mEc2AutoScalingGroupConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEc2AutoScalingGroupConfiguration_instance, &sEc2AutoScalingGroupConfiguration_mixedInstances, &sEc2AutoScalingGroupConfiguration_type, &sEc2AutoScalingGroupConfiguration_allocationStrategy}}
-var mEc2AutoScalingGroupType = smithy.SchemaMembers{List: []*smithy.Schema{&sEc2AutoScalingGroupType_SINGLE_INSTANCE_TYPE, &sEc2AutoScalingGroupType_MIXED_INSTANCE_TYPES}}
-var mEc2Instance = smithy.SchemaMembers{List: []*smithy.Schema{&sEc2Instance_configuration, &sEc2Instance_costCalculation}}
-var mEc2InstanceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEc2InstanceConfiguration_instance}}
-var mEc2InstanceSavingsPlans = smithy.SchemaMembers{List: []*smithy.Schema{&sEc2InstanceSavingsPlans_configuration, &sEc2InstanceSavingsPlans_costCalculation}}
-var mEc2InstanceSavingsPlansConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEc2InstanceSavingsPlansConfiguration_accountScope, &sEc2InstanceSavingsPlansConfiguration_term, &sEc2InstanceSavingsPlansConfiguration_paymentOption, &sEc2InstanceSavingsPlansConfiguration_hourlyCommitment, &sEc2InstanceSavingsPlansConfiguration_instanceFamily, &sEc2InstanceSavingsPlansConfiguration_savingsPlansRegion}}
-var mEc2ReservedInstances = smithy.SchemaMembers{List: []*smithy.Schema{&sEc2ReservedInstances_configuration, &sEc2ReservedInstances_costCalculation}}
-var mEc2ReservedInstancesConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEc2ReservedInstancesConfiguration_accountScope, &sEc2ReservedInstancesConfiguration_service, &sEc2ReservedInstancesConfiguration_term, &sEc2ReservedInstancesConfiguration_paymentOption, &sEc2ReservedInstancesConfiguration_reservedInstancesRegion, &sEc2ReservedInstancesConfiguration_upfrontCost, &sEc2ReservedInstancesConfiguration_monthlyRecurringCost, &sEc2ReservedInstancesConfiguration_normalizedUnitsToPurchase, &sEc2ReservedInstancesConfiguration_numberOfInstancesToPurchase, &sEc2ReservedInstancesConfiguration_offeringClass, &sEc2ReservedInstancesConfiguration_instanceFamily, &sEc2ReservedInstancesConfiguration_instanceType, &sEc2ReservedInstancesConfiguration_currentGeneration, &sEc2ReservedInstancesConfiguration_platform, &sEc2ReservedInstancesConfiguration_tenancy, &sEc2ReservedInstancesConfiguration_sizeFlexEligible}, Hash: &hEc2ReservedInstancesConfiguration}
-var mEcsService = smithy.SchemaMembers{List: []*smithy.Schema{&sEcsService_configuration, &sEcsService_costCalculation}}
-var mEcsServiceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEcsServiceConfiguration_compute}}
-var mEfficiencyMetricsByGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sEfficiencyMetricsByGroup_metricsByTime, &sEfficiencyMetricsByGroup_group, &sEfficiencyMetricsByGroup_message}}
-var m_EfficiencyMetricsByGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EfficiencyMetricsByGroupList_member}}
-var mElastiCacheCluster = smithy.SchemaMembers{List: []*smithy.Schema{&sElastiCacheCluster_costCalculation}}
-var mElastiCacheReservedInstances = smithy.SchemaMembers{List: []*smithy.Schema{&sElastiCacheReservedInstances_configuration, &sElastiCacheReservedInstances_costCalculation}}
-var mElastiCacheReservedInstancesConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sElastiCacheReservedInstancesConfiguration_accountScope, &sElastiCacheReservedInstancesConfiguration_service, &sElastiCacheReservedInstancesConfiguration_term, &sElastiCacheReservedInstancesConfiguration_paymentOption, &sElastiCacheReservedInstancesConfiguration_reservedInstancesRegion, &sElastiCacheReservedInstancesConfiguration_upfrontCost, &sElastiCacheReservedInstancesConfiguration_monthlyRecurringCost, &sElastiCacheReservedInstancesConfiguration_normalizedUnitsToPurchase, &sElastiCacheReservedInstancesConfiguration_numberOfInstancesToPurchase, &sElastiCacheReservedInstancesConfiguration_instanceFamily, &sElastiCacheReservedInstancesConfiguration_instanceType, &sElastiCacheReservedInstancesConfiguration_currentGeneration, &sElastiCacheReservedInstancesConfiguration_sizeFlexEligible}, Hash: &hElastiCacheReservedInstancesConfiguration}
-var mEnrollmentStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEnrollmentStatus_ACTIVE, &sEnrollmentStatus_INACTIVE}}
-var mEstimatedDiscounts = smithy.SchemaMembers{List: []*smithy.Schema{&sEstimatedDiscounts_savingsPlansDiscount, &sEstimatedDiscounts_reservedInstancesDiscount, &sEstimatedDiscounts_otherDiscount}}
-var mFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sFilter_restartNeeded, &sFilter_rollbackPossible, &sFilter_implementationEfforts, &sFilter_accountIds, &sFilter_regions, &sFilter_resourceTypes, &sFilter_actionTypes, &sFilter_tags, &sFilter_resourceIds, &sFilter_resourceArns, &sFilter_recommendationIds}, Hash: &hFilter}
-var mGranularityType = smithy.SchemaMembers{List: []*smithy.Schema{&sGranularityType_DAILY, &sGranularityType_MONTHLY}}
-var mImplementationEffort = smithy.SchemaMembers{List: []*smithy.Schema{&sImplementationEffort_VERY_LOW, &sImplementationEffort_LOW, &sImplementationEffort_MEDIUM, &sImplementationEffort_HIGH, &sImplementationEffort_VERY_HIGH}}
-var m_ImplementationEffortList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImplementationEffortList_member}}
-var mInstanceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceConfiguration_type}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mLambdaFunction = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaFunction_configuration, &sLambdaFunction_costCalculation}}
-var mLambdaFunctionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaFunctionConfiguration_compute}}
-var mMemberAccountDiscountVisibility = smithy.SchemaMembers{List: []*smithy.Schema{&sMemberAccountDiscountVisibility_ALL, &sMemberAccountDiscountVisibility_NONE}}
-var mMemoryDbCluster = smithy.SchemaMembers{List: []*smithy.Schema{&sMemoryDbCluster_costCalculation}}
-var mMemoryDbReservedInstances = smithy.SchemaMembers{List: []*smithy.Schema{&sMemoryDbReservedInstances_configuration, &sMemoryDbReservedInstances_costCalculation}}
-var mMemoryDbReservedInstancesConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMemoryDbReservedInstancesConfiguration_accountScope, &sMemoryDbReservedInstancesConfiguration_service, &sMemoryDbReservedInstancesConfiguration_term, &sMemoryDbReservedInstancesConfiguration_paymentOption, &sMemoryDbReservedInstancesConfiguration_reservedInstancesRegion, &sMemoryDbReservedInstancesConfiguration_upfrontCost, &sMemoryDbReservedInstancesConfiguration_monthlyRecurringCost, &sMemoryDbReservedInstancesConfiguration_normalizedUnitsToPurchase, &sMemoryDbReservedInstancesConfiguration_numberOfInstancesToPurchase, &sMemoryDbReservedInstancesConfiguration_instanceType, &sMemoryDbReservedInstancesConfiguration_instanceFamily, &sMemoryDbReservedInstancesConfiguration_sizeFlexEligible, &sMemoryDbReservedInstancesConfiguration_currentGeneration}, Hash: &hMemoryDbReservedInstancesConfiguration}
-var mMetricsByTime = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricsByTime_score, &sMetricsByTime_savings, &sMetricsByTime_spend, &sMetricsByTime_timestamp}}
-var m_MetricsByTimeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricsByTimeList_member}}
-var mMixedInstanceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMixedInstanceConfiguration_type}}
-var m_MixedInstanceConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MixedInstanceConfigurationList_member}}
-var mNatGateway = smithy.SchemaMembers{List: []*smithy.Schema{&sNatGateway_configuration, &sNatGateway_costCalculation}}
-var mNatGatewayConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNatGatewayConfiguration_activeConnectionCount, &sNatGatewayConfiguration_packetsInFromSource, &sNatGatewayConfiguration_packetsInFromDestination}}
-var mOpenSearchReservedInstances = smithy.SchemaMembers{List: []*smithy.Schema{&sOpenSearchReservedInstances_configuration, &sOpenSearchReservedInstances_costCalculation}}
-var mOpenSearchReservedInstancesConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sOpenSearchReservedInstancesConfiguration_accountScope, &sOpenSearchReservedInstancesConfiguration_service, &sOpenSearchReservedInstancesConfiguration_term, &sOpenSearchReservedInstancesConfiguration_paymentOption, &sOpenSearchReservedInstancesConfiguration_reservedInstancesRegion, &sOpenSearchReservedInstancesConfiguration_upfrontCost, &sOpenSearchReservedInstancesConfiguration_monthlyRecurringCost, &sOpenSearchReservedInstancesConfiguration_normalizedUnitsToPurchase, &sOpenSearchReservedInstancesConfiguration_numberOfInstancesToPurchase, &sOpenSearchReservedInstancesConfiguration_instanceType, &sOpenSearchReservedInstancesConfiguration_currentGeneration, &sOpenSearchReservedInstancesConfiguration_sizeFlexEligible}, Hash: &hOpenSearchReservedInstancesConfiguration}
-var mOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sOrder_ASC, &sOrder_DESC}}
-var mOrderBy = smithy.SchemaMembers{List: []*smithy.Schema{&sOrderBy_dimension, &sOrderBy_order}}
-var mPaymentOption = smithy.SchemaMembers{List: []*smithy.Schema{&sPaymentOption_ALL_UPFRONT, &sPaymentOption_PARTIAL_UPFRONT, &sPaymentOption_NO_UPFRONT}}
-var mPreferredCommitment = smithy.SchemaMembers{List: []*smithy.Schema{&sPreferredCommitment_term, &sPreferredCommitment_paymentOption}}
-var mRdsDbInstance = smithy.SchemaMembers{List: []*smithy.Schema{&sRdsDbInstance_configuration, &sRdsDbInstance_costCalculation}}
-var mRdsDbInstanceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRdsDbInstanceConfiguration_instance}}
-var mRdsDbInstanceStorage = smithy.SchemaMembers{List: []*smithy.Schema{&sRdsDbInstanceStorage_configuration, &sRdsDbInstanceStorage_costCalculation}}
-var mRdsDbInstanceStorageConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRdsDbInstanceStorageConfiguration_storageType, &sRdsDbInstanceStorageConfiguration_allocatedStorageInGb, &sRdsDbInstanceStorageConfiguration_iops, &sRdsDbInstanceStorageConfiguration_storageThroughput}}
-var mRdsReservedInstances = smithy.SchemaMembers{List: []*smithy.Schema{&sRdsReservedInstances_configuration, &sRdsReservedInstances_costCalculation}}
-var mRdsReservedInstancesConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRdsReservedInstancesConfiguration_accountScope, &sRdsReservedInstancesConfiguration_service, &sRdsReservedInstancesConfiguration_term, &sRdsReservedInstancesConfiguration_paymentOption, &sRdsReservedInstancesConfiguration_reservedInstancesRegion, &sRdsReservedInstancesConfiguration_upfrontCost, &sRdsReservedInstancesConfiguration_monthlyRecurringCost, &sRdsReservedInstancesConfiguration_normalizedUnitsToPurchase, &sRdsReservedInstancesConfiguration_numberOfInstancesToPurchase, &sRdsReservedInstancesConfiguration_instanceFamily, &sRdsReservedInstancesConfiguration_instanceType, &sRdsReservedInstancesConfiguration_sizeFlexEligible, &sRdsReservedInstancesConfiguration_currentGeneration, &sRdsReservedInstancesConfiguration_licenseModel, &sRdsReservedInstancesConfiguration_databaseEdition, &sRdsReservedInstancesConfiguration_databaseEngine, &sRdsReservedInstancesConfiguration_deploymentOption}, Hash: &hRdsReservedInstancesConfiguration}
-var mRecommendation = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendation_recommendationId, &sRecommendation_accountId, &sRecommendation_region, &sRecommendation_resourceId, &sRecommendation_resourceArn, &sRecommendation_currentResourceType, &sRecommendation_recommendedResourceType, &sRecommendation_estimatedMonthlySavings, &sRecommendation_estimatedSavingsPercentage, &sRecommendation_estimatedMonthlyCost, &sRecommendation_currencyCode, &sRecommendation_implementationEffort, &sRecommendation_restartNeeded, &sRecommendation_actionType, &sRecommendation_rollbackPossible, &sRecommendation_currentResourceSummary, &sRecommendation_recommendedResourceSummary, &sRecommendation_lastRefreshTimestamp, &sRecommendation_recommendationLookbackPeriodInDays, &sRecommendation_source, &sRecommendation_tags}, Hash: &hRecommendation}
-var m_RecommendationIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationIdList_member}}
-var m_RecommendationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationList_member}}
-var m_RecommendationSummariesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendationSummariesList_member}}
-var mRecommendationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationSummary_group, &sRecommendationSummary_estimatedMonthlySavings, &sRecommendationSummary_recommendationCount}}
-var mRedshiftReservedInstances = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftReservedInstances_configuration, &sRedshiftReservedInstances_costCalculation}}
-var mRedshiftReservedInstancesConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sRedshiftReservedInstancesConfiguration_accountScope, &sRedshiftReservedInstancesConfiguration_service, &sRedshiftReservedInstancesConfiguration_term, &sRedshiftReservedInstancesConfiguration_paymentOption, &sRedshiftReservedInstancesConfiguration_reservedInstancesRegion, &sRedshiftReservedInstancesConfiguration_upfrontCost, &sRedshiftReservedInstancesConfiguration_monthlyRecurringCost, &sRedshiftReservedInstancesConfiguration_normalizedUnitsToPurchase, &sRedshiftReservedInstancesConfiguration_numberOfInstancesToPurchase, &sRedshiftReservedInstancesConfiguration_instanceFamily, &sRedshiftReservedInstancesConfiguration_instanceType, &sRedshiftReservedInstancesConfiguration_sizeFlexEligible, &sRedshiftReservedInstancesConfiguration_currentGeneration}, Hash: &hRedshiftReservedInstancesConfiguration}
-var m_RegionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionList_member}}
-var mReservedInstancesCostCalculation = smithy.SchemaMembers{List: []*smithy.Schema{&sReservedInstancesCostCalculation_pricing}}
-var mReservedInstancesPricing = smithy.SchemaMembers{List: []*smithy.Schema{&sReservedInstancesPricing_estimatedOnDemandCost, &sReservedInstancesPricing_monthlyReservationEligibleCost, &sReservedInstancesPricing_savingsPercentage, &sReservedInstancesPricing_estimatedMonthlyAmortizedReservationCost}}
-var m_ResourceArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceArnList_member}}
-var mResourceCostCalculation = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceCostCalculation_usages, &sResourceCostCalculation_pricing}}
-var mResourceDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceDetails_lambdaFunction, &sResourceDetails_ecsService, &sResourceDetails_ec2Instance, &sResourceDetails_ebsVolume, &sResourceDetails_ec2AutoScalingGroup, &sResourceDetails_ec2ReservedInstances, &sResourceDetails_rdsReservedInstances, &sResourceDetails_elastiCacheReservedInstances, &sResourceDetails_openSearchReservedInstances, &sResourceDetails_redshiftReservedInstances, &sResourceDetails_ec2InstanceSavingsPlans, &sResourceDetails_computeSavingsPlans, &sResourceDetails_sageMakerSavingsPlans, &sResourceDetails_rdsDbInstance, &sResourceDetails_rdsDbInstanceStorage, &sResourceDetails_auroraDbClusterStorage, &sResourceDetails_dynamoDbReservedCapacity, &sResourceDetails_memoryDbReservedInstances, &sResourceDetails_natGateway, &sResourceDetails_dynamoDbTable, &sResourceDetails_elastiCacheCluster, &sResourceDetails_memoryDbCluster, &sResourceDetails_documentDbCluster, &sResourceDetails_workSpaces, &sResourceDetails_sageMakerEndpoint}, Hash: &hResourceDetails}
-var m_ResourceIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceIdList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId}}
-var mResourcePricing = smithy.SchemaMembers{List: []*smithy.Schema{&sResourcePricing_estimatedCostBeforeDiscounts, &sResourcePricing_estimatedNetUnusedAmortizedCommitments, &sResourcePricing_estimatedDiscounts, &sResourcePricing_estimatedCostAfterDiscounts}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_EC2_INSTANCE, &sResourceType_LAMBDA_FUNCTION, &sResourceType_EBS_VOLUME, &sResourceType_ECS_SERVICE, &sResourceType_EC2_AUTO_SCALING_GROUP, &sResourceType_EC2_INSTANCE_SAVINGS_PLANS, &sResourceType_COMPUTE_SAVINGS_PLANS, &sResourceType_SAGE_MAKER_SAVINGS_PLANS, &sResourceType_EC2_RESERVED_INSTANCES, &sResourceType_RDS_RESERVED_INSTANCES, &sResourceType_OPEN_SEARCH_RESERVED_INSTANCES, &sResourceType_REDSHIFT_RESERVED_INSTANCES, &sResourceType_ELASTI_CACHE_RESERVED_INSTANCES, &sResourceType_RDS_DB_INSTANCE_STORAGE, &sResourceType_RDS_DB_INSTANCE, &sResourceType_AURORA_DB_CLUSTER_STORAGE, &sResourceType_DYNAMO_DB_RESERVED_CAPACITY, &sResourceType_MEMORY_DB_RESERVED_INSTANCES, &sResourceType_NAT_GATEWAY, &sResourceType_DYNAMO_DB_TABLE, &sResourceType_ELASTI_CACHE_CLUSTER, &sResourceType_MEMORY_DB_CLUSTER, &sResourceType_DOCUMENT_DB_CLUSTER, &sResourceType_WORK_SPACES, &sResourceType_SAGE_MAKER_ENDPOINT}, Hash: &hResourceType}
-var m_ResourceTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTypeList_member}}
-var mSageMakerEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sSageMakerEndpoint_costCalculation}}
-var mSageMakerSavingsPlans = smithy.SchemaMembers{List: []*smithy.Schema{&sSageMakerSavingsPlans_configuration, &sSageMakerSavingsPlans_costCalculation}}
-var mSageMakerSavingsPlansConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSageMakerSavingsPlansConfiguration_accountScope, &sSageMakerSavingsPlansConfiguration_term, &sSageMakerSavingsPlansConfiguration_paymentOption, &sSageMakerSavingsPlansConfiguration_hourlyCommitment}}
-var mSavingsEstimationMode = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsEstimationMode_BEFORE_DISCOUNTS, &sSavingsEstimationMode_AFTER_DISCOUNTS}}
-var mSavingsPlansCostCalculation = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlansCostCalculation_pricing}}
-var mSavingsPlansPricing = smithy.SchemaMembers{List: []*smithy.Schema{&sSavingsPlansPricing_monthlySavingsPlansEligibleCost, &sSavingsPlansPricing_estimatedMonthlyCommitment, &sSavingsPlansPricing_savingsPercentage, &sSavingsPlansPricing_estimatedOnDemandCost}}
-var mSource = smithy.SchemaMembers{List: []*smithy.Schema{&sSource_COMPUTE_OPTIMIZER, &sSource_COST_EXPLORER}}
-var mStorageConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sStorageConfiguration_type, &sStorageConfiguration_sizeInGb}}
-var mSummaryMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&sSummaryMetrics_SAVINGS_PERCENTAGE}}
-var m_SummaryMetricsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SummaryMetricsList_member}}
-var mSummaryMetricsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSummaryMetricsResult_savingsPercentage}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTerm = smithy.SchemaMembers{List: []*smithy.Schema{&sTerm_ONE_YEAR, &sTerm_THREE_YEARS}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mTimePeriod = smithy.SchemaMembers{List: []*smithy.Schema{&sTimePeriod_start, &sTimePeriod_end}}
-var mUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sUsage_usageType, &sUsage_usageAmount, &sUsage_operation, &sUsage_productCode, &sUsage_unit}}
-var m_UsageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UsageList_member}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fields}}
-var mValidationExceptionDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionDetail_fieldName, &sValidationExceptionDetail_message}}
-var m_ValidationExceptionDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionDetails_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
-var mWorkSpaces = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkSpaces_costCalculation}}
-var mGetPreferencesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPreferencesResponse_savingsEstimationMode, &sGetPreferencesResponse_memberAccountDiscountVisibility, &sGetPreferencesResponse_preferredCommitment}}
-var mGetRecommendationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecommendationRequest_recommendationId}}
-var mGetRecommendationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRecommendationResponse_recommendationId, &sGetRecommendationResponse_resourceId, &sGetRecommendationResponse_resourceArn, &sGetRecommendationResponse_accountId, &sGetRecommendationResponse_currencyCode, &sGetRecommendationResponse_recommendationLookbackPeriodInDays, &sGetRecommendationResponse_costCalculationLookbackPeriodInDays, &sGetRecommendationResponse_estimatedSavingsPercentage, &sGetRecommendationResponse_estimatedSavingsOverCostCalculationLookbackPeriod, &sGetRecommendationResponse_currentResourceType, &sGetRecommendationResponse_recommendedResourceType, &sGetRecommendationResponse_region, &sGetRecommendationResponse_source, &sGetRecommendationResponse_lastRefreshTimestamp, &sGetRecommendationResponse_estimatedMonthlySavings, &sGetRecommendationResponse_estimatedMonthlyCost, &sGetRecommendationResponse_implementationEffort, &sGetRecommendationResponse_restartNeeded, &sGetRecommendationResponse_actionType, &sGetRecommendationResponse_rollbackPossible, &sGetRecommendationResponse_currentResourceDetails, &sGetRecommendationResponse_recommendedResourceDetails, &sGetRecommendationResponse_tags}, Hash: &hGetRecommendationResponse}
-var mListEfficiencyMetricsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEfficiencyMetricsRequest_groupBy, &sListEfficiencyMetricsRequest_granularity, &sListEfficiencyMetricsRequest_timePeriod, &sListEfficiencyMetricsRequest_maxResults, &sListEfficiencyMetricsRequest_orderBy, &sListEfficiencyMetricsRequest_nextToken}}
-var mListEfficiencyMetricsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEfficiencyMetricsResponse_efficiencyMetricsByGroup, &sListEfficiencyMetricsResponse_nextToken}}
-var mListEnrollmentStatusesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnrollmentStatusesRequest_includeOrganizationInfo, &sListEnrollmentStatusesRequest_accountId, &sListEnrollmentStatusesRequest_nextToken, &sListEnrollmentStatusesRequest_maxResults}}
-var mListEnrollmentStatusesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnrollmentStatusesResponse_items, &sListEnrollmentStatusesResponse_includeMemberAccounts, &sListEnrollmentStatusesResponse_nextToken}}
-var mListRecommendationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationsRequest_filter, &sListRecommendationsRequest_orderBy, &sListRecommendationsRequest_includeAllRecommendations, &sListRecommendationsRequest_maxResults, &sListRecommendationsRequest_nextToken}}
-var mListRecommendationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationsResponse_items, &sListRecommendationsResponse_nextToken}}
-var mListRecommendationSummariesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationSummariesRequest_filter, &sListRecommendationSummariesRequest_groupBy, &sListRecommendationSummariesRequest_maxResults, &sListRecommendationSummariesRequest_metrics, &sListRecommendationSummariesRequest_nextToken}}
-var mListRecommendationSummariesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRecommendationSummariesResponse_estimatedTotalDedupedSavings, &sListRecommendationSummariesResponse_items, &sListRecommendationSummariesResponse_groupBy, &sListRecommendationSummariesResponse_currencyCode, &sListRecommendationSummariesResponse_metrics, &sListRecommendationSummariesResponse_nextToken}}
-var mUpdateEnrollmentStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnrollmentStatusRequest_status, &sUpdateEnrollmentStatusRequest_includeMemberAccounts}}
-var mUpdateEnrollmentStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnrollmentStatusResponse_status}}
-var mUpdatePreferencesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePreferencesRequest_savingsEstimationMode, &sUpdatePreferencesRequest_memberAccountDiscountVisibility, &sUpdatePreferencesRequest_preferredCommitment}}
-var mUpdatePreferencesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePreferencesResponse_savingsEstimationMode, &sUpdatePreferencesResponse_memberAccountDiscountVisibility, &sUpdatePreferencesResponse_preferredCommitment}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hDynamoDbReservedCapacityConfiguration = smithy.MemberHash{Seed: 3, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eAANE,
+	ejDdW,
+	e2cFD,
+	epSM1,
+	eMRc5,
+	eKAkb,
+	ed9sC,
+	eWCqC,
+	exXnB,
+	erhKV, eeVOu,
+	elygr, eVujY, eamaJ, eCuIm, eybNN,
+	e7jIh, et2MW,
+	eB6R6,
+	ee5n1, e9Uku,
+	ei7lp, eycMm, ekpeH, e8G26, ewBPg, elBru, etM2x, eXAtX, eGPii,
+	e1RU0, eA2IS,
+	eAzR5, eIwgP, ekqO7,
+	em2Vt, eoRV9, exg5K,
+	eI6gX, eEpBF,
+	et83W, eaNbu, eKGZM,
+	eD2jZ, eJl2H, e96jo, e6Lje, eRR9j,
+	egjq5, eh117, eHU3i,
+	eMlL4, eDXqm, eUaWd, eO68i, eRE3F,
+	ed22V,
+	erxnA, evo3O,
+	eNRlr, epSKk,
+	ejyCx, eV7oe, eS98a,
+	e3rAt, ecJsS, eCMtt, eZOFv, eC7d5, e1ZJr, euIyZ, eY6eG, eKZsy, eoh74,
+	eB4qZ, eEQ1O,
+	eEIM6, enwru, euseN,
+	exdKN, ew1CF, ewPCC, ejXqk,
+	e7DBE, eWsRr, ezvJ1,
+	eBtEy, eGN8B, ebBVf, ehJxh, eSbVH,
+	ecGec, eXhew, eBUh4,
+	e3zLr, eyIa7, e4YcM,
+	eXy1F, eAapc,
+	eHPYf, ew6k9, e60Fn,
+	eE1vI, eeTjg, ef2hL, ey8H7, eVRHE, eBmUw, eN8AC,
+	eDR7H, eWVwq, e5s2i,
+	esNVu, e7L0g, eOtNP, eKn1i, eTEr1, epmfD, eRMiW, eDGVl, egkrg, e5oY9, ecZUD, eWQzf, eAtqD, eKioY, euEED, e4wF0, eSj5U,
+	eiyU8, eQAtc, ejvv5,
+	e54MM, eouqP,
+	e5AfZ, ezbyN, ecWQF, et1g3,
+	enr21, eZvXC,
+	ew3DO, e3CT6,
+	eBuPk, eNZxv, eL9QI,
+	eZVii, eEt6G, ed9jY, eUIJy, epedq, emb5F, ezYfa, ekqcB, eMslv, easE5, eDFuu, eoDGo, egziQ, eZLAM,
+	eRdck, eOgnm, eAJoM,
+	e83vZ, eoJoq, ebiQ1, eFi59,
+	eq2Rq, etL6Z, eZDUR, evC5s, ena9k, eZLMN, e4RMi, e9wB6, e5gAc, eeKrO, eW38b, eZ7yI,
+	efSo4, ev9OT, eOjqr,
+	equTs, eFd6L, eiGk1, eI0zl, en4ZO, epCSI,
+	eOkds, eQ71L,
+	eyyPn, euDQp,
+	ew1MU, eFXmQ,
+	eMVw1, eWb9l, emVLa,
+	eOWvt, e3R2i,
+	eXYwW,
+	e4Bkr, evw4P, eruGm,
+	ex0Vs, eYaYx,
+	eervf, eqbjM, eSFWP,
+	e2G86, eGjTL, e3c1K, eDIIh, eXODj, eL9iD, eLdCo, eEQBh, eEL7T, eNSsG, ef79s, ejwVi, eGtC7, ePN3J,
+	erp5l, emk5e, eljlB, e5qnQ, ev0IC,
+	eCBtJ, eNCZk,
+	eRqFd, eV42u,
+	ef9eZ, evHUd,
+	eFkhd, eILzi, ewWqO,
+	ewh78, ebUDy, e9Q7n, ecUiB,
+	eRoRn, epalE, ebC0J,
+	e9pg4, exu74, eBBDC, eUc3r, eZrQy, eY7Qt, eHSgc, exZ6H, eEHHj, eTdeA, eTrdr, esdqp, exWJ4,
+	eOB4n, eWOWu, eQ9tK,
+	eCQHc, eDp9F, eKlqX,
+	e6rgh, eWIbP, embNW, e4All,
+	eY175, egMD5, etJgl,
+	eGecL, emIJj, etMi2,
+	eJbiY, eTEAp,
+	ejREW, eFBNJ, e87YB,
+	eVXAV, eA3N3, eoSlm, eQ9hU, eLhZ1,
+	eoHfw, eUYL5, eHFMy,
+	eCjbT, e02eN, eL4cO, eTzpx, emYrV, eDcgj, etc4G, e9BLc, ePChg, elVMD, e62nz, e8oyr, e5XGo, eLWMz, eSpty, et8Ys, ePptl, eWW2g,
+	eQRQl, ezPoi, eqbsM, eYSL3, eRzxo, egLt0, erSNK, euZlW, eIh1w, e7X2D, e58tt, eFLnX, ehjJ3, ebSAw, egMFE, ekHBv, esaZ1, eV57U, eVSvz, eymui, edw7T, e9B6i,
+	eH5wX, etP47,
+	eAnuw, eP4Wu,
+	eDw9h, eo42k,
+	es4Cq, eDCUX, e4ANb, eqwBd,
+	e8Mle, e4d5T, egijk,
+	egV3n, eQkEw, eOGe7, epR5L, efoZ7, ebns1, eoq51, eIjdh, eBLu6, ewaXm, e5iSb, eVOtv, eQHCI, ehu1g,
+	esdQy, eUvp0,
+	eRFSI, eAy5r,
+	eoBe5, eqyzX, eX0wQ, eC8K3, egupN,
+	e2wrj, el0QT,
+	eo0k3, erfhD, egZMv,
+	ePu96, eRuxF, emCxU, ekd3R, eR1Ht, e8ZUX, eqwM9, egPGF, eu8Mn, eQ2ql, ebmhj, eEqsE, e2wmt, e9vkk, e0MGx, eL6Nj, egMun, el30b, eujYI, e1pmv, eBH5S, eYbmx, eGLLh, ep7lD, embio, eOgGz,
+	eIKFQ, eq6S6,
+	evunP, ezfzD, eZmpz,
+	eBGXm, eJrRf, e6X0F, e4he9, eDiRw,
+	e7i0o, eq1Jv, e9IzK, e17oL, eggFy, eGYk3, ePnGX, eHqmq, eBH0g, eoXR9, eeCaQ, ecVKL, eGo1X, eIsla, elQoQ, ejIbA, eN4lk, e2e3J, eccdN, eeyIv, eOqdI, ez96C, ek5Fr, e1mz0, egHg8, ePshu,
+	exM32, enu4E,
+	emTvg, eqWgQ,
+	eErUd, ePUau, eJGYy,
+	edQbm, ebjLz, eJw38, eg9cI, etwFb,
+	e2hvv, eDUtE, e5aAd,
+	eI3sn, e50wZ,
+	exjY6, eQ4Rk, eBnNl, e37ak, efoTa,
+	eGj5T, eFJSU, ez9K6,
+	etZrR, ewpF1, e8yQ3,
+	e4uG6, eB7Gb,
+	eW169, epNwO,
+	em1tB, exKRT,
+	e40B7, e0SLl, eLq6I,
+	evT8A, euvtv,
+	et002, egkfy, eUyvk,
+	eOkKV, eJb8b,
+	e3ku2, eW2F5, eXGhn,
+	ejvzP, efjyf, e0fnr, e6e5I, ezDYo, ejP6y,
+	enfkr, ee9rt,
+	eOfYK, eCVAt, epjkU, eTDeQ,
+	evUUU, egOUs, e6PRr,
+	e4lji, eJL98,
+	eKUWJ, eY0BF, eaUct,
+	ejYf6, egOuT,
+	e32GG,
+	eO6lc, eXHyg, eQKdZ, eUHDO,
+	e50nL, eEow5,
+	eutPF, eMuyw, emg29, e7q71, eRhNc, ePoma, eouvV, e1Ckp, ecMgJ, eEBYq, elHnf, euZwE, eTFae, ef9Xo, eBG8n, ejCWT, e9G9o, eYTNa, epndL, eimHl, eOnZY, eGxUh, eBXS1, e8e7F,
+	e5kQL, eEfYl, e8gAq, ehu9l, eZifO, eapQl, ecI2f,
+	erjWb, e89Y9, eCLBN,
+	e5qeR, eIHtn, ejWL2, eHdEu, egjfr,
+	esGnu, e7q7K, eTd45, e9gDt,
+	eH7b7, e5G9P, ehMsX, eKQ0P, etwPT, eIBTI,
+	end0R, edZrv, emoFg,
+	ej0AN, ePYQV, eHlHQ, eSRlh, esoeT, evTLv,
+	e14K1, eQ544, eT6q6, e4d4n, egwmS, eFpCc, eH6hU,
+	e1UlQ, eBqkt, eXp9o,
+	epvNu, eZ2Vw,
+	eHbgl, elvYu, eGGXz, eF54Q,
+	eYfub, eQUmr, eqPNE, e6YI3 smithy.SchemaExtensions
+
+var iAANE = n("GetPreferences")
+var ijDdW = n("GetRecommendation")
+var i2cFD = n("ListEfficiencyMetrics")
+var ipSM1 = n("ListEnrollmentStatuses")
+var iMRc5 = n("ListRecommendations")
+var iKAkb = n("ListRecommendationSummaries")
+var id9sC = n("UpdateEnrollmentStatus")
+var iWCqC = n("UpdatePreferences")
+var ixXnB = n("CostOptimizationHubService")
+var irhKV = n("AccessDeniedException")
+var ilygr = n("AccountEnrollmentStatus")
+var i7jIh = n("AccountEnrollmentStatuses")
+var iB6R6 = n("AccountId")
+var ie5n1 = n("AccountIdList")
+var ii7lp = n("ActionType")
+var i1RU0 = n("ActionTypeList")
+var iAzR5 = n("AllocationStrategy")
+var im2Vt = n("AuroraDbClusterStorage")
+var iI6gX = n("AuroraDbClusterStorageConfiguration")
+var it83W = n("BlockStoragePerformanceConfiguration")
+var iD2jZ = n("ComputeConfiguration")
+var igjq5 = n("ComputeSavingsPlans")
+var iMlL4 = n("ComputeSavingsPlansConfiguration")
+var id22V = n("Datetime")
+var irxnA = n("DbInstanceConfiguration")
+var iNRlr = n("DocumentDbCluster")
+var ijyCx = n("DynamoDbReservedCapacity")
+var i3rAt = n("DynamoDbReservedCapacityConfiguration")
+var iB4qZ = n("DynamoDbTable")
+var iEIM6 = n("EbsVolume")
+var ixdKN = n("EbsVolumeConfiguration")
+var i7DBE = n("Ec2AutoScalingGroup")
+var iBtEy = n("Ec2AutoScalingGroupConfiguration")
+var icGec = n("Ec2AutoScalingGroupType")
+var i3zLr = n("Ec2Instance")
+var iXy1F = n("Ec2InstanceConfiguration")
+var iHPYf = n("Ec2InstanceSavingsPlans")
+var iE1vI = n("Ec2InstanceSavingsPlansConfiguration")
+var iDR7H = n("Ec2ReservedInstances")
+var isNVu = n("Ec2ReservedInstancesConfiguration")
+var iiyU8 = n("EcsService")
+var i54MM = n("EcsServiceConfiguration")
+var i5AfZ = n("EfficiencyMetricsByGroup")
+var inr21 = n("EfficiencyMetricsByGroupList")
+var iw3DO = n("ElastiCacheCluster")
+var iBuPk = n("ElastiCacheReservedInstances")
+var iZVii = n("ElastiCacheReservedInstancesConfiguration")
+var iRdck = n("EnrollmentStatus")
+var i83vZ = n("EstimatedDiscounts")
+var iq2Rq = n("Filter")
+var ifSo4 = n("GranularityType")
+var iquTs = n("ImplementationEffort")
+var iOkds = n("ImplementationEffortList")
+var iyyPn = n("InstanceConfiguration")
+var iw1MU = n("InternalServerException")
+var iMVw1 = n("LambdaFunction")
+var iOWvt = n("LambdaFunctionConfiguration")
+var iXYwW = n("MaxResults")
+var i4Bkr = n("MemberAccountDiscountVisibility")
+var ix0Vs = n("MemoryDbCluster")
+var iervf = n("MemoryDbReservedInstances")
+var i2G86 = n("MemoryDbReservedInstancesConfiguration")
+var irp5l = n("MetricsByTime")
+var iCBtJ = n("MetricsByTimeList")
+var iRqFd = n("MixedInstanceConfiguration")
+var if9eZ = n("MixedInstanceConfigurationList")
+var iFkhd = n("NatGateway")
+var iwh78 = n("NatGatewayConfiguration")
+var iRoRn = n("OpenSearchReservedInstances")
+var i9pg4 = n("OpenSearchReservedInstancesConfiguration")
+var iOB4n = n("Order")
+var iCQHc = n("OrderBy")
+var i6rgh = n("PaymentOption")
+var iY175 = n("PreferredCommitment")
+var iGecL = n("RdsDbInstance")
+var iJbiY = n("RdsDbInstanceConfiguration")
+var ijREW = n("RdsDbInstanceStorage")
+var iVXAV = n("RdsDbInstanceStorageConfiguration")
+var ioHfw = n("RdsReservedInstances")
+var iCjbT = n("RdsReservedInstancesConfiguration")
+var iQRQl = n("Recommendation")
+var iH5wX = n("RecommendationIdList")
+var iAnuw = n("RecommendationList")
+var iDw9h = n("RecommendationSummariesList")
+var is4Cq = n("RecommendationSummary")
+var i8Mle = n("RedshiftReservedInstances")
+var igV3n = n("RedshiftReservedInstancesConfiguration")
+var isdQy = n("RegionList")
+var iRFSI = n("ReservedInstancesCostCalculation")
+var ioBe5 = n("ReservedInstancesPricing")
+var i2wrj = n("ResourceArnList")
+var io0k3 = n("ResourceCostCalculation")
+var iPu96 = n("ResourceDetails")
+var iIKFQ = n("ResourceIdList")
+var ivunP = n("ResourceNotFoundException")
+var iBGXm = n("ResourcePricing")
+var i7i0o = n("ResourceType")
+var ixM32 = n("ResourceTypeList")
+var imTvg = n("SageMakerEndpoint")
+var iErUd = n("SageMakerSavingsPlans")
+var idQbm = n("SageMakerSavingsPlansConfiguration")
+var i2hvv = n("SavingsEstimationMode")
+var iI3sn = n("SavingsPlansCostCalculation")
+var ixjY6 = n("SavingsPlansPricing")
+var iGj5T = n("Source")
+var itZrR = n("StorageConfiguration")
+var i4uG6 = n("SummaryMetrics")
+var iW169 = n("SummaryMetricsList")
+var im1tB = n("SummaryMetricsResult")
+var i40B7 = n("Tag")
+var ivT8A = n("TagList")
+var it002 = n("Term")
+var iOkKV = n("ThrottlingException")
+var i3ku2 = n("TimePeriod")
+var ijvzP = n("Usage")
+var infkr = n("UsageList")
+var iOfYK = n("ValidationException")
+var ivUUU = n("ValidationExceptionDetail")
+var i4lji = n("ValidationExceptionDetails")
+var iKUWJ = n("ValidationExceptionReason")
+var ijYf6 = n("WorkSpaces")
+var i32GG = n("GetPreferencesRequest")
+var iO6lc = n("GetPreferencesResponse")
+var i50nL = n("GetRecommendationRequest")
+var iutPF = n("GetRecommendationResponse")
+var i5kQL = n("ListEfficiencyMetricsRequest")
+var irjWb = n("ListEfficiencyMetricsResponse")
+var i5qeR = n("ListEnrollmentStatusesRequest")
+var isGnu = n("ListEnrollmentStatusesResponse")
+var iH7b7 = n("ListRecommendationsRequest")
+var ind0R = n("ListRecommendationsResponse")
+var ij0AN = n("ListRecommendationSummariesRequest")
+var i14K1 = n("ListRecommendationSummariesResponse")
+var i1UlQ = n("UpdateEnrollmentStatusRequest")
+var ipvNu = n("UpdateEnrollmentStatusResponse")
+var iHbgl = n("UpdatePreferencesRequest")
+var iYfub = n("UpdatePreferencesResponse")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+var pDouble = p("Double")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pLong = p("Long")
+var pPrimitiveBoolean = p("PrimitiveBoolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&seVOu)
+var mlygr = l(&sVujY, &samaJ, &sCuIm, &sybNN)
+var m7jIh = l(&st2MW)
+var me5n1 = l(&s9Uku)
+var mi7lp = l(&sycMm, &skpeH, &s8G26, &swBPg, &slBru, &stM2x, &sXAtX, &sGPii)
+var m1RU0 = l(&sA2IS)
+var mAzR5 = l(&sIwgP, &skqO7)
+var mm2Vt = l(&soRV9, &sxg5K)
+var mI6gX = l(&sEpBF)
+var mt83W = l(&saNbu, &sKGZM)
+var mD2jZ = l(&sJl2H, &s96jo, &s6Lje, &sRR9j)
+var mgjq5 = l(&sh117, &sHU3i)
+var mMlL4 = l(&sDXqm, &sUaWd, &sO68i, &sRE3F)
+var mrxnA = l(&svo3O)
+var mNRlr = l(&spSKk)
+var mjyCx = l(&sV7oe, &sS98a)
+var m3rAt = lh(&h3rAt, &scJsS, &sCMtt, &sZOFv, &sC7d5, &s1ZJr, &suIyZ, &sY6eG, &sKZsy, &soh74)
+var mB4qZ = l(&sEQ1O)
+var mEIM6 = l(&snwru, &suseN)
+var mxdKN = l(&sw1CF, &swPCC, &sjXqk)
+var m7DBE = l(&sWsRr, &szvJ1)
+var mBtEy = l(&sGN8B, &sbBVf, &shJxh, &sSbVH)
+var mcGec = l(&sXhew, &sBUh4)
+var m3zLr = l(&syIa7, &s4YcM)
+var mXy1F = l(&sAapc)
+var mHPYf = l(&sw6k9, &s60Fn)
+var mE1vI = l(&seTjg, &sf2hL, &sy8H7, &sVRHE, &sBmUw, &sN8AC)
+var mDR7H = l(&sWVwq, &s5s2i)
+var msNVu = lh(&hsNVu, &s7L0g, &sOtNP, &sKn1i, &sTEr1, &spmfD, &sRMiW, &sDGVl, &sgkrg, &s5oY9, &scZUD, &sWQzf, &sAtqD, &sKioY, &suEED, &s4wF0, &sSj5U)
+var miyU8 = l(&sQAtc, &sjvv5)
+var m54MM = l(&souqP)
+var m5AfZ = l(&szbyN, &scWQF, &st1g3)
+var mnr21 = l(&sZvXC)
+var mw3DO = l(&s3CT6)
+var mBuPk = l(&sNZxv, &sL9QI)
+var mZVii = lh(&hZVii, &sEt6G, &sd9jY, &sUIJy, &spedq, &smb5F, &szYfa, &skqcB, &sMslv, &sasE5, &sDFuu, &soDGo, &sgziQ, &sZLAM)
+var mRdck = l(&sOgnm, &sAJoM)
+var m83vZ = l(&soJoq, &sbiQ1, &sFi59)
+var mq2Rq = lh(&hq2Rq, &stL6Z, &sZDUR, &svC5s, &sna9k, &sZLMN, &s4RMi, &s9wB6, &s5gAc, &seKrO, &sW38b, &sZ7yI)
+var mfSo4 = l(&sv9OT, &sOjqr)
+var mquTs = l(&sFd6L, &siGk1, &sI0zl, &sn4ZO, &spCSI)
+var mOkds = l(&sQ71L)
+var myyPn = l(&suDQp)
+var mw1MU = l(&sFXmQ)
+var mMVw1 = l(&sWb9l, &smVLa)
+var mOWvt = l(&s3R2i)
+var m4Bkr = l(&svw4P, &sruGm)
+var mx0Vs = l(&sYaYx)
+var mervf = l(&sqbjM, &sSFWP)
+var m2G86 = lh(&h2G86, &sGjTL, &s3c1K, &sDIIh, &sXODj, &sL9iD, &sLdCo, &sEQBh, &sEL7T, &sNSsG, &sf79s, &sjwVi, &sGtC7, &sPN3J)
+var mrp5l = l(&smk5e, &sljlB, &s5qnQ, &sv0IC)
+var mCBtJ = l(&sNCZk)
+var mRqFd = l(&sV42u)
+var mf9eZ = l(&svHUd)
+var mFkhd = l(&sILzi, &swWqO)
+var mwh78 = l(&sbUDy, &s9Q7n, &scUiB)
+var mRoRn = l(&spalE, &sbC0J)
+var m9pg4 = lh(&h9pg4, &sxu74, &sBBDC, &sUc3r, &sZrQy, &sY7Qt, &sHSgc, &sxZ6H, &sEHHj, &sTdeA, &sTrdr, &ssdqp, &sxWJ4)
+var mOB4n = l(&sWOWu, &sQ9tK)
+var mCQHc = l(&sDp9F, &sKlqX)
+var m6rgh = l(&sWIbP, &smbNW, &s4All)
+var mY175 = l(&sgMD5, &stJgl)
+var mGecL = l(&smIJj, &stMi2)
+var mJbiY = l(&sTEAp)
+var mjREW = l(&sFBNJ, &s87YB)
+var mVXAV = l(&sA3N3, &soSlm, &sQ9hU, &sLhZ1)
+var moHfw = l(&sUYL5, &sHFMy)
+var mCjbT = lh(&hCjbT, &s02eN, &sL4cO, &sTzpx, &smYrV, &sDcgj, &stc4G, &s9BLc, &sPChg, &slVMD, &s62nz, &s8oyr, &s5XGo, &sLWMz, &sSpty, &st8Ys, &sPptl, &sWW2g)
+var mQRQl = lh(&hQRQl, &szPoi, &sqbsM, &sYSL3, &sRzxo, &sgLt0, &srSNK, &suZlW, &sIh1w, &s7X2D, &s58tt, &sFLnX, &shjJ3, &sbSAw, &sgMFE, &skHBv, &ssaZ1, &sV57U, &sVSvz, &symui, &sdw7T, &s9B6i)
+var mH5wX = l(&stP47)
+var mAnuw = l(&sP4Wu)
+var mDw9h = l(&so42k)
+var ms4Cq = l(&sDCUX, &s4ANb, &sqwBd)
+var m8Mle = l(&s4d5T, &sgijk)
+var mgV3n = lh(&hgV3n, &sQkEw, &sOGe7, &spR5L, &sfoZ7, &sbns1, &soq51, &sIjdh, &sBLu6, &swaXm, &s5iSb, &sVOtv, &sQHCI, &shu1g)
+var msdQy = l(&sUvp0)
+var mRFSI = l(&sAy5r)
+var moBe5 = l(&sqyzX, &sX0wQ, &sC8K3, &sgupN)
+var m2wrj = l(&sl0QT)
+var mo0k3 = l(&srfhD, &sgZMv)
+var mPu96 = lh(&hPu96, &sRuxF, &smCxU, &skd3R, &sR1Ht, &s8ZUX, &sqwM9, &sgPGF, &su8Mn, &sQ2ql, &sbmhj, &sEqsE, &s2wmt, &s9vkk, &s0MGx, &sL6Nj, &sgMun, &sl30b, &sujYI, &s1pmv, &sBH5S, &sYbmx, &sGLLh, &sp7lD, &smbio, &sOgGz)
+var mIKFQ = l(&sq6S6)
+var mvunP = l(&szfzD, &sZmpz)
+var mBGXm = l(&sJrRf, &s6X0F, &s4he9, &sDiRw)
+var m7i0o = lh(&h7i0o, &sq1Jv, &s9IzK, &s17oL, &sggFy, &sGYk3, &sPnGX, &sHqmq, &sBH0g, &soXR9, &seCaQ, &scVKL, &sGo1X, &sIsla, &slQoQ, &sjIbA, &sN4lk, &s2e3J, &sccdN, &seyIv, &sOqdI, &sz96C, &sk5Fr, &s1mz0, &sgHg8, &sPshu)
+var mxM32 = l(&snu4E)
+var mmTvg = l(&sqWgQ)
+var mErUd = l(&sPUau, &sJGYy)
+var mdQbm = l(&sbjLz, &sJw38, &sg9cI, &stwFb)
+var m2hvv = l(&sDUtE, &s5aAd)
+var mI3sn = l(&s50wZ)
+var mxjY6 = l(&sQ4Rk, &sBnNl, &s37ak, &sfoTa)
+var mGj5T = l(&sFJSU, &sz9K6)
+var mtZrR = l(&swpF1, &s8yQ3)
+var m4uG6 = l(&sB7Gb)
+var mW169 = l(&spNwO)
+var mm1tB = l(&sxKRT)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mvT8A = l(&suvtv)
+var mt002 = l(&sgkfy, &sUyvk)
+var mOkKV = l(&sJb8b)
+var m3ku2 = l(&sW2F5, &sXGhn)
+var mjvzP = l(&sfjyf, &s0fnr, &s6e5I, &szDYo, &sjP6y)
+var mnfkr = l(&se9rt)
+var mOfYK = l(&sCVAt, &spjkU, &sTDeQ)
+var mvUUU = l(&sgOUs, &s6PRr)
+var m4lji = l(&sJL98)
+var mKUWJ = l(&sY0BF, &saUct)
+var mjYf6 = l(&sgOuT)
+var mO6lc = l(&sXHyg, &sQKdZ, &sUHDO)
+var m50nL = l(&sEow5)
+var mutPF = lh(&hutPF, &sMuyw, &smg29, &s7q71, &sRhNc, &sPoma, &souvV, &s1Ckp, &scMgJ, &sEBYq, &slHnf, &suZwE, &sTFae, &sf9Xo, &sBG8n, &sjCWT, &s9G9o, &sYTNa, &spndL, &simHl, &sOnZY, &sGxUh, &sBXS1, &s8e7F)
+var m5kQL = l(&sEfYl, &s8gAq, &shu9l, &sZifO, &sapQl, &scI2f)
+var mrjWb = l(&s89Y9, &sCLBN)
+var m5qeR = l(&sIHtn, &sjWL2, &sHdEu, &sgjfr)
+var msGnu = l(&s7q7K, &sTd45, &s9gDt)
+var mH7b7 = l(&s5G9P, &shMsX, &sKQ0P, &stwPT, &sIBTI)
+var mnd0R = l(&sdZrv, &smoFg)
+var mj0AN = l(&sPYQV, &sHlHQ, &sSRlh, &ssoeT, &svTLv)
+var m14K1 = l(&sQ544, &sT6q6, &s4d4n, &sgwmS, &sFpCc, &sH6hU)
+var m1UlQ = l(&sBqkt, &sXp9o)
+var mpvNu = l(&sZ2Vw)
+var mHbgl = l(&slvYu, &sGGXz, &sF54Q)
+var mYfub = l(&sQUmr, &sqPNE, &s6YI3)
+
+var h3rAt = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	9, 0, 0, 0, 3, 0, 5, 0, 0, 0, 2, 6, 0, 0, 0, 0, 0, 0, 1, 8, 0, 0, 4, 0,
 	0, 7, 0, 0, 0, 0, 0, 0,
 }}
-var hEc2ReservedInstancesConfiguration = smithy.MemberHash{Seed: 173, Slots: []uint16{
+var hsNVu = smithy.MemberHash{Seed: 173, Slots: []uint16{
 	0, 0, 0, 0, 9, 1, 15, 3, 16, 0, 0, 11, 0, 4, 12, 8, 0, 0, 14, 0, 6, 0, 0, 0,
 	0, 7, 0, 10, 5, 13, 0, 2,
 }}
-var hElastiCacheReservedInstancesConfiguration = smithy.MemberHash{Seed: 27, Slots: []uint16{
+var hZVii = smithy.MemberHash{Seed: 27, Slots: []uint16{
 	4, 0, 0, 0, 0, 10, 9, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 13, 0, 0, 11, 0, 7, 8,
 	0, 2, 1, 12, 6, 3, 0, 0,
 }}
-var hFilter = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hq2Rq = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	0, 0, 0, 0, 10, 4, 0, 0, 3, 5, 0, 7, 0, 0, 0, 0, 0, 0, 9, 0, 1, 6, 0, 0,
 	0, 0, 2, 0, 11, 8, 0, 0,
 }}
-var hMemoryDbReservedInstancesConfiguration = smithy.MemberHash{Seed: 27, Slots: []uint16{
+var h2G86 = smithy.MemberHash{Seed: 27, Slots: []uint16{
 	4, 0, 0, 0, 0, 11, 9, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 12, 0, 0, 10, 0, 7, 8,
 	0, 2, 1, 13, 6, 3, 0, 0,
 }}
-var hOpenSearchReservedInstancesConfiguration = smithy.MemberHash{Seed: 27, Slots: []uint16{
+var h9pg4 = smithy.MemberHash{Seed: 27, Slots: []uint16{
 	4, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 12, 0, 0, 10, 0, 7, 8,
 	0, 2, 1, 11, 6, 3, 0, 0,
 }}
-var hRdsReservedInstancesConfiguration = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hCjbT = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 2, 0, 0, 0, 0, 0, 6, 0, 0, 0, 5, 9, 0, 0, 0, 0, 0, 4, 0, 0, 1,
 	0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 17, 0, 0, 0, 12, 11, 8, 0, 0, 0, 0, 0, 0,
 	14, 13, 0, 0, 0, 0, 0, 0, 16, 15, 3, 0, 10, 0, 0, 0,
 }}
-var hRecommendation = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hQRQl = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 17, 0, 19, 2, 0, 5, 6, 11, 13, 12, 0, 10, 15, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0,
 	20, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 4, 0, 3, 0, 0, 0, 0, 0, 0, 9, 18,
 	0, 0, 1, 0, 0, 0, 0, 21, 0, 0, 0, 16, 0, 0, 0, 0,
 }}
-var hRedshiftReservedInstancesConfiguration = smithy.MemberHash{Seed: 27, Slots: []uint16{
+var hgV3n = smithy.MemberHash{Seed: 27, Slots: []uint16{
 	4, 0, 0, 0, 0, 10, 9, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 12, 0, 0, 11, 0, 7, 8,
 	0, 2, 1, 13, 6, 3, 0, 0,
 }}
-var hResourceDetails = smithy.MemberHash{Seed: 64, Slots: []uint16{
+var hPu96 = smithy.MemberHash{Seed: 64, Slots: []uint16{
 	15, 0, 22, 0, 0, 1, 0, 0, 0, 0, 6, 14, 18, 0, 0, 17, 0, 0, 5, 0, 0, 0, 0, 2,
 	0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 16, 25, 11, 0, 13, 3, 20, 21, 19, 0, 0, 0, 12, 7,
 	0, 0, 24, 0, 23, 4, 0, 0, 9, 0, 0, 0, 10, 0, 0, 0,
 }}
-var hResourceType = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h7i0o = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	20, 0, 0, 0, 0, 25, 0, 0, 0, 5, 16, 18, 0, 7, 3, 21, 0, 15, 9, 0, 0, 0, 0, 0,
 	13, 11, 0, 0, 8, 14, 6, 0, 4, 10, 0, 24, 12, 2, 22, 0, 0, 0, 0, 0, 0, 23, 0, 0,
 	0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 19,
 }}
-var hGetRecommendationResponse = smithy.MemberHash{Seed: 46, Slots: []uint16{
+var hutPF = smithy.MemberHash{Seed: 46, Slots: []uint16{
 	0, 0, 0, 0, 0, 17, 0, 0, 0, 18, 6, 0, 1, 0, 9, 7, 0, 0, 0, 20, 21, 0, 0, 10,
 	0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0, 15, 22, 23, 2, 12, 8, 0, 0, 14,
 	0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 13, 16, 0, 4, 5, 0,
 }}
 
-var sGetPreferences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPreferences, Type: smithy.ShapeTypeOperation, Ext: &eGetPreferences})
-var sGetRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecommendation, Type: smithy.ShapeTypeOperation, Ext: &eGetRecommendation})
-var sListEfficiencyMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEfficiencyMetrics, Type: smithy.ShapeTypeOperation, Ext: &eListEfficiencyMetrics})
-var sListEnrollmentStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnrollmentStatuses, Type: smithy.ShapeTypeOperation, Ext: &eListEnrollmentStatuses})
-var sListRecommendations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendations, Type: smithy.ShapeTypeOperation, Ext: &eListRecommendations})
-var sListRecommendationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationSummaries, Type: smithy.ShapeTypeOperation, Ext: &eListRecommendationSummaries})
-var sUpdateEnrollmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnrollmentStatus, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEnrollmentStatus})
-var sUpdatePreferences = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePreferences, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePreferences})
-var s_CostOptimizationHubService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CostOptimizationHubService, Type: smithy.ShapeTypeService, Ext: &e_CostOptimizationHubService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccountEnrollmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountEnrollmentStatus, Members: &mAccountEnrollmentStatus, Type: smithy.ShapeTypeStructure, Ext: &eAccountEnrollmentStatus})
-var sAccountEnrollmentStatus_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eAccountEnrollmentStatus_accountId})
-var sAccountEnrollmentStatus_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEnrollmentStatus, Members: &mEnrollmentStatus, Type: smithy.ShapeTypeEnum, Ext: &eAccountEnrollmentStatus_status})
-var sAccountEnrollmentStatus_lastUpdatedTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAccountEnrollmentStatus_lastUpdatedTimestamp})
-var sAccountEnrollmentStatus_createdTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdTimestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAccountEnrollmentStatus_createdTimestamp})
-var s_AccountEnrollmentStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountEnrollmentStatuses, Members: &m_AccountEnrollmentStatuses, Type: smithy.ShapeTypeList, Ext: &e_AccountEnrollmentStatuses})
-var s_AccountEnrollmentStatuses_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountEnrollmentStatus, Members: &mAccountEnrollmentStatus, Type: smithy.ShapeTypeStructure, Ext: &e_AccountEnrollmentStatuses_member})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AccountIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &e_AccountIdList})
-var s_AccountIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountIdList_member})
-var sActionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionType, Members: &mActionType, Type: smithy.ShapeTypeEnum, Ext: &eActionType})
-var sActionType_RIGHTSIZE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RIGHTSIZE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_RIGHTSIZE})
-var sActionType_STOP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_STOP})
-var sActionType_UPGRADE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPGRADE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_UPGRADE})
-var sActionType_PURCHASE_SAVINGS_PLANS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PURCHASE_SAVINGS_PLANS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_PURCHASE_SAVINGS_PLANS})
-var sActionType_PURCHASE_RESERVED_INSTANCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PURCHASE_RESERVED_INSTANCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_PURCHASE_RESERVED_INSTANCES})
-var sActionType_MIGRATE_TO_GRAVITON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIGRATE_TO_GRAVITON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_MIGRATE_TO_GRAVITON})
-var sActionType_DELETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_DELETE})
-var sActionType_SCALE_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCALE_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionType_SCALE_IN})
-var s_ActionTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionTypeList, Members: &m_ActionTypeList, Type: smithy.ShapeTypeList, Ext: &e_ActionTypeList})
-var s_ActionTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iActionType, Members: &mActionType, Type: smithy.ShapeTypeEnum, Ext: &e_ActionTypeList_member})
-var sAllocationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAllocationStrategy, Members: &mAllocationStrategy, Type: smithy.ShapeTypeEnum, Ext: &eAllocationStrategy})
-var sAllocationStrategy_PRIORITIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIORITIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAllocationStrategy_PRIORITIZED})
-var sAllocationStrategy_LOWEST_PRICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOWEST_PRICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAllocationStrategy_LOWEST_PRICE})
-var sAuroraDbClusterStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuroraDbClusterStorage, Members: &mAuroraDbClusterStorage, Type: smithy.ShapeTypeStructure, Ext: &eAuroraDbClusterStorage})
-var sAuroraDbClusterStorage_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iAuroraDbClusterStorageConfiguration, Members: &mAuroraDbClusterStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAuroraDbClusterStorage_configuration})
-var sAuroraDbClusterStorage_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eAuroraDbClusterStorage_costCalculation})
-var sAuroraDbClusterStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuroraDbClusterStorageConfiguration, Members: &mAuroraDbClusterStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAuroraDbClusterStorageConfiguration})
-var sAuroraDbClusterStorageConfiguration_storageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAuroraDbClusterStorageConfiguration_storageType})
-var sBlockStoragePerformanceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlockStoragePerformanceConfiguration, Members: &mBlockStoragePerformanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eBlockStoragePerformanceConfiguration})
-var sBlockStoragePerformanceConfiguration_iops = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iops", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eBlockStoragePerformanceConfiguration_iops})
-var sBlockStoragePerformanceConfiguration_throughput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "throughput", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eBlockStoragePerformanceConfiguration_throughput})
-var sComputeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeConfiguration, Members: &mComputeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eComputeConfiguration})
-var sComputeConfiguration_vCpu = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vCpu", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eComputeConfiguration_vCpu})
-var sComputeConfiguration_memorySizeInMB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memorySizeInMB", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eComputeConfiguration_memorySizeInMB})
-var sComputeConfiguration_architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "architecture", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeConfiguration_architecture})
-var sComputeConfiguration_platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platform", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeConfiguration_platform})
-var sComputeSavingsPlans = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeSavingsPlans, Members: &mComputeSavingsPlans, Type: smithy.ShapeTypeStructure, Ext: &eComputeSavingsPlans})
-var sComputeSavingsPlans_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iComputeSavingsPlansConfiguration, Members: &mComputeSavingsPlansConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eComputeSavingsPlans_configuration})
-var sComputeSavingsPlans_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iSavingsPlansCostCalculation, Members: &mSavingsPlansCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eComputeSavingsPlans_costCalculation})
-var sComputeSavingsPlansConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeSavingsPlansConfiguration, Members: &mComputeSavingsPlansConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eComputeSavingsPlansConfiguration})
-var sComputeSavingsPlansConfiguration_accountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountScope", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeSavingsPlansConfiguration_accountScope})
-var sComputeSavingsPlansConfiguration_term = smithy.NewStaticSchema(smithy.StaticSchema{Member: "term", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeSavingsPlansConfiguration_term})
-var sComputeSavingsPlansConfiguration_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeSavingsPlansConfiguration_paymentOption})
-var sComputeSavingsPlansConfiguration_hourlyCommitment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hourlyCommitment", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeSavingsPlansConfiguration_hourlyCommitment})
-var s_Datetime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Datetime, Type: smithy.ShapeTypeTimestamp, Ext: &e_Datetime})
-var sDbInstanceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDbInstanceConfiguration, Members: &mDbInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDbInstanceConfiguration})
-var sDbInstanceConfiguration_dbInstanceClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbInstanceClass", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDbInstanceConfiguration_dbInstanceClass})
-var sDocumentDbCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentDbCluster, Members: &mDocumentDbCluster, Type: smithy.ShapeTypeStructure, Ext: &eDocumentDbCluster})
-var sDocumentDbCluster_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eDocumentDbCluster_costCalculation})
-var sDynamoDbReservedCapacity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDynamoDbReservedCapacity, Members: &mDynamoDbReservedCapacity, Type: smithy.ShapeTypeStructure, Ext: &eDynamoDbReservedCapacity})
-var sDynamoDbReservedCapacity_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iDynamoDbReservedCapacityConfiguration, Members: &mDynamoDbReservedCapacityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDynamoDbReservedCapacity_configuration})
-var sDynamoDbReservedCapacity_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iReservedInstancesCostCalculation, Members: &mReservedInstancesCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eDynamoDbReservedCapacity_costCalculation})
-var sDynamoDbReservedCapacityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDynamoDbReservedCapacityConfiguration, Members: &mDynamoDbReservedCapacityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDynamoDbReservedCapacityConfiguration})
-var sDynamoDbReservedCapacityConfiguration_accountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountScope", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDynamoDbReservedCapacityConfiguration_accountScope})
-var sDynamoDbReservedCapacityConfiguration_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDynamoDbReservedCapacityConfiguration_service})
-var sDynamoDbReservedCapacityConfiguration_term = smithy.NewStaticSchema(smithy.StaticSchema{Member: "term", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDynamoDbReservedCapacityConfiguration_term})
-var sDynamoDbReservedCapacityConfiguration_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDynamoDbReservedCapacityConfiguration_paymentOption})
-var sDynamoDbReservedCapacityConfiguration_reservedInstancesRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reservedInstancesRegion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDynamoDbReservedCapacityConfiguration_reservedInstancesRegion})
-var sDynamoDbReservedCapacityConfiguration_upfrontCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upfrontCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDynamoDbReservedCapacityConfiguration_upfrontCost})
-var sDynamoDbReservedCapacityConfiguration_monthlyRecurringCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyRecurringCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDynamoDbReservedCapacityConfiguration_monthlyRecurringCost})
-var sDynamoDbReservedCapacityConfiguration_numberOfCapacityUnitsToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfCapacityUnitsToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDynamoDbReservedCapacityConfiguration_numberOfCapacityUnitsToPurchase})
-var sDynamoDbReservedCapacityConfiguration_capacityUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacityUnits", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDynamoDbReservedCapacityConfiguration_capacityUnits})
-var sDynamoDbTable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDynamoDbTable, Members: &mDynamoDbTable, Type: smithy.ShapeTypeStructure, Ext: &eDynamoDbTable})
-var sDynamoDbTable_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eDynamoDbTable_costCalculation})
-var sEbsVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEbsVolume, Members: &mEbsVolume, Type: smithy.ShapeTypeStructure, Ext: &eEbsVolume})
-var sEbsVolume_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iEbsVolumeConfiguration, Members: &mEbsVolumeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEbsVolume_configuration})
-var sEbsVolume_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eEbsVolume_costCalculation})
-var sEbsVolumeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEbsVolumeConfiguration, Members: &mEbsVolumeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEbsVolumeConfiguration})
-var sEbsVolumeConfiguration_storage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storage", ID: &iStorageConfiguration, Members: &mStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEbsVolumeConfiguration_storage})
-var sEbsVolumeConfiguration_performance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "performance", ID: &iBlockStoragePerformanceConfiguration, Members: &mBlockStoragePerformanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEbsVolumeConfiguration_performance})
-var sEbsVolumeConfiguration_attachmentState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachmentState", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEbsVolumeConfiguration_attachmentState})
-var sEc2AutoScalingGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEc2AutoScalingGroup, Members: &mEc2AutoScalingGroup, Type: smithy.ShapeTypeStructure, Ext: &eEc2AutoScalingGroup})
-var sEc2AutoScalingGroup_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iEc2AutoScalingGroupConfiguration, Members: &mEc2AutoScalingGroupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEc2AutoScalingGroup_configuration})
-var sEc2AutoScalingGroup_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eEc2AutoScalingGroup_costCalculation})
-var sEc2AutoScalingGroupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEc2AutoScalingGroupConfiguration, Members: &mEc2AutoScalingGroupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEc2AutoScalingGroupConfiguration})
-var sEc2AutoScalingGroupConfiguration_instance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instance", ID: &iInstanceConfiguration, Members: &mInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEc2AutoScalingGroupConfiguration_instance})
-var sEc2AutoScalingGroupConfiguration_mixedInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mixedInstances", ID: &i_MixedInstanceConfigurationList, Members: &m_MixedInstanceConfigurationList, Type: smithy.ShapeTypeList, Ext: &eEc2AutoScalingGroupConfiguration_mixedInstances})
-var sEc2AutoScalingGroupConfiguration_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iEc2AutoScalingGroupType, Members: &mEc2AutoScalingGroupType, Type: smithy.ShapeTypeEnum, Ext: &eEc2AutoScalingGroupConfiguration_type})
-var sEc2AutoScalingGroupConfiguration_allocationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocationStrategy", ID: &iAllocationStrategy, Members: &mAllocationStrategy, Type: smithy.ShapeTypeEnum, Ext: &eEc2AutoScalingGroupConfiguration_allocationStrategy})
-var sEc2AutoScalingGroupType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEc2AutoScalingGroupType, Members: &mEc2AutoScalingGroupType, Type: smithy.ShapeTypeEnum, Ext: &eEc2AutoScalingGroupType})
-var sEc2AutoScalingGroupType_SINGLE_INSTANCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_INSTANCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEc2AutoScalingGroupType_SINGLE_INSTANCE_TYPE})
-var sEc2AutoScalingGroupType_MIXED_INSTANCE_TYPES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIXED_INSTANCE_TYPES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEc2AutoScalingGroupType_MIXED_INSTANCE_TYPES})
-var sEc2Instance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEc2Instance, Members: &mEc2Instance, Type: smithy.ShapeTypeStructure, Ext: &eEc2Instance})
-var sEc2Instance_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iEc2InstanceConfiguration, Members: &mEc2InstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEc2Instance_configuration})
-var sEc2Instance_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eEc2Instance_costCalculation})
-var sEc2InstanceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEc2InstanceConfiguration, Members: &mEc2InstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEc2InstanceConfiguration})
-var sEc2InstanceConfiguration_instance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instance", ID: &iInstanceConfiguration, Members: &mInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEc2InstanceConfiguration_instance})
-var sEc2InstanceSavingsPlans = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEc2InstanceSavingsPlans, Members: &mEc2InstanceSavingsPlans, Type: smithy.ShapeTypeStructure, Ext: &eEc2InstanceSavingsPlans})
-var sEc2InstanceSavingsPlans_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iEc2InstanceSavingsPlansConfiguration, Members: &mEc2InstanceSavingsPlansConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEc2InstanceSavingsPlans_configuration})
-var sEc2InstanceSavingsPlans_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iSavingsPlansCostCalculation, Members: &mSavingsPlansCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eEc2InstanceSavingsPlans_costCalculation})
-var sEc2InstanceSavingsPlansConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEc2InstanceSavingsPlansConfiguration, Members: &mEc2InstanceSavingsPlansConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEc2InstanceSavingsPlansConfiguration})
-var sEc2InstanceSavingsPlansConfiguration_accountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountScope", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2InstanceSavingsPlansConfiguration_accountScope})
-var sEc2InstanceSavingsPlansConfiguration_term = smithy.NewStaticSchema(smithy.StaticSchema{Member: "term", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2InstanceSavingsPlansConfiguration_term})
-var sEc2InstanceSavingsPlansConfiguration_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2InstanceSavingsPlansConfiguration_paymentOption})
-var sEc2InstanceSavingsPlansConfiguration_hourlyCommitment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hourlyCommitment", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2InstanceSavingsPlansConfiguration_hourlyCommitment})
-var sEc2InstanceSavingsPlansConfiguration_instanceFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceFamily", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2InstanceSavingsPlansConfiguration_instanceFamily})
-var sEc2InstanceSavingsPlansConfiguration_savingsPlansRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlansRegion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2InstanceSavingsPlansConfiguration_savingsPlansRegion})
-var sEc2ReservedInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEc2ReservedInstances, Members: &mEc2ReservedInstances, Type: smithy.ShapeTypeStructure, Ext: &eEc2ReservedInstances})
-var sEc2ReservedInstances_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iEc2ReservedInstancesConfiguration, Members: &mEc2ReservedInstancesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEc2ReservedInstances_configuration})
-var sEc2ReservedInstances_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iReservedInstancesCostCalculation, Members: &mReservedInstancesCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eEc2ReservedInstances_costCalculation})
-var sEc2ReservedInstancesConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEc2ReservedInstancesConfiguration, Members: &mEc2ReservedInstancesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEc2ReservedInstancesConfiguration})
-var sEc2ReservedInstancesConfiguration_accountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountScope", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_accountScope})
-var sEc2ReservedInstancesConfiguration_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_service})
-var sEc2ReservedInstancesConfiguration_term = smithy.NewStaticSchema(smithy.StaticSchema{Member: "term", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_term})
-var sEc2ReservedInstancesConfiguration_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_paymentOption})
-var sEc2ReservedInstancesConfiguration_reservedInstancesRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reservedInstancesRegion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_reservedInstancesRegion})
-var sEc2ReservedInstancesConfiguration_upfrontCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upfrontCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_upfrontCost})
-var sEc2ReservedInstancesConfiguration_monthlyRecurringCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyRecurringCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_monthlyRecurringCost})
-var sEc2ReservedInstancesConfiguration_normalizedUnitsToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "normalizedUnitsToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_normalizedUnitsToPurchase})
-var sEc2ReservedInstancesConfiguration_numberOfInstancesToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfInstancesToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_numberOfInstancesToPurchase})
-var sEc2ReservedInstancesConfiguration_offeringClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "offeringClass", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_offeringClass})
-var sEc2ReservedInstancesConfiguration_instanceFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceFamily", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_instanceFamily})
-var sEc2ReservedInstancesConfiguration_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_instanceType})
-var sEc2ReservedInstancesConfiguration_currentGeneration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentGeneration", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_currentGeneration})
-var sEc2ReservedInstancesConfiguration_platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platform", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_platform})
-var sEc2ReservedInstancesConfiguration_tenancy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenancy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEc2ReservedInstancesConfiguration_tenancy})
-var sEc2ReservedInstancesConfiguration_sizeFlexEligible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sizeFlexEligible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eEc2ReservedInstancesConfiguration_sizeFlexEligible})
-var sEcsService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEcsService, Members: &mEcsService, Type: smithy.ShapeTypeStructure, Ext: &eEcsService})
-var sEcsService_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iEcsServiceConfiguration, Members: &mEcsServiceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEcsService_configuration})
-var sEcsService_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eEcsService_costCalculation})
-var sEcsServiceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEcsServiceConfiguration, Members: &mEcsServiceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEcsServiceConfiguration})
-var sEcsServiceConfiguration_compute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compute", ID: &iComputeConfiguration, Members: &mComputeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEcsServiceConfiguration_compute})
-var sEfficiencyMetricsByGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEfficiencyMetricsByGroup, Members: &mEfficiencyMetricsByGroup, Type: smithy.ShapeTypeStructure, Ext: &eEfficiencyMetricsByGroup})
-var sEfficiencyMetricsByGroup_metricsByTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricsByTime", ID: &i_MetricsByTimeList, Members: &m_MetricsByTimeList, Type: smithy.ShapeTypeList, Ext: &eEfficiencyMetricsByGroup_metricsByTime})
-var sEfficiencyMetricsByGroup_group = smithy.NewStaticSchema(smithy.StaticSchema{Member: "group", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEfficiencyMetricsByGroup_group})
-var sEfficiencyMetricsByGroup_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEfficiencyMetricsByGroup_message})
-var s_EfficiencyMetricsByGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EfficiencyMetricsByGroupList, Members: &m_EfficiencyMetricsByGroupList, Type: smithy.ShapeTypeList, Ext: &e_EfficiencyMetricsByGroupList})
-var s_EfficiencyMetricsByGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEfficiencyMetricsByGroup, Members: &mEfficiencyMetricsByGroup, Type: smithy.ShapeTypeStructure, Ext: &e_EfficiencyMetricsByGroupList_member})
-var sElastiCacheCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElastiCacheCluster, Members: &mElastiCacheCluster, Type: smithy.ShapeTypeStructure, Ext: &eElastiCacheCluster})
-var sElastiCacheCluster_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eElastiCacheCluster_costCalculation})
-var sElastiCacheReservedInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElastiCacheReservedInstances, Members: &mElastiCacheReservedInstances, Type: smithy.ShapeTypeStructure, Ext: &eElastiCacheReservedInstances})
-var sElastiCacheReservedInstances_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iElastiCacheReservedInstancesConfiguration, Members: &mElastiCacheReservedInstancesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eElastiCacheReservedInstances_configuration})
-var sElastiCacheReservedInstances_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iReservedInstancesCostCalculation, Members: &mReservedInstancesCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eElastiCacheReservedInstances_costCalculation})
-var sElastiCacheReservedInstancesConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElastiCacheReservedInstancesConfiguration, Members: &mElastiCacheReservedInstancesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eElastiCacheReservedInstancesConfiguration})
-var sElastiCacheReservedInstancesConfiguration_accountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountScope", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eElastiCacheReservedInstancesConfiguration_accountScope})
-var sElastiCacheReservedInstancesConfiguration_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eElastiCacheReservedInstancesConfiguration_service})
-var sElastiCacheReservedInstancesConfiguration_term = smithy.NewStaticSchema(smithy.StaticSchema{Member: "term", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eElastiCacheReservedInstancesConfiguration_term})
-var sElastiCacheReservedInstancesConfiguration_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eElastiCacheReservedInstancesConfiguration_paymentOption})
-var sElastiCacheReservedInstancesConfiguration_reservedInstancesRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reservedInstancesRegion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eElastiCacheReservedInstancesConfiguration_reservedInstancesRegion})
-var sElastiCacheReservedInstancesConfiguration_upfrontCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upfrontCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eElastiCacheReservedInstancesConfiguration_upfrontCost})
-var sElastiCacheReservedInstancesConfiguration_monthlyRecurringCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyRecurringCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eElastiCacheReservedInstancesConfiguration_monthlyRecurringCost})
-var sElastiCacheReservedInstancesConfiguration_normalizedUnitsToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "normalizedUnitsToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eElastiCacheReservedInstancesConfiguration_normalizedUnitsToPurchase})
-var sElastiCacheReservedInstancesConfiguration_numberOfInstancesToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfInstancesToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eElastiCacheReservedInstancesConfiguration_numberOfInstancesToPurchase})
-var sElastiCacheReservedInstancesConfiguration_instanceFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceFamily", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eElastiCacheReservedInstancesConfiguration_instanceFamily})
-var sElastiCacheReservedInstancesConfiguration_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eElastiCacheReservedInstancesConfiguration_instanceType})
-var sElastiCacheReservedInstancesConfiguration_currentGeneration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentGeneration", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eElastiCacheReservedInstancesConfiguration_currentGeneration})
-var sElastiCacheReservedInstancesConfiguration_sizeFlexEligible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sizeFlexEligible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eElastiCacheReservedInstancesConfiguration_sizeFlexEligible})
-var sEnrollmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnrollmentStatus, Members: &mEnrollmentStatus, Type: smithy.ShapeTypeEnum, Ext: &eEnrollmentStatus})
-var sEnrollmentStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnrollmentStatus_ACTIVE})
-var sEnrollmentStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnrollmentStatus_INACTIVE})
-var sEstimatedDiscounts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEstimatedDiscounts, Members: &mEstimatedDiscounts, Type: smithy.ShapeTypeStructure, Ext: &eEstimatedDiscounts})
-var sEstimatedDiscounts_savingsPlansDiscount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPlansDiscount", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eEstimatedDiscounts_savingsPlansDiscount})
-var sEstimatedDiscounts_reservedInstancesDiscount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reservedInstancesDiscount", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eEstimatedDiscounts_reservedInstancesDiscount})
-var sEstimatedDiscounts_otherDiscount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "otherDiscount", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eEstimatedDiscounts_otherDiscount})
-var sFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eFilter})
-var sFilter_restartNeeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restartNeeded", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFilter_restartNeeded})
-var sFilter_rollbackPossible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rollbackPossible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFilter_rollbackPossible})
-var sFilter_implementationEfforts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "implementationEfforts", ID: &i_ImplementationEffortList, Members: &m_ImplementationEffortList, Type: smithy.ShapeTypeList, Ext: &eFilter_implementationEfforts})
-var sFilter_accountIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountIds", ID: &i_AccountIdList, Members: &m_AccountIdList, Type: smithy.ShapeTypeList, Ext: &eFilter_accountIds})
-var sFilter_regions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regions", ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &eFilter_regions})
-var sFilter_resourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceTypes", ID: &i_ResourceTypeList, Members: &m_ResourceTypeList, Type: smithy.ShapeTypeList, Ext: &eFilter_resourceTypes})
-var sFilter_actionTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionTypes", ID: &i_ActionTypeList, Members: &m_ActionTypeList, Type: smithy.ShapeTypeList, Ext: &eFilter_actionTypes})
-var sFilter_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eFilter_tags})
-var sFilter_resourceIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceIds", ID: &i_ResourceIdList, Members: &m_ResourceIdList, Type: smithy.ShapeTypeList, Ext: &eFilter_resourceIds})
-var sFilter_resourceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArns", ID: &i_ResourceArnList, Members: &m_ResourceArnList, Type: smithy.ShapeTypeList, Ext: &eFilter_resourceArns})
-var sFilter_recommendationIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationIds", ID: &i_RecommendationIdList, Members: &m_RecommendationIdList, Type: smithy.ShapeTypeList, Ext: &eFilter_recommendationIds})
-var sGranularityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGranularityType, Members: &mGranularityType, Type: smithy.ShapeTypeEnum, Ext: &eGranularityType})
-var sGranularityType_DAILY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGranularityType_DAILY})
-var sGranularityType_MONTHLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eGranularityType_MONTHLY})
-var sImplementationEffort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImplementationEffort, Members: &mImplementationEffort, Type: smithy.ShapeTypeEnum, Ext: &eImplementationEffort})
-var sImplementationEffort_VERY_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERY_LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImplementationEffort_VERY_LOW})
-var sImplementationEffort_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImplementationEffort_LOW})
-var sImplementationEffort_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImplementationEffort_MEDIUM})
-var sImplementationEffort_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImplementationEffort_HIGH})
-var sImplementationEffort_VERY_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VERY_HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImplementationEffort_VERY_HIGH})
-var s_ImplementationEffortList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImplementationEffortList, Members: &m_ImplementationEffortList, Type: smithy.ShapeTypeList, Ext: &e_ImplementationEffortList})
-var s_ImplementationEffortList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImplementationEffort, Members: &mImplementationEffort, Type: smithy.ShapeTypeEnum, Ext: &e_ImplementationEffortList_member})
-var sInstanceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceConfiguration, Members: &mInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInstanceConfiguration})
-var sInstanceConfiguration_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceConfiguration_type})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sLambdaFunction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaFunction, Members: &mLambdaFunction, Type: smithy.ShapeTypeStructure, Ext: &eLambdaFunction})
-var sLambdaFunction_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iLambdaFunctionConfiguration, Members: &mLambdaFunctionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLambdaFunction_configuration})
-var sLambdaFunction_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eLambdaFunction_costCalculation})
-var sLambdaFunctionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaFunctionConfiguration, Members: &mLambdaFunctionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLambdaFunctionConfiguration})
-var sLambdaFunctionConfiguration_compute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compute", ID: &iComputeConfiguration, Members: &mComputeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLambdaFunctionConfiguration_compute})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMemberAccountDiscountVisibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemberAccountDiscountVisibility, Members: &mMemberAccountDiscountVisibility, Type: smithy.ShapeTypeEnum, Ext: &eMemberAccountDiscountVisibility})
-var sMemberAccountDiscountVisibility_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemberAccountDiscountVisibility_ALL})
-var sMemberAccountDiscountVisibility_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemberAccountDiscountVisibility_NONE})
-var sMemoryDbCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemoryDbCluster, Members: &mMemoryDbCluster, Type: smithy.ShapeTypeStructure, Ext: &eMemoryDbCluster})
-var sMemoryDbCluster_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eMemoryDbCluster_costCalculation})
-var sMemoryDbReservedInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemoryDbReservedInstances, Members: &mMemoryDbReservedInstances, Type: smithy.ShapeTypeStructure, Ext: &eMemoryDbReservedInstances})
-var sMemoryDbReservedInstances_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iMemoryDbReservedInstancesConfiguration, Members: &mMemoryDbReservedInstancesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMemoryDbReservedInstances_configuration})
-var sMemoryDbReservedInstances_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iReservedInstancesCostCalculation, Members: &mReservedInstancesCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eMemoryDbReservedInstances_costCalculation})
-var sMemoryDbReservedInstancesConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemoryDbReservedInstancesConfiguration, Members: &mMemoryDbReservedInstancesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMemoryDbReservedInstancesConfiguration})
-var sMemoryDbReservedInstancesConfiguration_accountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountScope", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemoryDbReservedInstancesConfiguration_accountScope})
-var sMemoryDbReservedInstancesConfiguration_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemoryDbReservedInstancesConfiguration_service})
-var sMemoryDbReservedInstancesConfiguration_term = smithy.NewStaticSchema(smithy.StaticSchema{Member: "term", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemoryDbReservedInstancesConfiguration_term})
-var sMemoryDbReservedInstancesConfiguration_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemoryDbReservedInstancesConfiguration_paymentOption})
-var sMemoryDbReservedInstancesConfiguration_reservedInstancesRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reservedInstancesRegion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemoryDbReservedInstancesConfiguration_reservedInstancesRegion})
-var sMemoryDbReservedInstancesConfiguration_upfrontCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upfrontCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemoryDbReservedInstancesConfiguration_upfrontCost})
-var sMemoryDbReservedInstancesConfiguration_monthlyRecurringCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyRecurringCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemoryDbReservedInstancesConfiguration_monthlyRecurringCost})
-var sMemoryDbReservedInstancesConfiguration_normalizedUnitsToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "normalizedUnitsToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemoryDbReservedInstancesConfiguration_normalizedUnitsToPurchase})
-var sMemoryDbReservedInstancesConfiguration_numberOfInstancesToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfInstancesToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemoryDbReservedInstancesConfiguration_numberOfInstancesToPurchase})
-var sMemoryDbReservedInstancesConfiguration_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemoryDbReservedInstancesConfiguration_instanceType})
-var sMemoryDbReservedInstancesConfiguration_instanceFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceFamily", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemoryDbReservedInstancesConfiguration_instanceFamily})
-var sMemoryDbReservedInstancesConfiguration_sizeFlexEligible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sizeFlexEligible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMemoryDbReservedInstancesConfiguration_sizeFlexEligible})
-var sMemoryDbReservedInstancesConfiguration_currentGeneration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentGeneration", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMemoryDbReservedInstancesConfiguration_currentGeneration})
-var sMetricsByTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricsByTime, Members: &mMetricsByTime, Type: smithy.ShapeTypeStructure, Ext: &eMetricsByTime})
-var sMetricsByTime_score = smithy.NewStaticSchema(smithy.StaticSchema{Member: "score", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eMetricsByTime_score})
-var sMetricsByTime_savings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savings", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eMetricsByTime_savings})
-var sMetricsByTime_spend = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spend", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eMetricsByTime_spend})
-var sMetricsByTime_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMetricsByTime_timestamp})
-var s_MetricsByTimeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricsByTimeList, Members: &m_MetricsByTimeList, Type: smithy.ShapeTypeList, Ext: &e_MetricsByTimeList})
-var s_MetricsByTimeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricsByTime, Members: &mMetricsByTime, Type: smithy.ShapeTypeStructure, Ext: &e_MetricsByTimeList_member})
-var sMixedInstanceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMixedInstanceConfiguration, Members: &mMixedInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMixedInstanceConfiguration})
-var sMixedInstanceConfiguration_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMixedInstanceConfiguration_type})
-var s_MixedInstanceConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MixedInstanceConfigurationList, Members: &m_MixedInstanceConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_MixedInstanceConfigurationList})
-var s_MixedInstanceConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMixedInstanceConfiguration, Members: &mMixedInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_MixedInstanceConfigurationList_member})
-var sNatGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNatGateway, Members: &mNatGateway, Type: smithy.ShapeTypeStructure, Ext: &eNatGateway})
-var sNatGateway_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iNatGatewayConfiguration, Members: &mNatGatewayConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNatGateway_configuration})
-var sNatGateway_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eNatGateway_costCalculation})
-var sNatGatewayConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNatGatewayConfiguration, Members: &mNatGatewayConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNatGatewayConfiguration})
-var sNatGatewayConfiguration_activeConnectionCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "activeConnectionCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eNatGatewayConfiguration_activeConnectionCount})
-var sNatGatewayConfiguration_packetsInFromSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packetsInFromSource", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eNatGatewayConfiguration_packetsInFromSource})
-var sNatGatewayConfiguration_packetsInFromDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packetsInFromDestination", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eNatGatewayConfiguration_packetsInFromDestination})
-var sOpenSearchReservedInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpenSearchReservedInstances, Members: &mOpenSearchReservedInstances, Type: smithy.ShapeTypeStructure, Ext: &eOpenSearchReservedInstances})
-var sOpenSearchReservedInstances_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iOpenSearchReservedInstancesConfiguration, Members: &mOpenSearchReservedInstancesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eOpenSearchReservedInstances_configuration})
-var sOpenSearchReservedInstances_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iReservedInstancesCostCalculation, Members: &mReservedInstancesCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eOpenSearchReservedInstances_costCalculation})
-var sOpenSearchReservedInstancesConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOpenSearchReservedInstancesConfiguration, Members: &mOpenSearchReservedInstancesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eOpenSearchReservedInstancesConfiguration})
-var sOpenSearchReservedInstancesConfiguration_accountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountScope", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenSearchReservedInstancesConfiguration_accountScope})
-var sOpenSearchReservedInstancesConfiguration_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenSearchReservedInstancesConfiguration_service})
-var sOpenSearchReservedInstancesConfiguration_term = smithy.NewStaticSchema(smithy.StaticSchema{Member: "term", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenSearchReservedInstancesConfiguration_term})
-var sOpenSearchReservedInstancesConfiguration_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenSearchReservedInstancesConfiguration_paymentOption})
-var sOpenSearchReservedInstancesConfiguration_reservedInstancesRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reservedInstancesRegion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenSearchReservedInstancesConfiguration_reservedInstancesRegion})
-var sOpenSearchReservedInstancesConfiguration_upfrontCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upfrontCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenSearchReservedInstancesConfiguration_upfrontCost})
-var sOpenSearchReservedInstancesConfiguration_monthlyRecurringCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyRecurringCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenSearchReservedInstancesConfiguration_monthlyRecurringCost})
-var sOpenSearchReservedInstancesConfiguration_normalizedUnitsToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "normalizedUnitsToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenSearchReservedInstancesConfiguration_normalizedUnitsToPurchase})
-var sOpenSearchReservedInstancesConfiguration_numberOfInstancesToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfInstancesToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenSearchReservedInstancesConfiguration_numberOfInstancesToPurchase})
-var sOpenSearchReservedInstancesConfiguration_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenSearchReservedInstancesConfiguration_instanceType})
-var sOpenSearchReservedInstancesConfiguration_currentGeneration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentGeneration", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOpenSearchReservedInstancesConfiguration_currentGeneration})
-var sOpenSearchReservedInstancesConfiguration_sizeFlexEligible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sizeFlexEligible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eOpenSearchReservedInstancesConfiguration_sizeFlexEligible})
-var sOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrder, Members: &mOrder, Type: smithy.ShapeTypeEnum, Ext: &eOrder})
-var sOrder_ASC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrder_ASC})
-var sOrder_DESC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrder_DESC})
-var sOrderBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrderBy, Members: &mOrderBy, Type: smithy.ShapeTypeStructure, Ext: &eOrderBy})
-var sOrderBy_dimension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dimension", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOrderBy_dimension})
-var sOrderBy_order = smithy.NewStaticSchema(smithy.StaticSchema{Member: "order", ID: &iOrder, Members: &mOrder, Type: smithy.ShapeTypeEnum, Ext: &eOrderBy_order})
-var sPaymentOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaymentOption, Members: &mPaymentOption, Type: smithy.ShapeTypeEnum, Ext: &ePaymentOption})
-var sPaymentOption_ALL_UPFRONT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL_UPFRONT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentOption_ALL_UPFRONT})
-var sPaymentOption_PARTIAL_UPFRONT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTIAL_UPFRONT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentOption_PARTIAL_UPFRONT})
-var sPaymentOption_NO_UPFRONT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_UPFRONT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentOption_NO_UPFRONT})
-var sPreferredCommitment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPreferredCommitment, Members: &mPreferredCommitment, Type: smithy.ShapeTypeStructure, Ext: &ePreferredCommitment})
-var sPreferredCommitment_term = smithy.NewStaticSchema(smithy.StaticSchema{Member: "term", ID: &iTerm, Members: &mTerm, Type: smithy.ShapeTypeEnum, Ext: &ePreferredCommitment_term})
-var sPreferredCommitment_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &iPaymentOption, Members: &mPaymentOption, Type: smithy.ShapeTypeEnum, Ext: &ePreferredCommitment_paymentOption})
-var sRdsDbInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRdsDbInstance, Members: &mRdsDbInstance, Type: smithy.ShapeTypeStructure, Ext: &eRdsDbInstance})
-var sRdsDbInstance_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iRdsDbInstanceConfiguration, Members: &mRdsDbInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRdsDbInstance_configuration})
-var sRdsDbInstance_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eRdsDbInstance_costCalculation})
-var sRdsDbInstanceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRdsDbInstanceConfiguration, Members: &mRdsDbInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRdsDbInstanceConfiguration})
-var sRdsDbInstanceConfiguration_instance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instance", ID: &iDbInstanceConfiguration, Members: &mDbInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRdsDbInstanceConfiguration_instance})
-var sRdsDbInstanceStorage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRdsDbInstanceStorage, Members: &mRdsDbInstanceStorage, Type: smithy.ShapeTypeStructure, Ext: &eRdsDbInstanceStorage})
-var sRdsDbInstanceStorage_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iRdsDbInstanceStorageConfiguration, Members: &mRdsDbInstanceStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRdsDbInstanceStorage_configuration})
-var sRdsDbInstanceStorage_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eRdsDbInstanceStorage_costCalculation})
-var sRdsDbInstanceStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRdsDbInstanceStorageConfiguration, Members: &mRdsDbInstanceStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRdsDbInstanceStorageConfiguration})
-var sRdsDbInstanceStorageConfiguration_storageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsDbInstanceStorageConfiguration_storageType})
-var sRdsDbInstanceStorageConfiguration_allocatedStorageInGb = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocatedStorageInGb", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRdsDbInstanceStorageConfiguration_allocatedStorageInGb})
-var sRdsDbInstanceStorageConfiguration_iops = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iops", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRdsDbInstanceStorageConfiguration_iops})
-var sRdsDbInstanceStorageConfiguration_storageThroughput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "storageThroughput", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRdsDbInstanceStorageConfiguration_storageThroughput})
-var sRdsReservedInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRdsReservedInstances, Members: &mRdsReservedInstances, Type: smithy.ShapeTypeStructure, Ext: &eRdsReservedInstances})
-var sRdsReservedInstances_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iRdsReservedInstancesConfiguration, Members: &mRdsReservedInstancesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRdsReservedInstances_configuration})
-var sRdsReservedInstances_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iReservedInstancesCostCalculation, Members: &mReservedInstancesCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eRdsReservedInstances_costCalculation})
-var sRdsReservedInstancesConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRdsReservedInstancesConfiguration, Members: &mRdsReservedInstancesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRdsReservedInstancesConfiguration})
-var sRdsReservedInstancesConfiguration_accountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountScope", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_accountScope})
-var sRdsReservedInstancesConfiguration_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_service})
-var sRdsReservedInstancesConfiguration_term = smithy.NewStaticSchema(smithy.StaticSchema{Member: "term", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_term})
-var sRdsReservedInstancesConfiguration_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_paymentOption})
-var sRdsReservedInstancesConfiguration_reservedInstancesRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reservedInstancesRegion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_reservedInstancesRegion})
-var sRdsReservedInstancesConfiguration_upfrontCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upfrontCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_upfrontCost})
-var sRdsReservedInstancesConfiguration_monthlyRecurringCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyRecurringCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_monthlyRecurringCost})
-var sRdsReservedInstancesConfiguration_normalizedUnitsToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "normalizedUnitsToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_normalizedUnitsToPurchase})
-var sRdsReservedInstancesConfiguration_numberOfInstancesToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfInstancesToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_numberOfInstancesToPurchase})
-var sRdsReservedInstancesConfiguration_instanceFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceFamily", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_instanceFamily})
-var sRdsReservedInstancesConfiguration_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_instanceType})
-var sRdsReservedInstancesConfiguration_sizeFlexEligible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sizeFlexEligible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eRdsReservedInstancesConfiguration_sizeFlexEligible})
-var sRdsReservedInstancesConfiguration_currentGeneration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentGeneration", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_currentGeneration})
-var sRdsReservedInstancesConfiguration_licenseModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "licenseModel", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_licenseModel})
-var sRdsReservedInstancesConfiguration_databaseEdition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "databaseEdition", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_databaseEdition})
-var sRdsReservedInstancesConfiguration_databaseEngine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "databaseEngine", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_databaseEngine})
-var sRdsReservedInstancesConfiguration_deploymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentOption", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRdsReservedInstancesConfiguration_deploymentOption})
-var sRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendation, Members: &mRecommendation, Type: smithy.ShapeTypeStructure, Ext: &eRecommendation})
-var sRecommendation_recommendationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_recommendationId})
-var sRecommendation_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_accountId})
-var sRecommendation_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_region})
-var sRecommendation_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_resourceId})
-var sRecommendation_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_resourceArn})
-var sRecommendation_currentResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_currentResourceType})
-var sRecommendation_recommendedResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_recommendedResourceType})
-var sRecommendation_estimatedMonthlySavings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedMonthlySavings", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRecommendation_estimatedMonthlySavings})
-var sRecommendation_estimatedSavingsPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedSavingsPercentage", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRecommendation_estimatedSavingsPercentage})
-var sRecommendation_estimatedMonthlyCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedMonthlyCost", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRecommendation_estimatedMonthlyCost})
-var sRecommendation_currencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencyCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_currencyCode})
-var sRecommendation_implementationEffort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "implementationEffort", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_implementationEffort})
-var sRecommendation_restartNeeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restartNeeded", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eRecommendation_restartNeeded})
-var sRecommendation_actionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_actionType})
-var sRecommendation_rollbackPossible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rollbackPossible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eRecommendation_rollbackPossible})
-var sRecommendation_currentResourceSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentResourceSummary", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_currentResourceSummary})
-var sRecommendation_recommendedResourceSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedResourceSummary", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendation_recommendedResourceSummary})
-var sRecommendation_lastRefreshTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastRefreshTimestamp", ID: &i_Datetime, Type: smithy.ShapeTypeTimestamp, Ext: &eRecommendation_lastRefreshTimestamp})
-var sRecommendation_recommendationLookbackPeriodInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationLookbackPeriodInDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRecommendation_recommendationLookbackPeriodInDays})
-var sRecommendation_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeEnum, Ext: &eRecommendation_source})
-var sRecommendation_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eRecommendation_tags})
-var s_RecommendationIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationIdList, Members: &m_RecommendationIdList, Type: smithy.ShapeTypeList, Ext: &e_RecommendationIdList})
-var s_RecommendationIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RecommendationIdList_member})
-var s_RecommendationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationList, Members: &m_RecommendationList, Type: smithy.ShapeTypeList, Ext: &e_RecommendationList})
-var s_RecommendationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendation, Members: &mRecommendation, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationList_member})
-var s_RecommendationSummariesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationSummariesList, Members: &m_RecommendationSummariesList, Type: smithy.ShapeTypeList, Ext: &e_RecommendationSummariesList})
-var s_RecommendationSummariesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendationSummary, Members: &mRecommendationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendationSummariesList_member})
-var sRecommendationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationSummary, Members: &mRecommendationSummary, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationSummary})
-var sRecommendationSummary_group = smithy.NewStaticSchema(smithy.StaticSchema{Member: "group", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRecommendationSummary_group})
-var sRecommendationSummary_estimatedMonthlySavings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedMonthlySavings", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRecommendationSummary_estimatedMonthlySavings})
-var sRecommendationSummary_recommendationCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRecommendationSummary_recommendationCount})
-var sRedshiftReservedInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftReservedInstances, Members: &mRedshiftReservedInstances, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftReservedInstances})
-var sRedshiftReservedInstances_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iRedshiftReservedInstancesConfiguration, Members: &mRedshiftReservedInstancesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftReservedInstances_configuration})
-var sRedshiftReservedInstances_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iReservedInstancesCostCalculation, Members: &mReservedInstancesCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftReservedInstances_costCalculation})
-var sRedshiftReservedInstancesConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedshiftReservedInstancesConfiguration, Members: &mRedshiftReservedInstancesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eRedshiftReservedInstancesConfiguration})
-var sRedshiftReservedInstancesConfiguration_accountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountScope", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRedshiftReservedInstancesConfiguration_accountScope})
-var sRedshiftReservedInstancesConfiguration_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRedshiftReservedInstancesConfiguration_service})
-var sRedshiftReservedInstancesConfiguration_term = smithy.NewStaticSchema(smithy.StaticSchema{Member: "term", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRedshiftReservedInstancesConfiguration_term})
-var sRedshiftReservedInstancesConfiguration_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRedshiftReservedInstancesConfiguration_paymentOption})
-var sRedshiftReservedInstancesConfiguration_reservedInstancesRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reservedInstancesRegion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRedshiftReservedInstancesConfiguration_reservedInstancesRegion})
-var sRedshiftReservedInstancesConfiguration_upfrontCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upfrontCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRedshiftReservedInstancesConfiguration_upfrontCost})
-var sRedshiftReservedInstancesConfiguration_monthlyRecurringCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyRecurringCost", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRedshiftReservedInstancesConfiguration_monthlyRecurringCost})
-var sRedshiftReservedInstancesConfiguration_normalizedUnitsToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "normalizedUnitsToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRedshiftReservedInstancesConfiguration_normalizedUnitsToPurchase})
-var sRedshiftReservedInstancesConfiguration_numberOfInstancesToPurchase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfInstancesToPurchase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRedshiftReservedInstancesConfiguration_numberOfInstancesToPurchase})
-var sRedshiftReservedInstancesConfiguration_instanceFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceFamily", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRedshiftReservedInstancesConfiguration_instanceFamily})
-var sRedshiftReservedInstancesConfiguration_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRedshiftReservedInstancesConfiguration_instanceType})
-var sRedshiftReservedInstancesConfiguration_sizeFlexEligible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sizeFlexEligible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eRedshiftReservedInstancesConfiguration_sizeFlexEligible})
-var sRedshiftReservedInstancesConfiguration_currentGeneration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentGeneration", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRedshiftReservedInstancesConfiguration_currentGeneration})
-var s_RegionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionList, Members: &m_RegionList, Type: smithy.ShapeTypeList, Ext: &e_RegionList})
-var s_RegionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_RegionList_member})
-var sReservedInstancesCostCalculation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReservedInstancesCostCalculation, Members: &mReservedInstancesCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eReservedInstancesCostCalculation})
-var sReservedInstancesCostCalculation_pricing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricing", ID: &iReservedInstancesPricing, Members: &mReservedInstancesPricing, Type: smithy.ShapeTypeStructure, Ext: &eReservedInstancesCostCalculation_pricing})
-var sReservedInstancesPricing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReservedInstancesPricing, Members: &mReservedInstancesPricing, Type: smithy.ShapeTypeStructure, Ext: &eReservedInstancesPricing})
-var sReservedInstancesPricing_estimatedOnDemandCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedOnDemandCost", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eReservedInstancesPricing_estimatedOnDemandCost})
-var sReservedInstancesPricing_monthlyReservationEligibleCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyReservationEligibleCost", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eReservedInstancesPricing_monthlyReservationEligibleCost})
-var sReservedInstancesPricing_savingsPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPercentage", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eReservedInstancesPricing_savingsPercentage})
-var sReservedInstancesPricing_estimatedMonthlyAmortizedReservationCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedMonthlyAmortizedReservationCost", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eReservedInstancesPricing_estimatedMonthlyAmortizedReservationCost})
-var s_ResourceArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArnList, Members: &m_ResourceArnList, Type: smithy.ShapeTypeList, Ext: &e_ResourceArnList})
-var s_ResourceArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ResourceArnList_member})
-var sResourceCostCalculation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eResourceCostCalculation})
-var sResourceCostCalculation_usages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usages", ID: &i_UsageList, Members: &m_UsageList, Type: smithy.ShapeTypeList, Ext: &eResourceCostCalculation_usages})
-var sResourceCostCalculation_pricing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricing", ID: &iResourcePricing, Members: &mResourcePricing, Type: smithy.ShapeTypeStructure, Ext: &eResourceCostCalculation_pricing})
-var sResourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceDetails, Members: &mResourceDetails, Type: smithy.ShapeTypeUnion, Ext: &eResourceDetails})
-var sResourceDetails_lambdaFunction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lambdaFunction", ID: &iLambdaFunction, Members: &mLambdaFunction, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_lambdaFunction})
-var sResourceDetails_ecsService = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ecsService", ID: &iEcsService, Members: &mEcsService, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_ecsService})
-var sResourceDetails_ec2Instance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ec2Instance", ID: &iEc2Instance, Members: &mEc2Instance, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_ec2Instance})
-var sResourceDetails_ebsVolume = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ebsVolume", ID: &iEbsVolume, Members: &mEbsVolume, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_ebsVolume})
-var sResourceDetails_ec2AutoScalingGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ec2AutoScalingGroup", ID: &iEc2AutoScalingGroup, Members: &mEc2AutoScalingGroup, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_ec2AutoScalingGroup})
-var sResourceDetails_ec2ReservedInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ec2ReservedInstances", ID: &iEc2ReservedInstances, Members: &mEc2ReservedInstances, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_ec2ReservedInstances})
-var sResourceDetails_rdsReservedInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rdsReservedInstances", ID: &iRdsReservedInstances, Members: &mRdsReservedInstances, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_rdsReservedInstances})
-var sResourceDetails_elastiCacheReservedInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "elastiCacheReservedInstances", ID: &iElastiCacheReservedInstances, Members: &mElastiCacheReservedInstances, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_elastiCacheReservedInstances})
-var sResourceDetails_openSearchReservedInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openSearchReservedInstances", ID: &iOpenSearchReservedInstances, Members: &mOpenSearchReservedInstances, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_openSearchReservedInstances})
-var sResourceDetails_redshiftReservedInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "redshiftReservedInstances", ID: &iRedshiftReservedInstances, Members: &mRedshiftReservedInstances, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_redshiftReservedInstances})
-var sResourceDetails_ec2InstanceSavingsPlans = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ec2InstanceSavingsPlans", ID: &iEc2InstanceSavingsPlans, Members: &mEc2InstanceSavingsPlans, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_ec2InstanceSavingsPlans})
-var sResourceDetails_computeSavingsPlans = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeSavingsPlans", ID: &iComputeSavingsPlans, Members: &mComputeSavingsPlans, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_computeSavingsPlans})
-var sResourceDetails_sageMakerSavingsPlans = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sageMakerSavingsPlans", ID: &iSageMakerSavingsPlans, Members: &mSageMakerSavingsPlans, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_sageMakerSavingsPlans})
-var sResourceDetails_rdsDbInstance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rdsDbInstance", ID: &iRdsDbInstance, Members: &mRdsDbInstance, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_rdsDbInstance})
-var sResourceDetails_rdsDbInstanceStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rdsDbInstanceStorage", ID: &iRdsDbInstanceStorage, Members: &mRdsDbInstanceStorage, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_rdsDbInstanceStorage})
-var sResourceDetails_auroraDbClusterStorage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "auroraDbClusterStorage", ID: &iAuroraDbClusterStorage, Members: &mAuroraDbClusterStorage, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_auroraDbClusterStorage})
-var sResourceDetails_dynamoDbReservedCapacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dynamoDbReservedCapacity", ID: &iDynamoDbReservedCapacity, Members: &mDynamoDbReservedCapacity, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_dynamoDbReservedCapacity})
-var sResourceDetails_memoryDbReservedInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryDbReservedInstances", ID: &iMemoryDbReservedInstances, Members: &mMemoryDbReservedInstances, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_memoryDbReservedInstances})
-var sResourceDetails_natGateway = smithy.NewStaticSchema(smithy.StaticSchema{Member: "natGateway", ID: &iNatGateway, Members: &mNatGateway, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_natGateway})
-var sResourceDetails_dynamoDbTable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dynamoDbTable", ID: &iDynamoDbTable, Members: &mDynamoDbTable, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_dynamoDbTable})
-var sResourceDetails_elastiCacheCluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "elastiCacheCluster", ID: &iElastiCacheCluster, Members: &mElastiCacheCluster, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_elastiCacheCluster})
-var sResourceDetails_memoryDbCluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryDbCluster", ID: &iMemoryDbCluster, Members: &mMemoryDbCluster, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_memoryDbCluster})
-var sResourceDetails_documentDbCluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "documentDbCluster", ID: &iDocumentDbCluster, Members: &mDocumentDbCluster, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_documentDbCluster})
-var sResourceDetails_workSpaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "workSpaces", ID: &iWorkSpaces, Members: &mWorkSpaces, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_workSpaces})
-var sResourceDetails_sageMakerEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sageMakerEndpoint", ID: &iSageMakerEndpoint, Members: &mSageMakerEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eResourceDetails_sageMakerEndpoint})
-var s_ResourceIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceIdList, Members: &m_ResourceIdList, Type: smithy.ShapeTypeList, Ext: &e_ResourceIdList})
-var s_ResourceIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ResourceIdList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourcePricing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourcePricing, Members: &mResourcePricing, Type: smithy.ShapeTypeStructure, Ext: &eResourcePricing})
-var sResourcePricing_estimatedCostBeforeDiscounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedCostBeforeDiscounts", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eResourcePricing_estimatedCostBeforeDiscounts})
-var sResourcePricing_estimatedNetUnusedAmortizedCommitments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedNetUnusedAmortizedCommitments", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eResourcePricing_estimatedNetUnusedAmortizedCommitments})
-var sResourcePricing_estimatedDiscounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedDiscounts", ID: &iEstimatedDiscounts, Members: &mEstimatedDiscounts, Type: smithy.ShapeTypeStructure, Ext: &eResourcePricing_estimatedDiscounts})
-var sResourcePricing_estimatedCostAfterDiscounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedCostAfterDiscounts", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eResourcePricing_estimatedCostAfterDiscounts})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_EC2_INSTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2_INSTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_EC2_INSTANCE})
-var sResourceType_LAMBDA_FUNCTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAMBDA_FUNCTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_LAMBDA_FUNCTION})
-var sResourceType_EBS_VOLUME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EBS_VOLUME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_EBS_VOLUME})
-var sResourceType_ECS_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECS_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_ECS_SERVICE})
-var sResourceType_EC2_AUTO_SCALING_GROUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2_AUTO_SCALING_GROUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_EC2_AUTO_SCALING_GROUP})
-var sResourceType_EC2_INSTANCE_SAVINGS_PLANS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2_INSTANCE_SAVINGS_PLANS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_EC2_INSTANCE_SAVINGS_PLANS})
-var sResourceType_COMPUTE_SAVINGS_PLANS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPUTE_SAVINGS_PLANS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_COMPUTE_SAVINGS_PLANS})
-var sResourceType_SAGE_MAKER_SAVINGS_PLANS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAGE_MAKER_SAVINGS_PLANS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_SAGE_MAKER_SAVINGS_PLANS})
-var sResourceType_EC2_RESERVED_INSTANCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2_RESERVED_INSTANCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_EC2_RESERVED_INSTANCES})
-var sResourceType_RDS_RESERVED_INSTANCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDS_RESERVED_INSTANCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_RDS_RESERVED_INSTANCES})
-var sResourceType_OPEN_SEARCH_RESERVED_INSTANCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPEN_SEARCH_RESERVED_INSTANCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_OPEN_SEARCH_RESERVED_INSTANCES})
-var sResourceType_REDSHIFT_RESERVED_INSTANCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REDSHIFT_RESERVED_INSTANCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_REDSHIFT_RESERVED_INSTANCES})
-var sResourceType_ELASTI_CACHE_RESERVED_INSTANCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTI_CACHE_RESERVED_INSTANCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_ELASTI_CACHE_RESERVED_INSTANCES})
-var sResourceType_RDS_DB_INSTANCE_STORAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDS_DB_INSTANCE_STORAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_RDS_DB_INSTANCE_STORAGE})
-var sResourceType_RDS_DB_INSTANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RDS_DB_INSTANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_RDS_DB_INSTANCE})
-var sResourceType_AURORA_DB_CLUSTER_STORAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AURORA_DB_CLUSTER_STORAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_AURORA_DB_CLUSTER_STORAGE})
-var sResourceType_DYNAMO_DB_RESERVED_CAPACITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DYNAMO_DB_RESERVED_CAPACITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_DYNAMO_DB_RESERVED_CAPACITY})
-var sResourceType_MEMORY_DB_RESERVED_INSTANCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEMORY_DB_RESERVED_INSTANCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_MEMORY_DB_RESERVED_INSTANCES})
-var sResourceType_NAT_GATEWAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAT_GATEWAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_NAT_GATEWAY})
-var sResourceType_DYNAMO_DB_TABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DYNAMO_DB_TABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_DYNAMO_DB_TABLE})
-var sResourceType_ELASTI_CACHE_CLUSTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTI_CACHE_CLUSTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_ELASTI_CACHE_CLUSTER})
-var sResourceType_MEMORY_DB_CLUSTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEMORY_DB_CLUSTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_MEMORY_DB_CLUSTER})
-var sResourceType_DOCUMENT_DB_CLUSTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT_DB_CLUSTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_DOCUMENT_DB_CLUSTER})
-var sResourceType_WORK_SPACES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORK_SPACES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_WORK_SPACES})
-var sResourceType_SAGE_MAKER_ENDPOINT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAGE_MAKER_ENDPOINT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_SAGE_MAKER_ENDPOINT})
-var s_ResourceTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTypeList, Members: &m_ResourceTypeList, Type: smithy.ShapeTypeList, Ext: &e_ResourceTypeList})
-var s_ResourceTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &e_ResourceTypeList_member})
-var sSageMakerEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSageMakerEndpoint, Members: &mSageMakerEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerEndpoint})
-var sSageMakerEndpoint_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerEndpoint_costCalculation})
-var sSageMakerSavingsPlans = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSageMakerSavingsPlans, Members: &mSageMakerSavingsPlans, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerSavingsPlans})
-var sSageMakerSavingsPlans_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iSageMakerSavingsPlansConfiguration, Members: &mSageMakerSavingsPlansConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerSavingsPlans_configuration})
-var sSageMakerSavingsPlans_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iSavingsPlansCostCalculation, Members: &mSavingsPlansCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerSavingsPlans_costCalculation})
-var sSageMakerSavingsPlansConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSageMakerSavingsPlansConfiguration, Members: &mSageMakerSavingsPlansConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSageMakerSavingsPlansConfiguration})
-var sSageMakerSavingsPlansConfiguration_accountScope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountScope", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerSavingsPlansConfiguration_accountScope})
-var sSageMakerSavingsPlansConfiguration_term = smithy.NewStaticSchema(smithy.StaticSchema{Member: "term", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerSavingsPlansConfiguration_term})
-var sSageMakerSavingsPlansConfiguration_paymentOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentOption", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerSavingsPlansConfiguration_paymentOption})
-var sSageMakerSavingsPlansConfiguration_hourlyCommitment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hourlyCommitment", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSageMakerSavingsPlansConfiguration_hourlyCommitment})
-var sSavingsEstimationMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsEstimationMode, Members: &mSavingsEstimationMode, Type: smithy.ShapeTypeEnum, Ext: &eSavingsEstimationMode})
-var sSavingsEstimationMode_BEFORE_DISCOUNTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEFORE_DISCOUNTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsEstimationMode_BEFORE_DISCOUNTS})
-var sSavingsEstimationMode_AFTER_DISCOUNTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AFTER_DISCOUNTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSavingsEstimationMode_AFTER_DISCOUNTS})
-var sSavingsPlansCostCalculation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlansCostCalculation, Members: &mSavingsPlansCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansCostCalculation})
-var sSavingsPlansCostCalculation_pricing = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricing", ID: &iSavingsPlansPricing, Members: &mSavingsPlansPricing, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansCostCalculation_pricing})
-var sSavingsPlansPricing = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSavingsPlansPricing, Members: &mSavingsPlansPricing, Type: smithy.ShapeTypeStructure, Ext: &eSavingsPlansPricing})
-var sSavingsPlansPricing_monthlySavingsPlansEligibleCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlySavingsPlansEligibleCost", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSavingsPlansPricing_monthlySavingsPlansEligibleCost})
-var sSavingsPlansPricing_estimatedMonthlyCommitment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedMonthlyCommitment", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSavingsPlansPricing_estimatedMonthlyCommitment})
-var sSavingsPlansPricing_savingsPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPercentage", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSavingsPlansPricing_savingsPercentage})
-var sSavingsPlansPricing_estimatedOnDemandCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedOnDemandCost", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSavingsPlansPricing_estimatedOnDemandCost})
-var sSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeEnum, Ext: &eSource})
-var sSource_COMPUTE_OPTIMIZER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPUTE_OPTIMIZER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSource_COMPUTE_OPTIMIZER})
-var sSource_COST_EXPLORER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COST_EXPLORER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSource_COST_EXPLORER})
-var sStorageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStorageConfiguration, Members: &mStorageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStorageConfiguration})
-var sStorageConfiguration_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStorageConfiguration_type})
-var sStorageConfiguration_sizeInGb = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sizeInGb", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eStorageConfiguration_sizeInGb})
-var sSummaryMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSummaryMetrics, Members: &mSummaryMetrics, Type: smithy.ShapeTypeEnum, Ext: &eSummaryMetrics})
-var sSummaryMetrics_SAVINGS_PERCENTAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAVINGS_PERCENTAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSummaryMetrics_SAVINGS_PERCENTAGE})
-var s_SummaryMetricsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SummaryMetricsList, Members: &m_SummaryMetricsList, Type: smithy.ShapeTypeList, Ext: &e_SummaryMetricsList})
-var s_SummaryMetricsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSummaryMetrics, Members: &mSummaryMetrics, Type: smithy.ShapeTypeEnum, Ext: &e_SummaryMetricsList_member})
-var sSummaryMetricsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSummaryMetricsResult, Members: &mSummaryMetricsResult, Type: smithy.ShapeTypeStructure, Ext: &eSummaryMetricsResult})
-var sSummaryMetricsResult_savingsPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsPercentage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSummaryMetricsResult_savingsPercentage})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var sTerm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTerm, Members: &mTerm, Type: smithy.ShapeTypeEnum, Ext: &eTerm})
-var sTerm_ONE_YEAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_YEAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTerm_ONE_YEAR})
-var sTerm_THREE_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THREE_YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTerm_THREE_YEARS})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sTimePeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eTimePeriod})
-var sTimePeriod_start = smithy.NewStaticSchema(smithy.StaticSchema{Member: "start", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTimePeriod_start})
-var sTimePeriod_end = smithy.NewStaticSchema(smithy.StaticSchema{Member: "end", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTimePeriod_end})
-var sUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsage, Members: &mUsage, Type: smithy.ShapeTypeStructure, Ext: &eUsage})
-var sUsage_usageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUsage_usageType})
-var sUsage_usageAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageAmount", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eUsage_usageAmount})
-var sUsage_operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUsage_operation})
-var sUsage_productCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "productCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUsage_productCode})
-var sUsage_unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unit", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUsage_unit})
-var s_UsageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsageList, Members: &m_UsageList, Type: smithy.ShapeTypeList, Ext: &e_UsageList})
-var s_UsageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUsage, Members: &mUsage, Type: smithy.ShapeTypeStructure, Ext: &e_UsageList_member})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_ValidationExceptionDetails, Members: &m_ValidationExceptionDetails, Type: smithy.ShapeTypeList, Ext: &eValidationException_fields})
-var sValidationExceptionDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionDetail, Members: &mValidationExceptionDetail, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionDetail})
-var sValidationExceptionDetail_fieldName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionDetail_fieldName})
-var sValidationExceptionDetail_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionDetail_message})
-var s_ValidationExceptionDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionDetails, Members: &m_ValidationExceptionDetails, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionDetails})
-var s_ValidationExceptionDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionDetail, Members: &mValidationExceptionDetail, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionDetails_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sWorkSpaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkSpaces, Members: &mWorkSpaces, Type: smithy.ShapeTypeStructure, Ext: &eWorkSpaces})
-var sWorkSpaces_costCalculation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculation", ID: &iResourceCostCalculation, Members: &mResourceCostCalculation, Type: smithy.ShapeTypeStructure, Ext: &eWorkSpaces_costCalculation})
-var sGetPreferencesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPreferencesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPreferencesRequest})
-var sGetPreferencesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPreferencesResponse, Members: &mGetPreferencesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPreferencesResponse})
-var sGetPreferencesResponse_savingsEstimationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsEstimationMode", ID: &iSavingsEstimationMode, Members: &mSavingsEstimationMode, Type: smithy.ShapeTypeEnum, Ext: &eGetPreferencesResponse_savingsEstimationMode})
-var sGetPreferencesResponse_memberAccountDiscountVisibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memberAccountDiscountVisibility", ID: &iMemberAccountDiscountVisibility, Members: &mMemberAccountDiscountVisibility, Type: smithy.ShapeTypeEnum, Ext: &eGetPreferencesResponse_memberAccountDiscountVisibility})
-var sGetPreferencesResponse_preferredCommitment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredCommitment", ID: &iPreferredCommitment, Members: &mPreferredCommitment, Type: smithy.ShapeTypeStructure, Ext: &eGetPreferencesResponse_preferredCommitment})
-var sGetRecommendationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecommendationRequest, Members: &mGetRecommendationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRecommendationRequest})
-var sGetRecommendationRequest_recommendationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRecommendationRequest_recommendationId})
-var sGetRecommendationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRecommendationResponse, Members: &mGetRecommendationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRecommendationResponse})
-var sGetRecommendationResponse_recommendationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRecommendationResponse_recommendationId})
-var sGetRecommendationResponse_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRecommendationResponse_resourceId})
-var sGetRecommendationResponse_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRecommendationResponse_resourceArn})
-var sGetRecommendationResponse_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRecommendationResponse_accountId})
-var sGetRecommendationResponse_currencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencyCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRecommendationResponse_currencyCode})
-var sGetRecommendationResponse_recommendationLookbackPeriodInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationLookbackPeriodInDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetRecommendationResponse_recommendationLookbackPeriodInDays})
-var sGetRecommendationResponse_costCalculationLookbackPeriodInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costCalculationLookbackPeriodInDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetRecommendationResponse_costCalculationLookbackPeriodInDays})
-var sGetRecommendationResponse_estimatedSavingsPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedSavingsPercentage", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eGetRecommendationResponse_estimatedSavingsPercentage})
-var sGetRecommendationResponse_estimatedSavingsOverCostCalculationLookbackPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedSavingsOverCostCalculationLookbackPeriod", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eGetRecommendationResponse_estimatedSavingsOverCostCalculationLookbackPeriod})
-var sGetRecommendationResponse_currentResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentResourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eGetRecommendationResponse_currentResourceType})
-var sGetRecommendationResponse_recommendedResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedResourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eGetRecommendationResponse_recommendedResourceType})
-var sGetRecommendationResponse_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRecommendationResponse_region})
-var sGetRecommendationResponse_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iSource, Members: &mSource, Type: smithy.ShapeTypeEnum, Ext: &eGetRecommendationResponse_source})
-var sGetRecommendationResponse_lastRefreshTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastRefreshTimestamp", ID: &i_Datetime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRecommendationResponse_lastRefreshTimestamp})
-var sGetRecommendationResponse_estimatedMonthlySavings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedMonthlySavings", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eGetRecommendationResponse_estimatedMonthlySavings})
-var sGetRecommendationResponse_estimatedMonthlyCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedMonthlyCost", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eGetRecommendationResponse_estimatedMonthlyCost})
-var sGetRecommendationResponse_implementationEffort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "implementationEffort", ID: &iImplementationEffort, Members: &mImplementationEffort, Type: smithy.ShapeTypeEnum, Ext: &eGetRecommendationResponse_implementationEffort})
-var sGetRecommendationResponse_restartNeeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "restartNeeded", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetRecommendationResponse_restartNeeded})
-var sGetRecommendationResponse_actionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionType", ID: &iActionType, Members: &mActionType, Type: smithy.ShapeTypeEnum, Ext: &eGetRecommendationResponse_actionType})
-var sGetRecommendationResponse_rollbackPossible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rollbackPossible", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetRecommendationResponse_rollbackPossible})
-var sGetRecommendationResponse_currentResourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentResourceDetails", ID: &iResourceDetails, Members: &mResourceDetails, Type: smithy.ShapeTypeUnion, Ext: &eGetRecommendationResponse_currentResourceDetails})
-var sGetRecommendationResponse_recommendedResourceDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedResourceDetails", ID: &iResourceDetails, Members: &mResourceDetails, Type: smithy.ShapeTypeUnion, Ext: &eGetRecommendationResponse_recommendedResourceDetails})
-var sGetRecommendationResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eGetRecommendationResponse_tags})
-var sListEfficiencyMetricsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEfficiencyMetricsRequest, Members: &mListEfficiencyMetricsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEfficiencyMetricsRequest})
-var sListEfficiencyMetricsRequest_groupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEfficiencyMetricsRequest_groupBy})
-var sListEfficiencyMetricsRequest_granularity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "granularity", ID: &iGranularityType, Members: &mGranularityType, Type: smithy.ShapeTypeEnum, Ext: &eListEfficiencyMetricsRequest_granularity})
-var sListEfficiencyMetricsRequest_timePeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timePeriod", ID: &iTimePeriod, Members: &mTimePeriod, Type: smithy.ShapeTypeStructure, Ext: &eListEfficiencyMetricsRequest_timePeriod})
-var sListEfficiencyMetricsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListEfficiencyMetricsRequest_maxResults})
-var sListEfficiencyMetricsRequest_orderBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "orderBy", ID: &iOrderBy, Members: &mOrderBy, Type: smithy.ShapeTypeStructure, Ext: &eListEfficiencyMetricsRequest_orderBy})
-var sListEfficiencyMetricsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEfficiencyMetricsRequest_nextToken})
-var sListEfficiencyMetricsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEfficiencyMetricsResponse, Members: &mListEfficiencyMetricsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEfficiencyMetricsResponse})
-var sListEfficiencyMetricsResponse_efficiencyMetricsByGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "efficiencyMetricsByGroup", ID: &i_EfficiencyMetricsByGroupList, Members: &m_EfficiencyMetricsByGroupList, Type: smithy.ShapeTypeList, Ext: &eListEfficiencyMetricsResponse_efficiencyMetricsByGroup})
-var sListEfficiencyMetricsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEfficiencyMetricsResponse_nextToken})
-var sListEnrollmentStatusesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnrollmentStatusesRequest, Members: &mListEnrollmentStatusesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEnrollmentStatusesRequest})
-var sListEnrollmentStatusesRequest_includeOrganizationInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeOrganizationInfo", ID: &pPrimitiveBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eListEnrollmentStatusesRequest_includeOrganizationInfo})
-var sListEnrollmentStatusesRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eListEnrollmentStatusesRequest_accountId})
-var sListEnrollmentStatusesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEnrollmentStatusesRequest_nextToken})
-var sListEnrollmentStatusesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListEnrollmentStatusesRequest_maxResults})
-var sListEnrollmentStatusesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnrollmentStatusesResponse, Members: &mListEnrollmentStatusesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEnrollmentStatusesResponse})
-var sListEnrollmentStatusesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_AccountEnrollmentStatuses, Members: &m_AccountEnrollmentStatuses, Type: smithy.ShapeTypeList, Ext: &eListEnrollmentStatusesResponse_items})
-var sListEnrollmentStatusesResponse_includeMemberAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeMemberAccounts", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eListEnrollmentStatusesResponse_includeMemberAccounts})
-var sListEnrollmentStatusesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListEnrollmentStatusesResponse_nextToken})
-var sListRecommendationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationsRequest, Members: &mListRecommendationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationsRequest})
-var sListRecommendationsRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationsRequest_filter})
-var sListRecommendationsRequest_orderBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "orderBy", ID: &iOrderBy, Members: &mOrderBy, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationsRequest_orderBy})
-var sListRecommendationsRequest_includeAllRecommendations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeAllRecommendations", ID: &pPrimitiveBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eListRecommendationsRequest_includeAllRecommendations})
-var sListRecommendationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRecommendationsRequest_maxResults})
-var sListRecommendationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsRequest_nextToken})
-var sListRecommendationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationsResponse, Members: &mListRecommendationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationsResponse})
-var sListRecommendationsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_RecommendationList, Members: &m_RecommendationList, Type: smithy.ShapeTypeList, Ext: &eListRecommendationsResponse_items})
-var sListRecommendationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRecommendationsResponse_nextToken})
-var sListRecommendationSummariesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationSummariesRequest, Members: &mListRecommendationSummariesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationSummariesRequest})
-var sListRecommendationSummariesRequest_filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filter", ID: &iFilter, Members: &mFilter, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationSummariesRequest_filter})
-var sListRecommendationSummariesRequest_groupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRecommendationSummariesRequest_groupBy})
-var sListRecommendationSummariesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListRecommendationSummariesRequest_maxResults})
-var sListRecommendationSummariesRequest_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &i_SummaryMetricsList, Members: &m_SummaryMetricsList, Type: smithy.ShapeTypeList, Ext: &eListRecommendationSummariesRequest_metrics})
-var sListRecommendationSummariesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRecommendationSummariesRequest_nextToken})
-var sListRecommendationSummariesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRecommendationSummariesResponse, Members: &mListRecommendationSummariesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationSummariesResponse})
-var sListRecommendationSummariesResponse_estimatedTotalDedupedSavings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedTotalDedupedSavings", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eListRecommendationSummariesResponse_estimatedTotalDedupedSavings})
-var sListRecommendationSummariesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_RecommendationSummariesList, Members: &m_RecommendationSummariesList, Type: smithy.ShapeTypeList, Ext: &eListRecommendationSummariesResponse_items})
-var sListRecommendationSummariesResponse_groupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRecommendationSummariesResponse_groupBy})
-var sListRecommendationSummariesResponse_currencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencyCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRecommendationSummariesResponse_currencyCode})
-var sListRecommendationSummariesResponse_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &iSummaryMetricsResult, Members: &mSummaryMetricsResult, Type: smithy.ShapeTypeStructure, Ext: &eListRecommendationSummariesResponse_metrics})
-var sListRecommendationSummariesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRecommendationSummariesResponse_nextToken})
-var sUpdateEnrollmentStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnrollmentStatusRequest, Members: &mUpdateEnrollmentStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnrollmentStatusRequest})
-var sUpdateEnrollmentStatusRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEnrollmentStatus, Members: &mEnrollmentStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateEnrollmentStatusRequest_status})
-var sUpdateEnrollmentStatusRequest_includeMemberAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeMemberAccounts", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateEnrollmentStatusRequest_includeMemberAccounts})
-var sUpdateEnrollmentStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnrollmentStatusResponse, Members: &mUpdateEnrollmentStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnrollmentStatusResponse})
-var sUpdateEnrollmentStatusResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateEnrollmentStatusResponse_status})
-var sUpdatePreferencesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePreferencesRequest, Members: &mUpdatePreferencesRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePreferencesRequest})
-var sUpdatePreferencesRequest_savingsEstimationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsEstimationMode", ID: &iSavingsEstimationMode, Members: &mSavingsEstimationMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePreferencesRequest_savingsEstimationMode})
-var sUpdatePreferencesRequest_memberAccountDiscountVisibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memberAccountDiscountVisibility", ID: &iMemberAccountDiscountVisibility, Members: &mMemberAccountDiscountVisibility, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePreferencesRequest_memberAccountDiscountVisibility})
-var sUpdatePreferencesRequest_preferredCommitment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredCommitment", ID: &iPreferredCommitment, Members: &mPreferredCommitment, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePreferencesRequest_preferredCommitment})
-var sUpdatePreferencesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePreferencesResponse, Members: &mUpdatePreferencesResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePreferencesResponse})
-var sUpdatePreferencesResponse_savingsEstimationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "savingsEstimationMode", ID: &iSavingsEstimationMode, Members: &mSavingsEstimationMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePreferencesResponse_savingsEstimationMode})
-var sUpdatePreferencesResponse_memberAccountDiscountVisibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memberAccountDiscountVisibility", ID: &iMemberAccountDiscountVisibility, Members: &mMemberAccountDiscountVisibility, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePreferencesResponse_memberAccountDiscountVisibility})
-var sUpdatePreferencesResponse_preferredCommitment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferredCommitment", ID: &iPreferredCommitment, Members: &mPreferredCommitment, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePreferencesResponse_preferredCommitment})
-
-var GetPreferences = &sGetPreferences
-
-var GetRecommendation = &sGetRecommendation
-
-var ListEfficiencyMetrics = &sListEfficiencyMetrics
-
-var ListEnrollmentStatuses = &sListEnrollmentStatuses
-
-var ListRecommendations = &sListRecommendations
-
-var ListRecommendationSummaries = &sListRecommendationSummaries
-
-var UpdateEnrollmentStatus = &sUpdateEnrollmentStatus
-
-var UpdatePreferences = &sUpdatePreferences
-
-var _CostOptimizationHubService = &s_CostOptimizationHubService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AccountEnrollmentStatus = &sAccountEnrollmentStatus
-var AccountEnrollmentStatus_accountId = &sAccountEnrollmentStatus_accountId
-var AccountEnrollmentStatus_status = &sAccountEnrollmentStatus_status
-var AccountEnrollmentStatus_lastUpdatedTimestamp = &sAccountEnrollmentStatus_lastUpdatedTimestamp
-var AccountEnrollmentStatus_createdTimestamp = &sAccountEnrollmentStatus_createdTimestamp
-
-var _AccountEnrollmentStatuses = &s_AccountEnrollmentStatuses
-var _AccountEnrollmentStatuses_member = &s_AccountEnrollmentStatuses_member
-
-var _AccountId = &s_AccountId
-
-var _AccountIdList = &s_AccountIdList
-var _AccountIdList_member = &s_AccountIdList_member
-
-var ActionType = &sActionType
-var ActionType_RIGHTSIZE = &sActionType_RIGHTSIZE
-var ActionType_STOP = &sActionType_STOP
-var ActionType_UPGRADE = &sActionType_UPGRADE
-var ActionType_PURCHASE_SAVINGS_PLANS = &sActionType_PURCHASE_SAVINGS_PLANS
-var ActionType_PURCHASE_RESERVED_INSTANCES = &sActionType_PURCHASE_RESERVED_INSTANCES
-var ActionType_MIGRATE_TO_GRAVITON = &sActionType_MIGRATE_TO_GRAVITON
-var ActionType_DELETE = &sActionType_DELETE
-var ActionType_SCALE_IN = &sActionType_SCALE_IN
-
-var _ActionTypeList = &s_ActionTypeList
-var _ActionTypeList_member = &s_ActionTypeList_member
-
-var AllocationStrategy = &sAllocationStrategy
-var AllocationStrategy_PRIORITIZED = &sAllocationStrategy_PRIORITIZED
-var AllocationStrategy_LOWEST_PRICE = &sAllocationStrategy_LOWEST_PRICE
-
-var AuroraDbClusterStorage = &sAuroraDbClusterStorage
-var AuroraDbClusterStorage_configuration = &sAuroraDbClusterStorage_configuration
-var AuroraDbClusterStorage_costCalculation = &sAuroraDbClusterStorage_costCalculation
-
-var AuroraDbClusterStorageConfiguration = &sAuroraDbClusterStorageConfiguration
-var AuroraDbClusterStorageConfiguration_storageType = &sAuroraDbClusterStorageConfiguration_storageType
-
-var BlockStoragePerformanceConfiguration = &sBlockStoragePerformanceConfiguration
-var BlockStoragePerformanceConfiguration_iops = &sBlockStoragePerformanceConfiguration_iops
-var BlockStoragePerformanceConfiguration_throughput = &sBlockStoragePerformanceConfiguration_throughput
-
-var ComputeConfiguration = &sComputeConfiguration
-var ComputeConfiguration_vCpu = &sComputeConfiguration_vCpu
-var ComputeConfiguration_memorySizeInMB = &sComputeConfiguration_memorySizeInMB
-var ComputeConfiguration_architecture = &sComputeConfiguration_architecture
-var ComputeConfiguration_platform = &sComputeConfiguration_platform
-
-var ComputeSavingsPlans = &sComputeSavingsPlans
-var ComputeSavingsPlans_configuration = &sComputeSavingsPlans_configuration
-var ComputeSavingsPlans_costCalculation = &sComputeSavingsPlans_costCalculation
-
-var ComputeSavingsPlansConfiguration = &sComputeSavingsPlansConfiguration
-var ComputeSavingsPlansConfiguration_accountScope = &sComputeSavingsPlansConfiguration_accountScope
-var ComputeSavingsPlansConfiguration_term = &sComputeSavingsPlansConfiguration_term
-var ComputeSavingsPlansConfiguration_paymentOption = &sComputeSavingsPlansConfiguration_paymentOption
-var ComputeSavingsPlansConfiguration_hourlyCommitment = &sComputeSavingsPlansConfiguration_hourlyCommitment
-
-var _Datetime = &s_Datetime
-
-var DbInstanceConfiguration = &sDbInstanceConfiguration
-var DbInstanceConfiguration_dbInstanceClass = &sDbInstanceConfiguration_dbInstanceClass
-
-var DocumentDbCluster = &sDocumentDbCluster
-var DocumentDbCluster_costCalculation = &sDocumentDbCluster_costCalculation
-
-var DynamoDbReservedCapacity = &sDynamoDbReservedCapacity
-var DynamoDbReservedCapacity_configuration = &sDynamoDbReservedCapacity_configuration
-var DynamoDbReservedCapacity_costCalculation = &sDynamoDbReservedCapacity_costCalculation
-
-var DynamoDbReservedCapacityConfiguration = &sDynamoDbReservedCapacityConfiguration
-var DynamoDbReservedCapacityConfiguration_accountScope = &sDynamoDbReservedCapacityConfiguration_accountScope
-var DynamoDbReservedCapacityConfiguration_service = &sDynamoDbReservedCapacityConfiguration_service
-var DynamoDbReservedCapacityConfiguration_term = &sDynamoDbReservedCapacityConfiguration_term
-var DynamoDbReservedCapacityConfiguration_paymentOption = &sDynamoDbReservedCapacityConfiguration_paymentOption
-var DynamoDbReservedCapacityConfiguration_reservedInstancesRegion = &sDynamoDbReservedCapacityConfiguration_reservedInstancesRegion
-var DynamoDbReservedCapacityConfiguration_upfrontCost = &sDynamoDbReservedCapacityConfiguration_upfrontCost
-var DynamoDbReservedCapacityConfiguration_monthlyRecurringCost = &sDynamoDbReservedCapacityConfiguration_monthlyRecurringCost
-var DynamoDbReservedCapacityConfiguration_numberOfCapacityUnitsToPurchase = &sDynamoDbReservedCapacityConfiguration_numberOfCapacityUnitsToPurchase
-var DynamoDbReservedCapacityConfiguration_capacityUnits = &sDynamoDbReservedCapacityConfiguration_capacityUnits
-
-var DynamoDbTable = &sDynamoDbTable
-var DynamoDbTable_costCalculation = &sDynamoDbTable_costCalculation
-
-var EbsVolume = &sEbsVolume
-var EbsVolume_configuration = &sEbsVolume_configuration
-var EbsVolume_costCalculation = &sEbsVolume_costCalculation
-
-var EbsVolumeConfiguration = &sEbsVolumeConfiguration
-var EbsVolumeConfiguration_storage = &sEbsVolumeConfiguration_storage
-var EbsVolumeConfiguration_performance = &sEbsVolumeConfiguration_performance
-var EbsVolumeConfiguration_attachmentState = &sEbsVolumeConfiguration_attachmentState
-
-var Ec2AutoScalingGroup = &sEc2AutoScalingGroup
-var Ec2AutoScalingGroup_configuration = &sEc2AutoScalingGroup_configuration
-var Ec2AutoScalingGroup_costCalculation = &sEc2AutoScalingGroup_costCalculation
-
-var Ec2AutoScalingGroupConfiguration = &sEc2AutoScalingGroupConfiguration
-var Ec2AutoScalingGroupConfiguration_instance = &sEc2AutoScalingGroupConfiguration_instance
-var Ec2AutoScalingGroupConfiguration_mixedInstances = &sEc2AutoScalingGroupConfiguration_mixedInstances
-var Ec2AutoScalingGroupConfiguration_type = &sEc2AutoScalingGroupConfiguration_type
-var Ec2AutoScalingGroupConfiguration_allocationStrategy = &sEc2AutoScalingGroupConfiguration_allocationStrategy
-
-var Ec2AutoScalingGroupType = &sEc2AutoScalingGroupType
-var Ec2AutoScalingGroupType_SINGLE_INSTANCE_TYPE = &sEc2AutoScalingGroupType_SINGLE_INSTANCE_TYPE
-var Ec2AutoScalingGroupType_MIXED_INSTANCE_TYPES = &sEc2AutoScalingGroupType_MIXED_INSTANCE_TYPES
-
-var Ec2Instance = &sEc2Instance
-var Ec2Instance_configuration = &sEc2Instance_configuration
-var Ec2Instance_costCalculation = &sEc2Instance_costCalculation
-
-var Ec2InstanceConfiguration = &sEc2InstanceConfiguration
-var Ec2InstanceConfiguration_instance = &sEc2InstanceConfiguration_instance
-
-var Ec2InstanceSavingsPlans = &sEc2InstanceSavingsPlans
-var Ec2InstanceSavingsPlans_configuration = &sEc2InstanceSavingsPlans_configuration
-var Ec2InstanceSavingsPlans_costCalculation = &sEc2InstanceSavingsPlans_costCalculation
-
-var Ec2InstanceSavingsPlansConfiguration = &sEc2InstanceSavingsPlansConfiguration
-var Ec2InstanceSavingsPlansConfiguration_accountScope = &sEc2InstanceSavingsPlansConfiguration_accountScope
-var Ec2InstanceSavingsPlansConfiguration_term = &sEc2InstanceSavingsPlansConfiguration_term
-var Ec2InstanceSavingsPlansConfiguration_paymentOption = &sEc2InstanceSavingsPlansConfiguration_paymentOption
-var Ec2InstanceSavingsPlansConfiguration_hourlyCommitment = &sEc2InstanceSavingsPlansConfiguration_hourlyCommitment
-var Ec2InstanceSavingsPlansConfiguration_instanceFamily = &sEc2InstanceSavingsPlansConfiguration_instanceFamily
-var Ec2InstanceSavingsPlansConfiguration_savingsPlansRegion = &sEc2InstanceSavingsPlansConfiguration_savingsPlansRegion
-
-var Ec2ReservedInstances = &sEc2ReservedInstances
-var Ec2ReservedInstances_configuration = &sEc2ReservedInstances_configuration
-var Ec2ReservedInstances_costCalculation = &sEc2ReservedInstances_costCalculation
-
-var Ec2ReservedInstancesConfiguration = &sEc2ReservedInstancesConfiguration
-var Ec2ReservedInstancesConfiguration_accountScope = &sEc2ReservedInstancesConfiguration_accountScope
-var Ec2ReservedInstancesConfiguration_service = &sEc2ReservedInstancesConfiguration_service
-var Ec2ReservedInstancesConfiguration_term = &sEc2ReservedInstancesConfiguration_term
-var Ec2ReservedInstancesConfiguration_paymentOption = &sEc2ReservedInstancesConfiguration_paymentOption
-var Ec2ReservedInstancesConfiguration_reservedInstancesRegion = &sEc2ReservedInstancesConfiguration_reservedInstancesRegion
-var Ec2ReservedInstancesConfiguration_upfrontCost = &sEc2ReservedInstancesConfiguration_upfrontCost
-var Ec2ReservedInstancesConfiguration_monthlyRecurringCost = &sEc2ReservedInstancesConfiguration_monthlyRecurringCost
-var Ec2ReservedInstancesConfiguration_normalizedUnitsToPurchase = &sEc2ReservedInstancesConfiguration_normalizedUnitsToPurchase
-var Ec2ReservedInstancesConfiguration_numberOfInstancesToPurchase = &sEc2ReservedInstancesConfiguration_numberOfInstancesToPurchase
-var Ec2ReservedInstancesConfiguration_offeringClass = &sEc2ReservedInstancesConfiguration_offeringClass
-var Ec2ReservedInstancesConfiguration_instanceFamily = &sEc2ReservedInstancesConfiguration_instanceFamily
-var Ec2ReservedInstancesConfiguration_instanceType = &sEc2ReservedInstancesConfiguration_instanceType
-var Ec2ReservedInstancesConfiguration_currentGeneration = &sEc2ReservedInstancesConfiguration_currentGeneration
-var Ec2ReservedInstancesConfiguration_platform = &sEc2ReservedInstancesConfiguration_platform
-var Ec2ReservedInstancesConfiguration_tenancy = &sEc2ReservedInstancesConfiguration_tenancy
-var Ec2ReservedInstancesConfiguration_sizeFlexEligible = &sEc2ReservedInstancesConfiguration_sizeFlexEligible
-
-var EcsService = &sEcsService
-var EcsService_configuration = &sEcsService_configuration
-var EcsService_costCalculation = &sEcsService_costCalculation
-
-var EcsServiceConfiguration = &sEcsServiceConfiguration
-var EcsServiceConfiguration_compute = &sEcsServiceConfiguration_compute
-
-var EfficiencyMetricsByGroup = &sEfficiencyMetricsByGroup
-var EfficiencyMetricsByGroup_metricsByTime = &sEfficiencyMetricsByGroup_metricsByTime
-var EfficiencyMetricsByGroup_group = &sEfficiencyMetricsByGroup_group
-var EfficiencyMetricsByGroup_message = &sEfficiencyMetricsByGroup_message
-
-var _EfficiencyMetricsByGroupList = &s_EfficiencyMetricsByGroupList
-var _EfficiencyMetricsByGroupList_member = &s_EfficiencyMetricsByGroupList_member
-
-var ElastiCacheCluster = &sElastiCacheCluster
-var ElastiCacheCluster_costCalculation = &sElastiCacheCluster_costCalculation
-
-var ElastiCacheReservedInstances = &sElastiCacheReservedInstances
-var ElastiCacheReservedInstances_configuration = &sElastiCacheReservedInstances_configuration
-var ElastiCacheReservedInstances_costCalculation = &sElastiCacheReservedInstances_costCalculation
-
-var ElastiCacheReservedInstancesConfiguration = &sElastiCacheReservedInstancesConfiguration
-var ElastiCacheReservedInstancesConfiguration_accountScope = &sElastiCacheReservedInstancesConfiguration_accountScope
-var ElastiCacheReservedInstancesConfiguration_service = &sElastiCacheReservedInstancesConfiguration_service
-var ElastiCacheReservedInstancesConfiguration_term = &sElastiCacheReservedInstancesConfiguration_term
-var ElastiCacheReservedInstancesConfiguration_paymentOption = &sElastiCacheReservedInstancesConfiguration_paymentOption
-var ElastiCacheReservedInstancesConfiguration_reservedInstancesRegion = &sElastiCacheReservedInstancesConfiguration_reservedInstancesRegion
-var ElastiCacheReservedInstancesConfiguration_upfrontCost = &sElastiCacheReservedInstancesConfiguration_upfrontCost
-var ElastiCacheReservedInstancesConfiguration_monthlyRecurringCost = &sElastiCacheReservedInstancesConfiguration_monthlyRecurringCost
-var ElastiCacheReservedInstancesConfiguration_normalizedUnitsToPurchase = &sElastiCacheReservedInstancesConfiguration_normalizedUnitsToPurchase
-var ElastiCacheReservedInstancesConfiguration_numberOfInstancesToPurchase = &sElastiCacheReservedInstancesConfiguration_numberOfInstancesToPurchase
-var ElastiCacheReservedInstancesConfiguration_instanceFamily = &sElastiCacheReservedInstancesConfiguration_instanceFamily
-var ElastiCacheReservedInstancesConfiguration_instanceType = &sElastiCacheReservedInstancesConfiguration_instanceType
-var ElastiCacheReservedInstancesConfiguration_currentGeneration = &sElastiCacheReservedInstancesConfiguration_currentGeneration
-var ElastiCacheReservedInstancesConfiguration_sizeFlexEligible = &sElastiCacheReservedInstancesConfiguration_sizeFlexEligible
-
-var EnrollmentStatus = &sEnrollmentStatus
-var EnrollmentStatus_ACTIVE = &sEnrollmentStatus_ACTIVE
-var EnrollmentStatus_INACTIVE = &sEnrollmentStatus_INACTIVE
-
-var EstimatedDiscounts = &sEstimatedDiscounts
-var EstimatedDiscounts_savingsPlansDiscount = &sEstimatedDiscounts_savingsPlansDiscount
-var EstimatedDiscounts_reservedInstancesDiscount = &sEstimatedDiscounts_reservedInstancesDiscount
-var EstimatedDiscounts_otherDiscount = &sEstimatedDiscounts_otherDiscount
-
-var Filter = &sFilter
-var Filter_restartNeeded = &sFilter_restartNeeded
-var Filter_rollbackPossible = &sFilter_rollbackPossible
-var Filter_implementationEfforts = &sFilter_implementationEfforts
-var Filter_accountIds = &sFilter_accountIds
-var Filter_regions = &sFilter_regions
-var Filter_resourceTypes = &sFilter_resourceTypes
-var Filter_actionTypes = &sFilter_actionTypes
-var Filter_tags = &sFilter_tags
-var Filter_resourceIds = &sFilter_resourceIds
-var Filter_resourceArns = &sFilter_resourceArns
-var Filter_recommendationIds = &sFilter_recommendationIds
-
-var GranularityType = &sGranularityType
-var GranularityType_DAILY = &sGranularityType_DAILY
-var GranularityType_MONTHLY = &sGranularityType_MONTHLY
-
-var ImplementationEffort = &sImplementationEffort
-var ImplementationEffort_VERY_LOW = &sImplementationEffort_VERY_LOW
-var ImplementationEffort_LOW = &sImplementationEffort_LOW
-var ImplementationEffort_MEDIUM = &sImplementationEffort_MEDIUM
-var ImplementationEffort_HIGH = &sImplementationEffort_HIGH
-var ImplementationEffort_VERY_HIGH = &sImplementationEffort_VERY_HIGH
-
-var _ImplementationEffortList = &s_ImplementationEffortList
-var _ImplementationEffortList_member = &s_ImplementationEffortList_member
-
-var InstanceConfiguration = &sInstanceConfiguration
-var InstanceConfiguration_type = &sInstanceConfiguration_type
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var LambdaFunction = &sLambdaFunction
-var LambdaFunction_configuration = &sLambdaFunction_configuration
-var LambdaFunction_costCalculation = &sLambdaFunction_costCalculation
-
-var LambdaFunctionConfiguration = &sLambdaFunctionConfiguration
-var LambdaFunctionConfiguration_compute = &sLambdaFunctionConfiguration_compute
-
-var _MaxResults = &s_MaxResults
-
-var MemberAccountDiscountVisibility = &sMemberAccountDiscountVisibility
-var MemberAccountDiscountVisibility_ALL = &sMemberAccountDiscountVisibility_ALL
-var MemberAccountDiscountVisibility_NONE = &sMemberAccountDiscountVisibility_NONE
-
-var MemoryDbCluster = &sMemoryDbCluster
-var MemoryDbCluster_costCalculation = &sMemoryDbCluster_costCalculation
-
-var MemoryDbReservedInstances = &sMemoryDbReservedInstances
-var MemoryDbReservedInstances_configuration = &sMemoryDbReservedInstances_configuration
-var MemoryDbReservedInstances_costCalculation = &sMemoryDbReservedInstances_costCalculation
-
-var MemoryDbReservedInstancesConfiguration = &sMemoryDbReservedInstancesConfiguration
-var MemoryDbReservedInstancesConfiguration_accountScope = &sMemoryDbReservedInstancesConfiguration_accountScope
-var MemoryDbReservedInstancesConfiguration_service = &sMemoryDbReservedInstancesConfiguration_service
-var MemoryDbReservedInstancesConfiguration_term = &sMemoryDbReservedInstancesConfiguration_term
-var MemoryDbReservedInstancesConfiguration_paymentOption = &sMemoryDbReservedInstancesConfiguration_paymentOption
-var MemoryDbReservedInstancesConfiguration_reservedInstancesRegion = &sMemoryDbReservedInstancesConfiguration_reservedInstancesRegion
-var MemoryDbReservedInstancesConfiguration_upfrontCost = &sMemoryDbReservedInstancesConfiguration_upfrontCost
-var MemoryDbReservedInstancesConfiguration_monthlyRecurringCost = &sMemoryDbReservedInstancesConfiguration_monthlyRecurringCost
-var MemoryDbReservedInstancesConfiguration_normalizedUnitsToPurchase = &sMemoryDbReservedInstancesConfiguration_normalizedUnitsToPurchase
-var MemoryDbReservedInstancesConfiguration_numberOfInstancesToPurchase = &sMemoryDbReservedInstancesConfiguration_numberOfInstancesToPurchase
-var MemoryDbReservedInstancesConfiguration_instanceType = &sMemoryDbReservedInstancesConfiguration_instanceType
-var MemoryDbReservedInstancesConfiguration_instanceFamily = &sMemoryDbReservedInstancesConfiguration_instanceFamily
-var MemoryDbReservedInstancesConfiguration_sizeFlexEligible = &sMemoryDbReservedInstancesConfiguration_sizeFlexEligible
-var MemoryDbReservedInstancesConfiguration_currentGeneration = &sMemoryDbReservedInstancesConfiguration_currentGeneration
-
-var MetricsByTime = &sMetricsByTime
-var MetricsByTime_score = &sMetricsByTime_score
-var MetricsByTime_savings = &sMetricsByTime_savings
-var MetricsByTime_spend = &sMetricsByTime_spend
-var MetricsByTime_timestamp = &sMetricsByTime_timestamp
-
-var _MetricsByTimeList = &s_MetricsByTimeList
-var _MetricsByTimeList_member = &s_MetricsByTimeList_member
-
-var MixedInstanceConfiguration = &sMixedInstanceConfiguration
-var MixedInstanceConfiguration_type = &sMixedInstanceConfiguration_type
-
-var _MixedInstanceConfigurationList = &s_MixedInstanceConfigurationList
-var _MixedInstanceConfigurationList_member = &s_MixedInstanceConfigurationList_member
-
-var NatGateway = &sNatGateway
-var NatGateway_configuration = &sNatGateway_configuration
-var NatGateway_costCalculation = &sNatGateway_costCalculation
-
-var NatGatewayConfiguration = &sNatGatewayConfiguration
-var NatGatewayConfiguration_activeConnectionCount = &sNatGatewayConfiguration_activeConnectionCount
-var NatGatewayConfiguration_packetsInFromSource = &sNatGatewayConfiguration_packetsInFromSource
-var NatGatewayConfiguration_packetsInFromDestination = &sNatGatewayConfiguration_packetsInFromDestination
-
-var OpenSearchReservedInstances = &sOpenSearchReservedInstances
-var OpenSearchReservedInstances_configuration = &sOpenSearchReservedInstances_configuration
-var OpenSearchReservedInstances_costCalculation = &sOpenSearchReservedInstances_costCalculation
-
-var OpenSearchReservedInstancesConfiguration = &sOpenSearchReservedInstancesConfiguration
-var OpenSearchReservedInstancesConfiguration_accountScope = &sOpenSearchReservedInstancesConfiguration_accountScope
-var OpenSearchReservedInstancesConfiguration_service = &sOpenSearchReservedInstancesConfiguration_service
-var OpenSearchReservedInstancesConfiguration_term = &sOpenSearchReservedInstancesConfiguration_term
-var OpenSearchReservedInstancesConfiguration_paymentOption = &sOpenSearchReservedInstancesConfiguration_paymentOption
-var OpenSearchReservedInstancesConfiguration_reservedInstancesRegion = &sOpenSearchReservedInstancesConfiguration_reservedInstancesRegion
-var OpenSearchReservedInstancesConfiguration_upfrontCost = &sOpenSearchReservedInstancesConfiguration_upfrontCost
-var OpenSearchReservedInstancesConfiguration_monthlyRecurringCost = &sOpenSearchReservedInstancesConfiguration_monthlyRecurringCost
-var OpenSearchReservedInstancesConfiguration_normalizedUnitsToPurchase = &sOpenSearchReservedInstancesConfiguration_normalizedUnitsToPurchase
-var OpenSearchReservedInstancesConfiguration_numberOfInstancesToPurchase = &sOpenSearchReservedInstancesConfiguration_numberOfInstancesToPurchase
-var OpenSearchReservedInstancesConfiguration_instanceType = &sOpenSearchReservedInstancesConfiguration_instanceType
-var OpenSearchReservedInstancesConfiguration_currentGeneration = &sOpenSearchReservedInstancesConfiguration_currentGeneration
-var OpenSearchReservedInstancesConfiguration_sizeFlexEligible = &sOpenSearchReservedInstancesConfiguration_sizeFlexEligible
-
-var Order = &sOrder
-var Order_ASC = &sOrder_ASC
-var Order_DESC = &sOrder_DESC
-
-var OrderBy = &sOrderBy
-var OrderBy_dimension = &sOrderBy_dimension
-var OrderBy_order = &sOrderBy_order
-
-var PaymentOption = &sPaymentOption
-var PaymentOption_ALL_UPFRONT = &sPaymentOption_ALL_UPFRONT
-var PaymentOption_PARTIAL_UPFRONT = &sPaymentOption_PARTIAL_UPFRONT
-var PaymentOption_NO_UPFRONT = &sPaymentOption_NO_UPFRONT
-
-var PreferredCommitment = &sPreferredCommitment
-var PreferredCommitment_term = &sPreferredCommitment_term
-var PreferredCommitment_paymentOption = &sPreferredCommitment_paymentOption
-
-var RdsDbInstance = &sRdsDbInstance
-var RdsDbInstance_configuration = &sRdsDbInstance_configuration
-var RdsDbInstance_costCalculation = &sRdsDbInstance_costCalculation
-
-var RdsDbInstanceConfiguration = &sRdsDbInstanceConfiguration
-var RdsDbInstanceConfiguration_instance = &sRdsDbInstanceConfiguration_instance
-
-var RdsDbInstanceStorage = &sRdsDbInstanceStorage
-var RdsDbInstanceStorage_configuration = &sRdsDbInstanceStorage_configuration
-var RdsDbInstanceStorage_costCalculation = &sRdsDbInstanceStorage_costCalculation
-
-var RdsDbInstanceStorageConfiguration = &sRdsDbInstanceStorageConfiguration
-var RdsDbInstanceStorageConfiguration_storageType = &sRdsDbInstanceStorageConfiguration_storageType
-var RdsDbInstanceStorageConfiguration_allocatedStorageInGb = &sRdsDbInstanceStorageConfiguration_allocatedStorageInGb
-var RdsDbInstanceStorageConfiguration_iops = &sRdsDbInstanceStorageConfiguration_iops
-var RdsDbInstanceStorageConfiguration_storageThroughput = &sRdsDbInstanceStorageConfiguration_storageThroughput
-
-var RdsReservedInstances = &sRdsReservedInstances
-var RdsReservedInstances_configuration = &sRdsReservedInstances_configuration
-var RdsReservedInstances_costCalculation = &sRdsReservedInstances_costCalculation
-
-var RdsReservedInstancesConfiguration = &sRdsReservedInstancesConfiguration
-var RdsReservedInstancesConfiguration_accountScope = &sRdsReservedInstancesConfiguration_accountScope
-var RdsReservedInstancesConfiguration_service = &sRdsReservedInstancesConfiguration_service
-var RdsReservedInstancesConfiguration_term = &sRdsReservedInstancesConfiguration_term
-var RdsReservedInstancesConfiguration_paymentOption = &sRdsReservedInstancesConfiguration_paymentOption
-var RdsReservedInstancesConfiguration_reservedInstancesRegion = &sRdsReservedInstancesConfiguration_reservedInstancesRegion
-var RdsReservedInstancesConfiguration_upfrontCost = &sRdsReservedInstancesConfiguration_upfrontCost
-var RdsReservedInstancesConfiguration_monthlyRecurringCost = &sRdsReservedInstancesConfiguration_monthlyRecurringCost
-var RdsReservedInstancesConfiguration_normalizedUnitsToPurchase = &sRdsReservedInstancesConfiguration_normalizedUnitsToPurchase
-var RdsReservedInstancesConfiguration_numberOfInstancesToPurchase = &sRdsReservedInstancesConfiguration_numberOfInstancesToPurchase
-var RdsReservedInstancesConfiguration_instanceFamily = &sRdsReservedInstancesConfiguration_instanceFamily
-var RdsReservedInstancesConfiguration_instanceType = &sRdsReservedInstancesConfiguration_instanceType
-var RdsReservedInstancesConfiguration_sizeFlexEligible = &sRdsReservedInstancesConfiguration_sizeFlexEligible
-var RdsReservedInstancesConfiguration_currentGeneration = &sRdsReservedInstancesConfiguration_currentGeneration
-var RdsReservedInstancesConfiguration_licenseModel = &sRdsReservedInstancesConfiguration_licenseModel
-var RdsReservedInstancesConfiguration_databaseEdition = &sRdsReservedInstancesConfiguration_databaseEdition
-var RdsReservedInstancesConfiguration_databaseEngine = &sRdsReservedInstancesConfiguration_databaseEngine
-var RdsReservedInstancesConfiguration_deploymentOption = &sRdsReservedInstancesConfiguration_deploymentOption
-
-var Recommendation = &sRecommendation
-var Recommendation_recommendationId = &sRecommendation_recommendationId
-var Recommendation_accountId = &sRecommendation_accountId
-var Recommendation_region = &sRecommendation_region
-var Recommendation_resourceId = &sRecommendation_resourceId
-var Recommendation_resourceArn = &sRecommendation_resourceArn
-var Recommendation_currentResourceType = &sRecommendation_currentResourceType
-var Recommendation_recommendedResourceType = &sRecommendation_recommendedResourceType
-var Recommendation_estimatedMonthlySavings = &sRecommendation_estimatedMonthlySavings
-var Recommendation_estimatedSavingsPercentage = &sRecommendation_estimatedSavingsPercentage
-var Recommendation_estimatedMonthlyCost = &sRecommendation_estimatedMonthlyCost
-var Recommendation_currencyCode = &sRecommendation_currencyCode
-var Recommendation_implementationEffort = &sRecommendation_implementationEffort
-var Recommendation_restartNeeded = &sRecommendation_restartNeeded
-var Recommendation_actionType = &sRecommendation_actionType
-var Recommendation_rollbackPossible = &sRecommendation_rollbackPossible
-var Recommendation_currentResourceSummary = &sRecommendation_currentResourceSummary
-var Recommendation_recommendedResourceSummary = &sRecommendation_recommendedResourceSummary
-var Recommendation_lastRefreshTimestamp = &sRecommendation_lastRefreshTimestamp
-var Recommendation_recommendationLookbackPeriodInDays = &sRecommendation_recommendationLookbackPeriodInDays
-var Recommendation_source = &sRecommendation_source
-var Recommendation_tags = &sRecommendation_tags
-
-var _RecommendationIdList = &s_RecommendationIdList
-var _RecommendationIdList_member = &s_RecommendationIdList_member
-
-var _RecommendationList = &s_RecommendationList
-var _RecommendationList_member = &s_RecommendationList_member
-
-var _RecommendationSummariesList = &s_RecommendationSummariesList
-var _RecommendationSummariesList_member = &s_RecommendationSummariesList_member
-
-var RecommendationSummary = &sRecommendationSummary
-var RecommendationSummary_group = &sRecommendationSummary_group
-var RecommendationSummary_estimatedMonthlySavings = &sRecommendationSummary_estimatedMonthlySavings
-var RecommendationSummary_recommendationCount = &sRecommendationSummary_recommendationCount
-
-var RedshiftReservedInstances = &sRedshiftReservedInstances
-var RedshiftReservedInstances_configuration = &sRedshiftReservedInstances_configuration
-var RedshiftReservedInstances_costCalculation = &sRedshiftReservedInstances_costCalculation
-
-var RedshiftReservedInstancesConfiguration = &sRedshiftReservedInstancesConfiguration
-var RedshiftReservedInstancesConfiguration_accountScope = &sRedshiftReservedInstancesConfiguration_accountScope
-var RedshiftReservedInstancesConfiguration_service = &sRedshiftReservedInstancesConfiguration_service
-var RedshiftReservedInstancesConfiguration_term = &sRedshiftReservedInstancesConfiguration_term
-var RedshiftReservedInstancesConfiguration_paymentOption = &sRedshiftReservedInstancesConfiguration_paymentOption
-var RedshiftReservedInstancesConfiguration_reservedInstancesRegion = &sRedshiftReservedInstancesConfiguration_reservedInstancesRegion
-var RedshiftReservedInstancesConfiguration_upfrontCost = &sRedshiftReservedInstancesConfiguration_upfrontCost
-var RedshiftReservedInstancesConfiguration_monthlyRecurringCost = &sRedshiftReservedInstancesConfiguration_monthlyRecurringCost
-var RedshiftReservedInstancesConfiguration_normalizedUnitsToPurchase = &sRedshiftReservedInstancesConfiguration_normalizedUnitsToPurchase
-var RedshiftReservedInstancesConfiguration_numberOfInstancesToPurchase = &sRedshiftReservedInstancesConfiguration_numberOfInstancesToPurchase
-var RedshiftReservedInstancesConfiguration_instanceFamily = &sRedshiftReservedInstancesConfiguration_instanceFamily
-var RedshiftReservedInstancesConfiguration_instanceType = &sRedshiftReservedInstancesConfiguration_instanceType
-var RedshiftReservedInstancesConfiguration_sizeFlexEligible = &sRedshiftReservedInstancesConfiguration_sizeFlexEligible
-var RedshiftReservedInstancesConfiguration_currentGeneration = &sRedshiftReservedInstancesConfiguration_currentGeneration
-
-var _RegionList = &s_RegionList
-var _RegionList_member = &s_RegionList_member
-
-var ReservedInstancesCostCalculation = &sReservedInstancesCostCalculation
-var ReservedInstancesCostCalculation_pricing = &sReservedInstancesCostCalculation_pricing
-
-var ReservedInstancesPricing = &sReservedInstancesPricing
-var ReservedInstancesPricing_estimatedOnDemandCost = &sReservedInstancesPricing_estimatedOnDemandCost
-var ReservedInstancesPricing_monthlyReservationEligibleCost = &sReservedInstancesPricing_monthlyReservationEligibleCost
-var ReservedInstancesPricing_savingsPercentage = &sReservedInstancesPricing_savingsPercentage
-var ReservedInstancesPricing_estimatedMonthlyAmortizedReservationCost = &sReservedInstancesPricing_estimatedMonthlyAmortizedReservationCost
-
-var _ResourceArnList = &s_ResourceArnList
-var _ResourceArnList_member = &s_ResourceArnList_member
-
-var ResourceCostCalculation = &sResourceCostCalculation
-var ResourceCostCalculation_usages = &sResourceCostCalculation_usages
-var ResourceCostCalculation_pricing = &sResourceCostCalculation_pricing
-
-var ResourceDetails = &sResourceDetails
-var ResourceDetails_lambdaFunction = &sResourceDetails_lambdaFunction
-var ResourceDetails_ecsService = &sResourceDetails_ecsService
-var ResourceDetails_ec2Instance = &sResourceDetails_ec2Instance
-var ResourceDetails_ebsVolume = &sResourceDetails_ebsVolume
-var ResourceDetails_ec2AutoScalingGroup = &sResourceDetails_ec2AutoScalingGroup
-var ResourceDetails_ec2ReservedInstances = &sResourceDetails_ec2ReservedInstances
-var ResourceDetails_rdsReservedInstances = &sResourceDetails_rdsReservedInstances
-var ResourceDetails_elastiCacheReservedInstances = &sResourceDetails_elastiCacheReservedInstances
-var ResourceDetails_openSearchReservedInstances = &sResourceDetails_openSearchReservedInstances
-var ResourceDetails_redshiftReservedInstances = &sResourceDetails_redshiftReservedInstances
-var ResourceDetails_ec2InstanceSavingsPlans = &sResourceDetails_ec2InstanceSavingsPlans
-var ResourceDetails_computeSavingsPlans = &sResourceDetails_computeSavingsPlans
-var ResourceDetails_sageMakerSavingsPlans = &sResourceDetails_sageMakerSavingsPlans
-var ResourceDetails_rdsDbInstance = &sResourceDetails_rdsDbInstance
-var ResourceDetails_rdsDbInstanceStorage = &sResourceDetails_rdsDbInstanceStorage
-var ResourceDetails_auroraDbClusterStorage = &sResourceDetails_auroraDbClusterStorage
-var ResourceDetails_dynamoDbReservedCapacity = &sResourceDetails_dynamoDbReservedCapacity
-var ResourceDetails_memoryDbReservedInstances = &sResourceDetails_memoryDbReservedInstances
-var ResourceDetails_natGateway = &sResourceDetails_natGateway
-var ResourceDetails_dynamoDbTable = &sResourceDetails_dynamoDbTable
-var ResourceDetails_elastiCacheCluster = &sResourceDetails_elastiCacheCluster
-var ResourceDetails_memoryDbCluster = &sResourceDetails_memoryDbCluster
-var ResourceDetails_documentDbCluster = &sResourceDetails_documentDbCluster
-var ResourceDetails_workSpaces = &sResourceDetails_workSpaces
-var ResourceDetails_sageMakerEndpoint = &sResourceDetails_sageMakerEndpoint
-
-var _ResourceIdList = &s_ResourceIdList
-var _ResourceIdList_member = &s_ResourceIdList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-
-var ResourcePricing = &sResourcePricing
-var ResourcePricing_estimatedCostBeforeDiscounts = &sResourcePricing_estimatedCostBeforeDiscounts
-var ResourcePricing_estimatedNetUnusedAmortizedCommitments = &sResourcePricing_estimatedNetUnusedAmortizedCommitments
-var ResourcePricing_estimatedDiscounts = &sResourcePricing_estimatedDiscounts
-var ResourcePricing_estimatedCostAfterDiscounts = &sResourcePricing_estimatedCostAfterDiscounts
-
-var ResourceType = &sResourceType
-var ResourceType_EC2_INSTANCE = &sResourceType_EC2_INSTANCE
-var ResourceType_LAMBDA_FUNCTION = &sResourceType_LAMBDA_FUNCTION
-var ResourceType_EBS_VOLUME = &sResourceType_EBS_VOLUME
-var ResourceType_ECS_SERVICE = &sResourceType_ECS_SERVICE
-var ResourceType_EC2_AUTO_SCALING_GROUP = &sResourceType_EC2_AUTO_SCALING_GROUP
-var ResourceType_EC2_INSTANCE_SAVINGS_PLANS = &sResourceType_EC2_INSTANCE_SAVINGS_PLANS
-var ResourceType_COMPUTE_SAVINGS_PLANS = &sResourceType_COMPUTE_SAVINGS_PLANS
-var ResourceType_SAGE_MAKER_SAVINGS_PLANS = &sResourceType_SAGE_MAKER_SAVINGS_PLANS
-var ResourceType_EC2_RESERVED_INSTANCES = &sResourceType_EC2_RESERVED_INSTANCES
-var ResourceType_RDS_RESERVED_INSTANCES = &sResourceType_RDS_RESERVED_INSTANCES
-var ResourceType_OPEN_SEARCH_RESERVED_INSTANCES = &sResourceType_OPEN_SEARCH_RESERVED_INSTANCES
-var ResourceType_REDSHIFT_RESERVED_INSTANCES = &sResourceType_REDSHIFT_RESERVED_INSTANCES
-var ResourceType_ELASTI_CACHE_RESERVED_INSTANCES = &sResourceType_ELASTI_CACHE_RESERVED_INSTANCES
-var ResourceType_RDS_DB_INSTANCE_STORAGE = &sResourceType_RDS_DB_INSTANCE_STORAGE
-var ResourceType_RDS_DB_INSTANCE = &sResourceType_RDS_DB_INSTANCE
-var ResourceType_AURORA_DB_CLUSTER_STORAGE = &sResourceType_AURORA_DB_CLUSTER_STORAGE
-var ResourceType_DYNAMO_DB_RESERVED_CAPACITY = &sResourceType_DYNAMO_DB_RESERVED_CAPACITY
-var ResourceType_MEMORY_DB_RESERVED_INSTANCES = &sResourceType_MEMORY_DB_RESERVED_INSTANCES
-var ResourceType_NAT_GATEWAY = &sResourceType_NAT_GATEWAY
-var ResourceType_DYNAMO_DB_TABLE = &sResourceType_DYNAMO_DB_TABLE
-var ResourceType_ELASTI_CACHE_CLUSTER = &sResourceType_ELASTI_CACHE_CLUSTER
-var ResourceType_MEMORY_DB_CLUSTER = &sResourceType_MEMORY_DB_CLUSTER
-var ResourceType_DOCUMENT_DB_CLUSTER = &sResourceType_DOCUMENT_DB_CLUSTER
-var ResourceType_WORK_SPACES = &sResourceType_WORK_SPACES
-var ResourceType_SAGE_MAKER_ENDPOINT = &sResourceType_SAGE_MAKER_ENDPOINT
-
-var _ResourceTypeList = &s_ResourceTypeList
-var _ResourceTypeList_member = &s_ResourceTypeList_member
-
-var SageMakerEndpoint = &sSageMakerEndpoint
-var SageMakerEndpoint_costCalculation = &sSageMakerEndpoint_costCalculation
-
-var SageMakerSavingsPlans = &sSageMakerSavingsPlans
-var SageMakerSavingsPlans_configuration = &sSageMakerSavingsPlans_configuration
-var SageMakerSavingsPlans_costCalculation = &sSageMakerSavingsPlans_costCalculation
-
-var SageMakerSavingsPlansConfiguration = &sSageMakerSavingsPlansConfiguration
-var SageMakerSavingsPlansConfiguration_accountScope = &sSageMakerSavingsPlansConfiguration_accountScope
-var SageMakerSavingsPlansConfiguration_term = &sSageMakerSavingsPlansConfiguration_term
-var SageMakerSavingsPlansConfiguration_paymentOption = &sSageMakerSavingsPlansConfiguration_paymentOption
-var SageMakerSavingsPlansConfiguration_hourlyCommitment = &sSageMakerSavingsPlansConfiguration_hourlyCommitment
-
-var SavingsEstimationMode = &sSavingsEstimationMode
-var SavingsEstimationMode_BEFORE_DISCOUNTS = &sSavingsEstimationMode_BEFORE_DISCOUNTS
-var SavingsEstimationMode_AFTER_DISCOUNTS = &sSavingsEstimationMode_AFTER_DISCOUNTS
-
-var SavingsPlansCostCalculation = &sSavingsPlansCostCalculation
-var SavingsPlansCostCalculation_pricing = &sSavingsPlansCostCalculation_pricing
-
-var SavingsPlansPricing = &sSavingsPlansPricing
-var SavingsPlansPricing_monthlySavingsPlansEligibleCost = &sSavingsPlansPricing_monthlySavingsPlansEligibleCost
-var SavingsPlansPricing_estimatedMonthlyCommitment = &sSavingsPlansPricing_estimatedMonthlyCommitment
-var SavingsPlansPricing_savingsPercentage = &sSavingsPlansPricing_savingsPercentage
-var SavingsPlansPricing_estimatedOnDemandCost = &sSavingsPlansPricing_estimatedOnDemandCost
-
-var Source = &sSource
-var Source_COMPUTE_OPTIMIZER = &sSource_COMPUTE_OPTIMIZER
-var Source_COST_EXPLORER = &sSource_COST_EXPLORER
-
-var StorageConfiguration = &sStorageConfiguration
-var StorageConfiguration_type = &sStorageConfiguration_type
-var StorageConfiguration_sizeInGb = &sStorageConfiguration_sizeInGb
-
-var SummaryMetrics = &sSummaryMetrics
-var SummaryMetrics_SAVINGS_PERCENTAGE = &sSummaryMetrics_SAVINGS_PERCENTAGE
-
-var _SummaryMetricsList = &s_SummaryMetricsList
-var _SummaryMetricsList_member = &s_SummaryMetricsList_member
-
-var SummaryMetricsResult = &sSummaryMetricsResult
-var SummaryMetricsResult_savingsPercentage = &sSummaryMetricsResult_savingsPercentage
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var Term = &sTerm
-var Term_ONE_YEAR = &sTerm_ONE_YEAR
-var Term_THREE_YEARS = &sTerm_THREE_YEARS
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var TimePeriod = &sTimePeriod
-var TimePeriod_start = &sTimePeriod_start
-var TimePeriod_end = &sTimePeriod_end
-
-var Usage = &sUsage
-var Usage_usageType = &sUsage_usageType
-var Usage_usageAmount = &sUsage_usageAmount
-var Usage_operation = &sUsage_operation
-var Usage_productCode = &sUsage_productCode
-var Usage_unit = &sUsage_unit
-
-var _UsageList = &s_UsageList
-var _UsageList_member = &s_UsageList_member
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fields = &sValidationException_fields
-
-var ValidationExceptionDetail = &sValidationExceptionDetail
-var ValidationExceptionDetail_fieldName = &sValidationExceptionDetail_fieldName
-var ValidationExceptionDetail_message = &sValidationExceptionDetail_message
-
-var _ValidationExceptionDetails = &s_ValidationExceptionDetails
-var _ValidationExceptionDetails_member = &s_ValidationExceptionDetails_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var WorkSpaces = &sWorkSpaces
-var WorkSpaces_costCalculation = &sWorkSpaces_costCalculation
-
-var GetPreferencesRequest = &sGetPreferencesRequest
-
-var GetPreferencesResponse = &sGetPreferencesResponse
-var GetPreferencesResponse_savingsEstimationMode = &sGetPreferencesResponse_savingsEstimationMode
-var GetPreferencesResponse_memberAccountDiscountVisibility = &sGetPreferencesResponse_memberAccountDiscountVisibility
-var GetPreferencesResponse_preferredCommitment = &sGetPreferencesResponse_preferredCommitment
-
-var GetRecommendationRequest = &sGetRecommendationRequest
-var GetRecommendationRequest_recommendationId = &sGetRecommendationRequest_recommendationId
-
-var GetRecommendationResponse = &sGetRecommendationResponse
-var GetRecommendationResponse_recommendationId = &sGetRecommendationResponse_recommendationId
-var GetRecommendationResponse_resourceId = &sGetRecommendationResponse_resourceId
-var GetRecommendationResponse_resourceArn = &sGetRecommendationResponse_resourceArn
-var GetRecommendationResponse_accountId = &sGetRecommendationResponse_accountId
-var GetRecommendationResponse_currencyCode = &sGetRecommendationResponse_currencyCode
-var GetRecommendationResponse_recommendationLookbackPeriodInDays = &sGetRecommendationResponse_recommendationLookbackPeriodInDays
-var GetRecommendationResponse_costCalculationLookbackPeriodInDays = &sGetRecommendationResponse_costCalculationLookbackPeriodInDays
-var GetRecommendationResponse_estimatedSavingsPercentage = &sGetRecommendationResponse_estimatedSavingsPercentage
-var GetRecommendationResponse_estimatedSavingsOverCostCalculationLookbackPeriod = &sGetRecommendationResponse_estimatedSavingsOverCostCalculationLookbackPeriod
-var GetRecommendationResponse_currentResourceType = &sGetRecommendationResponse_currentResourceType
-var GetRecommendationResponse_recommendedResourceType = &sGetRecommendationResponse_recommendedResourceType
-var GetRecommendationResponse_region = &sGetRecommendationResponse_region
-var GetRecommendationResponse_source = &sGetRecommendationResponse_source
-var GetRecommendationResponse_lastRefreshTimestamp = &sGetRecommendationResponse_lastRefreshTimestamp
-var GetRecommendationResponse_estimatedMonthlySavings = &sGetRecommendationResponse_estimatedMonthlySavings
-var GetRecommendationResponse_estimatedMonthlyCost = &sGetRecommendationResponse_estimatedMonthlyCost
-var GetRecommendationResponse_implementationEffort = &sGetRecommendationResponse_implementationEffort
-var GetRecommendationResponse_restartNeeded = &sGetRecommendationResponse_restartNeeded
-var GetRecommendationResponse_actionType = &sGetRecommendationResponse_actionType
-var GetRecommendationResponse_rollbackPossible = &sGetRecommendationResponse_rollbackPossible
-var GetRecommendationResponse_currentResourceDetails = &sGetRecommendationResponse_currentResourceDetails
-var GetRecommendationResponse_recommendedResourceDetails = &sGetRecommendationResponse_recommendedResourceDetails
-var GetRecommendationResponse_tags = &sGetRecommendationResponse_tags
-
-var ListEfficiencyMetricsRequest = &sListEfficiencyMetricsRequest
-var ListEfficiencyMetricsRequest_groupBy = &sListEfficiencyMetricsRequest_groupBy
-var ListEfficiencyMetricsRequest_granularity = &sListEfficiencyMetricsRequest_granularity
-var ListEfficiencyMetricsRequest_timePeriod = &sListEfficiencyMetricsRequest_timePeriod
-var ListEfficiencyMetricsRequest_maxResults = &sListEfficiencyMetricsRequest_maxResults
-var ListEfficiencyMetricsRequest_orderBy = &sListEfficiencyMetricsRequest_orderBy
-var ListEfficiencyMetricsRequest_nextToken = &sListEfficiencyMetricsRequest_nextToken
-
-var ListEfficiencyMetricsResponse = &sListEfficiencyMetricsResponse
-var ListEfficiencyMetricsResponse_efficiencyMetricsByGroup = &sListEfficiencyMetricsResponse_efficiencyMetricsByGroup
-var ListEfficiencyMetricsResponse_nextToken = &sListEfficiencyMetricsResponse_nextToken
-
-var ListEnrollmentStatusesRequest = &sListEnrollmentStatusesRequest
-var ListEnrollmentStatusesRequest_includeOrganizationInfo = &sListEnrollmentStatusesRequest_includeOrganizationInfo
-var ListEnrollmentStatusesRequest_accountId = &sListEnrollmentStatusesRequest_accountId
-var ListEnrollmentStatusesRequest_nextToken = &sListEnrollmentStatusesRequest_nextToken
-var ListEnrollmentStatusesRequest_maxResults = &sListEnrollmentStatusesRequest_maxResults
-
-var ListEnrollmentStatusesResponse = &sListEnrollmentStatusesResponse
-var ListEnrollmentStatusesResponse_items = &sListEnrollmentStatusesResponse_items
-var ListEnrollmentStatusesResponse_includeMemberAccounts = &sListEnrollmentStatusesResponse_includeMemberAccounts
-var ListEnrollmentStatusesResponse_nextToken = &sListEnrollmentStatusesResponse_nextToken
-
-var ListRecommendationsRequest = &sListRecommendationsRequest
-var ListRecommendationsRequest_filter = &sListRecommendationsRequest_filter
-var ListRecommendationsRequest_orderBy = &sListRecommendationsRequest_orderBy
-var ListRecommendationsRequest_includeAllRecommendations = &sListRecommendationsRequest_includeAllRecommendations
-var ListRecommendationsRequest_maxResults = &sListRecommendationsRequest_maxResults
-var ListRecommendationsRequest_nextToken = &sListRecommendationsRequest_nextToken
-
-var ListRecommendationsResponse = &sListRecommendationsResponse
-var ListRecommendationsResponse_items = &sListRecommendationsResponse_items
-var ListRecommendationsResponse_nextToken = &sListRecommendationsResponse_nextToken
-
-var ListRecommendationSummariesRequest = &sListRecommendationSummariesRequest
-var ListRecommendationSummariesRequest_filter = &sListRecommendationSummariesRequest_filter
-var ListRecommendationSummariesRequest_groupBy = &sListRecommendationSummariesRequest_groupBy
-var ListRecommendationSummariesRequest_maxResults = &sListRecommendationSummariesRequest_maxResults
-var ListRecommendationSummariesRequest_metrics = &sListRecommendationSummariesRequest_metrics
-var ListRecommendationSummariesRequest_nextToken = &sListRecommendationSummariesRequest_nextToken
-
-var ListRecommendationSummariesResponse = &sListRecommendationSummariesResponse
-var ListRecommendationSummariesResponse_estimatedTotalDedupedSavings = &sListRecommendationSummariesResponse_estimatedTotalDedupedSavings
-var ListRecommendationSummariesResponse_items = &sListRecommendationSummariesResponse_items
-var ListRecommendationSummariesResponse_groupBy = &sListRecommendationSummariesResponse_groupBy
-var ListRecommendationSummariesResponse_currencyCode = &sListRecommendationSummariesResponse_currencyCode
-var ListRecommendationSummariesResponse_metrics = &sListRecommendationSummariesResponse_metrics
-var ListRecommendationSummariesResponse_nextToken = &sListRecommendationSummariesResponse_nextToken
-
-var UpdateEnrollmentStatusRequest = &sUpdateEnrollmentStatusRequest
-var UpdateEnrollmentStatusRequest_status = &sUpdateEnrollmentStatusRequest_status
-var UpdateEnrollmentStatusRequest_includeMemberAccounts = &sUpdateEnrollmentStatusRequest_includeMemberAccounts
-
-var UpdateEnrollmentStatusResponse = &sUpdateEnrollmentStatusResponse
-var UpdateEnrollmentStatusResponse_status = &sUpdateEnrollmentStatusResponse_status
-
-var UpdatePreferencesRequest = &sUpdatePreferencesRequest
-var UpdatePreferencesRequest_savingsEstimationMode = &sUpdatePreferencesRequest_savingsEstimationMode
-var UpdatePreferencesRequest_memberAccountDiscountVisibility = &sUpdatePreferencesRequest_memberAccountDiscountVisibility
-var UpdatePreferencesRequest_preferredCommitment = &sUpdatePreferencesRequest_preferredCommitment
-
-var UpdatePreferencesResponse = &sUpdatePreferencesResponse
-var UpdatePreferencesResponse_savingsEstimationMode = &sUpdatePreferencesResponse_savingsEstimationMode
-var UpdatePreferencesResponse_memberAccountDiscountVisibility = &sUpdatePreferencesResponse_memberAccountDiscountVisibility
-var UpdatePreferencesResponse_preferredCommitment = &sUpdatePreferencesResponse_preferredCommitment
-
-var CostOptimizationHubService = &smithy.ServiceSchema{Schema: &s_CostOptimizationHubService, Version: "2022-07-26"}
+var sAANE = s(&iAANE, nil, nil, kO, &eAANE)
+var sjDdW = s(&ijDdW, nil, nil, kO, &ejDdW)
+var s2cFD = s(&i2cFD, nil, nil, kO, &e2cFD)
+var spSM1 = s(&ipSM1, nil, nil, kO, &epSM1)
+var sMRc5 = s(&iMRc5, nil, nil, kO, &eMRc5)
+var sKAkb = s(&iKAkb, nil, nil, kO, &eKAkb)
+var sd9sC = s(&id9sC, nil, nil, kO, &ed9sC)
+var sWCqC = s(&iWCqC, nil, nil, kO, &eWCqC)
+var sxXnB = s(&ixXnB, nil, nil, kV, &exXnB)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var slygr = s(&ilygr, &mlygr, nil, kT, &elygr)
+var sVujY = f("accountId", &iB6R6, nil, nil, ks, &eVujY)
+var samaJ = f("status", &iRdck, &mRdck, nil, ke, &eamaJ)
+var sCuIm = f("lastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &eCuIm)
+var sybNN = f("createdTimestamp", &pTimestamp, nil, nil, kt, &eybNN)
+var s7jIh = s(&i7jIh, &m7jIh, nil, kL, &e7jIh)
+var st2MW = f("member", &ilygr, &mlygr, nil, kT, &et2MW)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &iB6R6, nil, nil, ks, &e9Uku)
+var si7lp = s(&ii7lp, &mi7lp, nil, ke, &ei7lp)
+var sycMm = f("RIGHTSIZE", &pUnit, nil, nil, kT, &eycMm)
+var skpeH = f("STOP", &pUnit, nil, nil, kT, &ekpeH)
+var s8G26 = f("UPGRADE", &pUnit, nil, nil, kT, &e8G26)
+var swBPg = f("PURCHASE_SAVINGS_PLANS", &pUnit, nil, nil, kT, &ewBPg)
+var slBru = f("PURCHASE_RESERVED_INSTANCES", &pUnit, nil, nil, kT, &elBru)
+var stM2x = f("MIGRATE_TO_GRAVITON", &pUnit, nil, nil, kT, &etM2x)
+var sXAtX = f("DELETE", &pUnit, nil, nil, kT, &eXAtX)
+var sGPii = f("SCALE_IN", &pUnit, nil, nil, kT, &eGPii)
+var s1RU0 = s(&i1RU0, &m1RU0, nil, kL, &e1RU0)
+var sA2IS = f("member", &ii7lp, &mi7lp, nil, ke, &eA2IS)
+var sAzR5 = s(&iAzR5, &mAzR5, nil, ke, &eAzR5)
+var sIwgP = f("PRIORITIZED", &pUnit, nil, nil, kT, &eIwgP)
+var skqO7 = f("LOWEST_PRICE", &pUnit, nil, nil, kT, &ekqO7)
+var sm2Vt = s(&im2Vt, &mm2Vt, nil, kT, &em2Vt)
+var soRV9 = f("configuration", &iI6gX, &mI6gX, nil, kT, &eoRV9)
+var sxg5K = f("costCalculation", &io0k3, &mo0k3, nil, kT, &exg5K)
+var sI6gX = s(&iI6gX, &mI6gX, nil, kT, &eI6gX)
+var sEpBF = f("storageType", &pString, nil, nil, ks, &eEpBF)
+var st83W = s(&it83W, &mt83W, nil, kT, &et83W)
+var saNbu = f("iops", &pDouble, nil, nil, kx, &eaNbu)
+var sKGZM = f("throughput", &pDouble, nil, nil, kx, &eKGZM)
+var sD2jZ = s(&iD2jZ, &mD2jZ, nil, kT, &eD2jZ)
+var sJl2H = f("vCpu", &pDouble, nil, nil, kx, &eJl2H)
+var s96jo = f("memorySizeInMB", &pInteger, nil, nil, ki, &e96jo)
+var s6Lje = f("architecture", &pString, nil, nil, ks, &e6Lje)
+var sRR9j = f("platform", &pString, nil, nil, ks, &eRR9j)
+var sgjq5 = s(&igjq5, &mgjq5, nil, kT, &egjq5)
+var sh117 = f("configuration", &iMlL4, &mMlL4, nil, kT, &eh117)
+var sHU3i = f("costCalculation", &iI3sn, &mI3sn, nil, kT, &eHU3i)
+var sMlL4 = s(&iMlL4, &mMlL4, nil, kT, &eMlL4)
+var sDXqm = f("accountScope", &pString, nil, nil, ks, &eDXqm)
+var sUaWd = f("term", &pString, nil, nil, ks, &eUaWd)
+var sO68i = f("paymentOption", &pString, nil, nil, ks, &eO68i)
+var sRE3F = f("hourlyCommitment", &pString, nil, nil, ks, &eRE3F)
+var sd22V = s(&id22V, nil, nil, kt, &ed22V)
+var srxnA = s(&irxnA, &mrxnA, nil, kT, &erxnA)
+var svo3O = f("dbInstanceClass", &pString, nil, nil, ks, &evo3O)
+var sNRlr = s(&iNRlr, &mNRlr, nil, kT, &eNRlr)
+var spSKk = f("costCalculation", &io0k3, &mo0k3, nil, kT, &epSKk)
+var sjyCx = s(&ijyCx, &mjyCx, nil, kT, &ejyCx)
+var sV7oe = f("configuration", &i3rAt, &m3rAt, nil, kT, &eV7oe)
+var sS98a = f("costCalculation", &iRFSI, &mRFSI, nil, kT, &eS98a)
+var s3rAt = s(&i3rAt, &m3rAt, nil, kT, &e3rAt)
+var scJsS = f("accountScope", &pString, nil, nil, ks, &ecJsS)
+var sCMtt = f("service", &pString, nil, nil, ks, &eCMtt)
+var sZOFv = f("term", &pString, nil, nil, ks, &eZOFv)
+var sC7d5 = f("paymentOption", &pString, nil, nil, ks, &eC7d5)
+var s1ZJr = f("reservedInstancesRegion", &pString, nil, nil, ks, &e1ZJr)
+var suIyZ = f("upfrontCost", &pString, nil, nil, ks, &euIyZ)
+var sY6eG = f("monthlyRecurringCost", &pString, nil, nil, ks, &eY6eG)
+var sKZsy = f("numberOfCapacityUnitsToPurchase", &pString, nil, nil, ks, &eKZsy)
+var soh74 = f("capacityUnits", &pString, nil, nil, ks, &eoh74)
+var sB4qZ = s(&iB4qZ, &mB4qZ, nil, kT, &eB4qZ)
+var sEQ1O = f("costCalculation", &io0k3, &mo0k3, nil, kT, &eEQ1O)
+var sEIM6 = s(&iEIM6, &mEIM6, nil, kT, &eEIM6)
+var snwru = f("configuration", &ixdKN, &mxdKN, nil, kT, &enwru)
+var suseN = f("costCalculation", &io0k3, &mo0k3, nil, kT, &euseN)
+var sxdKN = s(&ixdKN, &mxdKN, nil, kT, &exdKN)
+var sw1CF = f("storage", &itZrR, &mtZrR, nil, kT, &ew1CF)
+var swPCC = f("performance", &it83W, &mt83W, nil, kT, &ewPCC)
+var sjXqk = f("attachmentState", &pString, nil, nil, ks, &ejXqk)
+var s7DBE = s(&i7DBE, &m7DBE, nil, kT, &e7DBE)
+var sWsRr = f("configuration", &iBtEy, &mBtEy, nil, kT, &eWsRr)
+var szvJ1 = f("costCalculation", &io0k3, &mo0k3, nil, kT, &ezvJ1)
+var sBtEy = s(&iBtEy, &mBtEy, nil, kT, &eBtEy)
+var sGN8B = f("instance", &iyyPn, &myyPn, nil, kT, &eGN8B)
+var sbBVf = f("mixedInstances", &if9eZ, &mf9eZ, nil, kL, &ebBVf)
+var shJxh = f("type", &icGec, &mcGec, nil, ke, &ehJxh)
+var sSbVH = f("allocationStrategy", &iAzR5, &mAzR5, nil, ke, &eSbVH)
+var scGec = s(&icGec, &mcGec, nil, ke, &ecGec)
+var sXhew = f("SINGLE_INSTANCE_TYPE", &pUnit, nil, nil, kT, &eXhew)
+var sBUh4 = f("MIXED_INSTANCE_TYPES", &pUnit, nil, nil, kT, &eBUh4)
+var s3zLr = s(&i3zLr, &m3zLr, nil, kT, &e3zLr)
+var syIa7 = f("configuration", &iXy1F, &mXy1F, nil, kT, &eyIa7)
+var s4YcM = f("costCalculation", &io0k3, &mo0k3, nil, kT, &e4YcM)
+var sXy1F = s(&iXy1F, &mXy1F, nil, kT, &eXy1F)
+var sAapc = f("instance", &iyyPn, &myyPn, nil, kT, &eAapc)
+var sHPYf = s(&iHPYf, &mHPYf, nil, kT, &eHPYf)
+var sw6k9 = f("configuration", &iE1vI, &mE1vI, nil, kT, &ew6k9)
+var s60Fn = f("costCalculation", &iI3sn, &mI3sn, nil, kT, &e60Fn)
+var sE1vI = s(&iE1vI, &mE1vI, nil, kT, &eE1vI)
+var seTjg = f("accountScope", &pString, nil, nil, ks, &eeTjg)
+var sf2hL = f("term", &pString, nil, nil, ks, &ef2hL)
+var sy8H7 = f("paymentOption", &pString, nil, nil, ks, &ey8H7)
+var sVRHE = f("hourlyCommitment", &pString, nil, nil, ks, &eVRHE)
+var sBmUw = f("instanceFamily", &pString, nil, nil, ks, &eBmUw)
+var sN8AC = f("savingsPlansRegion", &pString, nil, nil, ks, &eN8AC)
+var sDR7H = s(&iDR7H, &mDR7H, nil, kT, &eDR7H)
+var sWVwq = f("configuration", &isNVu, &msNVu, nil, kT, &eWVwq)
+var s5s2i = f("costCalculation", &iRFSI, &mRFSI, nil, kT, &e5s2i)
+var ssNVu = s(&isNVu, &msNVu, nil, kT, &esNVu)
+var s7L0g = f("accountScope", &pString, nil, nil, ks, &e7L0g)
+var sOtNP = f("service", &pString, nil, nil, ks, &eOtNP)
+var sKn1i = f("term", &pString, nil, nil, ks, &eKn1i)
+var sTEr1 = f("paymentOption", &pString, nil, nil, ks, &eTEr1)
+var spmfD = f("reservedInstancesRegion", &pString, nil, nil, ks, &epmfD)
+var sRMiW = f("upfrontCost", &pString, nil, nil, ks, &eRMiW)
+var sDGVl = f("monthlyRecurringCost", &pString, nil, nil, ks, &eDGVl)
+var sgkrg = f("normalizedUnitsToPurchase", &pString, nil, nil, ks, &egkrg)
+var s5oY9 = f("numberOfInstancesToPurchase", &pString, nil, nil, ks, &e5oY9)
+var scZUD = f("offeringClass", &pString, nil, nil, ks, &ecZUD)
+var sWQzf = f("instanceFamily", &pString, nil, nil, ks, &eWQzf)
+var sAtqD = f("instanceType", &pString, nil, nil, ks, &eAtqD)
+var sKioY = f("currentGeneration", &pString, nil, nil, ks, &eKioY)
+var suEED = f("platform", &pString, nil, nil, ks, &euEED)
+var s4wF0 = f("tenancy", &pString, nil, nil, ks, &e4wF0)
+var sSj5U = f("sizeFlexEligible", &pBoolean, nil, nil, kz, &eSj5U)
+var siyU8 = s(&iiyU8, &miyU8, nil, kT, &eiyU8)
+var sQAtc = f("configuration", &i54MM, &m54MM, nil, kT, &eQAtc)
+var sjvv5 = f("costCalculation", &io0k3, &mo0k3, nil, kT, &ejvv5)
+var s54MM = s(&i54MM, &m54MM, nil, kT, &e54MM)
+var souqP = f("compute", &iD2jZ, &mD2jZ, nil, kT, &eouqP)
+var s5AfZ = s(&i5AfZ, &m5AfZ, nil, kT, &e5AfZ)
+var szbyN = f("metricsByTime", &iCBtJ, &mCBtJ, nil, kL, &ezbyN)
+var scWQF = f("group", &pString, nil, nil, ks, &ecWQF)
+var st1g3 = f("message", &pString, nil, nil, ks, &et1g3)
+var snr21 = s(&inr21, &mnr21, nil, kL, &enr21)
+var sZvXC = f("member", &i5AfZ, &m5AfZ, nil, kT, &eZvXC)
+var sw3DO = s(&iw3DO, &mw3DO, nil, kT, &ew3DO)
+var s3CT6 = f("costCalculation", &io0k3, &mo0k3, nil, kT, &e3CT6)
+var sBuPk = s(&iBuPk, &mBuPk, nil, kT, &eBuPk)
+var sNZxv = f("configuration", &iZVii, &mZVii, nil, kT, &eNZxv)
+var sL9QI = f("costCalculation", &iRFSI, &mRFSI, nil, kT, &eL9QI)
+var sZVii = s(&iZVii, &mZVii, nil, kT, &eZVii)
+var sEt6G = f("accountScope", &pString, nil, nil, ks, &eEt6G)
+var sd9jY = f("service", &pString, nil, nil, ks, &ed9jY)
+var sUIJy = f("term", &pString, nil, nil, ks, &eUIJy)
+var spedq = f("paymentOption", &pString, nil, nil, ks, &epedq)
+var smb5F = f("reservedInstancesRegion", &pString, nil, nil, ks, &emb5F)
+var szYfa = f("upfrontCost", &pString, nil, nil, ks, &ezYfa)
+var skqcB = f("monthlyRecurringCost", &pString, nil, nil, ks, &ekqcB)
+var sMslv = f("normalizedUnitsToPurchase", &pString, nil, nil, ks, &eMslv)
+var sasE5 = f("numberOfInstancesToPurchase", &pString, nil, nil, ks, &easE5)
+var sDFuu = f("instanceFamily", &pString, nil, nil, ks, &eDFuu)
+var soDGo = f("instanceType", &pString, nil, nil, ks, &eoDGo)
+var sgziQ = f("currentGeneration", &pString, nil, nil, ks, &egziQ)
+var sZLAM = f("sizeFlexEligible", &pBoolean, nil, nil, kz, &eZLAM)
+var sRdck = s(&iRdck, &mRdck, nil, ke, &eRdck)
+var sOgnm = f("ACTIVE", &pUnit, nil, nil, kT, &eOgnm)
+var sAJoM = f("INACTIVE", &pUnit, nil, nil, kT, &eAJoM)
+var s83vZ = s(&i83vZ, &m83vZ, nil, kT, &e83vZ)
+var soJoq = f("savingsPlansDiscount", &pDouble, nil, nil, kx, &eoJoq)
+var sbiQ1 = f("reservedInstancesDiscount", &pDouble, nil, nil, kx, &ebiQ1)
+var sFi59 = f("otherDiscount", &pDouble, nil, nil, kx, &eFi59)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var stL6Z = f("restartNeeded", &pBoolean, nil, nil, kz, &etL6Z)
+var sZDUR = f("rollbackPossible", &pBoolean, nil, nil, kz, &eZDUR)
+var svC5s = f("implementationEfforts", &iOkds, &mOkds, nil, kL, &evC5s)
+var sna9k = f("accountIds", &ie5n1, &me5n1, nil, kL, &ena9k)
+var sZLMN = f("regions", &isdQy, &msdQy, nil, kL, &eZLMN)
+var s4RMi = f("resourceTypes", &ixM32, &mxM32, nil, kL, &e4RMi)
+var s9wB6 = f("actionTypes", &i1RU0, &m1RU0, nil, kL, &e9wB6)
+var s5gAc = f("tags", &ivT8A, &mvT8A, nil, kL, &e5gAc)
+var seKrO = f("resourceIds", &iIKFQ, &mIKFQ, nil, kL, &eeKrO)
+var sW38b = f("resourceArns", &i2wrj, &m2wrj, nil, kL, &eW38b)
+var sZ7yI = f("recommendationIds", &iH5wX, &mH5wX, nil, kL, &eZ7yI)
+var sfSo4 = s(&ifSo4, &mfSo4, nil, ke, &efSo4)
+var sv9OT = f("DAILY", &pUnit, nil, nil, kT, &ev9OT)
+var sOjqr = f("MONTHLY", &pUnit, nil, nil, kT, &eOjqr)
+var squTs = s(&iquTs, &mquTs, nil, ke, &equTs)
+var sFd6L = f("VERY_LOW", &pUnit, nil, nil, kT, &eFd6L)
+var siGk1 = f("LOW", &pUnit, nil, nil, kT, &eiGk1)
+var sI0zl = f("MEDIUM", &pUnit, nil, nil, kT, &eI0zl)
+var sn4ZO = f("HIGH", &pUnit, nil, nil, kT, &en4ZO)
+var spCSI = f("VERY_HIGH", &pUnit, nil, nil, kT, &epCSI)
+var sOkds = s(&iOkds, &mOkds, nil, kL, &eOkds)
+var sQ71L = f("member", &iquTs, &mquTs, nil, ke, &eQ71L)
+var syyPn = s(&iyyPn, &myyPn, nil, kT, &eyyPn)
+var suDQp = f("type", &pString, nil, nil, ks, &euDQp)
+var sw1MU = s(&iw1MU, &mw1MU, &t2, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sMVw1 = s(&iMVw1, &mMVw1, nil, kT, &eMVw1)
+var sWb9l = f("configuration", &iOWvt, &mOWvt, nil, kT, &eWb9l)
+var smVLa = f("costCalculation", &io0k3, &mo0k3, nil, kT, &emVLa)
+var sOWvt = s(&iOWvt, &mOWvt, nil, kT, &eOWvt)
+var s3R2i = f("compute", &iD2jZ, &mD2jZ, nil, kT, &e3R2i)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s4Bkr = s(&i4Bkr, &m4Bkr, nil, ke, &e4Bkr)
+var svw4P = f("ALL", &pUnit, nil, nil, kT, &evw4P)
+var sruGm = f("NONE", &pUnit, nil, nil, kT, &eruGm)
+var sx0Vs = s(&ix0Vs, &mx0Vs, nil, kT, &ex0Vs)
+var sYaYx = f("costCalculation", &io0k3, &mo0k3, nil, kT, &eYaYx)
+var servf = s(&iervf, &mervf, nil, kT, &eervf)
+var sqbjM = f("configuration", &i2G86, &m2G86, nil, kT, &eqbjM)
+var sSFWP = f("costCalculation", &iRFSI, &mRFSI, nil, kT, &eSFWP)
+var s2G86 = s(&i2G86, &m2G86, nil, kT, &e2G86)
+var sGjTL = f("accountScope", &pString, nil, nil, ks, &eGjTL)
+var s3c1K = f("service", &pString, nil, nil, ks, &e3c1K)
+var sDIIh = f("term", &pString, nil, nil, ks, &eDIIh)
+var sXODj = f("paymentOption", &pString, nil, nil, ks, &eXODj)
+var sL9iD = f("reservedInstancesRegion", &pString, nil, nil, ks, &eL9iD)
+var sLdCo = f("upfrontCost", &pString, nil, nil, ks, &eLdCo)
+var sEQBh = f("monthlyRecurringCost", &pString, nil, nil, ks, &eEQBh)
+var sEL7T = f("normalizedUnitsToPurchase", &pString, nil, nil, ks, &eEL7T)
+var sNSsG = f("numberOfInstancesToPurchase", &pString, nil, nil, ks, &eNSsG)
+var sf79s = f("instanceType", &pString, nil, nil, ks, &ef79s)
+var sjwVi = f("instanceFamily", &pString, nil, nil, ks, &ejwVi)
+var sGtC7 = f("sizeFlexEligible", &pBoolean, nil, nil, kz, &eGtC7)
+var sPN3J = f("currentGeneration", &pString, nil, nil, ks, &ePN3J)
+var srp5l = s(&irp5l, &mrp5l, nil, kT, &erp5l)
+var smk5e = f("score", &pDouble, nil, nil, kx, &emk5e)
+var sljlB = f("savings", &pDouble, nil, nil, kx, &eljlB)
+var s5qnQ = f("spend", &pDouble, nil, nil, kx, &e5qnQ)
+var sv0IC = f("timestamp", &pString, nil, nil, ks, &ev0IC)
+var sCBtJ = s(&iCBtJ, &mCBtJ, nil, kL, &eCBtJ)
+var sNCZk = f("member", &irp5l, &mrp5l, nil, kT, &eNCZk)
+var sRqFd = s(&iRqFd, &mRqFd, nil, kT, &eRqFd)
+var sV42u = f("type", &pString, nil, nil, ks, &eV42u)
+var sf9eZ = s(&if9eZ, &mf9eZ, nil, kL, &ef9eZ)
+var svHUd = f("member", &iRqFd, &mRqFd, nil, kT, &evHUd)
+var sFkhd = s(&iFkhd, &mFkhd, nil, kT, &eFkhd)
+var sILzi = f("configuration", &iwh78, &mwh78, nil, kT, &eILzi)
+var swWqO = f("costCalculation", &io0k3, &mo0k3, nil, kT, &ewWqO)
+var swh78 = s(&iwh78, &mwh78, nil, kT, &ewh78)
+var sbUDy = f("activeConnectionCount", &pLong, nil, nil, kl, &ebUDy)
+var s9Q7n = f("packetsInFromSource", &pLong, nil, nil, kl, &e9Q7n)
+var scUiB = f("packetsInFromDestination", &pLong, nil, nil, kl, &ecUiB)
+var sRoRn = s(&iRoRn, &mRoRn, nil, kT, &eRoRn)
+var spalE = f("configuration", &i9pg4, &m9pg4, nil, kT, &epalE)
+var sbC0J = f("costCalculation", &iRFSI, &mRFSI, nil, kT, &ebC0J)
+var s9pg4 = s(&i9pg4, &m9pg4, nil, kT, &e9pg4)
+var sxu74 = f("accountScope", &pString, nil, nil, ks, &exu74)
+var sBBDC = f("service", &pString, nil, nil, ks, &eBBDC)
+var sUc3r = f("term", &pString, nil, nil, ks, &eUc3r)
+var sZrQy = f("paymentOption", &pString, nil, nil, ks, &eZrQy)
+var sY7Qt = f("reservedInstancesRegion", &pString, nil, nil, ks, &eY7Qt)
+var sHSgc = f("upfrontCost", &pString, nil, nil, ks, &eHSgc)
+var sxZ6H = f("monthlyRecurringCost", &pString, nil, nil, ks, &exZ6H)
+var sEHHj = f("normalizedUnitsToPurchase", &pString, nil, nil, ks, &eEHHj)
+var sTdeA = f("numberOfInstancesToPurchase", &pString, nil, nil, ks, &eTdeA)
+var sTrdr = f("instanceType", &pString, nil, nil, ks, &eTrdr)
+var ssdqp = f("currentGeneration", &pString, nil, nil, ks, &esdqp)
+var sxWJ4 = f("sizeFlexEligible", &pBoolean, nil, nil, kz, &exWJ4)
+var sOB4n = s(&iOB4n, &mOB4n, nil, ke, &eOB4n)
+var sWOWu = f("ASC", &pUnit, nil, nil, kT, &eWOWu)
+var sQ9tK = f("DESC", &pUnit, nil, nil, kT, &eQ9tK)
+var sCQHc = s(&iCQHc, &mCQHc, nil, kT, &eCQHc)
+var sDp9F = f("dimension", &pString, nil, nil, ks, &eDp9F)
+var sKlqX = f("order", &iOB4n, &mOB4n, nil, ke, &eKlqX)
+var s6rgh = s(&i6rgh, &m6rgh, nil, ke, &e6rgh)
+var sWIbP = f("ALL_UPFRONT", &pUnit, nil, nil, kT, &eWIbP)
+var smbNW = f("PARTIAL_UPFRONT", &pUnit, nil, nil, kT, &embNW)
+var s4All = f("NO_UPFRONT", &pUnit, nil, nil, kT, &e4All)
+var sY175 = s(&iY175, &mY175, nil, kT, &eY175)
+var sgMD5 = f("term", &it002, &mt002, nil, ke, &egMD5)
+var stJgl = f("paymentOption", &i6rgh, &m6rgh, nil, ke, &etJgl)
+var sGecL = s(&iGecL, &mGecL, nil, kT, &eGecL)
+var smIJj = f("configuration", &iJbiY, &mJbiY, nil, kT, &emIJj)
+var stMi2 = f("costCalculation", &io0k3, &mo0k3, nil, kT, &etMi2)
+var sJbiY = s(&iJbiY, &mJbiY, nil, kT, &eJbiY)
+var sTEAp = f("instance", &irxnA, &mrxnA, nil, kT, &eTEAp)
+var sjREW = s(&ijREW, &mjREW, nil, kT, &ejREW)
+var sFBNJ = f("configuration", &iVXAV, &mVXAV, nil, kT, &eFBNJ)
+var s87YB = f("costCalculation", &io0k3, &mo0k3, nil, kT, &e87YB)
+var sVXAV = s(&iVXAV, &mVXAV, nil, kT, &eVXAV)
+var sA3N3 = f("storageType", &pString, nil, nil, ks, &eA3N3)
+var soSlm = f("allocatedStorageInGb", &pDouble, nil, nil, kx, &eoSlm)
+var sQ9hU = f("iops", &pDouble, nil, nil, kx, &eQ9hU)
+var sLhZ1 = f("storageThroughput", &pDouble, nil, nil, kx, &eLhZ1)
+var soHfw = s(&ioHfw, &moHfw, nil, kT, &eoHfw)
+var sUYL5 = f("configuration", &iCjbT, &mCjbT, nil, kT, &eUYL5)
+var sHFMy = f("costCalculation", &iRFSI, &mRFSI, nil, kT, &eHFMy)
+var sCjbT = s(&iCjbT, &mCjbT, nil, kT, &eCjbT)
+var s02eN = f("accountScope", &pString, nil, nil, ks, &e02eN)
+var sL4cO = f("service", &pString, nil, nil, ks, &eL4cO)
+var sTzpx = f("term", &pString, nil, nil, ks, &eTzpx)
+var smYrV = f("paymentOption", &pString, nil, nil, ks, &emYrV)
+var sDcgj = f("reservedInstancesRegion", &pString, nil, nil, ks, &eDcgj)
+var stc4G = f("upfrontCost", &pString, nil, nil, ks, &etc4G)
+var s9BLc = f("monthlyRecurringCost", &pString, nil, nil, ks, &e9BLc)
+var sPChg = f("normalizedUnitsToPurchase", &pString, nil, nil, ks, &ePChg)
+var slVMD = f("numberOfInstancesToPurchase", &pString, nil, nil, ks, &elVMD)
+var s62nz = f("instanceFamily", &pString, nil, nil, ks, &e62nz)
+var s8oyr = f("instanceType", &pString, nil, nil, ks, &e8oyr)
+var s5XGo = f("sizeFlexEligible", &pBoolean, nil, nil, kz, &e5XGo)
+var sLWMz = f("currentGeneration", &pString, nil, nil, ks, &eLWMz)
+var sSpty = f("licenseModel", &pString, nil, nil, ks, &eSpty)
+var st8Ys = f("databaseEdition", &pString, nil, nil, ks, &et8Ys)
+var sPptl = f("databaseEngine", &pString, nil, nil, ks, &ePptl)
+var sWW2g = f("deploymentOption", &pString, nil, nil, ks, &eWW2g)
+var sQRQl = s(&iQRQl, &mQRQl, nil, kT, &eQRQl)
+var szPoi = f("recommendationId", &pString, nil, nil, ks, &ezPoi)
+var sqbsM = f("accountId", &pString, nil, nil, ks, &eqbsM)
+var sYSL3 = f("region", &pString, nil, nil, ks, &eYSL3)
+var sRzxo = f("resourceId", &pString, nil, nil, ks, &eRzxo)
+var sgLt0 = f("resourceArn", &pString, nil, nil, ks, &egLt0)
+var srSNK = f("currentResourceType", &pString, nil, nil, ks, &erSNK)
+var suZlW = f("recommendedResourceType", &pString, nil, nil, ks, &euZlW)
+var sIh1w = f("estimatedMonthlySavings", &pDouble, nil, nil, kx, &eIh1w)
+var s7X2D = f("estimatedSavingsPercentage", &pDouble, nil, nil, kx, &e7X2D)
+var s58tt = f("estimatedMonthlyCost", &pDouble, nil, nil, kx, &e58tt)
+var sFLnX = f("currencyCode", &pString, nil, nil, ks, &eFLnX)
+var shjJ3 = f("implementationEffort", &pString, nil, nil, ks, &ehjJ3)
+var sbSAw = f("restartNeeded", &pBoolean, nil, nil, kz, &ebSAw)
+var sgMFE = f("actionType", &pString, nil, nil, ks, &egMFE)
+var skHBv = f("rollbackPossible", &pBoolean, nil, nil, kz, &ekHBv)
+var ssaZ1 = f("currentResourceSummary", &pString, nil, nil, ks, &esaZ1)
+var sV57U = f("recommendedResourceSummary", &pString, nil, nil, ks, &eV57U)
+var sVSvz = f("lastRefreshTimestamp", &id22V, nil, nil, kt, &eVSvz)
+var symui = f("recommendationLookbackPeriodInDays", &pInteger, nil, nil, ki, &eymui)
+var sdw7T = f("source", &iGj5T, &mGj5T, nil, ke, &edw7T)
+var s9B6i = f("tags", &ivT8A, &mvT8A, nil, kL, &e9B6i)
+var sH5wX = s(&iH5wX, &mH5wX, nil, kL, &eH5wX)
+var stP47 = f("member", &pString, nil, nil, ks, &etP47)
+var sAnuw = s(&iAnuw, &mAnuw, nil, kL, &eAnuw)
+var sP4Wu = f("member", &iQRQl, &mQRQl, nil, kT, &eP4Wu)
+var sDw9h = s(&iDw9h, &mDw9h, nil, kL, &eDw9h)
+var so42k = f("member", &is4Cq, &ms4Cq, nil, kT, &eo42k)
+var ss4Cq = s(&is4Cq, &ms4Cq, nil, kT, &es4Cq)
+var sDCUX = f("group", &pString, nil, nil, ks, &eDCUX)
+var s4ANb = f("estimatedMonthlySavings", &pDouble, nil, nil, kx, &e4ANb)
+var sqwBd = f("recommendationCount", &pInteger, nil, nil, ki, &eqwBd)
+var s8Mle = s(&i8Mle, &m8Mle, nil, kT, &e8Mle)
+var s4d5T = f("configuration", &igV3n, &mgV3n, nil, kT, &e4d5T)
+var sgijk = f("costCalculation", &iRFSI, &mRFSI, nil, kT, &egijk)
+var sgV3n = s(&igV3n, &mgV3n, nil, kT, &egV3n)
+var sQkEw = f("accountScope", &pString, nil, nil, ks, &eQkEw)
+var sOGe7 = f("service", &pString, nil, nil, ks, &eOGe7)
+var spR5L = f("term", &pString, nil, nil, ks, &epR5L)
+var sfoZ7 = f("paymentOption", &pString, nil, nil, ks, &efoZ7)
+var sbns1 = f("reservedInstancesRegion", &pString, nil, nil, ks, &ebns1)
+var soq51 = f("upfrontCost", &pString, nil, nil, ks, &eoq51)
+var sIjdh = f("monthlyRecurringCost", &pString, nil, nil, ks, &eIjdh)
+var sBLu6 = f("normalizedUnitsToPurchase", &pString, nil, nil, ks, &eBLu6)
+var swaXm = f("numberOfInstancesToPurchase", &pString, nil, nil, ks, &ewaXm)
+var s5iSb = f("instanceFamily", &pString, nil, nil, ks, &e5iSb)
+var sVOtv = f("instanceType", &pString, nil, nil, ks, &eVOtv)
+var sQHCI = f("sizeFlexEligible", &pBoolean, nil, nil, kz, &eQHCI)
+var shu1g = f("currentGeneration", &pString, nil, nil, ks, &ehu1g)
+var ssdQy = s(&isdQy, &msdQy, nil, kL, &esdQy)
+var sUvp0 = f("member", &pString, nil, nil, ks, &eUvp0)
+var sRFSI = s(&iRFSI, &mRFSI, nil, kT, &eRFSI)
+var sAy5r = f("pricing", &ioBe5, &moBe5, nil, kT, &eAy5r)
+var soBe5 = s(&ioBe5, &moBe5, nil, kT, &eoBe5)
+var sqyzX = f("estimatedOnDemandCost", &pDouble, nil, nil, kx, &eqyzX)
+var sX0wQ = f("monthlyReservationEligibleCost", &pDouble, nil, nil, kx, &eX0wQ)
+var sC8K3 = f("savingsPercentage", &pDouble, nil, nil, kx, &eC8K3)
+var sgupN = f("estimatedMonthlyAmortizedReservationCost", &pDouble, nil, nil, kx, &egupN)
+var s2wrj = s(&i2wrj, &m2wrj, nil, kL, &e2wrj)
+var sl0QT = f("member", &pString, nil, nil, ks, &el0QT)
+var so0k3 = s(&io0k3, &mo0k3, nil, kT, &eo0k3)
+var srfhD = f("usages", &infkr, &mnfkr, nil, kL, &erfhD)
+var sgZMv = f("pricing", &iBGXm, &mBGXm, nil, kT, &egZMv)
+var sPu96 = s(&iPu96, &mPu96, nil, kU, &ePu96)
+var sRuxF = f("lambdaFunction", &iMVw1, &mMVw1, nil, kT, &eRuxF)
+var smCxU = f("ecsService", &iiyU8, &miyU8, nil, kT, &emCxU)
+var skd3R = f("ec2Instance", &i3zLr, &m3zLr, nil, kT, &ekd3R)
+var sR1Ht = f("ebsVolume", &iEIM6, &mEIM6, nil, kT, &eR1Ht)
+var s8ZUX = f("ec2AutoScalingGroup", &i7DBE, &m7DBE, nil, kT, &e8ZUX)
+var sqwM9 = f("ec2ReservedInstances", &iDR7H, &mDR7H, nil, kT, &eqwM9)
+var sgPGF = f("rdsReservedInstances", &ioHfw, &moHfw, nil, kT, &egPGF)
+var su8Mn = f("elastiCacheReservedInstances", &iBuPk, &mBuPk, nil, kT, &eu8Mn)
+var sQ2ql = f("openSearchReservedInstances", &iRoRn, &mRoRn, nil, kT, &eQ2ql)
+var sbmhj = f("redshiftReservedInstances", &i8Mle, &m8Mle, nil, kT, &ebmhj)
+var sEqsE = f("ec2InstanceSavingsPlans", &iHPYf, &mHPYf, nil, kT, &eEqsE)
+var s2wmt = f("computeSavingsPlans", &igjq5, &mgjq5, nil, kT, &e2wmt)
+var s9vkk = f("sageMakerSavingsPlans", &iErUd, &mErUd, nil, kT, &e9vkk)
+var s0MGx = f("rdsDbInstance", &iGecL, &mGecL, nil, kT, &e0MGx)
+var sL6Nj = f("rdsDbInstanceStorage", &ijREW, &mjREW, nil, kT, &eL6Nj)
+var sgMun = f("auroraDbClusterStorage", &im2Vt, &mm2Vt, nil, kT, &egMun)
+var sl30b = f("dynamoDbReservedCapacity", &ijyCx, &mjyCx, nil, kT, &el30b)
+var sujYI = f("memoryDbReservedInstances", &iervf, &mervf, nil, kT, &eujYI)
+var s1pmv = f("natGateway", &iFkhd, &mFkhd, nil, kT, &e1pmv)
+var sBH5S = f("dynamoDbTable", &iB4qZ, &mB4qZ, nil, kT, &eBH5S)
+var sYbmx = f("elastiCacheCluster", &iw3DO, &mw3DO, nil, kT, &eYbmx)
+var sGLLh = f("memoryDbCluster", &ix0Vs, &mx0Vs, nil, kT, &eGLLh)
+var sp7lD = f("documentDbCluster", &iNRlr, &mNRlr, nil, kT, &ep7lD)
+var smbio = f("workSpaces", &ijYf6, &mjYf6, nil, kT, &embio)
+var sOgGz = f("sageMakerEndpoint", &imTvg, &mmTvg, nil, kT, &eOgGz)
+var sIKFQ = s(&iIKFQ, &mIKFQ, nil, kL, &eIKFQ)
+var sq6S6 = f("member", &pString, nil, nil, ks, &eq6S6)
+var svunP = s(&ivunP, &mvunP, &t3, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sBGXm = s(&iBGXm, &mBGXm, nil, kT, &eBGXm)
+var sJrRf = f("estimatedCostBeforeDiscounts", &pDouble, nil, nil, kx, &eJrRf)
+var s6X0F = f("estimatedNetUnusedAmortizedCommitments", &pDouble, nil, nil, kx, &e6X0F)
+var s4he9 = f("estimatedDiscounts", &i83vZ, &m83vZ, nil, kT, &e4he9)
+var sDiRw = f("estimatedCostAfterDiscounts", &pDouble, nil, nil, kx, &eDiRw)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sq1Jv = f("EC2_INSTANCE", &pUnit, nil, nil, kT, &eq1Jv)
+var s9IzK = f("LAMBDA_FUNCTION", &pUnit, nil, nil, kT, &e9IzK)
+var s17oL = f("EBS_VOLUME", &pUnit, nil, nil, kT, &e17oL)
+var sggFy = f("ECS_SERVICE", &pUnit, nil, nil, kT, &eggFy)
+var sGYk3 = f("EC2_AUTO_SCALING_GROUP", &pUnit, nil, nil, kT, &eGYk3)
+var sPnGX = f("EC2_INSTANCE_SAVINGS_PLANS", &pUnit, nil, nil, kT, &ePnGX)
+var sHqmq = f("COMPUTE_SAVINGS_PLANS", &pUnit, nil, nil, kT, &eHqmq)
+var sBH0g = f("SAGE_MAKER_SAVINGS_PLANS", &pUnit, nil, nil, kT, &eBH0g)
+var soXR9 = f("EC2_RESERVED_INSTANCES", &pUnit, nil, nil, kT, &eoXR9)
+var seCaQ = f("RDS_RESERVED_INSTANCES", &pUnit, nil, nil, kT, &eeCaQ)
+var scVKL = f("OPEN_SEARCH_RESERVED_INSTANCES", &pUnit, nil, nil, kT, &ecVKL)
+var sGo1X = f("REDSHIFT_RESERVED_INSTANCES", &pUnit, nil, nil, kT, &eGo1X)
+var sIsla = f("ELASTI_CACHE_RESERVED_INSTANCES", &pUnit, nil, nil, kT, &eIsla)
+var slQoQ = f("RDS_DB_INSTANCE_STORAGE", &pUnit, nil, nil, kT, &elQoQ)
+var sjIbA = f("RDS_DB_INSTANCE", &pUnit, nil, nil, kT, &ejIbA)
+var sN4lk = f("AURORA_DB_CLUSTER_STORAGE", &pUnit, nil, nil, kT, &eN4lk)
+var s2e3J = f("DYNAMO_DB_RESERVED_CAPACITY", &pUnit, nil, nil, kT, &e2e3J)
+var sccdN = f("MEMORY_DB_RESERVED_INSTANCES", &pUnit, nil, nil, kT, &eccdN)
+var seyIv = f("NAT_GATEWAY", &pUnit, nil, nil, kT, &eeyIv)
+var sOqdI = f("DYNAMO_DB_TABLE", &pUnit, nil, nil, kT, &eOqdI)
+var sz96C = f("ELASTI_CACHE_CLUSTER", &pUnit, nil, nil, kT, &ez96C)
+var sk5Fr = f("MEMORY_DB_CLUSTER", &pUnit, nil, nil, kT, &ek5Fr)
+var s1mz0 = f("DOCUMENT_DB_CLUSTER", &pUnit, nil, nil, kT, &e1mz0)
+var sgHg8 = f("WORK_SPACES", &pUnit, nil, nil, kT, &egHg8)
+var sPshu = f("SAGE_MAKER_ENDPOINT", &pUnit, nil, nil, kT, &ePshu)
+var sxM32 = s(&ixM32, &mxM32, nil, kL, &exM32)
+var snu4E = f("member", &i7i0o, &m7i0o, nil, ke, &enu4E)
+var smTvg = s(&imTvg, &mmTvg, nil, kT, &emTvg)
+var sqWgQ = f("costCalculation", &io0k3, &mo0k3, nil, kT, &eqWgQ)
+var sErUd = s(&iErUd, &mErUd, nil, kT, &eErUd)
+var sPUau = f("configuration", &idQbm, &mdQbm, nil, kT, &ePUau)
+var sJGYy = f("costCalculation", &iI3sn, &mI3sn, nil, kT, &eJGYy)
+var sdQbm = s(&idQbm, &mdQbm, nil, kT, &edQbm)
+var sbjLz = f("accountScope", &pString, nil, nil, ks, &ebjLz)
+var sJw38 = f("term", &pString, nil, nil, ks, &eJw38)
+var sg9cI = f("paymentOption", &pString, nil, nil, ks, &eg9cI)
+var stwFb = f("hourlyCommitment", &pString, nil, nil, ks, &etwFb)
+var s2hvv = s(&i2hvv, &m2hvv, nil, ke, &e2hvv)
+var sDUtE = f("BEFORE_DISCOUNTS", &pUnit, nil, nil, kT, &eDUtE)
+var s5aAd = f("AFTER_DISCOUNTS", &pUnit, nil, nil, kT, &e5aAd)
+var sI3sn = s(&iI3sn, &mI3sn, nil, kT, &eI3sn)
+var s50wZ = f("pricing", &ixjY6, &mxjY6, nil, kT, &e50wZ)
+var sxjY6 = s(&ixjY6, &mxjY6, nil, kT, &exjY6)
+var sQ4Rk = f("monthlySavingsPlansEligibleCost", &pDouble, nil, nil, kx, &eQ4Rk)
+var sBnNl = f("estimatedMonthlyCommitment", &pDouble, nil, nil, kx, &eBnNl)
+var s37ak = f("savingsPercentage", &pDouble, nil, nil, kx, &e37ak)
+var sfoTa = f("estimatedOnDemandCost", &pDouble, nil, nil, kx, &efoTa)
+var sGj5T = s(&iGj5T, &mGj5T, nil, ke, &eGj5T)
+var sFJSU = f("COMPUTE_OPTIMIZER", &pUnit, nil, nil, kT, &eFJSU)
+var sz9K6 = f("COST_EXPLORER", &pUnit, nil, nil, kT, &ez9K6)
+var stZrR = s(&itZrR, &mtZrR, nil, kT, &etZrR)
+var swpF1 = f("type", &pString, nil, nil, ks, &ewpF1)
+var s8yQ3 = f("sizeInGb", &pDouble, nil, nil, kx, &e8yQ3)
+var s4uG6 = s(&i4uG6, &m4uG6, nil, ke, &e4uG6)
+var sB7Gb = f("SAVINGS_PERCENTAGE", &pUnit, nil, nil, kT, &eB7Gb)
+var sW169 = s(&iW169, &mW169, nil, kL, &eW169)
+var spNwO = f("member", &i4uG6, &m4uG6, nil, ke, &epNwO)
+var sm1tB = s(&im1tB, &mm1tB, nil, kT, &em1tB)
+var sxKRT = f("savingsPercentage", &pString, nil, nil, ks, &exKRT)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &pString, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &pString, nil, nil, ks, &eLq6I)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var st002 = s(&it002, &mt002, nil, ke, &et002)
+var sgkfy = f("ONE_YEAR", &pUnit, nil, nil, kT, &egkfy)
+var sUyvk = f("THREE_YEARS", &pUnit, nil, nil, kT, &eUyvk)
+var sOkKV = s(&iOkKV, &mOkKV, &t4, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s3ku2 = s(&i3ku2, &m3ku2, nil, kT, &e3ku2)
+var sW2F5 = f("start", &pString, nil, nil, ks, &eW2F5)
+var sXGhn = f("end", &pString, nil, nil, ks, &eXGhn)
+var sjvzP = s(&ijvzP, &mjvzP, nil, kT, &ejvzP)
+var sfjyf = f("usageType", &pString, nil, nil, ks, &efjyf)
+var s0fnr = f("usageAmount", &pDouble, nil, nil, kx, &e0fnr)
+var s6e5I = f("operation", &pString, nil, nil, ks, &e6e5I)
+var szDYo = f("productCode", &pString, nil, nil, ks, &ezDYo)
+var sjP6y = f("unit", &pString, nil, nil, ks, &ejP6y)
+var snfkr = s(&infkr, &mnfkr, nil, kL, &enfkr)
+var se9rt = f("member", &ijvzP, &mjvzP, nil, kT, &ee9rt)
+var sOfYK = s(&iOfYK, &mOfYK, &t5, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sTDeQ = f("fields", &i4lji, &m4lji, nil, kL, &eTDeQ)
+var svUUU = s(&ivUUU, &mvUUU, nil, kT, &evUUU)
+var sgOUs = f("fieldName", &pString, nil, nil, ks, &egOUs)
+var s6PRr = f("message", &pString, nil, nil, ks, &e6PRr)
+var s4lji = s(&i4lji, &m4lji, nil, kL, &e4lji)
+var sJL98 = f("member", &ivUUU, &mvUUU, nil, kT, &eJL98)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sjYf6 = s(&ijYf6, &mjYf6, nil, kT, &ejYf6)
+var sgOuT = f("costCalculation", &io0k3, &mo0k3, nil, kT, &egOuT)
+var s32GG = s(&i32GG, nil, nil, kT, &e32GG)
+var sO6lc = s(&iO6lc, &mO6lc, nil, kT, &eO6lc)
+var sXHyg = f("savingsEstimationMode", &i2hvv, &m2hvv, nil, ke, &eXHyg)
+var sQKdZ = f("memberAccountDiscountVisibility", &i4Bkr, &m4Bkr, nil, ke, &eQKdZ)
+var sUHDO = f("preferredCommitment", &iY175, &mY175, nil, kT, &eUHDO)
+var s50nL = s(&i50nL, &m50nL, nil, kT, &e50nL)
+var sEow5 = f("recommendationId", &pString, nil, nil, ks, &eEow5)
+var sutPF = s(&iutPF, &mutPF, nil, kT, &eutPF)
+var sMuyw = f("recommendationId", &pString, nil, nil, ks, &eMuyw)
+var smg29 = f("resourceId", &pString, nil, nil, ks, &emg29)
+var s7q71 = f("resourceArn", &pString, nil, nil, ks, &e7q71)
+var sRhNc = f("accountId", &pString, nil, nil, ks, &eRhNc)
+var sPoma = f("currencyCode", &pString, nil, nil, ks, &ePoma)
+var souvV = f("recommendationLookbackPeriodInDays", &pInteger, nil, nil, ki, &eouvV)
+var s1Ckp = f("costCalculationLookbackPeriodInDays", &pInteger, nil, nil, ki, &e1Ckp)
+var scMgJ = f("estimatedSavingsPercentage", &pDouble, nil, nil, kx, &ecMgJ)
+var sEBYq = f("estimatedSavingsOverCostCalculationLookbackPeriod", &pDouble, nil, nil, kx, &eEBYq)
+var slHnf = f("currentResourceType", &i7i0o, &m7i0o, nil, ke, &elHnf)
+var suZwE = f("recommendedResourceType", &i7i0o, &m7i0o, nil, ke, &euZwE)
+var sTFae = f("region", &pString, nil, nil, ks, &eTFae)
+var sf9Xo = f("source", &iGj5T, &mGj5T, nil, ke, &ef9Xo)
+var sBG8n = f("lastRefreshTimestamp", &id22V, nil, nil, kt, &eBG8n)
+var sjCWT = f("estimatedMonthlySavings", &pDouble, nil, nil, kx, &ejCWT)
+var s9G9o = f("estimatedMonthlyCost", &pDouble, nil, nil, kx, &e9G9o)
+var sYTNa = f("implementationEffort", &iquTs, &mquTs, nil, ke, &eYTNa)
+var spndL = f("restartNeeded", &pBoolean, nil, nil, kz, &epndL)
+var simHl = f("actionType", &ii7lp, &mi7lp, nil, ke, &eimHl)
+var sOnZY = f("rollbackPossible", &pBoolean, nil, nil, kz, &eOnZY)
+var sGxUh = f("currentResourceDetails", &iPu96, &mPu96, nil, kU, &eGxUh)
+var sBXS1 = f("recommendedResourceDetails", &iPu96, &mPu96, nil, kU, &eBXS1)
+var s8e7F = f("tags", &ivT8A, &mvT8A, nil, kL, &e8e7F)
+var s5kQL = s(&i5kQL, &m5kQL, nil, kT, &e5kQL)
+var sEfYl = f("groupBy", &pString, nil, nil, ks, &eEfYl)
+var s8gAq = f("granularity", &ifSo4, &mfSo4, nil, ke, &e8gAq)
+var shu9l = f("timePeriod", &i3ku2, &m3ku2, nil, kT, &ehu9l)
+var sZifO = f("maxResults", &iXYwW, nil, nil, ki, &eZifO)
+var sapQl = f("orderBy", &iCQHc, &mCQHc, nil, kT, &eapQl)
+var scI2f = f("nextToken", &pString, nil, nil, ks, &ecI2f)
+var srjWb = s(&irjWb, &mrjWb, nil, kT, &erjWb)
+var s89Y9 = f("efficiencyMetricsByGroup", &inr21, &mnr21, nil, kL, &e89Y9)
+var sCLBN = f("nextToken", &pString, nil, nil, ks, &eCLBN)
+var s5qeR = s(&i5qeR, &m5qeR, nil, kT, &e5qeR)
+var sIHtn = f("includeOrganizationInfo", &pPrimitiveBoolean, nil, nil, kz, &eIHtn)
+var sjWL2 = f("accountId", &iB6R6, nil, nil, ks, &ejWL2)
+var sHdEu = f("nextToken", &pString, nil, nil, ks, &eHdEu)
+var sgjfr = f("maxResults", &iXYwW, nil, nil, ki, &egjfr)
+var ssGnu = s(&isGnu, &msGnu, nil, kT, &esGnu)
+var s7q7K = f("items", &i7jIh, &m7jIh, nil, kL, &e7q7K)
+var sTd45 = f("includeMemberAccounts", &pBoolean, nil, nil, kz, &eTd45)
+var s9gDt = f("nextToken", &pString, nil, nil, ks, &e9gDt)
+var sH7b7 = s(&iH7b7, &mH7b7, nil, kT, &eH7b7)
+var s5G9P = f("filter", &iq2Rq, &mq2Rq, nil, kT, &e5G9P)
+var shMsX = f("orderBy", &iCQHc, &mCQHc, nil, kT, &ehMsX)
+var sKQ0P = f("includeAllRecommendations", &pPrimitiveBoolean, nil, nil, kz, &eKQ0P)
+var stwPT = f("maxResults", &iXYwW, nil, nil, ki, &etwPT)
+var sIBTI = f("nextToken", &pString, nil, nil, ks, &eIBTI)
+var snd0R = s(&ind0R, &mnd0R, nil, kT, &end0R)
+var sdZrv = f("items", &iAnuw, &mAnuw, nil, kL, &edZrv)
+var smoFg = f("nextToken", &pString, nil, nil, ks, &emoFg)
+var sj0AN = s(&ij0AN, &mj0AN, nil, kT, &ej0AN)
+var sPYQV = f("filter", &iq2Rq, &mq2Rq, nil, kT, &ePYQV)
+var sHlHQ = f("groupBy", &pString, nil, nil, ks, &eHlHQ)
+var sSRlh = f("maxResults", &iXYwW, nil, nil, ki, &eSRlh)
+var ssoeT = f("metrics", &iW169, &mW169, nil, kL, &esoeT)
+var svTLv = f("nextToken", &pString, nil, nil, ks, &evTLv)
+var s14K1 = s(&i14K1, &m14K1, nil, kT, &e14K1)
+var sQ544 = f("estimatedTotalDedupedSavings", &pDouble, nil, nil, kx, &eQ544)
+var sT6q6 = f("items", &iDw9h, &mDw9h, nil, kL, &eT6q6)
+var s4d4n = f("groupBy", &pString, nil, nil, ks, &e4d4n)
+var sgwmS = f("currencyCode", &pString, nil, nil, ks, &egwmS)
+var sFpCc = f("metrics", &im1tB, &mm1tB, nil, kT, &eFpCc)
+var sH6hU = f("nextToken", &pString, nil, nil, ks, &eH6hU)
+var s1UlQ = s(&i1UlQ, &m1UlQ, nil, kT, &e1UlQ)
+var sBqkt = f("status", &iRdck, &mRdck, nil, ke, &eBqkt)
+var sXp9o = f("includeMemberAccounts", &pBoolean, nil, nil, kz, &eXp9o)
+var spvNu = s(&ipvNu, &mpvNu, nil, kT, &epvNu)
+var sZ2Vw = f("status", &pString, nil, nil, ks, &eZ2Vw)
+var sHbgl = s(&iHbgl, &mHbgl, nil, kT, &eHbgl)
+var slvYu = f("savingsEstimationMode", &i2hvv, &m2hvv, nil, ke, &elvYu)
+var sGGXz = f("memberAccountDiscountVisibility", &i4Bkr, &m4Bkr, nil, ke, &eGGXz)
+var sF54Q = f("preferredCommitment", &iY175, &mY175, nil, kT, &eF54Q)
+var sYfub = s(&iYfub, &mYfub, nil, kT, &eYfub)
+var sQUmr = f("savingsEstimationMode", &i2hvv, &m2hvv, nil, ke, &eQUmr)
+var sqPNE = f("memberAccountDiscountVisibility", &i4Bkr, &m4Bkr, nil, ke, &eqPNE)
+var s6YI3 = f("preferredCommitment", &iY175, &mY175, nil, kT, &e6YI3)
+
+var GetPreferences = &sAANE
+
+var GetRecommendation = &sjDdW
+
+var ListEfficiencyMetrics = &s2cFD
+
+var ListEnrollmentStatuses = &spSM1
+
+var ListRecommendations = &sMRc5
+
+var ListRecommendationSummaries = &sKAkb
+
+var UpdateEnrollmentStatus = &sd9sC
+
+var UpdatePreferences = &sWCqC
+
+var _CostOptimizationHubService = &sxXnB
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AccountEnrollmentStatus = &slygr
+var AccountEnrollmentStatus_accountId = &sVujY
+var AccountEnrollmentStatus_status = &samaJ
+var AccountEnrollmentStatus_lastUpdatedTimestamp = &sCuIm
+var AccountEnrollmentStatus_createdTimestamp = &sybNN
+
+var _AccountEnrollmentStatuses = &s7jIh
+var _AccountEnrollmentStatuses_member = &st2MW
+
+var _AccountId = &sB6R6
+
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
+
+var ActionType = &si7lp
+var ActionType_RIGHTSIZE = &sycMm
+var ActionType_STOP = &skpeH
+var ActionType_UPGRADE = &s8G26
+var ActionType_PURCHASE_SAVINGS_PLANS = &swBPg
+var ActionType_PURCHASE_RESERVED_INSTANCES = &slBru
+var ActionType_MIGRATE_TO_GRAVITON = &stM2x
+var ActionType_DELETE = &sXAtX
+var ActionType_SCALE_IN = &sGPii
+
+var _ActionTypeList = &s1RU0
+var _ActionTypeList_member = &sA2IS
+
+var AllocationStrategy = &sAzR5
+var AllocationStrategy_PRIORITIZED = &sIwgP
+var AllocationStrategy_LOWEST_PRICE = &skqO7
+
+var AuroraDbClusterStorage = &sm2Vt
+var AuroraDbClusterStorage_configuration = &soRV9
+var AuroraDbClusterStorage_costCalculation = &sxg5K
+
+var AuroraDbClusterStorageConfiguration = &sI6gX
+var AuroraDbClusterStorageConfiguration_storageType = &sEpBF
+
+var BlockStoragePerformanceConfiguration = &st83W
+var BlockStoragePerformanceConfiguration_iops = &saNbu
+var BlockStoragePerformanceConfiguration_throughput = &sKGZM
+
+var ComputeConfiguration = &sD2jZ
+var ComputeConfiguration_vCpu = &sJl2H
+var ComputeConfiguration_memorySizeInMB = &s96jo
+var ComputeConfiguration_architecture = &s6Lje
+var ComputeConfiguration_platform = &sRR9j
+
+var ComputeSavingsPlans = &sgjq5
+var ComputeSavingsPlans_configuration = &sh117
+var ComputeSavingsPlans_costCalculation = &sHU3i
+
+var ComputeSavingsPlansConfiguration = &sMlL4
+var ComputeSavingsPlansConfiguration_accountScope = &sDXqm
+var ComputeSavingsPlansConfiguration_term = &sUaWd
+var ComputeSavingsPlansConfiguration_paymentOption = &sO68i
+var ComputeSavingsPlansConfiguration_hourlyCommitment = &sRE3F
+
+var _Datetime = &sd22V
+
+var DbInstanceConfiguration = &srxnA
+var DbInstanceConfiguration_dbInstanceClass = &svo3O
+
+var DocumentDbCluster = &sNRlr
+var DocumentDbCluster_costCalculation = &spSKk
+
+var DynamoDbReservedCapacity = &sjyCx
+var DynamoDbReservedCapacity_configuration = &sV7oe
+var DynamoDbReservedCapacity_costCalculation = &sS98a
+
+var DynamoDbReservedCapacityConfiguration = &s3rAt
+var DynamoDbReservedCapacityConfiguration_accountScope = &scJsS
+var DynamoDbReservedCapacityConfiguration_service = &sCMtt
+var DynamoDbReservedCapacityConfiguration_term = &sZOFv
+var DynamoDbReservedCapacityConfiguration_paymentOption = &sC7d5
+var DynamoDbReservedCapacityConfiguration_reservedInstancesRegion = &s1ZJr
+var DynamoDbReservedCapacityConfiguration_upfrontCost = &suIyZ
+var DynamoDbReservedCapacityConfiguration_monthlyRecurringCost = &sY6eG
+var DynamoDbReservedCapacityConfiguration_numberOfCapacityUnitsToPurchase = &sKZsy
+var DynamoDbReservedCapacityConfiguration_capacityUnits = &soh74
+
+var DynamoDbTable = &sB4qZ
+var DynamoDbTable_costCalculation = &sEQ1O
+
+var EbsVolume = &sEIM6
+var EbsVolume_configuration = &snwru
+var EbsVolume_costCalculation = &suseN
+
+var EbsVolumeConfiguration = &sxdKN
+var EbsVolumeConfiguration_storage = &sw1CF
+var EbsVolumeConfiguration_performance = &swPCC
+var EbsVolumeConfiguration_attachmentState = &sjXqk
+
+var Ec2AutoScalingGroup = &s7DBE
+var Ec2AutoScalingGroup_configuration = &sWsRr
+var Ec2AutoScalingGroup_costCalculation = &szvJ1
+
+var Ec2AutoScalingGroupConfiguration = &sBtEy
+var Ec2AutoScalingGroupConfiguration_instance = &sGN8B
+var Ec2AutoScalingGroupConfiguration_mixedInstances = &sbBVf
+var Ec2AutoScalingGroupConfiguration_type = &shJxh
+var Ec2AutoScalingGroupConfiguration_allocationStrategy = &sSbVH
+
+var Ec2AutoScalingGroupType = &scGec
+var Ec2AutoScalingGroupType_SINGLE_INSTANCE_TYPE = &sXhew
+var Ec2AutoScalingGroupType_MIXED_INSTANCE_TYPES = &sBUh4
+
+var Ec2Instance = &s3zLr
+var Ec2Instance_configuration = &syIa7
+var Ec2Instance_costCalculation = &s4YcM
+
+var Ec2InstanceConfiguration = &sXy1F
+var Ec2InstanceConfiguration_instance = &sAapc
+
+var Ec2InstanceSavingsPlans = &sHPYf
+var Ec2InstanceSavingsPlans_configuration = &sw6k9
+var Ec2InstanceSavingsPlans_costCalculation = &s60Fn
+
+var Ec2InstanceSavingsPlansConfiguration = &sE1vI
+var Ec2InstanceSavingsPlansConfiguration_accountScope = &seTjg
+var Ec2InstanceSavingsPlansConfiguration_term = &sf2hL
+var Ec2InstanceSavingsPlansConfiguration_paymentOption = &sy8H7
+var Ec2InstanceSavingsPlansConfiguration_hourlyCommitment = &sVRHE
+var Ec2InstanceSavingsPlansConfiguration_instanceFamily = &sBmUw
+var Ec2InstanceSavingsPlansConfiguration_savingsPlansRegion = &sN8AC
+
+var Ec2ReservedInstances = &sDR7H
+var Ec2ReservedInstances_configuration = &sWVwq
+var Ec2ReservedInstances_costCalculation = &s5s2i
+
+var Ec2ReservedInstancesConfiguration = &ssNVu
+var Ec2ReservedInstancesConfiguration_accountScope = &s7L0g
+var Ec2ReservedInstancesConfiguration_service = &sOtNP
+var Ec2ReservedInstancesConfiguration_term = &sKn1i
+var Ec2ReservedInstancesConfiguration_paymentOption = &sTEr1
+var Ec2ReservedInstancesConfiguration_reservedInstancesRegion = &spmfD
+var Ec2ReservedInstancesConfiguration_upfrontCost = &sRMiW
+var Ec2ReservedInstancesConfiguration_monthlyRecurringCost = &sDGVl
+var Ec2ReservedInstancesConfiguration_normalizedUnitsToPurchase = &sgkrg
+var Ec2ReservedInstancesConfiguration_numberOfInstancesToPurchase = &s5oY9
+var Ec2ReservedInstancesConfiguration_offeringClass = &scZUD
+var Ec2ReservedInstancesConfiguration_instanceFamily = &sWQzf
+var Ec2ReservedInstancesConfiguration_instanceType = &sAtqD
+var Ec2ReservedInstancesConfiguration_currentGeneration = &sKioY
+var Ec2ReservedInstancesConfiguration_platform = &suEED
+var Ec2ReservedInstancesConfiguration_tenancy = &s4wF0
+var Ec2ReservedInstancesConfiguration_sizeFlexEligible = &sSj5U
+
+var EcsService = &siyU8
+var EcsService_configuration = &sQAtc
+var EcsService_costCalculation = &sjvv5
+
+var EcsServiceConfiguration = &s54MM
+var EcsServiceConfiguration_compute = &souqP
+
+var EfficiencyMetricsByGroup = &s5AfZ
+var EfficiencyMetricsByGroup_metricsByTime = &szbyN
+var EfficiencyMetricsByGroup_group = &scWQF
+var EfficiencyMetricsByGroup_message = &st1g3
+
+var _EfficiencyMetricsByGroupList = &snr21
+var _EfficiencyMetricsByGroupList_member = &sZvXC
+
+var ElastiCacheCluster = &sw3DO
+var ElastiCacheCluster_costCalculation = &s3CT6
+
+var ElastiCacheReservedInstances = &sBuPk
+var ElastiCacheReservedInstances_configuration = &sNZxv
+var ElastiCacheReservedInstances_costCalculation = &sL9QI
+
+var ElastiCacheReservedInstancesConfiguration = &sZVii
+var ElastiCacheReservedInstancesConfiguration_accountScope = &sEt6G
+var ElastiCacheReservedInstancesConfiguration_service = &sd9jY
+var ElastiCacheReservedInstancesConfiguration_term = &sUIJy
+var ElastiCacheReservedInstancesConfiguration_paymentOption = &spedq
+var ElastiCacheReservedInstancesConfiguration_reservedInstancesRegion = &smb5F
+var ElastiCacheReservedInstancesConfiguration_upfrontCost = &szYfa
+var ElastiCacheReservedInstancesConfiguration_monthlyRecurringCost = &skqcB
+var ElastiCacheReservedInstancesConfiguration_normalizedUnitsToPurchase = &sMslv
+var ElastiCacheReservedInstancesConfiguration_numberOfInstancesToPurchase = &sasE5
+var ElastiCacheReservedInstancesConfiguration_instanceFamily = &sDFuu
+var ElastiCacheReservedInstancesConfiguration_instanceType = &soDGo
+var ElastiCacheReservedInstancesConfiguration_currentGeneration = &sgziQ
+var ElastiCacheReservedInstancesConfiguration_sizeFlexEligible = &sZLAM
+
+var EnrollmentStatus = &sRdck
+var EnrollmentStatus_ACTIVE = &sOgnm
+var EnrollmentStatus_INACTIVE = &sAJoM
+
+var EstimatedDiscounts = &s83vZ
+var EstimatedDiscounts_savingsPlansDiscount = &soJoq
+var EstimatedDiscounts_reservedInstancesDiscount = &sbiQ1
+var EstimatedDiscounts_otherDiscount = &sFi59
+
+var Filter = &sq2Rq
+var Filter_restartNeeded = &stL6Z
+var Filter_rollbackPossible = &sZDUR
+var Filter_implementationEfforts = &svC5s
+var Filter_accountIds = &sna9k
+var Filter_regions = &sZLMN
+var Filter_resourceTypes = &s4RMi
+var Filter_actionTypes = &s9wB6
+var Filter_tags = &s5gAc
+var Filter_resourceIds = &seKrO
+var Filter_resourceArns = &sW38b
+var Filter_recommendationIds = &sZ7yI
+
+var GranularityType = &sfSo4
+var GranularityType_DAILY = &sv9OT
+var GranularityType_MONTHLY = &sOjqr
+
+var ImplementationEffort = &squTs
+var ImplementationEffort_VERY_LOW = &sFd6L
+var ImplementationEffort_LOW = &siGk1
+var ImplementationEffort_MEDIUM = &sI0zl
+var ImplementationEffort_HIGH = &sn4ZO
+var ImplementationEffort_VERY_HIGH = &spCSI
+
+var _ImplementationEffortList = &sOkds
+var _ImplementationEffortList_member = &sQ71L
+
+var InstanceConfiguration = &syyPn
+var InstanceConfiguration_type = &suDQp
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var LambdaFunction = &sMVw1
+var LambdaFunction_configuration = &sWb9l
+var LambdaFunction_costCalculation = &smVLa
+
+var LambdaFunctionConfiguration = &sOWvt
+var LambdaFunctionConfiguration_compute = &s3R2i
+
+var _MaxResults = &sXYwW
+
+var MemberAccountDiscountVisibility = &s4Bkr
+var MemberAccountDiscountVisibility_ALL = &svw4P
+var MemberAccountDiscountVisibility_NONE = &sruGm
+
+var MemoryDbCluster = &sx0Vs
+var MemoryDbCluster_costCalculation = &sYaYx
+
+var MemoryDbReservedInstances = &servf
+var MemoryDbReservedInstances_configuration = &sqbjM
+var MemoryDbReservedInstances_costCalculation = &sSFWP
+
+var MemoryDbReservedInstancesConfiguration = &s2G86
+var MemoryDbReservedInstancesConfiguration_accountScope = &sGjTL
+var MemoryDbReservedInstancesConfiguration_service = &s3c1K
+var MemoryDbReservedInstancesConfiguration_term = &sDIIh
+var MemoryDbReservedInstancesConfiguration_paymentOption = &sXODj
+var MemoryDbReservedInstancesConfiguration_reservedInstancesRegion = &sL9iD
+var MemoryDbReservedInstancesConfiguration_upfrontCost = &sLdCo
+var MemoryDbReservedInstancesConfiguration_monthlyRecurringCost = &sEQBh
+var MemoryDbReservedInstancesConfiguration_normalizedUnitsToPurchase = &sEL7T
+var MemoryDbReservedInstancesConfiguration_numberOfInstancesToPurchase = &sNSsG
+var MemoryDbReservedInstancesConfiguration_instanceType = &sf79s
+var MemoryDbReservedInstancesConfiguration_instanceFamily = &sjwVi
+var MemoryDbReservedInstancesConfiguration_sizeFlexEligible = &sGtC7
+var MemoryDbReservedInstancesConfiguration_currentGeneration = &sPN3J
+
+var MetricsByTime = &srp5l
+var MetricsByTime_score = &smk5e
+var MetricsByTime_savings = &sljlB
+var MetricsByTime_spend = &s5qnQ
+var MetricsByTime_timestamp = &sv0IC
+
+var _MetricsByTimeList = &sCBtJ
+var _MetricsByTimeList_member = &sNCZk
+
+var MixedInstanceConfiguration = &sRqFd
+var MixedInstanceConfiguration_type = &sV42u
+
+var _MixedInstanceConfigurationList = &sf9eZ
+var _MixedInstanceConfigurationList_member = &svHUd
+
+var NatGateway = &sFkhd
+var NatGateway_configuration = &sILzi
+var NatGateway_costCalculation = &swWqO
+
+var NatGatewayConfiguration = &swh78
+var NatGatewayConfiguration_activeConnectionCount = &sbUDy
+var NatGatewayConfiguration_packetsInFromSource = &s9Q7n
+var NatGatewayConfiguration_packetsInFromDestination = &scUiB
+
+var OpenSearchReservedInstances = &sRoRn
+var OpenSearchReservedInstances_configuration = &spalE
+var OpenSearchReservedInstances_costCalculation = &sbC0J
+
+var OpenSearchReservedInstancesConfiguration = &s9pg4
+var OpenSearchReservedInstancesConfiguration_accountScope = &sxu74
+var OpenSearchReservedInstancesConfiguration_service = &sBBDC
+var OpenSearchReservedInstancesConfiguration_term = &sUc3r
+var OpenSearchReservedInstancesConfiguration_paymentOption = &sZrQy
+var OpenSearchReservedInstancesConfiguration_reservedInstancesRegion = &sY7Qt
+var OpenSearchReservedInstancesConfiguration_upfrontCost = &sHSgc
+var OpenSearchReservedInstancesConfiguration_monthlyRecurringCost = &sxZ6H
+var OpenSearchReservedInstancesConfiguration_normalizedUnitsToPurchase = &sEHHj
+var OpenSearchReservedInstancesConfiguration_numberOfInstancesToPurchase = &sTdeA
+var OpenSearchReservedInstancesConfiguration_instanceType = &sTrdr
+var OpenSearchReservedInstancesConfiguration_currentGeneration = &ssdqp
+var OpenSearchReservedInstancesConfiguration_sizeFlexEligible = &sxWJ4
+
+var Order = &sOB4n
+var Order_ASC = &sWOWu
+var Order_DESC = &sQ9tK
+
+var OrderBy = &sCQHc
+var OrderBy_dimension = &sDp9F
+var OrderBy_order = &sKlqX
+
+var PaymentOption = &s6rgh
+var PaymentOption_ALL_UPFRONT = &sWIbP
+var PaymentOption_PARTIAL_UPFRONT = &smbNW
+var PaymentOption_NO_UPFRONT = &s4All
+
+var PreferredCommitment = &sY175
+var PreferredCommitment_term = &sgMD5
+var PreferredCommitment_paymentOption = &stJgl
+
+var RdsDbInstance = &sGecL
+var RdsDbInstance_configuration = &smIJj
+var RdsDbInstance_costCalculation = &stMi2
+
+var RdsDbInstanceConfiguration = &sJbiY
+var RdsDbInstanceConfiguration_instance = &sTEAp
+
+var RdsDbInstanceStorage = &sjREW
+var RdsDbInstanceStorage_configuration = &sFBNJ
+var RdsDbInstanceStorage_costCalculation = &s87YB
+
+var RdsDbInstanceStorageConfiguration = &sVXAV
+var RdsDbInstanceStorageConfiguration_storageType = &sA3N3
+var RdsDbInstanceStorageConfiguration_allocatedStorageInGb = &soSlm
+var RdsDbInstanceStorageConfiguration_iops = &sQ9hU
+var RdsDbInstanceStorageConfiguration_storageThroughput = &sLhZ1
+
+var RdsReservedInstances = &soHfw
+var RdsReservedInstances_configuration = &sUYL5
+var RdsReservedInstances_costCalculation = &sHFMy
+
+var RdsReservedInstancesConfiguration = &sCjbT
+var RdsReservedInstancesConfiguration_accountScope = &s02eN
+var RdsReservedInstancesConfiguration_service = &sL4cO
+var RdsReservedInstancesConfiguration_term = &sTzpx
+var RdsReservedInstancesConfiguration_paymentOption = &smYrV
+var RdsReservedInstancesConfiguration_reservedInstancesRegion = &sDcgj
+var RdsReservedInstancesConfiguration_upfrontCost = &stc4G
+var RdsReservedInstancesConfiguration_monthlyRecurringCost = &s9BLc
+var RdsReservedInstancesConfiguration_normalizedUnitsToPurchase = &sPChg
+var RdsReservedInstancesConfiguration_numberOfInstancesToPurchase = &slVMD
+var RdsReservedInstancesConfiguration_instanceFamily = &s62nz
+var RdsReservedInstancesConfiguration_instanceType = &s8oyr
+var RdsReservedInstancesConfiguration_sizeFlexEligible = &s5XGo
+var RdsReservedInstancesConfiguration_currentGeneration = &sLWMz
+var RdsReservedInstancesConfiguration_licenseModel = &sSpty
+var RdsReservedInstancesConfiguration_databaseEdition = &st8Ys
+var RdsReservedInstancesConfiguration_databaseEngine = &sPptl
+var RdsReservedInstancesConfiguration_deploymentOption = &sWW2g
+
+var Recommendation = &sQRQl
+var Recommendation_recommendationId = &szPoi
+var Recommendation_accountId = &sqbsM
+var Recommendation_region = &sYSL3
+var Recommendation_resourceId = &sRzxo
+var Recommendation_resourceArn = &sgLt0
+var Recommendation_currentResourceType = &srSNK
+var Recommendation_recommendedResourceType = &suZlW
+var Recommendation_estimatedMonthlySavings = &sIh1w
+var Recommendation_estimatedSavingsPercentage = &s7X2D
+var Recommendation_estimatedMonthlyCost = &s58tt
+var Recommendation_currencyCode = &sFLnX
+var Recommendation_implementationEffort = &shjJ3
+var Recommendation_restartNeeded = &sbSAw
+var Recommendation_actionType = &sgMFE
+var Recommendation_rollbackPossible = &skHBv
+var Recommendation_currentResourceSummary = &ssaZ1
+var Recommendation_recommendedResourceSummary = &sV57U
+var Recommendation_lastRefreshTimestamp = &sVSvz
+var Recommendation_recommendationLookbackPeriodInDays = &symui
+var Recommendation_source = &sdw7T
+var Recommendation_tags = &s9B6i
+
+var _RecommendationIdList = &sH5wX
+var _RecommendationIdList_member = &stP47
+
+var _RecommendationList = &sAnuw
+var _RecommendationList_member = &sP4Wu
+
+var _RecommendationSummariesList = &sDw9h
+var _RecommendationSummariesList_member = &so42k
+
+var RecommendationSummary = &ss4Cq
+var RecommendationSummary_group = &sDCUX
+var RecommendationSummary_estimatedMonthlySavings = &s4ANb
+var RecommendationSummary_recommendationCount = &sqwBd
+
+var RedshiftReservedInstances = &s8Mle
+var RedshiftReservedInstances_configuration = &s4d5T
+var RedshiftReservedInstances_costCalculation = &sgijk
+
+var RedshiftReservedInstancesConfiguration = &sgV3n
+var RedshiftReservedInstancesConfiguration_accountScope = &sQkEw
+var RedshiftReservedInstancesConfiguration_service = &sOGe7
+var RedshiftReservedInstancesConfiguration_term = &spR5L
+var RedshiftReservedInstancesConfiguration_paymentOption = &sfoZ7
+var RedshiftReservedInstancesConfiguration_reservedInstancesRegion = &sbns1
+var RedshiftReservedInstancesConfiguration_upfrontCost = &soq51
+var RedshiftReservedInstancesConfiguration_monthlyRecurringCost = &sIjdh
+var RedshiftReservedInstancesConfiguration_normalizedUnitsToPurchase = &sBLu6
+var RedshiftReservedInstancesConfiguration_numberOfInstancesToPurchase = &swaXm
+var RedshiftReservedInstancesConfiguration_instanceFamily = &s5iSb
+var RedshiftReservedInstancesConfiguration_instanceType = &sVOtv
+var RedshiftReservedInstancesConfiguration_sizeFlexEligible = &sQHCI
+var RedshiftReservedInstancesConfiguration_currentGeneration = &shu1g
+
+var _RegionList = &ssdQy
+var _RegionList_member = &sUvp0
+
+var ReservedInstancesCostCalculation = &sRFSI
+var ReservedInstancesCostCalculation_pricing = &sAy5r
+
+var ReservedInstancesPricing = &soBe5
+var ReservedInstancesPricing_estimatedOnDemandCost = &sqyzX
+var ReservedInstancesPricing_monthlyReservationEligibleCost = &sX0wQ
+var ReservedInstancesPricing_savingsPercentage = &sC8K3
+var ReservedInstancesPricing_estimatedMonthlyAmortizedReservationCost = &sgupN
+
+var _ResourceArnList = &s2wrj
+var _ResourceArnList_member = &sl0QT
+
+var ResourceCostCalculation = &so0k3
+var ResourceCostCalculation_usages = &srfhD
+var ResourceCostCalculation_pricing = &sgZMv
+
+var ResourceDetails = &sPu96
+var ResourceDetails_lambdaFunction = &sRuxF
+var ResourceDetails_ecsService = &smCxU
+var ResourceDetails_ec2Instance = &skd3R
+var ResourceDetails_ebsVolume = &sR1Ht
+var ResourceDetails_ec2AutoScalingGroup = &s8ZUX
+var ResourceDetails_ec2ReservedInstances = &sqwM9
+var ResourceDetails_rdsReservedInstances = &sgPGF
+var ResourceDetails_elastiCacheReservedInstances = &su8Mn
+var ResourceDetails_openSearchReservedInstances = &sQ2ql
+var ResourceDetails_redshiftReservedInstances = &sbmhj
+var ResourceDetails_ec2InstanceSavingsPlans = &sEqsE
+var ResourceDetails_computeSavingsPlans = &s2wmt
+var ResourceDetails_sageMakerSavingsPlans = &s9vkk
+var ResourceDetails_rdsDbInstance = &s0MGx
+var ResourceDetails_rdsDbInstanceStorage = &sL6Nj
+var ResourceDetails_auroraDbClusterStorage = &sgMun
+var ResourceDetails_dynamoDbReservedCapacity = &sl30b
+var ResourceDetails_memoryDbReservedInstances = &sujYI
+var ResourceDetails_natGateway = &s1pmv
+var ResourceDetails_dynamoDbTable = &sBH5S
+var ResourceDetails_elastiCacheCluster = &sYbmx
+var ResourceDetails_memoryDbCluster = &sGLLh
+var ResourceDetails_documentDbCluster = &sp7lD
+var ResourceDetails_workSpaces = &smbio
+var ResourceDetails_sageMakerEndpoint = &sOgGz
+
+var _ResourceIdList = &sIKFQ
+var _ResourceIdList_member = &sq6S6
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+
+var ResourcePricing = &sBGXm
+var ResourcePricing_estimatedCostBeforeDiscounts = &sJrRf
+var ResourcePricing_estimatedNetUnusedAmortizedCommitments = &s6X0F
+var ResourcePricing_estimatedDiscounts = &s4he9
+var ResourcePricing_estimatedCostAfterDiscounts = &sDiRw
+
+var ResourceType = &s7i0o
+var ResourceType_EC2_INSTANCE = &sq1Jv
+var ResourceType_LAMBDA_FUNCTION = &s9IzK
+var ResourceType_EBS_VOLUME = &s17oL
+var ResourceType_ECS_SERVICE = &sggFy
+var ResourceType_EC2_AUTO_SCALING_GROUP = &sGYk3
+var ResourceType_EC2_INSTANCE_SAVINGS_PLANS = &sPnGX
+var ResourceType_COMPUTE_SAVINGS_PLANS = &sHqmq
+var ResourceType_SAGE_MAKER_SAVINGS_PLANS = &sBH0g
+var ResourceType_EC2_RESERVED_INSTANCES = &soXR9
+var ResourceType_RDS_RESERVED_INSTANCES = &seCaQ
+var ResourceType_OPEN_SEARCH_RESERVED_INSTANCES = &scVKL
+var ResourceType_REDSHIFT_RESERVED_INSTANCES = &sGo1X
+var ResourceType_ELASTI_CACHE_RESERVED_INSTANCES = &sIsla
+var ResourceType_RDS_DB_INSTANCE_STORAGE = &slQoQ
+var ResourceType_RDS_DB_INSTANCE = &sjIbA
+var ResourceType_AURORA_DB_CLUSTER_STORAGE = &sN4lk
+var ResourceType_DYNAMO_DB_RESERVED_CAPACITY = &s2e3J
+var ResourceType_MEMORY_DB_RESERVED_INSTANCES = &sccdN
+var ResourceType_NAT_GATEWAY = &seyIv
+var ResourceType_DYNAMO_DB_TABLE = &sOqdI
+var ResourceType_ELASTI_CACHE_CLUSTER = &sz96C
+var ResourceType_MEMORY_DB_CLUSTER = &sk5Fr
+var ResourceType_DOCUMENT_DB_CLUSTER = &s1mz0
+var ResourceType_WORK_SPACES = &sgHg8
+var ResourceType_SAGE_MAKER_ENDPOINT = &sPshu
+
+var _ResourceTypeList = &sxM32
+var _ResourceTypeList_member = &snu4E
+
+var SageMakerEndpoint = &smTvg
+var SageMakerEndpoint_costCalculation = &sqWgQ
+
+var SageMakerSavingsPlans = &sErUd
+var SageMakerSavingsPlans_configuration = &sPUau
+var SageMakerSavingsPlans_costCalculation = &sJGYy
+
+var SageMakerSavingsPlansConfiguration = &sdQbm
+var SageMakerSavingsPlansConfiguration_accountScope = &sbjLz
+var SageMakerSavingsPlansConfiguration_term = &sJw38
+var SageMakerSavingsPlansConfiguration_paymentOption = &sg9cI
+var SageMakerSavingsPlansConfiguration_hourlyCommitment = &stwFb
+
+var SavingsEstimationMode = &s2hvv
+var SavingsEstimationMode_BEFORE_DISCOUNTS = &sDUtE
+var SavingsEstimationMode_AFTER_DISCOUNTS = &s5aAd
+
+var SavingsPlansCostCalculation = &sI3sn
+var SavingsPlansCostCalculation_pricing = &s50wZ
+
+var SavingsPlansPricing = &sxjY6
+var SavingsPlansPricing_monthlySavingsPlansEligibleCost = &sQ4Rk
+var SavingsPlansPricing_estimatedMonthlyCommitment = &sBnNl
+var SavingsPlansPricing_savingsPercentage = &s37ak
+var SavingsPlansPricing_estimatedOnDemandCost = &sfoTa
+
+var Source = &sGj5T
+var Source_COMPUTE_OPTIMIZER = &sFJSU
+var Source_COST_EXPLORER = &sz9K6
+
+var StorageConfiguration = &stZrR
+var StorageConfiguration_type = &swpF1
+var StorageConfiguration_sizeInGb = &s8yQ3
+
+var SummaryMetrics = &s4uG6
+var SummaryMetrics_SAVINGS_PERCENTAGE = &sB7Gb
+
+var _SummaryMetricsList = &sW169
+var _SummaryMetricsList_member = &spNwO
+
+var SummaryMetricsResult = &sm1tB
+var SummaryMetricsResult_savingsPercentage = &sxKRT
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var Term = &st002
+var Term_ONE_YEAR = &sgkfy
+var Term_THREE_YEARS = &sUyvk
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var TimePeriod = &s3ku2
+var TimePeriod_start = &sW2F5
+var TimePeriod_end = &sXGhn
+
+var Usage = &sjvzP
+var Usage_usageType = &sfjyf
+var Usage_usageAmount = &s0fnr
+var Usage_operation = &s6e5I
+var Usage_productCode = &szDYo
+var Usage_unit = &sjP6y
+
+var _UsageList = &snfkr
+var _UsageList_member = &se9rt
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fields = &sTDeQ
+
+var ValidationExceptionDetail = &svUUU
+var ValidationExceptionDetail_fieldName = &sgOUs
+var ValidationExceptionDetail_message = &s6PRr
+
+var _ValidationExceptionDetails = &s4lji
+var _ValidationExceptionDetails_member = &sJL98
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var WorkSpaces = &sjYf6
+var WorkSpaces_costCalculation = &sgOuT
+
+var GetPreferencesRequest = &s32GG
+
+var GetPreferencesResponse = &sO6lc
+var GetPreferencesResponse_savingsEstimationMode = &sXHyg
+var GetPreferencesResponse_memberAccountDiscountVisibility = &sQKdZ
+var GetPreferencesResponse_preferredCommitment = &sUHDO
+
+var GetRecommendationRequest = &s50nL
+var GetRecommendationRequest_recommendationId = &sEow5
+
+var GetRecommendationResponse = &sutPF
+var GetRecommendationResponse_recommendationId = &sMuyw
+var GetRecommendationResponse_resourceId = &smg29
+var GetRecommendationResponse_resourceArn = &s7q71
+var GetRecommendationResponse_accountId = &sRhNc
+var GetRecommendationResponse_currencyCode = &sPoma
+var GetRecommendationResponse_recommendationLookbackPeriodInDays = &souvV
+var GetRecommendationResponse_costCalculationLookbackPeriodInDays = &s1Ckp
+var GetRecommendationResponse_estimatedSavingsPercentage = &scMgJ
+var GetRecommendationResponse_estimatedSavingsOverCostCalculationLookbackPeriod = &sEBYq
+var GetRecommendationResponse_currentResourceType = &slHnf
+var GetRecommendationResponse_recommendedResourceType = &suZwE
+var GetRecommendationResponse_region = &sTFae
+var GetRecommendationResponse_source = &sf9Xo
+var GetRecommendationResponse_lastRefreshTimestamp = &sBG8n
+var GetRecommendationResponse_estimatedMonthlySavings = &sjCWT
+var GetRecommendationResponse_estimatedMonthlyCost = &s9G9o
+var GetRecommendationResponse_implementationEffort = &sYTNa
+var GetRecommendationResponse_restartNeeded = &spndL
+var GetRecommendationResponse_actionType = &simHl
+var GetRecommendationResponse_rollbackPossible = &sOnZY
+var GetRecommendationResponse_currentResourceDetails = &sGxUh
+var GetRecommendationResponse_recommendedResourceDetails = &sBXS1
+var GetRecommendationResponse_tags = &s8e7F
+
+var ListEfficiencyMetricsRequest = &s5kQL
+var ListEfficiencyMetricsRequest_groupBy = &sEfYl
+var ListEfficiencyMetricsRequest_granularity = &s8gAq
+var ListEfficiencyMetricsRequest_timePeriod = &shu9l
+var ListEfficiencyMetricsRequest_maxResults = &sZifO
+var ListEfficiencyMetricsRequest_orderBy = &sapQl
+var ListEfficiencyMetricsRequest_nextToken = &scI2f
+
+var ListEfficiencyMetricsResponse = &srjWb
+var ListEfficiencyMetricsResponse_efficiencyMetricsByGroup = &s89Y9
+var ListEfficiencyMetricsResponse_nextToken = &sCLBN
+
+var ListEnrollmentStatusesRequest = &s5qeR
+var ListEnrollmentStatusesRequest_includeOrganizationInfo = &sIHtn
+var ListEnrollmentStatusesRequest_accountId = &sjWL2
+var ListEnrollmentStatusesRequest_nextToken = &sHdEu
+var ListEnrollmentStatusesRequest_maxResults = &sgjfr
+
+var ListEnrollmentStatusesResponse = &ssGnu
+var ListEnrollmentStatusesResponse_items = &s7q7K
+var ListEnrollmentStatusesResponse_includeMemberAccounts = &sTd45
+var ListEnrollmentStatusesResponse_nextToken = &s9gDt
+
+var ListRecommendationsRequest = &sH7b7
+var ListRecommendationsRequest_filter = &s5G9P
+var ListRecommendationsRequest_orderBy = &shMsX
+var ListRecommendationsRequest_includeAllRecommendations = &sKQ0P
+var ListRecommendationsRequest_maxResults = &stwPT
+var ListRecommendationsRequest_nextToken = &sIBTI
+
+var ListRecommendationsResponse = &snd0R
+var ListRecommendationsResponse_items = &sdZrv
+var ListRecommendationsResponse_nextToken = &smoFg
+
+var ListRecommendationSummariesRequest = &sj0AN
+var ListRecommendationSummariesRequest_filter = &sPYQV
+var ListRecommendationSummariesRequest_groupBy = &sHlHQ
+var ListRecommendationSummariesRequest_maxResults = &sSRlh
+var ListRecommendationSummariesRequest_metrics = &ssoeT
+var ListRecommendationSummariesRequest_nextToken = &svTLv
+
+var ListRecommendationSummariesResponse = &s14K1
+var ListRecommendationSummariesResponse_estimatedTotalDedupedSavings = &sQ544
+var ListRecommendationSummariesResponse_items = &sT6q6
+var ListRecommendationSummariesResponse_groupBy = &s4d4n
+var ListRecommendationSummariesResponse_currencyCode = &sgwmS
+var ListRecommendationSummariesResponse_metrics = &sFpCc
+var ListRecommendationSummariesResponse_nextToken = &sH6hU
+
+var UpdateEnrollmentStatusRequest = &s1UlQ
+var UpdateEnrollmentStatusRequest_status = &sBqkt
+var UpdateEnrollmentStatusRequest_includeMemberAccounts = &sXp9o
+
+var UpdateEnrollmentStatusResponse = &spvNu
+var UpdateEnrollmentStatusResponse_status = &sZ2Vw
+
+var UpdatePreferencesRequest = &sHbgl
+var UpdatePreferencesRequest_savingsEstimationMode = &slvYu
+var UpdatePreferencesRequest_memberAccountDiscountVisibility = &sGGXz
+var UpdatePreferencesRequest_preferredCommitment = &sF54Q
+
+var UpdatePreferencesResponse = &sYfub
+var UpdatePreferencesResponse_savingsEstimationMode = &sQUmr
+var UpdatePreferencesResponse_memberAccountDiscountVisibility = &sqPNE
+var UpdatePreferencesResponse_preferredCommitment = &s6YI3
+
+var CostOptimizationHubService = &smithy.ServiceSchema{Schema: &sxXnB, Version: "2022-07-26"}

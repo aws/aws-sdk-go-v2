@@ -7,1508 +7,1304 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateCertificate                                               smithy.SchemaExtensions
-	eCreateProxy                                                        smithy.SchemaExtensions
-	eDeleteProxy                                                        smithy.SchemaExtensions
-	eDisassociateCertificate                                            smithy.SchemaExtensions
-	eGetProxy                                                           smithy.SchemaExtensions
-	eGetProxyAttributes                                                 smithy.SchemaExtensions
-	eGetProxyConfigurationContents                                      smithy.SchemaExtensions
-	eGetProxyUpdate                                                     smithy.SchemaExtensions
-	eListCertificateAssociations                                        smithy.SchemaExtensions
-	eListProxies                                                        smithy.SchemaExtensions
-	eListProxyUpdates                                                   smithy.SchemaExtensions
-	eListProxyVersions                                                  smithy.SchemaExtensions
-	eListTagsForResource                                                smithy.SchemaExtensions
-	eTagResource                                                        smithy.SchemaExtensions
-	eUntagResource                                                      smithy.SchemaExtensions
-	eUpdateProxyAttributes                                              smithy.SchemaExtensions
-	eUpdateProxyConfiguration                                           smithy.SchemaExtensions
-	eUpdateProxyNetworkConfiguration                                    smithy.SchemaExtensions
-	e_ELBProxy                                                          smithy.SchemaExtensions
-	eAccessDeniedException                                              smithy.SchemaExtensions
-	eAccessDeniedException_message                                      smithy.SchemaExtensions
-	e_AmazonResourceName                                                smithy.SchemaExtensions
-	eAttribute                                                          smithy.SchemaExtensions
-	eAttribute_key                                                      smithy.SchemaExtensions
-	eAttribute_value                                                    smithy.SchemaExtensions
-	eAttributeDetails                                                   smithy.SchemaExtensions
-	eAttributeDetails_key                                               smithy.SchemaExtensions
-	eAttributeDetails_value                                             smithy.SchemaExtensions
-	eAttributeDetails_defaultValue                                      smithy.SchemaExtensions
-	e_CertificateArn                                                    smithy.SchemaExtensions
-	eCertificateAssociation                                             smithy.SchemaExtensions
-	eCertificateAssociation_certificateArn                              smithy.SchemaExtensions
-	eCertificateAssociation_status                                      smithy.SchemaExtensions
-	eCertificateAssociation_createdAt                                   smithy.SchemaExtensions
-	e_CertificateAssociationList                                        smithy.SchemaExtensions
-	e_CertificateAssociationList_member                                 smithy.SchemaExtensions
-	eCertificateAssociationStatus                                       smithy.SchemaExtensions
-	eCertificateAssociationStatus_code                                  smithy.SchemaExtensions
-	eCertificateAssociationStatus_reasons                               smithy.SchemaExtensions
-	eCertificateAssociationStatusCode                                   smithy.SchemaExtensions
-	eCertificateAssociationStatusCode_ASSOCIATE_IN_PROGRESS             smithy.SchemaExtensions
-	eCertificateAssociationStatusCode_ACTIVE                            smithy.SchemaExtensions
-	eCertificateAssociationStatusCode_ASSOCIATE_FAILED                  smithy.SchemaExtensions
-	eCertificateAssociationStatusCode_DISASSOCIATE_IN_PROGRESS          smithy.SchemaExtensions
-	eCertificateAssociationStatusCode_DISASSOCIATED                     smithy.SchemaExtensions
-	eCertificateAssociationStatusReason                                 smithy.SchemaExtensions
-	eCertificateAssociationStatusReason_code                            smithy.SchemaExtensions
-	eCertificateAssociationStatusReason_message                         smithy.SchemaExtensions
-	e_CertificateAssociationStatusReasonList                            smithy.SchemaExtensions
-	e_CertificateAssociationStatusReasonList_member                     smithy.SchemaExtensions
-	e_CertificateIdentifier                                             smithy.SchemaExtensions
-	e_ClientToken                                                       smithy.SchemaExtensions
-	eConfigurationArchive                                               smithy.SchemaExtensions
-	eConfigurationArchive_configurationBytes                            smithy.SchemaExtensions
-	e_ConfigurationArchiveBytes                                         smithy.SchemaExtensions
-	eConfigurationFile                                                  smithy.SchemaExtensions
-	eConfigurationFile_configurationBytes                               smithy.SchemaExtensions
-	e_ConfigurationFileBytes                                            smithy.SchemaExtensions
-	eConfigurationMetadata                                              smithy.SchemaExtensions
-	eConfigurationMetadata_configFileHash                               smithy.SchemaExtensions
-	eConfigurationMetadata_configArchiveHash                            smithy.SchemaExtensions
-	eConfigurationMetadata_configFileLastUpdatedAt                      smithy.SchemaExtensions
-	eConfigurationMetadata_configArchiveLastUpdatedAt                   smithy.SchemaExtensions
-	eConflictException                                                  smithy.SchemaExtensions
-	eConflictException_message                                          smithy.SchemaExtensions
-	e_CustomerKmsKeyArn                                                 smithy.SchemaExtensions
-	e_IamRoleArn                                                        smithy.SchemaExtensions
-	eInternalServerException                                            smithy.SchemaExtensions
-	eInternalServerException_message                                    smithy.SchemaExtensions
-	e_NextToken                                                         smithy.SchemaExtensions
-	eOperationNotPermittedException                                     smithy.SchemaExtensions
-	eOperationNotPermittedException_message                             smithy.SchemaExtensions
-	ePriorRequestNotCompletedException                                  smithy.SchemaExtensions
-	ePriorRequestNotCompletedException_message                          smithy.SchemaExtensions
-	e_ProxyAttributeDetailsList                                         smithy.SchemaExtensions
-	e_ProxyAttributeDetailsList_member                                  smithy.SchemaExtensions
-	e_ProxyAttributeKey                                                 smithy.SchemaExtensions
-	e_ProxyAttributeList                                                smithy.SchemaExtensions
-	e_ProxyAttributeList_member                                         smithy.SchemaExtensions
-	e_ProxyAttributeValue                                               smithy.SchemaExtensions
-	eProxyConfiguration                                                 smithy.SchemaExtensions
-	eProxyConfiguration_configurationFile                               smithy.SchemaExtensions
-	eProxyConfiguration_configurationArchive                            smithy.SchemaExtensions
-	eProxyConfigurationUpdateDetails                                    smithy.SchemaExtensions
-	eProxyConfigurationUpdateDetails_newConfigurationMetadata           smithy.SchemaExtensions
-	e_ProxyIdentifier                                                   smithy.SchemaExtensions
-	eProxyIpAddressingConfiguration                                     smithy.SchemaExtensions
-	eProxyIpAddressingConfiguration_ipv4Addressability                  smithy.SchemaExtensions
-	eProxyIpAddressingConfiguration_ipv6Addressability                  smithy.SchemaExtensions
-	eProxyIpConfiguration                                               smithy.SchemaExtensions
-	eProxyIpConfiguration_ipAddressingConfiguration                     smithy.SchemaExtensions
-	eProxyIpv4Addressability                                            smithy.SchemaExtensions
-	eProxyIpv4Addressability_OFF                                        smithy.SchemaExtensions
-	eProxyIpv4Addressability_INTERNET_FACING                            smithy.SchemaExtensions
-	eProxyIpv4Addressability_INTERNAL                                   smithy.SchemaExtensions
-	eProxyIpv6Addressability                                            smithy.SchemaExtensions
-	eProxyIpv6Addressability_OFF                                        smithy.SchemaExtensions
-	eProxyIpv6Addressability_INTERNET_FACING                            smithy.SchemaExtensions
-	eProxyIpv6Addressability_INTERNAL                                   smithy.SchemaExtensions
-	e_ProxyName                                                         smithy.SchemaExtensions
-	eProxyNetworkConfiguration                                          smithy.SchemaExtensions
-	eProxyNetworkConfiguration_ipConfiguration                          smithy.SchemaExtensions
-	eProxyNetworkConfiguration_vpcConfiguration                         smithy.SchemaExtensions
-	eProxyNetworkUserConfiguration                                      smithy.SchemaExtensions
-	eProxyNetworkUserConfiguration_ipConfiguration                      smithy.SchemaExtensions
-	eProxyNetworkUserConfiguration_vpcConfiguration                     smithy.SchemaExtensions
-	eProxyStatus                                                        smithy.SchemaExtensions
-	eProxyStatus_code                                                   smithy.SchemaExtensions
-	eProxyStatus_reasons                                                smithy.SchemaExtensions
-	eProxyStatusCode                                                    smithy.SchemaExtensions
-	eProxyStatusCode_ACTION_REQUIRED                                    smithy.SchemaExtensions
-	eProxyStatusCode_ACTIVE                                             smithy.SchemaExtensions
-	eProxyStatusCode_CREATE_FAILED                                      smithy.SchemaExtensions
-	eProxyStatusCode_CREATE_IN_PROGRESS                                 smithy.SchemaExtensions
-	eProxyStatusCode_DELETED                                            smithy.SchemaExtensions
-	eProxyStatusCode_DELETE_IN_PROGRESS                                 smithy.SchemaExtensions
-	eProxyStatusCode_UPDATE_IN_PROGRESS                                 smithy.SchemaExtensions
-	eProxyStatusCode_CANCEL_UPDATE_IN_PROGRESS                          smithy.SchemaExtensions
-	eProxyStatusReason                                                  smithy.SchemaExtensions
-	eProxyStatusReason_code                                             smithy.SchemaExtensions
-	eProxyStatusReason_target                                           smithy.SchemaExtensions
-	eProxyStatusReason_message                                          smithy.SchemaExtensions
-	e_ProxyStatusReasonList                                             smithy.SchemaExtensions
-	e_ProxyStatusReasonList_member                                      smithy.SchemaExtensions
-	eProxySummary                                                       smithy.SchemaExtensions
-	eProxySummary_arn                                                   smithy.SchemaExtensions
-	eProxySummary_name                                                  smithy.SchemaExtensions
-	eProxySummary_type                                                  smithy.SchemaExtensions
-	eProxySummary_dnsName                                               smithy.SchemaExtensions
-	eProxySummary_vpcId                                                 smithy.SchemaExtensions
-	eProxySummary_status                                                smithy.SchemaExtensions
-	eProxySummary_createdAt                                             smithy.SchemaExtensions
-	e_ProxySummaryList                                                  smithy.SchemaExtensions
-	e_ProxySummaryList_member                                           smithy.SchemaExtensions
-	eProxyType                                                          smithy.SchemaExtensions
-	eProxyType_ENVOY                                                    smithy.SchemaExtensions
-	eProxyUpdateDetails                                                 smithy.SchemaExtensions
-	eProxyUpdateDetails_configuration                                   smithy.SchemaExtensions
-	e_ProxyUpdateIdentifier                                             smithy.SchemaExtensions
-	eProxyUpdatePropagationStatus                                       smithy.SchemaExtensions
-	eProxyUpdatePropagationStatus_IN_PROGRESS                           smithy.SchemaExtensions
-	eProxyUpdatePropagationStatus_COMPLETE                              smithy.SchemaExtensions
-	eProxyUpdatePropagationStatus_SKIPPED                               smithy.SchemaExtensions
-	eProxyUpdatePropagationStatus_FAILED                                smithy.SchemaExtensions
-	eProxyUpdatePropagationStatus_CANCELLED                             smithy.SchemaExtensions
-	eProxyUpdateState                                                   smithy.SchemaExtensions
-	eProxyUpdateState_validationStatus                                  smithy.SchemaExtensions
-	eProxyUpdateState_propagationStatus                                 smithy.SchemaExtensions
-	eProxyUpdateState_reasons                                           smithy.SchemaExtensions
-	e_ProxyUpdateStateReason                                            smithy.SchemaExtensions
-	e_ProxyUpdateStateReasonList                                        smithy.SchemaExtensions
-	e_ProxyUpdateStateReasonList_member                                 smithy.SchemaExtensions
-	eProxyUpdateSummary                                                 smithy.SchemaExtensions
-	eProxyUpdateSummary_updateId                                        smithy.SchemaExtensions
-	eProxyUpdateSummary_type                                            smithy.SchemaExtensions
-	eProxyUpdateSummary_validationStatus                                smithy.SchemaExtensions
-	eProxyUpdateSummary_propagationStatus                               smithy.SchemaExtensions
-	eProxyUpdateSummary_submittedAt                                     smithy.SchemaExtensions
-	eProxyUpdateSummary_validatedAt                                     smithy.SchemaExtensions
-	eProxyUpdateSummary_completedAt                                     smithy.SchemaExtensions
-	e_ProxyUpdateSummaryList                                            smithy.SchemaExtensions
-	e_ProxyUpdateSummaryList_member                                     smithy.SchemaExtensions
-	eProxyUpdateType                                                    smithy.SchemaExtensions
-	eProxyUpdateType_UPDATE_PROXY_CONFIGURATION                         smithy.SchemaExtensions
-	eProxyUpdateValidationStatus                                        smithy.SchemaExtensions
-	eProxyUpdateValidationStatus_NOT_VALIDATED                          smithy.SchemaExtensions
-	eProxyUpdateValidationStatus_VALID                                  smithy.SchemaExtensions
-	eProxyUpdateValidationStatus_INVALID                                smithy.SchemaExtensions
-	e_ProxyVersion                                                      smithy.SchemaExtensions
-	eProxyVersionSummary                                                smithy.SchemaExtensions
-	eProxyVersionSummary_type                                           smithy.SchemaExtensions
-	eProxyVersionSummary_version                                        smithy.SchemaExtensions
-	e_ProxyVersionSummaryList                                           smithy.SchemaExtensions
-	e_ProxyVersionSummaryList_member                                    smithy.SchemaExtensions
-	eProxyVpcConfiguration                                              smithy.SchemaExtensions
-	eProxyVpcConfiguration_vpcId                                        smithy.SchemaExtensions
-	eProxyVpcConfiguration_availabilityZones                            smithy.SchemaExtensions
-	eProxyVpcConfiguration_securityGroups                               smithy.SchemaExtensions
-	eProxyVpcUserConfiguration                                          smithy.SchemaExtensions
-	eProxyVpcUserConfiguration_subnets                                  smithy.SchemaExtensions
-	eProxyVpcUserConfiguration_securityGroups                           smithy.SchemaExtensions
-	eResourceNotFoundException                                          smithy.SchemaExtensions
-	eResourceNotFoundException_message                                  smithy.SchemaExtensions
-	eSecurityGroupDetails                                               smithy.SchemaExtensions
-	eSecurityGroupDetails_securityGroupId                               smithy.SchemaExtensions
-	e_SecurityGroupDetailsList                                          smithy.SchemaExtensions
-	e_SecurityGroupDetailsList_member                                   smithy.SchemaExtensions
-	e_SecurityGroupId                                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException                                      smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                              smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                            smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                           smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                          smithy.SchemaExtensions
-	eSubnetAndZone                                                      smithy.SchemaExtensions
-	eSubnetAndZone_subnetId                                             smithy.SchemaExtensions
-	eSubnetAndZone_zoneId                                               smithy.SchemaExtensions
-	eSubnetAndZone_zoneName                                             smithy.SchemaExtensions
-	e_SubnetAndZoneList                                                 smithy.SchemaExtensions
-	e_SubnetAndZoneList_member                                          smithy.SchemaExtensions
-	eSubnetDetails                                                      smithy.SchemaExtensions
-	eSubnetDetails_subnetId                                             smithy.SchemaExtensions
-	e_SubnetDetailsList                                                 smithy.SchemaExtensions
-	e_SubnetDetailsList_member                                          smithy.SchemaExtensions
-	e_SubnetId                                                          smithy.SchemaExtensions
-	e_TagKey                                                            smithy.SchemaExtensions
-	e_TagKeyList                                                        smithy.SchemaExtensions
-	e_TagKeyList_member                                                 smithy.SchemaExtensions
-	e_TagMap                                                            smithy.SchemaExtensions
-	e_TagMap_key                                                        smithy.SchemaExtensions
-	e_TagMap_value                                                      smithy.SchemaExtensions
-	e_TagValue                                                          smithy.SchemaExtensions
-	eThrottlingException                                                smithy.SchemaExtensions
-	eThrottlingException_message                                        smithy.SchemaExtensions
-	eUpdateProxyVpcConfiguration                                        smithy.SchemaExtensions
-	eUpdateProxyVpcConfiguration_subnets                                smithy.SchemaExtensions
-	eUpdateProxyVpcConfiguration_securityGroups                         smithy.SchemaExtensions
-	eValidationException                                                smithy.SchemaExtensions
-	eValidationException_message                                        smithy.SchemaExtensions
-	e_ValidationExceptionMessage                                        smithy.SchemaExtensions
-	eAssociateCertificateRequest                                        smithy.SchemaExtensions
-	eAssociateCertificateRequest_proxyIdentifier                        smithy.SchemaExtensions
-	eAssociateCertificateRequest_certificateIdentifier                  smithy.SchemaExtensions
-	eAssociateCertificateResponse                                       smithy.SchemaExtensions
-	eAssociateCertificateResponse_certificateAssociation                smithy.SchemaExtensions
-	eCreateProxyRequest                                                 smithy.SchemaExtensions
-	eCreateProxyRequest_name                                            smithy.SchemaExtensions
-	eCreateProxyRequest_type                                            smithy.SchemaExtensions
-	eCreateProxyRequest_proxyVersion                                    smithy.SchemaExtensions
-	eCreateProxyRequest_roleArn                                         smithy.SchemaExtensions
-	eCreateProxyRequest_configuration                                   smithy.SchemaExtensions
-	eCreateProxyRequest_networkConfiguration                            smithy.SchemaExtensions
-	eCreateProxyRequest_attributes                                      smithy.SchemaExtensions
-	eCreateProxyRequest_customerKmsKeyArn                               smithy.SchemaExtensions
-	eCreateProxyRequest_tags                                            smithy.SchemaExtensions
-	eCreateProxyRequest_clientToken                                     smithy.SchemaExtensions
-	eCreateProxyResponse                                                smithy.SchemaExtensions
-	eCreateProxyResponse_arn                                            smithy.SchemaExtensions
-	eCreateProxyResponse_name                                           smithy.SchemaExtensions
-	eCreateProxyResponse_type                                           smithy.SchemaExtensions
-	eCreateProxyResponse_proxyVersion                                   smithy.SchemaExtensions
-	eCreateProxyResponse_dnsName                                        smithy.SchemaExtensions
-	eCreateProxyResponse_roleArn                                        smithy.SchemaExtensions
-	eCreateProxyResponse_networkConfiguration                           smithy.SchemaExtensions
-	eCreateProxyResponse_status                                         smithy.SchemaExtensions
-	eCreateProxyResponse_configurationMetadata                          smithy.SchemaExtensions
-	eCreateProxyResponse_createdAt                                      smithy.SchemaExtensions
-	eCreateProxyResponse_customerKmsKeyArn                              smithy.SchemaExtensions
-	eDeleteProxyRequest                                                 smithy.SchemaExtensions
-	eDeleteProxyRequest_proxyIdentifier                                 smithy.SchemaExtensions
-	eDeleteProxyResponse                                                smithy.SchemaExtensions
-	eDeleteProxyResponse_arn                                            smithy.SchemaExtensions
-	eDeleteProxyResponse_name                                           smithy.SchemaExtensions
-	eDeleteProxyResponse_status                                         smithy.SchemaExtensions
-	eDisassociateCertificateRequest                                     smithy.SchemaExtensions
-	eDisassociateCertificateRequest_proxyIdentifier                     smithy.SchemaExtensions
-	eDisassociateCertificateRequest_certificateIdentifier               smithy.SchemaExtensions
-	eDisassociateCertificateResponse                                    smithy.SchemaExtensions
-	eDisassociateCertificateResponse_certificateAssociation             smithy.SchemaExtensions
-	eGetProxyAttributesRequest                                          smithy.SchemaExtensions
-	eGetProxyAttributesRequest_proxyIdentifier                          smithy.SchemaExtensions
-	eGetProxyAttributesResponse                                         smithy.SchemaExtensions
-	eGetProxyAttributesResponse_attributes                              smithy.SchemaExtensions
-	eGetProxyConfigurationContentsRequest                               smithy.SchemaExtensions
-	eGetProxyConfigurationContentsRequest_proxyIdentifier               smithy.SchemaExtensions
-	eGetProxyConfigurationContentsRequest_includeConfigFile             smithy.SchemaExtensions
-	eGetProxyConfigurationContentsRequest_includeConfigArchive          smithy.SchemaExtensions
-	eGetProxyConfigurationContentsResponse                              smithy.SchemaExtensions
-	eGetProxyConfigurationContentsResponse_configurationFileContents    smithy.SchemaExtensions
-	eGetProxyConfigurationContentsResponse_configurationArchiveContents smithy.SchemaExtensions
-	eGetProxyConfigurationContentsResponse_configurationMetadata        smithy.SchemaExtensions
-	eGetProxyConfigurationContentsResponse_customerKmsKeyArn            smithy.SchemaExtensions
-	eGetProxyRequest                                                    smithy.SchemaExtensions
-	eGetProxyRequest_proxyIdentifier                                    smithy.SchemaExtensions
-	eGetProxyResponse                                                   smithy.SchemaExtensions
-	eGetProxyResponse_arn                                               smithy.SchemaExtensions
-	eGetProxyResponse_name                                              smithy.SchemaExtensions
-	eGetProxyResponse_type                                              smithy.SchemaExtensions
-	eGetProxyResponse_proxyVersion                                      smithy.SchemaExtensions
-	eGetProxyResponse_dnsName                                           smithy.SchemaExtensions
-	eGetProxyResponse_roleArn                                           smithy.SchemaExtensions
-	eGetProxyResponse_networkConfiguration                              smithy.SchemaExtensions
-	eGetProxyResponse_status                                            smithy.SchemaExtensions
-	eGetProxyResponse_configurationMetadata                             smithy.SchemaExtensions
-	eGetProxyResponse_createdAt                                         smithy.SchemaExtensions
-	eGetProxyResponse_customerKmsKeyArn                                 smithy.SchemaExtensions
-	eGetProxyUpdateRequest                                              smithy.SchemaExtensions
-	eGetProxyUpdateRequest_proxyIdentifier                              smithy.SchemaExtensions
-	eGetProxyUpdateRequest_updateIdentifier                             smithy.SchemaExtensions
-	eGetProxyUpdateResponse                                             smithy.SchemaExtensions
-	eGetProxyUpdateResponse_proxyArn                                    smithy.SchemaExtensions
-	eGetProxyUpdateResponse_updateId                                    smithy.SchemaExtensions
-	eGetProxyUpdateResponse_state                                       smithy.SchemaExtensions
-	eGetProxyUpdateResponse_details                                     smithy.SchemaExtensions
-	eGetProxyUpdateResponse_submittedAt                                 smithy.SchemaExtensions
-	eGetProxyUpdateResponse_validatedAt                                 smithy.SchemaExtensions
-	eGetProxyUpdateResponse_completedAt                                 smithy.SchemaExtensions
-	eListCertificateAssociationsRequest                                 smithy.SchemaExtensions
-	eListCertificateAssociationsRequest_proxyIdentifier                 smithy.SchemaExtensions
-	eListCertificateAssociationsRequest_maxResults                      smithy.SchemaExtensions
-	eListCertificateAssociationsRequest_nextToken                       smithy.SchemaExtensions
-	eListCertificateAssociationsResponse                                smithy.SchemaExtensions
-	eListCertificateAssociationsResponse_items                          smithy.SchemaExtensions
-	eListCertificateAssociationsResponse_nextToken                      smithy.SchemaExtensions
-	eListProxiesRequest                                                 smithy.SchemaExtensions
-	eListProxiesRequest_maxResults                                      smithy.SchemaExtensions
-	eListProxiesRequest_nextToken                                       smithy.SchemaExtensions
-	eListProxiesResponse                                                smithy.SchemaExtensions
-	eListProxiesResponse_items                                          smithy.SchemaExtensions
-	eListProxiesResponse_nextToken                                      smithy.SchemaExtensions
-	eListProxyUpdatesRequest                                            smithy.SchemaExtensions
-	eListProxyUpdatesRequest_proxyIdentifier                            smithy.SchemaExtensions
-	eListProxyUpdatesRequest_maxResults                                 smithy.SchemaExtensions
-	eListProxyUpdatesRequest_nextToken                                  smithy.SchemaExtensions
-	eListProxyUpdatesResponse                                           smithy.SchemaExtensions
-	eListProxyUpdatesResponse_items                                     smithy.SchemaExtensions
-	eListProxyUpdatesResponse_nextToken                                 smithy.SchemaExtensions
-	eListProxyVersionsRequest                                           smithy.SchemaExtensions
-	eListProxyVersionsRequest_type                                      smithy.SchemaExtensions
-	eListProxyVersionsRequest_maxResults                                smithy.SchemaExtensions
-	eListProxyVersionsRequest_nextToken                                 smithy.SchemaExtensions
-	eListProxyVersionsResponse                                          smithy.SchemaExtensions
-	eListProxyVersionsResponse_items                                    smithy.SchemaExtensions
-	eListProxyVersionsResponse_nextToken                                smithy.SchemaExtensions
-	eListTagsForResourceInput                                           smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                               smithy.SchemaExtensions
-	eListTagsForResourceOutput                                          smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                                     smithy.SchemaExtensions
-	eTagResourceInput                                                   smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                                       smithy.SchemaExtensions
-	eTagResourceInput_tags                                              smithy.SchemaExtensions
-	eTagResourceOutput                                                  smithy.SchemaExtensions
-	eUntagResourceInput                                                 smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                                     smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                                         smithy.SchemaExtensions
-	eUntagResourceOutput                                                smithy.SchemaExtensions
-	eUpdateProxyAttributesRequest                                       smithy.SchemaExtensions
-	eUpdateProxyAttributesRequest_proxyIdentifier                       smithy.SchemaExtensions
-	eUpdateProxyAttributesRequest_attributes                            smithy.SchemaExtensions
-	eUpdateProxyAttributesResponse                                      smithy.SchemaExtensions
-	eUpdateProxyAttributesResponse_attributes                           smithy.SchemaExtensions
-	eUpdateProxyConfigurationRequest                                    smithy.SchemaExtensions
-	eUpdateProxyConfigurationRequest_proxyIdentifier                    smithy.SchemaExtensions
-	eUpdateProxyConfigurationRequest_configurationFile                  smithy.SchemaExtensions
-	eUpdateProxyConfigurationRequest_configurationArchive               smithy.SchemaExtensions
-	eUpdateProxyConfigurationRequest_resetConfigurationArchive          smithy.SchemaExtensions
-	eUpdateProxyConfigurationRequest_customerKmsKeyArn                  smithy.SchemaExtensions
-	eUpdateProxyConfigurationRequest_resetCustomerKmsKeyArn             smithy.SchemaExtensions
-	eUpdateProxyConfigurationResponse                                   smithy.SchemaExtensions
-	eUpdateProxyConfigurationResponse_configurationMetadata             smithy.SchemaExtensions
-	eUpdateProxyConfigurationResponse_updateId                          smithy.SchemaExtensions
-	eUpdateProxyConfigurationResponse_customerKmsKeyArn                 smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationRequest                             smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationRequest_proxyIdentifier             smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationRequest_vpcConfiguration            smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationResponse                            smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationResponse_arn                        smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationResponse_name                       smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationResponse_type                       smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationResponse_proxyVersion               smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationResponse_dnsName                    smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationResponse_roleArn                    smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationResponse_networkConfiguration       smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationResponse_status                     smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationResponse_configurationMetadata      smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationResponse_createdAt                  smithy.SchemaExtensions
-	eUpdateProxyNetworkConfigurationResponse_customerKmsKeyArn          smithy.SchemaExtensions
+const ns = "com.amazonaws.elbproxy"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAssociateCertificate                    = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "AssociateCertificate"}
-	iCreateProxy                             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "CreateProxy"}
-	iDeleteProxy                             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "DeleteProxy"}
-	iDisassociateCertificate                 = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "DisassociateCertificate"}
-	iGetProxy                                = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "GetProxy"}
-	iGetProxyAttributes                      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "GetProxyAttributes"}
-	iGetProxyConfigurationContents           = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "GetProxyConfigurationContents"}
-	iGetProxyUpdate                          = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "GetProxyUpdate"}
-	iListCertificateAssociations             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListCertificateAssociations"}
-	iListProxies                             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListProxies"}
-	iListProxyUpdates                        = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListProxyUpdates"}
-	iListProxyVersions                       = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListProxyVersions"}
-	iListTagsForResource                     = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListTagsForResource"}
-	iTagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "TagResource"}
-	iUntagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UntagResource"}
-	iUpdateProxyAttributes                   = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UpdateProxyAttributes"}
-	iUpdateProxyConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UpdateProxyConfiguration"}
-	iUpdateProxyNetworkConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UpdateProxyNetworkConfiguration"}
-	i_ELBProxy                               = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ELBProxy"}
-	iAccessDeniedException                   = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "AccessDeniedException"}
-	i_AmazonResourceName                     = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "AmazonResourceName"}
-	iAttribute                               = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "Attribute"}
-	iAttributeDetails                        = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "AttributeDetails"}
-	i_CertificateArn                         = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "CertificateArn"}
-	iCertificateAssociation                  = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "CertificateAssociation"}
-	i_CertificateAssociationList             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "CertificateAssociationList"}
-	iCertificateAssociationStatus            = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "CertificateAssociationStatus"}
-	iCertificateAssociationStatusCode        = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "CertificateAssociationStatusCode"}
-	iCertificateAssociationStatusReason      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "CertificateAssociationStatusReason"}
-	i_CertificateAssociationStatusReasonList = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "CertificateAssociationStatusReasonList"}
-	i_CertificateIdentifier                  = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "CertificateIdentifier"}
-	i_ClientToken                            = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ClientToken"}
-	iConfigurationArchive                    = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ConfigurationArchive"}
-	i_ConfigurationArchiveBytes              = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ConfigurationArchiveBytes"}
-	iConfigurationFile                       = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ConfigurationFile"}
-	i_ConfigurationFileBytes                 = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ConfigurationFileBytes"}
-	iConfigurationMetadata                   = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ConfigurationMetadata"}
-	iConflictException                       = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ConflictException"}
-	i_CustomerKmsKeyArn                      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "CustomerKmsKeyArn"}
-	i_IamRoleArn                             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "IamRoleArn"}
-	iInternalServerException                 = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "InternalServerException"}
-	i_NextToken                              = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "NextToken"}
-	iOperationNotPermittedException          = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "OperationNotPermittedException"}
-	iPriorRequestNotCompletedException       = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "PriorRequestNotCompletedException"}
-	i_ProxyAttributeDetailsList              = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyAttributeDetailsList"}
-	i_ProxyAttributeKey                      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyAttributeKey"}
-	i_ProxyAttributeList                     = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyAttributeList"}
-	i_ProxyAttributeValue                    = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyAttributeValue"}
-	iProxyConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyConfiguration"}
-	iProxyConfigurationUpdateDetails         = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyConfigurationUpdateDetails"}
-	i_ProxyIdentifier                        = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyIdentifier"}
-	iProxyIpAddressingConfiguration          = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyIpAddressingConfiguration"}
-	iProxyIpConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyIpConfiguration"}
-	iProxyIpv4Addressability                 = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyIpv4Addressability"}
-	iProxyIpv6Addressability                 = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyIpv6Addressability"}
-	i_ProxyName                              = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyName"}
-	iProxyNetworkConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyNetworkConfiguration"}
-	iProxyNetworkUserConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyNetworkUserConfiguration"}
-	iProxyStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyStatus"}
-	iProxyStatusCode                         = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyStatusCode"}
-	iProxyStatusReason                       = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyStatusReason"}
-	i_ProxyStatusReasonList                  = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyStatusReasonList"}
-	iProxySummary                            = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxySummary"}
-	i_ProxySummaryList                       = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxySummaryList"}
-	iProxyType                               = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyType"}
-	iProxyUpdateDetails                      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyUpdateDetails"}
-	i_ProxyUpdateIdentifier                  = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyUpdateIdentifier"}
-	iProxyUpdatePropagationStatus            = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyUpdatePropagationStatus"}
-	iProxyUpdateState                        = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyUpdateState"}
-	i_ProxyUpdateStateReason                 = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyUpdateStateReason"}
-	i_ProxyUpdateStateReasonList             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyUpdateStateReasonList"}
-	iProxyUpdateSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyUpdateSummary"}
-	i_ProxyUpdateSummaryList                 = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyUpdateSummaryList"}
-	iProxyUpdateType                         = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyUpdateType"}
-	iProxyUpdateValidationStatus             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyUpdateValidationStatus"}
-	i_ProxyVersion                           = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyVersion"}
-	iProxyVersionSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyVersionSummary"}
-	i_ProxyVersionSummaryList                = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyVersionSummaryList"}
-	iProxyVpcConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyVpcConfiguration"}
-	iProxyVpcUserConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ProxyVpcUserConfiguration"}
-	iResourceNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ResourceNotFoundException"}
-	iSecurityGroupDetails                    = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "SecurityGroupDetails"}
-	i_SecurityGroupDetailsList               = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "SecurityGroupDetailsList"}
-	i_SecurityGroupId                        = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "SecurityGroupId"}
-	iServiceQuotaExceededException           = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ServiceQuotaExceededException"}
-	iSubnetAndZone                           = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "SubnetAndZone"}
-	i_SubnetAndZoneList                      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "SubnetAndZoneList"}
-	iSubnetDetails                           = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "SubnetDetails"}
-	i_SubnetDetailsList                      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "SubnetDetailsList"}
-	i_SubnetId                               = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "SubnetId"}
-	i_TagKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "TagKey"}
-	i_TagKeyList                             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "TagKeyList"}
-	i_TagMap                                 = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "TagMap"}
-	i_TagValue                               = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "TagValue"}
-	iThrottlingException                     = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ThrottlingException"}
-	iUpdateProxyVpcConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UpdateProxyVpcConfiguration"}
-	iValidationException                     = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ValidationException"}
-	i_ValidationExceptionMessage             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ValidationExceptionMessage"}
-	iAssociateCertificateRequest             = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "AssociateCertificateRequest"}
-	iAssociateCertificateResponse            = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "AssociateCertificateResponse"}
-	iCreateProxyRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "CreateProxyRequest"}
-	iCreateProxyResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "CreateProxyResponse"}
-	iDeleteProxyRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "DeleteProxyRequest"}
-	iDeleteProxyResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "DeleteProxyResponse"}
-	iDisassociateCertificateRequest          = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "DisassociateCertificateRequest"}
-	iDisassociateCertificateResponse         = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "DisassociateCertificateResponse"}
-	iGetProxyAttributesRequest               = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "GetProxyAttributesRequest"}
-	iGetProxyAttributesResponse              = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "GetProxyAttributesResponse"}
-	iGetProxyConfigurationContentsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "GetProxyConfigurationContentsRequest"}
-	iGetProxyConfigurationContentsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "GetProxyConfigurationContentsResponse"}
-	iGetProxyRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "GetProxyRequest"}
-	iGetProxyResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "GetProxyResponse"}
-	iGetProxyUpdateRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "GetProxyUpdateRequest"}
-	iGetProxyUpdateResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "GetProxyUpdateResponse"}
-	iListCertificateAssociationsRequest      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListCertificateAssociationsRequest"}
-	iListCertificateAssociationsResponse     = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListCertificateAssociationsResponse"}
-	iListProxiesRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListProxiesRequest"}
-	iListProxiesResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListProxiesResponse"}
-	iListProxyUpdatesRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListProxyUpdatesRequest"}
-	iListProxyUpdatesResponse                = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListProxyUpdatesResponse"}
-	iListProxyVersionsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListProxyVersionsRequest"}
-	iListProxyVersionsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListProxyVersionsResponse"}
-	iListTagsForResourceInput                = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput               = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "ListTagsForResourceOutput"}
-	iTagResourceInput                        = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "TagResourceInput"}
-	iTagResourceOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "TagResourceOutput"}
-	iUntagResourceInput                      = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UntagResourceInput"}
-	iUntagResourceOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UntagResourceOutput"}
-	iUpdateProxyAttributesRequest            = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UpdateProxyAttributesRequest"}
-	iUpdateProxyAttributesResponse           = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UpdateProxyAttributesResponse"}
-	iUpdateProxyConfigurationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UpdateProxyConfigurationRequest"}
-	iUpdateProxyConfigurationResponse        = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UpdateProxyConfigurationResponse"}
-	iUpdateProxyNetworkConfigurationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UpdateProxyNetworkConfigurationRequest"}
-	iUpdateProxyNetworkConfigurationResponse = smithy.ShapeName{Namespace: "com.amazonaws.elbproxy", Name: "UpdateProxyNetworkConfigurationResponse"}
-	pString                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pUnit                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBoolean                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pInteger                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationError",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eq6mA,
+	e1osX,
+	e3WGI,
+	e0aEj,
+	ejSjn,
+	eGILJ,
+	eOAdH,
+	eC7bY,
+	ekzQt,
+	ejXe0,
+	edNS1,
+	e7ac7,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	ewho3,
+	e00M7,
+	e8Lxk,
+	eA1Sg,
+	erhKV, eeVOu,
+	e5dau,
+	e1mJU, eIe0b, eqhzm,
+	e4het, eLpYG, eqHev, ejOUn,
+	eWrKr,
+	eXzMs, etWeO, eUOae, eX6wz,
+	eAIM8, egC7X,
+	eW4Z7, eRTZM, eUzdJ,
+	eT8zG, ePX2Y, eWaYq, ek7E2, esLgb, euwB1,
+	e8lS0, e6pMr, eLtya,
+	euIz5, efVFV,
+	epLEV,
+	eMQq9,
+	eBHCX, eXdzL,
+	eLoX8,
+	eC3ZL, efr8a,
+	e7jw1,
+	eruFA, eUBpF, eRs1R, euK3t, eAxqP,
+	erXRE, eXdI4,
+	ehDC0,
+	eXW48,
+	ew1MU, eFXmQ,
+	eEW8R,
+	eKGPL, ekhB0,
+	eo6bE, e50p7,
+	ef7qG, eB1Fe,
+	e4EQH,
+	eKYTt, eY79r,
+	ebiFW,
+	eiQg6, eWzrg, ekmRZ,
+	et4z2, eTLr6,
+	e2Jx5,
+	eZ4rk, eBSYQ, em0Dl,
+	eU9J4, evvce,
+	ets2C, e8GMZ, efxt3, egHGD,
+	e3oAw, e7CGt, e4sDB, e1Gwl,
+	eAwwj,
+	etVkI, ehT2i, ealBL,
+	e5zps, eTkaZ, eRhUj,
+	ev685, eygJs, eLyf7,
+	exXpT, eWf1H, egmeK, eZhMP, ecq8B, e5zpw, eGLzv, evE7H, ePFnq,
+	elZfd, e52KX, eZUXZ, em5ZS,
+	etkD3, eLAho,
+	e9b0J, em10s, eN6al, ePrp3, eRNpS, eEAvo, eVqIN, e65L7,
+	eSCcp, eKmHu,
+	eUuT0, eN2CS,
+	eJ19H, el7lK,
+	e0E3v,
+	efWFU, eeon7, elJZw, eN4UR, eqwzY, exjno,
+	eSR2A, eDKTm, evQfD, eSQWu,
+	el8Pq,
+	eU8hS, eKStS,
+	eob1c, edWvB, e4iwX, e0b8n, eVfM1, eQUIC, e9Qlj, eKg9f,
+	eEgau, eVFo5,
+	eVBSj, ewfQS,
+	eK5dj, enaDz, eInqA, eDAqo,
+	eT3xv,
+	eVfgC, ehmNe, eupcA,
+	ej1Zj, eQwvZ,
+	e1aN2, e852S, eS7CG, efT7v,
+	en28Z, e2xRe, eILPT,
+	evunP, ezfzD,
+	eulEi, eVU8u,
+	eXmW6, ef1CP,
+	eGTa8,
+	e0a0b, eqpX5, eIfFT, ee4zS, es6ug, ecihz,
+	eghwG, eOdbo, ePekp, e6zhw,
+	eQ0TH, eqIXN,
+	eAt9Z, e89Yq,
+	eqHAo, erpei,
+	epeDF,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b,
+	eEo55, enhGl, eEOLO,
+	eOfYK, eCVAt,
+	eyiO0,
+	epeiu, e3np1, eg2Xv,
+	eswg6, e4m4B,
+	epxZc, eavhU, ecREm, e2JDv, e6Z9g, eioFf, exGy9, eOoAV, eC3zW, e3eiR, eJaAo,
+	eneiZ, e0FLK, eOrVb, eoWKH, eRABo, enxDO, eo3Ys, e0ldC, emnMZ, e2Fez, eJV3F, esdlg,
+	eQGHV, e3lN7,
+	epjrh, eT00S, edbDF, epCxt,
+	eCnzB, eWe5s, esoyt,
+	eErnF, eedmi,
+	eghws, eDiMa,
+	eoFwj, erI5K,
+	eHtV3, eY9AW, eGWNJ, eSXT6,
+	epHoy, eWBjQ, eVDBV, eJGc8, e0W5R,
+	eB4WQ, eXmHe,
+	ex7dD, ePxc1, eoePU, eSnOj, eVFuQ, eBEH0, eYnGn, epVr0, eOQLm, eQkHP, e9pak, emABh,
+	e9YEr, eqJA2, eOetW,
+	eaAuK, eWp2h, epehj, e5Cjb, etaSF, eSSFs, e6QFK, ezQHE,
+	eWWxx, e3FTB, emMih, e1V1H,
+	edoPc, eeqAC, eKaFb,
+	eex5J, eRuxe, eQFfV,
+	eSQLp, ekgv1, eAKnj,
+	emKOv, eseeh, eS3x5, eNPBJ,
+	eGydg, e2eTc, e6XFT,
+	eKMPp, eZwGL, eiZPE, eRaMA,
+	eg4In, eX0VS, e3Gjd,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	emIP6, eRAuB, eKA5w,
+	eboJN, es0z0,
+	edM9S, eme5R, eZmYN, eD0p0, eiYhA, eUcsf, eC4uN,
+	eOzMN, eNm4v, eJp1R, e2b3b,
+	eN3AL, ebUDI, efHaC,
+	eNlvB, ebFy0, euAoT, eg4PV, eedzL, eUnoO, el0UA, e4Bq9, eFSJ9, ecidZ, eCR78, ewyZf smithy.SchemaExtensions
+
+var iq6mA = n("AssociateCertificate")
+var i1osX = n("CreateProxy")
+var i3WGI = n("DeleteProxy")
+var i0aEj = n("DisassociateCertificate")
+var ijSjn = n("GetProxy")
+var iGILJ = n("GetProxyAttributes")
+var iOAdH = n("GetProxyConfigurationContents")
+var iC7bY = n("GetProxyUpdate")
+var ikzQt = n("ListCertificateAssociations")
+var ijXe0 = n("ListProxies")
+var idNS1 = n("ListProxyUpdates")
+var i7ac7 = n("ListProxyVersions")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iwho3 = n("UpdateProxyAttributes")
+var i00M7 = n("UpdateProxyConfiguration")
+var i8Lxk = n("UpdateProxyNetworkConfiguration")
+var iA1Sg = n("ELBProxy")
+var irhKV = n("AccessDeniedException")
+var i5dau = n("AmazonResourceName")
+var i1mJU = n("Attribute")
+var i4het = n("AttributeDetails")
+var iWrKr = n("CertificateArn")
+var iXzMs = n("CertificateAssociation")
+var iAIM8 = n("CertificateAssociationList")
+var iW4Z7 = n("CertificateAssociationStatus")
+var iT8zG = n("CertificateAssociationStatusCode")
+var i8lS0 = n("CertificateAssociationStatusReason")
+var iuIz5 = n("CertificateAssociationStatusReasonList")
+var ipLEV = n("CertificateIdentifier")
+var iMQq9 = n("ClientToken")
+var iBHCX = n("ConfigurationArchive")
+var iLoX8 = n("ConfigurationArchiveBytes")
+var iC3ZL = n("ConfigurationFile")
+var i7jw1 = n("ConfigurationFileBytes")
+var iruFA = n("ConfigurationMetadata")
+var irXRE = n("ConflictException")
+var ihDC0 = n("CustomerKmsKeyArn")
+var iXW48 = n("IamRoleArn")
+var iw1MU = n("InternalServerException")
+var iEW8R = n("NextToken")
+var iKGPL = n("OperationNotPermittedException")
+var io6bE = n("PriorRequestNotCompletedException")
+var if7qG = n("ProxyAttributeDetailsList")
+var i4EQH = n("ProxyAttributeKey")
+var iKYTt = n("ProxyAttributeList")
+var ibiFW = n("ProxyAttributeValue")
+var iiQg6 = n("ProxyConfiguration")
+var it4z2 = n("ProxyConfigurationUpdateDetails")
+var i2Jx5 = n("ProxyIdentifier")
+var iZ4rk = n("ProxyIpAddressingConfiguration")
+var iU9J4 = n("ProxyIpConfiguration")
+var its2C = n("ProxyIpv4Addressability")
+var i3oAw = n("ProxyIpv6Addressability")
+var iAwwj = n("ProxyName")
+var itVkI = n("ProxyNetworkConfiguration")
+var i5zps = n("ProxyNetworkUserConfiguration")
+var iv685 = n("ProxyStatus")
+var ixXpT = n("ProxyStatusCode")
+var ilZfd = n("ProxyStatusReason")
+var itkD3 = n("ProxyStatusReasonList")
+var i9b0J = n("ProxySummary")
+var iSCcp = n("ProxySummaryList")
+var iUuT0 = n("ProxyType")
+var iJ19H = n("ProxyUpdateDetails")
+var i0E3v = n("ProxyUpdateIdentifier")
+var ifWFU = n("ProxyUpdatePropagationStatus")
+var iSR2A = n("ProxyUpdateState")
+var il8Pq = n("ProxyUpdateStateReason")
+var iU8hS = n("ProxyUpdateStateReasonList")
+var iob1c = n("ProxyUpdateSummary")
+var iEgau = n("ProxyUpdateSummaryList")
+var iVBSj = n("ProxyUpdateType")
+var iK5dj = n("ProxyUpdateValidationStatus")
+var iT3xv = n("ProxyVersion")
+var iVfgC = n("ProxyVersionSummary")
+var ij1Zj = n("ProxyVersionSummaryList")
+var i1aN2 = n("ProxyVpcConfiguration")
+var in28Z = n("ProxyVpcUserConfiguration")
+var ivunP = n("ResourceNotFoundException")
+var iulEi = n("SecurityGroupDetails")
+var iXmW6 = n("SecurityGroupDetailsList")
+var iGTa8 = n("SecurityGroupId")
+var i0a0b = n("ServiceQuotaExceededException")
+var ighwG = n("SubnetAndZone")
+var iQ0TH = n("SubnetAndZoneList")
+var iAt9Z = n("SubnetDetails")
+var iqHAo = n("SubnetDetailsList")
+var ipeDF = n("SubnetId")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iEo55 = n("UpdateProxyVpcConfiguration")
+var iOfYK = n("ValidationException")
+var iyiO0 = n("ValidationExceptionMessage")
+var ipeiu = n("AssociateCertificateRequest")
+var iswg6 = n("AssociateCertificateResponse")
+var ipxZc = n("CreateProxyRequest")
+var ineiZ = n("CreateProxyResponse")
+var iQGHV = n("DeleteProxyRequest")
+var ipjrh = n("DeleteProxyResponse")
+var iCnzB = n("DisassociateCertificateRequest")
+var iErnF = n("DisassociateCertificateResponse")
+var ighws = n("GetProxyAttributesRequest")
+var ioFwj = n("GetProxyAttributesResponse")
+var iHtV3 = n("GetProxyConfigurationContentsRequest")
+var ipHoy = n("GetProxyConfigurationContentsResponse")
+var iB4WQ = n("GetProxyRequest")
+var ix7dD = n("GetProxyResponse")
+var i9YEr = n("GetProxyUpdateRequest")
+var iaAuK = n("GetProxyUpdateResponse")
+var iWWxx = n("ListCertificateAssociationsRequest")
+var idoPc = n("ListCertificateAssociationsResponse")
+var iex5J = n("ListProxiesRequest")
+var iSQLp = n("ListProxiesResponse")
+var imKOv = n("ListProxyUpdatesRequest")
+var iGydg = n("ListProxyUpdatesResponse")
+var iKMPp = n("ListProxyVersionsRequest")
+var ig4In = n("ListProxyVersionsResponse")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var imIP6 = n("UpdateProxyAttributesRequest")
+var iboJN = n("UpdateProxyAttributesResponse")
+var idM9S = n("UpdateProxyConfigurationRequest")
+var iOzMN = n("UpdateProxyConfigurationResponse")
+var iN3AL = n("UpdateProxyNetworkConfigurationRequest")
+var iNlvB = n("UpdateProxyNetworkConfigurationResponse")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationError",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sAttribute_key, &sAttribute_value}}
-var mAttributeDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sAttributeDetails_key, &sAttributeDetails_value, &sAttributeDetails_defaultValue}}
-var mCertificateAssociation = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateAssociation_certificateArn, &sCertificateAssociation_status, &sCertificateAssociation_createdAt}}
-var m_CertificateAssociationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificateAssociationList_member}}
-var mCertificateAssociationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateAssociationStatus_code, &sCertificateAssociationStatus_reasons}}
-var mCertificateAssociationStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateAssociationStatusCode_ASSOCIATE_IN_PROGRESS, &sCertificateAssociationStatusCode_ACTIVE, &sCertificateAssociationStatusCode_ASSOCIATE_FAILED, &sCertificateAssociationStatusCode_DISASSOCIATE_IN_PROGRESS, &sCertificateAssociationStatusCode_DISASSOCIATED}}
-var mCertificateAssociationStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateAssociationStatusReason_code, &sCertificateAssociationStatusReason_message}}
-var m_CertificateAssociationStatusReasonList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificateAssociationStatusReasonList_member}}
-var mConfigurationArchive = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationArchive_configurationBytes}}
-var mConfigurationFile = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationFile_configurationBytes}}
-var mConfigurationMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationMetadata_configFileHash, &sConfigurationMetadata_configArchiveHash, &sConfigurationMetadata_configFileLastUpdatedAt, &sConfigurationMetadata_configArchiveLastUpdatedAt}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mOperationNotPermittedException = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationNotPermittedException_message}}
-var mPriorRequestNotCompletedException = smithy.SchemaMembers{List: []*smithy.Schema{&sPriorRequestNotCompletedException_message}}
-var m_ProxyAttributeDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProxyAttributeDetailsList_member}}
-var m_ProxyAttributeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProxyAttributeList_member}}
-var mProxyConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyConfiguration_configurationFile, &sProxyConfiguration_configurationArchive}}
-var mProxyConfigurationUpdateDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyConfigurationUpdateDetails_newConfigurationMetadata}}
-var mProxyIpAddressingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyIpAddressingConfiguration_ipv4Addressability, &sProxyIpAddressingConfiguration_ipv6Addressability}}
-var mProxyIpConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyIpConfiguration_ipAddressingConfiguration}}
-var mProxyIpv4Addressability = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyIpv4Addressability_OFF, &sProxyIpv4Addressability_INTERNET_FACING, &sProxyIpv4Addressability_INTERNAL}}
-var mProxyIpv6Addressability = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyIpv6Addressability_OFF, &sProxyIpv6Addressability_INTERNET_FACING, &sProxyIpv6Addressability_INTERNAL}}
-var mProxyNetworkConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyNetworkConfiguration_ipConfiguration, &sProxyNetworkConfiguration_vpcConfiguration}}
-var mProxyNetworkUserConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyNetworkUserConfiguration_ipConfiguration, &sProxyNetworkUserConfiguration_vpcConfiguration}}
-var mProxyStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyStatus_code, &sProxyStatus_reasons}}
-var mProxyStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyStatusCode_ACTION_REQUIRED, &sProxyStatusCode_ACTIVE, &sProxyStatusCode_CREATE_FAILED, &sProxyStatusCode_CREATE_IN_PROGRESS, &sProxyStatusCode_DELETED, &sProxyStatusCode_DELETE_IN_PROGRESS, &sProxyStatusCode_UPDATE_IN_PROGRESS, &sProxyStatusCode_CANCEL_UPDATE_IN_PROGRESS}}
-var mProxyStatusReason = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyStatusReason_code, &sProxyStatusReason_target, &sProxyStatusReason_message}}
-var m_ProxyStatusReasonList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProxyStatusReasonList_member}}
-var mProxySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProxySummary_arn, &sProxySummary_name, &sProxySummary_type, &sProxySummary_dnsName, &sProxySummary_vpcId, &sProxySummary_status, &sProxySummary_createdAt}}
-var m_ProxySummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProxySummaryList_member}}
-var mProxyType = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyType_ENVOY}}
-var mProxyUpdateDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyUpdateDetails_configuration}}
-var mProxyUpdatePropagationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyUpdatePropagationStatus_IN_PROGRESS, &sProxyUpdatePropagationStatus_COMPLETE, &sProxyUpdatePropagationStatus_SKIPPED, &sProxyUpdatePropagationStatus_FAILED, &sProxyUpdatePropagationStatus_CANCELLED}}
-var mProxyUpdateState = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyUpdateState_validationStatus, &sProxyUpdateState_propagationStatus, &sProxyUpdateState_reasons}}
-var m_ProxyUpdateStateReasonList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProxyUpdateStateReasonList_member}}
-var mProxyUpdateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyUpdateSummary_updateId, &sProxyUpdateSummary_type, &sProxyUpdateSummary_validationStatus, &sProxyUpdateSummary_propagationStatus, &sProxyUpdateSummary_submittedAt, &sProxyUpdateSummary_validatedAt, &sProxyUpdateSummary_completedAt}}
-var m_ProxyUpdateSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProxyUpdateSummaryList_member}}
-var mProxyUpdateType = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyUpdateType_UPDATE_PROXY_CONFIGURATION}}
-var mProxyUpdateValidationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyUpdateValidationStatus_NOT_VALIDATED, &sProxyUpdateValidationStatus_VALID, &sProxyUpdateValidationStatus_INVALID}}
-var mProxyVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyVersionSummary_type, &sProxyVersionSummary_version}}
-var m_ProxyVersionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProxyVersionSummaryList_member}}
-var mProxyVpcConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyVpcConfiguration_vpcId, &sProxyVpcConfiguration_availabilityZones, &sProxyVpcConfiguration_securityGroups}}
-var mProxyVpcUserConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sProxyVpcUserConfiguration_subnets, &sProxyVpcUserConfiguration_securityGroups}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mSecurityGroupDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sSecurityGroupDetails_securityGroupId}}
-var m_SecurityGroupDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupDetailsList_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_quotaCode, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode}}
-var mSubnetAndZone = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetAndZone_subnetId, &sSubnetAndZone_zoneId, &sSubnetAndZone_zoneName}}
-var m_SubnetAndZoneList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetAndZoneList_member}}
-var mSubnetDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sSubnetDetails_subnetId}}
-var m_SubnetDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetDetailsList_member}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mUpdateProxyVpcConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProxyVpcConfiguration_subnets, &sUpdateProxyVpcConfiguration_securityGroups}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mAssociateCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateCertificateRequest_proxyIdentifier, &sAssociateCertificateRequest_certificateIdentifier}}
-var mAssociateCertificateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateCertificateResponse_certificateAssociation}}
-var mCreateProxyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProxyRequest_name, &sCreateProxyRequest_type, &sCreateProxyRequest_proxyVersion, &sCreateProxyRequest_roleArn, &sCreateProxyRequest_configuration, &sCreateProxyRequest_networkConfiguration, &sCreateProxyRequest_attributes, &sCreateProxyRequest_customerKmsKeyArn, &sCreateProxyRequest_tags, &sCreateProxyRequest_clientToken}, Hash: &hCreateProxyRequest}
-var mCreateProxyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProxyResponse_arn, &sCreateProxyResponse_name, &sCreateProxyResponse_type, &sCreateProxyResponse_proxyVersion, &sCreateProxyResponse_dnsName, &sCreateProxyResponse_roleArn, &sCreateProxyResponse_networkConfiguration, &sCreateProxyResponse_status, &sCreateProxyResponse_configurationMetadata, &sCreateProxyResponse_createdAt, &sCreateProxyResponse_customerKmsKeyArn}, Hash: &hCreateProxyResponse}
-var mDeleteProxyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProxyRequest_proxyIdentifier}}
-var mDeleteProxyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProxyResponse_arn, &sDeleteProxyResponse_name, &sDeleteProxyResponse_status}}
-var mDisassociateCertificateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateCertificateRequest_proxyIdentifier, &sDisassociateCertificateRequest_certificateIdentifier}}
-var mDisassociateCertificateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateCertificateResponse_certificateAssociation}}
-var mGetProxyAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProxyAttributesRequest_proxyIdentifier}}
-var mGetProxyAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProxyAttributesResponse_attributes}}
-var mGetProxyConfigurationContentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProxyConfigurationContentsRequest_proxyIdentifier, &sGetProxyConfigurationContentsRequest_includeConfigFile, &sGetProxyConfigurationContentsRequest_includeConfigArchive}}
-var mGetProxyConfigurationContentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProxyConfigurationContentsResponse_configurationFileContents, &sGetProxyConfigurationContentsResponse_configurationArchiveContents, &sGetProxyConfigurationContentsResponse_configurationMetadata, &sGetProxyConfigurationContentsResponse_customerKmsKeyArn}}
-var mGetProxyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProxyRequest_proxyIdentifier}}
-var mGetProxyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProxyResponse_arn, &sGetProxyResponse_name, &sGetProxyResponse_type, &sGetProxyResponse_proxyVersion, &sGetProxyResponse_dnsName, &sGetProxyResponse_roleArn, &sGetProxyResponse_networkConfiguration, &sGetProxyResponse_status, &sGetProxyResponse_configurationMetadata, &sGetProxyResponse_createdAt, &sGetProxyResponse_customerKmsKeyArn}, Hash: &hGetProxyResponse}
-var mGetProxyUpdateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProxyUpdateRequest_proxyIdentifier, &sGetProxyUpdateRequest_updateIdentifier}}
-var mGetProxyUpdateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProxyUpdateResponse_proxyArn, &sGetProxyUpdateResponse_updateId, &sGetProxyUpdateResponse_state, &sGetProxyUpdateResponse_details, &sGetProxyUpdateResponse_submittedAt, &sGetProxyUpdateResponse_validatedAt, &sGetProxyUpdateResponse_completedAt}}
-var mListCertificateAssociationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCertificateAssociationsRequest_proxyIdentifier, &sListCertificateAssociationsRequest_maxResults, &sListCertificateAssociationsRequest_nextToken}}
-var mListCertificateAssociationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCertificateAssociationsResponse_items, &sListCertificateAssociationsResponse_nextToken}}
-var mListProxiesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProxiesRequest_maxResults, &sListProxiesRequest_nextToken}}
-var mListProxiesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProxiesResponse_items, &sListProxiesResponse_nextToken}}
-var mListProxyUpdatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProxyUpdatesRequest_proxyIdentifier, &sListProxyUpdatesRequest_maxResults, &sListProxyUpdatesRequest_nextToken}}
-var mListProxyUpdatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProxyUpdatesResponse_items, &sListProxyUpdatesResponse_nextToken}}
-var mListProxyVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProxyVersionsRequest_type, &sListProxyVersionsRequest_maxResults, &sListProxyVersionsRequest_nextToken}}
-var mListProxyVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProxyVersionsResponse_items, &sListProxyVersionsResponse_nextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
-var mUpdateProxyAttributesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProxyAttributesRequest_proxyIdentifier, &sUpdateProxyAttributesRequest_attributes}}
-var mUpdateProxyAttributesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProxyAttributesResponse_attributes}}
-var mUpdateProxyConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProxyConfigurationRequest_proxyIdentifier, &sUpdateProxyConfigurationRequest_configurationFile, &sUpdateProxyConfigurationRequest_configurationArchive, &sUpdateProxyConfigurationRequest_resetConfigurationArchive, &sUpdateProxyConfigurationRequest_customerKmsKeyArn, &sUpdateProxyConfigurationRequest_resetCustomerKmsKeyArn}}
-var mUpdateProxyConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProxyConfigurationResponse_configurationMetadata, &sUpdateProxyConfigurationResponse_updateId, &sUpdateProxyConfigurationResponse_customerKmsKeyArn}}
-var mUpdateProxyNetworkConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProxyNetworkConfigurationRequest_proxyIdentifier, &sUpdateProxyNetworkConfigurationRequest_vpcConfiguration}}
-var mUpdateProxyNetworkConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProxyNetworkConfigurationResponse_arn, &sUpdateProxyNetworkConfigurationResponse_name, &sUpdateProxyNetworkConfigurationResponse_type, &sUpdateProxyNetworkConfigurationResponse_proxyVersion, &sUpdateProxyNetworkConfigurationResponse_dnsName, &sUpdateProxyNetworkConfigurationResponse_roleArn, &sUpdateProxyNetworkConfigurationResponse_networkConfiguration, &sUpdateProxyNetworkConfigurationResponse_status, &sUpdateProxyNetworkConfigurationResponse_configurationMetadata, &sUpdateProxyNetworkConfigurationResponse_createdAt, &sUpdateProxyNetworkConfigurationResponse_customerKmsKeyArn}, Hash: &hUpdateProxyNetworkConfigurationResponse}
+var mrhKV = l(&seVOu)
+var m1mJU = l(&sIe0b, &sqhzm)
+var m4het = l(&sLpYG, &sqHev, &sjOUn)
+var mXzMs = l(&stWeO, &sUOae, &sX6wz)
+var mAIM8 = l(&sgC7X)
+var mW4Z7 = l(&sRTZM, &sUzdJ)
+var mT8zG = l(&sPX2Y, &sWaYq, &sk7E2, &ssLgb, &suwB1)
+var m8lS0 = l(&s6pMr, &sLtya)
+var muIz5 = l(&sfVFV)
+var mBHCX = l(&sXdzL)
+var mC3ZL = l(&sfr8a)
+var mruFA = l(&sUBpF, &sRs1R, &suK3t, &sAxqP)
+var mrXRE = l(&sXdI4)
+var mw1MU = l(&sFXmQ)
+var mKGPL = l(&skhB0)
+var mo6bE = l(&s50p7)
+var mf7qG = l(&sB1Fe)
+var mKYTt = l(&sY79r)
+var miQg6 = l(&sWzrg, &skmRZ)
+var mt4z2 = l(&sTLr6)
+var mZ4rk = l(&sBSYQ, &sm0Dl)
+var mU9J4 = l(&svvce)
+var mts2C = l(&s8GMZ, &sfxt3, &sgHGD)
+var m3oAw = l(&s7CGt, &s4sDB, &s1Gwl)
+var mtVkI = l(&shT2i, &salBL)
+var m5zps = l(&sTkaZ, &sRhUj)
+var mv685 = l(&sygJs, &sLyf7)
+var mxXpT = l(&sWf1H, &sgmeK, &sZhMP, &scq8B, &s5zpw, &sGLzv, &svE7H, &sPFnq)
+var mlZfd = l(&s52KX, &sZUXZ, &sm5ZS)
+var mtkD3 = l(&sLAho)
+var m9b0J = l(&sm10s, &sN6al, &sPrp3, &sRNpS, &sEAvo, &sVqIN, &s65L7)
+var mSCcp = l(&sKmHu)
+var mUuT0 = l(&sN2CS)
+var mJ19H = l(&sl7lK)
+var mfWFU = l(&seon7, &slJZw, &sN4UR, &sqwzY, &sxjno)
+var mSR2A = l(&sDKTm, &svQfD, &sSQWu)
+var mU8hS = l(&sKStS)
+var mob1c = l(&sdWvB, &s4iwX, &s0b8n, &sVfM1, &sQUIC, &s9Qlj, &sKg9f)
+var mEgau = l(&sVFo5)
+var mVBSj = l(&swfQS)
+var mK5dj = l(&snaDz, &sInqA, &sDAqo)
+var mVfgC = l(&shmNe, &supcA)
+var mj1Zj = l(&sQwvZ)
+var m1aN2 = l(&s852S, &sS7CG, &sfT7v)
+var mn28Z = l(&s2xRe, &sILPT)
+var mvunP = l(&szfzD)
+var mulEi = l(&sVU8u)
+var mXmW6 = l(&sf1CP)
+var m0a0b = l(&sqpX5, &sIfFT, &se4zS, &ss6ug, &scihz)
+var mghwG = l(&sOdbo, &sPekp, &s6zhw)
+var mQ0TH = l(&sqIXN)
+var mAt9Z = l(&s89Yq)
+var mqHAo = l(&srpei)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b)
+var mEo55 = l(&snhGl, &sEOLO)
+var mOfYK = l(&sCVAt)
+var mpeiu = l(&s3np1, &sg2Xv)
+var mswg6 = l(&s4m4B)
+var mpxZc = lh(&hpxZc, &savhU, &scREm, &s2JDv, &s6Z9g, &sioFf, &sxGy9, &sOoAV, &sC3zW, &s3eiR, &sJaAo)
+var mneiZ = lh(&hneiZ, &s0FLK, &sOrVb, &soWKH, &sRABo, &snxDO, &so3Ys, &s0ldC, &smnMZ, &s2Fez, &sJV3F, &ssdlg)
+var mQGHV = l(&s3lN7)
+var mpjrh = l(&sT00S, &sdbDF, &spCxt)
+var mCnzB = l(&sWe5s, &ssoyt)
+var mErnF = l(&sedmi)
+var mghws = l(&sDiMa)
+var moFwj = l(&srI5K)
+var mHtV3 = l(&sY9AW, &sGWNJ, &sSXT6)
+var mpHoy = l(&sWBjQ, &sVDBV, &sJGc8, &s0W5R)
+var mB4WQ = l(&sXmHe)
+var mx7dD = lh(&hx7dD, &sPxc1, &soePU, &sSnOj, &sVFuQ, &sBEH0, &sYnGn, &spVr0, &sOQLm, &sQkHP, &s9pak, &smABh)
+var m9YEr = l(&sqJA2, &sOetW)
+var maAuK = l(&sWp2h, &spehj, &s5Cjb, &staSF, &sSSFs, &s6QFK, &szQHE)
+var mWWxx = l(&s3FTB, &smMih, &s1V1H)
+var mdoPc = l(&seqAC, &sKaFb)
+var mex5J = l(&sRuxe, &sQFfV)
+var mSQLp = l(&skgv1, &sAKnj)
+var mmKOv = l(&sseeh, &sS3x5, &sNPBJ)
+var mGydg = l(&s2eTc, &s6XFT)
+var mKMPp = l(&sZwGL, &siZPE, &sRaMA)
+var mg4In = l(&sX0VS, &s3Gjd)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var mmIP6 = l(&sRAuB, &sKA5w)
+var mboJN = l(&ss0z0)
+var mdM9S = l(&sme5R, &sZmYN, &sD0p0, &siYhA, &sUcsf, &sC4uN)
+var mOzMN = l(&sNm4v, &sJp1R, &s2b3b)
+var mN3AL = l(&sbUDI, &sfHaC)
+var mNlvB = lh(&hNlvB, &sbFy0, &suAoT, &sg4PV, &sedzL, &sUnoO, &sl0UA, &s4Bq9, &sFSJ9, &scidZ, &sCR78, &swyZf)
 
-var hCreateProxyRequest = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hpxZc = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 4, 0, 0, 0, 8, 0, 0, 1, 0, 0, 0, 0, 6, 0, 7, 10, 5, 0, 0, 0, 0,
 	0, 0, 3, 0, 9, 2, 0, 0,
 }}
-var hCreateProxyResponse = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hneiZ = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	9, 0, 0, 6, 0, 0, 0, 11, 0, 0, 2, 0, 0, 0, 1, 7, 0, 10, 0, 0, 0, 0, 0, 0,
 	0, 0, 4, 0, 0, 3, 8, 5,
 }}
-var hGetProxyResponse = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hx7dD = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	9, 0, 0, 6, 0, 0, 0, 11, 0, 0, 2, 0, 0, 0, 1, 7, 0, 10, 0, 0, 0, 0, 0, 0,
 	0, 0, 4, 0, 0, 3, 8, 5,
 }}
-var hUpdateProxyNetworkConfigurationResponse = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var hNlvB = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	9, 0, 0, 6, 0, 0, 0, 11, 0, 0, 2, 0, 0, 0, 1, 7, 0, 10, 0, 0, 0, 0, 0, 0,
 	0, 0, 4, 0, 0, 3, 8, 5,
 }}
 
-var sAssociateCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateCertificate, Type: smithy.ShapeTypeOperation, Ext: &eAssociateCertificate})
-var sCreateProxy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProxy, Type: smithy.ShapeTypeOperation, Ext: &eCreateProxy})
-var sDeleteProxy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProxy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProxy})
-var sDisassociateCertificate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateCertificate, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateCertificate})
-var sGetProxy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxy, Type: smithy.ShapeTypeOperation, Ext: &eGetProxy})
-var sGetProxyAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxyAttributes, Type: smithy.ShapeTypeOperation, Ext: &eGetProxyAttributes})
-var sGetProxyConfigurationContents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxyConfigurationContents, Type: smithy.ShapeTypeOperation, Ext: &eGetProxyConfigurationContents})
-var sGetProxyUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxyUpdate, Type: smithy.ShapeTypeOperation, Ext: &eGetProxyUpdate})
-var sListCertificateAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificateAssociations, Type: smithy.ShapeTypeOperation, Ext: &eListCertificateAssociations})
-var sListProxies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProxies, Type: smithy.ShapeTypeOperation, Ext: &eListProxies})
-var sListProxyUpdates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProxyUpdates, Type: smithy.ShapeTypeOperation, Ext: &eListProxyUpdates})
-var sListProxyVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProxyVersions, Type: smithy.ShapeTypeOperation, Ext: &eListProxyVersions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateProxyAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxyAttributes, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProxyAttributes})
-var sUpdateProxyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxyConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProxyConfiguration})
-var sUpdateProxyNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxyNetworkConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProxyNetworkConfiguration})
-var s_ELBProxy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ELBProxy, Type: smithy.ShapeTypeService, Ext: &e_ELBProxy})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var sAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttribute, Members: &mAttribute, Type: smithy.ShapeTypeStructure, Ext: &eAttribute})
-var sAttribute_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ProxyAttributeKey, Type: smithy.ShapeTypeString, Ext: &eAttribute_key})
-var sAttribute_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ProxyAttributeValue, Type: smithy.ShapeTypeString, Ext: &eAttribute_value})
-var sAttributeDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttributeDetails, Members: &mAttributeDetails, Type: smithy.ShapeTypeStructure, Ext: &eAttributeDetails})
-var sAttributeDetails_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ProxyAttributeKey, Type: smithy.ShapeTypeString, Ext: &eAttributeDetails_key})
-var sAttributeDetails_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ProxyAttributeValue, Type: smithy.ShapeTypeString, Ext: &eAttributeDetails_value})
-var sAttributeDetails_defaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValue", ID: &i_ProxyAttributeValue, Type: smithy.ShapeTypeString, Ext: &eAttributeDetails_defaultValue})
-var s_CertificateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateArn, Type: smithy.ShapeTypeString, Ext: &e_CertificateArn})
-var sCertificateAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateAssociation, Members: &mCertificateAssociation, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociation})
-var sCertificateAssociation_certificateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateArn", ID: &i_CertificateArn, Type: smithy.ShapeTypeString, Ext: &eCertificateAssociation_certificateArn})
-var sCertificateAssociation_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iCertificateAssociationStatus, Members: &mCertificateAssociationStatus, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociation_status})
-var sCertificateAssociation_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCertificateAssociation_createdAt})
-var s_CertificateAssociationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateAssociationList, Members: &m_CertificateAssociationList, Type: smithy.ShapeTypeList, Ext: &e_CertificateAssociationList})
-var s_CertificateAssociationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCertificateAssociation, Members: &mCertificateAssociation, Type: smithy.ShapeTypeStructure, Ext: &e_CertificateAssociationList_member})
-var sCertificateAssociationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateAssociationStatus, Members: &mCertificateAssociationStatus, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationStatus})
-var sCertificateAssociationStatus_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &iCertificateAssociationStatusCode, Members: &mCertificateAssociationStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eCertificateAssociationStatus_code})
-var sCertificateAssociationStatus_reasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasons", ID: &i_CertificateAssociationStatusReasonList, Members: &m_CertificateAssociationStatusReasonList, Type: smithy.ShapeTypeList, Ext: &eCertificateAssociationStatus_reasons})
-var sCertificateAssociationStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateAssociationStatusCode, Members: &mCertificateAssociationStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eCertificateAssociationStatusCode})
-var sCertificateAssociationStatusCode_ASSOCIATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationStatusCode_ASSOCIATE_IN_PROGRESS})
-var sCertificateAssociationStatusCode_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationStatusCode_ACTIVE})
-var sCertificateAssociationStatusCode_ASSOCIATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationStatusCode_ASSOCIATE_FAILED})
-var sCertificateAssociationStatusCode_DISASSOCIATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISASSOCIATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationStatusCode_DISASSOCIATE_IN_PROGRESS})
-var sCertificateAssociationStatusCode_DISASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationStatusCode_DISASSOCIATED})
-var sCertificateAssociationStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateAssociationStatusReason, Members: &mCertificateAssociationStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eCertificateAssociationStatusReason})
-var sCertificateAssociationStatusReason_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCertificateAssociationStatusReason_code})
-var sCertificateAssociationStatusReason_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCertificateAssociationStatusReason_message})
-var s_CertificateAssociationStatusReasonList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateAssociationStatusReasonList, Members: &m_CertificateAssociationStatusReasonList, Type: smithy.ShapeTypeList, Ext: &e_CertificateAssociationStatusReasonList})
-var s_CertificateAssociationStatusReasonList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCertificateAssociationStatusReason, Members: &mCertificateAssociationStatusReason, Type: smithy.ShapeTypeStructure, Ext: &e_CertificateAssociationStatusReasonList_member})
-var s_CertificateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateIdentifier, Type: smithy.ShapeTypeString, Ext: &e_CertificateIdentifier})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConfigurationArchive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationArchive, Members: &mConfigurationArchive, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationArchive})
-var sConfigurationArchive_configurationBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationBytes", ID: &i_ConfigurationArchiveBytes, Traits: &t1, Type: smithy.ShapeTypeBlob, Ext: &eConfigurationArchive_configurationBytes})
-var s_ConfigurationArchiveBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationArchiveBytes, Traits: &t2, Type: smithy.ShapeTypeBlob, Ext: &e_ConfigurationArchiveBytes})
-var sConfigurationFile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationFile, Members: &mConfigurationFile, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationFile})
-var sConfigurationFile_configurationBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationBytes", ID: &i_ConfigurationFileBytes, Traits: &t1, Type: smithy.ShapeTypeBlob, Ext: &eConfigurationFile_configurationBytes})
-var s_ConfigurationFileBytes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationFileBytes, Traits: &t2, Type: smithy.ShapeTypeBlob, Ext: &e_ConfigurationFileBytes})
-var sConfigurationMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationMetadata, Members: &mConfigurationMetadata, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationMetadata})
-var sConfigurationMetadata_configFileHash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configFileHash", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConfigurationMetadata_configFileHash})
-var sConfigurationMetadata_configArchiveHash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configArchiveHash", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConfigurationMetadata_configArchiveHash})
-var sConfigurationMetadata_configFileLastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configFileLastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eConfigurationMetadata_configFileLastUpdatedAt})
-var sConfigurationMetadata_configArchiveLastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configArchiveLastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eConfigurationMetadata_configArchiveLastUpdatedAt})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_CustomerKmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerKmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_CustomerKmsKeyArn})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sOperationNotPermittedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationNotPermittedException, Members: &mOperationNotPermittedException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eOperationNotPermittedException})
-var sOperationNotPermittedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eOperationNotPermittedException_message})
-var sPriorRequestNotCompletedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPriorRequestNotCompletedException, Members: &mPriorRequestNotCompletedException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &ePriorRequestNotCompletedException})
-var sPriorRequestNotCompletedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePriorRequestNotCompletedException_message})
-var s_ProxyAttributeDetailsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyAttributeDetailsList, Members: &m_ProxyAttributeDetailsList, Type: smithy.ShapeTypeList, Ext: &e_ProxyAttributeDetailsList})
-var s_ProxyAttributeDetailsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttributeDetails, Members: &mAttributeDetails, Type: smithy.ShapeTypeStructure, Ext: &e_ProxyAttributeDetailsList_member})
-var s_ProxyAttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyAttributeKey, Type: smithy.ShapeTypeString, Ext: &e_ProxyAttributeKey})
-var s_ProxyAttributeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyAttributeList, Members: &m_ProxyAttributeList, Type: smithy.ShapeTypeList, Ext: &e_ProxyAttributeList})
-var s_ProxyAttributeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttribute, Members: &mAttribute, Type: smithy.ShapeTypeStructure, Ext: &e_ProxyAttributeList_member})
-var s_ProxyAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyAttributeValue, Type: smithy.ShapeTypeString, Ext: &e_ProxyAttributeValue})
-var sProxyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyConfiguration, Members: &mProxyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyConfiguration})
-var sProxyConfiguration_configurationFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationFile", ID: &iConfigurationFile, Members: &mConfigurationFile, Type: smithy.ShapeTypeStructure, Ext: &eProxyConfiguration_configurationFile})
-var sProxyConfiguration_configurationArchive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationArchive", ID: &iConfigurationArchive, Members: &mConfigurationArchive, Type: smithy.ShapeTypeStructure, Ext: &eProxyConfiguration_configurationArchive})
-var sProxyConfigurationUpdateDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyConfigurationUpdateDetails, Members: &mProxyConfigurationUpdateDetails, Type: smithy.ShapeTypeStructure, Ext: &eProxyConfigurationUpdateDetails})
-var sProxyConfigurationUpdateDetails_newConfigurationMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "newConfigurationMetadata", ID: &iConfigurationMetadata, Members: &mConfigurationMetadata, Type: smithy.ShapeTypeStructure, Ext: &eProxyConfigurationUpdateDetails_newConfigurationMetadata})
-var s_ProxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ProxyIdentifier})
-var sProxyIpAddressingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyIpAddressingConfiguration, Members: &mProxyIpAddressingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyIpAddressingConfiguration})
-var sProxyIpAddressingConfiguration_ipv4Addressability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv4Addressability", ID: &iProxyIpv4Addressability, Members: &mProxyIpv4Addressability, Type: smithy.ShapeTypeEnum, Ext: &eProxyIpAddressingConfiguration_ipv4Addressability})
-var sProxyIpAddressingConfiguration_ipv6Addressability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv6Addressability", ID: &iProxyIpv6Addressability, Members: &mProxyIpv6Addressability, Type: smithy.ShapeTypeEnum, Ext: &eProxyIpAddressingConfiguration_ipv6Addressability})
-var sProxyIpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyIpConfiguration, Members: &mProxyIpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyIpConfiguration})
-var sProxyIpConfiguration_ipAddressingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipAddressingConfiguration", ID: &iProxyIpAddressingConfiguration, Members: &mProxyIpAddressingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyIpConfiguration_ipAddressingConfiguration})
-var sProxyIpv4Addressability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyIpv4Addressability, Members: &mProxyIpv4Addressability, Type: smithy.ShapeTypeEnum, Ext: &eProxyIpv4Addressability})
-var sProxyIpv4Addressability_OFF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OFF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyIpv4Addressability_OFF})
-var sProxyIpv4Addressability_INTERNET_FACING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNET_FACING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyIpv4Addressability_INTERNET_FACING})
-var sProxyIpv4Addressability_INTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyIpv4Addressability_INTERNAL})
-var sProxyIpv6Addressability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyIpv6Addressability, Members: &mProxyIpv6Addressability, Type: smithy.ShapeTypeEnum, Ext: &eProxyIpv6Addressability})
-var sProxyIpv6Addressability_OFF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OFF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyIpv6Addressability_OFF})
-var sProxyIpv6Addressability_INTERNET_FACING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNET_FACING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyIpv6Addressability_INTERNET_FACING})
-var sProxyIpv6Addressability_INTERNAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyIpv6Addressability_INTERNAL})
-var s_ProxyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyName, Type: smithy.ShapeTypeString, Ext: &e_ProxyName})
-var sProxyNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyNetworkConfiguration, Members: &mProxyNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyNetworkConfiguration})
-var sProxyNetworkConfiguration_ipConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipConfiguration", ID: &iProxyIpConfiguration, Members: &mProxyIpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyNetworkConfiguration_ipConfiguration})
-var sProxyNetworkConfiguration_vpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfiguration", ID: &iProxyVpcConfiguration, Members: &mProxyVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyNetworkConfiguration_vpcConfiguration})
-var sProxyNetworkUserConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyNetworkUserConfiguration, Members: &mProxyNetworkUserConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyNetworkUserConfiguration})
-var sProxyNetworkUserConfiguration_ipConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipConfiguration", ID: &iProxyIpConfiguration, Members: &mProxyIpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyNetworkUserConfiguration_ipConfiguration})
-var sProxyNetworkUserConfiguration_vpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfiguration", ID: &iProxyVpcUserConfiguration, Members: &mProxyVpcUserConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyNetworkUserConfiguration_vpcConfiguration})
-var sProxyStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyStatus, Members: &mProxyStatus, Type: smithy.ShapeTypeStructure, Ext: &eProxyStatus})
-var sProxyStatus_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &iProxyStatusCode, Members: &mProxyStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eProxyStatus_code})
-var sProxyStatus_reasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasons", ID: &i_ProxyStatusReasonList, Members: &m_ProxyStatusReasonList, Type: smithy.ShapeTypeList, Ext: &eProxyStatus_reasons})
-var sProxyStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyStatusCode, Members: &mProxyStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eProxyStatusCode})
-var sProxyStatusCode_ACTION_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTION_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyStatusCode_ACTION_REQUIRED})
-var sProxyStatusCode_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyStatusCode_ACTIVE})
-var sProxyStatusCode_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyStatusCode_CREATE_FAILED})
-var sProxyStatusCode_CREATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyStatusCode_CREATE_IN_PROGRESS})
-var sProxyStatusCode_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyStatusCode_DELETED})
-var sProxyStatusCode_DELETE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyStatusCode_DELETE_IN_PROGRESS})
-var sProxyStatusCode_UPDATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyStatusCode_UPDATE_IN_PROGRESS})
-var sProxyStatusCode_CANCEL_UPDATE_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCEL_UPDATE_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyStatusCode_CANCEL_UPDATE_IN_PROGRESS})
-var sProxyStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyStatusReason, Members: &mProxyStatusReason, Type: smithy.ShapeTypeStructure, Ext: &eProxyStatusReason})
-var sProxyStatusReason_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProxyStatusReason_code})
-var sProxyStatusReason_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProxyStatusReason_target})
-var sProxyStatusReason_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProxyStatusReason_message})
-var s_ProxyStatusReasonList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyStatusReasonList, Members: &m_ProxyStatusReasonList, Type: smithy.ShapeTypeList, Ext: &e_ProxyStatusReasonList})
-var s_ProxyStatusReasonList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProxyStatusReason, Members: &mProxyStatusReason, Type: smithy.ShapeTypeStructure, Ext: &e_ProxyStatusReasonList_member})
-var sProxySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxySummary, Members: &mProxySummary, Type: smithy.ShapeTypeStructure, Ext: &eProxySummary})
-var sProxySummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eProxySummary_arn})
-var sProxySummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProxyName, Type: smithy.ShapeTypeString, Ext: &eProxySummary_name})
-var sProxySummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iProxyType, Members: &mProxyType, Type: smithy.ShapeTypeEnum, Ext: &eProxySummary_type})
-var sProxySummary_dnsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dnsName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProxySummary_dnsName})
-var sProxySummary_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProxySummary_vpcId})
-var sProxySummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProxyStatus, Members: &mProxyStatus, Type: smithy.ShapeTypeStructure, Ext: &eProxySummary_status})
-var sProxySummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProxySummary_createdAt})
-var s_ProxySummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxySummaryList, Members: &m_ProxySummaryList, Type: smithy.ShapeTypeList, Ext: &e_ProxySummaryList})
-var s_ProxySummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProxySummary, Members: &mProxySummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProxySummaryList_member})
-var sProxyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyType, Members: &mProxyType, Type: smithy.ShapeTypeEnum, Ext: &eProxyType})
-var sProxyType_ENVOY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENVOY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyType_ENVOY})
-var sProxyUpdateDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyUpdateDetails, Members: &mProxyUpdateDetails, Type: smithy.ShapeTypeUnion, Ext: &eProxyUpdateDetails})
-var sProxyUpdateDetails_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iProxyConfigurationUpdateDetails, Members: &mProxyConfigurationUpdateDetails, Type: smithy.ShapeTypeStructure, Ext: &eProxyUpdateDetails_configuration})
-var s_ProxyUpdateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyUpdateIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ProxyUpdateIdentifier})
-var sProxyUpdatePropagationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyUpdatePropagationStatus, Members: &mProxyUpdatePropagationStatus, Type: smithy.ShapeTypeEnum, Ext: &eProxyUpdatePropagationStatus})
-var sProxyUpdatePropagationStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyUpdatePropagationStatus_IN_PROGRESS})
-var sProxyUpdatePropagationStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyUpdatePropagationStatus_COMPLETE})
-var sProxyUpdatePropagationStatus_SKIPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SKIPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyUpdatePropagationStatus_SKIPPED})
-var sProxyUpdatePropagationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyUpdatePropagationStatus_FAILED})
-var sProxyUpdatePropagationStatus_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyUpdatePropagationStatus_CANCELLED})
-var sProxyUpdateState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyUpdateState, Members: &mProxyUpdateState, Type: smithy.ShapeTypeStructure, Ext: &eProxyUpdateState})
-var sProxyUpdateState_validationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationStatus", ID: &iProxyUpdateValidationStatus, Members: &mProxyUpdateValidationStatus, Type: smithy.ShapeTypeEnum, Ext: &eProxyUpdateState_validationStatus})
-var sProxyUpdateState_propagationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "propagationStatus", ID: &iProxyUpdatePropagationStatus, Members: &mProxyUpdatePropagationStatus, Type: smithy.ShapeTypeEnum, Ext: &eProxyUpdateState_propagationStatus})
-var sProxyUpdateState_reasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasons", ID: &i_ProxyUpdateStateReasonList, Members: &m_ProxyUpdateStateReasonList, Type: smithy.ShapeTypeList, Ext: &eProxyUpdateState_reasons})
-var s_ProxyUpdateStateReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyUpdateStateReason, Type: smithy.ShapeTypeString, Ext: &e_ProxyUpdateStateReason})
-var s_ProxyUpdateStateReasonList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyUpdateStateReasonList, Members: &m_ProxyUpdateStateReasonList, Type: smithy.ShapeTypeList, Ext: &e_ProxyUpdateStateReasonList})
-var s_ProxyUpdateStateReasonList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ProxyUpdateStateReason, Type: smithy.ShapeTypeString, Ext: &e_ProxyUpdateStateReasonList_member})
-var sProxyUpdateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyUpdateSummary, Members: &mProxyUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &eProxyUpdateSummary})
-var sProxyUpdateSummary_updateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateId", ID: &i_ProxyUpdateIdentifier, Type: smithy.ShapeTypeString, Ext: &eProxyUpdateSummary_updateId})
-var sProxyUpdateSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iProxyUpdateType, Members: &mProxyUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eProxyUpdateSummary_type})
-var sProxyUpdateSummary_validationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validationStatus", ID: &iProxyUpdateValidationStatus, Members: &mProxyUpdateValidationStatus, Type: smithy.ShapeTypeEnum, Ext: &eProxyUpdateSummary_validationStatus})
-var sProxyUpdateSummary_propagationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "propagationStatus", ID: &iProxyUpdatePropagationStatus, Members: &mProxyUpdatePropagationStatus, Type: smithy.ShapeTypeEnum, Ext: &eProxyUpdateSummary_propagationStatus})
-var sProxyUpdateSummary_submittedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submittedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProxyUpdateSummary_submittedAt})
-var sProxyUpdateSummary_validatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProxyUpdateSummary_validatedAt})
-var sProxyUpdateSummary_completedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProxyUpdateSummary_completedAt})
-var s_ProxyUpdateSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyUpdateSummaryList, Members: &m_ProxyUpdateSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ProxyUpdateSummaryList})
-var s_ProxyUpdateSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProxyUpdateSummary, Members: &mProxyUpdateSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProxyUpdateSummaryList_member})
-var sProxyUpdateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyUpdateType, Members: &mProxyUpdateType, Type: smithy.ShapeTypeEnum, Ext: &eProxyUpdateType})
-var sProxyUpdateType_UPDATE_PROXY_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_PROXY_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyUpdateType_UPDATE_PROXY_CONFIGURATION})
-var sProxyUpdateValidationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyUpdateValidationStatus, Members: &mProxyUpdateValidationStatus, Type: smithy.ShapeTypeEnum, Ext: &eProxyUpdateValidationStatus})
-var sProxyUpdateValidationStatus_NOT_VALIDATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_VALIDATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyUpdateValidationStatus_NOT_VALIDATED})
-var sProxyUpdateValidationStatus_VALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyUpdateValidationStatus_VALID})
-var sProxyUpdateValidationStatus_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProxyUpdateValidationStatus_INVALID})
-var s_ProxyVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyVersion, Type: smithy.ShapeTypeString, Ext: &e_ProxyVersion})
-var sProxyVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyVersionSummary, Members: &mProxyVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eProxyVersionSummary})
-var sProxyVersionSummary_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iProxyType, Members: &mProxyType, Type: smithy.ShapeTypeEnum, Ext: &eProxyVersionSummary_type})
-var sProxyVersionSummary_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_ProxyVersion, Type: smithy.ShapeTypeString, Ext: &eProxyVersionSummary_version})
-var s_ProxyVersionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyVersionSummaryList, Members: &m_ProxyVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ProxyVersionSummaryList})
-var s_ProxyVersionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProxyVersionSummary, Members: &mProxyVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProxyVersionSummaryList_member})
-var sProxyVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyVpcConfiguration, Members: &mProxyVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyVpcConfiguration})
-var sProxyVpcConfiguration_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProxyVpcConfiguration_vpcId})
-var sProxyVpcConfiguration_availabilityZones = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilityZones", ID: &i_SubnetAndZoneList, Members: &m_SubnetAndZoneList, Type: smithy.ShapeTypeList, Ext: &eProxyVpcConfiguration_availabilityZones})
-var sProxyVpcConfiguration_securityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroups", ID: &i_SecurityGroupDetailsList, Members: &m_SecurityGroupDetailsList, Type: smithy.ShapeTypeList, Ext: &eProxyVpcConfiguration_securityGroups})
-var sProxyVpcUserConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProxyVpcUserConfiguration, Members: &mProxyVpcUserConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProxyVpcUserConfiguration})
-var sProxyVpcUserConfiguration_subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnets", ID: &i_SubnetDetailsList, Members: &m_SubnetDetailsList, Type: smithy.ShapeTypeList, Ext: &eProxyVpcUserConfiguration_subnets})
-var sProxyVpcUserConfiguration_securityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroups", ID: &i_SecurityGroupDetailsList, Members: &m_SecurityGroupDetailsList, Type: smithy.ShapeTypeList, Ext: &eProxyVpcUserConfiguration_securityGroups})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sSecurityGroupDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecurityGroupDetails, Members: &mSecurityGroupDetails, Type: smithy.ShapeTypeStructure, Ext: &eSecurityGroupDetails})
-var sSecurityGroupDetails_securityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupId", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &eSecurityGroupDetails_securityGroupId})
-var s_SecurityGroupDetailsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupDetailsList, Members: &m_SecurityGroupDetailsList, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupDetailsList})
-var s_SecurityGroupDetailsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSecurityGroupDetails, Members: &mSecurityGroupDetails, Type: smithy.ShapeTypeStructure, Ext: &e_SecurityGroupDetailsList_member})
-var s_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupId})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sSubnetAndZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetAndZone, Members: &mSubnetAndZone, Type: smithy.ShapeTypeStructure, Ext: &eSubnetAndZone})
-var sSubnetAndZone_subnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eSubnetAndZone_subnetId})
-var sSubnetAndZone_zoneId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zoneId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubnetAndZone_zoneId})
-var sSubnetAndZone_zoneName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "zoneName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubnetAndZone_zoneName})
-var s_SubnetAndZoneList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetAndZoneList, Members: &m_SubnetAndZoneList, Type: smithy.ShapeTypeList, Ext: &e_SubnetAndZoneList})
-var s_SubnetAndZoneList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubnetAndZone, Members: &mSubnetAndZone, Type: smithy.ShapeTypeStructure, Ext: &e_SubnetAndZoneList_member})
-var sSubnetDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubnetDetails, Members: &mSubnetDetails, Type: smithy.ShapeTypeStructure, Ext: &eSubnetDetails})
-var sSubnetDetails_subnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eSubnetDetails_subnetId})
-var s_SubnetDetailsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetDetailsList, Members: &m_SubnetDetailsList, Type: smithy.ShapeTypeList, Ext: &e_SubnetDetailsList})
-var s_SubnetDetailsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubnetDetails, Members: &mSubnetDetails, Type: smithy.ShapeTypeStructure, Ext: &e_SubnetDetailsList_member})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sUpdateProxyVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxyVpcConfiguration, Members: &mUpdateProxyVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyVpcConfiguration})
-var sUpdateProxyVpcConfiguration_subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnets", ID: &i_SubnetDetailsList, Members: &m_SubnetDetailsList, Type: smithy.ShapeTypeList, Ext: &eUpdateProxyVpcConfiguration_subnets})
-var sUpdateProxyVpcConfiguration_securityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroups", ID: &i_SecurityGroupDetailsList, Members: &m_SecurityGroupDetailsList, Type: smithy.ShapeTypeList, Ext: &eUpdateProxyVpcConfiguration_securityGroups})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ValidationExceptionMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_ValidationExceptionMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionMessage, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionMessage})
-var sAssociateCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateCertificateRequest, Members: &mAssociateCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateCertificateRequest})
-var sAssociateCertificateRequest_proxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyIdentifier", ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &eAssociateCertificateRequest_proxyIdentifier})
-var sAssociateCertificateRequest_certificateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateIdentifier", ID: &i_CertificateIdentifier, Type: smithy.ShapeTypeString, Ext: &eAssociateCertificateRequest_certificateIdentifier})
-var sAssociateCertificateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateCertificateResponse, Members: &mAssociateCertificateResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateCertificateResponse})
-var sAssociateCertificateResponse_certificateAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateAssociation", ID: &iCertificateAssociation, Members: &mCertificateAssociation, Type: smithy.ShapeTypeStructure, Ext: &eAssociateCertificateResponse_certificateAssociation})
-var sCreateProxyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProxyRequest, Members: &mCreateProxyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProxyRequest})
-var sCreateProxyRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProxyName, Type: smithy.ShapeTypeString, Ext: &eCreateProxyRequest_name})
-var sCreateProxyRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iProxyType, Members: &mProxyType, Type: smithy.ShapeTypeEnum, Ext: &eCreateProxyRequest_type})
-var sCreateProxyRequest_proxyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyVersion", ID: &i_ProxyVersion, Type: smithy.ShapeTypeString, Ext: &eCreateProxyRequest_proxyVersion})
-var sCreateProxyRequest_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateProxyRequest_roleArn})
-var sCreateProxyRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iProxyConfiguration, Members: &mProxyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateProxyRequest_configuration})
-var sCreateProxyRequest_networkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkConfiguration", ID: &iProxyNetworkUserConfiguration, Members: &mProxyNetworkUserConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateProxyRequest_networkConfiguration})
-var sCreateProxyRequest_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_ProxyAttributeList, Members: &m_ProxyAttributeList, Type: smithy.ShapeTypeList, Ext: &eCreateProxyRequest_attributes})
-var sCreateProxyRequest_customerKmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerKmsKeyArn", ID: &i_CustomerKmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateProxyRequest_customerKmsKeyArn})
-var sCreateProxyRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateProxyRequest_tags})
-var sCreateProxyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateProxyRequest_clientToken})
-var sCreateProxyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProxyResponse, Members: &mCreateProxyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProxyResponse})
-var sCreateProxyResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateProxyResponse_arn})
-var sCreateProxyResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProxyName, Type: smithy.ShapeTypeString, Ext: &eCreateProxyResponse_name})
-var sCreateProxyResponse_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iProxyType, Members: &mProxyType, Type: smithy.ShapeTypeEnum, Ext: &eCreateProxyResponse_type})
-var sCreateProxyResponse_proxyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyVersion", ID: &i_ProxyVersion, Type: smithy.ShapeTypeString, Ext: &eCreateProxyResponse_proxyVersion})
-var sCreateProxyResponse_dnsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dnsName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateProxyResponse_dnsName})
-var sCreateProxyResponse_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateProxyResponse_roleArn})
-var sCreateProxyResponse_networkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkConfiguration", ID: &iProxyNetworkConfiguration, Members: &mProxyNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateProxyResponse_networkConfiguration})
-var sCreateProxyResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProxyStatus, Members: &mProxyStatus, Type: smithy.ShapeTypeStructure, Ext: &eCreateProxyResponse_status})
-var sCreateProxyResponse_configurationMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationMetadata", ID: &iConfigurationMetadata, Members: &mConfigurationMetadata, Type: smithy.ShapeTypeStructure, Ext: &eCreateProxyResponse_configurationMetadata})
-var sCreateProxyResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateProxyResponse_createdAt})
-var sCreateProxyResponse_customerKmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerKmsKeyArn", ID: &i_CustomerKmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eCreateProxyResponse_customerKmsKeyArn})
-var sDeleteProxyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProxyRequest, Members: &mDeleteProxyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProxyRequest})
-var sDeleteProxyRequest_proxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyIdentifier", ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteProxyRequest_proxyIdentifier})
-var sDeleteProxyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProxyResponse, Members: &mDeleteProxyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProxyResponse})
-var sDeleteProxyResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteProxyResponse_arn})
-var sDeleteProxyResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProxyName, Type: smithy.ShapeTypeString, Ext: &eDeleteProxyResponse_name})
-var sDeleteProxyResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProxyStatus, Members: &mProxyStatus, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProxyResponse_status})
-var sDisassociateCertificateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateCertificateRequest, Members: &mDisassociateCertificateRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateCertificateRequest})
-var sDisassociateCertificateRequest_proxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyIdentifier", ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisassociateCertificateRequest_proxyIdentifier})
-var sDisassociateCertificateRequest_certificateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateIdentifier", ID: &i_CertificateIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisassociateCertificateRequest_certificateIdentifier})
-var sDisassociateCertificateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateCertificateResponse, Members: &mDisassociateCertificateResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateCertificateResponse})
-var sDisassociateCertificateResponse_certificateAssociation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateAssociation", ID: &iCertificateAssociation, Members: &mCertificateAssociation, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateCertificateResponse_certificateAssociation})
-var sGetProxyAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxyAttributesRequest, Members: &mGetProxyAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyAttributesRequest})
-var sGetProxyAttributesRequest_proxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyIdentifier", ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetProxyAttributesRequest_proxyIdentifier})
-var sGetProxyAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxyAttributesResponse, Members: &mGetProxyAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyAttributesResponse})
-var sGetProxyAttributesResponse_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_ProxyAttributeDetailsList, Members: &m_ProxyAttributeDetailsList, Type: smithy.ShapeTypeList, Ext: &eGetProxyAttributesResponse_attributes})
-var sGetProxyConfigurationContentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxyConfigurationContentsRequest, Members: &mGetProxyConfigurationContentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyConfigurationContentsRequest})
-var sGetProxyConfigurationContentsRequest_proxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyIdentifier", ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetProxyConfigurationContentsRequest_proxyIdentifier})
-var sGetProxyConfigurationContentsRequest_includeConfigFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeConfigFile", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetProxyConfigurationContentsRequest_includeConfigFile})
-var sGetProxyConfigurationContentsRequest_includeConfigArchive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeConfigArchive", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetProxyConfigurationContentsRequest_includeConfigArchive})
-var sGetProxyConfigurationContentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxyConfigurationContentsResponse, Members: &mGetProxyConfigurationContentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyConfigurationContentsResponse})
-var sGetProxyConfigurationContentsResponse_configurationFileContents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationFileContents", ID: &i_ConfigurationFileBytes, Traits: &t1, Type: smithy.ShapeTypeBlob, Ext: &eGetProxyConfigurationContentsResponse_configurationFileContents})
-var sGetProxyConfigurationContentsResponse_configurationArchiveContents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationArchiveContents", ID: &i_ConfigurationArchiveBytes, Traits: &t1, Type: smithy.ShapeTypeBlob, Ext: &eGetProxyConfigurationContentsResponse_configurationArchiveContents})
-var sGetProxyConfigurationContentsResponse_configurationMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationMetadata", ID: &iConfigurationMetadata, Members: &mConfigurationMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyConfigurationContentsResponse_configurationMetadata})
-var sGetProxyConfigurationContentsResponse_customerKmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerKmsKeyArn", ID: &i_CustomerKmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eGetProxyConfigurationContentsResponse_customerKmsKeyArn})
-var sGetProxyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxyRequest, Members: &mGetProxyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyRequest})
-var sGetProxyRequest_proxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyIdentifier", ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetProxyRequest_proxyIdentifier})
-var sGetProxyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxyResponse, Members: &mGetProxyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyResponse})
-var sGetProxyResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eGetProxyResponse_arn})
-var sGetProxyResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProxyName, Type: smithy.ShapeTypeString, Ext: &eGetProxyResponse_name})
-var sGetProxyResponse_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iProxyType, Members: &mProxyType, Type: smithy.ShapeTypeEnum, Ext: &eGetProxyResponse_type})
-var sGetProxyResponse_proxyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyVersion", ID: &i_ProxyVersion, Type: smithy.ShapeTypeString, Ext: &eGetProxyResponse_proxyVersion})
-var sGetProxyResponse_dnsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dnsName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetProxyResponse_dnsName})
-var sGetProxyResponse_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eGetProxyResponse_roleArn})
-var sGetProxyResponse_networkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkConfiguration", ID: &iProxyNetworkConfiguration, Members: &mProxyNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyResponse_networkConfiguration})
-var sGetProxyResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProxyStatus, Members: &mProxyStatus, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyResponse_status})
-var sGetProxyResponse_configurationMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationMetadata", ID: &iConfigurationMetadata, Members: &mConfigurationMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyResponse_configurationMetadata})
-var sGetProxyResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProxyResponse_createdAt})
-var sGetProxyResponse_customerKmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerKmsKeyArn", ID: &i_CustomerKmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eGetProxyResponse_customerKmsKeyArn})
-var sGetProxyUpdateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxyUpdateRequest, Members: &mGetProxyUpdateRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyUpdateRequest})
-var sGetProxyUpdateRequest_proxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyIdentifier", ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetProxyUpdateRequest_proxyIdentifier})
-var sGetProxyUpdateRequest_updateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateIdentifier", ID: &i_ProxyUpdateIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetProxyUpdateRequest_updateIdentifier})
-var sGetProxyUpdateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProxyUpdateResponse, Members: &mGetProxyUpdateResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyUpdateResponse})
-var sGetProxyUpdateResponse_proxyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eGetProxyUpdateResponse_proxyArn})
-var sGetProxyUpdateResponse_updateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateId", ID: &i_ProxyUpdateIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetProxyUpdateResponse_updateId})
-var sGetProxyUpdateResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iProxyUpdateState, Members: &mProxyUpdateState, Type: smithy.ShapeTypeStructure, Ext: &eGetProxyUpdateResponse_state})
-var sGetProxyUpdateResponse_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &iProxyUpdateDetails, Members: &mProxyUpdateDetails, Type: smithy.ShapeTypeUnion, Ext: &eGetProxyUpdateResponse_details})
-var sGetProxyUpdateResponse_submittedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submittedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProxyUpdateResponse_submittedAt})
-var sGetProxyUpdateResponse_validatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "validatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProxyUpdateResponse_validatedAt})
-var sGetProxyUpdateResponse_completedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProxyUpdateResponse_completedAt})
-var sListCertificateAssociationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificateAssociationsRequest, Members: &mListCertificateAssociationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCertificateAssociationsRequest})
-var sListCertificateAssociationsRequest_proxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyIdentifier", ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &eListCertificateAssociationsRequest_proxyIdentifier})
-var sListCertificateAssociationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListCertificateAssociationsRequest_maxResults})
-var sListCertificateAssociationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCertificateAssociationsRequest_nextToken})
-var sListCertificateAssociationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCertificateAssociationsResponse, Members: &mListCertificateAssociationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCertificateAssociationsResponse})
-var sListCertificateAssociationsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_CertificateAssociationList, Members: &m_CertificateAssociationList, Type: smithy.ShapeTypeList, Ext: &eListCertificateAssociationsResponse_items})
-var sListCertificateAssociationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCertificateAssociationsResponse_nextToken})
-var sListProxiesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProxiesRequest, Members: &mListProxiesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProxiesRequest})
-var sListProxiesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListProxiesRequest_maxResults})
-var sListProxiesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProxiesRequest_nextToken})
-var sListProxiesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProxiesResponse, Members: &mListProxiesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProxiesResponse})
-var sListProxiesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ProxySummaryList, Members: &m_ProxySummaryList, Type: smithy.ShapeTypeList, Ext: &eListProxiesResponse_items})
-var sListProxiesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProxiesResponse_nextToken})
-var sListProxyUpdatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProxyUpdatesRequest, Members: &mListProxyUpdatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProxyUpdatesRequest})
-var sListProxyUpdatesRequest_proxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyIdentifier", ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &eListProxyUpdatesRequest_proxyIdentifier})
-var sListProxyUpdatesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListProxyUpdatesRequest_maxResults})
-var sListProxyUpdatesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProxyUpdatesRequest_nextToken})
-var sListProxyUpdatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProxyUpdatesResponse, Members: &mListProxyUpdatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProxyUpdatesResponse})
-var sListProxyUpdatesResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ProxyUpdateSummaryList, Members: &m_ProxyUpdateSummaryList, Type: smithy.ShapeTypeList, Ext: &eListProxyUpdatesResponse_items})
-var sListProxyUpdatesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProxyUpdatesResponse_nextToken})
-var sListProxyVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProxyVersionsRequest, Members: &mListProxyVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProxyVersionsRequest})
-var sListProxyVersionsRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iProxyType, Members: &mProxyType, Type: smithy.ShapeTypeEnum, Ext: &eListProxyVersionsRequest_type})
-var sListProxyVersionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eListProxyVersionsRequest_maxResults})
-var sListProxyVersionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProxyVersionsRequest_nextToken})
-var sListProxyVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProxyVersionsResponse, Members: &mListProxyVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProxyVersionsResponse})
-var sListProxyVersionsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ProxyVersionSummaryList, Members: &m_ProxyVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListProxyVersionsResponse_items})
-var sListProxyVersionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListProxyVersionsResponse_nextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_tags})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateProxyAttributesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxyAttributesRequest, Members: &mUpdateProxyAttributesRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyAttributesRequest})
-var sUpdateProxyAttributesRequest_proxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyIdentifier", ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateProxyAttributesRequest_proxyIdentifier})
-var sUpdateProxyAttributesRequest_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_ProxyAttributeList, Members: &m_ProxyAttributeList, Type: smithy.ShapeTypeList, Ext: &eUpdateProxyAttributesRequest_attributes})
-var sUpdateProxyAttributesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxyAttributesResponse, Members: &mUpdateProxyAttributesResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyAttributesResponse})
-var sUpdateProxyAttributesResponse_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_ProxyAttributeDetailsList, Members: &m_ProxyAttributeDetailsList, Type: smithy.ShapeTypeList, Ext: &eUpdateProxyAttributesResponse_attributes})
-var sUpdateProxyConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxyConfigurationRequest, Members: &mUpdateProxyConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyConfigurationRequest})
-var sUpdateProxyConfigurationRequest_proxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyIdentifier", ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateProxyConfigurationRequest_proxyIdentifier})
-var sUpdateProxyConfigurationRequest_configurationFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationFile", ID: &iConfigurationFile, Members: &mConfigurationFile, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyConfigurationRequest_configurationFile})
-var sUpdateProxyConfigurationRequest_configurationArchive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationArchive", ID: &iConfigurationArchive, Members: &mConfigurationArchive, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyConfigurationRequest_configurationArchive})
-var sUpdateProxyConfigurationRequest_resetConfigurationArchive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resetConfigurationArchive", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateProxyConfigurationRequest_resetConfigurationArchive})
-var sUpdateProxyConfigurationRequest_customerKmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerKmsKeyArn", ID: &i_CustomerKmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eUpdateProxyConfigurationRequest_customerKmsKeyArn})
-var sUpdateProxyConfigurationRequest_resetCustomerKmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resetCustomerKmsKeyArn", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateProxyConfigurationRequest_resetCustomerKmsKeyArn})
-var sUpdateProxyConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxyConfigurationResponse, Members: &mUpdateProxyConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyConfigurationResponse})
-var sUpdateProxyConfigurationResponse_configurationMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationMetadata", ID: &iConfigurationMetadata, Members: &mConfigurationMetadata, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyConfigurationResponse_configurationMetadata})
-var sUpdateProxyConfigurationResponse_updateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateId", ID: &i_ProxyUpdateIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateProxyConfigurationResponse_updateId})
-var sUpdateProxyConfigurationResponse_customerKmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerKmsKeyArn", ID: &i_CustomerKmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eUpdateProxyConfigurationResponse_customerKmsKeyArn})
-var sUpdateProxyNetworkConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxyNetworkConfigurationRequest, Members: &mUpdateProxyNetworkConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyNetworkConfigurationRequest})
-var sUpdateProxyNetworkConfigurationRequest_proxyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyIdentifier", ID: &i_ProxyIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateProxyNetworkConfigurationRequest_proxyIdentifier})
-var sUpdateProxyNetworkConfigurationRequest_vpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcConfiguration", ID: &iUpdateProxyVpcConfiguration, Members: &mUpdateProxyVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyNetworkConfigurationRequest_vpcConfiguration})
-var sUpdateProxyNetworkConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProxyNetworkConfigurationResponse, Members: &mUpdateProxyNetworkConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyNetworkConfigurationResponse})
-var sUpdateProxyNetworkConfigurationResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateProxyNetworkConfigurationResponse_arn})
-var sUpdateProxyNetworkConfigurationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProxyName, Type: smithy.ShapeTypeString, Ext: &eUpdateProxyNetworkConfigurationResponse_name})
-var sUpdateProxyNetworkConfigurationResponse_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iProxyType, Members: &mProxyType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProxyNetworkConfigurationResponse_type})
-var sUpdateProxyNetworkConfigurationResponse_proxyVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "proxyVersion", ID: &i_ProxyVersion, Type: smithy.ShapeTypeString, Ext: &eUpdateProxyNetworkConfigurationResponse_proxyVersion})
-var sUpdateProxyNetworkConfigurationResponse_dnsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dnsName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateProxyNetworkConfigurationResponse_dnsName})
-var sUpdateProxyNetworkConfigurationResponse_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateProxyNetworkConfigurationResponse_roleArn})
-var sUpdateProxyNetworkConfigurationResponse_networkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkConfiguration", ID: &iProxyNetworkConfiguration, Members: &mProxyNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyNetworkConfigurationResponse_networkConfiguration})
-var sUpdateProxyNetworkConfigurationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iProxyStatus, Members: &mProxyStatus, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyNetworkConfigurationResponse_status})
-var sUpdateProxyNetworkConfigurationResponse_configurationMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configurationMetadata", ID: &iConfigurationMetadata, Members: &mConfigurationMetadata, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProxyNetworkConfigurationResponse_configurationMetadata})
-var sUpdateProxyNetworkConfigurationResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateProxyNetworkConfigurationResponse_createdAt})
-var sUpdateProxyNetworkConfigurationResponse_customerKmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerKmsKeyArn", ID: &i_CustomerKmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eUpdateProxyNetworkConfigurationResponse_customerKmsKeyArn})
-
-var AssociateCertificate = &sAssociateCertificate
-
-var CreateProxy = &sCreateProxy
-
-var DeleteProxy = &sDeleteProxy
-
-var DisassociateCertificate = &sDisassociateCertificate
-
-var GetProxy = &sGetProxy
-
-var GetProxyAttributes = &sGetProxyAttributes
-
-var GetProxyConfigurationContents = &sGetProxyConfigurationContents
-
-var GetProxyUpdate = &sGetProxyUpdate
-
-var ListCertificateAssociations = &sListCertificateAssociations
-
-var ListProxies = &sListProxies
-
-var ListProxyUpdates = &sListProxyUpdates
-
-var ListProxyVersions = &sListProxyVersions
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateProxyAttributes = &sUpdateProxyAttributes
-
-var UpdateProxyConfiguration = &sUpdateProxyConfiguration
-
-var UpdateProxyNetworkConfiguration = &sUpdateProxyNetworkConfiguration
-
-var _ELBProxy = &s_ELBProxy
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var Attribute = &sAttribute
-var Attribute_key = &sAttribute_key
-var Attribute_value = &sAttribute_value
-
-var AttributeDetails = &sAttributeDetails
-var AttributeDetails_key = &sAttributeDetails_key
-var AttributeDetails_value = &sAttributeDetails_value
-var AttributeDetails_defaultValue = &sAttributeDetails_defaultValue
-
-var _CertificateArn = &s_CertificateArn
-
-var CertificateAssociation = &sCertificateAssociation
-var CertificateAssociation_certificateArn = &sCertificateAssociation_certificateArn
-var CertificateAssociation_status = &sCertificateAssociation_status
-var CertificateAssociation_createdAt = &sCertificateAssociation_createdAt
-
-var _CertificateAssociationList = &s_CertificateAssociationList
-var _CertificateAssociationList_member = &s_CertificateAssociationList_member
-
-var CertificateAssociationStatus = &sCertificateAssociationStatus
-var CertificateAssociationStatus_code = &sCertificateAssociationStatus_code
-var CertificateAssociationStatus_reasons = &sCertificateAssociationStatus_reasons
-
-var CertificateAssociationStatusCode = &sCertificateAssociationStatusCode
-var CertificateAssociationStatusCode_ASSOCIATE_IN_PROGRESS = &sCertificateAssociationStatusCode_ASSOCIATE_IN_PROGRESS
-var CertificateAssociationStatusCode_ACTIVE = &sCertificateAssociationStatusCode_ACTIVE
-var CertificateAssociationStatusCode_ASSOCIATE_FAILED = &sCertificateAssociationStatusCode_ASSOCIATE_FAILED
-var CertificateAssociationStatusCode_DISASSOCIATE_IN_PROGRESS = &sCertificateAssociationStatusCode_DISASSOCIATE_IN_PROGRESS
-var CertificateAssociationStatusCode_DISASSOCIATED = &sCertificateAssociationStatusCode_DISASSOCIATED
-
-var CertificateAssociationStatusReason = &sCertificateAssociationStatusReason
-var CertificateAssociationStatusReason_code = &sCertificateAssociationStatusReason_code
-var CertificateAssociationStatusReason_message = &sCertificateAssociationStatusReason_message
-
-var _CertificateAssociationStatusReasonList = &s_CertificateAssociationStatusReasonList
-var _CertificateAssociationStatusReasonList_member = &s_CertificateAssociationStatusReasonList_member
-
-var _CertificateIdentifier = &s_CertificateIdentifier
-
-var _ClientToken = &s_ClientToken
-
-var ConfigurationArchive = &sConfigurationArchive
-var ConfigurationArchive_configurationBytes = &sConfigurationArchive_configurationBytes
-
-var _ConfigurationArchiveBytes = &s_ConfigurationArchiveBytes
-
-var ConfigurationFile = &sConfigurationFile
-var ConfigurationFile_configurationBytes = &sConfigurationFile_configurationBytes
-
-var _ConfigurationFileBytes = &s_ConfigurationFileBytes
-
-var ConfigurationMetadata = &sConfigurationMetadata
-var ConfigurationMetadata_configFileHash = &sConfigurationMetadata_configFileHash
-var ConfigurationMetadata_configArchiveHash = &sConfigurationMetadata_configArchiveHash
-var ConfigurationMetadata_configFileLastUpdatedAt = &sConfigurationMetadata_configFileLastUpdatedAt
-var ConfigurationMetadata_configArchiveLastUpdatedAt = &sConfigurationMetadata_configArchiveLastUpdatedAt
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var _CustomerKmsKeyArn = &s_CustomerKmsKeyArn
-
-var _IamRoleArn = &s_IamRoleArn
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _NextToken = &s_NextToken
-
-var OperationNotPermittedException = &sOperationNotPermittedException
-var OperationNotPermittedException_message = &sOperationNotPermittedException_message
-
-var PriorRequestNotCompletedException = &sPriorRequestNotCompletedException
-var PriorRequestNotCompletedException_message = &sPriorRequestNotCompletedException_message
-
-var _ProxyAttributeDetailsList = &s_ProxyAttributeDetailsList
-var _ProxyAttributeDetailsList_member = &s_ProxyAttributeDetailsList_member
-
-var _ProxyAttributeKey = &s_ProxyAttributeKey
-
-var _ProxyAttributeList = &s_ProxyAttributeList
-var _ProxyAttributeList_member = &s_ProxyAttributeList_member
-
-var _ProxyAttributeValue = &s_ProxyAttributeValue
-
-var ProxyConfiguration = &sProxyConfiguration
-var ProxyConfiguration_configurationFile = &sProxyConfiguration_configurationFile
-var ProxyConfiguration_configurationArchive = &sProxyConfiguration_configurationArchive
-
-var ProxyConfigurationUpdateDetails = &sProxyConfigurationUpdateDetails
-var ProxyConfigurationUpdateDetails_newConfigurationMetadata = &sProxyConfigurationUpdateDetails_newConfigurationMetadata
-
-var _ProxyIdentifier = &s_ProxyIdentifier
-
-var ProxyIpAddressingConfiguration = &sProxyIpAddressingConfiguration
-var ProxyIpAddressingConfiguration_ipv4Addressability = &sProxyIpAddressingConfiguration_ipv4Addressability
-var ProxyIpAddressingConfiguration_ipv6Addressability = &sProxyIpAddressingConfiguration_ipv6Addressability
-
-var ProxyIpConfiguration = &sProxyIpConfiguration
-var ProxyIpConfiguration_ipAddressingConfiguration = &sProxyIpConfiguration_ipAddressingConfiguration
-
-var ProxyIpv4Addressability = &sProxyIpv4Addressability
-var ProxyIpv4Addressability_OFF = &sProxyIpv4Addressability_OFF
-var ProxyIpv4Addressability_INTERNET_FACING = &sProxyIpv4Addressability_INTERNET_FACING
-var ProxyIpv4Addressability_INTERNAL = &sProxyIpv4Addressability_INTERNAL
-
-var ProxyIpv6Addressability = &sProxyIpv6Addressability
-var ProxyIpv6Addressability_OFF = &sProxyIpv6Addressability_OFF
-var ProxyIpv6Addressability_INTERNET_FACING = &sProxyIpv6Addressability_INTERNET_FACING
-var ProxyIpv6Addressability_INTERNAL = &sProxyIpv6Addressability_INTERNAL
-
-var _ProxyName = &s_ProxyName
-
-var ProxyNetworkConfiguration = &sProxyNetworkConfiguration
-var ProxyNetworkConfiguration_ipConfiguration = &sProxyNetworkConfiguration_ipConfiguration
-var ProxyNetworkConfiguration_vpcConfiguration = &sProxyNetworkConfiguration_vpcConfiguration
-
-var ProxyNetworkUserConfiguration = &sProxyNetworkUserConfiguration
-var ProxyNetworkUserConfiguration_ipConfiguration = &sProxyNetworkUserConfiguration_ipConfiguration
-var ProxyNetworkUserConfiguration_vpcConfiguration = &sProxyNetworkUserConfiguration_vpcConfiguration
-
-var ProxyStatus = &sProxyStatus
-var ProxyStatus_code = &sProxyStatus_code
-var ProxyStatus_reasons = &sProxyStatus_reasons
-
-var ProxyStatusCode = &sProxyStatusCode
-var ProxyStatusCode_ACTION_REQUIRED = &sProxyStatusCode_ACTION_REQUIRED
-var ProxyStatusCode_ACTIVE = &sProxyStatusCode_ACTIVE
-var ProxyStatusCode_CREATE_FAILED = &sProxyStatusCode_CREATE_FAILED
-var ProxyStatusCode_CREATE_IN_PROGRESS = &sProxyStatusCode_CREATE_IN_PROGRESS
-var ProxyStatusCode_DELETED = &sProxyStatusCode_DELETED
-var ProxyStatusCode_DELETE_IN_PROGRESS = &sProxyStatusCode_DELETE_IN_PROGRESS
-var ProxyStatusCode_UPDATE_IN_PROGRESS = &sProxyStatusCode_UPDATE_IN_PROGRESS
-var ProxyStatusCode_CANCEL_UPDATE_IN_PROGRESS = &sProxyStatusCode_CANCEL_UPDATE_IN_PROGRESS
-
-var ProxyStatusReason = &sProxyStatusReason
-var ProxyStatusReason_code = &sProxyStatusReason_code
-var ProxyStatusReason_target = &sProxyStatusReason_target
-var ProxyStatusReason_message = &sProxyStatusReason_message
-
-var _ProxyStatusReasonList = &s_ProxyStatusReasonList
-var _ProxyStatusReasonList_member = &s_ProxyStatusReasonList_member
-
-var ProxySummary = &sProxySummary
-var ProxySummary_arn = &sProxySummary_arn
-var ProxySummary_name = &sProxySummary_name
-var ProxySummary_type = &sProxySummary_type
-var ProxySummary_dnsName = &sProxySummary_dnsName
-var ProxySummary_vpcId = &sProxySummary_vpcId
-var ProxySummary_status = &sProxySummary_status
-var ProxySummary_createdAt = &sProxySummary_createdAt
-
-var _ProxySummaryList = &s_ProxySummaryList
-var _ProxySummaryList_member = &s_ProxySummaryList_member
-
-var ProxyType = &sProxyType
-var ProxyType_ENVOY = &sProxyType_ENVOY
-
-var ProxyUpdateDetails = &sProxyUpdateDetails
-var ProxyUpdateDetails_configuration = &sProxyUpdateDetails_configuration
-
-var _ProxyUpdateIdentifier = &s_ProxyUpdateIdentifier
-
-var ProxyUpdatePropagationStatus = &sProxyUpdatePropagationStatus
-var ProxyUpdatePropagationStatus_IN_PROGRESS = &sProxyUpdatePropagationStatus_IN_PROGRESS
-var ProxyUpdatePropagationStatus_COMPLETE = &sProxyUpdatePropagationStatus_COMPLETE
-var ProxyUpdatePropagationStatus_SKIPPED = &sProxyUpdatePropagationStatus_SKIPPED
-var ProxyUpdatePropagationStatus_FAILED = &sProxyUpdatePropagationStatus_FAILED
-var ProxyUpdatePropagationStatus_CANCELLED = &sProxyUpdatePropagationStatus_CANCELLED
-
-var ProxyUpdateState = &sProxyUpdateState
-var ProxyUpdateState_validationStatus = &sProxyUpdateState_validationStatus
-var ProxyUpdateState_propagationStatus = &sProxyUpdateState_propagationStatus
-var ProxyUpdateState_reasons = &sProxyUpdateState_reasons
-
-var _ProxyUpdateStateReason = &s_ProxyUpdateStateReason
-
-var _ProxyUpdateStateReasonList = &s_ProxyUpdateStateReasonList
-var _ProxyUpdateStateReasonList_member = &s_ProxyUpdateStateReasonList_member
-
-var ProxyUpdateSummary = &sProxyUpdateSummary
-var ProxyUpdateSummary_updateId = &sProxyUpdateSummary_updateId
-var ProxyUpdateSummary_type = &sProxyUpdateSummary_type
-var ProxyUpdateSummary_validationStatus = &sProxyUpdateSummary_validationStatus
-var ProxyUpdateSummary_propagationStatus = &sProxyUpdateSummary_propagationStatus
-var ProxyUpdateSummary_submittedAt = &sProxyUpdateSummary_submittedAt
-var ProxyUpdateSummary_validatedAt = &sProxyUpdateSummary_validatedAt
-var ProxyUpdateSummary_completedAt = &sProxyUpdateSummary_completedAt
-
-var _ProxyUpdateSummaryList = &s_ProxyUpdateSummaryList
-var _ProxyUpdateSummaryList_member = &s_ProxyUpdateSummaryList_member
-
-var ProxyUpdateType = &sProxyUpdateType
-var ProxyUpdateType_UPDATE_PROXY_CONFIGURATION = &sProxyUpdateType_UPDATE_PROXY_CONFIGURATION
-
-var ProxyUpdateValidationStatus = &sProxyUpdateValidationStatus
-var ProxyUpdateValidationStatus_NOT_VALIDATED = &sProxyUpdateValidationStatus_NOT_VALIDATED
-var ProxyUpdateValidationStatus_VALID = &sProxyUpdateValidationStatus_VALID
-var ProxyUpdateValidationStatus_INVALID = &sProxyUpdateValidationStatus_INVALID
-
-var _ProxyVersion = &s_ProxyVersion
-
-var ProxyVersionSummary = &sProxyVersionSummary
-var ProxyVersionSummary_type = &sProxyVersionSummary_type
-var ProxyVersionSummary_version = &sProxyVersionSummary_version
-
-var _ProxyVersionSummaryList = &s_ProxyVersionSummaryList
-var _ProxyVersionSummaryList_member = &s_ProxyVersionSummaryList_member
-
-var ProxyVpcConfiguration = &sProxyVpcConfiguration
-var ProxyVpcConfiguration_vpcId = &sProxyVpcConfiguration_vpcId
-var ProxyVpcConfiguration_availabilityZones = &sProxyVpcConfiguration_availabilityZones
-var ProxyVpcConfiguration_securityGroups = &sProxyVpcConfiguration_securityGroups
-
-var ProxyVpcUserConfiguration = &sProxyVpcUserConfiguration
-var ProxyVpcUserConfiguration_subnets = &sProxyVpcUserConfiguration_subnets
-var ProxyVpcUserConfiguration_securityGroups = &sProxyVpcUserConfiguration_securityGroups
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var SecurityGroupDetails = &sSecurityGroupDetails
-var SecurityGroupDetails_securityGroupId = &sSecurityGroupDetails_securityGroupId
-
-var _SecurityGroupDetailsList = &s_SecurityGroupDetailsList
-var _SecurityGroupDetailsList_member = &s_SecurityGroupDetailsList_member
-
-var _SecurityGroupId = &s_SecurityGroupId
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-
-var SubnetAndZone = &sSubnetAndZone
-var SubnetAndZone_subnetId = &sSubnetAndZone_subnetId
-var SubnetAndZone_zoneId = &sSubnetAndZone_zoneId
-var SubnetAndZone_zoneName = &sSubnetAndZone_zoneName
-
-var _SubnetAndZoneList = &s_SubnetAndZoneList
-var _SubnetAndZoneList_member = &s_SubnetAndZoneList_member
-
-var SubnetDetails = &sSubnetDetails
-var SubnetDetails_subnetId = &sSubnetDetails_subnetId
-
-var _SubnetDetailsList = &s_SubnetDetailsList
-var _SubnetDetailsList_member = &s_SubnetDetailsList_member
-
-var _SubnetId = &s_SubnetId
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var UpdateProxyVpcConfiguration = &sUpdateProxyVpcConfiguration
-var UpdateProxyVpcConfiguration_subnets = &sUpdateProxyVpcConfiguration_subnets
-var UpdateProxyVpcConfiguration_securityGroups = &sUpdateProxyVpcConfiguration_securityGroups
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _ValidationExceptionMessage = &s_ValidationExceptionMessage
-
-var AssociateCertificateRequest = &sAssociateCertificateRequest
-var AssociateCertificateRequest_proxyIdentifier = &sAssociateCertificateRequest_proxyIdentifier
-var AssociateCertificateRequest_certificateIdentifier = &sAssociateCertificateRequest_certificateIdentifier
-
-var AssociateCertificateResponse = &sAssociateCertificateResponse
-var AssociateCertificateResponse_certificateAssociation = &sAssociateCertificateResponse_certificateAssociation
-
-var CreateProxyRequest = &sCreateProxyRequest
-var CreateProxyRequest_name = &sCreateProxyRequest_name
-var CreateProxyRequest_type = &sCreateProxyRequest_type
-var CreateProxyRequest_proxyVersion = &sCreateProxyRequest_proxyVersion
-var CreateProxyRequest_roleArn = &sCreateProxyRequest_roleArn
-var CreateProxyRequest_configuration = &sCreateProxyRequest_configuration
-var CreateProxyRequest_networkConfiguration = &sCreateProxyRequest_networkConfiguration
-var CreateProxyRequest_attributes = &sCreateProxyRequest_attributes
-var CreateProxyRequest_customerKmsKeyArn = &sCreateProxyRequest_customerKmsKeyArn
-var CreateProxyRequest_tags = &sCreateProxyRequest_tags
-var CreateProxyRequest_clientToken = &sCreateProxyRequest_clientToken
-
-var CreateProxyResponse = &sCreateProxyResponse
-var CreateProxyResponse_arn = &sCreateProxyResponse_arn
-var CreateProxyResponse_name = &sCreateProxyResponse_name
-var CreateProxyResponse_type = &sCreateProxyResponse_type
-var CreateProxyResponse_proxyVersion = &sCreateProxyResponse_proxyVersion
-var CreateProxyResponse_dnsName = &sCreateProxyResponse_dnsName
-var CreateProxyResponse_roleArn = &sCreateProxyResponse_roleArn
-var CreateProxyResponse_networkConfiguration = &sCreateProxyResponse_networkConfiguration
-var CreateProxyResponse_status = &sCreateProxyResponse_status
-var CreateProxyResponse_configurationMetadata = &sCreateProxyResponse_configurationMetadata
-var CreateProxyResponse_createdAt = &sCreateProxyResponse_createdAt
-var CreateProxyResponse_customerKmsKeyArn = &sCreateProxyResponse_customerKmsKeyArn
-
-var DeleteProxyRequest = &sDeleteProxyRequest
-var DeleteProxyRequest_proxyIdentifier = &sDeleteProxyRequest_proxyIdentifier
-
-var DeleteProxyResponse = &sDeleteProxyResponse
-var DeleteProxyResponse_arn = &sDeleteProxyResponse_arn
-var DeleteProxyResponse_name = &sDeleteProxyResponse_name
-var DeleteProxyResponse_status = &sDeleteProxyResponse_status
-
-var DisassociateCertificateRequest = &sDisassociateCertificateRequest
-var DisassociateCertificateRequest_proxyIdentifier = &sDisassociateCertificateRequest_proxyIdentifier
-var DisassociateCertificateRequest_certificateIdentifier = &sDisassociateCertificateRequest_certificateIdentifier
-
-var DisassociateCertificateResponse = &sDisassociateCertificateResponse
-var DisassociateCertificateResponse_certificateAssociation = &sDisassociateCertificateResponse_certificateAssociation
-
-var GetProxyAttributesRequest = &sGetProxyAttributesRequest
-var GetProxyAttributesRequest_proxyIdentifier = &sGetProxyAttributesRequest_proxyIdentifier
-
-var GetProxyAttributesResponse = &sGetProxyAttributesResponse
-var GetProxyAttributesResponse_attributes = &sGetProxyAttributesResponse_attributes
-
-var GetProxyConfigurationContentsRequest = &sGetProxyConfigurationContentsRequest
-var GetProxyConfigurationContentsRequest_proxyIdentifier = &sGetProxyConfigurationContentsRequest_proxyIdentifier
-var GetProxyConfigurationContentsRequest_includeConfigFile = &sGetProxyConfigurationContentsRequest_includeConfigFile
-var GetProxyConfigurationContentsRequest_includeConfigArchive = &sGetProxyConfigurationContentsRequest_includeConfigArchive
-
-var GetProxyConfigurationContentsResponse = &sGetProxyConfigurationContentsResponse
-var GetProxyConfigurationContentsResponse_configurationFileContents = &sGetProxyConfigurationContentsResponse_configurationFileContents
-var GetProxyConfigurationContentsResponse_configurationArchiveContents = &sGetProxyConfigurationContentsResponse_configurationArchiveContents
-var GetProxyConfigurationContentsResponse_configurationMetadata = &sGetProxyConfigurationContentsResponse_configurationMetadata
-var GetProxyConfigurationContentsResponse_customerKmsKeyArn = &sGetProxyConfigurationContentsResponse_customerKmsKeyArn
-
-var GetProxyRequest = &sGetProxyRequest
-var GetProxyRequest_proxyIdentifier = &sGetProxyRequest_proxyIdentifier
-
-var GetProxyResponse = &sGetProxyResponse
-var GetProxyResponse_arn = &sGetProxyResponse_arn
-var GetProxyResponse_name = &sGetProxyResponse_name
-var GetProxyResponse_type = &sGetProxyResponse_type
-var GetProxyResponse_proxyVersion = &sGetProxyResponse_proxyVersion
-var GetProxyResponse_dnsName = &sGetProxyResponse_dnsName
-var GetProxyResponse_roleArn = &sGetProxyResponse_roleArn
-var GetProxyResponse_networkConfiguration = &sGetProxyResponse_networkConfiguration
-var GetProxyResponse_status = &sGetProxyResponse_status
-var GetProxyResponse_configurationMetadata = &sGetProxyResponse_configurationMetadata
-var GetProxyResponse_createdAt = &sGetProxyResponse_createdAt
-var GetProxyResponse_customerKmsKeyArn = &sGetProxyResponse_customerKmsKeyArn
-
-var GetProxyUpdateRequest = &sGetProxyUpdateRequest
-var GetProxyUpdateRequest_proxyIdentifier = &sGetProxyUpdateRequest_proxyIdentifier
-var GetProxyUpdateRequest_updateIdentifier = &sGetProxyUpdateRequest_updateIdentifier
-
-var GetProxyUpdateResponse = &sGetProxyUpdateResponse
-var GetProxyUpdateResponse_proxyArn = &sGetProxyUpdateResponse_proxyArn
-var GetProxyUpdateResponse_updateId = &sGetProxyUpdateResponse_updateId
-var GetProxyUpdateResponse_state = &sGetProxyUpdateResponse_state
-var GetProxyUpdateResponse_details = &sGetProxyUpdateResponse_details
-var GetProxyUpdateResponse_submittedAt = &sGetProxyUpdateResponse_submittedAt
-var GetProxyUpdateResponse_validatedAt = &sGetProxyUpdateResponse_validatedAt
-var GetProxyUpdateResponse_completedAt = &sGetProxyUpdateResponse_completedAt
-
-var ListCertificateAssociationsRequest = &sListCertificateAssociationsRequest
-var ListCertificateAssociationsRequest_proxyIdentifier = &sListCertificateAssociationsRequest_proxyIdentifier
-var ListCertificateAssociationsRequest_maxResults = &sListCertificateAssociationsRequest_maxResults
-var ListCertificateAssociationsRequest_nextToken = &sListCertificateAssociationsRequest_nextToken
-
-var ListCertificateAssociationsResponse = &sListCertificateAssociationsResponse
-var ListCertificateAssociationsResponse_items = &sListCertificateAssociationsResponse_items
-var ListCertificateAssociationsResponse_nextToken = &sListCertificateAssociationsResponse_nextToken
-
-var ListProxiesRequest = &sListProxiesRequest
-var ListProxiesRequest_maxResults = &sListProxiesRequest_maxResults
-var ListProxiesRequest_nextToken = &sListProxiesRequest_nextToken
-
-var ListProxiesResponse = &sListProxiesResponse
-var ListProxiesResponse_items = &sListProxiesResponse_items
-var ListProxiesResponse_nextToken = &sListProxiesResponse_nextToken
-
-var ListProxyUpdatesRequest = &sListProxyUpdatesRequest
-var ListProxyUpdatesRequest_proxyIdentifier = &sListProxyUpdatesRequest_proxyIdentifier
-var ListProxyUpdatesRequest_maxResults = &sListProxyUpdatesRequest_maxResults
-var ListProxyUpdatesRequest_nextToken = &sListProxyUpdatesRequest_nextToken
-
-var ListProxyUpdatesResponse = &sListProxyUpdatesResponse
-var ListProxyUpdatesResponse_items = &sListProxyUpdatesResponse_items
-var ListProxyUpdatesResponse_nextToken = &sListProxyUpdatesResponse_nextToken
-
-var ListProxyVersionsRequest = &sListProxyVersionsRequest
-var ListProxyVersionsRequest_type = &sListProxyVersionsRequest_type
-var ListProxyVersionsRequest_maxResults = &sListProxyVersionsRequest_maxResults
-var ListProxyVersionsRequest_nextToken = &sListProxyVersionsRequest_nextToken
-
-var ListProxyVersionsResponse = &sListProxyVersionsResponse
-var ListProxyVersionsResponse_items = &sListProxyVersionsResponse_items
-var ListProxyVersionsResponse_nextToken = &sListProxyVersionsResponse_nextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateProxyAttributesRequest = &sUpdateProxyAttributesRequest
-var UpdateProxyAttributesRequest_proxyIdentifier = &sUpdateProxyAttributesRequest_proxyIdentifier
-var UpdateProxyAttributesRequest_attributes = &sUpdateProxyAttributesRequest_attributes
-
-var UpdateProxyAttributesResponse = &sUpdateProxyAttributesResponse
-var UpdateProxyAttributesResponse_attributes = &sUpdateProxyAttributesResponse_attributes
-
-var UpdateProxyConfigurationRequest = &sUpdateProxyConfigurationRequest
-var UpdateProxyConfigurationRequest_proxyIdentifier = &sUpdateProxyConfigurationRequest_proxyIdentifier
-var UpdateProxyConfigurationRequest_configurationFile = &sUpdateProxyConfigurationRequest_configurationFile
-var UpdateProxyConfigurationRequest_configurationArchive = &sUpdateProxyConfigurationRequest_configurationArchive
-var UpdateProxyConfigurationRequest_resetConfigurationArchive = &sUpdateProxyConfigurationRequest_resetConfigurationArchive
-var UpdateProxyConfigurationRequest_customerKmsKeyArn = &sUpdateProxyConfigurationRequest_customerKmsKeyArn
-var UpdateProxyConfigurationRequest_resetCustomerKmsKeyArn = &sUpdateProxyConfigurationRequest_resetCustomerKmsKeyArn
-
-var UpdateProxyConfigurationResponse = &sUpdateProxyConfigurationResponse
-var UpdateProxyConfigurationResponse_configurationMetadata = &sUpdateProxyConfigurationResponse_configurationMetadata
-var UpdateProxyConfigurationResponse_updateId = &sUpdateProxyConfigurationResponse_updateId
-var UpdateProxyConfigurationResponse_customerKmsKeyArn = &sUpdateProxyConfigurationResponse_customerKmsKeyArn
-
-var UpdateProxyNetworkConfigurationRequest = &sUpdateProxyNetworkConfigurationRequest
-var UpdateProxyNetworkConfigurationRequest_proxyIdentifier = &sUpdateProxyNetworkConfigurationRequest_proxyIdentifier
-var UpdateProxyNetworkConfigurationRequest_vpcConfiguration = &sUpdateProxyNetworkConfigurationRequest_vpcConfiguration
-
-var UpdateProxyNetworkConfigurationResponse = &sUpdateProxyNetworkConfigurationResponse
-var UpdateProxyNetworkConfigurationResponse_arn = &sUpdateProxyNetworkConfigurationResponse_arn
-var UpdateProxyNetworkConfigurationResponse_name = &sUpdateProxyNetworkConfigurationResponse_name
-var UpdateProxyNetworkConfigurationResponse_type = &sUpdateProxyNetworkConfigurationResponse_type
-var UpdateProxyNetworkConfigurationResponse_proxyVersion = &sUpdateProxyNetworkConfigurationResponse_proxyVersion
-var UpdateProxyNetworkConfigurationResponse_dnsName = &sUpdateProxyNetworkConfigurationResponse_dnsName
-var UpdateProxyNetworkConfigurationResponse_roleArn = &sUpdateProxyNetworkConfigurationResponse_roleArn
-var UpdateProxyNetworkConfigurationResponse_networkConfiguration = &sUpdateProxyNetworkConfigurationResponse_networkConfiguration
-var UpdateProxyNetworkConfigurationResponse_status = &sUpdateProxyNetworkConfigurationResponse_status
-var UpdateProxyNetworkConfigurationResponse_configurationMetadata = &sUpdateProxyNetworkConfigurationResponse_configurationMetadata
-var UpdateProxyNetworkConfigurationResponse_createdAt = &sUpdateProxyNetworkConfigurationResponse_createdAt
-var UpdateProxyNetworkConfigurationResponse_customerKmsKeyArn = &sUpdateProxyNetworkConfigurationResponse_customerKmsKeyArn
-
-var ELBProxy = &smithy.ServiceSchema{Schema: &s_ELBProxy, Version: "2026-11-20"}
+var sq6mA = s(&iq6mA, nil, nil, kO, &eq6mA)
+var s1osX = s(&i1osX, nil, nil, kO, &e1osX)
+var s3WGI = s(&i3WGI, nil, nil, kO, &e3WGI)
+var s0aEj = s(&i0aEj, nil, nil, kO, &e0aEj)
+var sjSjn = s(&ijSjn, nil, nil, kO, &ejSjn)
+var sGILJ = s(&iGILJ, nil, nil, kO, &eGILJ)
+var sOAdH = s(&iOAdH, nil, nil, kO, &eOAdH)
+var sC7bY = s(&iC7bY, nil, nil, kO, &eC7bY)
+var skzQt = s(&ikzQt, nil, nil, kO, &ekzQt)
+var sjXe0 = s(&ijXe0, nil, nil, kO, &ejXe0)
+var sdNS1 = s(&idNS1, nil, nil, kO, &edNS1)
+var s7ac7 = s(&i7ac7, nil, nil, kO, &e7ac7)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var swho3 = s(&iwho3, nil, nil, kO, &ewho3)
+var s00M7 = s(&i00M7, nil, nil, kO, &e00M7)
+var s8Lxk = s(&i8Lxk, nil, nil, kO, &e8Lxk)
+var sA1Sg = s(&iA1Sg, nil, nil, kV, &eA1Sg)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var s1mJU = s(&i1mJU, &m1mJU, nil, kT, &e1mJU)
+var sIe0b = f("key", &i4EQH, nil, nil, ks, &eIe0b)
+var sqhzm = f("value", &ibiFW, nil, nil, ks, &eqhzm)
+var s4het = s(&i4het, &m4het, nil, kT, &e4het)
+var sLpYG = f("key", &i4EQH, nil, nil, ks, &eLpYG)
+var sqHev = f("value", &ibiFW, nil, nil, ks, &eqHev)
+var sjOUn = f("defaultValue", &ibiFW, nil, nil, ks, &ejOUn)
+var sWrKr = s(&iWrKr, nil, nil, ks, &eWrKr)
+var sXzMs = s(&iXzMs, &mXzMs, nil, kT, &eXzMs)
+var stWeO = f("certificateArn", &iWrKr, nil, nil, ks, &etWeO)
+var sUOae = f("status", &iW4Z7, &mW4Z7, nil, kT, &eUOae)
+var sX6wz = f("createdAt", &pTimestamp, nil, nil, kt, &eX6wz)
+var sAIM8 = s(&iAIM8, &mAIM8, nil, kL, &eAIM8)
+var sgC7X = f("member", &iXzMs, &mXzMs, nil, kT, &egC7X)
+var sW4Z7 = s(&iW4Z7, &mW4Z7, nil, kT, &eW4Z7)
+var sRTZM = f("code", &iT8zG, &mT8zG, nil, ke, &eRTZM)
+var sUzdJ = f("reasons", &iuIz5, &muIz5, nil, kL, &eUzdJ)
+var sT8zG = s(&iT8zG, &mT8zG, nil, ke, &eT8zG)
+var sPX2Y = f("ASSOCIATE_IN_PROGRESS", &pUnit, nil, nil, kT, &ePX2Y)
+var sWaYq = f("ACTIVE", &pUnit, nil, nil, kT, &eWaYq)
+var sk7E2 = f("ASSOCIATE_FAILED", &pUnit, nil, nil, kT, &ek7E2)
+var ssLgb = f("DISASSOCIATE_IN_PROGRESS", &pUnit, nil, nil, kT, &esLgb)
+var suwB1 = f("DISASSOCIATED", &pUnit, nil, nil, kT, &euwB1)
+var s8lS0 = s(&i8lS0, &m8lS0, nil, kT, &e8lS0)
+var s6pMr = f("code", &pString, nil, nil, ks, &e6pMr)
+var sLtya = f("message", &pString, nil, nil, ks, &eLtya)
+var suIz5 = s(&iuIz5, &muIz5, nil, kL, &euIz5)
+var sfVFV = f("member", &i8lS0, &m8lS0, nil, kT, &efVFV)
+var spLEV = s(&ipLEV, nil, nil, ks, &epLEV)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sBHCX = s(&iBHCX, &mBHCX, nil, kT, &eBHCX)
+var sXdzL = f("configurationBytes", &iLoX8, nil, &t2, kb, &eXdzL)
+var sLoX8 = s(&iLoX8, nil, &t3, kb, &eLoX8)
+var sC3ZL = s(&iC3ZL, &mC3ZL, nil, kT, &eC3ZL)
+var sfr8a = f("configurationBytes", &i7jw1, nil, &t2, kb, &efr8a)
+var s7jw1 = s(&i7jw1, nil, &t3, kb, &e7jw1)
+var sruFA = s(&iruFA, &mruFA, nil, kT, &eruFA)
+var sUBpF = f("configFileHash", &pString, nil, nil, ks, &eUBpF)
+var sRs1R = f("configArchiveHash", &pString, nil, nil, ks, &eRs1R)
+var suK3t = f("configFileLastUpdatedAt", &pTimestamp, nil, nil, kt, &euK3t)
+var sAxqP = f("configArchiveLastUpdatedAt", &pTimestamp, nil, nil, kt, &eAxqP)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var shDC0 = s(&ihDC0, nil, nil, ks, &ehDC0)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sw1MU = s(&iw1MU, &mw1MU, &t5, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sKGPL = s(&iKGPL, &mKGPL, &t6, kT, &eKGPL)
+var skhB0 = f("message", &pString, nil, nil, ks, &ekhB0)
+var so6bE = s(&io6bE, &mo6bE, &t7, kT, &eo6bE)
+var s50p7 = f("message", &pString, nil, nil, ks, &e50p7)
+var sf7qG = s(&if7qG, &mf7qG, nil, kL, &ef7qG)
+var sB1Fe = f("member", &i4het, &m4het, nil, kT, &eB1Fe)
+var s4EQH = s(&i4EQH, nil, nil, ks, &e4EQH)
+var sKYTt = s(&iKYTt, &mKYTt, nil, kL, &eKYTt)
+var sY79r = f("member", &i1mJU, &m1mJU, nil, kT, &eY79r)
+var sbiFW = s(&ibiFW, nil, nil, ks, &ebiFW)
+var siQg6 = s(&iiQg6, &miQg6, nil, kT, &eiQg6)
+var sWzrg = f("configurationFile", &iC3ZL, &mC3ZL, nil, kT, &eWzrg)
+var skmRZ = f("configurationArchive", &iBHCX, &mBHCX, nil, kT, &ekmRZ)
+var st4z2 = s(&it4z2, &mt4z2, nil, kT, &et4z2)
+var sTLr6 = f("newConfigurationMetadata", &iruFA, &mruFA, nil, kT, &eTLr6)
+var s2Jx5 = s(&i2Jx5, nil, nil, ks, &e2Jx5)
+var sZ4rk = s(&iZ4rk, &mZ4rk, nil, kT, &eZ4rk)
+var sBSYQ = f("ipv4Addressability", &its2C, &mts2C, nil, ke, &eBSYQ)
+var sm0Dl = f("ipv6Addressability", &i3oAw, &m3oAw, nil, ke, &em0Dl)
+var sU9J4 = s(&iU9J4, &mU9J4, nil, kT, &eU9J4)
+var svvce = f("ipAddressingConfiguration", &iZ4rk, &mZ4rk, nil, kT, &evvce)
+var sts2C = s(&its2C, &mts2C, nil, ke, &ets2C)
+var s8GMZ = f("OFF", &pUnit, nil, nil, kT, &e8GMZ)
+var sfxt3 = f("INTERNET_FACING", &pUnit, nil, nil, kT, &efxt3)
+var sgHGD = f("INTERNAL", &pUnit, nil, nil, kT, &egHGD)
+var s3oAw = s(&i3oAw, &m3oAw, nil, ke, &e3oAw)
+var s7CGt = f("OFF", &pUnit, nil, nil, kT, &e7CGt)
+var s4sDB = f("INTERNET_FACING", &pUnit, nil, nil, kT, &e4sDB)
+var s1Gwl = f("INTERNAL", &pUnit, nil, nil, kT, &e1Gwl)
+var sAwwj = s(&iAwwj, nil, nil, ks, &eAwwj)
+var stVkI = s(&itVkI, &mtVkI, nil, kT, &etVkI)
+var shT2i = f("ipConfiguration", &iU9J4, &mU9J4, nil, kT, &ehT2i)
+var salBL = f("vpcConfiguration", &i1aN2, &m1aN2, nil, kT, &ealBL)
+var s5zps = s(&i5zps, &m5zps, nil, kT, &e5zps)
+var sTkaZ = f("ipConfiguration", &iU9J4, &mU9J4, nil, kT, &eTkaZ)
+var sRhUj = f("vpcConfiguration", &in28Z, &mn28Z, nil, kT, &eRhUj)
+var sv685 = s(&iv685, &mv685, nil, kT, &ev685)
+var sygJs = f("code", &ixXpT, &mxXpT, nil, ke, &eygJs)
+var sLyf7 = f("reasons", &itkD3, &mtkD3, nil, kL, &eLyf7)
+var sxXpT = s(&ixXpT, &mxXpT, nil, ke, &exXpT)
+var sWf1H = f("ACTION_REQUIRED", &pUnit, nil, nil, kT, &eWf1H)
+var sgmeK = f("ACTIVE", &pUnit, nil, nil, kT, &egmeK)
+var sZhMP = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eZhMP)
+var scq8B = f("CREATE_IN_PROGRESS", &pUnit, nil, nil, kT, &ecq8B)
+var s5zpw = f("DELETED", &pUnit, nil, nil, kT, &e5zpw)
+var sGLzv = f("DELETE_IN_PROGRESS", &pUnit, nil, nil, kT, &eGLzv)
+var svE7H = f("UPDATE_IN_PROGRESS", &pUnit, nil, nil, kT, &evE7H)
+var sPFnq = f("CANCEL_UPDATE_IN_PROGRESS", &pUnit, nil, nil, kT, &ePFnq)
+var slZfd = s(&ilZfd, &mlZfd, nil, kT, &elZfd)
+var s52KX = f("code", &pString, nil, nil, ks, &e52KX)
+var sZUXZ = f("target", &pString, nil, nil, ks, &eZUXZ)
+var sm5ZS = f("message", &pString, nil, nil, ks, &em5ZS)
+var stkD3 = s(&itkD3, &mtkD3, nil, kL, &etkD3)
+var sLAho = f("member", &ilZfd, &mlZfd, nil, kT, &eLAho)
+var s9b0J = s(&i9b0J, &m9b0J, nil, kT, &e9b0J)
+var sm10s = f("arn", &i5dau, nil, nil, ks, &em10s)
+var sN6al = f("name", &iAwwj, nil, nil, ks, &eN6al)
+var sPrp3 = f("type", &iUuT0, &mUuT0, nil, ke, &ePrp3)
+var sRNpS = f("dnsName", &pString, nil, nil, ks, &eRNpS)
+var sEAvo = f("vpcId", &pString, nil, nil, ks, &eEAvo)
+var sVqIN = f("status", &iv685, &mv685, nil, kT, &eVqIN)
+var s65L7 = f("createdAt", &pTimestamp, nil, nil, kt, &e65L7)
+var sSCcp = s(&iSCcp, &mSCcp, nil, kL, &eSCcp)
+var sKmHu = f("member", &i9b0J, &m9b0J, nil, kT, &eKmHu)
+var sUuT0 = s(&iUuT0, &mUuT0, nil, ke, &eUuT0)
+var sN2CS = f("ENVOY", &pUnit, nil, nil, kT, &eN2CS)
+var sJ19H = s(&iJ19H, &mJ19H, nil, kU, &eJ19H)
+var sl7lK = f("configuration", &it4z2, &mt4z2, nil, kT, &el7lK)
+var s0E3v = s(&i0E3v, nil, nil, ks, &e0E3v)
+var sfWFU = s(&ifWFU, &mfWFU, nil, ke, &efWFU)
+var seon7 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eeon7)
+var slJZw = f("COMPLETE", &pUnit, nil, nil, kT, &elJZw)
+var sN4UR = f("SKIPPED", &pUnit, nil, nil, kT, &eN4UR)
+var sqwzY = f("FAILED", &pUnit, nil, nil, kT, &eqwzY)
+var sxjno = f("CANCELLED", &pUnit, nil, nil, kT, &exjno)
+var sSR2A = s(&iSR2A, &mSR2A, nil, kT, &eSR2A)
+var sDKTm = f("validationStatus", &iK5dj, &mK5dj, nil, ke, &eDKTm)
+var svQfD = f("propagationStatus", &ifWFU, &mfWFU, nil, ke, &evQfD)
+var sSQWu = f("reasons", &iU8hS, &mU8hS, nil, kL, &eSQWu)
+var sl8Pq = s(&il8Pq, nil, nil, ks, &el8Pq)
+var sU8hS = s(&iU8hS, &mU8hS, nil, kL, &eU8hS)
+var sKStS = f("member", &il8Pq, nil, nil, ks, &eKStS)
+var sob1c = s(&iob1c, &mob1c, nil, kT, &eob1c)
+var sdWvB = f("updateId", &i0E3v, nil, nil, ks, &edWvB)
+var s4iwX = f("type", &iVBSj, &mVBSj, nil, ke, &e4iwX)
+var s0b8n = f("validationStatus", &iK5dj, &mK5dj, nil, ke, &e0b8n)
+var sVfM1 = f("propagationStatus", &ifWFU, &mfWFU, nil, ke, &eVfM1)
+var sQUIC = f("submittedAt", &pTimestamp, nil, nil, kt, &eQUIC)
+var s9Qlj = f("validatedAt", &pTimestamp, nil, nil, kt, &e9Qlj)
+var sKg9f = f("completedAt", &pTimestamp, nil, nil, kt, &eKg9f)
+var sEgau = s(&iEgau, &mEgau, nil, kL, &eEgau)
+var sVFo5 = f("member", &iob1c, &mob1c, nil, kT, &eVFo5)
+var sVBSj = s(&iVBSj, &mVBSj, nil, ke, &eVBSj)
+var swfQS = f("UPDATE_PROXY_CONFIGURATION", &pUnit, nil, nil, kT, &ewfQS)
+var sK5dj = s(&iK5dj, &mK5dj, nil, ke, &eK5dj)
+var snaDz = f("NOT_VALIDATED", &pUnit, nil, nil, kT, &enaDz)
+var sInqA = f("VALID", &pUnit, nil, nil, kT, &eInqA)
+var sDAqo = f("INVALID", &pUnit, nil, nil, kT, &eDAqo)
+var sT3xv = s(&iT3xv, nil, nil, ks, &eT3xv)
+var sVfgC = s(&iVfgC, &mVfgC, nil, kT, &eVfgC)
+var shmNe = f("type", &iUuT0, &mUuT0, nil, ke, &ehmNe)
+var supcA = f("version", &iT3xv, nil, nil, ks, &eupcA)
+var sj1Zj = s(&ij1Zj, &mj1Zj, nil, kL, &ej1Zj)
+var sQwvZ = f("member", &iVfgC, &mVfgC, nil, kT, &eQwvZ)
+var s1aN2 = s(&i1aN2, &m1aN2, nil, kT, &e1aN2)
+var s852S = f("vpcId", &pString, nil, nil, ks, &e852S)
+var sS7CG = f("availabilityZones", &iQ0TH, &mQ0TH, nil, kL, &eS7CG)
+var sfT7v = f("securityGroups", &iXmW6, &mXmW6, nil, kL, &efT7v)
+var sn28Z = s(&in28Z, &mn28Z, nil, kT, &en28Z)
+var s2xRe = f("subnets", &iqHAo, &mqHAo, nil, kL, &e2xRe)
+var sILPT = f("securityGroups", &iXmW6, &mXmW6, nil, kL, &eILPT)
+var svunP = s(&ivunP, &mvunP, &t8, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sulEi = s(&iulEi, &mulEi, nil, kT, &eulEi)
+var sVU8u = f("securityGroupId", &iGTa8, nil, nil, ks, &eVU8u)
+var sXmW6 = s(&iXmW6, &mXmW6, nil, kL, &eXmW6)
+var sf1CP = f("member", &iulEi, &mulEi, nil, kT, &ef1CP)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var s0a0b = s(&i0a0b, &m0a0b, &t9, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sghwG = s(&ighwG, &mghwG, nil, kT, &eghwG)
+var sOdbo = f("subnetId", &ipeDF, nil, nil, ks, &eOdbo)
+var sPekp = f("zoneId", &pString, nil, nil, ks, &ePekp)
+var s6zhw = f("zoneName", &pString, nil, nil, ks, &e6zhw)
+var sQ0TH = s(&iQ0TH, &mQ0TH, nil, kL, &eQ0TH)
+var sqIXN = f("member", &ighwG, &mghwG, nil, kT, &eqIXN)
+var sAt9Z = s(&iAt9Z, &mAt9Z, nil, kT, &eAt9Z)
+var s89Yq = f("subnetId", &ipeDF, nil, nil, ks, &e89Yq)
+var sqHAo = s(&iqHAo, &mqHAo, nil, kL, &eqHAo)
+var srpei = f("member", &iAt9Z, &mAt9Z, nil, kT, &erpei)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t10, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sEo55 = s(&iEo55, &mEo55, nil, kT, &eEo55)
+var snhGl = f("subnets", &iqHAo, &mqHAo, nil, kL, &enhGl)
+var sEOLO = f("securityGroups", &iXmW6, &mXmW6, nil, kL, &eEOLO)
+var sOfYK = s(&iOfYK, &mOfYK, &t11, kT, &eOfYK)
+var sCVAt = f("message", &iyiO0, nil, nil, ks, &eCVAt)
+var syiO0 = s(&iyiO0, nil, nil, ks, &eyiO0)
+var speiu = s(&ipeiu, &mpeiu, nil, kT, &epeiu)
+var s3np1 = f("proxyIdentifier", &i2Jx5, nil, nil, ks, &e3np1)
+var sg2Xv = f("certificateIdentifier", &ipLEV, nil, nil, ks, &eg2Xv)
+var sswg6 = s(&iswg6, &mswg6, nil, kT, &eswg6)
+var s4m4B = f("certificateAssociation", &iXzMs, &mXzMs, nil, kT, &e4m4B)
+var spxZc = s(&ipxZc, &mpxZc, nil, kT, &epxZc)
+var savhU = f("name", &iAwwj, nil, nil, ks, &eavhU)
+var scREm = f("type", &iUuT0, &mUuT0, nil, ke, &ecREm)
+var s2JDv = f("proxyVersion", &iT3xv, nil, nil, ks, &e2JDv)
+var s6Z9g = f("roleArn", &iXW48, nil, nil, ks, &e6Z9g)
+var sioFf = f("configuration", &iiQg6, &miQg6, nil, kT, &eioFf)
+var sxGy9 = f("networkConfiguration", &i5zps, &m5zps, nil, kT, &exGy9)
+var sOoAV = f("attributes", &iKYTt, &mKYTt, nil, kL, &eOoAV)
+var sC3zW = f("customerKmsKeyArn", &ihDC0, nil, nil, ks, &eC3zW)
+var s3eiR = f("tags", &i3suJ, &m3suJ, nil, kM, &e3eiR)
+var sJaAo = f("clientToken", &iMQq9, nil, nil, ks, &eJaAo)
+var sneiZ = s(&ineiZ, &mneiZ, nil, kT, &eneiZ)
+var s0FLK = f("arn", &i5dau, nil, nil, ks, &e0FLK)
+var sOrVb = f("name", &iAwwj, nil, nil, ks, &eOrVb)
+var soWKH = f("type", &iUuT0, &mUuT0, nil, ke, &eoWKH)
+var sRABo = f("proxyVersion", &iT3xv, nil, nil, ks, &eRABo)
+var snxDO = f("dnsName", &pString, nil, nil, ks, &enxDO)
+var so3Ys = f("roleArn", &iXW48, nil, nil, ks, &eo3Ys)
+var s0ldC = f("networkConfiguration", &itVkI, &mtVkI, nil, kT, &e0ldC)
+var smnMZ = f("status", &iv685, &mv685, nil, kT, &emnMZ)
+var s2Fez = f("configurationMetadata", &iruFA, &mruFA, nil, kT, &e2Fez)
+var sJV3F = f("createdAt", &pTimestamp, nil, nil, kt, &eJV3F)
+var ssdlg = f("customerKmsKeyArn", &ihDC0, nil, nil, ks, &esdlg)
+var sQGHV = s(&iQGHV, &mQGHV, nil, kT, &eQGHV)
+var s3lN7 = f("proxyIdentifier", &i2Jx5, nil, nil, ks, &e3lN7)
+var spjrh = s(&ipjrh, &mpjrh, nil, kT, &epjrh)
+var sT00S = f("arn", &i5dau, nil, nil, ks, &eT00S)
+var sdbDF = f("name", &iAwwj, nil, nil, ks, &edbDF)
+var spCxt = f("status", &iv685, &mv685, nil, kT, &epCxt)
+var sCnzB = s(&iCnzB, &mCnzB, nil, kT, &eCnzB)
+var sWe5s = f("proxyIdentifier", &i2Jx5, nil, nil, ks, &eWe5s)
+var ssoyt = f("certificateIdentifier", &ipLEV, nil, nil, ks, &esoyt)
+var sErnF = s(&iErnF, &mErnF, nil, kT, &eErnF)
+var sedmi = f("certificateAssociation", &iXzMs, &mXzMs, nil, kT, &eedmi)
+var sghws = s(&ighws, &mghws, nil, kT, &eghws)
+var sDiMa = f("proxyIdentifier", &i2Jx5, nil, nil, ks, &eDiMa)
+var soFwj = s(&ioFwj, &moFwj, nil, kT, &eoFwj)
+var srI5K = f("attributes", &if7qG, &mf7qG, nil, kL, &erI5K)
+var sHtV3 = s(&iHtV3, &mHtV3, nil, kT, &eHtV3)
+var sY9AW = f("proxyIdentifier", &i2Jx5, nil, nil, ks, &eY9AW)
+var sGWNJ = f("includeConfigFile", &pBoolean, nil, nil, kz, &eGWNJ)
+var sSXT6 = f("includeConfigArchive", &pBoolean, nil, nil, kz, &eSXT6)
+var spHoy = s(&ipHoy, &mpHoy, nil, kT, &epHoy)
+var sWBjQ = f("configurationFileContents", &i7jw1, nil, &t2, kb, &eWBjQ)
+var sVDBV = f("configurationArchiveContents", &iLoX8, nil, &t2, kb, &eVDBV)
+var sJGc8 = f("configurationMetadata", &iruFA, &mruFA, nil, kT, &eJGc8)
+var s0W5R = f("customerKmsKeyArn", &ihDC0, nil, nil, ks, &e0W5R)
+var sB4WQ = s(&iB4WQ, &mB4WQ, nil, kT, &eB4WQ)
+var sXmHe = f("proxyIdentifier", &i2Jx5, nil, nil, ks, &eXmHe)
+var sx7dD = s(&ix7dD, &mx7dD, nil, kT, &ex7dD)
+var sPxc1 = f("arn", &i5dau, nil, nil, ks, &ePxc1)
+var soePU = f("name", &iAwwj, nil, nil, ks, &eoePU)
+var sSnOj = f("type", &iUuT0, &mUuT0, nil, ke, &eSnOj)
+var sVFuQ = f("proxyVersion", &iT3xv, nil, nil, ks, &eVFuQ)
+var sBEH0 = f("dnsName", &pString, nil, nil, ks, &eBEH0)
+var sYnGn = f("roleArn", &iXW48, nil, nil, ks, &eYnGn)
+var spVr0 = f("networkConfiguration", &itVkI, &mtVkI, nil, kT, &epVr0)
+var sOQLm = f("status", &iv685, &mv685, nil, kT, &eOQLm)
+var sQkHP = f("configurationMetadata", &iruFA, &mruFA, nil, kT, &eQkHP)
+var s9pak = f("createdAt", &pTimestamp, nil, nil, kt, &e9pak)
+var smABh = f("customerKmsKeyArn", &ihDC0, nil, nil, ks, &emABh)
+var s9YEr = s(&i9YEr, &m9YEr, nil, kT, &e9YEr)
+var sqJA2 = f("proxyIdentifier", &i2Jx5, nil, nil, ks, &eqJA2)
+var sOetW = f("updateIdentifier", &i0E3v, nil, nil, ks, &eOetW)
+var saAuK = s(&iaAuK, &maAuK, nil, kT, &eaAuK)
+var sWp2h = f("proxyArn", &i5dau, nil, nil, ks, &eWp2h)
+var spehj = f("updateId", &i0E3v, nil, nil, ks, &epehj)
+var s5Cjb = f("state", &iSR2A, &mSR2A, nil, kT, &e5Cjb)
+var staSF = f("details", &iJ19H, &mJ19H, nil, kU, &etaSF)
+var sSSFs = f("submittedAt", &pTimestamp, nil, nil, kt, &eSSFs)
+var s6QFK = f("validatedAt", &pTimestamp, nil, nil, kt, &e6QFK)
+var szQHE = f("completedAt", &pTimestamp, nil, nil, kt, &ezQHE)
+var sWWxx = s(&iWWxx, &mWWxx, nil, kT, &eWWxx)
+var s3FTB = f("proxyIdentifier", &i2Jx5, nil, nil, ks, &e3FTB)
+var smMih = f("maxResults", &pInteger, nil, nil, ki, &emMih)
+var s1V1H = f("nextToken", &iEW8R, nil, nil, ks, &e1V1H)
+var sdoPc = s(&idoPc, &mdoPc, nil, kT, &edoPc)
+var seqAC = f("items", &iAIM8, &mAIM8, nil, kL, &eeqAC)
+var sKaFb = f("nextToken", &iEW8R, nil, nil, ks, &eKaFb)
+var sex5J = s(&iex5J, &mex5J, nil, kT, &eex5J)
+var sRuxe = f("maxResults", &pInteger, nil, nil, ki, &eRuxe)
+var sQFfV = f("nextToken", &iEW8R, nil, nil, ks, &eQFfV)
+var sSQLp = s(&iSQLp, &mSQLp, nil, kT, &eSQLp)
+var skgv1 = f("items", &iSCcp, &mSCcp, nil, kL, &ekgv1)
+var sAKnj = f("nextToken", &iEW8R, nil, nil, ks, &eAKnj)
+var smKOv = s(&imKOv, &mmKOv, nil, kT, &emKOv)
+var sseeh = f("proxyIdentifier", &i2Jx5, nil, nil, ks, &eseeh)
+var sS3x5 = f("maxResults", &pInteger, nil, nil, ki, &eS3x5)
+var sNPBJ = f("nextToken", &iEW8R, nil, nil, ks, &eNPBJ)
+var sGydg = s(&iGydg, &mGydg, nil, kT, &eGydg)
+var s2eTc = f("items", &iEgau, &mEgau, nil, kL, &e2eTc)
+var s6XFT = f("nextToken", &iEW8R, nil, nil, ks, &e6XFT)
+var sKMPp = s(&iKMPp, &mKMPp, nil, kT, &eKMPp)
+var sZwGL = f("type", &iUuT0, &mUuT0, nil, ke, &eZwGL)
+var siZPE = f("maxResults", &pInteger, nil, nil, ki, &eiZPE)
+var sRaMA = f("nextToken", &iEW8R, nil, nil, ks, &eRaMA)
+var sg4In = s(&ig4In, &mg4In, nil, kT, &eg4In)
+var sX0VS = f("items", &ij1Zj, &mj1Zj, nil, kL, &eX0VS)
+var s3Gjd = f("nextToken", &iEW8R, nil, nil, ks, &e3Gjd)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &i5dau, nil, nil, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &i3suJ, &m3suJ, nil, kM, &e1hHY)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &i5dau, nil, nil, ks, &esAPj)
+var sYvO8 = f("tags", &i3suJ, &m3suJ, nil, kM, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &i5dau, nil, nil, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var smIP6 = s(&imIP6, &mmIP6, nil, kT, &emIP6)
+var sRAuB = f("proxyIdentifier", &i2Jx5, nil, nil, ks, &eRAuB)
+var sKA5w = f("attributes", &iKYTt, &mKYTt, nil, kL, &eKA5w)
+var sboJN = s(&iboJN, &mboJN, nil, kT, &eboJN)
+var ss0z0 = f("attributes", &if7qG, &mf7qG, nil, kL, &es0z0)
+var sdM9S = s(&idM9S, &mdM9S, nil, kT, &edM9S)
+var sme5R = f("proxyIdentifier", &i2Jx5, nil, nil, ks, &eme5R)
+var sZmYN = f("configurationFile", &iC3ZL, &mC3ZL, nil, kT, &eZmYN)
+var sD0p0 = f("configurationArchive", &iBHCX, &mBHCX, nil, kT, &eD0p0)
+var siYhA = f("resetConfigurationArchive", &pBoolean, nil, nil, kz, &eiYhA)
+var sUcsf = f("customerKmsKeyArn", &ihDC0, nil, nil, ks, &eUcsf)
+var sC4uN = f("resetCustomerKmsKeyArn", &pBoolean, nil, nil, kz, &eC4uN)
+var sOzMN = s(&iOzMN, &mOzMN, nil, kT, &eOzMN)
+var sNm4v = f("configurationMetadata", &iruFA, &mruFA, nil, kT, &eNm4v)
+var sJp1R = f("updateId", &i0E3v, nil, nil, ks, &eJp1R)
+var s2b3b = f("customerKmsKeyArn", &ihDC0, nil, nil, ks, &e2b3b)
+var sN3AL = s(&iN3AL, &mN3AL, nil, kT, &eN3AL)
+var sbUDI = f("proxyIdentifier", &i2Jx5, nil, nil, ks, &ebUDI)
+var sfHaC = f("vpcConfiguration", &iEo55, &mEo55, nil, kT, &efHaC)
+var sNlvB = s(&iNlvB, &mNlvB, nil, kT, &eNlvB)
+var sbFy0 = f("arn", &i5dau, nil, nil, ks, &ebFy0)
+var suAoT = f("name", &iAwwj, nil, nil, ks, &euAoT)
+var sg4PV = f("type", &iUuT0, &mUuT0, nil, ke, &eg4PV)
+var sedzL = f("proxyVersion", &iT3xv, nil, nil, ks, &eedzL)
+var sUnoO = f("dnsName", &pString, nil, nil, ks, &eUnoO)
+var sl0UA = f("roleArn", &iXW48, nil, nil, ks, &el0UA)
+var s4Bq9 = f("networkConfiguration", &itVkI, &mtVkI, nil, kT, &e4Bq9)
+var sFSJ9 = f("status", &iv685, &mv685, nil, kT, &eFSJ9)
+var scidZ = f("configurationMetadata", &iruFA, &mruFA, nil, kT, &ecidZ)
+var sCR78 = f("createdAt", &pTimestamp, nil, nil, kt, &eCR78)
+var swyZf = f("customerKmsKeyArn", &ihDC0, nil, nil, ks, &ewyZf)
+
+var AssociateCertificate = &sq6mA
+
+var CreateProxy = &s1osX
+
+var DeleteProxy = &s3WGI
+
+var DisassociateCertificate = &s0aEj
+
+var GetProxy = &sjSjn
+
+var GetProxyAttributes = &sGILJ
+
+var GetProxyConfigurationContents = &sOAdH
+
+var GetProxyUpdate = &sC7bY
+
+var ListCertificateAssociations = &skzQt
+
+var ListProxies = &sjXe0
+
+var ListProxyUpdates = &sdNS1
+
+var ListProxyVersions = &s7ac7
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateProxyAttributes = &swho3
+
+var UpdateProxyConfiguration = &s00M7
+
+var UpdateProxyNetworkConfiguration = &s8Lxk
+
+var _ELBProxy = &sA1Sg
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AmazonResourceName = &s5dau
+
+var Attribute = &s1mJU
+var Attribute_key = &sIe0b
+var Attribute_value = &sqhzm
+
+var AttributeDetails = &s4het
+var AttributeDetails_key = &sLpYG
+var AttributeDetails_value = &sqHev
+var AttributeDetails_defaultValue = &sjOUn
+
+var _CertificateArn = &sWrKr
+
+var CertificateAssociation = &sXzMs
+var CertificateAssociation_certificateArn = &stWeO
+var CertificateAssociation_status = &sUOae
+var CertificateAssociation_createdAt = &sX6wz
+
+var _CertificateAssociationList = &sAIM8
+var _CertificateAssociationList_member = &sgC7X
+
+var CertificateAssociationStatus = &sW4Z7
+var CertificateAssociationStatus_code = &sRTZM
+var CertificateAssociationStatus_reasons = &sUzdJ
+
+var CertificateAssociationStatusCode = &sT8zG
+var CertificateAssociationStatusCode_ASSOCIATE_IN_PROGRESS = &sPX2Y
+var CertificateAssociationStatusCode_ACTIVE = &sWaYq
+var CertificateAssociationStatusCode_ASSOCIATE_FAILED = &sk7E2
+var CertificateAssociationStatusCode_DISASSOCIATE_IN_PROGRESS = &ssLgb
+var CertificateAssociationStatusCode_DISASSOCIATED = &suwB1
+
+var CertificateAssociationStatusReason = &s8lS0
+var CertificateAssociationStatusReason_code = &s6pMr
+var CertificateAssociationStatusReason_message = &sLtya
+
+var _CertificateAssociationStatusReasonList = &suIz5
+var _CertificateAssociationStatusReasonList_member = &sfVFV
+
+var _CertificateIdentifier = &spLEV
+
+var _ClientToken = &sMQq9
+
+var ConfigurationArchive = &sBHCX
+var ConfigurationArchive_configurationBytes = &sXdzL
+
+var _ConfigurationArchiveBytes = &sLoX8
+
+var ConfigurationFile = &sC3ZL
+var ConfigurationFile_configurationBytes = &sfr8a
+
+var _ConfigurationFileBytes = &s7jw1
+
+var ConfigurationMetadata = &sruFA
+var ConfigurationMetadata_configFileHash = &sUBpF
+var ConfigurationMetadata_configArchiveHash = &sRs1R
+var ConfigurationMetadata_configFileLastUpdatedAt = &suK3t
+var ConfigurationMetadata_configArchiveLastUpdatedAt = &sAxqP
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _CustomerKmsKeyArn = &shDC0
+
+var _IamRoleArn = &sXW48
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _NextToken = &sEW8R
+
+var OperationNotPermittedException = &sKGPL
+var OperationNotPermittedException_message = &skhB0
+
+var PriorRequestNotCompletedException = &so6bE
+var PriorRequestNotCompletedException_message = &s50p7
+
+var _ProxyAttributeDetailsList = &sf7qG
+var _ProxyAttributeDetailsList_member = &sB1Fe
+
+var _ProxyAttributeKey = &s4EQH
+
+var _ProxyAttributeList = &sKYTt
+var _ProxyAttributeList_member = &sY79r
+
+var _ProxyAttributeValue = &sbiFW
+
+var ProxyConfiguration = &siQg6
+var ProxyConfiguration_configurationFile = &sWzrg
+var ProxyConfiguration_configurationArchive = &skmRZ
+
+var ProxyConfigurationUpdateDetails = &st4z2
+var ProxyConfigurationUpdateDetails_newConfigurationMetadata = &sTLr6
+
+var _ProxyIdentifier = &s2Jx5
+
+var ProxyIpAddressingConfiguration = &sZ4rk
+var ProxyIpAddressingConfiguration_ipv4Addressability = &sBSYQ
+var ProxyIpAddressingConfiguration_ipv6Addressability = &sm0Dl
+
+var ProxyIpConfiguration = &sU9J4
+var ProxyIpConfiguration_ipAddressingConfiguration = &svvce
+
+var ProxyIpv4Addressability = &sts2C
+var ProxyIpv4Addressability_OFF = &s8GMZ
+var ProxyIpv4Addressability_INTERNET_FACING = &sfxt3
+var ProxyIpv4Addressability_INTERNAL = &sgHGD
+
+var ProxyIpv6Addressability = &s3oAw
+var ProxyIpv6Addressability_OFF = &s7CGt
+var ProxyIpv6Addressability_INTERNET_FACING = &s4sDB
+var ProxyIpv6Addressability_INTERNAL = &s1Gwl
+
+var _ProxyName = &sAwwj
+
+var ProxyNetworkConfiguration = &stVkI
+var ProxyNetworkConfiguration_ipConfiguration = &shT2i
+var ProxyNetworkConfiguration_vpcConfiguration = &salBL
+
+var ProxyNetworkUserConfiguration = &s5zps
+var ProxyNetworkUserConfiguration_ipConfiguration = &sTkaZ
+var ProxyNetworkUserConfiguration_vpcConfiguration = &sRhUj
+
+var ProxyStatus = &sv685
+var ProxyStatus_code = &sygJs
+var ProxyStatus_reasons = &sLyf7
+
+var ProxyStatusCode = &sxXpT
+var ProxyStatusCode_ACTION_REQUIRED = &sWf1H
+var ProxyStatusCode_ACTIVE = &sgmeK
+var ProxyStatusCode_CREATE_FAILED = &sZhMP
+var ProxyStatusCode_CREATE_IN_PROGRESS = &scq8B
+var ProxyStatusCode_DELETED = &s5zpw
+var ProxyStatusCode_DELETE_IN_PROGRESS = &sGLzv
+var ProxyStatusCode_UPDATE_IN_PROGRESS = &svE7H
+var ProxyStatusCode_CANCEL_UPDATE_IN_PROGRESS = &sPFnq
+
+var ProxyStatusReason = &slZfd
+var ProxyStatusReason_code = &s52KX
+var ProxyStatusReason_target = &sZUXZ
+var ProxyStatusReason_message = &sm5ZS
+
+var _ProxyStatusReasonList = &stkD3
+var _ProxyStatusReasonList_member = &sLAho
+
+var ProxySummary = &s9b0J
+var ProxySummary_arn = &sm10s
+var ProxySummary_name = &sN6al
+var ProxySummary_type = &sPrp3
+var ProxySummary_dnsName = &sRNpS
+var ProxySummary_vpcId = &sEAvo
+var ProxySummary_status = &sVqIN
+var ProxySummary_createdAt = &s65L7
+
+var _ProxySummaryList = &sSCcp
+var _ProxySummaryList_member = &sKmHu
+
+var ProxyType = &sUuT0
+var ProxyType_ENVOY = &sN2CS
+
+var ProxyUpdateDetails = &sJ19H
+var ProxyUpdateDetails_configuration = &sl7lK
+
+var _ProxyUpdateIdentifier = &s0E3v
+
+var ProxyUpdatePropagationStatus = &sfWFU
+var ProxyUpdatePropagationStatus_IN_PROGRESS = &seon7
+var ProxyUpdatePropagationStatus_COMPLETE = &slJZw
+var ProxyUpdatePropagationStatus_SKIPPED = &sN4UR
+var ProxyUpdatePropagationStatus_FAILED = &sqwzY
+var ProxyUpdatePropagationStatus_CANCELLED = &sxjno
+
+var ProxyUpdateState = &sSR2A
+var ProxyUpdateState_validationStatus = &sDKTm
+var ProxyUpdateState_propagationStatus = &svQfD
+var ProxyUpdateState_reasons = &sSQWu
+
+var _ProxyUpdateStateReason = &sl8Pq
+
+var _ProxyUpdateStateReasonList = &sU8hS
+var _ProxyUpdateStateReasonList_member = &sKStS
+
+var ProxyUpdateSummary = &sob1c
+var ProxyUpdateSummary_updateId = &sdWvB
+var ProxyUpdateSummary_type = &s4iwX
+var ProxyUpdateSummary_validationStatus = &s0b8n
+var ProxyUpdateSummary_propagationStatus = &sVfM1
+var ProxyUpdateSummary_submittedAt = &sQUIC
+var ProxyUpdateSummary_validatedAt = &s9Qlj
+var ProxyUpdateSummary_completedAt = &sKg9f
+
+var _ProxyUpdateSummaryList = &sEgau
+var _ProxyUpdateSummaryList_member = &sVFo5
+
+var ProxyUpdateType = &sVBSj
+var ProxyUpdateType_UPDATE_PROXY_CONFIGURATION = &swfQS
+
+var ProxyUpdateValidationStatus = &sK5dj
+var ProxyUpdateValidationStatus_NOT_VALIDATED = &snaDz
+var ProxyUpdateValidationStatus_VALID = &sInqA
+var ProxyUpdateValidationStatus_INVALID = &sDAqo
+
+var _ProxyVersion = &sT3xv
+
+var ProxyVersionSummary = &sVfgC
+var ProxyVersionSummary_type = &shmNe
+var ProxyVersionSummary_version = &supcA
+
+var _ProxyVersionSummaryList = &sj1Zj
+var _ProxyVersionSummaryList_member = &sQwvZ
+
+var ProxyVpcConfiguration = &s1aN2
+var ProxyVpcConfiguration_vpcId = &s852S
+var ProxyVpcConfiguration_availabilityZones = &sS7CG
+var ProxyVpcConfiguration_securityGroups = &sfT7v
+
+var ProxyVpcUserConfiguration = &sn28Z
+var ProxyVpcUserConfiguration_subnets = &s2xRe
+var ProxyVpcUserConfiguration_securityGroups = &sILPT
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var SecurityGroupDetails = &sulEi
+var SecurityGroupDetails_securityGroupId = &sVU8u
+
+var _SecurityGroupDetailsList = &sXmW6
+var _SecurityGroupDetailsList_member = &sf1CP
+
+var _SecurityGroupId = &sGTa8
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+
+var SubnetAndZone = &sghwG
+var SubnetAndZone_subnetId = &sOdbo
+var SubnetAndZone_zoneId = &sPekp
+var SubnetAndZone_zoneName = &s6zhw
+
+var _SubnetAndZoneList = &sQ0TH
+var _SubnetAndZoneList_member = &sqIXN
+
+var SubnetDetails = &sAt9Z
+var SubnetDetails_subnetId = &s89Yq
+
+var _SubnetDetailsList = &sqHAo
+var _SubnetDetailsList_member = &srpei
+
+var _SubnetId = &speDF
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var UpdateProxyVpcConfiguration = &sEo55
+var UpdateProxyVpcConfiguration_subnets = &snhGl
+var UpdateProxyVpcConfiguration_securityGroups = &sEOLO
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _ValidationExceptionMessage = &syiO0
+
+var AssociateCertificateRequest = &speiu
+var AssociateCertificateRequest_proxyIdentifier = &s3np1
+var AssociateCertificateRequest_certificateIdentifier = &sg2Xv
+
+var AssociateCertificateResponse = &sswg6
+var AssociateCertificateResponse_certificateAssociation = &s4m4B
+
+var CreateProxyRequest = &spxZc
+var CreateProxyRequest_name = &savhU
+var CreateProxyRequest_type = &scREm
+var CreateProxyRequest_proxyVersion = &s2JDv
+var CreateProxyRequest_roleArn = &s6Z9g
+var CreateProxyRequest_configuration = &sioFf
+var CreateProxyRequest_networkConfiguration = &sxGy9
+var CreateProxyRequest_attributes = &sOoAV
+var CreateProxyRequest_customerKmsKeyArn = &sC3zW
+var CreateProxyRequest_tags = &s3eiR
+var CreateProxyRequest_clientToken = &sJaAo
+
+var CreateProxyResponse = &sneiZ
+var CreateProxyResponse_arn = &s0FLK
+var CreateProxyResponse_name = &sOrVb
+var CreateProxyResponse_type = &soWKH
+var CreateProxyResponse_proxyVersion = &sRABo
+var CreateProxyResponse_dnsName = &snxDO
+var CreateProxyResponse_roleArn = &so3Ys
+var CreateProxyResponse_networkConfiguration = &s0ldC
+var CreateProxyResponse_status = &smnMZ
+var CreateProxyResponse_configurationMetadata = &s2Fez
+var CreateProxyResponse_createdAt = &sJV3F
+var CreateProxyResponse_customerKmsKeyArn = &ssdlg
+
+var DeleteProxyRequest = &sQGHV
+var DeleteProxyRequest_proxyIdentifier = &s3lN7
+
+var DeleteProxyResponse = &spjrh
+var DeleteProxyResponse_arn = &sT00S
+var DeleteProxyResponse_name = &sdbDF
+var DeleteProxyResponse_status = &spCxt
+
+var DisassociateCertificateRequest = &sCnzB
+var DisassociateCertificateRequest_proxyIdentifier = &sWe5s
+var DisassociateCertificateRequest_certificateIdentifier = &ssoyt
+
+var DisassociateCertificateResponse = &sErnF
+var DisassociateCertificateResponse_certificateAssociation = &sedmi
+
+var GetProxyAttributesRequest = &sghws
+var GetProxyAttributesRequest_proxyIdentifier = &sDiMa
+
+var GetProxyAttributesResponse = &soFwj
+var GetProxyAttributesResponse_attributes = &srI5K
+
+var GetProxyConfigurationContentsRequest = &sHtV3
+var GetProxyConfigurationContentsRequest_proxyIdentifier = &sY9AW
+var GetProxyConfigurationContentsRequest_includeConfigFile = &sGWNJ
+var GetProxyConfigurationContentsRequest_includeConfigArchive = &sSXT6
+
+var GetProxyConfigurationContentsResponse = &spHoy
+var GetProxyConfigurationContentsResponse_configurationFileContents = &sWBjQ
+var GetProxyConfigurationContentsResponse_configurationArchiveContents = &sVDBV
+var GetProxyConfigurationContentsResponse_configurationMetadata = &sJGc8
+var GetProxyConfigurationContentsResponse_customerKmsKeyArn = &s0W5R
+
+var GetProxyRequest = &sB4WQ
+var GetProxyRequest_proxyIdentifier = &sXmHe
+
+var GetProxyResponse = &sx7dD
+var GetProxyResponse_arn = &sPxc1
+var GetProxyResponse_name = &soePU
+var GetProxyResponse_type = &sSnOj
+var GetProxyResponse_proxyVersion = &sVFuQ
+var GetProxyResponse_dnsName = &sBEH0
+var GetProxyResponse_roleArn = &sYnGn
+var GetProxyResponse_networkConfiguration = &spVr0
+var GetProxyResponse_status = &sOQLm
+var GetProxyResponse_configurationMetadata = &sQkHP
+var GetProxyResponse_createdAt = &s9pak
+var GetProxyResponse_customerKmsKeyArn = &smABh
+
+var GetProxyUpdateRequest = &s9YEr
+var GetProxyUpdateRequest_proxyIdentifier = &sqJA2
+var GetProxyUpdateRequest_updateIdentifier = &sOetW
+
+var GetProxyUpdateResponse = &saAuK
+var GetProxyUpdateResponse_proxyArn = &sWp2h
+var GetProxyUpdateResponse_updateId = &spehj
+var GetProxyUpdateResponse_state = &s5Cjb
+var GetProxyUpdateResponse_details = &staSF
+var GetProxyUpdateResponse_submittedAt = &sSSFs
+var GetProxyUpdateResponse_validatedAt = &s6QFK
+var GetProxyUpdateResponse_completedAt = &szQHE
+
+var ListCertificateAssociationsRequest = &sWWxx
+var ListCertificateAssociationsRequest_proxyIdentifier = &s3FTB
+var ListCertificateAssociationsRequest_maxResults = &smMih
+var ListCertificateAssociationsRequest_nextToken = &s1V1H
+
+var ListCertificateAssociationsResponse = &sdoPc
+var ListCertificateAssociationsResponse_items = &seqAC
+var ListCertificateAssociationsResponse_nextToken = &sKaFb
+
+var ListProxiesRequest = &sex5J
+var ListProxiesRequest_maxResults = &sRuxe
+var ListProxiesRequest_nextToken = &sQFfV
+
+var ListProxiesResponse = &sSQLp
+var ListProxiesResponse_items = &skgv1
+var ListProxiesResponse_nextToken = &sAKnj
+
+var ListProxyUpdatesRequest = &smKOv
+var ListProxyUpdatesRequest_proxyIdentifier = &sseeh
+var ListProxyUpdatesRequest_maxResults = &sS3x5
+var ListProxyUpdatesRequest_nextToken = &sNPBJ
+
+var ListProxyUpdatesResponse = &sGydg
+var ListProxyUpdatesResponse_items = &s2eTc
+var ListProxyUpdatesResponse_nextToken = &s6XFT
+
+var ListProxyVersionsRequest = &sKMPp
+var ListProxyVersionsRequest_type = &sZwGL
+var ListProxyVersionsRequest_maxResults = &siZPE
+var ListProxyVersionsRequest_nextToken = &sRaMA
+
+var ListProxyVersionsResponse = &sg4In
+var ListProxyVersionsResponse_items = &sX0VS
+var ListProxyVersionsResponse_nextToken = &s3Gjd
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateProxyAttributesRequest = &smIP6
+var UpdateProxyAttributesRequest_proxyIdentifier = &sRAuB
+var UpdateProxyAttributesRequest_attributes = &sKA5w
+
+var UpdateProxyAttributesResponse = &sboJN
+var UpdateProxyAttributesResponse_attributes = &ss0z0
+
+var UpdateProxyConfigurationRequest = &sdM9S
+var UpdateProxyConfigurationRequest_proxyIdentifier = &sme5R
+var UpdateProxyConfigurationRequest_configurationFile = &sZmYN
+var UpdateProxyConfigurationRequest_configurationArchive = &sD0p0
+var UpdateProxyConfigurationRequest_resetConfigurationArchive = &siYhA
+var UpdateProxyConfigurationRequest_customerKmsKeyArn = &sUcsf
+var UpdateProxyConfigurationRequest_resetCustomerKmsKeyArn = &sC4uN
+
+var UpdateProxyConfigurationResponse = &sOzMN
+var UpdateProxyConfigurationResponse_configurationMetadata = &sNm4v
+var UpdateProxyConfigurationResponse_updateId = &sJp1R
+var UpdateProxyConfigurationResponse_customerKmsKeyArn = &s2b3b
+
+var UpdateProxyNetworkConfigurationRequest = &sN3AL
+var UpdateProxyNetworkConfigurationRequest_proxyIdentifier = &sbUDI
+var UpdateProxyNetworkConfigurationRequest_vpcConfiguration = &sfHaC
+
+var UpdateProxyNetworkConfigurationResponse = &sNlvB
+var UpdateProxyNetworkConfigurationResponse_arn = &sbFy0
+var UpdateProxyNetworkConfigurationResponse_name = &suAoT
+var UpdateProxyNetworkConfigurationResponse_type = &sg4PV
+var UpdateProxyNetworkConfigurationResponse_proxyVersion = &sedzL
+var UpdateProxyNetworkConfigurationResponse_dnsName = &sUnoO
+var UpdateProxyNetworkConfigurationResponse_roleArn = &sl0UA
+var UpdateProxyNetworkConfigurationResponse_networkConfiguration = &s4Bq9
+var UpdateProxyNetworkConfigurationResponse_status = &sFSJ9
+var UpdateProxyNetworkConfigurationResponse_configurationMetadata = &scidZ
+var UpdateProxyNetworkConfigurationResponse_createdAt = &sCR78
+var UpdateProxyNetworkConfigurationResponse_customerKmsKeyArn = &swyZf
+
+var ELBProxy = &smithy.ServiceSchema{Schema: &sA1Sg, Version: "2026-11-20"}

@@ -7,2138 +7,1794 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateApplication                                smithy.SchemaExtensions
-	eCreateEnvironment                                smithy.SchemaExtensions
-	eCreateRoute                                      smithy.SchemaExtensions
-	eCreateService                                    smithy.SchemaExtensions
-	eDeleteApplication                                smithy.SchemaExtensions
-	eDeleteEnvironment                                smithy.SchemaExtensions
-	eDeleteResourcePolicy                             smithy.SchemaExtensions
-	eDeleteRoute                                      smithy.SchemaExtensions
-	eDeleteService                                    smithy.SchemaExtensions
-	eGetApplication                                   smithy.SchemaExtensions
-	eGetEnvironment                                   smithy.SchemaExtensions
-	eGetResourcePolicy                                smithy.SchemaExtensions
-	eGetRoute                                         smithy.SchemaExtensions
-	eGetService                                       smithy.SchemaExtensions
-	eListApplications                                 smithy.SchemaExtensions
-	eListEnvironments                                 smithy.SchemaExtensions
-	eListEnvironmentVpcs                              smithy.SchemaExtensions
-	eListRoutes                                       smithy.SchemaExtensions
-	eListServices                                     smithy.SchemaExtensions
-	eListTagsForResource                              smithy.SchemaExtensions
-	ePutResourcePolicy                                smithy.SchemaExtensions
-	eTagResource                                      smithy.SchemaExtensions
-	eUntagResource                                    smithy.SchemaExtensions
-	eUpdateRoute                                      smithy.SchemaExtensions
-	e_RefactorSpaces                                  smithy.SchemaExtensions
-	eAccessDeniedException                            smithy.SchemaExtensions
-	eAccessDeniedException_Message                    smithy.SchemaExtensions
-	e_AccountId                                       smithy.SchemaExtensions
-	e_AdditionalDetails                               smithy.SchemaExtensions
-	e_AdditionalDetails_key                           smithy.SchemaExtensions
-	e_AdditionalDetails_value                         smithy.SchemaExtensions
-	e_AdditionalDetailsKey                            smithy.SchemaExtensions
-	e_AdditionalDetailsValue                          smithy.SchemaExtensions
-	e_ApiGatewayEndpointType                          smithy.SchemaExtensions
-	e_ApiGatewayId                                    smithy.SchemaExtensions
-	eApiGatewayProxyConfig                            smithy.SchemaExtensions
-	eApiGatewayProxyConfig_ProxyUrl                   smithy.SchemaExtensions
-	eApiGatewayProxyConfig_ApiGatewayId               smithy.SchemaExtensions
-	eApiGatewayProxyConfig_VpcLinkId                  smithy.SchemaExtensions
-	eApiGatewayProxyConfig_NlbArn                     smithy.SchemaExtensions
-	eApiGatewayProxyConfig_NlbName                    smithy.SchemaExtensions
-	eApiGatewayProxyConfig_EndpointType               smithy.SchemaExtensions
-	eApiGatewayProxyConfig_StageName                  smithy.SchemaExtensions
-	eApiGatewayProxyInput                             smithy.SchemaExtensions
-	eApiGatewayProxyInput_EndpointType                smithy.SchemaExtensions
-	eApiGatewayProxyInput_StageName                   smithy.SchemaExtensions
-	eApiGatewayProxySummary                           smithy.SchemaExtensions
-	eApiGatewayProxySummary_ProxyUrl                  smithy.SchemaExtensions
-	eApiGatewayProxySummary_ApiGatewayId              smithy.SchemaExtensions
-	eApiGatewayProxySummary_VpcLinkId                 smithy.SchemaExtensions
-	eApiGatewayProxySummary_NlbArn                    smithy.SchemaExtensions
-	eApiGatewayProxySummary_NlbName                   smithy.SchemaExtensions
-	eApiGatewayProxySummary_EndpointType              smithy.SchemaExtensions
-	eApiGatewayProxySummary_StageName                 smithy.SchemaExtensions
-	e_ApplicationId                                   smithy.SchemaExtensions
-	e_ApplicationName                                 smithy.SchemaExtensions
-	e_ApplicationState                                smithy.SchemaExtensions
-	e_ApplicationSummaries                            smithy.SchemaExtensions
-	e_ApplicationSummaries_member                     smithy.SchemaExtensions
-	eApplicationSummary                               smithy.SchemaExtensions
-	eApplicationSummary_Name                          smithy.SchemaExtensions
-	eApplicationSummary_Arn                           smithy.SchemaExtensions
-	eApplicationSummary_OwnerAccountId                smithy.SchemaExtensions
-	eApplicationSummary_CreatedByAccountId            smithy.SchemaExtensions
-	eApplicationSummary_ApplicationId                 smithy.SchemaExtensions
-	eApplicationSummary_EnvironmentId                 smithy.SchemaExtensions
-	eApplicationSummary_VpcId                         smithy.SchemaExtensions
-	eApplicationSummary_ProxyType                     smithy.SchemaExtensions
-	eApplicationSummary_ApiGatewayProxy               smithy.SchemaExtensions
-	eApplicationSummary_State                         smithy.SchemaExtensions
-	eApplicationSummary_Tags                          smithy.SchemaExtensions
-	eApplicationSummary_Error                         smithy.SchemaExtensions
-	eApplicationSummary_LastUpdatedTime               smithy.SchemaExtensions
-	eApplicationSummary_CreatedTime                   smithy.SchemaExtensions
-	e_Boolean                                         smithy.SchemaExtensions
-	e_CidrBlock                                       smithy.SchemaExtensions
-	e_CidrBlocks                                      smithy.SchemaExtensions
-	e_CidrBlocks_member                               smithy.SchemaExtensions
-	e_ClientToken                                     smithy.SchemaExtensions
-	eConflictException                                smithy.SchemaExtensions
-	eConflictException_Message                        smithy.SchemaExtensions
-	eConflictException_ResourceId                     smithy.SchemaExtensions
-	eConflictException_ResourceType                   smithy.SchemaExtensions
-	eDefaultRouteInput                                smithy.SchemaExtensions
-	eDefaultRouteInput_ActivationState                smithy.SchemaExtensions
-	e_Description                                     smithy.SchemaExtensions
-	e_Ec2TagValue                                     smithy.SchemaExtensions
-	e_EnvironmentId                                   smithy.SchemaExtensions
-	e_EnvironmentName                                 smithy.SchemaExtensions
-	e_EnvironmentState                                smithy.SchemaExtensions
-	e_EnvironmentSummaries                            smithy.SchemaExtensions
-	e_EnvironmentSummaries_member                     smithy.SchemaExtensions
-	eEnvironmentSummary                               smithy.SchemaExtensions
-	eEnvironmentSummary_Name                          smithy.SchemaExtensions
-	eEnvironmentSummary_Arn                           smithy.SchemaExtensions
-	eEnvironmentSummary_Description                   smithy.SchemaExtensions
-	eEnvironmentSummary_EnvironmentId                 smithy.SchemaExtensions
-	eEnvironmentSummary_NetworkFabricType             smithy.SchemaExtensions
-	eEnvironmentSummary_OwnerAccountId                smithy.SchemaExtensions
-	eEnvironmentSummary_TransitGatewayId              smithy.SchemaExtensions
-	eEnvironmentSummary_State                         smithy.SchemaExtensions
-	eEnvironmentSummary_Tags                          smithy.SchemaExtensions
-	eEnvironmentSummary_Error                         smithy.SchemaExtensions
-	eEnvironmentSummary_LastUpdatedTime               smithy.SchemaExtensions
-	eEnvironmentSummary_CreatedTime                   smithy.SchemaExtensions
-	eEnvironmentVpc                                   smithy.SchemaExtensions
-	eEnvironmentVpc_EnvironmentId                     smithy.SchemaExtensions
-	eEnvironmentVpc_VpcId                             smithy.SchemaExtensions
-	eEnvironmentVpc_AccountId                         smithy.SchemaExtensions
-	eEnvironmentVpc_CidrBlocks                        smithy.SchemaExtensions
-	eEnvironmentVpc_VpcName                           smithy.SchemaExtensions
-	eEnvironmentVpc_LastUpdatedTime                   smithy.SchemaExtensions
-	eEnvironmentVpc_CreatedTime                       smithy.SchemaExtensions
-	e_EnvironmentVpcs                                 smithy.SchemaExtensions
-	e_EnvironmentVpcs_member                          smithy.SchemaExtensions
-	e_ErrorCode                                       smithy.SchemaExtensions
-	e_ErrorMessage                                    smithy.SchemaExtensions
-	e_ErrorResourceType                               smithy.SchemaExtensions
-	eErrorResponse                                    smithy.SchemaExtensions
-	eErrorResponse_Code                               smithy.SchemaExtensions
-	eErrorResponse_Message                            smithy.SchemaExtensions
-	eErrorResponse_AccountId                          smithy.SchemaExtensions
-	eErrorResponse_ResourceIdentifier                 smithy.SchemaExtensions
-	eErrorResponse_ResourceType                       smithy.SchemaExtensions
-	eErrorResponse_AdditionalDetails                  smithy.SchemaExtensions
-	e_HttpMethod                                      smithy.SchemaExtensions
-	e_HttpMethods                                     smithy.SchemaExtensions
-	e_HttpMethods_member                              smithy.SchemaExtensions
-	eInternalServerException                          smithy.SchemaExtensions
-	eInternalServerException_Message                  smithy.SchemaExtensions
-	eInvalidResourcePolicyException                   smithy.SchemaExtensions
-	eInvalidResourcePolicyException_Message           smithy.SchemaExtensions
-	e_LambdaArn                                       smithy.SchemaExtensions
-	eLambdaEndpointConfig                             smithy.SchemaExtensions
-	eLambdaEndpointConfig_Arn                         smithy.SchemaExtensions
-	eLambdaEndpointInput                              smithy.SchemaExtensions
-	eLambdaEndpointInput_Arn                          smithy.SchemaExtensions
-	eLambdaEndpointSummary                            smithy.SchemaExtensions
-	eLambdaEndpointSummary_Arn                        smithy.SchemaExtensions
-	e_MaxResults                                      smithy.SchemaExtensions
-	e_NetworkFabricType                               smithy.SchemaExtensions
-	e_NextToken                                       smithy.SchemaExtensions
-	e_NlbArn                                          smithy.SchemaExtensions
-	e_NlbName                                         smithy.SchemaExtensions
-	e_PathResourceToId                                smithy.SchemaExtensions
-	e_PathResourceToId_key                            smithy.SchemaExtensions
-	e_PathResourceToId_value                          smithy.SchemaExtensions
-	e_PathResourceToIdKey                             smithy.SchemaExtensions
-	e_PathResourceToIdValue                           smithy.SchemaExtensions
-	e_PolicyString                                    smithy.SchemaExtensions
-	e_ProxyType                                       smithy.SchemaExtensions
-	e_ResourceArn                                     smithy.SchemaExtensions
-	e_ResourceIdentifier                              smithy.SchemaExtensions
-	eResourceNotFoundException                        smithy.SchemaExtensions
-	eResourceNotFoundException_Message                smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceId             smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceType           smithy.SchemaExtensions
-	e_ResourcePolicyIdentifier                        smithy.SchemaExtensions
-	e_RetryAfterSeconds                               smithy.SchemaExtensions
-	e_RouteActivationState                            smithy.SchemaExtensions
-	e_RouteId                                         smithy.SchemaExtensions
-	e_RouteState                                      smithy.SchemaExtensions
-	e_RouteSummaries                                  smithy.SchemaExtensions
-	e_RouteSummaries_member                           smithy.SchemaExtensions
-	eRouteSummary                                     smithy.SchemaExtensions
-	eRouteSummary_RouteId                             smithy.SchemaExtensions
-	eRouteSummary_Arn                                 smithy.SchemaExtensions
-	eRouteSummary_OwnerAccountId                      smithy.SchemaExtensions
-	eRouteSummary_CreatedByAccountId                  smithy.SchemaExtensions
-	eRouteSummary_RouteType                           smithy.SchemaExtensions
-	eRouteSummary_ServiceId                           smithy.SchemaExtensions
-	eRouteSummary_ApplicationId                       smithy.SchemaExtensions
-	eRouteSummary_EnvironmentId                       smithy.SchemaExtensions
-	eRouteSummary_SourcePath                          smithy.SchemaExtensions
-	eRouteSummary_Methods                             smithy.SchemaExtensions
-	eRouteSummary_IncludeChildPaths                   smithy.SchemaExtensions
-	eRouteSummary_PathResourceToId                    smithy.SchemaExtensions
-	eRouteSummary_State                               smithy.SchemaExtensions
-	eRouteSummary_Tags                                smithy.SchemaExtensions
-	eRouteSummary_Error                               smithy.SchemaExtensions
-	eRouteSummary_LastUpdatedTime                     smithy.SchemaExtensions
-	eRouteSummary_CreatedTime                         smithy.SchemaExtensions
-	eRouteSummary_AppendSourcePath                    smithy.SchemaExtensions
-	e_RouteType                                       smithy.SchemaExtensions
-	e_ServiceEndpointType                             smithy.SchemaExtensions
-	e_ServiceId                                       smithy.SchemaExtensions
-	e_ServiceName                                     smithy.SchemaExtensions
-	eServiceQuotaExceededException                    smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message            smithy.SchemaExtensions
-	eServiceQuotaExceededException_ResourceId         smithy.SchemaExtensions
-	eServiceQuotaExceededException_ResourceType       smithy.SchemaExtensions
-	eServiceQuotaExceededException_QuotaCode          smithy.SchemaExtensions
-	eServiceQuotaExceededException_ServiceCode        smithy.SchemaExtensions
-	e_ServiceState                                    smithy.SchemaExtensions
-	e_ServiceSummaries                                smithy.SchemaExtensions
-	e_ServiceSummaries_member                         smithy.SchemaExtensions
-	eServiceSummary                                   smithy.SchemaExtensions
-	eServiceSummary_ServiceId                         smithy.SchemaExtensions
-	eServiceSummary_Name                              smithy.SchemaExtensions
-	eServiceSummary_Arn                               smithy.SchemaExtensions
-	eServiceSummary_OwnerAccountId                    smithy.SchemaExtensions
-	eServiceSummary_CreatedByAccountId                smithy.SchemaExtensions
-	eServiceSummary_Description                       smithy.SchemaExtensions
-	eServiceSummary_EnvironmentId                     smithy.SchemaExtensions
-	eServiceSummary_ApplicationId                     smithy.SchemaExtensions
-	eServiceSummary_VpcId                             smithy.SchemaExtensions
-	eServiceSummary_EndpointType                      smithy.SchemaExtensions
-	eServiceSummary_UrlEndpoint                       smithy.SchemaExtensions
-	eServiceSummary_LambdaEndpoint                    smithy.SchemaExtensions
-	eServiceSummary_State                             smithy.SchemaExtensions
-	eServiceSummary_Tags                              smithy.SchemaExtensions
-	eServiceSummary_Error                             smithy.SchemaExtensions
-	eServiceSummary_LastUpdatedTime                   smithy.SchemaExtensions
-	eServiceSummary_CreatedTime                       smithy.SchemaExtensions
-	e_StageName                                       smithy.SchemaExtensions
-	e_String                                          smithy.SchemaExtensions
-	e_TagKeys                                         smithy.SchemaExtensions
-	e_TagKeys_member                                  smithy.SchemaExtensions
-	e_TagMap                                          smithy.SchemaExtensions
-	e_TagMap_key                                      smithy.SchemaExtensions
-	e_TagMap_value                                    smithy.SchemaExtensions
-	eThrottlingException                              smithy.SchemaExtensions
-	eThrottlingException_Message                      smithy.SchemaExtensions
-	eThrottlingException_QuotaCode                    smithy.SchemaExtensions
-	eThrottlingException_ServiceCode                  smithy.SchemaExtensions
-	eThrottlingException_RetryAfterSeconds            smithy.SchemaExtensions
-	e_Timestamp                                       smithy.SchemaExtensions
-	e_TransitGatewayId                                smithy.SchemaExtensions
-	e_Uri                                             smithy.SchemaExtensions
-	e_UriPath                                         smithy.SchemaExtensions
-	eUriPathRouteInput                                smithy.SchemaExtensions
-	eUriPathRouteInput_SourcePath                     smithy.SchemaExtensions
-	eUriPathRouteInput_ActivationState                smithy.SchemaExtensions
-	eUriPathRouteInput_Methods                        smithy.SchemaExtensions
-	eUriPathRouteInput_IncludeChildPaths              smithy.SchemaExtensions
-	eUriPathRouteInput_AppendSourcePath               smithy.SchemaExtensions
-	eUrlEndpointConfig                                smithy.SchemaExtensions
-	eUrlEndpointConfig_Url                            smithy.SchemaExtensions
-	eUrlEndpointConfig_HealthUrl                      smithy.SchemaExtensions
-	eUrlEndpointInput                                 smithy.SchemaExtensions
-	eUrlEndpointInput_Url                             smithy.SchemaExtensions
-	eUrlEndpointInput_HealthUrl                       smithy.SchemaExtensions
-	eUrlEndpointSummary                               smithy.SchemaExtensions
-	eUrlEndpointSummary_Url                           smithy.SchemaExtensions
-	eUrlEndpointSummary_HealthUrl                     smithy.SchemaExtensions
-	eValidationException                              smithy.SchemaExtensions
-	eValidationException_Message                      smithy.SchemaExtensions
-	e_VpcId                                           smithy.SchemaExtensions
-	e_VpcLinkId                                       smithy.SchemaExtensions
-	eCreateApplicationRequest                         smithy.SchemaExtensions
-	eCreateApplicationRequest_Name                    smithy.SchemaExtensions
-	eCreateApplicationRequest_EnvironmentIdentifier   smithy.SchemaExtensions
-	eCreateApplicationRequest_VpcId                   smithy.SchemaExtensions
-	eCreateApplicationRequest_ProxyType               smithy.SchemaExtensions
-	eCreateApplicationRequest_ApiGatewayProxy         smithy.SchemaExtensions
-	eCreateApplicationRequest_Tags                    smithy.SchemaExtensions
-	eCreateApplicationRequest_ClientToken             smithy.SchemaExtensions
-	eCreateApplicationResponse                        smithy.SchemaExtensions
-	eCreateApplicationResponse_Name                   smithy.SchemaExtensions
-	eCreateApplicationResponse_Arn                    smithy.SchemaExtensions
-	eCreateApplicationResponse_OwnerAccountId         smithy.SchemaExtensions
-	eCreateApplicationResponse_CreatedByAccountId     smithy.SchemaExtensions
-	eCreateApplicationResponse_ApplicationId          smithy.SchemaExtensions
-	eCreateApplicationResponse_EnvironmentId          smithy.SchemaExtensions
-	eCreateApplicationResponse_VpcId                  smithy.SchemaExtensions
-	eCreateApplicationResponse_ProxyType              smithy.SchemaExtensions
-	eCreateApplicationResponse_ApiGatewayProxy        smithy.SchemaExtensions
-	eCreateApplicationResponse_State                  smithy.SchemaExtensions
-	eCreateApplicationResponse_Tags                   smithy.SchemaExtensions
-	eCreateApplicationResponse_LastUpdatedTime        smithy.SchemaExtensions
-	eCreateApplicationResponse_CreatedTime            smithy.SchemaExtensions
-	eCreateEnvironmentRequest                         smithy.SchemaExtensions
-	eCreateEnvironmentRequest_Name                    smithy.SchemaExtensions
-	eCreateEnvironmentRequest_Description             smithy.SchemaExtensions
-	eCreateEnvironmentRequest_NetworkFabricType       smithy.SchemaExtensions
-	eCreateEnvironmentRequest_Tags                    smithy.SchemaExtensions
-	eCreateEnvironmentRequest_ClientToken             smithy.SchemaExtensions
-	eCreateEnvironmentResponse                        smithy.SchemaExtensions
-	eCreateEnvironmentResponse_Name                   smithy.SchemaExtensions
-	eCreateEnvironmentResponse_Arn                    smithy.SchemaExtensions
-	eCreateEnvironmentResponse_Description            smithy.SchemaExtensions
-	eCreateEnvironmentResponse_EnvironmentId          smithy.SchemaExtensions
-	eCreateEnvironmentResponse_NetworkFabricType      smithy.SchemaExtensions
-	eCreateEnvironmentResponse_OwnerAccountId         smithy.SchemaExtensions
-	eCreateEnvironmentResponse_State                  smithy.SchemaExtensions
-	eCreateEnvironmentResponse_Tags                   smithy.SchemaExtensions
-	eCreateEnvironmentResponse_LastUpdatedTime        smithy.SchemaExtensions
-	eCreateEnvironmentResponse_CreatedTime            smithy.SchemaExtensions
-	eCreateRouteRequest                               smithy.SchemaExtensions
-	eCreateRouteRequest_EnvironmentIdentifier         smithy.SchemaExtensions
-	eCreateRouteRequest_ApplicationIdentifier         smithy.SchemaExtensions
-	eCreateRouteRequest_ServiceIdentifier             smithy.SchemaExtensions
-	eCreateRouteRequest_RouteType                     smithy.SchemaExtensions
-	eCreateRouteRequest_DefaultRoute                  smithy.SchemaExtensions
-	eCreateRouteRequest_UriPathRoute                  smithy.SchemaExtensions
-	eCreateRouteRequest_Tags                          smithy.SchemaExtensions
-	eCreateRouteRequest_ClientToken                   smithy.SchemaExtensions
-	eCreateRouteResponse                              smithy.SchemaExtensions
-	eCreateRouteResponse_RouteId                      smithy.SchemaExtensions
-	eCreateRouteResponse_Arn                          smithy.SchemaExtensions
-	eCreateRouteResponse_OwnerAccountId               smithy.SchemaExtensions
-	eCreateRouteResponse_CreatedByAccountId           smithy.SchemaExtensions
-	eCreateRouteResponse_RouteType                    smithy.SchemaExtensions
-	eCreateRouteResponse_ServiceId                    smithy.SchemaExtensions
-	eCreateRouteResponse_ApplicationId                smithy.SchemaExtensions
-	eCreateRouteResponse_UriPathRoute                 smithy.SchemaExtensions
-	eCreateRouteResponse_State                        smithy.SchemaExtensions
-	eCreateRouteResponse_Tags                         smithy.SchemaExtensions
-	eCreateRouteResponse_LastUpdatedTime              smithy.SchemaExtensions
-	eCreateRouteResponse_CreatedTime                  smithy.SchemaExtensions
-	eCreateServiceRequest                             smithy.SchemaExtensions
-	eCreateServiceRequest_Name                        smithy.SchemaExtensions
-	eCreateServiceRequest_Description                 smithy.SchemaExtensions
-	eCreateServiceRequest_EnvironmentIdentifier       smithy.SchemaExtensions
-	eCreateServiceRequest_ApplicationIdentifier       smithy.SchemaExtensions
-	eCreateServiceRequest_VpcId                       smithy.SchemaExtensions
-	eCreateServiceRequest_EndpointType                smithy.SchemaExtensions
-	eCreateServiceRequest_UrlEndpoint                 smithy.SchemaExtensions
-	eCreateServiceRequest_LambdaEndpoint              smithy.SchemaExtensions
-	eCreateServiceRequest_Tags                        smithy.SchemaExtensions
-	eCreateServiceRequest_ClientToken                 smithy.SchemaExtensions
-	eCreateServiceResponse                            smithy.SchemaExtensions
-	eCreateServiceResponse_ServiceId                  smithy.SchemaExtensions
-	eCreateServiceResponse_Name                       smithy.SchemaExtensions
-	eCreateServiceResponse_Arn                        smithy.SchemaExtensions
-	eCreateServiceResponse_OwnerAccountId             smithy.SchemaExtensions
-	eCreateServiceResponse_CreatedByAccountId         smithy.SchemaExtensions
-	eCreateServiceResponse_Description                smithy.SchemaExtensions
-	eCreateServiceResponse_EnvironmentId              smithy.SchemaExtensions
-	eCreateServiceResponse_ApplicationId              smithy.SchemaExtensions
-	eCreateServiceResponse_VpcId                      smithy.SchemaExtensions
-	eCreateServiceResponse_EndpointType               smithy.SchemaExtensions
-	eCreateServiceResponse_UrlEndpoint                smithy.SchemaExtensions
-	eCreateServiceResponse_LambdaEndpoint             smithy.SchemaExtensions
-	eCreateServiceResponse_State                      smithy.SchemaExtensions
-	eCreateServiceResponse_Tags                       smithy.SchemaExtensions
-	eCreateServiceResponse_LastUpdatedTime            smithy.SchemaExtensions
-	eCreateServiceResponse_CreatedTime                smithy.SchemaExtensions
-	eDeleteApplicationRequest                         smithy.SchemaExtensions
-	eDeleteApplicationRequest_EnvironmentIdentifier   smithy.SchemaExtensions
-	eDeleteApplicationRequest_ApplicationIdentifier   smithy.SchemaExtensions
-	eDeleteApplicationResponse                        smithy.SchemaExtensions
-	eDeleteApplicationResponse_Name                   smithy.SchemaExtensions
-	eDeleteApplicationResponse_Arn                    smithy.SchemaExtensions
-	eDeleteApplicationResponse_ApplicationId          smithy.SchemaExtensions
-	eDeleteApplicationResponse_EnvironmentId          smithy.SchemaExtensions
-	eDeleteApplicationResponse_State                  smithy.SchemaExtensions
-	eDeleteApplicationResponse_LastUpdatedTime        smithy.SchemaExtensions
-	eDeleteEnvironmentRequest                         smithy.SchemaExtensions
-	eDeleteEnvironmentRequest_EnvironmentIdentifier   smithy.SchemaExtensions
-	eDeleteEnvironmentResponse                        smithy.SchemaExtensions
-	eDeleteEnvironmentResponse_Name                   smithy.SchemaExtensions
-	eDeleteEnvironmentResponse_Arn                    smithy.SchemaExtensions
-	eDeleteEnvironmentResponse_EnvironmentId          smithy.SchemaExtensions
-	eDeleteEnvironmentResponse_State                  smithy.SchemaExtensions
-	eDeleteEnvironmentResponse_LastUpdatedTime        smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest                      smithy.SchemaExtensions
-	eDeleteResourcePolicyRequest_Identifier           smithy.SchemaExtensions
-	eDeleteResourcePolicyResponse                     smithy.SchemaExtensions
-	eDeleteRouteRequest                               smithy.SchemaExtensions
-	eDeleteRouteRequest_EnvironmentIdentifier         smithy.SchemaExtensions
-	eDeleteRouteRequest_ApplicationIdentifier         smithy.SchemaExtensions
-	eDeleteRouteRequest_RouteIdentifier               smithy.SchemaExtensions
-	eDeleteRouteResponse                              smithy.SchemaExtensions
-	eDeleteRouteResponse_RouteId                      smithy.SchemaExtensions
-	eDeleteRouteResponse_Arn                          smithy.SchemaExtensions
-	eDeleteRouteResponse_ServiceId                    smithy.SchemaExtensions
-	eDeleteRouteResponse_ApplicationId                smithy.SchemaExtensions
-	eDeleteRouteResponse_State                        smithy.SchemaExtensions
-	eDeleteRouteResponse_LastUpdatedTime              smithy.SchemaExtensions
-	eDeleteServiceRequest                             smithy.SchemaExtensions
-	eDeleteServiceRequest_EnvironmentIdentifier       smithy.SchemaExtensions
-	eDeleteServiceRequest_ApplicationIdentifier       smithy.SchemaExtensions
-	eDeleteServiceRequest_ServiceIdentifier           smithy.SchemaExtensions
-	eDeleteServiceResponse                            smithy.SchemaExtensions
-	eDeleteServiceResponse_ServiceId                  smithy.SchemaExtensions
-	eDeleteServiceResponse_Name                       smithy.SchemaExtensions
-	eDeleteServiceResponse_Arn                        smithy.SchemaExtensions
-	eDeleteServiceResponse_EnvironmentId              smithy.SchemaExtensions
-	eDeleteServiceResponse_ApplicationId              smithy.SchemaExtensions
-	eDeleteServiceResponse_State                      smithy.SchemaExtensions
-	eDeleteServiceResponse_LastUpdatedTime            smithy.SchemaExtensions
-	eGetApplicationRequest                            smithy.SchemaExtensions
-	eGetApplicationRequest_EnvironmentIdentifier      smithy.SchemaExtensions
-	eGetApplicationRequest_ApplicationIdentifier      smithy.SchemaExtensions
-	eGetApplicationResponse                           smithy.SchemaExtensions
-	eGetApplicationResponse_Name                      smithy.SchemaExtensions
-	eGetApplicationResponse_Arn                       smithy.SchemaExtensions
-	eGetApplicationResponse_OwnerAccountId            smithy.SchemaExtensions
-	eGetApplicationResponse_CreatedByAccountId        smithy.SchemaExtensions
-	eGetApplicationResponse_ApplicationId             smithy.SchemaExtensions
-	eGetApplicationResponse_EnvironmentId             smithy.SchemaExtensions
-	eGetApplicationResponse_VpcId                     smithy.SchemaExtensions
-	eGetApplicationResponse_ProxyType                 smithy.SchemaExtensions
-	eGetApplicationResponse_ApiGatewayProxy           smithy.SchemaExtensions
-	eGetApplicationResponse_State                     smithy.SchemaExtensions
-	eGetApplicationResponse_Tags                      smithy.SchemaExtensions
-	eGetApplicationResponse_Error                     smithy.SchemaExtensions
-	eGetApplicationResponse_LastUpdatedTime           smithy.SchemaExtensions
-	eGetApplicationResponse_CreatedTime               smithy.SchemaExtensions
-	eGetEnvironmentRequest                            smithy.SchemaExtensions
-	eGetEnvironmentRequest_EnvironmentIdentifier      smithy.SchemaExtensions
-	eGetEnvironmentResponse                           smithy.SchemaExtensions
-	eGetEnvironmentResponse_Name                      smithy.SchemaExtensions
-	eGetEnvironmentResponse_Arn                       smithy.SchemaExtensions
-	eGetEnvironmentResponse_Description               smithy.SchemaExtensions
-	eGetEnvironmentResponse_EnvironmentId             smithy.SchemaExtensions
-	eGetEnvironmentResponse_NetworkFabricType         smithy.SchemaExtensions
-	eGetEnvironmentResponse_OwnerAccountId            smithy.SchemaExtensions
-	eGetEnvironmentResponse_TransitGatewayId          smithy.SchemaExtensions
-	eGetEnvironmentResponse_State                     smithy.SchemaExtensions
-	eGetEnvironmentResponse_Tags                      smithy.SchemaExtensions
-	eGetEnvironmentResponse_Error                     smithy.SchemaExtensions
-	eGetEnvironmentResponse_LastUpdatedTime           smithy.SchemaExtensions
-	eGetEnvironmentResponse_CreatedTime               smithy.SchemaExtensions
-	eGetResourcePolicyRequest                         smithy.SchemaExtensions
-	eGetResourcePolicyRequest_Identifier              smithy.SchemaExtensions
-	eGetResourcePolicyResponse                        smithy.SchemaExtensions
-	eGetResourcePolicyResponse_Policy                 smithy.SchemaExtensions
-	eGetRouteRequest                                  smithy.SchemaExtensions
-	eGetRouteRequest_EnvironmentIdentifier            smithy.SchemaExtensions
-	eGetRouteRequest_ApplicationIdentifier            smithy.SchemaExtensions
-	eGetRouteRequest_RouteIdentifier                  smithy.SchemaExtensions
-	eGetRouteResponse                                 smithy.SchemaExtensions
-	eGetRouteResponse_RouteId                         smithy.SchemaExtensions
-	eGetRouteResponse_Arn                             smithy.SchemaExtensions
-	eGetRouteResponse_OwnerAccountId                  smithy.SchemaExtensions
-	eGetRouteResponse_CreatedByAccountId              smithy.SchemaExtensions
-	eGetRouteResponse_RouteType                       smithy.SchemaExtensions
-	eGetRouteResponse_ServiceId                       smithy.SchemaExtensions
-	eGetRouteResponse_ApplicationId                   smithy.SchemaExtensions
-	eGetRouteResponse_EnvironmentId                   smithy.SchemaExtensions
-	eGetRouteResponse_SourcePath                      smithy.SchemaExtensions
-	eGetRouteResponse_Methods                         smithy.SchemaExtensions
-	eGetRouteResponse_IncludeChildPaths               smithy.SchemaExtensions
-	eGetRouteResponse_PathResourceToId                smithy.SchemaExtensions
-	eGetRouteResponse_State                           smithy.SchemaExtensions
-	eGetRouteResponse_Tags                            smithy.SchemaExtensions
-	eGetRouteResponse_Error                           smithy.SchemaExtensions
-	eGetRouteResponse_LastUpdatedTime                 smithy.SchemaExtensions
-	eGetRouteResponse_CreatedTime                     smithy.SchemaExtensions
-	eGetRouteResponse_AppendSourcePath                smithy.SchemaExtensions
-	eGetServiceRequest                                smithy.SchemaExtensions
-	eGetServiceRequest_EnvironmentIdentifier          smithy.SchemaExtensions
-	eGetServiceRequest_ApplicationIdentifier          smithy.SchemaExtensions
-	eGetServiceRequest_ServiceIdentifier              smithy.SchemaExtensions
-	eGetServiceResponse                               smithy.SchemaExtensions
-	eGetServiceResponse_ServiceId                     smithy.SchemaExtensions
-	eGetServiceResponse_Name                          smithy.SchemaExtensions
-	eGetServiceResponse_Arn                           smithy.SchemaExtensions
-	eGetServiceResponse_OwnerAccountId                smithy.SchemaExtensions
-	eGetServiceResponse_CreatedByAccountId            smithy.SchemaExtensions
-	eGetServiceResponse_Description                   smithy.SchemaExtensions
-	eGetServiceResponse_EnvironmentId                 smithy.SchemaExtensions
-	eGetServiceResponse_ApplicationId                 smithy.SchemaExtensions
-	eGetServiceResponse_VpcId                         smithy.SchemaExtensions
-	eGetServiceResponse_EndpointType                  smithy.SchemaExtensions
-	eGetServiceResponse_UrlEndpoint                   smithy.SchemaExtensions
-	eGetServiceResponse_LambdaEndpoint                smithy.SchemaExtensions
-	eGetServiceResponse_State                         smithy.SchemaExtensions
-	eGetServiceResponse_Tags                          smithy.SchemaExtensions
-	eGetServiceResponse_Error                         smithy.SchemaExtensions
-	eGetServiceResponse_LastUpdatedTime               smithy.SchemaExtensions
-	eGetServiceResponse_CreatedTime                   smithy.SchemaExtensions
-	eListApplicationsRequest                          smithy.SchemaExtensions
-	eListApplicationsRequest_EnvironmentIdentifier    smithy.SchemaExtensions
-	eListApplicationsRequest_NextToken                smithy.SchemaExtensions
-	eListApplicationsRequest_MaxResults               smithy.SchemaExtensions
-	eListApplicationsResponse                         smithy.SchemaExtensions
-	eListApplicationsResponse_ApplicationSummaryList  smithy.SchemaExtensions
-	eListApplicationsResponse_NextToken               smithy.SchemaExtensions
-	eListEnvironmentsRequest                          smithy.SchemaExtensions
-	eListEnvironmentsRequest_NextToken                smithy.SchemaExtensions
-	eListEnvironmentsRequest_MaxResults               smithy.SchemaExtensions
-	eListEnvironmentsResponse                         smithy.SchemaExtensions
-	eListEnvironmentsResponse_EnvironmentSummaryList  smithy.SchemaExtensions
-	eListEnvironmentsResponse_NextToken               smithy.SchemaExtensions
-	eListEnvironmentVpcsRequest                       smithy.SchemaExtensions
-	eListEnvironmentVpcsRequest_EnvironmentIdentifier smithy.SchemaExtensions
-	eListEnvironmentVpcsRequest_NextToken             smithy.SchemaExtensions
-	eListEnvironmentVpcsRequest_MaxResults            smithy.SchemaExtensions
-	eListEnvironmentVpcsResponse                      smithy.SchemaExtensions
-	eListEnvironmentVpcsResponse_EnvironmentVpcList   smithy.SchemaExtensions
-	eListEnvironmentVpcsResponse_NextToken            smithy.SchemaExtensions
-	eListRoutesRequest                                smithy.SchemaExtensions
-	eListRoutesRequest_EnvironmentIdentifier          smithy.SchemaExtensions
-	eListRoutesRequest_ApplicationIdentifier          smithy.SchemaExtensions
-	eListRoutesRequest_NextToken                      smithy.SchemaExtensions
-	eListRoutesRequest_MaxResults                     smithy.SchemaExtensions
-	eListRoutesResponse                               smithy.SchemaExtensions
-	eListRoutesResponse_RouteSummaryList              smithy.SchemaExtensions
-	eListRoutesResponse_NextToken                     smithy.SchemaExtensions
-	eListServicesRequest                              smithy.SchemaExtensions
-	eListServicesRequest_EnvironmentIdentifier        smithy.SchemaExtensions
-	eListServicesRequest_ApplicationIdentifier        smithy.SchemaExtensions
-	eListServicesRequest_NextToken                    smithy.SchemaExtensions
-	eListServicesRequest_MaxResults                   smithy.SchemaExtensions
-	eListServicesResponse                             smithy.SchemaExtensions
-	eListServicesResponse_ServiceSummaryList          smithy.SchemaExtensions
-	eListServicesResponse_NextToken                   smithy.SchemaExtensions
-	eListTagsForResourceRequest                       smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn           smithy.SchemaExtensions
-	eListTagsForResourceResponse                      smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                 smithy.SchemaExtensions
-	ePutResourcePolicyRequest                         smithy.SchemaExtensions
-	ePutResourcePolicyRequest_ResourceArn             smithy.SchemaExtensions
-	ePutResourcePolicyRequest_Policy                  smithy.SchemaExtensions
-	ePutResourcePolicyResponse                        smithy.SchemaExtensions
-	eTagResourceRequest                               smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                   smithy.SchemaExtensions
-	eTagResourceRequest_Tags                          smithy.SchemaExtensions
-	eTagResourceResponse                              smithy.SchemaExtensions
-	eUntagResourceRequest                             smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                 smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                     smithy.SchemaExtensions
-	eUntagResourceResponse                            smithy.SchemaExtensions
-	eUpdateRouteRequest                               smithy.SchemaExtensions
-	eUpdateRouteRequest_EnvironmentIdentifier         smithy.SchemaExtensions
-	eUpdateRouteRequest_ApplicationIdentifier         smithy.SchemaExtensions
-	eUpdateRouteRequest_RouteIdentifier               smithy.SchemaExtensions
-	eUpdateRouteRequest_ActivationState               smithy.SchemaExtensions
-	eUpdateRouteResponse                              smithy.SchemaExtensions
-	eUpdateRouteResponse_RouteId                      smithy.SchemaExtensions
-	eUpdateRouteResponse_Arn                          smithy.SchemaExtensions
-	eUpdateRouteResponse_ServiceId                    smithy.SchemaExtensions
-	eUpdateRouteResponse_ApplicationId                smithy.SchemaExtensions
-	eUpdateRouteResponse_State                        smithy.SchemaExtensions
-	eUpdateRouteResponse_LastUpdatedTime              smithy.SchemaExtensions
+const ns = "com.amazonaws.migrationhubrefactorspaces"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateApplication              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CreateApplication"}
-	iCreateEnvironment              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CreateEnvironment"}
-	iCreateRoute                    = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CreateRoute"}
-	iCreateService                  = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CreateService"}
-	iDeleteApplication              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteApplication"}
-	iDeleteEnvironment              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteEnvironment"}
-	iDeleteResourcePolicy           = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteResourcePolicy"}
-	iDeleteRoute                    = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteRoute"}
-	iDeleteService                  = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteService"}
-	iGetApplication                 = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetApplication"}
-	iGetEnvironment                 = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetEnvironment"}
-	iGetResourcePolicy              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetResourcePolicy"}
-	iGetRoute                       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetRoute"}
-	iGetService                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetService"}
-	iListApplications               = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListApplications"}
-	iListEnvironments               = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListEnvironments"}
-	iListEnvironmentVpcs            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListEnvironmentVpcs"}
-	iListRoutes                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListRoutes"}
-	iListServices                   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListServices"}
-	iListTagsForResource            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListTagsForResource"}
-	iPutResourcePolicy              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "PutResourcePolicy"}
-	iTagResource                    = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "TagResource"}
-	iUntagResource                  = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "UntagResource"}
-	iUpdateRoute                    = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "UpdateRoute"}
-	i_RefactorSpaces                = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "RefactorSpaces"}
-	iAccessDeniedException          = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "AccessDeniedException"}
-	i_AccountId                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "AccountId"}
-	i_AdditionalDetails             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "AdditionalDetails"}
-	i_AdditionalDetailsKey          = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "AdditionalDetailsKey"}
-	i_AdditionalDetailsValue        = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "AdditionalDetailsValue"}
-	i_ApiGatewayEndpointType        = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ApiGatewayEndpointType"}
-	i_ApiGatewayId                  = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ApiGatewayId"}
-	iApiGatewayProxyConfig          = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ApiGatewayProxyConfig"}
-	iApiGatewayProxyInput           = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ApiGatewayProxyInput"}
-	iApiGatewayProxySummary         = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ApiGatewayProxySummary"}
-	i_ApplicationId                 = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ApplicationId"}
-	i_ApplicationName               = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ApplicationName"}
-	i_ApplicationState              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ApplicationState"}
-	i_ApplicationSummaries          = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ApplicationSummaries"}
-	iApplicationSummary             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ApplicationSummary"}
-	i_Boolean                       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "Boolean"}
-	i_CidrBlock                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CidrBlock"}
-	i_CidrBlocks                    = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CidrBlocks"}
-	i_ClientToken                   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ClientToken"}
-	iConflictException              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ConflictException"}
-	iDefaultRouteInput              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DefaultRouteInput"}
-	i_Description                   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "Description"}
-	i_Ec2TagValue                   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "Ec2TagValue"}
-	i_EnvironmentId                 = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "EnvironmentId"}
-	i_EnvironmentName               = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "EnvironmentName"}
-	i_EnvironmentState              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "EnvironmentState"}
-	i_EnvironmentSummaries          = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "EnvironmentSummaries"}
-	iEnvironmentSummary             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "EnvironmentSummary"}
-	iEnvironmentVpc                 = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "EnvironmentVpc"}
-	i_EnvironmentVpcs               = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "EnvironmentVpcs"}
-	i_ErrorCode                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ErrorCode"}
-	i_ErrorMessage                  = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ErrorMessage"}
-	i_ErrorResourceType             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ErrorResourceType"}
-	iErrorResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ErrorResponse"}
-	i_HttpMethod                    = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "HttpMethod"}
-	i_HttpMethods                   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "HttpMethods"}
-	iInternalServerException        = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "InternalServerException"}
-	iInvalidResourcePolicyException = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "InvalidResourcePolicyException"}
-	i_LambdaArn                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "LambdaArn"}
-	iLambdaEndpointConfig           = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "LambdaEndpointConfig"}
-	iLambdaEndpointInput            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "LambdaEndpointInput"}
-	iLambdaEndpointSummary          = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "LambdaEndpointSummary"}
-	i_MaxResults                    = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "MaxResults"}
-	i_NetworkFabricType             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "NetworkFabricType"}
-	i_NextToken                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "NextToken"}
-	i_NlbArn                        = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "NlbArn"}
-	i_NlbName                       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "NlbName"}
-	i_PathResourceToId              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "PathResourceToId"}
-	i_PathResourceToIdKey           = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "PathResourceToIdKey"}
-	i_PathResourceToIdValue         = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "PathResourceToIdValue"}
-	i_PolicyString                  = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "PolicyString"}
-	i_ProxyType                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ProxyType"}
-	i_ResourceArn                   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ResourceArn"}
-	i_ResourceIdentifier            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ResourceIdentifier"}
-	iResourceNotFoundException      = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ResourceNotFoundException"}
-	i_ResourcePolicyIdentifier      = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ResourcePolicyIdentifier"}
-	i_RetryAfterSeconds             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "RetryAfterSeconds"}
-	i_RouteActivationState          = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "RouteActivationState"}
-	i_RouteId                       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "RouteId"}
-	i_RouteState                    = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "RouteState"}
-	i_RouteSummaries                = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "RouteSummaries"}
-	iRouteSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "RouteSummary"}
-	i_RouteType                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "RouteType"}
-	i_ServiceEndpointType           = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ServiceEndpointType"}
-	i_ServiceId                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ServiceId"}
-	i_ServiceName                   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ServiceName"}
-	iServiceQuotaExceededException  = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ServiceQuotaExceededException"}
-	i_ServiceState                  = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ServiceState"}
-	i_ServiceSummaries              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ServiceSummaries"}
-	iServiceSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ServiceSummary"}
-	i_StageName                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "StageName"}
-	i_String                        = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "String"}
-	i_TagKeys                       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "TagKeys"}
-	i_TagMap                        = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "TagMap"}
-	iThrottlingException            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ThrottlingException"}
-	i_Timestamp                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "Timestamp"}
-	i_TransitGatewayId              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "TransitGatewayId"}
-	i_Uri                           = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "Uri"}
-	i_UriPath                       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "UriPath"}
-	iUriPathRouteInput              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "UriPathRouteInput"}
-	iUrlEndpointConfig              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "UrlEndpointConfig"}
-	iUrlEndpointInput               = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "UrlEndpointInput"}
-	iUrlEndpointSummary             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "UrlEndpointSummary"}
-	iValidationException            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ValidationException"}
-	i_VpcId                         = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "VpcId"}
-	i_VpcLinkId                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "VpcLinkId"}
-	iCreateApplicationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CreateApplicationRequest"}
-	iCreateApplicationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CreateApplicationResponse"}
-	iCreateEnvironmentRequest       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CreateEnvironmentRequest"}
-	iCreateEnvironmentResponse      = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CreateEnvironmentResponse"}
-	iCreateRouteRequest             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CreateRouteRequest"}
-	iCreateRouteResponse            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CreateRouteResponse"}
-	iCreateServiceRequest           = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CreateServiceRequest"}
-	iCreateServiceResponse          = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "CreateServiceResponse"}
-	iDeleteApplicationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteApplicationRequest"}
-	iDeleteApplicationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteApplicationResponse"}
-	iDeleteEnvironmentRequest       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteEnvironmentRequest"}
-	iDeleteEnvironmentResponse      = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteEnvironmentResponse"}
-	iDeleteResourcePolicyRequest    = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteResourcePolicyRequest"}
-	iDeleteResourcePolicyResponse   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteResourcePolicyResponse"}
-	iDeleteRouteRequest             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteRouteRequest"}
-	iDeleteRouteResponse            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteRouteResponse"}
-	iDeleteServiceRequest           = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteServiceRequest"}
-	iDeleteServiceResponse          = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "DeleteServiceResponse"}
-	iGetApplicationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetApplicationRequest"}
-	iGetApplicationResponse         = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetApplicationResponse"}
-	iGetEnvironmentRequest          = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetEnvironmentRequest"}
-	iGetEnvironmentResponse         = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetEnvironmentResponse"}
-	iGetResourcePolicyRequest       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetResourcePolicyRequest"}
-	iGetResourcePolicyResponse      = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetResourcePolicyResponse"}
-	iGetRouteRequest                = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetRouteRequest"}
-	iGetRouteResponse               = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetRouteResponse"}
-	iGetServiceRequest              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetServiceRequest"}
-	iGetServiceResponse             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "GetServiceResponse"}
-	iListApplicationsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListApplicationsRequest"}
-	iListApplicationsResponse       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListApplicationsResponse"}
-	iListEnvironmentsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListEnvironmentsRequest"}
-	iListEnvironmentsResponse       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListEnvironmentsResponse"}
-	iListEnvironmentVpcsRequest     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListEnvironmentVpcsRequest"}
-	iListEnvironmentVpcsResponse    = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListEnvironmentVpcsResponse"}
-	iListRoutesRequest              = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListRoutesRequest"}
-	iListRoutesResponse             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListRoutesResponse"}
-	iListServicesRequest            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListServicesRequest"}
-	iListServicesResponse           = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListServicesResponse"}
-	iListTagsForResourceRequest     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse    = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "ListTagsForResourceResponse"}
-	iPutResourcePolicyRequest       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "PutResourcePolicyRequest"}
-	iPutResourcePolicyResponse      = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "PutResourcePolicyResponse"}
-	iTagResourceRequest             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "TagResourceRequest"}
-	iTagResourceResponse            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "TagResourceResponse"}
-	iUntagResourceRequest           = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "UntagResourceRequest"}
-	iUntagResourceResponse          = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "UntagResourceResponse"}
-	iUpdateRouteRequest             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "UpdateRouteRequest"}
-	iUpdateRouteResponse            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubrefactorspaces", Name: "UpdateRouteResponse"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/environments/{EnvironmentIdentifier}/applications",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e3gdN,
+	erm17,
+	eUf6d,
+	eEohG,
+	eE6nC,
+	e6PRf,
+	e3kzo,
+	endYC,
+	eSKyh,
+	e6YBE,
+	e8Qmn,
+	ebnaL,
+	eIe4w,
+	eD06E,
+	evyQH,
+	enuhj,
+	embjA,
+	el2y5,
+	eJ36r,
+	eM9Sf,
+	eoTjO,
+	eTF9d,
+	edZFM,
+	eHwXa,
+	e4qZr,
+	erhKV, exSnA,
+	eB6R6,
+	eeKNL, eCBQR, eC7tj,
+	eAuc6,
+	eh74w,
+	eZb6n,
+	e9Ulk,
+	eepzP, evLq4, ebSNR, es9sq, eIykM, eX3Rb, ePXhW, eJiYh,
+	eY5x7, ekGoJ, eG4Pj,
+	ezUM5, eKych, e1LeT, edjow, ec3oW, ek9lu, eePyh, et8jy,
+	eDU8A,
+	evCPf,
+	erDrh,
+	eJx5Y, evvTW,
+	ennph, ei0AN, eAUst, edrpN, eRpQS, e2lRe, eRj6N, exyGn, ejQs5, eZx7n, enJG9, ezWnW, eQ41P, encvt, euQTj,
+	eQ92R,
+	eYIOP,
+	eA69G, eDfLr,
+	eMQq9,
+	erXRE, eNc7w, eq6sr, eYDjQ,
+	eePuR, eJPve,
+	eaKgY,
+	eHAL7,
+	eRgdw,
+	eGJ2L,
+	eDWnM,
+	e1x46, eJRqf,
+	eh7QT, eDBAE, e40ts, eQZ1G, eRAoX, ejgrJ, eqyuO, e2fTd, ek989, ekTiK, ePqHU, e6R2I, e9YLd,
+	eqBW1, ei5Ko, eKWRP, ehWUd, eFcty, eBbgS, eZii9, ec3L6,
+	e1Mjq, erwZn,
+	ew8IN,
+	euPT3,
+	ewzbU,
+	e5mk5, e5EJT, e5qfO, eUNL1, emIXB, esaVP, ewooM,
+	eCNrc,
+	etABl, ePGmr,
+	ew1MU, evx6u,
+	eSWjo, eiC8Z,
+	eFToF,
+	ewvYF, ejedq,
+	eyZix, e2DAp,
+	eqXTs, edIv8,
+	eXYwW,
+	elp2u,
+	eEW8R,
+	eL4SE,
+	e6x5h,
+	eJ16i, e3eoF, eKxbU,
+	escoX,
+	e5Kul,
+	ePo3D,
+	ePu4Y,
+	eL3Ec,
+	ePXC9,
+	evunP, eYgrR, ePVt0, ezgDS,
+	eiVLk,
+	eidPf,
+	esmUQ,
+	eAq7G,
+	eVzjy,
+	ehM2m, envzP,
+	eLfIO, eOAbT, eeQWk, ekF8T, ebHGn, erAhe, e6Q2Z, e28dk, eK3au, eJu77, ePki6, eGkJE, eQoRh, e4OGj, eyc0E, e14oF, egsWa, eq3UV, ek1QH,
+	eCuld,
+	eFpI3,
+	eyqf5,
+	enNyI,
+	e0a0b, eCqnO, eqrVz, eMaID, ee66I, eXda2,
+	eFUXf,
+	eRvZv, ecoBi,
+	e2flm, eP5Mc, eFNoc, e3DDa, eCGV6, et9OL, erlLA, evwW4, eRHsZ, ecB4Y, eYMWu, eNlJF, etiv5, e6XNi, efH4e, eTlcN, eROO6, egerN,
+	eZtfx,
+	eLdlk,
+	eZ7sN, eliN7,
+	e3suJ, eKVhH, eC7qN,
+	eOkKV, emGb8, esNRa, eh3rv, eYM1G,
+	enIVj,
+	ePoa9,
+	e2NH3,
+	e3gcE,
+	eRVuU, e2z0t, eXT7p, et04S, e0pkt, ei7U9,
+	e5vkh, eDgOq, eqmH9,
+	eL3bK, eGWso, eSpT3,
+	e7seN, eMY8A, eCDun,
+	eOfYK, ed9Ix,
+	ebhaQ,
+	e8vgP,
+	extqj, ekDP8, epdQV, eZUKr, eyOzl, euvwl, eE8FS, eeMtr,
+	eRjpK, ezT16, enX9g, eEYR0, eiip9, e9sZv, eSeL1, eXfZ4, eBKCE, e3QgW, elinF, e5b4m, epmaT, eWSyk,
+	e2igb, ekA7y, ej9gG, eb5Jg, eNyBY, eiwb0,
+	eHWKI, ebVua, eAVGQ, e5XyD, eC4CJ, eUWI8, eVH9K, eSAvh, edApY, eKcMc, eQ7zi,
+	evJmY, ewpUh, eXkSe, e680r, eERG4, eSckJ, en0O6, eKfuX, e2hEH,
+	eqHU8, e052M, e4GMx, eBqVe, efM9W, eaT60, eTOgT, eqDkK, e2js2, elits, e6g5C, eX73i, efKL8,
+	e9JLo, eLsCR, ecNvc, eeCNF, eDN2F, eC9nd, eoqnN, e7jss, eeBJV, ehR2m, eUJN7,
+	eyRc0, ez5mL, eYARp, eEe1q, eQ1Hq, eHzaE, eFyoF, eLEnm, eWDpz, e8jl0, eiggg, eq9IH, eKKjy, eT0ei, eRg7w, e81TJ, eMcpa,
+	eU60K, eBNLq, eThBh,
+	ehn6N, eMjMg, e24Et, ecipS, ebqqb, erIsO, evxY7,
+	eNATt, ekKwy,
+	erT1t, enTWg, eVsOH, eUm8P, eUrtL, eMRwR,
+	egsIJ, ebY6e,
+	egnOp,
+	eSHhr, exz96, eDJUh, eh7zH,
+	eciz4, ef1SQ, en81n, eUCum, eOD7D, enC5K, eDg1F,
+	eI9Ux, eritf, e0luS, e6Sfz,
+	eFIv1, epdPE, eBXTh, emZMt, exN3B, e4h1d, e35Zm, eC25b,
+	eOhYn, eBOZg, e3Xzm,
+	ezCWs, eWAtd, egx0T, evJXm, eBAry, eYsNy, e5ydd, e45lt, eof3O, eDYmU, ebrXH, eOeck, eEGCN, euK4U, e6daQ,
+	e2a79, ePFSq,
+	ePjle, eDEX0, ezwrl, eR11D, ePep2, efUE2, es40w, ehBQX, ermsJ, eCSfz, ewqUu, ebZTI, eadKV,
+	eibBv, eSgig,
+	ePhhM, etb1S,
+	ejGTH, eQuuK, eqimY, ef0Ak,
+	eyj8F, eJ8Jn, ewHW4, e1CDg, e819z, eFM9C, eGRmG, eLn8Z, eWzP0, eD88r, ejXbm, eVzl5, eBkio, eiFN2, eotj3, e6xEG, eKBcd, eBMz8, eBC79,
+	eKA7s, e1GpG, ec49n, eJhkO,
+	eYn7W, eaITe, eiarx, ef27U, eoWO4, eI2iD, edcFn, eu6sP, egwma, evG0P, eFYl1, ecmKJ, eUxnQ, eo6tX, ekHXw, efzbd, e6UDV, eZkRl,
+	elCNQ, e9ZZE, eCqVT, eeCXC,
+	em9f6, eKXIk, eW9TT,
+	enBNF, e4LDW, eHhLX,
+	eIC2g, e8IbP, e0Qhg,
+	eELEQ, eCAsu, eYa3q, eZPhh,
+	eJ0eR, e3rxP, enqzx,
+	eym1N, eNIRT, e7dVd, efMwJ, eaSP5,
+	euz34, ed7i8, emG9e,
+	e6Jrf, emrW6, eEzMk, egfaI, eTaD5,
+	ehHbt, eKlnl, eFC8d,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	ehSGw, eInC0, eIJpK,
+	eV188,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eCvPj, ejZf2, ekmCB, efuBA, ekhck,
+	eKHjh, eBeOy, esm7p, eqnzU, e8nbQ, exjhK, e9C5P smithy.SchemaExtensions
+
+var i3gdN = n("CreateApplication")
+var irm17 = n("CreateEnvironment")
+var iUf6d = n("CreateRoute")
+var iEohG = n("CreateService")
+var iE6nC = n("DeleteApplication")
+var i6PRf = n("DeleteEnvironment")
+var i3kzo = n("DeleteResourcePolicy")
+var indYC = n("DeleteRoute")
+var iSKyh = n("DeleteService")
+var i6YBE = n("GetApplication")
+var i8Qmn = n("GetEnvironment")
+var ibnaL = n("GetResourcePolicy")
+var iIe4w = n("GetRoute")
+var iD06E = n("GetService")
+var ivyQH = n("ListApplications")
+var inuhj = n("ListEnvironments")
+var imbjA = n("ListEnvironmentVpcs")
+var il2y5 = n("ListRoutes")
+var iJ36r = n("ListServices")
+var iM9Sf = n("ListTagsForResource")
+var ioTjO = n("PutResourcePolicy")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iHwXa = n("UpdateRoute")
+var i4qZr = n("RefactorSpaces")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var ieKNL = n("AdditionalDetails")
+var iAuc6 = n("AdditionalDetailsKey")
+var ih74w = n("AdditionalDetailsValue")
+var iZb6n = n("ApiGatewayEndpointType")
+var i9Ulk = n("ApiGatewayId")
+var iepzP = n("ApiGatewayProxyConfig")
+var iY5x7 = n("ApiGatewayProxyInput")
+var izUM5 = n("ApiGatewayProxySummary")
+var iDU8A = n("ApplicationId")
+var ivCPf = n("ApplicationName")
+var irDrh = n("ApplicationState")
+var iJx5Y = n("ApplicationSummaries")
+var innph = n("ApplicationSummary")
+var iQ92R = n("Boolean")
+var iYIOP = n("CidrBlock")
+var iA69G = n("CidrBlocks")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var iePuR = n("DefaultRouteInput")
+var iaKgY = n("Description")
+var iHAL7 = n("Ec2TagValue")
+var iRgdw = n("EnvironmentId")
+var iGJ2L = n("EnvironmentName")
+var iDWnM = n("EnvironmentState")
+var i1x46 = n("EnvironmentSummaries")
+var ih7QT = n("EnvironmentSummary")
+var iqBW1 = n("EnvironmentVpc")
+var i1Mjq = n("EnvironmentVpcs")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iwzbU = n("ErrorResourceType")
+var i5mk5 = n("ErrorResponse")
+var iCNrc = n("HttpMethod")
+var itABl = n("HttpMethods")
+var iw1MU = n("InternalServerException")
+var iSWjo = n("InvalidResourcePolicyException")
+var iFToF = n("LambdaArn")
+var iwvYF = n("LambdaEndpointConfig")
+var iyZix = n("LambdaEndpointInput")
+var iqXTs = n("LambdaEndpointSummary")
+var iXYwW = n("MaxResults")
+var ilp2u = n("NetworkFabricType")
+var iEW8R = n("NextToken")
+var iL4SE = n("NlbArn")
+var i6x5h = n("NlbName")
+var iJ16i = n("PathResourceToId")
+var iscoX = n("PathResourceToIdKey")
+var i5Kul = n("PathResourceToIdValue")
+var iPo3D = n("PolicyString")
+var iPu4Y = n("ProxyType")
+var iL3Ec = n("ResourceArn")
+var iPXC9 = n("ResourceIdentifier")
+var ivunP = n("ResourceNotFoundException")
+var iiVLk = n("ResourcePolicyIdentifier")
+var iidPf = n("RetryAfterSeconds")
+var ismUQ = n("RouteActivationState")
+var iAq7G = n("RouteId")
+var iVzjy = n("RouteState")
+var ihM2m = n("RouteSummaries")
+var iLfIO = n("RouteSummary")
+var iCuld = n("RouteType")
+var iFpI3 = n("ServiceEndpointType")
+var iyqf5 = n("ServiceId")
+var inNyI = n("ServiceName")
+var i0a0b = n("ServiceQuotaExceededException")
+var iFUXf = n("ServiceState")
+var iRvZv = n("ServiceSummaries")
+var i2flm = n("ServiceSummary")
+var iZtfx = n("StageName")
+var iLdlk = n("String")
+var iZ7sN = n("TagKeys")
+var i3suJ = n("TagMap")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iPoa9 = n("TransitGatewayId")
+var i2NH3 = n("Uri")
+var i3gcE = n("UriPath")
+var iRVuU = n("UriPathRouteInput")
+var i5vkh = n("UrlEndpointConfig")
+var iL3bK = n("UrlEndpointInput")
+var i7seN = n("UrlEndpointSummary")
+var iOfYK = n("ValidationException")
+var ibhaQ = n("VpcId")
+var i8vgP = n("VpcLinkId")
+var ixtqj = n("CreateApplicationRequest")
+var iRjpK = n("CreateApplicationResponse")
+var i2igb = n("CreateEnvironmentRequest")
+var iHWKI = n("CreateEnvironmentResponse")
+var ivJmY = n("CreateRouteRequest")
+var iqHU8 = n("CreateRouteResponse")
+var i9JLo = n("CreateServiceRequest")
+var iyRc0 = n("CreateServiceResponse")
+var iU60K = n("DeleteApplicationRequest")
+var ihn6N = n("DeleteApplicationResponse")
+var iNATt = n("DeleteEnvironmentRequest")
+var irT1t = n("DeleteEnvironmentResponse")
+var igsIJ = n("DeleteResourcePolicyRequest")
+var ignOp = n("DeleteResourcePolicyResponse")
+var iSHhr = n("DeleteRouteRequest")
+var iciz4 = n("DeleteRouteResponse")
+var iI9Ux = n("DeleteServiceRequest")
+var iFIv1 = n("DeleteServiceResponse")
+var iOhYn = n("GetApplicationRequest")
+var izCWs = n("GetApplicationResponse")
+var i2a79 = n("GetEnvironmentRequest")
+var iPjle = n("GetEnvironmentResponse")
+var iibBv = n("GetResourcePolicyRequest")
+var iPhhM = n("GetResourcePolicyResponse")
+var ijGTH = n("GetRouteRequest")
+var iyj8F = n("GetRouteResponse")
+var iKA7s = n("GetServiceRequest")
+var iYn7W = n("GetServiceResponse")
+var ilCNQ = n("ListApplicationsRequest")
+var im9f6 = n("ListApplicationsResponse")
+var inBNF = n("ListEnvironmentsRequest")
+var iIC2g = n("ListEnvironmentsResponse")
+var iELEQ = n("ListEnvironmentVpcsRequest")
+var iJ0eR = n("ListEnvironmentVpcsResponse")
+var iym1N = n("ListRoutesRequest")
+var iuz34 = n("ListRoutesResponse")
+var i6Jrf = n("ListServicesRequest")
+var ihHbt = n("ListServicesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ihSGw = n("PutResourcePolicyRequest")
+var iV188 = n("PutResourcePolicyResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iCvPj = n("UpdateRouteRequest")
+var iKHjh = n("UpdateRouteResponse")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/environments",
+	URI:  "/environments/{EnvironmentIdentifier}/applications",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes",
-	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/environments/{EnvironmentIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/resourcepolicy/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes/{RouteIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services/{ServiceIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{EnvironmentIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resourcepolicy/{Identifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes/{RouteIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services/{ServiceIdentifier}",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{EnvironmentIdentifier}/applications",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/environments",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{EnvironmentIdentifier}/vpcs",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/resourcepolicy",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/environments/{EnvironmentIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/resourcepolicy/{Identifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes/{RouteIdentifier}",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services/{ServiceIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{EnvironmentIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resourcepolicy/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes/{RouteIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services/{ServiceIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{EnvironmentIdentifier}/applications",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{EnvironmentIdentifier}/vpcs",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/services",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/resourcepolicy",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/environments/{EnvironmentIdentifier}/applications/{ApplicationIdentifier}/routes/{RouteIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var m_AdditionalDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdditionalDetails_key, &s_AdditionalDetails_value}}
-var mApiGatewayProxyConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sApiGatewayProxyConfig_ProxyUrl, &sApiGatewayProxyConfig_ApiGatewayId, &sApiGatewayProxyConfig_VpcLinkId, &sApiGatewayProxyConfig_NlbArn, &sApiGatewayProxyConfig_NlbName, &sApiGatewayProxyConfig_EndpointType, &sApiGatewayProxyConfig_StageName}}
-var mApiGatewayProxyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sApiGatewayProxyInput_EndpointType, &sApiGatewayProxyInput_StageName}}
-var mApiGatewayProxySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sApiGatewayProxySummary_ProxyUrl, &sApiGatewayProxySummary_ApiGatewayId, &sApiGatewayProxySummary_VpcLinkId, &sApiGatewayProxySummary_NlbArn, &sApiGatewayProxySummary_NlbName, &sApiGatewayProxySummary_EndpointType, &sApiGatewayProxySummary_StageName}}
-var m_ApplicationSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplicationSummaries_member}}
-var mApplicationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationSummary_Name, &sApplicationSummary_Arn, &sApplicationSummary_OwnerAccountId, &sApplicationSummary_CreatedByAccountId, &sApplicationSummary_ApplicationId, &sApplicationSummary_EnvironmentId, &sApplicationSummary_VpcId, &sApplicationSummary_ProxyType, &sApplicationSummary_ApiGatewayProxy, &sApplicationSummary_State, &sApplicationSummary_Tags, &sApplicationSummary_Error, &sApplicationSummary_LastUpdatedTime, &sApplicationSummary_CreatedTime}, Hash: &hApplicationSummary}
-var m_CidrBlocks = smithy.SchemaMembers{List: []*smithy.Schema{&s_CidrBlocks_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_ResourceId, &sConflictException_ResourceType}}
-var mDefaultRouteInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDefaultRouteInput_ActivationState}}
-var m_EnvironmentSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentSummaries_member}}
-var mEnvironmentSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentSummary_Name, &sEnvironmentSummary_Arn, &sEnvironmentSummary_Description, &sEnvironmentSummary_EnvironmentId, &sEnvironmentSummary_NetworkFabricType, &sEnvironmentSummary_OwnerAccountId, &sEnvironmentSummary_TransitGatewayId, &sEnvironmentSummary_State, &sEnvironmentSummary_Tags, &sEnvironmentSummary_Error, &sEnvironmentSummary_LastUpdatedTime, &sEnvironmentSummary_CreatedTime}, Hash: &hEnvironmentSummary}
-var mEnvironmentVpc = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentVpc_EnvironmentId, &sEnvironmentVpc_VpcId, &sEnvironmentVpc_AccountId, &sEnvironmentVpc_CidrBlocks, &sEnvironmentVpc_VpcName, &sEnvironmentVpc_LastUpdatedTime, &sEnvironmentVpc_CreatedTime}}
-var m_EnvironmentVpcs = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentVpcs_member}}
-var mErrorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorResponse_Code, &sErrorResponse_Message, &sErrorResponse_AccountId, &sErrorResponse_ResourceIdentifier, &sErrorResponse_ResourceType, &sErrorResponse_AdditionalDetails}}
-var m_HttpMethods = smithy.SchemaMembers{List: []*smithy.Schema{&s_HttpMethods_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mInvalidResourcePolicyException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidResourcePolicyException_Message}}
-var mLambdaEndpointConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaEndpointConfig_Arn}}
-var mLambdaEndpointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaEndpointInput_Arn}}
-var mLambdaEndpointSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLambdaEndpointSummary_Arn}}
-var m_PathResourceToId = smithy.SchemaMembers{List: []*smithy.Schema{&s_PathResourceToId_key, &s_PathResourceToId_value}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceId, &sResourceNotFoundException_ResourceType}}
-var m_RouteSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_RouteSummaries_member}}
-var mRouteSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRouteSummary_RouteId, &sRouteSummary_Arn, &sRouteSummary_OwnerAccountId, &sRouteSummary_CreatedByAccountId, &sRouteSummary_RouteType, &sRouteSummary_ServiceId, &sRouteSummary_ApplicationId, &sRouteSummary_EnvironmentId, &sRouteSummary_SourcePath, &sRouteSummary_Methods, &sRouteSummary_IncludeChildPaths, &sRouteSummary_PathResourceToId, &sRouteSummary_State, &sRouteSummary_Tags, &sRouteSummary_Error, &sRouteSummary_LastUpdatedTime, &sRouteSummary_CreatedTime, &sRouteSummary_AppendSourcePath}, Hash: &hRouteSummary}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_ResourceId, &sServiceQuotaExceededException_ResourceType, &sServiceQuotaExceededException_QuotaCode, &sServiceQuotaExceededException_ServiceCode}}
-var m_ServiceSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceSummaries_member}}
-var mServiceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceSummary_ServiceId, &sServiceSummary_Name, &sServiceSummary_Arn, &sServiceSummary_OwnerAccountId, &sServiceSummary_CreatedByAccountId, &sServiceSummary_Description, &sServiceSummary_EnvironmentId, &sServiceSummary_ApplicationId, &sServiceSummary_VpcId, &sServiceSummary_EndpointType, &sServiceSummary_UrlEndpoint, &sServiceSummary_LambdaEndpoint, &sServiceSummary_State, &sServiceSummary_Tags, &sServiceSummary_Error, &sServiceSummary_LastUpdatedTime, &sServiceSummary_CreatedTime}, Hash: &hServiceSummary}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message, &sThrottlingException_QuotaCode, &sThrottlingException_ServiceCode, &sThrottlingException_RetryAfterSeconds}}
-var mUriPathRouteInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUriPathRouteInput_SourcePath, &sUriPathRouteInput_ActivationState, &sUriPathRouteInput_Methods, &sUriPathRouteInput_IncludeChildPaths, &sUriPathRouteInput_AppendSourcePath}}
-var mUrlEndpointConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sUrlEndpointConfig_Url, &sUrlEndpointConfig_HealthUrl}}
-var mUrlEndpointInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUrlEndpointInput_Url, &sUrlEndpointInput_HealthUrl}}
-var mUrlEndpointSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sUrlEndpointSummary_Url, &sUrlEndpointSummary_HealthUrl}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mCreateApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationRequest_Name, &sCreateApplicationRequest_EnvironmentIdentifier, &sCreateApplicationRequest_VpcId, &sCreateApplicationRequest_ProxyType, &sCreateApplicationRequest_ApiGatewayProxy, &sCreateApplicationRequest_Tags, &sCreateApplicationRequest_ClientToken}}
-var mCreateApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplicationResponse_Name, &sCreateApplicationResponse_Arn, &sCreateApplicationResponse_OwnerAccountId, &sCreateApplicationResponse_CreatedByAccountId, &sCreateApplicationResponse_ApplicationId, &sCreateApplicationResponse_EnvironmentId, &sCreateApplicationResponse_VpcId, &sCreateApplicationResponse_ProxyType, &sCreateApplicationResponse_ApiGatewayProxy, &sCreateApplicationResponse_State, &sCreateApplicationResponse_Tags, &sCreateApplicationResponse_LastUpdatedTime, &sCreateApplicationResponse_CreatedTime}, Hash: &hCreateApplicationResponse}
-var mCreateEnvironmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentRequest_Name, &sCreateEnvironmentRequest_Description, &sCreateEnvironmentRequest_NetworkFabricType, &sCreateEnvironmentRequest_Tags, &sCreateEnvironmentRequest_ClientToken}}
-var mCreateEnvironmentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentResponse_Name, &sCreateEnvironmentResponse_Arn, &sCreateEnvironmentResponse_Description, &sCreateEnvironmentResponse_EnvironmentId, &sCreateEnvironmentResponse_NetworkFabricType, &sCreateEnvironmentResponse_OwnerAccountId, &sCreateEnvironmentResponse_State, &sCreateEnvironmentResponse_Tags, &sCreateEnvironmentResponse_LastUpdatedTime, &sCreateEnvironmentResponse_CreatedTime}, Hash: &hCreateEnvironmentResponse}
-var mCreateRouteRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRouteRequest_EnvironmentIdentifier, &sCreateRouteRequest_ApplicationIdentifier, &sCreateRouteRequest_ServiceIdentifier, &sCreateRouteRequest_RouteType, &sCreateRouteRequest_DefaultRoute, &sCreateRouteRequest_UriPathRoute, &sCreateRouteRequest_Tags, &sCreateRouteRequest_ClientToken}}
-var mCreateRouteResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRouteResponse_RouteId, &sCreateRouteResponse_Arn, &sCreateRouteResponse_OwnerAccountId, &sCreateRouteResponse_CreatedByAccountId, &sCreateRouteResponse_RouteType, &sCreateRouteResponse_ServiceId, &sCreateRouteResponse_ApplicationId, &sCreateRouteResponse_UriPathRoute, &sCreateRouteResponse_State, &sCreateRouteResponse_Tags, &sCreateRouteResponse_LastUpdatedTime, &sCreateRouteResponse_CreatedTime}, Hash: &hCreateRouteResponse}
-var mCreateServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceRequest_Name, &sCreateServiceRequest_Description, &sCreateServiceRequest_EnvironmentIdentifier, &sCreateServiceRequest_ApplicationIdentifier, &sCreateServiceRequest_VpcId, &sCreateServiceRequest_EndpointType, &sCreateServiceRequest_UrlEndpoint, &sCreateServiceRequest_LambdaEndpoint, &sCreateServiceRequest_Tags, &sCreateServiceRequest_ClientToken}, Hash: &hCreateServiceRequest}
-var mCreateServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceResponse_ServiceId, &sCreateServiceResponse_Name, &sCreateServiceResponse_Arn, &sCreateServiceResponse_OwnerAccountId, &sCreateServiceResponse_CreatedByAccountId, &sCreateServiceResponse_Description, &sCreateServiceResponse_EnvironmentId, &sCreateServiceResponse_ApplicationId, &sCreateServiceResponse_VpcId, &sCreateServiceResponse_EndpointType, &sCreateServiceResponse_UrlEndpoint, &sCreateServiceResponse_LambdaEndpoint, &sCreateServiceResponse_State, &sCreateServiceResponse_Tags, &sCreateServiceResponse_LastUpdatedTime, &sCreateServiceResponse_CreatedTime}, Hash: &hCreateServiceResponse}
-var mDeleteApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplicationRequest_EnvironmentIdentifier, &sDeleteApplicationRequest_ApplicationIdentifier}}
-var mDeleteApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplicationResponse_Name, &sDeleteApplicationResponse_Arn, &sDeleteApplicationResponse_ApplicationId, &sDeleteApplicationResponse_EnvironmentId, &sDeleteApplicationResponse_State, &sDeleteApplicationResponse_LastUpdatedTime}}
-var mDeleteEnvironmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEnvironmentRequest_EnvironmentIdentifier}}
-var mDeleteEnvironmentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEnvironmentResponse_Name, &sDeleteEnvironmentResponse_Arn, &sDeleteEnvironmentResponse_EnvironmentId, &sDeleteEnvironmentResponse_State, &sDeleteEnvironmentResponse_LastUpdatedTime}}
-var mDeleteResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourcePolicyRequest_Identifier}}
-var mDeleteRouteRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRouteRequest_EnvironmentIdentifier, &sDeleteRouteRequest_ApplicationIdentifier, &sDeleteRouteRequest_RouteIdentifier}}
-var mDeleteRouteResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRouteResponse_RouteId, &sDeleteRouteResponse_Arn, &sDeleteRouteResponse_ServiceId, &sDeleteRouteResponse_ApplicationId, &sDeleteRouteResponse_State, &sDeleteRouteResponse_LastUpdatedTime}}
-var mDeleteServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceRequest_EnvironmentIdentifier, &sDeleteServiceRequest_ApplicationIdentifier, &sDeleteServiceRequest_ServiceIdentifier}}
-var mDeleteServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceResponse_ServiceId, &sDeleteServiceResponse_Name, &sDeleteServiceResponse_Arn, &sDeleteServiceResponse_EnvironmentId, &sDeleteServiceResponse_ApplicationId, &sDeleteServiceResponse_State, &sDeleteServiceResponse_LastUpdatedTime}}
-var mGetApplicationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationRequest_EnvironmentIdentifier, &sGetApplicationRequest_ApplicationIdentifier}}
-var mGetApplicationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplicationResponse_Name, &sGetApplicationResponse_Arn, &sGetApplicationResponse_OwnerAccountId, &sGetApplicationResponse_CreatedByAccountId, &sGetApplicationResponse_ApplicationId, &sGetApplicationResponse_EnvironmentId, &sGetApplicationResponse_VpcId, &sGetApplicationResponse_ProxyType, &sGetApplicationResponse_ApiGatewayProxy, &sGetApplicationResponse_State, &sGetApplicationResponse_Tags, &sGetApplicationResponse_Error, &sGetApplicationResponse_LastUpdatedTime, &sGetApplicationResponse_CreatedTime}, Hash: &hGetApplicationResponse}
-var mGetEnvironmentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentRequest_EnvironmentIdentifier}}
-var mGetEnvironmentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentResponse_Name, &sGetEnvironmentResponse_Arn, &sGetEnvironmentResponse_Description, &sGetEnvironmentResponse_EnvironmentId, &sGetEnvironmentResponse_NetworkFabricType, &sGetEnvironmentResponse_OwnerAccountId, &sGetEnvironmentResponse_TransitGatewayId, &sGetEnvironmentResponse_State, &sGetEnvironmentResponse_Tags, &sGetEnvironmentResponse_Error, &sGetEnvironmentResponse_LastUpdatedTime, &sGetEnvironmentResponse_CreatedTime}, Hash: &hGetEnvironmentResponse}
-var mGetResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyRequest_Identifier}}
-var mGetResourcePolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcePolicyResponse_Policy}}
-var mGetRouteRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRouteRequest_EnvironmentIdentifier, &sGetRouteRequest_ApplicationIdentifier, &sGetRouteRequest_RouteIdentifier}}
-var mGetRouteResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRouteResponse_RouteId, &sGetRouteResponse_Arn, &sGetRouteResponse_OwnerAccountId, &sGetRouteResponse_CreatedByAccountId, &sGetRouteResponse_RouteType, &sGetRouteResponse_ServiceId, &sGetRouteResponse_ApplicationId, &sGetRouteResponse_EnvironmentId, &sGetRouteResponse_SourcePath, &sGetRouteResponse_Methods, &sGetRouteResponse_IncludeChildPaths, &sGetRouteResponse_PathResourceToId, &sGetRouteResponse_State, &sGetRouteResponse_Tags, &sGetRouteResponse_Error, &sGetRouteResponse_LastUpdatedTime, &sGetRouteResponse_CreatedTime, &sGetRouteResponse_AppendSourcePath}, Hash: &hGetRouteResponse}
-var mGetServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceRequest_EnvironmentIdentifier, &sGetServiceRequest_ApplicationIdentifier, &sGetServiceRequest_ServiceIdentifier}}
-var mGetServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceResponse_ServiceId, &sGetServiceResponse_Name, &sGetServiceResponse_Arn, &sGetServiceResponse_OwnerAccountId, &sGetServiceResponse_CreatedByAccountId, &sGetServiceResponse_Description, &sGetServiceResponse_EnvironmentId, &sGetServiceResponse_ApplicationId, &sGetServiceResponse_VpcId, &sGetServiceResponse_EndpointType, &sGetServiceResponse_UrlEndpoint, &sGetServiceResponse_LambdaEndpoint, &sGetServiceResponse_State, &sGetServiceResponse_Tags, &sGetServiceResponse_Error, &sGetServiceResponse_LastUpdatedTime, &sGetServiceResponse_CreatedTime}, Hash: &hGetServiceResponse}
-var mListApplicationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsRequest_EnvironmentIdentifier, &sListApplicationsRequest_NextToken, &sListApplicationsRequest_MaxResults}}
-var mListApplicationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListApplicationsResponse_ApplicationSummaryList, &sListApplicationsResponse_NextToken}}
-var mListEnvironmentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentsRequest_NextToken, &sListEnvironmentsRequest_MaxResults}}
-var mListEnvironmentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentsResponse_EnvironmentSummaryList, &sListEnvironmentsResponse_NextToken}}
-var mListEnvironmentVpcsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentVpcsRequest_EnvironmentIdentifier, &sListEnvironmentVpcsRequest_NextToken, &sListEnvironmentVpcsRequest_MaxResults}}
-var mListEnvironmentVpcsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentVpcsResponse_EnvironmentVpcList, &sListEnvironmentVpcsResponse_NextToken}}
-var mListRoutesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRoutesRequest_EnvironmentIdentifier, &sListRoutesRequest_ApplicationIdentifier, &sListRoutesRequest_NextToken, &sListRoutesRequest_MaxResults}}
-var mListRoutesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRoutesResponse_RouteSummaryList, &sListRoutesResponse_NextToken}}
-var mListServicesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesRequest_EnvironmentIdentifier, &sListServicesRequest_ApplicationIdentifier, &sListServicesRequest_NextToken, &sListServicesRequest_MaxResults}}
-var mListServicesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesResponse_ServiceSummaryList, &sListServicesResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mPutResourcePolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutResourcePolicyRequest_ResourceArn, &sPutResourcePolicyRequest_Policy}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateRouteRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRouteRequest_EnvironmentIdentifier, &sUpdateRouteRequest_ApplicationIdentifier, &sUpdateRouteRequest_RouteIdentifier, &sUpdateRouteRequest_ActivationState}}
-var mUpdateRouteResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRouteResponse_RouteId, &sUpdateRouteResponse_Arn, &sUpdateRouteResponse_ServiceId, &sUpdateRouteResponse_ApplicationId, &sUpdateRouteResponse_State, &sUpdateRouteResponse_LastUpdatedTime}}
+var mrhKV = l(&sxSnA)
+var meKNL = l(&sCBQR, &sC7tj)
+var mepzP = l(&svLq4, &sbSNR, &ss9sq, &sIykM, &sX3Rb, &sPXhW, &sJiYh)
+var mY5x7 = l(&skGoJ, &sG4Pj)
+var mzUM5 = l(&sKych, &s1LeT, &sdjow, &sc3oW, &sk9lu, &sePyh, &st8jy)
+var mJx5Y = l(&svvTW)
+var mnnph = lh(&hnnph, &si0AN, &sAUst, &sdrpN, &sRpQS, &s2lRe, &sRj6N, &sxyGn, &sjQs5, &sZx7n, &snJG9, &szWnW, &sQ41P, &sncvt, &suQTj)
+var mA69G = l(&sDfLr)
+var mrXRE = l(&sNc7w, &sq6sr, &sYDjQ)
+var mePuR = l(&sJPve)
+var m1x46 = l(&sJRqf)
+var mh7QT = lh(&hh7QT, &sDBAE, &s40ts, &sQZ1G, &sRAoX, &sjgrJ, &sqyuO, &s2fTd, &sk989, &skTiK, &sPqHU, &s6R2I, &s9YLd)
+var mqBW1 = l(&si5Ko, &sKWRP, &shWUd, &sFcty, &sBbgS, &sZii9, &sc3L6)
+var m1Mjq = l(&srwZn)
+var m5mk5 = l(&s5EJT, &s5qfO, &sUNL1, &smIXB, &ssaVP, &swooM)
+var mtABl = l(&sPGmr)
+var mw1MU = l(&svx6u)
+var mSWjo = l(&siC8Z)
+var mwvYF = l(&sjedq)
+var myZix = l(&s2DAp)
+var mqXTs = l(&sdIv8)
+var mJ16i = l(&s3eoF, &sKxbU)
+var mvunP = l(&sYgrR, &sPVt0, &szgDS)
+var mhM2m = l(&snvzP)
+var mLfIO = lh(&hLfIO, &sOAbT, &seQWk, &skF8T, &sbHGn, &srAhe, &s6Q2Z, &s28dk, &sK3au, &sJu77, &sPki6, &sGkJE, &sQoRh, &s4OGj, &syc0E, &s14oF, &sgsWa, &sq3UV, &sk1QH)
+var m0a0b = l(&sCqnO, &sqrVz, &sMaID, &se66I, &sXda2)
+var mRvZv = l(&scoBi)
+var m2flm = lh(&h2flm, &sP5Mc, &sFNoc, &s3DDa, &sCGV6, &st9OL, &srlLA, &svwW4, &sRHsZ, &scB4Y, &sYMWu, &sNlJF, &stiv5, &s6XNi, &sfH4e, &sTlcN, &sROO6, &sgerN)
+var mZ7sN = l(&sliN7)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&smGb8, &ssNRa, &sh3rv, &sYM1G)
+var mRVuU = l(&s2z0t, &sXT7p, &st04S, &s0pkt, &si7U9)
+var m5vkh = l(&sDgOq, &sqmH9)
+var mL3bK = l(&sGWso, &sSpT3)
+var m7seN = l(&sMY8A, &sCDun)
+var mOfYK = l(&sd9Ix)
+var mxtqj = l(&skDP8, &spdQV, &sZUKr, &syOzl, &suvwl, &sE8FS, &seMtr)
+var mRjpK = lh(&hRjpK, &szT16, &snX9g, &sEYR0, &siip9, &s9sZv, &sSeL1, &sXfZ4, &sBKCE, &s3QgW, &slinF, &s5b4m, &spmaT, &sWSyk)
+var m2igb = l(&skA7y, &sj9gG, &sb5Jg, &sNyBY, &siwb0)
+var mHWKI = lh(&hHWKI, &sbVua, &sAVGQ, &s5XyD, &sC4CJ, &sUWI8, &sVH9K, &sSAvh, &sdApY, &sKcMc, &sQ7zi)
+var mvJmY = l(&swpUh, &sXkSe, &s680r, &sERG4, &sSckJ, &sn0O6, &sKfuX, &s2hEH)
+var mqHU8 = lh(&hqHU8, &s052M, &s4GMx, &sBqVe, &sfM9W, &saT60, &sTOgT, &sqDkK, &s2js2, &slits, &s6g5C, &sX73i, &sfKL8)
+var m9JLo = lh(&h9JLo, &sLsCR, &scNvc, &seCNF, &sDN2F, &sC9nd, &soqnN, &s7jss, &seBJV, &shR2m, &sUJN7)
+var myRc0 = lh(&hyRc0, &sz5mL, &sYARp, &sEe1q, &sQ1Hq, &sHzaE, &sFyoF, &sLEnm, &sWDpz, &s8jl0, &siggg, &sq9IH, &sKKjy, &sT0ei, &sRg7w, &s81TJ, &sMcpa)
+var mU60K = l(&sBNLq, &sThBh)
+var mhn6N = l(&sMjMg, &s24Et, &scipS, &sbqqb, &srIsO, &svxY7)
+var mNATt = l(&skKwy)
+var mrT1t = l(&snTWg, &sVsOH, &sUm8P, &sUrtL, &sMRwR)
+var mgsIJ = l(&sbY6e)
+var mSHhr = l(&sxz96, &sDJUh, &sh7zH)
+var mciz4 = l(&sf1SQ, &sn81n, &sUCum, &sOD7D, &snC5K, &sDg1F)
+var mI9Ux = l(&sritf, &s0luS, &s6Sfz)
+var mFIv1 = l(&spdPE, &sBXTh, &smZMt, &sxN3B, &s4h1d, &s35Zm, &sC25b)
+var mOhYn = l(&sBOZg, &s3Xzm)
+var mzCWs = lh(&hzCWs, &sWAtd, &sgx0T, &svJXm, &sBAry, &sYsNy, &s5ydd, &s45lt, &sof3O, &sDYmU, &sbrXH, &sOeck, &sEGCN, &suK4U, &s6daQ)
+var m2a79 = l(&sPFSq)
+var mPjle = lh(&hPjle, &sDEX0, &szwrl, &sR11D, &sPep2, &sfUE2, &ss40w, &shBQX, &srmsJ, &sCSfz, &swqUu, &sbZTI, &sadKV)
+var mibBv = l(&sSgig)
+var mPhhM = l(&stb1S)
+var mjGTH = l(&sQuuK, &sqimY, &sf0Ak)
+var myj8F = lh(&hyj8F, &sJ8Jn, &swHW4, &s1CDg, &s819z, &sFM9C, &sGRmG, &sLn8Z, &sWzP0, &sD88r, &sjXbm, &sVzl5, &sBkio, &siFN2, &sotj3, &s6xEG, &sKBcd, &sBMz8, &sBC79)
+var mKA7s = l(&s1GpG, &sc49n, &sJhkO)
+var mYn7W = lh(&hYn7W, &saITe, &siarx, &sf27U, &soWO4, &sI2iD, &sdcFn, &su6sP, &sgwma, &svG0P, &sFYl1, &scmKJ, &sUxnQ, &so6tX, &skHXw, &sfzbd, &s6UDV, &sZkRl)
+var mlCNQ = l(&s9ZZE, &sCqVT, &seCXC)
+var mm9f6 = l(&sKXIk, &sW9TT)
+var mnBNF = l(&s4LDW, &sHhLX)
+var mIC2g = l(&s8IbP, &s0Qhg)
+var mELEQ = l(&sCAsu, &sYa3q, &sZPhh)
+var mJ0eR = l(&s3rxP, &snqzx)
+var mym1N = l(&sNIRT, &s7dVd, &sfMwJ, &saSP5)
+var muz34 = l(&sd7i8, &smG9e)
+var m6Jrf = l(&smrW6, &sEzMk, &sgfaI, &sTaD5)
+var mhHbt = l(&sKlnl, &sFC8d)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mhSGw = l(&sInC0, &sIJpK)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mCvPj = l(&sjZf2, &skmCB, &sfuBA, &skhck)
+var mKHjh = l(&sBeOy, &ssm7p, &sqnzU, &s8nbQ, &sxjhK, &s9C5P)
 
-var hApplicationSummary = smithy.MemberHash{Seed: 37, Slots: []uint16{
+var hnnph = smithy.MemberHash{Seed: 37, Slots: []uint16{
 	0, 6, 3, 0, 0, 0, 10, 0, 5, 8, 0, 0, 0, 0, 4, 2, 1, 0, 12, 7, 0, 0, 11, 13,
 	14, 9, 0, 0, 0, 0, 0, 0,
 }}
-var hEnvironmentSummary = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var hh7QT = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 2, 0, 0, 0, 11, 0, 0, 0, 0, 12, 8, 10, 6,
 	0, 5, 9, 0, 3, 0, 1, 4,
 }}
-var hRouteSummary = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var hLfIO = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	0, 0, 0, 6, 0, 0, 0, 0, 17, 0, 8, 15, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0,
 	0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 18, 0, 0, 5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 11,
 	0, 3, 0, 2, 0, 16, 0, 13, 0, 0, 0, 12, 0, 9, 10, 0,
 }}
-var hServiceSummary = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var h2flm = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 10, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 4, 0, 0, 1, 11, 0, 0,
 	0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 2, 0, 14, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0,
 	0, 0, 13, 0, 0, 7, 3, 0, 0, 0, 9, 0, 12, 17, 5, 0,
 }}
-var hCreateApplicationResponse = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hRjpK = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 0, 8, 1, 9, 11, 0, 0, 0, 12, 0, 0, 0, 0, 5, 0, 0, 3, 10, 0, 0, 6, 2, 0,
 	0, 0, 7, 0, 0, 13, 4, 0,
 }}
-var hCreateEnvironmentResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hHWKI = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 8, 0, 1, 0, 7, 0, 0, 5, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 3, 2, 10, 0,
 	0, 0, 0, 0, 0, 4, 9, 0,
 }}
-var hCreateRouteResponse = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hqHU8 = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 0, 0, 0, 8, 10, 0, 0, 0, 11, 0, 5, 0, 0, 7, 0, 0, 3, 9, 0, 6, 0, 2, 0,
 	0, 0, 0, 1, 0, 12, 4, 0,
 }}
-var hCreateServiceRequest = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var h9JLo = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 0, 8, 0, 0, 2, 0, 6, 4, 0, 9, 1, 0, 5, 3, 0, 0, 0, 7, 0, 0,
 	0, 0, 0, 10, 0, 0, 0, 0,
 }}
-var hCreateServiceResponse = smithy.MemberHash{Seed: 23, Slots: []uint16{
+var hyRc0 = smithy.MemberHash{Seed: 23, Slots: []uint16{
 	7, 0, 2, 15, 0, 14, 0, 16, 10, 12, 0, 0, 9, 0, 5, 0, 0, 0, 13, 8, 0, 0, 3, 0,
 	4, 0, 0, 1, 0, 11, 0, 6,
 }}
-var hGetApplicationResponse = smithy.MemberHash{Seed: 37, Slots: []uint16{
+var hzCWs = smithy.MemberHash{Seed: 37, Slots: []uint16{
 	0, 6, 3, 0, 0, 0, 10, 0, 5, 8, 0, 0, 0, 0, 4, 2, 1, 0, 12, 7, 0, 0, 11, 13,
 	14, 9, 0, 0, 0, 0, 0, 0,
 }}
-var hGetEnvironmentResponse = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var hPjle = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 2, 0, 0, 0, 11, 0, 0, 0, 0, 12, 8, 10, 6,
 	0, 5, 9, 0, 3, 0, 1, 4,
 }}
-var hGetRouteResponse = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var hyj8F = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	0, 0, 0, 6, 0, 0, 0, 0, 17, 0, 8, 15, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0,
 	0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 18, 0, 0, 5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 11,
 	0, 3, 0, 2, 0, 16, 0, 13, 0, 0, 0, 12, 0, 9, 10, 0,
 }}
-var hGetServiceResponse = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hYn7W = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 10, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 4, 0, 0, 1, 11, 0, 0,
 	0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 2, 0, 14, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0,
 	0, 0, 13, 0, 0, 7, 3, 0, 0, 0, 9, 0, 12, 17, 5, 0,
 }}
 
-var sCreateApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplication, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateApplication})
-var sCreateEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironment, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateEnvironment})
-var sCreateRoute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoute, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateRoute})
-var sCreateService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateService, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateService})
-var sDeleteApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplication, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApplication})
-var sDeleteEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironment, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEnvironment})
-var sDeleteResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicy, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourcePolicy})
-var sDeleteRoute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRoute, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRoute})
-var sDeleteService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteService, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteService})
-var sGetApplication = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplication, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetApplication})
-var sGetEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironment, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetEnvironment})
-var sGetResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicy, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetResourcePolicy})
-var sGetRoute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoute, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetRoute})
-var sGetService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetService, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetService})
-var sListApplications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplications, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListApplications})
-var sListEnvironments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironments, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListEnvironments})
-var sListEnvironmentVpcs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentVpcs, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListEnvironmentVpcs})
-var sListRoutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoutes, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListRoutes})
-var sListServices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServices, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListServices})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutResourcePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicy, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &ePutResourcePolicy})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateRoute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoute, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRoute})
-var s_RefactorSpaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RefactorSpaces, Type: smithy.ShapeTypeService, Ext: &e_RefactorSpaces})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_AdditionalDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdditionalDetails, Members: &m_AdditionalDetails, Type: smithy.ShapeTypeMap, Ext: &e_AdditionalDetails})
-var s_AdditionalDetails_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_AdditionalDetailsKey, Type: smithy.ShapeTypeString, Ext: &e_AdditionalDetails_key})
-var s_AdditionalDetails_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_AdditionalDetailsValue, Type: smithy.ShapeTypeString, Ext: &e_AdditionalDetails_value})
-var s_AdditionalDetailsKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdditionalDetailsKey, Type: smithy.ShapeTypeString, Ext: &e_AdditionalDetailsKey})
-var s_AdditionalDetailsValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdditionalDetailsValue, Type: smithy.ShapeTypeString, Ext: &e_AdditionalDetailsValue})
-var s_ApiGatewayEndpointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiGatewayEndpointType, Type: smithy.ShapeTypeString, Ext: &e_ApiGatewayEndpointType})
-var s_ApiGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApiGatewayId, Type: smithy.ShapeTypeString, Ext: &e_ApiGatewayId})
-var sApiGatewayProxyConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiGatewayProxyConfig, Members: &mApiGatewayProxyConfig, Type: smithy.ShapeTypeStructure, Ext: &eApiGatewayProxyConfig})
-var sApiGatewayProxyConfig_ProxyUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxyUrl", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxyConfig_ProxyUrl})
-var sApiGatewayProxyConfig_ApiGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiGatewayId", ID: &i_ApiGatewayId, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxyConfig_ApiGatewayId})
-var sApiGatewayProxyConfig_VpcLinkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcLinkId", ID: &i_VpcLinkId, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxyConfig_VpcLinkId})
-var sApiGatewayProxyConfig_NlbArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NlbArn", ID: &i_NlbArn, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxyConfig_NlbArn})
-var sApiGatewayProxyConfig_NlbName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NlbName", ID: &i_NlbName, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxyConfig_NlbName})
-var sApiGatewayProxyConfig_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointType", ID: &i_ApiGatewayEndpointType, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxyConfig_EndpointType})
-var sApiGatewayProxyConfig_StageName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StageName", ID: &i_StageName, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxyConfig_StageName})
-var sApiGatewayProxyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiGatewayProxyInput, Members: &mApiGatewayProxyInput, Type: smithy.ShapeTypeStructure, Ext: &eApiGatewayProxyInput})
-var sApiGatewayProxyInput_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointType", ID: &i_ApiGatewayEndpointType, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxyInput_EndpointType})
-var sApiGatewayProxyInput_StageName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StageName", ID: &i_StageName, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxyInput_StageName})
-var sApiGatewayProxySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApiGatewayProxySummary, Members: &mApiGatewayProxySummary, Type: smithy.ShapeTypeStructure, Ext: &eApiGatewayProxySummary})
-var sApiGatewayProxySummary_ProxyUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxyUrl", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxySummary_ProxyUrl})
-var sApiGatewayProxySummary_ApiGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiGatewayId", ID: &i_ApiGatewayId, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxySummary_ApiGatewayId})
-var sApiGatewayProxySummary_VpcLinkId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcLinkId", ID: &i_VpcLinkId, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxySummary_VpcLinkId})
-var sApiGatewayProxySummary_NlbArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NlbArn", ID: &i_NlbArn, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxySummary_NlbArn})
-var sApiGatewayProxySummary_NlbName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NlbName", ID: &i_NlbName, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxySummary_NlbName})
-var sApiGatewayProxySummary_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointType", ID: &i_ApiGatewayEndpointType, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxySummary_EndpointType})
-var sApiGatewayProxySummary_StageName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StageName", ID: &i_StageName, Type: smithy.ShapeTypeString, Ext: &eApiGatewayProxySummary_StageName})
-var s_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &e_ApplicationId})
-var s_ApplicationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationName, Type: smithy.ShapeTypeString, Ext: &e_ApplicationName})
-var s_ApplicationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationState, Type: smithy.ShapeTypeString, Ext: &e_ApplicationState})
-var s_ApplicationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationSummaries, Members: &m_ApplicationSummaries, Type: smithy.ShapeTypeList, Ext: &e_ApplicationSummaries})
-var s_ApplicationSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplicationSummary, Members: &mApplicationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ApplicationSummaries_member})
-var sApplicationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationSummary, Members: &mApplicationSummary, Type: smithy.ShapeTypeStructure, Ext: &eApplicationSummary})
-var sApplicationSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ApplicationName, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_Name})
-var sApplicationSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_Arn})
-var sApplicationSummary_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_OwnerAccountId})
-var sApplicationSummary_CreatedByAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_CreatedByAccountId})
-var sApplicationSummary_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_ApplicationId})
-var sApplicationSummary_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_EnvironmentId})
-var sApplicationSummary_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_VpcId})
-var sApplicationSummary_ProxyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxyType", ID: &i_ProxyType, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_ProxyType})
-var sApplicationSummary_ApiGatewayProxy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiGatewayProxy", ID: &iApiGatewayProxySummary, Members: &mApiGatewayProxySummary, Type: smithy.ShapeTypeStructure, Ext: &eApplicationSummary_ApiGatewayProxy})
-var sApplicationSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ApplicationState, Type: smithy.ShapeTypeString, Ext: &eApplicationSummary_State})
-var sApplicationSummary_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eApplicationSummary_Tags})
-var sApplicationSummary_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iErrorResponse, Members: &mErrorResponse, Type: smithy.ShapeTypeStructure, Ext: &eApplicationSummary_Error})
-var sApplicationSummary_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApplicationSummary_LastUpdatedTime})
-var sApplicationSummary_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApplicationSummary_CreatedTime})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_CidrBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CidrBlock, Type: smithy.ShapeTypeString, Ext: &e_CidrBlock})
-var s_CidrBlocks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CidrBlocks, Members: &m_CidrBlocks, Type: smithy.ShapeTypeList, Ext: &e_CidrBlocks})
-var s_CidrBlocks_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CidrBlock, Type: smithy.ShapeTypeString, Ext: &e_CidrBlocks_member})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sConflictException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceId})
-var sConflictException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceType})
-var sDefaultRouteInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDefaultRouteInput, Members: &mDefaultRouteInput, Type: smithy.ShapeTypeStructure, Ext: &eDefaultRouteInput})
-var sDefaultRouteInput_ActivationState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationState", ID: &i_RouteActivationState, Type: smithy.ShapeTypeString, Ext: &eDefaultRouteInput_ActivationState})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_Ec2TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ec2TagValue, Type: smithy.ShapeTypeString, Ext: &e_Ec2TagValue})
-var s_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentId})
-var s_EnvironmentName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentName, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentName})
-var s_EnvironmentState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentState, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentState})
-var s_EnvironmentSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentSummaries, Members: &m_EnvironmentSummaries, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentSummaries})
-var s_EnvironmentSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironmentSummary, Members: &mEnvironmentSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentSummaries_member})
-var sEnvironmentSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentSummary, Members: &mEnvironmentSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentSummary})
-var sEnvironmentSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_Name})
-var sEnvironmentSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_Arn})
-var sEnvironmentSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_Description})
-var sEnvironmentSummary_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_EnvironmentId})
-var sEnvironmentSummary_NetworkFabricType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkFabricType", ID: &i_NetworkFabricType, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_NetworkFabricType})
-var sEnvironmentSummary_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_OwnerAccountId})
-var sEnvironmentSummary_TransitGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransitGatewayId", ID: &i_TransitGatewayId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_TransitGatewayId})
-var sEnvironmentSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_EnvironmentState, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_State})
-var sEnvironmentSummary_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eEnvironmentSummary_Tags})
-var sEnvironmentSummary_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iErrorResponse, Members: &mErrorResponse, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentSummary_Error})
-var sEnvironmentSummary_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentSummary_LastUpdatedTime})
-var sEnvironmentSummary_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentSummary_CreatedTime})
-var sEnvironmentVpc = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentVpc, Members: &mEnvironmentVpc, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentVpc})
-var sEnvironmentVpc_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentVpc_EnvironmentId})
-var sEnvironmentVpc_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentVpc_VpcId})
-var sEnvironmentVpc_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentVpc_AccountId})
-var sEnvironmentVpc_CidrBlocks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CidrBlocks", ID: &i_CidrBlocks, Members: &m_CidrBlocks, Type: smithy.ShapeTypeList, Ext: &eEnvironmentVpc_CidrBlocks})
-var sEnvironmentVpc_VpcName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcName", ID: &i_Ec2TagValue, Type: smithy.ShapeTypeString, Ext: &eEnvironmentVpc_VpcName})
-var sEnvironmentVpc_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentVpc_LastUpdatedTime})
-var sEnvironmentVpc_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentVpc_CreatedTime})
-var s_EnvironmentVpcs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentVpcs, Members: &m_EnvironmentVpcs, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentVpcs})
-var s_EnvironmentVpcs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironmentVpc, Members: &mEnvironmentVpc, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentVpcs_member})
-var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_ErrorResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorResourceType, Type: smithy.ShapeTypeString, Ext: &e_ErrorResourceType})
-var sErrorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorResponse, Members: &mErrorResponse, Type: smithy.ShapeTypeStructure, Ext: &eErrorResponse})
-var sErrorResponse_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eErrorResponse_Code})
-var sErrorResponse_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eErrorResponse_Message})
-var sErrorResponse_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eErrorResponse_AccountId})
-var sErrorResponse_ResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceIdentifier", ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eErrorResponse_ResourceIdentifier})
-var sErrorResponse_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_ErrorResourceType, Type: smithy.ShapeTypeString, Ext: &eErrorResponse_ResourceType})
-var sErrorResponse_AdditionalDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalDetails", ID: &i_AdditionalDetails, Members: &m_AdditionalDetails, Type: smithy.ShapeTypeMap, Ext: &eErrorResponse_AdditionalDetails})
-var s_HttpMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpMethod, Type: smithy.ShapeTypeString, Ext: &e_HttpMethod})
-var s_HttpMethods = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HttpMethods, Members: &m_HttpMethods, Type: smithy.ShapeTypeList, Ext: &e_HttpMethods})
-var s_HttpMethods_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_HttpMethod, Type: smithy.ShapeTypeString, Ext: &e_HttpMethods_member})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sInvalidResourcePolicyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidResourcePolicyException, Members: &mInvalidResourcePolicyException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eInvalidResourcePolicyException})
-var sInvalidResourcePolicyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidResourcePolicyException_Message})
-var s_LambdaArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &e_LambdaArn})
-var sLambdaEndpointConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaEndpointConfig, Members: &mLambdaEndpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eLambdaEndpointConfig})
-var sLambdaEndpointConfig_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &eLambdaEndpointConfig_Arn})
-var sLambdaEndpointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaEndpointInput, Members: &mLambdaEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eLambdaEndpointInput})
-var sLambdaEndpointInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &eLambdaEndpointInput_Arn})
-var sLambdaEndpointSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLambdaEndpointSummary, Members: &mLambdaEndpointSummary, Type: smithy.ShapeTypeStructure, Ext: &eLambdaEndpointSummary})
-var sLambdaEndpointSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &eLambdaEndpointSummary_Arn})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NetworkFabricType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkFabricType, Type: smithy.ShapeTypeString, Ext: &e_NetworkFabricType})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NlbArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NlbArn, Type: smithy.ShapeTypeString, Ext: &e_NlbArn})
-var s_NlbName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NlbName, Type: smithy.ShapeTypeString, Ext: &e_NlbName})
-var s_PathResourceToId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PathResourceToId, Members: &m_PathResourceToId, Type: smithy.ShapeTypeMap, Ext: &e_PathResourceToId})
-var s_PathResourceToId_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_PathResourceToIdKey, Type: smithy.ShapeTypeString, Ext: &e_PathResourceToId_key})
-var s_PathResourceToId_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_PathResourceToIdValue, Type: smithy.ShapeTypeString, Ext: &e_PathResourceToId_value})
-var s_PathResourceToIdKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PathResourceToIdKey, Type: smithy.ShapeTypeString, Ext: &e_PathResourceToIdKey})
-var s_PathResourceToIdValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PathResourceToIdValue, Type: smithy.ShapeTypeString, Ext: &e_PathResourceToIdValue})
-var s_PolicyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyString, Type: smithy.ShapeTypeString, Ext: &e_PolicyString})
-var s_ProxyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProxyType, Type: smithy.ShapeTypeString, Ext: &e_ProxyType})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var s_ResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ResourceIdentifier})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
-var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
-var s_ResourcePolicyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcePolicyIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ResourcePolicyIdentifier})
-var s_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetryAfterSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_RetryAfterSeconds})
-var s_RouteActivationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RouteActivationState, Type: smithy.ShapeTypeString, Ext: &e_RouteActivationState})
-var s_RouteId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RouteId, Type: smithy.ShapeTypeString, Ext: &e_RouteId})
-var s_RouteState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RouteState, Type: smithy.ShapeTypeString, Ext: &e_RouteState})
-var s_RouteSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RouteSummaries, Members: &m_RouteSummaries, Type: smithy.ShapeTypeList, Ext: &e_RouteSummaries})
-var s_RouteSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRouteSummary, Members: &mRouteSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RouteSummaries_member})
-var sRouteSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRouteSummary, Members: &mRouteSummary, Type: smithy.ShapeTypeStructure, Ext: &eRouteSummary})
-var sRouteSummary_RouteId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteId", ID: &i_RouteId, Type: smithy.ShapeTypeString, Ext: &eRouteSummary_RouteId})
-var sRouteSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eRouteSummary_Arn})
-var sRouteSummary_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRouteSummary_OwnerAccountId})
-var sRouteSummary_CreatedByAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eRouteSummary_CreatedByAccountId})
-var sRouteSummary_RouteType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteType", ID: &i_RouteType, Type: smithy.ShapeTypeString, Ext: &eRouteSummary_RouteType})
-var sRouteSummary_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &eRouteSummary_ServiceId})
-var sRouteSummary_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eRouteSummary_ApplicationId})
-var sRouteSummary_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eRouteSummary_EnvironmentId})
-var sRouteSummary_SourcePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourcePath", ID: &i_UriPath, Type: smithy.ShapeTypeString, Ext: &eRouteSummary_SourcePath})
-var sRouteSummary_Methods = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Methods", ID: &i_HttpMethods, Members: &m_HttpMethods, Type: smithy.ShapeTypeList, Ext: &eRouteSummary_Methods})
-var sRouteSummary_IncludeChildPaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeChildPaths", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRouteSummary_IncludeChildPaths})
-var sRouteSummary_PathResourceToId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PathResourceToId", ID: &i_PathResourceToId, Members: &m_PathResourceToId, Type: smithy.ShapeTypeMap, Ext: &eRouteSummary_PathResourceToId})
-var sRouteSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_RouteState, Type: smithy.ShapeTypeString, Ext: &eRouteSummary_State})
-var sRouteSummary_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eRouteSummary_Tags})
-var sRouteSummary_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iErrorResponse, Members: &mErrorResponse, Type: smithy.ShapeTypeStructure, Ext: &eRouteSummary_Error})
-var sRouteSummary_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRouteSummary_LastUpdatedTime})
-var sRouteSummary_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRouteSummary_CreatedTime})
-var sRouteSummary_AppendSourcePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppendSourcePath", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eRouteSummary_AppendSourcePath})
-var s_RouteType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RouteType, Type: smithy.ShapeTypeString, Ext: &e_RouteType})
-var s_ServiceEndpointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceEndpointType, Type: smithy.ShapeTypeString, Ext: &e_ServiceEndpointType})
-var s_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &e_ServiceId})
-var s_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &e_ServiceName})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t30, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceQuotaExceededException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceId})
-var sServiceQuotaExceededException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceType})
-var sServiceQuotaExceededException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_QuotaCode})
-var sServiceQuotaExceededException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ServiceCode})
-var s_ServiceState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceState, Type: smithy.ShapeTypeString, Ext: &e_ServiceState})
-var s_ServiceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceSummaries, Members: &m_ServiceSummaries, Type: smithy.ShapeTypeList, Ext: &e_ServiceSummaries})
-var s_ServiceSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceSummary, Members: &mServiceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceSummaries_member})
-var sServiceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceSummary, Members: &mServiceSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceSummary})
-var sServiceSummary_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_ServiceId})
-var sServiceSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_Name})
-var sServiceSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_Arn})
-var sServiceSummary_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_OwnerAccountId})
-var sServiceSummary_CreatedByAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_CreatedByAccountId})
-var sServiceSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_Description})
-var sServiceSummary_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_EnvironmentId})
-var sServiceSummary_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_ApplicationId})
-var sServiceSummary_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_VpcId})
-var sServiceSummary_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointType", ID: &i_ServiceEndpointType, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_EndpointType})
-var sServiceSummary_UrlEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UrlEndpoint", ID: &iUrlEndpointSummary, Members: &mUrlEndpointSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceSummary_UrlEndpoint})
-var sServiceSummary_LambdaEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaEndpoint", ID: &iLambdaEndpointSummary, Members: &mLambdaEndpointSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceSummary_LambdaEndpoint})
-var sServiceSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ServiceState, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_State})
-var sServiceSummary_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eServiceSummary_Tags})
-var sServiceSummary_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iErrorResponse, Members: &mErrorResponse, Type: smithy.ShapeTypeStructure, Ext: &eServiceSummary_Error})
-var sServiceSummary_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceSummary_LastUpdatedTime})
-var sServiceSummary_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceSummary_CreatedTime})
-var s_StageName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StageName, Type: smithy.ShapeTypeString, Ext: &e_StageName})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t31, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Traits: &t31, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sThrottlingException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_QuotaCode})
-var sThrottlingException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_ServiceCode})
-var sThrottlingException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &i_RetryAfterSeconds, Traits: &t33, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_RetryAfterSeconds})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_TransitGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TransitGatewayId, Type: smithy.ShapeTypeString, Ext: &e_TransitGatewayId})
-var s_Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &e_Uri})
-var s_UriPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UriPath, Type: smithy.ShapeTypeString, Ext: &e_UriPath})
-var sUriPathRouteInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUriPathRouteInput, Members: &mUriPathRouteInput, Type: smithy.ShapeTypeStructure, Ext: &eUriPathRouteInput})
-var sUriPathRouteInput_SourcePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourcePath", ID: &i_UriPath, Type: smithy.ShapeTypeString, Ext: &eUriPathRouteInput_SourcePath})
-var sUriPathRouteInput_ActivationState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationState", ID: &i_RouteActivationState, Type: smithy.ShapeTypeString, Ext: &eUriPathRouteInput_ActivationState})
-var sUriPathRouteInput_Methods = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Methods", ID: &i_HttpMethods, Members: &m_HttpMethods, Type: smithy.ShapeTypeList, Ext: &eUriPathRouteInput_Methods})
-var sUriPathRouteInput_IncludeChildPaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeChildPaths", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUriPathRouteInput_IncludeChildPaths})
-var sUriPathRouteInput_AppendSourcePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppendSourcePath", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eUriPathRouteInput_AppendSourcePath})
-var sUrlEndpointConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUrlEndpointConfig, Members: &mUrlEndpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eUrlEndpointConfig})
-var sUrlEndpointConfig_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eUrlEndpointConfig_Url})
-var sUrlEndpointConfig_HealthUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthUrl", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eUrlEndpointConfig_HealthUrl})
-var sUrlEndpointInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUrlEndpointInput, Members: &mUrlEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eUrlEndpointInput})
-var sUrlEndpointInput_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eUrlEndpointInput_Url})
-var sUrlEndpointInput_HealthUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthUrl", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eUrlEndpointInput_HealthUrl})
-var sUrlEndpointSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUrlEndpointSummary, Members: &mUrlEndpointSummary, Type: smithy.ShapeTypeStructure, Ext: &eUrlEndpointSummary})
-var sUrlEndpointSummary_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eUrlEndpointSummary_Url})
-var sUrlEndpointSummary_HealthUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthUrl", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eUrlEndpointSummary_HealthUrl})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var s_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &e_VpcId})
-var s_VpcLinkId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcLinkId, Type: smithy.ShapeTypeString, Ext: &e_VpcLinkId})
-var sCreateApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationRequest, Members: &mCreateApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest})
-var sCreateApplicationRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ApplicationName, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_Name})
-var sCreateApplicationRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_EnvironmentIdentifier})
-var sCreateApplicationRequest_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_VpcId})
-var sCreateApplicationRequest_ProxyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxyType", ID: &i_ProxyType, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_ProxyType})
-var sCreateApplicationRequest_ApiGatewayProxy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiGatewayProxy", ID: &iApiGatewayProxyInput, Members: &mApiGatewayProxyInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationRequest_ApiGatewayProxy})
-var sCreateApplicationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eCreateApplicationRequest_Tags})
-var sCreateApplicationRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationRequest_ClientToken})
-var sCreateApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplicationResponse, Members: &mCreateApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationResponse})
-var sCreateApplicationResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ApplicationName, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_Name})
-var sCreateApplicationResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_Arn})
-var sCreateApplicationResponse_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_OwnerAccountId})
-var sCreateApplicationResponse_CreatedByAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_CreatedByAccountId})
-var sCreateApplicationResponse_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_ApplicationId})
-var sCreateApplicationResponse_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_EnvironmentId})
-var sCreateApplicationResponse_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_VpcId})
-var sCreateApplicationResponse_ProxyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxyType", ID: &i_ProxyType, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_ProxyType})
-var sCreateApplicationResponse_ApiGatewayProxy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiGatewayProxy", ID: &iApiGatewayProxyInput, Members: &mApiGatewayProxyInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplicationResponse_ApiGatewayProxy})
-var sCreateApplicationResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ApplicationState, Type: smithy.ShapeTypeString, Ext: &eCreateApplicationResponse_State})
-var sCreateApplicationResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eCreateApplicationResponse_Tags})
-var sCreateApplicationResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateApplicationResponse_LastUpdatedTime})
-var sCreateApplicationResponse_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateApplicationResponse_CreatedTime})
-var sCreateEnvironmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentRequest, Members: &mCreateEnvironmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentRequest})
-var sCreateEnvironmentRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_Name})
-var sCreateEnvironmentRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_Description})
-var sCreateEnvironmentRequest_NetworkFabricType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkFabricType", ID: &i_NetworkFabricType, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_NetworkFabricType})
-var sCreateEnvironmentRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eCreateEnvironmentRequest_Tags})
-var sCreateEnvironmentRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentRequest_ClientToken})
-var sCreateEnvironmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentResponse, Members: &mCreateEnvironmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentResponse})
-var sCreateEnvironmentResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentResponse_Name})
-var sCreateEnvironmentResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentResponse_Arn})
-var sCreateEnvironmentResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentResponse_Description})
-var sCreateEnvironmentResponse_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentResponse_EnvironmentId})
-var sCreateEnvironmentResponse_NetworkFabricType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkFabricType", ID: &i_NetworkFabricType, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentResponse_NetworkFabricType})
-var sCreateEnvironmentResponse_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentResponse_OwnerAccountId})
-var sCreateEnvironmentResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_EnvironmentState, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentResponse_State})
-var sCreateEnvironmentResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eCreateEnvironmentResponse_Tags})
-var sCreateEnvironmentResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateEnvironmentResponse_LastUpdatedTime})
-var sCreateEnvironmentResponse_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateEnvironmentResponse_CreatedTime})
-var sCreateRouteRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRouteRequest, Members: &mCreateRouteRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRouteRequest})
-var sCreateRouteRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eCreateRouteRequest_EnvironmentIdentifier})
-var sCreateRouteRequest_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_ApplicationId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eCreateRouteRequest_ApplicationIdentifier})
-var sCreateRouteRequest_ServiceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceIdentifier", ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &eCreateRouteRequest_ServiceIdentifier})
-var sCreateRouteRequest_RouteType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteType", ID: &i_RouteType, Type: smithy.ShapeTypeString, Ext: &eCreateRouteRequest_RouteType})
-var sCreateRouteRequest_DefaultRoute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultRoute", ID: &iDefaultRouteInput, Members: &mDefaultRouteInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRouteRequest_DefaultRoute})
-var sCreateRouteRequest_UriPathRoute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriPathRoute", ID: &iUriPathRouteInput, Members: &mUriPathRouteInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRouteRequest_UriPathRoute})
-var sCreateRouteRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eCreateRouteRequest_Tags})
-var sCreateRouteRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateRouteRequest_ClientToken})
-var sCreateRouteResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRouteResponse, Members: &mCreateRouteResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRouteResponse})
-var sCreateRouteResponse_RouteId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteId", ID: &i_RouteId, Type: smithy.ShapeTypeString, Ext: &eCreateRouteResponse_RouteId})
-var sCreateRouteResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreateRouteResponse_Arn})
-var sCreateRouteResponse_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCreateRouteResponse_OwnerAccountId})
-var sCreateRouteResponse_CreatedByAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCreateRouteResponse_CreatedByAccountId})
-var sCreateRouteResponse_RouteType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteType", ID: &i_RouteType, Type: smithy.ShapeTypeString, Ext: &eCreateRouteResponse_RouteType})
-var sCreateRouteResponse_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &eCreateRouteResponse_ServiceId})
-var sCreateRouteResponse_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eCreateRouteResponse_ApplicationId})
-var sCreateRouteResponse_UriPathRoute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UriPathRoute", ID: &iUriPathRouteInput, Members: &mUriPathRouteInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRouteResponse_UriPathRoute})
-var sCreateRouteResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_RouteState, Type: smithy.ShapeTypeString, Ext: &eCreateRouteResponse_State})
-var sCreateRouteResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eCreateRouteResponse_Tags})
-var sCreateRouteResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRouteResponse_LastUpdatedTime})
-var sCreateRouteResponse_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRouteResponse_CreatedTime})
-var sCreateServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceRequest, Members: &mCreateServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest})
-var sCreateServiceRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_Name})
-var sCreateServiceRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_Description})
-var sCreateServiceRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_EnvironmentIdentifier})
-var sCreateServiceRequest_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_ApplicationId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_ApplicationIdentifier})
-var sCreateServiceRequest_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_VpcId})
-var sCreateServiceRequest_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointType", ID: &i_ServiceEndpointType, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_EndpointType})
-var sCreateServiceRequest_UrlEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UrlEndpoint", ID: &iUrlEndpointInput, Members: &mUrlEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_UrlEndpoint})
-var sCreateServiceRequest_LambdaEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaEndpoint", ID: &iLambdaEndpointInput, Members: &mLambdaEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_LambdaEndpoint})
-var sCreateServiceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eCreateServiceRequest_Tags})
-var sCreateServiceRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_ClientToken})
-var sCreateServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceResponse, Members: &mCreateServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceResponse})
-var sCreateServiceResponse_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &eCreateServiceResponse_ServiceId})
-var sCreateServiceResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceResponse_Name})
-var sCreateServiceResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreateServiceResponse_Arn})
-var sCreateServiceResponse_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCreateServiceResponse_OwnerAccountId})
-var sCreateServiceResponse_CreatedByAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eCreateServiceResponse_CreatedByAccountId})
-var sCreateServiceResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateServiceResponse_Description})
-var sCreateServiceResponse_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eCreateServiceResponse_EnvironmentId})
-var sCreateServiceResponse_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eCreateServiceResponse_ApplicationId})
-var sCreateServiceResponse_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eCreateServiceResponse_VpcId})
-var sCreateServiceResponse_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointType", ID: &i_ServiceEndpointType, Type: smithy.ShapeTypeString, Ext: &eCreateServiceResponse_EndpointType})
-var sCreateServiceResponse_UrlEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UrlEndpoint", ID: &iUrlEndpointInput, Members: &mUrlEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceResponse_UrlEndpoint})
-var sCreateServiceResponse_LambdaEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaEndpoint", ID: &iLambdaEndpointInput, Members: &mLambdaEndpointInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceResponse_LambdaEndpoint})
-var sCreateServiceResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ServiceState, Type: smithy.ShapeTypeString, Ext: &eCreateServiceResponse_State})
-var sCreateServiceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eCreateServiceResponse_Tags})
-var sCreateServiceResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateServiceResponse_LastUpdatedTime})
-var sCreateServiceResponse_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateServiceResponse_CreatedTime})
-var sDeleteApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationRequest, Members: &mDeleteApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationRequest})
-var sDeleteApplicationRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationRequest_EnvironmentIdentifier})
-var sDeleteApplicationRequest_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_ApplicationId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationRequest_ApplicationIdentifier})
-var sDeleteApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplicationResponse, Members: &mDeleteApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplicationResponse})
-var sDeleteApplicationResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ApplicationName, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationResponse_Name})
-var sDeleteApplicationResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationResponse_Arn})
-var sDeleteApplicationResponse_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationResponse_ApplicationId})
-var sDeleteApplicationResponse_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationResponse_EnvironmentId})
-var sDeleteApplicationResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ApplicationState, Type: smithy.ShapeTypeString, Ext: &eDeleteApplicationResponse_State})
-var sDeleteApplicationResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeleteApplicationResponse_LastUpdatedTime})
-var sDeleteEnvironmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentRequest, Members: &mDeleteEnvironmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentRequest})
-var sDeleteEnvironmentRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentRequest_EnvironmentIdentifier})
-var sDeleteEnvironmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentResponse, Members: &mDeleteEnvironmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentResponse})
-var sDeleteEnvironmentResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentResponse_Name})
-var sDeleteEnvironmentResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentResponse_Arn})
-var sDeleteEnvironmentResponse_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentResponse_EnvironmentId})
-var sDeleteEnvironmentResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_EnvironmentState, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentResponse_State})
-var sDeleteEnvironmentResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeleteEnvironmentResponse_LastUpdatedTime})
-var sDeleteResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyRequest, Members: &mDeleteResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyRequest})
-var sDeleteResourcePolicyRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ResourcePolicyIdentifier, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteResourcePolicyRequest_Identifier})
-var sDeleteResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourcePolicyResponse})
-var sDeleteRouteRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRouteRequest, Members: &mDeleteRouteRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRouteRequest})
-var sDeleteRouteRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteRouteRequest_EnvironmentIdentifier})
-var sDeleteRouteRequest_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_ApplicationId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteRouteRequest_ApplicationIdentifier})
-var sDeleteRouteRequest_RouteIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteIdentifier", ID: &i_RouteId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteRouteRequest_RouteIdentifier})
-var sDeleteRouteResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRouteResponse, Members: &mDeleteRouteResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRouteResponse})
-var sDeleteRouteResponse_RouteId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteId", ID: &i_RouteId, Type: smithy.ShapeTypeString, Ext: &eDeleteRouteResponse_RouteId})
-var sDeleteRouteResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteRouteResponse_Arn})
-var sDeleteRouteResponse_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &eDeleteRouteResponse_ServiceId})
-var sDeleteRouteResponse_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eDeleteRouteResponse_ApplicationId})
-var sDeleteRouteResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_RouteState, Type: smithy.ShapeTypeString, Ext: &eDeleteRouteResponse_State})
-var sDeleteRouteResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeleteRouteResponse_LastUpdatedTime})
-var sDeleteServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceRequest, Members: &mDeleteServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceRequest})
-var sDeleteServiceRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceRequest_EnvironmentIdentifier})
-var sDeleteServiceRequest_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_ApplicationId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceRequest_ApplicationIdentifier})
-var sDeleteServiceRequest_ServiceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceIdentifier", ID: &i_ServiceId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceRequest_ServiceIdentifier})
-var sDeleteServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceResponse, Members: &mDeleteServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceResponse})
-var sDeleteServiceResponse_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceResponse_ServiceId})
-var sDeleteServiceResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceResponse_Name})
-var sDeleteServiceResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceResponse_Arn})
-var sDeleteServiceResponse_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceResponse_EnvironmentId})
-var sDeleteServiceResponse_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceResponse_ApplicationId})
-var sDeleteServiceResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ServiceState, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceResponse_State})
-var sDeleteServiceResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeleteServiceResponse_LastUpdatedTime})
-var sGetApplicationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationRequest, Members: &mGetApplicationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationRequest})
-var sGetApplicationRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetApplicationRequest_EnvironmentIdentifier})
-var sGetApplicationRequest_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_ApplicationId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetApplicationRequest_ApplicationIdentifier})
-var sGetApplicationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplicationResponse, Members: &mGetApplicationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationResponse})
-var sGetApplicationResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ApplicationName, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_Name})
-var sGetApplicationResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_Arn})
-var sGetApplicationResponse_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_OwnerAccountId})
-var sGetApplicationResponse_CreatedByAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_CreatedByAccountId})
-var sGetApplicationResponse_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_ApplicationId})
-var sGetApplicationResponse_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_EnvironmentId})
-var sGetApplicationResponse_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_VpcId})
-var sGetApplicationResponse_ProxyType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProxyType", ID: &i_ProxyType, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_ProxyType})
-var sGetApplicationResponse_ApiGatewayProxy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApiGatewayProxy", ID: &iApiGatewayProxyConfig, Members: &mApiGatewayProxyConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationResponse_ApiGatewayProxy})
-var sGetApplicationResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ApplicationState, Type: smithy.ShapeTypeString, Ext: &eGetApplicationResponse_State})
-var sGetApplicationResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eGetApplicationResponse_Tags})
-var sGetApplicationResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iErrorResponse, Members: &mErrorResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetApplicationResponse_Error})
-var sGetApplicationResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApplicationResponse_LastUpdatedTime})
-var sGetApplicationResponse_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApplicationResponse_CreatedTime})
-var sGetEnvironmentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentRequest, Members: &mGetEnvironmentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentRequest})
-var sGetEnvironmentRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentRequest_EnvironmentIdentifier})
-var sGetEnvironmentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentResponse, Members: &mGetEnvironmentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentResponse})
-var sGetEnvironmentResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_EnvironmentName, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_Name})
-var sGetEnvironmentResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_Arn})
-var sGetEnvironmentResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_Description})
-var sGetEnvironmentResponse_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_EnvironmentId})
-var sGetEnvironmentResponse_NetworkFabricType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkFabricType", ID: &i_NetworkFabricType, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_NetworkFabricType})
-var sGetEnvironmentResponse_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_OwnerAccountId})
-var sGetEnvironmentResponse_TransitGatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransitGatewayId", ID: &i_TransitGatewayId, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_TransitGatewayId})
-var sGetEnvironmentResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_EnvironmentState, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentResponse_State})
-var sGetEnvironmentResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eGetEnvironmentResponse_Tags})
-var sGetEnvironmentResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iErrorResponse, Members: &mErrorResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentResponse_Error})
-var sGetEnvironmentResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEnvironmentResponse_LastUpdatedTime})
-var sGetEnvironmentResponse_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetEnvironmentResponse_CreatedTime})
-var sGetResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyRequest, Members: &mGetResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyRequest})
-var sGetResourcePolicyRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_ResourcePolicyIdentifier, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyRequest_Identifier})
-var sGetResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcePolicyResponse, Members: &mGetResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcePolicyResponse})
-var sGetResourcePolicyResponse_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_PolicyString, Type: smithy.ShapeTypeString, Ext: &eGetResourcePolicyResponse_Policy})
-var sGetRouteRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRouteRequest, Members: &mGetRouteRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRouteRequest})
-var sGetRouteRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetRouteRequest_EnvironmentIdentifier})
-var sGetRouteRequest_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_ApplicationId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetRouteRequest_ApplicationIdentifier})
-var sGetRouteRequest_RouteIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteIdentifier", ID: &i_RouteId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetRouteRequest_RouteIdentifier})
-var sGetRouteResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRouteResponse, Members: &mGetRouteResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRouteResponse})
-var sGetRouteResponse_RouteId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteId", ID: &i_RouteId, Type: smithy.ShapeTypeString, Ext: &eGetRouteResponse_RouteId})
-var sGetRouteResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetRouteResponse_Arn})
-var sGetRouteResponse_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetRouteResponse_OwnerAccountId})
-var sGetRouteResponse_CreatedByAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetRouteResponse_CreatedByAccountId})
-var sGetRouteResponse_RouteType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteType", ID: &i_RouteType, Type: smithy.ShapeTypeString, Ext: &eGetRouteResponse_RouteType})
-var sGetRouteResponse_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &eGetRouteResponse_ServiceId})
-var sGetRouteResponse_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eGetRouteResponse_ApplicationId})
-var sGetRouteResponse_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eGetRouteResponse_EnvironmentId})
-var sGetRouteResponse_SourcePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourcePath", ID: &i_UriPath, Type: smithy.ShapeTypeString, Ext: &eGetRouteResponse_SourcePath})
-var sGetRouteResponse_Methods = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Methods", ID: &i_HttpMethods, Members: &m_HttpMethods, Type: smithy.ShapeTypeList, Ext: &eGetRouteResponse_Methods})
-var sGetRouteResponse_IncludeChildPaths = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeChildPaths", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetRouteResponse_IncludeChildPaths})
-var sGetRouteResponse_PathResourceToId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PathResourceToId", ID: &i_PathResourceToId, Members: &m_PathResourceToId, Type: smithy.ShapeTypeMap, Ext: &eGetRouteResponse_PathResourceToId})
-var sGetRouteResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_RouteState, Type: smithy.ShapeTypeString, Ext: &eGetRouteResponse_State})
-var sGetRouteResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eGetRouteResponse_Tags})
-var sGetRouteResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iErrorResponse, Members: &mErrorResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRouteResponse_Error})
-var sGetRouteResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRouteResponse_LastUpdatedTime})
-var sGetRouteResponse_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRouteResponse_CreatedTime})
-var sGetRouteResponse_AppendSourcePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AppendSourcePath", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetRouteResponse_AppendSourcePath})
-var sGetServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceRequest, Members: &mGetServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceRequest})
-var sGetServiceRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetServiceRequest_EnvironmentIdentifier})
-var sGetServiceRequest_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_ApplicationId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetServiceRequest_ApplicationIdentifier})
-var sGetServiceRequest_ServiceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceIdentifier", ID: &i_ServiceId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eGetServiceRequest_ServiceIdentifier})
-var sGetServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceResponse, Members: &mGetServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceResponse})
-var sGetServiceResponse_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &eGetServiceResponse_ServiceId})
-var sGetServiceResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eGetServiceResponse_Name})
-var sGetServiceResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eGetServiceResponse_Arn})
-var sGetServiceResponse_OwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnerAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetServiceResponse_OwnerAccountId})
-var sGetServiceResponse_CreatedByAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedByAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eGetServiceResponse_CreatedByAccountId})
-var sGetServiceResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetServiceResponse_Description})
-var sGetServiceResponse_EnvironmentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentId", ID: &i_EnvironmentId, Type: smithy.ShapeTypeString, Ext: &eGetServiceResponse_EnvironmentId})
-var sGetServiceResponse_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eGetServiceResponse_ApplicationId})
-var sGetServiceResponse_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eGetServiceResponse_VpcId})
-var sGetServiceResponse_EndpointType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndpointType", ID: &i_ServiceEndpointType, Type: smithy.ShapeTypeString, Ext: &eGetServiceResponse_EndpointType})
-var sGetServiceResponse_UrlEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UrlEndpoint", ID: &iUrlEndpointConfig, Members: &mUrlEndpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceResponse_UrlEndpoint})
-var sGetServiceResponse_LambdaEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LambdaEndpoint", ID: &iLambdaEndpointConfig, Members: &mLambdaEndpointConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceResponse_LambdaEndpoint})
-var sGetServiceResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_ServiceState, Type: smithy.ShapeTypeString, Ext: &eGetServiceResponse_State})
-var sGetServiceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eGetServiceResponse_Tags})
-var sGetServiceResponse_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iErrorResponse, Members: &mErrorResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceResponse_Error})
-var sGetServiceResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetServiceResponse_LastUpdatedTime})
-var sGetServiceResponse_CreatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetServiceResponse_CreatedTime})
-var sListApplicationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsRequest, Members: &mListApplicationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsRequest})
-var sListApplicationsRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eListApplicationsRequest_EnvironmentIdentifier})
-var sListApplicationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListApplicationsRequest_NextToken})
-var sListApplicationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListApplicationsRequest_MaxResults})
-var sListApplicationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApplicationsResponse, Members: &mListApplicationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListApplicationsResponse})
-var sListApplicationsResponse_ApplicationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationSummaryList", ID: &i_ApplicationSummaries, Members: &m_ApplicationSummaries, Type: smithy.ShapeTypeList, Ext: &eListApplicationsResponse_ApplicationSummaryList})
-var sListApplicationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListApplicationsResponse_NextToken})
-var sListEnvironmentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentsRequest, Members: &mListEnvironmentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentsRequest})
-var sListEnvironmentsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentsRequest_NextToken})
-var sListEnvironmentsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListEnvironmentsRequest_MaxResults})
-var sListEnvironmentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentsResponse, Members: &mListEnvironmentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentsResponse})
-var sListEnvironmentsResponse_EnvironmentSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentSummaryList", ID: &i_EnvironmentSummaries, Members: &m_EnvironmentSummaries, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentsResponse_EnvironmentSummaryList})
-var sListEnvironmentsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentsResponse_NextToken})
-var sListEnvironmentVpcsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentVpcsRequest, Members: &mListEnvironmentVpcsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentVpcsRequest})
-var sListEnvironmentVpcsRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentVpcsRequest_EnvironmentIdentifier})
-var sListEnvironmentVpcsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentVpcsRequest_NextToken})
-var sListEnvironmentVpcsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListEnvironmentVpcsRequest_MaxResults})
-var sListEnvironmentVpcsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentVpcsResponse, Members: &mListEnvironmentVpcsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentVpcsResponse})
-var sListEnvironmentVpcsResponse_EnvironmentVpcList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentVpcList", ID: &i_EnvironmentVpcs, Members: &m_EnvironmentVpcs, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentVpcsResponse_EnvironmentVpcList})
-var sListEnvironmentVpcsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentVpcsResponse_NextToken})
-var sListRoutesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoutesRequest, Members: &mListRoutesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRoutesRequest})
-var sListRoutesRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eListRoutesRequest_EnvironmentIdentifier})
-var sListRoutesRequest_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_ApplicationId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eListRoutesRequest_ApplicationIdentifier})
-var sListRoutesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListRoutesRequest_NextToken})
-var sListRoutesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListRoutesRequest_MaxResults})
-var sListRoutesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoutesResponse, Members: &mListRoutesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRoutesResponse})
-var sListRoutesResponse_RouteSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteSummaryList", ID: &i_RouteSummaries, Members: &m_RouteSummaries, Type: smithy.ShapeTypeList, Ext: &eListRoutesResponse_RouteSummaryList})
-var sListRoutesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRoutesResponse_NextToken})
-var sListServicesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesRequest, Members: &mListServicesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListServicesRequest})
-var sListServicesRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_EnvironmentIdentifier})
-var sListServicesRequest_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_ApplicationId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_ApplicationIdentifier})
-var sListServicesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_NextToken})
-var sListServicesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t36, Type: smithy.ShapeTypeInteger, Ext: &eListServicesRequest_MaxResults})
-var sListServicesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesResponse, Members: &mListServicesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListServicesResponse})
-var sListServicesResponse_ServiceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceSummaryList", ID: &i_ServiceSummaries, Members: &m_ServiceSummaries, Type: smithy.ShapeTypeList, Ext: &eListServicesResponse_ServiceSummaryList})
-var sListServicesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServicesResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_String, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
-var sPutResourcePolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyRequest, Members: &mPutResourcePolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyRequest})
-var sPutResourcePolicyRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_ResourceArn})
-var sPutResourcePolicyRequest_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_PolicyString, Type: smithy.ShapeTypeString, Ext: &ePutResourcePolicyRequest_Policy})
-var sPutResourcePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutResourcePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutResourcePolicyResponse})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_String, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t25, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_String, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t37, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateRouteRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRouteRequest, Members: &mUpdateRouteRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRouteRequest})
-var sUpdateRouteRequest_EnvironmentIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentIdentifier", ID: &i_EnvironmentId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteRequest_EnvironmentIdentifier})
-var sUpdateRouteRequest_ApplicationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationIdentifier", ID: &i_ApplicationId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteRequest_ApplicationIdentifier})
-var sUpdateRouteRequest_RouteIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteIdentifier", ID: &i_RouteId, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteRequest_RouteIdentifier})
-var sUpdateRouteRequest_ActivationState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationState", ID: &i_RouteActivationState, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteRequest_ActivationState})
-var sUpdateRouteResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRouteResponse, Members: &mUpdateRouteResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRouteResponse})
-var sUpdateRouteResponse_RouteId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RouteId", ID: &i_RouteId, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteResponse_RouteId})
-var sUpdateRouteResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteResponse_Arn})
-var sUpdateRouteResponse_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteResponse_ServiceId})
-var sUpdateRouteResponse_ApplicationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationId", ID: &i_ApplicationId, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteResponse_ApplicationId})
-var sUpdateRouteResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_RouteState, Type: smithy.ShapeTypeString, Ext: &eUpdateRouteResponse_State})
-var sUpdateRouteResponse_LastUpdatedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateRouteResponse_LastUpdatedTime})
-
-var CreateApplication = &sCreateApplication
-
-var CreateEnvironment = &sCreateEnvironment
-
-var CreateRoute = &sCreateRoute
-
-var CreateService = &sCreateService
-
-var DeleteApplication = &sDeleteApplication
-
-var DeleteEnvironment = &sDeleteEnvironment
-
-var DeleteResourcePolicy = &sDeleteResourcePolicy
-
-var DeleteRoute = &sDeleteRoute
-
-var DeleteService = &sDeleteService
-
-var GetApplication = &sGetApplication
-
-var GetEnvironment = &sGetEnvironment
-
-var GetResourcePolicy = &sGetResourcePolicy
-
-var GetRoute = &sGetRoute
-
-var GetService = &sGetService
-
-var ListApplications = &sListApplications
-
-var ListEnvironments = &sListEnvironments
-
-var ListEnvironmentVpcs = &sListEnvironmentVpcs
-
-var ListRoutes = &sListRoutes
-
-var ListServices = &sListServices
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutResourcePolicy = &sPutResourcePolicy
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateRoute = &sUpdateRoute
-
-var _RefactorSpaces = &s_RefactorSpaces
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var _AccountId = &s_AccountId
-
-var _AdditionalDetails = &s_AdditionalDetails
-var _AdditionalDetails_key = &s_AdditionalDetails_key
-var _AdditionalDetails_value = &s_AdditionalDetails_value
-
-var _AdditionalDetailsKey = &s_AdditionalDetailsKey
-
-var _AdditionalDetailsValue = &s_AdditionalDetailsValue
-
-var _ApiGatewayEndpointType = &s_ApiGatewayEndpointType
-
-var _ApiGatewayId = &s_ApiGatewayId
-
-var ApiGatewayProxyConfig = &sApiGatewayProxyConfig
-var ApiGatewayProxyConfig_ProxyUrl = &sApiGatewayProxyConfig_ProxyUrl
-var ApiGatewayProxyConfig_ApiGatewayId = &sApiGatewayProxyConfig_ApiGatewayId
-var ApiGatewayProxyConfig_VpcLinkId = &sApiGatewayProxyConfig_VpcLinkId
-var ApiGatewayProxyConfig_NlbArn = &sApiGatewayProxyConfig_NlbArn
-var ApiGatewayProxyConfig_NlbName = &sApiGatewayProxyConfig_NlbName
-var ApiGatewayProxyConfig_EndpointType = &sApiGatewayProxyConfig_EndpointType
-var ApiGatewayProxyConfig_StageName = &sApiGatewayProxyConfig_StageName
-
-var ApiGatewayProxyInput = &sApiGatewayProxyInput
-var ApiGatewayProxyInput_EndpointType = &sApiGatewayProxyInput_EndpointType
-var ApiGatewayProxyInput_StageName = &sApiGatewayProxyInput_StageName
-
-var ApiGatewayProxySummary = &sApiGatewayProxySummary
-var ApiGatewayProxySummary_ProxyUrl = &sApiGatewayProxySummary_ProxyUrl
-var ApiGatewayProxySummary_ApiGatewayId = &sApiGatewayProxySummary_ApiGatewayId
-var ApiGatewayProxySummary_VpcLinkId = &sApiGatewayProxySummary_VpcLinkId
-var ApiGatewayProxySummary_NlbArn = &sApiGatewayProxySummary_NlbArn
-var ApiGatewayProxySummary_NlbName = &sApiGatewayProxySummary_NlbName
-var ApiGatewayProxySummary_EndpointType = &sApiGatewayProxySummary_EndpointType
-var ApiGatewayProxySummary_StageName = &sApiGatewayProxySummary_StageName
-
-var _ApplicationId = &s_ApplicationId
-
-var _ApplicationName = &s_ApplicationName
-
-var _ApplicationState = &s_ApplicationState
-
-var _ApplicationSummaries = &s_ApplicationSummaries
-var _ApplicationSummaries_member = &s_ApplicationSummaries_member
-
-var ApplicationSummary = &sApplicationSummary
-var ApplicationSummary_Name = &sApplicationSummary_Name
-var ApplicationSummary_Arn = &sApplicationSummary_Arn
-var ApplicationSummary_OwnerAccountId = &sApplicationSummary_OwnerAccountId
-var ApplicationSummary_CreatedByAccountId = &sApplicationSummary_CreatedByAccountId
-var ApplicationSummary_ApplicationId = &sApplicationSummary_ApplicationId
-var ApplicationSummary_EnvironmentId = &sApplicationSummary_EnvironmentId
-var ApplicationSummary_VpcId = &sApplicationSummary_VpcId
-var ApplicationSummary_ProxyType = &sApplicationSummary_ProxyType
-var ApplicationSummary_ApiGatewayProxy = &sApplicationSummary_ApiGatewayProxy
-var ApplicationSummary_State = &sApplicationSummary_State
-var ApplicationSummary_Tags = &sApplicationSummary_Tags
-var ApplicationSummary_Error = &sApplicationSummary_Error
-var ApplicationSummary_LastUpdatedTime = &sApplicationSummary_LastUpdatedTime
-var ApplicationSummary_CreatedTime = &sApplicationSummary_CreatedTime
-
-var _Boolean = &s_Boolean
-
-var _CidrBlock = &s_CidrBlock
-
-var _CidrBlocks = &s_CidrBlocks
-var _CidrBlocks_member = &s_CidrBlocks_member
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-var ConflictException_ResourceId = &sConflictException_ResourceId
-var ConflictException_ResourceType = &sConflictException_ResourceType
-
-var DefaultRouteInput = &sDefaultRouteInput
-var DefaultRouteInput_ActivationState = &sDefaultRouteInput_ActivationState
-
-var _Description = &s_Description
-
-var _Ec2TagValue = &s_Ec2TagValue
-
-var _EnvironmentId = &s_EnvironmentId
-
-var _EnvironmentName = &s_EnvironmentName
-
-var _EnvironmentState = &s_EnvironmentState
-
-var _EnvironmentSummaries = &s_EnvironmentSummaries
-var _EnvironmentSummaries_member = &s_EnvironmentSummaries_member
-
-var EnvironmentSummary = &sEnvironmentSummary
-var EnvironmentSummary_Name = &sEnvironmentSummary_Name
-var EnvironmentSummary_Arn = &sEnvironmentSummary_Arn
-var EnvironmentSummary_Description = &sEnvironmentSummary_Description
-var EnvironmentSummary_EnvironmentId = &sEnvironmentSummary_EnvironmentId
-var EnvironmentSummary_NetworkFabricType = &sEnvironmentSummary_NetworkFabricType
-var EnvironmentSummary_OwnerAccountId = &sEnvironmentSummary_OwnerAccountId
-var EnvironmentSummary_TransitGatewayId = &sEnvironmentSummary_TransitGatewayId
-var EnvironmentSummary_State = &sEnvironmentSummary_State
-var EnvironmentSummary_Tags = &sEnvironmentSummary_Tags
-var EnvironmentSummary_Error = &sEnvironmentSummary_Error
-var EnvironmentSummary_LastUpdatedTime = &sEnvironmentSummary_LastUpdatedTime
-var EnvironmentSummary_CreatedTime = &sEnvironmentSummary_CreatedTime
-
-var EnvironmentVpc = &sEnvironmentVpc
-var EnvironmentVpc_EnvironmentId = &sEnvironmentVpc_EnvironmentId
-var EnvironmentVpc_VpcId = &sEnvironmentVpc_VpcId
-var EnvironmentVpc_AccountId = &sEnvironmentVpc_AccountId
-var EnvironmentVpc_CidrBlocks = &sEnvironmentVpc_CidrBlocks
-var EnvironmentVpc_VpcName = &sEnvironmentVpc_VpcName
-var EnvironmentVpc_LastUpdatedTime = &sEnvironmentVpc_LastUpdatedTime
-var EnvironmentVpc_CreatedTime = &sEnvironmentVpc_CreatedTime
-
-var _EnvironmentVpcs = &s_EnvironmentVpcs
-var _EnvironmentVpcs_member = &s_EnvironmentVpcs_member
-
-var _ErrorCode = &s_ErrorCode
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _ErrorResourceType = &s_ErrorResourceType
-
-var ErrorResponse = &sErrorResponse
-var ErrorResponse_Code = &sErrorResponse_Code
-var ErrorResponse_Message = &sErrorResponse_Message
-var ErrorResponse_AccountId = &sErrorResponse_AccountId
-var ErrorResponse_ResourceIdentifier = &sErrorResponse_ResourceIdentifier
-var ErrorResponse_ResourceType = &sErrorResponse_ResourceType
-var ErrorResponse_AdditionalDetails = &sErrorResponse_AdditionalDetails
-
-var _HttpMethod = &s_HttpMethod
-
-var _HttpMethods = &s_HttpMethods
-var _HttpMethods_member = &s_HttpMethods_member
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var InvalidResourcePolicyException = &sInvalidResourcePolicyException
-var InvalidResourcePolicyException_Message = &sInvalidResourcePolicyException_Message
-
-var _LambdaArn = &s_LambdaArn
-
-var LambdaEndpointConfig = &sLambdaEndpointConfig
-var LambdaEndpointConfig_Arn = &sLambdaEndpointConfig_Arn
-
-var LambdaEndpointInput = &sLambdaEndpointInput
-var LambdaEndpointInput_Arn = &sLambdaEndpointInput_Arn
-
-var LambdaEndpointSummary = &sLambdaEndpointSummary
-var LambdaEndpointSummary_Arn = &sLambdaEndpointSummary_Arn
-
-var _MaxResults = &s_MaxResults
-
-var _NetworkFabricType = &s_NetworkFabricType
-
-var _NextToken = &s_NextToken
-
-var _NlbArn = &s_NlbArn
-
-var _NlbName = &s_NlbName
-
-var _PathResourceToId = &s_PathResourceToId
-var _PathResourceToId_key = &s_PathResourceToId_key
-var _PathResourceToId_value = &s_PathResourceToId_value
-
-var _PathResourceToIdKey = &s_PathResourceToIdKey
-
-var _PathResourceToIdValue = &s_PathResourceToIdValue
-
-var _PolicyString = &s_PolicyString
-
-var _ProxyType = &s_ProxyType
-
-var _ResourceArn = &s_ResourceArn
-
-var _ResourceIdentifier = &s_ResourceIdentifier
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
-var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
-
-var _ResourcePolicyIdentifier = &s_ResourcePolicyIdentifier
-
-var _RetryAfterSeconds = &s_RetryAfterSeconds
-
-var _RouteActivationState = &s_RouteActivationState
-
-var _RouteId = &s_RouteId
-
-var _RouteState = &s_RouteState
-
-var _RouteSummaries = &s_RouteSummaries
-var _RouteSummaries_member = &s_RouteSummaries_member
-
-var RouteSummary = &sRouteSummary
-var RouteSummary_RouteId = &sRouteSummary_RouteId
-var RouteSummary_Arn = &sRouteSummary_Arn
-var RouteSummary_OwnerAccountId = &sRouteSummary_OwnerAccountId
-var RouteSummary_CreatedByAccountId = &sRouteSummary_CreatedByAccountId
-var RouteSummary_RouteType = &sRouteSummary_RouteType
-var RouteSummary_ServiceId = &sRouteSummary_ServiceId
-var RouteSummary_ApplicationId = &sRouteSummary_ApplicationId
-var RouteSummary_EnvironmentId = &sRouteSummary_EnvironmentId
-var RouteSummary_SourcePath = &sRouteSummary_SourcePath
-var RouteSummary_Methods = &sRouteSummary_Methods
-var RouteSummary_IncludeChildPaths = &sRouteSummary_IncludeChildPaths
-var RouteSummary_PathResourceToId = &sRouteSummary_PathResourceToId
-var RouteSummary_State = &sRouteSummary_State
-var RouteSummary_Tags = &sRouteSummary_Tags
-var RouteSummary_Error = &sRouteSummary_Error
-var RouteSummary_LastUpdatedTime = &sRouteSummary_LastUpdatedTime
-var RouteSummary_CreatedTime = &sRouteSummary_CreatedTime
-var RouteSummary_AppendSourcePath = &sRouteSummary_AppendSourcePath
-
-var _RouteType = &s_RouteType
-
-var _ServiceEndpointType = &s_ServiceEndpointType
-
-var _ServiceId = &s_ServiceId
-
-var _ServiceName = &s_ServiceName
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-var ServiceQuotaExceededException_ResourceId = &sServiceQuotaExceededException_ResourceId
-var ServiceQuotaExceededException_ResourceType = &sServiceQuotaExceededException_ResourceType
-var ServiceQuotaExceededException_QuotaCode = &sServiceQuotaExceededException_QuotaCode
-var ServiceQuotaExceededException_ServiceCode = &sServiceQuotaExceededException_ServiceCode
-
-var _ServiceState = &s_ServiceState
-
-var _ServiceSummaries = &s_ServiceSummaries
-var _ServiceSummaries_member = &s_ServiceSummaries_member
-
-var ServiceSummary = &sServiceSummary
-var ServiceSummary_ServiceId = &sServiceSummary_ServiceId
-var ServiceSummary_Name = &sServiceSummary_Name
-var ServiceSummary_Arn = &sServiceSummary_Arn
-var ServiceSummary_OwnerAccountId = &sServiceSummary_OwnerAccountId
-var ServiceSummary_CreatedByAccountId = &sServiceSummary_CreatedByAccountId
-var ServiceSummary_Description = &sServiceSummary_Description
-var ServiceSummary_EnvironmentId = &sServiceSummary_EnvironmentId
-var ServiceSummary_ApplicationId = &sServiceSummary_ApplicationId
-var ServiceSummary_VpcId = &sServiceSummary_VpcId
-var ServiceSummary_EndpointType = &sServiceSummary_EndpointType
-var ServiceSummary_UrlEndpoint = &sServiceSummary_UrlEndpoint
-var ServiceSummary_LambdaEndpoint = &sServiceSummary_LambdaEndpoint
-var ServiceSummary_State = &sServiceSummary_State
-var ServiceSummary_Tags = &sServiceSummary_Tags
-var ServiceSummary_Error = &sServiceSummary_Error
-var ServiceSummary_LastUpdatedTime = &sServiceSummary_LastUpdatedTime
-var ServiceSummary_CreatedTime = &sServiceSummary_CreatedTime
-
-var _StageName = &s_StageName
-
-var _String = &s_String
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-var ThrottlingException_QuotaCode = &sThrottlingException_QuotaCode
-var ThrottlingException_ServiceCode = &sThrottlingException_ServiceCode
-var ThrottlingException_RetryAfterSeconds = &sThrottlingException_RetryAfterSeconds
-
-var _Timestamp = &s_Timestamp
-
-var _TransitGatewayId = &s_TransitGatewayId
-
-var _Uri = &s_Uri
-
-var _UriPath = &s_UriPath
-
-var UriPathRouteInput = &sUriPathRouteInput
-var UriPathRouteInput_SourcePath = &sUriPathRouteInput_SourcePath
-var UriPathRouteInput_ActivationState = &sUriPathRouteInput_ActivationState
-var UriPathRouteInput_Methods = &sUriPathRouteInput_Methods
-var UriPathRouteInput_IncludeChildPaths = &sUriPathRouteInput_IncludeChildPaths
-var UriPathRouteInput_AppendSourcePath = &sUriPathRouteInput_AppendSourcePath
-
-var UrlEndpointConfig = &sUrlEndpointConfig
-var UrlEndpointConfig_Url = &sUrlEndpointConfig_Url
-var UrlEndpointConfig_HealthUrl = &sUrlEndpointConfig_HealthUrl
-
-var UrlEndpointInput = &sUrlEndpointInput
-var UrlEndpointInput_Url = &sUrlEndpointInput_Url
-var UrlEndpointInput_HealthUrl = &sUrlEndpointInput_HealthUrl
-
-var UrlEndpointSummary = &sUrlEndpointSummary
-var UrlEndpointSummary_Url = &sUrlEndpointSummary_Url
-var UrlEndpointSummary_HealthUrl = &sUrlEndpointSummary_HealthUrl
-
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
-
-var _VpcId = &s_VpcId
-
-var _VpcLinkId = &s_VpcLinkId
-
-var CreateApplicationRequest = &sCreateApplicationRequest
-var CreateApplicationRequest_Name = &sCreateApplicationRequest_Name
-var CreateApplicationRequest_EnvironmentIdentifier = &sCreateApplicationRequest_EnvironmentIdentifier
-var CreateApplicationRequest_VpcId = &sCreateApplicationRequest_VpcId
-var CreateApplicationRequest_ProxyType = &sCreateApplicationRequest_ProxyType
-var CreateApplicationRequest_ApiGatewayProxy = &sCreateApplicationRequest_ApiGatewayProxy
-var CreateApplicationRequest_Tags = &sCreateApplicationRequest_Tags
-var CreateApplicationRequest_ClientToken = &sCreateApplicationRequest_ClientToken
-
-var CreateApplicationResponse = &sCreateApplicationResponse
-var CreateApplicationResponse_Name = &sCreateApplicationResponse_Name
-var CreateApplicationResponse_Arn = &sCreateApplicationResponse_Arn
-var CreateApplicationResponse_OwnerAccountId = &sCreateApplicationResponse_OwnerAccountId
-var CreateApplicationResponse_CreatedByAccountId = &sCreateApplicationResponse_CreatedByAccountId
-var CreateApplicationResponse_ApplicationId = &sCreateApplicationResponse_ApplicationId
-var CreateApplicationResponse_EnvironmentId = &sCreateApplicationResponse_EnvironmentId
-var CreateApplicationResponse_VpcId = &sCreateApplicationResponse_VpcId
-var CreateApplicationResponse_ProxyType = &sCreateApplicationResponse_ProxyType
-var CreateApplicationResponse_ApiGatewayProxy = &sCreateApplicationResponse_ApiGatewayProxy
-var CreateApplicationResponse_State = &sCreateApplicationResponse_State
-var CreateApplicationResponse_Tags = &sCreateApplicationResponse_Tags
-var CreateApplicationResponse_LastUpdatedTime = &sCreateApplicationResponse_LastUpdatedTime
-var CreateApplicationResponse_CreatedTime = &sCreateApplicationResponse_CreatedTime
-
-var CreateEnvironmentRequest = &sCreateEnvironmentRequest
-var CreateEnvironmentRequest_Name = &sCreateEnvironmentRequest_Name
-var CreateEnvironmentRequest_Description = &sCreateEnvironmentRequest_Description
-var CreateEnvironmentRequest_NetworkFabricType = &sCreateEnvironmentRequest_NetworkFabricType
-var CreateEnvironmentRequest_Tags = &sCreateEnvironmentRequest_Tags
-var CreateEnvironmentRequest_ClientToken = &sCreateEnvironmentRequest_ClientToken
-
-var CreateEnvironmentResponse = &sCreateEnvironmentResponse
-var CreateEnvironmentResponse_Name = &sCreateEnvironmentResponse_Name
-var CreateEnvironmentResponse_Arn = &sCreateEnvironmentResponse_Arn
-var CreateEnvironmentResponse_Description = &sCreateEnvironmentResponse_Description
-var CreateEnvironmentResponse_EnvironmentId = &sCreateEnvironmentResponse_EnvironmentId
-var CreateEnvironmentResponse_NetworkFabricType = &sCreateEnvironmentResponse_NetworkFabricType
-var CreateEnvironmentResponse_OwnerAccountId = &sCreateEnvironmentResponse_OwnerAccountId
-var CreateEnvironmentResponse_State = &sCreateEnvironmentResponse_State
-var CreateEnvironmentResponse_Tags = &sCreateEnvironmentResponse_Tags
-var CreateEnvironmentResponse_LastUpdatedTime = &sCreateEnvironmentResponse_LastUpdatedTime
-var CreateEnvironmentResponse_CreatedTime = &sCreateEnvironmentResponse_CreatedTime
-
-var CreateRouteRequest = &sCreateRouteRequest
-var CreateRouteRequest_EnvironmentIdentifier = &sCreateRouteRequest_EnvironmentIdentifier
-var CreateRouteRequest_ApplicationIdentifier = &sCreateRouteRequest_ApplicationIdentifier
-var CreateRouteRequest_ServiceIdentifier = &sCreateRouteRequest_ServiceIdentifier
-var CreateRouteRequest_RouteType = &sCreateRouteRequest_RouteType
-var CreateRouteRequest_DefaultRoute = &sCreateRouteRequest_DefaultRoute
-var CreateRouteRequest_UriPathRoute = &sCreateRouteRequest_UriPathRoute
-var CreateRouteRequest_Tags = &sCreateRouteRequest_Tags
-var CreateRouteRequest_ClientToken = &sCreateRouteRequest_ClientToken
-
-var CreateRouteResponse = &sCreateRouteResponse
-var CreateRouteResponse_RouteId = &sCreateRouteResponse_RouteId
-var CreateRouteResponse_Arn = &sCreateRouteResponse_Arn
-var CreateRouteResponse_OwnerAccountId = &sCreateRouteResponse_OwnerAccountId
-var CreateRouteResponse_CreatedByAccountId = &sCreateRouteResponse_CreatedByAccountId
-var CreateRouteResponse_RouteType = &sCreateRouteResponse_RouteType
-var CreateRouteResponse_ServiceId = &sCreateRouteResponse_ServiceId
-var CreateRouteResponse_ApplicationId = &sCreateRouteResponse_ApplicationId
-var CreateRouteResponse_UriPathRoute = &sCreateRouteResponse_UriPathRoute
-var CreateRouteResponse_State = &sCreateRouteResponse_State
-var CreateRouteResponse_Tags = &sCreateRouteResponse_Tags
-var CreateRouteResponse_LastUpdatedTime = &sCreateRouteResponse_LastUpdatedTime
-var CreateRouteResponse_CreatedTime = &sCreateRouteResponse_CreatedTime
-
-var CreateServiceRequest = &sCreateServiceRequest
-var CreateServiceRequest_Name = &sCreateServiceRequest_Name
-var CreateServiceRequest_Description = &sCreateServiceRequest_Description
-var CreateServiceRequest_EnvironmentIdentifier = &sCreateServiceRequest_EnvironmentIdentifier
-var CreateServiceRequest_ApplicationIdentifier = &sCreateServiceRequest_ApplicationIdentifier
-var CreateServiceRequest_VpcId = &sCreateServiceRequest_VpcId
-var CreateServiceRequest_EndpointType = &sCreateServiceRequest_EndpointType
-var CreateServiceRequest_UrlEndpoint = &sCreateServiceRequest_UrlEndpoint
-var CreateServiceRequest_LambdaEndpoint = &sCreateServiceRequest_LambdaEndpoint
-var CreateServiceRequest_Tags = &sCreateServiceRequest_Tags
-var CreateServiceRequest_ClientToken = &sCreateServiceRequest_ClientToken
-
-var CreateServiceResponse = &sCreateServiceResponse
-var CreateServiceResponse_ServiceId = &sCreateServiceResponse_ServiceId
-var CreateServiceResponse_Name = &sCreateServiceResponse_Name
-var CreateServiceResponse_Arn = &sCreateServiceResponse_Arn
-var CreateServiceResponse_OwnerAccountId = &sCreateServiceResponse_OwnerAccountId
-var CreateServiceResponse_CreatedByAccountId = &sCreateServiceResponse_CreatedByAccountId
-var CreateServiceResponse_Description = &sCreateServiceResponse_Description
-var CreateServiceResponse_EnvironmentId = &sCreateServiceResponse_EnvironmentId
-var CreateServiceResponse_ApplicationId = &sCreateServiceResponse_ApplicationId
-var CreateServiceResponse_VpcId = &sCreateServiceResponse_VpcId
-var CreateServiceResponse_EndpointType = &sCreateServiceResponse_EndpointType
-var CreateServiceResponse_UrlEndpoint = &sCreateServiceResponse_UrlEndpoint
-var CreateServiceResponse_LambdaEndpoint = &sCreateServiceResponse_LambdaEndpoint
-var CreateServiceResponse_State = &sCreateServiceResponse_State
-var CreateServiceResponse_Tags = &sCreateServiceResponse_Tags
-var CreateServiceResponse_LastUpdatedTime = &sCreateServiceResponse_LastUpdatedTime
-var CreateServiceResponse_CreatedTime = &sCreateServiceResponse_CreatedTime
-
-var DeleteApplicationRequest = &sDeleteApplicationRequest
-var DeleteApplicationRequest_EnvironmentIdentifier = &sDeleteApplicationRequest_EnvironmentIdentifier
-var DeleteApplicationRequest_ApplicationIdentifier = &sDeleteApplicationRequest_ApplicationIdentifier
-
-var DeleteApplicationResponse = &sDeleteApplicationResponse
-var DeleteApplicationResponse_Name = &sDeleteApplicationResponse_Name
-var DeleteApplicationResponse_Arn = &sDeleteApplicationResponse_Arn
-var DeleteApplicationResponse_ApplicationId = &sDeleteApplicationResponse_ApplicationId
-var DeleteApplicationResponse_EnvironmentId = &sDeleteApplicationResponse_EnvironmentId
-var DeleteApplicationResponse_State = &sDeleteApplicationResponse_State
-var DeleteApplicationResponse_LastUpdatedTime = &sDeleteApplicationResponse_LastUpdatedTime
-
-var DeleteEnvironmentRequest = &sDeleteEnvironmentRequest
-var DeleteEnvironmentRequest_EnvironmentIdentifier = &sDeleteEnvironmentRequest_EnvironmentIdentifier
-
-var DeleteEnvironmentResponse = &sDeleteEnvironmentResponse
-var DeleteEnvironmentResponse_Name = &sDeleteEnvironmentResponse_Name
-var DeleteEnvironmentResponse_Arn = &sDeleteEnvironmentResponse_Arn
-var DeleteEnvironmentResponse_EnvironmentId = &sDeleteEnvironmentResponse_EnvironmentId
-var DeleteEnvironmentResponse_State = &sDeleteEnvironmentResponse_State
-var DeleteEnvironmentResponse_LastUpdatedTime = &sDeleteEnvironmentResponse_LastUpdatedTime
-
-var DeleteResourcePolicyRequest = &sDeleteResourcePolicyRequest
-var DeleteResourcePolicyRequest_Identifier = &sDeleteResourcePolicyRequest_Identifier
-
-var DeleteResourcePolicyResponse = &sDeleteResourcePolicyResponse
-
-var DeleteRouteRequest = &sDeleteRouteRequest
-var DeleteRouteRequest_EnvironmentIdentifier = &sDeleteRouteRequest_EnvironmentIdentifier
-var DeleteRouteRequest_ApplicationIdentifier = &sDeleteRouteRequest_ApplicationIdentifier
-var DeleteRouteRequest_RouteIdentifier = &sDeleteRouteRequest_RouteIdentifier
-
-var DeleteRouteResponse = &sDeleteRouteResponse
-var DeleteRouteResponse_RouteId = &sDeleteRouteResponse_RouteId
-var DeleteRouteResponse_Arn = &sDeleteRouteResponse_Arn
-var DeleteRouteResponse_ServiceId = &sDeleteRouteResponse_ServiceId
-var DeleteRouteResponse_ApplicationId = &sDeleteRouteResponse_ApplicationId
-var DeleteRouteResponse_State = &sDeleteRouteResponse_State
-var DeleteRouteResponse_LastUpdatedTime = &sDeleteRouteResponse_LastUpdatedTime
-
-var DeleteServiceRequest = &sDeleteServiceRequest
-var DeleteServiceRequest_EnvironmentIdentifier = &sDeleteServiceRequest_EnvironmentIdentifier
-var DeleteServiceRequest_ApplicationIdentifier = &sDeleteServiceRequest_ApplicationIdentifier
-var DeleteServiceRequest_ServiceIdentifier = &sDeleteServiceRequest_ServiceIdentifier
-
-var DeleteServiceResponse = &sDeleteServiceResponse
-var DeleteServiceResponse_ServiceId = &sDeleteServiceResponse_ServiceId
-var DeleteServiceResponse_Name = &sDeleteServiceResponse_Name
-var DeleteServiceResponse_Arn = &sDeleteServiceResponse_Arn
-var DeleteServiceResponse_EnvironmentId = &sDeleteServiceResponse_EnvironmentId
-var DeleteServiceResponse_ApplicationId = &sDeleteServiceResponse_ApplicationId
-var DeleteServiceResponse_State = &sDeleteServiceResponse_State
-var DeleteServiceResponse_LastUpdatedTime = &sDeleteServiceResponse_LastUpdatedTime
-
-var GetApplicationRequest = &sGetApplicationRequest
-var GetApplicationRequest_EnvironmentIdentifier = &sGetApplicationRequest_EnvironmentIdentifier
-var GetApplicationRequest_ApplicationIdentifier = &sGetApplicationRequest_ApplicationIdentifier
-
-var GetApplicationResponse = &sGetApplicationResponse
-var GetApplicationResponse_Name = &sGetApplicationResponse_Name
-var GetApplicationResponse_Arn = &sGetApplicationResponse_Arn
-var GetApplicationResponse_OwnerAccountId = &sGetApplicationResponse_OwnerAccountId
-var GetApplicationResponse_CreatedByAccountId = &sGetApplicationResponse_CreatedByAccountId
-var GetApplicationResponse_ApplicationId = &sGetApplicationResponse_ApplicationId
-var GetApplicationResponse_EnvironmentId = &sGetApplicationResponse_EnvironmentId
-var GetApplicationResponse_VpcId = &sGetApplicationResponse_VpcId
-var GetApplicationResponse_ProxyType = &sGetApplicationResponse_ProxyType
-var GetApplicationResponse_ApiGatewayProxy = &sGetApplicationResponse_ApiGatewayProxy
-var GetApplicationResponse_State = &sGetApplicationResponse_State
-var GetApplicationResponse_Tags = &sGetApplicationResponse_Tags
-var GetApplicationResponse_Error = &sGetApplicationResponse_Error
-var GetApplicationResponse_LastUpdatedTime = &sGetApplicationResponse_LastUpdatedTime
-var GetApplicationResponse_CreatedTime = &sGetApplicationResponse_CreatedTime
-
-var GetEnvironmentRequest = &sGetEnvironmentRequest
-var GetEnvironmentRequest_EnvironmentIdentifier = &sGetEnvironmentRequest_EnvironmentIdentifier
-
-var GetEnvironmentResponse = &sGetEnvironmentResponse
-var GetEnvironmentResponse_Name = &sGetEnvironmentResponse_Name
-var GetEnvironmentResponse_Arn = &sGetEnvironmentResponse_Arn
-var GetEnvironmentResponse_Description = &sGetEnvironmentResponse_Description
-var GetEnvironmentResponse_EnvironmentId = &sGetEnvironmentResponse_EnvironmentId
-var GetEnvironmentResponse_NetworkFabricType = &sGetEnvironmentResponse_NetworkFabricType
-var GetEnvironmentResponse_OwnerAccountId = &sGetEnvironmentResponse_OwnerAccountId
-var GetEnvironmentResponse_TransitGatewayId = &sGetEnvironmentResponse_TransitGatewayId
-var GetEnvironmentResponse_State = &sGetEnvironmentResponse_State
-var GetEnvironmentResponse_Tags = &sGetEnvironmentResponse_Tags
-var GetEnvironmentResponse_Error = &sGetEnvironmentResponse_Error
-var GetEnvironmentResponse_LastUpdatedTime = &sGetEnvironmentResponse_LastUpdatedTime
-var GetEnvironmentResponse_CreatedTime = &sGetEnvironmentResponse_CreatedTime
-
-var GetResourcePolicyRequest = &sGetResourcePolicyRequest
-var GetResourcePolicyRequest_Identifier = &sGetResourcePolicyRequest_Identifier
-
-var GetResourcePolicyResponse = &sGetResourcePolicyResponse
-var GetResourcePolicyResponse_Policy = &sGetResourcePolicyResponse_Policy
-
-var GetRouteRequest = &sGetRouteRequest
-var GetRouteRequest_EnvironmentIdentifier = &sGetRouteRequest_EnvironmentIdentifier
-var GetRouteRequest_ApplicationIdentifier = &sGetRouteRequest_ApplicationIdentifier
-var GetRouteRequest_RouteIdentifier = &sGetRouteRequest_RouteIdentifier
-
-var GetRouteResponse = &sGetRouteResponse
-var GetRouteResponse_RouteId = &sGetRouteResponse_RouteId
-var GetRouteResponse_Arn = &sGetRouteResponse_Arn
-var GetRouteResponse_OwnerAccountId = &sGetRouteResponse_OwnerAccountId
-var GetRouteResponse_CreatedByAccountId = &sGetRouteResponse_CreatedByAccountId
-var GetRouteResponse_RouteType = &sGetRouteResponse_RouteType
-var GetRouteResponse_ServiceId = &sGetRouteResponse_ServiceId
-var GetRouteResponse_ApplicationId = &sGetRouteResponse_ApplicationId
-var GetRouteResponse_EnvironmentId = &sGetRouteResponse_EnvironmentId
-var GetRouteResponse_SourcePath = &sGetRouteResponse_SourcePath
-var GetRouteResponse_Methods = &sGetRouteResponse_Methods
-var GetRouteResponse_IncludeChildPaths = &sGetRouteResponse_IncludeChildPaths
-var GetRouteResponse_PathResourceToId = &sGetRouteResponse_PathResourceToId
-var GetRouteResponse_State = &sGetRouteResponse_State
-var GetRouteResponse_Tags = &sGetRouteResponse_Tags
-var GetRouteResponse_Error = &sGetRouteResponse_Error
-var GetRouteResponse_LastUpdatedTime = &sGetRouteResponse_LastUpdatedTime
-var GetRouteResponse_CreatedTime = &sGetRouteResponse_CreatedTime
-var GetRouteResponse_AppendSourcePath = &sGetRouteResponse_AppendSourcePath
-
-var GetServiceRequest = &sGetServiceRequest
-var GetServiceRequest_EnvironmentIdentifier = &sGetServiceRequest_EnvironmentIdentifier
-var GetServiceRequest_ApplicationIdentifier = &sGetServiceRequest_ApplicationIdentifier
-var GetServiceRequest_ServiceIdentifier = &sGetServiceRequest_ServiceIdentifier
-
-var GetServiceResponse = &sGetServiceResponse
-var GetServiceResponse_ServiceId = &sGetServiceResponse_ServiceId
-var GetServiceResponse_Name = &sGetServiceResponse_Name
-var GetServiceResponse_Arn = &sGetServiceResponse_Arn
-var GetServiceResponse_OwnerAccountId = &sGetServiceResponse_OwnerAccountId
-var GetServiceResponse_CreatedByAccountId = &sGetServiceResponse_CreatedByAccountId
-var GetServiceResponse_Description = &sGetServiceResponse_Description
-var GetServiceResponse_EnvironmentId = &sGetServiceResponse_EnvironmentId
-var GetServiceResponse_ApplicationId = &sGetServiceResponse_ApplicationId
-var GetServiceResponse_VpcId = &sGetServiceResponse_VpcId
-var GetServiceResponse_EndpointType = &sGetServiceResponse_EndpointType
-var GetServiceResponse_UrlEndpoint = &sGetServiceResponse_UrlEndpoint
-var GetServiceResponse_LambdaEndpoint = &sGetServiceResponse_LambdaEndpoint
-var GetServiceResponse_State = &sGetServiceResponse_State
-var GetServiceResponse_Tags = &sGetServiceResponse_Tags
-var GetServiceResponse_Error = &sGetServiceResponse_Error
-var GetServiceResponse_LastUpdatedTime = &sGetServiceResponse_LastUpdatedTime
-var GetServiceResponse_CreatedTime = &sGetServiceResponse_CreatedTime
-
-var ListApplicationsRequest = &sListApplicationsRequest
-var ListApplicationsRequest_EnvironmentIdentifier = &sListApplicationsRequest_EnvironmentIdentifier
-var ListApplicationsRequest_NextToken = &sListApplicationsRequest_NextToken
-var ListApplicationsRequest_MaxResults = &sListApplicationsRequest_MaxResults
-
-var ListApplicationsResponse = &sListApplicationsResponse
-var ListApplicationsResponse_ApplicationSummaryList = &sListApplicationsResponse_ApplicationSummaryList
-var ListApplicationsResponse_NextToken = &sListApplicationsResponse_NextToken
-
-var ListEnvironmentsRequest = &sListEnvironmentsRequest
-var ListEnvironmentsRequest_NextToken = &sListEnvironmentsRequest_NextToken
-var ListEnvironmentsRequest_MaxResults = &sListEnvironmentsRequest_MaxResults
-
-var ListEnvironmentsResponse = &sListEnvironmentsResponse
-var ListEnvironmentsResponse_EnvironmentSummaryList = &sListEnvironmentsResponse_EnvironmentSummaryList
-var ListEnvironmentsResponse_NextToken = &sListEnvironmentsResponse_NextToken
-
-var ListEnvironmentVpcsRequest = &sListEnvironmentVpcsRequest
-var ListEnvironmentVpcsRequest_EnvironmentIdentifier = &sListEnvironmentVpcsRequest_EnvironmentIdentifier
-var ListEnvironmentVpcsRequest_NextToken = &sListEnvironmentVpcsRequest_NextToken
-var ListEnvironmentVpcsRequest_MaxResults = &sListEnvironmentVpcsRequest_MaxResults
-
-var ListEnvironmentVpcsResponse = &sListEnvironmentVpcsResponse
-var ListEnvironmentVpcsResponse_EnvironmentVpcList = &sListEnvironmentVpcsResponse_EnvironmentVpcList
-var ListEnvironmentVpcsResponse_NextToken = &sListEnvironmentVpcsResponse_NextToken
-
-var ListRoutesRequest = &sListRoutesRequest
-var ListRoutesRequest_EnvironmentIdentifier = &sListRoutesRequest_EnvironmentIdentifier
-var ListRoutesRequest_ApplicationIdentifier = &sListRoutesRequest_ApplicationIdentifier
-var ListRoutesRequest_NextToken = &sListRoutesRequest_NextToken
-var ListRoutesRequest_MaxResults = &sListRoutesRequest_MaxResults
-
-var ListRoutesResponse = &sListRoutesResponse
-var ListRoutesResponse_RouteSummaryList = &sListRoutesResponse_RouteSummaryList
-var ListRoutesResponse_NextToken = &sListRoutesResponse_NextToken
-
-var ListServicesRequest = &sListServicesRequest
-var ListServicesRequest_EnvironmentIdentifier = &sListServicesRequest_EnvironmentIdentifier
-var ListServicesRequest_ApplicationIdentifier = &sListServicesRequest_ApplicationIdentifier
-var ListServicesRequest_NextToken = &sListServicesRequest_NextToken
-var ListServicesRequest_MaxResults = &sListServicesRequest_MaxResults
-
-var ListServicesResponse = &sListServicesResponse
-var ListServicesResponse_ServiceSummaryList = &sListServicesResponse_ServiceSummaryList
-var ListServicesResponse_NextToken = &sListServicesResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var PutResourcePolicyRequest = &sPutResourcePolicyRequest
-var PutResourcePolicyRequest_ResourceArn = &sPutResourcePolicyRequest_ResourceArn
-var PutResourcePolicyRequest_Policy = &sPutResourcePolicyRequest_Policy
-
-var PutResourcePolicyResponse = &sPutResourcePolicyResponse
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateRouteRequest = &sUpdateRouteRequest
-var UpdateRouteRequest_EnvironmentIdentifier = &sUpdateRouteRequest_EnvironmentIdentifier
-var UpdateRouteRequest_ApplicationIdentifier = &sUpdateRouteRequest_ApplicationIdentifier
-var UpdateRouteRequest_RouteIdentifier = &sUpdateRouteRequest_RouteIdentifier
-var UpdateRouteRequest_ActivationState = &sUpdateRouteRequest_ActivationState
-
-var UpdateRouteResponse = &sUpdateRouteResponse
-var UpdateRouteResponse_RouteId = &sUpdateRouteResponse_RouteId
-var UpdateRouteResponse_Arn = &sUpdateRouteResponse_Arn
-var UpdateRouteResponse_ServiceId = &sUpdateRouteResponse_ServiceId
-var UpdateRouteResponse_ApplicationId = &sUpdateRouteResponse_ApplicationId
-var UpdateRouteResponse_State = &sUpdateRouteResponse_State
-var UpdateRouteResponse_LastUpdatedTime = &sUpdateRouteResponse_LastUpdatedTime
-
-var RefactorSpaces = &smithy.ServiceSchema{Schema: &s_RefactorSpaces, Version: "2021-10-26"}
+var s3gdN = s(&i3gdN, nil, &t1, kO, &e3gdN)
+var srm17 = s(&irm17, nil, &t2, kO, &erm17)
+var sUf6d = s(&iUf6d, nil, &t3, kO, &eUf6d)
+var sEohG = s(&iEohG, nil, &t4, kO, &eEohG)
+var sE6nC = s(&iE6nC, nil, &t5, kO, &eE6nC)
+var s6PRf = s(&i6PRf, nil, &t6, kO, &e6PRf)
+var s3kzo = s(&i3kzo, nil, &t7, kO, &e3kzo)
+var sndYC = s(&indYC, nil, &t8, kO, &endYC)
+var sSKyh = s(&iSKyh, nil, &t9, kO, &eSKyh)
+var s6YBE = s(&i6YBE, nil, &t10, kO, &e6YBE)
+var s8Qmn = s(&i8Qmn, nil, &t11, kO, &e8Qmn)
+var sbnaL = s(&ibnaL, nil, &t12, kO, &ebnaL)
+var sIe4w = s(&iIe4w, nil, &t13, kO, &eIe4w)
+var sD06E = s(&iD06E, nil, &t14, kO, &eD06E)
+var svyQH = s(&ivyQH, nil, &t15, kO, &evyQH)
+var snuhj = s(&inuhj, nil, &t16, kO, &enuhj)
+var smbjA = s(&imbjA, nil, &t17, kO, &embjA)
+var sl2y5 = s(&il2y5, nil, &t18, kO, &el2y5)
+var sJ36r = s(&iJ36r, nil, &t19, kO, &eJ36r)
+var sM9Sf = s(&iM9Sf, nil, &t20, kO, &eM9Sf)
+var soTjO = s(&ioTjO, nil, &t21, kO, &eoTjO)
+var sTF9d = s(&iTF9d, nil, &t22, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t23, kO, &edZFM)
+var sHwXa = s(&iHwXa, nil, &t24, kO, &eHwXa)
+var s4qZr = s(&i4qZr, nil, nil, kV, &e4qZr)
+var srhKV = s(&irhKV, &mrhKV, &t25, kT, &erhKV)
+var sxSnA = f("Message", &iLdlk, nil, nil, ks, &exSnA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var seKNL = s(&ieKNL, &meKNL, nil, kM, &eeKNL)
+var sCBQR = f("key", &iAuc6, nil, nil, ks, &eCBQR)
+var sC7tj = f("value", &ih74w, nil, nil, ks, &eC7tj)
+var sAuc6 = s(&iAuc6, nil, nil, ks, &eAuc6)
+var sh74w = s(&ih74w, nil, nil, ks, &eh74w)
+var sZb6n = s(&iZb6n, nil, nil, ks, &eZb6n)
+var s9Ulk = s(&i9Ulk, nil, nil, ks, &e9Ulk)
+var sepzP = s(&iepzP, &mepzP, nil, kT, &eepzP)
+var svLq4 = f("ProxyUrl", &i2NH3, nil, nil, ks, &evLq4)
+var sbSNR = f("ApiGatewayId", &i9Ulk, nil, nil, ks, &ebSNR)
+var ss9sq = f("VpcLinkId", &i8vgP, nil, nil, ks, &es9sq)
+var sIykM = f("NlbArn", &iL4SE, nil, nil, ks, &eIykM)
+var sX3Rb = f("NlbName", &i6x5h, nil, nil, ks, &eX3Rb)
+var sPXhW = f("EndpointType", &iZb6n, nil, nil, ks, &ePXhW)
+var sJiYh = f("StageName", &iZtfx, nil, nil, ks, &eJiYh)
+var sY5x7 = s(&iY5x7, &mY5x7, nil, kT, &eY5x7)
+var skGoJ = f("EndpointType", &iZb6n, nil, nil, ks, &ekGoJ)
+var sG4Pj = f("StageName", &iZtfx, nil, nil, ks, &eG4Pj)
+var szUM5 = s(&izUM5, &mzUM5, nil, kT, &ezUM5)
+var sKych = f("ProxyUrl", &i2NH3, nil, nil, ks, &eKych)
+var s1LeT = f("ApiGatewayId", &i9Ulk, nil, nil, ks, &e1LeT)
+var sdjow = f("VpcLinkId", &i8vgP, nil, nil, ks, &edjow)
+var sc3oW = f("NlbArn", &iL4SE, nil, nil, ks, &ec3oW)
+var sk9lu = f("NlbName", &i6x5h, nil, nil, ks, &ek9lu)
+var sePyh = f("EndpointType", &iZb6n, nil, nil, ks, &eePyh)
+var st8jy = f("StageName", &iZtfx, nil, nil, ks, &et8jy)
+var sDU8A = s(&iDU8A, nil, nil, ks, &eDU8A)
+var svCPf = s(&ivCPf, nil, nil, ks, &evCPf)
+var srDrh = s(&irDrh, nil, nil, ks, &erDrh)
+var sJx5Y = s(&iJx5Y, &mJx5Y, nil, kL, &eJx5Y)
+var svvTW = f("member", &innph, &mnnph, nil, kT, &evvTW)
+var snnph = s(&innph, &mnnph, nil, kT, &ennph)
+var si0AN = f("Name", &ivCPf, nil, nil, ks, &ei0AN)
+var sAUst = f("Arn", &iL3Ec, nil, nil, ks, &eAUst)
+var sdrpN = f("OwnerAccountId", &iB6R6, nil, nil, ks, &edrpN)
+var sRpQS = f("CreatedByAccountId", &iB6R6, nil, nil, ks, &eRpQS)
+var s2lRe = f("ApplicationId", &iDU8A, nil, nil, ks, &e2lRe)
+var sRj6N = f("EnvironmentId", &iRgdw, nil, nil, ks, &eRj6N)
+var sxyGn = f("VpcId", &ibhaQ, nil, nil, ks, &exyGn)
+var sjQs5 = f("ProxyType", &iPu4Y, nil, nil, ks, &ejQs5)
+var sZx7n = f("ApiGatewayProxy", &izUM5, &mzUM5, nil, kT, &eZx7n)
+var snJG9 = f("State", &irDrh, nil, nil, ks, &enJG9)
+var szWnW = f("Tags", &i3suJ, &m3suJ, &t26, kM, &ezWnW)
+var sQ41P = f("Error", &i5mk5, &m5mk5, nil, kT, &eQ41P)
+var sncvt = f("LastUpdatedTime", &inIVj, nil, nil, kt, &encvt)
+var suQTj = f("CreatedTime", &inIVj, nil, nil, kt, &euQTj)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sYIOP = s(&iYIOP, nil, nil, ks, &eYIOP)
+var sA69G = s(&iA69G, &mA69G, nil, kL, &eA69G)
+var sDfLr = f("member", &iYIOP, nil, nil, ks, &eDfLr)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t27, kT, &erXRE)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var sq6sr = f("ResourceId", &iLdlk, nil, nil, ks, &eq6sr)
+var sYDjQ = f("ResourceType", &iLdlk, nil, nil, ks, &eYDjQ)
+var sePuR = s(&iePuR, &mePuR, nil, kT, &eePuR)
+var sJPve = f("ActivationState", &ismUQ, nil, nil, ks, &eJPve)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sHAL7 = s(&iHAL7, nil, nil, ks, &eHAL7)
+var sRgdw = s(&iRgdw, nil, nil, ks, &eRgdw)
+var sGJ2L = s(&iGJ2L, nil, nil, ks, &eGJ2L)
+var sDWnM = s(&iDWnM, nil, nil, ks, &eDWnM)
+var s1x46 = s(&i1x46, &m1x46, nil, kL, &e1x46)
+var sJRqf = f("member", &ih7QT, &mh7QT, nil, kT, &eJRqf)
+var sh7QT = s(&ih7QT, &mh7QT, nil, kT, &eh7QT)
+var sDBAE = f("Name", &iGJ2L, nil, nil, ks, &eDBAE)
+var s40ts = f("Arn", &iL3Ec, nil, nil, ks, &e40ts)
+var sQZ1G = f("Description", &iaKgY, nil, nil, ks, &eQZ1G)
+var sRAoX = f("EnvironmentId", &iRgdw, nil, nil, ks, &eRAoX)
+var sjgrJ = f("NetworkFabricType", &ilp2u, nil, nil, ks, &ejgrJ)
+var sqyuO = f("OwnerAccountId", &iB6R6, nil, nil, ks, &eqyuO)
+var s2fTd = f("TransitGatewayId", &iPoa9, nil, nil, ks, &e2fTd)
+var sk989 = f("State", &iDWnM, nil, nil, ks, &ek989)
+var skTiK = f("Tags", &i3suJ, &m3suJ, &t26, kM, &ekTiK)
+var sPqHU = f("Error", &i5mk5, &m5mk5, nil, kT, &ePqHU)
+var s6R2I = f("LastUpdatedTime", &inIVj, nil, nil, kt, &e6R2I)
+var s9YLd = f("CreatedTime", &inIVj, nil, nil, kt, &e9YLd)
+var sqBW1 = s(&iqBW1, &mqBW1, nil, kT, &eqBW1)
+var si5Ko = f("EnvironmentId", &iRgdw, nil, nil, ks, &ei5Ko)
+var sKWRP = f("VpcId", &ibhaQ, nil, nil, ks, &eKWRP)
+var shWUd = f("AccountId", &iB6R6, nil, nil, ks, &ehWUd)
+var sFcty = f("CidrBlocks", &iA69G, &mA69G, nil, kL, &eFcty)
+var sBbgS = f("VpcName", &iHAL7, nil, nil, ks, &eBbgS)
+var sZii9 = f("LastUpdatedTime", &inIVj, nil, nil, kt, &eZii9)
+var sc3L6 = f("CreatedTime", &inIVj, nil, nil, kt, &ec3L6)
+var s1Mjq = s(&i1Mjq, &m1Mjq, nil, kL, &e1Mjq)
+var srwZn = f("member", &iqBW1, &mqBW1, nil, kT, &erwZn)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var swzbU = s(&iwzbU, nil, nil, ks, &ewzbU)
+var s5mk5 = s(&i5mk5, &m5mk5, nil, kT, &e5mk5)
+var s5EJT = f("Code", &iw8IN, nil, nil, ks, &e5EJT)
+var s5qfO = f("Message", &iuPT3, nil, nil, ks, &e5qfO)
+var sUNL1 = f("AccountId", &iB6R6, nil, nil, ks, &eUNL1)
+var smIXB = f("ResourceIdentifier", &iPXC9, nil, nil, ks, &emIXB)
+var ssaVP = f("ResourceType", &iwzbU, nil, nil, ks, &esaVP)
+var swooM = f("AdditionalDetails", &ieKNL, &meKNL, nil, kM, &ewooM)
+var sCNrc = s(&iCNrc, nil, nil, ks, &eCNrc)
+var stABl = s(&itABl, &mtABl, nil, kL, &etABl)
+var sPGmr = f("member", &iCNrc, nil, nil, ks, &ePGmr)
+var sw1MU = s(&iw1MU, &mw1MU, &t28, kT, &ew1MU)
+var svx6u = f("Message", &iLdlk, nil, nil, ks, &evx6u)
+var sSWjo = s(&iSWjo, &mSWjo, &t29, kT, &eSWjo)
+var siC8Z = f("Message", &iLdlk, nil, nil, ks, &eiC8Z)
+var sFToF = s(&iFToF, nil, nil, ks, &eFToF)
+var swvYF = s(&iwvYF, &mwvYF, nil, kT, &ewvYF)
+var sjedq = f("Arn", &iFToF, nil, nil, ks, &ejedq)
+var syZix = s(&iyZix, &myZix, nil, kT, &eyZix)
+var s2DAp = f("Arn", &iFToF, nil, nil, ks, &e2DAp)
+var sqXTs = s(&iqXTs, &mqXTs, nil, kT, &eqXTs)
+var sdIv8 = f("Arn", &iFToF, nil, nil, ks, &edIv8)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var slp2u = s(&ilp2u, nil, nil, ks, &elp2u)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sL4SE = s(&iL4SE, nil, nil, ks, &eL4SE)
+var s6x5h = s(&i6x5h, nil, nil, ks, &e6x5h)
+var sJ16i = s(&iJ16i, &mJ16i, nil, kM, &eJ16i)
+var s3eoF = f("key", &iscoX, nil, nil, ks, &e3eoF)
+var sKxbU = f("value", &i5Kul, nil, nil, ks, &eKxbU)
+var sscoX = s(&iscoX, nil, nil, ks, &escoX)
+var s5Kul = s(&i5Kul, nil, nil, ks, &e5Kul)
+var sPo3D = s(&iPo3D, nil, nil, ks, &ePo3D)
+var sPu4Y = s(&iPu4Y, nil, nil, ks, &ePu4Y)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sPXC9 = s(&iPXC9, nil, nil, ks, &ePXC9)
+var svunP = s(&ivunP, &mvunP, &t30, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &iLdlk, nil, nil, ks, &ePVt0)
+var szgDS = f("ResourceType", &iLdlk, nil, nil, ks, &ezgDS)
+var siVLk = s(&iiVLk, nil, nil, ks, &eiVLk)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var ssmUQ = s(&ismUQ, nil, nil, ks, &esmUQ)
+var sAq7G = s(&iAq7G, nil, nil, ks, &eAq7G)
+var sVzjy = s(&iVzjy, nil, nil, ks, &eVzjy)
+var shM2m = s(&ihM2m, &mhM2m, nil, kL, &ehM2m)
+var snvzP = f("member", &iLfIO, &mLfIO, nil, kT, &envzP)
+var sLfIO = s(&iLfIO, &mLfIO, nil, kT, &eLfIO)
+var sOAbT = f("RouteId", &iAq7G, nil, nil, ks, &eOAbT)
+var seQWk = f("Arn", &iL3Ec, nil, nil, ks, &eeQWk)
+var skF8T = f("OwnerAccountId", &iB6R6, nil, nil, ks, &ekF8T)
+var sbHGn = f("CreatedByAccountId", &iB6R6, nil, nil, ks, &ebHGn)
+var srAhe = f("RouteType", &iCuld, nil, nil, ks, &erAhe)
+var s6Q2Z = f("ServiceId", &iyqf5, nil, nil, ks, &e6Q2Z)
+var s28dk = f("ApplicationId", &iDU8A, nil, nil, ks, &e28dk)
+var sK3au = f("EnvironmentId", &iRgdw, nil, nil, ks, &eK3au)
+var sJu77 = f("SourcePath", &i3gcE, nil, nil, ks, &eJu77)
+var sPki6 = f("Methods", &itABl, &mtABl, nil, kL, &ePki6)
+var sGkJE = f("IncludeChildPaths", &iQ92R, nil, nil, kz, &eGkJE)
+var sQoRh = f("PathResourceToId", &iJ16i, &mJ16i, nil, kM, &eQoRh)
+var s4OGj = f("State", &iVzjy, nil, nil, ks, &e4OGj)
+var syc0E = f("Tags", &i3suJ, &m3suJ, &t26, kM, &eyc0E)
+var s14oF = f("Error", &i5mk5, &m5mk5, nil, kT, &e14oF)
+var sgsWa = f("LastUpdatedTime", &inIVj, nil, nil, kt, &egsWa)
+var sq3UV = f("CreatedTime", &inIVj, nil, nil, kt, &eq3UV)
+var sk1QH = f("AppendSourcePath", &iQ92R, nil, nil, kz, &ek1QH)
+var sCuld = s(&iCuld, nil, nil, ks, &eCuld)
+var sFpI3 = s(&iFpI3, nil, nil, ks, &eFpI3)
+var syqf5 = s(&iyqf5, nil, nil, ks, &eyqf5)
+var snNyI = s(&inNyI, nil, nil, ks, &enNyI)
+var s0a0b = s(&i0a0b, &m0a0b, &t31, kT, &e0a0b)
+var sCqnO = f("Message", &iLdlk, nil, nil, ks, &eCqnO)
+var sqrVz = f("ResourceId", &iLdlk, nil, nil, ks, &eqrVz)
+var sMaID = f("ResourceType", &iLdlk, nil, nil, ks, &eMaID)
+var se66I = f("QuotaCode", &iLdlk, nil, nil, ks, &ee66I)
+var sXda2 = f("ServiceCode", &iLdlk, nil, nil, ks, &eXda2)
+var sFUXf = s(&iFUXf, nil, nil, ks, &eFUXf)
+var sRvZv = s(&iRvZv, &mRvZv, nil, kL, &eRvZv)
+var scoBi = f("member", &i2flm, &m2flm, nil, kT, &ecoBi)
+var s2flm = s(&i2flm, &m2flm, nil, kT, &e2flm)
+var sP5Mc = f("ServiceId", &iyqf5, nil, nil, ks, &eP5Mc)
+var sFNoc = f("Name", &inNyI, nil, nil, ks, &eFNoc)
+var s3DDa = f("Arn", &iL3Ec, nil, nil, ks, &e3DDa)
+var sCGV6 = f("OwnerAccountId", &iB6R6, nil, nil, ks, &eCGV6)
+var st9OL = f("CreatedByAccountId", &iB6R6, nil, nil, ks, &et9OL)
+var srlLA = f("Description", &iaKgY, nil, nil, ks, &erlLA)
+var svwW4 = f("EnvironmentId", &iRgdw, nil, nil, ks, &evwW4)
+var sRHsZ = f("ApplicationId", &iDU8A, nil, nil, ks, &eRHsZ)
+var scB4Y = f("VpcId", &ibhaQ, nil, nil, ks, &ecB4Y)
+var sYMWu = f("EndpointType", &iFpI3, nil, nil, ks, &eYMWu)
+var sNlJF = f("UrlEndpoint", &i7seN, &m7seN, nil, kT, &eNlJF)
+var stiv5 = f("LambdaEndpoint", &iqXTs, &mqXTs, nil, kT, &etiv5)
+var s6XNi = f("State", &iFUXf, nil, nil, ks, &e6XNi)
+var sfH4e = f("Tags", &i3suJ, &m3suJ, &t26, kM, &efH4e)
+var sTlcN = f("Error", &i5mk5, &m5mk5, nil, kT, &eTlcN)
+var sROO6 = f("LastUpdatedTime", &inIVj, nil, nil, kt, &eROO6)
+var sgerN = f("CreatedTime", &inIVj, nil, nil, kt, &egerN)
+var sZtfx = s(&iZtfx, nil, nil, ks, &eZtfx)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sZ7sN = s(&iZ7sN, &mZ7sN, &t32, kL, &eZ7sN)
+var sliN7 = f("member", &iLdlk, nil, nil, ks, &eliN7)
+var s3suJ = s(&i3suJ, &m3suJ, &t32, kM, &e3suJ)
+var sKVhH = f("key", &iLdlk, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iLdlk, nil, nil, ks, &eC7qN)
+var sOkKV = s(&iOkKV, &mOkKV, &t33, kT, &eOkKV)
+var smGb8 = f("Message", &iLdlk, nil, nil, ks, &emGb8)
+var ssNRa = f("QuotaCode", &iLdlk, nil, nil, ks, &esNRa)
+var sh3rv = f("ServiceCode", &iLdlk, nil, nil, ks, &eh3rv)
+var sYM1G = f("RetryAfterSeconds", &iidPf, nil, &t34, ki, &eYM1G)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sPoa9 = s(&iPoa9, nil, nil, ks, &ePoa9)
+var s2NH3 = s(&i2NH3, nil, nil, ks, &e2NH3)
+var s3gcE = s(&i3gcE, nil, nil, ks, &e3gcE)
+var sRVuU = s(&iRVuU, &mRVuU, nil, kT, &eRVuU)
+var s2z0t = f("SourcePath", &i3gcE, nil, nil, ks, &e2z0t)
+var sXT7p = f("ActivationState", &ismUQ, nil, nil, ks, &eXT7p)
+var st04S = f("Methods", &itABl, &mtABl, nil, kL, &et04S)
+var s0pkt = f("IncludeChildPaths", &iQ92R, nil, nil, kz, &e0pkt)
+var si7U9 = f("AppendSourcePath", &iQ92R, nil, nil, kz, &ei7U9)
+var s5vkh = s(&i5vkh, &m5vkh, nil, kT, &e5vkh)
+var sDgOq = f("Url", &i2NH3, nil, nil, ks, &eDgOq)
+var sqmH9 = f("HealthUrl", &i2NH3, nil, nil, ks, &eqmH9)
+var sL3bK = s(&iL3bK, &mL3bK, nil, kT, &eL3bK)
+var sGWso = f("Url", &i2NH3, nil, nil, ks, &eGWso)
+var sSpT3 = f("HealthUrl", &i2NH3, nil, nil, ks, &eSpT3)
+var s7seN = s(&i7seN, &m7seN, nil, kT, &e7seN)
+var sMY8A = f("Url", &i2NH3, nil, nil, ks, &eMY8A)
+var sCDun = f("HealthUrl", &i2NH3, nil, nil, ks, &eCDun)
+var sOfYK = s(&iOfYK, &mOfYK, &t29, kT, &eOfYK)
+var sd9Ix = f("Message", &iLdlk, nil, nil, ks, &ed9Ix)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var s8vgP = s(&i8vgP, nil, nil, ks, &e8vgP)
+var sxtqj = s(&ixtqj, &mxtqj, nil, kT, &extqj)
+var skDP8 = f("Name", &ivCPf, nil, nil, ks, &ekDP8)
+var spdQV = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &epdQV)
+var sZUKr = f("VpcId", &ibhaQ, nil, nil, ks, &eZUKr)
+var syOzl = f("ProxyType", &iPu4Y, nil, nil, ks, &eyOzl)
+var suvwl = f("ApiGatewayProxy", &iY5x7, &mY5x7, nil, kT, &euvwl)
+var sE8FS = f("Tags", &i3suJ, &m3suJ, &t26, kM, &eE8FS)
+var seMtr = f("ClientToken", &iMQq9, nil, nil, ks, &eeMtr)
+var sRjpK = s(&iRjpK, &mRjpK, nil, kT, &eRjpK)
+var szT16 = f("Name", &ivCPf, nil, nil, ks, &ezT16)
+var snX9g = f("Arn", &iL3Ec, nil, nil, ks, &enX9g)
+var sEYR0 = f("OwnerAccountId", &iB6R6, nil, nil, ks, &eEYR0)
+var siip9 = f("CreatedByAccountId", &iB6R6, nil, nil, ks, &eiip9)
+var s9sZv = f("ApplicationId", &iDU8A, nil, nil, ks, &e9sZv)
+var sSeL1 = f("EnvironmentId", &iRgdw, nil, nil, ks, &eSeL1)
+var sXfZ4 = f("VpcId", &ibhaQ, nil, nil, ks, &eXfZ4)
+var sBKCE = f("ProxyType", &iPu4Y, nil, nil, ks, &eBKCE)
+var s3QgW = f("ApiGatewayProxy", &iY5x7, &mY5x7, nil, kT, &e3QgW)
+var slinF = f("State", &irDrh, nil, nil, ks, &elinF)
+var s5b4m = f("Tags", &i3suJ, &m3suJ, &t26, kM, &e5b4m)
+var spmaT = f("LastUpdatedTime", &inIVj, nil, nil, kt, &epmaT)
+var sWSyk = f("CreatedTime", &inIVj, nil, nil, kt, &eWSyk)
+var s2igb = s(&i2igb, &m2igb, nil, kT, &e2igb)
+var skA7y = f("Name", &iGJ2L, nil, nil, ks, &ekA7y)
+var sj9gG = f("Description", &iaKgY, nil, nil, ks, &ej9gG)
+var sb5Jg = f("NetworkFabricType", &ilp2u, nil, nil, ks, &eb5Jg)
+var sNyBY = f("Tags", &i3suJ, &m3suJ, &t26, kM, &eNyBY)
+var siwb0 = f("ClientToken", &iMQq9, nil, nil, ks, &eiwb0)
+var sHWKI = s(&iHWKI, &mHWKI, nil, kT, &eHWKI)
+var sbVua = f("Name", &iGJ2L, nil, nil, ks, &ebVua)
+var sAVGQ = f("Arn", &iL3Ec, nil, nil, ks, &eAVGQ)
+var s5XyD = f("Description", &iaKgY, nil, nil, ks, &e5XyD)
+var sC4CJ = f("EnvironmentId", &iRgdw, nil, nil, ks, &eC4CJ)
+var sUWI8 = f("NetworkFabricType", &ilp2u, nil, nil, ks, &eUWI8)
+var sVH9K = f("OwnerAccountId", &iB6R6, nil, nil, ks, &eVH9K)
+var sSAvh = f("State", &iDWnM, nil, nil, ks, &eSAvh)
+var sdApY = f("Tags", &i3suJ, &m3suJ, &t26, kM, &edApY)
+var sKcMc = f("LastUpdatedTime", &inIVj, nil, nil, kt, &eKcMc)
+var sQ7zi = f("CreatedTime", &inIVj, nil, nil, kt, &eQ7zi)
+var svJmY = s(&ivJmY, &mvJmY, nil, kT, &evJmY)
+var swpUh = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &ewpUh)
+var sXkSe = f("ApplicationIdentifier", &iDU8A, nil, &t35, ks, &eXkSe)
+var s680r = f("ServiceIdentifier", &iyqf5, nil, nil, ks, &e680r)
+var sERG4 = f("RouteType", &iCuld, nil, nil, ks, &eERG4)
+var sSckJ = f("DefaultRoute", &iePuR, &mePuR, nil, kT, &eSckJ)
+var sn0O6 = f("UriPathRoute", &iRVuU, &mRVuU, nil, kT, &en0O6)
+var sKfuX = f("Tags", &i3suJ, &m3suJ, &t26, kM, &eKfuX)
+var s2hEH = f("ClientToken", &iMQq9, nil, nil, ks, &e2hEH)
+var sqHU8 = s(&iqHU8, &mqHU8, nil, kT, &eqHU8)
+var s052M = f("RouteId", &iAq7G, nil, nil, ks, &e052M)
+var s4GMx = f("Arn", &iL3Ec, nil, nil, ks, &e4GMx)
+var sBqVe = f("OwnerAccountId", &iB6R6, nil, nil, ks, &eBqVe)
+var sfM9W = f("CreatedByAccountId", &iB6R6, nil, nil, ks, &efM9W)
+var saT60 = f("RouteType", &iCuld, nil, nil, ks, &eaT60)
+var sTOgT = f("ServiceId", &iyqf5, nil, nil, ks, &eTOgT)
+var sqDkK = f("ApplicationId", &iDU8A, nil, nil, ks, &eqDkK)
+var s2js2 = f("UriPathRoute", &iRVuU, &mRVuU, nil, kT, &e2js2)
+var slits = f("State", &iVzjy, nil, nil, ks, &elits)
+var s6g5C = f("Tags", &i3suJ, &m3suJ, &t26, kM, &e6g5C)
+var sX73i = f("LastUpdatedTime", &inIVj, nil, nil, kt, &eX73i)
+var sfKL8 = f("CreatedTime", &inIVj, nil, nil, kt, &efKL8)
+var s9JLo = s(&i9JLo, &m9JLo, nil, kT, &e9JLo)
+var sLsCR = f("Name", &inNyI, nil, nil, ks, &eLsCR)
+var scNvc = f("Description", &iaKgY, nil, nil, ks, &ecNvc)
+var seCNF = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &eeCNF)
+var sDN2F = f("ApplicationIdentifier", &iDU8A, nil, &t35, ks, &eDN2F)
+var sC9nd = f("VpcId", &ibhaQ, nil, nil, ks, &eC9nd)
+var soqnN = f("EndpointType", &iFpI3, nil, nil, ks, &eoqnN)
+var s7jss = f("UrlEndpoint", &iL3bK, &mL3bK, nil, kT, &e7jss)
+var seBJV = f("LambdaEndpoint", &iyZix, &myZix, nil, kT, &eeBJV)
+var shR2m = f("Tags", &i3suJ, &m3suJ, &t26, kM, &ehR2m)
+var sUJN7 = f("ClientToken", &iMQq9, nil, nil, ks, &eUJN7)
+var syRc0 = s(&iyRc0, &myRc0, nil, kT, &eyRc0)
+var sz5mL = f("ServiceId", &iyqf5, nil, nil, ks, &ez5mL)
+var sYARp = f("Name", &inNyI, nil, nil, ks, &eYARp)
+var sEe1q = f("Arn", &iL3Ec, nil, nil, ks, &eEe1q)
+var sQ1Hq = f("OwnerAccountId", &iB6R6, nil, nil, ks, &eQ1Hq)
+var sHzaE = f("CreatedByAccountId", &iB6R6, nil, nil, ks, &eHzaE)
+var sFyoF = f("Description", &iaKgY, nil, nil, ks, &eFyoF)
+var sLEnm = f("EnvironmentId", &iRgdw, nil, nil, ks, &eLEnm)
+var sWDpz = f("ApplicationId", &iDU8A, nil, nil, ks, &eWDpz)
+var s8jl0 = f("VpcId", &ibhaQ, nil, nil, ks, &e8jl0)
+var siggg = f("EndpointType", &iFpI3, nil, nil, ks, &eiggg)
+var sq9IH = f("UrlEndpoint", &iL3bK, &mL3bK, nil, kT, &eq9IH)
+var sKKjy = f("LambdaEndpoint", &iyZix, &myZix, nil, kT, &eKKjy)
+var sT0ei = f("State", &iFUXf, nil, nil, ks, &eT0ei)
+var sRg7w = f("Tags", &i3suJ, &m3suJ, &t26, kM, &eRg7w)
+var s81TJ = f("LastUpdatedTime", &inIVj, nil, nil, kt, &e81TJ)
+var sMcpa = f("CreatedTime", &inIVj, nil, nil, kt, &eMcpa)
+var sU60K = s(&iU60K, &mU60K, nil, kT, &eU60K)
+var sBNLq = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &eBNLq)
+var sThBh = f("ApplicationIdentifier", &iDU8A, nil, &t35, ks, &eThBh)
+var shn6N = s(&ihn6N, &mhn6N, nil, kT, &ehn6N)
+var sMjMg = f("Name", &ivCPf, nil, nil, ks, &eMjMg)
+var s24Et = f("Arn", &iL3Ec, nil, nil, ks, &e24Et)
+var scipS = f("ApplicationId", &iDU8A, nil, nil, ks, &ecipS)
+var sbqqb = f("EnvironmentId", &iRgdw, nil, nil, ks, &ebqqb)
+var srIsO = f("State", &irDrh, nil, nil, ks, &erIsO)
+var svxY7 = f("LastUpdatedTime", &inIVj, nil, nil, kt, &evxY7)
+var sNATt = s(&iNATt, &mNATt, nil, kT, &eNATt)
+var skKwy = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &ekKwy)
+var srT1t = s(&irT1t, &mrT1t, nil, kT, &erT1t)
+var snTWg = f("Name", &iGJ2L, nil, nil, ks, &enTWg)
+var sVsOH = f("Arn", &iL3Ec, nil, nil, ks, &eVsOH)
+var sUm8P = f("EnvironmentId", &iRgdw, nil, nil, ks, &eUm8P)
+var sUrtL = f("State", &iDWnM, nil, nil, ks, &eUrtL)
+var sMRwR = f("LastUpdatedTime", &inIVj, nil, nil, kt, &eMRwR)
+var sgsIJ = s(&igsIJ, &mgsIJ, nil, kT, &egsIJ)
+var sbY6e = f("Identifier", &iiVLk, nil, &t35, ks, &ebY6e)
+var sgnOp = s(&ignOp, nil, nil, kT, &egnOp)
+var sSHhr = s(&iSHhr, &mSHhr, nil, kT, &eSHhr)
+var sxz96 = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &exz96)
+var sDJUh = f("ApplicationIdentifier", &iDU8A, nil, &t35, ks, &eDJUh)
+var sh7zH = f("RouteIdentifier", &iAq7G, nil, &t35, ks, &eh7zH)
+var sciz4 = s(&iciz4, &mciz4, nil, kT, &eciz4)
+var sf1SQ = f("RouteId", &iAq7G, nil, nil, ks, &ef1SQ)
+var sn81n = f("Arn", &iL3Ec, nil, nil, ks, &en81n)
+var sUCum = f("ServiceId", &iyqf5, nil, nil, ks, &eUCum)
+var sOD7D = f("ApplicationId", &iDU8A, nil, nil, ks, &eOD7D)
+var snC5K = f("State", &iVzjy, nil, nil, ks, &enC5K)
+var sDg1F = f("LastUpdatedTime", &inIVj, nil, nil, kt, &eDg1F)
+var sI9Ux = s(&iI9Ux, &mI9Ux, nil, kT, &eI9Ux)
+var sritf = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &eritf)
+var s0luS = f("ApplicationIdentifier", &iDU8A, nil, &t35, ks, &e0luS)
+var s6Sfz = f("ServiceIdentifier", &iyqf5, nil, &t35, ks, &e6Sfz)
+var sFIv1 = s(&iFIv1, &mFIv1, nil, kT, &eFIv1)
+var spdPE = f("ServiceId", &iyqf5, nil, nil, ks, &epdPE)
+var sBXTh = f("Name", &inNyI, nil, nil, ks, &eBXTh)
+var smZMt = f("Arn", &iL3Ec, nil, nil, ks, &emZMt)
+var sxN3B = f("EnvironmentId", &iRgdw, nil, nil, ks, &exN3B)
+var s4h1d = f("ApplicationId", &iDU8A, nil, nil, ks, &e4h1d)
+var s35Zm = f("State", &iFUXf, nil, nil, ks, &e35Zm)
+var sC25b = f("LastUpdatedTime", &inIVj, nil, nil, kt, &eC25b)
+var sOhYn = s(&iOhYn, &mOhYn, nil, kT, &eOhYn)
+var sBOZg = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &eBOZg)
+var s3Xzm = f("ApplicationIdentifier", &iDU8A, nil, &t35, ks, &e3Xzm)
+var szCWs = s(&izCWs, &mzCWs, nil, kT, &ezCWs)
+var sWAtd = f("Name", &ivCPf, nil, nil, ks, &eWAtd)
+var sgx0T = f("Arn", &iL3Ec, nil, nil, ks, &egx0T)
+var svJXm = f("OwnerAccountId", &iB6R6, nil, nil, ks, &evJXm)
+var sBAry = f("CreatedByAccountId", &iB6R6, nil, nil, ks, &eBAry)
+var sYsNy = f("ApplicationId", &iDU8A, nil, nil, ks, &eYsNy)
+var s5ydd = f("EnvironmentId", &iRgdw, nil, nil, ks, &e5ydd)
+var s45lt = f("VpcId", &ibhaQ, nil, nil, ks, &e45lt)
+var sof3O = f("ProxyType", &iPu4Y, nil, nil, ks, &eof3O)
+var sDYmU = f("ApiGatewayProxy", &iepzP, &mepzP, nil, kT, &eDYmU)
+var sbrXH = f("State", &irDrh, nil, nil, ks, &ebrXH)
+var sOeck = f("Tags", &i3suJ, &m3suJ, &t26, kM, &eOeck)
+var sEGCN = f("Error", &i5mk5, &m5mk5, nil, kT, &eEGCN)
+var suK4U = f("LastUpdatedTime", &inIVj, nil, nil, kt, &euK4U)
+var s6daQ = f("CreatedTime", &inIVj, nil, nil, kt, &e6daQ)
+var s2a79 = s(&i2a79, &m2a79, nil, kT, &e2a79)
+var sPFSq = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &ePFSq)
+var sPjle = s(&iPjle, &mPjle, nil, kT, &ePjle)
+var sDEX0 = f("Name", &iGJ2L, nil, nil, ks, &eDEX0)
+var szwrl = f("Arn", &iL3Ec, nil, nil, ks, &ezwrl)
+var sR11D = f("Description", &iaKgY, nil, nil, ks, &eR11D)
+var sPep2 = f("EnvironmentId", &iRgdw, nil, nil, ks, &ePep2)
+var sfUE2 = f("NetworkFabricType", &ilp2u, nil, nil, ks, &efUE2)
+var ss40w = f("OwnerAccountId", &iB6R6, nil, nil, ks, &es40w)
+var shBQX = f("TransitGatewayId", &iPoa9, nil, nil, ks, &ehBQX)
+var srmsJ = f("State", &iDWnM, nil, nil, ks, &ermsJ)
+var sCSfz = f("Tags", &i3suJ, &m3suJ, &t26, kM, &eCSfz)
+var swqUu = f("Error", &i5mk5, &m5mk5, nil, kT, &ewqUu)
+var sbZTI = f("LastUpdatedTime", &inIVj, nil, nil, kt, &ebZTI)
+var sadKV = f("CreatedTime", &inIVj, nil, nil, kt, &eadKV)
+var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
+var sSgig = f("Identifier", &iiVLk, nil, &t35, ks, &eSgig)
+var sPhhM = s(&iPhhM, &mPhhM, nil, kT, &ePhhM)
+var stb1S = f("Policy", &iPo3D, nil, nil, ks, &etb1S)
+var sjGTH = s(&ijGTH, &mjGTH, nil, kT, &ejGTH)
+var sQuuK = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &eQuuK)
+var sqimY = f("ApplicationIdentifier", &iDU8A, nil, &t35, ks, &eqimY)
+var sf0Ak = f("RouteIdentifier", &iAq7G, nil, &t35, ks, &ef0Ak)
+var syj8F = s(&iyj8F, &myj8F, nil, kT, &eyj8F)
+var sJ8Jn = f("RouteId", &iAq7G, nil, nil, ks, &eJ8Jn)
+var swHW4 = f("Arn", &iL3Ec, nil, nil, ks, &ewHW4)
+var s1CDg = f("OwnerAccountId", &iB6R6, nil, nil, ks, &e1CDg)
+var s819z = f("CreatedByAccountId", &iB6R6, nil, nil, ks, &e819z)
+var sFM9C = f("RouteType", &iCuld, nil, nil, ks, &eFM9C)
+var sGRmG = f("ServiceId", &iyqf5, nil, nil, ks, &eGRmG)
+var sLn8Z = f("ApplicationId", &iDU8A, nil, nil, ks, &eLn8Z)
+var sWzP0 = f("EnvironmentId", &iRgdw, nil, nil, ks, &eWzP0)
+var sD88r = f("SourcePath", &i3gcE, nil, nil, ks, &eD88r)
+var sjXbm = f("Methods", &itABl, &mtABl, nil, kL, &ejXbm)
+var sVzl5 = f("IncludeChildPaths", &iQ92R, nil, nil, kz, &eVzl5)
+var sBkio = f("PathResourceToId", &iJ16i, &mJ16i, nil, kM, &eBkio)
+var siFN2 = f("State", &iVzjy, nil, nil, ks, &eiFN2)
+var sotj3 = f("Tags", &i3suJ, &m3suJ, &t26, kM, &eotj3)
+var s6xEG = f("Error", &i5mk5, &m5mk5, nil, kT, &e6xEG)
+var sKBcd = f("LastUpdatedTime", &inIVj, nil, nil, kt, &eKBcd)
+var sBMz8 = f("CreatedTime", &inIVj, nil, nil, kt, &eBMz8)
+var sBC79 = f("AppendSourcePath", &iQ92R, nil, nil, kz, &eBC79)
+var sKA7s = s(&iKA7s, &mKA7s, nil, kT, &eKA7s)
+var s1GpG = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &e1GpG)
+var sc49n = f("ApplicationIdentifier", &iDU8A, nil, &t35, ks, &ec49n)
+var sJhkO = f("ServiceIdentifier", &iyqf5, nil, &t35, ks, &eJhkO)
+var sYn7W = s(&iYn7W, &mYn7W, nil, kT, &eYn7W)
+var saITe = f("ServiceId", &iyqf5, nil, nil, ks, &eaITe)
+var siarx = f("Name", &inNyI, nil, nil, ks, &eiarx)
+var sf27U = f("Arn", &iL3Ec, nil, nil, ks, &ef27U)
+var soWO4 = f("OwnerAccountId", &iB6R6, nil, nil, ks, &eoWO4)
+var sI2iD = f("CreatedByAccountId", &iB6R6, nil, nil, ks, &eI2iD)
+var sdcFn = f("Description", &iaKgY, nil, nil, ks, &edcFn)
+var su6sP = f("EnvironmentId", &iRgdw, nil, nil, ks, &eu6sP)
+var sgwma = f("ApplicationId", &iDU8A, nil, nil, ks, &egwma)
+var svG0P = f("VpcId", &ibhaQ, nil, nil, ks, &evG0P)
+var sFYl1 = f("EndpointType", &iFpI3, nil, nil, ks, &eFYl1)
+var scmKJ = f("UrlEndpoint", &i5vkh, &m5vkh, nil, kT, &ecmKJ)
+var sUxnQ = f("LambdaEndpoint", &iwvYF, &mwvYF, nil, kT, &eUxnQ)
+var so6tX = f("State", &iFUXf, nil, nil, ks, &eo6tX)
+var skHXw = f("Tags", &i3suJ, &m3suJ, &t26, kM, &ekHXw)
+var sfzbd = f("Error", &i5mk5, &m5mk5, nil, kT, &efzbd)
+var s6UDV = f("LastUpdatedTime", &inIVj, nil, nil, kt, &e6UDV)
+var sZkRl = f("CreatedTime", &inIVj, nil, nil, kt, &eZkRl)
+var slCNQ = s(&ilCNQ, &mlCNQ, nil, kT, &elCNQ)
+var s9ZZE = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &e9ZZE)
+var sCqVT = f("NextToken", &iEW8R, nil, &t36, ks, &eCqVT)
+var seCXC = f("MaxResults", &iXYwW, nil, &t37, ki, &eeCXC)
+var sm9f6 = s(&im9f6, &mm9f6, nil, kT, &em9f6)
+var sKXIk = f("ApplicationSummaryList", &iJx5Y, &mJx5Y, nil, kL, &eKXIk)
+var sW9TT = f("NextToken", &iEW8R, nil, nil, ks, &eW9TT)
+var snBNF = s(&inBNF, &mnBNF, nil, kT, &enBNF)
+var s4LDW = f("NextToken", &iEW8R, nil, &t36, ks, &e4LDW)
+var sHhLX = f("MaxResults", &iXYwW, nil, &t37, ki, &eHhLX)
+var sIC2g = s(&iIC2g, &mIC2g, nil, kT, &eIC2g)
+var s8IbP = f("EnvironmentSummaryList", &i1x46, &m1x46, nil, kL, &e8IbP)
+var s0Qhg = f("NextToken", &iEW8R, nil, nil, ks, &e0Qhg)
+var sELEQ = s(&iELEQ, &mELEQ, nil, kT, &eELEQ)
+var sCAsu = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &eCAsu)
+var sYa3q = f("NextToken", &iEW8R, nil, &t36, ks, &eYa3q)
+var sZPhh = f("MaxResults", &iXYwW, nil, &t37, ki, &eZPhh)
+var sJ0eR = s(&iJ0eR, &mJ0eR, nil, kT, &eJ0eR)
+var s3rxP = f("EnvironmentVpcList", &i1Mjq, &m1Mjq, nil, kL, &e3rxP)
+var snqzx = f("NextToken", &iEW8R, nil, nil, ks, &enqzx)
+var sym1N = s(&iym1N, &mym1N, nil, kT, &eym1N)
+var sNIRT = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &eNIRT)
+var s7dVd = f("ApplicationIdentifier", &iDU8A, nil, &t35, ks, &e7dVd)
+var sfMwJ = f("NextToken", &iEW8R, nil, &t36, ks, &efMwJ)
+var saSP5 = f("MaxResults", &iXYwW, nil, &t37, ki, &eaSP5)
+var suz34 = s(&iuz34, &muz34, nil, kT, &euz34)
+var sd7i8 = f("RouteSummaryList", &ihM2m, &mhM2m, nil, kL, &ed7i8)
+var smG9e = f("NextToken", &iEW8R, nil, nil, ks, &emG9e)
+var s6Jrf = s(&i6Jrf, &m6Jrf, nil, kT, &e6Jrf)
+var smrW6 = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &emrW6)
+var sEzMk = f("ApplicationIdentifier", &iDU8A, nil, &t35, ks, &eEzMk)
+var sgfaI = f("NextToken", &iEW8R, nil, &t36, ks, &egfaI)
+var sTaD5 = f("MaxResults", &iXYwW, nil, &t37, ki, &eTaD5)
+var shHbt = s(&ihHbt, &mhHbt, nil, kT, &ehHbt)
+var sKlnl = f("ServiceSummaryList", &iRvZv, &mRvZv, nil, kL, &eKlnl)
+var sFC8d = f("NextToken", &iEW8R, nil, nil, ks, &eFC8d)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iLdlk, nil, &t35, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, &t26, kM, &eXaSM)
+var shSGw = s(&ihSGw, &mhSGw, nil, kT, &ehSGw)
+var sInC0 = f("ResourceArn", &iL3Ec, nil, nil, ks, &eInC0)
+var sIJpK = f("Policy", &iPo3D, nil, nil, ks, &eIJpK)
+var sV188 = s(&iV188, nil, nil, kT, &eV188)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iLdlk, nil, &t35, ks, &eRXzc)
+var seLaW = f("Tags", &i3suJ, &m3suJ, &t26, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iLdlk, nil, &t35, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iZ7sN, &mZ7sN, &t38, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sCvPj = s(&iCvPj, &mCvPj, nil, kT, &eCvPj)
+var sjZf2 = f("EnvironmentIdentifier", &iRgdw, nil, &t35, ks, &ejZf2)
+var skmCB = f("ApplicationIdentifier", &iDU8A, nil, &t35, ks, &ekmCB)
+var sfuBA = f("RouteIdentifier", &iAq7G, nil, &t35, ks, &efuBA)
+var skhck = f("ActivationState", &ismUQ, nil, nil, ks, &ekhck)
+var sKHjh = s(&iKHjh, &mKHjh, nil, kT, &eKHjh)
+var sBeOy = f("RouteId", &iAq7G, nil, nil, ks, &eBeOy)
+var ssm7p = f("Arn", &iL3Ec, nil, nil, ks, &esm7p)
+var sqnzU = f("ServiceId", &iyqf5, nil, nil, ks, &eqnzU)
+var s8nbQ = f("ApplicationId", &iDU8A, nil, nil, ks, &e8nbQ)
+var sxjhK = f("State", &iVzjy, nil, nil, ks, &exjhK)
+var s9C5P = f("LastUpdatedTime", &inIVj, nil, nil, kt, &e9C5P)
+
+var CreateApplication = &s3gdN
+
+var CreateEnvironment = &srm17
+
+var CreateRoute = &sUf6d
+
+var CreateService = &sEohG
+
+var DeleteApplication = &sE6nC
+
+var DeleteEnvironment = &s6PRf
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteRoute = &sndYC
+
+var DeleteService = &sSKyh
+
+var GetApplication = &s6YBE
+
+var GetEnvironment = &s8Qmn
+
+var GetResourcePolicy = &sbnaL
+
+var GetRoute = &sIe4w
+
+var GetService = &sD06E
+
+var ListApplications = &svyQH
+
+var ListEnvironments = &snuhj
+
+var ListEnvironmentVpcs = &smbjA
+
+var ListRoutes = &sl2y5
+
+var ListServices = &sJ36r
+
+var ListTagsForResource = &sM9Sf
+
+var PutResourcePolicy = &soTjO
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateRoute = &sHwXa
+
+var _RefactorSpaces = &s4qZr
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountId = &sB6R6
+
+var _AdditionalDetails = &seKNL
+var _AdditionalDetails_key = &sCBQR
+var _AdditionalDetails_value = &sC7tj
+
+var _AdditionalDetailsKey = &sAuc6
+
+var _AdditionalDetailsValue = &sh74w
+
+var _ApiGatewayEndpointType = &sZb6n
+
+var _ApiGatewayId = &s9Ulk
+
+var ApiGatewayProxyConfig = &sepzP
+var ApiGatewayProxyConfig_ProxyUrl = &svLq4
+var ApiGatewayProxyConfig_ApiGatewayId = &sbSNR
+var ApiGatewayProxyConfig_VpcLinkId = &ss9sq
+var ApiGatewayProxyConfig_NlbArn = &sIykM
+var ApiGatewayProxyConfig_NlbName = &sX3Rb
+var ApiGatewayProxyConfig_EndpointType = &sPXhW
+var ApiGatewayProxyConfig_StageName = &sJiYh
+
+var ApiGatewayProxyInput = &sY5x7
+var ApiGatewayProxyInput_EndpointType = &skGoJ
+var ApiGatewayProxyInput_StageName = &sG4Pj
+
+var ApiGatewayProxySummary = &szUM5
+var ApiGatewayProxySummary_ProxyUrl = &sKych
+var ApiGatewayProxySummary_ApiGatewayId = &s1LeT
+var ApiGatewayProxySummary_VpcLinkId = &sdjow
+var ApiGatewayProxySummary_NlbArn = &sc3oW
+var ApiGatewayProxySummary_NlbName = &sk9lu
+var ApiGatewayProxySummary_EndpointType = &sePyh
+var ApiGatewayProxySummary_StageName = &st8jy
+
+var _ApplicationId = &sDU8A
+
+var _ApplicationName = &svCPf
+
+var _ApplicationState = &srDrh
+
+var _ApplicationSummaries = &sJx5Y
+var _ApplicationSummaries_member = &svvTW
+
+var ApplicationSummary = &snnph
+var ApplicationSummary_Name = &si0AN
+var ApplicationSummary_Arn = &sAUst
+var ApplicationSummary_OwnerAccountId = &sdrpN
+var ApplicationSummary_CreatedByAccountId = &sRpQS
+var ApplicationSummary_ApplicationId = &s2lRe
+var ApplicationSummary_EnvironmentId = &sRj6N
+var ApplicationSummary_VpcId = &sxyGn
+var ApplicationSummary_ProxyType = &sjQs5
+var ApplicationSummary_ApiGatewayProxy = &sZx7n
+var ApplicationSummary_State = &snJG9
+var ApplicationSummary_Tags = &szWnW
+var ApplicationSummary_Error = &sQ41P
+var ApplicationSummary_LastUpdatedTime = &sncvt
+var ApplicationSummary_CreatedTime = &suQTj
+
+var _Boolean = &sQ92R
+
+var _CidrBlock = &sYIOP
+
+var _CidrBlocks = &sA69G
+var _CidrBlocks_member = &sDfLr
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ResourceId = &sq6sr
+var ConflictException_ResourceType = &sYDjQ
+
+var DefaultRouteInput = &sePuR
+var DefaultRouteInput_ActivationState = &sJPve
+
+var _Description = &saKgY
+
+var _Ec2TagValue = &sHAL7
+
+var _EnvironmentId = &sRgdw
+
+var _EnvironmentName = &sGJ2L
+
+var _EnvironmentState = &sDWnM
+
+var _EnvironmentSummaries = &s1x46
+var _EnvironmentSummaries_member = &sJRqf
+
+var EnvironmentSummary = &sh7QT
+var EnvironmentSummary_Name = &sDBAE
+var EnvironmentSummary_Arn = &s40ts
+var EnvironmentSummary_Description = &sQZ1G
+var EnvironmentSummary_EnvironmentId = &sRAoX
+var EnvironmentSummary_NetworkFabricType = &sjgrJ
+var EnvironmentSummary_OwnerAccountId = &sqyuO
+var EnvironmentSummary_TransitGatewayId = &s2fTd
+var EnvironmentSummary_State = &sk989
+var EnvironmentSummary_Tags = &skTiK
+var EnvironmentSummary_Error = &sPqHU
+var EnvironmentSummary_LastUpdatedTime = &s6R2I
+var EnvironmentSummary_CreatedTime = &s9YLd
+
+var EnvironmentVpc = &sqBW1
+var EnvironmentVpc_EnvironmentId = &si5Ko
+var EnvironmentVpc_VpcId = &sKWRP
+var EnvironmentVpc_AccountId = &shWUd
+var EnvironmentVpc_CidrBlocks = &sFcty
+var EnvironmentVpc_VpcName = &sBbgS
+var EnvironmentVpc_LastUpdatedTime = &sZii9
+var EnvironmentVpc_CreatedTime = &sc3L6
+
+var _EnvironmentVpcs = &s1Mjq
+var _EnvironmentVpcs_member = &srwZn
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var _ErrorResourceType = &swzbU
+
+var ErrorResponse = &s5mk5
+var ErrorResponse_Code = &s5EJT
+var ErrorResponse_Message = &s5qfO
+var ErrorResponse_AccountId = &sUNL1
+var ErrorResponse_ResourceIdentifier = &smIXB
+var ErrorResponse_ResourceType = &ssaVP
+var ErrorResponse_AdditionalDetails = &swooM
+
+var _HttpMethod = &sCNrc
+
+var _HttpMethods = &stABl
+var _HttpMethods_member = &sPGmr
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var InvalidResourcePolicyException = &sSWjo
+var InvalidResourcePolicyException_Message = &siC8Z
+
+var _LambdaArn = &sFToF
+
+var LambdaEndpointConfig = &swvYF
+var LambdaEndpointConfig_Arn = &sjedq
+
+var LambdaEndpointInput = &syZix
+var LambdaEndpointInput_Arn = &s2DAp
+
+var LambdaEndpointSummary = &sqXTs
+var LambdaEndpointSummary_Arn = &sdIv8
+
+var _MaxResults = &sXYwW
+
+var _NetworkFabricType = &slp2u
+
+var _NextToken = &sEW8R
+
+var _NlbArn = &sL4SE
+
+var _NlbName = &s6x5h
+
+var _PathResourceToId = &sJ16i
+var _PathResourceToId_key = &s3eoF
+var _PathResourceToId_value = &sKxbU
+
+var _PathResourceToIdKey = &sscoX
+
+var _PathResourceToIdValue = &s5Kul
+
+var _PolicyString = &sPo3D
+
+var _ProxyType = &sPu4Y
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceIdentifier = &sPXC9
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var _ResourcePolicyIdentifier = &siVLk
+
+var _RetryAfterSeconds = &sidPf
+
+var _RouteActivationState = &ssmUQ
+
+var _RouteId = &sAq7G
+
+var _RouteState = &sVzjy
+
+var _RouteSummaries = &shM2m
+var _RouteSummaries_member = &snvzP
+
+var RouteSummary = &sLfIO
+var RouteSummary_RouteId = &sOAbT
+var RouteSummary_Arn = &seQWk
+var RouteSummary_OwnerAccountId = &skF8T
+var RouteSummary_CreatedByAccountId = &sbHGn
+var RouteSummary_RouteType = &srAhe
+var RouteSummary_ServiceId = &s6Q2Z
+var RouteSummary_ApplicationId = &s28dk
+var RouteSummary_EnvironmentId = &sK3au
+var RouteSummary_SourcePath = &sJu77
+var RouteSummary_Methods = &sPki6
+var RouteSummary_IncludeChildPaths = &sGkJE
+var RouteSummary_PathResourceToId = &sQoRh
+var RouteSummary_State = &s4OGj
+var RouteSummary_Tags = &syc0E
+var RouteSummary_Error = &s14oF
+var RouteSummary_LastUpdatedTime = &sgsWa
+var RouteSummary_CreatedTime = &sq3UV
+var RouteSummary_AppendSourcePath = &sk1QH
+
+var _RouteType = &sCuld
+
+var _ServiceEndpointType = &sFpI3
+
+var _ServiceId = &syqf5
+
+var _ServiceName = &snNyI
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_ResourceId = &sqrVz
+var ServiceQuotaExceededException_ResourceType = &sMaID
+var ServiceQuotaExceededException_QuotaCode = &se66I
+var ServiceQuotaExceededException_ServiceCode = &sXda2
+
+var _ServiceState = &sFUXf
+
+var _ServiceSummaries = &sRvZv
+var _ServiceSummaries_member = &scoBi
+
+var ServiceSummary = &s2flm
+var ServiceSummary_ServiceId = &sP5Mc
+var ServiceSummary_Name = &sFNoc
+var ServiceSummary_Arn = &s3DDa
+var ServiceSummary_OwnerAccountId = &sCGV6
+var ServiceSummary_CreatedByAccountId = &st9OL
+var ServiceSummary_Description = &srlLA
+var ServiceSummary_EnvironmentId = &svwW4
+var ServiceSummary_ApplicationId = &sRHsZ
+var ServiceSummary_VpcId = &scB4Y
+var ServiceSummary_EndpointType = &sYMWu
+var ServiceSummary_UrlEndpoint = &sNlJF
+var ServiceSummary_LambdaEndpoint = &stiv5
+var ServiceSummary_State = &s6XNi
+var ServiceSummary_Tags = &sfH4e
+var ServiceSummary_Error = &sTlcN
+var ServiceSummary_LastUpdatedTime = &sROO6
+var ServiceSummary_CreatedTime = &sgerN
+
+var _StageName = &sZtfx
+
+var _String = &sLdlk
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_QuotaCode = &ssNRa
+var ThrottlingException_ServiceCode = &sh3rv
+var ThrottlingException_RetryAfterSeconds = &sYM1G
+
+var _Timestamp = &snIVj
+
+var _TransitGatewayId = &sPoa9
+
+var _Uri = &s2NH3
+
+var _UriPath = &s3gcE
+
+var UriPathRouteInput = &sRVuU
+var UriPathRouteInput_SourcePath = &s2z0t
+var UriPathRouteInput_ActivationState = &sXT7p
+var UriPathRouteInput_Methods = &st04S
+var UriPathRouteInput_IncludeChildPaths = &s0pkt
+var UriPathRouteInput_AppendSourcePath = &si7U9
+
+var UrlEndpointConfig = &s5vkh
+var UrlEndpointConfig_Url = &sDgOq
+var UrlEndpointConfig_HealthUrl = &sqmH9
+
+var UrlEndpointInput = &sL3bK
+var UrlEndpointInput_Url = &sGWso
+var UrlEndpointInput_HealthUrl = &sSpT3
+
+var UrlEndpointSummary = &s7seN
+var UrlEndpointSummary_Url = &sMY8A
+var UrlEndpointSummary_HealthUrl = &sCDun
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var _VpcId = &sbhaQ
+
+var _VpcLinkId = &s8vgP
+
+var CreateApplicationRequest = &sxtqj
+var CreateApplicationRequest_Name = &skDP8
+var CreateApplicationRequest_EnvironmentIdentifier = &spdQV
+var CreateApplicationRequest_VpcId = &sZUKr
+var CreateApplicationRequest_ProxyType = &syOzl
+var CreateApplicationRequest_ApiGatewayProxy = &suvwl
+var CreateApplicationRequest_Tags = &sE8FS
+var CreateApplicationRequest_ClientToken = &seMtr
+
+var CreateApplicationResponse = &sRjpK
+var CreateApplicationResponse_Name = &szT16
+var CreateApplicationResponse_Arn = &snX9g
+var CreateApplicationResponse_OwnerAccountId = &sEYR0
+var CreateApplicationResponse_CreatedByAccountId = &siip9
+var CreateApplicationResponse_ApplicationId = &s9sZv
+var CreateApplicationResponse_EnvironmentId = &sSeL1
+var CreateApplicationResponse_VpcId = &sXfZ4
+var CreateApplicationResponse_ProxyType = &sBKCE
+var CreateApplicationResponse_ApiGatewayProxy = &s3QgW
+var CreateApplicationResponse_State = &slinF
+var CreateApplicationResponse_Tags = &s5b4m
+var CreateApplicationResponse_LastUpdatedTime = &spmaT
+var CreateApplicationResponse_CreatedTime = &sWSyk
+
+var CreateEnvironmentRequest = &s2igb
+var CreateEnvironmentRequest_Name = &skA7y
+var CreateEnvironmentRequest_Description = &sj9gG
+var CreateEnvironmentRequest_NetworkFabricType = &sb5Jg
+var CreateEnvironmentRequest_Tags = &sNyBY
+var CreateEnvironmentRequest_ClientToken = &siwb0
+
+var CreateEnvironmentResponse = &sHWKI
+var CreateEnvironmentResponse_Name = &sbVua
+var CreateEnvironmentResponse_Arn = &sAVGQ
+var CreateEnvironmentResponse_Description = &s5XyD
+var CreateEnvironmentResponse_EnvironmentId = &sC4CJ
+var CreateEnvironmentResponse_NetworkFabricType = &sUWI8
+var CreateEnvironmentResponse_OwnerAccountId = &sVH9K
+var CreateEnvironmentResponse_State = &sSAvh
+var CreateEnvironmentResponse_Tags = &sdApY
+var CreateEnvironmentResponse_LastUpdatedTime = &sKcMc
+var CreateEnvironmentResponse_CreatedTime = &sQ7zi
+
+var CreateRouteRequest = &svJmY
+var CreateRouteRequest_EnvironmentIdentifier = &swpUh
+var CreateRouteRequest_ApplicationIdentifier = &sXkSe
+var CreateRouteRequest_ServiceIdentifier = &s680r
+var CreateRouteRequest_RouteType = &sERG4
+var CreateRouteRequest_DefaultRoute = &sSckJ
+var CreateRouteRequest_UriPathRoute = &sn0O6
+var CreateRouteRequest_Tags = &sKfuX
+var CreateRouteRequest_ClientToken = &s2hEH
+
+var CreateRouteResponse = &sqHU8
+var CreateRouteResponse_RouteId = &s052M
+var CreateRouteResponse_Arn = &s4GMx
+var CreateRouteResponse_OwnerAccountId = &sBqVe
+var CreateRouteResponse_CreatedByAccountId = &sfM9W
+var CreateRouteResponse_RouteType = &saT60
+var CreateRouteResponse_ServiceId = &sTOgT
+var CreateRouteResponse_ApplicationId = &sqDkK
+var CreateRouteResponse_UriPathRoute = &s2js2
+var CreateRouteResponse_State = &slits
+var CreateRouteResponse_Tags = &s6g5C
+var CreateRouteResponse_LastUpdatedTime = &sX73i
+var CreateRouteResponse_CreatedTime = &sfKL8
+
+var CreateServiceRequest = &s9JLo
+var CreateServiceRequest_Name = &sLsCR
+var CreateServiceRequest_Description = &scNvc
+var CreateServiceRequest_EnvironmentIdentifier = &seCNF
+var CreateServiceRequest_ApplicationIdentifier = &sDN2F
+var CreateServiceRequest_VpcId = &sC9nd
+var CreateServiceRequest_EndpointType = &soqnN
+var CreateServiceRequest_UrlEndpoint = &s7jss
+var CreateServiceRequest_LambdaEndpoint = &seBJV
+var CreateServiceRequest_Tags = &shR2m
+var CreateServiceRequest_ClientToken = &sUJN7
+
+var CreateServiceResponse = &syRc0
+var CreateServiceResponse_ServiceId = &sz5mL
+var CreateServiceResponse_Name = &sYARp
+var CreateServiceResponse_Arn = &sEe1q
+var CreateServiceResponse_OwnerAccountId = &sQ1Hq
+var CreateServiceResponse_CreatedByAccountId = &sHzaE
+var CreateServiceResponse_Description = &sFyoF
+var CreateServiceResponse_EnvironmentId = &sLEnm
+var CreateServiceResponse_ApplicationId = &sWDpz
+var CreateServiceResponse_VpcId = &s8jl0
+var CreateServiceResponse_EndpointType = &siggg
+var CreateServiceResponse_UrlEndpoint = &sq9IH
+var CreateServiceResponse_LambdaEndpoint = &sKKjy
+var CreateServiceResponse_State = &sT0ei
+var CreateServiceResponse_Tags = &sRg7w
+var CreateServiceResponse_LastUpdatedTime = &s81TJ
+var CreateServiceResponse_CreatedTime = &sMcpa
+
+var DeleteApplicationRequest = &sU60K
+var DeleteApplicationRequest_EnvironmentIdentifier = &sBNLq
+var DeleteApplicationRequest_ApplicationIdentifier = &sThBh
+
+var DeleteApplicationResponse = &shn6N
+var DeleteApplicationResponse_Name = &sMjMg
+var DeleteApplicationResponse_Arn = &s24Et
+var DeleteApplicationResponse_ApplicationId = &scipS
+var DeleteApplicationResponse_EnvironmentId = &sbqqb
+var DeleteApplicationResponse_State = &srIsO
+var DeleteApplicationResponse_LastUpdatedTime = &svxY7
+
+var DeleteEnvironmentRequest = &sNATt
+var DeleteEnvironmentRequest_EnvironmentIdentifier = &skKwy
+
+var DeleteEnvironmentResponse = &srT1t
+var DeleteEnvironmentResponse_Name = &snTWg
+var DeleteEnvironmentResponse_Arn = &sVsOH
+var DeleteEnvironmentResponse_EnvironmentId = &sUm8P
+var DeleteEnvironmentResponse_State = &sUrtL
+var DeleteEnvironmentResponse_LastUpdatedTime = &sMRwR
+
+var DeleteResourcePolicyRequest = &sgsIJ
+var DeleteResourcePolicyRequest_Identifier = &sbY6e
+
+var DeleteResourcePolicyResponse = &sgnOp
+
+var DeleteRouteRequest = &sSHhr
+var DeleteRouteRequest_EnvironmentIdentifier = &sxz96
+var DeleteRouteRequest_ApplicationIdentifier = &sDJUh
+var DeleteRouteRequest_RouteIdentifier = &sh7zH
+
+var DeleteRouteResponse = &sciz4
+var DeleteRouteResponse_RouteId = &sf1SQ
+var DeleteRouteResponse_Arn = &sn81n
+var DeleteRouteResponse_ServiceId = &sUCum
+var DeleteRouteResponse_ApplicationId = &sOD7D
+var DeleteRouteResponse_State = &snC5K
+var DeleteRouteResponse_LastUpdatedTime = &sDg1F
+
+var DeleteServiceRequest = &sI9Ux
+var DeleteServiceRequest_EnvironmentIdentifier = &sritf
+var DeleteServiceRequest_ApplicationIdentifier = &s0luS
+var DeleteServiceRequest_ServiceIdentifier = &s6Sfz
+
+var DeleteServiceResponse = &sFIv1
+var DeleteServiceResponse_ServiceId = &spdPE
+var DeleteServiceResponse_Name = &sBXTh
+var DeleteServiceResponse_Arn = &smZMt
+var DeleteServiceResponse_EnvironmentId = &sxN3B
+var DeleteServiceResponse_ApplicationId = &s4h1d
+var DeleteServiceResponse_State = &s35Zm
+var DeleteServiceResponse_LastUpdatedTime = &sC25b
+
+var GetApplicationRequest = &sOhYn
+var GetApplicationRequest_EnvironmentIdentifier = &sBOZg
+var GetApplicationRequest_ApplicationIdentifier = &s3Xzm
+
+var GetApplicationResponse = &szCWs
+var GetApplicationResponse_Name = &sWAtd
+var GetApplicationResponse_Arn = &sgx0T
+var GetApplicationResponse_OwnerAccountId = &svJXm
+var GetApplicationResponse_CreatedByAccountId = &sBAry
+var GetApplicationResponse_ApplicationId = &sYsNy
+var GetApplicationResponse_EnvironmentId = &s5ydd
+var GetApplicationResponse_VpcId = &s45lt
+var GetApplicationResponse_ProxyType = &sof3O
+var GetApplicationResponse_ApiGatewayProxy = &sDYmU
+var GetApplicationResponse_State = &sbrXH
+var GetApplicationResponse_Tags = &sOeck
+var GetApplicationResponse_Error = &sEGCN
+var GetApplicationResponse_LastUpdatedTime = &suK4U
+var GetApplicationResponse_CreatedTime = &s6daQ
+
+var GetEnvironmentRequest = &s2a79
+var GetEnvironmentRequest_EnvironmentIdentifier = &sPFSq
+
+var GetEnvironmentResponse = &sPjle
+var GetEnvironmentResponse_Name = &sDEX0
+var GetEnvironmentResponse_Arn = &szwrl
+var GetEnvironmentResponse_Description = &sR11D
+var GetEnvironmentResponse_EnvironmentId = &sPep2
+var GetEnvironmentResponse_NetworkFabricType = &sfUE2
+var GetEnvironmentResponse_OwnerAccountId = &ss40w
+var GetEnvironmentResponse_TransitGatewayId = &shBQX
+var GetEnvironmentResponse_State = &srmsJ
+var GetEnvironmentResponse_Tags = &sCSfz
+var GetEnvironmentResponse_Error = &swqUu
+var GetEnvironmentResponse_LastUpdatedTime = &sbZTI
+var GetEnvironmentResponse_CreatedTime = &sadKV
+
+var GetResourcePolicyRequest = &sibBv
+var GetResourcePolicyRequest_Identifier = &sSgig
+
+var GetResourcePolicyResponse = &sPhhM
+var GetResourcePolicyResponse_Policy = &stb1S
+
+var GetRouteRequest = &sjGTH
+var GetRouteRequest_EnvironmentIdentifier = &sQuuK
+var GetRouteRequest_ApplicationIdentifier = &sqimY
+var GetRouteRequest_RouteIdentifier = &sf0Ak
+
+var GetRouteResponse = &syj8F
+var GetRouteResponse_RouteId = &sJ8Jn
+var GetRouteResponse_Arn = &swHW4
+var GetRouteResponse_OwnerAccountId = &s1CDg
+var GetRouteResponse_CreatedByAccountId = &s819z
+var GetRouteResponse_RouteType = &sFM9C
+var GetRouteResponse_ServiceId = &sGRmG
+var GetRouteResponse_ApplicationId = &sLn8Z
+var GetRouteResponse_EnvironmentId = &sWzP0
+var GetRouteResponse_SourcePath = &sD88r
+var GetRouteResponse_Methods = &sjXbm
+var GetRouteResponse_IncludeChildPaths = &sVzl5
+var GetRouteResponse_PathResourceToId = &sBkio
+var GetRouteResponse_State = &siFN2
+var GetRouteResponse_Tags = &sotj3
+var GetRouteResponse_Error = &s6xEG
+var GetRouteResponse_LastUpdatedTime = &sKBcd
+var GetRouteResponse_CreatedTime = &sBMz8
+var GetRouteResponse_AppendSourcePath = &sBC79
+
+var GetServiceRequest = &sKA7s
+var GetServiceRequest_EnvironmentIdentifier = &s1GpG
+var GetServiceRequest_ApplicationIdentifier = &sc49n
+var GetServiceRequest_ServiceIdentifier = &sJhkO
+
+var GetServiceResponse = &sYn7W
+var GetServiceResponse_ServiceId = &saITe
+var GetServiceResponse_Name = &siarx
+var GetServiceResponse_Arn = &sf27U
+var GetServiceResponse_OwnerAccountId = &soWO4
+var GetServiceResponse_CreatedByAccountId = &sI2iD
+var GetServiceResponse_Description = &sdcFn
+var GetServiceResponse_EnvironmentId = &su6sP
+var GetServiceResponse_ApplicationId = &sgwma
+var GetServiceResponse_VpcId = &svG0P
+var GetServiceResponse_EndpointType = &sFYl1
+var GetServiceResponse_UrlEndpoint = &scmKJ
+var GetServiceResponse_LambdaEndpoint = &sUxnQ
+var GetServiceResponse_State = &so6tX
+var GetServiceResponse_Tags = &skHXw
+var GetServiceResponse_Error = &sfzbd
+var GetServiceResponse_LastUpdatedTime = &s6UDV
+var GetServiceResponse_CreatedTime = &sZkRl
+
+var ListApplicationsRequest = &slCNQ
+var ListApplicationsRequest_EnvironmentIdentifier = &s9ZZE
+var ListApplicationsRequest_NextToken = &sCqVT
+var ListApplicationsRequest_MaxResults = &seCXC
+
+var ListApplicationsResponse = &sm9f6
+var ListApplicationsResponse_ApplicationSummaryList = &sKXIk
+var ListApplicationsResponse_NextToken = &sW9TT
+
+var ListEnvironmentsRequest = &snBNF
+var ListEnvironmentsRequest_NextToken = &s4LDW
+var ListEnvironmentsRequest_MaxResults = &sHhLX
+
+var ListEnvironmentsResponse = &sIC2g
+var ListEnvironmentsResponse_EnvironmentSummaryList = &s8IbP
+var ListEnvironmentsResponse_NextToken = &s0Qhg
+
+var ListEnvironmentVpcsRequest = &sELEQ
+var ListEnvironmentVpcsRequest_EnvironmentIdentifier = &sCAsu
+var ListEnvironmentVpcsRequest_NextToken = &sYa3q
+var ListEnvironmentVpcsRequest_MaxResults = &sZPhh
+
+var ListEnvironmentVpcsResponse = &sJ0eR
+var ListEnvironmentVpcsResponse_EnvironmentVpcList = &s3rxP
+var ListEnvironmentVpcsResponse_NextToken = &snqzx
+
+var ListRoutesRequest = &sym1N
+var ListRoutesRequest_EnvironmentIdentifier = &sNIRT
+var ListRoutesRequest_ApplicationIdentifier = &s7dVd
+var ListRoutesRequest_NextToken = &sfMwJ
+var ListRoutesRequest_MaxResults = &saSP5
+
+var ListRoutesResponse = &suz34
+var ListRoutesResponse_RouteSummaryList = &sd7i8
+var ListRoutesResponse_NextToken = &smG9e
+
+var ListServicesRequest = &s6Jrf
+var ListServicesRequest_EnvironmentIdentifier = &smrW6
+var ListServicesRequest_ApplicationIdentifier = &sEzMk
+var ListServicesRequest_NextToken = &sgfaI
+var ListServicesRequest_MaxResults = &sTaD5
+
+var ListServicesResponse = &shHbt
+var ListServicesResponse_ServiceSummaryList = &sKlnl
+var ListServicesResponse_NextToken = &sFC8d
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutResourcePolicyRequest = &shSGw
+var PutResourcePolicyRequest_ResourceArn = &sInC0
+var PutResourcePolicyRequest_Policy = &sIJpK
+
+var PutResourcePolicyResponse = &sV188
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateRouteRequest = &sCvPj
+var UpdateRouteRequest_EnvironmentIdentifier = &sjZf2
+var UpdateRouteRequest_ApplicationIdentifier = &skmCB
+var UpdateRouteRequest_RouteIdentifier = &sfuBA
+var UpdateRouteRequest_ActivationState = &skhck
+
+var UpdateRouteResponse = &sKHjh
+var UpdateRouteResponse_RouteId = &sBeOy
+var UpdateRouteResponse_Arn = &ssm7p
+var UpdateRouteResponse_ServiceId = &sqnzU
+var UpdateRouteResponse_ApplicationId = &s8nbQ
+var UpdateRouteResponse_State = &sxjhK
+var UpdateRouteResponse_LastUpdatedTime = &s9C5P
+
+var RefactorSpaces = &smithy.ServiceSchema{Schema: &s4qZr, Version: "2021-10-26"}

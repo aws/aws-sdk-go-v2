@@ -7,414 +7,387 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eDeleteHumanLoop                                               smithy.SchemaExtensions
-	eDescribeHumanLoop                                             smithy.SchemaExtensions
-	eListHumanLoops                                                smithy.SchemaExtensions
-	eStartHumanLoop                                                smithy.SchemaExtensions
-	eStopHumanLoop                                                 smithy.SchemaExtensions
-	e_AmazonSageMakerA2IRuntime                                    smithy.SchemaExtensions
-	eConflictException                                             smithy.SchemaExtensions
-	eConflictException_Message                                     smithy.SchemaExtensions
-	eContentClassifier                                             smithy.SchemaExtensions
-	eContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION smithy.SchemaExtensions
-	eContentClassifier_FREE_OF_ADULT_CONTENT                       smithy.SchemaExtensions
-	e_ContentClassifiers                                           smithy.SchemaExtensions
-	e_ContentClassifiers_member                                    smithy.SchemaExtensions
-	e_FailureReason                                                smithy.SchemaExtensions
-	e_FlowDefinitionArn                                            smithy.SchemaExtensions
-	e_HumanLoopArn                                                 smithy.SchemaExtensions
-	eHumanLoopDataAttributes                                       smithy.SchemaExtensions
-	eHumanLoopDataAttributes_ContentClassifiers                    smithy.SchemaExtensions
-	eHumanLoopInput                                                smithy.SchemaExtensions
-	eHumanLoopInput_InputContent                                   smithy.SchemaExtensions
-	e_HumanLoopName                                                smithy.SchemaExtensions
-	eHumanLoopOutput                                               smithy.SchemaExtensions
-	eHumanLoopOutput_OutputS3Uri                                   smithy.SchemaExtensions
-	eHumanLoopStatus                                               smithy.SchemaExtensions
-	eHumanLoopStatus_IN_PROGRESS                                   smithy.SchemaExtensions
-	eHumanLoopStatus_FAILED                                        smithy.SchemaExtensions
-	eHumanLoopStatus_COMPLETED                                     smithy.SchemaExtensions
-	eHumanLoopStatus_STOPPED                                       smithy.SchemaExtensions
-	eHumanLoopStatus_STOPPING                                      smithy.SchemaExtensions
-	e_HumanLoopSummaries                                           smithy.SchemaExtensions
-	e_HumanLoopSummaries_member                                    smithy.SchemaExtensions
-	eHumanLoopSummary                                              smithy.SchemaExtensions
-	eHumanLoopSummary_HumanLoopName                                smithy.SchemaExtensions
-	eHumanLoopSummary_HumanLoopStatus                              smithy.SchemaExtensions
-	eHumanLoopSummary_CreationTime                                 smithy.SchemaExtensions
-	eHumanLoopSummary_FailureReason                                smithy.SchemaExtensions
-	eHumanLoopSummary_FlowDefinitionArn                            smithy.SchemaExtensions
-	e_InputContent                                                 smithy.SchemaExtensions
-	eInternalServerException                                       smithy.SchemaExtensions
-	eInternalServerException_Message                               smithy.SchemaExtensions
-	e_MaxResults                                                   smithy.SchemaExtensions
-	e_NextToken                                                    smithy.SchemaExtensions
-	eResourceNotFoundException                                     smithy.SchemaExtensions
-	eResourceNotFoundException_Message                             smithy.SchemaExtensions
-	eServiceQuotaExceededException                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                         smithy.SchemaExtensions
-	eSortOrder                                                     smithy.SchemaExtensions
-	eSortOrder_ASCENDING                                           smithy.SchemaExtensions
-	eSortOrder_DESCENDING                                          smithy.SchemaExtensions
-	e_String                                                       smithy.SchemaExtensions
-	eThrottlingException                                           smithy.SchemaExtensions
-	eThrottlingException_Message                                   smithy.SchemaExtensions
-	e_Timestamp                                                    smithy.SchemaExtensions
-	eValidationException                                           smithy.SchemaExtensions
-	eValidationException_Message                                   smithy.SchemaExtensions
-	eDeleteHumanLoopRequest                                        smithy.SchemaExtensions
-	eDeleteHumanLoopRequest_HumanLoopName                          smithy.SchemaExtensions
-	eDeleteHumanLoopResponse                                       smithy.SchemaExtensions
-	eDescribeHumanLoopRequest                                      smithy.SchemaExtensions
-	eDescribeHumanLoopRequest_HumanLoopName                        smithy.SchemaExtensions
-	eDescribeHumanLoopResponse                                     smithy.SchemaExtensions
-	eDescribeHumanLoopResponse_CreationTime                        smithy.SchemaExtensions
-	eDescribeHumanLoopResponse_FailureReason                       smithy.SchemaExtensions
-	eDescribeHumanLoopResponse_FailureCode                         smithy.SchemaExtensions
-	eDescribeHumanLoopResponse_HumanLoopStatus                     smithy.SchemaExtensions
-	eDescribeHumanLoopResponse_HumanLoopName                       smithy.SchemaExtensions
-	eDescribeHumanLoopResponse_HumanLoopArn                        smithy.SchemaExtensions
-	eDescribeHumanLoopResponse_FlowDefinitionArn                   smithy.SchemaExtensions
-	eDescribeHumanLoopResponse_HumanLoopOutput                     smithy.SchemaExtensions
-	eListHumanLoopsRequest                                         smithy.SchemaExtensions
-	eListHumanLoopsRequest_CreationTimeAfter                       smithy.SchemaExtensions
-	eListHumanLoopsRequest_CreationTimeBefore                      smithy.SchemaExtensions
-	eListHumanLoopsRequest_FlowDefinitionArn                       smithy.SchemaExtensions
-	eListHumanLoopsRequest_SortOrder                               smithy.SchemaExtensions
-	eListHumanLoopsRequest_NextToken                               smithy.SchemaExtensions
-	eListHumanLoopsRequest_MaxResults                              smithy.SchemaExtensions
-	eListHumanLoopsResponse                                        smithy.SchemaExtensions
-	eListHumanLoopsResponse_HumanLoopSummaries                     smithy.SchemaExtensions
-	eListHumanLoopsResponse_NextToken                              smithy.SchemaExtensions
-	eStartHumanLoopRequest                                         smithy.SchemaExtensions
-	eStartHumanLoopRequest_HumanLoopName                           smithy.SchemaExtensions
-	eStartHumanLoopRequest_FlowDefinitionArn                       smithy.SchemaExtensions
-	eStartHumanLoopRequest_HumanLoopInput                          smithy.SchemaExtensions
-	eStartHumanLoopRequest_DataAttributes                          smithy.SchemaExtensions
-	eStartHumanLoopResponse                                        smithy.SchemaExtensions
-	eStartHumanLoopResponse_HumanLoopArn                           smithy.SchemaExtensions
-	eStopHumanLoopRequest                                          smithy.SchemaExtensions
-	eStopHumanLoopRequest_HumanLoopName                            smithy.SchemaExtensions
-	eStopHumanLoopResponse                                         smithy.SchemaExtensions
+const ns = "com.amazonaws.sagemakera2iruntime"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iDeleteHumanLoop               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "DeleteHumanLoop"}
-	iDescribeHumanLoop             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "DescribeHumanLoop"}
-	iListHumanLoops                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "ListHumanLoops"}
-	iStartHumanLoop                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "StartHumanLoop"}
-	iStopHumanLoop                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "StopHumanLoop"}
-	i_AmazonSageMakerA2IRuntime    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "AmazonSageMakerA2IRuntime"}
-	iConflictException             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "ConflictException"}
-	iContentClassifier             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "ContentClassifier"}
-	i_ContentClassifiers           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "ContentClassifiers"}
-	i_FailureReason                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "FailureReason"}
-	i_FlowDefinitionArn            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "FlowDefinitionArn"}
-	i_HumanLoopArn                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "HumanLoopArn"}
-	iHumanLoopDataAttributes       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "HumanLoopDataAttributes"}
-	iHumanLoopInput                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "HumanLoopInput"}
-	i_HumanLoopName                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "HumanLoopName"}
-	iHumanLoopOutput               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "HumanLoopOutput"}
-	iHumanLoopStatus               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "HumanLoopStatus"}
-	i_HumanLoopSummaries           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "HumanLoopSummaries"}
-	iHumanLoopSummary              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "HumanLoopSummary"}
-	i_InputContent                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "InputContent"}
-	iInternalServerException       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "InternalServerException"}
-	i_MaxResults                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "MaxResults"}
-	i_NextToken                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "NextToken"}
-	iResourceNotFoundException     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "ResourceNotFoundException"}
-	iServiceQuotaExceededException = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "ServiceQuotaExceededException"}
-	iSortOrder                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "SortOrder"}
-	i_String                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "String"}
-	iThrottlingException           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "ThrottlingException"}
-	i_Timestamp                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "Timestamp"}
-	iValidationException           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "ValidationException"}
-	iDeleteHumanLoopRequest        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "DeleteHumanLoopRequest"}
-	iDeleteHumanLoopResponse       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "DeleteHumanLoopResponse"}
-	iDescribeHumanLoopRequest      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "DescribeHumanLoopRequest"}
-	iDescribeHumanLoopResponse     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "DescribeHumanLoopResponse"}
-	iListHumanLoopsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "ListHumanLoopsRequest"}
-	iListHumanLoopsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "ListHumanLoopsResponse"}
-	iStartHumanLoopRequest         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "StartHumanLoopRequest"}
-	iStartHumanLoopResponse        = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "StartHumanLoopResponse"}
-	iStopHumanLoopRequest          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "StopHumanLoopRequest"}
-	iStopHumanLoopResponse         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakera2iruntime", Name: "StopHumanLoopResponse"}
-	pUnit                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/human-loops/{HumanLoopName}",
-	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var egEp5,
+	e69Zh,
+	eKYHI,
+	eKEjY,
+	ev1Wk,
+	e27Ad,
+	erXRE, eNc7w,
+	eD8nd, euZd3, eEzAz,
+	e07DG, epyfD,
+	e9PO8,
+	ehefK,
+	ejPKT,
+	eRmHn, ePmk2,
+	eG02o, ek8d4,
+	eU2sV,
+	eDOVJ, ehRPc,
+	etAYj, eHX2i, e472f, enlFp, e765Y, exZnf,
+	e8LXV, eJvgY,
+	e2dQq, e6mgi, eYByc, edjlT, e0z1u, efTDs,
+	eqWIv,
+	ew1MU, evx6u,
+	eXYwW,
+	eEW8R,
+	evunP, eYgrR,
+	e0a0b, eCqnO,
+	eUAS0, e3j2g, eDAXC,
+	eLdlk,
+	eOkKV, emGb8,
+	enIVj,
+	eOfYK, ed9Ix,
+	ecLG7, eUGe6,
+	etfB8,
+	enoMj, eaaRv,
+	ey4PN, efTZx, eFWZN, ef0Pe, eQ0ee, ep1yU, ebGK4, e2kRR, eAik1,
+	epKFw, eyjr2, eJUdZ, eQaQh, emlZa, ed8pO, e0iMP,
+	e294n, ekr1X, eyKDp,
+	eG9cf, eFQUe, ePw6N, egMeQ, e1ozA,
+	er75j, eViRq,
+	eyouP, eOpJ9,
+	e0qQx smithy.SchemaExtensions
+
+var igEp5 = n("DeleteHumanLoop")
+var i69Zh = n("DescribeHumanLoop")
+var iKYHI = n("ListHumanLoops")
+var iKEjY = n("StartHumanLoop")
+var iv1Wk = n("StopHumanLoop")
+var i27Ad = n("AmazonSageMakerA2IRuntime")
+var irXRE = n("ConflictException")
+var iD8nd = n("ContentClassifier")
+var i07DG = n("ContentClassifiers")
+var i9PO8 = n("FailureReason")
+var ihefK = n("FlowDefinitionArn")
+var ijPKT = n("HumanLoopArn")
+var iRmHn = n("HumanLoopDataAttributes")
+var iG02o = n("HumanLoopInput")
+var iU2sV = n("HumanLoopName")
+var iDOVJ = n("HumanLoopOutput")
+var itAYj = n("HumanLoopStatus")
+var i8LXV = n("HumanLoopSummaries")
+var i2dQq = n("HumanLoopSummary")
+var iqWIv = n("InputContent")
+var iw1MU = n("InternalServerException")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var ivunP = n("ResourceNotFoundException")
+var i0a0b = n("ServiceQuotaExceededException")
+var iUAS0 = n("SortOrder")
+var iLdlk = n("String")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iOfYK = n("ValidationException")
+var icLG7 = n("DeleteHumanLoopRequest")
+var itfB8 = n("DeleteHumanLoopResponse")
+var inoMj = n("DescribeHumanLoopRequest")
+var iy4PN = n("DescribeHumanLoopResponse")
+var ipKFw = n("ListHumanLoopsRequest")
+var i294n = n("ListHumanLoopsResponse")
+var iG9cf = n("StartHumanLoopRequest")
+var ir75j = n("StartHumanLoopResponse")
+var iyouP = n("StopHumanLoopRequest")
+var i0qQx = n("StopHumanLoopResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/human-loops/{HumanLoopName}",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/human-loops",
+	URI:  "/human-loops/{HumanLoopName}",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/human-loops",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/human-loops",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/human-loops/stop",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CreationTimeAfter"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x10}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CreationTimeBefore"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x10}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "FlowDefinitionArn"}}, DirectMask: 0x10}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SortOrder"}}, DirectMask: 0x10}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CreationTimeAfter"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x10}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CreationTimeBefore"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x10}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "FlowDefinitionArn"}}, DirectMask: 0x10}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SortOrder"}}, DirectMask: 0x10}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
 
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mContentClassifier = smithy.SchemaMembers{List: []*smithy.Schema{&sContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION, &sContentClassifier_FREE_OF_ADULT_CONTENT}}
-var m_ContentClassifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContentClassifiers_member}}
-var mHumanLoopDataAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sHumanLoopDataAttributes_ContentClassifiers}}
-var mHumanLoopInput = smithy.SchemaMembers{List: []*smithy.Schema{&sHumanLoopInput_InputContent}}
-var mHumanLoopOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sHumanLoopOutput_OutputS3Uri}}
-var mHumanLoopStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sHumanLoopStatus_IN_PROGRESS, &sHumanLoopStatus_FAILED, &sHumanLoopStatus_COMPLETED, &sHumanLoopStatus_STOPPED, &sHumanLoopStatus_STOPPING}}
-var m_HumanLoopSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_HumanLoopSummaries_member}}
-var mHumanLoopSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sHumanLoopSummary_HumanLoopName, &sHumanLoopSummary_HumanLoopStatus, &sHumanLoopSummary_CreationTime, &sHumanLoopSummary_FailureReason, &sHumanLoopSummary_FlowDefinitionArn}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASCENDING, &sSortOrder_DESCENDING}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
-var mDeleteHumanLoopRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteHumanLoopRequest_HumanLoopName}}
-var mDescribeHumanLoopRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeHumanLoopRequest_HumanLoopName}}
-var mDescribeHumanLoopResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeHumanLoopResponse_CreationTime, &sDescribeHumanLoopResponse_FailureReason, &sDescribeHumanLoopResponse_FailureCode, &sDescribeHumanLoopResponse_HumanLoopStatus, &sDescribeHumanLoopResponse_HumanLoopName, &sDescribeHumanLoopResponse_HumanLoopArn, &sDescribeHumanLoopResponse_FlowDefinitionArn, &sDescribeHumanLoopResponse_HumanLoopOutput}}
-var mListHumanLoopsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListHumanLoopsRequest_CreationTimeAfter, &sListHumanLoopsRequest_CreationTimeBefore, &sListHumanLoopsRequest_FlowDefinitionArn, &sListHumanLoopsRequest_SortOrder, &sListHumanLoopsRequest_NextToken, &sListHumanLoopsRequest_MaxResults}}
-var mListHumanLoopsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListHumanLoopsResponse_HumanLoopSummaries, &sListHumanLoopsResponse_NextToken}}
-var mStartHumanLoopRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartHumanLoopRequest_HumanLoopName, &sStartHumanLoopRequest_FlowDefinitionArn, &sStartHumanLoopRequest_HumanLoopInput, &sStartHumanLoopRequest_DataAttributes}}
-var mStartHumanLoopResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartHumanLoopResponse_HumanLoopArn}}
-var mStopHumanLoopRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStopHumanLoopRequest_HumanLoopName}}
+var mrXRE = l(&sNc7w)
+var mD8nd = l(&suZd3, &sEzAz)
+var m07DG = l(&spyfD)
+var mRmHn = l(&sPmk2)
+var mG02o = l(&sk8d4)
+var mDOVJ = l(&shRPc)
+var mtAYj = l(&sHX2i, &s472f, &snlFp, &s765Y, &sxZnf)
+var m8LXV = l(&sJvgY)
+var m2dQq = l(&s6mgi, &sYByc, &sdjlT, &s0z1u, &sfTDs)
+var mw1MU = l(&svx6u)
+var mvunP = l(&sYgrR)
+var m0a0b = l(&sCqnO)
+var mUAS0 = l(&s3j2g, &sDAXC)
+var mOkKV = l(&smGb8)
+var mOfYK = l(&sd9Ix)
+var mcLG7 = l(&sUGe6)
+var mnoMj = l(&saaRv)
+var my4PN = l(&sfTZx, &sFWZN, &sf0Pe, &sQ0ee, &sp1yU, &sbGK4, &s2kRR, &sAik1)
+var mpKFw = l(&syjr2, &sJUdZ, &sQaQh, &smlZa, &sd8pO, &s0iMP)
+var m294n = l(&skr1X, &syKDp)
+var mG9cf = l(&sFQUe, &sPw6N, &sgMeQ, &s1ozA)
+var mr75j = l(&sViRq)
+var myouP = l(&sOpJ9)
 
-var sDeleteHumanLoop = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHumanLoop, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eDeleteHumanLoop})
-var sDescribeHumanLoop = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHumanLoop, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDescribeHumanLoop})
-var sListHumanLoops = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHumanLoops, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eListHumanLoops})
-var sStartHumanLoop = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartHumanLoop, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eStartHumanLoop})
-var sStopHumanLoop = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopHumanLoop, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eStopHumanLoop})
-var s_AmazonSageMakerA2IRuntime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonSageMakerA2IRuntime, Type: smithy.ShapeTypeService, Ext: &e_AmazonSageMakerA2IRuntime})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sContentClassifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentClassifier, Members: &mContentClassifier, Type: smithy.ShapeTypeEnum, Ext: &eContentClassifier})
-var sContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION})
-var sContentClassifier_FREE_OF_ADULT_CONTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FREE_OF_ADULT_CONTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentClassifier_FREE_OF_ADULT_CONTENT})
-var s_ContentClassifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentClassifiers, Members: &m_ContentClassifiers, Type: smithy.ShapeTypeList, Ext: &e_ContentClassifiers})
-var s_ContentClassifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContentClassifier, Members: &mContentClassifier, Type: smithy.ShapeTypeEnum, Ext: &e_ContentClassifiers_member})
-var s_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &e_FailureReason})
-var s_FlowDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowDefinitionArn, Type: smithy.ShapeTypeString, Ext: &e_FlowDefinitionArn})
-var s_HumanLoopArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HumanLoopArn, Type: smithy.ShapeTypeString, Ext: &e_HumanLoopArn})
-var sHumanLoopDataAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHumanLoopDataAttributes, Members: &mHumanLoopDataAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopDataAttributes})
-var sHumanLoopDataAttributes_ContentClassifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentClassifiers", ID: &i_ContentClassifiers, Members: &m_ContentClassifiers, Type: smithy.ShapeTypeList, Ext: &eHumanLoopDataAttributes_ContentClassifiers})
-var sHumanLoopInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHumanLoopInput, Members: &mHumanLoopInput, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopInput})
-var sHumanLoopInput_InputContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputContent", ID: &i_InputContent, Type: smithy.ShapeTypeString, Ext: &eHumanLoopInput_InputContent})
-var s_HumanLoopName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HumanLoopName, Type: smithy.ShapeTypeString, Ext: &e_HumanLoopName})
-var sHumanLoopOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHumanLoopOutput, Members: &mHumanLoopOutput, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopOutput})
-var sHumanLoopOutput_OutputS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputS3Uri", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHumanLoopOutput_OutputS3Uri})
-var sHumanLoopStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHumanLoopStatus, Members: &mHumanLoopStatus, Type: smithy.ShapeTypeEnum, Ext: &eHumanLoopStatus})
-var sHumanLoopStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopStatus_IN_PROGRESS})
-var sHumanLoopStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopStatus_FAILED})
-var sHumanLoopStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopStatus_COMPLETED})
-var sHumanLoopStatus_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopStatus_STOPPED})
-var sHumanLoopStatus_STOPPING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopStatus_STOPPING})
-var s_HumanLoopSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HumanLoopSummaries, Members: &m_HumanLoopSummaries, Type: smithy.ShapeTypeList, Ext: &e_HumanLoopSummaries})
-var s_HumanLoopSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHumanLoopSummary, Members: &mHumanLoopSummary, Type: smithy.ShapeTypeStructure, Ext: &e_HumanLoopSummaries_member})
-var sHumanLoopSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHumanLoopSummary, Members: &mHumanLoopSummary, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopSummary})
-var sHumanLoopSummary_HumanLoopName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopName", ID: &i_HumanLoopName, Type: smithy.ShapeTypeString, Ext: &eHumanLoopSummary_HumanLoopName})
-var sHumanLoopSummary_HumanLoopStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopStatus", ID: &iHumanLoopStatus, Members: &mHumanLoopStatus, Type: smithy.ShapeTypeEnum, Ext: &eHumanLoopSummary_HumanLoopStatus})
-var sHumanLoopSummary_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Timestamp, Traits: &t6, Type: smithy.ShapeTypeTimestamp, Ext: &eHumanLoopSummary_CreationTime})
-var sHumanLoopSummary_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eHumanLoopSummary_FailureReason})
-var sHumanLoopSummary_FlowDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FlowDefinitionArn", ID: &i_FlowDefinitionArn, Type: smithy.ShapeTypeString, Ext: &eHumanLoopSummary_FlowDefinitionArn})
-var s_InputContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InputContent, Type: smithy.ShapeTypeString, Ext: &e_InputContent})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASCENDING})
-var sSortOrder_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESCENDING})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Traits: &t11, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
-var sDeleteHumanLoopRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHumanLoopRequest, Members: &mDeleteHumanLoopRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteHumanLoopRequest})
-var sDeleteHumanLoopRequest_HumanLoopName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopName", ID: &i_HumanLoopName, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eDeleteHumanLoopRequest_HumanLoopName})
-var sDeleteHumanLoopResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHumanLoopResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteHumanLoopResponse})
-var sDescribeHumanLoopRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHumanLoopRequest, Members: &mDescribeHumanLoopRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHumanLoopRequest})
-var sDescribeHumanLoopRequest_HumanLoopName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopName", ID: &i_HumanLoopName, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eDescribeHumanLoopRequest_HumanLoopName})
-var sDescribeHumanLoopResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHumanLoopResponse, Members: &mDescribeHumanLoopResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHumanLoopResponse})
-var sDescribeHumanLoopResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_Timestamp, Traits: &t6, Type: smithy.ShapeTypeTimestamp, Ext: &eDescribeHumanLoopResponse_CreationTime})
-var sDescribeHumanLoopResponse_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeHumanLoopResponse_FailureReason})
-var sDescribeHumanLoopResponse_FailureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeHumanLoopResponse_FailureCode})
-var sDescribeHumanLoopResponse_HumanLoopStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopStatus", ID: &iHumanLoopStatus, Members: &mHumanLoopStatus, Type: smithy.ShapeTypeEnum, Ext: &eDescribeHumanLoopResponse_HumanLoopStatus})
-var sDescribeHumanLoopResponse_HumanLoopName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopName", ID: &i_HumanLoopName, Type: smithy.ShapeTypeString, Ext: &eDescribeHumanLoopResponse_HumanLoopName})
-var sDescribeHumanLoopResponse_HumanLoopArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopArn", ID: &i_HumanLoopArn, Type: smithy.ShapeTypeString, Ext: &eDescribeHumanLoopResponse_HumanLoopArn})
-var sDescribeHumanLoopResponse_FlowDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FlowDefinitionArn", ID: &i_FlowDefinitionArn, Type: smithy.ShapeTypeString, Ext: &eDescribeHumanLoopResponse_FlowDefinitionArn})
-var sDescribeHumanLoopResponse_HumanLoopOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopOutput", ID: &iHumanLoopOutput, Members: &mHumanLoopOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHumanLoopResponse_HumanLoopOutput})
-var sListHumanLoopsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHumanLoopsRequest, Members: &mListHumanLoopsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListHumanLoopsRequest})
-var sListHumanLoopsRequest_CreationTimeAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTimeAfter", ID: &i_Timestamp, Traits: &t14, Type: smithy.ShapeTypeTimestamp, Ext: &eListHumanLoopsRequest_CreationTimeAfter})
-var sListHumanLoopsRequest_CreationTimeBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTimeBefore", ID: &i_Timestamp, Traits: &t15, Type: smithy.ShapeTypeTimestamp, Ext: &eListHumanLoopsRequest_CreationTimeBefore})
-var sListHumanLoopsRequest_FlowDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FlowDefinitionArn", ID: &i_FlowDefinitionArn, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eListHumanLoopsRequest_FlowDefinitionArn})
-var sListHumanLoopsRequest_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Traits: &t17, Type: smithy.ShapeTypeEnum, Ext: &eListHumanLoopsRequest_SortOrder})
-var sListHumanLoopsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eListHumanLoopsRequest_NextToken})
-var sListHumanLoopsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t19, Type: smithy.ShapeTypeInteger, Ext: &eListHumanLoopsRequest_MaxResults})
-var sListHumanLoopsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHumanLoopsResponse, Members: &mListHumanLoopsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListHumanLoopsResponse})
-var sListHumanLoopsResponse_HumanLoopSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopSummaries", ID: &i_HumanLoopSummaries, Members: &m_HumanLoopSummaries, Type: smithy.ShapeTypeList, Ext: &eListHumanLoopsResponse_HumanLoopSummaries})
-var sListHumanLoopsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListHumanLoopsResponse_NextToken})
-var sStartHumanLoopRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartHumanLoopRequest, Members: &mStartHumanLoopRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartHumanLoopRequest})
-var sStartHumanLoopRequest_HumanLoopName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopName", ID: &i_HumanLoopName, Type: smithy.ShapeTypeString, Ext: &eStartHumanLoopRequest_HumanLoopName})
-var sStartHumanLoopRequest_FlowDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FlowDefinitionArn", ID: &i_FlowDefinitionArn, Type: smithy.ShapeTypeString, Ext: &eStartHumanLoopRequest_FlowDefinitionArn})
-var sStartHumanLoopRequest_HumanLoopInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopInput", ID: &iHumanLoopInput, Members: &mHumanLoopInput, Type: smithy.ShapeTypeStructure, Ext: &eStartHumanLoopRequest_HumanLoopInput})
-var sStartHumanLoopRequest_DataAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAttributes", ID: &iHumanLoopDataAttributes, Members: &mHumanLoopDataAttributes, Type: smithy.ShapeTypeStructure, Ext: &eStartHumanLoopRequest_DataAttributes})
-var sStartHumanLoopResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartHumanLoopResponse, Members: &mStartHumanLoopResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartHumanLoopResponse})
-var sStartHumanLoopResponse_HumanLoopArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopArn", ID: &i_HumanLoopArn, Type: smithy.ShapeTypeString, Ext: &eStartHumanLoopResponse_HumanLoopArn})
-var sStopHumanLoopRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopHumanLoopRequest, Members: &mStopHumanLoopRequest, Type: smithy.ShapeTypeStructure, Ext: &eStopHumanLoopRequest})
-var sStopHumanLoopRequest_HumanLoopName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopName", ID: &i_HumanLoopName, Type: smithy.ShapeTypeString, Ext: &eStopHumanLoopRequest_HumanLoopName})
-var sStopHumanLoopResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopHumanLoopResponse, Type: smithy.ShapeTypeStructure, Ext: &eStopHumanLoopResponse})
+var sgEp5 = s(&igEp5, nil, &t1, kO, &egEp5)
+var s69Zh = s(&i69Zh, nil, &t2, kO, &e69Zh)
+var sKYHI = s(&iKYHI, nil, &t3, kO, &eKYHI)
+var sKEjY = s(&iKEjY, nil, &t4, kO, &eKEjY)
+var sv1Wk = s(&iv1Wk, nil, &t5, kO, &ev1Wk)
+var s27Ad = s(&i27Ad, nil, nil, kV, &e27Ad)
+var srXRE = s(&irXRE, &mrXRE, &t6, kT, &erXRE)
+var sNc7w = f("Message", &i9PO8, nil, nil, ks, &eNc7w)
+var sD8nd = s(&iD8nd, &mD8nd, nil, ke, &eD8nd)
+var suZd3 = f("FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION", &pUnit, nil, nil, kT, &euZd3)
+var sEzAz = f("FREE_OF_ADULT_CONTENT", &pUnit, nil, nil, kT, &eEzAz)
+var s07DG = s(&i07DG, &m07DG, nil, kL, &e07DG)
+var spyfD = f("member", &iD8nd, &mD8nd, nil, ke, &epyfD)
+var s9PO8 = s(&i9PO8, nil, nil, ks, &e9PO8)
+var shefK = s(&ihefK, nil, nil, ks, &ehefK)
+var sjPKT = s(&ijPKT, nil, nil, ks, &ejPKT)
+var sRmHn = s(&iRmHn, &mRmHn, nil, kT, &eRmHn)
+var sPmk2 = f("ContentClassifiers", &i07DG, &m07DG, nil, kL, &ePmk2)
+var sG02o = s(&iG02o, &mG02o, nil, kT, &eG02o)
+var sk8d4 = f("InputContent", &iqWIv, nil, nil, ks, &ek8d4)
+var sU2sV = s(&iU2sV, nil, nil, ks, &eU2sV)
+var sDOVJ = s(&iDOVJ, &mDOVJ, nil, kT, &eDOVJ)
+var shRPc = f("OutputS3Uri", &iLdlk, nil, nil, ks, &ehRPc)
+var stAYj = s(&itAYj, &mtAYj, nil, ke, &etAYj)
+var sHX2i = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eHX2i)
+var s472f = f("FAILED", &pUnit, nil, nil, kT, &e472f)
+var snlFp = f("COMPLETED", &pUnit, nil, nil, kT, &enlFp)
+var s765Y = f("STOPPED", &pUnit, nil, nil, kT, &e765Y)
+var sxZnf = f("STOPPING", &pUnit, nil, nil, kT, &exZnf)
+var s8LXV = s(&i8LXV, &m8LXV, nil, kL, &e8LXV)
+var sJvgY = f("member", &i2dQq, &m2dQq, nil, kT, &eJvgY)
+var s2dQq = s(&i2dQq, &m2dQq, nil, kT, &e2dQq)
+var s6mgi = f("HumanLoopName", &iU2sV, nil, nil, ks, &e6mgi)
+var sYByc = f("HumanLoopStatus", &itAYj, &mtAYj, nil, ke, &eYByc)
+var sdjlT = f("CreationTime", &inIVj, nil, &t7, kt, &edjlT)
+var s0z1u = f("FailureReason", &i9PO8, nil, nil, ks, &e0z1u)
+var sfTDs = f("FlowDefinitionArn", &ihefK, nil, nil, ks, &efTDs)
+var sqWIv = s(&iqWIv, nil, nil, ks, &eqWIv)
+var sw1MU = s(&iw1MU, &mw1MU, &t8, kT, &ew1MU)
+var svx6u = f("Message", &i9PO8, nil, nil, ks, &evx6u)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var svunP = s(&ivunP, &mvunP, &t9, kT, &evunP)
+var sYgrR = f("Message", &i9PO8, nil, nil, ks, &eYgrR)
+var s0a0b = s(&i0a0b, &m0a0b, &t10, kT, &e0a0b)
+var sCqnO = f("Message", &i9PO8, nil, nil, ks, &eCqnO)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sOkKV = s(&iOkKV, &mOkKV, &t11, kT, &eOkKV)
+var smGb8 = f("Message", &i9PO8, nil, nil, ks, &emGb8)
+var snIVj = s(&inIVj, nil, &t12, kt, &enIVj)
+var sOfYK = s(&iOfYK, &mOfYK, &t13, kT, &eOfYK)
+var sd9Ix = f("Message", &i9PO8, nil, nil, ks, &ed9Ix)
+var scLG7 = s(&icLG7, &mcLG7, nil, kT, &ecLG7)
+var sUGe6 = f("HumanLoopName", &iU2sV, nil, &t14, ks, &eUGe6)
+var stfB8 = s(&itfB8, nil, nil, kT, &etfB8)
+var snoMj = s(&inoMj, &mnoMj, nil, kT, &enoMj)
+var saaRv = f("HumanLoopName", &iU2sV, nil, &t14, ks, &eaaRv)
+var sy4PN = s(&iy4PN, &my4PN, nil, kT, &ey4PN)
+var sfTZx = f("CreationTime", &inIVj, nil, &t7, kt, &efTZx)
+var sFWZN = f("FailureReason", &iLdlk, nil, nil, ks, &eFWZN)
+var sf0Pe = f("FailureCode", &iLdlk, nil, nil, ks, &ef0Pe)
+var sQ0ee = f("HumanLoopStatus", &itAYj, &mtAYj, nil, ke, &eQ0ee)
+var sp1yU = f("HumanLoopName", &iU2sV, nil, nil, ks, &ep1yU)
+var sbGK4 = f("HumanLoopArn", &ijPKT, nil, nil, ks, &ebGK4)
+var s2kRR = f("FlowDefinitionArn", &ihefK, nil, nil, ks, &e2kRR)
+var sAik1 = f("HumanLoopOutput", &iDOVJ, &mDOVJ, nil, kT, &eAik1)
+var spKFw = s(&ipKFw, &mpKFw, nil, kT, &epKFw)
+var syjr2 = f("CreationTimeAfter", &inIVj, nil, &t15, kt, &eyjr2)
+var sJUdZ = f("CreationTimeBefore", &inIVj, nil, &t16, kt, &eJUdZ)
+var sQaQh = f("FlowDefinitionArn", &ihefK, nil, &t17, ks, &eQaQh)
+var smlZa = f("SortOrder", &iUAS0, &mUAS0, &t18, ke, &emlZa)
+var sd8pO = f("NextToken", &iEW8R, nil, &t19, ks, &ed8pO)
+var s0iMP = f("MaxResults", &iXYwW, nil, &t20, ki, &e0iMP)
+var s294n = s(&i294n, &m294n, nil, kT, &e294n)
+var skr1X = f("HumanLoopSummaries", &i8LXV, &m8LXV, nil, kL, &ekr1X)
+var syKDp = f("NextToken", &iEW8R, nil, nil, ks, &eyKDp)
+var sG9cf = s(&iG9cf, &mG9cf, nil, kT, &eG9cf)
+var sFQUe = f("HumanLoopName", &iU2sV, nil, nil, ks, &eFQUe)
+var sPw6N = f("FlowDefinitionArn", &ihefK, nil, nil, ks, &ePw6N)
+var sgMeQ = f("HumanLoopInput", &iG02o, &mG02o, nil, kT, &egMeQ)
+var s1ozA = f("DataAttributes", &iRmHn, &mRmHn, nil, kT, &e1ozA)
+var sr75j = s(&ir75j, &mr75j, nil, kT, &er75j)
+var sViRq = f("HumanLoopArn", &ijPKT, nil, nil, ks, &eViRq)
+var syouP = s(&iyouP, &myouP, nil, kT, &eyouP)
+var sOpJ9 = f("HumanLoopName", &iU2sV, nil, nil, ks, &eOpJ9)
+var s0qQx = s(&i0qQx, nil, nil, kT, &e0qQx)
 
-var DeleteHumanLoop = &sDeleteHumanLoop
+var DeleteHumanLoop = &sgEp5
 
-var DescribeHumanLoop = &sDescribeHumanLoop
+var DescribeHumanLoop = &s69Zh
 
-var ListHumanLoops = &sListHumanLoops
+var ListHumanLoops = &sKYHI
 
-var StartHumanLoop = &sStartHumanLoop
+var StartHumanLoop = &sKEjY
 
-var StopHumanLoop = &sStopHumanLoop
+var StopHumanLoop = &sv1Wk
 
-var _AmazonSageMakerA2IRuntime = &s_AmazonSageMakerA2IRuntime
+var _AmazonSageMakerA2IRuntime = &s27Ad
 
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
 
-var ContentClassifier = &sContentClassifier
-var ContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION = &sContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION
-var ContentClassifier_FREE_OF_ADULT_CONTENT = &sContentClassifier_FREE_OF_ADULT_CONTENT
+var ContentClassifier = &sD8nd
+var ContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION = &suZd3
+var ContentClassifier_FREE_OF_ADULT_CONTENT = &sEzAz
 
-var _ContentClassifiers = &s_ContentClassifiers
-var _ContentClassifiers_member = &s_ContentClassifiers_member
+var _ContentClassifiers = &s07DG
+var _ContentClassifiers_member = &spyfD
 
-var _FailureReason = &s_FailureReason
+var _FailureReason = &s9PO8
 
-var _FlowDefinitionArn = &s_FlowDefinitionArn
+var _FlowDefinitionArn = &shefK
 
-var _HumanLoopArn = &s_HumanLoopArn
+var _HumanLoopArn = &sjPKT
 
-var HumanLoopDataAttributes = &sHumanLoopDataAttributes
-var HumanLoopDataAttributes_ContentClassifiers = &sHumanLoopDataAttributes_ContentClassifiers
+var HumanLoopDataAttributes = &sRmHn
+var HumanLoopDataAttributes_ContentClassifiers = &sPmk2
 
-var HumanLoopInput = &sHumanLoopInput
-var HumanLoopInput_InputContent = &sHumanLoopInput_InputContent
+var HumanLoopInput = &sG02o
+var HumanLoopInput_InputContent = &sk8d4
 
-var _HumanLoopName = &s_HumanLoopName
+var _HumanLoopName = &sU2sV
 
-var HumanLoopOutput = &sHumanLoopOutput
-var HumanLoopOutput_OutputS3Uri = &sHumanLoopOutput_OutputS3Uri
+var HumanLoopOutput = &sDOVJ
+var HumanLoopOutput_OutputS3Uri = &shRPc
 
-var HumanLoopStatus = &sHumanLoopStatus
-var HumanLoopStatus_IN_PROGRESS = &sHumanLoopStatus_IN_PROGRESS
-var HumanLoopStatus_FAILED = &sHumanLoopStatus_FAILED
-var HumanLoopStatus_COMPLETED = &sHumanLoopStatus_COMPLETED
-var HumanLoopStatus_STOPPED = &sHumanLoopStatus_STOPPED
-var HumanLoopStatus_STOPPING = &sHumanLoopStatus_STOPPING
+var HumanLoopStatus = &stAYj
+var HumanLoopStatus_IN_PROGRESS = &sHX2i
+var HumanLoopStatus_FAILED = &s472f
+var HumanLoopStatus_COMPLETED = &snlFp
+var HumanLoopStatus_STOPPED = &s765Y
+var HumanLoopStatus_STOPPING = &sxZnf
 
-var _HumanLoopSummaries = &s_HumanLoopSummaries
-var _HumanLoopSummaries_member = &s_HumanLoopSummaries_member
+var _HumanLoopSummaries = &s8LXV
+var _HumanLoopSummaries_member = &sJvgY
 
-var HumanLoopSummary = &sHumanLoopSummary
-var HumanLoopSummary_HumanLoopName = &sHumanLoopSummary_HumanLoopName
-var HumanLoopSummary_HumanLoopStatus = &sHumanLoopSummary_HumanLoopStatus
-var HumanLoopSummary_CreationTime = &sHumanLoopSummary_CreationTime
-var HumanLoopSummary_FailureReason = &sHumanLoopSummary_FailureReason
-var HumanLoopSummary_FlowDefinitionArn = &sHumanLoopSummary_FlowDefinitionArn
+var HumanLoopSummary = &s2dQq
+var HumanLoopSummary_HumanLoopName = &s6mgi
+var HumanLoopSummary_HumanLoopStatus = &sYByc
+var HumanLoopSummary_CreationTime = &sdjlT
+var HumanLoopSummary_FailureReason = &s0z1u
+var HumanLoopSummary_FlowDefinitionArn = &sfTDs
 
-var _InputContent = &s_InputContent
+var _InputContent = &sqWIv
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
 
-var _MaxResults = &s_MaxResults
+var _MaxResults = &sXYwW
 
-var _NextToken = &s_NextToken
+var _NextToken = &sEW8R
 
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
 
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
 
-var SortOrder = &sSortOrder
-var SortOrder_ASCENDING = &sSortOrder_ASCENDING
-var SortOrder_DESCENDING = &sSortOrder_DESCENDING
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
 
-var _String = &s_String
+var _String = &sLdlk
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
 
-var _Timestamp = &s_Timestamp
+var _Timestamp = &snIVj
 
-var ValidationException = &sValidationException
-var ValidationException_Message = &sValidationException_Message
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
 
-var DeleteHumanLoopRequest = &sDeleteHumanLoopRequest
-var DeleteHumanLoopRequest_HumanLoopName = &sDeleteHumanLoopRequest_HumanLoopName
+var DeleteHumanLoopRequest = &scLG7
+var DeleteHumanLoopRequest_HumanLoopName = &sUGe6
 
-var DeleteHumanLoopResponse = &sDeleteHumanLoopResponse
+var DeleteHumanLoopResponse = &stfB8
 
-var DescribeHumanLoopRequest = &sDescribeHumanLoopRequest
-var DescribeHumanLoopRequest_HumanLoopName = &sDescribeHumanLoopRequest_HumanLoopName
+var DescribeHumanLoopRequest = &snoMj
+var DescribeHumanLoopRequest_HumanLoopName = &saaRv
 
-var DescribeHumanLoopResponse = &sDescribeHumanLoopResponse
-var DescribeHumanLoopResponse_CreationTime = &sDescribeHumanLoopResponse_CreationTime
-var DescribeHumanLoopResponse_FailureReason = &sDescribeHumanLoopResponse_FailureReason
-var DescribeHumanLoopResponse_FailureCode = &sDescribeHumanLoopResponse_FailureCode
-var DescribeHumanLoopResponse_HumanLoopStatus = &sDescribeHumanLoopResponse_HumanLoopStatus
-var DescribeHumanLoopResponse_HumanLoopName = &sDescribeHumanLoopResponse_HumanLoopName
-var DescribeHumanLoopResponse_HumanLoopArn = &sDescribeHumanLoopResponse_HumanLoopArn
-var DescribeHumanLoopResponse_FlowDefinitionArn = &sDescribeHumanLoopResponse_FlowDefinitionArn
-var DescribeHumanLoopResponse_HumanLoopOutput = &sDescribeHumanLoopResponse_HumanLoopOutput
+var DescribeHumanLoopResponse = &sy4PN
+var DescribeHumanLoopResponse_CreationTime = &sfTZx
+var DescribeHumanLoopResponse_FailureReason = &sFWZN
+var DescribeHumanLoopResponse_FailureCode = &sf0Pe
+var DescribeHumanLoopResponse_HumanLoopStatus = &sQ0ee
+var DescribeHumanLoopResponse_HumanLoopName = &sp1yU
+var DescribeHumanLoopResponse_HumanLoopArn = &sbGK4
+var DescribeHumanLoopResponse_FlowDefinitionArn = &s2kRR
+var DescribeHumanLoopResponse_HumanLoopOutput = &sAik1
 
-var ListHumanLoopsRequest = &sListHumanLoopsRequest
-var ListHumanLoopsRequest_CreationTimeAfter = &sListHumanLoopsRequest_CreationTimeAfter
-var ListHumanLoopsRequest_CreationTimeBefore = &sListHumanLoopsRequest_CreationTimeBefore
-var ListHumanLoopsRequest_FlowDefinitionArn = &sListHumanLoopsRequest_FlowDefinitionArn
-var ListHumanLoopsRequest_SortOrder = &sListHumanLoopsRequest_SortOrder
-var ListHumanLoopsRequest_NextToken = &sListHumanLoopsRequest_NextToken
-var ListHumanLoopsRequest_MaxResults = &sListHumanLoopsRequest_MaxResults
+var ListHumanLoopsRequest = &spKFw
+var ListHumanLoopsRequest_CreationTimeAfter = &syjr2
+var ListHumanLoopsRequest_CreationTimeBefore = &sJUdZ
+var ListHumanLoopsRequest_FlowDefinitionArn = &sQaQh
+var ListHumanLoopsRequest_SortOrder = &smlZa
+var ListHumanLoopsRequest_NextToken = &sd8pO
+var ListHumanLoopsRequest_MaxResults = &s0iMP
 
-var ListHumanLoopsResponse = &sListHumanLoopsResponse
-var ListHumanLoopsResponse_HumanLoopSummaries = &sListHumanLoopsResponse_HumanLoopSummaries
-var ListHumanLoopsResponse_NextToken = &sListHumanLoopsResponse_NextToken
+var ListHumanLoopsResponse = &s294n
+var ListHumanLoopsResponse_HumanLoopSummaries = &skr1X
+var ListHumanLoopsResponse_NextToken = &syKDp
 
-var StartHumanLoopRequest = &sStartHumanLoopRequest
-var StartHumanLoopRequest_HumanLoopName = &sStartHumanLoopRequest_HumanLoopName
-var StartHumanLoopRequest_FlowDefinitionArn = &sStartHumanLoopRequest_FlowDefinitionArn
-var StartHumanLoopRequest_HumanLoopInput = &sStartHumanLoopRequest_HumanLoopInput
-var StartHumanLoopRequest_DataAttributes = &sStartHumanLoopRequest_DataAttributes
+var StartHumanLoopRequest = &sG9cf
+var StartHumanLoopRequest_HumanLoopName = &sFQUe
+var StartHumanLoopRequest_FlowDefinitionArn = &sPw6N
+var StartHumanLoopRequest_HumanLoopInput = &sgMeQ
+var StartHumanLoopRequest_DataAttributes = &s1ozA
 
-var StartHumanLoopResponse = &sStartHumanLoopResponse
-var StartHumanLoopResponse_HumanLoopArn = &sStartHumanLoopResponse_HumanLoopArn
+var StartHumanLoopResponse = &sr75j
+var StartHumanLoopResponse_HumanLoopArn = &sViRq
 
-var StopHumanLoopRequest = &sStopHumanLoopRequest
-var StopHumanLoopRequest_HumanLoopName = &sStopHumanLoopRequest_HumanLoopName
+var StopHumanLoopRequest = &syouP
+var StopHumanLoopRequest_HumanLoopName = &sOpJ9
 
-var StopHumanLoopResponse = &sStopHumanLoopResponse
+var StopHumanLoopResponse = &s0qQx
 
-var AmazonSageMakerA2IRuntime = &smithy.ServiceSchema{Schema: &s_AmazonSageMakerA2IRuntime, Version: "2019-11-07"}
+var AmazonSageMakerA2IRuntime = &smithy.ServiceSchema{Schema: &s27Ad, Version: "2019-11-07"}

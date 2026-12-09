@@ -7,234 +7,231 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetRoleCredentials                            smithy.SchemaExtensions
-	eListRoles                                     smithy.SchemaExtensions
-	e_AWSAccountAccessRuntime                      smithy.SchemaExtensions
-	eAccessDeniedException                         smithy.SchemaExtensions
-	eAccessDeniedException_message                 smithy.SchemaExtensions
-	eAccessDetails                                 smithy.SchemaExtensions
-	eAccessDetails_accountId                       smithy.SchemaExtensions
-	eAccessDetails_accountName                     smithy.SchemaExtensions
-	eAccessDetails_roleArn                         smithy.SchemaExtensions
-	e_AccessDetailsList                            smithy.SchemaExtensions
-	e_AccessDetailsList_member                     smithy.SchemaExtensions
-	eAccessType                                    smithy.SchemaExtensions
-	eAccessType_PROGRAMMATIC_ACCESS                smithy.SchemaExtensions
-	e_Account                                      smithy.SchemaExtensions
-	eCredentialsDetails                            smithy.SchemaExtensions
-	eCredentialsDetails_programmaticAccess         smithy.SchemaExtensions
-	eInternalServerException                       smithy.SchemaExtensions
-	eInternalServerException_message               smithy.SchemaExtensions
-	eProgrammaticAccessDetails                     smithy.SchemaExtensions
-	eProgrammaticAccessDetails_accessKeyId         smithy.SchemaExtensions
-	eProgrammaticAccessDetails_secretAccessKey     smithy.SchemaExtensions
-	eProgrammaticAccessDetails_sessionToken        smithy.SchemaExtensions
-	eProgrammaticAccessDetails_expiresAt           smithy.SchemaExtensions
-	e_SessionName                                  smithy.SchemaExtensions
-	e_TenantId                                     smithy.SchemaExtensions
-	eThrottlingException                           smithy.SchemaExtensions
-	eThrottlingException_message                   smithy.SchemaExtensions
-	e_Token                                        smithy.SchemaExtensions
-	eUnauthorizedException                         smithy.SchemaExtensions
-	eUnauthorizedException_message                 smithy.SchemaExtensions
-	eValidationException                           smithy.SchemaExtensions
-	eValidationException_message                   smithy.SchemaExtensions
-	eGetRoleCredentialsRequest                     smithy.SchemaExtensions
-	eGetRoleCredentialsRequest_tenantId            smithy.SchemaExtensions
-	eGetRoleCredentialsRequest_roleArn             smithy.SchemaExtensions
-	eGetRoleCredentialsRequest_accessType          smithy.SchemaExtensions
-	eGetRoleCredentialsRequest_sessionName         smithy.SchemaExtensions
-	eGetRoleCredentialsRequest_sessionDuration     smithy.SchemaExtensions
-	eGetRoleCredentialsResponse                    smithy.SchemaExtensions
-	eGetRoleCredentialsResponse_credentialsDetails smithy.SchemaExtensions
-	eListRolesRequest                              smithy.SchemaExtensions
-	eListRolesRequest_tenantId                     smithy.SchemaExtensions
-	eListRolesRequest_maxResults                   smithy.SchemaExtensions
-	eListRolesRequest_nextToken                    smithy.SchemaExtensions
-	eListRolesResponse                             smithy.SchemaExtensions
-	eListRolesResponse_roles                       smithy.SchemaExtensions
-	eListRolesResponse_nextToken                   smithy.SchemaExtensions
+const ns = "com.amazonaws.accountaccessruntime"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iGetRoleCredentials         = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "GetRoleCredentials"}
-	iListRoles                  = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "ListRoles"}
-	i_AWSAccountAccessRuntime   = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "AWSAccountAccessRuntime"}
-	iAccessDeniedException      = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "AccessDeniedException"}
-	iAccessDetails              = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "AccessDetails"}
-	i_AccessDetailsList         = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "AccessDetailsList"}
-	iAccessType                 = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "AccessType"}
-	i_Account                   = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "Account"}
-	iCredentialsDetails         = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "CredentialsDetails"}
-	iInternalServerException    = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "InternalServerException"}
-	iProgrammaticAccessDetails  = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "ProgrammaticAccessDetails"}
-	i_SessionName               = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "SessionName"}
-	i_TenantId                  = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "TenantId"}
-	iThrottlingException        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "ThrottlingException"}
-	i_Token                     = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "Token"}
-	iUnauthorizedException      = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "UnauthorizedException"}
-	iValidationException        = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "ValidationException"}
-	iGetRoleCredentialsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "GetRoleCredentialsRequest"}
-	iGetRoleCredentialsResponse = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "GetRoleCredentialsResponse"}
-	iListRolesRequest           = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "ListRolesRequest"}
-	iListRolesResponse          = smithy.ShapeName{Namespace: "com.amazonaws.accountaccessruntime", Name: "ListRolesResponse"}
-	pString                     = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eoJwm,
+	e2u9L,
+	eTtSD,
+	erhKV, eeVOu,
+	eT5SX, ezJkE, ePKsi, eD0db,
+	eImg3, ejZMB,
+	e4mSL, eND4q,
+	eJJFG,
+	eeeA6, eqwc7,
+	ew1MU, eFXmQ,
+	eRtVJ, eA7MQ, eGDG0, eagU5, eTcfk,
+	eu7Wk,
+	eJ6lH,
+	eOkKV, eJb8b,
+	eu3R1,
+	eZNCy, e0Bcp,
+	eOfYK, eCVAt,
+	e7f4P, e6GvV, e3jWs, ecFEM, eAHsq, euO4m,
+	eQonW, ejTWr,
+	erBfm, exFP1, eGuQF, eIwJM,
+	elIL2, ejvqP, esMcs smithy.SchemaExtensions
+
+var ioJwm = n("GetRoleCredentials")
+var i2u9L = n("ListRoles")
+var iTtSD = n("AWSAccountAccessRuntime")
+var irhKV = n("AccessDeniedException")
+var iT5SX = n("AccessDetails")
+var iImg3 = n("AccessDetailsList")
+var i4mSL = n("AccessType")
+var iJJFG = n("Account")
+var ieeA6 = n("CredentialsDetails")
+var iw1MU = n("InternalServerException")
+var iRtVJ = n("ProgrammaticAccessDetails")
+var iu7Wk = n("SessionName")
+var iJ6lH = n("TenantId")
+var iOkKV = n("ThrottlingException")
+var iu3R1 = n("Token")
+var iZNCy = n("UnauthorizedException")
+var iOfYK = n("ValidationException")
+var i7f4P = n("GetRoleCredentialsRequest")
+var iQonW = n("GetRoleCredentialsResponse")
+var irBfm = n("ListRolesRequest")
+var ilIL2 = n("ListRolesResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/access/credentials",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/access",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t5 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tenantId"}}, DirectMask: 0x10}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "roleArn"}}, DirectMask: 0x10}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accessType"}}, DirectMask: 0x10}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sessionName"}}, DirectMask: 0x10}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sessionDuration"}}, DirectMask: 0x10}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t6 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tenantId"}}, DirectMask: 0x10}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "roleArn"}}, DirectMask: 0x10}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accessType"}}, DirectMask: 0x10}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sessionName"}}, DirectMask: 0x10}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sessionDuration"}}, DirectMask: 0x10}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAccessDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDetails_accountId, &sAccessDetails_accountName, &sAccessDetails_roleArn}}
-var m_AccessDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessDetailsList_member}}
-var mAccessType = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessType_PROGRAMMATIC_ACCESS}}
-var mCredentialsDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCredentialsDetails_programmaticAccess}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mProgrammaticAccessDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sProgrammaticAccessDetails_accessKeyId, &sProgrammaticAccessDetails_secretAccessKey, &sProgrammaticAccessDetails_sessionToken, &sProgrammaticAccessDetails_expiresAt}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mUnauthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mGetRoleCredentialsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRoleCredentialsRequest_tenantId, &sGetRoleCredentialsRequest_roleArn, &sGetRoleCredentialsRequest_accessType, &sGetRoleCredentialsRequest_sessionName, &sGetRoleCredentialsRequest_sessionDuration}}
-var mGetRoleCredentialsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRoleCredentialsResponse_credentialsDetails}}
-var mListRolesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRolesRequest_tenantId, &sListRolesRequest_maxResults, &sListRolesRequest_nextToken}}
-var mListRolesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRolesResponse_roles, &sListRolesResponse_nextToken}}
+var mrhKV = l(&seVOu)
+var mT5SX = l(&szJkE, &sPKsi, &sD0db)
+var mImg3 = l(&sjZMB)
+var m4mSL = l(&sND4q)
+var meeA6 = l(&sqwc7)
+var mw1MU = l(&sFXmQ)
+var mRtVJ = l(&sA7MQ, &sGDG0, &sagU5, &sTcfk)
+var mOkKV = l(&sJb8b)
+var mZNCy = l(&s0Bcp)
+var mOfYK = l(&sCVAt)
+var m7f4P = l(&s6GvV, &s3jWs, &scFEM, &sAHsq, &suO4m)
+var mQonW = l(&sjTWr)
+var mrBfm = l(&sxFP1, &sGuQF, &sIwJM)
+var mlIL2 = l(&sjvqP, &ssMcs)
 
-var sGetRoleCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoleCredentials, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetRoleCredentials})
-var sListRoles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoles, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eListRoles})
-var s_AWSAccountAccessRuntime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSAccountAccessRuntime, Type: smithy.ShapeTypeService, Ext: &e_AWSAccountAccessRuntime})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccessDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDetails, Members: &mAccessDetails, Type: smithy.ShapeTypeStructure, Ext: &eAccessDetails})
-var sAccessDetails_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_Account, Type: smithy.ShapeTypeString, Ext: &eAccessDetails_accountId})
-var sAccessDetails_accountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDetails_accountName})
-var sAccessDetails_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDetails_roleArn})
-var s_AccessDetailsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessDetailsList, Members: &m_AccessDetailsList, Type: smithy.ShapeTypeList, Ext: &e_AccessDetailsList})
-var s_AccessDetailsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccessDetails, Members: &mAccessDetails, Type: smithy.ShapeTypeStructure, Ext: &e_AccessDetailsList_member})
-var sAccessType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessType, Members: &mAccessType, Type: smithy.ShapeTypeEnum, Ext: &eAccessType})
-var sAccessType_PROGRAMMATIC_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROGRAMMATIC_ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessType_PROGRAMMATIC_ACCESS})
-var s_Account = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Account, Type: smithy.ShapeTypeString, Ext: &e_Account})
-var sCredentialsDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCredentialsDetails, Members: &mCredentialsDetails, Traits: &t3, Type: smithy.ShapeTypeUnion, Ext: &eCredentialsDetails})
-var sCredentialsDetails_programmaticAccess = smithy.NewStaticSchema(smithy.StaticSchema{Member: "programmaticAccess", ID: &iProgrammaticAccessDetails, Members: &mProgrammaticAccessDetails, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eCredentialsDetails_programmaticAccess})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sProgrammaticAccessDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProgrammaticAccessDetails, Members: &mProgrammaticAccessDetails, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eProgrammaticAccessDetails})
-var sProgrammaticAccessDetails_accessKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessKeyId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProgrammaticAccessDetails_accessKeyId})
-var sProgrammaticAccessDetails_secretAccessKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretAccessKey", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProgrammaticAccessDetails_secretAccessKey})
-var sProgrammaticAccessDetails_sessionToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eProgrammaticAccessDetails_sessionToken})
-var sProgrammaticAccessDetails_expiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProgrammaticAccessDetails_expiresAt})
-var s_SessionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionName, Type: smithy.ShapeTypeString, Ext: &e_SessionName})
-var s_TenantId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TenantId, Type: smithy.ShapeTypeString, Ext: &e_TenantId})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var sUnauthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedException, Members: &mUnauthorizedException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedException})
-var sUnauthorizedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sGetRoleCredentialsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoleCredentialsRequest, Members: &mGetRoleCredentialsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRoleCredentialsRequest})
-var sGetRoleCredentialsRequest_tenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantId", ID: &i_TenantId, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eGetRoleCredentialsRequest_tenantId})
-var sGetRoleCredentialsRequest_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &pString, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &eGetRoleCredentialsRequest_roleArn})
-var sGetRoleCredentialsRequest_accessType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accessType", ID: &iAccessType, Members: &mAccessType, Traits: &t11, Type: smithy.ShapeTypeEnum, Ext: &eGetRoleCredentialsRequest_accessType})
-var sGetRoleCredentialsRequest_sessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionName", ID: &i_SessionName, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eGetRoleCredentialsRequest_sessionName})
-var sGetRoleCredentialsRequest_sessionDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionDuration", ID: &pInteger, Traits: &t13, Type: smithy.ShapeTypeInteger, Ext: &eGetRoleCredentialsRequest_sessionDuration})
-var sGetRoleCredentialsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoleCredentialsResponse, Members: &mGetRoleCredentialsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRoleCredentialsResponse})
-var sGetRoleCredentialsResponse_credentialsDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "credentialsDetails", ID: &iCredentialsDetails, Members: &mCredentialsDetails, Traits: &t4, Type: smithy.ShapeTypeUnion, Ext: &eGetRoleCredentialsResponse_credentialsDetails})
-var sListRolesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRolesRequest, Members: &mListRolesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRolesRequest})
-var sListRolesRequest_tenantId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tenantId", ID: &i_TenantId, Traits: &t9, Type: smithy.ShapeTypeString, Ext: &eListRolesRequest_tenantId})
-var sListRolesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t14, Type: smithy.ShapeTypeInteger, Ext: &eListRolesRequest_maxResults})
-var sListRolesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_Token, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eListRolesRequest_nextToken})
-var sListRolesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRolesResponse, Members: &mListRolesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRolesResponse})
-var sListRolesResponse_roles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roles", ID: &i_AccessDetailsList, Members: &m_AccessDetailsList, Type: smithy.ShapeTypeList, Ext: &eListRolesResponse_roles})
-var sListRolesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRolesResponse_nextToken})
+var soJwm = s(&ioJwm, nil, &t1, kO, &eoJwm)
+var s2u9L = s(&i2u9L, nil, &t2, kO, &e2u9L)
+var sTtSD = s(&iTtSD, nil, nil, kV, &eTtSD)
+var srhKV = s(&irhKV, &mrhKV, &t3, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sT5SX = s(&iT5SX, &mT5SX, nil, kT, &eT5SX)
+var szJkE = f("accountId", &iJJFG, nil, nil, ks, &ezJkE)
+var sPKsi = f("accountName", &pString, nil, nil, ks, &ePKsi)
+var sD0db = f("roleArn", &pString, nil, nil, ks, &eD0db)
+var sImg3 = s(&iImg3, &mImg3, nil, kL, &eImg3)
+var sjZMB = f("member", &iT5SX, &mT5SX, nil, kT, &ejZMB)
+var s4mSL = s(&i4mSL, &m4mSL, nil, ke, &e4mSL)
+var sND4q = f("PROGRAMMATIC_ACCESS", &pUnit, nil, nil, kT, &eND4q)
+var sJJFG = s(&iJJFG, nil, nil, ks, &eJJFG)
+var seeA6 = s(&ieeA6, &meeA6, &t4, kU, &eeeA6)
+var sqwc7 = f("programmaticAccess", &iRtVJ, &mRtVJ, &t5, kT, &eqwc7)
+var sw1MU = s(&iw1MU, &mw1MU, &t6, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sRtVJ = s(&iRtVJ, &mRtVJ, &t4, kT, &eRtVJ)
+var sA7MQ = f("accessKeyId", &pString, nil, nil, ks, &eA7MQ)
+var sGDG0 = f("secretAccessKey", &pString, nil, nil, ks, &eGDG0)
+var sagU5 = f("sessionToken", &pString, nil, nil, ks, &eagU5)
+var sTcfk = f("expiresAt", &pTimestamp, nil, nil, kt, &eTcfk)
+var su7Wk = s(&iu7Wk, nil, nil, ks, &eu7Wk)
+var sJ6lH = s(&iJ6lH, nil, nil, ks, &eJ6lH)
+var sOkKV = s(&iOkKV, &mOkKV, &t7, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var sZNCy = s(&iZNCy, &mZNCy, &t8, kT, &eZNCy)
+var s0Bcp = f("message", &pString, nil, nil, ks, &e0Bcp)
+var sOfYK = s(&iOfYK, &mOfYK, &t9, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var s7f4P = s(&i7f4P, &m7f4P, nil, kT, &e7f4P)
+var s6GvV = f("tenantId", &iJ6lH, nil, &t10, ks, &e6GvV)
+var s3jWs = f("roleArn", &pString, nil, &t11, ks, &e3jWs)
+var scFEM = f("accessType", &i4mSL, &m4mSL, &t12, ke, &ecFEM)
+var sAHsq = f("sessionName", &iu7Wk, nil, &t13, ks, &eAHsq)
+var suO4m = f("sessionDuration", &pInteger, nil, &t14, ki, &euO4m)
+var sQonW = s(&iQonW, &mQonW, nil, kT, &eQonW)
+var sjTWr = f("credentialsDetails", &ieeA6, &meeA6, &t5, kU, &ejTWr)
+var srBfm = s(&irBfm, &mrBfm, nil, kT, &erBfm)
+var sxFP1 = f("tenantId", &iJ6lH, nil, &t10, ks, &exFP1)
+var sGuQF = f("maxResults", &pInteger, nil, &t15, ki, &eGuQF)
+var sIwJM = f("nextToken", &iu3R1, nil, &t16, ks, &eIwJM)
+var slIL2 = s(&ilIL2, &mlIL2, nil, kT, &elIL2)
+var sjvqP = f("roles", &iImg3, &mImg3, nil, kL, &ejvqP)
+var ssMcs = f("nextToken", &pString, nil, nil, ks, &esMcs)
 
-var GetRoleCredentials = &sGetRoleCredentials
+var GetRoleCredentials = &soJwm
 
-var ListRoles = &sListRoles
+var ListRoles = &s2u9L
 
-var _AWSAccountAccessRuntime = &s_AWSAccountAccessRuntime
+var _AWSAccountAccessRuntime = &sTtSD
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var AccessDetails = &sAccessDetails
-var AccessDetails_accountId = &sAccessDetails_accountId
-var AccessDetails_accountName = &sAccessDetails_accountName
-var AccessDetails_roleArn = &sAccessDetails_roleArn
+var AccessDetails = &sT5SX
+var AccessDetails_accountId = &szJkE
+var AccessDetails_accountName = &sPKsi
+var AccessDetails_roleArn = &sD0db
 
-var _AccessDetailsList = &s_AccessDetailsList
-var _AccessDetailsList_member = &s_AccessDetailsList_member
+var _AccessDetailsList = &sImg3
+var _AccessDetailsList_member = &sjZMB
 
-var AccessType = &sAccessType
-var AccessType_PROGRAMMATIC_ACCESS = &sAccessType_PROGRAMMATIC_ACCESS
+var AccessType = &s4mSL
+var AccessType_PROGRAMMATIC_ACCESS = &sND4q
 
-var _Account = &s_Account
+var _Account = &sJJFG
 
-var CredentialsDetails = &sCredentialsDetails
-var CredentialsDetails_programmaticAccess = &sCredentialsDetails_programmaticAccess
+var CredentialsDetails = &seeA6
+var CredentialsDetails_programmaticAccess = &sqwc7
 
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
 
-var ProgrammaticAccessDetails = &sProgrammaticAccessDetails
-var ProgrammaticAccessDetails_accessKeyId = &sProgrammaticAccessDetails_accessKeyId
-var ProgrammaticAccessDetails_secretAccessKey = &sProgrammaticAccessDetails_secretAccessKey
-var ProgrammaticAccessDetails_sessionToken = &sProgrammaticAccessDetails_sessionToken
-var ProgrammaticAccessDetails_expiresAt = &sProgrammaticAccessDetails_expiresAt
+var ProgrammaticAccessDetails = &sRtVJ
+var ProgrammaticAccessDetails_accessKeyId = &sA7MQ
+var ProgrammaticAccessDetails_secretAccessKey = &sGDG0
+var ProgrammaticAccessDetails_sessionToken = &sagU5
+var ProgrammaticAccessDetails_expiresAt = &sTcfk
 
-var _SessionName = &s_SessionName
+var _SessionName = &su7Wk
 
-var _TenantId = &s_TenantId
+var _TenantId = &sJ6lH
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
 
-var _Token = &s_Token
+var _Token = &su3R1
 
-var UnauthorizedException = &sUnauthorizedException
-var UnauthorizedException_message = &sUnauthorizedException_message
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_message = &s0Bcp
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
 
-var GetRoleCredentialsRequest = &sGetRoleCredentialsRequest
-var GetRoleCredentialsRequest_tenantId = &sGetRoleCredentialsRequest_tenantId
-var GetRoleCredentialsRequest_roleArn = &sGetRoleCredentialsRequest_roleArn
-var GetRoleCredentialsRequest_accessType = &sGetRoleCredentialsRequest_accessType
-var GetRoleCredentialsRequest_sessionName = &sGetRoleCredentialsRequest_sessionName
-var GetRoleCredentialsRequest_sessionDuration = &sGetRoleCredentialsRequest_sessionDuration
+var GetRoleCredentialsRequest = &s7f4P
+var GetRoleCredentialsRequest_tenantId = &s6GvV
+var GetRoleCredentialsRequest_roleArn = &s3jWs
+var GetRoleCredentialsRequest_accessType = &scFEM
+var GetRoleCredentialsRequest_sessionName = &sAHsq
+var GetRoleCredentialsRequest_sessionDuration = &suO4m
 
-var GetRoleCredentialsResponse = &sGetRoleCredentialsResponse
-var GetRoleCredentialsResponse_credentialsDetails = &sGetRoleCredentialsResponse_credentialsDetails
+var GetRoleCredentialsResponse = &sQonW
+var GetRoleCredentialsResponse_credentialsDetails = &sjTWr
 
-var ListRolesRequest = &sListRolesRequest
-var ListRolesRequest_tenantId = &sListRolesRequest_tenantId
-var ListRolesRequest_maxResults = &sListRolesRequest_maxResults
-var ListRolesRequest_nextToken = &sListRolesRequest_nextToken
+var ListRolesRequest = &srBfm
+var ListRolesRequest_tenantId = &sxFP1
+var ListRolesRequest_maxResults = &sGuQF
+var ListRolesRequest_nextToken = &sIwJM
 
-var ListRolesResponse = &sListRolesResponse
-var ListRolesResponse_roles = &sListRolesResponse_roles
-var ListRolesResponse_nextToken = &sListRolesResponse_nextToken
+var ListRolesResponse = &slIL2
+var ListRolesResponse_roles = &sjvqP
+var ListRolesResponse_nextToken = &ssMcs
 
-var AWSAccountAccessRuntime = &smithy.ServiceSchema{Schema: &s_AWSAccountAccessRuntime, Version: "2018-05-10"}
+var AWSAccountAccessRuntime = &smithy.ServiceSchema{Schema: &sTtSD, Version: "2018-05-10"}

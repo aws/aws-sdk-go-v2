@@ -7,2470 +7,2063 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eDecryptData                                                               smithy.SchemaExtensions
-	eEncryptData                                                               smithy.SchemaExtensions
-	eGenerateAs2805KekValidation                                               smithy.SchemaExtensions
-	eGenerateAuthRequestCryptogram                                             smithy.SchemaExtensions
-	eGenerateCardValidationData                                                smithy.SchemaExtensions
-	eGenerateMac                                                               smithy.SchemaExtensions
-	eGenerateMacEmvPinChange                                                   smithy.SchemaExtensions
-	eGeneratePinData                                                           smithy.SchemaExtensions
-	eReEncryptData                                                             smithy.SchemaExtensions
-	eTranslateKeyMaterial                                                      smithy.SchemaExtensions
-	eTranslatePinData                                                          smithy.SchemaExtensions
-	eVerifyAuthRequestCryptogram                                               smithy.SchemaExtensions
-	eVerifyCardValidationData                                                  smithy.SchemaExtensions
-	eVerifyMac                                                                 smithy.SchemaExtensions
-	eVerifyPinData                                                             smithy.SchemaExtensions
-	e_PaymentCryptographyDataPlane                                             smithy.SchemaExtensions
-	eAccessDeniedException                                                     smithy.SchemaExtensions
-	eAccessDeniedException_Message                                             smithy.SchemaExtensions
-	eAmexAttributes                                                            smithy.SchemaExtensions
-	eAmexAttributes_MajorKeyDerivationMode                                     smithy.SchemaExtensions
-	eAmexAttributes_PrimaryAccountNumber                                       smithy.SchemaExtensions
-	eAmexAttributes_PanSequenceNumber                                          smithy.SchemaExtensions
-	eAmexAttributes_ApplicationTransactionCounter                              smithy.SchemaExtensions
-	eAmexAttributes_AuthorizationRequestKeyIdentifier                          smithy.SchemaExtensions
-	eAmexAttributes_CurrentPinAttributes                                       smithy.SchemaExtensions
-	eAmexCardSecurityCodeVersion1                                              smithy.SchemaExtensions
-	eAmexCardSecurityCodeVersion1_CardExpiryDate                               smithy.SchemaExtensions
-	eAmexCardSecurityCodeVersion2                                              smithy.SchemaExtensions
-	eAmexCardSecurityCodeVersion2_CardExpiryDate                               smithy.SchemaExtensions
-	eAmexCardSecurityCodeVersion2_ServiceCode                                  smithy.SchemaExtensions
-	e_ApplicationCryptogramType                                                smithy.SchemaExtensions
-	eAs2805KekValidationType                                                   smithy.SchemaExtensions
-	eAs2805KekValidationType_KekValidationRequest                              smithy.SchemaExtensions
-	eAs2805KekValidationType_KekValidationResponse                             smithy.SchemaExtensions
-	eAs2805PekDerivationAttributes                                             smithy.SchemaExtensions
-	eAs2805PekDerivationAttributes_SystemTraceAuditNumber                      smithy.SchemaExtensions
-	eAs2805PekDerivationAttributes_TransactionAmount                           smithy.SchemaExtensions
-	e_As2805RandomKeyMaterial                                                  smithy.SchemaExtensions
-	eAsymmetricEncryptionAttributes                                            smithy.SchemaExtensions
-	eAsymmetricEncryptionAttributes_PaddingType                                smithy.SchemaExtensions
-	e_AuthRequestCryptogramType                                                smithy.SchemaExtensions
-	e_AuthResponseValueType                                                    smithy.SchemaExtensions
-	e_CardExpiryDateType                                                       smithy.SchemaExtensions
-	eCardGenerationAttributes                                                  smithy.SchemaExtensions
-	eCardGenerationAttributes_AmexCardSecurityCodeVersion1                     smithy.SchemaExtensions
-	eCardGenerationAttributes_AmexCardSecurityCodeVersion2                     smithy.SchemaExtensions
-	eCardGenerationAttributes_CardVerificationValue1                           smithy.SchemaExtensions
-	eCardGenerationAttributes_CardVerificationValue2                           smithy.SchemaExtensions
-	eCardGenerationAttributes_CardHolderVerificationValue                      smithy.SchemaExtensions
-	eCardGenerationAttributes_DynamicCardVerificationCode                      smithy.SchemaExtensions
-	eCardGenerationAttributes_DynamicCardVerificationValue                     smithy.SchemaExtensions
-	eCardHolderVerificationValue                                               smithy.SchemaExtensions
-	eCardHolderVerificationValue_UnpredictableNumber                           smithy.SchemaExtensions
-	eCardHolderVerificationValue_PanSequenceNumber                             smithy.SchemaExtensions
-	eCardHolderVerificationValue_ApplicationTransactionCounter                 smithy.SchemaExtensions
-	eCardVerificationAttributes                                                smithy.SchemaExtensions
-	eCardVerificationAttributes_AmexCardSecurityCodeVersion1                   smithy.SchemaExtensions
-	eCardVerificationAttributes_AmexCardSecurityCodeVersion2                   smithy.SchemaExtensions
-	eCardVerificationAttributes_CardVerificationValue1                         smithy.SchemaExtensions
-	eCardVerificationAttributes_CardVerificationValue2                         smithy.SchemaExtensions
-	eCardVerificationAttributes_CardHolderVerificationValue                    smithy.SchemaExtensions
-	eCardVerificationAttributes_DynamicCardVerificationCode                    smithy.SchemaExtensions
-	eCardVerificationAttributes_DynamicCardVerificationValue                   smithy.SchemaExtensions
-	eCardVerificationAttributes_DiscoverDynamicCardVerificationCode            smithy.SchemaExtensions
-	eCardVerificationValue1                                                    smithy.SchemaExtensions
-	eCardVerificationValue1_CardExpiryDate                                     smithy.SchemaExtensions
-	eCardVerificationValue1_ServiceCode                                        smithy.SchemaExtensions
-	eCardVerificationValue2                                                    smithy.SchemaExtensions
-	eCardVerificationValue2_CardExpiryDate                                     smithy.SchemaExtensions
-	e_CertificateType                                                          smithy.SchemaExtensions
-	e_CipherTextType                                                           smithy.SchemaExtensions
-	e_CommandMessageDataType                                                   smithy.SchemaExtensions
-	eCryptogramAuthResponse                                                    smithy.SchemaExtensions
-	eCryptogramAuthResponse_ArpcMethod1                                        smithy.SchemaExtensions
-	eCryptogramAuthResponse_ArpcMethod2                                        smithy.SchemaExtensions
-	eCryptogramVerificationArpcMethod1                                         smithy.SchemaExtensions
-	eCryptogramVerificationArpcMethod1_AuthResponseCode                        smithy.SchemaExtensions
-	eCryptogramVerificationArpcMethod2                                         smithy.SchemaExtensions
-	eCryptogramVerificationArpcMethod2_CardStatusUpdate                        smithy.SchemaExtensions
-	eCryptogramVerificationArpcMethod2_ProprietaryAuthenticationData           smithy.SchemaExtensions
-	eCurrentPinAttributes                                                      smithy.SchemaExtensions
-	eCurrentPinAttributes_CurrentPinPekIdentifier                              smithy.SchemaExtensions
-	eCurrentPinAttributes_CurrentEncryptedPinBlock                             smithy.SchemaExtensions
-	e_DecimalizationTableType                                                  smithy.SchemaExtensions
-	eDerivationMethodAttributes                                                smithy.SchemaExtensions
-	eDerivationMethodAttributes_EmvCommon                                      smithy.SchemaExtensions
-	eDerivationMethodAttributes_Amex                                           smithy.SchemaExtensions
-	eDerivationMethodAttributes_Visa                                           smithy.SchemaExtensions
-	eDerivationMethodAttributes_Emv2000                                        smithy.SchemaExtensions
-	eDerivationMethodAttributes_Mastercard                                     smithy.SchemaExtensions
-	eDiffieHellmanDerivationData                                               smithy.SchemaExtensions
-	eDiffieHellmanDerivationData_SharedInformation                             smithy.SchemaExtensions
-	eDiscoverDynamicCardVerificationCode                                       smithy.SchemaExtensions
-	eDiscoverDynamicCardVerificationCode_CardExpiryDate                        smithy.SchemaExtensions
-	eDiscoverDynamicCardVerificationCode_UnpredictableNumber                   smithy.SchemaExtensions
-	eDiscoverDynamicCardVerificationCode_ApplicationTransactionCounter         smithy.SchemaExtensions
-	eDukptAttributes                                                           smithy.SchemaExtensions
-	eDukptAttributes_KeySerialNumber                                           smithy.SchemaExtensions
-	eDukptAttributes_DukptDerivationType                                       smithy.SchemaExtensions
-	eDukptDerivationAttributes                                                 smithy.SchemaExtensions
-	eDukptDerivationAttributes_KeySerialNumber                                 smithy.SchemaExtensions
-	eDukptDerivationAttributes_DukptKeyDerivationType                          smithy.SchemaExtensions
-	eDukptDerivationAttributes_DukptKeyVariant                                 smithy.SchemaExtensions
-	eDukptDerivationType                                                       smithy.SchemaExtensions
-	eDukptDerivationType_TDES_2KEY                                             smithy.SchemaExtensions
-	eDukptDerivationType_TDES_3KEY                                             smithy.SchemaExtensions
-	eDukptDerivationType_AES_128                                               smithy.SchemaExtensions
-	eDukptDerivationType_AES_192                                               smithy.SchemaExtensions
-	eDukptDerivationType_AES_256                                               smithy.SchemaExtensions
-	eDukptEncryptionAttributes                                                 smithy.SchemaExtensions
-	eDukptEncryptionAttributes_KeySerialNumber                                 smithy.SchemaExtensions
-	eDukptEncryptionAttributes_Mode                                            smithy.SchemaExtensions
-	eDukptEncryptionAttributes_DukptKeyDerivationType                          smithy.SchemaExtensions
-	eDukptEncryptionAttributes_DukptKeyVariant                                 smithy.SchemaExtensions
-	eDukptEncryptionAttributes_InitializationVector                            smithy.SchemaExtensions
-	eDukptEncryptionMode                                                       smithy.SchemaExtensions
-	eDukptEncryptionMode_ECB                                                   smithy.SchemaExtensions
-	eDukptEncryptionMode_CBC                                                   smithy.SchemaExtensions
-	eDukptKeyVariant                                                           smithy.SchemaExtensions
-	eDukptKeyVariant_BIDIRECTIONAL                                             smithy.SchemaExtensions
-	eDukptKeyVariant_REQUEST                                                   smithy.SchemaExtensions
-	eDukptKeyVariant_RESPONSE                                                  smithy.SchemaExtensions
-	eDynamicCardVerificationCode                                               smithy.SchemaExtensions
-	eDynamicCardVerificationCode_UnpredictableNumber                           smithy.SchemaExtensions
-	eDynamicCardVerificationCode_PanSequenceNumber                             smithy.SchemaExtensions
-	eDynamicCardVerificationCode_ApplicationTransactionCounter                 smithy.SchemaExtensions
-	eDynamicCardVerificationCode_TrackData                                     smithy.SchemaExtensions
-	eDynamicCardVerificationValue                                              smithy.SchemaExtensions
-	eDynamicCardVerificationValue_PanSequenceNumber                            smithy.SchemaExtensions
-	eDynamicCardVerificationValue_CardExpiryDate                               smithy.SchemaExtensions
-	eDynamicCardVerificationValue_ServiceCode                                  smithy.SchemaExtensions
-	eDynamicCardVerificationValue_ApplicationTransactionCounter                smithy.SchemaExtensions
-	eEcdhDerivationAttributes                                                  smithy.SchemaExtensions
-	eEcdhDerivationAttributes_CertificateAuthorityPublicKeyIdentifier          smithy.SchemaExtensions
-	eEcdhDerivationAttributes_PublicKeyCertificate                             smithy.SchemaExtensions
-	eEcdhDerivationAttributes_KeyAlgorithm                                     smithy.SchemaExtensions
-	eEcdhDerivationAttributes_KeyDerivationFunction                            smithy.SchemaExtensions
-	eEcdhDerivationAttributes_KeyDerivationHashAlgorithm                       smithy.SchemaExtensions
-	eEcdhDerivationAttributes_SharedInformation                                smithy.SchemaExtensions
-	eEmv2000Attributes                                                         smithy.SchemaExtensions
-	eEmv2000Attributes_MajorKeyDerivationMode                                  smithy.SchemaExtensions
-	eEmv2000Attributes_PrimaryAccountNumber                                    smithy.SchemaExtensions
-	eEmv2000Attributes_PanSequenceNumber                                       smithy.SchemaExtensions
-	eEmv2000Attributes_ApplicationTransactionCounter                           smithy.SchemaExtensions
-	eEmvCommonAttributes                                                       smithy.SchemaExtensions
-	eEmvCommonAttributes_MajorKeyDerivationMode                                smithy.SchemaExtensions
-	eEmvCommonAttributes_PrimaryAccountNumber                                  smithy.SchemaExtensions
-	eEmvCommonAttributes_PanSequenceNumber                                     smithy.SchemaExtensions
-	eEmvCommonAttributes_ApplicationCryptogram                                 smithy.SchemaExtensions
-	eEmvCommonAttributes_Mode                                                  smithy.SchemaExtensions
-	eEmvCommonAttributes_PinBlockPaddingType                                   smithy.SchemaExtensions
-	eEmvCommonAttributes_PinBlockLengthPosition                                smithy.SchemaExtensions
-	eEmvEncryptionAttributes                                                   smithy.SchemaExtensions
-	eEmvEncryptionAttributes_MajorKeyDerivationMode                            smithy.SchemaExtensions
-	eEmvEncryptionAttributes_PrimaryAccountNumber                              smithy.SchemaExtensions
-	eEmvEncryptionAttributes_PanSequenceNumber                                 smithy.SchemaExtensions
-	eEmvEncryptionAttributes_SessionDerivationData                             smithy.SchemaExtensions
-	eEmvEncryptionAttributes_Mode                                              smithy.SchemaExtensions
-	eEmvEncryptionAttributes_InitializationVector                              smithy.SchemaExtensions
-	eEmvEncryptionMode                                                         smithy.SchemaExtensions
-	eEmvEncryptionMode_ECB                                                     smithy.SchemaExtensions
-	eEmvEncryptionMode_CBC                                                     smithy.SchemaExtensions
-	eEmvMajorKeyDerivationMode                                                 smithy.SchemaExtensions
-	eEmvMajorKeyDerivationMode_EMV_OPTION_A                                    smithy.SchemaExtensions
-	eEmvMajorKeyDerivationMode_EMV_OPTION_B                                    smithy.SchemaExtensions
-	e_EncryptedPinBlockType                                                    smithy.SchemaExtensions
-	eEncryptionDecryptionAttributes                                            smithy.SchemaExtensions
-	eEncryptionDecryptionAttributes_Symmetric                                  smithy.SchemaExtensions
-	eEncryptionDecryptionAttributes_Asymmetric                                 smithy.SchemaExtensions
-	eEncryptionDecryptionAttributes_Dukpt                                      smithy.SchemaExtensions
-	eEncryptionDecryptionAttributes_Emv                                        smithy.SchemaExtensions
-	eEncryptionMode                                                            smithy.SchemaExtensions
-	eEncryptionMode_ECB                                                        smithy.SchemaExtensions
-	eEncryptionMode_CBC                                                        smithy.SchemaExtensions
-	eEncryptionMode_CFB                                                        smithy.SchemaExtensions
-	eEncryptionMode_CFB1                                                       smithy.SchemaExtensions
-	eEncryptionMode_CFB8                                                       smithy.SchemaExtensions
-	eEncryptionMode_CFB64                                                      smithy.SchemaExtensions
-	eEncryptionMode_CFB128                                                     smithy.SchemaExtensions
-	eEncryptionMode_OFB                                                        smithy.SchemaExtensions
-	e_HexEvenLengthBetween16And32                                              smithy.SchemaExtensions
-	e_HexLength16Or20Or24                                                      smithy.SchemaExtensions
-	e_HexLengthBetween2And4                                                    smithy.SchemaExtensions
-	e_HexLengthBetween2And8                                                    smithy.SchemaExtensions
-	e_HexLengthEquals1                                                         smithy.SchemaExtensions
-	e_HexLengthEquals4                                                         smithy.SchemaExtensions
-	e_HexLengthEquals8                                                         smithy.SchemaExtensions
-	eIbm3624NaturalPin                                                         smithy.SchemaExtensions
-	eIbm3624NaturalPin_DecimalizationTable                                     smithy.SchemaExtensions
-	eIbm3624NaturalPin_PinValidationDataPadCharacter                           smithy.SchemaExtensions
-	eIbm3624NaturalPin_PinValidationData                                       smithy.SchemaExtensions
-	eIbm3624PinFromOffset                                                      smithy.SchemaExtensions
-	eIbm3624PinFromOffset_DecimalizationTable                                  smithy.SchemaExtensions
-	eIbm3624PinFromOffset_PinValidationDataPadCharacter                        smithy.SchemaExtensions
-	eIbm3624PinFromOffset_PinValidationData                                    smithy.SchemaExtensions
-	eIbm3624PinFromOffset_PinOffset                                            smithy.SchemaExtensions
-	eIbm3624PinOffset                                                          smithy.SchemaExtensions
-	eIbm3624PinOffset_EncryptedPinBlock                                        smithy.SchemaExtensions
-	eIbm3624PinOffset_DecimalizationTable                                      smithy.SchemaExtensions
-	eIbm3624PinOffset_PinValidationDataPadCharacter                            smithy.SchemaExtensions
-	eIbm3624PinOffset_PinValidationData                                        smithy.SchemaExtensions
-	eIbm3624PinVerification                                                    smithy.SchemaExtensions
-	eIbm3624PinVerification_DecimalizationTable                                smithy.SchemaExtensions
-	eIbm3624PinVerification_PinValidationDataPadCharacter                      smithy.SchemaExtensions
-	eIbm3624PinVerification_PinValidationData                                  smithy.SchemaExtensions
-	eIbm3624PinVerification_PinOffset                                          smithy.SchemaExtensions
-	eIbm3624RandomPin                                                          smithy.SchemaExtensions
-	eIbm3624RandomPin_DecimalizationTable                                      smithy.SchemaExtensions
-	eIbm3624RandomPin_PinValidationDataPadCharacter                            smithy.SchemaExtensions
-	eIbm3624RandomPin_PinValidationData                                        smithy.SchemaExtensions
-	eIncomingDiffieHellmanTr31KeyBlock                                         smithy.SchemaExtensions
-	eIncomingDiffieHellmanTr31KeyBlock_PrivateKeyIdentifier                    smithy.SchemaExtensions
-	eIncomingDiffieHellmanTr31KeyBlock_CertificateAuthorityPublicKeyIdentifier smithy.SchemaExtensions
-	eIncomingDiffieHellmanTr31KeyBlock_PublicKeyCertificate                    smithy.SchemaExtensions
-	eIncomingDiffieHellmanTr31KeyBlock_DeriveKeyAlgorithm                      smithy.SchemaExtensions
-	eIncomingDiffieHellmanTr31KeyBlock_KeyDerivationFunction                   smithy.SchemaExtensions
-	eIncomingDiffieHellmanTr31KeyBlock_KeyDerivationHashAlgorithm              smithy.SchemaExtensions
-	eIncomingDiffieHellmanTr31KeyBlock_DerivationData                          smithy.SchemaExtensions
-	eIncomingDiffieHellmanTr31KeyBlock_WrappedKeyBlock                         smithy.SchemaExtensions
-	eIncomingKeyMaterial                                                       smithy.SchemaExtensions
-	eIncomingKeyMaterial_DiffieHellmanTr31KeyBlock                             smithy.SchemaExtensions
-	e_InitializationVectorType                                                 smithy.SchemaExtensions
-	e_IntegerRangeBetween0And6                                                 smithy.SchemaExtensions
-	e_IntegerRangeBetween3And5Type                                             smithy.SchemaExtensions
-	e_IntegerRangeBetween4And12                                                smithy.SchemaExtensions
-	e_IntegerRangeBetween4And32                                                smithy.SchemaExtensions
-	eInternalServerException                                                   smithy.SchemaExtensions
-	eInternalServerException_Message                                           smithy.SchemaExtensions
-	eKekValidationRequest                                                      smithy.SchemaExtensions
-	eKekValidationRequest_DeriveKeyAlgorithm                                   smithy.SchemaExtensions
-	eKekValidationRequest_RandomKeyMaxLength                                   smithy.SchemaExtensions
-	eKekValidationResponse                                                     smithy.SchemaExtensions
-	eKekValidationResponse_RandomKeySend                                       smithy.SchemaExtensions
-	e_KeyArn                                                                   smithy.SchemaExtensions
-	e_KeyArnOrKeyAliasType                                                     smithy.SchemaExtensions
-	e_KeyCheckValue                                                            smithy.SchemaExtensions
-	e_KeyCheckValueAlgorithm                                                   smithy.SchemaExtensions
-	eKeyDerivationFunction                                                     smithy.SchemaExtensions
-	eKeyDerivationFunction_NIST_SP800                                          smithy.SchemaExtensions
-	eKeyDerivationFunction_ANSI_X963                                           smithy.SchemaExtensions
-	eKeyDerivationHashAlgorithm                                                smithy.SchemaExtensions
-	eKeyDerivationHashAlgorithm_SHA_256                                        smithy.SchemaExtensions
-	eKeyDerivationHashAlgorithm_SHA_384                                        smithy.SchemaExtensions
-	eKeyDerivationHashAlgorithm_SHA_512                                        smithy.SchemaExtensions
-	e_KeyMaterial                                                              smithy.SchemaExtensions
-	eMacAlgorithm                                                              smithy.SchemaExtensions
-	eMacAlgorithm_ISO9797_ALGORITHM1                                           smithy.SchemaExtensions
-	eMacAlgorithm_ISO9797_ALGORITHM3                                           smithy.SchemaExtensions
-	eMacAlgorithm_CMAC                                                         smithy.SchemaExtensions
-	eMacAlgorithm_HMAC                                                         smithy.SchemaExtensions
-	eMacAlgorithm_HMAC_SHA224                                                  smithy.SchemaExtensions
-	eMacAlgorithm_HMAC_SHA256                                                  smithy.SchemaExtensions
-	eMacAlgorithm_HMAC_SHA384                                                  smithy.SchemaExtensions
-	eMacAlgorithm_HMAC_SHA512                                                  smithy.SchemaExtensions
-	eMacAlgorithm_AS2805_4_1                                                   smithy.SchemaExtensions
-	eMacAlgorithmDukpt                                                         smithy.SchemaExtensions
-	eMacAlgorithmDukpt_KeySerialNumber                                         smithy.SchemaExtensions
-	eMacAlgorithmDukpt_DukptKeyVariant                                         smithy.SchemaExtensions
-	eMacAlgorithmDukpt_DukptDerivationType                                     smithy.SchemaExtensions
-	eMacAlgorithmEmv                                                           smithy.SchemaExtensions
-	eMacAlgorithmEmv_MajorKeyDerivationMode                                    smithy.SchemaExtensions
-	eMacAlgorithmEmv_PrimaryAccountNumber                                      smithy.SchemaExtensions
-	eMacAlgorithmEmv_PanSequenceNumber                                         smithy.SchemaExtensions
-	eMacAlgorithmEmv_SessionKeyDerivationMode                                  smithy.SchemaExtensions
-	eMacAlgorithmEmv_SessionKeyDerivationValue                                 smithy.SchemaExtensions
-	eMacAttributes                                                             smithy.SchemaExtensions
-	eMacAttributes_Algorithm                                                   smithy.SchemaExtensions
-	eMacAttributes_EmvMac                                                      smithy.SchemaExtensions
-	eMacAttributes_DukptIso9797Algorithm1                                      smithy.SchemaExtensions
-	eMacAttributes_DukptIso9797Algorithm3                                      smithy.SchemaExtensions
-	eMacAttributes_DukptCmac                                                   smithy.SchemaExtensions
-	e_MacOutputType                                                            smithy.SchemaExtensions
-	e_MacType                                                                  smithy.SchemaExtensions
-	eMajorKeyDerivationMode                                                    smithy.SchemaExtensions
-	eMajorKeyDerivationMode_EMV_OPTION_A                                       smithy.SchemaExtensions
-	eMajorKeyDerivationMode_EMV_OPTION_B                                       smithy.SchemaExtensions
-	eMasterCardAttributes                                                      smithy.SchemaExtensions
-	eMasterCardAttributes_MajorKeyDerivationMode                               smithy.SchemaExtensions
-	eMasterCardAttributes_PrimaryAccountNumber                                 smithy.SchemaExtensions
-	eMasterCardAttributes_PanSequenceNumber                                    smithy.SchemaExtensions
-	eMasterCardAttributes_ApplicationCryptogram                                smithy.SchemaExtensions
-	e_MessageDataType                                                          smithy.SchemaExtensions
-	e_NumberLengthEquals2                                                      smithy.SchemaExtensions
-	eOutgoingKeyMaterial                                                       smithy.SchemaExtensions
-	eOutgoingKeyMaterial_Tr31KeyBlock                                          smithy.SchemaExtensions
-	eOutgoingTr31KeyBlock                                                      smithy.SchemaExtensions
-	eOutgoingTr31KeyBlock_WrappingKeyIdentifier                                smithy.SchemaExtensions
-	ePaddingType                                                               smithy.SchemaExtensions
-	ePaddingType_PKCS1                                                         smithy.SchemaExtensions
-	ePaddingType_OAEP_SHA1                                                     smithy.SchemaExtensions
-	ePaddingType_OAEP_SHA256                                                   smithy.SchemaExtensions
-	ePaddingType_OAEP_SHA512                                                   smithy.SchemaExtensions
-	ePinBlockFormatForEmvPinChange                                             smithy.SchemaExtensions
-	ePinBlockFormatForEmvPinChange_ISO_FORMAT_0                                smithy.SchemaExtensions
-	ePinBlockFormatForEmvPinChange_ISO_FORMAT_1                                smithy.SchemaExtensions
-	ePinBlockFormatForEmvPinChange_ISO_FORMAT_3                                smithy.SchemaExtensions
-	ePinBlockFormatForPinData                                                  smithy.SchemaExtensions
-	ePinBlockFormatForPinData_ISO_FORMAT_0                                     smithy.SchemaExtensions
-	ePinBlockFormatForPinData_ISO_FORMAT_1                                     smithy.SchemaExtensions
-	ePinBlockFormatForPinData_ISO_FORMAT_3                                     smithy.SchemaExtensions
-	ePinBlockFormatForPinData_ISO_FORMAT_4                                     smithy.SchemaExtensions
-	e_PinBlockLengthEquals16                                                   smithy.SchemaExtensions
-	ePinBlockLengthPosition                                                    smithy.SchemaExtensions
-	ePinBlockLengthPosition_NONE                                               smithy.SchemaExtensions
-	ePinBlockLengthPosition_FRONT_OF_PIN_BLOCK                                 smithy.SchemaExtensions
-	ePinBlockPaddingType                                                       smithy.SchemaExtensions
-	ePinBlockPaddingType_NO_PADDING                                            smithy.SchemaExtensions
-	ePinBlockPaddingType_ISO_IEC_7816_4                                        smithy.SchemaExtensions
-	e_PinChangeMacOutputType                                                   smithy.SchemaExtensions
-	ePinData                                                                   smithy.SchemaExtensions
-	ePinData_PinOffset                                                         smithy.SchemaExtensions
-	ePinData_VerificationValue                                                 smithy.SchemaExtensions
-	ePinGenerationAttributes                                                   smithy.SchemaExtensions
-	ePinGenerationAttributes_VisaPin                                           smithy.SchemaExtensions
-	ePinGenerationAttributes_VisaPinVerificationValue                          smithy.SchemaExtensions
-	ePinGenerationAttributes_Ibm3624PinOffset                                  smithy.SchemaExtensions
-	ePinGenerationAttributes_Ibm3624NaturalPin                                 smithy.SchemaExtensions
-	ePinGenerationAttributes_Ibm3624RandomPin                                  smithy.SchemaExtensions
-	ePinGenerationAttributes_Ibm3624PinFromOffset                              smithy.SchemaExtensions
-	e_PinOffsetType                                                            smithy.SchemaExtensions
-	e_PinValidationDataType                                                    smithy.SchemaExtensions
-	ePinVerificationAttributes                                                 smithy.SchemaExtensions
-	ePinVerificationAttributes_VisaPin                                         smithy.SchemaExtensions
-	ePinVerificationAttributes_Ibm3624Pin                                      smithy.SchemaExtensions
-	e_PlainTextOutputType                                                      smithy.SchemaExtensions
-	e_PlainTextType                                                            smithy.SchemaExtensions
-	e_PrimaryAccountNumberType                                                 smithy.SchemaExtensions
-	e_ProprietaryAuthenticationDataType                                        smithy.SchemaExtensions
-	eRandomKeyMaxLength                                                        smithy.SchemaExtensions
-	eRandomKeyMaxLength_BYTES_8                                                smithy.SchemaExtensions
-	eRandomKeyMaxLength_BYTES_16                                               smithy.SchemaExtensions
-	eRandomKeyMaxLength_BYTES_24                                               smithy.SchemaExtensions
-	eRandomKeySendVariantMask                                                  smithy.SchemaExtensions
-	eRandomKeySendVariantMask_VARIANT_MASK_82C0                                smithy.SchemaExtensions
-	eRandomKeySendVariantMask_VARIANT_MASK_82                                  smithy.SchemaExtensions
-	eReEncryptionAttributes                                                    smithy.SchemaExtensions
-	eReEncryptionAttributes_Symmetric                                          smithy.SchemaExtensions
-	eReEncryptionAttributes_Asymmetric                                         smithy.SchemaExtensions
-	eReEncryptionAttributes_Dukpt                                              smithy.SchemaExtensions
-	eResourceNotFoundException                                                 smithy.SchemaExtensions
-	eResourceNotFoundException_ResourceId                                      smithy.SchemaExtensions
-	e_ServiceCodeType                                                          smithy.SchemaExtensions
-	e_SessionDerivationDataType                                                smithy.SchemaExtensions
-	eSessionKeyAmex                                                            smithy.SchemaExtensions
-	eSessionKeyAmex_PrimaryAccountNumber                                       smithy.SchemaExtensions
-	eSessionKeyAmex_PanSequenceNumber                                          smithy.SchemaExtensions
-	eSessionKeyDerivation                                                      smithy.SchemaExtensions
-	eSessionKeyDerivation_EmvCommon                                            smithy.SchemaExtensions
-	eSessionKeyDerivation_Mastercard                                           smithy.SchemaExtensions
-	eSessionKeyDerivation_Emv2000                                              smithy.SchemaExtensions
-	eSessionKeyDerivation_Amex                                                 smithy.SchemaExtensions
-	eSessionKeyDerivation_Visa                                                 smithy.SchemaExtensions
-	eSessionKeyDerivation_UnionPay                                             smithy.SchemaExtensions
-	eSessionKeyDerivationMode                                                  smithy.SchemaExtensions
-	eSessionKeyDerivationMode_EMV_COMMON_SESSION_KEY                           smithy.SchemaExtensions
-	eSessionKeyDerivationMode_EMV2000                                          smithy.SchemaExtensions
-	eSessionKeyDerivationMode_AMEX                                             smithy.SchemaExtensions
-	eSessionKeyDerivationMode_MASTERCARD_SESSION_KEY                           smithy.SchemaExtensions
-	eSessionKeyDerivationMode_VISA                                             smithy.SchemaExtensions
-	eSessionKeyDerivationMode_UNION_PAY                                        smithy.SchemaExtensions
-	eSessionKeyDerivationValue                                                 smithy.SchemaExtensions
-	eSessionKeyDerivationValue_ApplicationCryptogram                           smithy.SchemaExtensions
-	eSessionKeyDerivationValue_ApplicationTransactionCounter                   smithy.SchemaExtensions
-	eSessionKeyEmv2000                                                         smithy.SchemaExtensions
-	eSessionKeyEmv2000_PrimaryAccountNumber                                    smithy.SchemaExtensions
-	eSessionKeyEmv2000_PanSequenceNumber                                       smithy.SchemaExtensions
-	eSessionKeyEmv2000_ApplicationTransactionCounter                           smithy.SchemaExtensions
-	eSessionKeyEmvCommon                                                       smithy.SchemaExtensions
-	eSessionKeyEmvCommon_PrimaryAccountNumber                                  smithy.SchemaExtensions
-	eSessionKeyEmvCommon_PanSequenceNumber                                     smithy.SchemaExtensions
-	eSessionKeyEmvCommon_ApplicationTransactionCounter                         smithy.SchemaExtensions
-	eSessionKeyMastercard                                                      smithy.SchemaExtensions
-	eSessionKeyMastercard_PrimaryAccountNumber                                 smithy.SchemaExtensions
-	eSessionKeyMastercard_PanSequenceNumber                                    smithy.SchemaExtensions
-	eSessionKeyMastercard_ApplicationTransactionCounter                        smithy.SchemaExtensions
-	eSessionKeyMastercard_UnpredictableNumber                                  smithy.SchemaExtensions
-	eSessionKeyUnionPay                                                        smithy.SchemaExtensions
-	eSessionKeyUnionPay_PrimaryAccountNumber                                   smithy.SchemaExtensions
-	eSessionKeyUnionPay_PanSequenceNumber                                      smithy.SchemaExtensions
-	eSessionKeyUnionPay_ApplicationTransactionCounter                          smithy.SchemaExtensions
-	eSessionKeyVisa                                                            smithy.SchemaExtensions
-	eSessionKeyVisa_PrimaryAccountNumber                                       smithy.SchemaExtensions
-	eSessionKeyVisa_PanSequenceNumber                                          smithy.SchemaExtensions
-	e_SharedInformation                                                        smithy.SchemaExtensions
-	eSymmetricEncryptionAttributes                                             smithy.SchemaExtensions
-	eSymmetricEncryptionAttributes_Mode                                        smithy.SchemaExtensions
-	eSymmetricEncryptionAttributes_InitializationVector                        smithy.SchemaExtensions
-	eSymmetricEncryptionAttributes_PaddingType                                 smithy.SchemaExtensions
-	eSymmetricKeyAlgorithm                                                     smithy.SchemaExtensions
-	eSymmetricKeyAlgorithm_TDES_2KEY                                           smithy.SchemaExtensions
-	eSymmetricKeyAlgorithm_TDES_3KEY                                           smithy.SchemaExtensions
-	eSymmetricKeyAlgorithm_AES_128                                             smithy.SchemaExtensions
-	eSymmetricKeyAlgorithm_AES_192                                             smithy.SchemaExtensions
-	eSymmetricKeyAlgorithm_AES_256                                             smithy.SchemaExtensions
-	eSymmetricKeyAlgorithm_HMAC_SHA256                                         smithy.SchemaExtensions
-	eSymmetricKeyAlgorithm_HMAC_SHA384                                         smithy.SchemaExtensions
-	eSymmetricKeyAlgorithm_HMAC_SHA512                                         smithy.SchemaExtensions
-	eSymmetricKeyAlgorithm_HMAC_SHA224                                         smithy.SchemaExtensions
-	e_SystemTraceAuditNumberType                                               smithy.SchemaExtensions
-	eThrottlingException                                                       smithy.SchemaExtensions
-	eThrottlingException_Message                                               smithy.SchemaExtensions
-	e_Tr31WrappedKeyBlock                                                      smithy.SchemaExtensions
-	e_TrackDataType                                                            smithy.SchemaExtensions
-	e_TransactionAmountType                                                    smithy.SchemaExtensions
-	e_TransactionDataType                                                      smithy.SchemaExtensions
-	eTranslationIsoFormats                                                     smithy.SchemaExtensions
-	eTranslationIsoFormats_IsoFormat0                                          smithy.SchemaExtensions
-	eTranslationIsoFormats_IsoFormat1                                          smithy.SchemaExtensions
-	eTranslationIsoFormats_IsoFormat3                                          smithy.SchemaExtensions
-	eTranslationIsoFormats_IsoFormat4                                          smithy.SchemaExtensions
-	eTranslationIsoFormats_As2805Format0                                       smithy.SchemaExtensions
-	eTranslationPinDataAs2805Format0                                           smithy.SchemaExtensions
-	eTranslationPinDataAs2805Format0_PrimaryAccountNumber                      smithy.SchemaExtensions
-	eTranslationPinDataIsoFormat034                                            smithy.SchemaExtensions
-	eTranslationPinDataIsoFormat034_PrimaryAccountNumber                       smithy.SchemaExtensions
-	eTranslationPinDataIsoFormat1                                              smithy.SchemaExtensions
-	e_ValidationDataType                                                       smithy.SchemaExtensions
-	eValidationException                                                       smithy.SchemaExtensions
-	eValidationException_message                                               smithy.SchemaExtensions
-	eValidationException_fieldList                                             smithy.SchemaExtensions
-	eValidationExceptionField                                                  smithy.SchemaExtensions
-	eValidationExceptionField_path                                             smithy.SchemaExtensions
-	eValidationExceptionField_message                                          smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                             smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                      smithy.SchemaExtensions
-	eVerificationFailedException                                               smithy.SchemaExtensions
-	eVerificationFailedException_Reason                                        smithy.SchemaExtensions
-	eVerificationFailedException_Message                                       smithy.SchemaExtensions
-	e_VerificationFailedReason                                                 smithy.SchemaExtensions
-	e_VerificationValueType                                                    smithy.SchemaExtensions
-	eVisaAmexDerivationOutputs                                                 smithy.SchemaExtensions
-	eVisaAmexDerivationOutputs_AuthorizationRequestKeyArn                      smithy.SchemaExtensions
-	eVisaAmexDerivationOutputs_AuthorizationRequestKeyCheckValue               smithy.SchemaExtensions
-	eVisaAmexDerivationOutputs_CurrentPinPekArn                                smithy.SchemaExtensions
-	eVisaAmexDerivationOutputs_CurrentPinPekKeyCheckValue                      smithy.SchemaExtensions
-	eVisaAttributes                                                            smithy.SchemaExtensions
-	eVisaAttributes_MajorKeyDerivationMode                                     smithy.SchemaExtensions
-	eVisaAttributes_PrimaryAccountNumber                                       smithy.SchemaExtensions
-	eVisaAttributes_PanSequenceNumber                                          smithy.SchemaExtensions
-	eVisaAttributes_ApplicationTransactionCounter                              smithy.SchemaExtensions
-	eVisaAttributes_AuthorizationRequestKeyIdentifier                          smithy.SchemaExtensions
-	eVisaAttributes_CurrentPinAttributes                                       smithy.SchemaExtensions
-	eVisaPin                                                                   smithy.SchemaExtensions
-	eVisaPin_PinVerificationKeyIndex                                           smithy.SchemaExtensions
-	eVisaPinVerification                                                       smithy.SchemaExtensions
-	eVisaPinVerification_PinVerificationKeyIndex                               smithy.SchemaExtensions
-	eVisaPinVerification_VerificationValue                                     smithy.SchemaExtensions
-	eVisaPinVerificationValue                                                  smithy.SchemaExtensions
-	eVisaPinVerificationValue_EncryptedPinBlock                                smithy.SchemaExtensions
-	eVisaPinVerificationValue_PinVerificationKeyIndex                          smithy.SchemaExtensions
-	eWrappedKey                                                                smithy.SchemaExtensions
-	eWrappedKey_WrappedKeyMaterial                                             smithy.SchemaExtensions
-	eWrappedKey_KeyCheckValueAlgorithm                                         smithy.SchemaExtensions
-	eWrappedKeyMaterial                                                        smithy.SchemaExtensions
-	eWrappedKeyMaterial_Tr31KeyBlock                                           smithy.SchemaExtensions
-	eWrappedKeyMaterial_DiffieHellmanSymmetricKey                              smithy.SchemaExtensions
-	e_WrappedKeyMaterialFormat                                                 smithy.SchemaExtensions
-	eWrappedWorkingKey                                                         smithy.SchemaExtensions
-	eWrappedWorkingKey_WrappedKeyMaterial                                      smithy.SchemaExtensions
-	eWrappedWorkingKey_KeyCheckValue                                           smithy.SchemaExtensions
-	eWrappedWorkingKey_WrappedKeyMaterialFormat                                smithy.SchemaExtensions
-	eDecryptDataInput                                                          smithy.SchemaExtensions
-	eDecryptDataInput_KeyIdentifier                                            smithy.SchemaExtensions
-	eDecryptDataInput_CipherText                                               smithy.SchemaExtensions
-	eDecryptDataInput_DecryptionAttributes                                     smithy.SchemaExtensions
-	eDecryptDataInput_WrappedKey                                               smithy.SchemaExtensions
-	eDecryptDataOutput                                                         smithy.SchemaExtensions
-	eDecryptDataOutput_KeyArn                                                  smithy.SchemaExtensions
-	eDecryptDataOutput_KeyCheckValue                                           smithy.SchemaExtensions
-	eDecryptDataOutput_PlainText                                               smithy.SchemaExtensions
-	eEncryptDataInput                                                          smithy.SchemaExtensions
-	eEncryptDataInput_KeyIdentifier                                            smithy.SchemaExtensions
-	eEncryptDataInput_PlainText                                                smithy.SchemaExtensions
-	eEncryptDataInput_EncryptionAttributes                                     smithy.SchemaExtensions
-	eEncryptDataInput_WrappedKey                                               smithy.SchemaExtensions
-	eEncryptDataOutput                                                         smithy.SchemaExtensions
-	eEncryptDataOutput_KeyArn                                                  smithy.SchemaExtensions
-	eEncryptDataOutput_KeyCheckValue                                           smithy.SchemaExtensions
-	eEncryptDataOutput_CipherText                                              smithy.SchemaExtensions
-	eGenerateAs2805KekValidationInput                                          smithy.SchemaExtensions
-	eGenerateAs2805KekValidationInput_KeyIdentifier                            smithy.SchemaExtensions
-	eGenerateAs2805KekValidationInput_KekValidationType                        smithy.SchemaExtensions
-	eGenerateAs2805KekValidationInput_RandomKeySendVariantMask                 smithy.SchemaExtensions
-	eGenerateAs2805KekValidationOutput                                         smithy.SchemaExtensions
-	eGenerateAs2805KekValidationOutput_KeyArn                                  smithy.SchemaExtensions
-	eGenerateAs2805KekValidationOutput_KeyCheckValue                           smithy.SchemaExtensions
-	eGenerateAs2805KekValidationOutput_RandomKeySend                           smithy.SchemaExtensions
-	eGenerateAs2805KekValidationOutput_RandomKeyReceive                        smithy.SchemaExtensions
-	eGenerateAuthRequestCryptogramInput                                        smithy.SchemaExtensions
-	eGenerateAuthRequestCryptogramInput_KeyIdentifier                          smithy.SchemaExtensions
-	eGenerateAuthRequestCryptogramInput_TransactionData                        smithy.SchemaExtensions
-	eGenerateAuthRequestCryptogramInput_MajorKeyDerivationMode                 smithy.SchemaExtensions
-	eGenerateAuthRequestCryptogramInput_SessionKeyDerivationAttributes         smithy.SchemaExtensions
-	eGenerateAuthRequestCryptogramOutput                                       smithy.SchemaExtensions
-	eGenerateAuthRequestCryptogramOutput_KeyArn                                smithy.SchemaExtensions
-	eGenerateAuthRequestCryptogramOutput_KeyCheckValue                         smithy.SchemaExtensions
-	eGenerateAuthRequestCryptogramOutput_AuthRequestCryptogram                 smithy.SchemaExtensions
-	eGenerateCardValidationDataInput                                           smithy.SchemaExtensions
-	eGenerateCardValidationDataInput_KeyIdentifier                             smithy.SchemaExtensions
-	eGenerateCardValidationDataInput_PrimaryAccountNumber                      smithy.SchemaExtensions
-	eGenerateCardValidationDataInput_GenerationAttributes                      smithy.SchemaExtensions
-	eGenerateCardValidationDataInput_ValidationDataLength                      smithy.SchemaExtensions
-	eGenerateCardValidationDataOutput                                          smithy.SchemaExtensions
-	eGenerateCardValidationDataOutput_KeyArn                                   smithy.SchemaExtensions
-	eGenerateCardValidationDataOutput_KeyCheckValue                            smithy.SchemaExtensions
-	eGenerateCardValidationDataOutput_ValidationData                           smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeInput                                              smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeInput_NewPinPekIdentifier                          smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeInput_NewEncryptedPinBlock                         smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeInput_PinBlockFormat                               smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeInput_SecureMessagingIntegrityKeyIdentifier        smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeInput_SecureMessagingConfidentialityKeyIdentifier  smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeInput_MessageData                                  smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeInput_DerivationMethodAttributes                   smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeOutput                                             smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeOutput_NewPinPekArn                                smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyArn              smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyArn        smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeOutput_Mac                                         smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeOutput_EncryptedPinBlock                           smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeOutput_NewPinPekKeyCheckValue                      smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyCheckValue       smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyCheckValue smithy.SchemaExtensions
-	eGenerateMacEmvPinChangeOutput_VisaAmexDerivationOutputs                   smithy.SchemaExtensions
-	eGenerateMacInput                                                          smithy.SchemaExtensions
-	eGenerateMacInput_KeyIdentifier                                            smithy.SchemaExtensions
-	eGenerateMacInput_MessageData                                              smithy.SchemaExtensions
-	eGenerateMacInput_GenerationAttributes                                     smithy.SchemaExtensions
-	eGenerateMacInput_MacLength                                                smithy.SchemaExtensions
-	eGenerateMacOutput                                                         smithy.SchemaExtensions
-	eGenerateMacOutput_KeyArn                                                  smithy.SchemaExtensions
-	eGenerateMacOutput_KeyCheckValue                                           smithy.SchemaExtensions
-	eGenerateMacOutput_Mac                                                     smithy.SchemaExtensions
-	eGeneratePinDataInput                                                      smithy.SchemaExtensions
-	eGeneratePinDataInput_GenerationKeyIdentifier                              smithy.SchemaExtensions
-	eGeneratePinDataInput_EncryptionKeyIdentifier                              smithy.SchemaExtensions
-	eGeneratePinDataInput_GenerationAttributes                                 smithy.SchemaExtensions
-	eGeneratePinDataInput_PinDataLength                                        smithy.SchemaExtensions
-	eGeneratePinDataInput_PrimaryAccountNumber                                 smithy.SchemaExtensions
-	eGeneratePinDataInput_PinBlockFormat                                       smithy.SchemaExtensions
-	eGeneratePinDataInput_EncryptionWrappedKey                                 smithy.SchemaExtensions
-	eGeneratePinDataOutput                                                     smithy.SchemaExtensions
-	eGeneratePinDataOutput_GenerationKeyArn                                    smithy.SchemaExtensions
-	eGeneratePinDataOutput_GenerationKeyCheckValue                             smithy.SchemaExtensions
-	eGeneratePinDataOutput_EncryptionKeyArn                                    smithy.SchemaExtensions
-	eGeneratePinDataOutput_EncryptionKeyCheckValue                             smithy.SchemaExtensions
-	eGeneratePinDataOutput_EncryptedPinBlock                                   smithy.SchemaExtensions
-	eGeneratePinDataOutput_PinData                                             smithy.SchemaExtensions
-	eReEncryptDataInput                                                        smithy.SchemaExtensions
-	eReEncryptDataInput_IncomingKeyIdentifier                                  smithy.SchemaExtensions
-	eReEncryptDataInput_OutgoingKeyIdentifier                                  smithy.SchemaExtensions
-	eReEncryptDataInput_CipherText                                             smithy.SchemaExtensions
-	eReEncryptDataInput_IncomingEncryptionAttributes                           smithy.SchemaExtensions
-	eReEncryptDataInput_OutgoingEncryptionAttributes                           smithy.SchemaExtensions
-	eReEncryptDataInput_IncomingWrappedKey                                     smithy.SchemaExtensions
-	eReEncryptDataInput_OutgoingWrappedKey                                     smithy.SchemaExtensions
-	eReEncryptDataOutput                                                       smithy.SchemaExtensions
-	eReEncryptDataOutput_KeyArn                                                smithy.SchemaExtensions
-	eReEncryptDataOutput_KeyCheckValue                                         smithy.SchemaExtensions
-	eReEncryptDataOutput_CipherText                                            smithy.SchemaExtensions
-	eTranslateKeyMaterialInput                                                 smithy.SchemaExtensions
-	eTranslateKeyMaterialInput_IncomingKeyMaterial                             smithy.SchemaExtensions
-	eTranslateKeyMaterialInput_OutgoingKeyMaterial                             smithy.SchemaExtensions
-	eTranslateKeyMaterialInput_KeyCheckValueAlgorithm                          smithy.SchemaExtensions
-	eTranslateKeyMaterialOutput                                                smithy.SchemaExtensions
-	eTranslateKeyMaterialOutput_WrappedKey                                     smithy.SchemaExtensions
-	eTranslatePinDataInput                                                     smithy.SchemaExtensions
-	eTranslatePinDataInput_IncomingKeyIdentifier                               smithy.SchemaExtensions
-	eTranslatePinDataInput_OutgoingKeyIdentifier                               smithy.SchemaExtensions
-	eTranslatePinDataInput_IncomingTranslationAttributes                       smithy.SchemaExtensions
-	eTranslatePinDataInput_OutgoingTranslationAttributes                       smithy.SchemaExtensions
-	eTranslatePinDataInput_EncryptedPinBlock                                   smithy.SchemaExtensions
-	eTranslatePinDataInput_IncomingDukptAttributes                             smithy.SchemaExtensions
-	eTranslatePinDataInput_OutgoingDukptAttributes                             smithy.SchemaExtensions
-	eTranslatePinDataInput_IncomingWrappedKey                                  smithy.SchemaExtensions
-	eTranslatePinDataInput_OutgoingWrappedKey                                  smithy.SchemaExtensions
-	eTranslatePinDataInput_IncomingAs2805Attributes                            smithy.SchemaExtensions
-	eTranslatePinDataOutput                                                    smithy.SchemaExtensions
-	eTranslatePinDataOutput_PinBlock                                           smithy.SchemaExtensions
-	eTranslatePinDataOutput_KeyArn                                             smithy.SchemaExtensions
-	eTranslatePinDataOutput_KeyCheckValue                                      smithy.SchemaExtensions
-	eVerifyAuthRequestCryptogramInput                                          smithy.SchemaExtensions
-	eVerifyAuthRequestCryptogramInput_KeyIdentifier                            smithy.SchemaExtensions
-	eVerifyAuthRequestCryptogramInput_TransactionData                          smithy.SchemaExtensions
-	eVerifyAuthRequestCryptogramInput_AuthRequestCryptogram                    smithy.SchemaExtensions
-	eVerifyAuthRequestCryptogramInput_MajorKeyDerivationMode                   smithy.SchemaExtensions
-	eVerifyAuthRequestCryptogramInput_SessionKeyDerivationAttributes           smithy.SchemaExtensions
-	eVerifyAuthRequestCryptogramInput_AuthResponseAttributes                   smithy.SchemaExtensions
-	eVerifyAuthRequestCryptogramOutput                                         smithy.SchemaExtensions
-	eVerifyAuthRequestCryptogramOutput_KeyArn                                  smithy.SchemaExtensions
-	eVerifyAuthRequestCryptogramOutput_KeyCheckValue                           smithy.SchemaExtensions
-	eVerifyAuthRequestCryptogramOutput_AuthResponseValue                       smithy.SchemaExtensions
-	eVerifyCardValidationDataInput                                             smithy.SchemaExtensions
-	eVerifyCardValidationDataInput_KeyIdentifier                               smithy.SchemaExtensions
-	eVerifyCardValidationDataInput_PrimaryAccountNumber                        smithy.SchemaExtensions
-	eVerifyCardValidationDataInput_VerificationAttributes                      smithy.SchemaExtensions
-	eVerifyCardValidationDataInput_ValidationData                              smithy.SchemaExtensions
-	eVerifyCardValidationDataOutput                                            smithy.SchemaExtensions
-	eVerifyCardValidationDataOutput_KeyArn                                     smithy.SchemaExtensions
-	eVerifyCardValidationDataOutput_KeyCheckValue                              smithy.SchemaExtensions
-	eVerifyMacInput                                                            smithy.SchemaExtensions
-	eVerifyMacInput_KeyIdentifier                                              smithy.SchemaExtensions
-	eVerifyMacInput_MessageData                                                smithy.SchemaExtensions
-	eVerifyMacInput_Mac                                                        smithy.SchemaExtensions
-	eVerifyMacInput_VerificationAttributes                                     smithy.SchemaExtensions
-	eVerifyMacInput_MacLength                                                  smithy.SchemaExtensions
-	eVerifyMacOutput                                                           smithy.SchemaExtensions
-	eVerifyMacOutput_KeyArn                                                    smithy.SchemaExtensions
-	eVerifyMacOutput_KeyCheckValue                                             smithy.SchemaExtensions
-	eVerifyPinDataInput                                                        smithy.SchemaExtensions
-	eVerifyPinDataInput_VerificationKeyIdentifier                              smithy.SchemaExtensions
-	eVerifyPinDataInput_EncryptionKeyIdentifier                                smithy.SchemaExtensions
-	eVerifyPinDataInput_VerificationAttributes                                 smithy.SchemaExtensions
-	eVerifyPinDataInput_EncryptedPinBlock                                      smithy.SchemaExtensions
-	eVerifyPinDataInput_PrimaryAccountNumber                                   smithy.SchemaExtensions
-	eVerifyPinDataInput_PinBlockFormat                                         smithy.SchemaExtensions
-	eVerifyPinDataInput_PinDataLength                                          smithy.SchemaExtensions
-	eVerifyPinDataInput_DukptAttributes                                        smithy.SchemaExtensions
-	eVerifyPinDataInput_EncryptionWrappedKey                                   smithy.SchemaExtensions
-	eVerifyPinDataOutput                                                       smithy.SchemaExtensions
-	eVerifyPinDataOutput_VerificationKeyArn                                    smithy.SchemaExtensions
-	eVerifyPinDataOutput_VerificationKeyCheckValue                             smithy.SchemaExtensions
-	eVerifyPinDataOutput_EncryptionKeyArn                                      smithy.SchemaExtensions
-	eVerifyPinDataOutput_EncryptionKeyCheckValue                               smithy.SchemaExtensions
+const ns = "com.amazonaws.paymentcryptographydata"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iDecryptData                         = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DecryptData"}
-	iEncryptData                         = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "EncryptData"}
-	iGenerateAs2805KekValidation         = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateAs2805KekValidation"}
-	iGenerateAuthRequestCryptogram       = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateAuthRequestCryptogram"}
-	iGenerateCardValidationData          = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateCardValidationData"}
-	iGenerateMac                         = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateMac"}
-	iGenerateMacEmvPinChange             = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateMacEmvPinChange"}
-	iGeneratePinData                     = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GeneratePinData"}
-	iReEncryptData                       = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ReEncryptData"}
-	iTranslateKeyMaterial                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TranslateKeyMaterial"}
-	iTranslatePinData                    = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TranslatePinData"}
-	iVerifyAuthRequestCryptogram         = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerifyAuthRequestCryptogram"}
-	iVerifyCardValidationData            = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerifyCardValidationData"}
-	iVerifyMac                           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerifyMac"}
-	iVerifyPinData                       = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerifyPinData"}
-	i_PaymentCryptographyDataPlane       = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PaymentCryptographyDataPlane"}
-	iAccessDeniedException               = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "AccessDeniedException"}
-	iAmexAttributes                      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "AmexAttributes"}
-	iAmexCardSecurityCodeVersion1        = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "AmexCardSecurityCodeVersion1"}
-	iAmexCardSecurityCodeVersion2        = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "AmexCardSecurityCodeVersion2"}
-	i_ApplicationCryptogramType          = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ApplicationCryptogramType"}
-	iAs2805KekValidationType             = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "As2805KekValidationType"}
-	iAs2805PekDerivationAttributes       = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "As2805PekDerivationAttributes"}
-	i_As2805RandomKeyMaterial            = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "As2805RandomKeyMaterial"}
-	iAsymmetricEncryptionAttributes      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "AsymmetricEncryptionAttributes"}
-	i_AuthRequestCryptogramType          = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "AuthRequestCryptogramType"}
-	i_AuthResponseValueType              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "AuthResponseValueType"}
-	i_CardExpiryDateType                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CardExpiryDateType"}
-	iCardGenerationAttributes            = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CardGenerationAttributes"}
-	iCardHolderVerificationValue         = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CardHolderVerificationValue"}
-	iCardVerificationAttributes          = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CardVerificationAttributes"}
-	iCardVerificationValue1              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CardVerificationValue1"}
-	iCardVerificationValue2              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CardVerificationValue2"}
-	i_CertificateType                    = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CertificateType"}
-	i_CipherTextType                     = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CipherTextType"}
-	i_CommandMessageDataType             = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CommandMessageDataType"}
-	iCryptogramAuthResponse              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CryptogramAuthResponse"}
-	iCryptogramVerificationArpcMethod1   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CryptogramVerificationArpcMethod1"}
-	iCryptogramVerificationArpcMethod2   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CryptogramVerificationArpcMethod2"}
-	iCurrentPinAttributes                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "CurrentPinAttributes"}
-	i_DecimalizationTableType            = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DecimalizationTableType"}
-	iDerivationMethodAttributes          = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DerivationMethodAttributes"}
-	iDiffieHellmanDerivationData         = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DiffieHellmanDerivationData"}
-	iDiscoverDynamicCardVerificationCode = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DiscoverDynamicCardVerificationCode"}
-	iDukptAttributes                     = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DukptAttributes"}
-	iDukptDerivationAttributes           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DukptDerivationAttributes"}
-	iDukptDerivationType                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DukptDerivationType"}
-	iDukptEncryptionAttributes           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DukptEncryptionAttributes"}
-	iDukptEncryptionMode                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DukptEncryptionMode"}
-	iDukptKeyVariant                     = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DukptKeyVariant"}
-	iDynamicCardVerificationCode         = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DynamicCardVerificationCode"}
-	iDynamicCardVerificationValue        = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DynamicCardVerificationValue"}
-	iEcdhDerivationAttributes            = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "EcdhDerivationAttributes"}
-	iEmv2000Attributes                   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "Emv2000Attributes"}
-	iEmvCommonAttributes                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "EmvCommonAttributes"}
-	iEmvEncryptionAttributes             = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "EmvEncryptionAttributes"}
-	iEmvEncryptionMode                   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "EmvEncryptionMode"}
-	iEmvMajorKeyDerivationMode           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "EmvMajorKeyDerivationMode"}
-	i_EncryptedPinBlockType              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "EncryptedPinBlockType"}
-	iEncryptionDecryptionAttributes      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "EncryptionDecryptionAttributes"}
-	iEncryptionMode                      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "EncryptionMode"}
-	i_HexEvenLengthBetween16And32        = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "HexEvenLengthBetween16And32"}
-	i_HexLength16Or20Or24                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "HexLength16Or20Or24"}
-	i_HexLengthBetween2And4              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "HexLengthBetween2And4"}
-	i_HexLengthBetween2And8              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "HexLengthBetween2And8"}
-	i_HexLengthEquals1                   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "HexLengthEquals1"}
-	i_HexLengthEquals4                   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "HexLengthEquals4"}
-	i_HexLengthEquals8                   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "HexLengthEquals8"}
-	iIbm3624NaturalPin                   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "Ibm3624NaturalPin"}
-	iIbm3624PinFromOffset                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "Ibm3624PinFromOffset"}
-	iIbm3624PinOffset                    = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "Ibm3624PinOffset"}
-	iIbm3624PinVerification              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "Ibm3624PinVerification"}
-	iIbm3624RandomPin                    = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "Ibm3624RandomPin"}
-	iIncomingDiffieHellmanTr31KeyBlock   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "IncomingDiffieHellmanTr31KeyBlock"}
-	iIncomingKeyMaterial                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "IncomingKeyMaterial"}
-	i_InitializationVectorType           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "InitializationVectorType"}
-	i_IntegerRangeBetween0And6           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "IntegerRangeBetween0And6"}
-	i_IntegerRangeBetween3And5Type       = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "IntegerRangeBetween3And5Type"}
-	i_IntegerRangeBetween4And12          = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "IntegerRangeBetween4And12"}
-	i_IntegerRangeBetween4And32          = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "IntegerRangeBetween4And32"}
-	iInternalServerException             = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "InternalServerException"}
-	iKekValidationRequest                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "KekValidationRequest"}
-	iKekValidationResponse               = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "KekValidationResponse"}
-	i_KeyArn                             = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "KeyArn"}
-	i_KeyArnOrKeyAliasType               = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "KeyArnOrKeyAliasType"}
-	i_KeyCheckValue                      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "KeyCheckValue"}
-	i_KeyCheckValueAlgorithm             = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "KeyCheckValueAlgorithm"}
-	iKeyDerivationFunction               = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "KeyDerivationFunction"}
-	iKeyDerivationHashAlgorithm          = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "KeyDerivationHashAlgorithm"}
-	i_KeyMaterial                        = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "KeyMaterial"}
-	iMacAlgorithm                        = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "MacAlgorithm"}
-	iMacAlgorithmDukpt                   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "MacAlgorithmDukpt"}
-	iMacAlgorithmEmv                     = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "MacAlgorithmEmv"}
-	iMacAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "MacAttributes"}
-	i_MacOutputType                      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "MacOutputType"}
-	i_MacType                            = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "MacType"}
-	iMajorKeyDerivationMode              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "MajorKeyDerivationMode"}
-	iMasterCardAttributes                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "MasterCardAttributes"}
-	i_MessageDataType                    = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "MessageDataType"}
-	i_NumberLengthEquals2                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "NumberLengthEquals2"}
-	iOutgoingKeyMaterial                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "OutgoingKeyMaterial"}
-	iOutgoingTr31KeyBlock                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "OutgoingTr31KeyBlock"}
-	iPaddingType                         = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PaddingType"}
-	iPinBlockFormatForEmvPinChange       = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PinBlockFormatForEmvPinChange"}
-	iPinBlockFormatForPinData            = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PinBlockFormatForPinData"}
-	i_PinBlockLengthEquals16             = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PinBlockLengthEquals16"}
-	iPinBlockLengthPosition              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PinBlockLengthPosition"}
-	iPinBlockPaddingType                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PinBlockPaddingType"}
-	i_PinChangeMacOutputType             = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PinChangeMacOutputType"}
-	iPinData                             = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PinData"}
-	iPinGenerationAttributes             = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PinGenerationAttributes"}
-	i_PinOffsetType                      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PinOffsetType"}
-	i_PinValidationDataType              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PinValidationDataType"}
-	iPinVerificationAttributes           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PinVerificationAttributes"}
-	i_PlainTextOutputType                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PlainTextOutputType"}
-	i_PlainTextType                      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PlainTextType"}
-	i_PrimaryAccountNumberType           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "PrimaryAccountNumberType"}
-	i_ProprietaryAuthenticationDataType  = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ProprietaryAuthenticationDataType"}
-	iRandomKeyMaxLength                  = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "RandomKeyMaxLength"}
-	iRandomKeySendVariantMask            = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "RandomKeySendVariantMask"}
-	iReEncryptionAttributes              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ReEncryptionAttributes"}
-	iResourceNotFoundException           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ResourceNotFoundException"}
-	i_ServiceCodeType                    = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ServiceCodeType"}
-	i_SessionDerivationDataType          = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SessionDerivationDataType"}
-	iSessionKeyAmex                      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SessionKeyAmex"}
-	iSessionKeyDerivation                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SessionKeyDerivation"}
-	iSessionKeyDerivationMode            = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SessionKeyDerivationMode"}
-	iSessionKeyDerivationValue           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SessionKeyDerivationValue"}
-	iSessionKeyEmv2000                   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SessionKeyEmv2000"}
-	iSessionKeyEmvCommon                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SessionKeyEmvCommon"}
-	iSessionKeyMastercard                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SessionKeyMastercard"}
-	iSessionKeyUnionPay                  = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SessionKeyUnionPay"}
-	iSessionKeyVisa                      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SessionKeyVisa"}
-	i_SharedInformation                  = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SharedInformation"}
-	iSymmetricEncryptionAttributes       = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SymmetricEncryptionAttributes"}
-	iSymmetricKeyAlgorithm               = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SymmetricKeyAlgorithm"}
-	i_SystemTraceAuditNumberType         = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "SystemTraceAuditNumberType"}
-	iThrottlingException                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ThrottlingException"}
-	i_Tr31WrappedKeyBlock                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "Tr31WrappedKeyBlock"}
-	i_TrackDataType                      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TrackDataType"}
-	i_TransactionAmountType              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TransactionAmountType"}
-	i_TransactionDataType                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TransactionDataType"}
-	iTranslationIsoFormats               = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TranslationIsoFormats"}
-	iTranslationPinDataAs2805Format0     = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TranslationPinDataAs2805Format0"}
-	iTranslationPinDataIsoFormat034      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TranslationPinDataIsoFormat034"}
-	iTranslationPinDataIsoFormat1        = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TranslationPinDataIsoFormat1"}
-	i_ValidationDataType                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ValidationDataType"}
-	iValidationException                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ValidationException"}
-	iValidationExceptionField            = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList       = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ValidationExceptionFieldList"}
-	iVerificationFailedException         = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerificationFailedException"}
-	i_VerificationFailedReason           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerificationFailedReason"}
-	i_VerificationValueType              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerificationValueType"}
-	iVisaAmexDerivationOutputs           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VisaAmexDerivationOutputs"}
-	iVisaAttributes                      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VisaAttributes"}
-	iVisaPin                             = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VisaPin"}
-	iVisaPinVerification                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VisaPinVerification"}
-	iVisaPinVerificationValue            = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VisaPinVerificationValue"}
-	iWrappedKey                          = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "WrappedKey"}
-	iWrappedKeyMaterial                  = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "WrappedKeyMaterial"}
-	i_WrappedKeyMaterialFormat           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "WrappedKeyMaterialFormat"}
-	iWrappedWorkingKey                   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "WrappedWorkingKey"}
-	iDecryptDataInput                    = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DecryptDataInput"}
-	iDecryptDataOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "DecryptDataOutput"}
-	iEncryptDataInput                    = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "EncryptDataInput"}
-	iEncryptDataOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "EncryptDataOutput"}
-	iGenerateAs2805KekValidationInput    = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateAs2805KekValidationInput"}
-	iGenerateAs2805KekValidationOutput   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateAs2805KekValidationOutput"}
-	iGenerateAuthRequestCryptogramInput  = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateAuthRequestCryptogramInput"}
-	iGenerateAuthRequestCryptogramOutput = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateAuthRequestCryptogramOutput"}
-	iGenerateCardValidationDataInput     = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateCardValidationDataInput"}
-	iGenerateCardValidationDataOutput    = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateCardValidationDataOutput"}
-	iGenerateMacEmvPinChangeInput        = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateMacEmvPinChangeInput"}
-	iGenerateMacEmvPinChangeOutput       = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateMacEmvPinChangeOutput"}
-	iGenerateMacInput                    = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateMacInput"}
-	iGenerateMacOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GenerateMacOutput"}
-	iGeneratePinDataInput                = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GeneratePinDataInput"}
-	iGeneratePinDataOutput               = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "GeneratePinDataOutput"}
-	iReEncryptDataInput                  = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ReEncryptDataInput"}
-	iReEncryptDataOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "ReEncryptDataOutput"}
-	iTranslateKeyMaterialInput           = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TranslateKeyMaterialInput"}
-	iTranslateKeyMaterialOutput          = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TranslateKeyMaterialOutput"}
-	iTranslatePinDataInput               = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TranslatePinDataInput"}
-	iTranslatePinDataOutput              = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "TranslatePinDataOutput"}
-	iVerifyAuthRequestCryptogramInput    = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerifyAuthRequestCryptogramInput"}
-	iVerifyAuthRequestCryptogramOutput   = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerifyAuthRequestCryptogramOutput"}
-	iVerifyCardValidationDataInput       = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerifyCardValidationDataInput"}
-	iVerifyCardValidationDataOutput      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerifyCardValidationDataOutput"}
-	iVerifyMacInput                      = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerifyMacInput"}
-	iVerifyMacOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerifyMacOutput"}
-	iVerifyPinDataInput                  = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerifyPinDataInput"}
-	iVerifyPinDataOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.paymentcryptographydata", Name: "VerifyPinDataOutput"}
-	pString                              = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var edXRj,
+	eT9JS,
+	el8A0,
+	eeQy8,
+	e0IGp,
+	e58sK,
+	eyMjO,
+	erTK4,
+	eNBg0,
+	ekgzw,
+	eIRzi,
+	eOgve,
+	eHXhR,
+	eYo4E,
+	eVyky,
+	enXQv,
+	erhKV, exSnA,
+	euUU3, eVSNP, eQU4T, eTuqQ, eowL2, eSxBX, eVhjl,
+	eZK3C, ereBY,
+	ee27G, e9oHw, eb493,
+	els4E,
+	elwp4, e7QzG, eBjyU,
+	eOWVs, ectae, eyxqc,
+	ebsND,
+	eOTQU, eOJvb,
+	e3GK3,
+	epYBV,
+	eKavl,
+	eXLSz, exmzI, eROS5, ejbUC, e2pO8, eQX7L, ehmIo, efkRV,
+	eUB4e, e6Odn, eXqy9, edq0A,
+	e74Ug, eQqMk, eKVaq, efgLi, eF6ab, eT3WJ, eJji0, e6zV7, et86N,
+	eD71c, eufi1, ez1bZ,
+	eFVd5, ebM2C,
+	eEWyk,
+	eJNuy,
+	eKHWx,
+	eWBv5, e5igH, eA06f,
+	eJaEN, ejezX,
+	eZRgO, epH32, eTBEe,
+	efIdO, eeg0e, escao,
+	epVQ2,
+	eIDBj, eQe0X, eGd5p, eEZw7, euu1E, eGb4J,
+	eI3bA, e9ndD,
+	eXime, ew455, eSOgy, ex4vr,
+	enJqM, eu8Fq, eF08O,
+	eq03e, epnDZ, eHi2O, eTw3s,
+	eW9G4, eBbmD, eUq2l, e2Gcd, eIYjf, enNMF,
+	euVRD, erEEb, eOVpw, eOmnD, eGiQ9, epp5J,
+	eVpSr, eQMnc, ehHmJ,
+	eYwb8, ehSOe, eiTkA, eWiGS,
+	e8TZ1, e9OEC, edOjw, e9jqW, ed7Rq,
+	eBDVm, eFkqc, eu2Uf, eUZE0, eyUep,
+	embFQ, eFRMh, eeKhu, eFlll, eGJIW, eXtmM, eM0Rf,
+	eKrdB, er0Ww, eEJ7c, e7KLf, eWrn9,
+	e8NoS, e863R, eUL3u, er4R5, ek5HV, eUZUA, erWCz, eLjFJ,
+	eJHIp, eWAGe, e70dE, edeWD, ext3e, eRr4H, eCjKk,
+	e400Z, eFwpA, eJBvI,
+	eIaP2, eJon5, eKiSP,
+	ed1sX,
+	e6UDD, e8Q0p, e1UW4, ePZy8, eT4bh,
+	earUL, eAJlP, ewZMo, eWtUE, eEp4F, eU2HG, ebzdR, eMZtx, enKxn,
+	exfwZ,
+	eQASj,
+	emJka,
+	esKy1,
+	eHZ5v,
+	ePqwh,
+	eKzd1,
+	ebshT, eC8Tz, e2igB, eJFmT,
+	egeP1, eBKn0, eLehw, eYHya, eblW1,
+	eAYo1, eUEIm, eQ4qE, edgYk, eM1DB,
+	ehbY1, eGUXr, efu7l, eIv96, e6hfA,
+	ebvE6, eMul9, e4M0a, eFHOj,
+	egAiU, erIEa, ei9j3, eg4wL, ehnaw, eLob0, eXRdk, ehoGr, e1UEM,
+	e2RHo, eTWbb,
+	e6bdd,
+	eYY6H,
+	emJ3H,
+	eme9y,
+	ewzpJ,
+	ew1MU, evx6u,
+	e5WeT, eyaRC, es5h5,
+	e1Ehx, elVP2,
+	e1Lvp,
+	ex85s,
+	e2TG2,
+	eCMEb,
+	euEqy, eJ3GO, ecs3u,
+	e336Y, e8eQR, eOjwH, eyR1h,
+	eX9fo,
+	eUr8T, eKcfL, eSftP, eMTan, ebVut, emxFa, eZ7TY, eVTOJ, e5SU1, evn1Y,
+	eAZdr, eq4w4, eHHVs, eqFLm,
+	e0SHM, eaSM0, eHA9g, egaEj, efaIB, eKntE,
+	eqvWt, ePIJE, e0N6g, enmyJ, eLXVc, eleKM,
+	eaptV,
+	eIXDI,
+	eqZvp, egG7V, e2ChO,
+	eEJ5I, eulvW, eZg3Z, eVvC1, exCEp,
+	eEDME,
+	ew10t,
+	eduw8, eEWH7,
+	eKnfw, er0mG,
+	eUuVk, elqsL, e32m1, eQbQs, e7Ki5,
+	ecBZB, eKLop, eB3Np, eRpWm,
+	eBZqB, eT5Bi, eKOCk, eaL25, eMGXa,
+	exxNc,
+	eqAwS, epvBo, evxib,
+	ebQh9, eNL3X, eG93S,
+	eqD0F,
+	eC3Oe, eMe77, eTKvT,
+	eDGDi, e4N7P, eoDqx, e9qf7, eUpJh, efSNQ, easYo,
+	e1GFp,
+	ewktV,
+	elL2K, elvT9, ePKb8,
+	eoJJW,
+	eqUm5,
+	eIl9f,
+	eFXUl,
+	et8Bn, ewXe1, efnqE, ezrAt,
+	eKLNS, eJwGV, eYiIy,
+	eKnZF, eizr8, eG4uk, eVfRi,
+	evunP, ePVt0,
+	eMJjt,
+	eEqXD,
+	e3maZ, e4yfv, e7Xqt,
+	e4Tqe, e18YV, eOagH, eqgut, eJlfC, eiHxe, e7qNi,
+	evBnL, e2Xac, erZUT, eYgmi, eESnN, eRY9t, enq8z,
+	ef38K, eWjmX, edoOU,
+	erRKS, ed8dA, eQgNK, eWPlC,
+	eG7pS, e1Op8, ei5HJ, edUUn,
+	eoJwA, egmdc, eWDlw, eYmg9, egpVp,
+	eGkY8, eJFRD, eGyff, eEpf2,
+	eGO7x, esSPo, e79wd,
+	eRANl,
+	e9hw5, e5PNK, eBisa, eT5mL,
+	eMdwD, emAL1, e3CcV, edRhz, ec3aO, eykn2, ewUMP, enzKr, ejOoQ, e5n3S,
+	eFs7R,
+	eOkKV, emGb8,
+	e60gB,
+	eB8Ai,
+	eaIKE,
+	en1wB,
+	eW91t, el1OR, eUbW1, ehV1Z, eXpmL, e2EdU,
+	e24LA, ecGy2,
+	e3VcZ, eNmHG,
+	elMTB,
+	eXfjY,
+	eOfYK, eCVAt, egzqr,
+	eaupK, eOi8Z, efV2R,
+	ein10, efRly,
+	edVVm, e5hRK, em68z,
+	esa5S,
+	eB3kw,
+	ekDNw, egVkz, edUkQ, eH8oE, eQrSZ,
+	eEZlf, eclPe, eHUCB, eSB8I, eyvR7, eJVYe, eBHac,
+	e30nd, er5K2,
+	e9HYQ, eupv5, eWxIY,
+	eylOG, erfx5, eyCAI,
+	eva2k, eHLZg, eS2o9,
+	eQI9W, ehast, ehKt3,
+	eKvZp,
+	eYimQ, e3z77, evkcv, eIOaF,
+	eLczC, et2IA, ePi89, e0OLX, e1Cdb,
+	eLIcE, ePxrS, eYdER, eglb9,
+	ebw48, e4OQU, eGX1H, eDWuy, ecoTm,
+	eXWgY, eBzI7, eXdy0, efKyS,
+	eIPEI, ea5RB, eDwqB, eTsuh,
+	eQDOW, eBF7z, ehOlA, eWczL, e23Dq,
+	ejRqJ, eN1Qv, eBcpq, eMqwU, ePVbG,
+	ehurR, eLlhQ, eeA3e, eZtrs,
+	eg7dx, etSJl, e0L7s, e2DZt, ebQ4N,
+	eXwfd, eTQU9, eVCTm, e8ppf,
+	eKmTM, epGi9, eSNDz, ei9lH, eu6q1, e7tda, e4RHe, eCNpa,
+	e4BXM, eM8IO, eeunH, eaFF1, eyKUE, eYZ6r, ex40X, eHa0V, eRnpp, eEK2L,
+	eusjl, eNBXD, eG7QJ, ejaZ0, eASuc,
+	eXmFH, eH3Lp, e1IxQ, eGoF1,
+	eOwCE, eza42, eiZ7v, eDfS8, eAJNk, ep3jw, ei7TJ, e2Zik,
+	eoxa5, eDsSp, eHe2g, ej7BI, e5ver, ee86C, eBbOy,
+	ea4Qz, eMMpe, etKqX, emMAL, ermqk, esg3r, eED4F, eSdQn,
+	eCB6L, ez4pJ, eUhRM, ezBcg,
+	eISvm, eLGYZ, eYcWM, e0cWf,
+	eSKhq, eyIfV,
+	eUeOB, e8VTj, eSU27, eEITZ, eeCm2, eSwG3, eyjD0, eRo2J, eleoP, e57yW, esXbI,
+	eTU1n, eskXJ, esBAS, ewyvA,
+	eYRIU, eGZ1n, eRijz, evRBW, eIr8y, e6Aix, ewARv,
+	eESDO, eBBtT, ebatj, egnUc,
+	ehxGi, eqt3n, eYjtF, eBMrt, e3Vyy,
+	eBmKX, eCepn, e5UXV,
+	e9jqV, eMyfr, e95kR, ev1kY, euyEJ, exS4L,
+	escJa, eSUya, ejK7x,
+	eK7cM, eL9q6, egGyq, ejQSK, ejKWp, elJBf, e9kHJ, ettC9, eb8be, eJQh3,
+	e1jo5, ezS8g, eKkJr, eo47p, e7Iub smithy.SchemaExtensions
+
+var idXRj = n("DecryptData")
+var iT9JS = n("EncryptData")
+var il8A0 = n("GenerateAs2805KekValidation")
+var ieQy8 = n("GenerateAuthRequestCryptogram")
+var i0IGp = n("GenerateCardValidationData")
+var i58sK = n("GenerateMac")
+var iyMjO = n("GenerateMacEmvPinChange")
+var irTK4 = n("GeneratePinData")
+var iNBg0 = n("ReEncryptData")
+var ikgzw = n("TranslateKeyMaterial")
+var iIRzi = n("TranslatePinData")
+var iOgve = n("VerifyAuthRequestCryptogram")
+var iHXhR = n("VerifyCardValidationData")
+var iYo4E = n("VerifyMac")
+var iVyky = n("VerifyPinData")
+var inXQv = n("PaymentCryptographyDataPlane")
+var irhKV = n("AccessDeniedException")
+var iuUU3 = n("AmexAttributes")
+var iZK3C = n("AmexCardSecurityCodeVersion1")
+var ie27G = n("AmexCardSecurityCodeVersion2")
+var ils4E = n("ApplicationCryptogramType")
+var ilwp4 = n("As2805KekValidationType")
+var iOWVs = n("As2805PekDerivationAttributes")
+var ibsND = n("As2805RandomKeyMaterial")
+var iOTQU = n("AsymmetricEncryptionAttributes")
+var i3GK3 = n("AuthRequestCryptogramType")
+var ipYBV = n("AuthResponseValueType")
+var iKavl = n("CardExpiryDateType")
+var iXLSz = n("CardGenerationAttributes")
+var iUB4e = n("CardHolderVerificationValue")
+var i74Ug = n("CardVerificationAttributes")
+var iD71c = n("CardVerificationValue1")
+var iFVd5 = n("CardVerificationValue2")
+var iEWyk = n("CertificateType")
+var iJNuy = n("CipherTextType")
+var iKHWx = n("CommandMessageDataType")
+var iWBv5 = n("CryptogramAuthResponse")
+var iJaEN = n("CryptogramVerificationArpcMethod1")
+var iZRgO = n("CryptogramVerificationArpcMethod2")
+var ifIdO = n("CurrentPinAttributes")
+var ipVQ2 = n("DecimalizationTableType")
+var iIDBj = n("DerivationMethodAttributes")
+var iI3bA = n("DiffieHellmanDerivationData")
+var iXime = n("DiscoverDynamicCardVerificationCode")
+var inJqM = n("DukptAttributes")
+var iq03e = n("DukptDerivationAttributes")
+var iW9G4 = n("DukptDerivationType")
+var iuVRD = n("DukptEncryptionAttributes")
+var iVpSr = n("DukptEncryptionMode")
+var iYwb8 = n("DukptKeyVariant")
+var i8TZ1 = n("DynamicCardVerificationCode")
+var iBDVm = n("DynamicCardVerificationValue")
+var imbFQ = n("EcdhDerivationAttributes")
+var iKrdB = n("Emv2000Attributes")
+var i8NoS = n("EmvCommonAttributes")
+var iJHIp = n("EmvEncryptionAttributes")
+var i400Z = n("EmvEncryptionMode")
+var iIaP2 = n("EmvMajorKeyDerivationMode")
+var id1sX = n("EncryptedPinBlockType")
+var i6UDD = n("EncryptionDecryptionAttributes")
+var iarUL = n("EncryptionMode")
+var ixfwZ = n("HexEvenLengthBetween16And32")
+var iQASj = n("HexLength16Or20Or24")
+var imJka = n("HexLengthBetween2And4")
+var isKy1 = n("HexLengthBetween2And8")
+var iHZ5v = n("HexLengthEquals1")
+var iPqwh = n("HexLengthEquals4")
+var iKzd1 = n("HexLengthEquals8")
+var ibshT = n("Ibm3624NaturalPin")
+var igeP1 = n("Ibm3624PinFromOffset")
+var iAYo1 = n("Ibm3624PinOffset")
+var ihbY1 = n("Ibm3624PinVerification")
+var ibvE6 = n("Ibm3624RandomPin")
+var igAiU = n("IncomingDiffieHellmanTr31KeyBlock")
+var i2RHo = n("IncomingKeyMaterial")
+var i6bdd = n("InitializationVectorType")
+var iYY6H = n("IntegerRangeBetween0And6")
+var imJ3H = n("IntegerRangeBetween3And5Type")
+var ime9y = n("IntegerRangeBetween4And12")
+var iwzpJ = n("IntegerRangeBetween4And32")
+var iw1MU = n("InternalServerException")
+var i5WeT = n("KekValidationRequest")
+var i1Ehx = n("KekValidationResponse")
+var i1Lvp = n("KeyArn")
+var ix85s = n("KeyArnOrKeyAliasType")
+var i2TG2 = n("KeyCheckValue")
+var iCMEb = n("KeyCheckValueAlgorithm")
+var iuEqy = n("KeyDerivationFunction")
+var i336Y = n("KeyDerivationHashAlgorithm")
+var iX9fo = n("KeyMaterial")
+var iUr8T = n("MacAlgorithm")
+var iAZdr = n("MacAlgorithmDukpt")
+var i0SHM = n("MacAlgorithmEmv")
+var iqvWt = n("MacAttributes")
+var iaptV = n("MacOutputType")
+var iIXDI = n("MacType")
+var iqZvp = n("MajorKeyDerivationMode")
+var iEJ5I = n("MasterCardAttributes")
+var iEDME = n("MessageDataType")
+var iw10t = n("NumberLengthEquals2")
+var iduw8 = n("OutgoingKeyMaterial")
+var iKnfw = n("OutgoingTr31KeyBlock")
+var iUuVk = n("PaddingType")
+var icBZB = n("PinBlockFormatForEmvPinChange")
+var iBZqB = n("PinBlockFormatForPinData")
+var ixxNc = n("PinBlockLengthEquals16")
+var iqAwS = n("PinBlockLengthPosition")
+var ibQh9 = n("PinBlockPaddingType")
+var iqD0F = n("PinChangeMacOutputType")
+var iC3Oe = n("PinData")
+var iDGDi = n("PinGenerationAttributes")
+var i1GFp = n("PinOffsetType")
+var iwktV = n("PinValidationDataType")
+var ilL2K = n("PinVerificationAttributes")
+var ioJJW = n("PlainTextOutputType")
+var iqUm5 = n("PlainTextType")
+var iIl9f = n("PrimaryAccountNumberType")
+var iFXUl = n("ProprietaryAuthenticationDataType")
+var it8Bn = n("RandomKeyMaxLength")
+var iKLNS = n("RandomKeySendVariantMask")
+var iKnZF = n("ReEncryptionAttributes")
+var ivunP = n("ResourceNotFoundException")
+var iMJjt = n("ServiceCodeType")
+var iEqXD = n("SessionDerivationDataType")
+var i3maZ = n("SessionKeyAmex")
+var i4Tqe = n("SessionKeyDerivation")
+var ivBnL = n("SessionKeyDerivationMode")
+var if38K = n("SessionKeyDerivationValue")
+var irRKS = n("SessionKeyEmv2000")
+var iG7pS = n("SessionKeyEmvCommon")
+var ioJwA = n("SessionKeyMastercard")
+var iGkY8 = n("SessionKeyUnionPay")
+var iGO7x = n("SessionKeyVisa")
+var iRANl = n("SharedInformation")
+var i9hw5 = n("SymmetricEncryptionAttributes")
+var iMdwD = n("SymmetricKeyAlgorithm")
+var iFs7R = n("SystemTraceAuditNumberType")
+var iOkKV = n("ThrottlingException")
+var i60gB = n("Tr31WrappedKeyBlock")
+var iB8Ai = n("TrackDataType")
+var iaIKE = n("TransactionAmountType")
+var in1wB = n("TransactionDataType")
+var iW91t = n("TranslationIsoFormats")
+var i24LA = n("TranslationPinDataAs2805Format0")
+var i3VcZ = n("TranslationPinDataIsoFormat034")
+var ilMTB = n("TranslationPinDataIsoFormat1")
+var iXfjY = n("ValidationDataType")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var idVVm = n("VerificationFailedException")
+var isa5S = n("VerificationFailedReason")
+var iB3kw = n("VerificationValueType")
+var ikDNw = n("VisaAmexDerivationOutputs")
+var iEZlf = n("VisaAttributes")
+var i30nd = n("VisaPin")
+var i9HYQ = n("VisaPinVerification")
+var iylOG = n("VisaPinVerificationValue")
+var iva2k = n("WrappedKey")
+var iQI9W = n("WrappedKeyMaterial")
+var iKvZp = n("WrappedKeyMaterialFormat")
+var iYimQ = n("WrappedWorkingKey")
+var iLczC = n("DecryptDataInput")
+var iLIcE = n("DecryptDataOutput")
+var ibw48 = n("EncryptDataInput")
+var iXWgY = n("EncryptDataOutput")
+var iIPEI = n("GenerateAs2805KekValidationInput")
+var iQDOW = n("GenerateAs2805KekValidationOutput")
+var ijRqJ = n("GenerateAuthRequestCryptogramInput")
+var ihurR = n("GenerateAuthRequestCryptogramOutput")
+var ig7dx = n("GenerateCardValidationDataInput")
+var iXwfd = n("GenerateCardValidationDataOutput")
+var iKmTM = n("GenerateMacEmvPinChangeInput")
+var i4BXM = n("GenerateMacEmvPinChangeOutput")
+var iusjl = n("GenerateMacInput")
+var iXmFH = n("GenerateMacOutput")
+var iOwCE = n("GeneratePinDataInput")
+var ioxa5 = n("GeneratePinDataOutput")
+var ia4Qz = n("ReEncryptDataInput")
+var iCB6L = n("ReEncryptDataOutput")
+var iISvm = n("TranslateKeyMaterialInput")
+var iSKhq = n("TranslateKeyMaterialOutput")
+var iUeOB = n("TranslatePinDataInput")
+var iTU1n = n("TranslatePinDataOutput")
+var iYRIU = n("VerifyAuthRequestCryptogramInput")
+var iESDO = n("VerifyAuthRequestCryptogramOutput")
+var ihxGi = n("VerifyCardValidationDataInput")
+var iBmKX = n("VerifyCardValidationDataOutput")
+var i9jqV = n("VerifyMacInput")
+var iscJa = n("VerifyMacOutput")
+var iK7cM = n("VerifyPinDataInput")
+var i1jo5 = n("VerifyPinDataOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/keys/{KeyIdentifier}/decrypt",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/keys/{KeyIdentifier}/encrypt",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/as2805kekvalidation/generate",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/cryptogram/generate",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/cardvalidationdata/generate",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/mac/generate",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/macemvpinchange/generate",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/pindata/generate",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/keys/{IncomingKeyIdentifier}/reencrypt",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/keymaterial/translate",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/pindata/translate",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/cryptogram/verify",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/cardvalidationdata/verify",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/mac/verify",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/pindata/verify",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mAmexAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sAmexAttributes_MajorKeyDerivationMode, &sAmexAttributes_PrimaryAccountNumber, &sAmexAttributes_PanSequenceNumber, &sAmexAttributes_ApplicationTransactionCounter, &sAmexAttributes_AuthorizationRequestKeyIdentifier, &sAmexAttributes_CurrentPinAttributes}}
-var mAmexCardSecurityCodeVersion1 = smithy.SchemaMembers{List: []*smithy.Schema{&sAmexCardSecurityCodeVersion1_CardExpiryDate}}
-var mAmexCardSecurityCodeVersion2 = smithy.SchemaMembers{List: []*smithy.Schema{&sAmexCardSecurityCodeVersion2_CardExpiryDate, &sAmexCardSecurityCodeVersion2_ServiceCode}}
-var mAs2805KekValidationType = smithy.SchemaMembers{List: []*smithy.Schema{&sAs2805KekValidationType_KekValidationRequest, &sAs2805KekValidationType_KekValidationResponse}}
-var mAs2805PekDerivationAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sAs2805PekDerivationAttributes_SystemTraceAuditNumber, &sAs2805PekDerivationAttributes_TransactionAmount}}
-var mAsymmetricEncryptionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sAsymmetricEncryptionAttributes_PaddingType}}
-var mCardGenerationAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sCardGenerationAttributes_AmexCardSecurityCodeVersion1, &sCardGenerationAttributes_AmexCardSecurityCodeVersion2, &sCardGenerationAttributes_CardVerificationValue1, &sCardGenerationAttributes_CardVerificationValue2, &sCardGenerationAttributes_CardHolderVerificationValue, &sCardGenerationAttributes_DynamicCardVerificationCode, &sCardGenerationAttributes_DynamicCardVerificationValue}}
-var mCardHolderVerificationValue = smithy.SchemaMembers{List: []*smithy.Schema{&sCardHolderVerificationValue_UnpredictableNumber, &sCardHolderVerificationValue_PanSequenceNumber, &sCardHolderVerificationValue_ApplicationTransactionCounter}}
-var mCardVerificationAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sCardVerificationAttributes_AmexCardSecurityCodeVersion1, &sCardVerificationAttributes_AmexCardSecurityCodeVersion2, &sCardVerificationAttributes_CardVerificationValue1, &sCardVerificationAttributes_CardVerificationValue2, &sCardVerificationAttributes_CardHolderVerificationValue, &sCardVerificationAttributes_DynamicCardVerificationCode, &sCardVerificationAttributes_DynamicCardVerificationValue, &sCardVerificationAttributes_DiscoverDynamicCardVerificationCode}}
-var mCardVerificationValue1 = smithy.SchemaMembers{List: []*smithy.Schema{&sCardVerificationValue1_CardExpiryDate, &sCardVerificationValue1_ServiceCode}}
-var mCardVerificationValue2 = smithy.SchemaMembers{List: []*smithy.Schema{&sCardVerificationValue2_CardExpiryDate}}
-var mCryptogramAuthResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCryptogramAuthResponse_ArpcMethod1, &sCryptogramAuthResponse_ArpcMethod2}}
-var mCryptogramVerificationArpcMethod1 = smithy.SchemaMembers{List: []*smithy.Schema{&sCryptogramVerificationArpcMethod1_AuthResponseCode}}
-var mCryptogramVerificationArpcMethod2 = smithy.SchemaMembers{List: []*smithy.Schema{&sCryptogramVerificationArpcMethod2_CardStatusUpdate, &sCryptogramVerificationArpcMethod2_ProprietaryAuthenticationData}}
-var mCurrentPinAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sCurrentPinAttributes_CurrentPinPekIdentifier, &sCurrentPinAttributes_CurrentEncryptedPinBlock}}
-var mDerivationMethodAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDerivationMethodAttributes_EmvCommon, &sDerivationMethodAttributes_Amex, &sDerivationMethodAttributes_Visa, &sDerivationMethodAttributes_Emv2000, &sDerivationMethodAttributes_Mastercard}}
-var mDiffieHellmanDerivationData = smithy.SchemaMembers{List: []*smithy.Schema{&sDiffieHellmanDerivationData_SharedInformation}}
-var mDiscoverDynamicCardVerificationCode = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscoverDynamicCardVerificationCode_CardExpiryDate, &sDiscoverDynamicCardVerificationCode_UnpredictableNumber, &sDiscoverDynamicCardVerificationCode_ApplicationTransactionCounter}}
-var mDukptAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDukptAttributes_KeySerialNumber, &sDukptAttributes_DukptDerivationType}}
-var mDukptDerivationAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDukptDerivationAttributes_KeySerialNumber, &sDukptDerivationAttributes_DukptKeyDerivationType, &sDukptDerivationAttributes_DukptKeyVariant}}
-var mDukptDerivationType = smithy.SchemaMembers{List: []*smithy.Schema{&sDukptDerivationType_TDES_2KEY, &sDukptDerivationType_TDES_3KEY, &sDukptDerivationType_AES_128, &sDukptDerivationType_AES_192, &sDukptDerivationType_AES_256}}
-var mDukptEncryptionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sDukptEncryptionAttributes_KeySerialNumber, &sDukptEncryptionAttributes_Mode, &sDukptEncryptionAttributes_DukptKeyDerivationType, &sDukptEncryptionAttributes_DukptKeyVariant, &sDukptEncryptionAttributes_InitializationVector}}
-var mDukptEncryptionMode = smithy.SchemaMembers{List: []*smithy.Schema{&sDukptEncryptionMode_ECB, &sDukptEncryptionMode_CBC}}
-var mDukptKeyVariant = smithy.SchemaMembers{List: []*smithy.Schema{&sDukptKeyVariant_BIDIRECTIONAL, &sDukptKeyVariant_REQUEST, &sDukptKeyVariant_RESPONSE}}
-var mDynamicCardVerificationCode = smithy.SchemaMembers{List: []*smithy.Schema{&sDynamicCardVerificationCode_UnpredictableNumber, &sDynamicCardVerificationCode_PanSequenceNumber, &sDynamicCardVerificationCode_ApplicationTransactionCounter, &sDynamicCardVerificationCode_TrackData}}
-var mDynamicCardVerificationValue = smithy.SchemaMembers{List: []*smithy.Schema{&sDynamicCardVerificationValue_PanSequenceNumber, &sDynamicCardVerificationValue_CardExpiryDate, &sDynamicCardVerificationValue_ServiceCode, &sDynamicCardVerificationValue_ApplicationTransactionCounter}}
-var mEcdhDerivationAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sEcdhDerivationAttributes_CertificateAuthorityPublicKeyIdentifier, &sEcdhDerivationAttributes_PublicKeyCertificate, &sEcdhDerivationAttributes_KeyAlgorithm, &sEcdhDerivationAttributes_KeyDerivationFunction, &sEcdhDerivationAttributes_KeyDerivationHashAlgorithm, &sEcdhDerivationAttributes_SharedInformation}}
-var mEmv2000Attributes = smithy.SchemaMembers{List: []*smithy.Schema{&sEmv2000Attributes_MajorKeyDerivationMode, &sEmv2000Attributes_PrimaryAccountNumber, &sEmv2000Attributes_PanSequenceNumber, &sEmv2000Attributes_ApplicationTransactionCounter}}
-var mEmvCommonAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sEmvCommonAttributes_MajorKeyDerivationMode, &sEmvCommonAttributes_PrimaryAccountNumber, &sEmvCommonAttributes_PanSequenceNumber, &sEmvCommonAttributes_ApplicationCryptogram, &sEmvCommonAttributes_Mode, &sEmvCommonAttributes_PinBlockPaddingType, &sEmvCommonAttributes_PinBlockLengthPosition}}
-var mEmvEncryptionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sEmvEncryptionAttributes_MajorKeyDerivationMode, &sEmvEncryptionAttributes_PrimaryAccountNumber, &sEmvEncryptionAttributes_PanSequenceNumber, &sEmvEncryptionAttributes_SessionDerivationData, &sEmvEncryptionAttributes_Mode, &sEmvEncryptionAttributes_InitializationVector}}
-var mEmvEncryptionMode = smithy.SchemaMembers{List: []*smithy.Schema{&sEmvEncryptionMode_ECB, &sEmvEncryptionMode_CBC}}
-var mEmvMajorKeyDerivationMode = smithy.SchemaMembers{List: []*smithy.Schema{&sEmvMajorKeyDerivationMode_EMV_OPTION_A, &sEmvMajorKeyDerivationMode_EMV_OPTION_B}}
-var mEncryptionDecryptionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionDecryptionAttributes_Symmetric, &sEncryptionDecryptionAttributes_Asymmetric, &sEncryptionDecryptionAttributes_Dukpt, &sEncryptionDecryptionAttributes_Emv}}
-var mEncryptionMode = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionMode_ECB, &sEncryptionMode_CBC, &sEncryptionMode_CFB, &sEncryptionMode_CFB1, &sEncryptionMode_CFB8, &sEncryptionMode_CFB64, &sEncryptionMode_CFB128, &sEncryptionMode_OFB}}
-var mIbm3624NaturalPin = smithy.SchemaMembers{List: []*smithy.Schema{&sIbm3624NaturalPin_DecimalizationTable, &sIbm3624NaturalPin_PinValidationDataPadCharacter, &sIbm3624NaturalPin_PinValidationData}}
-var mIbm3624PinFromOffset = smithy.SchemaMembers{List: []*smithy.Schema{&sIbm3624PinFromOffset_DecimalizationTable, &sIbm3624PinFromOffset_PinValidationDataPadCharacter, &sIbm3624PinFromOffset_PinValidationData, &sIbm3624PinFromOffset_PinOffset}}
-var mIbm3624PinOffset = smithy.SchemaMembers{List: []*smithy.Schema{&sIbm3624PinOffset_EncryptedPinBlock, &sIbm3624PinOffset_DecimalizationTable, &sIbm3624PinOffset_PinValidationDataPadCharacter, &sIbm3624PinOffset_PinValidationData}}
-var mIbm3624PinVerification = smithy.SchemaMembers{List: []*smithy.Schema{&sIbm3624PinVerification_DecimalizationTable, &sIbm3624PinVerification_PinValidationDataPadCharacter, &sIbm3624PinVerification_PinValidationData, &sIbm3624PinVerification_PinOffset}}
-var mIbm3624RandomPin = smithy.SchemaMembers{List: []*smithy.Schema{&sIbm3624RandomPin_DecimalizationTable, &sIbm3624RandomPin_PinValidationDataPadCharacter, &sIbm3624RandomPin_PinValidationData}}
-var mIncomingDiffieHellmanTr31KeyBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sIncomingDiffieHellmanTr31KeyBlock_PrivateKeyIdentifier, &sIncomingDiffieHellmanTr31KeyBlock_CertificateAuthorityPublicKeyIdentifier, &sIncomingDiffieHellmanTr31KeyBlock_PublicKeyCertificate, &sIncomingDiffieHellmanTr31KeyBlock_DeriveKeyAlgorithm, &sIncomingDiffieHellmanTr31KeyBlock_KeyDerivationFunction, &sIncomingDiffieHellmanTr31KeyBlock_KeyDerivationHashAlgorithm, &sIncomingDiffieHellmanTr31KeyBlock_DerivationData, &sIncomingDiffieHellmanTr31KeyBlock_WrappedKeyBlock}}
-var mIncomingKeyMaterial = smithy.SchemaMembers{List: []*smithy.Schema{&sIncomingKeyMaterial_DiffieHellmanTr31KeyBlock}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
-var mKekValidationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sKekValidationRequest_DeriveKeyAlgorithm, &sKekValidationRequest_RandomKeyMaxLength}}
-var mKekValidationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sKekValidationResponse_RandomKeySend}}
-var mKeyDerivationFunction = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyDerivationFunction_NIST_SP800, &sKeyDerivationFunction_ANSI_X963}}
-var mKeyDerivationHashAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sKeyDerivationHashAlgorithm_SHA_256, &sKeyDerivationHashAlgorithm_SHA_384, &sKeyDerivationHashAlgorithm_SHA_512}}
-var mMacAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sMacAlgorithm_ISO9797_ALGORITHM1, &sMacAlgorithm_ISO9797_ALGORITHM3, &sMacAlgorithm_CMAC, &sMacAlgorithm_HMAC, &sMacAlgorithm_HMAC_SHA224, &sMacAlgorithm_HMAC_SHA256, &sMacAlgorithm_HMAC_SHA384, &sMacAlgorithm_HMAC_SHA512, &sMacAlgorithm_AS2805_4_1}, Hash: &hMacAlgorithm}
-var mMacAlgorithmDukpt = smithy.SchemaMembers{List: []*smithy.Schema{&sMacAlgorithmDukpt_KeySerialNumber, &sMacAlgorithmDukpt_DukptKeyVariant, &sMacAlgorithmDukpt_DukptDerivationType}}
-var mMacAlgorithmEmv = smithy.SchemaMembers{List: []*smithy.Schema{&sMacAlgorithmEmv_MajorKeyDerivationMode, &sMacAlgorithmEmv_PrimaryAccountNumber, &sMacAlgorithmEmv_PanSequenceNumber, &sMacAlgorithmEmv_SessionKeyDerivationMode, &sMacAlgorithmEmv_SessionKeyDerivationValue}}
-var mMacAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sMacAttributes_Algorithm, &sMacAttributes_EmvMac, &sMacAttributes_DukptIso9797Algorithm1, &sMacAttributes_DukptIso9797Algorithm3, &sMacAttributes_DukptCmac}}
-var mMajorKeyDerivationMode = smithy.SchemaMembers{List: []*smithy.Schema{&sMajorKeyDerivationMode_EMV_OPTION_A, &sMajorKeyDerivationMode_EMV_OPTION_B}}
-var mMasterCardAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sMasterCardAttributes_MajorKeyDerivationMode, &sMasterCardAttributes_PrimaryAccountNumber, &sMasterCardAttributes_PanSequenceNumber, &sMasterCardAttributes_ApplicationCryptogram}}
-var mOutgoingKeyMaterial = smithy.SchemaMembers{List: []*smithy.Schema{&sOutgoingKeyMaterial_Tr31KeyBlock}}
-var mOutgoingTr31KeyBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sOutgoingTr31KeyBlock_WrappingKeyIdentifier}}
-var mPaddingType = smithy.SchemaMembers{List: []*smithy.Schema{&sPaddingType_PKCS1, &sPaddingType_OAEP_SHA1, &sPaddingType_OAEP_SHA256, &sPaddingType_OAEP_SHA512}}
-var mPinBlockFormatForEmvPinChange = smithy.SchemaMembers{List: []*smithy.Schema{&sPinBlockFormatForEmvPinChange_ISO_FORMAT_0, &sPinBlockFormatForEmvPinChange_ISO_FORMAT_1, &sPinBlockFormatForEmvPinChange_ISO_FORMAT_3}}
-var mPinBlockFormatForPinData = smithy.SchemaMembers{List: []*smithy.Schema{&sPinBlockFormatForPinData_ISO_FORMAT_0, &sPinBlockFormatForPinData_ISO_FORMAT_1, &sPinBlockFormatForPinData_ISO_FORMAT_3, &sPinBlockFormatForPinData_ISO_FORMAT_4}}
-var mPinBlockLengthPosition = smithy.SchemaMembers{List: []*smithy.Schema{&sPinBlockLengthPosition_NONE, &sPinBlockLengthPosition_FRONT_OF_PIN_BLOCK}}
-var mPinBlockPaddingType = smithy.SchemaMembers{List: []*smithy.Schema{&sPinBlockPaddingType_NO_PADDING, &sPinBlockPaddingType_ISO_IEC_7816_4}}
-var mPinData = smithy.SchemaMembers{List: []*smithy.Schema{&sPinData_PinOffset, &sPinData_VerificationValue}}
-var mPinGenerationAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sPinGenerationAttributes_VisaPin, &sPinGenerationAttributes_VisaPinVerificationValue, &sPinGenerationAttributes_Ibm3624PinOffset, &sPinGenerationAttributes_Ibm3624NaturalPin, &sPinGenerationAttributes_Ibm3624RandomPin, &sPinGenerationAttributes_Ibm3624PinFromOffset}}
-var mPinVerificationAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sPinVerificationAttributes_VisaPin, &sPinVerificationAttributes_Ibm3624Pin}}
-var mRandomKeyMaxLength = smithy.SchemaMembers{List: []*smithy.Schema{&sRandomKeyMaxLength_BYTES_8, &sRandomKeyMaxLength_BYTES_16, &sRandomKeyMaxLength_BYTES_24}}
-var mRandomKeySendVariantMask = smithy.SchemaMembers{List: []*smithy.Schema{&sRandomKeySendVariantMask_VARIANT_MASK_82C0, &sRandomKeySendVariantMask_VARIANT_MASK_82}}
-var mReEncryptionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sReEncryptionAttributes_Symmetric, &sReEncryptionAttributes_Asymmetric, &sReEncryptionAttributes_Dukpt}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_ResourceId}}
-var mSessionKeyAmex = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionKeyAmex_PrimaryAccountNumber, &sSessionKeyAmex_PanSequenceNumber}}
-var mSessionKeyDerivation = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionKeyDerivation_EmvCommon, &sSessionKeyDerivation_Mastercard, &sSessionKeyDerivation_Emv2000, &sSessionKeyDerivation_Amex, &sSessionKeyDerivation_Visa, &sSessionKeyDerivation_UnionPay}}
-var mSessionKeyDerivationMode = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionKeyDerivationMode_EMV_COMMON_SESSION_KEY, &sSessionKeyDerivationMode_EMV2000, &sSessionKeyDerivationMode_AMEX, &sSessionKeyDerivationMode_MASTERCARD_SESSION_KEY, &sSessionKeyDerivationMode_VISA, &sSessionKeyDerivationMode_UNION_PAY}}
-var mSessionKeyDerivationValue = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionKeyDerivationValue_ApplicationCryptogram, &sSessionKeyDerivationValue_ApplicationTransactionCounter}}
-var mSessionKeyEmv2000 = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionKeyEmv2000_PrimaryAccountNumber, &sSessionKeyEmv2000_PanSequenceNumber, &sSessionKeyEmv2000_ApplicationTransactionCounter}}
-var mSessionKeyEmvCommon = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionKeyEmvCommon_PrimaryAccountNumber, &sSessionKeyEmvCommon_PanSequenceNumber, &sSessionKeyEmvCommon_ApplicationTransactionCounter}}
-var mSessionKeyMastercard = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionKeyMastercard_PrimaryAccountNumber, &sSessionKeyMastercard_PanSequenceNumber, &sSessionKeyMastercard_ApplicationTransactionCounter, &sSessionKeyMastercard_UnpredictableNumber}}
-var mSessionKeyUnionPay = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionKeyUnionPay_PrimaryAccountNumber, &sSessionKeyUnionPay_PanSequenceNumber, &sSessionKeyUnionPay_ApplicationTransactionCounter}}
-var mSessionKeyVisa = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionKeyVisa_PrimaryAccountNumber, &sSessionKeyVisa_PanSequenceNumber}}
-var mSymmetricEncryptionAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sSymmetricEncryptionAttributes_Mode, &sSymmetricEncryptionAttributes_InitializationVector, &sSymmetricEncryptionAttributes_PaddingType}}
-var mSymmetricKeyAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sSymmetricKeyAlgorithm_TDES_2KEY, &sSymmetricKeyAlgorithm_TDES_3KEY, &sSymmetricKeyAlgorithm_AES_128, &sSymmetricKeyAlgorithm_AES_192, &sSymmetricKeyAlgorithm_AES_256, &sSymmetricKeyAlgorithm_HMAC_SHA256, &sSymmetricKeyAlgorithm_HMAC_SHA384, &sSymmetricKeyAlgorithm_HMAC_SHA512, &sSymmetricKeyAlgorithm_HMAC_SHA224}, Hash: &hSymmetricKeyAlgorithm}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
-var mTranslationIsoFormats = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslationIsoFormats_IsoFormat0, &sTranslationIsoFormats_IsoFormat1, &sTranslationIsoFormats_IsoFormat3, &sTranslationIsoFormats_IsoFormat4, &sTranslationIsoFormats_As2805Format0}}
-var mTranslationPinDataAs2805Format0 = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslationPinDataAs2805Format0_PrimaryAccountNumber}}
-var mTranslationPinDataIsoFormat034 = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslationPinDataIsoFormat034_PrimaryAccountNumber}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_path, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mVerificationFailedException = smithy.SchemaMembers{List: []*smithy.Schema{&sVerificationFailedException_Reason, &sVerificationFailedException_Message}}
-var mVisaAmexDerivationOutputs = smithy.SchemaMembers{List: []*smithy.Schema{&sVisaAmexDerivationOutputs_AuthorizationRequestKeyArn, &sVisaAmexDerivationOutputs_AuthorizationRequestKeyCheckValue, &sVisaAmexDerivationOutputs_CurrentPinPekArn, &sVisaAmexDerivationOutputs_CurrentPinPekKeyCheckValue}}
-var mVisaAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sVisaAttributes_MajorKeyDerivationMode, &sVisaAttributes_PrimaryAccountNumber, &sVisaAttributes_PanSequenceNumber, &sVisaAttributes_ApplicationTransactionCounter, &sVisaAttributes_AuthorizationRequestKeyIdentifier, &sVisaAttributes_CurrentPinAttributes}}
-var mVisaPin = smithy.SchemaMembers{List: []*smithy.Schema{&sVisaPin_PinVerificationKeyIndex}}
-var mVisaPinVerification = smithy.SchemaMembers{List: []*smithy.Schema{&sVisaPinVerification_PinVerificationKeyIndex, &sVisaPinVerification_VerificationValue}}
-var mVisaPinVerificationValue = smithy.SchemaMembers{List: []*smithy.Schema{&sVisaPinVerificationValue_EncryptedPinBlock, &sVisaPinVerificationValue_PinVerificationKeyIndex}}
-var mWrappedKey = smithy.SchemaMembers{List: []*smithy.Schema{&sWrappedKey_WrappedKeyMaterial, &sWrappedKey_KeyCheckValueAlgorithm}}
-var mWrappedKeyMaterial = smithy.SchemaMembers{List: []*smithy.Schema{&sWrappedKeyMaterial_Tr31KeyBlock, &sWrappedKeyMaterial_DiffieHellmanSymmetricKey}}
-var mWrappedWorkingKey = smithy.SchemaMembers{List: []*smithy.Schema{&sWrappedWorkingKey_WrappedKeyMaterial, &sWrappedWorkingKey_KeyCheckValue, &sWrappedWorkingKey_WrappedKeyMaterialFormat}}
-var mDecryptDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDecryptDataInput_KeyIdentifier, &sDecryptDataInput_CipherText, &sDecryptDataInput_DecryptionAttributes, &sDecryptDataInput_WrappedKey}}
-var mDecryptDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDecryptDataOutput_KeyArn, &sDecryptDataOutput_KeyCheckValue, &sDecryptDataOutput_PlainText}}
-var mEncryptDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptDataInput_KeyIdentifier, &sEncryptDataInput_PlainText, &sEncryptDataInput_EncryptionAttributes, &sEncryptDataInput_WrappedKey}}
-var mEncryptDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptDataOutput_KeyArn, &sEncryptDataOutput_KeyCheckValue, &sEncryptDataOutput_CipherText}}
-var mGenerateAs2805KekValidationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateAs2805KekValidationInput_KeyIdentifier, &sGenerateAs2805KekValidationInput_KekValidationType, &sGenerateAs2805KekValidationInput_RandomKeySendVariantMask}}
-var mGenerateAs2805KekValidationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateAs2805KekValidationOutput_KeyArn, &sGenerateAs2805KekValidationOutput_KeyCheckValue, &sGenerateAs2805KekValidationOutput_RandomKeySend, &sGenerateAs2805KekValidationOutput_RandomKeyReceive}}
-var mGenerateAuthRequestCryptogramInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateAuthRequestCryptogramInput_KeyIdentifier, &sGenerateAuthRequestCryptogramInput_TransactionData, &sGenerateAuthRequestCryptogramInput_MajorKeyDerivationMode, &sGenerateAuthRequestCryptogramInput_SessionKeyDerivationAttributes}}
-var mGenerateAuthRequestCryptogramOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateAuthRequestCryptogramOutput_KeyArn, &sGenerateAuthRequestCryptogramOutput_KeyCheckValue, &sGenerateAuthRequestCryptogramOutput_AuthRequestCryptogram}}
-var mGenerateCardValidationDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateCardValidationDataInput_KeyIdentifier, &sGenerateCardValidationDataInput_PrimaryAccountNumber, &sGenerateCardValidationDataInput_GenerationAttributes, &sGenerateCardValidationDataInput_ValidationDataLength}}
-var mGenerateCardValidationDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateCardValidationDataOutput_KeyArn, &sGenerateCardValidationDataOutput_KeyCheckValue, &sGenerateCardValidationDataOutput_ValidationData}}
-var mGenerateMacEmvPinChangeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateMacEmvPinChangeInput_NewPinPekIdentifier, &sGenerateMacEmvPinChangeInput_NewEncryptedPinBlock, &sGenerateMacEmvPinChangeInput_PinBlockFormat, &sGenerateMacEmvPinChangeInput_SecureMessagingIntegrityKeyIdentifier, &sGenerateMacEmvPinChangeInput_SecureMessagingConfidentialityKeyIdentifier, &sGenerateMacEmvPinChangeInput_MessageData, &sGenerateMacEmvPinChangeInput_DerivationMethodAttributes}}
-var mGenerateMacEmvPinChangeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateMacEmvPinChangeOutput_NewPinPekArn, &sGenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyArn, &sGenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyArn, &sGenerateMacEmvPinChangeOutput_Mac, &sGenerateMacEmvPinChangeOutput_EncryptedPinBlock, &sGenerateMacEmvPinChangeOutput_NewPinPekKeyCheckValue, &sGenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyCheckValue, &sGenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyCheckValue, &sGenerateMacEmvPinChangeOutput_VisaAmexDerivationOutputs}, Hash: &hGenerateMacEmvPinChangeOutput}
-var mGenerateMacInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateMacInput_KeyIdentifier, &sGenerateMacInput_MessageData, &sGenerateMacInput_GenerationAttributes, &sGenerateMacInput_MacLength}}
-var mGenerateMacOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerateMacOutput_KeyArn, &sGenerateMacOutput_KeyCheckValue, &sGenerateMacOutput_Mac}}
-var mGeneratePinDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGeneratePinDataInput_GenerationKeyIdentifier, &sGeneratePinDataInput_EncryptionKeyIdentifier, &sGeneratePinDataInput_GenerationAttributes, &sGeneratePinDataInput_PinDataLength, &sGeneratePinDataInput_PrimaryAccountNumber, &sGeneratePinDataInput_PinBlockFormat, &sGeneratePinDataInput_EncryptionWrappedKey}}
-var mGeneratePinDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGeneratePinDataOutput_GenerationKeyArn, &sGeneratePinDataOutput_GenerationKeyCheckValue, &sGeneratePinDataOutput_EncryptionKeyArn, &sGeneratePinDataOutput_EncryptionKeyCheckValue, &sGeneratePinDataOutput_EncryptedPinBlock, &sGeneratePinDataOutput_PinData}}
-var mReEncryptDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sReEncryptDataInput_IncomingKeyIdentifier, &sReEncryptDataInput_OutgoingKeyIdentifier, &sReEncryptDataInput_CipherText, &sReEncryptDataInput_IncomingEncryptionAttributes, &sReEncryptDataInput_OutgoingEncryptionAttributes, &sReEncryptDataInput_IncomingWrappedKey, &sReEncryptDataInput_OutgoingWrappedKey}}
-var mReEncryptDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sReEncryptDataOutput_KeyArn, &sReEncryptDataOutput_KeyCheckValue, &sReEncryptDataOutput_CipherText}}
-var mTranslateKeyMaterialInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslateKeyMaterialInput_IncomingKeyMaterial, &sTranslateKeyMaterialInput_OutgoingKeyMaterial, &sTranslateKeyMaterialInput_KeyCheckValueAlgorithm}}
-var mTranslateKeyMaterialOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslateKeyMaterialOutput_WrappedKey}}
-var mTranslatePinDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslatePinDataInput_IncomingKeyIdentifier, &sTranslatePinDataInput_OutgoingKeyIdentifier, &sTranslatePinDataInput_IncomingTranslationAttributes, &sTranslatePinDataInput_OutgoingTranslationAttributes, &sTranslatePinDataInput_EncryptedPinBlock, &sTranslatePinDataInput_IncomingDukptAttributes, &sTranslatePinDataInput_OutgoingDukptAttributes, &sTranslatePinDataInput_IncomingWrappedKey, &sTranslatePinDataInput_OutgoingWrappedKey, &sTranslatePinDataInput_IncomingAs2805Attributes}, Hash: &hTranslatePinDataInput}
-var mTranslatePinDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sTranslatePinDataOutput_PinBlock, &sTranslatePinDataOutput_KeyArn, &sTranslatePinDataOutput_KeyCheckValue}}
-var mVerifyAuthRequestCryptogramInput = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyAuthRequestCryptogramInput_KeyIdentifier, &sVerifyAuthRequestCryptogramInput_TransactionData, &sVerifyAuthRequestCryptogramInput_AuthRequestCryptogram, &sVerifyAuthRequestCryptogramInput_MajorKeyDerivationMode, &sVerifyAuthRequestCryptogramInput_SessionKeyDerivationAttributes, &sVerifyAuthRequestCryptogramInput_AuthResponseAttributes}}
-var mVerifyAuthRequestCryptogramOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyAuthRequestCryptogramOutput_KeyArn, &sVerifyAuthRequestCryptogramOutput_KeyCheckValue, &sVerifyAuthRequestCryptogramOutput_AuthResponseValue}}
-var mVerifyCardValidationDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyCardValidationDataInput_KeyIdentifier, &sVerifyCardValidationDataInput_PrimaryAccountNumber, &sVerifyCardValidationDataInput_VerificationAttributes, &sVerifyCardValidationDataInput_ValidationData}}
-var mVerifyCardValidationDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyCardValidationDataOutput_KeyArn, &sVerifyCardValidationDataOutput_KeyCheckValue}}
-var mVerifyMacInput = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyMacInput_KeyIdentifier, &sVerifyMacInput_MessageData, &sVerifyMacInput_Mac, &sVerifyMacInput_VerificationAttributes, &sVerifyMacInput_MacLength}}
-var mVerifyMacOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyMacOutput_KeyArn, &sVerifyMacOutput_KeyCheckValue}}
-var mVerifyPinDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyPinDataInput_VerificationKeyIdentifier, &sVerifyPinDataInput_EncryptionKeyIdentifier, &sVerifyPinDataInput_VerificationAttributes, &sVerifyPinDataInput_EncryptedPinBlock, &sVerifyPinDataInput_PrimaryAccountNumber, &sVerifyPinDataInput_PinBlockFormat, &sVerifyPinDataInput_PinDataLength, &sVerifyPinDataInput_DukptAttributes, &sVerifyPinDataInput_EncryptionWrappedKey}, Hash: &hVerifyPinDataInput}
-var mVerifyPinDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyPinDataOutput_VerificationKeyArn, &sVerifyPinDataOutput_VerificationKeyCheckValue, &sVerifyPinDataOutput_EncryptionKeyArn, &sVerifyPinDataOutput_EncryptionKeyCheckValue}}
+var mrhKV = l(&sxSnA)
+var muUU3 = l(&sVSNP, &sQU4T, &sTuqQ, &sowL2, &sSxBX, &sVhjl)
+var mZK3C = l(&sreBY)
+var me27G = l(&s9oHw, &sb493)
+var mlwp4 = l(&s7QzG, &sBjyU)
+var mOWVs = l(&sctae, &syxqc)
+var mOTQU = l(&sOJvb)
+var mXLSz = l(&sxmzI, &sROS5, &sjbUC, &s2pO8, &sQX7L, &shmIo, &sfkRV)
+var mUB4e = l(&s6Odn, &sXqy9, &sdq0A)
+var m74Ug = l(&sQqMk, &sKVaq, &sfgLi, &sF6ab, &sT3WJ, &sJji0, &s6zV7, &st86N)
+var mD71c = l(&sufi1, &sz1bZ)
+var mFVd5 = l(&sbM2C)
+var mWBv5 = l(&s5igH, &sA06f)
+var mJaEN = l(&sjezX)
+var mZRgO = l(&spH32, &sTBEe)
+var mfIdO = l(&seg0e, &sscao)
+var mIDBj = l(&sQe0X, &sGd5p, &sEZw7, &suu1E, &sGb4J)
+var mI3bA = l(&s9ndD)
+var mXime = l(&sw455, &sSOgy, &sx4vr)
+var mnJqM = l(&su8Fq, &sF08O)
+var mq03e = l(&spnDZ, &sHi2O, &sTw3s)
+var mW9G4 = l(&sBbmD, &sUq2l, &s2Gcd, &sIYjf, &snNMF)
+var muVRD = l(&srEEb, &sOVpw, &sOmnD, &sGiQ9, &spp5J)
+var mVpSr = l(&sQMnc, &shHmJ)
+var mYwb8 = l(&shSOe, &siTkA, &sWiGS)
+var m8TZ1 = l(&s9OEC, &sdOjw, &s9jqW, &sd7Rq)
+var mBDVm = l(&sFkqc, &su2Uf, &sUZE0, &syUep)
+var mmbFQ = l(&sFRMh, &seKhu, &sFlll, &sGJIW, &sXtmM, &sM0Rf)
+var mKrdB = l(&sr0Ww, &sEJ7c, &s7KLf, &sWrn9)
+var m8NoS = l(&s863R, &sUL3u, &sr4R5, &sk5HV, &sUZUA, &srWCz, &sLjFJ)
+var mJHIp = l(&sWAGe, &s70dE, &sdeWD, &sxt3e, &sRr4H, &sCjKk)
+var m400Z = l(&sFwpA, &sJBvI)
+var mIaP2 = l(&sJon5, &sKiSP)
+var m6UDD = l(&s8Q0p, &s1UW4, &sPZy8, &sT4bh)
+var marUL = l(&sAJlP, &swZMo, &sWtUE, &sEp4F, &sU2HG, &sbzdR, &sMZtx, &snKxn)
+var mbshT = l(&sC8Tz, &s2igB, &sJFmT)
+var mgeP1 = l(&sBKn0, &sLehw, &sYHya, &sblW1)
+var mAYo1 = l(&sUEIm, &sQ4qE, &sdgYk, &sM1DB)
+var mhbY1 = l(&sGUXr, &sfu7l, &sIv96, &s6hfA)
+var mbvE6 = l(&sMul9, &s4M0a, &sFHOj)
+var mgAiU = l(&srIEa, &si9j3, &sg4wL, &shnaw, &sLob0, &sXRdk, &shoGr, &s1UEM)
+var m2RHo = l(&sTWbb)
+var mw1MU = l(&svx6u)
+var m5WeT = l(&syaRC, &ss5h5)
+var m1Ehx = l(&slVP2)
+var muEqy = l(&sJ3GO, &scs3u)
+var m336Y = l(&s8eQR, &sOjwH, &syR1h)
+var mUr8T = lh(&hUr8T, &sKcfL, &sSftP, &sMTan, &sbVut, &smxFa, &sZ7TY, &sVTOJ, &s5SU1, &svn1Y)
+var mAZdr = l(&sq4w4, &sHHVs, &sqFLm)
+var m0SHM = l(&saSM0, &sHA9g, &sgaEj, &sfaIB, &sKntE)
+var mqvWt = l(&sPIJE, &s0N6g, &snmyJ, &sLXVc, &sleKM)
+var mqZvp = l(&sgG7V, &s2ChO)
+var mEJ5I = l(&sulvW, &sZg3Z, &sVvC1, &sxCEp)
+var mduw8 = l(&sEWH7)
+var mKnfw = l(&sr0mG)
+var mUuVk = l(&slqsL, &s32m1, &sQbQs, &s7Ki5)
+var mcBZB = l(&sKLop, &sB3Np, &sRpWm)
+var mBZqB = l(&sT5Bi, &sKOCk, &saL25, &sMGXa)
+var mqAwS = l(&spvBo, &svxib)
+var mbQh9 = l(&sNL3X, &sG93S)
+var mC3Oe = l(&sMe77, &sTKvT)
+var mDGDi = l(&s4N7P, &soDqx, &s9qf7, &sUpJh, &sfSNQ, &sasYo)
+var mlL2K = l(&slvT9, &sPKb8)
+var mt8Bn = l(&swXe1, &sfnqE, &szrAt)
+var mKLNS = l(&sJwGV, &sYiIy)
+var mKnZF = l(&sizr8, &sG4uk, &sVfRi)
+var mvunP = l(&sPVt0)
+var m3maZ = l(&s4yfv, &s7Xqt)
+var m4Tqe = l(&s18YV, &sOagH, &sqgut, &sJlfC, &siHxe, &s7qNi)
+var mvBnL = l(&s2Xac, &srZUT, &sYgmi, &sESnN, &sRY9t, &snq8z)
+var mf38K = l(&sWjmX, &sdoOU)
+var mrRKS = l(&sd8dA, &sQgNK, &sWPlC)
+var mG7pS = l(&s1Op8, &si5HJ, &sdUUn)
+var moJwA = l(&sgmdc, &sWDlw, &sYmg9, &sgpVp)
+var mGkY8 = l(&sJFRD, &sGyff, &sEpf2)
+var mGO7x = l(&ssSPo, &s79wd)
+var m9hw5 = l(&s5PNK, &sBisa, &sT5mL)
+var mMdwD = lh(&hMdwD, &smAL1, &s3CcV, &sdRhz, &sc3aO, &sykn2, &swUMP, &snzKr, &sjOoQ, &s5n3S)
+var mOkKV = l(&smGb8)
+var mW91t = l(&sl1OR, &sUbW1, &shV1Z, &sXpmL, &s2EdU)
+var m24LA = l(&scGy2)
+var m3VcZ = l(&sNmHG)
+var mOfYK = l(&sCVAt, &sgzqr)
+var maupK = l(&sOi8Z, &sfV2R)
+var min10 = l(&sfRly)
+var mdVVm = l(&s5hRK, &sm68z)
+var mkDNw = l(&sgVkz, &sdUkQ, &sH8oE, &sQrSZ)
+var mEZlf = l(&sclPe, &sHUCB, &sSB8I, &syvR7, &sJVYe, &sBHac)
+var m30nd = l(&sr5K2)
+var m9HYQ = l(&supv5, &sWxIY)
+var mylOG = l(&srfx5, &syCAI)
+var mva2k = l(&sHLZg, &sS2o9)
+var mQI9W = l(&shast, &shKt3)
+var mYimQ = l(&s3z77, &svkcv, &sIOaF)
+var mLczC = l(&st2IA, &sPi89, &s0OLX, &s1Cdb)
+var mLIcE = l(&sPxrS, &sYdER, &sglb9)
+var mbw48 = l(&s4OQU, &sGX1H, &sDWuy, &scoTm)
+var mXWgY = l(&sBzI7, &sXdy0, &sfKyS)
+var mIPEI = l(&sa5RB, &sDwqB, &sTsuh)
+var mQDOW = l(&sBF7z, &shOlA, &sWczL, &s23Dq)
+var mjRqJ = l(&sN1Qv, &sBcpq, &sMqwU, &sPVbG)
+var mhurR = l(&sLlhQ, &seA3e, &sZtrs)
+var mg7dx = l(&stSJl, &s0L7s, &s2DZt, &sbQ4N)
+var mXwfd = l(&sTQU9, &sVCTm, &s8ppf)
+var mKmTM = l(&spGi9, &sSNDz, &si9lH, &su6q1, &s7tda, &s4RHe, &sCNpa)
+var m4BXM = lh(&h4BXM, &sM8IO, &seunH, &saFF1, &syKUE, &sYZ6r, &sx40X, &sHa0V, &sRnpp, &sEK2L)
+var musjl = l(&sNBXD, &sG7QJ, &sjaZ0, &sASuc)
+var mXmFH = l(&sH3Lp, &s1IxQ, &sGoF1)
+var mOwCE = l(&sza42, &siZ7v, &sDfS8, &sAJNk, &sp3jw, &si7TJ, &s2Zik)
+var moxa5 = l(&sDsSp, &sHe2g, &sj7BI, &s5ver, &se86C, &sBbOy)
+var ma4Qz = l(&sMMpe, &stKqX, &smMAL, &srmqk, &ssg3r, &sED4F, &sSdQn)
+var mCB6L = l(&sz4pJ, &sUhRM, &szBcg)
+var mISvm = l(&sLGYZ, &sYcWM, &s0cWf)
+var mSKhq = l(&syIfV)
+var mUeOB = lh(&hUeOB, &s8VTj, &sSU27, &sEITZ, &seCm2, &sSwG3, &syjD0, &sRo2J, &sleoP, &s57yW, &ssXbI)
+var mTU1n = l(&sskXJ, &ssBAS, &swyvA)
+var mYRIU = l(&sGZ1n, &sRijz, &svRBW, &sIr8y, &s6Aix, &swARv)
+var mESDO = l(&sBBtT, &sbatj, &sgnUc)
+var mhxGi = l(&sqt3n, &sYjtF, &sBMrt, &s3Vyy)
+var mBmKX = l(&sCepn, &s5UXV)
+var m9jqV = l(&sMyfr, &s95kR, &sv1kY, &suyEJ, &sxS4L)
+var mscJa = l(&sSUya, &sjK7x)
+var mK7cM = lh(&hK7cM, &sL9q6, &sgGyq, &sjQSK, &sjKWp, &slJBf, &s9kHJ, &sttC9, &sb8be, &sJQh3)
+var m1jo5 = l(&szS8g, &sKkJr, &so47p, &s7Iub)
 
-var hMacAlgorithm = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hUr8T = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 2, 0, 0, 0, 0, 1, 0, 9, 0, 0, 0, 8, 0, 0, 3, 0, 0, 0, 0, 0, 6, 4, 7,
 	0, 0, 0, 0, 0, 5, 0, 0,
 }}
-var hSymmetricKeyAlgorithm = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hMdwD = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 3, 2, 9, 1, 5,
 	0, 0, 0, 0, 0, 6, 7, 0,
 }}
-var hGenerateMacEmvPinChangeOutput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h4BXM = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 0, 8, 0, 0, 0, 3, 7, 9,
 	0, 0, 0, 2, 0, 0, 4, 0,
 }}
-var hTranslatePinDataInput = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hUeOB = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 9, 0, 0, 10, 1, 0, 6, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 3,
 	0, 8, 0, 0, 2, 0, 0, 4,
 }}
-var hVerifyPinDataInput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hK7cM = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 2, 5, 4, 0, 3, 0, 8, 0, 0,
 	0, 0, 0, 0, 0, 1, 6, 0,
 }}
 
-var sDecryptData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecryptData, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eDecryptData})
-var sEncryptData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptData, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eEncryptData})
-var sGenerateAs2805KekValidation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateAs2805KekValidation, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGenerateAs2805KekValidation})
-var sGenerateAuthRequestCryptogram = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateAuthRequestCryptogram, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGenerateAuthRequestCryptogram})
-var sGenerateCardValidationData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateCardValidationData, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGenerateCardValidationData})
-var sGenerateMac = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMac, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGenerateMac})
-var sGenerateMacEmvPinChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMacEmvPinChange, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGenerateMacEmvPinChange})
-var sGeneratePinData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeneratePinData, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGeneratePinData})
-var sReEncryptData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReEncryptData, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eReEncryptData})
-var sTranslateKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslateKeyMaterial, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eTranslateKeyMaterial})
-var sTranslatePinData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslatePinData, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eTranslatePinData})
-var sVerifyAuthRequestCryptogram = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyAuthRequestCryptogram, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eVerifyAuthRequestCryptogram})
-var sVerifyCardValidationData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyCardValidationData, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eVerifyCardValidationData})
-var sVerifyMac = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyMac, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eVerifyMac})
-var sVerifyPinData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyPinData, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eVerifyPinData})
-var s_PaymentCryptographyDataPlane = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaymentCryptographyDataPlane, Type: smithy.ShapeTypeService, Ext: &e_PaymentCryptographyDataPlane})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var sAmexAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmexAttributes, Members: &mAmexAttributes, Type: smithy.ShapeTypeStructure, Ext: &eAmexAttributes})
-var sAmexAttributes_MajorKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MajorKeyDerivationMode", ID: &iMajorKeyDerivationMode, Members: &mMajorKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eAmexAttributes_MajorKeyDerivationMode})
-var sAmexAttributes_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eAmexAttributes_PrimaryAccountNumber})
-var sAmexAttributes_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eAmexAttributes_PanSequenceNumber})
-var sAmexAttributes_ApplicationTransactionCounter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationTransactionCounter", ID: &i_HexLengthEquals4, Type: smithy.ShapeTypeString, Ext: &eAmexAttributes_ApplicationTransactionCounter})
-var sAmexAttributes_AuthorizationRequestKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizationRequestKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eAmexAttributes_AuthorizationRequestKeyIdentifier})
-var sAmexAttributes_CurrentPinAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentPinAttributes", ID: &iCurrentPinAttributes, Members: &mCurrentPinAttributes, Type: smithy.ShapeTypeStructure, Ext: &eAmexAttributes_CurrentPinAttributes})
-var sAmexCardSecurityCodeVersion1 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmexCardSecurityCodeVersion1, Members: &mAmexCardSecurityCodeVersion1, Type: smithy.ShapeTypeStructure, Ext: &eAmexCardSecurityCodeVersion1})
-var sAmexCardSecurityCodeVersion1_CardExpiryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardExpiryDate", ID: &i_CardExpiryDateType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eAmexCardSecurityCodeVersion1_CardExpiryDate})
-var sAmexCardSecurityCodeVersion2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAmexCardSecurityCodeVersion2, Members: &mAmexCardSecurityCodeVersion2, Type: smithy.ShapeTypeStructure, Ext: &eAmexCardSecurityCodeVersion2})
-var sAmexCardSecurityCodeVersion2_CardExpiryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardExpiryDate", ID: &i_CardExpiryDateType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eAmexCardSecurityCodeVersion2_CardExpiryDate})
-var sAmexCardSecurityCodeVersion2_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_ServiceCodeType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eAmexCardSecurityCodeVersion2_ServiceCode})
-var s_ApplicationCryptogramType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplicationCryptogramType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_ApplicationCryptogramType})
-var sAs2805KekValidationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAs2805KekValidationType, Members: &mAs2805KekValidationType, Type: smithy.ShapeTypeUnion, Ext: &eAs2805KekValidationType})
-var sAs2805KekValidationType_KekValidationRequest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KekValidationRequest", ID: &iKekValidationRequest, Members: &mKekValidationRequest, Type: smithy.ShapeTypeStructure, Ext: &eAs2805KekValidationType_KekValidationRequest})
-var sAs2805KekValidationType_KekValidationResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KekValidationResponse", ID: &iKekValidationResponse, Members: &mKekValidationResponse, Type: smithy.ShapeTypeStructure, Ext: &eAs2805KekValidationType_KekValidationResponse})
-var sAs2805PekDerivationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAs2805PekDerivationAttributes, Members: &mAs2805PekDerivationAttributes, Type: smithy.ShapeTypeStructure, Ext: &eAs2805PekDerivationAttributes})
-var sAs2805PekDerivationAttributes_SystemTraceAuditNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SystemTraceAuditNumber", ID: &i_SystemTraceAuditNumberType, Type: smithy.ShapeTypeString, Ext: &eAs2805PekDerivationAttributes_SystemTraceAuditNumber})
-var sAs2805PekDerivationAttributes_TransactionAmount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransactionAmount", ID: &i_TransactionAmountType, Type: smithy.ShapeTypeString, Ext: &eAs2805PekDerivationAttributes_TransactionAmount})
-var s_As2805RandomKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_As2805RandomKeyMaterial, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_As2805RandomKeyMaterial})
-var sAsymmetricEncryptionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAsymmetricEncryptionAttributes, Members: &mAsymmetricEncryptionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eAsymmetricEncryptionAttributes})
-var sAsymmetricEncryptionAttributes_PaddingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PaddingType", ID: &iPaddingType, Members: &mPaddingType, Type: smithy.ShapeTypeEnum, Ext: &eAsymmetricEncryptionAttributes_PaddingType})
-var s_AuthRequestCryptogramType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthRequestCryptogramType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_AuthRequestCryptogramType})
-var s_AuthResponseValueType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthResponseValueType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_AuthResponseValueType})
-var s_CardExpiryDateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CardExpiryDateType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_CardExpiryDateType})
-var sCardGenerationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCardGenerationAttributes, Members: &mCardGenerationAttributes, Type: smithy.ShapeTypeUnion, Ext: &eCardGenerationAttributes})
-var sCardGenerationAttributes_AmexCardSecurityCodeVersion1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmexCardSecurityCodeVersion1", ID: &iAmexCardSecurityCodeVersion1, Members: &mAmexCardSecurityCodeVersion1, Type: smithy.ShapeTypeStructure, Ext: &eCardGenerationAttributes_AmexCardSecurityCodeVersion1})
-var sCardGenerationAttributes_AmexCardSecurityCodeVersion2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmexCardSecurityCodeVersion2", ID: &iAmexCardSecurityCodeVersion2, Members: &mAmexCardSecurityCodeVersion2, Type: smithy.ShapeTypeStructure, Ext: &eCardGenerationAttributes_AmexCardSecurityCodeVersion2})
-var sCardGenerationAttributes_CardVerificationValue1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardVerificationValue1", ID: &iCardVerificationValue1, Members: &mCardVerificationValue1, Type: smithy.ShapeTypeStructure, Ext: &eCardGenerationAttributes_CardVerificationValue1})
-var sCardGenerationAttributes_CardVerificationValue2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardVerificationValue2", ID: &iCardVerificationValue2, Members: &mCardVerificationValue2, Type: smithy.ShapeTypeStructure, Ext: &eCardGenerationAttributes_CardVerificationValue2})
-var sCardGenerationAttributes_CardHolderVerificationValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardHolderVerificationValue", ID: &iCardHolderVerificationValue, Members: &mCardHolderVerificationValue, Type: smithy.ShapeTypeStructure, Ext: &eCardGenerationAttributes_CardHolderVerificationValue})
-var sCardGenerationAttributes_DynamicCardVerificationCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamicCardVerificationCode", ID: &iDynamicCardVerificationCode, Members: &mDynamicCardVerificationCode, Type: smithy.ShapeTypeStructure, Ext: &eCardGenerationAttributes_DynamicCardVerificationCode})
-var sCardGenerationAttributes_DynamicCardVerificationValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamicCardVerificationValue", ID: &iDynamicCardVerificationValue, Members: &mDynamicCardVerificationValue, Type: smithy.ShapeTypeStructure, Ext: &eCardGenerationAttributes_DynamicCardVerificationValue})
-var sCardHolderVerificationValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCardHolderVerificationValue, Members: &mCardHolderVerificationValue, Type: smithy.ShapeTypeStructure, Ext: &eCardHolderVerificationValue})
-var sCardHolderVerificationValue_UnpredictableNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnpredictableNumber", ID: &i_HexLengthBetween2And8, Type: smithy.ShapeTypeString, Ext: &eCardHolderVerificationValue_UnpredictableNumber})
-var sCardHolderVerificationValue_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eCardHolderVerificationValue_PanSequenceNumber})
-var sCardHolderVerificationValue_ApplicationTransactionCounter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationTransactionCounter", ID: &i_HexLengthBetween2And4, Type: smithy.ShapeTypeString, Ext: &eCardHolderVerificationValue_ApplicationTransactionCounter})
-var sCardVerificationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCardVerificationAttributes, Members: &mCardVerificationAttributes, Type: smithy.ShapeTypeUnion, Ext: &eCardVerificationAttributes})
-var sCardVerificationAttributes_AmexCardSecurityCodeVersion1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmexCardSecurityCodeVersion1", ID: &iAmexCardSecurityCodeVersion1, Members: &mAmexCardSecurityCodeVersion1, Type: smithy.ShapeTypeStructure, Ext: &eCardVerificationAttributes_AmexCardSecurityCodeVersion1})
-var sCardVerificationAttributes_AmexCardSecurityCodeVersion2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmexCardSecurityCodeVersion2", ID: &iAmexCardSecurityCodeVersion2, Members: &mAmexCardSecurityCodeVersion2, Type: smithy.ShapeTypeStructure, Ext: &eCardVerificationAttributes_AmexCardSecurityCodeVersion2})
-var sCardVerificationAttributes_CardVerificationValue1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardVerificationValue1", ID: &iCardVerificationValue1, Members: &mCardVerificationValue1, Type: smithy.ShapeTypeStructure, Ext: &eCardVerificationAttributes_CardVerificationValue1})
-var sCardVerificationAttributes_CardVerificationValue2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardVerificationValue2", ID: &iCardVerificationValue2, Members: &mCardVerificationValue2, Type: smithy.ShapeTypeStructure, Ext: &eCardVerificationAttributes_CardVerificationValue2})
-var sCardVerificationAttributes_CardHolderVerificationValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardHolderVerificationValue", ID: &iCardHolderVerificationValue, Members: &mCardHolderVerificationValue, Type: smithy.ShapeTypeStructure, Ext: &eCardVerificationAttributes_CardHolderVerificationValue})
-var sCardVerificationAttributes_DynamicCardVerificationCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamicCardVerificationCode", ID: &iDynamicCardVerificationCode, Members: &mDynamicCardVerificationCode, Type: smithy.ShapeTypeStructure, Ext: &eCardVerificationAttributes_DynamicCardVerificationCode})
-var sCardVerificationAttributes_DynamicCardVerificationValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DynamicCardVerificationValue", ID: &iDynamicCardVerificationValue, Members: &mDynamicCardVerificationValue, Type: smithy.ShapeTypeStructure, Ext: &eCardVerificationAttributes_DynamicCardVerificationValue})
-var sCardVerificationAttributes_DiscoverDynamicCardVerificationCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiscoverDynamicCardVerificationCode", ID: &iDiscoverDynamicCardVerificationCode, Members: &mDiscoverDynamicCardVerificationCode, Type: smithy.ShapeTypeStructure, Ext: &eCardVerificationAttributes_DiscoverDynamicCardVerificationCode})
-var sCardVerificationValue1 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCardVerificationValue1, Members: &mCardVerificationValue1, Type: smithy.ShapeTypeStructure, Ext: &eCardVerificationValue1})
-var sCardVerificationValue1_CardExpiryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardExpiryDate", ID: &i_CardExpiryDateType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eCardVerificationValue1_CardExpiryDate})
-var sCardVerificationValue1_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_ServiceCodeType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eCardVerificationValue1_ServiceCode})
-var sCardVerificationValue2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCardVerificationValue2, Members: &mCardVerificationValue2, Type: smithy.ShapeTypeStructure, Ext: &eCardVerificationValue2})
-var sCardVerificationValue2_CardExpiryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardExpiryDate", ID: &i_CardExpiryDateType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eCardVerificationValue2_CardExpiryDate})
-var s_CertificateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateType, Type: smithy.ShapeTypeString, Ext: &e_CertificateType})
-var s_CipherTextType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CipherTextType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_CipherTextType})
-var s_CommandMessageDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CommandMessageDataType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_CommandMessageDataType})
-var sCryptogramAuthResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCryptogramAuthResponse, Members: &mCryptogramAuthResponse, Type: smithy.ShapeTypeUnion, Ext: &eCryptogramAuthResponse})
-var sCryptogramAuthResponse_ArpcMethod1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArpcMethod1", ID: &iCryptogramVerificationArpcMethod1, Members: &mCryptogramVerificationArpcMethod1, Type: smithy.ShapeTypeStructure, Ext: &eCryptogramAuthResponse_ArpcMethod1})
-var sCryptogramAuthResponse_ArpcMethod2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArpcMethod2", ID: &iCryptogramVerificationArpcMethod2, Members: &mCryptogramVerificationArpcMethod2, Type: smithy.ShapeTypeStructure, Ext: &eCryptogramAuthResponse_ArpcMethod2})
-var sCryptogramVerificationArpcMethod1 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCryptogramVerificationArpcMethod1, Members: &mCryptogramVerificationArpcMethod1, Type: smithy.ShapeTypeStructure, Ext: &eCryptogramVerificationArpcMethod1})
-var sCryptogramVerificationArpcMethod1_AuthResponseCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthResponseCode", ID: &i_HexLengthEquals4, Type: smithy.ShapeTypeString, Ext: &eCryptogramVerificationArpcMethod1_AuthResponseCode})
-var sCryptogramVerificationArpcMethod2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCryptogramVerificationArpcMethod2, Members: &mCryptogramVerificationArpcMethod2, Type: smithy.ShapeTypeStructure, Ext: &eCryptogramVerificationArpcMethod2})
-var sCryptogramVerificationArpcMethod2_CardStatusUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardStatusUpdate", ID: &i_HexLengthEquals8, Type: smithy.ShapeTypeString, Ext: &eCryptogramVerificationArpcMethod2_CardStatusUpdate})
-var sCryptogramVerificationArpcMethod2_ProprietaryAuthenticationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProprietaryAuthenticationData", ID: &i_ProprietaryAuthenticationDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eCryptogramVerificationArpcMethod2_ProprietaryAuthenticationData})
-var sCurrentPinAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCurrentPinAttributes, Members: &mCurrentPinAttributes, Type: smithy.ShapeTypeStructure, Ext: &eCurrentPinAttributes})
-var sCurrentPinAttributes_CurrentPinPekIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentPinPekIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eCurrentPinAttributes_CurrentPinPekIdentifier})
-var sCurrentPinAttributes_CurrentEncryptedPinBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentEncryptedPinBlock", ID: &i_PinBlockLengthEquals16, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eCurrentPinAttributes_CurrentEncryptedPinBlock})
-var s_DecimalizationTableType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DecimalizationTableType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_DecimalizationTableType})
-var sDerivationMethodAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDerivationMethodAttributes, Members: &mDerivationMethodAttributes, Type: smithy.ShapeTypeUnion, Ext: &eDerivationMethodAttributes})
-var sDerivationMethodAttributes_EmvCommon = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmvCommon", ID: &iEmvCommonAttributes, Members: &mEmvCommonAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDerivationMethodAttributes_EmvCommon})
-var sDerivationMethodAttributes_Amex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Amex", ID: &iAmexAttributes, Members: &mAmexAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDerivationMethodAttributes_Amex})
-var sDerivationMethodAttributes_Visa = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Visa", ID: &iVisaAttributes, Members: &mVisaAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDerivationMethodAttributes_Visa})
-var sDerivationMethodAttributes_Emv2000 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Emv2000", ID: &iEmv2000Attributes, Members: &mEmv2000Attributes, Type: smithy.ShapeTypeStructure, Ext: &eDerivationMethodAttributes_Emv2000})
-var sDerivationMethodAttributes_Mastercard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mastercard", ID: &iMasterCardAttributes, Members: &mMasterCardAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDerivationMethodAttributes_Mastercard})
-var sDiffieHellmanDerivationData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiffieHellmanDerivationData, Members: &mDiffieHellmanDerivationData, Type: smithy.ShapeTypeUnion, Ext: &eDiffieHellmanDerivationData})
-var sDiffieHellmanDerivationData_SharedInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedInformation", ID: &i_SharedInformation, Type: smithy.ShapeTypeString, Ext: &eDiffieHellmanDerivationData_SharedInformation})
-var sDiscoverDynamicCardVerificationCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiscoverDynamicCardVerificationCode, Members: &mDiscoverDynamicCardVerificationCode, Type: smithy.ShapeTypeStructure, Ext: &eDiscoverDynamicCardVerificationCode})
-var sDiscoverDynamicCardVerificationCode_CardExpiryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardExpiryDate", ID: &i_CardExpiryDateType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eDiscoverDynamicCardVerificationCode_CardExpiryDate})
-var sDiscoverDynamicCardVerificationCode_UnpredictableNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnpredictableNumber", ID: &i_HexLengthBetween2And8, Type: smithy.ShapeTypeString, Ext: &eDiscoverDynamicCardVerificationCode_UnpredictableNumber})
-var sDiscoverDynamicCardVerificationCode_ApplicationTransactionCounter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationTransactionCounter", ID: &i_HexLengthBetween2And4, Type: smithy.ShapeTypeString, Ext: &eDiscoverDynamicCardVerificationCode_ApplicationTransactionCounter})
-var sDukptAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDukptAttributes, Members: &mDukptAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDukptAttributes})
-var sDukptAttributes_KeySerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeySerialNumber", ID: &i_HexLength16Or20Or24, Type: smithy.ShapeTypeString, Ext: &eDukptAttributes_KeySerialNumber})
-var sDukptAttributes_DukptDerivationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DukptDerivationType", ID: &iDukptDerivationType, Members: &mDukptDerivationType, Type: smithy.ShapeTypeEnum, Ext: &eDukptAttributes_DukptDerivationType})
-var sDukptDerivationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDukptDerivationAttributes, Members: &mDukptDerivationAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDukptDerivationAttributes})
-var sDukptDerivationAttributes_KeySerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeySerialNumber", ID: &i_HexLength16Or20Or24, Type: smithy.ShapeTypeString, Ext: &eDukptDerivationAttributes_KeySerialNumber})
-var sDukptDerivationAttributes_DukptKeyDerivationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DukptKeyDerivationType", ID: &iDukptDerivationType, Members: &mDukptDerivationType, Type: smithy.ShapeTypeEnum, Ext: &eDukptDerivationAttributes_DukptKeyDerivationType})
-var sDukptDerivationAttributes_DukptKeyVariant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DukptKeyVariant", ID: &iDukptKeyVariant, Members: &mDukptKeyVariant, Type: smithy.ShapeTypeEnum, Ext: &eDukptDerivationAttributes_DukptKeyVariant})
-var sDukptDerivationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDukptDerivationType, Members: &mDukptDerivationType, Type: smithy.ShapeTypeEnum, Ext: &eDukptDerivationType})
-var sDukptDerivationType_TDES_2KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TDES_2KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDukptDerivationType_TDES_2KEY})
-var sDukptDerivationType_TDES_3KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TDES_3KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDukptDerivationType_TDES_3KEY})
-var sDukptDerivationType_AES_128 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AES_128", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDukptDerivationType_AES_128})
-var sDukptDerivationType_AES_192 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AES_192", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDukptDerivationType_AES_192})
-var sDukptDerivationType_AES_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AES_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDukptDerivationType_AES_256})
-var sDukptEncryptionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDukptEncryptionAttributes, Members: &mDukptEncryptionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eDukptEncryptionAttributes})
-var sDukptEncryptionAttributes_KeySerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeySerialNumber", ID: &i_HexLength16Or20Or24, Type: smithy.ShapeTypeString, Ext: &eDukptEncryptionAttributes_KeySerialNumber})
-var sDukptEncryptionAttributes_Mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mode", ID: &iDukptEncryptionMode, Members: &mDukptEncryptionMode, Type: smithy.ShapeTypeEnum, Ext: &eDukptEncryptionAttributes_Mode})
-var sDukptEncryptionAttributes_DukptKeyDerivationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DukptKeyDerivationType", ID: &iDukptDerivationType, Members: &mDukptDerivationType, Type: smithy.ShapeTypeEnum, Ext: &eDukptEncryptionAttributes_DukptKeyDerivationType})
-var sDukptEncryptionAttributes_DukptKeyVariant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DukptKeyVariant", ID: &iDukptKeyVariant, Members: &mDukptKeyVariant, Type: smithy.ShapeTypeEnum, Ext: &eDukptEncryptionAttributes_DukptKeyVariant})
-var sDukptEncryptionAttributes_InitializationVector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitializationVector", ID: &i_InitializationVectorType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eDukptEncryptionAttributes_InitializationVector})
-var sDukptEncryptionMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDukptEncryptionMode, Members: &mDukptEncryptionMode, Type: smithy.ShapeTypeEnum, Ext: &eDukptEncryptionMode})
-var sDukptEncryptionMode_ECB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDukptEncryptionMode_ECB})
-var sDukptEncryptionMode_CBC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CBC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDukptEncryptionMode_CBC})
-var sDukptKeyVariant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDukptKeyVariant, Members: &mDukptKeyVariant, Type: smithy.ShapeTypeEnum, Ext: &eDukptKeyVariant})
-var sDukptKeyVariant_BIDIRECTIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BIDIRECTIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDukptKeyVariant_BIDIRECTIONAL})
-var sDukptKeyVariant_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDukptKeyVariant_REQUEST})
-var sDukptKeyVariant_RESPONSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESPONSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDukptKeyVariant_RESPONSE})
-var sDynamicCardVerificationCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDynamicCardVerificationCode, Members: &mDynamicCardVerificationCode, Type: smithy.ShapeTypeStructure, Ext: &eDynamicCardVerificationCode})
-var sDynamicCardVerificationCode_UnpredictableNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnpredictableNumber", ID: &i_HexLengthBetween2And8, Type: smithy.ShapeTypeString, Ext: &eDynamicCardVerificationCode_UnpredictableNumber})
-var sDynamicCardVerificationCode_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eDynamicCardVerificationCode_PanSequenceNumber})
-var sDynamicCardVerificationCode_ApplicationTransactionCounter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationTransactionCounter", ID: &i_HexLengthBetween2And4, Type: smithy.ShapeTypeString, Ext: &eDynamicCardVerificationCode_ApplicationTransactionCounter})
-var sDynamicCardVerificationCode_TrackData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrackData", ID: &i_TrackDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eDynamicCardVerificationCode_TrackData})
-var sDynamicCardVerificationValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDynamicCardVerificationValue, Members: &mDynamicCardVerificationValue, Type: smithy.ShapeTypeStructure, Ext: &eDynamicCardVerificationValue})
-var sDynamicCardVerificationValue_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eDynamicCardVerificationValue_PanSequenceNumber})
-var sDynamicCardVerificationValue_CardExpiryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CardExpiryDate", ID: &i_CardExpiryDateType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eDynamicCardVerificationValue_CardExpiryDate})
-var sDynamicCardVerificationValue_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_ServiceCodeType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eDynamicCardVerificationValue_ServiceCode})
-var sDynamicCardVerificationValue_ApplicationTransactionCounter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationTransactionCounter", ID: &i_HexLengthBetween2And4, Type: smithy.ShapeTypeString, Ext: &eDynamicCardVerificationValue_ApplicationTransactionCounter})
-var sEcdhDerivationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEcdhDerivationAttributes, Members: &mEcdhDerivationAttributes, Type: smithy.ShapeTypeStructure, Ext: &eEcdhDerivationAttributes})
-var sEcdhDerivationAttributes_CertificateAuthorityPublicKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthorityPublicKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eEcdhDerivationAttributes_CertificateAuthorityPublicKeyIdentifier})
-var sEcdhDerivationAttributes_PublicKeyCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKeyCertificate", ID: &i_CertificateType, Type: smithy.ShapeTypeString, Ext: &eEcdhDerivationAttributes_PublicKeyCertificate})
-var sEcdhDerivationAttributes_KeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyAlgorithm", ID: &iSymmetricKeyAlgorithm, Members: &mSymmetricKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eEcdhDerivationAttributes_KeyAlgorithm})
-var sEcdhDerivationAttributes_KeyDerivationFunction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyDerivationFunction", ID: &iKeyDerivationFunction, Members: &mKeyDerivationFunction, Type: smithy.ShapeTypeEnum, Ext: &eEcdhDerivationAttributes_KeyDerivationFunction})
-var sEcdhDerivationAttributes_KeyDerivationHashAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyDerivationHashAlgorithm", ID: &iKeyDerivationHashAlgorithm, Members: &mKeyDerivationHashAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eEcdhDerivationAttributes_KeyDerivationHashAlgorithm})
-var sEcdhDerivationAttributes_SharedInformation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharedInformation", ID: &i_SharedInformation, Type: smithy.ShapeTypeString, Ext: &eEcdhDerivationAttributes_SharedInformation})
-var sEmv2000Attributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmv2000Attributes, Members: &mEmv2000Attributes, Type: smithy.ShapeTypeStructure, Ext: &eEmv2000Attributes})
-var sEmv2000Attributes_MajorKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MajorKeyDerivationMode", ID: &iMajorKeyDerivationMode, Members: &mMajorKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eEmv2000Attributes_MajorKeyDerivationMode})
-var sEmv2000Attributes_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eEmv2000Attributes_PrimaryAccountNumber})
-var sEmv2000Attributes_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eEmv2000Attributes_PanSequenceNumber})
-var sEmv2000Attributes_ApplicationTransactionCounter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationTransactionCounter", ID: &i_HexLengthEquals4, Type: smithy.ShapeTypeString, Ext: &eEmv2000Attributes_ApplicationTransactionCounter})
-var sEmvCommonAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmvCommonAttributes, Members: &mEmvCommonAttributes, Type: smithy.ShapeTypeStructure, Ext: &eEmvCommonAttributes})
-var sEmvCommonAttributes_MajorKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MajorKeyDerivationMode", ID: &iMajorKeyDerivationMode, Members: &mMajorKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eEmvCommonAttributes_MajorKeyDerivationMode})
-var sEmvCommonAttributes_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eEmvCommonAttributes_PrimaryAccountNumber})
-var sEmvCommonAttributes_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eEmvCommonAttributes_PanSequenceNumber})
-var sEmvCommonAttributes_ApplicationCryptogram = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationCryptogram", ID: &i_ApplicationCryptogramType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eEmvCommonAttributes_ApplicationCryptogram})
-var sEmvCommonAttributes_Mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mode", ID: &iEmvEncryptionMode, Members: &mEmvEncryptionMode, Type: smithy.ShapeTypeEnum, Ext: &eEmvCommonAttributes_Mode})
-var sEmvCommonAttributes_PinBlockPaddingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinBlockPaddingType", ID: &iPinBlockPaddingType, Members: &mPinBlockPaddingType, Type: smithy.ShapeTypeEnum, Ext: &eEmvCommonAttributes_PinBlockPaddingType})
-var sEmvCommonAttributes_PinBlockLengthPosition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinBlockLengthPosition", ID: &iPinBlockLengthPosition, Members: &mPinBlockLengthPosition, Type: smithy.ShapeTypeEnum, Ext: &eEmvCommonAttributes_PinBlockLengthPosition})
-var sEmvEncryptionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmvEncryptionAttributes, Members: &mEmvEncryptionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eEmvEncryptionAttributes})
-var sEmvEncryptionAttributes_MajorKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MajorKeyDerivationMode", ID: &iEmvMajorKeyDerivationMode, Members: &mEmvMajorKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eEmvEncryptionAttributes_MajorKeyDerivationMode})
-var sEmvEncryptionAttributes_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eEmvEncryptionAttributes_PrimaryAccountNumber})
-var sEmvEncryptionAttributes_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eEmvEncryptionAttributes_PanSequenceNumber})
-var sEmvEncryptionAttributes_SessionDerivationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionDerivationData", ID: &i_SessionDerivationDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eEmvEncryptionAttributes_SessionDerivationData})
-var sEmvEncryptionAttributes_Mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mode", ID: &iEmvEncryptionMode, Members: &mEmvEncryptionMode, Type: smithy.ShapeTypeEnum, Ext: &eEmvEncryptionAttributes_Mode})
-var sEmvEncryptionAttributes_InitializationVector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitializationVector", ID: &i_InitializationVectorType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eEmvEncryptionAttributes_InitializationVector})
-var sEmvEncryptionMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmvEncryptionMode, Members: &mEmvEncryptionMode, Type: smithy.ShapeTypeEnum, Ext: &eEmvEncryptionMode})
-var sEmvEncryptionMode_ECB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmvEncryptionMode_ECB})
-var sEmvEncryptionMode_CBC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CBC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmvEncryptionMode_CBC})
-var sEmvMajorKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmvMajorKeyDerivationMode, Members: &mEmvMajorKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eEmvMajorKeyDerivationMode})
-var sEmvMajorKeyDerivationMode_EMV_OPTION_A = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMV_OPTION_A", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmvMajorKeyDerivationMode_EMV_OPTION_A})
-var sEmvMajorKeyDerivationMode_EMV_OPTION_B = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMV_OPTION_B", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEmvMajorKeyDerivationMode_EMV_OPTION_B})
-var s_EncryptedPinBlockType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptedPinBlockType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_EncryptedPinBlockType})
-var sEncryptionDecryptionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionDecryptionAttributes, Members: &mEncryptionDecryptionAttributes, Type: smithy.ShapeTypeUnion, Ext: &eEncryptionDecryptionAttributes})
-var sEncryptionDecryptionAttributes_Symmetric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Symmetric", ID: &iSymmetricEncryptionAttributes, Members: &mSymmetricEncryptionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionDecryptionAttributes_Symmetric})
-var sEncryptionDecryptionAttributes_Asymmetric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Asymmetric", ID: &iAsymmetricEncryptionAttributes, Members: &mAsymmetricEncryptionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionDecryptionAttributes_Asymmetric})
-var sEncryptionDecryptionAttributes_Dukpt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dukpt", ID: &iDukptEncryptionAttributes, Members: &mDukptEncryptionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionDecryptionAttributes_Dukpt})
-var sEncryptionDecryptionAttributes_Emv = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Emv", ID: &iEmvEncryptionAttributes, Members: &mEmvEncryptionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionDecryptionAttributes_Emv})
-var sEncryptionMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionMode, Members: &mEncryptionMode, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionMode})
-var sEncryptionMode_ECB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionMode_ECB})
-var sEncryptionMode_CBC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CBC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionMode_CBC})
-var sEncryptionMode_CFB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CFB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionMode_CFB})
-var sEncryptionMode_CFB1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CFB1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionMode_CFB1})
-var sEncryptionMode_CFB8 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CFB8", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionMode_CFB8})
-var sEncryptionMode_CFB64 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CFB64", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionMode_CFB64})
-var sEncryptionMode_CFB128 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CFB128", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionMode_CFB128})
-var sEncryptionMode_OFB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OFB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionMode_OFB})
-var s_HexEvenLengthBetween16And32 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HexEvenLengthBetween16And32, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_HexEvenLengthBetween16And32})
-var s_HexLength16Or20Or24 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HexLength16Or20Or24, Type: smithy.ShapeTypeString, Ext: &e_HexLength16Or20Or24})
-var s_HexLengthBetween2And4 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HexLengthBetween2And4, Type: smithy.ShapeTypeString, Ext: &e_HexLengthBetween2And4})
-var s_HexLengthBetween2And8 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HexLengthBetween2And8, Type: smithy.ShapeTypeString, Ext: &e_HexLengthBetween2And8})
-var s_HexLengthEquals1 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HexLengthEquals1, Type: smithy.ShapeTypeString, Ext: &e_HexLengthEquals1})
-var s_HexLengthEquals4 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HexLengthEquals4, Type: smithy.ShapeTypeString, Ext: &e_HexLengthEquals4})
-var s_HexLengthEquals8 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HexLengthEquals8, Type: smithy.ShapeTypeString, Ext: &e_HexLengthEquals8})
-var sIbm3624NaturalPin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIbm3624NaturalPin, Members: &mIbm3624NaturalPin, Type: smithy.ShapeTypeStructure, Ext: &eIbm3624NaturalPin})
-var sIbm3624NaturalPin_DecimalizationTable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DecimalizationTable", ID: &i_DecimalizationTableType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624NaturalPin_DecimalizationTable})
-var sIbm3624NaturalPin_PinValidationDataPadCharacter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinValidationDataPadCharacter", ID: &i_HexLengthEquals1, Type: smithy.ShapeTypeString, Ext: &eIbm3624NaturalPin_PinValidationDataPadCharacter})
-var sIbm3624NaturalPin_PinValidationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinValidationData", ID: &i_PinValidationDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624NaturalPin_PinValidationData})
-var sIbm3624PinFromOffset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIbm3624PinFromOffset, Members: &mIbm3624PinFromOffset, Type: smithy.ShapeTypeStructure, Ext: &eIbm3624PinFromOffset})
-var sIbm3624PinFromOffset_DecimalizationTable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DecimalizationTable", ID: &i_DecimalizationTableType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624PinFromOffset_DecimalizationTable})
-var sIbm3624PinFromOffset_PinValidationDataPadCharacter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinValidationDataPadCharacter", ID: &i_HexLengthEquals1, Type: smithy.ShapeTypeString, Ext: &eIbm3624PinFromOffset_PinValidationDataPadCharacter})
-var sIbm3624PinFromOffset_PinValidationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinValidationData", ID: &i_PinValidationDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624PinFromOffset_PinValidationData})
-var sIbm3624PinFromOffset_PinOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinOffset", ID: &i_PinOffsetType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624PinFromOffset_PinOffset})
-var sIbm3624PinOffset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIbm3624PinOffset, Members: &mIbm3624PinOffset, Type: smithy.ShapeTypeStructure, Ext: &eIbm3624PinOffset})
-var sIbm3624PinOffset_EncryptedPinBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptedPinBlock", ID: &i_EncryptedPinBlockType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624PinOffset_EncryptedPinBlock})
-var sIbm3624PinOffset_DecimalizationTable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DecimalizationTable", ID: &i_DecimalizationTableType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624PinOffset_DecimalizationTable})
-var sIbm3624PinOffset_PinValidationDataPadCharacter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinValidationDataPadCharacter", ID: &i_HexLengthEquals1, Type: smithy.ShapeTypeString, Ext: &eIbm3624PinOffset_PinValidationDataPadCharacter})
-var sIbm3624PinOffset_PinValidationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinValidationData", ID: &i_PinValidationDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624PinOffset_PinValidationData})
-var sIbm3624PinVerification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIbm3624PinVerification, Members: &mIbm3624PinVerification, Type: smithy.ShapeTypeStructure, Ext: &eIbm3624PinVerification})
-var sIbm3624PinVerification_DecimalizationTable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DecimalizationTable", ID: &i_DecimalizationTableType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624PinVerification_DecimalizationTable})
-var sIbm3624PinVerification_PinValidationDataPadCharacter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinValidationDataPadCharacter", ID: &i_HexLengthEquals1, Type: smithy.ShapeTypeString, Ext: &eIbm3624PinVerification_PinValidationDataPadCharacter})
-var sIbm3624PinVerification_PinValidationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinValidationData", ID: &i_PinValidationDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624PinVerification_PinValidationData})
-var sIbm3624PinVerification_PinOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinOffset", ID: &i_PinOffsetType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624PinVerification_PinOffset})
-var sIbm3624RandomPin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIbm3624RandomPin, Members: &mIbm3624RandomPin, Type: smithy.ShapeTypeStructure, Ext: &eIbm3624RandomPin})
-var sIbm3624RandomPin_DecimalizationTable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DecimalizationTable", ID: &i_DecimalizationTableType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624RandomPin_DecimalizationTable})
-var sIbm3624RandomPin_PinValidationDataPadCharacter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinValidationDataPadCharacter", ID: &i_HexLengthEquals1, Type: smithy.ShapeTypeString, Ext: &eIbm3624RandomPin_PinValidationDataPadCharacter})
-var sIbm3624RandomPin_PinValidationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinValidationData", ID: &i_PinValidationDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIbm3624RandomPin_PinValidationData})
-var sIncomingDiffieHellmanTr31KeyBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncomingDiffieHellmanTr31KeyBlock, Members: &mIncomingDiffieHellmanTr31KeyBlock, Type: smithy.ShapeTypeStructure, Ext: &eIncomingDiffieHellmanTr31KeyBlock})
-var sIncomingDiffieHellmanTr31KeyBlock_PrivateKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivateKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eIncomingDiffieHellmanTr31KeyBlock_PrivateKeyIdentifier})
-var sIncomingDiffieHellmanTr31KeyBlock_CertificateAuthorityPublicKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateAuthorityPublicKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eIncomingDiffieHellmanTr31KeyBlock_CertificateAuthorityPublicKeyIdentifier})
-var sIncomingDiffieHellmanTr31KeyBlock_PublicKeyCertificate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicKeyCertificate", ID: &i_CertificateType, Type: smithy.ShapeTypeString, Ext: &eIncomingDiffieHellmanTr31KeyBlock_PublicKeyCertificate})
-var sIncomingDiffieHellmanTr31KeyBlock_DeriveKeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeriveKeyAlgorithm", ID: &iSymmetricKeyAlgorithm, Members: &mSymmetricKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eIncomingDiffieHellmanTr31KeyBlock_DeriveKeyAlgorithm})
-var sIncomingDiffieHellmanTr31KeyBlock_KeyDerivationFunction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyDerivationFunction", ID: &iKeyDerivationFunction, Members: &mKeyDerivationFunction, Type: smithy.ShapeTypeEnum, Ext: &eIncomingDiffieHellmanTr31KeyBlock_KeyDerivationFunction})
-var sIncomingDiffieHellmanTr31KeyBlock_KeyDerivationHashAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyDerivationHashAlgorithm", ID: &iKeyDerivationHashAlgorithm, Members: &mKeyDerivationHashAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eIncomingDiffieHellmanTr31KeyBlock_KeyDerivationHashAlgorithm})
-var sIncomingDiffieHellmanTr31KeyBlock_DerivationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DerivationData", ID: &iDiffieHellmanDerivationData, Members: &mDiffieHellmanDerivationData, Type: smithy.ShapeTypeUnion, Ext: &eIncomingDiffieHellmanTr31KeyBlock_DerivationData})
-var sIncomingDiffieHellmanTr31KeyBlock_WrappedKeyBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WrappedKeyBlock", ID: &i_Tr31WrappedKeyBlock, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eIncomingDiffieHellmanTr31KeyBlock_WrappedKeyBlock})
-var sIncomingKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIncomingKeyMaterial, Members: &mIncomingKeyMaterial, Type: smithy.ShapeTypeUnion, Ext: &eIncomingKeyMaterial})
-var sIncomingKeyMaterial_DiffieHellmanTr31KeyBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiffieHellmanTr31KeyBlock", ID: &iIncomingDiffieHellmanTr31KeyBlock, Members: &mIncomingDiffieHellmanTr31KeyBlock, Type: smithy.ShapeTypeStructure, Ext: &eIncomingKeyMaterial_DiffieHellmanTr31KeyBlock})
-var s_InitializationVectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InitializationVectorType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_InitializationVectorType})
-var s_IntegerRangeBetween0And6 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerRangeBetween0And6, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerRangeBetween0And6})
-var s_IntegerRangeBetween3And5Type = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerRangeBetween3And5Type, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerRangeBetween3And5Type})
-var s_IntegerRangeBetween4And12 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerRangeBetween4And12, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerRangeBetween4And12})
-var s_IntegerRangeBetween4And32 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegerRangeBetween4And32, Type: smithy.ShapeTypeInteger, Ext: &e_IntegerRangeBetween4And32})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
-var sKekValidationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKekValidationRequest, Members: &mKekValidationRequest, Type: smithy.ShapeTypeStructure, Ext: &eKekValidationRequest})
-var sKekValidationRequest_DeriveKeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeriveKeyAlgorithm", ID: &iSymmetricKeyAlgorithm, Members: &mSymmetricKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eKekValidationRequest_DeriveKeyAlgorithm})
-var sKekValidationRequest_RandomKeyMaxLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RandomKeyMaxLength", ID: &iRandomKeyMaxLength, Members: &mRandomKeyMaxLength, Type: smithy.ShapeTypeEnum, Ext: &eKekValidationRequest_RandomKeyMaxLength})
-var sKekValidationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKekValidationResponse, Members: &mKekValidationResponse, Type: smithy.ShapeTypeStructure, Ext: &eKekValidationResponse})
-var sKekValidationResponse_RandomKeySend = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RandomKeySend", ID: &i_As2805RandomKeyMaterial, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eKekValidationResponse_RandomKeySend})
-var s_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &e_KeyArn})
-var s_KeyArnOrKeyAliasType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &e_KeyArnOrKeyAliasType})
-var s_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &e_KeyCheckValue})
-var s_KeyCheckValueAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyCheckValueAlgorithm, Type: smithy.ShapeTypeString, Ext: &e_KeyCheckValueAlgorithm})
-var sKeyDerivationFunction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyDerivationFunction, Members: &mKeyDerivationFunction, Type: smithy.ShapeTypeEnum, Ext: &eKeyDerivationFunction})
-var sKeyDerivationFunction_NIST_SP800 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NIST_SP800", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyDerivationFunction_NIST_SP800})
-var sKeyDerivationFunction_ANSI_X963 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANSI_X963", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyDerivationFunction_ANSI_X963})
-var sKeyDerivationHashAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKeyDerivationHashAlgorithm, Members: &mKeyDerivationHashAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eKeyDerivationHashAlgorithm})
-var sKeyDerivationHashAlgorithm_SHA_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHA_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyDerivationHashAlgorithm_SHA_256})
-var sKeyDerivationHashAlgorithm_SHA_384 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHA_384", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyDerivationHashAlgorithm_SHA_384})
-var sKeyDerivationHashAlgorithm_SHA_512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHA_512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eKeyDerivationHashAlgorithm_SHA_512})
-var s_KeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyMaterial, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_KeyMaterial})
-var sMacAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMacAlgorithm, Members: &mMacAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eMacAlgorithm})
-var sMacAlgorithm_ISO9797_ALGORITHM1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISO9797_ALGORITHM1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithm_ISO9797_ALGORITHM1})
-var sMacAlgorithm_ISO9797_ALGORITHM3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISO9797_ALGORITHM3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithm_ISO9797_ALGORITHM3})
-var sMacAlgorithm_CMAC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CMAC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithm_CMAC})
-var sMacAlgorithm_HMAC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithm_HMAC})
-var sMacAlgorithm_HMAC_SHA224 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_SHA224", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithm_HMAC_SHA224})
-var sMacAlgorithm_HMAC_SHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_SHA256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithm_HMAC_SHA256})
-var sMacAlgorithm_HMAC_SHA384 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_SHA384", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithm_HMAC_SHA384})
-var sMacAlgorithm_HMAC_SHA512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_SHA512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithm_HMAC_SHA512})
-var sMacAlgorithm_AS2805_4_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AS2805_4_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithm_AS2805_4_1})
-var sMacAlgorithmDukpt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMacAlgorithmDukpt, Members: &mMacAlgorithmDukpt, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithmDukpt})
-var sMacAlgorithmDukpt_KeySerialNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeySerialNumber", ID: &i_HexLength16Or20Or24, Type: smithy.ShapeTypeString, Ext: &eMacAlgorithmDukpt_KeySerialNumber})
-var sMacAlgorithmDukpt_DukptKeyVariant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DukptKeyVariant", ID: &iDukptKeyVariant, Members: &mDukptKeyVariant, Type: smithy.ShapeTypeEnum, Ext: &eMacAlgorithmDukpt_DukptKeyVariant})
-var sMacAlgorithmDukpt_DukptDerivationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DukptDerivationType", ID: &iDukptDerivationType, Members: &mDukptDerivationType, Type: smithy.ShapeTypeEnum, Ext: &eMacAlgorithmDukpt_DukptDerivationType})
-var sMacAlgorithmEmv = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMacAlgorithmEmv, Members: &mMacAlgorithmEmv, Type: smithy.ShapeTypeStructure, Ext: &eMacAlgorithmEmv})
-var sMacAlgorithmEmv_MajorKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MajorKeyDerivationMode", ID: &iMajorKeyDerivationMode, Members: &mMajorKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eMacAlgorithmEmv_MajorKeyDerivationMode})
-var sMacAlgorithmEmv_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eMacAlgorithmEmv_PrimaryAccountNumber})
-var sMacAlgorithmEmv_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eMacAlgorithmEmv_PanSequenceNumber})
-var sMacAlgorithmEmv_SessionKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionKeyDerivationMode", ID: &iSessionKeyDerivationMode, Members: &mSessionKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eMacAlgorithmEmv_SessionKeyDerivationMode})
-var sMacAlgorithmEmv_SessionKeyDerivationValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionKeyDerivationValue", ID: &iSessionKeyDerivationValue, Members: &mSessionKeyDerivationValue, Type: smithy.ShapeTypeUnion, Ext: &eMacAlgorithmEmv_SessionKeyDerivationValue})
-var sMacAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMacAttributes, Members: &mMacAttributes, Type: smithy.ShapeTypeUnion, Ext: &eMacAttributes})
-var sMacAttributes_Algorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Algorithm", ID: &iMacAlgorithm, Members: &mMacAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eMacAttributes_Algorithm})
-var sMacAttributes_EmvMac = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmvMac", ID: &iMacAlgorithmEmv, Members: &mMacAlgorithmEmv, Type: smithy.ShapeTypeStructure, Ext: &eMacAttributes_EmvMac})
-var sMacAttributes_DukptIso9797Algorithm1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DukptIso9797Algorithm1", ID: &iMacAlgorithmDukpt, Members: &mMacAlgorithmDukpt, Type: smithy.ShapeTypeStructure, Ext: &eMacAttributes_DukptIso9797Algorithm1})
-var sMacAttributes_DukptIso9797Algorithm3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DukptIso9797Algorithm3", ID: &iMacAlgorithmDukpt, Members: &mMacAlgorithmDukpt, Type: smithy.ShapeTypeStructure, Ext: &eMacAttributes_DukptIso9797Algorithm3})
-var sMacAttributes_DukptCmac = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DukptCmac", ID: &iMacAlgorithmDukpt, Members: &mMacAlgorithmDukpt, Type: smithy.ShapeTypeStructure, Ext: &eMacAttributes_DukptCmac})
-var s_MacOutputType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MacOutputType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_MacOutputType})
-var s_MacType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MacType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_MacType})
-var sMajorKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMajorKeyDerivationMode, Members: &mMajorKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eMajorKeyDerivationMode})
-var sMajorKeyDerivationMode_EMV_OPTION_A = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMV_OPTION_A", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMajorKeyDerivationMode_EMV_OPTION_A})
-var sMajorKeyDerivationMode_EMV_OPTION_B = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMV_OPTION_B", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMajorKeyDerivationMode_EMV_OPTION_B})
-var sMasterCardAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMasterCardAttributes, Members: &mMasterCardAttributes, Type: smithy.ShapeTypeStructure, Ext: &eMasterCardAttributes})
-var sMasterCardAttributes_MajorKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MajorKeyDerivationMode", ID: &iMajorKeyDerivationMode, Members: &mMajorKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eMasterCardAttributes_MajorKeyDerivationMode})
-var sMasterCardAttributes_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eMasterCardAttributes_PrimaryAccountNumber})
-var sMasterCardAttributes_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eMasterCardAttributes_PanSequenceNumber})
-var sMasterCardAttributes_ApplicationCryptogram = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationCryptogram", ID: &i_ApplicationCryptogramType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eMasterCardAttributes_ApplicationCryptogram})
-var s_MessageDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageDataType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_MessageDataType})
-var s_NumberLengthEquals2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &e_NumberLengthEquals2})
-var sOutgoingKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutgoingKeyMaterial, Members: &mOutgoingKeyMaterial, Type: smithy.ShapeTypeUnion, Ext: &eOutgoingKeyMaterial})
-var sOutgoingKeyMaterial_Tr31KeyBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tr31KeyBlock", ID: &iOutgoingTr31KeyBlock, Members: &mOutgoingTr31KeyBlock, Type: smithy.ShapeTypeStructure, Ext: &eOutgoingKeyMaterial_Tr31KeyBlock})
-var sOutgoingTr31KeyBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutgoingTr31KeyBlock, Members: &mOutgoingTr31KeyBlock, Type: smithy.ShapeTypeStructure, Ext: &eOutgoingTr31KeyBlock})
-var sOutgoingTr31KeyBlock_WrappingKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WrappingKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eOutgoingTr31KeyBlock_WrappingKeyIdentifier})
-var sPaddingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaddingType, Members: &mPaddingType, Type: smithy.ShapeTypeEnum, Ext: &ePaddingType})
-var sPaddingType_PKCS1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PKCS1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaddingType_PKCS1})
-var sPaddingType_OAEP_SHA1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAEP_SHA1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaddingType_OAEP_SHA1})
-var sPaddingType_OAEP_SHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAEP_SHA256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaddingType_OAEP_SHA256})
-var sPaddingType_OAEP_SHA512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OAEP_SHA512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaddingType_OAEP_SHA512})
-var sPinBlockFormatForEmvPinChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPinBlockFormatForEmvPinChange, Members: &mPinBlockFormatForEmvPinChange, Type: smithy.ShapeTypeEnum, Ext: &ePinBlockFormatForEmvPinChange})
-var sPinBlockFormatForEmvPinChange_ISO_FORMAT_0 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISO_FORMAT_0", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePinBlockFormatForEmvPinChange_ISO_FORMAT_0})
-var sPinBlockFormatForEmvPinChange_ISO_FORMAT_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISO_FORMAT_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePinBlockFormatForEmvPinChange_ISO_FORMAT_1})
-var sPinBlockFormatForEmvPinChange_ISO_FORMAT_3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISO_FORMAT_3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePinBlockFormatForEmvPinChange_ISO_FORMAT_3})
-var sPinBlockFormatForPinData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPinBlockFormatForPinData, Members: &mPinBlockFormatForPinData, Type: smithy.ShapeTypeEnum, Ext: &ePinBlockFormatForPinData})
-var sPinBlockFormatForPinData_ISO_FORMAT_0 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISO_FORMAT_0", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePinBlockFormatForPinData_ISO_FORMAT_0})
-var sPinBlockFormatForPinData_ISO_FORMAT_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISO_FORMAT_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePinBlockFormatForPinData_ISO_FORMAT_1})
-var sPinBlockFormatForPinData_ISO_FORMAT_3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISO_FORMAT_3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePinBlockFormatForPinData_ISO_FORMAT_3})
-var sPinBlockFormatForPinData_ISO_FORMAT_4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISO_FORMAT_4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePinBlockFormatForPinData_ISO_FORMAT_4})
-var s_PinBlockLengthEquals16 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PinBlockLengthEquals16, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_PinBlockLengthEquals16})
-var sPinBlockLengthPosition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPinBlockLengthPosition, Members: &mPinBlockLengthPosition, Type: smithy.ShapeTypeEnum, Ext: &ePinBlockLengthPosition})
-var sPinBlockLengthPosition_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePinBlockLengthPosition_NONE})
-var sPinBlockLengthPosition_FRONT_OF_PIN_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FRONT_OF_PIN_BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePinBlockLengthPosition_FRONT_OF_PIN_BLOCK})
-var sPinBlockPaddingType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPinBlockPaddingType, Members: &mPinBlockPaddingType, Type: smithy.ShapeTypeEnum, Ext: &ePinBlockPaddingType})
-var sPinBlockPaddingType_NO_PADDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_PADDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePinBlockPaddingType_NO_PADDING})
-var sPinBlockPaddingType_ISO_IEC_7816_4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISO_IEC_7816_4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePinBlockPaddingType_ISO_IEC_7816_4})
-var s_PinChangeMacOutputType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PinChangeMacOutputType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_PinChangeMacOutputType})
-var sPinData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPinData, Members: &mPinData, Type: smithy.ShapeTypeUnion, Ext: &ePinData})
-var sPinData_PinOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinOffset", ID: &i_PinOffsetType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &ePinData_PinOffset})
-var sPinData_VerificationValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerificationValue", ID: &i_VerificationValueType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &ePinData_VerificationValue})
-var sPinGenerationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPinGenerationAttributes, Members: &mPinGenerationAttributes, Type: smithy.ShapeTypeUnion, Ext: &ePinGenerationAttributes})
-var sPinGenerationAttributes_VisaPin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VisaPin", ID: &iVisaPin, Members: &mVisaPin, Type: smithy.ShapeTypeStructure, Ext: &ePinGenerationAttributes_VisaPin})
-var sPinGenerationAttributes_VisaPinVerificationValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VisaPinVerificationValue", ID: &iVisaPinVerificationValue, Members: &mVisaPinVerificationValue, Type: smithy.ShapeTypeStructure, Ext: &ePinGenerationAttributes_VisaPinVerificationValue})
-var sPinGenerationAttributes_Ibm3624PinOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ibm3624PinOffset", ID: &iIbm3624PinOffset, Members: &mIbm3624PinOffset, Type: smithy.ShapeTypeStructure, Ext: &ePinGenerationAttributes_Ibm3624PinOffset})
-var sPinGenerationAttributes_Ibm3624NaturalPin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ibm3624NaturalPin", ID: &iIbm3624NaturalPin, Members: &mIbm3624NaturalPin, Type: smithy.ShapeTypeStructure, Ext: &ePinGenerationAttributes_Ibm3624NaturalPin})
-var sPinGenerationAttributes_Ibm3624RandomPin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ibm3624RandomPin", ID: &iIbm3624RandomPin, Members: &mIbm3624RandomPin, Type: smithy.ShapeTypeStructure, Ext: &ePinGenerationAttributes_Ibm3624RandomPin})
-var sPinGenerationAttributes_Ibm3624PinFromOffset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ibm3624PinFromOffset", ID: &iIbm3624PinFromOffset, Members: &mIbm3624PinFromOffset, Type: smithy.ShapeTypeStructure, Ext: &ePinGenerationAttributes_Ibm3624PinFromOffset})
-var s_PinOffsetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PinOffsetType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_PinOffsetType})
-var s_PinValidationDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PinValidationDataType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_PinValidationDataType})
-var sPinVerificationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPinVerificationAttributes, Members: &mPinVerificationAttributes, Type: smithy.ShapeTypeUnion, Ext: &ePinVerificationAttributes})
-var sPinVerificationAttributes_VisaPin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VisaPin", ID: &iVisaPinVerification, Members: &mVisaPinVerification, Type: smithy.ShapeTypeStructure, Ext: &ePinVerificationAttributes_VisaPin})
-var sPinVerificationAttributes_Ibm3624Pin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ibm3624Pin", ID: &iIbm3624PinVerification, Members: &mIbm3624PinVerification, Type: smithy.ShapeTypeStructure, Ext: &ePinVerificationAttributes_Ibm3624Pin})
-var s_PlainTextOutputType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlainTextOutputType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_PlainTextOutputType})
-var s_PlainTextType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlainTextType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_PlainTextType})
-var s_PrimaryAccountNumberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrimaryAccountNumberType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_PrimaryAccountNumberType})
-var s_ProprietaryAuthenticationDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProprietaryAuthenticationDataType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_ProprietaryAuthenticationDataType})
-var sRandomKeyMaxLength = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRandomKeyMaxLength, Members: &mRandomKeyMaxLength, Type: smithy.ShapeTypeEnum, Ext: &eRandomKeyMaxLength})
-var sRandomKeyMaxLength_BYTES_8 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYTES_8", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRandomKeyMaxLength_BYTES_8})
-var sRandomKeyMaxLength_BYTES_16 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYTES_16", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRandomKeyMaxLength_BYTES_16})
-var sRandomKeyMaxLength_BYTES_24 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYTES_24", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRandomKeyMaxLength_BYTES_24})
-var sRandomKeySendVariantMask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRandomKeySendVariantMask, Members: &mRandomKeySendVariantMask, Type: smithy.ShapeTypeEnum, Ext: &eRandomKeySendVariantMask})
-var sRandomKeySendVariantMask_VARIANT_MASK_82C0 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VARIANT_MASK_82C0", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRandomKeySendVariantMask_VARIANT_MASK_82C0})
-var sRandomKeySendVariantMask_VARIANT_MASK_82 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VARIANT_MASK_82", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRandomKeySendVariantMask_VARIANT_MASK_82})
-var sReEncryptionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReEncryptionAttributes, Members: &mReEncryptionAttributes, Type: smithy.ShapeTypeUnion, Ext: &eReEncryptionAttributes})
-var sReEncryptionAttributes_Symmetric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Symmetric", ID: &iSymmetricEncryptionAttributes, Members: &mSymmetricEncryptionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eReEncryptionAttributes_Symmetric})
-var sReEncryptionAttributes_Asymmetric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Asymmetric", ID: &iAsymmetricEncryptionAttributes, Members: &mAsymmetricEncryptionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eReEncryptionAttributes_Asymmetric})
-var sReEncryptionAttributes_Dukpt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Dukpt", ID: &iDukptEncryptionAttributes, Members: &mDukptEncryptionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eReEncryptionAttributes_Dukpt})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
-var s_ServiceCodeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceCodeType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_ServiceCodeType})
-var s_SessionDerivationDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionDerivationDataType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_SessionDerivationDataType})
-var sSessionKeyAmex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionKeyAmex, Members: &mSessionKeyAmex, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyAmex})
-var sSessionKeyAmex_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eSessionKeyAmex_PrimaryAccountNumber})
-var sSessionKeyAmex_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eSessionKeyAmex_PanSequenceNumber})
-var sSessionKeyDerivation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionKeyDerivation, Members: &mSessionKeyDerivation, Type: smithy.ShapeTypeUnion, Ext: &eSessionKeyDerivation})
-var sSessionKeyDerivation_EmvCommon = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmvCommon", ID: &iSessionKeyEmvCommon, Members: &mSessionKeyEmvCommon, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyDerivation_EmvCommon})
-var sSessionKeyDerivation_Mastercard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mastercard", ID: &iSessionKeyMastercard, Members: &mSessionKeyMastercard, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyDerivation_Mastercard})
-var sSessionKeyDerivation_Emv2000 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Emv2000", ID: &iSessionKeyEmv2000, Members: &mSessionKeyEmv2000, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyDerivation_Emv2000})
-var sSessionKeyDerivation_Amex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Amex", ID: &iSessionKeyAmex, Members: &mSessionKeyAmex, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyDerivation_Amex})
-var sSessionKeyDerivation_Visa = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Visa", ID: &iSessionKeyVisa, Members: &mSessionKeyVisa, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyDerivation_Visa})
-var sSessionKeyDerivation_UnionPay = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnionPay", ID: &iSessionKeyUnionPay, Members: &mSessionKeyUnionPay, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyDerivation_UnionPay})
-var sSessionKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionKeyDerivationMode, Members: &mSessionKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eSessionKeyDerivationMode})
-var sSessionKeyDerivationMode_EMV_COMMON_SESSION_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMV_COMMON_SESSION_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyDerivationMode_EMV_COMMON_SESSION_KEY})
-var sSessionKeyDerivationMode_EMV2000 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMV2000", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyDerivationMode_EMV2000})
-var sSessionKeyDerivationMode_AMEX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMEX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyDerivationMode_AMEX})
-var sSessionKeyDerivationMode_MASTERCARD_SESSION_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MASTERCARD_SESSION_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyDerivationMode_MASTERCARD_SESSION_KEY})
-var sSessionKeyDerivationMode_VISA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VISA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyDerivationMode_VISA})
-var sSessionKeyDerivationMode_UNION_PAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNION_PAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyDerivationMode_UNION_PAY})
-var sSessionKeyDerivationValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionKeyDerivationValue, Members: &mSessionKeyDerivationValue, Type: smithy.ShapeTypeUnion, Ext: &eSessionKeyDerivationValue})
-var sSessionKeyDerivationValue_ApplicationCryptogram = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationCryptogram", ID: &i_ApplicationCryptogramType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eSessionKeyDerivationValue_ApplicationCryptogram})
-var sSessionKeyDerivationValue_ApplicationTransactionCounter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationTransactionCounter", ID: &i_HexLengthEquals4, Type: smithy.ShapeTypeString, Ext: &eSessionKeyDerivationValue_ApplicationTransactionCounter})
-var sSessionKeyEmv2000 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionKeyEmv2000, Members: &mSessionKeyEmv2000, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyEmv2000})
-var sSessionKeyEmv2000_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eSessionKeyEmv2000_PrimaryAccountNumber})
-var sSessionKeyEmv2000_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eSessionKeyEmv2000_PanSequenceNumber})
-var sSessionKeyEmv2000_ApplicationTransactionCounter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationTransactionCounter", ID: &i_HexLengthEquals4, Type: smithy.ShapeTypeString, Ext: &eSessionKeyEmv2000_ApplicationTransactionCounter})
-var sSessionKeyEmvCommon = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionKeyEmvCommon, Members: &mSessionKeyEmvCommon, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyEmvCommon})
-var sSessionKeyEmvCommon_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eSessionKeyEmvCommon_PrimaryAccountNumber})
-var sSessionKeyEmvCommon_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eSessionKeyEmvCommon_PanSequenceNumber})
-var sSessionKeyEmvCommon_ApplicationTransactionCounter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationTransactionCounter", ID: &i_HexLengthEquals4, Type: smithy.ShapeTypeString, Ext: &eSessionKeyEmvCommon_ApplicationTransactionCounter})
-var sSessionKeyMastercard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionKeyMastercard, Members: &mSessionKeyMastercard, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyMastercard})
-var sSessionKeyMastercard_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eSessionKeyMastercard_PrimaryAccountNumber})
-var sSessionKeyMastercard_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eSessionKeyMastercard_PanSequenceNumber})
-var sSessionKeyMastercard_ApplicationTransactionCounter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationTransactionCounter", ID: &i_HexLengthEquals4, Type: smithy.ShapeTypeString, Ext: &eSessionKeyMastercard_ApplicationTransactionCounter})
-var sSessionKeyMastercard_UnpredictableNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnpredictableNumber", ID: &i_HexLengthEquals8, Type: smithy.ShapeTypeString, Ext: &eSessionKeyMastercard_UnpredictableNumber})
-var sSessionKeyUnionPay = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionKeyUnionPay, Members: &mSessionKeyUnionPay, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyUnionPay})
-var sSessionKeyUnionPay_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eSessionKeyUnionPay_PrimaryAccountNumber})
-var sSessionKeyUnionPay_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eSessionKeyUnionPay_PanSequenceNumber})
-var sSessionKeyUnionPay_ApplicationTransactionCounter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationTransactionCounter", ID: &i_HexLengthEquals4, Type: smithy.ShapeTypeString, Ext: &eSessionKeyUnionPay_ApplicationTransactionCounter})
-var sSessionKeyVisa = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionKeyVisa, Members: &mSessionKeyVisa, Type: smithy.ShapeTypeStructure, Ext: &eSessionKeyVisa})
-var sSessionKeyVisa_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eSessionKeyVisa_PrimaryAccountNumber})
-var sSessionKeyVisa_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eSessionKeyVisa_PanSequenceNumber})
-var s_SharedInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SharedInformation, Type: smithy.ShapeTypeString, Ext: &e_SharedInformation})
-var sSymmetricEncryptionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSymmetricEncryptionAttributes, Members: &mSymmetricEncryptionAttributes, Type: smithy.ShapeTypeStructure, Ext: &eSymmetricEncryptionAttributes})
-var sSymmetricEncryptionAttributes_Mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mode", ID: &iEncryptionMode, Members: &mEncryptionMode, Type: smithy.ShapeTypeEnum, Ext: &eSymmetricEncryptionAttributes_Mode})
-var sSymmetricEncryptionAttributes_InitializationVector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitializationVector", ID: &i_InitializationVectorType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eSymmetricEncryptionAttributes_InitializationVector})
-var sSymmetricEncryptionAttributes_PaddingType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PaddingType", ID: &iPaddingType, Members: &mPaddingType, Type: smithy.ShapeTypeEnum, Ext: &eSymmetricEncryptionAttributes_PaddingType})
-var sSymmetricKeyAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSymmetricKeyAlgorithm, Members: &mSymmetricKeyAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eSymmetricKeyAlgorithm})
-var sSymmetricKeyAlgorithm_TDES_2KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TDES_2KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSymmetricKeyAlgorithm_TDES_2KEY})
-var sSymmetricKeyAlgorithm_TDES_3KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TDES_3KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSymmetricKeyAlgorithm_TDES_3KEY})
-var sSymmetricKeyAlgorithm_AES_128 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AES_128", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSymmetricKeyAlgorithm_AES_128})
-var sSymmetricKeyAlgorithm_AES_192 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AES_192", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSymmetricKeyAlgorithm_AES_192})
-var sSymmetricKeyAlgorithm_AES_256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AES_256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSymmetricKeyAlgorithm_AES_256})
-var sSymmetricKeyAlgorithm_HMAC_SHA256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_SHA256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSymmetricKeyAlgorithm_HMAC_SHA256})
-var sSymmetricKeyAlgorithm_HMAC_SHA384 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_SHA384", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSymmetricKeyAlgorithm_HMAC_SHA384})
-var sSymmetricKeyAlgorithm_HMAC_SHA512 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_SHA512", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSymmetricKeyAlgorithm_HMAC_SHA512})
-var sSymmetricKeyAlgorithm_HMAC_SHA224 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HMAC_SHA224", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSymmetricKeyAlgorithm_HMAC_SHA224})
-var s_SystemTraceAuditNumberType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SystemTraceAuditNumberType, Type: smithy.ShapeTypeString, Ext: &e_SystemTraceAuditNumberType})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var s_Tr31WrappedKeyBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tr31WrappedKeyBlock, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_Tr31WrappedKeyBlock})
-var s_TrackDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrackDataType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_TrackDataType})
-var s_TransactionAmountType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TransactionAmountType, Type: smithy.ShapeTypeString, Ext: &e_TransactionAmountType})
-var s_TransactionDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TransactionDataType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_TransactionDataType})
-var sTranslationIsoFormats = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslationIsoFormats, Members: &mTranslationIsoFormats, Type: smithy.ShapeTypeUnion, Ext: &eTranslationIsoFormats})
-var sTranslationIsoFormats_IsoFormat0 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsoFormat0", ID: &iTranslationPinDataIsoFormat034, Members: &mTranslationPinDataIsoFormat034, Type: smithy.ShapeTypeStructure, Ext: &eTranslationIsoFormats_IsoFormat0})
-var sTranslationIsoFormats_IsoFormat1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsoFormat1", ID: &iTranslationPinDataIsoFormat1, Type: smithy.ShapeTypeStructure, Ext: &eTranslationIsoFormats_IsoFormat1})
-var sTranslationIsoFormats_IsoFormat3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsoFormat3", ID: &iTranslationPinDataIsoFormat034, Members: &mTranslationPinDataIsoFormat034, Type: smithy.ShapeTypeStructure, Ext: &eTranslationIsoFormats_IsoFormat3})
-var sTranslationIsoFormats_IsoFormat4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsoFormat4", ID: &iTranslationPinDataIsoFormat034, Members: &mTranslationPinDataIsoFormat034, Type: smithy.ShapeTypeStructure, Ext: &eTranslationIsoFormats_IsoFormat4})
-var sTranslationIsoFormats_As2805Format0 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "As2805Format0", ID: &iTranslationPinDataAs2805Format0, Members: &mTranslationPinDataAs2805Format0, Type: smithy.ShapeTypeStructure, Ext: &eTranslationIsoFormats_As2805Format0})
-var sTranslationPinDataAs2805Format0 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslationPinDataAs2805Format0, Members: &mTranslationPinDataAs2805Format0, Type: smithy.ShapeTypeStructure, Ext: &eTranslationPinDataAs2805Format0})
-var sTranslationPinDataAs2805Format0_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eTranslationPinDataAs2805Format0_PrimaryAccountNumber})
-var sTranslationPinDataIsoFormat034 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslationPinDataIsoFormat034, Members: &mTranslationPinDataIsoFormat034, Type: smithy.ShapeTypeStructure, Ext: &eTranslationPinDataIsoFormat034})
-var sTranslationPinDataIsoFormat034_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eTranslationPinDataIsoFormat034_PrimaryAccountNumber})
-var sTranslationPinDataIsoFormat1 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslationPinDataIsoFormat1, Type: smithy.ShapeTypeStructure, Ext: &eTranslationPinDataIsoFormat1})
-var s_ValidationDataType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationDataType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_ValidationDataType})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_path})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sVerificationFailedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerificationFailedException, Members: &mVerificationFailedException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eVerificationFailedException})
-var sVerificationFailedException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &i_VerificationFailedReason, Type: smithy.ShapeTypeString, Ext: &eVerificationFailedException_Reason})
-var sVerificationFailedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eVerificationFailedException_Message})
-var s_VerificationFailedReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VerificationFailedReason, Type: smithy.ShapeTypeString, Ext: &e_VerificationFailedReason})
-var s_VerificationValueType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VerificationValueType, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &e_VerificationValueType})
-var sVisaAmexDerivationOutputs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVisaAmexDerivationOutputs, Members: &mVisaAmexDerivationOutputs, Type: smithy.ShapeTypeStructure, Ext: &eVisaAmexDerivationOutputs})
-var sVisaAmexDerivationOutputs_AuthorizationRequestKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizationRequestKeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eVisaAmexDerivationOutputs_AuthorizationRequestKeyArn})
-var sVisaAmexDerivationOutputs_AuthorizationRequestKeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizationRequestKeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eVisaAmexDerivationOutputs_AuthorizationRequestKeyCheckValue})
-var sVisaAmexDerivationOutputs_CurrentPinPekArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentPinPekArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eVisaAmexDerivationOutputs_CurrentPinPekArn})
-var sVisaAmexDerivationOutputs_CurrentPinPekKeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentPinPekKeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eVisaAmexDerivationOutputs_CurrentPinPekKeyCheckValue})
-var sVisaAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVisaAttributes, Members: &mVisaAttributes, Type: smithy.ShapeTypeStructure, Ext: &eVisaAttributes})
-var sVisaAttributes_MajorKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MajorKeyDerivationMode", ID: &iMajorKeyDerivationMode, Members: &mMajorKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eVisaAttributes_MajorKeyDerivationMode})
-var sVisaAttributes_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eVisaAttributes_PrimaryAccountNumber})
-var sVisaAttributes_PanSequenceNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PanSequenceNumber", ID: &i_NumberLengthEquals2, Type: smithy.ShapeTypeString, Ext: &eVisaAttributes_PanSequenceNumber})
-var sVisaAttributes_ApplicationTransactionCounter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationTransactionCounter", ID: &i_HexLengthEquals4, Type: smithy.ShapeTypeString, Ext: &eVisaAttributes_ApplicationTransactionCounter})
-var sVisaAttributes_AuthorizationRequestKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizationRequestKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eVisaAttributes_AuthorizationRequestKeyIdentifier})
-var sVisaAttributes_CurrentPinAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrentPinAttributes", ID: &iCurrentPinAttributes, Members: &mCurrentPinAttributes, Type: smithy.ShapeTypeStructure, Ext: &eVisaAttributes_CurrentPinAttributes})
-var sVisaPin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVisaPin, Members: &mVisaPin, Type: smithy.ShapeTypeStructure, Ext: &eVisaPin})
-var sVisaPin_PinVerificationKeyIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinVerificationKeyIndex", ID: &i_IntegerRangeBetween0And6, Type: smithy.ShapeTypeInteger, Ext: &eVisaPin_PinVerificationKeyIndex})
-var sVisaPinVerification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVisaPinVerification, Members: &mVisaPinVerification, Type: smithy.ShapeTypeStructure, Ext: &eVisaPinVerification})
-var sVisaPinVerification_PinVerificationKeyIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinVerificationKeyIndex", ID: &i_IntegerRangeBetween0And6, Type: smithy.ShapeTypeInteger, Ext: &eVisaPinVerification_PinVerificationKeyIndex})
-var sVisaPinVerification_VerificationValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerificationValue", ID: &i_VerificationValueType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eVisaPinVerification_VerificationValue})
-var sVisaPinVerificationValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVisaPinVerificationValue, Members: &mVisaPinVerificationValue, Type: smithy.ShapeTypeStructure, Ext: &eVisaPinVerificationValue})
-var sVisaPinVerificationValue_EncryptedPinBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptedPinBlock", ID: &i_EncryptedPinBlockType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eVisaPinVerificationValue_EncryptedPinBlock})
-var sVisaPinVerificationValue_PinVerificationKeyIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinVerificationKeyIndex", ID: &i_IntegerRangeBetween0And6, Type: smithy.ShapeTypeInteger, Ext: &eVisaPinVerificationValue_PinVerificationKeyIndex})
-var sWrappedKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWrappedKey, Members: &mWrappedKey, Type: smithy.ShapeTypeStructure, Ext: &eWrappedKey})
-var sWrappedKey_WrappedKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WrappedKeyMaterial", ID: &iWrappedKeyMaterial, Members: &mWrappedKeyMaterial, Type: smithy.ShapeTypeUnion, Ext: &eWrappedKey_WrappedKeyMaterial})
-var sWrappedKey_KeyCheckValueAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValueAlgorithm", ID: &i_KeyCheckValueAlgorithm, Type: smithy.ShapeTypeString, Ext: &eWrappedKey_KeyCheckValueAlgorithm})
-var sWrappedKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWrappedKeyMaterial, Members: &mWrappedKeyMaterial, Type: smithy.ShapeTypeUnion, Ext: &eWrappedKeyMaterial})
-var sWrappedKeyMaterial_Tr31KeyBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tr31KeyBlock", ID: &i_Tr31WrappedKeyBlock, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eWrappedKeyMaterial_Tr31KeyBlock})
-var sWrappedKeyMaterial_DiffieHellmanSymmetricKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiffieHellmanSymmetricKey", ID: &iEcdhDerivationAttributes, Members: &mEcdhDerivationAttributes, Type: smithy.ShapeTypeStructure, Ext: &eWrappedKeyMaterial_DiffieHellmanSymmetricKey})
-var s_WrappedKeyMaterialFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WrappedKeyMaterialFormat, Type: smithy.ShapeTypeString, Ext: &e_WrappedKeyMaterialFormat})
-var sWrappedWorkingKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWrappedWorkingKey, Members: &mWrappedWorkingKey, Type: smithy.ShapeTypeStructure, Ext: &eWrappedWorkingKey})
-var sWrappedWorkingKey_WrappedKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WrappedKeyMaterial", ID: &i_KeyMaterial, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eWrappedWorkingKey_WrappedKeyMaterial})
-var sWrappedWorkingKey_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eWrappedWorkingKey_KeyCheckValue})
-var sWrappedWorkingKey_WrappedKeyMaterialFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WrappedKeyMaterialFormat", ID: &i_WrappedKeyMaterialFormat, Type: smithy.ShapeTypeString, Ext: &eWrappedWorkingKey_WrappedKeyMaterialFormat})
-var sDecryptDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecryptDataInput, Members: &mDecryptDataInput, Type: smithy.ShapeTypeStructure, Ext: &eDecryptDataInput})
-var sDecryptDataInput_KeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eDecryptDataInput_KeyIdentifier})
-var sDecryptDataInput_CipherText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CipherText", ID: &i_CipherTextType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eDecryptDataInput_CipherText})
-var sDecryptDataInput_DecryptionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DecryptionAttributes", ID: &iEncryptionDecryptionAttributes, Members: &mEncryptionDecryptionAttributes, Type: smithy.ShapeTypeUnion, Ext: &eDecryptDataInput_DecryptionAttributes})
-var sDecryptDataInput_WrappedKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WrappedKey", ID: &iWrappedKey, Members: &mWrappedKey, Type: smithy.ShapeTypeStructure, Ext: &eDecryptDataInput_WrappedKey})
-var sDecryptDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecryptDataOutput, Members: &mDecryptDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eDecryptDataOutput})
-var sDecryptDataOutput_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eDecryptDataOutput_KeyArn})
-var sDecryptDataOutput_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eDecryptDataOutput_KeyCheckValue})
-var sDecryptDataOutput_PlainText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlainText", ID: &i_PlainTextOutputType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eDecryptDataOutput_PlainText})
-var sEncryptDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptDataInput, Members: &mEncryptDataInput, Type: smithy.ShapeTypeStructure, Ext: &eEncryptDataInput})
-var sEncryptDataInput_KeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eEncryptDataInput_KeyIdentifier})
-var sEncryptDataInput_PlainText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlainText", ID: &i_PlainTextType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eEncryptDataInput_PlainText})
-var sEncryptDataInput_EncryptionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionAttributes", ID: &iEncryptionDecryptionAttributes, Members: &mEncryptionDecryptionAttributes, Type: smithy.ShapeTypeUnion, Ext: &eEncryptDataInput_EncryptionAttributes})
-var sEncryptDataInput_WrappedKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WrappedKey", ID: &iWrappedKey, Members: &mWrappedKey, Type: smithy.ShapeTypeStructure, Ext: &eEncryptDataInput_WrappedKey})
-var sEncryptDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptDataOutput, Members: &mEncryptDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eEncryptDataOutput})
-var sEncryptDataOutput_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eEncryptDataOutput_KeyArn})
-var sEncryptDataOutput_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eEncryptDataOutput_KeyCheckValue})
-var sEncryptDataOutput_CipherText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CipherText", ID: &i_CipherTextType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eEncryptDataOutput_CipherText})
-var sGenerateAs2805KekValidationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateAs2805KekValidationInput, Members: &mGenerateAs2805KekValidationInput, Type: smithy.ShapeTypeStructure, Ext: &eGenerateAs2805KekValidationInput})
-var sGenerateAs2805KekValidationInput_KeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eGenerateAs2805KekValidationInput_KeyIdentifier})
-var sGenerateAs2805KekValidationInput_KekValidationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KekValidationType", ID: &iAs2805KekValidationType, Members: &mAs2805KekValidationType, Type: smithy.ShapeTypeUnion, Ext: &eGenerateAs2805KekValidationInput_KekValidationType})
-var sGenerateAs2805KekValidationInput_RandomKeySendVariantMask = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RandomKeySendVariantMask", ID: &iRandomKeySendVariantMask, Members: &mRandomKeySendVariantMask, Type: smithy.ShapeTypeEnum, Ext: &eGenerateAs2805KekValidationInput_RandomKeySendVariantMask})
-var sGenerateAs2805KekValidationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateAs2805KekValidationOutput, Members: &mGenerateAs2805KekValidationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGenerateAs2805KekValidationOutput})
-var sGenerateAs2805KekValidationOutput_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eGenerateAs2805KekValidationOutput_KeyArn})
-var sGenerateAs2805KekValidationOutput_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eGenerateAs2805KekValidationOutput_KeyCheckValue})
-var sGenerateAs2805KekValidationOutput_RandomKeySend = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RandomKeySend", ID: &i_As2805RandomKeyMaterial, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGenerateAs2805KekValidationOutput_RandomKeySend})
-var sGenerateAs2805KekValidationOutput_RandomKeyReceive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RandomKeyReceive", ID: &i_As2805RandomKeyMaterial, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGenerateAs2805KekValidationOutput_RandomKeyReceive})
-var sGenerateAuthRequestCryptogramInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateAuthRequestCryptogramInput, Members: &mGenerateAuthRequestCryptogramInput, Type: smithy.ShapeTypeStructure, Ext: &eGenerateAuthRequestCryptogramInput})
-var sGenerateAuthRequestCryptogramInput_KeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eGenerateAuthRequestCryptogramInput_KeyIdentifier})
-var sGenerateAuthRequestCryptogramInput_TransactionData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransactionData", ID: &i_TransactionDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGenerateAuthRequestCryptogramInput_TransactionData})
-var sGenerateAuthRequestCryptogramInput_MajorKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MajorKeyDerivationMode", ID: &iMajorKeyDerivationMode, Members: &mMajorKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eGenerateAuthRequestCryptogramInput_MajorKeyDerivationMode})
-var sGenerateAuthRequestCryptogramInput_SessionKeyDerivationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionKeyDerivationAttributes", ID: &iSessionKeyDerivation, Members: &mSessionKeyDerivation, Type: smithy.ShapeTypeUnion, Ext: &eGenerateAuthRequestCryptogramInput_SessionKeyDerivationAttributes})
-var sGenerateAuthRequestCryptogramOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateAuthRequestCryptogramOutput, Members: &mGenerateAuthRequestCryptogramOutput, Type: smithy.ShapeTypeStructure, Ext: &eGenerateAuthRequestCryptogramOutput})
-var sGenerateAuthRequestCryptogramOutput_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eGenerateAuthRequestCryptogramOutput_KeyArn})
-var sGenerateAuthRequestCryptogramOutput_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eGenerateAuthRequestCryptogramOutput_KeyCheckValue})
-var sGenerateAuthRequestCryptogramOutput_AuthRequestCryptogram = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthRequestCryptogram", ID: &i_AuthRequestCryptogramType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGenerateAuthRequestCryptogramOutput_AuthRequestCryptogram})
-var sGenerateCardValidationDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateCardValidationDataInput, Members: &mGenerateCardValidationDataInput, Type: smithy.ShapeTypeStructure, Ext: &eGenerateCardValidationDataInput})
-var sGenerateCardValidationDataInput_KeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eGenerateCardValidationDataInput_KeyIdentifier})
-var sGenerateCardValidationDataInput_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGenerateCardValidationDataInput_PrimaryAccountNumber})
-var sGenerateCardValidationDataInput_GenerationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerationAttributes", ID: &iCardGenerationAttributes, Members: &mCardGenerationAttributes, Type: smithy.ShapeTypeUnion, Ext: &eGenerateCardValidationDataInput_GenerationAttributes})
-var sGenerateCardValidationDataInput_ValidationDataLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationDataLength", ID: &i_IntegerRangeBetween3And5Type, Type: smithy.ShapeTypeInteger, Ext: &eGenerateCardValidationDataInput_ValidationDataLength})
-var sGenerateCardValidationDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateCardValidationDataOutput, Members: &mGenerateCardValidationDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eGenerateCardValidationDataOutput})
-var sGenerateCardValidationDataOutput_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eGenerateCardValidationDataOutput_KeyArn})
-var sGenerateCardValidationDataOutput_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eGenerateCardValidationDataOutput_KeyCheckValue})
-var sGenerateCardValidationDataOutput_ValidationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationData", ID: &i_ValidationDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGenerateCardValidationDataOutput_ValidationData})
-var sGenerateMacEmvPinChangeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMacEmvPinChangeInput, Members: &mGenerateMacEmvPinChangeInput, Type: smithy.ShapeTypeStructure, Ext: &eGenerateMacEmvPinChangeInput})
-var sGenerateMacEmvPinChangeInput_NewPinPekIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewPinPekIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeInput_NewPinPekIdentifier})
-var sGenerateMacEmvPinChangeInput_NewEncryptedPinBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewEncryptedPinBlock", ID: &i_PinBlockLengthEquals16, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeInput_NewEncryptedPinBlock})
-var sGenerateMacEmvPinChangeInput_PinBlockFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinBlockFormat", ID: &iPinBlockFormatForEmvPinChange, Members: &mPinBlockFormatForEmvPinChange, Type: smithy.ShapeTypeEnum, Ext: &eGenerateMacEmvPinChangeInput_PinBlockFormat})
-var sGenerateMacEmvPinChangeInput_SecureMessagingIntegrityKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecureMessagingIntegrityKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeInput_SecureMessagingIntegrityKeyIdentifier})
-var sGenerateMacEmvPinChangeInput_SecureMessagingConfidentialityKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecureMessagingConfidentialityKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeInput_SecureMessagingConfidentialityKeyIdentifier})
-var sGenerateMacEmvPinChangeInput_MessageData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageData", ID: &i_CommandMessageDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeInput_MessageData})
-var sGenerateMacEmvPinChangeInput_DerivationMethodAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DerivationMethodAttributes", ID: &iDerivationMethodAttributes, Members: &mDerivationMethodAttributes, Type: smithy.ShapeTypeUnion, Ext: &eGenerateMacEmvPinChangeInput_DerivationMethodAttributes})
-var sGenerateMacEmvPinChangeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMacEmvPinChangeOutput, Members: &mGenerateMacEmvPinChangeOutput, Type: smithy.ShapeTypeStructure, Ext: &eGenerateMacEmvPinChangeOutput})
-var sGenerateMacEmvPinChangeOutput_NewPinPekArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewPinPekArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeOutput_NewPinPekArn})
-var sGenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecureMessagingIntegrityKeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyArn})
-var sGenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecureMessagingConfidentialityKeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyArn})
-var sGenerateMacEmvPinChangeOutput_Mac = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mac", ID: &i_PinChangeMacOutputType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeOutput_Mac})
-var sGenerateMacEmvPinChangeOutput_EncryptedPinBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptedPinBlock", ID: &i_EncryptedPinBlockType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeOutput_EncryptedPinBlock})
-var sGenerateMacEmvPinChangeOutput_NewPinPekKeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NewPinPekKeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeOutput_NewPinPekKeyCheckValue})
-var sGenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecureMessagingIntegrityKeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyCheckValue})
-var sGenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecureMessagingConfidentialityKeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eGenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyCheckValue})
-var sGenerateMacEmvPinChangeOutput_VisaAmexDerivationOutputs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VisaAmexDerivationOutputs", ID: &iVisaAmexDerivationOutputs, Members: &mVisaAmexDerivationOutputs, Type: smithy.ShapeTypeStructure, Ext: &eGenerateMacEmvPinChangeOutput_VisaAmexDerivationOutputs})
-var sGenerateMacInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMacInput, Members: &mGenerateMacInput, Type: smithy.ShapeTypeStructure, Ext: &eGenerateMacInput})
-var sGenerateMacInput_KeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eGenerateMacInput_KeyIdentifier})
-var sGenerateMacInput_MessageData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageData", ID: &i_MessageDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGenerateMacInput_MessageData})
-var sGenerateMacInput_GenerationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerationAttributes", ID: &iMacAttributes, Members: &mMacAttributes, Type: smithy.ShapeTypeUnion, Ext: &eGenerateMacInput_GenerationAttributes})
-var sGenerateMacInput_MacLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MacLength", ID: &i_IntegerRangeBetween4And32, Type: smithy.ShapeTypeInteger, Ext: &eGenerateMacInput_MacLength})
-var sGenerateMacOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerateMacOutput, Members: &mGenerateMacOutput, Type: smithy.ShapeTypeStructure, Ext: &eGenerateMacOutput})
-var sGenerateMacOutput_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eGenerateMacOutput_KeyArn})
-var sGenerateMacOutput_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eGenerateMacOutput_KeyCheckValue})
-var sGenerateMacOutput_Mac = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mac", ID: &i_MacOutputType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGenerateMacOutput_Mac})
-var sGeneratePinDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeneratePinDataInput, Members: &mGeneratePinDataInput, Type: smithy.ShapeTypeStructure, Ext: &eGeneratePinDataInput})
-var sGeneratePinDataInput_GenerationKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerationKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eGeneratePinDataInput_GenerationKeyIdentifier})
-var sGeneratePinDataInput_EncryptionKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eGeneratePinDataInput_EncryptionKeyIdentifier})
-var sGeneratePinDataInput_GenerationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerationAttributes", ID: &iPinGenerationAttributes, Members: &mPinGenerationAttributes, Type: smithy.ShapeTypeUnion, Ext: &eGeneratePinDataInput_GenerationAttributes})
-var sGeneratePinDataInput_PinDataLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinDataLength", ID: &i_IntegerRangeBetween4And12, Type: smithy.ShapeTypeInteger, Ext: &eGeneratePinDataInput_PinDataLength})
-var sGeneratePinDataInput_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGeneratePinDataInput_PrimaryAccountNumber})
-var sGeneratePinDataInput_PinBlockFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinBlockFormat", ID: &iPinBlockFormatForPinData, Members: &mPinBlockFormatForPinData, Type: smithy.ShapeTypeEnum, Ext: &eGeneratePinDataInput_PinBlockFormat})
-var sGeneratePinDataInput_EncryptionWrappedKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionWrappedKey", ID: &iWrappedKey, Members: &mWrappedKey, Type: smithy.ShapeTypeStructure, Ext: &eGeneratePinDataInput_EncryptionWrappedKey})
-var sGeneratePinDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeneratePinDataOutput, Members: &mGeneratePinDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eGeneratePinDataOutput})
-var sGeneratePinDataOutput_GenerationKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerationKeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eGeneratePinDataOutput_GenerationKeyArn})
-var sGeneratePinDataOutput_GenerationKeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerationKeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eGeneratePinDataOutput_GenerationKeyCheckValue})
-var sGeneratePinDataOutput_EncryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eGeneratePinDataOutput_EncryptionKeyArn})
-var sGeneratePinDataOutput_EncryptionKeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eGeneratePinDataOutput_EncryptionKeyCheckValue})
-var sGeneratePinDataOutput_EncryptedPinBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptedPinBlock", ID: &i_EncryptedPinBlockType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGeneratePinDataOutput_EncryptedPinBlock})
-var sGeneratePinDataOutput_PinData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinData", ID: &iPinData, Members: &mPinData, Type: smithy.ShapeTypeUnion, Ext: &eGeneratePinDataOutput_PinData})
-var sReEncryptDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReEncryptDataInput, Members: &mReEncryptDataInput, Type: smithy.ShapeTypeStructure, Ext: &eReEncryptDataInput})
-var sReEncryptDataInput_IncomingKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncomingKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eReEncryptDataInput_IncomingKeyIdentifier})
-var sReEncryptDataInput_OutgoingKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutgoingKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eReEncryptDataInput_OutgoingKeyIdentifier})
-var sReEncryptDataInput_CipherText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CipherText", ID: &i_CipherTextType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eReEncryptDataInput_CipherText})
-var sReEncryptDataInput_IncomingEncryptionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncomingEncryptionAttributes", ID: &iReEncryptionAttributes, Members: &mReEncryptionAttributes, Type: smithy.ShapeTypeUnion, Ext: &eReEncryptDataInput_IncomingEncryptionAttributes})
-var sReEncryptDataInput_OutgoingEncryptionAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutgoingEncryptionAttributes", ID: &iReEncryptionAttributes, Members: &mReEncryptionAttributes, Type: smithy.ShapeTypeUnion, Ext: &eReEncryptDataInput_OutgoingEncryptionAttributes})
-var sReEncryptDataInput_IncomingWrappedKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncomingWrappedKey", ID: &iWrappedKey, Members: &mWrappedKey, Type: smithy.ShapeTypeStructure, Ext: &eReEncryptDataInput_IncomingWrappedKey})
-var sReEncryptDataInput_OutgoingWrappedKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutgoingWrappedKey", ID: &iWrappedKey, Members: &mWrappedKey, Type: smithy.ShapeTypeStructure, Ext: &eReEncryptDataInput_OutgoingWrappedKey})
-var sReEncryptDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReEncryptDataOutput, Members: &mReEncryptDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eReEncryptDataOutput})
-var sReEncryptDataOutput_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eReEncryptDataOutput_KeyArn})
-var sReEncryptDataOutput_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eReEncryptDataOutput_KeyCheckValue})
-var sReEncryptDataOutput_CipherText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CipherText", ID: &i_CipherTextType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eReEncryptDataOutput_CipherText})
-var sTranslateKeyMaterialInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslateKeyMaterialInput, Members: &mTranslateKeyMaterialInput, Type: smithy.ShapeTypeStructure, Ext: &eTranslateKeyMaterialInput})
-var sTranslateKeyMaterialInput_IncomingKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncomingKeyMaterial", ID: &iIncomingKeyMaterial, Members: &mIncomingKeyMaterial, Type: smithy.ShapeTypeUnion, Ext: &eTranslateKeyMaterialInput_IncomingKeyMaterial})
-var sTranslateKeyMaterialInput_OutgoingKeyMaterial = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutgoingKeyMaterial", ID: &iOutgoingKeyMaterial, Members: &mOutgoingKeyMaterial, Type: smithy.ShapeTypeUnion, Ext: &eTranslateKeyMaterialInput_OutgoingKeyMaterial})
-var sTranslateKeyMaterialInput_KeyCheckValueAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValueAlgorithm", ID: &i_KeyCheckValueAlgorithm, Type: smithy.ShapeTypeString, Ext: &eTranslateKeyMaterialInput_KeyCheckValueAlgorithm})
-var sTranslateKeyMaterialOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslateKeyMaterialOutput, Members: &mTranslateKeyMaterialOutput, Type: smithy.ShapeTypeStructure, Ext: &eTranslateKeyMaterialOutput})
-var sTranslateKeyMaterialOutput_WrappedKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WrappedKey", ID: &iWrappedWorkingKey, Members: &mWrappedWorkingKey, Type: smithy.ShapeTypeStructure, Ext: &eTranslateKeyMaterialOutput_WrappedKey})
-var sTranslatePinDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslatePinDataInput, Members: &mTranslatePinDataInput, Type: smithy.ShapeTypeStructure, Ext: &eTranslatePinDataInput})
-var sTranslatePinDataInput_IncomingKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncomingKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eTranslatePinDataInput_IncomingKeyIdentifier})
-var sTranslatePinDataInput_OutgoingKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutgoingKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eTranslatePinDataInput_OutgoingKeyIdentifier})
-var sTranslatePinDataInput_IncomingTranslationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncomingTranslationAttributes", ID: &iTranslationIsoFormats, Members: &mTranslationIsoFormats, Type: smithy.ShapeTypeUnion, Ext: &eTranslatePinDataInput_IncomingTranslationAttributes})
-var sTranslatePinDataInput_OutgoingTranslationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutgoingTranslationAttributes", ID: &iTranslationIsoFormats, Members: &mTranslationIsoFormats, Type: smithy.ShapeTypeUnion, Ext: &eTranslatePinDataInput_OutgoingTranslationAttributes})
-var sTranslatePinDataInput_EncryptedPinBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptedPinBlock", ID: &i_HexEvenLengthBetween16And32, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eTranslatePinDataInput_EncryptedPinBlock})
-var sTranslatePinDataInput_IncomingDukptAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncomingDukptAttributes", ID: &iDukptDerivationAttributes, Members: &mDukptDerivationAttributes, Type: smithy.ShapeTypeStructure, Ext: &eTranslatePinDataInput_IncomingDukptAttributes})
-var sTranslatePinDataInput_OutgoingDukptAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutgoingDukptAttributes", ID: &iDukptDerivationAttributes, Members: &mDukptDerivationAttributes, Type: smithy.ShapeTypeStructure, Ext: &eTranslatePinDataInput_OutgoingDukptAttributes})
-var sTranslatePinDataInput_IncomingWrappedKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncomingWrappedKey", ID: &iWrappedKey, Members: &mWrappedKey, Type: smithy.ShapeTypeStructure, Ext: &eTranslatePinDataInput_IncomingWrappedKey})
-var sTranslatePinDataInput_OutgoingWrappedKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutgoingWrappedKey", ID: &iWrappedKey, Members: &mWrappedKey, Type: smithy.ShapeTypeStructure, Ext: &eTranslatePinDataInput_OutgoingWrappedKey})
-var sTranslatePinDataInput_IncomingAs2805Attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncomingAs2805Attributes", ID: &iAs2805PekDerivationAttributes, Members: &mAs2805PekDerivationAttributes, Type: smithy.ShapeTypeStructure, Ext: &eTranslatePinDataInput_IncomingAs2805Attributes})
-var sTranslatePinDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranslatePinDataOutput, Members: &mTranslatePinDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eTranslatePinDataOutput})
-var sTranslatePinDataOutput_PinBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinBlock", ID: &i_EncryptedPinBlockType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eTranslatePinDataOutput_PinBlock})
-var sTranslatePinDataOutput_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eTranslatePinDataOutput_KeyArn})
-var sTranslatePinDataOutput_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eTranslatePinDataOutput_KeyCheckValue})
-var sVerifyAuthRequestCryptogramInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyAuthRequestCryptogramInput, Members: &mVerifyAuthRequestCryptogramInput, Type: smithy.ShapeTypeStructure, Ext: &eVerifyAuthRequestCryptogramInput})
-var sVerifyAuthRequestCryptogramInput_KeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eVerifyAuthRequestCryptogramInput_KeyIdentifier})
-var sVerifyAuthRequestCryptogramInput_TransactionData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransactionData", ID: &i_TransactionDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eVerifyAuthRequestCryptogramInput_TransactionData})
-var sVerifyAuthRequestCryptogramInput_AuthRequestCryptogram = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthRequestCryptogram", ID: &i_AuthRequestCryptogramType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eVerifyAuthRequestCryptogramInput_AuthRequestCryptogram})
-var sVerifyAuthRequestCryptogramInput_MajorKeyDerivationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MajorKeyDerivationMode", ID: &iMajorKeyDerivationMode, Members: &mMajorKeyDerivationMode, Type: smithy.ShapeTypeEnum, Ext: &eVerifyAuthRequestCryptogramInput_MajorKeyDerivationMode})
-var sVerifyAuthRequestCryptogramInput_SessionKeyDerivationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SessionKeyDerivationAttributes", ID: &iSessionKeyDerivation, Members: &mSessionKeyDerivation, Type: smithy.ShapeTypeUnion, Ext: &eVerifyAuthRequestCryptogramInput_SessionKeyDerivationAttributes})
-var sVerifyAuthRequestCryptogramInput_AuthResponseAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthResponseAttributes", ID: &iCryptogramAuthResponse, Members: &mCryptogramAuthResponse, Type: smithy.ShapeTypeUnion, Ext: &eVerifyAuthRequestCryptogramInput_AuthResponseAttributes})
-var sVerifyAuthRequestCryptogramOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyAuthRequestCryptogramOutput, Members: &mVerifyAuthRequestCryptogramOutput, Type: smithy.ShapeTypeStructure, Ext: &eVerifyAuthRequestCryptogramOutput})
-var sVerifyAuthRequestCryptogramOutput_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eVerifyAuthRequestCryptogramOutput_KeyArn})
-var sVerifyAuthRequestCryptogramOutput_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eVerifyAuthRequestCryptogramOutput_KeyCheckValue})
-var sVerifyAuthRequestCryptogramOutput_AuthResponseValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthResponseValue", ID: &i_AuthResponseValueType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eVerifyAuthRequestCryptogramOutput_AuthResponseValue})
-var sVerifyCardValidationDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyCardValidationDataInput, Members: &mVerifyCardValidationDataInput, Type: smithy.ShapeTypeStructure, Ext: &eVerifyCardValidationDataInput})
-var sVerifyCardValidationDataInput_KeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eVerifyCardValidationDataInput_KeyIdentifier})
-var sVerifyCardValidationDataInput_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eVerifyCardValidationDataInput_PrimaryAccountNumber})
-var sVerifyCardValidationDataInput_VerificationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerificationAttributes", ID: &iCardVerificationAttributes, Members: &mCardVerificationAttributes, Type: smithy.ShapeTypeUnion, Ext: &eVerifyCardValidationDataInput_VerificationAttributes})
-var sVerifyCardValidationDataInput_ValidationData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationData", ID: &i_ValidationDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eVerifyCardValidationDataInput_ValidationData})
-var sVerifyCardValidationDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyCardValidationDataOutput, Members: &mVerifyCardValidationDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eVerifyCardValidationDataOutput})
-var sVerifyCardValidationDataOutput_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eVerifyCardValidationDataOutput_KeyArn})
-var sVerifyCardValidationDataOutput_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eVerifyCardValidationDataOutput_KeyCheckValue})
-var sVerifyMacInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyMacInput, Members: &mVerifyMacInput, Type: smithy.ShapeTypeStructure, Ext: &eVerifyMacInput})
-var sVerifyMacInput_KeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eVerifyMacInput_KeyIdentifier})
-var sVerifyMacInput_MessageData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageData", ID: &i_MessageDataType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eVerifyMacInput_MessageData})
-var sVerifyMacInput_Mac = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mac", ID: &i_MacType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eVerifyMacInput_Mac})
-var sVerifyMacInput_VerificationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerificationAttributes", ID: &iMacAttributes, Members: &mMacAttributes, Type: smithy.ShapeTypeUnion, Ext: &eVerifyMacInput_VerificationAttributes})
-var sVerifyMacInput_MacLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MacLength", ID: &i_IntegerRangeBetween4And32, Type: smithy.ShapeTypeInteger, Ext: &eVerifyMacInput_MacLength})
-var sVerifyMacOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyMacOutput, Members: &mVerifyMacOutput, Type: smithy.ShapeTypeStructure, Ext: &eVerifyMacOutput})
-var sVerifyMacOutput_KeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eVerifyMacOutput_KeyArn})
-var sVerifyMacOutput_KeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eVerifyMacOutput_KeyCheckValue})
-var sVerifyPinDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyPinDataInput, Members: &mVerifyPinDataInput, Type: smithy.ShapeTypeStructure, Ext: &eVerifyPinDataInput})
-var sVerifyPinDataInput_VerificationKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerificationKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eVerifyPinDataInput_VerificationKeyIdentifier})
-var sVerifyPinDataInput_EncryptionKeyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKeyIdentifier", ID: &i_KeyArnOrKeyAliasType, Type: smithy.ShapeTypeString, Ext: &eVerifyPinDataInput_EncryptionKeyIdentifier})
-var sVerifyPinDataInput_VerificationAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerificationAttributes", ID: &iPinVerificationAttributes, Members: &mPinVerificationAttributes, Type: smithy.ShapeTypeUnion, Ext: &eVerifyPinDataInput_VerificationAttributes})
-var sVerifyPinDataInput_EncryptedPinBlock = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptedPinBlock", ID: &i_EncryptedPinBlockType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eVerifyPinDataInput_EncryptedPinBlock})
-var sVerifyPinDataInput_PrimaryAccountNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrimaryAccountNumber", ID: &i_PrimaryAccountNumberType, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eVerifyPinDataInput_PrimaryAccountNumber})
-var sVerifyPinDataInput_PinBlockFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinBlockFormat", ID: &iPinBlockFormatForPinData, Members: &mPinBlockFormatForPinData, Type: smithy.ShapeTypeEnum, Ext: &eVerifyPinDataInput_PinBlockFormat})
-var sVerifyPinDataInput_PinDataLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PinDataLength", ID: &i_IntegerRangeBetween4And12, Type: smithy.ShapeTypeInteger, Ext: &eVerifyPinDataInput_PinDataLength})
-var sVerifyPinDataInput_DukptAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DukptAttributes", ID: &iDukptAttributes, Members: &mDukptAttributes, Type: smithy.ShapeTypeStructure, Ext: &eVerifyPinDataInput_DukptAttributes})
-var sVerifyPinDataInput_EncryptionWrappedKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionWrappedKey", ID: &iWrappedKey, Members: &mWrappedKey, Type: smithy.ShapeTypeStructure, Ext: &eVerifyPinDataInput_EncryptionWrappedKey})
-var sVerifyPinDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyPinDataOutput, Members: &mVerifyPinDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eVerifyPinDataOutput})
-var sVerifyPinDataOutput_VerificationKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerificationKeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eVerifyPinDataOutput_VerificationKeyArn})
-var sVerifyPinDataOutput_VerificationKeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerificationKeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eVerifyPinDataOutput_VerificationKeyCheckValue})
-var sVerifyPinDataOutput_EncryptionKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKeyArn", ID: &i_KeyArn, Type: smithy.ShapeTypeString, Ext: &eVerifyPinDataOutput_EncryptionKeyArn})
-var sVerifyPinDataOutput_EncryptionKeyCheckValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionKeyCheckValue", ID: &i_KeyCheckValue, Type: smithy.ShapeTypeString, Ext: &eVerifyPinDataOutput_EncryptionKeyCheckValue})
-
-var DecryptData = &sDecryptData
-
-var EncryptData = &sEncryptData
-
-var GenerateAs2805KekValidation = &sGenerateAs2805KekValidation
-
-var GenerateAuthRequestCryptogram = &sGenerateAuthRequestCryptogram
-
-var GenerateCardValidationData = &sGenerateCardValidationData
-
-var GenerateMac = &sGenerateMac
-
-var GenerateMacEmvPinChange = &sGenerateMacEmvPinChange
-
-var GeneratePinData = &sGeneratePinData
-
-var ReEncryptData = &sReEncryptData
-
-var TranslateKeyMaterial = &sTranslateKeyMaterial
-
-var TranslatePinData = &sTranslatePinData
-
-var VerifyAuthRequestCryptogram = &sVerifyAuthRequestCryptogram
-
-var VerifyCardValidationData = &sVerifyCardValidationData
-
-var VerifyMac = &sVerifyMac
-
-var VerifyPinData = &sVerifyPinData
-
-var _PaymentCryptographyDataPlane = &s_PaymentCryptographyDataPlane
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
-
-var AmexAttributes = &sAmexAttributes
-var AmexAttributes_MajorKeyDerivationMode = &sAmexAttributes_MajorKeyDerivationMode
-var AmexAttributes_PrimaryAccountNumber = &sAmexAttributes_PrimaryAccountNumber
-var AmexAttributes_PanSequenceNumber = &sAmexAttributes_PanSequenceNumber
-var AmexAttributes_ApplicationTransactionCounter = &sAmexAttributes_ApplicationTransactionCounter
-var AmexAttributes_AuthorizationRequestKeyIdentifier = &sAmexAttributes_AuthorizationRequestKeyIdentifier
-var AmexAttributes_CurrentPinAttributes = &sAmexAttributes_CurrentPinAttributes
-
-var AmexCardSecurityCodeVersion1 = &sAmexCardSecurityCodeVersion1
-var AmexCardSecurityCodeVersion1_CardExpiryDate = &sAmexCardSecurityCodeVersion1_CardExpiryDate
-
-var AmexCardSecurityCodeVersion2 = &sAmexCardSecurityCodeVersion2
-var AmexCardSecurityCodeVersion2_CardExpiryDate = &sAmexCardSecurityCodeVersion2_CardExpiryDate
-var AmexCardSecurityCodeVersion2_ServiceCode = &sAmexCardSecurityCodeVersion2_ServiceCode
-
-var _ApplicationCryptogramType = &s_ApplicationCryptogramType
-
-var As2805KekValidationType = &sAs2805KekValidationType
-var As2805KekValidationType_KekValidationRequest = &sAs2805KekValidationType_KekValidationRequest
-var As2805KekValidationType_KekValidationResponse = &sAs2805KekValidationType_KekValidationResponse
-
-var As2805PekDerivationAttributes = &sAs2805PekDerivationAttributes
-var As2805PekDerivationAttributes_SystemTraceAuditNumber = &sAs2805PekDerivationAttributes_SystemTraceAuditNumber
-var As2805PekDerivationAttributes_TransactionAmount = &sAs2805PekDerivationAttributes_TransactionAmount
-
-var _As2805RandomKeyMaterial = &s_As2805RandomKeyMaterial
-
-var AsymmetricEncryptionAttributes = &sAsymmetricEncryptionAttributes
-var AsymmetricEncryptionAttributes_PaddingType = &sAsymmetricEncryptionAttributes_PaddingType
-
-var _AuthRequestCryptogramType = &s_AuthRequestCryptogramType
-
-var _AuthResponseValueType = &s_AuthResponseValueType
-
-var _CardExpiryDateType = &s_CardExpiryDateType
-
-var CardGenerationAttributes = &sCardGenerationAttributes
-var CardGenerationAttributes_AmexCardSecurityCodeVersion1 = &sCardGenerationAttributes_AmexCardSecurityCodeVersion1
-var CardGenerationAttributes_AmexCardSecurityCodeVersion2 = &sCardGenerationAttributes_AmexCardSecurityCodeVersion2
-var CardGenerationAttributes_CardVerificationValue1 = &sCardGenerationAttributes_CardVerificationValue1
-var CardGenerationAttributes_CardVerificationValue2 = &sCardGenerationAttributes_CardVerificationValue2
-var CardGenerationAttributes_CardHolderVerificationValue = &sCardGenerationAttributes_CardHolderVerificationValue
-var CardGenerationAttributes_DynamicCardVerificationCode = &sCardGenerationAttributes_DynamicCardVerificationCode
-var CardGenerationAttributes_DynamicCardVerificationValue = &sCardGenerationAttributes_DynamicCardVerificationValue
-
-var CardHolderVerificationValue = &sCardHolderVerificationValue
-var CardHolderVerificationValue_UnpredictableNumber = &sCardHolderVerificationValue_UnpredictableNumber
-var CardHolderVerificationValue_PanSequenceNumber = &sCardHolderVerificationValue_PanSequenceNumber
-var CardHolderVerificationValue_ApplicationTransactionCounter = &sCardHolderVerificationValue_ApplicationTransactionCounter
-
-var CardVerificationAttributes = &sCardVerificationAttributes
-var CardVerificationAttributes_AmexCardSecurityCodeVersion1 = &sCardVerificationAttributes_AmexCardSecurityCodeVersion1
-var CardVerificationAttributes_AmexCardSecurityCodeVersion2 = &sCardVerificationAttributes_AmexCardSecurityCodeVersion2
-var CardVerificationAttributes_CardVerificationValue1 = &sCardVerificationAttributes_CardVerificationValue1
-var CardVerificationAttributes_CardVerificationValue2 = &sCardVerificationAttributes_CardVerificationValue2
-var CardVerificationAttributes_CardHolderVerificationValue = &sCardVerificationAttributes_CardHolderVerificationValue
-var CardVerificationAttributes_DynamicCardVerificationCode = &sCardVerificationAttributes_DynamicCardVerificationCode
-var CardVerificationAttributes_DynamicCardVerificationValue = &sCardVerificationAttributes_DynamicCardVerificationValue
-var CardVerificationAttributes_DiscoverDynamicCardVerificationCode = &sCardVerificationAttributes_DiscoverDynamicCardVerificationCode
-
-var CardVerificationValue1 = &sCardVerificationValue1
-var CardVerificationValue1_CardExpiryDate = &sCardVerificationValue1_CardExpiryDate
-var CardVerificationValue1_ServiceCode = &sCardVerificationValue1_ServiceCode
-
-var CardVerificationValue2 = &sCardVerificationValue2
-var CardVerificationValue2_CardExpiryDate = &sCardVerificationValue2_CardExpiryDate
-
-var _CertificateType = &s_CertificateType
-
-var _CipherTextType = &s_CipherTextType
-
-var _CommandMessageDataType = &s_CommandMessageDataType
-
-var CryptogramAuthResponse = &sCryptogramAuthResponse
-var CryptogramAuthResponse_ArpcMethod1 = &sCryptogramAuthResponse_ArpcMethod1
-var CryptogramAuthResponse_ArpcMethod2 = &sCryptogramAuthResponse_ArpcMethod2
-
-var CryptogramVerificationArpcMethod1 = &sCryptogramVerificationArpcMethod1
-var CryptogramVerificationArpcMethod1_AuthResponseCode = &sCryptogramVerificationArpcMethod1_AuthResponseCode
-
-var CryptogramVerificationArpcMethod2 = &sCryptogramVerificationArpcMethod2
-var CryptogramVerificationArpcMethod2_CardStatusUpdate = &sCryptogramVerificationArpcMethod2_CardStatusUpdate
-var CryptogramVerificationArpcMethod2_ProprietaryAuthenticationData = &sCryptogramVerificationArpcMethod2_ProprietaryAuthenticationData
-
-var CurrentPinAttributes = &sCurrentPinAttributes
-var CurrentPinAttributes_CurrentPinPekIdentifier = &sCurrentPinAttributes_CurrentPinPekIdentifier
-var CurrentPinAttributes_CurrentEncryptedPinBlock = &sCurrentPinAttributes_CurrentEncryptedPinBlock
-
-var _DecimalizationTableType = &s_DecimalizationTableType
-
-var DerivationMethodAttributes = &sDerivationMethodAttributes
-var DerivationMethodAttributes_EmvCommon = &sDerivationMethodAttributes_EmvCommon
-var DerivationMethodAttributes_Amex = &sDerivationMethodAttributes_Amex
-var DerivationMethodAttributes_Visa = &sDerivationMethodAttributes_Visa
-var DerivationMethodAttributes_Emv2000 = &sDerivationMethodAttributes_Emv2000
-var DerivationMethodAttributes_Mastercard = &sDerivationMethodAttributes_Mastercard
-
-var DiffieHellmanDerivationData = &sDiffieHellmanDerivationData
-var DiffieHellmanDerivationData_SharedInformation = &sDiffieHellmanDerivationData_SharedInformation
-
-var DiscoverDynamicCardVerificationCode = &sDiscoverDynamicCardVerificationCode
-var DiscoverDynamicCardVerificationCode_CardExpiryDate = &sDiscoverDynamicCardVerificationCode_CardExpiryDate
-var DiscoverDynamicCardVerificationCode_UnpredictableNumber = &sDiscoverDynamicCardVerificationCode_UnpredictableNumber
-var DiscoverDynamicCardVerificationCode_ApplicationTransactionCounter = &sDiscoverDynamicCardVerificationCode_ApplicationTransactionCounter
-
-var DukptAttributes = &sDukptAttributes
-var DukptAttributes_KeySerialNumber = &sDukptAttributes_KeySerialNumber
-var DukptAttributes_DukptDerivationType = &sDukptAttributes_DukptDerivationType
-
-var DukptDerivationAttributes = &sDukptDerivationAttributes
-var DukptDerivationAttributes_KeySerialNumber = &sDukptDerivationAttributes_KeySerialNumber
-var DukptDerivationAttributes_DukptKeyDerivationType = &sDukptDerivationAttributes_DukptKeyDerivationType
-var DukptDerivationAttributes_DukptKeyVariant = &sDukptDerivationAttributes_DukptKeyVariant
-
-var DukptDerivationType = &sDukptDerivationType
-var DukptDerivationType_TDES_2KEY = &sDukptDerivationType_TDES_2KEY
-var DukptDerivationType_TDES_3KEY = &sDukptDerivationType_TDES_3KEY
-var DukptDerivationType_AES_128 = &sDukptDerivationType_AES_128
-var DukptDerivationType_AES_192 = &sDukptDerivationType_AES_192
-var DukptDerivationType_AES_256 = &sDukptDerivationType_AES_256
-
-var DukptEncryptionAttributes = &sDukptEncryptionAttributes
-var DukptEncryptionAttributes_KeySerialNumber = &sDukptEncryptionAttributes_KeySerialNumber
-var DukptEncryptionAttributes_Mode = &sDukptEncryptionAttributes_Mode
-var DukptEncryptionAttributes_DukptKeyDerivationType = &sDukptEncryptionAttributes_DukptKeyDerivationType
-var DukptEncryptionAttributes_DukptKeyVariant = &sDukptEncryptionAttributes_DukptKeyVariant
-var DukptEncryptionAttributes_InitializationVector = &sDukptEncryptionAttributes_InitializationVector
-
-var DukptEncryptionMode = &sDukptEncryptionMode
-var DukptEncryptionMode_ECB = &sDukptEncryptionMode_ECB
-var DukptEncryptionMode_CBC = &sDukptEncryptionMode_CBC
-
-var DukptKeyVariant = &sDukptKeyVariant
-var DukptKeyVariant_BIDIRECTIONAL = &sDukptKeyVariant_BIDIRECTIONAL
-var DukptKeyVariant_REQUEST = &sDukptKeyVariant_REQUEST
-var DukptKeyVariant_RESPONSE = &sDukptKeyVariant_RESPONSE
-
-var DynamicCardVerificationCode = &sDynamicCardVerificationCode
-var DynamicCardVerificationCode_UnpredictableNumber = &sDynamicCardVerificationCode_UnpredictableNumber
-var DynamicCardVerificationCode_PanSequenceNumber = &sDynamicCardVerificationCode_PanSequenceNumber
-var DynamicCardVerificationCode_ApplicationTransactionCounter = &sDynamicCardVerificationCode_ApplicationTransactionCounter
-var DynamicCardVerificationCode_TrackData = &sDynamicCardVerificationCode_TrackData
-
-var DynamicCardVerificationValue = &sDynamicCardVerificationValue
-var DynamicCardVerificationValue_PanSequenceNumber = &sDynamicCardVerificationValue_PanSequenceNumber
-var DynamicCardVerificationValue_CardExpiryDate = &sDynamicCardVerificationValue_CardExpiryDate
-var DynamicCardVerificationValue_ServiceCode = &sDynamicCardVerificationValue_ServiceCode
-var DynamicCardVerificationValue_ApplicationTransactionCounter = &sDynamicCardVerificationValue_ApplicationTransactionCounter
-
-var EcdhDerivationAttributes = &sEcdhDerivationAttributes
-var EcdhDerivationAttributes_CertificateAuthorityPublicKeyIdentifier = &sEcdhDerivationAttributes_CertificateAuthorityPublicKeyIdentifier
-var EcdhDerivationAttributes_PublicKeyCertificate = &sEcdhDerivationAttributes_PublicKeyCertificate
-var EcdhDerivationAttributes_KeyAlgorithm = &sEcdhDerivationAttributes_KeyAlgorithm
-var EcdhDerivationAttributes_KeyDerivationFunction = &sEcdhDerivationAttributes_KeyDerivationFunction
-var EcdhDerivationAttributes_KeyDerivationHashAlgorithm = &sEcdhDerivationAttributes_KeyDerivationHashAlgorithm
-var EcdhDerivationAttributes_SharedInformation = &sEcdhDerivationAttributes_SharedInformation
-
-var Emv2000Attributes = &sEmv2000Attributes
-var Emv2000Attributes_MajorKeyDerivationMode = &sEmv2000Attributes_MajorKeyDerivationMode
-var Emv2000Attributes_PrimaryAccountNumber = &sEmv2000Attributes_PrimaryAccountNumber
-var Emv2000Attributes_PanSequenceNumber = &sEmv2000Attributes_PanSequenceNumber
-var Emv2000Attributes_ApplicationTransactionCounter = &sEmv2000Attributes_ApplicationTransactionCounter
-
-var EmvCommonAttributes = &sEmvCommonAttributes
-var EmvCommonAttributes_MajorKeyDerivationMode = &sEmvCommonAttributes_MajorKeyDerivationMode
-var EmvCommonAttributes_PrimaryAccountNumber = &sEmvCommonAttributes_PrimaryAccountNumber
-var EmvCommonAttributes_PanSequenceNumber = &sEmvCommonAttributes_PanSequenceNumber
-var EmvCommonAttributes_ApplicationCryptogram = &sEmvCommonAttributes_ApplicationCryptogram
-var EmvCommonAttributes_Mode = &sEmvCommonAttributes_Mode
-var EmvCommonAttributes_PinBlockPaddingType = &sEmvCommonAttributes_PinBlockPaddingType
-var EmvCommonAttributes_PinBlockLengthPosition = &sEmvCommonAttributes_PinBlockLengthPosition
-
-var EmvEncryptionAttributes = &sEmvEncryptionAttributes
-var EmvEncryptionAttributes_MajorKeyDerivationMode = &sEmvEncryptionAttributes_MajorKeyDerivationMode
-var EmvEncryptionAttributes_PrimaryAccountNumber = &sEmvEncryptionAttributes_PrimaryAccountNumber
-var EmvEncryptionAttributes_PanSequenceNumber = &sEmvEncryptionAttributes_PanSequenceNumber
-var EmvEncryptionAttributes_SessionDerivationData = &sEmvEncryptionAttributes_SessionDerivationData
-var EmvEncryptionAttributes_Mode = &sEmvEncryptionAttributes_Mode
-var EmvEncryptionAttributes_InitializationVector = &sEmvEncryptionAttributes_InitializationVector
-
-var EmvEncryptionMode = &sEmvEncryptionMode
-var EmvEncryptionMode_ECB = &sEmvEncryptionMode_ECB
-var EmvEncryptionMode_CBC = &sEmvEncryptionMode_CBC
-
-var EmvMajorKeyDerivationMode = &sEmvMajorKeyDerivationMode
-var EmvMajorKeyDerivationMode_EMV_OPTION_A = &sEmvMajorKeyDerivationMode_EMV_OPTION_A
-var EmvMajorKeyDerivationMode_EMV_OPTION_B = &sEmvMajorKeyDerivationMode_EMV_OPTION_B
-
-var _EncryptedPinBlockType = &s_EncryptedPinBlockType
-
-var EncryptionDecryptionAttributes = &sEncryptionDecryptionAttributes
-var EncryptionDecryptionAttributes_Symmetric = &sEncryptionDecryptionAttributes_Symmetric
-var EncryptionDecryptionAttributes_Asymmetric = &sEncryptionDecryptionAttributes_Asymmetric
-var EncryptionDecryptionAttributes_Dukpt = &sEncryptionDecryptionAttributes_Dukpt
-var EncryptionDecryptionAttributes_Emv = &sEncryptionDecryptionAttributes_Emv
-
-var EncryptionMode = &sEncryptionMode
-var EncryptionMode_ECB = &sEncryptionMode_ECB
-var EncryptionMode_CBC = &sEncryptionMode_CBC
-var EncryptionMode_CFB = &sEncryptionMode_CFB
-var EncryptionMode_CFB1 = &sEncryptionMode_CFB1
-var EncryptionMode_CFB8 = &sEncryptionMode_CFB8
-var EncryptionMode_CFB64 = &sEncryptionMode_CFB64
-var EncryptionMode_CFB128 = &sEncryptionMode_CFB128
-var EncryptionMode_OFB = &sEncryptionMode_OFB
-
-var _HexEvenLengthBetween16And32 = &s_HexEvenLengthBetween16And32
-
-var _HexLength16Or20Or24 = &s_HexLength16Or20Or24
-
-var _HexLengthBetween2And4 = &s_HexLengthBetween2And4
-
-var _HexLengthBetween2And8 = &s_HexLengthBetween2And8
-
-var _HexLengthEquals1 = &s_HexLengthEquals1
-
-var _HexLengthEquals4 = &s_HexLengthEquals4
-
-var _HexLengthEquals8 = &s_HexLengthEquals8
-
-var Ibm3624NaturalPin = &sIbm3624NaturalPin
-var Ibm3624NaturalPin_DecimalizationTable = &sIbm3624NaturalPin_DecimalizationTable
-var Ibm3624NaturalPin_PinValidationDataPadCharacter = &sIbm3624NaturalPin_PinValidationDataPadCharacter
-var Ibm3624NaturalPin_PinValidationData = &sIbm3624NaturalPin_PinValidationData
-
-var Ibm3624PinFromOffset = &sIbm3624PinFromOffset
-var Ibm3624PinFromOffset_DecimalizationTable = &sIbm3624PinFromOffset_DecimalizationTable
-var Ibm3624PinFromOffset_PinValidationDataPadCharacter = &sIbm3624PinFromOffset_PinValidationDataPadCharacter
-var Ibm3624PinFromOffset_PinValidationData = &sIbm3624PinFromOffset_PinValidationData
-var Ibm3624PinFromOffset_PinOffset = &sIbm3624PinFromOffset_PinOffset
-
-var Ibm3624PinOffset = &sIbm3624PinOffset
-var Ibm3624PinOffset_EncryptedPinBlock = &sIbm3624PinOffset_EncryptedPinBlock
-var Ibm3624PinOffset_DecimalizationTable = &sIbm3624PinOffset_DecimalizationTable
-var Ibm3624PinOffset_PinValidationDataPadCharacter = &sIbm3624PinOffset_PinValidationDataPadCharacter
-var Ibm3624PinOffset_PinValidationData = &sIbm3624PinOffset_PinValidationData
-
-var Ibm3624PinVerification = &sIbm3624PinVerification
-var Ibm3624PinVerification_DecimalizationTable = &sIbm3624PinVerification_DecimalizationTable
-var Ibm3624PinVerification_PinValidationDataPadCharacter = &sIbm3624PinVerification_PinValidationDataPadCharacter
-var Ibm3624PinVerification_PinValidationData = &sIbm3624PinVerification_PinValidationData
-var Ibm3624PinVerification_PinOffset = &sIbm3624PinVerification_PinOffset
-
-var Ibm3624RandomPin = &sIbm3624RandomPin
-var Ibm3624RandomPin_DecimalizationTable = &sIbm3624RandomPin_DecimalizationTable
-var Ibm3624RandomPin_PinValidationDataPadCharacter = &sIbm3624RandomPin_PinValidationDataPadCharacter
-var Ibm3624RandomPin_PinValidationData = &sIbm3624RandomPin_PinValidationData
-
-var IncomingDiffieHellmanTr31KeyBlock = &sIncomingDiffieHellmanTr31KeyBlock
-var IncomingDiffieHellmanTr31KeyBlock_PrivateKeyIdentifier = &sIncomingDiffieHellmanTr31KeyBlock_PrivateKeyIdentifier
-var IncomingDiffieHellmanTr31KeyBlock_CertificateAuthorityPublicKeyIdentifier = &sIncomingDiffieHellmanTr31KeyBlock_CertificateAuthorityPublicKeyIdentifier
-var IncomingDiffieHellmanTr31KeyBlock_PublicKeyCertificate = &sIncomingDiffieHellmanTr31KeyBlock_PublicKeyCertificate
-var IncomingDiffieHellmanTr31KeyBlock_DeriveKeyAlgorithm = &sIncomingDiffieHellmanTr31KeyBlock_DeriveKeyAlgorithm
-var IncomingDiffieHellmanTr31KeyBlock_KeyDerivationFunction = &sIncomingDiffieHellmanTr31KeyBlock_KeyDerivationFunction
-var IncomingDiffieHellmanTr31KeyBlock_KeyDerivationHashAlgorithm = &sIncomingDiffieHellmanTr31KeyBlock_KeyDerivationHashAlgorithm
-var IncomingDiffieHellmanTr31KeyBlock_DerivationData = &sIncomingDiffieHellmanTr31KeyBlock_DerivationData
-var IncomingDiffieHellmanTr31KeyBlock_WrappedKeyBlock = &sIncomingDiffieHellmanTr31KeyBlock_WrappedKeyBlock
-
-var IncomingKeyMaterial = &sIncomingKeyMaterial
-var IncomingKeyMaterial_DiffieHellmanTr31KeyBlock = &sIncomingKeyMaterial_DiffieHellmanTr31KeyBlock
-
-var _InitializationVectorType = &s_InitializationVectorType
-
-var _IntegerRangeBetween0And6 = &s_IntegerRangeBetween0And6
-
-var _IntegerRangeBetween3And5Type = &s_IntegerRangeBetween3And5Type
-
-var _IntegerRangeBetween4And12 = &s_IntegerRangeBetween4And12
-
-var _IntegerRangeBetween4And32 = &s_IntegerRangeBetween4And32
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_Message = &sInternalServerException_Message
-
-var KekValidationRequest = &sKekValidationRequest
-var KekValidationRequest_DeriveKeyAlgorithm = &sKekValidationRequest_DeriveKeyAlgorithm
-var KekValidationRequest_RandomKeyMaxLength = &sKekValidationRequest_RandomKeyMaxLength
-
-var KekValidationResponse = &sKekValidationResponse
-var KekValidationResponse_RandomKeySend = &sKekValidationResponse_RandomKeySend
-
-var _KeyArn = &s_KeyArn
-
-var _KeyArnOrKeyAliasType = &s_KeyArnOrKeyAliasType
-
-var _KeyCheckValue = &s_KeyCheckValue
-
-var _KeyCheckValueAlgorithm = &s_KeyCheckValueAlgorithm
-
-var KeyDerivationFunction = &sKeyDerivationFunction
-var KeyDerivationFunction_NIST_SP800 = &sKeyDerivationFunction_NIST_SP800
-var KeyDerivationFunction_ANSI_X963 = &sKeyDerivationFunction_ANSI_X963
-
-var KeyDerivationHashAlgorithm = &sKeyDerivationHashAlgorithm
-var KeyDerivationHashAlgorithm_SHA_256 = &sKeyDerivationHashAlgorithm_SHA_256
-var KeyDerivationHashAlgorithm_SHA_384 = &sKeyDerivationHashAlgorithm_SHA_384
-var KeyDerivationHashAlgorithm_SHA_512 = &sKeyDerivationHashAlgorithm_SHA_512
-
-var _KeyMaterial = &s_KeyMaterial
-
-var MacAlgorithm = &sMacAlgorithm
-var MacAlgorithm_ISO9797_ALGORITHM1 = &sMacAlgorithm_ISO9797_ALGORITHM1
-var MacAlgorithm_ISO9797_ALGORITHM3 = &sMacAlgorithm_ISO9797_ALGORITHM3
-var MacAlgorithm_CMAC = &sMacAlgorithm_CMAC
-var MacAlgorithm_HMAC = &sMacAlgorithm_HMAC
-var MacAlgorithm_HMAC_SHA224 = &sMacAlgorithm_HMAC_SHA224
-var MacAlgorithm_HMAC_SHA256 = &sMacAlgorithm_HMAC_SHA256
-var MacAlgorithm_HMAC_SHA384 = &sMacAlgorithm_HMAC_SHA384
-var MacAlgorithm_HMAC_SHA512 = &sMacAlgorithm_HMAC_SHA512
-var MacAlgorithm_AS2805_4_1 = &sMacAlgorithm_AS2805_4_1
-
-var MacAlgorithmDukpt = &sMacAlgorithmDukpt
-var MacAlgorithmDukpt_KeySerialNumber = &sMacAlgorithmDukpt_KeySerialNumber
-var MacAlgorithmDukpt_DukptKeyVariant = &sMacAlgorithmDukpt_DukptKeyVariant
-var MacAlgorithmDukpt_DukptDerivationType = &sMacAlgorithmDukpt_DukptDerivationType
-
-var MacAlgorithmEmv = &sMacAlgorithmEmv
-var MacAlgorithmEmv_MajorKeyDerivationMode = &sMacAlgorithmEmv_MajorKeyDerivationMode
-var MacAlgorithmEmv_PrimaryAccountNumber = &sMacAlgorithmEmv_PrimaryAccountNumber
-var MacAlgorithmEmv_PanSequenceNumber = &sMacAlgorithmEmv_PanSequenceNumber
-var MacAlgorithmEmv_SessionKeyDerivationMode = &sMacAlgorithmEmv_SessionKeyDerivationMode
-var MacAlgorithmEmv_SessionKeyDerivationValue = &sMacAlgorithmEmv_SessionKeyDerivationValue
-
-var MacAttributes = &sMacAttributes
-var MacAttributes_Algorithm = &sMacAttributes_Algorithm
-var MacAttributes_EmvMac = &sMacAttributes_EmvMac
-var MacAttributes_DukptIso9797Algorithm1 = &sMacAttributes_DukptIso9797Algorithm1
-var MacAttributes_DukptIso9797Algorithm3 = &sMacAttributes_DukptIso9797Algorithm3
-var MacAttributes_DukptCmac = &sMacAttributes_DukptCmac
-
-var _MacOutputType = &s_MacOutputType
-
-var _MacType = &s_MacType
-
-var MajorKeyDerivationMode = &sMajorKeyDerivationMode
-var MajorKeyDerivationMode_EMV_OPTION_A = &sMajorKeyDerivationMode_EMV_OPTION_A
-var MajorKeyDerivationMode_EMV_OPTION_B = &sMajorKeyDerivationMode_EMV_OPTION_B
-
-var MasterCardAttributes = &sMasterCardAttributes
-var MasterCardAttributes_MajorKeyDerivationMode = &sMasterCardAttributes_MajorKeyDerivationMode
-var MasterCardAttributes_PrimaryAccountNumber = &sMasterCardAttributes_PrimaryAccountNumber
-var MasterCardAttributes_PanSequenceNumber = &sMasterCardAttributes_PanSequenceNumber
-var MasterCardAttributes_ApplicationCryptogram = &sMasterCardAttributes_ApplicationCryptogram
-
-var _MessageDataType = &s_MessageDataType
-
-var _NumberLengthEquals2 = &s_NumberLengthEquals2
-
-var OutgoingKeyMaterial = &sOutgoingKeyMaterial
-var OutgoingKeyMaterial_Tr31KeyBlock = &sOutgoingKeyMaterial_Tr31KeyBlock
-
-var OutgoingTr31KeyBlock = &sOutgoingTr31KeyBlock
-var OutgoingTr31KeyBlock_WrappingKeyIdentifier = &sOutgoingTr31KeyBlock_WrappingKeyIdentifier
-
-var PaddingType = &sPaddingType
-var PaddingType_PKCS1 = &sPaddingType_PKCS1
-var PaddingType_OAEP_SHA1 = &sPaddingType_OAEP_SHA1
-var PaddingType_OAEP_SHA256 = &sPaddingType_OAEP_SHA256
-var PaddingType_OAEP_SHA512 = &sPaddingType_OAEP_SHA512
-
-var PinBlockFormatForEmvPinChange = &sPinBlockFormatForEmvPinChange
-var PinBlockFormatForEmvPinChange_ISO_FORMAT_0 = &sPinBlockFormatForEmvPinChange_ISO_FORMAT_0
-var PinBlockFormatForEmvPinChange_ISO_FORMAT_1 = &sPinBlockFormatForEmvPinChange_ISO_FORMAT_1
-var PinBlockFormatForEmvPinChange_ISO_FORMAT_3 = &sPinBlockFormatForEmvPinChange_ISO_FORMAT_3
-
-var PinBlockFormatForPinData = &sPinBlockFormatForPinData
-var PinBlockFormatForPinData_ISO_FORMAT_0 = &sPinBlockFormatForPinData_ISO_FORMAT_0
-var PinBlockFormatForPinData_ISO_FORMAT_1 = &sPinBlockFormatForPinData_ISO_FORMAT_1
-var PinBlockFormatForPinData_ISO_FORMAT_3 = &sPinBlockFormatForPinData_ISO_FORMAT_3
-var PinBlockFormatForPinData_ISO_FORMAT_4 = &sPinBlockFormatForPinData_ISO_FORMAT_4
-
-var _PinBlockLengthEquals16 = &s_PinBlockLengthEquals16
-
-var PinBlockLengthPosition = &sPinBlockLengthPosition
-var PinBlockLengthPosition_NONE = &sPinBlockLengthPosition_NONE
-var PinBlockLengthPosition_FRONT_OF_PIN_BLOCK = &sPinBlockLengthPosition_FRONT_OF_PIN_BLOCK
-
-var PinBlockPaddingType = &sPinBlockPaddingType
-var PinBlockPaddingType_NO_PADDING = &sPinBlockPaddingType_NO_PADDING
-var PinBlockPaddingType_ISO_IEC_7816_4 = &sPinBlockPaddingType_ISO_IEC_7816_4
-
-var _PinChangeMacOutputType = &s_PinChangeMacOutputType
-
-var PinData = &sPinData
-var PinData_PinOffset = &sPinData_PinOffset
-var PinData_VerificationValue = &sPinData_VerificationValue
-
-var PinGenerationAttributes = &sPinGenerationAttributes
-var PinGenerationAttributes_VisaPin = &sPinGenerationAttributes_VisaPin
-var PinGenerationAttributes_VisaPinVerificationValue = &sPinGenerationAttributes_VisaPinVerificationValue
-var PinGenerationAttributes_Ibm3624PinOffset = &sPinGenerationAttributes_Ibm3624PinOffset
-var PinGenerationAttributes_Ibm3624NaturalPin = &sPinGenerationAttributes_Ibm3624NaturalPin
-var PinGenerationAttributes_Ibm3624RandomPin = &sPinGenerationAttributes_Ibm3624RandomPin
-var PinGenerationAttributes_Ibm3624PinFromOffset = &sPinGenerationAttributes_Ibm3624PinFromOffset
-
-var _PinOffsetType = &s_PinOffsetType
-
-var _PinValidationDataType = &s_PinValidationDataType
-
-var PinVerificationAttributes = &sPinVerificationAttributes
-var PinVerificationAttributes_VisaPin = &sPinVerificationAttributes_VisaPin
-var PinVerificationAttributes_Ibm3624Pin = &sPinVerificationAttributes_Ibm3624Pin
-
-var _PlainTextOutputType = &s_PlainTextOutputType
-
-var _PlainTextType = &s_PlainTextType
-
-var _PrimaryAccountNumberType = &s_PrimaryAccountNumberType
-
-var _ProprietaryAuthenticationDataType = &s_ProprietaryAuthenticationDataType
-
-var RandomKeyMaxLength = &sRandomKeyMaxLength
-var RandomKeyMaxLength_BYTES_8 = &sRandomKeyMaxLength_BYTES_8
-var RandomKeyMaxLength_BYTES_16 = &sRandomKeyMaxLength_BYTES_16
-var RandomKeyMaxLength_BYTES_24 = &sRandomKeyMaxLength_BYTES_24
-
-var RandomKeySendVariantMask = &sRandomKeySendVariantMask
-var RandomKeySendVariantMask_VARIANT_MASK_82C0 = &sRandomKeySendVariantMask_VARIANT_MASK_82C0
-var RandomKeySendVariantMask_VARIANT_MASK_82 = &sRandomKeySendVariantMask_VARIANT_MASK_82
-
-var ReEncryptionAttributes = &sReEncryptionAttributes
-var ReEncryptionAttributes_Symmetric = &sReEncryptionAttributes_Symmetric
-var ReEncryptionAttributes_Asymmetric = &sReEncryptionAttributes_Asymmetric
-var ReEncryptionAttributes_Dukpt = &sReEncryptionAttributes_Dukpt
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
-
-var _ServiceCodeType = &s_ServiceCodeType
-
-var _SessionDerivationDataType = &s_SessionDerivationDataType
-
-var SessionKeyAmex = &sSessionKeyAmex
-var SessionKeyAmex_PrimaryAccountNumber = &sSessionKeyAmex_PrimaryAccountNumber
-var SessionKeyAmex_PanSequenceNumber = &sSessionKeyAmex_PanSequenceNumber
-
-var SessionKeyDerivation = &sSessionKeyDerivation
-var SessionKeyDerivation_EmvCommon = &sSessionKeyDerivation_EmvCommon
-var SessionKeyDerivation_Mastercard = &sSessionKeyDerivation_Mastercard
-var SessionKeyDerivation_Emv2000 = &sSessionKeyDerivation_Emv2000
-var SessionKeyDerivation_Amex = &sSessionKeyDerivation_Amex
-var SessionKeyDerivation_Visa = &sSessionKeyDerivation_Visa
-var SessionKeyDerivation_UnionPay = &sSessionKeyDerivation_UnionPay
-
-var SessionKeyDerivationMode = &sSessionKeyDerivationMode
-var SessionKeyDerivationMode_EMV_COMMON_SESSION_KEY = &sSessionKeyDerivationMode_EMV_COMMON_SESSION_KEY
-var SessionKeyDerivationMode_EMV2000 = &sSessionKeyDerivationMode_EMV2000
-var SessionKeyDerivationMode_AMEX = &sSessionKeyDerivationMode_AMEX
-var SessionKeyDerivationMode_MASTERCARD_SESSION_KEY = &sSessionKeyDerivationMode_MASTERCARD_SESSION_KEY
-var SessionKeyDerivationMode_VISA = &sSessionKeyDerivationMode_VISA
-var SessionKeyDerivationMode_UNION_PAY = &sSessionKeyDerivationMode_UNION_PAY
-
-var SessionKeyDerivationValue = &sSessionKeyDerivationValue
-var SessionKeyDerivationValue_ApplicationCryptogram = &sSessionKeyDerivationValue_ApplicationCryptogram
-var SessionKeyDerivationValue_ApplicationTransactionCounter = &sSessionKeyDerivationValue_ApplicationTransactionCounter
-
-var SessionKeyEmv2000 = &sSessionKeyEmv2000
-var SessionKeyEmv2000_PrimaryAccountNumber = &sSessionKeyEmv2000_PrimaryAccountNumber
-var SessionKeyEmv2000_PanSequenceNumber = &sSessionKeyEmv2000_PanSequenceNumber
-var SessionKeyEmv2000_ApplicationTransactionCounter = &sSessionKeyEmv2000_ApplicationTransactionCounter
-
-var SessionKeyEmvCommon = &sSessionKeyEmvCommon
-var SessionKeyEmvCommon_PrimaryAccountNumber = &sSessionKeyEmvCommon_PrimaryAccountNumber
-var SessionKeyEmvCommon_PanSequenceNumber = &sSessionKeyEmvCommon_PanSequenceNumber
-var SessionKeyEmvCommon_ApplicationTransactionCounter = &sSessionKeyEmvCommon_ApplicationTransactionCounter
-
-var SessionKeyMastercard = &sSessionKeyMastercard
-var SessionKeyMastercard_PrimaryAccountNumber = &sSessionKeyMastercard_PrimaryAccountNumber
-var SessionKeyMastercard_PanSequenceNumber = &sSessionKeyMastercard_PanSequenceNumber
-var SessionKeyMastercard_ApplicationTransactionCounter = &sSessionKeyMastercard_ApplicationTransactionCounter
-var SessionKeyMastercard_UnpredictableNumber = &sSessionKeyMastercard_UnpredictableNumber
-
-var SessionKeyUnionPay = &sSessionKeyUnionPay
-var SessionKeyUnionPay_PrimaryAccountNumber = &sSessionKeyUnionPay_PrimaryAccountNumber
-var SessionKeyUnionPay_PanSequenceNumber = &sSessionKeyUnionPay_PanSequenceNumber
-var SessionKeyUnionPay_ApplicationTransactionCounter = &sSessionKeyUnionPay_ApplicationTransactionCounter
-
-var SessionKeyVisa = &sSessionKeyVisa
-var SessionKeyVisa_PrimaryAccountNumber = &sSessionKeyVisa_PrimaryAccountNumber
-var SessionKeyVisa_PanSequenceNumber = &sSessionKeyVisa_PanSequenceNumber
-
-var _SharedInformation = &s_SharedInformation
-
-var SymmetricEncryptionAttributes = &sSymmetricEncryptionAttributes
-var SymmetricEncryptionAttributes_Mode = &sSymmetricEncryptionAttributes_Mode
-var SymmetricEncryptionAttributes_InitializationVector = &sSymmetricEncryptionAttributes_InitializationVector
-var SymmetricEncryptionAttributes_PaddingType = &sSymmetricEncryptionAttributes_PaddingType
-
-var SymmetricKeyAlgorithm = &sSymmetricKeyAlgorithm
-var SymmetricKeyAlgorithm_TDES_2KEY = &sSymmetricKeyAlgorithm_TDES_2KEY
-var SymmetricKeyAlgorithm_TDES_3KEY = &sSymmetricKeyAlgorithm_TDES_3KEY
-var SymmetricKeyAlgorithm_AES_128 = &sSymmetricKeyAlgorithm_AES_128
-var SymmetricKeyAlgorithm_AES_192 = &sSymmetricKeyAlgorithm_AES_192
-var SymmetricKeyAlgorithm_AES_256 = &sSymmetricKeyAlgorithm_AES_256
-var SymmetricKeyAlgorithm_HMAC_SHA256 = &sSymmetricKeyAlgorithm_HMAC_SHA256
-var SymmetricKeyAlgorithm_HMAC_SHA384 = &sSymmetricKeyAlgorithm_HMAC_SHA384
-var SymmetricKeyAlgorithm_HMAC_SHA512 = &sSymmetricKeyAlgorithm_HMAC_SHA512
-var SymmetricKeyAlgorithm_HMAC_SHA224 = &sSymmetricKeyAlgorithm_HMAC_SHA224
-
-var _SystemTraceAuditNumberType = &s_SystemTraceAuditNumberType
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-
-var _Tr31WrappedKeyBlock = &s_Tr31WrappedKeyBlock
-
-var _TrackDataType = &s_TrackDataType
-
-var _TransactionAmountType = &s_TransactionAmountType
-
-var _TransactionDataType = &s_TransactionDataType
-
-var TranslationIsoFormats = &sTranslationIsoFormats
-var TranslationIsoFormats_IsoFormat0 = &sTranslationIsoFormats_IsoFormat0
-var TranslationIsoFormats_IsoFormat1 = &sTranslationIsoFormats_IsoFormat1
-var TranslationIsoFormats_IsoFormat3 = &sTranslationIsoFormats_IsoFormat3
-var TranslationIsoFormats_IsoFormat4 = &sTranslationIsoFormats_IsoFormat4
-var TranslationIsoFormats_As2805Format0 = &sTranslationIsoFormats_As2805Format0
-
-var TranslationPinDataAs2805Format0 = &sTranslationPinDataAs2805Format0
-var TranslationPinDataAs2805Format0_PrimaryAccountNumber = &sTranslationPinDataAs2805Format0_PrimaryAccountNumber
-
-var TranslationPinDataIsoFormat034 = &sTranslationPinDataIsoFormat034
-var TranslationPinDataIsoFormat034_PrimaryAccountNumber = &sTranslationPinDataIsoFormat034_PrimaryAccountNumber
-
-var TranslationPinDataIsoFormat1 = &sTranslationPinDataIsoFormat1
-
-var _ValidationDataType = &s_ValidationDataType
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_path = &sValidationExceptionField_path
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var VerificationFailedException = &sVerificationFailedException
-var VerificationFailedException_Reason = &sVerificationFailedException_Reason
-var VerificationFailedException_Message = &sVerificationFailedException_Message
-
-var _VerificationFailedReason = &s_VerificationFailedReason
-
-var _VerificationValueType = &s_VerificationValueType
-
-var VisaAmexDerivationOutputs = &sVisaAmexDerivationOutputs
-var VisaAmexDerivationOutputs_AuthorizationRequestKeyArn = &sVisaAmexDerivationOutputs_AuthorizationRequestKeyArn
-var VisaAmexDerivationOutputs_AuthorizationRequestKeyCheckValue = &sVisaAmexDerivationOutputs_AuthorizationRequestKeyCheckValue
-var VisaAmexDerivationOutputs_CurrentPinPekArn = &sVisaAmexDerivationOutputs_CurrentPinPekArn
-var VisaAmexDerivationOutputs_CurrentPinPekKeyCheckValue = &sVisaAmexDerivationOutputs_CurrentPinPekKeyCheckValue
-
-var VisaAttributes = &sVisaAttributes
-var VisaAttributes_MajorKeyDerivationMode = &sVisaAttributes_MajorKeyDerivationMode
-var VisaAttributes_PrimaryAccountNumber = &sVisaAttributes_PrimaryAccountNumber
-var VisaAttributes_PanSequenceNumber = &sVisaAttributes_PanSequenceNumber
-var VisaAttributes_ApplicationTransactionCounter = &sVisaAttributes_ApplicationTransactionCounter
-var VisaAttributes_AuthorizationRequestKeyIdentifier = &sVisaAttributes_AuthorizationRequestKeyIdentifier
-var VisaAttributes_CurrentPinAttributes = &sVisaAttributes_CurrentPinAttributes
-
-var VisaPin = &sVisaPin
-var VisaPin_PinVerificationKeyIndex = &sVisaPin_PinVerificationKeyIndex
-
-var VisaPinVerification = &sVisaPinVerification
-var VisaPinVerification_PinVerificationKeyIndex = &sVisaPinVerification_PinVerificationKeyIndex
-var VisaPinVerification_VerificationValue = &sVisaPinVerification_VerificationValue
-
-var VisaPinVerificationValue = &sVisaPinVerificationValue
-var VisaPinVerificationValue_EncryptedPinBlock = &sVisaPinVerificationValue_EncryptedPinBlock
-var VisaPinVerificationValue_PinVerificationKeyIndex = &sVisaPinVerificationValue_PinVerificationKeyIndex
-
-var WrappedKey = &sWrappedKey
-var WrappedKey_WrappedKeyMaterial = &sWrappedKey_WrappedKeyMaterial
-var WrappedKey_KeyCheckValueAlgorithm = &sWrappedKey_KeyCheckValueAlgorithm
-
-var WrappedKeyMaterial = &sWrappedKeyMaterial
-var WrappedKeyMaterial_Tr31KeyBlock = &sWrappedKeyMaterial_Tr31KeyBlock
-var WrappedKeyMaterial_DiffieHellmanSymmetricKey = &sWrappedKeyMaterial_DiffieHellmanSymmetricKey
-
-var _WrappedKeyMaterialFormat = &s_WrappedKeyMaterialFormat
-
-var WrappedWorkingKey = &sWrappedWorkingKey
-var WrappedWorkingKey_WrappedKeyMaterial = &sWrappedWorkingKey_WrappedKeyMaterial
-var WrappedWorkingKey_KeyCheckValue = &sWrappedWorkingKey_KeyCheckValue
-var WrappedWorkingKey_WrappedKeyMaterialFormat = &sWrappedWorkingKey_WrappedKeyMaterialFormat
-
-var DecryptDataInput = &sDecryptDataInput
-var DecryptDataInput_KeyIdentifier = &sDecryptDataInput_KeyIdentifier
-var DecryptDataInput_CipherText = &sDecryptDataInput_CipherText
-var DecryptDataInput_DecryptionAttributes = &sDecryptDataInput_DecryptionAttributes
-var DecryptDataInput_WrappedKey = &sDecryptDataInput_WrappedKey
-
-var DecryptDataOutput = &sDecryptDataOutput
-var DecryptDataOutput_KeyArn = &sDecryptDataOutput_KeyArn
-var DecryptDataOutput_KeyCheckValue = &sDecryptDataOutput_KeyCheckValue
-var DecryptDataOutput_PlainText = &sDecryptDataOutput_PlainText
-
-var EncryptDataInput = &sEncryptDataInput
-var EncryptDataInput_KeyIdentifier = &sEncryptDataInput_KeyIdentifier
-var EncryptDataInput_PlainText = &sEncryptDataInput_PlainText
-var EncryptDataInput_EncryptionAttributes = &sEncryptDataInput_EncryptionAttributes
-var EncryptDataInput_WrappedKey = &sEncryptDataInput_WrappedKey
-
-var EncryptDataOutput = &sEncryptDataOutput
-var EncryptDataOutput_KeyArn = &sEncryptDataOutput_KeyArn
-var EncryptDataOutput_KeyCheckValue = &sEncryptDataOutput_KeyCheckValue
-var EncryptDataOutput_CipherText = &sEncryptDataOutput_CipherText
-
-var GenerateAs2805KekValidationInput = &sGenerateAs2805KekValidationInput
-var GenerateAs2805KekValidationInput_KeyIdentifier = &sGenerateAs2805KekValidationInput_KeyIdentifier
-var GenerateAs2805KekValidationInput_KekValidationType = &sGenerateAs2805KekValidationInput_KekValidationType
-var GenerateAs2805KekValidationInput_RandomKeySendVariantMask = &sGenerateAs2805KekValidationInput_RandomKeySendVariantMask
-
-var GenerateAs2805KekValidationOutput = &sGenerateAs2805KekValidationOutput
-var GenerateAs2805KekValidationOutput_KeyArn = &sGenerateAs2805KekValidationOutput_KeyArn
-var GenerateAs2805KekValidationOutput_KeyCheckValue = &sGenerateAs2805KekValidationOutput_KeyCheckValue
-var GenerateAs2805KekValidationOutput_RandomKeySend = &sGenerateAs2805KekValidationOutput_RandomKeySend
-var GenerateAs2805KekValidationOutput_RandomKeyReceive = &sGenerateAs2805KekValidationOutput_RandomKeyReceive
-
-var GenerateAuthRequestCryptogramInput = &sGenerateAuthRequestCryptogramInput
-var GenerateAuthRequestCryptogramInput_KeyIdentifier = &sGenerateAuthRequestCryptogramInput_KeyIdentifier
-var GenerateAuthRequestCryptogramInput_TransactionData = &sGenerateAuthRequestCryptogramInput_TransactionData
-var GenerateAuthRequestCryptogramInput_MajorKeyDerivationMode = &sGenerateAuthRequestCryptogramInput_MajorKeyDerivationMode
-var GenerateAuthRequestCryptogramInput_SessionKeyDerivationAttributes = &sGenerateAuthRequestCryptogramInput_SessionKeyDerivationAttributes
-
-var GenerateAuthRequestCryptogramOutput = &sGenerateAuthRequestCryptogramOutput
-var GenerateAuthRequestCryptogramOutput_KeyArn = &sGenerateAuthRequestCryptogramOutput_KeyArn
-var GenerateAuthRequestCryptogramOutput_KeyCheckValue = &sGenerateAuthRequestCryptogramOutput_KeyCheckValue
-var GenerateAuthRequestCryptogramOutput_AuthRequestCryptogram = &sGenerateAuthRequestCryptogramOutput_AuthRequestCryptogram
-
-var GenerateCardValidationDataInput = &sGenerateCardValidationDataInput
-var GenerateCardValidationDataInput_KeyIdentifier = &sGenerateCardValidationDataInput_KeyIdentifier
-var GenerateCardValidationDataInput_PrimaryAccountNumber = &sGenerateCardValidationDataInput_PrimaryAccountNumber
-var GenerateCardValidationDataInput_GenerationAttributes = &sGenerateCardValidationDataInput_GenerationAttributes
-var GenerateCardValidationDataInput_ValidationDataLength = &sGenerateCardValidationDataInput_ValidationDataLength
-
-var GenerateCardValidationDataOutput = &sGenerateCardValidationDataOutput
-var GenerateCardValidationDataOutput_KeyArn = &sGenerateCardValidationDataOutput_KeyArn
-var GenerateCardValidationDataOutput_KeyCheckValue = &sGenerateCardValidationDataOutput_KeyCheckValue
-var GenerateCardValidationDataOutput_ValidationData = &sGenerateCardValidationDataOutput_ValidationData
-
-var GenerateMacEmvPinChangeInput = &sGenerateMacEmvPinChangeInput
-var GenerateMacEmvPinChangeInput_NewPinPekIdentifier = &sGenerateMacEmvPinChangeInput_NewPinPekIdentifier
-var GenerateMacEmvPinChangeInput_NewEncryptedPinBlock = &sGenerateMacEmvPinChangeInput_NewEncryptedPinBlock
-var GenerateMacEmvPinChangeInput_PinBlockFormat = &sGenerateMacEmvPinChangeInput_PinBlockFormat
-var GenerateMacEmvPinChangeInput_SecureMessagingIntegrityKeyIdentifier = &sGenerateMacEmvPinChangeInput_SecureMessagingIntegrityKeyIdentifier
-var GenerateMacEmvPinChangeInput_SecureMessagingConfidentialityKeyIdentifier = &sGenerateMacEmvPinChangeInput_SecureMessagingConfidentialityKeyIdentifier
-var GenerateMacEmvPinChangeInput_MessageData = &sGenerateMacEmvPinChangeInput_MessageData
-var GenerateMacEmvPinChangeInput_DerivationMethodAttributes = &sGenerateMacEmvPinChangeInput_DerivationMethodAttributes
-
-var GenerateMacEmvPinChangeOutput = &sGenerateMacEmvPinChangeOutput
-var GenerateMacEmvPinChangeOutput_NewPinPekArn = &sGenerateMacEmvPinChangeOutput_NewPinPekArn
-var GenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyArn = &sGenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyArn
-var GenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyArn = &sGenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyArn
-var GenerateMacEmvPinChangeOutput_Mac = &sGenerateMacEmvPinChangeOutput_Mac
-var GenerateMacEmvPinChangeOutput_EncryptedPinBlock = &sGenerateMacEmvPinChangeOutput_EncryptedPinBlock
-var GenerateMacEmvPinChangeOutput_NewPinPekKeyCheckValue = &sGenerateMacEmvPinChangeOutput_NewPinPekKeyCheckValue
-var GenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyCheckValue = &sGenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyCheckValue
-var GenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyCheckValue = &sGenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyCheckValue
-var GenerateMacEmvPinChangeOutput_VisaAmexDerivationOutputs = &sGenerateMacEmvPinChangeOutput_VisaAmexDerivationOutputs
-
-var GenerateMacInput = &sGenerateMacInput
-var GenerateMacInput_KeyIdentifier = &sGenerateMacInput_KeyIdentifier
-var GenerateMacInput_MessageData = &sGenerateMacInput_MessageData
-var GenerateMacInput_GenerationAttributes = &sGenerateMacInput_GenerationAttributes
-var GenerateMacInput_MacLength = &sGenerateMacInput_MacLength
-
-var GenerateMacOutput = &sGenerateMacOutput
-var GenerateMacOutput_KeyArn = &sGenerateMacOutput_KeyArn
-var GenerateMacOutput_KeyCheckValue = &sGenerateMacOutput_KeyCheckValue
-var GenerateMacOutput_Mac = &sGenerateMacOutput_Mac
-
-var GeneratePinDataInput = &sGeneratePinDataInput
-var GeneratePinDataInput_GenerationKeyIdentifier = &sGeneratePinDataInput_GenerationKeyIdentifier
-var GeneratePinDataInput_EncryptionKeyIdentifier = &sGeneratePinDataInput_EncryptionKeyIdentifier
-var GeneratePinDataInput_GenerationAttributes = &sGeneratePinDataInput_GenerationAttributes
-var GeneratePinDataInput_PinDataLength = &sGeneratePinDataInput_PinDataLength
-var GeneratePinDataInput_PrimaryAccountNumber = &sGeneratePinDataInput_PrimaryAccountNumber
-var GeneratePinDataInput_PinBlockFormat = &sGeneratePinDataInput_PinBlockFormat
-var GeneratePinDataInput_EncryptionWrappedKey = &sGeneratePinDataInput_EncryptionWrappedKey
-
-var GeneratePinDataOutput = &sGeneratePinDataOutput
-var GeneratePinDataOutput_GenerationKeyArn = &sGeneratePinDataOutput_GenerationKeyArn
-var GeneratePinDataOutput_GenerationKeyCheckValue = &sGeneratePinDataOutput_GenerationKeyCheckValue
-var GeneratePinDataOutput_EncryptionKeyArn = &sGeneratePinDataOutput_EncryptionKeyArn
-var GeneratePinDataOutput_EncryptionKeyCheckValue = &sGeneratePinDataOutput_EncryptionKeyCheckValue
-var GeneratePinDataOutput_EncryptedPinBlock = &sGeneratePinDataOutput_EncryptedPinBlock
-var GeneratePinDataOutput_PinData = &sGeneratePinDataOutput_PinData
-
-var ReEncryptDataInput = &sReEncryptDataInput
-var ReEncryptDataInput_IncomingKeyIdentifier = &sReEncryptDataInput_IncomingKeyIdentifier
-var ReEncryptDataInput_OutgoingKeyIdentifier = &sReEncryptDataInput_OutgoingKeyIdentifier
-var ReEncryptDataInput_CipherText = &sReEncryptDataInput_CipherText
-var ReEncryptDataInput_IncomingEncryptionAttributes = &sReEncryptDataInput_IncomingEncryptionAttributes
-var ReEncryptDataInput_OutgoingEncryptionAttributes = &sReEncryptDataInput_OutgoingEncryptionAttributes
-var ReEncryptDataInput_IncomingWrappedKey = &sReEncryptDataInput_IncomingWrappedKey
-var ReEncryptDataInput_OutgoingWrappedKey = &sReEncryptDataInput_OutgoingWrappedKey
-
-var ReEncryptDataOutput = &sReEncryptDataOutput
-var ReEncryptDataOutput_KeyArn = &sReEncryptDataOutput_KeyArn
-var ReEncryptDataOutput_KeyCheckValue = &sReEncryptDataOutput_KeyCheckValue
-var ReEncryptDataOutput_CipherText = &sReEncryptDataOutput_CipherText
-
-var TranslateKeyMaterialInput = &sTranslateKeyMaterialInput
-var TranslateKeyMaterialInput_IncomingKeyMaterial = &sTranslateKeyMaterialInput_IncomingKeyMaterial
-var TranslateKeyMaterialInput_OutgoingKeyMaterial = &sTranslateKeyMaterialInput_OutgoingKeyMaterial
-var TranslateKeyMaterialInput_KeyCheckValueAlgorithm = &sTranslateKeyMaterialInput_KeyCheckValueAlgorithm
-
-var TranslateKeyMaterialOutput = &sTranslateKeyMaterialOutput
-var TranslateKeyMaterialOutput_WrappedKey = &sTranslateKeyMaterialOutput_WrappedKey
-
-var TranslatePinDataInput = &sTranslatePinDataInput
-var TranslatePinDataInput_IncomingKeyIdentifier = &sTranslatePinDataInput_IncomingKeyIdentifier
-var TranslatePinDataInput_OutgoingKeyIdentifier = &sTranslatePinDataInput_OutgoingKeyIdentifier
-var TranslatePinDataInput_IncomingTranslationAttributes = &sTranslatePinDataInput_IncomingTranslationAttributes
-var TranslatePinDataInput_OutgoingTranslationAttributes = &sTranslatePinDataInput_OutgoingTranslationAttributes
-var TranslatePinDataInput_EncryptedPinBlock = &sTranslatePinDataInput_EncryptedPinBlock
-var TranslatePinDataInput_IncomingDukptAttributes = &sTranslatePinDataInput_IncomingDukptAttributes
-var TranslatePinDataInput_OutgoingDukptAttributes = &sTranslatePinDataInput_OutgoingDukptAttributes
-var TranslatePinDataInput_IncomingWrappedKey = &sTranslatePinDataInput_IncomingWrappedKey
-var TranslatePinDataInput_OutgoingWrappedKey = &sTranslatePinDataInput_OutgoingWrappedKey
-var TranslatePinDataInput_IncomingAs2805Attributes = &sTranslatePinDataInput_IncomingAs2805Attributes
-
-var TranslatePinDataOutput = &sTranslatePinDataOutput
-var TranslatePinDataOutput_PinBlock = &sTranslatePinDataOutput_PinBlock
-var TranslatePinDataOutput_KeyArn = &sTranslatePinDataOutput_KeyArn
-var TranslatePinDataOutput_KeyCheckValue = &sTranslatePinDataOutput_KeyCheckValue
-
-var VerifyAuthRequestCryptogramInput = &sVerifyAuthRequestCryptogramInput
-var VerifyAuthRequestCryptogramInput_KeyIdentifier = &sVerifyAuthRequestCryptogramInput_KeyIdentifier
-var VerifyAuthRequestCryptogramInput_TransactionData = &sVerifyAuthRequestCryptogramInput_TransactionData
-var VerifyAuthRequestCryptogramInput_AuthRequestCryptogram = &sVerifyAuthRequestCryptogramInput_AuthRequestCryptogram
-var VerifyAuthRequestCryptogramInput_MajorKeyDerivationMode = &sVerifyAuthRequestCryptogramInput_MajorKeyDerivationMode
-var VerifyAuthRequestCryptogramInput_SessionKeyDerivationAttributes = &sVerifyAuthRequestCryptogramInput_SessionKeyDerivationAttributes
-var VerifyAuthRequestCryptogramInput_AuthResponseAttributes = &sVerifyAuthRequestCryptogramInput_AuthResponseAttributes
-
-var VerifyAuthRequestCryptogramOutput = &sVerifyAuthRequestCryptogramOutput
-var VerifyAuthRequestCryptogramOutput_KeyArn = &sVerifyAuthRequestCryptogramOutput_KeyArn
-var VerifyAuthRequestCryptogramOutput_KeyCheckValue = &sVerifyAuthRequestCryptogramOutput_KeyCheckValue
-var VerifyAuthRequestCryptogramOutput_AuthResponseValue = &sVerifyAuthRequestCryptogramOutput_AuthResponseValue
-
-var VerifyCardValidationDataInput = &sVerifyCardValidationDataInput
-var VerifyCardValidationDataInput_KeyIdentifier = &sVerifyCardValidationDataInput_KeyIdentifier
-var VerifyCardValidationDataInput_PrimaryAccountNumber = &sVerifyCardValidationDataInput_PrimaryAccountNumber
-var VerifyCardValidationDataInput_VerificationAttributes = &sVerifyCardValidationDataInput_VerificationAttributes
-var VerifyCardValidationDataInput_ValidationData = &sVerifyCardValidationDataInput_ValidationData
-
-var VerifyCardValidationDataOutput = &sVerifyCardValidationDataOutput
-var VerifyCardValidationDataOutput_KeyArn = &sVerifyCardValidationDataOutput_KeyArn
-var VerifyCardValidationDataOutput_KeyCheckValue = &sVerifyCardValidationDataOutput_KeyCheckValue
-
-var VerifyMacInput = &sVerifyMacInput
-var VerifyMacInput_KeyIdentifier = &sVerifyMacInput_KeyIdentifier
-var VerifyMacInput_MessageData = &sVerifyMacInput_MessageData
-var VerifyMacInput_Mac = &sVerifyMacInput_Mac
-var VerifyMacInput_VerificationAttributes = &sVerifyMacInput_VerificationAttributes
-var VerifyMacInput_MacLength = &sVerifyMacInput_MacLength
-
-var VerifyMacOutput = &sVerifyMacOutput
-var VerifyMacOutput_KeyArn = &sVerifyMacOutput_KeyArn
-var VerifyMacOutput_KeyCheckValue = &sVerifyMacOutput_KeyCheckValue
-
-var VerifyPinDataInput = &sVerifyPinDataInput
-var VerifyPinDataInput_VerificationKeyIdentifier = &sVerifyPinDataInput_VerificationKeyIdentifier
-var VerifyPinDataInput_EncryptionKeyIdentifier = &sVerifyPinDataInput_EncryptionKeyIdentifier
-var VerifyPinDataInput_VerificationAttributes = &sVerifyPinDataInput_VerificationAttributes
-var VerifyPinDataInput_EncryptedPinBlock = &sVerifyPinDataInput_EncryptedPinBlock
-var VerifyPinDataInput_PrimaryAccountNumber = &sVerifyPinDataInput_PrimaryAccountNumber
-var VerifyPinDataInput_PinBlockFormat = &sVerifyPinDataInput_PinBlockFormat
-var VerifyPinDataInput_PinDataLength = &sVerifyPinDataInput_PinDataLength
-var VerifyPinDataInput_DukptAttributes = &sVerifyPinDataInput_DukptAttributes
-var VerifyPinDataInput_EncryptionWrappedKey = &sVerifyPinDataInput_EncryptionWrappedKey
-
-var VerifyPinDataOutput = &sVerifyPinDataOutput
-var VerifyPinDataOutput_VerificationKeyArn = &sVerifyPinDataOutput_VerificationKeyArn
-var VerifyPinDataOutput_VerificationKeyCheckValue = &sVerifyPinDataOutput_VerificationKeyCheckValue
-var VerifyPinDataOutput_EncryptionKeyArn = &sVerifyPinDataOutput_EncryptionKeyArn
-var VerifyPinDataOutput_EncryptionKeyCheckValue = &sVerifyPinDataOutput_EncryptionKeyCheckValue
-
-var PaymentCryptographyDataPlane = &smithy.ServiceSchema{Schema: &s_PaymentCryptographyDataPlane, Version: "2022-02-03"}
+var sdXRj = s(&idXRj, nil, &t1, kO, &edXRj)
+var sT9JS = s(&iT9JS, nil, &t2, kO, &eT9JS)
+var sl8A0 = s(&il8A0, nil, &t3, kO, &el8A0)
+var seQy8 = s(&ieQy8, nil, &t4, kO, &eeQy8)
+var s0IGp = s(&i0IGp, nil, &t5, kO, &e0IGp)
+var s58sK = s(&i58sK, nil, &t6, kO, &e58sK)
+var syMjO = s(&iyMjO, nil, &t7, kO, &eyMjO)
+var srTK4 = s(&irTK4, nil, &t8, kO, &erTK4)
+var sNBg0 = s(&iNBg0, nil, &t9, kO, &eNBg0)
+var skgzw = s(&ikgzw, nil, &t10, kO, &ekgzw)
+var sIRzi = s(&iIRzi, nil, &t11, kO, &eIRzi)
+var sOgve = s(&iOgve, nil, &t12, kO, &eOgve)
+var sHXhR = s(&iHXhR, nil, &t13, kO, &eHXhR)
+var sYo4E = s(&iYo4E, nil, &t14, kO, &eYo4E)
+var sVyky = s(&iVyky, nil, &t15, kO, &eVyky)
+var snXQv = s(&inXQv, nil, nil, kV, &enXQv)
+var srhKV = s(&irhKV, &mrhKV, &t16, kT, &erhKV)
+var sxSnA = f("Message", &pString, nil, nil, ks, &exSnA)
+var suUU3 = s(&iuUU3, &muUU3, nil, kT, &euUU3)
+var sVSNP = f("MajorKeyDerivationMode", &iqZvp, &mqZvp, nil, ke, &eVSNP)
+var sQU4T = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &eQU4T)
+var sTuqQ = f("PanSequenceNumber", &iw10t, nil, nil, ks, &eTuqQ)
+var sowL2 = f("ApplicationTransactionCounter", &iPqwh, nil, nil, ks, &eowL2)
+var sSxBX = f("AuthorizationRequestKeyIdentifier", &ix85s, nil, nil, ks, &eSxBX)
+var sVhjl = f("CurrentPinAttributes", &ifIdO, &mfIdO, nil, kT, &eVhjl)
+var sZK3C = s(&iZK3C, &mZK3C, nil, kT, &eZK3C)
+var sreBY = f("CardExpiryDate", &iKavl, nil, &t17, ks, &ereBY)
+var se27G = s(&ie27G, &me27G, nil, kT, &ee27G)
+var s9oHw = f("CardExpiryDate", &iKavl, nil, &t17, ks, &e9oHw)
+var sb493 = f("ServiceCode", &iMJjt, nil, &t17, ks, &eb493)
+var sls4E = s(&ils4E, nil, &t18, ks, &els4E)
+var slwp4 = s(&ilwp4, &mlwp4, nil, kU, &elwp4)
+var s7QzG = f("KekValidationRequest", &i5WeT, &m5WeT, nil, kT, &e7QzG)
+var sBjyU = f("KekValidationResponse", &i1Ehx, &m1Ehx, nil, kT, &eBjyU)
+var sOWVs = s(&iOWVs, &mOWVs, nil, kT, &eOWVs)
+var sctae = f("SystemTraceAuditNumber", &iFs7R, nil, nil, ks, &ectae)
+var syxqc = f("TransactionAmount", &iaIKE, nil, nil, ks, &eyxqc)
+var sbsND = s(&ibsND, nil, &t18, ks, &ebsND)
+var sOTQU = s(&iOTQU, &mOTQU, nil, kT, &eOTQU)
+var sOJvb = f("PaddingType", &iUuVk, &mUuVk, nil, ke, &eOJvb)
+var s3GK3 = s(&i3GK3, nil, &t18, ks, &e3GK3)
+var spYBV = s(&ipYBV, nil, &t18, ks, &epYBV)
+var sKavl = s(&iKavl, nil, &t18, ks, &eKavl)
+var sXLSz = s(&iXLSz, &mXLSz, nil, kU, &eXLSz)
+var sxmzI = f("AmexCardSecurityCodeVersion1", &iZK3C, &mZK3C, nil, kT, &exmzI)
+var sROS5 = f("AmexCardSecurityCodeVersion2", &ie27G, &me27G, nil, kT, &eROS5)
+var sjbUC = f("CardVerificationValue1", &iD71c, &mD71c, nil, kT, &ejbUC)
+var s2pO8 = f("CardVerificationValue2", &iFVd5, &mFVd5, nil, kT, &e2pO8)
+var sQX7L = f("CardHolderVerificationValue", &iUB4e, &mUB4e, nil, kT, &eQX7L)
+var shmIo = f("DynamicCardVerificationCode", &i8TZ1, &m8TZ1, nil, kT, &ehmIo)
+var sfkRV = f("DynamicCardVerificationValue", &iBDVm, &mBDVm, nil, kT, &efkRV)
+var sUB4e = s(&iUB4e, &mUB4e, nil, kT, &eUB4e)
+var s6Odn = f("UnpredictableNumber", &isKy1, nil, nil, ks, &e6Odn)
+var sXqy9 = f("PanSequenceNumber", &iw10t, nil, nil, ks, &eXqy9)
+var sdq0A = f("ApplicationTransactionCounter", &imJka, nil, nil, ks, &edq0A)
+var s74Ug = s(&i74Ug, &m74Ug, nil, kU, &e74Ug)
+var sQqMk = f("AmexCardSecurityCodeVersion1", &iZK3C, &mZK3C, nil, kT, &eQqMk)
+var sKVaq = f("AmexCardSecurityCodeVersion2", &ie27G, &me27G, nil, kT, &eKVaq)
+var sfgLi = f("CardVerificationValue1", &iD71c, &mD71c, nil, kT, &efgLi)
+var sF6ab = f("CardVerificationValue2", &iFVd5, &mFVd5, nil, kT, &eF6ab)
+var sT3WJ = f("CardHolderVerificationValue", &iUB4e, &mUB4e, nil, kT, &eT3WJ)
+var sJji0 = f("DynamicCardVerificationCode", &i8TZ1, &m8TZ1, nil, kT, &eJji0)
+var s6zV7 = f("DynamicCardVerificationValue", &iBDVm, &mBDVm, nil, kT, &e6zV7)
+var st86N = f("DiscoverDynamicCardVerificationCode", &iXime, &mXime, nil, kT, &et86N)
+var sD71c = s(&iD71c, &mD71c, nil, kT, &eD71c)
+var sufi1 = f("CardExpiryDate", &iKavl, nil, &t17, ks, &eufi1)
+var sz1bZ = f("ServiceCode", &iMJjt, nil, &t17, ks, &ez1bZ)
+var sFVd5 = s(&iFVd5, &mFVd5, nil, kT, &eFVd5)
+var sbM2C = f("CardExpiryDate", &iKavl, nil, &t17, ks, &ebM2C)
+var sEWyk = s(&iEWyk, nil, nil, ks, &eEWyk)
+var sJNuy = s(&iJNuy, nil, &t18, ks, &eJNuy)
+var sKHWx = s(&iKHWx, nil, &t18, ks, &eKHWx)
+var sWBv5 = s(&iWBv5, &mWBv5, nil, kU, &eWBv5)
+var s5igH = f("ArpcMethod1", &iJaEN, &mJaEN, nil, kT, &e5igH)
+var sA06f = f("ArpcMethod2", &iZRgO, &mZRgO, nil, kT, &eA06f)
+var sJaEN = s(&iJaEN, &mJaEN, nil, kT, &eJaEN)
+var sjezX = f("AuthResponseCode", &iPqwh, nil, nil, ks, &ejezX)
+var sZRgO = s(&iZRgO, &mZRgO, nil, kT, &eZRgO)
+var spH32 = f("CardStatusUpdate", &iKzd1, nil, nil, ks, &epH32)
+var sTBEe = f("ProprietaryAuthenticationData", &iFXUl, nil, &t17, ks, &eTBEe)
+var sfIdO = s(&ifIdO, &mfIdO, nil, kT, &efIdO)
+var seg0e = f("CurrentPinPekIdentifier", &ix85s, nil, nil, ks, &eeg0e)
+var sscao = f("CurrentEncryptedPinBlock", &ixxNc, nil, &t17, ks, &escao)
+var spVQ2 = s(&ipVQ2, nil, &t18, ks, &epVQ2)
+var sIDBj = s(&iIDBj, &mIDBj, nil, kU, &eIDBj)
+var sQe0X = f("EmvCommon", &i8NoS, &m8NoS, nil, kT, &eQe0X)
+var sGd5p = f("Amex", &iuUU3, &muUU3, nil, kT, &eGd5p)
+var sEZw7 = f("Visa", &iEZlf, &mEZlf, nil, kT, &eEZw7)
+var suu1E = f("Emv2000", &iKrdB, &mKrdB, nil, kT, &euu1E)
+var sGb4J = f("Mastercard", &iEJ5I, &mEJ5I, nil, kT, &eGb4J)
+var sI3bA = s(&iI3bA, &mI3bA, nil, kU, &eI3bA)
+var s9ndD = f("SharedInformation", &iRANl, nil, nil, ks, &e9ndD)
+var sXime = s(&iXime, &mXime, nil, kT, &eXime)
+var sw455 = f("CardExpiryDate", &iKavl, nil, &t17, ks, &ew455)
+var sSOgy = f("UnpredictableNumber", &isKy1, nil, nil, ks, &eSOgy)
+var sx4vr = f("ApplicationTransactionCounter", &imJka, nil, nil, ks, &ex4vr)
+var snJqM = s(&inJqM, &mnJqM, nil, kT, &enJqM)
+var su8Fq = f("KeySerialNumber", &iQASj, nil, nil, ks, &eu8Fq)
+var sF08O = f("DukptDerivationType", &iW9G4, &mW9G4, nil, ke, &eF08O)
+var sq03e = s(&iq03e, &mq03e, nil, kT, &eq03e)
+var spnDZ = f("KeySerialNumber", &iQASj, nil, nil, ks, &epnDZ)
+var sHi2O = f("DukptKeyDerivationType", &iW9G4, &mW9G4, nil, ke, &eHi2O)
+var sTw3s = f("DukptKeyVariant", &iYwb8, &mYwb8, nil, ke, &eTw3s)
+var sW9G4 = s(&iW9G4, &mW9G4, nil, ke, &eW9G4)
+var sBbmD = f("TDES_2KEY", &pUnit, nil, nil, kT, &eBbmD)
+var sUq2l = f("TDES_3KEY", &pUnit, nil, nil, kT, &eUq2l)
+var s2Gcd = f("AES_128", &pUnit, nil, nil, kT, &e2Gcd)
+var sIYjf = f("AES_192", &pUnit, nil, nil, kT, &eIYjf)
+var snNMF = f("AES_256", &pUnit, nil, nil, kT, &enNMF)
+var suVRD = s(&iuVRD, &muVRD, nil, kT, &euVRD)
+var srEEb = f("KeySerialNumber", &iQASj, nil, nil, ks, &erEEb)
+var sOVpw = f("Mode", &iVpSr, &mVpSr, nil, ke, &eOVpw)
+var sOmnD = f("DukptKeyDerivationType", &iW9G4, &mW9G4, nil, ke, &eOmnD)
+var sGiQ9 = f("DukptKeyVariant", &iYwb8, &mYwb8, nil, ke, &eGiQ9)
+var spp5J = f("InitializationVector", &i6bdd, nil, &t17, ks, &epp5J)
+var sVpSr = s(&iVpSr, &mVpSr, nil, ke, &eVpSr)
+var sQMnc = f("ECB", &pUnit, nil, nil, kT, &eQMnc)
+var shHmJ = f("CBC", &pUnit, nil, nil, kT, &ehHmJ)
+var sYwb8 = s(&iYwb8, &mYwb8, nil, ke, &eYwb8)
+var shSOe = f("BIDIRECTIONAL", &pUnit, nil, nil, kT, &ehSOe)
+var siTkA = f("REQUEST", &pUnit, nil, nil, kT, &eiTkA)
+var sWiGS = f("RESPONSE", &pUnit, nil, nil, kT, &eWiGS)
+var s8TZ1 = s(&i8TZ1, &m8TZ1, nil, kT, &e8TZ1)
+var s9OEC = f("UnpredictableNumber", &isKy1, nil, nil, ks, &e9OEC)
+var sdOjw = f("PanSequenceNumber", &iw10t, nil, nil, ks, &edOjw)
+var s9jqW = f("ApplicationTransactionCounter", &imJka, nil, nil, ks, &e9jqW)
+var sd7Rq = f("TrackData", &iB8Ai, nil, &t17, ks, &ed7Rq)
+var sBDVm = s(&iBDVm, &mBDVm, nil, kT, &eBDVm)
+var sFkqc = f("PanSequenceNumber", &iw10t, nil, nil, ks, &eFkqc)
+var su2Uf = f("CardExpiryDate", &iKavl, nil, &t17, ks, &eu2Uf)
+var sUZE0 = f("ServiceCode", &iMJjt, nil, &t17, ks, &eUZE0)
+var syUep = f("ApplicationTransactionCounter", &imJka, nil, nil, ks, &eyUep)
+var smbFQ = s(&imbFQ, &mmbFQ, nil, kT, &embFQ)
+var sFRMh = f("CertificateAuthorityPublicKeyIdentifier", &ix85s, nil, nil, ks, &eFRMh)
+var seKhu = f("PublicKeyCertificate", &iEWyk, nil, nil, ks, &eeKhu)
+var sFlll = f("KeyAlgorithm", &iMdwD, &mMdwD, nil, ke, &eFlll)
+var sGJIW = f("KeyDerivationFunction", &iuEqy, &muEqy, nil, ke, &eGJIW)
+var sXtmM = f("KeyDerivationHashAlgorithm", &i336Y, &m336Y, nil, ke, &eXtmM)
+var sM0Rf = f("SharedInformation", &iRANl, nil, nil, ks, &eM0Rf)
+var sKrdB = s(&iKrdB, &mKrdB, nil, kT, &eKrdB)
+var sr0Ww = f("MajorKeyDerivationMode", &iqZvp, &mqZvp, nil, ke, &er0Ww)
+var sEJ7c = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &eEJ7c)
+var s7KLf = f("PanSequenceNumber", &iw10t, nil, nil, ks, &e7KLf)
+var sWrn9 = f("ApplicationTransactionCounter", &iPqwh, nil, nil, ks, &eWrn9)
+var s8NoS = s(&i8NoS, &m8NoS, nil, kT, &e8NoS)
+var s863R = f("MajorKeyDerivationMode", &iqZvp, &mqZvp, nil, ke, &e863R)
+var sUL3u = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &eUL3u)
+var sr4R5 = f("PanSequenceNumber", &iw10t, nil, nil, ks, &er4R5)
+var sk5HV = f("ApplicationCryptogram", &ils4E, nil, &t17, ks, &ek5HV)
+var sUZUA = f("Mode", &i400Z, &m400Z, nil, ke, &eUZUA)
+var srWCz = f("PinBlockPaddingType", &ibQh9, &mbQh9, nil, ke, &erWCz)
+var sLjFJ = f("PinBlockLengthPosition", &iqAwS, &mqAwS, nil, ke, &eLjFJ)
+var sJHIp = s(&iJHIp, &mJHIp, nil, kT, &eJHIp)
+var sWAGe = f("MajorKeyDerivationMode", &iIaP2, &mIaP2, nil, ke, &eWAGe)
+var s70dE = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &e70dE)
+var sdeWD = f("PanSequenceNumber", &iw10t, nil, nil, ks, &edeWD)
+var sxt3e = f("SessionDerivationData", &iEqXD, nil, &t17, ks, &ext3e)
+var sRr4H = f("Mode", &i400Z, &m400Z, nil, ke, &eRr4H)
+var sCjKk = f("InitializationVector", &i6bdd, nil, &t17, ks, &eCjKk)
+var s400Z = s(&i400Z, &m400Z, nil, ke, &e400Z)
+var sFwpA = f("ECB", &pUnit, nil, nil, kT, &eFwpA)
+var sJBvI = f("CBC", &pUnit, nil, nil, kT, &eJBvI)
+var sIaP2 = s(&iIaP2, &mIaP2, nil, ke, &eIaP2)
+var sJon5 = f("EMV_OPTION_A", &pUnit, nil, nil, kT, &eJon5)
+var sKiSP = f("EMV_OPTION_B", &pUnit, nil, nil, kT, &eKiSP)
+var sd1sX = s(&id1sX, nil, &t18, ks, &ed1sX)
+var s6UDD = s(&i6UDD, &m6UDD, nil, kU, &e6UDD)
+var s8Q0p = f("Symmetric", &i9hw5, &m9hw5, nil, kT, &e8Q0p)
+var s1UW4 = f("Asymmetric", &iOTQU, &mOTQU, nil, kT, &e1UW4)
+var sPZy8 = f("Dukpt", &iuVRD, &muVRD, nil, kT, &ePZy8)
+var sT4bh = f("Emv", &iJHIp, &mJHIp, nil, kT, &eT4bh)
+var sarUL = s(&iarUL, &marUL, nil, ke, &earUL)
+var sAJlP = f("ECB", &pUnit, nil, nil, kT, &eAJlP)
+var swZMo = f("CBC", &pUnit, nil, nil, kT, &ewZMo)
+var sWtUE = f("CFB", &pUnit, nil, nil, kT, &eWtUE)
+var sEp4F = f("CFB1", &pUnit, nil, nil, kT, &eEp4F)
+var sU2HG = f("CFB8", &pUnit, nil, nil, kT, &eU2HG)
+var sbzdR = f("CFB64", &pUnit, nil, nil, kT, &ebzdR)
+var sMZtx = f("CFB128", &pUnit, nil, nil, kT, &eMZtx)
+var snKxn = f("OFB", &pUnit, nil, nil, kT, &enKxn)
+var sxfwZ = s(&ixfwZ, nil, &t18, ks, &exfwZ)
+var sQASj = s(&iQASj, nil, nil, ks, &eQASj)
+var smJka = s(&imJka, nil, nil, ks, &emJka)
+var ssKy1 = s(&isKy1, nil, nil, ks, &esKy1)
+var sHZ5v = s(&iHZ5v, nil, nil, ks, &eHZ5v)
+var sPqwh = s(&iPqwh, nil, nil, ks, &ePqwh)
+var sKzd1 = s(&iKzd1, nil, nil, ks, &eKzd1)
+var sbshT = s(&ibshT, &mbshT, nil, kT, &ebshT)
+var sC8Tz = f("DecimalizationTable", &ipVQ2, nil, &t17, ks, &eC8Tz)
+var s2igB = f("PinValidationDataPadCharacter", &iHZ5v, nil, nil, ks, &e2igB)
+var sJFmT = f("PinValidationData", &iwktV, nil, &t17, ks, &eJFmT)
+var sgeP1 = s(&igeP1, &mgeP1, nil, kT, &egeP1)
+var sBKn0 = f("DecimalizationTable", &ipVQ2, nil, &t17, ks, &eBKn0)
+var sLehw = f("PinValidationDataPadCharacter", &iHZ5v, nil, nil, ks, &eLehw)
+var sYHya = f("PinValidationData", &iwktV, nil, &t17, ks, &eYHya)
+var sblW1 = f("PinOffset", &i1GFp, nil, &t17, ks, &eblW1)
+var sAYo1 = s(&iAYo1, &mAYo1, nil, kT, &eAYo1)
+var sUEIm = f("EncryptedPinBlock", &id1sX, nil, &t17, ks, &eUEIm)
+var sQ4qE = f("DecimalizationTable", &ipVQ2, nil, &t17, ks, &eQ4qE)
+var sdgYk = f("PinValidationDataPadCharacter", &iHZ5v, nil, nil, ks, &edgYk)
+var sM1DB = f("PinValidationData", &iwktV, nil, &t17, ks, &eM1DB)
+var shbY1 = s(&ihbY1, &mhbY1, nil, kT, &ehbY1)
+var sGUXr = f("DecimalizationTable", &ipVQ2, nil, &t17, ks, &eGUXr)
+var sfu7l = f("PinValidationDataPadCharacter", &iHZ5v, nil, nil, ks, &efu7l)
+var sIv96 = f("PinValidationData", &iwktV, nil, &t17, ks, &eIv96)
+var s6hfA = f("PinOffset", &i1GFp, nil, &t17, ks, &e6hfA)
+var sbvE6 = s(&ibvE6, &mbvE6, nil, kT, &ebvE6)
+var sMul9 = f("DecimalizationTable", &ipVQ2, nil, &t17, ks, &eMul9)
+var s4M0a = f("PinValidationDataPadCharacter", &iHZ5v, nil, nil, ks, &e4M0a)
+var sFHOj = f("PinValidationData", &iwktV, nil, &t17, ks, &eFHOj)
+var sgAiU = s(&igAiU, &mgAiU, nil, kT, &egAiU)
+var srIEa = f("PrivateKeyIdentifier", &ix85s, nil, nil, ks, &erIEa)
+var si9j3 = f("CertificateAuthorityPublicKeyIdentifier", &ix85s, nil, nil, ks, &ei9j3)
+var sg4wL = f("PublicKeyCertificate", &iEWyk, nil, nil, ks, &eg4wL)
+var shnaw = f("DeriveKeyAlgorithm", &iMdwD, &mMdwD, nil, ke, &ehnaw)
+var sLob0 = f("KeyDerivationFunction", &iuEqy, &muEqy, nil, ke, &eLob0)
+var sXRdk = f("KeyDerivationHashAlgorithm", &i336Y, &m336Y, nil, ke, &eXRdk)
+var shoGr = f("DerivationData", &iI3bA, &mI3bA, nil, kU, &ehoGr)
+var s1UEM = f("WrappedKeyBlock", &i60gB, nil, &t17, ks, &e1UEM)
+var s2RHo = s(&i2RHo, &m2RHo, nil, kU, &e2RHo)
+var sTWbb = f("DiffieHellmanTr31KeyBlock", &igAiU, &mgAiU, nil, kT, &eTWbb)
+var s6bdd = s(&i6bdd, nil, &t18, ks, &e6bdd)
+var sYY6H = s(&iYY6H, nil, nil, ki, &eYY6H)
+var smJ3H = s(&imJ3H, nil, nil, ki, &emJ3H)
+var sme9y = s(&ime9y, nil, nil, ki, &eme9y)
+var swzpJ = s(&iwzpJ, nil, nil, ki, &ewzpJ)
+var sw1MU = s(&iw1MU, &mw1MU, &t19, kT, &ew1MU)
+var svx6u = f("Message", &pString, nil, nil, ks, &evx6u)
+var s5WeT = s(&i5WeT, &m5WeT, nil, kT, &e5WeT)
+var syaRC = f("DeriveKeyAlgorithm", &iMdwD, &mMdwD, nil, ke, &eyaRC)
+var ss5h5 = f("RandomKeyMaxLength", &it8Bn, &mt8Bn, nil, ke, &es5h5)
+var s1Ehx = s(&i1Ehx, &m1Ehx, nil, kT, &e1Ehx)
+var slVP2 = f("RandomKeySend", &ibsND, nil, &t17, ks, &elVP2)
+var s1Lvp = s(&i1Lvp, nil, nil, ks, &e1Lvp)
+var sx85s = s(&ix85s, nil, nil, ks, &ex85s)
+var s2TG2 = s(&i2TG2, nil, nil, ks, &e2TG2)
+var sCMEb = s(&iCMEb, nil, nil, ks, &eCMEb)
+var suEqy = s(&iuEqy, &muEqy, nil, ke, &euEqy)
+var sJ3GO = f("NIST_SP800", &pUnit, nil, nil, kT, &eJ3GO)
+var scs3u = f("ANSI_X963", &pUnit, nil, nil, kT, &ecs3u)
+var s336Y = s(&i336Y, &m336Y, nil, ke, &e336Y)
+var s8eQR = f("SHA_256", &pUnit, nil, nil, kT, &e8eQR)
+var sOjwH = f("SHA_384", &pUnit, nil, nil, kT, &eOjwH)
+var syR1h = f("SHA_512", &pUnit, nil, nil, kT, &eyR1h)
+var sX9fo = s(&iX9fo, nil, &t18, ks, &eX9fo)
+var sUr8T = s(&iUr8T, &mUr8T, nil, ke, &eUr8T)
+var sKcfL = f("ISO9797_ALGORITHM1", &pUnit, nil, nil, kT, &eKcfL)
+var sSftP = f("ISO9797_ALGORITHM3", &pUnit, nil, nil, kT, &eSftP)
+var sMTan = f("CMAC", &pUnit, nil, nil, kT, &eMTan)
+var sbVut = f("HMAC", &pUnit, nil, nil, kT, &ebVut)
+var smxFa = f("HMAC_SHA224", &pUnit, nil, nil, kT, &emxFa)
+var sZ7TY = f("HMAC_SHA256", &pUnit, nil, nil, kT, &eZ7TY)
+var sVTOJ = f("HMAC_SHA384", &pUnit, nil, nil, kT, &eVTOJ)
+var s5SU1 = f("HMAC_SHA512", &pUnit, nil, nil, kT, &e5SU1)
+var svn1Y = f("AS2805_4_1", &pUnit, nil, nil, kT, &evn1Y)
+var sAZdr = s(&iAZdr, &mAZdr, nil, kT, &eAZdr)
+var sq4w4 = f("KeySerialNumber", &iQASj, nil, nil, ks, &eq4w4)
+var sHHVs = f("DukptKeyVariant", &iYwb8, &mYwb8, nil, ke, &eHHVs)
+var sqFLm = f("DukptDerivationType", &iW9G4, &mW9G4, nil, ke, &eqFLm)
+var s0SHM = s(&i0SHM, &m0SHM, nil, kT, &e0SHM)
+var saSM0 = f("MajorKeyDerivationMode", &iqZvp, &mqZvp, nil, ke, &eaSM0)
+var sHA9g = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &eHA9g)
+var sgaEj = f("PanSequenceNumber", &iw10t, nil, nil, ks, &egaEj)
+var sfaIB = f("SessionKeyDerivationMode", &ivBnL, &mvBnL, nil, ke, &efaIB)
+var sKntE = f("SessionKeyDerivationValue", &if38K, &mf38K, nil, kU, &eKntE)
+var sqvWt = s(&iqvWt, &mqvWt, nil, kU, &eqvWt)
+var sPIJE = f("Algorithm", &iUr8T, &mUr8T, nil, ke, &ePIJE)
+var s0N6g = f("EmvMac", &i0SHM, &m0SHM, nil, kT, &e0N6g)
+var snmyJ = f("DukptIso9797Algorithm1", &iAZdr, &mAZdr, nil, kT, &enmyJ)
+var sLXVc = f("DukptIso9797Algorithm3", &iAZdr, &mAZdr, nil, kT, &eLXVc)
+var sleKM = f("DukptCmac", &iAZdr, &mAZdr, nil, kT, &eleKM)
+var saptV = s(&iaptV, nil, &t18, ks, &eaptV)
+var sIXDI = s(&iIXDI, nil, &t18, ks, &eIXDI)
+var sqZvp = s(&iqZvp, &mqZvp, nil, ke, &eqZvp)
+var sgG7V = f("EMV_OPTION_A", &pUnit, nil, nil, kT, &egG7V)
+var s2ChO = f("EMV_OPTION_B", &pUnit, nil, nil, kT, &e2ChO)
+var sEJ5I = s(&iEJ5I, &mEJ5I, nil, kT, &eEJ5I)
+var sulvW = f("MajorKeyDerivationMode", &iqZvp, &mqZvp, nil, ke, &eulvW)
+var sZg3Z = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &eZg3Z)
+var sVvC1 = f("PanSequenceNumber", &iw10t, nil, nil, ks, &eVvC1)
+var sxCEp = f("ApplicationCryptogram", &ils4E, nil, &t17, ks, &exCEp)
+var sEDME = s(&iEDME, nil, &t18, ks, &eEDME)
+var sw10t = s(&iw10t, nil, nil, ks, &ew10t)
+var sduw8 = s(&iduw8, &mduw8, nil, kU, &eduw8)
+var sEWH7 = f("Tr31KeyBlock", &iKnfw, &mKnfw, nil, kT, &eEWH7)
+var sKnfw = s(&iKnfw, &mKnfw, nil, kT, &eKnfw)
+var sr0mG = f("WrappingKeyIdentifier", &ix85s, nil, nil, ks, &er0mG)
+var sUuVk = s(&iUuVk, &mUuVk, nil, ke, &eUuVk)
+var slqsL = f("PKCS1", &pUnit, nil, nil, kT, &elqsL)
+var s32m1 = f("OAEP_SHA1", &pUnit, nil, nil, kT, &e32m1)
+var sQbQs = f("OAEP_SHA256", &pUnit, nil, nil, kT, &eQbQs)
+var s7Ki5 = f("OAEP_SHA512", &pUnit, nil, nil, kT, &e7Ki5)
+var scBZB = s(&icBZB, &mcBZB, nil, ke, &ecBZB)
+var sKLop = f("ISO_FORMAT_0", &pUnit, nil, nil, kT, &eKLop)
+var sB3Np = f("ISO_FORMAT_1", &pUnit, nil, nil, kT, &eB3Np)
+var sRpWm = f("ISO_FORMAT_3", &pUnit, nil, nil, kT, &eRpWm)
+var sBZqB = s(&iBZqB, &mBZqB, nil, ke, &eBZqB)
+var sT5Bi = f("ISO_FORMAT_0", &pUnit, nil, nil, kT, &eT5Bi)
+var sKOCk = f("ISO_FORMAT_1", &pUnit, nil, nil, kT, &eKOCk)
+var saL25 = f("ISO_FORMAT_3", &pUnit, nil, nil, kT, &eaL25)
+var sMGXa = f("ISO_FORMAT_4", &pUnit, nil, nil, kT, &eMGXa)
+var sxxNc = s(&ixxNc, nil, &t18, ks, &exxNc)
+var sqAwS = s(&iqAwS, &mqAwS, nil, ke, &eqAwS)
+var spvBo = f("NONE", &pUnit, nil, nil, kT, &epvBo)
+var svxib = f("FRONT_OF_PIN_BLOCK", &pUnit, nil, nil, kT, &evxib)
+var sbQh9 = s(&ibQh9, &mbQh9, nil, ke, &ebQh9)
+var sNL3X = f("NO_PADDING", &pUnit, nil, nil, kT, &eNL3X)
+var sG93S = f("ISO_IEC_7816_4", &pUnit, nil, nil, kT, &eG93S)
+var sqD0F = s(&iqD0F, nil, &t18, ks, &eqD0F)
+var sC3Oe = s(&iC3Oe, &mC3Oe, nil, kU, &eC3Oe)
+var sMe77 = f("PinOffset", &i1GFp, nil, &t17, ks, &eMe77)
+var sTKvT = f("VerificationValue", &iB3kw, nil, &t17, ks, &eTKvT)
+var sDGDi = s(&iDGDi, &mDGDi, nil, kU, &eDGDi)
+var s4N7P = f("VisaPin", &i30nd, &m30nd, nil, kT, &e4N7P)
+var soDqx = f("VisaPinVerificationValue", &iylOG, &mylOG, nil, kT, &eoDqx)
+var s9qf7 = f("Ibm3624PinOffset", &iAYo1, &mAYo1, nil, kT, &e9qf7)
+var sUpJh = f("Ibm3624NaturalPin", &ibshT, &mbshT, nil, kT, &eUpJh)
+var sfSNQ = f("Ibm3624RandomPin", &ibvE6, &mbvE6, nil, kT, &efSNQ)
+var sasYo = f("Ibm3624PinFromOffset", &igeP1, &mgeP1, nil, kT, &easYo)
+var s1GFp = s(&i1GFp, nil, &t18, ks, &e1GFp)
+var swktV = s(&iwktV, nil, &t18, ks, &ewktV)
+var slL2K = s(&ilL2K, &mlL2K, nil, kU, &elL2K)
+var slvT9 = f("VisaPin", &i9HYQ, &m9HYQ, nil, kT, &elvT9)
+var sPKb8 = f("Ibm3624Pin", &ihbY1, &mhbY1, nil, kT, &ePKb8)
+var soJJW = s(&ioJJW, nil, &t18, ks, &eoJJW)
+var sqUm5 = s(&iqUm5, nil, &t18, ks, &eqUm5)
+var sIl9f = s(&iIl9f, nil, &t18, ks, &eIl9f)
+var sFXUl = s(&iFXUl, nil, &t18, ks, &eFXUl)
+var st8Bn = s(&it8Bn, &mt8Bn, nil, ke, &et8Bn)
+var swXe1 = f("BYTES_8", &pUnit, nil, nil, kT, &ewXe1)
+var sfnqE = f("BYTES_16", &pUnit, nil, nil, kT, &efnqE)
+var szrAt = f("BYTES_24", &pUnit, nil, nil, kT, &ezrAt)
+var sKLNS = s(&iKLNS, &mKLNS, nil, ke, &eKLNS)
+var sJwGV = f("VARIANT_MASK_82C0", &pUnit, nil, nil, kT, &eJwGV)
+var sYiIy = f("VARIANT_MASK_82", &pUnit, nil, nil, kT, &eYiIy)
+var sKnZF = s(&iKnZF, &mKnZF, nil, kU, &eKnZF)
+var sizr8 = f("Symmetric", &i9hw5, &m9hw5, nil, kT, &eizr8)
+var sG4uk = f("Asymmetric", &iOTQU, &mOTQU, nil, kT, &eG4uk)
+var sVfRi = f("Dukpt", &iuVRD, &muVRD, nil, kT, &eVfRi)
+var svunP = s(&ivunP, &mvunP, &t20, kT, &evunP)
+var sPVt0 = f("ResourceId", &pString, nil, nil, ks, &ePVt0)
+var sMJjt = s(&iMJjt, nil, &t18, ks, &eMJjt)
+var sEqXD = s(&iEqXD, nil, &t18, ks, &eEqXD)
+var s3maZ = s(&i3maZ, &m3maZ, nil, kT, &e3maZ)
+var s4yfv = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &e4yfv)
+var s7Xqt = f("PanSequenceNumber", &iw10t, nil, nil, ks, &e7Xqt)
+var s4Tqe = s(&i4Tqe, &m4Tqe, nil, kU, &e4Tqe)
+var s18YV = f("EmvCommon", &iG7pS, &mG7pS, nil, kT, &e18YV)
+var sOagH = f("Mastercard", &ioJwA, &moJwA, nil, kT, &eOagH)
+var sqgut = f("Emv2000", &irRKS, &mrRKS, nil, kT, &eqgut)
+var sJlfC = f("Amex", &i3maZ, &m3maZ, nil, kT, &eJlfC)
+var siHxe = f("Visa", &iGO7x, &mGO7x, nil, kT, &eiHxe)
+var s7qNi = f("UnionPay", &iGkY8, &mGkY8, nil, kT, &e7qNi)
+var svBnL = s(&ivBnL, &mvBnL, nil, ke, &evBnL)
+var s2Xac = f("EMV_COMMON_SESSION_KEY", &pUnit, nil, nil, kT, &e2Xac)
+var srZUT = f("EMV2000", &pUnit, nil, nil, kT, &erZUT)
+var sYgmi = f("AMEX", &pUnit, nil, nil, kT, &eYgmi)
+var sESnN = f("MASTERCARD_SESSION_KEY", &pUnit, nil, nil, kT, &eESnN)
+var sRY9t = f("VISA", &pUnit, nil, nil, kT, &eRY9t)
+var snq8z = f("UNION_PAY", &pUnit, nil, nil, kT, &enq8z)
+var sf38K = s(&if38K, &mf38K, nil, kU, &ef38K)
+var sWjmX = f("ApplicationCryptogram", &ils4E, nil, &t17, ks, &eWjmX)
+var sdoOU = f("ApplicationTransactionCounter", &iPqwh, nil, nil, ks, &edoOU)
+var srRKS = s(&irRKS, &mrRKS, nil, kT, &erRKS)
+var sd8dA = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &ed8dA)
+var sQgNK = f("PanSequenceNumber", &iw10t, nil, nil, ks, &eQgNK)
+var sWPlC = f("ApplicationTransactionCounter", &iPqwh, nil, nil, ks, &eWPlC)
+var sG7pS = s(&iG7pS, &mG7pS, nil, kT, &eG7pS)
+var s1Op8 = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &e1Op8)
+var si5HJ = f("PanSequenceNumber", &iw10t, nil, nil, ks, &ei5HJ)
+var sdUUn = f("ApplicationTransactionCounter", &iPqwh, nil, nil, ks, &edUUn)
+var soJwA = s(&ioJwA, &moJwA, nil, kT, &eoJwA)
+var sgmdc = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &egmdc)
+var sWDlw = f("PanSequenceNumber", &iw10t, nil, nil, ks, &eWDlw)
+var sYmg9 = f("ApplicationTransactionCounter", &iPqwh, nil, nil, ks, &eYmg9)
+var sgpVp = f("UnpredictableNumber", &iKzd1, nil, nil, ks, &egpVp)
+var sGkY8 = s(&iGkY8, &mGkY8, nil, kT, &eGkY8)
+var sJFRD = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &eJFRD)
+var sGyff = f("PanSequenceNumber", &iw10t, nil, nil, ks, &eGyff)
+var sEpf2 = f("ApplicationTransactionCounter", &iPqwh, nil, nil, ks, &eEpf2)
+var sGO7x = s(&iGO7x, &mGO7x, nil, kT, &eGO7x)
+var ssSPo = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &esSPo)
+var s79wd = f("PanSequenceNumber", &iw10t, nil, nil, ks, &e79wd)
+var sRANl = s(&iRANl, nil, nil, ks, &eRANl)
+var s9hw5 = s(&i9hw5, &m9hw5, nil, kT, &e9hw5)
+var s5PNK = f("Mode", &iarUL, &marUL, nil, ke, &e5PNK)
+var sBisa = f("InitializationVector", &i6bdd, nil, &t17, ks, &eBisa)
+var sT5mL = f("PaddingType", &iUuVk, &mUuVk, nil, ke, &eT5mL)
+var sMdwD = s(&iMdwD, &mMdwD, nil, ke, &eMdwD)
+var smAL1 = f("TDES_2KEY", &pUnit, nil, nil, kT, &emAL1)
+var s3CcV = f("TDES_3KEY", &pUnit, nil, nil, kT, &e3CcV)
+var sdRhz = f("AES_128", &pUnit, nil, nil, kT, &edRhz)
+var sc3aO = f("AES_192", &pUnit, nil, nil, kT, &ec3aO)
+var sykn2 = f("AES_256", &pUnit, nil, nil, kT, &eykn2)
+var swUMP = f("HMAC_SHA256", &pUnit, nil, nil, kT, &ewUMP)
+var snzKr = f("HMAC_SHA384", &pUnit, nil, nil, kT, &enzKr)
+var sjOoQ = f("HMAC_SHA512", &pUnit, nil, nil, kT, &ejOoQ)
+var s5n3S = f("HMAC_SHA224", &pUnit, nil, nil, kT, &e5n3S)
+var sFs7R = s(&iFs7R, nil, nil, ks, &eFs7R)
+var sOkKV = s(&iOkKV, &mOkKV, &t21, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var s60gB = s(&i60gB, nil, &t18, ks, &e60gB)
+var sB8Ai = s(&iB8Ai, nil, &t18, ks, &eB8Ai)
+var saIKE = s(&iaIKE, nil, nil, ks, &eaIKE)
+var sn1wB = s(&in1wB, nil, &t18, ks, &en1wB)
+var sW91t = s(&iW91t, &mW91t, nil, kU, &eW91t)
+var sl1OR = f("IsoFormat0", &i3VcZ, &m3VcZ, nil, kT, &el1OR)
+var sUbW1 = f("IsoFormat1", &ilMTB, nil, nil, kT, &eUbW1)
+var shV1Z = f("IsoFormat3", &i3VcZ, &m3VcZ, nil, kT, &ehV1Z)
+var sXpmL = f("IsoFormat4", &i3VcZ, &m3VcZ, nil, kT, &eXpmL)
+var s2EdU = f("As2805Format0", &i24LA, &m24LA, nil, kT, &e2EdU)
+var s24LA = s(&i24LA, &m24LA, nil, kT, &e24LA)
+var scGy2 = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &ecGy2)
+var s3VcZ = s(&i3VcZ, &m3VcZ, nil, kT, &e3VcZ)
+var sNmHG = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &eNmHG)
+var slMTB = s(&ilMTB, nil, nil, kT, &elMTB)
+var sXfjY = s(&iXfjY, nil, &t18, ks, &eXfjY)
+var sOfYK = s(&iOfYK, &mOfYK, &t22, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOi8Z = f("path", &pString, nil, nil, ks, &eOi8Z)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sdVVm = s(&idVVm, &mdVVm, &t23, kT, &edVVm)
+var s5hRK = f("Reason", &isa5S, nil, nil, ks, &e5hRK)
+var sm68z = f("Message", &pString, nil, nil, ks, &em68z)
+var ssa5S = s(&isa5S, nil, nil, ks, &esa5S)
+var sB3kw = s(&iB3kw, nil, &t18, ks, &eB3kw)
+var skDNw = s(&ikDNw, &mkDNw, nil, kT, &ekDNw)
+var sgVkz = f("AuthorizationRequestKeyArn", &i1Lvp, nil, nil, ks, &egVkz)
+var sdUkQ = f("AuthorizationRequestKeyCheckValue", &i2TG2, nil, nil, ks, &edUkQ)
+var sH8oE = f("CurrentPinPekArn", &i1Lvp, nil, nil, ks, &eH8oE)
+var sQrSZ = f("CurrentPinPekKeyCheckValue", &i2TG2, nil, nil, ks, &eQrSZ)
+var sEZlf = s(&iEZlf, &mEZlf, nil, kT, &eEZlf)
+var sclPe = f("MajorKeyDerivationMode", &iqZvp, &mqZvp, nil, ke, &eclPe)
+var sHUCB = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &eHUCB)
+var sSB8I = f("PanSequenceNumber", &iw10t, nil, nil, ks, &eSB8I)
+var syvR7 = f("ApplicationTransactionCounter", &iPqwh, nil, nil, ks, &eyvR7)
+var sJVYe = f("AuthorizationRequestKeyIdentifier", &ix85s, nil, nil, ks, &eJVYe)
+var sBHac = f("CurrentPinAttributes", &ifIdO, &mfIdO, nil, kT, &eBHac)
+var s30nd = s(&i30nd, &m30nd, nil, kT, &e30nd)
+var sr5K2 = f("PinVerificationKeyIndex", &iYY6H, nil, nil, ki, &er5K2)
+var s9HYQ = s(&i9HYQ, &m9HYQ, nil, kT, &e9HYQ)
+var supv5 = f("PinVerificationKeyIndex", &iYY6H, nil, nil, ki, &eupv5)
+var sWxIY = f("VerificationValue", &iB3kw, nil, &t17, ks, &eWxIY)
+var sylOG = s(&iylOG, &mylOG, nil, kT, &eylOG)
+var srfx5 = f("EncryptedPinBlock", &id1sX, nil, &t17, ks, &erfx5)
+var syCAI = f("PinVerificationKeyIndex", &iYY6H, nil, nil, ki, &eyCAI)
+var sva2k = s(&iva2k, &mva2k, nil, kT, &eva2k)
+var sHLZg = f("WrappedKeyMaterial", &iQI9W, &mQI9W, nil, kU, &eHLZg)
+var sS2o9 = f("KeyCheckValueAlgorithm", &iCMEb, nil, nil, ks, &eS2o9)
+var sQI9W = s(&iQI9W, &mQI9W, nil, kU, &eQI9W)
+var shast = f("Tr31KeyBlock", &i60gB, nil, &t17, ks, &ehast)
+var shKt3 = f("DiffieHellmanSymmetricKey", &imbFQ, &mmbFQ, nil, kT, &ehKt3)
+var sKvZp = s(&iKvZp, nil, nil, ks, &eKvZp)
+var sYimQ = s(&iYimQ, &mYimQ, nil, kT, &eYimQ)
+var s3z77 = f("WrappedKeyMaterial", &iX9fo, nil, &t17, ks, &e3z77)
+var svkcv = f("KeyCheckValue", &i2TG2, nil, nil, ks, &evkcv)
+var sIOaF = f("WrappedKeyMaterialFormat", &iKvZp, nil, nil, ks, &eIOaF)
+var sLczC = s(&iLczC, &mLczC, nil, kT, &eLczC)
+var st2IA = f("KeyIdentifier", &ix85s, nil, &t24, ks, &et2IA)
+var sPi89 = f("CipherText", &iJNuy, nil, &t17, ks, &ePi89)
+var s0OLX = f("DecryptionAttributes", &i6UDD, &m6UDD, nil, kU, &e0OLX)
+var s1Cdb = f("WrappedKey", &iva2k, &mva2k, nil, kT, &e1Cdb)
+var sLIcE = s(&iLIcE, &mLIcE, nil, kT, &eLIcE)
+var sPxrS = f("KeyArn", &i1Lvp, nil, nil, ks, &ePxrS)
+var sYdER = f("KeyCheckValue", &i2TG2, nil, nil, ks, &eYdER)
+var sglb9 = f("PlainText", &ioJJW, nil, &t17, ks, &eglb9)
+var sbw48 = s(&ibw48, &mbw48, nil, kT, &ebw48)
+var s4OQU = f("KeyIdentifier", &ix85s, nil, &t24, ks, &e4OQU)
+var sGX1H = f("PlainText", &iqUm5, nil, &t17, ks, &eGX1H)
+var sDWuy = f("EncryptionAttributes", &i6UDD, &m6UDD, nil, kU, &eDWuy)
+var scoTm = f("WrappedKey", &iva2k, &mva2k, nil, kT, &ecoTm)
+var sXWgY = s(&iXWgY, &mXWgY, nil, kT, &eXWgY)
+var sBzI7 = f("KeyArn", &i1Lvp, nil, nil, ks, &eBzI7)
+var sXdy0 = f("KeyCheckValue", &i2TG2, nil, nil, ks, &eXdy0)
+var sfKyS = f("CipherText", &iJNuy, nil, &t17, ks, &efKyS)
+var sIPEI = s(&iIPEI, &mIPEI, nil, kT, &eIPEI)
+var sa5RB = f("KeyIdentifier", &ix85s, nil, nil, ks, &ea5RB)
+var sDwqB = f("KekValidationType", &ilwp4, &mlwp4, nil, kU, &eDwqB)
+var sTsuh = f("RandomKeySendVariantMask", &iKLNS, &mKLNS, nil, ke, &eTsuh)
+var sQDOW = s(&iQDOW, &mQDOW, nil, kT, &eQDOW)
+var sBF7z = f("KeyArn", &i1Lvp, nil, nil, ks, &eBF7z)
+var shOlA = f("KeyCheckValue", &i2TG2, nil, nil, ks, &ehOlA)
+var sWczL = f("RandomKeySend", &ibsND, nil, &t17, ks, &eWczL)
+var s23Dq = f("RandomKeyReceive", &ibsND, nil, &t17, ks, &e23Dq)
+var sjRqJ = s(&ijRqJ, &mjRqJ, nil, kT, &ejRqJ)
+var sN1Qv = f("KeyIdentifier", &ix85s, nil, nil, ks, &eN1Qv)
+var sBcpq = f("TransactionData", &in1wB, nil, &t17, ks, &eBcpq)
+var sMqwU = f("MajorKeyDerivationMode", &iqZvp, &mqZvp, nil, ke, &eMqwU)
+var sPVbG = f("SessionKeyDerivationAttributes", &i4Tqe, &m4Tqe, nil, kU, &ePVbG)
+var shurR = s(&ihurR, &mhurR, nil, kT, &ehurR)
+var sLlhQ = f("KeyArn", &i1Lvp, nil, nil, ks, &eLlhQ)
+var seA3e = f("KeyCheckValue", &i2TG2, nil, nil, ks, &eeA3e)
+var sZtrs = f("AuthRequestCryptogram", &i3GK3, nil, &t17, ks, &eZtrs)
+var sg7dx = s(&ig7dx, &mg7dx, nil, kT, &eg7dx)
+var stSJl = f("KeyIdentifier", &ix85s, nil, nil, ks, &etSJl)
+var s0L7s = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &e0L7s)
+var s2DZt = f("GenerationAttributes", &iXLSz, &mXLSz, nil, kU, &e2DZt)
+var sbQ4N = f("ValidationDataLength", &imJ3H, nil, nil, ki, &ebQ4N)
+var sXwfd = s(&iXwfd, &mXwfd, nil, kT, &eXwfd)
+var sTQU9 = f("KeyArn", &i1Lvp, nil, nil, ks, &eTQU9)
+var sVCTm = f("KeyCheckValue", &i2TG2, nil, nil, ks, &eVCTm)
+var s8ppf = f("ValidationData", &iXfjY, nil, &t17, ks, &e8ppf)
+var sKmTM = s(&iKmTM, &mKmTM, nil, kT, &eKmTM)
+var spGi9 = f("NewPinPekIdentifier", &ix85s, nil, nil, ks, &epGi9)
+var sSNDz = f("NewEncryptedPinBlock", &ixxNc, nil, &t17, ks, &eSNDz)
+var si9lH = f("PinBlockFormat", &icBZB, &mcBZB, nil, ke, &ei9lH)
+var su6q1 = f("SecureMessagingIntegrityKeyIdentifier", &ix85s, nil, nil, ks, &eu6q1)
+var s7tda = f("SecureMessagingConfidentialityKeyIdentifier", &ix85s, nil, nil, ks, &e7tda)
+var s4RHe = f("MessageData", &iKHWx, nil, &t17, ks, &e4RHe)
+var sCNpa = f("DerivationMethodAttributes", &iIDBj, &mIDBj, nil, kU, &eCNpa)
+var s4BXM = s(&i4BXM, &m4BXM, nil, kT, &e4BXM)
+var sM8IO = f("NewPinPekArn", &i1Lvp, nil, nil, ks, &eM8IO)
+var seunH = f("SecureMessagingIntegrityKeyArn", &i1Lvp, nil, nil, ks, &eeunH)
+var saFF1 = f("SecureMessagingConfidentialityKeyArn", &i1Lvp, nil, nil, ks, &eaFF1)
+var syKUE = f("Mac", &iqD0F, nil, &t17, ks, &eyKUE)
+var sYZ6r = f("EncryptedPinBlock", &id1sX, nil, &t17, ks, &eYZ6r)
+var sx40X = f("NewPinPekKeyCheckValue", &i2TG2, nil, nil, ks, &ex40X)
+var sHa0V = f("SecureMessagingIntegrityKeyCheckValue", &i2TG2, nil, nil, ks, &eHa0V)
+var sRnpp = f("SecureMessagingConfidentialityKeyCheckValue", &i2TG2, nil, nil, ks, &eRnpp)
+var sEK2L = f("VisaAmexDerivationOutputs", &ikDNw, &mkDNw, nil, kT, &eEK2L)
+var susjl = s(&iusjl, &musjl, nil, kT, &eusjl)
+var sNBXD = f("KeyIdentifier", &ix85s, nil, nil, ks, &eNBXD)
+var sG7QJ = f("MessageData", &iEDME, nil, &t17, ks, &eG7QJ)
+var sjaZ0 = f("GenerationAttributes", &iqvWt, &mqvWt, nil, kU, &ejaZ0)
+var sASuc = f("MacLength", &iwzpJ, nil, nil, ki, &eASuc)
+var sXmFH = s(&iXmFH, &mXmFH, nil, kT, &eXmFH)
+var sH3Lp = f("KeyArn", &i1Lvp, nil, nil, ks, &eH3Lp)
+var s1IxQ = f("KeyCheckValue", &i2TG2, nil, nil, ks, &e1IxQ)
+var sGoF1 = f("Mac", &iaptV, nil, &t17, ks, &eGoF1)
+var sOwCE = s(&iOwCE, &mOwCE, nil, kT, &eOwCE)
+var sza42 = f("GenerationKeyIdentifier", &ix85s, nil, nil, ks, &eza42)
+var siZ7v = f("EncryptionKeyIdentifier", &ix85s, nil, nil, ks, &eiZ7v)
+var sDfS8 = f("GenerationAttributes", &iDGDi, &mDGDi, nil, kU, &eDfS8)
+var sAJNk = f("PinDataLength", &ime9y, nil, nil, ki, &eAJNk)
+var sp3jw = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &ep3jw)
+var si7TJ = f("PinBlockFormat", &iBZqB, &mBZqB, nil, ke, &ei7TJ)
+var s2Zik = f("EncryptionWrappedKey", &iva2k, &mva2k, nil, kT, &e2Zik)
+var soxa5 = s(&ioxa5, &moxa5, nil, kT, &eoxa5)
+var sDsSp = f("GenerationKeyArn", &i1Lvp, nil, nil, ks, &eDsSp)
+var sHe2g = f("GenerationKeyCheckValue", &i2TG2, nil, nil, ks, &eHe2g)
+var sj7BI = f("EncryptionKeyArn", &i1Lvp, nil, nil, ks, &ej7BI)
+var s5ver = f("EncryptionKeyCheckValue", &i2TG2, nil, nil, ks, &e5ver)
+var se86C = f("EncryptedPinBlock", &id1sX, nil, &t17, ks, &ee86C)
+var sBbOy = f("PinData", &iC3Oe, &mC3Oe, nil, kU, &eBbOy)
+var sa4Qz = s(&ia4Qz, &ma4Qz, nil, kT, &ea4Qz)
+var sMMpe = f("IncomingKeyIdentifier", &ix85s, nil, &t24, ks, &eMMpe)
+var stKqX = f("OutgoingKeyIdentifier", &ix85s, nil, nil, ks, &etKqX)
+var smMAL = f("CipherText", &iJNuy, nil, &t17, ks, &emMAL)
+var srmqk = f("IncomingEncryptionAttributes", &iKnZF, &mKnZF, nil, kU, &ermqk)
+var ssg3r = f("OutgoingEncryptionAttributes", &iKnZF, &mKnZF, nil, kU, &esg3r)
+var sED4F = f("IncomingWrappedKey", &iva2k, &mva2k, nil, kT, &eED4F)
+var sSdQn = f("OutgoingWrappedKey", &iva2k, &mva2k, nil, kT, &eSdQn)
+var sCB6L = s(&iCB6L, &mCB6L, nil, kT, &eCB6L)
+var sz4pJ = f("KeyArn", &i1Lvp, nil, nil, ks, &ez4pJ)
+var sUhRM = f("KeyCheckValue", &i2TG2, nil, nil, ks, &eUhRM)
+var szBcg = f("CipherText", &iJNuy, nil, &t17, ks, &ezBcg)
+var sISvm = s(&iISvm, &mISvm, nil, kT, &eISvm)
+var sLGYZ = f("IncomingKeyMaterial", &i2RHo, &m2RHo, nil, kU, &eLGYZ)
+var sYcWM = f("OutgoingKeyMaterial", &iduw8, &mduw8, nil, kU, &eYcWM)
+var s0cWf = f("KeyCheckValueAlgorithm", &iCMEb, nil, nil, ks, &e0cWf)
+var sSKhq = s(&iSKhq, &mSKhq, nil, kT, &eSKhq)
+var syIfV = f("WrappedKey", &iYimQ, &mYimQ, nil, kT, &eyIfV)
+var sUeOB = s(&iUeOB, &mUeOB, nil, kT, &eUeOB)
+var s8VTj = f("IncomingKeyIdentifier", &ix85s, nil, nil, ks, &e8VTj)
+var sSU27 = f("OutgoingKeyIdentifier", &ix85s, nil, nil, ks, &eSU27)
+var sEITZ = f("IncomingTranslationAttributes", &iW91t, &mW91t, nil, kU, &eEITZ)
+var seCm2 = f("OutgoingTranslationAttributes", &iW91t, &mW91t, nil, kU, &eeCm2)
+var sSwG3 = f("EncryptedPinBlock", &ixfwZ, nil, &t17, ks, &eSwG3)
+var syjD0 = f("IncomingDukptAttributes", &iq03e, &mq03e, nil, kT, &eyjD0)
+var sRo2J = f("OutgoingDukptAttributes", &iq03e, &mq03e, nil, kT, &eRo2J)
+var sleoP = f("IncomingWrappedKey", &iva2k, &mva2k, nil, kT, &eleoP)
+var s57yW = f("OutgoingWrappedKey", &iva2k, &mva2k, nil, kT, &e57yW)
+var ssXbI = f("IncomingAs2805Attributes", &iOWVs, &mOWVs, nil, kT, &esXbI)
+var sTU1n = s(&iTU1n, &mTU1n, nil, kT, &eTU1n)
+var sskXJ = f("PinBlock", &id1sX, nil, &t17, ks, &eskXJ)
+var ssBAS = f("KeyArn", &i1Lvp, nil, nil, ks, &esBAS)
+var swyvA = f("KeyCheckValue", &i2TG2, nil, nil, ks, &ewyvA)
+var sYRIU = s(&iYRIU, &mYRIU, nil, kT, &eYRIU)
+var sGZ1n = f("KeyIdentifier", &ix85s, nil, nil, ks, &eGZ1n)
+var sRijz = f("TransactionData", &in1wB, nil, &t17, ks, &eRijz)
+var svRBW = f("AuthRequestCryptogram", &i3GK3, nil, &t17, ks, &evRBW)
+var sIr8y = f("MajorKeyDerivationMode", &iqZvp, &mqZvp, nil, ke, &eIr8y)
+var s6Aix = f("SessionKeyDerivationAttributes", &i4Tqe, &m4Tqe, nil, kU, &e6Aix)
+var swARv = f("AuthResponseAttributes", &iWBv5, &mWBv5, nil, kU, &ewARv)
+var sESDO = s(&iESDO, &mESDO, nil, kT, &eESDO)
+var sBBtT = f("KeyArn", &i1Lvp, nil, nil, ks, &eBBtT)
+var sbatj = f("KeyCheckValue", &i2TG2, nil, nil, ks, &ebatj)
+var sgnUc = f("AuthResponseValue", &ipYBV, nil, &t17, ks, &egnUc)
+var shxGi = s(&ihxGi, &mhxGi, nil, kT, &ehxGi)
+var sqt3n = f("KeyIdentifier", &ix85s, nil, nil, ks, &eqt3n)
+var sYjtF = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &eYjtF)
+var sBMrt = f("VerificationAttributes", &i74Ug, &m74Ug, nil, kU, &eBMrt)
+var s3Vyy = f("ValidationData", &iXfjY, nil, &t17, ks, &e3Vyy)
+var sBmKX = s(&iBmKX, &mBmKX, nil, kT, &eBmKX)
+var sCepn = f("KeyArn", &i1Lvp, nil, nil, ks, &eCepn)
+var s5UXV = f("KeyCheckValue", &i2TG2, nil, nil, ks, &e5UXV)
+var s9jqV = s(&i9jqV, &m9jqV, nil, kT, &e9jqV)
+var sMyfr = f("KeyIdentifier", &ix85s, nil, nil, ks, &eMyfr)
+var s95kR = f("MessageData", &iEDME, nil, &t17, ks, &e95kR)
+var sv1kY = f("Mac", &iIXDI, nil, &t17, ks, &ev1kY)
+var suyEJ = f("VerificationAttributes", &iqvWt, &mqvWt, nil, kU, &euyEJ)
+var sxS4L = f("MacLength", &iwzpJ, nil, nil, ki, &exS4L)
+var sscJa = s(&iscJa, &mscJa, nil, kT, &escJa)
+var sSUya = f("KeyArn", &i1Lvp, nil, nil, ks, &eSUya)
+var sjK7x = f("KeyCheckValue", &i2TG2, nil, nil, ks, &ejK7x)
+var sK7cM = s(&iK7cM, &mK7cM, nil, kT, &eK7cM)
+var sL9q6 = f("VerificationKeyIdentifier", &ix85s, nil, nil, ks, &eL9q6)
+var sgGyq = f("EncryptionKeyIdentifier", &ix85s, nil, nil, ks, &egGyq)
+var sjQSK = f("VerificationAttributes", &ilL2K, &mlL2K, nil, kU, &ejQSK)
+var sjKWp = f("EncryptedPinBlock", &id1sX, nil, &t17, ks, &ejKWp)
+var slJBf = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &elJBf)
+var s9kHJ = f("PinBlockFormat", &iBZqB, &mBZqB, nil, ke, &e9kHJ)
+var sttC9 = f("PinDataLength", &ime9y, nil, nil, ki, &ettC9)
+var sb8be = f("DukptAttributes", &inJqM, &mnJqM, nil, kT, &eb8be)
+var sJQh3 = f("EncryptionWrappedKey", &iva2k, &mva2k, nil, kT, &eJQh3)
+var s1jo5 = s(&i1jo5, &m1jo5, nil, kT, &e1jo5)
+var szS8g = f("VerificationKeyArn", &i1Lvp, nil, nil, ks, &ezS8g)
+var sKkJr = f("VerificationKeyCheckValue", &i2TG2, nil, nil, ks, &eKkJr)
+var so47p = f("EncryptionKeyArn", &i1Lvp, nil, nil, ks, &eo47p)
+var s7Iub = f("EncryptionKeyCheckValue", &i2TG2, nil, nil, ks, &e7Iub)
+
+var DecryptData = &sdXRj
+
+var EncryptData = &sT9JS
+
+var GenerateAs2805KekValidation = &sl8A0
+
+var GenerateAuthRequestCryptogram = &seQy8
+
+var GenerateCardValidationData = &s0IGp
+
+var GenerateMac = &s58sK
+
+var GenerateMacEmvPinChange = &syMjO
+
+var GeneratePinData = &srTK4
+
+var ReEncryptData = &sNBg0
+
+var TranslateKeyMaterial = &skgzw
+
+var TranslatePinData = &sIRzi
+
+var VerifyAuthRequestCryptogram = &sOgve
+
+var VerifyCardValidationData = &sHXhR
+
+var VerifyMac = &sYo4E
+
+var VerifyPinData = &sVyky
+
+var _PaymentCryptographyDataPlane = &snXQv
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AmexAttributes = &suUU3
+var AmexAttributes_MajorKeyDerivationMode = &sVSNP
+var AmexAttributes_PrimaryAccountNumber = &sQU4T
+var AmexAttributes_PanSequenceNumber = &sTuqQ
+var AmexAttributes_ApplicationTransactionCounter = &sowL2
+var AmexAttributes_AuthorizationRequestKeyIdentifier = &sSxBX
+var AmexAttributes_CurrentPinAttributes = &sVhjl
+
+var AmexCardSecurityCodeVersion1 = &sZK3C
+var AmexCardSecurityCodeVersion1_CardExpiryDate = &sreBY
+
+var AmexCardSecurityCodeVersion2 = &se27G
+var AmexCardSecurityCodeVersion2_CardExpiryDate = &s9oHw
+var AmexCardSecurityCodeVersion2_ServiceCode = &sb493
+
+var _ApplicationCryptogramType = &sls4E
+
+var As2805KekValidationType = &slwp4
+var As2805KekValidationType_KekValidationRequest = &s7QzG
+var As2805KekValidationType_KekValidationResponse = &sBjyU
+
+var As2805PekDerivationAttributes = &sOWVs
+var As2805PekDerivationAttributes_SystemTraceAuditNumber = &sctae
+var As2805PekDerivationAttributes_TransactionAmount = &syxqc
+
+var _As2805RandomKeyMaterial = &sbsND
+
+var AsymmetricEncryptionAttributes = &sOTQU
+var AsymmetricEncryptionAttributes_PaddingType = &sOJvb
+
+var _AuthRequestCryptogramType = &s3GK3
+
+var _AuthResponseValueType = &spYBV
+
+var _CardExpiryDateType = &sKavl
+
+var CardGenerationAttributes = &sXLSz
+var CardGenerationAttributes_AmexCardSecurityCodeVersion1 = &sxmzI
+var CardGenerationAttributes_AmexCardSecurityCodeVersion2 = &sROS5
+var CardGenerationAttributes_CardVerificationValue1 = &sjbUC
+var CardGenerationAttributes_CardVerificationValue2 = &s2pO8
+var CardGenerationAttributes_CardHolderVerificationValue = &sQX7L
+var CardGenerationAttributes_DynamicCardVerificationCode = &shmIo
+var CardGenerationAttributes_DynamicCardVerificationValue = &sfkRV
+
+var CardHolderVerificationValue = &sUB4e
+var CardHolderVerificationValue_UnpredictableNumber = &s6Odn
+var CardHolderVerificationValue_PanSequenceNumber = &sXqy9
+var CardHolderVerificationValue_ApplicationTransactionCounter = &sdq0A
+
+var CardVerificationAttributes = &s74Ug
+var CardVerificationAttributes_AmexCardSecurityCodeVersion1 = &sQqMk
+var CardVerificationAttributes_AmexCardSecurityCodeVersion2 = &sKVaq
+var CardVerificationAttributes_CardVerificationValue1 = &sfgLi
+var CardVerificationAttributes_CardVerificationValue2 = &sF6ab
+var CardVerificationAttributes_CardHolderVerificationValue = &sT3WJ
+var CardVerificationAttributes_DynamicCardVerificationCode = &sJji0
+var CardVerificationAttributes_DynamicCardVerificationValue = &s6zV7
+var CardVerificationAttributes_DiscoverDynamicCardVerificationCode = &st86N
+
+var CardVerificationValue1 = &sD71c
+var CardVerificationValue1_CardExpiryDate = &sufi1
+var CardVerificationValue1_ServiceCode = &sz1bZ
+
+var CardVerificationValue2 = &sFVd5
+var CardVerificationValue2_CardExpiryDate = &sbM2C
+
+var _CertificateType = &sEWyk
+
+var _CipherTextType = &sJNuy
+
+var _CommandMessageDataType = &sKHWx
+
+var CryptogramAuthResponse = &sWBv5
+var CryptogramAuthResponse_ArpcMethod1 = &s5igH
+var CryptogramAuthResponse_ArpcMethod2 = &sA06f
+
+var CryptogramVerificationArpcMethod1 = &sJaEN
+var CryptogramVerificationArpcMethod1_AuthResponseCode = &sjezX
+
+var CryptogramVerificationArpcMethod2 = &sZRgO
+var CryptogramVerificationArpcMethod2_CardStatusUpdate = &spH32
+var CryptogramVerificationArpcMethod2_ProprietaryAuthenticationData = &sTBEe
+
+var CurrentPinAttributes = &sfIdO
+var CurrentPinAttributes_CurrentPinPekIdentifier = &seg0e
+var CurrentPinAttributes_CurrentEncryptedPinBlock = &sscao
+
+var _DecimalizationTableType = &spVQ2
+
+var DerivationMethodAttributes = &sIDBj
+var DerivationMethodAttributes_EmvCommon = &sQe0X
+var DerivationMethodAttributes_Amex = &sGd5p
+var DerivationMethodAttributes_Visa = &sEZw7
+var DerivationMethodAttributes_Emv2000 = &suu1E
+var DerivationMethodAttributes_Mastercard = &sGb4J
+
+var DiffieHellmanDerivationData = &sI3bA
+var DiffieHellmanDerivationData_SharedInformation = &s9ndD
+
+var DiscoverDynamicCardVerificationCode = &sXime
+var DiscoverDynamicCardVerificationCode_CardExpiryDate = &sw455
+var DiscoverDynamicCardVerificationCode_UnpredictableNumber = &sSOgy
+var DiscoverDynamicCardVerificationCode_ApplicationTransactionCounter = &sx4vr
+
+var DukptAttributes = &snJqM
+var DukptAttributes_KeySerialNumber = &su8Fq
+var DukptAttributes_DukptDerivationType = &sF08O
+
+var DukptDerivationAttributes = &sq03e
+var DukptDerivationAttributes_KeySerialNumber = &spnDZ
+var DukptDerivationAttributes_DukptKeyDerivationType = &sHi2O
+var DukptDerivationAttributes_DukptKeyVariant = &sTw3s
+
+var DukptDerivationType = &sW9G4
+var DukptDerivationType_TDES_2KEY = &sBbmD
+var DukptDerivationType_TDES_3KEY = &sUq2l
+var DukptDerivationType_AES_128 = &s2Gcd
+var DukptDerivationType_AES_192 = &sIYjf
+var DukptDerivationType_AES_256 = &snNMF
+
+var DukptEncryptionAttributes = &suVRD
+var DukptEncryptionAttributes_KeySerialNumber = &srEEb
+var DukptEncryptionAttributes_Mode = &sOVpw
+var DukptEncryptionAttributes_DukptKeyDerivationType = &sOmnD
+var DukptEncryptionAttributes_DukptKeyVariant = &sGiQ9
+var DukptEncryptionAttributes_InitializationVector = &spp5J
+
+var DukptEncryptionMode = &sVpSr
+var DukptEncryptionMode_ECB = &sQMnc
+var DukptEncryptionMode_CBC = &shHmJ
+
+var DukptKeyVariant = &sYwb8
+var DukptKeyVariant_BIDIRECTIONAL = &shSOe
+var DukptKeyVariant_REQUEST = &siTkA
+var DukptKeyVariant_RESPONSE = &sWiGS
+
+var DynamicCardVerificationCode = &s8TZ1
+var DynamicCardVerificationCode_UnpredictableNumber = &s9OEC
+var DynamicCardVerificationCode_PanSequenceNumber = &sdOjw
+var DynamicCardVerificationCode_ApplicationTransactionCounter = &s9jqW
+var DynamicCardVerificationCode_TrackData = &sd7Rq
+
+var DynamicCardVerificationValue = &sBDVm
+var DynamicCardVerificationValue_PanSequenceNumber = &sFkqc
+var DynamicCardVerificationValue_CardExpiryDate = &su2Uf
+var DynamicCardVerificationValue_ServiceCode = &sUZE0
+var DynamicCardVerificationValue_ApplicationTransactionCounter = &syUep
+
+var EcdhDerivationAttributes = &smbFQ
+var EcdhDerivationAttributes_CertificateAuthorityPublicKeyIdentifier = &sFRMh
+var EcdhDerivationAttributes_PublicKeyCertificate = &seKhu
+var EcdhDerivationAttributes_KeyAlgorithm = &sFlll
+var EcdhDerivationAttributes_KeyDerivationFunction = &sGJIW
+var EcdhDerivationAttributes_KeyDerivationHashAlgorithm = &sXtmM
+var EcdhDerivationAttributes_SharedInformation = &sM0Rf
+
+var Emv2000Attributes = &sKrdB
+var Emv2000Attributes_MajorKeyDerivationMode = &sr0Ww
+var Emv2000Attributes_PrimaryAccountNumber = &sEJ7c
+var Emv2000Attributes_PanSequenceNumber = &s7KLf
+var Emv2000Attributes_ApplicationTransactionCounter = &sWrn9
+
+var EmvCommonAttributes = &s8NoS
+var EmvCommonAttributes_MajorKeyDerivationMode = &s863R
+var EmvCommonAttributes_PrimaryAccountNumber = &sUL3u
+var EmvCommonAttributes_PanSequenceNumber = &sr4R5
+var EmvCommonAttributes_ApplicationCryptogram = &sk5HV
+var EmvCommonAttributes_Mode = &sUZUA
+var EmvCommonAttributes_PinBlockPaddingType = &srWCz
+var EmvCommonAttributes_PinBlockLengthPosition = &sLjFJ
+
+var EmvEncryptionAttributes = &sJHIp
+var EmvEncryptionAttributes_MajorKeyDerivationMode = &sWAGe
+var EmvEncryptionAttributes_PrimaryAccountNumber = &s70dE
+var EmvEncryptionAttributes_PanSequenceNumber = &sdeWD
+var EmvEncryptionAttributes_SessionDerivationData = &sxt3e
+var EmvEncryptionAttributes_Mode = &sRr4H
+var EmvEncryptionAttributes_InitializationVector = &sCjKk
+
+var EmvEncryptionMode = &s400Z
+var EmvEncryptionMode_ECB = &sFwpA
+var EmvEncryptionMode_CBC = &sJBvI
+
+var EmvMajorKeyDerivationMode = &sIaP2
+var EmvMajorKeyDerivationMode_EMV_OPTION_A = &sJon5
+var EmvMajorKeyDerivationMode_EMV_OPTION_B = &sKiSP
+
+var _EncryptedPinBlockType = &sd1sX
+
+var EncryptionDecryptionAttributes = &s6UDD
+var EncryptionDecryptionAttributes_Symmetric = &s8Q0p
+var EncryptionDecryptionAttributes_Asymmetric = &s1UW4
+var EncryptionDecryptionAttributes_Dukpt = &sPZy8
+var EncryptionDecryptionAttributes_Emv = &sT4bh
+
+var EncryptionMode = &sarUL
+var EncryptionMode_ECB = &sAJlP
+var EncryptionMode_CBC = &swZMo
+var EncryptionMode_CFB = &sWtUE
+var EncryptionMode_CFB1 = &sEp4F
+var EncryptionMode_CFB8 = &sU2HG
+var EncryptionMode_CFB64 = &sbzdR
+var EncryptionMode_CFB128 = &sMZtx
+var EncryptionMode_OFB = &snKxn
+
+var _HexEvenLengthBetween16And32 = &sxfwZ
+
+var _HexLength16Or20Or24 = &sQASj
+
+var _HexLengthBetween2And4 = &smJka
+
+var _HexLengthBetween2And8 = &ssKy1
+
+var _HexLengthEquals1 = &sHZ5v
+
+var _HexLengthEquals4 = &sPqwh
+
+var _HexLengthEquals8 = &sKzd1
+
+var Ibm3624NaturalPin = &sbshT
+var Ibm3624NaturalPin_DecimalizationTable = &sC8Tz
+var Ibm3624NaturalPin_PinValidationDataPadCharacter = &s2igB
+var Ibm3624NaturalPin_PinValidationData = &sJFmT
+
+var Ibm3624PinFromOffset = &sgeP1
+var Ibm3624PinFromOffset_DecimalizationTable = &sBKn0
+var Ibm3624PinFromOffset_PinValidationDataPadCharacter = &sLehw
+var Ibm3624PinFromOffset_PinValidationData = &sYHya
+var Ibm3624PinFromOffset_PinOffset = &sblW1
+
+var Ibm3624PinOffset = &sAYo1
+var Ibm3624PinOffset_EncryptedPinBlock = &sUEIm
+var Ibm3624PinOffset_DecimalizationTable = &sQ4qE
+var Ibm3624PinOffset_PinValidationDataPadCharacter = &sdgYk
+var Ibm3624PinOffset_PinValidationData = &sM1DB
+
+var Ibm3624PinVerification = &shbY1
+var Ibm3624PinVerification_DecimalizationTable = &sGUXr
+var Ibm3624PinVerification_PinValidationDataPadCharacter = &sfu7l
+var Ibm3624PinVerification_PinValidationData = &sIv96
+var Ibm3624PinVerification_PinOffset = &s6hfA
+
+var Ibm3624RandomPin = &sbvE6
+var Ibm3624RandomPin_DecimalizationTable = &sMul9
+var Ibm3624RandomPin_PinValidationDataPadCharacter = &s4M0a
+var Ibm3624RandomPin_PinValidationData = &sFHOj
+
+var IncomingDiffieHellmanTr31KeyBlock = &sgAiU
+var IncomingDiffieHellmanTr31KeyBlock_PrivateKeyIdentifier = &srIEa
+var IncomingDiffieHellmanTr31KeyBlock_CertificateAuthorityPublicKeyIdentifier = &si9j3
+var IncomingDiffieHellmanTr31KeyBlock_PublicKeyCertificate = &sg4wL
+var IncomingDiffieHellmanTr31KeyBlock_DeriveKeyAlgorithm = &shnaw
+var IncomingDiffieHellmanTr31KeyBlock_KeyDerivationFunction = &sLob0
+var IncomingDiffieHellmanTr31KeyBlock_KeyDerivationHashAlgorithm = &sXRdk
+var IncomingDiffieHellmanTr31KeyBlock_DerivationData = &shoGr
+var IncomingDiffieHellmanTr31KeyBlock_WrappedKeyBlock = &s1UEM
+
+var IncomingKeyMaterial = &s2RHo
+var IncomingKeyMaterial_DiffieHellmanTr31KeyBlock = &sTWbb
+
+var _InitializationVectorType = &s6bdd
+
+var _IntegerRangeBetween0And6 = &sYY6H
+
+var _IntegerRangeBetween3And5Type = &smJ3H
+
+var _IntegerRangeBetween4And12 = &sme9y
+
+var _IntegerRangeBetween4And32 = &swzpJ
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var KekValidationRequest = &s5WeT
+var KekValidationRequest_DeriveKeyAlgorithm = &syaRC
+var KekValidationRequest_RandomKeyMaxLength = &ss5h5
+
+var KekValidationResponse = &s1Ehx
+var KekValidationResponse_RandomKeySend = &slVP2
+
+var _KeyArn = &s1Lvp
+
+var _KeyArnOrKeyAliasType = &sx85s
+
+var _KeyCheckValue = &s2TG2
+
+var _KeyCheckValueAlgorithm = &sCMEb
+
+var KeyDerivationFunction = &suEqy
+var KeyDerivationFunction_NIST_SP800 = &sJ3GO
+var KeyDerivationFunction_ANSI_X963 = &scs3u
+
+var KeyDerivationHashAlgorithm = &s336Y
+var KeyDerivationHashAlgorithm_SHA_256 = &s8eQR
+var KeyDerivationHashAlgorithm_SHA_384 = &sOjwH
+var KeyDerivationHashAlgorithm_SHA_512 = &syR1h
+
+var _KeyMaterial = &sX9fo
+
+var MacAlgorithm = &sUr8T
+var MacAlgorithm_ISO9797_ALGORITHM1 = &sKcfL
+var MacAlgorithm_ISO9797_ALGORITHM3 = &sSftP
+var MacAlgorithm_CMAC = &sMTan
+var MacAlgorithm_HMAC = &sbVut
+var MacAlgorithm_HMAC_SHA224 = &smxFa
+var MacAlgorithm_HMAC_SHA256 = &sZ7TY
+var MacAlgorithm_HMAC_SHA384 = &sVTOJ
+var MacAlgorithm_HMAC_SHA512 = &s5SU1
+var MacAlgorithm_AS2805_4_1 = &svn1Y
+
+var MacAlgorithmDukpt = &sAZdr
+var MacAlgorithmDukpt_KeySerialNumber = &sq4w4
+var MacAlgorithmDukpt_DukptKeyVariant = &sHHVs
+var MacAlgorithmDukpt_DukptDerivationType = &sqFLm
+
+var MacAlgorithmEmv = &s0SHM
+var MacAlgorithmEmv_MajorKeyDerivationMode = &saSM0
+var MacAlgorithmEmv_PrimaryAccountNumber = &sHA9g
+var MacAlgorithmEmv_PanSequenceNumber = &sgaEj
+var MacAlgorithmEmv_SessionKeyDerivationMode = &sfaIB
+var MacAlgorithmEmv_SessionKeyDerivationValue = &sKntE
+
+var MacAttributes = &sqvWt
+var MacAttributes_Algorithm = &sPIJE
+var MacAttributes_EmvMac = &s0N6g
+var MacAttributes_DukptIso9797Algorithm1 = &snmyJ
+var MacAttributes_DukptIso9797Algorithm3 = &sLXVc
+var MacAttributes_DukptCmac = &sleKM
+
+var _MacOutputType = &saptV
+
+var _MacType = &sIXDI
+
+var MajorKeyDerivationMode = &sqZvp
+var MajorKeyDerivationMode_EMV_OPTION_A = &sgG7V
+var MajorKeyDerivationMode_EMV_OPTION_B = &s2ChO
+
+var MasterCardAttributes = &sEJ5I
+var MasterCardAttributes_MajorKeyDerivationMode = &sulvW
+var MasterCardAttributes_PrimaryAccountNumber = &sZg3Z
+var MasterCardAttributes_PanSequenceNumber = &sVvC1
+var MasterCardAttributes_ApplicationCryptogram = &sxCEp
+
+var _MessageDataType = &sEDME
+
+var _NumberLengthEquals2 = &sw10t
+
+var OutgoingKeyMaterial = &sduw8
+var OutgoingKeyMaterial_Tr31KeyBlock = &sEWH7
+
+var OutgoingTr31KeyBlock = &sKnfw
+var OutgoingTr31KeyBlock_WrappingKeyIdentifier = &sr0mG
+
+var PaddingType = &sUuVk
+var PaddingType_PKCS1 = &slqsL
+var PaddingType_OAEP_SHA1 = &s32m1
+var PaddingType_OAEP_SHA256 = &sQbQs
+var PaddingType_OAEP_SHA512 = &s7Ki5
+
+var PinBlockFormatForEmvPinChange = &scBZB
+var PinBlockFormatForEmvPinChange_ISO_FORMAT_0 = &sKLop
+var PinBlockFormatForEmvPinChange_ISO_FORMAT_1 = &sB3Np
+var PinBlockFormatForEmvPinChange_ISO_FORMAT_3 = &sRpWm
+
+var PinBlockFormatForPinData = &sBZqB
+var PinBlockFormatForPinData_ISO_FORMAT_0 = &sT5Bi
+var PinBlockFormatForPinData_ISO_FORMAT_1 = &sKOCk
+var PinBlockFormatForPinData_ISO_FORMAT_3 = &saL25
+var PinBlockFormatForPinData_ISO_FORMAT_4 = &sMGXa
+
+var _PinBlockLengthEquals16 = &sxxNc
+
+var PinBlockLengthPosition = &sqAwS
+var PinBlockLengthPosition_NONE = &spvBo
+var PinBlockLengthPosition_FRONT_OF_PIN_BLOCK = &svxib
+
+var PinBlockPaddingType = &sbQh9
+var PinBlockPaddingType_NO_PADDING = &sNL3X
+var PinBlockPaddingType_ISO_IEC_7816_4 = &sG93S
+
+var _PinChangeMacOutputType = &sqD0F
+
+var PinData = &sC3Oe
+var PinData_PinOffset = &sMe77
+var PinData_VerificationValue = &sTKvT
+
+var PinGenerationAttributes = &sDGDi
+var PinGenerationAttributes_VisaPin = &s4N7P
+var PinGenerationAttributes_VisaPinVerificationValue = &soDqx
+var PinGenerationAttributes_Ibm3624PinOffset = &s9qf7
+var PinGenerationAttributes_Ibm3624NaturalPin = &sUpJh
+var PinGenerationAttributes_Ibm3624RandomPin = &sfSNQ
+var PinGenerationAttributes_Ibm3624PinFromOffset = &sasYo
+
+var _PinOffsetType = &s1GFp
+
+var _PinValidationDataType = &swktV
+
+var PinVerificationAttributes = &slL2K
+var PinVerificationAttributes_VisaPin = &slvT9
+var PinVerificationAttributes_Ibm3624Pin = &sPKb8
+
+var _PlainTextOutputType = &soJJW
+
+var _PlainTextType = &sqUm5
+
+var _PrimaryAccountNumberType = &sIl9f
+
+var _ProprietaryAuthenticationDataType = &sFXUl
+
+var RandomKeyMaxLength = &st8Bn
+var RandomKeyMaxLength_BYTES_8 = &swXe1
+var RandomKeyMaxLength_BYTES_16 = &sfnqE
+var RandomKeyMaxLength_BYTES_24 = &szrAt
+
+var RandomKeySendVariantMask = &sKLNS
+var RandomKeySendVariantMask_VARIANT_MASK_82C0 = &sJwGV
+var RandomKeySendVariantMask_VARIANT_MASK_82 = &sYiIy
+
+var ReEncryptionAttributes = &sKnZF
+var ReEncryptionAttributes_Symmetric = &sizr8
+var ReEncryptionAttributes_Asymmetric = &sG4uk
+var ReEncryptionAttributes_Dukpt = &sVfRi
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_ResourceId = &sPVt0
+
+var _ServiceCodeType = &sMJjt
+
+var _SessionDerivationDataType = &sEqXD
+
+var SessionKeyAmex = &s3maZ
+var SessionKeyAmex_PrimaryAccountNumber = &s4yfv
+var SessionKeyAmex_PanSequenceNumber = &s7Xqt
+
+var SessionKeyDerivation = &s4Tqe
+var SessionKeyDerivation_EmvCommon = &s18YV
+var SessionKeyDerivation_Mastercard = &sOagH
+var SessionKeyDerivation_Emv2000 = &sqgut
+var SessionKeyDerivation_Amex = &sJlfC
+var SessionKeyDerivation_Visa = &siHxe
+var SessionKeyDerivation_UnionPay = &s7qNi
+
+var SessionKeyDerivationMode = &svBnL
+var SessionKeyDerivationMode_EMV_COMMON_SESSION_KEY = &s2Xac
+var SessionKeyDerivationMode_EMV2000 = &srZUT
+var SessionKeyDerivationMode_AMEX = &sYgmi
+var SessionKeyDerivationMode_MASTERCARD_SESSION_KEY = &sESnN
+var SessionKeyDerivationMode_VISA = &sRY9t
+var SessionKeyDerivationMode_UNION_PAY = &snq8z
+
+var SessionKeyDerivationValue = &sf38K
+var SessionKeyDerivationValue_ApplicationCryptogram = &sWjmX
+var SessionKeyDerivationValue_ApplicationTransactionCounter = &sdoOU
+
+var SessionKeyEmv2000 = &srRKS
+var SessionKeyEmv2000_PrimaryAccountNumber = &sd8dA
+var SessionKeyEmv2000_PanSequenceNumber = &sQgNK
+var SessionKeyEmv2000_ApplicationTransactionCounter = &sWPlC
+
+var SessionKeyEmvCommon = &sG7pS
+var SessionKeyEmvCommon_PrimaryAccountNumber = &s1Op8
+var SessionKeyEmvCommon_PanSequenceNumber = &si5HJ
+var SessionKeyEmvCommon_ApplicationTransactionCounter = &sdUUn
+
+var SessionKeyMastercard = &soJwA
+var SessionKeyMastercard_PrimaryAccountNumber = &sgmdc
+var SessionKeyMastercard_PanSequenceNumber = &sWDlw
+var SessionKeyMastercard_ApplicationTransactionCounter = &sYmg9
+var SessionKeyMastercard_UnpredictableNumber = &sgpVp
+
+var SessionKeyUnionPay = &sGkY8
+var SessionKeyUnionPay_PrimaryAccountNumber = &sJFRD
+var SessionKeyUnionPay_PanSequenceNumber = &sGyff
+var SessionKeyUnionPay_ApplicationTransactionCounter = &sEpf2
+
+var SessionKeyVisa = &sGO7x
+var SessionKeyVisa_PrimaryAccountNumber = &ssSPo
+var SessionKeyVisa_PanSequenceNumber = &s79wd
+
+var _SharedInformation = &sRANl
+
+var SymmetricEncryptionAttributes = &s9hw5
+var SymmetricEncryptionAttributes_Mode = &s5PNK
+var SymmetricEncryptionAttributes_InitializationVector = &sBisa
+var SymmetricEncryptionAttributes_PaddingType = &sT5mL
+
+var SymmetricKeyAlgorithm = &sMdwD
+var SymmetricKeyAlgorithm_TDES_2KEY = &smAL1
+var SymmetricKeyAlgorithm_TDES_3KEY = &s3CcV
+var SymmetricKeyAlgorithm_AES_128 = &sdRhz
+var SymmetricKeyAlgorithm_AES_192 = &sc3aO
+var SymmetricKeyAlgorithm_AES_256 = &sykn2
+var SymmetricKeyAlgorithm_HMAC_SHA256 = &swUMP
+var SymmetricKeyAlgorithm_HMAC_SHA384 = &snzKr
+var SymmetricKeyAlgorithm_HMAC_SHA512 = &sjOoQ
+var SymmetricKeyAlgorithm_HMAC_SHA224 = &s5n3S
+
+var _SystemTraceAuditNumberType = &sFs7R
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Tr31WrappedKeyBlock = &s60gB
+
+var _TrackDataType = &sB8Ai
+
+var _TransactionAmountType = &saIKE
+
+var _TransactionDataType = &sn1wB
+
+var TranslationIsoFormats = &sW91t
+var TranslationIsoFormats_IsoFormat0 = &sl1OR
+var TranslationIsoFormats_IsoFormat1 = &sUbW1
+var TranslationIsoFormats_IsoFormat3 = &shV1Z
+var TranslationIsoFormats_IsoFormat4 = &sXpmL
+var TranslationIsoFormats_As2805Format0 = &s2EdU
+
+var TranslationPinDataAs2805Format0 = &s24LA
+var TranslationPinDataAs2805Format0_PrimaryAccountNumber = &scGy2
+
+var TranslationPinDataIsoFormat034 = &s3VcZ
+var TranslationPinDataIsoFormat034_PrimaryAccountNumber = &sNmHG
+
+var TranslationPinDataIsoFormat1 = &slMTB
+
+var _ValidationDataType = &sXfjY
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_path = &sOi8Z
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var VerificationFailedException = &sdVVm
+var VerificationFailedException_Reason = &s5hRK
+var VerificationFailedException_Message = &sm68z
+
+var _VerificationFailedReason = &ssa5S
+
+var _VerificationValueType = &sB3kw
+
+var VisaAmexDerivationOutputs = &skDNw
+var VisaAmexDerivationOutputs_AuthorizationRequestKeyArn = &sgVkz
+var VisaAmexDerivationOutputs_AuthorizationRequestKeyCheckValue = &sdUkQ
+var VisaAmexDerivationOutputs_CurrentPinPekArn = &sH8oE
+var VisaAmexDerivationOutputs_CurrentPinPekKeyCheckValue = &sQrSZ
+
+var VisaAttributes = &sEZlf
+var VisaAttributes_MajorKeyDerivationMode = &sclPe
+var VisaAttributes_PrimaryAccountNumber = &sHUCB
+var VisaAttributes_PanSequenceNumber = &sSB8I
+var VisaAttributes_ApplicationTransactionCounter = &syvR7
+var VisaAttributes_AuthorizationRequestKeyIdentifier = &sJVYe
+var VisaAttributes_CurrentPinAttributes = &sBHac
+
+var VisaPin = &s30nd
+var VisaPin_PinVerificationKeyIndex = &sr5K2
+
+var VisaPinVerification = &s9HYQ
+var VisaPinVerification_PinVerificationKeyIndex = &supv5
+var VisaPinVerification_VerificationValue = &sWxIY
+
+var VisaPinVerificationValue = &sylOG
+var VisaPinVerificationValue_EncryptedPinBlock = &srfx5
+var VisaPinVerificationValue_PinVerificationKeyIndex = &syCAI
+
+var WrappedKey = &sva2k
+var WrappedKey_WrappedKeyMaterial = &sHLZg
+var WrappedKey_KeyCheckValueAlgorithm = &sS2o9
+
+var WrappedKeyMaterial = &sQI9W
+var WrappedKeyMaterial_Tr31KeyBlock = &shast
+var WrappedKeyMaterial_DiffieHellmanSymmetricKey = &shKt3
+
+var _WrappedKeyMaterialFormat = &sKvZp
+
+var WrappedWorkingKey = &sYimQ
+var WrappedWorkingKey_WrappedKeyMaterial = &s3z77
+var WrappedWorkingKey_KeyCheckValue = &svkcv
+var WrappedWorkingKey_WrappedKeyMaterialFormat = &sIOaF
+
+var DecryptDataInput = &sLczC
+var DecryptDataInput_KeyIdentifier = &st2IA
+var DecryptDataInput_CipherText = &sPi89
+var DecryptDataInput_DecryptionAttributes = &s0OLX
+var DecryptDataInput_WrappedKey = &s1Cdb
+
+var DecryptDataOutput = &sLIcE
+var DecryptDataOutput_KeyArn = &sPxrS
+var DecryptDataOutput_KeyCheckValue = &sYdER
+var DecryptDataOutput_PlainText = &sglb9
+
+var EncryptDataInput = &sbw48
+var EncryptDataInput_KeyIdentifier = &s4OQU
+var EncryptDataInput_PlainText = &sGX1H
+var EncryptDataInput_EncryptionAttributes = &sDWuy
+var EncryptDataInput_WrappedKey = &scoTm
+
+var EncryptDataOutput = &sXWgY
+var EncryptDataOutput_KeyArn = &sBzI7
+var EncryptDataOutput_KeyCheckValue = &sXdy0
+var EncryptDataOutput_CipherText = &sfKyS
+
+var GenerateAs2805KekValidationInput = &sIPEI
+var GenerateAs2805KekValidationInput_KeyIdentifier = &sa5RB
+var GenerateAs2805KekValidationInput_KekValidationType = &sDwqB
+var GenerateAs2805KekValidationInput_RandomKeySendVariantMask = &sTsuh
+
+var GenerateAs2805KekValidationOutput = &sQDOW
+var GenerateAs2805KekValidationOutput_KeyArn = &sBF7z
+var GenerateAs2805KekValidationOutput_KeyCheckValue = &shOlA
+var GenerateAs2805KekValidationOutput_RandomKeySend = &sWczL
+var GenerateAs2805KekValidationOutput_RandomKeyReceive = &s23Dq
+
+var GenerateAuthRequestCryptogramInput = &sjRqJ
+var GenerateAuthRequestCryptogramInput_KeyIdentifier = &sN1Qv
+var GenerateAuthRequestCryptogramInput_TransactionData = &sBcpq
+var GenerateAuthRequestCryptogramInput_MajorKeyDerivationMode = &sMqwU
+var GenerateAuthRequestCryptogramInput_SessionKeyDerivationAttributes = &sPVbG
+
+var GenerateAuthRequestCryptogramOutput = &shurR
+var GenerateAuthRequestCryptogramOutput_KeyArn = &sLlhQ
+var GenerateAuthRequestCryptogramOutput_KeyCheckValue = &seA3e
+var GenerateAuthRequestCryptogramOutput_AuthRequestCryptogram = &sZtrs
+
+var GenerateCardValidationDataInput = &sg7dx
+var GenerateCardValidationDataInput_KeyIdentifier = &stSJl
+var GenerateCardValidationDataInput_PrimaryAccountNumber = &s0L7s
+var GenerateCardValidationDataInput_GenerationAttributes = &s2DZt
+var GenerateCardValidationDataInput_ValidationDataLength = &sbQ4N
+
+var GenerateCardValidationDataOutput = &sXwfd
+var GenerateCardValidationDataOutput_KeyArn = &sTQU9
+var GenerateCardValidationDataOutput_KeyCheckValue = &sVCTm
+var GenerateCardValidationDataOutput_ValidationData = &s8ppf
+
+var GenerateMacEmvPinChangeInput = &sKmTM
+var GenerateMacEmvPinChangeInput_NewPinPekIdentifier = &spGi9
+var GenerateMacEmvPinChangeInput_NewEncryptedPinBlock = &sSNDz
+var GenerateMacEmvPinChangeInput_PinBlockFormat = &si9lH
+var GenerateMacEmvPinChangeInput_SecureMessagingIntegrityKeyIdentifier = &su6q1
+var GenerateMacEmvPinChangeInput_SecureMessagingConfidentialityKeyIdentifier = &s7tda
+var GenerateMacEmvPinChangeInput_MessageData = &s4RHe
+var GenerateMacEmvPinChangeInput_DerivationMethodAttributes = &sCNpa
+
+var GenerateMacEmvPinChangeOutput = &s4BXM
+var GenerateMacEmvPinChangeOutput_NewPinPekArn = &sM8IO
+var GenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyArn = &seunH
+var GenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyArn = &saFF1
+var GenerateMacEmvPinChangeOutput_Mac = &syKUE
+var GenerateMacEmvPinChangeOutput_EncryptedPinBlock = &sYZ6r
+var GenerateMacEmvPinChangeOutput_NewPinPekKeyCheckValue = &sx40X
+var GenerateMacEmvPinChangeOutput_SecureMessagingIntegrityKeyCheckValue = &sHa0V
+var GenerateMacEmvPinChangeOutput_SecureMessagingConfidentialityKeyCheckValue = &sRnpp
+var GenerateMacEmvPinChangeOutput_VisaAmexDerivationOutputs = &sEK2L
+
+var GenerateMacInput = &susjl
+var GenerateMacInput_KeyIdentifier = &sNBXD
+var GenerateMacInput_MessageData = &sG7QJ
+var GenerateMacInput_GenerationAttributes = &sjaZ0
+var GenerateMacInput_MacLength = &sASuc
+
+var GenerateMacOutput = &sXmFH
+var GenerateMacOutput_KeyArn = &sH3Lp
+var GenerateMacOutput_KeyCheckValue = &s1IxQ
+var GenerateMacOutput_Mac = &sGoF1
+
+var GeneratePinDataInput = &sOwCE
+var GeneratePinDataInput_GenerationKeyIdentifier = &sza42
+var GeneratePinDataInput_EncryptionKeyIdentifier = &siZ7v
+var GeneratePinDataInput_GenerationAttributes = &sDfS8
+var GeneratePinDataInput_PinDataLength = &sAJNk
+var GeneratePinDataInput_PrimaryAccountNumber = &sp3jw
+var GeneratePinDataInput_PinBlockFormat = &si7TJ
+var GeneratePinDataInput_EncryptionWrappedKey = &s2Zik
+
+var GeneratePinDataOutput = &soxa5
+var GeneratePinDataOutput_GenerationKeyArn = &sDsSp
+var GeneratePinDataOutput_GenerationKeyCheckValue = &sHe2g
+var GeneratePinDataOutput_EncryptionKeyArn = &sj7BI
+var GeneratePinDataOutput_EncryptionKeyCheckValue = &s5ver
+var GeneratePinDataOutput_EncryptedPinBlock = &se86C
+var GeneratePinDataOutput_PinData = &sBbOy
+
+var ReEncryptDataInput = &sa4Qz
+var ReEncryptDataInput_IncomingKeyIdentifier = &sMMpe
+var ReEncryptDataInput_OutgoingKeyIdentifier = &stKqX
+var ReEncryptDataInput_CipherText = &smMAL
+var ReEncryptDataInput_IncomingEncryptionAttributes = &srmqk
+var ReEncryptDataInput_OutgoingEncryptionAttributes = &ssg3r
+var ReEncryptDataInput_IncomingWrappedKey = &sED4F
+var ReEncryptDataInput_OutgoingWrappedKey = &sSdQn
+
+var ReEncryptDataOutput = &sCB6L
+var ReEncryptDataOutput_KeyArn = &sz4pJ
+var ReEncryptDataOutput_KeyCheckValue = &sUhRM
+var ReEncryptDataOutput_CipherText = &szBcg
+
+var TranslateKeyMaterialInput = &sISvm
+var TranslateKeyMaterialInput_IncomingKeyMaterial = &sLGYZ
+var TranslateKeyMaterialInput_OutgoingKeyMaterial = &sYcWM
+var TranslateKeyMaterialInput_KeyCheckValueAlgorithm = &s0cWf
+
+var TranslateKeyMaterialOutput = &sSKhq
+var TranslateKeyMaterialOutput_WrappedKey = &syIfV
+
+var TranslatePinDataInput = &sUeOB
+var TranslatePinDataInput_IncomingKeyIdentifier = &s8VTj
+var TranslatePinDataInput_OutgoingKeyIdentifier = &sSU27
+var TranslatePinDataInput_IncomingTranslationAttributes = &sEITZ
+var TranslatePinDataInput_OutgoingTranslationAttributes = &seCm2
+var TranslatePinDataInput_EncryptedPinBlock = &sSwG3
+var TranslatePinDataInput_IncomingDukptAttributes = &syjD0
+var TranslatePinDataInput_OutgoingDukptAttributes = &sRo2J
+var TranslatePinDataInput_IncomingWrappedKey = &sleoP
+var TranslatePinDataInput_OutgoingWrappedKey = &s57yW
+var TranslatePinDataInput_IncomingAs2805Attributes = &ssXbI
+
+var TranslatePinDataOutput = &sTU1n
+var TranslatePinDataOutput_PinBlock = &sskXJ
+var TranslatePinDataOutput_KeyArn = &ssBAS
+var TranslatePinDataOutput_KeyCheckValue = &swyvA
+
+var VerifyAuthRequestCryptogramInput = &sYRIU
+var VerifyAuthRequestCryptogramInput_KeyIdentifier = &sGZ1n
+var VerifyAuthRequestCryptogramInput_TransactionData = &sRijz
+var VerifyAuthRequestCryptogramInput_AuthRequestCryptogram = &svRBW
+var VerifyAuthRequestCryptogramInput_MajorKeyDerivationMode = &sIr8y
+var VerifyAuthRequestCryptogramInput_SessionKeyDerivationAttributes = &s6Aix
+var VerifyAuthRequestCryptogramInput_AuthResponseAttributes = &swARv
+
+var VerifyAuthRequestCryptogramOutput = &sESDO
+var VerifyAuthRequestCryptogramOutput_KeyArn = &sBBtT
+var VerifyAuthRequestCryptogramOutput_KeyCheckValue = &sbatj
+var VerifyAuthRequestCryptogramOutput_AuthResponseValue = &sgnUc
+
+var VerifyCardValidationDataInput = &shxGi
+var VerifyCardValidationDataInput_KeyIdentifier = &sqt3n
+var VerifyCardValidationDataInput_PrimaryAccountNumber = &sYjtF
+var VerifyCardValidationDataInput_VerificationAttributes = &sBMrt
+var VerifyCardValidationDataInput_ValidationData = &s3Vyy
+
+var VerifyCardValidationDataOutput = &sBmKX
+var VerifyCardValidationDataOutput_KeyArn = &sCepn
+var VerifyCardValidationDataOutput_KeyCheckValue = &s5UXV
+
+var VerifyMacInput = &s9jqV
+var VerifyMacInput_KeyIdentifier = &sMyfr
+var VerifyMacInput_MessageData = &s95kR
+var VerifyMacInput_Mac = &sv1kY
+var VerifyMacInput_VerificationAttributes = &suyEJ
+var VerifyMacInput_MacLength = &sxS4L
+
+var VerifyMacOutput = &sscJa
+var VerifyMacOutput_KeyArn = &sSUya
+var VerifyMacOutput_KeyCheckValue = &sjK7x
+
+var VerifyPinDataInput = &sK7cM
+var VerifyPinDataInput_VerificationKeyIdentifier = &sL9q6
+var VerifyPinDataInput_EncryptionKeyIdentifier = &sgGyq
+var VerifyPinDataInput_VerificationAttributes = &sjQSK
+var VerifyPinDataInput_EncryptedPinBlock = &sjKWp
+var VerifyPinDataInput_PrimaryAccountNumber = &slJBf
+var VerifyPinDataInput_PinBlockFormat = &s9kHJ
+var VerifyPinDataInput_PinDataLength = &sttC9
+var VerifyPinDataInput_DukptAttributes = &sb8be
+var VerifyPinDataInput_EncryptionWrappedKey = &sJQh3
+
+var VerifyPinDataOutput = &s1jo5
+var VerifyPinDataOutput_VerificationKeyArn = &szS8g
+var VerifyPinDataOutput_VerificationKeyCheckValue = &sKkJr
+var VerifyPinDataOutput_EncryptionKeyArn = &so47p
+var VerifyPinDataOutput_EncryptionKeyCheckValue = &s7Iub
+
+var PaymentCryptographyDataPlane = &smithy.ServiceSchema{Schema: &snXQv, Version: "2022-02-03"}

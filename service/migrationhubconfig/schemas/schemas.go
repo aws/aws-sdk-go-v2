@@ -7,278 +7,273 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateHomeRegionControl                             smithy.SchemaExtensions
-	eDeleteHomeRegionControl                             smithy.SchemaExtensions
-	eDescribeHomeRegionControls                          smithy.SchemaExtensions
-	eGetHomeRegion                                       smithy.SchemaExtensions
-	e_AWSMigrationHubMultiAccountService                 smithy.SchemaExtensions
-	eAccessDeniedException                               smithy.SchemaExtensions
-	eAccessDeniedException_Message                       smithy.SchemaExtensions
-	e_ControlId                                          smithy.SchemaExtensions
-	e_DescribeHomeRegionControlsMaxResults               smithy.SchemaExtensions
-	e_DryRun                                             smithy.SchemaExtensions
-	eDryRunOperation                                     smithy.SchemaExtensions
-	eDryRunOperation_Message                             smithy.SchemaExtensions
-	e_ErrorMessage                                       smithy.SchemaExtensions
-	e_HomeRegion                                         smithy.SchemaExtensions
-	eHomeRegionControl                                   smithy.SchemaExtensions
-	eHomeRegionControl_ControlId                         smithy.SchemaExtensions
-	eHomeRegionControl_HomeRegion                        smithy.SchemaExtensions
-	eHomeRegionControl_Target                            smithy.SchemaExtensions
-	eHomeRegionControl_RequestedTime                     smithy.SchemaExtensions
-	e_HomeRegionControls                                 smithy.SchemaExtensions
-	e_HomeRegionControls_member                          smithy.SchemaExtensions
-	eInternalServerError                                 smithy.SchemaExtensions
-	eInternalServerError_Message                         smithy.SchemaExtensions
-	eInvalidInputException                               smithy.SchemaExtensions
-	eInvalidInputException_Message                       smithy.SchemaExtensions
-	e_RequestedTime                                      smithy.SchemaExtensions
-	e_RetryAfterSeconds                                  smithy.SchemaExtensions
-	eServiceUnavailableException                         smithy.SchemaExtensions
-	eServiceUnavailableException_Message                 smithy.SchemaExtensions
-	eTarget                                              smithy.SchemaExtensions
-	eTarget_Type                                         smithy.SchemaExtensions
-	eTarget_Id                                           smithy.SchemaExtensions
-	e_TargetId                                           smithy.SchemaExtensions
-	eTargetType                                          smithy.SchemaExtensions
-	eTargetType_ACCOUNT                                  smithy.SchemaExtensions
-	eThrottlingException                                 smithy.SchemaExtensions
-	eThrottlingException_Message                         smithy.SchemaExtensions
-	eThrottlingException_RetryAfterSeconds               smithy.SchemaExtensions
-	e_Token                                              smithy.SchemaExtensions
-	eCreateHomeRegionControlRequest                      smithy.SchemaExtensions
-	eCreateHomeRegionControlRequest_HomeRegion           smithy.SchemaExtensions
-	eCreateHomeRegionControlRequest_Target               smithy.SchemaExtensions
-	eCreateHomeRegionControlRequest_DryRun               smithy.SchemaExtensions
-	eCreateHomeRegionControlResult                       smithy.SchemaExtensions
-	eCreateHomeRegionControlResult_HomeRegionControl     smithy.SchemaExtensions
-	eDeleteHomeRegionControlRequest                      smithy.SchemaExtensions
-	eDeleteHomeRegionControlRequest_ControlId            smithy.SchemaExtensions
-	eDeleteHomeRegionControlResult                       smithy.SchemaExtensions
-	eDescribeHomeRegionControlsRequest                   smithy.SchemaExtensions
-	eDescribeHomeRegionControlsRequest_ControlId         smithy.SchemaExtensions
-	eDescribeHomeRegionControlsRequest_HomeRegion        smithy.SchemaExtensions
-	eDescribeHomeRegionControlsRequest_Target            smithy.SchemaExtensions
-	eDescribeHomeRegionControlsRequest_MaxResults        smithy.SchemaExtensions
-	eDescribeHomeRegionControlsRequest_NextToken         smithy.SchemaExtensions
-	eDescribeHomeRegionControlsResult                    smithy.SchemaExtensions
-	eDescribeHomeRegionControlsResult_HomeRegionControls smithy.SchemaExtensions
-	eDescribeHomeRegionControlsResult_NextToken          smithy.SchemaExtensions
-	eGetHomeRegionRequest                                smithy.SchemaExtensions
-	eGetHomeRegionResult                                 smithy.SchemaExtensions
-	eGetHomeRegionResult_HomeRegion                      smithy.SchemaExtensions
+const ns = "com.amazonaws.migrationhubconfig"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateHomeRegionControl               = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "CreateHomeRegionControl"}
-	iDeleteHomeRegionControl               = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "DeleteHomeRegionControl"}
-	iDescribeHomeRegionControls            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "DescribeHomeRegionControls"}
-	iGetHomeRegion                         = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "GetHomeRegion"}
-	i_AWSMigrationHubMultiAccountService   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "AWSMigrationHubMultiAccountService"}
-	iAccessDeniedException                 = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "AccessDeniedException"}
-	i_ControlId                            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "ControlId"}
-	i_DescribeHomeRegionControlsMaxResults = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "DescribeHomeRegionControlsMaxResults"}
-	i_DryRun                               = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "DryRun"}
-	iDryRunOperation                       = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "DryRunOperation"}
-	i_ErrorMessage                         = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "ErrorMessage"}
-	i_HomeRegion                           = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "HomeRegion"}
-	iHomeRegionControl                     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "HomeRegionControl"}
-	i_HomeRegionControls                   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "HomeRegionControls"}
-	iInternalServerError                   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "InternalServerError"}
-	iInvalidInputException                 = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "InvalidInputException"}
-	i_RequestedTime                        = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "RequestedTime"}
-	i_RetryAfterSeconds                    = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "RetryAfterSeconds"}
-	iServiceUnavailableException           = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "ServiceUnavailableException"}
-	iTarget                                = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "Target"}
-	i_TargetId                             = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "TargetId"}
-	iTargetType                            = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "TargetType"}
-	iThrottlingException                   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "ThrottlingException"}
-	i_Token                                = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "Token"}
-	iCreateHomeRegionControlRequest        = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "CreateHomeRegionControlRequest"}
-	iCreateHomeRegionControlResult         = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "CreateHomeRegionControlResult"}
-	iDeleteHomeRegionControlRequest        = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "DeleteHomeRegionControlRequest"}
-	iDeleteHomeRegionControlResult         = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "DeleteHomeRegionControlResult"}
-	iDescribeHomeRegionControlsRequest     = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "DescribeHomeRegionControlsRequest"}
-	iDescribeHomeRegionControlsResult      = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "DescribeHomeRegionControlsResult"}
-	iGetHomeRegionRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "GetHomeRegionRequest"}
-	iGetHomeRegionResult                   = smithy.ShapeName{Namespace: "com.amazonaws.migrationhubconfig", Name: "GetHomeRegionResult"}
-	pUnit                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
-var mDryRunOperation = smithy.SchemaMembers{List: []*smithy.Schema{&sDryRunOperation_Message}}
-var mHomeRegionControl = smithy.SchemaMembers{List: []*smithy.Schema{&sHomeRegionControl_ControlId, &sHomeRegionControl_HomeRegion, &sHomeRegionControl_Target, &sHomeRegionControl_RequestedTime}}
-var m_HomeRegionControls = smithy.SchemaMembers{List: []*smithy.Schema{&s_HomeRegionControls_member}}
-var mInternalServerError = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerError_Message}}
-var mInvalidInputException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidInputException_Message}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_Message}}
-var mTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sTarget_Type, &sTarget_Id}}
-var mTargetType = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetType_ACCOUNT}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message, &sThrottlingException_RetryAfterSeconds}}
-var mCreateHomeRegionControlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHomeRegionControlRequest_HomeRegion, &sCreateHomeRegionControlRequest_Target, &sCreateHomeRegionControlRequest_DryRun}}
-var mCreateHomeRegionControlResult = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateHomeRegionControlResult_HomeRegionControl}}
-var mDeleteHomeRegionControlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteHomeRegionControlRequest_ControlId}}
-var mDescribeHomeRegionControlsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeHomeRegionControlsRequest_ControlId, &sDescribeHomeRegionControlsRequest_HomeRegion, &sDescribeHomeRegionControlsRequest_Target, &sDescribeHomeRegionControlsRequest_MaxResults, &sDescribeHomeRegionControlsRequest_NextToken}}
-var mDescribeHomeRegionControlsResult = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeHomeRegionControlsResult_HomeRegionControls, &sDescribeHomeRegionControlsResult_NextToken}}
-var mGetHomeRegionResult = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHomeRegionResult_HomeRegion}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var sCreateHomeRegionControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHomeRegionControl, Type: smithy.ShapeTypeOperation, Ext: &eCreateHomeRegionControl})
-var sDeleteHomeRegionControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHomeRegionControl, Type: smithy.ShapeTypeOperation, Ext: &eDeleteHomeRegionControl})
-var sDescribeHomeRegionControls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHomeRegionControls, Type: smithy.ShapeTypeOperation, Ext: &eDescribeHomeRegionControls})
-var sGetHomeRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHomeRegion, Type: smithy.ShapeTypeOperation, Ext: &eGetHomeRegion})
-var s_AWSMigrationHubMultiAccountService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSMigrationHubMultiAccountService, Type: smithy.ShapeTypeService, Ext: &e_AWSMigrationHubMultiAccountService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
-var s_ControlId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ControlId, Type: smithy.ShapeTypeString, Ext: &e_ControlId})
-var s_DescribeHomeRegionControlsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeHomeRegionControlsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_DescribeHomeRegionControlsMaxResults})
-var s_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DryRun, Type: smithy.ShapeTypeBoolean, Ext: &e_DryRun})
-var sDryRunOperation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDryRunOperation, Members: &mDryRunOperation, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eDryRunOperation})
-var sDryRunOperation_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDryRunOperation_Message})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_HomeRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HomeRegion, Type: smithy.ShapeTypeString, Ext: &e_HomeRegion})
-var sHomeRegionControl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHomeRegionControl, Members: &mHomeRegionControl, Type: smithy.ShapeTypeStructure, Ext: &eHomeRegionControl})
-var sHomeRegionControl_ControlId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlId", ID: &i_ControlId, Type: smithy.ShapeTypeString, Ext: &eHomeRegionControl_ControlId})
-var sHomeRegionControl_HomeRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HomeRegion", ID: &i_HomeRegion, Type: smithy.ShapeTypeString, Ext: &eHomeRegionControl_HomeRegion})
-var sHomeRegionControl_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &eHomeRegionControl_Target})
-var sHomeRegionControl_RequestedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestedTime", ID: &i_RequestedTime, Type: smithy.ShapeTypeTimestamp, Ext: &eHomeRegionControl_RequestedTime})
-var s_HomeRegionControls = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HomeRegionControls, Members: &m_HomeRegionControls, Type: smithy.ShapeTypeList, Ext: &e_HomeRegionControls})
-var s_HomeRegionControls_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHomeRegionControl, Members: &mHomeRegionControl, Type: smithy.ShapeTypeStructure, Ext: &e_HomeRegionControls_member})
-var sInternalServerError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerError, Members: &mInternalServerError, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerError})
-var sInternalServerError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerError_Message})
-var sInvalidInputException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidInputException, Members: &mInvalidInputException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidInputException})
-var sInvalidInputException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidInputException_Message})
-var s_RequestedTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestedTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_RequestedTime})
-var s_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RetryAfterSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_RetryAfterSeconds})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_Message})
-var sTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &eTarget})
-var sTarget_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &eTarget_Type})
-var sTarget_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &eTarget_Id})
-var s_TargetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetId, Type: smithy.ShapeTypeString, Ext: &e_TargetId})
-var sTargetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &eTargetType})
-var sTargetType_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetType_ACCOUNT})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
-var sThrottlingException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &i_RetryAfterSeconds, Traits: &t3, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_RetryAfterSeconds})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var sCreateHomeRegionControlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHomeRegionControlRequest, Members: &mCreateHomeRegionControlRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateHomeRegionControlRequest})
-var sCreateHomeRegionControlRequest_HomeRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HomeRegion", ID: &i_HomeRegion, Type: smithy.ShapeTypeString, Ext: &eCreateHomeRegionControlRequest_HomeRegion})
-var sCreateHomeRegionControlRequest_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &eCreateHomeRegionControlRequest_Target})
-var sCreateHomeRegionControlRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &i_DryRun, Type: smithy.ShapeTypeBoolean, Ext: &eCreateHomeRegionControlRequest_DryRun})
-var sCreateHomeRegionControlResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateHomeRegionControlResult, Members: &mCreateHomeRegionControlResult, Type: smithy.ShapeTypeStructure, Ext: &eCreateHomeRegionControlResult})
-var sCreateHomeRegionControlResult_HomeRegionControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HomeRegionControl", ID: &iHomeRegionControl, Members: &mHomeRegionControl, Type: smithy.ShapeTypeStructure, Ext: &eCreateHomeRegionControlResult_HomeRegionControl})
-var sDeleteHomeRegionControlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHomeRegionControlRequest, Members: &mDeleteHomeRegionControlRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteHomeRegionControlRequest})
-var sDeleteHomeRegionControlRequest_ControlId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlId", ID: &i_ControlId, Type: smithy.ShapeTypeString, Ext: &eDeleteHomeRegionControlRequest_ControlId})
-var sDeleteHomeRegionControlResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteHomeRegionControlResult, Type: smithy.ShapeTypeStructure, Ext: &eDeleteHomeRegionControlResult})
-var sDescribeHomeRegionControlsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHomeRegionControlsRequest, Members: &mDescribeHomeRegionControlsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHomeRegionControlsRequest})
-var sDescribeHomeRegionControlsRequest_ControlId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ControlId", ID: &i_ControlId, Type: smithy.ShapeTypeString, Ext: &eDescribeHomeRegionControlsRequest_ControlId})
-var sDescribeHomeRegionControlsRequest_HomeRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HomeRegion", ID: &i_HomeRegion, Type: smithy.ShapeTypeString, Ext: &eDescribeHomeRegionControlsRequest_HomeRegion})
-var sDescribeHomeRegionControlsRequest_Target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Target", ID: &iTarget, Members: &mTarget, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHomeRegionControlsRequest_Target})
-var sDescribeHomeRegionControlsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_DescribeHomeRegionControlsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeHomeRegionControlsRequest_MaxResults})
-var sDescribeHomeRegionControlsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eDescribeHomeRegionControlsRequest_NextToken})
-var sDescribeHomeRegionControlsResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeHomeRegionControlsResult, Members: &mDescribeHomeRegionControlsResult, Type: smithy.ShapeTypeStructure, Ext: &eDescribeHomeRegionControlsResult})
-var sDescribeHomeRegionControlsResult_HomeRegionControls = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HomeRegionControls", ID: &i_HomeRegionControls, Members: &m_HomeRegionControls, Type: smithy.ShapeTypeList, Ext: &eDescribeHomeRegionControlsResult_HomeRegionControls})
-var sDescribeHomeRegionControlsResult_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eDescribeHomeRegionControlsResult_NextToken})
-var sGetHomeRegionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHomeRegionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetHomeRegionRequest})
-var sGetHomeRegionResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHomeRegionResult, Members: &mGetHomeRegionResult, Type: smithy.ShapeTypeStructure, Ext: &eGetHomeRegionResult})
-var sGetHomeRegionResult_HomeRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HomeRegion", ID: &i_HomeRegion, Type: smithy.ShapeTypeString, Ext: &eGetHomeRegionResult_HomeRegion})
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
 
-var CreateHomeRegionControl = &sCreateHomeRegionControl
+var eOV5K,
+	eCWZr,
+	eQQrm,
+	e2e9A,
+	eBS77,
+	erhKV, exSnA,
+	ej0Fy,
+	ej0iD,
+	er4yL,
+	ePIhu, ehbla,
+	euPT3,
+	eYs7X,
+	eMbb9, eM8VV, eA25S, etRVw, edtIm,
+	eRBkg, e2Yy4,
+	ez2Rg, emaMU,
+	eHciu, eg5db,
+	eA8z3,
+	eidPf,
+	eywKk, edz7I,
+	edhjO, efGzQ, es1hi,
+	eIs3n,
+	egzm5, e5ERv,
+	eOkKV, emGb8, eYM1G,
+	eu3R1,
+	eSgux, e5Aif, ecPcg, e6YNE,
+	eQjOF, e2rV0,
+	eqn5K, egZC5,
+	ek5BJ,
+	errNp, eOg1N, eiluT, etxbQ, erfb3, eb9nZ,
+	eX8Cn, eKKZa, eIExu,
+	eplya,
+	e2Brn, efTwz smithy.SchemaExtensions
 
-var DeleteHomeRegionControl = &sDeleteHomeRegionControl
+var iOV5K = n("CreateHomeRegionControl")
+var iCWZr = n("DeleteHomeRegionControl")
+var iQQrm = n("DescribeHomeRegionControls")
+var i2e9A = n("GetHomeRegion")
+var iBS77 = n("AWSMigrationHubMultiAccountService")
+var irhKV = n("AccessDeniedException")
+var ij0Fy = n("ControlId")
+var ij0iD = n("DescribeHomeRegionControlsMaxResults")
+var ir4yL = n("DryRun")
+var iPIhu = n("DryRunOperation")
+var iuPT3 = n("ErrorMessage")
+var iYs7X = n("HomeRegion")
+var iMbb9 = n("HomeRegionControl")
+var iRBkg = n("HomeRegionControls")
+var iz2Rg = n("InternalServerError")
+var iHciu = n("InvalidInputException")
+var iA8z3 = n("RequestedTime")
+var iidPf = n("RetryAfterSeconds")
+var iywKk = n("ServiceUnavailableException")
+var idhjO = n("Target")
+var iIs3n = n("TargetId")
+var igzm5 = n("TargetType")
+var iOkKV = n("ThrottlingException")
+var iu3R1 = n("Token")
+var iSgux = n("CreateHomeRegionControlRequest")
+var iQjOF = n("CreateHomeRegionControlResult")
+var iqn5K = n("DeleteHomeRegionControlRequest")
+var ik5BJ = n("DeleteHomeRegionControlResult")
+var irrNp = n("DescribeHomeRegionControlsRequest")
+var iX8Cn = n("DescribeHomeRegionControlsResult")
+var iplya = n("GetHomeRegionRequest")
+var i2Brn = n("GetHomeRegionResult")
+var pUnit = p("Unit")
 
-var DescribeHomeRegionControls = &sDescribeHomeRegionControls
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
 
-var GetHomeRegion = &sGetHomeRegion
+var mrhKV = l(&sxSnA)
+var mPIhu = l(&shbla)
+var mMbb9 = l(&sM8VV, &sA25S, &stRVw, &sdtIm)
+var mRBkg = l(&s2Yy4)
+var mz2Rg = l(&smaMU)
+var mHciu = l(&sg5db)
+var mywKk = l(&sdz7I)
+var mdhjO = l(&sfGzQ, &ss1hi)
+var mgzm5 = l(&s5ERv)
+var mOkKV = l(&smGb8, &sYM1G)
+var mSgux = l(&s5Aif, &scPcg, &s6YNE)
+var mQjOF = l(&s2rV0)
+var mqn5K = l(&sgZC5)
+var mrrNp = l(&sOg1N, &siluT, &stxbQ, &srfb3, &sb9nZ)
+var mX8Cn = l(&sKKZa, &sIExu)
+var m2Brn = l(&sfTwz)
 
-var _AWSMigrationHubMultiAccountService = &s_AWSMigrationHubMultiAccountService
+var sOV5K = s(&iOV5K, nil, nil, kO, &eOV5K)
+var sCWZr = s(&iCWZr, nil, nil, kO, &eCWZr)
+var sQQrm = s(&iQQrm, nil, nil, kO, &eQQrm)
+var s2e9A = s(&i2e9A, nil, nil, kO, &e2e9A)
+var sBS77 = s(&iBS77, nil, nil, kV, &eBS77)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sj0Fy = s(&ij0Fy, nil, nil, ks, &ej0Fy)
+var sj0iD = s(&ij0iD, nil, nil, ki, &ej0iD)
+var sr4yL = s(&ir4yL, nil, nil, kz, &er4yL)
+var sPIhu = s(&iPIhu, &mPIhu, &t1, kT, &ePIhu)
+var shbla = f("Message", &iuPT3, nil, nil, ks, &ehbla)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sYs7X = s(&iYs7X, nil, nil, ks, &eYs7X)
+var sMbb9 = s(&iMbb9, &mMbb9, nil, kT, &eMbb9)
+var sM8VV = f("ControlId", &ij0Fy, nil, nil, ks, &eM8VV)
+var sA25S = f("HomeRegion", &iYs7X, nil, nil, ks, &eA25S)
+var stRVw = f("Target", &idhjO, &mdhjO, nil, kT, &etRVw)
+var sdtIm = f("RequestedTime", &iA8z3, nil, nil, kt, &edtIm)
+var sRBkg = s(&iRBkg, &mRBkg, nil, kL, &eRBkg)
+var s2Yy4 = f("member", &iMbb9, &mMbb9, nil, kT, &e2Yy4)
+var sz2Rg = s(&iz2Rg, &mz2Rg, &t2, kT, &ez2Rg)
+var smaMU = f("Message", &iuPT3, nil, nil, ks, &emaMU)
+var sHciu = s(&iHciu, &mHciu, &t1, kT, &eHciu)
+var sg5db = f("Message", &iuPT3, nil, nil, ks, &eg5db)
+var sA8z3 = s(&iA8z3, nil, nil, kt, &eA8z3)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var sywKk = s(&iywKk, &mywKk, &t2, kT, &eywKk)
+var sdz7I = f("Message", &iuPT3, nil, nil, ks, &edz7I)
+var sdhjO = s(&idhjO, &mdhjO, nil, kT, &edhjO)
+var sfGzQ = f("Type", &igzm5, &mgzm5, nil, ke, &efGzQ)
+var ss1hi = f("Id", &iIs3n, nil, nil, ks, &es1hi)
+var sIs3n = s(&iIs3n, nil, nil, ks, &eIs3n)
+var sgzm5 = s(&igzm5, &mgzm5, nil, ke, &egzm5)
+var s5ERv = f("ACCOUNT", &pUnit, nil, nil, kT, &e5ERv)
+var sOkKV = s(&iOkKV, &mOkKV, &t3, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var sYM1G = f("RetryAfterSeconds", &iidPf, nil, &t4, ki, &eYM1G)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var sSgux = s(&iSgux, &mSgux, nil, kT, &eSgux)
+var s5Aif = f("HomeRegion", &iYs7X, nil, nil, ks, &e5Aif)
+var scPcg = f("Target", &idhjO, &mdhjO, nil, kT, &ecPcg)
+var s6YNE = f("DryRun", &ir4yL, nil, nil, kz, &e6YNE)
+var sQjOF = s(&iQjOF, &mQjOF, nil, kT, &eQjOF)
+var s2rV0 = f("HomeRegionControl", &iMbb9, &mMbb9, nil, kT, &e2rV0)
+var sqn5K = s(&iqn5K, &mqn5K, nil, kT, &eqn5K)
+var sgZC5 = f("ControlId", &ij0Fy, nil, nil, ks, &egZC5)
+var sk5BJ = s(&ik5BJ, nil, nil, kT, &ek5BJ)
+var srrNp = s(&irrNp, &mrrNp, nil, kT, &errNp)
+var sOg1N = f("ControlId", &ij0Fy, nil, nil, ks, &eOg1N)
+var siluT = f("HomeRegion", &iYs7X, nil, nil, ks, &eiluT)
+var stxbQ = f("Target", &idhjO, &mdhjO, nil, kT, &etxbQ)
+var srfb3 = f("MaxResults", &ij0iD, nil, nil, ki, &erfb3)
+var sb9nZ = f("NextToken", &iu3R1, nil, nil, ks, &eb9nZ)
+var sX8Cn = s(&iX8Cn, &mX8Cn, nil, kT, &eX8Cn)
+var sKKZa = f("HomeRegionControls", &iRBkg, &mRBkg, nil, kL, &eKKZa)
+var sIExu = f("NextToken", &iu3R1, nil, nil, ks, &eIExu)
+var splya = s(&iplya, nil, nil, kT, &eplya)
+var s2Brn = s(&i2Brn, &m2Brn, nil, kT, &e2Brn)
+var sfTwz = f("HomeRegion", &iYs7X, nil, nil, ks, &efTwz)
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_Message = &sAccessDeniedException_Message
+var CreateHomeRegionControl = &sOV5K
 
-var _ControlId = &s_ControlId
+var DeleteHomeRegionControl = &sCWZr
 
-var _DescribeHomeRegionControlsMaxResults = &s_DescribeHomeRegionControlsMaxResults
+var DescribeHomeRegionControls = &sQQrm
 
-var _DryRun = &s_DryRun
+var GetHomeRegion = &s2e9A
 
-var DryRunOperation = &sDryRunOperation
-var DryRunOperation_Message = &sDryRunOperation_Message
+var _AWSMigrationHubMultiAccountService = &sBS77
 
-var _ErrorMessage = &s_ErrorMessage
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
 
-var _HomeRegion = &s_HomeRegion
+var _ControlId = &sj0Fy
 
-var HomeRegionControl = &sHomeRegionControl
-var HomeRegionControl_ControlId = &sHomeRegionControl_ControlId
-var HomeRegionControl_HomeRegion = &sHomeRegionControl_HomeRegion
-var HomeRegionControl_Target = &sHomeRegionControl_Target
-var HomeRegionControl_RequestedTime = &sHomeRegionControl_RequestedTime
+var _DescribeHomeRegionControlsMaxResults = &sj0iD
 
-var _HomeRegionControls = &s_HomeRegionControls
-var _HomeRegionControls_member = &s_HomeRegionControls_member
+var _DryRun = &sr4yL
 
-var InternalServerError = &sInternalServerError
-var InternalServerError_Message = &sInternalServerError_Message
+var DryRunOperation = &sPIhu
+var DryRunOperation_Message = &shbla
 
-var InvalidInputException = &sInvalidInputException
-var InvalidInputException_Message = &sInvalidInputException_Message
+var _ErrorMessage = &suPT3
 
-var _RequestedTime = &s_RequestedTime
+var _HomeRegion = &sYs7X
 
-var _RetryAfterSeconds = &s_RetryAfterSeconds
+var HomeRegionControl = &sMbb9
+var HomeRegionControl_ControlId = &sM8VV
+var HomeRegionControl_HomeRegion = &sA25S
+var HomeRegionControl_Target = &stRVw
+var HomeRegionControl_RequestedTime = &sdtIm
 
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_Message = &sServiceUnavailableException_Message
+var _HomeRegionControls = &sRBkg
+var _HomeRegionControls_member = &s2Yy4
 
-var Target = &sTarget
-var Target_Type = &sTarget_Type
-var Target_Id = &sTarget_Id
+var InternalServerError = &sz2Rg
+var InternalServerError_Message = &smaMU
 
-var _TargetId = &s_TargetId
+var InvalidInputException = &sHciu
+var InvalidInputException_Message = &sg5db
 
-var TargetType = &sTargetType
-var TargetType_ACCOUNT = &sTargetType_ACCOUNT
+var _RequestedTime = &sA8z3
 
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_Message = &sThrottlingException_Message
-var ThrottlingException_RetryAfterSeconds = &sThrottlingException_RetryAfterSeconds
+var _RetryAfterSeconds = &sidPf
 
-var _Token = &s_Token
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Message = &sdz7I
 
-var CreateHomeRegionControlRequest = &sCreateHomeRegionControlRequest
-var CreateHomeRegionControlRequest_HomeRegion = &sCreateHomeRegionControlRequest_HomeRegion
-var CreateHomeRegionControlRequest_Target = &sCreateHomeRegionControlRequest_Target
-var CreateHomeRegionControlRequest_DryRun = &sCreateHomeRegionControlRequest_DryRun
+var Target = &sdhjO
+var Target_Type = &sfGzQ
+var Target_Id = &ss1hi
 
-var CreateHomeRegionControlResult = &sCreateHomeRegionControlResult
-var CreateHomeRegionControlResult_HomeRegionControl = &sCreateHomeRegionControlResult_HomeRegionControl
+var _TargetId = &sIs3n
 
-var DeleteHomeRegionControlRequest = &sDeleteHomeRegionControlRequest
-var DeleteHomeRegionControlRequest_ControlId = &sDeleteHomeRegionControlRequest_ControlId
+var TargetType = &sgzm5
+var TargetType_ACCOUNT = &s5ERv
 
-var DeleteHomeRegionControlResult = &sDeleteHomeRegionControlResult
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_RetryAfterSeconds = &sYM1G
 
-var DescribeHomeRegionControlsRequest = &sDescribeHomeRegionControlsRequest
-var DescribeHomeRegionControlsRequest_ControlId = &sDescribeHomeRegionControlsRequest_ControlId
-var DescribeHomeRegionControlsRequest_HomeRegion = &sDescribeHomeRegionControlsRequest_HomeRegion
-var DescribeHomeRegionControlsRequest_Target = &sDescribeHomeRegionControlsRequest_Target
-var DescribeHomeRegionControlsRequest_MaxResults = &sDescribeHomeRegionControlsRequest_MaxResults
-var DescribeHomeRegionControlsRequest_NextToken = &sDescribeHomeRegionControlsRequest_NextToken
+var _Token = &su3R1
 
-var DescribeHomeRegionControlsResult = &sDescribeHomeRegionControlsResult
-var DescribeHomeRegionControlsResult_HomeRegionControls = &sDescribeHomeRegionControlsResult_HomeRegionControls
-var DescribeHomeRegionControlsResult_NextToken = &sDescribeHomeRegionControlsResult_NextToken
+var CreateHomeRegionControlRequest = &sSgux
+var CreateHomeRegionControlRequest_HomeRegion = &s5Aif
+var CreateHomeRegionControlRequest_Target = &scPcg
+var CreateHomeRegionControlRequest_DryRun = &s6YNE
 
-var GetHomeRegionRequest = &sGetHomeRegionRequest
+var CreateHomeRegionControlResult = &sQjOF
+var CreateHomeRegionControlResult_HomeRegionControl = &s2rV0
 
-var GetHomeRegionResult = &sGetHomeRegionResult
-var GetHomeRegionResult_HomeRegion = &sGetHomeRegionResult_HomeRegion
+var DeleteHomeRegionControlRequest = &sqn5K
+var DeleteHomeRegionControlRequest_ControlId = &sgZC5
 
-var AWSMigrationHubMultiAccountService = &smithy.ServiceSchema{Schema: &s_AWSMigrationHubMultiAccountService, Version: "2019-06-30"}
+var DeleteHomeRegionControlResult = &sk5BJ
+
+var DescribeHomeRegionControlsRequest = &srrNp
+var DescribeHomeRegionControlsRequest_ControlId = &sOg1N
+var DescribeHomeRegionControlsRequest_HomeRegion = &siluT
+var DescribeHomeRegionControlsRequest_Target = &stxbQ
+var DescribeHomeRegionControlsRequest_MaxResults = &srfb3
+var DescribeHomeRegionControlsRequest_NextToken = &sb9nZ
+
+var DescribeHomeRegionControlsResult = &sX8Cn
+var DescribeHomeRegionControlsResult_HomeRegionControls = &sKKZa
+var DescribeHomeRegionControlsResult_NextToken = &sIExu
+
+var GetHomeRegionRequest = &splya
+
+var GetHomeRegionResult = &s2Brn
+var GetHomeRegionResult_HomeRegion = &sfTwz
+
+var AWSMigrationHubMultiAccountService = &smithy.ServiceSchema{Schema: &sBS77, Version: "2019-06-30"}

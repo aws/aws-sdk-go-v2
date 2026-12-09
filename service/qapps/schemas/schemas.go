@@ -7,2820 +7,2367 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateLibraryItemReview                           smithy.SchemaExtensions
-	eAssociateQAppWithUser                                smithy.SchemaExtensions
-	eBatchCreateCategory                                  smithy.SchemaExtensions
-	eBatchDeleteCategory                                  smithy.SchemaExtensions
-	eBatchUpdateCategory                                  smithy.SchemaExtensions
-	eCreateLibraryItem                                    smithy.SchemaExtensions
-	eCreatePresignedUrl                                   smithy.SchemaExtensions
-	eCreateQApp                                           smithy.SchemaExtensions
-	eDeleteLibraryItem                                    smithy.SchemaExtensions
-	eDeleteQApp                                           smithy.SchemaExtensions
-	eDescribeQAppPermissions                              smithy.SchemaExtensions
-	eDisassociateLibraryItemReview                        smithy.SchemaExtensions
-	eDisassociateQAppFromUser                             smithy.SchemaExtensions
-	eExportQAppSessionData                                smithy.SchemaExtensions
-	eGetLibraryItem                                       smithy.SchemaExtensions
-	eGetQApp                                              smithy.SchemaExtensions
-	eGetQAppSession                                       smithy.SchemaExtensions
-	eGetQAppSessionMetadata                               smithy.SchemaExtensions
-	eImportDocument                                       smithy.SchemaExtensions
-	eListCategories                                       smithy.SchemaExtensions
-	eListLibraryItems                                     smithy.SchemaExtensions
-	eListQApps                                            smithy.SchemaExtensions
-	eListQAppSessionData                                  smithy.SchemaExtensions
-	eListTagsForResource                                  smithy.SchemaExtensions
-	ePredictQApp                                          smithy.SchemaExtensions
-	eStartQAppSession                                     smithy.SchemaExtensions
-	eStopQAppSession                                      smithy.SchemaExtensions
-	eTagResource                                          smithy.SchemaExtensions
-	eUntagResource                                        smithy.SchemaExtensions
-	eUpdateLibraryItem                                    smithy.SchemaExtensions
-	eUpdateLibraryItemMetadata                            smithy.SchemaExtensions
-	eUpdateQApp                                           smithy.SchemaExtensions
-	eUpdateQAppPermissions                                smithy.SchemaExtensions
-	eUpdateQAppSession                                    smithy.SchemaExtensions
-	eUpdateQAppSessionMetadata                            smithy.SchemaExtensions
-	e_QAppsService                                        smithy.SchemaExtensions
-	eAccessDeniedException                                smithy.SchemaExtensions
-	eAccessDeniedException_message                        smithy.SchemaExtensions
-	eAction                                               smithy.SchemaExtensions
-	eAction_READ                                          smithy.SchemaExtensions
-	eAction_WRITE                                         smithy.SchemaExtensions
-	e_ActionIdentifier                                    smithy.SchemaExtensions
-	e_AmazonResourceName                                  smithy.SchemaExtensions
-	e_AppArn                                              smithy.SchemaExtensions
-	eAppDefinition                                        smithy.SchemaExtensions
-	eAppDefinition_appDefinitionVersion                   smithy.SchemaExtensions
-	eAppDefinition_cards                                  smithy.SchemaExtensions
-	eAppDefinition_canEdit                                smithy.SchemaExtensions
-	eAppDefinitionInput                                   smithy.SchemaExtensions
-	eAppDefinitionInput_cards                             smithy.SchemaExtensions
-	eAppDefinitionInput_initialPrompt                     smithy.SchemaExtensions
-	e_AppRequiredCapabilities                             smithy.SchemaExtensions
-	e_AppRequiredCapabilities_member                      smithy.SchemaExtensions
-	eAppRequiredCapability                                smithy.SchemaExtensions
-	eAppRequiredCapability_FILE_UPLOAD                    smithy.SchemaExtensions
-	eAppRequiredCapability_CREATOR_MODE                   smithy.SchemaExtensions
-	eAppRequiredCapability_RETRIEVAL_MODE                 smithy.SchemaExtensions
-	eAppRequiredCapability_PLUGIN_MODE                    smithy.SchemaExtensions
-	eAppStatus                                            smithy.SchemaExtensions
-	eAppStatus_PUBLISHED                                  smithy.SchemaExtensions
-	eAppStatus_DRAFT                                      smithy.SchemaExtensions
-	eAppStatus_DELETED                                    smithy.SchemaExtensions
-	e_AppVersion                                          smithy.SchemaExtensions
-	eAttributeFilter                                      smithy.SchemaExtensions
-	eAttributeFilter_andAllFilters                        smithy.SchemaExtensions
-	eAttributeFilter_orAllFilters                         smithy.SchemaExtensions
-	eAttributeFilter_notFilter                            smithy.SchemaExtensions
-	eAttributeFilter_equalsTo                             smithy.SchemaExtensions
-	eAttributeFilter_containsAll                          smithy.SchemaExtensions
-	eAttributeFilter_containsAny                          smithy.SchemaExtensions
-	eAttributeFilter_greaterThan                          smithy.SchemaExtensions
-	eAttributeFilter_greaterThanOrEquals                  smithy.SchemaExtensions
-	eAttributeFilter_lessThan                             smithy.SchemaExtensions
-	eAttributeFilter_lessThanOrEquals                     smithy.SchemaExtensions
-	e_AttributeFilters                                    smithy.SchemaExtensions
-	e_AttributeFilters_member                             smithy.SchemaExtensions
-	eBatchCreateCategoryInputCategory                     smithy.SchemaExtensions
-	eBatchCreateCategoryInputCategory_id                  smithy.SchemaExtensions
-	eBatchCreateCategoryInputCategory_title               smithy.SchemaExtensions
-	eBatchCreateCategoryInputCategory_color               smithy.SchemaExtensions
-	e_BatchCreateCategoryInputCategoryList                smithy.SchemaExtensions
-	e_BatchCreateCategoryInputCategoryList_member         smithy.SchemaExtensions
-	eCard                                                 smithy.SchemaExtensions
-	eCard_textInput                                       smithy.SchemaExtensions
-	eCard_qQuery                                          smithy.SchemaExtensions
-	eCard_qPlugin                                         smithy.SchemaExtensions
-	eCard_fileUpload                                      smithy.SchemaExtensions
-	eCard_formInput                                       smithy.SchemaExtensions
-	eCardInput                                            smithy.SchemaExtensions
-	eCardInput_textInput                                  smithy.SchemaExtensions
-	eCardInput_qQuery                                     smithy.SchemaExtensions
-	eCardInput_qPlugin                                    smithy.SchemaExtensions
-	eCardInput_fileUpload                                 smithy.SchemaExtensions
-	eCardInput_formInput                                  smithy.SchemaExtensions
-	e_CardList                                            smithy.SchemaExtensions
-	e_CardList_member                                     smithy.SchemaExtensions
-	e_CardModelList                                       smithy.SchemaExtensions
-	e_CardModelList_member                                smithy.SchemaExtensions
-	eCardOutputSource                                     smithy.SchemaExtensions
-	eCardOutputSource_APPROVED_SOURCES                    smithy.SchemaExtensions
-	eCardOutputSource_LLM                                 smithy.SchemaExtensions
-	eCardStatus                                           smithy.SchemaExtensions
-	eCardStatus_currentState                              smithy.SchemaExtensions
-	eCardStatus_currentValue                              smithy.SchemaExtensions
-	eCardStatus_submissions                               smithy.SchemaExtensions
-	e_CardStatusMap                                       smithy.SchemaExtensions
-	e_CardStatusMap_key                                   smithy.SchemaExtensions
-	e_CardStatusMap_value                                 smithy.SchemaExtensions
-	eCardType                                             smithy.SchemaExtensions
-	eCardType_TEXT_INPUT                                  smithy.SchemaExtensions
-	eCardType_Q_QUERY                                     smithy.SchemaExtensions
-	eCardType_FILE_UPLOAD                                 smithy.SchemaExtensions
-	eCardType_Q_PLUGIN                                    smithy.SchemaExtensions
-	eCardType_FORM_INPUT                                  smithy.SchemaExtensions
-	eCardValue                                            smithy.SchemaExtensions
-	eCardValue_cardId                                     smithy.SchemaExtensions
-	eCardValue_value                                      smithy.SchemaExtensions
-	eCardValue_submissionMutation                         smithy.SchemaExtensions
-	e_CardValueList                                       smithy.SchemaExtensions
-	e_CardValueList_member                                smithy.SchemaExtensions
-	e_CategoriesList                                      smithy.SchemaExtensions
-	e_CategoriesList_member                               smithy.SchemaExtensions
-	eCategory                                             smithy.SchemaExtensions
-	eCategory_id                                          smithy.SchemaExtensions
-	eCategory_title                                       smithy.SchemaExtensions
-	eCategory_color                                       smithy.SchemaExtensions
-	eCategory_appCount                                    smithy.SchemaExtensions
-	e_CategoryIdList                                      smithy.SchemaExtensions
-	e_CategoryIdList_member                               smithy.SchemaExtensions
-	eCategoryInput                                        smithy.SchemaExtensions
-	eCategoryInput_id                                     smithy.SchemaExtensions
-	eCategoryInput_title                                  smithy.SchemaExtensions
-	eCategoryInput_color                                  smithy.SchemaExtensions
-	e_CategoryList                                        smithy.SchemaExtensions
-	e_CategoryList_member                                 smithy.SchemaExtensions
-	e_CategoryListInput                                   smithy.SchemaExtensions
-	e_CategoryListInput_member                            smithy.SchemaExtensions
-	eConflictException                                    smithy.SchemaExtensions
-	eConflictException_message                            smithy.SchemaExtensions
-	eConflictException_resourceId                         smithy.SchemaExtensions
-	eConflictException_resourceType                       smithy.SchemaExtensions
-	eContentTooLargeException                             smithy.SchemaExtensions
-	eContentTooLargeException_message                     smithy.SchemaExtensions
-	eContentTooLargeException_resourceId                  smithy.SchemaExtensions
-	eContentTooLargeException_resourceType                smithy.SchemaExtensions
-	eConversationMessage                                  smithy.SchemaExtensions
-	eConversationMessage_body                             smithy.SchemaExtensions
-	eConversationMessage_type                             smithy.SchemaExtensions
-	e_Default                                             smithy.SchemaExtensions
-	e_DeleteCategoryInputList                             smithy.SchemaExtensions
-	e_DeleteCategoryInputList_member                      smithy.SchemaExtensions
-	e_DependencyList                                      smithy.SchemaExtensions
-	e_DependencyList_member                               smithy.SchemaExtensions
-	e_Description                                         smithy.SchemaExtensions
-	eDocumentAttribute                                    smithy.SchemaExtensions
-	eDocumentAttribute_name                               smithy.SchemaExtensions
-	eDocumentAttribute_value                              smithy.SchemaExtensions
-	e_DocumentAttributeKey                                smithy.SchemaExtensions
-	e_DocumentAttributeStringListValue                    smithy.SchemaExtensions
-	e_DocumentAttributeStringListValue_member             smithy.SchemaExtensions
-	e_DocumentAttributeStringValue                        smithy.SchemaExtensions
-	eDocumentAttributeValue                               smithy.SchemaExtensions
-	eDocumentAttributeValue_stringValue                   smithy.SchemaExtensions
-	eDocumentAttributeValue_stringListValue               smithy.SchemaExtensions
-	eDocumentAttributeValue_longValue                     smithy.SchemaExtensions
-	eDocumentAttributeValue_dateValue                     smithy.SchemaExtensions
-	eDocumentScope                                        smithy.SchemaExtensions
-	eDocumentScope_APPLICATION                            smithy.SchemaExtensions
-	eDocumentScope_SESSION                                smithy.SchemaExtensions
-	eExecutionStatus                                      smithy.SchemaExtensions
-	eExecutionStatus_IN_PROGRESS                          smithy.SchemaExtensions
-	eExecutionStatus_WAITING                              smithy.SchemaExtensions
-	eExecutionStatus_COMPLETED                            smithy.SchemaExtensions
-	eExecutionStatus_ERROR                                smithy.SchemaExtensions
-	e_Filename                                            smithy.SchemaExtensions
-	eFileUploadCard                                       smithy.SchemaExtensions
-	eFileUploadCard_id                                    smithy.SchemaExtensions
-	eFileUploadCard_title                                 smithy.SchemaExtensions
-	eFileUploadCard_dependencies                          smithy.SchemaExtensions
-	eFileUploadCard_type                                  smithy.SchemaExtensions
-	eFileUploadCard_filename                              smithy.SchemaExtensions
-	eFileUploadCard_fileId                                smithy.SchemaExtensions
-	eFileUploadCard_allowOverride                         smithy.SchemaExtensions
-	eFileUploadCardInput                                  smithy.SchemaExtensions
-	eFileUploadCardInput_title                            smithy.SchemaExtensions
-	eFileUploadCardInput_id                               smithy.SchemaExtensions
-	eFileUploadCardInput_type                             smithy.SchemaExtensions
-	eFileUploadCardInput_filename                         smithy.SchemaExtensions
-	eFileUploadCardInput_fileId                           smithy.SchemaExtensions
-	eFileUploadCardInput_allowOverride                    smithy.SchemaExtensions
-	eFormInputCard                                        smithy.SchemaExtensions
-	eFormInputCard_id                                     smithy.SchemaExtensions
-	eFormInputCard_title                                  smithy.SchemaExtensions
-	eFormInputCard_dependencies                           smithy.SchemaExtensions
-	eFormInputCard_type                                   smithy.SchemaExtensions
-	eFormInputCard_metadata                               smithy.SchemaExtensions
-	eFormInputCard_computeMode                            smithy.SchemaExtensions
-	eFormInputCardInput                                   smithy.SchemaExtensions
-	eFormInputCardInput_title                             smithy.SchemaExtensions
-	eFormInputCardInput_id                                smithy.SchemaExtensions
-	eFormInputCardInput_type                              smithy.SchemaExtensions
-	eFormInputCardInput_metadata                          smithy.SchemaExtensions
-	eFormInputCardInput_computeMode                       smithy.SchemaExtensions
-	eFormInputCardMetadata                                smithy.SchemaExtensions
-	eFormInputCardMetadata_schema                         smithy.SchemaExtensions
-	e_FormInputCardMetadataSchema                         smithy.SchemaExtensions
-	e_InitialPrompt                                       smithy.SchemaExtensions
-	eInputCardComputeMode                                 smithy.SchemaExtensions
-	eInputCardComputeMode_APPEND                          smithy.SchemaExtensions
-	eInputCardComputeMode_REPLACE                         smithy.SchemaExtensions
-	e_InstanceId                                          smithy.SchemaExtensions
-	eInternalServerException                              smithy.SchemaExtensions
-	eInternalServerException_message                      smithy.SchemaExtensions
-	eInternalServerException_retryAfterSeconds            smithy.SchemaExtensions
-	e_LibraryItemList                                     smithy.SchemaExtensions
-	e_LibraryItemList_member                              smithy.SchemaExtensions
-	eLibraryItemMember                                    smithy.SchemaExtensions
-	eLibraryItemMember_libraryItemId                      smithy.SchemaExtensions
-	eLibraryItemMember_appId                              smithy.SchemaExtensions
-	eLibraryItemMember_appVersion                         smithy.SchemaExtensions
-	eLibraryItemMember_categories                         smithy.SchemaExtensions
-	eLibraryItemMember_status                             smithy.SchemaExtensions
-	eLibraryItemMember_createdAt                          smithy.SchemaExtensions
-	eLibraryItemMember_createdBy                          smithy.SchemaExtensions
-	eLibraryItemMember_updatedAt                          smithy.SchemaExtensions
-	eLibraryItemMember_updatedBy                          smithy.SchemaExtensions
-	eLibraryItemMember_ratingCount                        smithy.SchemaExtensions
-	eLibraryItemMember_isRatedByUser                      smithy.SchemaExtensions
-	eLibraryItemMember_userCount                          smithy.SchemaExtensions
-	eLibraryItemMember_isVerified                         smithy.SchemaExtensions
-	eLibraryItemStatus                                    smithy.SchemaExtensions
-	eLibraryItemStatus_PUBLISHED                          smithy.SchemaExtensions
-	eLibraryItemStatus_DISABLED                           smithy.SchemaExtensions
-	e_Long                                                smithy.SchemaExtensions
-	e_MemoryReferenceList                                 smithy.SchemaExtensions
-	e_MemoryReferenceList_member                          smithy.SchemaExtensions
-	e_MessageList                                         smithy.SchemaExtensions
-	e_MessageList_member                                  smithy.SchemaExtensions
-	e_PageLimit                                           smithy.SchemaExtensions
-	e_PaginationToken                                     smithy.SchemaExtensions
-	ePermissionInput                                      smithy.SchemaExtensions
-	ePermissionInput_action                               smithy.SchemaExtensions
-	ePermissionInput_principal                            smithy.SchemaExtensions
-	ePermissionOutput                                     smithy.SchemaExtensions
-	ePermissionOutput_action                              smithy.SchemaExtensions
-	ePermissionOutput_principal                           smithy.SchemaExtensions
-	e_PermissionsInputList                                smithy.SchemaExtensions
-	e_PermissionsInputList_member                         smithy.SchemaExtensions
-	e_PermissionsOutputList                               smithy.SchemaExtensions
-	e_PermissionsOutputList_member                        smithy.SchemaExtensions
-	e_Placeholder                                         smithy.SchemaExtensions
-	e_PlatoString                                         smithy.SchemaExtensions
-	e_PluginId                                            smithy.SchemaExtensions
-	ePluginType                                           smithy.SchemaExtensions
-	ePluginType_SERVICE_NOW                               smithy.SchemaExtensions
-	ePluginType_SALESFORCE                                smithy.SchemaExtensions
-	ePluginType_JIRA                                      smithy.SchemaExtensions
-	ePluginType_ZENDESK                                   smithy.SchemaExtensions
-	ePluginType_CUSTOM                                    smithy.SchemaExtensions
-	ePluginType_ASANA                                     smithy.SchemaExtensions
-	ePluginType_ATLASSIAN_CONFLUENCE                      smithy.SchemaExtensions
-	ePluginType_GOOGLE_CALENDAR                           smithy.SchemaExtensions
-	ePluginType_JIRA_CLOUD                                smithy.SchemaExtensions
-	ePluginType_MICROSOFT_EXCHANGE                        smithy.SchemaExtensions
-	ePluginType_MICROSOFT_TEAMS                           smithy.SchemaExtensions
-	ePluginType_PAGERDUTY_ADVANCE                         smithy.SchemaExtensions
-	ePluginType_SALESFORCE_CRM                            smithy.SchemaExtensions
-	ePluginType_SERVICENOW_NOW_PLATFORM                   smithy.SchemaExtensions
-	ePluginType_SMARTSHEET                                smithy.SchemaExtensions
-	ePluginType_ZENDESK_SUITE                             smithy.SchemaExtensions
-	ePredictAppDefinition                                 smithy.SchemaExtensions
-	ePredictAppDefinition_title                           smithy.SchemaExtensions
-	ePredictAppDefinition_description                     smithy.SchemaExtensions
-	ePredictAppDefinition_appDefinition                   smithy.SchemaExtensions
-	ePredictQAppInputOptions                              smithy.SchemaExtensions
-	ePredictQAppInputOptions_conversation                 smithy.SchemaExtensions
-	ePredictQAppInputOptions_problemStatement             smithy.SchemaExtensions
-	e_PresignedUrlFields                                  smithy.SchemaExtensions
-	e_PresignedUrlFields_key                              smithy.SchemaExtensions
-	e_PresignedUrlFields_value                            smithy.SchemaExtensions
-	ePrincipalOutput                                      smithy.SchemaExtensions
-	ePrincipalOutput_userId                               smithy.SchemaExtensions
-	ePrincipalOutput_userType                             smithy.SchemaExtensions
-	ePrincipalOutput_email                                smithy.SchemaExtensions
-	e_Prompt                                              smithy.SchemaExtensions
-	eQAppSessionData                                      smithy.SchemaExtensions
-	eQAppSessionData_cardId                               smithy.SchemaExtensions
-	eQAppSessionData_value                                smithy.SchemaExtensions
-	eQAppSessionData_user                                 smithy.SchemaExtensions
-	eQAppSessionData_submissionId                         smithy.SchemaExtensions
-	eQAppSessionData_timestamp                            smithy.SchemaExtensions
-	e_QAppSessionDataList                                 smithy.SchemaExtensions
-	e_QAppSessionDataList_member                          smithy.SchemaExtensions
-	e_QAppsTimestamp                                      smithy.SchemaExtensions
-	eQPluginCard                                          smithy.SchemaExtensions
-	eQPluginCard_id                                       smithy.SchemaExtensions
-	eQPluginCard_title                                    smithy.SchemaExtensions
-	eQPluginCard_dependencies                             smithy.SchemaExtensions
-	eQPluginCard_type                                     smithy.SchemaExtensions
-	eQPluginCard_prompt                                   smithy.SchemaExtensions
-	eQPluginCard_pluginType                               smithy.SchemaExtensions
-	eQPluginCard_pluginId                                 smithy.SchemaExtensions
-	eQPluginCard_actionIdentifier                         smithy.SchemaExtensions
-	eQPluginCardInput                                     smithy.SchemaExtensions
-	eQPluginCardInput_title                               smithy.SchemaExtensions
-	eQPluginCardInput_id                                  smithy.SchemaExtensions
-	eQPluginCardInput_type                                smithy.SchemaExtensions
-	eQPluginCardInput_prompt                              smithy.SchemaExtensions
-	eQPluginCardInput_pluginId                            smithy.SchemaExtensions
-	eQPluginCardInput_actionIdentifier                    smithy.SchemaExtensions
-	eQQueryCard                                           smithy.SchemaExtensions
-	eQQueryCard_id                                        smithy.SchemaExtensions
-	eQQueryCard_title                                     smithy.SchemaExtensions
-	eQQueryCard_dependencies                              smithy.SchemaExtensions
-	eQQueryCard_type                                      smithy.SchemaExtensions
-	eQQueryCard_prompt                                    smithy.SchemaExtensions
-	eQQueryCard_outputSource                              smithy.SchemaExtensions
-	eQQueryCard_attributeFilter                           smithy.SchemaExtensions
-	eQQueryCard_memoryReferences                          smithy.SchemaExtensions
-	eQQueryCardInput                                      smithy.SchemaExtensions
-	eQQueryCardInput_title                                smithy.SchemaExtensions
-	eQQueryCardInput_id                                   smithy.SchemaExtensions
-	eQQueryCardInput_type                                 smithy.SchemaExtensions
-	eQQueryCardInput_prompt                               smithy.SchemaExtensions
-	eQQueryCardInput_outputSource                         smithy.SchemaExtensions
-	eQQueryCardInput_attributeFilter                      smithy.SchemaExtensions
-	eResourceNotFoundException                            smithy.SchemaExtensions
-	eResourceNotFoundException_message                    smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                 smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType               smithy.SchemaExtensions
-	eSender                                               smithy.SchemaExtensions
-	eSender_USER                                          smithy.SchemaExtensions
-	eSender_SYSTEM                                        smithy.SchemaExtensions
-	eServiceQuotaExceededException                        smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId             smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType           smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode            smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode              smithy.SchemaExtensions
-	e_SessionName                                         smithy.SchemaExtensions
-	e_SessionSharingAcceptResponses                       smithy.SchemaExtensions
-	eSessionSharingConfiguration                          smithy.SchemaExtensions
-	eSessionSharingConfiguration_enabled                  smithy.SchemaExtensions
-	eSessionSharingConfiguration_acceptResponses          smithy.SchemaExtensions
-	eSessionSharingConfiguration_revealCards              smithy.SchemaExtensions
-	e_SessionSharingEnabled                               smithy.SchemaExtensions
-	e_SessionSharingRevealCards                           smithy.SchemaExtensions
-	eSubmission                                           smithy.SchemaExtensions
-	eSubmission_value                                     smithy.SchemaExtensions
-	eSubmission_submissionId                              smithy.SchemaExtensions
-	eSubmission_timestamp                                 smithy.SchemaExtensions
-	e_SubmissionList                                      smithy.SchemaExtensions
-	e_SubmissionList_member                               smithy.SchemaExtensions
-	eSubmissionMutation                                   smithy.SchemaExtensions
-	eSubmissionMutation_submissionId                      smithy.SchemaExtensions
-	eSubmissionMutation_mutationType                      smithy.SchemaExtensions
-	eSubmissionMutationKind                               smithy.SchemaExtensions
-	eSubmissionMutationKind_edit                          smithy.SchemaExtensions
-	eSubmissionMutationKind_delete                        smithy.SchemaExtensions
-	eSubmissionMutationKind_add                           smithy.SchemaExtensions
-	e_TagKey                                              smithy.SchemaExtensions
-	e_TagKeys                                             smithy.SchemaExtensions
-	e_TagKeys_member                                      smithy.SchemaExtensions
-	e_TagMap                                              smithy.SchemaExtensions
-	e_TagMap_key                                          smithy.SchemaExtensions
-	e_TagMap_value                                        smithy.SchemaExtensions
-	e_Tags                                                smithy.SchemaExtensions
-	e_Tags_key                                            smithy.SchemaExtensions
-	e_Tags_value                                          smithy.SchemaExtensions
-	e_TagValue                                            smithy.SchemaExtensions
-	eTextInputCard                                        smithy.SchemaExtensions
-	eTextInputCard_id                                     smithy.SchemaExtensions
-	eTextInputCard_title                                  smithy.SchemaExtensions
-	eTextInputCard_dependencies                           smithy.SchemaExtensions
-	eTextInputCard_type                                   smithy.SchemaExtensions
-	eTextInputCard_placeholder                            smithy.SchemaExtensions
-	eTextInputCard_defaultValue                           smithy.SchemaExtensions
-	eTextInputCardInput                                   smithy.SchemaExtensions
-	eTextInputCardInput_title                             smithy.SchemaExtensions
-	eTextInputCardInput_id                                smithy.SchemaExtensions
-	eTextInputCardInput_type                              smithy.SchemaExtensions
-	eTextInputCardInput_placeholder                       smithy.SchemaExtensions
-	eTextInputCardInput_defaultValue                      smithy.SchemaExtensions
-	eThrottlingException                                  smithy.SchemaExtensions
-	eThrottlingException_message                          smithy.SchemaExtensions
-	eThrottlingException_serviceCode                      smithy.SchemaExtensions
-	eThrottlingException_quotaCode                        smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                smithy.SchemaExtensions
-	e_Timestamp                                           smithy.SchemaExtensions
-	e_Title                                               smithy.SchemaExtensions
-	eUnauthorizedException                                smithy.SchemaExtensions
-	eUnauthorizedException_message                        smithy.SchemaExtensions
-	eUser                                                 smithy.SchemaExtensions
-	eUser_userId                                          smithy.SchemaExtensions
-	eUserAppItem                                          smithy.SchemaExtensions
-	eUserAppItem_appId                                    smithy.SchemaExtensions
-	eUserAppItem_appArn                                   smithy.SchemaExtensions
-	eUserAppItem_title                                    smithy.SchemaExtensions
-	eUserAppItem_description                              smithy.SchemaExtensions
-	eUserAppItem_createdAt                                smithy.SchemaExtensions
-	eUserAppItem_canEdit                                  smithy.SchemaExtensions
-	eUserAppItem_status                                   smithy.SchemaExtensions
-	eUserAppItem_isVerified                               smithy.SchemaExtensions
-	e_UserAppsList                                        smithy.SchemaExtensions
-	e_UserAppsList_member                                 smithy.SchemaExtensions
-	e_UserId                                              smithy.SchemaExtensions
-	eUserType                                             smithy.SchemaExtensions
-	eUserType_OWNER                                       smithy.SchemaExtensions
-	eUserType_USER                                        smithy.SchemaExtensions
-	e_UUID                                                smithy.SchemaExtensions
-	eValidationException                                  smithy.SchemaExtensions
-	eValidationException_message                          smithy.SchemaExtensions
-	eAssociateLibraryItemReviewInput                      smithy.SchemaExtensions
-	eAssociateLibraryItemReviewInput_instanceId           smithy.SchemaExtensions
-	eAssociateLibraryItemReviewInput_libraryItemId        smithy.SchemaExtensions
-	eAssociateQAppWithUserInput                           smithy.SchemaExtensions
-	eAssociateQAppWithUserInput_instanceId                smithy.SchemaExtensions
-	eAssociateQAppWithUserInput_appId                     smithy.SchemaExtensions
-	eBatchCreateCategoryInput                             smithy.SchemaExtensions
-	eBatchCreateCategoryInput_instanceId                  smithy.SchemaExtensions
-	eBatchCreateCategoryInput_categories                  smithy.SchemaExtensions
-	eBatchDeleteCategoryInput                             smithy.SchemaExtensions
-	eBatchDeleteCategoryInput_instanceId                  smithy.SchemaExtensions
-	eBatchDeleteCategoryInput_categories                  smithy.SchemaExtensions
-	eBatchUpdateCategoryInput                             smithy.SchemaExtensions
-	eBatchUpdateCategoryInput_instanceId                  smithy.SchemaExtensions
-	eBatchUpdateCategoryInput_categories                  smithy.SchemaExtensions
-	eCreateLibraryItemInput                               smithy.SchemaExtensions
-	eCreateLibraryItemInput_instanceId                    smithy.SchemaExtensions
-	eCreateLibraryItemInput_appId                         smithy.SchemaExtensions
-	eCreateLibraryItemInput_appVersion                    smithy.SchemaExtensions
-	eCreateLibraryItemInput_categories                    smithy.SchemaExtensions
-	eCreateLibraryItemOutput                              smithy.SchemaExtensions
-	eCreateLibraryItemOutput_libraryItemId                smithy.SchemaExtensions
-	eCreateLibraryItemOutput_status                       smithy.SchemaExtensions
-	eCreateLibraryItemOutput_createdAt                    smithy.SchemaExtensions
-	eCreateLibraryItemOutput_createdBy                    smithy.SchemaExtensions
-	eCreateLibraryItemOutput_updatedAt                    smithy.SchemaExtensions
-	eCreateLibraryItemOutput_updatedBy                    smithy.SchemaExtensions
-	eCreateLibraryItemOutput_ratingCount                  smithy.SchemaExtensions
-	eCreateLibraryItemOutput_isVerified                   smithy.SchemaExtensions
-	eCreatePresignedUrlInput                              smithy.SchemaExtensions
-	eCreatePresignedUrlInput_instanceId                   smithy.SchemaExtensions
-	eCreatePresignedUrlInput_cardId                       smithy.SchemaExtensions
-	eCreatePresignedUrlInput_appId                        smithy.SchemaExtensions
-	eCreatePresignedUrlInput_fileContentsSha256           smithy.SchemaExtensions
-	eCreatePresignedUrlInput_fileName                     smithy.SchemaExtensions
-	eCreatePresignedUrlInput_scope                        smithy.SchemaExtensions
-	eCreatePresignedUrlInput_sessionId                    smithy.SchemaExtensions
-	eCreatePresignedUrlOutput                             smithy.SchemaExtensions
-	eCreatePresignedUrlOutput_fileId                      smithy.SchemaExtensions
-	eCreatePresignedUrlOutput_presignedUrl                smithy.SchemaExtensions
-	eCreatePresignedUrlOutput_presignedUrlFields          smithy.SchemaExtensions
-	eCreatePresignedUrlOutput_presignedUrlExpiration      smithy.SchemaExtensions
-	eCreateQAppInput                                      smithy.SchemaExtensions
-	eCreateQAppInput_instanceId                           smithy.SchemaExtensions
-	eCreateQAppInput_title                                smithy.SchemaExtensions
-	eCreateQAppInput_description                          smithy.SchemaExtensions
-	eCreateQAppInput_appDefinition                        smithy.SchemaExtensions
-	eCreateQAppInput_tags                                 smithy.SchemaExtensions
-	eCreateQAppOutput                                     smithy.SchemaExtensions
-	eCreateQAppOutput_appId                               smithy.SchemaExtensions
-	eCreateQAppOutput_appArn                              smithy.SchemaExtensions
-	eCreateQAppOutput_title                               smithy.SchemaExtensions
-	eCreateQAppOutput_description                         smithy.SchemaExtensions
-	eCreateQAppOutput_initialPrompt                       smithy.SchemaExtensions
-	eCreateQAppOutput_appVersion                          smithy.SchemaExtensions
-	eCreateQAppOutput_status                              smithy.SchemaExtensions
-	eCreateQAppOutput_createdAt                           smithy.SchemaExtensions
-	eCreateQAppOutput_createdBy                           smithy.SchemaExtensions
-	eCreateQAppOutput_updatedAt                           smithy.SchemaExtensions
-	eCreateQAppOutput_updatedBy                           smithy.SchemaExtensions
-	eCreateQAppOutput_requiredCapabilities                smithy.SchemaExtensions
-	eDeleteLibraryItemInput                               smithy.SchemaExtensions
-	eDeleteLibraryItemInput_instanceId                    smithy.SchemaExtensions
-	eDeleteLibraryItemInput_libraryItemId                 smithy.SchemaExtensions
-	eDeleteQAppInput                                      smithy.SchemaExtensions
-	eDeleteQAppInput_instanceId                           smithy.SchemaExtensions
-	eDeleteQAppInput_appId                                smithy.SchemaExtensions
-	eDescribeQAppPermissionsInput                         smithy.SchemaExtensions
-	eDescribeQAppPermissionsInput_instanceId              smithy.SchemaExtensions
-	eDescribeQAppPermissionsInput_appId                   smithy.SchemaExtensions
-	eDescribeQAppPermissionsOutput                        smithy.SchemaExtensions
-	eDescribeQAppPermissionsOutput_resourceArn            smithy.SchemaExtensions
-	eDescribeQAppPermissionsOutput_appId                  smithy.SchemaExtensions
-	eDescribeQAppPermissionsOutput_permissions            smithy.SchemaExtensions
-	eDisassociateLibraryItemReviewInput                   smithy.SchemaExtensions
-	eDisassociateLibraryItemReviewInput_instanceId        smithy.SchemaExtensions
-	eDisassociateLibraryItemReviewInput_libraryItemId     smithy.SchemaExtensions
-	eDisassociateQAppFromUserInput                        smithy.SchemaExtensions
-	eDisassociateQAppFromUserInput_instanceId             smithy.SchemaExtensions
-	eDisassociateQAppFromUserInput_appId                  smithy.SchemaExtensions
-	eExportQAppSessionDataInput                           smithy.SchemaExtensions
-	eExportQAppSessionDataInput_instanceId                smithy.SchemaExtensions
-	eExportQAppSessionDataInput_sessionId                 smithy.SchemaExtensions
-	eExportQAppSessionDataOutput                          smithy.SchemaExtensions
-	eExportQAppSessionDataOutput_csvFileLink              smithy.SchemaExtensions
-	eExportQAppSessionDataOutput_expiresAt                smithy.SchemaExtensions
-	eExportQAppSessionDataOutput_sessionArn               smithy.SchemaExtensions
-	eGetLibraryItemInput                                  smithy.SchemaExtensions
-	eGetLibraryItemInput_instanceId                       smithy.SchemaExtensions
-	eGetLibraryItemInput_libraryItemId                    smithy.SchemaExtensions
-	eGetLibraryItemInput_appId                            smithy.SchemaExtensions
-	eGetLibraryItemOutput                                 smithy.SchemaExtensions
-	eGetLibraryItemOutput_libraryItemId                   smithy.SchemaExtensions
-	eGetLibraryItemOutput_appId                           smithy.SchemaExtensions
-	eGetLibraryItemOutput_appVersion                      smithy.SchemaExtensions
-	eGetLibraryItemOutput_categories                      smithy.SchemaExtensions
-	eGetLibraryItemOutput_status                          smithy.SchemaExtensions
-	eGetLibraryItemOutput_createdAt                       smithy.SchemaExtensions
-	eGetLibraryItemOutput_createdBy                       smithy.SchemaExtensions
-	eGetLibraryItemOutput_updatedAt                       smithy.SchemaExtensions
-	eGetLibraryItemOutput_updatedBy                       smithy.SchemaExtensions
-	eGetLibraryItemOutput_ratingCount                     smithy.SchemaExtensions
-	eGetLibraryItemOutput_isRatedByUser                   smithy.SchemaExtensions
-	eGetLibraryItemOutput_userCount                       smithy.SchemaExtensions
-	eGetLibraryItemOutput_isVerified                      smithy.SchemaExtensions
-	eGetQAppInput                                         smithy.SchemaExtensions
-	eGetQAppInput_instanceId                              smithy.SchemaExtensions
-	eGetQAppInput_appId                                   smithy.SchemaExtensions
-	eGetQAppInput_appVersion                              smithy.SchemaExtensions
-	eGetQAppOutput                                        smithy.SchemaExtensions
-	eGetQAppOutput_appId                                  smithy.SchemaExtensions
-	eGetQAppOutput_appArn                                 smithy.SchemaExtensions
-	eGetQAppOutput_title                                  smithy.SchemaExtensions
-	eGetQAppOutput_description                            smithy.SchemaExtensions
-	eGetQAppOutput_initialPrompt                          smithy.SchemaExtensions
-	eGetQAppOutput_appVersion                             smithy.SchemaExtensions
-	eGetQAppOutput_status                                 smithy.SchemaExtensions
-	eGetQAppOutput_createdAt                              smithy.SchemaExtensions
-	eGetQAppOutput_createdBy                              smithy.SchemaExtensions
-	eGetQAppOutput_updatedAt                              smithy.SchemaExtensions
-	eGetQAppOutput_updatedBy                              smithy.SchemaExtensions
-	eGetQAppOutput_requiredCapabilities                   smithy.SchemaExtensions
-	eGetQAppOutput_appDefinition                          smithy.SchemaExtensions
-	eGetQAppSessionInput                                  smithy.SchemaExtensions
-	eGetQAppSessionInput_instanceId                       smithy.SchemaExtensions
-	eGetQAppSessionInput_sessionId                        smithy.SchemaExtensions
-	eGetQAppSessionMetadataInput                          smithy.SchemaExtensions
-	eGetQAppSessionMetadataInput_instanceId               smithy.SchemaExtensions
-	eGetQAppSessionMetadataInput_sessionId                smithy.SchemaExtensions
-	eGetQAppSessionMetadataOutput                         smithy.SchemaExtensions
-	eGetQAppSessionMetadataOutput_sessionId               smithy.SchemaExtensions
-	eGetQAppSessionMetadataOutput_sessionArn              smithy.SchemaExtensions
-	eGetQAppSessionMetadataOutput_sessionName             smithy.SchemaExtensions
-	eGetQAppSessionMetadataOutput_sharingConfiguration    smithy.SchemaExtensions
-	eGetQAppSessionMetadataOutput_sessionOwner            smithy.SchemaExtensions
-	eGetQAppSessionOutput                                 smithy.SchemaExtensions
-	eGetQAppSessionOutput_sessionId                       smithy.SchemaExtensions
-	eGetQAppSessionOutput_sessionArn                      smithy.SchemaExtensions
-	eGetQAppSessionOutput_sessionName                     smithy.SchemaExtensions
-	eGetQAppSessionOutput_appVersion                      smithy.SchemaExtensions
-	eGetQAppSessionOutput_latestPublishedAppVersion       smithy.SchemaExtensions
-	eGetQAppSessionOutput_status                          smithy.SchemaExtensions
-	eGetQAppSessionOutput_cardStatus                      smithy.SchemaExtensions
-	eGetQAppSessionOutput_userIsHost                      smithy.SchemaExtensions
-	eImportDocumentInput                                  smithy.SchemaExtensions
-	eImportDocumentInput_instanceId                       smithy.SchemaExtensions
-	eImportDocumentInput_cardId                           smithy.SchemaExtensions
-	eImportDocumentInput_appId                            smithy.SchemaExtensions
-	eImportDocumentInput_fileContentsBase64               smithy.SchemaExtensions
-	eImportDocumentInput_fileName                         smithy.SchemaExtensions
-	eImportDocumentInput_scope                            smithy.SchemaExtensions
-	eImportDocumentInput_sessionId                        smithy.SchemaExtensions
-	eImportDocumentOutput                                 smithy.SchemaExtensions
-	eImportDocumentOutput_fileId                          smithy.SchemaExtensions
-	eListCategoriesInput                                  smithy.SchemaExtensions
-	eListCategoriesInput_instanceId                       smithy.SchemaExtensions
-	eListCategoriesOutput                                 smithy.SchemaExtensions
-	eListCategoriesOutput_categories                      smithy.SchemaExtensions
-	eListLibraryItemsInput                                smithy.SchemaExtensions
-	eListLibraryItemsInput_instanceId                     smithy.SchemaExtensions
-	eListLibraryItemsInput_limit                          smithy.SchemaExtensions
-	eListLibraryItemsInput_nextToken                      smithy.SchemaExtensions
-	eListLibraryItemsInput_categoryId                     smithy.SchemaExtensions
-	eListLibraryItemsOutput                               smithy.SchemaExtensions
-	eListLibraryItemsOutput_libraryItems                  smithy.SchemaExtensions
-	eListLibraryItemsOutput_nextToken                     smithy.SchemaExtensions
-	eListQAppSessionDataInput                             smithy.SchemaExtensions
-	eListQAppSessionDataInput_instanceId                  smithy.SchemaExtensions
-	eListQAppSessionDataInput_sessionId                   smithy.SchemaExtensions
-	eListQAppSessionDataOutput                            smithy.SchemaExtensions
-	eListQAppSessionDataOutput_sessionId                  smithy.SchemaExtensions
-	eListQAppSessionDataOutput_sessionArn                 smithy.SchemaExtensions
-	eListQAppSessionDataOutput_sessionData                smithy.SchemaExtensions
-	eListQAppSessionDataOutput_nextToken                  smithy.SchemaExtensions
-	eListQAppsInput                                       smithy.SchemaExtensions
-	eListQAppsInput_instanceId                            smithy.SchemaExtensions
-	eListQAppsInput_limit                                 smithy.SchemaExtensions
-	eListQAppsInput_nextToken                             smithy.SchemaExtensions
-	eListQAppsOutput                                      smithy.SchemaExtensions
-	eListQAppsOutput_apps                                 smithy.SchemaExtensions
-	eListQAppsOutput_nextToken                            smithy.SchemaExtensions
-	eListTagsForResourceRequest                           smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceARN               smithy.SchemaExtensions
-	eListTagsForResourceResponse                          smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                     smithy.SchemaExtensions
-	ePredictQAppInput                                     smithy.SchemaExtensions
-	ePredictQAppInput_instanceId                          smithy.SchemaExtensions
-	ePredictQAppInput_options                             smithy.SchemaExtensions
-	ePredictQAppOutput                                    smithy.SchemaExtensions
-	ePredictQAppOutput_app                                smithy.SchemaExtensions
-	ePredictQAppOutput_problemStatement                   smithy.SchemaExtensions
-	eStartQAppSessionInput                                smithy.SchemaExtensions
-	eStartQAppSessionInput_instanceId                     smithy.SchemaExtensions
-	eStartQAppSessionInput_appId                          smithy.SchemaExtensions
-	eStartQAppSessionInput_appVersion                     smithy.SchemaExtensions
-	eStartQAppSessionInput_initialValues                  smithy.SchemaExtensions
-	eStartQAppSessionInput_sessionId                      smithy.SchemaExtensions
-	eStartQAppSessionInput_tags                           smithy.SchemaExtensions
-	eStartQAppSessionOutput                               smithy.SchemaExtensions
-	eStartQAppSessionOutput_sessionId                     smithy.SchemaExtensions
-	eStartQAppSessionOutput_sessionArn                    smithy.SchemaExtensions
-	eStopQAppSessionInput                                 smithy.SchemaExtensions
-	eStopQAppSessionInput_instanceId                      smithy.SchemaExtensions
-	eStopQAppSessionInput_sessionId                       smithy.SchemaExtensions
-	eTagResourceRequest                                   smithy.SchemaExtensions
-	eTagResourceRequest_resourceARN                       smithy.SchemaExtensions
-	eTagResourceRequest_tags                              smithy.SchemaExtensions
-	eTagResourceResponse                                  smithy.SchemaExtensions
-	eUntagResourceRequest                                 smithy.SchemaExtensions
-	eUntagResourceRequest_resourceARN                     smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                         smithy.SchemaExtensions
-	eUntagResourceResponse                                smithy.SchemaExtensions
-	eUpdateLibraryItemInput                               smithy.SchemaExtensions
-	eUpdateLibraryItemInput_instanceId                    smithy.SchemaExtensions
-	eUpdateLibraryItemInput_libraryItemId                 smithy.SchemaExtensions
-	eUpdateLibraryItemInput_status                        smithy.SchemaExtensions
-	eUpdateLibraryItemInput_categories                    smithy.SchemaExtensions
-	eUpdateLibraryItemMetadataInput                       smithy.SchemaExtensions
-	eUpdateLibraryItemMetadataInput_instanceId            smithy.SchemaExtensions
-	eUpdateLibraryItemMetadataInput_libraryItemId         smithy.SchemaExtensions
-	eUpdateLibraryItemMetadataInput_isVerified            smithy.SchemaExtensions
-	eUpdateLibraryItemOutput                              smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_libraryItemId                smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_appId                        smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_appVersion                   smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_categories                   smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_status                       smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_createdAt                    smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_createdBy                    smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_updatedAt                    smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_updatedBy                    smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_ratingCount                  smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_isRatedByUser                smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_userCount                    smithy.SchemaExtensions
-	eUpdateLibraryItemOutput_isVerified                   smithy.SchemaExtensions
-	eUpdateQAppInput                                      smithy.SchemaExtensions
-	eUpdateQAppInput_instanceId                           smithy.SchemaExtensions
-	eUpdateQAppInput_appId                                smithy.SchemaExtensions
-	eUpdateQAppInput_title                                smithy.SchemaExtensions
-	eUpdateQAppInput_description                          smithy.SchemaExtensions
-	eUpdateQAppInput_appDefinition                        smithy.SchemaExtensions
-	eUpdateQAppOutput                                     smithy.SchemaExtensions
-	eUpdateQAppOutput_appId                               smithy.SchemaExtensions
-	eUpdateQAppOutput_appArn                              smithy.SchemaExtensions
-	eUpdateQAppOutput_title                               smithy.SchemaExtensions
-	eUpdateQAppOutput_description                         smithy.SchemaExtensions
-	eUpdateQAppOutput_initialPrompt                       smithy.SchemaExtensions
-	eUpdateQAppOutput_appVersion                          smithy.SchemaExtensions
-	eUpdateQAppOutput_status                              smithy.SchemaExtensions
-	eUpdateQAppOutput_createdAt                           smithy.SchemaExtensions
-	eUpdateQAppOutput_createdBy                           smithy.SchemaExtensions
-	eUpdateQAppOutput_updatedAt                           smithy.SchemaExtensions
-	eUpdateQAppOutput_updatedBy                           smithy.SchemaExtensions
-	eUpdateQAppOutput_requiredCapabilities                smithy.SchemaExtensions
-	eUpdateQAppPermissionsInput                           smithy.SchemaExtensions
-	eUpdateQAppPermissionsInput_instanceId                smithy.SchemaExtensions
-	eUpdateQAppPermissionsInput_appId                     smithy.SchemaExtensions
-	eUpdateQAppPermissionsInput_grantPermissions          smithy.SchemaExtensions
-	eUpdateQAppPermissionsInput_revokePermissions         smithy.SchemaExtensions
-	eUpdateQAppPermissionsOutput                          smithy.SchemaExtensions
-	eUpdateQAppPermissionsOutput_resourceArn              smithy.SchemaExtensions
-	eUpdateQAppPermissionsOutput_appId                    smithy.SchemaExtensions
-	eUpdateQAppPermissionsOutput_permissions              smithy.SchemaExtensions
-	eUpdateQAppSessionInput                               smithy.SchemaExtensions
-	eUpdateQAppSessionInput_instanceId                    smithy.SchemaExtensions
-	eUpdateQAppSessionInput_sessionId                     smithy.SchemaExtensions
-	eUpdateQAppSessionInput_values                        smithy.SchemaExtensions
-	eUpdateQAppSessionMetadataInput                       smithy.SchemaExtensions
-	eUpdateQAppSessionMetadataInput_instanceId            smithy.SchemaExtensions
-	eUpdateQAppSessionMetadataInput_sessionId             smithy.SchemaExtensions
-	eUpdateQAppSessionMetadataInput_sessionName           smithy.SchemaExtensions
-	eUpdateQAppSessionMetadataInput_sharingConfiguration  smithy.SchemaExtensions
-	eUpdateQAppSessionMetadataOutput                      smithy.SchemaExtensions
-	eUpdateQAppSessionMetadataOutput_sessionId            smithy.SchemaExtensions
-	eUpdateQAppSessionMetadataOutput_sessionArn           smithy.SchemaExtensions
-	eUpdateQAppSessionMetadataOutput_sessionName          smithy.SchemaExtensions
-	eUpdateQAppSessionMetadataOutput_sharingConfiguration smithy.SchemaExtensions
-	eUpdateQAppSessionOutput                              smithy.SchemaExtensions
-	eUpdateQAppSessionOutput_sessionId                    smithy.SchemaExtensions
-	eUpdateQAppSessionOutput_sessionArn                   smithy.SchemaExtensions
+const ns = "com.amazonaws.qapps"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAssociateLibraryItemReview            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AssociateLibraryItemReview"}
-	iAssociateQAppWithUser                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AssociateQAppWithUser"}
-	iBatchCreateCategory                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "BatchCreateCategory"}
-	iBatchDeleteCategory                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "BatchDeleteCategory"}
-	iBatchUpdateCategory                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "BatchUpdateCategory"}
-	iCreateLibraryItem                     = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CreateLibraryItem"}
-	iCreatePresignedUrl                    = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CreatePresignedUrl"}
-	iCreateQApp                            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CreateQApp"}
-	iDeleteLibraryItem                     = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DeleteLibraryItem"}
-	iDeleteQApp                            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DeleteQApp"}
-	iDescribeQAppPermissions               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DescribeQAppPermissions"}
-	iDisassociateLibraryItemReview         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DisassociateLibraryItemReview"}
-	iDisassociateQAppFromUser              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DisassociateQAppFromUser"}
-	iExportQAppSessionData                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ExportQAppSessionData"}
-	iGetLibraryItem                        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "GetLibraryItem"}
-	iGetQApp                               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "GetQApp"}
-	iGetQAppSession                        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "GetQAppSession"}
-	iGetQAppSessionMetadata                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "GetQAppSessionMetadata"}
-	iImportDocument                        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ImportDocument"}
-	iListCategories                        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListCategories"}
-	iListLibraryItems                      = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListLibraryItems"}
-	iListQApps                             = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListQApps"}
-	iListQAppSessionData                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListQAppSessionData"}
-	iListTagsForResource                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListTagsForResource"}
-	iPredictQApp                           = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PredictQApp"}
-	iStartQAppSession                      = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "StartQAppSession"}
-	iStopQAppSession                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "StopQAppSession"}
-	iTagResource                           = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "TagResource"}
-	iUntagResource                         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UntagResource"}
-	iUpdateLibraryItem                     = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateLibraryItem"}
-	iUpdateLibraryItemMetadata             = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateLibraryItemMetadata"}
-	iUpdateQApp                            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateQApp"}
-	iUpdateQAppPermissions                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateQAppPermissions"}
-	iUpdateQAppSession                     = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateQAppSession"}
-	iUpdateQAppSessionMetadata             = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateQAppSessionMetadata"}
-	i_QAppsService                         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "QAppsService"}
-	iAccessDeniedException                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AccessDeniedException"}
-	iAction                                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Action"}
-	i_ActionIdentifier                     = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ActionIdentifier"}
-	i_AmazonResourceName                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AmazonResourceName"}
-	i_AppArn                               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AppArn"}
-	iAppDefinition                         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AppDefinition"}
-	iAppDefinitionInput                    = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AppDefinitionInput"}
-	i_AppRequiredCapabilities              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AppRequiredCapabilities"}
-	iAppRequiredCapability                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AppRequiredCapability"}
-	iAppStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AppStatus"}
-	i_AppVersion                           = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AppVersion"}
-	iAttributeFilter                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AttributeFilter"}
-	i_AttributeFilters                     = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AttributeFilters"}
-	iBatchCreateCategoryInputCategory      = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "BatchCreateCategoryInputCategory"}
-	i_BatchCreateCategoryInputCategoryList = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "BatchCreateCategoryInputCategoryList"}
-	iCard                                  = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Card"}
-	iCardInput                             = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CardInput"}
-	i_CardList                             = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CardList"}
-	i_CardModelList                        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CardModelList"}
-	iCardOutputSource                      = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CardOutputSource"}
-	iCardStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CardStatus"}
-	i_CardStatusMap                        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CardStatusMap"}
-	iCardType                              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CardType"}
-	iCardValue                             = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CardValue"}
-	i_CardValueList                        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CardValueList"}
-	i_CategoriesList                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CategoriesList"}
-	iCategory                              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Category"}
-	i_CategoryIdList                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CategoryIdList"}
-	iCategoryInput                         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CategoryInput"}
-	i_CategoryList                         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CategoryList"}
-	i_CategoryListInput                    = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CategoryListInput"}
-	iConflictException                     = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ConflictException"}
-	iContentTooLargeException              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ContentTooLargeException"}
-	iConversationMessage                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ConversationMessage"}
-	i_Default                              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Default"}
-	i_DeleteCategoryInputList              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DeleteCategoryInputList"}
-	i_DependencyList                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DependencyList"}
-	i_Description                          = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Description"}
-	iDocumentAttribute                     = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DocumentAttribute"}
-	i_DocumentAttributeKey                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DocumentAttributeKey"}
-	i_DocumentAttributeStringListValue     = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DocumentAttributeStringListValue"}
-	i_DocumentAttributeStringValue         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DocumentAttributeStringValue"}
-	iDocumentAttributeValue                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DocumentAttributeValue"}
-	iDocumentScope                         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DocumentScope"}
-	iExecutionStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ExecutionStatus"}
-	i_Filename                             = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Filename"}
-	iFileUploadCard                        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "FileUploadCard"}
-	iFileUploadCardInput                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "FileUploadCardInput"}
-	iFormInputCard                         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "FormInputCard"}
-	iFormInputCardInput                    = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "FormInputCardInput"}
-	iFormInputCardMetadata                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "FormInputCardMetadata"}
-	i_FormInputCardMetadataSchema          = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "FormInputCardMetadataSchema"}
-	i_InitialPrompt                        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "InitialPrompt"}
-	iInputCardComputeMode                  = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "InputCardComputeMode"}
-	i_InstanceId                           = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "InstanceId"}
-	iInternalServerException               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "InternalServerException"}
-	i_LibraryItemList                      = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "LibraryItemList"}
-	iLibraryItemMember                     = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "LibraryItemMember"}
-	iLibraryItemStatus                     = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "LibraryItemStatus"}
-	i_Long                                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Long"}
-	i_MemoryReferenceList                  = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "MemoryReferenceList"}
-	i_MessageList                          = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "MessageList"}
-	i_PageLimit                            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PageLimit"}
-	i_PaginationToken                      = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PaginationToken"}
-	iPermissionInput                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PermissionInput"}
-	iPermissionOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PermissionOutput"}
-	i_PermissionsInputList                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PermissionsInputList"}
-	i_PermissionsOutputList                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PermissionsOutputList"}
-	i_Placeholder                          = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Placeholder"}
-	i_PlatoString                          = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PlatoString"}
-	i_PluginId                             = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PluginId"}
-	iPluginType                            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PluginType"}
-	iPredictAppDefinition                  = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PredictAppDefinition"}
-	iPredictQAppInputOptions               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PredictQAppInputOptions"}
-	i_PresignedUrlFields                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PresignedUrlFields"}
-	iPrincipalOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PrincipalOutput"}
-	i_Prompt                               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Prompt"}
-	iQAppSessionData                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "QAppSessionData"}
-	i_QAppSessionDataList                  = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "QAppSessionDataList"}
-	i_QAppsTimestamp                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "QAppsTimestamp"}
-	iQPluginCard                           = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "QPluginCard"}
-	iQPluginCardInput                      = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "QPluginCardInput"}
-	iQQueryCard                            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "QQueryCard"}
-	iQQueryCardInput                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "QQueryCardInput"}
-	iResourceNotFoundException             = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ResourceNotFoundException"}
-	iSender                                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Sender"}
-	iServiceQuotaExceededException         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ServiceQuotaExceededException"}
-	i_SessionName                          = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "SessionName"}
-	i_SessionSharingAcceptResponses        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "SessionSharingAcceptResponses"}
-	iSessionSharingConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "SessionSharingConfiguration"}
-	i_SessionSharingEnabled                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "SessionSharingEnabled"}
-	i_SessionSharingRevealCards            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "SessionSharingRevealCards"}
-	iSubmission                            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Submission"}
-	i_SubmissionList                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "SubmissionList"}
-	iSubmissionMutation                    = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "SubmissionMutation"}
-	iSubmissionMutationKind                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "SubmissionMutationKind"}
-	i_TagKey                               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "TagKey"}
-	i_TagKeys                              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "TagKeys"}
-	i_TagMap                               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "TagMap"}
-	i_Tags                                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Tags"}
-	i_TagValue                             = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "TagValue"}
-	iTextInputCard                         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "TextInputCard"}
-	iTextInputCardInput                    = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "TextInputCardInput"}
-	iThrottlingException                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ThrottlingException"}
-	i_Timestamp                            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Timestamp"}
-	i_Title                                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "Title"}
-	iUnauthorizedException                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UnauthorizedException"}
-	iUser                                  = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "User"}
-	iUserAppItem                           = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UserAppItem"}
-	i_UserAppsList                         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UserAppsList"}
-	i_UserId                               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UserId"}
-	iUserType                              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UserType"}
-	i_UUID                                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UUID"}
-	iValidationException                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ValidationException"}
-	iAssociateLibraryItemReviewInput       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AssociateLibraryItemReviewInput"}
-	iAssociateQAppWithUserInput            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "AssociateQAppWithUserInput"}
-	iBatchCreateCategoryInput              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "BatchCreateCategoryInput"}
-	iBatchDeleteCategoryInput              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "BatchDeleteCategoryInput"}
-	iBatchUpdateCategoryInput              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "BatchUpdateCategoryInput"}
-	iCreateLibraryItemInput                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CreateLibraryItemInput"}
-	iCreateLibraryItemOutput               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CreateLibraryItemOutput"}
-	iCreatePresignedUrlInput               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CreatePresignedUrlInput"}
-	iCreatePresignedUrlOutput              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CreatePresignedUrlOutput"}
-	iCreateQAppInput                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CreateQAppInput"}
-	iCreateQAppOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "CreateQAppOutput"}
-	iDeleteLibraryItemInput                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DeleteLibraryItemInput"}
-	iDeleteQAppInput                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DeleteQAppInput"}
-	iDescribeQAppPermissionsInput          = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DescribeQAppPermissionsInput"}
-	iDescribeQAppPermissionsOutput         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DescribeQAppPermissionsOutput"}
-	iDisassociateLibraryItemReviewInput    = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DisassociateLibraryItemReviewInput"}
-	iDisassociateQAppFromUserInput         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "DisassociateQAppFromUserInput"}
-	iExportQAppSessionDataInput            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ExportQAppSessionDataInput"}
-	iExportQAppSessionDataOutput           = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ExportQAppSessionDataOutput"}
-	iGetLibraryItemInput                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "GetLibraryItemInput"}
-	iGetLibraryItemOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "GetLibraryItemOutput"}
-	iGetQAppInput                          = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "GetQAppInput"}
-	iGetQAppOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "GetQAppOutput"}
-	iGetQAppSessionInput                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "GetQAppSessionInput"}
-	iGetQAppSessionMetadataInput           = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "GetQAppSessionMetadataInput"}
-	iGetQAppSessionMetadataOutput          = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "GetQAppSessionMetadataOutput"}
-	iGetQAppSessionOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "GetQAppSessionOutput"}
-	iImportDocumentInput                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ImportDocumentInput"}
-	iImportDocumentOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ImportDocumentOutput"}
-	iListCategoriesInput                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListCategoriesInput"}
-	iListCategoriesOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListCategoriesOutput"}
-	iListLibraryItemsInput                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListLibraryItemsInput"}
-	iListLibraryItemsOutput                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListLibraryItemsOutput"}
-	iListQAppSessionDataInput              = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListQAppSessionDataInput"}
-	iListQAppSessionDataOutput             = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListQAppSessionDataOutput"}
-	iListQAppsInput                        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListQAppsInput"}
-	iListQAppsOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListQAppsOutput"}
-	iListTagsForResourceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "ListTagsForResourceResponse"}
-	iPredictQAppInput                      = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PredictQAppInput"}
-	iPredictQAppOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "PredictQAppOutput"}
-	iStartQAppSessionInput                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "StartQAppSessionInput"}
-	iStartQAppSessionOutput                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "StartQAppSessionOutput"}
-	iStopQAppSessionInput                  = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "StopQAppSessionInput"}
-	iTagResourceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "TagResourceRequest"}
-	iTagResourceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "TagResourceResponse"}
-	iUntagResourceRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UntagResourceResponse"}
-	iUpdateLibraryItemInput                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateLibraryItemInput"}
-	iUpdateLibraryItemMetadataInput        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateLibraryItemMetadataInput"}
-	iUpdateLibraryItemOutput               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateLibraryItemOutput"}
-	iUpdateQAppInput                       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateQAppInput"}
-	iUpdateQAppOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateQAppOutput"}
-	iUpdateQAppPermissionsInput            = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateQAppPermissionsInput"}
-	iUpdateQAppPermissionsOutput           = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateQAppPermissionsOutput"}
-	iUpdateQAppSessionInput                = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateQAppSessionInput"}
-	iUpdateQAppSessionMetadataInput        = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateQAppSessionMetadataInput"}
-	iUpdateQAppSessionMetadataOutput       = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateQAppSessionMetadataOutput"}
-	iUpdateQAppSessionOutput               = smithy.ShapeName{Namespace: "com.amazonaws.qapps", Name: "UpdateQAppSessionOutput"}
-	pString                                = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pBoolean                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pInteger                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pDocument                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eQfvN,
+	eZ70b,
+	e86sv,
+	eOGcH,
+	eF2P0,
+	eq9GJ,
+	eVKpT,
+	ea1iq,
+	eQLMO,
+	eIqVw,
+	eEETL,
+	erBGM,
+	e2kpD,
+	eWfUm,
+	ehw20,
+	eG1bI,
+	eCpFL,
+	eZREv,
+	eLORx,
+	epCLv,
+	exl67,
+	edvMW,
+	evrkl,
+	eM9Sf,
+	efxBV,
+	eczpv,
+	ev8Gy,
+	eTF9d,
+	edZFM,
+	ekmsP,
+	eLSNv,
+	eAAu7,
+	e9DPz,
+	eobeO,
+	eeKyQ,
+	eGdjo,
+	erhKV, eeVOu,
+	ewjkT, eRMPf, eoE5V,
+	eTarC,
+	e5dau,
+	evBkB,
+	eIsmx, ewkQL, enaSW, eP3lg,
+	elG9M, emJil, e5MPN,
+	eufaJ, eKqcp,
+	eU7RV, erGuh, eKMIw, eSVDW, etHxq,
+	eWIwX, eBOe5, eGO6H, eDsbT,
+	eT01O,
+	eU7BU, ecquD, eJ6So, eLY8s, e1P69, eyxU3, enuwo, eBkhg, e1A8Z, eLzGS, eEtIb,
+	eZ3mx, eLr5S,
+	eTOLS, eoB7n, eOk7N, esSnk,
+	eVwTn, eOIua,
+	emljc, e1yUp, eYEZP, eJD0s, exBFq, e68rX,
+	ecHu5, egnwx, eiXiT, eDxVm, elkpx, eR7VI,
+	efKEp, eluT7,
+	eAy4Q, eBrPT,
+	eppVU, eaxD0, e4Ejn,
+	efFRG, esyTZ, eO1mt, eAdSI,
+	e3mgQ, egxPI, eHPME,
+	eWHrE, eLweC, eQc8p, esjeD, ed7Vb, eq6LY,
+	e3ceL, e8MvA, e3Ybh, e1C3l,
+	eAn78, e6aWX,
+	eTB0X, eUyw7,
+	eqIEM, e8oxM, eXRXw, effb7, e9Lk1,
+	eDPBd, emMe0,
+	ec1G7, eFOlw, edVdX, eZzGo,
+	eP3bt, eLT8J,
+	e97MJ, eLTs0,
+	erXRE, eXdI4, euFRI, erLQn,
+	eSzpW, e8Ubt, epLRI, eaVDM,
+	ehVZF, ezgVN, eNI7l,
+	eTuCH,
+	eEiWQ, eBjAE,
+	eCWpp, eIFg8,
+	eaKgY,
+	e9jzQ, eHe0n, eRoNP,
+	e8gSf,
+	eJI9W, ele6e,
+	e0FMW,
+	ez7hZ, ehpLN, e5dyA, ezUS4, e4ACW,
+	eTyVJ, evpui, eujMi,
+	e8877, eKJBG, eP7AH, eMcSI, eYYSh,
+	eIXtS,
+	eVwuZ, eEGXl, eDybj, eVdAZ, edfgo, esZAi, eXBq9, exsRs,
+	eSp0a, eBUWB, exyeI, eT5xD, e8hnd, ecKPI, eooq2,
+	el5nD, eoxX4, en0C2, exXAY, evY8L, ePI0V, eiszt,
+	eH4VP, eBnAE, eS6Tp, eyLa6, eIvU2, ejdet,
+	e2Eal, eruTZ,
+	eMqxS,
+	ecGAT,
+	ezCAC, euHa8, ey8kU,
+	eIBhK,
+	ew1MU, eFXmQ, eYgVK,
+	erhHl, eLjyP,
+	eiqpT, exjs7, ews2q, e0OkD, eN5QN, eHdHS, e7h9m, eBbw2, eOrGo, emCCn, ee1PR, ebjaY, e2iVi, e6XJk,
+	eMFMs, eYL3L, eEK59,
+	ehAv0,
+	ejXXB, e14Kt,
+	e4bAA, eXV8b,
+	efXPS,
+	eMfLZ,
+	es1Tf, eLVuc, eAweO,
+	e14l7, eLDcJ, eUGkm,
+	egjSu, ebY1k,
+	ekvXw, e8P9L,
+	ePwvt,
+	ebdnh,
+	ezg42,
+	ek7v7, eQur6, e4dig, e91hK, eNOcZ, epTQf, eUmQT, eWSmP, ejdwc, e4RvG, ectsg, enylG, eQPj0, eHifJ, eVmvG, e8CDI, esylY,
+	eRFn3, eRO4b, eBwC4, elupf,
+	eFAoX, e0ns6, ePkX6,
+	el5E5, eWIEm, ewQDa,
+	eOTo8, ennak, eEOWq, e4tW8,
+	ec24Y,
+	eTmI7, eT4HD, e8VMr, emknF, egjxL, elFnb,
+	eQHhw, eh7az,
+	eZkM4,
+	eZOWx, ejmlW, esT0W, e7PSb, eMVA3, eWMX3, ekM8H, e10uT, e70jj,
+	eKKfG, eLFPX, eHJnl, eP65y, e1TGA, eDyEY, eTJyg,
+	elIQk, e3tz7, eCbzP, eHljY, eNISk, eongS, eaOia, ev29t, eTj6w,
+	eQdLn, e2fTK, ehlpm, eSBER, eE3tx, eisz5, eHwWj,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eyHzB, e7F4H, eVQxZ,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	eu7Wk,
+	e8Iy9,
+	ehoRw, e1KUO, eoLt0, e7AKJ,
+	eA4u8,
+	enjHZ,
+	e7Cjm, eDWOt, eQgNF, eilTF,
+	eRKRw, ej5Jc,
+	eFRWH, e3Q2F, eRkcm,
+	eHoln, e9fOR, eaqsg, eH5Np,
+	enU9A,
+	eZ7sN, eliN7,
+	e3suJ, eKVhH, eC7qN,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eQV1e, eD1yB, eeZnm, eJDBW, eBRJv, emteM, ep0sQ,
+	e8HZk, eG51Q, epw1U, e1oQD, emUoy, eZ5v2,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	enIVj,
+	eD9wj,
+	eZNCy, e0Bcp,
+	ev4Z4, eRv2j,
+	en3xg, ehgFk, efxOQ, eddFw, eocDg, eAoZk, eQBtX, exYrv, e6Knh,
+	eiDKg, eNPHH,
+	eS4SE,
+	eZB06, eUIIl, esGa6,
+	eInXU,
+	eOfYK, eCVAt,
+	e2LvG, ehHzN, eDLvR,
+	eFMuU, e6Ju1, eiBJl,
+	eBLoX, eCIsc, eiqO6,
+	eoONx, eR6Ei, e7Ivb,
+	eQRHJ, eC0tU, eFJWI,
+	ew6cO, ePADd, e181A, e9xEM, e6IO9,
+	ePJVe, eQ1X3, exL0r, e9J9C, e6UWt, egilv, efivd, e10HF, enQxU,
+	eZJIX, erI1C, edfqS, esDSM, e4qtk, e7RsK, e1rKK, eBKxb,
+	e4EmZ, eMmBR, eNABz, eagyB, eiT4k,
+	eZnqC, e61m1, eZs4i, ehtZX, emzZR, eMPP4,
+	el75G, ekcue, etd3J, ei2OT, esErU, etYb6, e0cjc, eKBI9, eMobL, etNOa, efaEZ, eKSuT, eEIKH,
+	esY5y, eShqc, empj1,
+	erdxs, eJC0S, ewfwr,
+	ehWvi, eyIMX, eXfyV,
+	eXWwT, ehdK5, euwoQ, eoub1,
+	eUNpd, eNfLA, ejZjh,
+	erJDA, eKUGL, eAdzw,
+	e09dI, e8icE, ebBXM,
+	etsD2, eLoGt, evYtL, eHnWT,
+	emMLr, eHsj9, eNMW8, eaNlZ,
+	eZuIq, eJkJ7, eykYg, eiASU, e5hFi, endA4, eHdrp, eRNtU, e181z, eAlvW, eycap, e5Ad1, eKH2p, ezZh0,
+	e4ibn, eTjEK, eueYu, eg1Sx,
+	emoH8, eFohG, eqcQh, e9Tl3, exeze, ejNhF, eZzLR, ehQLj, e75Y6, eLqK6, ergtc, eKZKE, erXDc, ejd85,
+	eY1Yo, ehls1, erboP,
+	eIkYf, ekm0T, eI9QD,
+	e0oyC, eszNj, eHGZI, ege4x, e50YQ, eKrrw,
+	e4tnG, eoxve, ebyW5, eBe9i, ehQWh, eTdHr, enpvp, ejDfe, eiO0B,
+	en9po, eETOd, exNMs, e35nr, eeJW7, eBHJI, ev2qG, eNQLq,
+	e4Ryb, e44qa,
+	ehCWD, e5CSK,
+	e7uVI, ed1It,
+	eWOEK, eocrd, e3EpJ, ecnyk, e3ZpU,
+	e0S2w, eyC8Q, eNToK,
+	eJN19, exsos, eC8ow,
+	eIcd8, edEm8, eAE5Y, e9N7q, epzyj,
+	eL3Nq, eJCmp, eLb3D, eigdj,
+	eQsOL, eZgXR, eYfLl,
+	ehTxW, egkcz,
+	eafXZ, eHWdi,
+	eVyz1, eoVfi, e7urb,
+	eufp7, eL30V, eTdyv,
+	eB45J, eK4jy, eL5lb, eMY1e, eW61N, esc5E, ebBzJ,
+	eZbVX, eeG56, es6v9,
+	eJTSD, e6eSy, e29qV,
+	eHpCO, eJEGj, eTwZT,
+	euaLD,
+	eHL0K, ezRKm, e38Ee,
+	eR4oi,
+	eNxwp, e4O18, eOwx8, ehl34, euTUH,
+	eRltD, eafN7, ebEBJ, ei44T,
+	eoHbv, e7BPe, erSfr, eTGvC, eWbU3, edvkx, er8jt, eOSAL, eJ09b, evXOC, exEMi, e4dDA, etcdz, elFns,
+	epkM4, exLot, eMfTH, e7rmJ, eeKaX, eGtl7,
+	e0IlZ, elO2Y, ecfmE, ewpIK, egbN7, eau19, ec8TV, exHgu, eDAvO, enlRO, eon7J, eGyMv, edpE5,
+	ejMup, e77or, eUYRz, etHdo, eHnEk,
+	eUKuo, eJNqj, eaR1C, ehzzK,
+	eJacR, eCSgc, eKrKZ, eqSAa,
+	e92Bh, erIc7, eWy3f, eM6vN, emVd2,
+	ejSYF, e6Pi9, e3QoS, eoFyI, eECNV,
+	en6DJ, ePJlG, eyKyR smithy.SchemaExtensions
+
+var iQfvN = n("AssociateLibraryItemReview")
+var iZ70b = n("AssociateQAppWithUser")
+var i86sv = n("BatchCreateCategory")
+var iOGcH = n("BatchDeleteCategory")
+var iF2P0 = n("BatchUpdateCategory")
+var iq9GJ = n("CreateLibraryItem")
+var iVKpT = n("CreatePresignedUrl")
+var ia1iq = n("CreateQApp")
+var iQLMO = n("DeleteLibraryItem")
+var iIqVw = n("DeleteQApp")
+var iEETL = n("DescribeQAppPermissions")
+var irBGM = n("DisassociateLibraryItemReview")
+var i2kpD = n("DisassociateQAppFromUser")
+var iWfUm = n("ExportQAppSessionData")
+var ihw20 = n("GetLibraryItem")
+var iG1bI = n("GetQApp")
+var iCpFL = n("GetQAppSession")
+var iZREv = n("GetQAppSessionMetadata")
+var iLORx = n("ImportDocument")
+var ipCLv = n("ListCategories")
+var ixl67 = n("ListLibraryItems")
+var idvMW = n("ListQApps")
+var ivrkl = n("ListQAppSessionData")
+var iM9Sf = n("ListTagsForResource")
+var ifxBV = n("PredictQApp")
+var iczpv = n("StartQAppSession")
+var iv8Gy = n("StopQAppSession")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ikmsP = n("UpdateLibraryItem")
+var iLSNv = n("UpdateLibraryItemMetadata")
+var iAAu7 = n("UpdateQApp")
+var i9DPz = n("UpdateQAppPermissions")
+var iobeO = n("UpdateQAppSession")
+var ieKyQ = n("UpdateQAppSessionMetadata")
+var iGdjo = n("QAppsService")
+var irhKV = n("AccessDeniedException")
+var iwjkT = n("Action")
+var iTarC = n("ActionIdentifier")
+var i5dau = n("AmazonResourceName")
+var ivBkB = n("AppArn")
+var iIsmx = n("AppDefinition")
+var ilG9M = n("AppDefinitionInput")
+var iufaJ = n("AppRequiredCapabilities")
+var iU7RV = n("AppRequiredCapability")
+var iWIwX = n("AppStatus")
+var iT01O = n("AppVersion")
+var iU7BU = n("AttributeFilter")
+var iZ3mx = n("AttributeFilters")
+var iTOLS = n("BatchCreateCategoryInputCategory")
+var iVwTn = n("BatchCreateCategoryInputCategoryList")
+var imljc = n("Card")
+var icHu5 = n("CardInput")
+var ifKEp = n("CardList")
+var iAy4Q = n("CardModelList")
+var ippVU = n("CardOutputSource")
+var ifFRG = n("CardStatus")
+var i3mgQ = n("CardStatusMap")
+var iWHrE = n("CardType")
+var i3ceL = n("CardValue")
+var iAn78 = n("CardValueList")
+var iTB0X = n("CategoriesList")
+var iqIEM = n("Category")
+var iDPBd = n("CategoryIdList")
+var ic1G7 = n("CategoryInput")
+var iP3bt = n("CategoryList")
+var i97MJ = n("CategoryListInput")
+var irXRE = n("ConflictException")
+var iSzpW = n("ContentTooLargeException")
+var ihVZF = n("ConversationMessage")
+var iTuCH = n("Default")
+var iEiWQ = n("DeleteCategoryInputList")
+var iCWpp = n("DependencyList")
+var iaKgY = n("Description")
+var i9jzQ = n("DocumentAttribute")
+var i8gSf = n("DocumentAttributeKey")
+var iJI9W = n("DocumentAttributeStringListValue")
+var i0FMW = n("DocumentAttributeStringValue")
+var iz7hZ = n("DocumentAttributeValue")
+var iTyVJ = n("DocumentScope")
+var i8877 = n("ExecutionStatus")
+var iIXtS = n("Filename")
+var iVwuZ = n("FileUploadCard")
+var iSp0a = n("FileUploadCardInput")
+var il5nD = n("FormInputCard")
+var iH4VP = n("FormInputCardInput")
+var i2Eal = n("FormInputCardMetadata")
+var iMqxS = n("FormInputCardMetadataSchema")
+var icGAT = n("InitialPrompt")
+var izCAC = n("InputCardComputeMode")
+var iIBhK = n("InstanceId")
+var iw1MU = n("InternalServerException")
+var irhHl = n("LibraryItemList")
+var iiqpT = n("LibraryItemMember")
+var iMFMs = n("LibraryItemStatus")
+var ihAv0 = n("Long")
+var ijXXB = n("MemoryReferenceList")
+var i4bAA = n("MessageList")
+var ifXPS = n("PageLimit")
+var iMfLZ = n("PaginationToken")
+var is1Tf = n("PermissionInput")
+var i14l7 = n("PermissionOutput")
+var igjSu = n("PermissionsInputList")
+var ikvXw = n("PermissionsOutputList")
+var iPwvt = n("Placeholder")
+var ibdnh = n("PlatoString")
+var izg42 = n("PluginId")
+var ik7v7 = n("PluginType")
+var iRFn3 = n("PredictAppDefinition")
+var iFAoX = n("PredictQAppInputOptions")
+var il5E5 = n("PresignedUrlFields")
+var iOTo8 = n("PrincipalOutput")
+var ic24Y = n("Prompt")
+var iTmI7 = n("QAppSessionData")
+var iQHhw = n("QAppSessionDataList")
+var iZkM4 = n("QAppsTimestamp")
+var iZOWx = n("QPluginCard")
+var iKKfG = n("QPluginCardInput")
+var ilIQk = n("QQueryCard")
+var iQdLn = n("QQueryCardInput")
+var ivunP = n("ResourceNotFoundException")
+var iyHzB = n("Sender")
+var i0a0b = n("ServiceQuotaExceededException")
+var iu7Wk = n("SessionName")
+var i8Iy9 = n("SessionSharingAcceptResponses")
+var ihoRw = n("SessionSharingConfiguration")
+var iA4u8 = n("SessionSharingEnabled")
+var injHZ = n("SessionSharingRevealCards")
+var i7Cjm = n("Submission")
+var iRKRw = n("SubmissionList")
+var iFRWH = n("SubmissionMutation")
+var iHoln = n("SubmissionMutationKind")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var i3suJ = n("TagMap")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iQV1e = n("TextInputCard")
+var i8HZk = n("TextInputCardInput")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iD9wj = n("Title")
+var iZNCy = n("UnauthorizedException")
+var iv4Z4 = n("User")
+var in3xg = n("UserAppItem")
+var iiDKg = n("UserAppsList")
+var iS4SE = n("UserId")
+var iZB06 = n("UserType")
+var iInXU = n("UUID")
+var iOfYK = n("ValidationException")
+var i2LvG = n("AssociateLibraryItemReviewInput")
+var iFMuU = n("AssociateQAppWithUserInput")
+var iBLoX = n("BatchCreateCategoryInput")
+var ioONx = n("BatchDeleteCategoryInput")
+var iQRHJ = n("BatchUpdateCategoryInput")
+var iw6cO = n("CreateLibraryItemInput")
+var iPJVe = n("CreateLibraryItemOutput")
+var iZJIX = n("CreatePresignedUrlInput")
+var i4EmZ = n("CreatePresignedUrlOutput")
+var iZnqC = n("CreateQAppInput")
+var il75G = n("CreateQAppOutput")
+var isY5y = n("DeleteLibraryItemInput")
+var irdxs = n("DeleteQAppInput")
+var ihWvi = n("DescribeQAppPermissionsInput")
+var iXWwT = n("DescribeQAppPermissionsOutput")
+var iUNpd = n("DisassociateLibraryItemReviewInput")
+var irJDA = n("DisassociateQAppFromUserInput")
+var i09dI = n("ExportQAppSessionDataInput")
+var itsD2 = n("ExportQAppSessionDataOutput")
+var imMLr = n("GetLibraryItemInput")
+var iZuIq = n("GetLibraryItemOutput")
+var i4ibn = n("GetQAppInput")
+var imoH8 = n("GetQAppOutput")
+var iY1Yo = n("GetQAppSessionInput")
+var iIkYf = n("GetQAppSessionMetadataInput")
+var i0oyC = n("GetQAppSessionMetadataOutput")
+var i4tnG = n("GetQAppSessionOutput")
+var in9po = n("ImportDocumentInput")
+var i4Ryb = n("ImportDocumentOutput")
+var ihCWD = n("ListCategoriesInput")
+var i7uVI = n("ListCategoriesOutput")
+var iWOEK = n("ListLibraryItemsInput")
+var i0S2w = n("ListLibraryItemsOutput")
+var iJN19 = n("ListQAppSessionDataInput")
+var iIcd8 = n("ListQAppSessionDataOutput")
+var iL3Nq = n("ListQAppsInput")
+var iQsOL = n("ListQAppsOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iVyz1 = n("PredictQAppInput")
+var iufp7 = n("PredictQAppOutput")
+var iB45J = n("StartQAppSessionInput")
+var iZbVX = n("StartQAppSessionOutput")
+var iJTSD = n("StopQAppSessionInput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iNxwp = n("UpdateLibraryItemInput")
+var iRltD = n("UpdateLibraryItemMetadataInput")
+var ioHbv = n("UpdateLibraryItemOutput")
+var ipkM4 = n("UpdateQAppInput")
+var i0IlZ = n("UpdateQAppOutput")
+var ijMup = n("UpdateQAppPermissionsInput")
+var iUKuo = n("UpdateQAppPermissionsOutput")
+var iJacR = n("UpdateQAppSessionInput")
+var i92Bh = n("UpdateQAppSessionMetadataInput")
+var ijSYF = n("UpdateQAppSessionMetadataOutput")
+var in6DJ = n("UpdateQAppSessionOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+var pDocument = p("Document")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/catalog.associateItemRating",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps.install",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/catalog.createCategories",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/catalog.deleteCategories",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/catalog.updateCategories",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/catalog.createItem",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps.createPresignedUrl",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps.create",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/catalog.deleteItem",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps.delete",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps.describeQAppPermissions",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/catalog.disassociateItemRating",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps.uninstall",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/runtime.exportQAppSessionData",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/catalog.getItem",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps.get",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/runtime.getQAppSession",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/runtime.getQAppSessionMetadata",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps.importDocument",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/catalog.listCategories",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/catalog.list",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps.list",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/runtime.listQAppSessionData",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceARN}",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/apps.predictQApp",
 	Code: 200}}, DirectMask: 0x2}
 var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/runtime.startQAppSession",
+	URI:  "/apps.predictQApp",
 	Code: 200}}, DirectMask: 0x2}
 var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/runtime.deleteMiniAppRun",
+	URI:  "/runtime.startQAppSession",
 	Code: 200}}, DirectMask: 0x2}
 var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/runtime.deleteMiniAppRun",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceARN}",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceARN}",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/catalog.updateItem",
 	Code: 200}}, DirectMask: 0x2}
 var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/catalog.updateItemMetadata",
+	URI:  "/catalog.updateItem",
 	Code: 200}}, DirectMask: 0x2}
 var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/apps.update",
+	URI:  "/catalog.updateItemMetadata",
 	Code: 200}}, DirectMask: 0x2}
 var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/apps.updateQAppPermissions",
+	URI:  "/apps.update",
 	Code: 200}}, DirectMask: 0x2}
 var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/runtime.updateQAppSession",
+	URI:  "/apps.updateQAppPermissions",
 	Code: 200}}, DirectMask: 0x2}
 var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/runtime.updateQAppSession",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/runtime.updateQAppSessionMetadata",
 	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "instance-id"}}, DirectMask: 0x80}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "appId"}}, DirectMask: 0x10}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "libraryItemId"}}, DirectMask: 0x10}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "appVersion"}}, DirectMask: 0x10}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sessionId"}}, DirectMask: 0x10}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "limit"}}, DirectMask: 0x10}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "categoryId"}}, DirectMask: 0x10}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "instance-id"}}, DirectMask: 0x80}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "appId"}}, DirectMask: 0x10}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "libraryItemId"}}, DirectMask: 0x10}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "appVersion"}}, DirectMask: 0x10}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sessionId"}}, DirectMask: 0x10}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "limit"}}, DirectMask: 0x10}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "categoryId"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAction = smithy.SchemaMembers{List: []*smithy.Schema{&sAction_READ, &sAction_WRITE}}
-var mAppDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sAppDefinition_appDefinitionVersion, &sAppDefinition_cards, &sAppDefinition_canEdit}}
-var mAppDefinitionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAppDefinitionInput_cards, &sAppDefinitionInput_initialPrompt}}
-var m_AppRequiredCapabilities = smithy.SchemaMembers{List: []*smithy.Schema{&s_AppRequiredCapabilities_member}}
-var mAppRequiredCapability = smithy.SchemaMembers{List: []*smithy.Schema{&sAppRequiredCapability_FILE_UPLOAD, &sAppRequiredCapability_CREATOR_MODE, &sAppRequiredCapability_RETRIEVAL_MODE, &sAppRequiredCapability_PLUGIN_MODE}}
-var mAppStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAppStatus_PUBLISHED, &sAppStatus_DRAFT, &sAppStatus_DELETED}}
-var mAttributeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sAttributeFilter_andAllFilters, &sAttributeFilter_orAllFilters, &sAttributeFilter_notFilter, &sAttributeFilter_equalsTo, &sAttributeFilter_containsAll, &sAttributeFilter_containsAny, &sAttributeFilter_greaterThan, &sAttributeFilter_greaterThanOrEquals, &sAttributeFilter_lessThan, &sAttributeFilter_lessThanOrEquals}, Hash: &hAttributeFilter}
-var m_AttributeFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttributeFilters_member}}
-var mBatchCreateCategoryInputCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateCategoryInputCategory_id, &sBatchCreateCategoryInputCategory_title, &sBatchCreateCategoryInputCategory_color}}
-var m_BatchCreateCategoryInputCategoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchCreateCategoryInputCategoryList_member}}
-var mCard = smithy.SchemaMembers{List: []*smithy.Schema{&sCard_textInput, &sCard_qQuery, &sCard_qPlugin, &sCard_fileUpload, &sCard_formInput}}
-var mCardInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCardInput_textInput, &sCardInput_qQuery, &sCardInput_qPlugin, &sCardInput_fileUpload, &sCardInput_formInput}}
-var m_CardList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CardList_member}}
-var m_CardModelList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CardModelList_member}}
-var mCardOutputSource = smithy.SchemaMembers{List: []*smithy.Schema{&sCardOutputSource_APPROVED_SOURCES, &sCardOutputSource_LLM}}
-var mCardStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCardStatus_currentState, &sCardStatus_currentValue, &sCardStatus_submissions}}
-var m_CardStatusMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_CardStatusMap_key, &s_CardStatusMap_value}}
-var mCardType = smithy.SchemaMembers{List: []*smithy.Schema{&sCardType_TEXT_INPUT, &sCardType_Q_QUERY, &sCardType_FILE_UPLOAD, &sCardType_Q_PLUGIN, &sCardType_FORM_INPUT}}
-var mCardValue = smithy.SchemaMembers{List: []*smithy.Schema{&sCardValue_cardId, &sCardValue_value, &sCardValue_submissionMutation}}
-var m_CardValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CardValueList_member}}
-var m_CategoriesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CategoriesList_member}}
-var mCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sCategory_id, &sCategory_title, &sCategory_color, &sCategory_appCount}}
-var m_CategoryIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CategoryIdList_member}}
-var mCategoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCategoryInput_id, &sCategoryInput_title, &sCategoryInput_color}}
-var m_CategoryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CategoryList_member}}
-var m_CategoryListInput = smithy.SchemaMembers{List: []*smithy.Schema{&s_CategoryListInput_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mContentTooLargeException = smithy.SchemaMembers{List: []*smithy.Schema{&sContentTooLargeException_message, &sContentTooLargeException_resourceId, &sContentTooLargeException_resourceType}}
-var mConversationMessage = smithy.SchemaMembers{List: []*smithy.Schema{&sConversationMessage_body, &sConversationMessage_type}}
-var m_DeleteCategoryInputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeleteCategoryInputList_member}}
-var m_DependencyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DependencyList_member}}
-var mDocumentAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentAttribute_name, &sDocumentAttribute_value}}
-var m_DocumentAttributeStringListValue = smithy.SchemaMembers{List: []*smithy.Schema{&s_DocumentAttributeStringListValue_member}}
-var mDocumentAttributeValue = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentAttributeValue_stringValue, &sDocumentAttributeValue_stringListValue, &sDocumentAttributeValue_longValue, &sDocumentAttributeValue_dateValue}}
-var mDocumentScope = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentScope_APPLICATION, &sDocumentScope_SESSION}}
-var mExecutionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sExecutionStatus_IN_PROGRESS, &sExecutionStatus_WAITING, &sExecutionStatus_COMPLETED, &sExecutionStatus_ERROR}}
-var mFileUploadCard = smithy.SchemaMembers{List: []*smithy.Schema{&sFileUploadCard_id, &sFileUploadCard_title, &sFileUploadCard_dependencies, &sFileUploadCard_type, &sFileUploadCard_filename, &sFileUploadCard_fileId, &sFileUploadCard_allowOverride}}
-var mFileUploadCardInput = smithy.SchemaMembers{List: []*smithy.Schema{&sFileUploadCardInput_title, &sFileUploadCardInput_id, &sFileUploadCardInput_type, &sFileUploadCardInput_filename, &sFileUploadCardInput_fileId, &sFileUploadCardInput_allowOverride}}
-var mFormInputCard = smithy.SchemaMembers{List: []*smithy.Schema{&sFormInputCard_id, &sFormInputCard_title, &sFormInputCard_dependencies, &sFormInputCard_type, &sFormInputCard_metadata, &sFormInputCard_computeMode}}
-var mFormInputCardInput = smithy.SchemaMembers{List: []*smithy.Schema{&sFormInputCardInput_title, &sFormInputCardInput_id, &sFormInputCardInput_type, &sFormInputCardInput_metadata, &sFormInputCardInput_computeMode}}
-var mFormInputCardMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sFormInputCardMetadata_schema}}
-var mInputCardComputeMode = smithy.SchemaMembers{List: []*smithy.Schema{&sInputCardComputeMode_APPEND, &sInputCardComputeMode_REPLACE}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
-var m_LibraryItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LibraryItemList_member}}
-var mLibraryItemMember = smithy.SchemaMembers{List: []*smithy.Schema{&sLibraryItemMember_libraryItemId, &sLibraryItemMember_appId, &sLibraryItemMember_appVersion, &sLibraryItemMember_categories, &sLibraryItemMember_status, &sLibraryItemMember_createdAt, &sLibraryItemMember_createdBy, &sLibraryItemMember_updatedAt, &sLibraryItemMember_updatedBy, &sLibraryItemMember_ratingCount, &sLibraryItemMember_isRatedByUser, &sLibraryItemMember_userCount, &sLibraryItemMember_isVerified}, Hash: &hLibraryItemMember}
-var mLibraryItemStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sLibraryItemStatus_PUBLISHED, &sLibraryItemStatus_DISABLED}}
-var m_MemoryReferenceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MemoryReferenceList_member}}
-var m_MessageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MessageList_member}}
-var mPermissionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPermissionInput_action, &sPermissionInput_principal}}
-var mPermissionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPermissionOutput_action, &sPermissionOutput_principal}}
-var m_PermissionsInputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PermissionsInputList_member}}
-var m_PermissionsOutputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PermissionsOutputList_member}}
-var mPluginType = smithy.SchemaMembers{List: []*smithy.Schema{&sPluginType_SERVICE_NOW, &sPluginType_SALESFORCE, &sPluginType_JIRA, &sPluginType_ZENDESK, &sPluginType_CUSTOM, &sPluginType_ASANA, &sPluginType_ATLASSIAN_CONFLUENCE, &sPluginType_GOOGLE_CALENDAR, &sPluginType_JIRA_CLOUD, &sPluginType_MICROSOFT_EXCHANGE, &sPluginType_MICROSOFT_TEAMS, &sPluginType_PAGERDUTY_ADVANCE, &sPluginType_SALESFORCE_CRM, &sPluginType_SERVICENOW_NOW_PLATFORM, &sPluginType_SMARTSHEET, &sPluginType_ZENDESK_SUITE}, Hash: &hPluginType}
-var mPredictAppDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sPredictAppDefinition_title, &sPredictAppDefinition_description, &sPredictAppDefinition_appDefinition}}
-var mPredictQAppInputOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sPredictQAppInputOptions_conversation, &sPredictQAppInputOptions_problemStatement}}
-var m_PresignedUrlFields = smithy.SchemaMembers{List: []*smithy.Schema{&s_PresignedUrlFields_key, &s_PresignedUrlFields_value}}
-var mPrincipalOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPrincipalOutput_userId, &sPrincipalOutput_userType, &sPrincipalOutput_email}}
-var mQAppSessionData = smithy.SchemaMembers{List: []*smithy.Schema{&sQAppSessionData_cardId, &sQAppSessionData_value, &sQAppSessionData_user, &sQAppSessionData_submissionId, &sQAppSessionData_timestamp}}
-var m_QAppSessionDataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QAppSessionDataList_member}}
-var mQPluginCard = smithy.SchemaMembers{List: []*smithy.Schema{&sQPluginCard_id, &sQPluginCard_title, &sQPluginCard_dependencies, &sQPluginCard_type, &sQPluginCard_prompt, &sQPluginCard_pluginType, &sQPluginCard_pluginId, &sQPluginCard_actionIdentifier}}
-var mQPluginCardInput = smithy.SchemaMembers{List: []*smithy.Schema{&sQPluginCardInput_title, &sQPluginCardInput_id, &sQPluginCardInput_type, &sQPluginCardInput_prompt, &sQPluginCardInput_pluginId, &sQPluginCardInput_actionIdentifier}}
-var mQQueryCard = smithy.SchemaMembers{List: []*smithy.Schema{&sQQueryCard_id, &sQQueryCard_title, &sQQueryCard_dependencies, &sQQueryCard_type, &sQQueryCard_prompt, &sQQueryCard_outputSource, &sQQueryCard_attributeFilter, &sQQueryCard_memoryReferences}}
-var mQQueryCardInput = smithy.SchemaMembers{List: []*smithy.Schema{&sQQueryCardInput_title, &sQQueryCardInput_id, &sQQueryCardInput_type, &sQQueryCardInput_prompt, &sQQueryCardInput_outputSource, &sQQueryCardInput_attributeFilter}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mSender = smithy.SchemaMembers{List: []*smithy.Schema{&sSender_USER, &sSender_SYSTEM}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
-var mSessionSharingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSessionSharingConfiguration_enabled, &sSessionSharingConfiguration_acceptResponses, &sSessionSharingConfiguration_revealCards}}
-var mSubmission = smithy.SchemaMembers{List: []*smithy.Schema{&sSubmission_value, &sSubmission_submissionId, &sSubmission_timestamp}}
-var m_SubmissionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubmissionList_member}}
-var mSubmissionMutation = smithy.SchemaMembers{List: []*smithy.Schema{&sSubmissionMutation_submissionId, &sSubmissionMutation_mutationType}}
-var mSubmissionMutationKind = smithy.SchemaMembers{List: []*smithy.Schema{&sSubmissionMutationKind_edit, &sSubmissionMutationKind_delete, &sSubmissionMutationKind_add}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mTextInputCard = smithy.SchemaMembers{List: []*smithy.Schema{&sTextInputCard_id, &sTextInputCard_title, &sTextInputCard_dependencies, &sTextInputCard_type, &sTextInputCard_placeholder, &sTextInputCard_defaultValue}}
-var mTextInputCardInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTextInputCardInput_title, &sTextInputCardInput_id, &sTextInputCardInput_type, &sTextInputCardInput_placeholder, &sTextInputCardInput_defaultValue}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
-var mUnauthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnauthorizedException_message}}
-var mUser = smithy.SchemaMembers{List: []*smithy.Schema{&sUser_userId}}
-var mUserAppItem = smithy.SchemaMembers{List: []*smithy.Schema{&sUserAppItem_appId, &sUserAppItem_appArn, &sUserAppItem_title, &sUserAppItem_description, &sUserAppItem_createdAt, &sUserAppItem_canEdit, &sUserAppItem_status, &sUserAppItem_isVerified}}
-var m_UserAppsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UserAppsList_member}}
-var mUserType = smithy.SchemaMembers{List: []*smithy.Schema{&sUserType_OWNER, &sUserType_USER}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mAssociateLibraryItemReviewInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateLibraryItemReviewInput_instanceId, &sAssociateLibraryItemReviewInput_libraryItemId}}
-var mAssociateQAppWithUserInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateQAppWithUserInput_instanceId, &sAssociateQAppWithUserInput_appId}}
-var mBatchCreateCategoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateCategoryInput_instanceId, &sBatchCreateCategoryInput_categories}}
-var mBatchDeleteCategoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchDeleteCategoryInput_instanceId, &sBatchDeleteCategoryInput_categories}}
-var mBatchUpdateCategoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchUpdateCategoryInput_instanceId, &sBatchUpdateCategoryInput_categories}}
-var mCreateLibraryItemInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLibraryItemInput_instanceId, &sCreateLibraryItemInput_appId, &sCreateLibraryItemInput_appVersion, &sCreateLibraryItemInput_categories}}
-var mCreateLibraryItemOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLibraryItemOutput_libraryItemId, &sCreateLibraryItemOutput_status, &sCreateLibraryItemOutput_createdAt, &sCreateLibraryItemOutput_createdBy, &sCreateLibraryItemOutput_updatedAt, &sCreateLibraryItemOutput_updatedBy, &sCreateLibraryItemOutput_ratingCount, &sCreateLibraryItemOutput_isVerified}}
-var mCreatePresignedUrlInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePresignedUrlInput_instanceId, &sCreatePresignedUrlInput_cardId, &sCreatePresignedUrlInput_appId, &sCreatePresignedUrlInput_fileContentsSha256, &sCreatePresignedUrlInput_fileName, &sCreatePresignedUrlInput_scope, &sCreatePresignedUrlInput_sessionId}}
-var mCreatePresignedUrlOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePresignedUrlOutput_fileId, &sCreatePresignedUrlOutput_presignedUrl, &sCreatePresignedUrlOutput_presignedUrlFields, &sCreatePresignedUrlOutput_presignedUrlExpiration}}
-var mCreateQAppInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateQAppInput_instanceId, &sCreateQAppInput_title, &sCreateQAppInput_description, &sCreateQAppInput_appDefinition, &sCreateQAppInput_tags}}
-var mCreateQAppOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateQAppOutput_appId, &sCreateQAppOutput_appArn, &sCreateQAppOutput_title, &sCreateQAppOutput_description, &sCreateQAppOutput_initialPrompt, &sCreateQAppOutput_appVersion, &sCreateQAppOutput_status, &sCreateQAppOutput_createdAt, &sCreateQAppOutput_createdBy, &sCreateQAppOutput_updatedAt, &sCreateQAppOutput_updatedBy, &sCreateQAppOutput_requiredCapabilities}, Hash: &hCreateQAppOutput}
-var mDeleteLibraryItemInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLibraryItemInput_instanceId, &sDeleteLibraryItemInput_libraryItemId}}
-var mDeleteQAppInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteQAppInput_instanceId, &sDeleteQAppInput_appId}}
-var mDescribeQAppPermissionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeQAppPermissionsInput_instanceId, &sDescribeQAppPermissionsInput_appId}}
-var mDescribeQAppPermissionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeQAppPermissionsOutput_resourceArn, &sDescribeQAppPermissionsOutput_appId, &sDescribeQAppPermissionsOutput_permissions}}
-var mDisassociateLibraryItemReviewInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateLibraryItemReviewInput_instanceId, &sDisassociateLibraryItemReviewInput_libraryItemId}}
-var mDisassociateQAppFromUserInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateQAppFromUserInput_instanceId, &sDisassociateQAppFromUserInput_appId}}
-var mExportQAppSessionDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sExportQAppSessionDataInput_instanceId, &sExportQAppSessionDataInput_sessionId}}
-var mExportQAppSessionDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sExportQAppSessionDataOutput_csvFileLink, &sExportQAppSessionDataOutput_expiresAt, &sExportQAppSessionDataOutput_sessionArn}}
-var mGetLibraryItemInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLibraryItemInput_instanceId, &sGetLibraryItemInput_libraryItemId, &sGetLibraryItemInput_appId}}
-var mGetLibraryItemOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLibraryItemOutput_libraryItemId, &sGetLibraryItemOutput_appId, &sGetLibraryItemOutput_appVersion, &sGetLibraryItemOutput_categories, &sGetLibraryItemOutput_status, &sGetLibraryItemOutput_createdAt, &sGetLibraryItemOutput_createdBy, &sGetLibraryItemOutput_updatedAt, &sGetLibraryItemOutput_updatedBy, &sGetLibraryItemOutput_ratingCount, &sGetLibraryItemOutput_isRatedByUser, &sGetLibraryItemOutput_userCount, &sGetLibraryItemOutput_isVerified}, Hash: &hGetLibraryItemOutput}
-var mGetQAppInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQAppInput_instanceId, &sGetQAppInput_appId, &sGetQAppInput_appVersion}}
-var mGetQAppOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQAppOutput_appId, &sGetQAppOutput_appArn, &sGetQAppOutput_title, &sGetQAppOutput_description, &sGetQAppOutput_initialPrompt, &sGetQAppOutput_appVersion, &sGetQAppOutput_status, &sGetQAppOutput_createdAt, &sGetQAppOutput_createdBy, &sGetQAppOutput_updatedAt, &sGetQAppOutput_updatedBy, &sGetQAppOutput_requiredCapabilities, &sGetQAppOutput_appDefinition}, Hash: &hGetQAppOutput}
-var mGetQAppSessionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQAppSessionInput_instanceId, &sGetQAppSessionInput_sessionId}}
-var mGetQAppSessionMetadataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQAppSessionMetadataInput_instanceId, &sGetQAppSessionMetadataInput_sessionId}}
-var mGetQAppSessionMetadataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQAppSessionMetadataOutput_sessionId, &sGetQAppSessionMetadataOutput_sessionArn, &sGetQAppSessionMetadataOutput_sessionName, &sGetQAppSessionMetadataOutput_sharingConfiguration, &sGetQAppSessionMetadataOutput_sessionOwner}}
-var mGetQAppSessionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQAppSessionOutput_sessionId, &sGetQAppSessionOutput_sessionArn, &sGetQAppSessionOutput_sessionName, &sGetQAppSessionOutput_appVersion, &sGetQAppSessionOutput_latestPublishedAppVersion, &sGetQAppSessionOutput_status, &sGetQAppSessionOutput_cardStatus, &sGetQAppSessionOutput_userIsHost}}
-var mImportDocumentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sImportDocumentInput_instanceId, &sImportDocumentInput_cardId, &sImportDocumentInput_appId, &sImportDocumentInput_fileContentsBase64, &sImportDocumentInput_fileName, &sImportDocumentInput_scope, &sImportDocumentInput_sessionId}}
-var mImportDocumentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sImportDocumentOutput_fileId}}
-var mListCategoriesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListCategoriesInput_instanceId}}
-var mListCategoriesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListCategoriesOutput_categories}}
-var mListLibraryItemsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLibraryItemsInput_instanceId, &sListLibraryItemsInput_limit, &sListLibraryItemsInput_nextToken, &sListLibraryItemsInput_categoryId}}
-var mListLibraryItemsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListLibraryItemsOutput_libraryItems, &sListLibraryItemsOutput_nextToken}}
-var mListQAppSessionDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListQAppSessionDataInput_instanceId, &sListQAppSessionDataInput_sessionId}}
-var mListQAppSessionDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListQAppSessionDataOutput_sessionId, &sListQAppSessionDataOutput_sessionArn, &sListQAppSessionDataOutput_sessionData, &sListQAppSessionDataOutput_nextToken}}
-var mListQAppsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListQAppsInput_instanceId, &sListQAppsInput_limit, &sListQAppsInput_nextToken}}
-var mListQAppsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListQAppsOutput_apps, &sListQAppsOutput_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceARN}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mPredictQAppInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPredictQAppInput_instanceId, &sPredictQAppInput_options}}
-var mPredictQAppOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPredictQAppOutput_app, &sPredictQAppOutput_problemStatement}}
-var mStartQAppSessionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQAppSessionInput_instanceId, &sStartQAppSessionInput_appId, &sStartQAppSessionInput_appVersion, &sStartQAppSessionInput_initialValues, &sStartQAppSessionInput_sessionId, &sStartQAppSessionInput_tags}}
-var mStartQAppSessionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQAppSessionOutput_sessionId, &sStartQAppSessionOutput_sessionArn}}
-var mStopQAppSessionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopQAppSessionInput_instanceId, &sStopQAppSessionInput_sessionId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceARN, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceARN, &sUntagResourceRequest_tagKeys}}
-var mUpdateLibraryItemInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLibraryItemInput_instanceId, &sUpdateLibraryItemInput_libraryItemId, &sUpdateLibraryItemInput_status, &sUpdateLibraryItemInput_categories}}
-var mUpdateLibraryItemMetadataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLibraryItemMetadataInput_instanceId, &sUpdateLibraryItemMetadataInput_libraryItemId, &sUpdateLibraryItemMetadataInput_isVerified}}
-var mUpdateLibraryItemOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLibraryItemOutput_libraryItemId, &sUpdateLibraryItemOutput_appId, &sUpdateLibraryItemOutput_appVersion, &sUpdateLibraryItemOutput_categories, &sUpdateLibraryItemOutput_status, &sUpdateLibraryItemOutput_createdAt, &sUpdateLibraryItemOutput_createdBy, &sUpdateLibraryItemOutput_updatedAt, &sUpdateLibraryItemOutput_updatedBy, &sUpdateLibraryItemOutput_ratingCount, &sUpdateLibraryItemOutput_isRatedByUser, &sUpdateLibraryItemOutput_userCount, &sUpdateLibraryItemOutput_isVerified}, Hash: &hUpdateLibraryItemOutput}
-var mUpdateQAppInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQAppInput_instanceId, &sUpdateQAppInput_appId, &sUpdateQAppInput_title, &sUpdateQAppInput_description, &sUpdateQAppInput_appDefinition}}
-var mUpdateQAppOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQAppOutput_appId, &sUpdateQAppOutput_appArn, &sUpdateQAppOutput_title, &sUpdateQAppOutput_description, &sUpdateQAppOutput_initialPrompt, &sUpdateQAppOutput_appVersion, &sUpdateQAppOutput_status, &sUpdateQAppOutput_createdAt, &sUpdateQAppOutput_createdBy, &sUpdateQAppOutput_updatedAt, &sUpdateQAppOutput_updatedBy, &sUpdateQAppOutput_requiredCapabilities}, Hash: &hUpdateQAppOutput}
-var mUpdateQAppPermissionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQAppPermissionsInput_instanceId, &sUpdateQAppPermissionsInput_appId, &sUpdateQAppPermissionsInput_grantPermissions, &sUpdateQAppPermissionsInput_revokePermissions}}
-var mUpdateQAppPermissionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQAppPermissionsOutput_resourceArn, &sUpdateQAppPermissionsOutput_appId, &sUpdateQAppPermissionsOutput_permissions}}
-var mUpdateQAppSessionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQAppSessionInput_instanceId, &sUpdateQAppSessionInput_sessionId, &sUpdateQAppSessionInput_values}}
-var mUpdateQAppSessionMetadataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQAppSessionMetadataInput_instanceId, &sUpdateQAppSessionMetadataInput_sessionId, &sUpdateQAppSessionMetadataInput_sessionName, &sUpdateQAppSessionMetadataInput_sharingConfiguration}}
-var mUpdateQAppSessionMetadataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQAppSessionMetadataOutput_sessionId, &sUpdateQAppSessionMetadataOutput_sessionArn, &sUpdateQAppSessionMetadataOutput_sessionName, &sUpdateQAppSessionMetadataOutput_sharingConfiguration}}
-var mUpdateQAppSessionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQAppSessionOutput_sessionId, &sUpdateQAppSessionOutput_sessionArn}}
+var mrhKV = l(&seVOu)
+var mwjkT = l(&sRMPf, &soE5V)
+var mIsmx = l(&swkQL, &snaSW, &sP3lg)
+var mlG9M = l(&smJil, &s5MPN)
+var mufaJ = l(&sKqcp)
+var mU7RV = l(&srGuh, &sKMIw, &sSVDW, &stHxq)
+var mWIwX = l(&sBOe5, &sGO6H, &sDsbT)
+var mU7BU = lh(&hU7BU, &scquD, &sJ6So, &sLY8s, &s1P69, &syxU3, &snuwo, &sBkhg, &s1A8Z, &sLzGS, &sEtIb)
+var mZ3mx = l(&sLr5S)
+var mTOLS = l(&soB7n, &sOk7N, &ssSnk)
+var mVwTn = l(&sOIua)
+var mmljc = l(&s1yUp, &sYEZP, &sJD0s, &sxBFq, &s68rX)
+var mcHu5 = l(&sgnwx, &siXiT, &sDxVm, &slkpx, &sR7VI)
+var mfKEp = l(&sluT7)
+var mAy4Q = l(&sBrPT)
+var mppVU = l(&saxD0, &s4Ejn)
+var mfFRG = l(&ssyTZ, &sO1mt, &sAdSI)
+var m3mgQ = l(&sgxPI, &sHPME)
+var mWHrE = l(&sLweC, &sQc8p, &ssjeD, &sd7Vb, &sq6LY)
+var m3ceL = l(&s8MvA, &s3Ybh, &s1C3l)
+var mAn78 = l(&s6aWX)
+var mTB0X = l(&sUyw7)
+var mqIEM = l(&s8oxM, &sXRXw, &sffb7, &s9Lk1)
+var mDPBd = l(&smMe0)
+var mc1G7 = l(&sFOlw, &sdVdX, &sZzGo)
+var mP3bt = l(&sLT8J)
+var m97MJ = l(&sLTs0)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mSzpW = l(&s8Ubt, &spLRI, &saVDM)
+var mhVZF = l(&szgVN, &sNI7l)
+var mEiWQ = l(&sBjAE)
+var mCWpp = l(&sIFg8)
+var m9jzQ = l(&sHe0n, &sRoNP)
+var mJI9W = l(&sle6e)
+var mz7hZ = l(&shpLN, &s5dyA, &szUS4, &s4ACW)
+var mTyVJ = l(&svpui, &sujMi)
+var m8877 = l(&sKJBG, &sP7AH, &sMcSI, &sYYSh)
+var mVwuZ = l(&sEGXl, &sDybj, &sVdAZ, &sdfgo, &ssZAi, &sXBq9, &sxsRs)
+var mSp0a = l(&sBUWB, &sxyeI, &sT5xD, &s8hnd, &scKPI, &sooq2)
+var ml5nD = l(&soxX4, &sn0C2, &sxXAY, &svY8L, &sPI0V, &siszt)
+var mH4VP = l(&sBnAE, &sS6Tp, &syLa6, &sIvU2, &sjdet)
+var m2Eal = l(&sruTZ)
+var mzCAC = l(&suHa8, &sy8kU)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mrhHl = l(&sLjyP)
+var miqpT = lh(&hiqpT, &sxjs7, &sws2q, &s0OkD, &sN5QN, &sHdHS, &s7h9m, &sBbw2, &sOrGo, &smCCn, &se1PR, &sbjaY, &s2iVi, &s6XJk)
+var mMFMs = l(&sYL3L, &sEK59)
+var mjXXB = l(&s14Kt)
+var m4bAA = l(&sXV8b)
+var ms1Tf = l(&sLVuc, &sAweO)
+var m14l7 = l(&sLDcJ, &sUGkm)
+var mgjSu = l(&sbY1k)
+var mkvXw = l(&s8P9L)
+var mk7v7 = lh(&hk7v7, &sQur6, &s4dig, &s91hK, &sNOcZ, &spTQf, &sUmQT, &sWSmP, &sjdwc, &s4RvG, &sctsg, &snylG, &sQPj0, &sHifJ, &sVmvG, &s8CDI, &ssylY)
+var mRFn3 = l(&sRO4b, &sBwC4, &slupf)
+var mFAoX = l(&s0ns6, &sPkX6)
+var ml5E5 = l(&sWIEm, &swQDa)
+var mOTo8 = l(&snnak, &sEOWq, &s4tW8)
+var mTmI7 = l(&sT4HD, &s8VMr, &smknF, &sgjxL, &slFnb)
+var mQHhw = l(&sh7az)
+var mZOWx = l(&sjmlW, &ssT0W, &s7PSb, &sMVA3, &sWMX3, &skM8H, &s10uT, &s70jj)
+var mKKfG = l(&sLFPX, &sHJnl, &sP65y, &s1TGA, &sDyEY, &sTJyg)
+var mlIQk = l(&s3tz7, &sCbzP, &sHljY, &sNISk, &songS, &saOia, &sv29t, &sTj6w)
+var mQdLn = l(&s2fTK, &shlpm, &sSBER, &sE3tx, &sisz5, &sHwWj)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var myHzB = l(&s7F4H, &sVQxZ)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mhoRw = l(&s1KUO, &soLt0, &s7AKJ)
+var m7Cjm = l(&sDWOt, &sQgNF, &silTF)
+var mRKRw = l(&sj5Jc)
+var mFRWH = l(&s3Q2F, &sRkcm)
+var mHoln = l(&s9fOR, &saqsg, &sH5Np)
+var mZ7sN = l(&sliN7)
+var m3suJ = l(&sKVhH, &sC7qN)
+var moKcR = l(&sprvF, &sdVqP)
+var mQV1e = l(&sD1yB, &seZnm, &sJDBW, &sBRJv, &smteM, &sp0sQ)
+var m8HZk = l(&sG51Q, &spw1U, &s1oQD, &smUoy, &sZ5v2)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mZNCy = l(&s0Bcp)
+var mv4Z4 = l(&sRv2j)
+var mn3xg = l(&shgFk, &sfxOQ, &sddFw, &socDg, &sAoZk, &sQBtX, &sxYrv, &s6Knh)
+var miDKg = l(&sNPHH)
+var mZB06 = l(&sUIIl, &ssGa6)
+var mOfYK = l(&sCVAt)
+var m2LvG = l(&shHzN, &sDLvR)
+var mFMuU = l(&s6Ju1, &siBJl)
+var mBLoX = l(&sCIsc, &siqO6)
+var moONx = l(&sR6Ei, &s7Ivb)
+var mQRHJ = l(&sC0tU, &sFJWI)
+var mw6cO = l(&sPADd, &s181A, &s9xEM, &s6IO9)
+var mPJVe = l(&sQ1X3, &sxL0r, &s9J9C, &s6UWt, &sgilv, &sfivd, &s10HF, &snQxU)
+var mZJIX = l(&srI1C, &sdfqS, &ssDSM, &s4qtk, &s7RsK, &s1rKK, &sBKxb)
+var m4EmZ = l(&sMmBR, &sNABz, &sagyB, &siT4k)
+var mZnqC = l(&s61m1, &sZs4i, &shtZX, &smzZR, &sMPP4)
+var ml75G = lh(&hl75G, &skcue, &std3J, &si2OT, &ssErU, &stYb6, &s0cjc, &sKBI9, &sMobL, &stNOa, &sfaEZ, &sKSuT, &sEIKH)
+var msY5y = l(&sShqc, &smpj1)
+var mrdxs = l(&sJC0S, &swfwr)
+var mhWvi = l(&syIMX, &sXfyV)
+var mXWwT = l(&shdK5, &suwoQ, &soub1)
+var mUNpd = l(&sNfLA, &sjZjh)
+var mrJDA = l(&sKUGL, &sAdzw)
+var m09dI = l(&s8icE, &sbBXM)
+var mtsD2 = l(&sLoGt, &svYtL, &sHnWT)
+var mmMLr = l(&sHsj9, &sNMW8, &saNlZ)
+var mZuIq = lh(&hZuIq, &sJkJ7, &sykYg, &siASU, &s5hFi, &sndA4, &sHdrp, &sRNtU, &s181z, &sAlvW, &sycap, &s5Ad1, &sKH2p, &szZh0)
+var m4ibn = l(&sTjEK, &sueYu, &sg1Sx)
+var mmoH8 = lh(&hmoH8, &sFohG, &sqcQh, &s9Tl3, &sxeze, &sjNhF, &sZzLR, &shQLj, &s75Y6, &sLqK6, &srgtc, &sKZKE, &srXDc, &sjd85)
+var mY1Yo = l(&shls1, &srboP)
+var mIkYf = l(&skm0T, &sI9QD)
+var m0oyC = l(&sszNj, &sHGZI, &sge4x, &s50YQ, &sKrrw)
+var m4tnG = l(&soxve, &sbyW5, &sBe9i, &shQWh, &sTdHr, &snpvp, &sjDfe, &siO0B)
+var mn9po = l(&sETOd, &sxNMs, &s35nr, &seJW7, &sBHJI, &sv2qG, &sNQLq)
+var m4Ryb = l(&s44qa)
+var mhCWD = l(&s5CSK)
+var m7uVI = l(&sd1It)
+var mWOEK = l(&socrd, &s3EpJ, &scnyk, &s3ZpU)
+var m0S2w = l(&syC8Q, &sNToK)
+var mJN19 = l(&sxsos, &sC8ow)
+var mIcd8 = l(&sdEm8, &sAE5Y, &s9N7q, &spzyj)
+var mL3Nq = l(&sJCmp, &sLb3D, &sigdj)
+var mQsOL = l(&sZgXR, &sYfLl)
+var mhTxW = l(&sgkcz)
+var mafXZ = l(&sHWdi)
+var mVyz1 = l(&soVfi, &s7urb)
+var mufp7 = l(&sL30V, &sTdyv)
+var mB45J = l(&sK4jy, &sL5lb, &sMY1e, &sW61N, &ssc5E, &sbBzJ)
+var mZbVX = l(&seG56, &ss6v9)
+var mJTSD = l(&s6eSy, &s29qV)
+var mHpCO = l(&sJEGj, &sTwZT)
+var mHL0K = l(&szRKm, &s38Ee)
+var mNxwp = l(&s4O18, &sOwx8, &shl34, &suTUH)
+var mRltD = l(&safN7, &sbEBJ, &si44T)
+var moHbv = lh(&hoHbv, &s7BPe, &srSfr, &sTGvC, &sWbU3, &sdvkx, &sr8jt, &sOSAL, &sJ09b, &svXOC, &sxEMi, &s4dDA, &stcdz, &slFns)
+var mpkM4 = l(&sxLot, &sMfTH, &s7rmJ, &seKaX, &sGtl7)
+var m0IlZ = lh(&h0IlZ, &slO2Y, &scfmE, &swpIK, &sgbN7, &sau19, &sc8TV, &sxHgu, &sDAvO, &snlRO, &son7J, &sGyMv, &sdpE5)
+var mjMup = l(&s77or, &sUYRz, &stHdo, &sHnEk)
+var mUKuo = l(&sJNqj, &saR1C, &shzzK)
+var mJacR = l(&sCSgc, &sKrKZ, &sqSAa)
+var m92Bh = l(&srIc7, &sWy3f, &sM6vN, &smVd2)
+var mjSYF = l(&s6Pi9, &s3QoS, &soFyI, &sECNV)
+var mn6DJ = l(&sPJlG, &syKyR)
 
-var hAttributeFilter = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hU7BU = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	6, 0, 0, 0, 0, 0, 0, 8, 5, 1, 0, 0, 9, 0, 0, 4, 0, 7, 3, 0, 2, 0, 0, 0,
 	0, 0, 0, 10, 0, 0, 0, 0,
 }}
-var hLibraryItemMember = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hiqpT = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 2, 5, 0, 10, 0, 6, 13, 0, 8, 4, 1, 11, 0, 12, 9, 7, 0, 0,
 	0, 0, 3, 0, 0, 0, 0, 0,
 }}
-var hPluginType = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hk7v7 = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 2, 16, 7, 0, 0, 0, 15, 13, 6, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 3, 12, 1, 0,
 	8, 10, 11, 5, 9, 0, 0, 4,
 }}
-var hCreateQAppOutput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hl75G = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 11, 0, 10, 1, 0, 0, 3, 7, 4, 0, 0, 8, 0, 0, 0, 0, 0, 12, 2, 0, 5, 6,
 	0, 0, 0, 0, 0, 0, 0, 9,
 }}
-var hGetLibraryItemOutput = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hZuIq = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 2, 5, 0, 10, 0, 6, 13, 0, 8, 4, 1, 11, 0, 12, 9, 7, 0, 0,
 	0, 0, 3, 0, 0, 0, 0, 0,
 }}
-var hGetQAppOutput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hmoH8 = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 11, 0, 10, 1, 0, 0, 3, 7, 4, 0, 0, 8, 0, 0, 0, 0, 0, 12, 2, 0, 5, 6,
 	0, 0, 0, 0, 0, 13, 0, 9,
 }}
-var hUpdateLibraryItemOutput = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hoHbv = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 2, 5, 0, 10, 0, 6, 13, 0, 8, 4, 1, 11, 0, 12, 9, 7, 0, 0,
 	0, 0, 3, 0, 0, 0, 0, 0,
 }}
-var hUpdateQAppOutput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h0IlZ = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 11, 0, 10, 1, 0, 0, 3, 7, 4, 0, 0, 8, 0, 0, 0, 0, 0, 12, 2, 0, 5, 6,
 	0, 0, 0, 0, 0, 0, 0, 9,
 }}
 
-var sAssociateLibraryItemReview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateLibraryItemReview, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateLibraryItemReview})
-var sAssociateQAppWithUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateQAppWithUser, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eAssociateQAppWithUser})
-var sBatchCreateCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateCategory, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eBatchCreateCategory})
-var sBatchDeleteCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteCategory, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eBatchDeleteCategory})
-var sBatchUpdateCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateCategory, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eBatchUpdateCategory})
-var sCreateLibraryItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLibraryItem, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateLibraryItem})
-var sCreatePresignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePresignedUrl, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreatePresignedUrl})
-var sCreateQApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQApp, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eCreateQApp})
-var sDeleteLibraryItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLibraryItem, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLibraryItem})
-var sDeleteQApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQApp, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteQApp})
-var sDescribeQAppPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeQAppPermissions, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDescribeQAppPermissions})
-var sDisassociateLibraryItemReview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateLibraryItemReview, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateLibraryItemReview})
-var sDisassociateQAppFromUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateQAppFromUser, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateQAppFromUser})
-var sExportQAppSessionData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportQAppSessionData, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eExportQAppSessionData})
-var sGetLibraryItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLibraryItem, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetLibraryItem})
-var sGetQApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQApp, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetQApp})
-var sGetQAppSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQAppSession, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetQAppSession})
-var sGetQAppSessionMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQAppSessionMetadata, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetQAppSessionMetadata})
-var sImportDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportDocument, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eImportDocument})
-var sListCategories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCategories, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListCategories})
-var sListLibraryItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLibraryItems, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListLibraryItems})
-var sListQApps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQApps, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListQApps})
-var sListQAppSessionData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQAppSessionData, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListQAppSessionData})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPredictQApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictQApp, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &ePredictQApp})
-var sStartQAppSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQAppSession, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eStartQAppSession})
-var sStopQAppSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQAppSession, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eStopQAppSession})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateLibraryItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLibraryItem, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLibraryItem})
-var sUpdateLibraryItemMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLibraryItemMetadata, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLibraryItemMetadata})
-var sUpdateQApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQApp, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eUpdateQApp})
-var sUpdateQAppPermissions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQAppPermissions, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eUpdateQAppPermissions})
-var sUpdateQAppSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQAppSession, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eUpdateQAppSession})
-var sUpdateQAppSessionMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQAppSessionMetadata, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eUpdateQAppSessionMetadata})
-var s_QAppsService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QAppsService, Type: smithy.ShapeTypeService, Ext: &e_QAppsService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeEnum, Ext: &eAction})
-var sAction_READ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAction_READ})
-var sAction_WRITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WRITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAction_WRITE})
-var s_ActionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ActionIdentifier})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var s_AppArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppArn, Type: smithy.ShapeTypeString, Ext: &e_AppArn})
-var sAppDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppDefinition, Members: &mAppDefinition, Type: smithy.ShapeTypeStructure, Ext: &eAppDefinition})
-var sAppDefinition_appDefinitionVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appDefinitionVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAppDefinition_appDefinitionVersion})
-var sAppDefinition_cards = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cards", ID: &i_CardModelList, Members: &m_CardModelList, Type: smithy.ShapeTypeList, Ext: &eAppDefinition_cards})
-var sAppDefinition_canEdit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "canEdit", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAppDefinition_canEdit})
-var sAppDefinitionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppDefinitionInput, Members: &mAppDefinitionInput, Type: smithy.ShapeTypeStructure, Ext: &eAppDefinitionInput})
-var sAppDefinitionInput_cards = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cards", ID: &i_CardList, Members: &m_CardList, Type: smithy.ShapeTypeList, Ext: &eAppDefinitionInput_cards})
-var sAppDefinitionInput_initialPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initialPrompt", ID: &i_InitialPrompt, Type: smithy.ShapeTypeString, Ext: &eAppDefinitionInput_initialPrompt})
-var s_AppRequiredCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppRequiredCapabilities, Members: &m_AppRequiredCapabilities, Type: smithy.ShapeTypeList, Ext: &e_AppRequiredCapabilities})
-var s_AppRequiredCapabilities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAppRequiredCapability, Members: &mAppRequiredCapability, Type: smithy.ShapeTypeEnum, Ext: &e_AppRequiredCapabilities_member})
-var sAppRequiredCapability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppRequiredCapability, Members: &mAppRequiredCapability, Type: smithy.ShapeTypeEnum, Ext: &eAppRequiredCapability})
-var sAppRequiredCapability_FILE_UPLOAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FILE_UPLOAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppRequiredCapability_FILE_UPLOAD})
-var sAppRequiredCapability_CREATOR_MODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATOR_MODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppRequiredCapability_CREATOR_MODE})
-var sAppRequiredCapability_RETRIEVAL_MODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETRIEVAL_MODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppRequiredCapability_RETRIEVAL_MODE})
-var sAppRequiredCapability_PLUGIN_MODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PLUGIN_MODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppRequiredCapability_PLUGIN_MODE})
-var sAppStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppStatus, Members: &mAppStatus, Type: smithy.ShapeTypeEnum, Ext: &eAppStatus})
-var sAppStatus_PUBLISHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppStatus_PUBLISHED})
-var sAppStatus_DRAFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRAFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppStatus_DRAFT})
-var sAppStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppStatus_DELETED})
-var s_AppVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppVersion, Type: smithy.ShapeTypeInteger, Ext: &e_AppVersion})
-var sAttributeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttributeFilter, Members: &mAttributeFilter, Type: smithy.ShapeTypeStructure, Ext: &eAttributeFilter})
-var sAttributeFilter_andAllFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "andAllFilters", ID: &i_AttributeFilters, Members: &m_AttributeFilters, Type: smithy.ShapeTypeList, Ext: &eAttributeFilter_andAllFilters})
-var sAttributeFilter_orAllFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "orAllFilters", ID: &i_AttributeFilters, Members: &m_AttributeFilters, Type: smithy.ShapeTypeList, Ext: &eAttributeFilter_orAllFilters})
-var sAttributeFilter_notFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notFilter", ID: &iAttributeFilter, Type: smithy.ShapeTypeStructure, Ext: &eAttributeFilter_notFilter})
-var sAttributeFilter_equalsTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "equalsTo", ID: &iDocumentAttribute, Members: &mDocumentAttribute, Type: smithy.ShapeTypeStructure, Ext: &eAttributeFilter_equalsTo})
-var sAttributeFilter_containsAll = smithy.NewStaticSchema(smithy.StaticSchema{Member: "containsAll", ID: &iDocumentAttribute, Members: &mDocumentAttribute, Type: smithy.ShapeTypeStructure, Ext: &eAttributeFilter_containsAll})
-var sAttributeFilter_containsAny = smithy.NewStaticSchema(smithy.StaticSchema{Member: "containsAny", ID: &iDocumentAttribute, Members: &mDocumentAttribute, Type: smithy.ShapeTypeStructure, Ext: &eAttributeFilter_containsAny})
-var sAttributeFilter_greaterThan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "greaterThan", ID: &iDocumentAttribute, Members: &mDocumentAttribute, Type: smithy.ShapeTypeStructure, Ext: &eAttributeFilter_greaterThan})
-var sAttributeFilter_greaterThanOrEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "greaterThanOrEquals", ID: &iDocumentAttribute, Members: &mDocumentAttribute, Type: smithy.ShapeTypeStructure, Ext: &eAttributeFilter_greaterThanOrEquals})
-var sAttributeFilter_lessThan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lessThan", ID: &iDocumentAttribute, Members: &mDocumentAttribute, Type: smithy.ShapeTypeStructure, Ext: &eAttributeFilter_lessThan})
-var sAttributeFilter_lessThanOrEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lessThanOrEquals", ID: &iDocumentAttribute, Members: &mDocumentAttribute, Type: smithy.ShapeTypeStructure, Ext: &eAttributeFilter_lessThanOrEquals})
-var s_AttributeFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttributeFilters, Members: &m_AttributeFilters, Type: smithy.ShapeTypeList, Ext: &e_AttributeFilters})
-var s_AttributeFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttributeFilter, Type: smithy.ShapeTypeStructure, Ext: &e_AttributeFilters_member})
-var sBatchCreateCategoryInputCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateCategoryInputCategory, Members: &mBatchCreateCategoryInputCategory, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateCategoryInputCategory})
-var sBatchCreateCategoryInputCategory_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eBatchCreateCategoryInputCategory_id})
-var sBatchCreateCategoryInputCategory_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchCreateCategoryInputCategory_title})
-var sBatchCreateCategoryInputCategory_color = smithy.NewStaticSchema(smithy.StaticSchema{Member: "color", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchCreateCategoryInputCategory_color})
-var s_BatchCreateCategoryInputCategoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchCreateCategoryInputCategoryList, Members: &m_BatchCreateCategoryInputCategoryList, Type: smithy.ShapeTypeList, Ext: &e_BatchCreateCategoryInputCategoryList})
-var s_BatchCreateCategoryInputCategoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchCreateCategoryInputCategory, Members: &mBatchCreateCategoryInputCategory, Type: smithy.ShapeTypeStructure, Ext: &e_BatchCreateCategoryInputCategoryList_member})
-var sCard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCard, Members: &mCard, Type: smithy.ShapeTypeUnion, Ext: &eCard})
-var sCard_textInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textInput", ID: &iTextInputCard, Members: &mTextInputCard, Type: smithy.ShapeTypeStructure, Ext: &eCard_textInput})
-var sCard_qQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qQuery", ID: &iQQueryCard, Members: &mQQueryCard, Type: smithy.ShapeTypeStructure, Ext: &eCard_qQuery})
-var sCard_qPlugin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qPlugin", ID: &iQPluginCard, Members: &mQPluginCard, Type: smithy.ShapeTypeStructure, Ext: &eCard_qPlugin})
-var sCard_fileUpload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileUpload", ID: &iFileUploadCard, Members: &mFileUploadCard, Type: smithy.ShapeTypeStructure, Ext: &eCard_fileUpload})
-var sCard_formInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "formInput", ID: &iFormInputCard, Members: &mFormInputCard, Type: smithy.ShapeTypeStructure, Ext: &eCard_formInput})
-var sCardInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCardInput, Members: &mCardInput, Type: smithy.ShapeTypeUnion, Ext: &eCardInput})
-var sCardInput_textInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "textInput", ID: &iTextInputCardInput, Members: &mTextInputCardInput, Type: smithy.ShapeTypeStructure, Ext: &eCardInput_textInput})
-var sCardInput_qQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qQuery", ID: &iQQueryCardInput, Members: &mQQueryCardInput, Type: smithy.ShapeTypeStructure, Ext: &eCardInput_qQuery})
-var sCardInput_qPlugin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "qPlugin", ID: &iQPluginCardInput, Members: &mQPluginCardInput, Type: smithy.ShapeTypeStructure, Ext: &eCardInput_qPlugin})
-var sCardInput_fileUpload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileUpload", ID: &iFileUploadCardInput, Members: &mFileUploadCardInput, Type: smithy.ShapeTypeStructure, Ext: &eCardInput_fileUpload})
-var sCardInput_formInput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "formInput", ID: &iFormInputCardInput, Members: &mFormInputCardInput, Type: smithy.ShapeTypeStructure, Ext: &eCardInput_formInput})
-var s_CardList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CardList, Members: &m_CardList, Type: smithy.ShapeTypeList, Ext: &e_CardList})
-var s_CardList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCardInput, Members: &mCardInput, Type: smithy.ShapeTypeUnion, Ext: &e_CardList_member})
-var s_CardModelList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CardModelList, Members: &m_CardModelList, Type: smithy.ShapeTypeList, Ext: &e_CardModelList})
-var s_CardModelList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCard, Members: &mCard, Type: smithy.ShapeTypeUnion, Ext: &e_CardModelList_member})
-var sCardOutputSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCardOutputSource, Members: &mCardOutputSource, Type: smithy.ShapeTypeEnum, Ext: &eCardOutputSource})
-var sCardOutputSource_APPROVED_SOURCES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPROVED_SOURCES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardOutputSource_APPROVED_SOURCES})
-var sCardOutputSource_LLM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LLM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardOutputSource_LLM})
-var sCardStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCardStatus, Members: &mCardStatus, Type: smithy.ShapeTypeStructure, Ext: &eCardStatus})
-var sCardStatus_currentState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentState", ID: &iExecutionStatus, Members: &mExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eCardStatus_currentState})
-var sCardStatus_currentValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCardStatus_currentValue})
-var sCardStatus_submissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submissions", ID: &i_SubmissionList, Members: &m_SubmissionList, Type: smithy.ShapeTypeList, Ext: &eCardStatus_submissions})
-var s_CardStatusMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CardStatusMap, Members: &m_CardStatusMap, Type: smithy.ShapeTypeMap, Ext: &e_CardStatusMap})
-var s_CardStatusMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_CardStatusMap_key})
-var s_CardStatusMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iCardStatus, Members: &mCardStatus, Type: smithy.ShapeTypeStructure, Ext: &e_CardStatusMap_value})
-var sCardType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eCardType})
-var sCardType_TEXT_INPUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEXT_INPUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardType_TEXT_INPUT})
-var sCardType_Q_QUERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Q_QUERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardType_Q_QUERY})
-var sCardType_FILE_UPLOAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FILE_UPLOAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardType_FILE_UPLOAD})
-var sCardType_Q_PLUGIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Q_PLUGIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardType_Q_PLUGIN})
-var sCardType_FORM_INPUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FORM_INPUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCardType_FORM_INPUT})
-var sCardValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCardValue, Members: &mCardValue, Type: smithy.ShapeTypeStructure, Ext: &eCardValue})
-var sCardValue_cardId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cardId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCardValue_cardId})
-var sCardValue_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCardValue_value})
-var sCardValue_submissionMutation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submissionMutation", ID: &iSubmissionMutation, Members: &mSubmissionMutation, Type: smithy.ShapeTypeStructure, Ext: &eCardValue_submissionMutation})
-var s_CardValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CardValueList, Members: &m_CardValueList, Type: smithy.ShapeTypeList, Ext: &e_CardValueList})
-var s_CardValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCardValue, Members: &mCardValue, Type: smithy.ShapeTypeStructure, Ext: &e_CardValueList_member})
-var s_CategoriesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoriesList, Members: &m_CategoriesList, Type: smithy.ShapeTypeList, Ext: &e_CategoriesList})
-var s_CategoriesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCategory, Members: &mCategory, Type: smithy.ShapeTypeStructure, Ext: &e_CategoriesList_member})
-var sCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategory, Members: &mCategory, Type: smithy.ShapeTypeStructure, Ext: &eCategory})
-var sCategory_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCategory_id})
-var sCategory_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCategory_title})
-var sCategory_color = smithy.NewStaticSchema(smithy.StaticSchema{Member: "color", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCategory_color})
-var sCategory_appCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCategory_appCount})
-var s_CategoryIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoryIdList, Members: &m_CategoryIdList, Type: smithy.ShapeTypeList, Ext: &e_CategoryIdList})
-var s_CategoryIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_CategoryIdList_member})
-var sCategoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategoryInput, Members: &mCategoryInput, Type: smithy.ShapeTypeStructure, Ext: &eCategoryInput})
-var sCategoryInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCategoryInput_id})
-var sCategoryInput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCategoryInput_title})
-var sCategoryInput_color = smithy.NewStaticSchema(smithy.StaticSchema{Member: "color", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCategoryInput_color})
-var s_CategoryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &e_CategoryList})
-var s_CategoryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCategory, Members: &mCategory, Type: smithy.ShapeTypeStructure, Ext: &e_CategoryList_member})
-var s_CategoryListInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoryListInput, Members: &m_CategoryListInput, Type: smithy.ShapeTypeList, Ext: &e_CategoryListInput})
-var s_CategoryListInput_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCategoryInput, Members: &mCategoryInput, Type: smithy.ShapeTypeStructure, Ext: &e_CategoryListInput_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sContentTooLargeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentTooLargeException, Members: &mContentTooLargeException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eContentTooLargeException})
-var sContentTooLargeException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContentTooLargeException_message})
-var sContentTooLargeException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContentTooLargeException_resourceId})
-var sContentTooLargeException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eContentTooLargeException_resourceType})
-var sConversationMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConversationMessage, Members: &mConversationMessage, Type: smithy.ShapeTypeStructure, Ext: &eConversationMessage})
-var sConversationMessage_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConversationMessage_body})
-var sConversationMessage_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iSender, Members: &mSender, Type: smithy.ShapeTypeEnum, Ext: &eConversationMessage_type})
-var s_Default = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Default, Type: smithy.ShapeTypeString, Ext: &e_Default})
-var s_DeleteCategoryInputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeleteCategoryInputList, Members: &m_DeleteCategoryInputList, Type: smithy.ShapeTypeList, Ext: &e_DeleteCategoryInputList})
-var s_DeleteCategoryInputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_DeleteCategoryInputList_member})
-var s_DependencyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DependencyList, Members: &m_DependencyList, Type: smithy.ShapeTypeList, Ext: &e_DependencyList})
-var s_DependencyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_DependencyList_member})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var sDocumentAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentAttribute, Members: &mDocumentAttribute, Type: smithy.ShapeTypeStructure, Ext: &eDocumentAttribute})
-var sDocumentAttribute_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DocumentAttributeKey, Type: smithy.ShapeTypeString, Ext: &eDocumentAttribute_name})
-var sDocumentAttribute_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iDocumentAttributeValue, Members: &mDocumentAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eDocumentAttribute_value})
-var s_DocumentAttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentAttributeKey, Type: smithy.ShapeTypeString, Ext: &e_DocumentAttributeKey})
-var s_DocumentAttributeStringListValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentAttributeStringListValue, Members: &m_DocumentAttributeStringListValue, Type: smithy.ShapeTypeList, Ext: &e_DocumentAttributeStringListValue})
-var s_DocumentAttributeStringListValue_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_PlatoString, Type: smithy.ShapeTypeString, Ext: &e_DocumentAttributeStringListValue_member})
-var s_DocumentAttributeStringValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentAttributeStringValue, Type: smithy.ShapeTypeString, Ext: &e_DocumentAttributeStringValue})
-var sDocumentAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentAttributeValue, Members: &mDocumentAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eDocumentAttributeValue})
-var sDocumentAttributeValue_stringValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stringValue", ID: &i_DocumentAttributeStringValue, Type: smithy.ShapeTypeString, Ext: &eDocumentAttributeValue_stringValue})
-var sDocumentAttributeValue_stringListValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stringListValue", ID: &i_DocumentAttributeStringListValue, Members: &m_DocumentAttributeStringListValue, Type: smithy.ShapeTypeList, Ext: &eDocumentAttributeValue_stringListValue})
-var sDocumentAttributeValue_longValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "longValue", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eDocumentAttributeValue_longValue})
-var sDocumentAttributeValue_dateValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dateValue", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDocumentAttributeValue_dateValue})
-var sDocumentScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentScope, Members: &mDocumentScope, Type: smithy.ShapeTypeEnum, Ext: &eDocumentScope})
-var sDocumentScope_APPLICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPLICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentScope_APPLICATION})
-var sDocumentScope_SESSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SESSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentScope_SESSION})
-var sExecutionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecutionStatus, Members: &mExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eExecutionStatus})
-var sExecutionStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutionStatus_IN_PROGRESS})
-var sExecutionStatus_WAITING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAITING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutionStatus_WAITING})
-var sExecutionStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutionStatus_COMPLETED})
-var sExecutionStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutionStatus_ERROR})
-var s_Filename = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Filename, Type: smithy.ShapeTypeString, Ext: &e_Filename})
-var sFileUploadCard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileUploadCard, Members: &mFileUploadCard, Type: smithy.ShapeTypeStructure, Ext: &eFileUploadCard})
-var sFileUploadCard_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eFileUploadCard_id})
-var sFileUploadCard_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eFileUploadCard_title})
-var sFileUploadCard_dependencies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependencies", ID: &i_DependencyList, Members: &m_DependencyList, Type: smithy.ShapeTypeList, Ext: &eFileUploadCard_dependencies})
-var sFileUploadCard_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eFileUploadCard_type})
-var sFileUploadCard_filename = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filename", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFileUploadCard_filename})
-var sFileUploadCard_fileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFileUploadCard_fileId})
-var sFileUploadCard_allowOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowOverride", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFileUploadCard_allowOverride})
-var sFileUploadCardInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileUploadCardInput, Members: &mFileUploadCardInput, Type: smithy.ShapeTypeStructure, Ext: &eFileUploadCardInput})
-var sFileUploadCardInput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eFileUploadCardInput_title})
-var sFileUploadCardInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eFileUploadCardInput_id})
-var sFileUploadCardInput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eFileUploadCardInput_type})
-var sFileUploadCardInput_filename = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filename", ID: &i_Filename, Type: smithy.ShapeTypeString, Ext: &eFileUploadCardInput_filename})
-var sFileUploadCardInput_fileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eFileUploadCardInput_fileId})
-var sFileUploadCardInput_allowOverride = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowOverride", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFileUploadCardInput_allowOverride})
-var sFormInputCard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormInputCard, Members: &mFormInputCard, Type: smithy.ShapeTypeStructure, Ext: &eFormInputCard})
-var sFormInputCard_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eFormInputCard_id})
-var sFormInputCard_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eFormInputCard_title})
-var sFormInputCard_dependencies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependencies", ID: &i_DependencyList, Members: &m_DependencyList, Type: smithy.ShapeTypeList, Ext: &eFormInputCard_dependencies})
-var sFormInputCard_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eFormInputCard_type})
-var sFormInputCard_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &iFormInputCardMetadata, Members: &mFormInputCardMetadata, Type: smithy.ShapeTypeStructure, Ext: &eFormInputCard_metadata})
-var sFormInputCard_computeMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeMode", ID: &iInputCardComputeMode, Members: &mInputCardComputeMode, Type: smithy.ShapeTypeEnum, Ext: &eFormInputCard_computeMode})
-var sFormInputCardInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormInputCardInput, Members: &mFormInputCardInput, Type: smithy.ShapeTypeStructure, Ext: &eFormInputCardInput})
-var sFormInputCardInput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eFormInputCardInput_title})
-var sFormInputCardInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eFormInputCardInput_id})
-var sFormInputCardInput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eFormInputCardInput_type})
-var sFormInputCardInput_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &iFormInputCardMetadata, Members: &mFormInputCardMetadata, Type: smithy.ShapeTypeStructure, Ext: &eFormInputCardInput_metadata})
-var sFormInputCardInput_computeMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeMode", ID: &iInputCardComputeMode, Members: &mInputCardComputeMode, Type: smithy.ShapeTypeEnum, Ext: &eFormInputCardInput_computeMode})
-var sFormInputCardMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormInputCardMetadata, Members: &mFormInputCardMetadata, Type: smithy.ShapeTypeStructure, Ext: &eFormInputCardMetadata})
-var sFormInputCardMetadata_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &i_FormInputCardMetadataSchema, Type: smithy.ShapeTypeDocument, Ext: &eFormInputCardMetadata_schema})
-var s_FormInputCardMetadataSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormInputCardMetadataSchema, Type: smithy.ShapeTypeDocument, Ext: &e_FormInputCardMetadataSchema})
-var s_InitialPrompt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InitialPrompt, Type: smithy.ShapeTypeString, Ext: &e_InitialPrompt})
-var sInputCardComputeMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputCardComputeMode, Members: &mInputCardComputeMode, Type: smithy.ShapeTypeEnum, Ext: &eInputCardComputeMode})
-var sInputCardComputeMode_APPEND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPEND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInputCardComputeMode_APPEND})
-var sInputCardComputeMode_REPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInputCardComputeMode_REPLACE})
-var s_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &e_InstanceId})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
-var s_LibraryItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LibraryItemList, Members: &m_LibraryItemList, Type: smithy.ShapeTypeList, Ext: &e_LibraryItemList})
-var s_LibraryItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLibraryItemMember, Members: &mLibraryItemMember, Type: smithy.ShapeTypeStructure, Ext: &e_LibraryItemList_member})
-var sLibraryItemMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLibraryItemMember, Members: &mLibraryItemMember, Type: smithy.ShapeTypeStructure, Ext: &eLibraryItemMember})
-var sLibraryItemMember_libraryItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryItemId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eLibraryItemMember_libraryItemId})
-var sLibraryItemMember_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eLibraryItemMember_appId})
-var sLibraryItemMember_appVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appVersion", ID: &i_AppVersion, Type: smithy.ShapeTypeInteger, Ext: &eLibraryItemMember_appVersion})
-var sLibraryItemMember_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eLibraryItemMember_categories})
-var sLibraryItemMember_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLibraryItemMember_status})
-var sLibraryItemMember_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eLibraryItemMember_createdAt})
-var sLibraryItemMember_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLibraryItemMember_createdBy})
-var sLibraryItemMember_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eLibraryItemMember_updatedAt})
-var sLibraryItemMember_updatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLibraryItemMember_updatedBy})
-var sLibraryItemMember_ratingCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ratingCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eLibraryItemMember_ratingCount})
-var sLibraryItemMember_isRatedByUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isRatedByUser", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLibraryItemMember_isRatedByUser})
-var sLibraryItemMember_userCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eLibraryItemMember_userCount})
-var sLibraryItemMember_isVerified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isVerified", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eLibraryItemMember_isVerified})
-var sLibraryItemStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLibraryItemStatus, Members: &mLibraryItemStatus, Type: smithy.ShapeTypeEnum, Ext: &eLibraryItemStatus})
-var sLibraryItemStatus_PUBLISHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLibraryItemStatus_PUBLISHED})
-var sLibraryItemStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLibraryItemStatus_DISABLED})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var s_MemoryReferenceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemoryReferenceList, Members: &m_MemoryReferenceList, Type: smithy.ShapeTypeList, Ext: &e_MemoryReferenceList})
-var s_MemoryReferenceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_MemoryReferenceList_member})
-var s_MessageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageList, Members: &m_MessageList, Type: smithy.ShapeTypeList, Ext: &e_MessageList})
-var s_MessageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConversationMessage, Members: &mConversationMessage, Type: smithy.ShapeTypeStructure, Ext: &e_MessageList_member})
-var s_PageLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageLimit, Type: smithy.ShapeTypeInteger, Ext: &e_PageLimit})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sPermissionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermissionInput, Members: &mPermissionInput, Type: smithy.ShapeTypeStructure, Ext: &ePermissionInput})
-var sPermissionInput_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeEnum, Ext: &ePermissionInput_action})
-var sPermissionInput_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePermissionInput_principal})
-var sPermissionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermissionOutput, Members: &mPermissionOutput, Type: smithy.ShapeTypeStructure, Ext: &ePermissionOutput})
-var sPermissionOutput_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &iAction, Members: &mAction, Type: smithy.ShapeTypeEnum, Ext: &ePermissionOutput_action})
-var sPermissionOutput_principal = smithy.NewStaticSchema(smithy.StaticSchema{Member: "principal", ID: &iPrincipalOutput, Members: &mPrincipalOutput, Type: smithy.ShapeTypeStructure, Ext: &ePermissionOutput_principal})
-var s_PermissionsInputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionsInputList, Members: &m_PermissionsInputList, Type: smithy.ShapeTypeList, Ext: &e_PermissionsInputList})
-var s_PermissionsInputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPermissionInput, Members: &mPermissionInput, Type: smithy.ShapeTypeStructure, Ext: &e_PermissionsInputList_member})
-var s_PermissionsOutputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PermissionsOutputList, Members: &m_PermissionsOutputList, Type: smithy.ShapeTypeList, Ext: &e_PermissionsOutputList})
-var s_PermissionsOutputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPermissionOutput, Members: &mPermissionOutput, Type: smithy.ShapeTypeStructure, Ext: &e_PermissionsOutputList_member})
-var s_Placeholder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Placeholder, Type: smithy.ShapeTypeString, Ext: &e_Placeholder})
-var s_PlatoString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlatoString, Type: smithy.ShapeTypeString, Ext: &e_PlatoString})
-var s_PluginId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PluginId, Type: smithy.ShapeTypeString, Ext: &e_PluginId})
-var sPluginType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPluginType, Members: &mPluginType, Type: smithy.ShapeTypeEnum, Ext: &ePluginType})
-var sPluginType_SERVICE_NOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_NOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_SERVICE_NOW})
-var sPluginType_SALESFORCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SALESFORCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_SALESFORCE})
-var sPluginType_JIRA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JIRA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_JIRA})
-var sPluginType_ZENDESK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZENDESK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_ZENDESK})
-var sPluginType_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_CUSTOM})
-var sPluginType_ASANA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASANA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_ASANA})
-var sPluginType_ATLASSIAN_CONFLUENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ATLASSIAN_CONFLUENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_ATLASSIAN_CONFLUENCE})
-var sPluginType_GOOGLE_CALENDAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GOOGLE_CALENDAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_GOOGLE_CALENDAR})
-var sPluginType_JIRA_CLOUD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JIRA_CLOUD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_JIRA_CLOUD})
-var sPluginType_MICROSOFT_EXCHANGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MICROSOFT_EXCHANGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_MICROSOFT_EXCHANGE})
-var sPluginType_MICROSOFT_TEAMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MICROSOFT_TEAMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_MICROSOFT_TEAMS})
-var sPluginType_PAGERDUTY_ADVANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAGERDUTY_ADVANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_PAGERDUTY_ADVANCE})
-var sPluginType_SALESFORCE_CRM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SALESFORCE_CRM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_SALESFORCE_CRM})
-var sPluginType_SERVICENOW_NOW_PLATFORM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICENOW_NOW_PLATFORM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_SERVICENOW_NOW_PLATFORM})
-var sPluginType_SMARTSHEET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMARTSHEET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_SMARTSHEET})
-var sPluginType_ZENDESK_SUITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZENDESK_SUITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePluginType_ZENDESK_SUITE})
-var sPredictAppDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictAppDefinition, Members: &mPredictAppDefinition, Type: smithy.ShapeTypeStructure, Ext: &ePredictAppDefinition})
-var sPredictAppDefinition_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &ePredictAppDefinition_title})
-var sPredictAppDefinition_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePredictAppDefinition_description})
-var sPredictAppDefinition_appDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appDefinition", ID: &iAppDefinitionInput, Members: &mAppDefinitionInput, Type: smithy.ShapeTypeStructure, Ext: &ePredictAppDefinition_appDefinition})
-var sPredictQAppInputOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictQAppInputOptions, Members: &mPredictQAppInputOptions, Type: smithy.ShapeTypeUnion, Ext: &ePredictQAppInputOptions})
-var sPredictQAppInputOptions_conversation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conversation", ID: &i_MessageList, Members: &m_MessageList, Type: smithy.ShapeTypeList, Ext: &ePredictQAppInputOptions_conversation})
-var sPredictQAppInputOptions_problemStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "problemStatement", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePredictQAppInputOptions_problemStatement})
-var s_PresignedUrlFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PresignedUrlFields, Members: &m_PresignedUrlFields, Type: smithy.ShapeTypeMap, Ext: &e_PresignedUrlFields})
-var s_PresignedUrlFields_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_PresignedUrlFields_key})
-var s_PresignedUrlFields_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_PresignedUrlFields_value})
-var sPrincipalOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrincipalOutput, Members: &mPrincipalOutput, Type: smithy.ShapeTypeStructure, Ext: &ePrincipalOutput})
-var sPrincipalOutput_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePrincipalOutput_userId})
-var sPrincipalOutput_userType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userType", ID: &iUserType, Members: &mUserType, Type: smithy.ShapeTypeEnum, Ext: &ePrincipalOutput_userType})
-var sPrincipalOutput_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePrincipalOutput_email})
-var s_Prompt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Prompt, Type: smithy.ShapeTypeString, Ext: &e_Prompt})
-var sQAppSessionData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQAppSessionData, Members: &mQAppSessionData, Type: smithy.ShapeTypeStructure, Ext: &eQAppSessionData})
-var sQAppSessionData_cardId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cardId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eQAppSessionData_cardId})
-var sQAppSessionData_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eQAppSessionData_value})
-var sQAppSessionData_user = smithy.NewStaticSchema(smithy.StaticSchema{Member: "user", ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eQAppSessionData_user})
-var sQAppSessionData_submissionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submissionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eQAppSessionData_submissionId})
-var sQAppSessionData_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eQAppSessionData_timestamp})
-var s_QAppSessionDataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QAppSessionDataList, Members: &m_QAppSessionDataList, Type: smithy.ShapeTypeList, Ext: &e_QAppSessionDataList})
-var s_QAppSessionDataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQAppSessionData, Members: &mQAppSessionData, Type: smithy.ShapeTypeStructure, Ext: &e_QAppSessionDataList_member})
-var s_QAppsTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QAppsTimestamp, Traits: &t41, Type: smithy.ShapeTypeTimestamp, Ext: &e_QAppsTimestamp})
-var sQPluginCard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQPluginCard, Members: &mQPluginCard, Type: smithy.ShapeTypeStructure, Ext: &eQPluginCard})
-var sQPluginCard_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eQPluginCard_id})
-var sQPluginCard_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eQPluginCard_title})
-var sQPluginCard_dependencies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependencies", ID: &i_DependencyList, Members: &m_DependencyList, Type: smithy.ShapeTypeList, Ext: &eQPluginCard_dependencies})
-var sQPluginCard_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eQPluginCard_type})
-var sQPluginCard_prompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prompt", ID: &i_Prompt, Type: smithy.ShapeTypeString, Ext: &eQPluginCard_prompt})
-var sQPluginCard_pluginType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pluginType", ID: &iPluginType, Members: &mPluginType, Type: smithy.ShapeTypeEnum, Ext: &eQPluginCard_pluginType})
-var sQPluginCard_pluginId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pluginId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQPluginCard_pluginId})
-var sQPluginCard_actionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionIdentifier", ID: &i_ActionIdentifier, Type: smithy.ShapeTypeString, Ext: &eQPluginCard_actionIdentifier})
-var sQPluginCardInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQPluginCardInput, Members: &mQPluginCardInput, Type: smithy.ShapeTypeStructure, Ext: &eQPluginCardInput})
-var sQPluginCardInput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eQPluginCardInput_title})
-var sQPluginCardInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eQPluginCardInput_id})
-var sQPluginCardInput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eQPluginCardInput_type})
-var sQPluginCardInput_prompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prompt", ID: &i_Prompt, Type: smithy.ShapeTypeString, Ext: &eQPluginCardInput_prompt})
-var sQPluginCardInput_pluginId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pluginId", ID: &i_PluginId, Type: smithy.ShapeTypeString, Ext: &eQPluginCardInput_pluginId})
-var sQPluginCardInput_actionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionIdentifier", ID: &i_ActionIdentifier, Type: smithy.ShapeTypeString, Ext: &eQPluginCardInput_actionIdentifier})
-var sQQueryCard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQQueryCard, Members: &mQQueryCard, Type: smithy.ShapeTypeStructure, Ext: &eQQueryCard})
-var sQQueryCard_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eQQueryCard_id})
-var sQQueryCard_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eQQueryCard_title})
-var sQQueryCard_dependencies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependencies", ID: &i_DependencyList, Members: &m_DependencyList, Type: smithy.ShapeTypeList, Ext: &eQQueryCard_dependencies})
-var sQQueryCard_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eQQueryCard_type})
-var sQQueryCard_prompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prompt", ID: &i_Prompt, Type: smithy.ShapeTypeString, Ext: &eQQueryCard_prompt})
-var sQQueryCard_outputSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSource", ID: &iCardOutputSource, Members: &mCardOutputSource, Type: smithy.ShapeTypeEnum, Ext: &eQQueryCard_outputSource})
-var sQQueryCard_attributeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeFilter", ID: &iAttributeFilter, Members: &mAttributeFilter, Type: smithy.ShapeTypeStructure, Ext: &eQQueryCard_attributeFilter})
-var sQQueryCard_memoryReferences = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryReferences", ID: &i_MemoryReferenceList, Members: &m_MemoryReferenceList, Type: smithy.ShapeTypeList, Ext: &eQQueryCard_memoryReferences})
-var sQQueryCardInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQQueryCardInput, Members: &mQQueryCardInput, Type: smithy.ShapeTypeStructure, Ext: &eQQueryCardInput})
-var sQQueryCardInput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eQQueryCardInput_title})
-var sQQueryCardInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eQQueryCardInput_id})
-var sQQueryCardInput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eQQueryCardInput_type})
-var sQQueryCardInput_prompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prompt", ID: &i_Prompt, Type: smithy.ShapeTypeString, Ext: &eQQueryCardInput_prompt})
-var sQQueryCardInput_outputSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputSource", ID: &iCardOutputSource, Members: &mCardOutputSource, Type: smithy.ShapeTypeEnum, Ext: &eQQueryCardInput_outputSource})
-var sQQueryCardInput_attributeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributeFilter", ID: &iAttributeFilter, Members: &mAttributeFilter, Type: smithy.ShapeTypeStructure, Ext: &eQQueryCardInput_attributeFilter})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sSender = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSender, Members: &mSender, Type: smithy.ShapeTypeEnum, Ext: &eSender})
-var sSender_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSender_USER})
-var sSender_SYSTEM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYSTEM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSender_SYSTEM})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var s_SessionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionName, Type: smithy.ShapeTypeString, Ext: &e_SessionName})
-var s_SessionSharingAcceptResponses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionSharingAcceptResponses, Type: smithy.ShapeTypeBoolean, Ext: &e_SessionSharingAcceptResponses})
-var sSessionSharingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSessionSharingConfiguration, Members: &mSessionSharingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSessionSharingConfiguration})
-var sSessionSharingConfiguration_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &i_SessionSharingEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eSessionSharingConfiguration_enabled})
-var sSessionSharingConfiguration_acceptResponses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acceptResponses", ID: &i_SessionSharingAcceptResponses, Type: smithy.ShapeTypeBoolean, Ext: &eSessionSharingConfiguration_acceptResponses})
-var sSessionSharingConfiguration_revealCards = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revealCards", ID: &i_SessionSharingRevealCards, Type: smithy.ShapeTypeBoolean, Ext: &eSessionSharingConfiguration_revealCards})
-var s_SessionSharingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionSharingEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_SessionSharingEnabled})
-var s_SessionSharingRevealCards = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionSharingRevealCards, Type: smithy.ShapeTypeBoolean, Ext: &e_SessionSharingRevealCards})
-var sSubmission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubmission, Members: &mSubmission, Type: smithy.ShapeTypeStructure, Ext: &eSubmission})
-var sSubmission_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eSubmission_value})
-var sSubmission_submissionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submissionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eSubmission_submissionId})
-var sSubmission_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eSubmission_timestamp})
-var s_SubmissionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubmissionList, Members: &m_SubmissionList, Type: smithy.ShapeTypeList, Ext: &e_SubmissionList})
-var s_SubmissionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubmission, Members: &mSubmission, Type: smithy.ShapeTypeStructure, Ext: &e_SubmissionList_member})
-var sSubmissionMutation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubmissionMutation, Members: &mSubmissionMutation, Type: smithy.ShapeTypeStructure, Ext: &eSubmissionMutation})
-var sSubmissionMutation_submissionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submissionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eSubmissionMutation_submissionId})
-var sSubmissionMutation_mutationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mutationType", ID: &iSubmissionMutationKind, Members: &mSubmissionMutationKind, Type: smithy.ShapeTypeEnum, Ext: &eSubmissionMutation_mutationType})
-var sSubmissionMutationKind = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubmissionMutationKind, Members: &mSubmissionMutationKind, Type: smithy.ShapeTypeEnum, Ext: &eSubmissionMutationKind})
-var sSubmissionMutationKind_edit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "edit", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubmissionMutationKind_edit})
-var sSubmissionMutationKind_delete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "delete", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubmissionMutationKind_delete})
-var sSubmissionMutationKind_add = smithy.NewStaticSchema(smithy.StaticSchema{Member: "add", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubmissionMutationKind_add})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTextInputCard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextInputCard, Members: &mTextInputCard, Type: smithy.ShapeTypeStructure, Ext: &eTextInputCard})
-var sTextInputCard_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eTextInputCard_id})
-var sTextInputCard_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eTextInputCard_title})
-var sTextInputCard_dependencies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependencies", ID: &i_DependencyList, Members: &m_DependencyList, Type: smithy.ShapeTypeList, Ext: &eTextInputCard_dependencies})
-var sTextInputCard_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eTextInputCard_type})
-var sTextInputCard_placeholder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "placeholder", ID: &i_Placeholder, Type: smithy.ShapeTypeString, Ext: &eTextInputCard_placeholder})
-var sTextInputCard_defaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValue", ID: &i_Default, Type: smithy.ShapeTypeString, Ext: &eTextInputCard_defaultValue})
-var sTextInputCardInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextInputCardInput, Members: &mTextInputCardInput, Type: smithy.ShapeTypeStructure, Ext: &eTextInputCardInput})
-var sTextInputCardInput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eTextInputCardInput_title})
-var sTextInputCardInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eTextInputCardInput_id})
-var sTextInputCardInput_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iCardType, Members: &mCardType, Type: smithy.ShapeTypeEnum, Ext: &eTextInputCardInput_type})
-var sTextInputCardInput_placeholder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "placeholder", ID: &i_Placeholder, Type: smithy.ShapeTypeString, Ext: &eTextInputCardInput_placeholder})
-var sTextInputCardInput_defaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValue", ID: &i_Default, Type: smithy.ShapeTypeString, Ext: &eTextInputCardInput_defaultValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t44, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
-var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t39, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_Title = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &e_Title})
-var sUnauthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnauthorizedException, Members: &mUnauthorizedException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eUnauthorizedException})
-var sUnauthorizedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUnauthorizedException_message})
-var sUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUser, Members: &mUser, Type: smithy.ShapeTypeStructure, Ext: &eUser})
-var sUser_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eUser_userId})
-var sUserAppItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserAppItem, Members: &mUserAppItem, Type: smithy.ShapeTypeStructure, Ext: &eUserAppItem})
-var sUserAppItem_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUserAppItem_appId})
-var sUserAppItem_appArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appArn", ID: &i_AppArn, Type: smithy.ShapeTypeString, Ext: &eUserAppItem_appArn})
-var sUserAppItem_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eUserAppItem_title})
-var sUserAppItem_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUserAppItem_description})
-var sUserAppItem_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eUserAppItem_createdAt})
-var sUserAppItem_canEdit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "canEdit", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUserAppItem_canEdit})
-var sUserAppItem_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUserAppItem_status})
-var sUserAppItem_isVerified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isVerified", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUserAppItem_isVerified})
-var s_UserAppsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserAppsList, Members: &m_UserAppsList, Type: smithy.ShapeTypeList, Ext: &e_UserAppsList})
-var s_UserAppsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUserAppItem, Members: &mUserAppItem, Type: smithy.ShapeTypeStructure, Ext: &e_UserAppsList_member})
-var s_UserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &e_UserId})
-var sUserType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUserType, Members: &mUserType, Type: smithy.ShapeTypeEnum, Ext: &eUserType})
-var sUserType_OWNER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OWNER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserType_OWNER})
-var sUserType_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUserType_USER})
-var s_UUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_UUID})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sAssociateLibraryItemReviewInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateLibraryItemReviewInput, Members: &mAssociateLibraryItemReviewInput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateLibraryItemReviewInput})
-var sAssociateLibraryItemReviewInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eAssociateLibraryItemReviewInput_instanceId})
-var sAssociateLibraryItemReviewInput_libraryItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryItemId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eAssociateLibraryItemReviewInput_libraryItemId})
-var sAssociateQAppWithUserInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateQAppWithUserInput, Members: &mAssociateQAppWithUserInput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateQAppWithUserInput})
-var sAssociateQAppWithUserInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eAssociateQAppWithUserInput_instanceId})
-var sAssociateQAppWithUserInput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eAssociateQAppWithUserInput_appId})
-var sBatchCreateCategoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateCategoryInput, Members: &mBatchCreateCategoryInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateCategoryInput})
-var sBatchCreateCategoryInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eBatchCreateCategoryInput_instanceId})
-var sBatchCreateCategoryInput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_BatchCreateCategoryInputCategoryList, Members: &m_BatchCreateCategoryInputCategoryList, Type: smithy.ShapeTypeList, Ext: &eBatchCreateCategoryInput_categories})
-var sBatchDeleteCategoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchDeleteCategoryInput, Members: &mBatchDeleteCategoryInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchDeleteCategoryInput})
-var sBatchDeleteCategoryInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eBatchDeleteCategoryInput_instanceId})
-var sBatchDeleteCategoryInput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_DeleteCategoryInputList, Members: &m_DeleteCategoryInputList, Type: smithy.ShapeTypeList, Ext: &eBatchDeleteCategoryInput_categories})
-var sBatchUpdateCategoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchUpdateCategoryInput, Members: &mBatchUpdateCategoryInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchUpdateCategoryInput})
-var sBatchUpdateCategoryInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eBatchUpdateCategoryInput_instanceId})
-var sBatchUpdateCategoryInput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_CategoryListInput, Members: &m_CategoryListInput, Type: smithy.ShapeTypeList, Ext: &eBatchUpdateCategoryInput_categories})
-var sCreateLibraryItemInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLibraryItemInput, Members: &mCreateLibraryItemInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateLibraryItemInput})
-var sCreateLibraryItemInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eCreateLibraryItemInput_instanceId})
-var sCreateLibraryItemInput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateLibraryItemInput_appId})
-var sCreateLibraryItemInput_appVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appVersion", ID: &i_AppVersion, Type: smithy.ShapeTypeInteger, Ext: &eCreateLibraryItemInput_appVersion})
-var sCreateLibraryItemInput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_CategoryIdList, Members: &m_CategoryIdList, Type: smithy.ShapeTypeList, Ext: &eCreateLibraryItemInput_categories})
-var sCreateLibraryItemOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLibraryItemOutput, Members: &mCreateLibraryItemOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateLibraryItemOutput})
-var sCreateLibraryItemOutput_libraryItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryItemId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateLibraryItemOutput_libraryItemId})
-var sCreateLibraryItemOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateLibraryItemOutput_status})
-var sCreateLibraryItemOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateLibraryItemOutput_createdAt})
-var sCreateLibraryItemOutput_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateLibraryItemOutput_createdBy})
-var sCreateLibraryItemOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateLibraryItemOutput_updatedAt})
-var sCreateLibraryItemOutput_updatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateLibraryItemOutput_updatedBy})
-var sCreateLibraryItemOutput_ratingCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ratingCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateLibraryItemOutput_ratingCount})
-var sCreateLibraryItemOutput_isVerified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isVerified", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateLibraryItemOutput_isVerified})
-var sCreatePresignedUrlInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePresignedUrlInput, Members: &mCreatePresignedUrlInput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePresignedUrlInput})
-var sCreatePresignedUrlInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eCreatePresignedUrlInput_instanceId})
-var sCreatePresignedUrlInput_cardId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cardId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreatePresignedUrlInput_cardId})
-var sCreatePresignedUrlInput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreatePresignedUrlInput_appId})
-var sCreatePresignedUrlInput_fileContentsSha256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileContentsSha256", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreatePresignedUrlInput_fileContentsSha256})
-var sCreatePresignedUrlInput_fileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileName", ID: &i_Filename, Type: smithy.ShapeTypeString, Ext: &eCreatePresignedUrlInput_fileName})
-var sCreatePresignedUrlInput_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iDocumentScope, Members: &mDocumentScope, Type: smithy.ShapeTypeEnum, Ext: &eCreatePresignedUrlInput_scope})
-var sCreatePresignedUrlInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreatePresignedUrlInput_sessionId})
-var sCreatePresignedUrlOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePresignedUrlOutput, Members: &mCreatePresignedUrlOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePresignedUrlOutput})
-var sCreatePresignedUrlOutput_fileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreatePresignedUrlOutput_fileId})
-var sCreatePresignedUrlOutput_presignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "presignedUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreatePresignedUrlOutput_presignedUrl})
-var sCreatePresignedUrlOutput_presignedUrlFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "presignedUrlFields", ID: &i_PresignedUrlFields, Members: &m_PresignedUrlFields, Type: smithy.ShapeTypeMap, Ext: &eCreatePresignedUrlOutput_presignedUrlFields})
-var sCreatePresignedUrlOutput_presignedUrlExpiration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "presignedUrlExpiration", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eCreatePresignedUrlOutput_presignedUrlExpiration})
-var sCreateQAppInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQAppInput, Members: &mCreateQAppInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateQAppInput})
-var sCreateQAppInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eCreateQAppInput_instanceId})
-var sCreateQAppInput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eCreateQAppInput_title})
-var sCreateQAppInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateQAppInput_description})
-var sCreateQAppInput_appDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appDefinition", ID: &iAppDefinitionInput, Members: &mAppDefinitionInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateQAppInput_appDefinition})
-var sCreateQAppInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateQAppInput_tags})
-var sCreateQAppOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQAppOutput, Members: &mCreateQAppOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateQAppOutput})
-var sCreateQAppOutput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateQAppOutput_appId})
-var sCreateQAppOutput_appArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appArn", ID: &i_AppArn, Type: smithy.ShapeTypeString, Ext: &eCreateQAppOutput_appArn})
-var sCreateQAppOutput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eCreateQAppOutput_title})
-var sCreateQAppOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateQAppOutput_description})
-var sCreateQAppOutput_initialPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initialPrompt", ID: &i_InitialPrompt, Type: smithy.ShapeTypeString, Ext: &eCreateQAppOutput_initialPrompt})
-var sCreateQAppOutput_appVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appVersion", ID: &i_AppVersion, Type: smithy.ShapeTypeInteger, Ext: &eCreateQAppOutput_appVersion})
-var sCreateQAppOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAppStatus, Members: &mAppStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateQAppOutput_status})
-var sCreateQAppOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateQAppOutput_createdAt})
-var sCreateQAppOutput_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateQAppOutput_createdBy})
-var sCreateQAppOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateQAppOutput_updatedAt})
-var sCreateQAppOutput_updatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateQAppOutput_updatedBy})
-var sCreateQAppOutput_requiredCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredCapabilities", ID: &i_AppRequiredCapabilities, Members: &m_AppRequiredCapabilities, Type: smithy.ShapeTypeList, Ext: &eCreateQAppOutput_requiredCapabilities})
-var sDeleteLibraryItemInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLibraryItemInput, Members: &mDeleteLibraryItemInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLibraryItemInput})
-var sDeleteLibraryItemInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eDeleteLibraryItemInput_instanceId})
-var sDeleteLibraryItemInput_libraryItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryItemId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDeleteLibraryItemInput_libraryItemId})
-var sDeleteQAppInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQAppInput, Members: &mDeleteQAppInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteQAppInput})
-var sDeleteQAppInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eDeleteQAppInput_instanceId})
-var sDeleteQAppInput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDeleteQAppInput_appId})
-var sDescribeQAppPermissionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeQAppPermissionsInput, Members: &mDescribeQAppPermissionsInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeQAppPermissionsInput})
-var sDescribeQAppPermissionsInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eDescribeQAppPermissionsInput_instanceId})
-var sDescribeQAppPermissionsInput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eDescribeQAppPermissionsInput_appId})
-var sDescribeQAppPermissionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeQAppPermissionsOutput, Members: &mDescribeQAppPermissionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeQAppPermissionsOutput})
-var sDescribeQAppPermissionsOutput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDescribeQAppPermissionsOutput_resourceArn})
-var sDescribeQAppPermissionsOutput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eDescribeQAppPermissionsOutput_appId})
-var sDescribeQAppPermissionsOutput_permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permissions", ID: &i_PermissionsOutputList, Members: &m_PermissionsOutputList, Type: smithy.ShapeTypeList, Ext: &eDescribeQAppPermissionsOutput_permissions})
-var sDisassociateLibraryItemReviewInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateLibraryItemReviewInput, Members: &mDisassociateLibraryItemReviewInput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateLibraryItemReviewInput})
-var sDisassociateLibraryItemReviewInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eDisassociateLibraryItemReviewInput_instanceId})
-var sDisassociateLibraryItemReviewInput_libraryItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryItemId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDisassociateLibraryItemReviewInput_libraryItemId})
-var sDisassociateQAppFromUserInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateQAppFromUserInput, Members: &mDisassociateQAppFromUserInput, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateQAppFromUserInput})
-var sDisassociateQAppFromUserInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eDisassociateQAppFromUserInput_instanceId})
-var sDisassociateQAppFromUserInput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDisassociateQAppFromUserInput_appId})
-var sExportQAppSessionDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportQAppSessionDataInput, Members: &mExportQAppSessionDataInput, Type: smithy.ShapeTypeStructure, Ext: &eExportQAppSessionDataInput})
-var sExportQAppSessionDataInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eExportQAppSessionDataInput_instanceId})
-var sExportQAppSessionDataInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eExportQAppSessionDataInput_sessionId})
-var sExportQAppSessionDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportQAppSessionDataOutput, Members: &mExportQAppSessionDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eExportQAppSessionDataOutput})
-var sExportQAppSessionDataOutput_csvFileLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "csvFileLink", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExportQAppSessionDataOutput_csvFileLink})
-var sExportQAppSessionDataOutput_expiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eExportQAppSessionDataOutput_expiresAt})
-var sExportQAppSessionDataOutput_sessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eExportQAppSessionDataOutput_sessionArn})
-var sGetLibraryItemInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLibraryItemInput, Members: &mGetLibraryItemInput, Type: smithy.ShapeTypeStructure, Ext: &eGetLibraryItemInput})
-var sGetLibraryItemInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eGetLibraryItemInput_instanceId})
-var sGetLibraryItemInput_libraryItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryItemId", ID: &i_UUID, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetLibraryItemInput_libraryItemId})
-var sGetLibraryItemInput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eGetLibraryItemInput_appId})
-var sGetLibraryItemOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLibraryItemOutput, Members: &mGetLibraryItemOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetLibraryItemOutput})
-var sGetLibraryItemOutput_libraryItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryItemId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGetLibraryItemOutput_libraryItemId})
-var sGetLibraryItemOutput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGetLibraryItemOutput_appId})
-var sGetLibraryItemOutput_appVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appVersion", ID: &i_AppVersion, Type: smithy.ShapeTypeInteger, Ext: &eGetLibraryItemOutput_appVersion})
-var sGetLibraryItemOutput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eGetLibraryItemOutput_categories})
-var sGetLibraryItemOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetLibraryItemOutput_status})
-var sGetLibraryItemOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eGetLibraryItemOutput_createdAt})
-var sGetLibraryItemOutput_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetLibraryItemOutput_createdBy})
-var sGetLibraryItemOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eGetLibraryItemOutput_updatedAt})
-var sGetLibraryItemOutput_updatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetLibraryItemOutput_updatedBy})
-var sGetLibraryItemOutput_ratingCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ratingCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetLibraryItemOutput_ratingCount})
-var sGetLibraryItemOutput_isRatedByUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isRatedByUser", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetLibraryItemOutput_isRatedByUser})
-var sGetLibraryItemOutput_userCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetLibraryItemOutput_userCount})
-var sGetLibraryItemOutput_isVerified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isVerified", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetLibraryItemOutput_isVerified})
-var sGetQAppInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQAppInput, Members: &mGetQAppInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQAppInput})
-var sGetQAppInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eGetQAppInput_instanceId})
-var sGetQAppInput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eGetQAppInput_appId})
-var sGetQAppInput_appVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appVersion", ID: &i_AppVersion, Traits: &t50, Type: smithy.ShapeTypeInteger, Ext: &eGetQAppInput_appVersion})
-var sGetQAppOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQAppOutput, Members: &mGetQAppOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQAppOutput})
-var sGetQAppOutput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGetQAppOutput_appId})
-var sGetQAppOutput_appArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appArn", ID: &i_AppArn, Type: smithy.ShapeTypeString, Ext: &eGetQAppOutput_appArn})
-var sGetQAppOutput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eGetQAppOutput_title})
-var sGetQAppOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetQAppOutput_description})
-var sGetQAppOutput_initialPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initialPrompt", ID: &i_InitialPrompt, Type: smithy.ShapeTypeString, Ext: &eGetQAppOutput_initialPrompt})
-var sGetQAppOutput_appVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appVersion", ID: &i_AppVersion, Type: smithy.ShapeTypeInteger, Ext: &eGetQAppOutput_appVersion})
-var sGetQAppOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAppStatus, Members: &mAppStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetQAppOutput_status})
-var sGetQAppOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eGetQAppOutput_createdAt})
-var sGetQAppOutput_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQAppOutput_createdBy})
-var sGetQAppOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eGetQAppOutput_updatedAt})
-var sGetQAppOutput_updatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQAppOutput_updatedBy})
-var sGetQAppOutput_requiredCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredCapabilities", ID: &i_AppRequiredCapabilities, Members: &m_AppRequiredCapabilities, Type: smithy.ShapeTypeList, Ext: &eGetQAppOutput_requiredCapabilities})
-var sGetQAppOutput_appDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appDefinition", ID: &iAppDefinition, Members: &mAppDefinition, Type: smithy.ShapeTypeStructure, Ext: &eGetQAppOutput_appDefinition})
-var sGetQAppSessionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQAppSessionInput, Members: &mGetQAppSessionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQAppSessionInput})
-var sGetQAppSessionInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eGetQAppSessionInput_instanceId})
-var sGetQAppSessionInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UUID, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGetQAppSessionInput_sessionId})
-var sGetQAppSessionMetadataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQAppSessionMetadataInput, Members: &mGetQAppSessionMetadataInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQAppSessionMetadataInput})
-var sGetQAppSessionMetadataInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eGetQAppSessionMetadataInput_instanceId})
-var sGetQAppSessionMetadataInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UUID, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eGetQAppSessionMetadataInput_sessionId})
-var sGetQAppSessionMetadataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQAppSessionMetadataOutput, Members: &mGetQAppSessionMetadataOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQAppSessionMetadataOutput})
-var sGetQAppSessionMetadataOutput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eGetQAppSessionMetadataOutput_sessionId})
-var sGetQAppSessionMetadataOutput_sessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQAppSessionMetadataOutput_sessionArn})
-var sGetQAppSessionMetadataOutput_sessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionName", ID: &i_SessionName, Type: smithy.ShapeTypeString, Ext: &eGetQAppSessionMetadataOutput_sessionName})
-var sGetQAppSessionMetadataOutput_sharingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sharingConfiguration", ID: &iSessionSharingConfiguration, Members: &mSessionSharingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetQAppSessionMetadataOutput_sharingConfiguration})
-var sGetQAppSessionMetadataOutput_sessionOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionOwner", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetQAppSessionMetadataOutput_sessionOwner})
-var sGetQAppSessionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQAppSessionOutput, Members: &mGetQAppSessionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQAppSessionOutput})
-var sGetQAppSessionOutput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQAppSessionOutput_sessionId})
-var sGetQAppSessionOutput_sessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQAppSessionOutput_sessionArn})
-var sGetQAppSessionOutput_sessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionName", ID: &i_SessionName, Type: smithy.ShapeTypeString, Ext: &eGetQAppSessionOutput_sessionName})
-var sGetQAppSessionOutput_appVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appVersion", ID: &i_AppVersion, Type: smithy.ShapeTypeInteger, Ext: &eGetQAppSessionOutput_appVersion})
-var sGetQAppSessionOutput_latestPublishedAppVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestPublishedAppVersion", ID: &i_AppVersion, Type: smithy.ShapeTypeInteger, Ext: &eGetQAppSessionOutput_latestPublishedAppVersion})
-var sGetQAppSessionOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iExecutionStatus, Members: &mExecutionStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetQAppSessionOutput_status})
-var sGetQAppSessionOutput_cardStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cardStatus", ID: &i_CardStatusMap, Members: &m_CardStatusMap, Type: smithy.ShapeTypeMap, Ext: &eGetQAppSessionOutput_cardStatus})
-var sGetQAppSessionOutput_userIsHost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userIsHost", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetQAppSessionOutput_userIsHost})
-var sImportDocumentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportDocumentInput, Members: &mImportDocumentInput, Type: smithy.ShapeTypeStructure, Ext: &eImportDocumentInput})
-var sImportDocumentInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eImportDocumentInput_instanceId})
-var sImportDocumentInput_cardId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cardId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eImportDocumentInput_cardId})
-var sImportDocumentInput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eImportDocumentInput_appId})
-var sImportDocumentInput_fileContentsBase64 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileContentsBase64", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eImportDocumentInput_fileContentsBase64})
-var sImportDocumentInput_fileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileName", ID: &i_Filename, Type: smithy.ShapeTypeString, Ext: &eImportDocumentInput_fileName})
-var sImportDocumentInput_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iDocumentScope, Members: &mDocumentScope, Type: smithy.ShapeTypeEnum, Ext: &eImportDocumentInput_scope})
-var sImportDocumentInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eImportDocumentInput_sessionId})
-var sImportDocumentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportDocumentOutput, Members: &mImportDocumentOutput, Type: smithy.ShapeTypeStructure, Ext: &eImportDocumentOutput})
-var sImportDocumentOutput_fileId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fileId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eImportDocumentOutput_fileId})
-var sListCategoriesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCategoriesInput, Members: &mListCategoriesInput, Type: smithy.ShapeTypeStructure, Ext: &eListCategoriesInput})
-var sListCategoriesInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListCategoriesInput_instanceId})
-var sListCategoriesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCategoriesOutput, Members: &mListCategoriesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListCategoriesOutput})
-var sListCategoriesOutput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_CategoriesList, Members: &m_CategoriesList, Type: smithy.ShapeTypeList, Ext: &eListCategoriesOutput_categories})
-var sListLibraryItemsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLibraryItemsInput, Members: &mListLibraryItemsInput, Type: smithy.ShapeTypeStructure, Ext: &eListLibraryItemsInput})
-var sListLibraryItemsInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListLibraryItemsInput_instanceId})
-var sListLibraryItemsInput_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &i_PageLimit, Traits: &t52, Type: smithy.ShapeTypeInteger, Ext: &eListLibraryItemsInput_limit})
-var sListLibraryItemsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListLibraryItemsInput_nextToken})
-var sListLibraryItemsInput_categoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categoryId", ID: &i_UUID, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eListLibraryItemsInput_categoryId})
-var sListLibraryItemsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLibraryItemsOutput, Members: &mListLibraryItemsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListLibraryItemsOutput})
-var sListLibraryItemsOutput_libraryItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryItems", ID: &i_LibraryItemList, Members: &m_LibraryItemList, Type: smithy.ShapeTypeList, Ext: &eListLibraryItemsOutput_libraryItems})
-var sListLibraryItemsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListLibraryItemsOutput_nextToken})
-var sListQAppSessionDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQAppSessionDataInput, Members: &mListQAppSessionDataInput, Type: smithy.ShapeTypeStructure, Ext: &eListQAppSessionDataInput})
-var sListQAppSessionDataInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListQAppSessionDataInput_instanceId})
-var sListQAppSessionDataInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UUID, Traits: &t51, Type: smithy.ShapeTypeString, Ext: &eListQAppSessionDataInput_sessionId})
-var sListQAppSessionDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQAppSessionDataOutput, Members: &mListQAppSessionDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eListQAppSessionDataOutput})
-var sListQAppSessionDataOutput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eListQAppSessionDataOutput_sessionId})
-var sListQAppSessionDataOutput_sessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListQAppSessionDataOutput_sessionArn})
-var sListQAppSessionDataOutput_sessionData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionData", ID: &i_QAppSessionDataList, Members: &m_QAppSessionDataList, Type: smithy.ShapeTypeList, Ext: &eListQAppSessionDataOutput_sessionData})
-var sListQAppSessionDataOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListQAppSessionDataOutput_nextToken})
-var sListQAppsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQAppsInput, Members: &mListQAppsInput, Type: smithy.ShapeTypeStructure, Ext: &eListQAppsInput})
-var sListQAppsInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListQAppsInput_instanceId})
-var sListQAppsInput_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &i_PageLimit, Traits: &t52, Type: smithy.ShapeTypeInteger, Ext: &eListQAppsInput_limit})
-var sListQAppsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListQAppsInput_nextToken})
-var sListQAppsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQAppsOutput, Members: &mListQAppsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListQAppsOutput})
-var sListQAppsOutput_apps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apps", ID: &i_UserAppsList, Members: &m_UserAppsList, Type: smithy.ShapeTypeList, Ext: &eListQAppsOutput_apps})
-var sListQAppsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListQAppsOutput_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceARN", ID: &i_AmazonResourceName, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceARN})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sPredictQAppInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictQAppInput, Members: &mPredictQAppInput, Type: smithy.ShapeTypeStructure, Ext: &ePredictQAppInput})
-var sPredictQAppInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &ePredictQAppInput_instanceId})
-var sPredictQAppInput_options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "options", ID: &iPredictQAppInputOptions, Members: &mPredictQAppInputOptions, Type: smithy.ShapeTypeUnion, Ext: &ePredictQAppInput_options})
-var sPredictQAppOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPredictQAppOutput, Members: &mPredictQAppOutput, Type: smithy.ShapeTypeStructure, Ext: &ePredictQAppOutput})
-var sPredictQAppOutput_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &iPredictAppDefinition, Members: &mPredictAppDefinition, Type: smithy.ShapeTypeStructure, Ext: &ePredictQAppOutput_app})
-var sPredictQAppOutput_problemStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "problemStatement", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePredictQAppOutput_problemStatement})
-var sStartQAppSessionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQAppSessionInput, Members: &mStartQAppSessionInput, Type: smithy.ShapeTypeStructure, Ext: &eStartQAppSessionInput})
-var sStartQAppSessionInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eStartQAppSessionInput_instanceId})
-var sStartQAppSessionInput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eStartQAppSessionInput_appId})
-var sStartQAppSessionInput_appVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appVersion", ID: &i_AppVersion, Type: smithy.ShapeTypeInteger, Ext: &eStartQAppSessionInput_appVersion})
-var sStartQAppSessionInput_initialValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initialValues", ID: &i_CardValueList, Members: &m_CardValueList, Type: smithy.ShapeTypeList, Ext: &eStartQAppSessionInput_initialValues})
-var sStartQAppSessionInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartQAppSessionInput_sessionId})
-var sStartQAppSessionInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eStartQAppSessionInput_tags})
-var sStartQAppSessionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQAppSessionOutput, Members: &mStartQAppSessionOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartQAppSessionOutput})
-var sStartQAppSessionOutput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartQAppSessionOutput_sessionId})
-var sStartQAppSessionOutput_sessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartQAppSessionOutput_sessionArn})
-var sStopQAppSessionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQAppSessionInput, Members: &mStopQAppSessionInput, Type: smithy.ShapeTypeStructure, Ext: &eStopQAppSessionInput})
-var sStopQAppSessionInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eStopQAppSessionInput_instanceId})
-var sStopQAppSessionInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eStopQAppSessionInput_sessionId})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceARN", ID: &i_AmazonResourceName, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceARN})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceARN", ID: &i_AmazonResourceName, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceARN})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t56, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateLibraryItemInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLibraryItemInput, Members: &mUpdateLibraryItemInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLibraryItemInput})
-var sUpdateLibraryItemInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eUpdateLibraryItemInput_instanceId})
-var sUpdateLibraryItemInput_libraryItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryItemId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateLibraryItemInput_libraryItemId})
-var sUpdateLibraryItemInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iLibraryItemStatus, Members: &mLibraryItemStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLibraryItemInput_status})
-var sUpdateLibraryItemInput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_CategoryIdList, Members: &m_CategoryIdList, Type: smithy.ShapeTypeList, Ext: &eUpdateLibraryItemInput_categories})
-var sUpdateLibraryItemMetadataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLibraryItemMetadataInput, Members: &mUpdateLibraryItemMetadataInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLibraryItemMetadataInput})
-var sUpdateLibraryItemMetadataInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eUpdateLibraryItemMetadataInput_instanceId})
-var sUpdateLibraryItemMetadataInput_libraryItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryItemId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateLibraryItemMetadataInput_libraryItemId})
-var sUpdateLibraryItemMetadataInput_isVerified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isVerified", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLibraryItemMetadataInput_isVerified})
-var sUpdateLibraryItemOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLibraryItemOutput, Members: &mUpdateLibraryItemOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLibraryItemOutput})
-var sUpdateLibraryItemOutput_libraryItemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "libraryItemId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateLibraryItemOutput_libraryItemId})
-var sUpdateLibraryItemOutput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateLibraryItemOutput_appId})
-var sUpdateLibraryItemOutput_appVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appVersion", ID: &i_AppVersion, Type: smithy.ShapeTypeInteger, Ext: &eUpdateLibraryItemOutput_appVersion})
-var sUpdateLibraryItemOutput_categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "categories", ID: &i_CategoryList, Members: &m_CategoryList, Type: smithy.ShapeTypeList, Ext: &eUpdateLibraryItemOutput_categories})
-var sUpdateLibraryItemOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateLibraryItemOutput_status})
-var sUpdateLibraryItemOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateLibraryItemOutput_createdAt})
-var sUpdateLibraryItemOutput_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateLibraryItemOutput_createdBy})
-var sUpdateLibraryItemOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateLibraryItemOutput_updatedAt})
-var sUpdateLibraryItemOutput_updatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateLibraryItemOutput_updatedBy})
-var sUpdateLibraryItemOutput_ratingCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ratingCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateLibraryItemOutput_ratingCount})
-var sUpdateLibraryItemOutput_isRatedByUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isRatedByUser", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLibraryItemOutput_isRatedByUser})
-var sUpdateLibraryItemOutput_userCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateLibraryItemOutput_userCount})
-var sUpdateLibraryItemOutput_isVerified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isVerified", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateLibraryItemOutput_isVerified})
-var sUpdateQAppInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQAppInput, Members: &mUpdateQAppInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQAppInput})
-var sUpdateQAppInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppInput_instanceId})
-var sUpdateQAppInput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppInput_appId})
-var sUpdateQAppInput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppInput_title})
-var sUpdateQAppInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppInput_description})
-var sUpdateQAppInput_appDefinition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appDefinition", ID: &iAppDefinitionInput, Members: &mAppDefinitionInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQAppInput_appDefinition})
-var sUpdateQAppOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQAppOutput, Members: &mUpdateQAppOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQAppOutput})
-var sUpdateQAppOutput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppOutput_appId})
-var sUpdateQAppOutput_appArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appArn", ID: &i_AppArn, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppOutput_appArn})
-var sUpdateQAppOutput_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &i_Title, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppOutput_title})
-var sUpdateQAppOutput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppOutput_description})
-var sUpdateQAppOutput_initialPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initialPrompt", ID: &i_InitialPrompt, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppOutput_initialPrompt})
-var sUpdateQAppOutput_appVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appVersion", ID: &i_AppVersion, Type: smithy.ShapeTypeInteger, Ext: &eUpdateQAppOutput_appVersion})
-var sUpdateQAppOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAppStatus, Members: &mAppStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateQAppOutput_status})
-var sUpdateQAppOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateQAppOutput_createdAt})
-var sUpdateQAppOutput_createdBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppOutput_createdBy})
-var sUpdateQAppOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_QAppsTimestamp, Traits: &t40, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateQAppOutput_updatedAt})
-var sUpdateQAppOutput_updatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedBy", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppOutput_updatedBy})
-var sUpdateQAppOutput_requiredCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requiredCapabilities", ID: &i_AppRequiredCapabilities, Members: &m_AppRequiredCapabilities, Type: smithy.ShapeTypeList, Ext: &eUpdateQAppOutput_requiredCapabilities})
-var sUpdateQAppPermissionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQAppPermissionsInput, Members: &mUpdateQAppPermissionsInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQAppPermissionsInput})
-var sUpdateQAppPermissionsInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppPermissionsInput_instanceId})
-var sUpdateQAppPermissionsInput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppPermissionsInput_appId})
-var sUpdateQAppPermissionsInput_grantPermissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "grantPermissions", ID: &i_PermissionsInputList, Members: &m_PermissionsInputList, Type: smithy.ShapeTypeList, Ext: &eUpdateQAppPermissionsInput_grantPermissions})
-var sUpdateQAppPermissionsInput_revokePermissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revokePermissions", ID: &i_PermissionsInputList, Members: &m_PermissionsInputList, Type: smithy.ShapeTypeList, Ext: &eUpdateQAppPermissionsInput_revokePermissions})
-var sUpdateQAppPermissionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQAppPermissionsOutput, Members: &mUpdateQAppPermissionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQAppPermissionsOutput})
-var sUpdateQAppPermissionsOutput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppPermissionsOutput_resourceArn})
-var sUpdateQAppPermissionsOutput_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppPermissionsOutput_appId})
-var sUpdateQAppPermissionsOutput_permissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "permissions", ID: &i_PermissionsOutputList, Members: &m_PermissionsOutputList, Type: smithy.ShapeTypeList, Ext: &eUpdateQAppPermissionsOutput_permissions})
-var sUpdateQAppSessionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQAppSessionInput, Members: &mUpdateQAppSessionInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQAppSessionInput})
-var sUpdateQAppSessionInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppSessionInput_instanceId})
-var sUpdateQAppSessionInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppSessionInput_sessionId})
-var sUpdateQAppSessionInput_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_CardValueList, Members: &m_CardValueList, Type: smithy.ShapeTypeList, Ext: &eUpdateQAppSessionInput_values})
-var sUpdateQAppSessionMetadataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQAppSessionMetadataInput, Members: &mUpdateQAppSessionMetadataInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQAppSessionMetadataInput})
-var sUpdateQAppSessionMetadataInput_instanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceId", ID: &i_InstanceId, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppSessionMetadataInput_instanceId})
-var sUpdateQAppSessionMetadataInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppSessionMetadataInput_sessionId})
-var sUpdateQAppSessionMetadataInput_sessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionName", ID: &i_SessionName, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppSessionMetadataInput_sessionName})
-var sUpdateQAppSessionMetadataInput_sharingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sharingConfiguration", ID: &iSessionSharingConfiguration, Members: &mSessionSharingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQAppSessionMetadataInput_sharingConfiguration})
-var sUpdateQAppSessionMetadataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQAppSessionMetadataOutput, Members: &mUpdateQAppSessionMetadataOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQAppSessionMetadataOutput})
-var sUpdateQAppSessionMetadataOutput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppSessionMetadataOutput_sessionId})
-var sUpdateQAppSessionMetadataOutput_sessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppSessionMetadataOutput_sessionArn})
-var sUpdateQAppSessionMetadataOutput_sessionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionName", ID: &i_SessionName, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppSessionMetadataOutput_sessionName})
-var sUpdateQAppSessionMetadataOutput_sharingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sharingConfiguration", ID: &iSessionSharingConfiguration, Members: &mSessionSharingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQAppSessionMetadataOutput_sharingConfiguration})
-var sUpdateQAppSessionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQAppSessionOutput, Members: &mUpdateQAppSessionOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQAppSessionOutput})
-var sUpdateQAppSessionOutput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppSessionOutput_sessionId})
-var sUpdateQAppSessionOutput_sessionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateQAppSessionOutput_sessionArn})
+var sQfvN = s(&iQfvN, nil, &t1, kO, &eQfvN)
+var sZ70b = s(&iZ70b, nil, &t2, kO, &eZ70b)
+var s86sv = s(&i86sv, nil, &t3, kO, &e86sv)
+var sOGcH = s(&iOGcH, nil, &t4, kO, &eOGcH)
+var sF2P0 = s(&iF2P0, nil, &t5, kO, &eF2P0)
+var sq9GJ = s(&iq9GJ, nil, &t6, kO, &eq9GJ)
+var sVKpT = s(&iVKpT, nil, &t7, kO, &eVKpT)
+var sa1iq = s(&ia1iq, nil, &t8, kO, &ea1iq)
+var sQLMO = s(&iQLMO, nil, &t9, kO, &eQLMO)
+var sIqVw = s(&iIqVw, nil, &t10, kO, &eIqVw)
+var sEETL = s(&iEETL, nil, &t11, kO, &eEETL)
+var srBGM = s(&irBGM, nil, &t12, kO, &erBGM)
+var s2kpD = s(&i2kpD, nil, &t13, kO, &e2kpD)
+var sWfUm = s(&iWfUm, nil, &t14, kO, &eWfUm)
+var shw20 = s(&ihw20, nil, &t15, kO, &ehw20)
+var sG1bI = s(&iG1bI, nil, &t16, kO, &eG1bI)
+var sCpFL = s(&iCpFL, nil, &t17, kO, &eCpFL)
+var sZREv = s(&iZREv, nil, &t18, kO, &eZREv)
+var sLORx = s(&iLORx, nil, &t19, kO, &eLORx)
+var spCLv = s(&ipCLv, nil, &t20, kO, &epCLv)
+var sxl67 = s(&ixl67, nil, &t21, kO, &exl67)
+var sdvMW = s(&idvMW, nil, &t22, kO, &edvMW)
+var svrkl = s(&ivrkl, nil, &t23, kO, &evrkl)
+var sM9Sf = s(&iM9Sf, nil, &t24, kO, &eM9Sf)
+var sfxBV = s(&ifxBV, nil, &t25, kO, &efxBV)
+var sczpv = s(&iczpv, nil, &t26, kO, &eczpv)
+var sv8Gy = s(&iv8Gy, nil, &t27, kO, &ev8Gy)
+var sTF9d = s(&iTF9d, nil, &t28, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t29, kO, &edZFM)
+var skmsP = s(&ikmsP, nil, &t30, kO, &ekmsP)
+var sLSNv = s(&iLSNv, nil, &t31, kO, &eLSNv)
+var sAAu7 = s(&iAAu7, nil, &t32, kO, &eAAu7)
+var s9DPz = s(&i9DPz, nil, &t33, kO, &e9DPz)
+var sobeO = s(&iobeO, nil, &t34, kO, &eobeO)
+var seKyQ = s(&ieKyQ, nil, &t35, kO, &eeKyQ)
+var sGdjo = s(&iGdjo, nil, nil, kV, &eGdjo)
+var srhKV = s(&irhKV, &mrhKV, &t36, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var swjkT = s(&iwjkT, &mwjkT, nil, ke, &ewjkT)
+var sRMPf = f("READ", &pUnit, nil, nil, kT, &eRMPf)
+var soE5V = f("WRITE", &pUnit, nil, nil, kT, &eoE5V)
+var sTarC = s(&iTarC, nil, nil, ks, &eTarC)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var svBkB = s(&ivBkB, nil, nil, ks, &evBkB)
+var sIsmx = s(&iIsmx, &mIsmx, nil, kT, &eIsmx)
+var swkQL = f("appDefinitionVersion", &pString, nil, nil, ks, &ewkQL)
+var snaSW = f("cards", &iAy4Q, &mAy4Q, nil, kL, &enaSW)
+var sP3lg = f("canEdit", &pBoolean, nil, nil, kz, &eP3lg)
+var slG9M = s(&ilG9M, &mlG9M, nil, kT, &elG9M)
+var smJil = f("cards", &ifKEp, &mfKEp, nil, kL, &emJil)
+var s5MPN = f("initialPrompt", &icGAT, nil, nil, ks, &e5MPN)
+var sufaJ = s(&iufaJ, &mufaJ, nil, kL, &eufaJ)
+var sKqcp = f("member", &iU7RV, &mU7RV, nil, ke, &eKqcp)
+var sU7RV = s(&iU7RV, &mU7RV, nil, ke, &eU7RV)
+var srGuh = f("FILE_UPLOAD", &pUnit, nil, nil, kT, &erGuh)
+var sKMIw = f("CREATOR_MODE", &pUnit, nil, nil, kT, &eKMIw)
+var sSVDW = f("RETRIEVAL_MODE", &pUnit, nil, nil, kT, &eSVDW)
+var stHxq = f("PLUGIN_MODE", &pUnit, nil, nil, kT, &etHxq)
+var sWIwX = s(&iWIwX, &mWIwX, nil, ke, &eWIwX)
+var sBOe5 = f("PUBLISHED", &pUnit, nil, nil, kT, &eBOe5)
+var sGO6H = f("DRAFT", &pUnit, nil, nil, kT, &eGO6H)
+var sDsbT = f("DELETED", &pUnit, nil, nil, kT, &eDsbT)
+var sT01O = s(&iT01O, nil, nil, ki, &eT01O)
+var sU7BU = s(&iU7BU, &mU7BU, nil, kT, &eU7BU)
+var scquD = f("andAllFilters", &iZ3mx, &mZ3mx, nil, kL, &ecquD)
+var sJ6So = f("orAllFilters", &iZ3mx, &mZ3mx, nil, kL, &eJ6So)
+var sLY8s = f("notFilter", &iU7BU, nil, nil, kT, &eLY8s)
+var s1P69 = f("equalsTo", &i9jzQ, &m9jzQ, nil, kT, &e1P69)
+var syxU3 = f("containsAll", &i9jzQ, &m9jzQ, nil, kT, &eyxU3)
+var snuwo = f("containsAny", &i9jzQ, &m9jzQ, nil, kT, &enuwo)
+var sBkhg = f("greaterThan", &i9jzQ, &m9jzQ, nil, kT, &eBkhg)
+var s1A8Z = f("greaterThanOrEquals", &i9jzQ, &m9jzQ, nil, kT, &e1A8Z)
+var sLzGS = f("lessThan", &i9jzQ, &m9jzQ, nil, kT, &eLzGS)
+var sEtIb = f("lessThanOrEquals", &i9jzQ, &m9jzQ, nil, kT, &eEtIb)
+var sZ3mx = s(&iZ3mx, &mZ3mx, nil, kL, &eZ3mx)
+var sLr5S = f("member", &iU7BU, nil, nil, kT, &eLr5S)
+var sTOLS = s(&iTOLS, &mTOLS, nil, kT, &eTOLS)
+var soB7n = f("id", &iInXU, nil, nil, ks, &eoB7n)
+var sOk7N = f("title", &pString, nil, nil, ks, &eOk7N)
+var ssSnk = f("color", &pString, nil, nil, ks, &esSnk)
+var sVwTn = s(&iVwTn, &mVwTn, nil, kL, &eVwTn)
+var sOIua = f("member", &iTOLS, &mTOLS, nil, kT, &eOIua)
+var smljc = s(&imljc, &mmljc, nil, kU, &emljc)
+var s1yUp = f("textInput", &iQV1e, &mQV1e, nil, kT, &e1yUp)
+var sYEZP = f("qQuery", &ilIQk, &mlIQk, nil, kT, &eYEZP)
+var sJD0s = f("qPlugin", &iZOWx, &mZOWx, nil, kT, &eJD0s)
+var sxBFq = f("fileUpload", &iVwuZ, &mVwuZ, nil, kT, &exBFq)
+var s68rX = f("formInput", &il5nD, &ml5nD, nil, kT, &e68rX)
+var scHu5 = s(&icHu5, &mcHu5, nil, kU, &ecHu5)
+var sgnwx = f("textInput", &i8HZk, &m8HZk, nil, kT, &egnwx)
+var siXiT = f("qQuery", &iQdLn, &mQdLn, nil, kT, &eiXiT)
+var sDxVm = f("qPlugin", &iKKfG, &mKKfG, nil, kT, &eDxVm)
+var slkpx = f("fileUpload", &iSp0a, &mSp0a, nil, kT, &elkpx)
+var sR7VI = f("formInput", &iH4VP, &mH4VP, nil, kT, &eR7VI)
+var sfKEp = s(&ifKEp, &mfKEp, nil, kL, &efKEp)
+var sluT7 = f("member", &icHu5, &mcHu5, nil, kU, &eluT7)
+var sAy4Q = s(&iAy4Q, &mAy4Q, nil, kL, &eAy4Q)
+var sBrPT = f("member", &imljc, &mmljc, nil, kU, &eBrPT)
+var sppVU = s(&ippVU, &mppVU, nil, ke, &eppVU)
+var saxD0 = f("APPROVED_SOURCES", &pUnit, nil, nil, kT, &eaxD0)
+var s4Ejn = f("LLM", &pUnit, nil, nil, kT, &e4Ejn)
+var sfFRG = s(&ifFRG, &mfFRG, nil, kT, &efFRG)
+var ssyTZ = f("currentState", &i8877, &m8877, nil, ke, &esyTZ)
+var sO1mt = f("currentValue", &pString, nil, nil, ks, &eO1mt)
+var sAdSI = f("submissions", &iRKRw, &mRKRw, nil, kL, &eAdSI)
+var s3mgQ = s(&i3mgQ, &m3mgQ, nil, kM, &e3mgQ)
+var sgxPI = f("key", &iInXU, nil, nil, ks, &egxPI)
+var sHPME = f("value", &ifFRG, &mfFRG, nil, kT, &eHPME)
+var sWHrE = s(&iWHrE, &mWHrE, nil, ke, &eWHrE)
+var sLweC = f("TEXT_INPUT", &pUnit, nil, nil, kT, &eLweC)
+var sQc8p = f("Q_QUERY", &pUnit, nil, nil, kT, &eQc8p)
+var ssjeD = f("FILE_UPLOAD", &pUnit, nil, nil, kT, &esjeD)
+var sd7Vb = f("Q_PLUGIN", &pUnit, nil, nil, kT, &ed7Vb)
+var sq6LY = f("FORM_INPUT", &pUnit, nil, nil, kT, &eq6LY)
+var s3ceL = s(&i3ceL, &m3ceL, nil, kT, &e3ceL)
+var s8MvA = f("cardId", &iInXU, nil, nil, ks, &e8MvA)
+var s3Ybh = f("value", &pString, nil, nil, ks, &e3Ybh)
+var s1C3l = f("submissionMutation", &iFRWH, &mFRWH, nil, kT, &e1C3l)
+var sAn78 = s(&iAn78, &mAn78, nil, kL, &eAn78)
+var s6aWX = f("member", &i3ceL, &m3ceL, nil, kT, &e6aWX)
+var sTB0X = s(&iTB0X, &mTB0X, nil, kL, &eTB0X)
+var sUyw7 = f("member", &iqIEM, &mqIEM, nil, kT, &eUyw7)
+var sqIEM = s(&iqIEM, &mqIEM, nil, kT, &eqIEM)
+var s8oxM = f("id", &iInXU, nil, nil, ks, &e8oxM)
+var sXRXw = f("title", &pString, nil, nil, ks, &eXRXw)
+var sffb7 = f("color", &pString, nil, nil, ks, &effb7)
+var s9Lk1 = f("appCount", &pInteger, nil, nil, ki, &e9Lk1)
+var sDPBd = s(&iDPBd, &mDPBd, nil, kL, &eDPBd)
+var smMe0 = f("member", &iInXU, nil, nil, ks, &emMe0)
+var sc1G7 = s(&ic1G7, &mc1G7, nil, kT, &ec1G7)
+var sFOlw = f("id", &iInXU, nil, nil, ks, &eFOlw)
+var sdVdX = f("title", &pString, nil, nil, ks, &edVdX)
+var sZzGo = f("color", &pString, nil, nil, ks, &eZzGo)
+var sP3bt = s(&iP3bt, &mP3bt, nil, kL, &eP3bt)
+var sLT8J = f("member", &iqIEM, &mqIEM, nil, kT, &eLT8J)
+var s97MJ = s(&i97MJ, &m97MJ, nil, kL, &e97MJ)
+var sLTs0 = f("member", &ic1G7, &mc1G7, nil, kT, &eLTs0)
+var srXRE = s(&irXRE, &mrXRE, &t37, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sSzpW = s(&iSzpW, &mSzpW, &t38, kT, &eSzpW)
+var s8Ubt = f("message", &pString, nil, nil, ks, &e8Ubt)
+var spLRI = f("resourceId", &pString, nil, nil, ks, &epLRI)
+var saVDM = f("resourceType", &pString, nil, nil, ks, &eaVDM)
+var shVZF = s(&ihVZF, &mhVZF, nil, kT, &ehVZF)
+var szgVN = f("body", &pString, nil, nil, ks, &ezgVN)
+var sNI7l = f("type", &iyHzB, &myHzB, nil, ke, &eNI7l)
+var sTuCH = s(&iTuCH, nil, nil, ks, &eTuCH)
+var sEiWQ = s(&iEiWQ, &mEiWQ, nil, kL, &eEiWQ)
+var sBjAE = f("member", &iInXU, nil, nil, ks, &eBjAE)
+var sCWpp = s(&iCWpp, &mCWpp, nil, kL, &eCWpp)
+var sIFg8 = f("member", &pString, nil, nil, ks, &eIFg8)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var s9jzQ = s(&i9jzQ, &m9jzQ, nil, kT, &e9jzQ)
+var sHe0n = f("name", &i8gSf, nil, nil, ks, &eHe0n)
+var sRoNP = f("value", &iz7hZ, &mz7hZ, nil, kU, &eRoNP)
+var s8gSf = s(&i8gSf, nil, nil, ks, &e8gSf)
+var sJI9W = s(&iJI9W, &mJI9W, nil, kL, &eJI9W)
+var sle6e = f("member", &ibdnh, nil, nil, ks, &ele6e)
+var s0FMW = s(&i0FMW, nil, nil, ks, &e0FMW)
+var sz7hZ = s(&iz7hZ, &mz7hZ, nil, kU, &ez7hZ)
+var shpLN = f("stringValue", &i0FMW, nil, nil, ks, &ehpLN)
+var s5dyA = f("stringListValue", &iJI9W, &mJI9W, nil, kL, &e5dyA)
+var szUS4 = f("longValue", &ihAv0, nil, nil, kl, &ezUS4)
+var s4ACW = f("dateValue", &inIVj, nil, nil, kt, &e4ACW)
+var sTyVJ = s(&iTyVJ, &mTyVJ, nil, ke, &eTyVJ)
+var svpui = f("APPLICATION", &pUnit, nil, nil, kT, &evpui)
+var sujMi = f("SESSION", &pUnit, nil, nil, kT, &eujMi)
+var s8877 = s(&i8877, &m8877, nil, ke, &e8877)
+var sKJBG = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eKJBG)
+var sP7AH = f("WAITING", &pUnit, nil, nil, kT, &eP7AH)
+var sMcSI = f("COMPLETED", &pUnit, nil, nil, kT, &eMcSI)
+var sYYSh = f("ERROR", &pUnit, nil, nil, kT, &eYYSh)
+var sIXtS = s(&iIXtS, nil, nil, ks, &eIXtS)
+var sVwuZ = s(&iVwuZ, &mVwuZ, nil, kT, &eVwuZ)
+var sEGXl = f("id", &iInXU, nil, nil, ks, &eEGXl)
+var sDybj = f("title", &iD9wj, nil, nil, ks, &eDybj)
+var sVdAZ = f("dependencies", &iCWpp, &mCWpp, nil, kL, &eVdAZ)
+var sdfgo = f("type", &iWHrE, &mWHrE, nil, ke, &edfgo)
+var ssZAi = f("filename", &pString, nil, nil, ks, &esZAi)
+var sXBq9 = f("fileId", &pString, nil, nil, ks, &eXBq9)
+var sxsRs = f("allowOverride", &pBoolean, nil, nil, kz, &exsRs)
+var sSp0a = s(&iSp0a, &mSp0a, nil, kT, &eSp0a)
+var sBUWB = f("title", &iD9wj, nil, nil, ks, &eBUWB)
+var sxyeI = f("id", &iInXU, nil, nil, ks, &exyeI)
+var sT5xD = f("type", &iWHrE, &mWHrE, nil, ke, &eT5xD)
+var s8hnd = f("filename", &iIXtS, nil, nil, ks, &e8hnd)
+var scKPI = f("fileId", &iInXU, nil, nil, ks, &ecKPI)
+var sooq2 = f("allowOverride", &pBoolean, nil, nil, kz, &eooq2)
+var sl5nD = s(&il5nD, &ml5nD, nil, kT, &el5nD)
+var soxX4 = f("id", &iInXU, nil, nil, ks, &eoxX4)
+var sn0C2 = f("title", &iD9wj, nil, nil, ks, &en0C2)
+var sxXAY = f("dependencies", &iCWpp, &mCWpp, nil, kL, &exXAY)
+var svY8L = f("type", &iWHrE, &mWHrE, nil, ke, &evY8L)
+var sPI0V = f("metadata", &i2Eal, &m2Eal, nil, kT, &ePI0V)
+var siszt = f("computeMode", &izCAC, &mzCAC, nil, ke, &eiszt)
+var sH4VP = s(&iH4VP, &mH4VP, nil, kT, &eH4VP)
+var sBnAE = f("title", &iD9wj, nil, nil, ks, &eBnAE)
+var sS6Tp = f("id", &iInXU, nil, nil, ks, &eS6Tp)
+var syLa6 = f("type", &iWHrE, &mWHrE, nil, ke, &eyLa6)
+var sIvU2 = f("metadata", &i2Eal, &m2Eal, nil, kT, &eIvU2)
+var sjdet = f("computeMode", &izCAC, &mzCAC, nil, ke, &ejdet)
+var s2Eal = s(&i2Eal, &m2Eal, nil, kT, &e2Eal)
+var sruTZ = f("schema", &iMqxS, nil, nil, kd, &eruTZ)
+var sMqxS = s(&iMqxS, nil, nil, kd, &eMqxS)
+var scGAT = s(&icGAT, nil, nil, ks, &ecGAT)
+var szCAC = s(&izCAC, &mzCAC, nil, ke, &ezCAC)
+var suHa8 = f("APPEND", &pUnit, nil, nil, kT, &euHa8)
+var sy8kU = f("REPLACE", &pUnit, nil, nil, kT, &ey8kU)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var sw1MU = s(&iw1MU, &mw1MU, &t39, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t40, ki, &eYgVK)
+var srhHl = s(&irhHl, &mrhHl, nil, kL, &erhHl)
+var sLjyP = f("member", &iiqpT, &miqpT, nil, kT, &eLjyP)
+var siqpT = s(&iiqpT, &miqpT, nil, kT, &eiqpT)
+var sxjs7 = f("libraryItemId", &iInXU, nil, nil, ks, &exjs7)
+var sws2q = f("appId", &iInXU, nil, nil, ks, &ews2q)
+var s0OkD = f("appVersion", &iT01O, nil, nil, ki, &e0OkD)
+var sN5QN = f("categories", &iP3bt, &mP3bt, nil, kL, &eN5QN)
+var sHdHS = f("status", &pString, nil, nil, ks, &eHdHS)
+var s7h9m = f("createdAt", &iZkM4, nil, &t41, kt, &e7h9m)
+var sBbw2 = f("createdBy", &pString, nil, nil, ks, &eBbw2)
+var sOrGo = f("updatedAt", &iZkM4, nil, &t41, kt, &eOrGo)
+var smCCn = f("updatedBy", &pString, nil, nil, ks, &emCCn)
+var se1PR = f("ratingCount", &pInteger, nil, nil, ki, &ee1PR)
+var sbjaY = f("isRatedByUser", &pBoolean, nil, nil, kz, &ebjaY)
+var s2iVi = f("userCount", &pInteger, nil, nil, ki, &e2iVi)
+var s6XJk = f("isVerified", &pBoolean, nil, nil, kz, &e6XJk)
+var sMFMs = s(&iMFMs, &mMFMs, nil, ke, &eMFMs)
+var sYL3L = f("PUBLISHED", &pUnit, nil, nil, kT, &eYL3L)
+var sEK59 = f("DISABLED", &pUnit, nil, nil, kT, &eEK59)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sjXXB = s(&ijXXB, &mjXXB, nil, kL, &ejXXB)
+var s14Kt = f("member", &pString, nil, nil, ks, &e14Kt)
+var s4bAA = s(&i4bAA, &m4bAA, nil, kL, &e4bAA)
+var sXV8b = f("member", &ihVZF, &mhVZF, nil, kT, &eXV8b)
+var sfXPS = s(&ifXPS, nil, nil, ki, &efXPS)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var ss1Tf = s(&is1Tf, &ms1Tf, nil, kT, &es1Tf)
+var sLVuc = f("action", &iwjkT, &mwjkT, nil, ke, &eLVuc)
+var sAweO = f("principal", &pString, nil, nil, ks, &eAweO)
+var s14l7 = s(&i14l7, &m14l7, nil, kT, &e14l7)
+var sLDcJ = f("action", &iwjkT, &mwjkT, nil, ke, &eLDcJ)
+var sUGkm = f("principal", &iOTo8, &mOTo8, nil, kT, &eUGkm)
+var sgjSu = s(&igjSu, &mgjSu, nil, kL, &egjSu)
+var sbY1k = f("member", &is1Tf, &ms1Tf, nil, kT, &ebY1k)
+var skvXw = s(&ikvXw, &mkvXw, nil, kL, &ekvXw)
+var s8P9L = f("member", &i14l7, &m14l7, nil, kT, &e8P9L)
+var sPwvt = s(&iPwvt, nil, nil, ks, &ePwvt)
+var sbdnh = s(&ibdnh, nil, nil, ks, &ebdnh)
+var szg42 = s(&izg42, nil, nil, ks, &ezg42)
+var sk7v7 = s(&ik7v7, &mk7v7, nil, ke, &ek7v7)
+var sQur6 = f("SERVICE_NOW", &pUnit, nil, nil, kT, &eQur6)
+var s4dig = f("SALESFORCE", &pUnit, nil, nil, kT, &e4dig)
+var s91hK = f("JIRA", &pUnit, nil, nil, kT, &e91hK)
+var sNOcZ = f("ZENDESK", &pUnit, nil, nil, kT, &eNOcZ)
+var spTQf = f("CUSTOM", &pUnit, nil, nil, kT, &epTQf)
+var sUmQT = f("ASANA", &pUnit, nil, nil, kT, &eUmQT)
+var sWSmP = f("ATLASSIAN_CONFLUENCE", &pUnit, nil, nil, kT, &eWSmP)
+var sjdwc = f("GOOGLE_CALENDAR", &pUnit, nil, nil, kT, &ejdwc)
+var s4RvG = f("JIRA_CLOUD", &pUnit, nil, nil, kT, &e4RvG)
+var sctsg = f("MICROSOFT_EXCHANGE", &pUnit, nil, nil, kT, &ectsg)
+var snylG = f("MICROSOFT_TEAMS", &pUnit, nil, nil, kT, &enylG)
+var sQPj0 = f("PAGERDUTY_ADVANCE", &pUnit, nil, nil, kT, &eQPj0)
+var sHifJ = f("SALESFORCE_CRM", &pUnit, nil, nil, kT, &eHifJ)
+var sVmvG = f("SERVICENOW_NOW_PLATFORM", &pUnit, nil, nil, kT, &eVmvG)
+var s8CDI = f("SMARTSHEET", &pUnit, nil, nil, kT, &e8CDI)
+var ssylY = f("ZENDESK_SUITE", &pUnit, nil, nil, kT, &esylY)
+var sRFn3 = s(&iRFn3, &mRFn3, nil, kT, &eRFn3)
+var sRO4b = f("title", &iD9wj, nil, nil, ks, &eRO4b)
+var sBwC4 = f("description", &iaKgY, nil, nil, ks, &eBwC4)
+var slupf = f("appDefinition", &ilG9M, &mlG9M, nil, kT, &elupf)
+var sFAoX = s(&iFAoX, &mFAoX, nil, kU, &eFAoX)
+var s0ns6 = f("conversation", &i4bAA, &m4bAA, nil, kL, &e0ns6)
+var sPkX6 = f("problemStatement", &pString, nil, nil, ks, &ePkX6)
+var sl5E5 = s(&il5E5, &ml5E5, nil, kM, &el5E5)
+var sWIEm = f("key", &pString, nil, nil, ks, &eWIEm)
+var swQDa = f("value", &pString, nil, nil, ks, &ewQDa)
+var sOTo8 = s(&iOTo8, &mOTo8, nil, kT, &eOTo8)
+var snnak = f("userId", &pString, nil, nil, ks, &ennak)
+var sEOWq = f("userType", &iZB06, &mZB06, nil, ke, &eEOWq)
+var s4tW8 = f("email", &pString, nil, nil, ks, &e4tW8)
+var sc24Y = s(&ic24Y, nil, nil, ks, &ec24Y)
+var sTmI7 = s(&iTmI7, &mTmI7, nil, kT, &eTmI7)
+var sT4HD = f("cardId", &iInXU, nil, nil, ks, &eT4HD)
+var s8VMr = f("value", &pDocument, nil, nil, kd, &e8VMr)
+var smknF = f("user", &iv4Z4, &mv4Z4, nil, kT, &emknF)
+var sgjxL = f("submissionId", &iInXU, nil, nil, ks, &egjxL)
+var slFnb = f("timestamp", &iZkM4, nil, &t41, kt, &elFnb)
+var sQHhw = s(&iQHhw, &mQHhw, nil, kL, &eQHhw)
+var sh7az = f("member", &iTmI7, &mTmI7, nil, kT, &eh7az)
+var sZkM4 = s(&iZkM4, nil, &t42, kt, &eZkM4)
+var sZOWx = s(&iZOWx, &mZOWx, nil, kT, &eZOWx)
+var sjmlW = f("id", &iInXU, nil, nil, ks, &ejmlW)
+var ssT0W = f("title", &iD9wj, nil, nil, ks, &esT0W)
+var s7PSb = f("dependencies", &iCWpp, &mCWpp, nil, kL, &e7PSb)
+var sMVA3 = f("type", &iWHrE, &mWHrE, nil, ke, &eMVA3)
+var sWMX3 = f("prompt", &ic24Y, nil, nil, ks, &eWMX3)
+var skM8H = f("pluginType", &ik7v7, &mk7v7, nil, ke, &ekM8H)
+var s10uT = f("pluginId", &pString, nil, nil, ks, &e10uT)
+var s70jj = f("actionIdentifier", &iTarC, nil, nil, ks, &e70jj)
+var sKKfG = s(&iKKfG, &mKKfG, nil, kT, &eKKfG)
+var sLFPX = f("title", &iD9wj, nil, nil, ks, &eLFPX)
+var sHJnl = f("id", &iInXU, nil, nil, ks, &eHJnl)
+var sP65y = f("type", &iWHrE, &mWHrE, nil, ke, &eP65y)
+var s1TGA = f("prompt", &ic24Y, nil, nil, ks, &e1TGA)
+var sDyEY = f("pluginId", &izg42, nil, nil, ks, &eDyEY)
+var sTJyg = f("actionIdentifier", &iTarC, nil, nil, ks, &eTJyg)
+var slIQk = s(&ilIQk, &mlIQk, nil, kT, &elIQk)
+var s3tz7 = f("id", &iInXU, nil, nil, ks, &e3tz7)
+var sCbzP = f("title", &iD9wj, nil, nil, ks, &eCbzP)
+var sHljY = f("dependencies", &iCWpp, &mCWpp, nil, kL, &eHljY)
+var sNISk = f("type", &iWHrE, &mWHrE, nil, ke, &eNISk)
+var songS = f("prompt", &ic24Y, nil, nil, ks, &eongS)
+var saOia = f("outputSource", &ippVU, &mppVU, nil, ke, &eaOia)
+var sv29t = f("attributeFilter", &iU7BU, &mU7BU, nil, kT, &ev29t)
+var sTj6w = f("memoryReferences", &ijXXB, &mjXXB, nil, kL, &eTj6w)
+var sQdLn = s(&iQdLn, &mQdLn, nil, kT, &eQdLn)
+var s2fTK = f("title", &iD9wj, nil, nil, ks, &e2fTK)
+var shlpm = f("id", &iInXU, nil, nil, ks, &ehlpm)
+var sSBER = f("type", &iWHrE, &mWHrE, nil, ke, &eSBER)
+var sE3tx = f("prompt", &ic24Y, nil, nil, ks, &eE3tx)
+var sisz5 = f("outputSource", &ippVU, &mppVU, nil, ke, &eisz5)
+var sHwWj = f("attributeFilter", &iU7BU, &mU7BU, nil, kT, &eHwWj)
+var svunP = s(&ivunP, &mvunP, &t43, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var syHzB = s(&iyHzB, &myHzB, nil, ke, &eyHzB)
+var s7F4H = f("USER", &pUnit, nil, nil, kT, &e7F4H)
+var sVQxZ = f("SYSTEM", &pUnit, nil, nil, kT, &eVQxZ)
+var s0a0b = s(&i0a0b, &m0a0b, &t44, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var su7Wk = s(&iu7Wk, nil, nil, ks, &eu7Wk)
+var s8Iy9 = s(&i8Iy9, nil, nil, kz, &e8Iy9)
+var shoRw = s(&ihoRw, &mhoRw, nil, kT, &ehoRw)
+var s1KUO = f("enabled", &iA4u8, nil, nil, kz, &e1KUO)
+var soLt0 = f("acceptResponses", &i8Iy9, nil, nil, kz, &eoLt0)
+var s7AKJ = f("revealCards", &injHZ, nil, nil, kz, &e7AKJ)
+var sA4u8 = s(&iA4u8, nil, nil, kz, &eA4u8)
+var snjHZ = s(&injHZ, nil, nil, kz, &enjHZ)
+var s7Cjm = s(&i7Cjm, &m7Cjm, nil, kT, &e7Cjm)
+var sDWOt = f("value", &pDocument, nil, nil, kd, &eDWOt)
+var sQgNF = f("submissionId", &iInXU, nil, nil, ks, &eQgNF)
+var silTF = f("timestamp", &iZkM4, nil, &t41, kt, &eilTF)
+var sRKRw = s(&iRKRw, &mRKRw, nil, kL, &eRKRw)
+var sj5Jc = f("member", &i7Cjm, &m7Cjm, nil, kT, &ej5Jc)
+var sFRWH = s(&iFRWH, &mFRWH, nil, kT, &eFRWH)
+var s3Q2F = f("submissionId", &iInXU, nil, nil, ks, &e3Q2F)
+var sRkcm = f("mutationType", &iHoln, &mHoln, nil, ke, &eRkcm)
+var sHoln = s(&iHoln, &mHoln, nil, ke, &eHoln)
+var s9fOR = f("edit", &pUnit, nil, nil, kT, &e9fOR)
+var saqsg = f("delete", &pUnit, nil, nil, kT, &eaqsg)
+var sH5Np = f("add", &pUnit, nil, nil, kT, &eH5Np)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &pString, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &pString, nil, nil, ks, &eC7qN)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sQV1e = s(&iQV1e, &mQV1e, nil, kT, &eQV1e)
+var sD1yB = f("id", &iInXU, nil, nil, ks, &eD1yB)
+var seZnm = f("title", &iD9wj, nil, nil, ks, &eeZnm)
+var sJDBW = f("dependencies", &iCWpp, &mCWpp, nil, kL, &eJDBW)
+var sBRJv = f("type", &iWHrE, &mWHrE, nil, ke, &eBRJv)
+var smteM = f("placeholder", &iPwvt, nil, nil, ks, &emteM)
+var sp0sQ = f("defaultValue", &iTuCH, nil, nil, ks, &ep0sQ)
+var s8HZk = s(&i8HZk, &m8HZk, nil, kT, &e8HZk)
+var sG51Q = f("title", &iD9wj, nil, nil, ks, &eG51Q)
+var spw1U = f("id", &iInXU, nil, nil, ks, &epw1U)
+var s1oQD = f("type", &iWHrE, &mWHrE, nil, ke, &e1oQD)
+var smUoy = f("placeholder", &iPwvt, nil, nil, ks, &emUoy)
+var sZ5v2 = f("defaultValue", &iTuCH, nil, nil, ks, &eZ5v2)
+var sOkKV = s(&iOkKV, &mOkKV, &t45, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t40, ki, &ezMF9)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sD9wj = s(&iD9wj, nil, nil, ks, &eD9wj)
+var sZNCy = s(&iZNCy, &mZNCy, &t46, kT, &eZNCy)
+var s0Bcp = f("message", &pString, nil, nil, ks, &e0Bcp)
+var sv4Z4 = s(&iv4Z4, &mv4Z4, nil, kT, &ev4Z4)
+var sRv2j = f("userId", &iS4SE, nil, nil, ks, &eRv2j)
+var sn3xg = s(&in3xg, &mn3xg, nil, kT, &en3xg)
+var shgFk = f("appId", &iInXU, nil, nil, ks, &ehgFk)
+var sfxOQ = f("appArn", &ivBkB, nil, nil, ks, &efxOQ)
+var sddFw = f("title", &iD9wj, nil, nil, ks, &eddFw)
+var socDg = f("description", &iaKgY, nil, nil, ks, &eocDg)
+var sAoZk = f("createdAt", &iZkM4, nil, &t41, kt, &eAoZk)
+var sQBtX = f("canEdit", &pBoolean, nil, nil, kz, &eQBtX)
+var sxYrv = f("status", &pString, nil, nil, ks, &exYrv)
+var s6Knh = f("isVerified", &pBoolean, nil, nil, kz, &e6Knh)
+var siDKg = s(&iiDKg, &miDKg, nil, kL, &eiDKg)
+var sNPHH = f("member", &in3xg, &mn3xg, nil, kT, &eNPHH)
+var sS4SE = s(&iS4SE, nil, nil, ks, &eS4SE)
+var sZB06 = s(&iZB06, &mZB06, nil, ke, &eZB06)
+var sUIIl = f("OWNER", &pUnit, nil, nil, kT, &eUIIl)
+var ssGa6 = f("USER", &pUnit, nil, nil, kT, &esGa6)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sOfYK = s(&iOfYK, &mOfYK, &t47, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var s2LvG = s(&i2LvG, &m2LvG, nil, kT, &e2LvG)
+var shHzN = f("instanceId", &iIBhK, nil, &t48, ks, &ehHzN)
+var sDLvR = f("libraryItemId", &iInXU, nil, nil, ks, &eDLvR)
+var sFMuU = s(&iFMuU, &mFMuU, nil, kT, &eFMuU)
+var s6Ju1 = f("instanceId", &iIBhK, nil, &t48, ks, &e6Ju1)
+var siBJl = f("appId", &iInXU, nil, nil, ks, &eiBJl)
+var sBLoX = s(&iBLoX, &mBLoX, nil, kT, &eBLoX)
+var sCIsc = f("instanceId", &iIBhK, nil, &t48, ks, &eCIsc)
+var siqO6 = f("categories", &iVwTn, &mVwTn, nil, kL, &eiqO6)
+var soONx = s(&ioONx, &moONx, nil, kT, &eoONx)
+var sR6Ei = f("instanceId", &iIBhK, nil, &t48, ks, &eR6Ei)
+var s7Ivb = f("categories", &iEiWQ, &mEiWQ, nil, kL, &e7Ivb)
+var sQRHJ = s(&iQRHJ, &mQRHJ, nil, kT, &eQRHJ)
+var sC0tU = f("instanceId", &iIBhK, nil, &t48, ks, &eC0tU)
+var sFJWI = f("categories", &i97MJ, &m97MJ, nil, kL, &eFJWI)
+var sw6cO = s(&iw6cO, &mw6cO, nil, kT, &ew6cO)
+var sPADd = f("instanceId", &iIBhK, nil, &t48, ks, &ePADd)
+var s181A = f("appId", &iInXU, nil, nil, ks, &e181A)
+var s9xEM = f("appVersion", &iT01O, nil, nil, ki, &e9xEM)
+var s6IO9 = f("categories", &iDPBd, &mDPBd, nil, kL, &e6IO9)
+var sPJVe = s(&iPJVe, &mPJVe, nil, kT, &ePJVe)
+var sQ1X3 = f("libraryItemId", &iInXU, nil, nil, ks, &eQ1X3)
+var sxL0r = f("status", &pString, nil, nil, ks, &exL0r)
+var s9J9C = f("createdAt", &iZkM4, nil, &t41, kt, &e9J9C)
+var s6UWt = f("createdBy", &pString, nil, nil, ks, &e6UWt)
+var sgilv = f("updatedAt", &iZkM4, nil, &t41, kt, &egilv)
+var sfivd = f("updatedBy", &pString, nil, nil, ks, &efivd)
+var s10HF = f("ratingCount", &pInteger, nil, nil, ki, &e10HF)
+var snQxU = f("isVerified", &pBoolean, nil, nil, kz, &enQxU)
+var sZJIX = s(&iZJIX, &mZJIX, nil, kT, &eZJIX)
+var srI1C = f("instanceId", &iIBhK, nil, &t48, ks, &erI1C)
+var sdfqS = f("cardId", &iInXU, nil, nil, ks, &edfqS)
+var ssDSM = f("appId", &iInXU, nil, nil, ks, &esDSM)
+var s4qtk = f("fileContentsSha256", &pString, nil, nil, ks, &e4qtk)
+var s7RsK = f("fileName", &iIXtS, nil, nil, ks, &e7RsK)
+var s1rKK = f("scope", &iTyVJ, &mTyVJ, nil, ke, &e1rKK)
+var sBKxb = f("sessionId", &iInXU, nil, nil, ks, &eBKxb)
+var s4EmZ = s(&i4EmZ, &m4EmZ, nil, kT, &e4EmZ)
+var sMmBR = f("fileId", &pString, nil, nil, ks, &eMmBR)
+var sNABz = f("presignedUrl", &pString, nil, nil, ks, &eNABz)
+var sagyB = f("presignedUrlFields", &il5E5, &ml5E5, nil, kM, &eagyB)
+var siT4k = f("presignedUrlExpiration", &iZkM4, nil, &t41, kt, &eiT4k)
+var sZnqC = s(&iZnqC, &mZnqC, nil, kT, &eZnqC)
+var s61m1 = f("instanceId", &iIBhK, nil, &t48, ks, &e61m1)
+var sZs4i = f("title", &iD9wj, nil, nil, ks, &eZs4i)
+var shtZX = f("description", &iaKgY, nil, nil, ks, &ehtZX)
+var smzZR = f("appDefinition", &ilG9M, &mlG9M, nil, kT, &emzZR)
+var sMPP4 = f("tags", &i3suJ, &m3suJ, nil, kM, &eMPP4)
+var sl75G = s(&il75G, &ml75G, nil, kT, &el75G)
+var skcue = f("appId", &iInXU, nil, nil, ks, &ekcue)
+var std3J = f("appArn", &ivBkB, nil, nil, ks, &etd3J)
+var si2OT = f("title", &iD9wj, nil, nil, ks, &ei2OT)
+var ssErU = f("description", &iaKgY, nil, nil, ks, &esErU)
+var stYb6 = f("initialPrompt", &icGAT, nil, nil, ks, &etYb6)
+var s0cjc = f("appVersion", &iT01O, nil, nil, ki, &e0cjc)
+var sKBI9 = f("status", &iWIwX, &mWIwX, nil, ke, &eKBI9)
+var sMobL = f("createdAt", &iZkM4, nil, &t41, kt, &eMobL)
+var stNOa = f("createdBy", &pString, nil, nil, ks, &etNOa)
+var sfaEZ = f("updatedAt", &iZkM4, nil, &t41, kt, &efaEZ)
+var sKSuT = f("updatedBy", &pString, nil, nil, ks, &eKSuT)
+var sEIKH = f("requiredCapabilities", &iufaJ, &mufaJ, nil, kL, &eEIKH)
+var ssY5y = s(&isY5y, &msY5y, nil, kT, &esY5y)
+var sShqc = f("instanceId", &iIBhK, nil, &t48, ks, &eShqc)
+var smpj1 = f("libraryItemId", &iInXU, nil, nil, ks, &empj1)
+var srdxs = s(&irdxs, &mrdxs, nil, kT, &erdxs)
+var sJC0S = f("instanceId", &iIBhK, nil, &t48, ks, &eJC0S)
+var swfwr = f("appId", &iInXU, nil, nil, ks, &ewfwr)
+var shWvi = s(&ihWvi, &mhWvi, nil, kT, &ehWvi)
+var syIMX = f("instanceId", &iIBhK, nil, &t48, ks, &eyIMX)
+var sXfyV = f("appId", &iInXU, nil, &t49, ks, &eXfyV)
+var sXWwT = s(&iXWwT, &mXWwT, nil, kT, &eXWwT)
+var shdK5 = f("resourceArn", &pString, nil, nil, ks, &ehdK5)
+var suwoQ = f("appId", &pString, nil, nil, ks, &euwoQ)
+var soub1 = f("permissions", &ikvXw, &mkvXw, nil, kL, &eoub1)
+var sUNpd = s(&iUNpd, &mUNpd, nil, kT, &eUNpd)
+var sNfLA = f("instanceId", &iIBhK, nil, &t48, ks, &eNfLA)
+var sjZjh = f("libraryItemId", &iInXU, nil, nil, ks, &ejZjh)
+var srJDA = s(&irJDA, &mrJDA, nil, kT, &erJDA)
+var sKUGL = f("instanceId", &iIBhK, nil, &t48, ks, &eKUGL)
+var sAdzw = f("appId", &iInXU, nil, nil, ks, &eAdzw)
+var s09dI = s(&i09dI, &m09dI, nil, kT, &e09dI)
+var s8icE = f("instanceId", &iIBhK, nil, &t48, ks, &e8icE)
+var sbBXM = f("sessionId", &iInXU, nil, nil, ks, &ebBXM)
+var stsD2 = s(&itsD2, &mtsD2, nil, kT, &etsD2)
+var sLoGt = f("csvFileLink", &pString, nil, nil, ks, &eLoGt)
+var svYtL = f("expiresAt", &iZkM4, nil, &t41, kt, &evYtL)
+var sHnWT = f("sessionArn", &pString, nil, nil, ks, &eHnWT)
+var smMLr = s(&imMLr, &mmMLr, nil, kT, &emMLr)
+var sHsj9 = f("instanceId", &iIBhK, nil, &t48, ks, &eHsj9)
+var sNMW8 = f("libraryItemId", &iInXU, nil, &t50, ks, &eNMW8)
+var saNlZ = f("appId", &iInXU, nil, &t49, ks, &eaNlZ)
+var sZuIq = s(&iZuIq, &mZuIq, nil, kT, &eZuIq)
+var sJkJ7 = f("libraryItemId", &iInXU, nil, nil, ks, &eJkJ7)
+var sykYg = f("appId", &iInXU, nil, nil, ks, &eykYg)
+var siASU = f("appVersion", &iT01O, nil, nil, ki, &eiASU)
+var s5hFi = f("categories", &iP3bt, &mP3bt, nil, kL, &e5hFi)
+var sndA4 = f("status", &pString, nil, nil, ks, &endA4)
+var sHdrp = f("createdAt", &iZkM4, nil, &t41, kt, &eHdrp)
+var sRNtU = f("createdBy", &pString, nil, nil, ks, &eRNtU)
+var s181z = f("updatedAt", &iZkM4, nil, &t41, kt, &e181z)
+var sAlvW = f("updatedBy", &pString, nil, nil, ks, &eAlvW)
+var sycap = f("ratingCount", &pInteger, nil, nil, ki, &eycap)
+var s5Ad1 = f("isRatedByUser", &pBoolean, nil, nil, kz, &e5Ad1)
+var sKH2p = f("userCount", &pInteger, nil, nil, ki, &eKH2p)
+var szZh0 = f("isVerified", &pBoolean, nil, nil, kz, &ezZh0)
+var s4ibn = s(&i4ibn, &m4ibn, nil, kT, &e4ibn)
+var sTjEK = f("instanceId", &iIBhK, nil, &t48, ks, &eTjEK)
+var sueYu = f("appId", &iInXU, nil, &t49, ks, &eueYu)
+var sg1Sx = f("appVersion", &iT01O, nil, &t51, ki, &eg1Sx)
+var smoH8 = s(&imoH8, &mmoH8, nil, kT, &emoH8)
+var sFohG = f("appId", &iInXU, nil, nil, ks, &eFohG)
+var sqcQh = f("appArn", &ivBkB, nil, nil, ks, &eqcQh)
+var s9Tl3 = f("title", &iD9wj, nil, nil, ks, &e9Tl3)
+var sxeze = f("description", &iaKgY, nil, nil, ks, &exeze)
+var sjNhF = f("initialPrompt", &icGAT, nil, nil, ks, &ejNhF)
+var sZzLR = f("appVersion", &iT01O, nil, nil, ki, &eZzLR)
+var shQLj = f("status", &iWIwX, &mWIwX, nil, ke, &ehQLj)
+var s75Y6 = f("createdAt", &iZkM4, nil, &t41, kt, &e75Y6)
+var sLqK6 = f("createdBy", &pString, nil, nil, ks, &eLqK6)
+var srgtc = f("updatedAt", &iZkM4, nil, &t41, kt, &ergtc)
+var sKZKE = f("updatedBy", &pString, nil, nil, ks, &eKZKE)
+var srXDc = f("requiredCapabilities", &iufaJ, &mufaJ, nil, kL, &erXDc)
+var sjd85 = f("appDefinition", &iIsmx, &mIsmx, nil, kT, &ejd85)
+var sY1Yo = s(&iY1Yo, &mY1Yo, nil, kT, &eY1Yo)
+var shls1 = f("instanceId", &iIBhK, nil, &t48, ks, &ehls1)
+var srboP = f("sessionId", &iInXU, nil, &t52, ks, &erboP)
+var sIkYf = s(&iIkYf, &mIkYf, nil, kT, &eIkYf)
+var skm0T = f("instanceId", &iIBhK, nil, &t48, ks, &ekm0T)
+var sI9QD = f("sessionId", &iInXU, nil, &t52, ks, &eI9QD)
+var s0oyC = s(&i0oyC, &m0oyC, nil, kT, &e0oyC)
+var sszNj = f("sessionId", &iInXU, nil, nil, ks, &eszNj)
+var sHGZI = f("sessionArn", &pString, nil, nil, ks, &eHGZI)
+var sge4x = f("sessionName", &iu7Wk, nil, nil, ks, &ege4x)
+var s50YQ = f("sharingConfiguration", &ihoRw, &mhoRw, nil, kT, &e50YQ)
+var sKrrw = f("sessionOwner", &pBoolean, nil, nil, kz, &eKrrw)
+var s4tnG = s(&i4tnG, &m4tnG, nil, kT, &e4tnG)
+var soxve = f("sessionId", &pString, nil, nil, ks, &eoxve)
+var sbyW5 = f("sessionArn", &pString, nil, nil, ks, &ebyW5)
+var sBe9i = f("sessionName", &iu7Wk, nil, nil, ks, &eBe9i)
+var shQWh = f("appVersion", &iT01O, nil, nil, ki, &ehQWh)
+var sTdHr = f("latestPublishedAppVersion", &iT01O, nil, nil, ki, &eTdHr)
+var snpvp = f("status", &i8877, &m8877, nil, ke, &enpvp)
+var sjDfe = f("cardStatus", &i3mgQ, &m3mgQ, nil, kM, &ejDfe)
+var siO0B = f("userIsHost", &pBoolean, nil, nil, kz, &eiO0B)
+var sn9po = s(&in9po, &mn9po, nil, kT, &en9po)
+var sETOd = f("instanceId", &iIBhK, nil, &t48, ks, &eETOd)
+var sxNMs = f("cardId", &iInXU, nil, nil, ks, &exNMs)
+var s35nr = f("appId", &iInXU, nil, nil, ks, &e35nr)
+var seJW7 = f("fileContentsBase64", &pString, nil, nil, ks, &eeJW7)
+var sBHJI = f("fileName", &iIXtS, nil, nil, ks, &eBHJI)
+var sv2qG = f("scope", &iTyVJ, &mTyVJ, nil, ke, &ev2qG)
+var sNQLq = f("sessionId", &iInXU, nil, nil, ks, &eNQLq)
+var s4Ryb = s(&i4Ryb, &m4Ryb, nil, kT, &e4Ryb)
+var s44qa = f("fileId", &pString, nil, nil, ks, &e44qa)
+var shCWD = s(&ihCWD, &mhCWD, nil, kT, &ehCWD)
+var s5CSK = f("instanceId", &iIBhK, nil, &t48, ks, &e5CSK)
+var s7uVI = s(&i7uVI, &m7uVI, nil, kT, &e7uVI)
+var sd1It = f("categories", &iTB0X, &mTB0X, nil, kL, &ed1It)
+var sWOEK = s(&iWOEK, &mWOEK, nil, kT, &eWOEK)
+var socrd = f("instanceId", &iIBhK, nil, &t48, ks, &eocrd)
+var s3EpJ = f("limit", &ifXPS, nil, &t53, ki, &e3EpJ)
+var scnyk = f("nextToken", &iMfLZ, nil, &t54, ks, &ecnyk)
+var s3ZpU = f("categoryId", &iInXU, nil, &t55, ks, &e3ZpU)
+var s0S2w = s(&i0S2w, &m0S2w, nil, kT, &e0S2w)
+var syC8Q = f("libraryItems", &irhHl, &mrhHl, nil, kL, &eyC8Q)
+var sNToK = f("nextToken", &pString, nil, nil, ks, &eNToK)
+var sJN19 = s(&iJN19, &mJN19, nil, kT, &eJN19)
+var sxsos = f("instanceId", &iIBhK, nil, &t48, ks, &exsos)
+var sC8ow = f("sessionId", &iInXU, nil, &t52, ks, &eC8ow)
+var sIcd8 = s(&iIcd8, &mIcd8, nil, kT, &eIcd8)
+var sdEm8 = f("sessionId", &iInXU, nil, nil, ks, &edEm8)
+var sAE5Y = f("sessionArn", &pString, nil, nil, ks, &eAE5Y)
+var s9N7q = f("sessionData", &iQHhw, &mQHhw, nil, kL, &e9N7q)
+var spzyj = f("nextToken", &pString, nil, nil, ks, &epzyj)
+var sL3Nq = s(&iL3Nq, &mL3Nq, nil, kT, &eL3Nq)
+var sJCmp = f("instanceId", &iIBhK, nil, &t48, ks, &eJCmp)
+var sLb3D = f("limit", &ifXPS, nil, &t53, ki, &eLb3D)
+var sigdj = f("nextToken", &iMfLZ, nil, &t54, ks, &eigdj)
+var sQsOL = s(&iQsOL, &mQsOL, nil, kT, &eQsOL)
+var sZgXR = f("apps", &iiDKg, &miDKg, nil, kL, &eZgXR)
+var sYfLl = f("nextToken", &pString, nil, nil, ks, &eYfLl)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sgkcz = f("resourceARN", &i5dau, nil, &t56, ks, &egkcz)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kM, &eHWdi)
+var sVyz1 = s(&iVyz1, &mVyz1, nil, kT, &eVyz1)
+var soVfi = f("instanceId", &iIBhK, nil, &t48, ks, &eoVfi)
+var s7urb = f("options", &iFAoX, &mFAoX, nil, kU, &e7urb)
+var sufp7 = s(&iufp7, &mufp7, nil, kT, &eufp7)
+var sL30V = f("app", &iRFn3, &mRFn3, nil, kT, &eL30V)
+var sTdyv = f("problemStatement", &pString, nil, nil, ks, &eTdyv)
+var sB45J = s(&iB45J, &mB45J, nil, kT, &eB45J)
+var sK4jy = f("instanceId", &iIBhK, nil, &t48, ks, &eK4jy)
+var sL5lb = f("appId", &iInXU, nil, nil, ks, &eL5lb)
+var sMY1e = f("appVersion", &iT01O, nil, nil, ki, &eMY1e)
+var sW61N = f("initialValues", &iAn78, &mAn78, nil, kL, &eW61N)
+var ssc5E = f("sessionId", &pString, nil, nil, ks, &esc5E)
+var sbBzJ = f("tags", &i3suJ, &m3suJ, nil, kM, &ebBzJ)
+var sZbVX = s(&iZbVX, &mZbVX, nil, kT, &eZbVX)
+var seG56 = f("sessionId", &pString, nil, nil, ks, &eeG56)
+var ss6v9 = f("sessionArn", &pString, nil, nil, ks, &es6v9)
+var sJTSD = s(&iJTSD, &mJTSD, nil, kT, &eJTSD)
+var s6eSy = f("instanceId", &iIBhK, nil, &t48, ks, &e6eSy)
+var s29qV = f("sessionId", &iInXU, nil, nil, ks, &e29qV)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sJEGj = f("resourceARN", &i5dau, nil, &t56, ks, &eJEGj)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var szRKm = f("resourceARN", &i5dau, nil, &t56, ks, &ezRKm)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t57, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sNxwp = s(&iNxwp, &mNxwp, nil, kT, &eNxwp)
+var s4O18 = f("instanceId", &iIBhK, nil, &t48, ks, &e4O18)
+var sOwx8 = f("libraryItemId", &iInXU, nil, nil, ks, &eOwx8)
+var shl34 = f("status", &iMFMs, &mMFMs, nil, ke, &ehl34)
+var suTUH = f("categories", &iDPBd, &mDPBd, nil, kL, &euTUH)
+var sRltD = s(&iRltD, &mRltD, nil, kT, &eRltD)
+var safN7 = f("instanceId", &iIBhK, nil, &t48, ks, &eafN7)
+var sbEBJ = f("libraryItemId", &iInXU, nil, nil, ks, &ebEBJ)
+var si44T = f("isVerified", &pBoolean, nil, nil, kz, &ei44T)
+var soHbv = s(&ioHbv, &moHbv, nil, kT, &eoHbv)
+var s7BPe = f("libraryItemId", &iInXU, nil, nil, ks, &e7BPe)
+var srSfr = f("appId", &iInXU, nil, nil, ks, &erSfr)
+var sTGvC = f("appVersion", &iT01O, nil, nil, ki, &eTGvC)
+var sWbU3 = f("categories", &iP3bt, &mP3bt, nil, kL, &eWbU3)
+var sdvkx = f("status", &pString, nil, nil, ks, &edvkx)
+var sr8jt = f("createdAt", &iZkM4, nil, &t41, kt, &er8jt)
+var sOSAL = f("createdBy", &pString, nil, nil, ks, &eOSAL)
+var sJ09b = f("updatedAt", &iZkM4, nil, &t41, kt, &eJ09b)
+var svXOC = f("updatedBy", &pString, nil, nil, ks, &evXOC)
+var sxEMi = f("ratingCount", &pInteger, nil, nil, ki, &exEMi)
+var s4dDA = f("isRatedByUser", &pBoolean, nil, nil, kz, &e4dDA)
+var stcdz = f("userCount", &pInteger, nil, nil, ki, &etcdz)
+var slFns = f("isVerified", &pBoolean, nil, nil, kz, &elFns)
+var spkM4 = s(&ipkM4, &mpkM4, nil, kT, &epkM4)
+var sxLot = f("instanceId", &iIBhK, nil, &t48, ks, &exLot)
+var sMfTH = f("appId", &iInXU, nil, nil, ks, &eMfTH)
+var s7rmJ = f("title", &iD9wj, nil, nil, ks, &e7rmJ)
+var seKaX = f("description", &iaKgY, nil, nil, ks, &eeKaX)
+var sGtl7 = f("appDefinition", &ilG9M, &mlG9M, nil, kT, &eGtl7)
+var s0IlZ = s(&i0IlZ, &m0IlZ, nil, kT, &e0IlZ)
+var slO2Y = f("appId", &iInXU, nil, nil, ks, &elO2Y)
+var scfmE = f("appArn", &ivBkB, nil, nil, ks, &ecfmE)
+var swpIK = f("title", &iD9wj, nil, nil, ks, &ewpIK)
+var sgbN7 = f("description", &iaKgY, nil, nil, ks, &egbN7)
+var sau19 = f("initialPrompt", &icGAT, nil, nil, ks, &eau19)
+var sc8TV = f("appVersion", &iT01O, nil, nil, ki, &ec8TV)
+var sxHgu = f("status", &iWIwX, &mWIwX, nil, ke, &exHgu)
+var sDAvO = f("createdAt", &iZkM4, nil, &t41, kt, &eDAvO)
+var snlRO = f("createdBy", &pString, nil, nil, ks, &enlRO)
+var son7J = f("updatedAt", &iZkM4, nil, &t41, kt, &eon7J)
+var sGyMv = f("updatedBy", &pString, nil, nil, ks, &eGyMv)
+var sdpE5 = f("requiredCapabilities", &iufaJ, &mufaJ, nil, kL, &edpE5)
+var sjMup = s(&ijMup, &mjMup, nil, kT, &ejMup)
+var s77or = f("instanceId", &iIBhK, nil, &t48, ks, &e77or)
+var sUYRz = f("appId", &iInXU, nil, nil, ks, &eUYRz)
+var stHdo = f("grantPermissions", &igjSu, &mgjSu, nil, kL, &etHdo)
+var sHnEk = f("revokePermissions", &igjSu, &mgjSu, nil, kL, &eHnEk)
+var sUKuo = s(&iUKuo, &mUKuo, nil, kT, &eUKuo)
+var sJNqj = f("resourceArn", &pString, nil, nil, ks, &eJNqj)
+var saR1C = f("appId", &pString, nil, nil, ks, &eaR1C)
+var shzzK = f("permissions", &ikvXw, &mkvXw, nil, kL, &ehzzK)
+var sJacR = s(&iJacR, &mJacR, nil, kT, &eJacR)
+var sCSgc = f("instanceId", &iIBhK, nil, &t48, ks, &eCSgc)
+var sKrKZ = f("sessionId", &iInXU, nil, nil, ks, &eKrKZ)
+var sqSAa = f("values", &iAn78, &mAn78, nil, kL, &eqSAa)
+var s92Bh = s(&i92Bh, &m92Bh, nil, kT, &e92Bh)
+var srIc7 = f("instanceId", &iIBhK, nil, &t48, ks, &erIc7)
+var sWy3f = f("sessionId", &iInXU, nil, nil, ks, &eWy3f)
+var sM6vN = f("sessionName", &iu7Wk, nil, nil, ks, &eM6vN)
+var smVd2 = f("sharingConfiguration", &ihoRw, &mhoRw, nil, kT, &emVd2)
+var sjSYF = s(&ijSYF, &mjSYF, nil, kT, &ejSYF)
+var s6Pi9 = f("sessionId", &iInXU, nil, nil, ks, &e6Pi9)
+var s3QoS = f("sessionArn", &pString, nil, nil, ks, &e3QoS)
+var soFyI = f("sessionName", &iu7Wk, nil, nil, ks, &eoFyI)
+var sECNV = f("sharingConfiguration", &ihoRw, &mhoRw, nil, kT, &eECNV)
+var sn6DJ = s(&in6DJ, &mn6DJ, nil, kT, &en6DJ)
+var sPJlG = f("sessionId", &pString, nil, nil, ks, &ePJlG)
+var syKyR = f("sessionArn", &pString, nil, nil, ks, &eyKyR)
 
 // Members of recursive shapes would make the variables' initializers refer to
 // each other in a cycle, which Go rejects, so they are completed here.
 func init() {
-	sAttributeFilter_notFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "notFilter", ID: &iAttributeFilter, Members: &mAttributeFilter, Type: smithy.ShapeTypeStructure, Ext: &eAttributeFilter_notFilter})
-	s_AttributeFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttributeFilter, Members: &mAttributeFilter, Type: smithy.ShapeTypeStructure, Ext: &e_AttributeFilters_member})
+	sLY8s = f("notFilter", &iU7BU, &mU7BU, nil, kT, &eLY8s)
+	sLr5S = f("member", &iU7BU, &mU7BU, nil, kT, &eLr5S)
 }
 
-var AssociateLibraryItemReview = &sAssociateLibraryItemReview
+var AssociateLibraryItemReview = &sQfvN
 
-var AssociateQAppWithUser = &sAssociateQAppWithUser
+var AssociateQAppWithUser = &sZ70b
 
-var BatchCreateCategory = &sBatchCreateCategory
+var BatchCreateCategory = &s86sv
 
-var BatchDeleteCategory = &sBatchDeleteCategory
+var BatchDeleteCategory = &sOGcH
 
-var BatchUpdateCategory = &sBatchUpdateCategory
+var BatchUpdateCategory = &sF2P0
 
-var CreateLibraryItem = &sCreateLibraryItem
+var CreateLibraryItem = &sq9GJ
 
-var CreatePresignedUrl = &sCreatePresignedUrl
+var CreatePresignedUrl = &sVKpT
 
-var CreateQApp = &sCreateQApp
+var CreateQApp = &sa1iq
 
-var DeleteLibraryItem = &sDeleteLibraryItem
+var DeleteLibraryItem = &sQLMO
 
-var DeleteQApp = &sDeleteQApp
+var DeleteQApp = &sIqVw
 
-var DescribeQAppPermissions = &sDescribeQAppPermissions
+var DescribeQAppPermissions = &sEETL
 
-var DisassociateLibraryItemReview = &sDisassociateLibraryItemReview
+var DisassociateLibraryItemReview = &srBGM
 
-var DisassociateQAppFromUser = &sDisassociateQAppFromUser
+var DisassociateQAppFromUser = &s2kpD
 
-var ExportQAppSessionData = &sExportQAppSessionData
+var ExportQAppSessionData = &sWfUm
 
-var GetLibraryItem = &sGetLibraryItem
+var GetLibraryItem = &shw20
 
-var GetQApp = &sGetQApp
+var GetQApp = &sG1bI
 
-var GetQAppSession = &sGetQAppSession
+var GetQAppSession = &sCpFL
 
-var GetQAppSessionMetadata = &sGetQAppSessionMetadata
+var GetQAppSessionMetadata = &sZREv
 
-var ImportDocument = &sImportDocument
+var ImportDocument = &sLORx
 
-var ListCategories = &sListCategories
+var ListCategories = &spCLv
 
-var ListLibraryItems = &sListLibraryItems
+var ListLibraryItems = &sxl67
 
-var ListQApps = &sListQApps
+var ListQApps = &sdvMW
 
-var ListQAppSessionData = &sListQAppSessionData
+var ListQAppSessionData = &svrkl
 
-var ListTagsForResource = &sListTagsForResource
+var ListTagsForResource = &sM9Sf
 
-var PredictQApp = &sPredictQApp
+var PredictQApp = &sfxBV
 
-var StartQAppSession = &sStartQAppSession
+var StartQAppSession = &sczpv
 
-var StopQAppSession = &sStopQAppSession
+var StopQAppSession = &sv8Gy
 
-var TagResource = &sTagResource
+var TagResource = &sTF9d
 
-var UntagResource = &sUntagResource
+var UntagResource = &sdZFM
 
-var UpdateLibraryItem = &sUpdateLibraryItem
+var UpdateLibraryItem = &skmsP
 
-var UpdateLibraryItemMetadata = &sUpdateLibraryItemMetadata
+var UpdateLibraryItemMetadata = &sLSNv
 
-var UpdateQApp = &sUpdateQApp
+var UpdateQApp = &sAAu7
 
-var UpdateQAppPermissions = &sUpdateQAppPermissions
+var UpdateQAppPermissions = &s9DPz
 
-var UpdateQAppSession = &sUpdateQAppSession
+var UpdateQAppSession = &sobeO
 
-var UpdateQAppSessionMetadata = &sUpdateQAppSessionMetadata
+var UpdateQAppSessionMetadata = &seKyQ
 
-var _QAppsService = &s_QAppsService
+var _QAppsService = &sGdjo
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var Action = &sAction
-var Action_READ = &sAction_READ
-var Action_WRITE = &sAction_WRITE
+var Action = &swjkT
+var Action_READ = &sRMPf
+var Action_WRITE = &soE5V
 
-var _ActionIdentifier = &s_ActionIdentifier
+var _ActionIdentifier = &sTarC
 
-var _AmazonResourceName = &s_AmazonResourceName
+var _AmazonResourceName = &s5dau
 
-var _AppArn = &s_AppArn
+var _AppArn = &svBkB
 
-var AppDefinition = &sAppDefinition
-var AppDefinition_appDefinitionVersion = &sAppDefinition_appDefinitionVersion
-var AppDefinition_cards = &sAppDefinition_cards
-var AppDefinition_canEdit = &sAppDefinition_canEdit
+var AppDefinition = &sIsmx
+var AppDefinition_appDefinitionVersion = &swkQL
+var AppDefinition_cards = &snaSW
+var AppDefinition_canEdit = &sP3lg
 
-var AppDefinitionInput = &sAppDefinitionInput
-var AppDefinitionInput_cards = &sAppDefinitionInput_cards
-var AppDefinitionInput_initialPrompt = &sAppDefinitionInput_initialPrompt
+var AppDefinitionInput = &slG9M
+var AppDefinitionInput_cards = &smJil
+var AppDefinitionInput_initialPrompt = &s5MPN
 
-var _AppRequiredCapabilities = &s_AppRequiredCapabilities
-var _AppRequiredCapabilities_member = &s_AppRequiredCapabilities_member
+var _AppRequiredCapabilities = &sufaJ
+var _AppRequiredCapabilities_member = &sKqcp
 
-var AppRequiredCapability = &sAppRequiredCapability
-var AppRequiredCapability_FILE_UPLOAD = &sAppRequiredCapability_FILE_UPLOAD
-var AppRequiredCapability_CREATOR_MODE = &sAppRequiredCapability_CREATOR_MODE
-var AppRequiredCapability_RETRIEVAL_MODE = &sAppRequiredCapability_RETRIEVAL_MODE
-var AppRequiredCapability_PLUGIN_MODE = &sAppRequiredCapability_PLUGIN_MODE
-
-var AppStatus = &sAppStatus
-var AppStatus_PUBLISHED = &sAppStatus_PUBLISHED
-var AppStatus_DRAFT = &sAppStatus_DRAFT
-var AppStatus_DELETED = &sAppStatus_DELETED
-
-var _AppVersion = &s_AppVersion
-
-var AttributeFilter = &sAttributeFilter
-var AttributeFilter_andAllFilters = &sAttributeFilter_andAllFilters
-var AttributeFilter_orAllFilters = &sAttributeFilter_orAllFilters
-var AttributeFilter_notFilter = &sAttributeFilter_notFilter
-var AttributeFilter_equalsTo = &sAttributeFilter_equalsTo
-var AttributeFilter_containsAll = &sAttributeFilter_containsAll
-var AttributeFilter_containsAny = &sAttributeFilter_containsAny
-var AttributeFilter_greaterThan = &sAttributeFilter_greaterThan
-var AttributeFilter_greaterThanOrEquals = &sAttributeFilter_greaterThanOrEquals
-var AttributeFilter_lessThan = &sAttributeFilter_lessThan
-var AttributeFilter_lessThanOrEquals = &sAttributeFilter_lessThanOrEquals
-
-var _AttributeFilters = &s_AttributeFilters
-var _AttributeFilters_member = &s_AttributeFilters_member
-
-var BatchCreateCategoryInputCategory = &sBatchCreateCategoryInputCategory
-var BatchCreateCategoryInputCategory_id = &sBatchCreateCategoryInputCategory_id
-var BatchCreateCategoryInputCategory_title = &sBatchCreateCategoryInputCategory_title
-var BatchCreateCategoryInputCategory_color = &sBatchCreateCategoryInputCategory_color
-
-var _BatchCreateCategoryInputCategoryList = &s_BatchCreateCategoryInputCategoryList
-var _BatchCreateCategoryInputCategoryList_member = &s_BatchCreateCategoryInputCategoryList_member
-
-var Card = &sCard
-var Card_textInput = &sCard_textInput
-var Card_qQuery = &sCard_qQuery
-var Card_qPlugin = &sCard_qPlugin
-var Card_fileUpload = &sCard_fileUpload
-var Card_formInput = &sCard_formInput
-
-var CardInput = &sCardInput
-var CardInput_textInput = &sCardInput_textInput
-var CardInput_qQuery = &sCardInput_qQuery
-var CardInput_qPlugin = &sCardInput_qPlugin
-var CardInput_fileUpload = &sCardInput_fileUpload
-var CardInput_formInput = &sCardInput_formInput
-
-var _CardList = &s_CardList
-var _CardList_member = &s_CardList_member
-
-var _CardModelList = &s_CardModelList
-var _CardModelList_member = &s_CardModelList_member
-
-var CardOutputSource = &sCardOutputSource
-var CardOutputSource_APPROVED_SOURCES = &sCardOutputSource_APPROVED_SOURCES
-var CardOutputSource_LLM = &sCardOutputSource_LLM
-
-var CardStatus = &sCardStatus
-var CardStatus_currentState = &sCardStatus_currentState
-var CardStatus_currentValue = &sCardStatus_currentValue
-var CardStatus_submissions = &sCardStatus_submissions
-
-var _CardStatusMap = &s_CardStatusMap
-var _CardStatusMap_key = &s_CardStatusMap_key
-var _CardStatusMap_value = &s_CardStatusMap_value
-
-var CardType = &sCardType
-var CardType_TEXT_INPUT = &sCardType_TEXT_INPUT
-var CardType_Q_QUERY = &sCardType_Q_QUERY
-var CardType_FILE_UPLOAD = &sCardType_FILE_UPLOAD
-var CardType_Q_PLUGIN = &sCardType_Q_PLUGIN
-var CardType_FORM_INPUT = &sCardType_FORM_INPUT
-
-var CardValue = &sCardValue
-var CardValue_cardId = &sCardValue_cardId
-var CardValue_value = &sCardValue_value
-var CardValue_submissionMutation = &sCardValue_submissionMutation
-
-var _CardValueList = &s_CardValueList
-var _CardValueList_member = &s_CardValueList_member
-
-var _CategoriesList = &s_CategoriesList
-var _CategoriesList_member = &s_CategoriesList_member
-
-var Category = &sCategory
-var Category_id = &sCategory_id
-var Category_title = &sCategory_title
-var Category_color = &sCategory_color
-var Category_appCount = &sCategory_appCount
-
-var _CategoryIdList = &s_CategoryIdList
-var _CategoryIdList_member = &s_CategoryIdList_member
-
-var CategoryInput = &sCategoryInput
-var CategoryInput_id = &sCategoryInput_id
-var CategoryInput_title = &sCategoryInput_title
-var CategoryInput_color = &sCategoryInput_color
-
-var _CategoryList = &s_CategoryList
-var _CategoryList_member = &s_CategoryList_member
-
-var _CategoryListInput = &s_CategoryListInput
-var _CategoryListInput_member = &s_CategoryListInput_member
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var ContentTooLargeException = &sContentTooLargeException
-var ContentTooLargeException_message = &sContentTooLargeException_message
-var ContentTooLargeException_resourceId = &sContentTooLargeException_resourceId
-var ContentTooLargeException_resourceType = &sContentTooLargeException_resourceType
-
-var ConversationMessage = &sConversationMessage
-var ConversationMessage_body = &sConversationMessage_body
-var ConversationMessage_type = &sConversationMessage_type
-
-var _Default = &s_Default
-
-var _DeleteCategoryInputList = &s_DeleteCategoryInputList
-var _DeleteCategoryInputList_member = &s_DeleteCategoryInputList_member
-
-var _DependencyList = &s_DependencyList
-var _DependencyList_member = &s_DependencyList_member
-
-var _Description = &s_Description
-
-var DocumentAttribute = &sDocumentAttribute
-var DocumentAttribute_name = &sDocumentAttribute_name
-var DocumentAttribute_value = &sDocumentAttribute_value
-
-var _DocumentAttributeKey = &s_DocumentAttributeKey
-
-var _DocumentAttributeStringListValue = &s_DocumentAttributeStringListValue
-var _DocumentAttributeStringListValue_member = &s_DocumentAttributeStringListValue_member
-
-var _DocumentAttributeStringValue = &s_DocumentAttributeStringValue
-
-var DocumentAttributeValue = &sDocumentAttributeValue
-var DocumentAttributeValue_stringValue = &sDocumentAttributeValue_stringValue
-var DocumentAttributeValue_stringListValue = &sDocumentAttributeValue_stringListValue
-var DocumentAttributeValue_longValue = &sDocumentAttributeValue_longValue
-var DocumentAttributeValue_dateValue = &sDocumentAttributeValue_dateValue
-
-var DocumentScope = &sDocumentScope
-var DocumentScope_APPLICATION = &sDocumentScope_APPLICATION
-var DocumentScope_SESSION = &sDocumentScope_SESSION
-
-var ExecutionStatus = &sExecutionStatus
-var ExecutionStatus_IN_PROGRESS = &sExecutionStatus_IN_PROGRESS
-var ExecutionStatus_WAITING = &sExecutionStatus_WAITING
-var ExecutionStatus_COMPLETED = &sExecutionStatus_COMPLETED
-var ExecutionStatus_ERROR = &sExecutionStatus_ERROR
-
-var _Filename = &s_Filename
-
-var FileUploadCard = &sFileUploadCard
-var FileUploadCard_id = &sFileUploadCard_id
-var FileUploadCard_title = &sFileUploadCard_title
-var FileUploadCard_dependencies = &sFileUploadCard_dependencies
-var FileUploadCard_type = &sFileUploadCard_type
-var FileUploadCard_filename = &sFileUploadCard_filename
-var FileUploadCard_fileId = &sFileUploadCard_fileId
-var FileUploadCard_allowOverride = &sFileUploadCard_allowOverride
-
-var FileUploadCardInput = &sFileUploadCardInput
-var FileUploadCardInput_title = &sFileUploadCardInput_title
-var FileUploadCardInput_id = &sFileUploadCardInput_id
-var FileUploadCardInput_type = &sFileUploadCardInput_type
-var FileUploadCardInput_filename = &sFileUploadCardInput_filename
-var FileUploadCardInput_fileId = &sFileUploadCardInput_fileId
-var FileUploadCardInput_allowOverride = &sFileUploadCardInput_allowOverride
-
-var FormInputCard = &sFormInputCard
-var FormInputCard_id = &sFormInputCard_id
-var FormInputCard_title = &sFormInputCard_title
-var FormInputCard_dependencies = &sFormInputCard_dependencies
-var FormInputCard_type = &sFormInputCard_type
-var FormInputCard_metadata = &sFormInputCard_metadata
-var FormInputCard_computeMode = &sFormInputCard_computeMode
-
-var FormInputCardInput = &sFormInputCardInput
-var FormInputCardInput_title = &sFormInputCardInput_title
-var FormInputCardInput_id = &sFormInputCardInput_id
-var FormInputCardInput_type = &sFormInputCardInput_type
-var FormInputCardInput_metadata = &sFormInputCardInput_metadata
-var FormInputCardInput_computeMode = &sFormInputCardInput_computeMode
-
-var FormInputCardMetadata = &sFormInputCardMetadata
-var FormInputCardMetadata_schema = &sFormInputCardMetadata_schema
-
-var _FormInputCardMetadataSchema = &s_FormInputCardMetadataSchema
-
-var _InitialPrompt = &s_InitialPrompt
-
-var InputCardComputeMode = &sInputCardComputeMode
-var InputCardComputeMode_APPEND = &sInputCardComputeMode_APPEND
-var InputCardComputeMode_REPLACE = &sInputCardComputeMode_REPLACE
-
-var _InstanceId = &s_InstanceId
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
-
-var _LibraryItemList = &s_LibraryItemList
-var _LibraryItemList_member = &s_LibraryItemList_member
-
-var LibraryItemMember = &sLibraryItemMember
-var LibraryItemMember_libraryItemId = &sLibraryItemMember_libraryItemId
-var LibraryItemMember_appId = &sLibraryItemMember_appId
-var LibraryItemMember_appVersion = &sLibraryItemMember_appVersion
-var LibraryItemMember_categories = &sLibraryItemMember_categories
-var LibraryItemMember_status = &sLibraryItemMember_status
-var LibraryItemMember_createdAt = &sLibraryItemMember_createdAt
-var LibraryItemMember_createdBy = &sLibraryItemMember_createdBy
-var LibraryItemMember_updatedAt = &sLibraryItemMember_updatedAt
-var LibraryItemMember_updatedBy = &sLibraryItemMember_updatedBy
-var LibraryItemMember_ratingCount = &sLibraryItemMember_ratingCount
-var LibraryItemMember_isRatedByUser = &sLibraryItemMember_isRatedByUser
-var LibraryItemMember_userCount = &sLibraryItemMember_userCount
-var LibraryItemMember_isVerified = &sLibraryItemMember_isVerified
-
-var LibraryItemStatus = &sLibraryItemStatus
-var LibraryItemStatus_PUBLISHED = &sLibraryItemStatus_PUBLISHED
-var LibraryItemStatus_DISABLED = &sLibraryItemStatus_DISABLED
-
-var _Long = &s_Long
-
-var _MemoryReferenceList = &s_MemoryReferenceList
-var _MemoryReferenceList_member = &s_MemoryReferenceList_member
-
-var _MessageList = &s_MessageList
-var _MessageList_member = &s_MessageList_member
-
-var _PageLimit = &s_PageLimit
-
-var _PaginationToken = &s_PaginationToken
-
-var PermissionInput = &sPermissionInput
-var PermissionInput_action = &sPermissionInput_action
-var PermissionInput_principal = &sPermissionInput_principal
-
-var PermissionOutput = &sPermissionOutput
-var PermissionOutput_action = &sPermissionOutput_action
-var PermissionOutput_principal = &sPermissionOutput_principal
-
-var _PermissionsInputList = &s_PermissionsInputList
-var _PermissionsInputList_member = &s_PermissionsInputList_member
-
-var _PermissionsOutputList = &s_PermissionsOutputList
-var _PermissionsOutputList_member = &s_PermissionsOutputList_member
-
-var _Placeholder = &s_Placeholder
-
-var _PlatoString = &s_PlatoString
-
-var _PluginId = &s_PluginId
-
-var PluginType = &sPluginType
-var PluginType_SERVICE_NOW = &sPluginType_SERVICE_NOW
-var PluginType_SALESFORCE = &sPluginType_SALESFORCE
-var PluginType_JIRA = &sPluginType_JIRA
-var PluginType_ZENDESK = &sPluginType_ZENDESK
-var PluginType_CUSTOM = &sPluginType_CUSTOM
-var PluginType_ASANA = &sPluginType_ASANA
-var PluginType_ATLASSIAN_CONFLUENCE = &sPluginType_ATLASSIAN_CONFLUENCE
-var PluginType_GOOGLE_CALENDAR = &sPluginType_GOOGLE_CALENDAR
-var PluginType_JIRA_CLOUD = &sPluginType_JIRA_CLOUD
-var PluginType_MICROSOFT_EXCHANGE = &sPluginType_MICROSOFT_EXCHANGE
-var PluginType_MICROSOFT_TEAMS = &sPluginType_MICROSOFT_TEAMS
-var PluginType_PAGERDUTY_ADVANCE = &sPluginType_PAGERDUTY_ADVANCE
-var PluginType_SALESFORCE_CRM = &sPluginType_SALESFORCE_CRM
-var PluginType_SERVICENOW_NOW_PLATFORM = &sPluginType_SERVICENOW_NOW_PLATFORM
-var PluginType_SMARTSHEET = &sPluginType_SMARTSHEET
-var PluginType_ZENDESK_SUITE = &sPluginType_ZENDESK_SUITE
-
-var PredictAppDefinition = &sPredictAppDefinition
-var PredictAppDefinition_title = &sPredictAppDefinition_title
-var PredictAppDefinition_description = &sPredictAppDefinition_description
-var PredictAppDefinition_appDefinition = &sPredictAppDefinition_appDefinition
-
-var PredictQAppInputOptions = &sPredictQAppInputOptions
-var PredictQAppInputOptions_conversation = &sPredictQAppInputOptions_conversation
-var PredictQAppInputOptions_problemStatement = &sPredictQAppInputOptions_problemStatement
-
-var _PresignedUrlFields = &s_PresignedUrlFields
-var _PresignedUrlFields_key = &s_PresignedUrlFields_key
-var _PresignedUrlFields_value = &s_PresignedUrlFields_value
-
-var PrincipalOutput = &sPrincipalOutput
-var PrincipalOutput_userId = &sPrincipalOutput_userId
-var PrincipalOutput_userType = &sPrincipalOutput_userType
-var PrincipalOutput_email = &sPrincipalOutput_email
-
-var _Prompt = &s_Prompt
-
-var QAppSessionData = &sQAppSessionData
-var QAppSessionData_cardId = &sQAppSessionData_cardId
-var QAppSessionData_value = &sQAppSessionData_value
-var QAppSessionData_user = &sQAppSessionData_user
-var QAppSessionData_submissionId = &sQAppSessionData_submissionId
-var QAppSessionData_timestamp = &sQAppSessionData_timestamp
-
-var _QAppSessionDataList = &s_QAppSessionDataList
-var _QAppSessionDataList_member = &s_QAppSessionDataList_member
-
-var _QAppsTimestamp = &s_QAppsTimestamp
-
-var QPluginCard = &sQPluginCard
-var QPluginCard_id = &sQPluginCard_id
-var QPluginCard_title = &sQPluginCard_title
-var QPluginCard_dependencies = &sQPluginCard_dependencies
-var QPluginCard_type = &sQPluginCard_type
-var QPluginCard_prompt = &sQPluginCard_prompt
-var QPluginCard_pluginType = &sQPluginCard_pluginType
-var QPluginCard_pluginId = &sQPluginCard_pluginId
-var QPluginCard_actionIdentifier = &sQPluginCard_actionIdentifier
-
-var QPluginCardInput = &sQPluginCardInput
-var QPluginCardInput_title = &sQPluginCardInput_title
-var QPluginCardInput_id = &sQPluginCardInput_id
-var QPluginCardInput_type = &sQPluginCardInput_type
-var QPluginCardInput_prompt = &sQPluginCardInput_prompt
-var QPluginCardInput_pluginId = &sQPluginCardInput_pluginId
-var QPluginCardInput_actionIdentifier = &sQPluginCardInput_actionIdentifier
-
-var QQueryCard = &sQQueryCard
-var QQueryCard_id = &sQQueryCard_id
-var QQueryCard_title = &sQQueryCard_title
-var QQueryCard_dependencies = &sQQueryCard_dependencies
-var QQueryCard_type = &sQQueryCard_type
-var QQueryCard_prompt = &sQQueryCard_prompt
-var QQueryCard_outputSource = &sQQueryCard_outputSource
-var QQueryCard_attributeFilter = &sQQueryCard_attributeFilter
-var QQueryCard_memoryReferences = &sQQueryCard_memoryReferences
-
-var QQueryCardInput = &sQQueryCardInput
-var QQueryCardInput_title = &sQQueryCardInput_title
-var QQueryCardInput_id = &sQQueryCardInput_id
-var QQueryCardInput_type = &sQQueryCardInput_type
-var QQueryCardInput_prompt = &sQQueryCardInput_prompt
-var QQueryCardInput_outputSource = &sQQueryCardInput_outputSource
-var QQueryCardInput_attributeFilter = &sQQueryCardInput_attributeFilter
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var Sender = &sSender
-var Sender_USER = &sSender_USER
-var Sender_SYSTEM = &sSender_SYSTEM
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var _SessionName = &s_SessionName
-
-var _SessionSharingAcceptResponses = &s_SessionSharingAcceptResponses
-
-var SessionSharingConfiguration = &sSessionSharingConfiguration
-var SessionSharingConfiguration_enabled = &sSessionSharingConfiguration_enabled
-var SessionSharingConfiguration_acceptResponses = &sSessionSharingConfiguration_acceptResponses
-var SessionSharingConfiguration_revealCards = &sSessionSharingConfiguration_revealCards
-
-var _SessionSharingEnabled = &s_SessionSharingEnabled
-
-var _SessionSharingRevealCards = &s_SessionSharingRevealCards
-
-var Submission = &sSubmission
-var Submission_value = &sSubmission_value
-var Submission_submissionId = &sSubmission_submissionId
-var Submission_timestamp = &sSubmission_timestamp
-
-var _SubmissionList = &s_SubmissionList
-var _SubmissionList_member = &s_SubmissionList_member
-
-var SubmissionMutation = &sSubmissionMutation
-var SubmissionMutation_submissionId = &sSubmissionMutation_submissionId
-var SubmissionMutation_mutationType = &sSubmissionMutation_mutationType
-
-var SubmissionMutationKind = &sSubmissionMutationKind
-var SubmissionMutationKind_edit = &sSubmissionMutationKind_edit
-var SubmissionMutationKind_delete = &sSubmissionMutationKind_delete
-var SubmissionMutationKind_add = &sSubmissionMutationKind_add
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var _TagValue = &s_TagValue
-
-var TextInputCard = &sTextInputCard
-var TextInputCard_id = &sTextInputCard_id
-var TextInputCard_title = &sTextInputCard_title
-var TextInputCard_dependencies = &sTextInputCard_dependencies
-var TextInputCard_type = &sTextInputCard_type
-var TextInputCard_placeholder = &sTextInputCard_placeholder
-var TextInputCard_defaultValue = &sTextInputCard_defaultValue
-
-var TextInputCardInput = &sTextInputCardInput
-var TextInputCardInput_title = &sTextInputCardInput_title
-var TextInputCardInput_id = &sTextInputCardInput_id
-var TextInputCardInput_type = &sTextInputCardInput_type
-var TextInputCardInput_placeholder = &sTextInputCardInput_placeholder
-var TextInputCardInput_defaultValue = &sTextInputCardInput_defaultValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
-var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _Timestamp = &s_Timestamp
-
-var _Title = &s_Title
-
-var UnauthorizedException = &sUnauthorizedException
-var UnauthorizedException_message = &sUnauthorizedException_message
-
-var User = &sUser
-var User_userId = &sUser_userId
-
-var UserAppItem = &sUserAppItem
-var UserAppItem_appId = &sUserAppItem_appId
-var UserAppItem_appArn = &sUserAppItem_appArn
-var UserAppItem_title = &sUserAppItem_title
-var UserAppItem_description = &sUserAppItem_description
-var UserAppItem_createdAt = &sUserAppItem_createdAt
-var UserAppItem_canEdit = &sUserAppItem_canEdit
-var UserAppItem_status = &sUserAppItem_status
-var UserAppItem_isVerified = &sUserAppItem_isVerified
-
-var _UserAppsList = &s_UserAppsList
-var _UserAppsList_member = &s_UserAppsList_member
-
-var _UserId = &s_UserId
-
-var UserType = &sUserType
-var UserType_OWNER = &sUserType_OWNER
-var UserType_USER = &sUserType_USER
-
-var _UUID = &s_UUID
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var AssociateLibraryItemReviewInput = &sAssociateLibraryItemReviewInput
-var AssociateLibraryItemReviewInput_instanceId = &sAssociateLibraryItemReviewInput_instanceId
-var AssociateLibraryItemReviewInput_libraryItemId = &sAssociateLibraryItemReviewInput_libraryItemId
-
-var AssociateQAppWithUserInput = &sAssociateQAppWithUserInput
-var AssociateQAppWithUserInput_instanceId = &sAssociateQAppWithUserInput_instanceId
-var AssociateQAppWithUserInput_appId = &sAssociateQAppWithUserInput_appId
-
-var BatchCreateCategoryInput = &sBatchCreateCategoryInput
-var BatchCreateCategoryInput_instanceId = &sBatchCreateCategoryInput_instanceId
-var BatchCreateCategoryInput_categories = &sBatchCreateCategoryInput_categories
-
-var BatchDeleteCategoryInput = &sBatchDeleteCategoryInput
-var BatchDeleteCategoryInput_instanceId = &sBatchDeleteCategoryInput_instanceId
-var BatchDeleteCategoryInput_categories = &sBatchDeleteCategoryInput_categories
-
-var BatchUpdateCategoryInput = &sBatchUpdateCategoryInput
-var BatchUpdateCategoryInput_instanceId = &sBatchUpdateCategoryInput_instanceId
-var BatchUpdateCategoryInput_categories = &sBatchUpdateCategoryInput_categories
-
-var CreateLibraryItemInput = &sCreateLibraryItemInput
-var CreateLibraryItemInput_instanceId = &sCreateLibraryItemInput_instanceId
-var CreateLibraryItemInput_appId = &sCreateLibraryItemInput_appId
-var CreateLibraryItemInput_appVersion = &sCreateLibraryItemInput_appVersion
-var CreateLibraryItemInput_categories = &sCreateLibraryItemInput_categories
-
-var CreateLibraryItemOutput = &sCreateLibraryItemOutput
-var CreateLibraryItemOutput_libraryItemId = &sCreateLibraryItemOutput_libraryItemId
-var CreateLibraryItemOutput_status = &sCreateLibraryItemOutput_status
-var CreateLibraryItemOutput_createdAt = &sCreateLibraryItemOutput_createdAt
-var CreateLibraryItemOutput_createdBy = &sCreateLibraryItemOutput_createdBy
-var CreateLibraryItemOutput_updatedAt = &sCreateLibraryItemOutput_updatedAt
-var CreateLibraryItemOutput_updatedBy = &sCreateLibraryItemOutput_updatedBy
-var CreateLibraryItemOutput_ratingCount = &sCreateLibraryItemOutput_ratingCount
-var CreateLibraryItemOutput_isVerified = &sCreateLibraryItemOutput_isVerified
-
-var CreatePresignedUrlInput = &sCreatePresignedUrlInput
-var CreatePresignedUrlInput_instanceId = &sCreatePresignedUrlInput_instanceId
-var CreatePresignedUrlInput_cardId = &sCreatePresignedUrlInput_cardId
-var CreatePresignedUrlInput_appId = &sCreatePresignedUrlInput_appId
-var CreatePresignedUrlInput_fileContentsSha256 = &sCreatePresignedUrlInput_fileContentsSha256
-var CreatePresignedUrlInput_fileName = &sCreatePresignedUrlInput_fileName
-var CreatePresignedUrlInput_scope = &sCreatePresignedUrlInput_scope
-var CreatePresignedUrlInput_sessionId = &sCreatePresignedUrlInput_sessionId
-
-var CreatePresignedUrlOutput = &sCreatePresignedUrlOutput
-var CreatePresignedUrlOutput_fileId = &sCreatePresignedUrlOutput_fileId
-var CreatePresignedUrlOutput_presignedUrl = &sCreatePresignedUrlOutput_presignedUrl
-var CreatePresignedUrlOutput_presignedUrlFields = &sCreatePresignedUrlOutput_presignedUrlFields
-var CreatePresignedUrlOutput_presignedUrlExpiration = &sCreatePresignedUrlOutput_presignedUrlExpiration
-
-var CreateQAppInput = &sCreateQAppInput
-var CreateQAppInput_instanceId = &sCreateQAppInput_instanceId
-var CreateQAppInput_title = &sCreateQAppInput_title
-var CreateQAppInput_description = &sCreateQAppInput_description
-var CreateQAppInput_appDefinition = &sCreateQAppInput_appDefinition
-var CreateQAppInput_tags = &sCreateQAppInput_tags
-
-var CreateQAppOutput = &sCreateQAppOutput
-var CreateQAppOutput_appId = &sCreateQAppOutput_appId
-var CreateQAppOutput_appArn = &sCreateQAppOutput_appArn
-var CreateQAppOutput_title = &sCreateQAppOutput_title
-var CreateQAppOutput_description = &sCreateQAppOutput_description
-var CreateQAppOutput_initialPrompt = &sCreateQAppOutput_initialPrompt
-var CreateQAppOutput_appVersion = &sCreateQAppOutput_appVersion
-var CreateQAppOutput_status = &sCreateQAppOutput_status
-var CreateQAppOutput_createdAt = &sCreateQAppOutput_createdAt
-var CreateQAppOutput_createdBy = &sCreateQAppOutput_createdBy
-var CreateQAppOutput_updatedAt = &sCreateQAppOutput_updatedAt
-var CreateQAppOutput_updatedBy = &sCreateQAppOutput_updatedBy
-var CreateQAppOutput_requiredCapabilities = &sCreateQAppOutput_requiredCapabilities
-
-var DeleteLibraryItemInput = &sDeleteLibraryItemInput
-var DeleteLibraryItemInput_instanceId = &sDeleteLibraryItemInput_instanceId
-var DeleteLibraryItemInput_libraryItemId = &sDeleteLibraryItemInput_libraryItemId
-
-var DeleteQAppInput = &sDeleteQAppInput
-var DeleteQAppInput_instanceId = &sDeleteQAppInput_instanceId
-var DeleteQAppInput_appId = &sDeleteQAppInput_appId
-
-var DescribeQAppPermissionsInput = &sDescribeQAppPermissionsInput
-var DescribeQAppPermissionsInput_instanceId = &sDescribeQAppPermissionsInput_instanceId
-var DescribeQAppPermissionsInput_appId = &sDescribeQAppPermissionsInput_appId
-
-var DescribeQAppPermissionsOutput = &sDescribeQAppPermissionsOutput
-var DescribeQAppPermissionsOutput_resourceArn = &sDescribeQAppPermissionsOutput_resourceArn
-var DescribeQAppPermissionsOutput_appId = &sDescribeQAppPermissionsOutput_appId
-var DescribeQAppPermissionsOutput_permissions = &sDescribeQAppPermissionsOutput_permissions
-
-var DisassociateLibraryItemReviewInput = &sDisassociateLibraryItemReviewInput
-var DisassociateLibraryItemReviewInput_instanceId = &sDisassociateLibraryItemReviewInput_instanceId
-var DisassociateLibraryItemReviewInput_libraryItemId = &sDisassociateLibraryItemReviewInput_libraryItemId
-
-var DisassociateQAppFromUserInput = &sDisassociateQAppFromUserInput
-var DisassociateQAppFromUserInput_instanceId = &sDisassociateQAppFromUserInput_instanceId
-var DisassociateQAppFromUserInput_appId = &sDisassociateQAppFromUserInput_appId
-
-var ExportQAppSessionDataInput = &sExportQAppSessionDataInput
-var ExportQAppSessionDataInput_instanceId = &sExportQAppSessionDataInput_instanceId
-var ExportQAppSessionDataInput_sessionId = &sExportQAppSessionDataInput_sessionId
-
-var ExportQAppSessionDataOutput = &sExportQAppSessionDataOutput
-var ExportQAppSessionDataOutput_csvFileLink = &sExportQAppSessionDataOutput_csvFileLink
-var ExportQAppSessionDataOutput_expiresAt = &sExportQAppSessionDataOutput_expiresAt
-var ExportQAppSessionDataOutput_sessionArn = &sExportQAppSessionDataOutput_sessionArn
-
-var GetLibraryItemInput = &sGetLibraryItemInput
-var GetLibraryItemInput_instanceId = &sGetLibraryItemInput_instanceId
-var GetLibraryItemInput_libraryItemId = &sGetLibraryItemInput_libraryItemId
-var GetLibraryItemInput_appId = &sGetLibraryItemInput_appId
-
-var GetLibraryItemOutput = &sGetLibraryItemOutput
-var GetLibraryItemOutput_libraryItemId = &sGetLibraryItemOutput_libraryItemId
-var GetLibraryItemOutput_appId = &sGetLibraryItemOutput_appId
-var GetLibraryItemOutput_appVersion = &sGetLibraryItemOutput_appVersion
-var GetLibraryItemOutput_categories = &sGetLibraryItemOutput_categories
-var GetLibraryItemOutput_status = &sGetLibraryItemOutput_status
-var GetLibraryItemOutput_createdAt = &sGetLibraryItemOutput_createdAt
-var GetLibraryItemOutput_createdBy = &sGetLibraryItemOutput_createdBy
-var GetLibraryItemOutput_updatedAt = &sGetLibraryItemOutput_updatedAt
-var GetLibraryItemOutput_updatedBy = &sGetLibraryItemOutput_updatedBy
-var GetLibraryItemOutput_ratingCount = &sGetLibraryItemOutput_ratingCount
-var GetLibraryItemOutput_isRatedByUser = &sGetLibraryItemOutput_isRatedByUser
-var GetLibraryItemOutput_userCount = &sGetLibraryItemOutput_userCount
-var GetLibraryItemOutput_isVerified = &sGetLibraryItemOutput_isVerified
-
-var GetQAppInput = &sGetQAppInput
-var GetQAppInput_instanceId = &sGetQAppInput_instanceId
-var GetQAppInput_appId = &sGetQAppInput_appId
-var GetQAppInput_appVersion = &sGetQAppInput_appVersion
-
-var GetQAppOutput = &sGetQAppOutput
-var GetQAppOutput_appId = &sGetQAppOutput_appId
-var GetQAppOutput_appArn = &sGetQAppOutput_appArn
-var GetQAppOutput_title = &sGetQAppOutput_title
-var GetQAppOutput_description = &sGetQAppOutput_description
-var GetQAppOutput_initialPrompt = &sGetQAppOutput_initialPrompt
-var GetQAppOutput_appVersion = &sGetQAppOutput_appVersion
-var GetQAppOutput_status = &sGetQAppOutput_status
-var GetQAppOutput_createdAt = &sGetQAppOutput_createdAt
-var GetQAppOutput_createdBy = &sGetQAppOutput_createdBy
-var GetQAppOutput_updatedAt = &sGetQAppOutput_updatedAt
-var GetQAppOutput_updatedBy = &sGetQAppOutput_updatedBy
-var GetQAppOutput_requiredCapabilities = &sGetQAppOutput_requiredCapabilities
-var GetQAppOutput_appDefinition = &sGetQAppOutput_appDefinition
-
-var GetQAppSessionInput = &sGetQAppSessionInput
-var GetQAppSessionInput_instanceId = &sGetQAppSessionInput_instanceId
-var GetQAppSessionInput_sessionId = &sGetQAppSessionInput_sessionId
-
-var GetQAppSessionMetadataInput = &sGetQAppSessionMetadataInput
-var GetQAppSessionMetadataInput_instanceId = &sGetQAppSessionMetadataInput_instanceId
-var GetQAppSessionMetadataInput_sessionId = &sGetQAppSessionMetadataInput_sessionId
-
-var GetQAppSessionMetadataOutput = &sGetQAppSessionMetadataOutput
-var GetQAppSessionMetadataOutput_sessionId = &sGetQAppSessionMetadataOutput_sessionId
-var GetQAppSessionMetadataOutput_sessionArn = &sGetQAppSessionMetadataOutput_sessionArn
-var GetQAppSessionMetadataOutput_sessionName = &sGetQAppSessionMetadataOutput_sessionName
-var GetQAppSessionMetadataOutput_sharingConfiguration = &sGetQAppSessionMetadataOutput_sharingConfiguration
-var GetQAppSessionMetadataOutput_sessionOwner = &sGetQAppSessionMetadataOutput_sessionOwner
-
-var GetQAppSessionOutput = &sGetQAppSessionOutput
-var GetQAppSessionOutput_sessionId = &sGetQAppSessionOutput_sessionId
-var GetQAppSessionOutput_sessionArn = &sGetQAppSessionOutput_sessionArn
-var GetQAppSessionOutput_sessionName = &sGetQAppSessionOutput_sessionName
-var GetQAppSessionOutput_appVersion = &sGetQAppSessionOutput_appVersion
-var GetQAppSessionOutput_latestPublishedAppVersion = &sGetQAppSessionOutput_latestPublishedAppVersion
-var GetQAppSessionOutput_status = &sGetQAppSessionOutput_status
-var GetQAppSessionOutput_cardStatus = &sGetQAppSessionOutput_cardStatus
-var GetQAppSessionOutput_userIsHost = &sGetQAppSessionOutput_userIsHost
-
-var ImportDocumentInput = &sImportDocumentInput
-var ImportDocumentInput_instanceId = &sImportDocumentInput_instanceId
-var ImportDocumentInput_cardId = &sImportDocumentInput_cardId
-var ImportDocumentInput_appId = &sImportDocumentInput_appId
-var ImportDocumentInput_fileContentsBase64 = &sImportDocumentInput_fileContentsBase64
-var ImportDocumentInput_fileName = &sImportDocumentInput_fileName
-var ImportDocumentInput_scope = &sImportDocumentInput_scope
-var ImportDocumentInput_sessionId = &sImportDocumentInput_sessionId
-
-var ImportDocumentOutput = &sImportDocumentOutput
-var ImportDocumentOutput_fileId = &sImportDocumentOutput_fileId
-
-var ListCategoriesInput = &sListCategoriesInput
-var ListCategoriesInput_instanceId = &sListCategoriesInput_instanceId
-
-var ListCategoriesOutput = &sListCategoriesOutput
-var ListCategoriesOutput_categories = &sListCategoriesOutput_categories
-
-var ListLibraryItemsInput = &sListLibraryItemsInput
-var ListLibraryItemsInput_instanceId = &sListLibraryItemsInput_instanceId
-var ListLibraryItemsInput_limit = &sListLibraryItemsInput_limit
-var ListLibraryItemsInput_nextToken = &sListLibraryItemsInput_nextToken
-var ListLibraryItemsInput_categoryId = &sListLibraryItemsInput_categoryId
-
-var ListLibraryItemsOutput = &sListLibraryItemsOutput
-var ListLibraryItemsOutput_libraryItems = &sListLibraryItemsOutput_libraryItems
-var ListLibraryItemsOutput_nextToken = &sListLibraryItemsOutput_nextToken
-
-var ListQAppSessionDataInput = &sListQAppSessionDataInput
-var ListQAppSessionDataInput_instanceId = &sListQAppSessionDataInput_instanceId
-var ListQAppSessionDataInput_sessionId = &sListQAppSessionDataInput_sessionId
-
-var ListQAppSessionDataOutput = &sListQAppSessionDataOutput
-var ListQAppSessionDataOutput_sessionId = &sListQAppSessionDataOutput_sessionId
-var ListQAppSessionDataOutput_sessionArn = &sListQAppSessionDataOutput_sessionArn
-var ListQAppSessionDataOutput_sessionData = &sListQAppSessionDataOutput_sessionData
-var ListQAppSessionDataOutput_nextToken = &sListQAppSessionDataOutput_nextToken
-
-var ListQAppsInput = &sListQAppsInput
-var ListQAppsInput_instanceId = &sListQAppsInput_instanceId
-var ListQAppsInput_limit = &sListQAppsInput_limit
-var ListQAppsInput_nextToken = &sListQAppsInput_nextToken
-
-var ListQAppsOutput = &sListQAppsOutput
-var ListQAppsOutput_apps = &sListQAppsOutput_apps
-var ListQAppsOutput_nextToken = &sListQAppsOutput_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceARN = &sListTagsForResourceRequest_resourceARN
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var PredictQAppInput = &sPredictQAppInput
-var PredictQAppInput_instanceId = &sPredictQAppInput_instanceId
-var PredictQAppInput_options = &sPredictQAppInput_options
-
-var PredictQAppOutput = &sPredictQAppOutput
-var PredictQAppOutput_app = &sPredictQAppOutput_app
-var PredictQAppOutput_problemStatement = &sPredictQAppOutput_problemStatement
-
-var StartQAppSessionInput = &sStartQAppSessionInput
-var StartQAppSessionInput_instanceId = &sStartQAppSessionInput_instanceId
-var StartQAppSessionInput_appId = &sStartQAppSessionInput_appId
-var StartQAppSessionInput_appVersion = &sStartQAppSessionInput_appVersion
-var StartQAppSessionInput_initialValues = &sStartQAppSessionInput_initialValues
-var StartQAppSessionInput_sessionId = &sStartQAppSessionInput_sessionId
-var StartQAppSessionInput_tags = &sStartQAppSessionInput_tags
-
-var StartQAppSessionOutput = &sStartQAppSessionOutput
-var StartQAppSessionOutput_sessionId = &sStartQAppSessionOutput_sessionId
-var StartQAppSessionOutput_sessionArn = &sStartQAppSessionOutput_sessionArn
-
-var StopQAppSessionInput = &sStopQAppSessionInput
-var StopQAppSessionInput_instanceId = &sStopQAppSessionInput_instanceId
-var StopQAppSessionInput_sessionId = &sStopQAppSessionInput_sessionId
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceARN = &sTagResourceRequest_resourceARN
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceARN = &sUntagResourceRequest_resourceARN
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateLibraryItemInput = &sUpdateLibraryItemInput
-var UpdateLibraryItemInput_instanceId = &sUpdateLibraryItemInput_instanceId
-var UpdateLibraryItemInput_libraryItemId = &sUpdateLibraryItemInput_libraryItemId
-var UpdateLibraryItemInput_status = &sUpdateLibraryItemInput_status
-var UpdateLibraryItemInput_categories = &sUpdateLibraryItemInput_categories
-
-var UpdateLibraryItemMetadataInput = &sUpdateLibraryItemMetadataInput
-var UpdateLibraryItemMetadataInput_instanceId = &sUpdateLibraryItemMetadataInput_instanceId
-var UpdateLibraryItemMetadataInput_libraryItemId = &sUpdateLibraryItemMetadataInput_libraryItemId
-var UpdateLibraryItemMetadataInput_isVerified = &sUpdateLibraryItemMetadataInput_isVerified
-
-var UpdateLibraryItemOutput = &sUpdateLibraryItemOutput
-var UpdateLibraryItemOutput_libraryItemId = &sUpdateLibraryItemOutput_libraryItemId
-var UpdateLibraryItemOutput_appId = &sUpdateLibraryItemOutput_appId
-var UpdateLibraryItemOutput_appVersion = &sUpdateLibraryItemOutput_appVersion
-var UpdateLibraryItemOutput_categories = &sUpdateLibraryItemOutput_categories
-var UpdateLibraryItemOutput_status = &sUpdateLibraryItemOutput_status
-var UpdateLibraryItemOutput_createdAt = &sUpdateLibraryItemOutput_createdAt
-var UpdateLibraryItemOutput_createdBy = &sUpdateLibraryItemOutput_createdBy
-var UpdateLibraryItemOutput_updatedAt = &sUpdateLibraryItemOutput_updatedAt
-var UpdateLibraryItemOutput_updatedBy = &sUpdateLibraryItemOutput_updatedBy
-var UpdateLibraryItemOutput_ratingCount = &sUpdateLibraryItemOutput_ratingCount
-var UpdateLibraryItemOutput_isRatedByUser = &sUpdateLibraryItemOutput_isRatedByUser
-var UpdateLibraryItemOutput_userCount = &sUpdateLibraryItemOutput_userCount
-var UpdateLibraryItemOutput_isVerified = &sUpdateLibraryItemOutput_isVerified
-
-var UpdateQAppInput = &sUpdateQAppInput
-var UpdateQAppInput_instanceId = &sUpdateQAppInput_instanceId
-var UpdateQAppInput_appId = &sUpdateQAppInput_appId
-var UpdateQAppInput_title = &sUpdateQAppInput_title
-var UpdateQAppInput_description = &sUpdateQAppInput_description
-var UpdateQAppInput_appDefinition = &sUpdateQAppInput_appDefinition
-
-var UpdateQAppOutput = &sUpdateQAppOutput
-var UpdateQAppOutput_appId = &sUpdateQAppOutput_appId
-var UpdateQAppOutput_appArn = &sUpdateQAppOutput_appArn
-var UpdateQAppOutput_title = &sUpdateQAppOutput_title
-var UpdateQAppOutput_description = &sUpdateQAppOutput_description
-var UpdateQAppOutput_initialPrompt = &sUpdateQAppOutput_initialPrompt
-var UpdateQAppOutput_appVersion = &sUpdateQAppOutput_appVersion
-var UpdateQAppOutput_status = &sUpdateQAppOutput_status
-var UpdateQAppOutput_createdAt = &sUpdateQAppOutput_createdAt
-var UpdateQAppOutput_createdBy = &sUpdateQAppOutput_createdBy
-var UpdateQAppOutput_updatedAt = &sUpdateQAppOutput_updatedAt
-var UpdateQAppOutput_updatedBy = &sUpdateQAppOutput_updatedBy
-var UpdateQAppOutput_requiredCapabilities = &sUpdateQAppOutput_requiredCapabilities
-
-var UpdateQAppPermissionsInput = &sUpdateQAppPermissionsInput
-var UpdateQAppPermissionsInput_instanceId = &sUpdateQAppPermissionsInput_instanceId
-var UpdateQAppPermissionsInput_appId = &sUpdateQAppPermissionsInput_appId
-var UpdateQAppPermissionsInput_grantPermissions = &sUpdateQAppPermissionsInput_grantPermissions
-var UpdateQAppPermissionsInput_revokePermissions = &sUpdateQAppPermissionsInput_revokePermissions
-
-var UpdateQAppPermissionsOutput = &sUpdateQAppPermissionsOutput
-var UpdateQAppPermissionsOutput_resourceArn = &sUpdateQAppPermissionsOutput_resourceArn
-var UpdateQAppPermissionsOutput_appId = &sUpdateQAppPermissionsOutput_appId
-var UpdateQAppPermissionsOutput_permissions = &sUpdateQAppPermissionsOutput_permissions
-
-var UpdateQAppSessionInput = &sUpdateQAppSessionInput
-var UpdateQAppSessionInput_instanceId = &sUpdateQAppSessionInput_instanceId
-var UpdateQAppSessionInput_sessionId = &sUpdateQAppSessionInput_sessionId
-var UpdateQAppSessionInput_values = &sUpdateQAppSessionInput_values
-
-var UpdateQAppSessionMetadataInput = &sUpdateQAppSessionMetadataInput
-var UpdateQAppSessionMetadataInput_instanceId = &sUpdateQAppSessionMetadataInput_instanceId
-var UpdateQAppSessionMetadataInput_sessionId = &sUpdateQAppSessionMetadataInput_sessionId
-var UpdateQAppSessionMetadataInput_sessionName = &sUpdateQAppSessionMetadataInput_sessionName
-var UpdateQAppSessionMetadataInput_sharingConfiguration = &sUpdateQAppSessionMetadataInput_sharingConfiguration
-
-var UpdateQAppSessionMetadataOutput = &sUpdateQAppSessionMetadataOutput
-var UpdateQAppSessionMetadataOutput_sessionId = &sUpdateQAppSessionMetadataOutput_sessionId
-var UpdateQAppSessionMetadataOutput_sessionArn = &sUpdateQAppSessionMetadataOutput_sessionArn
-var UpdateQAppSessionMetadataOutput_sessionName = &sUpdateQAppSessionMetadataOutput_sessionName
-var UpdateQAppSessionMetadataOutput_sharingConfiguration = &sUpdateQAppSessionMetadataOutput_sharingConfiguration
-
-var UpdateQAppSessionOutput = &sUpdateQAppSessionOutput
-var UpdateQAppSessionOutput_sessionId = &sUpdateQAppSessionOutput_sessionId
-var UpdateQAppSessionOutput_sessionArn = &sUpdateQAppSessionOutput_sessionArn
-
-var QAppsService = &smithy.ServiceSchema{Schema: &s_QAppsService, Version: "2023-11-27"}
+var AppRequiredCapability = &sU7RV
+var AppRequiredCapability_FILE_UPLOAD = &srGuh
+var AppRequiredCapability_CREATOR_MODE = &sKMIw
+var AppRequiredCapability_RETRIEVAL_MODE = &sSVDW
+var AppRequiredCapability_PLUGIN_MODE = &stHxq
+
+var AppStatus = &sWIwX
+var AppStatus_PUBLISHED = &sBOe5
+var AppStatus_DRAFT = &sGO6H
+var AppStatus_DELETED = &sDsbT
+
+var _AppVersion = &sT01O
+
+var AttributeFilter = &sU7BU
+var AttributeFilter_andAllFilters = &scquD
+var AttributeFilter_orAllFilters = &sJ6So
+var AttributeFilter_notFilter = &sLY8s
+var AttributeFilter_equalsTo = &s1P69
+var AttributeFilter_containsAll = &syxU3
+var AttributeFilter_containsAny = &snuwo
+var AttributeFilter_greaterThan = &sBkhg
+var AttributeFilter_greaterThanOrEquals = &s1A8Z
+var AttributeFilter_lessThan = &sLzGS
+var AttributeFilter_lessThanOrEquals = &sEtIb
+
+var _AttributeFilters = &sZ3mx
+var _AttributeFilters_member = &sLr5S
+
+var BatchCreateCategoryInputCategory = &sTOLS
+var BatchCreateCategoryInputCategory_id = &soB7n
+var BatchCreateCategoryInputCategory_title = &sOk7N
+var BatchCreateCategoryInputCategory_color = &ssSnk
+
+var _BatchCreateCategoryInputCategoryList = &sVwTn
+var _BatchCreateCategoryInputCategoryList_member = &sOIua
+
+var Card = &smljc
+var Card_textInput = &s1yUp
+var Card_qQuery = &sYEZP
+var Card_qPlugin = &sJD0s
+var Card_fileUpload = &sxBFq
+var Card_formInput = &s68rX
+
+var CardInput = &scHu5
+var CardInput_textInput = &sgnwx
+var CardInput_qQuery = &siXiT
+var CardInput_qPlugin = &sDxVm
+var CardInput_fileUpload = &slkpx
+var CardInput_formInput = &sR7VI
+
+var _CardList = &sfKEp
+var _CardList_member = &sluT7
+
+var _CardModelList = &sAy4Q
+var _CardModelList_member = &sBrPT
+
+var CardOutputSource = &sppVU
+var CardOutputSource_APPROVED_SOURCES = &saxD0
+var CardOutputSource_LLM = &s4Ejn
+
+var CardStatus = &sfFRG
+var CardStatus_currentState = &ssyTZ
+var CardStatus_currentValue = &sO1mt
+var CardStatus_submissions = &sAdSI
+
+var _CardStatusMap = &s3mgQ
+var _CardStatusMap_key = &sgxPI
+var _CardStatusMap_value = &sHPME
+
+var CardType = &sWHrE
+var CardType_TEXT_INPUT = &sLweC
+var CardType_Q_QUERY = &sQc8p
+var CardType_FILE_UPLOAD = &ssjeD
+var CardType_Q_PLUGIN = &sd7Vb
+var CardType_FORM_INPUT = &sq6LY
+
+var CardValue = &s3ceL
+var CardValue_cardId = &s8MvA
+var CardValue_value = &s3Ybh
+var CardValue_submissionMutation = &s1C3l
+
+var _CardValueList = &sAn78
+var _CardValueList_member = &s6aWX
+
+var _CategoriesList = &sTB0X
+var _CategoriesList_member = &sUyw7
+
+var Category = &sqIEM
+var Category_id = &s8oxM
+var Category_title = &sXRXw
+var Category_color = &sffb7
+var Category_appCount = &s9Lk1
+
+var _CategoryIdList = &sDPBd
+var _CategoryIdList_member = &smMe0
+
+var CategoryInput = &sc1G7
+var CategoryInput_id = &sFOlw
+var CategoryInput_title = &sdVdX
+var CategoryInput_color = &sZzGo
+
+var _CategoryList = &sP3bt
+var _CategoryList_member = &sLT8J
+
+var _CategoryListInput = &s97MJ
+var _CategoryListInput_member = &sLTs0
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var ContentTooLargeException = &sSzpW
+var ContentTooLargeException_message = &s8Ubt
+var ContentTooLargeException_resourceId = &spLRI
+var ContentTooLargeException_resourceType = &saVDM
+
+var ConversationMessage = &shVZF
+var ConversationMessage_body = &szgVN
+var ConversationMessage_type = &sNI7l
+
+var _Default = &sTuCH
+
+var _DeleteCategoryInputList = &sEiWQ
+var _DeleteCategoryInputList_member = &sBjAE
+
+var _DependencyList = &sCWpp
+var _DependencyList_member = &sIFg8
+
+var _Description = &saKgY
+
+var DocumentAttribute = &s9jzQ
+var DocumentAttribute_name = &sHe0n
+var DocumentAttribute_value = &sRoNP
+
+var _DocumentAttributeKey = &s8gSf
+
+var _DocumentAttributeStringListValue = &sJI9W
+var _DocumentAttributeStringListValue_member = &sle6e
+
+var _DocumentAttributeStringValue = &s0FMW
+
+var DocumentAttributeValue = &sz7hZ
+var DocumentAttributeValue_stringValue = &shpLN
+var DocumentAttributeValue_stringListValue = &s5dyA
+var DocumentAttributeValue_longValue = &szUS4
+var DocumentAttributeValue_dateValue = &s4ACW
+
+var DocumentScope = &sTyVJ
+var DocumentScope_APPLICATION = &svpui
+var DocumentScope_SESSION = &sujMi
+
+var ExecutionStatus = &s8877
+var ExecutionStatus_IN_PROGRESS = &sKJBG
+var ExecutionStatus_WAITING = &sP7AH
+var ExecutionStatus_COMPLETED = &sMcSI
+var ExecutionStatus_ERROR = &sYYSh
+
+var _Filename = &sIXtS
+
+var FileUploadCard = &sVwuZ
+var FileUploadCard_id = &sEGXl
+var FileUploadCard_title = &sDybj
+var FileUploadCard_dependencies = &sVdAZ
+var FileUploadCard_type = &sdfgo
+var FileUploadCard_filename = &ssZAi
+var FileUploadCard_fileId = &sXBq9
+var FileUploadCard_allowOverride = &sxsRs
+
+var FileUploadCardInput = &sSp0a
+var FileUploadCardInput_title = &sBUWB
+var FileUploadCardInput_id = &sxyeI
+var FileUploadCardInput_type = &sT5xD
+var FileUploadCardInput_filename = &s8hnd
+var FileUploadCardInput_fileId = &scKPI
+var FileUploadCardInput_allowOverride = &sooq2
+
+var FormInputCard = &sl5nD
+var FormInputCard_id = &soxX4
+var FormInputCard_title = &sn0C2
+var FormInputCard_dependencies = &sxXAY
+var FormInputCard_type = &svY8L
+var FormInputCard_metadata = &sPI0V
+var FormInputCard_computeMode = &siszt
+
+var FormInputCardInput = &sH4VP
+var FormInputCardInput_title = &sBnAE
+var FormInputCardInput_id = &sS6Tp
+var FormInputCardInput_type = &syLa6
+var FormInputCardInput_metadata = &sIvU2
+var FormInputCardInput_computeMode = &sjdet
+
+var FormInputCardMetadata = &s2Eal
+var FormInputCardMetadata_schema = &sruTZ
+
+var _FormInputCardMetadataSchema = &sMqxS
+
+var _InitialPrompt = &scGAT
+
+var InputCardComputeMode = &szCAC
+var InputCardComputeMode_APPEND = &suHa8
+var InputCardComputeMode_REPLACE = &sy8kU
+
+var _InstanceId = &sIBhK
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var _LibraryItemList = &srhHl
+var _LibraryItemList_member = &sLjyP
+
+var LibraryItemMember = &siqpT
+var LibraryItemMember_libraryItemId = &sxjs7
+var LibraryItemMember_appId = &sws2q
+var LibraryItemMember_appVersion = &s0OkD
+var LibraryItemMember_categories = &sN5QN
+var LibraryItemMember_status = &sHdHS
+var LibraryItemMember_createdAt = &s7h9m
+var LibraryItemMember_createdBy = &sBbw2
+var LibraryItemMember_updatedAt = &sOrGo
+var LibraryItemMember_updatedBy = &smCCn
+var LibraryItemMember_ratingCount = &se1PR
+var LibraryItemMember_isRatedByUser = &sbjaY
+var LibraryItemMember_userCount = &s2iVi
+var LibraryItemMember_isVerified = &s6XJk
+
+var LibraryItemStatus = &sMFMs
+var LibraryItemStatus_PUBLISHED = &sYL3L
+var LibraryItemStatus_DISABLED = &sEK59
+
+var _Long = &shAv0
+
+var _MemoryReferenceList = &sjXXB
+var _MemoryReferenceList_member = &s14Kt
+
+var _MessageList = &s4bAA
+var _MessageList_member = &sXV8b
+
+var _PageLimit = &sfXPS
+
+var _PaginationToken = &sMfLZ
+
+var PermissionInput = &ss1Tf
+var PermissionInput_action = &sLVuc
+var PermissionInput_principal = &sAweO
+
+var PermissionOutput = &s14l7
+var PermissionOutput_action = &sLDcJ
+var PermissionOutput_principal = &sUGkm
+
+var _PermissionsInputList = &sgjSu
+var _PermissionsInputList_member = &sbY1k
+
+var _PermissionsOutputList = &skvXw
+var _PermissionsOutputList_member = &s8P9L
+
+var _Placeholder = &sPwvt
+
+var _PlatoString = &sbdnh
+
+var _PluginId = &szg42
+
+var PluginType = &sk7v7
+var PluginType_SERVICE_NOW = &sQur6
+var PluginType_SALESFORCE = &s4dig
+var PluginType_JIRA = &s91hK
+var PluginType_ZENDESK = &sNOcZ
+var PluginType_CUSTOM = &spTQf
+var PluginType_ASANA = &sUmQT
+var PluginType_ATLASSIAN_CONFLUENCE = &sWSmP
+var PluginType_GOOGLE_CALENDAR = &sjdwc
+var PluginType_JIRA_CLOUD = &s4RvG
+var PluginType_MICROSOFT_EXCHANGE = &sctsg
+var PluginType_MICROSOFT_TEAMS = &snylG
+var PluginType_PAGERDUTY_ADVANCE = &sQPj0
+var PluginType_SALESFORCE_CRM = &sHifJ
+var PluginType_SERVICENOW_NOW_PLATFORM = &sVmvG
+var PluginType_SMARTSHEET = &s8CDI
+var PluginType_ZENDESK_SUITE = &ssylY
+
+var PredictAppDefinition = &sRFn3
+var PredictAppDefinition_title = &sRO4b
+var PredictAppDefinition_description = &sBwC4
+var PredictAppDefinition_appDefinition = &slupf
+
+var PredictQAppInputOptions = &sFAoX
+var PredictQAppInputOptions_conversation = &s0ns6
+var PredictQAppInputOptions_problemStatement = &sPkX6
+
+var _PresignedUrlFields = &sl5E5
+var _PresignedUrlFields_key = &sWIEm
+var _PresignedUrlFields_value = &swQDa
+
+var PrincipalOutput = &sOTo8
+var PrincipalOutput_userId = &snnak
+var PrincipalOutput_userType = &sEOWq
+var PrincipalOutput_email = &s4tW8
+
+var _Prompt = &sc24Y
+
+var QAppSessionData = &sTmI7
+var QAppSessionData_cardId = &sT4HD
+var QAppSessionData_value = &s8VMr
+var QAppSessionData_user = &smknF
+var QAppSessionData_submissionId = &sgjxL
+var QAppSessionData_timestamp = &slFnb
+
+var _QAppSessionDataList = &sQHhw
+var _QAppSessionDataList_member = &sh7az
+
+var _QAppsTimestamp = &sZkM4
+
+var QPluginCard = &sZOWx
+var QPluginCard_id = &sjmlW
+var QPluginCard_title = &ssT0W
+var QPluginCard_dependencies = &s7PSb
+var QPluginCard_type = &sMVA3
+var QPluginCard_prompt = &sWMX3
+var QPluginCard_pluginType = &skM8H
+var QPluginCard_pluginId = &s10uT
+var QPluginCard_actionIdentifier = &s70jj
+
+var QPluginCardInput = &sKKfG
+var QPluginCardInput_title = &sLFPX
+var QPluginCardInput_id = &sHJnl
+var QPluginCardInput_type = &sP65y
+var QPluginCardInput_prompt = &s1TGA
+var QPluginCardInput_pluginId = &sDyEY
+var QPluginCardInput_actionIdentifier = &sTJyg
+
+var QQueryCard = &slIQk
+var QQueryCard_id = &s3tz7
+var QQueryCard_title = &sCbzP
+var QQueryCard_dependencies = &sHljY
+var QQueryCard_type = &sNISk
+var QQueryCard_prompt = &songS
+var QQueryCard_outputSource = &saOia
+var QQueryCard_attributeFilter = &sv29t
+var QQueryCard_memoryReferences = &sTj6w
+
+var QQueryCardInput = &sQdLn
+var QQueryCardInput_title = &s2fTK
+var QQueryCardInput_id = &shlpm
+var QQueryCardInput_type = &sSBER
+var QQueryCardInput_prompt = &sE3tx
+var QQueryCardInput_outputSource = &sisz5
+var QQueryCardInput_attributeFilter = &sHwWj
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var Sender = &syHzB
+var Sender_USER = &s7F4H
+var Sender_SYSTEM = &sVQxZ
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _SessionName = &su7Wk
+
+var _SessionSharingAcceptResponses = &s8Iy9
+
+var SessionSharingConfiguration = &shoRw
+var SessionSharingConfiguration_enabled = &s1KUO
+var SessionSharingConfiguration_acceptResponses = &soLt0
+var SessionSharingConfiguration_revealCards = &s7AKJ
+
+var _SessionSharingEnabled = &sA4u8
+
+var _SessionSharingRevealCards = &snjHZ
+
+var Submission = &s7Cjm
+var Submission_value = &sDWOt
+var Submission_submissionId = &sQgNF
+var Submission_timestamp = &silTF
+
+var _SubmissionList = &sRKRw
+var _SubmissionList_member = &sj5Jc
+
+var SubmissionMutation = &sFRWH
+var SubmissionMutation_submissionId = &s3Q2F
+var SubmissionMutation_mutationType = &sRkcm
+
+var SubmissionMutationKind = &sHoln
+var SubmissionMutationKind_edit = &s9fOR
+var SubmissionMutationKind_delete = &saqsg
+var SubmissionMutationKind_add = &sH5Np
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var TextInputCard = &sQV1e
+var TextInputCard_id = &sD1yB
+var TextInputCard_title = &seZnm
+var TextInputCard_dependencies = &sJDBW
+var TextInputCard_type = &sBRJv
+var TextInputCard_placeholder = &smteM
+var TextInputCard_defaultValue = &sp0sQ
+
+var TextInputCardInput = &s8HZk
+var TextInputCardInput_title = &sG51Q
+var TextInputCardInput_id = &spw1U
+var TextInputCardInput_type = &s1oQD
+var TextInputCardInput_placeholder = &smUoy
+var TextInputCardInput_defaultValue = &sZ5v2
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _Timestamp = &snIVj
+
+var _Title = &sD9wj
+
+var UnauthorizedException = &sZNCy
+var UnauthorizedException_message = &s0Bcp
+
+var User = &sv4Z4
+var User_userId = &sRv2j
+
+var UserAppItem = &sn3xg
+var UserAppItem_appId = &shgFk
+var UserAppItem_appArn = &sfxOQ
+var UserAppItem_title = &sddFw
+var UserAppItem_description = &socDg
+var UserAppItem_createdAt = &sAoZk
+var UserAppItem_canEdit = &sQBtX
+var UserAppItem_status = &sxYrv
+var UserAppItem_isVerified = &s6Knh
+
+var _UserAppsList = &siDKg
+var _UserAppsList_member = &sNPHH
+
+var _UserId = &sS4SE
+
+var UserType = &sZB06
+var UserType_OWNER = &sUIIl
+var UserType_USER = &ssGa6
+
+var _UUID = &sInXU
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var AssociateLibraryItemReviewInput = &s2LvG
+var AssociateLibraryItemReviewInput_instanceId = &shHzN
+var AssociateLibraryItemReviewInput_libraryItemId = &sDLvR
+
+var AssociateQAppWithUserInput = &sFMuU
+var AssociateQAppWithUserInput_instanceId = &s6Ju1
+var AssociateQAppWithUserInput_appId = &siBJl
+
+var BatchCreateCategoryInput = &sBLoX
+var BatchCreateCategoryInput_instanceId = &sCIsc
+var BatchCreateCategoryInput_categories = &siqO6
+
+var BatchDeleteCategoryInput = &soONx
+var BatchDeleteCategoryInput_instanceId = &sR6Ei
+var BatchDeleteCategoryInput_categories = &s7Ivb
+
+var BatchUpdateCategoryInput = &sQRHJ
+var BatchUpdateCategoryInput_instanceId = &sC0tU
+var BatchUpdateCategoryInput_categories = &sFJWI
+
+var CreateLibraryItemInput = &sw6cO
+var CreateLibraryItemInput_instanceId = &sPADd
+var CreateLibraryItemInput_appId = &s181A
+var CreateLibraryItemInput_appVersion = &s9xEM
+var CreateLibraryItemInput_categories = &s6IO9
+
+var CreateLibraryItemOutput = &sPJVe
+var CreateLibraryItemOutput_libraryItemId = &sQ1X3
+var CreateLibraryItemOutput_status = &sxL0r
+var CreateLibraryItemOutput_createdAt = &s9J9C
+var CreateLibraryItemOutput_createdBy = &s6UWt
+var CreateLibraryItemOutput_updatedAt = &sgilv
+var CreateLibraryItemOutput_updatedBy = &sfivd
+var CreateLibraryItemOutput_ratingCount = &s10HF
+var CreateLibraryItemOutput_isVerified = &snQxU
+
+var CreatePresignedUrlInput = &sZJIX
+var CreatePresignedUrlInput_instanceId = &srI1C
+var CreatePresignedUrlInput_cardId = &sdfqS
+var CreatePresignedUrlInput_appId = &ssDSM
+var CreatePresignedUrlInput_fileContentsSha256 = &s4qtk
+var CreatePresignedUrlInput_fileName = &s7RsK
+var CreatePresignedUrlInput_scope = &s1rKK
+var CreatePresignedUrlInput_sessionId = &sBKxb
+
+var CreatePresignedUrlOutput = &s4EmZ
+var CreatePresignedUrlOutput_fileId = &sMmBR
+var CreatePresignedUrlOutput_presignedUrl = &sNABz
+var CreatePresignedUrlOutput_presignedUrlFields = &sagyB
+var CreatePresignedUrlOutput_presignedUrlExpiration = &siT4k
+
+var CreateQAppInput = &sZnqC
+var CreateQAppInput_instanceId = &s61m1
+var CreateQAppInput_title = &sZs4i
+var CreateQAppInput_description = &shtZX
+var CreateQAppInput_appDefinition = &smzZR
+var CreateQAppInput_tags = &sMPP4
+
+var CreateQAppOutput = &sl75G
+var CreateQAppOutput_appId = &skcue
+var CreateQAppOutput_appArn = &std3J
+var CreateQAppOutput_title = &si2OT
+var CreateQAppOutput_description = &ssErU
+var CreateQAppOutput_initialPrompt = &stYb6
+var CreateQAppOutput_appVersion = &s0cjc
+var CreateQAppOutput_status = &sKBI9
+var CreateQAppOutput_createdAt = &sMobL
+var CreateQAppOutput_createdBy = &stNOa
+var CreateQAppOutput_updatedAt = &sfaEZ
+var CreateQAppOutput_updatedBy = &sKSuT
+var CreateQAppOutput_requiredCapabilities = &sEIKH
+
+var DeleteLibraryItemInput = &ssY5y
+var DeleteLibraryItemInput_instanceId = &sShqc
+var DeleteLibraryItemInput_libraryItemId = &smpj1
+
+var DeleteQAppInput = &srdxs
+var DeleteQAppInput_instanceId = &sJC0S
+var DeleteQAppInput_appId = &swfwr
+
+var DescribeQAppPermissionsInput = &shWvi
+var DescribeQAppPermissionsInput_instanceId = &syIMX
+var DescribeQAppPermissionsInput_appId = &sXfyV
+
+var DescribeQAppPermissionsOutput = &sXWwT
+var DescribeQAppPermissionsOutput_resourceArn = &shdK5
+var DescribeQAppPermissionsOutput_appId = &suwoQ
+var DescribeQAppPermissionsOutput_permissions = &soub1
+
+var DisassociateLibraryItemReviewInput = &sUNpd
+var DisassociateLibraryItemReviewInput_instanceId = &sNfLA
+var DisassociateLibraryItemReviewInput_libraryItemId = &sjZjh
+
+var DisassociateQAppFromUserInput = &srJDA
+var DisassociateQAppFromUserInput_instanceId = &sKUGL
+var DisassociateQAppFromUserInput_appId = &sAdzw
+
+var ExportQAppSessionDataInput = &s09dI
+var ExportQAppSessionDataInput_instanceId = &s8icE
+var ExportQAppSessionDataInput_sessionId = &sbBXM
+
+var ExportQAppSessionDataOutput = &stsD2
+var ExportQAppSessionDataOutput_csvFileLink = &sLoGt
+var ExportQAppSessionDataOutput_expiresAt = &svYtL
+var ExportQAppSessionDataOutput_sessionArn = &sHnWT
+
+var GetLibraryItemInput = &smMLr
+var GetLibraryItemInput_instanceId = &sHsj9
+var GetLibraryItemInput_libraryItemId = &sNMW8
+var GetLibraryItemInput_appId = &saNlZ
+
+var GetLibraryItemOutput = &sZuIq
+var GetLibraryItemOutput_libraryItemId = &sJkJ7
+var GetLibraryItemOutput_appId = &sykYg
+var GetLibraryItemOutput_appVersion = &siASU
+var GetLibraryItemOutput_categories = &s5hFi
+var GetLibraryItemOutput_status = &sndA4
+var GetLibraryItemOutput_createdAt = &sHdrp
+var GetLibraryItemOutput_createdBy = &sRNtU
+var GetLibraryItemOutput_updatedAt = &s181z
+var GetLibraryItemOutput_updatedBy = &sAlvW
+var GetLibraryItemOutput_ratingCount = &sycap
+var GetLibraryItemOutput_isRatedByUser = &s5Ad1
+var GetLibraryItemOutput_userCount = &sKH2p
+var GetLibraryItemOutput_isVerified = &szZh0
+
+var GetQAppInput = &s4ibn
+var GetQAppInput_instanceId = &sTjEK
+var GetQAppInput_appId = &sueYu
+var GetQAppInput_appVersion = &sg1Sx
+
+var GetQAppOutput = &smoH8
+var GetQAppOutput_appId = &sFohG
+var GetQAppOutput_appArn = &sqcQh
+var GetQAppOutput_title = &s9Tl3
+var GetQAppOutput_description = &sxeze
+var GetQAppOutput_initialPrompt = &sjNhF
+var GetQAppOutput_appVersion = &sZzLR
+var GetQAppOutput_status = &shQLj
+var GetQAppOutput_createdAt = &s75Y6
+var GetQAppOutput_createdBy = &sLqK6
+var GetQAppOutput_updatedAt = &srgtc
+var GetQAppOutput_updatedBy = &sKZKE
+var GetQAppOutput_requiredCapabilities = &srXDc
+var GetQAppOutput_appDefinition = &sjd85
+
+var GetQAppSessionInput = &sY1Yo
+var GetQAppSessionInput_instanceId = &shls1
+var GetQAppSessionInput_sessionId = &srboP
+
+var GetQAppSessionMetadataInput = &sIkYf
+var GetQAppSessionMetadataInput_instanceId = &skm0T
+var GetQAppSessionMetadataInput_sessionId = &sI9QD
+
+var GetQAppSessionMetadataOutput = &s0oyC
+var GetQAppSessionMetadataOutput_sessionId = &sszNj
+var GetQAppSessionMetadataOutput_sessionArn = &sHGZI
+var GetQAppSessionMetadataOutput_sessionName = &sge4x
+var GetQAppSessionMetadataOutput_sharingConfiguration = &s50YQ
+var GetQAppSessionMetadataOutput_sessionOwner = &sKrrw
+
+var GetQAppSessionOutput = &s4tnG
+var GetQAppSessionOutput_sessionId = &soxve
+var GetQAppSessionOutput_sessionArn = &sbyW5
+var GetQAppSessionOutput_sessionName = &sBe9i
+var GetQAppSessionOutput_appVersion = &shQWh
+var GetQAppSessionOutput_latestPublishedAppVersion = &sTdHr
+var GetQAppSessionOutput_status = &snpvp
+var GetQAppSessionOutput_cardStatus = &sjDfe
+var GetQAppSessionOutput_userIsHost = &siO0B
+
+var ImportDocumentInput = &sn9po
+var ImportDocumentInput_instanceId = &sETOd
+var ImportDocumentInput_cardId = &sxNMs
+var ImportDocumentInput_appId = &s35nr
+var ImportDocumentInput_fileContentsBase64 = &seJW7
+var ImportDocumentInput_fileName = &sBHJI
+var ImportDocumentInput_scope = &sv2qG
+var ImportDocumentInput_sessionId = &sNQLq
+
+var ImportDocumentOutput = &s4Ryb
+var ImportDocumentOutput_fileId = &s44qa
+
+var ListCategoriesInput = &shCWD
+var ListCategoriesInput_instanceId = &s5CSK
+
+var ListCategoriesOutput = &s7uVI
+var ListCategoriesOutput_categories = &sd1It
+
+var ListLibraryItemsInput = &sWOEK
+var ListLibraryItemsInput_instanceId = &socrd
+var ListLibraryItemsInput_limit = &s3EpJ
+var ListLibraryItemsInput_nextToken = &scnyk
+var ListLibraryItemsInput_categoryId = &s3ZpU
+
+var ListLibraryItemsOutput = &s0S2w
+var ListLibraryItemsOutput_libraryItems = &syC8Q
+var ListLibraryItemsOutput_nextToken = &sNToK
+
+var ListQAppSessionDataInput = &sJN19
+var ListQAppSessionDataInput_instanceId = &sxsos
+var ListQAppSessionDataInput_sessionId = &sC8ow
+
+var ListQAppSessionDataOutput = &sIcd8
+var ListQAppSessionDataOutput_sessionId = &sdEm8
+var ListQAppSessionDataOutput_sessionArn = &sAE5Y
+var ListQAppSessionDataOutput_sessionData = &s9N7q
+var ListQAppSessionDataOutput_nextToken = &spzyj
+
+var ListQAppsInput = &sL3Nq
+var ListQAppsInput_instanceId = &sJCmp
+var ListQAppsInput_limit = &sLb3D
+var ListQAppsInput_nextToken = &sigdj
+
+var ListQAppsOutput = &sQsOL
+var ListQAppsOutput_apps = &sZgXR
+var ListQAppsOutput_nextToken = &sYfLl
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceARN = &sgkcz
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var PredictQAppInput = &sVyz1
+var PredictQAppInput_instanceId = &soVfi
+var PredictQAppInput_options = &s7urb
+
+var PredictQAppOutput = &sufp7
+var PredictQAppOutput_app = &sL30V
+var PredictQAppOutput_problemStatement = &sTdyv
+
+var StartQAppSessionInput = &sB45J
+var StartQAppSessionInput_instanceId = &sK4jy
+var StartQAppSessionInput_appId = &sL5lb
+var StartQAppSessionInput_appVersion = &sMY1e
+var StartQAppSessionInput_initialValues = &sW61N
+var StartQAppSessionInput_sessionId = &ssc5E
+var StartQAppSessionInput_tags = &sbBzJ
+
+var StartQAppSessionOutput = &sZbVX
+var StartQAppSessionOutput_sessionId = &seG56
+var StartQAppSessionOutput_sessionArn = &ss6v9
+
+var StopQAppSessionInput = &sJTSD
+var StopQAppSessionInput_instanceId = &s6eSy
+var StopQAppSessionInput_sessionId = &s29qV
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceARN = &sJEGj
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceARN = &szRKm
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateLibraryItemInput = &sNxwp
+var UpdateLibraryItemInput_instanceId = &s4O18
+var UpdateLibraryItemInput_libraryItemId = &sOwx8
+var UpdateLibraryItemInput_status = &shl34
+var UpdateLibraryItemInput_categories = &suTUH
+
+var UpdateLibraryItemMetadataInput = &sRltD
+var UpdateLibraryItemMetadataInput_instanceId = &safN7
+var UpdateLibraryItemMetadataInput_libraryItemId = &sbEBJ
+var UpdateLibraryItemMetadataInput_isVerified = &si44T
+
+var UpdateLibraryItemOutput = &soHbv
+var UpdateLibraryItemOutput_libraryItemId = &s7BPe
+var UpdateLibraryItemOutput_appId = &srSfr
+var UpdateLibraryItemOutput_appVersion = &sTGvC
+var UpdateLibraryItemOutput_categories = &sWbU3
+var UpdateLibraryItemOutput_status = &sdvkx
+var UpdateLibraryItemOutput_createdAt = &sr8jt
+var UpdateLibraryItemOutput_createdBy = &sOSAL
+var UpdateLibraryItemOutput_updatedAt = &sJ09b
+var UpdateLibraryItemOutput_updatedBy = &svXOC
+var UpdateLibraryItemOutput_ratingCount = &sxEMi
+var UpdateLibraryItemOutput_isRatedByUser = &s4dDA
+var UpdateLibraryItemOutput_userCount = &stcdz
+var UpdateLibraryItemOutput_isVerified = &slFns
+
+var UpdateQAppInput = &spkM4
+var UpdateQAppInput_instanceId = &sxLot
+var UpdateQAppInput_appId = &sMfTH
+var UpdateQAppInput_title = &s7rmJ
+var UpdateQAppInput_description = &seKaX
+var UpdateQAppInput_appDefinition = &sGtl7
+
+var UpdateQAppOutput = &s0IlZ
+var UpdateQAppOutput_appId = &slO2Y
+var UpdateQAppOutput_appArn = &scfmE
+var UpdateQAppOutput_title = &swpIK
+var UpdateQAppOutput_description = &sgbN7
+var UpdateQAppOutput_initialPrompt = &sau19
+var UpdateQAppOutput_appVersion = &sc8TV
+var UpdateQAppOutput_status = &sxHgu
+var UpdateQAppOutput_createdAt = &sDAvO
+var UpdateQAppOutput_createdBy = &snlRO
+var UpdateQAppOutput_updatedAt = &son7J
+var UpdateQAppOutput_updatedBy = &sGyMv
+var UpdateQAppOutput_requiredCapabilities = &sdpE5
+
+var UpdateQAppPermissionsInput = &sjMup
+var UpdateQAppPermissionsInput_instanceId = &s77or
+var UpdateQAppPermissionsInput_appId = &sUYRz
+var UpdateQAppPermissionsInput_grantPermissions = &stHdo
+var UpdateQAppPermissionsInput_revokePermissions = &sHnEk
+
+var UpdateQAppPermissionsOutput = &sUKuo
+var UpdateQAppPermissionsOutput_resourceArn = &sJNqj
+var UpdateQAppPermissionsOutput_appId = &saR1C
+var UpdateQAppPermissionsOutput_permissions = &shzzK
+
+var UpdateQAppSessionInput = &sJacR
+var UpdateQAppSessionInput_instanceId = &sCSgc
+var UpdateQAppSessionInput_sessionId = &sKrKZ
+var UpdateQAppSessionInput_values = &sqSAa
+
+var UpdateQAppSessionMetadataInput = &s92Bh
+var UpdateQAppSessionMetadataInput_instanceId = &srIc7
+var UpdateQAppSessionMetadataInput_sessionId = &sWy3f
+var UpdateQAppSessionMetadataInput_sessionName = &sM6vN
+var UpdateQAppSessionMetadataInput_sharingConfiguration = &smVd2
+
+var UpdateQAppSessionMetadataOutput = &sjSYF
+var UpdateQAppSessionMetadataOutput_sessionId = &s6Pi9
+var UpdateQAppSessionMetadataOutput_sessionArn = &s3QoS
+var UpdateQAppSessionMetadataOutput_sessionName = &soFyI
+var UpdateQAppSessionMetadataOutput_sharingConfiguration = &sECNV
+
+var UpdateQAppSessionOutput = &sn6DJ
+var UpdateQAppSessionOutput_sessionId = &sPJlG
+var UpdateQAppSessionOutput_sessionArn = &syKyR
+
+var QAppsService = &smithy.ServiceSchema{Schema: &sGdjo, Version: "2023-11-27"}

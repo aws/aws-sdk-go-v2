@@ -7,1924 +7,1643 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAbortMultipartUpload                                  smithy.SchemaExtensions
-	eAbortVaultLock                                        smithy.SchemaExtensions
-	eAddTagsToVault                                        smithy.SchemaExtensions
-	eCompleteMultipartUpload                               smithy.SchemaExtensions
-	eCompleteVaultLock                                     smithy.SchemaExtensions
-	eCreateVault                                           smithy.SchemaExtensions
-	eDeleteArchive                                         smithy.SchemaExtensions
-	eDeleteVault                                           smithy.SchemaExtensions
-	eDeleteVaultAccessPolicy                               smithy.SchemaExtensions
-	eDeleteVaultNotifications                              smithy.SchemaExtensions
-	eDescribeJob                                           smithy.SchemaExtensions
-	eDescribeVault                                         smithy.SchemaExtensions
-	eGetDataRetrievalPolicy                                smithy.SchemaExtensions
-	eGetJobOutput                                          smithy.SchemaExtensions
-	eGetVaultAccessPolicy                                  smithy.SchemaExtensions
-	eGetVaultLock                                          smithy.SchemaExtensions
-	eGetVaultNotifications                                 smithy.SchemaExtensions
-	eInitiateJob                                           smithy.SchemaExtensions
-	eInitiateMultipartUpload                               smithy.SchemaExtensions
-	eInitiateVaultLock                                     smithy.SchemaExtensions
-	eListJobs                                              smithy.SchemaExtensions
-	eListMultipartUploads                                  smithy.SchemaExtensions
-	eListParts                                             smithy.SchemaExtensions
-	eListProvisionedCapacity                               smithy.SchemaExtensions
-	eListTagsForVault                                      smithy.SchemaExtensions
-	eListVaults                                            smithy.SchemaExtensions
-	ePurchaseProvisionedCapacity                           smithy.SchemaExtensions
-	eRemoveTagsFromVault                                   smithy.SchemaExtensions
-	eSetDataRetrievalPolicy                                smithy.SchemaExtensions
-	eSetVaultAccessPolicy                                  smithy.SchemaExtensions
-	eSetVaultNotifications                                 smithy.SchemaExtensions
-	eUploadArchive                                         smithy.SchemaExtensions
-	eUploadMultipartPart                                   smithy.SchemaExtensions
-	e_Glacier                                              smithy.SchemaExtensions
-	e_AccessControlPolicyList                              smithy.SchemaExtensions
-	e_AccessControlPolicyList_member                       smithy.SchemaExtensions
-	eActionCode                                            smithy.SchemaExtensions
-	eActionCode_ArchiveRetrieval                           smithy.SchemaExtensions
-	eActionCode_InventoryRetrieval                         smithy.SchemaExtensions
-	eActionCode_Select                                     smithy.SchemaExtensions
-	e_boolean                                              smithy.SchemaExtensions
-	eCannedACL                                             smithy.SchemaExtensions
-	eCannedACL_Private                                     smithy.SchemaExtensions
-	eCannedACL_PublicRead                                  smithy.SchemaExtensions
-	eCannedACL_PublicReadWrite                             smithy.SchemaExtensions
-	eCannedACL_AwsExecRead                                 smithy.SchemaExtensions
-	eCannedACL_AuthenticatedRead                           smithy.SchemaExtensions
-	eCannedACL_BucketOwnerRead                             smithy.SchemaExtensions
-	eCannedACL_BucketOwnerFullControl                      smithy.SchemaExtensions
-	eCSVInput                                              smithy.SchemaExtensions
-	eCSVInput_FileHeaderInfo                               smithy.SchemaExtensions
-	eCSVInput_Comments                                     smithy.SchemaExtensions
-	eCSVInput_QuoteEscapeCharacter                         smithy.SchemaExtensions
-	eCSVInput_RecordDelimiter                              smithy.SchemaExtensions
-	eCSVInput_FieldDelimiter                               smithy.SchemaExtensions
-	eCSVInput_QuoteCharacter                               smithy.SchemaExtensions
-	eCSVOutput                                             smithy.SchemaExtensions
-	eCSVOutput_QuoteFields                                 smithy.SchemaExtensions
-	eCSVOutput_QuoteEscapeCharacter                        smithy.SchemaExtensions
-	eCSVOutput_RecordDelimiter                             smithy.SchemaExtensions
-	eCSVOutput_FieldDelimiter                              smithy.SchemaExtensions
-	eCSVOutput_QuoteCharacter                              smithy.SchemaExtensions
-	eDataRetrievalPolicy                                   smithy.SchemaExtensions
-	eDataRetrievalPolicy_Rules                             smithy.SchemaExtensions
-	eDataRetrievalRule                                     smithy.SchemaExtensions
-	eDataRetrievalRule_Strategy                            smithy.SchemaExtensions
-	eDataRetrievalRule_BytesPerHour                        smithy.SchemaExtensions
-	e_DataRetrievalRulesList                               smithy.SchemaExtensions
-	e_DataRetrievalRulesList_member                        smithy.SchemaExtensions
-	e_DateTime                                             smithy.SchemaExtensions
-	eDescribeVaultOutput                                   smithy.SchemaExtensions
-	eDescribeVaultOutput_VaultARN                          smithy.SchemaExtensions
-	eDescribeVaultOutput_VaultName                         smithy.SchemaExtensions
-	eDescribeVaultOutput_CreationDate                      smithy.SchemaExtensions
-	eDescribeVaultOutput_LastInventoryDate                 smithy.SchemaExtensions
-	eDescribeVaultOutput_NumberOfArchives                  smithy.SchemaExtensions
-	eDescribeVaultOutput_SizeInBytes                       smithy.SchemaExtensions
-	eEncryption                                            smithy.SchemaExtensions
-	eEncryption_EncryptionType                             smithy.SchemaExtensions
-	eEncryption_KMSKeyId                                   smithy.SchemaExtensions
-	eEncryption_KMSContext                                 smithy.SchemaExtensions
-	eEncryptionType                                        smithy.SchemaExtensions
-	eEncryptionType_KMS                                    smithy.SchemaExtensions
-	eEncryptionType_S3                                     smithy.SchemaExtensions
-	eExpressionType                                        smithy.SchemaExtensions
-	eExpressionType_SQL                                    smithy.SchemaExtensions
-	eFileHeaderInfo                                        smithy.SchemaExtensions
-	eFileHeaderInfo_Use                                    smithy.SchemaExtensions
-	eFileHeaderInfo_Ignore                                 smithy.SchemaExtensions
-	eFileHeaderInfo_None                                   smithy.SchemaExtensions
-	eGlacierJobDescription                                 smithy.SchemaExtensions
-	eGlacierJobDescription_JobId                           smithy.SchemaExtensions
-	eGlacierJobDescription_JobDescription                  smithy.SchemaExtensions
-	eGlacierJobDescription_Action                          smithy.SchemaExtensions
-	eGlacierJobDescription_ArchiveId                       smithy.SchemaExtensions
-	eGlacierJobDescription_VaultARN                        smithy.SchemaExtensions
-	eGlacierJobDescription_CreationDate                    smithy.SchemaExtensions
-	eGlacierJobDescription_Completed                       smithy.SchemaExtensions
-	eGlacierJobDescription_StatusCode                      smithy.SchemaExtensions
-	eGlacierJobDescription_StatusMessage                   smithy.SchemaExtensions
-	eGlacierJobDescription_ArchiveSizeInBytes              smithy.SchemaExtensions
-	eGlacierJobDescription_InventorySizeInBytes            smithy.SchemaExtensions
-	eGlacierJobDescription_SNSTopic                        smithy.SchemaExtensions
-	eGlacierJobDescription_CompletionDate                  smithy.SchemaExtensions
-	eGlacierJobDescription_SHA256TreeHash                  smithy.SchemaExtensions
-	eGlacierJobDescription_ArchiveSHA256TreeHash           smithy.SchemaExtensions
-	eGlacierJobDescription_RetrievalByteRange              smithy.SchemaExtensions
-	eGlacierJobDescription_Tier                            smithy.SchemaExtensions
-	eGlacierJobDescription_InventoryRetrievalParameters    smithy.SchemaExtensions
-	eGlacierJobDescription_JobOutputPath                   smithy.SchemaExtensions
-	eGlacierJobDescription_SelectParameters                smithy.SchemaExtensions
-	eGlacierJobDescription_OutputLocation                  smithy.SchemaExtensions
-	eGrant                                                 smithy.SchemaExtensions
-	eGrant_Grantee                                         smithy.SchemaExtensions
-	eGrant_Permission                                      smithy.SchemaExtensions
-	eGrantee                                               smithy.SchemaExtensions
-	eGrantee_Type                                          smithy.SchemaExtensions
-	eGrantee_DisplayName                                   smithy.SchemaExtensions
-	eGrantee_URI                                           smithy.SchemaExtensions
-	eGrantee_ID                                            smithy.SchemaExtensions
-	eGrantee_EmailAddress                                  smithy.SchemaExtensions
-	e_hashmap                                              smithy.SchemaExtensions
-	e_hashmap_key                                          smithy.SchemaExtensions
-	e_hashmap_value                                        smithy.SchemaExtensions
-	e_httpstatus                                           smithy.SchemaExtensions
-	eInputSerialization                                    smithy.SchemaExtensions
-	eInputSerialization_csv                                smithy.SchemaExtensions
-	eInsufficientCapacityException                         smithy.SchemaExtensions
-	eInsufficientCapacityException_type                    smithy.SchemaExtensions
-	eInsufficientCapacityException_code                    smithy.SchemaExtensions
-	eInsufficientCapacityException_message                 smithy.SchemaExtensions
-	eInvalidParameterValueException                        smithy.SchemaExtensions
-	eInvalidParameterValueException_type                   smithy.SchemaExtensions
-	eInvalidParameterValueException_code                   smithy.SchemaExtensions
-	eInvalidParameterValueException_message                smithy.SchemaExtensions
-	eInventoryRetrievalJobDescription                      smithy.SchemaExtensions
-	eInventoryRetrievalJobDescription_Format               smithy.SchemaExtensions
-	eInventoryRetrievalJobDescription_StartDate            smithy.SchemaExtensions
-	eInventoryRetrievalJobDescription_EndDate              smithy.SchemaExtensions
-	eInventoryRetrievalJobDescription_Limit                smithy.SchemaExtensions
-	eInventoryRetrievalJobDescription_Marker               smithy.SchemaExtensions
-	eInventoryRetrievalJobInput                            smithy.SchemaExtensions
-	eInventoryRetrievalJobInput_StartDate                  smithy.SchemaExtensions
-	eInventoryRetrievalJobInput_EndDate                    smithy.SchemaExtensions
-	eInventoryRetrievalJobInput_Limit                      smithy.SchemaExtensions
-	eInventoryRetrievalJobInput_Marker                     smithy.SchemaExtensions
-	e_JobList                                              smithy.SchemaExtensions
-	e_JobList_member                                       smithy.SchemaExtensions
-	eJobParameters                                         smithy.SchemaExtensions
-	eJobParameters_Format                                  smithy.SchemaExtensions
-	eJobParameters_Type                                    smithy.SchemaExtensions
-	eJobParameters_ArchiveId                               smithy.SchemaExtensions
-	eJobParameters_Description                             smithy.SchemaExtensions
-	eJobParameters_SNSTopic                                smithy.SchemaExtensions
-	eJobParameters_RetrievalByteRange                      smithy.SchemaExtensions
-	eJobParameters_Tier                                    smithy.SchemaExtensions
-	eJobParameters_InventoryRetrievalParameters            smithy.SchemaExtensions
-	eJobParameters_SelectParameters                        smithy.SchemaExtensions
-	eJobParameters_OutputLocation                          smithy.SchemaExtensions
-	eLimitExceededException                                smithy.SchemaExtensions
-	eLimitExceededException_type                           smithy.SchemaExtensions
-	eLimitExceededException_code                           smithy.SchemaExtensions
-	eLimitExceededException_message                        smithy.SchemaExtensions
-	e_long                                                 smithy.SchemaExtensions
-	eMissingParameterValueException                        smithy.SchemaExtensions
-	eMissingParameterValueException_type                   smithy.SchemaExtensions
-	eMissingParameterValueException_code                   smithy.SchemaExtensions
-	eMissingParameterValueException_message                smithy.SchemaExtensions
-	eNoLongerSupportedException                            smithy.SchemaExtensions
-	eNoLongerSupportedException_type                       smithy.SchemaExtensions
-	eNoLongerSupportedException_code                       smithy.SchemaExtensions
-	eNoLongerSupportedException_message                    smithy.SchemaExtensions
-	e_NotificationEventList                                smithy.SchemaExtensions
-	e_NotificationEventList_member                         smithy.SchemaExtensions
-	e_NullableLong                                         smithy.SchemaExtensions
-	eOutputLocation                                        smithy.SchemaExtensions
-	eOutputLocation_S3                                     smithy.SchemaExtensions
-	eOutputSerialization                                   smithy.SchemaExtensions
-	eOutputSerialization_csv                               smithy.SchemaExtensions
-	e_PartList                                             smithy.SchemaExtensions
-	e_PartList_member                                      smithy.SchemaExtensions
-	ePartListElement                                       smithy.SchemaExtensions
-	ePartListElement_RangeInBytes                          smithy.SchemaExtensions
-	ePartListElement_SHA256TreeHash                        smithy.SchemaExtensions
-	ePermission                                            smithy.SchemaExtensions
-	ePermission_FULL_CONTROL                               smithy.SchemaExtensions
-	ePermission_WRITE                                      smithy.SchemaExtensions
-	ePermission_WRITE_ACP                                  smithy.SchemaExtensions
-	ePermission_READ                                       smithy.SchemaExtensions
-	ePermission_READ_ACP                                   smithy.SchemaExtensions
-	ePolicyEnforcedException                               smithy.SchemaExtensions
-	ePolicyEnforcedException_type                          smithy.SchemaExtensions
-	ePolicyEnforcedException_code                          smithy.SchemaExtensions
-	ePolicyEnforcedException_message                       smithy.SchemaExtensions
-	eProvisionedCapacityDescription                        smithy.SchemaExtensions
-	eProvisionedCapacityDescription_CapacityId             smithy.SchemaExtensions
-	eProvisionedCapacityDescription_StartDate              smithy.SchemaExtensions
-	eProvisionedCapacityDescription_ExpirationDate         smithy.SchemaExtensions
-	e_ProvisionedCapacityList                              smithy.SchemaExtensions
-	e_ProvisionedCapacityList_member                       smithy.SchemaExtensions
-	eQuoteFields                                           smithy.SchemaExtensions
-	eQuoteFields_Always                                    smithy.SchemaExtensions
-	eQuoteFields_AsNeeded                                  smithy.SchemaExtensions
-	eRequestTimeoutException                               smithy.SchemaExtensions
-	eRequestTimeoutException_type                          smithy.SchemaExtensions
-	eRequestTimeoutException_code                          smithy.SchemaExtensions
-	eRequestTimeoutException_message                       smithy.SchemaExtensions
-	eResourceNotFoundException                             smithy.SchemaExtensions
-	eResourceNotFoundException_type                        smithy.SchemaExtensions
-	eResourceNotFoundException_code                        smithy.SchemaExtensions
-	eResourceNotFoundException_message                     smithy.SchemaExtensions
-	eS3Location                                            smithy.SchemaExtensions
-	eS3Location_BucketName                                 smithy.SchemaExtensions
-	eS3Location_Prefix                                     smithy.SchemaExtensions
-	eS3Location_Encryption                                 smithy.SchemaExtensions
-	eS3Location_CannedACL                                  smithy.SchemaExtensions
-	eS3Location_AccessControlList                          smithy.SchemaExtensions
-	eS3Location_Tagging                                    smithy.SchemaExtensions
-	eS3Location_UserMetadata                               smithy.SchemaExtensions
-	eS3Location_StorageClass                               smithy.SchemaExtensions
-	eSelectParameters                                      smithy.SchemaExtensions
-	eSelectParameters_InputSerialization                   smithy.SchemaExtensions
-	eSelectParameters_ExpressionType                       smithy.SchemaExtensions
-	eSelectParameters_Expression                           smithy.SchemaExtensions
-	eSelectParameters_OutputSerialization                  smithy.SchemaExtensions
-	eServiceUnavailableException                           smithy.SchemaExtensions
-	eServiceUnavailableException_type                      smithy.SchemaExtensions
-	eServiceUnavailableException_code                      smithy.SchemaExtensions
-	eServiceUnavailableException_message                   smithy.SchemaExtensions
-	e_Size                                                 smithy.SchemaExtensions
-	eStatusCode                                            smithy.SchemaExtensions
-	eStatusCode_InProgress                                 smithy.SchemaExtensions
-	eStatusCode_Succeeded                                  smithy.SchemaExtensions
-	eStatusCode_Failed                                     smithy.SchemaExtensions
-	eStorageClass                                          smithy.SchemaExtensions
-	eStorageClass_Standard                                 smithy.SchemaExtensions
-	eStorageClass_ReducedRedundancy                        smithy.SchemaExtensions
-	eStorageClass_StandardInfrequentAccess                 smithy.SchemaExtensions
-	e_Stream                                               smithy.SchemaExtensions
-	e_string                                               smithy.SchemaExtensions
-	e_TagKey                                               smithy.SchemaExtensions
-	e_TagKeyList                                           smithy.SchemaExtensions
-	e_TagKeyList_member                                    smithy.SchemaExtensions
-	e_TagMap                                               smithy.SchemaExtensions
-	e_TagMap_key                                           smithy.SchemaExtensions
-	e_TagMap_value                                         smithy.SchemaExtensions
-	e_TagValue                                             smithy.SchemaExtensions
-	eType                                                  smithy.SchemaExtensions
-	eType_AmazonCustomerByEmail                            smithy.SchemaExtensions
-	eType_CanonicalUser                                    smithy.SchemaExtensions
-	eType_Group                                            smithy.SchemaExtensions
-	eUploadListElement                                     smithy.SchemaExtensions
-	eUploadListElement_MultipartUploadId                   smithy.SchemaExtensions
-	eUploadListElement_VaultARN                            smithy.SchemaExtensions
-	eUploadListElement_ArchiveDescription                  smithy.SchemaExtensions
-	eUploadListElement_PartSizeInBytes                     smithy.SchemaExtensions
-	eUploadListElement_CreationDate                        smithy.SchemaExtensions
-	e_UploadsList                                          smithy.SchemaExtensions
-	e_UploadsList_member                                   smithy.SchemaExtensions
-	eVaultAccessPolicy                                     smithy.SchemaExtensions
-	eVaultAccessPolicy_Policy                              smithy.SchemaExtensions
-	e_VaultList                                            smithy.SchemaExtensions
-	e_VaultList_member                                     smithy.SchemaExtensions
-	eVaultLockPolicy                                       smithy.SchemaExtensions
-	eVaultLockPolicy_Policy                                smithy.SchemaExtensions
-	eVaultNotificationConfig                               smithy.SchemaExtensions
-	eVaultNotificationConfig_SNSTopic                      smithy.SchemaExtensions
-	eVaultNotificationConfig_Events                        smithy.SchemaExtensions
-	eAbortMultipartUploadInput                             smithy.SchemaExtensions
-	eAbortMultipartUploadInput_accountId                   smithy.SchemaExtensions
-	eAbortMultipartUploadInput_vaultName                   smithy.SchemaExtensions
-	eAbortMultipartUploadInput_uploadId                    smithy.SchemaExtensions
-	eAbortVaultLockInput                                   smithy.SchemaExtensions
-	eAbortVaultLockInput_accountId                         smithy.SchemaExtensions
-	eAbortVaultLockInput_vaultName                         smithy.SchemaExtensions
-	eAddTagsToVaultInput                                   smithy.SchemaExtensions
-	eAddTagsToVaultInput_accountId                         smithy.SchemaExtensions
-	eAddTagsToVaultInput_vaultName                         smithy.SchemaExtensions
-	eAddTagsToVaultInput_Tags                              smithy.SchemaExtensions
-	eCompleteMultipartUploadInput                          smithy.SchemaExtensions
-	eCompleteMultipartUploadInput_accountId                smithy.SchemaExtensions
-	eCompleteMultipartUploadInput_vaultName                smithy.SchemaExtensions
-	eCompleteMultipartUploadInput_uploadId                 smithy.SchemaExtensions
-	eCompleteMultipartUploadInput_archiveSize              smithy.SchemaExtensions
-	eCompleteMultipartUploadInput_checksum                 smithy.SchemaExtensions
-	eArchiveCreationOutput                                 smithy.SchemaExtensions
-	eArchiveCreationOutput_location                        smithy.SchemaExtensions
-	eArchiveCreationOutput_checksum                        smithy.SchemaExtensions
-	eArchiveCreationOutput_archiveId                       smithy.SchemaExtensions
-	eCompleteVaultLockInput                                smithy.SchemaExtensions
-	eCompleteVaultLockInput_accountId                      smithy.SchemaExtensions
-	eCompleteVaultLockInput_vaultName                      smithy.SchemaExtensions
-	eCompleteVaultLockInput_lockId                         smithy.SchemaExtensions
-	eCreateVaultInput                                      smithy.SchemaExtensions
-	eCreateVaultInput_accountId                            smithy.SchemaExtensions
-	eCreateVaultInput_vaultName                            smithy.SchemaExtensions
-	eCreateVaultOutput                                     smithy.SchemaExtensions
-	eCreateVaultOutput_location                            smithy.SchemaExtensions
-	eDeleteArchiveInput                                    smithy.SchemaExtensions
-	eDeleteArchiveInput_accountId                          smithy.SchemaExtensions
-	eDeleteArchiveInput_vaultName                          smithy.SchemaExtensions
-	eDeleteArchiveInput_archiveId                          smithy.SchemaExtensions
-	eDeleteVaultAccessPolicyInput                          smithy.SchemaExtensions
-	eDeleteVaultAccessPolicyInput_accountId                smithy.SchemaExtensions
-	eDeleteVaultAccessPolicyInput_vaultName                smithy.SchemaExtensions
-	eDeleteVaultInput                                      smithy.SchemaExtensions
-	eDeleteVaultInput_accountId                            smithy.SchemaExtensions
-	eDeleteVaultInput_vaultName                            smithy.SchemaExtensions
-	eDeleteVaultNotificationsInput                         smithy.SchemaExtensions
-	eDeleteVaultNotificationsInput_accountId               smithy.SchemaExtensions
-	eDeleteVaultNotificationsInput_vaultName               smithy.SchemaExtensions
-	eDescribeJobInput                                      smithy.SchemaExtensions
-	eDescribeJobInput_accountId                            smithy.SchemaExtensions
-	eDescribeJobInput_vaultName                            smithy.SchemaExtensions
-	eDescribeJobInput_jobId                                smithy.SchemaExtensions
-	eDescribeVaultInput                                    smithy.SchemaExtensions
-	eDescribeVaultInput_accountId                          smithy.SchemaExtensions
-	eDescribeVaultInput_vaultName                          smithy.SchemaExtensions
-	eGetDataRetrievalPolicyInput                           smithy.SchemaExtensions
-	eGetDataRetrievalPolicyInput_accountId                 smithy.SchemaExtensions
-	eGetDataRetrievalPolicyOutput                          smithy.SchemaExtensions
-	eGetDataRetrievalPolicyOutput_Policy                   smithy.SchemaExtensions
-	eGetJobOutputInput                                     smithy.SchemaExtensions
-	eGetJobOutputInput_accountId                           smithy.SchemaExtensions
-	eGetJobOutputInput_vaultName                           smithy.SchemaExtensions
-	eGetJobOutputInput_jobId                               smithy.SchemaExtensions
-	eGetJobOutputInput_range                               smithy.SchemaExtensions
-	eGetJobOutputOutput                                    smithy.SchemaExtensions
-	eGetJobOutputOutput_body                               smithy.SchemaExtensions
-	eGetJobOutputOutput_checksum                           smithy.SchemaExtensions
-	eGetJobOutputOutput_status                             smithy.SchemaExtensions
-	eGetJobOutputOutput_contentRange                       smithy.SchemaExtensions
-	eGetJobOutputOutput_acceptRanges                       smithy.SchemaExtensions
-	eGetJobOutputOutput_contentType                        smithy.SchemaExtensions
-	eGetJobOutputOutput_archiveDescription                 smithy.SchemaExtensions
-	eGetVaultAccessPolicyInput                             smithy.SchemaExtensions
-	eGetVaultAccessPolicyInput_accountId                   smithy.SchemaExtensions
-	eGetVaultAccessPolicyInput_vaultName                   smithy.SchemaExtensions
-	eGetVaultAccessPolicyOutput                            smithy.SchemaExtensions
-	eGetVaultAccessPolicyOutput_policy                     smithy.SchemaExtensions
-	eGetVaultLockInput                                     smithy.SchemaExtensions
-	eGetVaultLockInput_accountId                           smithy.SchemaExtensions
-	eGetVaultLockInput_vaultName                           smithy.SchemaExtensions
-	eGetVaultLockOutput                                    smithy.SchemaExtensions
-	eGetVaultLockOutput_Policy                             smithy.SchemaExtensions
-	eGetVaultLockOutput_State                              smithy.SchemaExtensions
-	eGetVaultLockOutput_ExpirationDate                     smithy.SchemaExtensions
-	eGetVaultLockOutput_CreationDate                       smithy.SchemaExtensions
-	eGetVaultNotificationsInput                            smithy.SchemaExtensions
-	eGetVaultNotificationsInput_accountId                  smithy.SchemaExtensions
-	eGetVaultNotificationsInput_vaultName                  smithy.SchemaExtensions
-	eGetVaultNotificationsOutput                           smithy.SchemaExtensions
-	eGetVaultNotificationsOutput_vaultNotificationConfig   smithy.SchemaExtensions
-	eInitiateJobInput                                      smithy.SchemaExtensions
-	eInitiateJobInput_accountId                            smithy.SchemaExtensions
-	eInitiateJobInput_vaultName                            smithy.SchemaExtensions
-	eInitiateJobInput_jobParameters                        smithy.SchemaExtensions
-	eInitiateJobOutput                                     smithy.SchemaExtensions
-	eInitiateJobOutput_location                            smithy.SchemaExtensions
-	eInitiateJobOutput_jobId                               smithy.SchemaExtensions
-	eInitiateJobOutput_jobOutputPath                       smithy.SchemaExtensions
-	eInitiateMultipartUploadInput                          smithy.SchemaExtensions
-	eInitiateMultipartUploadInput_accountId                smithy.SchemaExtensions
-	eInitiateMultipartUploadInput_vaultName                smithy.SchemaExtensions
-	eInitiateMultipartUploadInput_archiveDescription       smithy.SchemaExtensions
-	eInitiateMultipartUploadInput_partSize                 smithy.SchemaExtensions
-	eInitiateMultipartUploadOutput                         smithy.SchemaExtensions
-	eInitiateMultipartUploadOutput_location                smithy.SchemaExtensions
-	eInitiateMultipartUploadOutput_uploadId                smithy.SchemaExtensions
-	eInitiateVaultLockInput                                smithy.SchemaExtensions
-	eInitiateVaultLockInput_accountId                      smithy.SchemaExtensions
-	eInitiateVaultLockInput_vaultName                      smithy.SchemaExtensions
-	eInitiateVaultLockInput_policy                         smithy.SchemaExtensions
-	eInitiateVaultLockOutput                               smithy.SchemaExtensions
-	eInitiateVaultLockOutput_lockId                        smithy.SchemaExtensions
-	eListJobsInput                                         smithy.SchemaExtensions
-	eListJobsInput_accountId                               smithy.SchemaExtensions
-	eListJobsInput_vaultName                               smithy.SchemaExtensions
-	eListJobsInput_limit                                   smithy.SchemaExtensions
-	eListJobsInput_marker                                  smithy.SchemaExtensions
-	eListJobsInput_statuscode                              smithy.SchemaExtensions
-	eListJobsInput_completed                               smithy.SchemaExtensions
-	eListJobsOutput                                        smithy.SchemaExtensions
-	eListJobsOutput_JobList                                smithy.SchemaExtensions
-	eListJobsOutput_Marker                                 smithy.SchemaExtensions
-	eListMultipartUploadsInput                             smithy.SchemaExtensions
-	eListMultipartUploadsInput_accountId                   smithy.SchemaExtensions
-	eListMultipartUploadsInput_vaultName                   smithy.SchemaExtensions
-	eListMultipartUploadsInput_limit                       smithy.SchemaExtensions
-	eListMultipartUploadsInput_marker                      smithy.SchemaExtensions
-	eListMultipartUploadsOutput                            smithy.SchemaExtensions
-	eListMultipartUploadsOutput_UploadsList                smithy.SchemaExtensions
-	eListMultipartUploadsOutput_Marker                     smithy.SchemaExtensions
-	eListPartsInput                                        smithy.SchemaExtensions
-	eListPartsInput_accountId                              smithy.SchemaExtensions
-	eListPartsInput_vaultName                              smithy.SchemaExtensions
-	eListPartsInput_uploadId                               smithy.SchemaExtensions
-	eListPartsInput_marker                                 smithy.SchemaExtensions
-	eListPartsInput_limit                                  smithy.SchemaExtensions
-	eListPartsOutput                                       smithy.SchemaExtensions
-	eListPartsOutput_MultipartUploadId                     smithy.SchemaExtensions
-	eListPartsOutput_VaultARN                              smithy.SchemaExtensions
-	eListPartsOutput_ArchiveDescription                    smithy.SchemaExtensions
-	eListPartsOutput_PartSizeInBytes                       smithy.SchemaExtensions
-	eListPartsOutput_CreationDate                          smithy.SchemaExtensions
-	eListPartsOutput_Parts                                 smithy.SchemaExtensions
-	eListPartsOutput_Marker                                smithy.SchemaExtensions
-	eListProvisionedCapacityInput                          smithy.SchemaExtensions
-	eListProvisionedCapacityInput_accountId                smithy.SchemaExtensions
-	eListProvisionedCapacityOutput                         smithy.SchemaExtensions
-	eListProvisionedCapacityOutput_ProvisionedCapacityList smithy.SchemaExtensions
-	eListTagsForVaultInput                                 smithy.SchemaExtensions
-	eListTagsForVaultInput_accountId                       smithy.SchemaExtensions
-	eListTagsForVaultInput_vaultName                       smithy.SchemaExtensions
-	eListTagsForVaultOutput                                smithy.SchemaExtensions
-	eListTagsForVaultOutput_Tags                           smithy.SchemaExtensions
-	eListVaultsInput                                       smithy.SchemaExtensions
-	eListVaultsInput_accountId                             smithy.SchemaExtensions
-	eListVaultsInput_marker                                smithy.SchemaExtensions
-	eListVaultsInput_limit                                 smithy.SchemaExtensions
-	eListVaultsOutput                                      smithy.SchemaExtensions
-	eListVaultsOutput_VaultList                            smithy.SchemaExtensions
-	eListVaultsOutput_Marker                               smithy.SchemaExtensions
-	ePurchaseProvisionedCapacityInput                      smithy.SchemaExtensions
-	ePurchaseProvisionedCapacityInput_accountId            smithy.SchemaExtensions
-	ePurchaseProvisionedCapacityOutput                     smithy.SchemaExtensions
-	ePurchaseProvisionedCapacityOutput_capacityId          smithy.SchemaExtensions
-	eRemoveTagsFromVaultInput                              smithy.SchemaExtensions
-	eRemoveTagsFromVaultInput_accountId                    smithy.SchemaExtensions
-	eRemoveTagsFromVaultInput_vaultName                    smithy.SchemaExtensions
-	eRemoveTagsFromVaultInput_TagKeys                      smithy.SchemaExtensions
-	eSetDataRetrievalPolicyInput                           smithy.SchemaExtensions
-	eSetDataRetrievalPolicyInput_accountId                 smithy.SchemaExtensions
-	eSetDataRetrievalPolicyInput_Policy                    smithy.SchemaExtensions
-	eSetVaultAccessPolicyInput                             smithy.SchemaExtensions
-	eSetVaultAccessPolicyInput_accountId                   smithy.SchemaExtensions
-	eSetVaultAccessPolicyInput_vaultName                   smithy.SchemaExtensions
-	eSetVaultAccessPolicyInput_policy                      smithy.SchemaExtensions
-	eSetVaultNotificationsInput                            smithy.SchemaExtensions
-	eSetVaultNotificationsInput_accountId                  smithy.SchemaExtensions
-	eSetVaultNotificationsInput_vaultName                  smithy.SchemaExtensions
-	eSetVaultNotificationsInput_vaultNotificationConfig    smithy.SchemaExtensions
-	eUploadArchiveInput                                    smithy.SchemaExtensions
-	eUploadArchiveInput_vaultName                          smithy.SchemaExtensions
-	eUploadArchiveInput_accountId                          smithy.SchemaExtensions
-	eUploadArchiveInput_archiveDescription                 smithy.SchemaExtensions
-	eUploadArchiveInput_checksum                           smithy.SchemaExtensions
-	eUploadArchiveInput_body                               smithy.SchemaExtensions
-	eUploadMultipartPartInput                              smithy.SchemaExtensions
-	eUploadMultipartPartInput_accountId                    smithy.SchemaExtensions
-	eUploadMultipartPartInput_vaultName                    smithy.SchemaExtensions
-	eUploadMultipartPartInput_uploadId                     smithy.SchemaExtensions
-	eUploadMultipartPartInput_checksum                     smithy.SchemaExtensions
-	eUploadMultipartPartInput_range                        smithy.SchemaExtensions
-	eUploadMultipartPartInput_body                         smithy.SchemaExtensions
-	eUploadMultipartPartOutput                             smithy.SchemaExtensions
-	eUploadMultipartPartOutput_checksum                    smithy.SchemaExtensions
+const ns = "com.amazonaws.glacier"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iAbortMultipartUpload              = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "AbortMultipartUpload"}
-	iAbortVaultLock                    = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "AbortVaultLock"}
-	iAddTagsToVault                    = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "AddTagsToVault"}
-	iCompleteMultipartUpload           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "CompleteMultipartUpload"}
-	iCompleteVaultLock                 = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "CompleteVaultLock"}
-	iCreateVault                       = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "CreateVault"}
-	iDeleteArchive                     = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DeleteArchive"}
-	iDeleteVault                       = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DeleteVault"}
-	iDeleteVaultAccessPolicy           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DeleteVaultAccessPolicy"}
-	iDeleteVaultNotifications          = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DeleteVaultNotifications"}
-	iDescribeJob                       = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DescribeJob"}
-	iDescribeVault                     = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DescribeVault"}
-	iGetDataRetrievalPolicy            = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetDataRetrievalPolicy"}
-	iGetJobOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetJobOutput"}
-	iGetVaultAccessPolicy              = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetVaultAccessPolicy"}
-	iGetVaultLock                      = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetVaultLock"}
-	iGetVaultNotifications             = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetVaultNotifications"}
-	iInitiateJob                       = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InitiateJob"}
-	iInitiateMultipartUpload           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InitiateMultipartUpload"}
-	iInitiateVaultLock                 = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InitiateVaultLock"}
-	iListJobs                          = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListJobs"}
-	iListMultipartUploads              = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListMultipartUploads"}
-	iListParts                         = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListParts"}
-	iListProvisionedCapacity           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListProvisionedCapacity"}
-	iListTagsForVault                  = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListTagsForVault"}
-	iListVaults                        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListVaults"}
-	iPurchaseProvisionedCapacity       = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "PurchaseProvisionedCapacity"}
-	iRemoveTagsFromVault               = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "RemoveTagsFromVault"}
-	iSetDataRetrievalPolicy            = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "SetDataRetrievalPolicy"}
-	iSetVaultAccessPolicy              = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "SetVaultAccessPolicy"}
-	iSetVaultNotifications             = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "SetVaultNotifications"}
-	iUploadArchive                     = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "UploadArchive"}
-	iUploadMultipartPart               = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "UploadMultipartPart"}
-	i_Glacier                          = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "Glacier"}
-	i_AccessControlPolicyList          = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "AccessControlPolicyList"}
-	iActionCode                        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ActionCode"}
-	i_boolean                          = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "boolean"}
-	iCannedACL                         = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "CannedACL"}
-	iCSVInput                          = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "CSVInput"}
-	iCSVOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "CSVOutput"}
-	iDataRetrievalPolicy               = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DataRetrievalPolicy"}
-	iDataRetrievalRule                 = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DataRetrievalRule"}
-	i_DataRetrievalRulesList           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DataRetrievalRulesList"}
-	i_DateTime                         = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DateTime"}
-	iDescribeVaultOutput               = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DescribeVaultOutput"}
-	iEncryption                        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "Encryption"}
-	iEncryptionType                    = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "EncryptionType"}
-	iExpressionType                    = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ExpressionType"}
-	iFileHeaderInfo                    = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "FileHeaderInfo"}
-	iGlacierJobDescription             = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GlacierJobDescription"}
-	iGrant                             = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "Grant"}
-	iGrantee                           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "Grantee"}
-	i_hashmap                          = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "hashmap"}
-	i_httpstatus                       = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "httpstatus"}
-	iInputSerialization                = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InputSerialization"}
-	iInsufficientCapacityException     = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InsufficientCapacityException"}
-	iInvalidParameterValueException    = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InvalidParameterValueException"}
-	iInventoryRetrievalJobDescription  = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InventoryRetrievalJobDescription"}
-	iInventoryRetrievalJobInput        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InventoryRetrievalJobInput"}
-	i_JobList                          = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "JobList"}
-	iJobParameters                     = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "JobParameters"}
-	iLimitExceededException            = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "LimitExceededException"}
-	i_long                             = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "long"}
-	iMissingParameterValueException    = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "MissingParameterValueException"}
-	iNoLongerSupportedException        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "NoLongerSupportedException"}
-	i_NotificationEventList            = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "NotificationEventList"}
-	i_NullableLong                     = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "NullableLong"}
-	iOutputLocation                    = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "OutputLocation"}
-	iOutputSerialization               = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "OutputSerialization"}
-	i_PartList                         = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "PartList"}
-	iPartListElement                   = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "PartListElement"}
-	iPermission                        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "Permission"}
-	iPolicyEnforcedException           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "PolicyEnforcedException"}
-	iProvisionedCapacityDescription    = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ProvisionedCapacityDescription"}
-	i_ProvisionedCapacityList          = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ProvisionedCapacityList"}
-	iQuoteFields                       = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "QuoteFields"}
-	iRequestTimeoutException           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "RequestTimeoutException"}
-	iResourceNotFoundException         = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ResourceNotFoundException"}
-	iS3Location                        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "S3Location"}
-	iSelectParameters                  = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "SelectParameters"}
-	iServiceUnavailableException       = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ServiceUnavailableException"}
-	i_Size                             = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "Size"}
-	iStatusCode                        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "StatusCode"}
-	iStorageClass                      = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "StorageClass"}
-	i_Stream                           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "Stream"}
-	i_string                           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "string"}
-	i_TagKey                           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "TagKey"}
-	i_TagKeyList                       = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "TagKeyList"}
-	i_TagMap                           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "TagMap"}
-	i_TagValue                         = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "TagValue"}
-	iType                              = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "Type"}
-	iUploadListElement                 = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "UploadListElement"}
-	i_UploadsList                      = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "UploadsList"}
-	iVaultAccessPolicy                 = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "VaultAccessPolicy"}
-	i_VaultList                        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "VaultList"}
-	iVaultLockPolicy                   = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "VaultLockPolicy"}
-	iVaultNotificationConfig           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "VaultNotificationConfig"}
-	iAbortMultipartUploadInput         = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "AbortMultipartUploadInput"}
-	iAbortVaultLockInput               = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "AbortVaultLockInput"}
-	iAddTagsToVaultInput               = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "AddTagsToVaultInput"}
-	iCompleteMultipartUploadInput      = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "CompleteMultipartUploadInput"}
-	iArchiveCreationOutput             = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ArchiveCreationOutput"}
-	iCompleteVaultLockInput            = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "CompleteVaultLockInput"}
-	iCreateVaultInput                  = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "CreateVaultInput"}
-	iCreateVaultOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "CreateVaultOutput"}
-	iDeleteArchiveInput                = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DeleteArchiveInput"}
-	iDeleteVaultAccessPolicyInput      = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DeleteVaultAccessPolicyInput"}
-	iDeleteVaultInput                  = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DeleteVaultInput"}
-	iDeleteVaultNotificationsInput     = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DeleteVaultNotificationsInput"}
-	iDescribeJobInput                  = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DescribeJobInput"}
-	iDescribeVaultInput                = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "DescribeVaultInput"}
-	iGetDataRetrievalPolicyInput       = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetDataRetrievalPolicyInput"}
-	iGetDataRetrievalPolicyOutput      = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetDataRetrievalPolicyOutput"}
-	iGetJobOutputInput                 = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetJobOutputInput"}
-	iGetJobOutputOutput                = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetJobOutputOutput"}
-	iGetVaultAccessPolicyInput         = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetVaultAccessPolicyInput"}
-	iGetVaultAccessPolicyOutput        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetVaultAccessPolicyOutput"}
-	iGetVaultLockInput                 = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetVaultLockInput"}
-	iGetVaultLockOutput                = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetVaultLockOutput"}
-	iGetVaultNotificationsInput        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetVaultNotificationsInput"}
-	iGetVaultNotificationsOutput       = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "GetVaultNotificationsOutput"}
-	iInitiateJobInput                  = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InitiateJobInput"}
-	iInitiateJobOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InitiateJobOutput"}
-	iInitiateMultipartUploadInput      = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InitiateMultipartUploadInput"}
-	iInitiateMultipartUploadOutput     = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InitiateMultipartUploadOutput"}
-	iInitiateVaultLockInput            = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InitiateVaultLockInput"}
-	iInitiateVaultLockOutput           = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "InitiateVaultLockOutput"}
-	iListJobsInput                     = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListJobsInput"}
-	iListJobsOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListJobsOutput"}
-	iListMultipartUploadsInput         = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListMultipartUploadsInput"}
-	iListMultipartUploadsOutput        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListMultipartUploadsOutput"}
-	iListPartsInput                    = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListPartsInput"}
-	iListPartsOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListPartsOutput"}
-	iListProvisionedCapacityInput      = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListProvisionedCapacityInput"}
-	iListProvisionedCapacityOutput     = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListProvisionedCapacityOutput"}
-	iListTagsForVaultInput             = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListTagsForVaultInput"}
-	iListTagsForVaultOutput            = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListTagsForVaultOutput"}
-	iListVaultsInput                   = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListVaultsInput"}
-	iListVaultsOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "ListVaultsOutput"}
-	iPurchaseProvisionedCapacityInput  = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "PurchaseProvisionedCapacityInput"}
-	iPurchaseProvisionedCapacityOutput = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "PurchaseProvisionedCapacityOutput"}
-	iRemoveTagsFromVaultInput          = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "RemoveTagsFromVaultInput"}
-	iSetDataRetrievalPolicyInput       = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "SetDataRetrievalPolicyInput"}
-	iSetVaultAccessPolicyInput         = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "SetVaultAccessPolicyInput"}
-	iSetVaultNotificationsInput        = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "SetVaultNotificationsInput"}
-	iUploadArchiveInput                = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "UploadArchiveInput"}
-	iUploadMultipartPartInput          = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "UploadMultipartPartInput"}
-	iUploadMultipartPartOutput         = smithy.ShapeName{Namespace: "com.amazonaws.glacier", Name: "UploadMultipartPartOutput"}
-	pUnit                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pInteger                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e9ML2,
+	e0MKH,
+	e728o,
+	ePmr4,
+	exSPO,
+	emyI8,
+	euVVi,
+	esdGx,
+	e0Dmv,
+	enK0i,
+	eXl6W,
+	e98k8,
+	eVStn,
+	eULc3,
+	e6opf,
+	e7WDb,
+	eTyuS,
+	eBjGk,
+	eHFh5,
+	eenaR,
+	eveWg,
+	eJK2I,
+	eqA4N,
+	eEr69,
+	eDD3s,
+	err46,
+	eLVBy,
+	e9wTK,
+	ezl2Z,
+	eJwyr,
+	eUQXe,
+	eJaas,
+	eC9jY,
+	e6L4E,
+	eFvQ5, eNgZZ,
+	egitR, eL7RY, eECxw, etCRv,
+	er1Gn,
+	egrKK, eeeud, eslW1, eDI1m, eZS9c, e6KjE, eVmg0, e1IZ5,
+	eNGUi, exMQ7, eckhA, e6pHw, ed8kF, ewGl5, eTmgV,
+	eRdCw, eakJY, eUQuM, eWEuJ, eJm3Y, eBCDJ,
+	eY0V3, eAWW6,
+	e2NXx, e4tDV, eQzik,
+	eiyWV, eNKV3,
+	eQBxG,
+	eo8Kd, eUSZj, ekUeM, ergvy, eTMPE, ejgcn, ezds6,
+	eyPeB, eaJjK, ewjrc, eEOTD,
+	eg8Uk, e5zAH, ek3nU,
+	el0UV, eirfJ,
+	eTbMI, eHvmN, eUe8z, eoACx,
+	egpmb, eGpRV, eIGhB, eWQNl, eMdQW, e5qWj, eCgcH, e07qh, ePs6s, eoLWJ, eIBFi, e9HKv, ewYmG, e1aa6, ey8j9, eHe32, effFx, ebxkM, easj9, eNkhJ, exr6o, eGRAT,
+	ee7r4, ei41R, e4l42,
+	eWW4b, eRrtU, esNIw, ehDeE, eikzt, e5J1m,
+	eOEuA, e6fbh, evzqu,
+	eB7t4,
+	eudZO, e2Z78,
+	eRXPv, eu881, ejmKM, eDdon,
+	eKsSt, ewwty, eD7iS, ebwJ7,
+	ev3GK, eomWf, e6Pdb, eI8j7, eMWyt, eLY2M,
+	eGUQ5, evrpK, eDxSS, eHrwQ, ejVnJ,
+	eADT9, eE5fw,
+	eyQfi, eaRA2, eieh1, e7pYq, e6n3a, eDXol, eGOzq, eEbKS, eOMWV, eIIx0, ep5oH,
+	eeC8n, eZKqX, en1FP, ejZ9s,
+	ehHyw,
+	eYnqx, eEkYr, eMy5R, evdft,
+	e0YQn, eGblT, egz1s, exhlx,
+	eR2rC, elMKB,
+	engWi,
+	e3voc, eGVZe,
+	ex2xu, evjem,
+	ecMEM, eJiRX,
+	egvL6, ewcvZ, eQ5Dg,
+	eKCmR, eiekZ, eE0FC, eTfCB, e1v0b, etycT,
+	eheIF, en57W, em0PJ, eEmv2,
+	eENMj, eCHm9, ejX0H, ewO95,
+	ewjW0, eEmKw,
+	eTuVF, eICax, eO5hP,
+	eZ02Y, excOR, eMsSY, eJs8n,
+	evunP, ekpl2, eupZF, ezfzD,
+	eKK2D, egyO8, ebNzC, edJ1o, ejIfD, e5eV0, enFty, eB3QV, eRvam,
+	eIk6J, ec9MP, eqbRS, eTA7y, enIwc,
+	eywKk, exUg0, e1SAv, elNco,
+	eFKzM,
+	enoDz, eF92j, eJAM2, eArKs,
+	eYOWC, ervOi, e9vEB, eMfRj,
+	e3EAl,
+	e3cUl,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	e3d0L, e0UCi, e46No, eTzUz,
+	eIsay, eKclA, eb23q, erMF5, eQ1K2, eX6br,
+	eLpRc, ee9uv,
+	eUmgL, eksNC,
+	eG8qG, eyM5c,
+	eETVz, ebQ7z,
+	eeEPa, eCLYN, e040n,
+	ei9Wf, erHrm, e6IE6, e8Vr5,
+	ebBki, eNRTP, eGnpr,
+	eoNOD, eH5Wa, ebzEg, es8il,
+	e5Kc3, eBSxU, eSc0z, ebrXI, exaH9, eOA44,
+	eJF1O, eMViP, eiqlX, ecZnj,
+	enAiy, ejuIX, eIfAl, eBiqw,
+	euwuq, eAYZl, eHwfb,
+	eXj2m, elVuX,
+	eBlyS, ehDXA, eicZX, e8MqW,
+	efX8g, e7Ek3, eNqJx,
+	e3jAD, etQK1, eKubM,
+	e9Lo0, exPvU, e3woD,
+	evoib, eiAyq, e05Fj, epSHo,
+	etQFV, eg7oK, eWd9H,
+	evVkQ, eQVcX,
+	e3C5b, e4CGQ,
+	e1s0z, e517N, e2QTK, eoqsP, eZ02i,
+	eeHk8, edHSE, e2P1u, eGr98, ecauY, eqsXW, ewpaa, eZRoz,
+	eO8bd, e4mnC, ejxo8,
+	eYkkX, ee1qx,
+	ektiT, eT5yO, eqko6,
+	eBKeY, eXiWK, ex1jf, eLQmq, exhqg,
+	eUqcd, e9yuI, eXsgZ,
+	euP0R, eQfv8,
+	eIQTC, eGDUL, egMSK, er4Wd,
+	ea6mS, eEUkK, eZnoQ, eQFgz,
+	eUOPl, eicb4, ek9ZN, evjLY, eGkJ1,
+	eL3HW, eSTft, eslrY,
+	eo8GD, eIk3S, eje7L, eoUJa,
+	eAlY8, e3Dnn,
+	e5E3k, eruLt, eeea0, eC5pU, egkPc, eSKrV, ek43k,
+	eBTe2, etLl4, eeIi7,
+	eNJcf, eCH3f, eaEvr, e7NRt, eBMc1,
+	etr5J, ebOTD, eGmSf,
+	e4nkI, e3ytx, eiQ9u, eAkS6, e4dx6, eNbfe,
+	e10Ty, enGpA, eGtVj, e3YCG, e8hkL, ewm7q, e1ug8, enA7M,
+	eqopr, eUytz,
+	eWqX6, eovaH,
+	eFP77, eQbWg, esu8e,
+	evbD9, eyjy5,
+	ewURC, e3OMI, eLrEj, ejafa,
+	eVvxF, eXtEd, ecSDV,
+	eRQ2E, eB30H,
+	eaO6j, eWNds,
+	epgV8, eIr44, eQaD7, eK0Ax,
+	enj3o, e6MOx, ez9OG,
+	ePq60, ejhya, eb2O4, eaM7a,
+	eKRuw, er1VT, ehQWq, eIiIY,
+	eg8qM, er6NU, eyrKa, eHj0Z, eQiUc, e2mlz,
+	ecSBe, ehX5T, eqsdw, eE991, eDHxW, eQZx4, eiwAv,
+	esul2, ewnS5 smithy.SchemaExtensions
+
+var i9ML2 = n("AbortMultipartUpload")
+var i0MKH = n("AbortVaultLock")
+var i728o = n("AddTagsToVault")
+var iPmr4 = n("CompleteMultipartUpload")
+var ixSPO = n("CompleteVaultLock")
+var imyI8 = n("CreateVault")
+var iuVVi = n("DeleteArchive")
+var isdGx = n("DeleteVault")
+var i0Dmv = n("DeleteVaultAccessPolicy")
+var inK0i = n("DeleteVaultNotifications")
+var iXl6W = n("DescribeJob")
+var i98k8 = n("DescribeVault")
+var iVStn = n("GetDataRetrievalPolicy")
+var iULc3 = n("GetJobOutput")
+var i6opf = n("GetVaultAccessPolicy")
+var i7WDb = n("GetVaultLock")
+var iTyuS = n("GetVaultNotifications")
+var iBjGk = n("InitiateJob")
+var iHFh5 = n("InitiateMultipartUpload")
+var ienaR = n("InitiateVaultLock")
+var iveWg = n("ListJobs")
+var iJK2I = n("ListMultipartUploads")
+var iqA4N = n("ListParts")
+var iEr69 = n("ListProvisionedCapacity")
+var iDD3s = n("ListTagsForVault")
+var irr46 = n("ListVaults")
+var iLVBy = n("PurchaseProvisionedCapacity")
+var i9wTK = n("RemoveTagsFromVault")
+var izl2Z = n("SetDataRetrievalPolicy")
+var iJwyr = n("SetVaultAccessPolicy")
+var iUQXe = n("SetVaultNotifications")
+var iJaas = n("UploadArchive")
+var iC9jY = n("UploadMultipartPart")
+var i6L4E = n("Glacier")
+var iFvQ5 = n("AccessControlPolicyList")
+var igitR = n("ActionCode")
+var ir1Gn = n("boolean")
+var igrKK = n("CannedACL")
+var iNGUi = n("CSVInput")
+var iRdCw = n("CSVOutput")
+var iY0V3 = n("DataRetrievalPolicy")
+var i2NXx = n("DataRetrievalRule")
+var iiyWV = n("DataRetrievalRulesList")
+var iQBxG = n("DateTime")
+var io8Kd = n("DescribeVaultOutput")
+var iyPeB = n("Encryption")
+var ig8Uk = n("EncryptionType")
+var il0UV = n("ExpressionType")
+var iTbMI = n("FileHeaderInfo")
+var igpmb = n("GlacierJobDescription")
+var ie7r4 = n("Grant")
+var iWW4b = n("Grantee")
+var iOEuA = n("hashmap")
+var iB7t4 = n("httpstatus")
+var iudZO = n("InputSerialization")
+var iRXPv = n("InsufficientCapacityException")
+var iKsSt = n("InvalidParameterValueException")
+var iv3GK = n("InventoryRetrievalJobDescription")
+var iGUQ5 = n("InventoryRetrievalJobInput")
+var iADT9 = n("JobList")
+var iyQfi = n("JobParameters")
+var ieC8n = n("LimitExceededException")
+var ihHyw = n("long")
+var iYnqx = n("MissingParameterValueException")
+var i0YQn = n("NoLongerSupportedException")
+var iR2rC = n("NotificationEventList")
+var ingWi = n("NullableLong")
+var i3voc = n("OutputLocation")
+var ix2xu = n("OutputSerialization")
+var icMEM = n("PartList")
+var igvL6 = n("PartListElement")
+var iKCmR = n("Permission")
+var iheIF = n("PolicyEnforcedException")
+var iENMj = n("ProvisionedCapacityDescription")
+var iwjW0 = n("ProvisionedCapacityList")
+var iTuVF = n("QuoteFields")
+var iZ02Y = n("RequestTimeoutException")
+var ivunP = n("ResourceNotFoundException")
+var iKK2D = n("S3Location")
+var iIk6J = n("SelectParameters")
+var iywKk = n("ServiceUnavailableException")
+var iFKzM = n("Size")
+var inoDz = n("StatusCode")
+var iYOWC = n("StorageClass")
+var i3EAl = n("Stream")
+var i3cUl = n("string")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var i3d0L = n("Type")
+var iIsay = n("UploadListElement")
+var iLpRc = n("UploadsList")
+var iUmgL = n("VaultAccessPolicy")
+var iG8qG = n("VaultList")
+var iETVz = n("VaultLockPolicy")
+var ieEPa = n("VaultNotificationConfig")
+var ii9Wf = n("AbortMultipartUploadInput")
+var ibBki = n("AbortVaultLockInput")
+var ioNOD = n("AddTagsToVaultInput")
+var i5Kc3 = n("CompleteMultipartUploadInput")
+var iJF1O = n("ArchiveCreationOutput")
+var inAiy = n("CompleteVaultLockInput")
+var iuwuq = n("CreateVaultInput")
+var iXj2m = n("CreateVaultOutput")
+var iBlyS = n("DeleteArchiveInput")
+var ifX8g = n("DeleteVaultAccessPolicyInput")
+var i3jAD = n("DeleteVaultInput")
+var i9Lo0 = n("DeleteVaultNotificationsInput")
+var ivoib = n("DescribeJobInput")
+var itQFV = n("DescribeVaultInput")
+var ivVkQ = n("GetDataRetrievalPolicyInput")
+var i3C5b = n("GetDataRetrievalPolicyOutput")
+var i1s0z = n("GetJobOutputInput")
+var ieHk8 = n("GetJobOutputOutput")
+var iO8bd = n("GetVaultAccessPolicyInput")
+var iYkkX = n("GetVaultAccessPolicyOutput")
+var iktiT = n("GetVaultLockInput")
+var iBKeY = n("GetVaultLockOutput")
+var iUqcd = n("GetVaultNotificationsInput")
+var iuP0R = n("GetVaultNotificationsOutput")
+var iIQTC = n("InitiateJobInput")
+var ia6mS = n("InitiateJobOutput")
+var iUOPl = n("InitiateMultipartUploadInput")
+var iL3HW = n("InitiateMultipartUploadOutput")
+var io8GD = n("InitiateVaultLockInput")
+var iAlY8 = n("InitiateVaultLockOutput")
+var i5E3k = n("ListJobsInput")
+var iBTe2 = n("ListJobsOutput")
+var iNJcf = n("ListMultipartUploadsInput")
+var itr5J = n("ListMultipartUploadsOutput")
+var i4nkI = n("ListPartsInput")
+var i10Ty = n("ListPartsOutput")
+var iqopr = n("ListProvisionedCapacityInput")
+var iWqX6 = n("ListProvisionedCapacityOutput")
+var iFP77 = n("ListTagsForVaultInput")
+var ivbD9 = n("ListTagsForVaultOutput")
+var iwURC = n("ListVaultsInput")
+var iVvxF = n("ListVaultsOutput")
+var iRQ2E = n("PurchaseProvisionedCapacityInput")
+var iaO6j = n("PurchaseProvisionedCapacityOutput")
+var ipgV8 = n("RemoveTagsFromVaultInput")
+var inj3o = n("SetDataRetrievalPolicyInput")
+var iPq60 = n("SetVaultAccessPolicyInput")
+var iKRuw = n("SetVaultNotificationsInput")
+var ig8qM = n("UploadArchiveInput")
+var icSBe = n("UploadMultipartPartInput")
+var isul2 = n("UploadMultipartPartOutput")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}",
 	Code: 204}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/{accountId}/vaults/{vaultName}/lock-policy",
-	Code: 204}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/{accountId}/vaults/{vaultName}/tags?operation=add",
 	Code: 204}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/{accountId}/vaults/{vaultName}/tags?operation=add",
+	Code: 204}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}",
 	Code: 201}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/{accountId}/vaults/{vaultName}/lock-policy/{lockId}",
 	Code: 204}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/{accountId}/vaults/{vaultName}",
 	Code: 201}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/{accountId}/vaults/{vaultName}/archives/{archiveId}",
 	Code: 204}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/{accountId}/vaults/{vaultName}",
-	Code: 204}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/{accountId}/vaults/{vaultName}/access-policy",
+	URI:  "/{accountId}/vaults/{vaultName}",
 	Code: 204}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/{accountId}/vaults/{vaultName}/access-policy",
+	Code: 204}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/{accountId}/vaults/{vaultName}/notification-configuration",
 	Code: 204}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/{accountId}/vaults/{vaultName}/jobs/{jobId}",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/{accountId}/vaults/{vaultName}",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/{accountId}/policies/data-retrieval",
-	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/{accountId}/vaults/{vaultName}/jobs/{jobId}/output",
+	URI:  "/{accountId}/policies/data-retrieval",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/{accountId}/vaults/{vaultName}/access-policy",
+	URI:  "/{accountId}/vaults/{vaultName}/jobs/{jobId}/output",
 	Code: 200}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/{accountId}/vaults/{vaultName}/lock-policy",
+	URI:  "/{accountId}/vaults/{vaultName}/access-policy",
 	Code: 200}}, DirectMask: 0x2}
 var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/{accountId}/vaults/{vaultName}/lock-policy",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/{accountId}/vaults/{vaultName}/notification-configuration",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/{accountId}/vaults/{vaultName}/jobs",
 	Code: 202}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/{accountId}/vaults/{vaultName}/multipart-uploads",
 	Code: 201}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/{accountId}/vaults/{vaultName}/lock-policy",
 	Code: 201}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/{accountId}/vaults/{vaultName}/jobs",
 	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/{accountId}/vaults/{vaultName}/multipart-uploads",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}",
-	Code: 200}}, DirectMask: 0x2}
 var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/{accountId}/provisioned-capacity",
+	URI:  "/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}",
 	Code: 200}}, DirectMask: 0x2}
 var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/{accountId}/vaults/{vaultName}/tags",
+	URI:  "/{accountId}/provisioned-capacity",
 	Code: 200}}, DirectMask: 0x2}
 var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/{accountId}/vaults/{vaultName}/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/{accountId}/vaults",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/{accountId}/provisioned-capacity",
 	Code: 201}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/{accountId}/vaults/{vaultName}/tags?operation=remove",
 	Code: 204}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/{accountId}/policies/data-retrieval",
 	Code: 204}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/{accountId}/vaults/{vaultName}/access-policy",
 	Code: 204}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/{accountId}/vaults/{vaultName}/notification-configuration",
 	Code: 204}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/{accountId}/vaults/{vaultName}/archives",
 	Code: 201}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}",
 	Code: 204}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://glacier.amazonaws.com/doc/2012-06-01/"}}, DirectMask: 0x8000}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-archive-size"}}, DirectMask: 0x80}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-sha256-tree-hash"}}, DirectMask: 0x80}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Location"}}, DirectMask: 0x80}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-archive-id"}}, DirectMask: 0x80}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Range"}}, DirectMask: 0x80}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPResponseCode{}}, DirectMask: 0x2000}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Range"}}, DirectMask: 0x80}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept-Ranges"}}, DirectMask: 0x80}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-archive-description"}}, DirectMask: 0x80}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-job-id"}}, DirectMask: 0x80}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-job-output-path"}}, DirectMask: 0x80}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-part-size"}}, DirectMask: 0x80}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-multipart-upload-id"}}, DirectMask: 0x80}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lock-id"}}, DirectMask: 0x80}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "limit"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "marker"}}, DirectMask: 0x10}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "statuscode"}}, DirectMask: 0x10}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "completed"}}, DirectMask: 0x10}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-capacity-id"}}, DirectMask: 0x80}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://glacier.amazonaws.com/doc/2012-06-01/"}}, DirectMask: 0x8000}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-archive-size"}}, DirectMask: 0x80}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-sha256-tree-hash"}}, DirectMask: 0x80}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Location"}}, DirectMask: 0x80}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-archive-id"}}, DirectMask: 0x80}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Range"}}, DirectMask: 0x80}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPResponseCode{}}, DirectMask: 0x2000}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Range"}}, DirectMask: 0x80}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept-Ranges"}}, DirectMask: 0x80}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-archive-description"}}, DirectMask: 0x80}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-job-id"}}, DirectMask: 0x80}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-job-output-path"}}, DirectMask: 0x80}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-part-size"}}, DirectMask: 0x80}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-multipart-upload-id"}}, DirectMask: 0x80}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-lock-id"}}, DirectMask: 0x80}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "limit"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "marker"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "statuscode"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "completed"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-capacity-id"}}, DirectMask: 0x80}
 
-var m_AccessControlPolicyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccessControlPolicyList_member}}
-var mActionCode = smithy.SchemaMembers{List: []*smithy.Schema{&sActionCode_ArchiveRetrieval, &sActionCode_InventoryRetrieval, &sActionCode_Select}}
-var mCannedACL = smithy.SchemaMembers{List: []*smithy.Schema{&sCannedACL_Private, &sCannedACL_PublicRead, &sCannedACL_PublicReadWrite, &sCannedACL_AwsExecRead, &sCannedACL_AuthenticatedRead, &sCannedACL_BucketOwnerRead, &sCannedACL_BucketOwnerFullControl}}
-var mCSVInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCSVInput_FileHeaderInfo, &sCSVInput_Comments, &sCSVInput_QuoteEscapeCharacter, &sCSVInput_RecordDelimiter, &sCSVInput_FieldDelimiter, &sCSVInput_QuoteCharacter}}
-var mCSVOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCSVOutput_QuoteFields, &sCSVOutput_QuoteEscapeCharacter, &sCSVOutput_RecordDelimiter, &sCSVOutput_FieldDelimiter, &sCSVOutput_QuoteCharacter}}
-var mDataRetrievalPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sDataRetrievalPolicy_Rules}}
-var mDataRetrievalRule = smithy.SchemaMembers{List: []*smithy.Schema{&sDataRetrievalRule_Strategy, &sDataRetrievalRule_BytesPerHour}}
-var m_DataRetrievalRulesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DataRetrievalRulesList_member}}
-var mDescribeVaultOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeVaultOutput_VaultARN, &sDescribeVaultOutput_VaultName, &sDescribeVaultOutput_CreationDate, &sDescribeVaultOutput_LastInventoryDate, &sDescribeVaultOutput_NumberOfArchives, &sDescribeVaultOutput_SizeInBytes}}
-var mEncryption = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryption_EncryptionType, &sEncryption_KMSKeyId, &sEncryption_KMSContext}}
-var mEncryptionType = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionType_KMS, &sEncryptionType_S3}}
-var mExpressionType = smithy.SchemaMembers{List: []*smithy.Schema{&sExpressionType_SQL}}
-var mFileHeaderInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sFileHeaderInfo_Use, &sFileHeaderInfo_Ignore, &sFileHeaderInfo_None}}
-var mGlacierJobDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sGlacierJobDescription_JobId, &sGlacierJobDescription_JobDescription, &sGlacierJobDescription_Action, &sGlacierJobDescription_ArchiveId, &sGlacierJobDescription_VaultARN, &sGlacierJobDescription_CreationDate, &sGlacierJobDescription_Completed, &sGlacierJobDescription_StatusCode, &sGlacierJobDescription_StatusMessage, &sGlacierJobDescription_ArchiveSizeInBytes, &sGlacierJobDescription_InventorySizeInBytes, &sGlacierJobDescription_SNSTopic, &sGlacierJobDescription_CompletionDate, &sGlacierJobDescription_SHA256TreeHash, &sGlacierJobDescription_ArchiveSHA256TreeHash, &sGlacierJobDescription_RetrievalByteRange, &sGlacierJobDescription_Tier, &sGlacierJobDescription_InventoryRetrievalParameters, &sGlacierJobDescription_JobOutputPath, &sGlacierJobDescription_SelectParameters, &sGlacierJobDescription_OutputLocation}, Hash: &hGlacierJobDescription}
-var mGrant = smithy.SchemaMembers{List: []*smithy.Schema{&sGrant_Grantee, &sGrant_Permission}}
-var mGrantee = smithy.SchemaMembers{List: []*smithy.Schema{&sGrantee_Type, &sGrantee_DisplayName, &sGrantee_URI, &sGrantee_ID, &sGrantee_EmailAddress}}
-var m_hashmap = smithy.SchemaMembers{List: []*smithy.Schema{&s_hashmap_key, &s_hashmap_value}}
-var mInputSerialization = smithy.SchemaMembers{List: []*smithy.Schema{&sInputSerialization_csv}}
-var mInsufficientCapacityException = smithy.SchemaMembers{List: []*smithy.Schema{&sInsufficientCapacityException_type, &sInsufficientCapacityException_code, &sInsufficientCapacityException_message}}
-var mInvalidParameterValueException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterValueException_type, &sInvalidParameterValueException_code, &sInvalidParameterValueException_message}}
-var mInventoryRetrievalJobDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryRetrievalJobDescription_Format, &sInventoryRetrievalJobDescription_StartDate, &sInventoryRetrievalJobDescription_EndDate, &sInventoryRetrievalJobDescription_Limit, &sInventoryRetrievalJobDescription_Marker}}
-var mInventoryRetrievalJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInventoryRetrievalJobInput_StartDate, &sInventoryRetrievalJobInput_EndDate, &sInventoryRetrievalJobInput_Limit, &sInventoryRetrievalJobInput_Marker}}
-var m_JobList = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobList_member}}
-var mJobParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sJobParameters_Format, &sJobParameters_Type, &sJobParameters_ArchiveId, &sJobParameters_Description, &sJobParameters_SNSTopic, &sJobParameters_RetrievalByteRange, &sJobParameters_Tier, &sJobParameters_InventoryRetrievalParameters, &sJobParameters_SelectParameters, &sJobParameters_OutputLocation}, Hash: &hJobParameters}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_type, &sLimitExceededException_code, &sLimitExceededException_message}}
-var mMissingParameterValueException = smithy.SchemaMembers{List: []*smithy.Schema{&sMissingParameterValueException_type, &sMissingParameterValueException_code, &sMissingParameterValueException_message}}
-var mNoLongerSupportedException = smithy.SchemaMembers{List: []*smithy.Schema{&sNoLongerSupportedException_type, &sNoLongerSupportedException_code, &sNoLongerSupportedException_message}}
-var m_NotificationEventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationEventList_member}}
-var mOutputLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputLocation_S3}}
-var mOutputSerialization = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputSerialization_csv}}
-var m_PartList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PartList_member}}
-var mPartListElement = smithy.SchemaMembers{List: []*smithy.Schema{&sPartListElement_RangeInBytes, &sPartListElement_SHA256TreeHash}}
-var mPermission = smithy.SchemaMembers{List: []*smithy.Schema{&sPermission_FULL_CONTROL, &sPermission_WRITE, &sPermission_WRITE_ACP, &sPermission_READ, &sPermission_READ_ACP}}
-var mPolicyEnforcedException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyEnforcedException_type, &sPolicyEnforcedException_code, &sPolicyEnforcedException_message}}
-var mProvisionedCapacityDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisionedCapacityDescription_CapacityId, &sProvisionedCapacityDescription_StartDate, &sProvisionedCapacityDescription_ExpirationDate}}
-var m_ProvisionedCapacityList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProvisionedCapacityList_member}}
-var mQuoteFields = smithy.SchemaMembers{List: []*smithy.Schema{&sQuoteFields_Always, &sQuoteFields_AsNeeded}}
-var mRequestTimeoutException = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestTimeoutException_type, &sRequestTimeoutException_code, &sRequestTimeoutException_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_type, &sResourceNotFoundException_code, &sResourceNotFoundException_message}}
-var mS3Location = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Location_BucketName, &sS3Location_Prefix, &sS3Location_Encryption, &sS3Location_CannedACL, &sS3Location_AccessControlList, &sS3Location_Tagging, &sS3Location_UserMetadata, &sS3Location_StorageClass}}
-var mSelectParameters = smithy.SchemaMembers{List: []*smithy.Schema{&sSelectParameters_InputSerialization, &sSelectParameters_ExpressionType, &sSelectParameters_Expression, &sSelectParameters_OutputSerialization}}
-var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_type, &sServiceUnavailableException_code, &sServiceUnavailableException_message}}
-var mStatusCode = smithy.SchemaMembers{List: []*smithy.Schema{&sStatusCode_InProgress, &sStatusCode_Succeeded, &sStatusCode_Failed}}
-var mStorageClass = smithy.SchemaMembers{List: []*smithy.Schema{&sStorageClass_Standard, &sStorageClass_ReducedRedundancy, &sStorageClass_StandardInfrequentAccess}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mType = smithy.SchemaMembers{List: []*smithy.Schema{&sType_AmazonCustomerByEmail, &sType_CanonicalUser, &sType_Group}}
-var mUploadListElement = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadListElement_MultipartUploadId, &sUploadListElement_VaultARN, &sUploadListElement_ArchiveDescription, &sUploadListElement_PartSizeInBytes, &sUploadListElement_CreationDate}}
-var m_UploadsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UploadsList_member}}
-var mVaultAccessPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sVaultAccessPolicy_Policy}}
-var m_VaultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VaultList_member}}
-var mVaultLockPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sVaultLockPolicy_Policy}}
-var mVaultNotificationConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sVaultNotificationConfig_SNSTopic, &sVaultNotificationConfig_Events}}
-var mAbortMultipartUploadInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAbortMultipartUploadInput_accountId, &sAbortMultipartUploadInput_vaultName, &sAbortMultipartUploadInput_uploadId}}
-var mAbortVaultLockInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAbortVaultLockInput_accountId, &sAbortVaultLockInput_vaultName}}
-var mAddTagsToVaultInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAddTagsToVaultInput_accountId, &sAddTagsToVaultInput_vaultName, &sAddTagsToVaultInput_Tags}}
-var mCompleteMultipartUploadInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCompleteMultipartUploadInput_accountId, &sCompleteMultipartUploadInput_vaultName, &sCompleteMultipartUploadInput_uploadId, &sCompleteMultipartUploadInput_archiveSize, &sCompleteMultipartUploadInput_checksum}}
-var mArchiveCreationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveCreationOutput_location, &sArchiveCreationOutput_checksum, &sArchiveCreationOutput_archiveId}}
-var mCompleteVaultLockInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCompleteVaultLockInput_accountId, &sCompleteVaultLockInput_vaultName, &sCompleteVaultLockInput_lockId}}
-var mCreateVaultInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVaultInput_accountId, &sCreateVaultInput_vaultName}}
-var mCreateVaultOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVaultOutput_location}}
-var mDeleteArchiveInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteArchiveInput_accountId, &sDeleteArchiveInput_vaultName, &sDeleteArchiveInput_archiveId}}
-var mDeleteVaultAccessPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVaultAccessPolicyInput_accountId, &sDeleteVaultAccessPolicyInput_vaultName}}
-var mDeleteVaultInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVaultInput_accountId, &sDeleteVaultInput_vaultName}}
-var mDeleteVaultNotificationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVaultNotificationsInput_accountId, &sDeleteVaultNotificationsInput_vaultName}}
-var mDescribeJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeJobInput_accountId, &sDescribeJobInput_vaultName, &sDescribeJobInput_jobId}}
-var mDescribeVaultInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeVaultInput_accountId, &sDescribeVaultInput_vaultName}}
-var mGetDataRetrievalPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataRetrievalPolicyInput_accountId}}
-var mGetDataRetrievalPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDataRetrievalPolicyOutput_Policy}}
-var mGetJobOutputInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobOutputInput_accountId, &sGetJobOutputInput_vaultName, &sGetJobOutputInput_jobId, &sGetJobOutputInput_range}}
-var mGetJobOutputOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetJobOutputOutput_body, &sGetJobOutputOutput_checksum, &sGetJobOutputOutput_status, &sGetJobOutputOutput_contentRange, &sGetJobOutputOutput_acceptRanges, &sGetJobOutputOutput_contentType, &sGetJobOutputOutput_archiveDescription}}
-var mGetVaultAccessPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVaultAccessPolicyInput_accountId, &sGetVaultAccessPolicyInput_vaultName}}
-var mGetVaultAccessPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVaultAccessPolicyOutput_policy}}
-var mGetVaultLockInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVaultLockInput_accountId, &sGetVaultLockInput_vaultName}}
-var mGetVaultLockOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVaultLockOutput_Policy, &sGetVaultLockOutput_State, &sGetVaultLockOutput_ExpirationDate, &sGetVaultLockOutput_CreationDate}}
-var mGetVaultNotificationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVaultNotificationsInput_accountId, &sGetVaultNotificationsInput_vaultName}}
-var mGetVaultNotificationsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVaultNotificationsOutput_vaultNotificationConfig}}
-var mInitiateJobInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInitiateJobInput_accountId, &sInitiateJobInput_vaultName, &sInitiateJobInput_jobParameters}}
-var mInitiateJobOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInitiateJobOutput_location, &sInitiateJobOutput_jobId, &sInitiateJobOutput_jobOutputPath}}
-var mInitiateMultipartUploadInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInitiateMultipartUploadInput_accountId, &sInitiateMultipartUploadInput_vaultName, &sInitiateMultipartUploadInput_archiveDescription, &sInitiateMultipartUploadInput_partSize}}
-var mInitiateMultipartUploadOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInitiateMultipartUploadOutput_location, &sInitiateMultipartUploadOutput_uploadId}}
-var mInitiateVaultLockInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInitiateVaultLockInput_accountId, &sInitiateVaultLockInput_vaultName, &sInitiateVaultLockInput_policy}}
-var mInitiateVaultLockOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInitiateVaultLockOutput_lockId}}
-var mListJobsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobsInput_accountId, &sListJobsInput_vaultName, &sListJobsInput_limit, &sListJobsInput_marker, &sListJobsInput_statuscode, &sListJobsInput_completed}}
-var mListJobsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListJobsOutput_JobList, &sListJobsOutput_Marker}}
-var mListMultipartUploadsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMultipartUploadsInput_accountId, &sListMultipartUploadsInput_vaultName, &sListMultipartUploadsInput_limit, &sListMultipartUploadsInput_marker}}
-var mListMultipartUploadsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMultipartUploadsOutput_UploadsList, &sListMultipartUploadsOutput_Marker}}
-var mListPartsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPartsInput_accountId, &sListPartsInput_vaultName, &sListPartsInput_uploadId, &sListPartsInput_marker, &sListPartsInput_limit}}
-var mListPartsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPartsOutput_MultipartUploadId, &sListPartsOutput_VaultARN, &sListPartsOutput_ArchiveDescription, &sListPartsOutput_PartSizeInBytes, &sListPartsOutput_CreationDate, &sListPartsOutput_Parts, &sListPartsOutput_Marker}}
-var mListProvisionedCapacityInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListProvisionedCapacityInput_accountId}}
-var mListProvisionedCapacityOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListProvisionedCapacityOutput_ProvisionedCapacityList}}
-var mListTagsForVaultInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForVaultInput_accountId, &sListTagsForVaultInput_vaultName}}
-var mListTagsForVaultOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForVaultOutput_Tags}}
-var mListVaultsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVaultsInput_accountId, &sListVaultsInput_marker, &sListVaultsInput_limit}}
-var mListVaultsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListVaultsOutput_VaultList, &sListVaultsOutput_Marker}}
-var mPurchaseProvisionedCapacityInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPurchaseProvisionedCapacityInput_accountId}}
-var mPurchaseProvisionedCapacityOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sPurchaseProvisionedCapacityOutput_capacityId}}
-var mRemoveTagsFromVaultInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRemoveTagsFromVaultInput_accountId, &sRemoveTagsFromVaultInput_vaultName, &sRemoveTagsFromVaultInput_TagKeys}}
-var mSetDataRetrievalPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetDataRetrievalPolicyInput_accountId, &sSetDataRetrievalPolicyInput_Policy}}
-var mSetVaultAccessPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetVaultAccessPolicyInput_accountId, &sSetVaultAccessPolicyInput_vaultName, &sSetVaultAccessPolicyInput_policy}}
-var mSetVaultNotificationsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSetVaultNotificationsInput_accountId, &sSetVaultNotificationsInput_vaultName, &sSetVaultNotificationsInput_vaultNotificationConfig}}
-var mUploadArchiveInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadArchiveInput_vaultName, &sUploadArchiveInput_accountId, &sUploadArchiveInput_archiveDescription, &sUploadArchiveInput_checksum, &sUploadArchiveInput_body}}
-var mUploadMultipartPartInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadMultipartPartInput_accountId, &sUploadMultipartPartInput_vaultName, &sUploadMultipartPartInput_uploadId, &sUploadMultipartPartInput_checksum, &sUploadMultipartPartInput_range, &sUploadMultipartPartInput_body}}
-var mUploadMultipartPartOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUploadMultipartPartOutput_checksum}}
+var mFvQ5 = l(&sNgZZ)
+var mgitR = l(&sL7RY, &sECxw, &stCRv)
+var mgrKK = l(&seeud, &sslW1, &sDI1m, &sZS9c, &s6KjE, &sVmg0, &s1IZ5)
+var mNGUi = l(&sxMQ7, &sckhA, &s6pHw, &sd8kF, &swGl5, &sTmgV)
+var mRdCw = l(&sakJY, &sUQuM, &sWEuJ, &sJm3Y, &sBCDJ)
+var mY0V3 = l(&sAWW6)
+var m2NXx = l(&s4tDV, &sQzik)
+var miyWV = l(&sNKV3)
+var mo8Kd = l(&sUSZj, &skUeM, &srgvy, &sTMPE, &sjgcn, &szds6)
+var myPeB = l(&saJjK, &swjrc, &sEOTD)
+var mg8Uk = l(&s5zAH, &sk3nU)
+var ml0UV = l(&sirfJ)
+var mTbMI = l(&sHvmN, &sUe8z, &soACx)
+var mgpmb = lh(&hgpmb, &sGpRV, &sIGhB, &sWQNl, &sMdQW, &s5qWj, &sCgcH, &s07qh, &sPs6s, &soLWJ, &sIBFi, &s9HKv, &swYmG, &s1aa6, &sy8j9, &sHe32, &sffFx, &sbxkM, &sasj9, &sNkhJ, &sxr6o, &sGRAT)
+var me7r4 = l(&si41R, &s4l42)
+var mWW4b = l(&sRrtU, &ssNIw, &shDeE, &sikzt, &s5J1m)
+var mOEuA = l(&s6fbh, &svzqu)
+var mudZO = l(&s2Z78)
+var mRXPv = l(&su881, &sjmKM, &sDdon)
+var mKsSt = l(&swwty, &sD7iS, &sbwJ7)
+var mv3GK = l(&somWf, &s6Pdb, &sI8j7, &sMWyt, &sLY2M)
+var mGUQ5 = l(&svrpK, &sDxSS, &sHrwQ, &sjVnJ)
+var mADT9 = l(&sE5fw)
+var myQfi = lh(&hyQfi, &saRA2, &sieh1, &s7pYq, &s6n3a, &sDXol, &sGOzq, &sEbKS, &sOMWV, &sIIx0, &sp5oH)
+var meC8n = l(&sZKqX, &sn1FP, &sjZ9s)
+var mYnqx = l(&sEkYr, &sMy5R, &svdft)
+var m0YQn = l(&sGblT, &sgz1s, &sxhlx)
+var mR2rC = l(&slMKB)
+var m3voc = l(&sGVZe)
+var mx2xu = l(&svjem)
+var mcMEM = l(&sJiRX)
+var mgvL6 = l(&swcvZ, &sQ5Dg)
+var mKCmR = l(&siekZ, &sE0FC, &sTfCB, &s1v0b, &stycT)
+var mheIF = l(&sn57W, &sm0PJ, &sEmv2)
+var mENMj = l(&sCHm9, &sjX0H, &swO95)
+var mwjW0 = l(&sEmKw)
+var mTuVF = l(&sICax, &sO5hP)
+var mZ02Y = l(&sxcOR, &sMsSY, &sJs8n)
+var mvunP = l(&skpl2, &supZF, &szfzD)
+var mKK2D = l(&sgyO8, &sbNzC, &sdJ1o, &sjIfD, &s5eV0, &snFty, &sB3QV, &sRvam)
+var mIk6J = l(&sc9MP, &sqbRS, &sTA7y, &snIwc)
+var mywKk = l(&sxUg0, &s1SAv, &slNco)
+var mnoDz = l(&sF92j, &sJAM2, &sArKs)
+var mYOWC = l(&srvOi, &s9vEB, &sMfRj)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var m3d0L = l(&s0UCi, &s46No, &sTzUz)
+var mIsay = l(&sKclA, &sb23q, &srMF5, &sQ1K2, &sX6br)
+var mLpRc = l(&se9uv)
+var mUmgL = l(&sksNC)
+var mG8qG = l(&syM5c)
+var mETVz = l(&sbQ7z)
+var meEPa = l(&sCLYN, &s040n)
+var mi9Wf = l(&srHrm, &s6IE6, &s8Vr5)
+var mbBki = l(&sNRTP, &sGnpr)
+var moNOD = l(&sH5Wa, &sbzEg, &ss8il)
+var m5Kc3 = l(&sBSxU, &sSc0z, &sbrXI, &sxaH9, &sOA44)
+var mJF1O = l(&sMViP, &siqlX, &scZnj)
+var mnAiy = l(&sjuIX, &sIfAl, &sBiqw)
+var muwuq = l(&sAYZl, &sHwfb)
+var mXj2m = l(&slVuX)
+var mBlyS = l(&shDXA, &sicZX, &s8MqW)
+var mfX8g = l(&s7Ek3, &sNqJx)
+var m3jAD = l(&stQK1, &sKubM)
+var m9Lo0 = l(&sxPvU, &s3woD)
+var mvoib = l(&siAyq, &s05Fj, &spSHo)
+var mtQFV = l(&sg7oK, &sWd9H)
+var mvVkQ = l(&sQVcX)
+var m3C5b = l(&s4CGQ)
+var m1s0z = l(&s517N, &s2QTK, &soqsP, &sZ02i)
+var meHk8 = l(&sdHSE, &s2P1u, &sGr98, &scauY, &sqsXW, &swpaa, &sZRoz)
+var mO8bd = l(&s4mnC, &sjxo8)
+var mYkkX = l(&se1qx)
+var mktiT = l(&sT5yO, &sqko6)
+var mBKeY = l(&sXiWK, &sx1jf, &sLQmq, &sxhqg)
+var mUqcd = l(&s9yuI, &sXsgZ)
+var muP0R = l(&sQfv8)
+var mIQTC = l(&sGDUL, &sgMSK, &sr4Wd)
+var ma6mS = l(&sEUkK, &sZnoQ, &sQFgz)
+var mUOPl = l(&sicb4, &sk9ZN, &svjLY, &sGkJ1)
+var mL3HW = l(&sSTft, &sslrY)
+var mo8GD = l(&sIk3S, &sje7L, &soUJa)
+var mAlY8 = l(&s3Dnn)
+var m5E3k = l(&sruLt, &seea0, &sC5pU, &sgkPc, &sSKrV, &sk43k)
+var mBTe2 = l(&stLl4, &seIi7)
+var mNJcf = l(&sCH3f, &saEvr, &s7NRt, &sBMc1)
+var mtr5J = l(&sbOTD, &sGmSf)
+var m4nkI = l(&s3ytx, &siQ9u, &sAkS6, &s4dx6, &sNbfe)
+var m10Ty = l(&snGpA, &sGtVj, &s3YCG, &s8hkL, &swm7q, &s1ug8, &snA7M)
+var mqopr = l(&sUytz)
+var mWqX6 = l(&sovaH)
+var mFP77 = l(&sQbWg, &ssu8e)
+var mvbD9 = l(&syjy5)
+var mwURC = l(&s3OMI, &sLrEj, &sjafa)
+var mVvxF = l(&sXtEd, &scSDV)
+var mRQ2E = l(&sB30H)
+var maO6j = l(&sWNds)
+var mpgV8 = l(&sIr44, &sQaD7, &sK0Ax)
+var mnj3o = l(&s6MOx, &sz9OG)
+var mPq60 = l(&sjhya, &sb2O4, &saM7a)
+var mKRuw = l(&sr1VT, &shQWq, &sIiIY)
+var mg8qM = l(&sr6NU, &syrKa, &sHj0Z, &sQiUc, &s2mlz)
+var mcSBe = l(&shX5T, &sqsdw, &sE991, &sDHxW, &sQZx4, &siwAv)
+var msul2 = l(&swnS5)
 
-var hGlacierJobDescription = smithy.MemberHash{Seed: 64, Slots: []uint16{
+var hgpmb = smithy.MemberHash{Seed: 64, Slots: []uint16{
 	0, 3, 8, 0, 0, 0, 0, 1, 0, 5, 0, 9, 0, 0, 0, 14, 10, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 17, 0, 13, 0, 6, 0, 0, 18, 0, 0, 20, 0, 0, 2, 0, 0, 11, 0, 12, 7, 0,
 	15, 0, 0, 16, 0, 19, 0, 0, 0, 0, 0, 0, 0, 4, 0, 21,
 }}
-var hJobParameters = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hyQfi = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 8, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 6, 10,
 	9, 7, 0, 1, 3, 0, 0, 4,
 }}
 
-var sAbortMultipartUpload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAbortMultipartUpload, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAbortMultipartUpload})
-var sAbortVaultLock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAbortVaultLock, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eAbortVaultLock})
-var sAddTagsToVault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsToVault, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eAddTagsToVault})
-var sCompleteMultipartUpload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteMultipartUpload, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCompleteMultipartUpload})
-var sCompleteVaultLock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteVaultLock, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCompleteVaultLock})
-var sCreateVault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVault, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateVault})
-var sDeleteArchive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteArchive, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteArchive})
-var sDeleteVault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVault, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVault})
-var sDeleteVaultAccessPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVaultAccessPolicy, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVaultAccessPolicy})
-var sDeleteVaultNotifications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVaultNotifications, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVaultNotifications})
-var sDescribeJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeJob, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDescribeJob})
-var sDescribeVault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVault, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDescribeVault})
-var sGetDataRetrievalPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataRetrievalPolicy, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetDataRetrievalPolicy})
-var sGetJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobOutput, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetJobOutput})
-var sGetVaultAccessPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVaultAccessPolicy, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetVaultAccessPolicy})
-var sGetVaultLock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVaultLock, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetVaultLock})
-var sGetVaultNotifications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVaultNotifications, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetVaultNotifications})
-var sInitiateJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateJob, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eInitiateJob})
-var sInitiateMultipartUpload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateMultipartUpload, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eInitiateMultipartUpload})
-var sInitiateVaultLock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateVaultLock, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eInitiateVaultLock})
-var sListJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobs, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListJobs})
-var sListMultipartUploads = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMultipartUploads, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListMultipartUploads})
-var sListParts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListParts, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eListParts})
-var sListProvisionedCapacity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProvisionedCapacity, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListProvisionedCapacity})
-var sListTagsForVault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForVault, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForVault})
-var sListVaults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVaults, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListVaults})
-var sPurchaseProvisionedCapacity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseProvisionedCapacity, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &ePurchaseProvisionedCapacity})
-var sRemoveTagsFromVault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsFromVault, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eRemoveTagsFromVault})
-var sSetDataRetrievalPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetDataRetrievalPolicy, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eSetDataRetrievalPolicy})
-var sSetVaultAccessPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetVaultAccessPolicy, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eSetVaultAccessPolicy})
-var sSetVaultNotifications = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetVaultNotifications, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eSetVaultNotifications})
-var sUploadArchive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadArchive, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eUploadArchive})
-var sUploadMultipartPart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadMultipartPart, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eUploadMultipartPart})
-var s_Glacier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Glacier, Traits: &t33, Type: smithy.ShapeTypeService, Ext: &e_Glacier})
-var s_AccessControlPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccessControlPolicyList, Members: &m_AccessControlPolicyList, Type: smithy.ShapeTypeList, Ext: &e_AccessControlPolicyList})
-var s_AccessControlPolicyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGrant, Members: &mGrant, Type: smithy.ShapeTypeStructure, Ext: &e_AccessControlPolicyList_member})
-var sActionCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActionCode, Members: &mActionCode, Type: smithy.ShapeTypeEnum, Ext: &eActionCode})
-var sActionCode_ArchiveRetrieval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveRetrieval", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionCode_ArchiveRetrieval})
-var sActionCode_InventoryRetrieval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InventoryRetrieval", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionCode_InventoryRetrieval})
-var sActionCode_Select = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Select", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eActionCode_Select})
-var s_boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_boolean})
-var sCannedACL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCannedACL, Members: &mCannedACL, Type: smithy.ShapeTypeEnum, Ext: &eCannedACL})
-var sCannedACL_Private = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Private", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCannedACL_Private})
-var sCannedACL_PublicRead = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicRead", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCannedACL_PublicRead})
-var sCannedACL_PublicReadWrite = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicReadWrite", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCannedACL_PublicReadWrite})
-var sCannedACL_AwsExecRead = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsExecRead", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCannedACL_AwsExecRead})
-var sCannedACL_AuthenticatedRead = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticatedRead", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCannedACL_AuthenticatedRead})
-var sCannedACL_BucketOwnerRead = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketOwnerRead", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCannedACL_BucketOwnerRead})
-var sCannedACL_BucketOwnerFullControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketOwnerFullControl", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCannedACL_BucketOwnerFullControl})
-var sCSVInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCSVInput, Members: &mCSVInput, Type: smithy.ShapeTypeStructure, Ext: &eCSVInput})
-var sCSVInput_FileHeaderInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileHeaderInfo", ID: &iFileHeaderInfo, Members: &mFileHeaderInfo, Type: smithy.ShapeTypeEnum, Ext: &eCSVInput_FileHeaderInfo})
-var sCSVInput_Comments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Comments", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eCSVInput_Comments})
-var sCSVInput_QuoteEscapeCharacter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuoteEscapeCharacter", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eCSVInput_QuoteEscapeCharacter})
-var sCSVInput_RecordDelimiter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordDelimiter", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eCSVInput_RecordDelimiter})
-var sCSVInput_FieldDelimiter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldDelimiter", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eCSVInput_FieldDelimiter})
-var sCSVInput_QuoteCharacter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuoteCharacter", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eCSVInput_QuoteCharacter})
-var sCSVOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCSVOutput, Members: &mCSVOutput, Type: smithy.ShapeTypeStructure, Ext: &eCSVOutput})
-var sCSVOutput_QuoteFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuoteFields", ID: &iQuoteFields, Members: &mQuoteFields, Type: smithy.ShapeTypeEnum, Ext: &eCSVOutput_QuoteFields})
-var sCSVOutput_QuoteEscapeCharacter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuoteEscapeCharacter", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eCSVOutput_QuoteEscapeCharacter})
-var sCSVOutput_RecordDelimiter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecordDelimiter", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eCSVOutput_RecordDelimiter})
-var sCSVOutput_FieldDelimiter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldDelimiter", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eCSVOutput_FieldDelimiter})
-var sCSVOutput_QuoteCharacter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuoteCharacter", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eCSVOutput_QuoteCharacter})
-var sDataRetrievalPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataRetrievalPolicy, Members: &mDataRetrievalPolicy, Type: smithy.ShapeTypeStructure, Ext: &eDataRetrievalPolicy})
-var sDataRetrievalPolicy_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_DataRetrievalRulesList, Members: &m_DataRetrievalRulesList, Type: smithy.ShapeTypeList, Ext: &eDataRetrievalPolicy_Rules})
-var sDataRetrievalRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDataRetrievalRule, Members: &mDataRetrievalRule, Type: smithy.ShapeTypeStructure, Ext: &eDataRetrievalRule})
-var sDataRetrievalRule_Strategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Strategy", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDataRetrievalRule_Strategy})
-var sDataRetrievalRule_BytesPerHour = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BytesPerHour", ID: &i_NullableLong, Type: smithy.ShapeTypeLong, Ext: &eDataRetrievalRule_BytesPerHour})
-var s_DataRetrievalRulesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataRetrievalRulesList, Members: &m_DataRetrievalRulesList, Type: smithy.ShapeTypeList, Ext: &e_DataRetrievalRulesList})
-var s_DataRetrievalRulesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDataRetrievalRule, Members: &mDataRetrievalRule, Type: smithy.ShapeTypeStructure, Ext: &e_DataRetrievalRulesList_member})
-var s_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTime, Type: smithy.ShapeTypeString, Ext: &e_DateTime})
-var sDescribeVaultOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVaultOutput, Members: &mDescribeVaultOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeVaultOutput})
-var sDescribeVaultOutput_VaultARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VaultARN", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDescribeVaultOutput_VaultARN})
-var sDescribeVaultOutput_VaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VaultName", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDescribeVaultOutput_VaultName})
-var sDescribeVaultOutput_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDescribeVaultOutput_CreationDate})
-var sDescribeVaultOutput_LastInventoryDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastInventoryDate", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eDescribeVaultOutput_LastInventoryDate})
-var sDescribeVaultOutput_NumberOfArchives = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfArchives", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeVaultOutput_NumberOfArchives})
-var sDescribeVaultOutput_SizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eDescribeVaultOutput_SizeInBytes})
-var sEncryption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryption, Members: &mEncryption, Type: smithy.ShapeTypeStructure, Ext: &eEncryption})
-var sEncryption_EncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionType", ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eEncryption_EncryptionType})
-var sEncryption_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyId", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eEncryption_KMSKeyId})
-var sEncryption_KMSContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSContext", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eEncryption_KMSContext})
-var sEncryptionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionType, Members: &mEncryptionType, Type: smithy.ShapeTypeEnum, Ext: &eEncryptionType})
-var sEncryptionType_KMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionType_KMS})
-var sEncryptionType_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionType_S3})
-var sExpressionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpressionType, Members: &mExpressionType, Type: smithy.ShapeTypeEnum, Ext: &eExpressionType})
-var sExpressionType_SQL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExpressionType_SQL})
-var sFileHeaderInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileHeaderInfo, Members: &mFileHeaderInfo, Type: smithy.ShapeTypeEnum, Ext: &eFileHeaderInfo})
-var sFileHeaderInfo_Use = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Use", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileHeaderInfo_Use})
-var sFileHeaderInfo_Ignore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ignore", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileHeaderInfo_Ignore})
-var sFileHeaderInfo_None = smithy.NewStaticSchema(smithy.StaticSchema{Member: "None", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileHeaderInfo_None})
-var sGlacierJobDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGlacierJobDescription, Members: &mGlacierJobDescription, Type: smithy.ShapeTypeStructure, Ext: &eGlacierJobDescription})
-var sGlacierJobDescription_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_JobId})
-var sGlacierJobDescription_JobDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobDescription", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_JobDescription})
-var sGlacierJobDescription_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iActionCode, Members: &mActionCode, Type: smithy.ShapeTypeEnum, Ext: &eGlacierJobDescription_Action})
-var sGlacierJobDescription_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_ArchiveId})
-var sGlacierJobDescription_VaultARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VaultARN", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_VaultARN})
-var sGlacierJobDescription_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_CreationDate})
-var sGlacierJobDescription_Completed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Completed", ID: &i_boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGlacierJobDescription_Completed})
-var sGlacierJobDescription_StatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusCode", ID: &iStatusCode, Members: &mStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eGlacierJobDescription_StatusCode})
-var sGlacierJobDescription_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_StatusMessage})
-var sGlacierJobDescription_ArchiveSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveSizeInBytes", ID: &i_Size, Type: smithy.ShapeTypeLong, Ext: &eGlacierJobDescription_ArchiveSizeInBytes})
-var sGlacierJobDescription_InventorySizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InventorySizeInBytes", ID: &i_Size, Type: smithy.ShapeTypeLong, Ext: &eGlacierJobDescription_InventorySizeInBytes})
-var sGlacierJobDescription_SNSTopic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNSTopic", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_SNSTopic})
-var sGlacierJobDescription_CompletionDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionDate", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_CompletionDate})
-var sGlacierJobDescription_SHA256TreeHash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHA256TreeHash", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_SHA256TreeHash})
-var sGlacierJobDescription_ArchiveSHA256TreeHash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveSHA256TreeHash", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_ArchiveSHA256TreeHash})
-var sGlacierJobDescription_RetrievalByteRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrievalByteRange", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_RetrievalByteRange})
-var sGlacierJobDescription_Tier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tier", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_Tier})
-var sGlacierJobDescription_InventoryRetrievalParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InventoryRetrievalParameters", ID: &iInventoryRetrievalJobDescription, Members: &mInventoryRetrievalJobDescription, Type: smithy.ShapeTypeStructure, Ext: &eGlacierJobDescription_InventoryRetrievalParameters})
-var sGlacierJobDescription_JobOutputPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobOutputPath", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGlacierJobDescription_JobOutputPath})
-var sGlacierJobDescription_SelectParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelectParameters", ID: &iSelectParameters, Members: &mSelectParameters, Type: smithy.ShapeTypeStructure, Ext: &eGlacierJobDescription_SelectParameters})
-var sGlacierJobDescription_OutputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLocation", ID: &iOutputLocation, Members: &mOutputLocation, Type: smithy.ShapeTypeStructure, Ext: &eGlacierJobDescription_OutputLocation})
-var sGrant = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGrant, Members: &mGrant, Type: smithy.ShapeTypeStructure, Ext: &eGrant})
-var sGrant_Grantee = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Grantee", ID: &iGrantee, Members: &mGrantee, Type: smithy.ShapeTypeStructure, Ext: &eGrant_Grantee})
-var sGrant_Permission = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Permission", ID: &iPermission, Members: &mPermission, Type: smithy.ShapeTypeEnum, Ext: &eGrant_Permission})
-var sGrantee = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGrantee, Members: &mGrantee, Type: smithy.ShapeTypeStructure, Ext: &eGrantee})
-var sGrantee_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iType, Members: &mType, Type: smithy.ShapeTypeEnum, Ext: &eGrantee_Type})
-var sGrantee_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGrantee_DisplayName})
-var sGrantee_URI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URI", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGrantee_URI})
-var sGrantee_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ID", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGrantee_ID})
-var sGrantee_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailAddress", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGrantee_EmailAddress})
-var s_hashmap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_hashmap, Members: &m_hashmap, Type: smithy.ShapeTypeMap, Ext: &e_hashmap})
-var s_hashmap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_hashmap_key})
-var s_hashmap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_hashmap_value})
-var s_httpstatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_httpstatus, Type: smithy.ShapeTypeInteger, Ext: &e_httpstatus})
-var sInputSerialization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputSerialization, Members: &mInputSerialization, Type: smithy.ShapeTypeStructure, Ext: &eInputSerialization})
-var sInputSerialization_csv = smithy.NewStaticSchema(smithy.StaticSchema{Member: "csv", ID: &iCSVInput, Members: &mCSVInput, Type: smithy.ShapeTypeStructure, Ext: &eInputSerialization_csv})
-var sInsufficientCapacityException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInsufficientCapacityException, Members: &mInsufficientCapacityException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eInsufficientCapacityException})
-var sInsufficientCapacityException_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInsufficientCapacityException_type})
-var sInsufficientCapacityException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInsufficientCapacityException_code})
-var sInsufficientCapacityException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInsufficientCapacityException_message})
-var sInvalidParameterValueException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterValueException, Members: &mInvalidParameterValueException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterValueException})
-var sInvalidParameterValueException_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterValueException_type})
-var sInvalidParameterValueException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterValueException_code})
-var sInvalidParameterValueException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterValueException_message})
-var sInventoryRetrievalJobDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryRetrievalJobDescription, Members: &mInventoryRetrievalJobDescription, Type: smithy.ShapeTypeStructure, Ext: &eInventoryRetrievalJobDescription})
-var sInventoryRetrievalJobDescription_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInventoryRetrievalJobDescription_Format})
-var sInventoryRetrievalJobDescription_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_DateTime, Type: smithy.ShapeTypeString, Ext: &eInventoryRetrievalJobDescription_StartDate})
-var sInventoryRetrievalJobDescription_EndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDate", ID: &i_DateTime, Type: smithy.ShapeTypeString, Ext: &eInventoryRetrievalJobDescription_EndDate})
-var sInventoryRetrievalJobDescription_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInventoryRetrievalJobDescription_Limit})
-var sInventoryRetrievalJobDescription_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInventoryRetrievalJobDescription_Marker})
-var sInventoryRetrievalJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInventoryRetrievalJobInput, Members: &mInventoryRetrievalJobInput, Type: smithy.ShapeTypeStructure, Ext: &eInventoryRetrievalJobInput})
-var sInventoryRetrievalJobInput_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInventoryRetrievalJobInput_StartDate})
-var sInventoryRetrievalJobInput_EndDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndDate", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInventoryRetrievalJobInput_EndDate})
-var sInventoryRetrievalJobInput_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInventoryRetrievalJobInput_Limit})
-var sInventoryRetrievalJobInput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eInventoryRetrievalJobInput_Marker})
-var s_JobList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobList, Members: &m_JobList, Type: smithy.ShapeTypeList, Ext: &e_JobList})
-var s_JobList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iGlacierJobDescription, Members: &mGlacierJobDescription, Type: smithy.ShapeTypeStructure, Ext: &e_JobList_member})
-var sJobParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobParameters, Members: &mJobParameters, Type: smithy.ShapeTypeStructure, Ext: &eJobParameters})
-var sJobParameters_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eJobParameters_Format})
-var sJobParameters_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eJobParameters_Type})
-var sJobParameters_ArchiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveId", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eJobParameters_ArchiveId})
-var sJobParameters_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eJobParameters_Description})
-var sJobParameters_SNSTopic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNSTopic", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eJobParameters_SNSTopic})
-var sJobParameters_RetrievalByteRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetrievalByteRange", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eJobParameters_RetrievalByteRange})
-var sJobParameters_Tier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tier", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eJobParameters_Tier})
-var sJobParameters_InventoryRetrievalParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InventoryRetrievalParameters", ID: &iInventoryRetrievalJobInput, Members: &mInventoryRetrievalJobInput, Type: smithy.ShapeTypeStructure, Ext: &eJobParameters_InventoryRetrievalParameters})
-var sJobParameters_SelectParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelectParameters", ID: &iSelectParameters, Members: &mSelectParameters, Type: smithy.ShapeTypeStructure, Ext: &eJobParameters_SelectParameters})
-var sJobParameters_OutputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLocation", ID: &iOutputLocation, Members: &mOutputLocation, Type: smithy.ShapeTypeStructure, Ext: &eJobParameters_OutputLocation})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_type})
-var sLimitExceededException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_code})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &e_long})
-var sMissingParameterValueException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMissingParameterValueException, Members: &mMissingParameterValueException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eMissingParameterValueException})
-var sMissingParameterValueException_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eMissingParameterValueException_type})
-var sMissingParameterValueException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eMissingParameterValueException_code})
-var sMissingParameterValueException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eMissingParameterValueException_message})
-var sNoLongerSupportedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoLongerSupportedException, Members: &mNoLongerSupportedException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eNoLongerSupportedException})
-var sNoLongerSupportedException_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eNoLongerSupportedException_type})
-var sNoLongerSupportedException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eNoLongerSupportedException_code})
-var sNoLongerSupportedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eNoLongerSupportedException_message})
-var s_NotificationEventList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationEventList, Members: &m_NotificationEventList, Type: smithy.ShapeTypeList, Ext: &e_NotificationEventList})
-var s_NotificationEventList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_NotificationEventList_member})
-var s_NullableLong = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NullableLong, Type: smithy.ShapeTypeLong, Ext: &e_NullableLong})
-var sOutputLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputLocation, Members: &mOutputLocation, Type: smithy.ShapeTypeStructure, Ext: &eOutputLocation})
-var sOutputLocation_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eOutputLocation_S3})
-var sOutputSerialization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputSerialization, Members: &mOutputSerialization, Type: smithy.ShapeTypeStructure, Ext: &eOutputSerialization})
-var sOutputSerialization_csv = smithy.NewStaticSchema(smithy.StaticSchema{Member: "csv", ID: &iCSVOutput, Members: &mCSVOutput, Type: smithy.ShapeTypeStructure, Ext: &eOutputSerialization_csv})
-var s_PartList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartList, Members: &m_PartList, Type: smithy.ShapeTypeList, Ext: &e_PartList})
-var s_PartList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPartListElement, Members: &mPartListElement, Type: smithy.ShapeTypeStructure, Ext: &e_PartList_member})
-var sPartListElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPartListElement, Members: &mPartListElement, Type: smithy.ShapeTypeStructure, Ext: &ePartListElement})
-var sPartListElement_RangeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RangeInBytes", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &ePartListElement_RangeInBytes})
-var sPartListElement_SHA256TreeHash = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHA256TreeHash", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &ePartListElement_SHA256TreeHash})
-var sPermission = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPermission, Members: &mPermission, Type: smithy.ShapeTypeEnum, Ext: &ePermission})
-var sPermission_FULL_CONTROL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL_CONTROL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePermission_FULL_CONTROL})
-var sPermission_WRITE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WRITE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePermission_WRITE})
-var sPermission_WRITE_ACP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WRITE_ACP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePermission_WRITE_ACP})
-var sPermission_READ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePermission_READ})
-var sPermission_READ_ACP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READ_ACP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePermission_READ_ACP})
-var sPolicyEnforcedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyEnforcedException, Members: &mPolicyEnforcedException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &ePolicyEnforcedException})
-var sPolicyEnforcedException_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &ePolicyEnforcedException_type})
-var sPolicyEnforcedException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &ePolicyEnforcedException_code})
-var sPolicyEnforcedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &ePolicyEnforcedException_message})
-var sProvisionedCapacityDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisionedCapacityDescription, Members: &mProvisionedCapacityDescription, Type: smithy.ShapeTypeStructure, Ext: &eProvisionedCapacityDescription})
-var sProvisionedCapacityDescription_CapacityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CapacityId", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eProvisionedCapacityDescription_CapacityId})
-var sProvisionedCapacityDescription_StartDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartDate", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eProvisionedCapacityDescription_StartDate})
-var sProvisionedCapacityDescription_ExpirationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationDate", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eProvisionedCapacityDescription_ExpirationDate})
-var s_ProvisionedCapacityList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProvisionedCapacityList, Members: &m_ProvisionedCapacityList, Type: smithy.ShapeTypeList, Ext: &e_ProvisionedCapacityList})
-var s_ProvisionedCapacityList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProvisionedCapacityDescription, Members: &mProvisionedCapacityDescription, Type: smithy.ShapeTypeStructure, Ext: &e_ProvisionedCapacityList_member})
-var sQuoteFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQuoteFields, Members: &mQuoteFields, Type: smithy.ShapeTypeEnum, Ext: &eQuoteFields})
-var sQuoteFields_Always = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Always", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQuoteFields_Always})
-var sQuoteFields_AsNeeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AsNeeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQuoteFields_AsNeeded})
-var sRequestTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestTimeoutException, Members: &mRequestTimeoutException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eRequestTimeoutException})
-var sRequestTimeoutException_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eRequestTimeoutException_type})
-var sRequestTimeoutException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eRequestTimeoutException_code})
-var sRequestTimeoutException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eRequestTimeoutException_message})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_type})
-var sResourceNotFoundException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_code})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sS3Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eS3Location})
-var sS3Location_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketName", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eS3Location_BucketName})
-var sS3Location_Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Prefix", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eS3Location_Prefix})
-var sS3Location_Encryption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Encryption", ID: &iEncryption, Members: &mEncryption, Type: smithy.ShapeTypeStructure, Ext: &eS3Location_Encryption})
-var sS3Location_CannedACL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CannedACL", ID: &iCannedACL, Members: &mCannedACL, Type: smithy.ShapeTypeEnum, Ext: &eS3Location_CannedACL})
-var sS3Location_AccessControlList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessControlList", ID: &i_AccessControlPolicyList, Members: &m_AccessControlPolicyList, Type: smithy.ShapeTypeList, Ext: &eS3Location_AccessControlList})
-var sS3Location_Tagging = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tagging", ID: &i_hashmap, Members: &m_hashmap, Type: smithy.ShapeTypeMap, Ext: &eS3Location_Tagging})
-var sS3Location_UserMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserMetadata", ID: &i_hashmap, Members: &m_hashmap, Type: smithy.ShapeTypeMap, Ext: &eS3Location_UserMetadata})
-var sS3Location_StorageClass = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StorageClass", ID: &iStorageClass, Members: &mStorageClass, Type: smithy.ShapeTypeEnum, Ext: &eS3Location_StorageClass})
-var sSelectParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSelectParameters, Members: &mSelectParameters, Type: smithy.ShapeTypeStructure, Ext: &eSelectParameters})
-var sSelectParameters_InputSerialization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputSerialization", ID: &iInputSerialization, Members: &mInputSerialization, Type: smithy.ShapeTypeStructure, Ext: &eSelectParameters_InputSerialization})
-var sSelectParameters_ExpressionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpressionType", ID: &iExpressionType, Members: &mExpressionType, Type: smithy.ShapeTypeEnum, Ext: &eSelectParameters_ExpressionType})
-var sSelectParameters_Expression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expression", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eSelectParameters_Expression})
-var sSelectParameters_OutputSerialization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputSerialization", ID: &iOutputSerialization, Members: &mOutputSerialization, Type: smithy.ShapeTypeStructure, Ext: &eSelectParameters_OutputSerialization})
-var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
-var sServiceUnavailableException_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_type})
-var sServiceUnavailableException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_code})
-var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
-var s_Size = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Size, Type: smithy.ShapeTypeLong, Ext: &e_Size})
-var sStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatusCode, Members: &mStatusCode, Type: smithy.ShapeTypeEnum, Ext: &eStatusCode})
-var sStatusCode_InProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusCode_InProgress})
-var sStatusCode_Succeeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Succeeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusCode_Succeeded})
-var sStatusCode_Failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusCode_Failed})
-var sStorageClass = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStorageClass, Members: &mStorageClass, Type: smithy.ShapeTypeEnum, Ext: &eStorageClass})
-var sStorageClass_Standard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Standard", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStorageClass_Standard})
-var sStorageClass_ReducedRedundancy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReducedRedundancy", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStorageClass_ReducedRedundancy})
-var sStorageClass_StandardInfrequentAccess = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StandardInfrequentAccess", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStorageClass_StandardInfrequentAccess})
-var s_Stream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Stream, Traits: &t38, Type: smithy.ShapeTypeBlob, Ext: &e_Stream})
-var s_string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_string})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iType, Members: &mType, Type: smithy.ShapeTypeEnum, Ext: &eType})
-var sType_AmazonCustomerByEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AmazonCustomerByEmail", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eType_AmazonCustomerByEmail})
-var sType_CanonicalUser = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CanonicalUser", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eType_CanonicalUser})
-var sType_Group = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Group", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eType_Group})
-var sUploadListElement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadListElement, Members: &mUploadListElement, Type: smithy.ShapeTypeStructure, Ext: &eUploadListElement})
-var sUploadListElement_MultipartUploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultipartUploadId", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eUploadListElement_MultipartUploadId})
-var sUploadListElement_VaultARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VaultARN", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eUploadListElement_VaultARN})
-var sUploadListElement_ArchiveDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveDescription", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eUploadListElement_ArchiveDescription})
-var sUploadListElement_PartSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartSizeInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eUploadListElement_PartSizeInBytes})
-var sUploadListElement_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eUploadListElement_CreationDate})
-var s_UploadsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UploadsList, Members: &m_UploadsList, Type: smithy.ShapeTypeList, Ext: &e_UploadsList})
-var s_UploadsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUploadListElement, Members: &mUploadListElement, Type: smithy.ShapeTypeStructure, Ext: &e_UploadsList_member})
-var sVaultAccessPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVaultAccessPolicy, Members: &mVaultAccessPolicy, Type: smithy.ShapeTypeStructure, Ext: &eVaultAccessPolicy})
-var sVaultAccessPolicy_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eVaultAccessPolicy_Policy})
-var s_VaultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VaultList, Members: &m_VaultList, Type: smithy.ShapeTypeList, Ext: &e_VaultList})
-var s_VaultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDescribeVaultOutput, Members: &mDescribeVaultOutput, Type: smithy.ShapeTypeStructure, Ext: &e_VaultList_member})
-var sVaultLockPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVaultLockPolicy, Members: &mVaultLockPolicy, Type: smithy.ShapeTypeStructure, Ext: &eVaultLockPolicy})
-var sVaultLockPolicy_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eVaultLockPolicy_Policy})
-var sVaultNotificationConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVaultNotificationConfig, Members: &mVaultNotificationConfig, Type: smithy.ShapeTypeStructure, Ext: &eVaultNotificationConfig})
-var sVaultNotificationConfig_SNSTopic = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNSTopic", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eVaultNotificationConfig_SNSTopic})
-var sVaultNotificationConfig_Events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Events", ID: &i_NotificationEventList, Members: &m_NotificationEventList, Type: smithy.ShapeTypeList, Ext: &eVaultNotificationConfig_Events})
-var sAbortMultipartUploadInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAbortMultipartUploadInput, Members: &mAbortMultipartUploadInput, Type: smithy.ShapeTypeStructure, Ext: &eAbortMultipartUploadInput})
-var sAbortMultipartUploadInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eAbortMultipartUploadInput_accountId})
-var sAbortMultipartUploadInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eAbortMultipartUploadInput_vaultName})
-var sAbortMultipartUploadInput_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eAbortMultipartUploadInput_uploadId})
-var sAbortVaultLockInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAbortVaultLockInput, Members: &mAbortVaultLockInput, Type: smithy.ShapeTypeStructure, Ext: &eAbortVaultLockInput})
-var sAbortVaultLockInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eAbortVaultLockInput_accountId})
-var sAbortVaultLockInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eAbortVaultLockInput_vaultName})
-var sAddTagsToVaultInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddTagsToVaultInput, Members: &mAddTagsToVaultInput, Type: smithy.ShapeTypeStructure, Ext: &eAddTagsToVaultInput})
-var sAddTagsToVaultInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eAddTagsToVaultInput_accountId})
-var sAddTagsToVaultInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eAddTagsToVaultInput_vaultName})
-var sAddTagsToVaultInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eAddTagsToVaultInput_Tags})
-var sCompleteMultipartUploadInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteMultipartUploadInput, Members: &mCompleteMultipartUploadInput, Type: smithy.ShapeTypeStructure, Ext: &eCompleteMultipartUploadInput})
-var sCompleteMultipartUploadInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCompleteMultipartUploadInput_accountId})
-var sCompleteMultipartUploadInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCompleteMultipartUploadInput_vaultName})
-var sCompleteMultipartUploadInput_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCompleteMultipartUploadInput_uploadId})
-var sCompleteMultipartUploadInput_archiveSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "archiveSize", ID: &i_string, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eCompleteMultipartUploadInput_archiveSize})
-var sCompleteMultipartUploadInput_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_string, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eCompleteMultipartUploadInput_checksum})
-var sArchiveCreationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveCreationOutput, Members: &mArchiveCreationOutput, Type: smithy.ShapeTypeStructure, Ext: &eArchiveCreationOutput})
-var sArchiveCreationOutput_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_string, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eArchiveCreationOutput_location})
-var sArchiveCreationOutput_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_string, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eArchiveCreationOutput_checksum})
-var sArchiveCreationOutput_archiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "archiveId", ID: &i_string, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eArchiveCreationOutput_archiveId})
-var sCompleteVaultLockInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompleteVaultLockInput, Members: &mCompleteVaultLockInput, Type: smithy.ShapeTypeStructure, Ext: &eCompleteVaultLockInput})
-var sCompleteVaultLockInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCompleteVaultLockInput_accountId})
-var sCompleteVaultLockInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCompleteVaultLockInput_vaultName})
-var sCompleteVaultLockInput_lockId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lockId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCompleteVaultLockInput_lockId})
-var sCreateVaultInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVaultInput, Members: &mCreateVaultInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateVaultInput})
-var sCreateVaultInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateVaultInput_accountId})
-var sCreateVaultInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eCreateVaultInput_vaultName})
-var sCreateVaultOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVaultOutput, Members: &mCreateVaultOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateVaultOutput})
-var sCreateVaultOutput_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_string, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eCreateVaultOutput_location})
-var sDeleteArchiveInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteArchiveInput, Members: &mDeleteArchiveInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteArchiveInput})
-var sDeleteArchiveInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteArchiveInput_accountId})
-var sDeleteArchiveInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteArchiveInput_vaultName})
-var sDeleteArchiveInput_archiveId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "archiveId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteArchiveInput_archiveId})
-var sDeleteVaultAccessPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVaultAccessPolicyInput, Members: &mDeleteVaultAccessPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVaultAccessPolicyInput})
-var sDeleteVaultAccessPolicyInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteVaultAccessPolicyInput_accountId})
-var sDeleteVaultAccessPolicyInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteVaultAccessPolicyInput_vaultName})
-var sDeleteVaultInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVaultInput, Members: &mDeleteVaultInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVaultInput})
-var sDeleteVaultInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteVaultInput_accountId})
-var sDeleteVaultInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteVaultInput_vaultName})
-var sDeleteVaultNotificationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVaultNotificationsInput, Members: &mDeleteVaultNotificationsInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVaultNotificationsInput})
-var sDeleteVaultNotificationsInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteVaultNotificationsInput_accountId})
-var sDeleteVaultNotificationsInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDeleteVaultNotificationsInput_vaultName})
-var sDescribeJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeJobInput, Members: &mDescribeJobInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeJobInput})
-var sDescribeJobInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDescribeJobInput_accountId})
-var sDescribeJobInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDescribeJobInput_vaultName})
-var sDescribeJobInput_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDescribeJobInput_jobId})
-var sDescribeVaultInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVaultInput, Members: &mDescribeVaultInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeVaultInput})
-var sDescribeVaultInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDescribeVaultInput_accountId})
-var sDescribeVaultInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eDescribeVaultInput_vaultName})
-var sGetDataRetrievalPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataRetrievalPolicyInput, Members: &mGetDataRetrievalPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDataRetrievalPolicyInput})
-var sGetDataRetrievalPolicyInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetDataRetrievalPolicyInput_accountId})
-var sGetDataRetrievalPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDataRetrievalPolicyOutput, Members: &mGetDataRetrievalPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDataRetrievalPolicyOutput})
-var sGetDataRetrievalPolicyOutput_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &iDataRetrievalPolicy, Members: &mDataRetrievalPolicy, Type: smithy.ShapeTypeStructure, Ext: &eGetDataRetrievalPolicyOutput_Policy})
-var sGetJobOutputInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobOutputInput, Members: &mGetJobOutputInput, Type: smithy.ShapeTypeStructure, Ext: &eGetJobOutputInput})
-var sGetJobOutputInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetJobOutputInput_accountId})
-var sGetJobOutputInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetJobOutputInput_vaultName})
-var sGetJobOutputInput_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetJobOutputInput_jobId})
-var sGetJobOutputInput_range = smithy.NewStaticSchema(smithy.StaticSchema{Member: "range", ID: &i_string, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eGetJobOutputInput_range})
-var sGetJobOutputOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetJobOutputOutput, Members: &mGetJobOutputOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetJobOutputOutput})
-var sGetJobOutputOutput_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_Stream, Traits: &t45, Type: smithy.ShapeTypeBlob, Ext: &eGetJobOutputOutput_body})
-var sGetJobOutputOutput_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_string, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eGetJobOutputOutput_checksum})
-var sGetJobOutputOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_httpstatus, Traits: &t46, Type: smithy.ShapeTypeInteger, Ext: &eGetJobOutputOutput_status})
-var sGetJobOutputOutput_contentRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentRange", ID: &i_string, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eGetJobOutputOutput_contentRange})
-var sGetJobOutputOutput_acceptRanges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "acceptRanges", ID: &i_string, Traits: &t48, Type: smithy.ShapeTypeString, Ext: &eGetJobOutputOutput_acceptRanges})
-var sGetJobOutputOutput_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &i_string, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eGetJobOutputOutput_contentType})
-var sGetJobOutputOutput_archiveDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "archiveDescription", ID: &i_string, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eGetJobOutputOutput_archiveDescription})
-var sGetVaultAccessPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVaultAccessPolicyInput, Members: &mGetVaultAccessPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetVaultAccessPolicyInput})
-var sGetVaultAccessPolicyInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetVaultAccessPolicyInput_accountId})
-var sGetVaultAccessPolicyInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetVaultAccessPolicyInput_vaultName})
-var sGetVaultAccessPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVaultAccessPolicyOutput, Members: &mGetVaultAccessPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetVaultAccessPolicyOutput})
-var sGetVaultAccessPolicyOutput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iVaultAccessPolicy, Members: &mVaultAccessPolicy, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eGetVaultAccessPolicyOutput_policy})
-var sGetVaultLockInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVaultLockInput, Members: &mGetVaultLockInput, Type: smithy.ShapeTypeStructure, Ext: &eGetVaultLockInput})
-var sGetVaultLockInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetVaultLockInput_accountId})
-var sGetVaultLockInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetVaultLockInput_vaultName})
-var sGetVaultLockOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVaultLockOutput, Members: &mGetVaultLockOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetVaultLockOutput})
-var sGetVaultLockOutput_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGetVaultLockOutput_Policy})
-var sGetVaultLockOutput_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGetVaultLockOutput_State})
-var sGetVaultLockOutput_ExpirationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpirationDate", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGetVaultLockOutput_ExpirationDate})
-var sGetVaultLockOutput_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eGetVaultLockOutput_CreationDate})
-var sGetVaultNotificationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVaultNotificationsInput, Members: &mGetVaultNotificationsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetVaultNotificationsInput})
-var sGetVaultNotificationsInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetVaultNotificationsInput_accountId})
-var sGetVaultNotificationsInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eGetVaultNotificationsInput_vaultName})
-var sGetVaultNotificationsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVaultNotificationsOutput, Members: &mGetVaultNotificationsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetVaultNotificationsOutput})
-var sGetVaultNotificationsOutput_vaultNotificationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultNotificationConfig", ID: &iVaultNotificationConfig, Members: &mVaultNotificationConfig, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eGetVaultNotificationsOutput_vaultNotificationConfig})
-var sInitiateJobInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateJobInput, Members: &mInitiateJobInput, Type: smithy.ShapeTypeStructure, Ext: &eInitiateJobInput})
-var sInitiateJobInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eInitiateJobInput_accountId})
-var sInitiateJobInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eInitiateJobInput_vaultName})
-var sInitiateJobInput_jobParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobParameters", ID: &iJobParameters, Members: &mJobParameters, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eInitiateJobInput_jobParameters})
-var sInitiateJobOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateJobOutput, Members: &mInitiateJobOutput, Type: smithy.ShapeTypeStructure, Ext: &eInitiateJobOutput})
-var sInitiateJobOutput_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_string, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eInitiateJobOutput_location})
-var sInitiateJobOutput_jobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobId", ID: &i_string, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eInitiateJobOutput_jobId})
-var sInitiateJobOutput_jobOutputPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobOutputPath", ID: &i_string, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eInitiateJobOutput_jobOutputPath})
-var sInitiateMultipartUploadInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateMultipartUploadInput, Members: &mInitiateMultipartUploadInput, Type: smithy.ShapeTypeStructure, Ext: &eInitiateMultipartUploadInput})
-var sInitiateMultipartUploadInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eInitiateMultipartUploadInput_accountId})
-var sInitiateMultipartUploadInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eInitiateMultipartUploadInput_vaultName})
-var sInitiateMultipartUploadInput_archiveDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "archiveDescription", ID: &i_string, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eInitiateMultipartUploadInput_archiveDescription})
-var sInitiateMultipartUploadInput_partSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "partSize", ID: &i_string, Traits: &t54, Type: smithy.ShapeTypeString, Ext: &eInitiateMultipartUploadInput_partSize})
-var sInitiateMultipartUploadOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateMultipartUploadOutput, Members: &mInitiateMultipartUploadOutput, Type: smithy.ShapeTypeStructure, Ext: &eInitiateMultipartUploadOutput})
-var sInitiateMultipartUploadOutput_location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "location", ID: &i_string, Traits: &t42, Type: smithy.ShapeTypeString, Ext: &eInitiateMultipartUploadOutput_location})
-var sInitiateMultipartUploadOutput_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_string, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eInitiateMultipartUploadOutput_uploadId})
-var sInitiateVaultLockInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateVaultLockInput, Members: &mInitiateVaultLockInput, Type: smithy.ShapeTypeStructure, Ext: &eInitiateVaultLockInput})
-var sInitiateVaultLockInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eInitiateVaultLockInput_accountId})
-var sInitiateVaultLockInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eInitiateVaultLockInput_vaultName})
-var sInitiateVaultLockInput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iVaultLockPolicy, Members: &mVaultLockPolicy, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eInitiateVaultLockInput_policy})
-var sInitiateVaultLockOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInitiateVaultLockOutput, Members: &mInitiateVaultLockOutput, Type: smithy.ShapeTypeStructure, Ext: &eInitiateVaultLockOutput})
-var sInitiateVaultLockOutput_lockId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lockId", ID: &i_string, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eInitiateVaultLockOutput_lockId})
-var sListJobsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobsInput, Members: &mListJobsInput, Type: smithy.ShapeTypeStructure, Ext: &eListJobsInput})
-var sListJobsInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListJobsInput_accountId})
-var sListJobsInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListJobsInput_vaultName})
-var sListJobsInput_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &pInteger, Traits: &t57, Type: smithy.ShapeTypeInteger, Ext: &eListJobsInput_limit})
-var sListJobsInput_marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marker", ID: &i_string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListJobsInput_marker})
-var sListJobsInput_statuscode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuscode", ID: &i_string, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eListJobsInput_statuscode})
-var sListJobsInput_completed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completed", ID: &i_string, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListJobsInput_completed})
-var sListJobsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListJobsOutput, Members: &mListJobsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListJobsOutput})
-var sListJobsOutput_JobList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobList", ID: &i_JobList, Members: &m_JobList, Type: smithy.ShapeTypeList, Ext: &eListJobsOutput_JobList})
-var sListJobsOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eListJobsOutput_Marker})
-var sListMultipartUploadsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMultipartUploadsInput, Members: &mListMultipartUploadsInput, Type: smithy.ShapeTypeStructure, Ext: &eListMultipartUploadsInput})
-var sListMultipartUploadsInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListMultipartUploadsInput_accountId})
-var sListMultipartUploadsInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListMultipartUploadsInput_vaultName})
-var sListMultipartUploadsInput_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &pInteger, Traits: &t57, Type: smithy.ShapeTypeInteger, Ext: &eListMultipartUploadsInput_limit})
-var sListMultipartUploadsInput_marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marker", ID: &i_string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListMultipartUploadsInput_marker})
-var sListMultipartUploadsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMultipartUploadsOutput, Members: &mListMultipartUploadsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMultipartUploadsOutput})
-var sListMultipartUploadsOutput_UploadsList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UploadsList", ID: &i_UploadsList, Members: &m_UploadsList, Type: smithy.ShapeTypeList, Ext: &eListMultipartUploadsOutput_UploadsList})
-var sListMultipartUploadsOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eListMultipartUploadsOutput_Marker})
-var sListPartsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPartsInput, Members: &mListPartsInput, Type: smithy.ShapeTypeStructure, Ext: &eListPartsInput})
-var sListPartsInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListPartsInput_accountId})
-var sListPartsInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListPartsInput_vaultName})
-var sListPartsInput_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListPartsInput_uploadId})
-var sListPartsInput_marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marker", ID: &i_string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListPartsInput_marker})
-var sListPartsInput_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &pInteger, Traits: &t57, Type: smithy.ShapeTypeInteger, Ext: &eListPartsInput_limit})
-var sListPartsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPartsOutput, Members: &mListPartsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListPartsOutput})
-var sListPartsOutput_MultipartUploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MultipartUploadId", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eListPartsOutput_MultipartUploadId})
-var sListPartsOutput_VaultARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VaultARN", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eListPartsOutput_VaultARN})
-var sListPartsOutput_ArchiveDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArchiveDescription", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eListPartsOutput_ArchiveDescription})
-var sListPartsOutput_PartSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartSizeInBytes", ID: &i_long, Type: smithy.ShapeTypeLong, Ext: &eListPartsOutput_PartSizeInBytes})
-var sListPartsOutput_CreationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationDate", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eListPartsOutput_CreationDate})
-var sListPartsOutput_Parts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Parts", ID: &i_PartList, Members: &m_PartList, Type: smithy.ShapeTypeList, Ext: &eListPartsOutput_Parts})
-var sListPartsOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eListPartsOutput_Marker})
-var sListProvisionedCapacityInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProvisionedCapacityInput, Members: &mListProvisionedCapacityInput, Type: smithy.ShapeTypeStructure, Ext: &eListProvisionedCapacityInput})
-var sListProvisionedCapacityInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListProvisionedCapacityInput_accountId})
-var sListProvisionedCapacityOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProvisionedCapacityOutput, Members: &mListProvisionedCapacityOutput, Type: smithy.ShapeTypeStructure, Ext: &eListProvisionedCapacityOutput})
-var sListProvisionedCapacityOutput_ProvisionedCapacityList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProvisionedCapacityList", ID: &i_ProvisionedCapacityList, Members: &m_ProvisionedCapacityList, Type: smithy.ShapeTypeList, Ext: &eListProvisionedCapacityOutput_ProvisionedCapacityList})
-var sListTagsForVaultInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForVaultInput, Members: &mListTagsForVaultInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForVaultInput})
-var sListTagsForVaultInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListTagsForVaultInput_accountId})
-var sListTagsForVaultInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListTagsForVaultInput_vaultName})
-var sListTagsForVaultOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForVaultOutput, Members: &mListTagsForVaultOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForVaultOutput})
-var sListTagsForVaultOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForVaultOutput_Tags})
-var sListVaultsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVaultsInput, Members: &mListVaultsInput, Type: smithy.ShapeTypeStructure, Ext: &eListVaultsInput})
-var sListVaultsInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eListVaultsInput_accountId})
-var sListVaultsInput_marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "marker", ID: &i_string, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListVaultsInput_marker})
-var sListVaultsInput_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &pInteger, Traits: &t57, Type: smithy.ShapeTypeInteger, Ext: &eListVaultsInput_limit})
-var sListVaultsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVaultsOutput, Members: &mListVaultsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListVaultsOutput})
-var sListVaultsOutput_VaultList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VaultList", ID: &i_VaultList, Members: &m_VaultList, Type: smithy.ShapeTypeList, Ext: &eListVaultsOutput_VaultList})
-var sListVaultsOutput_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_string, Type: smithy.ShapeTypeString, Ext: &eListVaultsOutput_Marker})
-var sPurchaseProvisionedCapacityInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseProvisionedCapacityInput, Members: &mPurchaseProvisionedCapacityInput, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseProvisionedCapacityInput})
-var sPurchaseProvisionedCapacityInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &ePurchaseProvisionedCapacityInput_accountId})
-var sPurchaseProvisionedCapacityOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseProvisionedCapacityOutput, Members: &mPurchaseProvisionedCapacityOutput, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseProvisionedCapacityOutput})
-var sPurchaseProvisionedCapacityOutput_capacityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacityId", ID: &i_string, Traits: &t61, Type: smithy.ShapeTypeString, Ext: &ePurchaseProvisionedCapacityOutput_capacityId})
-var sRemoveTagsFromVaultInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRemoveTagsFromVaultInput, Members: &mRemoveTagsFromVaultInput, Type: smithy.ShapeTypeStructure, Ext: &eRemoveTagsFromVaultInput})
-var sRemoveTagsFromVaultInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eRemoveTagsFromVaultInput_accountId})
-var sRemoveTagsFromVaultInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eRemoveTagsFromVaultInput_vaultName})
-var sRemoveTagsFromVaultInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eRemoveTagsFromVaultInput_TagKeys})
-var sSetDataRetrievalPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetDataRetrievalPolicyInput, Members: &mSetDataRetrievalPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eSetDataRetrievalPolicyInput})
-var sSetDataRetrievalPolicyInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eSetDataRetrievalPolicyInput_accountId})
-var sSetDataRetrievalPolicyInput_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &iDataRetrievalPolicy, Members: &mDataRetrievalPolicy, Type: smithy.ShapeTypeStructure, Ext: &eSetDataRetrievalPolicyInput_Policy})
-var sSetVaultAccessPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetVaultAccessPolicyInput, Members: &mSetVaultAccessPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eSetVaultAccessPolicyInput})
-var sSetVaultAccessPolicyInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eSetVaultAccessPolicyInput_accountId})
-var sSetVaultAccessPolicyInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eSetVaultAccessPolicyInput_vaultName})
-var sSetVaultAccessPolicyInput_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iVaultAccessPolicy, Members: &mVaultAccessPolicy, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eSetVaultAccessPolicyInput_policy})
-var sSetVaultNotificationsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSetVaultNotificationsInput, Members: &mSetVaultNotificationsInput, Type: smithy.ShapeTypeStructure, Ext: &eSetVaultNotificationsInput})
-var sSetVaultNotificationsInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eSetVaultNotificationsInput_accountId})
-var sSetVaultNotificationsInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eSetVaultNotificationsInput_vaultName})
-var sSetVaultNotificationsInput_vaultNotificationConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultNotificationConfig", ID: &iVaultNotificationConfig, Members: &mVaultNotificationConfig, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eSetVaultNotificationsInput_vaultNotificationConfig})
-var sUploadArchiveInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadArchiveInput, Members: &mUploadArchiveInput, Type: smithy.ShapeTypeStructure, Ext: &eUploadArchiveInput})
-var sUploadArchiveInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUploadArchiveInput_vaultName})
-var sUploadArchiveInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUploadArchiveInput_accountId})
-var sUploadArchiveInput_archiveDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "archiveDescription", ID: &i_string, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eUploadArchiveInput_archiveDescription})
-var sUploadArchiveInput_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_string, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eUploadArchiveInput_checksum})
-var sUploadArchiveInput_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_Stream, Traits: &t45, Type: smithy.ShapeTypeBlob, Ext: &eUploadArchiveInput_body})
-var sUploadMultipartPartInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadMultipartPartInput, Members: &mUploadMultipartPartInput, Type: smithy.ShapeTypeStructure, Ext: &eUploadMultipartPartInput})
-var sUploadMultipartPartInput_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUploadMultipartPartInput_accountId})
-var sUploadMultipartPartInput_vaultName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vaultName", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUploadMultipartPartInput_vaultName})
-var sUploadMultipartPartInput_uploadId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uploadId", ID: &i_string, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eUploadMultipartPartInput_uploadId})
-var sUploadMultipartPartInput_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_string, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eUploadMultipartPartInput_checksum})
-var sUploadMultipartPartInput_range = smithy.NewStaticSchema(smithy.StaticSchema{Member: "range", ID: &i_string, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eUploadMultipartPartInput_range})
-var sUploadMultipartPartInput_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &i_Stream, Traits: &t45, Type: smithy.ShapeTypeBlob, Ext: &eUploadMultipartPartInput_body})
-var sUploadMultipartPartOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUploadMultipartPartOutput, Members: &mUploadMultipartPartOutput, Type: smithy.ShapeTypeStructure, Ext: &eUploadMultipartPartOutput})
-var sUploadMultipartPartOutput_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_string, Traits: &t41, Type: smithy.ShapeTypeString, Ext: &eUploadMultipartPartOutput_checksum})
-
-var AbortMultipartUpload = &sAbortMultipartUpload
-
-var AbortVaultLock = &sAbortVaultLock
-
-var AddTagsToVault = &sAddTagsToVault
-
-var CompleteMultipartUpload = &sCompleteMultipartUpload
-
-var CompleteVaultLock = &sCompleteVaultLock
-
-var CreateVault = &sCreateVault
-
-var DeleteArchive = &sDeleteArchive
-
-var DeleteVault = &sDeleteVault
-
-var DeleteVaultAccessPolicy = &sDeleteVaultAccessPolicy
-
-var DeleteVaultNotifications = &sDeleteVaultNotifications
-
-var DescribeJob = &sDescribeJob
-
-var DescribeVault = &sDescribeVault
-
-var GetDataRetrievalPolicy = &sGetDataRetrievalPolicy
-
-var GetJobOutput = &sGetJobOutput
-
-var GetVaultAccessPolicy = &sGetVaultAccessPolicy
-
-var GetVaultLock = &sGetVaultLock
-
-var GetVaultNotifications = &sGetVaultNotifications
-
-var InitiateJob = &sInitiateJob
-
-var InitiateMultipartUpload = &sInitiateMultipartUpload
-
-var InitiateVaultLock = &sInitiateVaultLock
-
-var ListJobs = &sListJobs
-
-var ListMultipartUploads = &sListMultipartUploads
-
-var ListParts = &sListParts
-
-var ListProvisionedCapacity = &sListProvisionedCapacity
-
-var ListTagsForVault = &sListTagsForVault
-
-var ListVaults = &sListVaults
-
-var PurchaseProvisionedCapacity = &sPurchaseProvisionedCapacity
-
-var RemoveTagsFromVault = &sRemoveTagsFromVault
-
-var SetDataRetrievalPolicy = &sSetDataRetrievalPolicy
-
-var SetVaultAccessPolicy = &sSetVaultAccessPolicy
-
-var SetVaultNotifications = &sSetVaultNotifications
-
-var UploadArchive = &sUploadArchive
-
-var UploadMultipartPart = &sUploadMultipartPart
-
-var _Glacier = &s_Glacier
-
-var _AccessControlPolicyList = &s_AccessControlPolicyList
-var _AccessControlPolicyList_member = &s_AccessControlPolicyList_member
-
-var ActionCode = &sActionCode
-var ActionCode_ArchiveRetrieval = &sActionCode_ArchiveRetrieval
-var ActionCode_InventoryRetrieval = &sActionCode_InventoryRetrieval
-var ActionCode_Select = &sActionCode_Select
-
-var _boolean = &s_boolean
-
-var CannedACL = &sCannedACL
-var CannedACL_Private = &sCannedACL_Private
-var CannedACL_PublicRead = &sCannedACL_PublicRead
-var CannedACL_PublicReadWrite = &sCannedACL_PublicReadWrite
-var CannedACL_AwsExecRead = &sCannedACL_AwsExecRead
-var CannedACL_AuthenticatedRead = &sCannedACL_AuthenticatedRead
-var CannedACL_BucketOwnerRead = &sCannedACL_BucketOwnerRead
-var CannedACL_BucketOwnerFullControl = &sCannedACL_BucketOwnerFullControl
-
-var CSVInput = &sCSVInput
-var CSVInput_FileHeaderInfo = &sCSVInput_FileHeaderInfo
-var CSVInput_Comments = &sCSVInput_Comments
-var CSVInput_QuoteEscapeCharacter = &sCSVInput_QuoteEscapeCharacter
-var CSVInput_RecordDelimiter = &sCSVInput_RecordDelimiter
-var CSVInput_FieldDelimiter = &sCSVInput_FieldDelimiter
-var CSVInput_QuoteCharacter = &sCSVInput_QuoteCharacter
-
-var CSVOutput = &sCSVOutput
-var CSVOutput_QuoteFields = &sCSVOutput_QuoteFields
-var CSVOutput_QuoteEscapeCharacter = &sCSVOutput_QuoteEscapeCharacter
-var CSVOutput_RecordDelimiter = &sCSVOutput_RecordDelimiter
-var CSVOutput_FieldDelimiter = &sCSVOutput_FieldDelimiter
-var CSVOutput_QuoteCharacter = &sCSVOutput_QuoteCharacter
-
-var DataRetrievalPolicy = &sDataRetrievalPolicy
-var DataRetrievalPolicy_Rules = &sDataRetrievalPolicy_Rules
-
-var DataRetrievalRule = &sDataRetrievalRule
-var DataRetrievalRule_Strategy = &sDataRetrievalRule_Strategy
-var DataRetrievalRule_BytesPerHour = &sDataRetrievalRule_BytesPerHour
-
-var _DataRetrievalRulesList = &s_DataRetrievalRulesList
-var _DataRetrievalRulesList_member = &s_DataRetrievalRulesList_member
-
-var _DateTime = &s_DateTime
-
-var DescribeVaultOutput = &sDescribeVaultOutput
-var DescribeVaultOutput_VaultARN = &sDescribeVaultOutput_VaultARN
-var DescribeVaultOutput_VaultName = &sDescribeVaultOutput_VaultName
-var DescribeVaultOutput_CreationDate = &sDescribeVaultOutput_CreationDate
-var DescribeVaultOutput_LastInventoryDate = &sDescribeVaultOutput_LastInventoryDate
-var DescribeVaultOutput_NumberOfArchives = &sDescribeVaultOutput_NumberOfArchives
-var DescribeVaultOutput_SizeInBytes = &sDescribeVaultOutput_SizeInBytes
-
-var Encryption = &sEncryption
-var Encryption_EncryptionType = &sEncryption_EncryptionType
-var Encryption_KMSKeyId = &sEncryption_KMSKeyId
-var Encryption_KMSContext = &sEncryption_KMSContext
-
-var EncryptionType = &sEncryptionType
-var EncryptionType_KMS = &sEncryptionType_KMS
-var EncryptionType_S3 = &sEncryptionType_S3
-
-var ExpressionType = &sExpressionType
-var ExpressionType_SQL = &sExpressionType_SQL
-
-var FileHeaderInfo = &sFileHeaderInfo
-var FileHeaderInfo_Use = &sFileHeaderInfo_Use
-var FileHeaderInfo_Ignore = &sFileHeaderInfo_Ignore
-var FileHeaderInfo_None = &sFileHeaderInfo_None
-
-var GlacierJobDescription = &sGlacierJobDescription
-var GlacierJobDescription_JobId = &sGlacierJobDescription_JobId
-var GlacierJobDescription_JobDescription = &sGlacierJobDescription_JobDescription
-var GlacierJobDescription_Action = &sGlacierJobDescription_Action
-var GlacierJobDescription_ArchiveId = &sGlacierJobDescription_ArchiveId
-var GlacierJobDescription_VaultARN = &sGlacierJobDescription_VaultARN
-var GlacierJobDescription_CreationDate = &sGlacierJobDescription_CreationDate
-var GlacierJobDescription_Completed = &sGlacierJobDescription_Completed
-var GlacierJobDescription_StatusCode = &sGlacierJobDescription_StatusCode
-var GlacierJobDescription_StatusMessage = &sGlacierJobDescription_StatusMessage
-var GlacierJobDescription_ArchiveSizeInBytes = &sGlacierJobDescription_ArchiveSizeInBytes
-var GlacierJobDescription_InventorySizeInBytes = &sGlacierJobDescription_InventorySizeInBytes
-var GlacierJobDescription_SNSTopic = &sGlacierJobDescription_SNSTopic
-var GlacierJobDescription_CompletionDate = &sGlacierJobDescription_CompletionDate
-var GlacierJobDescription_SHA256TreeHash = &sGlacierJobDescription_SHA256TreeHash
-var GlacierJobDescription_ArchiveSHA256TreeHash = &sGlacierJobDescription_ArchiveSHA256TreeHash
-var GlacierJobDescription_RetrievalByteRange = &sGlacierJobDescription_RetrievalByteRange
-var GlacierJobDescription_Tier = &sGlacierJobDescription_Tier
-var GlacierJobDescription_InventoryRetrievalParameters = &sGlacierJobDescription_InventoryRetrievalParameters
-var GlacierJobDescription_JobOutputPath = &sGlacierJobDescription_JobOutputPath
-var GlacierJobDescription_SelectParameters = &sGlacierJobDescription_SelectParameters
-var GlacierJobDescription_OutputLocation = &sGlacierJobDescription_OutputLocation
-
-var Grant = &sGrant
-var Grant_Grantee = &sGrant_Grantee
-var Grant_Permission = &sGrant_Permission
-
-var Grantee = &sGrantee
-var Grantee_Type = &sGrantee_Type
-var Grantee_DisplayName = &sGrantee_DisplayName
-var Grantee_URI = &sGrantee_URI
-var Grantee_ID = &sGrantee_ID
-var Grantee_EmailAddress = &sGrantee_EmailAddress
-
-var _hashmap = &s_hashmap
-var _hashmap_key = &s_hashmap_key
-var _hashmap_value = &s_hashmap_value
-
-var _httpstatus = &s_httpstatus
-
-var InputSerialization = &sInputSerialization
-var InputSerialization_csv = &sInputSerialization_csv
-
-var InsufficientCapacityException = &sInsufficientCapacityException
-var InsufficientCapacityException_type = &sInsufficientCapacityException_type
-var InsufficientCapacityException_code = &sInsufficientCapacityException_code
-var InsufficientCapacityException_message = &sInsufficientCapacityException_message
-
-var InvalidParameterValueException = &sInvalidParameterValueException
-var InvalidParameterValueException_type = &sInvalidParameterValueException_type
-var InvalidParameterValueException_code = &sInvalidParameterValueException_code
-var InvalidParameterValueException_message = &sInvalidParameterValueException_message
-
-var InventoryRetrievalJobDescription = &sInventoryRetrievalJobDescription
-var InventoryRetrievalJobDescription_Format = &sInventoryRetrievalJobDescription_Format
-var InventoryRetrievalJobDescription_StartDate = &sInventoryRetrievalJobDescription_StartDate
-var InventoryRetrievalJobDescription_EndDate = &sInventoryRetrievalJobDescription_EndDate
-var InventoryRetrievalJobDescription_Limit = &sInventoryRetrievalJobDescription_Limit
-var InventoryRetrievalJobDescription_Marker = &sInventoryRetrievalJobDescription_Marker
-
-var InventoryRetrievalJobInput = &sInventoryRetrievalJobInput
-var InventoryRetrievalJobInput_StartDate = &sInventoryRetrievalJobInput_StartDate
-var InventoryRetrievalJobInput_EndDate = &sInventoryRetrievalJobInput_EndDate
-var InventoryRetrievalJobInput_Limit = &sInventoryRetrievalJobInput_Limit
-var InventoryRetrievalJobInput_Marker = &sInventoryRetrievalJobInput_Marker
-
-var _JobList = &s_JobList
-var _JobList_member = &s_JobList_member
-
-var JobParameters = &sJobParameters
-var JobParameters_Format = &sJobParameters_Format
-var JobParameters_Type = &sJobParameters_Type
-var JobParameters_ArchiveId = &sJobParameters_ArchiveId
-var JobParameters_Description = &sJobParameters_Description
-var JobParameters_SNSTopic = &sJobParameters_SNSTopic
-var JobParameters_RetrievalByteRange = &sJobParameters_RetrievalByteRange
-var JobParameters_Tier = &sJobParameters_Tier
-var JobParameters_InventoryRetrievalParameters = &sJobParameters_InventoryRetrievalParameters
-var JobParameters_SelectParameters = &sJobParameters_SelectParameters
-var JobParameters_OutputLocation = &sJobParameters_OutputLocation
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_type = &sLimitExceededException_type
-var LimitExceededException_code = &sLimitExceededException_code
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _long = &s_long
-
-var MissingParameterValueException = &sMissingParameterValueException
-var MissingParameterValueException_type = &sMissingParameterValueException_type
-var MissingParameterValueException_code = &sMissingParameterValueException_code
-var MissingParameterValueException_message = &sMissingParameterValueException_message
-
-var NoLongerSupportedException = &sNoLongerSupportedException
-var NoLongerSupportedException_type = &sNoLongerSupportedException_type
-var NoLongerSupportedException_code = &sNoLongerSupportedException_code
-var NoLongerSupportedException_message = &sNoLongerSupportedException_message
-
-var _NotificationEventList = &s_NotificationEventList
-var _NotificationEventList_member = &s_NotificationEventList_member
-
-var _NullableLong = &s_NullableLong
-
-var OutputLocation = &sOutputLocation
-var OutputLocation_S3 = &sOutputLocation_S3
-
-var OutputSerialization = &sOutputSerialization
-var OutputSerialization_csv = &sOutputSerialization_csv
-
-var _PartList = &s_PartList
-var _PartList_member = &s_PartList_member
-
-var PartListElement = &sPartListElement
-var PartListElement_RangeInBytes = &sPartListElement_RangeInBytes
-var PartListElement_SHA256TreeHash = &sPartListElement_SHA256TreeHash
-
-var Permission = &sPermission
-var Permission_FULL_CONTROL = &sPermission_FULL_CONTROL
-var Permission_WRITE = &sPermission_WRITE
-var Permission_WRITE_ACP = &sPermission_WRITE_ACP
-var Permission_READ = &sPermission_READ
-var Permission_READ_ACP = &sPermission_READ_ACP
-
-var PolicyEnforcedException = &sPolicyEnforcedException
-var PolicyEnforcedException_type = &sPolicyEnforcedException_type
-var PolicyEnforcedException_code = &sPolicyEnforcedException_code
-var PolicyEnforcedException_message = &sPolicyEnforcedException_message
-
-var ProvisionedCapacityDescription = &sProvisionedCapacityDescription
-var ProvisionedCapacityDescription_CapacityId = &sProvisionedCapacityDescription_CapacityId
-var ProvisionedCapacityDescription_StartDate = &sProvisionedCapacityDescription_StartDate
-var ProvisionedCapacityDescription_ExpirationDate = &sProvisionedCapacityDescription_ExpirationDate
-
-var _ProvisionedCapacityList = &s_ProvisionedCapacityList
-var _ProvisionedCapacityList_member = &s_ProvisionedCapacityList_member
-
-var QuoteFields = &sQuoteFields
-var QuoteFields_Always = &sQuoteFields_Always
-var QuoteFields_AsNeeded = &sQuoteFields_AsNeeded
-
-var RequestTimeoutException = &sRequestTimeoutException
-var RequestTimeoutException_type = &sRequestTimeoutException_type
-var RequestTimeoutException_code = &sRequestTimeoutException_code
-var RequestTimeoutException_message = &sRequestTimeoutException_message
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_type = &sResourceNotFoundException_type
-var ResourceNotFoundException_code = &sResourceNotFoundException_code
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var S3Location = &sS3Location
-var S3Location_BucketName = &sS3Location_BucketName
-var S3Location_Prefix = &sS3Location_Prefix
-var S3Location_Encryption = &sS3Location_Encryption
-var S3Location_CannedACL = &sS3Location_CannedACL
-var S3Location_AccessControlList = &sS3Location_AccessControlList
-var S3Location_Tagging = &sS3Location_Tagging
-var S3Location_UserMetadata = &sS3Location_UserMetadata
-var S3Location_StorageClass = &sS3Location_StorageClass
-
-var SelectParameters = &sSelectParameters
-var SelectParameters_InputSerialization = &sSelectParameters_InputSerialization
-var SelectParameters_ExpressionType = &sSelectParameters_ExpressionType
-var SelectParameters_Expression = &sSelectParameters_Expression
-var SelectParameters_OutputSerialization = &sSelectParameters_OutputSerialization
-
-var ServiceUnavailableException = &sServiceUnavailableException
-var ServiceUnavailableException_type = &sServiceUnavailableException_type
-var ServiceUnavailableException_code = &sServiceUnavailableException_code
-var ServiceUnavailableException_message = &sServiceUnavailableException_message
-
-var _Size = &s_Size
-
-var StatusCode = &sStatusCode
-var StatusCode_InProgress = &sStatusCode_InProgress
-var StatusCode_Succeeded = &sStatusCode_Succeeded
-var StatusCode_Failed = &sStatusCode_Failed
-
-var StorageClass = &sStorageClass
-var StorageClass_Standard = &sStorageClass_Standard
-var StorageClass_ReducedRedundancy = &sStorageClass_ReducedRedundancy
-var StorageClass_StandardInfrequentAccess = &sStorageClass_StandardInfrequentAccess
-
-var _Stream = &s_Stream
-
-var _string = &s_string
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var Type = &sType
-var Type_AmazonCustomerByEmail = &sType_AmazonCustomerByEmail
-var Type_CanonicalUser = &sType_CanonicalUser
-var Type_Group = &sType_Group
-
-var UploadListElement = &sUploadListElement
-var UploadListElement_MultipartUploadId = &sUploadListElement_MultipartUploadId
-var UploadListElement_VaultARN = &sUploadListElement_VaultARN
-var UploadListElement_ArchiveDescription = &sUploadListElement_ArchiveDescription
-var UploadListElement_PartSizeInBytes = &sUploadListElement_PartSizeInBytes
-var UploadListElement_CreationDate = &sUploadListElement_CreationDate
-
-var _UploadsList = &s_UploadsList
-var _UploadsList_member = &s_UploadsList_member
-
-var VaultAccessPolicy = &sVaultAccessPolicy
-var VaultAccessPolicy_Policy = &sVaultAccessPolicy_Policy
-
-var _VaultList = &s_VaultList
-var _VaultList_member = &s_VaultList_member
-
-var VaultLockPolicy = &sVaultLockPolicy
-var VaultLockPolicy_Policy = &sVaultLockPolicy_Policy
-
-var VaultNotificationConfig = &sVaultNotificationConfig
-var VaultNotificationConfig_SNSTopic = &sVaultNotificationConfig_SNSTopic
-var VaultNotificationConfig_Events = &sVaultNotificationConfig_Events
-
-var AbortMultipartUploadInput = &sAbortMultipartUploadInput
-var AbortMultipartUploadInput_accountId = &sAbortMultipartUploadInput_accountId
-var AbortMultipartUploadInput_vaultName = &sAbortMultipartUploadInput_vaultName
-var AbortMultipartUploadInput_uploadId = &sAbortMultipartUploadInput_uploadId
-
-var AbortVaultLockInput = &sAbortVaultLockInput
-var AbortVaultLockInput_accountId = &sAbortVaultLockInput_accountId
-var AbortVaultLockInput_vaultName = &sAbortVaultLockInput_vaultName
-
-var AddTagsToVaultInput = &sAddTagsToVaultInput
-var AddTagsToVaultInput_accountId = &sAddTagsToVaultInput_accountId
-var AddTagsToVaultInput_vaultName = &sAddTagsToVaultInput_vaultName
-var AddTagsToVaultInput_Tags = &sAddTagsToVaultInput_Tags
-
-var CompleteMultipartUploadInput = &sCompleteMultipartUploadInput
-var CompleteMultipartUploadInput_accountId = &sCompleteMultipartUploadInput_accountId
-var CompleteMultipartUploadInput_vaultName = &sCompleteMultipartUploadInput_vaultName
-var CompleteMultipartUploadInput_uploadId = &sCompleteMultipartUploadInput_uploadId
-var CompleteMultipartUploadInput_archiveSize = &sCompleteMultipartUploadInput_archiveSize
-var CompleteMultipartUploadInput_checksum = &sCompleteMultipartUploadInput_checksum
-
-var ArchiveCreationOutput = &sArchiveCreationOutput
-var ArchiveCreationOutput_location = &sArchiveCreationOutput_location
-var ArchiveCreationOutput_checksum = &sArchiveCreationOutput_checksum
-var ArchiveCreationOutput_archiveId = &sArchiveCreationOutput_archiveId
-
-var CompleteVaultLockInput = &sCompleteVaultLockInput
-var CompleteVaultLockInput_accountId = &sCompleteVaultLockInput_accountId
-var CompleteVaultLockInput_vaultName = &sCompleteVaultLockInput_vaultName
-var CompleteVaultLockInput_lockId = &sCompleteVaultLockInput_lockId
-
-var CreateVaultInput = &sCreateVaultInput
-var CreateVaultInput_accountId = &sCreateVaultInput_accountId
-var CreateVaultInput_vaultName = &sCreateVaultInput_vaultName
-
-var CreateVaultOutput = &sCreateVaultOutput
-var CreateVaultOutput_location = &sCreateVaultOutput_location
-
-var DeleteArchiveInput = &sDeleteArchiveInput
-var DeleteArchiveInput_accountId = &sDeleteArchiveInput_accountId
-var DeleteArchiveInput_vaultName = &sDeleteArchiveInput_vaultName
-var DeleteArchiveInput_archiveId = &sDeleteArchiveInput_archiveId
-
-var DeleteVaultAccessPolicyInput = &sDeleteVaultAccessPolicyInput
-var DeleteVaultAccessPolicyInput_accountId = &sDeleteVaultAccessPolicyInput_accountId
-var DeleteVaultAccessPolicyInput_vaultName = &sDeleteVaultAccessPolicyInput_vaultName
-
-var DeleteVaultInput = &sDeleteVaultInput
-var DeleteVaultInput_accountId = &sDeleteVaultInput_accountId
-var DeleteVaultInput_vaultName = &sDeleteVaultInput_vaultName
-
-var DeleteVaultNotificationsInput = &sDeleteVaultNotificationsInput
-var DeleteVaultNotificationsInput_accountId = &sDeleteVaultNotificationsInput_accountId
-var DeleteVaultNotificationsInput_vaultName = &sDeleteVaultNotificationsInput_vaultName
-
-var DescribeJobInput = &sDescribeJobInput
-var DescribeJobInput_accountId = &sDescribeJobInput_accountId
-var DescribeJobInput_vaultName = &sDescribeJobInput_vaultName
-var DescribeJobInput_jobId = &sDescribeJobInput_jobId
-
-var DescribeVaultInput = &sDescribeVaultInput
-var DescribeVaultInput_accountId = &sDescribeVaultInput_accountId
-var DescribeVaultInput_vaultName = &sDescribeVaultInput_vaultName
-
-var GetDataRetrievalPolicyInput = &sGetDataRetrievalPolicyInput
-var GetDataRetrievalPolicyInput_accountId = &sGetDataRetrievalPolicyInput_accountId
-
-var GetDataRetrievalPolicyOutput = &sGetDataRetrievalPolicyOutput
-var GetDataRetrievalPolicyOutput_Policy = &sGetDataRetrievalPolicyOutput_Policy
-
-var GetJobOutputInput = &sGetJobOutputInput
-var GetJobOutputInput_accountId = &sGetJobOutputInput_accountId
-var GetJobOutputInput_vaultName = &sGetJobOutputInput_vaultName
-var GetJobOutputInput_jobId = &sGetJobOutputInput_jobId
-var GetJobOutputInput_range = &sGetJobOutputInput_range
-
-var GetJobOutputOutput = &sGetJobOutputOutput
-var GetJobOutputOutput_body = &sGetJobOutputOutput_body
-var GetJobOutputOutput_checksum = &sGetJobOutputOutput_checksum
-var GetJobOutputOutput_status = &sGetJobOutputOutput_status
-var GetJobOutputOutput_contentRange = &sGetJobOutputOutput_contentRange
-var GetJobOutputOutput_acceptRanges = &sGetJobOutputOutput_acceptRanges
-var GetJobOutputOutput_contentType = &sGetJobOutputOutput_contentType
-var GetJobOutputOutput_archiveDescription = &sGetJobOutputOutput_archiveDescription
-
-var GetVaultAccessPolicyInput = &sGetVaultAccessPolicyInput
-var GetVaultAccessPolicyInput_accountId = &sGetVaultAccessPolicyInput_accountId
-var GetVaultAccessPolicyInput_vaultName = &sGetVaultAccessPolicyInput_vaultName
-
-var GetVaultAccessPolicyOutput = &sGetVaultAccessPolicyOutput
-var GetVaultAccessPolicyOutput_policy = &sGetVaultAccessPolicyOutput_policy
-
-var GetVaultLockInput = &sGetVaultLockInput
-var GetVaultLockInput_accountId = &sGetVaultLockInput_accountId
-var GetVaultLockInput_vaultName = &sGetVaultLockInput_vaultName
-
-var GetVaultLockOutput = &sGetVaultLockOutput
-var GetVaultLockOutput_Policy = &sGetVaultLockOutput_Policy
-var GetVaultLockOutput_State = &sGetVaultLockOutput_State
-var GetVaultLockOutput_ExpirationDate = &sGetVaultLockOutput_ExpirationDate
-var GetVaultLockOutput_CreationDate = &sGetVaultLockOutput_CreationDate
-
-var GetVaultNotificationsInput = &sGetVaultNotificationsInput
-var GetVaultNotificationsInput_accountId = &sGetVaultNotificationsInput_accountId
-var GetVaultNotificationsInput_vaultName = &sGetVaultNotificationsInput_vaultName
-
-var GetVaultNotificationsOutput = &sGetVaultNotificationsOutput
-var GetVaultNotificationsOutput_vaultNotificationConfig = &sGetVaultNotificationsOutput_vaultNotificationConfig
-
-var InitiateJobInput = &sInitiateJobInput
-var InitiateJobInput_accountId = &sInitiateJobInput_accountId
-var InitiateJobInput_vaultName = &sInitiateJobInput_vaultName
-var InitiateJobInput_jobParameters = &sInitiateJobInput_jobParameters
-
-var InitiateJobOutput = &sInitiateJobOutput
-var InitiateJobOutput_location = &sInitiateJobOutput_location
-var InitiateJobOutput_jobId = &sInitiateJobOutput_jobId
-var InitiateJobOutput_jobOutputPath = &sInitiateJobOutput_jobOutputPath
-
-var InitiateMultipartUploadInput = &sInitiateMultipartUploadInput
-var InitiateMultipartUploadInput_accountId = &sInitiateMultipartUploadInput_accountId
-var InitiateMultipartUploadInput_vaultName = &sInitiateMultipartUploadInput_vaultName
-var InitiateMultipartUploadInput_archiveDescription = &sInitiateMultipartUploadInput_archiveDescription
-var InitiateMultipartUploadInput_partSize = &sInitiateMultipartUploadInput_partSize
-
-var InitiateMultipartUploadOutput = &sInitiateMultipartUploadOutput
-var InitiateMultipartUploadOutput_location = &sInitiateMultipartUploadOutput_location
-var InitiateMultipartUploadOutput_uploadId = &sInitiateMultipartUploadOutput_uploadId
-
-var InitiateVaultLockInput = &sInitiateVaultLockInput
-var InitiateVaultLockInput_accountId = &sInitiateVaultLockInput_accountId
-var InitiateVaultLockInput_vaultName = &sInitiateVaultLockInput_vaultName
-var InitiateVaultLockInput_policy = &sInitiateVaultLockInput_policy
-
-var InitiateVaultLockOutput = &sInitiateVaultLockOutput
-var InitiateVaultLockOutput_lockId = &sInitiateVaultLockOutput_lockId
-
-var ListJobsInput = &sListJobsInput
-var ListJobsInput_accountId = &sListJobsInput_accountId
-var ListJobsInput_vaultName = &sListJobsInput_vaultName
-var ListJobsInput_limit = &sListJobsInput_limit
-var ListJobsInput_marker = &sListJobsInput_marker
-var ListJobsInput_statuscode = &sListJobsInput_statuscode
-var ListJobsInput_completed = &sListJobsInput_completed
-
-var ListJobsOutput = &sListJobsOutput
-var ListJobsOutput_JobList = &sListJobsOutput_JobList
-var ListJobsOutput_Marker = &sListJobsOutput_Marker
-
-var ListMultipartUploadsInput = &sListMultipartUploadsInput
-var ListMultipartUploadsInput_accountId = &sListMultipartUploadsInput_accountId
-var ListMultipartUploadsInput_vaultName = &sListMultipartUploadsInput_vaultName
-var ListMultipartUploadsInput_limit = &sListMultipartUploadsInput_limit
-var ListMultipartUploadsInput_marker = &sListMultipartUploadsInput_marker
-
-var ListMultipartUploadsOutput = &sListMultipartUploadsOutput
-var ListMultipartUploadsOutput_UploadsList = &sListMultipartUploadsOutput_UploadsList
-var ListMultipartUploadsOutput_Marker = &sListMultipartUploadsOutput_Marker
-
-var ListPartsInput = &sListPartsInput
-var ListPartsInput_accountId = &sListPartsInput_accountId
-var ListPartsInput_vaultName = &sListPartsInput_vaultName
-var ListPartsInput_uploadId = &sListPartsInput_uploadId
-var ListPartsInput_marker = &sListPartsInput_marker
-var ListPartsInput_limit = &sListPartsInput_limit
-
-var ListPartsOutput = &sListPartsOutput
-var ListPartsOutput_MultipartUploadId = &sListPartsOutput_MultipartUploadId
-var ListPartsOutput_VaultARN = &sListPartsOutput_VaultARN
-var ListPartsOutput_ArchiveDescription = &sListPartsOutput_ArchiveDescription
-var ListPartsOutput_PartSizeInBytes = &sListPartsOutput_PartSizeInBytes
-var ListPartsOutput_CreationDate = &sListPartsOutput_CreationDate
-var ListPartsOutput_Parts = &sListPartsOutput_Parts
-var ListPartsOutput_Marker = &sListPartsOutput_Marker
-
-var ListProvisionedCapacityInput = &sListProvisionedCapacityInput
-var ListProvisionedCapacityInput_accountId = &sListProvisionedCapacityInput_accountId
-
-var ListProvisionedCapacityOutput = &sListProvisionedCapacityOutput
-var ListProvisionedCapacityOutput_ProvisionedCapacityList = &sListProvisionedCapacityOutput_ProvisionedCapacityList
-
-var ListTagsForVaultInput = &sListTagsForVaultInput
-var ListTagsForVaultInput_accountId = &sListTagsForVaultInput_accountId
-var ListTagsForVaultInput_vaultName = &sListTagsForVaultInput_vaultName
-
-var ListTagsForVaultOutput = &sListTagsForVaultOutput
-var ListTagsForVaultOutput_Tags = &sListTagsForVaultOutput_Tags
-
-var ListVaultsInput = &sListVaultsInput
-var ListVaultsInput_accountId = &sListVaultsInput_accountId
-var ListVaultsInput_marker = &sListVaultsInput_marker
-var ListVaultsInput_limit = &sListVaultsInput_limit
-
-var ListVaultsOutput = &sListVaultsOutput
-var ListVaultsOutput_VaultList = &sListVaultsOutput_VaultList
-var ListVaultsOutput_Marker = &sListVaultsOutput_Marker
-
-var PurchaseProvisionedCapacityInput = &sPurchaseProvisionedCapacityInput
-var PurchaseProvisionedCapacityInput_accountId = &sPurchaseProvisionedCapacityInput_accountId
-
-var PurchaseProvisionedCapacityOutput = &sPurchaseProvisionedCapacityOutput
-var PurchaseProvisionedCapacityOutput_capacityId = &sPurchaseProvisionedCapacityOutput_capacityId
-
-var RemoveTagsFromVaultInput = &sRemoveTagsFromVaultInput
-var RemoveTagsFromVaultInput_accountId = &sRemoveTagsFromVaultInput_accountId
-var RemoveTagsFromVaultInput_vaultName = &sRemoveTagsFromVaultInput_vaultName
-var RemoveTagsFromVaultInput_TagKeys = &sRemoveTagsFromVaultInput_TagKeys
-
-var SetDataRetrievalPolicyInput = &sSetDataRetrievalPolicyInput
-var SetDataRetrievalPolicyInput_accountId = &sSetDataRetrievalPolicyInput_accountId
-var SetDataRetrievalPolicyInput_Policy = &sSetDataRetrievalPolicyInput_Policy
-
-var SetVaultAccessPolicyInput = &sSetVaultAccessPolicyInput
-var SetVaultAccessPolicyInput_accountId = &sSetVaultAccessPolicyInput_accountId
-var SetVaultAccessPolicyInput_vaultName = &sSetVaultAccessPolicyInput_vaultName
-var SetVaultAccessPolicyInput_policy = &sSetVaultAccessPolicyInput_policy
-
-var SetVaultNotificationsInput = &sSetVaultNotificationsInput
-var SetVaultNotificationsInput_accountId = &sSetVaultNotificationsInput_accountId
-var SetVaultNotificationsInput_vaultName = &sSetVaultNotificationsInput_vaultName
-var SetVaultNotificationsInput_vaultNotificationConfig = &sSetVaultNotificationsInput_vaultNotificationConfig
-
-var UploadArchiveInput = &sUploadArchiveInput
-var UploadArchiveInput_vaultName = &sUploadArchiveInput_vaultName
-var UploadArchiveInput_accountId = &sUploadArchiveInput_accountId
-var UploadArchiveInput_archiveDescription = &sUploadArchiveInput_archiveDescription
-var UploadArchiveInput_checksum = &sUploadArchiveInput_checksum
-var UploadArchiveInput_body = &sUploadArchiveInput_body
-
-var UploadMultipartPartInput = &sUploadMultipartPartInput
-var UploadMultipartPartInput_accountId = &sUploadMultipartPartInput_accountId
-var UploadMultipartPartInput_vaultName = &sUploadMultipartPartInput_vaultName
-var UploadMultipartPartInput_uploadId = &sUploadMultipartPartInput_uploadId
-var UploadMultipartPartInput_checksum = &sUploadMultipartPartInput_checksum
-var UploadMultipartPartInput_range = &sUploadMultipartPartInput_range
-var UploadMultipartPartInput_body = &sUploadMultipartPartInput_body
-
-var UploadMultipartPartOutput = &sUploadMultipartPartOutput
-var UploadMultipartPartOutput_checksum = &sUploadMultipartPartOutput_checksum
-
-var Glacier = &smithy.ServiceSchema{Schema: &s_Glacier, Version: "2012-06-01"}
+var s9ML2 = s(&i9ML2, nil, &t1, kO, &e9ML2)
+var s0MKH = s(&i0MKH, nil, &t2, kO, &e0MKH)
+var s728o = s(&i728o, nil, &t3, kO, &e728o)
+var sPmr4 = s(&iPmr4, nil, &t4, kO, &ePmr4)
+var sxSPO = s(&ixSPO, nil, &t5, kO, &exSPO)
+var smyI8 = s(&imyI8, nil, &t6, kO, &emyI8)
+var suVVi = s(&iuVVi, nil, &t7, kO, &euVVi)
+var ssdGx = s(&isdGx, nil, &t8, kO, &esdGx)
+var s0Dmv = s(&i0Dmv, nil, &t9, kO, &e0Dmv)
+var snK0i = s(&inK0i, nil, &t10, kO, &enK0i)
+var sXl6W = s(&iXl6W, nil, &t11, kO, &eXl6W)
+var s98k8 = s(&i98k8, nil, &t12, kO, &e98k8)
+var sVStn = s(&iVStn, nil, &t13, kO, &eVStn)
+var sULc3 = s(&iULc3, nil, &t14, kO, &eULc3)
+var s6opf = s(&i6opf, nil, &t15, kO, &e6opf)
+var s7WDb = s(&i7WDb, nil, &t16, kO, &e7WDb)
+var sTyuS = s(&iTyuS, nil, &t17, kO, &eTyuS)
+var sBjGk = s(&iBjGk, nil, &t18, kO, &eBjGk)
+var sHFh5 = s(&iHFh5, nil, &t19, kO, &eHFh5)
+var senaR = s(&ienaR, nil, &t20, kO, &eenaR)
+var sveWg = s(&iveWg, nil, &t21, kO, &eveWg)
+var sJK2I = s(&iJK2I, nil, &t22, kO, &eJK2I)
+var sqA4N = s(&iqA4N, nil, &t23, kO, &eqA4N)
+var sEr69 = s(&iEr69, nil, &t24, kO, &eEr69)
+var sDD3s = s(&iDD3s, nil, &t25, kO, &eDD3s)
+var srr46 = s(&irr46, nil, &t26, kO, &err46)
+var sLVBy = s(&iLVBy, nil, &t27, kO, &eLVBy)
+var s9wTK = s(&i9wTK, nil, &t28, kO, &e9wTK)
+var szl2Z = s(&izl2Z, nil, &t29, kO, &ezl2Z)
+var sJwyr = s(&iJwyr, nil, &t30, kO, &eJwyr)
+var sUQXe = s(&iUQXe, nil, &t31, kO, &eUQXe)
+var sJaas = s(&iJaas, nil, &t32, kO, &eJaas)
+var sC9jY = s(&iC9jY, nil, &t33, kO, &eC9jY)
+var s6L4E = s(&i6L4E, nil, &t34, kV, &e6L4E)
+var sFvQ5 = s(&iFvQ5, &mFvQ5, nil, kL, &eFvQ5)
+var sNgZZ = f("member", &ie7r4, &me7r4, nil, kT, &eNgZZ)
+var sgitR = s(&igitR, &mgitR, nil, ke, &egitR)
+var sL7RY = f("ArchiveRetrieval", &pUnit, nil, nil, kT, &eL7RY)
+var sECxw = f("InventoryRetrieval", &pUnit, nil, nil, kT, &eECxw)
+var stCRv = f("Select", &pUnit, nil, nil, kT, &etCRv)
+var sr1Gn = s(&ir1Gn, nil, nil, kz, &er1Gn)
+var sgrKK = s(&igrKK, &mgrKK, nil, ke, &egrKK)
+var seeud = f("Private", &pUnit, nil, nil, kT, &eeeud)
+var sslW1 = f("PublicRead", &pUnit, nil, nil, kT, &eslW1)
+var sDI1m = f("PublicReadWrite", &pUnit, nil, nil, kT, &eDI1m)
+var sZS9c = f("AwsExecRead", &pUnit, nil, nil, kT, &eZS9c)
+var s6KjE = f("AuthenticatedRead", &pUnit, nil, nil, kT, &e6KjE)
+var sVmg0 = f("BucketOwnerRead", &pUnit, nil, nil, kT, &eVmg0)
+var s1IZ5 = f("BucketOwnerFullControl", &pUnit, nil, nil, kT, &e1IZ5)
+var sNGUi = s(&iNGUi, &mNGUi, nil, kT, &eNGUi)
+var sxMQ7 = f("FileHeaderInfo", &iTbMI, &mTbMI, nil, ke, &exMQ7)
+var sckhA = f("Comments", &i3cUl, nil, nil, ks, &eckhA)
+var s6pHw = f("QuoteEscapeCharacter", &i3cUl, nil, nil, ks, &e6pHw)
+var sd8kF = f("RecordDelimiter", &i3cUl, nil, nil, ks, &ed8kF)
+var swGl5 = f("FieldDelimiter", &i3cUl, nil, nil, ks, &ewGl5)
+var sTmgV = f("QuoteCharacter", &i3cUl, nil, nil, ks, &eTmgV)
+var sRdCw = s(&iRdCw, &mRdCw, nil, kT, &eRdCw)
+var sakJY = f("QuoteFields", &iTuVF, &mTuVF, nil, ke, &eakJY)
+var sUQuM = f("QuoteEscapeCharacter", &i3cUl, nil, nil, ks, &eUQuM)
+var sWEuJ = f("RecordDelimiter", &i3cUl, nil, nil, ks, &eWEuJ)
+var sJm3Y = f("FieldDelimiter", &i3cUl, nil, nil, ks, &eJm3Y)
+var sBCDJ = f("QuoteCharacter", &i3cUl, nil, nil, ks, &eBCDJ)
+var sY0V3 = s(&iY0V3, &mY0V3, nil, kT, &eY0V3)
+var sAWW6 = f("Rules", &iiyWV, &miyWV, nil, kL, &eAWW6)
+var s2NXx = s(&i2NXx, &m2NXx, nil, kT, &e2NXx)
+var s4tDV = f("Strategy", &i3cUl, nil, nil, ks, &e4tDV)
+var sQzik = f("BytesPerHour", &ingWi, nil, nil, kl, &eQzik)
+var siyWV = s(&iiyWV, &miyWV, nil, kL, &eiyWV)
+var sNKV3 = f("member", &i2NXx, &m2NXx, nil, kT, &eNKV3)
+var sQBxG = s(&iQBxG, nil, nil, ks, &eQBxG)
+var so8Kd = s(&io8Kd, &mo8Kd, nil, kT, &eo8Kd)
+var sUSZj = f("VaultARN", &i3cUl, nil, nil, ks, &eUSZj)
+var skUeM = f("VaultName", &i3cUl, nil, nil, ks, &ekUeM)
+var srgvy = f("CreationDate", &i3cUl, nil, nil, ks, &ergvy)
+var sTMPE = f("LastInventoryDate", &i3cUl, nil, nil, ks, &eTMPE)
+var sjgcn = f("NumberOfArchives", &ihHyw, nil, nil, kl, &ejgcn)
+var szds6 = f("SizeInBytes", &ihHyw, nil, nil, kl, &ezds6)
+var syPeB = s(&iyPeB, &myPeB, nil, kT, &eyPeB)
+var saJjK = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &eaJjK)
+var swjrc = f("KMSKeyId", &i3cUl, nil, nil, ks, &ewjrc)
+var sEOTD = f("KMSContext", &i3cUl, nil, nil, ks, &eEOTD)
+var sg8Uk = s(&ig8Uk, &mg8Uk, nil, ke, &eg8Uk)
+var s5zAH = f("KMS", &pUnit, nil, nil, kT, &e5zAH)
+var sk3nU = f("S3", &pUnit, nil, nil, kT, &ek3nU)
+var sl0UV = s(&il0UV, &ml0UV, nil, ke, &el0UV)
+var sirfJ = f("SQL", &pUnit, nil, nil, kT, &eirfJ)
+var sTbMI = s(&iTbMI, &mTbMI, nil, ke, &eTbMI)
+var sHvmN = f("Use", &pUnit, nil, nil, kT, &eHvmN)
+var sUe8z = f("Ignore", &pUnit, nil, nil, kT, &eUe8z)
+var soACx = f("None", &pUnit, nil, nil, kT, &eoACx)
+var sgpmb = s(&igpmb, &mgpmb, nil, kT, &egpmb)
+var sGpRV = f("JobId", &i3cUl, nil, nil, ks, &eGpRV)
+var sIGhB = f("JobDescription", &i3cUl, nil, nil, ks, &eIGhB)
+var sWQNl = f("Action", &igitR, &mgitR, nil, ke, &eWQNl)
+var sMdQW = f("ArchiveId", &i3cUl, nil, nil, ks, &eMdQW)
+var s5qWj = f("VaultARN", &i3cUl, nil, nil, ks, &e5qWj)
+var sCgcH = f("CreationDate", &i3cUl, nil, nil, ks, &eCgcH)
+var s07qh = f("Completed", &ir1Gn, nil, nil, kz, &e07qh)
+var sPs6s = f("StatusCode", &inoDz, &mnoDz, nil, ke, &ePs6s)
+var soLWJ = f("StatusMessage", &i3cUl, nil, nil, ks, &eoLWJ)
+var sIBFi = f("ArchiveSizeInBytes", &iFKzM, nil, nil, kl, &eIBFi)
+var s9HKv = f("InventorySizeInBytes", &iFKzM, nil, nil, kl, &e9HKv)
+var swYmG = f("SNSTopic", &i3cUl, nil, nil, ks, &ewYmG)
+var s1aa6 = f("CompletionDate", &i3cUl, nil, nil, ks, &e1aa6)
+var sy8j9 = f("SHA256TreeHash", &i3cUl, nil, nil, ks, &ey8j9)
+var sHe32 = f("ArchiveSHA256TreeHash", &i3cUl, nil, nil, ks, &eHe32)
+var sffFx = f("RetrievalByteRange", &i3cUl, nil, nil, ks, &effFx)
+var sbxkM = f("Tier", &i3cUl, nil, nil, ks, &ebxkM)
+var sasj9 = f("InventoryRetrievalParameters", &iv3GK, &mv3GK, nil, kT, &easj9)
+var sNkhJ = f("JobOutputPath", &i3cUl, nil, nil, ks, &eNkhJ)
+var sxr6o = f("SelectParameters", &iIk6J, &mIk6J, nil, kT, &exr6o)
+var sGRAT = f("OutputLocation", &i3voc, &m3voc, nil, kT, &eGRAT)
+var se7r4 = s(&ie7r4, &me7r4, nil, kT, &ee7r4)
+var si41R = f("Grantee", &iWW4b, &mWW4b, nil, kT, &ei41R)
+var s4l42 = f("Permission", &iKCmR, &mKCmR, nil, ke, &e4l42)
+var sWW4b = s(&iWW4b, &mWW4b, nil, kT, &eWW4b)
+var sRrtU = f("Type", &i3d0L, &m3d0L, nil, ke, &eRrtU)
+var ssNIw = f("DisplayName", &i3cUl, nil, nil, ks, &esNIw)
+var shDeE = f("URI", &i3cUl, nil, nil, ks, &ehDeE)
+var sikzt = f("ID", &i3cUl, nil, nil, ks, &eikzt)
+var s5J1m = f("EmailAddress", &i3cUl, nil, nil, ks, &e5J1m)
+var sOEuA = s(&iOEuA, &mOEuA, nil, kM, &eOEuA)
+var s6fbh = f("key", &i3cUl, nil, nil, ks, &e6fbh)
+var svzqu = f("value", &i3cUl, nil, nil, ks, &evzqu)
+var sB7t4 = s(&iB7t4, nil, nil, ki, &eB7t4)
+var sudZO = s(&iudZO, &mudZO, nil, kT, &eudZO)
+var s2Z78 = f("csv", &iNGUi, &mNGUi, nil, kT, &e2Z78)
+var sRXPv = s(&iRXPv, &mRXPv, &t35, kT, &eRXPv)
+var su881 = f("type", &i3cUl, nil, nil, ks, &eu881)
+var sjmKM = f("code", &i3cUl, nil, nil, ks, &ejmKM)
+var sDdon = f("message", &i3cUl, nil, nil, ks, &eDdon)
+var sKsSt = s(&iKsSt, &mKsSt, &t35, kT, &eKsSt)
+var swwty = f("type", &i3cUl, nil, nil, ks, &ewwty)
+var sD7iS = f("code", &i3cUl, nil, nil, ks, &eD7iS)
+var sbwJ7 = f("message", &i3cUl, nil, nil, ks, &ebwJ7)
+var sv3GK = s(&iv3GK, &mv3GK, nil, kT, &ev3GK)
+var somWf = f("Format", &i3cUl, nil, nil, ks, &eomWf)
+var s6Pdb = f("StartDate", &iQBxG, nil, nil, ks, &e6Pdb)
+var sI8j7 = f("EndDate", &iQBxG, nil, nil, ks, &eI8j7)
+var sMWyt = f("Limit", &i3cUl, nil, nil, ks, &eMWyt)
+var sLY2M = f("Marker", &i3cUl, nil, nil, ks, &eLY2M)
+var sGUQ5 = s(&iGUQ5, &mGUQ5, nil, kT, &eGUQ5)
+var svrpK = f("StartDate", &i3cUl, nil, nil, ks, &evrpK)
+var sDxSS = f("EndDate", &i3cUl, nil, nil, ks, &eDxSS)
+var sHrwQ = f("Limit", &i3cUl, nil, nil, ks, &eHrwQ)
+var sjVnJ = f("Marker", &i3cUl, nil, nil, ks, &ejVnJ)
+var sADT9 = s(&iADT9, &mADT9, nil, kL, &eADT9)
+var sE5fw = f("member", &igpmb, &mgpmb, nil, kT, &eE5fw)
+var syQfi = s(&iyQfi, &myQfi, nil, kT, &eyQfi)
+var saRA2 = f("Format", &i3cUl, nil, nil, ks, &eaRA2)
+var sieh1 = f("Type", &i3cUl, nil, nil, ks, &eieh1)
+var s7pYq = f("ArchiveId", &i3cUl, nil, nil, ks, &e7pYq)
+var s6n3a = f("Description", &i3cUl, nil, nil, ks, &e6n3a)
+var sDXol = f("SNSTopic", &i3cUl, nil, nil, ks, &eDXol)
+var sGOzq = f("RetrievalByteRange", &i3cUl, nil, nil, ks, &eGOzq)
+var sEbKS = f("Tier", &i3cUl, nil, nil, ks, &eEbKS)
+var sOMWV = f("InventoryRetrievalParameters", &iGUQ5, &mGUQ5, nil, kT, &eOMWV)
+var sIIx0 = f("SelectParameters", &iIk6J, &mIk6J, nil, kT, &eIIx0)
+var sp5oH = f("OutputLocation", &i3voc, &m3voc, nil, kT, &ep5oH)
+var seC8n = s(&ieC8n, &meC8n, &t35, kT, &eeC8n)
+var sZKqX = f("type", &i3cUl, nil, nil, ks, &eZKqX)
+var sn1FP = f("code", &i3cUl, nil, nil, ks, &en1FP)
+var sjZ9s = f("message", &i3cUl, nil, nil, ks, &ejZ9s)
+var shHyw = s(&ihHyw, nil, nil, kl, &ehHyw)
+var sYnqx = s(&iYnqx, &mYnqx, &t35, kT, &eYnqx)
+var sEkYr = f("type", &i3cUl, nil, nil, ks, &eEkYr)
+var sMy5R = f("code", &i3cUl, nil, nil, ks, &eMy5R)
+var svdft = f("message", &i3cUl, nil, nil, ks, &evdft)
+var s0YQn = s(&i0YQn, &m0YQn, &t35, kT, &e0YQn)
+var sGblT = f("type", &i3cUl, nil, nil, ks, &eGblT)
+var sgz1s = f("code", &i3cUl, nil, nil, ks, &egz1s)
+var sxhlx = f("message", &i3cUl, nil, nil, ks, &exhlx)
+var sR2rC = s(&iR2rC, &mR2rC, nil, kL, &eR2rC)
+var slMKB = f("member", &i3cUl, nil, nil, ks, &elMKB)
+var sngWi = s(&ingWi, nil, nil, kl, &engWi)
+var s3voc = s(&i3voc, &m3voc, nil, kT, &e3voc)
+var sGVZe = f("S3", &iKK2D, &mKK2D, nil, kT, &eGVZe)
+var sx2xu = s(&ix2xu, &mx2xu, nil, kT, &ex2xu)
+var svjem = f("csv", &iRdCw, &mRdCw, nil, kT, &evjem)
+var scMEM = s(&icMEM, &mcMEM, nil, kL, &ecMEM)
+var sJiRX = f("member", &igvL6, &mgvL6, nil, kT, &eJiRX)
+var sgvL6 = s(&igvL6, &mgvL6, nil, kT, &egvL6)
+var swcvZ = f("RangeInBytes", &i3cUl, nil, nil, ks, &ewcvZ)
+var sQ5Dg = f("SHA256TreeHash", &i3cUl, nil, nil, ks, &eQ5Dg)
+var sKCmR = s(&iKCmR, &mKCmR, nil, ke, &eKCmR)
+var siekZ = f("FULL_CONTROL", &pUnit, nil, nil, kT, &eiekZ)
+var sE0FC = f("WRITE", &pUnit, nil, nil, kT, &eE0FC)
+var sTfCB = f("WRITE_ACP", &pUnit, nil, nil, kT, &eTfCB)
+var s1v0b = f("READ", &pUnit, nil, nil, kT, &e1v0b)
+var stycT = f("READ_ACP", &pUnit, nil, nil, kT, &etycT)
+var sheIF = s(&iheIF, &mheIF, &t35, kT, &eheIF)
+var sn57W = f("type", &i3cUl, nil, nil, ks, &en57W)
+var sm0PJ = f("code", &i3cUl, nil, nil, ks, &em0PJ)
+var sEmv2 = f("message", &i3cUl, nil, nil, ks, &eEmv2)
+var sENMj = s(&iENMj, &mENMj, nil, kT, &eENMj)
+var sCHm9 = f("CapacityId", &i3cUl, nil, nil, ks, &eCHm9)
+var sjX0H = f("StartDate", &i3cUl, nil, nil, ks, &ejX0H)
+var swO95 = f("ExpirationDate", &i3cUl, nil, nil, ks, &ewO95)
+var swjW0 = s(&iwjW0, &mwjW0, nil, kL, &ewjW0)
+var sEmKw = f("member", &iENMj, &mENMj, nil, kT, &eEmKw)
+var sTuVF = s(&iTuVF, &mTuVF, nil, ke, &eTuVF)
+var sICax = f("Always", &pUnit, nil, nil, kT, &eICax)
+var sO5hP = f("AsNeeded", &pUnit, nil, nil, kT, &eO5hP)
+var sZ02Y = s(&iZ02Y, &mZ02Y, &t36, kT, &eZ02Y)
+var sxcOR = f("type", &i3cUl, nil, nil, ks, &excOR)
+var sMsSY = f("code", &i3cUl, nil, nil, ks, &eMsSY)
+var sJs8n = f("message", &i3cUl, nil, nil, ks, &eJs8n)
+var svunP = s(&ivunP, &mvunP, &t37, kT, &evunP)
+var skpl2 = f("type", &i3cUl, nil, nil, ks, &ekpl2)
+var supZF = f("code", &i3cUl, nil, nil, ks, &eupZF)
+var szfzD = f("message", &i3cUl, nil, nil, ks, &ezfzD)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var sgyO8 = f("BucketName", &i3cUl, nil, nil, ks, &egyO8)
+var sbNzC = f("Prefix", &i3cUl, nil, nil, ks, &ebNzC)
+var sdJ1o = f("Encryption", &iyPeB, &myPeB, nil, kT, &edJ1o)
+var sjIfD = f("CannedACL", &igrKK, &mgrKK, nil, ke, &ejIfD)
+var s5eV0 = f("AccessControlList", &iFvQ5, &mFvQ5, nil, kL, &e5eV0)
+var snFty = f("Tagging", &iOEuA, &mOEuA, nil, kM, &enFty)
+var sB3QV = f("UserMetadata", &iOEuA, &mOEuA, nil, kM, &eB3QV)
+var sRvam = f("StorageClass", &iYOWC, &mYOWC, nil, ke, &eRvam)
+var sIk6J = s(&iIk6J, &mIk6J, nil, kT, &eIk6J)
+var sc9MP = f("InputSerialization", &iudZO, &mudZO, nil, kT, &ec9MP)
+var sqbRS = f("ExpressionType", &il0UV, &ml0UV, nil, ke, &eqbRS)
+var sTA7y = f("Expression", &i3cUl, nil, nil, ks, &eTA7y)
+var snIwc = f("OutputSerialization", &ix2xu, &mx2xu, nil, kT, &enIwc)
+var sywKk = s(&iywKk, &mywKk, &t38, kT, &eywKk)
+var sxUg0 = f("type", &i3cUl, nil, nil, ks, &exUg0)
+var s1SAv = f("code", &i3cUl, nil, nil, ks, &e1SAv)
+var slNco = f("message", &i3cUl, nil, nil, ks, &elNco)
+var sFKzM = s(&iFKzM, nil, nil, kl, &eFKzM)
+var snoDz = s(&inoDz, &mnoDz, nil, ke, &enoDz)
+var sF92j = f("InProgress", &pUnit, nil, nil, kT, &eF92j)
+var sJAM2 = f("Succeeded", &pUnit, nil, nil, kT, &eJAM2)
+var sArKs = f("Failed", &pUnit, nil, nil, kT, &eArKs)
+var sYOWC = s(&iYOWC, &mYOWC, nil, ke, &eYOWC)
+var srvOi = f("Standard", &pUnit, nil, nil, kT, &ervOi)
+var s9vEB = f("ReducedRedundancy", &pUnit, nil, nil, kT, &e9vEB)
+var sMfRj = f("StandardInfrequentAccess", &pUnit, nil, nil, kT, &eMfRj)
+var s3EAl = s(&i3EAl, nil, &t39, kb, &e3EAl)
+var s3cUl = s(&i3cUl, nil, nil, ks, &e3cUl)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &i3cUl, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var s3d0L = s(&i3d0L, &m3d0L, nil, ke, &e3d0L)
+var s0UCi = f("AmazonCustomerByEmail", &pUnit, nil, nil, kT, &e0UCi)
+var s46No = f("CanonicalUser", &pUnit, nil, nil, kT, &e46No)
+var sTzUz = f("Group", &pUnit, nil, nil, kT, &eTzUz)
+var sIsay = s(&iIsay, &mIsay, nil, kT, &eIsay)
+var sKclA = f("MultipartUploadId", &i3cUl, nil, nil, ks, &eKclA)
+var sb23q = f("VaultARN", &i3cUl, nil, nil, ks, &eb23q)
+var srMF5 = f("ArchiveDescription", &i3cUl, nil, nil, ks, &erMF5)
+var sQ1K2 = f("PartSizeInBytes", &ihHyw, nil, nil, kl, &eQ1K2)
+var sX6br = f("CreationDate", &i3cUl, nil, nil, ks, &eX6br)
+var sLpRc = s(&iLpRc, &mLpRc, nil, kL, &eLpRc)
+var se9uv = f("member", &iIsay, &mIsay, nil, kT, &ee9uv)
+var sUmgL = s(&iUmgL, &mUmgL, nil, kT, &eUmgL)
+var sksNC = f("Policy", &i3cUl, nil, nil, ks, &eksNC)
+var sG8qG = s(&iG8qG, &mG8qG, nil, kL, &eG8qG)
+var syM5c = f("member", &io8Kd, &mo8Kd, nil, kT, &eyM5c)
+var sETVz = s(&iETVz, &mETVz, nil, kT, &eETVz)
+var sbQ7z = f("Policy", &i3cUl, nil, nil, ks, &ebQ7z)
+var seEPa = s(&ieEPa, &meEPa, nil, kT, &eeEPa)
+var sCLYN = f("SNSTopic", &i3cUl, nil, nil, ks, &eCLYN)
+var s040n = f("Events", &iR2rC, &mR2rC, nil, kL, &e040n)
+var si9Wf = s(&ii9Wf, &mi9Wf, nil, kT, &ei9Wf)
+var srHrm = f("accountId", &i3cUl, nil, &t40, ks, &erHrm)
+var s6IE6 = f("vaultName", &i3cUl, nil, &t40, ks, &e6IE6)
+var s8Vr5 = f("uploadId", &i3cUl, nil, &t40, ks, &e8Vr5)
+var sbBki = s(&ibBki, &mbBki, nil, kT, &ebBki)
+var sNRTP = f("accountId", &i3cUl, nil, &t40, ks, &eNRTP)
+var sGnpr = f("vaultName", &i3cUl, nil, &t40, ks, &eGnpr)
+var soNOD = s(&ioNOD, &moNOD, nil, kT, &eoNOD)
+var sH5Wa = f("accountId", &i3cUl, nil, &t40, ks, &eH5Wa)
+var sbzEg = f("vaultName", &i3cUl, nil, &t40, ks, &ebzEg)
+var ss8il = f("Tags", &i3suJ, &m3suJ, nil, kM, &es8il)
+var s5Kc3 = s(&i5Kc3, &m5Kc3, nil, kT, &e5Kc3)
+var sBSxU = f("accountId", &i3cUl, nil, &t40, ks, &eBSxU)
+var sSc0z = f("vaultName", &i3cUl, nil, &t40, ks, &eSc0z)
+var sbrXI = f("uploadId", &i3cUl, nil, &t40, ks, &ebrXI)
+var sxaH9 = f("archiveSize", &i3cUl, nil, &t41, ks, &exaH9)
+var sOA44 = f("checksum", &i3cUl, nil, &t42, ks, &eOA44)
+var sJF1O = s(&iJF1O, &mJF1O, nil, kT, &eJF1O)
+var sMViP = f("location", &i3cUl, nil, &t43, ks, &eMViP)
+var siqlX = f("checksum", &i3cUl, nil, &t42, ks, &eiqlX)
+var scZnj = f("archiveId", &i3cUl, nil, &t44, ks, &ecZnj)
+var snAiy = s(&inAiy, &mnAiy, nil, kT, &enAiy)
+var sjuIX = f("accountId", &i3cUl, nil, &t40, ks, &ejuIX)
+var sIfAl = f("vaultName", &i3cUl, nil, &t40, ks, &eIfAl)
+var sBiqw = f("lockId", &i3cUl, nil, &t40, ks, &eBiqw)
+var suwuq = s(&iuwuq, &muwuq, nil, kT, &euwuq)
+var sAYZl = f("accountId", &i3cUl, nil, &t40, ks, &eAYZl)
+var sHwfb = f("vaultName", &i3cUl, nil, &t40, ks, &eHwfb)
+var sXj2m = s(&iXj2m, &mXj2m, nil, kT, &eXj2m)
+var slVuX = f("location", &i3cUl, nil, &t43, ks, &elVuX)
+var sBlyS = s(&iBlyS, &mBlyS, nil, kT, &eBlyS)
+var shDXA = f("accountId", &i3cUl, nil, &t40, ks, &ehDXA)
+var sicZX = f("vaultName", &i3cUl, nil, &t40, ks, &eicZX)
+var s8MqW = f("archiveId", &i3cUl, nil, &t40, ks, &e8MqW)
+var sfX8g = s(&ifX8g, &mfX8g, nil, kT, &efX8g)
+var s7Ek3 = f("accountId", &i3cUl, nil, &t40, ks, &e7Ek3)
+var sNqJx = f("vaultName", &i3cUl, nil, &t40, ks, &eNqJx)
+var s3jAD = s(&i3jAD, &m3jAD, nil, kT, &e3jAD)
+var stQK1 = f("accountId", &i3cUl, nil, &t40, ks, &etQK1)
+var sKubM = f("vaultName", &i3cUl, nil, &t40, ks, &eKubM)
+var s9Lo0 = s(&i9Lo0, &m9Lo0, nil, kT, &e9Lo0)
+var sxPvU = f("accountId", &i3cUl, nil, &t40, ks, &exPvU)
+var s3woD = f("vaultName", &i3cUl, nil, &t40, ks, &e3woD)
+var svoib = s(&ivoib, &mvoib, nil, kT, &evoib)
+var siAyq = f("accountId", &i3cUl, nil, &t40, ks, &eiAyq)
+var s05Fj = f("vaultName", &i3cUl, nil, &t40, ks, &e05Fj)
+var spSHo = f("jobId", &i3cUl, nil, &t40, ks, &epSHo)
+var stQFV = s(&itQFV, &mtQFV, nil, kT, &etQFV)
+var sg7oK = f("accountId", &i3cUl, nil, &t40, ks, &eg7oK)
+var sWd9H = f("vaultName", &i3cUl, nil, &t40, ks, &eWd9H)
+var svVkQ = s(&ivVkQ, &mvVkQ, nil, kT, &evVkQ)
+var sQVcX = f("accountId", &i3cUl, nil, &t40, ks, &eQVcX)
+var s3C5b = s(&i3C5b, &m3C5b, nil, kT, &e3C5b)
+var s4CGQ = f("Policy", &iY0V3, &mY0V3, nil, kT, &e4CGQ)
+var s1s0z = s(&i1s0z, &m1s0z, nil, kT, &e1s0z)
+var s517N = f("accountId", &i3cUl, nil, &t40, ks, &e517N)
+var s2QTK = f("vaultName", &i3cUl, nil, &t40, ks, &e2QTK)
+var soqsP = f("jobId", &i3cUl, nil, &t40, ks, &eoqsP)
+var sZ02i = f("range", &i3cUl, nil, &t45, ks, &eZ02i)
+var seHk8 = s(&ieHk8, &meHk8, nil, kT, &eeHk8)
+var sdHSE = f("body", &i3EAl, nil, &t46, kb, &edHSE)
+var s2P1u = f("checksum", &i3cUl, nil, &t42, ks, &e2P1u)
+var sGr98 = f("status", &iB7t4, nil, &t47, ki, &eGr98)
+var scauY = f("contentRange", &i3cUl, nil, &t48, ks, &ecauY)
+var sqsXW = f("acceptRanges", &i3cUl, nil, &t49, ks, &eqsXW)
+var swpaa = f("contentType", &i3cUl, nil, &t50, ks, &ewpaa)
+var sZRoz = f("archiveDescription", &i3cUl, nil, &t51, ks, &eZRoz)
+var sO8bd = s(&iO8bd, &mO8bd, nil, kT, &eO8bd)
+var s4mnC = f("accountId", &i3cUl, nil, &t40, ks, &e4mnC)
+var sjxo8 = f("vaultName", &i3cUl, nil, &t40, ks, &ejxo8)
+var sYkkX = s(&iYkkX, &mYkkX, nil, kT, &eYkkX)
+var se1qx = f("policy", &iUmgL, &mUmgL, &t52, kT, &ee1qx)
+var sktiT = s(&iktiT, &mktiT, nil, kT, &ektiT)
+var sT5yO = f("accountId", &i3cUl, nil, &t40, ks, &eT5yO)
+var sqko6 = f("vaultName", &i3cUl, nil, &t40, ks, &eqko6)
+var sBKeY = s(&iBKeY, &mBKeY, nil, kT, &eBKeY)
+var sXiWK = f("Policy", &i3cUl, nil, nil, ks, &eXiWK)
+var sx1jf = f("State", &i3cUl, nil, nil, ks, &ex1jf)
+var sLQmq = f("ExpirationDate", &i3cUl, nil, nil, ks, &eLQmq)
+var sxhqg = f("CreationDate", &i3cUl, nil, nil, ks, &exhqg)
+var sUqcd = s(&iUqcd, &mUqcd, nil, kT, &eUqcd)
+var s9yuI = f("accountId", &i3cUl, nil, &t40, ks, &e9yuI)
+var sXsgZ = f("vaultName", &i3cUl, nil, &t40, ks, &eXsgZ)
+var suP0R = s(&iuP0R, &muP0R, nil, kT, &euP0R)
+var sQfv8 = f("vaultNotificationConfig", &ieEPa, &meEPa, &t52, kT, &eQfv8)
+var sIQTC = s(&iIQTC, &mIQTC, nil, kT, &eIQTC)
+var sGDUL = f("accountId", &i3cUl, nil, &t40, ks, &eGDUL)
+var sgMSK = f("vaultName", &i3cUl, nil, &t40, ks, &egMSK)
+var sr4Wd = f("jobParameters", &iyQfi, &myQfi, &t52, kT, &er4Wd)
+var sa6mS = s(&ia6mS, &ma6mS, nil, kT, &ea6mS)
+var sEUkK = f("location", &i3cUl, nil, &t43, ks, &eEUkK)
+var sZnoQ = f("jobId", &i3cUl, nil, &t53, ks, &eZnoQ)
+var sQFgz = f("jobOutputPath", &i3cUl, nil, &t54, ks, &eQFgz)
+var sUOPl = s(&iUOPl, &mUOPl, nil, kT, &eUOPl)
+var sicb4 = f("accountId", &i3cUl, nil, &t40, ks, &eicb4)
+var sk9ZN = f("vaultName", &i3cUl, nil, &t40, ks, &ek9ZN)
+var svjLY = f("archiveDescription", &i3cUl, nil, &t51, ks, &evjLY)
+var sGkJ1 = f("partSize", &i3cUl, nil, &t55, ks, &eGkJ1)
+var sL3HW = s(&iL3HW, &mL3HW, nil, kT, &eL3HW)
+var sSTft = f("location", &i3cUl, nil, &t43, ks, &eSTft)
+var sslrY = f("uploadId", &i3cUl, nil, &t56, ks, &eslrY)
+var so8GD = s(&io8GD, &mo8GD, nil, kT, &eo8GD)
+var sIk3S = f("accountId", &i3cUl, nil, &t40, ks, &eIk3S)
+var sje7L = f("vaultName", &i3cUl, nil, &t40, ks, &eje7L)
+var soUJa = f("policy", &iETVz, &mETVz, &t52, kT, &eoUJa)
+var sAlY8 = s(&iAlY8, &mAlY8, nil, kT, &eAlY8)
+var s3Dnn = f("lockId", &i3cUl, nil, &t57, ks, &e3Dnn)
+var s5E3k = s(&i5E3k, &m5E3k, nil, kT, &e5E3k)
+var sruLt = f("accountId", &i3cUl, nil, &t40, ks, &eruLt)
+var seea0 = f("vaultName", &i3cUl, nil, &t40, ks, &eeea0)
+var sC5pU = f("limit", &pInteger, nil, &t58, ki, &eC5pU)
+var sgkPc = f("marker", &i3cUl, nil, &t59, ks, &egkPc)
+var sSKrV = f("statuscode", &i3cUl, nil, &t60, ks, &eSKrV)
+var sk43k = f("completed", &i3cUl, nil, &t61, ks, &ek43k)
+var sBTe2 = s(&iBTe2, &mBTe2, nil, kT, &eBTe2)
+var stLl4 = f("JobList", &iADT9, &mADT9, nil, kL, &etLl4)
+var seIi7 = f("Marker", &i3cUl, nil, nil, ks, &eeIi7)
+var sNJcf = s(&iNJcf, &mNJcf, nil, kT, &eNJcf)
+var sCH3f = f("accountId", &i3cUl, nil, &t40, ks, &eCH3f)
+var saEvr = f("vaultName", &i3cUl, nil, &t40, ks, &eaEvr)
+var s7NRt = f("limit", &pInteger, nil, &t58, ki, &e7NRt)
+var sBMc1 = f("marker", &i3cUl, nil, &t59, ks, &eBMc1)
+var str5J = s(&itr5J, &mtr5J, nil, kT, &etr5J)
+var sbOTD = f("UploadsList", &iLpRc, &mLpRc, nil, kL, &ebOTD)
+var sGmSf = f("Marker", &i3cUl, nil, nil, ks, &eGmSf)
+var s4nkI = s(&i4nkI, &m4nkI, nil, kT, &e4nkI)
+var s3ytx = f("accountId", &i3cUl, nil, &t40, ks, &e3ytx)
+var siQ9u = f("vaultName", &i3cUl, nil, &t40, ks, &eiQ9u)
+var sAkS6 = f("uploadId", &i3cUl, nil, &t40, ks, &eAkS6)
+var s4dx6 = f("marker", &i3cUl, nil, &t59, ks, &e4dx6)
+var sNbfe = f("limit", &pInteger, nil, &t58, ki, &eNbfe)
+var s10Ty = s(&i10Ty, &m10Ty, nil, kT, &e10Ty)
+var snGpA = f("MultipartUploadId", &i3cUl, nil, nil, ks, &enGpA)
+var sGtVj = f("VaultARN", &i3cUl, nil, nil, ks, &eGtVj)
+var s3YCG = f("ArchiveDescription", &i3cUl, nil, nil, ks, &e3YCG)
+var s8hkL = f("PartSizeInBytes", &ihHyw, nil, nil, kl, &e8hkL)
+var swm7q = f("CreationDate", &i3cUl, nil, nil, ks, &ewm7q)
+var s1ug8 = f("Parts", &icMEM, &mcMEM, nil, kL, &e1ug8)
+var snA7M = f("Marker", &i3cUl, nil, nil, ks, &enA7M)
+var sqopr = s(&iqopr, &mqopr, nil, kT, &eqopr)
+var sUytz = f("accountId", &i3cUl, nil, &t40, ks, &eUytz)
+var sWqX6 = s(&iWqX6, &mWqX6, nil, kT, &eWqX6)
+var sovaH = f("ProvisionedCapacityList", &iwjW0, &mwjW0, nil, kL, &eovaH)
+var sFP77 = s(&iFP77, &mFP77, nil, kT, &eFP77)
+var sQbWg = f("accountId", &i3cUl, nil, &t40, ks, &eQbWg)
+var ssu8e = f("vaultName", &i3cUl, nil, &t40, ks, &esu8e)
+var svbD9 = s(&ivbD9, &mvbD9, nil, kT, &evbD9)
+var syjy5 = f("Tags", &i3suJ, &m3suJ, nil, kM, &eyjy5)
+var swURC = s(&iwURC, &mwURC, nil, kT, &ewURC)
+var s3OMI = f("accountId", &i3cUl, nil, &t40, ks, &e3OMI)
+var sLrEj = f("marker", &i3cUl, nil, &t59, ks, &eLrEj)
+var sjafa = f("limit", &pInteger, nil, &t58, ki, &ejafa)
+var sVvxF = s(&iVvxF, &mVvxF, nil, kT, &eVvxF)
+var sXtEd = f("VaultList", &iG8qG, &mG8qG, nil, kL, &eXtEd)
+var scSDV = f("Marker", &i3cUl, nil, nil, ks, &ecSDV)
+var sRQ2E = s(&iRQ2E, &mRQ2E, nil, kT, &eRQ2E)
+var sB30H = f("accountId", &i3cUl, nil, &t40, ks, &eB30H)
+var saO6j = s(&iaO6j, &maO6j, nil, kT, &eaO6j)
+var sWNds = f("capacityId", &i3cUl, nil, &t62, ks, &eWNds)
+var spgV8 = s(&ipgV8, &mpgV8, nil, kT, &epgV8)
+var sIr44 = f("accountId", &i3cUl, nil, &t40, ks, &eIr44)
+var sQaD7 = f("vaultName", &i3cUl, nil, &t40, ks, &eQaD7)
+var sK0Ax = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK0Ax)
+var snj3o = s(&inj3o, &mnj3o, nil, kT, &enj3o)
+var s6MOx = f("accountId", &i3cUl, nil, &t40, ks, &e6MOx)
+var sz9OG = f("Policy", &iY0V3, &mY0V3, nil, kT, &ez9OG)
+var sPq60 = s(&iPq60, &mPq60, nil, kT, &ePq60)
+var sjhya = f("accountId", &i3cUl, nil, &t40, ks, &ejhya)
+var sb2O4 = f("vaultName", &i3cUl, nil, &t40, ks, &eb2O4)
+var saM7a = f("policy", &iUmgL, &mUmgL, &t52, kT, &eaM7a)
+var sKRuw = s(&iKRuw, &mKRuw, nil, kT, &eKRuw)
+var sr1VT = f("accountId", &i3cUl, nil, &t40, ks, &er1VT)
+var shQWq = f("vaultName", &i3cUl, nil, &t40, ks, &ehQWq)
+var sIiIY = f("vaultNotificationConfig", &ieEPa, &meEPa, &t52, kT, &eIiIY)
+var sg8qM = s(&ig8qM, &mg8qM, nil, kT, &eg8qM)
+var sr6NU = f("vaultName", &i3cUl, nil, &t40, ks, &er6NU)
+var syrKa = f("accountId", &i3cUl, nil, &t40, ks, &eyrKa)
+var sHj0Z = f("archiveDescription", &i3cUl, nil, &t51, ks, &eHj0Z)
+var sQiUc = f("checksum", &i3cUl, nil, &t42, ks, &eQiUc)
+var s2mlz = f("body", &i3EAl, nil, &t46, kb, &e2mlz)
+var scSBe = s(&icSBe, &mcSBe, nil, kT, &ecSBe)
+var shX5T = f("accountId", &i3cUl, nil, &t40, ks, &ehX5T)
+var sqsdw = f("vaultName", &i3cUl, nil, &t40, ks, &eqsdw)
+var sE991 = f("uploadId", &i3cUl, nil, &t40, ks, &eE991)
+var sDHxW = f("checksum", &i3cUl, nil, &t42, ks, &eDHxW)
+var sQZx4 = f("range", &i3cUl, nil, &t48, ks, &eQZx4)
+var siwAv = f("body", &i3EAl, nil, &t46, kb, &eiwAv)
+var ssul2 = s(&isul2, &msul2, nil, kT, &esul2)
+var swnS5 = f("checksum", &i3cUl, nil, &t42, ks, &ewnS5)
+
+var AbortMultipartUpload = &s9ML2
+
+var AbortVaultLock = &s0MKH
+
+var AddTagsToVault = &s728o
+
+var CompleteMultipartUpload = &sPmr4
+
+var CompleteVaultLock = &sxSPO
+
+var CreateVault = &smyI8
+
+var DeleteArchive = &suVVi
+
+var DeleteVault = &ssdGx
+
+var DeleteVaultAccessPolicy = &s0Dmv
+
+var DeleteVaultNotifications = &snK0i
+
+var DescribeJob = &sXl6W
+
+var DescribeVault = &s98k8
+
+var GetDataRetrievalPolicy = &sVStn
+
+var GetJobOutput = &sULc3
+
+var GetVaultAccessPolicy = &s6opf
+
+var GetVaultLock = &s7WDb
+
+var GetVaultNotifications = &sTyuS
+
+var InitiateJob = &sBjGk
+
+var InitiateMultipartUpload = &sHFh5
+
+var InitiateVaultLock = &senaR
+
+var ListJobs = &sveWg
+
+var ListMultipartUploads = &sJK2I
+
+var ListParts = &sqA4N
+
+var ListProvisionedCapacity = &sEr69
+
+var ListTagsForVault = &sDD3s
+
+var ListVaults = &srr46
+
+var PurchaseProvisionedCapacity = &sLVBy
+
+var RemoveTagsFromVault = &s9wTK
+
+var SetDataRetrievalPolicy = &szl2Z
+
+var SetVaultAccessPolicy = &sJwyr
+
+var SetVaultNotifications = &sUQXe
+
+var UploadArchive = &sJaas
+
+var UploadMultipartPart = &sC9jY
+
+var _Glacier = &s6L4E
+
+var _AccessControlPolicyList = &sFvQ5
+var _AccessControlPolicyList_member = &sNgZZ
+
+var ActionCode = &sgitR
+var ActionCode_ArchiveRetrieval = &sL7RY
+var ActionCode_InventoryRetrieval = &sECxw
+var ActionCode_Select = &stCRv
+
+var _boolean = &sr1Gn
+
+var CannedACL = &sgrKK
+var CannedACL_Private = &seeud
+var CannedACL_PublicRead = &sslW1
+var CannedACL_PublicReadWrite = &sDI1m
+var CannedACL_AwsExecRead = &sZS9c
+var CannedACL_AuthenticatedRead = &s6KjE
+var CannedACL_BucketOwnerRead = &sVmg0
+var CannedACL_BucketOwnerFullControl = &s1IZ5
+
+var CSVInput = &sNGUi
+var CSVInput_FileHeaderInfo = &sxMQ7
+var CSVInput_Comments = &sckhA
+var CSVInput_QuoteEscapeCharacter = &s6pHw
+var CSVInput_RecordDelimiter = &sd8kF
+var CSVInput_FieldDelimiter = &swGl5
+var CSVInput_QuoteCharacter = &sTmgV
+
+var CSVOutput = &sRdCw
+var CSVOutput_QuoteFields = &sakJY
+var CSVOutput_QuoteEscapeCharacter = &sUQuM
+var CSVOutput_RecordDelimiter = &sWEuJ
+var CSVOutput_FieldDelimiter = &sJm3Y
+var CSVOutput_QuoteCharacter = &sBCDJ
+
+var DataRetrievalPolicy = &sY0V3
+var DataRetrievalPolicy_Rules = &sAWW6
+
+var DataRetrievalRule = &s2NXx
+var DataRetrievalRule_Strategy = &s4tDV
+var DataRetrievalRule_BytesPerHour = &sQzik
+
+var _DataRetrievalRulesList = &siyWV
+var _DataRetrievalRulesList_member = &sNKV3
+
+var _DateTime = &sQBxG
+
+var DescribeVaultOutput = &so8Kd
+var DescribeVaultOutput_VaultARN = &sUSZj
+var DescribeVaultOutput_VaultName = &skUeM
+var DescribeVaultOutput_CreationDate = &srgvy
+var DescribeVaultOutput_LastInventoryDate = &sTMPE
+var DescribeVaultOutput_NumberOfArchives = &sjgcn
+var DescribeVaultOutput_SizeInBytes = &szds6
+
+var Encryption = &syPeB
+var Encryption_EncryptionType = &saJjK
+var Encryption_KMSKeyId = &swjrc
+var Encryption_KMSContext = &sEOTD
+
+var EncryptionType = &sg8Uk
+var EncryptionType_KMS = &s5zAH
+var EncryptionType_S3 = &sk3nU
+
+var ExpressionType = &sl0UV
+var ExpressionType_SQL = &sirfJ
+
+var FileHeaderInfo = &sTbMI
+var FileHeaderInfo_Use = &sHvmN
+var FileHeaderInfo_Ignore = &sUe8z
+var FileHeaderInfo_None = &soACx
+
+var GlacierJobDescription = &sgpmb
+var GlacierJobDescription_JobId = &sGpRV
+var GlacierJobDescription_JobDescription = &sIGhB
+var GlacierJobDescription_Action = &sWQNl
+var GlacierJobDescription_ArchiveId = &sMdQW
+var GlacierJobDescription_VaultARN = &s5qWj
+var GlacierJobDescription_CreationDate = &sCgcH
+var GlacierJobDescription_Completed = &s07qh
+var GlacierJobDescription_StatusCode = &sPs6s
+var GlacierJobDescription_StatusMessage = &soLWJ
+var GlacierJobDescription_ArchiveSizeInBytes = &sIBFi
+var GlacierJobDescription_InventorySizeInBytes = &s9HKv
+var GlacierJobDescription_SNSTopic = &swYmG
+var GlacierJobDescription_CompletionDate = &s1aa6
+var GlacierJobDescription_SHA256TreeHash = &sy8j9
+var GlacierJobDescription_ArchiveSHA256TreeHash = &sHe32
+var GlacierJobDescription_RetrievalByteRange = &sffFx
+var GlacierJobDescription_Tier = &sbxkM
+var GlacierJobDescription_InventoryRetrievalParameters = &sasj9
+var GlacierJobDescription_JobOutputPath = &sNkhJ
+var GlacierJobDescription_SelectParameters = &sxr6o
+var GlacierJobDescription_OutputLocation = &sGRAT
+
+var Grant = &se7r4
+var Grant_Grantee = &si41R
+var Grant_Permission = &s4l42
+
+var Grantee = &sWW4b
+var Grantee_Type = &sRrtU
+var Grantee_DisplayName = &ssNIw
+var Grantee_URI = &shDeE
+var Grantee_ID = &sikzt
+var Grantee_EmailAddress = &s5J1m
+
+var _hashmap = &sOEuA
+var _hashmap_key = &s6fbh
+var _hashmap_value = &svzqu
+
+var _httpstatus = &sB7t4
+
+var InputSerialization = &sudZO
+var InputSerialization_csv = &s2Z78
+
+var InsufficientCapacityException = &sRXPv
+var InsufficientCapacityException_type = &su881
+var InsufficientCapacityException_code = &sjmKM
+var InsufficientCapacityException_message = &sDdon
+
+var InvalidParameterValueException = &sKsSt
+var InvalidParameterValueException_type = &swwty
+var InvalidParameterValueException_code = &sD7iS
+var InvalidParameterValueException_message = &sbwJ7
+
+var InventoryRetrievalJobDescription = &sv3GK
+var InventoryRetrievalJobDescription_Format = &somWf
+var InventoryRetrievalJobDescription_StartDate = &s6Pdb
+var InventoryRetrievalJobDescription_EndDate = &sI8j7
+var InventoryRetrievalJobDescription_Limit = &sMWyt
+var InventoryRetrievalJobDescription_Marker = &sLY2M
+
+var InventoryRetrievalJobInput = &sGUQ5
+var InventoryRetrievalJobInput_StartDate = &svrpK
+var InventoryRetrievalJobInput_EndDate = &sDxSS
+var InventoryRetrievalJobInput_Limit = &sHrwQ
+var InventoryRetrievalJobInput_Marker = &sjVnJ
+
+var _JobList = &sADT9
+var _JobList_member = &sE5fw
+
+var JobParameters = &syQfi
+var JobParameters_Format = &saRA2
+var JobParameters_Type = &sieh1
+var JobParameters_ArchiveId = &s7pYq
+var JobParameters_Description = &s6n3a
+var JobParameters_SNSTopic = &sDXol
+var JobParameters_RetrievalByteRange = &sGOzq
+var JobParameters_Tier = &sEbKS
+var JobParameters_InventoryRetrievalParameters = &sOMWV
+var JobParameters_SelectParameters = &sIIx0
+var JobParameters_OutputLocation = &sp5oH
+
+var LimitExceededException = &seC8n
+var LimitExceededException_type = &sZKqX
+var LimitExceededException_code = &sn1FP
+var LimitExceededException_message = &sjZ9s
+
+var _long = &shHyw
+
+var MissingParameterValueException = &sYnqx
+var MissingParameterValueException_type = &sEkYr
+var MissingParameterValueException_code = &sMy5R
+var MissingParameterValueException_message = &svdft
+
+var NoLongerSupportedException = &s0YQn
+var NoLongerSupportedException_type = &sGblT
+var NoLongerSupportedException_code = &sgz1s
+var NoLongerSupportedException_message = &sxhlx
+
+var _NotificationEventList = &sR2rC
+var _NotificationEventList_member = &slMKB
+
+var _NullableLong = &sngWi
+
+var OutputLocation = &s3voc
+var OutputLocation_S3 = &sGVZe
+
+var OutputSerialization = &sx2xu
+var OutputSerialization_csv = &svjem
+
+var _PartList = &scMEM
+var _PartList_member = &sJiRX
+
+var PartListElement = &sgvL6
+var PartListElement_RangeInBytes = &swcvZ
+var PartListElement_SHA256TreeHash = &sQ5Dg
+
+var Permission = &sKCmR
+var Permission_FULL_CONTROL = &siekZ
+var Permission_WRITE = &sE0FC
+var Permission_WRITE_ACP = &sTfCB
+var Permission_READ = &s1v0b
+var Permission_READ_ACP = &stycT
+
+var PolicyEnforcedException = &sheIF
+var PolicyEnforcedException_type = &sn57W
+var PolicyEnforcedException_code = &sm0PJ
+var PolicyEnforcedException_message = &sEmv2
+
+var ProvisionedCapacityDescription = &sENMj
+var ProvisionedCapacityDescription_CapacityId = &sCHm9
+var ProvisionedCapacityDescription_StartDate = &sjX0H
+var ProvisionedCapacityDescription_ExpirationDate = &swO95
+
+var _ProvisionedCapacityList = &swjW0
+var _ProvisionedCapacityList_member = &sEmKw
+
+var QuoteFields = &sTuVF
+var QuoteFields_Always = &sICax
+var QuoteFields_AsNeeded = &sO5hP
+
+var RequestTimeoutException = &sZ02Y
+var RequestTimeoutException_type = &sxcOR
+var RequestTimeoutException_code = &sMsSY
+var RequestTimeoutException_message = &sJs8n
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_type = &skpl2
+var ResourceNotFoundException_code = &supZF
+var ResourceNotFoundException_message = &szfzD
+
+var S3Location = &sKK2D
+var S3Location_BucketName = &sgyO8
+var S3Location_Prefix = &sbNzC
+var S3Location_Encryption = &sdJ1o
+var S3Location_CannedACL = &sjIfD
+var S3Location_AccessControlList = &s5eV0
+var S3Location_Tagging = &snFty
+var S3Location_UserMetadata = &sB3QV
+var S3Location_StorageClass = &sRvam
+
+var SelectParameters = &sIk6J
+var SelectParameters_InputSerialization = &sc9MP
+var SelectParameters_ExpressionType = &sqbRS
+var SelectParameters_Expression = &sTA7y
+var SelectParameters_OutputSerialization = &snIwc
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_type = &sxUg0
+var ServiceUnavailableException_code = &s1SAv
+var ServiceUnavailableException_message = &slNco
+
+var _Size = &sFKzM
+
+var StatusCode = &snoDz
+var StatusCode_InProgress = &sF92j
+var StatusCode_Succeeded = &sJAM2
+var StatusCode_Failed = &sArKs
+
+var StorageClass = &sYOWC
+var StorageClass_Standard = &srvOi
+var StorageClass_ReducedRedundancy = &s9vEB
+var StorageClass_StandardInfrequentAccess = &sMfRj
+
+var _Stream = &s3EAl
+
+var _string = &s3cUl
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var Type = &s3d0L
+var Type_AmazonCustomerByEmail = &s0UCi
+var Type_CanonicalUser = &s46No
+var Type_Group = &sTzUz
+
+var UploadListElement = &sIsay
+var UploadListElement_MultipartUploadId = &sKclA
+var UploadListElement_VaultARN = &sb23q
+var UploadListElement_ArchiveDescription = &srMF5
+var UploadListElement_PartSizeInBytes = &sQ1K2
+var UploadListElement_CreationDate = &sX6br
+
+var _UploadsList = &sLpRc
+var _UploadsList_member = &se9uv
+
+var VaultAccessPolicy = &sUmgL
+var VaultAccessPolicy_Policy = &sksNC
+
+var _VaultList = &sG8qG
+var _VaultList_member = &syM5c
+
+var VaultLockPolicy = &sETVz
+var VaultLockPolicy_Policy = &sbQ7z
+
+var VaultNotificationConfig = &seEPa
+var VaultNotificationConfig_SNSTopic = &sCLYN
+var VaultNotificationConfig_Events = &s040n
+
+var AbortMultipartUploadInput = &si9Wf
+var AbortMultipartUploadInput_accountId = &srHrm
+var AbortMultipartUploadInput_vaultName = &s6IE6
+var AbortMultipartUploadInput_uploadId = &s8Vr5
+
+var AbortVaultLockInput = &sbBki
+var AbortVaultLockInput_accountId = &sNRTP
+var AbortVaultLockInput_vaultName = &sGnpr
+
+var AddTagsToVaultInput = &soNOD
+var AddTagsToVaultInput_accountId = &sH5Wa
+var AddTagsToVaultInput_vaultName = &sbzEg
+var AddTagsToVaultInput_Tags = &ss8il
+
+var CompleteMultipartUploadInput = &s5Kc3
+var CompleteMultipartUploadInput_accountId = &sBSxU
+var CompleteMultipartUploadInput_vaultName = &sSc0z
+var CompleteMultipartUploadInput_uploadId = &sbrXI
+var CompleteMultipartUploadInput_archiveSize = &sxaH9
+var CompleteMultipartUploadInput_checksum = &sOA44
+
+var ArchiveCreationOutput = &sJF1O
+var ArchiveCreationOutput_location = &sMViP
+var ArchiveCreationOutput_checksum = &siqlX
+var ArchiveCreationOutput_archiveId = &scZnj
+
+var CompleteVaultLockInput = &snAiy
+var CompleteVaultLockInput_accountId = &sjuIX
+var CompleteVaultLockInput_vaultName = &sIfAl
+var CompleteVaultLockInput_lockId = &sBiqw
+
+var CreateVaultInput = &suwuq
+var CreateVaultInput_accountId = &sAYZl
+var CreateVaultInput_vaultName = &sHwfb
+
+var CreateVaultOutput = &sXj2m
+var CreateVaultOutput_location = &slVuX
+
+var DeleteArchiveInput = &sBlyS
+var DeleteArchiveInput_accountId = &shDXA
+var DeleteArchiveInput_vaultName = &sicZX
+var DeleteArchiveInput_archiveId = &s8MqW
+
+var DeleteVaultAccessPolicyInput = &sfX8g
+var DeleteVaultAccessPolicyInput_accountId = &s7Ek3
+var DeleteVaultAccessPolicyInput_vaultName = &sNqJx
+
+var DeleteVaultInput = &s3jAD
+var DeleteVaultInput_accountId = &stQK1
+var DeleteVaultInput_vaultName = &sKubM
+
+var DeleteVaultNotificationsInput = &s9Lo0
+var DeleteVaultNotificationsInput_accountId = &sxPvU
+var DeleteVaultNotificationsInput_vaultName = &s3woD
+
+var DescribeJobInput = &svoib
+var DescribeJobInput_accountId = &siAyq
+var DescribeJobInput_vaultName = &s05Fj
+var DescribeJobInput_jobId = &spSHo
+
+var DescribeVaultInput = &stQFV
+var DescribeVaultInput_accountId = &sg7oK
+var DescribeVaultInput_vaultName = &sWd9H
+
+var GetDataRetrievalPolicyInput = &svVkQ
+var GetDataRetrievalPolicyInput_accountId = &sQVcX
+
+var GetDataRetrievalPolicyOutput = &s3C5b
+var GetDataRetrievalPolicyOutput_Policy = &s4CGQ
+
+var GetJobOutputInput = &s1s0z
+var GetJobOutputInput_accountId = &s517N
+var GetJobOutputInput_vaultName = &s2QTK
+var GetJobOutputInput_jobId = &soqsP
+var GetJobOutputInput_range = &sZ02i
+
+var GetJobOutputOutput = &seHk8
+var GetJobOutputOutput_body = &sdHSE
+var GetJobOutputOutput_checksum = &s2P1u
+var GetJobOutputOutput_status = &sGr98
+var GetJobOutputOutput_contentRange = &scauY
+var GetJobOutputOutput_acceptRanges = &sqsXW
+var GetJobOutputOutput_contentType = &swpaa
+var GetJobOutputOutput_archiveDescription = &sZRoz
+
+var GetVaultAccessPolicyInput = &sO8bd
+var GetVaultAccessPolicyInput_accountId = &s4mnC
+var GetVaultAccessPolicyInput_vaultName = &sjxo8
+
+var GetVaultAccessPolicyOutput = &sYkkX
+var GetVaultAccessPolicyOutput_policy = &se1qx
+
+var GetVaultLockInput = &sktiT
+var GetVaultLockInput_accountId = &sT5yO
+var GetVaultLockInput_vaultName = &sqko6
+
+var GetVaultLockOutput = &sBKeY
+var GetVaultLockOutput_Policy = &sXiWK
+var GetVaultLockOutput_State = &sx1jf
+var GetVaultLockOutput_ExpirationDate = &sLQmq
+var GetVaultLockOutput_CreationDate = &sxhqg
+
+var GetVaultNotificationsInput = &sUqcd
+var GetVaultNotificationsInput_accountId = &s9yuI
+var GetVaultNotificationsInput_vaultName = &sXsgZ
+
+var GetVaultNotificationsOutput = &suP0R
+var GetVaultNotificationsOutput_vaultNotificationConfig = &sQfv8
+
+var InitiateJobInput = &sIQTC
+var InitiateJobInput_accountId = &sGDUL
+var InitiateJobInput_vaultName = &sgMSK
+var InitiateJobInput_jobParameters = &sr4Wd
+
+var InitiateJobOutput = &sa6mS
+var InitiateJobOutput_location = &sEUkK
+var InitiateJobOutput_jobId = &sZnoQ
+var InitiateJobOutput_jobOutputPath = &sQFgz
+
+var InitiateMultipartUploadInput = &sUOPl
+var InitiateMultipartUploadInput_accountId = &sicb4
+var InitiateMultipartUploadInput_vaultName = &sk9ZN
+var InitiateMultipartUploadInput_archiveDescription = &svjLY
+var InitiateMultipartUploadInput_partSize = &sGkJ1
+
+var InitiateMultipartUploadOutput = &sL3HW
+var InitiateMultipartUploadOutput_location = &sSTft
+var InitiateMultipartUploadOutput_uploadId = &sslrY
+
+var InitiateVaultLockInput = &so8GD
+var InitiateVaultLockInput_accountId = &sIk3S
+var InitiateVaultLockInput_vaultName = &sje7L
+var InitiateVaultLockInput_policy = &soUJa
+
+var InitiateVaultLockOutput = &sAlY8
+var InitiateVaultLockOutput_lockId = &s3Dnn
+
+var ListJobsInput = &s5E3k
+var ListJobsInput_accountId = &sruLt
+var ListJobsInput_vaultName = &seea0
+var ListJobsInput_limit = &sC5pU
+var ListJobsInput_marker = &sgkPc
+var ListJobsInput_statuscode = &sSKrV
+var ListJobsInput_completed = &sk43k
+
+var ListJobsOutput = &sBTe2
+var ListJobsOutput_JobList = &stLl4
+var ListJobsOutput_Marker = &seIi7
+
+var ListMultipartUploadsInput = &sNJcf
+var ListMultipartUploadsInput_accountId = &sCH3f
+var ListMultipartUploadsInput_vaultName = &saEvr
+var ListMultipartUploadsInput_limit = &s7NRt
+var ListMultipartUploadsInput_marker = &sBMc1
+
+var ListMultipartUploadsOutput = &str5J
+var ListMultipartUploadsOutput_UploadsList = &sbOTD
+var ListMultipartUploadsOutput_Marker = &sGmSf
+
+var ListPartsInput = &s4nkI
+var ListPartsInput_accountId = &s3ytx
+var ListPartsInput_vaultName = &siQ9u
+var ListPartsInput_uploadId = &sAkS6
+var ListPartsInput_marker = &s4dx6
+var ListPartsInput_limit = &sNbfe
+
+var ListPartsOutput = &s10Ty
+var ListPartsOutput_MultipartUploadId = &snGpA
+var ListPartsOutput_VaultARN = &sGtVj
+var ListPartsOutput_ArchiveDescription = &s3YCG
+var ListPartsOutput_PartSizeInBytes = &s8hkL
+var ListPartsOutput_CreationDate = &swm7q
+var ListPartsOutput_Parts = &s1ug8
+var ListPartsOutput_Marker = &snA7M
+
+var ListProvisionedCapacityInput = &sqopr
+var ListProvisionedCapacityInput_accountId = &sUytz
+
+var ListProvisionedCapacityOutput = &sWqX6
+var ListProvisionedCapacityOutput_ProvisionedCapacityList = &sovaH
+
+var ListTagsForVaultInput = &sFP77
+var ListTagsForVaultInput_accountId = &sQbWg
+var ListTagsForVaultInput_vaultName = &ssu8e
+
+var ListTagsForVaultOutput = &svbD9
+var ListTagsForVaultOutput_Tags = &syjy5
+
+var ListVaultsInput = &swURC
+var ListVaultsInput_accountId = &s3OMI
+var ListVaultsInput_marker = &sLrEj
+var ListVaultsInput_limit = &sjafa
+
+var ListVaultsOutput = &sVvxF
+var ListVaultsOutput_VaultList = &sXtEd
+var ListVaultsOutput_Marker = &scSDV
+
+var PurchaseProvisionedCapacityInput = &sRQ2E
+var PurchaseProvisionedCapacityInput_accountId = &sB30H
+
+var PurchaseProvisionedCapacityOutput = &saO6j
+var PurchaseProvisionedCapacityOutput_capacityId = &sWNds
+
+var RemoveTagsFromVaultInput = &spgV8
+var RemoveTagsFromVaultInput_accountId = &sIr44
+var RemoveTagsFromVaultInput_vaultName = &sQaD7
+var RemoveTagsFromVaultInput_TagKeys = &sK0Ax
+
+var SetDataRetrievalPolicyInput = &snj3o
+var SetDataRetrievalPolicyInput_accountId = &s6MOx
+var SetDataRetrievalPolicyInput_Policy = &sz9OG
+
+var SetVaultAccessPolicyInput = &sPq60
+var SetVaultAccessPolicyInput_accountId = &sjhya
+var SetVaultAccessPolicyInput_vaultName = &sb2O4
+var SetVaultAccessPolicyInput_policy = &saM7a
+
+var SetVaultNotificationsInput = &sKRuw
+var SetVaultNotificationsInput_accountId = &sr1VT
+var SetVaultNotificationsInput_vaultName = &shQWq
+var SetVaultNotificationsInput_vaultNotificationConfig = &sIiIY
+
+var UploadArchiveInput = &sg8qM
+var UploadArchiveInput_vaultName = &sr6NU
+var UploadArchiveInput_accountId = &syrKa
+var UploadArchiveInput_archiveDescription = &sHj0Z
+var UploadArchiveInput_checksum = &sQiUc
+var UploadArchiveInput_body = &s2mlz
+
+var UploadMultipartPartInput = &scSBe
+var UploadMultipartPartInput_accountId = &shX5T
+var UploadMultipartPartInput_vaultName = &sqsdw
+var UploadMultipartPartInput_uploadId = &sE991
+var UploadMultipartPartInput_checksum = &sDHxW
+var UploadMultipartPartInput_range = &sQZx4
+var UploadMultipartPartInput_body = &siwAv
+
+var UploadMultipartPartOutput = &ssul2
+var UploadMultipartPartOutput_checksum = &swnS5
+
+var Glacier = &smithy.ServiceSchema{Schema: &s6L4E, Version: "2012-06-01"}

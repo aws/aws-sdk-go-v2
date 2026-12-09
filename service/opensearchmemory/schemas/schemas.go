@@ -7,1854 +7,1582 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchGetEvent                                     smithy.SchemaExtensions
-	eCreateEvent                                       smithy.SchemaExtensions
-	eCreateMemory                                      smithy.SchemaExtensions
-	eCreateSpace                                       smithy.SchemaExtensions
-	eDeleteEvent                                       smithy.SchemaExtensions
-	eDeleteMemory                                      smithy.SchemaExtensions
-	eDeleteSpace                                       smithy.SchemaExtensions
-	eGetEvent                                          smithy.SchemaExtensions
-	eGetMemory                                         smithy.SchemaExtensions
-	eGetSpace                                          smithy.SchemaExtensions
-	eListEvents                                        smithy.SchemaExtensions
-	eListMemories                                      smithy.SchemaExtensions
-	eListSpaces                                        smithy.SchemaExtensions
-	eListTagsForResource                               smithy.SchemaExtensions
-	eSearchEvents                                      smithy.SchemaExtensions
-	eSearchMemories                                    smithy.SchemaExtensions
-	eTagResource                                       smithy.SchemaExtensions
-	eUntagResource                                     smithy.SchemaExtensions
-	eUpdateMemory                                      smithy.SchemaExtensions
-	eUpdateSpace                                       smithy.SchemaExtensions
-	e_OpenSearchMemory                                 smithy.SchemaExtensions
-	eAccessDeniedException                             smithy.SchemaExtensions
-	eAccessDeniedException_message                     smithy.SchemaExtensions
-	e_ActorId                                          smithy.SchemaExtensions
-	e_ActorIdList                                      smithy.SchemaExtensions
-	e_ActorIdList_member                               smithy.SchemaExtensions
-	eBatchGetEventError                                smithy.SchemaExtensions
-	eBatchGetEventError_eventId                        smithy.SchemaExtensions
-	eBatchGetEventError_errorCode                      smithy.SchemaExtensions
-	eBatchGetEventError_message                        smithy.SchemaExtensions
-	eBatchGetEventErrorCode                            smithy.SchemaExtensions
-	eBatchGetEventErrorCode_RESOURCE_NOT_FOUND         smithy.SchemaExtensions
-	eBatchGetEventErrorCode_THROTTLING                 smithy.SchemaExtensions
-	eBatchGetEventErrorCode_ACCESS_DENIED              smithy.SchemaExtensions
-	eBatchGetEventErrorCode_INTERNAL_SERVER            smithy.SchemaExtensions
-	e_BatchGetEventErrorList                           smithy.SchemaExtensions
-	e_BatchGetEventErrorList_member                    smithy.SchemaExtensions
-	e_BatchGetEventIdList                              smithy.SchemaExtensions
-	e_BatchGetEventIdList_member                       smithy.SchemaExtensions
-	eBlobContentType                                   smithy.SchemaExtensions
-	eBlobContentType_PDF                               smithy.SchemaExtensions
-	eBlobContentType_PNG                               smithy.SchemaExtensions
-	eBlobContentType_JPEG                              smithy.SchemaExtensions
-	eBlobPayload                                       smithy.SchemaExtensions
-	eBlobPayload_contentType                           smithy.SchemaExtensions
-	eBlobPayload_source                                smithy.SchemaExtensions
-	eBlobSource                                        smithy.SchemaExtensions
-	eBlobSource_s3Location                             smithy.SchemaExtensions
-	e_ClientToken                                      smithy.SchemaExtensions
-	eConflictException                                 smithy.SchemaExtensions
-	eConflictException_message                         smithy.SchemaExtensions
-	eConflictException_resourceId                      smithy.SchemaExtensions
-	eConflictException_resourceType                    smithy.SchemaExtensions
-	eConversationalPayload                             smithy.SchemaExtensions
-	eConversationalPayload_unified                     smithy.SchemaExtensions
-	e_CreateMemoryContent                              smithy.SchemaExtensions
-	eCreateMemoryDetail                                smithy.SchemaExtensions
-	eCreateMemoryDetail_memoryId                       smithy.SchemaExtensions
-	eCreateMemoryDetail_spaceId                        smithy.SchemaExtensions
-	eCreateMemoryDetail_name                           smithy.SchemaExtensions
-	eCreateMemoryDetail_actorId                        smithy.SchemaExtensions
-	eCreateMemoryDetail_sessionId                      smithy.SchemaExtensions
-	eEncryptionConfiguration                           smithy.SchemaExtensions
-	eEncryptionConfiguration_kmsKeyArn                 smithy.SchemaExtensions
-	eEvent                                             smithy.SchemaExtensions
-	eEvent_eventId                                     smithy.SchemaExtensions
-	eEvent_spaceId                                     smithy.SchemaExtensions
-	eEvent_actorId                                     smithy.SchemaExtensions
-	eEvent_sessionId                                   smithy.SchemaExtensions
-	eEvent_payload                                     smithy.SchemaExtensions
-	eEvent_metadata                                    smithy.SchemaExtensions
-	eEvent_eventTimestamp                              smithy.SchemaExtensions
-	eEventDetail                                       smithy.SchemaExtensions
-	eEventDetail_eventId                               smithy.SchemaExtensions
-	eEventDetail_spaceId                               smithy.SchemaExtensions
-	eEventDetail_actorId                               smithy.SchemaExtensions
-	eEventDetail_sessionId                             smithy.SchemaExtensions
-	eEventDetail_eventTimestamp                        smithy.SchemaExtensions
-	e_EventExpiryDays                                  smithy.SchemaExtensions
-	e_EventId                                          smithy.SchemaExtensions
-	e_EventList                                        smithy.SchemaExtensions
-	e_EventList_member                                 smithy.SchemaExtensions
-	eEventPayload                                      smithy.SchemaExtensions
-	eEventPayload_conversational                       smithy.SchemaExtensions
-	eEventPayload_structuredData                       smithy.SchemaExtensions
-	eEventPayload_blob                                 smithy.SchemaExtensions
-	eEventSearchSummary                                smithy.SchemaExtensions
-	eEventSearchSummary_eventId                        smithy.SchemaExtensions
-	eEventSearchSummary_score                          smithy.SchemaExtensions
-	eEventSearchSummary_systemMetadata                 smithy.SchemaExtensions
-	eEventSearchSummary_metadata                       smithy.SchemaExtensions
-	eEventSearchSummary_matchedContent                 smithy.SchemaExtensions
-	e_EventSearchSummaryList                           smithy.SchemaExtensions
-	e_EventSearchSummaryList_member                    smithy.SchemaExtensions
-	eEventSummary                                      smithy.SchemaExtensions
-	eEventSummary_eventId                              smithy.SchemaExtensions
-	eEventSummary_metadata                             smithy.SchemaExtensions
-	eEventSummary_eventTimestamp                       smithy.SchemaExtensions
-	e_EventSummaryList                                 smithy.SchemaExtensions
-	e_EventSummaryList_member                          smithy.SchemaExtensions
-	e_EventTimestamp                                   smithy.SchemaExtensions
-	e_ExtractionModelId                                smithy.SchemaExtensions
-	e_ExtractionPrompt                                 smithy.SchemaExtensions
-	e_IdleTimeoutSeconds                               smithy.SchemaExtensions
-	eInternalServerException                           smithy.SchemaExtensions
-	eInternalServerException_message                   smithy.SchemaExtensions
-	e_MaxResults                                       smithy.SchemaExtensions
-	eMemory                                            smithy.SchemaExtensions
-	eMemory_memoryId                                   smithy.SchemaExtensions
-	eMemory_memoryType                                 smithy.SchemaExtensions
-	eMemory_strategyName                               smithy.SchemaExtensions
-	eMemory_content                                    smithy.SchemaExtensions
-	eMemory_systemMetadata                             smithy.SchemaExtensions
-	eMemory_metadata                                   smithy.SchemaExtensions
-	e_MemoryExpiryDays                                 smithy.SchemaExtensions
-	e_MemoryId                                         smithy.SchemaExtensions
-	eMemoryListSummary                                 smithy.SchemaExtensions
-	eMemoryListSummary_memoryId                        smithy.SchemaExtensions
-	eMemoryListSummary_memoryType                      smithy.SchemaExtensions
-	eMemoryListSummary_strategyName                    smithy.SchemaExtensions
-	eMemoryListSummary_systemMetadata                  smithy.SchemaExtensions
-	eMemoryListSummary_metadata                        smithy.SchemaExtensions
-	e_MemoryListSummaryList                            smithy.SchemaExtensions
-	e_MemoryListSummaryList_member                     smithy.SchemaExtensions
-	eMemorySearchSummary                               smithy.SchemaExtensions
-	eMemorySearchSummary_memoryId                      smithy.SchemaExtensions
-	eMemorySearchSummary_memoryType                    smithy.SchemaExtensions
-	eMemorySearchSummary_strategyName                  smithy.SchemaExtensions
-	eMemorySearchSummary_content                       smithy.SchemaExtensions
-	eMemorySearchSummary_score                         smithy.SchemaExtensions
-	eMemorySearchSummary_systemMetadata                smithy.SchemaExtensions
-	eMemorySearchSummary_metadata                      smithy.SchemaExtensions
-	eMemorySearchSummary_sourceEventIds                smithy.SchemaExtensions
-	e_MemorySearchSummaryList                          smithy.SchemaExtensions
-	e_MemorySearchSummaryList_member                   smithy.SchemaExtensions
-	eMemorySortField                                   smithy.SchemaExtensions
-	eMemorySortField_CREATED_AT                        smithy.SchemaExtensions
-	eMemorySortField_UPDATED_AT                        smithy.SchemaExtensions
-	eMemoryStrategy                                    smithy.SchemaExtensions
-	eMemoryStrategy_type                               smithy.SchemaExtensions
-	eMemoryStrategy_name                               smithy.SchemaExtensions
-	eMemoryStrategy_description                        smithy.SchemaExtensions
-	eMemoryStrategy_configuration                      smithy.SchemaExtensions
-	eMemoryStrategyConfiguration                       smithy.SchemaExtensions
-	eMemoryStrategyConfiguration_extractionPrompt      smithy.SchemaExtensions
-	eMemoryStrategyConfiguration_extractEveryNMessages smithy.SchemaExtensions
-	eMemoryStrategyConfiguration_extractEveryNTokens   smithy.SchemaExtensions
-	eMemoryStrategyConfiguration_idleTimeoutSeconds    smithy.SchemaExtensions
-	eMemoryStrategyConfiguration_extractionSeedTopK    smithy.SchemaExtensions
-	eMemoryStrategyConfiguration_extractionSeedRecentN smithy.SchemaExtensions
-	eMemoryStrategyConfiguration_consolidationEnabled  smithy.SchemaExtensions
-	e_MemoryStrategyDescription                        smithy.SchemaExtensions
-	e_MemoryStrategyList                               smithy.SchemaExtensions
-	e_MemoryStrategyList_member                        smithy.SchemaExtensions
-	e_MemoryStrategyName                               smithy.SchemaExtensions
-	eMemoryStrategyType                                smithy.SchemaExtensions
-	eMemoryStrategyType_SEMANTIC                       smithy.SchemaExtensions
-	eMemoryStrategyType_SUMMARY                        smithy.SchemaExtensions
-	eMemoryStrategyType_CUSTOM                         smithy.SchemaExtensions
-	eMemoryType                                        smithy.SchemaExtensions
-	eMemoryType_SEMANTIC                               smithy.SchemaExtensions
-	eMemoryType_SUMMARY                                smithy.SchemaExtensions
-	eMemoryType_CUSTOM                                 smithy.SchemaExtensions
-	e_MemoryUpdateContent                              smithy.SchemaExtensions
-	eMessage                                           smithy.SchemaExtensions
-	eMessage_role                                      smithy.SchemaExtensions
-	eMessage_content                                   smithy.SchemaExtensions
-	eMessageContent                                    smithy.SchemaExtensions
-	eMessageContent_text                               smithy.SchemaExtensions
-	e_MessageList                                      smithy.SchemaExtensions
-	e_MessageList_member                               smithy.SchemaExtensions
-	eMessageRole                                       smithy.SchemaExtensions
-	eMessageRole_USER                                  smithy.SchemaExtensions
-	eMessageRole_ASSISTANT                             smithy.SchemaExtensions
-	eMessageRole_SYSTEM                                smithy.SchemaExtensions
-	e_MessageText                                      smithy.SchemaExtensions
-	e_MetadataKey                                      smithy.SchemaExtensions
-	e_MetadataMap                                      smithy.SchemaExtensions
-	e_MetadataMap_key                                  smithy.SchemaExtensions
-	e_MetadataMap_value                                smithy.SchemaExtensions
-	eMetadataMode                                      smithy.SchemaExtensions
-	eMetadataMode_REPLACE                              smithy.SchemaExtensions
-	eMetadataMode_MERGE                                smithy.SchemaExtensions
-	e_MetadataValue                                    smithy.SchemaExtensions
-	e_NextToken                                        smithy.SchemaExtensions
-	e_PaginationToken                                  smithy.SchemaExtensions
-	eResourceNotFoundException                         smithy.SchemaExtensions
-	eResourceNotFoundException_message                 smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId              smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType            smithy.SchemaExtensions
-	eS3Location                                        smithy.SchemaExtensions
-	eS3Location_uri                                    smithy.SchemaExtensions
-	e_SearchQuery                                      smithy.SchemaExtensions
-	e_SearchSort                                       smithy.SchemaExtensions
-	e_SeedMemoryCount                                  smithy.SchemaExtensions
-	e_SensitiveContent                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException                     smithy.SchemaExtensions
-	eServiceQuotaExceededException_message             smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode           smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode         smithy.SchemaExtensions
-	e_SessionId                                        smithy.SchemaExtensions
-	e_SessionIdList                                    smithy.SchemaExtensions
-	e_SessionIdList_member                             smithy.SchemaExtensions
-	eSortOrder                                         smithy.SchemaExtensions
-	eSortOrder_ASC                                     smithy.SchemaExtensions
-	eSortOrder_DESC                                    smithy.SchemaExtensions
-	e_SourceEventIdList                                smithy.SchemaExtensions
-	e_SourceEventIdList_member                         smithy.SchemaExtensions
-	e_SpaceArn                                         smithy.SchemaExtensions
-	e_SpaceId                                          smithy.SchemaExtensions
-	e_SpaceName                                        smithy.SchemaExtensions
-	eSpaceStatus                                       smithy.SchemaExtensions
-	eSpaceStatus_CREATING                              smithy.SchemaExtensions
-	eSpaceStatus_ACTIVE                                smithy.SchemaExtensions
-	eSpaceStatus_UPDATING                              smithy.SchemaExtensions
-	eSpaceStatus_DELETING                              smithy.SchemaExtensions
-	eSpaceStatus_DELETED                               smithy.SchemaExtensions
-	eSpaceStatus_FAILED                                smithy.SchemaExtensions
-	eSpaceSummary                                      smithy.SchemaExtensions
-	eSpaceSummary_spaceId                              smithy.SchemaExtensions
-	eSpaceSummary_arn                                  smithy.SchemaExtensions
-	eSpaceSummary_name                                 smithy.SchemaExtensions
-	eSpaceSummary_status                               smithy.SchemaExtensions
-	eSpaceSummary_createdAt                            smithy.SchemaExtensions
-	e_SpaceSummaryList                                 smithy.SchemaExtensions
-	e_SpaceSummaryList_member                          smithy.SchemaExtensions
-	e_StrategyName                                     smithy.SchemaExtensions
-	e_StrategyNameList                                 smithy.SchemaExtensions
-	e_StrategyNameList_member                          smithy.SchemaExtensions
-	eStrategySelector                                  smithy.SchemaExtensions
-	eStrategySelector_memoryType                       smithy.SchemaExtensions
-	eStrategySelector_memoryStrategyNames              smithy.SchemaExtensions
-	e_StrategySelectorList                             smithy.SchemaExtensions
-	e_StrategySelectorList_member                      smithy.SchemaExtensions
-	eStructuredDataPayload                             smithy.SchemaExtensions
-	eStructuredDataPayload_source                      smithy.SchemaExtensions
-	eStructuredDataSource                              smithy.SchemaExtensions
-	eStructuredDataSource_json                         smithy.SchemaExtensions
-	eSystemMetadata                                    smithy.SchemaExtensions
-	eSystemMetadata_actorId                            smithy.SchemaExtensions
-	eSystemMetadata_sessionId                          smithy.SchemaExtensions
-	eSystemMetadata_createdAt                          smithy.SchemaExtensions
-	eSystemMetadata_updatedAt                          smithy.SchemaExtensions
-	eTag                                               smithy.SchemaExtensions
-	eTag_key                                           smithy.SchemaExtensions
-	eTag_value                                         smithy.SchemaExtensions
-	e_TagKey                                           smithy.SchemaExtensions
-	e_TagKeyList                                       smithy.SchemaExtensions
-	e_TagKeyList_member                                smithy.SchemaExtensions
-	e_TagList                                          smithy.SchemaExtensions
-	e_TagList_member                                   smithy.SchemaExtensions
-	e_TagValue                                         smithy.SchemaExtensions
-	eThrottlingException                               smithy.SchemaExtensions
-	eThrottlingException_message                       smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds             smithy.SchemaExtensions
-	e_Timestamp                                        smithy.SchemaExtensions
-	e_TokenCount                                       smithy.SchemaExtensions
-	e_TriggerEveryNMessages                            smithy.SchemaExtensions
-	eUnifiedConversational                             smithy.SchemaExtensions
-	eUnifiedConversational_source                      smithy.SchemaExtensions
-	eUnifiedConversationalObject                       smithy.SchemaExtensions
-	eUnifiedConversationalObject_messages              smithy.SchemaExtensions
-	eUnifiedConversationalSource                       smithy.SchemaExtensions
-	eUnifiedConversationalSource_object                smithy.SchemaExtensions
-	eValidationException                               smithy.SchemaExtensions
-	eValidationException_message                       smithy.SchemaExtensions
-	eValidationException_reason                        smithy.SchemaExtensions
-	eValidationException_fieldList                     smithy.SchemaExtensions
-	eValidationExceptionField                          smithy.SchemaExtensions
-	eValidationExceptionField_name                     smithy.SchemaExtensions
-	eValidationExceptionField_message                  smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                     smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member              smithy.SchemaExtensions
-	eValidationExceptionReason                         smithy.SchemaExtensions
-	eValidationExceptionReason_DISALLOWED_QUERY_TYPE   smithy.SchemaExtensions
-	eValidationExceptionReason_NON_FILTERABLE_FIELD    smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_FIELD           smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_INDEX_MISMATCH    smithy.SchemaExtensions
-	eValidationExceptionReason_QUERY_NESTING_TOO_DEEP  smithy.SchemaExtensions
-	eValidationExceptionReason_UNBOUNDED_PATTERN       smithy.SchemaExtensions
-	eValidationExceptionReason_QUERY_BODY_TOO_LARGE    smithy.SchemaExtensions
-	eValidationExceptionReason_MALFORMED_QUERY_BODY    smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_NEXT_TOKEN      smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED smithy.SchemaExtensions
-	eValidationExceptionReason_UNSUPPORTED_PARAMETER   smithy.SchemaExtensions
-	eValidationExceptionReason_UNSUPPORTED_FIELD       smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                   smithy.SchemaExtensions
-	eBatchGetEventInput                                smithy.SchemaExtensions
-	eBatchGetEventInput_spaceId                        smithy.SchemaExtensions
-	eBatchGetEventInput_actorId                        smithy.SchemaExtensions
-	eBatchGetEventInput_sessionId                      smithy.SchemaExtensions
-	eBatchGetEventInput_eventIds                       smithy.SchemaExtensions
-	eBatchGetEventOutput                               smithy.SchemaExtensions
-	eBatchGetEventOutput_events                        smithy.SchemaExtensions
-	eBatchGetEventOutput_errors                        smithy.SchemaExtensions
-	eCreateEventInput                                  smithy.SchemaExtensions
-	eCreateEventInput_spaceId                          smithy.SchemaExtensions
-	eCreateEventInput_actorId                          smithy.SchemaExtensions
-	eCreateEventInput_sessionId                        smithy.SchemaExtensions
-	eCreateEventInput_eventTimestamp                   smithy.SchemaExtensions
-	eCreateEventInput_payload                          smithy.SchemaExtensions
-	eCreateEventInput_metadata                         smithy.SchemaExtensions
-	eCreateEventInput_clientToken                      smithy.SchemaExtensions
-	eCreateEventInput_infer                            smithy.SchemaExtensions
-	eCreateEventOutput                                 smithy.SchemaExtensions
-	eCreateEventOutput_event                           smithy.SchemaExtensions
-	eCreateMemoryInput                                 smithy.SchemaExtensions
-	eCreateMemoryInput_spaceId                         smithy.SchemaExtensions
-	eCreateMemoryInput_name                            smithy.SchemaExtensions
-	eCreateMemoryInput_content                         smithy.SchemaExtensions
-	eCreateMemoryInput_actorId                         smithy.SchemaExtensions
-	eCreateMemoryInput_sessionId                       smithy.SchemaExtensions
-	eCreateMemoryInput_metadata                        smithy.SchemaExtensions
-	eCreateMemoryInput_clientToken                     smithy.SchemaExtensions
-	eCreateMemoryOutput                                smithy.SchemaExtensions
-	eCreateMemoryOutput_memory                         smithy.SchemaExtensions
-	eCreateSpaceRequest                                smithy.SchemaExtensions
-	eCreateSpaceRequest_name                           smithy.SchemaExtensions
-	eCreateSpaceRequest_memoryStrategies               smithy.SchemaExtensions
-	eCreateSpaceRequest_eventExpiryDays                smithy.SchemaExtensions
-	eCreateSpaceRequest_memoryExpiryDays               smithy.SchemaExtensions
-	eCreateSpaceRequest_extractionModelId              smithy.SchemaExtensions
-	eCreateSpaceRequest_encryptionConfiguration        smithy.SchemaExtensions
-	eCreateSpaceRequest_tags                           smithy.SchemaExtensions
-	eCreateSpaceRequest_clientToken                    smithy.SchemaExtensions
-	eCreateSpaceResponse                               smithy.SchemaExtensions
-	eCreateSpaceResponse_spaceId                       smithy.SchemaExtensions
-	eCreateSpaceResponse_arn                           smithy.SchemaExtensions
-	eCreateSpaceResponse_name                          smithy.SchemaExtensions
-	eCreateSpaceResponse_status                        smithy.SchemaExtensions
-	eCreateSpaceResponse_createdAt                     smithy.SchemaExtensions
-	eDeleteEventInput                                  smithy.SchemaExtensions
-	eDeleteEventInput_spaceId                          smithy.SchemaExtensions
-	eDeleteEventInput_eventId                          smithy.SchemaExtensions
-	eDeleteEventInput_actorId                          smithy.SchemaExtensions
-	eDeleteEventInput_sessionId                        smithy.SchemaExtensions
-	eDeleteEventOutput                                 smithy.SchemaExtensions
-	eDeleteEventOutput_eventId                         smithy.SchemaExtensions
-	eDeleteMemoryInput                                 smithy.SchemaExtensions
-	eDeleteMemoryInput_spaceId                         smithy.SchemaExtensions
-	eDeleteMemoryInput_memoryId                        smithy.SchemaExtensions
-	eDeleteMemoryInput_actorId                         smithy.SchemaExtensions
-	eDeleteMemoryInput_strategyName                    smithy.SchemaExtensions
-	eDeleteMemoryOutput                                smithy.SchemaExtensions
-	eDeleteMemoryOutput_memoryId                       smithy.SchemaExtensions
-	eDeleteSpaceRequest                                smithy.SchemaExtensions
-	eDeleteSpaceRequest_spaceId                        smithy.SchemaExtensions
-	eDeleteSpaceResponse                               smithy.SchemaExtensions
-	eDeleteSpaceResponse_spaceId                       smithy.SchemaExtensions
-	eDeleteSpaceResponse_status                        smithy.SchemaExtensions
-	eGetEventInput                                     smithy.SchemaExtensions
-	eGetEventInput_spaceId                             smithy.SchemaExtensions
-	eGetEventInput_eventId                             smithy.SchemaExtensions
-	eGetEventInput_actorId                             smithy.SchemaExtensions
-	eGetEventInput_sessionId                           smithy.SchemaExtensions
-	eGetEventOutput                                    smithy.SchemaExtensions
-	eGetEventOutput_event                              smithy.SchemaExtensions
-	eGetMemoryInput                                    smithy.SchemaExtensions
-	eGetMemoryInput_spaceId                            smithy.SchemaExtensions
-	eGetMemoryInput_memoryId                           smithy.SchemaExtensions
-	eGetMemoryInput_actorId                            smithy.SchemaExtensions
-	eGetMemoryInput_strategyName                       smithy.SchemaExtensions
-	eGetMemoryOutput                                   smithy.SchemaExtensions
-	eGetMemoryOutput_memory                            smithy.SchemaExtensions
-	eGetSpaceRequest                                   smithy.SchemaExtensions
-	eGetSpaceRequest_spaceId                           smithy.SchemaExtensions
-	eGetSpaceResponse                                  smithy.SchemaExtensions
-	eGetSpaceResponse_spaceId                          smithy.SchemaExtensions
-	eGetSpaceResponse_arn                              smithy.SchemaExtensions
-	eGetSpaceResponse_name                             smithy.SchemaExtensions
-	eGetSpaceResponse_status                           smithy.SchemaExtensions
-	eGetSpaceResponse_statusReason                     smithy.SchemaExtensions
-	eGetSpaceResponse_createdAt                        smithy.SchemaExtensions
-	eGetSpaceResponse_memoryStrategies                 smithy.SchemaExtensions
-	eGetSpaceResponse_eventExpiryDays                  smithy.SchemaExtensions
-	eGetSpaceResponse_memoryExpiryDays                 smithy.SchemaExtensions
-	eGetSpaceResponse_extractionModelId                smithy.SchemaExtensions
-	eGetSpaceResponse_encryptionConfiguration          smithy.SchemaExtensions
-	eListEventsInput                                   smithy.SchemaExtensions
-	eListEventsInput_spaceId                           smithy.SchemaExtensions
-	eListEventsInput_actorId                           smithy.SchemaExtensions
-	eListEventsInput_sessionId                         smithy.SchemaExtensions
-	eListEventsInput_eventTimestampBefore              smithy.SchemaExtensions
-	eListEventsInput_eventTimestampAfter               smithy.SchemaExtensions
-	eListEventsInput_sortOrder                         smithy.SchemaExtensions
-	eListEventsInput_metadataFilters                   smithy.SchemaExtensions
-	eListEventsInput_maxResults                        smithy.SchemaExtensions
-	eListEventsInput_nextToken                         smithy.SchemaExtensions
-	eListEventsOutput                                  smithy.SchemaExtensions
-	eListEventsOutput_events                           smithy.SchemaExtensions
-	eListEventsOutput_nextToken                        smithy.SchemaExtensions
-	eListMemoriesInput                                 smithy.SchemaExtensions
-	eListMemoriesInput_spaceId                         smithy.SchemaExtensions
-	eListMemoriesInput_memoryStrategies                smithy.SchemaExtensions
-	eListMemoriesInput_actorIds                        smithy.SchemaExtensions
-	eListMemoriesInput_sessionIds                      smithy.SchemaExtensions
-	eListMemoriesInput_sortBy                          smithy.SchemaExtensions
-	eListMemoriesInput_sortOrder                       smithy.SchemaExtensions
-	eListMemoriesInput_maxResults                      smithy.SchemaExtensions
-	eListMemoriesInput_nextToken                       smithy.SchemaExtensions
-	eListMemoriesOutput                                smithy.SchemaExtensions
-	eListMemoriesOutput_memories                       smithy.SchemaExtensions
-	eListMemoriesOutput_nextToken                      smithy.SchemaExtensions
-	eListSpacesRequest                                 smithy.SchemaExtensions
-	eListSpacesRequest_maxResults                      smithy.SchemaExtensions
-	eListSpacesRequest_nextToken                       smithy.SchemaExtensions
-	eListSpacesResponse                                smithy.SchemaExtensions
-	eListSpacesResponse_spaces                         smithy.SchemaExtensions
-	eListSpacesResponse_nextToken                      smithy.SchemaExtensions
-	eListTagsForResourceRequest                        smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn            smithy.SchemaExtensions
-	eListTagsForResourceResponse                       smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                  smithy.SchemaExtensions
-	eSearchEventsInput                                 smithy.SchemaExtensions
-	eSearchEventsInput_spaceId                         smithy.SchemaExtensions
-	eSearchEventsInput_actorId                         smithy.SchemaExtensions
-	eSearchEventsInput_sessionIds                      smithy.SchemaExtensions
-	eSearchEventsInput_query                           smithy.SchemaExtensions
-	eSearchEventsInput_sort                            smithy.SchemaExtensions
-	eSearchEventsInput_maxResults                      smithy.SchemaExtensions
-	eSearchEventsInput_nextToken                       smithy.SchemaExtensions
-	eSearchEventsOutput                                smithy.SchemaExtensions
-	eSearchEventsOutput_events                         smithy.SchemaExtensions
-	eSearchEventsOutput_nextToken                      smithy.SchemaExtensions
-	eSearchMemoriesInput                               smithy.SchemaExtensions
-	eSearchMemoriesInput_spaceId                       smithy.SchemaExtensions
-	eSearchMemoriesInput_memoryStrategies              smithy.SchemaExtensions
-	eSearchMemoriesInput_actorId                       smithy.SchemaExtensions
-	eSearchMemoriesInput_query                         smithy.SchemaExtensions
-	eSearchMemoriesInput_sort                          smithy.SchemaExtensions
-	eSearchMemoriesInput_maxResults                    smithy.SchemaExtensions
-	eSearchMemoriesInput_nextToken                     smithy.SchemaExtensions
-	eSearchMemoriesOutput                              smithy.SchemaExtensions
-	eSearchMemoriesOutput_memories                     smithy.SchemaExtensions
-	eSearchMemoriesOutput_nextToken                    smithy.SchemaExtensions
-	eTagResourceRequest                                smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                    smithy.SchemaExtensions
-	eTagResourceRequest_tags                           smithy.SchemaExtensions
-	eTagResourceResponse                               smithy.SchemaExtensions
-	eUntagResourceRequest                              smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                  smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                      smithy.SchemaExtensions
-	eUntagResourceResponse                             smithy.SchemaExtensions
-	eUpdateMemoryInput                                 smithy.SchemaExtensions
-	eUpdateMemoryInput_spaceId                         smithy.SchemaExtensions
-	eUpdateMemoryInput_memoryId                        smithy.SchemaExtensions
-	eUpdateMemoryInput_content                         smithy.SchemaExtensions
-	eUpdateMemoryInput_metadata                        smithy.SchemaExtensions
-	eUpdateMemoryInput_metadataMode                    smithy.SchemaExtensions
-	eUpdateMemoryInput_actorId                         smithy.SchemaExtensions
-	eUpdateMemoryInput_strategyName                    smithy.SchemaExtensions
-	eUpdateMemoryOutput                                smithy.SchemaExtensions
-	eUpdateMemoryOutput_memory                         smithy.SchemaExtensions
-	eUpdateSpaceRequest                                smithy.SchemaExtensions
-	eUpdateSpaceRequest_spaceId                        smithy.SchemaExtensions
-	eUpdateSpaceRequest_memoryStrategies               smithy.SchemaExtensions
-	eUpdateSpaceRequest_eventExpiryDays                smithy.SchemaExtensions
-	eUpdateSpaceRequest_memoryExpiryDays               smithy.SchemaExtensions
-	eUpdateSpaceRequest_extractionModelId              smithy.SchemaExtensions
-	eUpdateSpaceResponse                               smithy.SchemaExtensions
-	eUpdateSpaceResponse_spaceId                       smithy.SchemaExtensions
-	eUpdateSpaceResponse_status                        smithy.SchemaExtensions
+const ns = "com.amazonaws.opensearchmemory"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iBatchGetEvent                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "BatchGetEvent"}
-	iCreateEvent                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "CreateEvent"}
-	iCreateMemory                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "CreateMemory"}
-	iCreateSpace                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "CreateSpace"}
-	iDeleteEvent                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "DeleteEvent"}
-	iDeleteMemory                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "DeleteMemory"}
-	iDeleteSpace                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "DeleteSpace"}
-	iGetEvent                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "GetEvent"}
-	iGetMemory                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "GetMemory"}
-	iGetSpace                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "GetSpace"}
-	iListEvents                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ListEvents"}
-	iListMemories                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ListMemories"}
-	iListSpaces                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ListSpaces"}
-	iListTagsForResource           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ListTagsForResource"}
-	iSearchEvents                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SearchEvents"}
-	iSearchMemories                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SearchMemories"}
-	iTagResource                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "TagResource"}
-	iUntagResource                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "UntagResource"}
-	iUpdateMemory                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "UpdateMemory"}
-	iUpdateSpace                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "UpdateSpace"}
-	i_OpenSearchMemory             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "OpenSearchMemory"}
-	iAccessDeniedException         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "AccessDeniedException"}
-	i_ActorId                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ActorId"}
-	i_ActorIdList                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ActorIdList"}
-	iBatchGetEventError            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "BatchGetEventError"}
-	iBatchGetEventErrorCode        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "BatchGetEventErrorCode"}
-	i_BatchGetEventErrorList       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "BatchGetEventErrorList"}
-	i_BatchGetEventIdList          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "BatchGetEventIdList"}
-	iBlobContentType               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "BlobContentType"}
-	iBlobPayload                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "BlobPayload"}
-	iBlobSource                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "BlobSource"}
-	i_ClientToken                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ClientToken"}
-	iConflictException             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ConflictException"}
-	iConversationalPayload         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ConversationalPayload"}
-	i_CreateMemoryContent          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "CreateMemoryContent"}
-	iCreateMemoryDetail            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "CreateMemoryDetail"}
-	iEncryptionConfiguration       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "EncryptionConfiguration"}
-	iEvent                         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "Event"}
-	iEventDetail                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "EventDetail"}
-	i_EventExpiryDays              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "EventExpiryDays"}
-	i_EventId                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "EventId"}
-	i_EventList                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "EventList"}
-	iEventPayload                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "EventPayload"}
-	iEventSearchSummary            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "EventSearchSummary"}
-	i_EventSearchSummaryList       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "EventSearchSummaryList"}
-	iEventSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "EventSummary"}
-	i_EventSummaryList             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "EventSummaryList"}
-	i_EventTimestamp               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "EventTimestamp"}
-	i_ExtractionModelId            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ExtractionModelId"}
-	i_ExtractionPrompt             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ExtractionPrompt"}
-	i_IdleTimeoutSeconds           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "IdleTimeoutSeconds"}
-	iInternalServerException       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "InternalServerException"}
-	i_MaxResults                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MaxResults"}
-	iMemory                        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "Memory"}
-	i_MemoryExpiryDays             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemoryExpiryDays"}
-	i_MemoryId                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemoryId"}
-	iMemoryListSummary             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemoryListSummary"}
-	i_MemoryListSummaryList        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemoryListSummaryList"}
-	iMemorySearchSummary           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemorySearchSummary"}
-	i_MemorySearchSummaryList      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemorySearchSummaryList"}
-	iMemorySortField               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemorySortField"}
-	iMemoryStrategy                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemoryStrategy"}
-	iMemoryStrategyConfiguration   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemoryStrategyConfiguration"}
-	i_MemoryStrategyDescription    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemoryStrategyDescription"}
-	i_MemoryStrategyList           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemoryStrategyList"}
-	i_MemoryStrategyName           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemoryStrategyName"}
-	iMemoryStrategyType            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemoryStrategyType"}
-	iMemoryType                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemoryType"}
-	i_MemoryUpdateContent          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MemoryUpdateContent"}
-	iMessage                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "Message"}
-	iMessageContent                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MessageContent"}
-	i_MessageList                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MessageList"}
-	iMessageRole                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MessageRole"}
-	i_MessageText                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MessageText"}
-	i_MetadataKey                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MetadataKey"}
-	i_MetadataMap                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MetadataMap"}
-	iMetadataMode                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MetadataMode"}
-	i_MetadataValue                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "MetadataValue"}
-	i_NextToken                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "NextToken"}
-	i_PaginationToken              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "PaginationToken"}
-	iResourceNotFoundException     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ResourceNotFoundException"}
-	iS3Location                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "S3Location"}
-	i_SearchQuery                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SearchQuery"}
-	i_SearchSort                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SearchSort"}
-	i_SeedMemoryCount              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SeedMemoryCount"}
-	i_SensitiveContent             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SensitiveContent"}
-	iServiceQuotaExceededException = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ServiceQuotaExceededException"}
-	i_SessionId                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SessionId"}
-	i_SessionIdList                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SessionIdList"}
-	iSortOrder                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SortOrder"}
-	i_SourceEventIdList            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SourceEventIdList"}
-	i_SpaceArn                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SpaceArn"}
-	i_SpaceId                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SpaceId"}
-	i_SpaceName                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SpaceName"}
-	iSpaceStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SpaceStatus"}
-	iSpaceSummary                  = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SpaceSummary"}
-	i_SpaceSummaryList             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SpaceSummaryList"}
-	i_StrategyName                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "StrategyName"}
-	i_StrategyNameList             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "StrategyNameList"}
-	iStrategySelector              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "StrategySelector"}
-	i_StrategySelectorList         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "StrategySelectorList"}
-	iStructuredDataPayload         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "StructuredDataPayload"}
-	iStructuredDataSource          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "StructuredDataSource"}
-	iSystemMetadata                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SystemMetadata"}
-	iTag                           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "Tag"}
-	i_TagKey                       = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "TagKey"}
-	i_TagKeyList                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "TagKeyList"}
-	i_TagList                      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "TagList"}
-	i_TagValue                     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "TagValue"}
-	iThrottlingException           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ThrottlingException"}
-	i_Timestamp                    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "Timestamp"}
-	i_TokenCount                   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "TokenCount"}
-	i_TriggerEveryNMessages        = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "TriggerEveryNMessages"}
-	iUnifiedConversational         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "UnifiedConversational"}
-	iUnifiedConversationalObject   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "UnifiedConversationalObject"}
-	iUnifiedConversationalSource   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "UnifiedConversationalSource"}
-	iValidationException           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ValidationException"}
-	iValidationExceptionField      = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason     = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ValidationExceptionReason"}
-	iBatchGetEventInput            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "BatchGetEventInput"}
-	iBatchGetEventOutput           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "BatchGetEventOutput"}
-	iCreateEventInput              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "CreateEventInput"}
-	iCreateEventOutput             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "CreateEventOutput"}
-	iCreateMemoryInput             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "CreateMemoryInput"}
-	iCreateMemoryOutput            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "CreateMemoryOutput"}
-	iCreateSpaceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "CreateSpaceRequest"}
-	iCreateSpaceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "CreateSpaceResponse"}
-	iDeleteEventInput              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "DeleteEventInput"}
-	iDeleteEventOutput             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "DeleteEventOutput"}
-	iDeleteMemoryInput             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "DeleteMemoryInput"}
-	iDeleteMemoryOutput            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "DeleteMemoryOutput"}
-	iDeleteSpaceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "DeleteSpaceRequest"}
-	iDeleteSpaceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "DeleteSpaceResponse"}
-	iGetEventInput                 = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "GetEventInput"}
-	iGetEventOutput                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "GetEventOutput"}
-	iGetMemoryInput                = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "GetMemoryInput"}
-	iGetMemoryOutput               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "GetMemoryOutput"}
-	iGetSpaceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "GetSpaceRequest"}
-	iGetSpaceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "GetSpaceResponse"}
-	iListEventsInput               = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ListEventsInput"}
-	iListEventsOutput              = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ListEventsOutput"}
-	iListMemoriesInput             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ListMemoriesInput"}
-	iListMemoriesOutput            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ListMemoriesOutput"}
-	iListSpacesRequest             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ListSpacesRequest"}
-	iListSpacesResponse            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ListSpacesResponse"}
-	iListTagsForResourceRequest    = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse   = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "ListTagsForResourceResponse"}
-	iSearchEventsInput             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SearchEventsInput"}
-	iSearchEventsOutput            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SearchEventsOutput"}
-	iSearchMemoriesInput           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SearchMemoriesInput"}
-	iSearchMemoriesOutput          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "SearchMemoriesOutput"}
-	iTagResourceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "TagResourceRequest"}
-	iTagResourceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "TagResourceResponse"}
-	iUntagResourceRequest          = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "UntagResourceRequest"}
-	iUntagResourceResponse         = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "UntagResourceResponse"}
-	iUpdateMemoryInput             = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "UpdateMemoryInput"}
-	iUpdateMemoryOutput            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "UpdateMemoryOutput"}
-	iUpdateSpaceRequest            = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "UpdateSpaceRequest"}
-	iUpdateSpaceResponse           = smithy.ShapeName{Namespace: "com.amazonaws.opensearchmemory", Name: "UpdateSpaceResponse"}
-	pString                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pDouble                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pBoolean                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-	pDocument                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
-	pTimestamp                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pInteger                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var m_ActorIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActorIdList_member}}
-var mBatchGetEventError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetEventError_eventId, &sBatchGetEventError_errorCode, &sBatchGetEventError_message}}
-var mBatchGetEventErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetEventErrorCode_RESOURCE_NOT_FOUND, &sBatchGetEventErrorCode_THROTTLING, &sBatchGetEventErrorCode_ACCESS_DENIED, &sBatchGetEventErrorCode_INTERNAL_SERVER}}
-var m_BatchGetEventErrorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchGetEventErrorList_member}}
-var m_BatchGetEventIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchGetEventIdList_member}}
-var mBlobContentType = smithy.SchemaMembers{List: []*smithy.Schema{&sBlobContentType_PDF, &sBlobContentType_PNG, &sBlobContentType_JPEG}}
-var mBlobPayload = smithy.SchemaMembers{List: []*smithy.Schema{&sBlobPayload_contentType, &sBlobPayload_source}}
-var mBlobSource = smithy.SchemaMembers{List: []*smithy.Schema{&sBlobSource_s3Location}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mConversationalPayload = smithy.SchemaMembers{List: []*smithy.Schema{&sConversationalPayload_unified}}
-var mCreateMemoryDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMemoryDetail_memoryId, &sCreateMemoryDetail_spaceId, &sCreateMemoryDetail_name, &sCreateMemoryDetail_actorId, &sCreateMemoryDetail_sessionId}}
-var mEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfiguration_kmsKeyArn}}
-var mEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sEvent_eventId, &sEvent_spaceId, &sEvent_actorId, &sEvent_sessionId, &sEvent_payload, &sEvent_metadata, &sEvent_eventTimestamp}}
-var mEventDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDetail_eventId, &sEventDetail_spaceId, &sEventDetail_actorId, &sEventDetail_sessionId, &sEventDetail_eventTimestamp}}
-var m_EventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventList_member}}
-var mEventPayload = smithy.SchemaMembers{List: []*smithy.Schema{&sEventPayload_conversational, &sEventPayload_structuredData, &sEventPayload_blob}}
-var mEventSearchSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEventSearchSummary_eventId, &sEventSearchSummary_score, &sEventSearchSummary_systemMetadata, &sEventSearchSummary_metadata, &sEventSearchSummary_matchedContent}}
-var m_EventSearchSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventSearchSummaryList_member}}
-var mEventSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEventSummary_eventId, &sEventSummary_metadata, &sEventSummary_eventTimestamp}}
-var m_EventSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventSummaryList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mMemory = smithy.SchemaMembers{List: []*smithy.Schema{&sMemory_memoryId, &sMemory_memoryType, &sMemory_strategyName, &sMemory_content, &sMemory_systemMetadata, &sMemory_metadata}}
-var mMemoryListSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMemoryListSummary_memoryId, &sMemoryListSummary_memoryType, &sMemoryListSummary_strategyName, &sMemoryListSummary_systemMetadata, &sMemoryListSummary_metadata}}
-var m_MemoryListSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MemoryListSummaryList_member}}
-var mMemorySearchSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMemorySearchSummary_memoryId, &sMemorySearchSummary_memoryType, &sMemorySearchSummary_strategyName, &sMemorySearchSummary_content, &sMemorySearchSummary_score, &sMemorySearchSummary_systemMetadata, &sMemorySearchSummary_metadata, &sMemorySearchSummary_sourceEventIds}}
-var m_MemorySearchSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MemorySearchSummaryList_member}}
-var mMemorySortField = smithy.SchemaMembers{List: []*smithy.Schema{&sMemorySortField_CREATED_AT, &sMemorySortField_UPDATED_AT}}
-var mMemoryStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sMemoryStrategy_type, &sMemoryStrategy_name, &sMemoryStrategy_description, &sMemoryStrategy_configuration}}
-var mMemoryStrategyConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sMemoryStrategyConfiguration_extractionPrompt, &sMemoryStrategyConfiguration_extractEveryNMessages, &sMemoryStrategyConfiguration_extractEveryNTokens, &sMemoryStrategyConfiguration_idleTimeoutSeconds, &sMemoryStrategyConfiguration_extractionSeedTopK, &sMemoryStrategyConfiguration_extractionSeedRecentN, &sMemoryStrategyConfiguration_consolidationEnabled}}
-var m_MemoryStrategyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MemoryStrategyList_member}}
-var mMemoryStrategyType = smithy.SchemaMembers{List: []*smithy.Schema{&sMemoryStrategyType_SEMANTIC, &sMemoryStrategyType_SUMMARY, &sMemoryStrategyType_CUSTOM}}
-var mMemoryType = smithy.SchemaMembers{List: []*smithy.Schema{&sMemoryType_SEMANTIC, &sMemoryType_SUMMARY, &sMemoryType_CUSTOM}}
-var mMessage = smithy.SchemaMembers{List: []*smithy.Schema{&sMessage_role, &sMessage_content}}
-var mMessageContent = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageContent_text}}
-var m_MessageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MessageList_member}}
-var mMessageRole = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageRole_USER, &sMessageRole_ASSISTANT, &sMessageRole_SYSTEM}}
-var m_MetadataMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetadataMap_key, &s_MetadataMap_value}}
-var mMetadataMode = smithy.SchemaMembers{List: []*smithy.Schema{&sMetadataMode_REPLACE, &sMetadataMode_MERGE}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var mS3Location = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Location_uri}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_quotaCode, &sServiceQuotaExceededException_serviceCode}}
-var m_SessionIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SessionIdList_member}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASC, &sSortOrder_DESC}}
-var m_SourceEventIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SourceEventIdList_member}}
-var mSpaceStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSpaceStatus_CREATING, &sSpaceStatus_ACTIVE, &sSpaceStatus_UPDATING, &sSpaceStatus_DELETING, &sSpaceStatus_DELETED, &sSpaceStatus_FAILED}}
-var mSpaceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSpaceSummary_spaceId, &sSpaceSummary_arn, &sSpaceSummary_name, &sSpaceSummary_status, &sSpaceSummary_createdAt}}
-var m_SpaceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SpaceSummaryList_member}}
-var m_StrategyNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StrategyNameList_member}}
-var mStrategySelector = smithy.SchemaMembers{List: []*smithy.Schema{&sStrategySelector_memoryType, &sStrategySelector_memoryStrategyNames}}
-var m_StrategySelectorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StrategySelectorList_member}}
-var mStructuredDataPayload = smithy.SchemaMembers{List: []*smithy.Schema{&sStructuredDataPayload_source}}
-var mStructuredDataSource = smithy.SchemaMembers{List: []*smithy.Schema{&sStructuredDataSource_json}}
-var mSystemMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sSystemMetadata_actorId, &sSystemMetadata_sessionId, &sSystemMetadata_createdAt, &sSystemMetadata_updatedAt}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mUnifiedConversational = smithy.SchemaMembers{List: []*smithy.Schema{&sUnifiedConversational_source}}
-var mUnifiedConversationalObject = smithy.SchemaMembers{List: []*smithy.Schema{&sUnifiedConversationalObject_messages}}
-var mUnifiedConversationalSource = smithy.SchemaMembers{List: []*smithy.Schema{&sUnifiedConversationalSource_object}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_DISALLOWED_QUERY_TYPE, &sValidationExceptionReason_NON_FILTERABLE_FIELD, &sValidationExceptionReason_UNKNOWN_FIELD, &sValidationExceptionReason_FIELD_INDEX_MISMATCH, &sValidationExceptionReason_QUERY_NESTING_TOO_DEEP, &sValidationExceptionReason_UNBOUNDED_PATTERN, &sValidationExceptionReason_QUERY_BODY_TOO_LARGE, &sValidationExceptionReason_MALFORMED_QUERY_BODY, &sValidationExceptionReason_INVALID_NEXT_TOKEN, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_UNSUPPORTED_PARAMETER, &sValidationExceptionReason_UNSUPPORTED_FIELD, &sValidationExceptionReason_OTHER}, Hash: &hValidationExceptionReason}
-var mBatchGetEventInput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetEventInput_spaceId, &sBatchGetEventInput_actorId, &sBatchGetEventInput_sessionId, &sBatchGetEventInput_eventIds}}
-var mBatchGetEventOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchGetEventOutput_events, &sBatchGetEventOutput_errors}}
-var mCreateEventInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEventInput_spaceId, &sCreateEventInput_actorId, &sCreateEventInput_sessionId, &sCreateEventInput_eventTimestamp, &sCreateEventInput_payload, &sCreateEventInput_metadata, &sCreateEventInput_clientToken, &sCreateEventInput_infer}}
-var mCreateEventOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEventOutput_event}}
-var mCreateMemoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMemoryInput_spaceId, &sCreateMemoryInput_name, &sCreateMemoryInput_content, &sCreateMemoryInput_actorId, &sCreateMemoryInput_sessionId, &sCreateMemoryInput_metadata, &sCreateMemoryInput_clientToken}}
-var mCreateMemoryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMemoryOutput_memory}}
-var mCreateSpaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSpaceRequest_name, &sCreateSpaceRequest_memoryStrategies, &sCreateSpaceRequest_eventExpiryDays, &sCreateSpaceRequest_memoryExpiryDays, &sCreateSpaceRequest_extractionModelId, &sCreateSpaceRequest_encryptionConfiguration, &sCreateSpaceRequest_tags, &sCreateSpaceRequest_clientToken}}
-var mCreateSpaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSpaceResponse_spaceId, &sCreateSpaceResponse_arn, &sCreateSpaceResponse_name, &sCreateSpaceResponse_status, &sCreateSpaceResponse_createdAt}}
-var mDeleteEventInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEventInput_spaceId, &sDeleteEventInput_eventId, &sDeleteEventInput_actorId, &sDeleteEventInput_sessionId}}
-var mDeleteEventOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEventOutput_eventId}}
-var mDeleteMemoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMemoryInput_spaceId, &sDeleteMemoryInput_memoryId, &sDeleteMemoryInput_actorId, &sDeleteMemoryInput_strategyName}}
-var mDeleteMemoryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMemoryOutput_memoryId}}
-var mDeleteSpaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSpaceRequest_spaceId}}
-var mDeleteSpaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSpaceResponse_spaceId, &sDeleteSpaceResponse_status}}
-var mGetEventInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventInput_spaceId, &sGetEventInput_eventId, &sGetEventInput_actorId, &sGetEventInput_sessionId}}
-var mGetEventOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEventOutput_event}}
-var mGetMemoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMemoryInput_spaceId, &sGetMemoryInput_memoryId, &sGetMemoryInput_actorId, &sGetMemoryInput_strategyName}}
-var mGetMemoryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMemoryOutput_memory}}
-var mGetSpaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSpaceRequest_spaceId}}
-var mGetSpaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSpaceResponse_spaceId, &sGetSpaceResponse_arn, &sGetSpaceResponse_name, &sGetSpaceResponse_status, &sGetSpaceResponse_statusReason, &sGetSpaceResponse_createdAt, &sGetSpaceResponse_memoryStrategies, &sGetSpaceResponse_eventExpiryDays, &sGetSpaceResponse_memoryExpiryDays, &sGetSpaceResponse_extractionModelId, &sGetSpaceResponse_encryptionConfiguration}, Hash: &hGetSpaceResponse}
-var mListEventsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventsInput_spaceId, &sListEventsInput_actorId, &sListEventsInput_sessionId, &sListEventsInput_eventTimestampBefore, &sListEventsInput_eventTimestampAfter, &sListEventsInput_sortOrder, &sListEventsInput_metadataFilters, &sListEventsInput_maxResults, &sListEventsInput_nextToken}, Hash: &hListEventsInput}
-var mListEventsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEventsOutput_events, &sListEventsOutput_nextToken}}
-var mListMemoriesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMemoriesInput_spaceId, &sListMemoriesInput_memoryStrategies, &sListMemoriesInput_actorIds, &sListMemoriesInput_sessionIds, &sListMemoriesInput_sortBy, &sListMemoriesInput_sortOrder, &sListMemoriesInput_maxResults, &sListMemoriesInput_nextToken}}
-var mListMemoriesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMemoriesOutput_memories, &sListMemoriesOutput_nextToken}}
-var mListSpacesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSpacesRequest_maxResults, &sListSpacesRequest_nextToken}}
-var mListSpacesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSpacesResponse_spaces, &sListSpacesResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mSearchEventsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchEventsInput_spaceId, &sSearchEventsInput_actorId, &sSearchEventsInput_sessionIds, &sSearchEventsInput_query, &sSearchEventsInput_sort, &sSearchEventsInput_maxResults, &sSearchEventsInput_nextToken}}
-var mSearchEventsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchEventsOutput_events, &sSearchEventsOutput_nextToken}}
-var mSearchMemoriesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchMemoriesInput_spaceId, &sSearchMemoriesInput_memoryStrategies, &sSearchMemoriesInput_actorId, &sSearchMemoriesInput_query, &sSearchMemoriesInput_sort, &sSearchMemoriesInput_maxResults, &sSearchMemoriesInput_nextToken}}
-var mSearchMemoriesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchMemoriesOutput_memories, &sSearchMemoriesOutput_nextToken}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateMemoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMemoryInput_spaceId, &sUpdateMemoryInput_memoryId, &sUpdateMemoryInput_content, &sUpdateMemoryInput_metadata, &sUpdateMemoryInput_metadataMode, &sUpdateMemoryInput_actorId, &sUpdateMemoryInput_strategyName}}
-var mUpdateMemoryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMemoryOutput_memory}}
-var mUpdateSpaceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSpaceRequest_spaceId, &sUpdateSpaceRequest_memoryStrategies, &sUpdateSpaceRequest_eventExpiryDays, &sUpdateSpaceRequest_memoryExpiryDays, &sUpdateSpaceRequest_extractionModelId}}
-var mUpdateSpaceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSpaceResponse_spaceId, &sUpdateSpaceResponse_status}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hValidationExceptionReason = smithy.MemberHash{Seed: 1, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var exaLS,
+	eXZFB,
+	e78SY,
+	e6UYv,
+	eLzmY,
+	eifbh,
+	ezjbo,
+	ep4In,
+	ewmye,
+	eCO1F,
+	eF2TR,
+	eJmCr,
+	e0FYl,
+	eM9Sf,
+	eXUar,
+	eRn2j,
+	eTF9d,
+	edZFM,
+	e4S3y,
+	ewMQ0,
+	e4vsl,
+	erhKV, eeVOu,
+	e8Jqu,
+	e04zS, eAuyQ,
+	eUUEk, e3Eli, ezFQx, e5OVs,
+	ePyeH, etpV0, ee6IF, eoNEM, exqOT,
+	e8gUG, eyD6c,
+	ek6xx, euJaa,
+	eU0Oz, eGJn0, el7bu, eP7T0,
+	eRigU, euXrt, e3LH5,
+	ecPjs, e1hip,
+	eMQq9,
+	erXRE, eXdI4, euFRI, erLQn,
+	eO3wf, exPl2,
+	eri6h,
+	eWJrC, e1oBJ, e1RbS, eYEds, eKBrN, e0YAh,
+	eNS4F, eHgXf,
+	eo44t, eZpSL, ee3GX, eB37l, en370, es2X0, e9zG9, eNsnz,
+	eHuc1, evq2q, e2FsS, e9WsM, eraYJ, ewGjv,
+	edaVx,
+	eHUnT,
+	erinv, eBhAA,
+	enuju, eE5a7, ewotC, eYFmm,
+	egfp9, edx0c, evEeG, er3qv, eedmr, ezh8B,
+	eteTQ, eGgJE,
+	ejCWa, e4GWx, ex2sP, eZRjI,
+	ei7TF, e5enW,
+	ehf9R,
+	exUwZ,
+	eflya,
+	etmah,
+	ew1MU, eFXmQ,
+	eXYwW,
+	eieWU, eqVo7, enpYM, eaC54, e97F1, eF9By, eyL8L,
+	ebGRs,
+	eModG,
+	eWZkh, e0atO, e2gFF, e0ZRU, eas9h, e02lD,
+	eupdX, ehf1P,
+	epPTm, eut9H, eJkMv, eiifa, elMAZ, ew09e, ef06f, egz7S, exLxj,
+	eH69K, eRNOh,
+	eO9nI, eIqVZ, ef9R2,
+	ewdeP, ebZuS, erjPS, eON3k, eXvCk,
+	eakTB, eHy7g, ejmSI, esIJY, ebJTC, erjJK, eu05G, eOaE6,
+	evoOA,
+	egQP6, eD2At,
+	eJEY9,
+	eYPna, ePsSf, et5Wh, eenqq,
+	eyVaN, eUlPd, eKtLI, ecAKw,
+	expbh,
+	e5Cct, eBDyn, ekBO7,
+	eKD7x, esAuM,
+	e4bAA, eXV8b,
+	eeNv8, ew2VM, eCDEd, elINr,
+	e4T6N,
+	eTL6s,
+	ehJtk, eZATv, e1AK6,
+	e0LXL, e8lf2, euUNJ,
+	eGVF2,
+	eEW8R,
+	eMfLZ,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eKK2D, ef2MJ,
+	ecEBB,
+	epwVR,
+	e1c1j,
+	e9h0F,
+	e0a0b, eqpX5, eIfFT, ecihz,
+	em8VT,
+	e4suP, ejT5X,
+	eUAS0, eP1y3, eaJgr,
+	eUnqF, el5w4,
+	eLCZL,
+	erbUF,
+	eYK78,
+	e1XSB, eEkSB, eYTnh, eGALE, ejsJl, eu7RD, etJA1,
+	ezCUd, e2WCM, ehB2g, ewAw1, ekR38, ejlov,
+	ebmPB, et3WY,
+	eRm3E,
+	e1TBD, ewBT4,
+	ewoEh, ejfkp, eXgOZ,
+	eV4za, e9qDD,
+	eduip, eHMe6,
+	eS5JY, eyNJZ,
+	e00aR, eiKdp, ekTUg, emSg1, eAkRz,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, eJb8b, ezMF9,
+	enIVj,
+	eh2di,
+	ep3UO,
+	etCaE, edfAf,
+	eUTYD, eiA5z,
+	elIYM, eo1eU,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, efErn, e2cyP, eCdMc, e5BQC, ekmO9, eJ0dY, elFb2, eJTMW, ecy06, eY0BF, ernuV, eIZgL, eaUct,
+	etTvP, exk4u, eVAvd, e3lBd, ejWIQ,
+	eXtg8, es9OG, ezyqA,
+	e5lbX, edfXb, eN6L3, eZ7XY, e31FM, ec3DY, e5Nct, e1K37, erNl1,
+	e6jIE, e46vj,
+	er6bi, eqB7i, ePAak, enNE9, eyzG2, eIIFR, eHBAp, efIPc,
+	e31s0, et3cG,
+	eJLzs, etvQR, e1hXG, eoW3y, enqUY, eW0Xv, e0NDn, evxPr, eflDr,
+	eWzzz, ef0Nn, e7NwW, emY5c, e5smg, eVffP,
+	e3f4S, e5pOg, ePLDO, eTHB3, em0ol,
+	etfF4, e2FDT,
+	er0f2, eIWXd, erEmv, evvLM, eyAqu,
+	erUMe, er3UK,
+	eLoJO, eUQCV,
+	eRQRj, egi65, eQynR,
+	enPNk, e70er, eNqrJ, eI2lj, eRyEX,
+	ejqhe, empvH,
+	eNjyc, eJ5Ib, elVZc, envkW, eH9m7,
+	eflF3, euaZS,
+	ew2FY, eNRsj,
+	e4rzQ, e2lRC, e5a6B, eseCz, eSUDx, eggTF, e3Dfp, eOzQw, eiDlA, el3yH, evxx0, ewayw,
+	eKVBz, eR1td, exems, efhFj, etQ8J, e6AXr, eiy3z, eMJiw, evlef, eDqeu,
+	eg8vj, eELnY, e2LeV,
+	eRytz, eXoBR, eG3Xu, eLAiT, e7pbK, eh8fL, e4c63, eTXPd, ezCH1,
+	eK8p2, e2asJ, e48Cu,
+	ePIVp, eJ92J, eHVJc,
+	eKmwh, eBW3q, e3F2W,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	e5xa9, eP9d5, envnx, ejMHt, eaUg4, eDGNp, exIhL, edmm7,
+	ejEg8, eUOPm, eJHGb,
+	eHr1J, ej2l3, epH4y, eh05Q, eq79x, edJXA, e1B8F, ea9SG,
+	ectr2, ej7Yo, eujVZ,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eIGTa, eirDs, eSqI0, eZdMf, eh2zp, eLXCb, eJ5Wu, eOWjH,
+	euag8, e9TZb,
+	eug7e, elv3Q, eoFGm, e4Nz8, eKhOB, exvCJ,
+	eMTr1, e7EUv, ex8x9 smithy.SchemaExtensions
+
+var ixaLS = n("BatchGetEvent")
+var iXZFB = n("CreateEvent")
+var i78SY = n("CreateMemory")
+var i6UYv = n("CreateSpace")
+var iLzmY = n("DeleteEvent")
+var iifbh = n("DeleteMemory")
+var izjbo = n("DeleteSpace")
+var ip4In = n("GetEvent")
+var iwmye = n("GetMemory")
+var iCO1F = n("GetSpace")
+var iF2TR = n("ListEvents")
+var iJmCr = n("ListMemories")
+var i0FYl = n("ListSpaces")
+var iM9Sf = n("ListTagsForResource")
+var iXUar = n("SearchEvents")
+var iRn2j = n("SearchMemories")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i4S3y = n("UpdateMemory")
+var iwMQ0 = n("UpdateSpace")
+var i4vsl = n("OpenSearchMemory")
+var irhKV = n("AccessDeniedException")
+var i8Jqu = n("ActorId")
+var i04zS = n("ActorIdList")
+var iUUEk = n("BatchGetEventError")
+var iPyeH = n("BatchGetEventErrorCode")
+var i8gUG = n("BatchGetEventErrorList")
+var ik6xx = n("BatchGetEventIdList")
+var iU0Oz = n("BlobContentType")
+var iRigU = n("BlobPayload")
+var icPjs = n("BlobSource")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var iO3wf = n("ConversationalPayload")
+var iri6h = n("CreateMemoryContent")
+var iWJrC = n("CreateMemoryDetail")
+var iNS4F = n("EncryptionConfiguration")
+var io44t = n("Event")
+var iHuc1 = n("EventDetail")
+var idaVx = n("EventExpiryDays")
+var iHUnT = n("EventId")
+var irinv = n("EventList")
+var inuju = n("EventPayload")
+var igfp9 = n("EventSearchSummary")
+var iteTQ = n("EventSearchSummaryList")
+var ijCWa = n("EventSummary")
+var ii7TF = n("EventSummaryList")
+var ihf9R = n("EventTimestamp")
+var ixUwZ = n("ExtractionModelId")
+var iflya = n("ExtractionPrompt")
+var itmah = n("IdleTimeoutSeconds")
+var iw1MU = n("InternalServerException")
+var iXYwW = n("MaxResults")
+var iieWU = n("Memory")
+var ibGRs = n("MemoryExpiryDays")
+var iModG = n("MemoryId")
+var iWZkh = n("MemoryListSummary")
+var iupdX = n("MemoryListSummaryList")
+var ipPTm = n("MemorySearchSummary")
+var iH69K = n("MemorySearchSummaryList")
+var iO9nI = n("MemorySortField")
+var iwdeP = n("MemoryStrategy")
+var iakTB = n("MemoryStrategyConfiguration")
+var ivoOA = n("MemoryStrategyDescription")
+var igQP6 = n("MemoryStrategyList")
+var iJEY9 = n("MemoryStrategyName")
+var iYPna = n("MemoryStrategyType")
+var iyVaN = n("MemoryType")
+var ixpbh = n("MemoryUpdateContent")
+var i5Cct = n("Message")
+var iKD7x = n("MessageContent")
+var i4bAA = n("MessageList")
+var ieNv8 = n("MessageRole")
+var i4T6N = n("MessageText")
+var iTL6s = n("MetadataKey")
+var ihJtk = n("MetadataMap")
+var i0LXL = n("MetadataMode")
+var iGVF2 = n("MetadataValue")
+var iEW8R = n("NextToken")
+var iMfLZ = n("PaginationToken")
+var ivunP = n("ResourceNotFoundException")
+var iKK2D = n("S3Location")
+var icEBB = n("SearchQuery")
+var ipwVR = n("SearchSort")
+var i1c1j = n("SeedMemoryCount")
+var i9h0F = n("SensitiveContent")
+var i0a0b = n("ServiceQuotaExceededException")
+var im8VT = n("SessionId")
+var i4suP = n("SessionIdList")
+var iUAS0 = n("SortOrder")
+var iUnqF = n("SourceEventIdList")
+var iLCZL = n("SpaceArn")
+var irbUF = n("SpaceId")
+var iYK78 = n("SpaceName")
+var i1XSB = n("SpaceStatus")
+var izCUd = n("SpaceSummary")
+var ibmPB = n("SpaceSummaryList")
+var iRm3E = n("StrategyName")
+var i1TBD = n("StrategyNameList")
+var iwoEh = n("StrategySelector")
+var iV4za = n("StrategySelectorList")
+var iduip = n("StructuredDataPayload")
+var iS5JY = n("StructuredDataSource")
+var i00aR = n("SystemMetadata")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var ih2di = n("TokenCount")
+var ip3UO = n("TriggerEveryNMessages")
+var itCaE = n("UnifiedConversational")
+var iUTYD = n("UnifiedConversationalObject")
+var ilIYM = n("UnifiedConversationalSource")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var itTvP = n("BatchGetEventInput")
+var iXtg8 = n("BatchGetEventOutput")
+var i5lbX = n("CreateEventInput")
+var i6jIE = n("CreateEventOutput")
+var ir6bi = n("CreateMemoryInput")
+var i31s0 = n("CreateMemoryOutput")
+var iJLzs = n("CreateSpaceRequest")
+var iWzzz = n("CreateSpaceResponse")
+var i3f4S = n("DeleteEventInput")
+var itfF4 = n("DeleteEventOutput")
+var ir0f2 = n("DeleteMemoryInput")
+var irUMe = n("DeleteMemoryOutput")
+var iLoJO = n("DeleteSpaceRequest")
+var iRQRj = n("DeleteSpaceResponse")
+var inPNk = n("GetEventInput")
+var ijqhe = n("GetEventOutput")
+var iNjyc = n("GetMemoryInput")
+var iflF3 = n("GetMemoryOutput")
+var iw2FY = n("GetSpaceRequest")
+var i4rzQ = n("GetSpaceResponse")
+var iKVBz = n("ListEventsInput")
+var ig8vj = n("ListEventsOutput")
+var iRytz = n("ListMemoriesInput")
+var iK8p2 = n("ListMemoriesOutput")
+var iPIVp = n("ListSpacesRequest")
+var iKmwh = n("ListSpacesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i5xa9 = n("SearchEventsInput")
+var ijEg8 = n("SearchEventsOutput")
+var iHr1J = n("SearchMemoriesInput")
+var ictr2 = n("SearchMemoriesOutput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iIGTa = n("UpdateMemoryInput")
+var iuag8 = n("UpdateMemoryOutput")
+var iug7e = n("UpdateSpaceRequest")
+var iMTr1 = n("UpdateSpaceResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pDouble = p("Double")
+var pBoolean = p("Boolean")
+var pDocument = p("Document")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+
+var mrhKV = l(&seVOu)
+var m04zS = l(&sAuyQ)
+var mUUEk = l(&s3Eli, &szFQx, &s5OVs)
+var mPyeH = l(&stpV0, &se6IF, &soNEM, &sxqOT)
+var m8gUG = l(&syD6c)
+var mk6xx = l(&suJaa)
+var mU0Oz = l(&sGJn0, &sl7bu, &sP7T0)
+var mRigU = l(&suXrt, &s3LH5)
+var mcPjs = l(&s1hip)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mO3wf = l(&sxPl2)
+var mWJrC = l(&s1oBJ, &s1RbS, &sYEds, &sKBrN, &s0YAh)
+var mNS4F = l(&sHgXf)
+var mo44t = l(&sZpSL, &se3GX, &sB37l, &sn370, &ss2X0, &s9zG9, &sNsnz)
+var mHuc1 = l(&svq2q, &s2FsS, &s9WsM, &sraYJ, &swGjv)
+var mrinv = l(&sBhAA)
+var mnuju = l(&sE5a7, &swotC, &sYFmm)
+var mgfp9 = l(&sdx0c, &svEeG, &sr3qv, &sedmr, &szh8B)
+var mteTQ = l(&sGgJE)
+var mjCWa = l(&s4GWx, &sx2sP, &sZRjI)
+var mi7TF = l(&s5enW)
+var mw1MU = l(&sFXmQ)
+var mieWU = l(&sqVo7, &snpYM, &saC54, &s97F1, &sF9By, &syL8L)
+var mWZkh = l(&s0atO, &s2gFF, &s0ZRU, &sas9h, &s02lD)
+var mupdX = l(&shf1P)
+var mpPTm = l(&sut9H, &sJkMv, &siifa, &slMAZ, &sw09e, &sf06f, &sgz7S, &sxLxj)
+var mH69K = l(&sRNOh)
+var mO9nI = l(&sIqVZ, &sf9R2)
+var mwdeP = l(&sbZuS, &srjPS, &sON3k, &sXvCk)
+var makTB = l(&sHy7g, &sjmSI, &ssIJY, &sbJTC, &srjJK, &su05G, &sOaE6)
+var mgQP6 = l(&sD2At)
+var mYPna = l(&sPsSf, &st5Wh, &senqq)
+var myVaN = l(&sUlPd, &sKtLI, &scAKw)
+var m5Cct = l(&sBDyn, &skBO7)
+var mKD7x = l(&ssAuM)
+var m4bAA = l(&sXV8b)
+var meNv8 = l(&sw2VM, &sCDEd, &slINr)
+var mhJtk = l(&sZATv, &s1AK6)
+var m0LXL = l(&s8lf2, &suUNJ)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mKK2D = l(&sf2MJ)
+var m0a0b = l(&sqpX5, &sIfFT, &scihz)
+var m4suP = l(&sjT5X)
+var mUAS0 = l(&sP1y3, &saJgr)
+var mUnqF = l(&sl5w4)
+var m1XSB = l(&sEkSB, &sYTnh, &sGALE, &sjsJl, &su7RD, &stJA1)
+var mzCUd = l(&s2WCM, &shB2g, &swAw1, &skR38, &sjlov)
+var mbmPB = l(&st3WY)
+var m1TBD = l(&swBT4)
+var mwoEh = l(&sjfkp, &sXgOZ)
+var mV4za = l(&s9qDD)
+var mduip = l(&sHMe6)
+var mS5JY = l(&syNJZ)
+var m00aR = l(&siKdp, &skTUg, &smSg1, &sAkRz)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&sJb8b, &szMF9)
+var mtCaE = l(&sdfAf)
+var mUTYD = l(&siA5z)
+var mlIYM = l(&so1eU)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = lh(&hKUWJ, &sfErn, &s2cyP, &sCdMc, &s5BQC, &skmO9, &sJ0dY, &slFb2, &sJTMW, &scy06, &sY0BF, &srnuV, &sIZgL, &saUct)
+var mtTvP = l(&sxk4u, &sVAvd, &s3lBd, &sjWIQ)
+var mXtg8 = l(&ss9OG, &szyqA)
+var m5lbX = l(&sdfXb, &sN6L3, &sZ7XY, &s31FM, &sc3DY, &s5Nct, &s1K37, &srNl1)
+var m6jIE = l(&s46vj)
+var mr6bi = l(&sqB7i, &sPAak, &snNE9, &syzG2, &sIIFR, &sHBAp, &sfIPc)
+var m31s0 = l(&st3cG)
+var mJLzs = l(&stvQR, &s1hXG, &soW3y, &snqUY, &sW0Xv, &s0NDn, &svxPr, &sflDr)
+var mWzzz = l(&sf0Nn, &s7NwW, &smY5c, &s5smg, &sVffP)
+var m3f4S = l(&s5pOg, &sPLDO, &sTHB3, &sm0ol)
+var mtfF4 = l(&s2FDT)
+var mr0f2 = l(&sIWXd, &srEmv, &svvLM, &syAqu)
+var mrUMe = l(&sr3UK)
+var mLoJO = l(&sUQCV)
+var mRQRj = l(&sgi65, &sQynR)
+var mnPNk = l(&s70er, &sNqrJ, &sI2lj, &sRyEX)
+var mjqhe = l(&smpvH)
+var mNjyc = l(&sJ5Ib, &slVZc, &snvkW, &sH9m7)
+var mflF3 = l(&suaZS)
+var mw2FY = l(&sNRsj)
+var m4rzQ = lh(&h4rzQ, &s2lRC, &s5a6B, &sseCz, &sSUDx, &sggTF, &s3Dfp, &sOzQw, &siDlA, &sl3yH, &svxx0, &swayw)
+var mKVBz = lh(&hKVBz, &sR1td, &sxems, &sfhFj, &stQ8J, &s6AXr, &siy3z, &sMJiw, &svlef, &sDqeu)
+var mg8vj = l(&sELnY, &s2LeV)
+var mRytz = l(&sXoBR, &sG3Xu, &sLAiT, &s7pbK, &sh8fL, &s4c63, &sTXPd, &szCH1)
+var mK8p2 = l(&s2asJ, &s48Cu)
+var mPIVp = l(&sJ92J, &sHVJc)
+var mKmwh = l(&sBW3q, &s3F2W)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var m5xa9 = l(&sP9d5, &snvnx, &sjMHt, &saUg4, &sDGNp, &sxIhL, &sdmm7)
+var mjEg8 = l(&sUOPm, &sJHGb)
+var mHr1J = l(&sj2l3, &spH4y, &sh05Q, &sq79x, &sdJXA, &s1B8F, &sa9SG)
+var mctr2 = l(&sj7Yo, &sujVZ)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mIGTa = l(&sirDs, &sSqI0, &sZdMf, &sh2zp, &sLXCb, &sJ5Wu, &sOWjH)
+var muag8 = l(&s9TZb)
+var mug7e = l(&slv3Q, &soFGm, &s4Nz8, &sKhOB, &sxvCJ)
+var mMTr1 = l(&s7EUv, &sx8x9)
+
+var hKUWJ = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 7, 2, 0, 8, 11, 1, 0, 0, 0, 6, 13, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0,
 	0, 5, 0, 10, 3, 9, 0, 4,
 }}
-var hGetSpaceResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h4rzQ = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 0, 7, 6, 0, 0, 3, 0, 0, 9, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 11, 0, 4, 5,
 	8, 0, 10, 0, 0, 0, 0, 0,
 }}
-var hListEventsInput = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hKVBz = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 2, 6, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0,
 	9, 0, 0, 8, 0, 0, 0, 4,
 }}
 
-var sBatchGetEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetEvent, Type: smithy.ShapeTypeOperation, Ext: &eBatchGetEvent})
-var sCreateEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEvent, Type: smithy.ShapeTypeOperation, Ext: &eCreateEvent})
-var sCreateMemory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMemory, Type: smithy.ShapeTypeOperation, Ext: &eCreateMemory})
-var sCreateSpace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSpace, Type: smithy.ShapeTypeOperation, Ext: &eCreateSpace})
-var sDeleteEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEvent, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEvent})
-var sDeleteMemory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMemory, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMemory})
-var sDeleteSpace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSpace, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSpace})
-var sGetEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEvent, Type: smithy.ShapeTypeOperation, Ext: &eGetEvent})
-var sGetMemory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMemory, Type: smithy.ShapeTypeOperation, Ext: &eGetMemory})
-var sGetSpace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpace, Type: smithy.ShapeTypeOperation, Ext: &eGetSpace})
-var sListEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEvents, Type: smithy.ShapeTypeOperation, Ext: &eListEvents})
-var sListMemories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMemories, Type: smithy.ShapeTypeOperation, Ext: &eListMemories})
-var sListSpaces = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSpaces, Type: smithy.ShapeTypeOperation, Ext: &eListSpaces})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sSearchEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchEvents, Type: smithy.ShapeTypeOperation, Ext: &eSearchEvents})
-var sSearchMemories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchMemories, Type: smithy.ShapeTypeOperation, Ext: &eSearchMemories})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateMemory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMemory, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMemory})
-var sUpdateSpace = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSpace, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSpace})
-var s_OpenSearchMemory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OpenSearchMemory, Type: smithy.ShapeTypeService, Ext: &e_OpenSearchMemory})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_ActorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &e_ActorId})
-var s_ActorIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActorIdList, Members: &m_ActorIdList, Type: smithy.ShapeTypeList, Ext: &e_ActorIdList})
-var s_ActorIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &e_ActorIdList_member})
-var sBatchGetEventError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetEventError, Members: &mBatchGetEventError, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetEventError})
-var sBatchGetEventError_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &eBatchGetEventError_eventId})
-var sBatchGetEventError_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &iBatchGetEventErrorCode, Members: &mBatchGetEventErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eBatchGetEventError_errorCode})
-var sBatchGetEventError_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchGetEventError_message})
-var sBatchGetEventErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetEventErrorCode, Members: &mBatchGetEventErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eBatchGetEventErrorCode})
-var sBatchGetEventErrorCode_RESOURCE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetEventErrorCode_RESOURCE_NOT_FOUND})
-var sBatchGetEventErrorCode_THROTTLING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THROTTLING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetEventErrorCode_THROTTLING})
-var sBatchGetEventErrorCode_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetEventErrorCode_ACCESS_DENIED})
-var sBatchGetEventErrorCode_INTERNAL_SERVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_SERVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetEventErrorCode_INTERNAL_SERVER})
-var s_BatchGetEventErrorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchGetEventErrorList, Members: &m_BatchGetEventErrorList, Type: smithy.ShapeTypeList, Ext: &e_BatchGetEventErrorList})
-var s_BatchGetEventErrorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchGetEventError, Members: &mBatchGetEventError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchGetEventErrorList_member})
-var s_BatchGetEventIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchGetEventIdList, Members: &m_BatchGetEventIdList, Type: smithy.ShapeTypeList, Ext: &e_BatchGetEventIdList})
-var s_BatchGetEventIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &e_BatchGetEventIdList_member})
-var sBlobContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlobContentType, Members: &mBlobContentType, Type: smithy.ShapeTypeEnum, Ext: &eBlobContentType})
-var sBlobContentType_PDF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PDF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlobContentType_PDF})
-var sBlobContentType_PNG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PNG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlobContentType_PNG})
-var sBlobContentType_JPEG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JPEG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlobContentType_JPEG})
-var sBlobPayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlobPayload, Members: &mBlobPayload, Type: smithy.ShapeTypeStructure, Ext: &eBlobPayload})
-var sBlobPayload_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &iBlobContentType, Members: &mBlobContentType, Type: smithy.ShapeTypeEnum, Ext: &eBlobPayload_contentType})
-var sBlobPayload_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iBlobSource, Members: &mBlobSource, Traits: &t1, Type: smithy.ShapeTypeUnion, Ext: &eBlobPayload_source})
-var sBlobSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlobSource, Members: &mBlobSource, Traits: &t2, Type: smithy.ShapeTypeUnion, Ext: &eBlobSource})
-var sBlobSource_s3Location = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Location", ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eBlobSource_s3Location})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sConversationalPayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConversationalPayload, Members: &mConversationalPayload, Type: smithy.ShapeTypeUnion, Ext: &eConversationalPayload})
-var sConversationalPayload_unified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unified", ID: &iUnifiedConversational, Members: &mUnifiedConversational, Type: smithy.ShapeTypeStructure, Ext: &eConversationalPayload_unified})
-var s_CreateMemoryContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateMemoryContent, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_CreateMemoryContent})
-var sCreateMemoryDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMemoryDetail, Members: &mCreateMemoryDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateMemoryDetail})
-var sCreateMemoryDetail_memoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryId", ID: &i_MemoryId, Type: smithy.ShapeTypeString, Ext: &eCreateMemoryDetail_memoryId})
-var sCreateMemoryDetail_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eCreateMemoryDetail_spaceId})
-var sCreateMemoryDetail_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_StrategyName, Type: smithy.ShapeTypeString, Ext: &eCreateMemoryDetail_name})
-var sCreateMemoryDetail_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eCreateMemoryDetail_actorId})
-var sCreateMemoryDetail_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eCreateMemoryDetail_sessionId})
-var sEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration})
-var sEncryptionConfiguration_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfiguration_kmsKeyArn})
-var sEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eEvent})
-var sEvent_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &eEvent_eventId})
-var sEvent_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eEvent_spaceId})
-var sEvent_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eEvent_actorId})
-var sEvent_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eEvent_sessionId})
-var sEvent_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &iEventPayload, Members: &mEventPayload, Type: smithy.ShapeTypeUnion, Ext: &eEvent_payload})
-var sEvent_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_MetadataMap, Members: &m_MetadataMap, Type: smithy.ShapeTypeMap, Ext: &eEvent_metadata})
-var sEvent_eventTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTimestamp", ID: &i_EventTimestamp, Traits: &t4, Type: smithy.ShapeTypeTimestamp, Ext: &eEvent_eventTimestamp})
-var sEventDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDetail, Members: &mEventDetail, Type: smithy.ShapeTypeStructure, Ext: &eEventDetail})
-var sEventDetail_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &eEventDetail_eventId})
-var sEventDetail_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eEventDetail_spaceId})
-var sEventDetail_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eEventDetail_actorId})
-var sEventDetail_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eEventDetail_sessionId})
-var sEventDetail_eventTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTimestamp", ID: &i_EventTimestamp, Traits: &t4, Type: smithy.ShapeTypeTimestamp, Ext: &eEventDetail_eventTimestamp})
-var s_EventExpiryDays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventExpiryDays, Type: smithy.ShapeTypeInteger, Ext: &e_EventExpiryDays})
-var s_EventId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &e_EventId})
-var s_EventList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventList, Members: &m_EventList, Type: smithy.ShapeTypeList, Ext: &e_EventList})
-var s_EventList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &e_EventList_member})
-var sEventPayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventPayload, Members: &mEventPayload, Type: smithy.ShapeTypeUnion, Ext: &eEventPayload})
-var sEventPayload_conversational = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conversational", ID: &iConversationalPayload, Members: &mConversationalPayload, Type: smithy.ShapeTypeUnion, Ext: &eEventPayload_conversational})
-var sEventPayload_structuredData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "structuredData", ID: &iStructuredDataPayload, Members: &mStructuredDataPayload, Type: smithy.ShapeTypeStructure, Ext: &eEventPayload_structuredData})
-var sEventPayload_blob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blob", ID: &iBlobPayload, Members: &mBlobPayload, Type: smithy.ShapeTypeStructure, Ext: &eEventPayload_blob})
-var sEventSearchSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventSearchSummary, Members: &mEventSearchSummary, Type: smithy.ShapeTypeStructure, Ext: &eEventSearchSummary})
-var sEventSearchSummary_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &eEventSearchSummary_eventId})
-var sEventSearchSummary_score = smithy.NewStaticSchema(smithy.StaticSchema{Member: "score", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eEventSearchSummary_score})
-var sEventSearchSummary_systemMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemMetadata", ID: &iSystemMetadata, Members: &mSystemMetadata, Type: smithy.ShapeTypeStructure, Ext: &eEventSearchSummary_systemMetadata})
-var sEventSearchSummary_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_MetadataMap, Members: &m_MetadataMap, Type: smithy.ShapeTypeMap, Ext: &eEventSearchSummary_metadata})
-var sEventSearchSummary_matchedContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchedContent", ID: &i_SensitiveContent, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEventSearchSummary_matchedContent})
-var s_EventSearchSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventSearchSummaryList, Members: &m_EventSearchSummaryList, Type: smithy.ShapeTypeList, Ext: &e_EventSearchSummaryList})
-var s_EventSearchSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventSearchSummary, Members: &mEventSearchSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EventSearchSummaryList_member})
-var sEventSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventSummary, Members: &mEventSummary, Type: smithy.ShapeTypeStructure, Ext: &eEventSummary})
-var sEventSummary_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &eEventSummary_eventId})
-var sEventSummary_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_MetadataMap, Members: &m_MetadataMap, Type: smithy.ShapeTypeMap, Ext: &eEventSummary_metadata})
-var sEventSummary_eventTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTimestamp", ID: &i_EventTimestamp, Traits: &t4, Type: smithy.ShapeTypeTimestamp, Ext: &eEventSummary_eventTimestamp})
-var s_EventSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventSummaryList, Members: &m_EventSummaryList, Type: smithy.ShapeTypeList, Ext: &e_EventSummaryList})
-var s_EventSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventSummary, Members: &mEventSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EventSummaryList_member})
-var s_EventTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTimestamp, Traits: &t5, Type: smithy.ShapeTypeTimestamp, Ext: &e_EventTimestamp})
-var s_ExtractionModelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtractionModelId, Type: smithy.ShapeTypeString, Ext: &e_ExtractionModelId})
-var s_ExtractionPrompt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtractionPrompt, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_ExtractionPrompt})
-var s_IdleTimeoutSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdleTimeoutSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_IdleTimeoutSeconds})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMemory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemory, Members: &mMemory, Type: smithy.ShapeTypeStructure, Ext: &eMemory})
-var sMemory_memoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryId", ID: &i_MemoryId, Type: smithy.ShapeTypeString, Ext: &eMemory_memoryId})
-var sMemory_memoryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryType", ID: &iMemoryType, Members: &mMemoryType, Type: smithy.ShapeTypeEnum, Ext: &eMemory_memoryType})
-var sMemory_strategyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strategyName", ID: &i_StrategyName, Type: smithy.ShapeTypeString, Ext: &eMemory_strategyName})
-var sMemory_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_SensitiveContent, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eMemory_content})
-var sMemory_systemMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemMetadata", ID: &iSystemMetadata, Members: &mSystemMetadata, Type: smithy.ShapeTypeStructure, Ext: &eMemory_systemMetadata})
-var sMemory_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_MetadataMap, Members: &m_MetadataMap, Type: smithy.ShapeTypeMap, Ext: &eMemory_metadata})
-var s_MemoryExpiryDays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemoryExpiryDays, Type: smithy.ShapeTypeInteger, Ext: &e_MemoryExpiryDays})
-var s_MemoryId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemoryId, Type: smithy.ShapeTypeString, Ext: &e_MemoryId})
-var sMemoryListSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemoryListSummary, Members: &mMemoryListSummary, Type: smithy.ShapeTypeStructure, Ext: &eMemoryListSummary})
-var sMemoryListSummary_memoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryId", ID: &i_MemoryId, Type: smithy.ShapeTypeString, Ext: &eMemoryListSummary_memoryId})
-var sMemoryListSummary_memoryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryType", ID: &iMemoryType, Members: &mMemoryType, Type: smithy.ShapeTypeEnum, Ext: &eMemoryListSummary_memoryType})
-var sMemoryListSummary_strategyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strategyName", ID: &i_StrategyName, Type: smithy.ShapeTypeString, Ext: &eMemoryListSummary_strategyName})
-var sMemoryListSummary_systemMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemMetadata", ID: &iSystemMetadata, Members: &mSystemMetadata, Type: smithy.ShapeTypeStructure, Ext: &eMemoryListSummary_systemMetadata})
-var sMemoryListSummary_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_MetadataMap, Members: &m_MetadataMap, Type: smithy.ShapeTypeMap, Ext: &eMemoryListSummary_metadata})
-var s_MemoryListSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemoryListSummaryList, Members: &m_MemoryListSummaryList, Type: smithy.ShapeTypeList, Ext: &e_MemoryListSummaryList})
-var s_MemoryListSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMemoryListSummary, Members: &mMemoryListSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MemoryListSummaryList_member})
-var sMemorySearchSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemorySearchSummary, Members: &mMemorySearchSummary, Type: smithy.ShapeTypeStructure, Ext: &eMemorySearchSummary})
-var sMemorySearchSummary_memoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryId", ID: &i_MemoryId, Type: smithy.ShapeTypeString, Ext: &eMemorySearchSummary_memoryId})
-var sMemorySearchSummary_memoryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryType", ID: &iMemoryType, Members: &mMemoryType, Type: smithy.ShapeTypeEnum, Ext: &eMemorySearchSummary_memoryType})
-var sMemorySearchSummary_strategyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strategyName", ID: &i_StrategyName, Type: smithy.ShapeTypeString, Ext: &eMemorySearchSummary_strategyName})
-var sMemorySearchSummary_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_SensitiveContent, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eMemorySearchSummary_content})
-var sMemorySearchSummary_score = smithy.NewStaticSchema(smithy.StaticSchema{Member: "score", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eMemorySearchSummary_score})
-var sMemorySearchSummary_systemMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemMetadata", ID: &iSystemMetadata, Members: &mSystemMetadata, Type: smithy.ShapeTypeStructure, Ext: &eMemorySearchSummary_systemMetadata})
-var sMemorySearchSummary_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_MetadataMap, Members: &m_MetadataMap, Type: smithy.ShapeTypeMap, Ext: &eMemorySearchSummary_metadata})
-var sMemorySearchSummary_sourceEventIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceEventIds", ID: &i_SourceEventIdList, Members: &m_SourceEventIdList, Type: smithy.ShapeTypeList, Ext: &eMemorySearchSummary_sourceEventIds})
-var s_MemorySearchSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemorySearchSummaryList, Members: &m_MemorySearchSummaryList, Type: smithy.ShapeTypeList, Ext: &e_MemorySearchSummaryList})
-var s_MemorySearchSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMemorySearchSummary, Members: &mMemorySearchSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MemorySearchSummaryList_member})
-var sMemorySortField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemorySortField, Members: &mMemorySortField, Type: smithy.ShapeTypeEnum, Ext: &eMemorySortField})
-var sMemorySortField_CREATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemorySortField_CREATED_AT})
-var sMemorySortField_UPDATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemorySortField_UPDATED_AT})
-var sMemoryStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemoryStrategy, Members: &mMemoryStrategy, Type: smithy.ShapeTypeStructure, Ext: &eMemoryStrategy})
-var sMemoryStrategy_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iMemoryStrategyType, Members: &mMemoryStrategyType, Type: smithy.ShapeTypeEnum, Ext: &eMemoryStrategy_type})
-var sMemoryStrategy_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_MemoryStrategyName, Type: smithy.ShapeTypeString, Ext: &eMemoryStrategy_name})
-var sMemoryStrategy_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_MemoryStrategyDescription, Type: smithy.ShapeTypeString, Ext: &eMemoryStrategy_description})
-var sMemoryStrategy_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &iMemoryStrategyConfiguration, Members: &mMemoryStrategyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMemoryStrategy_configuration})
-var sMemoryStrategyConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemoryStrategyConfiguration, Members: &mMemoryStrategyConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eMemoryStrategyConfiguration})
-var sMemoryStrategyConfiguration_extractionPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extractionPrompt", ID: &i_ExtractionPrompt, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eMemoryStrategyConfiguration_extractionPrompt})
-var sMemoryStrategyConfiguration_extractEveryNMessages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extractEveryNMessages", ID: &i_TriggerEveryNMessages, Type: smithy.ShapeTypeInteger, Ext: &eMemoryStrategyConfiguration_extractEveryNMessages})
-var sMemoryStrategyConfiguration_extractEveryNTokens = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extractEveryNTokens", ID: &i_TokenCount, Type: smithy.ShapeTypeInteger, Ext: &eMemoryStrategyConfiguration_extractEveryNTokens})
-var sMemoryStrategyConfiguration_idleTimeoutSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idleTimeoutSeconds", ID: &i_IdleTimeoutSeconds, Type: smithy.ShapeTypeInteger, Ext: &eMemoryStrategyConfiguration_idleTimeoutSeconds})
-var sMemoryStrategyConfiguration_extractionSeedTopK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extractionSeedTopK", ID: &i_SeedMemoryCount, Type: smithy.ShapeTypeInteger, Ext: &eMemoryStrategyConfiguration_extractionSeedTopK})
-var sMemoryStrategyConfiguration_extractionSeedRecentN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extractionSeedRecentN", ID: &i_SeedMemoryCount, Type: smithy.ShapeTypeInteger, Ext: &eMemoryStrategyConfiguration_extractionSeedRecentN})
-var sMemoryStrategyConfiguration_consolidationEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "consolidationEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eMemoryStrategyConfiguration_consolidationEnabled})
-var s_MemoryStrategyDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemoryStrategyDescription, Type: smithy.ShapeTypeString, Ext: &e_MemoryStrategyDescription})
-var s_MemoryStrategyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemoryStrategyList, Members: &m_MemoryStrategyList, Type: smithy.ShapeTypeList, Ext: &e_MemoryStrategyList})
-var s_MemoryStrategyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMemoryStrategy, Members: &mMemoryStrategy, Type: smithy.ShapeTypeStructure, Ext: &e_MemoryStrategyList_member})
-var s_MemoryStrategyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemoryStrategyName, Type: smithy.ShapeTypeString, Ext: &e_MemoryStrategyName})
-var sMemoryStrategyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemoryStrategyType, Members: &mMemoryStrategyType, Type: smithy.ShapeTypeEnum, Ext: &eMemoryStrategyType})
-var sMemoryStrategyType_SEMANTIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEMANTIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemoryStrategyType_SEMANTIC})
-var sMemoryStrategyType_SUMMARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUMMARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemoryStrategyType_SUMMARY})
-var sMemoryStrategyType_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemoryStrategyType_CUSTOM})
-var sMemoryType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMemoryType, Members: &mMemoryType, Type: smithy.ShapeTypeEnum, Ext: &eMemoryType})
-var sMemoryType_SEMANTIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEMANTIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemoryType_SEMANTIC})
-var sMemoryType_SUMMARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUMMARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemoryType_SUMMARY})
-var sMemoryType_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMemoryType_CUSTOM})
-var s_MemoryUpdateContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MemoryUpdateContent, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_MemoryUpdateContent})
-var sMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessage, Members: &mMessage, Type: smithy.ShapeTypeStructure, Ext: &eMessage})
-var sMessage_role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "role", ID: &iMessageRole, Members: &mMessageRole, Type: smithy.ShapeTypeEnum, Ext: &eMessage_role})
-var sMessage_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &iMessageContent, Members: &mMessageContent, Type: smithy.ShapeTypeStructure, Ext: &eMessage_content})
-var sMessageContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageContent, Members: &mMessageContent, Type: smithy.ShapeTypeStructure, Ext: &eMessageContent})
-var sMessageContent_text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "text", ID: &i_MessageText, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eMessageContent_text})
-var s_MessageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageList, Members: &m_MessageList, Type: smithy.ShapeTypeList, Ext: &e_MessageList})
-var s_MessageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMessage, Members: &mMessage, Type: smithy.ShapeTypeStructure, Ext: &e_MessageList_member})
-var sMessageRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageRole, Members: &mMessageRole, Type: smithy.ShapeTypeEnum, Ext: &eMessageRole})
-var sMessageRole_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMessageRole_USER})
-var sMessageRole_ASSISTANT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSISTANT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMessageRole_ASSISTANT})
-var sMessageRole_SYSTEM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYSTEM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMessageRole_SYSTEM})
-var s_MessageText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageText, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_MessageText})
-var s_MetadataKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetadataKey, Type: smithy.ShapeTypeString, Ext: &e_MetadataKey})
-var s_MetadataMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetadataMap, Members: &m_MetadataMap, Type: smithy.ShapeTypeMap, Ext: &e_MetadataMap})
-var s_MetadataMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_MetadataKey, Type: smithy.ShapeTypeString, Ext: &e_MetadataMap_key})
-var s_MetadataMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_MetadataValue, Type: smithy.ShapeTypeString, Ext: &e_MetadataMap_value})
-var sMetadataMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetadataMode, Members: &mMetadataMode, Type: smithy.ShapeTypeEnum, Ext: &eMetadataMode})
-var sMetadataMode_REPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetadataMode_REPLACE})
-var sMetadataMode_MERGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MERGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetadataMode_MERGE})
-var s_MetadataValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetadataValue, Type: smithy.ShapeTypeString, Ext: &e_MetadataValue})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sS3Location = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Location, Members: &mS3Location, Type: smithy.ShapeTypeStructure, Ext: &eS3Location})
-var sS3Location_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3Location_uri})
-var s_SearchQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchQuery, Traits: &t2, Type: smithy.ShapeTypeDocument, Ext: &e_SearchQuery})
-var s_SearchSort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchSort, Traits: &t2, Type: smithy.ShapeTypeDocument, Ext: &e_SearchSort})
-var s_SeedMemoryCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SeedMemoryCount, Type: smithy.ShapeTypeInteger, Ext: &e_SeedMemoryCount})
-var s_SensitiveContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveContent, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_SensitiveContent})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var s_SessionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &e_SessionId})
-var s_SessionIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionIdList, Members: &m_SessionIdList, Type: smithy.ShapeTypeList, Ext: &e_SessionIdList})
-var s_SessionIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &e_SessionIdList_member})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASC})
-var sSortOrder_DESC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESC})
-var s_SourceEventIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceEventIdList, Members: &m_SourceEventIdList, Type: smithy.ShapeTypeList, Ext: &e_SourceEventIdList})
-var s_SourceEventIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &e_SourceEventIdList_member})
-var s_SpaceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpaceArn, Type: smithy.ShapeTypeString, Ext: &e_SpaceArn})
-var s_SpaceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &e_SpaceId})
-var s_SpaceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpaceName, Type: smithy.ShapeTypeString, Ext: &e_SpaceName})
-var sSpaceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpaceStatus, Members: &mSpaceStatus, Type: smithy.ShapeTypeEnum, Ext: &eSpaceStatus})
-var sSpaceStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpaceStatus_CREATING})
-var sSpaceStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpaceStatus_ACTIVE})
-var sSpaceStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpaceStatus_UPDATING})
-var sSpaceStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpaceStatus_DELETING})
-var sSpaceStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpaceStatus_DELETED})
-var sSpaceStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpaceStatus_FAILED})
-var sSpaceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpaceSummary, Members: &mSpaceSummary, Type: smithy.ShapeTypeStructure, Ext: &eSpaceSummary})
-var sSpaceSummary_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eSpaceSummary_spaceId})
-var sSpaceSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_SpaceArn, Type: smithy.ShapeTypeString, Ext: &eSpaceSummary_arn})
-var sSpaceSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SpaceName, Type: smithy.ShapeTypeString, Ext: &eSpaceSummary_name})
-var sSpaceSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSpaceStatus, Members: &mSpaceStatus, Type: smithy.ShapeTypeEnum, Ext: &eSpaceSummary_status})
-var sSpaceSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSpaceSummary_createdAt})
-var s_SpaceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpaceSummaryList, Members: &m_SpaceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_SpaceSummaryList})
-var s_SpaceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSpaceSummary, Members: &mSpaceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SpaceSummaryList_member})
-var s_StrategyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StrategyName, Type: smithy.ShapeTypeString, Ext: &e_StrategyName})
-var s_StrategyNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StrategyNameList, Members: &m_StrategyNameList, Type: smithy.ShapeTypeList, Ext: &e_StrategyNameList})
-var s_StrategyNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_StrategyName, Type: smithy.ShapeTypeString, Ext: &e_StrategyNameList_member})
-var sStrategySelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStrategySelector, Members: &mStrategySelector, Type: smithy.ShapeTypeStructure, Ext: &eStrategySelector})
-var sStrategySelector_memoryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryType", ID: &iMemoryType, Members: &mMemoryType, Type: smithy.ShapeTypeEnum, Ext: &eStrategySelector_memoryType})
-var sStrategySelector_memoryStrategyNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryStrategyNames", ID: &i_StrategyNameList, Members: &m_StrategyNameList, Type: smithy.ShapeTypeList, Ext: &eStrategySelector_memoryStrategyNames})
-var s_StrategySelectorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StrategySelectorList, Members: &m_StrategySelectorList, Type: smithy.ShapeTypeList, Ext: &e_StrategySelectorList})
-var s_StrategySelectorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iStrategySelector, Members: &mStrategySelector, Type: smithy.ShapeTypeStructure, Ext: &e_StrategySelectorList_member})
-var sStructuredDataPayload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStructuredDataPayload, Members: &mStructuredDataPayload, Type: smithy.ShapeTypeStructure, Ext: &eStructuredDataPayload})
-var sStructuredDataPayload_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iStructuredDataSource, Members: &mStructuredDataSource, Traits: &t1, Type: smithy.ShapeTypeUnion, Ext: &eStructuredDataPayload_source})
-var sStructuredDataSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStructuredDataSource, Members: &mStructuredDataSource, Traits: &t2, Type: smithy.ShapeTypeUnion, Ext: &eStructuredDataSource})
-var sStructuredDataSource_json = smithy.NewStaticSchema(smithy.StaticSchema{Member: "json", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eStructuredDataSource_json})
-var sSystemMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSystemMetadata, Members: &mSystemMetadata, Type: smithy.ShapeTypeStructure, Ext: &eSystemMetadata})
-var sSystemMetadata_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eSystemMetadata_actorId})
-var sSystemMetadata_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eSystemMetadata_sessionId})
-var sSystemMetadata_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t5, Type: smithy.ShapeTypeTimestamp, Ext: &eSystemMetadata_createdAt})
-var sSystemMetadata_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Traits: &t5, Type: smithy.ShapeTypeTimestamp, Ext: &eSystemMetadata_updatedAt})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_TokenCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TokenCount, Type: smithy.ShapeTypeInteger, Ext: &e_TokenCount})
-var s_TriggerEveryNMessages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TriggerEveryNMessages, Type: smithy.ShapeTypeInteger, Ext: &e_TriggerEveryNMessages})
-var sUnifiedConversational = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnifiedConversational, Members: &mUnifiedConversational, Type: smithy.ShapeTypeStructure, Ext: &eUnifiedConversational})
-var sUnifiedConversational_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iUnifiedConversationalSource, Members: &mUnifiedConversationalSource, Type: smithy.ShapeTypeUnion, Ext: &eUnifiedConversational_source})
-var sUnifiedConversationalObject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnifiedConversationalObject, Members: &mUnifiedConversationalObject, Type: smithy.ShapeTypeStructure, Ext: &eUnifiedConversationalObject})
-var sUnifiedConversationalObject_messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messages", ID: &i_MessageList, Members: &m_MessageList, Type: smithy.ShapeTypeList, Ext: &eUnifiedConversationalObject_messages})
-var sUnifiedConversationalSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnifiedConversationalSource, Members: &mUnifiedConversationalSource, Type: smithy.ShapeTypeUnion, Ext: &eUnifiedConversationalSource})
-var sUnifiedConversationalSource_object = smithy.NewStaticSchema(smithy.StaticSchema{Member: "object", ID: &iUnifiedConversationalObject, Members: &mUnifiedConversationalObject, Type: smithy.ShapeTypeStructure, Ext: &eUnifiedConversationalSource_object})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_DISALLOWED_QUERY_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISALLOWED_QUERY_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_DISALLOWED_QUERY_TYPE})
-var sValidationExceptionReason_NON_FILTERABLE_FIELD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_FILTERABLE_FIELD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_NON_FILTERABLE_FIELD})
-var sValidationExceptionReason_UNKNOWN_FIELD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_FIELD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_FIELD})
-var sValidationExceptionReason_FIELD_INDEX_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_INDEX_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_INDEX_MISMATCH})
-var sValidationExceptionReason_QUERY_NESTING_TOO_DEEP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUERY_NESTING_TOO_DEEP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_QUERY_NESTING_TOO_DEEP})
-var sValidationExceptionReason_UNBOUNDED_PATTERN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNBOUNDED_PATTERN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNBOUNDED_PATTERN})
-var sValidationExceptionReason_QUERY_BODY_TOO_LARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUERY_BODY_TOO_LARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_QUERY_BODY_TOO_LARGE})
-var sValidationExceptionReason_MALFORMED_QUERY_BODY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MALFORMED_QUERY_BODY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_MALFORMED_QUERY_BODY})
-var sValidationExceptionReason_INVALID_NEXT_TOKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_NEXT_TOKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_INVALID_NEXT_TOKEN})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_UNSUPPORTED_PARAMETER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_PARAMETER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNSUPPORTED_PARAMETER})
-var sValidationExceptionReason_UNSUPPORTED_FIELD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_FIELD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNSUPPORTED_FIELD})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sBatchGetEventInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetEventInput, Members: &mBatchGetEventInput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetEventInput})
-var sBatchGetEventInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eBatchGetEventInput_spaceId})
-var sBatchGetEventInput_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eBatchGetEventInput_actorId})
-var sBatchGetEventInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eBatchGetEventInput_sessionId})
-var sBatchGetEventInput_eventIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventIds", ID: &i_BatchGetEventIdList, Members: &m_BatchGetEventIdList, Type: smithy.ShapeTypeList, Ext: &eBatchGetEventInput_eventIds})
-var sBatchGetEventOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchGetEventOutput, Members: &mBatchGetEventOutput, Type: smithy.ShapeTypeStructure, Ext: &eBatchGetEventOutput})
-var sBatchGetEventOutput_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_EventList, Members: &m_EventList, Type: smithy.ShapeTypeList, Ext: &eBatchGetEventOutput_events})
-var sBatchGetEventOutput_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_BatchGetEventErrorList, Members: &m_BatchGetEventErrorList, Type: smithy.ShapeTypeList, Ext: &eBatchGetEventOutput_errors})
-var sCreateEventInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventInput, Members: &mCreateEventInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventInput})
-var sCreateEventInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eCreateEventInput_spaceId})
-var sCreateEventInput_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eCreateEventInput_actorId})
-var sCreateEventInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eCreateEventInput_sessionId})
-var sCreateEventInput_eventTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTimestamp", ID: &i_EventTimestamp, Traits: &t4, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateEventInput_eventTimestamp})
-var sCreateEventInput_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &iEventPayload, Members: &mEventPayload, Type: smithy.ShapeTypeUnion, Ext: &eCreateEventInput_payload})
-var sCreateEventInput_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_MetadataMap, Members: &m_MetadataMap, Type: smithy.ShapeTypeMap, Ext: &eCreateEventInput_metadata})
-var sCreateEventInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateEventInput_clientToken})
-var sCreateEventInput_infer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "infer", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateEventInput_infer})
-var sCreateEventOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEventOutput, Members: &mCreateEventOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventOutput})
-var sCreateEventOutput_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &iEventDetail, Members: &mEventDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateEventOutput_event})
-var sCreateMemoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMemoryInput, Members: &mCreateMemoryInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMemoryInput})
-var sCreateMemoryInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eCreateMemoryInput_spaceId})
-var sCreateMemoryInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_StrategyName, Type: smithy.ShapeTypeString, Ext: &eCreateMemoryInput_name})
-var sCreateMemoryInput_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_CreateMemoryContent, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateMemoryInput_content})
-var sCreateMemoryInput_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eCreateMemoryInput_actorId})
-var sCreateMemoryInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eCreateMemoryInput_sessionId})
-var sCreateMemoryInput_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_MetadataMap, Members: &m_MetadataMap, Type: smithy.ShapeTypeMap, Ext: &eCreateMemoryInput_metadata})
-var sCreateMemoryInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateMemoryInput_clientToken})
-var sCreateMemoryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMemoryOutput, Members: &mCreateMemoryOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMemoryOutput})
-var sCreateMemoryOutput_memory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memory", ID: &iCreateMemoryDetail, Members: &mCreateMemoryDetail, Type: smithy.ShapeTypeStructure, Ext: &eCreateMemoryOutput_memory})
-var sCreateSpaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSpaceRequest, Members: &mCreateSpaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSpaceRequest})
-var sCreateSpaceRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SpaceName, Type: smithy.ShapeTypeString, Ext: &eCreateSpaceRequest_name})
-var sCreateSpaceRequest_memoryStrategies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryStrategies", ID: &i_MemoryStrategyList, Members: &m_MemoryStrategyList, Type: smithy.ShapeTypeList, Ext: &eCreateSpaceRequest_memoryStrategies})
-var sCreateSpaceRequest_eventExpiryDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventExpiryDays", ID: &i_EventExpiryDays, Type: smithy.ShapeTypeInteger, Ext: &eCreateSpaceRequest_eventExpiryDays})
-var sCreateSpaceRequest_memoryExpiryDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryExpiryDays", ID: &i_MemoryExpiryDays, Type: smithy.ShapeTypeInteger, Ext: &eCreateSpaceRequest_memoryExpiryDays})
-var sCreateSpaceRequest_extractionModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extractionModelId", ID: &i_ExtractionModelId, Type: smithy.ShapeTypeString, Ext: &eCreateSpaceRequest_extractionModelId})
-var sCreateSpaceRequest_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateSpaceRequest_encryptionConfiguration})
-var sCreateSpaceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateSpaceRequest_tags})
-var sCreateSpaceRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateSpaceRequest_clientToken})
-var sCreateSpaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSpaceResponse, Members: &mCreateSpaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSpaceResponse})
-var sCreateSpaceResponse_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eCreateSpaceResponse_spaceId})
-var sCreateSpaceResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_SpaceArn, Type: smithy.ShapeTypeString, Ext: &eCreateSpaceResponse_arn})
-var sCreateSpaceResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SpaceName, Type: smithy.ShapeTypeString, Ext: &eCreateSpaceResponse_name})
-var sCreateSpaceResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSpaceStatus, Members: &mSpaceStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateSpaceResponse_status})
-var sCreateSpaceResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateSpaceResponse_createdAt})
-var sDeleteEventInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventInput, Members: &mDeleteEventInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEventInput})
-var sDeleteEventInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eDeleteEventInput_spaceId})
-var sDeleteEventInput_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &eDeleteEventInput_eventId})
-var sDeleteEventInput_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eDeleteEventInput_actorId})
-var sDeleteEventInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eDeleteEventInput_sessionId})
-var sDeleteEventOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEventOutput, Members: &mDeleteEventOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEventOutput})
-var sDeleteEventOutput_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &eDeleteEventOutput_eventId})
-var sDeleteMemoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMemoryInput, Members: &mDeleteMemoryInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMemoryInput})
-var sDeleteMemoryInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eDeleteMemoryInput_spaceId})
-var sDeleteMemoryInput_memoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryId", ID: &i_MemoryId, Type: smithy.ShapeTypeString, Ext: &eDeleteMemoryInput_memoryId})
-var sDeleteMemoryInput_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eDeleteMemoryInput_actorId})
-var sDeleteMemoryInput_strategyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strategyName", ID: &i_StrategyName, Type: smithy.ShapeTypeString, Ext: &eDeleteMemoryInput_strategyName})
-var sDeleteMemoryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMemoryOutput, Members: &mDeleteMemoryOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMemoryOutput})
-var sDeleteMemoryOutput_memoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryId", ID: &i_MemoryId, Type: smithy.ShapeTypeString, Ext: &eDeleteMemoryOutput_memoryId})
-var sDeleteSpaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSpaceRequest, Members: &mDeleteSpaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSpaceRequest})
-var sDeleteSpaceRequest_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eDeleteSpaceRequest_spaceId})
-var sDeleteSpaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSpaceResponse, Members: &mDeleteSpaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSpaceResponse})
-var sDeleteSpaceResponse_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eDeleteSpaceResponse_spaceId})
-var sDeleteSpaceResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSpaceStatus, Members: &mSpaceStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteSpaceResponse_status})
-var sGetEventInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventInput, Members: &mGetEventInput, Type: smithy.ShapeTypeStructure, Ext: &eGetEventInput})
-var sGetEventInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eGetEventInput_spaceId})
-var sGetEventInput_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_EventId, Type: smithy.ShapeTypeString, Ext: &eGetEventInput_eventId})
-var sGetEventInput_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eGetEventInput_actorId})
-var sGetEventInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eGetEventInput_sessionId})
-var sGetEventOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEventOutput, Members: &mGetEventOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetEventOutput})
-var sGetEventOutput_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &iEvent, Members: &mEvent, Type: smithy.ShapeTypeStructure, Ext: &eGetEventOutput_event})
-var sGetMemoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMemoryInput, Members: &mGetMemoryInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMemoryInput})
-var sGetMemoryInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eGetMemoryInput_spaceId})
-var sGetMemoryInput_memoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryId", ID: &i_MemoryId, Type: smithy.ShapeTypeString, Ext: &eGetMemoryInput_memoryId})
-var sGetMemoryInput_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eGetMemoryInput_actorId})
-var sGetMemoryInput_strategyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strategyName", ID: &i_StrategyName, Type: smithy.ShapeTypeString, Ext: &eGetMemoryInput_strategyName})
-var sGetMemoryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMemoryOutput, Members: &mGetMemoryOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMemoryOutput})
-var sGetMemoryOutput_memory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memory", ID: &iMemory, Members: &mMemory, Type: smithy.ShapeTypeStructure, Ext: &eGetMemoryOutput_memory})
-var sGetSpaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpaceRequest, Members: &mGetSpaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSpaceRequest})
-var sGetSpaceRequest_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eGetSpaceRequest_spaceId})
-var sGetSpaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSpaceResponse, Members: &mGetSpaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSpaceResponse})
-var sGetSpaceResponse_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eGetSpaceResponse_spaceId})
-var sGetSpaceResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_SpaceArn, Type: smithy.ShapeTypeString, Ext: &eGetSpaceResponse_arn})
-var sGetSpaceResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SpaceName, Type: smithy.ShapeTypeString, Ext: &eGetSpaceResponse_name})
-var sGetSpaceResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSpaceStatus, Members: &mSpaceStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetSpaceResponse_status})
-var sGetSpaceResponse_statusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetSpaceResponse_statusReason})
-var sGetSpaceResponse_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSpaceResponse_createdAt})
-var sGetSpaceResponse_memoryStrategies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryStrategies", ID: &i_MemoryStrategyList, Members: &m_MemoryStrategyList, Type: smithy.ShapeTypeList, Ext: &eGetSpaceResponse_memoryStrategies})
-var sGetSpaceResponse_eventExpiryDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventExpiryDays", ID: &i_EventExpiryDays, Type: smithy.ShapeTypeInteger, Ext: &eGetSpaceResponse_eventExpiryDays})
-var sGetSpaceResponse_memoryExpiryDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryExpiryDays", ID: &i_MemoryExpiryDays, Type: smithy.ShapeTypeInteger, Ext: &eGetSpaceResponse_memoryExpiryDays})
-var sGetSpaceResponse_extractionModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extractionModelId", ID: &i_ExtractionModelId, Type: smithy.ShapeTypeString, Ext: &eGetSpaceResponse_extractionModelId})
-var sGetSpaceResponse_encryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetSpaceResponse_encryptionConfiguration})
-var sListEventsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventsInput, Members: &mListEventsInput, Type: smithy.ShapeTypeStructure, Ext: &eListEventsInput})
-var sListEventsInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eListEventsInput_spaceId})
-var sListEventsInput_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eListEventsInput_actorId})
-var sListEventsInput_sessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionId", ID: &i_SessionId, Type: smithy.ShapeTypeString, Ext: &eListEventsInput_sessionId})
-var sListEventsInput_eventTimestampBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTimestampBefore", ID: &i_EventTimestamp, Traits: &t4, Type: smithy.ShapeTypeTimestamp, Ext: &eListEventsInput_eventTimestampBefore})
-var sListEventsInput_eventTimestampAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTimestampAfter", ID: &i_EventTimestamp, Traits: &t4, Type: smithy.ShapeTypeTimestamp, Ext: &eListEventsInput_eventTimestampAfter})
-var sListEventsInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListEventsInput_sortOrder})
-var sListEventsInput_metadataFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadataFilters", ID: &i_MetadataMap, Members: &m_MetadataMap, Type: smithy.ShapeTypeMap, Ext: &eListEventsInput_metadataFilters})
-var sListEventsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListEventsInput_maxResults})
-var sListEventsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListEventsInput_nextToken})
-var sListEventsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEventsOutput, Members: &mListEventsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEventsOutput})
-var sListEventsOutput_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_EventSummaryList, Members: &m_EventSummaryList, Type: smithy.ShapeTypeList, Ext: &eListEventsOutput_events})
-var sListEventsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListEventsOutput_nextToken})
-var sListMemoriesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMemoriesInput, Members: &mListMemoriesInput, Type: smithy.ShapeTypeStructure, Ext: &eListMemoriesInput})
-var sListMemoriesInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eListMemoriesInput_spaceId})
-var sListMemoriesInput_memoryStrategies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryStrategies", ID: &i_StrategySelectorList, Members: &m_StrategySelectorList, Type: smithy.ShapeTypeList, Ext: &eListMemoriesInput_memoryStrategies})
-var sListMemoriesInput_actorIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorIds", ID: &i_ActorIdList, Members: &m_ActorIdList, Type: smithy.ShapeTypeList, Ext: &eListMemoriesInput_actorIds})
-var sListMemoriesInput_sessionIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionIds", ID: &i_SessionIdList, Members: &m_SessionIdList, Type: smithy.ShapeTypeList, Ext: &eListMemoriesInput_sessionIds})
-var sListMemoriesInput_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iMemorySortField, Members: &mMemorySortField, Type: smithy.ShapeTypeEnum, Ext: &eListMemoriesInput_sortBy})
-var sListMemoriesInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eListMemoriesInput_sortOrder})
-var sListMemoriesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListMemoriesInput_maxResults})
-var sListMemoriesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListMemoriesInput_nextToken})
-var sListMemoriesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMemoriesOutput, Members: &mListMemoriesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMemoriesOutput})
-var sListMemoriesOutput_memories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memories", ID: &i_MemoryListSummaryList, Members: &m_MemoryListSummaryList, Type: smithy.ShapeTypeList, Ext: &eListMemoriesOutput_memories})
-var sListMemoriesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListMemoriesOutput_nextToken})
-var sListSpacesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSpacesRequest, Members: &mListSpacesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSpacesRequest})
-var sListSpacesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListSpacesRequest_maxResults})
-var sListSpacesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSpacesRequest_nextToken})
-var sListSpacesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSpacesResponse, Members: &mListSpacesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSpacesResponse})
-var sListSpacesResponse_spaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaces", ID: &i_SpaceSummaryList, Members: &m_SpaceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListSpacesResponse_spaces})
-var sListSpacesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSpacesResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_SpaceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sSearchEventsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchEventsInput, Members: &mSearchEventsInput, Type: smithy.ShapeTypeStructure, Ext: &eSearchEventsInput})
-var sSearchEventsInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eSearchEventsInput_spaceId})
-var sSearchEventsInput_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eSearchEventsInput_actorId})
-var sSearchEventsInput_sessionIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionIds", ID: &i_SessionIdList, Members: &m_SessionIdList, Type: smithy.ShapeTypeList, Ext: &eSearchEventsInput_sessionIds})
-var sSearchEventsInput_query = smithy.NewStaticSchema(smithy.StaticSchema{Member: "query", ID: &i_SearchQuery, Traits: &t1, Type: smithy.ShapeTypeDocument, Ext: &eSearchEventsInput_query})
-var sSearchEventsInput_sort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sort", ID: &i_SearchSort, Traits: &t1, Type: smithy.ShapeTypeDocument, Ext: &eSearchEventsInput_sort})
-var sSearchEventsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchEventsInput_maxResults})
-var sSearchEventsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eSearchEventsInput_nextToken})
-var sSearchEventsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchEventsOutput, Members: &mSearchEventsOutput, Type: smithy.ShapeTypeStructure, Ext: &eSearchEventsOutput})
-var sSearchEventsOutput_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_EventSearchSummaryList, Members: &m_EventSearchSummaryList, Type: smithy.ShapeTypeList, Ext: &eSearchEventsOutput_events})
-var sSearchEventsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eSearchEventsOutput_nextToken})
-var sSearchMemoriesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchMemoriesInput, Members: &mSearchMemoriesInput, Type: smithy.ShapeTypeStructure, Ext: &eSearchMemoriesInput})
-var sSearchMemoriesInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eSearchMemoriesInput_spaceId})
-var sSearchMemoriesInput_memoryStrategies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryStrategies", ID: &i_StrategySelectorList, Members: &m_StrategySelectorList, Type: smithy.ShapeTypeList, Ext: &eSearchMemoriesInput_memoryStrategies})
-var sSearchMemoriesInput_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eSearchMemoriesInput_actorId})
-var sSearchMemoriesInput_query = smithy.NewStaticSchema(smithy.StaticSchema{Member: "query", ID: &i_SearchQuery, Traits: &t1, Type: smithy.ShapeTypeDocument, Ext: &eSearchMemoriesInput_query})
-var sSearchMemoriesInput_sort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sort", ID: &i_SearchSort, Traits: &t1, Type: smithy.ShapeTypeDocument, Ext: &eSearchMemoriesInput_sort})
-var sSearchMemoriesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchMemoriesInput_maxResults})
-var sSearchMemoriesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eSearchMemoriesInput_nextToken})
-var sSearchMemoriesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchMemoriesOutput, Members: &mSearchMemoriesOutput, Type: smithy.ShapeTypeStructure, Ext: &eSearchMemoriesOutput})
-var sSearchMemoriesOutput_memories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memories", ID: &i_MemorySearchSummaryList, Members: &m_MemorySearchSummaryList, Type: smithy.ShapeTypeList, Ext: &eSearchMemoriesOutput_memories})
-var sSearchMemoriesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eSearchMemoriesOutput_nextToken})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_SpaceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_SpaceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateMemoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMemoryInput, Members: &mUpdateMemoryInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMemoryInput})
-var sUpdateMemoryInput_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eUpdateMemoryInput_spaceId})
-var sUpdateMemoryInput_memoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryId", ID: &i_MemoryId, Type: smithy.ShapeTypeString, Ext: &eUpdateMemoryInput_memoryId})
-var sUpdateMemoryInput_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_MemoryUpdateContent, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateMemoryInput_content})
-var sUpdateMemoryInput_metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadata", ID: &i_MetadataMap, Members: &m_MetadataMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateMemoryInput_metadata})
-var sUpdateMemoryInput_metadataMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metadataMode", ID: &iMetadataMode, Members: &mMetadataMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMemoryInput_metadataMode})
-var sUpdateMemoryInput_actorId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actorId", ID: &i_ActorId, Type: smithy.ShapeTypeString, Ext: &eUpdateMemoryInput_actorId})
-var sUpdateMemoryInput_strategyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strategyName", ID: &i_StrategyName, Type: smithy.ShapeTypeString, Ext: &eUpdateMemoryInput_strategyName})
-var sUpdateMemoryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMemoryOutput, Members: &mUpdateMemoryOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMemoryOutput})
-var sUpdateMemoryOutput_memory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memory", ID: &iMemory, Members: &mMemory, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMemoryOutput_memory})
-var sUpdateSpaceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSpaceRequest, Members: &mUpdateSpaceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSpaceRequest})
-var sUpdateSpaceRequest_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eUpdateSpaceRequest_spaceId})
-var sUpdateSpaceRequest_memoryStrategies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryStrategies", ID: &i_MemoryStrategyList, Members: &m_MemoryStrategyList, Type: smithy.ShapeTypeList, Ext: &eUpdateSpaceRequest_memoryStrategies})
-var sUpdateSpaceRequest_eventExpiryDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventExpiryDays", ID: &i_EventExpiryDays, Type: smithy.ShapeTypeInteger, Ext: &eUpdateSpaceRequest_eventExpiryDays})
-var sUpdateSpaceRequest_memoryExpiryDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "memoryExpiryDays", ID: &i_MemoryExpiryDays, Type: smithy.ShapeTypeInteger, Ext: &eUpdateSpaceRequest_memoryExpiryDays})
-var sUpdateSpaceRequest_extractionModelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extractionModelId", ID: &i_ExtractionModelId, Type: smithy.ShapeTypeString, Ext: &eUpdateSpaceRequest_extractionModelId})
-var sUpdateSpaceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSpaceResponse, Members: &mUpdateSpaceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSpaceResponse})
-var sUpdateSpaceResponse_spaceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spaceId", ID: &i_SpaceId, Type: smithy.ShapeTypeString, Ext: &eUpdateSpaceResponse_spaceId})
-var sUpdateSpaceResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iSpaceStatus, Members: &mSpaceStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSpaceResponse_status})
-
-var BatchGetEvent = &sBatchGetEvent
-
-var CreateEvent = &sCreateEvent
-
-var CreateMemory = &sCreateMemory
-
-var CreateSpace = &sCreateSpace
-
-var DeleteEvent = &sDeleteEvent
-
-var DeleteMemory = &sDeleteMemory
-
-var DeleteSpace = &sDeleteSpace
-
-var GetEvent = &sGetEvent
-
-var GetMemory = &sGetMemory
-
-var GetSpace = &sGetSpace
-
-var ListEvents = &sListEvents
-
-var ListMemories = &sListMemories
-
-var ListSpaces = &sListSpaces
-
-var ListTagsForResource = &sListTagsForResource
-
-var SearchEvents = &sSearchEvents
-
-var SearchMemories = &sSearchMemories
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateMemory = &sUpdateMemory
-
-var UpdateSpace = &sUpdateSpace
-
-var _OpenSearchMemory = &s_OpenSearchMemory
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _ActorId = &s_ActorId
-
-var _ActorIdList = &s_ActorIdList
-var _ActorIdList_member = &s_ActorIdList_member
-
-var BatchGetEventError = &sBatchGetEventError
-var BatchGetEventError_eventId = &sBatchGetEventError_eventId
-var BatchGetEventError_errorCode = &sBatchGetEventError_errorCode
-var BatchGetEventError_message = &sBatchGetEventError_message
-
-var BatchGetEventErrorCode = &sBatchGetEventErrorCode
-var BatchGetEventErrorCode_RESOURCE_NOT_FOUND = &sBatchGetEventErrorCode_RESOURCE_NOT_FOUND
-var BatchGetEventErrorCode_THROTTLING = &sBatchGetEventErrorCode_THROTTLING
-var BatchGetEventErrorCode_ACCESS_DENIED = &sBatchGetEventErrorCode_ACCESS_DENIED
-var BatchGetEventErrorCode_INTERNAL_SERVER = &sBatchGetEventErrorCode_INTERNAL_SERVER
-
-var _BatchGetEventErrorList = &s_BatchGetEventErrorList
-var _BatchGetEventErrorList_member = &s_BatchGetEventErrorList_member
-
-var _BatchGetEventIdList = &s_BatchGetEventIdList
-var _BatchGetEventIdList_member = &s_BatchGetEventIdList_member
-
-var BlobContentType = &sBlobContentType
-var BlobContentType_PDF = &sBlobContentType_PDF
-var BlobContentType_PNG = &sBlobContentType_PNG
-var BlobContentType_JPEG = &sBlobContentType_JPEG
-
-var BlobPayload = &sBlobPayload
-var BlobPayload_contentType = &sBlobPayload_contentType
-var BlobPayload_source = &sBlobPayload_source
-
-var BlobSource = &sBlobSource
-var BlobSource_s3Location = &sBlobSource_s3Location
-
-var _ClientToken = &s_ClientToken
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var ConversationalPayload = &sConversationalPayload
-var ConversationalPayload_unified = &sConversationalPayload_unified
-
-var _CreateMemoryContent = &s_CreateMemoryContent
-
-var CreateMemoryDetail = &sCreateMemoryDetail
-var CreateMemoryDetail_memoryId = &sCreateMemoryDetail_memoryId
-var CreateMemoryDetail_spaceId = &sCreateMemoryDetail_spaceId
-var CreateMemoryDetail_name = &sCreateMemoryDetail_name
-var CreateMemoryDetail_actorId = &sCreateMemoryDetail_actorId
-var CreateMemoryDetail_sessionId = &sCreateMemoryDetail_sessionId
-
-var EncryptionConfiguration = &sEncryptionConfiguration
-var EncryptionConfiguration_kmsKeyArn = &sEncryptionConfiguration_kmsKeyArn
-
-var Event = &sEvent
-var Event_eventId = &sEvent_eventId
-var Event_spaceId = &sEvent_spaceId
-var Event_actorId = &sEvent_actorId
-var Event_sessionId = &sEvent_sessionId
-var Event_payload = &sEvent_payload
-var Event_metadata = &sEvent_metadata
-var Event_eventTimestamp = &sEvent_eventTimestamp
-
-var EventDetail = &sEventDetail
-var EventDetail_eventId = &sEventDetail_eventId
-var EventDetail_spaceId = &sEventDetail_spaceId
-var EventDetail_actorId = &sEventDetail_actorId
-var EventDetail_sessionId = &sEventDetail_sessionId
-var EventDetail_eventTimestamp = &sEventDetail_eventTimestamp
-
-var _EventExpiryDays = &s_EventExpiryDays
-
-var _EventId = &s_EventId
-
-var _EventList = &s_EventList
-var _EventList_member = &s_EventList_member
-
-var EventPayload = &sEventPayload
-var EventPayload_conversational = &sEventPayload_conversational
-var EventPayload_structuredData = &sEventPayload_structuredData
-var EventPayload_blob = &sEventPayload_blob
-
-var EventSearchSummary = &sEventSearchSummary
-var EventSearchSummary_eventId = &sEventSearchSummary_eventId
-var EventSearchSummary_score = &sEventSearchSummary_score
-var EventSearchSummary_systemMetadata = &sEventSearchSummary_systemMetadata
-var EventSearchSummary_metadata = &sEventSearchSummary_metadata
-var EventSearchSummary_matchedContent = &sEventSearchSummary_matchedContent
-
-var _EventSearchSummaryList = &s_EventSearchSummaryList
-var _EventSearchSummaryList_member = &s_EventSearchSummaryList_member
-
-var EventSummary = &sEventSummary
-var EventSummary_eventId = &sEventSummary_eventId
-var EventSummary_metadata = &sEventSummary_metadata
-var EventSummary_eventTimestamp = &sEventSummary_eventTimestamp
-
-var _EventSummaryList = &s_EventSummaryList
-var _EventSummaryList_member = &s_EventSummaryList_member
-
-var _EventTimestamp = &s_EventTimestamp
-
-var _ExtractionModelId = &s_ExtractionModelId
-
-var _ExtractionPrompt = &s_ExtractionPrompt
-
-var _IdleTimeoutSeconds = &s_IdleTimeoutSeconds
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _MaxResults = &s_MaxResults
-
-var Memory = &sMemory
-var Memory_memoryId = &sMemory_memoryId
-var Memory_memoryType = &sMemory_memoryType
-var Memory_strategyName = &sMemory_strategyName
-var Memory_content = &sMemory_content
-var Memory_systemMetadata = &sMemory_systemMetadata
-var Memory_metadata = &sMemory_metadata
-
-var _MemoryExpiryDays = &s_MemoryExpiryDays
-
-var _MemoryId = &s_MemoryId
-
-var MemoryListSummary = &sMemoryListSummary
-var MemoryListSummary_memoryId = &sMemoryListSummary_memoryId
-var MemoryListSummary_memoryType = &sMemoryListSummary_memoryType
-var MemoryListSummary_strategyName = &sMemoryListSummary_strategyName
-var MemoryListSummary_systemMetadata = &sMemoryListSummary_systemMetadata
-var MemoryListSummary_metadata = &sMemoryListSummary_metadata
-
-var _MemoryListSummaryList = &s_MemoryListSummaryList
-var _MemoryListSummaryList_member = &s_MemoryListSummaryList_member
-
-var MemorySearchSummary = &sMemorySearchSummary
-var MemorySearchSummary_memoryId = &sMemorySearchSummary_memoryId
-var MemorySearchSummary_memoryType = &sMemorySearchSummary_memoryType
-var MemorySearchSummary_strategyName = &sMemorySearchSummary_strategyName
-var MemorySearchSummary_content = &sMemorySearchSummary_content
-var MemorySearchSummary_score = &sMemorySearchSummary_score
-var MemorySearchSummary_systemMetadata = &sMemorySearchSummary_systemMetadata
-var MemorySearchSummary_metadata = &sMemorySearchSummary_metadata
-var MemorySearchSummary_sourceEventIds = &sMemorySearchSummary_sourceEventIds
-
-var _MemorySearchSummaryList = &s_MemorySearchSummaryList
-var _MemorySearchSummaryList_member = &s_MemorySearchSummaryList_member
-
-var MemorySortField = &sMemorySortField
-var MemorySortField_CREATED_AT = &sMemorySortField_CREATED_AT
-var MemorySortField_UPDATED_AT = &sMemorySortField_UPDATED_AT
-
-var MemoryStrategy = &sMemoryStrategy
-var MemoryStrategy_type = &sMemoryStrategy_type
-var MemoryStrategy_name = &sMemoryStrategy_name
-var MemoryStrategy_description = &sMemoryStrategy_description
-var MemoryStrategy_configuration = &sMemoryStrategy_configuration
-
-var MemoryStrategyConfiguration = &sMemoryStrategyConfiguration
-var MemoryStrategyConfiguration_extractionPrompt = &sMemoryStrategyConfiguration_extractionPrompt
-var MemoryStrategyConfiguration_extractEveryNMessages = &sMemoryStrategyConfiguration_extractEveryNMessages
-var MemoryStrategyConfiguration_extractEveryNTokens = &sMemoryStrategyConfiguration_extractEveryNTokens
-var MemoryStrategyConfiguration_idleTimeoutSeconds = &sMemoryStrategyConfiguration_idleTimeoutSeconds
-var MemoryStrategyConfiguration_extractionSeedTopK = &sMemoryStrategyConfiguration_extractionSeedTopK
-var MemoryStrategyConfiguration_extractionSeedRecentN = &sMemoryStrategyConfiguration_extractionSeedRecentN
-var MemoryStrategyConfiguration_consolidationEnabled = &sMemoryStrategyConfiguration_consolidationEnabled
-
-var _MemoryStrategyDescription = &s_MemoryStrategyDescription
-
-var _MemoryStrategyList = &s_MemoryStrategyList
-var _MemoryStrategyList_member = &s_MemoryStrategyList_member
-
-var _MemoryStrategyName = &s_MemoryStrategyName
-
-var MemoryStrategyType = &sMemoryStrategyType
-var MemoryStrategyType_SEMANTIC = &sMemoryStrategyType_SEMANTIC
-var MemoryStrategyType_SUMMARY = &sMemoryStrategyType_SUMMARY
-var MemoryStrategyType_CUSTOM = &sMemoryStrategyType_CUSTOM
-
-var MemoryType = &sMemoryType
-var MemoryType_SEMANTIC = &sMemoryType_SEMANTIC
-var MemoryType_SUMMARY = &sMemoryType_SUMMARY
-var MemoryType_CUSTOM = &sMemoryType_CUSTOM
-
-var _MemoryUpdateContent = &s_MemoryUpdateContent
-
-var Message = &sMessage
-var Message_role = &sMessage_role
-var Message_content = &sMessage_content
-
-var MessageContent = &sMessageContent
-var MessageContent_text = &sMessageContent_text
-
-var _MessageList = &s_MessageList
-var _MessageList_member = &s_MessageList_member
-
-var MessageRole = &sMessageRole
-var MessageRole_USER = &sMessageRole_USER
-var MessageRole_ASSISTANT = &sMessageRole_ASSISTANT
-var MessageRole_SYSTEM = &sMessageRole_SYSTEM
-
-var _MessageText = &s_MessageText
-
-var _MetadataKey = &s_MetadataKey
-
-var _MetadataMap = &s_MetadataMap
-var _MetadataMap_key = &s_MetadataMap_key
-var _MetadataMap_value = &s_MetadataMap_value
-
-var MetadataMode = &sMetadataMode
-var MetadataMode_REPLACE = &sMetadataMode_REPLACE
-var MetadataMode_MERGE = &sMetadataMode_MERGE
-
-var _MetadataValue = &s_MetadataValue
-
-var _NextToken = &s_NextToken
-
-var _PaginationToken = &s_PaginationToken
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var S3Location = &sS3Location
-var S3Location_uri = &sS3Location_uri
-
-var _SearchQuery = &s_SearchQuery
-
-var _SearchSort = &s_SearchSort
-
-var _SeedMemoryCount = &s_SeedMemoryCount
-
-var _SensitiveContent = &s_SensitiveContent
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-
-var _SessionId = &s_SessionId
-
-var _SessionIdList = &s_SessionIdList
-var _SessionIdList_member = &s_SessionIdList_member
-
-var SortOrder = &sSortOrder
-var SortOrder_ASC = &sSortOrder_ASC
-var SortOrder_DESC = &sSortOrder_DESC
-
-var _SourceEventIdList = &s_SourceEventIdList
-var _SourceEventIdList_member = &s_SourceEventIdList_member
-
-var _SpaceArn = &s_SpaceArn
-
-var _SpaceId = &s_SpaceId
-
-var _SpaceName = &s_SpaceName
-
-var SpaceStatus = &sSpaceStatus
-var SpaceStatus_CREATING = &sSpaceStatus_CREATING
-var SpaceStatus_ACTIVE = &sSpaceStatus_ACTIVE
-var SpaceStatus_UPDATING = &sSpaceStatus_UPDATING
-var SpaceStatus_DELETING = &sSpaceStatus_DELETING
-var SpaceStatus_DELETED = &sSpaceStatus_DELETED
-var SpaceStatus_FAILED = &sSpaceStatus_FAILED
-
-var SpaceSummary = &sSpaceSummary
-var SpaceSummary_spaceId = &sSpaceSummary_spaceId
-var SpaceSummary_arn = &sSpaceSummary_arn
-var SpaceSummary_name = &sSpaceSummary_name
-var SpaceSummary_status = &sSpaceSummary_status
-var SpaceSummary_createdAt = &sSpaceSummary_createdAt
-
-var _SpaceSummaryList = &s_SpaceSummaryList
-var _SpaceSummaryList_member = &s_SpaceSummaryList_member
-
-var _StrategyName = &s_StrategyName
-
-var _StrategyNameList = &s_StrategyNameList
-var _StrategyNameList_member = &s_StrategyNameList_member
-
-var StrategySelector = &sStrategySelector
-var StrategySelector_memoryType = &sStrategySelector_memoryType
-var StrategySelector_memoryStrategyNames = &sStrategySelector_memoryStrategyNames
-
-var _StrategySelectorList = &s_StrategySelectorList
-var _StrategySelectorList_member = &s_StrategySelectorList_member
-
-var StructuredDataPayload = &sStructuredDataPayload
-var StructuredDataPayload_source = &sStructuredDataPayload_source
-
-var StructuredDataSource = &sStructuredDataSource
-var StructuredDataSource_json = &sStructuredDataSource_json
-
-var SystemMetadata = &sSystemMetadata
-var SystemMetadata_actorId = &sSystemMetadata_actorId
-var SystemMetadata_sessionId = &sSystemMetadata_sessionId
-var SystemMetadata_createdAt = &sSystemMetadata_createdAt
-var SystemMetadata_updatedAt = &sSystemMetadata_updatedAt
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var _Timestamp = &s_Timestamp
-
-var _TokenCount = &s_TokenCount
-
-var _TriggerEveryNMessages = &s_TriggerEveryNMessages
-
-var UnifiedConversational = &sUnifiedConversational
-var UnifiedConversational_source = &sUnifiedConversational_source
-
-var UnifiedConversationalObject = &sUnifiedConversationalObject
-var UnifiedConversationalObject_messages = &sUnifiedConversationalObject_messages
-
-var UnifiedConversationalSource = &sUnifiedConversationalSource
-var UnifiedConversationalSource_object = &sUnifiedConversationalSource_object
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_DISALLOWED_QUERY_TYPE = &sValidationExceptionReason_DISALLOWED_QUERY_TYPE
-var ValidationExceptionReason_NON_FILTERABLE_FIELD = &sValidationExceptionReason_NON_FILTERABLE_FIELD
-var ValidationExceptionReason_UNKNOWN_FIELD = &sValidationExceptionReason_UNKNOWN_FIELD
-var ValidationExceptionReason_FIELD_INDEX_MISMATCH = &sValidationExceptionReason_FIELD_INDEX_MISMATCH
-var ValidationExceptionReason_QUERY_NESTING_TOO_DEEP = &sValidationExceptionReason_QUERY_NESTING_TOO_DEEP
-var ValidationExceptionReason_UNBOUNDED_PATTERN = &sValidationExceptionReason_UNBOUNDED_PATTERN
-var ValidationExceptionReason_QUERY_BODY_TOO_LARGE = &sValidationExceptionReason_QUERY_BODY_TOO_LARGE
-var ValidationExceptionReason_MALFORMED_QUERY_BODY = &sValidationExceptionReason_MALFORMED_QUERY_BODY
-var ValidationExceptionReason_INVALID_NEXT_TOKEN = &sValidationExceptionReason_INVALID_NEXT_TOKEN
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_UNSUPPORTED_PARAMETER = &sValidationExceptionReason_UNSUPPORTED_PARAMETER
-var ValidationExceptionReason_UNSUPPORTED_FIELD = &sValidationExceptionReason_UNSUPPORTED_FIELD
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var BatchGetEventInput = &sBatchGetEventInput
-var BatchGetEventInput_spaceId = &sBatchGetEventInput_spaceId
-var BatchGetEventInput_actorId = &sBatchGetEventInput_actorId
-var BatchGetEventInput_sessionId = &sBatchGetEventInput_sessionId
-var BatchGetEventInput_eventIds = &sBatchGetEventInput_eventIds
-
-var BatchGetEventOutput = &sBatchGetEventOutput
-var BatchGetEventOutput_events = &sBatchGetEventOutput_events
-var BatchGetEventOutput_errors = &sBatchGetEventOutput_errors
-
-var CreateEventInput = &sCreateEventInput
-var CreateEventInput_spaceId = &sCreateEventInput_spaceId
-var CreateEventInput_actorId = &sCreateEventInput_actorId
-var CreateEventInput_sessionId = &sCreateEventInput_sessionId
-var CreateEventInput_eventTimestamp = &sCreateEventInput_eventTimestamp
-var CreateEventInput_payload = &sCreateEventInput_payload
-var CreateEventInput_metadata = &sCreateEventInput_metadata
-var CreateEventInput_clientToken = &sCreateEventInput_clientToken
-var CreateEventInput_infer = &sCreateEventInput_infer
-
-var CreateEventOutput = &sCreateEventOutput
-var CreateEventOutput_event = &sCreateEventOutput_event
-
-var CreateMemoryInput = &sCreateMemoryInput
-var CreateMemoryInput_spaceId = &sCreateMemoryInput_spaceId
-var CreateMemoryInput_name = &sCreateMemoryInput_name
-var CreateMemoryInput_content = &sCreateMemoryInput_content
-var CreateMemoryInput_actorId = &sCreateMemoryInput_actorId
-var CreateMemoryInput_sessionId = &sCreateMemoryInput_sessionId
-var CreateMemoryInput_metadata = &sCreateMemoryInput_metadata
-var CreateMemoryInput_clientToken = &sCreateMemoryInput_clientToken
-
-var CreateMemoryOutput = &sCreateMemoryOutput
-var CreateMemoryOutput_memory = &sCreateMemoryOutput_memory
-
-var CreateSpaceRequest = &sCreateSpaceRequest
-var CreateSpaceRequest_name = &sCreateSpaceRequest_name
-var CreateSpaceRequest_memoryStrategies = &sCreateSpaceRequest_memoryStrategies
-var CreateSpaceRequest_eventExpiryDays = &sCreateSpaceRequest_eventExpiryDays
-var CreateSpaceRequest_memoryExpiryDays = &sCreateSpaceRequest_memoryExpiryDays
-var CreateSpaceRequest_extractionModelId = &sCreateSpaceRequest_extractionModelId
-var CreateSpaceRequest_encryptionConfiguration = &sCreateSpaceRequest_encryptionConfiguration
-var CreateSpaceRequest_tags = &sCreateSpaceRequest_tags
-var CreateSpaceRequest_clientToken = &sCreateSpaceRequest_clientToken
-
-var CreateSpaceResponse = &sCreateSpaceResponse
-var CreateSpaceResponse_spaceId = &sCreateSpaceResponse_spaceId
-var CreateSpaceResponse_arn = &sCreateSpaceResponse_arn
-var CreateSpaceResponse_name = &sCreateSpaceResponse_name
-var CreateSpaceResponse_status = &sCreateSpaceResponse_status
-var CreateSpaceResponse_createdAt = &sCreateSpaceResponse_createdAt
-
-var DeleteEventInput = &sDeleteEventInput
-var DeleteEventInput_spaceId = &sDeleteEventInput_spaceId
-var DeleteEventInput_eventId = &sDeleteEventInput_eventId
-var DeleteEventInput_actorId = &sDeleteEventInput_actorId
-var DeleteEventInput_sessionId = &sDeleteEventInput_sessionId
-
-var DeleteEventOutput = &sDeleteEventOutput
-var DeleteEventOutput_eventId = &sDeleteEventOutput_eventId
-
-var DeleteMemoryInput = &sDeleteMemoryInput
-var DeleteMemoryInput_spaceId = &sDeleteMemoryInput_spaceId
-var DeleteMemoryInput_memoryId = &sDeleteMemoryInput_memoryId
-var DeleteMemoryInput_actorId = &sDeleteMemoryInput_actorId
-var DeleteMemoryInput_strategyName = &sDeleteMemoryInput_strategyName
-
-var DeleteMemoryOutput = &sDeleteMemoryOutput
-var DeleteMemoryOutput_memoryId = &sDeleteMemoryOutput_memoryId
-
-var DeleteSpaceRequest = &sDeleteSpaceRequest
-var DeleteSpaceRequest_spaceId = &sDeleteSpaceRequest_spaceId
-
-var DeleteSpaceResponse = &sDeleteSpaceResponse
-var DeleteSpaceResponse_spaceId = &sDeleteSpaceResponse_spaceId
-var DeleteSpaceResponse_status = &sDeleteSpaceResponse_status
-
-var GetEventInput = &sGetEventInput
-var GetEventInput_spaceId = &sGetEventInput_spaceId
-var GetEventInput_eventId = &sGetEventInput_eventId
-var GetEventInput_actorId = &sGetEventInput_actorId
-var GetEventInput_sessionId = &sGetEventInput_sessionId
-
-var GetEventOutput = &sGetEventOutput
-var GetEventOutput_event = &sGetEventOutput_event
-
-var GetMemoryInput = &sGetMemoryInput
-var GetMemoryInput_spaceId = &sGetMemoryInput_spaceId
-var GetMemoryInput_memoryId = &sGetMemoryInput_memoryId
-var GetMemoryInput_actorId = &sGetMemoryInput_actorId
-var GetMemoryInput_strategyName = &sGetMemoryInput_strategyName
-
-var GetMemoryOutput = &sGetMemoryOutput
-var GetMemoryOutput_memory = &sGetMemoryOutput_memory
-
-var GetSpaceRequest = &sGetSpaceRequest
-var GetSpaceRequest_spaceId = &sGetSpaceRequest_spaceId
-
-var GetSpaceResponse = &sGetSpaceResponse
-var GetSpaceResponse_spaceId = &sGetSpaceResponse_spaceId
-var GetSpaceResponse_arn = &sGetSpaceResponse_arn
-var GetSpaceResponse_name = &sGetSpaceResponse_name
-var GetSpaceResponse_status = &sGetSpaceResponse_status
-var GetSpaceResponse_statusReason = &sGetSpaceResponse_statusReason
-var GetSpaceResponse_createdAt = &sGetSpaceResponse_createdAt
-var GetSpaceResponse_memoryStrategies = &sGetSpaceResponse_memoryStrategies
-var GetSpaceResponse_eventExpiryDays = &sGetSpaceResponse_eventExpiryDays
-var GetSpaceResponse_memoryExpiryDays = &sGetSpaceResponse_memoryExpiryDays
-var GetSpaceResponse_extractionModelId = &sGetSpaceResponse_extractionModelId
-var GetSpaceResponse_encryptionConfiguration = &sGetSpaceResponse_encryptionConfiguration
-
-var ListEventsInput = &sListEventsInput
-var ListEventsInput_spaceId = &sListEventsInput_spaceId
-var ListEventsInput_actorId = &sListEventsInput_actorId
-var ListEventsInput_sessionId = &sListEventsInput_sessionId
-var ListEventsInput_eventTimestampBefore = &sListEventsInput_eventTimestampBefore
-var ListEventsInput_eventTimestampAfter = &sListEventsInput_eventTimestampAfter
-var ListEventsInput_sortOrder = &sListEventsInput_sortOrder
-var ListEventsInput_metadataFilters = &sListEventsInput_metadataFilters
-var ListEventsInput_maxResults = &sListEventsInput_maxResults
-var ListEventsInput_nextToken = &sListEventsInput_nextToken
-
-var ListEventsOutput = &sListEventsOutput
-var ListEventsOutput_events = &sListEventsOutput_events
-var ListEventsOutput_nextToken = &sListEventsOutput_nextToken
-
-var ListMemoriesInput = &sListMemoriesInput
-var ListMemoriesInput_spaceId = &sListMemoriesInput_spaceId
-var ListMemoriesInput_memoryStrategies = &sListMemoriesInput_memoryStrategies
-var ListMemoriesInput_actorIds = &sListMemoriesInput_actorIds
-var ListMemoriesInput_sessionIds = &sListMemoriesInput_sessionIds
-var ListMemoriesInput_sortBy = &sListMemoriesInput_sortBy
-var ListMemoriesInput_sortOrder = &sListMemoriesInput_sortOrder
-var ListMemoriesInput_maxResults = &sListMemoriesInput_maxResults
-var ListMemoriesInput_nextToken = &sListMemoriesInput_nextToken
-
-var ListMemoriesOutput = &sListMemoriesOutput
-var ListMemoriesOutput_memories = &sListMemoriesOutput_memories
-var ListMemoriesOutput_nextToken = &sListMemoriesOutput_nextToken
-
-var ListSpacesRequest = &sListSpacesRequest
-var ListSpacesRequest_maxResults = &sListSpacesRequest_maxResults
-var ListSpacesRequest_nextToken = &sListSpacesRequest_nextToken
-
-var ListSpacesResponse = &sListSpacesResponse
-var ListSpacesResponse_spaces = &sListSpacesResponse_spaces
-var ListSpacesResponse_nextToken = &sListSpacesResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var SearchEventsInput = &sSearchEventsInput
-var SearchEventsInput_spaceId = &sSearchEventsInput_spaceId
-var SearchEventsInput_actorId = &sSearchEventsInput_actorId
-var SearchEventsInput_sessionIds = &sSearchEventsInput_sessionIds
-var SearchEventsInput_query = &sSearchEventsInput_query
-var SearchEventsInput_sort = &sSearchEventsInput_sort
-var SearchEventsInput_maxResults = &sSearchEventsInput_maxResults
-var SearchEventsInput_nextToken = &sSearchEventsInput_nextToken
-
-var SearchEventsOutput = &sSearchEventsOutput
-var SearchEventsOutput_events = &sSearchEventsOutput_events
-var SearchEventsOutput_nextToken = &sSearchEventsOutput_nextToken
-
-var SearchMemoriesInput = &sSearchMemoriesInput
-var SearchMemoriesInput_spaceId = &sSearchMemoriesInput_spaceId
-var SearchMemoriesInput_memoryStrategies = &sSearchMemoriesInput_memoryStrategies
-var SearchMemoriesInput_actorId = &sSearchMemoriesInput_actorId
-var SearchMemoriesInput_query = &sSearchMemoriesInput_query
-var SearchMemoriesInput_sort = &sSearchMemoriesInput_sort
-var SearchMemoriesInput_maxResults = &sSearchMemoriesInput_maxResults
-var SearchMemoriesInput_nextToken = &sSearchMemoriesInput_nextToken
-
-var SearchMemoriesOutput = &sSearchMemoriesOutput
-var SearchMemoriesOutput_memories = &sSearchMemoriesOutput_memories
-var SearchMemoriesOutput_nextToken = &sSearchMemoriesOutput_nextToken
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateMemoryInput = &sUpdateMemoryInput
-var UpdateMemoryInput_spaceId = &sUpdateMemoryInput_spaceId
-var UpdateMemoryInput_memoryId = &sUpdateMemoryInput_memoryId
-var UpdateMemoryInput_content = &sUpdateMemoryInput_content
-var UpdateMemoryInput_metadata = &sUpdateMemoryInput_metadata
-var UpdateMemoryInput_metadataMode = &sUpdateMemoryInput_metadataMode
-var UpdateMemoryInput_actorId = &sUpdateMemoryInput_actorId
-var UpdateMemoryInput_strategyName = &sUpdateMemoryInput_strategyName
-
-var UpdateMemoryOutput = &sUpdateMemoryOutput
-var UpdateMemoryOutput_memory = &sUpdateMemoryOutput_memory
-
-var UpdateSpaceRequest = &sUpdateSpaceRequest
-var UpdateSpaceRequest_spaceId = &sUpdateSpaceRequest_spaceId
-var UpdateSpaceRequest_memoryStrategies = &sUpdateSpaceRequest_memoryStrategies
-var UpdateSpaceRequest_eventExpiryDays = &sUpdateSpaceRequest_eventExpiryDays
-var UpdateSpaceRequest_memoryExpiryDays = &sUpdateSpaceRequest_memoryExpiryDays
-var UpdateSpaceRequest_extractionModelId = &sUpdateSpaceRequest_extractionModelId
-
-var UpdateSpaceResponse = &sUpdateSpaceResponse
-var UpdateSpaceResponse_spaceId = &sUpdateSpaceResponse_spaceId
-var UpdateSpaceResponse_status = &sUpdateSpaceResponse_status
-
-var OpenSearchMemory = &smithy.ServiceSchema{Schema: &s_OpenSearchMemory, Version: "2026-08-24"}
+var sxaLS = s(&ixaLS, nil, nil, kO, &exaLS)
+var sXZFB = s(&iXZFB, nil, nil, kO, &eXZFB)
+var s78SY = s(&i78SY, nil, nil, kO, &e78SY)
+var s6UYv = s(&i6UYv, nil, nil, kO, &e6UYv)
+var sLzmY = s(&iLzmY, nil, nil, kO, &eLzmY)
+var sifbh = s(&iifbh, nil, nil, kO, &eifbh)
+var szjbo = s(&izjbo, nil, nil, kO, &ezjbo)
+var sp4In = s(&ip4In, nil, nil, kO, &ep4In)
+var swmye = s(&iwmye, nil, nil, kO, &ewmye)
+var sCO1F = s(&iCO1F, nil, nil, kO, &eCO1F)
+var sF2TR = s(&iF2TR, nil, nil, kO, &eF2TR)
+var sJmCr = s(&iJmCr, nil, nil, kO, &eJmCr)
+var s0FYl = s(&i0FYl, nil, nil, kO, &e0FYl)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sXUar = s(&iXUar, nil, nil, kO, &eXUar)
+var sRn2j = s(&iRn2j, nil, nil, kO, &eRn2j)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s4S3y = s(&i4S3y, nil, nil, kO, &e4S3y)
+var swMQ0 = s(&iwMQ0, nil, nil, kO, &ewMQ0)
+var s4vsl = s(&i4vsl, nil, nil, kV, &e4vsl)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var s8Jqu = s(&i8Jqu, nil, nil, ks, &e8Jqu)
+var s04zS = s(&i04zS, &m04zS, nil, kL, &e04zS)
+var sAuyQ = f("member", &i8Jqu, nil, nil, ks, &eAuyQ)
+var sUUEk = s(&iUUEk, &mUUEk, nil, kT, &eUUEk)
+var s3Eli = f("eventId", &iHUnT, nil, nil, ks, &e3Eli)
+var szFQx = f("errorCode", &iPyeH, &mPyeH, nil, ke, &ezFQx)
+var s5OVs = f("message", &pString, nil, nil, ks, &e5OVs)
+var sPyeH = s(&iPyeH, &mPyeH, nil, ke, &ePyeH)
+var stpV0 = f("RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &etpV0)
+var se6IF = f("THROTTLING", &pUnit, nil, nil, kT, &ee6IF)
+var soNEM = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &eoNEM)
+var sxqOT = f("INTERNAL_SERVER", &pUnit, nil, nil, kT, &exqOT)
+var s8gUG = s(&i8gUG, &m8gUG, nil, kL, &e8gUG)
+var syD6c = f("member", &iUUEk, &mUUEk, nil, kT, &eyD6c)
+var sk6xx = s(&ik6xx, &mk6xx, nil, kL, &ek6xx)
+var suJaa = f("member", &iHUnT, nil, nil, ks, &euJaa)
+var sU0Oz = s(&iU0Oz, &mU0Oz, nil, ke, &eU0Oz)
+var sGJn0 = f("PDF", &pUnit, nil, nil, kT, &eGJn0)
+var sl7bu = f("PNG", &pUnit, nil, nil, kT, &el7bu)
+var sP7T0 = f("JPEG", &pUnit, nil, nil, kT, &eP7T0)
+var sRigU = s(&iRigU, &mRigU, nil, kT, &eRigU)
+var suXrt = f("contentType", &iU0Oz, &mU0Oz, nil, ke, &euXrt)
+var s3LH5 = f("source", &icPjs, &mcPjs, &t2, kU, &e3LH5)
+var scPjs = s(&icPjs, &mcPjs, &t3, kU, &ecPjs)
+var s1hip = f("s3Location", &iKK2D, &mKK2D, nil, kT, &e1hip)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sO3wf = s(&iO3wf, &mO3wf, nil, kU, &eO3wf)
+var sxPl2 = f("unified", &itCaE, &mtCaE, nil, kT, &exPl2)
+var sri6h = s(&iri6h, nil, &t3, ks, &eri6h)
+var sWJrC = s(&iWJrC, &mWJrC, nil, kT, &eWJrC)
+var s1oBJ = f("memoryId", &iModG, nil, nil, ks, &e1oBJ)
+var s1RbS = f("spaceId", &irbUF, nil, nil, ks, &e1RbS)
+var sYEds = f("name", &iRm3E, nil, nil, ks, &eYEds)
+var sKBrN = f("actorId", &i8Jqu, nil, nil, ks, &eKBrN)
+var s0YAh = f("sessionId", &im8VT, nil, nil, ks, &e0YAh)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var sHgXf = f("kmsKeyArn", &pString, nil, nil, ks, &eHgXf)
+var so44t = s(&io44t, &mo44t, nil, kT, &eo44t)
+var sZpSL = f("eventId", &iHUnT, nil, nil, ks, &eZpSL)
+var se3GX = f("spaceId", &irbUF, nil, nil, ks, &ee3GX)
+var sB37l = f("actorId", &i8Jqu, nil, nil, ks, &eB37l)
+var sn370 = f("sessionId", &im8VT, nil, nil, ks, &en370)
+var ss2X0 = f("payload", &inuju, &mnuju, nil, kU, &es2X0)
+var s9zG9 = f("metadata", &ihJtk, &mhJtk, nil, kM, &e9zG9)
+var sNsnz = f("eventTimestamp", &ihf9R, nil, &t5, kt, &eNsnz)
+var sHuc1 = s(&iHuc1, &mHuc1, nil, kT, &eHuc1)
+var svq2q = f("eventId", &iHUnT, nil, nil, ks, &evq2q)
+var s2FsS = f("spaceId", &irbUF, nil, nil, ks, &e2FsS)
+var s9WsM = f("actorId", &i8Jqu, nil, nil, ks, &e9WsM)
+var sraYJ = f("sessionId", &im8VT, nil, nil, ks, &eraYJ)
+var swGjv = f("eventTimestamp", &ihf9R, nil, &t5, kt, &ewGjv)
+var sdaVx = s(&idaVx, nil, nil, ki, &edaVx)
+var sHUnT = s(&iHUnT, nil, nil, ks, &eHUnT)
+var srinv = s(&irinv, &mrinv, nil, kL, &erinv)
+var sBhAA = f("member", &io44t, &mo44t, nil, kT, &eBhAA)
+var snuju = s(&inuju, &mnuju, nil, kU, &enuju)
+var sE5a7 = f("conversational", &iO3wf, &mO3wf, nil, kU, &eE5a7)
+var swotC = f("structuredData", &iduip, &mduip, nil, kT, &ewotC)
+var sYFmm = f("blob", &iRigU, &mRigU, nil, kT, &eYFmm)
+var sgfp9 = s(&igfp9, &mgfp9, nil, kT, &egfp9)
+var sdx0c = f("eventId", &iHUnT, nil, nil, ks, &edx0c)
+var svEeG = f("score", &pDouble, nil, nil, kx, &evEeG)
+var sr3qv = f("systemMetadata", &i00aR, &m00aR, nil, kT, &er3qv)
+var sedmr = f("metadata", &ihJtk, &mhJtk, nil, kM, &eedmr)
+var szh8B = f("matchedContent", &i9h0F, nil, &t2, ks, &ezh8B)
+var steTQ = s(&iteTQ, &mteTQ, nil, kL, &eteTQ)
+var sGgJE = f("member", &igfp9, &mgfp9, nil, kT, &eGgJE)
+var sjCWa = s(&ijCWa, &mjCWa, nil, kT, &ejCWa)
+var s4GWx = f("eventId", &iHUnT, nil, nil, ks, &e4GWx)
+var sx2sP = f("metadata", &ihJtk, &mhJtk, nil, kM, &ex2sP)
+var sZRjI = f("eventTimestamp", &ihf9R, nil, &t5, kt, &eZRjI)
+var si7TF = s(&ii7TF, &mi7TF, nil, kL, &ei7TF)
+var s5enW = f("member", &ijCWa, &mjCWa, nil, kT, &e5enW)
+var shf9R = s(&ihf9R, nil, &t6, kt, &ehf9R)
+var sxUwZ = s(&ixUwZ, nil, nil, ks, &exUwZ)
+var sflya = s(&iflya, nil, &t3, ks, &eflya)
+var stmah = s(&itmah, nil, nil, ki, &etmah)
+var sw1MU = s(&iw1MU, &mw1MU, &t7, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sieWU = s(&iieWU, &mieWU, nil, kT, &eieWU)
+var sqVo7 = f("memoryId", &iModG, nil, nil, ks, &eqVo7)
+var snpYM = f("memoryType", &iyVaN, &myVaN, nil, ke, &enpYM)
+var saC54 = f("strategyName", &iRm3E, nil, nil, ks, &eaC54)
+var s97F1 = f("content", &i9h0F, nil, &t2, ks, &e97F1)
+var sF9By = f("systemMetadata", &i00aR, &m00aR, nil, kT, &eF9By)
+var syL8L = f("metadata", &ihJtk, &mhJtk, nil, kM, &eyL8L)
+var sbGRs = s(&ibGRs, nil, nil, ki, &ebGRs)
+var sModG = s(&iModG, nil, nil, ks, &eModG)
+var sWZkh = s(&iWZkh, &mWZkh, nil, kT, &eWZkh)
+var s0atO = f("memoryId", &iModG, nil, nil, ks, &e0atO)
+var s2gFF = f("memoryType", &iyVaN, &myVaN, nil, ke, &e2gFF)
+var s0ZRU = f("strategyName", &iRm3E, nil, nil, ks, &e0ZRU)
+var sas9h = f("systemMetadata", &i00aR, &m00aR, nil, kT, &eas9h)
+var s02lD = f("metadata", &ihJtk, &mhJtk, nil, kM, &e02lD)
+var supdX = s(&iupdX, &mupdX, nil, kL, &eupdX)
+var shf1P = f("member", &iWZkh, &mWZkh, nil, kT, &ehf1P)
+var spPTm = s(&ipPTm, &mpPTm, nil, kT, &epPTm)
+var sut9H = f("memoryId", &iModG, nil, nil, ks, &eut9H)
+var sJkMv = f("memoryType", &iyVaN, &myVaN, nil, ke, &eJkMv)
+var siifa = f("strategyName", &iRm3E, nil, nil, ks, &eiifa)
+var slMAZ = f("content", &i9h0F, nil, &t2, ks, &elMAZ)
+var sw09e = f("score", &pDouble, nil, nil, kx, &ew09e)
+var sf06f = f("systemMetadata", &i00aR, &m00aR, nil, kT, &ef06f)
+var sgz7S = f("metadata", &ihJtk, &mhJtk, nil, kM, &egz7S)
+var sxLxj = f("sourceEventIds", &iUnqF, &mUnqF, nil, kL, &exLxj)
+var sH69K = s(&iH69K, &mH69K, nil, kL, &eH69K)
+var sRNOh = f("member", &ipPTm, &mpPTm, nil, kT, &eRNOh)
+var sO9nI = s(&iO9nI, &mO9nI, nil, ke, &eO9nI)
+var sIqVZ = f("CREATED_AT", &pUnit, nil, nil, kT, &eIqVZ)
+var sf9R2 = f("UPDATED_AT", &pUnit, nil, nil, kT, &ef9R2)
+var swdeP = s(&iwdeP, &mwdeP, nil, kT, &ewdeP)
+var sbZuS = f("type", &iYPna, &mYPna, nil, ke, &ebZuS)
+var srjPS = f("name", &iJEY9, nil, nil, ks, &erjPS)
+var sON3k = f("description", &ivoOA, nil, nil, ks, &eON3k)
+var sXvCk = f("configuration", &iakTB, &makTB, nil, kT, &eXvCk)
+var sakTB = s(&iakTB, &makTB, nil, kT, &eakTB)
+var sHy7g = f("extractionPrompt", &iflya, nil, &t2, ks, &eHy7g)
+var sjmSI = f("extractEveryNMessages", &ip3UO, nil, nil, ki, &ejmSI)
+var ssIJY = f("extractEveryNTokens", &ih2di, nil, nil, ki, &esIJY)
+var sbJTC = f("idleTimeoutSeconds", &itmah, nil, nil, ki, &ebJTC)
+var srjJK = f("extractionSeedTopK", &i1c1j, nil, nil, ki, &erjJK)
+var su05G = f("extractionSeedRecentN", &i1c1j, nil, nil, ki, &eu05G)
+var sOaE6 = f("consolidationEnabled", &pBoolean, nil, nil, kz, &eOaE6)
+var svoOA = s(&ivoOA, nil, nil, ks, &evoOA)
+var sgQP6 = s(&igQP6, &mgQP6, nil, kL, &egQP6)
+var sD2At = f("member", &iwdeP, &mwdeP, nil, kT, &eD2At)
+var sJEY9 = s(&iJEY9, nil, nil, ks, &eJEY9)
+var sYPna = s(&iYPna, &mYPna, nil, ke, &eYPna)
+var sPsSf = f("SEMANTIC", &pUnit, nil, nil, kT, &ePsSf)
+var st5Wh = f("SUMMARY", &pUnit, nil, nil, kT, &et5Wh)
+var senqq = f("CUSTOM", &pUnit, nil, nil, kT, &eenqq)
+var syVaN = s(&iyVaN, &myVaN, nil, ke, &eyVaN)
+var sUlPd = f("SEMANTIC", &pUnit, nil, nil, kT, &eUlPd)
+var sKtLI = f("SUMMARY", &pUnit, nil, nil, kT, &eKtLI)
+var scAKw = f("CUSTOM", &pUnit, nil, nil, kT, &ecAKw)
+var sxpbh = s(&ixpbh, nil, &t3, ks, &expbh)
+var s5Cct = s(&i5Cct, &m5Cct, nil, kT, &e5Cct)
+var sBDyn = f("role", &ieNv8, &meNv8, nil, ke, &eBDyn)
+var skBO7 = f("content", &iKD7x, &mKD7x, nil, kT, &ekBO7)
+var sKD7x = s(&iKD7x, &mKD7x, nil, kT, &eKD7x)
+var ssAuM = f("text", &i4T6N, nil, &t2, ks, &esAuM)
+var s4bAA = s(&i4bAA, &m4bAA, nil, kL, &e4bAA)
+var sXV8b = f("member", &i5Cct, &m5Cct, nil, kT, &eXV8b)
+var seNv8 = s(&ieNv8, &meNv8, nil, ke, &eeNv8)
+var sw2VM = f("USER", &pUnit, nil, nil, kT, &ew2VM)
+var sCDEd = f("ASSISTANT", &pUnit, nil, nil, kT, &eCDEd)
+var slINr = f("SYSTEM", &pUnit, nil, nil, kT, &elINr)
+var s4T6N = s(&i4T6N, nil, &t3, ks, &e4T6N)
+var sTL6s = s(&iTL6s, nil, nil, ks, &eTL6s)
+var shJtk = s(&ihJtk, &mhJtk, nil, kM, &ehJtk)
+var sZATv = f("key", &iTL6s, nil, nil, ks, &eZATv)
+var s1AK6 = f("value", &iGVF2, nil, nil, ks, &e1AK6)
+var s0LXL = s(&i0LXL, &m0LXL, nil, ke, &e0LXL)
+var s8lf2 = f("REPLACE", &pUnit, nil, nil, kT, &e8lf2)
+var suUNJ = f("MERGE", &pUnit, nil, nil, kT, &euUNJ)
+var sGVF2 = s(&iGVF2, nil, nil, ks, &eGVF2)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var svunP = s(&ivunP, &mvunP, &t8, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var sf2MJ = f("uri", &pString, nil, nil, ks, &ef2MJ)
+var scEBB = s(&icEBB, nil, &t3, kd, &ecEBB)
+var spwVR = s(&ipwVR, nil, &t3, kd, &epwVR)
+var s1c1j = s(&i1c1j, nil, nil, ki, &e1c1j)
+var s9h0F = s(&i9h0F, nil, &t3, ks, &e9h0F)
+var s0a0b = s(&i0a0b, &m0a0b, &t9, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sm8VT = s(&im8VT, nil, nil, ks, &em8VT)
+var s4suP = s(&i4suP, &m4suP, nil, kL, &e4suP)
+var sjT5X = f("member", &im8VT, nil, nil, ks, &ejT5X)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var sP1y3 = f("ASC", &pUnit, nil, nil, kT, &eP1y3)
+var saJgr = f("DESC", &pUnit, nil, nil, kT, &eaJgr)
+var sUnqF = s(&iUnqF, &mUnqF, nil, kL, &eUnqF)
+var sl5w4 = f("member", &iHUnT, nil, nil, ks, &el5w4)
+var sLCZL = s(&iLCZL, nil, nil, ks, &eLCZL)
+var srbUF = s(&irbUF, nil, nil, ks, &erbUF)
+var sYK78 = s(&iYK78, nil, nil, ks, &eYK78)
+var s1XSB = s(&i1XSB, &m1XSB, nil, ke, &e1XSB)
+var sEkSB = f("CREATING", &pUnit, nil, nil, kT, &eEkSB)
+var sYTnh = f("ACTIVE", &pUnit, nil, nil, kT, &eYTnh)
+var sGALE = f("UPDATING", &pUnit, nil, nil, kT, &eGALE)
+var sjsJl = f("DELETING", &pUnit, nil, nil, kT, &ejsJl)
+var su7RD = f("DELETED", &pUnit, nil, nil, kT, &eu7RD)
+var stJA1 = f("FAILED", &pUnit, nil, nil, kT, &etJA1)
+var szCUd = s(&izCUd, &mzCUd, nil, kT, &ezCUd)
+var s2WCM = f("spaceId", &irbUF, nil, nil, ks, &e2WCM)
+var shB2g = f("arn", &iLCZL, nil, nil, ks, &ehB2g)
+var swAw1 = f("name", &iYK78, nil, nil, ks, &ewAw1)
+var skR38 = f("status", &i1XSB, &m1XSB, nil, ke, &ekR38)
+var sjlov = f("createdAt", &inIVj, nil, nil, kt, &ejlov)
+var sbmPB = s(&ibmPB, &mbmPB, nil, kL, &ebmPB)
+var st3WY = f("member", &izCUd, &mzCUd, nil, kT, &et3WY)
+var sRm3E = s(&iRm3E, nil, nil, ks, &eRm3E)
+var s1TBD = s(&i1TBD, &m1TBD, nil, kL, &e1TBD)
+var swBT4 = f("member", &iRm3E, nil, nil, ks, &ewBT4)
+var swoEh = s(&iwoEh, &mwoEh, nil, kT, &ewoEh)
+var sjfkp = f("memoryType", &iyVaN, &myVaN, nil, ke, &ejfkp)
+var sXgOZ = f("memoryStrategyNames", &i1TBD, &m1TBD, nil, kL, &eXgOZ)
+var sV4za = s(&iV4za, &mV4za, nil, kL, &eV4za)
+var s9qDD = f("member", &iwoEh, &mwoEh, nil, kT, &e9qDD)
+var sduip = s(&iduip, &mduip, nil, kT, &eduip)
+var sHMe6 = f("source", &iS5JY, &mS5JY, &t2, kU, &eHMe6)
+var sS5JY = s(&iS5JY, &mS5JY, &t3, kU, &eS5JY)
+var syNJZ = f("json", &pDocument, nil, nil, kd, &eyNJZ)
+var s00aR = s(&i00aR, &m00aR, nil, kT, &e00aR)
+var siKdp = f("actorId", &i8Jqu, nil, nil, ks, &eiKdp)
+var skTUg = f("sessionId", &im8VT, nil, nil, ks, &ekTUg)
+var smSg1 = f("createdAt", &pTimestamp, nil, &t6, kt, &emSg1)
+var sAkRz = f("updatedAt", &pTimestamp, nil, &t6, kt, &eAkRz)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t10, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, nil, ki, &ezMF9)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sh2di = s(&ih2di, nil, nil, ki, &eh2di)
+var sp3UO = s(&ip3UO, nil, nil, ki, &ep3UO)
+var stCaE = s(&itCaE, &mtCaE, nil, kT, &etCaE)
+var sdfAf = f("source", &ilIYM, &mlIYM, nil, kU, &edfAf)
+var sUTYD = s(&iUTYD, &mUTYD, nil, kT, &eUTYD)
+var siA5z = f("messages", &i4bAA, &m4bAA, nil, kL, &eiA5z)
+var slIYM = s(&ilIYM, &mlIYM, nil, kU, &elIYM)
+var so1eU = f("object", &iUTYD, &mUTYD, nil, kT, &eo1eU)
+var sOfYK = s(&iOfYK, &mOfYK, &t11, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sfErn = f("DISALLOWED_QUERY_TYPE", &pUnit, nil, nil, kT, &efErn)
+var s2cyP = f("NON_FILTERABLE_FIELD", &pUnit, nil, nil, kT, &e2cyP)
+var sCdMc = f("UNKNOWN_FIELD", &pUnit, nil, nil, kT, &eCdMc)
+var s5BQC = f("FIELD_INDEX_MISMATCH", &pUnit, nil, nil, kT, &e5BQC)
+var skmO9 = f("QUERY_NESTING_TOO_DEEP", &pUnit, nil, nil, kT, &ekmO9)
+var sJ0dY = f("UNBOUNDED_PATTERN", &pUnit, nil, nil, kT, &eJ0dY)
+var slFb2 = f("QUERY_BODY_TOO_LARGE", &pUnit, nil, nil, kT, &elFb2)
+var sJTMW = f("MALFORMED_QUERY_BODY", &pUnit, nil, nil, kT, &eJTMW)
+var scy06 = f("INVALID_NEXT_TOKEN", &pUnit, nil, nil, kT, &ecy06)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var srnuV = f("UNSUPPORTED_PARAMETER", &pUnit, nil, nil, kT, &ernuV)
+var sIZgL = f("UNSUPPORTED_FIELD", &pUnit, nil, nil, kT, &eIZgL)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var stTvP = s(&itTvP, &mtTvP, nil, kT, &etTvP)
+var sxk4u = f("spaceId", &irbUF, nil, &t12, ks, &exk4u)
+var sVAvd = f("actorId", &i8Jqu, nil, nil, ks, &eVAvd)
+var s3lBd = f("sessionId", &im8VT, nil, nil, ks, &e3lBd)
+var sjWIQ = f("eventIds", &ik6xx, &mk6xx, nil, kL, &ejWIQ)
+var sXtg8 = s(&iXtg8, &mXtg8, nil, kT, &eXtg8)
+var ss9OG = f("events", &irinv, &mrinv, nil, kL, &es9OG)
+var szyqA = f("errors", &i8gUG, &m8gUG, nil, kL, &ezyqA)
+var s5lbX = s(&i5lbX, &m5lbX, nil, kT, &e5lbX)
+var sdfXb = f("spaceId", &irbUF, nil, &t12, ks, &edfXb)
+var sN6L3 = f("actorId", &i8Jqu, nil, nil, ks, &eN6L3)
+var sZ7XY = f("sessionId", &im8VT, nil, nil, ks, &eZ7XY)
+var s31FM = f("eventTimestamp", &ihf9R, nil, &t5, kt, &e31FM)
+var sc3DY = f("payload", &inuju, &mnuju, nil, kU, &ec3DY)
+var s5Nct = f("metadata", &ihJtk, &mhJtk, nil, kM, &e5Nct)
+var s1K37 = f("clientToken", &iMQq9, nil, nil, ks, &e1K37)
+var srNl1 = f("infer", &pBoolean, nil, nil, kz, &erNl1)
+var s6jIE = s(&i6jIE, &m6jIE, nil, kT, &e6jIE)
+var s46vj = f("event", &iHuc1, &mHuc1, nil, kT, &e46vj)
+var sr6bi = s(&ir6bi, &mr6bi, nil, kT, &er6bi)
+var sqB7i = f("spaceId", &irbUF, nil, &t12, ks, &eqB7i)
+var sPAak = f("name", &iRm3E, nil, nil, ks, &ePAak)
+var snNE9 = f("content", &iri6h, nil, &t2, ks, &enNE9)
+var syzG2 = f("actorId", &i8Jqu, nil, nil, ks, &eyzG2)
+var sIIFR = f("sessionId", &im8VT, nil, nil, ks, &eIIFR)
+var sHBAp = f("metadata", &ihJtk, &mhJtk, nil, kM, &eHBAp)
+var sfIPc = f("clientToken", &iMQq9, nil, nil, ks, &efIPc)
+var s31s0 = s(&i31s0, &m31s0, nil, kT, &e31s0)
+var st3cG = f("memory", &iWJrC, &mWJrC, nil, kT, &et3cG)
+var sJLzs = s(&iJLzs, &mJLzs, nil, kT, &eJLzs)
+var stvQR = f("name", &iYK78, nil, nil, ks, &etvQR)
+var s1hXG = f("memoryStrategies", &igQP6, &mgQP6, nil, kL, &e1hXG)
+var soW3y = f("eventExpiryDays", &idaVx, nil, nil, ki, &eoW3y)
+var snqUY = f("memoryExpiryDays", &ibGRs, nil, nil, ki, &enqUY)
+var sW0Xv = f("extractionModelId", &ixUwZ, nil, nil, ks, &eW0Xv)
+var s0NDn = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &e0NDn)
+var svxPr = f("tags", &ivT8A, &mvT8A, nil, kL, &evxPr)
+var sflDr = f("clientToken", &iMQq9, nil, nil, ks, &eflDr)
+var sWzzz = s(&iWzzz, &mWzzz, nil, kT, &eWzzz)
+var sf0Nn = f("spaceId", &irbUF, nil, nil, ks, &ef0Nn)
+var s7NwW = f("arn", &iLCZL, nil, nil, ks, &e7NwW)
+var smY5c = f("name", &iYK78, nil, nil, ks, &emY5c)
+var s5smg = f("status", &i1XSB, &m1XSB, nil, ke, &e5smg)
+var sVffP = f("createdAt", &inIVj, nil, nil, kt, &eVffP)
+var s3f4S = s(&i3f4S, &m3f4S, nil, kT, &e3f4S)
+var s5pOg = f("spaceId", &irbUF, nil, &t12, ks, &e5pOg)
+var sPLDO = f("eventId", &iHUnT, nil, nil, ks, &ePLDO)
+var sTHB3 = f("actorId", &i8Jqu, nil, nil, ks, &eTHB3)
+var sm0ol = f("sessionId", &im8VT, nil, nil, ks, &em0ol)
+var stfF4 = s(&itfF4, &mtfF4, nil, kT, &etfF4)
+var s2FDT = f("eventId", &iHUnT, nil, nil, ks, &e2FDT)
+var sr0f2 = s(&ir0f2, &mr0f2, nil, kT, &er0f2)
+var sIWXd = f("spaceId", &irbUF, nil, &t12, ks, &eIWXd)
+var srEmv = f("memoryId", &iModG, nil, nil, ks, &erEmv)
+var svvLM = f("actorId", &i8Jqu, nil, nil, ks, &evvLM)
+var syAqu = f("strategyName", &iRm3E, nil, nil, ks, &eyAqu)
+var srUMe = s(&irUMe, &mrUMe, nil, kT, &erUMe)
+var sr3UK = f("memoryId", &iModG, nil, nil, ks, &er3UK)
+var sLoJO = s(&iLoJO, &mLoJO, nil, kT, &eLoJO)
+var sUQCV = f("spaceId", &irbUF, nil, nil, ks, &eUQCV)
+var sRQRj = s(&iRQRj, &mRQRj, nil, kT, &eRQRj)
+var sgi65 = f("spaceId", &irbUF, nil, nil, ks, &egi65)
+var sQynR = f("status", &i1XSB, &m1XSB, nil, ke, &eQynR)
+var snPNk = s(&inPNk, &mnPNk, nil, kT, &enPNk)
+var s70er = f("spaceId", &irbUF, nil, &t12, ks, &e70er)
+var sNqrJ = f("eventId", &iHUnT, nil, nil, ks, &eNqrJ)
+var sI2lj = f("actorId", &i8Jqu, nil, nil, ks, &eI2lj)
+var sRyEX = f("sessionId", &im8VT, nil, nil, ks, &eRyEX)
+var sjqhe = s(&ijqhe, &mjqhe, nil, kT, &ejqhe)
+var smpvH = f("event", &io44t, &mo44t, nil, kT, &empvH)
+var sNjyc = s(&iNjyc, &mNjyc, nil, kT, &eNjyc)
+var sJ5Ib = f("spaceId", &irbUF, nil, &t12, ks, &eJ5Ib)
+var slVZc = f("memoryId", &iModG, nil, nil, ks, &elVZc)
+var snvkW = f("actorId", &i8Jqu, nil, nil, ks, &envkW)
+var sH9m7 = f("strategyName", &iRm3E, nil, nil, ks, &eH9m7)
+var sflF3 = s(&iflF3, &mflF3, nil, kT, &eflF3)
+var suaZS = f("memory", &iieWU, &mieWU, nil, kT, &euaZS)
+var sw2FY = s(&iw2FY, &mw2FY, nil, kT, &ew2FY)
+var sNRsj = f("spaceId", &irbUF, nil, nil, ks, &eNRsj)
+var s4rzQ = s(&i4rzQ, &m4rzQ, nil, kT, &e4rzQ)
+var s2lRC = f("spaceId", &irbUF, nil, nil, ks, &e2lRC)
+var s5a6B = f("arn", &iLCZL, nil, nil, ks, &e5a6B)
+var sseCz = f("name", &iYK78, nil, nil, ks, &eseCz)
+var sSUDx = f("status", &i1XSB, &m1XSB, nil, ke, &eSUDx)
+var sggTF = f("statusReason", &pString, nil, nil, ks, &eggTF)
+var s3Dfp = f("createdAt", &inIVj, nil, nil, kt, &e3Dfp)
+var sOzQw = f("memoryStrategies", &igQP6, &mgQP6, nil, kL, &eOzQw)
+var siDlA = f("eventExpiryDays", &idaVx, nil, nil, ki, &eiDlA)
+var sl3yH = f("memoryExpiryDays", &ibGRs, nil, nil, ki, &el3yH)
+var svxx0 = f("extractionModelId", &ixUwZ, nil, nil, ks, &evxx0)
+var swayw = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &ewayw)
+var sKVBz = s(&iKVBz, &mKVBz, nil, kT, &eKVBz)
+var sR1td = f("spaceId", &irbUF, nil, &t12, ks, &eR1td)
+var sxems = f("actorId", &i8Jqu, nil, nil, ks, &exems)
+var sfhFj = f("sessionId", &im8VT, nil, nil, ks, &efhFj)
+var stQ8J = f("eventTimestampBefore", &ihf9R, nil, &t5, kt, &etQ8J)
+var s6AXr = f("eventTimestampAfter", &ihf9R, nil, &t5, kt, &e6AXr)
+var siy3z = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &eiy3z)
+var sMJiw = f("metadataFilters", &ihJtk, &mhJtk, nil, kM, &eMJiw)
+var svlef = f("maxResults", &iXYwW, nil, nil, ki, &evlef)
+var sDqeu = f("nextToken", &iMfLZ, nil, nil, ks, &eDqeu)
+var sg8vj = s(&ig8vj, &mg8vj, nil, kT, &eg8vj)
+var sELnY = f("events", &ii7TF, &mi7TF, nil, kL, &eELnY)
+var s2LeV = f("nextToken", &iMfLZ, nil, nil, ks, &e2LeV)
+var sRytz = s(&iRytz, &mRytz, nil, kT, &eRytz)
+var sXoBR = f("spaceId", &irbUF, nil, &t12, ks, &eXoBR)
+var sG3Xu = f("memoryStrategies", &iV4za, &mV4za, nil, kL, &eG3Xu)
+var sLAiT = f("actorIds", &i04zS, &m04zS, nil, kL, &eLAiT)
+var s7pbK = f("sessionIds", &i4suP, &m4suP, nil, kL, &e7pbK)
+var sh8fL = f("sortBy", &iO9nI, &mO9nI, nil, ke, &eh8fL)
+var s4c63 = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &e4c63)
+var sTXPd = f("maxResults", &iXYwW, nil, nil, ki, &eTXPd)
+var szCH1 = f("nextToken", &iMfLZ, nil, nil, ks, &ezCH1)
+var sK8p2 = s(&iK8p2, &mK8p2, nil, kT, &eK8p2)
+var s2asJ = f("memories", &iupdX, &mupdX, nil, kL, &e2asJ)
+var s48Cu = f("nextToken", &iMfLZ, nil, nil, ks, &e48Cu)
+var sPIVp = s(&iPIVp, &mPIVp, nil, kT, &ePIVp)
+var sJ92J = f("maxResults", &iXYwW, nil, nil, ki, &eJ92J)
+var sHVJc = f("nextToken", &iEW8R, nil, nil, ks, &eHVJc)
+var sKmwh = s(&iKmwh, &mKmwh, nil, kT, &eKmwh)
+var sBW3q = f("spaces", &ibmPB, &mbmPB, nil, kL, &eBW3q)
+var s3F2W = f("nextToken", &iEW8R, nil, nil, ks, &e3F2W)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iLCZL, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var s5xa9 = s(&i5xa9, &m5xa9, nil, kT, &e5xa9)
+var sP9d5 = f("spaceId", &irbUF, nil, &t12, ks, &eP9d5)
+var snvnx = f("actorId", &i8Jqu, nil, nil, ks, &envnx)
+var sjMHt = f("sessionIds", &i4suP, &m4suP, nil, kL, &ejMHt)
+var saUg4 = f("query", &icEBB, nil, &t2, kd, &eaUg4)
+var sDGNp = f("sort", &ipwVR, nil, &t2, kd, &eDGNp)
+var sxIhL = f("maxResults", &iXYwW, nil, nil, ki, &exIhL)
+var sdmm7 = f("nextToken", &iMfLZ, nil, nil, ks, &edmm7)
+var sjEg8 = s(&ijEg8, &mjEg8, nil, kT, &ejEg8)
+var sUOPm = f("events", &iteTQ, &mteTQ, nil, kL, &eUOPm)
+var sJHGb = f("nextToken", &iMfLZ, nil, nil, ks, &eJHGb)
+var sHr1J = s(&iHr1J, &mHr1J, nil, kT, &eHr1J)
+var sj2l3 = f("spaceId", &irbUF, nil, &t12, ks, &ej2l3)
+var spH4y = f("memoryStrategies", &iV4za, &mV4za, nil, kL, &epH4y)
+var sh05Q = f("actorId", &i8Jqu, nil, nil, ks, &eh05Q)
+var sq79x = f("query", &icEBB, nil, &t2, kd, &eq79x)
+var sdJXA = f("sort", &ipwVR, nil, &t2, kd, &edJXA)
+var s1B8F = f("maxResults", &iXYwW, nil, nil, ki, &e1B8F)
+var sa9SG = f("nextToken", &iMfLZ, nil, nil, ks, &ea9SG)
+var sctr2 = s(&ictr2, &mctr2, nil, kT, &ectr2)
+var sj7Yo = f("memories", &iH69K, &mH69K, nil, kL, &ej7Yo)
+var sujVZ = f("nextToken", &iMfLZ, nil, nil, ks, &eujVZ)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iLCZL, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iLCZL, nil, nil, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sIGTa = s(&iIGTa, &mIGTa, nil, kT, &eIGTa)
+var sirDs = f("spaceId", &irbUF, nil, &t12, ks, &eirDs)
+var sSqI0 = f("memoryId", &iModG, nil, nil, ks, &eSqI0)
+var sZdMf = f("content", &ixpbh, nil, &t2, ks, &eZdMf)
+var sh2zp = f("metadata", &ihJtk, &mhJtk, nil, kM, &eh2zp)
+var sLXCb = f("metadataMode", &i0LXL, &m0LXL, nil, ke, &eLXCb)
+var sJ5Wu = f("actorId", &i8Jqu, nil, nil, ks, &eJ5Wu)
+var sOWjH = f("strategyName", &iRm3E, nil, nil, ks, &eOWjH)
+var suag8 = s(&iuag8, &muag8, nil, kT, &euag8)
+var s9TZb = f("memory", &iieWU, &mieWU, nil, kT, &e9TZb)
+var sug7e = s(&iug7e, &mug7e, nil, kT, &eug7e)
+var slv3Q = f("spaceId", &irbUF, nil, nil, ks, &elv3Q)
+var soFGm = f("memoryStrategies", &igQP6, &mgQP6, nil, kL, &eoFGm)
+var s4Nz8 = f("eventExpiryDays", &idaVx, nil, nil, ki, &e4Nz8)
+var sKhOB = f("memoryExpiryDays", &ibGRs, nil, nil, ki, &eKhOB)
+var sxvCJ = f("extractionModelId", &ixUwZ, nil, nil, ks, &exvCJ)
+var sMTr1 = s(&iMTr1, &mMTr1, nil, kT, &eMTr1)
+var s7EUv = f("spaceId", &irbUF, nil, nil, ks, &e7EUv)
+var sx8x9 = f("status", &i1XSB, &m1XSB, nil, ke, &ex8x9)
+
+var BatchGetEvent = &sxaLS
+
+var CreateEvent = &sXZFB
+
+var CreateMemory = &s78SY
+
+var CreateSpace = &s6UYv
+
+var DeleteEvent = &sLzmY
+
+var DeleteMemory = &sifbh
+
+var DeleteSpace = &szjbo
+
+var GetEvent = &sp4In
+
+var GetMemory = &swmye
+
+var GetSpace = &sCO1F
+
+var ListEvents = &sF2TR
+
+var ListMemories = &sJmCr
+
+var ListSpaces = &s0FYl
+
+var ListTagsForResource = &sM9Sf
+
+var SearchEvents = &sXUar
+
+var SearchMemories = &sRn2j
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateMemory = &s4S3y
+
+var UpdateSpace = &swMQ0
+
+var _OpenSearchMemory = &s4vsl
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _ActorId = &s8Jqu
+
+var _ActorIdList = &s04zS
+var _ActorIdList_member = &sAuyQ
+
+var BatchGetEventError = &sUUEk
+var BatchGetEventError_eventId = &s3Eli
+var BatchGetEventError_errorCode = &szFQx
+var BatchGetEventError_message = &s5OVs
+
+var BatchGetEventErrorCode = &sPyeH
+var BatchGetEventErrorCode_RESOURCE_NOT_FOUND = &stpV0
+var BatchGetEventErrorCode_THROTTLING = &se6IF
+var BatchGetEventErrorCode_ACCESS_DENIED = &soNEM
+var BatchGetEventErrorCode_INTERNAL_SERVER = &sxqOT
+
+var _BatchGetEventErrorList = &s8gUG
+var _BatchGetEventErrorList_member = &syD6c
+
+var _BatchGetEventIdList = &sk6xx
+var _BatchGetEventIdList_member = &suJaa
+
+var BlobContentType = &sU0Oz
+var BlobContentType_PDF = &sGJn0
+var BlobContentType_PNG = &sl7bu
+var BlobContentType_JPEG = &sP7T0
+
+var BlobPayload = &sRigU
+var BlobPayload_contentType = &suXrt
+var BlobPayload_source = &s3LH5
+
+var BlobSource = &scPjs
+var BlobSource_s3Location = &s1hip
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var ConversationalPayload = &sO3wf
+var ConversationalPayload_unified = &sxPl2
+
+var _CreateMemoryContent = &sri6h
+
+var CreateMemoryDetail = &sWJrC
+var CreateMemoryDetail_memoryId = &s1oBJ
+var CreateMemoryDetail_spaceId = &s1RbS
+var CreateMemoryDetail_name = &sYEds
+var CreateMemoryDetail_actorId = &sKBrN
+var CreateMemoryDetail_sessionId = &s0YAh
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_kmsKeyArn = &sHgXf
+
+var Event = &so44t
+var Event_eventId = &sZpSL
+var Event_spaceId = &se3GX
+var Event_actorId = &sB37l
+var Event_sessionId = &sn370
+var Event_payload = &ss2X0
+var Event_metadata = &s9zG9
+var Event_eventTimestamp = &sNsnz
+
+var EventDetail = &sHuc1
+var EventDetail_eventId = &svq2q
+var EventDetail_spaceId = &s2FsS
+var EventDetail_actorId = &s9WsM
+var EventDetail_sessionId = &sraYJ
+var EventDetail_eventTimestamp = &swGjv
+
+var _EventExpiryDays = &sdaVx
+
+var _EventId = &sHUnT
+
+var _EventList = &srinv
+var _EventList_member = &sBhAA
+
+var EventPayload = &snuju
+var EventPayload_conversational = &sE5a7
+var EventPayload_structuredData = &swotC
+var EventPayload_blob = &sYFmm
+
+var EventSearchSummary = &sgfp9
+var EventSearchSummary_eventId = &sdx0c
+var EventSearchSummary_score = &svEeG
+var EventSearchSummary_systemMetadata = &sr3qv
+var EventSearchSummary_metadata = &sedmr
+var EventSearchSummary_matchedContent = &szh8B
+
+var _EventSearchSummaryList = &steTQ
+var _EventSearchSummaryList_member = &sGgJE
+
+var EventSummary = &sjCWa
+var EventSummary_eventId = &s4GWx
+var EventSummary_metadata = &sx2sP
+var EventSummary_eventTimestamp = &sZRjI
+
+var _EventSummaryList = &si7TF
+var _EventSummaryList_member = &s5enW
+
+var _EventTimestamp = &shf9R
+
+var _ExtractionModelId = &sxUwZ
+
+var _ExtractionPrompt = &sflya
+
+var _IdleTimeoutSeconds = &stmah
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _MaxResults = &sXYwW
+
+var Memory = &sieWU
+var Memory_memoryId = &sqVo7
+var Memory_memoryType = &snpYM
+var Memory_strategyName = &saC54
+var Memory_content = &s97F1
+var Memory_systemMetadata = &sF9By
+var Memory_metadata = &syL8L
+
+var _MemoryExpiryDays = &sbGRs
+
+var _MemoryId = &sModG
+
+var MemoryListSummary = &sWZkh
+var MemoryListSummary_memoryId = &s0atO
+var MemoryListSummary_memoryType = &s2gFF
+var MemoryListSummary_strategyName = &s0ZRU
+var MemoryListSummary_systemMetadata = &sas9h
+var MemoryListSummary_metadata = &s02lD
+
+var _MemoryListSummaryList = &supdX
+var _MemoryListSummaryList_member = &shf1P
+
+var MemorySearchSummary = &spPTm
+var MemorySearchSummary_memoryId = &sut9H
+var MemorySearchSummary_memoryType = &sJkMv
+var MemorySearchSummary_strategyName = &siifa
+var MemorySearchSummary_content = &slMAZ
+var MemorySearchSummary_score = &sw09e
+var MemorySearchSummary_systemMetadata = &sf06f
+var MemorySearchSummary_metadata = &sgz7S
+var MemorySearchSummary_sourceEventIds = &sxLxj
+
+var _MemorySearchSummaryList = &sH69K
+var _MemorySearchSummaryList_member = &sRNOh
+
+var MemorySortField = &sO9nI
+var MemorySortField_CREATED_AT = &sIqVZ
+var MemorySortField_UPDATED_AT = &sf9R2
+
+var MemoryStrategy = &swdeP
+var MemoryStrategy_type = &sbZuS
+var MemoryStrategy_name = &srjPS
+var MemoryStrategy_description = &sON3k
+var MemoryStrategy_configuration = &sXvCk
+
+var MemoryStrategyConfiguration = &sakTB
+var MemoryStrategyConfiguration_extractionPrompt = &sHy7g
+var MemoryStrategyConfiguration_extractEveryNMessages = &sjmSI
+var MemoryStrategyConfiguration_extractEveryNTokens = &ssIJY
+var MemoryStrategyConfiguration_idleTimeoutSeconds = &sbJTC
+var MemoryStrategyConfiguration_extractionSeedTopK = &srjJK
+var MemoryStrategyConfiguration_extractionSeedRecentN = &su05G
+var MemoryStrategyConfiguration_consolidationEnabled = &sOaE6
+
+var _MemoryStrategyDescription = &svoOA
+
+var _MemoryStrategyList = &sgQP6
+var _MemoryStrategyList_member = &sD2At
+
+var _MemoryStrategyName = &sJEY9
+
+var MemoryStrategyType = &sYPna
+var MemoryStrategyType_SEMANTIC = &sPsSf
+var MemoryStrategyType_SUMMARY = &st5Wh
+var MemoryStrategyType_CUSTOM = &senqq
+
+var MemoryType = &syVaN
+var MemoryType_SEMANTIC = &sUlPd
+var MemoryType_SUMMARY = &sKtLI
+var MemoryType_CUSTOM = &scAKw
+
+var _MemoryUpdateContent = &sxpbh
+
+var Message = &s5Cct
+var Message_role = &sBDyn
+var Message_content = &skBO7
+
+var MessageContent = &sKD7x
+var MessageContent_text = &ssAuM
+
+var _MessageList = &s4bAA
+var _MessageList_member = &sXV8b
+
+var MessageRole = &seNv8
+var MessageRole_USER = &sw2VM
+var MessageRole_ASSISTANT = &sCDEd
+var MessageRole_SYSTEM = &slINr
+
+var _MessageText = &s4T6N
+
+var _MetadataKey = &sTL6s
+
+var _MetadataMap = &shJtk
+var _MetadataMap_key = &sZATv
+var _MetadataMap_value = &s1AK6
+
+var MetadataMode = &s0LXL
+var MetadataMode_REPLACE = &s8lf2
+var MetadataMode_MERGE = &suUNJ
+
+var _MetadataValue = &sGVF2
+
+var _NextToken = &sEW8R
+
+var _PaginationToken = &sMfLZ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var S3Location = &sKK2D
+var S3Location_uri = &sf2MJ
+
+var _SearchQuery = &scEBB
+
+var _SearchSort = &spwVR
+
+var _SeedMemoryCount = &s1c1j
+
+var _SensitiveContent = &s9h0F
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+var ServiceQuotaExceededException_serviceCode = &scihz
+
+var _SessionId = &sm8VT
+
+var _SessionIdList = &s4suP
+var _SessionIdList_member = &sjT5X
+
+var SortOrder = &sUAS0
+var SortOrder_ASC = &sP1y3
+var SortOrder_DESC = &saJgr
+
+var _SourceEventIdList = &sUnqF
+var _SourceEventIdList_member = &sl5w4
+
+var _SpaceArn = &sLCZL
+
+var _SpaceId = &srbUF
+
+var _SpaceName = &sYK78
+
+var SpaceStatus = &s1XSB
+var SpaceStatus_CREATING = &sEkSB
+var SpaceStatus_ACTIVE = &sYTnh
+var SpaceStatus_UPDATING = &sGALE
+var SpaceStatus_DELETING = &sjsJl
+var SpaceStatus_DELETED = &su7RD
+var SpaceStatus_FAILED = &stJA1
+
+var SpaceSummary = &szCUd
+var SpaceSummary_spaceId = &s2WCM
+var SpaceSummary_arn = &shB2g
+var SpaceSummary_name = &swAw1
+var SpaceSummary_status = &skR38
+var SpaceSummary_createdAt = &sjlov
+
+var _SpaceSummaryList = &sbmPB
+var _SpaceSummaryList_member = &st3WY
+
+var _StrategyName = &sRm3E
+
+var _StrategyNameList = &s1TBD
+var _StrategyNameList_member = &swBT4
+
+var StrategySelector = &swoEh
+var StrategySelector_memoryType = &sjfkp
+var StrategySelector_memoryStrategyNames = &sXgOZ
+
+var _StrategySelectorList = &sV4za
+var _StrategySelectorList_member = &s9qDD
+
+var StructuredDataPayload = &sduip
+var StructuredDataPayload_source = &sHMe6
+
+var StructuredDataSource = &sS5JY
+var StructuredDataSource_json = &syNJZ
+
+var SystemMetadata = &s00aR
+var SystemMetadata_actorId = &siKdp
+var SystemMetadata_sessionId = &skTUg
+var SystemMetadata_createdAt = &smSg1
+var SystemMetadata_updatedAt = &sAkRz
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _Timestamp = &snIVj
+
+var _TokenCount = &sh2di
+
+var _TriggerEveryNMessages = &sp3UO
+
+var UnifiedConversational = &stCaE
+var UnifiedConversational_source = &sdfAf
+
+var UnifiedConversationalObject = &sUTYD
+var UnifiedConversationalObject_messages = &siA5z
+
+var UnifiedConversationalSource = &slIYM
+var UnifiedConversationalSource_object = &so1eU
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_DISALLOWED_QUERY_TYPE = &sfErn
+var ValidationExceptionReason_NON_FILTERABLE_FIELD = &s2cyP
+var ValidationExceptionReason_UNKNOWN_FIELD = &sCdMc
+var ValidationExceptionReason_FIELD_INDEX_MISMATCH = &s5BQC
+var ValidationExceptionReason_QUERY_NESTING_TOO_DEEP = &skmO9
+var ValidationExceptionReason_UNBOUNDED_PATTERN = &sJ0dY
+var ValidationExceptionReason_QUERY_BODY_TOO_LARGE = &slFb2
+var ValidationExceptionReason_MALFORMED_QUERY_BODY = &sJTMW
+var ValidationExceptionReason_INVALID_NEXT_TOKEN = &scy06
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_UNSUPPORTED_PARAMETER = &srnuV
+var ValidationExceptionReason_UNSUPPORTED_FIELD = &sIZgL
+var ValidationExceptionReason_OTHER = &saUct
+
+var BatchGetEventInput = &stTvP
+var BatchGetEventInput_spaceId = &sxk4u
+var BatchGetEventInput_actorId = &sVAvd
+var BatchGetEventInput_sessionId = &s3lBd
+var BatchGetEventInput_eventIds = &sjWIQ
+
+var BatchGetEventOutput = &sXtg8
+var BatchGetEventOutput_events = &ss9OG
+var BatchGetEventOutput_errors = &szyqA
+
+var CreateEventInput = &s5lbX
+var CreateEventInput_spaceId = &sdfXb
+var CreateEventInput_actorId = &sN6L3
+var CreateEventInput_sessionId = &sZ7XY
+var CreateEventInput_eventTimestamp = &s31FM
+var CreateEventInput_payload = &sc3DY
+var CreateEventInput_metadata = &s5Nct
+var CreateEventInput_clientToken = &s1K37
+var CreateEventInput_infer = &srNl1
+
+var CreateEventOutput = &s6jIE
+var CreateEventOutput_event = &s46vj
+
+var CreateMemoryInput = &sr6bi
+var CreateMemoryInput_spaceId = &sqB7i
+var CreateMemoryInput_name = &sPAak
+var CreateMemoryInput_content = &snNE9
+var CreateMemoryInput_actorId = &syzG2
+var CreateMemoryInput_sessionId = &sIIFR
+var CreateMemoryInput_metadata = &sHBAp
+var CreateMemoryInput_clientToken = &sfIPc
+
+var CreateMemoryOutput = &s31s0
+var CreateMemoryOutput_memory = &st3cG
+
+var CreateSpaceRequest = &sJLzs
+var CreateSpaceRequest_name = &stvQR
+var CreateSpaceRequest_memoryStrategies = &s1hXG
+var CreateSpaceRequest_eventExpiryDays = &soW3y
+var CreateSpaceRequest_memoryExpiryDays = &snqUY
+var CreateSpaceRequest_extractionModelId = &sW0Xv
+var CreateSpaceRequest_encryptionConfiguration = &s0NDn
+var CreateSpaceRequest_tags = &svxPr
+var CreateSpaceRequest_clientToken = &sflDr
+
+var CreateSpaceResponse = &sWzzz
+var CreateSpaceResponse_spaceId = &sf0Nn
+var CreateSpaceResponse_arn = &s7NwW
+var CreateSpaceResponse_name = &smY5c
+var CreateSpaceResponse_status = &s5smg
+var CreateSpaceResponse_createdAt = &sVffP
+
+var DeleteEventInput = &s3f4S
+var DeleteEventInput_spaceId = &s5pOg
+var DeleteEventInput_eventId = &sPLDO
+var DeleteEventInput_actorId = &sTHB3
+var DeleteEventInput_sessionId = &sm0ol
+
+var DeleteEventOutput = &stfF4
+var DeleteEventOutput_eventId = &s2FDT
+
+var DeleteMemoryInput = &sr0f2
+var DeleteMemoryInput_spaceId = &sIWXd
+var DeleteMemoryInput_memoryId = &srEmv
+var DeleteMemoryInput_actorId = &svvLM
+var DeleteMemoryInput_strategyName = &syAqu
+
+var DeleteMemoryOutput = &srUMe
+var DeleteMemoryOutput_memoryId = &sr3UK
+
+var DeleteSpaceRequest = &sLoJO
+var DeleteSpaceRequest_spaceId = &sUQCV
+
+var DeleteSpaceResponse = &sRQRj
+var DeleteSpaceResponse_spaceId = &sgi65
+var DeleteSpaceResponse_status = &sQynR
+
+var GetEventInput = &snPNk
+var GetEventInput_spaceId = &s70er
+var GetEventInput_eventId = &sNqrJ
+var GetEventInput_actorId = &sI2lj
+var GetEventInput_sessionId = &sRyEX
+
+var GetEventOutput = &sjqhe
+var GetEventOutput_event = &smpvH
+
+var GetMemoryInput = &sNjyc
+var GetMemoryInput_spaceId = &sJ5Ib
+var GetMemoryInput_memoryId = &slVZc
+var GetMemoryInput_actorId = &snvkW
+var GetMemoryInput_strategyName = &sH9m7
+
+var GetMemoryOutput = &sflF3
+var GetMemoryOutput_memory = &suaZS
+
+var GetSpaceRequest = &sw2FY
+var GetSpaceRequest_spaceId = &sNRsj
+
+var GetSpaceResponse = &s4rzQ
+var GetSpaceResponse_spaceId = &s2lRC
+var GetSpaceResponse_arn = &s5a6B
+var GetSpaceResponse_name = &sseCz
+var GetSpaceResponse_status = &sSUDx
+var GetSpaceResponse_statusReason = &sggTF
+var GetSpaceResponse_createdAt = &s3Dfp
+var GetSpaceResponse_memoryStrategies = &sOzQw
+var GetSpaceResponse_eventExpiryDays = &siDlA
+var GetSpaceResponse_memoryExpiryDays = &sl3yH
+var GetSpaceResponse_extractionModelId = &svxx0
+var GetSpaceResponse_encryptionConfiguration = &swayw
+
+var ListEventsInput = &sKVBz
+var ListEventsInput_spaceId = &sR1td
+var ListEventsInput_actorId = &sxems
+var ListEventsInput_sessionId = &sfhFj
+var ListEventsInput_eventTimestampBefore = &stQ8J
+var ListEventsInput_eventTimestampAfter = &s6AXr
+var ListEventsInput_sortOrder = &siy3z
+var ListEventsInput_metadataFilters = &sMJiw
+var ListEventsInput_maxResults = &svlef
+var ListEventsInput_nextToken = &sDqeu
+
+var ListEventsOutput = &sg8vj
+var ListEventsOutput_events = &sELnY
+var ListEventsOutput_nextToken = &s2LeV
+
+var ListMemoriesInput = &sRytz
+var ListMemoriesInput_spaceId = &sXoBR
+var ListMemoriesInput_memoryStrategies = &sG3Xu
+var ListMemoriesInput_actorIds = &sLAiT
+var ListMemoriesInput_sessionIds = &s7pbK
+var ListMemoriesInput_sortBy = &sh8fL
+var ListMemoriesInput_sortOrder = &s4c63
+var ListMemoriesInput_maxResults = &sTXPd
+var ListMemoriesInput_nextToken = &szCH1
+
+var ListMemoriesOutput = &sK8p2
+var ListMemoriesOutput_memories = &s2asJ
+var ListMemoriesOutput_nextToken = &s48Cu
+
+var ListSpacesRequest = &sPIVp
+var ListSpacesRequest_maxResults = &sJ92J
+var ListSpacesRequest_nextToken = &sHVJc
+
+var ListSpacesResponse = &sKmwh
+var ListSpacesResponse_spaces = &sBW3q
+var ListSpacesResponse_nextToken = &s3F2W
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var SearchEventsInput = &s5xa9
+var SearchEventsInput_spaceId = &sP9d5
+var SearchEventsInput_actorId = &snvnx
+var SearchEventsInput_sessionIds = &sjMHt
+var SearchEventsInput_query = &saUg4
+var SearchEventsInput_sort = &sDGNp
+var SearchEventsInput_maxResults = &sxIhL
+var SearchEventsInput_nextToken = &sdmm7
+
+var SearchEventsOutput = &sjEg8
+var SearchEventsOutput_events = &sUOPm
+var SearchEventsOutput_nextToken = &sJHGb
+
+var SearchMemoriesInput = &sHr1J
+var SearchMemoriesInput_spaceId = &sj2l3
+var SearchMemoriesInput_memoryStrategies = &spH4y
+var SearchMemoriesInput_actorId = &sh05Q
+var SearchMemoriesInput_query = &sq79x
+var SearchMemoriesInput_sort = &sdJXA
+var SearchMemoriesInput_maxResults = &s1B8F
+var SearchMemoriesInput_nextToken = &sa9SG
+
+var SearchMemoriesOutput = &sctr2
+var SearchMemoriesOutput_memories = &sj7Yo
+var SearchMemoriesOutput_nextToken = &sujVZ
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateMemoryInput = &sIGTa
+var UpdateMemoryInput_spaceId = &sirDs
+var UpdateMemoryInput_memoryId = &sSqI0
+var UpdateMemoryInput_content = &sZdMf
+var UpdateMemoryInput_metadata = &sh2zp
+var UpdateMemoryInput_metadataMode = &sLXCb
+var UpdateMemoryInput_actorId = &sJ5Wu
+var UpdateMemoryInput_strategyName = &sOWjH
+
+var UpdateMemoryOutput = &suag8
+var UpdateMemoryOutput_memory = &s9TZb
+
+var UpdateSpaceRequest = &sug7e
+var UpdateSpaceRequest_spaceId = &slv3Q
+var UpdateSpaceRequest_memoryStrategies = &soFGm
+var UpdateSpaceRequest_eventExpiryDays = &s4Nz8
+var UpdateSpaceRequest_memoryExpiryDays = &sKhOB
+var UpdateSpaceRequest_extractionModelId = &sxvCJ
+
+var UpdateSpaceResponse = &sMTr1
+var UpdateSpaceResponse_spaceId = &s7EUv
+var UpdateSpaceResponse_status = &sx8x9
+
+var OpenSearchMemory = &smithy.ServiceSchema{Schema: &s4vsl, Version: "2026-08-24"}

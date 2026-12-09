@@ -7,951 +7,846 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eBatchExecuteStatement                           smithy.SchemaExtensions
-	eBeginTransaction                                smithy.SchemaExtensions
-	eCommitTransaction                               smithy.SchemaExtensions
-	eExecuteSql                                      smithy.SchemaExtensions
-	eExecuteStatement                                smithy.SchemaExtensions
-	eRollbackTransaction                             smithy.SchemaExtensions
-	e_RdsDataService                                 smithy.SchemaExtensions
-	eAccessDeniedException                           smithy.SchemaExtensions
-	eAccessDeniedException_message                   smithy.SchemaExtensions
-	e_Arn                                            smithy.SchemaExtensions
-	e_ArrayOfArray                                   smithy.SchemaExtensions
-	e_ArrayOfArray_member                            smithy.SchemaExtensions
-	eArrayValue                                      smithy.SchemaExtensions
-	eArrayValue_booleanValues                        smithy.SchemaExtensions
-	eArrayValue_longValues                           smithy.SchemaExtensions
-	eArrayValue_doubleValues                         smithy.SchemaExtensions
-	eArrayValue_stringValues                         smithy.SchemaExtensions
-	eArrayValue_arrayValues                          smithy.SchemaExtensions
-	e_ArrayValueList                                 smithy.SchemaExtensions
-	e_ArrayValueList_member                          smithy.SchemaExtensions
-	eBadRequestException                             smithy.SchemaExtensions
-	eBadRequestException_message                     smithy.SchemaExtensions
-	e_Blob                                           smithy.SchemaExtensions
-	e_Boolean                                        smithy.SchemaExtensions
-	e_BooleanArray                                   smithy.SchemaExtensions
-	e_BooleanArray_member                            smithy.SchemaExtensions
-	e_BoxedBoolean                                   smithy.SchemaExtensions
-	e_BoxedDouble                                    smithy.SchemaExtensions
-	e_BoxedFloat                                     smithy.SchemaExtensions
-	e_BoxedInteger                                   smithy.SchemaExtensions
-	e_BoxedLong                                      smithy.SchemaExtensions
-	eColumnMetadata                                  smithy.SchemaExtensions
-	eColumnMetadata_name                             smithy.SchemaExtensions
-	eColumnMetadata_type                             smithy.SchemaExtensions
-	eColumnMetadata_typeName                         smithy.SchemaExtensions
-	eColumnMetadata_label                            smithy.SchemaExtensions
-	eColumnMetadata_schemaName                       smithy.SchemaExtensions
-	eColumnMetadata_tableName                        smithy.SchemaExtensions
-	eColumnMetadata_isAutoIncrement                  smithy.SchemaExtensions
-	eColumnMetadata_isSigned                         smithy.SchemaExtensions
-	eColumnMetadata_isCurrency                       smithy.SchemaExtensions
-	eColumnMetadata_isCaseSensitive                  smithy.SchemaExtensions
-	eColumnMetadata_nullable                         smithy.SchemaExtensions
-	eColumnMetadata_precision                        smithy.SchemaExtensions
-	eColumnMetadata_scale                            smithy.SchemaExtensions
-	eColumnMetadata_arrayBaseColumnType              smithy.SchemaExtensions
-	eDatabaseErrorException                          smithy.SchemaExtensions
-	eDatabaseErrorException_message                  smithy.SchemaExtensions
-	eDatabaseNotFoundException                       smithy.SchemaExtensions
-	eDatabaseNotFoundException_message               smithy.SchemaExtensions
-	eDatabaseResumingException                       smithy.SchemaExtensions
-	eDatabaseResumingException_message               smithy.SchemaExtensions
-	eDatabaseUnavailableException                    smithy.SchemaExtensions
-	e_DbName                                         smithy.SchemaExtensions
-	eDecimalReturnType                               smithy.SchemaExtensions
-	eDecimalReturnType_STRING                        smithy.SchemaExtensions
-	eDecimalReturnType_DOUBLE_OR_LONG                smithy.SchemaExtensions
-	e_DoubleArray                                    smithy.SchemaExtensions
-	e_DoubleArray_member                             smithy.SchemaExtensions
-	e_ErrorMessage                                   smithy.SchemaExtensions
-	eField                                           smithy.SchemaExtensions
-	eField_isNull                                    smithy.SchemaExtensions
-	eField_booleanValue                              smithy.SchemaExtensions
-	eField_longValue                                 smithy.SchemaExtensions
-	eField_doubleValue                               smithy.SchemaExtensions
-	eField_stringValue                               smithy.SchemaExtensions
-	eField_blobValue                                 smithy.SchemaExtensions
-	eField_arrayValue                                smithy.SchemaExtensions
-	e_FieldList                                      smithy.SchemaExtensions
-	e_FieldList_member                               smithy.SchemaExtensions
-	eForbiddenException                              smithy.SchemaExtensions
-	eForbiddenException_message                      smithy.SchemaExtensions
-	e_FormattedSqlRecords                            smithy.SchemaExtensions
-	eHttpEndpointNotEnabledException                 smithy.SchemaExtensions
-	eHttpEndpointNotEnabledException_message         smithy.SchemaExtensions
-	e_Id                                             smithy.SchemaExtensions
-	e_Integer                                        smithy.SchemaExtensions
-	eInternalServerErrorException                    smithy.SchemaExtensions
-	eInvalidResourceStateException                   smithy.SchemaExtensions
-	eInvalidResourceStateException_message           smithy.SchemaExtensions
-	eInvalidSecretException                          smithy.SchemaExtensions
-	eInvalidSecretException_message                  smithy.SchemaExtensions
-	e_Long                                           smithy.SchemaExtensions
-	e_LongArray                                      smithy.SchemaExtensions
-	e_LongArray_member                               smithy.SchemaExtensions
-	eLongReturnType                                  smithy.SchemaExtensions
-	eLongReturnType_STRING                           smithy.SchemaExtensions
-	eLongReturnType_LONG                             smithy.SchemaExtensions
-	e_Metadata                                       smithy.SchemaExtensions
-	e_Metadata_member                                smithy.SchemaExtensions
-	eNotFoundException                               smithy.SchemaExtensions
-	eNotFoundException_message                       smithy.SchemaExtensions
-	e_ParameterName                                  smithy.SchemaExtensions
-	eRecord                                          smithy.SchemaExtensions
-	eRecord_values                                   smithy.SchemaExtensions
-	e_Records                                        smithy.SchemaExtensions
-	e_Records_member                                 smithy.SchemaExtensions
-	eRecordsFormatType                               smithy.SchemaExtensions
-	eRecordsFormatType_NONE                          smithy.SchemaExtensions
-	eRecordsFormatType_JSON                          smithy.SchemaExtensions
-	e_RecordsUpdated                                 smithy.SchemaExtensions
-	eResultFrame                                     smithy.SchemaExtensions
-	eResultFrame_resultSetMetadata                   smithy.SchemaExtensions
-	eResultFrame_records                             smithy.SchemaExtensions
-	eResultSetMetadata                               smithy.SchemaExtensions
-	eResultSetMetadata_columnCount                   smithy.SchemaExtensions
-	eResultSetMetadata_columnMetadata                smithy.SchemaExtensions
-	eResultSetOptions                                smithy.SchemaExtensions
-	eResultSetOptions_decimalReturnType              smithy.SchemaExtensions
-	eResultSetOptions_longReturnType                 smithy.SchemaExtensions
-	e_Row                                            smithy.SchemaExtensions
-	e_Row_member                                     smithy.SchemaExtensions
-	eSecretsErrorException                           smithy.SchemaExtensions
-	eSecretsErrorException_message                   smithy.SchemaExtensions
-	eServiceUnavailableError                         smithy.SchemaExtensions
-	eSqlParameter                                    smithy.SchemaExtensions
-	eSqlParameter_name                               smithy.SchemaExtensions
-	eSqlParameter_value                              smithy.SchemaExtensions
-	eSqlParameter_typeHint                           smithy.SchemaExtensions
-	e_SqlParameterSets                               smithy.SchemaExtensions
-	e_SqlParameterSets_member                        smithy.SchemaExtensions
-	e_SqlParametersList                              smithy.SchemaExtensions
-	e_SqlParametersList_member                       smithy.SchemaExtensions
-	e_SqlRecords                                     smithy.SchemaExtensions
-	e_SqlRecords_member                              smithy.SchemaExtensions
-	e_SqlStatement                                   smithy.SchemaExtensions
-	eSqlStatementResult                              smithy.SchemaExtensions
-	eSqlStatementResult_resultFrame                  smithy.SchemaExtensions
-	eSqlStatementResult_numberOfRecordsUpdated       smithy.SchemaExtensions
-	e_SqlStatementResults                            smithy.SchemaExtensions
-	e_SqlStatementResults_member                     smithy.SchemaExtensions
-	eStatementTimeoutException                       smithy.SchemaExtensions
-	eStatementTimeoutException_message               smithy.SchemaExtensions
-	eStatementTimeoutException_dbConnectionId        smithy.SchemaExtensions
-	e_String                                         smithy.SchemaExtensions
-	e_StringArray                                    smithy.SchemaExtensions
-	e_StringArray_member                             smithy.SchemaExtensions
-	eStructValue                                     smithy.SchemaExtensions
-	eStructValue_attributes                          smithy.SchemaExtensions
-	eTransactionNotFoundException                    smithy.SchemaExtensions
-	eTransactionNotFoundException_message            smithy.SchemaExtensions
-	e_TransactionStatus                              smithy.SchemaExtensions
-	eTypeHint                                        smithy.SchemaExtensions
-	eTypeHint_JSON                                   smithy.SchemaExtensions
-	eTypeHint_UUID                                   smithy.SchemaExtensions
-	eTypeHint_TIMESTAMP                              smithy.SchemaExtensions
-	eTypeHint_DATE                                   smithy.SchemaExtensions
-	eTypeHint_TIME                                   smithy.SchemaExtensions
-	eTypeHint_DECIMAL                                smithy.SchemaExtensions
-	eUnsupportedResultException                      smithy.SchemaExtensions
-	eUnsupportedResultException_message              smithy.SchemaExtensions
-	eUpdateResult                                    smithy.SchemaExtensions
-	eUpdateResult_generatedFields                    smithy.SchemaExtensions
-	e_UpdateResults                                  smithy.SchemaExtensions
-	e_UpdateResults_member                           smithy.SchemaExtensions
-	eValue                                           smithy.SchemaExtensions
-	eValue_isNull                                    smithy.SchemaExtensions
-	eValue_bitValue                                  smithy.SchemaExtensions
-	eValue_bigIntValue                               smithy.SchemaExtensions
-	eValue_intValue                                  smithy.SchemaExtensions
-	eValue_doubleValue                               smithy.SchemaExtensions
-	eValue_realValue                                 smithy.SchemaExtensions
-	eValue_stringValue                               smithy.SchemaExtensions
-	eValue_blobValue                                 smithy.SchemaExtensions
-	eValue_arrayValues                               smithy.SchemaExtensions
-	eValue_structValue                               smithy.SchemaExtensions
-	eBatchExecuteStatementRequest                    smithy.SchemaExtensions
-	eBatchExecuteStatementRequest_resourceArn        smithy.SchemaExtensions
-	eBatchExecuteStatementRequest_secretArn          smithy.SchemaExtensions
-	eBatchExecuteStatementRequest_sql                smithy.SchemaExtensions
-	eBatchExecuteStatementRequest_database           smithy.SchemaExtensions
-	eBatchExecuteStatementRequest_schema             smithy.SchemaExtensions
-	eBatchExecuteStatementRequest_parameterSets      smithy.SchemaExtensions
-	eBatchExecuteStatementRequest_transactionId      smithy.SchemaExtensions
-	eBatchExecuteStatementResponse                   smithy.SchemaExtensions
-	eBatchExecuteStatementResponse_updateResults     smithy.SchemaExtensions
-	eBeginTransactionRequest                         smithy.SchemaExtensions
-	eBeginTransactionRequest_resourceArn             smithy.SchemaExtensions
-	eBeginTransactionRequest_secretArn               smithy.SchemaExtensions
-	eBeginTransactionRequest_database                smithy.SchemaExtensions
-	eBeginTransactionRequest_schema                  smithy.SchemaExtensions
-	eBeginTransactionResponse                        smithy.SchemaExtensions
-	eBeginTransactionResponse_transactionId          smithy.SchemaExtensions
-	eCommitTransactionRequest                        smithy.SchemaExtensions
-	eCommitTransactionRequest_resourceArn            smithy.SchemaExtensions
-	eCommitTransactionRequest_secretArn              smithy.SchemaExtensions
-	eCommitTransactionRequest_transactionId          smithy.SchemaExtensions
-	eCommitTransactionResponse                       smithy.SchemaExtensions
-	eCommitTransactionResponse_transactionStatus     smithy.SchemaExtensions
-	eExecuteSqlRequest                               smithy.SchemaExtensions
-	eExecuteSqlRequest_dbClusterOrInstanceArn        smithy.SchemaExtensions
-	eExecuteSqlRequest_awsSecretStoreArn             smithy.SchemaExtensions
-	eExecuteSqlRequest_sqlStatements                 smithy.SchemaExtensions
-	eExecuteSqlRequest_database                      smithy.SchemaExtensions
-	eExecuteSqlRequest_schema                        smithy.SchemaExtensions
-	eExecuteSqlResponse                              smithy.SchemaExtensions
-	eExecuteSqlResponse_sqlStatementResults          smithy.SchemaExtensions
-	eExecuteStatementRequest                         smithy.SchemaExtensions
-	eExecuteStatementRequest_resourceArn             smithy.SchemaExtensions
-	eExecuteStatementRequest_secretArn               smithy.SchemaExtensions
-	eExecuteStatementRequest_sql                     smithy.SchemaExtensions
-	eExecuteStatementRequest_database                smithy.SchemaExtensions
-	eExecuteStatementRequest_schema                  smithy.SchemaExtensions
-	eExecuteStatementRequest_parameters              smithy.SchemaExtensions
-	eExecuteStatementRequest_transactionId           smithy.SchemaExtensions
-	eExecuteStatementRequest_includeResultMetadata   smithy.SchemaExtensions
-	eExecuteStatementRequest_continueAfterTimeout    smithy.SchemaExtensions
-	eExecuteStatementRequest_resultSetOptions        smithy.SchemaExtensions
-	eExecuteStatementRequest_formatRecordsAs         smithy.SchemaExtensions
-	eExecuteStatementResponse                        smithy.SchemaExtensions
-	eExecuteStatementResponse_records                smithy.SchemaExtensions
-	eExecuteStatementResponse_columnMetadata         smithy.SchemaExtensions
-	eExecuteStatementResponse_numberOfRecordsUpdated smithy.SchemaExtensions
-	eExecuteStatementResponse_generatedFields        smithy.SchemaExtensions
-	eExecuteStatementResponse_formattedRecords       smithy.SchemaExtensions
-	eRollbackTransactionRequest                      smithy.SchemaExtensions
-	eRollbackTransactionRequest_resourceArn          smithy.SchemaExtensions
-	eRollbackTransactionRequest_secretArn            smithy.SchemaExtensions
-	eRollbackTransactionRequest_transactionId        smithy.SchemaExtensions
-	eRollbackTransactionResponse                     smithy.SchemaExtensions
-	eRollbackTransactionResponse_transactionStatus   smithy.SchemaExtensions
+const ns = "com.amazonaws.rdsdata"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iBatchExecuteStatement           = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BatchExecuteStatement"}
-	iBeginTransaction                = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BeginTransaction"}
-	iCommitTransaction               = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "CommitTransaction"}
-	iExecuteSql                      = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ExecuteSql"}
-	iExecuteStatement                = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ExecuteStatement"}
-	iRollbackTransaction             = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "RollbackTransaction"}
-	i_RdsDataService                 = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "RdsDataService"}
-	iAccessDeniedException           = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "AccessDeniedException"}
-	i_Arn                            = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "Arn"}
-	i_ArrayOfArray                   = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ArrayOfArray"}
-	iArrayValue                      = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ArrayValue"}
-	i_ArrayValueList                 = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ArrayValueList"}
-	iBadRequestException             = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BadRequestException"}
-	i_Blob                           = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "Blob"}
-	i_Boolean                        = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "Boolean"}
-	i_BooleanArray                   = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BooleanArray"}
-	i_BoxedBoolean                   = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BoxedBoolean"}
-	i_BoxedDouble                    = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BoxedDouble"}
-	i_BoxedFloat                     = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BoxedFloat"}
-	i_BoxedInteger                   = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BoxedInteger"}
-	i_BoxedLong                      = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BoxedLong"}
-	iColumnMetadata                  = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ColumnMetadata"}
-	iDatabaseErrorException          = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "DatabaseErrorException"}
-	iDatabaseNotFoundException       = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "DatabaseNotFoundException"}
-	iDatabaseResumingException       = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "DatabaseResumingException"}
-	iDatabaseUnavailableException    = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "DatabaseUnavailableException"}
-	i_DbName                         = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "DbName"}
-	iDecimalReturnType               = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "DecimalReturnType"}
-	i_DoubleArray                    = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "DoubleArray"}
-	i_ErrorMessage                   = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ErrorMessage"}
-	iField                           = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "Field"}
-	i_FieldList                      = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "FieldList"}
-	iForbiddenException              = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ForbiddenException"}
-	i_FormattedSqlRecords            = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "FormattedSqlRecords"}
-	iHttpEndpointNotEnabledException = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "HttpEndpointNotEnabledException"}
-	i_Id                             = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "Id"}
-	i_Integer                        = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "Integer"}
-	iInternalServerErrorException    = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "InternalServerErrorException"}
-	iInvalidResourceStateException   = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "InvalidResourceStateException"}
-	iInvalidSecretException          = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "InvalidSecretException"}
-	i_Long                           = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "Long"}
-	i_LongArray                      = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "LongArray"}
-	iLongReturnType                  = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "LongReturnType"}
-	i_Metadata                       = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "Metadata"}
-	iNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "NotFoundException"}
-	i_ParameterName                  = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ParameterName"}
-	iRecord                          = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "Record"}
-	i_Records                        = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "Records"}
-	iRecordsFormatType               = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "RecordsFormatType"}
-	i_RecordsUpdated                 = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "RecordsUpdated"}
-	iResultFrame                     = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ResultFrame"}
-	iResultSetMetadata               = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ResultSetMetadata"}
-	iResultSetOptions                = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ResultSetOptions"}
-	i_Row                            = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "Row"}
-	iSecretsErrorException           = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "SecretsErrorException"}
-	iServiceUnavailableError         = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ServiceUnavailableError"}
-	iSqlParameter                    = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "SqlParameter"}
-	i_SqlParameterSets               = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "SqlParameterSets"}
-	i_SqlParametersList              = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "SqlParametersList"}
-	i_SqlRecords                     = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "SqlRecords"}
-	i_SqlStatement                   = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "SqlStatement"}
-	iSqlStatementResult              = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "SqlStatementResult"}
-	i_SqlStatementResults            = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "SqlStatementResults"}
-	iStatementTimeoutException       = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "StatementTimeoutException"}
-	i_String                         = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "String"}
-	i_StringArray                    = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "StringArray"}
-	iStructValue                     = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "StructValue"}
-	iTransactionNotFoundException    = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "TransactionNotFoundException"}
-	i_TransactionStatus              = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "TransactionStatus"}
-	iTypeHint                        = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "TypeHint"}
-	iUnsupportedResultException      = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "UnsupportedResultException"}
-	iUpdateResult                    = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "UpdateResult"}
-	i_UpdateResults                  = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "UpdateResults"}
-	iValue                           = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "Value"}
-	iBatchExecuteStatementRequest    = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BatchExecuteStatementRequest"}
-	iBatchExecuteStatementResponse   = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BatchExecuteStatementResponse"}
-	iBeginTransactionRequest         = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BeginTransactionRequest"}
-	iBeginTransactionResponse        = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "BeginTransactionResponse"}
-	iCommitTransactionRequest        = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "CommitTransactionRequest"}
-	iCommitTransactionResponse       = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "CommitTransactionResponse"}
-	iExecuteSqlRequest               = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ExecuteSqlRequest"}
-	iExecuteSqlResponse              = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ExecuteSqlResponse"}
-	iExecuteStatementRequest         = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ExecuteStatementRequest"}
-	iExecuteStatementResponse        = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "ExecuteStatementResponse"}
-	iRollbackTransactionRequest      = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "RollbackTransactionRequest"}
-	iRollbackTransactionResponse     = smithy.ShapeName{Namespace: "com.amazonaws.rdsdata", Name: "RollbackTransactionResponse"}
-	pUnit                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eKBGI,
+	e7d9P,
+	ejzKx,
+	evnON,
+	e7Kkj,
+	e2lxC,
+	e2kfZ,
+	erhKV, eeVOu,
+	ec9eP,
+	eCim5, eQ6uT,
+	eGr7u, ehQQL, eejLl, e4OjI, e8zBi, elxE4,
+	eUsJQ, exST0,
+	efMKj, e1v8B,
+	eI5ZS,
+	eQ92R,
+	eIVx1, eGEed,
+	ez1xU,
+	efRcE,
+	epIWv,
+	ewf9F,
+	eX7ud,
+	eLHyN, exQ1G, ezmis, e6KrT, ePlrQ, ebvDn, easFi, eZkUO, et4bM, ewtLQ, eFzNa, eSkeQ, eErD3, efRGq, eYZu0,
+	ew9es, eO0Kr,
+	eJHtM, eJaAI,
+	evERL, eayfn,
+	ePQPE,
+	eevEQ,
+	e83P3, eKwzs, e99zV,
+	eP61a, eJjMD,
+	euPT3,
+	eJTOD, esr9U, elV0r, eH5an, ennMj, eL6Mi, e3Su8, emzym,
+	e2bHu, eCK4G,
+	ejwP3, euAIt,
+	eQIjV,
+	eBMgh, ePBKk,
+	etlYD,
+	eaffA,
+	eZcOk,
+	ewoc1, eWGCi,
+	e6XMR, eGNn4,
+	ehAv0,
+	eVm1y, e0kuq,
+	exlps, eA7Z5, ex7ow,
+	eAobr, ehOz6,
+	eoXX2, eQXVR,
+	e7vPC,
+	e9XKP, e00E6,
+	ebGTd, eZSDl,
+	eb0aD, eeteV, eyLGe,
+	eQRoC,
+	eBpwb, eABmW, eMtKr,
+	eZNfA, ed6F1, ekpe8,
+	evEsp, evBR2, eELoX,
+	eRfEs, er3j6,
+	eQAmh, e8BkK,
+	eNGb3,
+	e6BA5, e8rts, eHfP5, eWXqX,
+	eD7Tc, eE71s,
+	eOqEK, eiHFm,
+	eDh9G, eErJS,
+	eEFnr,
+	eRk0T, egm4y, eV9yu,
+	eTJmX, enesv,
+	exe7U, ezQWo, eqtDO,
+	eLdlk,
+	e35Py, eKWyj,
+	erSv3, esaKW,
+	eYXfA, ecqaU,
+	eRJpZ,
+	ebPR3, eT8QL, eTmuY, ebPen, e8hGQ, eqeAQ, eMqrM,
+	eqSWb, eM43B,
+	er5Hn, evK2s,
+	eZtvU, eEnjU,
+	enkWb, e5Dny, e22lT, eXX3E, ekywF, eNvGw, eQqwx, eoxBy, eY1eS, eLIRU, ecSlM,
+	eWkEV, eZzST, ekhko, evydH, e5uzv, e2WXy, eK7Uf, e9zhB,
+	ezKyT, ePA7c,
+	eNiqT, eZVwv, ezxvc, eSiN5, eny7g,
+	eYDOs, eOgJ1,
+	eTqIG, eTc8i, eoFXk, eMU3F,
+	e0Mxm, ejHAd,
+	ezSNG, egMjC, ePZIs, e56tX, eq1Kx, eeCLH,
+	eR7ve, e7B8q,
+	e8RSt, eNcpY, ee3sg, eRPjr, ej8jL, eIr9W, ejtiQ, eHbZy, eCBO6, epGVI, e3QOd, eGOwc,
+	e4Cs5, euYs0, e8KZn, e9lxi, eHboS, eKKR6,
+	eZjKR, eV62y, eUBTt, eWlqh,
+	eF7Dg, eQviR smithy.SchemaExtensions
+
+var iKBGI = n("BatchExecuteStatement")
+var i7d9P = n("BeginTransaction")
+var ijzKx = n("CommitTransaction")
+var ivnON = n("ExecuteSql")
+var i7Kkj = n("ExecuteStatement")
+var i2lxC = n("RollbackTransaction")
+var i2kfZ = n("RdsDataService")
+var irhKV = n("AccessDeniedException")
+var ic9eP = n("Arn")
+var iCim5 = n("ArrayOfArray")
+var iGr7u = n("ArrayValue")
+var iUsJQ = n("ArrayValueList")
+var ifMKj = n("BadRequestException")
+var iI5ZS = n("Blob")
+var iQ92R = n("Boolean")
+var iIVx1 = n("BooleanArray")
+var iz1xU = n("BoxedBoolean")
+var ifRcE = n("BoxedDouble")
+var ipIWv = n("BoxedFloat")
+var iwf9F = n("BoxedInteger")
+var iX7ud = n("BoxedLong")
+var iLHyN = n("ColumnMetadata")
+var iw9es = n("DatabaseErrorException")
+var iJHtM = n("DatabaseNotFoundException")
+var ivERL = n("DatabaseResumingException")
+var iPQPE = n("DatabaseUnavailableException")
+var ievEQ = n("DbName")
+var i83P3 = n("DecimalReturnType")
+var iP61a = n("DoubleArray")
+var iuPT3 = n("ErrorMessage")
+var iJTOD = n("Field")
+var i2bHu = n("FieldList")
+var ijwP3 = n("ForbiddenException")
+var iQIjV = n("FormattedSqlRecords")
+var iBMgh = n("HttpEndpointNotEnabledException")
+var itlYD = n("Id")
+var iaffA = n("Integer")
+var iZcOk = n("InternalServerErrorException")
+var iwoc1 = n("InvalidResourceStateException")
+var i6XMR = n("InvalidSecretException")
+var ihAv0 = n("Long")
+var iVm1y = n("LongArray")
+var ixlps = n("LongReturnType")
+var iAobr = n("Metadata")
+var ioXX2 = n("NotFoundException")
+var i7vPC = n("ParameterName")
+var i9XKP = n("Record")
+var ibGTd = n("Records")
+var ib0aD = n("RecordsFormatType")
+var iQRoC = n("RecordsUpdated")
+var iBpwb = n("ResultFrame")
+var iZNfA = n("ResultSetMetadata")
+var ivEsp = n("ResultSetOptions")
+var iRfEs = n("Row")
+var iQAmh = n("SecretsErrorException")
+var iNGb3 = n("ServiceUnavailableError")
+var i6BA5 = n("SqlParameter")
+var iD7Tc = n("SqlParameterSets")
+var iOqEK = n("SqlParametersList")
+var iDh9G = n("SqlRecords")
+var iEFnr = n("SqlStatement")
+var iRk0T = n("SqlStatementResult")
+var iTJmX = n("SqlStatementResults")
+var ixe7U = n("StatementTimeoutException")
+var iLdlk = n("String")
+var i35Py = n("StringArray")
+var irSv3 = n("StructValue")
+var iYXfA = n("TransactionNotFoundException")
+var iRJpZ = n("TransactionStatus")
+var ibPR3 = n("TypeHint")
+var iqSWb = n("UnsupportedResultException")
+var ir5Hn = n("UpdateResult")
+var iZtvU = n("UpdateResults")
+var inkWb = n("Value")
+var iWkEV = n("BatchExecuteStatementRequest")
+var izKyT = n("BatchExecuteStatementResponse")
+var iNiqT = n("BeginTransactionRequest")
+var iYDOs = n("BeginTransactionResponse")
+var iTqIG = n("CommitTransactionRequest")
+var i0Mxm = n("CommitTransactionResponse")
+var izSNG = n("ExecuteSqlRequest")
+var iR7ve = n("ExecuteSqlResponse")
+var i8RSt = n("ExecuteStatementRequest")
+var i4Cs5 = n("ExecuteStatementResponse")
+var iZjKR = n("RollbackTransactionRequest")
+var iF7Dg = n("RollbackTransactionResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/BatchExecute",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/BeginTransaction",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CommitTransaction",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ExecuteSql",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/Execute",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/RollbackTransaction",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 504}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 504}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var m_ArrayOfArray = smithy.SchemaMembers{List: []*smithy.Schema{&s_ArrayOfArray_member}}
-var mArrayValue = smithy.SchemaMembers{List: []*smithy.Schema{&sArrayValue_booleanValues, &sArrayValue_longValues, &sArrayValue_doubleValues, &sArrayValue_stringValues, &sArrayValue_arrayValues}}
-var m_ArrayValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ArrayValueList_member}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_message}}
-var m_BooleanArray = smithy.SchemaMembers{List: []*smithy.Schema{&s_BooleanArray_member}}
-var mColumnMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sColumnMetadata_name, &sColumnMetadata_type, &sColumnMetadata_typeName, &sColumnMetadata_label, &sColumnMetadata_schemaName, &sColumnMetadata_tableName, &sColumnMetadata_isAutoIncrement, &sColumnMetadata_isSigned, &sColumnMetadata_isCurrency, &sColumnMetadata_isCaseSensitive, &sColumnMetadata_nullable, &sColumnMetadata_precision, &sColumnMetadata_scale, &sColumnMetadata_arrayBaseColumnType}, Hash: &hColumnMetadata}
-var mDatabaseErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseErrorException_message}}
-var mDatabaseNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseNotFoundException_message}}
-var mDatabaseResumingException = smithy.SchemaMembers{List: []*smithy.Schema{&sDatabaseResumingException_message}}
-var mDecimalReturnType = smithy.SchemaMembers{List: []*smithy.Schema{&sDecimalReturnType_STRING, &sDecimalReturnType_DOUBLE_OR_LONG}}
-var m_DoubleArray = smithy.SchemaMembers{List: []*smithy.Schema{&s_DoubleArray_member}}
-var mField = smithy.SchemaMembers{List: []*smithy.Schema{&sField_isNull, &sField_booleanValue, &sField_longValue, &sField_doubleValue, &sField_stringValue, &sField_blobValue, &sField_arrayValue}}
-var m_FieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FieldList_member}}
-var mForbiddenException = smithy.SchemaMembers{List: []*smithy.Schema{&sForbiddenException_message}}
-var mHttpEndpointNotEnabledException = smithy.SchemaMembers{List: []*smithy.Schema{&sHttpEndpointNotEnabledException_message}}
-var mInvalidResourceStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidResourceStateException_message}}
-var mInvalidSecretException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidSecretException_message}}
-var m_LongArray = smithy.SchemaMembers{List: []*smithy.Schema{&s_LongArray_member}}
-var mLongReturnType = smithy.SchemaMembers{List: []*smithy.Schema{&sLongReturnType_STRING, &sLongReturnType_LONG}}
-var m_Metadata = smithy.SchemaMembers{List: []*smithy.Schema{&s_Metadata_member}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_message}}
-var mRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sRecord_values}}
-var m_Records = smithy.SchemaMembers{List: []*smithy.Schema{&s_Records_member}}
-var mRecordsFormatType = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordsFormatType_NONE, &sRecordsFormatType_JSON}}
-var mResultFrame = smithy.SchemaMembers{List: []*smithy.Schema{&sResultFrame_resultSetMetadata, &sResultFrame_records}}
-var mResultSetMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sResultSetMetadata_columnCount, &sResultSetMetadata_columnMetadata}}
-var mResultSetOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sResultSetOptions_decimalReturnType, &sResultSetOptions_longReturnType}}
-var m_Row = smithy.SchemaMembers{List: []*smithy.Schema{&s_Row_member}}
-var mSecretsErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sSecretsErrorException_message}}
-var mSqlParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sSqlParameter_name, &sSqlParameter_value, &sSqlParameter_typeHint}}
-var m_SqlParameterSets = smithy.SchemaMembers{List: []*smithy.Schema{&s_SqlParameterSets_member}}
-var m_SqlParametersList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SqlParametersList_member}}
-var m_SqlRecords = smithy.SchemaMembers{List: []*smithy.Schema{&s_SqlRecords_member}}
-var mSqlStatementResult = smithy.SchemaMembers{List: []*smithy.Schema{&sSqlStatementResult_resultFrame, &sSqlStatementResult_numberOfRecordsUpdated}}
-var m_SqlStatementResults = smithy.SchemaMembers{List: []*smithy.Schema{&s_SqlStatementResults_member}}
-var mStatementTimeoutException = smithy.SchemaMembers{List: []*smithy.Schema{&sStatementTimeoutException_message, &sStatementTimeoutException_dbConnectionId}}
-var m_StringArray = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringArray_member}}
-var mStructValue = smithy.SchemaMembers{List: []*smithy.Schema{&sStructValue_attributes}}
-var mTransactionNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sTransactionNotFoundException_message}}
-var mTypeHint = smithy.SchemaMembers{List: []*smithy.Schema{&sTypeHint_JSON, &sTypeHint_UUID, &sTypeHint_TIMESTAMP, &sTypeHint_DATE, &sTypeHint_TIME, &sTypeHint_DECIMAL}}
-var mUnsupportedResultException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedResultException_message}}
-var mUpdateResult = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResult_generatedFields}}
-var m_UpdateResults = smithy.SchemaMembers{List: []*smithy.Schema{&s_UpdateResults_member}}
-var mValue = smithy.SchemaMembers{List: []*smithy.Schema{&sValue_isNull, &sValue_bitValue, &sValue_bigIntValue, &sValue_intValue, &sValue_doubleValue, &sValue_realValue, &sValue_stringValue, &sValue_blobValue, &sValue_arrayValues, &sValue_structValue}, Hash: &hValue}
-var mBatchExecuteStatementRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchExecuteStatementRequest_resourceArn, &sBatchExecuteStatementRequest_secretArn, &sBatchExecuteStatementRequest_sql, &sBatchExecuteStatementRequest_database, &sBatchExecuteStatementRequest_schema, &sBatchExecuteStatementRequest_parameterSets, &sBatchExecuteStatementRequest_transactionId}}
-var mBatchExecuteStatementResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchExecuteStatementResponse_updateResults}}
-var mBeginTransactionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBeginTransactionRequest_resourceArn, &sBeginTransactionRequest_secretArn, &sBeginTransactionRequest_database, &sBeginTransactionRequest_schema}}
-var mBeginTransactionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBeginTransactionResponse_transactionId}}
-var mCommitTransactionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCommitTransactionRequest_resourceArn, &sCommitTransactionRequest_secretArn, &sCommitTransactionRequest_transactionId}}
-var mCommitTransactionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCommitTransactionResponse_transactionStatus}}
-var mExecuteSqlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sExecuteSqlRequest_dbClusterOrInstanceArn, &sExecuteSqlRequest_awsSecretStoreArn, &sExecuteSqlRequest_sqlStatements, &sExecuteSqlRequest_database, &sExecuteSqlRequest_schema}}
-var mExecuteSqlResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sExecuteSqlResponse_sqlStatementResults}}
-var mExecuteStatementRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sExecuteStatementRequest_resourceArn, &sExecuteStatementRequest_secretArn, &sExecuteStatementRequest_sql, &sExecuteStatementRequest_database, &sExecuteStatementRequest_schema, &sExecuteStatementRequest_parameters, &sExecuteStatementRequest_transactionId, &sExecuteStatementRequest_includeResultMetadata, &sExecuteStatementRequest_continueAfterTimeout, &sExecuteStatementRequest_resultSetOptions, &sExecuteStatementRequest_formatRecordsAs}, Hash: &hExecuteStatementRequest}
-var mExecuteStatementResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sExecuteStatementResponse_records, &sExecuteStatementResponse_columnMetadata, &sExecuteStatementResponse_numberOfRecordsUpdated, &sExecuteStatementResponse_generatedFields, &sExecuteStatementResponse_formattedRecords}}
-var mRollbackTransactionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRollbackTransactionRequest_resourceArn, &sRollbackTransactionRequest_secretArn, &sRollbackTransactionRequest_transactionId}}
-var mRollbackTransactionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRollbackTransactionResponse_transactionStatus}}
+var mrhKV = l(&seVOu)
+var mCim5 = l(&sQ6uT)
+var mGr7u = l(&shQQL, &sejLl, &s4OjI, &s8zBi, &slxE4)
+var mUsJQ = l(&sxST0)
+var mfMKj = l(&s1v8B)
+var mIVx1 = l(&sGEed)
+var mLHyN = lh(&hLHyN, &sxQ1G, &szmis, &s6KrT, &sPlrQ, &sbvDn, &sasFi, &sZkUO, &st4bM, &swtLQ, &sFzNa, &sSkeQ, &sErD3, &sfRGq, &sYZu0)
+var mw9es = l(&sO0Kr)
+var mJHtM = l(&sJaAI)
+var mvERL = l(&sayfn)
+var m83P3 = l(&sKwzs, &s99zV)
+var mP61a = l(&sJjMD)
+var mJTOD = l(&ssr9U, &slV0r, &sH5an, &snnMj, &sL6Mi, &s3Su8, &smzym)
+var m2bHu = l(&sCK4G)
+var mjwP3 = l(&suAIt)
+var mBMgh = l(&sPBKk)
+var mwoc1 = l(&sWGCi)
+var m6XMR = l(&sGNn4)
+var mVm1y = l(&s0kuq)
+var mxlps = l(&sA7Z5, &sx7ow)
+var mAobr = l(&shOz6)
+var moXX2 = l(&sQXVR)
+var m9XKP = l(&s00E6)
+var mbGTd = l(&sZSDl)
+var mb0aD = l(&seteV, &syLGe)
+var mBpwb = l(&sABmW, &sMtKr)
+var mZNfA = l(&sd6F1, &skpe8)
+var mvEsp = l(&svBR2, &sELoX)
+var mRfEs = l(&sr3j6)
+var mQAmh = l(&s8BkK)
+var m6BA5 = l(&s8rts, &sHfP5, &sWXqX)
+var mD7Tc = l(&sE71s)
+var mOqEK = l(&siHFm)
+var mDh9G = l(&sErJS)
+var mRk0T = l(&sgm4y, &sV9yu)
+var mTJmX = l(&snesv)
+var mxe7U = l(&szQWo, &sqtDO)
+var m35Py = l(&sKWyj)
+var mrSv3 = l(&ssaKW)
+var mYXfA = l(&scqaU)
+var mbPR3 = l(&sT8QL, &sTmuY, &sbPen, &s8hGQ, &sqeAQ, &sMqrM)
+var mqSWb = l(&sM43B)
+var mr5Hn = l(&svK2s)
+var mZtvU = l(&sEnjU)
+var mnkWb = lh(&hnkWb, &s5Dny, &s22lT, &sXX3E, &skywF, &sNvGw, &sQqwx, &soxBy, &sY1eS, &sLIRU, &scSlM)
+var mWkEV = l(&sZzST, &skhko, &svydH, &s5uzv, &s2WXy, &sK7Uf, &s9zhB)
+var mzKyT = l(&sPA7c)
+var mNiqT = l(&sZVwv, &szxvc, &sSiN5, &sny7g)
+var mYDOs = l(&sOgJ1)
+var mTqIG = l(&sTc8i, &soFXk, &sMU3F)
+var m0Mxm = l(&sjHAd)
+var mzSNG = l(&sgMjC, &sPZIs, &s56tX, &sq1Kx, &seCLH)
+var mR7ve = l(&s7B8q)
+var m8RSt = lh(&h8RSt, &sNcpY, &se3sg, &sRPjr, &sj8jL, &sIr9W, &sjtiQ, &sHbZy, &sCBO6, &spGVI, &s3QOd, &sGOwc)
+var m4Cs5 = l(&suYs0, &s8KZn, &s9lxi, &sHboS, &sKKR6)
+var mZjKR = l(&sV62y, &sUBTt, &sWlqh)
+var mF7Dg = l(&sQviR)
 
-var hColumnMetadata = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hLHyN = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	13, 0, 1, 0, 6, 0, 2, 0, 11, 0, 7, 0, 0, 0, 4, 0, 0, 0, 8, 0, 0, 3, 12, 10,
 	0, 0, 0, 0, 0, 5, 9, 14,
 }}
-var hValue = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hnkWb = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 6, 0, 0, 0, 0, 10, 3, 1, 0, 0, 5, 0, 0, 0, 0, 0, 0, 4, 0, 0,
 	7, 0, 0, 0, 8, 2, 0, 9,
 }}
-var hExecuteStatementRequest = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var h8RSt = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	4, 5, 0, 6, 0, 11, 0, 7, 0, 0, 0, 1, 10, 0, 2, 0, 0, 0, 3, 8, 0, 0, 0, 0,
 	9, 0, 0, 0, 0, 0, 0, 0,
 }}
 
-var sBatchExecuteStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchExecuteStatement, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eBatchExecuteStatement})
-var sBeginTransaction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBeginTransaction, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eBeginTransaction})
-var sCommitTransaction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommitTransaction, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCommitTransaction})
-var sExecuteSql = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteSql, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eExecuteSql})
-var sExecuteStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteStatement, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eExecuteStatement})
-var sRollbackTransaction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRollbackTransaction, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eRollbackTransaction})
-var s_RdsDataService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RdsDataService, Type: smithy.ShapeTypeService, Ext: &e_RdsDataService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_ArrayOfArray = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArrayOfArray, Members: &m_ArrayOfArray, Type: smithy.ShapeTypeList, Ext: &e_ArrayOfArray})
-var s_ArrayOfArray_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iArrayValue, Members: &mArrayValue, Type: smithy.ShapeTypeUnion, Ext: &e_ArrayOfArray_member})
-var sArrayValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArrayValue, Members: &mArrayValue, Type: smithy.ShapeTypeUnion, Ext: &eArrayValue})
-var sArrayValue_booleanValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "booleanValues", ID: &i_BooleanArray, Members: &m_BooleanArray, Type: smithy.ShapeTypeList, Ext: &eArrayValue_booleanValues})
-var sArrayValue_longValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "longValues", ID: &i_LongArray, Members: &m_LongArray, Type: smithy.ShapeTypeList, Ext: &eArrayValue_longValues})
-var sArrayValue_doubleValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "doubleValues", ID: &i_DoubleArray, Members: &m_DoubleArray, Type: smithy.ShapeTypeList, Ext: &eArrayValue_doubleValues})
-var sArrayValue_stringValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stringValues", ID: &i_StringArray, Members: &m_StringArray, Type: smithy.ShapeTypeList, Ext: &eArrayValue_stringValues})
-var sArrayValue_arrayValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arrayValues", ID: &i_ArrayOfArray, Type: smithy.ShapeTypeList, Ext: &eArrayValue_arrayValues})
-var s_ArrayValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ArrayValueList, Members: &m_ArrayValueList, Type: smithy.ShapeTypeList, Ext: &e_ArrayValueList})
-var s_ArrayValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValue, Members: &mValue, Type: smithy.ShapeTypeUnion, Ext: &e_ArrayValueList_member})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_message})
-var s_Blob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Blob, Type: smithy.ShapeTypeBlob, Ext: &e_Blob})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_BooleanArray = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BooleanArray, Members: &m_BooleanArray, Type: smithy.ShapeTypeList, Ext: &e_BooleanArray})
-var s_BooleanArray_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_BooleanArray_member})
-var s_BoxedBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_BoxedBoolean})
-var s_BoxedDouble = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoxedDouble, Type: smithy.ShapeTypeDouble, Ext: &e_BoxedDouble})
-var s_BoxedFloat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoxedFloat, Type: smithy.ShapeTypeFloat, Ext: &e_BoxedFloat})
-var s_BoxedInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoxedInteger, Type: smithy.ShapeTypeInteger, Ext: &e_BoxedInteger})
-var s_BoxedLong = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BoxedLong, Type: smithy.ShapeTypeLong, Ext: &e_BoxedLong})
-var sColumnMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iColumnMetadata, Members: &mColumnMetadata, Type: smithy.ShapeTypeStructure, Ext: &eColumnMetadata})
-var sColumnMetadata_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnMetadata_name})
-var sColumnMetadata_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eColumnMetadata_type})
-var sColumnMetadata_typeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnMetadata_typeName})
-var sColumnMetadata_label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "label", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnMetadata_label})
-var sColumnMetadata_schemaName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schemaName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnMetadata_schemaName})
-var sColumnMetadata_tableName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tableName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eColumnMetadata_tableName})
-var sColumnMetadata_isAutoIncrement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isAutoIncrement", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eColumnMetadata_isAutoIncrement})
-var sColumnMetadata_isSigned = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isSigned", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eColumnMetadata_isSigned})
-var sColumnMetadata_isCurrency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isCurrency", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eColumnMetadata_isCurrency})
-var sColumnMetadata_isCaseSensitive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isCaseSensitive", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eColumnMetadata_isCaseSensitive})
-var sColumnMetadata_nullable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nullable", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eColumnMetadata_nullable})
-var sColumnMetadata_precision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "precision", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eColumnMetadata_precision})
-var sColumnMetadata_scale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scale", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eColumnMetadata_scale})
-var sColumnMetadata_arrayBaseColumnType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arrayBaseColumnType", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eColumnMetadata_arrayBaseColumnType})
-var sDatabaseErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseErrorException, Members: &mDatabaseErrorException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseErrorException})
-var sDatabaseErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDatabaseErrorException_message})
-var sDatabaseNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseNotFoundException, Members: &mDatabaseNotFoundException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseNotFoundException})
-var sDatabaseNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDatabaseNotFoundException_message})
-var sDatabaseResumingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseResumingException, Members: &mDatabaseResumingException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseResumingException})
-var sDatabaseResumingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eDatabaseResumingException_message})
-var sDatabaseUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDatabaseUnavailableException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eDatabaseUnavailableException})
-var s_DbName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DbName, Type: smithy.ShapeTypeString, Ext: &e_DbName})
-var sDecimalReturnType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDecimalReturnType, Members: &mDecimalReturnType, Type: smithy.ShapeTypeEnum, Ext: &eDecimalReturnType})
-var sDecimalReturnType_STRING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecimalReturnType_STRING})
-var sDecimalReturnType_DOUBLE_OR_LONG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOUBLE_OR_LONG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDecimalReturnType_DOUBLE_OR_LONG})
-var s_DoubleArray = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DoubleArray, Members: &m_DoubleArray, Type: smithy.ShapeTypeList, Ext: &e_DoubleArray})
-var s_DoubleArray_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_BoxedDouble, Type: smithy.ShapeTypeDouble, Ext: &e_DoubleArray_member})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var sField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iField, Members: &mField, Type: smithy.ShapeTypeUnion, Ext: &eField})
-var sField_isNull = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isNull", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eField_isNull})
-var sField_booleanValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "booleanValue", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eField_booleanValue})
-var sField_longValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "longValue", ID: &i_BoxedLong, Type: smithy.ShapeTypeLong, Ext: &eField_longValue})
-var sField_doubleValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "doubleValue", ID: &i_BoxedDouble, Type: smithy.ShapeTypeDouble, Ext: &eField_doubleValue})
-var sField_stringValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stringValue", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eField_stringValue})
-var sField_blobValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blobValue", ID: &i_Blob, Type: smithy.ShapeTypeBlob, Ext: &eField_blobValue})
-var sField_arrayValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arrayValue", ID: &iArrayValue, Members: &mArrayValue, Type: smithy.ShapeTypeUnion, Ext: &eField_arrayValue})
-var s_FieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldList, Members: &m_FieldList, Type: smithy.ShapeTypeList, Ext: &e_FieldList})
-var s_FieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iField, Members: &mField, Type: smithy.ShapeTypeUnion, Ext: &e_FieldList_member})
-var sForbiddenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iForbiddenException, Members: &mForbiddenException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eForbiddenException})
-var sForbiddenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eForbiddenException_message})
-var s_FormattedSqlRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormattedSqlRecords, Type: smithy.ShapeTypeString, Ext: &e_FormattedSqlRecords})
-var sHttpEndpointNotEnabledException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHttpEndpointNotEnabledException, Members: &mHttpEndpointNotEnabledException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eHttpEndpointNotEnabledException})
-var sHttpEndpointNotEnabledException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eHttpEndpointNotEnabledException_message})
-var s_Id = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &e_Id})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServerErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerErrorException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerErrorException})
-var sInvalidResourceStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidResourceStateException, Members: &mInvalidResourceStateException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eInvalidResourceStateException})
-var sInvalidResourceStateException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidResourceStateException_message})
-var sInvalidSecretException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidSecretException, Members: &mInvalidSecretException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eInvalidSecretException})
-var sInvalidSecretException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidSecretException_message})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var s_LongArray = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LongArray, Members: &m_LongArray, Type: smithy.ShapeTypeList, Ext: &e_LongArray})
-var s_LongArray_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_BoxedLong, Type: smithy.ShapeTypeLong, Ext: &e_LongArray_member})
-var sLongReturnType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLongReturnType, Members: &mLongReturnType, Type: smithy.ShapeTypeEnum, Ext: &eLongReturnType})
-var sLongReturnType_STRING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLongReturnType_STRING})
-var sLongReturnType_LONG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LONG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLongReturnType_LONG})
-var s_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Metadata, Members: &m_Metadata, Type: smithy.ShapeTypeList, Ext: &e_Metadata})
-var s_Metadata_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iColumnMetadata, Members: &mColumnMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_Metadata_member})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_message})
-var s_ParameterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &e_ParameterName})
-var sRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecord, Members: &mRecord, Type: smithy.ShapeTypeStructure, Ext: &eRecord})
-var sRecord_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_Row, Members: &m_Row, Type: smithy.ShapeTypeList, Ext: &eRecord_values})
-var s_Records = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Records, Members: &m_Records, Type: smithy.ShapeTypeList, Ext: &e_Records})
-var s_Records_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecord, Members: &mRecord, Type: smithy.ShapeTypeStructure, Ext: &e_Records_member})
-var sRecordsFormatType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordsFormatType, Members: &mRecordsFormatType, Type: smithy.ShapeTypeEnum, Ext: &eRecordsFormatType})
-var sRecordsFormatType_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordsFormatType_NONE})
-var sRecordsFormatType_JSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordsFormatType_JSON})
-var s_RecordsUpdated = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecordsUpdated, Type: smithy.ShapeTypeLong, Ext: &e_RecordsUpdated})
-var sResultFrame = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultFrame, Members: &mResultFrame, Type: smithy.ShapeTypeStructure, Ext: &eResultFrame})
-var sResultFrame_resultSetMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resultSetMetadata", ID: &iResultSetMetadata, Members: &mResultSetMetadata, Type: smithy.ShapeTypeStructure, Ext: &eResultFrame_resultSetMetadata})
-var sResultFrame_records = smithy.NewStaticSchema(smithy.StaticSchema{Member: "records", ID: &i_Records, Members: &m_Records, Type: smithy.ShapeTypeList, Ext: &eResultFrame_records})
-var sResultSetMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultSetMetadata, Members: &mResultSetMetadata, Type: smithy.ShapeTypeStructure, Ext: &eResultSetMetadata})
-var sResultSetMetadata_columnCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "columnCount", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eResultSetMetadata_columnCount})
-var sResultSetMetadata_columnMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "columnMetadata", ID: &i_Metadata, Members: &m_Metadata, Type: smithy.ShapeTypeList, Ext: &eResultSetMetadata_columnMetadata})
-var sResultSetOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResultSetOptions, Members: &mResultSetOptions, Type: smithy.ShapeTypeStructure, Ext: &eResultSetOptions})
-var sResultSetOptions_decimalReturnType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decimalReturnType", ID: &iDecimalReturnType, Members: &mDecimalReturnType, Type: smithy.ShapeTypeEnum, Ext: &eResultSetOptions_decimalReturnType})
-var sResultSetOptions_longReturnType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "longReturnType", ID: &iLongReturnType, Members: &mLongReturnType, Type: smithy.ShapeTypeEnum, Ext: &eResultSetOptions_longReturnType})
-var s_Row = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Row, Members: &m_Row, Type: smithy.ShapeTypeList, Ext: &e_Row})
-var s_Row_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValue, Members: &mValue, Type: smithy.ShapeTypeUnion, Ext: &e_Row_member})
-var sSecretsErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSecretsErrorException, Members: &mSecretsErrorException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eSecretsErrorException})
-var sSecretsErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eSecretsErrorException_message})
-var sServiceUnavailableError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableError, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableError})
-var sSqlParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSqlParameter, Members: &mSqlParameter, Type: smithy.ShapeTypeStructure, Ext: &eSqlParameter})
-var sSqlParameter_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ParameterName, Type: smithy.ShapeTypeString, Ext: &eSqlParameter_name})
-var sSqlParameter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iField, Members: &mField, Type: smithy.ShapeTypeUnion, Ext: &eSqlParameter_value})
-var sSqlParameter_typeHint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typeHint", ID: &iTypeHint, Members: &mTypeHint, Type: smithy.ShapeTypeEnum, Ext: &eSqlParameter_typeHint})
-var s_SqlParameterSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqlParameterSets, Members: &m_SqlParameterSets, Type: smithy.ShapeTypeList, Ext: &e_SqlParameterSets})
-var s_SqlParameterSets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SqlParametersList, Members: &m_SqlParametersList, Type: smithy.ShapeTypeList, Ext: &e_SqlParameterSets_member})
-var s_SqlParametersList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqlParametersList, Members: &m_SqlParametersList, Type: smithy.ShapeTypeList, Ext: &e_SqlParametersList})
-var s_SqlParametersList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSqlParameter, Members: &mSqlParameter, Type: smithy.ShapeTypeStructure, Ext: &e_SqlParametersList_member})
-var s_SqlRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqlRecords, Members: &m_SqlRecords, Type: smithy.ShapeTypeList, Ext: &e_SqlRecords})
-var s_SqlRecords_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FieldList, Members: &m_FieldList, Type: smithy.ShapeTypeList, Ext: &e_SqlRecords_member})
-var s_SqlStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqlStatement, Type: smithy.ShapeTypeString, Ext: &e_SqlStatement})
-var sSqlStatementResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSqlStatementResult, Members: &mSqlStatementResult, Type: smithy.ShapeTypeStructure, Ext: &eSqlStatementResult})
-var sSqlStatementResult_resultFrame = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resultFrame", ID: &iResultFrame, Members: &mResultFrame, Type: smithy.ShapeTypeStructure, Ext: &eSqlStatementResult_resultFrame})
-var sSqlStatementResult_numberOfRecordsUpdated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfRecordsUpdated", ID: &i_RecordsUpdated, Type: smithy.ShapeTypeLong, Ext: &eSqlStatementResult_numberOfRecordsUpdated})
-var s_SqlStatementResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SqlStatementResults, Members: &m_SqlStatementResults, Type: smithy.ShapeTypeList, Ext: &e_SqlStatementResults})
-var s_SqlStatementResults_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSqlStatementResult, Members: &mSqlStatementResult, Type: smithy.ShapeTypeStructure, Ext: &e_SqlStatementResults_member})
-var sStatementTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatementTimeoutException, Members: &mStatementTimeoutException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eStatementTimeoutException})
-var sStatementTimeoutException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eStatementTimeoutException_message})
-var sStatementTimeoutException_dbConnectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbConnectionId", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eStatementTimeoutException_dbConnectionId})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_StringArray = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringArray, Members: &m_StringArray, Type: smithy.ShapeTypeList, Ext: &e_StringArray})
-var s_StringArray_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_StringArray_member})
-var sStructValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStructValue, Members: &mStructValue, Type: smithy.ShapeTypeStructure, Ext: &eStructValue})
-var sStructValue_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_ArrayValueList, Type: smithy.ShapeTypeList, Ext: &eStructValue_attributes})
-var sTransactionNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTransactionNotFoundException, Members: &mTransactionNotFoundException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eTransactionNotFoundException})
-var sTransactionNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eTransactionNotFoundException_message})
-var s_TransactionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TransactionStatus, Type: smithy.ShapeTypeString, Ext: &e_TransactionStatus})
-var sTypeHint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypeHint, Members: &mTypeHint, Type: smithy.ShapeTypeEnum, Ext: &eTypeHint})
-var sTypeHint_JSON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JSON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTypeHint_JSON})
-var sTypeHint_UUID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UUID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTypeHint_UUID})
-var sTypeHint_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTypeHint_TIMESTAMP})
-var sTypeHint_DATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTypeHint_DATE})
-var sTypeHint_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTypeHint_TIME})
-var sTypeHint_DECIMAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DECIMAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTypeHint_DECIMAL})
-var sUnsupportedResultException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedResultException, Members: &mUnsupportedResultException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedResultException})
-var sUnsupportedResultException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedResultException_message})
-var sUpdateResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResult, Members: &mUpdateResult, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResult})
-var sUpdateResult_generatedFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "generatedFields", ID: &i_FieldList, Members: &m_FieldList, Type: smithy.ShapeTypeList, Ext: &eUpdateResult_generatedFields})
-var s_UpdateResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateResults, Members: &m_UpdateResults, Type: smithy.ShapeTypeList, Ext: &e_UpdateResults})
-var s_UpdateResults_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUpdateResult, Members: &mUpdateResult, Type: smithy.ShapeTypeStructure, Ext: &e_UpdateResults_member})
-var sValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValue, Members: &mValue, Type: smithy.ShapeTypeUnion, Ext: &eValue})
-var sValue_isNull = smithy.NewStaticSchema(smithy.StaticSchema{Member: "isNull", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eValue_isNull})
-var sValue_bitValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bitValue", ID: &i_BoxedBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eValue_bitValue})
-var sValue_bigIntValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bigIntValue", ID: &i_BoxedLong, Type: smithy.ShapeTypeLong, Ext: &eValue_bigIntValue})
-var sValue_intValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intValue", ID: &i_BoxedInteger, Type: smithy.ShapeTypeInteger, Ext: &eValue_intValue})
-var sValue_doubleValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "doubleValue", ID: &i_BoxedDouble, Type: smithy.ShapeTypeDouble, Ext: &eValue_doubleValue})
-var sValue_realValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "realValue", ID: &i_BoxedFloat, Type: smithy.ShapeTypeFloat, Ext: &eValue_realValue})
-var sValue_stringValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stringValue", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValue_stringValue})
-var sValue_blobValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "blobValue", ID: &i_Blob, Type: smithy.ShapeTypeBlob, Ext: &eValue_blobValue})
-var sValue_arrayValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arrayValues", ID: &i_ArrayValueList, Type: smithy.ShapeTypeList, Ext: &eValue_arrayValues})
-var sValue_structValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "structValue", ID: &iStructValue, Members: &mStructValue, Type: smithy.ShapeTypeStructure, Ext: &eValue_structValue})
-var sBatchExecuteStatementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchExecuteStatementRequest, Members: &mBatchExecuteStatementRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchExecuteStatementRequest})
-var sBatchExecuteStatementRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementRequest_resourceArn})
-var sBatchExecuteStatementRequest_secretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementRequest_secretArn})
-var sBatchExecuteStatementRequest_sql = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sql", ID: &i_SqlStatement, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementRequest_sql})
-var sBatchExecuteStatementRequest_database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "database", ID: &i_DbName, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementRequest_database})
-var sBatchExecuteStatementRequest_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &i_DbName, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementRequest_schema})
-var sBatchExecuteStatementRequest_parameterSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterSets", ID: &i_SqlParameterSets, Members: &m_SqlParameterSets, Type: smithy.ShapeTypeList, Ext: &eBatchExecuteStatementRequest_parameterSets})
-var sBatchExecuteStatementRequest_transactionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transactionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eBatchExecuteStatementRequest_transactionId})
-var sBatchExecuteStatementResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchExecuteStatementResponse, Members: &mBatchExecuteStatementResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchExecuteStatementResponse})
-var sBatchExecuteStatementResponse_updateResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateResults", ID: &i_UpdateResults, Members: &m_UpdateResults, Type: smithy.ShapeTypeList, Ext: &eBatchExecuteStatementResponse_updateResults})
-var sBeginTransactionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBeginTransactionRequest, Members: &mBeginTransactionRequest, Type: smithy.ShapeTypeStructure, Ext: &eBeginTransactionRequest})
-var sBeginTransactionRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBeginTransactionRequest_resourceArn})
-var sBeginTransactionRequest_secretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eBeginTransactionRequest_secretArn})
-var sBeginTransactionRequest_database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "database", ID: &i_DbName, Type: smithy.ShapeTypeString, Ext: &eBeginTransactionRequest_database})
-var sBeginTransactionRequest_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &i_DbName, Type: smithy.ShapeTypeString, Ext: &eBeginTransactionRequest_schema})
-var sBeginTransactionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBeginTransactionResponse, Members: &mBeginTransactionResponse, Type: smithy.ShapeTypeStructure, Ext: &eBeginTransactionResponse})
-var sBeginTransactionResponse_transactionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transactionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eBeginTransactionResponse_transactionId})
-var sCommitTransactionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommitTransactionRequest, Members: &mCommitTransactionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCommitTransactionRequest})
-var sCommitTransactionRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCommitTransactionRequest_resourceArn})
-var sCommitTransactionRequest_secretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCommitTransactionRequest_secretArn})
-var sCommitTransactionRequest_transactionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transactionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCommitTransactionRequest_transactionId})
-var sCommitTransactionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCommitTransactionResponse, Members: &mCommitTransactionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCommitTransactionResponse})
-var sCommitTransactionResponse_transactionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transactionStatus", ID: &i_TransactionStatus, Type: smithy.ShapeTypeString, Ext: &eCommitTransactionResponse_transactionStatus})
-var sExecuteSqlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteSqlRequest, Members: &mExecuteSqlRequest, Type: smithy.ShapeTypeStructure, Ext: &eExecuteSqlRequest})
-var sExecuteSqlRequest_dbClusterOrInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dbClusterOrInstanceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eExecuteSqlRequest_dbClusterOrInstanceArn})
-var sExecuteSqlRequest_awsSecretStoreArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsSecretStoreArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eExecuteSqlRequest_awsSecretStoreArn})
-var sExecuteSqlRequest_sqlStatements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sqlStatements", ID: &i_SqlStatement, Type: smithy.ShapeTypeString, Ext: &eExecuteSqlRequest_sqlStatements})
-var sExecuteSqlRequest_database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "database", ID: &i_DbName, Type: smithy.ShapeTypeString, Ext: &eExecuteSqlRequest_database})
-var sExecuteSqlRequest_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &i_DbName, Type: smithy.ShapeTypeString, Ext: &eExecuteSqlRequest_schema})
-var sExecuteSqlResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteSqlResponse, Members: &mExecuteSqlResponse, Type: smithy.ShapeTypeStructure, Ext: &eExecuteSqlResponse})
-var sExecuteSqlResponse_sqlStatementResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sqlStatementResults", ID: &i_SqlStatementResults, Members: &m_SqlStatementResults, Type: smithy.ShapeTypeList, Ext: &eExecuteSqlResponse_sqlStatementResults})
-var sExecuteStatementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteStatementRequest, Members: &mExecuteStatementRequest, Type: smithy.ShapeTypeStructure, Ext: &eExecuteStatementRequest})
-var sExecuteStatementRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementRequest_resourceArn})
-var sExecuteStatementRequest_secretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementRequest_secretArn})
-var sExecuteStatementRequest_sql = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sql", ID: &i_SqlStatement, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementRequest_sql})
-var sExecuteStatementRequest_database = smithy.NewStaticSchema(smithy.StaticSchema{Member: "database", ID: &i_DbName, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementRequest_database})
-var sExecuteStatementRequest_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &i_DbName, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementRequest_schema})
-var sExecuteStatementRequest_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_SqlParametersList, Members: &m_SqlParametersList, Type: smithy.ShapeTypeList, Ext: &eExecuteStatementRequest_parameters})
-var sExecuteStatementRequest_transactionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transactionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementRequest_transactionId})
-var sExecuteStatementRequest_includeResultMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includeResultMetadata", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eExecuteStatementRequest_includeResultMetadata})
-var sExecuteStatementRequest_continueAfterTimeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "continueAfterTimeout", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eExecuteStatementRequest_continueAfterTimeout})
-var sExecuteStatementRequest_resultSetOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resultSetOptions", ID: &iResultSetOptions, Members: &mResultSetOptions, Type: smithy.ShapeTypeStructure, Ext: &eExecuteStatementRequest_resultSetOptions})
-var sExecuteStatementRequest_formatRecordsAs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "formatRecordsAs", ID: &iRecordsFormatType, Members: &mRecordsFormatType, Type: smithy.ShapeTypeEnum, Ext: &eExecuteStatementRequest_formatRecordsAs})
-var sExecuteStatementResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecuteStatementResponse, Members: &mExecuteStatementResponse, Type: smithy.ShapeTypeStructure, Ext: &eExecuteStatementResponse})
-var sExecuteStatementResponse_records = smithy.NewStaticSchema(smithy.StaticSchema{Member: "records", ID: &i_SqlRecords, Members: &m_SqlRecords, Type: smithy.ShapeTypeList, Ext: &eExecuteStatementResponse_records})
-var sExecuteStatementResponse_columnMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "columnMetadata", ID: &i_Metadata, Members: &m_Metadata, Type: smithy.ShapeTypeList, Ext: &eExecuteStatementResponse_columnMetadata})
-var sExecuteStatementResponse_numberOfRecordsUpdated = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberOfRecordsUpdated", ID: &i_RecordsUpdated, Type: smithy.ShapeTypeLong, Ext: &eExecuteStatementResponse_numberOfRecordsUpdated})
-var sExecuteStatementResponse_generatedFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "generatedFields", ID: &i_FieldList, Members: &m_FieldList, Type: smithy.ShapeTypeList, Ext: &eExecuteStatementResponse_generatedFields})
-var sExecuteStatementResponse_formattedRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "formattedRecords", ID: &i_FormattedSqlRecords, Type: smithy.ShapeTypeString, Ext: &eExecuteStatementResponse_formattedRecords})
-var sRollbackTransactionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRollbackTransactionRequest, Members: &mRollbackTransactionRequest, Type: smithy.ShapeTypeStructure, Ext: &eRollbackTransactionRequest})
-var sRollbackTransactionRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRollbackTransactionRequest_resourceArn})
-var sRollbackTransactionRequest_secretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRollbackTransactionRequest_secretArn})
-var sRollbackTransactionRequest_transactionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transactionId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eRollbackTransactionRequest_transactionId})
-var sRollbackTransactionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRollbackTransactionResponse, Members: &mRollbackTransactionResponse, Type: smithy.ShapeTypeStructure, Ext: &eRollbackTransactionResponse})
-var sRollbackTransactionResponse_transactionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "transactionStatus", ID: &i_TransactionStatus, Type: smithy.ShapeTypeString, Ext: &eRollbackTransactionResponse_transactionStatus})
+var sKBGI = s(&iKBGI, nil, &t1, kO, &eKBGI)
+var s7d9P = s(&i7d9P, nil, &t2, kO, &e7d9P)
+var sjzKx = s(&ijzKx, nil, &t3, kO, &ejzKx)
+var svnON = s(&ivnON, nil, &t4, kO, &evnON)
+var s7Kkj = s(&i7Kkj, nil, &t5, kO, &e7Kkj)
+var s2lxC = s(&i2lxC, nil, &t6, kO, &e2lxC)
+var s2kfZ = s(&i2kfZ, nil, nil, kV, &e2kfZ)
+var srhKV = s(&irhKV, &mrhKV, &t7, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sCim5 = s(&iCim5, &mCim5, nil, kL, &eCim5)
+var sQ6uT = f("member", &iGr7u, &mGr7u, nil, kU, &eQ6uT)
+var sGr7u = s(&iGr7u, &mGr7u, nil, kU, &eGr7u)
+var shQQL = f("booleanValues", &iIVx1, &mIVx1, nil, kL, &ehQQL)
+var sejLl = f("longValues", &iVm1y, &mVm1y, nil, kL, &eejLl)
+var s4OjI = f("doubleValues", &iP61a, &mP61a, nil, kL, &e4OjI)
+var s8zBi = f("stringValues", &i35Py, &m35Py, nil, kL, &e8zBi)
+var slxE4 = f("arrayValues", &iCim5, nil, nil, kL, &elxE4)
+var sUsJQ = s(&iUsJQ, &mUsJQ, nil, kL, &eUsJQ)
+var sxST0 = f("member", &inkWb, &mnkWb, nil, kU, &exST0)
+var sfMKj = s(&ifMKj, &mfMKj, &t8, kT, &efMKj)
+var s1v8B = f("message", &iuPT3, nil, nil, ks, &e1v8B)
+var sI5ZS = s(&iI5ZS, nil, nil, kb, &eI5ZS)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sIVx1 = s(&iIVx1, &mIVx1, nil, kL, &eIVx1)
+var sGEed = f("member", &iz1xU, nil, nil, kz, &eGEed)
+var sz1xU = s(&iz1xU, nil, nil, kz, &ez1xU)
+var sfRcE = s(&ifRcE, nil, nil, kx, &efRcE)
+var spIWv = s(&ipIWv, nil, nil, kf, &epIWv)
+var swf9F = s(&iwf9F, nil, nil, ki, &ewf9F)
+var sX7ud = s(&iX7ud, nil, nil, kl, &eX7ud)
+var sLHyN = s(&iLHyN, &mLHyN, nil, kT, &eLHyN)
+var sxQ1G = f("name", &iLdlk, nil, nil, ks, &exQ1G)
+var szmis = f("type", &iaffA, nil, nil, ki, &ezmis)
+var s6KrT = f("typeName", &iLdlk, nil, nil, ks, &e6KrT)
+var sPlrQ = f("label", &iLdlk, nil, nil, ks, &ePlrQ)
+var sbvDn = f("schemaName", &iLdlk, nil, nil, ks, &ebvDn)
+var sasFi = f("tableName", &iLdlk, nil, nil, ks, &easFi)
+var sZkUO = f("isAutoIncrement", &iQ92R, nil, nil, kz, &eZkUO)
+var st4bM = f("isSigned", &iQ92R, nil, nil, kz, &et4bM)
+var swtLQ = f("isCurrency", &iQ92R, nil, nil, kz, &ewtLQ)
+var sFzNa = f("isCaseSensitive", &iQ92R, nil, nil, kz, &eFzNa)
+var sSkeQ = f("nullable", &iaffA, nil, nil, ki, &eSkeQ)
+var sErD3 = f("precision", &iaffA, nil, nil, ki, &eErD3)
+var sfRGq = f("scale", &iaffA, nil, nil, ki, &efRGq)
+var sYZu0 = f("arrayBaseColumnType", &iaffA, nil, nil, ki, &eYZu0)
+var sw9es = s(&iw9es, &mw9es, &t8, kT, &ew9es)
+var sO0Kr = f("message", &iuPT3, nil, nil, ks, &eO0Kr)
+var sJHtM = s(&iJHtM, &mJHtM, &t9, kT, &eJHtM)
+var sJaAI = f("message", &iuPT3, nil, nil, ks, &eJaAI)
+var svERL = s(&ivERL, &mvERL, &t8, kT, &evERL)
+var sayfn = f("message", &iuPT3, nil, nil, ks, &eayfn)
+var sPQPE = s(&iPQPE, nil, &t10, kT, &ePQPE)
+var sevEQ = s(&ievEQ, nil, nil, ks, &eevEQ)
+var s83P3 = s(&i83P3, &m83P3, nil, ke, &e83P3)
+var sKwzs = f("STRING", &pUnit, nil, nil, kT, &eKwzs)
+var s99zV = f("DOUBLE_OR_LONG", &pUnit, nil, nil, kT, &e99zV)
+var sP61a = s(&iP61a, &mP61a, nil, kL, &eP61a)
+var sJjMD = f("member", &ifRcE, nil, nil, kx, &eJjMD)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sJTOD = s(&iJTOD, &mJTOD, nil, kU, &eJTOD)
+var ssr9U = f("isNull", &iz1xU, nil, nil, kz, &esr9U)
+var slV0r = f("booleanValue", &iz1xU, nil, nil, kz, &elV0r)
+var sH5an = f("longValue", &iX7ud, nil, nil, kl, &eH5an)
+var snnMj = f("doubleValue", &ifRcE, nil, nil, kx, &ennMj)
+var sL6Mi = f("stringValue", &iLdlk, nil, nil, ks, &eL6Mi)
+var s3Su8 = f("blobValue", &iI5ZS, nil, nil, kb, &e3Su8)
+var smzym = f("arrayValue", &iGr7u, &mGr7u, nil, kU, &emzym)
+var s2bHu = s(&i2bHu, &m2bHu, nil, kL, &e2bHu)
+var sCK4G = f("member", &iJTOD, &mJTOD, nil, kU, &eCK4G)
+var sjwP3 = s(&ijwP3, &mjwP3, &t7, kT, &ejwP3)
+var suAIt = f("message", &iuPT3, nil, nil, ks, &euAIt)
+var sQIjV = s(&iQIjV, nil, nil, ks, &eQIjV)
+var sBMgh = s(&iBMgh, &mBMgh, &t8, kT, &eBMgh)
+var sPBKk = f("message", &iuPT3, nil, nil, ks, &ePBKk)
+var stlYD = s(&itlYD, nil, nil, ks, &etlYD)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sZcOk = s(&iZcOk, nil, &t11, kT, &eZcOk)
+var swoc1 = s(&iwoc1, &mwoc1, &t8, kT, &ewoc1)
+var sWGCi = f("message", &iuPT3, nil, nil, ks, &eWGCi)
+var s6XMR = s(&i6XMR, &m6XMR, &t8, kT, &e6XMR)
+var sGNn4 = f("message", &iuPT3, nil, nil, ks, &eGNn4)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sVm1y = s(&iVm1y, &mVm1y, nil, kL, &eVm1y)
+var s0kuq = f("member", &iX7ud, nil, nil, kl, &e0kuq)
+var sxlps = s(&ixlps, &mxlps, nil, ke, &exlps)
+var sA7Z5 = f("STRING", &pUnit, nil, nil, kT, &eA7Z5)
+var sx7ow = f("LONG", &pUnit, nil, nil, kT, &ex7ow)
+var sAobr = s(&iAobr, &mAobr, nil, kL, &eAobr)
+var shOz6 = f("member", &iLHyN, &mLHyN, nil, kT, &ehOz6)
+var soXX2 = s(&ioXX2, &moXX2, &t9, kT, &eoXX2)
+var sQXVR = f("message", &iuPT3, nil, nil, ks, &eQXVR)
+var s7vPC = s(&i7vPC, nil, nil, ks, &e7vPC)
+var s9XKP = s(&i9XKP, &m9XKP, nil, kT, &e9XKP)
+var s00E6 = f("values", &iRfEs, &mRfEs, nil, kL, &e00E6)
+var sbGTd = s(&ibGTd, &mbGTd, nil, kL, &ebGTd)
+var sZSDl = f("member", &i9XKP, &m9XKP, nil, kT, &eZSDl)
+var sb0aD = s(&ib0aD, &mb0aD, nil, ke, &eb0aD)
+var seteV = f("NONE", &pUnit, nil, nil, kT, &eeteV)
+var syLGe = f("JSON", &pUnit, nil, nil, kT, &eyLGe)
+var sQRoC = s(&iQRoC, nil, nil, kl, &eQRoC)
+var sBpwb = s(&iBpwb, &mBpwb, nil, kT, &eBpwb)
+var sABmW = f("resultSetMetadata", &iZNfA, &mZNfA, nil, kT, &eABmW)
+var sMtKr = f("records", &ibGTd, &mbGTd, nil, kL, &eMtKr)
+var sZNfA = s(&iZNfA, &mZNfA, nil, kT, &eZNfA)
+var sd6F1 = f("columnCount", &ihAv0, nil, nil, kl, &ed6F1)
+var skpe8 = f("columnMetadata", &iAobr, &mAobr, nil, kL, &ekpe8)
+var svEsp = s(&ivEsp, &mvEsp, nil, kT, &evEsp)
+var svBR2 = f("decimalReturnType", &i83P3, &m83P3, nil, ke, &evBR2)
+var sELoX = f("longReturnType", &ixlps, &mxlps, nil, ke, &eELoX)
+var sRfEs = s(&iRfEs, &mRfEs, nil, kL, &eRfEs)
+var sr3j6 = f("member", &inkWb, &mnkWb, nil, kU, &er3j6)
+var sQAmh = s(&iQAmh, &mQAmh, &t8, kT, &eQAmh)
+var s8BkK = f("message", &iuPT3, nil, nil, ks, &e8BkK)
+var sNGb3 = s(&iNGb3, nil, &t12, kT, &eNGb3)
+var s6BA5 = s(&i6BA5, &m6BA5, nil, kT, &e6BA5)
+var s8rts = f("name", &i7vPC, nil, nil, ks, &e8rts)
+var sHfP5 = f("value", &iJTOD, &mJTOD, nil, kU, &eHfP5)
+var sWXqX = f("typeHint", &ibPR3, &mbPR3, nil, ke, &eWXqX)
+var sD7Tc = s(&iD7Tc, &mD7Tc, nil, kL, &eD7Tc)
+var sE71s = f("member", &iOqEK, &mOqEK, nil, kL, &eE71s)
+var sOqEK = s(&iOqEK, &mOqEK, nil, kL, &eOqEK)
+var siHFm = f("member", &i6BA5, &m6BA5, nil, kT, &eiHFm)
+var sDh9G = s(&iDh9G, &mDh9G, nil, kL, &eDh9G)
+var sErJS = f("member", &i2bHu, &m2bHu, nil, kL, &eErJS)
+var sEFnr = s(&iEFnr, nil, nil, ks, &eEFnr)
+var sRk0T = s(&iRk0T, &mRk0T, nil, kT, &eRk0T)
+var sgm4y = f("resultFrame", &iBpwb, &mBpwb, nil, kT, &egm4y)
+var sV9yu = f("numberOfRecordsUpdated", &iQRoC, nil, nil, kl, &eV9yu)
+var sTJmX = s(&iTJmX, &mTJmX, nil, kL, &eTJmX)
+var snesv = f("member", &iRk0T, &mRk0T, nil, kT, &enesv)
+var sxe7U = s(&ixe7U, &mxe7U, &t8, kT, &exe7U)
+var szQWo = f("message", &iuPT3, nil, nil, ks, &ezQWo)
+var sqtDO = f("dbConnectionId", &ihAv0, nil, nil, kl, &eqtDO)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s35Py = s(&i35Py, &m35Py, nil, kL, &e35Py)
+var sKWyj = f("member", &iLdlk, nil, nil, ks, &eKWyj)
+var srSv3 = s(&irSv3, &mrSv3, nil, kT, &erSv3)
+var ssaKW = f("attributes", &iUsJQ, nil, nil, kL, &esaKW)
+var sYXfA = s(&iYXfA, &mYXfA, &t9, kT, &eYXfA)
+var scqaU = f("message", &iuPT3, nil, nil, ks, &ecqaU)
+var sRJpZ = s(&iRJpZ, nil, nil, ks, &eRJpZ)
+var sbPR3 = s(&ibPR3, &mbPR3, nil, ke, &ebPR3)
+var sT8QL = f("JSON", &pUnit, nil, nil, kT, &eT8QL)
+var sTmuY = f("UUID", &pUnit, nil, nil, kT, &eTmuY)
+var sbPen = f("TIMESTAMP", &pUnit, nil, nil, kT, &ebPen)
+var s8hGQ = f("DATE", &pUnit, nil, nil, kT, &e8hGQ)
+var sqeAQ = f("TIME", &pUnit, nil, nil, kT, &eqeAQ)
+var sMqrM = f("DECIMAL", &pUnit, nil, nil, kT, &eMqrM)
+var sqSWb = s(&iqSWb, &mqSWb, &t8, kT, &eqSWb)
+var sM43B = f("message", &iuPT3, nil, nil, ks, &eM43B)
+var sr5Hn = s(&ir5Hn, &mr5Hn, nil, kT, &er5Hn)
+var svK2s = f("generatedFields", &i2bHu, &m2bHu, nil, kL, &evK2s)
+var sZtvU = s(&iZtvU, &mZtvU, nil, kL, &eZtvU)
+var sEnjU = f("member", &ir5Hn, &mr5Hn, nil, kT, &eEnjU)
+var snkWb = s(&inkWb, &mnkWb, nil, kU, &enkWb)
+var s5Dny = f("isNull", &iz1xU, nil, nil, kz, &e5Dny)
+var s22lT = f("bitValue", &iz1xU, nil, nil, kz, &e22lT)
+var sXX3E = f("bigIntValue", &iX7ud, nil, nil, kl, &eXX3E)
+var skywF = f("intValue", &iwf9F, nil, nil, ki, &ekywF)
+var sNvGw = f("doubleValue", &ifRcE, nil, nil, kx, &eNvGw)
+var sQqwx = f("realValue", &ipIWv, nil, nil, kf, &eQqwx)
+var soxBy = f("stringValue", &iLdlk, nil, nil, ks, &eoxBy)
+var sY1eS = f("blobValue", &iI5ZS, nil, nil, kb, &eY1eS)
+var sLIRU = f("arrayValues", &iUsJQ, nil, nil, kL, &eLIRU)
+var scSlM = f("structValue", &irSv3, &mrSv3, nil, kT, &ecSlM)
+var sWkEV = s(&iWkEV, &mWkEV, nil, kT, &eWkEV)
+var sZzST = f("resourceArn", &ic9eP, nil, nil, ks, &eZzST)
+var skhko = f("secretArn", &ic9eP, nil, nil, ks, &ekhko)
+var svydH = f("sql", &iEFnr, nil, nil, ks, &evydH)
+var s5uzv = f("database", &ievEQ, nil, nil, ks, &e5uzv)
+var s2WXy = f("schema", &ievEQ, nil, nil, ks, &e2WXy)
+var sK7Uf = f("parameterSets", &iD7Tc, &mD7Tc, nil, kL, &eK7Uf)
+var s9zhB = f("transactionId", &itlYD, nil, nil, ks, &e9zhB)
+var szKyT = s(&izKyT, &mzKyT, nil, kT, &ezKyT)
+var sPA7c = f("updateResults", &iZtvU, &mZtvU, nil, kL, &ePA7c)
+var sNiqT = s(&iNiqT, &mNiqT, nil, kT, &eNiqT)
+var sZVwv = f("resourceArn", &ic9eP, nil, nil, ks, &eZVwv)
+var szxvc = f("secretArn", &ic9eP, nil, nil, ks, &ezxvc)
+var sSiN5 = f("database", &ievEQ, nil, nil, ks, &eSiN5)
+var sny7g = f("schema", &ievEQ, nil, nil, ks, &eny7g)
+var sYDOs = s(&iYDOs, &mYDOs, nil, kT, &eYDOs)
+var sOgJ1 = f("transactionId", &itlYD, nil, nil, ks, &eOgJ1)
+var sTqIG = s(&iTqIG, &mTqIG, nil, kT, &eTqIG)
+var sTc8i = f("resourceArn", &ic9eP, nil, nil, ks, &eTc8i)
+var soFXk = f("secretArn", &ic9eP, nil, nil, ks, &eoFXk)
+var sMU3F = f("transactionId", &itlYD, nil, nil, ks, &eMU3F)
+var s0Mxm = s(&i0Mxm, &m0Mxm, nil, kT, &e0Mxm)
+var sjHAd = f("transactionStatus", &iRJpZ, nil, nil, ks, &ejHAd)
+var szSNG = s(&izSNG, &mzSNG, nil, kT, &ezSNG)
+var sgMjC = f("dbClusterOrInstanceArn", &ic9eP, nil, nil, ks, &egMjC)
+var sPZIs = f("awsSecretStoreArn", &ic9eP, nil, nil, ks, &ePZIs)
+var s56tX = f("sqlStatements", &iEFnr, nil, nil, ks, &e56tX)
+var sq1Kx = f("database", &ievEQ, nil, nil, ks, &eq1Kx)
+var seCLH = f("schema", &ievEQ, nil, nil, ks, &eeCLH)
+var sR7ve = s(&iR7ve, &mR7ve, nil, kT, &eR7ve)
+var s7B8q = f("sqlStatementResults", &iTJmX, &mTJmX, nil, kL, &e7B8q)
+var s8RSt = s(&i8RSt, &m8RSt, nil, kT, &e8RSt)
+var sNcpY = f("resourceArn", &ic9eP, nil, nil, ks, &eNcpY)
+var se3sg = f("secretArn", &ic9eP, nil, nil, ks, &ee3sg)
+var sRPjr = f("sql", &iEFnr, nil, nil, ks, &eRPjr)
+var sj8jL = f("database", &ievEQ, nil, nil, ks, &ej8jL)
+var sIr9W = f("schema", &ievEQ, nil, nil, ks, &eIr9W)
+var sjtiQ = f("parameters", &iOqEK, &mOqEK, nil, kL, &ejtiQ)
+var sHbZy = f("transactionId", &itlYD, nil, nil, ks, &eHbZy)
+var sCBO6 = f("includeResultMetadata", &iQ92R, nil, nil, kz, &eCBO6)
+var spGVI = f("continueAfterTimeout", &iQ92R, nil, nil, kz, &epGVI)
+var s3QOd = f("resultSetOptions", &ivEsp, &mvEsp, nil, kT, &e3QOd)
+var sGOwc = f("formatRecordsAs", &ib0aD, &mb0aD, nil, ke, &eGOwc)
+var s4Cs5 = s(&i4Cs5, &m4Cs5, nil, kT, &e4Cs5)
+var suYs0 = f("records", &iDh9G, &mDh9G, nil, kL, &euYs0)
+var s8KZn = f("columnMetadata", &iAobr, &mAobr, nil, kL, &e8KZn)
+var s9lxi = f("numberOfRecordsUpdated", &iQRoC, nil, nil, kl, &e9lxi)
+var sHboS = f("generatedFields", &i2bHu, &m2bHu, nil, kL, &eHboS)
+var sKKR6 = f("formattedRecords", &iQIjV, nil, nil, ks, &eKKR6)
+var sZjKR = s(&iZjKR, &mZjKR, nil, kT, &eZjKR)
+var sV62y = f("resourceArn", &ic9eP, nil, nil, ks, &eV62y)
+var sUBTt = f("secretArn", &ic9eP, nil, nil, ks, &eUBTt)
+var sWlqh = f("transactionId", &itlYD, nil, nil, ks, &eWlqh)
+var sF7Dg = s(&iF7Dg, &mF7Dg, nil, kT, &eF7Dg)
+var sQviR = f("transactionStatus", &iRJpZ, nil, nil, ks, &eQviR)
 
 // Members of recursive shapes would make the variables' initializers refer to
 // each other in a cycle, which Go rejects, so they are completed here.
 func init() {
-	sArrayValue_arrayValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arrayValues", ID: &i_ArrayOfArray, Members: &m_ArrayOfArray, Type: smithy.ShapeTypeList, Ext: &eArrayValue_arrayValues})
-	sStructValue_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_ArrayValueList, Members: &m_ArrayValueList, Type: smithy.ShapeTypeList, Ext: &eStructValue_attributes})
-	sValue_arrayValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arrayValues", ID: &i_ArrayValueList, Members: &m_ArrayValueList, Type: smithy.ShapeTypeList, Ext: &eValue_arrayValues})
+	slxE4 = f("arrayValues", &iCim5, &mCim5, nil, kL, &elxE4)
+	ssaKW = f("attributes", &iUsJQ, &mUsJQ, nil, kL, &esaKW)
+	sLIRU = f("arrayValues", &iUsJQ, &mUsJQ, nil, kL, &eLIRU)
 }
 
-var BatchExecuteStatement = &sBatchExecuteStatement
+var BatchExecuteStatement = &sKBGI
 
-var BeginTransaction = &sBeginTransaction
+var BeginTransaction = &s7d9P
 
-var CommitTransaction = &sCommitTransaction
+var CommitTransaction = &sjzKx
 
-var ExecuteSql = &sExecuteSql
+var ExecuteSql = &svnON
 
-var ExecuteStatement = &sExecuteStatement
+var ExecuteStatement = &s7Kkj
 
-var RollbackTransaction = &sRollbackTransaction
+var RollbackTransaction = &s2lxC
 
-var _RdsDataService = &s_RdsDataService
+var _RdsDataService = &s2kfZ
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
 
-var _Arn = &s_Arn
+var _Arn = &sc9eP
 
-var _ArrayOfArray = &s_ArrayOfArray
-var _ArrayOfArray_member = &s_ArrayOfArray_member
+var _ArrayOfArray = &sCim5
+var _ArrayOfArray_member = &sQ6uT
 
-var ArrayValue = &sArrayValue
-var ArrayValue_booleanValues = &sArrayValue_booleanValues
-var ArrayValue_longValues = &sArrayValue_longValues
-var ArrayValue_doubleValues = &sArrayValue_doubleValues
-var ArrayValue_stringValues = &sArrayValue_stringValues
-var ArrayValue_arrayValues = &sArrayValue_arrayValues
+var ArrayValue = &sGr7u
+var ArrayValue_booleanValues = &shQQL
+var ArrayValue_longValues = &sejLl
+var ArrayValue_doubleValues = &s4OjI
+var ArrayValue_stringValues = &s8zBi
+var ArrayValue_arrayValues = &slxE4
 
-var _ArrayValueList = &s_ArrayValueList
-var _ArrayValueList_member = &s_ArrayValueList_member
+var _ArrayValueList = &sUsJQ
+var _ArrayValueList_member = &sxST0
 
-var BadRequestException = &sBadRequestException
-var BadRequestException_message = &sBadRequestException_message
+var BadRequestException = &sfMKj
+var BadRequestException_message = &s1v8B
 
-var _Blob = &s_Blob
+var _Blob = &sI5ZS
 
-var _Boolean = &s_Boolean
+var _Boolean = &sQ92R
 
-var _BooleanArray = &s_BooleanArray
-var _BooleanArray_member = &s_BooleanArray_member
+var _BooleanArray = &sIVx1
+var _BooleanArray_member = &sGEed
 
-var _BoxedBoolean = &s_BoxedBoolean
+var _BoxedBoolean = &sz1xU
 
-var _BoxedDouble = &s_BoxedDouble
+var _BoxedDouble = &sfRcE
 
-var _BoxedFloat = &s_BoxedFloat
+var _BoxedFloat = &spIWv
 
-var _BoxedInteger = &s_BoxedInteger
+var _BoxedInteger = &swf9F
 
-var _BoxedLong = &s_BoxedLong
+var _BoxedLong = &sX7ud
 
-var ColumnMetadata = &sColumnMetadata
-var ColumnMetadata_name = &sColumnMetadata_name
-var ColumnMetadata_type = &sColumnMetadata_type
-var ColumnMetadata_typeName = &sColumnMetadata_typeName
-var ColumnMetadata_label = &sColumnMetadata_label
-var ColumnMetadata_schemaName = &sColumnMetadata_schemaName
-var ColumnMetadata_tableName = &sColumnMetadata_tableName
-var ColumnMetadata_isAutoIncrement = &sColumnMetadata_isAutoIncrement
-var ColumnMetadata_isSigned = &sColumnMetadata_isSigned
-var ColumnMetadata_isCurrency = &sColumnMetadata_isCurrency
-var ColumnMetadata_isCaseSensitive = &sColumnMetadata_isCaseSensitive
-var ColumnMetadata_nullable = &sColumnMetadata_nullable
-var ColumnMetadata_precision = &sColumnMetadata_precision
-var ColumnMetadata_scale = &sColumnMetadata_scale
-var ColumnMetadata_arrayBaseColumnType = &sColumnMetadata_arrayBaseColumnType
+var ColumnMetadata = &sLHyN
+var ColumnMetadata_name = &sxQ1G
+var ColumnMetadata_type = &szmis
+var ColumnMetadata_typeName = &s6KrT
+var ColumnMetadata_label = &sPlrQ
+var ColumnMetadata_schemaName = &sbvDn
+var ColumnMetadata_tableName = &sasFi
+var ColumnMetadata_isAutoIncrement = &sZkUO
+var ColumnMetadata_isSigned = &st4bM
+var ColumnMetadata_isCurrency = &swtLQ
+var ColumnMetadata_isCaseSensitive = &sFzNa
+var ColumnMetadata_nullable = &sSkeQ
+var ColumnMetadata_precision = &sErD3
+var ColumnMetadata_scale = &sfRGq
+var ColumnMetadata_arrayBaseColumnType = &sYZu0
 
-var DatabaseErrorException = &sDatabaseErrorException
-var DatabaseErrorException_message = &sDatabaseErrorException_message
+var DatabaseErrorException = &sw9es
+var DatabaseErrorException_message = &sO0Kr
 
-var DatabaseNotFoundException = &sDatabaseNotFoundException
-var DatabaseNotFoundException_message = &sDatabaseNotFoundException_message
+var DatabaseNotFoundException = &sJHtM
+var DatabaseNotFoundException_message = &sJaAI
 
-var DatabaseResumingException = &sDatabaseResumingException
-var DatabaseResumingException_message = &sDatabaseResumingException_message
+var DatabaseResumingException = &svERL
+var DatabaseResumingException_message = &sayfn
 
-var DatabaseUnavailableException = &sDatabaseUnavailableException
+var DatabaseUnavailableException = &sPQPE
 
-var _DbName = &s_DbName
+var _DbName = &sevEQ
 
-var DecimalReturnType = &sDecimalReturnType
-var DecimalReturnType_STRING = &sDecimalReturnType_STRING
-var DecimalReturnType_DOUBLE_OR_LONG = &sDecimalReturnType_DOUBLE_OR_LONG
+var DecimalReturnType = &s83P3
+var DecimalReturnType_STRING = &sKwzs
+var DecimalReturnType_DOUBLE_OR_LONG = &s99zV
 
-var _DoubleArray = &s_DoubleArray
-var _DoubleArray_member = &s_DoubleArray_member
+var _DoubleArray = &sP61a
+var _DoubleArray_member = &sJjMD
 
-var _ErrorMessage = &s_ErrorMessage
+var _ErrorMessage = &suPT3
 
-var Field = &sField
-var Field_isNull = &sField_isNull
-var Field_booleanValue = &sField_booleanValue
-var Field_longValue = &sField_longValue
-var Field_doubleValue = &sField_doubleValue
-var Field_stringValue = &sField_stringValue
-var Field_blobValue = &sField_blobValue
-var Field_arrayValue = &sField_arrayValue
+var Field = &sJTOD
+var Field_isNull = &ssr9U
+var Field_booleanValue = &slV0r
+var Field_longValue = &sH5an
+var Field_doubleValue = &snnMj
+var Field_stringValue = &sL6Mi
+var Field_blobValue = &s3Su8
+var Field_arrayValue = &smzym
 
-var _FieldList = &s_FieldList
-var _FieldList_member = &s_FieldList_member
+var _FieldList = &s2bHu
+var _FieldList_member = &sCK4G
 
-var ForbiddenException = &sForbiddenException
-var ForbiddenException_message = &sForbiddenException_message
+var ForbiddenException = &sjwP3
+var ForbiddenException_message = &suAIt
 
-var _FormattedSqlRecords = &s_FormattedSqlRecords
+var _FormattedSqlRecords = &sQIjV
 
-var HttpEndpointNotEnabledException = &sHttpEndpointNotEnabledException
-var HttpEndpointNotEnabledException_message = &sHttpEndpointNotEnabledException_message
+var HttpEndpointNotEnabledException = &sBMgh
+var HttpEndpointNotEnabledException_message = &sPBKk
 
-var _Id = &s_Id
+var _Id = &stlYD
 
-var _Integer = &s_Integer
+var _Integer = &saffA
 
-var InternalServerErrorException = &sInternalServerErrorException
+var InternalServerErrorException = &sZcOk
 
-var InvalidResourceStateException = &sInvalidResourceStateException
-var InvalidResourceStateException_message = &sInvalidResourceStateException_message
+var InvalidResourceStateException = &swoc1
+var InvalidResourceStateException_message = &sWGCi
 
-var InvalidSecretException = &sInvalidSecretException
-var InvalidSecretException_message = &sInvalidSecretException_message
+var InvalidSecretException = &s6XMR
+var InvalidSecretException_message = &sGNn4
 
-var _Long = &s_Long
+var _Long = &shAv0
 
-var _LongArray = &s_LongArray
-var _LongArray_member = &s_LongArray_member
+var _LongArray = &sVm1y
+var _LongArray_member = &s0kuq
 
-var LongReturnType = &sLongReturnType
-var LongReturnType_STRING = &sLongReturnType_STRING
-var LongReturnType_LONG = &sLongReturnType_LONG
+var LongReturnType = &sxlps
+var LongReturnType_STRING = &sA7Z5
+var LongReturnType_LONG = &sx7ow
 
-var _Metadata = &s_Metadata
-var _Metadata_member = &s_Metadata_member
+var _Metadata = &sAobr
+var _Metadata_member = &shOz6
 
-var NotFoundException = &sNotFoundException
-var NotFoundException_message = &sNotFoundException_message
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
 
-var _ParameterName = &s_ParameterName
+var _ParameterName = &s7vPC
 
-var Record = &sRecord
-var Record_values = &sRecord_values
+var Record = &s9XKP
+var Record_values = &s00E6
 
-var _Records = &s_Records
-var _Records_member = &s_Records_member
+var _Records = &sbGTd
+var _Records_member = &sZSDl
 
-var RecordsFormatType = &sRecordsFormatType
-var RecordsFormatType_NONE = &sRecordsFormatType_NONE
-var RecordsFormatType_JSON = &sRecordsFormatType_JSON
+var RecordsFormatType = &sb0aD
+var RecordsFormatType_NONE = &seteV
+var RecordsFormatType_JSON = &syLGe
 
-var _RecordsUpdated = &s_RecordsUpdated
+var _RecordsUpdated = &sQRoC
 
-var ResultFrame = &sResultFrame
-var ResultFrame_resultSetMetadata = &sResultFrame_resultSetMetadata
-var ResultFrame_records = &sResultFrame_records
+var ResultFrame = &sBpwb
+var ResultFrame_resultSetMetadata = &sABmW
+var ResultFrame_records = &sMtKr
 
-var ResultSetMetadata = &sResultSetMetadata
-var ResultSetMetadata_columnCount = &sResultSetMetadata_columnCount
-var ResultSetMetadata_columnMetadata = &sResultSetMetadata_columnMetadata
+var ResultSetMetadata = &sZNfA
+var ResultSetMetadata_columnCount = &sd6F1
+var ResultSetMetadata_columnMetadata = &skpe8
 
-var ResultSetOptions = &sResultSetOptions
-var ResultSetOptions_decimalReturnType = &sResultSetOptions_decimalReturnType
-var ResultSetOptions_longReturnType = &sResultSetOptions_longReturnType
+var ResultSetOptions = &svEsp
+var ResultSetOptions_decimalReturnType = &svBR2
+var ResultSetOptions_longReturnType = &sELoX
 
-var _Row = &s_Row
-var _Row_member = &s_Row_member
+var _Row = &sRfEs
+var _Row_member = &sr3j6
 
-var SecretsErrorException = &sSecretsErrorException
-var SecretsErrorException_message = &sSecretsErrorException_message
+var SecretsErrorException = &sQAmh
+var SecretsErrorException_message = &s8BkK
 
-var ServiceUnavailableError = &sServiceUnavailableError
+var ServiceUnavailableError = &sNGb3
 
-var SqlParameter = &sSqlParameter
-var SqlParameter_name = &sSqlParameter_name
-var SqlParameter_value = &sSqlParameter_value
-var SqlParameter_typeHint = &sSqlParameter_typeHint
+var SqlParameter = &s6BA5
+var SqlParameter_name = &s8rts
+var SqlParameter_value = &sHfP5
+var SqlParameter_typeHint = &sWXqX
 
-var _SqlParameterSets = &s_SqlParameterSets
-var _SqlParameterSets_member = &s_SqlParameterSets_member
+var _SqlParameterSets = &sD7Tc
+var _SqlParameterSets_member = &sE71s
 
-var _SqlParametersList = &s_SqlParametersList
-var _SqlParametersList_member = &s_SqlParametersList_member
+var _SqlParametersList = &sOqEK
+var _SqlParametersList_member = &siHFm
 
-var _SqlRecords = &s_SqlRecords
-var _SqlRecords_member = &s_SqlRecords_member
+var _SqlRecords = &sDh9G
+var _SqlRecords_member = &sErJS
 
-var _SqlStatement = &s_SqlStatement
+var _SqlStatement = &sEFnr
 
-var SqlStatementResult = &sSqlStatementResult
-var SqlStatementResult_resultFrame = &sSqlStatementResult_resultFrame
-var SqlStatementResult_numberOfRecordsUpdated = &sSqlStatementResult_numberOfRecordsUpdated
+var SqlStatementResult = &sRk0T
+var SqlStatementResult_resultFrame = &sgm4y
+var SqlStatementResult_numberOfRecordsUpdated = &sV9yu
 
-var _SqlStatementResults = &s_SqlStatementResults
-var _SqlStatementResults_member = &s_SqlStatementResults_member
+var _SqlStatementResults = &sTJmX
+var _SqlStatementResults_member = &snesv
 
-var StatementTimeoutException = &sStatementTimeoutException
-var StatementTimeoutException_message = &sStatementTimeoutException_message
-var StatementTimeoutException_dbConnectionId = &sStatementTimeoutException_dbConnectionId
+var StatementTimeoutException = &sxe7U
+var StatementTimeoutException_message = &szQWo
+var StatementTimeoutException_dbConnectionId = &sqtDO
 
-var _String = &s_String
+var _String = &sLdlk
 
-var _StringArray = &s_StringArray
-var _StringArray_member = &s_StringArray_member
+var _StringArray = &s35Py
+var _StringArray_member = &sKWyj
 
-var StructValue = &sStructValue
-var StructValue_attributes = &sStructValue_attributes
+var StructValue = &srSv3
+var StructValue_attributes = &ssaKW
 
-var TransactionNotFoundException = &sTransactionNotFoundException
-var TransactionNotFoundException_message = &sTransactionNotFoundException_message
+var TransactionNotFoundException = &sYXfA
+var TransactionNotFoundException_message = &scqaU
 
-var _TransactionStatus = &s_TransactionStatus
+var _TransactionStatus = &sRJpZ
 
-var TypeHint = &sTypeHint
-var TypeHint_JSON = &sTypeHint_JSON
-var TypeHint_UUID = &sTypeHint_UUID
-var TypeHint_TIMESTAMP = &sTypeHint_TIMESTAMP
-var TypeHint_DATE = &sTypeHint_DATE
-var TypeHint_TIME = &sTypeHint_TIME
-var TypeHint_DECIMAL = &sTypeHint_DECIMAL
+var TypeHint = &sbPR3
+var TypeHint_JSON = &sT8QL
+var TypeHint_UUID = &sTmuY
+var TypeHint_TIMESTAMP = &sbPen
+var TypeHint_DATE = &s8hGQ
+var TypeHint_TIME = &sqeAQ
+var TypeHint_DECIMAL = &sMqrM
 
-var UnsupportedResultException = &sUnsupportedResultException
-var UnsupportedResultException_message = &sUnsupportedResultException_message
+var UnsupportedResultException = &sqSWb
+var UnsupportedResultException_message = &sM43B
 
-var UpdateResult = &sUpdateResult
-var UpdateResult_generatedFields = &sUpdateResult_generatedFields
+var UpdateResult = &sr5Hn
+var UpdateResult_generatedFields = &svK2s
 
-var _UpdateResults = &s_UpdateResults
-var _UpdateResults_member = &s_UpdateResults_member
+var _UpdateResults = &sZtvU
+var _UpdateResults_member = &sEnjU
 
-var Value = &sValue
-var Value_isNull = &sValue_isNull
-var Value_bitValue = &sValue_bitValue
-var Value_bigIntValue = &sValue_bigIntValue
-var Value_intValue = &sValue_intValue
-var Value_doubleValue = &sValue_doubleValue
-var Value_realValue = &sValue_realValue
-var Value_stringValue = &sValue_stringValue
-var Value_blobValue = &sValue_blobValue
-var Value_arrayValues = &sValue_arrayValues
-var Value_structValue = &sValue_structValue
+var Value = &snkWb
+var Value_isNull = &s5Dny
+var Value_bitValue = &s22lT
+var Value_bigIntValue = &sXX3E
+var Value_intValue = &skywF
+var Value_doubleValue = &sNvGw
+var Value_realValue = &sQqwx
+var Value_stringValue = &soxBy
+var Value_blobValue = &sY1eS
+var Value_arrayValues = &sLIRU
+var Value_structValue = &scSlM
 
-var BatchExecuteStatementRequest = &sBatchExecuteStatementRequest
-var BatchExecuteStatementRequest_resourceArn = &sBatchExecuteStatementRequest_resourceArn
-var BatchExecuteStatementRequest_secretArn = &sBatchExecuteStatementRequest_secretArn
-var BatchExecuteStatementRequest_sql = &sBatchExecuteStatementRequest_sql
-var BatchExecuteStatementRequest_database = &sBatchExecuteStatementRequest_database
-var BatchExecuteStatementRequest_schema = &sBatchExecuteStatementRequest_schema
-var BatchExecuteStatementRequest_parameterSets = &sBatchExecuteStatementRequest_parameterSets
-var BatchExecuteStatementRequest_transactionId = &sBatchExecuteStatementRequest_transactionId
+var BatchExecuteStatementRequest = &sWkEV
+var BatchExecuteStatementRequest_resourceArn = &sZzST
+var BatchExecuteStatementRequest_secretArn = &skhko
+var BatchExecuteStatementRequest_sql = &svydH
+var BatchExecuteStatementRequest_database = &s5uzv
+var BatchExecuteStatementRequest_schema = &s2WXy
+var BatchExecuteStatementRequest_parameterSets = &sK7Uf
+var BatchExecuteStatementRequest_transactionId = &s9zhB
 
-var BatchExecuteStatementResponse = &sBatchExecuteStatementResponse
-var BatchExecuteStatementResponse_updateResults = &sBatchExecuteStatementResponse_updateResults
+var BatchExecuteStatementResponse = &szKyT
+var BatchExecuteStatementResponse_updateResults = &sPA7c
 
-var BeginTransactionRequest = &sBeginTransactionRequest
-var BeginTransactionRequest_resourceArn = &sBeginTransactionRequest_resourceArn
-var BeginTransactionRequest_secretArn = &sBeginTransactionRequest_secretArn
-var BeginTransactionRequest_database = &sBeginTransactionRequest_database
-var BeginTransactionRequest_schema = &sBeginTransactionRequest_schema
+var BeginTransactionRequest = &sNiqT
+var BeginTransactionRequest_resourceArn = &sZVwv
+var BeginTransactionRequest_secretArn = &szxvc
+var BeginTransactionRequest_database = &sSiN5
+var BeginTransactionRequest_schema = &sny7g
 
-var BeginTransactionResponse = &sBeginTransactionResponse
-var BeginTransactionResponse_transactionId = &sBeginTransactionResponse_transactionId
+var BeginTransactionResponse = &sYDOs
+var BeginTransactionResponse_transactionId = &sOgJ1
 
-var CommitTransactionRequest = &sCommitTransactionRequest
-var CommitTransactionRequest_resourceArn = &sCommitTransactionRequest_resourceArn
-var CommitTransactionRequest_secretArn = &sCommitTransactionRequest_secretArn
-var CommitTransactionRequest_transactionId = &sCommitTransactionRequest_transactionId
+var CommitTransactionRequest = &sTqIG
+var CommitTransactionRequest_resourceArn = &sTc8i
+var CommitTransactionRequest_secretArn = &soFXk
+var CommitTransactionRequest_transactionId = &sMU3F
 
-var CommitTransactionResponse = &sCommitTransactionResponse
-var CommitTransactionResponse_transactionStatus = &sCommitTransactionResponse_transactionStatus
+var CommitTransactionResponse = &s0Mxm
+var CommitTransactionResponse_transactionStatus = &sjHAd
 
-var ExecuteSqlRequest = &sExecuteSqlRequest
-var ExecuteSqlRequest_dbClusterOrInstanceArn = &sExecuteSqlRequest_dbClusterOrInstanceArn
-var ExecuteSqlRequest_awsSecretStoreArn = &sExecuteSqlRequest_awsSecretStoreArn
-var ExecuteSqlRequest_sqlStatements = &sExecuteSqlRequest_sqlStatements
-var ExecuteSqlRequest_database = &sExecuteSqlRequest_database
-var ExecuteSqlRequest_schema = &sExecuteSqlRequest_schema
+var ExecuteSqlRequest = &szSNG
+var ExecuteSqlRequest_dbClusterOrInstanceArn = &sgMjC
+var ExecuteSqlRequest_awsSecretStoreArn = &sPZIs
+var ExecuteSqlRequest_sqlStatements = &s56tX
+var ExecuteSqlRequest_database = &sq1Kx
+var ExecuteSqlRequest_schema = &seCLH
 
-var ExecuteSqlResponse = &sExecuteSqlResponse
-var ExecuteSqlResponse_sqlStatementResults = &sExecuteSqlResponse_sqlStatementResults
+var ExecuteSqlResponse = &sR7ve
+var ExecuteSqlResponse_sqlStatementResults = &s7B8q
 
-var ExecuteStatementRequest = &sExecuteStatementRequest
-var ExecuteStatementRequest_resourceArn = &sExecuteStatementRequest_resourceArn
-var ExecuteStatementRequest_secretArn = &sExecuteStatementRequest_secretArn
-var ExecuteStatementRequest_sql = &sExecuteStatementRequest_sql
-var ExecuteStatementRequest_database = &sExecuteStatementRequest_database
-var ExecuteStatementRequest_schema = &sExecuteStatementRequest_schema
-var ExecuteStatementRequest_parameters = &sExecuteStatementRequest_parameters
-var ExecuteStatementRequest_transactionId = &sExecuteStatementRequest_transactionId
-var ExecuteStatementRequest_includeResultMetadata = &sExecuteStatementRequest_includeResultMetadata
-var ExecuteStatementRequest_continueAfterTimeout = &sExecuteStatementRequest_continueAfterTimeout
-var ExecuteStatementRequest_resultSetOptions = &sExecuteStatementRequest_resultSetOptions
-var ExecuteStatementRequest_formatRecordsAs = &sExecuteStatementRequest_formatRecordsAs
+var ExecuteStatementRequest = &s8RSt
+var ExecuteStatementRequest_resourceArn = &sNcpY
+var ExecuteStatementRequest_secretArn = &se3sg
+var ExecuteStatementRequest_sql = &sRPjr
+var ExecuteStatementRequest_database = &sj8jL
+var ExecuteStatementRequest_schema = &sIr9W
+var ExecuteStatementRequest_parameters = &sjtiQ
+var ExecuteStatementRequest_transactionId = &sHbZy
+var ExecuteStatementRequest_includeResultMetadata = &sCBO6
+var ExecuteStatementRequest_continueAfterTimeout = &spGVI
+var ExecuteStatementRequest_resultSetOptions = &s3QOd
+var ExecuteStatementRequest_formatRecordsAs = &sGOwc
 
-var ExecuteStatementResponse = &sExecuteStatementResponse
-var ExecuteStatementResponse_records = &sExecuteStatementResponse_records
-var ExecuteStatementResponse_columnMetadata = &sExecuteStatementResponse_columnMetadata
-var ExecuteStatementResponse_numberOfRecordsUpdated = &sExecuteStatementResponse_numberOfRecordsUpdated
-var ExecuteStatementResponse_generatedFields = &sExecuteStatementResponse_generatedFields
-var ExecuteStatementResponse_formattedRecords = &sExecuteStatementResponse_formattedRecords
+var ExecuteStatementResponse = &s4Cs5
+var ExecuteStatementResponse_records = &suYs0
+var ExecuteStatementResponse_columnMetadata = &s8KZn
+var ExecuteStatementResponse_numberOfRecordsUpdated = &s9lxi
+var ExecuteStatementResponse_generatedFields = &sHboS
+var ExecuteStatementResponse_formattedRecords = &sKKR6
 
-var RollbackTransactionRequest = &sRollbackTransactionRequest
-var RollbackTransactionRequest_resourceArn = &sRollbackTransactionRequest_resourceArn
-var RollbackTransactionRequest_secretArn = &sRollbackTransactionRequest_secretArn
-var RollbackTransactionRequest_transactionId = &sRollbackTransactionRequest_transactionId
+var RollbackTransactionRequest = &sZjKR
+var RollbackTransactionRequest_resourceArn = &sV62y
+var RollbackTransactionRequest_secretArn = &sUBTt
+var RollbackTransactionRequest_transactionId = &sWlqh
 
-var RollbackTransactionResponse = &sRollbackTransactionResponse
-var RollbackTransactionResponse_transactionStatus = &sRollbackTransactionResponse_transactionStatus
+var RollbackTransactionResponse = &sF7Dg
+var RollbackTransactionResponse_transactionStatus = &sQviR
 
-var RdsDataService = &smithy.ServiceSchema{Schema: &s_RdsDataService, Version: "2018-08-01"}
+var RdsDataService = &smithy.ServiceSchema{Schema: &s2kfZ, Version: "2018-08-01"}

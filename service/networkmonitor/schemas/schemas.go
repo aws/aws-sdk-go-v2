@@ -7,925 +7,802 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateMonitor                           smithy.SchemaExtensions
-	eCreateProbe                             smithy.SchemaExtensions
-	eDeleteMonitor                           smithy.SchemaExtensions
-	eDeleteProbe                             smithy.SchemaExtensions
-	eGetMonitor                              smithy.SchemaExtensions
-	eGetProbe                                smithy.SchemaExtensions
-	eListMonitors                            smithy.SchemaExtensions
-	eListTagsForResource                     smithy.SchemaExtensions
-	eTagResource                             smithy.SchemaExtensions
-	eUntagResource                           smithy.SchemaExtensions
-	eUpdateMonitor                           smithy.SchemaExtensions
-	eUpdateProbe                             smithy.SchemaExtensions
-	e_NetworkMonitor                         smithy.SchemaExtensions
-	eAccessDeniedException                   smithy.SchemaExtensions
-	eAccessDeniedException_message           smithy.SchemaExtensions
-	eAddressFamily                           smithy.SchemaExtensions
-	eAddressFamily_IPV4                      smithy.SchemaExtensions
-	eAddressFamily_IPV6                      smithy.SchemaExtensions
-	e_AggregationPeriod                      smithy.SchemaExtensions
-	e_Arn                                    smithy.SchemaExtensions
-	eConflictException                       smithy.SchemaExtensions
-	eConflictException_message               smithy.SchemaExtensions
-	eCreateMonitorProbeInput                 smithy.SchemaExtensions
-	eCreateMonitorProbeInput_sourceArn       smithy.SchemaExtensions
-	eCreateMonitorProbeInput_destination     smithy.SchemaExtensions
-	eCreateMonitorProbeInput_destinationPort smithy.SchemaExtensions
-	eCreateMonitorProbeInput_protocol        smithy.SchemaExtensions
-	eCreateMonitorProbeInput_packetSize      smithy.SchemaExtensions
-	eCreateMonitorProbeInput_probeTags       smithy.SchemaExtensions
-	e_CreateMonitorProbeInputList            smithy.SchemaExtensions
-	e_CreateMonitorProbeInputList_member     smithy.SchemaExtensions
-	e_Destination                            smithy.SchemaExtensions
-	eInternalServerException                 smithy.SchemaExtensions
-	eInternalServerException_message         smithy.SchemaExtensions
-	e_Iso8601Timestamp                       smithy.SchemaExtensions
-	e_MaxResults                             smithy.SchemaExtensions
-	e_MonitorArn                             smithy.SchemaExtensions
-	e_MonitorList                            smithy.SchemaExtensions
-	e_MonitorList_member                     smithy.SchemaExtensions
-	eMonitorState                            smithy.SchemaExtensions
-	eMonitorState_PENDING                    smithy.SchemaExtensions
-	eMonitorState_ACTIVE                     smithy.SchemaExtensions
-	eMonitorState_INACTIVE                   smithy.SchemaExtensions
-	eMonitorState_ERROR                      smithy.SchemaExtensions
-	eMonitorState_DELETING                   smithy.SchemaExtensions
-	eMonitorSummary                          smithy.SchemaExtensions
-	eMonitorSummary_monitorArn               smithy.SchemaExtensions
-	eMonitorSummary_monitorName              smithy.SchemaExtensions
-	eMonitorSummary_state                    smithy.SchemaExtensions
-	eMonitorSummary_aggregationPeriod        smithy.SchemaExtensions
-	eMonitorSummary_tags                     smithy.SchemaExtensions
-	e_PacketSize                             smithy.SchemaExtensions
-	e_PaginationToken                        smithy.SchemaExtensions
-	e_Port                                   smithy.SchemaExtensions
-	eProbe                                   smithy.SchemaExtensions
-	eProbe_probeId                           smithy.SchemaExtensions
-	eProbe_probeArn                          smithy.SchemaExtensions
-	eProbe_sourceArn                         smithy.SchemaExtensions
-	eProbe_destination                       smithy.SchemaExtensions
-	eProbe_destinationPort                   smithy.SchemaExtensions
-	eProbe_protocol                          smithy.SchemaExtensions
-	eProbe_packetSize                        smithy.SchemaExtensions
-	eProbe_addressFamily                     smithy.SchemaExtensions
-	eProbe_vpcId                             smithy.SchemaExtensions
-	eProbe_state                             smithy.SchemaExtensions
-	eProbe_createdAt                         smithy.SchemaExtensions
-	eProbe_modifiedAt                        smithy.SchemaExtensions
-	eProbe_tags                              smithy.SchemaExtensions
-	e_ProbeId                                smithy.SchemaExtensions
-	eProbeInput                              smithy.SchemaExtensions
-	eProbeInput_sourceArn                    smithy.SchemaExtensions
-	eProbeInput_destination                  smithy.SchemaExtensions
-	eProbeInput_destinationPort              smithy.SchemaExtensions
-	eProbeInput_protocol                     smithy.SchemaExtensions
-	eProbeInput_packetSize                   smithy.SchemaExtensions
-	eProbeInput_tags                         smithy.SchemaExtensions
-	e_ProbeList                              smithy.SchemaExtensions
-	e_ProbeList_member                       smithy.SchemaExtensions
-	eProbeState                              smithy.SchemaExtensions
-	eProbeState_PENDING                      smithy.SchemaExtensions
-	eProbeState_ACTIVE                       smithy.SchemaExtensions
-	eProbeState_INACTIVE                     smithy.SchemaExtensions
-	eProbeState_ERROR                        smithy.SchemaExtensions
-	eProbeState_DELETING                     smithy.SchemaExtensions
-	eProbeState_DELETED                      smithy.SchemaExtensions
-	eProtocol                                smithy.SchemaExtensions
-	eProtocol_TCP                            smithy.SchemaExtensions
-	eProtocol_ICMP                           smithy.SchemaExtensions
-	e_ResourceName                           smithy.SchemaExtensions
-	eResourceNotFoundException               smithy.SchemaExtensions
-	eResourceNotFoundException_message       smithy.SchemaExtensions
-	eServiceQuotaExceededException           smithy.SchemaExtensions
-	eServiceQuotaExceededException_message   smithy.SchemaExtensions
-	e_TagKey                                 smithy.SchemaExtensions
-	e_TagKeyList                             smithy.SchemaExtensions
-	e_TagKeyList_member                      smithy.SchemaExtensions
-	e_TagMap                                 smithy.SchemaExtensions
-	e_TagMap_key                             smithy.SchemaExtensions
-	e_TagMap_value                           smithy.SchemaExtensions
-	e_TagValue                               smithy.SchemaExtensions
-	eThrottlingException                     smithy.SchemaExtensions
-	eThrottlingException_message             smithy.SchemaExtensions
-	eValidationException                     smithy.SchemaExtensions
-	eValidationException_message             smithy.SchemaExtensions
-	e_VpcId                                  smithy.SchemaExtensions
-	eCreateMonitorInput                      smithy.SchemaExtensions
-	eCreateMonitorInput_monitorName          smithy.SchemaExtensions
-	eCreateMonitorInput_probes               smithy.SchemaExtensions
-	eCreateMonitorInput_aggregationPeriod    smithy.SchemaExtensions
-	eCreateMonitorInput_clientToken          smithy.SchemaExtensions
-	eCreateMonitorInput_tags                 smithy.SchemaExtensions
-	eCreateMonitorOutput                     smithy.SchemaExtensions
-	eCreateMonitorOutput_monitorArn          smithy.SchemaExtensions
-	eCreateMonitorOutput_monitorName         smithy.SchemaExtensions
-	eCreateMonitorOutput_state               smithy.SchemaExtensions
-	eCreateMonitorOutput_aggregationPeriod   smithy.SchemaExtensions
-	eCreateMonitorOutput_tags                smithy.SchemaExtensions
-	eCreateProbeInput                        smithy.SchemaExtensions
-	eCreateProbeInput_monitorName            smithy.SchemaExtensions
-	eCreateProbeInput_probe                  smithy.SchemaExtensions
-	eCreateProbeInput_clientToken            smithy.SchemaExtensions
-	eCreateProbeInput_tags                   smithy.SchemaExtensions
-	eCreateProbeOutput                       smithy.SchemaExtensions
-	eCreateProbeOutput_probeId               smithy.SchemaExtensions
-	eCreateProbeOutput_probeArn              smithy.SchemaExtensions
-	eCreateProbeOutput_sourceArn             smithy.SchemaExtensions
-	eCreateProbeOutput_destination           smithy.SchemaExtensions
-	eCreateProbeOutput_destinationPort       smithy.SchemaExtensions
-	eCreateProbeOutput_protocol              smithy.SchemaExtensions
-	eCreateProbeOutput_packetSize            smithy.SchemaExtensions
-	eCreateProbeOutput_addressFamily         smithy.SchemaExtensions
-	eCreateProbeOutput_vpcId                 smithy.SchemaExtensions
-	eCreateProbeOutput_state                 smithy.SchemaExtensions
-	eCreateProbeOutput_createdAt             smithy.SchemaExtensions
-	eCreateProbeOutput_modifiedAt            smithy.SchemaExtensions
-	eCreateProbeOutput_tags                  smithy.SchemaExtensions
-	eDeleteMonitorInput                      smithy.SchemaExtensions
-	eDeleteMonitorInput_monitorName          smithy.SchemaExtensions
-	eDeleteMonitorOutput                     smithy.SchemaExtensions
-	eDeleteProbeInput                        smithy.SchemaExtensions
-	eDeleteProbeInput_monitorName            smithy.SchemaExtensions
-	eDeleteProbeInput_probeId                smithy.SchemaExtensions
-	eDeleteProbeOutput                       smithy.SchemaExtensions
-	eGetMonitorInput                         smithy.SchemaExtensions
-	eGetMonitorInput_monitorName             smithy.SchemaExtensions
-	eGetMonitorOutput                        smithy.SchemaExtensions
-	eGetMonitorOutput_monitorArn             smithy.SchemaExtensions
-	eGetMonitorOutput_monitorName            smithy.SchemaExtensions
-	eGetMonitorOutput_state                  smithy.SchemaExtensions
-	eGetMonitorOutput_aggregationPeriod      smithy.SchemaExtensions
-	eGetMonitorOutput_tags                   smithy.SchemaExtensions
-	eGetMonitorOutput_probes                 smithy.SchemaExtensions
-	eGetMonitorOutput_createdAt              smithy.SchemaExtensions
-	eGetMonitorOutput_modifiedAt             smithy.SchemaExtensions
-	eGetProbeInput                           smithy.SchemaExtensions
-	eGetProbeInput_monitorName               smithy.SchemaExtensions
-	eGetProbeInput_probeId                   smithy.SchemaExtensions
-	eGetProbeOutput                          smithy.SchemaExtensions
-	eGetProbeOutput_probeId                  smithy.SchemaExtensions
-	eGetProbeOutput_probeArn                 smithy.SchemaExtensions
-	eGetProbeOutput_sourceArn                smithy.SchemaExtensions
-	eGetProbeOutput_destination              smithy.SchemaExtensions
-	eGetProbeOutput_destinationPort          smithy.SchemaExtensions
-	eGetProbeOutput_protocol                 smithy.SchemaExtensions
-	eGetProbeOutput_packetSize               smithy.SchemaExtensions
-	eGetProbeOutput_addressFamily            smithy.SchemaExtensions
-	eGetProbeOutput_vpcId                    smithy.SchemaExtensions
-	eGetProbeOutput_state                    smithy.SchemaExtensions
-	eGetProbeOutput_createdAt                smithy.SchemaExtensions
-	eGetProbeOutput_modifiedAt               smithy.SchemaExtensions
-	eGetProbeOutput_tags                     smithy.SchemaExtensions
-	eListMonitorsInput                       smithy.SchemaExtensions
-	eListMonitorsInput_nextToken             smithy.SchemaExtensions
-	eListMonitorsInput_maxResults            smithy.SchemaExtensions
-	eListMonitorsInput_state                 smithy.SchemaExtensions
-	eListMonitorsOutput                      smithy.SchemaExtensions
-	eListMonitorsOutput_monitors             smithy.SchemaExtensions
-	eListMonitorsOutput_nextToken            smithy.SchemaExtensions
-	eListTagsForResourceInput                smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn    smithy.SchemaExtensions
-	eListTagsForResourceOutput               smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags          smithy.SchemaExtensions
-	eTagResourceInput                        smithy.SchemaExtensions
-	eTagResourceInput_resourceArn            smithy.SchemaExtensions
-	eTagResourceInput_tags                   smithy.SchemaExtensions
-	eTagResourceOutput                       smithy.SchemaExtensions
-	eUntagResourceInput                      smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn          smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys              smithy.SchemaExtensions
-	eUntagResourceOutput                     smithy.SchemaExtensions
-	eUpdateMonitorInput                      smithy.SchemaExtensions
-	eUpdateMonitorInput_monitorName          smithy.SchemaExtensions
-	eUpdateMonitorInput_aggregationPeriod    smithy.SchemaExtensions
-	eUpdateMonitorOutput                     smithy.SchemaExtensions
-	eUpdateMonitorOutput_monitorArn          smithy.SchemaExtensions
-	eUpdateMonitorOutput_monitorName         smithy.SchemaExtensions
-	eUpdateMonitorOutput_state               smithy.SchemaExtensions
-	eUpdateMonitorOutput_aggregationPeriod   smithy.SchemaExtensions
-	eUpdateMonitorOutput_tags                smithy.SchemaExtensions
-	eUpdateProbeInput                        smithy.SchemaExtensions
-	eUpdateProbeInput_monitorName            smithy.SchemaExtensions
-	eUpdateProbeInput_probeId                smithy.SchemaExtensions
-	eUpdateProbeInput_state                  smithy.SchemaExtensions
-	eUpdateProbeInput_destination            smithy.SchemaExtensions
-	eUpdateProbeInput_destinationPort        smithy.SchemaExtensions
-	eUpdateProbeInput_protocol               smithy.SchemaExtensions
-	eUpdateProbeInput_packetSize             smithy.SchemaExtensions
-	eUpdateProbeOutput                       smithy.SchemaExtensions
-	eUpdateProbeOutput_probeId               smithy.SchemaExtensions
-	eUpdateProbeOutput_probeArn              smithy.SchemaExtensions
-	eUpdateProbeOutput_sourceArn             smithy.SchemaExtensions
-	eUpdateProbeOutput_destination           smithy.SchemaExtensions
-	eUpdateProbeOutput_destinationPort       smithy.SchemaExtensions
-	eUpdateProbeOutput_protocol              smithy.SchemaExtensions
-	eUpdateProbeOutput_packetSize            smithy.SchemaExtensions
-	eUpdateProbeOutput_addressFamily         smithy.SchemaExtensions
-	eUpdateProbeOutput_vpcId                 smithy.SchemaExtensions
-	eUpdateProbeOutput_state                 smithy.SchemaExtensions
-	eUpdateProbeOutput_createdAt             smithy.SchemaExtensions
-	eUpdateProbeOutput_modifiedAt            smithy.SchemaExtensions
-	eUpdateProbeOutput_tags                  smithy.SchemaExtensions
+const ns = "com.amazonaws.networkmonitor"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateMonitor                 = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "CreateMonitor"}
-	iCreateProbe                   = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "CreateProbe"}
-	iDeleteMonitor                 = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "DeleteMonitor"}
-	iDeleteProbe                   = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "DeleteProbe"}
-	iGetMonitor                    = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "GetMonitor"}
-	iGetProbe                      = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "GetProbe"}
-	iListMonitors                  = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ListMonitors"}
-	iListTagsForResource           = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ListTagsForResource"}
-	iTagResource                   = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "TagResource"}
-	iUntagResource                 = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "UntagResource"}
-	iUpdateMonitor                 = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "UpdateMonitor"}
-	iUpdateProbe                   = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "UpdateProbe"}
-	i_NetworkMonitor               = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "NetworkMonitor"}
-	iAccessDeniedException         = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "AccessDeniedException"}
-	iAddressFamily                 = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "AddressFamily"}
-	i_AggregationPeriod            = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "AggregationPeriod"}
-	i_Arn                          = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "Arn"}
-	iConflictException             = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ConflictException"}
-	iCreateMonitorProbeInput       = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "CreateMonitorProbeInput"}
-	i_CreateMonitorProbeInputList  = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "CreateMonitorProbeInputList"}
-	i_Destination                  = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "Destination"}
-	iInternalServerException       = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "InternalServerException"}
-	i_Iso8601Timestamp             = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "Iso8601Timestamp"}
-	i_MaxResults                   = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "MaxResults"}
-	i_MonitorArn                   = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "MonitorArn"}
-	i_MonitorList                  = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "MonitorList"}
-	iMonitorState                  = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "MonitorState"}
-	iMonitorSummary                = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "MonitorSummary"}
-	i_PacketSize                   = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "PacketSize"}
-	i_PaginationToken              = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "PaginationToken"}
-	i_Port                         = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "Port"}
-	iProbe                         = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "Probe"}
-	i_ProbeId                      = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ProbeId"}
-	iProbeInput                    = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ProbeInput"}
-	i_ProbeList                    = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ProbeList"}
-	iProbeState                    = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ProbeState"}
-	iProtocol                      = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "Protocol"}
-	i_ResourceName                 = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ResourceName"}
-	iResourceNotFoundException     = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ResourceNotFoundException"}
-	iServiceQuotaExceededException = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ServiceQuotaExceededException"}
-	i_TagKey                       = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "TagKey"}
-	i_TagKeyList                   = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "TagKeyList"}
-	i_TagMap                       = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "TagMap"}
-	i_TagValue                     = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "TagValue"}
-	iThrottlingException           = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ThrottlingException"}
-	iValidationException           = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ValidationException"}
-	i_VpcId                        = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "VpcId"}
-	iCreateMonitorInput            = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "CreateMonitorInput"}
-	iCreateMonitorOutput           = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "CreateMonitorOutput"}
-	iCreateProbeInput              = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "CreateProbeInput"}
-	iCreateProbeOutput             = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "CreateProbeOutput"}
-	iDeleteMonitorInput            = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "DeleteMonitorInput"}
-	iDeleteMonitorOutput           = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "DeleteMonitorOutput"}
-	iDeleteProbeInput              = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "DeleteProbeInput"}
-	iDeleteProbeOutput             = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "DeleteProbeOutput"}
-	iGetMonitorInput               = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "GetMonitorInput"}
-	iGetMonitorOutput              = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "GetMonitorOutput"}
-	iGetProbeInput                 = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "GetProbeInput"}
-	iGetProbeOutput                = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "GetProbeOutput"}
-	iListMonitorsInput             = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ListMonitorsInput"}
-	iListMonitorsOutput            = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ListMonitorsOutput"}
-	iListTagsForResourceInput      = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput     = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "ListTagsForResourceOutput"}
-	iTagResourceInput              = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "TagResourceInput"}
-	iTagResourceOutput             = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "TagResourceOutput"}
-	iUntagResourceInput            = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "UntagResourceInput"}
-	iUntagResourceOutput           = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "UntagResourceOutput"}
-	iUpdateMonitorInput            = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "UpdateMonitorInput"}
-	iUpdateMonitorOutput           = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "UpdateMonitorOutput"}
-	iUpdateProbeInput              = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "UpdateProbeInput"}
-	iUpdateProbeOutput             = smithy.ShapeName{Namespace: "com.amazonaws.networkmonitor", Name: "UpdateProbeOutput"}
-	pString                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eCvRI,
+	e6KCN,
+	evb5M,
+	ectIJ,
+	eJc7W,
+	e8sqg,
+	ewHi9,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	euvQM,
+	enlkD,
+	ei7qt,
+	erhKV, eeVOu,
+	eAY47, eGFG6, eWYs2,
+	eFoV2,
+	ec9eP,
+	erXRE, eXdI4,
+	eYxND, eLB1F, exDbB, ec2Za, eEL72, eF5Ul, eDB3Q,
+	evFjo, eg4FX,
+	eDaFj,
+	ew1MU, eFXmQ,
+	eerLV,
+	eXYwW,
+	eTtvc,
+	erykF, ez24s,
+	eJRLA, eXxjr, euoDM, ehEua, esNEk, eaLfF,
+	elp2h, eLRFC, eXx3w, eQCJQ, eh4Xe, erUwm,
+	eQ4QF,
+	eMfLZ,
+	eG7Zg,
+	eHd0E, eZIjn, eMgWK, egs3c, eJ759, e6KGs, eMCEh, er4MX, eh7ZN, eH70u, et6R5, eOuQH, emyCf, eRI8k,
+	eZWUF,
+	edeKX, ejMSG, evdnX, e7jOw, eTta1, eBkH5, esMxc,
+	efczr, e06MU,
+	e3M2w, et71g, ey1pF, efXLe, ebj23, e0wLm, e6glx,
+	efxsP, eSlpk, eHFwu,
+	eSKtp,
+	evunP, ezfzD,
+	e0a0b, eqpX5,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt,
+	ebhaQ,
+	ePe5w, eudlx, esAGQ, eNm1j, eMEYQ, e6zCf,
+	eD33a, e83tI, eVmtU, erJGp, eveIv, eITkn,
+	esGQA, eCksB, e6so0, ek0wv, ezYmX,
+	eS0G3, eU2Lb, eMHcT, e1B71, e8L1u, eliEG, eDd3l, eEYT1, e6x5O, eZ8AL, edqW5, eM7il, e44ef, eb0Y6,
+	eeH2x, e1qhD,
+	eGtFi,
+	etN5b, e3IfX, ePSUD,
+	eb4UT,
+	eEJZV, emH9k,
+	eEp9A, evumn, eOZjS, eSZiK, eq69y, ejg5q, ezuMM, eS180, eB9HB,
+	ez6Wc, eUm67, e7xt0,
+	eLBn3, eVQcw, eSrU2, edYrR, eangl, esSLc, es8yH, erb3i, emnmW, ePLlX, e6FGU, erm8S, eU9uJ, eqZB9,
+	ek5HB, envCz, eOtoN, eYcEY,
+	ej4k1, elTIA, enxRY,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	eGCpH, eK2bc, eMrC2,
+	eKwk7, evLXo, egIys, emWif, eZGxd, eJVK5,
+	e28KR, ez5e3, e1rOA, e2bL3, ew3Cd, ebXfh, eD3m9, eEV42,
+	eEzmr, erDfy, ekZ5h, eainb, eIQ28, epmq7, etSun, e28sL, e47rn, eE2Df, e2Z9S, eERsi, ePjI0, e8mPa smithy.SchemaExtensions
+
+var iCvRI = n("CreateMonitor")
+var i6KCN = n("CreateProbe")
+var ivb5M = n("DeleteMonitor")
+var ictIJ = n("DeleteProbe")
+var iJc7W = n("GetMonitor")
+var i8sqg = n("GetProbe")
+var iwHi9 = n("ListMonitors")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iuvQM = n("UpdateMonitor")
+var inlkD = n("UpdateProbe")
+var ii7qt = n("NetworkMonitor")
+var irhKV = n("AccessDeniedException")
+var iAY47 = n("AddressFamily")
+var iFoV2 = n("AggregationPeriod")
+var ic9eP = n("Arn")
+var irXRE = n("ConflictException")
+var iYxND = n("CreateMonitorProbeInput")
+var ivFjo = n("CreateMonitorProbeInputList")
+var iDaFj = n("Destination")
+var iw1MU = n("InternalServerException")
+var ierLV = n("Iso8601Timestamp")
+var iXYwW = n("MaxResults")
+var iTtvc = n("MonitorArn")
+var irykF = n("MonitorList")
+var iJRLA = n("MonitorState")
+var ilp2h = n("MonitorSummary")
+var iQ4QF = n("PacketSize")
+var iMfLZ = n("PaginationToken")
+var iG7Zg = n("Port")
+var iHd0E = n("Probe")
+var iZWUF = n("ProbeId")
+var ideKX = n("ProbeInput")
+var ifczr = n("ProbeList")
+var i3M2w = n("ProbeState")
+var ifxsP = n("Protocol")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var i0a0b = n("ServiceQuotaExceededException")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var ibhaQ = n("VpcId")
+var iPe5w = n("CreateMonitorInput")
+var iD33a = n("CreateMonitorOutput")
+var isGQA = n("CreateProbeInput")
+var iS0G3 = n("CreateProbeOutput")
+var ieH2x = n("DeleteMonitorInput")
+var iGtFi = n("DeleteMonitorOutput")
+var itN5b = n("DeleteProbeInput")
+var ib4UT = n("DeleteProbeOutput")
+var iEJZV = n("GetMonitorInput")
+var iEp9A = n("GetMonitorOutput")
+var iz6Wc = n("GetProbeInput")
+var iLBn3 = n("GetProbeOutput")
+var ik5HB = n("ListMonitorsInput")
+var ij4k1 = n("ListMonitorsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iGCpH = n("UpdateMonitorInput")
+var iKwk7 = n("UpdateMonitorOutput")
+var i28KR = n("UpdateProbeInput")
+var iEzmr = n("UpdateProbeOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/monitors",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/monitors/{monitorName}/probes",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/monitors/{monitorName}",
-	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/monitors/{monitorName}/probes/{probeId}",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/monitors/{monitorName}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/monitors/{monitorName}/probes/{probeId}",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/monitors/{monitorName}/probes/{probeId}",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/monitors",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/monitors/{monitorName}",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/monitors/{monitorName}/probes/{probeId}",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/monitors",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/monitors/{monitorName}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/monitors/{monitorName}/probes/{probeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAddressFamily = smithy.SchemaMembers{List: []*smithy.Schema{&sAddressFamily_IPV4, &sAddressFamily_IPV6}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mCreateMonitorProbeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMonitorProbeInput_sourceArn, &sCreateMonitorProbeInput_destination, &sCreateMonitorProbeInput_destinationPort, &sCreateMonitorProbeInput_protocol, &sCreateMonitorProbeInput_packetSize, &sCreateMonitorProbeInput_probeTags}}
-var m_CreateMonitorProbeInputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CreateMonitorProbeInputList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var m_MonitorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MonitorList_member}}
-var mMonitorState = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitorState_PENDING, &sMonitorState_ACTIVE, &sMonitorState_INACTIVE, &sMonitorState_ERROR, &sMonitorState_DELETING}}
-var mMonitorSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitorSummary_monitorArn, &sMonitorSummary_monitorName, &sMonitorSummary_state, &sMonitorSummary_aggregationPeriod, &sMonitorSummary_tags}}
-var mProbe = smithy.SchemaMembers{List: []*smithy.Schema{&sProbe_probeId, &sProbe_probeArn, &sProbe_sourceArn, &sProbe_destination, &sProbe_destinationPort, &sProbe_protocol, &sProbe_packetSize, &sProbe_addressFamily, &sProbe_vpcId, &sProbe_state, &sProbe_createdAt, &sProbe_modifiedAt, &sProbe_tags}, Hash: &hProbe}
-var mProbeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sProbeInput_sourceArn, &sProbeInput_destination, &sProbeInput_destinationPort, &sProbeInput_protocol, &sProbeInput_packetSize, &sProbeInput_tags}}
-var m_ProbeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProbeList_member}}
-var mProbeState = smithy.SchemaMembers{List: []*smithy.Schema{&sProbeState_PENDING, &sProbeState_ACTIVE, &sProbeState_INACTIVE, &sProbeState_ERROR, &sProbeState_DELETING, &sProbeState_DELETED}}
-var mProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sProtocol_TCP, &sProtocol_ICMP}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCreateMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMonitorInput_monitorName, &sCreateMonitorInput_probes, &sCreateMonitorInput_aggregationPeriod, &sCreateMonitorInput_clientToken, &sCreateMonitorInput_tags}}
-var mCreateMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMonitorOutput_monitorArn, &sCreateMonitorOutput_monitorName, &sCreateMonitorOutput_state, &sCreateMonitorOutput_aggregationPeriod, &sCreateMonitorOutput_tags}}
-var mCreateProbeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProbeInput_monitorName, &sCreateProbeInput_probe, &sCreateProbeInput_clientToken, &sCreateProbeInput_tags}}
-var mCreateProbeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProbeOutput_probeId, &sCreateProbeOutput_probeArn, &sCreateProbeOutput_sourceArn, &sCreateProbeOutput_destination, &sCreateProbeOutput_destinationPort, &sCreateProbeOutput_protocol, &sCreateProbeOutput_packetSize, &sCreateProbeOutput_addressFamily, &sCreateProbeOutput_vpcId, &sCreateProbeOutput_state, &sCreateProbeOutput_createdAt, &sCreateProbeOutput_modifiedAt, &sCreateProbeOutput_tags}, Hash: &hCreateProbeOutput}
-var mDeleteMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMonitorInput_monitorName}}
-var mDeleteProbeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProbeInput_monitorName, &sDeleteProbeInput_probeId}}
-var mGetMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMonitorInput_monitorName}}
-var mGetMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMonitorOutput_monitorArn, &sGetMonitorOutput_monitorName, &sGetMonitorOutput_state, &sGetMonitorOutput_aggregationPeriod, &sGetMonitorOutput_tags, &sGetMonitorOutput_probes, &sGetMonitorOutput_createdAt, &sGetMonitorOutput_modifiedAt}}
-var mGetProbeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProbeInput_monitorName, &sGetProbeInput_probeId}}
-var mGetProbeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProbeOutput_probeId, &sGetProbeOutput_probeArn, &sGetProbeOutput_sourceArn, &sGetProbeOutput_destination, &sGetProbeOutput_destinationPort, &sGetProbeOutput_protocol, &sGetProbeOutput_packetSize, &sGetProbeOutput_addressFamily, &sGetProbeOutput_vpcId, &sGetProbeOutput_state, &sGetProbeOutput_createdAt, &sGetProbeOutput_modifiedAt, &sGetProbeOutput_tags}, Hash: &hGetProbeOutput}
-var mListMonitorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMonitorsInput_nextToken, &sListMonitorsInput_maxResults, &sListMonitorsInput_state}}
-var mListMonitorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMonitorsOutput_monitors, &sListMonitorsOutput_nextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
-var mUpdateMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMonitorInput_monitorName, &sUpdateMonitorInput_aggregationPeriod}}
-var mUpdateMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMonitorOutput_monitorArn, &sUpdateMonitorOutput_monitorName, &sUpdateMonitorOutput_state, &sUpdateMonitorOutput_aggregationPeriod, &sUpdateMonitorOutput_tags}}
-var mUpdateProbeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProbeInput_monitorName, &sUpdateProbeInput_probeId, &sUpdateProbeInput_state, &sUpdateProbeInput_destination, &sUpdateProbeInput_destinationPort, &sUpdateProbeInput_protocol, &sUpdateProbeInput_packetSize}}
-var mUpdateProbeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProbeOutput_probeId, &sUpdateProbeOutput_probeArn, &sUpdateProbeOutput_sourceArn, &sUpdateProbeOutput_destination, &sUpdateProbeOutput_destinationPort, &sUpdateProbeOutput_protocol, &sUpdateProbeOutput_packetSize, &sUpdateProbeOutput_addressFamily, &sUpdateProbeOutput_vpcId, &sUpdateProbeOutput_state, &sUpdateProbeOutput_createdAt, &sUpdateProbeOutput_modifiedAt, &sUpdateProbeOutput_tags}, Hash: &hUpdateProbeOutput}
+var mrhKV = l(&seVOu)
+var mAY47 = l(&sGFG6, &sWYs2)
+var mrXRE = l(&sXdI4)
+var mYxND = l(&sLB1F, &sxDbB, &sc2Za, &sEL72, &sF5Ul, &sDB3Q)
+var mvFjo = l(&sg4FX)
+var mw1MU = l(&sFXmQ)
+var mrykF = l(&sz24s)
+var mJRLA = l(&sXxjr, &suoDM, &shEua, &ssNEk, &saLfF)
+var mlp2h = l(&sLRFC, &sXx3w, &sQCJQ, &sh4Xe, &srUwm)
+var mHd0E = lh(&hHd0E, &sZIjn, &sMgWK, &sgs3c, &sJ759, &s6KGs, &sMCEh, &sr4MX, &sh7ZN, &sH70u, &st6R5, &sOuQH, &smyCf, &sRI8k)
+var mdeKX = l(&sjMSG, &svdnX, &s7jOw, &sTta1, &sBkH5, &ssMxc)
+var mfczr = l(&s06MU)
+var m3M2w = l(&st71g, &sy1pF, &sfXLe, &sbj23, &s0wLm, &s6glx)
+var mfxsP = l(&sSlpk, &sHFwu)
+var mvunP = l(&szfzD)
+var m0a0b = l(&sqpX5)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt)
+var mPe5w = l(&sudlx, &ssAGQ, &sNm1j, &sMEYQ, &s6zCf)
+var mD33a = l(&s83tI, &sVmtU, &srJGp, &sveIv, &sITkn)
+var msGQA = l(&sCksB, &s6so0, &sk0wv, &szYmX)
+var mS0G3 = lh(&hS0G3, &sU2Lb, &sMHcT, &s1B71, &s8L1u, &sliEG, &sDd3l, &sEYT1, &s6x5O, &sZ8AL, &sdqW5, &sM7il, &s44ef, &sb0Y6)
+var meH2x = l(&s1qhD)
+var mtN5b = l(&s3IfX, &sPSUD)
+var mEJZV = l(&smH9k)
+var mEp9A = l(&svumn, &sOZjS, &sSZiK, &sq69y, &sjg5q, &szuMM, &sS180, &sB9HB)
+var mz6Wc = l(&sUm67, &s7xt0)
+var mLBn3 = lh(&hLBn3, &sVQcw, &sSrU2, &sdYrR, &sangl, &ssSLc, &ss8yH, &srb3i, &smnmW, &sPLlX, &s6FGU, &srm8S, &sU9uJ, &sqZB9)
+var mk5HB = l(&snvCz, &sOtoN, &sYcEY)
+var mj4k1 = l(&slTIA, &snxRY)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var mGCpH = l(&sK2bc, &sMrC2)
+var mKwk7 = l(&svLXo, &sgIys, &smWif, &sZGxd, &sJVK5)
+var m28KR = l(&sz5e3, &s1rOA, &s2bL3, &sw3Cd, &sbXfh, &sD3m9, &sEV42)
+var mEzmr = lh(&hEzmr, &srDfy, &skZ5h, &sainb, &sIQ28, &spmq7, &stSun, &s28sL, &s47rn, &sE2Df, &s2Z9S, &sERsi, &sPjI0, &s8mPa)
 
-var hProbe = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hHd0E = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 7, 12, 0, 9, 13, 3, 0, 0, 5, 4, 0, 0, 0, 0, 10, 11, 0, 0, 0, 0, 8, 0, 1,
 	0, 2, 0, 6, 0, 0, 0, 0,
 }}
-var hCreateProbeOutput = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hS0G3 = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 7, 12, 0, 9, 13, 3, 0, 0, 5, 4, 0, 0, 0, 0, 10, 11, 0, 0, 0, 0, 8, 0, 1,
 	0, 2, 0, 6, 0, 0, 0, 0,
 }}
-var hGetProbeOutput = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hLBn3 = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 7, 12, 0, 9, 13, 3, 0, 0, 5, 4, 0, 0, 0, 0, 10, 11, 0, 0, 0, 0, 8, 0, 1,
 	0, 2, 0, 6, 0, 0, 0, 0,
 }}
-var hUpdateProbeOutput = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hEzmr = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 7, 12, 0, 9, 13, 3, 0, 0, 5, 4, 0, 0, 0, 0, 10, 11, 0, 0, 0, 0, 8, 0, 1,
 	0, 2, 0, 6, 0, 0, 0, 0,
 }}
 
-var sCreateMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMonitor, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateMonitor})
-var sCreateProbe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProbe, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateProbe})
-var sDeleteMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMonitor, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMonitor})
-var sDeleteProbe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProbe, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProbe})
-var sGetMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMonitor, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetMonitor})
-var sGetProbe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProbe, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetProbe})
-var sListMonitors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitors, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eListMonitors})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMonitor, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMonitor})
-var sUpdateProbe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProbe, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProbe})
-var s_NetworkMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkMonitor, Type: smithy.ShapeTypeService, Ext: &e_NetworkMonitor})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAddressFamily = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAddressFamily, Members: &mAddressFamily, Type: smithy.ShapeTypeEnum, Ext: &eAddressFamily})
-var sAddressFamily_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAddressFamily_IPV4})
-var sAddressFamily_IPV6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV6", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAddressFamily_IPV6})
-var s_AggregationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AggregationPeriod, Type: smithy.ShapeTypeLong, Ext: &e_AggregationPeriod})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sCreateMonitorProbeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMonitorProbeInput, Members: &mCreateMonitorProbeInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMonitorProbeInput})
-var sCreateMonitorProbeInput_sourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorProbeInput_sourceArn})
-var sCreateMonitorProbeInput_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &i_Destination, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorProbeInput_destination})
-var sCreateMonitorProbeInput_destinationPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationPort", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eCreateMonitorProbeInput_destinationPort})
-var sCreateMonitorProbeInput_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eCreateMonitorProbeInput_protocol})
-var sCreateMonitorProbeInput_packetSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packetSize", ID: &i_PacketSize, Type: smithy.ShapeTypeInteger, Ext: &eCreateMonitorProbeInput_packetSize})
-var sCreateMonitorProbeInput_probeTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probeTags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateMonitorProbeInput_probeTags})
-var s_CreateMonitorProbeInputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateMonitorProbeInputList, Members: &m_CreateMonitorProbeInputList, Type: smithy.ShapeTypeList, Ext: &e_CreateMonitorProbeInputList})
-var s_CreateMonitorProbeInputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCreateMonitorProbeInput, Members: &mCreateMonitorProbeInput, Type: smithy.ShapeTypeStructure, Ext: &e_CreateMonitorProbeInputList_member})
-var s_Destination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Destination, Type: smithy.ShapeTypeString, Ext: &e_Destination})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_Iso8601Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Iso8601Timestamp})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MonitorArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &e_MonitorArn})
-var s_MonitorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitorList, Members: &m_MonitorList, Type: smithy.ShapeTypeList, Ext: &e_MonitorList})
-var s_MonitorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMonitorSummary, Members: &mMonitorSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MonitorList_member})
-var sMonitorState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitorState, Members: &mMonitorState, Type: smithy.ShapeTypeEnum, Ext: &eMonitorState})
-var sMonitorState_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorState_PENDING})
-var sMonitorState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorState_ACTIVE})
-var sMonitorState_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorState_INACTIVE})
-var sMonitorState_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorState_ERROR})
-var sMonitorState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorState_DELETING})
-var sMonitorSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitorSummary, Members: &mMonitorSummary, Type: smithy.ShapeTypeStructure, Ext: &eMonitorSummary})
-var sMonitorSummary_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eMonitorSummary_monitorArn})
-var sMonitorSummary_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eMonitorSummary_monitorName})
-var sMonitorSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMonitorState, Members: &mMonitorState, Type: smithy.ShapeTypeEnum, Ext: &eMonitorSummary_state})
-var sMonitorSummary_aggregationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationPeriod", ID: &i_AggregationPeriod, Type: smithy.ShapeTypeLong, Ext: &eMonitorSummary_aggregationPeriod})
-var sMonitorSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eMonitorSummary_tags})
-var s_PacketSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PacketSize, Type: smithy.ShapeTypeInteger, Ext: &e_PacketSize})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var s_Port = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &e_Port})
-var sProbe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProbe, Members: &mProbe, Type: smithy.ShapeTypeStructure, Ext: &eProbe})
-var sProbe_probeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probeId", ID: &i_ProbeId, Type: smithy.ShapeTypeString, Ext: &eProbe_probeId})
-var sProbe_probeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eProbe_probeArn})
-var sProbe_sourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eProbe_sourceArn})
-var sProbe_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &i_Destination, Type: smithy.ShapeTypeString, Ext: &eProbe_destination})
-var sProbe_destinationPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationPort", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eProbe_destinationPort})
-var sProbe_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eProbe_protocol})
-var sProbe_packetSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packetSize", ID: &i_PacketSize, Type: smithy.ShapeTypeInteger, Ext: &eProbe_packetSize})
-var sProbe_addressFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addressFamily", ID: &iAddressFamily, Members: &mAddressFamily, Type: smithy.ShapeTypeEnum, Ext: &eProbe_addressFamily})
-var sProbe_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eProbe_vpcId})
-var sProbe_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iProbeState, Members: &mProbeState, Type: smithy.ShapeTypeEnum, Ext: &eProbe_state})
-var sProbe_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProbe_createdAt})
-var sProbe_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eProbe_modifiedAt})
-var sProbe_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eProbe_tags})
-var s_ProbeId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProbeId, Type: smithy.ShapeTypeString, Ext: &e_ProbeId})
-var sProbeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProbeInput, Members: &mProbeInput, Type: smithy.ShapeTypeStructure, Ext: &eProbeInput})
-var sProbeInput_sourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eProbeInput_sourceArn})
-var sProbeInput_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &i_Destination, Type: smithy.ShapeTypeString, Ext: &eProbeInput_destination})
-var sProbeInput_destinationPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationPort", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eProbeInput_destinationPort})
-var sProbeInput_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eProbeInput_protocol})
-var sProbeInput_packetSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packetSize", ID: &i_PacketSize, Type: smithy.ShapeTypeInteger, Ext: &eProbeInput_packetSize})
-var sProbeInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eProbeInput_tags})
-var s_ProbeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProbeList, Members: &m_ProbeList, Type: smithy.ShapeTypeList, Ext: &e_ProbeList})
-var s_ProbeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProbe, Members: &mProbe, Type: smithy.ShapeTypeStructure, Ext: &e_ProbeList_member})
-var sProbeState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProbeState, Members: &mProbeState, Type: smithy.ShapeTypeEnum, Ext: &eProbeState})
-var sProbeState_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProbeState_PENDING})
-var sProbeState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProbeState_ACTIVE})
-var sProbeState_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProbeState_INACTIVE})
-var sProbeState_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProbeState_ERROR})
-var sProbeState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProbeState_DELETING})
-var sProbeState_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProbeState_DELETED})
-var sProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eProtocol})
-var sProtocol_TCP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TCP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtocol_TCP})
-var sProtocol_ICMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ICMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtocol_ICMP})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var s_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &e_VpcId})
-var sCreateMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMonitorInput, Members: &mCreateMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMonitorInput})
-var sCreateMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorInput_monitorName})
-var sCreateMonitorInput_probes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probes", ID: &i_CreateMonitorProbeInputList, Members: &m_CreateMonitorProbeInputList, Type: smithy.ShapeTypeList, Ext: &eCreateMonitorInput_probes})
-var sCreateMonitorInput_aggregationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationPeriod", ID: &i_AggregationPeriod, Type: smithy.ShapeTypeLong, Ext: &eCreateMonitorInput_aggregationPeriod})
-var sCreateMonitorInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorInput_clientToken})
-var sCreateMonitorInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateMonitorInput_tags})
-var sCreateMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMonitorOutput, Members: &mCreateMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMonitorOutput})
-var sCreateMonitorOutput_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorOutput_monitorArn})
-var sCreateMonitorOutput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorOutput_monitorName})
-var sCreateMonitorOutput_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMonitorState, Members: &mMonitorState, Type: smithy.ShapeTypeEnum, Ext: &eCreateMonitorOutput_state})
-var sCreateMonitorOutput_aggregationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationPeriod", ID: &i_AggregationPeriod, Type: smithy.ShapeTypeLong, Ext: &eCreateMonitorOutput_aggregationPeriod})
-var sCreateMonitorOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateMonitorOutput_tags})
-var sCreateProbeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProbeInput, Members: &mCreateProbeInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateProbeInput})
-var sCreateProbeInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eCreateProbeInput_monitorName})
-var sCreateProbeInput_probe = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probe", ID: &iProbeInput, Members: &mProbeInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateProbeInput_probe})
-var sCreateProbeInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateProbeInput_clientToken})
-var sCreateProbeInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateProbeInput_tags})
-var sCreateProbeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProbeOutput, Members: &mCreateProbeOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateProbeOutput})
-var sCreateProbeOutput_probeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probeId", ID: &i_ProbeId, Type: smithy.ShapeTypeString, Ext: &eCreateProbeOutput_probeId})
-var sCreateProbeOutput_probeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateProbeOutput_probeArn})
-var sCreateProbeOutput_sourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateProbeOutput_sourceArn})
-var sCreateProbeOutput_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &i_Destination, Type: smithy.ShapeTypeString, Ext: &eCreateProbeOutput_destination})
-var sCreateProbeOutput_destinationPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationPort", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eCreateProbeOutput_destinationPort})
-var sCreateProbeOutput_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eCreateProbeOutput_protocol})
-var sCreateProbeOutput_packetSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packetSize", ID: &i_PacketSize, Type: smithy.ShapeTypeInteger, Ext: &eCreateProbeOutput_packetSize})
-var sCreateProbeOutput_addressFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addressFamily", ID: &iAddressFamily, Members: &mAddressFamily, Type: smithy.ShapeTypeEnum, Ext: &eCreateProbeOutput_addressFamily})
-var sCreateProbeOutput_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eCreateProbeOutput_vpcId})
-var sCreateProbeOutput_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iProbeState, Members: &mProbeState, Type: smithy.ShapeTypeEnum, Ext: &eCreateProbeOutput_state})
-var sCreateProbeOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateProbeOutput_createdAt})
-var sCreateProbeOutput_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateProbeOutput_modifiedAt})
-var sCreateProbeOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateProbeOutput_tags})
-var sDeleteMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMonitorInput, Members: &mDeleteMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMonitorInput})
-var sDeleteMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDeleteMonitorInput_monitorName})
-var sDeleteMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMonitorOutput})
-var sDeleteProbeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProbeInput, Members: &mDeleteProbeInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProbeInput})
-var sDeleteProbeInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDeleteProbeInput_monitorName})
-var sDeleteProbeInput_probeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probeId", ID: &i_ProbeId, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eDeleteProbeInput_probeId})
-var sDeleteProbeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProbeOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProbeOutput})
-var sGetMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMonitorInput, Members: &mGetMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMonitorInput})
-var sGetMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetMonitorInput_monitorName})
-var sGetMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMonitorOutput, Members: &mGetMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMonitorOutput})
-var sGetMonitorOutput_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eGetMonitorOutput_monitorArn})
-var sGetMonitorOutput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetMonitorOutput_monitorName})
-var sGetMonitorOutput_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMonitorState, Members: &mMonitorState, Type: smithy.ShapeTypeEnum, Ext: &eGetMonitorOutput_state})
-var sGetMonitorOutput_aggregationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationPeriod", ID: &i_AggregationPeriod, Type: smithy.ShapeTypeLong, Ext: &eGetMonitorOutput_aggregationPeriod})
-var sGetMonitorOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetMonitorOutput_tags})
-var sGetMonitorOutput_probes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probes", ID: &i_ProbeList, Members: &m_ProbeList, Type: smithy.ShapeTypeList, Ext: &eGetMonitorOutput_probes})
-var sGetMonitorOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMonitorOutput_createdAt})
-var sGetMonitorOutput_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMonitorOutput_modifiedAt})
-var sGetProbeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProbeInput, Members: &mGetProbeInput, Type: smithy.ShapeTypeStructure, Ext: &eGetProbeInput})
-var sGetProbeInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetProbeInput_monitorName})
-var sGetProbeInput_probeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probeId", ID: &i_ProbeId, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eGetProbeInput_probeId})
-var sGetProbeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProbeOutput, Members: &mGetProbeOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetProbeOutput})
-var sGetProbeOutput_probeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probeId", ID: &i_ProbeId, Type: smithy.ShapeTypeString, Ext: &eGetProbeOutput_probeId})
-var sGetProbeOutput_probeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetProbeOutput_probeArn})
-var sGetProbeOutput_sourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetProbeOutput_sourceArn})
-var sGetProbeOutput_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &i_Destination, Type: smithy.ShapeTypeString, Ext: &eGetProbeOutput_destination})
-var sGetProbeOutput_destinationPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationPort", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eGetProbeOutput_destinationPort})
-var sGetProbeOutput_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eGetProbeOutput_protocol})
-var sGetProbeOutput_packetSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packetSize", ID: &i_PacketSize, Type: smithy.ShapeTypeInteger, Ext: &eGetProbeOutput_packetSize})
-var sGetProbeOutput_addressFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addressFamily", ID: &iAddressFamily, Members: &mAddressFamily, Type: smithy.ShapeTypeEnum, Ext: &eGetProbeOutput_addressFamily})
-var sGetProbeOutput_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eGetProbeOutput_vpcId})
-var sGetProbeOutput_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iProbeState, Members: &mProbeState, Type: smithy.ShapeTypeEnum, Ext: &eGetProbeOutput_state})
-var sGetProbeOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProbeOutput_createdAt})
-var sGetProbeOutput_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProbeOutput_modifiedAt})
-var sGetProbeOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetProbeOutput_tags})
-var sListMonitorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitorsInput, Members: &mListMonitorsInput, Type: smithy.ShapeTypeStructure, Ext: &eListMonitorsInput})
-var sListMonitorsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Traits: &t20, Type: smithy.ShapeTypeString, Ext: &eListMonitorsInput_nextToken})
-var sListMonitorsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t21, Type: smithy.ShapeTypeInteger, Ext: &eListMonitorsInput_maxResults})
-var sListMonitorsInput_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &pString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eListMonitorsInput_state})
-var sListMonitorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitorsOutput, Members: &mListMonitorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMonitorsOutput})
-var sListMonitorsOutput_monitors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitors", ID: &i_MonitorList, Members: &m_MonitorList, Type: smithy.ShapeTypeList, Ext: &eListMonitorsOutput_monitors})
-var sListMonitorsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListMonitorsOutput_nextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_tags})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t23, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMonitorInput, Members: &mUpdateMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMonitorInput})
-var sUpdateMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUpdateMonitorInput_monitorName})
-var sUpdateMonitorInput_aggregationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationPeriod", ID: &i_AggregationPeriod, Type: smithy.ShapeTypeLong, Ext: &eUpdateMonitorInput_aggregationPeriod})
-var sUpdateMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMonitorOutput, Members: &mUpdateMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMonitorOutput})
-var sUpdateMonitorOutput_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eUpdateMonitorOutput_monitorArn})
-var sUpdateMonitorOutput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateMonitorOutput_monitorName})
-var sUpdateMonitorOutput_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iMonitorState, Members: &mMonitorState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMonitorOutput_state})
-var sUpdateMonitorOutput_aggregationPeriod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "aggregationPeriod", ID: &i_AggregationPeriod, Type: smithy.ShapeTypeLong, Ext: &eUpdateMonitorOutput_aggregationPeriod})
-var sUpdateMonitorOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateMonitorOutput_tags})
-var sUpdateProbeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProbeInput, Members: &mUpdateProbeInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProbeInput})
-var sUpdateProbeInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUpdateProbeInput_monitorName})
-var sUpdateProbeInput_probeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probeId", ID: &i_ProbeId, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eUpdateProbeInput_probeId})
-var sUpdateProbeInput_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iProbeState, Members: &mProbeState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProbeInput_state})
-var sUpdateProbeInput_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &i_Destination, Type: smithy.ShapeTypeString, Ext: &eUpdateProbeInput_destination})
-var sUpdateProbeInput_destinationPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationPort", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eUpdateProbeInput_destinationPort})
-var sUpdateProbeInput_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProbeInput_protocol})
-var sUpdateProbeInput_packetSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packetSize", ID: &i_PacketSize, Type: smithy.ShapeTypeInteger, Ext: &eUpdateProbeInput_packetSize})
-var sUpdateProbeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProbeOutput, Members: &mUpdateProbeOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProbeOutput})
-var sUpdateProbeOutput_probeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probeId", ID: &i_ProbeId, Type: smithy.ShapeTypeString, Ext: &eUpdateProbeOutput_probeId})
-var sUpdateProbeOutput_probeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "probeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateProbeOutput_probeArn})
-var sUpdateProbeOutput_sourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateProbeOutput_sourceArn})
-var sUpdateProbeOutput_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &i_Destination, Type: smithy.ShapeTypeString, Ext: &eUpdateProbeOutput_destination})
-var sUpdateProbeOutput_destinationPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationPort", ID: &i_Port, Type: smithy.ShapeTypeInteger, Ext: &eUpdateProbeOutput_destinationPort})
-var sUpdateProbeOutput_protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protocol", ID: &iProtocol, Members: &mProtocol, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProbeOutput_protocol})
-var sUpdateProbeOutput_packetSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "packetSize", ID: &i_PacketSize, Type: smithy.ShapeTypeInteger, Ext: &eUpdateProbeOutput_packetSize})
-var sUpdateProbeOutput_addressFamily = smithy.NewStaticSchema(smithy.StaticSchema{Member: "addressFamily", ID: &iAddressFamily, Members: &mAddressFamily, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProbeOutput_addressFamily})
-var sUpdateProbeOutput_vpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "vpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eUpdateProbeOutput_vpcId})
-var sUpdateProbeOutput_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &iProbeState, Members: &mProbeState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProbeOutput_state})
-var sUpdateProbeOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateProbeOutput_createdAt})
-var sUpdateProbeOutput_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateProbeOutput_modifiedAt})
-var sUpdateProbeOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateProbeOutput_tags})
-
-var CreateMonitor = &sCreateMonitor
-
-var CreateProbe = &sCreateProbe
-
-var DeleteMonitor = &sDeleteMonitor
-
-var DeleteProbe = &sDeleteProbe
-
-var GetMonitor = &sGetMonitor
-
-var GetProbe = &sGetProbe
-
-var ListMonitors = &sListMonitors
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateMonitor = &sUpdateMonitor
-
-var UpdateProbe = &sUpdateProbe
-
-var _NetworkMonitor = &s_NetworkMonitor
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AddressFamily = &sAddressFamily
-var AddressFamily_IPV4 = &sAddressFamily_IPV4
-var AddressFamily_IPV6 = &sAddressFamily_IPV6
-
-var _AggregationPeriod = &s_AggregationPeriod
-
-var _Arn = &s_Arn
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var CreateMonitorProbeInput = &sCreateMonitorProbeInput
-var CreateMonitorProbeInput_sourceArn = &sCreateMonitorProbeInput_sourceArn
-var CreateMonitorProbeInput_destination = &sCreateMonitorProbeInput_destination
-var CreateMonitorProbeInput_destinationPort = &sCreateMonitorProbeInput_destinationPort
-var CreateMonitorProbeInput_protocol = &sCreateMonitorProbeInput_protocol
-var CreateMonitorProbeInput_packetSize = &sCreateMonitorProbeInput_packetSize
-var CreateMonitorProbeInput_probeTags = &sCreateMonitorProbeInput_probeTags
-
-var _CreateMonitorProbeInputList = &s_CreateMonitorProbeInputList
-var _CreateMonitorProbeInputList_member = &s_CreateMonitorProbeInputList_member
-
-var _Destination = &s_Destination
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _Iso8601Timestamp = &s_Iso8601Timestamp
-
-var _MaxResults = &s_MaxResults
-
-var _MonitorArn = &s_MonitorArn
-
-var _MonitorList = &s_MonitorList
-var _MonitorList_member = &s_MonitorList_member
-
-var MonitorState = &sMonitorState
-var MonitorState_PENDING = &sMonitorState_PENDING
-var MonitorState_ACTIVE = &sMonitorState_ACTIVE
-var MonitorState_INACTIVE = &sMonitorState_INACTIVE
-var MonitorState_ERROR = &sMonitorState_ERROR
-var MonitorState_DELETING = &sMonitorState_DELETING
-
-var MonitorSummary = &sMonitorSummary
-var MonitorSummary_monitorArn = &sMonitorSummary_monitorArn
-var MonitorSummary_monitorName = &sMonitorSummary_monitorName
-var MonitorSummary_state = &sMonitorSummary_state
-var MonitorSummary_aggregationPeriod = &sMonitorSummary_aggregationPeriod
-var MonitorSummary_tags = &sMonitorSummary_tags
-
-var _PacketSize = &s_PacketSize
-
-var _PaginationToken = &s_PaginationToken
-
-var _Port = &s_Port
-
-var Probe = &sProbe
-var Probe_probeId = &sProbe_probeId
-var Probe_probeArn = &sProbe_probeArn
-var Probe_sourceArn = &sProbe_sourceArn
-var Probe_destination = &sProbe_destination
-var Probe_destinationPort = &sProbe_destinationPort
-var Probe_protocol = &sProbe_protocol
-var Probe_packetSize = &sProbe_packetSize
-var Probe_addressFamily = &sProbe_addressFamily
-var Probe_vpcId = &sProbe_vpcId
-var Probe_state = &sProbe_state
-var Probe_createdAt = &sProbe_createdAt
-var Probe_modifiedAt = &sProbe_modifiedAt
-var Probe_tags = &sProbe_tags
-
-var _ProbeId = &s_ProbeId
-
-var ProbeInput = &sProbeInput
-var ProbeInput_sourceArn = &sProbeInput_sourceArn
-var ProbeInput_destination = &sProbeInput_destination
-var ProbeInput_destinationPort = &sProbeInput_destinationPort
-var ProbeInput_protocol = &sProbeInput_protocol
-var ProbeInput_packetSize = &sProbeInput_packetSize
-var ProbeInput_tags = &sProbeInput_tags
-
-var _ProbeList = &s_ProbeList
-var _ProbeList_member = &s_ProbeList_member
-
-var ProbeState = &sProbeState
-var ProbeState_PENDING = &sProbeState_PENDING
-var ProbeState_ACTIVE = &sProbeState_ACTIVE
-var ProbeState_INACTIVE = &sProbeState_INACTIVE
-var ProbeState_ERROR = &sProbeState_ERROR
-var ProbeState_DELETING = &sProbeState_DELETING
-var ProbeState_DELETED = &sProbeState_DELETED
-
-var Protocol = &sProtocol
-var Protocol_TCP = &sProtocol_TCP
-var Protocol_ICMP = &sProtocol_ICMP
-
-var _ResourceName = &s_ResourceName
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var _VpcId = &s_VpcId
-
-var CreateMonitorInput = &sCreateMonitorInput
-var CreateMonitorInput_monitorName = &sCreateMonitorInput_monitorName
-var CreateMonitorInput_probes = &sCreateMonitorInput_probes
-var CreateMonitorInput_aggregationPeriod = &sCreateMonitorInput_aggregationPeriod
-var CreateMonitorInput_clientToken = &sCreateMonitorInput_clientToken
-var CreateMonitorInput_tags = &sCreateMonitorInput_tags
-
-var CreateMonitorOutput = &sCreateMonitorOutput
-var CreateMonitorOutput_monitorArn = &sCreateMonitorOutput_monitorArn
-var CreateMonitorOutput_monitorName = &sCreateMonitorOutput_monitorName
-var CreateMonitorOutput_state = &sCreateMonitorOutput_state
-var CreateMonitorOutput_aggregationPeriod = &sCreateMonitorOutput_aggregationPeriod
-var CreateMonitorOutput_tags = &sCreateMonitorOutput_tags
-
-var CreateProbeInput = &sCreateProbeInput
-var CreateProbeInput_monitorName = &sCreateProbeInput_monitorName
-var CreateProbeInput_probe = &sCreateProbeInput_probe
-var CreateProbeInput_clientToken = &sCreateProbeInput_clientToken
-var CreateProbeInput_tags = &sCreateProbeInput_tags
-
-var CreateProbeOutput = &sCreateProbeOutput
-var CreateProbeOutput_probeId = &sCreateProbeOutput_probeId
-var CreateProbeOutput_probeArn = &sCreateProbeOutput_probeArn
-var CreateProbeOutput_sourceArn = &sCreateProbeOutput_sourceArn
-var CreateProbeOutput_destination = &sCreateProbeOutput_destination
-var CreateProbeOutput_destinationPort = &sCreateProbeOutput_destinationPort
-var CreateProbeOutput_protocol = &sCreateProbeOutput_protocol
-var CreateProbeOutput_packetSize = &sCreateProbeOutput_packetSize
-var CreateProbeOutput_addressFamily = &sCreateProbeOutput_addressFamily
-var CreateProbeOutput_vpcId = &sCreateProbeOutput_vpcId
-var CreateProbeOutput_state = &sCreateProbeOutput_state
-var CreateProbeOutput_createdAt = &sCreateProbeOutput_createdAt
-var CreateProbeOutput_modifiedAt = &sCreateProbeOutput_modifiedAt
-var CreateProbeOutput_tags = &sCreateProbeOutput_tags
-
-var DeleteMonitorInput = &sDeleteMonitorInput
-var DeleteMonitorInput_monitorName = &sDeleteMonitorInput_monitorName
-
-var DeleteMonitorOutput = &sDeleteMonitorOutput
-
-var DeleteProbeInput = &sDeleteProbeInput
-var DeleteProbeInput_monitorName = &sDeleteProbeInput_monitorName
-var DeleteProbeInput_probeId = &sDeleteProbeInput_probeId
-
-var DeleteProbeOutput = &sDeleteProbeOutput
-
-var GetMonitorInput = &sGetMonitorInput
-var GetMonitorInput_monitorName = &sGetMonitorInput_monitorName
-
-var GetMonitorOutput = &sGetMonitorOutput
-var GetMonitorOutput_monitorArn = &sGetMonitorOutput_monitorArn
-var GetMonitorOutput_monitorName = &sGetMonitorOutput_monitorName
-var GetMonitorOutput_state = &sGetMonitorOutput_state
-var GetMonitorOutput_aggregationPeriod = &sGetMonitorOutput_aggregationPeriod
-var GetMonitorOutput_tags = &sGetMonitorOutput_tags
-var GetMonitorOutput_probes = &sGetMonitorOutput_probes
-var GetMonitorOutput_createdAt = &sGetMonitorOutput_createdAt
-var GetMonitorOutput_modifiedAt = &sGetMonitorOutput_modifiedAt
-
-var GetProbeInput = &sGetProbeInput
-var GetProbeInput_monitorName = &sGetProbeInput_monitorName
-var GetProbeInput_probeId = &sGetProbeInput_probeId
-
-var GetProbeOutput = &sGetProbeOutput
-var GetProbeOutput_probeId = &sGetProbeOutput_probeId
-var GetProbeOutput_probeArn = &sGetProbeOutput_probeArn
-var GetProbeOutput_sourceArn = &sGetProbeOutput_sourceArn
-var GetProbeOutput_destination = &sGetProbeOutput_destination
-var GetProbeOutput_destinationPort = &sGetProbeOutput_destinationPort
-var GetProbeOutput_protocol = &sGetProbeOutput_protocol
-var GetProbeOutput_packetSize = &sGetProbeOutput_packetSize
-var GetProbeOutput_addressFamily = &sGetProbeOutput_addressFamily
-var GetProbeOutput_vpcId = &sGetProbeOutput_vpcId
-var GetProbeOutput_state = &sGetProbeOutput_state
-var GetProbeOutput_createdAt = &sGetProbeOutput_createdAt
-var GetProbeOutput_modifiedAt = &sGetProbeOutput_modifiedAt
-var GetProbeOutput_tags = &sGetProbeOutput_tags
-
-var ListMonitorsInput = &sListMonitorsInput
-var ListMonitorsInput_nextToken = &sListMonitorsInput_nextToken
-var ListMonitorsInput_maxResults = &sListMonitorsInput_maxResults
-var ListMonitorsInput_state = &sListMonitorsInput_state
-
-var ListMonitorsOutput = &sListMonitorsOutput
-var ListMonitorsOutput_monitors = &sListMonitorsOutput_monitors
-var ListMonitorsOutput_nextToken = &sListMonitorsOutput_nextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateMonitorInput = &sUpdateMonitorInput
-var UpdateMonitorInput_monitorName = &sUpdateMonitorInput_monitorName
-var UpdateMonitorInput_aggregationPeriod = &sUpdateMonitorInput_aggregationPeriod
-
-var UpdateMonitorOutput = &sUpdateMonitorOutput
-var UpdateMonitorOutput_monitorArn = &sUpdateMonitorOutput_monitorArn
-var UpdateMonitorOutput_monitorName = &sUpdateMonitorOutput_monitorName
-var UpdateMonitorOutput_state = &sUpdateMonitorOutput_state
-var UpdateMonitorOutput_aggregationPeriod = &sUpdateMonitorOutput_aggregationPeriod
-var UpdateMonitorOutput_tags = &sUpdateMonitorOutput_tags
-
-var UpdateProbeInput = &sUpdateProbeInput
-var UpdateProbeInput_monitorName = &sUpdateProbeInput_monitorName
-var UpdateProbeInput_probeId = &sUpdateProbeInput_probeId
-var UpdateProbeInput_state = &sUpdateProbeInput_state
-var UpdateProbeInput_destination = &sUpdateProbeInput_destination
-var UpdateProbeInput_destinationPort = &sUpdateProbeInput_destinationPort
-var UpdateProbeInput_protocol = &sUpdateProbeInput_protocol
-var UpdateProbeInput_packetSize = &sUpdateProbeInput_packetSize
-
-var UpdateProbeOutput = &sUpdateProbeOutput
-var UpdateProbeOutput_probeId = &sUpdateProbeOutput_probeId
-var UpdateProbeOutput_probeArn = &sUpdateProbeOutput_probeArn
-var UpdateProbeOutput_sourceArn = &sUpdateProbeOutput_sourceArn
-var UpdateProbeOutput_destination = &sUpdateProbeOutput_destination
-var UpdateProbeOutput_destinationPort = &sUpdateProbeOutput_destinationPort
-var UpdateProbeOutput_protocol = &sUpdateProbeOutput_protocol
-var UpdateProbeOutput_packetSize = &sUpdateProbeOutput_packetSize
-var UpdateProbeOutput_addressFamily = &sUpdateProbeOutput_addressFamily
-var UpdateProbeOutput_vpcId = &sUpdateProbeOutput_vpcId
-var UpdateProbeOutput_state = &sUpdateProbeOutput_state
-var UpdateProbeOutput_createdAt = &sUpdateProbeOutput_createdAt
-var UpdateProbeOutput_modifiedAt = &sUpdateProbeOutput_modifiedAt
-var UpdateProbeOutput_tags = &sUpdateProbeOutput_tags
-
-var NetworkMonitor = &smithy.ServiceSchema{Schema: &s_NetworkMonitor, Version: "2023-08-01"}
+var sCvRI = s(&iCvRI, nil, &t1, kO, &eCvRI)
+var s6KCN = s(&i6KCN, nil, &t2, kO, &e6KCN)
+var svb5M = s(&ivb5M, nil, &t3, kO, &evb5M)
+var sctIJ = s(&ictIJ, nil, &t4, kO, &ectIJ)
+var sJc7W = s(&iJc7W, nil, &t5, kO, &eJc7W)
+var s8sqg = s(&i8sqg, nil, &t6, kO, &e8sqg)
+var swHi9 = s(&iwHi9, nil, &t7, kO, &ewHi9)
+var sM9Sf = s(&iM9Sf, nil, &t8, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t9, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t10, kO, &edZFM)
+var suvQM = s(&iuvQM, nil, &t11, kO, &euvQM)
+var snlkD = s(&inlkD, nil, &t12, kO, &enlkD)
+var si7qt = s(&ii7qt, nil, nil, kV, &ei7qt)
+var srhKV = s(&irhKV, &mrhKV, &t13, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sAY47 = s(&iAY47, &mAY47, nil, ke, &eAY47)
+var sGFG6 = f("IPV4", &pUnit, nil, nil, kT, &eGFG6)
+var sWYs2 = f("IPV6", &pUnit, nil, nil, kT, &eWYs2)
+var sFoV2 = s(&iFoV2, nil, nil, kl, &eFoV2)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var srXRE = s(&irXRE, &mrXRE, &t14, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sYxND = s(&iYxND, &mYxND, nil, kT, &eYxND)
+var sLB1F = f("sourceArn", &ic9eP, nil, nil, ks, &eLB1F)
+var sxDbB = f("destination", &iDaFj, nil, nil, ks, &exDbB)
+var sc2Za = f("destinationPort", &iG7Zg, nil, nil, ki, &ec2Za)
+var sEL72 = f("protocol", &ifxsP, &mfxsP, nil, ke, &eEL72)
+var sF5Ul = f("packetSize", &iQ4QF, nil, nil, ki, &eF5Ul)
+var sDB3Q = f("probeTags", &i3suJ, &m3suJ, nil, kM, &eDB3Q)
+var svFjo = s(&ivFjo, &mvFjo, nil, kL, &evFjo)
+var sg4FX = f("member", &iYxND, &mYxND, nil, kT, &eg4FX)
+var sDaFj = s(&iDaFj, nil, nil, ks, &eDaFj)
+var sw1MU = s(&iw1MU, &mw1MU, &t15, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var serLV = s(&ierLV, nil, nil, kt, &eerLV)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sTtvc = s(&iTtvc, nil, nil, ks, &eTtvc)
+var srykF = s(&irykF, &mrykF, nil, kL, &erykF)
+var sz24s = f("member", &ilp2h, &mlp2h, nil, kT, &ez24s)
+var sJRLA = s(&iJRLA, &mJRLA, nil, ke, &eJRLA)
+var sXxjr = f("PENDING", &pUnit, nil, nil, kT, &eXxjr)
+var suoDM = f("ACTIVE", &pUnit, nil, nil, kT, &euoDM)
+var shEua = f("INACTIVE", &pUnit, nil, nil, kT, &ehEua)
+var ssNEk = f("ERROR", &pUnit, nil, nil, kT, &esNEk)
+var saLfF = f("DELETING", &pUnit, nil, nil, kT, &eaLfF)
+var slp2h = s(&ilp2h, &mlp2h, nil, kT, &elp2h)
+var sLRFC = f("monitorArn", &iTtvc, nil, nil, ks, &eLRFC)
+var sXx3w = f("monitorName", &iSKtp, nil, nil, ks, &eXx3w)
+var sQCJQ = f("state", &iJRLA, &mJRLA, nil, ke, &eQCJQ)
+var sh4Xe = f("aggregationPeriod", &iFoV2, nil, nil, kl, &eh4Xe)
+var srUwm = f("tags", &i3suJ, &m3suJ, nil, kM, &erUwm)
+var sQ4QF = s(&iQ4QF, nil, nil, ki, &eQ4QF)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sG7Zg = s(&iG7Zg, nil, nil, ki, &eG7Zg)
+var sHd0E = s(&iHd0E, &mHd0E, nil, kT, &eHd0E)
+var sZIjn = f("probeId", &iZWUF, nil, nil, ks, &eZIjn)
+var sMgWK = f("probeArn", &ic9eP, nil, nil, ks, &eMgWK)
+var sgs3c = f("sourceArn", &ic9eP, nil, nil, ks, &egs3c)
+var sJ759 = f("destination", &iDaFj, nil, nil, ks, &eJ759)
+var s6KGs = f("destinationPort", &iG7Zg, nil, nil, ki, &e6KGs)
+var sMCEh = f("protocol", &ifxsP, &mfxsP, nil, ke, &eMCEh)
+var sr4MX = f("packetSize", &iQ4QF, nil, nil, ki, &er4MX)
+var sh7ZN = f("addressFamily", &iAY47, &mAY47, nil, ke, &eh7ZN)
+var sH70u = f("vpcId", &ibhaQ, nil, nil, ks, &eH70u)
+var st6R5 = f("state", &i3M2w, &m3M2w, nil, ke, &et6R5)
+var sOuQH = f("createdAt", &ierLV, nil, nil, kt, &eOuQH)
+var smyCf = f("modifiedAt", &ierLV, nil, nil, kt, &emyCf)
+var sRI8k = f("tags", &i3suJ, &m3suJ, nil, kM, &eRI8k)
+var sZWUF = s(&iZWUF, nil, nil, ks, &eZWUF)
+var sdeKX = s(&ideKX, &mdeKX, nil, kT, &edeKX)
+var sjMSG = f("sourceArn", &ic9eP, nil, nil, ks, &ejMSG)
+var svdnX = f("destination", &iDaFj, nil, nil, ks, &evdnX)
+var s7jOw = f("destinationPort", &iG7Zg, nil, nil, ki, &e7jOw)
+var sTta1 = f("protocol", &ifxsP, &mfxsP, nil, ke, &eTta1)
+var sBkH5 = f("packetSize", &iQ4QF, nil, nil, ki, &eBkH5)
+var ssMxc = f("tags", &i3suJ, &m3suJ, nil, kM, &esMxc)
+var sfczr = s(&ifczr, &mfczr, nil, kL, &efczr)
+var s06MU = f("member", &iHd0E, &mHd0E, nil, kT, &e06MU)
+var s3M2w = s(&i3M2w, &m3M2w, nil, ke, &e3M2w)
+var st71g = f("PENDING", &pUnit, nil, nil, kT, &et71g)
+var sy1pF = f("ACTIVE", &pUnit, nil, nil, kT, &ey1pF)
+var sfXLe = f("INACTIVE", &pUnit, nil, nil, kT, &efXLe)
+var sbj23 = f("ERROR", &pUnit, nil, nil, kT, &ebj23)
+var s0wLm = f("DELETING", &pUnit, nil, nil, kT, &e0wLm)
+var s6glx = f("DELETED", &pUnit, nil, nil, kT, &e6glx)
+var sfxsP = s(&ifxsP, &mfxsP, nil, ke, &efxsP)
+var sSlpk = f("TCP", &pUnit, nil, nil, kT, &eSlpk)
+var sHFwu = f("ICMP", &pUnit, nil, nil, kT, &eHFwu)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t16, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var s0a0b = s(&i0a0b, &m0a0b, &t17, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t18, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t19, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var sPe5w = s(&iPe5w, &mPe5w, nil, kT, &ePe5w)
+var sudlx = f("monitorName", &iSKtp, nil, nil, ks, &eudlx)
+var ssAGQ = f("probes", &ivFjo, &mvFjo, nil, kL, &esAGQ)
+var sNm1j = f("aggregationPeriod", &iFoV2, nil, nil, kl, &eNm1j)
+var sMEYQ = f("clientToken", &pString, nil, nil, ks, &eMEYQ)
+var s6zCf = f("tags", &i3suJ, &m3suJ, nil, kM, &e6zCf)
+var sD33a = s(&iD33a, &mD33a, nil, kT, &eD33a)
+var s83tI = f("monitorArn", &iTtvc, nil, nil, ks, &e83tI)
+var sVmtU = f("monitorName", &iSKtp, nil, nil, ks, &eVmtU)
+var srJGp = f("state", &iJRLA, &mJRLA, nil, ke, &erJGp)
+var sveIv = f("aggregationPeriod", &iFoV2, nil, nil, kl, &eveIv)
+var sITkn = f("tags", &i3suJ, &m3suJ, nil, kM, &eITkn)
+var ssGQA = s(&isGQA, &msGQA, nil, kT, &esGQA)
+var sCksB = f("monitorName", &iSKtp, nil, &t20, ks, &eCksB)
+var s6so0 = f("probe", &ideKX, &mdeKX, nil, kT, &e6so0)
+var sk0wv = f("clientToken", &pString, nil, nil, ks, &ek0wv)
+var szYmX = f("tags", &i3suJ, &m3suJ, nil, kM, &ezYmX)
+var sS0G3 = s(&iS0G3, &mS0G3, nil, kT, &eS0G3)
+var sU2Lb = f("probeId", &iZWUF, nil, nil, ks, &eU2Lb)
+var sMHcT = f("probeArn", &ic9eP, nil, nil, ks, &eMHcT)
+var s1B71 = f("sourceArn", &ic9eP, nil, nil, ks, &e1B71)
+var s8L1u = f("destination", &iDaFj, nil, nil, ks, &e8L1u)
+var sliEG = f("destinationPort", &iG7Zg, nil, nil, ki, &eliEG)
+var sDd3l = f("protocol", &ifxsP, &mfxsP, nil, ke, &eDd3l)
+var sEYT1 = f("packetSize", &iQ4QF, nil, nil, ki, &eEYT1)
+var s6x5O = f("addressFamily", &iAY47, &mAY47, nil, ke, &e6x5O)
+var sZ8AL = f("vpcId", &ibhaQ, nil, nil, ks, &eZ8AL)
+var sdqW5 = f("state", &i3M2w, &m3M2w, nil, ke, &edqW5)
+var sM7il = f("createdAt", &ierLV, nil, nil, kt, &eM7il)
+var s44ef = f("modifiedAt", &ierLV, nil, nil, kt, &e44ef)
+var sb0Y6 = f("tags", &i3suJ, &m3suJ, nil, kM, &eb0Y6)
+var seH2x = s(&ieH2x, &meH2x, nil, kT, &eeH2x)
+var s1qhD = f("monitorName", &iSKtp, nil, &t20, ks, &e1qhD)
+var sGtFi = s(&iGtFi, nil, nil, kT, &eGtFi)
+var stN5b = s(&itN5b, &mtN5b, nil, kT, &etN5b)
+var s3IfX = f("monitorName", &iSKtp, nil, &t20, ks, &e3IfX)
+var sPSUD = f("probeId", &iZWUF, nil, &t20, ks, &ePSUD)
+var sb4UT = s(&ib4UT, nil, nil, kT, &eb4UT)
+var sEJZV = s(&iEJZV, &mEJZV, nil, kT, &eEJZV)
+var smH9k = f("monitorName", &iSKtp, nil, &t20, ks, &emH9k)
+var sEp9A = s(&iEp9A, &mEp9A, nil, kT, &eEp9A)
+var svumn = f("monitorArn", &iTtvc, nil, nil, ks, &evumn)
+var sOZjS = f("monitorName", &iSKtp, nil, nil, ks, &eOZjS)
+var sSZiK = f("state", &iJRLA, &mJRLA, nil, ke, &eSZiK)
+var sq69y = f("aggregationPeriod", &iFoV2, nil, nil, kl, &eq69y)
+var sjg5q = f("tags", &i3suJ, &m3suJ, nil, kM, &ejg5q)
+var szuMM = f("probes", &ifczr, &mfczr, nil, kL, &ezuMM)
+var sS180 = f("createdAt", &ierLV, nil, nil, kt, &eS180)
+var sB9HB = f("modifiedAt", &ierLV, nil, nil, kt, &eB9HB)
+var sz6Wc = s(&iz6Wc, &mz6Wc, nil, kT, &ez6Wc)
+var sUm67 = f("monitorName", &iSKtp, nil, &t20, ks, &eUm67)
+var s7xt0 = f("probeId", &iZWUF, nil, &t20, ks, &e7xt0)
+var sLBn3 = s(&iLBn3, &mLBn3, nil, kT, &eLBn3)
+var sVQcw = f("probeId", &iZWUF, nil, nil, ks, &eVQcw)
+var sSrU2 = f("probeArn", &ic9eP, nil, nil, ks, &eSrU2)
+var sdYrR = f("sourceArn", &ic9eP, nil, nil, ks, &edYrR)
+var sangl = f("destination", &iDaFj, nil, nil, ks, &eangl)
+var ssSLc = f("destinationPort", &iG7Zg, nil, nil, ki, &esSLc)
+var ss8yH = f("protocol", &ifxsP, &mfxsP, nil, ke, &es8yH)
+var srb3i = f("packetSize", &iQ4QF, nil, nil, ki, &erb3i)
+var smnmW = f("addressFamily", &iAY47, &mAY47, nil, ke, &emnmW)
+var sPLlX = f("vpcId", &ibhaQ, nil, nil, ks, &ePLlX)
+var s6FGU = f("state", &i3M2w, &m3M2w, nil, ke, &e6FGU)
+var srm8S = f("createdAt", &ierLV, nil, nil, kt, &erm8S)
+var sU9uJ = f("modifiedAt", &ierLV, nil, nil, kt, &eU9uJ)
+var sqZB9 = f("tags", &i3suJ, &m3suJ, nil, kM, &eqZB9)
+var sk5HB = s(&ik5HB, &mk5HB, nil, kT, &ek5HB)
+var snvCz = f("nextToken", &iMfLZ, nil, &t21, ks, &envCz)
+var sOtoN = f("maxResults", &iXYwW, nil, &t22, ki, &eOtoN)
+var sYcEY = f("state", &pString, nil, &t23, ks, &eYcEY)
+var sj4k1 = s(&ij4k1, &mj4k1, nil, kT, &ej4k1)
+var slTIA = f("monitors", &irykF, &mrykF, nil, kL, &elTIA)
+var snxRY = f("nextToken", &pString, nil, nil, ks, &enxRY)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ic9eP, nil, &t20, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &i3suJ, &m3suJ, nil, kM, &e1hHY)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ic9eP, nil, &t20, ks, &esAPj)
+var sYvO8 = f("tags", &i3suJ, &m3suJ, nil, kM, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ic9eP, nil, &t20, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t24, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sGCpH = s(&iGCpH, &mGCpH, nil, kT, &eGCpH)
+var sK2bc = f("monitorName", &iSKtp, nil, &t20, ks, &eK2bc)
+var sMrC2 = f("aggregationPeriod", &iFoV2, nil, nil, kl, &eMrC2)
+var sKwk7 = s(&iKwk7, &mKwk7, nil, kT, &eKwk7)
+var svLXo = f("monitorArn", &iTtvc, nil, nil, ks, &evLXo)
+var sgIys = f("monitorName", &iSKtp, nil, nil, ks, &egIys)
+var smWif = f("state", &iJRLA, &mJRLA, nil, ke, &emWif)
+var sZGxd = f("aggregationPeriod", &iFoV2, nil, nil, kl, &eZGxd)
+var sJVK5 = f("tags", &i3suJ, &m3suJ, nil, kM, &eJVK5)
+var s28KR = s(&i28KR, &m28KR, nil, kT, &e28KR)
+var sz5e3 = f("monitorName", &iSKtp, nil, &t20, ks, &ez5e3)
+var s1rOA = f("probeId", &iZWUF, nil, &t20, ks, &e1rOA)
+var s2bL3 = f("state", &i3M2w, &m3M2w, nil, ke, &e2bL3)
+var sw3Cd = f("destination", &iDaFj, nil, nil, ks, &ew3Cd)
+var sbXfh = f("destinationPort", &iG7Zg, nil, nil, ki, &ebXfh)
+var sD3m9 = f("protocol", &ifxsP, &mfxsP, nil, ke, &eD3m9)
+var sEV42 = f("packetSize", &iQ4QF, nil, nil, ki, &eEV42)
+var sEzmr = s(&iEzmr, &mEzmr, nil, kT, &eEzmr)
+var srDfy = f("probeId", &iZWUF, nil, nil, ks, &erDfy)
+var skZ5h = f("probeArn", &ic9eP, nil, nil, ks, &ekZ5h)
+var sainb = f("sourceArn", &ic9eP, nil, nil, ks, &eainb)
+var sIQ28 = f("destination", &iDaFj, nil, nil, ks, &eIQ28)
+var spmq7 = f("destinationPort", &iG7Zg, nil, nil, ki, &epmq7)
+var stSun = f("protocol", &ifxsP, &mfxsP, nil, ke, &etSun)
+var s28sL = f("packetSize", &iQ4QF, nil, nil, ki, &e28sL)
+var s47rn = f("addressFamily", &iAY47, &mAY47, nil, ke, &e47rn)
+var sE2Df = f("vpcId", &ibhaQ, nil, nil, ks, &eE2Df)
+var s2Z9S = f("state", &i3M2w, &m3M2w, nil, ke, &e2Z9S)
+var sERsi = f("createdAt", &ierLV, nil, nil, kt, &eERsi)
+var sPjI0 = f("modifiedAt", &ierLV, nil, nil, kt, &ePjI0)
+var s8mPa = f("tags", &i3suJ, &m3suJ, nil, kM, &e8mPa)
+
+var CreateMonitor = &sCvRI
+
+var CreateProbe = &s6KCN
+
+var DeleteMonitor = &svb5M
+
+var DeleteProbe = &sctIJ
+
+var GetMonitor = &sJc7W
+
+var GetProbe = &s8sqg
+
+var ListMonitors = &swHi9
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateMonitor = &suvQM
+
+var UpdateProbe = &snlkD
+
+var _NetworkMonitor = &si7qt
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AddressFamily = &sAY47
+var AddressFamily_IPV4 = &sGFG6
+var AddressFamily_IPV6 = &sWYs2
+
+var _AggregationPeriod = &sFoV2
+
+var _Arn = &sc9eP
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var CreateMonitorProbeInput = &sYxND
+var CreateMonitorProbeInput_sourceArn = &sLB1F
+var CreateMonitorProbeInput_destination = &sxDbB
+var CreateMonitorProbeInput_destinationPort = &sc2Za
+var CreateMonitorProbeInput_protocol = &sEL72
+var CreateMonitorProbeInput_packetSize = &sF5Ul
+var CreateMonitorProbeInput_probeTags = &sDB3Q
+
+var _CreateMonitorProbeInputList = &svFjo
+var _CreateMonitorProbeInputList_member = &sg4FX
+
+var _Destination = &sDaFj
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _Iso8601Timestamp = &serLV
+
+var _MaxResults = &sXYwW
+
+var _MonitorArn = &sTtvc
+
+var _MonitorList = &srykF
+var _MonitorList_member = &sz24s
+
+var MonitorState = &sJRLA
+var MonitorState_PENDING = &sXxjr
+var MonitorState_ACTIVE = &suoDM
+var MonitorState_INACTIVE = &shEua
+var MonitorState_ERROR = &ssNEk
+var MonitorState_DELETING = &saLfF
+
+var MonitorSummary = &slp2h
+var MonitorSummary_monitorArn = &sLRFC
+var MonitorSummary_monitorName = &sXx3w
+var MonitorSummary_state = &sQCJQ
+var MonitorSummary_aggregationPeriod = &sh4Xe
+var MonitorSummary_tags = &srUwm
+
+var _PacketSize = &sQ4QF
+
+var _PaginationToken = &sMfLZ
+
+var _Port = &sG7Zg
+
+var Probe = &sHd0E
+var Probe_probeId = &sZIjn
+var Probe_probeArn = &sMgWK
+var Probe_sourceArn = &sgs3c
+var Probe_destination = &sJ759
+var Probe_destinationPort = &s6KGs
+var Probe_protocol = &sMCEh
+var Probe_packetSize = &sr4MX
+var Probe_addressFamily = &sh7ZN
+var Probe_vpcId = &sH70u
+var Probe_state = &st6R5
+var Probe_createdAt = &sOuQH
+var Probe_modifiedAt = &smyCf
+var Probe_tags = &sRI8k
+
+var _ProbeId = &sZWUF
+
+var ProbeInput = &sdeKX
+var ProbeInput_sourceArn = &sjMSG
+var ProbeInput_destination = &svdnX
+var ProbeInput_destinationPort = &s7jOw
+var ProbeInput_protocol = &sTta1
+var ProbeInput_packetSize = &sBkH5
+var ProbeInput_tags = &ssMxc
+
+var _ProbeList = &sfczr
+var _ProbeList_member = &s06MU
+
+var ProbeState = &s3M2w
+var ProbeState_PENDING = &st71g
+var ProbeState_ACTIVE = &sy1pF
+var ProbeState_INACTIVE = &sfXLe
+var ProbeState_ERROR = &sbj23
+var ProbeState_DELETING = &s0wLm
+var ProbeState_DELETED = &s6glx
+
+var Protocol = &sfxsP
+var Protocol_TCP = &sSlpk
+var Protocol_ICMP = &sHFwu
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _VpcId = &sbhaQ
+
+var CreateMonitorInput = &sPe5w
+var CreateMonitorInput_monitorName = &sudlx
+var CreateMonitorInput_probes = &ssAGQ
+var CreateMonitorInput_aggregationPeriod = &sNm1j
+var CreateMonitorInput_clientToken = &sMEYQ
+var CreateMonitorInput_tags = &s6zCf
+
+var CreateMonitorOutput = &sD33a
+var CreateMonitorOutput_monitorArn = &s83tI
+var CreateMonitorOutput_monitorName = &sVmtU
+var CreateMonitorOutput_state = &srJGp
+var CreateMonitorOutput_aggregationPeriod = &sveIv
+var CreateMonitorOutput_tags = &sITkn
+
+var CreateProbeInput = &ssGQA
+var CreateProbeInput_monitorName = &sCksB
+var CreateProbeInput_probe = &s6so0
+var CreateProbeInput_clientToken = &sk0wv
+var CreateProbeInput_tags = &szYmX
+
+var CreateProbeOutput = &sS0G3
+var CreateProbeOutput_probeId = &sU2Lb
+var CreateProbeOutput_probeArn = &sMHcT
+var CreateProbeOutput_sourceArn = &s1B71
+var CreateProbeOutput_destination = &s8L1u
+var CreateProbeOutput_destinationPort = &sliEG
+var CreateProbeOutput_protocol = &sDd3l
+var CreateProbeOutput_packetSize = &sEYT1
+var CreateProbeOutput_addressFamily = &s6x5O
+var CreateProbeOutput_vpcId = &sZ8AL
+var CreateProbeOutput_state = &sdqW5
+var CreateProbeOutput_createdAt = &sM7il
+var CreateProbeOutput_modifiedAt = &s44ef
+var CreateProbeOutput_tags = &sb0Y6
+
+var DeleteMonitorInput = &seH2x
+var DeleteMonitorInput_monitorName = &s1qhD
+
+var DeleteMonitorOutput = &sGtFi
+
+var DeleteProbeInput = &stN5b
+var DeleteProbeInput_monitorName = &s3IfX
+var DeleteProbeInput_probeId = &sPSUD
+
+var DeleteProbeOutput = &sb4UT
+
+var GetMonitorInput = &sEJZV
+var GetMonitorInput_monitorName = &smH9k
+
+var GetMonitorOutput = &sEp9A
+var GetMonitorOutput_monitorArn = &svumn
+var GetMonitorOutput_monitorName = &sOZjS
+var GetMonitorOutput_state = &sSZiK
+var GetMonitorOutput_aggregationPeriod = &sq69y
+var GetMonitorOutput_tags = &sjg5q
+var GetMonitorOutput_probes = &szuMM
+var GetMonitorOutput_createdAt = &sS180
+var GetMonitorOutput_modifiedAt = &sB9HB
+
+var GetProbeInput = &sz6Wc
+var GetProbeInput_monitorName = &sUm67
+var GetProbeInput_probeId = &s7xt0
+
+var GetProbeOutput = &sLBn3
+var GetProbeOutput_probeId = &sVQcw
+var GetProbeOutput_probeArn = &sSrU2
+var GetProbeOutput_sourceArn = &sdYrR
+var GetProbeOutput_destination = &sangl
+var GetProbeOutput_destinationPort = &ssSLc
+var GetProbeOutput_protocol = &ss8yH
+var GetProbeOutput_packetSize = &srb3i
+var GetProbeOutput_addressFamily = &smnmW
+var GetProbeOutput_vpcId = &sPLlX
+var GetProbeOutput_state = &s6FGU
+var GetProbeOutput_createdAt = &srm8S
+var GetProbeOutput_modifiedAt = &sU9uJ
+var GetProbeOutput_tags = &sqZB9
+
+var ListMonitorsInput = &sk5HB
+var ListMonitorsInput_nextToken = &snvCz
+var ListMonitorsInput_maxResults = &sOtoN
+var ListMonitorsInput_state = &sYcEY
+
+var ListMonitorsOutput = &sj4k1
+var ListMonitorsOutput_monitors = &slTIA
+var ListMonitorsOutput_nextToken = &snxRY
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateMonitorInput = &sGCpH
+var UpdateMonitorInput_monitorName = &sK2bc
+var UpdateMonitorInput_aggregationPeriod = &sMrC2
+
+var UpdateMonitorOutput = &sKwk7
+var UpdateMonitorOutput_monitorArn = &svLXo
+var UpdateMonitorOutput_monitorName = &sgIys
+var UpdateMonitorOutput_state = &smWif
+var UpdateMonitorOutput_aggregationPeriod = &sZGxd
+var UpdateMonitorOutput_tags = &sJVK5
+
+var UpdateProbeInput = &s28KR
+var UpdateProbeInput_monitorName = &sz5e3
+var UpdateProbeInput_probeId = &s1rOA
+var UpdateProbeInput_state = &s2bL3
+var UpdateProbeInput_destination = &sw3Cd
+var UpdateProbeInput_destinationPort = &sbXfh
+var UpdateProbeInput_protocol = &sD3m9
+var UpdateProbeInput_packetSize = &sEV42
+
+var UpdateProbeOutput = &sEzmr
+var UpdateProbeOutput_probeId = &srDfy
+var UpdateProbeOutput_probeArn = &skZ5h
+var UpdateProbeOutput_sourceArn = &sainb
+var UpdateProbeOutput_destination = &sIQ28
+var UpdateProbeOutput_destinationPort = &spmq7
+var UpdateProbeOutput_protocol = &stSun
+var UpdateProbeOutput_packetSize = &s28sL
+var UpdateProbeOutput_addressFamily = &s47rn
+var UpdateProbeOutput_vpcId = &sE2Df
+var UpdateProbeOutput_state = &s2Z9S
+var UpdateProbeOutput_createdAt = &sERsi
+var UpdateProbeOutput_modifiedAt = &sPjI0
+var UpdateProbeOutput_tags = &s8mPa
+
+var NetworkMonitor = &smithy.ServiceSchema{Schema: &si7qt, Version: "2023-08-01"}

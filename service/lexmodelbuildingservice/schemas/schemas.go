@@ -7,3613 +7,3032 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateBotVersion                                         smithy.SchemaExtensions
-	eCreateIntentVersion                                      smithy.SchemaExtensions
-	eCreateSlotTypeVersion                                    smithy.SchemaExtensions
-	eDeleteBot                                                smithy.SchemaExtensions
-	eDeleteBotAlias                                           smithy.SchemaExtensions
-	eDeleteBotChannelAssociation                              smithy.SchemaExtensions
-	eDeleteBotVersion                                         smithy.SchemaExtensions
-	eDeleteIntent                                             smithy.SchemaExtensions
-	eDeleteIntentVersion                                      smithy.SchemaExtensions
-	eDeleteSlotType                                           smithy.SchemaExtensions
-	eDeleteSlotTypeVersion                                    smithy.SchemaExtensions
-	eDeleteUtterances                                         smithy.SchemaExtensions
-	eGetBot                                                   smithy.SchemaExtensions
-	eGetBotAlias                                              smithy.SchemaExtensions
-	eGetBotAliases                                            smithy.SchemaExtensions
-	eGetBotChannelAssociation                                 smithy.SchemaExtensions
-	eGetBotChannelAssociations                                smithy.SchemaExtensions
-	eGetBots                                                  smithy.SchemaExtensions
-	eGetBotVersions                                           smithy.SchemaExtensions
-	eGetBuiltinIntent                                         smithy.SchemaExtensions
-	eGetBuiltinIntents                                        smithy.SchemaExtensions
-	eGetBuiltinSlotTypes                                      smithy.SchemaExtensions
-	eGetExport                                                smithy.SchemaExtensions
-	eGetImport                                                smithy.SchemaExtensions
-	eGetIntent                                                smithy.SchemaExtensions
-	eGetIntents                                               smithy.SchemaExtensions
-	eGetIntentVersions                                        smithy.SchemaExtensions
-	eGetMigration                                             smithy.SchemaExtensions
-	eGetMigrations                                            smithy.SchemaExtensions
-	eGetSlotType                                              smithy.SchemaExtensions
-	eGetSlotTypes                                             smithy.SchemaExtensions
-	eGetSlotTypeVersions                                      smithy.SchemaExtensions
-	eGetUtterancesView                                        smithy.SchemaExtensions
-	eListTagsForResource                                      smithy.SchemaExtensions
-	ePutBot                                                   smithy.SchemaExtensions
-	ePutBotAlias                                              smithy.SchemaExtensions
-	ePutIntent                                                smithy.SchemaExtensions
-	ePutSlotType                                              smithy.SchemaExtensions
-	eStartImport                                              smithy.SchemaExtensions
-	eStartMigration                                           smithy.SchemaExtensions
-	eTagResource                                              smithy.SchemaExtensions
-	eUntagResource                                            smithy.SchemaExtensions
-	e_AWSDeepSenseModelBuildingService                        smithy.SchemaExtensions
-	eAccessDeniedException                                    smithy.SchemaExtensions
-	eAccessDeniedException_message                            smithy.SchemaExtensions
-	e_AliasName                                               smithy.SchemaExtensions
-	e_AliasNameOrListAll                                      smithy.SchemaExtensions
-	e_AmazonResourceName                                      smithy.SchemaExtensions
-	eBadRequestException                                      smithy.SchemaExtensions
-	eBadRequestException_message                              smithy.SchemaExtensions
-	e_Blob                                                    smithy.SchemaExtensions
-	e_Boolean                                                 smithy.SchemaExtensions
-	eBotAliasMetadata                                         smithy.SchemaExtensions
-	eBotAliasMetadata_name                                    smithy.SchemaExtensions
-	eBotAliasMetadata_description                             smithy.SchemaExtensions
-	eBotAliasMetadata_botVersion                              smithy.SchemaExtensions
-	eBotAliasMetadata_botName                                 smithy.SchemaExtensions
-	eBotAliasMetadata_lastUpdatedDate                         smithy.SchemaExtensions
-	eBotAliasMetadata_createdDate                             smithy.SchemaExtensions
-	eBotAliasMetadata_checksum                                smithy.SchemaExtensions
-	eBotAliasMetadata_conversationLogs                        smithy.SchemaExtensions
-	e_BotAliasMetadataList                                    smithy.SchemaExtensions
-	e_BotAliasMetadataList_member                             smithy.SchemaExtensions
-	eBotChannelAssociation                                    smithy.SchemaExtensions
-	eBotChannelAssociation_name                               smithy.SchemaExtensions
-	eBotChannelAssociation_description                        smithy.SchemaExtensions
-	eBotChannelAssociation_botAlias                           smithy.SchemaExtensions
-	eBotChannelAssociation_botName                            smithy.SchemaExtensions
-	eBotChannelAssociation_createdDate                        smithy.SchemaExtensions
-	eBotChannelAssociation_type                               smithy.SchemaExtensions
-	eBotChannelAssociation_botConfiguration                   smithy.SchemaExtensions
-	eBotChannelAssociation_status                             smithy.SchemaExtensions
-	eBotChannelAssociation_failureReason                      smithy.SchemaExtensions
-	e_BotChannelAssociationList                               smithy.SchemaExtensions
-	e_BotChannelAssociationList_member                        smithy.SchemaExtensions
-	e_BotChannelName                                          smithy.SchemaExtensions
-	eBotMetadata                                              smithy.SchemaExtensions
-	eBotMetadata_name                                         smithy.SchemaExtensions
-	eBotMetadata_description                                  smithy.SchemaExtensions
-	eBotMetadata_status                                       smithy.SchemaExtensions
-	eBotMetadata_lastUpdatedDate                              smithy.SchemaExtensions
-	eBotMetadata_createdDate                                  smithy.SchemaExtensions
-	eBotMetadata_version                                      smithy.SchemaExtensions
-	e_BotMetadataList                                         smithy.SchemaExtensions
-	e_BotMetadataList_member                                  smithy.SchemaExtensions
-	e_BotName                                                 smithy.SchemaExtensions
-	e_BotVersions                                             smithy.SchemaExtensions
-	e_BotVersions_member                                      smithy.SchemaExtensions
-	eBuiltinIntentMetadata                                    smithy.SchemaExtensions
-	eBuiltinIntentMetadata_signature                          smithy.SchemaExtensions
-	eBuiltinIntentMetadata_supportedLocales                   smithy.SchemaExtensions
-	e_BuiltinIntentMetadataList                               smithy.SchemaExtensions
-	e_BuiltinIntentMetadataList_member                        smithy.SchemaExtensions
-	e_BuiltinIntentSignature                                  smithy.SchemaExtensions
-	eBuiltinIntentSlot                                        smithy.SchemaExtensions
-	eBuiltinIntentSlot_name                                   smithy.SchemaExtensions
-	e_BuiltinIntentSlotList                                   smithy.SchemaExtensions
-	e_BuiltinIntentSlotList_member                            smithy.SchemaExtensions
-	eBuiltinSlotTypeMetadata                                  smithy.SchemaExtensions
-	eBuiltinSlotTypeMetadata_signature                        smithy.SchemaExtensions
-	eBuiltinSlotTypeMetadata_supportedLocales                 smithy.SchemaExtensions
-	e_BuiltinSlotTypeMetadataList                             smithy.SchemaExtensions
-	e_BuiltinSlotTypeMetadataList_member                      smithy.SchemaExtensions
-	e_BuiltinSlotTypeSignature                                smithy.SchemaExtensions
-	e_ChannelConfigurationMap                                 smithy.SchemaExtensions
-	e_ChannelConfigurationMap_key                             smithy.SchemaExtensions
-	e_ChannelConfigurationMap_value                           smithy.SchemaExtensions
-	eChannelStatus                                            smithy.SchemaExtensions
-	eChannelStatus_IN_PROGRESS                                smithy.SchemaExtensions
-	eChannelStatus_CREATED                                    smithy.SchemaExtensions
-	eChannelStatus_FAILED                                     smithy.SchemaExtensions
-	eChannelType                                              smithy.SchemaExtensions
-	eChannelType_FACEBOOK                                     smithy.SchemaExtensions
-	eChannelType_SLACK                                        smithy.SchemaExtensions
-	eChannelType_TWILIO_SMS                                   smithy.SchemaExtensions
-	eChannelType_KIK                                          smithy.SchemaExtensions
-	eCodeHook                                                 smithy.SchemaExtensions
-	eCodeHook_uri                                             smithy.SchemaExtensions
-	eCodeHook_messageVersion                                  smithy.SchemaExtensions
-	e_ConfidenceThreshold                                     smithy.SchemaExtensions
-	eConflictException                                        smithy.SchemaExtensions
-	eConflictException_message                                smithy.SchemaExtensions
-	e_ContentString                                           smithy.SchemaExtensions
-	eContentType                                              smithy.SchemaExtensions
-	eContentType_PLAIN_TEXT                                   smithy.SchemaExtensions
-	eContentType_SSML                                         smithy.SchemaExtensions
-	eContentType_CUSTOM_PAYLOAD                               smithy.SchemaExtensions
-	e_ContextTimeToLiveInSeconds                              smithy.SchemaExtensions
-	e_ContextTurnsToLive                                      smithy.SchemaExtensions
-	eConversationLogsRequest                                  smithy.SchemaExtensions
-	eConversationLogsRequest_logSettings                      smithy.SchemaExtensions
-	eConversationLogsRequest_iamRoleArn                       smithy.SchemaExtensions
-	eConversationLogsResponse                                 smithy.SchemaExtensions
-	eConversationLogsResponse_logSettings                     smithy.SchemaExtensions
-	eConversationLogsResponse_iamRoleArn                      smithy.SchemaExtensions
-	e_Count                                                   smithy.SchemaExtensions
-	e_CustomOrBuiltinSlotTypeName                             smithy.SchemaExtensions
-	e_Description                                             smithy.SchemaExtensions
-	eDestination                                              smithy.SchemaExtensions
-	eDestination_CLOUDWATCH_LOGS                              smithy.SchemaExtensions
-	eDestination_S3                                           smithy.SchemaExtensions
-	eEnumerationValue                                         smithy.SchemaExtensions
-	eEnumerationValue_value                                   smithy.SchemaExtensions
-	eEnumerationValue_synonyms                                smithy.SchemaExtensions
-	e_EnumerationValues                                       smithy.SchemaExtensions
-	e_EnumerationValues_member                                smithy.SchemaExtensions
-	eExportStatus                                             smithy.SchemaExtensions
-	eExportStatus_IN_PROGRESS                                 smithy.SchemaExtensions
-	eExportStatus_READY                                       smithy.SchemaExtensions
-	eExportStatus_FAILED                                      smithy.SchemaExtensions
-	eExportType                                               smithy.SchemaExtensions
-	eExportType_ALEXA_SKILLS_KIT                              smithy.SchemaExtensions
-	eExportType_LEX                                           smithy.SchemaExtensions
-	eFollowUpPrompt                                           smithy.SchemaExtensions
-	eFollowUpPrompt_prompt                                    smithy.SchemaExtensions
-	eFollowUpPrompt_rejectionStatement                        smithy.SchemaExtensions
-	eFulfillmentActivity                                      smithy.SchemaExtensions
-	eFulfillmentActivity_type                                 smithy.SchemaExtensions
-	eFulfillmentActivity_codeHook                             smithy.SchemaExtensions
-	eFulfillmentActivityType                                  smithy.SchemaExtensions
-	eFulfillmentActivityType_RETURN_INTENT                    smithy.SchemaExtensions
-	eFulfillmentActivityType_CODE_HOOK                        smithy.SchemaExtensions
-	e_GroupNumber                                             smithy.SchemaExtensions
-	e_IamRoleArn                                              smithy.SchemaExtensions
-	eImportStatus                                             smithy.SchemaExtensions
-	eImportStatus_IN_PROGRESS                                 smithy.SchemaExtensions
-	eImportStatus_COMPLETE                                    smithy.SchemaExtensions
-	eImportStatus_FAILED                                      smithy.SchemaExtensions
-	eInputContext                                             smithy.SchemaExtensions
-	eInputContext_name                                        smithy.SchemaExtensions
-	e_InputContextList                                        smithy.SchemaExtensions
-	e_InputContextList_member                                 smithy.SchemaExtensions
-	e_InputContextName                                        smithy.SchemaExtensions
-	eIntent                                                   smithy.SchemaExtensions
-	eIntent_intentName                                        smithy.SchemaExtensions
-	eIntent_intentVersion                                     smithy.SchemaExtensions
-	e_IntentList                                              smithy.SchemaExtensions
-	e_IntentList_member                                       smithy.SchemaExtensions
-	eIntentMetadata                                           smithy.SchemaExtensions
-	eIntentMetadata_name                                      smithy.SchemaExtensions
-	eIntentMetadata_description                               smithy.SchemaExtensions
-	eIntentMetadata_lastUpdatedDate                           smithy.SchemaExtensions
-	eIntentMetadata_createdDate                               smithy.SchemaExtensions
-	eIntentMetadata_version                                   smithy.SchemaExtensions
-	e_IntentMetadataList                                      smithy.SchemaExtensions
-	e_IntentMetadataList_member                               smithy.SchemaExtensions
-	e_IntentName                                              smithy.SchemaExtensions
-	e_IntentUtteranceList                                     smithy.SchemaExtensions
-	e_IntentUtteranceList_member                              smithy.SchemaExtensions
-	eInternalFailureException                                 smithy.SchemaExtensions
-	eInternalFailureException_message                         smithy.SchemaExtensions
-	eKendraConfiguration                                      smithy.SchemaExtensions
-	eKendraConfiguration_kendraIndex                          smithy.SchemaExtensions
-	eKendraConfiguration_queryFilterString                    smithy.SchemaExtensions
-	eKendraConfiguration_role                                 smithy.SchemaExtensions
-	e_KendraIndexArn                                          smithy.SchemaExtensions
-	e_KmsKeyArn                                               smithy.SchemaExtensions
-	e_LambdaARN                                               smithy.SchemaExtensions
-	eLimitExceededException                                   smithy.SchemaExtensions
-	eLimitExceededException_retryAfterSeconds                 smithy.SchemaExtensions
-	eLimitExceededException_message                           smithy.SchemaExtensions
-	e_ListOfUtterance                                         smithy.SchemaExtensions
-	e_ListOfUtterance_member                                  smithy.SchemaExtensions
-	e_ListsOfUtterances                                       smithy.SchemaExtensions
-	e_ListsOfUtterances_member                                smithy.SchemaExtensions
-	eLocale                                                   smithy.SchemaExtensions
-	eLocale_DE_DE                                             smithy.SchemaExtensions
-	eLocale_EN_AU                                             smithy.SchemaExtensions
-	eLocale_EN_GB                                             smithy.SchemaExtensions
-	eLocale_EN_IN                                             smithy.SchemaExtensions
-	eLocale_EN_US                                             smithy.SchemaExtensions
-	eLocale_ES_419                                            smithy.SchemaExtensions
-	eLocale_ES_ES                                             smithy.SchemaExtensions
-	eLocale_ES_US                                             smithy.SchemaExtensions
-	eLocale_FR_FR                                             smithy.SchemaExtensions
-	eLocale_FR_CA                                             smithy.SchemaExtensions
-	eLocale_IT_IT                                             smithy.SchemaExtensions
-	eLocale_JA_JP                                             smithy.SchemaExtensions
-	eLocale_KO_KR                                             smithy.SchemaExtensions
-	e_LocaleList                                              smithy.SchemaExtensions
-	e_LocaleList_member                                       smithy.SchemaExtensions
-	eLogSettingsRequest                                       smithy.SchemaExtensions
-	eLogSettingsRequest_logType                               smithy.SchemaExtensions
-	eLogSettingsRequest_destination                           smithy.SchemaExtensions
-	eLogSettingsRequest_kmsKeyArn                             smithy.SchemaExtensions
-	eLogSettingsRequest_resourceArn                           smithy.SchemaExtensions
-	e_LogSettingsRequestList                                  smithy.SchemaExtensions
-	e_LogSettingsRequestList_member                           smithy.SchemaExtensions
-	eLogSettingsResponse                                      smithy.SchemaExtensions
-	eLogSettingsResponse_logType                              smithy.SchemaExtensions
-	eLogSettingsResponse_destination                          smithy.SchemaExtensions
-	eLogSettingsResponse_kmsKeyArn                            smithy.SchemaExtensions
-	eLogSettingsResponse_resourceArn                          smithy.SchemaExtensions
-	eLogSettingsResponse_resourcePrefix                       smithy.SchemaExtensions
-	e_LogSettingsResponseList                                 smithy.SchemaExtensions
-	e_LogSettingsResponseList_member                          smithy.SchemaExtensions
-	eLogType                                                  smithy.SchemaExtensions
-	eLogType_AUDIO                                            smithy.SchemaExtensions
-	eLogType_TEXT                                             smithy.SchemaExtensions
-	e_MaxResults                                              smithy.SchemaExtensions
-	eMergeStrategy                                            smithy.SchemaExtensions
-	eMergeStrategy_OVERWRITE_LATEST                           smithy.SchemaExtensions
-	eMergeStrategy_FAIL_ON_CONFLICT                           smithy.SchemaExtensions
-	eMessage                                                  smithy.SchemaExtensions
-	eMessage_contentType                                      smithy.SchemaExtensions
-	eMessage_content                                          smithy.SchemaExtensions
-	eMessage_groupNumber                                      smithy.SchemaExtensions
-	e_MessageList                                             smithy.SchemaExtensions
-	e_MessageList_member                                      smithy.SchemaExtensions
-	e_MessageVersion                                          smithy.SchemaExtensions
-	eMigrationAlert                                           smithy.SchemaExtensions
-	eMigrationAlert_type                                      smithy.SchemaExtensions
-	eMigrationAlert_message                                   smithy.SchemaExtensions
-	eMigrationAlert_details                                   smithy.SchemaExtensions
-	eMigrationAlert_referenceURLs                             smithy.SchemaExtensions
-	e_MigrationAlertDetail                                    smithy.SchemaExtensions
-	e_MigrationAlertDetails                                   smithy.SchemaExtensions
-	e_MigrationAlertDetails_member                            smithy.SchemaExtensions
-	e_MigrationAlertMessage                                   smithy.SchemaExtensions
-	e_MigrationAlertReferenceURL                              smithy.SchemaExtensions
-	e_MigrationAlertReferenceURLs                             smithy.SchemaExtensions
-	e_MigrationAlertReferenceURLs_member                      smithy.SchemaExtensions
-	e_MigrationAlerts                                         smithy.SchemaExtensions
-	e_MigrationAlerts_member                                  smithy.SchemaExtensions
-	eMigrationAlertType                                       smithy.SchemaExtensions
-	eMigrationAlertType_ERROR                                 smithy.SchemaExtensions
-	eMigrationAlertType_WARN                                  smithy.SchemaExtensions
-	e_MigrationId                                             smithy.SchemaExtensions
-	eMigrationSortAttribute                                   smithy.SchemaExtensions
-	eMigrationSortAttribute_V1_BOT_NAME                       smithy.SchemaExtensions
-	eMigrationSortAttribute_MIGRATION_DATE_TIME               smithy.SchemaExtensions
-	eMigrationStatus                                          smithy.SchemaExtensions
-	eMigrationStatus_IN_PROGRESS                              smithy.SchemaExtensions
-	eMigrationStatus_COMPLETED                                smithy.SchemaExtensions
-	eMigrationStatus_FAILED                                   smithy.SchemaExtensions
-	eMigrationStrategy                                        smithy.SchemaExtensions
-	eMigrationStrategy_CREATE_NEW                             smithy.SchemaExtensions
-	eMigrationStrategy_UPDATE_EXISTING                        smithy.SchemaExtensions
-	eMigrationSummary                                         smithy.SchemaExtensions
-	eMigrationSummary_migrationId                             smithy.SchemaExtensions
-	eMigrationSummary_v1BotName                               smithy.SchemaExtensions
-	eMigrationSummary_v1BotVersion                            smithy.SchemaExtensions
-	eMigrationSummary_v1BotLocale                             smithy.SchemaExtensions
-	eMigrationSummary_v2BotId                                 smithy.SchemaExtensions
-	eMigrationSummary_v2BotRole                               smithy.SchemaExtensions
-	eMigrationSummary_migrationStatus                         smithy.SchemaExtensions
-	eMigrationSummary_migrationStrategy                       smithy.SchemaExtensions
-	eMigrationSummary_migrationTimestamp                      smithy.SchemaExtensions
-	e_MigrationSummaryList                                    smithy.SchemaExtensions
-	e_MigrationSummaryList_member                             smithy.SchemaExtensions
-	e_Name                                                    smithy.SchemaExtensions
-	e_NextToken                                               smithy.SchemaExtensions
-	eNotFoundException                                        smithy.SchemaExtensions
-	eNotFoundException_message                                smithy.SchemaExtensions
-	e_NumericalVersion                                        smithy.SchemaExtensions
-	eObfuscationSetting                                       smithy.SchemaExtensions
-	eObfuscationSetting_NONE                                  smithy.SchemaExtensions
-	eObfuscationSetting_DEFAULT_OBFUSCATION                   smithy.SchemaExtensions
-	eOutputContext                                            smithy.SchemaExtensions
-	eOutputContext_name                                       smithy.SchemaExtensions
-	eOutputContext_timeToLiveInSeconds                        smithy.SchemaExtensions
-	eOutputContext_turnsToLive                                smithy.SchemaExtensions
-	e_OutputContextList                                       smithy.SchemaExtensions
-	e_OutputContextList_member                                smithy.SchemaExtensions
-	e_OutputContextName                                       smithy.SchemaExtensions
-	ePreconditionFailedException                              smithy.SchemaExtensions
-	ePreconditionFailedException_message                      smithy.SchemaExtensions
-	e_Priority                                                smithy.SchemaExtensions
-	eProcessBehavior                                          smithy.SchemaExtensions
-	eProcessBehavior_SAVE                                     smithy.SchemaExtensions
-	eProcessBehavior_BUILD                                    smithy.SchemaExtensions
-	ePrompt                                                   smithy.SchemaExtensions
-	ePrompt_messages                                          smithy.SchemaExtensions
-	ePrompt_maxAttempts                                       smithy.SchemaExtensions
-	ePrompt_responseCard                                      smithy.SchemaExtensions
-	e_PromptMaxAttempts                                       smithy.SchemaExtensions
-	e_QueryFilterString                                       smithy.SchemaExtensions
-	eReferenceType                                            smithy.SchemaExtensions
-	eReferenceType_INTENT                                     smithy.SchemaExtensions
-	eReferenceType_BOT                                        smithy.SchemaExtensions
-	eReferenceType_BOTALIAS                                   smithy.SchemaExtensions
-	eReferenceType_BOTCHANNEL                                 smithy.SchemaExtensions
-	e_RegexPattern                                            smithy.SchemaExtensions
-	e_ResourceArn                                             smithy.SchemaExtensions
-	eResourceInUseException                                   smithy.SchemaExtensions
-	eResourceInUseException_referenceType                     smithy.SchemaExtensions
-	eResourceInUseException_exampleReference                  smithy.SchemaExtensions
-	e_ResourcePrefix                                          smithy.SchemaExtensions
-	eResourceReference                                        smithy.SchemaExtensions
-	eResourceReference_name                                   smithy.SchemaExtensions
-	eResourceReference_version                                smithy.SchemaExtensions
-	eResourceType                                             smithy.SchemaExtensions
-	eResourceType_BOT                                         smithy.SchemaExtensions
-	eResourceType_INTENT                                      smithy.SchemaExtensions
-	eResourceType_SLOT_TYPE                                   smithy.SchemaExtensions
-	e_ResponseCard                                            smithy.SchemaExtensions
-	e_roleArn                                                 smithy.SchemaExtensions
-	e_SessionTTL                                              smithy.SchemaExtensions
-	eSlot                                                     smithy.SchemaExtensions
-	eSlot_name                                                smithy.SchemaExtensions
-	eSlot_description                                         smithy.SchemaExtensions
-	eSlot_slotConstraint                                      smithy.SchemaExtensions
-	eSlot_slotType                                            smithy.SchemaExtensions
-	eSlot_slotTypeVersion                                     smithy.SchemaExtensions
-	eSlot_valueElicitationPrompt                              smithy.SchemaExtensions
-	eSlot_priority                                            smithy.SchemaExtensions
-	eSlot_sampleUtterances                                    smithy.SchemaExtensions
-	eSlot_responseCard                                        smithy.SchemaExtensions
-	eSlot_obfuscationSetting                                  smithy.SchemaExtensions
-	eSlot_defaultValueSpec                                    smithy.SchemaExtensions
-	eSlotConstraint                                           smithy.SchemaExtensions
-	eSlotConstraint_REQUIRED                                  smithy.SchemaExtensions
-	eSlotConstraint_OPTIONAL                                  smithy.SchemaExtensions
-	eSlotDefaultValue                                         smithy.SchemaExtensions
-	eSlotDefaultValue_defaultValue                            smithy.SchemaExtensions
-	e_SlotDefaultValueList                                    smithy.SchemaExtensions
-	e_SlotDefaultValueList_member                             smithy.SchemaExtensions
-	eSlotDefaultValueSpec                                     smithy.SchemaExtensions
-	eSlotDefaultValueSpec_defaultValueList                    smithy.SchemaExtensions
-	e_SlotDefaultValueString                                  smithy.SchemaExtensions
-	e_SlotList                                                smithy.SchemaExtensions
-	e_SlotList_member                                         smithy.SchemaExtensions
-	e_SlotName                                                smithy.SchemaExtensions
-	eSlotTypeConfiguration                                    smithy.SchemaExtensions
-	eSlotTypeConfiguration_regexConfiguration                 smithy.SchemaExtensions
-	e_SlotTypeConfigurations                                  smithy.SchemaExtensions
-	e_SlotTypeConfigurations_member                           smithy.SchemaExtensions
-	eSlotTypeMetadata                                         smithy.SchemaExtensions
-	eSlotTypeMetadata_name                                    smithy.SchemaExtensions
-	eSlotTypeMetadata_description                             smithy.SchemaExtensions
-	eSlotTypeMetadata_lastUpdatedDate                         smithy.SchemaExtensions
-	eSlotTypeMetadata_createdDate                             smithy.SchemaExtensions
-	eSlotTypeMetadata_version                                 smithy.SchemaExtensions
-	e_SlotTypeMetadataList                                    smithy.SchemaExtensions
-	e_SlotTypeMetadataList_member                             smithy.SchemaExtensions
-	e_SlotTypeName                                            smithy.SchemaExtensions
-	eSlotTypeRegexConfiguration                               smithy.SchemaExtensions
-	eSlotTypeRegexConfiguration_pattern                       smithy.SchemaExtensions
-	e_SlotUtteranceList                                       smithy.SchemaExtensions
-	e_SlotUtteranceList_member                                smithy.SchemaExtensions
-	eSlotValueSelectionStrategy                               smithy.SchemaExtensions
-	eSlotValueSelectionStrategy_ORIGINAL_VALUE                smithy.SchemaExtensions
-	eSlotValueSelectionStrategy_TOP_RESOLUTION                smithy.SchemaExtensions
-	eSortOrder                                                smithy.SchemaExtensions
-	eSortOrder_ASCENDING                                      smithy.SchemaExtensions
-	eSortOrder_DESCENDING                                     smithy.SchemaExtensions
-	eStatement                                                smithy.SchemaExtensions
-	eStatement_messages                                       smithy.SchemaExtensions
-	eStatement_responseCard                                   smithy.SchemaExtensions
-	eStatus                                                   smithy.SchemaExtensions
-	eStatus_BUILDING                                          smithy.SchemaExtensions
-	eStatus_READY                                             smithy.SchemaExtensions
-	eStatus_READY_BASIC_TESTING                               smithy.SchemaExtensions
-	eStatus_FAILED                                            smithy.SchemaExtensions
-	eStatus_NOT_BUILT                                         smithy.SchemaExtensions
-	eStatusType                                               smithy.SchemaExtensions
-	eStatusType_DETECTED                                      smithy.SchemaExtensions
-	eStatusType_MISSED                                        smithy.SchemaExtensions
-	e_String                                                  smithy.SchemaExtensions
-	e_StringList                                              smithy.SchemaExtensions
-	e_StringList_member                                       smithy.SchemaExtensions
-	e_SynonymList                                             smithy.SchemaExtensions
-	e_SynonymList_member                                      smithy.SchemaExtensions
-	eTag                                                      smithy.SchemaExtensions
-	eTag_key                                                  smithy.SchemaExtensions
-	eTag_value                                                smithy.SchemaExtensions
-	e_TagKey                                                  smithy.SchemaExtensions
-	e_TagKeyList                                              smithy.SchemaExtensions
-	e_TagKeyList_member                                       smithy.SchemaExtensions
-	e_TagList                                                 smithy.SchemaExtensions
-	e_TagList_member                                          smithy.SchemaExtensions
-	e_TagValue                                                smithy.SchemaExtensions
-	e_Timestamp                                               smithy.SchemaExtensions
-	e_UserId                                                  smithy.SchemaExtensions
-	e_Utterance                                               smithy.SchemaExtensions
-	eUtteranceData                                            smithy.SchemaExtensions
-	eUtteranceData_utteranceString                            smithy.SchemaExtensions
-	eUtteranceData_count                                      smithy.SchemaExtensions
-	eUtteranceData_distinctUsers                              smithy.SchemaExtensions
-	eUtteranceData_firstUtteredDate                           smithy.SchemaExtensions
-	eUtteranceData_lastUtteredDate                            smithy.SchemaExtensions
-	eUtteranceList                                            smithy.SchemaExtensions
-	eUtteranceList_botVersion                                 smithy.SchemaExtensions
-	eUtteranceList_utterances                                 smithy.SchemaExtensions
-	e_UtteranceString                                         smithy.SchemaExtensions
-	e_V2BotId                                                 smithy.SchemaExtensions
-	e_V2BotName                                               smithy.SchemaExtensions
-	e_Value                                                   smithy.SchemaExtensions
-	e_Version                                                 smithy.SchemaExtensions
-	eCreateBotVersionRequest                                  smithy.SchemaExtensions
-	eCreateBotVersionRequest_name                             smithy.SchemaExtensions
-	eCreateBotVersionRequest_checksum                         smithy.SchemaExtensions
-	eCreateBotVersionResponse                                 smithy.SchemaExtensions
-	eCreateBotVersionResponse_name                            smithy.SchemaExtensions
-	eCreateBotVersionResponse_description                     smithy.SchemaExtensions
-	eCreateBotVersionResponse_intents                         smithy.SchemaExtensions
-	eCreateBotVersionResponse_clarificationPrompt             smithy.SchemaExtensions
-	eCreateBotVersionResponse_abortStatement                  smithy.SchemaExtensions
-	eCreateBotVersionResponse_status                          smithy.SchemaExtensions
-	eCreateBotVersionResponse_failureReason                   smithy.SchemaExtensions
-	eCreateBotVersionResponse_lastUpdatedDate                 smithy.SchemaExtensions
-	eCreateBotVersionResponse_createdDate                     smithy.SchemaExtensions
-	eCreateBotVersionResponse_idleSessionTTLInSeconds         smithy.SchemaExtensions
-	eCreateBotVersionResponse_voiceId                         smithy.SchemaExtensions
-	eCreateBotVersionResponse_checksum                        smithy.SchemaExtensions
-	eCreateBotVersionResponse_version                         smithy.SchemaExtensions
-	eCreateBotVersionResponse_locale                          smithy.SchemaExtensions
-	eCreateBotVersionResponse_childDirected                   smithy.SchemaExtensions
-	eCreateBotVersionResponse_enableModelImprovements         smithy.SchemaExtensions
-	eCreateBotVersionResponse_detectSentiment                 smithy.SchemaExtensions
-	eCreateIntentVersionRequest                               smithy.SchemaExtensions
-	eCreateIntentVersionRequest_name                          smithy.SchemaExtensions
-	eCreateIntentVersionRequest_checksum                      smithy.SchemaExtensions
-	eCreateIntentVersionResponse                              smithy.SchemaExtensions
-	eCreateIntentVersionResponse_name                         smithy.SchemaExtensions
-	eCreateIntentVersionResponse_description                  smithy.SchemaExtensions
-	eCreateIntentVersionResponse_slots                        smithy.SchemaExtensions
-	eCreateIntentVersionResponse_sampleUtterances             smithy.SchemaExtensions
-	eCreateIntentVersionResponse_confirmationPrompt           smithy.SchemaExtensions
-	eCreateIntentVersionResponse_rejectionStatement           smithy.SchemaExtensions
-	eCreateIntentVersionResponse_followUpPrompt               smithy.SchemaExtensions
-	eCreateIntentVersionResponse_conclusionStatement          smithy.SchemaExtensions
-	eCreateIntentVersionResponse_dialogCodeHook               smithy.SchemaExtensions
-	eCreateIntentVersionResponse_fulfillmentActivity          smithy.SchemaExtensions
-	eCreateIntentVersionResponse_parentIntentSignature        smithy.SchemaExtensions
-	eCreateIntentVersionResponse_lastUpdatedDate              smithy.SchemaExtensions
-	eCreateIntentVersionResponse_createdDate                  smithy.SchemaExtensions
-	eCreateIntentVersionResponse_version                      smithy.SchemaExtensions
-	eCreateIntentVersionResponse_checksum                     smithy.SchemaExtensions
-	eCreateIntentVersionResponse_kendraConfiguration          smithy.SchemaExtensions
-	eCreateIntentVersionResponse_inputContexts                smithy.SchemaExtensions
-	eCreateIntentVersionResponse_outputContexts               smithy.SchemaExtensions
-	eCreateSlotTypeVersionRequest                             smithy.SchemaExtensions
-	eCreateSlotTypeVersionRequest_name                        smithy.SchemaExtensions
-	eCreateSlotTypeVersionRequest_checksum                    smithy.SchemaExtensions
-	eCreateSlotTypeVersionResponse                            smithy.SchemaExtensions
-	eCreateSlotTypeVersionResponse_name                       smithy.SchemaExtensions
-	eCreateSlotTypeVersionResponse_description                smithy.SchemaExtensions
-	eCreateSlotTypeVersionResponse_enumerationValues          smithy.SchemaExtensions
-	eCreateSlotTypeVersionResponse_lastUpdatedDate            smithy.SchemaExtensions
-	eCreateSlotTypeVersionResponse_createdDate                smithy.SchemaExtensions
-	eCreateSlotTypeVersionResponse_version                    smithy.SchemaExtensions
-	eCreateSlotTypeVersionResponse_checksum                   smithy.SchemaExtensions
-	eCreateSlotTypeVersionResponse_valueSelectionStrategy     smithy.SchemaExtensions
-	eCreateSlotTypeVersionResponse_parentSlotTypeSignature    smithy.SchemaExtensions
-	eCreateSlotTypeVersionResponse_slotTypeConfigurations     smithy.SchemaExtensions
-	eDeleteBotAliasRequest                                    smithy.SchemaExtensions
-	eDeleteBotAliasRequest_name                               smithy.SchemaExtensions
-	eDeleteBotAliasRequest_botName                            smithy.SchemaExtensions
-	eDeleteBotChannelAssociationRequest                       smithy.SchemaExtensions
-	eDeleteBotChannelAssociationRequest_name                  smithy.SchemaExtensions
-	eDeleteBotChannelAssociationRequest_botName               smithy.SchemaExtensions
-	eDeleteBotChannelAssociationRequest_botAlias              smithy.SchemaExtensions
-	eDeleteBotRequest                                         smithy.SchemaExtensions
-	eDeleteBotRequest_name                                    smithy.SchemaExtensions
-	eDeleteBotVersionRequest                                  smithy.SchemaExtensions
-	eDeleteBotVersionRequest_name                             smithy.SchemaExtensions
-	eDeleteBotVersionRequest_version                          smithy.SchemaExtensions
-	eDeleteIntentRequest                                      smithy.SchemaExtensions
-	eDeleteIntentRequest_name                                 smithy.SchemaExtensions
-	eDeleteIntentVersionRequest                               smithy.SchemaExtensions
-	eDeleteIntentVersionRequest_name                          smithy.SchemaExtensions
-	eDeleteIntentVersionRequest_version                       smithy.SchemaExtensions
-	eDeleteSlotTypeRequest                                    smithy.SchemaExtensions
-	eDeleteSlotTypeRequest_name                               smithy.SchemaExtensions
-	eDeleteSlotTypeVersionRequest                             smithy.SchemaExtensions
-	eDeleteSlotTypeVersionRequest_name                        smithy.SchemaExtensions
-	eDeleteSlotTypeVersionRequest_version                     smithy.SchemaExtensions
-	eDeleteUtterancesRequest                                  smithy.SchemaExtensions
-	eDeleteUtterancesRequest_botName                          smithy.SchemaExtensions
-	eDeleteUtterancesRequest_userId                           smithy.SchemaExtensions
-	eGetBotAliasesRequest                                     smithy.SchemaExtensions
-	eGetBotAliasesRequest_botName                             smithy.SchemaExtensions
-	eGetBotAliasesRequest_nextToken                           smithy.SchemaExtensions
-	eGetBotAliasesRequest_maxResults                          smithy.SchemaExtensions
-	eGetBotAliasesRequest_nameContains                        smithy.SchemaExtensions
-	eGetBotAliasesResponse                                    smithy.SchemaExtensions
-	eGetBotAliasesResponse_BotAliases                         smithy.SchemaExtensions
-	eGetBotAliasesResponse_nextToken                          smithy.SchemaExtensions
-	eGetBotAliasRequest                                       smithy.SchemaExtensions
-	eGetBotAliasRequest_name                                  smithy.SchemaExtensions
-	eGetBotAliasRequest_botName                               smithy.SchemaExtensions
-	eGetBotAliasResponse                                      smithy.SchemaExtensions
-	eGetBotAliasResponse_name                                 smithy.SchemaExtensions
-	eGetBotAliasResponse_description                          smithy.SchemaExtensions
-	eGetBotAliasResponse_botVersion                           smithy.SchemaExtensions
-	eGetBotAliasResponse_botName                              smithy.SchemaExtensions
-	eGetBotAliasResponse_lastUpdatedDate                      smithy.SchemaExtensions
-	eGetBotAliasResponse_createdDate                          smithy.SchemaExtensions
-	eGetBotAliasResponse_checksum                             smithy.SchemaExtensions
-	eGetBotAliasResponse_conversationLogs                     smithy.SchemaExtensions
-	eGetBotChannelAssociationRequest                          smithy.SchemaExtensions
-	eGetBotChannelAssociationRequest_name                     smithy.SchemaExtensions
-	eGetBotChannelAssociationRequest_botName                  smithy.SchemaExtensions
-	eGetBotChannelAssociationRequest_botAlias                 smithy.SchemaExtensions
-	eGetBotChannelAssociationResponse                         smithy.SchemaExtensions
-	eGetBotChannelAssociationResponse_name                    smithy.SchemaExtensions
-	eGetBotChannelAssociationResponse_description             smithy.SchemaExtensions
-	eGetBotChannelAssociationResponse_botAlias                smithy.SchemaExtensions
-	eGetBotChannelAssociationResponse_botName                 smithy.SchemaExtensions
-	eGetBotChannelAssociationResponse_createdDate             smithy.SchemaExtensions
-	eGetBotChannelAssociationResponse_type                    smithy.SchemaExtensions
-	eGetBotChannelAssociationResponse_botConfiguration        smithy.SchemaExtensions
-	eGetBotChannelAssociationResponse_status                  smithy.SchemaExtensions
-	eGetBotChannelAssociationResponse_failureReason           smithy.SchemaExtensions
-	eGetBotChannelAssociationsRequest                         smithy.SchemaExtensions
-	eGetBotChannelAssociationsRequest_botName                 smithy.SchemaExtensions
-	eGetBotChannelAssociationsRequest_botAlias                smithy.SchemaExtensions
-	eGetBotChannelAssociationsRequest_nextToken               smithy.SchemaExtensions
-	eGetBotChannelAssociationsRequest_maxResults              smithy.SchemaExtensions
-	eGetBotChannelAssociationsRequest_nameContains            smithy.SchemaExtensions
-	eGetBotChannelAssociationsResponse                        smithy.SchemaExtensions
-	eGetBotChannelAssociationsResponse_botChannelAssociations smithy.SchemaExtensions
-	eGetBotChannelAssociationsResponse_nextToken              smithy.SchemaExtensions
-	eGetBotRequest                                            smithy.SchemaExtensions
-	eGetBotRequest_name                                       smithy.SchemaExtensions
-	eGetBotRequest_versionOrAlias                             smithy.SchemaExtensions
-	eGetBotResponse                                           smithy.SchemaExtensions
-	eGetBotResponse_name                                      smithy.SchemaExtensions
-	eGetBotResponse_description                               smithy.SchemaExtensions
-	eGetBotResponse_intents                                   smithy.SchemaExtensions
-	eGetBotResponse_enableModelImprovements                   smithy.SchemaExtensions
-	eGetBotResponse_nluIntentConfidenceThreshold              smithy.SchemaExtensions
-	eGetBotResponse_clarificationPrompt                       smithy.SchemaExtensions
-	eGetBotResponse_abortStatement                            smithy.SchemaExtensions
-	eGetBotResponse_status                                    smithy.SchemaExtensions
-	eGetBotResponse_failureReason                             smithy.SchemaExtensions
-	eGetBotResponse_lastUpdatedDate                           smithy.SchemaExtensions
-	eGetBotResponse_createdDate                               smithy.SchemaExtensions
-	eGetBotResponse_idleSessionTTLInSeconds                   smithy.SchemaExtensions
-	eGetBotResponse_voiceId                                   smithy.SchemaExtensions
-	eGetBotResponse_checksum                                  smithy.SchemaExtensions
-	eGetBotResponse_version                                   smithy.SchemaExtensions
-	eGetBotResponse_locale                                    smithy.SchemaExtensions
-	eGetBotResponse_childDirected                             smithy.SchemaExtensions
-	eGetBotResponse_detectSentiment                           smithy.SchemaExtensions
-	eGetBotsRequest                                           smithy.SchemaExtensions
-	eGetBotsRequest_nextToken                                 smithy.SchemaExtensions
-	eGetBotsRequest_maxResults                                smithy.SchemaExtensions
-	eGetBotsRequest_nameContains                              smithy.SchemaExtensions
-	eGetBotsResponse                                          smithy.SchemaExtensions
-	eGetBotsResponse_bots                                     smithy.SchemaExtensions
-	eGetBotsResponse_nextToken                                smithy.SchemaExtensions
-	eGetBotVersionsRequest                                    smithy.SchemaExtensions
-	eGetBotVersionsRequest_name                               smithy.SchemaExtensions
-	eGetBotVersionsRequest_nextToken                          smithy.SchemaExtensions
-	eGetBotVersionsRequest_maxResults                         smithy.SchemaExtensions
-	eGetBotVersionsResponse                                   smithy.SchemaExtensions
-	eGetBotVersionsResponse_bots                              smithy.SchemaExtensions
-	eGetBotVersionsResponse_nextToken                         smithy.SchemaExtensions
-	eGetBuiltinIntentRequest                                  smithy.SchemaExtensions
-	eGetBuiltinIntentRequest_signature                        smithy.SchemaExtensions
-	eGetBuiltinIntentResponse                                 smithy.SchemaExtensions
-	eGetBuiltinIntentResponse_signature                       smithy.SchemaExtensions
-	eGetBuiltinIntentResponse_supportedLocales                smithy.SchemaExtensions
-	eGetBuiltinIntentResponse_slots                           smithy.SchemaExtensions
-	eGetBuiltinIntentsRequest                                 smithy.SchemaExtensions
-	eGetBuiltinIntentsRequest_locale                          smithy.SchemaExtensions
-	eGetBuiltinIntentsRequest_signatureContains               smithy.SchemaExtensions
-	eGetBuiltinIntentsRequest_nextToken                       smithy.SchemaExtensions
-	eGetBuiltinIntentsRequest_maxResults                      smithy.SchemaExtensions
-	eGetBuiltinIntentsResponse                                smithy.SchemaExtensions
-	eGetBuiltinIntentsResponse_intents                        smithy.SchemaExtensions
-	eGetBuiltinIntentsResponse_nextToken                      smithy.SchemaExtensions
-	eGetBuiltinSlotTypesRequest                               smithy.SchemaExtensions
-	eGetBuiltinSlotTypesRequest_locale                        smithy.SchemaExtensions
-	eGetBuiltinSlotTypesRequest_signatureContains             smithy.SchemaExtensions
-	eGetBuiltinSlotTypesRequest_nextToken                     smithy.SchemaExtensions
-	eGetBuiltinSlotTypesRequest_maxResults                    smithy.SchemaExtensions
-	eGetBuiltinSlotTypesResponse                              smithy.SchemaExtensions
-	eGetBuiltinSlotTypesResponse_slotTypes                    smithy.SchemaExtensions
-	eGetBuiltinSlotTypesResponse_nextToken                    smithy.SchemaExtensions
-	eGetExportRequest                                         smithy.SchemaExtensions
-	eGetExportRequest_name                                    smithy.SchemaExtensions
-	eGetExportRequest_version                                 smithy.SchemaExtensions
-	eGetExportRequest_resourceType                            smithy.SchemaExtensions
-	eGetExportRequest_exportType                              smithy.SchemaExtensions
-	eGetExportResponse                                        smithy.SchemaExtensions
-	eGetExportResponse_name                                   smithy.SchemaExtensions
-	eGetExportResponse_version                                smithy.SchemaExtensions
-	eGetExportResponse_resourceType                           smithy.SchemaExtensions
-	eGetExportResponse_exportType                             smithy.SchemaExtensions
-	eGetExportResponse_exportStatus                           smithy.SchemaExtensions
-	eGetExportResponse_failureReason                          smithy.SchemaExtensions
-	eGetExportResponse_url                                    smithy.SchemaExtensions
-	eGetImportRequest                                         smithy.SchemaExtensions
-	eGetImportRequest_importId                                smithy.SchemaExtensions
-	eGetImportResponse                                        smithy.SchemaExtensions
-	eGetImportResponse_name                                   smithy.SchemaExtensions
-	eGetImportResponse_resourceType                           smithy.SchemaExtensions
-	eGetImportResponse_mergeStrategy                          smithy.SchemaExtensions
-	eGetImportResponse_importId                               smithy.SchemaExtensions
-	eGetImportResponse_importStatus                           smithy.SchemaExtensions
-	eGetImportResponse_failureReason                          smithy.SchemaExtensions
-	eGetImportResponse_createdDate                            smithy.SchemaExtensions
-	eGetIntentRequest                                         smithy.SchemaExtensions
-	eGetIntentRequest_name                                    smithy.SchemaExtensions
-	eGetIntentRequest_version                                 smithy.SchemaExtensions
-	eGetIntentResponse                                        smithy.SchemaExtensions
-	eGetIntentResponse_name                                   smithy.SchemaExtensions
-	eGetIntentResponse_description                            smithy.SchemaExtensions
-	eGetIntentResponse_slots                                  smithy.SchemaExtensions
-	eGetIntentResponse_sampleUtterances                       smithy.SchemaExtensions
-	eGetIntentResponse_confirmationPrompt                     smithy.SchemaExtensions
-	eGetIntentResponse_rejectionStatement                     smithy.SchemaExtensions
-	eGetIntentResponse_followUpPrompt                         smithy.SchemaExtensions
-	eGetIntentResponse_conclusionStatement                    smithy.SchemaExtensions
-	eGetIntentResponse_dialogCodeHook                         smithy.SchemaExtensions
-	eGetIntentResponse_fulfillmentActivity                    smithy.SchemaExtensions
-	eGetIntentResponse_parentIntentSignature                  smithy.SchemaExtensions
-	eGetIntentResponse_lastUpdatedDate                        smithy.SchemaExtensions
-	eGetIntentResponse_createdDate                            smithy.SchemaExtensions
-	eGetIntentResponse_version                                smithy.SchemaExtensions
-	eGetIntentResponse_checksum                               smithy.SchemaExtensions
-	eGetIntentResponse_kendraConfiguration                    smithy.SchemaExtensions
-	eGetIntentResponse_inputContexts                          smithy.SchemaExtensions
-	eGetIntentResponse_outputContexts                         smithy.SchemaExtensions
-	eGetIntentsRequest                                        smithy.SchemaExtensions
-	eGetIntentsRequest_nextToken                              smithy.SchemaExtensions
-	eGetIntentsRequest_maxResults                             smithy.SchemaExtensions
-	eGetIntentsRequest_nameContains                           smithy.SchemaExtensions
-	eGetIntentsResponse                                       smithy.SchemaExtensions
-	eGetIntentsResponse_intents                               smithy.SchemaExtensions
-	eGetIntentsResponse_nextToken                             smithy.SchemaExtensions
-	eGetIntentVersionsRequest                                 smithy.SchemaExtensions
-	eGetIntentVersionsRequest_name                            smithy.SchemaExtensions
-	eGetIntentVersionsRequest_nextToken                       smithy.SchemaExtensions
-	eGetIntentVersionsRequest_maxResults                      smithy.SchemaExtensions
-	eGetIntentVersionsResponse                                smithy.SchemaExtensions
-	eGetIntentVersionsResponse_intents                        smithy.SchemaExtensions
-	eGetIntentVersionsResponse_nextToken                      smithy.SchemaExtensions
-	eGetMigrationRequest                                      smithy.SchemaExtensions
-	eGetMigrationRequest_migrationId                          smithy.SchemaExtensions
-	eGetMigrationResponse                                     smithy.SchemaExtensions
-	eGetMigrationResponse_migrationId                         smithy.SchemaExtensions
-	eGetMigrationResponse_v1BotName                           smithy.SchemaExtensions
-	eGetMigrationResponse_v1BotVersion                        smithy.SchemaExtensions
-	eGetMigrationResponse_v1BotLocale                         smithy.SchemaExtensions
-	eGetMigrationResponse_v2BotId                             smithy.SchemaExtensions
-	eGetMigrationResponse_v2BotRole                           smithy.SchemaExtensions
-	eGetMigrationResponse_migrationStatus                     smithy.SchemaExtensions
-	eGetMigrationResponse_migrationStrategy                   smithy.SchemaExtensions
-	eGetMigrationResponse_migrationTimestamp                  smithy.SchemaExtensions
-	eGetMigrationResponse_alerts                              smithy.SchemaExtensions
-	eGetMigrationsRequest                                     smithy.SchemaExtensions
-	eGetMigrationsRequest_sortByAttribute                     smithy.SchemaExtensions
-	eGetMigrationsRequest_sortByOrder                         smithy.SchemaExtensions
-	eGetMigrationsRequest_v1BotNameContains                   smithy.SchemaExtensions
-	eGetMigrationsRequest_migrationStatusEquals               smithy.SchemaExtensions
-	eGetMigrationsRequest_maxResults                          smithy.SchemaExtensions
-	eGetMigrationsRequest_nextToken                           smithy.SchemaExtensions
-	eGetMigrationsResponse                                    smithy.SchemaExtensions
-	eGetMigrationsResponse_migrationSummaries                 smithy.SchemaExtensions
-	eGetMigrationsResponse_nextToken                          smithy.SchemaExtensions
-	eGetSlotTypeRequest                                       smithy.SchemaExtensions
-	eGetSlotTypeRequest_name                                  smithy.SchemaExtensions
-	eGetSlotTypeRequest_version                               smithy.SchemaExtensions
-	eGetSlotTypeResponse                                      smithy.SchemaExtensions
-	eGetSlotTypeResponse_name                                 smithy.SchemaExtensions
-	eGetSlotTypeResponse_description                          smithy.SchemaExtensions
-	eGetSlotTypeResponse_enumerationValues                    smithy.SchemaExtensions
-	eGetSlotTypeResponse_lastUpdatedDate                      smithy.SchemaExtensions
-	eGetSlotTypeResponse_createdDate                          smithy.SchemaExtensions
-	eGetSlotTypeResponse_version                              smithy.SchemaExtensions
-	eGetSlotTypeResponse_checksum                             smithy.SchemaExtensions
-	eGetSlotTypeResponse_valueSelectionStrategy               smithy.SchemaExtensions
-	eGetSlotTypeResponse_parentSlotTypeSignature              smithy.SchemaExtensions
-	eGetSlotTypeResponse_slotTypeConfigurations               smithy.SchemaExtensions
-	eGetSlotTypesRequest                                      smithy.SchemaExtensions
-	eGetSlotTypesRequest_nextToken                            smithy.SchemaExtensions
-	eGetSlotTypesRequest_maxResults                           smithy.SchemaExtensions
-	eGetSlotTypesRequest_nameContains                         smithy.SchemaExtensions
-	eGetSlotTypesResponse                                     smithy.SchemaExtensions
-	eGetSlotTypesResponse_slotTypes                           smithy.SchemaExtensions
-	eGetSlotTypesResponse_nextToken                           smithy.SchemaExtensions
-	eGetSlotTypeVersionsRequest                               smithy.SchemaExtensions
-	eGetSlotTypeVersionsRequest_name                          smithy.SchemaExtensions
-	eGetSlotTypeVersionsRequest_nextToken                     smithy.SchemaExtensions
-	eGetSlotTypeVersionsRequest_maxResults                    smithy.SchemaExtensions
-	eGetSlotTypeVersionsResponse                              smithy.SchemaExtensions
-	eGetSlotTypeVersionsResponse_slotTypes                    smithy.SchemaExtensions
-	eGetSlotTypeVersionsResponse_nextToken                    smithy.SchemaExtensions
-	eGetUtterancesViewRequest                                 smithy.SchemaExtensions
-	eGetUtterancesViewRequest_botName                         smithy.SchemaExtensions
-	eGetUtterancesViewRequest_botVersions                     smithy.SchemaExtensions
-	eGetUtterancesViewRequest_statusType                      smithy.SchemaExtensions
-	eGetUtterancesViewResponse                                smithy.SchemaExtensions
-	eGetUtterancesViewResponse_botName                        smithy.SchemaExtensions
-	eGetUtterancesViewResponse_utterances                     smithy.SchemaExtensions
-	eListTagsForResourceRequest                               smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                   smithy.SchemaExtensions
-	eListTagsForResourceResponse                              smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                         smithy.SchemaExtensions
-	ePutBotAliasRequest                                       smithy.SchemaExtensions
-	ePutBotAliasRequest_name                                  smithy.SchemaExtensions
-	ePutBotAliasRequest_description                           smithy.SchemaExtensions
-	ePutBotAliasRequest_botVersion                            smithy.SchemaExtensions
-	ePutBotAliasRequest_botName                               smithy.SchemaExtensions
-	ePutBotAliasRequest_checksum                              smithy.SchemaExtensions
-	ePutBotAliasRequest_conversationLogs                      smithy.SchemaExtensions
-	ePutBotAliasRequest_tags                                  smithy.SchemaExtensions
-	ePutBotAliasResponse                                      smithy.SchemaExtensions
-	ePutBotAliasResponse_name                                 smithy.SchemaExtensions
-	ePutBotAliasResponse_description                          smithy.SchemaExtensions
-	ePutBotAliasResponse_botVersion                           smithy.SchemaExtensions
-	ePutBotAliasResponse_botName                              smithy.SchemaExtensions
-	ePutBotAliasResponse_lastUpdatedDate                      smithy.SchemaExtensions
-	ePutBotAliasResponse_createdDate                          smithy.SchemaExtensions
-	ePutBotAliasResponse_checksum                             smithy.SchemaExtensions
-	ePutBotAliasResponse_conversationLogs                     smithy.SchemaExtensions
-	ePutBotAliasResponse_tags                                 smithy.SchemaExtensions
-	ePutBotRequest                                            smithy.SchemaExtensions
-	ePutBotRequest_name                                       smithy.SchemaExtensions
-	ePutBotRequest_description                                smithy.SchemaExtensions
-	ePutBotRequest_intents                                    smithy.SchemaExtensions
-	ePutBotRequest_enableModelImprovements                    smithy.SchemaExtensions
-	ePutBotRequest_nluIntentConfidenceThreshold               smithy.SchemaExtensions
-	ePutBotRequest_clarificationPrompt                        smithy.SchemaExtensions
-	ePutBotRequest_abortStatement                             smithy.SchemaExtensions
-	ePutBotRequest_idleSessionTTLInSeconds                    smithy.SchemaExtensions
-	ePutBotRequest_voiceId                                    smithy.SchemaExtensions
-	ePutBotRequest_checksum                                   smithy.SchemaExtensions
-	ePutBotRequest_processBehavior                            smithy.SchemaExtensions
-	ePutBotRequest_locale                                     smithy.SchemaExtensions
-	ePutBotRequest_childDirected                              smithy.SchemaExtensions
-	ePutBotRequest_detectSentiment                            smithy.SchemaExtensions
-	ePutBotRequest_createVersion                              smithy.SchemaExtensions
-	ePutBotRequest_tags                                       smithy.SchemaExtensions
-	ePutBotResponse                                           smithy.SchemaExtensions
-	ePutBotResponse_name                                      smithy.SchemaExtensions
-	ePutBotResponse_description                               smithy.SchemaExtensions
-	ePutBotResponse_intents                                   smithy.SchemaExtensions
-	ePutBotResponse_enableModelImprovements                   smithy.SchemaExtensions
-	ePutBotResponse_nluIntentConfidenceThreshold              smithy.SchemaExtensions
-	ePutBotResponse_clarificationPrompt                       smithy.SchemaExtensions
-	ePutBotResponse_abortStatement                            smithy.SchemaExtensions
-	ePutBotResponse_status                                    smithy.SchemaExtensions
-	ePutBotResponse_failureReason                             smithy.SchemaExtensions
-	ePutBotResponse_lastUpdatedDate                           smithy.SchemaExtensions
-	ePutBotResponse_createdDate                               smithy.SchemaExtensions
-	ePutBotResponse_idleSessionTTLInSeconds                   smithy.SchemaExtensions
-	ePutBotResponse_voiceId                                   smithy.SchemaExtensions
-	ePutBotResponse_checksum                                  smithy.SchemaExtensions
-	ePutBotResponse_version                                   smithy.SchemaExtensions
-	ePutBotResponse_locale                                    smithy.SchemaExtensions
-	ePutBotResponse_childDirected                             smithy.SchemaExtensions
-	ePutBotResponse_createVersion                             smithy.SchemaExtensions
-	ePutBotResponse_detectSentiment                           smithy.SchemaExtensions
-	ePutBotResponse_tags                                      smithy.SchemaExtensions
-	ePutIntentRequest                                         smithy.SchemaExtensions
-	ePutIntentRequest_name                                    smithy.SchemaExtensions
-	ePutIntentRequest_description                             smithy.SchemaExtensions
-	ePutIntentRequest_slots                                   smithy.SchemaExtensions
-	ePutIntentRequest_sampleUtterances                        smithy.SchemaExtensions
-	ePutIntentRequest_confirmationPrompt                      smithy.SchemaExtensions
-	ePutIntentRequest_rejectionStatement                      smithy.SchemaExtensions
-	ePutIntentRequest_followUpPrompt                          smithy.SchemaExtensions
-	ePutIntentRequest_conclusionStatement                     smithy.SchemaExtensions
-	ePutIntentRequest_dialogCodeHook                          smithy.SchemaExtensions
-	ePutIntentRequest_fulfillmentActivity                     smithy.SchemaExtensions
-	ePutIntentRequest_parentIntentSignature                   smithy.SchemaExtensions
-	ePutIntentRequest_checksum                                smithy.SchemaExtensions
-	ePutIntentRequest_createVersion                           smithy.SchemaExtensions
-	ePutIntentRequest_kendraConfiguration                     smithy.SchemaExtensions
-	ePutIntentRequest_inputContexts                           smithy.SchemaExtensions
-	ePutIntentRequest_outputContexts                          smithy.SchemaExtensions
-	ePutIntentResponse                                        smithy.SchemaExtensions
-	ePutIntentResponse_name                                   smithy.SchemaExtensions
-	ePutIntentResponse_description                            smithy.SchemaExtensions
-	ePutIntentResponse_slots                                  smithy.SchemaExtensions
-	ePutIntentResponse_sampleUtterances                       smithy.SchemaExtensions
-	ePutIntentResponse_confirmationPrompt                     smithy.SchemaExtensions
-	ePutIntentResponse_rejectionStatement                     smithy.SchemaExtensions
-	ePutIntentResponse_followUpPrompt                         smithy.SchemaExtensions
-	ePutIntentResponse_conclusionStatement                    smithy.SchemaExtensions
-	ePutIntentResponse_dialogCodeHook                         smithy.SchemaExtensions
-	ePutIntentResponse_fulfillmentActivity                    smithy.SchemaExtensions
-	ePutIntentResponse_parentIntentSignature                  smithy.SchemaExtensions
-	ePutIntentResponse_lastUpdatedDate                        smithy.SchemaExtensions
-	ePutIntentResponse_createdDate                            smithy.SchemaExtensions
-	ePutIntentResponse_version                                smithy.SchemaExtensions
-	ePutIntentResponse_checksum                               smithy.SchemaExtensions
-	ePutIntentResponse_createVersion                          smithy.SchemaExtensions
-	ePutIntentResponse_kendraConfiguration                    smithy.SchemaExtensions
-	ePutIntentResponse_inputContexts                          smithy.SchemaExtensions
-	ePutIntentResponse_outputContexts                         smithy.SchemaExtensions
-	ePutSlotTypeRequest                                       smithy.SchemaExtensions
-	ePutSlotTypeRequest_name                                  smithy.SchemaExtensions
-	ePutSlotTypeRequest_description                           smithy.SchemaExtensions
-	ePutSlotTypeRequest_enumerationValues                     smithy.SchemaExtensions
-	ePutSlotTypeRequest_checksum                              smithy.SchemaExtensions
-	ePutSlotTypeRequest_valueSelectionStrategy                smithy.SchemaExtensions
-	ePutSlotTypeRequest_createVersion                         smithy.SchemaExtensions
-	ePutSlotTypeRequest_parentSlotTypeSignature               smithy.SchemaExtensions
-	ePutSlotTypeRequest_slotTypeConfigurations                smithy.SchemaExtensions
-	ePutSlotTypeResponse                                      smithy.SchemaExtensions
-	ePutSlotTypeResponse_name                                 smithy.SchemaExtensions
-	ePutSlotTypeResponse_description                          smithy.SchemaExtensions
-	ePutSlotTypeResponse_enumerationValues                    smithy.SchemaExtensions
-	ePutSlotTypeResponse_lastUpdatedDate                      smithy.SchemaExtensions
-	ePutSlotTypeResponse_createdDate                          smithy.SchemaExtensions
-	ePutSlotTypeResponse_version                              smithy.SchemaExtensions
-	ePutSlotTypeResponse_checksum                             smithy.SchemaExtensions
-	ePutSlotTypeResponse_valueSelectionStrategy               smithy.SchemaExtensions
-	ePutSlotTypeResponse_createVersion                        smithy.SchemaExtensions
-	ePutSlotTypeResponse_parentSlotTypeSignature              smithy.SchemaExtensions
-	ePutSlotTypeResponse_slotTypeConfigurations               smithy.SchemaExtensions
-	eStartImportRequest                                       smithy.SchemaExtensions
-	eStartImportRequest_payload                               smithy.SchemaExtensions
-	eStartImportRequest_resourceType                          smithy.SchemaExtensions
-	eStartImportRequest_mergeStrategy                         smithy.SchemaExtensions
-	eStartImportRequest_tags                                  smithy.SchemaExtensions
-	eStartImportResponse                                      smithy.SchemaExtensions
-	eStartImportResponse_name                                 smithy.SchemaExtensions
-	eStartImportResponse_resourceType                         smithy.SchemaExtensions
-	eStartImportResponse_mergeStrategy                        smithy.SchemaExtensions
-	eStartImportResponse_importId                             smithy.SchemaExtensions
-	eStartImportResponse_importStatus                         smithy.SchemaExtensions
-	eStartImportResponse_tags                                 smithy.SchemaExtensions
-	eStartImportResponse_createdDate                          smithy.SchemaExtensions
-	eStartMigrationRequest                                    smithy.SchemaExtensions
-	eStartMigrationRequest_v1BotName                          smithy.SchemaExtensions
-	eStartMigrationRequest_v1BotVersion                       smithy.SchemaExtensions
-	eStartMigrationRequest_v2BotName                          smithy.SchemaExtensions
-	eStartMigrationRequest_v2BotRole                          smithy.SchemaExtensions
-	eStartMigrationRequest_migrationStrategy                  smithy.SchemaExtensions
-	eStartMigrationResponse                                   smithy.SchemaExtensions
-	eStartMigrationResponse_v1BotName                         smithy.SchemaExtensions
-	eStartMigrationResponse_v1BotVersion                      smithy.SchemaExtensions
-	eStartMigrationResponse_v1BotLocale                       smithy.SchemaExtensions
-	eStartMigrationResponse_v2BotId                           smithy.SchemaExtensions
-	eStartMigrationResponse_v2BotRole                         smithy.SchemaExtensions
-	eStartMigrationResponse_migrationId                       smithy.SchemaExtensions
-	eStartMigrationResponse_migrationStrategy                 smithy.SchemaExtensions
-	eStartMigrationResponse_migrationTimestamp                smithy.SchemaExtensions
-	eTagResourceRequest                                       smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                           smithy.SchemaExtensions
-	eTagResourceRequest_tags                                  smithy.SchemaExtensions
-	eTagResourceResponse                                      smithy.SchemaExtensions
-	eUntagResourceRequest                                     smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                         smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                             smithy.SchemaExtensions
-	eUntagResourceResponse                                    smithy.SchemaExtensions
+const ns = "com.amazonaws.lexmodelbuildingservice"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateBotVersion                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "CreateBotVersion"}
-	iCreateIntentVersion                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "CreateIntentVersion"}
-	iCreateSlotTypeVersion              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "CreateSlotTypeVersion"}
-	iDeleteBot                          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteBot"}
-	iDeleteBotAlias                     = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteBotAlias"}
-	iDeleteBotChannelAssociation        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteBotChannelAssociation"}
-	iDeleteBotVersion                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteBotVersion"}
-	iDeleteIntent                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteIntent"}
-	iDeleteIntentVersion                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteIntentVersion"}
-	iDeleteSlotType                     = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteSlotType"}
-	iDeleteSlotTypeVersion              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteSlotTypeVersion"}
-	iDeleteUtterances                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteUtterances"}
-	iGetBot                             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBot"}
-	iGetBotAlias                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotAlias"}
-	iGetBotAliases                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotAliases"}
-	iGetBotChannelAssociation           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotChannelAssociation"}
-	iGetBotChannelAssociations          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotChannelAssociations"}
-	iGetBots                            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBots"}
-	iGetBotVersions                     = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotVersions"}
-	iGetBuiltinIntent                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBuiltinIntent"}
-	iGetBuiltinIntents                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBuiltinIntents"}
-	iGetBuiltinSlotTypes                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBuiltinSlotTypes"}
-	iGetExport                          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetExport"}
-	iGetImport                          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetImport"}
-	iGetIntent                          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetIntent"}
-	iGetIntents                         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetIntents"}
-	iGetIntentVersions                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetIntentVersions"}
-	iGetMigration                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetMigration"}
-	iGetMigrations                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetMigrations"}
-	iGetSlotType                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetSlotType"}
-	iGetSlotTypes                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetSlotTypes"}
-	iGetSlotTypeVersions                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetSlotTypeVersions"}
-	iGetUtterancesView                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetUtterancesView"}
-	iListTagsForResource                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ListTagsForResource"}
-	iPutBot                             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PutBot"}
-	iPutBotAlias                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PutBotAlias"}
-	iPutIntent                          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PutIntent"}
-	iPutSlotType                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PutSlotType"}
-	iStartImport                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "StartImport"}
-	iStartMigration                     = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "StartMigration"}
-	iTagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "TagResource"}
-	iUntagResource                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "UntagResource"}
-	i_AWSDeepSenseModelBuildingService  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "AWSDeepSenseModelBuildingService"}
-	iAccessDeniedException              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "AccessDeniedException"}
-	i_AliasName                         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "AliasName"}
-	i_AliasNameOrListAll                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "AliasNameOrListAll"}
-	i_AmazonResourceName                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "AmazonResourceName"}
-	iBadRequestException                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BadRequestException"}
-	i_Blob                              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Blob"}
-	i_Boolean                           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Boolean"}
-	iBotAliasMetadata                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BotAliasMetadata"}
-	i_BotAliasMetadataList              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BotAliasMetadataList"}
-	iBotChannelAssociation              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BotChannelAssociation"}
-	i_BotChannelAssociationList         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BotChannelAssociationList"}
-	i_BotChannelName                    = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BotChannelName"}
-	iBotMetadata                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BotMetadata"}
-	i_BotMetadataList                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BotMetadataList"}
-	i_BotName                           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BotName"}
-	i_BotVersions                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BotVersions"}
-	iBuiltinIntentMetadata              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BuiltinIntentMetadata"}
-	i_BuiltinIntentMetadataList         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BuiltinIntentMetadataList"}
-	i_BuiltinIntentSignature            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BuiltinIntentSignature"}
-	iBuiltinIntentSlot                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BuiltinIntentSlot"}
-	i_BuiltinIntentSlotList             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BuiltinIntentSlotList"}
-	iBuiltinSlotTypeMetadata            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BuiltinSlotTypeMetadata"}
-	i_BuiltinSlotTypeMetadataList       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BuiltinSlotTypeMetadataList"}
-	i_BuiltinSlotTypeSignature          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "BuiltinSlotTypeSignature"}
-	i_ChannelConfigurationMap           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ChannelConfigurationMap"}
-	iChannelStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ChannelStatus"}
-	iChannelType                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ChannelType"}
-	iCodeHook                           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "CodeHook"}
-	i_ConfidenceThreshold               = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ConfidenceThreshold"}
-	iConflictException                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ConflictException"}
-	i_ContentString                     = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ContentString"}
-	iContentType                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ContentType"}
-	i_ContextTimeToLiveInSeconds        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ContextTimeToLiveInSeconds"}
-	i_ContextTurnsToLive                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ContextTurnsToLive"}
-	iConversationLogsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ConversationLogsRequest"}
-	iConversationLogsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ConversationLogsResponse"}
-	i_Count                             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Count"}
-	i_CustomOrBuiltinSlotTypeName       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "CustomOrBuiltinSlotTypeName"}
-	i_Description                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Description"}
-	iDestination                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Destination"}
-	iEnumerationValue                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "EnumerationValue"}
-	i_EnumerationValues                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "EnumerationValues"}
-	iExportStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ExportStatus"}
-	iExportType                         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ExportType"}
-	iFollowUpPrompt                     = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "FollowUpPrompt"}
-	iFulfillmentActivity                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "FulfillmentActivity"}
-	iFulfillmentActivityType            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "FulfillmentActivityType"}
-	i_GroupNumber                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GroupNumber"}
-	i_IamRoleArn                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "IamRoleArn"}
-	iImportStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ImportStatus"}
-	iInputContext                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "InputContext"}
-	i_InputContextList                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "InputContextList"}
-	i_InputContextName                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "InputContextName"}
-	iIntent                             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Intent"}
-	i_IntentList                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "IntentList"}
-	iIntentMetadata                     = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "IntentMetadata"}
-	i_IntentMetadataList                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "IntentMetadataList"}
-	i_IntentName                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "IntentName"}
-	i_IntentUtteranceList               = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "IntentUtteranceList"}
-	iInternalFailureException           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "InternalFailureException"}
-	iKendraConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "KendraConfiguration"}
-	i_KendraIndexArn                    = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "KendraIndexArn"}
-	i_KmsKeyArn                         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "KmsKeyArn"}
-	i_LambdaARN                         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "LambdaARN"}
-	iLimitExceededException             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "LimitExceededException"}
-	i_ListOfUtterance                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ListOfUtterance"}
-	i_ListsOfUtterances                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ListsOfUtterances"}
-	iLocale                             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Locale"}
-	i_LocaleList                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "LocaleList"}
-	iLogSettingsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "LogSettingsRequest"}
-	i_LogSettingsRequestList            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "LogSettingsRequestList"}
-	iLogSettingsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "LogSettingsResponse"}
-	i_LogSettingsResponseList           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "LogSettingsResponseList"}
-	iLogType                            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "LogType"}
-	i_MaxResults                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MaxResults"}
-	iMergeStrategy                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MergeStrategy"}
-	iMessage                            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Message"}
-	i_MessageList                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MessageList"}
-	i_MessageVersion                    = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MessageVersion"}
-	iMigrationAlert                     = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationAlert"}
-	i_MigrationAlertDetail              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationAlertDetail"}
-	i_MigrationAlertDetails             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationAlertDetails"}
-	i_MigrationAlertMessage             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationAlertMessage"}
-	i_MigrationAlertReferenceURL        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationAlertReferenceURL"}
-	i_MigrationAlertReferenceURLs       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationAlertReferenceURLs"}
-	i_MigrationAlerts                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationAlerts"}
-	iMigrationAlertType                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationAlertType"}
-	i_MigrationId                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationId"}
-	iMigrationSortAttribute             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationSortAttribute"}
-	iMigrationStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationStatus"}
-	iMigrationStrategy                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationStrategy"}
-	iMigrationSummary                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationSummary"}
-	i_MigrationSummaryList              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "MigrationSummaryList"}
-	i_Name                              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Name"}
-	i_NextToken                         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "NextToken"}
-	iNotFoundException                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "NotFoundException"}
-	i_NumericalVersion                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "NumericalVersion"}
-	iObfuscationSetting                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ObfuscationSetting"}
-	iOutputContext                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "OutputContext"}
-	i_OutputContextList                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "OutputContextList"}
-	i_OutputContextName                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "OutputContextName"}
-	iPreconditionFailedException        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PreconditionFailedException"}
-	i_Priority                          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Priority"}
-	iProcessBehavior                    = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ProcessBehavior"}
-	iPrompt                             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Prompt"}
-	i_PromptMaxAttempts                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PromptMaxAttempts"}
-	i_QueryFilterString                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "QueryFilterString"}
-	iReferenceType                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ReferenceType"}
-	i_RegexPattern                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "RegexPattern"}
-	i_ResourceArn                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ResourceArn"}
-	iResourceInUseException             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ResourceInUseException"}
-	i_ResourcePrefix                    = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ResourcePrefix"}
-	iResourceReference                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ResourceReference"}
-	iResourceType                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ResourceType"}
-	i_ResponseCard                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ResponseCard"}
-	i_roleArn                           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "roleArn"}
-	i_SessionTTL                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SessionTTL"}
-	iSlot                               = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Slot"}
-	iSlotConstraint                     = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotConstraint"}
-	iSlotDefaultValue                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotDefaultValue"}
-	i_SlotDefaultValueList              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotDefaultValueList"}
-	iSlotDefaultValueSpec               = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotDefaultValueSpec"}
-	i_SlotDefaultValueString            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotDefaultValueString"}
-	i_SlotList                          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotList"}
-	i_SlotName                          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotName"}
-	iSlotTypeConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotTypeConfiguration"}
-	i_SlotTypeConfigurations            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotTypeConfigurations"}
-	iSlotTypeMetadata                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotTypeMetadata"}
-	i_SlotTypeMetadataList              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotTypeMetadataList"}
-	i_SlotTypeName                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotTypeName"}
-	iSlotTypeRegexConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotTypeRegexConfiguration"}
-	i_SlotUtteranceList                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotUtteranceList"}
-	iSlotValueSelectionStrategy         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SlotValueSelectionStrategy"}
-	iSortOrder                          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SortOrder"}
-	iStatement                          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Statement"}
-	iStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Status"}
-	iStatusType                         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "StatusType"}
-	i_String                            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "String"}
-	i_StringList                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "StringList"}
-	i_SynonymList                       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "SynonymList"}
-	iTag                                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Tag"}
-	i_TagKey                            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "TagKey"}
-	i_TagKeyList                        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "TagKeyList"}
-	i_TagList                           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "TagList"}
-	i_TagValue                          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "TagValue"}
-	i_Timestamp                         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Timestamp"}
-	i_UserId                            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "UserId"}
-	i_Utterance                         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Utterance"}
-	iUtteranceData                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "UtteranceData"}
-	iUtteranceList                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "UtteranceList"}
-	i_UtteranceString                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "UtteranceString"}
-	i_V2BotId                           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "V2BotId"}
-	i_V2BotName                         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "V2BotName"}
-	i_Value                             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Value"}
-	i_Version                           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "Version"}
-	iCreateBotVersionRequest            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "CreateBotVersionRequest"}
-	iCreateBotVersionResponse           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "CreateBotVersionResponse"}
-	iCreateIntentVersionRequest         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "CreateIntentVersionRequest"}
-	iCreateIntentVersionResponse        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "CreateIntentVersionResponse"}
-	iCreateSlotTypeVersionRequest       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "CreateSlotTypeVersionRequest"}
-	iCreateSlotTypeVersionResponse      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "CreateSlotTypeVersionResponse"}
-	iDeleteBotAliasRequest              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteBotAliasRequest"}
-	iDeleteBotChannelAssociationRequest = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteBotChannelAssociationRequest"}
-	iDeleteBotRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteBotRequest"}
-	iDeleteBotVersionRequest            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteBotVersionRequest"}
-	iDeleteIntentRequest                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteIntentRequest"}
-	iDeleteIntentVersionRequest         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteIntentVersionRequest"}
-	iDeleteSlotTypeRequest              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteSlotTypeRequest"}
-	iDeleteSlotTypeVersionRequest       = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteSlotTypeVersionRequest"}
-	iDeleteUtterancesRequest            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "DeleteUtterancesRequest"}
-	iGetBotAliasesRequest               = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotAliasesRequest"}
-	iGetBotAliasesResponse              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotAliasesResponse"}
-	iGetBotAliasRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotAliasRequest"}
-	iGetBotAliasResponse                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotAliasResponse"}
-	iGetBotChannelAssociationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotChannelAssociationRequest"}
-	iGetBotChannelAssociationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotChannelAssociationResponse"}
-	iGetBotChannelAssociationsRequest   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotChannelAssociationsRequest"}
-	iGetBotChannelAssociationsResponse  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotChannelAssociationsResponse"}
-	iGetBotRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotRequest"}
-	iGetBotResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotResponse"}
-	iGetBotsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotsRequest"}
-	iGetBotsResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotsResponse"}
-	iGetBotVersionsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotVersionsRequest"}
-	iGetBotVersionsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBotVersionsResponse"}
-	iGetBuiltinIntentRequest            = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBuiltinIntentRequest"}
-	iGetBuiltinIntentResponse           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBuiltinIntentResponse"}
-	iGetBuiltinIntentsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBuiltinIntentsRequest"}
-	iGetBuiltinIntentsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBuiltinIntentsResponse"}
-	iGetBuiltinSlotTypesRequest         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBuiltinSlotTypesRequest"}
-	iGetBuiltinSlotTypesResponse        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetBuiltinSlotTypesResponse"}
-	iGetExportRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetExportRequest"}
-	iGetExportResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetExportResponse"}
-	iGetImportRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetImportRequest"}
-	iGetImportResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetImportResponse"}
-	iGetIntentRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetIntentRequest"}
-	iGetIntentResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetIntentResponse"}
-	iGetIntentsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetIntentsRequest"}
-	iGetIntentsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetIntentsResponse"}
-	iGetIntentVersionsRequest           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetIntentVersionsRequest"}
-	iGetIntentVersionsResponse          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetIntentVersionsResponse"}
-	iGetMigrationRequest                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetMigrationRequest"}
-	iGetMigrationResponse               = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetMigrationResponse"}
-	iGetMigrationsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetMigrationsRequest"}
-	iGetMigrationsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetMigrationsResponse"}
-	iGetSlotTypeRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetSlotTypeRequest"}
-	iGetSlotTypeResponse                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetSlotTypeResponse"}
-	iGetSlotTypesRequest                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetSlotTypesRequest"}
-	iGetSlotTypesResponse               = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetSlotTypesResponse"}
-	iGetSlotTypeVersionsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetSlotTypeVersionsRequest"}
-	iGetSlotTypeVersionsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetSlotTypeVersionsResponse"}
-	iGetUtterancesViewRequest           = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetUtterancesViewRequest"}
-	iGetUtterancesViewResponse          = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "GetUtterancesViewResponse"}
-	iListTagsForResourceRequest         = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse        = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "ListTagsForResourceResponse"}
-	iPutBotAliasRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PutBotAliasRequest"}
-	iPutBotAliasResponse                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PutBotAliasResponse"}
-	iPutBotRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PutBotRequest"}
-	iPutBotResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PutBotResponse"}
-	iPutIntentRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PutIntentRequest"}
-	iPutIntentResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PutIntentResponse"}
-	iPutSlotTypeRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PutSlotTypeRequest"}
-	iPutSlotTypeResponse                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "PutSlotTypeResponse"}
-	iStartImportRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "StartImportRequest"}
-	iStartImportResponse                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "StartImportResponse"}
-	iStartMigrationRequest              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "StartMigrationRequest"}
-	iStartMigrationResponse             = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "StartMigrationResponse"}
-	iTagResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "TagResourceRequest"}
-	iTagResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "TagResourceResponse"}
-	iUntagResourceRequest               = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "UntagResourceRequest"}
-	iUntagResourceResponse              = smithy.ShapeName{Namespace: "com.amazonaws.lexmodelbuildingservice", Name: "UntagResourceResponse"}
-	pUnit                               = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/bots/{name}/versions",
-	Code: 201}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e2JjP,
+	eRE7l,
+	ey9wA,
+	ezXUh,
+	e4wDA,
+	eSVoB,
+	eZzy7,
+	eD3SK,
+	eI72v,
+	eRoap,
+	efc6j,
+	eEgfd,
+	e4pgw,
+	eyTbQ,
+	eTQz2,
+	eOfjd,
+	e856B,
+	ev2Mm,
+	eBoig,
+	enIpU,
+	euQUR,
+	eqfHF,
+	enGEw,
+	e8y3X,
+	egQH2,
+	e9c9e,
+	ej3Zr,
+	eK5fV,
+	ePx23,
+	egjm2,
+	eDECD,
+	ei6e6,
+	ePDhC,
+	eM9Sf,
+	esCuG,
+	eCx49,
+	eLolC,
+	el9L0,
+	eNqNv,
+	eBW0C,
+	eTF9d,
+	edZFM,
+	eRmKX,
+	erhKV, eeVOu,
+	ekKGj,
+	exWbb,
+	e5dau,
+	efMKj, e1v8B,
+	eI5ZS,
+	eQ92R,
+	eELt0, eUIK2, eJP8Z, ex07W, eb7j3, eWNc4, eVGrt, eENQJ, eu1LC,
+	eFRIt, eHsDs,
+	eut3a, eA4EW, eISEA, emFhV, ef0gC, eopKQ, eBQ5C, ezDdY, ezJ9d, eXDXx,
+	ejIE6, eoutB,
+	eZC1H,
+	e6ILb, euX08, eONZH, eRBbP, eykYR, exCV4, e01vC,
+	eUnxr, e4CIr,
+	e54Ni,
+	eRw5G, e03fu,
+	eoarw, ejQ5A, ej8aT,
+	ebSst, enoCK,
+	eLm7G,
+	eTpcH, enVlf,
+	eVswm, ePrTl,
+	e3wXK, eMMnq, eKXDA,
+	e9m6v, eyByI,
+	ep9nW,
+	ecQyN, eJCfY, eXOs9,
+	eSsJn, eMRDk, eRlem, exQFb,
+	eQCGo, eVHRo, eVe5u, ec2Pf, e6OQ1,
+	e6koy, eH8t7, eGnjv,
+	eDPkx,
+	erXRE, eXdI4,
+	endaJ,
+	eaCBn, eOfV6, eWEj1, ehGWG,
+	eCBa0,
+	ewgHA,
+	emTrS, eaIdh, eGaQb,
+	eY2KD, eHiRF, eth3n,
+	eLJM3,
+	eAQjm,
+	eaKgY,
+	eQg6S, elvkO, ewaIT,
+	ezEPO, e3m8m, eUGjd,
+	emctj, es5u7,
+	e4HPT, ejtxQ, e9JIW, evrFN,
+	enpSJ, ePVPz, erWD6,
+	ezWZS, eq2cj, enue6,
+	evEgN, eXgey, egyzS,
+	eDEmf, eFBCI, edLfJ,
+	eFqxF,
+	eXW48,
+	eXKqz, eXJof, eFOb9, eIAyZ,
+	eKLbk, eW24G,
+	efikD, eHe9D,
+	eL4Jk,
+	eCRRY, eCdFx, eou8W,
+	eaVRD, eJswc,
+	ezLOb, eqHja, eAYwz, eL6Dh, eioW0, eBIEx,
+	eEnMx, eyQME,
+	e6O8r,
+	e4NM1, erAz9,
+	eOYX5, eL8CD,
+	evxG3, eSNui, egwXO, eLyUo,
+	eqFsr,
+	eNyb9,
+	eXTnw,
+	eeC8n, eyVI9, ejZ9s,
+	eE2At, eaWzQ,
+	eojRI, eVK23,
+	e41er, efPTc, eajgU, eCYDC, ejSPu, eU6uh, eM77H, eX9Sd, eOgOI, eptbV, e2Wk6, e0ZUl, eF11i, ekKgV,
+	e87nJ, ejdiK,
+	ebulb, e2EKU, ezWSI, eHjKq, efyOT,
+	e5ANF, eKAIx,
+	ew9qB, en27I, e1Ee8, eEF9q, edpPC, eqxFa,
+	eApNa, e3n2a,
+	eRHSF, eyxeX, e9tQU,
+	eXYwW,
+	ewImz, eBPBm, ek1cQ,
+	e5Cct, eaCpC, ekBO7, etPdT,
+	e4bAA, eXV8b,
+	eF07k,
+	eeSD5, efayv, eVPfN, eabhZ, et6e0,
+	erq5a,
+	eqEPn, eNXdw,
+	exv7d,
+	eFfy8,
+	eEMbF, eJNhD,
+	eGA5A, eRtZU,
+	eATyy, eJs1s, eXxYs,
+	eF4QK,
+	eiURT, erhuH, eFgzE,
+	en0N9, esvTM, eTjKs, egmLa,
+	e2vX2, eWM0s, eRC41,
+	e3qgg, eHerO, eHuzb, e7Ek9, esmwE, eKDmM, eWpMv, ehq4Q, eCp6t, eNPDp,
+	e649V, eLWAI,
+	eLDAO,
+	eEW8R,
+	eoXX2, eQXVR,
+	eiYs3,
+	edv25, ewGuV, eSr7s,
+	eQrm9, eErz2, e7l4u, egdCV,
+	eco7d, e8JMM,
+	e7M9T,
+	eMFwH, enb6z,
+	e4Jsi,
+	e41lR, eIe5M, epyZI,
+	eG7gC, eNs7O, e3gIK, ekFXf,
+	ekLkg,
+	e5IjZ,
+	e3190, eDqCG, ePYcI, eHRbm, eja5y,
+	eYAZn,
+	eL3Ec,
+	eLBAp, eUHun, eTaWs,
+	eDpJ5,
+	ectoF, eUNdn, eA7GK,
+	e7i0o, emarG, e22ha, erBru,
+	eOCN9,
+	euL0M,
+	er3aH,
+	ej3IT, eUdTC, e3jM7, e0bhq, eStiN, ekdmn, emSlp, esDs1, e2dr0, eYPto, e96Vo, eDBoS,
+	es8TH, eGiTY, eUa6J,
+	eQIoG, ewjsT,
+	e4MAD, eQ0tq,
+	erJZP, eZuPf,
+	eMRsi,
+	eiCiI, erpzd,
+	eNlGG,
+	eHA4I, es1kC,
+	eHYrY, e9rdU,
+	eEGiu, egNBX, eZcOi, eAlVy, eofwf, eiz1O,
+	eCzeK, es09i,
+	edsAs,
+	ePGOp, ewUee,
+	e5r6q, ed6sB,
+	e2NvS, eNIk7, eDC34,
+	eUAS0, e3j2g, eDAXC,
+	eDRpL, eGqRY, eOmAN,
+	ec8Ol, eye8H, eaUBd, efrhj, efTdt, eAUVq,
+	eDStX, e6cwQ, epgUw,
+	eLdlk,
+	e8AwC, eC1Gl,
+	e1t0W, eMkSo,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	enIVj,
+	eS4SE,
+	eHgPQ,
+	e0Uao, eu0kn, ejgBj, eQLrs, e4QNH, eK70j,
+	e4uQh, esjzR, e8Nb1,
+	ebzMa,
+	e6KeC,
+	eQaCN,
+	e6R8s,
+	eo6Dg,
+	edRbm, e32ys, eP4Qj,
+	e2jOy, edZTK, ePvXn, eCRp7, eXFwk, eTsvn, eYQah, eXaHK, e0Z6a, eLwn2, el9gw, eMIrS, eSO23, eoVA4, eM4Pe, eUWgt, eQl8R, exiyA,
+	euLGe, ePd3w, eYQy1,
+	e21lu, epa93, eLqQJ, eda6Z, eNGGy, e23IM, eEDHI, ecZ0X, eiiiA, eu70F, eYUyY, e0DJT, eh6NC, esJ41, eYxpp, eAIMA, eiJDa, eNPkH, eeeT7,
+	eZd3P, em0H6, eGu6E,
+	e7aD9, eaIap, edzX8, eEpsH, edln9, ejgUk, einD8, eozoE, eRZYY, eSfSh, ey9O6,
+	eH5lX, ezUyr, eo7aq,
+	eM5XY, eAMIn, ejgrp, eBaex,
+	ed9Rb, eDTii,
+	eAyV6, eIgsY, ePW9x,
+	e3B0I, ebwmC,
+	eFbLC, eGDwE, eMYQ7,
+	eh6QU, eEKcX,
+	eiEQ1, enfoA, e80Te,
+	eSzuP, eL0iV, eZGE0,
+	eV6P8, eJOyw, ex7Dv, ef2SU, eRSoI,
+	efkZR, egoy9, eQ2vO,
+	eo8yc, eOaN8, e901h,
+	eoVDz, eTNwg, eH7Wa, eByAU, emnJM, ekIVp, eSxub, eOWoB, eQJxH,
+	e5ja7, eYBtL, e60gy, eL0gC,
+	e1VT8, eC9NK, exYHG, ey6KD, elIMP, eUMOA, eYFNR, eAQwS, elfnC, eMOdo,
+	e4oyv, eOERA, eOnPu, eZrRM, eLI4Y, eTPti,
+	e4TCX, e2phF, eil6U,
+	eB7om, eZ8Fn, eaVut,
+	eXxIj, eCgDU, ev8fO, e3Rwl, eHh4e, eGDFn, egoKs, er1Y4, eTMdn, eLswM, eHzx6, ezRpQ, eZ4S3, eI3nV, eu7Oe, ewNIG, eSR3M, eiKHL, e48Gb,
+	ejSqp, ePzdh, ed5Rf, eS9EE,
+	e5NsH, eYtlp, eyGZZ,
+	eqJxS, eel2z, eJmIG, eXLgH,
+	eSfV9, eEBcn, emYa8,
+	e0Bvt, eq9br,
+	ezku7, eAMaV, eEyVu, e0zPY,
+	efRVY, enT6h, eQ08f, eoupW, epd6S,
+	e8WbX, enVmI, e70ty,
+	e8Tdm, erZDu, eKZCi, egREa, ePWsb,
+	eOsMG, eoCwq, eX0Au,
+	ePfyH, e19xM, eAIZE, evUTY, eeuzn,
+	e4urJ, emy66, ebd2C, eHBWl, ejefE, e3uja, exkOg, eViSH,
+	efhgM, eMpE7,
+	eFwQf, eDpS9, eZlCv, en6Gr, ekaJz, eXNYZ, e4ys6, e9Fxl,
+	eR8gD, eVGCv, eC3mv,
+	epkZJ, eH5l5, ew6ML, eG7N9, ey6tz, eYYFS, ekGc9, eM1mO, eXwwL, eyPoD, ebF00, e5hWU, eEgKM, eCzQP, ePi1p, emE8D, eRaYh, eZLst, eK6Ih,
+	evR4Q, eWZj2, eEM5t, eQjwY,
+	exYPV, eHw8F, egyMJ,
+	eYf8K, e44IX, eFDlX, eqmfU,
+	eFJGk, eVaid, eKySl,
+	edieJ, eMPQu,
+	ecoot, enKfv, egaK3, e0Mka, e5keR, erBQg, eolfJ, eo0j9, ekLne, eDYOG, e9VHw,
+	eG203, eUvRW, exuoW, eyU4T, eTl4S, epnOS, ebMUy,
+	e2bSd, egsko, eZw2N,
+	eN5h4, ejVos, ehhxg,
+	eT67q, evq7j, efGEj, eGxAJ, eFXTH, emCNd, eJCjL, enG0p, eQFGJ, eo0QF, e5BaS,
+	eoz44, eTODc, eGhsf, eQU5w,
+	eQO4m, e8rDb, eyaBk,
+	eJWsf, e4Jh7, eapDB, ewUK8,
+	eRI5y, e5MI0, ehM2r,
+	e13QW, eIoyd, eVx9a, eg19N,
+	eslBG, en2xK, eQJi6,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	enjBT, eQUUZ, eS7xd, eZeyJ, eqQfe, eFBOk, eSNVq, e1ljS,
+	eTGvN, eYC2T, egTxv, edp3C, etjFv, egRT8, enpxw, eNkG7, e4U10, eTzzb,
+	ecr62, e08DL, eZbeX, e8Sjf, eJv4H, enHGp, ehGwB, eqdhu, eePro, e4H0g, eqc4G, eFTwk, evSas, eiQmc, e3xt6, eeyQO, eA3VK,
+	esA7V, e4IPT, eqhih, eL0ob, eN8F7, ehM5E, eFk29, e145w, eVMD7, edtzY, eV7AG, e3RrV, euGJa, esDnG, enlbj, eURth, ecN4P, esua1, eIz6T, eZzjX, euQaQ,
+	eYspf, erJIO, eLowW, eJwlY, eW473, ehFLz, eouMe, eGhK3, eHoM6, ep8Q1, ewHUi, ezVyM, e6bmi, emrK9, eCGk1, ePhoH, eJGNN,
+	eEewY, eYOoU, eRJ9g, eSBHu, eMc7U, e6c33, eEfX0, e7EQu, eXhPZ, elOiD, eY2Az, eaoQQ, eVHif, eWmDj, eTjRV, eck0q, ePKE5, erdZy, ecToj, eRi89,
+	eCwOX, eZKSy, eXH13, erInO, ex9oe, e7zbZ, eKsMU, eCw5M, eEToQ,
+	eBwgN, extsC, esseq, ep9Ba, eT8xL, eoxqm, enXGT, ej9Su, eh2Yh, eekbB, e0JAo, eTb9f,
+	eGWc3, ergSj, ePxpn, epdzq, enB1h,
+	enkm8, eq44f, epxRa, ekMCq, eGwBm, e9PMB, evur6, ehzhx,
+	eGCMu, eiVly, eqoDE, eYZ2Y, exXNv, ey8bl,
+	e41Va, eKYDp, eU5gF, eedbi, eTviH, e5Ahl, ewOJ0, eWnmg, e3bKv,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi smithy.SchemaExtensions
+
+var i2JjP = n("CreateBotVersion")
+var iRE7l = n("CreateIntentVersion")
+var iy9wA = n("CreateSlotTypeVersion")
+var izXUh = n("DeleteBot")
+var i4wDA = n("DeleteBotAlias")
+var iSVoB = n("DeleteBotChannelAssociation")
+var iZzy7 = n("DeleteBotVersion")
+var iD3SK = n("DeleteIntent")
+var iI72v = n("DeleteIntentVersion")
+var iRoap = n("DeleteSlotType")
+var ifc6j = n("DeleteSlotTypeVersion")
+var iEgfd = n("DeleteUtterances")
+var i4pgw = n("GetBot")
+var iyTbQ = n("GetBotAlias")
+var iTQz2 = n("GetBotAliases")
+var iOfjd = n("GetBotChannelAssociation")
+var i856B = n("GetBotChannelAssociations")
+var iv2Mm = n("GetBots")
+var iBoig = n("GetBotVersions")
+var inIpU = n("GetBuiltinIntent")
+var iuQUR = n("GetBuiltinIntents")
+var iqfHF = n("GetBuiltinSlotTypes")
+var inGEw = n("GetExport")
+var i8y3X = n("GetImport")
+var igQH2 = n("GetIntent")
+var i9c9e = n("GetIntents")
+var ij3Zr = n("GetIntentVersions")
+var iK5fV = n("GetMigration")
+var iPx23 = n("GetMigrations")
+var igjm2 = n("GetSlotType")
+var iDECD = n("GetSlotTypes")
+var ii6e6 = n("GetSlotTypeVersions")
+var iPDhC = n("GetUtterancesView")
+var iM9Sf = n("ListTagsForResource")
+var isCuG = n("PutBot")
+var iCx49 = n("PutBotAlias")
+var iLolC = n("PutIntent")
+var il9L0 = n("PutSlotType")
+var iNqNv = n("StartImport")
+var iBW0C = n("StartMigration")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iRmKX = n("AWSDeepSenseModelBuildingService")
+var irhKV = n("AccessDeniedException")
+var ikKGj = n("AliasName")
+var ixWbb = n("AliasNameOrListAll")
+var i5dau = n("AmazonResourceName")
+var ifMKj = n("BadRequestException")
+var iI5ZS = n("Blob")
+var iQ92R = n("Boolean")
+var iELt0 = n("BotAliasMetadata")
+var iFRIt = n("BotAliasMetadataList")
+var iut3a = n("BotChannelAssociation")
+var ijIE6 = n("BotChannelAssociationList")
+var iZC1H = n("BotChannelName")
+var i6ILb = n("BotMetadata")
+var iUnxr = n("BotMetadataList")
+var i54Ni = n("BotName")
+var iRw5G = n("BotVersions")
+var ioarw = n("BuiltinIntentMetadata")
+var ibSst = n("BuiltinIntentMetadataList")
+var iLm7G = n("BuiltinIntentSignature")
+var iTpcH = n("BuiltinIntentSlot")
+var iVswm = n("BuiltinIntentSlotList")
+var i3wXK = n("BuiltinSlotTypeMetadata")
+var i9m6v = n("BuiltinSlotTypeMetadataList")
+var ip9nW = n("BuiltinSlotTypeSignature")
+var icQyN = n("ChannelConfigurationMap")
+var iSsJn = n("ChannelStatus")
+var iQCGo = n("ChannelType")
+var i6koy = n("CodeHook")
+var iDPkx = n("ConfidenceThreshold")
+var irXRE = n("ConflictException")
+var indaJ = n("ContentString")
+var iaCBn = n("ContentType")
+var iCBa0 = n("ContextTimeToLiveInSeconds")
+var iwgHA = n("ContextTurnsToLive")
+var imTrS = n("ConversationLogsRequest")
+var iY2KD = n("ConversationLogsResponse")
+var iLJM3 = n("Count")
+var iAQjm = n("CustomOrBuiltinSlotTypeName")
+var iaKgY = n("Description")
+var iQg6S = n("Destination")
+var izEPO = n("EnumerationValue")
+var imctj = n("EnumerationValues")
+var i4HPT = n("ExportStatus")
+var inpSJ = n("ExportType")
+var izWZS = n("FollowUpPrompt")
+var ivEgN = n("FulfillmentActivity")
+var iDEmf = n("FulfillmentActivityType")
+var iFqxF = n("GroupNumber")
+var iXW48 = n("IamRoleArn")
+var iXKqz = n("ImportStatus")
+var iKLbk = n("InputContext")
+var ifikD = n("InputContextList")
+var iL4Jk = n("InputContextName")
+var iCRRY = n("Intent")
+var iaVRD = n("IntentList")
+var izLOb = n("IntentMetadata")
+var iEnMx = n("IntentMetadataList")
+var i6O8r = n("IntentName")
+var i4NM1 = n("IntentUtteranceList")
+var iOYX5 = n("InternalFailureException")
+var ivxG3 = n("KendraConfiguration")
+var iqFsr = n("KendraIndexArn")
+var iNyb9 = n("KmsKeyArn")
+var iXTnw = n("LambdaARN")
+var ieC8n = n("LimitExceededException")
+var iE2At = n("ListOfUtterance")
+var iojRI = n("ListsOfUtterances")
+var i41er = n("Locale")
+var i87nJ = n("LocaleList")
+var ibulb = n("LogSettingsRequest")
+var i5ANF = n("LogSettingsRequestList")
+var iw9qB = n("LogSettingsResponse")
+var iApNa = n("LogSettingsResponseList")
+var iRHSF = n("LogType")
+var iXYwW = n("MaxResults")
+var iwImz = n("MergeStrategy")
+var i5Cct = n("Message")
+var i4bAA = n("MessageList")
+var iF07k = n("MessageVersion")
+var ieSD5 = n("MigrationAlert")
+var irq5a = n("MigrationAlertDetail")
+var iqEPn = n("MigrationAlertDetails")
+var ixv7d = n("MigrationAlertMessage")
+var iFfy8 = n("MigrationAlertReferenceURL")
+var iEMbF = n("MigrationAlertReferenceURLs")
+var iGA5A = n("MigrationAlerts")
+var iATyy = n("MigrationAlertType")
+var iF4QK = n("MigrationId")
+var iiURT = n("MigrationSortAttribute")
+var in0N9 = n("MigrationStatus")
+var i2vX2 = n("MigrationStrategy")
+var i3qgg = n("MigrationSummary")
+var i649V = n("MigrationSummaryList")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var ioXX2 = n("NotFoundException")
+var iiYs3 = n("NumericalVersion")
+var idv25 = n("ObfuscationSetting")
+var iQrm9 = n("OutputContext")
+var ico7d = n("OutputContextList")
+var i7M9T = n("OutputContextName")
+var iMFwH = n("PreconditionFailedException")
+var i4Jsi = n("Priority")
+var i41lR = n("ProcessBehavior")
+var iG7gC = n("Prompt")
+var ikLkg = n("PromptMaxAttempts")
+var i5IjZ = n("QueryFilterString")
+var i3190 = n("ReferenceType")
+var iYAZn = n("RegexPattern")
+var iL3Ec = n("ResourceArn")
+var iLBAp = n("ResourceInUseException")
+var iDpJ5 = n("ResourcePrefix")
+var ictoF = n("ResourceReference")
+var i7i0o = n("ResourceType")
+var iOCN9 = n("ResponseCard")
+var iuL0M = n("roleArn")
+var ir3aH = n("SessionTTL")
+var ij3IT = n("Slot")
+var is8TH = n("SlotConstraint")
+var iQIoG = n("SlotDefaultValue")
+var i4MAD = n("SlotDefaultValueList")
+var irJZP = n("SlotDefaultValueSpec")
+var iMRsi = n("SlotDefaultValueString")
+var iiCiI = n("SlotList")
+var iNlGG = n("SlotName")
+var iHA4I = n("SlotTypeConfiguration")
+var iHYrY = n("SlotTypeConfigurations")
+var iEGiu = n("SlotTypeMetadata")
+var iCzeK = n("SlotTypeMetadataList")
+var idsAs = n("SlotTypeName")
+var iPGOp = n("SlotTypeRegexConfiguration")
+var i5r6q = n("SlotUtteranceList")
+var i2NvS = n("SlotValueSelectionStrategy")
+var iUAS0 = n("SortOrder")
+var iDRpL = n("Statement")
+var ic8Ol = n("Status")
+var iDStX = n("StatusType")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var i1t0W = n("SynonymList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var inIVj = n("Timestamp")
+var iS4SE = n("UserId")
+var iHgPQ = n("Utterance")
+var i0Uao = n("UtteranceData")
+var i4uQh = n("UtteranceList")
+var ibzMa = n("UtteranceString")
+var i6KeC = n("V2BotId")
+var iQaCN = n("V2BotName")
+var i6R8s = n("Value")
+var io6Dg = n("Version")
+var idRbm = n("CreateBotVersionRequest")
+var i2jOy = n("CreateBotVersionResponse")
+var iuLGe = n("CreateIntentVersionRequest")
+var i21lu = n("CreateIntentVersionResponse")
+var iZd3P = n("CreateSlotTypeVersionRequest")
+var i7aD9 = n("CreateSlotTypeVersionResponse")
+var iH5lX = n("DeleteBotAliasRequest")
+var iM5XY = n("DeleteBotChannelAssociationRequest")
+var id9Rb = n("DeleteBotRequest")
+var iAyV6 = n("DeleteBotVersionRequest")
+var i3B0I = n("DeleteIntentRequest")
+var iFbLC = n("DeleteIntentVersionRequest")
+var ih6QU = n("DeleteSlotTypeRequest")
+var iiEQ1 = n("DeleteSlotTypeVersionRequest")
+var iSzuP = n("DeleteUtterancesRequest")
+var iV6P8 = n("GetBotAliasesRequest")
+var ifkZR = n("GetBotAliasesResponse")
+var io8yc = n("GetBotAliasRequest")
+var ioVDz = n("GetBotAliasResponse")
+var i5ja7 = n("GetBotChannelAssociationRequest")
+var i1VT8 = n("GetBotChannelAssociationResponse")
+var i4oyv = n("GetBotChannelAssociationsRequest")
+var i4TCX = n("GetBotChannelAssociationsResponse")
+var iB7om = n("GetBotRequest")
+var iXxIj = n("GetBotResponse")
+var ijSqp = n("GetBotsRequest")
+var i5NsH = n("GetBotsResponse")
+var iqJxS = n("GetBotVersionsRequest")
+var iSfV9 = n("GetBotVersionsResponse")
+var i0Bvt = n("GetBuiltinIntentRequest")
+var izku7 = n("GetBuiltinIntentResponse")
+var ifRVY = n("GetBuiltinIntentsRequest")
+var i8WbX = n("GetBuiltinIntentsResponse")
+var i8Tdm = n("GetBuiltinSlotTypesRequest")
+var iOsMG = n("GetBuiltinSlotTypesResponse")
+var iPfyH = n("GetExportRequest")
+var i4urJ = n("GetExportResponse")
+var ifhgM = n("GetImportRequest")
+var iFwQf = n("GetImportResponse")
+var iR8gD = n("GetIntentRequest")
+var ipkZJ = n("GetIntentResponse")
+var ivR4Q = n("GetIntentsRequest")
+var ixYPV = n("GetIntentsResponse")
+var iYf8K = n("GetIntentVersionsRequest")
+var iFJGk = n("GetIntentVersionsResponse")
+var idieJ = n("GetMigrationRequest")
+var icoot = n("GetMigrationResponse")
+var iG203 = n("GetMigrationsRequest")
+var i2bSd = n("GetMigrationsResponse")
+var iN5h4 = n("GetSlotTypeRequest")
+var iT67q = n("GetSlotTypeResponse")
+var ioz44 = n("GetSlotTypesRequest")
+var iQO4m = n("GetSlotTypesResponse")
+var iJWsf = n("GetSlotTypeVersionsRequest")
+var iRI5y = n("GetSlotTypeVersionsResponse")
+var i13QW = n("GetUtterancesViewRequest")
+var islBG = n("GetUtterancesViewResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var injBT = n("PutBotAliasRequest")
+var iTGvN = n("PutBotAliasResponse")
+var icr62 = n("PutBotRequest")
+var isA7V = n("PutBotResponse")
+var iYspf = n("PutIntentRequest")
+var iEewY = n("PutIntentResponse")
+var iCwOX = n("PutSlotTypeRequest")
+var iBwgN = n("PutSlotTypeResponse")
+var iGWc3 = n("StartImportRequest")
+var inkm8 = n("StartImportResponse")
+var iGCMu = n("StartMigrationRequest")
+var i41Va = n("StartMigrationResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/intents/{name}/versions",
+	URI:  "/bots/{name}/versions",
 	Code: 201}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/intents/{name}/versions",
+	Code: 201}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/slottypes/{name}/versions",
 	Code: 201}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/bots/{name}",
 	Code: 204}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/bots/{botName}/aliases/{name}",
-	Code: 204}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/bots/{botName}/aliases/{botAlias}/channels/{name}",
+	URI:  "/bots/{botName}/aliases/{name}",
 	Code: 204}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/bots/{name}/versions/{version}",
+	URI:  "/bots/{botName}/aliases/{botAlias}/channels/{name}",
 	Code: 204}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/intents/{name}",
+	URI:  "/bots/{name}/versions/{version}",
 	Code: 204}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/intents/{name}/versions/{version}",
+	URI:  "/intents/{name}",
 	Code: 204}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/slottypes/{name}",
+	URI:  "/intents/{name}/versions/{version}",
 	Code: 204}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/slottypes/{name}/version/{version}",
+	URI:  "/slottypes/{name}",
 	Code: 204}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/slottypes/{name}/version/{version}",
+	Code: 204}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/bots/{botName}/utterances/{userId}",
 	Code: 204}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/bots/{name}/versions/{versionOrAlias}",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/bots/{botName}/aliases/{name}",
-	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/bots/{botName}/aliases",
+	URI:  "/bots/{botName}/aliases/{name}",
 	Code: 200}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/bots/{botName}/aliases/{botAlias}/channels/{name}",
+	URI:  "/bots/{botName}/aliases",
 	Code: 200}}, DirectMask: 0x2}
 var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/bots/{botName}/aliases/{botAlias}/channels",
+	URI:  "/bots/{botName}/aliases/{botAlias}/channels/{name}",
 	Code: 200}}, DirectMask: 0x2}
 var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/bots",
+	URI:  "/bots/{botName}/aliases/{botAlias}/channels",
 	Code: 200}}, DirectMask: 0x2}
 var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/bots/{name}/versions",
+	URI:  "/bots",
 	Code: 200}}, DirectMask: 0x2}
 var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/builtins/intents/{signature}",
+	URI:  "/bots/{name}/versions",
 	Code: 200}}, DirectMask: 0x2}
 var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/builtins/intents",
+	URI:  "/builtins/intents/{signature}",
 	Code: 200}}, DirectMask: 0x2}
 var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/builtins/slottypes",
+	URI:  "/builtins/intents",
 	Code: 200}}, DirectMask: 0x2}
 var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/exports",
+	URI:  "/builtins/slottypes",
 	Code: 200}}, DirectMask: 0x2}
 var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/imports/{importId}",
+	URI:  "/exports",
 	Code: 200}}, DirectMask: 0x2}
 var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/intents/{name}/versions/{version}",
+	URI:  "/imports/{importId}",
 	Code: 200}}, DirectMask: 0x2}
 var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/intents",
+	URI:  "/intents/{name}/versions/{version}",
 	Code: 200}}, DirectMask: 0x2}
 var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/intents/{name}/versions",
+	URI:  "/intents",
 	Code: 200}}, DirectMask: 0x2}
 var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/migrations/{migrationId}",
+	URI:  "/intents/{name}/versions",
 	Code: 200}}, DirectMask: 0x2}
 var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/migrations",
+	URI:  "/migrations/{migrationId}",
 	Code: 200}}, DirectMask: 0x2}
 var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/slottypes/{name}/versions/{version}",
+	URI:  "/migrations",
 	Code: 200}}, DirectMask: 0x2}
 var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/slottypes",
+	URI:  "/slottypes/{name}/versions/{version}",
 	Code: 200}}, DirectMask: 0x2}
 var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/slottypes/{name}/versions",
+	URI:  "/slottypes",
 	Code: 200}}, DirectMask: 0x2}
 var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/bots/{botName}/utterances?view=aggregation",
+	URI:  "/slottypes/{name}/versions",
 	Code: 200}}, DirectMask: 0x2}
 var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
+	URI:  "/bots/{botName}/utterances?view=aggregation",
 	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/bots/{name}/versions/$LATEST",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
 var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/bots/{botName}/aliases/{name}",
+	URI:  "/bots/{name}/versions/$LATEST",
 	Code: 200}}, DirectMask: 0x2}
 var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/intents/{name}/versions/$LATEST",
+	URI:  "/bots/{botName}/aliases/{name}",
 	Code: 200}}, DirectMask: 0x2}
 var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/intents/{name}/versions/$LATEST",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/slottypes/{name}/versions/$LATEST",
 	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/imports",
 	Code: 201}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/migrations",
 	Code: 202}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
 	Code: 204}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nameContains"}}, DirectMask: 0x10}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "locale"}}, DirectMask: 0x10}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "signatureContains"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version"}}, DirectMask: 0x10}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "exportType"}}, DirectMask: 0x10}
-var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortByAttribute"}}, DirectMask: 0x10}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortByOrder"}}, DirectMask: 0x10}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "v1BotNameContains"}}, DirectMask: 0x10}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "migrationStatusEquals"}}, DirectMask: 0x10}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "bot_versions"}}, DirectMask: 0x10}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status_type"}}, DirectMask: 0x10}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nameContains"}}, DirectMask: 0x10}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "locale"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "signatureContains"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "exportType"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortByAttribute"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortByOrder"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "v1BotNameContains"}}, DirectMask: 0x10}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "migrationStatusEquals"}}, DirectMask: 0x10}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "bot_versions"}}, DirectMask: 0x10}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status_type"}}, DirectMask: 0x10}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_message}}
-var mBotAliasMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sBotAliasMetadata_name, &sBotAliasMetadata_description, &sBotAliasMetadata_botVersion, &sBotAliasMetadata_botName, &sBotAliasMetadata_lastUpdatedDate, &sBotAliasMetadata_createdDate, &sBotAliasMetadata_checksum, &sBotAliasMetadata_conversationLogs}}
-var m_BotAliasMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BotAliasMetadataList_member}}
-var mBotChannelAssociation = smithy.SchemaMembers{List: []*smithy.Schema{&sBotChannelAssociation_name, &sBotChannelAssociation_description, &sBotChannelAssociation_botAlias, &sBotChannelAssociation_botName, &sBotChannelAssociation_createdDate, &sBotChannelAssociation_type, &sBotChannelAssociation_botConfiguration, &sBotChannelAssociation_status, &sBotChannelAssociation_failureReason}, Hash: &hBotChannelAssociation}
-var m_BotChannelAssociationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BotChannelAssociationList_member}}
-var mBotMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sBotMetadata_name, &sBotMetadata_description, &sBotMetadata_status, &sBotMetadata_lastUpdatedDate, &sBotMetadata_createdDate, &sBotMetadata_version}}
-var m_BotMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BotMetadataList_member}}
-var m_BotVersions = smithy.SchemaMembers{List: []*smithy.Schema{&s_BotVersions_member}}
-var mBuiltinIntentMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sBuiltinIntentMetadata_signature, &sBuiltinIntentMetadata_supportedLocales}}
-var m_BuiltinIntentMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuiltinIntentMetadataList_member}}
-var mBuiltinIntentSlot = smithy.SchemaMembers{List: []*smithy.Schema{&sBuiltinIntentSlot_name}}
-var m_BuiltinIntentSlotList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuiltinIntentSlotList_member}}
-var mBuiltinSlotTypeMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sBuiltinSlotTypeMetadata_signature, &sBuiltinSlotTypeMetadata_supportedLocales}}
-var m_BuiltinSlotTypeMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BuiltinSlotTypeMetadataList_member}}
-var m_ChannelConfigurationMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelConfigurationMap_key, &s_ChannelConfigurationMap_value}}
-var mChannelStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelStatus_IN_PROGRESS, &sChannelStatus_CREATED, &sChannelStatus_FAILED}}
-var mChannelType = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelType_FACEBOOK, &sChannelType_SLACK, &sChannelType_TWILIO_SMS, &sChannelType_KIK}}
-var mCodeHook = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeHook_uri, &sCodeHook_messageVersion}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mContentType = smithy.SchemaMembers{List: []*smithy.Schema{&sContentType_PLAIN_TEXT, &sContentType_SSML, &sContentType_CUSTOM_PAYLOAD}}
-var mConversationLogsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sConversationLogsRequest_logSettings, &sConversationLogsRequest_iamRoleArn}}
-var mConversationLogsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sConversationLogsResponse_logSettings, &sConversationLogsResponse_iamRoleArn}}
-var mDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sDestination_CLOUDWATCH_LOGS, &sDestination_S3}}
-var mEnumerationValue = smithy.SchemaMembers{List: []*smithy.Schema{&sEnumerationValue_value, &sEnumerationValue_synonyms}}
-var m_EnumerationValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnumerationValues_member}}
-var mExportStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sExportStatus_IN_PROGRESS, &sExportStatus_READY, &sExportStatus_FAILED}}
-var mExportType = smithy.SchemaMembers{List: []*smithy.Schema{&sExportType_ALEXA_SKILLS_KIT, &sExportType_LEX}}
-var mFollowUpPrompt = smithy.SchemaMembers{List: []*smithy.Schema{&sFollowUpPrompt_prompt, &sFollowUpPrompt_rejectionStatement}}
-var mFulfillmentActivity = smithy.SchemaMembers{List: []*smithy.Schema{&sFulfillmentActivity_type, &sFulfillmentActivity_codeHook}}
-var mFulfillmentActivityType = smithy.SchemaMembers{List: []*smithy.Schema{&sFulfillmentActivityType_RETURN_INTENT, &sFulfillmentActivityType_CODE_HOOK}}
-var mImportStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sImportStatus_IN_PROGRESS, &sImportStatus_COMPLETE, &sImportStatus_FAILED}}
-var mInputContext = smithy.SchemaMembers{List: []*smithy.Schema{&sInputContext_name}}
-var m_InputContextList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InputContextList_member}}
-var mIntent = smithy.SchemaMembers{List: []*smithy.Schema{&sIntent_intentName, &sIntent_intentVersion}}
-var m_IntentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntentList_member}}
-var mIntentMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sIntentMetadata_name, &sIntentMetadata_description, &sIntentMetadata_lastUpdatedDate, &sIntentMetadata_createdDate, &sIntentMetadata_version}}
-var m_IntentMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntentMetadataList_member}}
-var m_IntentUtteranceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntentUtteranceList_member}}
-var mInternalFailureException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalFailureException_message}}
-var mKendraConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sKendraConfiguration_kendraIndex, &sKendraConfiguration_queryFilterString, &sKendraConfiguration_role}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_retryAfterSeconds, &sLimitExceededException_message}}
-var m_ListOfUtterance = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListOfUtterance_member}}
-var m_ListsOfUtterances = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListsOfUtterances_member}}
-var mLocale = smithy.SchemaMembers{List: []*smithy.Schema{&sLocale_DE_DE, &sLocale_EN_AU, &sLocale_EN_GB, &sLocale_EN_IN, &sLocale_EN_US, &sLocale_ES_419, &sLocale_ES_ES, &sLocale_ES_US, &sLocale_FR_FR, &sLocale_FR_CA, &sLocale_IT_IT, &sLocale_JA_JP, &sLocale_KO_KR}, Hash: &hLocale}
-var m_LocaleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LocaleList_member}}
-var mLogSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sLogSettingsRequest_logType, &sLogSettingsRequest_destination, &sLogSettingsRequest_kmsKeyArn, &sLogSettingsRequest_resourceArn}}
-var m_LogSettingsRequestList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogSettingsRequestList_member}}
-var mLogSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sLogSettingsResponse_logType, &sLogSettingsResponse_destination, &sLogSettingsResponse_kmsKeyArn, &sLogSettingsResponse_resourceArn, &sLogSettingsResponse_resourcePrefix}}
-var m_LogSettingsResponseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogSettingsResponseList_member}}
-var mLogType = smithy.SchemaMembers{List: []*smithy.Schema{&sLogType_AUDIO, &sLogType_TEXT}}
-var mMergeStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sMergeStrategy_OVERWRITE_LATEST, &sMergeStrategy_FAIL_ON_CONFLICT}}
-var mMessage = smithy.SchemaMembers{List: []*smithy.Schema{&sMessage_contentType, &sMessage_content, &sMessage_groupNumber}}
-var m_MessageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MessageList_member}}
-var mMigrationAlert = smithy.SchemaMembers{List: []*smithy.Schema{&sMigrationAlert_type, &sMigrationAlert_message, &sMigrationAlert_details, &sMigrationAlert_referenceURLs}}
-var m_MigrationAlertDetails = smithy.SchemaMembers{List: []*smithy.Schema{&s_MigrationAlertDetails_member}}
-var m_MigrationAlertReferenceURLs = smithy.SchemaMembers{List: []*smithy.Schema{&s_MigrationAlertReferenceURLs_member}}
-var m_MigrationAlerts = smithy.SchemaMembers{List: []*smithy.Schema{&s_MigrationAlerts_member}}
-var mMigrationAlertType = smithy.SchemaMembers{List: []*smithy.Schema{&sMigrationAlertType_ERROR, &sMigrationAlertType_WARN}}
-var mMigrationSortAttribute = smithy.SchemaMembers{List: []*smithy.Schema{&sMigrationSortAttribute_V1_BOT_NAME, &sMigrationSortAttribute_MIGRATION_DATE_TIME}}
-var mMigrationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sMigrationStatus_IN_PROGRESS, &sMigrationStatus_COMPLETED, &sMigrationStatus_FAILED}}
-var mMigrationStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sMigrationStrategy_CREATE_NEW, &sMigrationStrategy_UPDATE_EXISTING}}
-var mMigrationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMigrationSummary_migrationId, &sMigrationSummary_v1BotName, &sMigrationSummary_v1BotVersion, &sMigrationSummary_v1BotLocale, &sMigrationSummary_v2BotId, &sMigrationSummary_v2BotRole, &sMigrationSummary_migrationStatus, &sMigrationSummary_migrationStrategy, &sMigrationSummary_migrationTimestamp}, Hash: &hMigrationSummary}
-var m_MigrationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MigrationSummaryList_member}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_message}}
-var mObfuscationSetting = smithy.SchemaMembers{List: []*smithy.Schema{&sObfuscationSetting_NONE, &sObfuscationSetting_DEFAULT_OBFUSCATION}}
-var mOutputContext = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputContext_name, &sOutputContext_timeToLiveInSeconds, &sOutputContext_turnsToLive}}
-var m_OutputContextList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OutputContextList_member}}
-var mPreconditionFailedException = smithy.SchemaMembers{List: []*smithy.Schema{&sPreconditionFailedException_message}}
-var mProcessBehavior = smithy.SchemaMembers{List: []*smithy.Schema{&sProcessBehavior_SAVE, &sProcessBehavior_BUILD}}
-var mPrompt = smithy.SchemaMembers{List: []*smithy.Schema{&sPrompt_messages, &sPrompt_maxAttempts, &sPrompt_responseCard}}
-var mReferenceType = smithy.SchemaMembers{List: []*smithy.Schema{&sReferenceType_INTENT, &sReferenceType_BOT, &sReferenceType_BOTALIAS, &sReferenceType_BOTCHANNEL}}
-var mResourceInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceInUseException_referenceType, &sResourceInUseException_exampleReference}}
-var mResourceReference = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceReference_name, &sResourceReference_version}}
-var mResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceType_BOT, &sResourceType_INTENT, &sResourceType_SLOT_TYPE}}
-var mSlot = smithy.SchemaMembers{List: []*smithy.Schema{&sSlot_name, &sSlot_description, &sSlot_slotConstraint, &sSlot_slotType, &sSlot_slotTypeVersion, &sSlot_valueElicitationPrompt, &sSlot_priority, &sSlot_sampleUtterances, &sSlot_responseCard, &sSlot_obfuscationSetting, &sSlot_defaultValueSpec}, Hash: &hSlot}
-var mSlotConstraint = smithy.SchemaMembers{List: []*smithy.Schema{&sSlotConstraint_REQUIRED, &sSlotConstraint_OPTIONAL}}
-var mSlotDefaultValue = smithy.SchemaMembers{List: []*smithy.Schema{&sSlotDefaultValue_defaultValue}}
-var m_SlotDefaultValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SlotDefaultValueList_member}}
-var mSlotDefaultValueSpec = smithy.SchemaMembers{List: []*smithy.Schema{&sSlotDefaultValueSpec_defaultValueList}}
-var m_SlotList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SlotList_member}}
-var mSlotTypeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSlotTypeConfiguration_regexConfiguration}}
-var m_SlotTypeConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&s_SlotTypeConfigurations_member}}
-var mSlotTypeMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sSlotTypeMetadata_name, &sSlotTypeMetadata_description, &sSlotTypeMetadata_lastUpdatedDate, &sSlotTypeMetadata_createdDate, &sSlotTypeMetadata_version}}
-var m_SlotTypeMetadataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SlotTypeMetadataList_member}}
-var mSlotTypeRegexConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSlotTypeRegexConfiguration_pattern}}
-var m_SlotUtteranceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SlotUtteranceList_member}}
-var mSlotValueSelectionStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sSlotValueSelectionStrategy_ORIGINAL_VALUE, &sSlotValueSelectionStrategy_TOP_RESOLUTION}}
-var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASCENDING, &sSortOrder_DESCENDING}}
-var mStatement = smithy.SchemaMembers{List: []*smithy.Schema{&sStatement_messages, &sStatement_responseCard}}
-var mStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sStatus_BUILDING, &sStatus_READY, &sStatus_READY_BASIC_TESTING, &sStatus_FAILED, &sStatus_NOT_BUILT}}
-var mStatusType = smithy.SchemaMembers{List: []*smithy.Schema{&sStatusType_DETECTED, &sStatusType_MISSED}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var m_SynonymList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SynonymList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mUtteranceData = smithy.SchemaMembers{List: []*smithy.Schema{&sUtteranceData_utteranceString, &sUtteranceData_count, &sUtteranceData_distinctUsers, &sUtteranceData_firstUtteredDate, &sUtteranceData_lastUtteredDate}}
-var mUtteranceList = smithy.SchemaMembers{List: []*smithy.Schema{&sUtteranceList_botVersion, &sUtteranceList_utterances}}
-var mCreateBotVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBotVersionRequest_name, &sCreateBotVersionRequest_checksum}}
-var mCreateBotVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBotVersionResponse_name, &sCreateBotVersionResponse_description, &sCreateBotVersionResponse_intents, &sCreateBotVersionResponse_clarificationPrompt, &sCreateBotVersionResponse_abortStatement, &sCreateBotVersionResponse_status, &sCreateBotVersionResponse_failureReason, &sCreateBotVersionResponse_lastUpdatedDate, &sCreateBotVersionResponse_createdDate, &sCreateBotVersionResponse_idleSessionTTLInSeconds, &sCreateBotVersionResponse_voiceId, &sCreateBotVersionResponse_checksum, &sCreateBotVersionResponse_version, &sCreateBotVersionResponse_locale, &sCreateBotVersionResponse_childDirected, &sCreateBotVersionResponse_enableModelImprovements, &sCreateBotVersionResponse_detectSentiment}, Hash: &hCreateBotVersionResponse}
-var mCreateIntentVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIntentVersionRequest_name, &sCreateIntentVersionRequest_checksum}}
-var mCreateIntentVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateIntentVersionResponse_name, &sCreateIntentVersionResponse_description, &sCreateIntentVersionResponse_slots, &sCreateIntentVersionResponse_sampleUtterances, &sCreateIntentVersionResponse_confirmationPrompt, &sCreateIntentVersionResponse_rejectionStatement, &sCreateIntentVersionResponse_followUpPrompt, &sCreateIntentVersionResponse_conclusionStatement, &sCreateIntentVersionResponse_dialogCodeHook, &sCreateIntentVersionResponse_fulfillmentActivity, &sCreateIntentVersionResponse_parentIntentSignature, &sCreateIntentVersionResponse_lastUpdatedDate, &sCreateIntentVersionResponse_createdDate, &sCreateIntentVersionResponse_version, &sCreateIntentVersionResponse_checksum, &sCreateIntentVersionResponse_kendraConfiguration, &sCreateIntentVersionResponse_inputContexts, &sCreateIntentVersionResponse_outputContexts}, Hash: &hCreateIntentVersionResponse}
-var mCreateSlotTypeVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSlotTypeVersionRequest_name, &sCreateSlotTypeVersionRequest_checksum}}
-var mCreateSlotTypeVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSlotTypeVersionResponse_name, &sCreateSlotTypeVersionResponse_description, &sCreateSlotTypeVersionResponse_enumerationValues, &sCreateSlotTypeVersionResponse_lastUpdatedDate, &sCreateSlotTypeVersionResponse_createdDate, &sCreateSlotTypeVersionResponse_version, &sCreateSlotTypeVersionResponse_checksum, &sCreateSlotTypeVersionResponse_valueSelectionStrategy, &sCreateSlotTypeVersionResponse_parentSlotTypeSignature, &sCreateSlotTypeVersionResponse_slotTypeConfigurations}, Hash: &hCreateSlotTypeVersionResponse}
-var mDeleteBotAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBotAliasRequest_name, &sDeleteBotAliasRequest_botName}}
-var mDeleteBotChannelAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBotChannelAssociationRequest_name, &sDeleteBotChannelAssociationRequest_botName, &sDeleteBotChannelAssociationRequest_botAlias}}
-var mDeleteBotRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBotRequest_name}}
-var mDeleteBotVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBotVersionRequest_name, &sDeleteBotVersionRequest_version}}
-var mDeleteIntentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIntentRequest_name}}
-var mDeleteIntentVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteIntentVersionRequest_name, &sDeleteIntentVersionRequest_version}}
-var mDeleteSlotTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSlotTypeRequest_name}}
-var mDeleteSlotTypeVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSlotTypeVersionRequest_name, &sDeleteSlotTypeVersionRequest_version}}
-var mDeleteUtterancesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteUtterancesRequest_botName, &sDeleteUtterancesRequest_userId}}
-var mGetBotAliasesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotAliasesRequest_botName, &sGetBotAliasesRequest_nextToken, &sGetBotAliasesRequest_maxResults, &sGetBotAliasesRequest_nameContains}}
-var mGetBotAliasesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotAliasesResponse_BotAliases, &sGetBotAliasesResponse_nextToken}}
-var mGetBotAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotAliasRequest_name, &sGetBotAliasRequest_botName}}
-var mGetBotAliasResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotAliasResponse_name, &sGetBotAliasResponse_description, &sGetBotAliasResponse_botVersion, &sGetBotAliasResponse_botName, &sGetBotAliasResponse_lastUpdatedDate, &sGetBotAliasResponse_createdDate, &sGetBotAliasResponse_checksum, &sGetBotAliasResponse_conversationLogs}}
-var mGetBotChannelAssociationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotChannelAssociationRequest_name, &sGetBotChannelAssociationRequest_botName, &sGetBotChannelAssociationRequest_botAlias}}
-var mGetBotChannelAssociationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotChannelAssociationResponse_name, &sGetBotChannelAssociationResponse_description, &sGetBotChannelAssociationResponse_botAlias, &sGetBotChannelAssociationResponse_botName, &sGetBotChannelAssociationResponse_createdDate, &sGetBotChannelAssociationResponse_type, &sGetBotChannelAssociationResponse_botConfiguration, &sGetBotChannelAssociationResponse_status, &sGetBotChannelAssociationResponse_failureReason}, Hash: &hGetBotChannelAssociationResponse}
-var mGetBotChannelAssociationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotChannelAssociationsRequest_botName, &sGetBotChannelAssociationsRequest_botAlias, &sGetBotChannelAssociationsRequest_nextToken, &sGetBotChannelAssociationsRequest_maxResults, &sGetBotChannelAssociationsRequest_nameContains}}
-var mGetBotChannelAssociationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotChannelAssociationsResponse_botChannelAssociations, &sGetBotChannelAssociationsResponse_nextToken}}
-var mGetBotRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotRequest_name, &sGetBotRequest_versionOrAlias}}
-var mGetBotResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotResponse_name, &sGetBotResponse_description, &sGetBotResponse_intents, &sGetBotResponse_enableModelImprovements, &sGetBotResponse_nluIntentConfidenceThreshold, &sGetBotResponse_clarificationPrompt, &sGetBotResponse_abortStatement, &sGetBotResponse_status, &sGetBotResponse_failureReason, &sGetBotResponse_lastUpdatedDate, &sGetBotResponse_createdDate, &sGetBotResponse_idleSessionTTLInSeconds, &sGetBotResponse_voiceId, &sGetBotResponse_checksum, &sGetBotResponse_version, &sGetBotResponse_locale, &sGetBotResponse_childDirected, &sGetBotResponse_detectSentiment}, Hash: &hGetBotResponse}
-var mGetBotsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotsRequest_nextToken, &sGetBotsRequest_maxResults, &sGetBotsRequest_nameContains}}
-var mGetBotsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotsResponse_bots, &sGetBotsResponse_nextToken}}
-var mGetBotVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotVersionsRequest_name, &sGetBotVersionsRequest_nextToken, &sGetBotVersionsRequest_maxResults}}
-var mGetBotVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBotVersionsResponse_bots, &sGetBotVersionsResponse_nextToken}}
-var mGetBuiltinIntentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBuiltinIntentRequest_signature}}
-var mGetBuiltinIntentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBuiltinIntentResponse_signature, &sGetBuiltinIntentResponse_supportedLocales, &sGetBuiltinIntentResponse_slots}}
-var mGetBuiltinIntentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBuiltinIntentsRequest_locale, &sGetBuiltinIntentsRequest_signatureContains, &sGetBuiltinIntentsRequest_nextToken, &sGetBuiltinIntentsRequest_maxResults}}
-var mGetBuiltinIntentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBuiltinIntentsResponse_intents, &sGetBuiltinIntentsResponse_nextToken}}
-var mGetBuiltinSlotTypesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBuiltinSlotTypesRequest_locale, &sGetBuiltinSlotTypesRequest_signatureContains, &sGetBuiltinSlotTypesRequest_nextToken, &sGetBuiltinSlotTypesRequest_maxResults}}
-var mGetBuiltinSlotTypesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBuiltinSlotTypesResponse_slotTypes, &sGetBuiltinSlotTypesResponse_nextToken}}
-var mGetExportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetExportRequest_name, &sGetExportRequest_version, &sGetExportRequest_resourceType, &sGetExportRequest_exportType}}
-var mGetExportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetExportResponse_name, &sGetExportResponse_version, &sGetExportResponse_resourceType, &sGetExportResponse_exportType, &sGetExportResponse_exportStatus, &sGetExportResponse_failureReason, &sGetExportResponse_url}}
-var mGetImportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImportRequest_importId}}
-var mGetImportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImportResponse_name, &sGetImportResponse_resourceType, &sGetImportResponse_mergeStrategy, &sGetImportResponse_importId, &sGetImportResponse_importStatus, &sGetImportResponse_failureReason, &sGetImportResponse_createdDate}}
-var mGetIntentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIntentRequest_name, &sGetIntentRequest_version}}
-var mGetIntentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIntentResponse_name, &sGetIntentResponse_description, &sGetIntentResponse_slots, &sGetIntentResponse_sampleUtterances, &sGetIntentResponse_confirmationPrompt, &sGetIntentResponse_rejectionStatement, &sGetIntentResponse_followUpPrompt, &sGetIntentResponse_conclusionStatement, &sGetIntentResponse_dialogCodeHook, &sGetIntentResponse_fulfillmentActivity, &sGetIntentResponse_parentIntentSignature, &sGetIntentResponse_lastUpdatedDate, &sGetIntentResponse_createdDate, &sGetIntentResponse_version, &sGetIntentResponse_checksum, &sGetIntentResponse_kendraConfiguration, &sGetIntentResponse_inputContexts, &sGetIntentResponse_outputContexts}, Hash: &hGetIntentResponse}
-var mGetIntentsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIntentsRequest_nextToken, &sGetIntentsRequest_maxResults, &sGetIntentsRequest_nameContains}}
-var mGetIntentsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIntentsResponse_intents, &sGetIntentsResponse_nextToken}}
-var mGetIntentVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIntentVersionsRequest_name, &sGetIntentVersionsRequest_nextToken, &sGetIntentVersionsRequest_maxResults}}
-var mGetIntentVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetIntentVersionsResponse_intents, &sGetIntentVersionsResponse_nextToken}}
-var mGetMigrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMigrationRequest_migrationId}}
-var mGetMigrationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMigrationResponse_migrationId, &sGetMigrationResponse_v1BotName, &sGetMigrationResponse_v1BotVersion, &sGetMigrationResponse_v1BotLocale, &sGetMigrationResponse_v2BotId, &sGetMigrationResponse_v2BotRole, &sGetMigrationResponse_migrationStatus, &sGetMigrationResponse_migrationStrategy, &sGetMigrationResponse_migrationTimestamp, &sGetMigrationResponse_alerts}, Hash: &hGetMigrationResponse}
-var mGetMigrationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMigrationsRequest_sortByAttribute, &sGetMigrationsRequest_sortByOrder, &sGetMigrationsRequest_v1BotNameContains, &sGetMigrationsRequest_migrationStatusEquals, &sGetMigrationsRequest_maxResults, &sGetMigrationsRequest_nextToken}}
-var mGetMigrationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMigrationsResponse_migrationSummaries, &sGetMigrationsResponse_nextToken}}
-var mGetSlotTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSlotTypeRequest_name, &sGetSlotTypeRequest_version}}
-var mGetSlotTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSlotTypeResponse_name, &sGetSlotTypeResponse_description, &sGetSlotTypeResponse_enumerationValues, &sGetSlotTypeResponse_lastUpdatedDate, &sGetSlotTypeResponse_createdDate, &sGetSlotTypeResponse_version, &sGetSlotTypeResponse_checksum, &sGetSlotTypeResponse_valueSelectionStrategy, &sGetSlotTypeResponse_parentSlotTypeSignature, &sGetSlotTypeResponse_slotTypeConfigurations}, Hash: &hGetSlotTypeResponse}
-var mGetSlotTypesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSlotTypesRequest_nextToken, &sGetSlotTypesRequest_maxResults, &sGetSlotTypesRequest_nameContains}}
-var mGetSlotTypesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSlotTypesResponse_slotTypes, &sGetSlotTypesResponse_nextToken}}
-var mGetSlotTypeVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSlotTypeVersionsRequest_name, &sGetSlotTypeVersionsRequest_nextToken, &sGetSlotTypeVersionsRequest_maxResults}}
-var mGetSlotTypeVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSlotTypeVersionsResponse_slotTypes, &sGetSlotTypeVersionsResponse_nextToken}}
-var mGetUtterancesViewRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetUtterancesViewRequest_botName, &sGetUtterancesViewRequest_botVersions, &sGetUtterancesViewRequest_statusType}}
-var mGetUtterancesViewResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetUtterancesViewResponse_botName, &sGetUtterancesViewResponse_utterances}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mPutBotAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutBotAliasRequest_name, &sPutBotAliasRequest_description, &sPutBotAliasRequest_botVersion, &sPutBotAliasRequest_botName, &sPutBotAliasRequest_checksum, &sPutBotAliasRequest_conversationLogs, &sPutBotAliasRequest_tags}}
-var mPutBotAliasResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutBotAliasResponse_name, &sPutBotAliasResponse_description, &sPutBotAliasResponse_botVersion, &sPutBotAliasResponse_botName, &sPutBotAliasResponse_lastUpdatedDate, &sPutBotAliasResponse_createdDate, &sPutBotAliasResponse_checksum, &sPutBotAliasResponse_conversationLogs, &sPutBotAliasResponse_tags}, Hash: &hPutBotAliasResponse}
-var mPutBotRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutBotRequest_name, &sPutBotRequest_description, &sPutBotRequest_intents, &sPutBotRequest_enableModelImprovements, &sPutBotRequest_nluIntentConfidenceThreshold, &sPutBotRequest_clarificationPrompt, &sPutBotRequest_abortStatement, &sPutBotRequest_idleSessionTTLInSeconds, &sPutBotRequest_voiceId, &sPutBotRequest_checksum, &sPutBotRequest_processBehavior, &sPutBotRequest_locale, &sPutBotRequest_childDirected, &sPutBotRequest_detectSentiment, &sPutBotRequest_createVersion, &sPutBotRequest_tags}, Hash: &hPutBotRequest}
-var mPutBotResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutBotResponse_name, &sPutBotResponse_description, &sPutBotResponse_intents, &sPutBotResponse_enableModelImprovements, &sPutBotResponse_nluIntentConfidenceThreshold, &sPutBotResponse_clarificationPrompt, &sPutBotResponse_abortStatement, &sPutBotResponse_status, &sPutBotResponse_failureReason, &sPutBotResponse_lastUpdatedDate, &sPutBotResponse_createdDate, &sPutBotResponse_idleSessionTTLInSeconds, &sPutBotResponse_voiceId, &sPutBotResponse_checksum, &sPutBotResponse_version, &sPutBotResponse_locale, &sPutBotResponse_childDirected, &sPutBotResponse_createVersion, &sPutBotResponse_detectSentiment, &sPutBotResponse_tags}, Hash: &hPutBotResponse}
-var mPutIntentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutIntentRequest_name, &sPutIntentRequest_description, &sPutIntentRequest_slots, &sPutIntentRequest_sampleUtterances, &sPutIntentRequest_confirmationPrompt, &sPutIntentRequest_rejectionStatement, &sPutIntentRequest_followUpPrompt, &sPutIntentRequest_conclusionStatement, &sPutIntentRequest_dialogCodeHook, &sPutIntentRequest_fulfillmentActivity, &sPutIntentRequest_parentIntentSignature, &sPutIntentRequest_checksum, &sPutIntentRequest_createVersion, &sPutIntentRequest_kendraConfiguration, &sPutIntentRequest_inputContexts, &sPutIntentRequest_outputContexts}, Hash: &hPutIntentRequest}
-var mPutIntentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutIntentResponse_name, &sPutIntentResponse_description, &sPutIntentResponse_slots, &sPutIntentResponse_sampleUtterances, &sPutIntentResponse_confirmationPrompt, &sPutIntentResponse_rejectionStatement, &sPutIntentResponse_followUpPrompt, &sPutIntentResponse_conclusionStatement, &sPutIntentResponse_dialogCodeHook, &sPutIntentResponse_fulfillmentActivity, &sPutIntentResponse_parentIntentSignature, &sPutIntentResponse_lastUpdatedDate, &sPutIntentResponse_createdDate, &sPutIntentResponse_version, &sPutIntentResponse_checksum, &sPutIntentResponse_createVersion, &sPutIntentResponse_kendraConfiguration, &sPutIntentResponse_inputContexts, &sPutIntentResponse_outputContexts}, Hash: &hPutIntentResponse}
-var mPutSlotTypeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSlotTypeRequest_name, &sPutSlotTypeRequest_description, &sPutSlotTypeRequest_enumerationValues, &sPutSlotTypeRequest_checksum, &sPutSlotTypeRequest_valueSelectionStrategy, &sPutSlotTypeRequest_createVersion, &sPutSlotTypeRequest_parentSlotTypeSignature, &sPutSlotTypeRequest_slotTypeConfigurations}}
-var mPutSlotTypeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutSlotTypeResponse_name, &sPutSlotTypeResponse_description, &sPutSlotTypeResponse_enumerationValues, &sPutSlotTypeResponse_lastUpdatedDate, &sPutSlotTypeResponse_createdDate, &sPutSlotTypeResponse_version, &sPutSlotTypeResponse_checksum, &sPutSlotTypeResponse_valueSelectionStrategy, &sPutSlotTypeResponse_createVersion, &sPutSlotTypeResponse_parentSlotTypeSignature, &sPutSlotTypeResponse_slotTypeConfigurations}, Hash: &hPutSlotTypeResponse}
-var mStartImportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartImportRequest_payload, &sStartImportRequest_resourceType, &sStartImportRequest_mergeStrategy, &sStartImportRequest_tags}}
-var mStartImportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartImportResponse_name, &sStartImportResponse_resourceType, &sStartImportResponse_mergeStrategy, &sStartImportResponse_importId, &sStartImportResponse_importStatus, &sStartImportResponse_tags, &sStartImportResponse_createdDate}}
-var mStartMigrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMigrationRequest_v1BotName, &sStartMigrationRequest_v1BotVersion, &sStartMigrationRequest_v2BotName, &sStartMigrationRequest_v2BotRole, &sStartMigrationRequest_migrationStrategy}}
-var mStartMigrationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMigrationResponse_v1BotName, &sStartMigrationResponse_v1BotVersion, &sStartMigrationResponse_v1BotLocale, &sStartMigrationResponse_v2BotId, &sStartMigrationResponse_v2BotRole, &sStartMigrationResponse_migrationId, &sStartMigrationResponse_migrationStrategy, &sStartMigrationResponse_migrationTimestamp}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
+var mrhKV = l(&seVOu)
+var mfMKj = l(&s1v8B)
+var mELt0 = l(&sUIK2, &sJP8Z, &sx07W, &sb7j3, &sWNc4, &sVGrt, &sENQJ, &su1LC)
+var mFRIt = l(&sHsDs)
+var mut3a = lh(&hut3a, &sA4EW, &sISEA, &smFhV, &sf0gC, &sopKQ, &sBQ5C, &szDdY, &szJ9d, &sXDXx)
+var mjIE6 = l(&soutB)
+var m6ILb = l(&suX08, &sONZH, &sRBbP, &sykYR, &sxCV4, &s01vC)
+var mUnxr = l(&s4CIr)
+var mRw5G = l(&s03fu)
+var moarw = l(&sjQ5A, &sj8aT)
+var mbSst = l(&snoCK)
+var mTpcH = l(&snVlf)
+var mVswm = l(&sPrTl)
+var m3wXK = l(&sMMnq, &sKXDA)
+var m9m6v = l(&syByI)
+var mcQyN = l(&sJCfY, &sXOs9)
+var mSsJn = l(&sMRDk, &sRlem, &sxQFb)
+var mQCGo = l(&sVHRo, &sVe5u, &sc2Pf, &s6OQ1)
+var m6koy = l(&sH8t7, &sGnjv)
+var mrXRE = l(&sXdI4)
+var maCBn = l(&sOfV6, &sWEj1, &shGWG)
+var mmTrS = l(&saIdh, &sGaQb)
+var mY2KD = l(&sHiRF, &sth3n)
+var mQg6S = l(&slvkO, &swaIT)
+var mzEPO = l(&s3m8m, &sUGjd)
+var mmctj = l(&ss5u7)
+var m4HPT = l(&sjtxQ, &s9JIW, &svrFN)
+var mnpSJ = l(&sPVPz, &srWD6)
+var mzWZS = l(&sq2cj, &snue6)
+var mvEgN = l(&sXgey, &sgyzS)
+var mDEmf = l(&sFBCI, &sdLfJ)
+var mXKqz = l(&sXJof, &sFOb9, &sIAyZ)
+var mKLbk = l(&sW24G)
+var mfikD = l(&sHe9D)
+var mCRRY = l(&sCdFx, &sou8W)
+var maVRD = l(&sJswc)
+var mzLOb = l(&sqHja, &sAYwz, &sL6Dh, &sioW0, &sBIEx)
+var mEnMx = l(&syQME)
+var m4NM1 = l(&srAz9)
+var mOYX5 = l(&sL8CD)
+var mvxG3 = l(&sSNui, &sgwXO, &sLyUo)
+var meC8n = l(&syVI9, &sjZ9s)
+var mE2At = l(&saWzQ)
+var mojRI = l(&sVK23)
+var m41er = lh(&h41er, &sfPTc, &sajgU, &sCYDC, &sjSPu, &sU6uh, &sM77H, &sX9Sd, &sOgOI, &sptbV, &s2Wk6, &s0ZUl, &sF11i, &skKgV)
+var m87nJ = l(&sjdiK)
+var mbulb = l(&s2EKU, &szWSI, &sHjKq, &sfyOT)
+var m5ANF = l(&sKAIx)
+var mw9qB = l(&sn27I, &s1Ee8, &sEF9q, &sdpPC, &sqxFa)
+var mApNa = l(&s3n2a)
+var mRHSF = l(&syxeX, &s9tQU)
+var mwImz = l(&sBPBm, &sk1cQ)
+var m5Cct = l(&saCpC, &skBO7, &stPdT)
+var m4bAA = l(&sXV8b)
+var meSD5 = l(&sfayv, &sVPfN, &sabhZ, &st6e0)
+var mqEPn = l(&sNXdw)
+var mEMbF = l(&sJNhD)
+var mGA5A = l(&sRtZU)
+var mATyy = l(&sJs1s, &sXxYs)
+var miURT = l(&srhuH, &sFgzE)
+var mn0N9 = l(&ssvTM, &sTjKs, &sgmLa)
+var m2vX2 = l(&sWM0s, &sRC41)
+var m3qgg = lh(&h3qgg, &sHerO, &sHuzb, &s7Ek9, &ssmwE, &sKDmM, &sWpMv, &shq4Q, &sCp6t, &sNPDp)
+var m649V = l(&sLWAI)
+var moXX2 = l(&sQXVR)
+var mdv25 = l(&swGuV, &sSr7s)
+var mQrm9 = l(&sErz2, &s7l4u, &sgdCV)
+var mco7d = l(&s8JMM)
+var mMFwH = l(&snb6z)
+var m41lR = l(&sIe5M, &spyZI)
+var mG7gC = l(&sNs7O, &s3gIK, &skFXf)
+var m3190 = l(&sDqCG, &sPYcI, &sHRbm, &sja5y)
+var mLBAp = l(&sUHun, &sTaWs)
+var mctoF = l(&sUNdn, &sA7GK)
+var m7i0o = l(&smarG, &s22ha, &srBru)
+var mj3IT = lh(&hj3IT, &sUdTC, &s3jM7, &s0bhq, &sStiN, &skdmn, &smSlp, &ssDs1, &s2dr0, &sYPto, &s96Vo, &sDBoS)
+var ms8TH = l(&sGiTY, &sUa6J)
+var mQIoG = l(&swjsT)
+var m4MAD = l(&sQ0tq)
+var mrJZP = l(&sZuPf)
+var miCiI = l(&srpzd)
+var mHA4I = l(&ss1kC)
+var mHYrY = l(&s9rdU)
+var mEGiu = l(&sgNBX, &sZcOi, &sAlVy, &sofwf, &siz1O)
+var mCzeK = l(&ss09i)
+var mPGOp = l(&swUee)
+var m5r6q = l(&sd6sB)
+var m2NvS = l(&sNIk7, &sDC34)
+var mUAS0 = l(&s3j2g, &sDAXC)
+var mDRpL = l(&sGqRY, &sOmAN)
+var mc8Ol = l(&sye8H, &saUBd, &sfrhj, &sfTdt, &sAUVq)
+var mDStX = l(&s6cwQ, &spgUw)
+var m8AwC = l(&sC1Gl)
+var m1t0W = l(&sMkSo)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m0Uao = l(&su0kn, &sjgBj, &sQLrs, &s4QNH, &sK70j)
+var m4uQh = l(&ssjzR, &s8Nb1)
+var mdRbm = l(&s32ys, &sP4Qj)
+var m2jOy = lh(&h2jOy, &sdZTK, &sPvXn, &sCRp7, &sXFwk, &sTsvn, &sYQah, &sXaHK, &s0Z6a, &sLwn2, &sl9gw, &sMIrS, &sSO23, &soVA4, &sM4Pe, &sUWgt, &sQl8R, &sxiyA)
+var muLGe = l(&sPd3w, &sYQy1)
+var m21lu = lh(&h21lu, &spa93, &sLqQJ, &sda6Z, &sNGGy, &s23IM, &sEDHI, &scZ0X, &siiiA, &su70F, &sYUyY, &s0DJT, &sh6NC, &ssJ41, &sYxpp, &sAIMA, &siJDa, &sNPkH, &seeT7)
+var mZd3P = l(&sm0H6, &sGu6E)
+var m7aD9 = lh(&h7aD9, &saIap, &sdzX8, &sEpsH, &sdln9, &sjgUk, &sinD8, &sozoE, &sRZYY, &sSfSh, &sy9O6)
+var mH5lX = l(&szUyr, &so7aq)
+var mM5XY = l(&sAMIn, &sjgrp, &sBaex)
+var md9Rb = l(&sDTii)
+var mAyV6 = l(&sIgsY, &sPW9x)
+var m3B0I = l(&sbwmC)
+var mFbLC = l(&sGDwE, &sMYQ7)
+var mh6QU = l(&sEKcX)
+var miEQ1 = l(&snfoA, &s80Te)
+var mSzuP = l(&sL0iV, &sZGE0)
+var mV6P8 = l(&sJOyw, &sx7Dv, &sf2SU, &sRSoI)
+var mfkZR = l(&sgoy9, &sQ2vO)
+var mo8yc = l(&sOaN8, &s901h)
+var moVDz = l(&sTNwg, &sH7Wa, &sByAU, &smnJM, &skIVp, &sSxub, &sOWoB, &sQJxH)
+var m5ja7 = l(&sYBtL, &s60gy, &sL0gC)
+var m1VT8 = lh(&h1VT8, &sC9NK, &sxYHG, &sy6KD, &slIMP, &sUMOA, &sYFNR, &sAQwS, &slfnC, &sMOdo)
+var m4oyv = l(&sOERA, &sOnPu, &sZrRM, &sLI4Y, &sTPti)
+var m4TCX = l(&s2phF, &sil6U)
+var mB7om = l(&sZ8Fn, &saVut)
+var mXxIj = lh(&hXxIj, &sCgDU, &sv8fO, &s3Rwl, &sHh4e, &sGDFn, &sgoKs, &sr1Y4, &sTMdn, &sLswM, &sHzx6, &szRpQ, &sZ4S3, &sI3nV, &su7Oe, &swNIG, &sSR3M, &siKHL, &s48Gb)
+var mjSqp = l(&sPzdh, &sd5Rf, &sS9EE)
+var m5NsH = l(&sYtlp, &syGZZ)
+var mqJxS = l(&sel2z, &sJmIG, &sXLgH)
+var mSfV9 = l(&sEBcn, &smYa8)
+var m0Bvt = l(&sq9br)
+var mzku7 = l(&sAMaV, &sEyVu, &s0zPY)
+var mfRVY = l(&snT6h, &sQ08f, &soupW, &spd6S)
+var m8WbX = l(&snVmI, &s70ty)
+var m8Tdm = l(&srZDu, &sKZCi, &sgREa, &sPWsb)
+var mOsMG = l(&soCwq, &sX0Au)
+var mPfyH = l(&s19xM, &sAIZE, &svUTY, &seuzn)
+var m4urJ = l(&smy66, &sbd2C, &sHBWl, &sjefE, &s3uja, &sxkOg, &sViSH)
+var mfhgM = l(&sMpE7)
+var mFwQf = l(&sDpS9, &sZlCv, &sn6Gr, &skaJz, &sXNYZ, &s4ys6, &s9Fxl)
+var mR8gD = l(&sVGCv, &sC3mv)
+var mpkZJ = lh(&hpkZJ, &sH5l5, &sw6ML, &sG7N9, &sy6tz, &sYYFS, &skGc9, &sM1mO, &sXwwL, &syPoD, &sbF00, &s5hWU, &sEgKM, &sCzQP, &sPi1p, &smE8D, &sRaYh, &sZLst, &sK6Ih)
+var mvR4Q = l(&sWZj2, &sEM5t, &sQjwY)
+var mxYPV = l(&sHw8F, &sgyMJ)
+var mYf8K = l(&s44IX, &sFDlX, &sqmfU)
+var mFJGk = l(&sVaid, &sKySl)
+var mdieJ = l(&sMPQu)
+var mcoot = lh(&hcoot, &snKfv, &sgaK3, &s0Mka, &s5keR, &srBQg, &solfJ, &so0j9, &skLne, &sDYOG, &s9VHw)
+var mG203 = l(&sUvRW, &sxuoW, &syU4T, &sTl4S, &spnOS, &sbMUy)
+var m2bSd = l(&sgsko, &sZw2N)
+var mN5h4 = l(&sjVos, &shhxg)
+var mT67q = lh(&hT67q, &svq7j, &sfGEj, &sGxAJ, &sFXTH, &smCNd, &sJCjL, &snG0p, &sQFGJ, &so0QF, &s5BaS)
+var moz44 = l(&sTODc, &sGhsf, &sQU5w)
+var mQO4m = l(&s8rDb, &syaBk)
+var mJWsf = l(&s4Jh7, &sapDB, &swUK8)
+var mRI5y = l(&s5MI0, &shM2r)
+var m13QW = l(&sIoyd, &sVx9a, &sg19N)
+var mslBG = l(&sn2xK, &sQJi6)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mnjBT = l(&sQUUZ, &sS7xd, &sZeyJ, &sqQfe, &sFBOk, &sSNVq, &s1ljS)
+var mTGvN = lh(&hTGvN, &sYC2T, &sgTxv, &sdp3C, &stjFv, &sgRT8, &snpxw, &sNkG7, &s4U10, &sTzzb)
+var mcr62 = lh(&hcr62, &s08DL, &sZbeX, &s8Sjf, &sJv4H, &snHGp, &shGwB, &sqdhu, &sePro, &s4H0g, &sqc4G, &sFTwk, &svSas, &siQmc, &s3xt6, &seyQO, &sA3VK)
+var msA7V = lh(&hsA7V, &s4IPT, &sqhih, &sL0ob, &sN8F7, &shM5E, &sFk29, &s145w, &sVMD7, &sdtzY, &sV7AG, &s3RrV, &suGJa, &ssDnG, &snlbj, &sURth, &scN4P, &ssua1, &sIz6T, &sZzjX, &suQaQ)
+var mYspf = lh(&hYspf, &srJIO, &sLowW, &sJwlY, &sW473, &shFLz, &souMe, &sGhK3, &sHoM6, &sp8Q1, &swHUi, &szVyM, &s6bmi, &smrK9, &sCGk1, &sPhoH, &sJGNN)
+var mEewY = lh(&hEewY, &sYOoU, &sRJ9g, &sSBHu, &sMc7U, &s6c33, &sEfX0, &s7EQu, &sXhPZ, &slOiD, &sY2Az, &saoQQ, &sVHif, &sWmDj, &sTjRV, &sck0q, &sPKE5, &srdZy, &scToj, &sRi89)
+var mCwOX = l(&sZKSy, &sXH13, &srInO, &sx9oe, &s7zbZ, &sKsMU, &sCw5M, &sEToQ)
+var mBwgN = lh(&hBwgN, &sxtsC, &ssseq, &sp9Ba, &sT8xL, &soxqm, &snXGT, &sj9Su, &sh2Yh, &sekbB, &s0JAo, &sTb9f)
+var mGWc3 = l(&srgSj, &sPxpn, &spdzq, &snB1h)
+var mnkm8 = l(&sq44f, &spxRa, &skMCq, &sGwBm, &s9PMB, &svur6, &shzhx)
+var mGCMu = l(&siVly, &sqoDE, &sYZ2Y, &sxXNv, &sy8bl)
+var m41Va = l(&sKYDp, &sU5gF, &sedbi, &sTviH, &s5Ahl, &swOJ0, &sWnmg, &s3bKv)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
 
-var hBotChannelAssociation = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hut3a = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 5, 7, 0, 2, 0, 4, 0, 0, 8, 0, 6, 0, 0, 0,
 	0, 9, 0, 0, 0, 0, 3, 0,
 }}
-var hLocale = smithy.MemberHash{Seed: 24, Slots: []uint16{
+var h41er = smithy.MemberHash{Seed: 24, Slots: []uint16{
 	0, 0, 0, 0, 13, 0, 0, 12, 0, 6, 9, 0, 3, 10, 0, 2, 1, 0, 0, 0, 0, 0, 8, 0,
 	4, 0, 7, 0, 11, 0, 5, 0,
 }}
-var hMigrationSummary = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var h3qgg = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	1, 0, 0, 0, 0, 0, 0, 2, 0, 8, 6, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 4, 0,
 	0, 7, 0, 0, 0, 0, 3, 9,
 }}
-var hSlot = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hj3IT = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	8, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 10, 0, 0, 0, 3, 0, 9, 7, 0, 0, 4, 6, 0,
 	0, 5, 0, 0, 11, 2, 0, 0,
 }}
-var hCreateBotVersionResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h2jOy = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 1, 0, 15, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 4, 14, 12, 13, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 9, 17, 0, 2, 0, 0,
 	0, 0, 6, 0, 0, 0, 0, 0, 0, 7, 0, 3, 0, 8, 10, 0,
 }}
-var hCreateIntentVersionResponse = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var h21lu = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 15, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 6, 4, 0, 0, 0, 8, 0, 9, 1, 0,
 	0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 11, 0, 0, 13, 2, 0, 5, 0,
 	0, 0, 17, 0, 0, 10, 3, 0, 0, 0, 0, 0, 0, 12, 7, 0,
 }}
-var hCreateSlotTypeVersionResponse = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var h7aD9 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 1, 0, 0, 0, 0, 10, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 6, 8, 0, 3, 9, 5,
 	0, 0, 2, 0, 0, 0, 7, 0,
 }}
-var hGetBotChannelAssociationResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h1VT8 = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 5, 7, 0, 2, 0, 4, 0, 0, 8, 0, 6, 0, 0, 0,
 	0, 9, 0, 0, 0, 0, 3, 0,
 }}
-var hGetBotResponse = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var hXxIj = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 16, 0, 0, 18, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 6, 0,
 	7, 0, 4, 0, 15, 0, 0, 10, 3, 0, 12, 17, 0, 0, 0, 0, 13, 9, 0, 0, 2, 0, 0, 5,
 	0, 0, 11, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hGetIntentResponse = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hpkZJ = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 15, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 6, 4, 0, 0, 0, 8, 0, 9, 1, 0,
 	0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 11, 0, 0, 13, 2, 0, 5, 0,
 	0, 0, 17, 0, 0, 10, 3, 0, 0, 0, 0, 0, 0, 12, 7, 0,
 }}
-var hGetMigrationResponse = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hcoot = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 1, 6, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 10, 0, 2, 0, 0, 8, 0, 3, 0,
 	7, 0, 0, 5, 0, 0, 0, 4,
 }}
-var hGetSlotTypeResponse = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hT67q = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 1, 0, 0, 0, 0, 10, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 6, 8, 0, 3, 9, 5,
 	0, 0, 2, 0, 0, 0, 7, 0,
 }}
-var hPutBotAliasResponse = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hTGvN = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 1, 0, 0, 0, 0, 0, 8, 6, 0, 0, 2, 0, 4, 0, 0, 7, 0, 0, 0, 9, 0,
 	0, 0, 0, 0, 3, 5, 0, 0,
 }}
-var hPutBotRequest = smithy.MemberHash{Seed: 83, Slots: []uint16{
+var hcr62 = smithy.MemberHash{Seed: 83, Slots: []uint16{
 	0, 0, 0, 12, 0, 0, 13, 9, 7, 4, 0, 0, 6, 14, 2, 3, 8, 0, 16, 1, 0, 0, 0, 10,
 	0, 0, 0, 0, 0, 11, 15, 5,
 }}
-var hPutBotResponse = smithy.MemberHash{Seed: 27, Slots: []uint16{
+var hsA7V = smithy.MemberHash{Seed: 27, Slots: []uint16{
 	0, 0, 7, 0, 14, 0, 0, 0, 0, 20, 13, 0, 1, 0, 0, 0, 4, 2, 15, 0, 0, 18, 0, 0,
 	0, 0, 0, 12, 0, 0, 9, 0, 0, 0, 17, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 11, 16, 6,
 	3, 0, 0, 0, 0, 0, 5, 0, 0, 0, 19, 0, 0, 0, 8, 0,
 }}
-var hPutIntentRequest = smithy.MemberHash{Seed: 172, Slots: []uint16{
+var hYspf = smithy.MemberHash{Seed: 172, Slots: []uint16{
 	1, 15, 0, 14, 12, 10, 0, 0, 0, 11, 0, 7, 5, 3, 0, 0, 8, 0, 13, 6, 0, 4, 0, 0,
 	0, 0, 2, 0, 16, 9, 0, 0,
 }}
-var hPutIntentResponse = smithy.MemberHash{Seed: 29, Slots: []uint16{
+var hEewY = smithy.MemberHash{Seed: 29, Slots: []uint16{
 	0, 15, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 6, 4, 0, 0, 0, 8, 0, 9, 1, 0,
 	0, 0, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 11, 0, 0, 13, 2, 0, 5, 0,
 	16, 0, 18, 0, 0, 10, 3, 0, 0, 0, 0, 0, 0, 12, 7, 0,
 }}
-var hPutSlotTypeResponse = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hBwgN = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 1, 0, 0, 0, 0, 11, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 6, 8, 0, 3, 10, 5,
 	0, 0, 2, 9, 0, 0, 7, 0,
 }}
 
-var sCreateBotVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBotVersion, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateBotVersion})
-var sCreateIntentVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIntentVersion, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateIntentVersion})
-var sCreateSlotTypeVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSlotTypeVersion, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateSlotTypeVersion})
-var sDeleteBot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBot, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBot})
-var sDeleteBotAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBotAlias, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBotAlias})
-var sDeleteBotChannelAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBotChannelAssociation, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBotChannelAssociation})
-var sDeleteBotVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBotVersion, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBotVersion})
-var sDeleteIntent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIntent, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIntent})
-var sDeleteIntentVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIntentVersion, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteIntentVersion})
-var sDeleteSlotType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlotType, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSlotType})
-var sDeleteSlotTypeVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlotTypeVersion, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSlotTypeVersion})
-var sDeleteUtterances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUtterances, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteUtterances})
-var sGetBot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBot, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetBot})
-var sGetBotAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotAlias, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetBotAlias})
-var sGetBotAliases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotAliases, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetBotAliases})
-var sGetBotChannelAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotChannelAssociation, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetBotChannelAssociation})
-var sGetBotChannelAssociations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotChannelAssociations, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetBotChannelAssociations})
-var sGetBots = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBots, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetBots})
-var sGetBotVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotVersions, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetBotVersions})
-var sGetBuiltinIntent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBuiltinIntent, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetBuiltinIntent})
-var sGetBuiltinIntents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBuiltinIntents, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetBuiltinIntents})
-var sGetBuiltinSlotTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBuiltinSlotTypes, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eGetBuiltinSlotTypes})
-var sGetExport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetExport, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eGetExport})
-var sGetImport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImport, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eGetImport})
-var sGetIntent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIntent, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eGetIntent})
-var sGetIntents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIntents, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eGetIntents})
-var sGetIntentVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIntentVersions, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eGetIntentVersions})
-var sGetMigration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMigration, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eGetMigration})
-var sGetMigrations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMigrations, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eGetMigrations})
-var sGetSlotType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSlotType, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eGetSlotType})
-var sGetSlotTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSlotTypes, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eGetSlotTypes})
-var sGetSlotTypeVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSlotTypeVersions, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eGetSlotTypeVersions})
-var sGetUtterancesView = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUtterancesView, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eGetUtterancesView})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutBot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutBot, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &ePutBot})
-var sPutBotAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutBotAlias, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &ePutBotAlias})
-var sPutIntent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutIntent, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &ePutIntent})
-var sPutSlotType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSlotType, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &ePutSlotType})
-var sStartImport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartImport, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eStartImport})
-var sStartMigration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMigration, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eStartMigration})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_AWSDeepSenseModelBuildingService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSDeepSenseModelBuildingService, Type: smithy.ShapeTypeService, Ext: &e_AWSDeepSenseModelBuildingService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t42, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AliasName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &e_AliasName})
-var s_AliasNameOrListAll = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AliasNameOrListAll, Type: smithy.ShapeTypeString, Ext: &e_AliasNameOrListAll})
-var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_message})
-var s_Blob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Blob, Type: smithy.ShapeTypeBlob, Ext: &e_Blob})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sBotAliasMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBotAliasMetadata, Members: &mBotAliasMetadata, Type: smithy.ShapeTypeStructure, Ext: &eBotAliasMetadata})
-var sBotAliasMetadata_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eBotAliasMetadata_name})
-var sBotAliasMetadata_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eBotAliasMetadata_description})
-var sBotAliasMetadata_botVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eBotAliasMetadata_botVersion})
-var sBotAliasMetadata_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eBotAliasMetadata_botName})
-var sBotAliasMetadata_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBotAliasMetadata_lastUpdatedDate})
-var sBotAliasMetadata_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBotAliasMetadata_createdDate})
-var sBotAliasMetadata_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBotAliasMetadata_checksum})
-var sBotAliasMetadata_conversationLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conversationLogs", ID: &iConversationLogsResponse, Members: &mConversationLogsResponse, Type: smithy.ShapeTypeStructure, Ext: &eBotAliasMetadata_conversationLogs})
-var s_BotAliasMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BotAliasMetadataList, Members: &m_BotAliasMetadataList, Type: smithy.ShapeTypeList, Ext: &e_BotAliasMetadataList})
-var s_BotAliasMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBotAliasMetadata, Members: &mBotAliasMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_BotAliasMetadataList_member})
-var sBotChannelAssociation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBotChannelAssociation, Members: &mBotChannelAssociation, Type: smithy.ShapeTypeStructure, Ext: &eBotChannelAssociation})
-var sBotChannelAssociation_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotChannelName, Type: smithy.ShapeTypeString, Ext: &eBotChannelAssociation_name})
-var sBotChannelAssociation_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eBotChannelAssociation_description})
-var sBotChannelAssociation_botAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botAlias", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eBotChannelAssociation_botAlias})
-var sBotChannelAssociation_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eBotChannelAssociation_botName})
-var sBotChannelAssociation_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBotChannelAssociation_createdDate})
-var sBotChannelAssociation_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eBotChannelAssociation_type})
-var sBotChannelAssociation_botConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botConfiguration", ID: &i_ChannelConfigurationMap, Members: &m_ChannelConfigurationMap, Traits: &t44, Type: smithy.ShapeTypeMap, Ext: &eBotChannelAssociation_botConfiguration})
-var sBotChannelAssociation_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iChannelStatus, Members: &mChannelStatus, Type: smithy.ShapeTypeEnum, Ext: &eBotChannelAssociation_status})
-var sBotChannelAssociation_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBotChannelAssociation_failureReason})
-var s_BotChannelAssociationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BotChannelAssociationList, Members: &m_BotChannelAssociationList, Type: smithy.ShapeTypeList, Ext: &e_BotChannelAssociationList})
-var s_BotChannelAssociationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBotChannelAssociation, Members: &mBotChannelAssociation, Type: smithy.ShapeTypeStructure, Ext: &e_BotChannelAssociationList_member})
-var s_BotChannelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BotChannelName, Type: smithy.ShapeTypeString, Ext: &e_BotChannelName})
-var sBotMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBotMetadata, Members: &mBotMetadata, Type: smithy.ShapeTypeStructure, Ext: &eBotMetadata})
-var sBotMetadata_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eBotMetadata_name})
-var sBotMetadata_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eBotMetadata_description})
-var sBotMetadata_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eBotMetadata_status})
-var sBotMetadata_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBotMetadata_lastUpdatedDate})
-var sBotMetadata_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eBotMetadata_createdDate})
-var sBotMetadata_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eBotMetadata_version})
-var s_BotMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BotMetadataList, Members: &m_BotMetadataList, Type: smithy.ShapeTypeList, Ext: &e_BotMetadataList})
-var s_BotMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBotMetadata, Members: &mBotMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_BotMetadataList_member})
-var s_BotName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &e_BotName})
-var s_BotVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BotVersions, Members: &m_BotVersions, Type: smithy.ShapeTypeList, Ext: &e_BotVersions})
-var s_BotVersions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &e_BotVersions_member})
-var sBuiltinIntentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuiltinIntentMetadata, Members: &mBuiltinIntentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eBuiltinIntentMetadata})
-var sBuiltinIntentMetadata_signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signature", ID: &i_BuiltinIntentSignature, Type: smithy.ShapeTypeString, Ext: &eBuiltinIntentMetadata_signature})
-var sBuiltinIntentMetadata_supportedLocales = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedLocales", ID: &i_LocaleList, Members: &m_LocaleList, Type: smithy.ShapeTypeList, Ext: &eBuiltinIntentMetadata_supportedLocales})
-var s_BuiltinIntentMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuiltinIntentMetadataList, Members: &m_BuiltinIntentMetadataList, Type: smithy.ShapeTypeList, Ext: &e_BuiltinIntentMetadataList})
-var s_BuiltinIntentMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBuiltinIntentMetadata, Members: &mBuiltinIntentMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_BuiltinIntentMetadataList_member})
-var s_BuiltinIntentSignature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuiltinIntentSignature, Type: smithy.ShapeTypeString, Ext: &e_BuiltinIntentSignature})
-var sBuiltinIntentSlot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuiltinIntentSlot, Members: &mBuiltinIntentSlot, Type: smithy.ShapeTypeStructure, Ext: &eBuiltinIntentSlot})
-var sBuiltinIntentSlot_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBuiltinIntentSlot_name})
-var s_BuiltinIntentSlotList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuiltinIntentSlotList, Members: &m_BuiltinIntentSlotList, Type: smithy.ShapeTypeList, Ext: &e_BuiltinIntentSlotList})
-var s_BuiltinIntentSlotList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBuiltinIntentSlot, Members: &mBuiltinIntentSlot, Type: smithy.ShapeTypeStructure, Ext: &e_BuiltinIntentSlotList_member})
-var sBuiltinSlotTypeMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBuiltinSlotTypeMetadata, Members: &mBuiltinSlotTypeMetadata, Type: smithy.ShapeTypeStructure, Ext: &eBuiltinSlotTypeMetadata})
-var sBuiltinSlotTypeMetadata_signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signature", ID: &i_BuiltinSlotTypeSignature, Type: smithy.ShapeTypeString, Ext: &eBuiltinSlotTypeMetadata_signature})
-var sBuiltinSlotTypeMetadata_supportedLocales = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedLocales", ID: &i_LocaleList, Members: &m_LocaleList, Type: smithy.ShapeTypeList, Ext: &eBuiltinSlotTypeMetadata_supportedLocales})
-var s_BuiltinSlotTypeMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuiltinSlotTypeMetadataList, Members: &m_BuiltinSlotTypeMetadataList, Type: smithy.ShapeTypeList, Ext: &e_BuiltinSlotTypeMetadataList})
-var s_BuiltinSlotTypeMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBuiltinSlotTypeMetadata, Members: &mBuiltinSlotTypeMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_BuiltinSlotTypeMetadataList_member})
-var s_BuiltinSlotTypeSignature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuiltinSlotTypeSignature, Type: smithy.ShapeTypeString, Ext: &e_BuiltinSlotTypeSignature})
-var s_ChannelConfigurationMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelConfigurationMap, Members: &m_ChannelConfigurationMap, Traits: &t45, Type: smithy.ShapeTypeMap, Ext: &e_ChannelConfigurationMap})
-var s_ChannelConfigurationMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ChannelConfigurationMap_key})
-var s_ChannelConfigurationMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ChannelConfigurationMap_value})
-var sChannelStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelStatus, Members: &mChannelStatus, Type: smithy.ShapeTypeEnum, Ext: &eChannelStatus})
-var sChannelStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelStatus_IN_PROGRESS})
-var sChannelStatus_CREATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelStatus_CREATED})
-var sChannelStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelStatus_FAILED})
-var sChannelType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eChannelType})
-var sChannelType_FACEBOOK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FACEBOOK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_FACEBOOK})
-var sChannelType_SLACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SLACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_SLACK})
-var sChannelType_TWILIO_SMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TWILIO_SMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_TWILIO_SMS})
-var sChannelType_KIK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KIK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eChannelType_KIK})
-var sCodeHook = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeHook, Members: &mCodeHook, Type: smithy.ShapeTypeStructure, Ext: &eCodeHook})
-var sCodeHook_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &i_LambdaARN, Type: smithy.ShapeTypeString, Ext: &eCodeHook_uri})
-var sCodeHook_messageVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageVersion", ID: &i_MessageVersion, Type: smithy.ShapeTypeString, Ext: &eCodeHook_messageVersion})
-var s_ConfidenceThreshold = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfidenceThreshold, Type: smithy.ShapeTypeDouble, Ext: &e_ConfidenceThreshold})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_ContentString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentString, Type: smithy.ShapeTypeString, Ext: &e_ContentString})
-var sContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentType, Members: &mContentType, Type: smithy.ShapeTypeEnum, Ext: &eContentType})
-var sContentType_PLAIN_TEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PLAIN_TEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentType_PLAIN_TEXT})
-var sContentType_SSML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentType_SSML})
-var sContentType_CUSTOM_PAYLOAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM_PAYLOAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentType_CUSTOM_PAYLOAD})
-var s_ContextTimeToLiveInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContextTimeToLiveInSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_ContextTimeToLiveInSeconds})
-var s_ContextTurnsToLive = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContextTurnsToLive, Type: smithy.ShapeTypeInteger, Ext: &e_ContextTurnsToLive})
-var sConversationLogsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConversationLogsRequest, Members: &mConversationLogsRequest, Type: smithy.ShapeTypeStructure, Ext: &eConversationLogsRequest})
-var sConversationLogsRequest_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &i_LogSettingsRequestList, Members: &m_LogSettingsRequestList, Type: smithy.ShapeTypeList, Ext: &eConversationLogsRequest_logSettings})
-var sConversationLogsRequest_iamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eConversationLogsRequest_iamRoleArn})
-var sConversationLogsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConversationLogsResponse, Members: &mConversationLogsResponse, Type: smithy.ShapeTypeStructure, Ext: &eConversationLogsResponse})
-var sConversationLogsResponse_logSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logSettings", ID: &i_LogSettingsResponseList, Members: &m_LogSettingsResponseList, Type: smithy.ShapeTypeList, Ext: &eConversationLogsResponse_logSettings})
-var sConversationLogsResponse_iamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamRoleArn", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eConversationLogsResponse_iamRoleArn})
-var s_Count = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &e_Count})
-var s_CustomOrBuiltinSlotTypeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomOrBuiltinSlotTypeName, Type: smithy.ShapeTypeString, Ext: &e_CustomOrBuiltinSlotTypeName})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var sDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeEnum, Ext: &eDestination})
-var sDestination_CLOUDWATCH_LOGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUDWATCH_LOGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestination_CLOUDWATCH_LOGS})
-var sDestination_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestination_S3})
-var sEnumerationValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnumerationValue, Members: &mEnumerationValue, Type: smithy.ShapeTypeStructure, Ext: &eEnumerationValue})
-var sEnumerationValue_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_Value, Type: smithy.ShapeTypeString, Ext: &eEnumerationValue_value})
-var sEnumerationValue_synonyms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "synonyms", ID: &i_SynonymList, Members: &m_SynonymList, Type: smithy.ShapeTypeList, Ext: &eEnumerationValue_synonyms})
-var s_EnumerationValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnumerationValues, Members: &m_EnumerationValues, Type: smithy.ShapeTypeList, Ext: &e_EnumerationValues})
-var s_EnumerationValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnumerationValue, Members: &mEnumerationValue, Type: smithy.ShapeTypeStructure, Ext: &e_EnumerationValues_member})
-var sExportStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportStatus, Members: &mExportStatus, Type: smithy.ShapeTypeEnum, Ext: &eExportStatus})
-var sExportStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportStatus_IN_PROGRESS})
-var sExportStatus_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportStatus_READY})
-var sExportStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportStatus_FAILED})
-var sExportType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportType, Members: &mExportType, Type: smithy.ShapeTypeEnum, Ext: &eExportType})
-var sExportType_ALEXA_SKILLS_KIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALEXA_SKILLS_KIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportType_ALEXA_SKILLS_KIT})
-var sExportType_LEX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LEX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportType_LEX})
-var sFollowUpPrompt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFollowUpPrompt, Members: &mFollowUpPrompt, Type: smithy.ShapeTypeStructure, Ext: &eFollowUpPrompt})
-var sFollowUpPrompt_prompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "prompt", ID: &iPrompt, Members: &mPrompt, Type: smithy.ShapeTypeStructure, Ext: &eFollowUpPrompt_prompt})
-var sFollowUpPrompt_rejectionStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rejectionStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &eFollowUpPrompt_rejectionStatement})
-var sFulfillmentActivity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFulfillmentActivity, Members: &mFulfillmentActivity, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentActivity})
-var sFulfillmentActivity_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iFulfillmentActivityType, Members: &mFulfillmentActivityType, Type: smithy.ShapeTypeEnum, Ext: &eFulfillmentActivity_type})
-var sFulfillmentActivity_codeHook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codeHook", ID: &iCodeHook, Members: &mCodeHook, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentActivity_codeHook})
-var sFulfillmentActivityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFulfillmentActivityType, Members: &mFulfillmentActivityType, Type: smithy.ShapeTypeEnum, Ext: &eFulfillmentActivityType})
-var sFulfillmentActivityType_RETURN_INTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETURN_INTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentActivityType_RETURN_INTENT})
-var sFulfillmentActivityType_CODE_HOOK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CODE_HOOK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFulfillmentActivityType_CODE_HOOK})
-var s_GroupNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupNumber, Type: smithy.ShapeTypeInteger, Ext: &e_GroupNumber})
-var s_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &e_IamRoleArn})
-var sImportStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportStatus, Members: &mImportStatus, Type: smithy.ShapeTypeEnum, Ext: &eImportStatus})
-var sImportStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportStatus_IN_PROGRESS})
-var sImportStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportStatus_COMPLETE})
-var sImportStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImportStatus_FAILED})
-var sInputContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputContext, Members: &mInputContext, Type: smithy.ShapeTypeStructure, Ext: &eInputContext})
-var sInputContext_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_InputContextName, Type: smithy.ShapeTypeString, Ext: &eInputContext_name})
-var s_InputContextList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InputContextList, Members: &m_InputContextList, Type: smithy.ShapeTypeList, Ext: &e_InputContextList})
-var s_InputContextList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInputContext, Members: &mInputContext, Type: smithy.ShapeTypeStructure, Ext: &e_InputContextList_member})
-var s_InputContextName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InputContextName, Type: smithy.ShapeTypeString, Ext: &e_InputContextName})
-var sIntent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntent, Members: &mIntent, Type: smithy.ShapeTypeStructure, Ext: &eIntent})
-var sIntent_intentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intentName", ID: &i_IntentName, Type: smithy.ShapeTypeString, Ext: &eIntent_intentName})
-var sIntent_intentVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intentVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eIntent_intentVersion})
-var s_IntentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntentList, Members: &m_IntentList, Type: smithy.ShapeTypeList, Ext: &e_IntentList})
-var s_IntentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIntent, Members: &mIntent, Type: smithy.ShapeTypeStructure, Ext: &e_IntentList_member})
-var sIntentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntentMetadata, Members: &mIntentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eIntentMetadata})
-var sIntentMetadata_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_IntentName, Type: smithy.ShapeTypeString, Ext: &eIntentMetadata_name})
-var sIntentMetadata_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eIntentMetadata_description})
-var sIntentMetadata_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIntentMetadata_lastUpdatedDate})
-var sIntentMetadata_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eIntentMetadata_createdDate})
-var sIntentMetadata_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eIntentMetadata_version})
-var s_IntentMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntentMetadataList, Members: &m_IntentMetadataList, Type: smithy.ShapeTypeList, Ext: &e_IntentMetadataList})
-var s_IntentMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIntentMetadata, Members: &mIntentMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_IntentMetadataList_member})
-var s_IntentName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntentName, Type: smithy.ShapeTypeString, Ext: &e_IntentName})
-var s_IntentUtteranceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntentUtteranceList, Members: &m_IntentUtteranceList, Type: smithy.ShapeTypeList, Ext: &e_IntentUtteranceList})
-var s_IntentUtteranceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Utterance, Type: smithy.ShapeTypeString, Ext: &e_IntentUtteranceList_member})
-var sInternalFailureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalFailureException, Members: &mInternalFailureException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eInternalFailureException})
-var sInternalFailureException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalFailureException_message})
-var sKendraConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKendraConfiguration, Members: &mKendraConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eKendraConfiguration})
-var sKendraConfiguration_kendraIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kendraIndex", ID: &i_KendraIndexArn, Type: smithy.ShapeTypeString, Ext: &eKendraConfiguration_kendraIndex})
-var sKendraConfiguration_queryFilterString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryFilterString", ID: &i_QueryFilterString, Type: smithy.ShapeTypeString, Ext: &eKendraConfiguration_queryFilterString})
-var sKendraConfiguration_role = smithy.NewStaticSchema(smithy.StaticSchema{Member: "role", ID: &i_roleArn, Type: smithy.ShapeTypeString, Ext: &eKendraConfiguration_role})
-var s_KendraIndexArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KendraIndexArn, Type: smithy.ShapeTypeString, Ext: &e_KendraIndexArn})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_LambdaARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaARN, Type: smithy.ShapeTypeString, Ext: &e_LambdaARN})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &i_String, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_retryAfterSeconds})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var s_ListOfUtterance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOfUtterance, Members: &m_ListOfUtterance, Type: smithy.ShapeTypeList, Ext: &e_ListOfUtterance})
-var s_ListOfUtterance_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUtteranceData, Members: &mUtteranceData, Type: smithy.ShapeTypeStructure, Ext: &e_ListOfUtterance_member})
-var s_ListsOfUtterances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListsOfUtterances, Members: &m_ListsOfUtterances, Type: smithy.ShapeTypeList, Ext: &e_ListsOfUtterances})
-var s_ListsOfUtterances_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUtteranceList, Members: &mUtteranceList, Type: smithy.ShapeTypeStructure, Ext: &e_ListsOfUtterances_member})
-var sLocale = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeEnum, Ext: &eLocale})
-var sLocale_DE_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE_DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_DE_DE})
-var sLocale_EN_AU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_AU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_EN_AU})
-var sLocale_EN_GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_EN_GB})
-var sLocale_EN_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_EN_IN})
-var sLocale_EN_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_EN_US})
-var sLocale_ES_419 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_419", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_ES_419})
-var sLocale_ES_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_ES_ES})
-var sLocale_ES_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_ES_US})
-var sLocale_FR_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR_FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_FR_FR})
-var sLocale_FR_CA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR_CA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_FR_CA})
-var sLocale_IT_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT_IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_IT_IT})
-var sLocale_JA_JP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JA_JP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_JA_JP})
-var sLocale_KO_KR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KO_KR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLocale_KO_KR})
-var s_LocaleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocaleList, Members: &m_LocaleList, Type: smithy.ShapeTypeList, Ext: &e_LocaleList})
-var s_LocaleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeEnum, Ext: &e_LocaleList_member})
-var sLogSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogSettingsRequest, Members: &mLogSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eLogSettingsRequest})
-var sLogSettingsRequest_logType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logType", ID: &iLogType, Members: &mLogType, Type: smithy.ShapeTypeEnum, Ext: &eLogSettingsRequest_logType})
-var sLogSettingsRequest_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeEnum, Ext: &eLogSettingsRequest_destination})
-var sLogSettingsRequest_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eLogSettingsRequest_kmsKeyArn})
-var sLogSettingsRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eLogSettingsRequest_resourceArn})
-var s_LogSettingsRequestList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogSettingsRequestList, Members: &m_LogSettingsRequestList, Type: smithy.ShapeTypeList, Ext: &e_LogSettingsRequestList})
-var s_LogSettingsRequestList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLogSettingsRequest, Members: &mLogSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &e_LogSettingsRequestList_member})
-var sLogSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogSettingsResponse, Members: &mLogSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eLogSettingsResponse})
-var sLogSettingsResponse_logType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logType", ID: &iLogType, Members: &mLogType, Type: smithy.ShapeTypeEnum, Ext: &eLogSettingsResponse_logType})
-var sLogSettingsResponse_destination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destination", ID: &iDestination, Members: &mDestination, Type: smithy.ShapeTypeEnum, Ext: &eLogSettingsResponse_destination})
-var sLogSettingsResponse_kmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyArn", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eLogSettingsResponse_kmsKeyArn})
-var sLogSettingsResponse_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eLogSettingsResponse_resourceArn})
-var sLogSettingsResponse_resourcePrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcePrefix", ID: &i_ResourcePrefix, Type: smithy.ShapeTypeString, Ext: &eLogSettingsResponse_resourcePrefix})
-var s_LogSettingsResponseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogSettingsResponseList, Members: &m_LogSettingsResponseList, Type: smithy.ShapeTypeList, Ext: &e_LogSettingsResponseList})
-var s_LogSettingsResponseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLogSettingsResponse, Members: &mLogSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &e_LogSettingsResponseList_member})
-var sLogType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLogType, Members: &mLogType, Type: smithy.ShapeTypeEnum, Ext: &eLogType})
-var sLogType_AUDIO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUDIO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogType_AUDIO})
-var sLogType_TEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLogType_TEXT})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMergeStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMergeStrategy, Members: &mMergeStrategy, Type: smithy.ShapeTypeEnum, Ext: &eMergeStrategy})
-var sMergeStrategy_OVERWRITE_LATEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OVERWRITE_LATEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMergeStrategy_OVERWRITE_LATEST})
-var sMergeStrategy_FAIL_ON_CONFLICT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAIL_ON_CONFLICT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMergeStrategy_FAIL_ON_CONFLICT})
-var sMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessage, Members: &mMessage, Type: smithy.ShapeTypeStructure, Ext: &eMessage})
-var sMessage_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &iContentType, Members: &mContentType, Type: smithy.ShapeTypeEnum, Ext: &eMessage_contentType})
-var sMessage_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_ContentString, Type: smithy.ShapeTypeString, Ext: &eMessage_content})
-var sMessage_groupNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupNumber", ID: &i_GroupNumber, Type: smithy.ShapeTypeInteger, Ext: &eMessage_groupNumber})
-var s_MessageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageList, Members: &m_MessageList, Type: smithy.ShapeTypeList, Ext: &e_MessageList})
-var s_MessageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMessage, Members: &mMessage, Type: smithy.ShapeTypeStructure, Ext: &e_MessageList_member})
-var s_MessageVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageVersion, Type: smithy.ShapeTypeString, Ext: &e_MessageVersion})
-var sMigrationAlert = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMigrationAlert, Members: &mMigrationAlert, Type: smithy.ShapeTypeStructure, Ext: &eMigrationAlert})
-var sMigrationAlert_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iMigrationAlertType, Members: &mMigrationAlertType, Type: smithy.ShapeTypeEnum, Ext: &eMigrationAlert_type})
-var sMigrationAlert_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_MigrationAlertMessage, Type: smithy.ShapeTypeString, Ext: &eMigrationAlert_message})
-var sMigrationAlert_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_MigrationAlertDetails, Members: &m_MigrationAlertDetails, Type: smithy.ShapeTypeList, Ext: &eMigrationAlert_details})
-var sMigrationAlert_referenceURLs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "referenceURLs", ID: &i_MigrationAlertReferenceURLs, Members: &m_MigrationAlertReferenceURLs, Type: smithy.ShapeTypeList, Ext: &eMigrationAlert_referenceURLs})
-var s_MigrationAlertDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MigrationAlertDetail, Type: smithy.ShapeTypeString, Ext: &e_MigrationAlertDetail})
-var s_MigrationAlertDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MigrationAlertDetails, Members: &m_MigrationAlertDetails, Type: smithy.ShapeTypeList, Ext: &e_MigrationAlertDetails})
-var s_MigrationAlertDetails_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MigrationAlertDetail, Type: smithy.ShapeTypeString, Ext: &e_MigrationAlertDetails_member})
-var s_MigrationAlertMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MigrationAlertMessage, Type: smithy.ShapeTypeString, Ext: &e_MigrationAlertMessage})
-var s_MigrationAlertReferenceURL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MigrationAlertReferenceURL, Type: smithy.ShapeTypeString, Ext: &e_MigrationAlertReferenceURL})
-var s_MigrationAlertReferenceURLs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MigrationAlertReferenceURLs, Members: &m_MigrationAlertReferenceURLs, Type: smithy.ShapeTypeList, Ext: &e_MigrationAlertReferenceURLs})
-var s_MigrationAlertReferenceURLs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MigrationAlertReferenceURL, Type: smithy.ShapeTypeString, Ext: &e_MigrationAlertReferenceURLs_member})
-var s_MigrationAlerts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MigrationAlerts, Members: &m_MigrationAlerts, Type: smithy.ShapeTypeList, Ext: &e_MigrationAlerts})
-var s_MigrationAlerts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMigrationAlert, Members: &mMigrationAlert, Type: smithy.ShapeTypeStructure, Ext: &e_MigrationAlerts_member})
-var sMigrationAlertType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMigrationAlertType, Members: &mMigrationAlertType, Type: smithy.ShapeTypeEnum, Ext: &eMigrationAlertType})
-var sMigrationAlertType_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationAlertType_ERROR})
-var sMigrationAlertType_WARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WARN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationAlertType_WARN})
-var s_MigrationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MigrationId, Type: smithy.ShapeTypeString, Ext: &e_MigrationId})
-var sMigrationSortAttribute = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMigrationSortAttribute, Members: &mMigrationSortAttribute, Type: smithy.ShapeTypeEnum, Ext: &eMigrationSortAttribute})
-var sMigrationSortAttribute_V1_BOT_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "V1_BOT_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationSortAttribute_V1_BOT_NAME})
-var sMigrationSortAttribute_MIGRATION_DATE_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIGRATION_DATE_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationSortAttribute_MIGRATION_DATE_TIME})
-var sMigrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMigrationStatus, Members: &mMigrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eMigrationStatus})
-var sMigrationStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationStatus_IN_PROGRESS})
-var sMigrationStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationStatus_COMPLETED})
-var sMigrationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationStatus_FAILED})
-var sMigrationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMigrationStrategy, Members: &mMigrationStrategy, Type: smithy.ShapeTypeEnum, Ext: &eMigrationStrategy})
-var sMigrationStrategy_CREATE_NEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_NEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationStrategy_CREATE_NEW})
-var sMigrationStrategy_UPDATE_EXISTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_EXISTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMigrationStrategy_UPDATE_EXISTING})
-var sMigrationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMigrationSummary, Members: &mMigrationSummary, Type: smithy.ShapeTypeStructure, Ext: &eMigrationSummary})
-var sMigrationSummary_migrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationId", ID: &i_MigrationId, Type: smithy.ShapeTypeString, Ext: &eMigrationSummary_migrationId})
-var sMigrationSummary_v1BotName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v1BotName", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eMigrationSummary_v1BotName})
-var sMigrationSummary_v1BotVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v1BotVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eMigrationSummary_v1BotVersion})
-var sMigrationSummary_v1BotLocale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v1BotLocale", ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeEnum, Ext: &eMigrationSummary_v1BotLocale})
-var sMigrationSummary_v2BotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v2BotId", ID: &i_V2BotId, Type: smithy.ShapeTypeString, Ext: &eMigrationSummary_v2BotId})
-var sMigrationSummary_v2BotRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v2BotRole", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eMigrationSummary_v2BotRole})
-var sMigrationSummary_migrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationStatus", ID: &iMigrationStatus, Members: &mMigrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eMigrationSummary_migrationStatus})
-var sMigrationSummary_migrationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationStrategy", ID: &iMigrationStrategy, Members: &mMigrationStrategy, Type: smithy.ShapeTypeEnum, Ext: &eMigrationSummary_migrationStrategy})
-var sMigrationSummary_migrationTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eMigrationSummary_migrationTimestamp})
-var s_MigrationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MigrationSummaryList, Members: &m_MigrationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_MigrationSummaryList})
-var s_MigrationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMigrationSummary, Members: &mMigrationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MigrationSummaryList_member})
-var s_Name = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &e_Name})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_message})
-var s_NumericalVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumericalVersion, Type: smithy.ShapeTypeString, Ext: &e_NumericalVersion})
-var sObfuscationSetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObfuscationSetting, Members: &mObfuscationSetting, Type: smithy.ShapeTypeEnum, Ext: &eObfuscationSetting})
-var sObfuscationSetting_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObfuscationSetting_NONE})
-var sObfuscationSetting_DEFAULT_OBFUSCATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT_OBFUSCATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObfuscationSetting_DEFAULT_OBFUSCATION})
-var sOutputContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputContext, Members: &mOutputContext, Type: smithy.ShapeTypeStructure, Ext: &eOutputContext})
-var sOutputContext_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_OutputContextName, Type: smithy.ShapeTypeString, Ext: &eOutputContext_name})
-var sOutputContext_timeToLiveInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timeToLiveInSeconds", ID: &i_ContextTimeToLiveInSeconds, Type: smithy.ShapeTypeInteger, Ext: &eOutputContext_timeToLiveInSeconds})
-var sOutputContext_turnsToLive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "turnsToLive", ID: &i_ContextTurnsToLive, Type: smithy.ShapeTypeInteger, Ext: &eOutputContext_turnsToLive})
-var s_OutputContextList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputContextList, Members: &m_OutputContextList, Type: smithy.ShapeTypeList, Ext: &e_OutputContextList})
-var s_OutputContextList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOutputContext, Members: &mOutputContext, Type: smithy.ShapeTypeStructure, Ext: &e_OutputContextList_member})
-var s_OutputContextName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputContextName, Type: smithy.ShapeTypeString, Ext: &e_OutputContextName})
-var sPreconditionFailedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPreconditionFailedException, Members: &mPreconditionFailedException, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &ePreconditionFailedException})
-var sPreconditionFailedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePreconditionFailedException_message})
-var s_Priority = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &e_Priority})
-var sProcessBehavior = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProcessBehavior, Members: &mProcessBehavior, Type: smithy.ShapeTypeEnum, Ext: &eProcessBehavior})
-var sProcessBehavior_SAVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessBehavior_SAVE})
-var sProcessBehavior_BUILD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcessBehavior_BUILD})
-var sPrompt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrompt, Members: &mPrompt, Type: smithy.ShapeTypeStructure, Ext: &ePrompt})
-var sPrompt_messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messages", ID: &i_MessageList, Members: &m_MessageList, Type: smithy.ShapeTypeList, Ext: &ePrompt_messages})
-var sPrompt_maxAttempts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxAttempts", ID: &i_PromptMaxAttempts, Type: smithy.ShapeTypeInteger, Ext: &ePrompt_maxAttempts})
-var sPrompt_responseCard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responseCard", ID: &i_ResponseCard, Type: smithy.ShapeTypeString, Ext: &ePrompt_responseCard})
-var s_PromptMaxAttempts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PromptMaxAttempts, Type: smithy.ShapeTypeInteger, Ext: &e_PromptMaxAttempts})
-var s_QueryFilterString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryFilterString, Type: smithy.ShapeTypeString, Ext: &e_QueryFilterString})
-var sReferenceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReferenceType, Members: &mReferenceType, Type: smithy.ShapeTypeEnum, Ext: &eReferenceType})
-var sReferenceType_INTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReferenceType_INTENT})
-var sReferenceType_BOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReferenceType_BOT})
-var sReferenceType_BOTALIAS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOTALIAS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReferenceType_BOTALIAS})
-var sReferenceType_BOTCHANNEL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOTCHANNEL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReferenceType_BOTCHANNEL})
-var s_RegexPattern = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegexPattern, Type: smithy.ShapeTypeString, Ext: &e_RegexPattern})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var sResourceInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceInUseException, Members: &mResourceInUseException, Traits: &t43, Type: smithy.ShapeTypeStructure, Ext: &eResourceInUseException})
-var sResourceInUseException_referenceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "referenceType", ID: &iReferenceType, Members: &mReferenceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceInUseException_referenceType})
-var sResourceInUseException_exampleReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exampleReference", ID: &iResourceReference, Members: &mResourceReference, Type: smithy.ShapeTypeStructure, Ext: &eResourceInUseException_exampleReference})
-var s_ResourcePrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourcePrefix, Type: smithy.ShapeTypeString, Ext: &e_ResourcePrefix})
-var sResourceReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceReference, Members: &mResourceReference, Type: smithy.ShapeTypeStructure, Ext: &eResourceReference})
-var sResourceReference_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eResourceReference_name})
-var sResourceReference_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eResourceReference_version})
-var sResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eResourceType})
-var sResourceType_BOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_BOT})
-var sResourceType_INTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_INTENT})
-var sResourceType_SLOT_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SLOT_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceType_SLOT_TYPE})
-var s_ResponseCard = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponseCard, Type: smithy.ShapeTypeString, Ext: &e_ResponseCard})
-var s_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_roleArn, Type: smithy.ShapeTypeString, Ext: &e_roleArn})
-var s_SessionTTL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionTTL, Type: smithy.ShapeTypeInteger, Ext: &e_SessionTTL})
-var sSlot = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlot, Members: &mSlot, Type: smithy.ShapeTypeStructure, Ext: &eSlot})
-var sSlot_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SlotName, Type: smithy.ShapeTypeString, Ext: &eSlot_name})
-var sSlot_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eSlot_description})
-var sSlot_slotConstraint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotConstraint", ID: &iSlotConstraint, Members: &mSlotConstraint, Type: smithy.ShapeTypeEnum, Ext: &eSlot_slotConstraint})
-var sSlot_slotType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotType", ID: &i_CustomOrBuiltinSlotTypeName, Type: smithy.ShapeTypeString, Ext: &eSlot_slotType})
-var sSlot_slotTypeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotTypeVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eSlot_slotTypeVersion})
-var sSlot_valueElicitationPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valueElicitationPrompt", ID: &iPrompt, Members: &mPrompt, Type: smithy.ShapeTypeStructure, Ext: &eSlot_valueElicitationPrompt})
-var sSlot_priority = smithy.NewStaticSchema(smithy.StaticSchema{Member: "priority", ID: &i_Priority, Type: smithy.ShapeTypeInteger, Ext: &eSlot_priority})
-var sSlot_sampleUtterances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleUtterances", ID: &i_SlotUtteranceList, Members: &m_SlotUtteranceList, Type: smithy.ShapeTypeList, Ext: &eSlot_sampleUtterances})
-var sSlot_responseCard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responseCard", ID: &i_ResponseCard, Type: smithy.ShapeTypeString, Ext: &eSlot_responseCard})
-var sSlot_obfuscationSetting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "obfuscationSetting", ID: &iObfuscationSetting, Members: &mObfuscationSetting, Type: smithy.ShapeTypeEnum, Ext: &eSlot_obfuscationSetting})
-var sSlot_defaultValueSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValueSpec", ID: &iSlotDefaultValueSpec, Members: &mSlotDefaultValueSpec, Type: smithy.ShapeTypeStructure, Ext: &eSlot_defaultValueSpec})
-var sSlotConstraint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlotConstraint, Members: &mSlotConstraint, Type: smithy.ShapeTypeEnum, Ext: &eSlotConstraint})
-var sSlotConstraint_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSlotConstraint_REQUIRED})
-var sSlotConstraint_OPTIONAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTIONAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSlotConstraint_OPTIONAL})
-var sSlotDefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlotDefaultValue, Members: &mSlotDefaultValue, Type: smithy.ShapeTypeStructure, Ext: &eSlotDefaultValue})
-var sSlotDefaultValue_defaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValue", ID: &i_SlotDefaultValueString, Type: smithy.ShapeTypeString, Ext: &eSlotDefaultValue_defaultValue})
-var s_SlotDefaultValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlotDefaultValueList, Members: &m_SlotDefaultValueList, Type: smithy.ShapeTypeList, Ext: &e_SlotDefaultValueList})
-var s_SlotDefaultValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSlotDefaultValue, Members: &mSlotDefaultValue, Type: smithy.ShapeTypeStructure, Ext: &e_SlotDefaultValueList_member})
-var sSlotDefaultValueSpec = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlotDefaultValueSpec, Members: &mSlotDefaultValueSpec, Type: smithy.ShapeTypeStructure, Ext: &eSlotDefaultValueSpec})
-var sSlotDefaultValueSpec_defaultValueList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultValueList", ID: &i_SlotDefaultValueList, Members: &m_SlotDefaultValueList, Type: smithy.ShapeTypeList, Ext: &eSlotDefaultValueSpec_defaultValueList})
-var s_SlotDefaultValueString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlotDefaultValueString, Type: smithy.ShapeTypeString, Ext: &e_SlotDefaultValueString})
-var s_SlotList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlotList, Members: &m_SlotList, Type: smithy.ShapeTypeList, Ext: &e_SlotList})
-var s_SlotList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSlot, Members: &mSlot, Type: smithy.ShapeTypeStructure, Ext: &e_SlotList_member})
-var s_SlotName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlotName, Type: smithy.ShapeTypeString, Ext: &e_SlotName})
-var sSlotTypeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlotTypeConfiguration, Members: &mSlotTypeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSlotTypeConfiguration})
-var sSlotTypeConfiguration_regexConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "regexConfiguration", ID: &iSlotTypeRegexConfiguration, Members: &mSlotTypeRegexConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSlotTypeConfiguration_regexConfiguration})
-var s_SlotTypeConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlotTypeConfigurations, Members: &m_SlotTypeConfigurations, Type: smithy.ShapeTypeList, Ext: &e_SlotTypeConfigurations})
-var s_SlotTypeConfigurations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSlotTypeConfiguration, Members: &mSlotTypeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_SlotTypeConfigurations_member})
-var sSlotTypeMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlotTypeMetadata, Members: &mSlotTypeMetadata, Type: smithy.ShapeTypeStructure, Ext: &eSlotTypeMetadata})
-var sSlotTypeMetadata_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SlotTypeName, Type: smithy.ShapeTypeString, Ext: &eSlotTypeMetadata_name})
-var sSlotTypeMetadata_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eSlotTypeMetadata_description})
-var sSlotTypeMetadata_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSlotTypeMetadata_lastUpdatedDate})
-var sSlotTypeMetadata_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSlotTypeMetadata_createdDate})
-var sSlotTypeMetadata_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eSlotTypeMetadata_version})
-var s_SlotTypeMetadataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlotTypeMetadataList, Members: &m_SlotTypeMetadataList, Type: smithy.ShapeTypeList, Ext: &e_SlotTypeMetadataList})
-var s_SlotTypeMetadataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSlotTypeMetadata, Members: &mSlotTypeMetadata, Type: smithy.ShapeTypeStructure, Ext: &e_SlotTypeMetadataList_member})
-var s_SlotTypeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlotTypeName, Type: smithy.ShapeTypeString, Ext: &e_SlotTypeName})
-var sSlotTypeRegexConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlotTypeRegexConfiguration, Members: &mSlotTypeRegexConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSlotTypeRegexConfiguration})
-var sSlotTypeRegexConfiguration_pattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pattern", ID: &i_RegexPattern, Type: smithy.ShapeTypeString, Ext: &eSlotTypeRegexConfiguration_pattern})
-var s_SlotUtteranceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlotUtteranceList, Members: &m_SlotUtteranceList, Type: smithy.ShapeTypeList, Ext: &e_SlotUtteranceList})
-var s_SlotUtteranceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Utterance, Type: smithy.ShapeTypeString, Ext: &e_SlotUtteranceList_member})
-var sSlotValueSelectionStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlotValueSelectionStrategy, Members: &mSlotValueSelectionStrategy, Type: smithy.ShapeTypeEnum, Ext: &eSlotValueSelectionStrategy})
-var sSlotValueSelectionStrategy_ORIGINAL_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORIGINAL_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSlotValueSelectionStrategy_ORIGINAL_VALUE})
-var sSlotValueSelectionStrategy_TOP_RESOLUTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOP_RESOLUTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSlotValueSelectionStrategy_TOP_RESOLUTION})
-var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
-var sSortOrder_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASCENDING})
-var sSortOrder_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESCENDING})
-var sStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &eStatement})
-var sStatement_messages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messages", ID: &i_MessageList, Members: &m_MessageList, Type: smithy.ShapeTypeList, Ext: &eStatement_messages})
-var sStatement_responseCard = smithy.NewStaticSchema(smithy.StaticSchema{Member: "responseCard", ID: &i_ResponseCard, Type: smithy.ShapeTypeString, Ext: &eStatement_responseCard})
-var sStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eStatus})
-var sStatus_BUILDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_BUILDING})
-var sStatus_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_READY})
-var sStatus_READY_BASIC_TESTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY_BASIC_TESTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_READY_BASIC_TESTING})
-var sStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_FAILED})
-var sStatus_NOT_BUILT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_BUILT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatus_NOT_BUILT})
-var sStatusType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatusType, Members: &mStatusType, Type: smithy.ShapeTypeEnum, Ext: &eStatusType})
-var sStatusType_DETECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DETECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusType_DETECTED})
-var sStatusType_MISSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatusType_MISSED})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_SynonymList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SynonymList, Members: &m_SynonymList, Type: smithy.ShapeTypeList, Ext: &e_SynonymList})
-var s_SynonymList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Value, Type: smithy.ShapeTypeString, Ext: &e_SynonymList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_UserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &e_UserId})
-var s_Utterance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Utterance, Type: smithy.ShapeTypeString, Ext: &e_Utterance})
-var sUtteranceData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUtteranceData, Members: &mUtteranceData, Type: smithy.ShapeTypeStructure, Ext: &eUtteranceData})
-var sUtteranceData_utteranceString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "utteranceString", ID: &i_UtteranceString, Type: smithy.ShapeTypeString, Ext: &eUtteranceData_utteranceString})
-var sUtteranceData_count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "count", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eUtteranceData_count})
-var sUtteranceData_distinctUsers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "distinctUsers", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eUtteranceData_distinctUsers})
-var sUtteranceData_firstUtteredDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firstUtteredDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUtteranceData_firstUtteredDate})
-var sUtteranceData_lastUtteredDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUtteredDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUtteranceData_lastUtteredDate})
-var sUtteranceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUtteranceList, Members: &mUtteranceList, Type: smithy.ShapeTypeStructure, Ext: &eUtteranceList})
-var sUtteranceList_botVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eUtteranceList_botVersion})
-var sUtteranceList_utterances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "utterances", ID: &i_ListOfUtterance, Members: &m_ListOfUtterance, Type: smithy.ShapeTypeList, Ext: &eUtteranceList_utterances})
-var s_UtteranceString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UtteranceString, Type: smithy.ShapeTypeString, Ext: &e_UtteranceString})
-var s_V2BotId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_V2BotId, Type: smithy.ShapeTypeString, Ext: &e_V2BotId})
-var s_V2BotName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_V2BotName, Type: smithy.ShapeTypeString, Ext: &e_V2BotName})
-var s_Value = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Value, Type: smithy.ShapeTypeString, Ext: &e_Value})
-var s_Version = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &e_Version})
-var sCreateBotVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBotVersionRequest, Members: &mCreateBotVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBotVersionRequest})
-var sCreateBotVersionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateBotVersionRequest_name})
-var sCreateBotVersionRequest_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateBotVersionRequest_checksum})
-var sCreateBotVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBotVersionResponse, Members: &mCreateBotVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBotVersionResponse})
-var sCreateBotVersionResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eCreateBotVersionResponse_name})
-var sCreateBotVersionResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateBotVersionResponse_description})
-var sCreateBotVersionResponse_intents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intents", ID: &i_IntentList, Members: &m_IntentList, Type: smithy.ShapeTypeList, Ext: &eCreateBotVersionResponse_intents})
-var sCreateBotVersionResponse_clarificationPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clarificationPrompt", ID: &iPrompt, Members: &mPrompt, Type: smithy.ShapeTypeStructure, Ext: &eCreateBotVersionResponse_clarificationPrompt})
-var sCreateBotVersionResponse_abortStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "abortStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &eCreateBotVersionResponse_abortStatement})
-var sCreateBotVersionResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateBotVersionResponse_status})
-var sCreateBotVersionResponse_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateBotVersionResponse_failureReason})
-var sCreateBotVersionResponse_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateBotVersionResponse_lastUpdatedDate})
-var sCreateBotVersionResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateBotVersionResponse_createdDate})
-var sCreateBotVersionResponse_idleSessionTTLInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idleSessionTTLInSeconds", ID: &i_SessionTTL, Type: smithy.ShapeTypeInteger, Ext: &eCreateBotVersionResponse_idleSessionTTLInSeconds})
-var sCreateBotVersionResponse_voiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "voiceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateBotVersionResponse_voiceId})
-var sCreateBotVersionResponse_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateBotVersionResponse_checksum})
-var sCreateBotVersionResponse_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eCreateBotVersionResponse_version})
-var sCreateBotVersionResponse_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeEnum, Ext: &eCreateBotVersionResponse_locale})
-var sCreateBotVersionResponse_childDirected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childDirected", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBotVersionResponse_childDirected})
-var sCreateBotVersionResponse_enableModelImprovements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableModelImprovements", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBotVersionResponse_enableModelImprovements})
-var sCreateBotVersionResponse_detectSentiment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detectSentiment", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateBotVersionResponse_detectSentiment})
-var sCreateIntentVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIntentVersionRequest, Members: &mCreateIntentVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateIntentVersionRequest})
-var sCreateIntentVersionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_IntentName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateIntentVersionRequest_name})
-var sCreateIntentVersionRequest_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateIntentVersionRequest_checksum})
-var sCreateIntentVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateIntentVersionResponse, Members: &mCreateIntentVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateIntentVersionResponse})
-var sCreateIntentVersionResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_IntentName, Type: smithy.ShapeTypeString, Ext: &eCreateIntentVersionResponse_name})
-var sCreateIntentVersionResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateIntentVersionResponse_description})
-var sCreateIntentVersionResponse_slots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slots", ID: &i_SlotList, Members: &m_SlotList, Type: smithy.ShapeTypeList, Ext: &eCreateIntentVersionResponse_slots})
-var sCreateIntentVersionResponse_sampleUtterances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleUtterances", ID: &i_IntentUtteranceList, Members: &m_IntentUtteranceList, Type: smithy.ShapeTypeList, Ext: &eCreateIntentVersionResponse_sampleUtterances})
-var sCreateIntentVersionResponse_confirmationPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "confirmationPrompt", ID: &iPrompt, Members: &mPrompt, Type: smithy.ShapeTypeStructure, Ext: &eCreateIntentVersionResponse_confirmationPrompt})
-var sCreateIntentVersionResponse_rejectionStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rejectionStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &eCreateIntentVersionResponse_rejectionStatement})
-var sCreateIntentVersionResponse_followUpPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "followUpPrompt", ID: &iFollowUpPrompt, Members: &mFollowUpPrompt, Type: smithy.ShapeTypeStructure, Ext: &eCreateIntentVersionResponse_followUpPrompt})
-var sCreateIntentVersionResponse_conclusionStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conclusionStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &eCreateIntentVersionResponse_conclusionStatement})
-var sCreateIntentVersionResponse_dialogCodeHook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogCodeHook", ID: &iCodeHook, Members: &mCodeHook, Type: smithy.ShapeTypeStructure, Ext: &eCreateIntentVersionResponse_dialogCodeHook})
-var sCreateIntentVersionResponse_fulfillmentActivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentActivity", ID: &iFulfillmentActivity, Members: &mFulfillmentActivity, Type: smithy.ShapeTypeStructure, Ext: &eCreateIntentVersionResponse_fulfillmentActivity})
-var sCreateIntentVersionResponse_parentIntentSignature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentIntentSignature", ID: &i_BuiltinIntentSignature, Type: smithy.ShapeTypeString, Ext: &eCreateIntentVersionResponse_parentIntentSignature})
-var sCreateIntentVersionResponse_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateIntentVersionResponse_lastUpdatedDate})
-var sCreateIntentVersionResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateIntentVersionResponse_createdDate})
-var sCreateIntentVersionResponse_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eCreateIntentVersionResponse_version})
-var sCreateIntentVersionResponse_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateIntentVersionResponse_checksum})
-var sCreateIntentVersionResponse_kendraConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kendraConfiguration", ID: &iKendraConfiguration, Members: &mKendraConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateIntentVersionResponse_kendraConfiguration})
-var sCreateIntentVersionResponse_inputContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputContexts", ID: &i_InputContextList, Members: &m_InputContextList, Type: smithy.ShapeTypeList, Ext: &eCreateIntentVersionResponse_inputContexts})
-var sCreateIntentVersionResponse_outputContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputContexts", ID: &i_OutputContextList, Members: &m_OutputContextList, Type: smithy.ShapeTypeList, Ext: &eCreateIntentVersionResponse_outputContexts})
-var sCreateSlotTypeVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSlotTypeVersionRequest, Members: &mCreateSlotTypeVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSlotTypeVersionRequest})
-var sCreateSlotTypeVersionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SlotTypeName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateSlotTypeVersionRequest_name})
-var sCreateSlotTypeVersionRequest_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateSlotTypeVersionRequest_checksum})
-var sCreateSlotTypeVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSlotTypeVersionResponse, Members: &mCreateSlotTypeVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSlotTypeVersionResponse})
-var sCreateSlotTypeVersionResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SlotTypeName, Type: smithy.ShapeTypeString, Ext: &eCreateSlotTypeVersionResponse_name})
-var sCreateSlotTypeVersionResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eCreateSlotTypeVersionResponse_description})
-var sCreateSlotTypeVersionResponse_enumerationValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enumerationValues", ID: &i_EnumerationValues, Members: &m_EnumerationValues, Type: smithy.ShapeTypeList, Ext: &eCreateSlotTypeVersionResponse_enumerationValues})
-var sCreateSlotTypeVersionResponse_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateSlotTypeVersionResponse_lastUpdatedDate})
-var sCreateSlotTypeVersionResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateSlotTypeVersionResponse_createdDate})
-var sCreateSlotTypeVersionResponse_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eCreateSlotTypeVersionResponse_version})
-var sCreateSlotTypeVersionResponse_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCreateSlotTypeVersionResponse_checksum})
-var sCreateSlotTypeVersionResponse_valueSelectionStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valueSelectionStrategy", ID: &iSlotValueSelectionStrategy, Members: &mSlotValueSelectionStrategy, Type: smithy.ShapeTypeEnum, Ext: &eCreateSlotTypeVersionResponse_valueSelectionStrategy})
-var sCreateSlotTypeVersionResponse_parentSlotTypeSignature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentSlotTypeSignature", ID: &i_CustomOrBuiltinSlotTypeName, Type: smithy.ShapeTypeString, Ext: &eCreateSlotTypeVersionResponse_parentSlotTypeSignature})
-var sCreateSlotTypeVersionResponse_slotTypeConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotTypeConfigurations", ID: &i_SlotTypeConfigurations, Members: &m_SlotTypeConfigurations, Type: smithy.ShapeTypeList, Ext: &eCreateSlotTypeVersionResponse_slotTypeConfigurations})
-var sDeleteBotAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBotAliasRequest, Members: &mDeleteBotAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBotAliasRequest})
-var sDeleteBotAliasRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AliasName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteBotAliasRequest_name})
-var sDeleteBotAliasRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteBotAliasRequest_botName})
-var sDeleteBotChannelAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBotChannelAssociationRequest, Members: &mDeleteBotChannelAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBotChannelAssociationRequest})
-var sDeleteBotChannelAssociationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotChannelName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteBotChannelAssociationRequest_name})
-var sDeleteBotChannelAssociationRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteBotChannelAssociationRequest_botName})
-var sDeleteBotChannelAssociationRequest_botAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botAlias", ID: &i_AliasName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteBotChannelAssociationRequest_botAlias})
-var sDeleteBotRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBotRequest, Members: &mDeleteBotRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBotRequest})
-var sDeleteBotRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteBotRequest_name})
-var sDeleteBotVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBotVersionRequest, Members: &mDeleteBotVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBotVersionRequest})
-var sDeleteBotVersionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteBotVersionRequest_name})
-var sDeleteBotVersionRequest_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_NumericalVersion, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteBotVersionRequest_version})
-var sDeleteIntentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIntentRequest, Members: &mDeleteIntentRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIntentRequest})
-var sDeleteIntentRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_IntentName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteIntentRequest_name})
-var sDeleteIntentVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteIntentVersionRequest, Members: &mDeleteIntentVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteIntentVersionRequest})
-var sDeleteIntentVersionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_IntentName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteIntentVersionRequest_name})
-var sDeleteIntentVersionRequest_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_NumericalVersion, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteIntentVersionRequest_version})
-var sDeleteSlotTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlotTypeRequest, Members: &mDeleteSlotTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlotTypeRequest})
-var sDeleteSlotTypeRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SlotTypeName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteSlotTypeRequest_name})
-var sDeleteSlotTypeVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSlotTypeVersionRequest, Members: &mDeleteSlotTypeVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSlotTypeVersionRequest})
-var sDeleteSlotTypeVersionRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SlotTypeName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteSlotTypeVersionRequest_name})
-var sDeleteSlotTypeVersionRequest_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_NumericalVersion, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteSlotTypeVersionRequest_version})
-var sDeleteUtterancesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUtterancesRequest, Members: &mDeleteUtterancesRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteUtterancesRequest})
-var sDeleteUtterancesRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteUtterancesRequest_botName})
-var sDeleteUtterancesRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteUtterancesRequest_userId})
-var sGetBotAliasesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotAliasesRequest, Members: &mGetBotAliasesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBotAliasesRequest})
-var sGetBotAliasesRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetBotAliasesRequest_botName})
-var sGetBotAliasesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetBotAliasesRequest_nextToken})
-var sGetBotAliasesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eGetBotAliasesRequest_maxResults})
-var sGetBotAliasesRequest_nameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nameContains", ID: &i_AliasName, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetBotAliasesRequest_nameContains})
-var sGetBotAliasesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotAliasesResponse, Members: &mGetBotAliasesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBotAliasesResponse})
-var sGetBotAliasesResponse_BotAliases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BotAliases", ID: &i_BotAliasMetadataList, Members: &m_BotAliasMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetBotAliasesResponse_BotAliases})
-var sGetBotAliasesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetBotAliasesResponse_nextToken})
-var sGetBotAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotAliasRequest, Members: &mGetBotAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBotAliasRequest})
-var sGetBotAliasRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AliasName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetBotAliasRequest_name})
-var sGetBotAliasRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetBotAliasRequest_botName})
-var sGetBotAliasResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotAliasResponse, Members: &mGetBotAliasResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBotAliasResponse})
-var sGetBotAliasResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eGetBotAliasResponse_name})
-var sGetBotAliasResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetBotAliasResponse_description})
-var sGetBotAliasResponse_botVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eGetBotAliasResponse_botVersion})
-var sGetBotAliasResponse_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eGetBotAliasResponse_botName})
-var sGetBotAliasResponse_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBotAliasResponse_lastUpdatedDate})
-var sGetBotAliasResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBotAliasResponse_createdDate})
-var sGetBotAliasResponse_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetBotAliasResponse_checksum})
-var sGetBotAliasResponse_conversationLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conversationLogs", ID: &iConversationLogsResponse, Members: &mConversationLogsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBotAliasResponse_conversationLogs})
-var sGetBotChannelAssociationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotChannelAssociationRequest, Members: &mGetBotChannelAssociationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBotChannelAssociationRequest})
-var sGetBotChannelAssociationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotChannelName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationRequest_name})
-var sGetBotChannelAssociationRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationRequest_botName})
-var sGetBotChannelAssociationRequest_botAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botAlias", ID: &i_AliasName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationRequest_botAlias})
-var sGetBotChannelAssociationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotChannelAssociationResponse, Members: &mGetBotChannelAssociationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBotChannelAssociationResponse})
-var sGetBotChannelAssociationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotChannelName, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationResponse_name})
-var sGetBotChannelAssociationResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationResponse_description})
-var sGetBotChannelAssociationResponse_botAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botAlias", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationResponse_botAlias})
-var sGetBotChannelAssociationResponse_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationResponse_botName})
-var sGetBotChannelAssociationResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBotChannelAssociationResponse_createdDate})
-var sGetBotChannelAssociationResponse_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iChannelType, Members: &mChannelType, Type: smithy.ShapeTypeEnum, Ext: &eGetBotChannelAssociationResponse_type})
-var sGetBotChannelAssociationResponse_botConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botConfiguration", ID: &i_ChannelConfigurationMap, Members: &m_ChannelConfigurationMap, Traits: &t44, Type: smithy.ShapeTypeMap, Ext: &eGetBotChannelAssociationResponse_botConfiguration})
-var sGetBotChannelAssociationResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iChannelStatus, Members: &mChannelStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetBotChannelAssociationResponse_status})
-var sGetBotChannelAssociationResponse_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationResponse_failureReason})
-var sGetBotChannelAssociationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotChannelAssociationsRequest, Members: &mGetBotChannelAssociationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBotChannelAssociationsRequest})
-var sGetBotChannelAssociationsRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationsRequest_botName})
-var sGetBotChannelAssociationsRequest_botAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botAlias", ID: &i_AliasNameOrListAll, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationsRequest_botAlias})
-var sGetBotChannelAssociationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationsRequest_nextToken})
-var sGetBotChannelAssociationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eGetBotChannelAssociationsRequest_maxResults})
-var sGetBotChannelAssociationsRequest_nameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nameContains", ID: &i_BotChannelName, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationsRequest_nameContains})
-var sGetBotChannelAssociationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotChannelAssociationsResponse, Members: &mGetBotChannelAssociationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBotChannelAssociationsResponse})
-var sGetBotChannelAssociationsResponse_botChannelAssociations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botChannelAssociations", ID: &i_BotChannelAssociationList, Members: &m_BotChannelAssociationList, Type: smithy.ShapeTypeList, Ext: &eGetBotChannelAssociationsResponse_botChannelAssociations})
-var sGetBotChannelAssociationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetBotChannelAssociationsResponse_nextToken})
-var sGetBotRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotRequest, Members: &mGetBotRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBotRequest})
-var sGetBotRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetBotRequest_name})
-var sGetBotRequest_versionOrAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionOrAlias", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetBotRequest_versionOrAlias})
-var sGetBotResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotResponse, Members: &mGetBotResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBotResponse})
-var sGetBotResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eGetBotResponse_name})
-var sGetBotResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetBotResponse_description})
-var sGetBotResponse_intents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intents", ID: &i_IntentList, Members: &m_IntentList, Type: smithy.ShapeTypeList, Ext: &eGetBotResponse_intents})
-var sGetBotResponse_enableModelImprovements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableModelImprovements", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetBotResponse_enableModelImprovements})
-var sGetBotResponse_nluIntentConfidenceThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nluIntentConfidenceThreshold", ID: &i_ConfidenceThreshold, Type: smithy.ShapeTypeDouble, Ext: &eGetBotResponse_nluIntentConfidenceThreshold})
-var sGetBotResponse_clarificationPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clarificationPrompt", ID: &iPrompt, Members: &mPrompt, Type: smithy.ShapeTypeStructure, Ext: &eGetBotResponse_clarificationPrompt})
-var sGetBotResponse_abortStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "abortStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &eGetBotResponse_abortStatement})
-var sGetBotResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetBotResponse_status})
-var sGetBotResponse_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetBotResponse_failureReason})
-var sGetBotResponse_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBotResponse_lastUpdatedDate})
-var sGetBotResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBotResponse_createdDate})
-var sGetBotResponse_idleSessionTTLInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idleSessionTTLInSeconds", ID: &i_SessionTTL, Type: smithy.ShapeTypeInteger, Ext: &eGetBotResponse_idleSessionTTLInSeconds})
-var sGetBotResponse_voiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "voiceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetBotResponse_voiceId})
-var sGetBotResponse_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetBotResponse_checksum})
-var sGetBotResponse_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eGetBotResponse_version})
-var sGetBotResponse_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeEnum, Ext: &eGetBotResponse_locale})
-var sGetBotResponse_childDirected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childDirected", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetBotResponse_childDirected})
-var sGetBotResponse_detectSentiment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detectSentiment", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetBotResponse_detectSentiment})
-var sGetBotsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotsRequest, Members: &mGetBotsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBotsRequest})
-var sGetBotsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetBotsRequest_nextToken})
-var sGetBotsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eGetBotsRequest_maxResults})
-var sGetBotsRequest_nameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nameContains", ID: &i_BotName, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetBotsRequest_nameContains})
-var sGetBotsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotsResponse, Members: &mGetBotsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBotsResponse})
-var sGetBotsResponse_bots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bots", ID: &i_BotMetadataList, Members: &m_BotMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetBotsResponse_bots})
-var sGetBotsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetBotsResponse_nextToken})
-var sGetBotVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotVersionsRequest, Members: &mGetBotVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBotVersionsRequest})
-var sGetBotVersionsRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetBotVersionsRequest_name})
-var sGetBotVersionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetBotVersionsRequest_nextToken})
-var sGetBotVersionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eGetBotVersionsRequest_maxResults})
-var sGetBotVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBotVersionsResponse, Members: &mGetBotVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBotVersionsResponse})
-var sGetBotVersionsResponse_bots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bots", ID: &i_BotMetadataList, Members: &m_BotMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetBotVersionsResponse_bots})
-var sGetBotVersionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetBotVersionsResponse_nextToken})
-var sGetBuiltinIntentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBuiltinIntentRequest, Members: &mGetBuiltinIntentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBuiltinIntentRequest})
-var sGetBuiltinIntentRequest_signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signature", ID: &i_BuiltinIntentSignature, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetBuiltinIntentRequest_signature})
-var sGetBuiltinIntentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBuiltinIntentResponse, Members: &mGetBuiltinIntentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBuiltinIntentResponse})
-var sGetBuiltinIntentResponse_signature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signature", ID: &i_BuiltinIntentSignature, Type: smithy.ShapeTypeString, Ext: &eGetBuiltinIntentResponse_signature})
-var sGetBuiltinIntentResponse_supportedLocales = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedLocales", ID: &i_LocaleList, Members: &m_LocaleList, Type: smithy.ShapeTypeList, Ext: &eGetBuiltinIntentResponse_supportedLocales})
-var sGetBuiltinIntentResponse_slots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slots", ID: &i_BuiltinIntentSlotList, Members: &m_BuiltinIntentSlotList, Type: smithy.ShapeTypeList, Ext: &eGetBuiltinIntentResponse_slots})
-var sGetBuiltinIntentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBuiltinIntentsRequest, Members: &mGetBuiltinIntentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBuiltinIntentsRequest})
-var sGetBuiltinIntentsRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &iLocale, Members: &mLocale, Traits: &t56, Type: smithy.ShapeTypeEnum, Ext: &eGetBuiltinIntentsRequest_locale})
-var sGetBuiltinIntentsRequest_signatureContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatureContains", ID: &i_String, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetBuiltinIntentsRequest_signatureContains})
-var sGetBuiltinIntentsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetBuiltinIntentsRequest_nextToken})
-var sGetBuiltinIntentsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eGetBuiltinIntentsRequest_maxResults})
-var sGetBuiltinIntentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBuiltinIntentsResponse, Members: &mGetBuiltinIntentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBuiltinIntentsResponse})
-var sGetBuiltinIntentsResponse_intents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intents", ID: &i_BuiltinIntentMetadataList, Members: &m_BuiltinIntentMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetBuiltinIntentsResponse_intents})
-var sGetBuiltinIntentsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetBuiltinIntentsResponse_nextToken})
-var sGetBuiltinSlotTypesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBuiltinSlotTypesRequest, Members: &mGetBuiltinSlotTypesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBuiltinSlotTypesRequest})
-var sGetBuiltinSlotTypesRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &iLocale, Members: &mLocale, Traits: &t56, Type: smithy.ShapeTypeEnum, Ext: &eGetBuiltinSlotTypesRequest_locale})
-var sGetBuiltinSlotTypesRequest_signatureContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatureContains", ID: &i_String, Traits: &t57, Type: smithy.ShapeTypeString, Ext: &eGetBuiltinSlotTypesRequest_signatureContains})
-var sGetBuiltinSlotTypesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetBuiltinSlotTypesRequest_nextToken})
-var sGetBuiltinSlotTypesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eGetBuiltinSlotTypesRequest_maxResults})
-var sGetBuiltinSlotTypesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBuiltinSlotTypesResponse, Members: &mGetBuiltinSlotTypesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBuiltinSlotTypesResponse})
-var sGetBuiltinSlotTypesResponse_slotTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotTypes", ID: &i_BuiltinSlotTypeMetadataList, Members: &m_BuiltinSlotTypeMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetBuiltinSlotTypesResponse_slotTypes})
-var sGetBuiltinSlotTypesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetBuiltinSlotTypesResponse_nextToken})
-var sGetExportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetExportRequest, Members: &mGetExportRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetExportRequest})
-var sGetExportRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eGetExportRequest_name})
-var sGetExportRequest_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_NumericalVersion, Traits: &t59, Type: smithy.ShapeTypeString, Ext: &eGetExportRequest_version})
-var sGetExportRequest_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Traits: &t60, Type: smithy.ShapeTypeEnum, Ext: &eGetExportRequest_resourceType})
-var sGetExportRequest_exportType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportType", ID: &iExportType, Members: &mExportType, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetExportRequest_exportType})
-var sGetExportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetExportResponse, Members: &mGetExportResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetExportResponse})
-var sGetExportResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_name})
-var sGetExportResponse_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_NumericalVersion, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_version})
-var sGetExportResponse_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eGetExportResponse_resourceType})
-var sGetExportResponse_exportType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportType", ID: &iExportType, Members: &mExportType, Type: smithy.ShapeTypeEnum, Ext: &eGetExportResponse_exportType})
-var sGetExportResponse_exportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportStatus", ID: &iExportStatus, Members: &mExportStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetExportResponse_exportStatus})
-var sGetExportResponse_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_failureReason})
-var sGetExportResponse_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_url})
-var sGetImportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImportRequest, Members: &mGetImportRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetImportRequest})
-var sGetImportRequest_importId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importId", ID: &i_String, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetImportRequest_importId})
-var sGetImportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImportResponse, Members: &mGetImportResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetImportResponse})
-var sGetImportResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eGetImportResponse_name})
-var sGetImportResponse_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eGetImportResponse_resourceType})
-var sGetImportResponse_mergeStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mergeStrategy", ID: &iMergeStrategy, Members: &mMergeStrategy, Type: smithy.ShapeTypeEnum, Ext: &eGetImportResponse_mergeStrategy})
-var sGetImportResponse_importId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetImportResponse_importId})
-var sGetImportResponse_importStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importStatus", ID: &iImportStatus, Members: &mImportStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetImportResponse_importStatus})
-var sGetImportResponse_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eGetImportResponse_failureReason})
-var sGetImportResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImportResponse_createdDate})
-var sGetIntentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIntentRequest, Members: &mGetIntentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentRequest})
-var sGetIntentRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_IntentName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetIntentRequest_name})
-var sGetIntentRequest_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetIntentRequest_version})
-var sGetIntentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIntentResponse, Members: &mGetIntentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentResponse})
-var sGetIntentResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_IntentName, Type: smithy.ShapeTypeString, Ext: &eGetIntentResponse_name})
-var sGetIntentResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetIntentResponse_description})
-var sGetIntentResponse_slots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slots", ID: &i_SlotList, Members: &m_SlotList, Type: smithy.ShapeTypeList, Ext: &eGetIntentResponse_slots})
-var sGetIntentResponse_sampleUtterances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleUtterances", ID: &i_IntentUtteranceList, Members: &m_IntentUtteranceList, Type: smithy.ShapeTypeList, Ext: &eGetIntentResponse_sampleUtterances})
-var sGetIntentResponse_confirmationPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "confirmationPrompt", ID: &iPrompt, Members: &mPrompt, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentResponse_confirmationPrompt})
-var sGetIntentResponse_rejectionStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rejectionStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentResponse_rejectionStatement})
-var sGetIntentResponse_followUpPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "followUpPrompt", ID: &iFollowUpPrompt, Members: &mFollowUpPrompt, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentResponse_followUpPrompt})
-var sGetIntentResponse_conclusionStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conclusionStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentResponse_conclusionStatement})
-var sGetIntentResponse_dialogCodeHook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogCodeHook", ID: &iCodeHook, Members: &mCodeHook, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentResponse_dialogCodeHook})
-var sGetIntentResponse_fulfillmentActivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentActivity", ID: &iFulfillmentActivity, Members: &mFulfillmentActivity, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentResponse_fulfillmentActivity})
-var sGetIntentResponse_parentIntentSignature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentIntentSignature", ID: &i_BuiltinIntentSignature, Type: smithy.ShapeTypeString, Ext: &eGetIntentResponse_parentIntentSignature})
-var sGetIntentResponse_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetIntentResponse_lastUpdatedDate})
-var sGetIntentResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetIntentResponse_createdDate})
-var sGetIntentResponse_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eGetIntentResponse_version})
-var sGetIntentResponse_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetIntentResponse_checksum})
-var sGetIntentResponse_kendraConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kendraConfiguration", ID: &iKendraConfiguration, Members: &mKendraConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentResponse_kendraConfiguration})
-var sGetIntentResponse_inputContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputContexts", ID: &i_InputContextList, Members: &m_InputContextList, Type: smithy.ShapeTypeList, Ext: &eGetIntentResponse_inputContexts})
-var sGetIntentResponse_outputContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputContexts", ID: &i_OutputContextList, Members: &m_OutputContextList, Type: smithy.ShapeTypeList, Ext: &eGetIntentResponse_outputContexts})
-var sGetIntentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIntentsRequest, Members: &mGetIntentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentsRequest})
-var sGetIntentsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetIntentsRequest_nextToken})
-var sGetIntentsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eGetIntentsRequest_maxResults})
-var sGetIntentsRequest_nameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nameContains", ID: &i_IntentName, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetIntentsRequest_nameContains})
-var sGetIntentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIntentsResponse, Members: &mGetIntentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentsResponse})
-var sGetIntentsResponse_intents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intents", ID: &i_IntentMetadataList, Members: &m_IntentMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetIntentsResponse_intents})
-var sGetIntentsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetIntentsResponse_nextToken})
-var sGetIntentVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIntentVersionsRequest, Members: &mGetIntentVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentVersionsRequest})
-var sGetIntentVersionsRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_IntentName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetIntentVersionsRequest_name})
-var sGetIntentVersionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetIntentVersionsRequest_nextToken})
-var sGetIntentVersionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eGetIntentVersionsRequest_maxResults})
-var sGetIntentVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetIntentVersionsResponse, Members: &mGetIntentVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetIntentVersionsResponse})
-var sGetIntentVersionsResponse_intents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intents", ID: &i_IntentMetadataList, Members: &m_IntentMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetIntentVersionsResponse_intents})
-var sGetIntentVersionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetIntentVersionsResponse_nextToken})
-var sGetMigrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMigrationRequest, Members: &mGetMigrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMigrationRequest})
-var sGetMigrationRequest_migrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationId", ID: &i_MigrationId, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetMigrationRequest_migrationId})
-var sGetMigrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMigrationResponse, Members: &mGetMigrationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMigrationResponse})
-var sGetMigrationResponse_migrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationId", ID: &i_MigrationId, Type: smithy.ShapeTypeString, Ext: &eGetMigrationResponse_migrationId})
-var sGetMigrationResponse_v1BotName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v1BotName", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eGetMigrationResponse_v1BotName})
-var sGetMigrationResponse_v1BotVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v1BotVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eGetMigrationResponse_v1BotVersion})
-var sGetMigrationResponse_v1BotLocale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v1BotLocale", ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeEnum, Ext: &eGetMigrationResponse_v1BotLocale})
-var sGetMigrationResponse_v2BotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v2BotId", ID: &i_V2BotId, Type: smithy.ShapeTypeString, Ext: &eGetMigrationResponse_v2BotId})
-var sGetMigrationResponse_v2BotRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v2BotRole", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eGetMigrationResponse_v2BotRole})
-var sGetMigrationResponse_migrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationStatus", ID: &iMigrationStatus, Members: &mMigrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetMigrationResponse_migrationStatus})
-var sGetMigrationResponse_migrationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationStrategy", ID: &iMigrationStrategy, Members: &mMigrationStrategy, Type: smithy.ShapeTypeEnum, Ext: &eGetMigrationResponse_migrationStrategy})
-var sGetMigrationResponse_migrationTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMigrationResponse_migrationTimestamp})
-var sGetMigrationResponse_alerts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alerts", ID: &i_MigrationAlerts, Members: &m_MigrationAlerts, Type: smithy.ShapeTypeList, Ext: &eGetMigrationResponse_alerts})
-var sGetMigrationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMigrationsRequest, Members: &mGetMigrationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMigrationsRequest})
-var sGetMigrationsRequest_sortByAttribute = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortByAttribute", ID: &iMigrationSortAttribute, Members: &mMigrationSortAttribute, Traits: &t62, Type: smithy.ShapeTypeEnum, Ext: &eGetMigrationsRequest_sortByAttribute})
-var sGetMigrationsRequest_sortByOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortByOrder", ID: &iSortOrder, Members: &mSortOrder, Traits: &t63, Type: smithy.ShapeTypeEnum, Ext: &eGetMigrationsRequest_sortByOrder})
-var sGetMigrationsRequest_v1BotNameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v1BotNameContains", ID: &i_BotName, Traits: &t64, Type: smithy.ShapeTypeString, Ext: &eGetMigrationsRequest_v1BotNameContains})
-var sGetMigrationsRequest_migrationStatusEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationStatusEquals", ID: &iMigrationStatus, Members: &mMigrationStatus, Traits: &t65, Type: smithy.ShapeTypeEnum, Ext: &eGetMigrationsRequest_migrationStatusEquals})
-var sGetMigrationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eGetMigrationsRequest_maxResults})
-var sGetMigrationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetMigrationsRequest_nextToken})
-var sGetMigrationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMigrationsResponse, Members: &mGetMigrationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMigrationsResponse})
-var sGetMigrationsResponse_migrationSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationSummaries", ID: &i_MigrationSummaryList, Members: &m_MigrationSummaryList, Type: smithy.ShapeTypeList, Ext: &eGetMigrationsResponse_migrationSummaries})
-var sGetMigrationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetMigrationsResponse_nextToken})
-var sGetSlotTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSlotTypeRequest, Members: &mGetSlotTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSlotTypeRequest})
-var sGetSlotTypeRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SlotTypeName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypeRequest_name})
-var sGetSlotTypeRequest_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypeRequest_version})
-var sGetSlotTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSlotTypeResponse, Members: &mGetSlotTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSlotTypeResponse})
-var sGetSlotTypeResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SlotTypeName, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypeResponse_name})
-var sGetSlotTypeResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypeResponse_description})
-var sGetSlotTypeResponse_enumerationValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enumerationValues", ID: &i_EnumerationValues, Members: &m_EnumerationValues, Type: smithy.ShapeTypeList, Ext: &eGetSlotTypeResponse_enumerationValues})
-var sGetSlotTypeResponse_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSlotTypeResponse_lastUpdatedDate})
-var sGetSlotTypeResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSlotTypeResponse_createdDate})
-var sGetSlotTypeResponse_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypeResponse_version})
-var sGetSlotTypeResponse_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypeResponse_checksum})
-var sGetSlotTypeResponse_valueSelectionStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valueSelectionStrategy", ID: &iSlotValueSelectionStrategy, Members: &mSlotValueSelectionStrategy, Type: smithy.ShapeTypeEnum, Ext: &eGetSlotTypeResponse_valueSelectionStrategy})
-var sGetSlotTypeResponse_parentSlotTypeSignature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentSlotTypeSignature", ID: &i_CustomOrBuiltinSlotTypeName, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypeResponse_parentSlotTypeSignature})
-var sGetSlotTypeResponse_slotTypeConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotTypeConfigurations", ID: &i_SlotTypeConfigurations, Members: &m_SlotTypeConfigurations, Type: smithy.ShapeTypeList, Ext: &eGetSlotTypeResponse_slotTypeConfigurations})
-var sGetSlotTypesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSlotTypesRequest, Members: &mGetSlotTypesRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSlotTypesRequest})
-var sGetSlotTypesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypesRequest_nextToken})
-var sGetSlotTypesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eGetSlotTypesRequest_maxResults})
-var sGetSlotTypesRequest_nameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nameContains", ID: &i_SlotTypeName, Traits: &t55, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypesRequest_nameContains})
-var sGetSlotTypesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSlotTypesResponse, Members: &mGetSlotTypesResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSlotTypesResponse})
-var sGetSlotTypesResponse_slotTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotTypes", ID: &i_SlotTypeMetadataList, Members: &m_SlotTypeMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetSlotTypesResponse_slotTypes})
-var sGetSlotTypesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypesResponse_nextToken})
-var sGetSlotTypeVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSlotTypeVersionsRequest, Members: &mGetSlotTypeVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSlotTypeVersionsRequest})
-var sGetSlotTypeVersionsRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SlotTypeName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypeVersionsRequest_name})
-var sGetSlotTypeVersionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypeVersionsRequest_nextToken})
-var sGetSlotTypeVersionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eGetSlotTypeVersionsRequest_maxResults})
-var sGetSlotTypeVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSlotTypeVersionsResponse, Members: &mGetSlotTypeVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSlotTypeVersionsResponse})
-var sGetSlotTypeVersionsResponse_slotTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotTypes", ID: &i_SlotTypeMetadataList, Members: &m_SlotTypeMetadataList, Type: smithy.ShapeTypeList, Ext: &eGetSlotTypeVersionsResponse_slotTypes})
-var sGetSlotTypeVersionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetSlotTypeVersionsResponse_nextToken})
-var sGetUtterancesViewRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUtterancesViewRequest, Members: &mGetUtterancesViewRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetUtterancesViewRequest})
-var sGetUtterancesViewRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetUtterancesViewRequest_botName})
-var sGetUtterancesViewRequest_botVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botVersions", ID: &i_BotVersions, Members: &m_BotVersions, Traits: &t66, Type: smithy.ShapeTypeList, Ext: &eGetUtterancesViewRequest_botVersions})
-var sGetUtterancesViewRequest_statusType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusType", ID: &iStatusType, Members: &mStatusType, Traits: &t67, Type: smithy.ShapeTypeEnum, Ext: &eGetUtterancesViewRequest_statusType})
-var sGetUtterancesViewResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUtterancesViewResponse, Members: &mGetUtterancesViewResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetUtterancesViewResponse})
-var sGetUtterancesViewResponse_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eGetUtterancesViewResponse_botName})
-var sGetUtterancesViewResponse_utterances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "utterances", ID: &i_ListsOfUtterances, Members: &m_ListsOfUtterances, Type: smithy.ShapeTypeList, Ext: &eGetUtterancesViewResponse_utterances})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_tags})
-var sPutBotAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutBotAliasRequest, Members: &mPutBotAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutBotAliasRequest})
-var sPutBotAliasRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AliasName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutBotAliasRequest_name})
-var sPutBotAliasRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePutBotAliasRequest_description})
-var sPutBotAliasRequest_botVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &ePutBotAliasRequest_botVersion})
-var sPutBotAliasRequest_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutBotAliasRequest_botName})
-var sPutBotAliasRequest_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutBotAliasRequest_checksum})
-var sPutBotAliasRequest_conversationLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conversationLogs", ID: &iConversationLogsRequest, Members: &mConversationLogsRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutBotAliasRequest_conversationLogs})
-var sPutBotAliasRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutBotAliasRequest_tags})
-var sPutBotAliasResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutBotAliasResponse, Members: &mPutBotAliasResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutBotAliasResponse})
-var sPutBotAliasResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AliasName, Type: smithy.ShapeTypeString, Ext: &ePutBotAliasResponse_name})
-var sPutBotAliasResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePutBotAliasResponse_description})
-var sPutBotAliasResponse_botVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &ePutBotAliasResponse_botVersion})
-var sPutBotAliasResponse_botName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "botName", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &ePutBotAliasResponse_botName})
-var sPutBotAliasResponse_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutBotAliasResponse_lastUpdatedDate})
-var sPutBotAliasResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutBotAliasResponse_createdDate})
-var sPutBotAliasResponse_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutBotAliasResponse_checksum})
-var sPutBotAliasResponse_conversationLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conversationLogs", ID: &iConversationLogsResponse, Members: &mConversationLogsResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutBotAliasResponse_conversationLogs})
-var sPutBotAliasResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutBotAliasResponse_tags})
-var sPutBotRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutBotRequest, Members: &mPutBotRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutBotRequest})
-var sPutBotRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutBotRequest_name})
-var sPutBotRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePutBotRequest_description})
-var sPutBotRequest_intents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intents", ID: &i_IntentList, Members: &m_IntentList, Type: smithy.ShapeTypeList, Ext: &ePutBotRequest_intents})
-var sPutBotRequest_enableModelImprovements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableModelImprovements", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutBotRequest_enableModelImprovements})
-var sPutBotRequest_nluIntentConfidenceThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nluIntentConfidenceThreshold", ID: &i_ConfidenceThreshold, Type: smithy.ShapeTypeDouble, Ext: &ePutBotRequest_nluIntentConfidenceThreshold})
-var sPutBotRequest_clarificationPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clarificationPrompt", ID: &iPrompt, Members: &mPrompt, Type: smithy.ShapeTypeStructure, Ext: &ePutBotRequest_clarificationPrompt})
-var sPutBotRequest_abortStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "abortStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &ePutBotRequest_abortStatement})
-var sPutBotRequest_idleSessionTTLInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idleSessionTTLInSeconds", ID: &i_SessionTTL, Type: smithy.ShapeTypeInteger, Ext: &ePutBotRequest_idleSessionTTLInSeconds})
-var sPutBotRequest_voiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "voiceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutBotRequest_voiceId})
-var sPutBotRequest_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutBotRequest_checksum})
-var sPutBotRequest_processBehavior = smithy.NewStaticSchema(smithy.StaticSchema{Member: "processBehavior", ID: &iProcessBehavior, Members: &mProcessBehavior, Type: smithy.ShapeTypeEnum, Ext: &ePutBotRequest_processBehavior})
-var sPutBotRequest_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeEnum, Ext: &ePutBotRequest_locale})
-var sPutBotRequest_childDirected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childDirected", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutBotRequest_childDirected})
-var sPutBotRequest_detectSentiment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detectSentiment", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutBotRequest_detectSentiment})
-var sPutBotRequest_createVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createVersion", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutBotRequest_createVersion})
-var sPutBotRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutBotRequest_tags})
-var sPutBotResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutBotResponse, Members: &mPutBotResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutBotResponse})
-var sPutBotResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &ePutBotResponse_name})
-var sPutBotResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePutBotResponse_description})
-var sPutBotResponse_intents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "intents", ID: &i_IntentList, Members: &m_IntentList, Type: smithy.ShapeTypeList, Ext: &ePutBotResponse_intents})
-var sPutBotResponse_enableModelImprovements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enableModelImprovements", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutBotResponse_enableModelImprovements})
-var sPutBotResponse_nluIntentConfidenceThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nluIntentConfidenceThreshold", ID: &i_ConfidenceThreshold, Type: smithy.ShapeTypeDouble, Ext: &ePutBotResponse_nluIntentConfidenceThreshold})
-var sPutBotResponse_clarificationPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clarificationPrompt", ID: &iPrompt, Members: &mPrompt, Type: smithy.ShapeTypeStructure, Ext: &ePutBotResponse_clarificationPrompt})
-var sPutBotResponse_abortStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "abortStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &ePutBotResponse_abortStatement})
-var sPutBotResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iStatus, Members: &mStatus, Type: smithy.ShapeTypeEnum, Ext: &ePutBotResponse_status})
-var sPutBotResponse_failureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureReason", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutBotResponse_failureReason})
-var sPutBotResponse_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutBotResponse_lastUpdatedDate})
-var sPutBotResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutBotResponse_createdDate})
-var sPutBotResponse_idleSessionTTLInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "idleSessionTTLInSeconds", ID: &i_SessionTTL, Type: smithy.ShapeTypeInteger, Ext: &ePutBotResponse_idleSessionTTLInSeconds})
-var sPutBotResponse_voiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "voiceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutBotResponse_voiceId})
-var sPutBotResponse_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutBotResponse_checksum})
-var sPutBotResponse_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &ePutBotResponse_version})
-var sPutBotResponse_locale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locale", ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeEnum, Ext: &ePutBotResponse_locale})
-var sPutBotResponse_childDirected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "childDirected", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutBotResponse_childDirected})
-var sPutBotResponse_createVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createVersion", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutBotResponse_createVersion})
-var sPutBotResponse_detectSentiment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "detectSentiment", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutBotResponse_detectSentiment})
-var sPutBotResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &ePutBotResponse_tags})
-var sPutIntentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutIntentRequest, Members: &mPutIntentRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentRequest})
-var sPutIntentRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_IntentName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutIntentRequest_name})
-var sPutIntentRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePutIntentRequest_description})
-var sPutIntentRequest_slots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slots", ID: &i_SlotList, Members: &m_SlotList, Type: smithy.ShapeTypeList, Ext: &ePutIntentRequest_slots})
-var sPutIntentRequest_sampleUtterances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleUtterances", ID: &i_IntentUtteranceList, Members: &m_IntentUtteranceList, Type: smithy.ShapeTypeList, Ext: &ePutIntentRequest_sampleUtterances})
-var sPutIntentRequest_confirmationPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "confirmationPrompt", ID: &iPrompt, Members: &mPrompt, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentRequest_confirmationPrompt})
-var sPutIntentRequest_rejectionStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rejectionStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentRequest_rejectionStatement})
-var sPutIntentRequest_followUpPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "followUpPrompt", ID: &iFollowUpPrompt, Members: &mFollowUpPrompt, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentRequest_followUpPrompt})
-var sPutIntentRequest_conclusionStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conclusionStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentRequest_conclusionStatement})
-var sPutIntentRequest_dialogCodeHook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogCodeHook", ID: &iCodeHook, Members: &mCodeHook, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentRequest_dialogCodeHook})
-var sPutIntentRequest_fulfillmentActivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentActivity", ID: &iFulfillmentActivity, Members: &mFulfillmentActivity, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentRequest_fulfillmentActivity})
-var sPutIntentRequest_parentIntentSignature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentIntentSignature", ID: &i_BuiltinIntentSignature, Type: smithy.ShapeTypeString, Ext: &ePutIntentRequest_parentIntentSignature})
-var sPutIntentRequest_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutIntentRequest_checksum})
-var sPutIntentRequest_createVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createVersion", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutIntentRequest_createVersion})
-var sPutIntentRequest_kendraConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kendraConfiguration", ID: &iKendraConfiguration, Members: &mKendraConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentRequest_kendraConfiguration})
-var sPutIntentRequest_inputContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputContexts", ID: &i_InputContextList, Members: &m_InputContextList, Type: smithy.ShapeTypeList, Ext: &ePutIntentRequest_inputContexts})
-var sPutIntentRequest_outputContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputContexts", ID: &i_OutputContextList, Members: &m_OutputContextList, Type: smithy.ShapeTypeList, Ext: &ePutIntentRequest_outputContexts})
-var sPutIntentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutIntentResponse, Members: &mPutIntentResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentResponse})
-var sPutIntentResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_IntentName, Type: smithy.ShapeTypeString, Ext: &ePutIntentResponse_name})
-var sPutIntentResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePutIntentResponse_description})
-var sPutIntentResponse_slots = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slots", ID: &i_SlotList, Members: &m_SlotList, Type: smithy.ShapeTypeList, Ext: &ePutIntentResponse_slots})
-var sPutIntentResponse_sampleUtterances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sampleUtterances", ID: &i_IntentUtteranceList, Members: &m_IntentUtteranceList, Type: smithy.ShapeTypeList, Ext: &ePutIntentResponse_sampleUtterances})
-var sPutIntentResponse_confirmationPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "confirmationPrompt", ID: &iPrompt, Members: &mPrompt, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentResponse_confirmationPrompt})
-var sPutIntentResponse_rejectionStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rejectionStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentResponse_rejectionStatement})
-var sPutIntentResponse_followUpPrompt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "followUpPrompt", ID: &iFollowUpPrompt, Members: &mFollowUpPrompt, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentResponse_followUpPrompt})
-var sPutIntentResponse_conclusionStatement = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conclusionStatement", ID: &iStatement, Members: &mStatement, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentResponse_conclusionStatement})
-var sPutIntentResponse_dialogCodeHook = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dialogCodeHook", ID: &iCodeHook, Members: &mCodeHook, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentResponse_dialogCodeHook})
-var sPutIntentResponse_fulfillmentActivity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fulfillmentActivity", ID: &iFulfillmentActivity, Members: &mFulfillmentActivity, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentResponse_fulfillmentActivity})
-var sPutIntentResponse_parentIntentSignature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentIntentSignature", ID: &i_BuiltinIntentSignature, Type: smithy.ShapeTypeString, Ext: &ePutIntentResponse_parentIntentSignature})
-var sPutIntentResponse_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutIntentResponse_lastUpdatedDate})
-var sPutIntentResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutIntentResponse_createdDate})
-var sPutIntentResponse_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &ePutIntentResponse_version})
-var sPutIntentResponse_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutIntentResponse_checksum})
-var sPutIntentResponse_createVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createVersion", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutIntentResponse_createVersion})
-var sPutIntentResponse_kendraConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kendraConfiguration", ID: &iKendraConfiguration, Members: &mKendraConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutIntentResponse_kendraConfiguration})
-var sPutIntentResponse_inputContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputContexts", ID: &i_InputContextList, Members: &m_InputContextList, Type: smithy.ShapeTypeList, Ext: &ePutIntentResponse_inputContexts})
-var sPutIntentResponse_outputContexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputContexts", ID: &i_OutputContextList, Members: &m_OutputContextList, Type: smithy.ShapeTypeList, Ext: &ePutIntentResponse_outputContexts})
-var sPutSlotTypeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSlotTypeRequest, Members: &mPutSlotTypeRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutSlotTypeRequest})
-var sPutSlotTypeRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SlotTypeName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &ePutSlotTypeRequest_name})
-var sPutSlotTypeRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePutSlotTypeRequest_description})
-var sPutSlotTypeRequest_enumerationValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enumerationValues", ID: &i_EnumerationValues, Members: &m_EnumerationValues, Type: smithy.ShapeTypeList, Ext: &ePutSlotTypeRequest_enumerationValues})
-var sPutSlotTypeRequest_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutSlotTypeRequest_checksum})
-var sPutSlotTypeRequest_valueSelectionStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valueSelectionStrategy", ID: &iSlotValueSelectionStrategy, Members: &mSlotValueSelectionStrategy, Type: smithy.ShapeTypeEnum, Ext: &ePutSlotTypeRequest_valueSelectionStrategy})
-var sPutSlotTypeRequest_createVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createVersion", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutSlotTypeRequest_createVersion})
-var sPutSlotTypeRequest_parentSlotTypeSignature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentSlotTypeSignature", ID: &i_CustomOrBuiltinSlotTypeName, Type: smithy.ShapeTypeString, Ext: &ePutSlotTypeRequest_parentSlotTypeSignature})
-var sPutSlotTypeRequest_slotTypeConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotTypeConfigurations", ID: &i_SlotTypeConfigurations, Members: &m_SlotTypeConfigurations, Type: smithy.ShapeTypeList, Ext: &ePutSlotTypeRequest_slotTypeConfigurations})
-var sPutSlotTypeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutSlotTypeResponse, Members: &mPutSlotTypeResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutSlotTypeResponse})
-var sPutSlotTypeResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_SlotTypeName, Type: smithy.ShapeTypeString, Ext: &ePutSlotTypeResponse_name})
-var sPutSlotTypeResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePutSlotTypeResponse_description})
-var sPutSlotTypeResponse_enumerationValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enumerationValues", ID: &i_EnumerationValues, Members: &m_EnumerationValues, Type: smithy.ShapeTypeList, Ext: &ePutSlotTypeResponse_enumerationValues})
-var sPutSlotTypeResponse_lastUpdatedDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutSlotTypeResponse_lastUpdatedDate})
-var sPutSlotTypeResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutSlotTypeResponse_createdDate})
-var sPutSlotTypeResponse_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &ePutSlotTypeResponse_version})
-var sPutSlotTypeResponse_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePutSlotTypeResponse_checksum})
-var sPutSlotTypeResponse_valueSelectionStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valueSelectionStrategy", ID: &iSlotValueSelectionStrategy, Members: &mSlotValueSelectionStrategy, Type: smithy.ShapeTypeEnum, Ext: &ePutSlotTypeResponse_valueSelectionStrategy})
-var sPutSlotTypeResponse_createVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createVersion", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutSlotTypeResponse_createVersion})
-var sPutSlotTypeResponse_parentSlotTypeSignature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parentSlotTypeSignature", ID: &i_CustomOrBuiltinSlotTypeName, Type: smithy.ShapeTypeString, Ext: &ePutSlotTypeResponse_parentSlotTypeSignature})
-var sPutSlotTypeResponse_slotTypeConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slotTypeConfigurations", ID: &i_SlotTypeConfigurations, Members: &m_SlotTypeConfigurations, Type: smithy.ShapeTypeList, Ext: &ePutSlotTypeResponse_slotTypeConfigurations})
-var sStartImportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartImportRequest, Members: &mStartImportRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartImportRequest})
-var sStartImportRequest_payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payload", ID: &i_Blob, Type: smithy.ShapeTypeBlob, Ext: &eStartImportRequest_payload})
-var sStartImportRequest_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eStartImportRequest_resourceType})
-var sStartImportRequest_mergeStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mergeStrategy", ID: &iMergeStrategy, Members: &mMergeStrategy, Type: smithy.ShapeTypeEnum, Ext: &eStartImportRequest_mergeStrategy})
-var sStartImportRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eStartImportRequest_tags})
-var sStartImportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartImportResponse, Members: &mStartImportResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartImportResponse})
-var sStartImportResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_Name, Type: smithy.ShapeTypeString, Ext: &eStartImportResponse_name})
-var sStartImportResponse_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &iResourceType, Members: &mResourceType, Type: smithy.ShapeTypeEnum, Ext: &eStartImportResponse_resourceType})
-var sStartImportResponse_mergeStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mergeStrategy", ID: &iMergeStrategy, Members: &mMergeStrategy, Type: smithy.ShapeTypeEnum, Ext: &eStartImportResponse_mergeStrategy})
-var sStartImportResponse_importId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eStartImportResponse_importId})
-var sStartImportResponse_importStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "importStatus", ID: &iImportStatus, Members: &mImportStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartImportResponse_importStatus})
-var sStartImportResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eStartImportResponse_tags})
-var sStartImportResponse_createdDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartImportResponse_createdDate})
-var sStartMigrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMigrationRequest, Members: &mStartMigrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartMigrationRequest})
-var sStartMigrationRequest_v1BotName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v1BotName", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eStartMigrationRequest_v1BotName})
-var sStartMigrationRequest_v1BotVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v1BotVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eStartMigrationRequest_v1BotVersion})
-var sStartMigrationRequest_v2BotName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v2BotName", ID: &i_V2BotName, Type: smithy.ShapeTypeString, Ext: &eStartMigrationRequest_v2BotName})
-var sStartMigrationRequest_v2BotRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v2BotRole", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartMigrationRequest_v2BotRole})
-var sStartMigrationRequest_migrationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationStrategy", ID: &iMigrationStrategy, Members: &mMigrationStrategy, Type: smithy.ShapeTypeEnum, Ext: &eStartMigrationRequest_migrationStrategy})
-var sStartMigrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMigrationResponse, Members: &mStartMigrationResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartMigrationResponse})
-var sStartMigrationResponse_v1BotName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v1BotName", ID: &i_BotName, Type: smithy.ShapeTypeString, Ext: &eStartMigrationResponse_v1BotName})
-var sStartMigrationResponse_v1BotVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v1BotVersion", ID: &i_Version, Type: smithy.ShapeTypeString, Ext: &eStartMigrationResponse_v1BotVersion})
-var sStartMigrationResponse_v1BotLocale = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v1BotLocale", ID: &iLocale, Members: &mLocale, Type: smithy.ShapeTypeEnum, Ext: &eStartMigrationResponse_v1BotLocale})
-var sStartMigrationResponse_v2BotId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v2BotId", ID: &i_V2BotId, Type: smithy.ShapeTypeString, Ext: &eStartMigrationResponse_v2BotId})
-var sStartMigrationResponse_v2BotRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "v2BotRole", ID: &i_IamRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartMigrationResponse_v2BotRole})
-var sStartMigrationResponse_migrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationId", ID: &i_MigrationId, Type: smithy.ShapeTypeString, Ext: &eStartMigrationResponse_migrationId})
-var sStartMigrationResponse_migrationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationStrategy", ID: &iMigrationStrategy, Members: &mMigrationStrategy, Type: smithy.ShapeTypeEnum, Ext: &eStartMigrationResponse_migrationStrategy})
-var sStartMigrationResponse_migrationTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "migrationTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartMigrationResponse_migrationTimestamp})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_AmazonResourceName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t68, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-
-var CreateBotVersion = &sCreateBotVersion
-
-var CreateIntentVersion = &sCreateIntentVersion
-
-var CreateSlotTypeVersion = &sCreateSlotTypeVersion
-
-var DeleteBot = &sDeleteBot
-
-var DeleteBotAlias = &sDeleteBotAlias
-
-var DeleteBotChannelAssociation = &sDeleteBotChannelAssociation
-
-var DeleteBotVersion = &sDeleteBotVersion
-
-var DeleteIntent = &sDeleteIntent
-
-var DeleteIntentVersion = &sDeleteIntentVersion
-
-var DeleteSlotType = &sDeleteSlotType
-
-var DeleteSlotTypeVersion = &sDeleteSlotTypeVersion
-
-var DeleteUtterances = &sDeleteUtterances
-
-var GetBot = &sGetBot
-
-var GetBotAlias = &sGetBotAlias
-
-var GetBotAliases = &sGetBotAliases
-
-var GetBotChannelAssociation = &sGetBotChannelAssociation
-
-var GetBotChannelAssociations = &sGetBotChannelAssociations
-
-var GetBots = &sGetBots
-
-var GetBotVersions = &sGetBotVersions
-
-var GetBuiltinIntent = &sGetBuiltinIntent
-
-var GetBuiltinIntents = &sGetBuiltinIntents
-
-var GetBuiltinSlotTypes = &sGetBuiltinSlotTypes
-
-var GetExport = &sGetExport
-
-var GetImport = &sGetImport
-
-var GetIntent = &sGetIntent
-
-var GetIntents = &sGetIntents
-
-var GetIntentVersions = &sGetIntentVersions
-
-var GetMigration = &sGetMigration
-
-var GetMigrations = &sGetMigrations
-
-var GetSlotType = &sGetSlotType
-
-var GetSlotTypes = &sGetSlotTypes
-
-var GetSlotTypeVersions = &sGetSlotTypeVersions
-
-var GetUtterancesView = &sGetUtterancesView
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutBot = &sPutBot
-
-var PutBotAlias = &sPutBotAlias
-
-var PutIntent = &sPutIntent
-
-var PutSlotType = &sPutSlotType
-
-var StartImport = &sStartImport
-
-var StartMigration = &sStartMigration
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _AWSDeepSenseModelBuildingService = &s_AWSDeepSenseModelBuildingService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AliasName = &s_AliasName
-
-var _AliasNameOrListAll = &s_AliasNameOrListAll
-
-var _AmazonResourceName = &s_AmazonResourceName
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_message = &sBadRequestException_message
-
-var _Blob = &s_Blob
-
-var _Boolean = &s_Boolean
-
-var BotAliasMetadata = &sBotAliasMetadata
-var BotAliasMetadata_name = &sBotAliasMetadata_name
-var BotAliasMetadata_description = &sBotAliasMetadata_description
-var BotAliasMetadata_botVersion = &sBotAliasMetadata_botVersion
-var BotAliasMetadata_botName = &sBotAliasMetadata_botName
-var BotAliasMetadata_lastUpdatedDate = &sBotAliasMetadata_lastUpdatedDate
-var BotAliasMetadata_createdDate = &sBotAliasMetadata_createdDate
-var BotAliasMetadata_checksum = &sBotAliasMetadata_checksum
-var BotAliasMetadata_conversationLogs = &sBotAliasMetadata_conversationLogs
-
-var _BotAliasMetadataList = &s_BotAliasMetadataList
-var _BotAliasMetadataList_member = &s_BotAliasMetadataList_member
-
-var BotChannelAssociation = &sBotChannelAssociation
-var BotChannelAssociation_name = &sBotChannelAssociation_name
-var BotChannelAssociation_description = &sBotChannelAssociation_description
-var BotChannelAssociation_botAlias = &sBotChannelAssociation_botAlias
-var BotChannelAssociation_botName = &sBotChannelAssociation_botName
-var BotChannelAssociation_createdDate = &sBotChannelAssociation_createdDate
-var BotChannelAssociation_type = &sBotChannelAssociation_type
-var BotChannelAssociation_botConfiguration = &sBotChannelAssociation_botConfiguration
-var BotChannelAssociation_status = &sBotChannelAssociation_status
-var BotChannelAssociation_failureReason = &sBotChannelAssociation_failureReason
-
-var _BotChannelAssociationList = &s_BotChannelAssociationList
-var _BotChannelAssociationList_member = &s_BotChannelAssociationList_member
-
-var _BotChannelName = &s_BotChannelName
-
-var BotMetadata = &sBotMetadata
-var BotMetadata_name = &sBotMetadata_name
-var BotMetadata_description = &sBotMetadata_description
-var BotMetadata_status = &sBotMetadata_status
-var BotMetadata_lastUpdatedDate = &sBotMetadata_lastUpdatedDate
-var BotMetadata_createdDate = &sBotMetadata_createdDate
-var BotMetadata_version = &sBotMetadata_version
-
-var _BotMetadataList = &s_BotMetadataList
-var _BotMetadataList_member = &s_BotMetadataList_member
-
-var _BotName = &s_BotName
-
-var _BotVersions = &s_BotVersions
-var _BotVersions_member = &s_BotVersions_member
-
-var BuiltinIntentMetadata = &sBuiltinIntentMetadata
-var BuiltinIntentMetadata_signature = &sBuiltinIntentMetadata_signature
-var BuiltinIntentMetadata_supportedLocales = &sBuiltinIntentMetadata_supportedLocales
-
-var _BuiltinIntentMetadataList = &s_BuiltinIntentMetadataList
-var _BuiltinIntentMetadataList_member = &s_BuiltinIntentMetadataList_member
-
-var _BuiltinIntentSignature = &s_BuiltinIntentSignature
-
-var BuiltinIntentSlot = &sBuiltinIntentSlot
-var BuiltinIntentSlot_name = &sBuiltinIntentSlot_name
-
-var _BuiltinIntentSlotList = &s_BuiltinIntentSlotList
-var _BuiltinIntentSlotList_member = &s_BuiltinIntentSlotList_member
-
-var BuiltinSlotTypeMetadata = &sBuiltinSlotTypeMetadata
-var BuiltinSlotTypeMetadata_signature = &sBuiltinSlotTypeMetadata_signature
-var BuiltinSlotTypeMetadata_supportedLocales = &sBuiltinSlotTypeMetadata_supportedLocales
-
-var _BuiltinSlotTypeMetadataList = &s_BuiltinSlotTypeMetadataList
-var _BuiltinSlotTypeMetadataList_member = &s_BuiltinSlotTypeMetadataList_member
-
-var _BuiltinSlotTypeSignature = &s_BuiltinSlotTypeSignature
-
-var _ChannelConfigurationMap = &s_ChannelConfigurationMap
-var _ChannelConfigurationMap_key = &s_ChannelConfigurationMap_key
-var _ChannelConfigurationMap_value = &s_ChannelConfigurationMap_value
-
-var ChannelStatus = &sChannelStatus
-var ChannelStatus_IN_PROGRESS = &sChannelStatus_IN_PROGRESS
-var ChannelStatus_CREATED = &sChannelStatus_CREATED
-var ChannelStatus_FAILED = &sChannelStatus_FAILED
-
-var ChannelType = &sChannelType
-var ChannelType_FACEBOOK = &sChannelType_FACEBOOK
-var ChannelType_SLACK = &sChannelType_SLACK
-var ChannelType_TWILIO_SMS = &sChannelType_TWILIO_SMS
-var ChannelType_KIK = &sChannelType_KIK
-
-var CodeHook = &sCodeHook
-var CodeHook_uri = &sCodeHook_uri
-var CodeHook_messageVersion = &sCodeHook_messageVersion
-
-var _ConfidenceThreshold = &s_ConfidenceThreshold
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var _ContentString = &s_ContentString
-
-var ContentType = &sContentType
-var ContentType_PLAIN_TEXT = &sContentType_PLAIN_TEXT
-var ContentType_SSML = &sContentType_SSML
-var ContentType_CUSTOM_PAYLOAD = &sContentType_CUSTOM_PAYLOAD
-
-var _ContextTimeToLiveInSeconds = &s_ContextTimeToLiveInSeconds
-
-var _ContextTurnsToLive = &s_ContextTurnsToLive
-
-var ConversationLogsRequest = &sConversationLogsRequest
-var ConversationLogsRequest_logSettings = &sConversationLogsRequest_logSettings
-var ConversationLogsRequest_iamRoleArn = &sConversationLogsRequest_iamRoleArn
-
-var ConversationLogsResponse = &sConversationLogsResponse
-var ConversationLogsResponse_logSettings = &sConversationLogsResponse_logSettings
-var ConversationLogsResponse_iamRoleArn = &sConversationLogsResponse_iamRoleArn
-
-var _Count = &s_Count
-
-var _CustomOrBuiltinSlotTypeName = &s_CustomOrBuiltinSlotTypeName
-
-var _Description = &s_Description
-
-var Destination = &sDestination
-var Destination_CLOUDWATCH_LOGS = &sDestination_CLOUDWATCH_LOGS
-var Destination_S3 = &sDestination_S3
-
-var EnumerationValue = &sEnumerationValue
-var EnumerationValue_value = &sEnumerationValue_value
-var EnumerationValue_synonyms = &sEnumerationValue_synonyms
-
-var _EnumerationValues = &s_EnumerationValues
-var _EnumerationValues_member = &s_EnumerationValues_member
-
-var ExportStatus = &sExportStatus
-var ExportStatus_IN_PROGRESS = &sExportStatus_IN_PROGRESS
-var ExportStatus_READY = &sExportStatus_READY
-var ExportStatus_FAILED = &sExportStatus_FAILED
-
-var ExportType = &sExportType
-var ExportType_ALEXA_SKILLS_KIT = &sExportType_ALEXA_SKILLS_KIT
-var ExportType_LEX = &sExportType_LEX
-
-var FollowUpPrompt = &sFollowUpPrompt
-var FollowUpPrompt_prompt = &sFollowUpPrompt_prompt
-var FollowUpPrompt_rejectionStatement = &sFollowUpPrompt_rejectionStatement
-
-var FulfillmentActivity = &sFulfillmentActivity
-var FulfillmentActivity_type = &sFulfillmentActivity_type
-var FulfillmentActivity_codeHook = &sFulfillmentActivity_codeHook
-
-var FulfillmentActivityType = &sFulfillmentActivityType
-var FulfillmentActivityType_RETURN_INTENT = &sFulfillmentActivityType_RETURN_INTENT
-var FulfillmentActivityType_CODE_HOOK = &sFulfillmentActivityType_CODE_HOOK
-
-var _GroupNumber = &s_GroupNumber
-
-var _IamRoleArn = &s_IamRoleArn
-
-var ImportStatus = &sImportStatus
-var ImportStatus_IN_PROGRESS = &sImportStatus_IN_PROGRESS
-var ImportStatus_COMPLETE = &sImportStatus_COMPLETE
-var ImportStatus_FAILED = &sImportStatus_FAILED
-
-var InputContext = &sInputContext
-var InputContext_name = &sInputContext_name
-
-var _InputContextList = &s_InputContextList
-var _InputContextList_member = &s_InputContextList_member
-
-var _InputContextName = &s_InputContextName
-
-var Intent = &sIntent
-var Intent_intentName = &sIntent_intentName
-var Intent_intentVersion = &sIntent_intentVersion
-
-var _IntentList = &s_IntentList
-var _IntentList_member = &s_IntentList_member
-
-var IntentMetadata = &sIntentMetadata
-var IntentMetadata_name = &sIntentMetadata_name
-var IntentMetadata_description = &sIntentMetadata_description
-var IntentMetadata_lastUpdatedDate = &sIntentMetadata_lastUpdatedDate
-var IntentMetadata_createdDate = &sIntentMetadata_createdDate
-var IntentMetadata_version = &sIntentMetadata_version
-
-var _IntentMetadataList = &s_IntentMetadataList
-var _IntentMetadataList_member = &s_IntentMetadataList_member
-
-var _IntentName = &s_IntentName
-
-var _IntentUtteranceList = &s_IntentUtteranceList
-var _IntentUtteranceList_member = &s_IntentUtteranceList_member
-
-var InternalFailureException = &sInternalFailureException
-var InternalFailureException_message = &sInternalFailureException_message
-
-var KendraConfiguration = &sKendraConfiguration
-var KendraConfiguration_kendraIndex = &sKendraConfiguration_kendraIndex
-var KendraConfiguration_queryFilterString = &sKendraConfiguration_queryFilterString
-var KendraConfiguration_role = &sKendraConfiguration_role
-
-var _KendraIndexArn = &s_KendraIndexArn
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _LambdaARN = &s_LambdaARN
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_retryAfterSeconds = &sLimitExceededException_retryAfterSeconds
-var LimitExceededException_message = &sLimitExceededException_message
-
-var _ListOfUtterance = &s_ListOfUtterance
-var _ListOfUtterance_member = &s_ListOfUtterance_member
-
-var _ListsOfUtterances = &s_ListsOfUtterances
-var _ListsOfUtterances_member = &s_ListsOfUtterances_member
-
-var Locale = &sLocale
-var Locale_DE_DE = &sLocale_DE_DE
-var Locale_EN_AU = &sLocale_EN_AU
-var Locale_EN_GB = &sLocale_EN_GB
-var Locale_EN_IN = &sLocale_EN_IN
-var Locale_EN_US = &sLocale_EN_US
-var Locale_ES_419 = &sLocale_ES_419
-var Locale_ES_ES = &sLocale_ES_ES
-var Locale_ES_US = &sLocale_ES_US
-var Locale_FR_FR = &sLocale_FR_FR
-var Locale_FR_CA = &sLocale_FR_CA
-var Locale_IT_IT = &sLocale_IT_IT
-var Locale_JA_JP = &sLocale_JA_JP
-var Locale_KO_KR = &sLocale_KO_KR
-
-var _LocaleList = &s_LocaleList
-var _LocaleList_member = &s_LocaleList_member
-
-var LogSettingsRequest = &sLogSettingsRequest
-var LogSettingsRequest_logType = &sLogSettingsRequest_logType
-var LogSettingsRequest_destination = &sLogSettingsRequest_destination
-var LogSettingsRequest_kmsKeyArn = &sLogSettingsRequest_kmsKeyArn
-var LogSettingsRequest_resourceArn = &sLogSettingsRequest_resourceArn
-
-var _LogSettingsRequestList = &s_LogSettingsRequestList
-var _LogSettingsRequestList_member = &s_LogSettingsRequestList_member
-
-var LogSettingsResponse = &sLogSettingsResponse
-var LogSettingsResponse_logType = &sLogSettingsResponse_logType
-var LogSettingsResponse_destination = &sLogSettingsResponse_destination
-var LogSettingsResponse_kmsKeyArn = &sLogSettingsResponse_kmsKeyArn
-var LogSettingsResponse_resourceArn = &sLogSettingsResponse_resourceArn
-var LogSettingsResponse_resourcePrefix = &sLogSettingsResponse_resourcePrefix
-
-var _LogSettingsResponseList = &s_LogSettingsResponseList
-var _LogSettingsResponseList_member = &s_LogSettingsResponseList_member
-
-var LogType = &sLogType
-var LogType_AUDIO = &sLogType_AUDIO
-var LogType_TEXT = &sLogType_TEXT
-
-var _MaxResults = &s_MaxResults
-
-var MergeStrategy = &sMergeStrategy
-var MergeStrategy_OVERWRITE_LATEST = &sMergeStrategy_OVERWRITE_LATEST
-var MergeStrategy_FAIL_ON_CONFLICT = &sMergeStrategy_FAIL_ON_CONFLICT
-
-var Message = &sMessage
-var Message_contentType = &sMessage_contentType
-var Message_content = &sMessage_content
-var Message_groupNumber = &sMessage_groupNumber
-
-var _MessageList = &s_MessageList
-var _MessageList_member = &s_MessageList_member
-
-var _MessageVersion = &s_MessageVersion
-
-var MigrationAlert = &sMigrationAlert
-var MigrationAlert_type = &sMigrationAlert_type
-var MigrationAlert_message = &sMigrationAlert_message
-var MigrationAlert_details = &sMigrationAlert_details
-var MigrationAlert_referenceURLs = &sMigrationAlert_referenceURLs
-
-var _MigrationAlertDetail = &s_MigrationAlertDetail
-
-var _MigrationAlertDetails = &s_MigrationAlertDetails
-var _MigrationAlertDetails_member = &s_MigrationAlertDetails_member
-
-var _MigrationAlertMessage = &s_MigrationAlertMessage
-
-var _MigrationAlertReferenceURL = &s_MigrationAlertReferenceURL
-
-var _MigrationAlertReferenceURLs = &s_MigrationAlertReferenceURLs
-var _MigrationAlertReferenceURLs_member = &s_MigrationAlertReferenceURLs_member
-
-var _MigrationAlerts = &s_MigrationAlerts
-var _MigrationAlerts_member = &s_MigrationAlerts_member
-
-var MigrationAlertType = &sMigrationAlertType
-var MigrationAlertType_ERROR = &sMigrationAlertType_ERROR
-var MigrationAlertType_WARN = &sMigrationAlertType_WARN
-
-var _MigrationId = &s_MigrationId
-
-var MigrationSortAttribute = &sMigrationSortAttribute
-var MigrationSortAttribute_V1_BOT_NAME = &sMigrationSortAttribute_V1_BOT_NAME
-var MigrationSortAttribute_MIGRATION_DATE_TIME = &sMigrationSortAttribute_MIGRATION_DATE_TIME
-
-var MigrationStatus = &sMigrationStatus
-var MigrationStatus_IN_PROGRESS = &sMigrationStatus_IN_PROGRESS
-var MigrationStatus_COMPLETED = &sMigrationStatus_COMPLETED
-var MigrationStatus_FAILED = &sMigrationStatus_FAILED
-
-var MigrationStrategy = &sMigrationStrategy
-var MigrationStrategy_CREATE_NEW = &sMigrationStrategy_CREATE_NEW
-var MigrationStrategy_UPDATE_EXISTING = &sMigrationStrategy_UPDATE_EXISTING
-
-var MigrationSummary = &sMigrationSummary
-var MigrationSummary_migrationId = &sMigrationSummary_migrationId
-var MigrationSummary_v1BotName = &sMigrationSummary_v1BotName
-var MigrationSummary_v1BotVersion = &sMigrationSummary_v1BotVersion
-var MigrationSummary_v1BotLocale = &sMigrationSummary_v1BotLocale
-var MigrationSummary_v2BotId = &sMigrationSummary_v2BotId
-var MigrationSummary_v2BotRole = &sMigrationSummary_v2BotRole
-var MigrationSummary_migrationStatus = &sMigrationSummary_migrationStatus
-var MigrationSummary_migrationStrategy = &sMigrationSummary_migrationStrategy
-var MigrationSummary_migrationTimestamp = &sMigrationSummary_migrationTimestamp
-
-var _MigrationSummaryList = &s_MigrationSummaryList
-var _MigrationSummaryList_member = &s_MigrationSummaryList_member
-
-var _Name = &s_Name
-
-var _NextToken = &s_NextToken
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_message = &sNotFoundException_message
-
-var _NumericalVersion = &s_NumericalVersion
-
-var ObfuscationSetting = &sObfuscationSetting
-var ObfuscationSetting_NONE = &sObfuscationSetting_NONE
-var ObfuscationSetting_DEFAULT_OBFUSCATION = &sObfuscationSetting_DEFAULT_OBFUSCATION
-
-var OutputContext = &sOutputContext
-var OutputContext_name = &sOutputContext_name
-var OutputContext_timeToLiveInSeconds = &sOutputContext_timeToLiveInSeconds
-var OutputContext_turnsToLive = &sOutputContext_turnsToLive
-
-var _OutputContextList = &s_OutputContextList
-var _OutputContextList_member = &s_OutputContextList_member
-
-var _OutputContextName = &s_OutputContextName
-
-var PreconditionFailedException = &sPreconditionFailedException
-var PreconditionFailedException_message = &sPreconditionFailedException_message
-
-var _Priority = &s_Priority
-
-var ProcessBehavior = &sProcessBehavior
-var ProcessBehavior_SAVE = &sProcessBehavior_SAVE
-var ProcessBehavior_BUILD = &sProcessBehavior_BUILD
-
-var Prompt = &sPrompt
-var Prompt_messages = &sPrompt_messages
-var Prompt_maxAttempts = &sPrompt_maxAttempts
-var Prompt_responseCard = &sPrompt_responseCard
-
-var _PromptMaxAttempts = &s_PromptMaxAttempts
-
-var _QueryFilterString = &s_QueryFilterString
-
-var ReferenceType = &sReferenceType
-var ReferenceType_INTENT = &sReferenceType_INTENT
-var ReferenceType_BOT = &sReferenceType_BOT
-var ReferenceType_BOTALIAS = &sReferenceType_BOTALIAS
-var ReferenceType_BOTCHANNEL = &sReferenceType_BOTCHANNEL
-
-var _RegexPattern = &s_RegexPattern
-
-var _ResourceArn = &s_ResourceArn
-
-var ResourceInUseException = &sResourceInUseException
-var ResourceInUseException_referenceType = &sResourceInUseException_referenceType
-var ResourceInUseException_exampleReference = &sResourceInUseException_exampleReference
-
-var _ResourcePrefix = &s_ResourcePrefix
-
-var ResourceReference = &sResourceReference
-var ResourceReference_name = &sResourceReference_name
-var ResourceReference_version = &sResourceReference_version
-
-var ResourceType = &sResourceType
-var ResourceType_BOT = &sResourceType_BOT
-var ResourceType_INTENT = &sResourceType_INTENT
-var ResourceType_SLOT_TYPE = &sResourceType_SLOT_TYPE
-
-var _ResponseCard = &s_ResponseCard
-
-var _roleArn = &s_roleArn
-
-var _SessionTTL = &s_SessionTTL
-
-var Slot = &sSlot
-var Slot_name = &sSlot_name
-var Slot_description = &sSlot_description
-var Slot_slotConstraint = &sSlot_slotConstraint
-var Slot_slotType = &sSlot_slotType
-var Slot_slotTypeVersion = &sSlot_slotTypeVersion
-var Slot_valueElicitationPrompt = &sSlot_valueElicitationPrompt
-var Slot_priority = &sSlot_priority
-var Slot_sampleUtterances = &sSlot_sampleUtterances
-var Slot_responseCard = &sSlot_responseCard
-var Slot_obfuscationSetting = &sSlot_obfuscationSetting
-var Slot_defaultValueSpec = &sSlot_defaultValueSpec
-
-var SlotConstraint = &sSlotConstraint
-var SlotConstraint_REQUIRED = &sSlotConstraint_REQUIRED
-var SlotConstraint_OPTIONAL = &sSlotConstraint_OPTIONAL
-
-var SlotDefaultValue = &sSlotDefaultValue
-var SlotDefaultValue_defaultValue = &sSlotDefaultValue_defaultValue
-
-var _SlotDefaultValueList = &s_SlotDefaultValueList
-var _SlotDefaultValueList_member = &s_SlotDefaultValueList_member
-
-var SlotDefaultValueSpec = &sSlotDefaultValueSpec
-var SlotDefaultValueSpec_defaultValueList = &sSlotDefaultValueSpec_defaultValueList
-
-var _SlotDefaultValueString = &s_SlotDefaultValueString
-
-var _SlotList = &s_SlotList
-var _SlotList_member = &s_SlotList_member
-
-var _SlotName = &s_SlotName
-
-var SlotTypeConfiguration = &sSlotTypeConfiguration
-var SlotTypeConfiguration_regexConfiguration = &sSlotTypeConfiguration_regexConfiguration
-
-var _SlotTypeConfigurations = &s_SlotTypeConfigurations
-var _SlotTypeConfigurations_member = &s_SlotTypeConfigurations_member
-
-var SlotTypeMetadata = &sSlotTypeMetadata
-var SlotTypeMetadata_name = &sSlotTypeMetadata_name
-var SlotTypeMetadata_description = &sSlotTypeMetadata_description
-var SlotTypeMetadata_lastUpdatedDate = &sSlotTypeMetadata_lastUpdatedDate
-var SlotTypeMetadata_createdDate = &sSlotTypeMetadata_createdDate
-var SlotTypeMetadata_version = &sSlotTypeMetadata_version
-
-var _SlotTypeMetadataList = &s_SlotTypeMetadataList
-var _SlotTypeMetadataList_member = &s_SlotTypeMetadataList_member
-
-var _SlotTypeName = &s_SlotTypeName
-
-var SlotTypeRegexConfiguration = &sSlotTypeRegexConfiguration
-var SlotTypeRegexConfiguration_pattern = &sSlotTypeRegexConfiguration_pattern
-
-var _SlotUtteranceList = &s_SlotUtteranceList
-var _SlotUtteranceList_member = &s_SlotUtteranceList_member
-
-var SlotValueSelectionStrategy = &sSlotValueSelectionStrategy
-var SlotValueSelectionStrategy_ORIGINAL_VALUE = &sSlotValueSelectionStrategy_ORIGINAL_VALUE
-var SlotValueSelectionStrategy_TOP_RESOLUTION = &sSlotValueSelectionStrategy_TOP_RESOLUTION
-
-var SortOrder = &sSortOrder
-var SortOrder_ASCENDING = &sSortOrder_ASCENDING
-var SortOrder_DESCENDING = &sSortOrder_DESCENDING
-
-var Statement = &sStatement
-var Statement_messages = &sStatement_messages
-var Statement_responseCard = &sStatement_responseCard
-
-var Status = &sStatus
-var Status_BUILDING = &sStatus_BUILDING
-var Status_READY = &sStatus_READY
-var Status_READY_BASIC_TESTING = &sStatus_READY_BASIC_TESTING
-var Status_FAILED = &sStatus_FAILED
-var Status_NOT_BUILT = &sStatus_NOT_BUILT
-
-var StatusType = &sStatusType
-var StatusType_DETECTED = &sStatusType_DETECTED
-var StatusType_MISSED = &sStatusType_MISSED
-
-var _String = &s_String
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var _SynonymList = &s_SynonymList
-var _SynonymList_member = &s_SynonymList_member
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _Timestamp = &s_Timestamp
-
-var _UserId = &s_UserId
-
-var _Utterance = &s_Utterance
-
-var UtteranceData = &sUtteranceData
-var UtteranceData_utteranceString = &sUtteranceData_utteranceString
-var UtteranceData_count = &sUtteranceData_count
-var UtteranceData_distinctUsers = &sUtteranceData_distinctUsers
-var UtteranceData_firstUtteredDate = &sUtteranceData_firstUtteredDate
-var UtteranceData_lastUtteredDate = &sUtteranceData_lastUtteredDate
-
-var UtteranceList = &sUtteranceList
-var UtteranceList_botVersion = &sUtteranceList_botVersion
-var UtteranceList_utterances = &sUtteranceList_utterances
-
-var _UtteranceString = &s_UtteranceString
-
-var _V2BotId = &s_V2BotId
-
-var _V2BotName = &s_V2BotName
-
-var _Value = &s_Value
-
-var _Version = &s_Version
-
-var CreateBotVersionRequest = &sCreateBotVersionRequest
-var CreateBotVersionRequest_name = &sCreateBotVersionRequest_name
-var CreateBotVersionRequest_checksum = &sCreateBotVersionRequest_checksum
-
-var CreateBotVersionResponse = &sCreateBotVersionResponse
-var CreateBotVersionResponse_name = &sCreateBotVersionResponse_name
-var CreateBotVersionResponse_description = &sCreateBotVersionResponse_description
-var CreateBotVersionResponse_intents = &sCreateBotVersionResponse_intents
-var CreateBotVersionResponse_clarificationPrompt = &sCreateBotVersionResponse_clarificationPrompt
-var CreateBotVersionResponse_abortStatement = &sCreateBotVersionResponse_abortStatement
-var CreateBotVersionResponse_status = &sCreateBotVersionResponse_status
-var CreateBotVersionResponse_failureReason = &sCreateBotVersionResponse_failureReason
-var CreateBotVersionResponse_lastUpdatedDate = &sCreateBotVersionResponse_lastUpdatedDate
-var CreateBotVersionResponse_createdDate = &sCreateBotVersionResponse_createdDate
-var CreateBotVersionResponse_idleSessionTTLInSeconds = &sCreateBotVersionResponse_idleSessionTTLInSeconds
-var CreateBotVersionResponse_voiceId = &sCreateBotVersionResponse_voiceId
-var CreateBotVersionResponse_checksum = &sCreateBotVersionResponse_checksum
-var CreateBotVersionResponse_version = &sCreateBotVersionResponse_version
-var CreateBotVersionResponse_locale = &sCreateBotVersionResponse_locale
-var CreateBotVersionResponse_childDirected = &sCreateBotVersionResponse_childDirected
-var CreateBotVersionResponse_enableModelImprovements = &sCreateBotVersionResponse_enableModelImprovements
-var CreateBotVersionResponse_detectSentiment = &sCreateBotVersionResponse_detectSentiment
-
-var CreateIntentVersionRequest = &sCreateIntentVersionRequest
-var CreateIntentVersionRequest_name = &sCreateIntentVersionRequest_name
-var CreateIntentVersionRequest_checksum = &sCreateIntentVersionRequest_checksum
-
-var CreateIntentVersionResponse = &sCreateIntentVersionResponse
-var CreateIntentVersionResponse_name = &sCreateIntentVersionResponse_name
-var CreateIntentVersionResponse_description = &sCreateIntentVersionResponse_description
-var CreateIntentVersionResponse_slots = &sCreateIntentVersionResponse_slots
-var CreateIntentVersionResponse_sampleUtterances = &sCreateIntentVersionResponse_sampleUtterances
-var CreateIntentVersionResponse_confirmationPrompt = &sCreateIntentVersionResponse_confirmationPrompt
-var CreateIntentVersionResponse_rejectionStatement = &sCreateIntentVersionResponse_rejectionStatement
-var CreateIntentVersionResponse_followUpPrompt = &sCreateIntentVersionResponse_followUpPrompt
-var CreateIntentVersionResponse_conclusionStatement = &sCreateIntentVersionResponse_conclusionStatement
-var CreateIntentVersionResponse_dialogCodeHook = &sCreateIntentVersionResponse_dialogCodeHook
-var CreateIntentVersionResponse_fulfillmentActivity = &sCreateIntentVersionResponse_fulfillmentActivity
-var CreateIntentVersionResponse_parentIntentSignature = &sCreateIntentVersionResponse_parentIntentSignature
-var CreateIntentVersionResponse_lastUpdatedDate = &sCreateIntentVersionResponse_lastUpdatedDate
-var CreateIntentVersionResponse_createdDate = &sCreateIntentVersionResponse_createdDate
-var CreateIntentVersionResponse_version = &sCreateIntentVersionResponse_version
-var CreateIntentVersionResponse_checksum = &sCreateIntentVersionResponse_checksum
-var CreateIntentVersionResponse_kendraConfiguration = &sCreateIntentVersionResponse_kendraConfiguration
-var CreateIntentVersionResponse_inputContexts = &sCreateIntentVersionResponse_inputContexts
-var CreateIntentVersionResponse_outputContexts = &sCreateIntentVersionResponse_outputContexts
-
-var CreateSlotTypeVersionRequest = &sCreateSlotTypeVersionRequest
-var CreateSlotTypeVersionRequest_name = &sCreateSlotTypeVersionRequest_name
-var CreateSlotTypeVersionRequest_checksum = &sCreateSlotTypeVersionRequest_checksum
-
-var CreateSlotTypeVersionResponse = &sCreateSlotTypeVersionResponse
-var CreateSlotTypeVersionResponse_name = &sCreateSlotTypeVersionResponse_name
-var CreateSlotTypeVersionResponse_description = &sCreateSlotTypeVersionResponse_description
-var CreateSlotTypeVersionResponse_enumerationValues = &sCreateSlotTypeVersionResponse_enumerationValues
-var CreateSlotTypeVersionResponse_lastUpdatedDate = &sCreateSlotTypeVersionResponse_lastUpdatedDate
-var CreateSlotTypeVersionResponse_createdDate = &sCreateSlotTypeVersionResponse_createdDate
-var CreateSlotTypeVersionResponse_version = &sCreateSlotTypeVersionResponse_version
-var CreateSlotTypeVersionResponse_checksum = &sCreateSlotTypeVersionResponse_checksum
-var CreateSlotTypeVersionResponse_valueSelectionStrategy = &sCreateSlotTypeVersionResponse_valueSelectionStrategy
-var CreateSlotTypeVersionResponse_parentSlotTypeSignature = &sCreateSlotTypeVersionResponse_parentSlotTypeSignature
-var CreateSlotTypeVersionResponse_slotTypeConfigurations = &sCreateSlotTypeVersionResponse_slotTypeConfigurations
-
-var DeleteBotAliasRequest = &sDeleteBotAliasRequest
-var DeleteBotAliasRequest_name = &sDeleteBotAliasRequest_name
-var DeleteBotAliasRequest_botName = &sDeleteBotAliasRequest_botName
-
-var DeleteBotChannelAssociationRequest = &sDeleteBotChannelAssociationRequest
-var DeleteBotChannelAssociationRequest_name = &sDeleteBotChannelAssociationRequest_name
-var DeleteBotChannelAssociationRequest_botName = &sDeleteBotChannelAssociationRequest_botName
-var DeleteBotChannelAssociationRequest_botAlias = &sDeleteBotChannelAssociationRequest_botAlias
-
-var DeleteBotRequest = &sDeleteBotRequest
-var DeleteBotRequest_name = &sDeleteBotRequest_name
-
-var DeleteBotVersionRequest = &sDeleteBotVersionRequest
-var DeleteBotVersionRequest_name = &sDeleteBotVersionRequest_name
-var DeleteBotVersionRequest_version = &sDeleteBotVersionRequest_version
-
-var DeleteIntentRequest = &sDeleteIntentRequest
-var DeleteIntentRequest_name = &sDeleteIntentRequest_name
-
-var DeleteIntentVersionRequest = &sDeleteIntentVersionRequest
-var DeleteIntentVersionRequest_name = &sDeleteIntentVersionRequest_name
-var DeleteIntentVersionRequest_version = &sDeleteIntentVersionRequest_version
-
-var DeleteSlotTypeRequest = &sDeleteSlotTypeRequest
-var DeleteSlotTypeRequest_name = &sDeleteSlotTypeRequest_name
-
-var DeleteSlotTypeVersionRequest = &sDeleteSlotTypeVersionRequest
-var DeleteSlotTypeVersionRequest_name = &sDeleteSlotTypeVersionRequest_name
-var DeleteSlotTypeVersionRequest_version = &sDeleteSlotTypeVersionRequest_version
-
-var DeleteUtterancesRequest = &sDeleteUtterancesRequest
-var DeleteUtterancesRequest_botName = &sDeleteUtterancesRequest_botName
-var DeleteUtterancesRequest_userId = &sDeleteUtterancesRequest_userId
-
-var GetBotAliasesRequest = &sGetBotAliasesRequest
-var GetBotAliasesRequest_botName = &sGetBotAliasesRequest_botName
-var GetBotAliasesRequest_nextToken = &sGetBotAliasesRequest_nextToken
-var GetBotAliasesRequest_maxResults = &sGetBotAliasesRequest_maxResults
-var GetBotAliasesRequest_nameContains = &sGetBotAliasesRequest_nameContains
-
-var GetBotAliasesResponse = &sGetBotAliasesResponse
-var GetBotAliasesResponse_BotAliases = &sGetBotAliasesResponse_BotAliases
-var GetBotAliasesResponse_nextToken = &sGetBotAliasesResponse_nextToken
-
-var GetBotAliasRequest = &sGetBotAliasRequest
-var GetBotAliasRequest_name = &sGetBotAliasRequest_name
-var GetBotAliasRequest_botName = &sGetBotAliasRequest_botName
-
-var GetBotAliasResponse = &sGetBotAliasResponse
-var GetBotAliasResponse_name = &sGetBotAliasResponse_name
-var GetBotAliasResponse_description = &sGetBotAliasResponse_description
-var GetBotAliasResponse_botVersion = &sGetBotAliasResponse_botVersion
-var GetBotAliasResponse_botName = &sGetBotAliasResponse_botName
-var GetBotAliasResponse_lastUpdatedDate = &sGetBotAliasResponse_lastUpdatedDate
-var GetBotAliasResponse_createdDate = &sGetBotAliasResponse_createdDate
-var GetBotAliasResponse_checksum = &sGetBotAliasResponse_checksum
-var GetBotAliasResponse_conversationLogs = &sGetBotAliasResponse_conversationLogs
-
-var GetBotChannelAssociationRequest = &sGetBotChannelAssociationRequest
-var GetBotChannelAssociationRequest_name = &sGetBotChannelAssociationRequest_name
-var GetBotChannelAssociationRequest_botName = &sGetBotChannelAssociationRequest_botName
-var GetBotChannelAssociationRequest_botAlias = &sGetBotChannelAssociationRequest_botAlias
-
-var GetBotChannelAssociationResponse = &sGetBotChannelAssociationResponse
-var GetBotChannelAssociationResponse_name = &sGetBotChannelAssociationResponse_name
-var GetBotChannelAssociationResponse_description = &sGetBotChannelAssociationResponse_description
-var GetBotChannelAssociationResponse_botAlias = &sGetBotChannelAssociationResponse_botAlias
-var GetBotChannelAssociationResponse_botName = &sGetBotChannelAssociationResponse_botName
-var GetBotChannelAssociationResponse_createdDate = &sGetBotChannelAssociationResponse_createdDate
-var GetBotChannelAssociationResponse_type = &sGetBotChannelAssociationResponse_type
-var GetBotChannelAssociationResponse_botConfiguration = &sGetBotChannelAssociationResponse_botConfiguration
-var GetBotChannelAssociationResponse_status = &sGetBotChannelAssociationResponse_status
-var GetBotChannelAssociationResponse_failureReason = &sGetBotChannelAssociationResponse_failureReason
-
-var GetBotChannelAssociationsRequest = &sGetBotChannelAssociationsRequest
-var GetBotChannelAssociationsRequest_botName = &sGetBotChannelAssociationsRequest_botName
-var GetBotChannelAssociationsRequest_botAlias = &sGetBotChannelAssociationsRequest_botAlias
-var GetBotChannelAssociationsRequest_nextToken = &sGetBotChannelAssociationsRequest_nextToken
-var GetBotChannelAssociationsRequest_maxResults = &sGetBotChannelAssociationsRequest_maxResults
-var GetBotChannelAssociationsRequest_nameContains = &sGetBotChannelAssociationsRequest_nameContains
-
-var GetBotChannelAssociationsResponse = &sGetBotChannelAssociationsResponse
-var GetBotChannelAssociationsResponse_botChannelAssociations = &sGetBotChannelAssociationsResponse_botChannelAssociations
-var GetBotChannelAssociationsResponse_nextToken = &sGetBotChannelAssociationsResponse_nextToken
-
-var GetBotRequest = &sGetBotRequest
-var GetBotRequest_name = &sGetBotRequest_name
-var GetBotRequest_versionOrAlias = &sGetBotRequest_versionOrAlias
-
-var GetBotResponse = &sGetBotResponse
-var GetBotResponse_name = &sGetBotResponse_name
-var GetBotResponse_description = &sGetBotResponse_description
-var GetBotResponse_intents = &sGetBotResponse_intents
-var GetBotResponse_enableModelImprovements = &sGetBotResponse_enableModelImprovements
-var GetBotResponse_nluIntentConfidenceThreshold = &sGetBotResponse_nluIntentConfidenceThreshold
-var GetBotResponse_clarificationPrompt = &sGetBotResponse_clarificationPrompt
-var GetBotResponse_abortStatement = &sGetBotResponse_abortStatement
-var GetBotResponse_status = &sGetBotResponse_status
-var GetBotResponse_failureReason = &sGetBotResponse_failureReason
-var GetBotResponse_lastUpdatedDate = &sGetBotResponse_lastUpdatedDate
-var GetBotResponse_createdDate = &sGetBotResponse_createdDate
-var GetBotResponse_idleSessionTTLInSeconds = &sGetBotResponse_idleSessionTTLInSeconds
-var GetBotResponse_voiceId = &sGetBotResponse_voiceId
-var GetBotResponse_checksum = &sGetBotResponse_checksum
-var GetBotResponse_version = &sGetBotResponse_version
-var GetBotResponse_locale = &sGetBotResponse_locale
-var GetBotResponse_childDirected = &sGetBotResponse_childDirected
-var GetBotResponse_detectSentiment = &sGetBotResponse_detectSentiment
-
-var GetBotsRequest = &sGetBotsRequest
-var GetBotsRequest_nextToken = &sGetBotsRequest_nextToken
-var GetBotsRequest_maxResults = &sGetBotsRequest_maxResults
-var GetBotsRequest_nameContains = &sGetBotsRequest_nameContains
-
-var GetBotsResponse = &sGetBotsResponse
-var GetBotsResponse_bots = &sGetBotsResponse_bots
-var GetBotsResponse_nextToken = &sGetBotsResponse_nextToken
-
-var GetBotVersionsRequest = &sGetBotVersionsRequest
-var GetBotVersionsRequest_name = &sGetBotVersionsRequest_name
-var GetBotVersionsRequest_nextToken = &sGetBotVersionsRequest_nextToken
-var GetBotVersionsRequest_maxResults = &sGetBotVersionsRequest_maxResults
-
-var GetBotVersionsResponse = &sGetBotVersionsResponse
-var GetBotVersionsResponse_bots = &sGetBotVersionsResponse_bots
-var GetBotVersionsResponse_nextToken = &sGetBotVersionsResponse_nextToken
-
-var GetBuiltinIntentRequest = &sGetBuiltinIntentRequest
-var GetBuiltinIntentRequest_signature = &sGetBuiltinIntentRequest_signature
-
-var GetBuiltinIntentResponse = &sGetBuiltinIntentResponse
-var GetBuiltinIntentResponse_signature = &sGetBuiltinIntentResponse_signature
-var GetBuiltinIntentResponse_supportedLocales = &sGetBuiltinIntentResponse_supportedLocales
-var GetBuiltinIntentResponse_slots = &sGetBuiltinIntentResponse_slots
-
-var GetBuiltinIntentsRequest = &sGetBuiltinIntentsRequest
-var GetBuiltinIntentsRequest_locale = &sGetBuiltinIntentsRequest_locale
-var GetBuiltinIntentsRequest_signatureContains = &sGetBuiltinIntentsRequest_signatureContains
-var GetBuiltinIntentsRequest_nextToken = &sGetBuiltinIntentsRequest_nextToken
-var GetBuiltinIntentsRequest_maxResults = &sGetBuiltinIntentsRequest_maxResults
-
-var GetBuiltinIntentsResponse = &sGetBuiltinIntentsResponse
-var GetBuiltinIntentsResponse_intents = &sGetBuiltinIntentsResponse_intents
-var GetBuiltinIntentsResponse_nextToken = &sGetBuiltinIntentsResponse_nextToken
-
-var GetBuiltinSlotTypesRequest = &sGetBuiltinSlotTypesRequest
-var GetBuiltinSlotTypesRequest_locale = &sGetBuiltinSlotTypesRequest_locale
-var GetBuiltinSlotTypesRequest_signatureContains = &sGetBuiltinSlotTypesRequest_signatureContains
-var GetBuiltinSlotTypesRequest_nextToken = &sGetBuiltinSlotTypesRequest_nextToken
-var GetBuiltinSlotTypesRequest_maxResults = &sGetBuiltinSlotTypesRequest_maxResults
-
-var GetBuiltinSlotTypesResponse = &sGetBuiltinSlotTypesResponse
-var GetBuiltinSlotTypesResponse_slotTypes = &sGetBuiltinSlotTypesResponse_slotTypes
-var GetBuiltinSlotTypesResponse_nextToken = &sGetBuiltinSlotTypesResponse_nextToken
-
-var GetExportRequest = &sGetExportRequest
-var GetExportRequest_name = &sGetExportRequest_name
-var GetExportRequest_version = &sGetExportRequest_version
-var GetExportRequest_resourceType = &sGetExportRequest_resourceType
-var GetExportRequest_exportType = &sGetExportRequest_exportType
-
-var GetExportResponse = &sGetExportResponse
-var GetExportResponse_name = &sGetExportResponse_name
-var GetExportResponse_version = &sGetExportResponse_version
-var GetExportResponse_resourceType = &sGetExportResponse_resourceType
-var GetExportResponse_exportType = &sGetExportResponse_exportType
-var GetExportResponse_exportStatus = &sGetExportResponse_exportStatus
-var GetExportResponse_failureReason = &sGetExportResponse_failureReason
-var GetExportResponse_url = &sGetExportResponse_url
-
-var GetImportRequest = &sGetImportRequest
-var GetImportRequest_importId = &sGetImportRequest_importId
-
-var GetImportResponse = &sGetImportResponse
-var GetImportResponse_name = &sGetImportResponse_name
-var GetImportResponse_resourceType = &sGetImportResponse_resourceType
-var GetImportResponse_mergeStrategy = &sGetImportResponse_mergeStrategy
-var GetImportResponse_importId = &sGetImportResponse_importId
-var GetImportResponse_importStatus = &sGetImportResponse_importStatus
-var GetImportResponse_failureReason = &sGetImportResponse_failureReason
-var GetImportResponse_createdDate = &sGetImportResponse_createdDate
-
-var GetIntentRequest = &sGetIntentRequest
-var GetIntentRequest_name = &sGetIntentRequest_name
-var GetIntentRequest_version = &sGetIntentRequest_version
-
-var GetIntentResponse = &sGetIntentResponse
-var GetIntentResponse_name = &sGetIntentResponse_name
-var GetIntentResponse_description = &sGetIntentResponse_description
-var GetIntentResponse_slots = &sGetIntentResponse_slots
-var GetIntentResponse_sampleUtterances = &sGetIntentResponse_sampleUtterances
-var GetIntentResponse_confirmationPrompt = &sGetIntentResponse_confirmationPrompt
-var GetIntentResponse_rejectionStatement = &sGetIntentResponse_rejectionStatement
-var GetIntentResponse_followUpPrompt = &sGetIntentResponse_followUpPrompt
-var GetIntentResponse_conclusionStatement = &sGetIntentResponse_conclusionStatement
-var GetIntentResponse_dialogCodeHook = &sGetIntentResponse_dialogCodeHook
-var GetIntentResponse_fulfillmentActivity = &sGetIntentResponse_fulfillmentActivity
-var GetIntentResponse_parentIntentSignature = &sGetIntentResponse_parentIntentSignature
-var GetIntentResponse_lastUpdatedDate = &sGetIntentResponse_lastUpdatedDate
-var GetIntentResponse_createdDate = &sGetIntentResponse_createdDate
-var GetIntentResponse_version = &sGetIntentResponse_version
-var GetIntentResponse_checksum = &sGetIntentResponse_checksum
-var GetIntentResponse_kendraConfiguration = &sGetIntentResponse_kendraConfiguration
-var GetIntentResponse_inputContexts = &sGetIntentResponse_inputContexts
-var GetIntentResponse_outputContexts = &sGetIntentResponse_outputContexts
-
-var GetIntentsRequest = &sGetIntentsRequest
-var GetIntentsRequest_nextToken = &sGetIntentsRequest_nextToken
-var GetIntentsRequest_maxResults = &sGetIntentsRequest_maxResults
-var GetIntentsRequest_nameContains = &sGetIntentsRequest_nameContains
-
-var GetIntentsResponse = &sGetIntentsResponse
-var GetIntentsResponse_intents = &sGetIntentsResponse_intents
-var GetIntentsResponse_nextToken = &sGetIntentsResponse_nextToken
-
-var GetIntentVersionsRequest = &sGetIntentVersionsRequest
-var GetIntentVersionsRequest_name = &sGetIntentVersionsRequest_name
-var GetIntentVersionsRequest_nextToken = &sGetIntentVersionsRequest_nextToken
-var GetIntentVersionsRequest_maxResults = &sGetIntentVersionsRequest_maxResults
-
-var GetIntentVersionsResponse = &sGetIntentVersionsResponse
-var GetIntentVersionsResponse_intents = &sGetIntentVersionsResponse_intents
-var GetIntentVersionsResponse_nextToken = &sGetIntentVersionsResponse_nextToken
-
-var GetMigrationRequest = &sGetMigrationRequest
-var GetMigrationRequest_migrationId = &sGetMigrationRequest_migrationId
-
-var GetMigrationResponse = &sGetMigrationResponse
-var GetMigrationResponse_migrationId = &sGetMigrationResponse_migrationId
-var GetMigrationResponse_v1BotName = &sGetMigrationResponse_v1BotName
-var GetMigrationResponse_v1BotVersion = &sGetMigrationResponse_v1BotVersion
-var GetMigrationResponse_v1BotLocale = &sGetMigrationResponse_v1BotLocale
-var GetMigrationResponse_v2BotId = &sGetMigrationResponse_v2BotId
-var GetMigrationResponse_v2BotRole = &sGetMigrationResponse_v2BotRole
-var GetMigrationResponse_migrationStatus = &sGetMigrationResponse_migrationStatus
-var GetMigrationResponse_migrationStrategy = &sGetMigrationResponse_migrationStrategy
-var GetMigrationResponse_migrationTimestamp = &sGetMigrationResponse_migrationTimestamp
-var GetMigrationResponse_alerts = &sGetMigrationResponse_alerts
-
-var GetMigrationsRequest = &sGetMigrationsRequest
-var GetMigrationsRequest_sortByAttribute = &sGetMigrationsRequest_sortByAttribute
-var GetMigrationsRequest_sortByOrder = &sGetMigrationsRequest_sortByOrder
-var GetMigrationsRequest_v1BotNameContains = &sGetMigrationsRequest_v1BotNameContains
-var GetMigrationsRequest_migrationStatusEquals = &sGetMigrationsRequest_migrationStatusEquals
-var GetMigrationsRequest_maxResults = &sGetMigrationsRequest_maxResults
-var GetMigrationsRequest_nextToken = &sGetMigrationsRequest_nextToken
-
-var GetMigrationsResponse = &sGetMigrationsResponse
-var GetMigrationsResponse_migrationSummaries = &sGetMigrationsResponse_migrationSummaries
-var GetMigrationsResponse_nextToken = &sGetMigrationsResponse_nextToken
-
-var GetSlotTypeRequest = &sGetSlotTypeRequest
-var GetSlotTypeRequest_name = &sGetSlotTypeRequest_name
-var GetSlotTypeRequest_version = &sGetSlotTypeRequest_version
-
-var GetSlotTypeResponse = &sGetSlotTypeResponse
-var GetSlotTypeResponse_name = &sGetSlotTypeResponse_name
-var GetSlotTypeResponse_description = &sGetSlotTypeResponse_description
-var GetSlotTypeResponse_enumerationValues = &sGetSlotTypeResponse_enumerationValues
-var GetSlotTypeResponse_lastUpdatedDate = &sGetSlotTypeResponse_lastUpdatedDate
-var GetSlotTypeResponse_createdDate = &sGetSlotTypeResponse_createdDate
-var GetSlotTypeResponse_version = &sGetSlotTypeResponse_version
-var GetSlotTypeResponse_checksum = &sGetSlotTypeResponse_checksum
-var GetSlotTypeResponse_valueSelectionStrategy = &sGetSlotTypeResponse_valueSelectionStrategy
-var GetSlotTypeResponse_parentSlotTypeSignature = &sGetSlotTypeResponse_parentSlotTypeSignature
-var GetSlotTypeResponse_slotTypeConfigurations = &sGetSlotTypeResponse_slotTypeConfigurations
-
-var GetSlotTypesRequest = &sGetSlotTypesRequest
-var GetSlotTypesRequest_nextToken = &sGetSlotTypesRequest_nextToken
-var GetSlotTypesRequest_maxResults = &sGetSlotTypesRequest_maxResults
-var GetSlotTypesRequest_nameContains = &sGetSlotTypesRequest_nameContains
-
-var GetSlotTypesResponse = &sGetSlotTypesResponse
-var GetSlotTypesResponse_slotTypes = &sGetSlotTypesResponse_slotTypes
-var GetSlotTypesResponse_nextToken = &sGetSlotTypesResponse_nextToken
-
-var GetSlotTypeVersionsRequest = &sGetSlotTypeVersionsRequest
-var GetSlotTypeVersionsRequest_name = &sGetSlotTypeVersionsRequest_name
-var GetSlotTypeVersionsRequest_nextToken = &sGetSlotTypeVersionsRequest_nextToken
-var GetSlotTypeVersionsRequest_maxResults = &sGetSlotTypeVersionsRequest_maxResults
-
-var GetSlotTypeVersionsResponse = &sGetSlotTypeVersionsResponse
-var GetSlotTypeVersionsResponse_slotTypes = &sGetSlotTypeVersionsResponse_slotTypes
-var GetSlotTypeVersionsResponse_nextToken = &sGetSlotTypeVersionsResponse_nextToken
-
-var GetUtterancesViewRequest = &sGetUtterancesViewRequest
-var GetUtterancesViewRequest_botName = &sGetUtterancesViewRequest_botName
-var GetUtterancesViewRequest_botVersions = &sGetUtterancesViewRequest_botVersions
-var GetUtterancesViewRequest_statusType = &sGetUtterancesViewRequest_statusType
-
-var GetUtterancesViewResponse = &sGetUtterancesViewResponse
-var GetUtterancesViewResponse_botName = &sGetUtterancesViewResponse_botName
-var GetUtterancesViewResponse_utterances = &sGetUtterancesViewResponse_utterances
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var PutBotAliasRequest = &sPutBotAliasRequest
-var PutBotAliasRequest_name = &sPutBotAliasRequest_name
-var PutBotAliasRequest_description = &sPutBotAliasRequest_description
-var PutBotAliasRequest_botVersion = &sPutBotAliasRequest_botVersion
-var PutBotAliasRequest_botName = &sPutBotAliasRequest_botName
-var PutBotAliasRequest_checksum = &sPutBotAliasRequest_checksum
-var PutBotAliasRequest_conversationLogs = &sPutBotAliasRequest_conversationLogs
-var PutBotAliasRequest_tags = &sPutBotAliasRequest_tags
-
-var PutBotAliasResponse = &sPutBotAliasResponse
-var PutBotAliasResponse_name = &sPutBotAliasResponse_name
-var PutBotAliasResponse_description = &sPutBotAliasResponse_description
-var PutBotAliasResponse_botVersion = &sPutBotAliasResponse_botVersion
-var PutBotAliasResponse_botName = &sPutBotAliasResponse_botName
-var PutBotAliasResponse_lastUpdatedDate = &sPutBotAliasResponse_lastUpdatedDate
-var PutBotAliasResponse_createdDate = &sPutBotAliasResponse_createdDate
-var PutBotAliasResponse_checksum = &sPutBotAliasResponse_checksum
-var PutBotAliasResponse_conversationLogs = &sPutBotAliasResponse_conversationLogs
-var PutBotAliasResponse_tags = &sPutBotAliasResponse_tags
-
-var PutBotRequest = &sPutBotRequest
-var PutBotRequest_name = &sPutBotRequest_name
-var PutBotRequest_description = &sPutBotRequest_description
-var PutBotRequest_intents = &sPutBotRequest_intents
-var PutBotRequest_enableModelImprovements = &sPutBotRequest_enableModelImprovements
-var PutBotRequest_nluIntentConfidenceThreshold = &sPutBotRequest_nluIntentConfidenceThreshold
-var PutBotRequest_clarificationPrompt = &sPutBotRequest_clarificationPrompt
-var PutBotRequest_abortStatement = &sPutBotRequest_abortStatement
-var PutBotRequest_idleSessionTTLInSeconds = &sPutBotRequest_idleSessionTTLInSeconds
-var PutBotRequest_voiceId = &sPutBotRequest_voiceId
-var PutBotRequest_checksum = &sPutBotRequest_checksum
-var PutBotRequest_processBehavior = &sPutBotRequest_processBehavior
-var PutBotRequest_locale = &sPutBotRequest_locale
-var PutBotRequest_childDirected = &sPutBotRequest_childDirected
-var PutBotRequest_detectSentiment = &sPutBotRequest_detectSentiment
-var PutBotRequest_createVersion = &sPutBotRequest_createVersion
-var PutBotRequest_tags = &sPutBotRequest_tags
-
-var PutBotResponse = &sPutBotResponse
-var PutBotResponse_name = &sPutBotResponse_name
-var PutBotResponse_description = &sPutBotResponse_description
-var PutBotResponse_intents = &sPutBotResponse_intents
-var PutBotResponse_enableModelImprovements = &sPutBotResponse_enableModelImprovements
-var PutBotResponse_nluIntentConfidenceThreshold = &sPutBotResponse_nluIntentConfidenceThreshold
-var PutBotResponse_clarificationPrompt = &sPutBotResponse_clarificationPrompt
-var PutBotResponse_abortStatement = &sPutBotResponse_abortStatement
-var PutBotResponse_status = &sPutBotResponse_status
-var PutBotResponse_failureReason = &sPutBotResponse_failureReason
-var PutBotResponse_lastUpdatedDate = &sPutBotResponse_lastUpdatedDate
-var PutBotResponse_createdDate = &sPutBotResponse_createdDate
-var PutBotResponse_idleSessionTTLInSeconds = &sPutBotResponse_idleSessionTTLInSeconds
-var PutBotResponse_voiceId = &sPutBotResponse_voiceId
-var PutBotResponse_checksum = &sPutBotResponse_checksum
-var PutBotResponse_version = &sPutBotResponse_version
-var PutBotResponse_locale = &sPutBotResponse_locale
-var PutBotResponse_childDirected = &sPutBotResponse_childDirected
-var PutBotResponse_createVersion = &sPutBotResponse_createVersion
-var PutBotResponse_detectSentiment = &sPutBotResponse_detectSentiment
-var PutBotResponse_tags = &sPutBotResponse_tags
-
-var PutIntentRequest = &sPutIntentRequest
-var PutIntentRequest_name = &sPutIntentRequest_name
-var PutIntentRequest_description = &sPutIntentRequest_description
-var PutIntentRequest_slots = &sPutIntentRequest_slots
-var PutIntentRequest_sampleUtterances = &sPutIntentRequest_sampleUtterances
-var PutIntentRequest_confirmationPrompt = &sPutIntentRequest_confirmationPrompt
-var PutIntentRequest_rejectionStatement = &sPutIntentRequest_rejectionStatement
-var PutIntentRequest_followUpPrompt = &sPutIntentRequest_followUpPrompt
-var PutIntentRequest_conclusionStatement = &sPutIntentRequest_conclusionStatement
-var PutIntentRequest_dialogCodeHook = &sPutIntentRequest_dialogCodeHook
-var PutIntentRequest_fulfillmentActivity = &sPutIntentRequest_fulfillmentActivity
-var PutIntentRequest_parentIntentSignature = &sPutIntentRequest_parentIntentSignature
-var PutIntentRequest_checksum = &sPutIntentRequest_checksum
-var PutIntentRequest_createVersion = &sPutIntentRequest_createVersion
-var PutIntentRequest_kendraConfiguration = &sPutIntentRequest_kendraConfiguration
-var PutIntentRequest_inputContexts = &sPutIntentRequest_inputContexts
-var PutIntentRequest_outputContexts = &sPutIntentRequest_outputContexts
-
-var PutIntentResponse = &sPutIntentResponse
-var PutIntentResponse_name = &sPutIntentResponse_name
-var PutIntentResponse_description = &sPutIntentResponse_description
-var PutIntentResponse_slots = &sPutIntentResponse_slots
-var PutIntentResponse_sampleUtterances = &sPutIntentResponse_sampleUtterances
-var PutIntentResponse_confirmationPrompt = &sPutIntentResponse_confirmationPrompt
-var PutIntentResponse_rejectionStatement = &sPutIntentResponse_rejectionStatement
-var PutIntentResponse_followUpPrompt = &sPutIntentResponse_followUpPrompt
-var PutIntentResponse_conclusionStatement = &sPutIntentResponse_conclusionStatement
-var PutIntentResponse_dialogCodeHook = &sPutIntentResponse_dialogCodeHook
-var PutIntentResponse_fulfillmentActivity = &sPutIntentResponse_fulfillmentActivity
-var PutIntentResponse_parentIntentSignature = &sPutIntentResponse_parentIntentSignature
-var PutIntentResponse_lastUpdatedDate = &sPutIntentResponse_lastUpdatedDate
-var PutIntentResponse_createdDate = &sPutIntentResponse_createdDate
-var PutIntentResponse_version = &sPutIntentResponse_version
-var PutIntentResponse_checksum = &sPutIntentResponse_checksum
-var PutIntentResponse_createVersion = &sPutIntentResponse_createVersion
-var PutIntentResponse_kendraConfiguration = &sPutIntentResponse_kendraConfiguration
-var PutIntentResponse_inputContexts = &sPutIntentResponse_inputContexts
-var PutIntentResponse_outputContexts = &sPutIntentResponse_outputContexts
-
-var PutSlotTypeRequest = &sPutSlotTypeRequest
-var PutSlotTypeRequest_name = &sPutSlotTypeRequest_name
-var PutSlotTypeRequest_description = &sPutSlotTypeRequest_description
-var PutSlotTypeRequest_enumerationValues = &sPutSlotTypeRequest_enumerationValues
-var PutSlotTypeRequest_checksum = &sPutSlotTypeRequest_checksum
-var PutSlotTypeRequest_valueSelectionStrategy = &sPutSlotTypeRequest_valueSelectionStrategy
-var PutSlotTypeRequest_createVersion = &sPutSlotTypeRequest_createVersion
-var PutSlotTypeRequest_parentSlotTypeSignature = &sPutSlotTypeRequest_parentSlotTypeSignature
-var PutSlotTypeRequest_slotTypeConfigurations = &sPutSlotTypeRequest_slotTypeConfigurations
-
-var PutSlotTypeResponse = &sPutSlotTypeResponse
-var PutSlotTypeResponse_name = &sPutSlotTypeResponse_name
-var PutSlotTypeResponse_description = &sPutSlotTypeResponse_description
-var PutSlotTypeResponse_enumerationValues = &sPutSlotTypeResponse_enumerationValues
-var PutSlotTypeResponse_lastUpdatedDate = &sPutSlotTypeResponse_lastUpdatedDate
-var PutSlotTypeResponse_createdDate = &sPutSlotTypeResponse_createdDate
-var PutSlotTypeResponse_version = &sPutSlotTypeResponse_version
-var PutSlotTypeResponse_checksum = &sPutSlotTypeResponse_checksum
-var PutSlotTypeResponse_valueSelectionStrategy = &sPutSlotTypeResponse_valueSelectionStrategy
-var PutSlotTypeResponse_createVersion = &sPutSlotTypeResponse_createVersion
-var PutSlotTypeResponse_parentSlotTypeSignature = &sPutSlotTypeResponse_parentSlotTypeSignature
-var PutSlotTypeResponse_slotTypeConfigurations = &sPutSlotTypeResponse_slotTypeConfigurations
-
-var StartImportRequest = &sStartImportRequest
-var StartImportRequest_payload = &sStartImportRequest_payload
-var StartImportRequest_resourceType = &sStartImportRequest_resourceType
-var StartImportRequest_mergeStrategy = &sStartImportRequest_mergeStrategy
-var StartImportRequest_tags = &sStartImportRequest_tags
-
-var StartImportResponse = &sStartImportResponse
-var StartImportResponse_name = &sStartImportResponse_name
-var StartImportResponse_resourceType = &sStartImportResponse_resourceType
-var StartImportResponse_mergeStrategy = &sStartImportResponse_mergeStrategy
-var StartImportResponse_importId = &sStartImportResponse_importId
-var StartImportResponse_importStatus = &sStartImportResponse_importStatus
-var StartImportResponse_tags = &sStartImportResponse_tags
-var StartImportResponse_createdDate = &sStartImportResponse_createdDate
-
-var StartMigrationRequest = &sStartMigrationRequest
-var StartMigrationRequest_v1BotName = &sStartMigrationRequest_v1BotName
-var StartMigrationRequest_v1BotVersion = &sStartMigrationRequest_v1BotVersion
-var StartMigrationRequest_v2BotName = &sStartMigrationRequest_v2BotName
-var StartMigrationRequest_v2BotRole = &sStartMigrationRequest_v2BotRole
-var StartMigrationRequest_migrationStrategy = &sStartMigrationRequest_migrationStrategy
-
-var StartMigrationResponse = &sStartMigrationResponse
-var StartMigrationResponse_v1BotName = &sStartMigrationResponse_v1BotName
-var StartMigrationResponse_v1BotVersion = &sStartMigrationResponse_v1BotVersion
-var StartMigrationResponse_v1BotLocale = &sStartMigrationResponse_v1BotLocale
-var StartMigrationResponse_v2BotId = &sStartMigrationResponse_v2BotId
-var StartMigrationResponse_v2BotRole = &sStartMigrationResponse_v2BotRole
-var StartMigrationResponse_migrationId = &sStartMigrationResponse_migrationId
-var StartMigrationResponse_migrationStrategy = &sStartMigrationResponse_migrationStrategy
-var StartMigrationResponse_migrationTimestamp = &sStartMigrationResponse_migrationTimestamp
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var AWSDeepSenseModelBuildingService = &smithy.ServiceSchema{Schema: &s_AWSDeepSenseModelBuildingService, Version: "2017-04-19"}
+var s2JjP = s(&i2JjP, nil, &t1, kO, &e2JjP)
+var sRE7l = s(&iRE7l, nil, &t2, kO, &eRE7l)
+var sy9wA = s(&iy9wA, nil, &t3, kO, &ey9wA)
+var szXUh = s(&izXUh, nil, &t4, kO, &ezXUh)
+var s4wDA = s(&i4wDA, nil, &t5, kO, &e4wDA)
+var sSVoB = s(&iSVoB, nil, &t6, kO, &eSVoB)
+var sZzy7 = s(&iZzy7, nil, &t7, kO, &eZzy7)
+var sD3SK = s(&iD3SK, nil, &t8, kO, &eD3SK)
+var sI72v = s(&iI72v, nil, &t9, kO, &eI72v)
+var sRoap = s(&iRoap, nil, &t10, kO, &eRoap)
+var sfc6j = s(&ifc6j, nil, &t11, kO, &efc6j)
+var sEgfd = s(&iEgfd, nil, &t12, kO, &eEgfd)
+var s4pgw = s(&i4pgw, nil, &t13, kO, &e4pgw)
+var syTbQ = s(&iyTbQ, nil, &t14, kO, &eyTbQ)
+var sTQz2 = s(&iTQz2, nil, &t15, kO, &eTQz2)
+var sOfjd = s(&iOfjd, nil, &t16, kO, &eOfjd)
+var s856B = s(&i856B, nil, &t17, kO, &e856B)
+var sv2Mm = s(&iv2Mm, nil, &t18, kO, &ev2Mm)
+var sBoig = s(&iBoig, nil, &t19, kO, &eBoig)
+var snIpU = s(&inIpU, nil, &t20, kO, &enIpU)
+var suQUR = s(&iuQUR, nil, &t21, kO, &euQUR)
+var sqfHF = s(&iqfHF, nil, &t22, kO, &eqfHF)
+var snGEw = s(&inGEw, nil, &t23, kO, &enGEw)
+var s8y3X = s(&i8y3X, nil, &t24, kO, &e8y3X)
+var sgQH2 = s(&igQH2, nil, &t25, kO, &egQH2)
+var s9c9e = s(&i9c9e, nil, &t26, kO, &e9c9e)
+var sj3Zr = s(&ij3Zr, nil, &t27, kO, &ej3Zr)
+var sK5fV = s(&iK5fV, nil, &t28, kO, &eK5fV)
+var sPx23 = s(&iPx23, nil, &t29, kO, &ePx23)
+var sgjm2 = s(&igjm2, nil, &t30, kO, &egjm2)
+var sDECD = s(&iDECD, nil, &t31, kO, &eDECD)
+var si6e6 = s(&ii6e6, nil, &t32, kO, &ei6e6)
+var sPDhC = s(&iPDhC, nil, &t33, kO, &ePDhC)
+var sM9Sf = s(&iM9Sf, nil, &t34, kO, &eM9Sf)
+var ssCuG = s(&isCuG, nil, &t35, kO, &esCuG)
+var sCx49 = s(&iCx49, nil, &t36, kO, &eCx49)
+var sLolC = s(&iLolC, nil, &t37, kO, &eLolC)
+var sl9L0 = s(&il9L0, nil, &t38, kO, &el9L0)
+var sNqNv = s(&iNqNv, nil, &t39, kO, &eNqNv)
+var sBW0C = s(&iBW0C, nil, &t40, kO, &eBW0C)
+var sTF9d = s(&iTF9d, nil, &t41, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t42, kO, &edZFM)
+var sRmKX = s(&iRmKX, nil, nil, kV, &eRmKX)
+var srhKV = s(&irhKV, &mrhKV, &t43, kT, &erhKV)
+var seVOu = f("message", &iLdlk, nil, nil, ks, &eeVOu)
+var skKGj = s(&ikKGj, nil, nil, ks, &ekKGj)
+var sxWbb = s(&ixWbb, nil, nil, ks, &exWbb)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sfMKj = s(&ifMKj, &mfMKj, &t44, kT, &efMKj)
+var s1v8B = f("message", &iLdlk, nil, nil, ks, &e1v8B)
+var sI5ZS = s(&iI5ZS, nil, nil, kb, &eI5ZS)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sELt0 = s(&iELt0, &mELt0, nil, kT, &eELt0)
+var sUIK2 = f("name", &ikKGj, nil, nil, ks, &eUIK2)
+var sJP8Z = f("description", &iaKgY, nil, nil, ks, &eJP8Z)
+var sx07W = f("botVersion", &io6Dg, nil, nil, ks, &ex07W)
+var sb7j3 = f("botName", &i54Ni, nil, nil, ks, &eb7j3)
+var sWNc4 = f("lastUpdatedDate", &inIVj, nil, nil, kt, &eWNc4)
+var sVGrt = f("createdDate", &inIVj, nil, nil, kt, &eVGrt)
+var sENQJ = f("checksum", &iLdlk, nil, nil, ks, &eENQJ)
+var su1LC = f("conversationLogs", &iY2KD, &mY2KD, nil, kT, &eu1LC)
+var sFRIt = s(&iFRIt, &mFRIt, nil, kL, &eFRIt)
+var sHsDs = f("member", &iELt0, &mELt0, nil, kT, &eHsDs)
+var sut3a = s(&iut3a, &mut3a, nil, kT, &eut3a)
+var sA4EW = f("name", &iZC1H, nil, nil, ks, &eA4EW)
+var sISEA = f("description", &iaKgY, nil, nil, ks, &eISEA)
+var smFhV = f("botAlias", &ikKGj, nil, nil, ks, &emFhV)
+var sf0gC = f("botName", &i54Ni, nil, nil, ks, &ef0gC)
+var sopKQ = f("createdDate", &inIVj, nil, nil, kt, &eopKQ)
+var sBQ5C = f("type", &iQCGo, &mQCGo, nil, ke, &eBQ5C)
+var szDdY = f("botConfiguration", &icQyN, &mcQyN, &t45, kM, &ezDdY)
+var szJ9d = f("status", &iSsJn, &mSsJn, nil, ke, &ezJ9d)
+var sXDXx = f("failureReason", &iLdlk, nil, nil, ks, &eXDXx)
+var sjIE6 = s(&ijIE6, &mjIE6, nil, kL, &ejIE6)
+var soutB = f("member", &iut3a, &mut3a, nil, kT, &eoutB)
+var sZC1H = s(&iZC1H, nil, nil, ks, &eZC1H)
+var s6ILb = s(&i6ILb, &m6ILb, nil, kT, &e6ILb)
+var suX08 = f("name", &i54Ni, nil, nil, ks, &euX08)
+var sONZH = f("description", &iaKgY, nil, nil, ks, &eONZH)
+var sRBbP = f("status", &ic8Ol, &mc8Ol, nil, ke, &eRBbP)
+var sykYR = f("lastUpdatedDate", &inIVj, nil, nil, kt, &eykYR)
+var sxCV4 = f("createdDate", &inIVj, nil, nil, kt, &exCV4)
+var s01vC = f("version", &io6Dg, nil, nil, ks, &e01vC)
+var sUnxr = s(&iUnxr, &mUnxr, nil, kL, &eUnxr)
+var s4CIr = f("member", &i6ILb, &m6ILb, nil, kT, &e4CIr)
+var s54Ni = s(&i54Ni, nil, nil, ks, &e54Ni)
+var sRw5G = s(&iRw5G, &mRw5G, nil, kL, &eRw5G)
+var s03fu = f("member", &io6Dg, nil, nil, ks, &e03fu)
+var soarw = s(&ioarw, &moarw, nil, kT, &eoarw)
+var sjQ5A = f("signature", &iLm7G, nil, nil, ks, &ejQ5A)
+var sj8aT = f("supportedLocales", &i87nJ, &m87nJ, nil, kL, &ej8aT)
+var sbSst = s(&ibSst, &mbSst, nil, kL, &ebSst)
+var snoCK = f("member", &ioarw, &moarw, nil, kT, &enoCK)
+var sLm7G = s(&iLm7G, nil, nil, ks, &eLm7G)
+var sTpcH = s(&iTpcH, &mTpcH, nil, kT, &eTpcH)
+var snVlf = f("name", &iLdlk, nil, nil, ks, &enVlf)
+var sVswm = s(&iVswm, &mVswm, nil, kL, &eVswm)
+var sPrTl = f("member", &iTpcH, &mTpcH, nil, kT, &ePrTl)
+var s3wXK = s(&i3wXK, &m3wXK, nil, kT, &e3wXK)
+var sMMnq = f("signature", &ip9nW, nil, nil, ks, &eMMnq)
+var sKXDA = f("supportedLocales", &i87nJ, &m87nJ, nil, kL, &eKXDA)
+var s9m6v = s(&i9m6v, &m9m6v, nil, kL, &e9m6v)
+var syByI = f("member", &i3wXK, &m3wXK, nil, kT, &eyByI)
+var sp9nW = s(&ip9nW, nil, nil, ks, &ep9nW)
+var scQyN = s(&icQyN, &mcQyN, &t46, kM, &ecQyN)
+var sJCfY = f("key", &iLdlk, nil, nil, ks, &eJCfY)
+var sXOs9 = f("value", &iLdlk, nil, nil, ks, &eXOs9)
+var sSsJn = s(&iSsJn, &mSsJn, nil, ke, &eSsJn)
+var sMRDk = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eMRDk)
+var sRlem = f("CREATED", &pUnit, nil, nil, kT, &eRlem)
+var sxQFb = f("FAILED", &pUnit, nil, nil, kT, &exQFb)
+var sQCGo = s(&iQCGo, &mQCGo, nil, ke, &eQCGo)
+var sVHRo = f("FACEBOOK", &pUnit, nil, nil, kT, &eVHRo)
+var sVe5u = f("SLACK", &pUnit, nil, nil, kT, &eVe5u)
+var sc2Pf = f("TWILIO_SMS", &pUnit, nil, nil, kT, &ec2Pf)
+var s6OQ1 = f("KIK", &pUnit, nil, nil, kT, &e6OQ1)
+var s6koy = s(&i6koy, &m6koy, nil, kT, &e6koy)
+var sH8t7 = f("uri", &iXTnw, nil, nil, ks, &eH8t7)
+var sGnjv = f("messageVersion", &iF07k, nil, nil, ks, &eGnjv)
+var sDPkx = s(&iDPkx, nil, nil, kx, &eDPkx)
+var srXRE = s(&irXRE, &mrXRE, &t47, kT, &erXRE)
+var sXdI4 = f("message", &iLdlk, nil, nil, ks, &eXdI4)
+var sndaJ = s(&indaJ, nil, nil, ks, &endaJ)
+var saCBn = s(&iaCBn, &maCBn, nil, ke, &eaCBn)
+var sOfV6 = f("PLAIN_TEXT", &pUnit, nil, nil, kT, &eOfV6)
+var sWEj1 = f("SSML", &pUnit, nil, nil, kT, &eWEj1)
+var shGWG = f("CUSTOM_PAYLOAD", &pUnit, nil, nil, kT, &ehGWG)
+var sCBa0 = s(&iCBa0, nil, nil, ki, &eCBa0)
+var swgHA = s(&iwgHA, nil, nil, ki, &ewgHA)
+var smTrS = s(&imTrS, &mmTrS, nil, kT, &emTrS)
+var saIdh = f("logSettings", &i5ANF, &m5ANF, nil, kL, &eaIdh)
+var sGaQb = f("iamRoleArn", &iXW48, nil, nil, ks, &eGaQb)
+var sY2KD = s(&iY2KD, &mY2KD, nil, kT, &eY2KD)
+var sHiRF = f("logSettings", &iApNa, &mApNa, nil, kL, &eHiRF)
+var sth3n = f("iamRoleArn", &iXW48, nil, nil, ks, &eth3n)
+var sLJM3 = s(&iLJM3, nil, nil, ki, &eLJM3)
+var sAQjm = s(&iAQjm, nil, nil, ks, &eAQjm)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sQg6S = s(&iQg6S, &mQg6S, nil, ke, &eQg6S)
+var slvkO = f("CLOUDWATCH_LOGS", &pUnit, nil, nil, kT, &elvkO)
+var swaIT = f("S3", &pUnit, nil, nil, kT, &ewaIT)
+var szEPO = s(&izEPO, &mzEPO, nil, kT, &ezEPO)
+var s3m8m = f("value", &i6R8s, nil, nil, ks, &e3m8m)
+var sUGjd = f("synonyms", &i1t0W, &m1t0W, nil, kL, &eUGjd)
+var smctj = s(&imctj, &mmctj, nil, kL, &emctj)
+var ss5u7 = f("member", &izEPO, &mzEPO, nil, kT, &es5u7)
+var s4HPT = s(&i4HPT, &m4HPT, nil, ke, &e4HPT)
+var sjtxQ = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ejtxQ)
+var s9JIW = f("READY", &pUnit, nil, nil, kT, &e9JIW)
+var svrFN = f("FAILED", &pUnit, nil, nil, kT, &evrFN)
+var snpSJ = s(&inpSJ, &mnpSJ, nil, ke, &enpSJ)
+var sPVPz = f("ALEXA_SKILLS_KIT", &pUnit, nil, nil, kT, &ePVPz)
+var srWD6 = f("LEX", &pUnit, nil, nil, kT, &erWD6)
+var szWZS = s(&izWZS, &mzWZS, nil, kT, &ezWZS)
+var sq2cj = f("prompt", &iG7gC, &mG7gC, nil, kT, &eq2cj)
+var snue6 = f("rejectionStatement", &iDRpL, &mDRpL, nil, kT, &enue6)
+var svEgN = s(&ivEgN, &mvEgN, nil, kT, &evEgN)
+var sXgey = f("type", &iDEmf, &mDEmf, nil, ke, &eXgey)
+var sgyzS = f("codeHook", &i6koy, &m6koy, nil, kT, &egyzS)
+var sDEmf = s(&iDEmf, &mDEmf, nil, ke, &eDEmf)
+var sFBCI = f("RETURN_INTENT", &pUnit, nil, nil, kT, &eFBCI)
+var sdLfJ = f("CODE_HOOK", &pUnit, nil, nil, kT, &edLfJ)
+var sFqxF = s(&iFqxF, nil, nil, ki, &eFqxF)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sXKqz = s(&iXKqz, &mXKqz, nil, ke, &eXKqz)
+var sXJof = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eXJof)
+var sFOb9 = f("COMPLETE", &pUnit, nil, nil, kT, &eFOb9)
+var sIAyZ = f("FAILED", &pUnit, nil, nil, kT, &eIAyZ)
+var sKLbk = s(&iKLbk, &mKLbk, nil, kT, &eKLbk)
+var sW24G = f("name", &iL4Jk, nil, nil, ks, &eW24G)
+var sfikD = s(&ifikD, &mfikD, nil, kL, &efikD)
+var sHe9D = f("member", &iKLbk, &mKLbk, nil, kT, &eHe9D)
+var sL4Jk = s(&iL4Jk, nil, nil, ks, &eL4Jk)
+var sCRRY = s(&iCRRY, &mCRRY, nil, kT, &eCRRY)
+var sCdFx = f("intentName", &i6O8r, nil, nil, ks, &eCdFx)
+var sou8W = f("intentVersion", &io6Dg, nil, nil, ks, &eou8W)
+var saVRD = s(&iaVRD, &maVRD, nil, kL, &eaVRD)
+var sJswc = f("member", &iCRRY, &mCRRY, nil, kT, &eJswc)
+var szLOb = s(&izLOb, &mzLOb, nil, kT, &ezLOb)
+var sqHja = f("name", &i6O8r, nil, nil, ks, &eqHja)
+var sAYwz = f("description", &iaKgY, nil, nil, ks, &eAYwz)
+var sL6Dh = f("lastUpdatedDate", &inIVj, nil, nil, kt, &eL6Dh)
+var sioW0 = f("createdDate", &inIVj, nil, nil, kt, &eioW0)
+var sBIEx = f("version", &io6Dg, nil, nil, ks, &eBIEx)
+var sEnMx = s(&iEnMx, &mEnMx, nil, kL, &eEnMx)
+var syQME = f("member", &izLOb, &mzLOb, nil, kT, &eyQME)
+var s6O8r = s(&i6O8r, nil, nil, ks, &e6O8r)
+var s4NM1 = s(&i4NM1, &m4NM1, nil, kL, &e4NM1)
+var srAz9 = f("member", &iHgPQ, nil, nil, ks, &erAz9)
+var sOYX5 = s(&iOYX5, &mOYX5, &t48, kT, &eOYX5)
+var sL8CD = f("message", &iLdlk, nil, nil, ks, &eL8CD)
+var svxG3 = s(&ivxG3, &mvxG3, nil, kT, &evxG3)
+var sSNui = f("kendraIndex", &iqFsr, nil, nil, ks, &eSNui)
+var sgwXO = f("queryFilterString", &i5IjZ, nil, nil, ks, &egwXO)
+var sLyUo = f("role", &iuL0M, nil, nil, ks, &eLyUo)
+var sqFsr = s(&iqFsr, nil, nil, ks, &eqFsr)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sXTnw = s(&iXTnw, nil, nil, ks, &eXTnw)
+var seC8n = s(&ieC8n, &meC8n, &t49, kT, &eeC8n)
+var syVI9 = f("retryAfterSeconds", &iLdlk, nil, &t50, ks, &eyVI9)
+var sjZ9s = f("message", &iLdlk, nil, nil, ks, &ejZ9s)
+var sE2At = s(&iE2At, &mE2At, nil, kL, &eE2At)
+var saWzQ = f("member", &i0Uao, &m0Uao, nil, kT, &eaWzQ)
+var sojRI = s(&iojRI, &mojRI, nil, kL, &eojRI)
+var sVK23 = f("member", &i4uQh, &m4uQh, nil, kT, &eVK23)
+var s41er = s(&i41er, &m41er, nil, ke, &e41er)
+var sfPTc = f("DE_DE", &pUnit, nil, nil, kT, &efPTc)
+var sajgU = f("EN_AU", &pUnit, nil, nil, kT, &eajgU)
+var sCYDC = f("EN_GB", &pUnit, nil, nil, kT, &eCYDC)
+var sjSPu = f("EN_IN", &pUnit, nil, nil, kT, &ejSPu)
+var sU6uh = f("EN_US", &pUnit, nil, nil, kT, &eU6uh)
+var sM77H = f("ES_419", &pUnit, nil, nil, kT, &eM77H)
+var sX9Sd = f("ES_ES", &pUnit, nil, nil, kT, &eX9Sd)
+var sOgOI = f("ES_US", &pUnit, nil, nil, kT, &eOgOI)
+var sptbV = f("FR_FR", &pUnit, nil, nil, kT, &eptbV)
+var s2Wk6 = f("FR_CA", &pUnit, nil, nil, kT, &e2Wk6)
+var s0ZUl = f("IT_IT", &pUnit, nil, nil, kT, &e0ZUl)
+var sF11i = f("JA_JP", &pUnit, nil, nil, kT, &eF11i)
+var skKgV = f("KO_KR", &pUnit, nil, nil, kT, &ekKgV)
+var s87nJ = s(&i87nJ, &m87nJ, nil, kL, &e87nJ)
+var sjdiK = f("member", &i41er, &m41er, nil, ke, &ejdiK)
+var sbulb = s(&ibulb, &mbulb, nil, kT, &ebulb)
+var s2EKU = f("logType", &iRHSF, &mRHSF, nil, ke, &e2EKU)
+var szWSI = f("destination", &iQg6S, &mQg6S, nil, ke, &ezWSI)
+var sHjKq = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eHjKq)
+var sfyOT = f("resourceArn", &iL3Ec, nil, nil, ks, &efyOT)
+var s5ANF = s(&i5ANF, &m5ANF, nil, kL, &e5ANF)
+var sKAIx = f("member", &ibulb, &mbulb, nil, kT, &eKAIx)
+var sw9qB = s(&iw9qB, &mw9qB, nil, kT, &ew9qB)
+var sn27I = f("logType", &iRHSF, &mRHSF, nil, ke, &en27I)
+var s1Ee8 = f("destination", &iQg6S, &mQg6S, nil, ke, &e1Ee8)
+var sEF9q = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eEF9q)
+var sdpPC = f("resourceArn", &iL3Ec, nil, nil, ks, &edpPC)
+var sqxFa = f("resourcePrefix", &iDpJ5, nil, nil, ks, &eqxFa)
+var sApNa = s(&iApNa, &mApNa, nil, kL, &eApNa)
+var s3n2a = f("member", &iw9qB, &mw9qB, nil, kT, &e3n2a)
+var sRHSF = s(&iRHSF, &mRHSF, nil, ke, &eRHSF)
+var syxeX = f("AUDIO", &pUnit, nil, nil, kT, &eyxeX)
+var s9tQU = f("TEXT", &pUnit, nil, nil, kT, &e9tQU)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var swImz = s(&iwImz, &mwImz, nil, ke, &ewImz)
+var sBPBm = f("OVERWRITE_LATEST", &pUnit, nil, nil, kT, &eBPBm)
+var sk1cQ = f("FAIL_ON_CONFLICT", &pUnit, nil, nil, kT, &ek1cQ)
+var s5Cct = s(&i5Cct, &m5Cct, nil, kT, &e5Cct)
+var saCpC = f("contentType", &iaCBn, &maCBn, nil, ke, &eaCpC)
+var skBO7 = f("content", &indaJ, nil, nil, ks, &ekBO7)
+var stPdT = f("groupNumber", &iFqxF, nil, nil, ki, &etPdT)
+var s4bAA = s(&i4bAA, &m4bAA, nil, kL, &e4bAA)
+var sXV8b = f("member", &i5Cct, &m5Cct, nil, kT, &eXV8b)
+var sF07k = s(&iF07k, nil, nil, ks, &eF07k)
+var seSD5 = s(&ieSD5, &meSD5, nil, kT, &eeSD5)
+var sfayv = f("type", &iATyy, &mATyy, nil, ke, &efayv)
+var sVPfN = f("message", &ixv7d, nil, nil, ks, &eVPfN)
+var sabhZ = f("details", &iqEPn, &mqEPn, nil, kL, &eabhZ)
+var st6e0 = f("referenceURLs", &iEMbF, &mEMbF, nil, kL, &et6e0)
+var srq5a = s(&irq5a, nil, nil, ks, &erq5a)
+var sqEPn = s(&iqEPn, &mqEPn, nil, kL, &eqEPn)
+var sNXdw = f("member", &irq5a, nil, nil, ks, &eNXdw)
+var sxv7d = s(&ixv7d, nil, nil, ks, &exv7d)
+var sFfy8 = s(&iFfy8, nil, nil, ks, &eFfy8)
+var sEMbF = s(&iEMbF, &mEMbF, nil, kL, &eEMbF)
+var sJNhD = f("member", &iFfy8, nil, nil, ks, &eJNhD)
+var sGA5A = s(&iGA5A, &mGA5A, nil, kL, &eGA5A)
+var sRtZU = f("member", &ieSD5, &meSD5, nil, kT, &eRtZU)
+var sATyy = s(&iATyy, &mATyy, nil, ke, &eATyy)
+var sJs1s = f("ERROR", &pUnit, nil, nil, kT, &eJs1s)
+var sXxYs = f("WARN", &pUnit, nil, nil, kT, &eXxYs)
+var sF4QK = s(&iF4QK, nil, nil, ks, &eF4QK)
+var siURT = s(&iiURT, &miURT, nil, ke, &eiURT)
+var srhuH = f("V1_BOT_NAME", &pUnit, nil, nil, kT, &erhuH)
+var sFgzE = f("MIGRATION_DATE_TIME", &pUnit, nil, nil, kT, &eFgzE)
+var sn0N9 = s(&in0N9, &mn0N9, nil, ke, &en0N9)
+var ssvTM = f("IN_PROGRESS", &pUnit, nil, nil, kT, &esvTM)
+var sTjKs = f("COMPLETED", &pUnit, nil, nil, kT, &eTjKs)
+var sgmLa = f("FAILED", &pUnit, nil, nil, kT, &egmLa)
+var s2vX2 = s(&i2vX2, &m2vX2, nil, ke, &e2vX2)
+var sWM0s = f("CREATE_NEW", &pUnit, nil, nil, kT, &eWM0s)
+var sRC41 = f("UPDATE_EXISTING", &pUnit, nil, nil, kT, &eRC41)
+var s3qgg = s(&i3qgg, &m3qgg, nil, kT, &e3qgg)
+var sHerO = f("migrationId", &iF4QK, nil, nil, ks, &eHerO)
+var sHuzb = f("v1BotName", &i54Ni, nil, nil, ks, &eHuzb)
+var s7Ek9 = f("v1BotVersion", &io6Dg, nil, nil, ks, &e7Ek9)
+var ssmwE = f("v1BotLocale", &i41er, &m41er, nil, ke, &esmwE)
+var sKDmM = f("v2BotId", &i6KeC, nil, nil, ks, &eKDmM)
+var sWpMv = f("v2BotRole", &iXW48, nil, nil, ks, &eWpMv)
+var shq4Q = f("migrationStatus", &in0N9, &mn0N9, nil, ke, &ehq4Q)
+var sCp6t = f("migrationStrategy", &i2vX2, &m2vX2, nil, ke, &eCp6t)
+var sNPDp = f("migrationTimestamp", &inIVj, nil, nil, kt, &eNPDp)
+var s649V = s(&i649V, &m649V, nil, kL, &e649V)
+var sLWAI = f("member", &i3qgg, &m3qgg, nil, kT, &eLWAI)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var soXX2 = s(&ioXX2, &moXX2, &t51, kT, &eoXX2)
+var sQXVR = f("message", &iLdlk, nil, nil, ks, &eQXVR)
+var siYs3 = s(&iiYs3, nil, nil, ks, &eiYs3)
+var sdv25 = s(&idv25, &mdv25, nil, ke, &edv25)
+var swGuV = f("NONE", &pUnit, nil, nil, kT, &ewGuV)
+var sSr7s = f("DEFAULT_OBFUSCATION", &pUnit, nil, nil, kT, &eSr7s)
+var sQrm9 = s(&iQrm9, &mQrm9, nil, kT, &eQrm9)
+var sErz2 = f("name", &i7M9T, nil, nil, ks, &eErz2)
+var s7l4u = f("timeToLiveInSeconds", &iCBa0, nil, nil, ki, &e7l4u)
+var sgdCV = f("turnsToLive", &iwgHA, nil, nil, ki, &egdCV)
+var sco7d = s(&ico7d, &mco7d, nil, kL, &eco7d)
+var s8JMM = f("member", &iQrm9, &mQrm9, nil, kT, &e8JMM)
+var s7M9T = s(&i7M9T, nil, nil, ks, &e7M9T)
+var sMFwH = s(&iMFwH, &mMFwH, &t52, kT, &eMFwH)
+var snb6z = f("message", &iLdlk, nil, nil, ks, &enb6z)
+var s4Jsi = s(&i4Jsi, nil, nil, ki, &e4Jsi)
+var s41lR = s(&i41lR, &m41lR, nil, ke, &e41lR)
+var sIe5M = f("SAVE", &pUnit, nil, nil, kT, &eIe5M)
+var spyZI = f("BUILD", &pUnit, nil, nil, kT, &epyZI)
+var sG7gC = s(&iG7gC, &mG7gC, nil, kT, &eG7gC)
+var sNs7O = f("messages", &i4bAA, &m4bAA, nil, kL, &eNs7O)
+var s3gIK = f("maxAttempts", &ikLkg, nil, nil, ki, &e3gIK)
+var skFXf = f("responseCard", &iOCN9, nil, nil, ks, &ekFXf)
+var skLkg = s(&ikLkg, nil, nil, ki, &ekLkg)
+var s5IjZ = s(&i5IjZ, nil, nil, ks, &e5IjZ)
+var s3190 = s(&i3190, &m3190, nil, ke, &e3190)
+var sDqCG = f("INTENT", &pUnit, nil, nil, kT, &eDqCG)
+var sPYcI = f("BOT", &pUnit, nil, nil, kT, &ePYcI)
+var sHRbm = f("BOTALIAS", &pUnit, nil, nil, kT, &eHRbm)
+var sja5y = f("BOTCHANNEL", &pUnit, nil, nil, kT, &eja5y)
+var sYAZn = s(&iYAZn, nil, nil, ks, &eYAZn)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sLBAp = s(&iLBAp, &mLBAp, &t44, kT, &eLBAp)
+var sUHun = f("referenceType", &i3190, &m3190, nil, ke, &eUHun)
+var sTaWs = f("exampleReference", &ictoF, &mctoF, nil, kT, &eTaWs)
+var sDpJ5 = s(&iDpJ5, nil, nil, ks, &eDpJ5)
+var sctoF = s(&ictoF, &mctoF, nil, kT, &ectoF)
+var sUNdn = f("name", &iLDAO, nil, nil, ks, &eUNdn)
+var sA7GK = f("version", &io6Dg, nil, nil, ks, &eA7GK)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var smarG = f("BOT", &pUnit, nil, nil, kT, &emarG)
+var s22ha = f("INTENT", &pUnit, nil, nil, kT, &e22ha)
+var srBru = f("SLOT_TYPE", &pUnit, nil, nil, kT, &erBru)
+var sOCN9 = s(&iOCN9, nil, nil, ks, &eOCN9)
+var suL0M = s(&iuL0M, nil, nil, ks, &euL0M)
+var sr3aH = s(&ir3aH, nil, nil, ki, &er3aH)
+var sj3IT = s(&ij3IT, &mj3IT, nil, kT, &ej3IT)
+var sUdTC = f("name", &iNlGG, nil, nil, ks, &eUdTC)
+var s3jM7 = f("description", &iaKgY, nil, nil, ks, &e3jM7)
+var s0bhq = f("slotConstraint", &is8TH, &ms8TH, nil, ke, &e0bhq)
+var sStiN = f("slotType", &iAQjm, nil, nil, ks, &eStiN)
+var skdmn = f("slotTypeVersion", &io6Dg, nil, nil, ks, &ekdmn)
+var smSlp = f("valueElicitationPrompt", &iG7gC, &mG7gC, nil, kT, &emSlp)
+var ssDs1 = f("priority", &i4Jsi, nil, nil, ki, &esDs1)
+var s2dr0 = f("sampleUtterances", &i5r6q, &m5r6q, nil, kL, &e2dr0)
+var sYPto = f("responseCard", &iOCN9, nil, nil, ks, &eYPto)
+var s96Vo = f("obfuscationSetting", &idv25, &mdv25, nil, ke, &e96Vo)
+var sDBoS = f("defaultValueSpec", &irJZP, &mrJZP, nil, kT, &eDBoS)
+var ss8TH = s(&is8TH, &ms8TH, nil, ke, &es8TH)
+var sGiTY = f("REQUIRED", &pUnit, nil, nil, kT, &eGiTY)
+var sUa6J = f("OPTIONAL", &pUnit, nil, nil, kT, &eUa6J)
+var sQIoG = s(&iQIoG, &mQIoG, nil, kT, &eQIoG)
+var swjsT = f("defaultValue", &iMRsi, nil, nil, ks, &ewjsT)
+var s4MAD = s(&i4MAD, &m4MAD, nil, kL, &e4MAD)
+var sQ0tq = f("member", &iQIoG, &mQIoG, nil, kT, &eQ0tq)
+var srJZP = s(&irJZP, &mrJZP, nil, kT, &erJZP)
+var sZuPf = f("defaultValueList", &i4MAD, &m4MAD, nil, kL, &eZuPf)
+var sMRsi = s(&iMRsi, nil, nil, ks, &eMRsi)
+var siCiI = s(&iiCiI, &miCiI, nil, kL, &eiCiI)
+var srpzd = f("member", &ij3IT, &mj3IT, nil, kT, &erpzd)
+var sNlGG = s(&iNlGG, nil, nil, ks, &eNlGG)
+var sHA4I = s(&iHA4I, &mHA4I, nil, kT, &eHA4I)
+var ss1kC = f("regexConfiguration", &iPGOp, &mPGOp, nil, kT, &es1kC)
+var sHYrY = s(&iHYrY, &mHYrY, nil, kL, &eHYrY)
+var s9rdU = f("member", &iHA4I, &mHA4I, nil, kT, &e9rdU)
+var sEGiu = s(&iEGiu, &mEGiu, nil, kT, &eEGiu)
+var sgNBX = f("name", &idsAs, nil, nil, ks, &egNBX)
+var sZcOi = f("description", &iaKgY, nil, nil, ks, &eZcOi)
+var sAlVy = f("lastUpdatedDate", &inIVj, nil, nil, kt, &eAlVy)
+var sofwf = f("createdDate", &inIVj, nil, nil, kt, &eofwf)
+var siz1O = f("version", &io6Dg, nil, nil, ks, &eiz1O)
+var sCzeK = s(&iCzeK, &mCzeK, nil, kL, &eCzeK)
+var ss09i = f("member", &iEGiu, &mEGiu, nil, kT, &es09i)
+var sdsAs = s(&idsAs, nil, nil, ks, &edsAs)
+var sPGOp = s(&iPGOp, &mPGOp, nil, kT, &ePGOp)
+var swUee = f("pattern", &iYAZn, nil, nil, ks, &ewUee)
+var s5r6q = s(&i5r6q, &m5r6q, nil, kL, &e5r6q)
+var sd6sB = f("member", &iHgPQ, nil, nil, ks, &ed6sB)
+var s2NvS = s(&i2NvS, &m2NvS, nil, ke, &e2NvS)
+var sNIk7 = f("ORIGINAL_VALUE", &pUnit, nil, nil, kT, &eNIk7)
+var sDC34 = f("TOP_RESOLUTION", &pUnit, nil, nil, kT, &eDC34)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
+var sDRpL = s(&iDRpL, &mDRpL, nil, kT, &eDRpL)
+var sGqRY = f("messages", &i4bAA, &m4bAA, nil, kL, &eGqRY)
+var sOmAN = f("responseCard", &iOCN9, nil, nil, ks, &eOmAN)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sye8H = f("BUILDING", &pUnit, nil, nil, kT, &eye8H)
+var saUBd = f("READY", &pUnit, nil, nil, kT, &eaUBd)
+var sfrhj = f("READY_BASIC_TESTING", &pUnit, nil, nil, kT, &efrhj)
+var sfTdt = f("FAILED", &pUnit, nil, nil, kT, &efTdt)
+var sAUVq = f("NOT_BUILT", &pUnit, nil, nil, kT, &eAUVq)
+var sDStX = s(&iDStX, &mDStX, nil, ke, &eDStX)
+var s6cwQ = f("DETECTED", &pUnit, nil, nil, kT, &e6cwQ)
+var spgUw = f("MISSED", &pUnit, nil, nil, kT, &epgUw)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var s1t0W = s(&i1t0W, &m1t0W, nil, kL, &e1t0W)
+var sMkSo = f("member", &i6R8s, nil, nil, ks, &eMkSo)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sS4SE = s(&iS4SE, nil, nil, ks, &eS4SE)
+var sHgPQ = s(&iHgPQ, nil, nil, ks, &eHgPQ)
+var s0Uao = s(&i0Uao, &m0Uao, nil, kT, &e0Uao)
+var su0kn = f("utteranceString", &ibzMa, nil, nil, ks, &eu0kn)
+var sjgBj = f("count", &iLJM3, nil, nil, ki, &ejgBj)
+var sQLrs = f("distinctUsers", &iLJM3, nil, nil, ki, &eQLrs)
+var s4QNH = f("firstUtteredDate", &inIVj, nil, nil, kt, &e4QNH)
+var sK70j = f("lastUtteredDate", &inIVj, nil, nil, kt, &eK70j)
+var s4uQh = s(&i4uQh, &m4uQh, nil, kT, &e4uQh)
+var ssjzR = f("botVersion", &io6Dg, nil, nil, ks, &esjzR)
+var s8Nb1 = f("utterances", &iE2At, &mE2At, nil, kL, &e8Nb1)
+var sbzMa = s(&ibzMa, nil, nil, ks, &ebzMa)
+var s6KeC = s(&i6KeC, nil, nil, ks, &e6KeC)
+var sQaCN = s(&iQaCN, nil, nil, ks, &eQaCN)
+var s6R8s = s(&i6R8s, nil, nil, ks, &e6R8s)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var sdRbm = s(&idRbm, &mdRbm, nil, kT, &edRbm)
+var s32ys = f("name", &i54Ni, nil, &t53, ks, &e32ys)
+var sP4Qj = f("checksum", &iLdlk, nil, nil, ks, &eP4Qj)
+var s2jOy = s(&i2jOy, &m2jOy, nil, kT, &e2jOy)
+var sdZTK = f("name", &i54Ni, nil, nil, ks, &edZTK)
+var sPvXn = f("description", &iaKgY, nil, nil, ks, &ePvXn)
+var sCRp7 = f("intents", &iaVRD, &maVRD, nil, kL, &eCRp7)
+var sXFwk = f("clarificationPrompt", &iG7gC, &mG7gC, nil, kT, &eXFwk)
+var sTsvn = f("abortStatement", &iDRpL, &mDRpL, nil, kT, &eTsvn)
+var sYQah = f("status", &ic8Ol, &mc8Ol, nil, ke, &eYQah)
+var sXaHK = f("failureReason", &iLdlk, nil, nil, ks, &eXaHK)
+var s0Z6a = f("lastUpdatedDate", &inIVj, nil, nil, kt, &e0Z6a)
+var sLwn2 = f("createdDate", &inIVj, nil, nil, kt, &eLwn2)
+var sl9gw = f("idleSessionTTLInSeconds", &ir3aH, nil, nil, ki, &el9gw)
+var sMIrS = f("voiceId", &iLdlk, nil, nil, ks, &eMIrS)
+var sSO23 = f("checksum", &iLdlk, nil, nil, ks, &eSO23)
+var soVA4 = f("version", &io6Dg, nil, nil, ks, &eoVA4)
+var sM4Pe = f("locale", &i41er, &m41er, nil, ke, &eM4Pe)
+var sUWgt = f("childDirected", &iQ92R, nil, nil, kz, &eUWgt)
+var sQl8R = f("enableModelImprovements", &iQ92R, nil, nil, kz, &eQl8R)
+var sxiyA = f("detectSentiment", &iQ92R, nil, nil, kz, &exiyA)
+var suLGe = s(&iuLGe, &muLGe, nil, kT, &euLGe)
+var sPd3w = f("name", &i6O8r, nil, &t53, ks, &ePd3w)
+var sYQy1 = f("checksum", &iLdlk, nil, nil, ks, &eYQy1)
+var s21lu = s(&i21lu, &m21lu, nil, kT, &e21lu)
+var spa93 = f("name", &i6O8r, nil, nil, ks, &epa93)
+var sLqQJ = f("description", &iaKgY, nil, nil, ks, &eLqQJ)
+var sda6Z = f("slots", &iiCiI, &miCiI, nil, kL, &eda6Z)
+var sNGGy = f("sampleUtterances", &i4NM1, &m4NM1, nil, kL, &eNGGy)
+var s23IM = f("confirmationPrompt", &iG7gC, &mG7gC, nil, kT, &e23IM)
+var sEDHI = f("rejectionStatement", &iDRpL, &mDRpL, nil, kT, &eEDHI)
+var scZ0X = f("followUpPrompt", &izWZS, &mzWZS, nil, kT, &ecZ0X)
+var siiiA = f("conclusionStatement", &iDRpL, &mDRpL, nil, kT, &eiiiA)
+var su70F = f("dialogCodeHook", &i6koy, &m6koy, nil, kT, &eu70F)
+var sYUyY = f("fulfillmentActivity", &ivEgN, &mvEgN, nil, kT, &eYUyY)
+var s0DJT = f("parentIntentSignature", &iLm7G, nil, nil, ks, &e0DJT)
+var sh6NC = f("lastUpdatedDate", &inIVj, nil, nil, kt, &eh6NC)
+var ssJ41 = f("createdDate", &inIVj, nil, nil, kt, &esJ41)
+var sYxpp = f("version", &io6Dg, nil, nil, ks, &eYxpp)
+var sAIMA = f("checksum", &iLdlk, nil, nil, ks, &eAIMA)
+var siJDa = f("kendraConfiguration", &ivxG3, &mvxG3, nil, kT, &eiJDa)
+var sNPkH = f("inputContexts", &ifikD, &mfikD, nil, kL, &eNPkH)
+var seeT7 = f("outputContexts", &ico7d, &mco7d, nil, kL, &eeeT7)
+var sZd3P = s(&iZd3P, &mZd3P, nil, kT, &eZd3P)
+var sm0H6 = f("name", &idsAs, nil, &t53, ks, &em0H6)
+var sGu6E = f("checksum", &iLdlk, nil, nil, ks, &eGu6E)
+var s7aD9 = s(&i7aD9, &m7aD9, nil, kT, &e7aD9)
+var saIap = f("name", &idsAs, nil, nil, ks, &eaIap)
+var sdzX8 = f("description", &iaKgY, nil, nil, ks, &edzX8)
+var sEpsH = f("enumerationValues", &imctj, &mmctj, nil, kL, &eEpsH)
+var sdln9 = f("lastUpdatedDate", &inIVj, nil, nil, kt, &edln9)
+var sjgUk = f("createdDate", &inIVj, nil, nil, kt, &ejgUk)
+var sinD8 = f("version", &io6Dg, nil, nil, ks, &einD8)
+var sozoE = f("checksum", &iLdlk, nil, nil, ks, &eozoE)
+var sRZYY = f("valueSelectionStrategy", &i2NvS, &m2NvS, nil, ke, &eRZYY)
+var sSfSh = f("parentSlotTypeSignature", &iAQjm, nil, nil, ks, &eSfSh)
+var sy9O6 = f("slotTypeConfigurations", &iHYrY, &mHYrY, nil, kL, &ey9O6)
+var sH5lX = s(&iH5lX, &mH5lX, nil, kT, &eH5lX)
+var szUyr = f("name", &ikKGj, nil, &t53, ks, &ezUyr)
+var so7aq = f("botName", &i54Ni, nil, &t53, ks, &eo7aq)
+var sM5XY = s(&iM5XY, &mM5XY, nil, kT, &eM5XY)
+var sAMIn = f("name", &iZC1H, nil, &t53, ks, &eAMIn)
+var sjgrp = f("botName", &i54Ni, nil, &t53, ks, &ejgrp)
+var sBaex = f("botAlias", &ikKGj, nil, &t53, ks, &eBaex)
+var sd9Rb = s(&id9Rb, &md9Rb, nil, kT, &ed9Rb)
+var sDTii = f("name", &i54Ni, nil, &t53, ks, &eDTii)
+var sAyV6 = s(&iAyV6, &mAyV6, nil, kT, &eAyV6)
+var sIgsY = f("name", &i54Ni, nil, &t53, ks, &eIgsY)
+var sPW9x = f("version", &iiYs3, nil, &t53, ks, &ePW9x)
+var s3B0I = s(&i3B0I, &m3B0I, nil, kT, &e3B0I)
+var sbwmC = f("name", &i6O8r, nil, &t53, ks, &ebwmC)
+var sFbLC = s(&iFbLC, &mFbLC, nil, kT, &eFbLC)
+var sGDwE = f("name", &i6O8r, nil, &t53, ks, &eGDwE)
+var sMYQ7 = f("version", &iiYs3, nil, &t53, ks, &eMYQ7)
+var sh6QU = s(&ih6QU, &mh6QU, nil, kT, &eh6QU)
+var sEKcX = f("name", &idsAs, nil, &t53, ks, &eEKcX)
+var siEQ1 = s(&iiEQ1, &miEQ1, nil, kT, &eiEQ1)
+var snfoA = f("name", &idsAs, nil, &t53, ks, &enfoA)
+var s80Te = f("version", &iiYs3, nil, &t53, ks, &e80Te)
+var sSzuP = s(&iSzuP, &mSzuP, nil, kT, &eSzuP)
+var sL0iV = f("botName", &i54Ni, nil, &t53, ks, &eL0iV)
+var sZGE0 = f("userId", &iS4SE, nil, &t53, ks, &eZGE0)
+var sV6P8 = s(&iV6P8, &mV6P8, nil, kT, &eV6P8)
+var sJOyw = f("botName", &i54Ni, nil, &t53, ks, &eJOyw)
+var sx7Dv = f("nextToken", &iEW8R, nil, &t54, ks, &ex7Dv)
+var sf2SU = f("maxResults", &iXYwW, nil, &t55, ki, &ef2SU)
+var sRSoI = f("nameContains", &ikKGj, nil, &t56, ks, &eRSoI)
+var sfkZR = s(&ifkZR, &mfkZR, nil, kT, &efkZR)
+var sgoy9 = f("BotAliases", &iFRIt, &mFRIt, nil, kL, &egoy9)
+var sQ2vO = f("nextToken", &iEW8R, nil, nil, ks, &eQ2vO)
+var so8yc = s(&io8yc, &mo8yc, nil, kT, &eo8yc)
+var sOaN8 = f("name", &ikKGj, nil, &t53, ks, &eOaN8)
+var s901h = f("botName", &i54Ni, nil, &t53, ks, &e901h)
+var soVDz = s(&ioVDz, &moVDz, nil, kT, &eoVDz)
+var sTNwg = f("name", &ikKGj, nil, nil, ks, &eTNwg)
+var sH7Wa = f("description", &iaKgY, nil, nil, ks, &eH7Wa)
+var sByAU = f("botVersion", &io6Dg, nil, nil, ks, &eByAU)
+var smnJM = f("botName", &i54Ni, nil, nil, ks, &emnJM)
+var skIVp = f("lastUpdatedDate", &inIVj, nil, nil, kt, &ekIVp)
+var sSxub = f("createdDate", &inIVj, nil, nil, kt, &eSxub)
+var sOWoB = f("checksum", &iLdlk, nil, nil, ks, &eOWoB)
+var sQJxH = f("conversationLogs", &iY2KD, &mY2KD, nil, kT, &eQJxH)
+var s5ja7 = s(&i5ja7, &m5ja7, nil, kT, &e5ja7)
+var sYBtL = f("name", &iZC1H, nil, &t53, ks, &eYBtL)
+var s60gy = f("botName", &i54Ni, nil, &t53, ks, &e60gy)
+var sL0gC = f("botAlias", &ikKGj, nil, &t53, ks, &eL0gC)
+var s1VT8 = s(&i1VT8, &m1VT8, nil, kT, &e1VT8)
+var sC9NK = f("name", &iZC1H, nil, nil, ks, &eC9NK)
+var sxYHG = f("description", &iaKgY, nil, nil, ks, &exYHG)
+var sy6KD = f("botAlias", &ikKGj, nil, nil, ks, &ey6KD)
+var slIMP = f("botName", &i54Ni, nil, nil, ks, &elIMP)
+var sUMOA = f("createdDate", &inIVj, nil, nil, kt, &eUMOA)
+var sYFNR = f("type", &iQCGo, &mQCGo, nil, ke, &eYFNR)
+var sAQwS = f("botConfiguration", &icQyN, &mcQyN, &t45, kM, &eAQwS)
+var slfnC = f("status", &iSsJn, &mSsJn, nil, ke, &elfnC)
+var sMOdo = f("failureReason", &iLdlk, nil, nil, ks, &eMOdo)
+var s4oyv = s(&i4oyv, &m4oyv, nil, kT, &e4oyv)
+var sOERA = f("botName", &i54Ni, nil, &t53, ks, &eOERA)
+var sOnPu = f("botAlias", &ixWbb, nil, &t53, ks, &eOnPu)
+var sZrRM = f("nextToken", &iEW8R, nil, &t54, ks, &eZrRM)
+var sLI4Y = f("maxResults", &iXYwW, nil, &t55, ki, &eLI4Y)
+var sTPti = f("nameContains", &iZC1H, nil, &t56, ks, &eTPti)
+var s4TCX = s(&i4TCX, &m4TCX, nil, kT, &e4TCX)
+var s2phF = f("botChannelAssociations", &ijIE6, &mjIE6, nil, kL, &e2phF)
+var sil6U = f("nextToken", &iEW8R, nil, nil, ks, &eil6U)
+var sB7om = s(&iB7om, &mB7om, nil, kT, &eB7om)
+var sZ8Fn = f("name", &i54Ni, nil, &t53, ks, &eZ8Fn)
+var saVut = f("versionOrAlias", &iLdlk, nil, &t53, ks, &eaVut)
+var sXxIj = s(&iXxIj, &mXxIj, nil, kT, &eXxIj)
+var sCgDU = f("name", &i54Ni, nil, nil, ks, &eCgDU)
+var sv8fO = f("description", &iaKgY, nil, nil, ks, &ev8fO)
+var s3Rwl = f("intents", &iaVRD, &maVRD, nil, kL, &e3Rwl)
+var sHh4e = f("enableModelImprovements", &iQ92R, nil, nil, kz, &eHh4e)
+var sGDFn = f("nluIntentConfidenceThreshold", &iDPkx, nil, nil, kx, &eGDFn)
+var sgoKs = f("clarificationPrompt", &iG7gC, &mG7gC, nil, kT, &egoKs)
+var sr1Y4 = f("abortStatement", &iDRpL, &mDRpL, nil, kT, &er1Y4)
+var sTMdn = f("status", &ic8Ol, &mc8Ol, nil, ke, &eTMdn)
+var sLswM = f("failureReason", &iLdlk, nil, nil, ks, &eLswM)
+var sHzx6 = f("lastUpdatedDate", &inIVj, nil, nil, kt, &eHzx6)
+var szRpQ = f("createdDate", &inIVj, nil, nil, kt, &ezRpQ)
+var sZ4S3 = f("idleSessionTTLInSeconds", &ir3aH, nil, nil, ki, &eZ4S3)
+var sI3nV = f("voiceId", &iLdlk, nil, nil, ks, &eI3nV)
+var su7Oe = f("checksum", &iLdlk, nil, nil, ks, &eu7Oe)
+var swNIG = f("version", &io6Dg, nil, nil, ks, &ewNIG)
+var sSR3M = f("locale", &i41er, &m41er, nil, ke, &eSR3M)
+var siKHL = f("childDirected", &iQ92R, nil, nil, kz, &eiKHL)
+var s48Gb = f("detectSentiment", &iQ92R, nil, nil, kz, &e48Gb)
+var sjSqp = s(&ijSqp, &mjSqp, nil, kT, &ejSqp)
+var sPzdh = f("nextToken", &iEW8R, nil, &t54, ks, &ePzdh)
+var sd5Rf = f("maxResults", &iXYwW, nil, &t55, ki, &ed5Rf)
+var sS9EE = f("nameContains", &i54Ni, nil, &t56, ks, &eS9EE)
+var s5NsH = s(&i5NsH, &m5NsH, nil, kT, &e5NsH)
+var sYtlp = f("bots", &iUnxr, &mUnxr, nil, kL, &eYtlp)
+var syGZZ = f("nextToken", &iEW8R, nil, nil, ks, &eyGZZ)
+var sqJxS = s(&iqJxS, &mqJxS, nil, kT, &eqJxS)
+var sel2z = f("name", &i54Ni, nil, &t53, ks, &eel2z)
+var sJmIG = f("nextToken", &iEW8R, nil, &t54, ks, &eJmIG)
+var sXLgH = f("maxResults", &iXYwW, nil, &t55, ki, &eXLgH)
+var sSfV9 = s(&iSfV9, &mSfV9, nil, kT, &eSfV9)
+var sEBcn = f("bots", &iUnxr, &mUnxr, nil, kL, &eEBcn)
+var smYa8 = f("nextToken", &iEW8R, nil, nil, ks, &emYa8)
+var s0Bvt = s(&i0Bvt, &m0Bvt, nil, kT, &e0Bvt)
+var sq9br = f("signature", &iLm7G, nil, &t53, ks, &eq9br)
+var szku7 = s(&izku7, &mzku7, nil, kT, &ezku7)
+var sAMaV = f("signature", &iLm7G, nil, nil, ks, &eAMaV)
+var sEyVu = f("supportedLocales", &i87nJ, &m87nJ, nil, kL, &eEyVu)
+var s0zPY = f("slots", &iVswm, &mVswm, nil, kL, &e0zPY)
+var sfRVY = s(&ifRVY, &mfRVY, nil, kT, &efRVY)
+var snT6h = f("locale", &i41er, &m41er, &t57, ke, &enT6h)
+var sQ08f = f("signatureContains", &iLdlk, nil, &t58, ks, &eQ08f)
+var soupW = f("nextToken", &iEW8R, nil, &t54, ks, &eoupW)
+var spd6S = f("maxResults", &iXYwW, nil, &t55, ki, &epd6S)
+var s8WbX = s(&i8WbX, &m8WbX, nil, kT, &e8WbX)
+var snVmI = f("intents", &ibSst, &mbSst, nil, kL, &enVmI)
+var s70ty = f("nextToken", &iEW8R, nil, nil, ks, &e70ty)
+var s8Tdm = s(&i8Tdm, &m8Tdm, nil, kT, &e8Tdm)
+var srZDu = f("locale", &i41er, &m41er, &t57, ke, &erZDu)
+var sKZCi = f("signatureContains", &iLdlk, nil, &t58, ks, &eKZCi)
+var sgREa = f("nextToken", &iEW8R, nil, &t54, ks, &egREa)
+var sPWsb = f("maxResults", &iXYwW, nil, &t55, ki, &ePWsb)
+var sOsMG = s(&iOsMG, &mOsMG, nil, kT, &eOsMG)
+var soCwq = f("slotTypes", &i9m6v, &m9m6v, nil, kL, &eoCwq)
+var sX0Au = f("nextToken", &iEW8R, nil, nil, ks, &eX0Au)
+var sPfyH = s(&iPfyH, &mPfyH, nil, kT, &ePfyH)
+var s19xM = f("name", &iLDAO, nil, &t59, ks, &e19xM)
+var sAIZE = f("version", &iiYs3, nil, &t60, ks, &eAIZE)
+var svUTY = f("resourceType", &i7i0o, &m7i0o, &t61, ke, &evUTY)
+var seuzn = f("exportType", &inpSJ, &mnpSJ, &t62, ke, &eeuzn)
+var s4urJ = s(&i4urJ, &m4urJ, nil, kT, &e4urJ)
+var smy66 = f("name", &iLDAO, nil, nil, ks, &emy66)
+var sbd2C = f("version", &iiYs3, nil, nil, ks, &ebd2C)
+var sHBWl = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eHBWl)
+var sjefE = f("exportType", &inpSJ, &mnpSJ, nil, ke, &ejefE)
+var s3uja = f("exportStatus", &i4HPT, &m4HPT, nil, ke, &e3uja)
+var sxkOg = f("failureReason", &iLdlk, nil, nil, ks, &exkOg)
+var sViSH = f("url", &iLdlk, nil, nil, ks, &eViSH)
+var sfhgM = s(&ifhgM, &mfhgM, nil, kT, &efhgM)
+var sMpE7 = f("importId", &iLdlk, nil, &t53, ks, &eMpE7)
+var sFwQf = s(&iFwQf, &mFwQf, nil, kT, &eFwQf)
+var sDpS9 = f("name", &iLDAO, nil, nil, ks, &eDpS9)
+var sZlCv = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eZlCv)
+var sn6Gr = f("mergeStrategy", &iwImz, &mwImz, nil, ke, &en6Gr)
+var skaJz = f("importId", &iLdlk, nil, nil, ks, &ekaJz)
+var sXNYZ = f("importStatus", &iXKqz, &mXKqz, nil, ke, &eXNYZ)
+var s4ys6 = f("failureReason", &i8AwC, &m8AwC, nil, kL, &e4ys6)
+var s9Fxl = f("createdDate", &inIVj, nil, nil, kt, &e9Fxl)
+var sR8gD = s(&iR8gD, &mR8gD, nil, kT, &eR8gD)
+var sVGCv = f("name", &i6O8r, nil, &t53, ks, &eVGCv)
+var sC3mv = f("version", &io6Dg, nil, &t53, ks, &eC3mv)
+var spkZJ = s(&ipkZJ, &mpkZJ, nil, kT, &epkZJ)
+var sH5l5 = f("name", &i6O8r, nil, nil, ks, &eH5l5)
+var sw6ML = f("description", &iaKgY, nil, nil, ks, &ew6ML)
+var sG7N9 = f("slots", &iiCiI, &miCiI, nil, kL, &eG7N9)
+var sy6tz = f("sampleUtterances", &i4NM1, &m4NM1, nil, kL, &ey6tz)
+var sYYFS = f("confirmationPrompt", &iG7gC, &mG7gC, nil, kT, &eYYFS)
+var skGc9 = f("rejectionStatement", &iDRpL, &mDRpL, nil, kT, &ekGc9)
+var sM1mO = f("followUpPrompt", &izWZS, &mzWZS, nil, kT, &eM1mO)
+var sXwwL = f("conclusionStatement", &iDRpL, &mDRpL, nil, kT, &eXwwL)
+var syPoD = f("dialogCodeHook", &i6koy, &m6koy, nil, kT, &eyPoD)
+var sbF00 = f("fulfillmentActivity", &ivEgN, &mvEgN, nil, kT, &ebF00)
+var s5hWU = f("parentIntentSignature", &iLm7G, nil, nil, ks, &e5hWU)
+var sEgKM = f("lastUpdatedDate", &inIVj, nil, nil, kt, &eEgKM)
+var sCzQP = f("createdDate", &inIVj, nil, nil, kt, &eCzQP)
+var sPi1p = f("version", &io6Dg, nil, nil, ks, &ePi1p)
+var smE8D = f("checksum", &iLdlk, nil, nil, ks, &emE8D)
+var sRaYh = f("kendraConfiguration", &ivxG3, &mvxG3, nil, kT, &eRaYh)
+var sZLst = f("inputContexts", &ifikD, &mfikD, nil, kL, &eZLst)
+var sK6Ih = f("outputContexts", &ico7d, &mco7d, nil, kL, &eK6Ih)
+var svR4Q = s(&ivR4Q, &mvR4Q, nil, kT, &evR4Q)
+var sWZj2 = f("nextToken", &iEW8R, nil, &t54, ks, &eWZj2)
+var sEM5t = f("maxResults", &iXYwW, nil, &t55, ki, &eEM5t)
+var sQjwY = f("nameContains", &i6O8r, nil, &t56, ks, &eQjwY)
+var sxYPV = s(&ixYPV, &mxYPV, nil, kT, &exYPV)
+var sHw8F = f("intents", &iEnMx, &mEnMx, nil, kL, &eHw8F)
+var sgyMJ = f("nextToken", &iEW8R, nil, nil, ks, &egyMJ)
+var sYf8K = s(&iYf8K, &mYf8K, nil, kT, &eYf8K)
+var s44IX = f("name", &i6O8r, nil, &t53, ks, &e44IX)
+var sFDlX = f("nextToken", &iEW8R, nil, &t54, ks, &eFDlX)
+var sqmfU = f("maxResults", &iXYwW, nil, &t55, ki, &eqmfU)
+var sFJGk = s(&iFJGk, &mFJGk, nil, kT, &eFJGk)
+var sVaid = f("intents", &iEnMx, &mEnMx, nil, kL, &eVaid)
+var sKySl = f("nextToken", &iEW8R, nil, nil, ks, &eKySl)
+var sdieJ = s(&idieJ, &mdieJ, nil, kT, &edieJ)
+var sMPQu = f("migrationId", &iF4QK, nil, &t53, ks, &eMPQu)
+var scoot = s(&icoot, &mcoot, nil, kT, &ecoot)
+var snKfv = f("migrationId", &iF4QK, nil, nil, ks, &enKfv)
+var sgaK3 = f("v1BotName", &i54Ni, nil, nil, ks, &egaK3)
+var s0Mka = f("v1BotVersion", &io6Dg, nil, nil, ks, &e0Mka)
+var s5keR = f("v1BotLocale", &i41er, &m41er, nil, ke, &e5keR)
+var srBQg = f("v2BotId", &i6KeC, nil, nil, ks, &erBQg)
+var solfJ = f("v2BotRole", &iXW48, nil, nil, ks, &eolfJ)
+var so0j9 = f("migrationStatus", &in0N9, &mn0N9, nil, ke, &eo0j9)
+var skLne = f("migrationStrategy", &i2vX2, &m2vX2, nil, ke, &ekLne)
+var sDYOG = f("migrationTimestamp", &inIVj, nil, nil, kt, &eDYOG)
+var s9VHw = f("alerts", &iGA5A, &mGA5A, nil, kL, &e9VHw)
+var sG203 = s(&iG203, &mG203, nil, kT, &eG203)
+var sUvRW = f("sortByAttribute", &iiURT, &miURT, &t63, ke, &eUvRW)
+var sxuoW = f("sortByOrder", &iUAS0, &mUAS0, &t64, ke, &exuoW)
+var syU4T = f("v1BotNameContains", &i54Ni, nil, &t65, ks, &eyU4T)
+var sTl4S = f("migrationStatusEquals", &in0N9, &mn0N9, &t66, ke, &eTl4S)
+var spnOS = f("maxResults", &iXYwW, nil, &t55, ki, &epnOS)
+var sbMUy = f("nextToken", &iEW8R, nil, &t54, ks, &ebMUy)
+var s2bSd = s(&i2bSd, &m2bSd, nil, kT, &e2bSd)
+var sgsko = f("migrationSummaries", &i649V, &m649V, nil, kL, &egsko)
+var sZw2N = f("nextToken", &iEW8R, nil, nil, ks, &eZw2N)
+var sN5h4 = s(&iN5h4, &mN5h4, nil, kT, &eN5h4)
+var sjVos = f("name", &idsAs, nil, &t53, ks, &ejVos)
+var shhxg = f("version", &io6Dg, nil, &t53, ks, &ehhxg)
+var sT67q = s(&iT67q, &mT67q, nil, kT, &eT67q)
+var svq7j = f("name", &idsAs, nil, nil, ks, &evq7j)
+var sfGEj = f("description", &iaKgY, nil, nil, ks, &efGEj)
+var sGxAJ = f("enumerationValues", &imctj, &mmctj, nil, kL, &eGxAJ)
+var sFXTH = f("lastUpdatedDate", &inIVj, nil, nil, kt, &eFXTH)
+var smCNd = f("createdDate", &inIVj, nil, nil, kt, &emCNd)
+var sJCjL = f("version", &io6Dg, nil, nil, ks, &eJCjL)
+var snG0p = f("checksum", &iLdlk, nil, nil, ks, &enG0p)
+var sQFGJ = f("valueSelectionStrategy", &i2NvS, &m2NvS, nil, ke, &eQFGJ)
+var so0QF = f("parentSlotTypeSignature", &iAQjm, nil, nil, ks, &eo0QF)
+var s5BaS = f("slotTypeConfigurations", &iHYrY, &mHYrY, nil, kL, &e5BaS)
+var soz44 = s(&ioz44, &moz44, nil, kT, &eoz44)
+var sTODc = f("nextToken", &iEW8R, nil, &t54, ks, &eTODc)
+var sGhsf = f("maxResults", &iXYwW, nil, &t55, ki, &eGhsf)
+var sQU5w = f("nameContains", &idsAs, nil, &t56, ks, &eQU5w)
+var sQO4m = s(&iQO4m, &mQO4m, nil, kT, &eQO4m)
+var s8rDb = f("slotTypes", &iCzeK, &mCzeK, nil, kL, &e8rDb)
+var syaBk = f("nextToken", &iEW8R, nil, nil, ks, &eyaBk)
+var sJWsf = s(&iJWsf, &mJWsf, nil, kT, &eJWsf)
+var s4Jh7 = f("name", &idsAs, nil, &t53, ks, &e4Jh7)
+var sapDB = f("nextToken", &iEW8R, nil, &t54, ks, &eapDB)
+var swUK8 = f("maxResults", &iXYwW, nil, &t55, ki, &ewUK8)
+var sRI5y = s(&iRI5y, &mRI5y, nil, kT, &eRI5y)
+var s5MI0 = f("slotTypes", &iCzeK, &mCzeK, nil, kL, &e5MI0)
+var shM2r = f("nextToken", &iEW8R, nil, nil, ks, &ehM2r)
+var s13QW = s(&i13QW, &m13QW, nil, kT, &e13QW)
+var sIoyd = f("botName", &i54Ni, nil, &t53, ks, &eIoyd)
+var sVx9a = f("botVersions", &iRw5G, &mRw5G, &t67, kL, &eVx9a)
+var sg19N = f("statusType", &iDStX, &mDStX, &t68, ke, &eg19N)
+var sslBG = s(&islBG, &mslBG, nil, kT, &eslBG)
+var sn2xK = f("botName", &i54Ni, nil, nil, ks, &en2xK)
+var sQJi6 = f("utterances", &iojRI, &mojRI, nil, kL, &eQJi6)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &i5dau, nil, &t53, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var snjBT = s(&injBT, &mnjBT, nil, kT, &enjBT)
+var sQUUZ = f("name", &ikKGj, nil, &t53, ks, &eQUUZ)
+var sS7xd = f("description", &iaKgY, nil, nil, ks, &eS7xd)
+var sZeyJ = f("botVersion", &io6Dg, nil, nil, ks, &eZeyJ)
+var sqQfe = f("botName", &i54Ni, nil, &t53, ks, &eqQfe)
+var sFBOk = f("checksum", &iLdlk, nil, nil, ks, &eFBOk)
+var sSNVq = f("conversationLogs", &imTrS, &mmTrS, nil, kT, &eSNVq)
+var s1ljS = f("tags", &ivT8A, &mvT8A, nil, kL, &e1ljS)
+var sTGvN = s(&iTGvN, &mTGvN, nil, kT, &eTGvN)
+var sYC2T = f("name", &ikKGj, nil, nil, ks, &eYC2T)
+var sgTxv = f("description", &iaKgY, nil, nil, ks, &egTxv)
+var sdp3C = f("botVersion", &io6Dg, nil, nil, ks, &edp3C)
+var stjFv = f("botName", &i54Ni, nil, nil, ks, &etjFv)
+var sgRT8 = f("lastUpdatedDate", &inIVj, nil, nil, kt, &egRT8)
+var snpxw = f("createdDate", &inIVj, nil, nil, kt, &enpxw)
+var sNkG7 = f("checksum", &iLdlk, nil, nil, ks, &eNkG7)
+var s4U10 = f("conversationLogs", &iY2KD, &mY2KD, nil, kT, &e4U10)
+var sTzzb = f("tags", &ivT8A, &mvT8A, nil, kL, &eTzzb)
+var scr62 = s(&icr62, &mcr62, nil, kT, &ecr62)
+var s08DL = f("name", &i54Ni, nil, &t53, ks, &e08DL)
+var sZbeX = f("description", &iaKgY, nil, nil, ks, &eZbeX)
+var s8Sjf = f("intents", &iaVRD, &maVRD, nil, kL, &e8Sjf)
+var sJv4H = f("enableModelImprovements", &iQ92R, nil, nil, kz, &eJv4H)
+var snHGp = f("nluIntentConfidenceThreshold", &iDPkx, nil, nil, kx, &enHGp)
+var shGwB = f("clarificationPrompt", &iG7gC, &mG7gC, nil, kT, &ehGwB)
+var sqdhu = f("abortStatement", &iDRpL, &mDRpL, nil, kT, &eqdhu)
+var sePro = f("idleSessionTTLInSeconds", &ir3aH, nil, nil, ki, &eePro)
+var s4H0g = f("voiceId", &iLdlk, nil, nil, ks, &e4H0g)
+var sqc4G = f("checksum", &iLdlk, nil, nil, ks, &eqc4G)
+var sFTwk = f("processBehavior", &i41lR, &m41lR, nil, ke, &eFTwk)
+var svSas = f("locale", &i41er, &m41er, nil, ke, &evSas)
+var siQmc = f("childDirected", &iQ92R, nil, nil, kz, &eiQmc)
+var s3xt6 = f("detectSentiment", &iQ92R, nil, nil, kz, &e3xt6)
+var seyQO = f("createVersion", &iQ92R, nil, nil, kz, &eeyQO)
+var sA3VK = f("tags", &ivT8A, &mvT8A, nil, kL, &eA3VK)
+var ssA7V = s(&isA7V, &msA7V, nil, kT, &esA7V)
+var s4IPT = f("name", &i54Ni, nil, nil, ks, &e4IPT)
+var sqhih = f("description", &iaKgY, nil, nil, ks, &eqhih)
+var sL0ob = f("intents", &iaVRD, &maVRD, nil, kL, &eL0ob)
+var sN8F7 = f("enableModelImprovements", &iQ92R, nil, nil, kz, &eN8F7)
+var shM5E = f("nluIntentConfidenceThreshold", &iDPkx, nil, nil, kx, &ehM5E)
+var sFk29 = f("clarificationPrompt", &iG7gC, &mG7gC, nil, kT, &eFk29)
+var s145w = f("abortStatement", &iDRpL, &mDRpL, nil, kT, &e145w)
+var sVMD7 = f("status", &ic8Ol, &mc8Ol, nil, ke, &eVMD7)
+var sdtzY = f("failureReason", &iLdlk, nil, nil, ks, &edtzY)
+var sV7AG = f("lastUpdatedDate", &inIVj, nil, nil, kt, &eV7AG)
+var s3RrV = f("createdDate", &inIVj, nil, nil, kt, &e3RrV)
+var suGJa = f("idleSessionTTLInSeconds", &ir3aH, nil, nil, ki, &euGJa)
+var ssDnG = f("voiceId", &iLdlk, nil, nil, ks, &esDnG)
+var snlbj = f("checksum", &iLdlk, nil, nil, ks, &enlbj)
+var sURth = f("version", &io6Dg, nil, nil, ks, &eURth)
+var scN4P = f("locale", &i41er, &m41er, nil, ke, &ecN4P)
+var ssua1 = f("childDirected", &iQ92R, nil, nil, kz, &esua1)
+var sIz6T = f("createVersion", &iQ92R, nil, nil, kz, &eIz6T)
+var sZzjX = f("detectSentiment", &iQ92R, nil, nil, kz, &eZzjX)
+var suQaQ = f("tags", &ivT8A, &mvT8A, nil, kL, &euQaQ)
+var sYspf = s(&iYspf, &mYspf, nil, kT, &eYspf)
+var srJIO = f("name", &i6O8r, nil, &t53, ks, &erJIO)
+var sLowW = f("description", &iaKgY, nil, nil, ks, &eLowW)
+var sJwlY = f("slots", &iiCiI, &miCiI, nil, kL, &eJwlY)
+var sW473 = f("sampleUtterances", &i4NM1, &m4NM1, nil, kL, &eW473)
+var shFLz = f("confirmationPrompt", &iG7gC, &mG7gC, nil, kT, &ehFLz)
+var souMe = f("rejectionStatement", &iDRpL, &mDRpL, nil, kT, &eouMe)
+var sGhK3 = f("followUpPrompt", &izWZS, &mzWZS, nil, kT, &eGhK3)
+var sHoM6 = f("conclusionStatement", &iDRpL, &mDRpL, nil, kT, &eHoM6)
+var sp8Q1 = f("dialogCodeHook", &i6koy, &m6koy, nil, kT, &ep8Q1)
+var swHUi = f("fulfillmentActivity", &ivEgN, &mvEgN, nil, kT, &ewHUi)
+var szVyM = f("parentIntentSignature", &iLm7G, nil, nil, ks, &ezVyM)
+var s6bmi = f("checksum", &iLdlk, nil, nil, ks, &e6bmi)
+var smrK9 = f("createVersion", &iQ92R, nil, nil, kz, &emrK9)
+var sCGk1 = f("kendraConfiguration", &ivxG3, &mvxG3, nil, kT, &eCGk1)
+var sPhoH = f("inputContexts", &ifikD, &mfikD, nil, kL, &ePhoH)
+var sJGNN = f("outputContexts", &ico7d, &mco7d, nil, kL, &eJGNN)
+var sEewY = s(&iEewY, &mEewY, nil, kT, &eEewY)
+var sYOoU = f("name", &i6O8r, nil, nil, ks, &eYOoU)
+var sRJ9g = f("description", &iaKgY, nil, nil, ks, &eRJ9g)
+var sSBHu = f("slots", &iiCiI, &miCiI, nil, kL, &eSBHu)
+var sMc7U = f("sampleUtterances", &i4NM1, &m4NM1, nil, kL, &eMc7U)
+var s6c33 = f("confirmationPrompt", &iG7gC, &mG7gC, nil, kT, &e6c33)
+var sEfX0 = f("rejectionStatement", &iDRpL, &mDRpL, nil, kT, &eEfX0)
+var s7EQu = f("followUpPrompt", &izWZS, &mzWZS, nil, kT, &e7EQu)
+var sXhPZ = f("conclusionStatement", &iDRpL, &mDRpL, nil, kT, &eXhPZ)
+var slOiD = f("dialogCodeHook", &i6koy, &m6koy, nil, kT, &elOiD)
+var sY2Az = f("fulfillmentActivity", &ivEgN, &mvEgN, nil, kT, &eY2Az)
+var saoQQ = f("parentIntentSignature", &iLm7G, nil, nil, ks, &eaoQQ)
+var sVHif = f("lastUpdatedDate", &inIVj, nil, nil, kt, &eVHif)
+var sWmDj = f("createdDate", &inIVj, nil, nil, kt, &eWmDj)
+var sTjRV = f("version", &io6Dg, nil, nil, ks, &eTjRV)
+var sck0q = f("checksum", &iLdlk, nil, nil, ks, &eck0q)
+var sPKE5 = f("createVersion", &iQ92R, nil, nil, kz, &ePKE5)
+var srdZy = f("kendraConfiguration", &ivxG3, &mvxG3, nil, kT, &erdZy)
+var scToj = f("inputContexts", &ifikD, &mfikD, nil, kL, &ecToj)
+var sRi89 = f("outputContexts", &ico7d, &mco7d, nil, kL, &eRi89)
+var sCwOX = s(&iCwOX, &mCwOX, nil, kT, &eCwOX)
+var sZKSy = f("name", &idsAs, nil, &t53, ks, &eZKSy)
+var sXH13 = f("description", &iaKgY, nil, nil, ks, &eXH13)
+var srInO = f("enumerationValues", &imctj, &mmctj, nil, kL, &erInO)
+var sx9oe = f("checksum", &iLdlk, nil, nil, ks, &ex9oe)
+var s7zbZ = f("valueSelectionStrategy", &i2NvS, &m2NvS, nil, ke, &e7zbZ)
+var sKsMU = f("createVersion", &iQ92R, nil, nil, kz, &eKsMU)
+var sCw5M = f("parentSlotTypeSignature", &iAQjm, nil, nil, ks, &eCw5M)
+var sEToQ = f("slotTypeConfigurations", &iHYrY, &mHYrY, nil, kL, &eEToQ)
+var sBwgN = s(&iBwgN, &mBwgN, nil, kT, &eBwgN)
+var sxtsC = f("name", &idsAs, nil, nil, ks, &extsC)
+var ssseq = f("description", &iaKgY, nil, nil, ks, &esseq)
+var sp9Ba = f("enumerationValues", &imctj, &mmctj, nil, kL, &ep9Ba)
+var sT8xL = f("lastUpdatedDate", &inIVj, nil, nil, kt, &eT8xL)
+var soxqm = f("createdDate", &inIVj, nil, nil, kt, &eoxqm)
+var snXGT = f("version", &io6Dg, nil, nil, ks, &enXGT)
+var sj9Su = f("checksum", &iLdlk, nil, nil, ks, &ej9Su)
+var sh2Yh = f("valueSelectionStrategy", &i2NvS, &m2NvS, nil, ke, &eh2Yh)
+var sekbB = f("createVersion", &iQ92R, nil, nil, kz, &eekbB)
+var s0JAo = f("parentSlotTypeSignature", &iAQjm, nil, nil, ks, &e0JAo)
+var sTb9f = f("slotTypeConfigurations", &iHYrY, &mHYrY, nil, kL, &eTb9f)
+var sGWc3 = s(&iGWc3, &mGWc3, nil, kT, &eGWc3)
+var srgSj = f("payload", &iI5ZS, nil, nil, kb, &ergSj)
+var sPxpn = f("resourceType", &i7i0o, &m7i0o, nil, ke, &ePxpn)
+var spdzq = f("mergeStrategy", &iwImz, &mwImz, nil, ke, &epdzq)
+var snB1h = f("tags", &ivT8A, &mvT8A, nil, kL, &enB1h)
+var snkm8 = s(&inkm8, &mnkm8, nil, kT, &enkm8)
+var sq44f = f("name", &iLDAO, nil, nil, ks, &eq44f)
+var spxRa = f("resourceType", &i7i0o, &m7i0o, nil, ke, &epxRa)
+var skMCq = f("mergeStrategy", &iwImz, &mwImz, nil, ke, &ekMCq)
+var sGwBm = f("importId", &iLdlk, nil, nil, ks, &eGwBm)
+var s9PMB = f("importStatus", &iXKqz, &mXKqz, nil, ke, &e9PMB)
+var svur6 = f("tags", &ivT8A, &mvT8A, nil, kL, &evur6)
+var shzhx = f("createdDate", &inIVj, nil, nil, kt, &ehzhx)
+var sGCMu = s(&iGCMu, &mGCMu, nil, kT, &eGCMu)
+var siVly = f("v1BotName", &i54Ni, nil, nil, ks, &eiVly)
+var sqoDE = f("v1BotVersion", &io6Dg, nil, nil, ks, &eqoDE)
+var sYZ2Y = f("v2BotName", &iQaCN, nil, nil, ks, &eYZ2Y)
+var sxXNv = f("v2BotRole", &iXW48, nil, nil, ks, &exXNv)
+var sy8bl = f("migrationStrategy", &i2vX2, &m2vX2, nil, ke, &ey8bl)
+var s41Va = s(&i41Va, &m41Va, nil, kT, &e41Va)
+var sKYDp = f("v1BotName", &i54Ni, nil, nil, ks, &eKYDp)
+var sU5gF = f("v1BotVersion", &io6Dg, nil, nil, ks, &eU5gF)
+var sedbi = f("v1BotLocale", &i41er, &m41er, nil, ke, &eedbi)
+var sTviH = f("v2BotId", &i6KeC, nil, nil, ks, &eTviH)
+var s5Ahl = f("v2BotRole", &iXW48, nil, nil, ks, &e5Ahl)
+var swOJ0 = f("migrationId", &iF4QK, nil, nil, ks, &ewOJ0)
+var sWnmg = f("migrationStrategy", &i2vX2, &m2vX2, nil, ke, &eWnmg)
+var s3bKv = f("migrationTimestamp", &inIVj, nil, nil, kt, &e3bKv)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &i5dau, nil, &t53, ks, &eyYnI)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &i5dau, nil, &t53, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t69, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var CreateBotVersion = &s2JjP
+
+var CreateIntentVersion = &sRE7l
+
+var CreateSlotTypeVersion = &sy9wA
+
+var DeleteBot = &szXUh
+
+var DeleteBotAlias = &s4wDA
+
+var DeleteBotChannelAssociation = &sSVoB
+
+var DeleteBotVersion = &sZzy7
+
+var DeleteIntent = &sD3SK
+
+var DeleteIntentVersion = &sI72v
+
+var DeleteSlotType = &sRoap
+
+var DeleteSlotTypeVersion = &sfc6j
+
+var DeleteUtterances = &sEgfd
+
+var GetBot = &s4pgw
+
+var GetBotAlias = &syTbQ
+
+var GetBotAliases = &sTQz2
+
+var GetBotChannelAssociation = &sOfjd
+
+var GetBotChannelAssociations = &s856B
+
+var GetBots = &sv2Mm
+
+var GetBotVersions = &sBoig
+
+var GetBuiltinIntent = &snIpU
+
+var GetBuiltinIntents = &suQUR
+
+var GetBuiltinSlotTypes = &sqfHF
+
+var GetExport = &snGEw
+
+var GetImport = &s8y3X
+
+var GetIntent = &sgQH2
+
+var GetIntents = &s9c9e
+
+var GetIntentVersions = &sj3Zr
+
+var GetMigration = &sK5fV
+
+var GetMigrations = &sPx23
+
+var GetSlotType = &sgjm2
+
+var GetSlotTypes = &sDECD
+
+var GetSlotTypeVersions = &si6e6
+
+var GetUtterancesView = &sPDhC
+
+var ListTagsForResource = &sM9Sf
+
+var PutBot = &ssCuG
+
+var PutBotAlias = &sCx49
+
+var PutIntent = &sLolC
+
+var PutSlotType = &sl9L0
+
+var StartImport = &sNqNv
+
+var StartMigration = &sBW0C
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _AWSDeepSenseModelBuildingService = &sRmKX
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AliasName = &skKGj
+
+var _AliasNameOrListAll = &sxWbb
+
+var _AmazonResourceName = &s5dau
+
+var BadRequestException = &sfMKj
+var BadRequestException_message = &s1v8B
+
+var _Blob = &sI5ZS
+
+var _Boolean = &sQ92R
+
+var BotAliasMetadata = &sELt0
+var BotAliasMetadata_name = &sUIK2
+var BotAliasMetadata_description = &sJP8Z
+var BotAliasMetadata_botVersion = &sx07W
+var BotAliasMetadata_botName = &sb7j3
+var BotAliasMetadata_lastUpdatedDate = &sWNc4
+var BotAliasMetadata_createdDate = &sVGrt
+var BotAliasMetadata_checksum = &sENQJ
+var BotAliasMetadata_conversationLogs = &su1LC
+
+var _BotAliasMetadataList = &sFRIt
+var _BotAliasMetadataList_member = &sHsDs
+
+var BotChannelAssociation = &sut3a
+var BotChannelAssociation_name = &sA4EW
+var BotChannelAssociation_description = &sISEA
+var BotChannelAssociation_botAlias = &smFhV
+var BotChannelAssociation_botName = &sf0gC
+var BotChannelAssociation_createdDate = &sopKQ
+var BotChannelAssociation_type = &sBQ5C
+var BotChannelAssociation_botConfiguration = &szDdY
+var BotChannelAssociation_status = &szJ9d
+var BotChannelAssociation_failureReason = &sXDXx
+
+var _BotChannelAssociationList = &sjIE6
+var _BotChannelAssociationList_member = &soutB
+
+var _BotChannelName = &sZC1H
+
+var BotMetadata = &s6ILb
+var BotMetadata_name = &suX08
+var BotMetadata_description = &sONZH
+var BotMetadata_status = &sRBbP
+var BotMetadata_lastUpdatedDate = &sykYR
+var BotMetadata_createdDate = &sxCV4
+var BotMetadata_version = &s01vC
+
+var _BotMetadataList = &sUnxr
+var _BotMetadataList_member = &s4CIr
+
+var _BotName = &s54Ni
+
+var _BotVersions = &sRw5G
+var _BotVersions_member = &s03fu
+
+var BuiltinIntentMetadata = &soarw
+var BuiltinIntentMetadata_signature = &sjQ5A
+var BuiltinIntentMetadata_supportedLocales = &sj8aT
+
+var _BuiltinIntentMetadataList = &sbSst
+var _BuiltinIntentMetadataList_member = &snoCK
+
+var _BuiltinIntentSignature = &sLm7G
+
+var BuiltinIntentSlot = &sTpcH
+var BuiltinIntentSlot_name = &snVlf
+
+var _BuiltinIntentSlotList = &sVswm
+var _BuiltinIntentSlotList_member = &sPrTl
+
+var BuiltinSlotTypeMetadata = &s3wXK
+var BuiltinSlotTypeMetadata_signature = &sMMnq
+var BuiltinSlotTypeMetadata_supportedLocales = &sKXDA
+
+var _BuiltinSlotTypeMetadataList = &s9m6v
+var _BuiltinSlotTypeMetadataList_member = &syByI
+
+var _BuiltinSlotTypeSignature = &sp9nW
+
+var _ChannelConfigurationMap = &scQyN
+var _ChannelConfigurationMap_key = &sJCfY
+var _ChannelConfigurationMap_value = &sXOs9
+
+var ChannelStatus = &sSsJn
+var ChannelStatus_IN_PROGRESS = &sMRDk
+var ChannelStatus_CREATED = &sRlem
+var ChannelStatus_FAILED = &sxQFb
+
+var ChannelType = &sQCGo
+var ChannelType_FACEBOOK = &sVHRo
+var ChannelType_SLACK = &sVe5u
+var ChannelType_TWILIO_SMS = &sc2Pf
+var ChannelType_KIK = &s6OQ1
+
+var CodeHook = &s6koy
+var CodeHook_uri = &sH8t7
+var CodeHook_messageVersion = &sGnjv
+
+var _ConfidenceThreshold = &sDPkx
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _ContentString = &sndaJ
+
+var ContentType = &saCBn
+var ContentType_PLAIN_TEXT = &sOfV6
+var ContentType_SSML = &sWEj1
+var ContentType_CUSTOM_PAYLOAD = &shGWG
+
+var _ContextTimeToLiveInSeconds = &sCBa0
+
+var _ContextTurnsToLive = &swgHA
+
+var ConversationLogsRequest = &smTrS
+var ConversationLogsRequest_logSettings = &saIdh
+var ConversationLogsRequest_iamRoleArn = &sGaQb
+
+var ConversationLogsResponse = &sY2KD
+var ConversationLogsResponse_logSettings = &sHiRF
+var ConversationLogsResponse_iamRoleArn = &sth3n
+
+var _Count = &sLJM3
+
+var _CustomOrBuiltinSlotTypeName = &sAQjm
+
+var _Description = &saKgY
+
+var Destination = &sQg6S
+var Destination_CLOUDWATCH_LOGS = &slvkO
+var Destination_S3 = &swaIT
+
+var EnumerationValue = &szEPO
+var EnumerationValue_value = &s3m8m
+var EnumerationValue_synonyms = &sUGjd
+
+var _EnumerationValues = &smctj
+var _EnumerationValues_member = &ss5u7
+
+var ExportStatus = &s4HPT
+var ExportStatus_IN_PROGRESS = &sjtxQ
+var ExportStatus_READY = &s9JIW
+var ExportStatus_FAILED = &svrFN
+
+var ExportType = &snpSJ
+var ExportType_ALEXA_SKILLS_KIT = &sPVPz
+var ExportType_LEX = &srWD6
+
+var FollowUpPrompt = &szWZS
+var FollowUpPrompt_prompt = &sq2cj
+var FollowUpPrompt_rejectionStatement = &snue6
+
+var FulfillmentActivity = &svEgN
+var FulfillmentActivity_type = &sXgey
+var FulfillmentActivity_codeHook = &sgyzS
+
+var FulfillmentActivityType = &sDEmf
+var FulfillmentActivityType_RETURN_INTENT = &sFBCI
+var FulfillmentActivityType_CODE_HOOK = &sdLfJ
+
+var _GroupNumber = &sFqxF
+
+var _IamRoleArn = &sXW48
+
+var ImportStatus = &sXKqz
+var ImportStatus_IN_PROGRESS = &sXJof
+var ImportStatus_COMPLETE = &sFOb9
+var ImportStatus_FAILED = &sIAyZ
+
+var InputContext = &sKLbk
+var InputContext_name = &sW24G
+
+var _InputContextList = &sfikD
+var _InputContextList_member = &sHe9D
+
+var _InputContextName = &sL4Jk
+
+var Intent = &sCRRY
+var Intent_intentName = &sCdFx
+var Intent_intentVersion = &sou8W
+
+var _IntentList = &saVRD
+var _IntentList_member = &sJswc
+
+var IntentMetadata = &szLOb
+var IntentMetadata_name = &sqHja
+var IntentMetadata_description = &sAYwz
+var IntentMetadata_lastUpdatedDate = &sL6Dh
+var IntentMetadata_createdDate = &sioW0
+var IntentMetadata_version = &sBIEx
+
+var _IntentMetadataList = &sEnMx
+var _IntentMetadataList_member = &syQME
+
+var _IntentName = &s6O8r
+
+var _IntentUtteranceList = &s4NM1
+var _IntentUtteranceList_member = &srAz9
+
+var InternalFailureException = &sOYX5
+var InternalFailureException_message = &sL8CD
+
+var KendraConfiguration = &svxG3
+var KendraConfiguration_kendraIndex = &sSNui
+var KendraConfiguration_queryFilterString = &sgwXO
+var KendraConfiguration_role = &sLyUo
+
+var _KendraIndexArn = &sqFsr
+
+var _KmsKeyArn = &sNyb9
+
+var _LambdaARN = &sXTnw
+
+var LimitExceededException = &seC8n
+var LimitExceededException_retryAfterSeconds = &syVI9
+var LimitExceededException_message = &sjZ9s
+
+var _ListOfUtterance = &sE2At
+var _ListOfUtterance_member = &saWzQ
+
+var _ListsOfUtterances = &sojRI
+var _ListsOfUtterances_member = &sVK23
+
+var Locale = &s41er
+var Locale_DE_DE = &sfPTc
+var Locale_EN_AU = &sajgU
+var Locale_EN_GB = &sCYDC
+var Locale_EN_IN = &sjSPu
+var Locale_EN_US = &sU6uh
+var Locale_ES_419 = &sM77H
+var Locale_ES_ES = &sX9Sd
+var Locale_ES_US = &sOgOI
+var Locale_FR_FR = &sptbV
+var Locale_FR_CA = &s2Wk6
+var Locale_IT_IT = &s0ZUl
+var Locale_JA_JP = &sF11i
+var Locale_KO_KR = &skKgV
+
+var _LocaleList = &s87nJ
+var _LocaleList_member = &sjdiK
+
+var LogSettingsRequest = &sbulb
+var LogSettingsRequest_logType = &s2EKU
+var LogSettingsRequest_destination = &szWSI
+var LogSettingsRequest_kmsKeyArn = &sHjKq
+var LogSettingsRequest_resourceArn = &sfyOT
+
+var _LogSettingsRequestList = &s5ANF
+var _LogSettingsRequestList_member = &sKAIx
+
+var LogSettingsResponse = &sw9qB
+var LogSettingsResponse_logType = &sn27I
+var LogSettingsResponse_destination = &s1Ee8
+var LogSettingsResponse_kmsKeyArn = &sEF9q
+var LogSettingsResponse_resourceArn = &sdpPC
+var LogSettingsResponse_resourcePrefix = &sqxFa
+
+var _LogSettingsResponseList = &sApNa
+var _LogSettingsResponseList_member = &s3n2a
+
+var LogType = &sRHSF
+var LogType_AUDIO = &syxeX
+var LogType_TEXT = &s9tQU
+
+var _MaxResults = &sXYwW
+
+var MergeStrategy = &swImz
+var MergeStrategy_OVERWRITE_LATEST = &sBPBm
+var MergeStrategy_FAIL_ON_CONFLICT = &sk1cQ
+
+var Message = &s5Cct
+var Message_contentType = &saCpC
+var Message_content = &skBO7
+var Message_groupNumber = &stPdT
+
+var _MessageList = &s4bAA
+var _MessageList_member = &sXV8b
+
+var _MessageVersion = &sF07k
+
+var MigrationAlert = &seSD5
+var MigrationAlert_type = &sfayv
+var MigrationAlert_message = &sVPfN
+var MigrationAlert_details = &sabhZ
+var MigrationAlert_referenceURLs = &st6e0
+
+var _MigrationAlertDetail = &srq5a
+
+var _MigrationAlertDetails = &sqEPn
+var _MigrationAlertDetails_member = &sNXdw
+
+var _MigrationAlertMessage = &sxv7d
+
+var _MigrationAlertReferenceURL = &sFfy8
+
+var _MigrationAlertReferenceURLs = &sEMbF
+var _MigrationAlertReferenceURLs_member = &sJNhD
+
+var _MigrationAlerts = &sGA5A
+var _MigrationAlerts_member = &sRtZU
+
+var MigrationAlertType = &sATyy
+var MigrationAlertType_ERROR = &sJs1s
+var MigrationAlertType_WARN = &sXxYs
+
+var _MigrationId = &sF4QK
+
+var MigrationSortAttribute = &siURT
+var MigrationSortAttribute_V1_BOT_NAME = &srhuH
+var MigrationSortAttribute_MIGRATION_DATE_TIME = &sFgzE
+
+var MigrationStatus = &sn0N9
+var MigrationStatus_IN_PROGRESS = &ssvTM
+var MigrationStatus_COMPLETED = &sTjKs
+var MigrationStatus_FAILED = &sgmLa
+
+var MigrationStrategy = &s2vX2
+var MigrationStrategy_CREATE_NEW = &sWM0s
+var MigrationStrategy_UPDATE_EXISTING = &sRC41
+
+var MigrationSummary = &s3qgg
+var MigrationSummary_migrationId = &sHerO
+var MigrationSummary_v1BotName = &sHuzb
+var MigrationSummary_v1BotVersion = &s7Ek9
+var MigrationSummary_v1BotLocale = &ssmwE
+var MigrationSummary_v2BotId = &sKDmM
+var MigrationSummary_v2BotRole = &sWpMv
+var MigrationSummary_migrationStatus = &shq4Q
+var MigrationSummary_migrationStrategy = &sCp6t
+var MigrationSummary_migrationTimestamp = &sNPDp
+
+var _MigrationSummaryList = &s649V
+var _MigrationSummaryList_member = &sLWAI
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
+
+var _NumericalVersion = &siYs3
+
+var ObfuscationSetting = &sdv25
+var ObfuscationSetting_NONE = &swGuV
+var ObfuscationSetting_DEFAULT_OBFUSCATION = &sSr7s
+
+var OutputContext = &sQrm9
+var OutputContext_name = &sErz2
+var OutputContext_timeToLiveInSeconds = &s7l4u
+var OutputContext_turnsToLive = &sgdCV
+
+var _OutputContextList = &sco7d
+var _OutputContextList_member = &s8JMM
+
+var _OutputContextName = &s7M9T
+
+var PreconditionFailedException = &sMFwH
+var PreconditionFailedException_message = &snb6z
+
+var _Priority = &s4Jsi
+
+var ProcessBehavior = &s41lR
+var ProcessBehavior_SAVE = &sIe5M
+var ProcessBehavior_BUILD = &spyZI
+
+var Prompt = &sG7gC
+var Prompt_messages = &sNs7O
+var Prompt_maxAttempts = &s3gIK
+var Prompt_responseCard = &skFXf
+
+var _PromptMaxAttempts = &skLkg
+
+var _QueryFilterString = &s5IjZ
+
+var ReferenceType = &s3190
+var ReferenceType_INTENT = &sDqCG
+var ReferenceType_BOT = &sPYcI
+var ReferenceType_BOTALIAS = &sHRbm
+var ReferenceType_BOTCHANNEL = &sja5y
+
+var _RegexPattern = &sYAZn
+
+var _ResourceArn = &sL3Ec
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_referenceType = &sUHun
+var ResourceInUseException_exampleReference = &sTaWs
+
+var _ResourcePrefix = &sDpJ5
+
+var ResourceReference = &sctoF
+var ResourceReference_name = &sUNdn
+var ResourceReference_version = &sA7GK
+
+var ResourceType = &s7i0o
+var ResourceType_BOT = &smarG
+var ResourceType_INTENT = &s22ha
+var ResourceType_SLOT_TYPE = &srBru
+
+var _ResponseCard = &sOCN9
+
+var _roleArn = &suL0M
+
+var _SessionTTL = &sr3aH
+
+var Slot = &sj3IT
+var Slot_name = &sUdTC
+var Slot_description = &s3jM7
+var Slot_slotConstraint = &s0bhq
+var Slot_slotType = &sStiN
+var Slot_slotTypeVersion = &skdmn
+var Slot_valueElicitationPrompt = &smSlp
+var Slot_priority = &ssDs1
+var Slot_sampleUtterances = &s2dr0
+var Slot_responseCard = &sYPto
+var Slot_obfuscationSetting = &s96Vo
+var Slot_defaultValueSpec = &sDBoS
+
+var SlotConstraint = &ss8TH
+var SlotConstraint_REQUIRED = &sGiTY
+var SlotConstraint_OPTIONAL = &sUa6J
+
+var SlotDefaultValue = &sQIoG
+var SlotDefaultValue_defaultValue = &swjsT
+
+var _SlotDefaultValueList = &s4MAD
+var _SlotDefaultValueList_member = &sQ0tq
+
+var SlotDefaultValueSpec = &srJZP
+var SlotDefaultValueSpec_defaultValueList = &sZuPf
+
+var _SlotDefaultValueString = &sMRsi
+
+var _SlotList = &siCiI
+var _SlotList_member = &srpzd
+
+var _SlotName = &sNlGG
+
+var SlotTypeConfiguration = &sHA4I
+var SlotTypeConfiguration_regexConfiguration = &ss1kC
+
+var _SlotTypeConfigurations = &sHYrY
+var _SlotTypeConfigurations_member = &s9rdU
+
+var SlotTypeMetadata = &sEGiu
+var SlotTypeMetadata_name = &sgNBX
+var SlotTypeMetadata_description = &sZcOi
+var SlotTypeMetadata_lastUpdatedDate = &sAlVy
+var SlotTypeMetadata_createdDate = &sofwf
+var SlotTypeMetadata_version = &siz1O
+
+var _SlotTypeMetadataList = &sCzeK
+var _SlotTypeMetadataList_member = &ss09i
+
+var _SlotTypeName = &sdsAs
+
+var SlotTypeRegexConfiguration = &sPGOp
+var SlotTypeRegexConfiguration_pattern = &swUee
+
+var _SlotUtteranceList = &s5r6q
+var _SlotUtteranceList_member = &sd6sB
+
+var SlotValueSelectionStrategy = &s2NvS
+var SlotValueSelectionStrategy_ORIGINAL_VALUE = &sNIk7
+var SlotValueSelectionStrategy_TOP_RESOLUTION = &sDC34
+
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
+
+var Statement = &sDRpL
+var Statement_messages = &sGqRY
+var Statement_responseCard = &sOmAN
+
+var Status = &sc8Ol
+var Status_BUILDING = &sye8H
+var Status_READY = &saUBd
+var Status_READY_BASIC_TESTING = &sfrhj
+var Status_FAILED = &sfTdt
+var Status_NOT_BUILT = &sAUVq
+
+var StatusType = &sDStX
+var StatusType_DETECTED = &s6cwQ
+var StatusType_MISSED = &spgUw
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _SynonymList = &s1t0W
+var _SynonymList_member = &sMkSo
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _Timestamp = &snIVj
+
+var _UserId = &sS4SE
+
+var _Utterance = &sHgPQ
+
+var UtteranceData = &s0Uao
+var UtteranceData_utteranceString = &su0kn
+var UtteranceData_count = &sjgBj
+var UtteranceData_distinctUsers = &sQLrs
+var UtteranceData_firstUtteredDate = &s4QNH
+var UtteranceData_lastUtteredDate = &sK70j
+
+var UtteranceList = &s4uQh
+var UtteranceList_botVersion = &ssjzR
+var UtteranceList_utterances = &s8Nb1
+
+var _UtteranceString = &sbzMa
+
+var _V2BotId = &s6KeC
+
+var _V2BotName = &sQaCN
+
+var _Value = &s6R8s
+
+var _Version = &so6Dg
+
+var CreateBotVersionRequest = &sdRbm
+var CreateBotVersionRequest_name = &s32ys
+var CreateBotVersionRequest_checksum = &sP4Qj
+
+var CreateBotVersionResponse = &s2jOy
+var CreateBotVersionResponse_name = &sdZTK
+var CreateBotVersionResponse_description = &sPvXn
+var CreateBotVersionResponse_intents = &sCRp7
+var CreateBotVersionResponse_clarificationPrompt = &sXFwk
+var CreateBotVersionResponse_abortStatement = &sTsvn
+var CreateBotVersionResponse_status = &sYQah
+var CreateBotVersionResponse_failureReason = &sXaHK
+var CreateBotVersionResponse_lastUpdatedDate = &s0Z6a
+var CreateBotVersionResponse_createdDate = &sLwn2
+var CreateBotVersionResponse_idleSessionTTLInSeconds = &sl9gw
+var CreateBotVersionResponse_voiceId = &sMIrS
+var CreateBotVersionResponse_checksum = &sSO23
+var CreateBotVersionResponse_version = &soVA4
+var CreateBotVersionResponse_locale = &sM4Pe
+var CreateBotVersionResponse_childDirected = &sUWgt
+var CreateBotVersionResponse_enableModelImprovements = &sQl8R
+var CreateBotVersionResponse_detectSentiment = &sxiyA
+
+var CreateIntentVersionRequest = &suLGe
+var CreateIntentVersionRequest_name = &sPd3w
+var CreateIntentVersionRequest_checksum = &sYQy1
+
+var CreateIntentVersionResponse = &s21lu
+var CreateIntentVersionResponse_name = &spa93
+var CreateIntentVersionResponse_description = &sLqQJ
+var CreateIntentVersionResponse_slots = &sda6Z
+var CreateIntentVersionResponse_sampleUtterances = &sNGGy
+var CreateIntentVersionResponse_confirmationPrompt = &s23IM
+var CreateIntentVersionResponse_rejectionStatement = &sEDHI
+var CreateIntentVersionResponse_followUpPrompt = &scZ0X
+var CreateIntentVersionResponse_conclusionStatement = &siiiA
+var CreateIntentVersionResponse_dialogCodeHook = &su70F
+var CreateIntentVersionResponse_fulfillmentActivity = &sYUyY
+var CreateIntentVersionResponse_parentIntentSignature = &s0DJT
+var CreateIntentVersionResponse_lastUpdatedDate = &sh6NC
+var CreateIntentVersionResponse_createdDate = &ssJ41
+var CreateIntentVersionResponse_version = &sYxpp
+var CreateIntentVersionResponse_checksum = &sAIMA
+var CreateIntentVersionResponse_kendraConfiguration = &siJDa
+var CreateIntentVersionResponse_inputContexts = &sNPkH
+var CreateIntentVersionResponse_outputContexts = &seeT7
+
+var CreateSlotTypeVersionRequest = &sZd3P
+var CreateSlotTypeVersionRequest_name = &sm0H6
+var CreateSlotTypeVersionRequest_checksum = &sGu6E
+
+var CreateSlotTypeVersionResponse = &s7aD9
+var CreateSlotTypeVersionResponse_name = &saIap
+var CreateSlotTypeVersionResponse_description = &sdzX8
+var CreateSlotTypeVersionResponse_enumerationValues = &sEpsH
+var CreateSlotTypeVersionResponse_lastUpdatedDate = &sdln9
+var CreateSlotTypeVersionResponse_createdDate = &sjgUk
+var CreateSlotTypeVersionResponse_version = &sinD8
+var CreateSlotTypeVersionResponse_checksum = &sozoE
+var CreateSlotTypeVersionResponse_valueSelectionStrategy = &sRZYY
+var CreateSlotTypeVersionResponse_parentSlotTypeSignature = &sSfSh
+var CreateSlotTypeVersionResponse_slotTypeConfigurations = &sy9O6
+
+var DeleteBotAliasRequest = &sH5lX
+var DeleteBotAliasRequest_name = &szUyr
+var DeleteBotAliasRequest_botName = &so7aq
+
+var DeleteBotChannelAssociationRequest = &sM5XY
+var DeleteBotChannelAssociationRequest_name = &sAMIn
+var DeleteBotChannelAssociationRequest_botName = &sjgrp
+var DeleteBotChannelAssociationRequest_botAlias = &sBaex
+
+var DeleteBotRequest = &sd9Rb
+var DeleteBotRequest_name = &sDTii
+
+var DeleteBotVersionRequest = &sAyV6
+var DeleteBotVersionRequest_name = &sIgsY
+var DeleteBotVersionRequest_version = &sPW9x
+
+var DeleteIntentRequest = &s3B0I
+var DeleteIntentRequest_name = &sbwmC
+
+var DeleteIntentVersionRequest = &sFbLC
+var DeleteIntentVersionRequest_name = &sGDwE
+var DeleteIntentVersionRequest_version = &sMYQ7
+
+var DeleteSlotTypeRequest = &sh6QU
+var DeleteSlotTypeRequest_name = &sEKcX
+
+var DeleteSlotTypeVersionRequest = &siEQ1
+var DeleteSlotTypeVersionRequest_name = &snfoA
+var DeleteSlotTypeVersionRequest_version = &s80Te
+
+var DeleteUtterancesRequest = &sSzuP
+var DeleteUtterancesRequest_botName = &sL0iV
+var DeleteUtterancesRequest_userId = &sZGE0
+
+var GetBotAliasesRequest = &sV6P8
+var GetBotAliasesRequest_botName = &sJOyw
+var GetBotAliasesRequest_nextToken = &sx7Dv
+var GetBotAliasesRequest_maxResults = &sf2SU
+var GetBotAliasesRequest_nameContains = &sRSoI
+
+var GetBotAliasesResponse = &sfkZR
+var GetBotAliasesResponse_BotAliases = &sgoy9
+var GetBotAliasesResponse_nextToken = &sQ2vO
+
+var GetBotAliasRequest = &so8yc
+var GetBotAliasRequest_name = &sOaN8
+var GetBotAliasRequest_botName = &s901h
+
+var GetBotAliasResponse = &soVDz
+var GetBotAliasResponse_name = &sTNwg
+var GetBotAliasResponse_description = &sH7Wa
+var GetBotAliasResponse_botVersion = &sByAU
+var GetBotAliasResponse_botName = &smnJM
+var GetBotAliasResponse_lastUpdatedDate = &skIVp
+var GetBotAliasResponse_createdDate = &sSxub
+var GetBotAliasResponse_checksum = &sOWoB
+var GetBotAliasResponse_conversationLogs = &sQJxH
+
+var GetBotChannelAssociationRequest = &s5ja7
+var GetBotChannelAssociationRequest_name = &sYBtL
+var GetBotChannelAssociationRequest_botName = &s60gy
+var GetBotChannelAssociationRequest_botAlias = &sL0gC
+
+var GetBotChannelAssociationResponse = &s1VT8
+var GetBotChannelAssociationResponse_name = &sC9NK
+var GetBotChannelAssociationResponse_description = &sxYHG
+var GetBotChannelAssociationResponse_botAlias = &sy6KD
+var GetBotChannelAssociationResponse_botName = &slIMP
+var GetBotChannelAssociationResponse_createdDate = &sUMOA
+var GetBotChannelAssociationResponse_type = &sYFNR
+var GetBotChannelAssociationResponse_botConfiguration = &sAQwS
+var GetBotChannelAssociationResponse_status = &slfnC
+var GetBotChannelAssociationResponse_failureReason = &sMOdo
+
+var GetBotChannelAssociationsRequest = &s4oyv
+var GetBotChannelAssociationsRequest_botName = &sOERA
+var GetBotChannelAssociationsRequest_botAlias = &sOnPu
+var GetBotChannelAssociationsRequest_nextToken = &sZrRM
+var GetBotChannelAssociationsRequest_maxResults = &sLI4Y
+var GetBotChannelAssociationsRequest_nameContains = &sTPti
+
+var GetBotChannelAssociationsResponse = &s4TCX
+var GetBotChannelAssociationsResponse_botChannelAssociations = &s2phF
+var GetBotChannelAssociationsResponse_nextToken = &sil6U
+
+var GetBotRequest = &sB7om
+var GetBotRequest_name = &sZ8Fn
+var GetBotRequest_versionOrAlias = &saVut
+
+var GetBotResponse = &sXxIj
+var GetBotResponse_name = &sCgDU
+var GetBotResponse_description = &sv8fO
+var GetBotResponse_intents = &s3Rwl
+var GetBotResponse_enableModelImprovements = &sHh4e
+var GetBotResponse_nluIntentConfidenceThreshold = &sGDFn
+var GetBotResponse_clarificationPrompt = &sgoKs
+var GetBotResponse_abortStatement = &sr1Y4
+var GetBotResponse_status = &sTMdn
+var GetBotResponse_failureReason = &sLswM
+var GetBotResponse_lastUpdatedDate = &sHzx6
+var GetBotResponse_createdDate = &szRpQ
+var GetBotResponse_idleSessionTTLInSeconds = &sZ4S3
+var GetBotResponse_voiceId = &sI3nV
+var GetBotResponse_checksum = &su7Oe
+var GetBotResponse_version = &swNIG
+var GetBotResponse_locale = &sSR3M
+var GetBotResponse_childDirected = &siKHL
+var GetBotResponse_detectSentiment = &s48Gb
+
+var GetBotsRequest = &sjSqp
+var GetBotsRequest_nextToken = &sPzdh
+var GetBotsRequest_maxResults = &sd5Rf
+var GetBotsRequest_nameContains = &sS9EE
+
+var GetBotsResponse = &s5NsH
+var GetBotsResponse_bots = &sYtlp
+var GetBotsResponse_nextToken = &syGZZ
+
+var GetBotVersionsRequest = &sqJxS
+var GetBotVersionsRequest_name = &sel2z
+var GetBotVersionsRequest_nextToken = &sJmIG
+var GetBotVersionsRequest_maxResults = &sXLgH
+
+var GetBotVersionsResponse = &sSfV9
+var GetBotVersionsResponse_bots = &sEBcn
+var GetBotVersionsResponse_nextToken = &smYa8
+
+var GetBuiltinIntentRequest = &s0Bvt
+var GetBuiltinIntentRequest_signature = &sq9br
+
+var GetBuiltinIntentResponse = &szku7
+var GetBuiltinIntentResponse_signature = &sAMaV
+var GetBuiltinIntentResponse_supportedLocales = &sEyVu
+var GetBuiltinIntentResponse_slots = &s0zPY
+
+var GetBuiltinIntentsRequest = &sfRVY
+var GetBuiltinIntentsRequest_locale = &snT6h
+var GetBuiltinIntentsRequest_signatureContains = &sQ08f
+var GetBuiltinIntentsRequest_nextToken = &soupW
+var GetBuiltinIntentsRequest_maxResults = &spd6S
+
+var GetBuiltinIntentsResponse = &s8WbX
+var GetBuiltinIntentsResponse_intents = &snVmI
+var GetBuiltinIntentsResponse_nextToken = &s70ty
+
+var GetBuiltinSlotTypesRequest = &s8Tdm
+var GetBuiltinSlotTypesRequest_locale = &srZDu
+var GetBuiltinSlotTypesRequest_signatureContains = &sKZCi
+var GetBuiltinSlotTypesRequest_nextToken = &sgREa
+var GetBuiltinSlotTypesRequest_maxResults = &sPWsb
+
+var GetBuiltinSlotTypesResponse = &sOsMG
+var GetBuiltinSlotTypesResponse_slotTypes = &soCwq
+var GetBuiltinSlotTypesResponse_nextToken = &sX0Au
+
+var GetExportRequest = &sPfyH
+var GetExportRequest_name = &s19xM
+var GetExportRequest_version = &sAIZE
+var GetExportRequest_resourceType = &svUTY
+var GetExportRequest_exportType = &seuzn
+
+var GetExportResponse = &s4urJ
+var GetExportResponse_name = &smy66
+var GetExportResponse_version = &sbd2C
+var GetExportResponse_resourceType = &sHBWl
+var GetExportResponse_exportType = &sjefE
+var GetExportResponse_exportStatus = &s3uja
+var GetExportResponse_failureReason = &sxkOg
+var GetExportResponse_url = &sViSH
+
+var GetImportRequest = &sfhgM
+var GetImportRequest_importId = &sMpE7
+
+var GetImportResponse = &sFwQf
+var GetImportResponse_name = &sDpS9
+var GetImportResponse_resourceType = &sZlCv
+var GetImportResponse_mergeStrategy = &sn6Gr
+var GetImportResponse_importId = &skaJz
+var GetImportResponse_importStatus = &sXNYZ
+var GetImportResponse_failureReason = &s4ys6
+var GetImportResponse_createdDate = &s9Fxl
+
+var GetIntentRequest = &sR8gD
+var GetIntentRequest_name = &sVGCv
+var GetIntentRequest_version = &sC3mv
+
+var GetIntentResponse = &spkZJ
+var GetIntentResponse_name = &sH5l5
+var GetIntentResponse_description = &sw6ML
+var GetIntentResponse_slots = &sG7N9
+var GetIntentResponse_sampleUtterances = &sy6tz
+var GetIntentResponse_confirmationPrompt = &sYYFS
+var GetIntentResponse_rejectionStatement = &skGc9
+var GetIntentResponse_followUpPrompt = &sM1mO
+var GetIntentResponse_conclusionStatement = &sXwwL
+var GetIntentResponse_dialogCodeHook = &syPoD
+var GetIntentResponse_fulfillmentActivity = &sbF00
+var GetIntentResponse_parentIntentSignature = &s5hWU
+var GetIntentResponse_lastUpdatedDate = &sEgKM
+var GetIntentResponse_createdDate = &sCzQP
+var GetIntentResponse_version = &sPi1p
+var GetIntentResponse_checksum = &smE8D
+var GetIntentResponse_kendraConfiguration = &sRaYh
+var GetIntentResponse_inputContexts = &sZLst
+var GetIntentResponse_outputContexts = &sK6Ih
+
+var GetIntentsRequest = &svR4Q
+var GetIntentsRequest_nextToken = &sWZj2
+var GetIntentsRequest_maxResults = &sEM5t
+var GetIntentsRequest_nameContains = &sQjwY
+
+var GetIntentsResponse = &sxYPV
+var GetIntentsResponse_intents = &sHw8F
+var GetIntentsResponse_nextToken = &sgyMJ
+
+var GetIntentVersionsRequest = &sYf8K
+var GetIntentVersionsRequest_name = &s44IX
+var GetIntentVersionsRequest_nextToken = &sFDlX
+var GetIntentVersionsRequest_maxResults = &sqmfU
+
+var GetIntentVersionsResponse = &sFJGk
+var GetIntentVersionsResponse_intents = &sVaid
+var GetIntentVersionsResponse_nextToken = &sKySl
+
+var GetMigrationRequest = &sdieJ
+var GetMigrationRequest_migrationId = &sMPQu
+
+var GetMigrationResponse = &scoot
+var GetMigrationResponse_migrationId = &snKfv
+var GetMigrationResponse_v1BotName = &sgaK3
+var GetMigrationResponse_v1BotVersion = &s0Mka
+var GetMigrationResponse_v1BotLocale = &s5keR
+var GetMigrationResponse_v2BotId = &srBQg
+var GetMigrationResponse_v2BotRole = &solfJ
+var GetMigrationResponse_migrationStatus = &so0j9
+var GetMigrationResponse_migrationStrategy = &skLne
+var GetMigrationResponse_migrationTimestamp = &sDYOG
+var GetMigrationResponse_alerts = &s9VHw
+
+var GetMigrationsRequest = &sG203
+var GetMigrationsRequest_sortByAttribute = &sUvRW
+var GetMigrationsRequest_sortByOrder = &sxuoW
+var GetMigrationsRequest_v1BotNameContains = &syU4T
+var GetMigrationsRequest_migrationStatusEquals = &sTl4S
+var GetMigrationsRequest_maxResults = &spnOS
+var GetMigrationsRequest_nextToken = &sbMUy
+
+var GetMigrationsResponse = &s2bSd
+var GetMigrationsResponse_migrationSummaries = &sgsko
+var GetMigrationsResponse_nextToken = &sZw2N
+
+var GetSlotTypeRequest = &sN5h4
+var GetSlotTypeRequest_name = &sjVos
+var GetSlotTypeRequest_version = &shhxg
+
+var GetSlotTypeResponse = &sT67q
+var GetSlotTypeResponse_name = &svq7j
+var GetSlotTypeResponse_description = &sfGEj
+var GetSlotTypeResponse_enumerationValues = &sGxAJ
+var GetSlotTypeResponse_lastUpdatedDate = &sFXTH
+var GetSlotTypeResponse_createdDate = &smCNd
+var GetSlotTypeResponse_version = &sJCjL
+var GetSlotTypeResponse_checksum = &snG0p
+var GetSlotTypeResponse_valueSelectionStrategy = &sQFGJ
+var GetSlotTypeResponse_parentSlotTypeSignature = &so0QF
+var GetSlotTypeResponse_slotTypeConfigurations = &s5BaS
+
+var GetSlotTypesRequest = &soz44
+var GetSlotTypesRequest_nextToken = &sTODc
+var GetSlotTypesRequest_maxResults = &sGhsf
+var GetSlotTypesRequest_nameContains = &sQU5w
+
+var GetSlotTypesResponse = &sQO4m
+var GetSlotTypesResponse_slotTypes = &s8rDb
+var GetSlotTypesResponse_nextToken = &syaBk
+
+var GetSlotTypeVersionsRequest = &sJWsf
+var GetSlotTypeVersionsRequest_name = &s4Jh7
+var GetSlotTypeVersionsRequest_nextToken = &sapDB
+var GetSlotTypeVersionsRequest_maxResults = &swUK8
+
+var GetSlotTypeVersionsResponse = &sRI5y
+var GetSlotTypeVersionsResponse_slotTypes = &s5MI0
+var GetSlotTypeVersionsResponse_nextToken = &shM2r
+
+var GetUtterancesViewRequest = &s13QW
+var GetUtterancesViewRequest_botName = &sIoyd
+var GetUtterancesViewRequest_botVersions = &sVx9a
+var GetUtterancesViewRequest_statusType = &sg19N
+
+var GetUtterancesViewResponse = &sslBG
+var GetUtterancesViewResponse_botName = &sn2xK
+var GetUtterancesViewResponse_utterances = &sQJi6
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var PutBotAliasRequest = &snjBT
+var PutBotAliasRequest_name = &sQUUZ
+var PutBotAliasRequest_description = &sS7xd
+var PutBotAliasRequest_botVersion = &sZeyJ
+var PutBotAliasRequest_botName = &sqQfe
+var PutBotAliasRequest_checksum = &sFBOk
+var PutBotAliasRequest_conversationLogs = &sSNVq
+var PutBotAliasRequest_tags = &s1ljS
+
+var PutBotAliasResponse = &sTGvN
+var PutBotAliasResponse_name = &sYC2T
+var PutBotAliasResponse_description = &sgTxv
+var PutBotAliasResponse_botVersion = &sdp3C
+var PutBotAliasResponse_botName = &stjFv
+var PutBotAliasResponse_lastUpdatedDate = &sgRT8
+var PutBotAliasResponse_createdDate = &snpxw
+var PutBotAliasResponse_checksum = &sNkG7
+var PutBotAliasResponse_conversationLogs = &s4U10
+var PutBotAliasResponse_tags = &sTzzb
+
+var PutBotRequest = &scr62
+var PutBotRequest_name = &s08DL
+var PutBotRequest_description = &sZbeX
+var PutBotRequest_intents = &s8Sjf
+var PutBotRequest_enableModelImprovements = &sJv4H
+var PutBotRequest_nluIntentConfidenceThreshold = &snHGp
+var PutBotRequest_clarificationPrompt = &shGwB
+var PutBotRequest_abortStatement = &sqdhu
+var PutBotRequest_idleSessionTTLInSeconds = &sePro
+var PutBotRequest_voiceId = &s4H0g
+var PutBotRequest_checksum = &sqc4G
+var PutBotRequest_processBehavior = &sFTwk
+var PutBotRequest_locale = &svSas
+var PutBotRequest_childDirected = &siQmc
+var PutBotRequest_detectSentiment = &s3xt6
+var PutBotRequest_createVersion = &seyQO
+var PutBotRequest_tags = &sA3VK
+
+var PutBotResponse = &ssA7V
+var PutBotResponse_name = &s4IPT
+var PutBotResponse_description = &sqhih
+var PutBotResponse_intents = &sL0ob
+var PutBotResponse_enableModelImprovements = &sN8F7
+var PutBotResponse_nluIntentConfidenceThreshold = &shM5E
+var PutBotResponse_clarificationPrompt = &sFk29
+var PutBotResponse_abortStatement = &s145w
+var PutBotResponse_status = &sVMD7
+var PutBotResponse_failureReason = &sdtzY
+var PutBotResponse_lastUpdatedDate = &sV7AG
+var PutBotResponse_createdDate = &s3RrV
+var PutBotResponse_idleSessionTTLInSeconds = &suGJa
+var PutBotResponse_voiceId = &ssDnG
+var PutBotResponse_checksum = &snlbj
+var PutBotResponse_version = &sURth
+var PutBotResponse_locale = &scN4P
+var PutBotResponse_childDirected = &ssua1
+var PutBotResponse_createVersion = &sIz6T
+var PutBotResponse_detectSentiment = &sZzjX
+var PutBotResponse_tags = &suQaQ
+
+var PutIntentRequest = &sYspf
+var PutIntentRequest_name = &srJIO
+var PutIntentRequest_description = &sLowW
+var PutIntentRequest_slots = &sJwlY
+var PutIntentRequest_sampleUtterances = &sW473
+var PutIntentRequest_confirmationPrompt = &shFLz
+var PutIntentRequest_rejectionStatement = &souMe
+var PutIntentRequest_followUpPrompt = &sGhK3
+var PutIntentRequest_conclusionStatement = &sHoM6
+var PutIntentRequest_dialogCodeHook = &sp8Q1
+var PutIntentRequest_fulfillmentActivity = &swHUi
+var PutIntentRequest_parentIntentSignature = &szVyM
+var PutIntentRequest_checksum = &s6bmi
+var PutIntentRequest_createVersion = &smrK9
+var PutIntentRequest_kendraConfiguration = &sCGk1
+var PutIntentRequest_inputContexts = &sPhoH
+var PutIntentRequest_outputContexts = &sJGNN
+
+var PutIntentResponse = &sEewY
+var PutIntentResponse_name = &sYOoU
+var PutIntentResponse_description = &sRJ9g
+var PutIntentResponse_slots = &sSBHu
+var PutIntentResponse_sampleUtterances = &sMc7U
+var PutIntentResponse_confirmationPrompt = &s6c33
+var PutIntentResponse_rejectionStatement = &sEfX0
+var PutIntentResponse_followUpPrompt = &s7EQu
+var PutIntentResponse_conclusionStatement = &sXhPZ
+var PutIntentResponse_dialogCodeHook = &slOiD
+var PutIntentResponse_fulfillmentActivity = &sY2Az
+var PutIntentResponse_parentIntentSignature = &saoQQ
+var PutIntentResponse_lastUpdatedDate = &sVHif
+var PutIntentResponse_createdDate = &sWmDj
+var PutIntentResponse_version = &sTjRV
+var PutIntentResponse_checksum = &sck0q
+var PutIntentResponse_createVersion = &sPKE5
+var PutIntentResponse_kendraConfiguration = &srdZy
+var PutIntentResponse_inputContexts = &scToj
+var PutIntentResponse_outputContexts = &sRi89
+
+var PutSlotTypeRequest = &sCwOX
+var PutSlotTypeRequest_name = &sZKSy
+var PutSlotTypeRequest_description = &sXH13
+var PutSlotTypeRequest_enumerationValues = &srInO
+var PutSlotTypeRequest_checksum = &sx9oe
+var PutSlotTypeRequest_valueSelectionStrategy = &s7zbZ
+var PutSlotTypeRequest_createVersion = &sKsMU
+var PutSlotTypeRequest_parentSlotTypeSignature = &sCw5M
+var PutSlotTypeRequest_slotTypeConfigurations = &sEToQ
+
+var PutSlotTypeResponse = &sBwgN
+var PutSlotTypeResponse_name = &sxtsC
+var PutSlotTypeResponse_description = &ssseq
+var PutSlotTypeResponse_enumerationValues = &sp9Ba
+var PutSlotTypeResponse_lastUpdatedDate = &sT8xL
+var PutSlotTypeResponse_createdDate = &soxqm
+var PutSlotTypeResponse_version = &snXGT
+var PutSlotTypeResponse_checksum = &sj9Su
+var PutSlotTypeResponse_valueSelectionStrategy = &sh2Yh
+var PutSlotTypeResponse_createVersion = &sekbB
+var PutSlotTypeResponse_parentSlotTypeSignature = &s0JAo
+var PutSlotTypeResponse_slotTypeConfigurations = &sTb9f
+
+var StartImportRequest = &sGWc3
+var StartImportRequest_payload = &srgSj
+var StartImportRequest_resourceType = &sPxpn
+var StartImportRequest_mergeStrategy = &spdzq
+var StartImportRequest_tags = &snB1h
+
+var StartImportResponse = &snkm8
+var StartImportResponse_name = &sq44f
+var StartImportResponse_resourceType = &spxRa
+var StartImportResponse_mergeStrategy = &skMCq
+var StartImportResponse_importId = &sGwBm
+var StartImportResponse_importStatus = &s9PMB
+var StartImportResponse_tags = &svur6
+var StartImportResponse_createdDate = &shzhx
+
+var StartMigrationRequest = &sGCMu
+var StartMigrationRequest_v1BotName = &siVly
+var StartMigrationRequest_v1BotVersion = &sqoDE
+var StartMigrationRequest_v2BotName = &sYZ2Y
+var StartMigrationRequest_v2BotRole = &sxXNv
+var StartMigrationRequest_migrationStrategy = &sy8bl
+
+var StartMigrationResponse = &s41Va
+var StartMigrationResponse_v1BotName = &sKYDp
+var StartMigrationResponse_v1BotVersion = &sU5gF
+var StartMigrationResponse_v1BotLocale = &sedbi
+var StartMigrationResponse_v2BotId = &sTviH
+var StartMigrationResponse_v2BotRole = &s5Ahl
+var StartMigrationResponse_migrationId = &swOJ0
+var StartMigrationResponse_migrationStrategy = &sWnmg
+var StartMigrationResponse_migrationTimestamp = &s3bKv
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var AWSDeepSenseModelBuildingService = &smithy.ServiceSchema{Schema: &sRmKX, Version: "2017-04-19"}

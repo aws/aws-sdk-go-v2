@@ -7,274 +7,267 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetItem                      smithy.SchemaExtensions
-	eGetLists                     smithy.SchemaExtensions
-	eGetMaps                      smithy.SchemaExtensions
-	ePutCompressedData            smithy.SchemaExtensions
-	eSubscribeEvents              smithy.SchemaExtensions
-	e_AwsJson1KitchenSink         smithy.SchemaExtensions
-	e_DenseIntegerList            smithy.SchemaExtensions
-	e_DenseIntegerList_member     smithy.SchemaExtensions
-	e_DenseIntegerMap             smithy.SchemaExtensions
-	e_DenseIntegerMap_key         smithy.SchemaExtensions
-	e_DenseIntegerMap_value       smithy.SchemaExtensions
-	e_DenseStringList             smithy.SchemaExtensions
-	e_DenseStringList_member      smithy.SchemaExtensions
-	e_DenseStringMap              smithy.SchemaExtensions
-	e_DenseStringMap_key          smithy.SchemaExtensions
-	e_DenseStringMap_value        smithy.SchemaExtensions
-	e_DenseStructList             smithy.SchemaExtensions
-	e_DenseStructList_member      smithy.SchemaExtensions
-	e_DenseStructMap              smithy.SchemaExtensions
-	e_DenseStructMap_key          smithy.SchemaExtensions
-	e_DenseStructMap_value        smithy.SchemaExtensions
-	eEvents                       smithy.SchemaExtensions
-	eEvents_message               smithy.SchemaExtensions
-	eItem                         smithy.SchemaExtensions
-	eItemNotFound                 smithy.SchemaExtensions
-	eItemNotFound_message         smithy.SchemaExtensions
-	eListValueStruct              smithy.SchemaExtensions
-	eListValueStruct_name         smithy.SchemaExtensions
-	eMapValueStruct               smithy.SchemaExtensions
-	eMapValueStruct_name          smithy.SchemaExtensions
-	eMessageEvent                 smithy.SchemaExtensions
-	eMessageEvent_body            smithy.SchemaExtensions
-	e_SparseStringList            smithy.SchemaExtensions
-	e_SparseStringList_member     smithy.SchemaExtensions
-	e_SparseStringMap             smithy.SchemaExtensions
-	e_SparseStringMap_key         smithy.SchemaExtensions
-	e_SparseStringMap_value       smithy.SchemaExtensions
-	eGetItemInput                 smithy.SchemaExtensions
-	eGetItemInput_item            smithy.SchemaExtensions
-	eGetItemInput_id              smithy.SchemaExtensions
-	eGetItemOutput                smithy.SchemaExtensions
-	eGetListsInput                smithy.SchemaExtensions
-	eGetListsOutput               smithy.SchemaExtensions
-	eGetListsOutput_strings       smithy.SchemaExtensions
-	eGetListsOutput_integers      smithy.SchemaExtensions
-	eGetListsOutput_structs       smithy.SchemaExtensions
-	eGetListsOutput_sparseStrings smithy.SchemaExtensions
-	eGetMapsInput                 smithy.SchemaExtensions
-	eGetMapsOutput                smithy.SchemaExtensions
-	eGetMapsOutput_strings        smithy.SchemaExtensions
-	eGetMapsOutput_integers       smithy.SchemaExtensions
-	eGetMapsOutput_structs        smithy.SchemaExtensions
-	eGetMapsOutput_sparseStrings  smithy.SchemaExtensions
-	ePutCompressedDataInput       smithy.SchemaExtensions
-	ePutCompressedDataInput_data  smithy.SchemaExtensions
-	ePutCompressedDataOutput      smithy.SchemaExtensions
-	eSubscribeEventsInput         smithy.SchemaExtensions
-	eSubscribeEventsOutput        smithy.SchemaExtensions
-	eSubscribeEventsOutput_events smithy.SchemaExtensions
+const ns = "aws.kitchensinktest"
+
+const (
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iGetItem                 = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "GetItem"}
-	iGetLists                = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "GetLists"}
-	iGetMaps                 = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "GetMaps"}
-	iPutCompressedData       = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "PutCompressedData"}
-	iSubscribeEvents         = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "SubscribeEvents"}
-	i_AwsJson1KitchenSink    = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "AwsJson1KitchenSink"}
-	i_DenseIntegerList       = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "DenseIntegerList"}
-	i_DenseIntegerMap        = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "DenseIntegerMap"}
-	i_DenseStringList        = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "DenseStringList"}
-	i_DenseStringMap         = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "DenseStringMap"}
-	i_DenseStructList        = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "DenseStructList"}
-	i_DenseStructMap         = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "DenseStructMap"}
-	iEvents                  = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "Events"}
-	iItem                    = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "Item"}
-	iItemNotFound            = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "ItemNotFound"}
-	iListValueStruct         = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "ListValueStruct"}
-	iMapValueStruct          = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "MapValueStruct"}
-	iMessageEvent            = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "MessageEvent"}
-	i_SparseStringList       = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "SparseStringList"}
-	i_SparseStringMap        = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "SparseStringMap"}
-	iGetItemInput            = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "GetItemInput"}
-	iGetItemOutput           = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "GetItemOutput"}
-	iGetListsInput           = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "GetListsInput"}
-	iGetListsOutput          = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "GetListsOutput"}
-	iGetMapsInput            = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "GetMapsInput"}
-	iGetMapsOutput           = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "GetMapsOutput"}
-	iPutCompressedDataInput  = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "PutCompressedDataInput"}
-	iPutCompressedDataOutput = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "PutCompressedDataOutput"}
-	iSubscribeEventsInput    = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "SubscribeEventsInput"}
-	iSubscribeEventsOutput   = smithy.ShapeName{Namespace: "aws.kitchensinktest", Name: "SubscribeEventsOutput"}
-	pInteger                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pString                  = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var m_DenseIntegerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DenseIntegerList_member}}
-var m_DenseIntegerMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DenseIntegerMap_key, &s_DenseIntegerMap_value}}
-var m_DenseStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DenseStringList_member}}
-var m_DenseStringMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DenseStringMap_key, &s_DenseStringMap_value}}
-var m_DenseStructList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DenseStructList_member}}
-var m_DenseStructMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DenseStructMap_key, &s_DenseStructMap_value}}
-var mEvents = smithy.SchemaMembers{List: []*smithy.Schema{&sEvents_message}}
-var mItemNotFound = smithy.SchemaMembers{List: []*smithy.Schema{&sItemNotFound_message}}
-var mListValueStruct = smithy.SchemaMembers{List: []*smithy.Schema{&sListValueStruct_name}}
-var mMapValueStruct = smithy.SchemaMembers{List: []*smithy.Schema{&sMapValueStruct_name}}
-var mMessageEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageEvent_body}}
-var m_SparseStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SparseStringList_member}}
-var m_SparseStringMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_SparseStringMap_key, &s_SparseStringMap_value}}
-var mGetItemInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetItemInput_item, &sGetItemInput_id}}
-var mGetListsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetListsOutput_strings, &sGetListsOutput_integers, &sGetListsOutput_structs, &sGetListsOutput_sparseStrings}}
-var mGetMapsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMapsOutput_strings, &sGetMapsOutput_integers, &sGetMapsOutput_structs, &sGetMapsOutput_sparseStrings}}
-var mPutCompressedDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutCompressedDataInput_data}}
-var mSubscribeEventsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscribeEventsOutput_events}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var sGetItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetItem, Type: smithy.ShapeTypeOperation, Ext: &eGetItem})
-var sGetLists = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLists, Type: smithy.ShapeTypeOperation, Ext: &eGetLists})
-var sGetMaps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMaps, Type: smithy.ShapeTypeOperation, Ext: &eGetMaps})
-var sPutCompressedData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCompressedData, Type: smithy.ShapeTypeOperation, Ext: &ePutCompressedData})
-var sSubscribeEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeEvents, Type: smithy.ShapeTypeOperation, Ext: &eSubscribeEvents})
-var s_AwsJson1KitchenSink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsJson1KitchenSink, Type: smithy.ShapeTypeService, Ext: &e_AwsJson1KitchenSink})
-var s_DenseIntegerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DenseIntegerList, Members: &m_DenseIntegerList, Type: smithy.ShapeTypeList, Ext: &e_DenseIntegerList})
-var s_DenseIntegerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &e_DenseIntegerList_member})
-var s_DenseIntegerMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DenseIntegerMap, Members: &m_DenseIntegerMap, Type: smithy.ShapeTypeMap, Ext: &e_DenseIntegerMap})
-var s_DenseIntegerMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_DenseIntegerMap_key})
-var s_DenseIntegerMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &e_DenseIntegerMap_value})
-var s_DenseStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DenseStringList, Members: &m_DenseStringList, Type: smithy.ShapeTypeList, Ext: &e_DenseStringList})
-var s_DenseStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_DenseStringList_member})
-var s_DenseStringMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DenseStringMap, Members: &m_DenseStringMap, Type: smithy.ShapeTypeMap, Ext: &e_DenseStringMap})
-var s_DenseStringMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_DenseStringMap_key})
-var s_DenseStringMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_DenseStringMap_value})
-var s_DenseStructList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DenseStructList, Members: &m_DenseStructList, Type: smithy.ShapeTypeList, Ext: &e_DenseStructList})
-var s_DenseStructList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListValueStruct, Members: &mListValueStruct, Type: smithy.ShapeTypeStructure, Ext: &e_DenseStructList_member})
-var s_DenseStructMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DenseStructMap, Members: &m_DenseStructMap, Type: smithy.ShapeTypeMap, Ext: &e_DenseStructMap})
-var s_DenseStructMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_DenseStructMap_key})
-var s_DenseStructMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iMapValueStruct, Members: &mMapValueStruct, Type: smithy.ShapeTypeStructure, Ext: &e_DenseStructMap_value})
-var sEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvents, Members: &mEvents, Traits: &t0, Type: smithy.ShapeTypeUnion, Ext: &eEvents})
-var sEvents_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &iMessageEvent, Members: &mMessageEvent, Type: smithy.ShapeTypeStructure, Ext: &eEvents_message})
-var sItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iItem, Type: smithy.ShapeTypeStructure, Ext: &eItem})
-var sItemNotFound = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iItemNotFound, Members: &mItemNotFound, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eItemNotFound})
-var sItemNotFound_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eItemNotFound_message})
-var sListValueStruct = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListValueStruct, Members: &mListValueStruct, Type: smithy.ShapeTypeStructure, Ext: &eListValueStruct})
-var sListValueStruct_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListValueStruct_name})
-var sMapValueStruct = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMapValueStruct, Members: &mMapValueStruct, Type: smithy.ShapeTypeStructure, Ext: &eMapValueStruct})
-var sMapValueStruct_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMapValueStruct_name})
-var sMessageEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageEvent, Members: &mMessageEvent, Type: smithy.ShapeTypeStructure, Ext: &eMessageEvent})
-var sMessageEvent_body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "body", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMessageEvent_body})
-var s_SparseStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SparseStringList, Members: &m_SparseStringList, Type: smithy.ShapeTypeList, Ext: &e_SparseStringList})
-var s_SparseStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SparseStringList_member})
-var s_SparseStringMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SparseStringMap, Members: &m_SparseStringMap, Type: smithy.ShapeTypeMap, Ext: &e_SparseStringMap})
-var s_SparseStringMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SparseStringMap_key})
-var s_SparseStringMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_SparseStringMap_value})
-var sGetItemInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetItemInput, Members: &mGetItemInput, Type: smithy.ShapeTypeStructure, Ext: &eGetItemInput})
-var sGetItemInput_item = smithy.NewStaticSchema(smithy.StaticSchema{Member: "item", ID: &iItem, Type: smithy.ShapeTypeStructure, Ext: &eGetItemInput_item})
-var sGetItemInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eGetItemInput_id})
-var sGetItemOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetItemOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetItemOutput})
-var sGetListsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetListsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetListsInput})
-var sGetListsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetListsOutput, Members: &mGetListsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetListsOutput})
-var sGetListsOutput_strings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strings", ID: &i_DenseStringList, Members: &m_DenseStringList, Type: smithy.ShapeTypeList, Ext: &eGetListsOutput_strings})
-var sGetListsOutput_integers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "integers", ID: &i_DenseIntegerList, Members: &m_DenseIntegerList, Type: smithy.ShapeTypeList, Ext: &eGetListsOutput_integers})
-var sGetListsOutput_structs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "structs", ID: &i_DenseStructList, Members: &m_DenseStructList, Type: smithy.ShapeTypeList, Ext: &eGetListsOutput_structs})
-var sGetListsOutput_sparseStrings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sparseStrings", ID: &i_SparseStringList, Members: &m_SparseStringList, Type: smithy.ShapeTypeList, Ext: &eGetListsOutput_sparseStrings})
-var sGetMapsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMapsInput})
-var sGetMapsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMapsOutput, Members: &mGetMapsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMapsOutput})
-var sGetMapsOutput_strings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "strings", ID: &i_DenseStringMap, Members: &m_DenseStringMap, Type: smithy.ShapeTypeMap, Ext: &eGetMapsOutput_strings})
-var sGetMapsOutput_integers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "integers", ID: &i_DenseIntegerMap, Members: &m_DenseIntegerMap, Type: smithy.ShapeTypeMap, Ext: &eGetMapsOutput_integers})
-var sGetMapsOutput_structs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "structs", ID: &i_DenseStructMap, Members: &m_DenseStructMap, Type: smithy.ShapeTypeMap, Ext: &eGetMapsOutput_structs})
-var sGetMapsOutput_sparseStrings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sparseStrings", ID: &i_SparseStringMap, Members: &m_SparseStringMap, Type: smithy.ShapeTypeMap, Ext: &eGetMapsOutput_sparseStrings})
-var sPutCompressedDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCompressedDataInput, Members: &mPutCompressedDataInput, Type: smithy.ShapeTypeStructure, Ext: &ePutCompressedDataInput})
-var sPutCompressedDataInput_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutCompressedDataInput_data})
-var sPutCompressedDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCompressedDataOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutCompressedDataOutput})
-var sSubscribeEventsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeEventsInput, Type: smithy.ShapeTypeStructure, Ext: &eSubscribeEventsInput})
-var sSubscribeEventsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscribeEventsOutput, Members: &mSubscribeEventsOutput, Type: smithy.ShapeTypeStructure, Ext: &eSubscribeEventsOutput})
-var sSubscribeEventsOutput_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &iEvents, Members: &mEvents, Traits: &t3, Type: smithy.ShapeTypeUnion, Ext: &eSubscribeEventsOutput_events})
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
 
-var GetItem = &sGetItem
+var e9wAJ,
+	elxKf,
+	eWY0X,
+	ey9ns,
+	eH5iN,
+	eQLGt,
+	ezgJD, eQ7g6,
+	epJIB, ewZGs, eWhRX,
+	ekk9C, escaz,
+	eYzdv, eI6VM, eCDmB,
+	ewsYi, ezW81,
+	eBo2v, edcxK, eHr7Z,
+	erQYq, ephQ0,
+	er3CN,
+	eMVrs, eZq2G,
+	eXRmh, e1swu,
+	etjye, edQLz,
+	eUIS8, ePteu,
+	e9JtW, exzJ7,
+	el1tB, eecsO, exHjg,
+	euooE, evhEP, eh7lW,
+	eFKOB,
+	emJkQ,
+	eC6NK, eVw26, ecWkz, eNpnx, eUi0Z,
+	eksfN,
+	erdo9, edzgS, ewoCs, eLh1F, eE9Pf,
+	efokP, esG8X,
+	e3bMU,
+	eqqpb,
+	eEHHL, eLFTs smithy.SchemaExtensions
 
-var GetLists = &sGetLists
+var i9wAJ = n("GetItem")
+var ilxKf = n("GetLists")
+var iWY0X = n("GetMaps")
+var iy9ns = n("PutCompressedData")
+var iH5iN = n("SubscribeEvents")
+var iQLGt = n("AwsJson1KitchenSink")
+var izgJD = n("DenseIntegerList")
+var ipJIB = n("DenseIntegerMap")
+var ikk9C = n("DenseStringList")
+var iYzdv = n("DenseStringMap")
+var iwsYi = n("DenseStructList")
+var iBo2v = n("DenseStructMap")
+var irQYq = n("Events")
+var ir3CN = n("Item")
+var iMVrs = n("ItemNotFound")
+var iXRmh = n("ListValueStruct")
+var itjye = n("MapValueStruct")
+var iUIS8 = n("MessageEvent")
+var i9JtW = n("SparseStringList")
+var il1tB = n("SparseStringMap")
+var iuooE = n("GetItemInput")
+var iFKOB = n("GetItemOutput")
+var imJkQ = n("GetListsInput")
+var iC6NK = n("GetListsOutput")
+var iksfN = n("GetMapsInput")
+var irdo9 = n("GetMapsOutput")
+var ifokP = n("PutCompressedDataInput")
+var i3bMU = n("PutCompressedDataOutput")
+var iqqpb = n("SubscribeEventsInput")
+var iEHHL = n("SubscribeEventsOutput")
+var pInteger = p("Integer")
+var pString = p("String")
 
-var GetMaps = &sGetMaps
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}}
 
-var PutCompressedData = &sPutCompressedData
+var mzgJD = l(&sQ7g6)
+var mpJIB = l(&swZGs, &sWhRX)
+var mkk9C = l(&sscaz)
+var mYzdv = l(&sI6VM, &sCDmB)
+var mwsYi = l(&szW81)
+var mBo2v = l(&sdcxK, &sHr7Z)
+var mrQYq = l(&sphQ0)
+var mMVrs = l(&sZq2G)
+var mXRmh = l(&s1swu)
+var mtjye = l(&sdQLz)
+var mUIS8 = l(&sPteu)
+var m9JtW = l(&sxzJ7)
+var ml1tB = l(&secsO, &sxHjg)
+var muooE = l(&svhEP, &sh7lW)
+var mC6NK = l(&sVw26, &scWkz, &sNpnx, &sUi0Z)
+var mrdo9 = l(&sdzgS, &swoCs, &sLh1F, &sE9Pf)
+var mfokP = l(&ssG8X)
+var mEHHL = l(&sLFTs)
 
-var SubscribeEvents = &sSubscribeEvents
+var s9wAJ = s(&i9wAJ, nil, nil, kO, &e9wAJ)
+var slxKf = s(&ilxKf, nil, nil, kO, &elxKf)
+var sWY0X = s(&iWY0X, nil, nil, kO, &eWY0X)
+var sy9ns = s(&iy9ns, nil, nil, kO, &ey9ns)
+var sH5iN = s(&iH5iN, nil, nil, kO, &eH5iN)
+var sQLGt = s(&iQLGt, nil, nil, kV, &eQLGt)
+var szgJD = s(&izgJD, &mzgJD, nil, kL, &ezgJD)
+var sQ7g6 = f("member", &pInteger, nil, nil, ki, &eQ7g6)
+var spJIB = s(&ipJIB, &mpJIB, nil, kM, &epJIB)
+var swZGs = f("key", &pString, nil, nil, ks, &ewZGs)
+var sWhRX = f("value", &pInteger, nil, nil, ki, &eWhRX)
+var skk9C = s(&ikk9C, &mkk9C, nil, kL, &ekk9C)
+var sscaz = f("member", &pString, nil, nil, ks, &escaz)
+var sYzdv = s(&iYzdv, &mYzdv, nil, kM, &eYzdv)
+var sI6VM = f("key", &pString, nil, nil, ks, &eI6VM)
+var sCDmB = f("value", &pString, nil, nil, ks, &eCDmB)
+var swsYi = s(&iwsYi, &mwsYi, nil, kL, &ewsYi)
+var szW81 = f("member", &iXRmh, &mXRmh, nil, kT, &ezW81)
+var sBo2v = s(&iBo2v, &mBo2v, nil, kM, &eBo2v)
+var sdcxK = f("key", &pString, nil, nil, ks, &edcxK)
+var sHr7Z = f("value", &itjye, &mtjye, nil, kT, &eHr7Z)
+var srQYq = s(&irQYq, &mrQYq, &t1, kU, &erQYq)
+var sphQ0 = f("message", &iUIS8, &mUIS8, nil, kT, &ephQ0)
+var sr3CN = s(&ir3CN, nil, nil, kT, &er3CN)
+var sMVrs = s(&iMVrs, &mMVrs, &t2, kT, &eMVrs)
+var sZq2G = f("message", &pString, nil, nil, ks, &eZq2G)
+var sXRmh = s(&iXRmh, &mXRmh, nil, kT, &eXRmh)
+var s1swu = f("name", &pString, nil, nil, ks, &e1swu)
+var stjye = s(&itjye, &mtjye, nil, kT, &etjye)
+var sdQLz = f("name", &pString, nil, nil, ks, &edQLz)
+var sUIS8 = s(&iUIS8, &mUIS8, nil, kT, &eUIS8)
+var sPteu = f("body", &pString, nil, nil, ks, &ePteu)
+var s9JtW = s(&i9JtW, &m9JtW, nil, kL, &e9JtW)
+var sxzJ7 = f("member", &pString, nil, nil, ks, &exzJ7)
+var sl1tB = s(&il1tB, &ml1tB, nil, kM, &el1tB)
+var secsO = f("key", &pString, nil, nil, ks, &eecsO)
+var sxHjg = f("value", &pString, nil, nil, ks, &exHjg)
+var suooE = s(&iuooE, &muooE, nil, kT, &euooE)
+var svhEP = f("item", &ir3CN, nil, nil, kT, &evhEP)
+var sh7lW = f("id", &pString, nil, &t3, ks, &eh7lW)
+var sFKOB = s(&iFKOB, nil, nil, kT, &eFKOB)
+var smJkQ = s(&imJkQ, nil, nil, kT, &emJkQ)
+var sC6NK = s(&iC6NK, &mC6NK, nil, kT, &eC6NK)
+var sVw26 = f("strings", &ikk9C, &mkk9C, nil, kL, &eVw26)
+var scWkz = f("integers", &izgJD, &mzgJD, nil, kL, &ecWkz)
+var sNpnx = f("structs", &iwsYi, &mwsYi, nil, kL, &eNpnx)
+var sUi0Z = f("sparseStrings", &i9JtW, &m9JtW, nil, kL, &eUi0Z)
+var sksfN = s(&iksfN, nil, nil, kT, &eksfN)
+var srdo9 = s(&irdo9, &mrdo9, nil, kT, &erdo9)
+var sdzgS = f("strings", &iYzdv, &mYzdv, nil, kM, &edzgS)
+var swoCs = f("integers", &ipJIB, &mpJIB, nil, kM, &ewoCs)
+var sLh1F = f("structs", &iBo2v, &mBo2v, nil, kM, &eLh1F)
+var sE9Pf = f("sparseStrings", &il1tB, &ml1tB, nil, kM, &eE9Pf)
+var sfokP = s(&ifokP, &mfokP, nil, kT, &efokP)
+var ssG8X = f("data", &pString, nil, nil, ks, &esG8X)
+var s3bMU = s(&i3bMU, nil, nil, kT, &e3bMU)
+var sqqpb = s(&iqqpb, nil, nil, kT, &eqqpb)
+var sEHHL = s(&iEHHL, &mEHHL, nil, kT, &eEHHL)
+var sLFTs = f("events", &irQYq, &mrQYq, &t4, kU, &eLFTs)
 
-var _AwsJson1KitchenSink = &s_AwsJson1KitchenSink
+var GetItem = &s9wAJ
 
-var _DenseIntegerList = &s_DenseIntegerList
-var _DenseIntegerList_member = &s_DenseIntegerList_member
+var GetLists = &slxKf
 
-var _DenseIntegerMap = &s_DenseIntegerMap
-var _DenseIntegerMap_key = &s_DenseIntegerMap_key
-var _DenseIntegerMap_value = &s_DenseIntegerMap_value
+var GetMaps = &sWY0X
 
-var _DenseStringList = &s_DenseStringList
-var _DenseStringList_member = &s_DenseStringList_member
+var PutCompressedData = &sy9ns
 
-var _DenseStringMap = &s_DenseStringMap
-var _DenseStringMap_key = &s_DenseStringMap_key
-var _DenseStringMap_value = &s_DenseStringMap_value
+var SubscribeEvents = &sH5iN
 
-var _DenseStructList = &s_DenseStructList
-var _DenseStructList_member = &s_DenseStructList_member
+var _AwsJson1KitchenSink = &sQLGt
 
-var _DenseStructMap = &s_DenseStructMap
-var _DenseStructMap_key = &s_DenseStructMap_key
-var _DenseStructMap_value = &s_DenseStructMap_value
+var _DenseIntegerList = &szgJD
+var _DenseIntegerList_member = &sQ7g6
 
-var Events = &sEvents
-var Events_message = &sEvents_message
+var _DenseIntegerMap = &spJIB
+var _DenseIntegerMap_key = &swZGs
+var _DenseIntegerMap_value = &sWhRX
 
-var Item = &sItem
+var _DenseStringList = &skk9C
+var _DenseStringList_member = &sscaz
 
-var ItemNotFound = &sItemNotFound
-var ItemNotFound_message = &sItemNotFound_message
+var _DenseStringMap = &sYzdv
+var _DenseStringMap_key = &sI6VM
+var _DenseStringMap_value = &sCDmB
 
-var ListValueStruct = &sListValueStruct
-var ListValueStruct_name = &sListValueStruct_name
+var _DenseStructList = &swsYi
+var _DenseStructList_member = &szW81
 
-var MapValueStruct = &sMapValueStruct
-var MapValueStruct_name = &sMapValueStruct_name
+var _DenseStructMap = &sBo2v
+var _DenseStructMap_key = &sdcxK
+var _DenseStructMap_value = &sHr7Z
 
-var MessageEvent = &sMessageEvent
-var MessageEvent_body = &sMessageEvent_body
+var Events = &srQYq
+var Events_message = &sphQ0
 
-var _SparseStringList = &s_SparseStringList
-var _SparseStringList_member = &s_SparseStringList_member
+var Item = &sr3CN
 
-var _SparseStringMap = &s_SparseStringMap
-var _SparseStringMap_key = &s_SparseStringMap_key
-var _SparseStringMap_value = &s_SparseStringMap_value
+var ItemNotFound = &sMVrs
+var ItemNotFound_message = &sZq2G
 
-var GetItemInput = &sGetItemInput
-var GetItemInput_item = &sGetItemInput_item
-var GetItemInput_id = &sGetItemInput_id
+var ListValueStruct = &sXRmh
+var ListValueStruct_name = &s1swu
 
-var GetItemOutput = &sGetItemOutput
+var MapValueStruct = &stjye
+var MapValueStruct_name = &sdQLz
 
-var GetListsInput = &sGetListsInput
+var MessageEvent = &sUIS8
+var MessageEvent_body = &sPteu
 
-var GetListsOutput = &sGetListsOutput
-var GetListsOutput_strings = &sGetListsOutput_strings
-var GetListsOutput_integers = &sGetListsOutput_integers
-var GetListsOutput_structs = &sGetListsOutput_structs
-var GetListsOutput_sparseStrings = &sGetListsOutput_sparseStrings
+var _SparseStringList = &s9JtW
+var _SparseStringList_member = &sxzJ7
 
-var GetMapsInput = &sGetMapsInput
+var _SparseStringMap = &sl1tB
+var _SparseStringMap_key = &secsO
+var _SparseStringMap_value = &sxHjg
 
-var GetMapsOutput = &sGetMapsOutput
-var GetMapsOutput_strings = &sGetMapsOutput_strings
-var GetMapsOutput_integers = &sGetMapsOutput_integers
-var GetMapsOutput_structs = &sGetMapsOutput_structs
-var GetMapsOutput_sparseStrings = &sGetMapsOutput_sparseStrings
+var GetItemInput = &suooE
+var GetItemInput_item = &svhEP
+var GetItemInput_id = &sh7lW
 
-var PutCompressedDataInput = &sPutCompressedDataInput
-var PutCompressedDataInput_data = &sPutCompressedDataInput_data
+var GetItemOutput = &sFKOB
 
-var PutCompressedDataOutput = &sPutCompressedDataOutput
+var GetListsInput = &smJkQ
 
-var SubscribeEventsInput = &sSubscribeEventsInput
+var GetListsOutput = &sC6NK
+var GetListsOutput_strings = &sVw26
+var GetListsOutput_integers = &scWkz
+var GetListsOutput_structs = &sNpnx
+var GetListsOutput_sparseStrings = &sUi0Z
 
-var SubscribeEventsOutput = &sSubscribeEventsOutput
-var SubscribeEventsOutput_events = &sSubscribeEventsOutput_events
+var GetMapsInput = &sksfN
 
-var AwsJson1KitchenSink = &smithy.ServiceSchema{Schema: &s_AwsJson1KitchenSink, Version: "2025-03-01"}
+var GetMapsOutput = &srdo9
+var GetMapsOutput_strings = &sdzgS
+var GetMapsOutput_integers = &swoCs
+var GetMapsOutput_structs = &sLh1F
+var GetMapsOutput_sparseStrings = &sE9Pf
+
+var PutCompressedDataInput = &sfokP
+var PutCompressedDataInput_data = &ssG8X
+
+var PutCompressedDataOutput = &s3bMU
+
+var SubscribeEventsInput = &sqqpb
+
+var SubscribeEventsOutput = &sEHHL
+var SubscribeEventsOutput_events = &sLFTs
+
+var AwsJson1KitchenSink = &smithy.ServiceSchema{Schema: &sQLGt, Version: "2025-03-01"}

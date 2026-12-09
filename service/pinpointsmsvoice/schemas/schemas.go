@@ -7,519 +7,476 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateConfigurationSet                                             smithy.SchemaExtensions
-	eCreateConfigurationSetEventDestination                             smithy.SchemaExtensions
-	eDeleteConfigurationSet                                             smithy.SchemaExtensions
-	eDeleteConfigurationSetEventDestination                             smithy.SchemaExtensions
-	eGetConfigurationSetEventDestinations                               smithy.SchemaExtensions
-	eListConfigurationSets                                              smithy.SchemaExtensions
-	eSendVoiceMessage                                                   smithy.SchemaExtensions
-	eUpdateConfigurationSetEventDestination                             smithy.SchemaExtensions
-	e_PinpointSMSVoice                                                  smithy.SchemaExtensions
-	e___string                                                          smithy.SchemaExtensions
-	eAlreadyExistsException                                             smithy.SchemaExtensions
-	eAlreadyExistsException_Message                                     smithy.SchemaExtensions
-	eBadRequestException                                                smithy.SchemaExtensions
-	eBadRequestException_Message                                        smithy.SchemaExtensions
-	e_Boolean                                                           smithy.SchemaExtensions
-	eCallInstructionsMessageType                                        smithy.SchemaExtensions
-	eCallInstructionsMessageType_Text                                   smithy.SchemaExtensions
-	eCloudWatchLogsDestination                                          smithy.SchemaExtensions
-	eCloudWatchLogsDestination_IamRoleArn                               smithy.SchemaExtensions
-	eCloudWatchLogsDestination_LogGroupArn                              smithy.SchemaExtensions
-	e_ConfigurationSets                                                 smithy.SchemaExtensions
-	e_ConfigurationSets_member                                          smithy.SchemaExtensions
-	eEventDestination                                                   smithy.SchemaExtensions
-	eEventDestination_CloudWatchLogsDestination                         smithy.SchemaExtensions
-	eEventDestination_Enabled                                           smithy.SchemaExtensions
-	eEventDestination_KinesisFirehoseDestination                        smithy.SchemaExtensions
-	eEventDestination_MatchingEventTypes                                smithy.SchemaExtensions
-	eEventDestination_Name                                              smithy.SchemaExtensions
-	eEventDestination_SnsDestination                                    smithy.SchemaExtensions
-	eEventDestinationDefinition                                         smithy.SchemaExtensions
-	eEventDestinationDefinition_CloudWatchLogsDestination               smithy.SchemaExtensions
-	eEventDestinationDefinition_Enabled                                 smithy.SchemaExtensions
-	eEventDestinationDefinition_KinesisFirehoseDestination              smithy.SchemaExtensions
-	eEventDestinationDefinition_MatchingEventTypes                      smithy.SchemaExtensions
-	eEventDestinationDefinition_SnsDestination                          smithy.SchemaExtensions
-	e_EventDestinations                                                 smithy.SchemaExtensions
-	e_EventDestinations_member                                          smithy.SchemaExtensions
-	eEventType                                                          smithy.SchemaExtensions
-	eEventType_INITIATED_CALL                                           smithy.SchemaExtensions
-	eEventType_RINGING                                                  smithy.SchemaExtensions
-	eEventType_ANSWERED                                                 smithy.SchemaExtensions
-	eEventType_COMPLETED_CALL                                           smithy.SchemaExtensions
-	eEventType_BUSY                                                     smithy.SchemaExtensions
-	eEventType_FAILED                                                   smithy.SchemaExtensions
-	eEventType_NO_ANSWER                                                smithy.SchemaExtensions
-	e_EventTypes                                                        smithy.SchemaExtensions
-	e_EventTypes_member                                                 smithy.SchemaExtensions
-	eInternalServiceErrorException                                      smithy.SchemaExtensions
-	eInternalServiceErrorException_Message                              smithy.SchemaExtensions
-	eKinesisFirehoseDestination                                         smithy.SchemaExtensions
-	eKinesisFirehoseDestination_DeliveryStreamArn                       smithy.SchemaExtensions
-	eKinesisFirehoseDestination_IamRoleArn                              smithy.SchemaExtensions
-	eLimitExceededException                                             smithy.SchemaExtensions
-	eLimitExceededException_Message                                     smithy.SchemaExtensions
-	e_NextTokenString                                                   smithy.SchemaExtensions
-	e_NonEmptyString                                                    smithy.SchemaExtensions
-	eNotFoundException                                                  smithy.SchemaExtensions
-	eNotFoundException_Message                                          smithy.SchemaExtensions
-	ePlainTextMessageType                                               smithy.SchemaExtensions
-	ePlainTextMessageType_LanguageCode                                  smithy.SchemaExtensions
-	ePlainTextMessageType_Text                                          smithy.SchemaExtensions
-	ePlainTextMessageType_VoiceId                                       smithy.SchemaExtensions
-	eSnsDestination                                                     smithy.SchemaExtensions
-	eSnsDestination_TopicArn                                            smithy.SchemaExtensions
-	eSSMLMessageType                                                    smithy.SchemaExtensions
-	eSSMLMessageType_LanguageCode                                       smithy.SchemaExtensions
-	eSSMLMessageType_Text                                               smithy.SchemaExtensions
-	eSSMLMessageType_VoiceId                                            smithy.SchemaExtensions
-	e_String                                                            smithy.SchemaExtensions
-	eTooManyRequestsException                                           smithy.SchemaExtensions
-	eTooManyRequestsException_Message                                   smithy.SchemaExtensions
-	eVoiceMessageContent                                                smithy.SchemaExtensions
-	eVoiceMessageContent_CallInstructionsMessage                        smithy.SchemaExtensions
-	eVoiceMessageContent_PlainTextMessage                               smithy.SchemaExtensions
-	eVoiceMessageContent_SSMLMessage                                    smithy.SchemaExtensions
-	e_WordCharactersWithDelimiters                                      smithy.SchemaExtensions
-	eCreateConfigurationSetEventDestinationRequest                      smithy.SchemaExtensions
-	eCreateConfigurationSetEventDestinationRequest_ConfigurationSetName smithy.SchemaExtensions
-	eCreateConfigurationSetEventDestinationRequest_EventDestination     smithy.SchemaExtensions
-	eCreateConfigurationSetEventDestinationRequest_EventDestinationName smithy.SchemaExtensions
-	eCreateConfigurationSetEventDestinationResponse                     smithy.SchemaExtensions
-	eCreateConfigurationSetRequest                                      smithy.SchemaExtensions
-	eCreateConfigurationSetRequest_ConfigurationSetName                 smithy.SchemaExtensions
-	eCreateConfigurationSetResponse                                     smithy.SchemaExtensions
-	eDeleteConfigurationSetEventDestinationRequest                      smithy.SchemaExtensions
-	eDeleteConfigurationSetEventDestinationRequest_ConfigurationSetName smithy.SchemaExtensions
-	eDeleteConfigurationSetEventDestinationRequest_EventDestinationName smithy.SchemaExtensions
-	eDeleteConfigurationSetEventDestinationResponse                     smithy.SchemaExtensions
-	eDeleteConfigurationSetRequest                                      smithy.SchemaExtensions
-	eDeleteConfigurationSetRequest_ConfigurationSetName                 smithy.SchemaExtensions
-	eDeleteConfigurationSetResponse                                     smithy.SchemaExtensions
-	eGetConfigurationSetEventDestinationsRequest                        smithy.SchemaExtensions
-	eGetConfigurationSetEventDestinationsRequest_ConfigurationSetName   smithy.SchemaExtensions
-	eGetConfigurationSetEventDestinationsResponse                       smithy.SchemaExtensions
-	eGetConfigurationSetEventDestinationsResponse_EventDestinations     smithy.SchemaExtensions
-	eListConfigurationSetsRequest                                       smithy.SchemaExtensions
-	eListConfigurationSetsRequest_NextToken                             smithy.SchemaExtensions
-	eListConfigurationSetsRequest_PageSize                              smithy.SchemaExtensions
-	eListConfigurationSetsResponse                                      smithy.SchemaExtensions
-	eListConfigurationSetsResponse_ConfigurationSets                    smithy.SchemaExtensions
-	eListConfigurationSetsResponse_NextToken                            smithy.SchemaExtensions
-	eSendVoiceMessageRequest                                            smithy.SchemaExtensions
-	eSendVoiceMessageRequest_CallerId                                   smithy.SchemaExtensions
-	eSendVoiceMessageRequest_ConfigurationSetName                       smithy.SchemaExtensions
-	eSendVoiceMessageRequest_Content                                    smithy.SchemaExtensions
-	eSendVoiceMessageRequest_DestinationPhoneNumber                     smithy.SchemaExtensions
-	eSendVoiceMessageRequest_OriginationPhoneNumber                     smithy.SchemaExtensions
-	eSendVoiceMessageResponse                                           smithy.SchemaExtensions
-	eSendVoiceMessageResponse_MessageId                                 smithy.SchemaExtensions
-	eUpdateConfigurationSetEventDestinationRequest                      smithy.SchemaExtensions
-	eUpdateConfigurationSetEventDestinationRequest_ConfigurationSetName smithy.SchemaExtensions
-	eUpdateConfigurationSetEventDestinationRequest_EventDestination     smithy.SchemaExtensions
-	eUpdateConfigurationSetEventDestinationRequest_EventDestinationName smithy.SchemaExtensions
-	eUpdateConfigurationSetEventDestinationResponse                     smithy.SchemaExtensions
+const ns = "com.amazonaws.pinpointsmsvoice"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
 )
 
-var (
-	iCreateConfigurationSet                         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "CreateConfigurationSet"}
-	iCreateConfigurationSetEventDestination         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "CreateConfigurationSetEventDestination"}
-	iDeleteConfigurationSet                         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "DeleteConfigurationSet"}
-	iDeleteConfigurationSetEventDestination         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "DeleteConfigurationSetEventDestination"}
-	iGetConfigurationSetEventDestinations           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "GetConfigurationSetEventDestinations"}
-	iListConfigurationSets                          = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "ListConfigurationSets"}
-	iSendVoiceMessage                               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "SendVoiceMessage"}
-	iUpdateConfigurationSetEventDestination         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "UpdateConfigurationSetEventDestination"}
-	i_PinpointSMSVoice                              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "PinpointSMSVoice"}
-	i___string                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "__string"}
-	iAlreadyExistsException                         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "AlreadyExistsException"}
-	iBadRequestException                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "BadRequestException"}
-	i_Boolean                                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "Boolean"}
-	iCallInstructionsMessageType                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "CallInstructionsMessageType"}
-	iCloudWatchLogsDestination                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "CloudWatchLogsDestination"}
-	i_ConfigurationSets                             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "ConfigurationSets"}
-	iEventDestination                               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "EventDestination"}
-	iEventDestinationDefinition                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "EventDestinationDefinition"}
-	i_EventDestinations                             = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "EventDestinations"}
-	iEventType                                      = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "EventType"}
-	i_EventTypes                                    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "EventTypes"}
-	iInternalServiceErrorException                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "InternalServiceErrorException"}
-	iKinesisFirehoseDestination                     = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "KinesisFirehoseDestination"}
-	iLimitExceededException                         = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "LimitExceededException"}
-	i_NextTokenString                               = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "NextTokenString"}
-	i_NonEmptyString                                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "NonEmptyString"}
-	iNotFoundException                              = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "NotFoundException"}
-	iPlainTextMessageType                           = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "PlainTextMessageType"}
-	iSnsDestination                                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "SnsDestination"}
-	iSSMLMessageType                                = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "SSMLMessageType"}
-	i_String                                        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "String"}
-	iTooManyRequestsException                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "TooManyRequestsException"}
-	iVoiceMessageContent                            = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "VoiceMessageContent"}
-	i_WordCharactersWithDelimiters                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "WordCharactersWithDelimiters"}
-	iCreateConfigurationSetEventDestinationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "CreateConfigurationSetEventDestinationRequest"}
-	iCreateConfigurationSetEventDestinationResponse = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "CreateConfigurationSetEventDestinationResponse"}
-	iCreateConfigurationSetRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "CreateConfigurationSetRequest"}
-	iCreateConfigurationSetResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "CreateConfigurationSetResponse"}
-	iDeleteConfigurationSetEventDestinationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "DeleteConfigurationSetEventDestinationRequest"}
-	iDeleteConfigurationSetEventDestinationResponse = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "DeleteConfigurationSetEventDestinationResponse"}
-	iDeleteConfigurationSetRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "DeleteConfigurationSetRequest"}
-	iDeleteConfigurationSetResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "DeleteConfigurationSetResponse"}
-	iGetConfigurationSetEventDestinationsRequest    = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "GetConfigurationSetEventDestinationsRequest"}
-	iGetConfigurationSetEventDestinationsResponse   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "GetConfigurationSetEventDestinationsResponse"}
-	iListConfigurationSetsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "ListConfigurationSetsRequest"}
-	iListConfigurationSetsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "ListConfigurationSetsResponse"}
-	iSendVoiceMessageRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "SendVoiceMessageRequest"}
-	iSendVoiceMessageResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "SendVoiceMessageResponse"}
-	iUpdateConfigurationSetEventDestinationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "UpdateConfigurationSetEventDestinationRequest"}
-	iUpdateConfigurationSetEventDestinationResponse = smithy.ShapeName{Namespace: "com.amazonaws.pinpointsmsvoice", Name: "UpdateConfigurationSetEventDestinationResponse"}
-	pUnit                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var e7FNA,
+	eGfUn,
+	en5re,
+	eYNbL,
+	erICU,
+	eD6Wb,
+	eILTl,
+	e9Fv0,
+	eec46,
+	eoC68,
+	ev1yG, ebcPK,
+	efMKj, eAEtf,
+	eQ92R,
+	eHJHs, eGIM3,
+	ebqg9, eY8tp, ehAlW,
+	eXEO2, e2jAI,
+	eYKp9, eXTUR, e2SwQ, ezlTO, eW5bT, e0anH, eKGc9,
+	eqhN0, eqqys, eenbA, ej93J, escGM, e6tCs,
+	eOQYR, eByyZ,
+	eTc7z, esQL8, eIxJ4, enxvM, eoDLe, eMiSY, eRbuO, ePG6R,
+	eSzWL, eIjKU,
+	eoRfl, etzui,
+	enxab, eKuOG, emSLD,
+	eeC8n, eSrIW,
+	eRQnM,
+	e5PaG,
+	eoXX2, eXmQ2,
+	eNoFv, ezI1R, eFiNz, e2m7v,
+	ezEZe, ejTxm,
+	e2aFx, elZDg, eoUZi, etl7a,
+	eLdlk,
+	erBxz, euCcj,
+	eZD0S, ehCFB, eOWCj, e79lR,
+	eb9e8,
+	esZQ9, eEra4, e4oX8, eVWzW,
+	edoXJ,
+	eQKa5, ehsEr,
+	e2lKI,
+	e9cAc, eHBqK, ezkIL,
+	eNbh6,
+	ejooB, eRmcm,
+	e89MH,
+	eHhay, eZdOA,
+	e7zK3, eVPhA,
+	er0gv, e4dQx, epHAe,
+	epDXN, eGoE6, eIzPq,
+	ezo99, eeD8w, eun4l, e3miF, erwVC, eqa9i,
+	em7Kc, eTabu,
+	ejX4F, emBM9, eQd4g, ewtX4,
+	e6oxy smithy.SchemaExtensions
+
+var i7FNA = n("CreateConfigurationSet")
+var iGfUn = n("CreateConfigurationSetEventDestination")
+var in5re = n("DeleteConfigurationSet")
+var iYNbL = n("DeleteConfigurationSetEventDestination")
+var irICU = n("GetConfigurationSetEventDestinations")
+var iD6Wb = n("ListConfigurationSets")
+var iILTl = n("SendVoiceMessage")
+var i9Fv0 = n("UpdateConfigurationSetEventDestination")
+var iec46 = n("PinpointSMSVoice")
+var ioC68 = n("__string")
+var iv1yG = n("AlreadyExistsException")
+var ifMKj = n("BadRequestException")
+var iQ92R = n("Boolean")
+var iHJHs = n("CallInstructionsMessageType")
+var ibqg9 = n("CloudWatchLogsDestination")
+var iXEO2 = n("ConfigurationSets")
+var iYKp9 = n("EventDestination")
+var iqhN0 = n("EventDestinationDefinition")
+var iOQYR = n("EventDestinations")
+var iTc7z = n("EventType")
+var iSzWL = n("EventTypes")
+var ioRfl = n("InternalServiceErrorException")
+var inxab = n("KinesisFirehoseDestination")
+var ieC8n = n("LimitExceededException")
+var iRQnM = n("NextTokenString")
+var i5PaG = n("NonEmptyString")
+var ioXX2 = n("NotFoundException")
+var iNoFv = n("PlainTextMessageType")
+var izEZe = n("SnsDestination")
+var i2aFx = n("SSMLMessageType")
+var iLdlk = n("String")
+var irBxz = n("TooManyRequestsException")
+var iZD0S = n("VoiceMessageContent")
+var ib9e8 = n("WordCharactersWithDelimiters")
+var isZQ9 = n("CreateConfigurationSetEventDestinationRequest")
+var idoXJ = n("CreateConfigurationSetEventDestinationResponse")
+var iQKa5 = n("CreateConfigurationSetRequest")
+var i2lKI = n("CreateConfigurationSetResponse")
+var i9cAc = n("DeleteConfigurationSetEventDestinationRequest")
+var iNbh6 = n("DeleteConfigurationSetEventDestinationResponse")
+var ijooB = n("DeleteConfigurationSetRequest")
+var i89MH = n("DeleteConfigurationSetResponse")
+var iHhay = n("GetConfigurationSetEventDestinationsRequest")
+var i7zK3 = n("GetConfigurationSetEventDestinationsResponse")
+var ir0gv = n("ListConfigurationSetsRequest")
+var ipDXN = n("ListConfigurationSetsResponse")
+var izo99 = n("SendVoiceMessageRequest")
+var im7Kc = n("SendVoiceMessageResponse")
+var ijX4F = n("UpdateConfigurationSetEventDestinationRequest")
+var i6oxy = n("UpdateConfigurationSetEventDestinationResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/sms-voice/configuration-sets",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/sms-voice/configuration-sets/{ConfigurationSetName}/event-destinations",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/sms-voice/configuration-sets/{ConfigurationSetName}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/sms-voice/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}",
+	URI:  "/v1/sms-voice/configuration-sets/{ConfigurationSetName}",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/sms-voice/configuration-sets/{ConfigurationSetName}/event-destinations",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/sms-voice/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/sms-voice/configuration-sets/{ConfigurationSetName}/event-destinations",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/sms-voice/configuration-sets",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/sms-voice/voice/message",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/v1/sms-voice/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PageSize"}}, DirectMask: 0x10}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 412}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "PageSize"}}, DirectMask: 0x10}
 
-var mAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sAlreadyExistsException_Message}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_Message}}
-var mCallInstructionsMessageType = smithy.SchemaMembers{List: []*smithy.Schema{&sCallInstructionsMessageType_Text}}
-var mCloudWatchLogsDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchLogsDestination_IamRoleArn, &sCloudWatchLogsDestination_LogGroupArn}}
-var m_ConfigurationSets = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConfigurationSets_member}}
-var mEventDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDestination_CloudWatchLogsDestination, &sEventDestination_Enabled, &sEventDestination_KinesisFirehoseDestination, &sEventDestination_MatchingEventTypes, &sEventDestination_Name, &sEventDestination_SnsDestination}}
-var mEventDestinationDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sEventDestinationDefinition_CloudWatchLogsDestination, &sEventDestinationDefinition_Enabled, &sEventDestinationDefinition_KinesisFirehoseDestination, &sEventDestinationDefinition_MatchingEventTypes, &sEventDestinationDefinition_SnsDestination}}
-var m_EventDestinations = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventDestinations_member}}
-var mEventType = smithy.SchemaMembers{List: []*smithy.Schema{&sEventType_INITIATED_CALL, &sEventType_RINGING, &sEventType_ANSWERED, &sEventType_COMPLETED_CALL, &sEventType_BUSY, &sEventType_FAILED, &sEventType_NO_ANSWER}}
-var m_EventTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventTypes_member}}
-var mInternalServiceErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceErrorException_Message}}
-var mKinesisFirehoseDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sKinesisFirehoseDestination_DeliveryStreamArn, &sKinesisFirehoseDestination_IamRoleArn}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_Message}}
-var mPlainTextMessageType = smithy.SchemaMembers{List: []*smithy.Schema{&sPlainTextMessageType_LanguageCode, &sPlainTextMessageType_Text, &sPlainTextMessageType_VoiceId}}
-var mSnsDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sSnsDestination_TopicArn}}
-var mSSMLMessageType = smithy.SchemaMembers{List: []*smithy.Schema{&sSSMLMessageType_LanguageCode, &sSSMLMessageType_Text, &sSSMLMessageType_VoiceId}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_Message}}
-var mVoiceMessageContent = smithy.SchemaMembers{List: []*smithy.Schema{&sVoiceMessageContent_CallInstructionsMessage, &sVoiceMessageContent_PlainTextMessage, &sVoiceMessageContent_SSMLMessage}}
-var mCreateConfigurationSetEventDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConfigurationSetEventDestinationRequest_ConfigurationSetName, &sCreateConfigurationSetEventDestinationRequest_EventDestination, &sCreateConfigurationSetEventDestinationRequest_EventDestinationName}}
-var mCreateConfigurationSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConfigurationSetRequest_ConfigurationSetName}}
-var mDeleteConfigurationSetEventDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConfigurationSetEventDestinationRequest_ConfigurationSetName, &sDeleteConfigurationSetEventDestinationRequest_EventDestinationName}}
-var mDeleteConfigurationSetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConfigurationSetRequest_ConfigurationSetName}}
-var mGetConfigurationSetEventDestinationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConfigurationSetEventDestinationsRequest_ConfigurationSetName}}
-var mGetConfigurationSetEventDestinationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConfigurationSetEventDestinationsResponse_EventDestinations}}
-var mListConfigurationSetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListConfigurationSetsRequest_NextToken, &sListConfigurationSetsRequest_PageSize}}
-var mListConfigurationSetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListConfigurationSetsResponse_ConfigurationSets, &sListConfigurationSetsResponse_NextToken}}
-var mSendVoiceMessageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendVoiceMessageRequest_CallerId, &sSendVoiceMessageRequest_ConfigurationSetName, &sSendVoiceMessageRequest_Content, &sSendVoiceMessageRequest_DestinationPhoneNumber, &sSendVoiceMessageRequest_OriginationPhoneNumber}}
-var mSendVoiceMessageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSendVoiceMessageResponse_MessageId}}
-var mUpdateConfigurationSetEventDestinationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateConfigurationSetEventDestinationRequest_ConfigurationSetName, &sUpdateConfigurationSetEventDestinationRequest_EventDestination, &sUpdateConfigurationSetEventDestinationRequest_EventDestinationName}}
+var mv1yG = l(&sbcPK)
+var mfMKj = l(&sAEtf)
+var mHJHs = l(&sGIM3)
+var mbqg9 = l(&sY8tp, &shAlW)
+var mXEO2 = l(&s2jAI)
+var mYKp9 = l(&sXTUR, &s2SwQ, &szlTO, &sW5bT, &s0anH, &sKGc9)
+var mqhN0 = l(&sqqys, &senbA, &sj93J, &sscGM, &s6tCs)
+var mOQYR = l(&sByyZ)
+var mTc7z = l(&ssQL8, &sIxJ4, &snxvM, &soDLe, &sMiSY, &sRbuO, &sPG6R)
+var mSzWL = l(&sIjKU)
+var moRfl = l(&stzui)
+var mnxab = l(&sKuOG, &smSLD)
+var meC8n = l(&sSrIW)
+var moXX2 = l(&sXmQ2)
+var mNoFv = l(&szI1R, &sFiNz, &s2m7v)
+var mzEZe = l(&sjTxm)
+var m2aFx = l(&slZDg, &soUZi, &stl7a)
+var mrBxz = l(&suCcj)
+var mZD0S = l(&shCFB, &sOWCj, &s79lR)
+var msZQ9 = l(&sEra4, &s4oX8, &sVWzW)
+var mQKa5 = l(&shsEr)
+var m9cAc = l(&sHBqK, &szkIL)
+var mjooB = l(&sRmcm)
+var mHhay = l(&sZdOA)
+var m7zK3 = l(&sVPhA)
+var mr0gv = l(&s4dQx, &spHAe)
+var mpDXN = l(&sGoE6, &sIzPq)
+var mzo99 = l(&seD8w, &sun4l, &s3miF, &srwVC, &sqa9i)
+var mm7Kc = l(&sTabu)
+var mjX4F = l(&smBM9, &sQd4g, &swtX4)
 
-var sCreateConfigurationSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConfigurationSet, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateConfigurationSet})
-var sCreateConfigurationSetEventDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConfigurationSetEventDestination, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateConfigurationSetEventDestination})
-var sDeleteConfigurationSet = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConfigurationSet, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eDeleteConfigurationSet})
-var sDeleteConfigurationSetEventDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConfigurationSetEventDestination, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteConfigurationSetEventDestination})
-var sGetConfigurationSetEventDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConfigurationSetEventDestinations, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetConfigurationSetEventDestinations})
-var sListConfigurationSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConfigurationSets, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListConfigurationSets})
-var sSendVoiceMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendVoiceMessage, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eSendVoiceMessage})
-var sUpdateConfigurationSetEventDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConfigurationSetEventDestination, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eUpdateConfigurationSetEventDestination})
-var s_PinpointSMSVoice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PinpointSMSVoice, Type: smithy.ShapeTypeService, Ext: &e_PinpointSMSVoice})
-var s___string = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i___string, Type: smithy.ShapeTypeString, Ext: &e___string})
-var sAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlreadyExistsException, Members: &mAlreadyExistsException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eAlreadyExistsException})
-var sAlreadyExistsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAlreadyExistsException_Message})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_Message})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sCallInstructionsMessageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallInstructionsMessageType, Members: &mCallInstructionsMessageType, Type: smithy.ShapeTypeStructure, Ext: &eCallInstructionsMessageType})
-var sCallInstructionsMessageType_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCallInstructionsMessageType_Text})
-var sCloudWatchLogsDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchLogsDestination, Members: &mCloudWatchLogsDestination, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchLogsDestination})
-var sCloudWatchLogsDestination_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLogsDestination_IamRoleArn})
-var sCloudWatchLogsDestination_LogGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogGroupArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLogsDestination_LogGroupArn})
-var s_ConfigurationSets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationSets, Members: &m_ConfigurationSets, Type: smithy.ShapeTypeList, Ext: &e_ConfigurationSets})
-var s_ConfigurationSets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_WordCharactersWithDelimiters, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationSets_member})
-var sEventDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDestination, Members: &mEventDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestination})
-var sEventDestination_CloudWatchLogsDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogsDestination", ID: &iCloudWatchLogsDestination, Members: &mCloudWatchLogsDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestination_CloudWatchLogsDestination})
-var sEventDestination_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eEventDestination_Enabled})
-var sEventDestination_KinesisFirehoseDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KinesisFirehoseDestination", ID: &iKinesisFirehoseDestination, Members: &mKinesisFirehoseDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestination_KinesisFirehoseDestination})
-var sEventDestination_MatchingEventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MatchingEventTypes", ID: &i_EventTypes, Members: &m_EventTypes, Type: smithy.ShapeTypeList, Ext: &eEventDestination_MatchingEventTypes})
-var sEventDestination_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eEventDestination_Name})
-var sEventDestination_SnsDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsDestination", ID: &iSnsDestination, Members: &mSnsDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestination_SnsDestination})
-var sEventDestinationDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventDestinationDefinition, Members: &mEventDestinationDefinition, Type: smithy.ShapeTypeStructure, Ext: &eEventDestinationDefinition})
-var sEventDestinationDefinition_CloudWatchLogsDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CloudWatchLogsDestination", ID: &iCloudWatchLogsDestination, Members: &mCloudWatchLogsDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestinationDefinition_CloudWatchLogsDestination})
-var sEventDestinationDefinition_Enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Enabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eEventDestinationDefinition_Enabled})
-var sEventDestinationDefinition_KinesisFirehoseDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KinesisFirehoseDestination", ID: &iKinesisFirehoseDestination, Members: &mKinesisFirehoseDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestinationDefinition_KinesisFirehoseDestination})
-var sEventDestinationDefinition_MatchingEventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MatchingEventTypes", ID: &i_EventTypes, Members: &m_EventTypes, Type: smithy.ShapeTypeList, Ext: &eEventDestinationDefinition_MatchingEventTypes})
-var sEventDestinationDefinition_SnsDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SnsDestination", ID: &iSnsDestination, Members: &mSnsDestination, Type: smithy.ShapeTypeStructure, Ext: &eEventDestinationDefinition_SnsDestination})
-var s_EventDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventDestinations, Members: &m_EventDestinations, Type: smithy.ShapeTypeList, Ext: &e_EventDestinations})
-var s_EventDestinations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventDestination, Members: &mEventDestination, Type: smithy.ShapeTypeStructure, Ext: &e_EventDestinations_member})
-var sEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &eEventType})
-var sEventType_INITIATED_CALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INITIATED_CALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_INITIATED_CALL})
-var sEventType_RINGING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RINGING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_RINGING})
-var sEventType_ANSWERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANSWERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_ANSWERED})
-var sEventType_COMPLETED_CALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED_CALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_COMPLETED_CALL})
-var sEventType_BUSY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUSY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_BUSY})
-var sEventType_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_FAILED})
-var sEventType_NO_ANSWER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_ANSWER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEventType_NO_ANSWER})
-var s_EventTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventTypes, Members: &m_EventTypes, Type: smithy.ShapeTypeList, Ext: &e_EventTypes})
-var s_EventTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEventType, Members: &mEventType, Type: smithy.ShapeTypeEnum, Ext: &e_EventTypes_member})
-var sInternalServiceErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceErrorException, Members: &mInternalServiceErrorException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceErrorException})
-var sInternalServiceErrorException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalServiceErrorException_Message})
-var sKinesisFirehoseDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKinesisFirehoseDestination, Members: &mKinesisFirehoseDestination, Type: smithy.ShapeTypeStructure, Ext: &eKinesisFirehoseDestination})
-var sKinesisFirehoseDestination_DeliveryStreamArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStreamArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eKinesisFirehoseDestination_DeliveryStreamArn})
-var sKinesisFirehoseDestination_IamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IamRoleArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eKinesisFirehoseDestination_IamRoleArn})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var s_NextTokenString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextTokenString, Type: smithy.ShapeTypeString, Ext: &e_NextTokenString})
-var s_NonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_Message})
-var sPlainTextMessageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlainTextMessageType, Members: &mPlainTextMessageType, Type: smithy.ShapeTypeStructure, Ext: &ePlainTextMessageType})
-var sPlainTextMessageType_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePlainTextMessageType_LanguageCode})
-var sPlainTextMessageType_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePlainTextMessageType_Text})
-var sPlainTextMessageType_VoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &ePlainTextMessageType_VoiceId})
-var sSnsDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSnsDestination, Members: &mSnsDestination, Type: smithy.ShapeTypeStructure, Ext: &eSnsDestination})
-var sSnsDestination_TopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopicArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSnsDestination_TopicArn})
-var sSSMLMessageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSSMLMessageType, Members: &mSSMLMessageType, Type: smithy.ShapeTypeStructure, Ext: &eSSMLMessageType})
-var sSSMLMessageType_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSSMLMessageType_LanguageCode})
-var sSSMLMessageType_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSSMLMessageType_Text})
-var sSSMLMessageType_VoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VoiceId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSSMLMessageType_VoiceId})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_Message})
-var sVoiceMessageContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVoiceMessageContent, Members: &mVoiceMessageContent, Type: smithy.ShapeTypeStructure, Ext: &eVoiceMessageContent})
-var sVoiceMessageContent_CallInstructionsMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallInstructionsMessage", ID: &iCallInstructionsMessageType, Members: &mCallInstructionsMessageType, Type: smithy.ShapeTypeStructure, Ext: &eVoiceMessageContent_CallInstructionsMessage})
-var sVoiceMessageContent_PlainTextMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlainTextMessage", ID: &iPlainTextMessageType, Members: &mPlainTextMessageType, Type: smithy.ShapeTypeStructure, Ext: &eVoiceMessageContent_PlainTextMessage})
-var sVoiceMessageContent_SSMLMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSMLMessage", ID: &iSSMLMessageType, Members: &mSSMLMessageType, Type: smithy.ShapeTypeStructure, Ext: &eVoiceMessageContent_SSMLMessage})
-var s_WordCharactersWithDelimiters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WordCharactersWithDelimiters, Type: smithy.ShapeTypeString, Ext: &e_WordCharactersWithDelimiters})
-var sCreateConfigurationSetEventDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConfigurationSetEventDestinationRequest, Members: &mCreateConfigurationSetEventDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetEventDestinationRequest})
-var sCreateConfigurationSetEventDestinationRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i___string, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eCreateConfigurationSetEventDestinationRequest_ConfigurationSetName})
-var sCreateConfigurationSetEventDestinationRequest_EventDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDestination", ID: &iEventDestinationDefinition, Members: &mEventDestinationDefinition, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetEventDestinationRequest_EventDestination})
-var sCreateConfigurationSetEventDestinationRequest_EventDestinationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDestinationName", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eCreateConfigurationSetEventDestinationRequest_EventDestinationName})
-var sCreateConfigurationSetEventDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConfigurationSetEventDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetEventDestinationResponse})
-var sCreateConfigurationSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConfigurationSetRequest, Members: &mCreateConfigurationSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetRequest})
-var sCreateConfigurationSetRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_WordCharactersWithDelimiters, Type: smithy.ShapeTypeString, Ext: &eCreateConfigurationSetRequest_ConfigurationSetName})
-var sCreateConfigurationSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConfigurationSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateConfigurationSetResponse})
-var sDeleteConfigurationSetEventDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConfigurationSetEventDestinationRequest, Members: &mDeleteConfigurationSetEventDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConfigurationSetEventDestinationRequest})
-var sDeleteConfigurationSetEventDestinationRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i___string, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eDeleteConfigurationSetEventDestinationRequest_ConfigurationSetName})
-var sDeleteConfigurationSetEventDestinationRequest_EventDestinationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDestinationName", ID: &i___string, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eDeleteConfigurationSetEventDestinationRequest_EventDestinationName})
-var sDeleteConfigurationSetEventDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConfigurationSetEventDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConfigurationSetEventDestinationResponse})
-var sDeleteConfigurationSetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConfigurationSetRequest, Members: &mDeleteConfigurationSetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConfigurationSetRequest})
-var sDeleteConfigurationSetRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i___string, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eDeleteConfigurationSetRequest_ConfigurationSetName})
-var sDeleteConfigurationSetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConfigurationSetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConfigurationSetResponse})
-var sGetConfigurationSetEventDestinationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConfigurationSetEventDestinationsRequest, Members: &mGetConfigurationSetEventDestinationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetConfigurationSetEventDestinationsRequest})
-var sGetConfigurationSetEventDestinationsRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i___string, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eGetConfigurationSetEventDestinationsRequest_ConfigurationSetName})
-var sGetConfigurationSetEventDestinationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConfigurationSetEventDestinationsResponse, Members: &mGetConfigurationSetEventDestinationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetConfigurationSetEventDestinationsResponse})
-var sGetConfigurationSetEventDestinationsResponse_EventDestinations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDestinations", ID: &i_EventDestinations, Members: &m_EventDestinations, Type: smithy.ShapeTypeList, Ext: &eGetConfigurationSetEventDestinationsResponse_EventDestinations})
-var sListConfigurationSetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConfigurationSetsRequest, Members: &mListConfigurationSetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListConfigurationSetsRequest})
-var sListConfigurationSetsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i___string, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eListConfigurationSetsRequest_NextToken})
-var sListConfigurationSetsRequest_PageSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageSize", ID: &i___string, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eListConfigurationSetsRequest_PageSize})
-var sListConfigurationSetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConfigurationSetsResponse, Members: &mListConfigurationSetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListConfigurationSetsResponse})
-var sListConfigurationSetsResponse_ConfigurationSets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSets", ID: &i_ConfigurationSets, Members: &m_ConfigurationSets, Type: smithy.ShapeTypeList, Ext: &eListConfigurationSetsResponse_ConfigurationSets})
-var sListConfigurationSetsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextTokenString, Type: smithy.ShapeTypeString, Ext: &eListConfigurationSetsResponse_NextToken})
-var sSendVoiceMessageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendVoiceMessageRequest, Members: &mSendVoiceMessageRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendVoiceMessageRequest})
-var sSendVoiceMessageRequest_CallerId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallerId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSendVoiceMessageRequest_CallerId})
-var sSendVoiceMessageRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i_WordCharactersWithDelimiters, Type: smithy.ShapeTypeString, Ext: &eSendVoiceMessageRequest_ConfigurationSetName})
-var sSendVoiceMessageRequest_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &iVoiceMessageContent, Members: &mVoiceMessageContent, Type: smithy.ShapeTypeStructure, Ext: &eSendVoiceMessageRequest_Content})
-var sSendVoiceMessageRequest_DestinationPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationPhoneNumber", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSendVoiceMessageRequest_DestinationPhoneNumber})
-var sSendVoiceMessageRequest_OriginationPhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginationPhoneNumber", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eSendVoiceMessageRequest_OriginationPhoneNumber})
-var sSendVoiceMessageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendVoiceMessageResponse, Members: &mSendVoiceMessageResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendVoiceMessageResponse})
-var sSendVoiceMessageResponse_MessageId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MessageId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSendVoiceMessageResponse_MessageId})
-var sUpdateConfigurationSetEventDestinationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConfigurationSetEventDestinationRequest, Members: &mUpdateConfigurationSetEventDestinationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConfigurationSetEventDestinationRequest})
-var sUpdateConfigurationSetEventDestinationRequest_ConfigurationSetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSetName", ID: &i___string, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eUpdateConfigurationSetEventDestinationRequest_ConfigurationSetName})
-var sUpdateConfigurationSetEventDestinationRequest_EventDestination = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDestination", ID: &iEventDestinationDefinition, Members: &mEventDestinationDefinition, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConfigurationSetEventDestinationRequest_EventDestination})
-var sUpdateConfigurationSetEventDestinationRequest_EventDestinationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventDestinationName", ID: &i___string, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eUpdateConfigurationSetEventDestinationRequest_EventDestinationName})
-var sUpdateConfigurationSetEventDestinationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateConfigurationSetEventDestinationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateConfigurationSetEventDestinationResponse})
+var s7FNA = s(&i7FNA, nil, &t1, kO, &e7FNA)
+var sGfUn = s(&iGfUn, nil, &t2, kO, &eGfUn)
+var sn5re = s(&in5re, nil, &t3, kO, &en5re)
+var sYNbL = s(&iYNbL, nil, &t4, kO, &eYNbL)
+var srICU = s(&irICU, nil, &t5, kO, &erICU)
+var sD6Wb = s(&iD6Wb, nil, &t6, kO, &eD6Wb)
+var sILTl = s(&iILTl, nil, &t7, kO, &eILTl)
+var s9Fv0 = s(&i9Fv0, nil, &t8, kO, &e9Fv0)
+var sec46 = s(&iec46, nil, nil, kV, &eec46)
+var soC68 = s(&ioC68, nil, nil, ks, &eoC68)
+var sv1yG = s(&iv1yG, &mv1yG, &t9, kT, &ev1yG)
+var sbcPK = f("Message", &iLdlk, nil, nil, ks, &ebcPK)
+var sfMKj = s(&ifMKj, &mfMKj, &t10, kT, &efMKj)
+var sAEtf = f("Message", &iLdlk, nil, nil, ks, &eAEtf)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sHJHs = s(&iHJHs, &mHJHs, nil, kT, &eHJHs)
+var sGIM3 = f("Text", &i5PaG, nil, nil, ks, &eGIM3)
+var sbqg9 = s(&ibqg9, &mbqg9, nil, kT, &ebqg9)
+var sY8tp = f("IamRoleArn", &iLdlk, nil, nil, ks, &eY8tp)
+var shAlW = f("LogGroupArn", &iLdlk, nil, nil, ks, &ehAlW)
+var sXEO2 = s(&iXEO2, &mXEO2, nil, kL, &eXEO2)
+var s2jAI = f("member", &ib9e8, nil, nil, ks, &e2jAI)
+var sYKp9 = s(&iYKp9, &mYKp9, nil, kT, &eYKp9)
+var sXTUR = f("CloudWatchLogsDestination", &ibqg9, &mbqg9, nil, kT, &eXTUR)
+var s2SwQ = f("Enabled", &iQ92R, nil, nil, kz, &e2SwQ)
+var szlTO = f("KinesisFirehoseDestination", &inxab, &mnxab, nil, kT, &ezlTO)
+var sW5bT = f("MatchingEventTypes", &iSzWL, &mSzWL, nil, kL, &eW5bT)
+var s0anH = f("Name", &iLdlk, nil, nil, ks, &e0anH)
+var sKGc9 = f("SnsDestination", &izEZe, &mzEZe, nil, kT, &eKGc9)
+var sqhN0 = s(&iqhN0, &mqhN0, nil, kT, &eqhN0)
+var sqqys = f("CloudWatchLogsDestination", &ibqg9, &mbqg9, nil, kT, &eqqys)
+var senbA = f("Enabled", &iQ92R, nil, nil, kz, &eenbA)
+var sj93J = f("KinesisFirehoseDestination", &inxab, &mnxab, nil, kT, &ej93J)
+var sscGM = f("MatchingEventTypes", &iSzWL, &mSzWL, nil, kL, &escGM)
+var s6tCs = f("SnsDestination", &izEZe, &mzEZe, nil, kT, &e6tCs)
+var sOQYR = s(&iOQYR, &mOQYR, nil, kL, &eOQYR)
+var sByyZ = f("member", &iYKp9, &mYKp9, nil, kT, &eByyZ)
+var sTc7z = s(&iTc7z, &mTc7z, nil, ke, &eTc7z)
+var ssQL8 = f("INITIATED_CALL", &pUnit, nil, nil, kT, &esQL8)
+var sIxJ4 = f("RINGING", &pUnit, nil, nil, kT, &eIxJ4)
+var snxvM = f("ANSWERED", &pUnit, nil, nil, kT, &enxvM)
+var soDLe = f("COMPLETED_CALL", &pUnit, nil, nil, kT, &eoDLe)
+var sMiSY = f("BUSY", &pUnit, nil, nil, kT, &eMiSY)
+var sRbuO = f("FAILED", &pUnit, nil, nil, kT, &eRbuO)
+var sPG6R = f("NO_ANSWER", &pUnit, nil, nil, kT, &ePG6R)
+var sSzWL = s(&iSzWL, &mSzWL, nil, kL, &eSzWL)
+var sIjKU = f("member", &iTc7z, &mTc7z, nil, ke, &eIjKU)
+var soRfl = s(&ioRfl, &moRfl, &t11, kT, &eoRfl)
+var stzui = f("Message", &iLdlk, nil, nil, ks, &etzui)
+var snxab = s(&inxab, &mnxab, nil, kT, &enxab)
+var sKuOG = f("DeliveryStreamArn", &iLdlk, nil, nil, ks, &eKuOG)
+var smSLD = f("IamRoleArn", &iLdlk, nil, nil, ks, &emSLD)
+var seC8n = s(&ieC8n, &meC8n, &t12, kT, &eeC8n)
+var sSrIW = f("Message", &iLdlk, nil, nil, ks, &eSrIW)
+var sRQnM = s(&iRQnM, nil, nil, ks, &eRQnM)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var soXX2 = s(&ioXX2, &moXX2, &t13, kT, &eoXX2)
+var sXmQ2 = f("Message", &iLdlk, nil, nil, ks, &eXmQ2)
+var sNoFv = s(&iNoFv, &mNoFv, nil, kT, &eNoFv)
+var szI1R = f("LanguageCode", &iLdlk, nil, nil, ks, &ezI1R)
+var sFiNz = f("Text", &i5PaG, nil, nil, ks, &eFiNz)
+var s2m7v = f("VoiceId", &iLdlk, nil, nil, ks, &e2m7v)
+var szEZe = s(&izEZe, &mzEZe, nil, kT, &ezEZe)
+var sjTxm = f("TopicArn", &iLdlk, nil, nil, ks, &ejTxm)
+var s2aFx = s(&i2aFx, &m2aFx, nil, kT, &e2aFx)
+var slZDg = f("LanguageCode", &iLdlk, nil, nil, ks, &elZDg)
+var soUZi = f("Text", &i5PaG, nil, nil, ks, &eoUZi)
+var stl7a = f("VoiceId", &iLdlk, nil, nil, ks, &etl7a)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var srBxz = s(&irBxz, &mrBxz, &t14, kT, &erBxz)
+var suCcj = f("Message", &iLdlk, nil, nil, ks, &euCcj)
+var sZD0S = s(&iZD0S, &mZD0S, nil, kT, &eZD0S)
+var shCFB = f("CallInstructionsMessage", &iHJHs, &mHJHs, nil, kT, &ehCFB)
+var sOWCj = f("PlainTextMessage", &iNoFv, &mNoFv, nil, kT, &eOWCj)
+var s79lR = f("SSMLMessage", &i2aFx, &m2aFx, nil, kT, &e79lR)
+var sb9e8 = s(&ib9e8, nil, nil, ks, &eb9e8)
+var ssZQ9 = s(&isZQ9, &msZQ9, nil, kT, &esZQ9)
+var sEra4 = f("ConfigurationSetName", &ioC68, nil, &t15, ks, &eEra4)
+var s4oX8 = f("EventDestination", &iqhN0, &mqhN0, nil, kT, &e4oX8)
+var sVWzW = f("EventDestinationName", &i5PaG, nil, nil, ks, &eVWzW)
+var sdoXJ = s(&idoXJ, nil, nil, kT, &edoXJ)
+var sQKa5 = s(&iQKa5, &mQKa5, nil, kT, &eQKa5)
+var shsEr = f("ConfigurationSetName", &ib9e8, nil, nil, ks, &ehsEr)
+var s2lKI = s(&i2lKI, nil, nil, kT, &e2lKI)
+var s9cAc = s(&i9cAc, &m9cAc, nil, kT, &e9cAc)
+var sHBqK = f("ConfigurationSetName", &ioC68, nil, &t15, ks, &eHBqK)
+var szkIL = f("EventDestinationName", &ioC68, nil, &t15, ks, &ezkIL)
+var sNbh6 = s(&iNbh6, nil, nil, kT, &eNbh6)
+var sjooB = s(&ijooB, &mjooB, nil, kT, &ejooB)
+var sRmcm = f("ConfigurationSetName", &ioC68, nil, &t15, ks, &eRmcm)
+var s89MH = s(&i89MH, nil, nil, kT, &e89MH)
+var sHhay = s(&iHhay, &mHhay, nil, kT, &eHhay)
+var sZdOA = f("ConfigurationSetName", &ioC68, nil, &t15, ks, &eZdOA)
+var s7zK3 = s(&i7zK3, &m7zK3, nil, kT, &e7zK3)
+var sVPhA = f("EventDestinations", &iOQYR, &mOQYR, nil, kL, &eVPhA)
+var sr0gv = s(&ir0gv, &mr0gv, nil, kT, &er0gv)
+var s4dQx = f("NextToken", &ioC68, nil, &t16, ks, &e4dQx)
+var spHAe = f("PageSize", &ioC68, nil, &t17, ks, &epHAe)
+var spDXN = s(&ipDXN, &mpDXN, nil, kT, &epDXN)
+var sGoE6 = f("ConfigurationSets", &iXEO2, &mXEO2, nil, kL, &eGoE6)
+var sIzPq = f("NextToken", &iRQnM, nil, nil, ks, &eIzPq)
+var szo99 = s(&izo99, &mzo99, nil, kT, &ezo99)
+var seD8w = f("CallerId", &iLdlk, nil, nil, ks, &eeD8w)
+var sun4l = f("ConfigurationSetName", &ib9e8, nil, nil, ks, &eun4l)
+var s3miF = f("Content", &iZD0S, &mZD0S, nil, kT, &e3miF)
+var srwVC = f("DestinationPhoneNumber", &i5PaG, nil, nil, ks, &erwVC)
+var sqa9i = f("OriginationPhoneNumber", &i5PaG, nil, nil, ks, &eqa9i)
+var sm7Kc = s(&im7Kc, &mm7Kc, nil, kT, &em7Kc)
+var sTabu = f("MessageId", &iLdlk, nil, nil, ks, &eTabu)
+var sjX4F = s(&ijX4F, &mjX4F, nil, kT, &ejX4F)
+var smBM9 = f("ConfigurationSetName", &ioC68, nil, &t15, ks, &emBM9)
+var sQd4g = f("EventDestination", &iqhN0, &mqhN0, nil, kT, &eQd4g)
+var swtX4 = f("EventDestinationName", &ioC68, nil, &t15, ks, &ewtX4)
+var s6oxy = s(&i6oxy, nil, nil, kT, &e6oxy)
 
-var CreateConfigurationSet = &sCreateConfigurationSet
+var CreateConfigurationSet = &s7FNA
 
-var CreateConfigurationSetEventDestination = &sCreateConfigurationSetEventDestination
+var CreateConfigurationSetEventDestination = &sGfUn
 
-var DeleteConfigurationSet = &sDeleteConfigurationSet
+var DeleteConfigurationSet = &sn5re
 
-var DeleteConfigurationSetEventDestination = &sDeleteConfigurationSetEventDestination
+var DeleteConfigurationSetEventDestination = &sYNbL
 
-var GetConfigurationSetEventDestinations = &sGetConfigurationSetEventDestinations
+var GetConfigurationSetEventDestinations = &srICU
 
-var ListConfigurationSets = &sListConfigurationSets
+var ListConfigurationSets = &sD6Wb
 
-var SendVoiceMessage = &sSendVoiceMessage
+var SendVoiceMessage = &sILTl
 
-var UpdateConfigurationSetEventDestination = &sUpdateConfigurationSetEventDestination
+var UpdateConfigurationSetEventDestination = &s9Fv0
 
-var _PinpointSMSVoice = &s_PinpointSMSVoice
+var _PinpointSMSVoice = &sec46
 
-var ___string = &s___string
+var ___string = &soC68
 
-var AlreadyExistsException = &sAlreadyExistsException
-var AlreadyExistsException_Message = &sAlreadyExistsException_Message
+var AlreadyExistsException = &sv1yG
+var AlreadyExistsException_Message = &sbcPK
 
-var BadRequestException = &sBadRequestException
-var BadRequestException_Message = &sBadRequestException_Message
+var BadRequestException = &sfMKj
+var BadRequestException_Message = &sAEtf
 
-var _Boolean = &s_Boolean
+var _Boolean = &sQ92R
 
-var CallInstructionsMessageType = &sCallInstructionsMessageType
-var CallInstructionsMessageType_Text = &sCallInstructionsMessageType_Text
+var CallInstructionsMessageType = &sHJHs
+var CallInstructionsMessageType_Text = &sGIM3
 
-var CloudWatchLogsDestination = &sCloudWatchLogsDestination
-var CloudWatchLogsDestination_IamRoleArn = &sCloudWatchLogsDestination_IamRoleArn
-var CloudWatchLogsDestination_LogGroupArn = &sCloudWatchLogsDestination_LogGroupArn
+var CloudWatchLogsDestination = &sbqg9
+var CloudWatchLogsDestination_IamRoleArn = &sY8tp
+var CloudWatchLogsDestination_LogGroupArn = &shAlW
 
-var _ConfigurationSets = &s_ConfigurationSets
-var _ConfigurationSets_member = &s_ConfigurationSets_member
+var _ConfigurationSets = &sXEO2
+var _ConfigurationSets_member = &s2jAI
 
-var EventDestination = &sEventDestination
-var EventDestination_CloudWatchLogsDestination = &sEventDestination_CloudWatchLogsDestination
-var EventDestination_Enabled = &sEventDestination_Enabled
-var EventDestination_KinesisFirehoseDestination = &sEventDestination_KinesisFirehoseDestination
-var EventDestination_MatchingEventTypes = &sEventDestination_MatchingEventTypes
-var EventDestination_Name = &sEventDestination_Name
-var EventDestination_SnsDestination = &sEventDestination_SnsDestination
+var EventDestination = &sYKp9
+var EventDestination_CloudWatchLogsDestination = &sXTUR
+var EventDestination_Enabled = &s2SwQ
+var EventDestination_KinesisFirehoseDestination = &szlTO
+var EventDestination_MatchingEventTypes = &sW5bT
+var EventDestination_Name = &s0anH
+var EventDestination_SnsDestination = &sKGc9
 
-var EventDestinationDefinition = &sEventDestinationDefinition
-var EventDestinationDefinition_CloudWatchLogsDestination = &sEventDestinationDefinition_CloudWatchLogsDestination
-var EventDestinationDefinition_Enabled = &sEventDestinationDefinition_Enabled
-var EventDestinationDefinition_KinesisFirehoseDestination = &sEventDestinationDefinition_KinesisFirehoseDestination
-var EventDestinationDefinition_MatchingEventTypes = &sEventDestinationDefinition_MatchingEventTypes
-var EventDestinationDefinition_SnsDestination = &sEventDestinationDefinition_SnsDestination
+var EventDestinationDefinition = &sqhN0
+var EventDestinationDefinition_CloudWatchLogsDestination = &sqqys
+var EventDestinationDefinition_Enabled = &senbA
+var EventDestinationDefinition_KinesisFirehoseDestination = &sj93J
+var EventDestinationDefinition_MatchingEventTypes = &sscGM
+var EventDestinationDefinition_SnsDestination = &s6tCs
 
-var _EventDestinations = &s_EventDestinations
-var _EventDestinations_member = &s_EventDestinations_member
+var _EventDestinations = &sOQYR
+var _EventDestinations_member = &sByyZ
 
-var EventType = &sEventType
-var EventType_INITIATED_CALL = &sEventType_INITIATED_CALL
-var EventType_RINGING = &sEventType_RINGING
-var EventType_ANSWERED = &sEventType_ANSWERED
-var EventType_COMPLETED_CALL = &sEventType_COMPLETED_CALL
-var EventType_BUSY = &sEventType_BUSY
-var EventType_FAILED = &sEventType_FAILED
-var EventType_NO_ANSWER = &sEventType_NO_ANSWER
+var EventType = &sTc7z
+var EventType_INITIATED_CALL = &ssQL8
+var EventType_RINGING = &sIxJ4
+var EventType_ANSWERED = &snxvM
+var EventType_COMPLETED_CALL = &soDLe
+var EventType_BUSY = &sMiSY
+var EventType_FAILED = &sRbuO
+var EventType_NO_ANSWER = &sPG6R
 
-var _EventTypes = &s_EventTypes
-var _EventTypes_member = &s_EventTypes_member
+var _EventTypes = &sSzWL
+var _EventTypes_member = &sIjKU
 
-var InternalServiceErrorException = &sInternalServiceErrorException
-var InternalServiceErrorException_Message = &sInternalServiceErrorException_Message
+var InternalServiceErrorException = &soRfl
+var InternalServiceErrorException_Message = &stzui
 
-var KinesisFirehoseDestination = &sKinesisFirehoseDestination
-var KinesisFirehoseDestination_DeliveryStreamArn = &sKinesisFirehoseDestination_DeliveryStreamArn
-var KinesisFirehoseDestination_IamRoleArn = &sKinesisFirehoseDestination_IamRoleArn
+var KinesisFirehoseDestination = &snxab
+var KinesisFirehoseDestination_DeliveryStreamArn = &sKuOG
+var KinesisFirehoseDestination_IamRoleArn = &smSLD
 
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
 
-var _NextTokenString = &s_NextTokenString
+var _NextTokenString = &sRQnM
 
-var _NonEmptyString = &s_NonEmptyString
+var _NonEmptyString = &s5PaG
 
-var NotFoundException = &sNotFoundException
-var NotFoundException_Message = &sNotFoundException_Message
+var NotFoundException = &soXX2
+var NotFoundException_Message = &sXmQ2
 
-var PlainTextMessageType = &sPlainTextMessageType
-var PlainTextMessageType_LanguageCode = &sPlainTextMessageType_LanguageCode
-var PlainTextMessageType_Text = &sPlainTextMessageType_Text
-var PlainTextMessageType_VoiceId = &sPlainTextMessageType_VoiceId
+var PlainTextMessageType = &sNoFv
+var PlainTextMessageType_LanguageCode = &szI1R
+var PlainTextMessageType_Text = &sFiNz
+var PlainTextMessageType_VoiceId = &s2m7v
 
-var SnsDestination = &sSnsDestination
-var SnsDestination_TopicArn = &sSnsDestination_TopicArn
+var SnsDestination = &szEZe
+var SnsDestination_TopicArn = &sjTxm
 
-var SSMLMessageType = &sSSMLMessageType
-var SSMLMessageType_LanguageCode = &sSSMLMessageType_LanguageCode
-var SSMLMessageType_Text = &sSSMLMessageType_Text
-var SSMLMessageType_VoiceId = &sSSMLMessageType_VoiceId
+var SSMLMessageType = &s2aFx
+var SSMLMessageType_LanguageCode = &slZDg
+var SSMLMessageType_Text = &soUZi
+var SSMLMessageType_VoiceId = &stl7a
 
-var _String = &s_String
+var _String = &sLdlk
 
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_Message = &sTooManyRequestsException_Message
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_Message = &suCcj
 
-var VoiceMessageContent = &sVoiceMessageContent
-var VoiceMessageContent_CallInstructionsMessage = &sVoiceMessageContent_CallInstructionsMessage
-var VoiceMessageContent_PlainTextMessage = &sVoiceMessageContent_PlainTextMessage
-var VoiceMessageContent_SSMLMessage = &sVoiceMessageContent_SSMLMessage
+var VoiceMessageContent = &sZD0S
+var VoiceMessageContent_CallInstructionsMessage = &shCFB
+var VoiceMessageContent_PlainTextMessage = &sOWCj
+var VoiceMessageContent_SSMLMessage = &s79lR
 
-var _WordCharactersWithDelimiters = &s_WordCharactersWithDelimiters
+var _WordCharactersWithDelimiters = &sb9e8
 
-var CreateConfigurationSetEventDestinationRequest = &sCreateConfigurationSetEventDestinationRequest
-var CreateConfigurationSetEventDestinationRequest_ConfigurationSetName = &sCreateConfigurationSetEventDestinationRequest_ConfigurationSetName
-var CreateConfigurationSetEventDestinationRequest_EventDestination = &sCreateConfigurationSetEventDestinationRequest_EventDestination
-var CreateConfigurationSetEventDestinationRequest_EventDestinationName = &sCreateConfigurationSetEventDestinationRequest_EventDestinationName
+var CreateConfigurationSetEventDestinationRequest = &ssZQ9
+var CreateConfigurationSetEventDestinationRequest_ConfigurationSetName = &sEra4
+var CreateConfigurationSetEventDestinationRequest_EventDestination = &s4oX8
+var CreateConfigurationSetEventDestinationRequest_EventDestinationName = &sVWzW
 
-var CreateConfigurationSetEventDestinationResponse = &sCreateConfigurationSetEventDestinationResponse
+var CreateConfigurationSetEventDestinationResponse = &sdoXJ
 
-var CreateConfigurationSetRequest = &sCreateConfigurationSetRequest
-var CreateConfigurationSetRequest_ConfigurationSetName = &sCreateConfigurationSetRequest_ConfigurationSetName
+var CreateConfigurationSetRequest = &sQKa5
+var CreateConfigurationSetRequest_ConfigurationSetName = &shsEr
 
-var CreateConfigurationSetResponse = &sCreateConfigurationSetResponse
+var CreateConfigurationSetResponse = &s2lKI
 
-var DeleteConfigurationSetEventDestinationRequest = &sDeleteConfigurationSetEventDestinationRequest
-var DeleteConfigurationSetEventDestinationRequest_ConfigurationSetName = &sDeleteConfigurationSetEventDestinationRequest_ConfigurationSetName
-var DeleteConfigurationSetEventDestinationRequest_EventDestinationName = &sDeleteConfigurationSetEventDestinationRequest_EventDestinationName
+var DeleteConfigurationSetEventDestinationRequest = &s9cAc
+var DeleteConfigurationSetEventDestinationRequest_ConfigurationSetName = &sHBqK
+var DeleteConfigurationSetEventDestinationRequest_EventDestinationName = &szkIL
 
-var DeleteConfigurationSetEventDestinationResponse = &sDeleteConfigurationSetEventDestinationResponse
+var DeleteConfigurationSetEventDestinationResponse = &sNbh6
 
-var DeleteConfigurationSetRequest = &sDeleteConfigurationSetRequest
-var DeleteConfigurationSetRequest_ConfigurationSetName = &sDeleteConfigurationSetRequest_ConfigurationSetName
+var DeleteConfigurationSetRequest = &sjooB
+var DeleteConfigurationSetRequest_ConfigurationSetName = &sRmcm
 
-var DeleteConfigurationSetResponse = &sDeleteConfigurationSetResponse
+var DeleteConfigurationSetResponse = &s89MH
 
-var GetConfigurationSetEventDestinationsRequest = &sGetConfigurationSetEventDestinationsRequest
-var GetConfigurationSetEventDestinationsRequest_ConfigurationSetName = &sGetConfigurationSetEventDestinationsRequest_ConfigurationSetName
+var GetConfigurationSetEventDestinationsRequest = &sHhay
+var GetConfigurationSetEventDestinationsRequest_ConfigurationSetName = &sZdOA
 
-var GetConfigurationSetEventDestinationsResponse = &sGetConfigurationSetEventDestinationsResponse
-var GetConfigurationSetEventDestinationsResponse_EventDestinations = &sGetConfigurationSetEventDestinationsResponse_EventDestinations
+var GetConfigurationSetEventDestinationsResponse = &s7zK3
+var GetConfigurationSetEventDestinationsResponse_EventDestinations = &sVPhA
 
-var ListConfigurationSetsRequest = &sListConfigurationSetsRequest
-var ListConfigurationSetsRequest_NextToken = &sListConfigurationSetsRequest_NextToken
-var ListConfigurationSetsRequest_PageSize = &sListConfigurationSetsRequest_PageSize
+var ListConfigurationSetsRequest = &sr0gv
+var ListConfigurationSetsRequest_NextToken = &s4dQx
+var ListConfigurationSetsRequest_PageSize = &spHAe
 
-var ListConfigurationSetsResponse = &sListConfigurationSetsResponse
-var ListConfigurationSetsResponse_ConfigurationSets = &sListConfigurationSetsResponse_ConfigurationSets
-var ListConfigurationSetsResponse_NextToken = &sListConfigurationSetsResponse_NextToken
+var ListConfigurationSetsResponse = &spDXN
+var ListConfigurationSetsResponse_ConfigurationSets = &sGoE6
+var ListConfigurationSetsResponse_NextToken = &sIzPq
 
-var SendVoiceMessageRequest = &sSendVoiceMessageRequest
-var SendVoiceMessageRequest_CallerId = &sSendVoiceMessageRequest_CallerId
-var SendVoiceMessageRequest_ConfigurationSetName = &sSendVoiceMessageRequest_ConfigurationSetName
-var SendVoiceMessageRequest_Content = &sSendVoiceMessageRequest_Content
-var SendVoiceMessageRequest_DestinationPhoneNumber = &sSendVoiceMessageRequest_DestinationPhoneNumber
-var SendVoiceMessageRequest_OriginationPhoneNumber = &sSendVoiceMessageRequest_OriginationPhoneNumber
+var SendVoiceMessageRequest = &szo99
+var SendVoiceMessageRequest_CallerId = &seD8w
+var SendVoiceMessageRequest_ConfigurationSetName = &sun4l
+var SendVoiceMessageRequest_Content = &s3miF
+var SendVoiceMessageRequest_DestinationPhoneNumber = &srwVC
+var SendVoiceMessageRequest_OriginationPhoneNumber = &sqa9i
 
-var SendVoiceMessageResponse = &sSendVoiceMessageResponse
-var SendVoiceMessageResponse_MessageId = &sSendVoiceMessageResponse_MessageId
+var SendVoiceMessageResponse = &sm7Kc
+var SendVoiceMessageResponse_MessageId = &sTabu
 
-var UpdateConfigurationSetEventDestinationRequest = &sUpdateConfigurationSetEventDestinationRequest
-var UpdateConfigurationSetEventDestinationRequest_ConfigurationSetName = &sUpdateConfigurationSetEventDestinationRequest_ConfigurationSetName
-var UpdateConfigurationSetEventDestinationRequest_EventDestination = &sUpdateConfigurationSetEventDestinationRequest_EventDestination
-var UpdateConfigurationSetEventDestinationRequest_EventDestinationName = &sUpdateConfigurationSetEventDestinationRequest_EventDestinationName
+var UpdateConfigurationSetEventDestinationRequest = &sjX4F
+var UpdateConfigurationSetEventDestinationRequest_ConfigurationSetName = &smBM9
+var UpdateConfigurationSetEventDestinationRequest_EventDestination = &sQd4g
+var UpdateConfigurationSetEventDestinationRequest_EventDestinationName = &swtX4
 
-var UpdateConfigurationSetEventDestinationResponse = &sUpdateConfigurationSetEventDestinationResponse
+var UpdateConfigurationSetEventDestinationResponse = &s6oxy
 
-var PinpointSMSVoice = &smithy.ServiceSchema{Schema: &s_PinpointSMSVoice, Version: "2018-09-05"}
+var PinpointSMSVoice = &smithy.ServiceSchema{Schema: &sec46, Version: "2018-09-05"}

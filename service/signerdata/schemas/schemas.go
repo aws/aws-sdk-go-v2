@@ -7,153 +7,157 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetRevocationStatus                           smithy.SchemaExtensions
-	e_SignerDataPlane                              smithy.SchemaExtensions
-	eAccessDeniedException                         smithy.SchemaExtensions
-	eAccessDeniedException_message                 smithy.SchemaExtensions
-	eAccessDeniedException_code                    smithy.SchemaExtensions
-	e_Arn                                          smithy.SchemaExtensions
-	e_CertificateHash                              smithy.SchemaExtensions
-	e_CertificateHashes                            smithy.SchemaExtensions
-	e_CertificateHashes_member                     smithy.SchemaExtensions
-	eInternalServiceErrorException                 smithy.SchemaExtensions
-	eInternalServiceErrorException_message         smithy.SchemaExtensions
-	eInternalServiceErrorException_code            smithy.SchemaExtensions
-	e_PlatformId                                   smithy.SchemaExtensions
-	e_RevokedEntities                              smithy.SchemaExtensions
-	e_RevokedEntities_member                       smithy.SchemaExtensions
-	e_RevokedEntity                                smithy.SchemaExtensions
-	eTooManyRequestsException                      smithy.SchemaExtensions
-	eTooManyRequestsException_message              smithy.SchemaExtensions
-	eTooManyRequestsException_code                 smithy.SchemaExtensions
-	eValidationException                           smithy.SchemaExtensions
-	eValidationException_message                   smithy.SchemaExtensions
-	eValidationException_code                      smithy.SchemaExtensions
-	eGetRevocationStatusRequest                    smithy.SchemaExtensions
-	eGetRevocationStatusRequest_signatureTimestamp smithy.SchemaExtensions
-	eGetRevocationStatusRequest_platformId         smithy.SchemaExtensions
-	eGetRevocationStatusRequest_profileVersionArn  smithy.SchemaExtensions
-	eGetRevocationStatusRequest_jobArn             smithy.SchemaExtensions
-	eGetRevocationStatusRequest_certificateHashes  smithy.SchemaExtensions
-	eGetRevocationStatusResponse                   smithy.SchemaExtensions
-	eGetRevocationStatusResponse_revokedEntities   smithy.SchemaExtensions
+const ns = "com.amazonaws.signerdata"
+
+const (
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iGetRevocationStatus           = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "GetRevocationStatus"}
-	i_SignerDataPlane              = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "SignerDataPlane"}
-	iAccessDeniedException         = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "AccessDeniedException"}
-	i_Arn                          = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "Arn"}
-	i_CertificateHash              = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "CertificateHash"}
-	i_CertificateHashes            = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "CertificateHashes"}
-	iInternalServiceErrorException = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "InternalServiceErrorException"}
-	i_PlatformId                   = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "PlatformId"}
-	i_RevokedEntities              = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "RevokedEntities"}
-	i_RevokedEntity                = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "RevokedEntity"}
-	iTooManyRequestsException      = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "TooManyRequestsException"}
-	iValidationException           = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "ValidationException"}
-	iGetRevocationStatusRequest    = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "GetRevocationStatusRequest"}
-	iGetRevocationStatusResponse   = smithy.ShapeName{Namespace: "com.amazonaws.signerdata", Name: "GetRevocationStatusResponse"}
-	pString                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pTimestamp                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eTvo3,
+	e79RM,
+	erhKV, eeVOu, exMAA,
+	ec9eP,
+	ebdtw,
+	e56HT, ecEfP,
+	eoRfl, eFVzU, euC5H,
+	eTMS6,
+	eikAc, e0D6K,
+	ewYYo,
+	erBxz, eYs1K, eGn2r,
+	eOfYK, eCVAt, eTOgZ,
+	ehHVX, eaTGY, ehE8S, e1f76, e64ck, erIse,
+	eKFm3, efXkz smithy.SchemaExtensions
+
+var iTvo3 = n("GetRevocationStatus")
+var i79RM = n("SignerDataPlane")
+var irhKV = n("AccessDeniedException")
+var ic9eP = n("Arn")
+var ibdtw = n("CertificateHash")
+var i56HT = n("CertificateHashes")
+var ioRfl = n("InternalServiceErrorException")
+var iTMS6 = n("PlatformId")
+var iikAc = n("RevokedEntities")
+var iwYYo = n("RevokedEntity")
+var irBxz = n("TooManyRequestsException")
+var iOfYK = n("ValidationException")
+var ihHVX = n("GetRevocationStatusRequest")
+var iKFm3 = n("GetRevocationStatusResponse")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/revocations",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "signatureTimestamp"}}, DirectMask: 0x10}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "platformId"}}, DirectMask: 0x10}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "profileVersionArn"}}, DirectMask: 0x10}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobArn"}}, DirectMask: 0x10}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "certificateHashes"}}, DirectMask: 0x10}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "signatureTimestamp"}}, DirectMask: 0x10}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "platformId"}}, DirectMask: 0x10}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "profileVersionArn"}}, DirectMask: 0x10}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobArn"}}, DirectMask: 0x10}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "certificateHashes"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message, &sAccessDeniedException_code}}
-var m_CertificateHashes = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificateHashes_member}}
-var mInternalServiceErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceErrorException_message, &sInternalServiceErrorException_code}}
-var m_RevokedEntities = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevokedEntities_member}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_message, &sTooManyRequestsException_code}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_code}}
-var mGetRevocationStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRevocationStatusRequest_signatureTimestamp, &sGetRevocationStatusRequest_platformId, &sGetRevocationStatusRequest_profileVersionArn, &sGetRevocationStatusRequest_jobArn, &sGetRevocationStatusRequest_certificateHashes}}
-var mGetRevocationStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRevocationStatusResponse_revokedEntities}}
+var mrhKV = l(&seVOu, &sxMAA)
+var m56HT = l(&scEfP)
+var moRfl = l(&sFVzU, &suC5H)
+var mikAc = l(&s0D6K)
+var mrBxz = l(&sYs1K, &sGn2r)
+var mOfYK = l(&sCVAt, &sTOgZ)
+var mhHVX = l(&saTGY, &shE8S, &s1f76, &s64ck, &srIse)
+var mKFm3 = l(&sfXkz)
 
-var sGetRevocationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevocationStatus, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetRevocationStatus})
-var s_SignerDataPlane = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SignerDataPlane, Type: smithy.ShapeTypeService, Ext: &e_SignerDataPlane})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccessDeniedException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_code})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_CertificateHash = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateHash, Type: smithy.ShapeTypeString, Ext: &e_CertificateHash})
-var s_CertificateHashes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateHashes, Members: &m_CertificateHashes, Type: smithy.ShapeTypeList, Ext: &e_CertificateHashes})
-var s_CertificateHashes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CertificateHash, Type: smithy.ShapeTypeString, Ext: &e_CertificateHashes_member})
-var sInternalServiceErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceErrorException, Members: &mInternalServiceErrorException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceErrorException})
-var sInternalServiceErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServiceErrorException_message})
-var sInternalServiceErrorException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServiceErrorException_code})
-var s_PlatformId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlatformId, Type: smithy.ShapeTypeString, Ext: &e_PlatformId})
-var s_RevokedEntities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevokedEntities, Members: &m_RevokedEntities, Type: smithy.ShapeTypeList, Ext: &e_RevokedEntities})
-var s_RevokedEntities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RevokedEntity, Type: smithy.ShapeTypeString, Ext: &e_RevokedEntities_member})
-var s_RevokedEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevokedEntity, Type: smithy.ShapeTypeString, Ext: &e_RevokedEntity})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_message})
-var sTooManyRequestsException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_code})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_code})
-var sGetRevocationStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevocationStatusRequest, Members: &mGetRevocationStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRevocationStatusRequest})
-var sGetRevocationStatusRequest_signatureTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signatureTimestamp", ID: &pTimestamp, Traits: &t5, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRevocationStatusRequest_signatureTimestamp})
-var sGetRevocationStatusRequest_platformId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "platformId", ID: &i_PlatformId, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &eGetRevocationStatusRequest_platformId})
-var sGetRevocationStatusRequest_profileVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profileVersionArn", ID: &i_Arn, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &eGetRevocationStatusRequest_profileVersionArn})
-var sGetRevocationStatusRequest_jobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobArn", ID: &i_Arn, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &eGetRevocationStatusRequest_jobArn})
-var sGetRevocationStatusRequest_certificateHashes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "certificateHashes", ID: &i_CertificateHashes, Members: &m_CertificateHashes, Traits: &t9, Type: smithy.ShapeTypeList, Ext: &eGetRevocationStatusRequest_certificateHashes})
-var sGetRevocationStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRevocationStatusResponse, Members: &mGetRevocationStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRevocationStatusResponse})
-var sGetRevocationStatusResponse_revokedEntities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revokedEntities", ID: &i_RevokedEntities, Members: &m_RevokedEntities, Type: smithy.ShapeTypeList, Ext: &eGetRevocationStatusResponse_revokedEntities})
+var sTvo3 = s(&iTvo3, nil, &t1, kO, &eTvo3)
+var s79RM = s(&i79RM, nil, nil, kV, &e79RM)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sxMAA = f("code", &pString, nil, nil, ks, &exMAA)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sbdtw = s(&ibdtw, nil, nil, ks, &ebdtw)
+var s56HT = s(&i56HT, &m56HT, nil, kL, &e56HT)
+var scEfP = f("member", &ibdtw, nil, nil, ks, &ecEfP)
+var soRfl = s(&ioRfl, &moRfl, &t3, kT, &eoRfl)
+var sFVzU = f("message", &pString, nil, nil, ks, &eFVzU)
+var suC5H = f("code", &pString, nil, nil, ks, &euC5H)
+var sTMS6 = s(&iTMS6, nil, nil, ks, &eTMS6)
+var sikAc = s(&iikAc, &mikAc, nil, kL, &eikAc)
+var s0D6K = f("member", &iwYYo, nil, nil, ks, &e0D6K)
+var swYYo = s(&iwYYo, nil, nil, ks, &ewYYo)
+var srBxz = s(&irBxz, &mrBxz, &t4, kT, &erBxz)
+var sYs1K = f("message", &pString, nil, nil, ks, &eYs1K)
+var sGn2r = f("code", &pString, nil, nil, ks, &eGn2r)
+var sOfYK = s(&iOfYK, &mOfYK, &t5, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sTOgZ = f("code", &pString, nil, nil, ks, &eTOgZ)
+var shHVX = s(&ihHVX, &mhHVX, nil, kT, &ehHVX)
+var saTGY = f("signatureTimestamp", &pTimestamp, nil, &t6, kt, &eaTGY)
+var shE8S = f("platformId", &iTMS6, nil, &t7, ks, &ehE8S)
+var s1f76 = f("profileVersionArn", &ic9eP, nil, &t8, ks, &e1f76)
+var s64ck = f("jobArn", &ic9eP, nil, &t9, ks, &e64ck)
+var srIse = f("certificateHashes", &i56HT, &m56HT, &t10, kL, &erIse)
+var sKFm3 = s(&iKFm3, &mKFm3, nil, kT, &eKFm3)
+var sfXkz = f("revokedEntities", &iikAc, &mikAc, nil, kL, &efXkz)
 
-var GetRevocationStatus = &sGetRevocationStatus
+var GetRevocationStatus = &sTvo3
 
-var _SignerDataPlane = &s_SignerDataPlane
+var _SignerDataPlane = &s79RM
 
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-var AccessDeniedException_code = &sAccessDeniedException_code
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+var AccessDeniedException_code = &sxMAA
 
-var _Arn = &s_Arn
+var _Arn = &sc9eP
 
-var _CertificateHash = &s_CertificateHash
+var _CertificateHash = &sbdtw
 
-var _CertificateHashes = &s_CertificateHashes
-var _CertificateHashes_member = &s_CertificateHashes_member
+var _CertificateHashes = &s56HT
+var _CertificateHashes_member = &scEfP
 
-var InternalServiceErrorException = &sInternalServiceErrorException
-var InternalServiceErrorException_message = &sInternalServiceErrorException_message
-var InternalServiceErrorException_code = &sInternalServiceErrorException_code
+var InternalServiceErrorException = &soRfl
+var InternalServiceErrorException_message = &sFVzU
+var InternalServiceErrorException_code = &suC5H
 
-var _PlatformId = &s_PlatformId
+var _PlatformId = &sTMS6
 
-var _RevokedEntities = &s_RevokedEntities
-var _RevokedEntities_member = &s_RevokedEntities_member
+var _RevokedEntities = &sikAc
+var _RevokedEntities_member = &s0D6K
 
-var _RevokedEntity = &s_RevokedEntity
+var _RevokedEntity = &swYYo
 
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_message = &sTooManyRequestsException_message
-var TooManyRequestsException_code = &sTooManyRequestsException_code
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_message = &sYs1K
+var TooManyRequestsException_code = &sGn2r
 
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_code = &sValidationException_code
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_code = &sTOgZ
 
-var GetRevocationStatusRequest = &sGetRevocationStatusRequest
-var GetRevocationStatusRequest_signatureTimestamp = &sGetRevocationStatusRequest_signatureTimestamp
-var GetRevocationStatusRequest_platformId = &sGetRevocationStatusRequest_platformId
-var GetRevocationStatusRequest_profileVersionArn = &sGetRevocationStatusRequest_profileVersionArn
-var GetRevocationStatusRequest_jobArn = &sGetRevocationStatusRequest_jobArn
-var GetRevocationStatusRequest_certificateHashes = &sGetRevocationStatusRequest_certificateHashes
+var GetRevocationStatusRequest = &shHVX
+var GetRevocationStatusRequest_signatureTimestamp = &saTGY
+var GetRevocationStatusRequest_platformId = &shE8S
+var GetRevocationStatusRequest_profileVersionArn = &s1f76
+var GetRevocationStatusRequest_jobArn = &s64ck
+var GetRevocationStatusRequest_certificateHashes = &srIse
 
-var GetRevocationStatusResponse = &sGetRevocationStatusResponse
-var GetRevocationStatusResponse_revokedEntities = &sGetRevocationStatusResponse_revokedEntities
+var GetRevocationStatusResponse = &sKFm3
+var GetRevocationStatusResponse_revokedEntities = &sfXkz
 
-var SignerDataPlane = &smithy.ServiceSchema{Schema: &s_SignerDataPlane, Version: "2017-08-25"}
+var SignerDataPlane = &smithy.ServiceSchema{Schema: &s79RM, Version: "2017-08-25"}

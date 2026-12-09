@@ -7,826 +7,770 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateContainer                          smithy.SchemaExtensions
-	eDeleteContainer                          smithy.SchemaExtensions
-	eDeleteContainerPolicy                    smithy.SchemaExtensions
-	eDeleteCorsPolicy                         smithy.SchemaExtensions
-	eDeleteLifecyclePolicy                    smithy.SchemaExtensions
-	eDeleteMetricPolicy                       smithy.SchemaExtensions
-	eDescribeContainer                        smithy.SchemaExtensions
-	eGetContainerPolicy                       smithy.SchemaExtensions
-	eGetCorsPolicy                            smithy.SchemaExtensions
-	eGetLifecyclePolicy                       smithy.SchemaExtensions
-	eGetMetricPolicy                          smithy.SchemaExtensions
-	eListContainers                           smithy.SchemaExtensions
-	eListTagsForResource                      smithy.SchemaExtensions
-	ePutContainerPolicy                       smithy.SchemaExtensions
-	ePutCorsPolicy                            smithy.SchemaExtensions
-	ePutLifecyclePolicy                       smithy.SchemaExtensions
-	ePutMetricPolicy                          smithy.SchemaExtensions
-	eStartAccessLogging                       smithy.SchemaExtensions
-	eStopAccessLogging                        smithy.SchemaExtensions
-	eTagResource                              smithy.SchemaExtensions
-	eUntagResource                            smithy.SchemaExtensions
-	e_MediaStore_20170901                     smithy.SchemaExtensions
-	e_AllowedHeaders                          smithy.SchemaExtensions
-	e_AllowedHeaders_member                   smithy.SchemaExtensions
-	e_AllowedMethods                          smithy.SchemaExtensions
-	e_AllowedMethods_member                   smithy.SchemaExtensions
-	e_AllowedOrigins                          smithy.SchemaExtensions
-	e_AllowedOrigins_member                   smithy.SchemaExtensions
-	eContainer                                smithy.SchemaExtensions
-	eContainer_Endpoint                       smithy.SchemaExtensions
-	eContainer_CreationTime                   smithy.SchemaExtensions
-	eContainer_ARN                            smithy.SchemaExtensions
-	eContainer_Name                           smithy.SchemaExtensions
-	eContainer_Status                         smithy.SchemaExtensions
-	eContainer_AccessLoggingEnabled           smithy.SchemaExtensions
-	e_ContainerAccessLoggingEnabled           smithy.SchemaExtensions
-	e_ContainerARN                            smithy.SchemaExtensions
-	eContainerInUseException                  smithy.SchemaExtensions
-	eContainerInUseException_Message          smithy.SchemaExtensions
-	eContainerLevelMetrics                    smithy.SchemaExtensions
-	eContainerLevelMetrics_ENABLED            smithy.SchemaExtensions
-	eContainerLevelMetrics_DISABLED           smithy.SchemaExtensions
-	e_ContainerList                           smithy.SchemaExtensions
-	e_ContainerList_member                    smithy.SchemaExtensions
-	e_ContainerListLimit                      smithy.SchemaExtensions
-	e_ContainerName                           smithy.SchemaExtensions
-	eContainerNotFoundException               smithy.SchemaExtensions
-	eContainerNotFoundException_Message       smithy.SchemaExtensions
-	e_ContainerPolicy                         smithy.SchemaExtensions
-	eContainerStatus                          smithy.SchemaExtensions
-	eContainerStatus_ACTIVE                   smithy.SchemaExtensions
-	eContainerStatus_CREATING                 smithy.SchemaExtensions
-	eContainerStatus_DELETING                 smithy.SchemaExtensions
-	e_CorsPolicy                              smithy.SchemaExtensions
-	e_CorsPolicy_member                       smithy.SchemaExtensions
-	eCorsPolicyNotFoundException              smithy.SchemaExtensions
-	eCorsPolicyNotFoundException_Message      smithy.SchemaExtensions
-	eCorsRule                                 smithy.SchemaExtensions
-	eCorsRule_AllowedOrigins                  smithy.SchemaExtensions
-	eCorsRule_AllowedMethods                  smithy.SchemaExtensions
-	eCorsRule_AllowedHeaders                  smithy.SchemaExtensions
-	eCorsRule_MaxAgeSeconds                   smithy.SchemaExtensions
-	eCorsRule_ExposeHeaders                   smithy.SchemaExtensions
-	e_Endpoint                                smithy.SchemaExtensions
-	e_ErrorMessage                            smithy.SchemaExtensions
-	e_ExposeHeaders                           smithy.SchemaExtensions
-	e_ExposeHeaders_member                    smithy.SchemaExtensions
-	e_Header                                  smithy.SchemaExtensions
-	eInternalServerError                      smithy.SchemaExtensions
-	eInternalServerError_Message              smithy.SchemaExtensions
-	e_LifecyclePolicy                         smithy.SchemaExtensions
-	eLimitExceededException                   smithy.SchemaExtensions
-	eLimitExceededException_Message           smithy.SchemaExtensions
-	e_MaxAgeSeconds                           smithy.SchemaExtensions
-	eMethodName                               smithy.SchemaExtensions
-	eMethodName_PUT                           smithy.SchemaExtensions
-	eMethodName_GET                           smithy.SchemaExtensions
-	eMethodName_DELETE                        smithy.SchemaExtensions
-	eMethodName_HEAD                          smithy.SchemaExtensions
-	eMetricPolicy                             smithy.SchemaExtensions
-	eMetricPolicy_ContainerLevelMetrics       smithy.SchemaExtensions
-	eMetricPolicy_MetricPolicyRules           smithy.SchemaExtensions
-	eMetricPolicyRule                         smithy.SchemaExtensions
-	eMetricPolicyRule_ObjectGroup             smithy.SchemaExtensions
-	eMetricPolicyRule_ObjectGroupName         smithy.SchemaExtensions
-	e_MetricPolicyRules                       smithy.SchemaExtensions
-	e_MetricPolicyRules_member                smithy.SchemaExtensions
-	e_ObjectGroup                             smithy.SchemaExtensions
-	e_ObjectGroupName                         smithy.SchemaExtensions
-	e_Origin                                  smithy.SchemaExtensions
-	e_PaginationToken                         smithy.SchemaExtensions
-	ePolicyNotFoundException                  smithy.SchemaExtensions
-	ePolicyNotFoundException_Message          smithy.SchemaExtensions
-	eTag                                      smithy.SchemaExtensions
-	eTag_Key                                  smithy.SchemaExtensions
-	eTag_Value                                smithy.SchemaExtensions
-	e_TagKey                                  smithy.SchemaExtensions
-	e_TagKeyList                              smithy.SchemaExtensions
-	e_TagKeyList_member                       smithy.SchemaExtensions
-	e_TagList                                 smithy.SchemaExtensions
-	e_TagList_member                          smithy.SchemaExtensions
-	e_TagValue                                smithy.SchemaExtensions
-	e_TimeStamp                               smithy.SchemaExtensions
-	eCreateContainerInput                     smithy.SchemaExtensions
-	eCreateContainerInput_ContainerName       smithy.SchemaExtensions
-	eCreateContainerInput_Tags                smithy.SchemaExtensions
-	eCreateContainerOutput                    smithy.SchemaExtensions
-	eCreateContainerOutput_Container          smithy.SchemaExtensions
-	eDeleteContainerInput                     smithy.SchemaExtensions
-	eDeleteContainerInput_ContainerName       smithy.SchemaExtensions
-	eDeleteContainerOutput                    smithy.SchemaExtensions
-	eDeleteContainerPolicyInput               smithy.SchemaExtensions
-	eDeleteContainerPolicyInput_ContainerName smithy.SchemaExtensions
-	eDeleteContainerPolicyOutput              smithy.SchemaExtensions
-	eDeleteCorsPolicyInput                    smithy.SchemaExtensions
-	eDeleteCorsPolicyInput_ContainerName      smithy.SchemaExtensions
-	eDeleteCorsPolicyOutput                   smithy.SchemaExtensions
-	eDeleteLifecyclePolicyInput               smithy.SchemaExtensions
-	eDeleteLifecyclePolicyInput_ContainerName smithy.SchemaExtensions
-	eDeleteLifecyclePolicyOutput              smithy.SchemaExtensions
-	eDeleteMetricPolicyInput                  smithy.SchemaExtensions
-	eDeleteMetricPolicyInput_ContainerName    smithy.SchemaExtensions
-	eDeleteMetricPolicyOutput                 smithy.SchemaExtensions
-	eDescribeContainerInput                   smithy.SchemaExtensions
-	eDescribeContainerInput_ContainerName     smithy.SchemaExtensions
-	eDescribeContainerOutput                  smithy.SchemaExtensions
-	eDescribeContainerOutput_Container        smithy.SchemaExtensions
-	eGetContainerPolicyInput                  smithy.SchemaExtensions
-	eGetContainerPolicyInput_ContainerName    smithy.SchemaExtensions
-	eGetContainerPolicyOutput                 smithy.SchemaExtensions
-	eGetContainerPolicyOutput_Policy          smithy.SchemaExtensions
-	eGetCorsPolicyInput                       smithy.SchemaExtensions
-	eGetCorsPolicyInput_ContainerName         smithy.SchemaExtensions
-	eGetCorsPolicyOutput                      smithy.SchemaExtensions
-	eGetCorsPolicyOutput_CorsPolicy           smithy.SchemaExtensions
-	eGetLifecyclePolicyInput                  smithy.SchemaExtensions
-	eGetLifecyclePolicyInput_ContainerName    smithy.SchemaExtensions
-	eGetLifecyclePolicyOutput                 smithy.SchemaExtensions
-	eGetLifecyclePolicyOutput_LifecyclePolicy smithy.SchemaExtensions
-	eGetMetricPolicyInput                     smithy.SchemaExtensions
-	eGetMetricPolicyInput_ContainerName       smithy.SchemaExtensions
-	eGetMetricPolicyOutput                    smithy.SchemaExtensions
-	eGetMetricPolicyOutput_MetricPolicy       smithy.SchemaExtensions
-	eListContainersInput                      smithy.SchemaExtensions
-	eListContainersInput_NextToken            smithy.SchemaExtensions
-	eListContainersInput_MaxResults           smithy.SchemaExtensions
-	eListContainersOutput                     smithy.SchemaExtensions
-	eListContainersOutput_Containers          smithy.SchemaExtensions
-	eListContainersOutput_NextToken           smithy.SchemaExtensions
-	eListTagsForResourceInput                 smithy.SchemaExtensions
-	eListTagsForResourceInput_Resource        smithy.SchemaExtensions
-	eListTagsForResourceOutput                smithy.SchemaExtensions
-	eListTagsForResourceOutput_Tags           smithy.SchemaExtensions
-	ePutContainerPolicyInput                  smithy.SchemaExtensions
-	ePutContainerPolicyInput_ContainerName    smithy.SchemaExtensions
-	ePutContainerPolicyInput_Policy           smithy.SchemaExtensions
-	ePutContainerPolicyOutput                 smithy.SchemaExtensions
-	ePutCorsPolicyInput                       smithy.SchemaExtensions
-	ePutCorsPolicyInput_ContainerName         smithy.SchemaExtensions
-	ePutCorsPolicyInput_CorsPolicy            smithy.SchemaExtensions
-	ePutCorsPolicyOutput                      smithy.SchemaExtensions
-	ePutLifecyclePolicyInput                  smithy.SchemaExtensions
-	ePutLifecyclePolicyInput_ContainerName    smithy.SchemaExtensions
-	ePutLifecyclePolicyInput_LifecyclePolicy  smithy.SchemaExtensions
-	ePutLifecyclePolicyOutput                 smithy.SchemaExtensions
-	ePutMetricPolicyInput                     smithy.SchemaExtensions
-	ePutMetricPolicyInput_ContainerName       smithy.SchemaExtensions
-	ePutMetricPolicyInput_MetricPolicy        smithy.SchemaExtensions
-	ePutMetricPolicyOutput                    smithy.SchemaExtensions
-	eStartAccessLoggingInput                  smithy.SchemaExtensions
-	eStartAccessLoggingInput_ContainerName    smithy.SchemaExtensions
-	eStartAccessLoggingOutput                 smithy.SchemaExtensions
-	eStopAccessLoggingInput                   smithy.SchemaExtensions
-	eStopAccessLoggingInput_ContainerName     smithy.SchemaExtensions
-	eStopAccessLoggingOutput                  smithy.SchemaExtensions
-	eTagResourceInput                         smithy.SchemaExtensions
-	eTagResourceInput_Resource                smithy.SchemaExtensions
-	eTagResourceInput_Tags                    smithy.SchemaExtensions
-	eTagResourceOutput                        smithy.SchemaExtensions
-	eUntagResourceInput                       smithy.SchemaExtensions
-	eUntagResourceInput_Resource              smithy.SchemaExtensions
-	eUntagResourceInput_TagKeys               smithy.SchemaExtensions
-	eUntagResourceOutput                      smithy.SchemaExtensions
+const ns = "com.amazonaws.mediastore"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateContainer                = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "CreateContainer"}
-	iDeleteContainer                = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteContainer"}
-	iDeleteContainerPolicy          = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteContainerPolicy"}
-	iDeleteCorsPolicy               = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteCorsPolicy"}
-	iDeleteLifecyclePolicy          = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteLifecyclePolicy"}
-	iDeleteMetricPolicy             = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteMetricPolicy"}
-	iDescribeContainer              = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DescribeContainer"}
-	iGetContainerPolicy             = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "GetContainerPolicy"}
-	iGetCorsPolicy                  = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "GetCorsPolicy"}
-	iGetLifecyclePolicy             = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "GetLifecyclePolicy"}
-	iGetMetricPolicy                = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "GetMetricPolicy"}
-	iListContainers                 = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ListContainers"}
-	iListTagsForResource            = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ListTagsForResource"}
-	iPutContainerPolicy             = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PutContainerPolicy"}
-	iPutCorsPolicy                  = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PutCorsPolicy"}
-	iPutLifecyclePolicy             = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PutLifecyclePolicy"}
-	iPutMetricPolicy                = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PutMetricPolicy"}
-	iStartAccessLogging             = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "StartAccessLogging"}
-	iStopAccessLogging              = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "StopAccessLogging"}
-	iTagResource                    = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "TagResource"}
-	iUntagResource                  = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "UntagResource"}
-	i_MediaStore_20170901           = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "MediaStore_20170901"}
-	i_AllowedHeaders                = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "AllowedHeaders"}
-	i_AllowedMethods                = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "AllowedMethods"}
-	i_AllowedOrigins                = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "AllowedOrigins"}
-	iContainer                      = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "Container"}
-	i_ContainerAccessLoggingEnabled = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ContainerAccessLoggingEnabled"}
-	i_ContainerARN                  = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ContainerARN"}
-	iContainerInUseException        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ContainerInUseException"}
-	iContainerLevelMetrics          = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ContainerLevelMetrics"}
-	i_ContainerList                 = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ContainerList"}
-	i_ContainerListLimit            = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ContainerListLimit"}
-	i_ContainerName                 = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ContainerName"}
-	iContainerNotFoundException     = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ContainerNotFoundException"}
-	i_ContainerPolicy               = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ContainerPolicy"}
-	iContainerStatus                = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ContainerStatus"}
-	i_CorsPolicy                    = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "CorsPolicy"}
-	iCorsPolicyNotFoundException    = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "CorsPolicyNotFoundException"}
-	iCorsRule                       = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "CorsRule"}
-	i_Endpoint                      = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "Endpoint"}
-	i_ErrorMessage                  = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ErrorMessage"}
-	i_ExposeHeaders                 = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ExposeHeaders"}
-	i_Header                        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "Header"}
-	iInternalServerError            = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "InternalServerError"}
-	i_LifecyclePolicy               = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "LifecyclePolicy"}
-	iLimitExceededException         = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "LimitExceededException"}
-	i_MaxAgeSeconds                 = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "MaxAgeSeconds"}
-	iMethodName                     = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "MethodName"}
-	iMetricPolicy                   = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "MetricPolicy"}
-	iMetricPolicyRule               = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "MetricPolicyRule"}
-	i_MetricPolicyRules             = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "MetricPolicyRules"}
-	i_ObjectGroup                   = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ObjectGroup"}
-	i_ObjectGroupName               = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ObjectGroupName"}
-	i_Origin                        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "Origin"}
-	i_PaginationToken               = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PaginationToken"}
-	iPolicyNotFoundException        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PolicyNotFoundException"}
-	iTag                            = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "Tag"}
-	i_TagKey                        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "TagKey"}
-	i_TagKeyList                    = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "TagKeyList"}
-	i_TagList                       = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "TagList"}
-	i_TagValue                      = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "TagValue"}
-	i_TimeStamp                     = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "TimeStamp"}
-	iCreateContainerInput           = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "CreateContainerInput"}
-	iCreateContainerOutput          = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "CreateContainerOutput"}
-	iDeleteContainerInput           = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteContainerInput"}
-	iDeleteContainerOutput          = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteContainerOutput"}
-	iDeleteContainerPolicyInput     = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteContainerPolicyInput"}
-	iDeleteContainerPolicyOutput    = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteContainerPolicyOutput"}
-	iDeleteCorsPolicyInput          = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteCorsPolicyInput"}
-	iDeleteCorsPolicyOutput         = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteCorsPolicyOutput"}
-	iDeleteLifecyclePolicyInput     = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteLifecyclePolicyInput"}
-	iDeleteLifecyclePolicyOutput    = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteLifecyclePolicyOutput"}
-	iDeleteMetricPolicyInput        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteMetricPolicyInput"}
-	iDeleteMetricPolicyOutput       = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DeleteMetricPolicyOutput"}
-	iDescribeContainerInput         = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DescribeContainerInput"}
-	iDescribeContainerOutput        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "DescribeContainerOutput"}
-	iGetContainerPolicyInput        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "GetContainerPolicyInput"}
-	iGetContainerPolicyOutput       = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "GetContainerPolicyOutput"}
-	iGetCorsPolicyInput             = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "GetCorsPolicyInput"}
-	iGetCorsPolicyOutput            = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "GetCorsPolicyOutput"}
-	iGetLifecyclePolicyInput        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "GetLifecyclePolicyInput"}
-	iGetLifecyclePolicyOutput       = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "GetLifecyclePolicyOutput"}
-	iGetMetricPolicyInput           = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "GetMetricPolicyInput"}
-	iGetMetricPolicyOutput          = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "GetMetricPolicyOutput"}
-	iListContainersInput            = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ListContainersInput"}
-	iListContainersOutput           = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ListContainersOutput"}
-	iListTagsForResourceInput       = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput      = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "ListTagsForResourceOutput"}
-	iPutContainerPolicyInput        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PutContainerPolicyInput"}
-	iPutContainerPolicyOutput       = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PutContainerPolicyOutput"}
-	iPutCorsPolicyInput             = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PutCorsPolicyInput"}
-	iPutCorsPolicyOutput            = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PutCorsPolicyOutput"}
-	iPutLifecyclePolicyInput        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PutLifecyclePolicyInput"}
-	iPutLifecyclePolicyOutput       = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PutLifecyclePolicyOutput"}
-	iPutMetricPolicyInput           = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PutMetricPolicyInput"}
-	iPutMetricPolicyOutput          = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "PutMetricPolicyOutput"}
-	iStartAccessLoggingInput        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "StartAccessLoggingInput"}
-	iStartAccessLoggingOutput       = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "StartAccessLoggingOutput"}
-	iStopAccessLoggingInput         = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "StopAccessLoggingInput"}
-	iStopAccessLoggingOutput        = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "StopAccessLoggingOutput"}
-	iTagResourceInput               = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "TagResourceInput"}
-	iTagResourceOutput              = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "TagResourceOutput"}
-	iUntagResourceInput             = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "UntagResourceInput"}
-	iUntagResourceOutput            = smithy.ShapeName{Namespace: "com.amazonaws.mediastore", Name: "UntagResourceOutput"}
-	pUnit                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
-
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://mediastore.amazonaws.com/doc/2017-09-01"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-
-var m_AllowedHeaders = smithy.SchemaMembers{List: []*smithy.Schema{&s_AllowedHeaders_member}}
-var m_AllowedMethods = smithy.SchemaMembers{List: []*smithy.Schema{&s_AllowedMethods_member}}
-var m_AllowedOrigins = smithy.SchemaMembers{List: []*smithy.Schema{&s_AllowedOrigins_member}}
-var mContainer = smithy.SchemaMembers{List: []*smithy.Schema{&sContainer_Endpoint, &sContainer_CreationTime, &sContainer_ARN, &sContainer_Name, &sContainer_Status, &sContainer_AccessLoggingEnabled}}
-var mContainerInUseException = smithy.SchemaMembers{List: []*smithy.Schema{&sContainerInUseException_Message}}
-var mContainerLevelMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&sContainerLevelMetrics_ENABLED, &sContainerLevelMetrics_DISABLED}}
-var m_ContainerList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContainerList_member}}
-var mContainerNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sContainerNotFoundException_Message}}
-var mContainerStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sContainerStatus_ACTIVE, &sContainerStatus_CREATING, &sContainerStatus_DELETING}}
-var m_CorsPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&s_CorsPolicy_member}}
-var mCorsPolicyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sCorsPolicyNotFoundException_Message}}
-var mCorsRule = smithy.SchemaMembers{List: []*smithy.Schema{&sCorsRule_AllowedOrigins, &sCorsRule_AllowedMethods, &sCorsRule_AllowedHeaders, &sCorsRule_MaxAgeSeconds, &sCorsRule_ExposeHeaders}}
-var m_ExposeHeaders = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExposeHeaders_member}}
-var mInternalServerError = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerError_Message}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message}}
-var mMethodName = smithy.SchemaMembers{List: []*smithy.Schema{&sMethodName_PUT, &sMethodName_GET, &sMethodName_DELETE, &sMethodName_HEAD}}
-var mMetricPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricPolicy_ContainerLevelMetrics, &sMetricPolicy_MetricPolicyRules}}
-var mMetricPolicyRule = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricPolicyRule_ObjectGroup, &sMetricPolicyRule_ObjectGroupName}}
-var m_MetricPolicyRules = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricPolicyRules_member}}
-var mPolicyNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyNotFoundException_Message}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mCreateContainerInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateContainerInput_ContainerName, &sCreateContainerInput_Tags}}
-var mCreateContainerOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateContainerOutput_Container}}
-var mDeleteContainerInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteContainerInput_ContainerName}}
-var mDeleteContainerPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteContainerPolicyInput_ContainerName}}
-var mDeleteCorsPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCorsPolicyInput_ContainerName}}
-var mDeleteLifecyclePolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLifecyclePolicyInput_ContainerName}}
-var mDeleteMetricPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMetricPolicyInput_ContainerName}}
-var mDescribeContainerInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeContainerInput_ContainerName}}
-var mDescribeContainerOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeContainerOutput_Container}}
-var mGetContainerPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetContainerPolicyInput_ContainerName}}
-var mGetContainerPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetContainerPolicyOutput_Policy}}
-var mGetCorsPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCorsPolicyInput_ContainerName}}
-var mGetCorsPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCorsPolicyOutput_CorsPolicy}}
-var mGetLifecyclePolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLifecyclePolicyInput_ContainerName}}
-var mGetLifecyclePolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLifecyclePolicyOutput_LifecyclePolicy}}
-var mGetMetricPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricPolicyInput_ContainerName}}
-var mGetMetricPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricPolicyOutput_MetricPolicy}}
-var mListContainersInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListContainersInput_NextToken, &sListContainersInput_MaxResults}}
-var mListContainersOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListContainersOutput_Containers, &sListContainersOutput_NextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_Resource}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_Tags}}
-var mPutContainerPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutContainerPolicyInput_ContainerName, &sPutContainerPolicyInput_Policy}}
-var mPutCorsPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutCorsPolicyInput_ContainerName, &sPutCorsPolicyInput_CorsPolicy}}
-var mPutLifecyclePolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutLifecyclePolicyInput_ContainerName, &sPutLifecyclePolicyInput_LifecyclePolicy}}
-var mPutMetricPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutMetricPolicyInput_ContainerName, &sPutMetricPolicyInput_MetricPolicy}}
-var mStartAccessLoggingInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartAccessLoggingInput_ContainerName}}
-var mStopAccessLoggingInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopAccessLoggingInput_ContainerName}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_Resource, &sTagResourceInput_Tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_Resource, &sUntagResourceInput_TagKeys}}
-
-var sCreateContainer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateContainer, Type: smithy.ShapeTypeOperation, Ext: &eCreateContainer})
-var sDeleteContainer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteContainer, Type: smithy.ShapeTypeOperation, Ext: &eDeleteContainer})
-var sDeleteContainerPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteContainerPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteContainerPolicy})
-var sDeleteCorsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCorsPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCorsPolicy})
-var sDeleteLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLifecyclePolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLifecyclePolicy})
-var sDeleteMetricPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMetricPolicy, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMetricPolicy})
-var sDescribeContainer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeContainer, Type: smithy.ShapeTypeOperation, Ext: &eDescribeContainer})
-var sGetContainerPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContainerPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetContainerPolicy})
-var sGetCorsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCorsPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetCorsPolicy})
-var sGetLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetLifecyclePolicy})
-var sGetMetricPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricPolicy, Type: smithy.ShapeTypeOperation, Ext: &eGetMetricPolicy})
-var sListContainers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListContainers, Type: smithy.ShapeTypeOperation, Ext: &eListContainers})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sPutContainerPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutContainerPolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutContainerPolicy})
-var sPutCorsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCorsPolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutCorsPolicy})
-var sPutLifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLifecyclePolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutLifecyclePolicy})
-var sPutMetricPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricPolicy, Type: smithy.ShapeTypeOperation, Ext: &ePutMetricPolicy})
-var sStartAccessLogging = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAccessLogging, Type: smithy.ShapeTypeOperation, Ext: &eStartAccessLogging})
-var sStopAccessLogging = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopAccessLogging, Type: smithy.ShapeTypeOperation, Ext: &eStopAccessLogging})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var s_MediaStore_20170901 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediaStore_20170901, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_MediaStore_20170901})
-var s_AllowedHeaders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllowedHeaders, Members: &m_AllowedHeaders, Type: smithy.ShapeTypeList, Ext: &e_AllowedHeaders})
-var s_AllowedHeaders_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Header, Type: smithy.ShapeTypeString, Ext: &e_AllowedHeaders_member})
-var s_AllowedMethods = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllowedMethods, Members: &m_AllowedMethods, Type: smithy.ShapeTypeList, Ext: &e_AllowedMethods})
-var s_AllowedMethods_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMethodName, Members: &mMethodName, Type: smithy.ShapeTypeEnum, Ext: &e_AllowedMethods_member})
-var s_AllowedOrigins = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllowedOrigins, Members: &m_AllowedOrigins, Type: smithy.ShapeTypeList, Ext: &e_AllowedOrigins})
-var s_AllowedOrigins_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Origin, Type: smithy.ShapeTypeString, Ext: &e_AllowedOrigins_member})
-var sContainer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContainer, Members: &mContainer, Type: smithy.ShapeTypeStructure, Ext: &eContainer})
-var sContainer_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &eContainer_Endpoint})
-var sContainer_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &eContainer_CreationTime})
-var sContainer_ARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARN", ID: &i_ContainerARN, Type: smithy.ShapeTypeString, Ext: &eContainer_ARN})
-var sContainer_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eContainer_Name})
-var sContainer_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iContainerStatus, Members: &mContainerStatus, Type: smithy.ShapeTypeEnum, Ext: &eContainer_Status})
-var sContainer_AccessLoggingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessLoggingEnabled", ID: &i_ContainerAccessLoggingEnabled, Type: smithy.ShapeTypeBoolean, Ext: &eContainer_AccessLoggingEnabled})
-var s_ContainerAccessLoggingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContainerAccessLoggingEnabled, Type: smithy.ShapeTypeBoolean, Ext: &e_ContainerAccessLoggingEnabled})
-var s_ContainerARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContainerARN, Type: smithy.ShapeTypeString, Ext: &e_ContainerARN})
-var sContainerInUseException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContainerInUseException, Members: &mContainerInUseException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eContainerInUseException})
-var sContainerInUseException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eContainerInUseException_Message})
-var sContainerLevelMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContainerLevelMetrics, Members: &mContainerLevelMetrics, Type: smithy.ShapeTypeEnum, Ext: &eContainerLevelMetrics})
-var sContainerLevelMetrics_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContainerLevelMetrics_ENABLED})
-var sContainerLevelMetrics_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContainerLevelMetrics_DISABLED})
-var s_ContainerList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContainerList, Members: &m_ContainerList, Type: smithy.ShapeTypeList, Ext: &e_ContainerList})
-var s_ContainerList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContainer, Members: &mContainer, Type: smithy.ShapeTypeStructure, Ext: &e_ContainerList_member})
-var s_ContainerListLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContainerListLimit, Type: smithy.ShapeTypeInteger, Ext: &e_ContainerListLimit})
-var s_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &e_ContainerName})
-var sContainerNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContainerNotFoundException, Members: &mContainerNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eContainerNotFoundException})
-var sContainerNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eContainerNotFoundException_Message})
-var s_ContainerPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContainerPolicy, Type: smithy.ShapeTypeString, Ext: &e_ContainerPolicy})
-var sContainerStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContainerStatus, Members: &mContainerStatus, Type: smithy.ShapeTypeEnum, Ext: &eContainerStatus})
-var sContainerStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContainerStatus_ACTIVE})
-var sContainerStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContainerStatus_CREATING})
-var sContainerStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContainerStatus_DELETING})
-var s_CorsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CorsPolicy, Members: &m_CorsPolicy, Type: smithy.ShapeTypeList, Ext: &e_CorsPolicy})
-var s_CorsPolicy_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCorsRule, Members: &mCorsRule, Type: smithy.ShapeTypeStructure, Ext: &e_CorsPolicy_member})
-var sCorsPolicyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCorsPolicyNotFoundException, Members: &mCorsPolicyNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eCorsPolicyNotFoundException})
-var sCorsPolicyNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCorsPolicyNotFoundException_Message})
-var sCorsRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCorsRule, Members: &mCorsRule, Type: smithy.ShapeTypeStructure, Ext: &eCorsRule})
-var sCorsRule_AllowedOrigins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowedOrigins", ID: &i_AllowedOrigins, Members: &m_AllowedOrigins, Type: smithy.ShapeTypeList, Ext: &eCorsRule_AllowedOrigins})
-var sCorsRule_AllowedMethods = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowedMethods", ID: &i_AllowedMethods, Members: &m_AllowedMethods, Type: smithy.ShapeTypeList, Ext: &eCorsRule_AllowedMethods})
-var sCorsRule_AllowedHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowedHeaders", ID: &i_AllowedHeaders, Members: &m_AllowedHeaders, Type: smithy.ShapeTypeList, Ext: &eCorsRule_AllowedHeaders})
-var sCorsRule_MaxAgeSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxAgeSeconds", ID: &i_MaxAgeSeconds, Type: smithy.ShapeTypeInteger, Ext: &eCorsRule_MaxAgeSeconds})
-var sCorsRule_ExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExposeHeaders", ID: &i_ExposeHeaders, Members: &m_ExposeHeaders, Type: smithy.ShapeTypeList, Ext: &eCorsRule_ExposeHeaders})
-var s_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &e_Endpoint})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_ExposeHeaders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExposeHeaders, Members: &m_ExposeHeaders, Type: smithy.ShapeTypeList, Ext: &e_ExposeHeaders})
-var s_ExposeHeaders_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Header, Type: smithy.ShapeTypeString, Ext: &e_ExposeHeaders_member})
-var s_Header = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Header, Type: smithy.ShapeTypeString, Ext: &e_Header})
-var sInternalServerError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerError, Members: &mInternalServerError, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerError})
-var sInternalServerError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerError_Message})
-var s_LifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LifecyclePolicy, Type: smithy.ShapeTypeString, Ext: &e_LifecyclePolicy})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var s_MaxAgeSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxAgeSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_MaxAgeSeconds})
-var sMethodName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMethodName, Members: &mMethodName, Type: smithy.ShapeTypeEnum, Ext: &eMethodName})
-var sMethodName_PUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMethodName_PUT})
-var sMethodName_GET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMethodName_GET})
-var sMethodName_DELETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMethodName_DELETE})
-var sMethodName_HEAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMethodName_HEAD})
-var sMetricPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricPolicy, Members: &mMetricPolicy, Type: smithy.ShapeTypeStructure, Ext: &eMetricPolicy})
-var sMetricPolicy_ContainerLevelMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerLevelMetrics", ID: &iContainerLevelMetrics, Members: &mContainerLevelMetrics, Type: smithy.ShapeTypeEnum, Ext: &eMetricPolicy_ContainerLevelMetrics})
-var sMetricPolicy_MetricPolicyRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricPolicyRules", ID: &i_MetricPolicyRules, Members: &m_MetricPolicyRules, Type: smithy.ShapeTypeList, Ext: &eMetricPolicy_MetricPolicyRules})
-var sMetricPolicyRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricPolicyRule, Members: &mMetricPolicyRule, Type: smithy.ShapeTypeStructure, Ext: &eMetricPolicyRule})
-var sMetricPolicyRule_ObjectGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectGroup", ID: &i_ObjectGroup, Type: smithy.ShapeTypeString, Ext: &eMetricPolicyRule_ObjectGroup})
-var sMetricPolicyRule_ObjectGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObjectGroupName", ID: &i_ObjectGroupName, Type: smithy.ShapeTypeString, Ext: &eMetricPolicyRule_ObjectGroupName})
-var s_MetricPolicyRules = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricPolicyRules, Members: &m_MetricPolicyRules, Type: smithy.ShapeTypeList, Ext: &e_MetricPolicyRules})
-var s_MetricPolicyRules_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricPolicyRule, Members: &mMetricPolicyRule, Type: smithy.ShapeTypeStructure, Ext: &e_MetricPolicyRules_member})
-var s_ObjectGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectGroup, Type: smithy.ShapeTypeString, Ext: &e_ObjectGroup})
-var s_ObjectGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObjectGroupName, Type: smithy.ShapeTypeString, Ext: &e_ObjectGroupName})
-var s_Origin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Origin, Type: smithy.ShapeTypeString, Ext: &e_Origin})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sPolicyNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyNotFoundException, Members: &mPolicyNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &ePolicyNotFoundException})
-var sPolicyNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &ePolicyNotFoundException_Message})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeStamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_TimeStamp})
-var sCreateContainerInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateContainerInput, Members: &mCreateContainerInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateContainerInput})
-var sCreateContainerInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eCreateContainerInput_ContainerName})
-var sCreateContainerInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateContainerInput_Tags})
-var sCreateContainerOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateContainerOutput, Members: &mCreateContainerOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateContainerOutput})
-var sCreateContainerOutput_Container = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Container", ID: &iContainer, Members: &mContainer, Type: smithy.ShapeTypeStructure, Ext: &eCreateContainerOutput_Container})
-var sDeleteContainerInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteContainerInput, Members: &mDeleteContainerInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteContainerInput})
-var sDeleteContainerInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eDeleteContainerInput_ContainerName})
-var sDeleteContainerOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteContainerOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteContainerOutput})
-var sDeleteContainerPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteContainerPolicyInput, Members: &mDeleteContainerPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteContainerPolicyInput})
-var sDeleteContainerPolicyInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eDeleteContainerPolicyInput_ContainerName})
-var sDeleteContainerPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteContainerPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteContainerPolicyOutput})
-var sDeleteCorsPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCorsPolicyInput, Members: &mDeleteCorsPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCorsPolicyInput})
-var sDeleteCorsPolicyInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eDeleteCorsPolicyInput_ContainerName})
-var sDeleteCorsPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCorsPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCorsPolicyOutput})
-var sDeleteLifecyclePolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLifecyclePolicyInput, Members: &mDeleteLifecyclePolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLifecyclePolicyInput})
-var sDeleteLifecyclePolicyInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eDeleteLifecyclePolicyInput_ContainerName})
-var sDeleteLifecyclePolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLifecyclePolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLifecyclePolicyOutput})
-var sDeleteMetricPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMetricPolicyInput, Members: &mDeleteMetricPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMetricPolicyInput})
-var sDeleteMetricPolicyInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eDeleteMetricPolicyInput_ContainerName})
-var sDeleteMetricPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMetricPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMetricPolicyOutput})
-var sDescribeContainerInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeContainerInput, Members: &mDescribeContainerInput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeContainerInput})
-var sDescribeContainerInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eDescribeContainerInput_ContainerName})
-var sDescribeContainerOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeContainerOutput, Members: &mDescribeContainerOutput, Type: smithy.ShapeTypeStructure, Ext: &eDescribeContainerOutput})
-var sDescribeContainerOutput_Container = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Container", ID: &iContainer, Members: &mContainer, Type: smithy.ShapeTypeStructure, Ext: &eDescribeContainerOutput_Container})
-var sGetContainerPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContainerPolicyInput, Members: &mGetContainerPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetContainerPolicyInput})
-var sGetContainerPolicyInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eGetContainerPolicyInput_ContainerName})
-var sGetContainerPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetContainerPolicyOutput, Members: &mGetContainerPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetContainerPolicyOutput})
-var sGetContainerPolicyOutput_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_ContainerPolicy, Type: smithy.ShapeTypeString, Ext: &eGetContainerPolicyOutput_Policy})
-var sGetCorsPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCorsPolicyInput, Members: &mGetCorsPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetCorsPolicyInput})
-var sGetCorsPolicyInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eGetCorsPolicyInput_ContainerName})
-var sGetCorsPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCorsPolicyOutput, Members: &mGetCorsPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetCorsPolicyOutput})
-var sGetCorsPolicyOutput_CorsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CorsPolicy", ID: &i_CorsPolicy, Members: &m_CorsPolicy, Type: smithy.ShapeTypeList, Ext: &eGetCorsPolicyOutput_CorsPolicy})
-var sGetLifecyclePolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicyInput, Members: &mGetLifecyclePolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePolicyInput})
-var sGetLifecyclePolicyInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyInput_ContainerName})
-var sGetLifecyclePolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLifecyclePolicyOutput, Members: &mGetLifecyclePolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetLifecyclePolicyOutput})
-var sGetLifecyclePolicyOutput_LifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LifecyclePolicy", ID: &i_LifecyclePolicy, Type: smithy.ShapeTypeString, Ext: &eGetLifecyclePolicyOutput_LifecyclePolicy})
-var sGetMetricPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricPolicyInput, Members: &mGetMetricPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricPolicyInput})
-var sGetMetricPolicyInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eGetMetricPolicyInput_ContainerName})
-var sGetMetricPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricPolicyOutput, Members: &mGetMetricPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricPolicyOutput})
-var sGetMetricPolicyOutput_MetricPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricPolicy", ID: &iMetricPolicy, Members: &mMetricPolicy, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricPolicyOutput_MetricPolicy})
-var sListContainersInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListContainersInput, Members: &mListContainersInput, Type: smithy.ShapeTypeStructure, Ext: &eListContainersInput})
-var sListContainersInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListContainersInput_NextToken})
-var sListContainersInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ContainerListLimit, Type: smithy.ShapeTypeInteger, Ext: &eListContainersInput_MaxResults})
-var sListContainersOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListContainersOutput, Members: &mListContainersOutput, Type: smithy.ShapeTypeStructure, Ext: &eListContainersOutput})
-var sListContainersOutput_Containers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Containers", ID: &i_ContainerList, Members: &m_ContainerList, Type: smithy.ShapeTypeList, Ext: &eListContainersOutput_Containers})
-var sListContainersOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListContainersOutput_NextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_Resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resource", ID: &i_ContainerARN, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_Resource})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceOutput_Tags})
-var sPutContainerPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutContainerPolicyInput, Members: &mPutContainerPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &ePutContainerPolicyInput})
-var sPutContainerPolicyInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &ePutContainerPolicyInput_ContainerName})
-var sPutContainerPolicyInput_Policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Policy", ID: &i_ContainerPolicy, Type: smithy.ShapeTypeString, Ext: &ePutContainerPolicyInput_Policy})
-var sPutContainerPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutContainerPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutContainerPolicyOutput})
-var sPutCorsPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCorsPolicyInput, Members: &mPutCorsPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &ePutCorsPolicyInput})
-var sPutCorsPolicyInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &ePutCorsPolicyInput_ContainerName})
-var sPutCorsPolicyInput_CorsPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CorsPolicy", ID: &i_CorsPolicy, Members: &m_CorsPolicy, Type: smithy.ShapeTypeList, Ext: &ePutCorsPolicyInput_CorsPolicy})
-var sPutCorsPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCorsPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutCorsPolicyOutput})
-var sPutLifecyclePolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLifecyclePolicyInput, Members: &mPutLifecyclePolicyInput, Type: smithy.ShapeTypeStructure, Ext: &ePutLifecyclePolicyInput})
-var sPutLifecyclePolicyInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &ePutLifecyclePolicyInput_ContainerName})
-var sPutLifecyclePolicyInput_LifecyclePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LifecyclePolicy", ID: &i_LifecyclePolicy, Type: smithy.ShapeTypeString, Ext: &ePutLifecyclePolicyInput_LifecyclePolicy})
-var sPutLifecyclePolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutLifecyclePolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutLifecyclePolicyOutput})
-var sPutMetricPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricPolicyInput, Members: &mPutMetricPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &ePutMetricPolicyInput})
-var sPutMetricPolicyInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &ePutMetricPolicyInput_ContainerName})
-var sPutMetricPolicyInput_MetricPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetricPolicy", ID: &iMetricPolicy, Members: &mMetricPolicy, Type: smithy.ShapeTypeStructure, Ext: &ePutMetricPolicyInput_MetricPolicy})
-var sPutMetricPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutMetricPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutMetricPolicyOutput})
-var sStartAccessLoggingInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAccessLoggingInput, Members: &mStartAccessLoggingInput, Type: smithy.ShapeTypeStructure, Ext: &eStartAccessLoggingInput})
-var sStartAccessLoggingInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eStartAccessLoggingInput_ContainerName})
-var sStartAccessLoggingOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartAccessLoggingOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartAccessLoggingOutput})
-var sStopAccessLoggingInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopAccessLoggingInput, Members: &mStopAccessLoggingInput, Type: smithy.ShapeTypeStructure, Ext: &eStopAccessLoggingInput})
-var sStopAccessLoggingInput_ContainerName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerName", ID: &i_ContainerName, Type: smithy.ShapeTypeString, Ext: &eStopAccessLoggingInput_ContainerName})
-var sStopAccessLoggingOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopAccessLoggingOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopAccessLoggingOutput})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_Resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resource", ID: &i_ContainerARN, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_Resource})
-var sTagResourceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceInput_Tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_Resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resource", ID: &i_ContainerARN, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_Resource})
-var sUntagResourceInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_TagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-
-var CreateContainer = &sCreateContainer
-
-var DeleteContainer = &sDeleteContainer
-
-var DeleteContainerPolicy = &sDeleteContainerPolicy
-
-var DeleteCorsPolicy = &sDeleteCorsPolicy
-
-var DeleteLifecyclePolicy = &sDeleteLifecyclePolicy
-
-var DeleteMetricPolicy = &sDeleteMetricPolicy
-
-var DescribeContainer = &sDescribeContainer
-
-var GetContainerPolicy = &sGetContainerPolicy
-
-var GetCorsPolicy = &sGetCorsPolicy
-
-var GetLifecyclePolicy = &sGetLifecyclePolicy
-
-var GetMetricPolicy = &sGetMetricPolicy
-
-var ListContainers = &sListContainers
-
-var ListTagsForResource = &sListTagsForResource
-
-var PutContainerPolicy = &sPutContainerPolicy
-
-var PutCorsPolicy = &sPutCorsPolicy
-
-var PutLifecyclePolicy = &sPutLifecyclePolicy
-
-var PutMetricPolicy = &sPutMetricPolicy
-
-var StartAccessLogging = &sStartAccessLogging
-
-var StopAccessLogging = &sStopAccessLogging
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var _MediaStore_20170901 = &s_MediaStore_20170901
-
-var _AllowedHeaders = &s_AllowedHeaders
-var _AllowedHeaders_member = &s_AllowedHeaders_member
-
-var _AllowedMethods = &s_AllowedMethods
-var _AllowedMethods_member = &s_AllowedMethods_member
-
-var _AllowedOrigins = &s_AllowedOrigins
-var _AllowedOrigins_member = &s_AllowedOrigins_member
-
-var Container = &sContainer
-var Container_Endpoint = &sContainer_Endpoint
-var Container_CreationTime = &sContainer_CreationTime
-var Container_ARN = &sContainer_ARN
-var Container_Name = &sContainer_Name
-var Container_Status = &sContainer_Status
-var Container_AccessLoggingEnabled = &sContainer_AccessLoggingEnabled
-
-var _ContainerAccessLoggingEnabled = &s_ContainerAccessLoggingEnabled
-
-var _ContainerARN = &s_ContainerARN
-
-var ContainerInUseException = &sContainerInUseException
-var ContainerInUseException_Message = &sContainerInUseException_Message
-
-var ContainerLevelMetrics = &sContainerLevelMetrics
-var ContainerLevelMetrics_ENABLED = &sContainerLevelMetrics_ENABLED
-var ContainerLevelMetrics_DISABLED = &sContainerLevelMetrics_DISABLED
-
-var _ContainerList = &s_ContainerList
-var _ContainerList_member = &s_ContainerList_member
-
-var _ContainerListLimit = &s_ContainerListLimit
-
-var _ContainerName = &s_ContainerName
-
-var ContainerNotFoundException = &sContainerNotFoundException
-var ContainerNotFoundException_Message = &sContainerNotFoundException_Message
-
-var _ContainerPolicy = &s_ContainerPolicy
-
-var ContainerStatus = &sContainerStatus
-var ContainerStatus_ACTIVE = &sContainerStatus_ACTIVE
-var ContainerStatus_CREATING = &sContainerStatus_CREATING
-var ContainerStatus_DELETING = &sContainerStatus_DELETING
-
-var _CorsPolicy = &s_CorsPolicy
-var _CorsPolicy_member = &s_CorsPolicy_member
-
-var CorsPolicyNotFoundException = &sCorsPolicyNotFoundException
-var CorsPolicyNotFoundException_Message = &sCorsPolicyNotFoundException_Message
-
-var CorsRule = &sCorsRule
-var CorsRule_AllowedOrigins = &sCorsRule_AllowedOrigins
-var CorsRule_AllowedMethods = &sCorsRule_AllowedMethods
-var CorsRule_AllowedHeaders = &sCorsRule_AllowedHeaders
-var CorsRule_MaxAgeSeconds = &sCorsRule_MaxAgeSeconds
-var CorsRule_ExposeHeaders = &sCorsRule_ExposeHeaders
-
-var _Endpoint = &s_Endpoint
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _ExposeHeaders = &s_ExposeHeaders
-var _ExposeHeaders_member = &s_ExposeHeaders_member
-
-var _Header = &s_Header
-
-var InternalServerError = &sInternalServerError
-var InternalServerError_Message = &sInternalServerError_Message
-
-var _LifecyclePolicy = &s_LifecyclePolicy
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
-
-var _MaxAgeSeconds = &s_MaxAgeSeconds
-
-var MethodName = &sMethodName
-var MethodName_PUT = &sMethodName_PUT
-var MethodName_GET = &sMethodName_GET
-var MethodName_DELETE = &sMethodName_DELETE
-var MethodName_HEAD = &sMethodName_HEAD
-
-var MetricPolicy = &sMetricPolicy
-var MetricPolicy_ContainerLevelMetrics = &sMetricPolicy_ContainerLevelMetrics
-var MetricPolicy_MetricPolicyRules = &sMetricPolicy_MetricPolicyRules
-
-var MetricPolicyRule = &sMetricPolicyRule
-var MetricPolicyRule_ObjectGroup = &sMetricPolicyRule_ObjectGroup
-var MetricPolicyRule_ObjectGroupName = &sMetricPolicyRule_ObjectGroupName
-
-var _MetricPolicyRules = &s_MetricPolicyRules
-var _MetricPolicyRules_member = &s_MetricPolicyRules_member
-
-var _ObjectGroup = &s_ObjectGroup
-
-var _ObjectGroupName = &s_ObjectGroupName
-
-var _Origin = &s_Origin
-
-var _PaginationToken = &s_PaginationToken
-
-var PolicyNotFoundException = &sPolicyNotFoundException
-var PolicyNotFoundException_Message = &sPolicyNotFoundException_Message
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _TimeStamp = &s_TimeStamp
-
-var CreateContainerInput = &sCreateContainerInput
-var CreateContainerInput_ContainerName = &sCreateContainerInput_ContainerName
-var CreateContainerInput_Tags = &sCreateContainerInput_Tags
-
-var CreateContainerOutput = &sCreateContainerOutput
-var CreateContainerOutput_Container = &sCreateContainerOutput_Container
-
-var DeleteContainerInput = &sDeleteContainerInput
-var DeleteContainerInput_ContainerName = &sDeleteContainerInput_ContainerName
-
-var DeleteContainerOutput = &sDeleteContainerOutput
-
-var DeleteContainerPolicyInput = &sDeleteContainerPolicyInput
-var DeleteContainerPolicyInput_ContainerName = &sDeleteContainerPolicyInput_ContainerName
-
-var DeleteContainerPolicyOutput = &sDeleteContainerPolicyOutput
-
-var DeleteCorsPolicyInput = &sDeleteCorsPolicyInput
-var DeleteCorsPolicyInput_ContainerName = &sDeleteCorsPolicyInput_ContainerName
-
-var DeleteCorsPolicyOutput = &sDeleteCorsPolicyOutput
-
-var DeleteLifecyclePolicyInput = &sDeleteLifecyclePolicyInput
-var DeleteLifecyclePolicyInput_ContainerName = &sDeleteLifecyclePolicyInput_ContainerName
-
-var DeleteLifecyclePolicyOutput = &sDeleteLifecyclePolicyOutput
-
-var DeleteMetricPolicyInput = &sDeleteMetricPolicyInput
-var DeleteMetricPolicyInput_ContainerName = &sDeleteMetricPolicyInput_ContainerName
-
-var DeleteMetricPolicyOutput = &sDeleteMetricPolicyOutput
-
-var DescribeContainerInput = &sDescribeContainerInput
-var DescribeContainerInput_ContainerName = &sDescribeContainerInput_ContainerName
-
-var DescribeContainerOutput = &sDescribeContainerOutput
-var DescribeContainerOutput_Container = &sDescribeContainerOutput_Container
-
-var GetContainerPolicyInput = &sGetContainerPolicyInput
-var GetContainerPolicyInput_ContainerName = &sGetContainerPolicyInput_ContainerName
-
-var GetContainerPolicyOutput = &sGetContainerPolicyOutput
-var GetContainerPolicyOutput_Policy = &sGetContainerPolicyOutput_Policy
-
-var GetCorsPolicyInput = &sGetCorsPolicyInput
-var GetCorsPolicyInput_ContainerName = &sGetCorsPolicyInput_ContainerName
-
-var GetCorsPolicyOutput = &sGetCorsPolicyOutput
-var GetCorsPolicyOutput_CorsPolicy = &sGetCorsPolicyOutput_CorsPolicy
-
-var GetLifecyclePolicyInput = &sGetLifecyclePolicyInput
-var GetLifecyclePolicyInput_ContainerName = &sGetLifecyclePolicyInput_ContainerName
-
-var GetLifecyclePolicyOutput = &sGetLifecyclePolicyOutput
-var GetLifecyclePolicyOutput_LifecyclePolicy = &sGetLifecyclePolicyOutput_LifecyclePolicy
-
-var GetMetricPolicyInput = &sGetMetricPolicyInput
-var GetMetricPolicyInput_ContainerName = &sGetMetricPolicyInput_ContainerName
-
-var GetMetricPolicyOutput = &sGetMetricPolicyOutput
-var GetMetricPolicyOutput_MetricPolicy = &sGetMetricPolicyOutput_MetricPolicy
-
-var ListContainersInput = &sListContainersInput
-var ListContainersInput_NextToken = &sListContainersInput_NextToken
-var ListContainersInput_MaxResults = &sListContainersInput_MaxResults
-
-var ListContainersOutput = &sListContainersOutput
-var ListContainersOutput_Containers = &sListContainersOutput_Containers
-var ListContainersOutput_NextToken = &sListContainersOutput_NextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_Resource = &sListTagsForResourceInput_Resource
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_Tags = &sListTagsForResourceOutput_Tags
-
-var PutContainerPolicyInput = &sPutContainerPolicyInput
-var PutContainerPolicyInput_ContainerName = &sPutContainerPolicyInput_ContainerName
-var PutContainerPolicyInput_Policy = &sPutContainerPolicyInput_Policy
-
-var PutContainerPolicyOutput = &sPutContainerPolicyOutput
-
-var PutCorsPolicyInput = &sPutCorsPolicyInput
-var PutCorsPolicyInput_ContainerName = &sPutCorsPolicyInput_ContainerName
-var PutCorsPolicyInput_CorsPolicy = &sPutCorsPolicyInput_CorsPolicy
-
-var PutCorsPolicyOutput = &sPutCorsPolicyOutput
-
-var PutLifecyclePolicyInput = &sPutLifecyclePolicyInput
-var PutLifecyclePolicyInput_ContainerName = &sPutLifecyclePolicyInput_ContainerName
-var PutLifecyclePolicyInput_LifecyclePolicy = &sPutLifecyclePolicyInput_LifecyclePolicy
-
-var PutLifecyclePolicyOutput = &sPutLifecyclePolicyOutput
-
-var PutMetricPolicyInput = &sPutMetricPolicyInput
-var PutMetricPolicyInput_ContainerName = &sPutMetricPolicyInput_ContainerName
-var PutMetricPolicyInput_MetricPolicy = &sPutMetricPolicyInput_MetricPolicy
-
-var PutMetricPolicyOutput = &sPutMetricPolicyOutput
-
-var StartAccessLoggingInput = &sStartAccessLoggingInput
-var StartAccessLoggingInput_ContainerName = &sStartAccessLoggingInput_ContainerName
-
-var StartAccessLoggingOutput = &sStartAccessLoggingOutput
-
-var StopAccessLoggingInput = &sStopAccessLoggingInput
-var StopAccessLoggingInput_ContainerName = &sStopAccessLoggingInput_ContainerName
-
-var StopAccessLoggingOutput = &sStopAccessLoggingOutput
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_Resource = &sTagResourceInput_Resource
-var TagResourceInput_Tags = &sTagResourceInput_Tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_Resource = &sUntagResourceInput_Resource
-var UntagResourceInput_TagKeys = &sUntagResourceInput_TagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var MediaStore_20170901 = &smithy.ServiceSchema{Schema: &s_MediaStore_20170901, Version: "2017-09-01"}
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var emeVs,
+	eM5EK,
+	ecgxD,
+	eVuKO,
+	etbPW,
+	eEySY,
+	ep3PO,
+	eEymw,
+	ednmp,
+	eVdcV,
+	e8iJR,
+	eoHWu,
+	eM9Sf,
+	eWmTe,
+	eirAf,
+	eTEDd,
+	eDFRV,
+	ePbO5,
+	eq8z2,
+	eTF9d,
+	edZFM,
+	eejd0,
+	eZGSq, e70iw,
+	ebY3z, eabS9,
+	eG052, ec1Ou,
+	eaViJ, eLr4T, eXWX8, e1fvx, eV4jr, eheSg, emLZp,
+	e4mS7,
+	ex4m0,
+	eH2j5, e4glZ,
+	eT5wz, e9NB0, ePxto,
+	eOtL5, emi8h,
+	e3OmW,
+	eeTTt,
+	eoQal, e1uyA,
+	erQiV,
+	eZSak, ebMkU, ey7YD, eiGaV,
+	eQBhO, ep5tT,
+	eqeSG, ePQBr,
+	ePIFc, eFqDr, eohDo, eryY5, eeeEe, e7JMA,
+	efruU,
+	euPT3,
+	e4M2p, eHOSI,
+	el7Fy,
+	ez2Rg, emaMU,
+	e5Nod,
+	eeC8n, eSrIW,
+	eEnWJ,
+	eimnv, eID5S, eqixZ, ea46q, epcyD,
+	ePlUn, eZcvZ, ebftS,
+	eQ6dw, eak3B, ewJWB,
+	eGFsg, e8wGX,
+	ecWP9,
+	ep8CZ,
+	eR7Pd,
+	eMfLZ,
+	eo1e8, eNYe0,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	ePtMB,
+	egAsb, eCQSG, eqSIR,
+	eBDna, eCpMu,
+	eenwQ, eLrZf,
+	evQi9,
+	e0Zmr, ecW7t,
+	enoUB,
+	eTfjX, eKPFM,
+	eZij2,
+	eoOFo, eGpp6,
+	eDNpt,
+	eYu0w, e5rd3,
+	eBCCA,
+	eYyuq, eca8K,
+	e1Pq8, e1axm,
+	epCnE, eMwky,
+	edS2d, eyfrV,
+	egaHd, eEoMQ,
+	ewBpM, eql85,
+	eBkYt, evjyd,
+	eEH4J, eDJtP,
+	ejHJ7, eex50,
+	eVj9I, eStAK,
+	eY9rb, el1To, eGhhG,
+	eeolU, e3PkM, evlsX,
+	eICp0, eZsEy,
+	e1Zyj, ei1yv,
+	eZcxG, efPBS, eswc2,
+	ehjzm,
+	e8zs8, e3PJf, eqj8y,
+	ewVE6,
+	egdpD, eZHh1, e7pt2,
+	eQB7c,
+	e8Q93, eda1Q, eCl7W,
+	eAcn6,
+	eeuWQ, e02Ix,
+	epNk2,
+	eYUhQ, ejR5A,
+	ewfEZ,
+	eC116, eiaH7, eKSNS,
+	eSplO,
+	esgWv, eAj8j, e6zNB,
+	eXYR6 smithy.SchemaExtensions
+
+var imeVs = n("CreateContainer")
+var iM5EK = n("DeleteContainer")
+var icgxD = n("DeleteContainerPolicy")
+var iVuKO = n("DeleteCorsPolicy")
+var itbPW = n("DeleteLifecyclePolicy")
+var iEySY = n("DeleteMetricPolicy")
+var ip3PO = n("DescribeContainer")
+var iEymw = n("GetContainerPolicy")
+var idnmp = n("GetCorsPolicy")
+var iVdcV = n("GetLifecyclePolicy")
+var i8iJR = n("GetMetricPolicy")
+var ioHWu = n("ListContainers")
+var iM9Sf = n("ListTagsForResource")
+var iWmTe = n("PutContainerPolicy")
+var iirAf = n("PutCorsPolicy")
+var iTEDd = n("PutLifecyclePolicy")
+var iDFRV = n("PutMetricPolicy")
+var iPbO5 = n("StartAccessLogging")
+var iq8z2 = n("StopAccessLogging")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iejd0 = n("MediaStore_20170901")
+var iZGSq = n("AllowedHeaders")
+var ibY3z = n("AllowedMethods")
+var iG052 = n("AllowedOrigins")
+var iaViJ = n("Container")
+var i4mS7 = n("ContainerAccessLoggingEnabled")
+var ix4m0 = n("ContainerARN")
+var iH2j5 = n("ContainerInUseException")
+var iT5wz = n("ContainerLevelMetrics")
+var iOtL5 = n("ContainerList")
+var i3OmW = n("ContainerListLimit")
+var ieTTt = n("ContainerName")
+var ioQal = n("ContainerNotFoundException")
+var irQiV = n("ContainerPolicy")
+var iZSak = n("ContainerStatus")
+var iQBhO = n("CorsPolicy")
+var iqeSG = n("CorsPolicyNotFoundException")
+var iPIFc = n("CorsRule")
+var ifruU = n("Endpoint")
+var iuPT3 = n("ErrorMessage")
+var i4M2p = n("ExposeHeaders")
+var il7Fy = n("Header")
+var iz2Rg = n("InternalServerError")
+var i5Nod = n("LifecyclePolicy")
+var ieC8n = n("LimitExceededException")
+var iEnWJ = n("MaxAgeSeconds")
+var iimnv = n("MethodName")
+var iPlUn = n("MetricPolicy")
+var iQ6dw = n("MetricPolicyRule")
+var iGFsg = n("MetricPolicyRules")
+var icWP9 = n("ObjectGroup")
+var ip8CZ = n("ObjectGroupName")
+var iR7Pd = n("Origin")
+var iMfLZ = n("PaginationToken")
+var io1e8 = n("PolicyNotFoundException")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iPtMB = n("TimeStamp")
+var igAsb = n("CreateContainerInput")
+var iBDna = n("CreateContainerOutput")
+var ienwQ = n("DeleteContainerInput")
+var ivQi9 = n("DeleteContainerOutput")
+var i0Zmr = n("DeleteContainerPolicyInput")
+var inoUB = n("DeleteContainerPolicyOutput")
+var iTfjX = n("DeleteCorsPolicyInput")
+var iZij2 = n("DeleteCorsPolicyOutput")
+var ioOFo = n("DeleteLifecyclePolicyInput")
+var iDNpt = n("DeleteLifecyclePolicyOutput")
+var iYu0w = n("DeleteMetricPolicyInput")
+var iBCCA = n("DeleteMetricPolicyOutput")
+var iYyuq = n("DescribeContainerInput")
+var i1Pq8 = n("DescribeContainerOutput")
+var ipCnE = n("GetContainerPolicyInput")
+var idS2d = n("GetContainerPolicyOutput")
+var igaHd = n("GetCorsPolicyInput")
+var iwBpM = n("GetCorsPolicyOutput")
+var iBkYt = n("GetLifecyclePolicyInput")
+var iEH4J = n("GetLifecyclePolicyOutput")
+var ijHJ7 = n("GetMetricPolicyInput")
+var iVj9I = n("GetMetricPolicyOutput")
+var iY9rb = n("ListContainersInput")
+var ieolU = n("ListContainersOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iZcxG = n("PutContainerPolicyInput")
+var ihjzm = n("PutContainerPolicyOutput")
+var i8zs8 = n("PutCorsPolicyInput")
+var iwVE6 = n("PutCorsPolicyOutput")
+var igdpD = n("PutLifecyclePolicyInput")
+var iQB7c = n("PutLifecyclePolicyOutput")
+var i8Q93 = n("PutMetricPolicyInput")
+var iAcn6 = n("PutMetricPolicyOutput")
+var ieuWQ = n("StartAccessLoggingInput")
+var ipNk2 = n("StartAccessLoggingOutput")
+var iYUhQ = n("StopAccessLoggingInput")
+var iwfEZ = n("StopAccessLoggingOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://mediastore.amazonaws.com/doc/2017-09-01"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+
+var mZGSq = l(&s70iw)
+var mbY3z = l(&sabS9)
+var mG052 = l(&sc1Ou)
+var maViJ = l(&sLr4T, &sXWX8, &s1fvx, &sV4jr, &sheSg, &smLZp)
+var mH2j5 = l(&s4glZ)
+var mT5wz = l(&s9NB0, &sPxto)
+var mOtL5 = l(&smi8h)
+var moQal = l(&s1uyA)
+var mZSak = l(&sbMkU, &sy7YD, &siGaV)
+var mQBhO = l(&sp5tT)
+var mqeSG = l(&sPQBr)
+var mPIFc = l(&sFqDr, &sohDo, &sryY5, &seeEe, &s7JMA)
+var m4M2p = l(&sHOSI)
+var mz2Rg = l(&smaMU)
+var meC8n = l(&sSrIW)
+var mimnv = l(&sID5S, &sqixZ, &sa46q, &spcyD)
+var mPlUn = l(&sZcvZ, &sbftS)
+var mQ6dw = l(&sak3B, &swJWB)
+var mGFsg = l(&s8wGX)
+var mo1e8 = l(&sNYe0)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mgAsb = l(&sCQSG, &sqSIR)
+var mBDna = l(&sCpMu)
+var menwQ = l(&sLrZf)
+var m0Zmr = l(&scW7t)
+var mTfjX = l(&sKPFM)
+var moOFo = l(&sGpp6)
+var mYu0w = l(&s5rd3)
+var mYyuq = l(&sca8K)
+var m1Pq8 = l(&s1axm)
+var mpCnE = l(&sMwky)
+var mdS2d = l(&syfrV)
+var mgaHd = l(&sEoMQ)
+var mwBpM = l(&sql85)
+var mBkYt = l(&svjyd)
+var mEH4J = l(&sDJtP)
+var mjHJ7 = l(&sex50)
+var mVj9I = l(&sStAK)
+var mY9rb = l(&sl1To, &sGhhG)
+var meolU = l(&s3PkM, &svlsX)
+var mICp0 = l(&sZsEy)
+var m1Zyj = l(&si1yv)
+var mZcxG = l(&sfPBS, &sswc2)
+var m8zs8 = l(&s3PJf, &sqj8y)
+var mgdpD = l(&sZHh1, &s7pt2)
+var m8Q93 = l(&sda1Q, &sCl7W)
+var meuWQ = l(&s02Ix)
+var mYUhQ = l(&sjR5A)
+var mC116 = l(&siaH7, &sKSNS)
+var msgWv = l(&sAj8j, &s6zNB)
+
+var smeVs = s(&imeVs, nil, nil, kO, &emeVs)
+var sM5EK = s(&iM5EK, nil, nil, kO, &eM5EK)
+var scgxD = s(&icgxD, nil, nil, kO, &ecgxD)
+var sVuKO = s(&iVuKO, nil, nil, kO, &eVuKO)
+var stbPW = s(&itbPW, nil, nil, kO, &etbPW)
+var sEySY = s(&iEySY, nil, nil, kO, &eEySY)
+var sp3PO = s(&ip3PO, nil, nil, kO, &ep3PO)
+var sEymw = s(&iEymw, nil, nil, kO, &eEymw)
+var sdnmp = s(&idnmp, nil, nil, kO, &ednmp)
+var sVdcV = s(&iVdcV, nil, nil, kO, &eVdcV)
+var s8iJR = s(&i8iJR, nil, nil, kO, &e8iJR)
+var soHWu = s(&ioHWu, nil, nil, kO, &eoHWu)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sWmTe = s(&iWmTe, nil, nil, kO, &eWmTe)
+var sirAf = s(&iirAf, nil, nil, kO, &eirAf)
+var sTEDd = s(&iTEDd, nil, nil, kO, &eTEDd)
+var sDFRV = s(&iDFRV, nil, nil, kO, &eDFRV)
+var sPbO5 = s(&iPbO5, nil, nil, kO, &ePbO5)
+var sq8z2 = s(&iq8z2, nil, nil, kO, &eq8z2)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sejd0 = s(&iejd0, nil, &t1, kV, &eejd0)
+var sZGSq = s(&iZGSq, &mZGSq, nil, kL, &eZGSq)
+var s70iw = f("member", &il7Fy, nil, nil, ks, &e70iw)
+var sbY3z = s(&ibY3z, &mbY3z, nil, kL, &ebY3z)
+var sabS9 = f("member", &iimnv, &mimnv, nil, ke, &eabS9)
+var sG052 = s(&iG052, &mG052, nil, kL, &eG052)
+var sc1Ou = f("member", &iR7Pd, nil, nil, ks, &ec1Ou)
+var saViJ = s(&iaViJ, &maViJ, nil, kT, &eaViJ)
+var sLr4T = f("Endpoint", &ifruU, nil, nil, ks, &eLr4T)
+var sXWX8 = f("CreationTime", &iPtMB, nil, nil, kt, &eXWX8)
+var s1fvx = f("ARN", &ix4m0, nil, nil, ks, &e1fvx)
+var sV4jr = f("Name", &ieTTt, nil, nil, ks, &eV4jr)
+var sheSg = f("Status", &iZSak, &mZSak, nil, ke, &eheSg)
+var smLZp = f("AccessLoggingEnabled", &i4mS7, nil, nil, kz, &emLZp)
+var s4mS7 = s(&i4mS7, nil, nil, kz, &e4mS7)
+var sx4m0 = s(&ix4m0, nil, nil, ks, &ex4m0)
+var sH2j5 = s(&iH2j5, &mH2j5, &t2, kT, &eH2j5)
+var s4glZ = f("Message", &iuPT3, nil, nil, ks, &e4glZ)
+var sT5wz = s(&iT5wz, &mT5wz, nil, ke, &eT5wz)
+var s9NB0 = f("ENABLED", &pUnit, nil, nil, kT, &e9NB0)
+var sPxto = f("DISABLED", &pUnit, nil, nil, kT, &ePxto)
+var sOtL5 = s(&iOtL5, &mOtL5, nil, kL, &eOtL5)
+var smi8h = f("member", &iaViJ, &maViJ, nil, kT, &emi8h)
+var s3OmW = s(&i3OmW, nil, nil, ki, &e3OmW)
+var seTTt = s(&ieTTt, nil, nil, ks, &eeTTt)
+var soQal = s(&ioQal, &moQal, &t2, kT, &eoQal)
+var s1uyA = f("Message", &iuPT3, nil, nil, ks, &e1uyA)
+var srQiV = s(&irQiV, nil, nil, ks, &erQiV)
+var sZSak = s(&iZSak, &mZSak, nil, ke, &eZSak)
+var sbMkU = f("ACTIVE", &pUnit, nil, nil, kT, &ebMkU)
+var sy7YD = f("CREATING", &pUnit, nil, nil, kT, &ey7YD)
+var siGaV = f("DELETING", &pUnit, nil, nil, kT, &eiGaV)
+var sQBhO = s(&iQBhO, &mQBhO, nil, kL, &eQBhO)
+var sp5tT = f("member", &iPIFc, &mPIFc, nil, kT, &ep5tT)
+var sqeSG = s(&iqeSG, &mqeSG, &t2, kT, &eqeSG)
+var sPQBr = f("Message", &iuPT3, nil, nil, ks, &ePQBr)
+var sPIFc = s(&iPIFc, &mPIFc, nil, kT, &ePIFc)
+var sFqDr = f("AllowedOrigins", &iG052, &mG052, nil, kL, &eFqDr)
+var sohDo = f("AllowedMethods", &ibY3z, &mbY3z, nil, kL, &eohDo)
+var sryY5 = f("AllowedHeaders", &iZGSq, &mZGSq, nil, kL, &eryY5)
+var seeEe = f("MaxAgeSeconds", &iEnWJ, nil, nil, ki, &eeeEe)
+var s7JMA = f("ExposeHeaders", &i4M2p, &m4M2p, nil, kL, &e7JMA)
+var sfruU = s(&ifruU, nil, nil, ks, &efruU)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s4M2p = s(&i4M2p, &m4M2p, nil, kL, &e4M2p)
+var sHOSI = f("member", &il7Fy, nil, nil, ks, &eHOSI)
+var sl7Fy = s(&il7Fy, nil, nil, ks, &el7Fy)
+var sz2Rg = s(&iz2Rg, &mz2Rg, &t3, kT, &ez2Rg)
+var smaMU = f("Message", &iuPT3, nil, nil, ks, &emaMU)
+var s5Nod = s(&i5Nod, nil, nil, ks, &e5Nod)
+var seC8n = s(&ieC8n, &meC8n, &t2, kT, &eeC8n)
+var sSrIW = f("Message", &iuPT3, nil, nil, ks, &eSrIW)
+var sEnWJ = s(&iEnWJ, nil, nil, ki, &eEnWJ)
+var simnv = s(&iimnv, &mimnv, nil, ke, &eimnv)
+var sID5S = f("PUT", &pUnit, nil, nil, kT, &eID5S)
+var sqixZ = f("GET", &pUnit, nil, nil, kT, &eqixZ)
+var sa46q = f("DELETE", &pUnit, nil, nil, kT, &ea46q)
+var spcyD = f("HEAD", &pUnit, nil, nil, kT, &epcyD)
+var sPlUn = s(&iPlUn, &mPlUn, nil, kT, &ePlUn)
+var sZcvZ = f("ContainerLevelMetrics", &iT5wz, &mT5wz, nil, ke, &eZcvZ)
+var sbftS = f("MetricPolicyRules", &iGFsg, &mGFsg, nil, kL, &ebftS)
+var sQ6dw = s(&iQ6dw, &mQ6dw, nil, kT, &eQ6dw)
+var sak3B = f("ObjectGroup", &icWP9, nil, nil, ks, &eak3B)
+var swJWB = f("ObjectGroupName", &ip8CZ, nil, nil, ks, &ewJWB)
+var sGFsg = s(&iGFsg, &mGFsg, nil, kL, &eGFsg)
+var s8wGX = f("member", &iQ6dw, &mQ6dw, nil, kT, &e8wGX)
+var scWP9 = s(&icWP9, nil, nil, ks, &ecWP9)
+var sp8CZ = s(&ip8CZ, nil, nil, ks, &ep8CZ)
+var sR7Pd = s(&iR7Pd, nil, nil, ks, &eR7Pd)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var so1e8 = s(&io1e8, &mo1e8, &t2, kT, &eo1e8)
+var sNYe0 = f("Message", &iuPT3, nil, nil, ks, &eNYe0)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sPtMB = s(&iPtMB, nil, nil, kt, &ePtMB)
+var sgAsb = s(&igAsb, &mgAsb, nil, kT, &egAsb)
+var sCQSG = f("ContainerName", &ieTTt, nil, nil, ks, &eCQSG)
+var sqSIR = f("Tags", &ivT8A, &mvT8A, nil, kL, &eqSIR)
+var sBDna = s(&iBDna, &mBDna, nil, kT, &eBDna)
+var sCpMu = f("Container", &iaViJ, &maViJ, nil, kT, &eCpMu)
+var senwQ = s(&ienwQ, &menwQ, nil, kT, &eenwQ)
+var sLrZf = f("ContainerName", &ieTTt, nil, nil, ks, &eLrZf)
+var svQi9 = s(&ivQi9, nil, nil, kT, &evQi9)
+var s0Zmr = s(&i0Zmr, &m0Zmr, nil, kT, &e0Zmr)
+var scW7t = f("ContainerName", &ieTTt, nil, nil, ks, &ecW7t)
+var snoUB = s(&inoUB, nil, nil, kT, &enoUB)
+var sTfjX = s(&iTfjX, &mTfjX, nil, kT, &eTfjX)
+var sKPFM = f("ContainerName", &ieTTt, nil, nil, ks, &eKPFM)
+var sZij2 = s(&iZij2, nil, nil, kT, &eZij2)
+var soOFo = s(&ioOFo, &moOFo, nil, kT, &eoOFo)
+var sGpp6 = f("ContainerName", &ieTTt, nil, nil, ks, &eGpp6)
+var sDNpt = s(&iDNpt, nil, nil, kT, &eDNpt)
+var sYu0w = s(&iYu0w, &mYu0w, nil, kT, &eYu0w)
+var s5rd3 = f("ContainerName", &ieTTt, nil, nil, ks, &e5rd3)
+var sBCCA = s(&iBCCA, nil, nil, kT, &eBCCA)
+var sYyuq = s(&iYyuq, &mYyuq, nil, kT, &eYyuq)
+var sca8K = f("ContainerName", &ieTTt, nil, nil, ks, &eca8K)
+var s1Pq8 = s(&i1Pq8, &m1Pq8, nil, kT, &e1Pq8)
+var s1axm = f("Container", &iaViJ, &maViJ, nil, kT, &e1axm)
+var spCnE = s(&ipCnE, &mpCnE, nil, kT, &epCnE)
+var sMwky = f("ContainerName", &ieTTt, nil, nil, ks, &eMwky)
+var sdS2d = s(&idS2d, &mdS2d, nil, kT, &edS2d)
+var syfrV = f("Policy", &irQiV, nil, nil, ks, &eyfrV)
+var sgaHd = s(&igaHd, &mgaHd, nil, kT, &egaHd)
+var sEoMQ = f("ContainerName", &ieTTt, nil, nil, ks, &eEoMQ)
+var swBpM = s(&iwBpM, &mwBpM, nil, kT, &ewBpM)
+var sql85 = f("CorsPolicy", &iQBhO, &mQBhO, nil, kL, &eql85)
+var sBkYt = s(&iBkYt, &mBkYt, nil, kT, &eBkYt)
+var svjyd = f("ContainerName", &ieTTt, nil, nil, ks, &evjyd)
+var sEH4J = s(&iEH4J, &mEH4J, nil, kT, &eEH4J)
+var sDJtP = f("LifecyclePolicy", &i5Nod, nil, nil, ks, &eDJtP)
+var sjHJ7 = s(&ijHJ7, &mjHJ7, nil, kT, &ejHJ7)
+var sex50 = f("ContainerName", &ieTTt, nil, nil, ks, &eex50)
+var sVj9I = s(&iVj9I, &mVj9I, nil, kT, &eVj9I)
+var sStAK = f("MetricPolicy", &iPlUn, &mPlUn, nil, kT, &eStAK)
+var sY9rb = s(&iY9rb, &mY9rb, nil, kT, &eY9rb)
+var sl1To = f("NextToken", &iMfLZ, nil, nil, ks, &el1To)
+var sGhhG = f("MaxResults", &i3OmW, nil, nil, ki, &eGhhG)
+var seolU = s(&ieolU, &meolU, nil, kT, &eeolU)
+var s3PkM = f("Containers", &iOtL5, &mOtL5, nil, kL, &e3PkM)
+var svlsX = f("NextToken", &iMfLZ, nil, nil, ks, &evlsX)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sZsEy = f("Resource", &ix4m0, nil, nil, ks, &eZsEy)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &ivT8A, &mvT8A, nil, kL, &ei1yv)
+var sZcxG = s(&iZcxG, &mZcxG, nil, kT, &eZcxG)
+var sfPBS = f("ContainerName", &ieTTt, nil, nil, ks, &efPBS)
+var sswc2 = f("Policy", &irQiV, nil, nil, ks, &eswc2)
+var shjzm = s(&ihjzm, nil, nil, kT, &ehjzm)
+var s8zs8 = s(&i8zs8, &m8zs8, nil, kT, &e8zs8)
+var s3PJf = f("ContainerName", &ieTTt, nil, nil, ks, &e3PJf)
+var sqj8y = f("CorsPolicy", &iQBhO, &mQBhO, nil, kL, &eqj8y)
+var swVE6 = s(&iwVE6, nil, nil, kT, &ewVE6)
+var sgdpD = s(&igdpD, &mgdpD, nil, kT, &egdpD)
+var sZHh1 = f("ContainerName", &ieTTt, nil, nil, ks, &eZHh1)
+var s7pt2 = f("LifecyclePolicy", &i5Nod, nil, nil, ks, &e7pt2)
+var sQB7c = s(&iQB7c, nil, nil, kT, &eQB7c)
+var s8Q93 = s(&i8Q93, &m8Q93, nil, kT, &e8Q93)
+var sda1Q = f("ContainerName", &ieTTt, nil, nil, ks, &eda1Q)
+var sCl7W = f("MetricPolicy", &iPlUn, &mPlUn, nil, kT, &eCl7W)
+var sAcn6 = s(&iAcn6, nil, nil, kT, &eAcn6)
+var seuWQ = s(&ieuWQ, &meuWQ, nil, kT, &eeuWQ)
+var s02Ix = f("ContainerName", &ieTTt, nil, nil, ks, &e02Ix)
+var spNk2 = s(&ipNk2, nil, nil, kT, &epNk2)
+var sYUhQ = s(&iYUhQ, &mYUhQ, nil, kT, &eYUhQ)
+var sjR5A = f("ContainerName", &ieTTt, nil, nil, ks, &ejR5A)
+var swfEZ = s(&iwfEZ, nil, nil, kT, &ewfEZ)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var siaH7 = f("Resource", &ix4m0, nil, nil, ks, &eiaH7)
+var sKSNS = f("Tags", &ivT8A, &mvT8A, nil, kL, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sAj8j = f("Resource", &ix4m0, nil, nil, ks, &eAj8j)
+var s6zNB = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &e6zNB)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+
+var CreateContainer = &smeVs
+
+var DeleteContainer = &sM5EK
+
+var DeleteContainerPolicy = &scgxD
+
+var DeleteCorsPolicy = &sVuKO
+
+var DeleteLifecyclePolicy = &stbPW
+
+var DeleteMetricPolicy = &sEySY
+
+var DescribeContainer = &sp3PO
+
+var GetContainerPolicy = &sEymw
+
+var GetCorsPolicy = &sdnmp
+
+var GetLifecyclePolicy = &sVdcV
+
+var GetMetricPolicy = &s8iJR
+
+var ListContainers = &soHWu
+
+var ListTagsForResource = &sM9Sf
+
+var PutContainerPolicy = &sWmTe
+
+var PutCorsPolicy = &sirAf
+
+var PutLifecyclePolicy = &sTEDd
+
+var PutMetricPolicy = &sDFRV
+
+var StartAccessLogging = &sPbO5
+
+var StopAccessLogging = &sq8z2
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _MediaStore_20170901 = &sejd0
+
+var _AllowedHeaders = &sZGSq
+var _AllowedHeaders_member = &s70iw
+
+var _AllowedMethods = &sbY3z
+var _AllowedMethods_member = &sabS9
+
+var _AllowedOrigins = &sG052
+var _AllowedOrigins_member = &sc1Ou
+
+var Container = &saViJ
+var Container_Endpoint = &sLr4T
+var Container_CreationTime = &sXWX8
+var Container_ARN = &s1fvx
+var Container_Name = &sV4jr
+var Container_Status = &sheSg
+var Container_AccessLoggingEnabled = &smLZp
+
+var _ContainerAccessLoggingEnabled = &s4mS7
+
+var _ContainerARN = &sx4m0
+
+var ContainerInUseException = &sH2j5
+var ContainerInUseException_Message = &s4glZ
+
+var ContainerLevelMetrics = &sT5wz
+var ContainerLevelMetrics_ENABLED = &s9NB0
+var ContainerLevelMetrics_DISABLED = &sPxto
+
+var _ContainerList = &sOtL5
+var _ContainerList_member = &smi8h
+
+var _ContainerListLimit = &s3OmW
+
+var _ContainerName = &seTTt
+
+var ContainerNotFoundException = &soQal
+var ContainerNotFoundException_Message = &s1uyA
+
+var _ContainerPolicy = &srQiV
+
+var ContainerStatus = &sZSak
+var ContainerStatus_ACTIVE = &sbMkU
+var ContainerStatus_CREATING = &sy7YD
+var ContainerStatus_DELETING = &siGaV
+
+var _CorsPolicy = &sQBhO
+var _CorsPolicy_member = &sp5tT
+
+var CorsPolicyNotFoundException = &sqeSG
+var CorsPolicyNotFoundException_Message = &sPQBr
+
+var CorsRule = &sPIFc
+var CorsRule_AllowedOrigins = &sFqDr
+var CorsRule_AllowedMethods = &sohDo
+var CorsRule_AllowedHeaders = &sryY5
+var CorsRule_MaxAgeSeconds = &seeEe
+var CorsRule_ExposeHeaders = &s7JMA
+
+var _Endpoint = &sfruU
+
+var _ErrorMessage = &suPT3
+
+var _ExposeHeaders = &s4M2p
+var _ExposeHeaders_member = &sHOSI
+
+var _Header = &sl7Fy
+
+var InternalServerError = &sz2Rg
+var InternalServerError_Message = &smaMU
+
+var _LifecyclePolicy = &s5Nod
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var _MaxAgeSeconds = &sEnWJ
+
+var MethodName = &simnv
+var MethodName_PUT = &sID5S
+var MethodName_GET = &sqixZ
+var MethodName_DELETE = &sa46q
+var MethodName_HEAD = &spcyD
+
+var MetricPolicy = &sPlUn
+var MetricPolicy_ContainerLevelMetrics = &sZcvZ
+var MetricPolicy_MetricPolicyRules = &sbftS
+
+var MetricPolicyRule = &sQ6dw
+var MetricPolicyRule_ObjectGroup = &sak3B
+var MetricPolicyRule_ObjectGroupName = &swJWB
+
+var _MetricPolicyRules = &sGFsg
+var _MetricPolicyRules_member = &s8wGX
+
+var _ObjectGroup = &scWP9
+
+var _ObjectGroupName = &sp8CZ
+
+var _Origin = &sR7Pd
+
+var _PaginationToken = &sMfLZ
+
+var PolicyNotFoundException = &so1e8
+var PolicyNotFoundException_Message = &sNYe0
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TimeStamp = &sPtMB
+
+var CreateContainerInput = &sgAsb
+var CreateContainerInput_ContainerName = &sCQSG
+var CreateContainerInput_Tags = &sqSIR
+
+var CreateContainerOutput = &sBDna
+var CreateContainerOutput_Container = &sCpMu
+
+var DeleteContainerInput = &senwQ
+var DeleteContainerInput_ContainerName = &sLrZf
+
+var DeleteContainerOutput = &svQi9
+
+var DeleteContainerPolicyInput = &s0Zmr
+var DeleteContainerPolicyInput_ContainerName = &scW7t
+
+var DeleteContainerPolicyOutput = &snoUB
+
+var DeleteCorsPolicyInput = &sTfjX
+var DeleteCorsPolicyInput_ContainerName = &sKPFM
+
+var DeleteCorsPolicyOutput = &sZij2
+
+var DeleteLifecyclePolicyInput = &soOFo
+var DeleteLifecyclePolicyInput_ContainerName = &sGpp6
+
+var DeleteLifecyclePolicyOutput = &sDNpt
+
+var DeleteMetricPolicyInput = &sYu0w
+var DeleteMetricPolicyInput_ContainerName = &s5rd3
+
+var DeleteMetricPolicyOutput = &sBCCA
+
+var DescribeContainerInput = &sYyuq
+var DescribeContainerInput_ContainerName = &sca8K
+
+var DescribeContainerOutput = &s1Pq8
+var DescribeContainerOutput_Container = &s1axm
+
+var GetContainerPolicyInput = &spCnE
+var GetContainerPolicyInput_ContainerName = &sMwky
+
+var GetContainerPolicyOutput = &sdS2d
+var GetContainerPolicyOutput_Policy = &syfrV
+
+var GetCorsPolicyInput = &sgaHd
+var GetCorsPolicyInput_ContainerName = &sEoMQ
+
+var GetCorsPolicyOutput = &swBpM
+var GetCorsPolicyOutput_CorsPolicy = &sql85
+
+var GetLifecyclePolicyInput = &sBkYt
+var GetLifecyclePolicyInput_ContainerName = &svjyd
+
+var GetLifecyclePolicyOutput = &sEH4J
+var GetLifecyclePolicyOutput_LifecyclePolicy = &sDJtP
+
+var GetMetricPolicyInput = &sjHJ7
+var GetMetricPolicyInput_ContainerName = &sex50
+
+var GetMetricPolicyOutput = &sVj9I
+var GetMetricPolicyOutput_MetricPolicy = &sStAK
+
+var ListContainersInput = &sY9rb
+var ListContainersInput_NextToken = &sl1To
+var ListContainersInput_MaxResults = &sGhhG
+
+var ListContainersOutput = &seolU
+var ListContainersOutput_Containers = &s3PkM
+var ListContainersOutput_NextToken = &svlsX
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_Resource = &sZsEy
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var PutContainerPolicyInput = &sZcxG
+var PutContainerPolicyInput_ContainerName = &sfPBS
+var PutContainerPolicyInput_Policy = &sswc2
+
+var PutContainerPolicyOutput = &shjzm
+
+var PutCorsPolicyInput = &s8zs8
+var PutCorsPolicyInput_ContainerName = &s3PJf
+var PutCorsPolicyInput_CorsPolicy = &sqj8y
+
+var PutCorsPolicyOutput = &swVE6
+
+var PutLifecyclePolicyInput = &sgdpD
+var PutLifecyclePolicyInput_ContainerName = &sZHh1
+var PutLifecyclePolicyInput_LifecyclePolicy = &s7pt2
+
+var PutLifecyclePolicyOutput = &sQB7c
+
+var PutMetricPolicyInput = &s8Q93
+var PutMetricPolicyInput_ContainerName = &sda1Q
+var PutMetricPolicyInput_MetricPolicy = &sCl7W
+
+var PutMetricPolicyOutput = &sAcn6
+
+var StartAccessLoggingInput = &seuWQ
+var StartAccessLoggingInput_ContainerName = &s02Ix
+
+var StartAccessLoggingOutput = &spNk2
+
+var StopAccessLoggingInput = &sYUhQ
+var StopAccessLoggingInput_ContainerName = &sjR5A
+
+var StopAccessLoggingOutput = &swfEZ
+
+var TagResourceInput = &sC116
+var TagResourceInput_Resource = &siaH7
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_Resource = &sAj8j
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UntagResourceOutput = &sXYR6
+
+var MediaStore_20170901 = &smithy.ServiceSchema{Schema: &sejd0, Version: "2017-09-01"}

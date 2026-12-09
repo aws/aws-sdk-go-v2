@@ -7,2377 +7,1990 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateCluster                                                              smithy.SchemaExtensions
-	eCreateComputeNodeGroup                                                     smithy.SchemaExtensions
-	eCreateQueue                                                                smithy.SchemaExtensions
-	eDeleteCluster                                                              smithy.SchemaExtensions
-	eDeleteComputeNodeGroup                                                     smithy.SchemaExtensions
-	eDeleteQueue                                                                smithy.SchemaExtensions
-	eGetCluster                                                                 smithy.SchemaExtensions
-	eGetComputeNodeGroup                                                        smithy.SchemaExtensions
-	eGetQueue                                                                   smithy.SchemaExtensions
-	eListClusters                                                               smithy.SchemaExtensions
-	eListComputeNodeGroups                                                      smithy.SchemaExtensions
-	eListQueues                                                                 smithy.SchemaExtensions
-	eListTagsForResource                                                        smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstance                                           smithy.SchemaExtensions
-	eTagResource                                                                smithy.SchemaExtensions
-	eUntagResource                                                              smithy.SchemaExtensions
-	eUpdateCluster                                                              smithy.SchemaExtensions
-	eUpdateComputeNodeGroup                                                     smithy.SchemaExtensions
-	eUpdateQueue                                                                smithy.SchemaExtensions
-	e_AWSParallelComputingService                                               smithy.SchemaExtensions
-	eAccessDeniedException                                                      smithy.SchemaExtensions
-	eAccessDeniedException_message                                              smithy.SchemaExtensions
-	eAccounting                                                                 smithy.SchemaExtensions
-	eAccounting_defaultPurgeTimeInDays                                          smithy.SchemaExtensions
-	eAccounting_mode                                                            smithy.SchemaExtensions
-	eAccountingMode                                                             smithy.SchemaExtensions
-	eAccountingMode_STANDARD                                                    smithy.SchemaExtensions
-	eAccountingMode_NONE                                                        smithy.SchemaExtensions
-	eAccountingRequest                                                          smithy.SchemaExtensions
-	eAccountingRequest_defaultPurgeTimeInDays                                   smithy.SchemaExtensions
-	eAccountingRequest_mode                                                     smithy.SchemaExtensions
-	e_AmiId                                                                     smithy.SchemaExtensions
-	e_AmiIdOrEmpty                                                              smithy.SchemaExtensions
-	e_Arn                                                                       smithy.SchemaExtensions
-	e_BootstrapId                                                               smithy.SchemaExtensions
-	eCgroupCustomSetting                                                        smithy.SchemaExtensions
-	eCgroupCustomSetting_parameterName                                          smithy.SchemaExtensions
-	eCgroupCustomSetting_parameterValue                                         smithy.SchemaExtensions
-	e_CgroupCustomSettings                                                      smithy.SchemaExtensions
-	e_CgroupCustomSettings_member                                               smithy.SchemaExtensions
-	eCluster                                                                    smithy.SchemaExtensions
-	eCluster_name                                                               smithy.SchemaExtensions
-	eCluster_id                                                                 smithy.SchemaExtensions
-	eCluster_arn                                                                smithy.SchemaExtensions
-	eCluster_status                                                             smithy.SchemaExtensions
-	eCluster_createdAt                                                          smithy.SchemaExtensions
-	eCluster_modifiedAt                                                         smithy.SchemaExtensions
-	eCluster_scheduler                                                          smithy.SchemaExtensions
-	eCluster_size                                                               smithy.SchemaExtensions
-	eCluster_slurmConfiguration                                                 smithy.SchemaExtensions
-	eCluster_networking                                                         smithy.SchemaExtensions
-	eCluster_endpoints                                                          smithy.SchemaExtensions
-	eCluster_errorInfo                                                          smithy.SchemaExtensions
-	e_ClusterIdentifier                                                         smithy.SchemaExtensions
-	e_ClusterList                                                               smithy.SchemaExtensions
-	e_ClusterList_member                                                        smithy.SchemaExtensions
-	e_ClusterName                                                               smithy.SchemaExtensions
-	eClusterSlurmConfiguration                                                  smithy.SchemaExtensions
-	eClusterSlurmConfiguration_scaleDownIdleTimeInSeconds                       smithy.SchemaExtensions
-	eClusterSlurmConfiguration_slurmCustomSettings                              smithy.SchemaExtensions
-	eClusterSlurmConfiguration_slurmdbdCustomSettings                           smithy.SchemaExtensions
-	eClusterSlurmConfiguration_cgroupCustomSettings                             smithy.SchemaExtensions
-	eClusterSlurmConfiguration_jobSubmitPlugins                                 smithy.SchemaExtensions
-	eClusterSlurmConfiguration_authKey                                          smithy.SchemaExtensions
-	eClusterSlurmConfiguration_jwtAuth                                          smithy.SchemaExtensions
-	eClusterSlurmConfiguration_accounting                                       smithy.SchemaExtensions
-	eClusterSlurmConfiguration_slurmRest                                        smithy.SchemaExtensions
-	eClusterSlurmConfigurationRequest                                           smithy.SchemaExtensions
-	eClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds                smithy.SchemaExtensions
-	eClusterSlurmConfigurationRequest_slurmCustomSettings                       smithy.SchemaExtensions
-	eClusterSlurmConfigurationRequest_slurmdbdCustomSettings                    smithy.SchemaExtensions
-	eClusterSlurmConfigurationRequest_cgroupCustomSettings                      smithy.SchemaExtensions
-	eClusterSlurmConfigurationRequest_jobSubmitPlugins                          smithy.SchemaExtensions
-	eClusterSlurmConfigurationRequest_accounting                                smithy.SchemaExtensions
-	eClusterSlurmConfigurationRequest_slurmRest                                 smithy.SchemaExtensions
-	eClusterStatus                                                              smithy.SchemaExtensions
-	eClusterStatus_CREATING                                                     smithy.SchemaExtensions
-	eClusterStatus_ACTIVE                                                       smithy.SchemaExtensions
-	eClusterStatus_UPDATING                                                     smithy.SchemaExtensions
-	eClusterStatus_DELETING                                                     smithy.SchemaExtensions
-	eClusterStatus_CREATE_FAILED                                                smithy.SchemaExtensions
-	eClusterStatus_DELETE_FAILED                                                smithy.SchemaExtensions
-	eClusterStatus_UPDATE_FAILED                                                smithy.SchemaExtensions
-	eClusterStatus_SUSPENDING                                                   smithy.SchemaExtensions
-	eClusterStatus_SUSPENDED                                                    smithy.SchemaExtensions
-	eClusterStatus_RESUMING                                                     smithy.SchemaExtensions
-	eClusterSummary                                                             smithy.SchemaExtensions
-	eClusterSummary_name                                                        smithy.SchemaExtensions
-	eClusterSummary_id                                                          smithy.SchemaExtensions
-	eClusterSummary_arn                                                         smithy.SchemaExtensions
-	eClusterSummary_createdAt                                                   smithy.SchemaExtensions
-	eClusterSummary_modifiedAt                                                  smithy.SchemaExtensions
-	eClusterSummary_status                                                      smithy.SchemaExtensions
-	eComputeNodeGroup                                                           smithy.SchemaExtensions
-	eComputeNodeGroup_amiId                                                     smithy.SchemaExtensions
-	eComputeNodeGroup_securityGroupIds                                          smithy.SchemaExtensions
-	eComputeNodeGroup_sshKeyName                                                smithy.SchemaExtensions
-	eComputeNodeGroup_name                                                      smithy.SchemaExtensions
-	eComputeNodeGroup_id                                                        smithy.SchemaExtensions
-	eComputeNodeGroup_arn                                                       smithy.SchemaExtensions
-	eComputeNodeGroup_clusterId                                                 smithy.SchemaExtensions
-	eComputeNodeGroup_createdAt                                                 smithy.SchemaExtensions
-	eComputeNodeGroup_modifiedAt                                                smithy.SchemaExtensions
-	eComputeNodeGroup_status                                                    smithy.SchemaExtensions
-	eComputeNodeGroup_subnetIds                                                 smithy.SchemaExtensions
-	eComputeNodeGroup_purchaseOption                                            smithy.SchemaExtensions
-	eComputeNodeGroup_launchTemplateMode                                        smithy.SchemaExtensions
-	eComputeNodeGroup_customLaunchTemplate                                      smithy.SchemaExtensions
-	eComputeNodeGroup_iamInstanceProfileArn                                     smithy.SchemaExtensions
-	eComputeNodeGroup_scalingConfiguration                                      smithy.SchemaExtensions
-	eComputeNodeGroup_instanceConfigs                                           smithy.SchemaExtensions
-	eComputeNodeGroup_spotOptions                                               smithy.SchemaExtensions
-	eComputeNodeGroup_slurmConfiguration                                        smithy.SchemaExtensions
-	eComputeNodeGroup_nodeLifecycleActions                                      smithy.SchemaExtensions
-	eComputeNodeGroup_instanceHealthChecks                                      smithy.SchemaExtensions
-	eComputeNodeGroup_errorInfo                                                 smithy.SchemaExtensions
-	eComputeNodeGroupConfiguration                                              smithy.SchemaExtensions
-	eComputeNodeGroupConfiguration_computeNodeGroupId                           smithy.SchemaExtensions
-	e_ComputeNodeGroupConfigurationList                                         smithy.SchemaExtensions
-	e_ComputeNodeGroupConfigurationList_member                                  smithy.SchemaExtensions
-	e_ComputeNodeGroupIdentifier                                                smithy.SchemaExtensions
-	e_ComputeNodeGroupList                                                      smithy.SchemaExtensions
-	e_ComputeNodeGroupList_member                                               smithy.SchemaExtensions
-	e_ComputeNodeGroupName                                                      smithy.SchemaExtensions
-	eComputeNodeGroupSlurmConfiguration                                         smithy.SchemaExtensions
-	eComputeNodeGroupSlurmConfiguration_scaleDownIdleTimeInSeconds              smithy.SchemaExtensions
-	eComputeNodeGroupSlurmConfiguration_slurmCustomSettings                     smithy.SchemaExtensions
-	eComputeNodeGroupSlurmConfiguration_gresCustomSettings                      smithy.SchemaExtensions
-	eComputeNodeGroupSlurmConfigurationRequest                                  smithy.SchemaExtensions
-	eComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds       smithy.SchemaExtensions
-	eComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings              smithy.SchemaExtensions
-	eComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings               smithy.SchemaExtensions
-	eComputeNodeGroupStatus                                                     smithy.SchemaExtensions
-	eComputeNodeGroupStatus_CREATING                                            smithy.SchemaExtensions
-	eComputeNodeGroupStatus_ACTIVE                                              smithy.SchemaExtensions
-	eComputeNodeGroupStatus_UPDATING                                            smithy.SchemaExtensions
-	eComputeNodeGroupStatus_DELETING                                            smithy.SchemaExtensions
-	eComputeNodeGroupStatus_CREATE_FAILED                                       smithy.SchemaExtensions
-	eComputeNodeGroupStatus_DELETE_FAILED                                       smithy.SchemaExtensions
-	eComputeNodeGroupStatus_UPDATE_FAILED                                       smithy.SchemaExtensions
-	eComputeNodeGroupStatus_DELETED                                             smithy.SchemaExtensions
-	eComputeNodeGroupStatus_SUSPENDING                                          smithy.SchemaExtensions
-	eComputeNodeGroupStatus_SUSPENDED                                           smithy.SchemaExtensions
-	eComputeNodeGroupStatus_RESUMING                                            smithy.SchemaExtensions
-	eComputeNodeGroupSummary                                                    smithy.SchemaExtensions
-	eComputeNodeGroupSummary_name                                               smithy.SchemaExtensions
-	eComputeNodeGroupSummary_id                                                 smithy.SchemaExtensions
-	eComputeNodeGroupSummary_arn                                                smithy.SchemaExtensions
-	eComputeNodeGroupSummary_clusterId                                          smithy.SchemaExtensions
-	eComputeNodeGroupSummary_createdAt                                          smithy.SchemaExtensions
-	eComputeNodeGroupSummary_modifiedAt                                         smithy.SchemaExtensions
-	eComputeNodeGroupSummary_status                                             smithy.SchemaExtensions
-	eConflictException                                                          smithy.SchemaExtensions
-	eConflictException_message                                                  smithy.SchemaExtensions
-	eConflictException_resourceId                                               smithy.SchemaExtensions
-	eConflictException_resourceType                                             smithy.SchemaExtensions
-	eCustomLaunchTemplate                                                       smithy.SchemaExtensions
-	eCustomLaunchTemplate_id                                                    smithy.SchemaExtensions
-	eCustomLaunchTemplate_version                                               smithy.SchemaExtensions
-	eDeepHealthCheckOnStart                                                     smithy.SchemaExtensions
-	eDeepHealthCheckOnStart_profile                                             smithy.SchemaExtensions
-	eDeepHealthCheckOnStart_repairAction                                        smithy.SchemaExtensions
-	eDeepHealthCheckOnStartProfile                                              smithy.SchemaExtensions
-	eDeepHealthCheckOnStartProfile_NONE                                         smithy.SchemaExtensions
-	eDeepHealthCheckOnStartProfile_QUICK                                        smithy.SchemaExtensions
-	eDeepHealthCheckOnStartProfile_MEDIUM                                       smithy.SchemaExtensions
-	eDeepHealthCheckOnStartProfile_LONG                                         smithy.SchemaExtensions
-	eDeepHealthCheckOnStartRepairAction                                         smithy.SchemaExtensions
-	eDeepHealthCheckOnStartRepairAction_AUTO                                    smithy.SchemaExtensions
-	eDeepHealthCheckOnStartRepairAction_REPLACE                                 smithy.SchemaExtensions
-	eDeepHealthCheckOnStartRepairAction_ISOLATE                                 smithy.SchemaExtensions
-	eDeepHealthCheckOnStartRepairAction_NONE                                    smithy.SchemaExtensions
-	eDeepHealthChecks                                                           smithy.SchemaExtensions
-	eDeepHealthChecks_onStart                                                   smithy.SchemaExtensions
-	eEndpoint                                                                   smithy.SchemaExtensions
-	eEndpoint_type                                                              smithy.SchemaExtensions
-	eEndpoint_privateIpAddress                                                  smithy.SchemaExtensions
-	eEndpoint_publicIpAddress                                                   smithy.SchemaExtensions
-	eEndpoint_ipv6Address                                                       smithy.SchemaExtensions
-	eEndpoint_port                                                              smithy.SchemaExtensions
-	e_Endpoints                                                                 smithy.SchemaExtensions
-	e_Endpoints_member                                                          smithy.SchemaExtensions
-	eEndpointType                                                               smithy.SchemaExtensions
-	eEndpointType_SLURMCTLD                                                     smithy.SchemaExtensions
-	eEndpointType_SLURMDBD                                                      smithy.SchemaExtensions
-	eEndpointType_SLURMRESTD                                                    smithy.SchemaExtensions
-	eErrorInfo                                                                  smithy.SchemaExtensions
-	eErrorInfo_code                                                             smithy.SchemaExtensions
-	eErrorInfo_message                                                          smithy.SchemaExtensions
-	e_ErrorInfoList                                                             smithy.SchemaExtensions
-	e_ErrorInfoList_member                                                      smithy.SchemaExtensions
-	eExecutionPolicy                                                            smithy.SchemaExtensions
-	eExecutionPolicy_FIRST_BOOT_ONLY                                            smithy.SchemaExtensions
-	eExecutionPolicy_EVERY_BOOT                                                 smithy.SchemaExtensions
-	e_GresCustomSettingMap                                                      smithy.SchemaExtensions
-	e_GresCustomSettingMap_key                                                  smithy.SchemaExtensions
-	e_GresCustomSettingMap_value                                                smithy.SchemaExtensions
-	e_GresCustomSettings                                                        smithy.SchemaExtensions
-	e_GresCustomSettings_member                                                 smithy.SchemaExtensions
-	eHealthMonitoring                                                           smithy.SchemaExtensions
-	eHealthMonitoring_mode                                                      smithy.SchemaExtensions
-	eHealthMonitoring_repairAction                                              smithy.SchemaExtensions
-	eHealthMonitoringMode                                                       smithy.SchemaExtensions
-	eHealthMonitoringMode_NONE                                                  smithy.SchemaExtensions
-	eHealthMonitoringMode_STANDARD                                              smithy.SchemaExtensions
-	eHealthMonitoringRepairAction                                               smithy.SchemaExtensions
-	eHealthMonitoringRepairAction_AUTO                                          smithy.SchemaExtensions
-	eHealthMonitoringRepairAction_REPLACE                                       smithy.SchemaExtensions
-	eHealthMonitoringRepairAction_ISOLATE                                       smithy.SchemaExtensions
-	eHealthMonitoringRepairAction_NONE                                          smithy.SchemaExtensions
-	eInstanceConfig                                                             smithy.SchemaExtensions
-	eInstanceConfig_instanceType                                                smithy.SchemaExtensions
-	eInstanceHealthChecks                                                       smithy.SchemaExtensions
-	eInstanceHealthChecks_healthMonitoring                                      smithy.SchemaExtensions
-	eInstanceHealthChecks_deepHealthChecks                                      smithy.SchemaExtensions
-	eInstanceHealthChecksRequest                                                smithy.SchemaExtensions
-	eInstanceHealthChecksRequest_healthMonitoring                               smithy.SchemaExtensions
-	eInstanceHealthChecksRequest_deepHealthChecks                               smithy.SchemaExtensions
-	e_InstanceList                                                              smithy.SchemaExtensions
-	e_InstanceList_member                                                       smithy.SchemaExtensions
-	e_InstanceProfileArn                                                        smithy.SchemaExtensions
-	eInternalServerException                                                    smithy.SchemaExtensions
-	eInternalServerException_message                                            smithy.SchemaExtensions
-	eJobSubmitPlugin                                                            smithy.SchemaExtensions
-	eJobSubmitPlugin_name                                                       smithy.SchemaExtensions
-	eJobSubmitPlugin_type                                                       smithy.SchemaExtensions
-	eJobSubmitPlugin_scriptSource                                               smithy.SchemaExtensions
-	e_JobSubmitPluginList                                                       smithy.SchemaExtensions
-	e_JobSubmitPluginList_member                                                smithy.SchemaExtensions
-	eJobSubmitPluginType                                                        smithy.SchemaExtensions
-	eJobSubmitPluginType_STARLARK                                               smithy.SchemaExtensions
-	eJobSubmitScriptSource                                                      smithy.SchemaExtensions
-	eJobSubmitScriptSource_scriptLocation                                       smithy.SchemaExtensions
-	eJobSubmitScriptSource_s3VersionId                                          smithy.SchemaExtensions
-	eJobSubmitScriptSource_checksum                                             smithy.SchemaExtensions
-	eJwtAuth                                                                    smithy.SchemaExtensions
-	eJwtAuth_jwtKey                                                             smithy.SchemaExtensions
-	eJwtKey                                                                     smithy.SchemaExtensions
-	eJwtKey_secretArn                                                           smithy.SchemaExtensions
-	eJwtKey_secretVersion                                                       smithy.SchemaExtensions
-	e_KeyPairName                                                               smithy.SchemaExtensions
-	e_KeyPairNameOrEmpty                                                        smithy.SchemaExtensions
-	eLaunchTemplateMode                                                         smithy.SchemaExtensions
-	eLaunchTemplateMode_CUSTOM                                                  smithy.SchemaExtensions
-	eLaunchTemplateMode_MANAGED                                                 smithy.SchemaExtensions
-	e_MaxResults                                                                smithy.SchemaExtensions
-	eNetworking                                                                 smithy.SchemaExtensions
-	eNetworking_subnetIds                                                       smithy.SchemaExtensions
-	eNetworking_securityGroupIds                                                smithy.SchemaExtensions
-	eNetworking_networkType                                                     smithy.SchemaExtensions
-	eNetworkingRequest                                                          smithy.SchemaExtensions
-	eNetworkingRequest_subnetIds                                                smithy.SchemaExtensions
-	eNetworkingRequest_securityGroupIds                                         smithy.SchemaExtensions
-	eNetworkingRequest_networkType                                              smithy.SchemaExtensions
-	eNetworkType                                                                smithy.SchemaExtensions
-	eNetworkType_IPV4                                                           smithy.SchemaExtensions
-	eNetworkType_IPV6                                                           smithy.SchemaExtensions
-	eNodeLifecycleActions                                                       smithy.SchemaExtensions
-	eNodeLifecycleActions_stages                                                smithy.SchemaExtensions
-	eNodeLifecycleActions_scriptCachingPolicy                                   smithy.SchemaExtensions
-	eNodeLifecycleActionsRequest                                                smithy.SchemaExtensions
-	eNodeLifecycleActionsRequest_stages                                         smithy.SchemaExtensions
-	eNodeLifecycleActionsRequest_scriptCachingPolicy                            smithy.SchemaExtensions
-	eNodeLifecycleScript                                                        smithy.SchemaExtensions
-	eNodeLifecycleScript_name                                                   smithy.SchemaExtensions
-	eNodeLifecycleScript_scriptSource                                           smithy.SchemaExtensions
-	eNodeLifecycleScript_arguments                                              smithy.SchemaExtensions
-	eNodeLifecycleScript_onError                                                smithy.SchemaExtensions
-	eNodeLifecycleScript_executionPolicy                                        smithy.SchemaExtensions
-	e_NodeLifecycleScriptArgument                                               smithy.SchemaExtensions
-	e_NodeLifecycleScriptArguments                                              smithy.SchemaExtensions
-	e_NodeLifecycleScriptArguments_member                                       smithy.SchemaExtensions
-	e_NodeLifecycleScriptList                                                   smithy.SchemaExtensions
-	e_NodeLifecycleScriptList_member                                            smithy.SchemaExtensions
-	eNodeLifecycleStages                                                        smithy.SchemaExtensions
-	eNodeLifecycleStages_nodeBootstrapped                                       smithy.SchemaExtensions
-	eNodeLifecycleStages_nodeReady                                              smithy.SchemaExtensions
-	eOnError                                                                    smithy.SchemaExtensions
-	eOnError_TERMINATE                                                          smithy.SchemaExtensions
-	eOnError_STOP_SEQUENCE                                                      smithy.SchemaExtensions
-	eOnError_CONTINUE                                                           smithy.SchemaExtensions
-	ePurchaseOption                                                             smithy.SchemaExtensions
-	ePurchaseOption_ONDEMAND                                                    smithy.SchemaExtensions
-	ePurchaseOption_SPOT                                                        smithy.SchemaExtensions
-	ePurchaseOption_CAPACITY_BLOCK                                              smithy.SchemaExtensions
-	ePurchaseOption_INTERRUPTIBLE_CAPACITY_RESERVATION                          smithy.SchemaExtensions
-	eQueue                                                                      smithy.SchemaExtensions
-	eQueue_name                                                                 smithy.SchemaExtensions
-	eQueue_id                                                                   smithy.SchemaExtensions
-	eQueue_arn                                                                  smithy.SchemaExtensions
-	eQueue_clusterId                                                            smithy.SchemaExtensions
-	eQueue_createdAt                                                            smithy.SchemaExtensions
-	eQueue_modifiedAt                                                           smithy.SchemaExtensions
-	eQueue_status                                                               smithy.SchemaExtensions
-	eQueue_computeNodeGroupConfigurations                                       smithy.SchemaExtensions
-	eQueue_slurmConfiguration                                                   smithy.SchemaExtensions
-	eQueue_errorInfo                                                            smithy.SchemaExtensions
-	e_QueueIdentifier                                                           smithy.SchemaExtensions
-	e_QueueList                                                                 smithy.SchemaExtensions
-	e_QueueList_member                                                          smithy.SchemaExtensions
-	e_QueueName                                                                 smithy.SchemaExtensions
-	eQueueSlurmConfiguration                                                    smithy.SchemaExtensions
-	eQueueSlurmConfiguration_slurmCustomSettings                                smithy.SchemaExtensions
-	eQueueSlurmConfigurationRequest                                             smithy.SchemaExtensions
-	eQueueSlurmConfigurationRequest_slurmCustomSettings                         smithy.SchemaExtensions
-	eQueueStatus                                                                smithy.SchemaExtensions
-	eQueueStatus_CREATING                                                       smithy.SchemaExtensions
-	eQueueStatus_ACTIVE                                                         smithy.SchemaExtensions
-	eQueueStatus_UPDATING                                                       smithy.SchemaExtensions
-	eQueueStatus_DELETING                                                       smithy.SchemaExtensions
-	eQueueStatus_CREATE_FAILED                                                  smithy.SchemaExtensions
-	eQueueStatus_DELETE_FAILED                                                  smithy.SchemaExtensions
-	eQueueStatus_UPDATE_FAILED                                                  smithy.SchemaExtensions
-	eQueueStatus_SUSPENDING                                                     smithy.SchemaExtensions
-	eQueueStatus_SUSPENDED                                                      smithy.SchemaExtensions
-	eQueueStatus_RESUMING                                                       smithy.SchemaExtensions
-	eQueueSummary                                                               smithy.SchemaExtensions
-	eQueueSummary_name                                                          smithy.SchemaExtensions
-	eQueueSummary_id                                                            smithy.SchemaExtensions
-	eQueueSummary_arn                                                           smithy.SchemaExtensions
-	eQueueSummary_clusterId                                                     smithy.SchemaExtensions
-	eQueueSummary_createdAt                                                     smithy.SchemaExtensions
-	eQueueSummary_modifiedAt                                                    smithy.SchemaExtensions
-	eQueueSummary_status                                                        smithy.SchemaExtensions
-	e_RequestTagMap                                                             smithy.SchemaExtensions
-	e_RequestTagMap_key                                                         smithy.SchemaExtensions
-	e_RequestTagMap_value                                                       smithy.SchemaExtensions
-	eResourceNotFoundException                                                  smithy.SchemaExtensions
-	eResourceNotFoundException_message                                          smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                                       smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                                     smithy.SchemaExtensions
-	e_ResponseTagMap                                                            smithy.SchemaExtensions
-	e_ResponseTagMap_key                                                        smithy.SchemaExtensions
-	e_ResponseTagMap_value                                                      smithy.SchemaExtensions
-	e_SBClientToken                                                             smithy.SchemaExtensions
-	eScalingConfiguration                                                       smithy.SchemaExtensions
-	eScalingConfiguration_minInstanceCount                                      smithy.SchemaExtensions
-	eScalingConfiguration_maxInstanceCount                                      smithy.SchemaExtensions
-	eScalingConfigurationRequest                                                smithy.SchemaExtensions
-	eScalingConfigurationRequest_minInstanceCount                               smithy.SchemaExtensions
-	eScalingConfigurationRequest_maxInstanceCount                               smithy.SchemaExtensions
-	eScheduler                                                                  smithy.SchemaExtensions
-	eScheduler_type                                                             smithy.SchemaExtensions
-	eScheduler_version                                                          smithy.SchemaExtensions
-	eSchedulerRequest                                                           smithy.SchemaExtensions
-	eSchedulerRequest_type                                                      smithy.SchemaExtensions
-	eSchedulerRequest_version                                                   smithy.SchemaExtensions
-	eSchedulerType                                                              smithy.SchemaExtensions
-	eSchedulerType_SLURM                                                        smithy.SchemaExtensions
-	eScriptCachingPolicy                                                        smithy.SchemaExtensions
-	eScriptCachingPolicy_CACHE_ONCE                                             smithy.SchemaExtensions
-	eScriptCachingPolicy_REFRESH_ON_REBOOT                                      smithy.SchemaExtensions
-	eScriptSource                                                               smithy.SchemaExtensions
-	eScriptSource_scriptLocation                                                smithy.SchemaExtensions
-	eScriptSource_s3VersionId                                                   smithy.SchemaExtensions
-	eScriptSource_checksum                                                      smithy.SchemaExtensions
-	e_SecurityGroupId                                                           smithy.SchemaExtensions
-	e_SecurityGroupIdList                                                       smithy.SchemaExtensions
-	e_SecurityGroupIdList_member                                                smithy.SchemaExtensions
-	e_SecurityGroupIdListOrEmpty                                                smithy.SchemaExtensions
-	e_SecurityGroupIdListOrEmpty_member                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException                                              smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                      smithy.SchemaExtensions
-	eServiceQuotaExceededException_serviceCode                                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                                   smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_quotaCode                                    smithy.SchemaExtensions
-	e_SharedSecret                                                              smithy.SchemaExtensions
-	eSize                                                                       smithy.SchemaExtensions
-	eSize_SMALL                                                                 smithy.SchemaExtensions
-	eSize_MEDIUM                                                                smithy.SchemaExtensions
-	eSize_LARGE                                                                 smithy.SchemaExtensions
-	eSlurmAuthKey                                                               smithy.SchemaExtensions
-	eSlurmAuthKey_secretArn                                                     smithy.SchemaExtensions
-	eSlurmAuthKey_secretVersion                                                 smithy.SchemaExtensions
-	eSlurmCustomSetting                                                         smithy.SchemaExtensions
-	eSlurmCustomSetting_parameterName                                           smithy.SchemaExtensions
-	eSlurmCustomSetting_parameterValue                                          smithy.SchemaExtensions
-	e_SlurmCustomSettings                                                       smithy.SchemaExtensions
-	e_SlurmCustomSettings_member                                                smithy.SchemaExtensions
-	eSlurmdbdCustomSetting                                                      smithy.SchemaExtensions
-	eSlurmdbdCustomSetting_parameterName                                        smithy.SchemaExtensions
-	eSlurmdbdCustomSetting_parameterValue                                       smithy.SchemaExtensions
-	e_SlurmdbdCustomSettings                                                    smithy.SchemaExtensions
-	e_SlurmdbdCustomSettings_member                                             smithy.SchemaExtensions
-	eSlurmRest                                                                  smithy.SchemaExtensions
-	eSlurmRest_mode                                                             smithy.SchemaExtensions
-	eSlurmRestMode                                                              smithy.SchemaExtensions
-	eSlurmRestMode_STANDARD                                                     smithy.SchemaExtensions
-	eSlurmRestMode_NONE                                                         smithy.SchemaExtensions
-	eSlurmRestRequest                                                           smithy.SchemaExtensions
-	eSlurmRestRequest_mode                                                      smithy.SchemaExtensions
-	eSpotAllocationStrategy                                                     smithy.SchemaExtensions
-	eSpotAllocationStrategy_LOWEST_PRICE                                        smithy.SchemaExtensions
-	eSpotAllocationStrategy_CAPACITY_OPTIMIZED                                  smithy.SchemaExtensions
-	eSpotAllocationStrategy_PRICE_CAPACITY_OPTIMIZED                            smithy.SchemaExtensions
-	eSpotOptions                                                                smithy.SchemaExtensions
-	eSpotOptions_allocationStrategy                                             smithy.SchemaExtensions
-	e_StringList                                                                smithy.SchemaExtensions
-	e_StringList_member                                                         smithy.SchemaExtensions
-	e_SubnetId                                                                  smithy.SchemaExtensions
-	e_SubnetIdList                                                              smithy.SchemaExtensions
-	e_SubnetIdList_member                                                       smithy.SchemaExtensions
-	e_TagKey                                                                    smithy.SchemaExtensions
-	e_TagKeys                                                                   smithy.SchemaExtensions
-	e_TagKeys_member                                                            smithy.SchemaExtensions
-	e_TagValue                                                                  smithy.SchemaExtensions
-	eThrottlingException                                                        smithy.SchemaExtensions
-	eThrottlingException_message                                                smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                                      smithy.SchemaExtensions
-	eUpdateAccountingRequest                                                    smithy.SchemaExtensions
-	eUpdateAccountingRequest_defaultPurgeTimeInDays                             smithy.SchemaExtensions
-	eUpdateAccountingRequest_mode                                               smithy.SchemaExtensions
-	eUpdateClusterSlurmConfigurationRequest                                     smithy.SchemaExtensions
-	eUpdateClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds          smithy.SchemaExtensions
-	eUpdateClusterSlurmConfigurationRequest_slurmCustomSettings                 smithy.SchemaExtensions
-	eUpdateClusterSlurmConfigurationRequest_slurmdbdCustomSettings              smithy.SchemaExtensions
-	eUpdateClusterSlurmConfigurationRequest_cgroupCustomSettings                smithy.SchemaExtensions
-	eUpdateClusterSlurmConfigurationRequest_jobSubmitPlugins                    smithy.SchemaExtensions
-	eUpdateClusterSlurmConfigurationRequest_accounting                          smithy.SchemaExtensions
-	eUpdateClusterSlurmConfigurationRequest_slurmRest                           smithy.SchemaExtensions
-	eUpdateComputeNodeGroupSlurmConfigurationRequest                            smithy.SchemaExtensions
-	eUpdateComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds smithy.SchemaExtensions
-	eUpdateComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings        smithy.SchemaExtensions
-	eUpdateComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings         smithy.SchemaExtensions
-	eUpdateInstanceHealthChecksRequest                                          smithy.SchemaExtensions
-	eUpdateInstanceHealthChecksRequest_healthMonitoring                         smithy.SchemaExtensions
-	eUpdateInstanceHealthChecksRequest_deepHealthChecks                         smithy.SchemaExtensions
-	eUpdateNodeLifecycleActionsRequest                                          smithy.SchemaExtensions
-	eUpdateNodeLifecycleActionsRequest_stages                                   smithy.SchemaExtensions
-	eUpdateNodeLifecycleActionsRequest_scriptCachingPolicy                      smithy.SchemaExtensions
-	eUpdateQueueSlurmConfigurationRequest                                       smithy.SchemaExtensions
-	eUpdateQueueSlurmConfigurationRequest_slurmCustomSettings                   smithy.SchemaExtensions
-	eUpdateSchedulerRequest                                                     smithy.SchemaExtensions
-	eUpdateSchedulerRequest_version                                             smithy.SchemaExtensions
-	eUpdateSlurmRestRequest                                                     smithy.SchemaExtensions
-	eUpdateSlurmRestRequest_mode                                                smithy.SchemaExtensions
-	eValidationException                                                        smithy.SchemaExtensions
-	eValidationException_message                                                smithy.SchemaExtensions
-	eValidationException_reason                                                 smithy.SchemaExtensions
-	eValidationException_fieldList                                              smithy.SchemaExtensions
-	eValidationExceptionField                                                   smithy.SchemaExtensions
-	eValidationExceptionField_name                                              smithy.SchemaExtensions
-	eValidationExceptionField_message                                           smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                              smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                                       smithy.SchemaExtensions
-	eValidationExceptionReason                                                  smithy.SchemaExtensions
-	eValidationExceptionReason_UNKNOWN_OPERATION                                smithy.SchemaExtensions
-	eValidationExceptionReason_CANNOT_PARSE                                     smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED                          smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                            smithy.SchemaExtensions
-	eCreateClusterRequest                                                       smithy.SchemaExtensions
-	eCreateClusterRequest_clusterName                                           smithy.SchemaExtensions
-	eCreateClusterRequest_scheduler                                             smithy.SchemaExtensions
-	eCreateClusterRequest_size                                                  smithy.SchemaExtensions
-	eCreateClusterRequest_networking                                            smithy.SchemaExtensions
-	eCreateClusterRequest_slurmConfiguration                                    smithy.SchemaExtensions
-	eCreateClusterRequest_clientToken                                           smithy.SchemaExtensions
-	eCreateClusterRequest_tags                                                  smithy.SchemaExtensions
-	eCreateClusterResponse                                                      smithy.SchemaExtensions
-	eCreateClusterResponse_cluster                                              smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest                                              smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_amiId                                        smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_securityGroupIds                             smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_sshKeyName                                   smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_clusterIdentifier                            smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_computeNodeGroupName                         smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_subnetIds                                    smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_purchaseOption                               smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_launchTemplateMode                           smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_customLaunchTemplate                         smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_iamInstanceProfileArn                        smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_scalingConfiguration                         smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_instanceConfigs                              smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_spotOptions                                  smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_slurmConfiguration                           smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_nodeLifecycleActions                         smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_instanceHealthChecks                         smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_clientToken                                  smithy.SchemaExtensions
-	eCreateComputeNodeGroupRequest_tags                                         smithy.SchemaExtensions
-	eCreateComputeNodeGroupResponse                                             smithy.SchemaExtensions
-	eCreateComputeNodeGroupResponse_computeNodeGroup                            smithy.SchemaExtensions
-	eCreateQueueRequest                                                         smithy.SchemaExtensions
-	eCreateQueueRequest_clusterIdentifier                                       smithy.SchemaExtensions
-	eCreateQueueRequest_queueName                                               smithy.SchemaExtensions
-	eCreateQueueRequest_computeNodeGroupConfigurations                          smithy.SchemaExtensions
-	eCreateQueueRequest_slurmConfiguration                                      smithy.SchemaExtensions
-	eCreateQueueRequest_clientToken                                             smithy.SchemaExtensions
-	eCreateQueueRequest_tags                                                    smithy.SchemaExtensions
-	eCreateQueueResponse                                                        smithy.SchemaExtensions
-	eCreateQueueResponse_queue                                                  smithy.SchemaExtensions
-	eDeleteClusterRequest                                                       smithy.SchemaExtensions
-	eDeleteClusterRequest_clusterIdentifier                                     smithy.SchemaExtensions
-	eDeleteClusterRequest_clientToken                                           smithy.SchemaExtensions
-	eDeleteClusterResponse                                                      smithy.SchemaExtensions
-	eDeleteComputeNodeGroupRequest                                              smithy.SchemaExtensions
-	eDeleteComputeNodeGroupRequest_clusterIdentifier                            smithy.SchemaExtensions
-	eDeleteComputeNodeGroupRequest_computeNodeGroupIdentifier                   smithy.SchemaExtensions
-	eDeleteComputeNodeGroupRequest_clientToken                                  smithy.SchemaExtensions
-	eDeleteComputeNodeGroupResponse                                             smithy.SchemaExtensions
-	eDeleteQueueRequest                                                         smithy.SchemaExtensions
-	eDeleteQueueRequest_clusterIdentifier                                       smithy.SchemaExtensions
-	eDeleteQueueRequest_queueIdentifier                                         smithy.SchemaExtensions
-	eDeleteQueueRequest_clientToken                                             smithy.SchemaExtensions
-	eDeleteQueueResponse                                                        smithy.SchemaExtensions
-	eGetClusterRequest                                                          smithy.SchemaExtensions
-	eGetClusterRequest_clusterIdentifier                                        smithy.SchemaExtensions
-	eGetClusterResponse                                                         smithy.SchemaExtensions
-	eGetClusterResponse_cluster                                                 smithy.SchemaExtensions
-	eGetComputeNodeGroupRequest                                                 smithy.SchemaExtensions
-	eGetComputeNodeGroupRequest_clusterIdentifier                               smithy.SchemaExtensions
-	eGetComputeNodeGroupRequest_computeNodeGroupIdentifier                      smithy.SchemaExtensions
-	eGetComputeNodeGroupResponse                                                smithy.SchemaExtensions
-	eGetComputeNodeGroupResponse_computeNodeGroup                               smithy.SchemaExtensions
-	eGetQueueRequest                                                            smithy.SchemaExtensions
-	eGetQueueRequest_clusterIdentifier                                          smithy.SchemaExtensions
-	eGetQueueRequest_queueIdentifier                                            smithy.SchemaExtensions
-	eGetQueueResponse                                                           smithy.SchemaExtensions
-	eGetQueueResponse_queue                                                     smithy.SchemaExtensions
-	eListClustersRequest                                                        smithy.SchemaExtensions
-	eListClustersRequest_nextToken                                              smithy.SchemaExtensions
-	eListClustersRequest_maxResults                                             smithy.SchemaExtensions
-	eListClustersResponse                                                       smithy.SchemaExtensions
-	eListClustersResponse_clusters                                              smithy.SchemaExtensions
-	eListClustersResponse_nextToken                                             smithy.SchemaExtensions
-	eListComputeNodeGroupsRequest                                               smithy.SchemaExtensions
-	eListComputeNodeGroupsRequest_clusterIdentifier                             smithy.SchemaExtensions
-	eListComputeNodeGroupsRequest_nextToken                                     smithy.SchemaExtensions
-	eListComputeNodeGroupsRequest_maxResults                                    smithy.SchemaExtensions
-	eListComputeNodeGroupsResponse                                              smithy.SchemaExtensions
-	eListComputeNodeGroupsResponse_computeNodeGroups                            smithy.SchemaExtensions
-	eListComputeNodeGroupsResponse_nextToken                                    smithy.SchemaExtensions
-	eListQueuesRequest                                                          smithy.SchemaExtensions
-	eListQueuesRequest_clusterIdentifier                                        smithy.SchemaExtensions
-	eListQueuesRequest_nextToken                                                smithy.SchemaExtensions
-	eListQueuesRequest_maxResults                                               smithy.SchemaExtensions
-	eListQueuesResponse                                                         smithy.SchemaExtensions
-	eListQueuesResponse_queues                                                  smithy.SchemaExtensions
-	eListQueuesResponse_nextToken                                               smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                                     smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                           smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceRequest                                    smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceRequest_clusterIdentifier                  smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceRequest_bootstrapId                        smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceResponse                                   smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceResponse_nodeID                            smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceResponse_sharedSecret                      smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceResponse_endpoints                         smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceResponse_clusterName                       smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceResponse_computeNodeGroupId                smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceResponse_computeNodeGroupName              smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceResponse_nodeLifecycleActions              smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceResponse_schedulerVersion                  smithy.SchemaExtensions
-	eRegisterComputeNodeGroupInstanceResponse_instanceHealthChecks              smithy.SchemaExtensions
-	eTagResourceRequest                                                         smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                             smithy.SchemaExtensions
-	eTagResourceRequest_tags                                                    smithy.SchemaExtensions
-	eTagResourceResponse                                                        smithy.SchemaExtensions
-	eUntagResourceRequest                                                       smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                           smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                               smithy.SchemaExtensions
-	eUntagResourceResponse                                                      smithy.SchemaExtensions
-	eUpdateClusterRequest                                                       smithy.SchemaExtensions
-	eUpdateClusterRequest_clusterIdentifier                                     smithy.SchemaExtensions
-	eUpdateClusterRequest_clientToken                                           smithy.SchemaExtensions
-	eUpdateClusterRequest_slurmConfiguration                                    smithy.SchemaExtensions
-	eUpdateClusterRequest_scheduler                                             smithy.SchemaExtensions
-	eUpdateClusterResponse                                                      smithy.SchemaExtensions
-	eUpdateClusterResponse_cluster                                              smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest                                              smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_amiId                                        smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_securityGroupIds                             smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_sshKeyName                                   smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_clusterIdentifier                            smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_computeNodeGroupIdentifier                   smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_subnetIds                                    smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_launchTemplateMode                           smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_customLaunchTemplate                         smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_purchaseOption                               smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_spotOptions                                  smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_scalingConfiguration                         smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_iamInstanceProfileArn                        smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_slurmConfiguration                           smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_nodeLifecycleActions                         smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_instanceHealthChecks                         smithy.SchemaExtensions
-	eUpdateComputeNodeGroupRequest_clientToken                                  smithy.SchemaExtensions
-	eUpdateComputeNodeGroupResponse                                             smithy.SchemaExtensions
-	eUpdateComputeNodeGroupResponse_computeNodeGroup                            smithy.SchemaExtensions
-	eUpdateQueueRequest                                                         smithy.SchemaExtensions
-	eUpdateQueueRequest_clusterIdentifier                                       smithy.SchemaExtensions
-	eUpdateQueueRequest_queueIdentifier                                         smithy.SchemaExtensions
-	eUpdateQueueRequest_computeNodeGroupConfigurations                          smithy.SchemaExtensions
-	eUpdateQueueRequest_slurmConfiguration                                      smithy.SchemaExtensions
-	eUpdateQueueRequest_clientToken                                             smithy.SchemaExtensions
-	eUpdateQueueResponse                                                        smithy.SchemaExtensions
-	eUpdateQueueResponse_queue                                                  smithy.SchemaExtensions
+const ns = "com.amazonaws.pcs"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateCluster                                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "CreateCluster"}
-	iCreateComputeNodeGroup                          = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "CreateComputeNodeGroup"}
-	iCreateQueue                                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "CreateQueue"}
-	iDeleteCluster                                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeleteCluster"}
-	iDeleteComputeNodeGroup                          = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeleteComputeNodeGroup"}
-	iDeleteQueue                                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeleteQueue"}
-	iGetCluster                                      = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "GetCluster"}
-	iGetComputeNodeGroup                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "GetComputeNodeGroup"}
-	iGetQueue                                        = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "GetQueue"}
-	iListClusters                                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ListClusters"}
-	iListComputeNodeGroups                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ListComputeNodeGroups"}
-	iListQueues                                      = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ListQueues"}
-	iListTagsForResource                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ListTagsForResource"}
-	iRegisterComputeNodeGroupInstance                = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "RegisterComputeNodeGroupInstance"}
-	iTagResource                                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "TagResource"}
-	iUntagResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UntagResource"}
-	iUpdateCluster                                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateCluster"}
-	iUpdateComputeNodeGroup                          = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateComputeNodeGroup"}
-	iUpdateQueue                                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateQueue"}
-	i_AWSParallelComputingService                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "AWSParallelComputingService"}
-	iAccessDeniedException                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "AccessDeniedException"}
-	iAccounting                                      = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "Accounting"}
-	iAccountingMode                                  = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "AccountingMode"}
-	iAccountingRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "AccountingRequest"}
-	i_AmiId                                          = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "AmiId"}
-	i_AmiIdOrEmpty                                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "AmiIdOrEmpty"}
-	i_Arn                                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "Arn"}
-	i_BootstrapId                                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "BootstrapId"}
-	iCgroupCustomSetting                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "CgroupCustomSetting"}
-	i_CgroupCustomSettings                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "CgroupCustomSettings"}
-	iCluster                                         = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "Cluster"}
-	i_ClusterIdentifier                              = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ClusterIdentifier"}
-	i_ClusterList                                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ClusterList"}
-	i_ClusterName                                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ClusterName"}
-	iClusterSlurmConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ClusterSlurmConfiguration"}
-	iClusterSlurmConfigurationRequest                = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ClusterSlurmConfigurationRequest"}
-	iClusterStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ClusterStatus"}
-	iClusterSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ClusterSummary"}
-	iComputeNodeGroup                                = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ComputeNodeGroup"}
-	iComputeNodeGroupConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ComputeNodeGroupConfiguration"}
-	i_ComputeNodeGroupConfigurationList              = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ComputeNodeGroupConfigurationList"}
-	i_ComputeNodeGroupIdentifier                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ComputeNodeGroupIdentifier"}
-	i_ComputeNodeGroupList                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ComputeNodeGroupList"}
-	i_ComputeNodeGroupName                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ComputeNodeGroupName"}
-	iComputeNodeGroupSlurmConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ComputeNodeGroupSlurmConfiguration"}
-	iComputeNodeGroupSlurmConfigurationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ComputeNodeGroupSlurmConfigurationRequest"}
-	iComputeNodeGroupStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ComputeNodeGroupStatus"}
-	iComputeNodeGroupSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ComputeNodeGroupSummary"}
-	iConflictException                               = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ConflictException"}
-	iCustomLaunchTemplate                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "CustomLaunchTemplate"}
-	iDeepHealthCheckOnStart                          = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeepHealthCheckOnStart"}
-	iDeepHealthCheckOnStartProfile                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeepHealthCheckOnStartProfile"}
-	iDeepHealthCheckOnStartRepairAction              = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeepHealthCheckOnStartRepairAction"}
-	iDeepHealthChecks                                = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeepHealthChecks"}
-	iEndpoint                                        = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "Endpoint"}
-	i_Endpoints                                      = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "Endpoints"}
-	iEndpointType                                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "EndpointType"}
-	iErrorInfo                                       = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ErrorInfo"}
-	i_ErrorInfoList                                  = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ErrorInfoList"}
-	iExecutionPolicy                                 = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ExecutionPolicy"}
-	i_GresCustomSettingMap                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "GresCustomSettingMap"}
-	i_GresCustomSettings                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "GresCustomSettings"}
-	iHealthMonitoring                                = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "HealthMonitoring"}
-	iHealthMonitoringMode                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "HealthMonitoringMode"}
-	iHealthMonitoringRepairAction                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "HealthMonitoringRepairAction"}
-	iInstanceConfig                                  = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "InstanceConfig"}
-	iInstanceHealthChecks                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "InstanceHealthChecks"}
-	iInstanceHealthChecksRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "InstanceHealthChecksRequest"}
-	i_InstanceList                                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "InstanceList"}
-	i_InstanceProfileArn                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "InstanceProfileArn"}
-	iInternalServerException                         = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "InternalServerException"}
-	iJobSubmitPlugin                                 = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "JobSubmitPlugin"}
-	i_JobSubmitPluginList                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "JobSubmitPluginList"}
-	iJobSubmitPluginType                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "JobSubmitPluginType"}
-	iJobSubmitScriptSource                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "JobSubmitScriptSource"}
-	iJwtAuth                                         = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "JwtAuth"}
-	iJwtKey                                          = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "JwtKey"}
-	i_KeyPairName                                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "KeyPairName"}
-	i_KeyPairNameOrEmpty                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "KeyPairNameOrEmpty"}
-	iLaunchTemplateMode                              = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "LaunchTemplateMode"}
-	i_MaxResults                                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "MaxResults"}
-	iNetworking                                      = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "Networking"}
-	iNetworkingRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "NetworkingRequest"}
-	iNetworkType                                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "NetworkType"}
-	iNodeLifecycleActions                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "NodeLifecycleActions"}
-	iNodeLifecycleActionsRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "NodeLifecycleActionsRequest"}
-	iNodeLifecycleScript                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "NodeLifecycleScript"}
-	i_NodeLifecycleScriptArgument                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "NodeLifecycleScriptArgument"}
-	i_NodeLifecycleScriptArguments                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "NodeLifecycleScriptArguments"}
-	i_NodeLifecycleScriptList                        = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "NodeLifecycleScriptList"}
-	iNodeLifecycleStages                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "NodeLifecycleStages"}
-	iOnError                                         = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "OnError"}
-	iPurchaseOption                                  = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "PurchaseOption"}
-	iQueue                                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "Queue"}
-	i_QueueIdentifier                                = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "QueueIdentifier"}
-	i_QueueList                                      = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "QueueList"}
-	i_QueueName                                      = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "QueueName"}
-	iQueueSlurmConfiguration                         = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "QueueSlurmConfiguration"}
-	iQueueSlurmConfigurationRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "QueueSlurmConfigurationRequest"}
-	iQueueStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "QueueStatus"}
-	iQueueSummary                                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "QueueSummary"}
-	i_RequestTagMap                                  = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "RequestTagMap"}
-	iResourceNotFoundException                       = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ResourceNotFoundException"}
-	i_ResponseTagMap                                 = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ResponseTagMap"}
-	i_SBClientToken                                  = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SBClientToken"}
-	iScalingConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ScalingConfiguration"}
-	iScalingConfigurationRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ScalingConfigurationRequest"}
-	iScheduler                                       = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "Scheduler"}
-	iSchedulerRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SchedulerRequest"}
-	iSchedulerType                                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SchedulerType"}
-	iScriptCachingPolicy                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ScriptCachingPolicy"}
-	iScriptSource                                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ScriptSource"}
-	i_SecurityGroupId                                = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SecurityGroupId"}
-	i_SecurityGroupIdList                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SecurityGroupIdList"}
-	i_SecurityGroupIdListOrEmpty                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SecurityGroupIdListOrEmpty"}
-	iServiceQuotaExceededException                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ServiceQuotaExceededException"}
-	i_SharedSecret                                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SharedSecret"}
-	iSize                                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "Size"}
-	iSlurmAuthKey                                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SlurmAuthKey"}
-	iSlurmCustomSetting                              = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SlurmCustomSetting"}
-	i_SlurmCustomSettings                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SlurmCustomSettings"}
-	iSlurmdbdCustomSetting                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SlurmdbdCustomSetting"}
-	i_SlurmdbdCustomSettings                         = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SlurmdbdCustomSettings"}
-	iSlurmRest                                       = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SlurmRest"}
-	iSlurmRestMode                                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SlurmRestMode"}
-	iSlurmRestRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SlurmRestRequest"}
-	iSpotAllocationStrategy                          = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SpotAllocationStrategy"}
-	iSpotOptions                                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SpotOptions"}
-	i_StringList                                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "StringList"}
-	i_SubnetId                                       = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SubnetId"}
-	i_SubnetIdList                                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "SubnetIdList"}
-	i_TagKey                                         = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "TagKey"}
-	i_TagKeys                                        = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "TagKeys"}
-	i_TagValue                                       = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "TagValue"}
-	iThrottlingException                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ThrottlingException"}
-	iUpdateAccountingRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateAccountingRequest"}
-	iUpdateClusterSlurmConfigurationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateClusterSlurmConfigurationRequest"}
-	iUpdateComputeNodeGroupSlurmConfigurationRequest = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateComputeNodeGroupSlurmConfigurationRequest"}
-	iUpdateInstanceHealthChecksRequest               = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateInstanceHealthChecksRequest"}
-	iUpdateNodeLifecycleActionsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateNodeLifecycleActionsRequest"}
-	iUpdateQueueSlurmConfigurationRequest            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateQueueSlurmConfigurationRequest"}
-	iUpdateSchedulerRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateSchedulerRequest"}
-	iUpdateSlurmRestRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateSlurmRestRequest"}
-	iValidationException                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ValidationException"}
-	iValidationExceptionField                        = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason                       = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ValidationExceptionReason"}
-	iCreateClusterRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "CreateClusterRequest"}
-	iCreateClusterResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "CreateClusterResponse"}
-	iCreateComputeNodeGroupRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "CreateComputeNodeGroupRequest"}
-	iCreateComputeNodeGroupResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "CreateComputeNodeGroupResponse"}
-	iCreateQueueRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "CreateQueueRequest"}
-	iCreateQueueResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "CreateQueueResponse"}
-	iDeleteClusterRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeleteClusterRequest"}
-	iDeleteClusterResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeleteClusterResponse"}
-	iDeleteComputeNodeGroupRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeleteComputeNodeGroupRequest"}
-	iDeleteComputeNodeGroupResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeleteComputeNodeGroupResponse"}
-	iDeleteQueueRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeleteQueueRequest"}
-	iDeleteQueueResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "DeleteQueueResponse"}
-	iGetClusterRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "GetClusterRequest"}
-	iGetClusterResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "GetClusterResponse"}
-	iGetComputeNodeGroupRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "GetComputeNodeGroupRequest"}
-	iGetComputeNodeGroupResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "GetComputeNodeGroupResponse"}
-	iGetQueueRequest                                 = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "GetQueueRequest"}
-	iGetQueueResponse                                = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "GetQueueResponse"}
-	iListClustersRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ListClustersRequest"}
-	iListClustersResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ListClustersResponse"}
-	iListComputeNodeGroupsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ListComputeNodeGroupsRequest"}
-	iListComputeNodeGroupsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ListComputeNodeGroupsResponse"}
-	iListQueuesRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ListQueuesRequest"}
-	iListQueuesResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ListQueuesResponse"}
-	iListTagsForResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "ListTagsForResourceResponse"}
-	iRegisterComputeNodeGroupInstanceRequest         = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "RegisterComputeNodeGroupInstanceRequest"}
-	iRegisterComputeNodeGroupInstanceResponse        = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "RegisterComputeNodeGroupInstanceResponse"}
-	iTagResourceRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "TagResourceRequest"}
-	iTagResourceResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "TagResourceResponse"}
-	iUntagResourceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UntagResourceResponse"}
-	iUpdateClusterRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateClusterRequest"}
-	iUpdateClusterResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateClusterResponse"}
-	iUpdateComputeNodeGroupRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateComputeNodeGroupRequest"}
-	iUpdateComputeNodeGroupResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateComputeNodeGroupResponse"}
-	iUpdateQueueRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateQueueRequest"}
-	iUpdateQueueResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.pcs", Name: "UpdateQueueResponse"}
-	pString                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pUnit                                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-	pTimestamp                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAccounting = smithy.SchemaMembers{List: []*smithy.Schema{&sAccounting_defaultPurgeTimeInDays, &sAccounting_mode}}
-var mAccountingMode = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountingMode_STANDARD, &sAccountingMode_NONE}}
-var mAccountingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountingRequest_defaultPurgeTimeInDays, &sAccountingRequest_mode}}
-var mCgroupCustomSetting = smithy.SchemaMembers{List: []*smithy.Schema{&sCgroupCustomSetting_parameterName, &sCgroupCustomSetting_parameterValue}}
-var m_CgroupCustomSettings = smithy.SchemaMembers{List: []*smithy.Schema{&s_CgroupCustomSettings_member}}
-var mCluster = smithy.SchemaMembers{List: []*smithy.Schema{&sCluster_name, &sCluster_id, &sCluster_arn, &sCluster_status, &sCluster_createdAt, &sCluster_modifiedAt, &sCluster_scheduler, &sCluster_size, &sCluster_slurmConfiguration, &sCluster_networking, &sCluster_endpoints, &sCluster_errorInfo}, Hash: &hCluster}
-var m_ClusterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ClusterList_member}}
-var mClusterSlurmConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterSlurmConfiguration_scaleDownIdleTimeInSeconds, &sClusterSlurmConfiguration_slurmCustomSettings, &sClusterSlurmConfiguration_slurmdbdCustomSettings, &sClusterSlurmConfiguration_cgroupCustomSettings, &sClusterSlurmConfiguration_jobSubmitPlugins, &sClusterSlurmConfiguration_authKey, &sClusterSlurmConfiguration_jwtAuth, &sClusterSlurmConfiguration_accounting, &sClusterSlurmConfiguration_slurmRest}, Hash: &hClusterSlurmConfiguration}
-var mClusterSlurmConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds, &sClusterSlurmConfigurationRequest_slurmCustomSettings, &sClusterSlurmConfigurationRequest_slurmdbdCustomSettings, &sClusterSlurmConfigurationRequest_cgroupCustomSettings, &sClusterSlurmConfigurationRequest_jobSubmitPlugins, &sClusterSlurmConfigurationRequest_accounting, &sClusterSlurmConfigurationRequest_slurmRest}}
-var mClusterStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterStatus_CREATING, &sClusterStatus_ACTIVE, &sClusterStatus_UPDATING, &sClusterStatus_DELETING, &sClusterStatus_CREATE_FAILED, &sClusterStatus_DELETE_FAILED, &sClusterStatus_UPDATE_FAILED, &sClusterStatus_SUSPENDING, &sClusterStatus_SUSPENDED, &sClusterStatus_RESUMING}, Hash: &hClusterStatus}
-var mClusterSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sClusterSummary_name, &sClusterSummary_id, &sClusterSummary_arn, &sClusterSummary_createdAt, &sClusterSummary_modifiedAt, &sClusterSummary_status}}
-var mComputeNodeGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeNodeGroup_amiId, &sComputeNodeGroup_securityGroupIds, &sComputeNodeGroup_sshKeyName, &sComputeNodeGroup_name, &sComputeNodeGroup_id, &sComputeNodeGroup_arn, &sComputeNodeGroup_clusterId, &sComputeNodeGroup_createdAt, &sComputeNodeGroup_modifiedAt, &sComputeNodeGroup_status, &sComputeNodeGroup_subnetIds, &sComputeNodeGroup_purchaseOption, &sComputeNodeGroup_launchTemplateMode, &sComputeNodeGroup_customLaunchTemplate, &sComputeNodeGroup_iamInstanceProfileArn, &sComputeNodeGroup_scalingConfiguration, &sComputeNodeGroup_instanceConfigs, &sComputeNodeGroup_spotOptions, &sComputeNodeGroup_slurmConfiguration, &sComputeNodeGroup_nodeLifecycleActions, &sComputeNodeGroup_instanceHealthChecks, &sComputeNodeGroup_errorInfo}, Hash: &hComputeNodeGroup}
-var mComputeNodeGroupConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeNodeGroupConfiguration_computeNodeGroupId}}
-var m_ComputeNodeGroupConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComputeNodeGroupConfigurationList_member}}
-var m_ComputeNodeGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComputeNodeGroupList_member}}
-var mComputeNodeGroupSlurmConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeNodeGroupSlurmConfiguration_scaleDownIdleTimeInSeconds, &sComputeNodeGroupSlurmConfiguration_slurmCustomSettings, &sComputeNodeGroupSlurmConfiguration_gresCustomSettings}}
-var mComputeNodeGroupSlurmConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds, &sComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings, &sComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings}}
-var mComputeNodeGroupStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeNodeGroupStatus_CREATING, &sComputeNodeGroupStatus_ACTIVE, &sComputeNodeGroupStatus_UPDATING, &sComputeNodeGroupStatus_DELETING, &sComputeNodeGroupStatus_CREATE_FAILED, &sComputeNodeGroupStatus_DELETE_FAILED, &sComputeNodeGroupStatus_UPDATE_FAILED, &sComputeNodeGroupStatus_DELETED, &sComputeNodeGroupStatus_SUSPENDING, &sComputeNodeGroupStatus_SUSPENDED, &sComputeNodeGroupStatus_RESUMING}, Hash: &hComputeNodeGroupStatus}
-var mComputeNodeGroupSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeNodeGroupSummary_name, &sComputeNodeGroupSummary_id, &sComputeNodeGroupSummary_arn, &sComputeNodeGroupSummary_clusterId, &sComputeNodeGroupSummary_createdAt, &sComputeNodeGroupSummary_modifiedAt, &sComputeNodeGroupSummary_status}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mCustomLaunchTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomLaunchTemplate_id, &sCustomLaunchTemplate_version}}
-var mDeepHealthCheckOnStart = smithy.SchemaMembers{List: []*smithy.Schema{&sDeepHealthCheckOnStart_profile, &sDeepHealthCheckOnStart_repairAction}}
-var mDeepHealthCheckOnStartProfile = smithy.SchemaMembers{List: []*smithy.Schema{&sDeepHealthCheckOnStartProfile_NONE, &sDeepHealthCheckOnStartProfile_QUICK, &sDeepHealthCheckOnStartProfile_MEDIUM, &sDeepHealthCheckOnStartProfile_LONG}}
-var mDeepHealthCheckOnStartRepairAction = smithy.SchemaMembers{List: []*smithy.Schema{&sDeepHealthCheckOnStartRepairAction_AUTO, &sDeepHealthCheckOnStartRepairAction_REPLACE, &sDeepHealthCheckOnStartRepairAction_ISOLATE, &sDeepHealthCheckOnStartRepairAction_NONE}}
-var mDeepHealthChecks = smithy.SchemaMembers{List: []*smithy.Schema{&sDeepHealthChecks_onStart}}
-var mEndpoint = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpoint_type, &sEndpoint_privateIpAddress, &sEndpoint_publicIpAddress, &sEndpoint_ipv6Address, &sEndpoint_port}}
-var m_Endpoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_Endpoints_member}}
-var mEndpointType = smithy.SchemaMembers{List: []*smithy.Schema{&sEndpointType_SLURMCTLD, &sEndpointType_SLURMDBD, &sEndpointType_SLURMRESTD}}
-var mErrorInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sErrorInfo_code, &sErrorInfo_message}}
-var m_ErrorInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ErrorInfoList_member}}
-var mExecutionPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sExecutionPolicy_FIRST_BOOT_ONLY, &sExecutionPolicy_EVERY_BOOT}}
-var m_GresCustomSettingMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_GresCustomSettingMap_key, &s_GresCustomSettingMap_value}}
-var m_GresCustomSettings = smithy.SchemaMembers{List: []*smithy.Schema{&s_GresCustomSettings_member}}
-var mHealthMonitoring = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthMonitoring_mode, &sHealthMonitoring_repairAction}}
-var mHealthMonitoringMode = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthMonitoringMode_NONE, &sHealthMonitoringMode_STANDARD}}
-var mHealthMonitoringRepairAction = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthMonitoringRepairAction_AUTO, &sHealthMonitoringRepairAction_REPLACE, &sHealthMonitoringRepairAction_ISOLATE, &sHealthMonitoringRepairAction_NONE}}
-var mInstanceConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceConfig_instanceType}}
-var mInstanceHealthChecks = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceHealthChecks_healthMonitoring, &sInstanceHealthChecks_deepHealthChecks}}
-var mInstanceHealthChecksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceHealthChecksRequest_healthMonitoring, &sInstanceHealthChecksRequest_deepHealthChecks}}
-var m_InstanceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var mJobSubmitPlugin = smithy.SchemaMembers{List: []*smithy.Schema{&sJobSubmitPlugin_name, &sJobSubmitPlugin_type, &sJobSubmitPlugin_scriptSource}}
-var m_JobSubmitPluginList = smithy.SchemaMembers{List: []*smithy.Schema{&s_JobSubmitPluginList_member}}
-var mJobSubmitPluginType = smithy.SchemaMembers{List: []*smithy.Schema{&sJobSubmitPluginType_STARLARK}}
-var mJobSubmitScriptSource = smithy.SchemaMembers{List: []*smithy.Schema{&sJobSubmitScriptSource_scriptLocation, &sJobSubmitScriptSource_s3VersionId, &sJobSubmitScriptSource_checksum}}
-var mJwtAuth = smithy.SchemaMembers{List: []*smithy.Schema{&sJwtAuth_jwtKey}}
-var mJwtKey = smithy.SchemaMembers{List: []*smithy.Schema{&sJwtKey_secretArn, &sJwtKey_secretVersion}}
-var mLaunchTemplateMode = smithy.SchemaMembers{List: []*smithy.Schema{&sLaunchTemplateMode_CUSTOM, &sLaunchTemplateMode_MANAGED}}
-var mNetworking = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworking_subnetIds, &sNetworking_securityGroupIds, &sNetworking_networkType}}
-var mNetworkingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkingRequest_subnetIds, &sNetworkingRequest_securityGroupIds, &sNetworkingRequest_networkType}}
-var mNetworkType = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkType_IPV4, &sNetworkType_IPV6}}
-var mNodeLifecycleActions = smithy.SchemaMembers{List: []*smithy.Schema{&sNodeLifecycleActions_stages, &sNodeLifecycleActions_scriptCachingPolicy}}
-var mNodeLifecycleActionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sNodeLifecycleActionsRequest_stages, &sNodeLifecycleActionsRequest_scriptCachingPolicy}}
-var mNodeLifecycleScript = smithy.SchemaMembers{List: []*smithy.Schema{&sNodeLifecycleScript_name, &sNodeLifecycleScript_scriptSource, &sNodeLifecycleScript_arguments, &sNodeLifecycleScript_onError, &sNodeLifecycleScript_executionPolicy}}
-var m_NodeLifecycleScriptArguments = smithy.SchemaMembers{List: []*smithy.Schema{&s_NodeLifecycleScriptArguments_member}}
-var m_NodeLifecycleScriptList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NodeLifecycleScriptList_member}}
-var mNodeLifecycleStages = smithy.SchemaMembers{List: []*smithy.Schema{&sNodeLifecycleStages_nodeBootstrapped, &sNodeLifecycleStages_nodeReady}}
-var mOnError = smithy.SchemaMembers{List: []*smithy.Schema{&sOnError_TERMINATE, &sOnError_STOP_SEQUENCE, &sOnError_CONTINUE}}
-var mPurchaseOption = smithy.SchemaMembers{List: []*smithy.Schema{&sPurchaseOption_ONDEMAND, &sPurchaseOption_SPOT, &sPurchaseOption_CAPACITY_BLOCK, &sPurchaseOption_INTERRUPTIBLE_CAPACITY_RESERVATION}}
-var mQueue = smithy.SchemaMembers{List: []*smithy.Schema{&sQueue_name, &sQueue_id, &sQueue_arn, &sQueue_clusterId, &sQueue_createdAt, &sQueue_modifiedAt, &sQueue_status, &sQueue_computeNodeGroupConfigurations, &sQueue_slurmConfiguration, &sQueue_errorInfo}, Hash: &hQueue}
-var m_QueueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueueList_member}}
-var mQueueSlurmConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sQueueSlurmConfiguration_slurmCustomSettings}}
-var mQueueSlurmConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sQueueSlurmConfigurationRequest_slurmCustomSettings}}
-var mQueueStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sQueueStatus_CREATING, &sQueueStatus_ACTIVE, &sQueueStatus_UPDATING, &sQueueStatus_DELETING, &sQueueStatus_CREATE_FAILED, &sQueueStatus_DELETE_FAILED, &sQueueStatus_UPDATE_FAILED, &sQueueStatus_SUSPENDING, &sQueueStatus_SUSPENDED, &sQueueStatus_RESUMING}, Hash: &hQueueStatus}
-var mQueueSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sQueueSummary_name, &sQueueSummary_id, &sQueueSummary_arn, &sQueueSummary_clusterId, &sQueueSummary_createdAt, &sQueueSummary_modifiedAt, &sQueueSummary_status}}
-var m_RequestTagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_RequestTagMap_key, &s_RequestTagMap_value}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var m_ResponseTagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResponseTagMap_key, &s_ResponseTagMap_value}}
-var mScalingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingConfiguration_minInstanceCount, &sScalingConfiguration_maxInstanceCount}}
-var mScalingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sScalingConfigurationRequest_minInstanceCount, &sScalingConfigurationRequest_maxInstanceCount}}
-var mScheduler = smithy.SchemaMembers{List: []*smithy.Schema{&sScheduler_type, &sScheduler_version}}
-var mSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSchedulerRequest_type, &sSchedulerRequest_version}}
-var mSchedulerType = smithy.SchemaMembers{List: []*smithy.Schema{&sSchedulerType_SLURM}}
-var mScriptCachingPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sScriptCachingPolicy_CACHE_ONCE, &sScriptCachingPolicy_REFRESH_ON_REBOOT}}
-var mScriptSource = smithy.SchemaMembers{List: []*smithy.Schema{&sScriptSource_scriptLocation, &sScriptSource_s3VersionId, &sScriptSource_checksum}}
-var m_SecurityGroupIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupIdList_member}}
-var m_SecurityGroupIdListOrEmpty = smithy.SchemaMembers{List: []*smithy.Schema{&s_SecurityGroupIdListOrEmpty_member}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_quotaCode}}
-var mSize = smithy.SchemaMembers{List: []*smithy.Schema{&sSize_SMALL, &sSize_MEDIUM, &sSize_LARGE}}
-var mSlurmAuthKey = smithy.SchemaMembers{List: []*smithy.Schema{&sSlurmAuthKey_secretArn, &sSlurmAuthKey_secretVersion}}
-var mSlurmCustomSetting = smithy.SchemaMembers{List: []*smithy.Schema{&sSlurmCustomSetting_parameterName, &sSlurmCustomSetting_parameterValue}}
-var m_SlurmCustomSettings = smithy.SchemaMembers{List: []*smithy.Schema{&s_SlurmCustomSettings_member}}
-var mSlurmdbdCustomSetting = smithy.SchemaMembers{List: []*smithy.Schema{&sSlurmdbdCustomSetting_parameterName, &sSlurmdbdCustomSetting_parameterValue}}
-var m_SlurmdbdCustomSettings = smithy.SchemaMembers{List: []*smithy.Schema{&s_SlurmdbdCustomSettings_member}}
-var mSlurmRest = smithy.SchemaMembers{List: []*smithy.Schema{&sSlurmRest_mode}}
-var mSlurmRestMode = smithy.SchemaMembers{List: []*smithy.Schema{&sSlurmRestMode_STANDARD, &sSlurmRestMode_NONE}}
-var mSlurmRestRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSlurmRestRequest_mode}}
-var mSpotAllocationStrategy = smithy.SchemaMembers{List: []*smithy.Schema{&sSpotAllocationStrategy_LOWEST_PRICE, &sSpotAllocationStrategy_CAPACITY_OPTIMIZED, &sSpotAllocationStrategy_PRICE_CAPACITY_OPTIMIZED}}
-var mSpotOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sSpotOptions_allocationStrategy}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var m_SubnetIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubnetIdList_member}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_retryAfterSeconds}}
-var mUpdateAccountingRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountingRequest_defaultPurgeTimeInDays, &sUpdateAccountingRequest_mode}}
-var mUpdateClusterSlurmConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds, &sUpdateClusterSlurmConfigurationRequest_slurmCustomSettings, &sUpdateClusterSlurmConfigurationRequest_slurmdbdCustomSettings, &sUpdateClusterSlurmConfigurationRequest_cgroupCustomSettings, &sUpdateClusterSlurmConfigurationRequest_jobSubmitPlugins, &sUpdateClusterSlurmConfigurationRequest_accounting, &sUpdateClusterSlurmConfigurationRequest_slurmRest}}
-var mUpdateComputeNodeGroupSlurmConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds, &sUpdateComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings, &sUpdateComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings}}
-var mUpdateInstanceHealthChecksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateInstanceHealthChecksRequest_healthMonitoring, &sUpdateInstanceHealthChecksRequest_deepHealthChecks}}
-var mUpdateNodeLifecycleActionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNodeLifecycleActionsRequest_stages, &sUpdateNodeLifecycleActionsRequest_scriptCachingPolicy}}
-var mUpdateQueueSlurmConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQueueSlurmConfigurationRequest_slurmCustomSettings}}
-var mUpdateSchedulerRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSchedulerRequest_version}}
-var mUpdateSlurmRestRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSlurmRestRequest_mode}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
-var mCreateClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateClusterRequest_clusterName, &sCreateClusterRequest_scheduler, &sCreateClusterRequest_size, &sCreateClusterRequest_networking, &sCreateClusterRequest_slurmConfiguration, &sCreateClusterRequest_clientToken, &sCreateClusterRequest_tags}}
-var mCreateClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateClusterResponse_cluster}}
-var mCreateComputeNodeGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateComputeNodeGroupRequest_amiId, &sCreateComputeNodeGroupRequest_securityGroupIds, &sCreateComputeNodeGroupRequest_sshKeyName, &sCreateComputeNodeGroupRequest_clusterIdentifier, &sCreateComputeNodeGroupRequest_computeNodeGroupName, &sCreateComputeNodeGroupRequest_subnetIds, &sCreateComputeNodeGroupRequest_purchaseOption, &sCreateComputeNodeGroupRequest_launchTemplateMode, &sCreateComputeNodeGroupRequest_customLaunchTemplate, &sCreateComputeNodeGroupRequest_iamInstanceProfileArn, &sCreateComputeNodeGroupRequest_scalingConfiguration, &sCreateComputeNodeGroupRequest_instanceConfigs, &sCreateComputeNodeGroupRequest_spotOptions, &sCreateComputeNodeGroupRequest_slurmConfiguration, &sCreateComputeNodeGroupRequest_nodeLifecycleActions, &sCreateComputeNodeGroupRequest_instanceHealthChecks, &sCreateComputeNodeGroupRequest_clientToken, &sCreateComputeNodeGroupRequest_tags}, Hash: &hCreateComputeNodeGroupRequest}
-var mCreateComputeNodeGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateComputeNodeGroupResponse_computeNodeGroup}}
-var mCreateQueueRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateQueueRequest_clusterIdentifier, &sCreateQueueRequest_queueName, &sCreateQueueRequest_computeNodeGroupConfigurations, &sCreateQueueRequest_slurmConfiguration, &sCreateQueueRequest_clientToken, &sCreateQueueRequest_tags}}
-var mCreateQueueResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateQueueResponse_queue}}
-var mDeleteClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteClusterRequest_clusterIdentifier, &sDeleteClusterRequest_clientToken}}
-var mDeleteComputeNodeGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteComputeNodeGroupRequest_clusterIdentifier, &sDeleteComputeNodeGroupRequest_computeNodeGroupIdentifier, &sDeleteComputeNodeGroupRequest_clientToken}}
-var mDeleteQueueRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteQueueRequest_clusterIdentifier, &sDeleteQueueRequest_queueIdentifier, &sDeleteQueueRequest_clientToken}}
-var mGetClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetClusterRequest_clusterIdentifier}}
-var mGetClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetClusterResponse_cluster}}
-var mGetComputeNodeGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetComputeNodeGroupRequest_clusterIdentifier, &sGetComputeNodeGroupRequest_computeNodeGroupIdentifier}}
-var mGetComputeNodeGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetComputeNodeGroupResponse_computeNodeGroup}}
-var mGetQueueRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueueRequest_clusterIdentifier, &sGetQueueRequest_queueIdentifier}}
-var mGetQueueResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueueResponse_queue}}
-var mListClustersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListClustersRequest_nextToken, &sListClustersRequest_maxResults}}
-var mListClustersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListClustersResponse_clusters, &sListClustersResponse_nextToken}}
-var mListComputeNodeGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListComputeNodeGroupsRequest_clusterIdentifier, &sListComputeNodeGroupsRequest_nextToken, &sListComputeNodeGroupsRequest_maxResults}}
-var mListComputeNodeGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListComputeNodeGroupsResponse_computeNodeGroups, &sListComputeNodeGroupsResponse_nextToken}}
-var mListQueuesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListQueuesRequest_clusterIdentifier, &sListQueuesRequest_nextToken, &sListQueuesRequest_maxResults}}
-var mListQueuesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListQueuesResponse_queues, &sListQueuesResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mRegisterComputeNodeGroupInstanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterComputeNodeGroupInstanceRequest_clusterIdentifier, &sRegisterComputeNodeGroupInstanceRequest_bootstrapId}}
-var mRegisterComputeNodeGroupInstanceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRegisterComputeNodeGroupInstanceResponse_nodeID, &sRegisterComputeNodeGroupInstanceResponse_sharedSecret, &sRegisterComputeNodeGroupInstanceResponse_endpoints, &sRegisterComputeNodeGroupInstanceResponse_clusterName, &sRegisterComputeNodeGroupInstanceResponse_computeNodeGroupId, &sRegisterComputeNodeGroupInstanceResponse_computeNodeGroupName, &sRegisterComputeNodeGroupInstanceResponse_nodeLifecycleActions, &sRegisterComputeNodeGroupInstanceResponse_schedulerVersion, &sRegisterComputeNodeGroupInstanceResponse_instanceHealthChecks}, Hash: &hRegisterComputeNodeGroupInstanceResponse}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateClusterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateClusterRequest_clusterIdentifier, &sUpdateClusterRequest_clientToken, &sUpdateClusterRequest_slurmConfiguration, &sUpdateClusterRequest_scheduler}}
-var mUpdateClusterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateClusterResponse_cluster}}
-var mUpdateComputeNodeGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateComputeNodeGroupRequest_amiId, &sUpdateComputeNodeGroupRequest_securityGroupIds, &sUpdateComputeNodeGroupRequest_sshKeyName, &sUpdateComputeNodeGroupRequest_clusterIdentifier, &sUpdateComputeNodeGroupRequest_computeNodeGroupIdentifier, &sUpdateComputeNodeGroupRequest_subnetIds, &sUpdateComputeNodeGroupRequest_launchTemplateMode, &sUpdateComputeNodeGroupRequest_customLaunchTemplate, &sUpdateComputeNodeGroupRequest_purchaseOption, &sUpdateComputeNodeGroupRequest_spotOptions, &sUpdateComputeNodeGroupRequest_scalingConfiguration, &sUpdateComputeNodeGroupRequest_iamInstanceProfileArn, &sUpdateComputeNodeGroupRequest_slurmConfiguration, &sUpdateComputeNodeGroupRequest_nodeLifecycleActions, &sUpdateComputeNodeGroupRequest_instanceHealthChecks, &sUpdateComputeNodeGroupRequest_clientToken}, Hash: &hUpdateComputeNodeGroupRequest}
-var mUpdateComputeNodeGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateComputeNodeGroupResponse_computeNodeGroup}}
-var mUpdateQueueRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQueueRequest_clusterIdentifier, &sUpdateQueueRequest_queueIdentifier, &sUpdateQueueRequest_computeNodeGroupConfigurations, &sUpdateQueueRequest_slurmConfiguration, &sUpdateQueueRequest_clientToken}}
-var mUpdateQueueResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateQueueResponse_queue}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hCluster = smithy.MemberHash{Seed: 11, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ey86I,
+	e4DEj,
+	epKcK,
+	ei9AT,
+	eeMON,
+	eYuqA,
+	e9Zmw,
+	e7L2W,
+	enoDp,
+	eJ7zQ,
+	eqO2I,
+	eMqti,
+	eM9Sf,
+	ejWEw,
+	eTF9d,
+	edZFM,
+	eBCUA,
+	ea5LN,
+	ejsqC,
+	e2Y7K,
+	erhKV, eeVOu,
+	e6jWr, eRI3J, esU8R,
+	e35hn, eg9GP, eftbs,
+	eNOam, eBVCr, eZO8k,
+	exe8y,
+	eYuM5,
+	ec9eP,
+	eQu9i,
+	e2cL3, eK7yG, eoH2I,
+	e4R2d, eT84R,
+	eHpqn, egZMM, es13H, eGri5, eN0to, eAe1y, etEXH, eqfYw, eVFU8, eesAx, eghiX, eWHUJ, eToAd,
+	ekioQ,
+	ejBpM, e2uNq,
+	epQ6x,
+	exjwc, ewygC, e0OK1, epZnZ, eRey6, e1xk2, etV7F, e8Ywt, eYez1, emMDW,
+	eqIYv, eT8Lt, eJciK, en80G, eii00, ebEtb, eu2Jt, e7eOE,
+	eJYuu, eImXu, evnvm, eJb6Q, eev1Y, eql8y, efwdi, ebnDu, edtu8, et9Fi, ehvfp,
+	eMPTG, es5Ok, e4cMY, efI6Z, eV25n, elpP7, ew6hz,
+	em2Em, eBcs1, e3maF, errVd, eT8rv, eCFmK, eyFd9, emDWH, eOb9Y, e275g, euuX8, eYxW8, eqRPT, eGuAy, eidMW, eAzkP, elSVz, ejFpn, el8dn, emaTd, eDDFp, e27Kt, euhUO,
+	e88Se, eN6LP,
+	eJNG6, euz8V,
+	elq0o,
+	eoPQx, eHkeU,
+	e7jl9,
+	eKB8T, e59hC, ecI5o, eYxvH,
+	eKTi5, emeyP, esrJW, evh3v,
+	emEQi, ewOKd, ewLDw, eozUO, estc7, eAODE, e7m0i, esZhi, euplV, eVFOu, e49wO, ecJ7P,
+	eruWw, eUen0, eIDnm, eXEgl, eRGL0, eGP3r, eXfnb, e4K7B,
+	erXRE, eXdI4, euFRI, erLQn,
+	eU5og, eENjF, e7S9A,
+	eGtWq, eODiX, eJynC,
+	eHXyZ, eNOa6, ejsr3, eObcQ, eTXMl,
+	eWmLL, eLrPM, eUxGE, eivBD, erst0,
+	eJJpQ, ermgd,
+	ei5Yq, eCh2M, eZqwv, efxf7, efIEr, edgHf,
+	euyV9, emFjM,
+	eRWh6, eUAhE, eQxj4, eZrkq,
+	eRlQU, eu0TT, eqIh9,
+	efaew, e9fLv,
+	e3Gts, epFV0, eJXsi,
+	eXMTl, eY7uL, e7Axz,
+	e3yci, eoara,
+	ef632, eK7xZ, etqet,
+	etnB4, e1lOc, e8Po0,
+	ehyCS, e5npb, eAxaK, eodu1, eMwEi,
+	eO2wU, esIi8,
+	eoecI, eUnSO, eShTe,
+	ert2X, e0DH0, ebwwz,
+	eoo4W, e8beU,
+	etdx9,
+	ew1MU, eFXmQ,
+	eVLSG, e6aTW, e1RQe, enCPE,
+	eLHWm, e79O3,
+	e9VBo, eWHPj,
+	ekR5N, esGhu, eITOO, ewszQ,
+	eYu1x, eoiIy,
+	efnIc, edugs, eBl74,
+	e79xM,
+	e4HJN,
+	ekfIP, e2QFR, eagUQ,
+	eXYwW,
+	eQEa4, eJsOA, eKtvF, eMxNx,
+	e2oSn, e46qO, eQlvO, eHShH,
+	eK960, eZAI1, ew53F,
+	eFrBo, eXYIz, e5TO0,
+	eyit9, eTz19, eWr0M,
+	eW1Kj, e4lLN, evtUs, eKspb, eDCP1, eIrRV,
+	emQ1w,
+	etIoz, evg9t,
+	egt9r, e9wPD,
+	endjs, eIqpq, eVs7M,
+	e3i7Z, eAKYm, ehOsu, eiRKQ,
+	eNQBC, eP5WN, eczZ7, eBulH, eqQqm,
+	e6V3E, eiZan, eGBdb, eyg9t, eDiRB, eW5qb, eDd4t, epJTA, evJUM, e7yBp, eKyCu,
+	e5msc,
+	eEB0t, eUFP1,
+	enNIa,
+	eWsUh, ertYJ,
+	eLtph, eSQ1I,
+	eTJT5, eF2xA, eLRUe, elGnX, eCwEs, eRHaA, eXOss, eKhxj, e68T0, eDxzZ, enxnW,
+	eYm8Q, e5QY9, e0EBw, eTuvD, euWnE, eUIYB, eNs15, eTSt3,
+	eJUSk, eZjEO, ecPON,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eyRe7, epRf6, ep0ZT,
+	ePtRl,
+	eJPLT, efwJP, e3Pwy,
+	eqH52, ecOzX, euetf,
+	eNSGm, eZWKE, eZtKQ,
+	eEccz, eLHkw, enAmh,
+	e5REB, eZ33b,
+	ekV9o, ebiew, eJ7Wm,
+	e0Uck, e0t4X, e7WXZ, eeubv,
+	eGTa8,
+	eUtfC, eLJFp,
+	e59uG, eKAxf,
+	e0a0b, eqpX5, ecihz, ee4zS, es6ug, eIfFT,
+	ezMdV,
+	eeKeN, eKPnv, e4zb3, e78GT,
+	es0kM, eQqyw, eP1Ay,
+	eDy3D, eWGRf, e1MXi,
+	e1GKw, e4cKd,
+	ertVu, e1mBv, e1PXI,
+	epBxF, epVdl,
+	ekOWi, e3uNm,
+	eRyHl, e8h7Z, e1Nzw,
+	ezuty, eXLQf,
+	ezR0X, emlW0, eEqYg, eq9Li,
+	eXyQV, eXrdO,
+	e8AwC, eC1Gl,
+	epeDF,
+	ebXvG, exg2m,
+	enU9A,
+	eZ7sN, eliN7,
+	eH8rv,
+	eOkKV, eJb8b, ezMF9,
+	eWMXP, eOLUZ, exUZV,
+	egyWL, es1oc, e0Sad, eJK8t, eSnvN, eTeXL, ebXbP, eoK5D,
+	eDwPk, eyhGR, ed3dh, e25dN,
+	eCxlv, e3kE0, eDNju,
+	eOtYe, eLGZj, eOPGr,
+	edvhG, eahVG,
+	eWq6N, eLFbb,
+	e32Dc, eJ1Fh,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct,
+	eHT4F, euGjh, eunPS, e7S3c, ecdGX, ewhWw, eYQWs, eczvY,
+	eMhX0, eTQDH,
+	eBgZx, e0aMM, eEJYy, estde, ebjHu, eUUrU, ehW0z, ee40e, eDFR5, egS5x, elkXq, eKVAd, eZR6a, eIkdf, exgMp, eG3bb, etFT2, ecW9w, eAd7C,
+	eN4UZ, eVY8d,
+	erLzo, emBDu, et3Xm, e5x5F, e5iSY, eBCvP, eNHiK,
+	eTLLu, eqP81,
+	eDwKL, eE9Vo, eU381,
+	e7C1S,
+	edmgU, ec3XU, e7IJo, ed9vz,
+	eqG9X,
+	ezn1T, e6lsW, eqYA1, eRIKd,
+	eHJ6F,
+	eIwk5, e4Hbd,
+	eUJFY, egS8p,
+	ebSav, enSZl, eRDoG,
+	ec9kc, eutEt,
+	eBhRl, eUzqB, eg7in,
+	edBeb, e6hQs,
+	eErBI, epn1D, eWDpt,
+	ejb7S, e93if, eUbff,
+	ey7g4, eQ1m9, edE97, edCSC,
+	ecd7q, ewdWx, eSXP3,
+	eibIV, eY8gX, euqru, eL0d4,
+	eVbTY, eTTcK, e58Us,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	egIV2, ewyAZ, euM5e,
+	eOyyZ, eACaj, eO5fU, e5O1L, eIQOL, ejbRF, ecAXH, eG5Ry, ewijQ, edyJx,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	epK94, efbCr, eNWbQ, eaYnk, eD1rw,
+	e9i2C, esRv4,
+	erWO0, e3fri, eqwIm, eSmnB, eUjgR, eY08w, exUCa, ePabp, ez9Zw, e6KJu, eibMg, eMSXX, emPha, ezx0e, eEnEZ, eTsDc, eNlVE,
+	elFAL, ej1li,
+	eoAcZ, eqmMb, eC3Hi, eBPXv, ehzHl, ee4f5,
+	eszqL, e1dNP smithy.SchemaExtensions
+
+var iy86I = n("CreateCluster")
+var i4DEj = n("CreateComputeNodeGroup")
+var ipKcK = n("CreateQueue")
+var ii9AT = n("DeleteCluster")
+var ieMON = n("DeleteComputeNodeGroup")
+var iYuqA = n("DeleteQueue")
+var i9Zmw = n("GetCluster")
+var i7L2W = n("GetComputeNodeGroup")
+var inoDp = n("GetQueue")
+var iJ7zQ = n("ListClusters")
+var iqO2I = n("ListComputeNodeGroups")
+var iMqti = n("ListQueues")
+var iM9Sf = n("ListTagsForResource")
+var ijWEw = n("RegisterComputeNodeGroupInstance")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iBCUA = n("UpdateCluster")
+var ia5LN = n("UpdateComputeNodeGroup")
+var ijsqC = n("UpdateQueue")
+var i2Y7K = n("AWSParallelComputingService")
+var irhKV = n("AccessDeniedException")
+var i6jWr = n("Accounting")
+var i35hn = n("AccountingMode")
+var iNOam = n("AccountingRequest")
+var ixe8y = n("AmiId")
+var iYuM5 = n("AmiIdOrEmpty")
+var ic9eP = n("Arn")
+var iQu9i = n("BootstrapId")
+var i2cL3 = n("CgroupCustomSetting")
+var i4R2d = n("CgroupCustomSettings")
+var iHpqn = n("Cluster")
+var ikioQ = n("ClusterIdentifier")
+var ijBpM = n("ClusterList")
+var ipQ6x = n("ClusterName")
+var ixjwc = n("ClusterSlurmConfiguration")
+var iqIYv = n("ClusterSlurmConfigurationRequest")
+var iJYuu = n("ClusterStatus")
+var iMPTG = n("ClusterSummary")
+var im2Em = n("ComputeNodeGroup")
+var i88Se = n("ComputeNodeGroupConfiguration")
+var iJNG6 = n("ComputeNodeGroupConfigurationList")
+var ilq0o = n("ComputeNodeGroupIdentifier")
+var ioPQx = n("ComputeNodeGroupList")
+var i7jl9 = n("ComputeNodeGroupName")
+var iKB8T = n("ComputeNodeGroupSlurmConfiguration")
+var iKTi5 = n("ComputeNodeGroupSlurmConfigurationRequest")
+var imEQi = n("ComputeNodeGroupStatus")
+var iruWw = n("ComputeNodeGroupSummary")
+var irXRE = n("ConflictException")
+var iU5og = n("CustomLaunchTemplate")
+var iGtWq = n("DeepHealthCheckOnStart")
+var iHXyZ = n("DeepHealthCheckOnStartProfile")
+var iWmLL = n("DeepHealthCheckOnStartRepairAction")
+var iJJpQ = n("DeepHealthChecks")
+var ii5Yq = n("Endpoint")
+var iuyV9 = n("Endpoints")
+var iRWh6 = n("EndpointType")
+var iRlQU = n("ErrorInfo")
+var ifaew = n("ErrorInfoList")
+var i3Gts = n("ExecutionPolicy")
+var iXMTl = n("GresCustomSettingMap")
+var i3yci = n("GresCustomSettings")
+var if632 = n("HealthMonitoring")
+var itnB4 = n("HealthMonitoringMode")
+var ihyCS = n("HealthMonitoringRepairAction")
+var iO2wU = n("InstanceConfig")
+var ioecI = n("InstanceHealthChecks")
+var irt2X = n("InstanceHealthChecksRequest")
+var ioo4W = n("InstanceList")
+var itdx9 = n("InstanceProfileArn")
+var iw1MU = n("InternalServerException")
+var iVLSG = n("JobSubmitPlugin")
+var iLHWm = n("JobSubmitPluginList")
+var i9VBo = n("JobSubmitPluginType")
+var ikR5N = n("JobSubmitScriptSource")
+var iYu1x = n("JwtAuth")
+var ifnIc = n("JwtKey")
+var i79xM = n("KeyPairName")
+var i4HJN = n("KeyPairNameOrEmpty")
+var ikfIP = n("LaunchTemplateMode")
+var iXYwW = n("MaxResults")
+var iQEa4 = n("Networking")
+var i2oSn = n("NetworkingRequest")
+var iK960 = n("NetworkType")
+var iFrBo = n("NodeLifecycleActions")
+var iyit9 = n("NodeLifecycleActionsRequest")
+var iW1Kj = n("NodeLifecycleScript")
+var imQ1w = n("NodeLifecycleScriptArgument")
+var itIoz = n("NodeLifecycleScriptArguments")
+var igt9r = n("NodeLifecycleScriptList")
+var indjs = n("NodeLifecycleStages")
+var i3i7Z = n("OnError")
+var iNQBC = n("PurchaseOption")
+var i6V3E = n("Queue")
+var i5msc = n("QueueIdentifier")
+var iEB0t = n("QueueList")
+var inNIa = n("QueueName")
+var iWsUh = n("QueueSlurmConfiguration")
+var iLtph = n("QueueSlurmConfigurationRequest")
+var iTJT5 = n("QueueStatus")
+var iYm8Q = n("QueueSummary")
+var iJUSk = n("RequestTagMap")
+var ivunP = n("ResourceNotFoundException")
+var iyRe7 = n("ResponseTagMap")
+var iPtRl = n("SBClientToken")
+var iJPLT = n("ScalingConfiguration")
+var iqH52 = n("ScalingConfigurationRequest")
+var iNSGm = n("Scheduler")
+var iEccz = n("SchedulerRequest")
+var i5REB = n("SchedulerType")
+var ikV9o = n("ScriptCachingPolicy")
+var i0Uck = n("ScriptSource")
+var iGTa8 = n("SecurityGroupId")
+var iUtfC = n("SecurityGroupIdList")
+var i59uG = n("SecurityGroupIdListOrEmpty")
+var i0a0b = n("ServiceQuotaExceededException")
+var izMdV = n("SharedSecret")
+var ieKeN = n("Size")
+var is0kM = n("SlurmAuthKey")
+var iDy3D = n("SlurmCustomSetting")
+var i1GKw = n("SlurmCustomSettings")
+var irtVu = n("SlurmdbdCustomSetting")
+var ipBxF = n("SlurmdbdCustomSettings")
+var ikOWi = n("SlurmRest")
+var iRyHl = n("SlurmRestMode")
+var izuty = n("SlurmRestRequest")
+var izR0X = n("SpotAllocationStrategy")
+var iXyQV = n("SpotOptions")
+var i8AwC = n("StringList")
+var ipeDF = n("SubnetId")
+var ibXvG = n("SubnetIdList")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iWMXP = n("UpdateAccountingRequest")
+var igyWL = n("UpdateClusterSlurmConfigurationRequest")
+var iDwPk = n("UpdateComputeNodeGroupSlurmConfigurationRequest")
+var iCxlv = n("UpdateInstanceHealthChecksRequest")
+var iOtYe = n("UpdateNodeLifecycleActionsRequest")
+var idvhG = n("UpdateQueueSlurmConfigurationRequest")
+var iWq6N = n("UpdateSchedulerRequest")
+var i32Dc = n("UpdateSlurmRestRequest")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var iHT4F = n("CreateClusterRequest")
+var iMhX0 = n("CreateClusterResponse")
+var iBgZx = n("CreateComputeNodeGroupRequest")
+var iN4UZ = n("CreateComputeNodeGroupResponse")
+var irLzo = n("CreateQueueRequest")
+var iTLLu = n("CreateQueueResponse")
+var iDwKL = n("DeleteClusterRequest")
+var i7C1S = n("DeleteClusterResponse")
+var idmgU = n("DeleteComputeNodeGroupRequest")
+var iqG9X = n("DeleteComputeNodeGroupResponse")
+var izn1T = n("DeleteQueueRequest")
+var iHJ6F = n("DeleteQueueResponse")
+var iIwk5 = n("GetClusterRequest")
+var iUJFY = n("GetClusterResponse")
+var ibSav = n("GetComputeNodeGroupRequest")
+var ic9kc = n("GetComputeNodeGroupResponse")
+var iBhRl = n("GetQueueRequest")
+var idBeb = n("GetQueueResponse")
+var iErBI = n("ListClustersRequest")
+var ijb7S = n("ListClustersResponse")
+var iy7g4 = n("ListComputeNodeGroupsRequest")
+var icd7q = n("ListComputeNodeGroupsResponse")
+var iibIV = n("ListQueuesRequest")
+var iVbTY = n("ListQueuesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var igIV2 = n("RegisterComputeNodeGroupInstanceRequest")
+var iOyyZ = n("RegisterComputeNodeGroupInstanceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ipK94 = n("UpdateClusterRequest")
+var i9i2C = n("UpdateClusterResponse")
+var irWO0 = n("UpdateComputeNodeGroupRequest")
+var ilFAL = n("UpdateComputeNodeGroupResponse")
+var ioAcZ = n("UpdateQueueRequest")
+var iszqL = n("UpdateQueueResponse")
+var pString = p("String")
+var pInteger = p("Integer")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+
+var mrhKV = l(&seVOu)
+var m6jWr = l(&sRI3J, &ssU8R)
+var m35hn = l(&sg9GP, &sftbs)
+var mNOam = l(&sBVCr, &sZO8k)
+var m2cL3 = l(&sK7yG, &soH2I)
+var m4R2d = l(&sT84R)
+var mHpqn = lh(&hHpqn, &sgZMM, &ss13H, &sGri5, &sN0to, &sAe1y, &stEXH, &sqfYw, &sVFU8, &sesAx, &sghiX, &sWHUJ, &sToAd)
+var mjBpM = l(&s2uNq)
+var mxjwc = lh(&hxjwc, &swygC, &s0OK1, &spZnZ, &sRey6, &s1xk2, &stV7F, &s8Ywt, &sYez1, &smMDW)
+var mqIYv = l(&sT8Lt, &sJciK, &sn80G, &sii00, &sbEtb, &su2Jt, &s7eOE)
+var mJYuu = lh(&hJYuu, &sImXu, &svnvm, &sJb6Q, &sev1Y, &sql8y, &sfwdi, &sbnDu, &sdtu8, &st9Fi, &shvfp)
+var mMPTG = l(&ss5Ok, &s4cMY, &sfI6Z, &sV25n, &slpP7, &sw6hz)
+var mm2Em = lh(&hm2Em, &sBcs1, &s3maF, &srrVd, &sT8rv, &sCFmK, &syFd9, &smDWH, &sOb9Y, &s275g, &suuX8, &sYxW8, &sqRPT, &sGuAy, &sidMW, &sAzkP, &slSVz, &sjFpn, &sl8dn, &smaTd, &sDDFp, &s27Kt, &suhUO)
+var m88Se = l(&sN6LP)
+var mJNG6 = l(&suz8V)
+var moPQx = l(&sHkeU)
+var mKB8T = l(&s59hC, &scI5o, &sYxvH)
+var mKTi5 = l(&smeyP, &ssrJW, &svh3v)
+var mmEQi = lh(&hmEQi, &swOKd, &swLDw, &sozUO, &sstc7, &sAODE, &s7m0i, &ssZhi, &suplV, &sVFOu, &s49wO, &scJ7P)
+var mruWw = l(&sUen0, &sIDnm, &sXEgl, &sRGL0, &sGP3r, &sXfnb, &s4K7B)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mU5og = l(&sENjF, &s7S9A)
+var mGtWq = l(&sODiX, &sJynC)
+var mHXyZ = l(&sNOa6, &sjsr3, &sObcQ, &sTXMl)
+var mWmLL = l(&sLrPM, &sUxGE, &sivBD, &srst0)
+var mJJpQ = l(&srmgd)
+var mi5Yq = l(&sCh2M, &sZqwv, &sfxf7, &sfIEr, &sdgHf)
+var muyV9 = l(&smFjM)
+var mRWh6 = l(&sUAhE, &sQxj4, &sZrkq)
+var mRlQU = l(&su0TT, &sqIh9)
+var mfaew = l(&s9fLv)
+var m3Gts = l(&spFV0, &sJXsi)
+var mXMTl = l(&sY7uL, &s7Axz)
+var m3yci = l(&soara)
+var mf632 = l(&sK7xZ, &stqet)
+var mtnB4 = l(&s1lOc, &s8Po0)
+var mhyCS = l(&s5npb, &sAxaK, &sodu1, &sMwEi)
+var mO2wU = l(&ssIi8)
+var moecI = l(&sUnSO, &sShTe)
+var mrt2X = l(&s0DH0, &sbwwz)
+var moo4W = l(&s8beU)
+var mw1MU = l(&sFXmQ)
+var mVLSG = l(&s6aTW, &s1RQe, &snCPE)
+var mLHWm = l(&s79O3)
+var m9VBo = l(&sWHPj)
+var mkR5N = l(&ssGhu, &sITOO, &swszQ)
+var mYu1x = l(&soiIy)
+var mfnIc = l(&sdugs, &sBl74)
+var mkfIP = l(&s2QFR, &sagUQ)
+var mQEa4 = l(&sJsOA, &sKtvF, &sMxNx)
+var m2oSn = l(&s46qO, &sQlvO, &sHShH)
+var mK960 = l(&sZAI1, &sw53F)
+var mFrBo = l(&sXYIz, &s5TO0)
+var myit9 = l(&sTz19, &sWr0M)
+var mW1Kj = l(&s4lLN, &svtUs, &sKspb, &sDCP1, &sIrRV)
+var mtIoz = l(&svg9t)
+var mgt9r = l(&s9wPD)
+var mndjs = l(&sIqpq, &sVs7M)
+var m3i7Z = l(&sAKYm, &shOsu, &siRKQ)
+var mNQBC = l(&sP5WN, &sczZ7, &sBulH, &sqQqm)
+var m6V3E = lh(&h6V3E, &siZan, &sGBdb, &syg9t, &sDiRB, &sW5qb, &sDd4t, &spJTA, &svJUM, &s7yBp, &sKyCu)
+var mEB0t = l(&sUFP1)
+var mWsUh = l(&srtYJ)
+var mLtph = l(&sSQ1I)
+var mTJT5 = lh(&hTJT5, &sF2xA, &sLRUe, &slGnX, &sCwEs, &sRHaA, &sXOss, &sKhxj, &s68T0, &sDxzZ, &snxnW)
+var mYm8Q = l(&s5QY9, &s0EBw, &sTuvD, &suWnE, &sUIYB, &sNs15, &sTSt3)
+var mJUSk = l(&sZjEO, &scPON)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var myRe7 = l(&spRf6, &sp0ZT)
+var mJPLT = l(&sfwJP, &s3Pwy)
+var mqH52 = l(&scOzX, &suetf)
+var mNSGm = l(&sZWKE, &sZtKQ)
+var mEccz = l(&sLHkw, &snAmh)
+var m5REB = l(&sZ33b)
+var mkV9o = l(&sbiew, &sJ7Wm)
+var m0Uck = l(&s0t4X, &s7WXZ, &seubv)
+var mUtfC = l(&sLJFp)
+var m59uG = l(&sKAxf)
+var m0a0b = l(&sqpX5, &scihz, &se4zS, &ss6ug, &sIfFT)
+var meKeN = l(&sKPnv, &s4zb3, &s78GT)
+var ms0kM = l(&sQqyw, &sP1Ay)
+var mDy3D = l(&sWGRf, &s1MXi)
+var m1GKw = l(&s4cKd)
+var mrtVu = l(&s1mBv, &s1PXI)
+var mpBxF = l(&spVdl)
+var mkOWi = l(&s3uNm)
+var mRyHl = l(&s8h7Z, &s1Nzw)
+var mzuty = l(&sXLQf)
+var mzR0X = l(&smlW0, &sEqYg, &sq9Li)
+var mXyQV = l(&sXrdO)
+var m8AwC = l(&sC1Gl)
+var mbXvG = l(&sxg2m)
+var mZ7sN = l(&sliN7)
+var mOkKV = l(&sJb8b, &szMF9)
+var mWMXP = l(&sOLUZ, &sxUZV)
+var mgyWL = l(&ss1oc, &s0Sad, &sJK8t, &sSnvN, &sTeXL, &sbXbP, &soK5D)
+var mDwPk = l(&syhGR, &sd3dh, &s25dN)
+var mCxlv = l(&s3kE0, &sDNju)
+var mOtYe = l(&sLGZj, &sOPGr)
+var mdvhG = l(&sahVG)
+var mWq6N = l(&sLFbb)
+var m32Dc = l(&sJ1Fh)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct)
+var mHT4F = l(&suGjh, &sunPS, &s7S3c, &scdGX, &swhWw, &sYQWs, &sczvY)
+var mMhX0 = l(&sTQDH)
+var mBgZx = lh(&hBgZx, &s0aMM, &sEJYy, &sstde, &sbjHu, &sUUrU, &shW0z, &se40e, &sDFR5, &sgS5x, &slkXq, &sKVAd, &sZR6a, &sIkdf, &sxgMp, &sG3bb, &stFT2, &scW9w, &sAd7C)
+var mN4UZ = l(&sVY8d)
+var mrLzo = l(&smBDu, &st3Xm, &s5x5F, &s5iSY, &sBCvP, &sNHiK)
+var mTLLu = l(&sqP81)
+var mDwKL = l(&sE9Vo, &sU381)
+var mdmgU = l(&sc3XU, &s7IJo, &sd9vz)
+var mzn1T = l(&s6lsW, &sqYA1, &sRIKd)
+var mIwk5 = l(&s4Hbd)
+var mUJFY = l(&sgS8p)
+var mbSav = l(&snSZl, &sRDoG)
+var mc9kc = l(&sutEt)
+var mBhRl = l(&sUzqB, &sg7in)
+var mdBeb = l(&s6hQs)
+var mErBI = l(&spn1D, &sWDpt)
+var mjb7S = l(&s93if, &sUbff)
+var my7g4 = l(&sQ1m9, &sdE97, &sdCSC)
+var mcd7q = l(&swdWx, &sSXP3)
+var mibIV = l(&sY8gX, &suqru, &sL0d4)
+var mVbTY = l(&sTTcK, &s58Us)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mgIV2 = l(&swyAZ, &suM5e)
+var mOyyZ = lh(&hOyyZ, &sACaj, &sO5fU, &s5O1L, &sIQOL, &sjbRF, &scAXH, &sG5Ry, &swijQ, &sdyJx)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mpK94 = l(&sfbCr, &sNWbQ, &saYnk, &sD1rw)
+var m9i2C = l(&ssRv4)
+var mrWO0 = lh(&hrWO0, &s3fri, &sqwIm, &sSmnB, &sUjgR, &sY08w, &sxUCa, &sPabp, &sz9Zw, &s6KJu, &sibMg, &sMSXX, &smPha, &szx0e, &sEnEZ, &sTsDc, &sNlVE)
+var mlFAL = l(&sj1li)
+var moAcZ = l(&sqmMb, &sC3Hi, &sBPXv, &shzHl, &se4f5)
+var mszqL = l(&s1dNP)
+
+var hHpqn = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	12, 10, 0, 0, 0, 0, 1, 0, 4, 11, 0, 0, 3, 0, 9, 0, 0, 6, 0, 5, 0, 0, 0, 0,
 	0, 2, 8, 0, 7, 0, 0, 0,
 }}
-var hClusterSlurmConfiguration = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hxjwc = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 4, 0, 0, 0, 0, 0, 9, 8, 5, 0, 0, 0, 0, 0,
 	2, 6, 0, 0, 0, 3, 0, 0,
 }}
-var hClusterStatus = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hJYuu = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	5, 0, 4, 0, 0, 0, 0, 0, 0, 6, 0, 0, 10, 0, 0, 9, 2, 0, 0, 0, 0, 0, 8, 3,
 	0, 0, 0, 1, 0, 0, 7, 0,
 }}
-var hComputeNodeGroup = smithy.MemberHash{Seed: 232, Slots: []uint16{
+var hm2Em = smithy.MemberHash{Seed: 232, Slots: []uint16{
 	0, 0, 17, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 4, 16, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 19, 7, 0, 14, 0, 0, 5, 10, 13, 0, 0, 0, 2, 22, 1, 0, 0, 8, 15, 21, 0,
 	0, 20, 0, 12, 0, 0, 18, 0, 0, 0, 3, 0, 0, 0, 11, 9,
 }}
-var hComputeNodeGroupStatus = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hmEQi = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	5, 0, 4, 0, 0, 0, 0, 0, 0, 6, 0, 0, 11, 0, 8, 10, 2, 0, 0, 0, 0, 0, 9, 3,
 	0, 0, 0, 1, 0, 0, 7, 0,
 }}
-var hQueue = smithy.MemberHash{Seed: 8, Slots: []uint16{
+var h6V3E = smithy.MemberHash{Seed: 8, Slots: []uint16{
 	0, 0, 0, 9, 0, 2, 0, 0, 0, 0, 1, 0, 10, 4, 3, 0, 6, 5, 0, 0, 0, 0, 0, 0,
 	0, 0, 8, 0, 0, 0, 7, 0,
 }}
-var hQueueStatus = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hTJT5 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	5, 0, 4, 0, 0, 0, 0, 0, 0, 6, 0, 0, 10, 0, 0, 9, 2, 0, 0, 0, 0, 0, 8, 3,
 	0, 0, 0, 1, 0, 0, 7, 0,
 }}
-var hCreateComputeNodeGroupRequest = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hBgZx = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	1, 0, 13, 0, 0, 4, 5, 0, 0, 0, 15, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 14, 0, 0, 3, 0, 0, 7, 8, 0, 10, 6, 0, 0, 0, 0, 0, 0, 9, 0, 17,
 	0, 0, 0, 0, 0, 0, 12, 18, 0, 0, 0, 0, 0, 16, 11, 0,
 }}
-var hRegisterComputeNodeGroupInstanceResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hOyyZ = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	3, 2, 0, 0, 0, 0, 0, 0, 0, 5, 0, 7, 9, 0, 0, 0, 8, 0, 0, 0, 1, 0, 0, 0,
 	6, 0, 0, 4, 0, 0, 0, 0,
 }}
-var hUpdateComputeNodeGroupRequest = smithy.MemberHash{Seed: 68, Slots: []uint16{
+var hrWO0 = smithy.MemberHash{Seed: 68, Slots: []uint16{
 	0, 6, 14, 9, 0, 2, 0, 0, 4, 0, 0, 0, 3, 13, 10, 7, 0, 0, 16, 0, 0, 5, 1, 8,
 	12, 11, 0, 0, 15, 0, 0, 0,
 }}
 
-var sCreateCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCluster, Type: smithy.ShapeTypeOperation, Ext: &eCreateCluster})
-var sCreateComputeNodeGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComputeNodeGroup, Type: smithy.ShapeTypeOperation, Ext: &eCreateComputeNodeGroup})
-var sCreateQueue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQueue, Type: smithy.ShapeTypeOperation, Ext: &eCreateQueue})
-var sDeleteCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCluster, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCluster})
-var sDeleteComputeNodeGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteComputeNodeGroup, Type: smithy.ShapeTypeOperation, Ext: &eDeleteComputeNodeGroup})
-var sDeleteQueue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQueue, Type: smithy.ShapeTypeOperation, Ext: &eDeleteQueue})
-var sGetCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCluster, Type: smithy.ShapeTypeOperation, Ext: &eGetCluster})
-var sGetComputeNodeGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetComputeNodeGroup, Type: smithy.ShapeTypeOperation, Ext: &eGetComputeNodeGroup})
-var sGetQueue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueue, Type: smithy.ShapeTypeOperation, Ext: &eGetQueue})
-var sListClusters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClusters, Type: smithy.ShapeTypeOperation, Ext: &eListClusters})
-var sListComputeNodeGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComputeNodeGroups, Type: smithy.ShapeTypeOperation, Ext: &eListComputeNodeGroups})
-var sListQueues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQueues, Type: smithy.ShapeTypeOperation, Ext: &eListQueues})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sRegisterComputeNodeGroupInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterComputeNodeGroupInstance, Type: smithy.ShapeTypeOperation, Ext: &eRegisterComputeNodeGroupInstance})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCluster, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCluster})
-var sUpdateComputeNodeGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateComputeNodeGroup, Type: smithy.ShapeTypeOperation, Ext: &eUpdateComputeNodeGroup})
-var sUpdateQueue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQueue, Type: smithy.ShapeTypeOperation, Ext: &eUpdateQueue})
-var s_AWSParallelComputingService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSParallelComputingService, Type: smithy.ShapeTypeService, Ext: &e_AWSParallelComputingService})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccounting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccounting, Members: &mAccounting, Type: smithy.ShapeTypeStructure, Ext: &eAccounting})
-var sAccounting_defaultPurgeTimeInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultPurgeTimeInDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAccounting_defaultPurgeTimeInDays})
-var sAccounting_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &iAccountingMode, Members: &mAccountingMode, Type: smithy.ShapeTypeEnum, Ext: &eAccounting_mode})
-var sAccountingMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountingMode, Members: &mAccountingMode, Type: smithy.ShapeTypeEnum, Ext: &eAccountingMode})
-var sAccountingMode_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountingMode_STANDARD})
-var sAccountingMode_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccountingMode_NONE})
-var sAccountingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountingRequest, Members: &mAccountingRequest, Type: smithy.ShapeTypeStructure, Ext: &eAccountingRequest})
-var sAccountingRequest_defaultPurgeTimeInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultPurgeTimeInDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eAccountingRequest_defaultPurgeTimeInDays})
-var sAccountingRequest_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &iAccountingMode, Members: &mAccountingMode, Type: smithy.ShapeTypeEnum, Ext: &eAccountingRequest_mode})
-var s_AmiId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmiId, Type: smithy.ShapeTypeString, Ext: &e_AmiId})
-var s_AmiIdOrEmpty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmiIdOrEmpty, Type: smithy.ShapeTypeString, Ext: &e_AmiIdOrEmpty})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_BootstrapId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BootstrapId, Type: smithy.ShapeTypeString, Ext: &e_BootstrapId})
-var sCgroupCustomSetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCgroupCustomSetting, Members: &mCgroupCustomSetting, Type: smithy.ShapeTypeStructure, Ext: &eCgroupCustomSetting})
-var sCgroupCustomSetting_parameterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCgroupCustomSetting_parameterName})
-var sCgroupCustomSetting_parameterValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCgroupCustomSetting_parameterValue})
-var s_CgroupCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CgroupCustomSettings, Members: &m_CgroupCustomSettings, Type: smithy.ShapeTypeList, Ext: &e_CgroupCustomSettings})
-var s_CgroupCustomSettings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCgroupCustomSetting, Members: &mCgroupCustomSetting, Type: smithy.ShapeTypeStructure, Ext: &e_CgroupCustomSettings_member})
-var sCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eCluster})
-var sCluster_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCluster_name})
-var sCluster_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCluster_id})
-var sCluster_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCluster_arn})
-var sCluster_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iClusterStatus, Members: &mClusterStatus, Type: smithy.ShapeTypeEnum, Ext: &eCluster_status})
-var sCluster_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t1, Type: smithy.ShapeTypeTimestamp, Ext: &eCluster_createdAt})
-var sCluster_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Traits: &t1, Type: smithy.ShapeTypeTimestamp, Ext: &eCluster_modifiedAt})
-var sCluster_scheduler = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduler", ID: &iScheduler, Members: &mScheduler, Type: smithy.ShapeTypeStructure, Ext: &eCluster_scheduler})
-var sCluster_size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "size", ID: &iSize, Members: &mSize, Type: smithy.ShapeTypeEnum, Ext: &eCluster_size})
-var sCluster_slurmConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmConfiguration", ID: &iClusterSlurmConfiguration, Members: &mClusterSlurmConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCluster_slurmConfiguration})
-var sCluster_networking = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networking", ID: &iNetworking, Members: &mNetworking, Type: smithy.ShapeTypeStructure, Ext: &eCluster_networking})
-var sCluster_endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoints", ID: &i_Endpoints, Members: &m_Endpoints, Type: smithy.ShapeTypeList, Ext: &eCluster_endpoints})
-var sCluster_errorInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorInfo", ID: &i_ErrorInfoList, Members: &m_ErrorInfoList, Type: smithy.ShapeTypeList, Ext: &eCluster_errorInfo})
-var s_ClusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ClusterIdentifier})
-var s_ClusterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterList, Members: &m_ClusterList, Type: smithy.ShapeTypeList, Ext: &e_ClusterList})
-var s_ClusterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iClusterSummary, Members: &mClusterSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ClusterList_member})
-var s_ClusterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClusterName, Type: smithy.ShapeTypeString, Ext: &e_ClusterName})
-var sClusterSlurmConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterSlurmConfiguration, Members: &mClusterSlurmConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eClusterSlurmConfiguration})
-var sClusterSlurmConfiguration_scaleDownIdleTimeInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scaleDownIdleTimeInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eClusterSlurmConfiguration_scaleDownIdleTimeInSeconds})
-var sClusterSlurmConfiguration_slurmCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmCustomSettings", ID: &i_SlurmCustomSettings, Members: &m_SlurmCustomSettings, Type: smithy.ShapeTypeList, Ext: &eClusterSlurmConfiguration_slurmCustomSettings})
-var sClusterSlurmConfiguration_slurmdbdCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmdbdCustomSettings", ID: &i_SlurmdbdCustomSettings, Members: &m_SlurmdbdCustomSettings, Type: smithy.ShapeTypeList, Ext: &eClusterSlurmConfiguration_slurmdbdCustomSettings})
-var sClusterSlurmConfiguration_cgroupCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cgroupCustomSettings", ID: &i_CgroupCustomSettings, Members: &m_CgroupCustomSettings, Type: smithy.ShapeTypeList, Ext: &eClusterSlurmConfiguration_cgroupCustomSettings})
-var sClusterSlurmConfiguration_jobSubmitPlugins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobSubmitPlugins", ID: &i_JobSubmitPluginList, Members: &m_JobSubmitPluginList, Type: smithy.ShapeTypeList, Ext: &eClusterSlurmConfiguration_jobSubmitPlugins})
-var sClusterSlurmConfiguration_authKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authKey", ID: &iSlurmAuthKey, Members: &mSlurmAuthKey, Type: smithy.ShapeTypeStructure, Ext: &eClusterSlurmConfiguration_authKey})
-var sClusterSlurmConfiguration_jwtAuth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jwtAuth", ID: &iJwtAuth, Members: &mJwtAuth, Type: smithy.ShapeTypeStructure, Ext: &eClusterSlurmConfiguration_jwtAuth})
-var sClusterSlurmConfiguration_accounting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accounting", ID: &iAccounting, Members: &mAccounting, Type: smithy.ShapeTypeStructure, Ext: &eClusterSlurmConfiguration_accounting})
-var sClusterSlurmConfiguration_slurmRest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmRest", ID: &iSlurmRest, Members: &mSlurmRest, Type: smithy.ShapeTypeStructure, Ext: &eClusterSlurmConfiguration_slurmRest})
-var sClusterSlurmConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterSlurmConfigurationRequest, Members: &mClusterSlurmConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eClusterSlurmConfigurationRequest})
-var sClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scaleDownIdleTimeInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds})
-var sClusterSlurmConfigurationRequest_slurmCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmCustomSettings", ID: &i_SlurmCustomSettings, Members: &m_SlurmCustomSettings, Type: smithy.ShapeTypeList, Ext: &eClusterSlurmConfigurationRequest_slurmCustomSettings})
-var sClusterSlurmConfigurationRequest_slurmdbdCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmdbdCustomSettings", ID: &i_SlurmdbdCustomSettings, Members: &m_SlurmdbdCustomSettings, Type: smithy.ShapeTypeList, Ext: &eClusterSlurmConfigurationRequest_slurmdbdCustomSettings})
-var sClusterSlurmConfigurationRequest_cgroupCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cgroupCustomSettings", ID: &i_CgroupCustomSettings, Members: &m_CgroupCustomSettings, Type: smithy.ShapeTypeList, Ext: &eClusterSlurmConfigurationRequest_cgroupCustomSettings})
-var sClusterSlurmConfigurationRequest_jobSubmitPlugins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobSubmitPlugins", ID: &i_JobSubmitPluginList, Members: &m_JobSubmitPluginList, Type: smithy.ShapeTypeList, Ext: &eClusterSlurmConfigurationRequest_jobSubmitPlugins})
-var sClusterSlurmConfigurationRequest_accounting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accounting", ID: &iAccountingRequest, Members: &mAccountingRequest, Type: smithy.ShapeTypeStructure, Ext: &eClusterSlurmConfigurationRequest_accounting})
-var sClusterSlurmConfigurationRequest_slurmRest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmRest", ID: &iSlurmRestRequest, Members: &mSlurmRestRequest, Type: smithy.ShapeTypeStructure, Ext: &eClusterSlurmConfigurationRequest_slurmRest})
-var sClusterStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterStatus, Members: &mClusterStatus, Type: smithy.ShapeTypeEnum, Ext: &eClusterStatus})
-var sClusterStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_CREATING})
-var sClusterStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_ACTIVE})
-var sClusterStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_UPDATING})
-var sClusterStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_DELETING})
-var sClusterStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_CREATE_FAILED})
-var sClusterStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_DELETE_FAILED})
-var sClusterStatus_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_UPDATE_FAILED})
-var sClusterStatus_SUSPENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSPENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_SUSPENDING})
-var sClusterStatus_SUSPENDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSPENDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_SUSPENDED})
-var sClusterStatus_RESUMING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESUMING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClusterStatus_RESUMING})
-var sClusterSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClusterSummary, Members: &mClusterSummary, Type: smithy.ShapeTypeStructure, Ext: &eClusterSummary})
-var sClusterSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSummary_name})
-var sClusterSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSummary_id})
-var sClusterSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClusterSummary_arn})
-var sClusterSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t1, Type: smithy.ShapeTypeTimestamp, Ext: &eClusterSummary_createdAt})
-var sClusterSummary_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Traits: &t1, Type: smithy.ShapeTypeTimestamp, Ext: &eClusterSummary_modifiedAt})
-var sClusterSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iClusterStatus, Members: &mClusterStatus, Type: smithy.ShapeTypeEnum, Ext: &eClusterSummary_status})
-var sComputeNodeGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeNodeGroup, Members: &mComputeNodeGroup, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroup})
-var sComputeNodeGroup_amiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amiId", ID: &i_AmiId, Type: smithy.ShapeTypeString, Ext: &eComputeNodeGroup_amiId})
-var sComputeNodeGroup_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eComputeNodeGroup_securityGroupIds})
-var sComputeNodeGroup_sshKeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sshKeyName", ID: &i_KeyPairName, Type: smithy.ShapeTypeString, Ext: &eComputeNodeGroup_sshKeyName})
-var sComputeNodeGroup_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ComputeNodeGroupName, Type: smithy.ShapeTypeString, Ext: &eComputeNodeGroup_name})
-var sComputeNodeGroup_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeNodeGroup_id})
-var sComputeNodeGroup_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeNodeGroup_arn})
-var sComputeNodeGroup_clusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeNodeGroup_clusterId})
-var sComputeNodeGroup_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t1, Type: smithy.ShapeTypeTimestamp, Ext: &eComputeNodeGroup_createdAt})
-var sComputeNodeGroup_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Traits: &t1, Type: smithy.ShapeTypeTimestamp, Ext: &eComputeNodeGroup_modifiedAt})
-var sComputeNodeGroup_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iComputeNodeGroupStatus, Members: &mComputeNodeGroupStatus, Type: smithy.ShapeTypeEnum, Ext: &eComputeNodeGroup_status})
-var sComputeNodeGroup_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIdList, Members: &m_SubnetIdList, Type: smithy.ShapeTypeList, Ext: &eComputeNodeGroup_subnetIds})
-var sComputeNodeGroup_purchaseOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "purchaseOption", ID: &iPurchaseOption, Members: &mPurchaseOption, Type: smithy.ShapeTypeEnum, Ext: &eComputeNodeGroup_purchaseOption})
-var sComputeNodeGroup_launchTemplateMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchTemplateMode", ID: &iLaunchTemplateMode, Members: &mLaunchTemplateMode, Type: smithy.ShapeTypeEnum, Ext: &eComputeNodeGroup_launchTemplateMode})
-var sComputeNodeGroup_customLaunchTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customLaunchTemplate", ID: &iCustomLaunchTemplate, Members: &mCustomLaunchTemplate, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroup_customLaunchTemplate})
-var sComputeNodeGroup_iamInstanceProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamInstanceProfileArn", ID: &i_InstanceProfileArn, Type: smithy.ShapeTypeString, Ext: &eComputeNodeGroup_iamInstanceProfileArn})
-var sComputeNodeGroup_scalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfiguration", ID: &iScalingConfiguration, Members: &mScalingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroup_scalingConfiguration})
-var sComputeNodeGroup_instanceConfigs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceConfigs", ID: &i_InstanceList, Members: &m_InstanceList, Type: smithy.ShapeTypeList, Ext: &eComputeNodeGroup_instanceConfigs})
-var sComputeNodeGroup_spotOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spotOptions", ID: &iSpotOptions, Members: &mSpotOptions, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroup_spotOptions})
-var sComputeNodeGroup_slurmConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmConfiguration", ID: &iComputeNodeGroupSlurmConfiguration, Members: &mComputeNodeGroupSlurmConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroup_slurmConfiguration})
-var sComputeNodeGroup_nodeLifecycleActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nodeLifecycleActions", ID: &iNodeLifecycleActions, Members: &mNodeLifecycleActions, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroup_nodeLifecycleActions})
-var sComputeNodeGroup_instanceHealthChecks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceHealthChecks", ID: &iInstanceHealthChecks, Members: &mInstanceHealthChecks, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroup_instanceHealthChecks})
-var sComputeNodeGroup_errorInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorInfo", ID: &i_ErrorInfoList, Members: &m_ErrorInfoList, Type: smithy.ShapeTypeList, Ext: &eComputeNodeGroup_errorInfo})
-var sComputeNodeGroupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeNodeGroupConfiguration, Members: &mComputeNodeGroupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupConfiguration})
-var sComputeNodeGroupConfiguration_computeNodeGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroupId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeNodeGroupConfiguration_computeNodeGroupId})
-var s_ComputeNodeGroupConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComputeNodeGroupConfigurationList, Members: &m_ComputeNodeGroupConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_ComputeNodeGroupConfigurationList})
-var s_ComputeNodeGroupConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iComputeNodeGroupConfiguration, Members: &mComputeNodeGroupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &e_ComputeNodeGroupConfigurationList_member})
-var s_ComputeNodeGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComputeNodeGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ComputeNodeGroupIdentifier})
-var s_ComputeNodeGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComputeNodeGroupList, Members: &m_ComputeNodeGroupList, Type: smithy.ShapeTypeList, Ext: &e_ComputeNodeGroupList})
-var s_ComputeNodeGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iComputeNodeGroupSummary, Members: &mComputeNodeGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ComputeNodeGroupList_member})
-var s_ComputeNodeGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComputeNodeGroupName, Type: smithy.ShapeTypeString, Ext: &e_ComputeNodeGroupName})
-var sComputeNodeGroupSlurmConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeNodeGroupSlurmConfiguration, Members: &mComputeNodeGroupSlurmConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupSlurmConfiguration})
-var sComputeNodeGroupSlurmConfiguration_scaleDownIdleTimeInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scaleDownIdleTimeInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eComputeNodeGroupSlurmConfiguration_scaleDownIdleTimeInSeconds})
-var sComputeNodeGroupSlurmConfiguration_slurmCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmCustomSettings", ID: &i_SlurmCustomSettings, Members: &m_SlurmCustomSettings, Type: smithy.ShapeTypeList, Ext: &eComputeNodeGroupSlurmConfiguration_slurmCustomSettings})
-var sComputeNodeGroupSlurmConfiguration_gresCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gresCustomSettings", ID: &i_GresCustomSettings, Members: &m_GresCustomSettings, Type: smithy.ShapeTypeList, Ext: &eComputeNodeGroupSlurmConfiguration_gresCustomSettings})
-var sComputeNodeGroupSlurmConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeNodeGroupSlurmConfigurationRequest, Members: &mComputeNodeGroupSlurmConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupSlurmConfigurationRequest})
-var sComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scaleDownIdleTimeInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds})
-var sComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmCustomSettings", ID: &i_SlurmCustomSettings, Members: &m_SlurmCustomSettings, Type: smithy.ShapeTypeList, Ext: &eComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings})
-var sComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gresCustomSettings", ID: &i_GresCustomSettings, Members: &m_GresCustomSettings, Type: smithy.ShapeTypeList, Ext: &eComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings})
-var sComputeNodeGroupStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeNodeGroupStatus, Members: &mComputeNodeGroupStatus, Type: smithy.ShapeTypeEnum, Ext: &eComputeNodeGroupStatus})
-var sComputeNodeGroupStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupStatus_CREATING})
-var sComputeNodeGroupStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupStatus_ACTIVE})
-var sComputeNodeGroupStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupStatus_UPDATING})
-var sComputeNodeGroupStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupStatus_DELETING})
-var sComputeNodeGroupStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupStatus_CREATE_FAILED})
-var sComputeNodeGroupStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupStatus_DELETE_FAILED})
-var sComputeNodeGroupStatus_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupStatus_UPDATE_FAILED})
-var sComputeNodeGroupStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupStatus_DELETED})
-var sComputeNodeGroupStatus_SUSPENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSPENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupStatus_SUSPENDING})
-var sComputeNodeGroupStatus_SUSPENDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSPENDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupStatus_SUSPENDED})
-var sComputeNodeGroupStatus_RESUMING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESUMING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupStatus_RESUMING})
-var sComputeNodeGroupSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeNodeGroupSummary, Members: &mComputeNodeGroupSummary, Type: smithy.ShapeTypeStructure, Ext: &eComputeNodeGroupSummary})
-var sComputeNodeGroupSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ComputeNodeGroupName, Type: smithy.ShapeTypeString, Ext: &eComputeNodeGroupSummary_name})
-var sComputeNodeGroupSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeNodeGroupSummary_id})
-var sComputeNodeGroupSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeNodeGroupSummary_arn})
-var sComputeNodeGroupSummary_clusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComputeNodeGroupSummary_clusterId})
-var sComputeNodeGroupSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t1, Type: smithy.ShapeTypeTimestamp, Ext: &eComputeNodeGroupSummary_createdAt})
-var sComputeNodeGroupSummary_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Traits: &t1, Type: smithy.ShapeTypeTimestamp, Ext: &eComputeNodeGroupSummary_modifiedAt})
-var sComputeNodeGroupSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iComputeNodeGroupStatus, Members: &mComputeNodeGroupStatus, Type: smithy.ShapeTypeEnum, Ext: &eComputeNodeGroupSummary_status})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var sCustomLaunchTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomLaunchTemplate, Members: &mCustomLaunchTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCustomLaunchTemplate})
-var sCustomLaunchTemplate_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCustomLaunchTemplate_id})
-var sCustomLaunchTemplate_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCustomLaunchTemplate_version})
-var sDeepHealthCheckOnStart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeepHealthCheckOnStart, Members: &mDeepHealthCheckOnStart, Type: smithy.ShapeTypeStructure, Ext: &eDeepHealthCheckOnStart})
-var sDeepHealthCheckOnStart_profile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "profile", ID: &iDeepHealthCheckOnStartProfile, Members: &mDeepHealthCheckOnStartProfile, Type: smithy.ShapeTypeEnum, Ext: &eDeepHealthCheckOnStart_profile})
-var sDeepHealthCheckOnStart_repairAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repairAction", ID: &iDeepHealthCheckOnStartRepairAction, Members: &mDeepHealthCheckOnStartRepairAction, Type: smithy.ShapeTypeEnum, Ext: &eDeepHealthCheckOnStart_repairAction})
-var sDeepHealthCheckOnStartProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeepHealthCheckOnStartProfile, Members: &mDeepHealthCheckOnStartProfile, Type: smithy.ShapeTypeEnum, Ext: &eDeepHealthCheckOnStartProfile})
-var sDeepHealthCheckOnStartProfile_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeepHealthCheckOnStartProfile_NONE})
-var sDeepHealthCheckOnStartProfile_QUICK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUICK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeepHealthCheckOnStartProfile_QUICK})
-var sDeepHealthCheckOnStartProfile_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeepHealthCheckOnStartProfile_MEDIUM})
-var sDeepHealthCheckOnStartProfile_LONG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LONG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeepHealthCheckOnStartProfile_LONG})
-var sDeepHealthCheckOnStartRepairAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeepHealthCheckOnStartRepairAction, Members: &mDeepHealthCheckOnStartRepairAction, Type: smithy.ShapeTypeEnum, Ext: &eDeepHealthCheckOnStartRepairAction})
-var sDeepHealthCheckOnStartRepairAction_AUTO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeepHealthCheckOnStartRepairAction_AUTO})
-var sDeepHealthCheckOnStartRepairAction_REPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeepHealthCheckOnStartRepairAction_REPLACE})
-var sDeepHealthCheckOnStartRepairAction_ISOLATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISOLATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeepHealthCheckOnStartRepairAction_ISOLATE})
-var sDeepHealthCheckOnStartRepairAction_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeepHealthCheckOnStartRepairAction_NONE})
-var sDeepHealthChecks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeepHealthChecks, Members: &mDeepHealthChecks, Type: smithy.ShapeTypeStructure, Ext: &eDeepHealthChecks})
-var sDeepHealthChecks_onStart = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onStart", ID: &iDeepHealthCheckOnStart, Members: &mDeepHealthCheckOnStart, Type: smithy.ShapeTypeStructure, Ext: &eDeepHealthChecks_onStart})
-var sEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpoint, Members: &mEndpoint, Type: smithy.ShapeTypeStructure, Ext: &eEndpoint})
-var sEndpoint_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eEndpoint_type})
-var sEndpoint_privateIpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "privateIpAddress", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEndpoint_privateIpAddress})
-var sEndpoint_publicIpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publicIpAddress", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEndpoint_publicIpAddress})
-var sEndpoint_ipv6Address = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ipv6Address", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEndpoint_ipv6Address})
-var sEndpoint_port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "port", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEndpoint_port})
-var s_Endpoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Endpoints, Members: &m_Endpoints, Type: smithy.ShapeTypeList, Ext: &e_Endpoints})
-var s_Endpoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEndpoint, Members: &mEndpoint, Type: smithy.ShapeTypeStructure, Ext: &e_Endpoints_member})
-var sEndpointType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEndpointType, Members: &mEndpointType, Type: smithy.ShapeTypeEnum, Ext: &eEndpointType})
-var sEndpointType_SLURMCTLD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SLURMCTLD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_SLURMCTLD})
-var sEndpointType_SLURMDBD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SLURMDBD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_SLURMDBD})
-var sEndpointType_SLURMRESTD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SLURMRESTD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEndpointType_SLURMRESTD})
-var sErrorInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iErrorInfo, Members: &mErrorInfo, Type: smithy.ShapeTypeStructure, Ext: &eErrorInfo})
-var sErrorInfo_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eErrorInfo_code})
-var sErrorInfo_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eErrorInfo_message})
-var s_ErrorInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorInfoList, Members: &m_ErrorInfoList, Type: smithy.ShapeTypeList, Ext: &e_ErrorInfoList})
-var s_ErrorInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iErrorInfo, Members: &mErrorInfo, Type: smithy.ShapeTypeStructure, Ext: &e_ErrorInfoList_member})
-var sExecutionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExecutionPolicy, Members: &mExecutionPolicy, Type: smithy.ShapeTypeEnum, Ext: &eExecutionPolicy})
-var sExecutionPolicy_FIRST_BOOT_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIRST_BOOT_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutionPolicy_FIRST_BOOT_ONLY})
-var sExecutionPolicy_EVERY_BOOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVERY_BOOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExecutionPolicy_EVERY_BOOT})
-var s_GresCustomSettingMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GresCustomSettingMap, Members: &m_GresCustomSettingMap, Type: smithy.ShapeTypeMap, Ext: &e_GresCustomSettingMap})
-var s_GresCustomSettingMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_GresCustomSettingMap_key})
-var s_GresCustomSettingMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_GresCustomSettingMap_value})
-var s_GresCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GresCustomSettings, Members: &m_GresCustomSettings, Type: smithy.ShapeTypeList, Ext: &e_GresCustomSettings})
-var s_GresCustomSettings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_GresCustomSettingMap, Members: &m_GresCustomSettingMap, Type: smithy.ShapeTypeMap, Ext: &e_GresCustomSettings_member})
-var sHealthMonitoring = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthMonitoring, Members: &mHealthMonitoring, Type: smithy.ShapeTypeStructure, Ext: &eHealthMonitoring})
-var sHealthMonitoring_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &iHealthMonitoringMode, Members: &mHealthMonitoringMode, Type: smithy.ShapeTypeEnum, Ext: &eHealthMonitoring_mode})
-var sHealthMonitoring_repairAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repairAction", ID: &iHealthMonitoringRepairAction, Members: &mHealthMonitoringRepairAction, Type: smithy.ShapeTypeEnum, Ext: &eHealthMonitoring_repairAction})
-var sHealthMonitoringMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthMonitoringMode, Members: &mHealthMonitoringMode, Type: smithy.ShapeTypeEnum, Ext: &eHealthMonitoringMode})
-var sHealthMonitoringMode_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthMonitoringMode_NONE})
-var sHealthMonitoringMode_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthMonitoringMode_STANDARD})
-var sHealthMonitoringRepairAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthMonitoringRepairAction, Members: &mHealthMonitoringRepairAction, Type: smithy.ShapeTypeEnum, Ext: &eHealthMonitoringRepairAction})
-var sHealthMonitoringRepairAction_AUTO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthMonitoringRepairAction_AUTO})
-var sHealthMonitoringRepairAction_REPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthMonitoringRepairAction_REPLACE})
-var sHealthMonitoringRepairAction_ISOLATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISOLATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthMonitoringRepairAction_ISOLATE})
-var sHealthMonitoringRepairAction_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthMonitoringRepairAction_NONE})
-var sInstanceConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceConfig, Members: &mInstanceConfig, Type: smithy.ShapeTypeStructure, Ext: &eInstanceConfig})
-var sInstanceConfig_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInstanceConfig_instanceType})
-var sInstanceHealthChecks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceHealthChecks, Members: &mInstanceHealthChecks, Type: smithy.ShapeTypeStructure, Ext: &eInstanceHealthChecks})
-var sInstanceHealthChecks_healthMonitoring = smithy.NewStaticSchema(smithy.StaticSchema{Member: "healthMonitoring", ID: &iHealthMonitoring, Members: &mHealthMonitoring, Type: smithy.ShapeTypeStructure, Ext: &eInstanceHealthChecks_healthMonitoring})
-var sInstanceHealthChecks_deepHealthChecks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deepHealthChecks", ID: &iDeepHealthChecks, Members: &mDeepHealthChecks, Type: smithy.ShapeTypeStructure, Ext: &eInstanceHealthChecks_deepHealthChecks})
-var sInstanceHealthChecksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceHealthChecksRequest, Members: &mInstanceHealthChecksRequest, Type: smithy.ShapeTypeStructure, Ext: &eInstanceHealthChecksRequest})
-var sInstanceHealthChecksRequest_healthMonitoring = smithy.NewStaticSchema(smithy.StaticSchema{Member: "healthMonitoring", ID: &iHealthMonitoring, Members: &mHealthMonitoring, Type: smithy.ShapeTypeStructure, Ext: &eInstanceHealthChecksRequest_healthMonitoring})
-var sInstanceHealthChecksRequest_deepHealthChecks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deepHealthChecks", ID: &iDeepHealthChecks, Members: &mDeepHealthChecks, Type: smithy.ShapeTypeStructure, Ext: &eInstanceHealthChecksRequest_deepHealthChecks})
-var s_InstanceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceList, Members: &m_InstanceList, Type: smithy.ShapeTypeList, Ext: &e_InstanceList})
-var s_InstanceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInstanceConfig, Members: &mInstanceConfig, Type: smithy.ShapeTypeStructure, Ext: &e_InstanceList_member})
-var s_InstanceProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceProfileArn, Type: smithy.ShapeTypeString, Ext: &e_InstanceProfileArn})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var sJobSubmitPlugin = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobSubmitPlugin, Members: &mJobSubmitPlugin, Type: smithy.ShapeTypeStructure, Ext: &eJobSubmitPlugin})
-var sJobSubmitPlugin_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobSubmitPlugin_name})
-var sJobSubmitPlugin_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iJobSubmitPluginType, Members: &mJobSubmitPluginType, Type: smithy.ShapeTypeEnum, Ext: &eJobSubmitPlugin_type})
-var sJobSubmitPlugin_scriptSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptSource", ID: &iJobSubmitScriptSource, Members: &mJobSubmitScriptSource, Type: smithy.ShapeTypeStructure, Ext: &eJobSubmitPlugin_scriptSource})
-var s_JobSubmitPluginList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobSubmitPluginList, Members: &m_JobSubmitPluginList, Type: smithy.ShapeTypeList, Ext: &e_JobSubmitPluginList})
-var s_JobSubmitPluginList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iJobSubmitPlugin, Members: &mJobSubmitPlugin, Type: smithy.ShapeTypeStructure, Ext: &e_JobSubmitPluginList_member})
-var sJobSubmitPluginType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobSubmitPluginType, Members: &mJobSubmitPluginType, Type: smithy.ShapeTypeEnum, Ext: &eJobSubmitPluginType})
-var sJobSubmitPluginType_STARLARK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STARLARK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobSubmitPluginType_STARLARK})
-var sJobSubmitScriptSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobSubmitScriptSource, Members: &mJobSubmitScriptSource, Type: smithy.ShapeTypeStructure, Ext: &eJobSubmitScriptSource})
-var sJobSubmitScriptSource_scriptLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptLocation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobSubmitScriptSource_scriptLocation})
-var sJobSubmitScriptSource_s3VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3VersionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobSubmitScriptSource_s3VersionId})
-var sJobSubmitScriptSource_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJobSubmitScriptSource_checksum})
-var sJwtAuth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJwtAuth, Members: &mJwtAuth, Type: smithy.ShapeTypeStructure, Ext: &eJwtAuth})
-var sJwtAuth_jwtKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jwtKey", ID: &iJwtKey, Members: &mJwtKey, Type: smithy.ShapeTypeStructure, Ext: &eJwtAuth_jwtKey})
-var sJwtKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJwtKey, Members: &mJwtKey, Type: smithy.ShapeTypeStructure, Ext: &eJwtKey})
-var sJwtKey_secretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJwtKey_secretArn})
-var sJwtKey_secretVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eJwtKey_secretVersion})
-var s_KeyPairName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyPairName, Type: smithy.ShapeTypeString, Ext: &e_KeyPairName})
-var s_KeyPairNameOrEmpty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KeyPairNameOrEmpty, Type: smithy.ShapeTypeString, Ext: &e_KeyPairNameOrEmpty})
-var sLaunchTemplateMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLaunchTemplateMode, Members: &mLaunchTemplateMode, Type: smithy.ShapeTypeEnum, Ext: &eLaunchTemplateMode})
-var sLaunchTemplateMode_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLaunchTemplateMode_CUSTOM})
-var sLaunchTemplateMode_MANAGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANAGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLaunchTemplateMode_MANAGED})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sNetworking = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworking, Members: &mNetworking, Type: smithy.ShapeTypeStructure, Ext: &eNetworking})
-var sNetworking_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIdList, Members: &m_SubnetIdList, Type: smithy.ShapeTypeList, Ext: &eNetworking_subnetIds})
-var sNetworking_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eNetworking_securityGroupIds})
-var sNetworking_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eNetworking_networkType})
-var sNetworkingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkingRequest, Members: &mNetworkingRequest, Type: smithy.ShapeTypeStructure, Ext: &eNetworkingRequest})
-var sNetworkingRequest_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_SubnetIdList, Members: &m_SubnetIdList, Type: smithy.ShapeTypeList, Ext: &eNetworkingRequest_subnetIds})
-var sNetworkingRequest_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eNetworkingRequest_securityGroupIds})
-var sNetworkingRequest_networkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networkType", ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eNetworkingRequest_networkType})
-var sNetworkType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkType, Members: &mNetworkType, Type: smithy.ShapeTypeEnum, Ext: &eNetworkType})
-var sNetworkType_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_IPV4})
-var sNetworkType_IPV6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV6", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkType_IPV6})
-var sNodeLifecycleActions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNodeLifecycleActions, Members: &mNodeLifecycleActions, Type: smithy.ShapeTypeStructure, Ext: &eNodeLifecycleActions})
-var sNodeLifecycleActions_stages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stages", ID: &iNodeLifecycleStages, Members: &mNodeLifecycleStages, Type: smithy.ShapeTypeStructure, Ext: &eNodeLifecycleActions_stages})
-var sNodeLifecycleActions_scriptCachingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptCachingPolicy", ID: &iScriptCachingPolicy, Members: &mScriptCachingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eNodeLifecycleActions_scriptCachingPolicy})
-var sNodeLifecycleActionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNodeLifecycleActionsRequest, Members: &mNodeLifecycleActionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eNodeLifecycleActionsRequest})
-var sNodeLifecycleActionsRequest_stages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stages", ID: &iNodeLifecycleStages, Members: &mNodeLifecycleStages, Type: smithy.ShapeTypeStructure, Ext: &eNodeLifecycleActionsRequest_stages})
-var sNodeLifecycleActionsRequest_scriptCachingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptCachingPolicy", ID: &iScriptCachingPolicy, Members: &mScriptCachingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eNodeLifecycleActionsRequest_scriptCachingPolicy})
-var sNodeLifecycleScript = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNodeLifecycleScript, Members: &mNodeLifecycleScript, Type: smithy.ShapeTypeStructure, Ext: &eNodeLifecycleScript})
-var sNodeLifecycleScript_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNodeLifecycleScript_name})
-var sNodeLifecycleScript_scriptSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptSource", ID: &iScriptSource, Members: &mScriptSource, Type: smithy.ShapeTypeStructure, Ext: &eNodeLifecycleScript_scriptSource})
-var sNodeLifecycleScript_arguments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arguments", ID: &i_NodeLifecycleScriptArguments, Members: &m_NodeLifecycleScriptArguments, Type: smithy.ShapeTypeList, Ext: &eNodeLifecycleScript_arguments})
-var sNodeLifecycleScript_onError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "onError", ID: &iOnError, Members: &mOnError, Type: smithy.ShapeTypeEnum, Ext: &eNodeLifecycleScript_onError})
-var sNodeLifecycleScript_executionPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "executionPolicy", ID: &iExecutionPolicy, Members: &mExecutionPolicy, Type: smithy.ShapeTypeEnum, Ext: &eNodeLifecycleScript_executionPolicy})
-var s_NodeLifecycleScriptArgument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NodeLifecycleScriptArgument, Type: smithy.ShapeTypeString, Ext: &e_NodeLifecycleScriptArgument})
-var s_NodeLifecycleScriptArguments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NodeLifecycleScriptArguments, Members: &m_NodeLifecycleScriptArguments, Type: smithy.ShapeTypeList, Ext: &e_NodeLifecycleScriptArguments})
-var s_NodeLifecycleScriptArguments_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NodeLifecycleScriptArgument, Type: smithy.ShapeTypeString, Ext: &e_NodeLifecycleScriptArguments_member})
-var s_NodeLifecycleScriptList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NodeLifecycleScriptList, Members: &m_NodeLifecycleScriptList, Type: smithy.ShapeTypeList, Ext: &e_NodeLifecycleScriptList})
-var s_NodeLifecycleScriptList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNodeLifecycleScript, Members: &mNodeLifecycleScript, Type: smithy.ShapeTypeStructure, Ext: &e_NodeLifecycleScriptList_member})
-var sNodeLifecycleStages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNodeLifecycleStages, Members: &mNodeLifecycleStages, Type: smithy.ShapeTypeStructure, Ext: &eNodeLifecycleStages})
-var sNodeLifecycleStages_nodeBootstrapped = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nodeBootstrapped", ID: &i_NodeLifecycleScriptList, Members: &m_NodeLifecycleScriptList, Type: smithy.ShapeTypeList, Ext: &eNodeLifecycleStages_nodeBootstrapped})
-var sNodeLifecycleStages_nodeReady = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nodeReady", ID: &i_NodeLifecycleScriptList, Members: &m_NodeLifecycleScriptList, Type: smithy.ShapeTypeList, Ext: &eNodeLifecycleStages_nodeReady})
-var sOnError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOnError, Members: &mOnError, Type: smithy.ShapeTypeEnum, Ext: &eOnError})
-var sOnError_TERMINATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERMINATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOnError_TERMINATE})
-var sOnError_STOP_SEQUENCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOP_SEQUENCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOnError_STOP_SEQUENCE})
-var sOnError_CONTINUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTINUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOnError_CONTINUE})
-var sPurchaseOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPurchaseOption, Members: &mPurchaseOption, Type: smithy.ShapeTypeEnum, Ext: &ePurchaseOption})
-var sPurchaseOption_ONDEMAND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONDEMAND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOption_ONDEMAND})
-var sPurchaseOption_SPOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SPOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOption_SPOT})
-var sPurchaseOption_CAPACITY_BLOCK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAPACITY_BLOCK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOption_CAPACITY_BLOCK})
-var sPurchaseOption_INTERRUPTIBLE_CAPACITY_RESERVATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERRUPTIBLE_CAPACITY_RESERVATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePurchaseOption_INTERRUPTIBLE_CAPACITY_RESERVATION})
-var sQueue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueue, Members: &mQueue, Type: smithy.ShapeTypeStructure, Ext: &eQueue})
-var sQueue_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_QueueName, Type: smithy.ShapeTypeString, Ext: &eQueue_name})
-var sQueue_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueue_id})
-var sQueue_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueue_arn})
-var sQueue_clusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueue_clusterId})
-var sQueue_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t1, Type: smithy.ShapeTypeTimestamp, Ext: &eQueue_createdAt})
-var sQueue_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Traits: &t1, Type: smithy.ShapeTypeTimestamp, Ext: &eQueue_modifiedAt})
-var sQueue_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iQueueStatus, Members: &mQueueStatus, Type: smithy.ShapeTypeEnum, Ext: &eQueue_status})
-var sQueue_computeNodeGroupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroupConfigurations", ID: &i_ComputeNodeGroupConfigurationList, Members: &m_ComputeNodeGroupConfigurationList, Type: smithy.ShapeTypeList, Ext: &eQueue_computeNodeGroupConfigurations})
-var sQueue_slurmConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmConfiguration", ID: &iQueueSlurmConfiguration, Members: &mQueueSlurmConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eQueue_slurmConfiguration})
-var sQueue_errorInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorInfo", ID: &i_ErrorInfoList, Members: &m_ErrorInfoList, Type: smithy.ShapeTypeList, Ext: &eQueue_errorInfo})
-var s_QueueIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueueIdentifier, Type: smithy.ShapeTypeString, Ext: &e_QueueIdentifier})
-var s_QueueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueueList, Members: &m_QueueList, Type: smithy.ShapeTypeList, Ext: &e_QueueList})
-var s_QueueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueueSummary, Members: &mQueueSummary, Type: smithy.ShapeTypeStructure, Ext: &e_QueueList_member})
-var s_QueueName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueueName, Type: smithy.ShapeTypeString, Ext: &e_QueueName})
-var sQueueSlurmConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueueSlurmConfiguration, Members: &mQueueSlurmConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eQueueSlurmConfiguration})
-var sQueueSlurmConfiguration_slurmCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmCustomSettings", ID: &i_SlurmCustomSettings, Members: &m_SlurmCustomSettings, Type: smithy.ShapeTypeList, Ext: &eQueueSlurmConfiguration_slurmCustomSettings})
-var sQueueSlurmConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueueSlurmConfigurationRequest, Members: &mQueueSlurmConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eQueueSlurmConfigurationRequest})
-var sQueueSlurmConfigurationRequest_slurmCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmCustomSettings", ID: &i_SlurmCustomSettings, Members: &m_SlurmCustomSettings, Type: smithy.ShapeTypeList, Ext: &eQueueSlurmConfigurationRequest_slurmCustomSettings})
-var sQueueStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueueStatus, Members: &mQueueStatus, Type: smithy.ShapeTypeEnum, Ext: &eQueueStatus})
-var sQueueStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueueStatus_CREATING})
-var sQueueStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueueStatus_ACTIVE})
-var sQueueStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueueStatus_UPDATING})
-var sQueueStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueueStatus_DELETING})
-var sQueueStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueueStatus_CREATE_FAILED})
-var sQueueStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueueStatus_DELETE_FAILED})
-var sQueueStatus_UPDATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueueStatus_UPDATE_FAILED})
-var sQueueStatus_SUSPENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSPENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueueStatus_SUSPENDING})
-var sQueueStatus_SUSPENDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSPENDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueueStatus_SUSPENDED})
-var sQueueStatus_RESUMING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESUMING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueueStatus_RESUMING})
-var sQueueSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueueSummary, Members: &mQueueSummary, Type: smithy.ShapeTypeStructure, Ext: &eQueueSummary})
-var sQueueSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_QueueName, Type: smithy.ShapeTypeString, Ext: &eQueueSummary_name})
-var sQueueSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueueSummary_id})
-var sQueueSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueueSummary_arn})
-var sQueueSummary_clusterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueueSummary_clusterId})
-var sQueueSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Traits: &t1, Type: smithy.ShapeTypeTimestamp, Ext: &eQueueSummary_createdAt})
-var sQueueSummary_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &pTimestamp, Traits: &t1, Type: smithy.ShapeTypeTimestamp, Ext: &eQueueSummary_modifiedAt})
-var sQueueSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iQueueStatus, Members: &mQueueStatus, Type: smithy.ShapeTypeEnum, Ext: &eQueueSummary_status})
-var s_RequestTagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestTagMap, Members: &m_RequestTagMap, Type: smithy.ShapeTypeMap, Ext: &e_RequestTagMap})
-var s_RequestTagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_RequestTagMap_key})
-var s_RequestTagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_RequestTagMap_value})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_ResponseTagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponseTagMap, Members: &m_ResponseTagMap, Type: smithy.ShapeTypeMap, Ext: &e_ResponseTagMap})
-var s_ResponseTagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_ResponseTagMap_key})
-var s_ResponseTagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_ResponseTagMap_value})
-var s_SBClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SBClientToken, Type: smithy.ShapeTypeString, Ext: &e_SBClientToken})
-var sScalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingConfiguration, Members: &mScalingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eScalingConfiguration})
-var sScalingConfiguration_minInstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minInstanceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eScalingConfiguration_minInstanceCount})
-var sScalingConfiguration_maxInstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxInstanceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eScalingConfiguration_maxInstanceCount})
-var sScalingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScalingConfigurationRequest, Members: &mScalingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eScalingConfigurationRequest})
-var sScalingConfigurationRequest_minInstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minInstanceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eScalingConfigurationRequest_minInstanceCount})
-var sScalingConfigurationRequest_maxInstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxInstanceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eScalingConfigurationRequest_maxInstanceCount})
-var sScheduler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScheduler, Members: &mScheduler, Type: smithy.ShapeTypeStructure, Ext: &eScheduler})
-var sScheduler_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iSchedulerType, Members: &mSchedulerType, Type: smithy.ShapeTypeEnum, Ext: &eScheduler_type})
-var sScheduler_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eScheduler_version})
-var sSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchedulerRequest, Members: &mSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eSchedulerRequest})
-var sSchedulerRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iSchedulerType, Members: &mSchedulerType, Type: smithy.ShapeTypeEnum, Ext: &eSchedulerRequest_type})
-var sSchedulerRequest_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSchedulerRequest_version})
-var sSchedulerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSchedulerType, Members: &mSchedulerType, Type: smithy.ShapeTypeEnum, Ext: &eSchedulerType})
-var sSchedulerType_SLURM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SLURM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSchedulerType_SLURM})
-var sScriptCachingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScriptCachingPolicy, Members: &mScriptCachingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eScriptCachingPolicy})
-var sScriptCachingPolicy_CACHE_ONCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CACHE_ONCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScriptCachingPolicy_CACHE_ONCE})
-var sScriptCachingPolicy_REFRESH_ON_REBOOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REFRESH_ON_REBOOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScriptCachingPolicy_REFRESH_ON_REBOOT})
-var sScriptSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScriptSource, Members: &mScriptSource, Type: smithy.ShapeTypeStructure, Ext: &eScriptSource})
-var sScriptSource_scriptLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptLocation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eScriptSource_scriptLocation})
-var sScriptSource_s3VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3VersionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eScriptSource_s3VersionId})
-var sScriptSource_checksum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checksum", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eScriptSource_checksum})
-var s_SecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupId})
-var s_SecurityGroupIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupIdList})
-var s_SecurityGroupIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupIdList_member})
-var s_SecurityGroupIdListOrEmpty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecurityGroupIdListOrEmpty, Members: &m_SecurityGroupIdListOrEmpty, Type: smithy.ShapeTypeList, Ext: &e_SecurityGroupIdListOrEmpty})
-var s_SecurityGroupIdListOrEmpty_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_SecurityGroupIdListOrEmpty_member})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
-var s_SharedSecret = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SharedSecret, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &e_SharedSecret})
-var sSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSize, Members: &mSize, Type: smithy.ShapeTypeEnum, Ext: &eSize})
-var sSize_SMALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSize_SMALL})
-var sSize_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSize_MEDIUM})
-var sSize_LARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSize_LARGE})
-var sSlurmAuthKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlurmAuthKey, Members: &mSlurmAuthKey, Type: smithy.ShapeTypeStructure, Ext: &eSlurmAuthKey})
-var sSlurmAuthKey_secretArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSlurmAuthKey_secretArn})
-var sSlurmAuthKey_secretVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "secretVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSlurmAuthKey_secretVersion})
-var sSlurmCustomSetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlurmCustomSetting, Members: &mSlurmCustomSetting, Type: smithy.ShapeTypeStructure, Ext: &eSlurmCustomSetting})
-var sSlurmCustomSetting_parameterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSlurmCustomSetting_parameterName})
-var sSlurmCustomSetting_parameterValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSlurmCustomSetting_parameterValue})
-var s_SlurmCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlurmCustomSettings, Members: &m_SlurmCustomSettings, Type: smithy.ShapeTypeList, Ext: &e_SlurmCustomSettings})
-var s_SlurmCustomSettings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSlurmCustomSetting, Members: &mSlurmCustomSetting, Type: smithy.ShapeTypeStructure, Ext: &e_SlurmCustomSettings_member})
-var sSlurmdbdCustomSetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlurmdbdCustomSetting, Members: &mSlurmdbdCustomSetting, Type: smithy.ShapeTypeStructure, Ext: &eSlurmdbdCustomSetting})
-var sSlurmdbdCustomSetting_parameterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSlurmdbdCustomSetting_parameterName})
-var sSlurmdbdCustomSetting_parameterValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameterValue", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSlurmdbdCustomSetting_parameterValue})
-var s_SlurmdbdCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SlurmdbdCustomSettings, Members: &m_SlurmdbdCustomSettings, Type: smithy.ShapeTypeList, Ext: &e_SlurmdbdCustomSettings})
-var s_SlurmdbdCustomSettings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSlurmdbdCustomSetting, Members: &mSlurmdbdCustomSetting, Type: smithy.ShapeTypeStructure, Ext: &e_SlurmdbdCustomSettings_member})
-var sSlurmRest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlurmRest, Members: &mSlurmRest, Type: smithy.ShapeTypeStructure, Ext: &eSlurmRest})
-var sSlurmRest_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &iSlurmRestMode, Members: &mSlurmRestMode, Type: smithy.ShapeTypeEnum, Ext: &eSlurmRest_mode})
-var sSlurmRestMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlurmRestMode, Members: &mSlurmRestMode, Type: smithy.ShapeTypeEnum, Ext: &eSlurmRestMode})
-var sSlurmRestMode_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSlurmRestMode_STANDARD})
-var sSlurmRestMode_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSlurmRestMode_NONE})
-var sSlurmRestRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSlurmRestRequest, Members: &mSlurmRestRequest, Type: smithy.ShapeTypeStructure, Ext: &eSlurmRestRequest})
-var sSlurmRestRequest_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &iSlurmRestMode, Members: &mSlurmRestMode, Type: smithy.ShapeTypeEnum, Ext: &eSlurmRestRequest_mode})
-var sSpotAllocationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpotAllocationStrategy, Members: &mSpotAllocationStrategy, Type: smithy.ShapeTypeEnum, Ext: &eSpotAllocationStrategy})
-var sSpotAllocationStrategy_LOWEST_PRICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOWEST_PRICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpotAllocationStrategy_LOWEST_PRICE})
-var sSpotAllocationStrategy_CAPACITY_OPTIMIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAPACITY_OPTIMIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpotAllocationStrategy_CAPACITY_OPTIMIZED})
-var sSpotAllocationStrategy_PRICE_CAPACITY_OPTIMIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRICE_CAPACITY_OPTIMIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpotAllocationStrategy_PRICE_CAPACITY_OPTIMIZED})
-var sSpotOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpotOptions, Members: &mSpotOptions, Type: smithy.ShapeTypeStructure, Ext: &eSpotOptions})
-var sSpotOptions_allocationStrategy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allocationStrategy", ID: &iSpotAllocationStrategy, Members: &mSpotAllocationStrategy, Type: smithy.ShapeTypeEnum, Ext: &eSpotOptions_allocationStrategy})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
-var s_SubnetIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetIdList, Members: &m_SubnetIdList, Type: smithy.ShapeTypeList, Ext: &e_SubnetIdList})
-var s_SubnetIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetIdList_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t8, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
-var sUpdateAccountingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountingRequest, Members: &mUpdateAccountingRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountingRequest})
-var sUpdateAccountingRequest_defaultPurgeTimeInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "defaultPurgeTimeInDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateAccountingRequest_defaultPurgeTimeInDays})
-var sUpdateAccountingRequest_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &iAccountingMode, Members: &mAccountingMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAccountingRequest_mode})
-var sUpdateClusterSlurmConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateClusterSlurmConfigurationRequest, Members: &mUpdateClusterSlurmConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterSlurmConfigurationRequest})
-var sUpdateClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scaleDownIdleTimeInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds})
-var sUpdateClusterSlurmConfigurationRequest_slurmCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmCustomSettings", ID: &i_SlurmCustomSettings, Members: &m_SlurmCustomSettings, Type: smithy.ShapeTypeList, Ext: &eUpdateClusterSlurmConfigurationRequest_slurmCustomSettings})
-var sUpdateClusterSlurmConfigurationRequest_slurmdbdCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmdbdCustomSettings", ID: &i_SlurmdbdCustomSettings, Members: &m_SlurmdbdCustomSettings, Type: smithy.ShapeTypeList, Ext: &eUpdateClusterSlurmConfigurationRequest_slurmdbdCustomSettings})
-var sUpdateClusterSlurmConfigurationRequest_cgroupCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cgroupCustomSettings", ID: &i_CgroupCustomSettings, Members: &m_CgroupCustomSettings, Type: smithy.ShapeTypeList, Ext: &eUpdateClusterSlurmConfigurationRequest_cgroupCustomSettings})
-var sUpdateClusterSlurmConfigurationRequest_jobSubmitPlugins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "jobSubmitPlugins", ID: &i_JobSubmitPluginList, Members: &m_JobSubmitPluginList, Type: smithy.ShapeTypeList, Ext: &eUpdateClusterSlurmConfigurationRequest_jobSubmitPlugins})
-var sUpdateClusterSlurmConfigurationRequest_accounting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accounting", ID: &iUpdateAccountingRequest, Members: &mUpdateAccountingRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterSlurmConfigurationRequest_accounting})
-var sUpdateClusterSlurmConfigurationRequest_slurmRest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmRest", ID: &iUpdateSlurmRestRequest, Members: &mUpdateSlurmRestRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterSlurmConfigurationRequest_slurmRest})
-var sUpdateComputeNodeGroupSlurmConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateComputeNodeGroupSlurmConfigurationRequest, Members: &mUpdateComputeNodeGroupSlurmConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComputeNodeGroupSlurmConfigurationRequest})
-var sUpdateComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scaleDownIdleTimeInSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds})
-var sUpdateComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmCustomSettings", ID: &i_SlurmCustomSettings, Members: &m_SlurmCustomSettings, Type: smithy.ShapeTypeList, Ext: &eUpdateComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings})
-var sUpdateComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "gresCustomSettings", ID: &i_GresCustomSettings, Members: &m_GresCustomSettings, Type: smithy.ShapeTypeList, Ext: &eUpdateComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings})
-var sUpdateInstanceHealthChecksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateInstanceHealthChecksRequest, Members: &mUpdateInstanceHealthChecksRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceHealthChecksRequest})
-var sUpdateInstanceHealthChecksRequest_healthMonitoring = smithy.NewStaticSchema(smithy.StaticSchema{Member: "healthMonitoring", ID: &iHealthMonitoring, Members: &mHealthMonitoring, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceHealthChecksRequest_healthMonitoring})
-var sUpdateInstanceHealthChecksRequest_deepHealthChecks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deepHealthChecks", ID: &iDeepHealthChecks, Members: &mDeepHealthChecks, Type: smithy.ShapeTypeStructure, Ext: &eUpdateInstanceHealthChecksRequest_deepHealthChecks})
-var sUpdateNodeLifecycleActionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNodeLifecycleActionsRequest, Members: &mUpdateNodeLifecycleActionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNodeLifecycleActionsRequest})
-var sUpdateNodeLifecycleActionsRequest_stages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stages", ID: &iNodeLifecycleStages, Members: &mNodeLifecycleStages, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNodeLifecycleActionsRequest_stages})
-var sUpdateNodeLifecycleActionsRequest_scriptCachingPolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scriptCachingPolicy", ID: &iScriptCachingPolicy, Members: &mScriptCachingPolicy, Type: smithy.ShapeTypeEnum, Ext: &eUpdateNodeLifecycleActionsRequest_scriptCachingPolicy})
-var sUpdateQueueSlurmConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQueueSlurmConfigurationRequest, Members: &mUpdateQueueSlurmConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQueueSlurmConfigurationRequest})
-var sUpdateQueueSlurmConfigurationRequest_slurmCustomSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmCustomSettings", ID: &i_SlurmCustomSettings, Members: &m_SlurmCustomSettings, Type: smithy.ShapeTypeList, Ext: &eUpdateQueueSlurmConfigurationRequest_slurmCustomSettings})
-var sUpdateSchedulerRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSchedulerRequest, Members: &mUpdateSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSchedulerRequest})
-var sUpdateSchedulerRequest_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateSchedulerRequest_version})
-var sUpdateSlurmRestRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSlurmRestRequest, Members: &mUpdateSlurmRestRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSlurmRestRequest})
-var sUpdateSlurmRestRequest_mode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mode", ID: &iSlurmRestMode, Members: &mSlurmRestMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSlurmRestRequest_mode})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
-var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sCreateClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterRequest, Members: &mCreateClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterRequest})
-var sCreateClusterRequest_clusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterName", ID: &i_ClusterName, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_clusterName})
-var sCreateClusterRequest_scheduler = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduler", ID: &iSchedulerRequest, Members: &mSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterRequest_scheduler})
-var sCreateClusterRequest_size = smithy.NewStaticSchema(smithy.StaticSchema{Member: "size", ID: &iSize, Members: &mSize, Type: smithy.ShapeTypeEnum, Ext: &eCreateClusterRequest_size})
-var sCreateClusterRequest_networking = smithy.NewStaticSchema(smithy.StaticSchema{Member: "networking", ID: &iNetworkingRequest, Members: &mNetworkingRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterRequest_networking})
-var sCreateClusterRequest_slurmConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmConfiguration", ID: &iClusterSlurmConfigurationRequest, Members: &mClusterSlurmConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterRequest_slurmConfiguration})
-var sCreateClusterRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_SBClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateClusterRequest_clientToken})
-var sCreateClusterRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_RequestTagMap, Members: &m_RequestTagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateClusterRequest_tags})
-var sCreateClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateClusterResponse, Members: &mCreateClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterResponse})
-var sCreateClusterResponse_cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eCreateClusterResponse_cluster})
-var sCreateComputeNodeGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComputeNodeGroupRequest, Members: &mCreateComputeNodeGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateComputeNodeGroupRequest})
-var sCreateComputeNodeGroupRequest_amiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amiId", ID: &i_AmiId, Type: smithy.ShapeTypeString, Ext: &eCreateComputeNodeGroupRequest_amiId})
-var sCreateComputeNodeGroupRequest_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIdList, Members: &m_SecurityGroupIdList, Type: smithy.ShapeTypeList, Ext: &eCreateComputeNodeGroupRequest_securityGroupIds})
-var sCreateComputeNodeGroupRequest_sshKeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sshKeyName", ID: &i_KeyPairName, Type: smithy.ShapeTypeString, Ext: &eCreateComputeNodeGroupRequest_sshKeyName})
-var sCreateComputeNodeGroupRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateComputeNodeGroupRequest_clusterIdentifier})
-var sCreateComputeNodeGroupRequest_computeNodeGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroupName", ID: &i_ComputeNodeGroupName, Type: smithy.ShapeTypeString, Ext: &eCreateComputeNodeGroupRequest_computeNodeGroupName})
-var sCreateComputeNodeGroupRequest_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eCreateComputeNodeGroupRequest_subnetIds})
-var sCreateComputeNodeGroupRequest_purchaseOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "purchaseOption", ID: &iPurchaseOption, Members: &mPurchaseOption, Type: smithy.ShapeTypeEnum, Ext: &eCreateComputeNodeGroupRequest_purchaseOption})
-var sCreateComputeNodeGroupRequest_launchTemplateMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchTemplateMode", ID: &iLaunchTemplateMode, Members: &mLaunchTemplateMode, Type: smithy.ShapeTypeEnum, Ext: &eCreateComputeNodeGroupRequest_launchTemplateMode})
-var sCreateComputeNodeGroupRequest_customLaunchTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customLaunchTemplate", ID: &iCustomLaunchTemplate, Members: &mCustomLaunchTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCreateComputeNodeGroupRequest_customLaunchTemplate})
-var sCreateComputeNodeGroupRequest_iamInstanceProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamInstanceProfileArn", ID: &i_InstanceProfileArn, Type: smithy.ShapeTypeString, Ext: &eCreateComputeNodeGroupRequest_iamInstanceProfileArn})
-var sCreateComputeNodeGroupRequest_scalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfiguration", ID: &iScalingConfigurationRequest, Members: &mScalingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateComputeNodeGroupRequest_scalingConfiguration})
-var sCreateComputeNodeGroupRequest_instanceConfigs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceConfigs", ID: &i_InstanceList, Members: &m_InstanceList, Type: smithy.ShapeTypeList, Ext: &eCreateComputeNodeGroupRequest_instanceConfigs})
-var sCreateComputeNodeGroupRequest_spotOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spotOptions", ID: &iSpotOptions, Members: &mSpotOptions, Type: smithy.ShapeTypeStructure, Ext: &eCreateComputeNodeGroupRequest_spotOptions})
-var sCreateComputeNodeGroupRequest_slurmConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmConfiguration", ID: &iComputeNodeGroupSlurmConfigurationRequest, Members: &mComputeNodeGroupSlurmConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateComputeNodeGroupRequest_slurmConfiguration})
-var sCreateComputeNodeGroupRequest_nodeLifecycleActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nodeLifecycleActions", ID: &iNodeLifecycleActionsRequest, Members: &mNodeLifecycleActionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateComputeNodeGroupRequest_nodeLifecycleActions})
-var sCreateComputeNodeGroupRequest_instanceHealthChecks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceHealthChecks", ID: &iInstanceHealthChecksRequest, Members: &mInstanceHealthChecksRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateComputeNodeGroupRequest_instanceHealthChecks})
-var sCreateComputeNodeGroupRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_SBClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateComputeNodeGroupRequest_clientToken})
-var sCreateComputeNodeGroupRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_RequestTagMap, Members: &m_RequestTagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateComputeNodeGroupRequest_tags})
-var sCreateComputeNodeGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComputeNodeGroupResponse, Members: &mCreateComputeNodeGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateComputeNodeGroupResponse})
-var sCreateComputeNodeGroupResponse_computeNodeGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroup", ID: &iComputeNodeGroup, Members: &mComputeNodeGroup, Type: smithy.ShapeTypeStructure, Ext: &eCreateComputeNodeGroupResponse_computeNodeGroup})
-var sCreateQueueRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQueueRequest, Members: &mCreateQueueRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateQueueRequest})
-var sCreateQueueRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateQueueRequest_clusterIdentifier})
-var sCreateQueueRequest_queueName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queueName", ID: &i_QueueName, Type: smithy.ShapeTypeString, Ext: &eCreateQueueRequest_queueName})
-var sCreateQueueRequest_computeNodeGroupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroupConfigurations", ID: &i_ComputeNodeGroupConfigurationList, Members: &m_ComputeNodeGroupConfigurationList, Type: smithy.ShapeTypeList, Ext: &eCreateQueueRequest_computeNodeGroupConfigurations})
-var sCreateQueueRequest_slurmConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmConfiguration", ID: &iQueueSlurmConfigurationRequest, Members: &mQueueSlurmConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateQueueRequest_slurmConfiguration})
-var sCreateQueueRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_SBClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateQueueRequest_clientToken})
-var sCreateQueueRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_RequestTagMap, Members: &m_RequestTagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateQueueRequest_tags})
-var sCreateQueueResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateQueueResponse, Members: &mCreateQueueResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateQueueResponse})
-var sCreateQueueResponse_queue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queue", ID: &iQueue, Members: &mQueue, Type: smithy.ShapeTypeStructure, Ext: &eCreateQueueResponse_queue})
-var sDeleteClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterRequest, Members: &mDeleteClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterRequest})
-var sDeleteClusterRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteClusterRequest_clusterIdentifier})
-var sDeleteClusterRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_SBClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteClusterRequest_clientToken})
-var sDeleteClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteClusterResponse})
-var sDeleteComputeNodeGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteComputeNodeGroupRequest, Members: &mDeleteComputeNodeGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteComputeNodeGroupRequest})
-var sDeleteComputeNodeGroupRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteComputeNodeGroupRequest_clusterIdentifier})
-var sDeleteComputeNodeGroupRequest_computeNodeGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroupIdentifier", ID: &i_ComputeNodeGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteComputeNodeGroupRequest_computeNodeGroupIdentifier})
-var sDeleteComputeNodeGroupRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_SBClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteComputeNodeGroupRequest_clientToken})
-var sDeleteComputeNodeGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteComputeNodeGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteComputeNodeGroupResponse})
-var sDeleteQueueRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQueueRequest, Members: &mDeleteQueueRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteQueueRequest})
-var sDeleteQueueRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteQueueRequest_clusterIdentifier})
-var sDeleteQueueRequest_queueIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queueIdentifier", ID: &i_QueueIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteQueueRequest_queueIdentifier})
-var sDeleteQueueRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_SBClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteQueueRequest_clientToken})
-var sDeleteQueueResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteQueueResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteQueueResponse})
-var sGetClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetClusterRequest, Members: &mGetClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetClusterRequest})
-var sGetClusterRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetClusterRequest_clusterIdentifier})
-var sGetClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetClusterResponse, Members: &mGetClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetClusterResponse})
-var sGetClusterResponse_cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eGetClusterResponse_cluster})
-var sGetComputeNodeGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetComputeNodeGroupRequest, Members: &mGetComputeNodeGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetComputeNodeGroupRequest})
-var sGetComputeNodeGroupRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetComputeNodeGroupRequest_clusterIdentifier})
-var sGetComputeNodeGroupRequest_computeNodeGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroupIdentifier", ID: &i_ComputeNodeGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetComputeNodeGroupRequest_computeNodeGroupIdentifier})
-var sGetComputeNodeGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetComputeNodeGroupResponse, Members: &mGetComputeNodeGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetComputeNodeGroupResponse})
-var sGetComputeNodeGroupResponse_computeNodeGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroup", ID: &iComputeNodeGroup, Members: &mComputeNodeGroup, Type: smithy.ShapeTypeStructure, Ext: &eGetComputeNodeGroupResponse_computeNodeGroup})
-var sGetQueueRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueueRequest, Members: &mGetQueueRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetQueueRequest})
-var sGetQueueRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetQueueRequest_clusterIdentifier})
-var sGetQueueRequest_queueIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queueIdentifier", ID: &i_QueueIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetQueueRequest_queueIdentifier})
-var sGetQueueResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueueResponse, Members: &mGetQueueResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetQueueResponse})
-var sGetQueueResponse_queue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queue", ID: &iQueue, Members: &mQueue, Type: smithy.ShapeTypeStructure, Ext: &eGetQueueResponse_queue})
-var sListClustersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClustersRequest, Members: &mListClustersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListClustersRequest})
-var sListClustersRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &eListClustersRequest_nextToken})
-var sListClustersRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t11, Type: smithy.ShapeTypeInteger, Ext: &eListClustersRequest_maxResults})
-var sListClustersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListClustersResponse, Members: &mListClustersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListClustersResponse})
-var sListClustersResponse_clusters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusters", ID: &i_ClusterList, Members: &m_ClusterList, Type: smithy.ShapeTypeList, Ext: &eListClustersResponse_clusters})
-var sListClustersResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListClustersResponse_nextToken})
-var sListComputeNodeGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComputeNodeGroupsRequest, Members: &mListComputeNodeGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListComputeNodeGroupsRequest})
-var sListComputeNodeGroupsRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eListComputeNodeGroupsRequest_clusterIdentifier})
-var sListComputeNodeGroupsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListComputeNodeGroupsRequest_nextToken})
-var sListComputeNodeGroupsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListComputeNodeGroupsRequest_maxResults})
-var sListComputeNodeGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComputeNodeGroupsResponse, Members: &mListComputeNodeGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListComputeNodeGroupsResponse})
-var sListComputeNodeGroupsResponse_computeNodeGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroups", ID: &i_ComputeNodeGroupList, Members: &m_ComputeNodeGroupList, Type: smithy.ShapeTypeList, Ext: &eListComputeNodeGroupsResponse_computeNodeGroups})
-var sListComputeNodeGroupsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListComputeNodeGroupsResponse_nextToken})
-var sListQueuesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQueuesRequest, Members: &mListQueuesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListQueuesRequest})
-var sListQueuesRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eListQueuesRequest_clusterIdentifier})
-var sListQueuesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListQueuesRequest_nextToken})
-var sListQueuesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListQueuesRequest_maxResults})
-var sListQueuesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListQueuesResponse, Members: &mListQueuesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListQueuesResponse})
-var sListQueuesResponse_queues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queues", ID: &i_QueueList, Members: &m_QueueList, Type: smithy.ShapeTypeList, Ext: &eListQueuesResponse_queues})
-var sListQueuesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListQueuesResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_ResponseTagMap, Members: &m_ResponseTagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sRegisterComputeNodeGroupInstanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterComputeNodeGroupInstanceRequest, Members: &mRegisterComputeNodeGroupInstanceRequest, Type: smithy.ShapeTypeStructure, Ext: &eRegisterComputeNodeGroupInstanceRequest})
-var sRegisterComputeNodeGroupInstanceRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eRegisterComputeNodeGroupInstanceRequest_clusterIdentifier})
-var sRegisterComputeNodeGroupInstanceRequest_bootstrapId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bootstrapId", ID: &i_BootstrapId, Type: smithy.ShapeTypeString, Ext: &eRegisterComputeNodeGroupInstanceRequest_bootstrapId})
-var sRegisterComputeNodeGroupInstanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRegisterComputeNodeGroupInstanceResponse, Members: &mRegisterComputeNodeGroupInstanceResponse, Type: smithy.ShapeTypeStructure, Ext: &eRegisterComputeNodeGroupInstanceResponse})
-var sRegisterComputeNodeGroupInstanceResponse_nodeID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nodeID", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegisterComputeNodeGroupInstanceResponse_nodeID})
-var sRegisterComputeNodeGroupInstanceResponse_sharedSecret = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sharedSecret", ID: &i_SharedSecret, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eRegisterComputeNodeGroupInstanceResponse_sharedSecret})
-var sRegisterComputeNodeGroupInstanceResponse_endpoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endpoints", ID: &i_Endpoints, Members: &m_Endpoints, Type: smithy.ShapeTypeList, Ext: &eRegisterComputeNodeGroupInstanceResponse_endpoints})
-var sRegisterComputeNodeGroupInstanceResponse_clusterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegisterComputeNodeGroupInstanceResponse_clusterName})
-var sRegisterComputeNodeGroupInstanceResponse_computeNodeGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroupId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegisterComputeNodeGroupInstanceResponse_computeNodeGroupId})
-var sRegisterComputeNodeGroupInstanceResponse_computeNodeGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroupName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegisterComputeNodeGroupInstanceResponse_computeNodeGroupName})
-var sRegisterComputeNodeGroupInstanceResponse_nodeLifecycleActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nodeLifecycleActions", ID: &iNodeLifecycleActions, Members: &mNodeLifecycleActions, Type: smithy.ShapeTypeStructure, Ext: &eRegisterComputeNodeGroupInstanceResponse_nodeLifecycleActions})
-var sRegisterComputeNodeGroupInstanceResponse_schedulerVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schedulerVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRegisterComputeNodeGroupInstanceResponse_schedulerVersion})
-var sRegisterComputeNodeGroupInstanceResponse_instanceHealthChecks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceHealthChecks", ID: &iInstanceHealthChecks, Members: &mInstanceHealthChecks, Type: smithy.ShapeTypeStructure, Ext: &eRegisterComputeNodeGroupInstanceResponse_instanceHealthChecks})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_RequestTagMap, Members: &m_RequestTagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateClusterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateClusterRequest, Members: &mUpdateClusterRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterRequest})
-var sUpdateClusterRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterRequest_clusterIdentifier})
-var sUpdateClusterRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_SBClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateClusterRequest_clientToken})
-var sUpdateClusterRequest_slurmConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmConfiguration", ID: &iUpdateClusterSlurmConfigurationRequest, Members: &mUpdateClusterSlurmConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterRequest_slurmConfiguration})
-var sUpdateClusterRequest_scheduler = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scheduler", ID: &iUpdateSchedulerRequest, Members: &mUpdateSchedulerRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterRequest_scheduler})
-var sUpdateClusterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateClusterResponse, Members: &mUpdateClusterResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterResponse})
-var sUpdateClusterResponse_cluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cluster", ID: &iCluster, Members: &mCluster, Type: smithy.ShapeTypeStructure, Ext: &eUpdateClusterResponse_cluster})
-var sUpdateComputeNodeGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateComputeNodeGroupRequest, Members: &mUpdateComputeNodeGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComputeNodeGroupRequest})
-var sUpdateComputeNodeGroupRequest_amiId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amiId", ID: &i_AmiIdOrEmpty, Type: smithy.ShapeTypeString, Ext: &eUpdateComputeNodeGroupRequest_amiId})
-var sUpdateComputeNodeGroupRequest_securityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "securityGroupIds", ID: &i_SecurityGroupIdListOrEmpty, Members: &m_SecurityGroupIdListOrEmpty, Type: smithy.ShapeTypeList, Ext: &eUpdateComputeNodeGroupRequest_securityGroupIds})
-var sUpdateComputeNodeGroupRequest_sshKeyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sshKeyName", ID: &i_KeyPairNameOrEmpty, Type: smithy.ShapeTypeString, Ext: &eUpdateComputeNodeGroupRequest_sshKeyName})
-var sUpdateComputeNodeGroupRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateComputeNodeGroupRequest_clusterIdentifier})
-var sUpdateComputeNodeGroupRequest_computeNodeGroupIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroupIdentifier", ID: &i_ComputeNodeGroupIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateComputeNodeGroupRequest_computeNodeGroupIdentifier})
-var sUpdateComputeNodeGroupRequest_subnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subnetIds", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eUpdateComputeNodeGroupRequest_subnetIds})
-var sUpdateComputeNodeGroupRequest_launchTemplateMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "launchTemplateMode", ID: &iLaunchTemplateMode, Members: &mLaunchTemplateMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateComputeNodeGroupRequest_launchTemplateMode})
-var sUpdateComputeNodeGroupRequest_customLaunchTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customLaunchTemplate", ID: &iCustomLaunchTemplate, Members: &mCustomLaunchTemplate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComputeNodeGroupRequest_customLaunchTemplate})
-var sUpdateComputeNodeGroupRequest_purchaseOption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "purchaseOption", ID: &iPurchaseOption, Members: &mPurchaseOption, Type: smithy.ShapeTypeEnum, Ext: &eUpdateComputeNodeGroupRequest_purchaseOption})
-var sUpdateComputeNodeGroupRequest_spotOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spotOptions", ID: &iSpotOptions, Members: &mSpotOptions, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComputeNodeGroupRequest_spotOptions})
-var sUpdateComputeNodeGroupRequest_scalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scalingConfiguration", ID: &iScalingConfigurationRequest, Members: &mScalingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComputeNodeGroupRequest_scalingConfiguration})
-var sUpdateComputeNodeGroupRequest_iamInstanceProfileArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "iamInstanceProfileArn", ID: &i_InstanceProfileArn, Type: smithy.ShapeTypeString, Ext: &eUpdateComputeNodeGroupRequest_iamInstanceProfileArn})
-var sUpdateComputeNodeGroupRequest_slurmConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmConfiguration", ID: &iUpdateComputeNodeGroupSlurmConfigurationRequest, Members: &mUpdateComputeNodeGroupSlurmConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComputeNodeGroupRequest_slurmConfiguration})
-var sUpdateComputeNodeGroupRequest_nodeLifecycleActions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nodeLifecycleActions", ID: &iUpdateNodeLifecycleActionsRequest, Members: &mUpdateNodeLifecycleActionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComputeNodeGroupRequest_nodeLifecycleActions})
-var sUpdateComputeNodeGroupRequest_instanceHealthChecks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceHealthChecks", ID: &iUpdateInstanceHealthChecksRequest, Members: &mUpdateInstanceHealthChecksRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComputeNodeGroupRequest_instanceHealthChecks})
-var sUpdateComputeNodeGroupRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_SBClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateComputeNodeGroupRequest_clientToken})
-var sUpdateComputeNodeGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateComputeNodeGroupResponse, Members: &mUpdateComputeNodeGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComputeNodeGroupResponse})
-var sUpdateComputeNodeGroupResponse_computeNodeGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroup", ID: &iComputeNodeGroup, Members: &mComputeNodeGroup, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComputeNodeGroupResponse_computeNodeGroup})
-var sUpdateQueueRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQueueRequest, Members: &mUpdateQueueRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQueueRequest})
-var sUpdateQueueRequest_clusterIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterIdentifier", ID: &i_ClusterIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateQueueRequest_clusterIdentifier})
-var sUpdateQueueRequest_queueIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queueIdentifier", ID: &i_QueueIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateQueueRequest_queueIdentifier})
-var sUpdateQueueRequest_computeNodeGroupConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "computeNodeGroupConfigurations", ID: &i_ComputeNodeGroupConfigurationList, Members: &m_ComputeNodeGroupConfigurationList, Type: smithy.ShapeTypeList, Ext: &eUpdateQueueRequest_computeNodeGroupConfigurations})
-var sUpdateQueueRequest_slurmConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "slurmConfiguration", ID: &iUpdateQueueSlurmConfigurationRequest, Members: &mUpdateQueueSlurmConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQueueRequest_slurmConfiguration})
-var sUpdateQueueRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_SBClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateQueueRequest_clientToken})
-var sUpdateQueueResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateQueueResponse, Members: &mUpdateQueueResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQueueResponse})
-var sUpdateQueueResponse_queue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queue", ID: &iQueue, Members: &mQueue, Type: smithy.ShapeTypeStructure, Ext: &eUpdateQueueResponse_queue})
-
-var CreateCluster = &sCreateCluster
-
-var CreateComputeNodeGroup = &sCreateComputeNodeGroup
-
-var CreateQueue = &sCreateQueue
-
-var DeleteCluster = &sDeleteCluster
-
-var DeleteComputeNodeGroup = &sDeleteComputeNodeGroup
-
-var DeleteQueue = &sDeleteQueue
-
-var GetCluster = &sGetCluster
-
-var GetComputeNodeGroup = &sGetComputeNodeGroup
-
-var GetQueue = &sGetQueue
-
-var ListClusters = &sListClusters
-
-var ListComputeNodeGroups = &sListComputeNodeGroups
-
-var ListQueues = &sListQueues
-
-var ListTagsForResource = &sListTagsForResource
-
-var RegisterComputeNodeGroupInstance = &sRegisterComputeNodeGroupInstance
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateCluster = &sUpdateCluster
-
-var UpdateComputeNodeGroup = &sUpdateComputeNodeGroup
-
-var UpdateQueue = &sUpdateQueue
-
-var _AWSParallelComputingService = &s_AWSParallelComputingService
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var Accounting = &sAccounting
-var Accounting_defaultPurgeTimeInDays = &sAccounting_defaultPurgeTimeInDays
-var Accounting_mode = &sAccounting_mode
-
-var AccountingMode = &sAccountingMode
-var AccountingMode_STANDARD = &sAccountingMode_STANDARD
-var AccountingMode_NONE = &sAccountingMode_NONE
-
-var AccountingRequest = &sAccountingRequest
-var AccountingRequest_defaultPurgeTimeInDays = &sAccountingRequest_defaultPurgeTimeInDays
-var AccountingRequest_mode = &sAccountingRequest_mode
-
-var _AmiId = &s_AmiId
-
-var _AmiIdOrEmpty = &s_AmiIdOrEmpty
-
-var _Arn = &s_Arn
-
-var _BootstrapId = &s_BootstrapId
-
-var CgroupCustomSetting = &sCgroupCustomSetting
-var CgroupCustomSetting_parameterName = &sCgroupCustomSetting_parameterName
-var CgroupCustomSetting_parameterValue = &sCgroupCustomSetting_parameterValue
-
-var _CgroupCustomSettings = &s_CgroupCustomSettings
-var _CgroupCustomSettings_member = &s_CgroupCustomSettings_member
-
-var Cluster = &sCluster
-var Cluster_name = &sCluster_name
-var Cluster_id = &sCluster_id
-var Cluster_arn = &sCluster_arn
-var Cluster_status = &sCluster_status
-var Cluster_createdAt = &sCluster_createdAt
-var Cluster_modifiedAt = &sCluster_modifiedAt
-var Cluster_scheduler = &sCluster_scheduler
-var Cluster_size = &sCluster_size
-var Cluster_slurmConfiguration = &sCluster_slurmConfiguration
-var Cluster_networking = &sCluster_networking
-var Cluster_endpoints = &sCluster_endpoints
-var Cluster_errorInfo = &sCluster_errorInfo
-
-var _ClusterIdentifier = &s_ClusterIdentifier
-
-var _ClusterList = &s_ClusterList
-var _ClusterList_member = &s_ClusterList_member
-
-var _ClusterName = &s_ClusterName
-
-var ClusterSlurmConfiguration = &sClusterSlurmConfiguration
-var ClusterSlurmConfiguration_scaleDownIdleTimeInSeconds = &sClusterSlurmConfiguration_scaleDownIdleTimeInSeconds
-var ClusterSlurmConfiguration_slurmCustomSettings = &sClusterSlurmConfiguration_slurmCustomSettings
-var ClusterSlurmConfiguration_slurmdbdCustomSettings = &sClusterSlurmConfiguration_slurmdbdCustomSettings
-var ClusterSlurmConfiguration_cgroupCustomSettings = &sClusterSlurmConfiguration_cgroupCustomSettings
-var ClusterSlurmConfiguration_jobSubmitPlugins = &sClusterSlurmConfiguration_jobSubmitPlugins
-var ClusterSlurmConfiguration_authKey = &sClusterSlurmConfiguration_authKey
-var ClusterSlurmConfiguration_jwtAuth = &sClusterSlurmConfiguration_jwtAuth
-var ClusterSlurmConfiguration_accounting = &sClusterSlurmConfiguration_accounting
-var ClusterSlurmConfiguration_slurmRest = &sClusterSlurmConfiguration_slurmRest
-
-var ClusterSlurmConfigurationRequest = &sClusterSlurmConfigurationRequest
-var ClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds = &sClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds
-var ClusterSlurmConfigurationRequest_slurmCustomSettings = &sClusterSlurmConfigurationRequest_slurmCustomSettings
-var ClusterSlurmConfigurationRequest_slurmdbdCustomSettings = &sClusterSlurmConfigurationRequest_slurmdbdCustomSettings
-var ClusterSlurmConfigurationRequest_cgroupCustomSettings = &sClusterSlurmConfigurationRequest_cgroupCustomSettings
-var ClusterSlurmConfigurationRequest_jobSubmitPlugins = &sClusterSlurmConfigurationRequest_jobSubmitPlugins
-var ClusterSlurmConfigurationRequest_accounting = &sClusterSlurmConfigurationRequest_accounting
-var ClusterSlurmConfigurationRequest_slurmRest = &sClusterSlurmConfigurationRequest_slurmRest
-
-var ClusterStatus = &sClusterStatus
-var ClusterStatus_CREATING = &sClusterStatus_CREATING
-var ClusterStatus_ACTIVE = &sClusterStatus_ACTIVE
-var ClusterStatus_UPDATING = &sClusterStatus_UPDATING
-var ClusterStatus_DELETING = &sClusterStatus_DELETING
-var ClusterStatus_CREATE_FAILED = &sClusterStatus_CREATE_FAILED
-var ClusterStatus_DELETE_FAILED = &sClusterStatus_DELETE_FAILED
-var ClusterStatus_UPDATE_FAILED = &sClusterStatus_UPDATE_FAILED
-var ClusterStatus_SUSPENDING = &sClusterStatus_SUSPENDING
-var ClusterStatus_SUSPENDED = &sClusterStatus_SUSPENDED
-var ClusterStatus_RESUMING = &sClusterStatus_RESUMING
-
-var ClusterSummary = &sClusterSummary
-var ClusterSummary_name = &sClusterSummary_name
-var ClusterSummary_id = &sClusterSummary_id
-var ClusterSummary_arn = &sClusterSummary_arn
-var ClusterSummary_createdAt = &sClusterSummary_createdAt
-var ClusterSummary_modifiedAt = &sClusterSummary_modifiedAt
-var ClusterSummary_status = &sClusterSummary_status
-
-var ComputeNodeGroup = &sComputeNodeGroup
-var ComputeNodeGroup_amiId = &sComputeNodeGroup_amiId
-var ComputeNodeGroup_securityGroupIds = &sComputeNodeGroup_securityGroupIds
-var ComputeNodeGroup_sshKeyName = &sComputeNodeGroup_sshKeyName
-var ComputeNodeGroup_name = &sComputeNodeGroup_name
-var ComputeNodeGroup_id = &sComputeNodeGroup_id
-var ComputeNodeGroup_arn = &sComputeNodeGroup_arn
-var ComputeNodeGroup_clusterId = &sComputeNodeGroup_clusterId
-var ComputeNodeGroup_createdAt = &sComputeNodeGroup_createdAt
-var ComputeNodeGroup_modifiedAt = &sComputeNodeGroup_modifiedAt
-var ComputeNodeGroup_status = &sComputeNodeGroup_status
-var ComputeNodeGroup_subnetIds = &sComputeNodeGroup_subnetIds
-var ComputeNodeGroup_purchaseOption = &sComputeNodeGroup_purchaseOption
-var ComputeNodeGroup_launchTemplateMode = &sComputeNodeGroup_launchTemplateMode
-var ComputeNodeGroup_customLaunchTemplate = &sComputeNodeGroup_customLaunchTemplate
-var ComputeNodeGroup_iamInstanceProfileArn = &sComputeNodeGroup_iamInstanceProfileArn
-var ComputeNodeGroup_scalingConfiguration = &sComputeNodeGroup_scalingConfiguration
-var ComputeNodeGroup_instanceConfigs = &sComputeNodeGroup_instanceConfigs
-var ComputeNodeGroup_spotOptions = &sComputeNodeGroup_spotOptions
-var ComputeNodeGroup_slurmConfiguration = &sComputeNodeGroup_slurmConfiguration
-var ComputeNodeGroup_nodeLifecycleActions = &sComputeNodeGroup_nodeLifecycleActions
-var ComputeNodeGroup_instanceHealthChecks = &sComputeNodeGroup_instanceHealthChecks
-var ComputeNodeGroup_errorInfo = &sComputeNodeGroup_errorInfo
-
-var ComputeNodeGroupConfiguration = &sComputeNodeGroupConfiguration
-var ComputeNodeGroupConfiguration_computeNodeGroupId = &sComputeNodeGroupConfiguration_computeNodeGroupId
-
-var _ComputeNodeGroupConfigurationList = &s_ComputeNodeGroupConfigurationList
-var _ComputeNodeGroupConfigurationList_member = &s_ComputeNodeGroupConfigurationList_member
-
-var _ComputeNodeGroupIdentifier = &s_ComputeNodeGroupIdentifier
-
-var _ComputeNodeGroupList = &s_ComputeNodeGroupList
-var _ComputeNodeGroupList_member = &s_ComputeNodeGroupList_member
-
-var _ComputeNodeGroupName = &s_ComputeNodeGroupName
-
-var ComputeNodeGroupSlurmConfiguration = &sComputeNodeGroupSlurmConfiguration
-var ComputeNodeGroupSlurmConfiguration_scaleDownIdleTimeInSeconds = &sComputeNodeGroupSlurmConfiguration_scaleDownIdleTimeInSeconds
-var ComputeNodeGroupSlurmConfiguration_slurmCustomSettings = &sComputeNodeGroupSlurmConfiguration_slurmCustomSettings
-var ComputeNodeGroupSlurmConfiguration_gresCustomSettings = &sComputeNodeGroupSlurmConfiguration_gresCustomSettings
-
-var ComputeNodeGroupSlurmConfigurationRequest = &sComputeNodeGroupSlurmConfigurationRequest
-var ComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds = &sComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds
-var ComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings = &sComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings
-var ComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings = &sComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings
-
-var ComputeNodeGroupStatus = &sComputeNodeGroupStatus
-var ComputeNodeGroupStatus_CREATING = &sComputeNodeGroupStatus_CREATING
-var ComputeNodeGroupStatus_ACTIVE = &sComputeNodeGroupStatus_ACTIVE
-var ComputeNodeGroupStatus_UPDATING = &sComputeNodeGroupStatus_UPDATING
-var ComputeNodeGroupStatus_DELETING = &sComputeNodeGroupStatus_DELETING
-var ComputeNodeGroupStatus_CREATE_FAILED = &sComputeNodeGroupStatus_CREATE_FAILED
-var ComputeNodeGroupStatus_DELETE_FAILED = &sComputeNodeGroupStatus_DELETE_FAILED
-var ComputeNodeGroupStatus_UPDATE_FAILED = &sComputeNodeGroupStatus_UPDATE_FAILED
-var ComputeNodeGroupStatus_DELETED = &sComputeNodeGroupStatus_DELETED
-var ComputeNodeGroupStatus_SUSPENDING = &sComputeNodeGroupStatus_SUSPENDING
-var ComputeNodeGroupStatus_SUSPENDED = &sComputeNodeGroupStatus_SUSPENDED
-var ComputeNodeGroupStatus_RESUMING = &sComputeNodeGroupStatus_RESUMING
-
-var ComputeNodeGroupSummary = &sComputeNodeGroupSummary
-var ComputeNodeGroupSummary_name = &sComputeNodeGroupSummary_name
-var ComputeNodeGroupSummary_id = &sComputeNodeGroupSummary_id
-var ComputeNodeGroupSummary_arn = &sComputeNodeGroupSummary_arn
-var ComputeNodeGroupSummary_clusterId = &sComputeNodeGroupSummary_clusterId
-var ComputeNodeGroupSummary_createdAt = &sComputeNodeGroupSummary_createdAt
-var ComputeNodeGroupSummary_modifiedAt = &sComputeNodeGroupSummary_modifiedAt
-var ComputeNodeGroupSummary_status = &sComputeNodeGroupSummary_status
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var CustomLaunchTemplate = &sCustomLaunchTemplate
-var CustomLaunchTemplate_id = &sCustomLaunchTemplate_id
-var CustomLaunchTemplate_version = &sCustomLaunchTemplate_version
-
-var DeepHealthCheckOnStart = &sDeepHealthCheckOnStart
-var DeepHealthCheckOnStart_profile = &sDeepHealthCheckOnStart_profile
-var DeepHealthCheckOnStart_repairAction = &sDeepHealthCheckOnStart_repairAction
-
-var DeepHealthCheckOnStartProfile = &sDeepHealthCheckOnStartProfile
-var DeepHealthCheckOnStartProfile_NONE = &sDeepHealthCheckOnStartProfile_NONE
-var DeepHealthCheckOnStartProfile_QUICK = &sDeepHealthCheckOnStartProfile_QUICK
-var DeepHealthCheckOnStartProfile_MEDIUM = &sDeepHealthCheckOnStartProfile_MEDIUM
-var DeepHealthCheckOnStartProfile_LONG = &sDeepHealthCheckOnStartProfile_LONG
-
-var DeepHealthCheckOnStartRepairAction = &sDeepHealthCheckOnStartRepairAction
-var DeepHealthCheckOnStartRepairAction_AUTO = &sDeepHealthCheckOnStartRepairAction_AUTO
-var DeepHealthCheckOnStartRepairAction_REPLACE = &sDeepHealthCheckOnStartRepairAction_REPLACE
-var DeepHealthCheckOnStartRepairAction_ISOLATE = &sDeepHealthCheckOnStartRepairAction_ISOLATE
-var DeepHealthCheckOnStartRepairAction_NONE = &sDeepHealthCheckOnStartRepairAction_NONE
-
-var DeepHealthChecks = &sDeepHealthChecks
-var DeepHealthChecks_onStart = &sDeepHealthChecks_onStart
-
-var Endpoint = &sEndpoint
-var Endpoint_type = &sEndpoint_type
-var Endpoint_privateIpAddress = &sEndpoint_privateIpAddress
-var Endpoint_publicIpAddress = &sEndpoint_publicIpAddress
-var Endpoint_ipv6Address = &sEndpoint_ipv6Address
-var Endpoint_port = &sEndpoint_port
-
-var _Endpoints = &s_Endpoints
-var _Endpoints_member = &s_Endpoints_member
-
-var EndpointType = &sEndpointType
-var EndpointType_SLURMCTLD = &sEndpointType_SLURMCTLD
-var EndpointType_SLURMDBD = &sEndpointType_SLURMDBD
-var EndpointType_SLURMRESTD = &sEndpointType_SLURMRESTD
-
-var ErrorInfo = &sErrorInfo
-var ErrorInfo_code = &sErrorInfo_code
-var ErrorInfo_message = &sErrorInfo_message
-
-var _ErrorInfoList = &s_ErrorInfoList
-var _ErrorInfoList_member = &s_ErrorInfoList_member
-
-var ExecutionPolicy = &sExecutionPolicy
-var ExecutionPolicy_FIRST_BOOT_ONLY = &sExecutionPolicy_FIRST_BOOT_ONLY
-var ExecutionPolicy_EVERY_BOOT = &sExecutionPolicy_EVERY_BOOT
-
-var _GresCustomSettingMap = &s_GresCustomSettingMap
-var _GresCustomSettingMap_key = &s_GresCustomSettingMap_key
-var _GresCustomSettingMap_value = &s_GresCustomSettingMap_value
-
-var _GresCustomSettings = &s_GresCustomSettings
-var _GresCustomSettings_member = &s_GresCustomSettings_member
-
-var HealthMonitoring = &sHealthMonitoring
-var HealthMonitoring_mode = &sHealthMonitoring_mode
-var HealthMonitoring_repairAction = &sHealthMonitoring_repairAction
-
-var HealthMonitoringMode = &sHealthMonitoringMode
-var HealthMonitoringMode_NONE = &sHealthMonitoringMode_NONE
-var HealthMonitoringMode_STANDARD = &sHealthMonitoringMode_STANDARD
-
-var HealthMonitoringRepairAction = &sHealthMonitoringRepairAction
-var HealthMonitoringRepairAction_AUTO = &sHealthMonitoringRepairAction_AUTO
-var HealthMonitoringRepairAction_REPLACE = &sHealthMonitoringRepairAction_REPLACE
-var HealthMonitoringRepairAction_ISOLATE = &sHealthMonitoringRepairAction_ISOLATE
-var HealthMonitoringRepairAction_NONE = &sHealthMonitoringRepairAction_NONE
-
-var InstanceConfig = &sInstanceConfig
-var InstanceConfig_instanceType = &sInstanceConfig_instanceType
-
-var InstanceHealthChecks = &sInstanceHealthChecks
-var InstanceHealthChecks_healthMonitoring = &sInstanceHealthChecks_healthMonitoring
-var InstanceHealthChecks_deepHealthChecks = &sInstanceHealthChecks_deepHealthChecks
-
-var InstanceHealthChecksRequest = &sInstanceHealthChecksRequest
-var InstanceHealthChecksRequest_healthMonitoring = &sInstanceHealthChecksRequest_healthMonitoring
-var InstanceHealthChecksRequest_deepHealthChecks = &sInstanceHealthChecksRequest_deepHealthChecks
-
-var _InstanceList = &s_InstanceList
-var _InstanceList_member = &s_InstanceList_member
-
-var _InstanceProfileArn = &s_InstanceProfileArn
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var JobSubmitPlugin = &sJobSubmitPlugin
-var JobSubmitPlugin_name = &sJobSubmitPlugin_name
-var JobSubmitPlugin_type = &sJobSubmitPlugin_type
-var JobSubmitPlugin_scriptSource = &sJobSubmitPlugin_scriptSource
-
-var _JobSubmitPluginList = &s_JobSubmitPluginList
-var _JobSubmitPluginList_member = &s_JobSubmitPluginList_member
-
-var JobSubmitPluginType = &sJobSubmitPluginType
-var JobSubmitPluginType_STARLARK = &sJobSubmitPluginType_STARLARK
-
-var JobSubmitScriptSource = &sJobSubmitScriptSource
-var JobSubmitScriptSource_scriptLocation = &sJobSubmitScriptSource_scriptLocation
-var JobSubmitScriptSource_s3VersionId = &sJobSubmitScriptSource_s3VersionId
-var JobSubmitScriptSource_checksum = &sJobSubmitScriptSource_checksum
-
-var JwtAuth = &sJwtAuth
-var JwtAuth_jwtKey = &sJwtAuth_jwtKey
-
-var JwtKey = &sJwtKey
-var JwtKey_secretArn = &sJwtKey_secretArn
-var JwtKey_secretVersion = &sJwtKey_secretVersion
-
-var _KeyPairName = &s_KeyPairName
-
-var _KeyPairNameOrEmpty = &s_KeyPairNameOrEmpty
-
-var LaunchTemplateMode = &sLaunchTemplateMode
-var LaunchTemplateMode_CUSTOM = &sLaunchTemplateMode_CUSTOM
-var LaunchTemplateMode_MANAGED = &sLaunchTemplateMode_MANAGED
-
-var _MaxResults = &s_MaxResults
-
-var Networking = &sNetworking
-var Networking_subnetIds = &sNetworking_subnetIds
-var Networking_securityGroupIds = &sNetworking_securityGroupIds
-var Networking_networkType = &sNetworking_networkType
-
-var NetworkingRequest = &sNetworkingRequest
-var NetworkingRequest_subnetIds = &sNetworkingRequest_subnetIds
-var NetworkingRequest_securityGroupIds = &sNetworkingRequest_securityGroupIds
-var NetworkingRequest_networkType = &sNetworkingRequest_networkType
-
-var NetworkType = &sNetworkType
-var NetworkType_IPV4 = &sNetworkType_IPV4
-var NetworkType_IPV6 = &sNetworkType_IPV6
-
-var NodeLifecycleActions = &sNodeLifecycleActions
-var NodeLifecycleActions_stages = &sNodeLifecycleActions_stages
-var NodeLifecycleActions_scriptCachingPolicy = &sNodeLifecycleActions_scriptCachingPolicy
-
-var NodeLifecycleActionsRequest = &sNodeLifecycleActionsRequest
-var NodeLifecycleActionsRequest_stages = &sNodeLifecycleActionsRequest_stages
-var NodeLifecycleActionsRequest_scriptCachingPolicy = &sNodeLifecycleActionsRequest_scriptCachingPolicy
-
-var NodeLifecycleScript = &sNodeLifecycleScript
-var NodeLifecycleScript_name = &sNodeLifecycleScript_name
-var NodeLifecycleScript_scriptSource = &sNodeLifecycleScript_scriptSource
-var NodeLifecycleScript_arguments = &sNodeLifecycleScript_arguments
-var NodeLifecycleScript_onError = &sNodeLifecycleScript_onError
-var NodeLifecycleScript_executionPolicy = &sNodeLifecycleScript_executionPolicy
-
-var _NodeLifecycleScriptArgument = &s_NodeLifecycleScriptArgument
-
-var _NodeLifecycleScriptArguments = &s_NodeLifecycleScriptArguments
-var _NodeLifecycleScriptArguments_member = &s_NodeLifecycleScriptArguments_member
-
-var _NodeLifecycleScriptList = &s_NodeLifecycleScriptList
-var _NodeLifecycleScriptList_member = &s_NodeLifecycleScriptList_member
-
-var NodeLifecycleStages = &sNodeLifecycleStages
-var NodeLifecycleStages_nodeBootstrapped = &sNodeLifecycleStages_nodeBootstrapped
-var NodeLifecycleStages_nodeReady = &sNodeLifecycleStages_nodeReady
-
-var OnError = &sOnError
-var OnError_TERMINATE = &sOnError_TERMINATE
-var OnError_STOP_SEQUENCE = &sOnError_STOP_SEQUENCE
-var OnError_CONTINUE = &sOnError_CONTINUE
-
-var PurchaseOption = &sPurchaseOption
-var PurchaseOption_ONDEMAND = &sPurchaseOption_ONDEMAND
-var PurchaseOption_SPOT = &sPurchaseOption_SPOT
-var PurchaseOption_CAPACITY_BLOCK = &sPurchaseOption_CAPACITY_BLOCK
-var PurchaseOption_INTERRUPTIBLE_CAPACITY_RESERVATION = &sPurchaseOption_INTERRUPTIBLE_CAPACITY_RESERVATION
-
-var Queue = &sQueue
-var Queue_name = &sQueue_name
-var Queue_id = &sQueue_id
-var Queue_arn = &sQueue_arn
-var Queue_clusterId = &sQueue_clusterId
-var Queue_createdAt = &sQueue_createdAt
-var Queue_modifiedAt = &sQueue_modifiedAt
-var Queue_status = &sQueue_status
-var Queue_computeNodeGroupConfigurations = &sQueue_computeNodeGroupConfigurations
-var Queue_slurmConfiguration = &sQueue_slurmConfiguration
-var Queue_errorInfo = &sQueue_errorInfo
-
-var _QueueIdentifier = &s_QueueIdentifier
-
-var _QueueList = &s_QueueList
-var _QueueList_member = &s_QueueList_member
-
-var _QueueName = &s_QueueName
-
-var QueueSlurmConfiguration = &sQueueSlurmConfiguration
-var QueueSlurmConfiguration_slurmCustomSettings = &sQueueSlurmConfiguration_slurmCustomSettings
-
-var QueueSlurmConfigurationRequest = &sQueueSlurmConfigurationRequest
-var QueueSlurmConfigurationRequest_slurmCustomSettings = &sQueueSlurmConfigurationRequest_slurmCustomSettings
-
-var QueueStatus = &sQueueStatus
-var QueueStatus_CREATING = &sQueueStatus_CREATING
-var QueueStatus_ACTIVE = &sQueueStatus_ACTIVE
-var QueueStatus_UPDATING = &sQueueStatus_UPDATING
-var QueueStatus_DELETING = &sQueueStatus_DELETING
-var QueueStatus_CREATE_FAILED = &sQueueStatus_CREATE_FAILED
-var QueueStatus_DELETE_FAILED = &sQueueStatus_DELETE_FAILED
-var QueueStatus_UPDATE_FAILED = &sQueueStatus_UPDATE_FAILED
-var QueueStatus_SUSPENDING = &sQueueStatus_SUSPENDING
-var QueueStatus_SUSPENDED = &sQueueStatus_SUSPENDED
-var QueueStatus_RESUMING = &sQueueStatus_RESUMING
-
-var QueueSummary = &sQueueSummary
-var QueueSummary_name = &sQueueSummary_name
-var QueueSummary_id = &sQueueSummary_id
-var QueueSummary_arn = &sQueueSummary_arn
-var QueueSummary_clusterId = &sQueueSummary_clusterId
-var QueueSummary_createdAt = &sQueueSummary_createdAt
-var QueueSummary_modifiedAt = &sQueueSummary_modifiedAt
-var QueueSummary_status = &sQueueSummary_status
-
-var _RequestTagMap = &s_RequestTagMap
-var _RequestTagMap_key = &s_RequestTagMap_key
-var _RequestTagMap_value = &s_RequestTagMap_value
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var _ResponseTagMap = &s_ResponseTagMap
-var _ResponseTagMap_key = &s_ResponseTagMap_key
-var _ResponseTagMap_value = &s_ResponseTagMap_value
-
-var _SBClientToken = &s_SBClientToken
-
-var ScalingConfiguration = &sScalingConfiguration
-var ScalingConfiguration_minInstanceCount = &sScalingConfiguration_minInstanceCount
-var ScalingConfiguration_maxInstanceCount = &sScalingConfiguration_maxInstanceCount
-
-var ScalingConfigurationRequest = &sScalingConfigurationRequest
-var ScalingConfigurationRequest_minInstanceCount = &sScalingConfigurationRequest_minInstanceCount
-var ScalingConfigurationRequest_maxInstanceCount = &sScalingConfigurationRequest_maxInstanceCount
-
-var Scheduler = &sScheduler
-var Scheduler_type = &sScheduler_type
-var Scheduler_version = &sScheduler_version
-
-var SchedulerRequest = &sSchedulerRequest
-var SchedulerRequest_type = &sSchedulerRequest_type
-var SchedulerRequest_version = &sSchedulerRequest_version
-
-var SchedulerType = &sSchedulerType
-var SchedulerType_SLURM = &sSchedulerType_SLURM
-
-var ScriptCachingPolicy = &sScriptCachingPolicy
-var ScriptCachingPolicy_CACHE_ONCE = &sScriptCachingPolicy_CACHE_ONCE
-var ScriptCachingPolicy_REFRESH_ON_REBOOT = &sScriptCachingPolicy_REFRESH_ON_REBOOT
-
-var ScriptSource = &sScriptSource
-var ScriptSource_scriptLocation = &sScriptSource_scriptLocation
-var ScriptSource_s3VersionId = &sScriptSource_s3VersionId
-var ScriptSource_checksum = &sScriptSource_checksum
-
-var _SecurityGroupId = &s_SecurityGroupId
-
-var _SecurityGroupIdList = &s_SecurityGroupIdList
-var _SecurityGroupIdList_member = &s_SecurityGroupIdList_member
-
-var _SecurityGroupIdListOrEmpty = &s_SecurityGroupIdListOrEmpty
-var _SecurityGroupIdListOrEmpty_member = &s_SecurityGroupIdListOrEmpty_member
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
-
-var _SharedSecret = &s_SharedSecret
-
-var Size = &sSize
-var Size_SMALL = &sSize_SMALL
-var Size_MEDIUM = &sSize_MEDIUM
-var Size_LARGE = &sSize_LARGE
-
-var SlurmAuthKey = &sSlurmAuthKey
-var SlurmAuthKey_secretArn = &sSlurmAuthKey_secretArn
-var SlurmAuthKey_secretVersion = &sSlurmAuthKey_secretVersion
-
-var SlurmCustomSetting = &sSlurmCustomSetting
-var SlurmCustomSetting_parameterName = &sSlurmCustomSetting_parameterName
-var SlurmCustomSetting_parameterValue = &sSlurmCustomSetting_parameterValue
-
-var _SlurmCustomSettings = &s_SlurmCustomSettings
-var _SlurmCustomSettings_member = &s_SlurmCustomSettings_member
-
-var SlurmdbdCustomSetting = &sSlurmdbdCustomSetting
-var SlurmdbdCustomSetting_parameterName = &sSlurmdbdCustomSetting_parameterName
-var SlurmdbdCustomSetting_parameterValue = &sSlurmdbdCustomSetting_parameterValue
-
-var _SlurmdbdCustomSettings = &s_SlurmdbdCustomSettings
-var _SlurmdbdCustomSettings_member = &s_SlurmdbdCustomSettings_member
-
-var SlurmRest = &sSlurmRest
-var SlurmRest_mode = &sSlurmRest_mode
-
-var SlurmRestMode = &sSlurmRestMode
-var SlurmRestMode_STANDARD = &sSlurmRestMode_STANDARD
-var SlurmRestMode_NONE = &sSlurmRestMode_NONE
-
-var SlurmRestRequest = &sSlurmRestRequest
-var SlurmRestRequest_mode = &sSlurmRestRequest_mode
-
-var SpotAllocationStrategy = &sSpotAllocationStrategy
-var SpotAllocationStrategy_LOWEST_PRICE = &sSpotAllocationStrategy_LOWEST_PRICE
-var SpotAllocationStrategy_CAPACITY_OPTIMIZED = &sSpotAllocationStrategy_CAPACITY_OPTIMIZED
-var SpotAllocationStrategy_PRICE_CAPACITY_OPTIMIZED = &sSpotAllocationStrategy_PRICE_CAPACITY_OPTIMIZED
-
-var SpotOptions = &sSpotOptions
-var SpotOptions_allocationStrategy = &sSpotOptions_allocationStrategy
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var _SubnetId = &s_SubnetId
-
-var _SubnetIdList = &s_SubnetIdList
-var _SubnetIdList_member = &s_SubnetIdList_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
-
-var UpdateAccountingRequest = &sUpdateAccountingRequest
-var UpdateAccountingRequest_defaultPurgeTimeInDays = &sUpdateAccountingRequest_defaultPurgeTimeInDays
-var UpdateAccountingRequest_mode = &sUpdateAccountingRequest_mode
-
-var UpdateClusterSlurmConfigurationRequest = &sUpdateClusterSlurmConfigurationRequest
-var UpdateClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds = &sUpdateClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds
-var UpdateClusterSlurmConfigurationRequest_slurmCustomSettings = &sUpdateClusterSlurmConfigurationRequest_slurmCustomSettings
-var UpdateClusterSlurmConfigurationRequest_slurmdbdCustomSettings = &sUpdateClusterSlurmConfigurationRequest_slurmdbdCustomSettings
-var UpdateClusterSlurmConfigurationRequest_cgroupCustomSettings = &sUpdateClusterSlurmConfigurationRequest_cgroupCustomSettings
-var UpdateClusterSlurmConfigurationRequest_jobSubmitPlugins = &sUpdateClusterSlurmConfigurationRequest_jobSubmitPlugins
-var UpdateClusterSlurmConfigurationRequest_accounting = &sUpdateClusterSlurmConfigurationRequest_accounting
-var UpdateClusterSlurmConfigurationRequest_slurmRest = &sUpdateClusterSlurmConfigurationRequest_slurmRest
-
-var UpdateComputeNodeGroupSlurmConfigurationRequest = &sUpdateComputeNodeGroupSlurmConfigurationRequest
-var UpdateComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds = &sUpdateComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds
-var UpdateComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings = &sUpdateComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings
-var UpdateComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings = &sUpdateComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings
-
-var UpdateInstanceHealthChecksRequest = &sUpdateInstanceHealthChecksRequest
-var UpdateInstanceHealthChecksRequest_healthMonitoring = &sUpdateInstanceHealthChecksRequest_healthMonitoring
-var UpdateInstanceHealthChecksRequest_deepHealthChecks = &sUpdateInstanceHealthChecksRequest_deepHealthChecks
-
-var UpdateNodeLifecycleActionsRequest = &sUpdateNodeLifecycleActionsRequest
-var UpdateNodeLifecycleActionsRequest_stages = &sUpdateNodeLifecycleActionsRequest_stages
-var UpdateNodeLifecycleActionsRequest_scriptCachingPolicy = &sUpdateNodeLifecycleActionsRequest_scriptCachingPolicy
-
-var UpdateQueueSlurmConfigurationRequest = &sUpdateQueueSlurmConfigurationRequest
-var UpdateQueueSlurmConfigurationRequest_slurmCustomSettings = &sUpdateQueueSlurmConfigurationRequest_slurmCustomSettings
-
-var UpdateSchedulerRequest = &sUpdateSchedulerRequest
-var UpdateSchedulerRequest_version = &sUpdateSchedulerRequest_version
-
-var UpdateSlurmRestRequest = &sUpdateSlurmRestRequest
-var UpdateSlurmRestRequest_mode = &sUpdateSlurmRestRequest_mode
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
-var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var CreateClusterRequest = &sCreateClusterRequest
-var CreateClusterRequest_clusterName = &sCreateClusterRequest_clusterName
-var CreateClusterRequest_scheduler = &sCreateClusterRequest_scheduler
-var CreateClusterRequest_size = &sCreateClusterRequest_size
-var CreateClusterRequest_networking = &sCreateClusterRequest_networking
-var CreateClusterRequest_slurmConfiguration = &sCreateClusterRequest_slurmConfiguration
-var CreateClusterRequest_clientToken = &sCreateClusterRequest_clientToken
-var CreateClusterRequest_tags = &sCreateClusterRequest_tags
-
-var CreateClusterResponse = &sCreateClusterResponse
-var CreateClusterResponse_cluster = &sCreateClusterResponse_cluster
-
-var CreateComputeNodeGroupRequest = &sCreateComputeNodeGroupRequest
-var CreateComputeNodeGroupRequest_amiId = &sCreateComputeNodeGroupRequest_amiId
-var CreateComputeNodeGroupRequest_securityGroupIds = &sCreateComputeNodeGroupRequest_securityGroupIds
-var CreateComputeNodeGroupRequest_sshKeyName = &sCreateComputeNodeGroupRequest_sshKeyName
-var CreateComputeNodeGroupRequest_clusterIdentifier = &sCreateComputeNodeGroupRequest_clusterIdentifier
-var CreateComputeNodeGroupRequest_computeNodeGroupName = &sCreateComputeNodeGroupRequest_computeNodeGroupName
-var CreateComputeNodeGroupRequest_subnetIds = &sCreateComputeNodeGroupRequest_subnetIds
-var CreateComputeNodeGroupRequest_purchaseOption = &sCreateComputeNodeGroupRequest_purchaseOption
-var CreateComputeNodeGroupRequest_launchTemplateMode = &sCreateComputeNodeGroupRequest_launchTemplateMode
-var CreateComputeNodeGroupRequest_customLaunchTemplate = &sCreateComputeNodeGroupRequest_customLaunchTemplate
-var CreateComputeNodeGroupRequest_iamInstanceProfileArn = &sCreateComputeNodeGroupRequest_iamInstanceProfileArn
-var CreateComputeNodeGroupRequest_scalingConfiguration = &sCreateComputeNodeGroupRequest_scalingConfiguration
-var CreateComputeNodeGroupRequest_instanceConfigs = &sCreateComputeNodeGroupRequest_instanceConfigs
-var CreateComputeNodeGroupRequest_spotOptions = &sCreateComputeNodeGroupRequest_spotOptions
-var CreateComputeNodeGroupRequest_slurmConfiguration = &sCreateComputeNodeGroupRequest_slurmConfiguration
-var CreateComputeNodeGroupRequest_nodeLifecycleActions = &sCreateComputeNodeGroupRequest_nodeLifecycleActions
-var CreateComputeNodeGroupRequest_instanceHealthChecks = &sCreateComputeNodeGroupRequest_instanceHealthChecks
-var CreateComputeNodeGroupRequest_clientToken = &sCreateComputeNodeGroupRequest_clientToken
-var CreateComputeNodeGroupRequest_tags = &sCreateComputeNodeGroupRequest_tags
-
-var CreateComputeNodeGroupResponse = &sCreateComputeNodeGroupResponse
-var CreateComputeNodeGroupResponse_computeNodeGroup = &sCreateComputeNodeGroupResponse_computeNodeGroup
-
-var CreateQueueRequest = &sCreateQueueRequest
-var CreateQueueRequest_clusterIdentifier = &sCreateQueueRequest_clusterIdentifier
-var CreateQueueRequest_queueName = &sCreateQueueRequest_queueName
-var CreateQueueRequest_computeNodeGroupConfigurations = &sCreateQueueRequest_computeNodeGroupConfigurations
-var CreateQueueRequest_slurmConfiguration = &sCreateQueueRequest_slurmConfiguration
-var CreateQueueRequest_clientToken = &sCreateQueueRequest_clientToken
-var CreateQueueRequest_tags = &sCreateQueueRequest_tags
-
-var CreateQueueResponse = &sCreateQueueResponse
-var CreateQueueResponse_queue = &sCreateQueueResponse_queue
-
-var DeleteClusterRequest = &sDeleteClusterRequest
-var DeleteClusterRequest_clusterIdentifier = &sDeleteClusterRequest_clusterIdentifier
-var DeleteClusterRequest_clientToken = &sDeleteClusterRequest_clientToken
-
-var DeleteClusterResponse = &sDeleteClusterResponse
-
-var DeleteComputeNodeGroupRequest = &sDeleteComputeNodeGroupRequest
-var DeleteComputeNodeGroupRequest_clusterIdentifier = &sDeleteComputeNodeGroupRequest_clusterIdentifier
-var DeleteComputeNodeGroupRequest_computeNodeGroupIdentifier = &sDeleteComputeNodeGroupRequest_computeNodeGroupIdentifier
-var DeleteComputeNodeGroupRequest_clientToken = &sDeleteComputeNodeGroupRequest_clientToken
-
-var DeleteComputeNodeGroupResponse = &sDeleteComputeNodeGroupResponse
-
-var DeleteQueueRequest = &sDeleteQueueRequest
-var DeleteQueueRequest_clusterIdentifier = &sDeleteQueueRequest_clusterIdentifier
-var DeleteQueueRequest_queueIdentifier = &sDeleteQueueRequest_queueIdentifier
-var DeleteQueueRequest_clientToken = &sDeleteQueueRequest_clientToken
-
-var DeleteQueueResponse = &sDeleteQueueResponse
-
-var GetClusterRequest = &sGetClusterRequest
-var GetClusterRequest_clusterIdentifier = &sGetClusterRequest_clusterIdentifier
-
-var GetClusterResponse = &sGetClusterResponse
-var GetClusterResponse_cluster = &sGetClusterResponse_cluster
-
-var GetComputeNodeGroupRequest = &sGetComputeNodeGroupRequest
-var GetComputeNodeGroupRequest_clusterIdentifier = &sGetComputeNodeGroupRequest_clusterIdentifier
-var GetComputeNodeGroupRequest_computeNodeGroupIdentifier = &sGetComputeNodeGroupRequest_computeNodeGroupIdentifier
-
-var GetComputeNodeGroupResponse = &sGetComputeNodeGroupResponse
-var GetComputeNodeGroupResponse_computeNodeGroup = &sGetComputeNodeGroupResponse_computeNodeGroup
-
-var GetQueueRequest = &sGetQueueRequest
-var GetQueueRequest_clusterIdentifier = &sGetQueueRequest_clusterIdentifier
-var GetQueueRequest_queueIdentifier = &sGetQueueRequest_queueIdentifier
-
-var GetQueueResponse = &sGetQueueResponse
-var GetQueueResponse_queue = &sGetQueueResponse_queue
-
-var ListClustersRequest = &sListClustersRequest
-var ListClustersRequest_nextToken = &sListClustersRequest_nextToken
-var ListClustersRequest_maxResults = &sListClustersRequest_maxResults
-
-var ListClustersResponse = &sListClustersResponse
-var ListClustersResponse_clusters = &sListClustersResponse_clusters
-var ListClustersResponse_nextToken = &sListClustersResponse_nextToken
-
-var ListComputeNodeGroupsRequest = &sListComputeNodeGroupsRequest
-var ListComputeNodeGroupsRequest_clusterIdentifier = &sListComputeNodeGroupsRequest_clusterIdentifier
-var ListComputeNodeGroupsRequest_nextToken = &sListComputeNodeGroupsRequest_nextToken
-var ListComputeNodeGroupsRequest_maxResults = &sListComputeNodeGroupsRequest_maxResults
-
-var ListComputeNodeGroupsResponse = &sListComputeNodeGroupsResponse
-var ListComputeNodeGroupsResponse_computeNodeGroups = &sListComputeNodeGroupsResponse_computeNodeGroups
-var ListComputeNodeGroupsResponse_nextToken = &sListComputeNodeGroupsResponse_nextToken
-
-var ListQueuesRequest = &sListQueuesRequest
-var ListQueuesRequest_clusterIdentifier = &sListQueuesRequest_clusterIdentifier
-var ListQueuesRequest_nextToken = &sListQueuesRequest_nextToken
-var ListQueuesRequest_maxResults = &sListQueuesRequest_maxResults
-
-var ListQueuesResponse = &sListQueuesResponse
-var ListQueuesResponse_queues = &sListQueuesResponse_queues
-var ListQueuesResponse_nextToken = &sListQueuesResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var RegisterComputeNodeGroupInstanceRequest = &sRegisterComputeNodeGroupInstanceRequest
-var RegisterComputeNodeGroupInstanceRequest_clusterIdentifier = &sRegisterComputeNodeGroupInstanceRequest_clusterIdentifier
-var RegisterComputeNodeGroupInstanceRequest_bootstrapId = &sRegisterComputeNodeGroupInstanceRequest_bootstrapId
-
-var RegisterComputeNodeGroupInstanceResponse = &sRegisterComputeNodeGroupInstanceResponse
-var RegisterComputeNodeGroupInstanceResponse_nodeID = &sRegisterComputeNodeGroupInstanceResponse_nodeID
-var RegisterComputeNodeGroupInstanceResponse_sharedSecret = &sRegisterComputeNodeGroupInstanceResponse_sharedSecret
-var RegisterComputeNodeGroupInstanceResponse_endpoints = &sRegisterComputeNodeGroupInstanceResponse_endpoints
-var RegisterComputeNodeGroupInstanceResponse_clusterName = &sRegisterComputeNodeGroupInstanceResponse_clusterName
-var RegisterComputeNodeGroupInstanceResponse_computeNodeGroupId = &sRegisterComputeNodeGroupInstanceResponse_computeNodeGroupId
-var RegisterComputeNodeGroupInstanceResponse_computeNodeGroupName = &sRegisterComputeNodeGroupInstanceResponse_computeNodeGroupName
-var RegisterComputeNodeGroupInstanceResponse_nodeLifecycleActions = &sRegisterComputeNodeGroupInstanceResponse_nodeLifecycleActions
-var RegisterComputeNodeGroupInstanceResponse_schedulerVersion = &sRegisterComputeNodeGroupInstanceResponse_schedulerVersion
-var RegisterComputeNodeGroupInstanceResponse_instanceHealthChecks = &sRegisterComputeNodeGroupInstanceResponse_instanceHealthChecks
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateClusterRequest = &sUpdateClusterRequest
-var UpdateClusterRequest_clusterIdentifier = &sUpdateClusterRequest_clusterIdentifier
-var UpdateClusterRequest_clientToken = &sUpdateClusterRequest_clientToken
-var UpdateClusterRequest_slurmConfiguration = &sUpdateClusterRequest_slurmConfiguration
-var UpdateClusterRequest_scheduler = &sUpdateClusterRequest_scheduler
-
-var UpdateClusterResponse = &sUpdateClusterResponse
-var UpdateClusterResponse_cluster = &sUpdateClusterResponse_cluster
-
-var UpdateComputeNodeGroupRequest = &sUpdateComputeNodeGroupRequest
-var UpdateComputeNodeGroupRequest_amiId = &sUpdateComputeNodeGroupRequest_amiId
-var UpdateComputeNodeGroupRequest_securityGroupIds = &sUpdateComputeNodeGroupRequest_securityGroupIds
-var UpdateComputeNodeGroupRequest_sshKeyName = &sUpdateComputeNodeGroupRequest_sshKeyName
-var UpdateComputeNodeGroupRequest_clusterIdentifier = &sUpdateComputeNodeGroupRequest_clusterIdentifier
-var UpdateComputeNodeGroupRequest_computeNodeGroupIdentifier = &sUpdateComputeNodeGroupRequest_computeNodeGroupIdentifier
-var UpdateComputeNodeGroupRequest_subnetIds = &sUpdateComputeNodeGroupRequest_subnetIds
-var UpdateComputeNodeGroupRequest_launchTemplateMode = &sUpdateComputeNodeGroupRequest_launchTemplateMode
-var UpdateComputeNodeGroupRequest_customLaunchTemplate = &sUpdateComputeNodeGroupRequest_customLaunchTemplate
-var UpdateComputeNodeGroupRequest_purchaseOption = &sUpdateComputeNodeGroupRequest_purchaseOption
-var UpdateComputeNodeGroupRequest_spotOptions = &sUpdateComputeNodeGroupRequest_spotOptions
-var UpdateComputeNodeGroupRequest_scalingConfiguration = &sUpdateComputeNodeGroupRequest_scalingConfiguration
-var UpdateComputeNodeGroupRequest_iamInstanceProfileArn = &sUpdateComputeNodeGroupRequest_iamInstanceProfileArn
-var UpdateComputeNodeGroupRequest_slurmConfiguration = &sUpdateComputeNodeGroupRequest_slurmConfiguration
-var UpdateComputeNodeGroupRequest_nodeLifecycleActions = &sUpdateComputeNodeGroupRequest_nodeLifecycleActions
-var UpdateComputeNodeGroupRequest_instanceHealthChecks = &sUpdateComputeNodeGroupRequest_instanceHealthChecks
-var UpdateComputeNodeGroupRequest_clientToken = &sUpdateComputeNodeGroupRequest_clientToken
-
-var UpdateComputeNodeGroupResponse = &sUpdateComputeNodeGroupResponse
-var UpdateComputeNodeGroupResponse_computeNodeGroup = &sUpdateComputeNodeGroupResponse_computeNodeGroup
-
-var UpdateQueueRequest = &sUpdateQueueRequest
-var UpdateQueueRequest_clusterIdentifier = &sUpdateQueueRequest_clusterIdentifier
-var UpdateQueueRequest_queueIdentifier = &sUpdateQueueRequest_queueIdentifier
-var UpdateQueueRequest_computeNodeGroupConfigurations = &sUpdateQueueRequest_computeNodeGroupConfigurations
-var UpdateQueueRequest_slurmConfiguration = &sUpdateQueueRequest_slurmConfiguration
-var UpdateQueueRequest_clientToken = &sUpdateQueueRequest_clientToken
-
-var UpdateQueueResponse = &sUpdateQueueResponse
-var UpdateQueueResponse_queue = &sUpdateQueueResponse_queue
-
-var AWSParallelComputingService = &smithy.ServiceSchema{Schema: &s_AWSParallelComputingService, Version: "2023-02-10"}
+var sy86I = s(&iy86I, nil, nil, kO, &ey86I)
+var s4DEj = s(&i4DEj, nil, nil, kO, &e4DEj)
+var spKcK = s(&ipKcK, nil, nil, kO, &epKcK)
+var si9AT = s(&ii9AT, nil, nil, kO, &ei9AT)
+var seMON = s(&ieMON, nil, nil, kO, &eeMON)
+var sYuqA = s(&iYuqA, nil, nil, kO, &eYuqA)
+var s9Zmw = s(&i9Zmw, nil, nil, kO, &e9Zmw)
+var s7L2W = s(&i7L2W, nil, nil, kO, &e7L2W)
+var snoDp = s(&inoDp, nil, nil, kO, &enoDp)
+var sJ7zQ = s(&iJ7zQ, nil, nil, kO, &eJ7zQ)
+var sqO2I = s(&iqO2I, nil, nil, kO, &eqO2I)
+var sMqti = s(&iMqti, nil, nil, kO, &eMqti)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sjWEw = s(&ijWEw, nil, nil, kO, &ejWEw)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sBCUA = s(&iBCUA, nil, nil, kO, &eBCUA)
+var sa5LN = s(&ia5LN, nil, nil, kO, &ea5LN)
+var sjsqC = s(&ijsqC, nil, nil, kO, &ejsqC)
+var s2Y7K = s(&i2Y7K, nil, nil, kV, &e2Y7K)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var s6jWr = s(&i6jWr, &m6jWr, nil, kT, &e6jWr)
+var sRI3J = f("defaultPurgeTimeInDays", &pInteger, nil, nil, ki, &eRI3J)
+var ssU8R = f("mode", &i35hn, &m35hn, nil, ke, &esU8R)
+var s35hn = s(&i35hn, &m35hn, nil, ke, &e35hn)
+var sg9GP = f("STANDARD", &pUnit, nil, nil, kT, &eg9GP)
+var sftbs = f("NONE", &pUnit, nil, nil, kT, &eftbs)
+var sNOam = s(&iNOam, &mNOam, nil, kT, &eNOam)
+var sBVCr = f("defaultPurgeTimeInDays", &pInteger, nil, nil, ki, &eBVCr)
+var sZO8k = f("mode", &i35hn, &m35hn, nil, ke, &eZO8k)
+var sxe8y = s(&ixe8y, nil, nil, ks, &exe8y)
+var sYuM5 = s(&iYuM5, nil, nil, ks, &eYuM5)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sQu9i = s(&iQu9i, nil, nil, ks, &eQu9i)
+var s2cL3 = s(&i2cL3, &m2cL3, nil, kT, &e2cL3)
+var sK7yG = f("parameterName", &pString, nil, nil, ks, &eK7yG)
+var soH2I = f("parameterValue", &pString, nil, nil, ks, &eoH2I)
+var s4R2d = s(&i4R2d, &m4R2d, nil, kL, &e4R2d)
+var sT84R = f("member", &i2cL3, &m2cL3, nil, kT, &eT84R)
+var sHpqn = s(&iHpqn, &mHpqn, nil, kT, &eHpqn)
+var sgZMM = f("name", &pString, nil, nil, ks, &egZMM)
+var ss13H = f("id", &pString, nil, nil, ks, &es13H)
+var sGri5 = f("arn", &pString, nil, nil, ks, &eGri5)
+var sN0to = f("status", &iJYuu, &mJYuu, nil, ke, &eN0to)
+var sAe1y = f("createdAt", &pTimestamp, nil, &t2, kt, &eAe1y)
+var stEXH = f("modifiedAt", &pTimestamp, nil, &t2, kt, &etEXH)
+var sqfYw = f("scheduler", &iNSGm, &mNSGm, nil, kT, &eqfYw)
+var sVFU8 = f("size", &ieKeN, &meKeN, nil, ke, &eVFU8)
+var sesAx = f("slurmConfiguration", &ixjwc, &mxjwc, nil, kT, &eesAx)
+var sghiX = f("networking", &iQEa4, &mQEa4, nil, kT, &eghiX)
+var sWHUJ = f("endpoints", &iuyV9, &muyV9, nil, kL, &eWHUJ)
+var sToAd = f("errorInfo", &ifaew, &mfaew, nil, kL, &eToAd)
+var skioQ = s(&ikioQ, nil, nil, ks, &ekioQ)
+var sjBpM = s(&ijBpM, &mjBpM, nil, kL, &ejBpM)
+var s2uNq = f("member", &iMPTG, &mMPTG, nil, kT, &e2uNq)
+var spQ6x = s(&ipQ6x, nil, nil, ks, &epQ6x)
+var sxjwc = s(&ixjwc, &mxjwc, nil, kT, &exjwc)
+var swygC = f("scaleDownIdleTimeInSeconds", &pInteger, nil, nil, ki, &ewygC)
+var s0OK1 = f("slurmCustomSettings", &i1GKw, &m1GKw, nil, kL, &e0OK1)
+var spZnZ = f("slurmdbdCustomSettings", &ipBxF, &mpBxF, nil, kL, &epZnZ)
+var sRey6 = f("cgroupCustomSettings", &i4R2d, &m4R2d, nil, kL, &eRey6)
+var s1xk2 = f("jobSubmitPlugins", &iLHWm, &mLHWm, nil, kL, &e1xk2)
+var stV7F = f("authKey", &is0kM, &ms0kM, nil, kT, &etV7F)
+var s8Ywt = f("jwtAuth", &iYu1x, &mYu1x, nil, kT, &e8Ywt)
+var sYez1 = f("accounting", &i6jWr, &m6jWr, nil, kT, &eYez1)
+var smMDW = f("slurmRest", &ikOWi, &mkOWi, nil, kT, &emMDW)
+var sqIYv = s(&iqIYv, &mqIYv, nil, kT, &eqIYv)
+var sT8Lt = f("scaleDownIdleTimeInSeconds", &pInteger, nil, nil, ki, &eT8Lt)
+var sJciK = f("slurmCustomSettings", &i1GKw, &m1GKw, nil, kL, &eJciK)
+var sn80G = f("slurmdbdCustomSettings", &ipBxF, &mpBxF, nil, kL, &en80G)
+var sii00 = f("cgroupCustomSettings", &i4R2d, &m4R2d, nil, kL, &eii00)
+var sbEtb = f("jobSubmitPlugins", &iLHWm, &mLHWm, nil, kL, &ebEtb)
+var su2Jt = f("accounting", &iNOam, &mNOam, nil, kT, &eu2Jt)
+var s7eOE = f("slurmRest", &izuty, &mzuty, nil, kT, &e7eOE)
+var sJYuu = s(&iJYuu, &mJYuu, nil, ke, &eJYuu)
+var sImXu = f("CREATING", &pUnit, nil, nil, kT, &eImXu)
+var svnvm = f("ACTIVE", &pUnit, nil, nil, kT, &evnvm)
+var sJb6Q = f("UPDATING", &pUnit, nil, nil, kT, &eJb6Q)
+var sev1Y = f("DELETING", &pUnit, nil, nil, kT, &eev1Y)
+var sql8y = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eql8y)
+var sfwdi = f("DELETE_FAILED", &pUnit, nil, nil, kT, &efwdi)
+var sbnDu = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &ebnDu)
+var sdtu8 = f("SUSPENDING", &pUnit, nil, nil, kT, &edtu8)
+var st9Fi = f("SUSPENDED", &pUnit, nil, nil, kT, &et9Fi)
+var shvfp = f("RESUMING", &pUnit, nil, nil, kT, &ehvfp)
+var sMPTG = s(&iMPTG, &mMPTG, nil, kT, &eMPTG)
+var ss5Ok = f("name", &pString, nil, nil, ks, &es5Ok)
+var s4cMY = f("id", &pString, nil, nil, ks, &e4cMY)
+var sfI6Z = f("arn", &pString, nil, nil, ks, &efI6Z)
+var sV25n = f("createdAt", &pTimestamp, nil, &t2, kt, &eV25n)
+var slpP7 = f("modifiedAt", &pTimestamp, nil, &t2, kt, &elpP7)
+var sw6hz = f("status", &iJYuu, &mJYuu, nil, ke, &ew6hz)
+var sm2Em = s(&im2Em, &mm2Em, nil, kT, &em2Em)
+var sBcs1 = f("amiId", &ixe8y, nil, nil, ks, &eBcs1)
+var s3maF = f("securityGroupIds", &iUtfC, &mUtfC, nil, kL, &e3maF)
+var srrVd = f("sshKeyName", &i79xM, nil, nil, ks, &errVd)
+var sT8rv = f("name", &i7jl9, nil, nil, ks, &eT8rv)
+var sCFmK = f("id", &pString, nil, nil, ks, &eCFmK)
+var syFd9 = f("arn", &pString, nil, nil, ks, &eyFd9)
+var smDWH = f("clusterId", &pString, nil, nil, ks, &emDWH)
+var sOb9Y = f("createdAt", &pTimestamp, nil, &t2, kt, &eOb9Y)
+var s275g = f("modifiedAt", &pTimestamp, nil, &t2, kt, &e275g)
+var suuX8 = f("status", &imEQi, &mmEQi, nil, ke, &euuX8)
+var sYxW8 = f("subnetIds", &ibXvG, &mbXvG, nil, kL, &eYxW8)
+var sqRPT = f("purchaseOption", &iNQBC, &mNQBC, nil, ke, &eqRPT)
+var sGuAy = f("launchTemplateMode", &ikfIP, &mkfIP, nil, ke, &eGuAy)
+var sidMW = f("customLaunchTemplate", &iU5og, &mU5og, nil, kT, &eidMW)
+var sAzkP = f("iamInstanceProfileArn", &itdx9, nil, nil, ks, &eAzkP)
+var slSVz = f("scalingConfiguration", &iJPLT, &mJPLT, nil, kT, &elSVz)
+var sjFpn = f("instanceConfigs", &ioo4W, &moo4W, nil, kL, &ejFpn)
+var sl8dn = f("spotOptions", &iXyQV, &mXyQV, nil, kT, &el8dn)
+var smaTd = f("slurmConfiguration", &iKB8T, &mKB8T, nil, kT, &emaTd)
+var sDDFp = f("nodeLifecycleActions", &iFrBo, &mFrBo, nil, kT, &eDDFp)
+var s27Kt = f("instanceHealthChecks", &ioecI, &moecI, nil, kT, &e27Kt)
+var suhUO = f("errorInfo", &ifaew, &mfaew, nil, kL, &euhUO)
+var s88Se = s(&i88Se, &m88Se, nil, kT, &e88Se)
+var sN6LP = f("computeNodeGroupId", &pString, nil, nil, ks, &eN6LP)
+var sJNG6 = s(&iJNG6, &mJNG6, nil, kL, &eJNG6)
+var suz8V = f("member", &i88Se, &m88Se, nil, kT, &euz8V)
+var slq0o = s(&ilq0o, nil, nil, ks, &elq0o)
+var soPQx = s(&ioPQx, &moPQx, nil, kL, &eoPQx)
+var sHkeU = f("member", &iruWw, &mruWw, nil, kT, &eHkeU)
+var s7jl9 = s(&i7jl9, nil, nil, ks, &e7jl9)
+var sKB8T = s(&iKB8T, &mKB8T, nil, kT, &eKB8T)
+var s59hC = f("scaleDownIdleTimeInSeconds", &pInteger, nil, nil, ki, &e59hC)
+var scI5o = f("slurmCustomSettings", &i1GKw, &m1GKw, nil, kL, &ecI5o)
+var sYxvH = f("gresCustomSettings", &i3yci, &m3yci, nil, kL, &eYxvH)
+var sKTi5 = s(&iKTi5, &mKTi5, nil, kT, &eKTi5)
+var smeyP = f("scaleDownIdleTimeInSeconds", &pInteger, nil, nil, ki, &emeyP)
+var ssrJW = f("slurmCustomSettings", &i1GKw, &m1GKw, nil, kL, &esrJW)
+var svh3v = f("gresCustomSettings", &i3yci, &m3yci, nil, kL, &evh3v)
+var smEQi = s(&imEQi, &mmEQi, nil, ke, &emEQi)
+var swOKd = f("CREATING", &pUnit, nil, nil, kT, &ewOKd)
+var swLDw = f("ACTIVE", &pUnit, nil, nil, kT, &ewLDw)
+var sozUO = f("UPDATING", &pUnit, nil, nil, kT, &eozUO)
+var sstc7 = f("DELETING", &pUnit, nil, nil, kT, &estc7)
+var sAODE = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eAODE)
+var s7m0i = f("DELETE_FAILED", &pUnit, nil, nil, kT, &e7m0i)
+var ssZhi = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &esZhi)
+var suplV = f("DELETED", &pUnit, nil, nil, kT, &euplV)
+var sVFOu = f("SUSPENDING", &pUnit, nil, nil, kT, &eVFOu)
+var s49wO = f("SUSPENDED", &pUnit, nil, nil, kT, &e49wO)
+var scJ7P = f("RESUMING", &pUnit, nil, nil, kT, &ecJ7P)
+var sruWw = s(&iruWw, &mruWw, nil, kT, &eruWw)
+var sUen0 = f("name", &i7jl9, nil, nil, ks, &eUen0)
+var sIDnm = f("id", &pString, nil, nil, ks, &eIDnm)
+var sXEgl = f("arn", &pString, nil, nil, ks, &eXEgl)
+var sRGL0 = f("clusterId", &pString, nil, nil, ks, &eRGL0)
+var sGP3r = f("createdAt", &pTimestamp, nil, &t2, kt, &eGP3r)
+var sXfnb = f("modifiedAt", &pTimestamp, nil, &t2, kt, &eXfnb)
+var s4K7B = f("status", &imEQi, &mmEQi, nil, ke, &e4K7B)
+var srXRE = s(&irXRE, &mrXRE, &t3, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sU5og = s(&iU5og, &mU5og, nil, kT, &eU5og)
+var sENjF = f("id", &pString, nil, nil, ks, &eENjF)
+var s7S9A = f("version", &pString, nil, nil, ks, &e7S9A)
+var sGtWq = s(&iGtWq, &mGtWq, nil, kT, &eGtWq)
+var sODiX = f("profile", &iHXyZ, &mHXyZ, nil, ke, &eODiX)
+var sJynC = f("repairAction", &iWmLL, &mWmLL, nil, ke, &eJynC)
+var sHXyZ = s(&iHXyZ, &mHXyZ, nil, ke, &eHXyZ)
+var sNOa6 = f("NONE", &pUnit, nil, nil, kT, &eNOa6)
+var sjsr3 = f("QUICK", &pUnit, nil, nil, kT, &ejsr3)
+var sObcQ = f("MEDIUM", &pUnit, nil, nil, kT, &eObcQ)
+var sTXMl = f("LONG", &pUnit, nil, nil, kT, &eTXMl)
+var sWmLL = s(&iWmLL, &mWmLL, nil, ke, &eWmLL)
+var sLrPM = f("AUTO", &pUnit, nil, nil, kT, &eLrPM)
+var sUxGE = f("REPLACE", &pUnit, nil, nil, kT, &eUxGE)
+var sivBD = f("ISOLATE", &pUnit, nil, nil, kT, &eivBD)
+var srst0 = f("NONE", &pUnit, nil, nil, kT, &erst0)
+var sJJpQ = s(&iJJpQ, &mJJpQ, nil, kT, &eJJpQ)
+var srmgd = f("onStart", &iGtWq, &mGtWq, nil, kT, &ermgd)
+var si5Yq = s(&ii5Yq, &mi5Yq, nil, kT, &ei5Yq)
+var sCh2M = f("type", &iRWh6, &mRWh6, nil, ke, &eCh2M)
+var sZqwv = f("privateIpAddress", &pString, nil, nil, ks, &eZqwv)
+var sfxf7 = f("publicIpAddress", &pString, nil, nil, ks, &efxf7)
+var sfIEr = f("ipv6Address", &pString, nil, nil, ks, &efIEr)
+var sdgHf = f("port", &pString, nil, nil, ks, &edgHf)
+var suyV9 = s(&iuyV9, &muyV9, nil, kL, &euyV9)
+var smFjM = f("member", &ii5Yq, &mi5Yq, nil, kT, &emFjM)
+var sRWh6 = s(&iRWh6, &mRWh6, nil, ke, &eRWh6)
+var sUAhE = f("SLURMCTLD", &pUnit, nil, nil, kT, &eUAhE)
+var sQxj4 = f("SLURMDBD", &pUnit, nil, nil, kT, &eQxj4)
+var sZrkq = f("SLURMRESTD", &pUnit, nil, nil, kT, &eZrkq)
+var sRlQU = s(&iRlQU, &mRlQU, nil, kT, &eRlQU)
+var su0TT = f("code", &pString, nil, nil, ks, &eu0TT)
+var sqIh9 = f("message", &pString, nil, nil, ks, &eqIh9)
+var sfaew = s(&ifaew, &mfaew, nil, kL, &efaew)
+var s9fLv = f("member", &iRlQU, &mRlQU, nil, kT, &e9fLv)
+var s3Gts = s(&i3Gts, &m3Gts, nil, ke, &e3Gts)
+var spFV0 = f("FIRST_BOOT_ONLY", &pUnit, nil, nil, kT, &epFV0)
+var sJXsi = f("EVERY_BOOT", &pUnit, nil, nil, kT, &eJXsi)
+var sXMTl = s(&iXMTl, &mXMTl, nil, kM, &eXMTl)
+var sY7uL = f("key", &pString, nil, nil, ks, &eY7uL)
+var s7Axz = f("value", &pString, nil, nil, ks, &e7Axz)
+var s3yci = s(&i3yci, &m3yci, nil, kL, &e3yci)
+var soara = f("member", &iXMTl, &mXMTl, nil, kM, &eoara)
+var sf632 = s(&if632, &mf632, nil, kT, &ef632)
+var sK7xZ = f("mode", &itnB4, &mtnB4, nil, ke, &eK7xZ)
+var stqet = f("repairAction", &ihyCS, &mhyCS, nil, ke, &etqet)
+var stnB4 = s(&itnB4, &mtnB4, nil, ke, &etnB4)
+var s1lOc = f("NONE", &pUnit, nil, nil, kT, &e1lOc)
+var s8Po0 = f("STANDARD", &pUnit, nil, nil, kT, &e8Po0)
+var shyCS = s(&ihyCS, &mhyCS, nil, ke, &ehyCS)
+var s5npb = f("AUTO", &pUnit, nil, nil, kT, &e5npb)
+var sAxaK = f("REPLACE", &pUnit, nil, nil, kT, &eAxaK)
+var sodu1 = f("ISOLATE", &pUnit, nil, nil, kT, &eodu1)
+var sMwEi = f("NONE", &pUnit, nil, nil, kT, &eMwEi)
+var sO2wU = s(&iO2wU, &mO2wU, nil, kT, &eO2wU)
+var ssIi8 = f("instanceType", &pString, nil, nil, ks, &esIi8)
+var soecI = s(&ioecI, &moecI, nil, kT, &eoecI)
+var sUnSO = f("healthMonitoring", &if632, &mf632, nil, kT, &eUnSO)
+var sShTe = f("deepHealthChecks", &iJJpQ, &mJJpQ, nil, kT, &eShTe)
+var srt2X = s(&irt2X, &mrt2X, nil, kT, &ert2X)
+var s0DH0 = f("healthMonitoring", &if632, &mf632, nil, kT, &e0DH0)
+var sbwwz = f("deepHealthChecks", &iJJpQ, &mJJpQ, nil, kT, &ebwwz)
+var soo4W = s(&ioo4W, &moo4W, nil, kL, &eoo4W)
+var s8beU = f("member", &iO2wU, &mO2wU, nil, kT, &e8beU)
+var stdx9 = s(&itdx9, nil, nil, ks, &etdx9)
+var sw1MU = s(&iw1MU, &mw1MU, &t4, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sVLSG = s(&iVLSG, &mVLSG, nil, kT, &eVLSG)
+var s6aTW = f("name", &pString, nil, nil, ks, &e6aTW)
+var s1RQe = f("type", &i9VBo, &m9VBo, nil, ke, &e1RQe)
+var snCPE = f("scriptSource", &ikR5N, &mkR5N, nil, kT, &enCPE)
+var sLHWm = s(&iLHWm, &mLHWm, nil, kL, &eLHWm)
+var s79O3 = f("member", &iVLSG, &mVLSG, nil, kT, &e79O3)
+var s9VBo = s(&i9VBo, &m9VBo, nil, ke, &e9VBo)
+var sWHPj = f("STARLARK", &pUnit, nil, nil, kT, &eWHPj)
+var skR5N = s(&ikR5N, &mkR5N, nil, kT, &ekR5N)
+var ssGhu = f("scriptLocation", &pString, nil, nil, ks, &esGhu)
+var sITOO = f("s3VersionId", &pString, nil, nil, ks, &eITOO)
+var swszQ = f("checksum", &pString, nil, nil, ks, &ewszQ)
+var sYu1x = s(&iYu1x, &mYu1x, nil, kT, &eYu1x)
+var soiIy = f("jwtKey", &ifnIc, &mfnIc, nil, kT, &eoiIy)
+var sfnIc = s(&ifnIc, &mfnIc, nil, kT, &efnIc)
+var sdugs = f("secretArn", &pString, nil, nil, ks, &edugs)
+var sBl74 = f("secretVersion", &pString, nil, nil, ks, &eBl74)
+var s79xM = s(&i79xM, nil, nil, ks, &e79xM)
+var s4HJN = s(&i4HJN, nil, nil, ks, &e4HJN)
+var skfIP = s(&ikfIP, &mkfIP, nil, ke, &ekfIP)
+var s2QFR = f("CUSTOM", &pUnit, nil, nil, kT, &e2QFR)
+var sagUQ = f("MANAGED", &pUnit, nil, nil, kT, &eagUQ)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sQEa4 = s(&iQEa4, &mQEa4, nil, kT, &eQEa4)
+var sJsOA = f("subnetIds", &ibXvG, &mbXvG, nil, kL, &eJsOA)
+var sKtvF = f("securityGroupIds", &iUtfC, &mUtfC, nil, kL, &eKtvF)
+var sMxNx = f("networkType", &iK960, &mK960, nil, ke, &eMxNx)
+var s2oSn = s(&i2oSn, &m2oSn, nil, kT, &e2oSn)
+var s46qO = f("subnetIds", &ibXvG, &mbXvG, nil, kL, &e46qO)
+var sQlvO = f("securityGroupIds", &iUtfC, &mUtfC, nil, kL, &eQlvO)
+var sHShH = f("networkType", &iK960, &mK960, nil, ke, &eHShH)
+var sK960 = s(&iK960, &mK960, nil, ke, &eK960)
+var sZAI1 = f("IPV4", &pUnit, nil, nil, kT, &eZAI1)
+var sw53F = f("IPV6", &pUnit, nil, nil, kT, &ew53F)
+var sFrBo = s(&iFrBo, &mFrBo, nil, kT, &eFrBo)
+var sXYIz = f("stages", &indjs, &mndjs, nil, kT, &eXYIz)
+var s5TO0 = f("scriptCachingPolicy", &ikV9o, &mkV9o, nil, ke, &e5TO0)
+var syit9 = s(&iyit9, &myit9, nil, kT, &eyit9)
+var sTz19 = f("stages", &indjs, &mndjs, nil, kT, &eTz19)
+var sWr0M = f("scriptCachingPolicy", &ikV9o, &mkV9o, nil, ke, &eWr0M)
+var sW1Kj = s(&iW1Kj, &mW1Kj, nil, kT, &eW1Kj)
+var s4lLN = f("name", &pString, nil, nil, ks, &e4lLN)
+var svtUs = f("scriptSource", &i0Uck, &m0Uck, nil, kT, &evtUs)
+var sKspb = f("arguments", &itIoz, &mtIoz, nil, kL, &eKspb)
+var sDCP1 = f("onError", &i3i7Z, &m3i7Z, nil, ke, &eDCP1)
+var sIrRV = f("executionPolicy", &i3Gts, &m3Gts, nil, ke, &eIrRV)
+var smQ1w = s(&imQ1w, nil, nil, ks, &emQ1w)
+var stIoz = s(&itIoz, &mtIoz, nil, kL, &etIoz)
+var svg9t = f("member", &imQ1w, nil, nil, ks, &evg9t)
+var sgt9r = s(&igt9r, &mgt9r, nil, kL, &egt9r)
+var s9wPD = f("member", &iW1Kj, &mW1Kj, nil, kT, &e9wPD)
+var sndjs = s(&indjs, &mndjs, nil, kT, &endjs)
+var sIqpq = f("nodeBootstrapped", &igt9r, &mgt9r, nil, kL, &eIqpq)
+var sVs7M = f("nodeReady", &igt9r, &mgt9r, nil, kL, &eVs7M)
+var s3i7Z = s(&i3i7Z, &m3i7Z, nil, ke, &e3i7Z)
+var sAKYm = f("TERMINATE", &pUnit, nil, nil, kT, &eAKYm)
+var shOsu = f("STOP_SEQUENCE", &pUnit, nil, nil, kT, &ehOsu)
+var siRKQ = f("CONTINUE", &pUnit, nil, nil, kT, &eiRKQ)
+var sNQBC = s(&iNQBC, &mNQBC, nil, ke, &eNQBC)
+var sP5WN = f("ONDEMAND", &pUnit, nil, nil, kT, &eP5WN)
+var sczZ7 = f("SPOT", &pUnit, nil, nil, kT, &eczZ7)
+var sBulH = f("CAPACITY_BLOCK", &pUnit, nil, nil, kT, &eBulH)
+var sqQqm = f("INTERRUPTIBLE_CAPACITY_RESERVATION", &pUnit, nil, nil, kT, &eqQqm)
+var s6V3E = s(&i6V3E, &m6V3E, nil, kT, &e6V3E)
+var siZan = f("name", &inNIa, nil, nil, ks, &eiZan)
+var sGBdb = f("id", &pString, nil, nil, ks, &eGBdb)
+var syg9t = f("arn", &pString, nil, nil, ks, &eyg9t)
+var sDiRB = f("clusterId", &pString, nil, nil, ks, &eDiRB)
+var sW5qb = f("createdAt", &pTimestamp, nil, &t2, kt, &eW5qb)
+var sDd4t = f("modifiedAt", &pTimestamp, nil, &t2, kt, &eDd4t)
+var spJTA = f("status", &iTJT5, &mTJT5, nil, ke, &epJTA)
+var svJUM = f("computeNodeGroupConfigurations", &iJNG6, &mJNG6, nil, kL, &evJUM)
+var s7yBp = f("slurmConfiguration", &iWsUh, &mWsUh, nil, kT, &e7yBp)
+var sKyCu = f("errorInfo", &ifaew, &mfaew, nil, kL, &eKyCu)
+var s5msc = s(&i5msc, nil, nil, ks, &e5msc)
+var sEB0t = s(&iEB0t, &mEB0t, nil, kL, &eEB0t)
+var sUFP1 = f("member", &iYm8Q, &mYm8Q, nil, kT, &eUFP1)
+var snNIa = s(&inNIa, nil, nil, ks, &enNIa)
+var sWsUh = s(&iWsUh, &mWsUh, nil, kT, &eWsUh)
+var srtYJ = f("slurmCustomSettings", &i1GKw, &m1GKw, nil, kL, &ertYJ)
+var sLtph = s(&iLtph, &mLtph, nil, kT, &eLtph)
+var sSQ1I = f("slurmCustomSettings", &i1GKw, &m1GKw, nil, kL, &eSQ1I)
+var sTJT5 = s(&iTJT5, &mTJT5, nil, ke, &eTJT5)
+var sF2xA = f("CREATING", &pUnit, nil, nil, kT, &eF2xA)
+var sLRUe = f("ACTIVE", &pUnit, nil, nil, kT, &eLRUe)
+var slGnX = f("UPDATING", &pUnit, nil, nil, kT, &elGnX)
+var sCwEs = f("DELETING", &pUnit, nil, nil, kT, &eCwEs)
+var sRHaA = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eRHaA)
+var sXOss = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eXOss)
+var sKhxj = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eKhxj)
+var s68T0 = f("SUSPENDING", &pUnit, nil, nil, kT, &e68T0)
+var sDxzZ = f("SUSPENDED", &pUnit, nil, nil, kT, &eDxzZ)
+var snxnW = f("RESUMING", &pUnit, nil, nil, kT, &enxnW)
+var sYm8Q = s(&iYm8Q, &mYm8Q, nil, kT, &eYm8Q)
+var s5QY9 = f("name", &inNIa, nil, nil, ks, &e5QY9)
+var s0EBw = f("id", &pString, nil, nil, ks, &e0EBw)
+var sTuvD = f("arn", &pString, nil, nil, ks, &eTuvD)
+var suWnE = f("clusterId", &pString, nil, nil, ks, &euWnE)
+var sUIYB = f("createdAt", &pTimestamp, nil, &t2, kt, &eUIYB)
+var sNs15 = f("modifiedAt", &pTimestamp, nil, &t2, kt, &eNs15)
+var sTSt3 = f("status", &iTJT5, &mTJT5, nil, ke, &eTSt3)
+var sJUSk = s(&iJUSk, &mJUSk, nil, kM, &eJUSk)
+var sZjEO = f("key", &inU9A, nil, nil, ks, &eZjEO)
+var scPON = f("value", &iH8rv, nil, nil, ks, &ecPON)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var syRe7 = s(&iyRe7, &myRe7, nil, kM, &eyRe7)
+var spRf6 = f("key", &inU9A, nil, nil, ks, &epRf6)
+var sp0ZT = f("value", &iH8rv, nil, nil, ks, &ep0ZT)
+var sPtRl = s(&iPtRl, nil, nil, ks, &ePtRl)
+var sJPLT = s(&iJPLT, &mJPLT, nil, kT, &eJPLT)
+var sfwJP = f("minInstanceCount", &pInteger, nil, nil, ki, &efwJP)
+var s3Pwy = f("maxInstanceCount", &pInteger, nil, nil, ki, &e3Pwy)
+var sqH52 = s(&iqH52, &mqH52, nil, kT, &eqH52)
+var scOzX = f("minInstanceCount", &pInteger, nil, nil, ki, &ecOzX)
+var suetf = f("maxInstanceCount", &pInteger, nil, nil, ki, &euetf)
+var sNSGm = s(&iNSGm, &mNSGm, nil, kT, &eNSGm)
+var sZWKE = f("type", &i5REB, &m5REB, nil, ke, &eZWKE)
+var sZtKQ = f("version", &pString, nil, nil, ks, &eZtKQ)
+var sEccz = s(&iEccz, &mEccz, nil, kT, &eEccz)
+var sLHkw = f("type", &i5REB, &m5REB, nil, ke, &eLHkw)
+var snAmh = f("version", &pString, nil, nil, ks, &enAmh)
+var s5REB = s(&i5REB, &m5REB, nil, ke, &e5REB)
+var sZ33b = f("SLURM", &pUnit, nil, nil, kT, &eZ33b)
+var skV9o = s(&ikV9o, &mkV9o, nil, ke, &ekV9o)
+var sbiew = f("CACHE_ONCE", &pUnit, nil, nil, kT, &ebiew)
+var sJ7Wm = f("REFRESH_ON_REBOOT", &pUnit, nil, nil, kT, &eJ7Wm)
+var s0Uck = s(&i0Uck, &m0Uck, nil, kT, &e0Uck)
+var s0t4X = f("scriptLocation", &pString, nil, nil, ks, &e0t4X)
+var s7WXZ = f("s3VersionId", &pString, nil, nil, ks, &e7WXZ)
+var seubv = f("checksum", &pString, nil, nil, ks, &eeubv)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sUtfC = s(&iUtfC, &mUtfC, nil, kL, &eUtfC)
+var sLJFp = f("member", &iGTa8, nil, nil, ks, &eLJFp)
+var s59uG = s(&i59uG, &m59uG, nil, kL, &e59uG)
+var sKAxf = f("member", &iGTa8, nil, nil, ks, &eKAxf)
+var s0a0b = s(&i0a0b, &m0a0b, &t6, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var szMdV = s(&izMdV, nil, &t7, ks, &ezMdV)
+var seKeN = s(&ieKeN, &meKeN, nil, ke, &eeKeN)
+var sKPnv = f("SMALL", &pUnit, nil, nil, kT, &eKPnv)
+var s4zb3 = f("MEDIUM", &pUnit, nil, nil, kT, &e4zb3)
+var s78GT = f("LARGE", &pUnit, nil, nil, kT, &e78GT)
+var ss0kM = s(&is0kM, &ms0kM, nil, kT, &es0kM)
+var sQqyw = f("secretArn", &pString, nil, nil, ks, &eQqyw)
+var sP1Ay = f("secretVersion", &pString, nil, nil, ks, &eP1Ay)
+var sDy3D = s(&iDy3D, &mDy3D, nil, kT, &eDy3D)
+var sWGRf = f("parameterName", &pString, nil, nil, ks, &eWGRf)
+var s1MXi = f("parameterValue", &pString, nil, nil, ks, &e1MXi)
+var s1GKw = s(&i1GKw, &m1GKw, nil, kL, &e1GKw)
+var s4cKd = f("member", &iDy3D, &mDy3D, nil, kT, &e4cKd)
+var srtVu = s(&irtVu, &mrtVu, nil, kT, &ertVu)
+var s1mBv = f("parameterName", &pString, nil, nil, ks, &e1mBv)
+var s1PXI = f("parameterValue", &pString, nil, nil, ks, &e1PXI)
+var spBxF = s(&ipBxF, &mpBxF, nil, kL, &epBxF)
+var spVdl = f("member", &irtVu, &mrtVu, nil, kT, &epVdl)
+var skOWi = s(&ikOWi, &mkOWi, nil, kT, &ekOWi)
+var s3uNm = f("mode", &iRyHl, &mRyHl, nil, ke, &e3uNm)
+var sRyHl = s(&iRyHl, &mRyHl, nil, ke, &eRyHl)
+var s8h7Z = f("STANDARD", &pUnit, nil, nil, kT, &e8h7Z)
+var s1Nzw = f("NONE", &pUnit, nil, nil, kT, &e1Nzw)
+var szuty = s(&izuty, &mzuty, nil, kT, &ezuty)
+var sXLQf = f("mode", &iRyHl, &mRyHl, nil, ke, &eXLQf)
+var szR0X = s(&izR0X, &mzR0X, nil, ke, &ezR0X)
+var smlW0 = f("LOWEST_PRICE", &pUnit, nil, nil, kT, &emlW0)
+var sEqYg = f("CAPACITY_OPTIMIZED", &pUnit, nil, nil, kT, &eEqYg)
+var sq9Li = f("PRICE_CAPACITY_OPTIMIZED", &pUnit, nil, nil, kT, &eq9Li)
+var sXyQV = s(&iXyQV, &mXyQV, nil, kT, &eXyQV)
+var sXrdO = f("allocationStrategy", &izR0X, &mzR0X, nil, ke, &eXrdO)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sbXvG = s(&ibXvG, &mbXvG, nil, kL, &ebXvG)
+var sxg2m = f("member", &ipeDF, nil, nil, ks, &exg2m)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t8, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t9, ki, &ezMF9)
+var sWMXP = s(&iWMXP, &mWMXP, nil, kT, &eWMXP)
+var sOLUZ = f("defaultPurgeTimeInDays", &pInteger, nil, nil, ki, &eOLUZ)
+var sxUZV = f("mode", &i35hn, &m35hn, nil, ke, &exUZV)
+var sgyWL = s(&igyWL, &mgyWL, nil, kT, &egyWL)
+var ss1oc = f("scaleDownIdleTimeInSeconds", &pInteger, nil, nil, ki, &es1oc)
+var s0Sad = f("slurmCustomSettings", &i1GKw, &m1GKw, nil, kL, &e0Sad)
+var sJK8t = f("slurmdbdCustomSettings", &ipBxF, &mpBxF, nil, kL, &eJK8t)
+var sSnvN = f("cgroupCustomSettings", &i4R2d, &m4R2d, nil, kL, &eSnvN)
+var sTeXL = f("jobSubmitPlugins", &iLHWm, &mLHWm, nil, kL, &eTeXL)
+var sbXbP = f("accounting", &iWMXP, &mWMXP, nil, kT, &ebXbP)
+var soK5D = f("slurmRest", &i32Dc, &m32Dc, nil, kT, &eoK5D)
+var sDwPk = s(&iDwPk, &mDwPk, nil, kT, &eDwPk)
+var syhGR = f("scaleDownIdleTimeInSeconds", &pInteger, nil, nil, ki, &eyhGR)
+var sd3dh = f("slurmCustomSettings", &i1GKw, &m1GKw, nil, kL, &ed3dh)
+var s25dN = f("gresCustomSettings", &i3yci, &m3yci, nil, kL, &e25dN)
+var sCxlv = s(&iCxlv, &mCxlv, nil, kT, &eCxlv)
+var s3kE0 = f("healthMonitoring", &if632, &mf632, nil, kT, &e3kE0)
+var sDNju = f("deepHealthChecks", &iJJpQ, &mJJpQ, nil, kT, &eDNju)
+var sOtYe = s(&iOtYe, &mOtYe, nil, kT, &eOtYe)
+var sLGZj = f("stages", &indjs, &mndjs, nil, kT, &eLGZj)
+var sOPGr = f("scriptCachingPolicy", &ikV9o, &mkV9o, nil, ke, &eOPGr)
+var sdvhG = s(&idvhG, &mdvhG, nil, kT, &edvhG)
+var sahVG = f("slurmCustomSettings", &i1GKw, &m1GKw, nil, kL, &eahVG)
+var sWq6N = s(&iWq6N, &mWq6N, nil, kT, &eWq6N)
+var sLFbb = f("version", &pString, nil, nil, ks, &eLFbb)
+var s32Dc = s(&i32Dc, &m32Dc, nil, kT, &e32Dc)
+var sJ1Fh = f("mode", &iRyHl, &mRyHl, nil, ke, &eJ1Fh)
+var sOfYK = s(&iOfYK, &mOfYK, &t10, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sHT4F = s(&iHT4F, &mHT4F, nil, kT, &eHT4F)
+var suGjh = f("clusterName", &ipQ6x, nil, nil, ks, &euGjh)
+var sunPS = f("scheduler", &iEccz, &mEccz, nil, kT, &eunPS)
+var s7S3c = f("size", &ieKeN, &meKeN, nil, ke, &e7S3c)
+var scdGX = f("networking", &i2oSn, &m2oSn, nil, kT, &ecdGX)
+var swhWw = f("slurmConfiguration", &iqIYv, &mqIYv, nil, kT, &ewhWw)
+var sYQWs = f("clientToken", &iPtRl, nil, nil, ks, &eYQWs)
+var sczvY = f("tags", &iJUSk, &mJUSk, nil, kM, &eczvY)
+var sMhX0 = s(&iMhX0, &mMhX0, nil, kT, &eMhX0)
+var sTQDH = f("cluster", &iHpqn, &mHpqn, nil, kT, &eTQDH)
+var sBgZx = s(&iBgZx, &mBgZx, nil, kT, &eBgZx)
+var s0aMM = f("amiId", &ixe8y, nil, nil, ks, &e0aMM)
+var sEJYy = f("securityGroupIds", &iUtfC, &mUtfC, nil, kL, &eEJYy)
+var sstde = f("sshKeyName", &i79xM, nil, nil, ks, &estde)
+var sbjHu = f("clusterIdentifier", &ikioQ, nil, nil, ks, &ebjHu)
+var sUUrU = f("computeNodeGroupName", &i7jl9, nil, nil, ks, &eUUrU)
+var shW0z = f("subnetIds", &i8AwC, &m8AwC, nil, kL, &ehW0z)
+var se40e = f("purchaseOption", &iNQBC, &mNQBC, nil, ke, &ee40e)
+var sDFR5 = f("launchTemplateMode", &ikfIP, &mkfIP, nil, ke, &eDFR5)
+var sgS5x = f("customLaunchTemplate", &iU5og, &mU5og, nil, kT, &egS5x)
+var slkXq = f("iamInstanceProfileArn", &itdx9, nil, nil, ks, &elkXq)
+var sKVAd = f("scalingConfiguration", &iqH52, &mqH52, nil, kT, &eKVAd)
+var sZR6a = f("instanceConfigs", &ioo4W, &moo4W, nil, kL, &eZR6a)
+var sIkdf = f("spotOptions", &iXyQV, &mXyQV, nil, kT, &eIkdf)
+var sxgMp = f("slurmConfiguration", &iKTi5, &mKTi5, nil, kT, &exgMp)
+var sG3bb = f("nodeLifecycleActions", &iyit9, &myit9, nil, kT, &eG3bb)
+var stFT2 = f("instanceHealthChecks", &irt2X, &mrt2X, nil, kT, &etFT2)
+var scW9w = f("clientToken", &iPtRl, nil, nil, ks, &ecW9w)
+var sAd7C = f("tags", &iJUSk, &mJUSk, nil, kM, &eAd7C)
+var sN4UZ = s(&iN4UZ, &mN4UZ, nil, kT, &eN4UZ)
+var sVY8d = f("computeNodeGroup", &im2Em, &mm2Em, nil, kT, &eVY8d)
+var srLzo = s(&irLzo, &mrLzo, nil, kT, &erLzo)
+var smBDu = f("clusterIdentifier", &ikioQ, nil, nil, ks, &emBDu)
+var st3Xm = f("queueName", &inNIa, nil, nil, ks, &et3Xm)
+var s5x5F = f("computeNodeGroupConfigurations", &iJNG6, &mJNG6, nil, kL, &e5x5F)
+var s5iSY = f("slurmConfiguration", &iLtph, &mLtph, nil, kT, &e5iSY)
+var sBCvP = f("clientToken", &iPtRl, nil, nil, ks, &eBCvP)
+var sNHiK = f("tags", &iJUSk, &mJUSk, nil, kM, &eNHiK)
+var sTLLu = s(&iTLLu, &mTLLu, nil, kT, &eTLLu)
+var sqP81 = f("queue", &i6V3E, &m6V3E, nil, kT, &eqP81)
+var sDwKL = s(&iDwKL, &mDwKL, nil, kT, &eDwKL)
+var sE9Vo = f("clusterIdentifier", &ikioQ, nil, nil, ks, &eE9Vo)
+var sU381 = f("clientToken", &iPtRl, nil, nil, ks, &eU381)
+var s7C1S = s(&i7C1S, nil, nil, kT, &e7C1S)
+var sdmgU = s(&idmgU, &mdmgU, nil, kT, &edmgU)
+var sc3XU = f("clusterIdentifier", &ikioQ, nil, nil, ks, &ec3XU)
+var s7IJo = f("computeNodeGroupIdentifier", &ilq0o, nil, nil, ks, &e7IJo)
+var sd9vz = f("clientToken", &iPtRl, nil, nil, ks, &ed9vz)
+var sqG9X = s(&iqG9X, nil, nil, kT, &eqG9X)
+var szn1T = s(&izn1T, &mzn1T, nil, kT, &ezn1T)
+var s6lsW = f("clusterIdentifier", &ikioQ, nil, nil, ks, &e6lsW)
+var sqYA1 = f("queueIdentifier", &i5msc, nil, nil, ks, &eqYA1)
+var sRIKd = f("clientToken", &iPtRl, nil, nil, ks, &eRIKd)
+var sHJ6F = s(&iHJ6F, nil, nil, kT, &eHJ6F)
+var sIwk5 = s(&iIwk5, &mIwk5, nil, kT, &eIwk5)
+var s4Hbd = f("clusterIdentifier", &ikioQ, nil, nil, ks, &e4Hbd)
+var sUJFY = s(&iUJFY, &mUJFY, nil, kT, &eUJFY)
+var sgS8p = f("cluster", &iHpqn, &mHpqn, nil, kT, &egS8p)
+var sbSav = s(&ibSav, &mbSav, nil, kT, &ebSav)
+var snSZl = f("clusterIdentifier", &ikioQ, nil, nil, ks, &enSZl)
+var sRDoG = f("computeNodeGroupIdentifier", &ilq0o, nil, nil, ks, &eRDoG)
+var sc9kc = s(&ic9kc, &mc9kc, nil, kT, &ec9kc)
+var sutEt = f("computeNodeGroup", &im2Em, &mm2Em, nil, kT, &eutEt)
+var sBhRl = s(&iBhRl, &mBhRl, nil, kT, &eBhRl)
+var sUzqB = f("clusterIdentifier", &ikioQ, nil, nil, ks, &eUzqB)
+var sg7in = f("queueIdentifier", &i5msc, nil, nil, ks, &eg7in)
+var sdBeb = s(&idBeb, &mdBeb, nil, kT, &edBeb)
+var s6hQs = f("queue", &i6V3E, &m6V3E, nil, kT, &e6hQs)
+var sErBI = s(&iErBI, &mErBI, nil, kT, &eErBI)
+var spn1D = f("nextToken", &pString, nil, &t11, ks, &epn1D)
+var sWDpt = f("maxResults", &iXYwW, nil, &t12, ki, &eWDpt)
+var sjb7S = s(&ijb7S, &mjb7S, nil, kT, &ejb7S)
+var s93if = f("clusters", &ijBpM, &mjBpM, nil, kL, &e93if)
+var sUbff = f("nextToken", &pString, nil, nil, ks, &eUbff)
+var sy7g4 = s(&iy7g4, &my7g4, nil, kT, &ey7g4)
+var sQ1m9 = f("clusterIdentifier", &ikioQ, nil, nil, ks, &eQ1m9)
+var sdE97 = f("nextToken", &pString, nil, nil, ks, &edE97)
+var sdCSC = f("maxResults", &iXYwW, nil, nil, ki, &edCSC)
+var scd7q = s(&icd7q, &mcd7q, nil, kT, &ecd7q)
+var swdWx = f("computeNodeGroups", &ioPQx, &moPQx, nil, kL, &ewdWx)
+var sSXP3 = f("nextToken", &pString, nil, nil, ks, &eSXP3)
+var sibIV = s(&iibIV, &mibIV, nil, kT, &eibIV)
+var sY8gX = f("clusterIdentifier", &ikioQ, nil, nil, ks, &eY8gX)
+var suqru = f("nextToken", &pString, nil, nil, ks, &euqru)
+var sL0d4 = f("maxResults", &iXYwW, nil, nil, ki, &eL0d4)
+var sVbTY = s(&iVbTY, &mVbTY, nil, kT, &eVbTY)
+var sTTcK = f("queues", &iEB0t, &mEB0t, nil, kL, &eTTcK)
+var s58Us = f("nextToken", &pString, nil, nil, ks, &e58Us)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iyRe7, &myRe7, nil, kM, &eHWdi)
+var sgIV2 = s(&igIV2, &mgIV2, nil, kT, &egIV2)
+var swyAZ = f("clusterIdentifier", &ikioQ, nil, nil, ks, &ewyAZ)
+var suM5e = f("bootstrapId", &iQu9i, nil, nil, ks, &euM5e)
+var sOyyZ = s(&iOyyZ, &mOyyZ, nil, kT, &eOyyZ)
+var sACaj = f("nodeID", &pString, nil, nil, ks, &eACaj)
+var sO5fU = f("sharedSecret", &izMdV, nil, &t13, ks, &eO5fU)
+var s5O1L = f("endpoints", &iuyV9, &muyV9, nil, kL, &e5O1L)
+var sIQOL = f("clusterName", &pString, nil, nil, ks, &eIQOL)
+var sjbRF = f("computeNodeGroupId", &pString, nil, nil, ks, &ejbRF)
+var scAXH = f("computeNodeGroupName", &pString, nil, nil, ks, &ecAXH)
+var sG5Ry = f("nodeLifecycleActions", &iFrBo, &mFrBo, nil, kT, &eG5Ry)
+var swijQ = f("schedulerVersion", &pString, nil, nil, ks, &ewijQ)
+var sdyJx = f("instanceHealthChecks", &ioecI, &moecI, nil, kT, &edyJx)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &iJUSk, &mJUSk, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, &t14, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var spK94 = s(&ipK94, &mpK94, nil, kT, &epK94)
+var sfbCr = f("clusterIdentifier", &ikioQ, nil, nil, ks, &efbCr)
+var sNWbQ = f("clientToken", &iPtRl, nil, nil, ks, &eNWbQ)
+var saYnk = f("slurmConfiguration", &igyWL, &mgyWL, nil, kT, &eaYnk)
+var sD1rw = f("scheduler", &iWq6N, &mWq6N, nil, kT, &eD1rw)
+var s9i2C = s(&i9i2C, &m9i2C, nil, kT, &e9i2C)
+var ssRv4 = f("cluster", &iHpqn, &mHpqn, nil, kT, &esRv4)
+var srWO0 = s(&irWO0, &mrWO0, nil, kT, &erWO0)
+var s3fri = f("amiId", &iYuM5, nil, nil, ks, &e3fri)
+var sqwIm = f("securityGroupIds", &i59uG, &m59uG, nil, kL, &eqwIm)
+var sSmnB = f("sshKeyName", &i4HJN, nil, nil, ks, &eSmnB)
+var sUjgR = f("clusterIdentifier", &ikioQ, nil, nil, ks, &eUjgR)
+var sY08w = f("computeNodeGroupIdentifier", &ilq0o, nil, nil, ks, &eY08w)
+var sxUCa = f("subnetIds", &i8AwC, &m8AwC, nil, kL, &exUCa)
+var sPabp = f("launchTemplateMode", &ikfIP, &mkfIP, nil, ke, &ePabp)
+var sz9Zw = f("customLaunchTemplate", &iU5og, &mU5og, nil, kT, &ez9Zw)
+var s6KJu = f("purchaseOption", &iNQBC, &mNQBC, nil, ke, &e6KJu)
+var sibMg = f("spotOptions", &iXyQV, &mXyQV, nil, kT, &eibMg)
+var sMSXX = f("scalingConfiguration", &iqH52, &mqH52, nil, kT, &eMSXX)
+var smPha = f("iamInstanceProfileArn", &itdx9, nil, nil, ks, &emPha)
+var szx0e = f("slurmConfiguration", &iDwPk, &mDwPk, nil, kT, &ezx0e)
+var sEnEZ = f("nodeLifecycleActions", &iOtYe, &mOtYe, nil, kT, &eEnEZ)
+var sTsDc = f("instanceHealthChecks", &iCxlv, &mCxlv, nil, kT, &eTsDc)
+var sNlVE = f("clientToken", &iPtRl, nil, nil, ks, &eNlVE)
+var slFAL = s(&ilFAL, &mlFAL, nil, kT, &elFAL)
+var sj1li = f("computeNodeGroup", &im2Em, &mm2Em, nil, kT, &ej1li)
+var soAcZ = s(&ioAcZ, &moAcZ, nil, kT, &eoAcZ)
+var sqmMb = f("clusterIdentifier", &ikioQ, nil, nil, ks, &eqmMb)
+var sC3Hi = f("queueIdentifier", &i5msc, nil, nil, ks, &eC3Hi)
+var sBPXv = f("computeNodeGroupConfigurations", &iJNG6, &mJNG6, nil, kL, &eBPXv)
+var shzHl = f("slurmConfiguration", &idvhG, &mdvhG, nil, kT, &ehzHl)
+var se4f5 = f("clientToken", &iPtRl, nil, nil, ks, &ee4f5)
+var sszqL = s(&iszqL, &mszqL, nil, kT, &eszqL)
+var s1dNP = f("queue", &i6V3E, &m6V3E, nil, kT, &e1dNP)
+
+var CreateCluster = &sy86I
+
+var CreateComputeNodeGroup = &s4DEj
+
+var CreateQueue = &spKcK
+
+var DeleteCluster = &si9AT
+
+var DeleteComputeNodeGroup = &seMON
+
+var DeleteQueue = &sYuqA
+
+var GetCluster = &s9Zmw
+
+var GetComputeNodeGroup = &s7L2W
+
+var GetQueue = &snoDp
+
+var ListClusters = &sJ7zQ
+
+var ListComputeNodeGroups = &sqO2I
+
+var ListQueues = &sMqti
+
+var ListTagsForResource = &sM9Sf
+
+var RegisterComputeNodeGroupInstance = &sjWEw
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateCluster = &sBCUA
+
+var UpdateComputeNodeGroup = &sa5LN
+
+var UpdateQueue = &sjsqC
+
+var _AWSParallelComputingService = &s2Y7K
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var Accounting = &s6jWr
+var Accounting_defaultPurgeTimeInDays = &sRI3J
+var Accounting_mode = &ssU8R
+
+var AccountingMode = &s35hn
+var AccountingMode_STANDARD = &sg9GP
+var AccountingMode_NONE = &sftbs
+
+var AccountingRequest = &sNOam
+var AccountingRequest_defaultPurgeTimeInDays = &sBVCr
+var AccountingRequest_mode = &sZO8k
+
+var _AmiId = &sxe8y
+
+var _AmiIdOrEmpty = &sYuM5
+
+var _Arn = &sc9eP
+
+var _BootstrapId = &sQu9i
+
+var CgroupCustomSetting = &s2cL3
+var CgroupCustomSetting_parameterName = &sK7yG
+var CgroupCustomSetting_parameterValue = &soH2I
+
+var _CgroupCustomSettings = &s4R2d
+var _CgroupCustomSettings_member = &sT84R
+
+var Cluster = &sHpqn
+var Cluster_name = &sgZMM
+var Cluster_id = &ss13H
+var Cluster_arn = &sGri5
+var Cluster_status = &sN0to
+var Cluster_createdAt = &sAe1y
+var Cluster_modifiedAt = &stEXH
+var Cluster_scheduler = &sqfYw
+var Cluster_size = &sVFU8
+var Cluster_slurmConfiguration = &sesAx
+var Cluster_networking = &sghiX
+var Cluster_endpoints = &sWHUJ
+var Cluster_errorInfo = &sToAd
+
+var _ClusterIdentifier = &skioQ
+
+var _ClusterList = &sjBpM
+var _ClusterList_member = &s2uNq
+
+var _ClusterName = &spQ6x
+
+var ClusterSlurmConfiguration = &sxjwc
+var ClusterSlurmConfiguration_scaleDownIdleTimeInSeconds = &swygC
+var ClusterSlurmConfiguration_slurmCustomSettings = &s0OK1
+var ClusterSlurmConfiguration_slurmdbdCustomSettings = &spZnZ
+var ClusterSlurmConfiguration_cgroupCustomSettings = &sRey6
+var ClusterSlurmConfiguration_jobSubmitPlugins = &s1xk2
+var ClusterSlurmConfiguration_authKey = &stV7F
+var ClusterSlurmConfiguration_jwtAuth = &s8Ywt
+var ClusterSlurmConfiguration_accounting = &sYez1
+var ClusterSlurmConfiguration_slurmRest = &smMDW
+
+var ClusterSlurmConfigurationRequest = &sqIYv
+var ClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds = &sT8Lt
+var ClusterSlurmConfigurationRequest_slurmCustomSettings = &sJciK
+var ClusterSlurmConfigurationRequest_slurmdbdCustomSettings = &sn80G
+var ClusterSlurmConfigurationRequest_cgroupCustomSettings = &sii00
+var ClusterSlurmConfigurationRequest_jobSubmitPlugins = &sbEtb
+var ClusterSlurmConfigurationRequest_accounting = &su2Jt
+var ClusterSlurmConfigurationRequest_slurmRest = &s7eOE
+
+var ClusterStatus = &sJYuu
+var ClusterStatus_CREATING = &sImXu
+var ClusterStatus_ACTIVE = &svnvm
+var ClusterStatus_UPDATING = &sJb6Q
+var ClusterStatus_DELETING = &sev1Y
+var ClusterStatus_CREATE_FAILED = &sql8y
+var ClusterStatus_DELETE_FAILED = &sfwdi
+var ClusterStatus_UPDATE_FAILED = &sbnDu
+var ClusterStatus_SUSPENDING = &sdtu8
+var ClusterStatus_SUSPENDED = &st9Fi
+var ClusterStatus_RESUMING = &shvfp
+
+var ClusterSummary = &sMPTG
+var ClusterSummary_name = &ss5Ok
+var ClusterSummary_id = &s4cMY
+var ClusterSummary_arn = &sfI6Z
+var ClusterSummary_createdAt = &sV25n
+var ClusterSummary_modifiedAt = &slpP7
+var ClusterSummary_status = &sw6hz
+
+var ComputeNodeGroup = &sm2Em
+var ComputeNodeGroup_amiId = &sBcs1
+var ComputeNodeGroup_securityGroupIds = &s3maF
+var ComputeNodeGroup_sshKeyName = &srrVd
+var ComputeNodeGroup_name = &sT8rv
+var ComputeNodeGroup_id = &sCFmK
+var ComputeNodeGroup_arn = &syFd9
+var ComputeNodeGroup_clusterId = &smDWH
+var ComputeNodeGroup_createdAt = &sOb9Y
+var ComputeNodeGroup_modifiedAt = &s275g
+var ComputeNodeGroup_status = &suuX8
+var ComputeNodeGroup_subnetIds = &sYxW8
+var ComputeNodeGroup_purchaseOption = &sqRPT
+var ComputeNodeGroup_launchTemplateMode = &sGuAy
+var ComputeNodeGroup_customLaunchTemplate = &sidMW
+var ComputeNodeGroup_iamInstanceProfileArn = &sAzkP
+var ComputeNodeGroup_scalingConfiguration = &slSVz
+var ComputeNodeGroup_instanceConfigs = &sjFpn
+var ComputeNodeGroup_spotOptions = &sl8dn
+var ComputeNodeGroup_slurmConfiguration = &smaTd
+var ComputeNodeGroup_nodeLifecycleActions = &sDDFp
+var ComputeNodeGroup_instanceHealthChecks = &s27Kt
+var ComputeNodeGroup_errorInfo = &suhUO
+
+var ComputeNodeGroupConfiguration = &s88Se
+var ComputeNodeGroupConfiguration_computeNodeGroupId = &sN6LP
+
+var _ComputeNodeGroupConfigurationList = &sJNG6
+var _ComputeNodeGroupConfigurationList_member = &suz8V
+
+var _ComputeNodeGroupIdentifier = &slq0o
+
+var _ComputeNodeGroupList = &soPQx
+var _ComputeNodeGroupList_member = &sHkeU
+
+var _ComputeNodeGroupName = &s7jl9
+
+var ComputeNodeGroupSlurmConfiguration = &sKB8T
+var ComputeNodeGroupSlurmConfiguration_scaleDownIdleTimeInSeconds = &s59hC
+var ComputeNodeGroupSlurmConfiguration_slurmCustomSettings = &scI5o
+var ComputeNodeGroupSlurmConfiguration_gresCustomSettings = &sYxvH
+
+var ComputeNodeGroupSlurmConfigurationRequest = &sKTi5
+var ComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds = &smeyP
+var ComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings = &ssrJW
+var ComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings = &svh3v
+
+var ComputeNodeGroupStatus = &smEQi
+var ComputeNodeGroupStatus_CREATING = &swOKd
+var ComputeNodeGroupStatus_ACTIVE = &swLDw
+var ComputeNodeGroupStatus_UPDATING = &sozUO
+var ComputeNodeGroupStatus_DELETING = &sstc7
+var ComputeNodeGroupStatus_CREATE_FAILED = &sAODE
+var ComputeNodeGroupStatus_DELETE_FAILED = &s7m0i
+var ComputeNodeGroupStatus_UPDATE_FAILED = &ssZhi
+var ComputeNodeGroupStatus_DELETED = &suplV
+var ComputeNodeGroupStatus_SUSPENDING = &sVFOu
+var ComputeNodeGroupStatus_SUSPENDED = &s49wO
+var ComputeNodeGroupStatus_RESUMING = &scJ7P
+
+var ComputeNodeGroupSummary = &sruWw
+var ComputeNodeGroupSummary_name = &sUen0
+var ComputeNodeGroupSummary_id = &sIDnm
+var ComputeNodeGroupSummary_arn = &sXEgl
+var ComputeNodeGroupSummary_clusterId = &sRGL0
+var ComputeNodeGroupSummary_createdAt = &sGP3r
+var ComputeNodeGroupSummary_modifiedAt = &sXfnb
+var ComputeNodeGroupSummary_status = &s4K7B
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var CustomLaunchTemplate = &sU5og
+var CustomLaunchTemplate_id = &sENjF
+var CustomLaunchTemplate_version = &s7S9A
+
+var DeepHealthCheckOnStart = &sGtWq
+var DeepHealthCheckOnStart_profile = &sODiX
+var DeepHealthCheckOnStart_repairAction = &sJynC
+
+var DeepHealthCheckOnStartProfile = &sHXyZ
+var DeepHealthCheckOnStartProfile_NONE = &sNOa6
+var DeepHealthCheckOnStartProfile_QUICK = &sjsr3
+var DeepHealthCheckOnStartProfile_MEDIUM = &sObcQ
+var DeepHealthCheckOnStartProfile_LONG = &sTXMl
+
+var DeepHealthCheckOnStartRepairAction = &sWmLL
+var DeepHealthCheckOnStartRepairAction_AUTO = &sLrPM
+var DeepHealthCheckOnStartRepairAction_REPLACE = &sUxGE
+var DeepHealthCheckOnStartRepairAction_ISOLATE = &sivBD
+var DeepHealthCheckOnStartRepairAction_NONE = &srst0
+
+var DeepHealthChecks = &sJJpQ
+var DeepHealthChecks_onStart = &srmgd
+
+var Endpoint = &si5Yq
+var Endpoint_type = &sCh2M
+var Endpoint_privateIpAddress = &sZqwv
+var Endpoint_publicIpAddress = &sfxf7
+var Endpoint_ipv6Address = &sfIEr
+var Endpoint_port = &sdgHf
+
+var _Endpoints = &suyV9
+var _Endpoints_member = &smFjM
+
+var EndpointType = &sRWh6
+var EndpointType_SLURMCTLD = &sUAhE
+var EndpointType_SLURMDBD = &sQxj4
+var EndpointType_SLURMRESTD = &sZrkq
+
+var ErrorInfo = &sRlQU
+var ErrorInfo_code = &su0TT
+var ErrorInfo_message = &sqIh9
+
+var _ErrorInfoList = &sfaew
+var _ErrorInfoList_member = &s9fLv
+
+var ExecutionPolicy = &s3Gts
+var ExecutionPolicy_FIRST_BOOT_ONLY = &spFV0
+var ExecutionPolicy_EVERY_BOOT = &sJXsi
+
+var _GresCustomSettingMap = &sXMTl
+var _GresCustomSettingMap_key = &sY7uL
+var _GresCustomSettingMap_value = &s7Axz
+
+var _GresCustomSettings = &s3yci
+var _GresCustomSettings_member = &soara
+
+var HealthMonitoring = &sf632
+var HealthMonitoring_mode = &sK7xZ
+var HealthMonitoring_repairAction = &stqet
+
+var HealthMonitoringMode = &stnB4
+var HealthMonitoringMode_NONE = &s1lOc
+var HealthMonitoringMode_STANDARD = &s8Po0
+
+var HealthMonitoringRepairAction = &shyCS
+var HealthMonitoringRepairAction_AUTO = &s5npb
+var HealthMonitoringRepairAction_REPLACE = &sAxaK
+var HealthMonitoringRepairAction_ISOLATE = &sodu1
+var HealthMonitoringRepairAction_NONE = &sMwEi
+
+var InstanceConfig = &sO2wU
+var InstanceConfig_instanceType = &ssIi8
+
+var InstanceHealthChecks = &soecI
+var InstanceHealthChecks_healthMonitoring = &sUnSO
+var InstanceHealthChecks_deepHealthChecks = &sShTe
+
+var InstanceHealthChecksRequest = &srt2X
+var InstanceHealthChecksRequest_healthMonitoring = &s0DH0
+var InstanceHealthChecksRequest_deepHealthChecks = &sbwwz
+
+var _InstanceList = &soo4W
+var _InstanceList_member = &s8beU
+
+var _InstanceProfileArn = &stdx9
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var JobSubmitPlugin = &sVLSG
+var JobSubmitPlugin_name = &s6aTW
+var JobSubmitPlugin_type = &s1RQe
+var JobSubmitPlugin_scriptSource = &snCPE
+
+var _JobSubmitPluginList = &sLHWm
+var _JobSubmitPluginList_member = &s79O3
+
+var JobSubmitPluginType = &s9VBo
+var JobSubmitPluginType_STARLARK = &sWHPj
+
+var JobSubmitScriptSource = &skR5N
+var JobSubmitScriptSource_scriptLocation = &ssGhu
+var JobSubmitScriptSource_s3VersionId = &sITOO
+var JobSubmitScriptSource_checksum = &swszQ
+
+var JwtAuth = &sYu1x
+var JwtAuth_jwtKey = &soiIy
+
+var JwtKey = &sfnIc
+var JwtKey_secretArn = &sdugs
+var JwtKey_secretVersion = &sBl74
+
+var _KeyPairName = &s79xM
+
+var _KeyPairNameOrEmpty = &s4HJN
+
+var LaunchTemplateMode = &skfIP
+var LaunchTemplateMode_CUSTOM = &s2QFR
+var LaunchTemplateMode_MANAGED = &sagUQ
+
+var _MaxResults = &sXYwW
+
+var Networking = &sQEa4
+var Networking_subnetIds = &sJsOA
+var Networking_securityGroupIds = &sKtvF
+var Networking_networkType = &sMxNx
+
+var NetworkingRequest = &s2oSn
+var NetworkingRequest_subnetIds = &s46qO
+var NetworkingRequest_securityGroupIds = &sQlvO
+var NetworkingRequest_networkType = &sHShH
+
+var NetworkType = &sK960
+var NetworkType_IPV4 = &sZAI1
+var NetworkType_IPV6 = &sw53F
+
+var NodeLifecycleActions = &sFrBo
+var NodeLifecycleActions_stages = &sXYIz
+var NodeLifecycleActions_scriptCachingPolicy = &s5TO0
+
+var NodeLifecycleActionsRequest = &syit9
+var NodeLifecycleActionsRequest_stages = &sTz19
+var NodeLifecycleActionsRequest_scriptCachingPolicy = &sWr0M
+
+var NodeLifecycleScript = &sW1Kj
+var NodeLifecycleScript_name = &s4lLN
+var NodeLifecycleScript_scriptSource = &svtUs
+var NodeLifecycleScript_arguments = &sKspb
+var NodeLifecycleScript_onError = &sDCP1
+var NodeLifecycleScript_executionPolicy = &sIrRV
+
+var _NodeLifecycleScriptArgument = &smQ1w
+
+var _NodeLifecycleScriptArguments = &stIoz
+var _NodeLifecycleScriptArguments_member = &svg9t
+
+var _NodeLifecycleScriptList = &sgt9r
+var _NodeLifecycleScriptList_member = &s9wPD
+
+var NodeLifecycleStages = &sndjs
+var NodeLifecycleStages_nodeBootstrapped = &sIqpq
+var NodeLifecycleStages_nodeReady = &sVs7M
+
+var OnError = &s3i7Z
+var OnError_TERMINATE = &sAKYm
+var OnError_STOP_SEQUENCE = &shOsu
+var OnError_CONTINUE = &siRKQ
+
+var PurchaseOption = &sNQBC
+var PurchaseOption_ONDEMAND = &sP5WN
+var PurchaseOption_SPOT = &sczZ7
+var PurchaseOption_CAPACITY_BLOCK = &sBulH
+var PurchaseOption_INTERRUPTIBLE_CAPACITY_RESERVATION = &sqQqm
+
+var Queue = &s6V3E
+var Queue_name = &siZan
+var Queue_id = &sGBdb
+var Queue_arn = &syg9t
+var Queue_clusterId = &sDiRB
+var Queue_createdAt = &sW5qb
+var Queue_modifiedAt = &sDd4t
+var Queue_status = &spJTA
+var Queue_computeNodeGroupConfigurations = &svJUM
+var Queue_slurmConfiguration = &s7yBp
+var Queue_errorInfo = &sKyCu
+
+var _QueueIdentifier = &s5msc
+
+var _QueueList = &sEB0t
+var _QueueList_member = &sUFP1
+
+var _QueueName = &snNIa
+
+var QueueSlurmConfiguration = &sWsUh
+var QueueSlurmConfiguration_slurmCustomSettings = &srtYJ
+
+var QueueSlurmConfigurationRequest = &sLtph
+var QueueSlurmConfigurationRequest_slurmCustomSettings = &sSQ1I
+
+var QueueStatus = &sTJT5
+var QueueStatus_CREATING = &sF2xA
+var QueueStatus_ACTIVE = &sLRUe
+var QueueStatus_UPDATING = &slGnX
+var QueueStatus_DELETING = &sCwEs
+var QueueStatus_CREATE_FAILED = &sRHaA
+var QueueStatus_DELETE_FAILED = &sXOss
+var QueueStatus_UPDATE_FAILED = &sKhxj
+var QueueStatus_SUSPENDING = &s68T0
+var QueueStatus_SUSPENDED = &sDxzZ
+var QueueStatus_RESUMING = &snxnW
+
+var QueueSummary = &sYm8Q
+var QueueSummary_name = &s5QY9
+var QueueSummary_id = &s0EBw
+var QueueSummary_arn = &sTuvD
+var QueueSummary_clusterId = &suWnE
+var QueueSummary_createdAt = &sUIYB
+var QueueSummary_modifiedAt = &sNs15
+var QueueSummary_status = &sTSt3
+
+var _RequestTagMap = &sJUSk
+var _RequestTagMap_key = &sZjEO
+var _RequestTagMap_value = &scPON
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _ResponseTagMap = &syRe7
+var _ResponseTagMap_key = &spRf6
+var _ResponseTagMap_value = &sp0ZT
+
+var _SBClientToken = &sPtRl
+
+var ScalingConfiguration = &sJPLT
+var ScalingConfiguration_minInstanceCount = &sfwJP
+var ScalingConfiguration_maxInstanceCount = &s3Pwy
+
+var ScalingConfigurationRequest = &sqH52
+var ScalingConfigurationRequest_minInstanceCount = &scOzX
+var ScalingConfigurationRequest_maxInstanceCount = &suetf
+
+var Scheduler = &sNSGm
+var Scheduler_type = &sZWKE
+var Scheduler_version = &sZtKQ
+
+var SchedulerRequest = &sEccz
+var SchedulerRequest_type = &sLHkw
+var SchedulerRequest_version = &snAmh
+
+var SchedulerType = &s5REB
+var SchedulerType_SLURM = &sZ33b
+
+var ScriptCachingPolicy = &skV9o
+var ScriptCachingPolicy_CACHE_ONCE = &sbiew
+var ScriptCachingPolicy_REFRESH_ON_REBOOT = &sJ7Wm
+
+var ScriptSource = &s0Uck
+var ScriptSource_scriptLocation = &s0t4X
+var ScriptSource_s3VersionId = &s7WXZ
+var ScriptSource_checksum = &seubv
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIdList = &sUtfC
+var _SecurityGroupIdList_member = &sLJFp
+
+var _SecurityGroupIdListOrEmpty = &s59uG
+var _SecurityGroupIdListOrEmpty_member = &sKAxf
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _SharedSecret = &szMdV
+
+var Size = &seKeN
+var Size_SMALL = &sKPnv
+var Size_MEDIUM = &s4zb3
+var Size_LARGE = &s78GT
+
+var SlurmAuthKey = &ss0kM
+var SlurmAuthKey_secretArn = &sQqyw
+var SlurmAuthKey_secretVersion = &sP1Ay
+
+var SlurmCustomSetting = &sDy3D
+var SlurmCustomSetting_parameterName = &sWGRf
+var SlurmCustomSetting_parameterValue = &s1MXi
+
+var _SlurmCustomSettings = &s1GKw
+var _SlurmCustomSettings_member = &s4cKd
+
+var SlurmdbdCustomSetting = &srtVu
+var SlurmdbdCustomSetting_parameterName = &s1mBv
+var SlurmdbdCustomSetting_parameterValue = &s1PXI
+
+var _SlurmdbdCustomSettings = &spBxF
+var _SlurmdbdCustomSettings_member = &spVdl
+
+var SlurmRest = &skOWi
+var SlurmRest_mode = &s3uNm
+
+var SlurmRestMode = &sRyHl
+var SlurmRestMode_STANDARD = &s8h7Z
+var SlurmRestMode_NONE = &s1Nzw
+
+var SlurmRestRequest = &szuty
+var SlurmRestRequest_mode = &sXLQf
+
+var SpotAllocationStrategy = &szR0X
+var SpotAllocationStrategy_LOWEST_PRICE = &smlW0
+var SpotAllocationStrategy_CAPACITY_OPTIMIZED = &sEqYg
+var SpotAllocationStrategy_PRICE_CAPACITY_OPTIMIZED = &sq9Li
+
+var SpotOptions = &sXyQV
+var SpotOptions_allocationStrategy = &sXrdO
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _SubnetId = &speDF
+
+var _SubnetIdList = &sbXvG
+var _SubnetIdList_member = &sxg2m
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var UpdateAccountingRequest = &sWMXP
+var UpdateAccountingRequest_defaultPurgeTimeInDays = &sOLUZ
+var UpdateAccountingRequest_mode = &sxUZV
+
+var UpdateClusterSlurmConfigurationRequest = &sgyWL
+var UpdateClusterSlurmConfigurationRequest_scaleDownIdleTimeInSeconds = &ss1oc
+var UpdateClusterSlurmConfigurationRequest_slurmCustomSettings = &s0Sad
+var UpdateClusterSlurmConfigurationRequest_slurmdbdCustomSettings = &sJK8t
+var UpdateClusterSlurmConfigurationRequest_cgroupCustomSettings = &sSnvN
+var UpdateClusterSlurmConfigurationRequest_jobSubmitPlugins = &sTeXL
+var UpdateClusterSlurmConfigurationRequest_accounting = &sbXbP
+var UpdateClusterSlurmConfigurationRequest_slurmRest = &soK5D
+
+var UpdateComputeNodeGroupSlurmConfigurationRequest = &sDwPk
+var UpdateComputeNodeGroupSlurmConfigurationRequest_scaleDownIdleTimeInSeconds = &syhGR
+var UpdateComputeNodeGroupSlurmConfigurationRequest_slurmCustomSettings = &sd3dh
+var UpdateComputeNodeGroupSlurmConfigurationRequest_gresCustomSettings = &s25dN
+
+var UpdateInstanceHealthChecksRequest = &sCxlv
+var UpdateInstanceHealthChecksRequest_healthMonitoring = &s3kE0
+var UpdateInstanceHealthChecksRequest_deepHealthChecks = &sDNju
+
+var UpdateNodeLifecycleActionsRequest = &sOtYe
+var UpdateNodeLifecycleActionsRequest_stages = &sLGZj
+var UpdateNodeLifecycleActionsRequest_scriptCachingPolicy = &sOPGr
+
+var UpdateQueueSlurmConfigurationRequest = &sdvhG
+var UpdateQueueSlurmConfigurationRequest_slurmCustomSettings = &sahVG
+
+var UpdateSchedulerRequest = &sWq6N
+var UpdateSchedulerRequest_version = &sLFbb
+
+var UpdateSlurmRestRequest = &s32Dc
+var UpdateSlurmRestRequest_mode = &sJ1Fh
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var CreateClusterRequest = &sHT4F
+var CreateClusterRequest_clusterName = &suGjh
+var CreateClusterRequest_scheduler = &sunPS
+var CreateClusterRequest_size = &s7S3c
+var CreateClusterRequest_networking = &scdGX
+var CreateClusterRequest_slurmConfiguration = &swhWw
+var CreateClusterRequest_clientToken = &sYQWs
+var CreateClusterRequest_tags = &sczvY
+
+var CreateClusterResponse = &sMhX0
+var CreateClusterResponse_cluster = &sTQDH
+
+var CreateComputeNodeGroupRequest = &sBgZx
+var CreateComputeNodeGroupRequest_amiId = &s0aMM
+var CreateComputeNodeGroupRequest_securityGroupIds = &sEJYy
+var CreateComputeNodeGroupRequest_sshKeyName = &sstde
+var CreateComputeNodeGroupRequest_clusterIdentifier = &sbjHu
+var CreateComputeNodeGroupRequest_computeNodeGroupName = &sUUrU
+var CreateComputeNodeGroupRequest_subnetIds = &shW0z
+var CreateComputeNodeGroupRequest_purchaseOption = &se40e
+var CreateComputeNodeGroupRequest_launchTemplateMode = &sDFR5
+var CreateComputeNodeGroupRequest_customLaunchTemplate = &sgS5x
+var CreateComputeNodeGroupRequest_iamInstanceProfileArn = &slkXq
+var CreateComputeNodeGroupRequest_scalingConfiguration = &sKVAd
+var CreateComputeNodeGroupRequest_instanceConfigs = &sZR6a
+var CreateComputeNodeGroupRequest_spotOptions = &sIkdf
+var CreateComputeNodeGroupRequest_slurmConfiguration = &sxgMp
+var CreateComputeNodeGroupRequest_nodeLifecycleActions = &sG3bb
+var CreateComputeNodeGroupRequest_instanceHealthChecks = &stFT2
+var CreateComputeNodeGroupRequest_clientToken = &scW9w
+var CreateComputeNodeGroupRequest_tags = &sAd7C
+
+var CreateComputeNodeGroupResponse = &sN4UZ
+var CreateComputeNodeGroupResponse_computeNodeGroup = &sVY8d
+
+var CreateQueueRequest = &srLzo
+var CreateQueueRequest_clusterIdentifier = &smBDu
+var CreateQueueRequest_queueName = &st3Xm
+var CreateQueueRequest_computeNodeGroupConfigurations = &s5x5F
+var CreateQueueRequest_slurmConfiguration = &s5iSY
+var CreateQueueRequest_clientToken = &sBCvP
+var CreateQueueRequest_tags = &sNHiK
+
+var CreateQueueResponse = &sTLLu
+var CreateQueueResponse_queue = &sqP81
+
+var DeleteClusterRequest = &sDwKL
+var DeleteClusterRequest_clusterIdentifier = &sE9Vo
+var DeleteClusterRequest_clientToken = &sU381
+
+var DeleteClusterResponse = &s7C1S
+
+var DeleteComputeNodeGroupRequest = &sdmgU
+var DeleteComputeNodeGroupRequest_clusterIdentifier = &sc3XU
+var DeleteComputeNodeGroupRequest_computeNodeGroupIdentifier = &s7IJo
+var DeleteComputeNodeGroupRequest_clientToken = &sd9vz
+
+var DeleteComputeNodeGroupResponse = &sqG9X
+
+var DeleteQueueRequest = &szn1T
+var DeleteQueueRequest_clusterIdentifier = &s6lsW
+var DeleteQueueRequest_queueIdentifier = &sqYA1
+var DeleteQueueRequest_clientToken = &sRIKd
+
+var DeleteQueueResponse = &sHJ6F
+
+var GetClusterRequest = &sIwk5
+var GetClusterRequest_clusterIdentifier = &s4Hbd
+
+var GetClusterResponse = &sUJFY
+var GetClusterResponse_cluster = &sgS8p
+
+var GetComputeNodeGroupRequest = &sbSav
+var GetComputeNodeGroupRequest_clusterIdentifier = &snSZl
+var GetComputeNodeGroupRequest_computeNodeGroupIdentifier = &sRDoG
+
+var GetComputeNodeGroupResponse = &sc9kc
+var GetComputeNodeGroupResponse_computeNodeGroup = &sutEt
+
+var GetQueueRequest = &sBhRl
+var GetQueueRequest_clusterIdentifier = &sUzqB
+var GetQueueRequest_queueIdentifier = &sg7in
+
+var GetQueueResponse = &sdBeb
+var GetQueueResponse_queue = &s6hQs
+
+var ListClustersRequest = &sErBI
+var ListClustersRequest_nextToken = &spn1D
+var ListClustersRequest_maxResults = &sWDpt
+
+var ListClustersResponse = &sjb7S
+var ListClustersResponse_clusters = &s93if
+var ListClustersResponse_nextToken = &sUbff
+
+var ListComputeNodeGroupsRequest = &sy7g4
+var ListComputeNodeGroupsRequest_clusterIdentifier = &sQ1m9
+var ListComputeNodeGroupsRequest_nextToken = &sdE97
+var ListComputeNodeGroupsRequest_maxResults = &sdCSC
+
+var ListComputeNodeGroupsResponse = &scd7q
+var ListComputeNodeGroupsResponse_computeNodeGroups = &swdWx
+var ListComputeNodeGroupsResponse_nextToken = &sSXP3
+
+var ListQueuesRequest = &sibIV
+var ListQueuesRequest_clusterIdentifier = &sY8gX
+var ListQueuesRequest_nextToken = &suqru
+var ListQueuesRequest_maxResults = &sL0d4
+
+var ListQueuesResponse = &sVbTY
+var ListQueuesResponse_queues = &sTTcK
+var ListQueuesResponse_nextToken = &s58Us
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RegisterComputeNodeGroupInstanceRequest = &sgIV2
+var RegisterComputeNodeGroupInstanceRequest_clusterIdentifier = &swyAZ
+var RegisterComputeNodeGroupInstanceRequest_bootstrapId = &suM5e
+
+var RegisterComputeNodeGroupInstanceResponse = &sOyyZ
+var RegisterComputeNodeGroupInstanceResponse_nodeID = &sACaj
+var RegisterComputeNodeGroupInstanceResponse_sharedSecret = &sO5fU
+var RegisterComputeNodeGroupInstanceResponse_endpoints = &s5O1L
+var RegisterComputeNodeGroupInstanceResponse_clusterName = &sIQOL
+var RegisterComputeNodeGroupInstanceResponse_computeNodeGroupId = &sjbRF
+var RegisterComputeNodeGroupInstanceResponse_computeNodeGroupName = &scAXH
+var RegisterComputeNodeGroupInstanceResponse_nodeLifecycleActions = &sG5Ry
+var RegisterComputeNodeGroupInstanceResponse_schedulerVersion = &swijQ
+var RegisterComputeNodeGroupInstanceResponse_instanceHealthChecks = &sdyJx
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateClusterRequest = &spK94
+var UpdateClusterRequest_clusterIdentifier = &sfbCr
+var UpdateClusterRequest_clientToken = &sNWbQ
+var UpdateClusterRequest_slurmConfiguration = &saYnk
+var UpdateClusterRequest_scheduler = &sD1rw
+
+var UpdateClusterResponse = &s9i2C
+var UpdateClusterResponse_cluster = &ssRv4
+
+var UpdateComputeNodeGroupRequest = &srWO0
+var UpdateComputeNodeGroupRequest_amiId = &s3fri
+var UpdateComputeNodeGroupRequest_securityGroupIds = &sqwIm
+var UpdateComputeNodeGroupRequest_sshKeyName = &sSmnB
+var UpdateComputeNodeGroupRequest_clusterIdentifier = &sUjgR
+var UpdateComputeNodeGroupRequest_computeNodeGroupIdentifier = &sY08w
+var UpdateComputeNodeGroupRequest_subnetIds = &sxUCa
+var UpdateComputeNodeGroupRequest_launchTemplateMode = &sPabp
+var UpdateComputeNodeGroupRequest_customLaunchTemplate = &sz9Zw
+var UpdateComputeNodeGroupRequest_purchaseOption = &s6KJu
+var UpdateComputeNodeGroupRequest_spotOptions = &sibMg
+var UpdateComputeNodeGroupRequest_scalingConfiguration = &sMSXX
+var UpdateComputeNodeGroupRequest_iamInstanceProfileArn = &smPha
+var UpdateComputeNodeGroupRequest_slurmConfiguration = &szx0e
+var UpdateComputeNodeGroupRequest_nodeLifecycleActions = &sEnEZ
+var UpdateComputeNodeGroupRequest_instanceHealthChecks = &sTsDc
+var UpdateComputeNodeGroupRequest_clientToken = &sNlVE
+
+var UpdateComputeNodeGroupResponse = &slFAL
+var UpdateComputeNodeGroupResponse_computeNodeGroup = &sj1li
+
+var UpdateQueueRequest = &soAcZ
+var UpdateQueueRequest_clusterIdentifier = &sqmMb
+var UpdateQueueRequest_queueIdentifier = &sC3Hi
+var UpdateQueueRequest_computeNodeGroupConfigurations = &sBPXv
+var UpdateQueueRequest_slurmConfiguration = &shzHl
+var UpdateQueueRequest_clientToken = &se4f5
+
+var UpdateQueueResponse = &sszqL
+var UpdateQueueResponse_queue = &s1dNP
+
+var AWSParallelComputingService = &smithy.ServiceSchema{Schema: &s2Y7K, Version: "2023-02-10"}

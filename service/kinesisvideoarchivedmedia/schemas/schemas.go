@@ -7,847 +7,755 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetClip                                                        smithy.SchemaExtensions
-	eGetDASHStreamingSessionURL                                     smithy.SchemaExtensions
-	eGetHLSStreamingSessionURL                                      smithy.SchemaExtensions
-	eGetImages                                                      smithy.SchemaExtensions
-	eGetMediaForFragmentList                                        smithy.SchemaExtensions
-	eListFragments                                                  smithy.SchemaExtensions
-	e_AWSAcuityReader                                               smithy.SchemaExtensions
-	eClientLimitExceededException                                   smithy.SchemaExtensions
-	eClientLimitExceededException_Message                           smithy.SchemaExtensions
-	eClipFragmentSelector                                           smithy.SchemaExtensions
-	eClipFragmentSelector_FragmentSelectorType                      smithy.SchemaExtensions
-	eClipFragmentSelector_TimestampRange                            smithy.SchemaExtensions
-	eClipFragmentSelectorType                                       smithy.SchemaExtensions
-	eClipFragmentSelectorType_PRODUCER_TIMESTAMP                    smithy.SchemaExtensions
-	eClipFragmentSelectorType_SERVER_TIMESTAMP                      smithy.SchemaExtensions
-	eClipTimestampRange                                             smithy.SchemaExtensions
-	eClipTimestampRange_StartTimestamp                              smithy.SchemaExtensions
-	eClipTimestampRange_EndTimestamp                                smithy.SchemaExtensions
-	eContainerFormat                                                smithy.SchemaExtensions
-	eContainerFormat_FRAGMENTED_MP4                                 smithy.SchemaExtensions
-	eContainerFormat_MPEG_TS                                        smithy.SchemaExtensions
-	e_ContentType                                                   smithy.SchemaExtensions
-	eDASHDisplayFragmentNumber                                      smithy.SchemaExtensions
-	eDASHDisplayFragmentNumber_ALWAYS                               smithy.SchemaExtensions
-	eDASHDisplayFragmentNumber_NEVER                                smithy.SchemaExtensions
-	eDASHDisplayFragmentTimestamp                                   smithy.SchemaExtensions
-	eDASHDisplayFragmentTimestamp_ALWAYS                            smithy.SchemaExtensions
-	eDASHDisplayFragmentTimestamp_NEVER                             smithy.SchemaExtensions
-	eDASHFragmentSelector                                           smithy.SchemaExtensions
-	eDASHFragmentSelector_FragmentSelectorType                      smithy.SchemaExtensions
-	eDASHFragmentSelector_TimestampRange                            smithy.SchemaExtensions
-	eDASHFragmentSelectorType                                       smithy.SchemaExtensions
-	eDASHFragmentSelectorType_PRODUCER_TIMESTAMP                    smithy.SchemaExtensions
-	eDASHFragmentSelectorType_SERVER_TIMESTAMP                      smithy.SchemaExtensions
-	e_DASHMaxResults                                                smithy.SchemaExtensions
-	eDASHPlaybackMode                                               smithy.SchemaExtensions
-	eDASHPlaybackMode_LIVE                                          smithy.SchemaExtensions
-	eDASHPlaybackMode_LIVE_REPLAY                                   smithy.SchemaExtensions
-	eDASHPlaybackMode_ON_DEMAND                                     smithy.SchemaExtensions
-	e_DASHStreamingSessionURL                                       smithy.SchemaExtensions
-	eDASHTimestampRange                                             smithy.SchemaExtensions
-	eDASHTimestampRange_StartTimestamp                              smithy.SchemaExtensions
-	eDASHTimestampRange_EndTimestamp                                smithy.SchemaExtensions
-	e_ErrorMessage                                                  smithy.SchemaExtensions
-	e_Expires                                                       smithy.SchemaExtensions
-	eFormat                                                         smithy.SchemaExtensions
-	eFormat_JPEG                                                    smithy.SchemaExtensions
-	eFormat_PNG                                                     smithy.SchemaExtensions
-	e_FormatConfig                                                  smithy.SchemaExtensions
-	e_FormatConfig_key                                              smithy.SchemaExtensions
-	e_FormatConfig_value                                            smithy.SchemaExtensions
-	eFormatConfigKey                                                smithy.SchemaExtensions
-	eFormatConfigKey_JPEGQuality                                    smithy.SchemaExtensions
-	e_FormatConfigValue                                             smithy.SchemaExtensions
-	eFragment                                                       smithy.SchemaExtensions
-	eFragment_FragmentNumber                                        smithy.SchemaExtensions
-	eFragment_FragmentSizeInBytes                                   smithy.SchemaExtensions
-	eFragment_ProducerTimestamp                                     smithy.SchemaExtensions
-	eFragment_ServerTimestamp                                       smithy.SchemaExtensions
-	eFragment_FragmentLengthInMilliseconds                          smithy.SchemaExtensions
-	e_FragmentList                                                  smithy.SchemaExtensions
-	e_FragmentList_member                                           smithy.SchemaExtensions
-	e_FragmentNumberList                                            smithy.SchemaExtensions
-	e_FragmentNumberList_member                                     smithy.SchemaExtensions
-	e_FragmentNumberString                                          smithy.SchemaExtensions
-	eFragmentSelector                                               smithy.SchemaExtensions
-	eFragmentSelector_FragmentSelectorType                          smithy.SchemaExtensions
-	eFragmentSelector_TimestampRange                                smithy.SchemaExtensions
-	eFragmentSelectorType                                           smithy.SchemaExtensions
-	eFragmentSelectorType_PRODUCER_TIMESTAMP                        smithy.SchemaExtensions
-	eFragmentSelectorType_SERVER_TIMESTAMP                          smithy.SchemaExtensions
-	e_GetImagesMaxResults                                           smithy.SchemaExtensions
-	e_HeightPixels                                                  smithy.SchemaExtensions
-	eHLSDiscontinuityMode                                           smithy.SchemaExtensions
-	eHLSDiscontinuityMode_ALWAYS                                    smithy.SchemaExtensions
-	eHLSDiscontinuityMode_NEVER                                     smithy.SchemaExtensions
-	eHLSDiscontinuityMode_ON_DISCONTINUITY                          smithy.SchemaExtensions
-	eHLSDisplayFragmentTimestamp                                    smithy.SchemaExtensions
-	eHLSDisplayFragmentTimestamp_ALWAYS                             smithy.SchemaExtensions
-	eHLSDisplayFragmentTimestamp_NEVER                              smithy.SchemaExtensions
-	eHLSFragmentSelector                                            smithy.SchemaExtensions
-	eHLSFragmentSelector_FragmentSelectorType                       smithy.SchemaExtensions
-	eHLSFragmentSelector_TimestampRange                             smithy.SchemaExtensions
-	eHLSFragmentSelectorType                                        smithy.SchemaExtensions
-	eHLSFragmentSelectorType_PRODUCER_TIMESTAMP                     smithy.SchemaExtensions
-	eHLSFragmentSelectorType_SERVER_TIMESTAMP                       smithy.SchemaExtensions
-	e_HLSMaxResults                                                 smithy.SchemaExtensions
-	eHLSPlaybackMode                                                smithy.SchemaExtensions
-	eHLSPlaybackMode_LIVE                                           smithy.SchemaExtensions
-	eHLSPlaybackMode_LIVE_REPLAY                                    smithy.SchemaExtensions
-	eHLSPlaybackMode_ON_DEMAND                                      smithy.SchemaExtensions
-	e_HLSStreamingSessionURL                                        smithy.SchemaExtensions
-	eHLSTimestampRange                                              smithy.SchemaExtensions
-	eHLSTimestampRange_StartTimestamp                               smithy.SchemaExtensions
-	eHLSTimestampRange_EndTimestamp                                 smithy.SchemaExtensions
-	eImage                                                          smithy.SchemaExtensions
-	eImage_TimeStamp                                                smithy.SchemaExtensions
-	eImage_Error                                                    smithy.SchemaExtensions
-	eImage_ImageContent                                             smithy.SchemaExtensions
-	e_ImageContent                                                  smithy.SchemaExtensions
-	eImageError                                                     smithy.SchemaExtensions
-	eImageError_NO_MEDIA                                            smithy.SchemaExtensions
-	eImageError_MEDIA_ERROR                                         smithy.SchemaExtensions
-	e_Images                                                        smithy.SchemaExtensions
-	e_Images_member                                                 smithy.SchemaExtensions
-	eImageSelectorType                                              smithy.SchemaExtensions
-	eImageSelectorType_PRODUCER_TIMESTAMP                           smithy.SchemaExtensions
-	eImageSelectorType_SERVER_TIMESTAMP                             smithy.SchemaExtensions
-	eInvalidArgumentException                                       smithy.SchemaExtensions
-	eInvalidArgumentException_Message                               smithy.SchemaExtensions
-	eInvalidCodecPrivateDataException                               smithy.SchemaExtensions
-	eInvalidCodecPrivateDataException_Message                       smithy.SchemaExtensions
-	eInvalidMediaFrameException                                     smithy.SchemaExtensions
-	eInvalidMediaFrameException_Message                             smithy.SchemaExtensions
-	e_ListFragmentsMaxResults                                       smithy.SchemaExtensions
-	e_Long                                                          smithy.SchemaExtensions
-	eMissingCodecPrivateDataException                               smithy.SchemaExtensions
-	eMissingCodecPrivateDataException_Message                       smithy.SchemaExtensions
-	e_NextToken                                                     smithy.SchemaExtensions
-	eNoDataRetentionException                                       smithy.SchemaExtensions
-	eNoDataRetentionException_Message                               smithy.SchemaExtensions
-	eNotAuthorizedException                                         smithy.SchemaExtensions
-	eNotAuthorizedException_Message                                 smithy.SchemaExtensions
-	e_Payload                                                       smithy.SchemaExtensions
-	e_ResourceARN                                                   smithy.SchemaExtensions
-	eResourceNotFoundException                                      smithy.SchemaExtensions
-	eResourceNotFoundException_Message                              smithy.SchemaExtensions
-	e_SamplingInterval                                              smithy.SchemaExtensions
-	e_StreamName                                                    smithy.SchemaExtensions
-	e_Timestamp                                                     smithy.SchemaExtensions
-	eTimestampRange                                                 smithy.SchemaExtensions
-	eTimestampRange_StartTimestamp                                  smithy.SchemaExtensions
-	eTimestampRange_EndTimestamp                                    smithy.SchemaExtensions
-	eUnsupportedStreamMediaTypeException                            smithy.SchemaExtensions
-	eUnsupportedStreamMediaTypeException_Message                    smithy.SchemaExtensions
-	e_WidthPixels                                                   smithy.SchemaExtensions
-	eGetClipInput                                                   smithy.SchemaExtensions
-	eGetClipInput_StreamName                                        smithy.SchemaExtensions
-	eGetClipInput_StreamARN                                         smithy.SchemaExtensions
-	eGetClipInput_ClipFragmentSelector                              smithy.SchemaExtensions
-	eGetClipOutput                                                  smithy.SchemaExtensions
-	eGetClipOutput_ContentType                                      smithy.SchemaExtensions
-	eGetClipOutput_Payload                                          smithy.SchemaExtensions
-	eGetDASHStreamingSessionURLInput                                smithy.SchemaExtensions
-	eGetDASHStreamingSessionURLInput_StreamName                     smithy.SchemaExtensions
-	eGetDASHStreamingSessionURLInput_StreamARN                      smithy.SchemaExtensions
-	eGetDASHStreamingSessionURLInput_PlaybackMode                   smithy.SchemaExtensions
-	eGetDASHStreamingSessionURLInput_DisplayFragmentTimestamp       smithy.SchemaExtensions
-	eGetDASHStreamingSessionURLInput_DisplayFragmentNumber          smithy.SchemaExtensions
-	eGetDASHStreamingSessionURLInput_DASHFragmentSelector           smithy.SchemaExtensions
-	eGetDASHStreamingSessionURLInput_Expires                        smithy.SchemaExtensions
-	eGetDASHStreamingSessionURLInput_MaxManifestFragmentResults     smithy.SchemaExtensions
-	eGetDASHStreamingSessionURLOutput                               smithy.SchemaExtensions
-	eGetDASHStreamingSessionURLOutput_DASHStreamingSessionURL       smithy.SchemaExtensions
-	eGetHLSStreamingSessionURLInput                                 smithy.SchemaExtensions
-	eGetHLSStreamingSessionURLInput_StreamName                      smithy.SchemaExtensions
-	eGetHLSStreamingSessionURLInput_StreamARN                       smithy.SchemaExtensions
-	eGetHLSStreamingSessionURLInput_PlaybackMode                    smithy.SchemaExtensions
-	eGetHLSStreamingSessionURLInput_HLSFragmentSelector             smithy.SchemaExtensions
-	eGetHLSStreamingSessionURLInput_ContainerFormat                 smithy.SchemaExtensions
-	eGetHLSStreamingSessionURLInput_DiscontinuityMode               smithy.SchemaExtensions
-	eGetHLSStreamingSessionURLInput_DisplayFragmentTimestamp        smithy.SchemaExtensions
-	eGetHLSStreamingSessionURLInput_Expires                         smithy.SchemaExtensions
-	eGetHLSStreamingSessionURLInput_MaxMediaPlaylistFragmentResults smithy.SchemaExtensions
-	eGetHLSStreamingSessionURLOutput                                smithy.SchemaExtensions
-	eGetHLSStreamingSessionURLOutput_HLSStreamingSessionURL         smithy.SchemaExtensions
-	eGetImagesInput                                                 smithy.SchemaExtensions
-	eGetImagesInput_StreamName                                      smithy.SchemaExtensions
-	eGetImagesInput_StreamARN                                       smithy.SchemaExtensions
-	eGetImagesInput_ImageSelectorType                               smithy.SchemaExtensions
-	eGetImagesInput_StartTimestamp                                  smithy.SchemaExtensions
-	eGetImagesInput_EndTimestamp                                    smithy.SchemaExtensions
-	eGetImagesInput_SamplingInterval                                smithy.SchemaExtensions
-	eGetImagesInput_Format                                          smithy.SchemaExtensions
-	eGetImagesInput_FormatConfig                                    smithy.SchemaExtensions
-	eGetImagesInput_WidthPixels                                     smithy.SchemaExtensions
-	eGetImagesInput_HeightPixels                                    smithy.SchemaExtensions
-	eGetImagesInput_MaxResults                                      smithy.SchemaExtensions
-	eGetImagesInput_NextToken                                       smithy.SchemaExtensions
-	eGetImagesOutput                                                smithy.SchemaExtensions
-	eGetImagesOutput_Images                                         smithy.SchemaExtensions
-	eGetImagesOutput_NextToken                                      smithy.SchemaExtensions
-	eGetMediaForFragmentListInput                                   smithy.SchemaExtensions
-	eGetMediaForFragmentListInput_StreamName                        smithy.SchemaExtensions
-	eGetMediaForFragmentListInput_StreamARN                         smithy.SchemaExtensions
-	eGetMediaForFragmentListInput_Fragments                         smithy.SchemaExtensions
-	eGetMediaForFragmentListOutput                                  smithy.SchemaExtensions
-	eGetMediaForFragmentListOutput_ContentType                      smithy.SchemaExtensions
-	eGetMediaForFragmentListOutput_Payload                          smithy.SchemaExtensions
-	eListFragmentsInput                                             smithy.SchemaExtensions
-	eListFragmentsInput_StreamName                                  smithy.SchemaExtensions
-	eListFragmentsInput_StreamARN                                   smithy.SchemaExtensions
-	eListFragmentsInput_MaxResults                                  smithy.SchemaExtensions
-	eListFragmentsInput_NextToken                                   smithy.SchemaExtensions
-	eListFragmentsInput_FragmentSelector                            smithy.SchemaExtensions
-	eListFragmentsOutput                                            smithy.SchemaExtensions
-	eListFragmentsOutput_Fragments                                  smithy.SchemaExtensions
-	eListFragmentsOutput_NextToken                                  smithy.SchemaExtensions
+const ns = "com.amazonaws.kinesisvideoarchivedmedia"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iGetClip                             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetClip"}
-	iGetDASHStreamingSessionURL          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetDASHStreamingSessionURL"}
-	iGetHLSStreamingSessionURL           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetHLSStreamingSessionURL"}
-	iGetImages                           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetImages"}
-	iGetMediaForFragmentList             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetMediaForFragmentList"}
-	iListFragments                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ListFragments"}
-	i_AWSAcuityReader                    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "AWSAcuityReader"}
-	iClientLimitExceededException        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ClientLimitExceededException"}
-	iClipFragmentSelector                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ClipFragmentSelector"}
-	iClipFragmentSelectorType            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ClipFragmentSelectorType"}
-	iClipTimestampRange                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ClipTimestampRange"}
-	iContainerFormat                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ContainerFormat"}
-	i_ContentType                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ContentType"}
-	iDASHDisplayFragmentNumber           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "DASHDisplayFragmentNumber"}
-	iDASHDisplayFragmentTimestamp        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "DASHDisplayFragmentTimestamp"}
-	iDASHFragmentSelector                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "DASHFragmentSelector"}
-	iDASHFragmentSelectorType            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "DASHFragmentSelectorType"}
-	i_DASHMaxResults                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "DASHMaxResults"}
-	iDASHPlaybackMode                    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "DASHPlaybackMode"}
-	i_DASHStreamingSessionURL            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "DASHStreamingSessionURL"}
-	iDASHTimestampRange                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "DASHTimestampRange"}
-	i_ErrorMessage                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ErrorMessage"}
-	i_Expires                            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "Expires"}
-	iFormat                              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "Format"}
-	i_FormatConfig                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "FormatConfig"}
-	iFormatConfigKey                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "FormatConfigKey"}
-	i_FormatConfigValue                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "FormatConfigValue"}
-	iFragment                            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "Fragment"}
-	i_FragmentList                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "FragmentList"}
-	i_FragmentNumberList                 = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "FragmentNumberList"}
-	i_FragmentNumberString               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "FragmentNumberString"}
-	iFragmentSelector                    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "FragmentSelector"}
-	iFragmentSelectorType                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "FragmentSelectorType"}
-	i_GetImagesMaxResults                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetImagesMaxResults"}
-	i_HeightPixels                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "HeightPixels"}
-	iHLSDiscontinuityMode                = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "HLSDiscontinuityMode"}
-	iHLSDisplayFragmentTimestamp         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "HLSDisplayFragmentTimestamp"}
-	iHLSFragmentSelector                 = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "HLSFragmentSelector"}
-	iHLSFragmentSelectorType             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "HLSFragmentSelectorType"}
-	i_HLSMaxResults                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "HLSMaxResults"}
-	iHLSPlaybackMode                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "HLSPlaybackMode"}
-	i_HLSStreamingSessionURL             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "HLSStreamingSessionURL"}
-	iHLSTimestampRange                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "HLSTimestampRange"}
-	iImage                               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "Image"}
-	i_ImageContent                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ImageContent"}
-	iImageError                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ImageError"}
-	i_Images                             = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "Images"}
-	iImageSelectorType                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ImageSelectorType"}
-	iInvalidArgumentException            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "InvalidArgumentException"}
-	iInvalidCodecPrivateDataException    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "InvalidCodecPrivateDataException"}
-	iInvalidMediaFrameException          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "InvalidMediaFrameException"}
-	i_ListFragmentsMaxResults            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ListFragmentsMaxResults"}
-	i_Long                               = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "Long"}
-	iMissingCodecPrivateDataException    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "MissingCodecPrivateDataException"}
-	i_NextToken                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "NextToken"}
-	iNoDataRetentionException            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "NoDataRetentionException"}
-	iNotAuthorizedException              = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "NotAuthorizedException"}
-	i_Payload                            = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "Payload"}
-	i_ResourceARN                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ResourceARN"}
-	iResourceNotFoundException           = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ResourceNotFoundException"}
-	i_SamplingInterval                   = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "SamplingInterval"}
-	i_StreamName                         = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "StreamName"}
-	i_Timestamp                          = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "Timestamp"}
-	iTimestampRange                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "TimestampRange"}
-	iUnsupportedStreamMediaTypeException = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "UnsupportedStreamMediaTypeException"}
-	i_WidthPixels                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "WidthPixels"}
-	iGetClipInput                        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetClipInput"}
-	iGetClipOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetClipOutput"}
-	iGetDASHStreamingSessionURLInput     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetDASHStreamingSessionURLInput"}
-	iGetDASHStreamingSessionURLOutput    = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetDASHStreamingSessionURLOutput"}
-	iGetHLSStreamingSessionURLInput      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetHLSStreamingSessionURLInput"}
-	iGetHLSStreamingSessionURLOutput     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetHLSStreamingSessionURLOutput"}
-	iGetImagesInput                      = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetImagesInput"}
-	iGetImagesOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetImagesOutput"}
-	iGetMediaForFragmentListInput        = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetMediaForFragmentListInput"}
-	iGetMediaForFragmentListOutput       = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "GetMediaForFragmentListOutput"}
-	iListFragmentsInput                  = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ListFragmentsInput"}
-	iListFragmentsOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.kinesisvideoarchivedmedia", Name: "ListFragmentsOutput"}
-	pUnit                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ebDyY,
+	eJ5ZY,
+	ewdPx,
+	eu8XC,
+	eyUKz,
+	e7uKe,
+	eF5wh,
+	eZlOy, eAnMV,
+	eKTPk, eJ6hD, eUbOf,
+	exuym, en7R4, eGKJM,
+	emr5N, ezmnZ, elIAe,
+	e6Gio, ebAtM, eXBNp,
+	euBZk,
+	eBJUO, ewBan, eAKG0,
+	epFWx, eBEUE, eOnO8,
+	eutZ5, e0IkK, eMlDo,
+	eyAlS, eqitK, eVXSC,
+	e67fx,
+	eQ400, eEiFN, eiVP1, eMbb8,
+	erxnS,
+	e29zU, edevm, e4Pzn,
+	euPT3,
+	eBEds,
+	eZ5w8, eKlxd, ea7zE,
+	eYlqj, eZjzq, exvI3,
+	eS0O2, e78xr,
+	eqbiC,
+	eAHZc, emX5O, esf6M, e0eBe, ekLmt, eIPj2,
+	ekljY, ef5IV,
+	e6ktD, eJSRR,
+	errJg,
+	eHMl8, ezVJl, eAbtM,
+	exo5Y, eO5ib, eqFoL,
+	ekyJv,
+	eaZlx,
+	ewL7A, eB737, eV2Mj, evQZx,
+	egqsw, egzmZ, e6ij8,
+	eJwpJ, ePmli, eui33,
+	ehFcn, epjtu, e9zOT,
+	eWc8C,
+	eY32L, eUviR, e2rvE, ez80q,
+	eDQKl,
+	evIE3, ei2OZ, etGWX,
+	eOwp4, ebFJX, eljZZ, e1ciK,
+	eAud9,
+	eRr2o, ejoo3, eI2bg,
+	eQPTH, edsKX,
+	eGAW9, eoknm, e07GP,
+	eUyIE, eaPvg,
+	eEFLB, e4h5i,
+	eYnT5, erV7l,
+	eaAhM,
+	ehAv0,
+	e2qpD, edozt,
+	eEW8R,
+	e1uD6, euc9y,
+	e6Yds, eCe6I,
+	eG5ZU,
+	eOvvl,
+	evunP, eYgrR,
+	eGsn7,
+	ehuRB,
+	enIVj,
+	exS8F, eB3dZ, eZ8wT,
+	eVI95, eiu5i,
+	et19m,
+	e9CEM, eGOml, eSjkZ, e5drc,
+	eunTm, eEcKO, eUoat,
+	eZSMo, eWrJ3, eENHq, eBQa0, eIk4f, eJJjP, ehRwZ, eerqP, eQr2U,
+	eivLR, eihv4,
+	ec0GY, e3uJn, ewUdW, eV2lm, egYgO, e7XvC, eYL7x, eTzzx, eDYhN, eOnfo,
+	eF8ol, eqA5H,
+	eYxCP, eHUOj, eZ95c, eMWlZ, eAGdD, e5cHs, ezWcH, eBzjU, epHmN, eJC7A, ezvBP, ew8jK, es0vy,
+	e2hyz, ePLmr, erSJE,
+	eccbs, eXIgN, e2P6N, ef59i,
+	ePq4x, eoa2s, ey8iu,
+	egaYT, e8346, e3YVd, e5N0c, e2UC4, eebbz,
+	eH3KJ, eBmX0, emS1F smithy.SchemaExtensions
+
+var ibDyY = n("GetClip")
+var iJ5ZY = n("GetDASHStreamingSessionURL")
+var iwdPx = n("GetHLSStreamingSessionURL")
+var iu8XC = n("GetImages")
+var iyUKz = n("GetMediaForFragmentList")
+var i7uKe = n("ListFragments")
+var iF5wh = n("AWSAcuityReader")
+var iZlOy = n("ClientLimitExceededException")
+var iKTPk = n("ClipFragmentSelector")
+var ixuym = n("ClipFragmentSelectorType")
+var imr5N = n("ClipTimestampRange")
+var i6Gio = n("ContainerFormat")
+var iuBZk = n("ContentType")
+var iBJUO = n("DASHDisplayFragmentNumber")
+var ipFWx = n("DASHDisplayFragmentTimestamp")
+var iutZ5 = n("DASHFragmentSelector")
+var iyAlS = n("DASHFragmentSelectorType")
+var i67fx = n("DASHMaxResults")
+var iQ400 = n("DASHPlaybackMode")
+var irxnS = n("DASHStreamingSessionURL")
+var i29zU = n("DASHTimestampRange")
+var iuPT3 = n("ErrorMessage")
+var iBEds = n("Expires")
+var iZ5w8 = n("Format")
+var iYlqj = n("FormatConfig")
+var iS0O2 = n("FormatConfigKey")
+var iqbiC = n("FormatConfigValue")
+var iAHZc = n("Fragment")
+var ikljY = n("FragmentList")
+var i6ktD = n("FragmentNumberList")
+var irrJg = n("FragmentNumberString")
+var iHMl8 = n("FragmentSelector")
+var ixo5Y = n("FragmentSelectorType")
+var ikyJv = n("GetImagesMaxResults")
+var iaZlx = n("HeightPixels")
+var iwL7A = n("HLSDiscontinuityMode")
+var igqsw = n("HLSDisplayFragmentTimestamp")
+var iJwpJ = n("HLSFragmentSelector")
+var ihFcn = n("HLSFragmentSelectorType")
+var iWc8C = n("HLSMaxResults")
+var iY32L = n("HLSPlaybackMode")
+var iDQKl = n("HLSStreamingSessionURL")
+var ivIE3 = n("HLSTimestampRange")
+var iOwp4 = n("Image")
+var iAud9 = n("ImageContent")
+var iRr2o = n("ImageError")
+var iQPTH = n("Images")
+var iGAW9 = n("ImageSelectorType")
+var iUyIE = n("InvalidArgumentException")
+var iEFLB = n("InvalidCodecPrivateDataException")
+var iYnT5 = n("InvalidMediaFrameException")
+var iaAhM = n("ListFragmentsMaxResults")
+var ihAv0 = n("Long")
+var i2qpD = n("MissingCodecPrivateDataException")
+var iEW8R = n("NextToken")
+var i1uD6 = n("NoDataRetentionException")
+var i6Yds = n("NotAuthorizedException")
+var iG5ZU = n("Payload")
+var iOvvl = n("ResourceARN")
+var ivunP = n("ResourceNotFoundException")
+var iGsn7 = n("SamplingInterval")
+var ihuRB = n("StreamName")
+var inIVj = n("Timestamp")
+var ixS8F = n("TimestampRange")
+var iVI95 = n("UnsupportedStreamMediaTypeException")
+var it19m = n("WidthPixels")
+var i9CEM = n("GetClipInput")
+var iunTm = n("GetClipOutput")
+var iZSMo = n("GetDASHStreamingSessionURLInput")
+var iivLR = n("GetDASHStreamingSessionURLOutput")
+var ic0GY = n("GetHLSStreamingSessionURLInput")
+var iF8ol = n("GetHLSStreamingSessionURLOutput")
+var iYxCP = n("GetImagesInput")
+var i2hyz = n("GetImagesOutput")
+var iccbs = n("GetMediaForFragmentListInput")
+var iPq4x = n("GetMediaForFragmentListOutput")
+var igaYT = n("ListFragmentsInput")
+var iH3KJ = n("ListFragmentsOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getClip",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getDASHStreamingSessionURL",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getHLSStreamingSessionURL",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getImages",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getMediaForFragmentList",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/listFragments",
 	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
 
-var mClientLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sClientLimitExceededException_Message}}
-var mClipFragmentSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sClipFragmentSelector_FragmentSelectorType, &sClipFragmentSelector_TimestampRange}}
-var mClipFragmentSelectorType = smithy.SchemaMembers{List: []*smithy.Schema{&sClipFragmentSelectorType_PRODUCER_TIMESTAMP, &sClipFragmentSelectorType_SERVER_TIMESTAMP}}
-var mClipTimestampRange = smithy.SchemaMembers{List: []*smithy.Schema{&sClipTimestampRange_StartTimestamp, &sClipTimestampRange_EndTimestamp}}
-var mContainerFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sContainerFormat_FRAGMENTED_MP4, &sContainerFormat_MPEG_TS}}
-var mDASHDisplayFragmentNumber = smithy.SchemaMembers{List: []*smithy.Schema{&sDASHDisplayFragmentNumber_ALWAYS, &sDASHDisplayFragmentNumber_NEVER}}
-var mDASHDisplayFragmentTimestamp = smithy.SchemaMembers{List: []*smithy.Schema{&sDASHDisplayFragmentTimestamp_ALWAYS, &sDASHDisplayFragmentTimestamp_NEVER}}
-var mDASHFragmentSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sDASHFragmentSelector_FragmentSelectorType, &sDASHFragmentSelector_TimestampRange}}
-var mDASHFragmentSelectorType = smithy.SchemaMembers{List: []*smithy.Schema{&sDASHFragmentSelectorType_PRODUCER_TIMESTAMP, &sDASHFragmentSelectorType_SERVER_TIMESTAMP}}
-var mDASHPlaybackMode = smithy.SchemaMembers{List: []*smithy.Schema{&sDASHPlaybackMode_LIVE, &sDASHPlaybackMode_LIVE_REPLAY, &sDASHPlaybackMode_ON_DEMAND}}
-var mDASHTimestampRange = smithy.SchemaMembers{List: []*smithy.Schema{&sDASHTimestampRange_StartTimestamp, &sDASHTimestampRange_EndTimestamp}}
-var mFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sFormat_JPEG, &sFormat_PNG}}
-var m_FormatConfig = smithy.SchemaMembers{List: []*smithy.Schema{&s_FormatConfig_key, &s_FormatConfig_value}}
-var mFormatConfigKey = smithy.SchemaMembers{List: []*smithy.Schema{&sFormatConfigKey_JPEGQuality}}
-var mFragment = smithy.SchemaMembers{List: []*smithy.Schema{&sFragment_FragmentNumber, &sFragment_FragmentSizeInBytes, &sFragment_ProducerTimestamp, &sFragment_ServerTimestamp, &sFragment_FragmentLengthInMilliseconds}}
-var m_FragmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FragmentList_member}}
-var m_FragmentNumberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FragmentNumberList_member}}
-var mFragmentSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sFragmentSelector_FragmentSelectorType, &sFragmentSelector_TimestampRange}}
-var mFragmentSelectorType = smithy.SchemaMembers{List: []*smithy.Schema{&sFragmentSelectorType_PRODUCER_TIMESTAMP, &sFragmentSelectorType_SERVER_TIMESTAMP}}
-var mHLSDiscontinuityMode = smithy.SchemaMembers{List: []*smithy.Schema{&sHLSDiscontinuityMode_ALWAYS, &sHLSDiscontinuityMode_NEVER, &sHLSDiscontinuityMode_ON_DISCONTINUITY}}
-var mHLSDisplayFragmentTimestamp = smithy.SchemaMembers{List: []*smithy.Schema{&sHLSDisplayFragmentTimestamp_ALWAYS, &sHLSDisplayFragmentTimestamp_NEVER}}
-var mHLSFragmentSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sHLSFragmentSelector_FragmentSelectorType, &sHLSFragmentSelector_TimestampRange}}
-var mHLSFragmentSelectorType = smithy.SchemaMembers{List: []*smithy.Schema{&sHLSFragmentSelectorType_PRODUCER_TIMESTAMP, &sHLSFragmentSelectorType_SERVER_TIMESTAMP}}
-var mHLSPlaybackMode = smithy.SchemaMembers{List: []*smithy.Schema{&sHLSPlaybackMode_LIVE, &sHLSPlaybackMode_LIVE_REPLAY, &sHLSPlaybackMode_ON_DEMAND}}
-var mHLSTimestampRange = smithy.SchemaMembers{List: []*smithy.Schema{&sHLSTimestampRange_StartTimestamp, &sHLSTimestampRange_EndTimestamp}}
-var mImage = smithy.SchemaMembers{List: []*smithy.Schema{&sImage_TimeStamp, &sImage_Error, &sImage_ImageContent}}
-var mImageError = smithy.SchemaMembers{List: []*smithy.Schema{&sImageError_NO_MEDIA, &sImageError_MEDIA_ERROR}}
-var m_Images = smithy.SchemaMembers{List: []*smithy.Schema{&s_Images_member}}
-var mImageSelectorType = smithy.SchemaMembers{List: []*smithy.Schema{&sImageSelectorType_PRODUCER_TIMESTAMP, &sImageSelectorType_SERVER_TIMESTAMP}}
-var mInvalidArgumentException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidArgumentException_Message}}
-var mInvalidCodecPrivateDataException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidCodecPrivateDataException_Message}}
-var mInvalidMediaFrameException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidMediaFrameException_Message}}
-var mMissingCodecPrivateDataException = smithy.SchemaMembers{List: []*smithy.Schema{&sMissingCodecPrivateDataException_Message}}
-var mNoDataRetentionException = smithy.SchemaMembers{List: []*smithy.Schema{&sNoDataRetentionException_Message}}
-var mNotAuthorizedException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotAuthorizedException_Message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mTimestampRange = smithy.SchemaMembers{List: []*smithy.Schema{&sTimestampRange_StartTimestamp, &sTimestampRange_EndTimestamp}}
-var mUnsupportedStreamMediaTypeException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedStreamMediaTypeException_Message}}
-var mGetClipInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetClipInput_StreamName, &sGetClipInput_StreamARN, &sGetClipInput_ClipFragmentSelector}}
-var mGetClipOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetClipOutput_ContentType, &sGetClipOutput_Payload}}
-var mGetDASHStreamingSessionURLInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDASHStreamingSessionURLInput_StreamName, &sGetDASHStreamingSessionURLInput_StreamARN, &sGetDASHStreamingSessionURLInput_PlaybackMode, &sGetDASHStreamingSessionURLInput_DisplayFragmentTimestamp, &sGetDASHStreamingSessionURLInput_DisplayFragmentNumber, &sGetDASHStreamingSessionURLInput_DASHFragmentSelector, &sGetDASHStreamingSessionURLInput_Expires, &sGetDASHStreamingSessionURLInput_MaxManifestFragmentResults}}
-var mGetDASHStreamingSessionURLOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDASHStreamingSessionURLOutput_DASHStreamingSessionURL}}
-var mGetHLSStreamingSessionURLInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHLSStreamingSessionURLInput_StreamName, &sGetHLSStreamingSessionURLInput_StreamARN, &sGetHLSStreamingSessionURLInput_PlaybackMode, &sGetHLSStreamingSessionURLInput_HLSFragmentSelector, &sGetHLSStreamingSessionURLInput_ContainerFormat, &sGetHLSStreamingSessionURLInput_DiscontinuityMode, &sGetHLSStreamingSessionURLInput_DisplayFragmentTimestamp, &sGetHLSStreamingSessionURLInput_Expires, &sGetHLSStreamingSessionURLInput_MaxMediaPlaylistFragmentResults}, Hash: &hGetHLSStreamingSessionURLInput}
-var mGetHLSStreamingSessionURLOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHLSStreamingSessionURLOutput_HLSStreamingSessionURL}}
-var mGetImagesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImagesInput_StreamName, &sGetImagesInput_StreamARN, &sGetImagesInput_ImageSelectorType, &sGetImagesInput_StartTimestamp, &sGetImagesInput_EndTimestamp, &sGetImagesInput_SamplingInterval, &sGetImagesInput_Format, &sGetImagesInput_FormatConfig, &sGetImagesInput_WidthPixels, &sGetImagesInput_HeightPixels, &sGetImagesInput_MaxResults, &sGetImagesInput_NextToken}, Hash: &hGetImagesInput}
-var mGetImagesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetImagesOutput_Images, &sGetImagesOutput_NextToken}}
-var mGetMediaForFragmentListInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMediaForFragmentListInput_StreamName, &sGetMediaForFragmentListInput_StreamARN, &sGetMediaForFragmentListInput_Fragments}}
-var mGetMediaForFragmentListOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMediaForFragmentListOutput_ContentType, &sGetMediaForFragmentListOutput_Payload}}
-var mListFragmentsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListFragmentsInput_StreamName, &sListFragmentsInput_StreamARN, &sListFragmentsInput_MaxResults, &sListFragmentsInput_NextToken, &sListFragmentsInput_FragmentSelector}}
-var mListFragmentsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListFragmentsOutput_Fragments, &sListFragmentsOutput_NextToken}}
+var mZlOy = l(&sAnMV)
+var mKTPk = l(&sJ6hD, &sUbOf)
+var mxuym = l(&sn7R4, &sGKJM)
+var mmr5N = l(&szmnZ, &slIAe)
+var m6Gio = l(&sbAtM, &sXBNp)
+var mBJUO = l(&swBan, &sAKG0)
+var mpFWx = l(&sBEUE, &sOnO8)
+var mutZ5 = l(&s0IkK, &sMlDo)
+var myAlS = l(&sqitK, &sVXSC)
+var mQ400 = l(&sEiFN, &siVP1, &sMbb8)
+var m29zU = l(&sdevm, &s4Pzn)
+var mZ5w8 = l(&sKlxd, &sa7zE)
+var mYlqj = l(&sZjzq, &sxvI3)
+var mS0O2 = l(&s78xr)
+var mAHZc = l(&smX5O, &ssf6M, &s0eBe, &skLmt, &sIPj2)
+var mkljY = l(&sf5IV)
+var m6ktD = l(&sJSRR)
+var mHMl8 = l(&szVJl, &sAbtM)
+var mxo5Y = l(&sO5ib, &sqFoL)
+var mwL7A = l(&sB737, &sV2Mj, &svQZx)
+var mgqsw = l(&sgzmZ, &s6ij8)
+var mJwpJ = l(&sPmli, &sui33)
+var mhFcn = l(&spjtu, &s9zOT)
+var mY32L = l(&sUviR, &s2rvE, &sz80q)
+var mvIE3 = l(&si2OZ, &stGWX)
+var mOwp4 = l(&sbFJX, &sljZZ, &s1ciK)
+var mRr2o = l(&sjoo3, &sI2bg)
+var mQPTH = l(&sdsKX)
+var mGAW9 = l(&soknm, &s07GP)
+var mUyIE = l(&saPvg)
+var mEFLB = l(&s4h5i)
+var mYnT5 = l(&srV7l)
+var m2qpD = l(&sdozt)
+var m1uD6 = l(&suc9y)
+var m6Yds = l(&sCe6I)
+var mvunP = l(&sYgrR)
+var mxS8F = l(&sB3dZ, &sZ8wT)
+var mVI95 = l(&siu5i)
+var m9CEM = l(&sGOml, &sSjkZ, &s5drc)
+var munTm = l(&sEcKO, &sUoat)
+var mZSMo = l(&sWrJ3, &sENHq, &sBQa0, &sIk4f, &sJJjP, &shRwZ, &serqP, &sQr2U)
+var mivLR = l(&sihv4)
+var mc0GY = lh(&hc0GY, &s3uJn, &swUdW, &sV2lm, &sgYgO, &s7XvC, &sYL7x, &sTzzx, &sDYhN, &sOnfo)
+var mF8ol = l(&sqA5H)
+var mYxCP = lh(&hYxCP, &sHUOj, &sZ95c, &sMWlZ, &sAGdD, &s5cHs, &szWcH, &sBzjU, &spHmN, &sJC7A, &szvBP, &sw8jK, &ss0vy)
+var m2hyz = l(&sPLmr, &srSJE)
+var mccbs = l(&sXIgN, &s2P6N, &sf59i)
+var mPq4x = l(&soa2s, &sy8iu)
+var mgaYT = l(&s8346, &s3YVd, &s5N0c, &s2UC4, &sebbz)
+var mH3KJ = l(&sBmX0, &smS1F)
 
-var hGetHLSStreamingSessionURLInput = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hc0GY = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 7, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 0, 2, 6, 9, 0, 0, 3, 8, 5, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hGetImagesInput = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hYxCP = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	0, 5, 9, 10, 0, 0, 0, 0, 0, 0, 12, 8, 0, 4, 11, 0, 6, 0, 0, 0, 0, 0, 0, 0,
 	0, 1, 0, 0, 0, 7, 2, 3,
 }}
 
-var sGetClip = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetClip, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetClip})
-var sGetDASHStreamingSessionURL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDASHStreamingSessionURL, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetDASHStreamingSessionURL})
-var sGetHLSStreamingSessionURL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHLSStreamingSessionURL, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetHLSStreamingSessionURL})
-var sGetImages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImages, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetImages})
-var sGetMediaForFragmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMediaForFragmentList, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetMediaForFragmentList})
-var sListFragments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFragments, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eListFragments})
-var s_AWSAcuityReader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSAcuityReader, Type: smithy.ShapeTypeService, Ext: &e_AWSAcuityReader})
-var sClientLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientLimitExceededException, Members: &mClientLimitExceededException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eClientLimitExceededException})
-var sClientLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eClientLimitExceededException_Message})
-var sClipFragmentSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClipFragmentSelector, Members: &mClipFragmentSelector, Type: smithy.ShapeTypeStructure, Ext: &eClipFragmentSelector})
-var sClipFragmentSelector_FragmentSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FragmentSelectorType", ID: &iClipFragmentSelectorType, Members: &mClipFragmentSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eClipFragmentSelector_FragmentSelectorType})
-var sClipFragmentSelector_TimestampRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimestampRange", ID: &iClipTimestampRange, Members: &mClipTimestampRange, Type: smithy.ShapeTypeStructure, Ext: &eClipFragmentSelector_TimestampRange})
-var sClipFragmentSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClipFragmentSelectorType, Members: &mClipFragmentSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eClipFragmentSelectorType})
-var sClipFragmentSelectorType_PRODUCER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClipFragmentSelectorType_PRODUCER_TIMESTAMP})
-var sClipFragmentSelectorType_SERVER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eClipFragmentSelectorType_SERVER_TIMESTAMP})
-var sClipTimestampRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClipTimestampRange, Members: &mClipTimestampRange, Type: smithy.ShapeTypeStructure, Ext: &eClipTimestampRange})
-var sClipTimestampRange_StartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eClipTimestampRange_StartTimestamp})
-var sClipTimestampRange_EndTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eClipTimestampRange_EndTimestamp})
-var sContainerFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContainerFormat, Members: &mContainerFormat, Type: smithy.ShapeTypeEnum, Ext: &eContainerFormat})
-var sContainerFormat_FRAGMENTED_MP4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FRAGMENTED_MP4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContainerFormat_FRAGMENTED_MP4})
-var sContainerFormat_MPEG_TS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MPEG_TS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContainerFormat_MPEG_TS})
-var s_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentType, Type: smithy.ShapeTypeString, Ext: &e_ContentType})
-var sDASHDisplayFragmentNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDASHDisplayFragmentNumber, Members: &mDASHDisplayFragmentNumber, Type: smithy.ShapeTypeEnum, Ext: &eDASHDisplayFragmentNumber})
-var sDASHDisplayFragmentNumber_ALWAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALWAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDASHDisplayFragmentNumber_ALWAYS})
-var sDASHDisplayFragmentNumber_NEVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDASHDisplayFragmentNumber_NEVER})
-var sDASHDisplayFragmentTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDASHDisplayFragmentTimestamp, Members: &mDASHDisplayFragmentTimestamp, Type: smithy.ShapeTypeEnum, Ext: &eDASHDisplayFragmentTimestamp})
-var sDASHDisplayFragmentTimestamp_ALWAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALWAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDASHDisplayFragmentTimestamp_ALWAYS})
-var sDASHDisplayFragmentTimestamp_NEVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDASHDisplayFragmentTimestamp_NEVER})
-var sDASHFragmentSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDASHFragmentSelector, Members: &mDASHFragmentSelector, Type: smithy.ShapeTypeStructure, Ext: &eDASHFragmentSelector})
-var sDASHFragmentSelector_FragmentSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FragmentSelectorType", ID: &iDASHFragmentSelectorType, Members: &mDASHFragmentSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eDASHFragmentSelector_FragmentSelectorType})
-var sDASHFragmentSelector_TimestampRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimestampRange", ID: &iDASHTimestampRange, Members: &mDASHTimestampRange, Type: smithy.ShapeTypeStructure, Ext: &eDASHFragmentSelector_TimestampRange})
-var sDASHFragmentSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDASHFragmentSelectorType, Members: &mDASHFragmentSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eDASHFragmentSelectorType})
-var sDASHFragmentSelectorType_PRODUCER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDASHFragmentSelectorType_PRODUCER_TIMESTAMP})
-var sDASHFragmentSelectorType_SERVER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDASHFragmentSelectorType_SERVER_TIMESTAMP})
-var s_DASHMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DASHMaxResults, Type: smithy.ShapeTypeLong, Ext: &e_DASHMaxResults})
-var sDASHPlaybackMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDASHPlaybackMode, Members: &mDASHPlaybackMode, Type: smithy.ShapeTypeEnum, Ext: &eDASHPlaybackMode})
-var sDASHPlaybackMode_LIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDASHPlaybackMode_LIVE})
-var sDASHPlaybackMode_LIVE_REPLAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIVE_REPLAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDASHPlaybackMode_LIVE_REPLAY})
-var sDASHPlaybackMode_ON_DEMAND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON_DEMAND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDASHPlaybackMode_ON_DEMAND})
-var s_DASHStreamingSessionURL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DASHStreamingSessionURL, Type: smithy.ShapeTypeString, Ext: &e_DASHStreamingSessionURL})
-var sDASHTimestampRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDASHTimestampRange, Members: &mDASHTimestampRange, Type: smithy.ShapeTypeStructure, Ext: &eDASHTimestampRange})
-var sDASHTimestampRange_StartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDASHTimestampRange_StartTimestamp})
-var sDASHTimestampRange_EndTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDASHTimestampRange_EndTimestamp})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_Expires = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Expires, Type: smithy.ShapeTypeInteger, Ext: &e_Expires})
-var sFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormat, Members: &mFormat, Type: smithy.ShapeTypeEnum, Ext: &eFormat})
-var sFormat_JPEG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JPEG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormat_JPEG})
-var sFormat_PNG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PNG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormat_PNG})
-var s_FormatConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormatConfig, Members: &m_FormatConfig, Type: smithy.ShapeTypeMap, Ext: &e_FormatConfig})
-var s_FormatConfig_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iFormatConfigKey, Members: &mFormatConfigKey, Type: smithy.ShapeTypeEnum, Ext: &e_FormatConfig_key})
-var s_FormatConfig_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_FormatConfigValue, Type: smithy.ShapeTypeString, Ext: &e_FormatConfig_value})
-var sFormatConfigKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFormatConfigKey, Members: &mFormatConfigKey, Type: smithy.ShapeTypeEnum, Ext: &eFormatConfigKey})
-var sFormatConfigKey_JPEGQuality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JPEGQuality", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFormatConfigKey_JPEGQuality})
-var s_FormatConfigValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FormatConfigValue, Type: smithy.ShapeTypeString, Ext: &e_FormatConfigValue})
-var sFragment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFragment, Members: &mFragment, Type: smithy.ShapeTypeStructure, Ext: &eFragment})
-var sFragment_FragmentNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FragmentNumber", ID: &i_FragmentNumberString, Type: smithy.ShapeTypeString, Ext: &eFragment_FragmentNumber})
-var sFragment_FragmentSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FragmentSizeInBytes", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eFragment_FragmentSizeInBytes})
-var sFragment_ProducerTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProducerTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFragment_ProducerTimestamp})
-var sFragment_ServerTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eFragment_ServerTimestamp})
-var sFragment_FragmentLengthInMilliseconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FragmentLengthInMilliseconds", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eFragment_FragmentLengthInMilliseconds})
-var s_FragmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FragmentList, Members: &m_FragmentList, Type: smithy.ShapeTypeList, Ext: &e_FragmentList})
-var s_FragmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFragment, Members: &mFragment, Type: smithy.ShapeTypeStructure, Ext: &e_FragmentList_member})
-var s_FragmentNumberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FragmentNumberList, Members: &m_FragmentNumberList, Type: smithy.ShapeTypeList, Ext: &e_FragmentNumberList})
-var s_FragmentNumberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FragmentNumberString, Type: smithy.ShapeTypeString, Ext: &e_FragmentNumberList_member})
-var s_FragmentNumberString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FragmentNumberString, Type: smithy.ShapeTypeString, Ext: &e_FragmentNumberString})
-var sFragmentSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFragmentSelector, Members: &mFragmentSelector, Type: smithy.ShapeTypeStructure, Ext: &eFragmentSelector})
-var sFragmentSelector_FragmentSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FragmentSelectorType", ID: &iFragmentSelectorType, Members: &mFragmentSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eFragmentSelector_FragmentSelectorType})
-var sFragmentSelector_TimestampRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimestampRange", ID: &iTimestampRange, Members: &mTimestampRange, Type: smithy.ShapeTypeStructure, Ext: &eFragmentSelector_TimestampRange})
-var sFragmentSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFragmentSelectorType, Members: &mFragmentSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eFragmentSelectorType})
-var sFragmentSelectorType_PRODUCER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFragmentSelectorType_PRODUCER_TIMESTAMP})
-var sFragmentSelectorType_SERVER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFragmentSelectorType_SERVER_TIMESTAMP})
-var s_GetImagesMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetImagesMaxResults, Type: smithy.ShapeTypeLong, Ext: &e_GetImagesMaxResults})
-var s_HeightPixels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HeightPixels, Type: smithy.ShapeTypeInteger, Ext: &e_HeightPixels})
-var sHLSDiscontinuityMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHLSDiscontinuityMode, Members: &mHLSDiscontinuityMode, Type: smithy.ShapeTypeEnum, Ext: &eHLSDiscontinuityMode})
-var sHLSDiscontinuityMode_ALWAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALWAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHLSDiscontinuityMode_ALWAYS})
-var sHLSDiscontinuityMode_NEVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHLSDiscontinuityMode_NEVER})
-var sHLSDiscontinuityMode_ON_DISCONTINUITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON_DISCONTINUITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHLSDiscontinuityMode_ON_DISCONTINUITY})
-var sHLSDisplayFragmentTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHLSDisplayFragmentTimestamp, Members: &mHLSDisplayFragmentTimestamp, Type: smithy.ShapeTypeEnum, Ext: &eHLSDisplayFragmentTimestamp})
-var sHLSDisplayFragmentTimestamp_ALWAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALWAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHLSDisplayFragmentTimestamp_ALWAYS})
-var sHLSDisplayFragmentTimestamp_NEVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHLSDisplayFragmentTimestamp_NEVER})
-var sHLSFragmentSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHLSFragmentSelector, Members: &mHLSFragmentSelector, Type: smithy.ShapeTypeStructure, Ext: &eHLSFragmentSelector})
-var sHLSFragmentSelector_FragmentSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FragmentSelectorType", ID: &iHLSFragmentSelectorType, Members: &mHLSFragmentSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eHLSFragmentSelector_FragmentSelectorType})
-var sHLSFragmentSelector_TimestampRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimestampRange", ID: &iHLSTimestampRange, Members: &mHLSTimestampRange, Type: smithy.ShapeTypeStructure, Ext: &eHLSFragmentSelector_TimestampRange})
-var sHLSFragmentSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHLSFragmentSelectorType, Members: &mHLSFragmentSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eHLSFragmentSelectorType})
-var sHLSFragmentSelectorType_PRODUCER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHLSFragmentSelectorType_PRODUCER_TIMESTAMP})
-var sHLSFragmentSelectorType_SERVER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHLSFragmentSelectorType_SERVER_TIMESTAMP})
-var s_HLSMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HLSMaxResults, Type: smithy.ShapeTypeLong, Ext: &e_HLSMaxResults})
-var sHLSPlaybackMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHLSPlaybackMode, Members: &mHLSPlaybackMode, Type: smithy.ShapeTypeEnum, Ext: &eHLSPlaybackMode})
-var sHLSPlaybackMode_LIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHLSPlaybackMode_LIVE})
-var sHLSPlaybackMode_LIVE_REPLAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIVE_REPLAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHLSPlaybackMode_LIVE_REPLAY})
-var sHLSPlaybackMode_ON_DEMAND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON_DEMAND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHLSPlaybackMode_ON_DEMAND})
-var s_HLSStreamingSessionURL = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HLSStreamingSessionURL, Type: smithy.ShapeTypeString, Ext: &e_HLSStreamingSessionURL})
-var sHLSTimestampRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHLSTimestampRange, Members: &mHLSTimestampRange, Type: smithy.ShapeTypeStructure, Ext: &eHLSTimestampRange})
-var sHLSTimestampRange_StartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eHLSTimestampRange_StartTimestamp})
-var sHLSTimestampRange_EndTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eHLSTimestampRange_EndTimestamp})
-var sImage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImage, Members: &mImage, Type: smithy.ShapeTypeStructure, Ext: &eImage})
-var sImage_TimeStamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeStamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eImage_TimeStamp})
-var sImage_Error = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Error", ID: &iImageError, Members: &mImageError, Type: smithy.ShapeTypeEnum, Ext: &eImage_Error})
-var sImage_ImageContent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageContent", ID: &i_ImageContent, Type: smithy.ShapeTypeString, Ext: &eImage_ImageContent})
-var s_ImageContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageContent, Type: smithy.ShapeTypeString, Ext: &e_ImageContent})
-var sImageError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageError, Members: &mImageError, Type: smithy.ShapeTypeEnum, Ext: &eImageError})
-var sImageError_NO_MEDIA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_MEDIA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageError_NO_MEDIA})
-var sImageError_MEDIA_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIA_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageError_MEDIA_ERROR})
-var s_Images = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Images, Members: &m_Images, Type: smithy.ShapeTypeList, Ext: &e_Images})
-var s_Images_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImage, Members: &mImage, Type: smithy.ShapeTypeStructure, Ext: &e_Images_member})
-var sImageSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageSelectorType, Members: &mImageSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eImageSelectorType})
-var sImageSelectorType_PRODUCER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSelectorType_PRODUCER_TIMESTAMP})
-var sImageSelectorType_SERVER_TIMESTAMP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVER_TIMESTAMP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageSelectorType_SERVER_TIMESTAMP})
-var sInvalidArgumentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidArgumentException, Members: &mInvalidArgumentException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eInvalidArgumentException})
-var sInvalidArgumentException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidArgumentException_Message})
-var sInvalidCodecPrivateDataException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidCodecPrivateDataException, Members: &mInvalidCodecPrivateDataException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eInvalidCodecPrivateDataException})
-var sInvalidCodecPrivateDataException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidCodecPrivateDataException_Message})
-var sInvalidMediaFrameException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidMediaFrameException, Members: &mInvalidMediaFrameException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eInvalidMediaFrameException})
-var sInvalidMediaFrameException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidMediaFrameException_Message})
-var s_ListFragmentsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListFragmentsMaxResults, Type: smithy.ShapeTypeLong, Ext: &e_ListFragmentsMaxResults})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var sMissingCodecPrivateDataException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMissingCodecPrivateDataException, Members: &mMissingCodecPrivateDataException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eMissingCodecPrivateDataException})
-var sMissingCodecPrivateDataException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eMissingCodecPrivateDataException_Message})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNoDataRetentionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoDataRetentionException, Members: &mNoDataRetentionException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eNoDataRetentionException})
-var sNoDataRetentionException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNoDataRetentionException_Message})
-var sNotAuthorizedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotAuthorizedException, Members: &mNotAuthorizedException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eNotAuthorizedException})
-var sNotAuthorizedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eNotAuthorizedException_Message})
-var s_Payload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Payload, Traits: &t8, Type: smithy.ShapeTypeBlob, Ext: &e_Payload})
-var s_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &e_ResourceARN})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_SamplingInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SamplingInterval, Type: smithy.ShapeTypeInteger, Ext: &e_SamplingInterval})
-var s_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &e_StreamName})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTimestampRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimestampRange, Members: &mTimestampRange, Type: smithy.ShapeTypeStructure, Ext: &eTimestampRange})
-var sTimestampRange_StartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimestampRange_StartTimestamp})
-var sTimestampRange_EndTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimestampRange_EndTimestamp})
-var sUnsupportedStreamMediaTypeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedStreamMediaTypeException, Members: &mUnsupportedStreamMediaTypeException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedStreamMediaTypeException})
-var sUnsupportedStreamMediaTypeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eUnsupportedStreamMediaTypeException_Message})
-var s_WidthPixels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WidthPixels, Type: smithy.ShapeTypeInteger, Ext: &e_WidthPixels})
-var sGetClipInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetClipInput, Members: &mGetClipInput, Type: smithy.ShapeTypeStructure, Ext: &eGetClipInput})
-var sGetClipInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eGetClipInput_StreamName})
-var sGetClipInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eGetClipInput_StreamARN})
-var sGetClipInput_ClipFragmentSelector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClipFragmentSelector", ID: &iClipFragmentSelector, Members: &mClipFragmentSelector, Type: smithy.ShapeTypeStructure, Ext: &eGetClipInput_ClipFragmentSelector})
-var sGetClipOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetClipOutput, Members: &mGetClipOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetClipOutput})
-var sGetClipOutput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_ContentType, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &eGetClipOutput_ContentType})
-var sGetClipOutput_Payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Payload", ID: &i_Payload, Traits: &t11, Type: smithy.ShapeTypeBlob, Ext: &eGetClipOutput_Payload})
-var sGetDASHStreamingSessionURLInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDASHStreamingSessionURLInput, Members: &mGetDASHStreamingSessionURLInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDASHStreamingSessionURLInput})
-var sGetDASHStreamingSessionURLInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eGetDASHStreamingSessionURLInput_StreamName})
-var sGetDASHStreamingSessionURLInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eGetDASHStreamingSessionURLInput_StreamARN})
-var sGetDASHStreamingSessionURLInput_PlaybackMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaybackMode", ID: &iDASHPlaybackMode, Members: &mDASHPlaybackMode, Type: smithy.ShapeTypeEnum, Ext: &eGetDASHStreamingSessionURLInput_PlaybackMode})
-var sGetDASHStreamingSessionURLInput_DisplayFragmentTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayFragmentTimestamp", ID: &iDASHDisplayFragmentTimestamp, Members: &mDASHDisplayFragmentTimestamp, Type: smithy.ShapeTypeEnum, Ext: &eGetDASHStreamingSessionURLInput_DisplayFragmentTimestamp})
-var sGetDASHStreamingSessionURLInput_DisplayFragmentNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayFragmentNumber", ID: &iDASHDisplayFragmentNumber, Members: &mDASHDisplayFragmentNumber, Type: smithy.ShapeTypeEnum, Ext: &eGetDASHStreamingSessionURLInput_DisplayFragmentNumber})
-var sGetDASHStreamingSessionURLInput_DASHFragmentSelector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DASHFragmentSelector", ID: &iDASHFragmentSelector, Members: &mDASHFragmentSelector, Type: smithy.ShapeTypeStructure, Ext: &eGetDASHStreamingSessionURLInput_DASHFragmentSelector})
-var sGetDASHStreamingSessionURLInput_Expires = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expires", ID: &i_Expires, Type: smithy.ShapeTypeInteger, Ext: &eGetDASHStreamingSessionURLInput_Expires})
-var sGetDASHStreamingSessionURLInput_MaxManifestFragmentResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxManifestFragmentResults", ID: &i_DASHMaxResults, Type: smithy.ShapeTypeLong, Ext: &eGetDASHStreamingSessionURLInput_MaxManifestFragmentResults})
-var sGetDASHStreamingSessionURLOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDASHStreamingSessionURLOutput, Members: &mGetDASHStreamingSessionURLOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDASHStreamingSessionURLOutput})
-var sGetDASHStreamingSessionURLOutput_DASHStreamingSessionURL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DASHStreamingSessionURL", ID: &i_DASHStreamingSessionURL, Type: smithy.ShapeTypeString, Ext: &eGetDASHStreamingSessionURLOutput_DASHStreamingSessionURL})
-var sGetHLSStreamingSessionURLInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHLSStreamingSessionURLInput, Members: &mGetHLSStreamingSessionURLInput, Type: smithy.ShapeTypeStructure, Ext: &eGetHLSStreamingSessionURLInput})
-var sGetHLSStreamingSessionURLInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eGetHLSStreamingSessionURLInput_StreamName})
-var sGetHLSStreamingSessionURLInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eGetHLSStreamingSessionURLInput_StreamARN})
-var sGetHLSStreamingSessionURLInput_PlaybackMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PlaybackMode", ID: &iHLSPlaybackMode, Members: &mHLSPlaybackMode, Type: smithy.ShapeTypeEnum, Ext: &eGetHLSStreamingSessionURLInput_PlaybackMode})
-var sGetHLSStreamingSessionURLInput_HLSFragmentSelector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HLSFragmentSelector", ID: &iHLSFragmentSelector, Members: &mHLSFragmentSelector, Type: smithy.ShapeTypeStructure, Ext: &eGetHLSStreamingSessionURLInput_HLSFragmentSelector})
-var sGetHLSStreamingSessionURLInput_ContainerFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContainerFormat", ID: &iContainerFormat, Members: &mContainerFormat, Type: smithy.ShapeTypeEnum, Ext: &eGetHLSStreamingSessionURLInput_ContainerFormat})
-var sGetHLSStreamingSessionURLInput_DiscontinuityMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiscontinuityMode", ID: &iHLSDiscontinuityMode, Members: &mHLSDiscontinuityMode, Type: smithy.ShapeTypeEnum, Ext: &eGetHLSStreamingSessionURLInput_DiscontinuityMode})
-var sGetHLSStreamingSessionURLInput_DisplayFragmentTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayFragmentTimestamp", ID: &iHLSDisplayFragmentTimestamp, Members: &mHLSDisplayFragmentTimestamp, Type: smithy.ShapeTypeEnum, Ext: &eGetHLSStreamingSessionURLInput_DisplayFragmentTimestamp})
-var sGetHLSStreamingSessionURLInput_Expires = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Expires", ID: &i_Expires, Type: smithy.ShapeTypeInteger, Ext: &eGetHLSStreamingSessionURLInput_Expires})
-var sGetHLSStreamingSessionURLInput_MaxMediaPlaylistFragmentResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxMediaPlaylistFragmentResults", ID: &i_HLSMaxResults, Type: smithy.ShapeTypeLong, Ext: &eGetHLSStreamingSessionURLInput_MaxMediaPlaylistFragmentResults})
-var sGetHLSStreamingSessionURLOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHLSStreamingSessionURLOutput, Members: &mGetHLSStreamingSessionURLOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetHLSStreamingSessionURLOutput})
-var sGetHLSStreamingSessionURLOutput_HLSStreamingSessionURL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HLSStreamingSessionURL", ID: &i_HLSStreamingSessionURL, Type: smithy.ShapeTypeString, Ext: &eGetHLSStreamingSessionURLOutput_HLSStreamingSessionURL})
-var sGetImagesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImagesInput, Members: &mGetImagesInput, Type: smithy.ShapeTypeStructure, Ext: &eGetImagesInput})
-var sGetImagesInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eGetImagesInput_StreamName})
-var sGetImagesInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eGetImagesInput_StreamARN})
-var sGetImagesInput_ImageSelectorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageSelectorType", ID: &iImageSelectorType, Members: &mImageSelectorType, Type: smithy.ShapeTypeEnum, Ext: &eGetImagesInput_ImageSelectorType})
-var sGetImagesInput_StartTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImagesInput_StartTimestamp})
-var sGetImagesInput_EndTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTimestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetImagesInput_EndTimestamp})
-var sGetImagesInput_SamplingInterval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SamplingInterval", ID: &i_SamplingInterval, Type: smithy.ShapeTypeInteger, Ext: &eGetImagesInput_SamplingInterval})
-var sGetImagesInput_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &iFormat, Members: &mFormat, Type: smithy.ShapeTypeEnum, Ext: &eGetImagesInput_Format})
-var sGetImagesInput_FormatConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FormatConfig", ID: &i_FormatConfig, Members: &m_FormatConfig, Type: smithy.ShapeTypeMap, Ext: &eGetImagesInput_FormatConfig})
-var sGetImagesInput_WidthPixels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WidthPixels", ID: &i_WidthPixels, Type: smithy.ShapeTypeInteger, Ext: &eGetImagesInput_WidthPixels})
-var sGetImagesInput_HeightPixels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HeightPixels", ID: &i_HeightPixels, Type: smithy.ShapeTypeInteger, Ext: &eGetImagesInput_HeightPixels})
-var sGetImagesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_GetImagesMaxResults, Type: smithy.ShapeTypeLong, Ext: &eGetImagesInput_MaxResults})
-var sGetImagesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetImagesInput_NextToken})
-var sGetImagesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetImagesOutput, Members: &mGetImagesOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetImagesOutput})
-var sGetImagesOutput_Images = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Images", ID: &i_Images, Members: &m_Images, Type: smithy.ShapeTypeList, Ext: &eGetImagesOutput_Images})
-var sGetImagesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetImagesOutput_NextToken})
-var sGetMediaForFragmentListInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMediaForFragmentListInput, Members: &mGetMediaForFragmentListInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMediaForFragmentListInput})
-var sGetMediaForFragmentListInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eGetMediaForFragmentListInput_StreamName})
-var sGetMediaForFragmentListInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eGetMediaForFragmentListInput_StreamARN})
-var sGetMediaForFragmentListInput_Fragments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fragments", ID: &i_FragmentNumberList, Members: &m_FragmentNumberList, Type: smithy.ShapeTypeList, Ext: &eGetMediaForFragmentListInput_Fragments})
-var sGetMediaForFragmentListOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMediaForFragmentListOutput, Members: &mGetMediaForFragmentListOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMediaForFragmentListOutput})
-var sGetMediaForFragmentListOutput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_ContentType, Traits: &t10, Type: smithy.ShapeTypeString, Ext: &eGetMediaForFragmentListOutput_ContentType})
-var sGetMediaForFragmentListOutput_Payload = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Payload", ID: &i_Payload, Traits: &t11, Type: smithy.ShapeTypeBlob, Ext: &eGetMediaForFragmentListOutput_Payload})
-var sListFragmentsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFragmentsInput, Members: &mListFragmentsInput, Type: smithy.ShapeTypeStructure, Ext: &eListFragmentsInput})
-var sListFragmentsInput_StreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamName", ID: &i_StreamName, Type: smithy.ShapeTypeString, Ext: &eListFragmentsInput_StreamName})
-var sListFragmentsInput_StreamARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StreamARN", ID: &i_ResourceARN, Type: smithy.ShapeTypeString, Ext: &eListFragmentsInput_StreamARN})
-var sListFragmentsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListFragmentsMaxResults, Type: smithy.ShapeTypeLong, Ext: &eListFragmentsInput_MaxResults})
-var sListFragmentsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFragmentsInput_NextToken})
-var sListFragmentsInput_FragmentSelector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FragmentSelector", ID: &iFragmentSelector, Members: &mFragmentSelector, Type: smithy.ShapeTypeStructure, Ext: &eListFragmentsInput_FragmentSelector})
-var sListFragmentsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFragmentsOutput, Members: &mListFragmentsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListFragmentsOutput})
-var sListFragmentsOutput_Fragments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fragments", ID: &i_FragmentList, Members: &m_FragmentList, Type: smithy.ShapeTypeList, Ext: &eListFragmentsOutput_Fragments})
-var sListFragmentsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFragmentsOutput_NextToken})
-
-var GetClip = &sGetClip
-
-var GetDASHStreamingSessionURL = &sGetDASHStreamingSessionURL
-
-var GetHLSStreamingSessionURL = &sGetHLSStreamingSessionURL
-
-var GetImages = &sGetImages
-
-var GetMediaForFragmentList = &sGetMediaForFragmentList
-
-var ListFragments = &sListFragments
-
-var _AWSAcuityReader = &s_AWSAcuityReader
-
-var ClientLimitExceededException = &sClientLimitExceededException
-var ClientLimitExceededException_Message = &sClientLimitExceededException_Message
-
-var ClipFragmentSelector = &sClipFragmentSelector
-var ClipFragmentSelector_FragmentSelectorType = &sClipFragmentSelector_FragmentSelectorType
-var ClipFragmentSelector_TimestampRange = &sClipFragmentSelector_TimestampRange
-
-var ClipFragmentSelectorType = &sClipFragmentSelectorType
-var ClipFragmentSelectorType_PRODUCER_TIMESTAMP = &sClipFragmentSelectorType_PRODUCER_TIMESTAMP
-var ClipFragmentSelectorType_SERVER_TIMESTAMP = &sClipFragmentSelectorType_SERVER_TIMESTAMP
-
-var ClipTimestampRange = &sClipTimestampRange
-var ClipTimestampRange_StartTimestamp = &sClipTimestampRange_StartTimestamp
-var ClipTimestampRange_EndTimestamp = &sClipTimestampRange_EndTimestamp
-
-var ContainerFormat = &sContainerFormat
-var ContainerFormat_FRAGMENTED_MP4 = &sContainerFormat_FRAGMENTED_MP4
-var ContainerFormat_MPEG_TS = &sContainerFormat_MPEG_TS
-
-var _ContentType = &s_ContentType
-
-var DASHDisplayFragmentNumber = &sDASHDisplayFragmentNumber
-var DASHDisplayFragmentNumber_ALWAYS = &sDASHDisplayFragmentNumber_ALWAYS
-var DASHDisplayFragmentNumber_NEVER = &sDASHDisplayFragmentNumber_NEVER
-
-var DASHDisplayFragmentTimestamp = &sDASHDisplayFragmentTimestamp
-var DASHDisplayFragmentTimestamp_ALWAYS = &sDASHDisplayFragmentTimestamp_ALWAYS
-var DASHDisplayFragmentTimestamp_NEVER = &sDASHDisplayFragmentTimestamp_NEVER
-
-var DASHFragmentSelector = &sDASHFragmentSelector
-var DASHFragmentSelector_FragmentSelectorType = &sDASHFragmentSelector_FragmentSelectorType
-var DASHFragmentSelector_TimestampRange = &sDASHFragmentSelector_TimestampRange
-
-var DASHFragmentSelectorType = &sDASHFragmentSelectorType
-var DASHFragmentSelectorType_PRODUCER_TIMESTAMP = &sDASHFragmentSelectorType_PRODUCER_TIMESTAMP
-var DASHFragmentSelectorType_SERVER_TIMESTAMP = &sDASHFragmentSelectorType_SERVER_TIMESTAMP
-
-var _DASHMaxResults = &s_DASHMaxResults
-
-var DASHPlaybackMode = &sDASHPlaybackMode
-var DASHPlaybackMode_LIVE = &sDASHPlaybackMode_LIVE
-var DASHPlaybackMode_LIVE_REPLAY = &sDASHPlaybackMode_LIVE_REPLAY
-var DASHPlaybackMode_ON_DEMAND = &sDASHPlaybackMode_ON_DEMAND
-
-var _DASHStreamingSessionURL = &s_DASHStreamingSessionURL
-
-var DASHTimestampRange = &sDASHTimestampRange
-var DASHTimestampRange_StartTimestamp = &sDASHTimestampRange_StartTimestamp
-var DASHTimestampRange_EndTimestamp = &sDASHTimestampRange_EndTimestamp
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _Expires = &s_Expires
-
-var Format = &sFormat
-var Format_JPEG = &sFormat_JPEG
-var Format_PNG = &sFormat_PNG
-
-var _FormatConfig = &s_FormatConfig
-var _FormatConfig_key = &s_FormatConfig_key
-var _FormatConfig_value = &s_FormatConfig_value
-
-var FormatConfigKey = &sFormatConfigKey
-var FormatConfigKey_JPEGQuality = &sFormatConfigKey_JPEGQuality
-
-var _FormatConfigValue = &s_FormatConfigValue
-
-var Fragment = &sFragment
-var Fragment_FragmentNumber = &sFragment_FragmentNumber
-var Fragment_FragmentSizeInBytes = &sFragment_FragmentSizeInBytes
-var Fragment_ProducerTimestamp = &sFragment_ProducerTimestamp
-var Fragment_ServerTimestamp = &sFragment_ServerTimestamp
-var Fragment_FragmentLengthInMilliseconds = &sFragment_FragmentLengthInMilliseconds
-
-var _FragmentList = &s_FragmentList
-var _FragmentList_member = &s_FragmentList_member
-
-var _FragmentNumberList = &s_FragmentNumberList
-var _FragmentNumberList_member = &s_FragmentNumberList_member
-
-var _FragmentNumberString = &s_FragmentNumberString
-
-var FragmentSelector = &sFragmentSelector
-var FragmentSelector_FragmentSelectorType = &sFragmentSelector_FragmentSelectorType
-var FragmentSelector_TimestampRange = &sFragmentSelector_TimestampRange
-
-var FragmentSelectorType = &sFragmentSelectorType
-var FragmentSelectorType_PRODUCER_TIMESTAMP = &sFragmentSelectorType_PRODUCER_TIMESTAMP
-var FragmentSelectorType_SERVER_TIMESTAMP = &sFragmentSelectorType_SERVER_TIMESTAMP
-
-var _GetImagesMaxResults = &s_GetImagesMaxResults
-
-var _HeightPixels = &s_HeightPixels
-
-var HLSDiscontinuityMode = &sHLSDiscontinuityMode
-var HLSDiscontinuityMode_ALWAYS = &sHLSDiscontinuityMode_ALWAYS
-var HLSDiscontinuityMode_NEVER = &sHLSDiscontinuityMode_NEVER
-var HLSDiscontinuityMode_ON_DISCONTINUITY = &sHLSDiscontinuityMode_ON_DISCONTINUITY
-
-var HLSDisplayFragmentTimestamp = &sHLSDisplayFragmentTimestamp
-var HLSDisplayFragmentTimestamp_ALWAYS = &sHLSDisplayFragmentTimestamp_ALWAYS
-var HLSDisplayFragmentTimestamp_NEVER = &sHLSDisplayFragmentTimestamp_NEVER
-
-var HLSFragmentSelector = &sHLSFragmentSelector
-var HLSFragmentSelector_FragmentSelectorType = &sHLSFragmentSelector_FragmentSelectorType
-var HLSFragmentSelector_TimestampRange = &sHLSFragmentSelector_TimestampRange
-
-var HLSFragmentSelectorType = &sHLSFragmentSelectorType
-var HLSFragmentSelectorType_PRODUCER_TIMESTAMP = &sHLSFragmentSelectorType_PRODUCER_TIMESTAMP
-var HLSFragmentSelectorType_SERVER_TIMESTAMP = &sHLSFragmentSelectorType_SERVER_TIMESTAMP
-
-var _HLSMaxResults = &s_HLSMaxResults
-
-var HLSPlaybackMode = &sHLSPlaybackMode
-var HLSPlaybackMode_LIVE = &sHLSPlaybackMode_LIVE
-var HLSPlaybackMode_LIVE_REPLAY = &sHLSPlaybackMode_LIVE_REPLAY
-var HLSPlaybackMode_ON_DEMAND = &sHLSPlaybackMode_ON_DEMAND
-
-var _HLSStreamingSessionURL = &s_HLSStreamingSessionURL
-
-var HLSTimestampRange = &sHLSTimestampRange
-var HLSTimestampRange_StartTimestamp = &sHLSTimestampRange_StartTimestamp
-var HLSTimestampRange_EndTimestamp = &sHLSTimestampRange_EndTimestamp
-
-var Image = &sImage
-var Image_TimeStamp = &sImage_TimeStamp
-var Image_Error = &sImage_Error
-var Image_ImageContent = &sImage_ImageContent
-
-var _ImageContent = &s_ImageContent
-
-var ImageError = &sImageError
-var ImageError_NO_MEDIA = &sImageError_NO_MEDIA
-var ImageError_MEDIA_ERROR = &sImageError_MEDIA_ERROR
-
-var _Images = &s_Images
-var _Images_member = &s_Images_member
-
-var ImageSelectorType = &sImageSelectorType
-var ImageSelectorType_PRODUCER_TIMESTAMP = &sImageSelectorType_PRODUCER_TIMESTAMP
-var ImageSelectorType_SERVER_TIMESTAMP = &sImageSelectorType_SERVER_TIMESTAMP
-
-var InvalidArgumentException = &sInvalidArgumentException
-var InvalidArgumentException_Message = &sInvalidArgumentException_Message
-
-var InvalidCodecPrivateDataException = &sInvalidCodecPrivateDataException
-var InvalidCodecPrivateDataException_Message = &sInvalidCodecPrivateDataException_Message
-
-var InvalidMediaFrameException = &sInvalidMediaFrameException
-var InvalidMediaFrameException_Message = &sInvalidMediaFrameException_Message
-
-var _ListFragmentsMaxResults = &s_ListFragmentsMaxResults
-
-var _Long = &s_Long
-
-var MissingCodecPrivateDataException = &sMissingCodecPrivateDataException
-var MissingCodecPrivateDataException_Message = &sMissingCodecPrivateDataException_Message
-
-var _NextToken = &s_NextToken
-
-var NoDataRetentionException = &sNoDataRetentionException
-var NoDataRetentionException_Message = &sNoDataRetentionException_Message
-
-var NotAuthorizedException = &sNotAuthorizedException
-var NotAuthorizedException_Message = &sNotAuthorizedException_Message
-
-var _Payload = &s_Payload
-
-var _ResourceARN = &s_ResourceARN
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _SamplingInterval = &s_SamplingInterval
-
-var _StreamName = &s_StreamName
-
-var _Timestamp = &s_Timestamp
-
-var TimestampRange = &sTimestampRange
-var TimestampRange_StartTimestamp = &sTimestampRange_StartTimestamp
-var TimestampRange_EndTimestamp = &sTimestampRange_EndTimestamp
-
-var UnsupportedStreamMediaTypeException = &sUnsupportedStreamMediaTypeException
-var UnsupportedStreamMediaTypeException_Message = &sUnsupportedStreamMediaTypeException_Message
-
-var _WidthPixels = &s_WidthPixels
-
-var GetClipInput = &sGetClipInput
-var GetClipInput_StreamName = &sGetClipInput_StreamName
-var GetClipInput_StreamARN = &sGetClipInput_StreamARN
-var GetClipInput_ClipFragmentSelector = &sGetClipInput_ClipFragmentSelector
-
-var GetClipOutput = &sGetClipOutput
-var GetClipOutput_ContentType = &sGetClipOutput_ContentType
-var GetClipOutput_Payload = &sGetClipOutput_Payload
-
-var GetDASHStreamingSessionURLInput = &sGetDASHStreamingSessionURLInput
-var GetDASHStreamingSessionURLInput_StreamName = &sGetDASHStreamingSessionURLInput_StreamName
-var GetDASHStreamingSessionURLInput_StreamARN = &sGetDASHStreamingSessionURLInput_StreamARN
-var GetDASHStreamingSessionURLInput_PlaybackMode = &sGetDASHStreamingSessionURLInput_PlaybackMode
-var GetDASHStreamingSessionURLInput_DisplayFragmentTimestamp = &sGetDASHStreamingSessionURLInput_DisplayFragmentTimestamp
-var GetDASHStreamingSessionURLInput_DisplayFragmentNumber = &sGetDASHStreamingSessionURLInput_DisplayFragmentNumber
-var GetDASHStreamingSessionURLInput_DASHFragmentSelector = &sGetDASHStreamingSessionURLInput_DASHFragmentSelector
-var GetDASHStreamingSessionURLInput_Expires = &sGetDASHStreamingSessionURLInput_Expires
-var GetDASHStreamingSessionURLInput_MaxManifestFragmentResults = &sGetDASHStreamingSessionURLInput_MaxManifestFragmentResults
-
-var GetDASHStreamingSessionURLOutput = &sGetDASHStreamingSessionURLOutput
-var GetDASHStreamingSessionURLOutput_DASHStreamingSessionURL = &sGetDASHStreamingSessionURLOutput_DASHStreamingSessionURL
-
-var GetHLSStreamingSessionURLInput = &sGetHLSStreamingSessionURLInput
-var GetHLSStreamingSessionURLInput_StreamName = &sGetHLSStreamingSessionURLInput_StreamName
-var GetHLSStreamingSessionURLInput_StreamARN = &sGetHLSStreamingSessionURLInput_StreamARN
-var GetHLSStreamingSessionURLInput_PlaybackMode = &sGetHLSStreamingSessionURLInput_PlaybackMode
-var GetHLSStreamingSessionURLInput_HLSFragmentSelector = &sGetHLSStreamingSessionURLInput_HLSFragmentSelector
-var GetHLSStreamingSessionURLInput_ContainerFormat = &sGetHLSStreamingSessionURLInput_ContainerFormat
-var GetHLSStreamingSessionURLInput_DiscontinuityMode = &sGetHLSStreamingSessionURLInput_DiscontinuityMode
-var GetHLSStreamingSessionURLInput_DisplayFragmentTimestamp = &sGetHLSStreamingSessionURLInput_DisplayFragmentTimestamp
-var GetHLSStreamingSessionURLInput_Expires = &sGetHLSStreamingSessionURLInput_Expires
-var GetHLSStreamingSessionURLInput_MaxMediaPlaylistFragmentResults = &sGetHLSStreamingSessionURLInput_MaxMediaPlaylistFragmentResults
-
-var GetHLSStreamingSessionURLOutput = &sGetHLSStreamingSessionURLOutput
-var GetHLSStreamingSessionURLOutput_HLSStreamingSessionURL = &sGetHLSStreamingSessionURLOutput_HLSStreamingSessionURL
-
-var GetImagesInput = &sGetImagesInput
-var GetImagesInput_StreamName = &sGetImagesInput_StreamName
-var GetImagesInput_StreamARN = &sGetImagesInput_StreamARN
-var GetImagesInput_ImageSelectorType = &sGetImagesInput_ImageSelectorType
-var GetImagesInput_StartTimestamp = &sGetImagesInput_StartTimestamp
-var GetImagesInput_EndTimestamp = &sGetImagesInput_EndTimestamp
-var GetImagesInput_SamplingInterval = &sGetImagesInput_SamplingInterval
-var GetImagesInput_Format = &sGetImagesInput_Format
-var GetImagesInput_FormatConfig = &sGetImagesInput_FormatConfig
-var GetImagesInput_WidthPixels = &sGetImagesInput_WidthPixels
-var GetImagesInput_HeightPixels = &sGetImagesInput_HeightPixels
-var GetImagesInput_MaxResults = &sGetImagesInput_MaxResults
-var GetImagesInput_NextToken = &sGetImagesInput_NextToken
-
-var GetImagesOutput = &sGetImagesOutput
-var GetImagesOutput_Images = &sGetImagesOutput_Images
-var GetImagesOutput_NextToken = &sGetImagesOutput_NextToken
-
-var GetMediaForFragmentListInput = &sGetMediaForFragmentListInput
-var GetMediaForFragmentListInput_StreamName = &sGetMediaForFragmentListInput_StreamName
-var GetMediaForFragmentListInput_StreamARN = &sGetMediaForFragmentListInput_StreamARN
-var GetMediaForFragmentListInput_Fragments = &sGetMediaForFragmentListInput_Fragments
-
-var GetMediaForFragmentListOutput = &sGetMediaForFragmentListOutput
-var GetMediaForFragmentListOutput_ContentType = &sGetMediaForFragmentListOutput_ContentType
-var GetMediaForFragmentListOutput_Payload = &sGetMediaForFragmentListOutput_Payload
-
-var ListFragmentsInput = &sListFragmentsInput
-var ListFragmentsInput_StreamName = &sListFragmentsInput_StreamName
-var ListFragmentsInput_StreamARN = &sListFragmentsInput_StreamARN
-var ListFragmentsInput_MaxResults = &sListFragmentsInput_MaxResults
-var ListFragmentsInput_NextToken = &sListFragmentsInput_NextToken
-var ListFragmentsInput_FragmentSelector = &sListFragmentsInput_FragmentSelector
-
-var ListFragmentsOutput = &sListFragmentsOutput
-var ListFragmentsOutput_Fragments = &sListFragmentsOutput_Fragments
-var ListFragmentsOutput_NextToken = &sListFragmentsOutput_NextToken
-
-var AWSAcuityReader = &smithy.ServiceSchema{Schema: &s_AWSAcuityReader, Version: "2017-09-30"}
+var sbDyY = s(&ibDyY, nil, &t1, kO, &ebDyY)
+var sJ5ZY = s(&iJ5ZY, nil, &t2, kO, &eJ5ZY)
+var swdPx = s(&iwdPx, nil, &t3, kO, &ewdPx)
+var su8XC = s(&iu8XC, nil, &t4, kO, &eu8XC)
+var syUKz = s(&iyUKz, nil, &t5, kO, &eyUKz)
+var s7uKe = s(&i7uKe, nil, &t6, kO, &e7uKe)
+var sF5wh = s(&iF5wh, nil, nil, kV, &eF5wh)
+var sZlOy = s(&iZlOy, &mZlOy, &t7, kT, &eZlOy)
+var sAnMV = f("Message", &iuPT3, nil, nil, ks, &eAnMV)
+var sKTPk = s(&iKTPk, &mKTPk, nil, kT, &eKTPk)
+var sJ6hD = f("FragmentSelectorType", &ixuym, &mxuym, nil, ke, &eJ6hD)
+var sUbOf = f("TimestampRange", &imr5N, &mmr5N, nil, kT, &eUbOf)
+var sxuym = s(&ixuym, &mxuym, nil, ke, &exuym)
+var sn7R4 = f("PRODUCER_TIMESTAMP", &pUnit, nil, nil, kT, &en7R4)
+var sGKJM = f("SERVER_TIMESTAMP", &pUnit, nil, nil, kT, &eGKJM)
+var smr5N = s(&imr5N, &mmr5N, nil, kT, &emr5N)
+var szmnZ = f("StartTimestamp", &inIVj, nil, nil, kt, &ezmnZ)
+var slIAe = f("EndTimestamp", &inIVj, nil, nil, kt, &elIAe)
+var s6Gio = s(&i6Gio, &m6Gio, nil, ke, &e6Gio)
+var sbAtM = f("FRAGMENTED_MP4", &pUnit, nil, nil, kT, &ebAtM)
+var sXBNp = f("MPEG_TS", &pUnit, nil, nil, kT, &eXBNp)
+var suBZk = s(&iuBZk, nil, nil, ks, &euBZk)
+var sBJUO = s(&iBJUO, &mBJUO, nil, ke, &eBJUO)
+var swBan = f("ALWAYS", &pUnit, nil, nil, kT, &ewBan)
+var sAKG0 = f("NEVER", &pUnit, nil, nil, kT, &eAKG0)
+var spFWx = s(&ipFWx, &mpFWx, nil, ke, &epFWx)
+var sBEUE = f("ALWAYS", &pUnit, nil, nil, kT, &eBEUE)
+var sOnO8 = f("NEVER", &pUnit, nil, nil, kT, &eOnO8)
+var sutZ5 = s(&iutZ5, &mutZ5, nil, kT, &eutZ5)
+var s0IkK = f("FragmentSelectorType", &iyAlS, &myAlS, nil, ke, &e0IkK)
+var sMlDo = f("TimestampRange", &i29zU, &m29zU, nil, kT, &eMlDo)
+var syAlS = s(&iyAlS, &myAlS, nil, ke, &eyAlS)
+var sqitK = f("PRODUCER_TIMESTAMP", &pUnit, nil, nil, kT, &eqitK)
+var sVXSC = f("SERVER_TIMESTAMP", &pUnit, nil, nil, kT, &eVXSC)
+var s67fx = s(&i67fx, nil, nil, kl, &e67fx)
+var sQ400 = s(&iQ400, &mQ400, nil, ke, &eQ400)
+var sEiFN = f("LIVE", &pUnit, nil, nil, kT, &eEiFN)
+var siVP1 = f("LIVE_REPLAY", &pUnit, nil, nil, kT, &eiVP1)
+var sMbb8 = f("ON_DEMAND", &pUnit, nil, nil, kT, &eMbb8)
+var srxnS = s(&irxnS, nil, nil, ks, &erxnS)
+var s29zU = s(&i29zU, &m29zU, nil, kT, &e29zU)
+var sdevm = f("StartTimestamp", &inIVj, nil, nil, kt, &edevm)
+var s4Pzn = f("EndTimestamp", &inIVj, nil, nil, kt, &e4Pzn)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sBEds = s(&iBEds, nil, nil, ki, &eBEds)
+var sZ5w8 = s(&iZ5w8, &mZ5w8, nil, ke, &eZ5w8)
+var sKlxd = f("JPEG", &pUnit, nil, nil, kT, &eKlxd)
+var sa7zE = f("PNG", &pUnit, nil, nil, kT, &ea7zE)
+var sYlqj = s(&iYlqj, &mYlqj, nil, kM, &eYlqj)
+var sZjzq = f("key", &iS0O2, &mS0O2, nil, ke, &eZjzq)
+var sxvI3 = f("value", &iqbiC, nil, nil, ks, &exvI3)
+var sS0O2 = s(&iS0O2, &mS0O2, nil, ke, &eS0O2)
+var s78xr = f("JPEGQuality", &pUnit, nil, nil, kT, &e78xr)
+var sqbiC = s(&iqbiC, nil, nil, ks, &eqbiC)
+var sAHZc = s(&iAHZc, &mAHZc, nil, kT, &eAHZc)
+var smX5O = f("FragmentNumber", &irrJg, nil, nil, ks, &emX5O)
+var ssf6M = f("FragmentSizeInBytes", &ihAv0, nil, nil, kl, &esf6M)
+var s0eBe = f("ProducerTimestamp", &inIVj, nil, nil, kt, &e0eBe)
+var skLmt = f("ServerTimestamp", &inIVj, nil, nil, kt, &ekLmt)
+var sIPj2 = f("FragmentLengthInMilliseconds", &ihAv0, nil, nil, kl, &eIPj2)
+var skljY = s(&ikljY, &mkljY, nil, kL, &ekljY)
+var sf5IV = f("member", &iAHZc, &mAHZc, nil, kT, &ef5IV)
+var s6ktD = s(&i6ktD, &m6ktD, nil, kL, &e6ktD)
+var sJSRR = f("member", &irrJg, nil, nil, ks, &eJSRR)
+var srrJg = s(&irrJg, nil, nil, ks, &errJg)
+var sHMl8 = s(&iHMl8, &mHMl8, nil, kT, &eHMl8)
+var szVJl = f("FragmentSelectorType", &ixo5Y, &mxo5Y, nil, ke, &ezVJl)
+var sAbtM = f("TimestampRange", &ixS8F, &mxS8F, nil, kT, &eAbtM)
+var sxo5Y = s(&ixo5Y, &mxo5Y, nil, ke, &exo5Y)
+var sO5ib = f("PRODUCER_TIMESTAMP", &pUnit, nil, nil, kT, &eO5ib)
+var sqFoL = f("SERVER_TIMESTAMP", &pUnit, nil, nil, kT, &eqFoL)
+var skyJv = s(&ikyJv, nil, nil, kl, &ekyJv)
+var saZlx = s(&iaZlx, nil, nil, ki, &eaZlx)
+var swL7A = s(&iwL7A, &mwL7A, nil, ke, &ewL7A)
+var sB737 = f("ALWAYS", &pUnit, nil, nil, kT, &eB737)
+var sV2Mj = f("NEVER", &pUnit, nil, nil, kT, &eV2Mj)
+var svQZx = f("ON_DISCONTINUITY", &pUnit, nil, nil, kT, &evQZx)
+var sgqsw = s(&igqsw, &mgqsw, nil, ke, &egqsw)
+var sgzmZ = f("ALWAYS", &pUnit, nil, nil, kT, &egzmZ)
+var s6ij8 = f("NEVER", &pUnit, nil, nil, kT, &e6ij8)
+var sJwpJ = s(&iJwpJ, &mJwpJ, nil, kT, &eJwpJ)
+var sPmli = f("FragmentSelectorType", &ihFcn, &mhFcn, nil, ke, &ePmli)
+var sui33 = f("TimestampRange", &ivIE3, &mvIE3, nil, kT, &eui33)
+var shFcn = s(&ihFcn, &mhFcn, nil, ke, &ehFcn)
+var spjtu = f("PRODUCER_TIMESTAMP", &pUnit, nil, nil, kT, &epjtu)
+var s9zOT = f("SERVER_TIMESTAMP", &pUnit, nil, nil, kT, &e9zOT)
+var sWc8C = s(&iWc8C, nil, nil, kl, &eWc8C)
+var sY32L = s(&iY32L, &mY32L, nil, ke, &eY32L)
+var sUviR = f("LIVE", &pUnit, nil, nil, kT, &eUviR)
+var s2rvE = f("LIVE_REPLAY", &pUnit, nil, nil, kT, &e2rvE)
+var sz80q = f("ON_DEMAND", &pUnit, nil, nil, kT, &ez80q)
+var sDQKl = s(&iDQKl, nil, nil, ks, &eDQKl)
+var svIE3 = s(&ivIE3, &mvIE3, nil, kT, &evIE3)
+var si2OZ = f("StartTimestamp", &inIVj, nil, nil, kt, &ei2OZ)
+var stGWX = f("EndTimestamp", &inIVj, nil, nil, kt, &etGWX)
+var sOwp4 = s(&iOwp4, &mOwp4, nil, kT, &eOwp4)
+var sbFJX = f("TimeStamp", &inIVj, nil, nil, kt, &ebFJX)
+var sljZZ = f("Error", &iRr2o, &mRr2o, nil, ke, &eljZZ)
+var s1ciK = f("ImageContent", &iAud9, nil, nil, ks, &e1ciK)
+var sAud9 = s(&iAud9, nil, nil, ks, &eAud9)
+var sRr2o = s(&iRr2o, &mRr2o, nil, ke, &eRr2o)
+var sjoo3 = f("NO_MEDIA", &pUnit, nil, nil, kT, &ejoo3)
+var sI2bg = f("MEDIA_ERROR", &pUnit, nil, nil, kT, &eI2bg)
+var sQPTH = s(&iQPTH, &mQPTH, nil, kL, &eQPTH)
+var sdsKX = f("member", &iOwp4, &mOwp4, nil, kT, &edsKX)
+var sGAW9 = s(&iGAW9, &mGAW9, nil, ke, &eGAW9)
+var soknm = f("PRODUCER_TIMESTAMP", &pUnit, nil, nil, kT, &eoknm)
+var s07GP = f("SERVER_TIMESTAMP", &pUnit, nil, nil, kT, &e07GP)
+var sUyIE = s(&iUyIE, &mUyIE, &t7, kT, &eUyIE)
+var saPvg = f("Message", &iuPT3, nil, nil, ks, &eaPvg)
+var sEFLB = s(&iEFLB, &mEFLB, &t7, kT, &eEFLB)
+var s4h5i = f("Message", &iuPT3, nil, nil, ks, &e4h5i)
+var sYnT5 = s(&iYnT5, &mYnT5, &t7, kT, &eYnT5)
+var srV7l = f("Message", &iuPT3, nil, nil, ks, &erV7l)
+var saAhM = s(&iaAhM, nil, nil, kl, &eaAhM)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var s2qpD = s(&i2qpD, &m2qpD, &t7, kT, &e2qpD)
+var sdozt = f("Message", &iuPT3, nil, nil, ks, &edozt)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s1uD6 = s(&i1uD6, &m1uD6, &t7, kT, &e1uD6)
+var suc9y = f("Message", &iuPT3, nil, nil, ks, &euc9y)
+var s6Yds = s(&i6Yds, &m6Yds, &t8, kT, &e6Yds)
+var sCe6I = f("Message", &iuPT3, nil, nil, ks, &eCe6I)
+var sG5ZU = s(&iG5ZU, nil, &t9, kb, &eG5ZU)
+var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
+var svunP = s(&ivunP, &mvunP, &t10, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sGsn7 = s(&iGsn7, nil, nil, ki, &eGsn7)
+var shuRB = s(&ihuRB, nil, nil, ks, &ehuRB)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sxS8F = s(&ixS8F, &mxS8F, nil, kT, &exS8F)
+var sB3dZ = f("StartTimestamp", &inIVj, nil, nil, kt, &eB3dZ)
+var sZ8wT = f("EndTimestamp", &inIVj, nil, nil, kt, &eZ8wT)
+var sVI95 = s(&iVI95, &mVI95, &t7, kT, &eVI95)
+var siu5i = f("Message", &iuPT3, nil, nil, ks, &eiu5i)
+var st19m = s(&it19m, nil, nil, ki, &et19m)
+var s9CEM = s(&i9CEM, &m9CEM, nil, kT, &e9CEM)
+var sGOml = f("StreamName", &ihuRB, nil, nil, ks, &eGOml)
+var sSjkZ = f("StreamARN", &iOvvl, nil, nil, ks, &eSjkZ)
+var s5drc = f("ClipFragmentSelector", &iKTPk, &mKTPk, nil, kT, &e5drc)
+var sunTm = s(&iunTm, &munTm, nil, kT, &eunTm)
+var sEcKO = f("ContentType", &iuBZk, nil, &t11, ks, &eEcKO)
+var sUoat = f("Payload", &iG5ZU, nil, &t12, kb, &eUoat)
+var sZSMo = s(&iZSMo, &mZSMo, nil, kT, &eZSMo)
+var sWrJ3 = f("StreamName", &ihuRB, nil, nil, ks, &eWrJ3)
+var sENHq = f("StreamARN", &iOvvl, nil, nil, ks, &eENHq)
+var sBQa0 = f("PlaybackMode", &iQ400, &mQ400, nil, ke, &eBQa0)
+var sIk4f = f("DisplayFragmentTimestamp", &ipFWx, &mpFWx, nil, ke, &eIk4f)
+var sJJjP = f("DisplayFragmentNumber", &iBJUO, &mBJUO, nil, ke, &eJJjP)
+var shRwZ = f("DASHFragmentSelector", &iutZ5, &mutZ5, nil, kT, &ehRwZ)
+var serqP = f("Expires", &iBEds, nil, nil, ki, &eerqP)
+var sQr2U = f("MaxManifestFragmentResults", &i67fx, nil, nil, kl, &eQr2U)
+var sivLR = s(&iivLR, &mivLR, nil, kT, &eivLR)
+var sihv4 = f("DASHStreamingSessionURL", &irxnS, nil, nil, ks, &eihv4)
+var sc0GY = s(&ic0GY, &mc0GY, nil, kT, &ec0GY)
+var s3uJn = f("StreamName", &ihuRB, nil, nil, ks, &e3uJn)
+var swUdW = f("StreamARN", &iOvvl, nil, nil, ks, &ewUdW)
+var sV2lm = f("PlaybackMode", &iY32L, &mY32L, nil, ke, &eV2lm)
+var sgYgO = f("HLSFragmentSelector", &iJwpJ, &mJwpJ, nil, kT, &egYgO)
+var s7XvC = f("ContainerFormat", &i6Gio, &m6Gio, nil, ke, &e7XvC)
+var sYL7x = f("DiscontinuityMode", &iwL7A, &mwL7A, nil, ke, &eYL7x)
+var sTzzx = f("DisplayFragmentTimestamp", &igqsw, &mgqsw, nil, ke, &eTzzx)
+var sDYhN = f("Expires", &iBEds, nil, nil, ki, &eDYhN)
+var sOnfo = f("MaxMediaPlaylistFragmentResults", &iWc8C, nil, nil, kl, &eOnfo)
+var sF8ol = s(&iF8ol, &mF8ol, nil, kT, &eF8ol)
+var sqA5H = f("HLSStreamingSessionURL", &iDQKl, nil, nil, ks, &eqA5H)
+var sYxCP = s(&iYxCP, &mYxCP, nil, kT, &eYxCP)
+var sHUOj = f("StreamName", &ihuRB, nil, nil, ks, &eHUOj)
+var sZ95c = f("StreamARN", &iOvvl, nil, nil, ks, &eZ95c)
+var sMWlZ = f("ImageSelectorType", &iGAW9, &mGAW9, nil, ke, &eMWlZ)
+var sAGdD = f("StartTimestamp", &inIVj, nil, nil, kt, &eAGdD)
+var s5cHs = f("EndTimestamp", &inIVj, nil, nil, kt, &e5cHs)
+var szWcH = f("SamplingInterval", &iGsn7, nil, nil, ki, &ezWcH)
+var sBzjU = f("Format", &iZ5w8, &mZ5w8, nil, ke, &eBzjU)
+var spHmN = f("FormatConfig", &iYlqj, &mYlqj, nil, kM, &epHmN)
+var sJC7A = f("WidthPixels", &it19m, nil, nil, ki, &eJC7A)
+var szvBP = f("HeightPixels", &iaZlx, nil, nil, ki, &ezvBP)
+var sw8jK = f("MaxResults", &ikyJv, nil, nil, kl, &ew8jK)
+var ss0vy = f("NextToken", &iEW8R, nil, nil, ks, &es0vy)
+var s2hyz = s(&i2hyz, &m2hyz, nil, kT, &e2hyz)
+var sPLmr = f("Images", &iQPTH, &mQPTH, nil, kL, &ePLmr)
+var srSJE = f("NextToken", &iEW8R, nil, nil, ks, &erSJE)
+var sccbs = s(&iccbs, &mccbs, nil, kT, &eccbs)
+var sXIgN = f("StreamName", &ihuRB, nil, nil, ks, &eXIgN)
+var s2P6N = f("StreamARN", &iOvvl, nil, nil, ks, &e2P6N)
+var sf59i = f("Fragments", &i6ktD, &m6ktD, nil, kL, &ef59i)
+var sPq4x = s(&iPq4x, &mPq4x, nil, kT, &ePq4x)
+var soa2s = f("ContentType", &iuBZk, nil, &t11, ks, &eoa2s)
+var sy8iu = f("Payload", &iG5ZU, nil, &t12, kb, &ey8iu)
+var sgaYT = s(&igaYT, &mgaYT, nil, kT, &egaYT)
+var s8346 = f("StreamName", &ihuRB, nil, nil, ks, &e8346)
+var s3YVd = f("StreamARN", &iOvvl, nil, nil, ks, &e3YVd)
+var s5N0c = f("MaxResults", &iaAhM, nil, nil, kl, &e5N0c)
+var s2UC4 = f("NextToken", &iEW8R, nil, nil, ks, &e2UC4)
+var sebbz = f("FragmentSelector", &iHMl8, &mHMl8, nil, kT, &eebbz)
+var sH3KJ = s(&iH3KJ, &mH3KJ, nil, kT, &eH3KJ)
+var sBmX0 = f("Fragments", &ikljY, &mkljY, nil, kL, &eBmX0)
+var smS1F = f("NextToken", &iEW8R, nil, nil, ks, &emS1F)
+
+var GetClip = &sbDyY
+
+var GetDASHStreamingSessionURL = &sJ5ZY
+
+var GetHLSStreamingSessionURL = &swdPx
+
+var GetImages = &su8XC
+
+var GetMediaForFragmentList = &syUKz
+
+var ListFragments = &s7uKe
+
+var _AWSAcuityReader = &sF5wh
+
+var ClientLimitExceededException = &sZlOy
+var ClientLimitExceededException_Message = &sAnMV
+
+var ClipFragmentSelector = &sKTPk
+var ClipFragmentSelector_FragmentSelectorType = &sJ6hD
+var ClipFragmentSelector_TimestampRange = &sUbOf
+
+var ClipFragmentSelectorType = &sxuym
+var ClipFragmentSelectorType_PRODUCER_TIMESTAMP = &sn7R4
+var ClipFragmentSelectorType_SERVER_TIMESTAMP = &sGKJM
+
+var ClipTimestampRange = &smr5N
+var ClipTimestampRange_StartTimestamp = &szmnZ
+var ClipTimestampRange_EndTimestamp = &slIAe
+
+var ContainerFormat = &s6Gio
+var ContainerFormat_FRAGMENTED_MP4 = &sbAtM
+var ContainerFormat_MPEG_TS = &sXBNp
+
+var _ContentType = &suBZk
+
+var DASHDisplayFragmentNumber = &sBJUO
+var DASHDisplayFragmentNumber_ALWAYS = &swBan
+var DASHDisplayFragmentNumber_NEVER = &sAKG0
+
+var DASHDisplayFragmentTimestamp = &spFWx
+var DASHDisplayFragmentTimestamp_ALWAYS = &sBEUE
+var DASHDisplayFragmentTimestamp_NEVER = &sOnO8
+
+var DASHFragmentSelector = &sutZ5
+var DASHFragmentSelector_FragmentSelectorType = &s0IkK
+var DASHFragmentSelector_TimestampRange = &sMlDo
+
+var DASHFragmentSelectorType = &syAlS
+var DASHFragmentSelectorType_PRODUCER_TIMESTAMP = &sqitK
+var DASHFragmentSelectorType_SERVER_TIMESTAMP = &sVXSC
+
+var _DASHMaxResults = &s67fx
+
+var DASHPlaybackMode = &sQ400
+var DASHPlaybackMode_LIVE = &sEiFN
+var DASHPlaybackMode_LIVE_REPLAY = &siVP1
+var DASHPlaybackMode_ON_DEMAND = &sMbb8
+
+var _DASHStreamingSessionURL = &srxnS
+
+var DASHTimestampRange = &s29zU
+var DASHTimestampRange_StartTimestamp = &sdevm
+var DASHTimestampRange_EndTimestamp = &s4Pzn
+
+var _ErrorMessage = &suPT3
+
+var _Expires = &sBEds
+
+var Format = &sZ5w8
+var Format_JPEG = &sKlxd
+var Format_PNG = &sa7zE
+
+var _FormatConfig = &sYlqj
+var _FormatConfig_key = &sZjzq
+var _FormatConfig_value = &sxvI3
+
+var FormatConfigKey = &sS0O2
+var FormatConfigKey_JPEGQuality = &s78xr
+
+var _FormatConfigValue = &sqbiC
+
+var Fragment = &sAHZc
+var Fragment_FragmentNumber = &smX5O
+var Fragment_FragmentSizeInBytes = &ssf6M
+var Fragment_ProducerTimestamp = &s0eBe
+var Fragment_ServerTimestamp = &skLmt
+var Fragment_FragmentLengthInMilliseconds = &sIPj2
+
+var _FragmentList = &skljY
+var _FragmentList_member = &sf5IV
+
+var _FragmentNumberList = &s6ktD
+var _FragmentNumberList_member = &sJSRR
+
+var _FragmentNumberString = &srrJg
+
+var FragmentSelector = &sHMl8
+var FragmentSelector_FragmentSelectorType = &szVJl
+var FragmentSelector_TimestampRange = &sAbtM
+
+var FragmentSelectorType = &sxo5Y
+var FragmentSelectorType_PRODUCER_TIMESTAMP = &sO5ib
+var FragmentSelectorType_SERVER_TIMESTAMP = &sqFoL
+
+var _GetImagesMaxResults = &skyJv
+
+var _HeightPixels = &saZlx
+
+var HLSDiscontinuityMode = &swL7A
+var HLSDiscontinuityMode_ALWAYS = &sB737
+var HLSDiscontinuityMode_NEVER = &sV2Mj
+var HLSDiscontinuityMode_ON_DISCONTINUITY = &svQZx
+
+var HLSDisplayFragmentTimestamp = &sgqsw
+var HLSDisplayFragmentTimestamp_ALWAYS = &sgzmZ
+var HLSDisplayFragmentTimestamp_NEVER = &s6ij8
+
+var HLSFragmentSelector = &sJwpJ
+var HLSFragmentSelector_FragmentSelectorType = &sPmli
+var HLSFragmentSelector_TimestampRange = &sui33
+
+var HLSFragmentSelectorType = &shFcn
+var HLSFragmentSelectorType_PRODUCER_TIMESTAMP = &spjtu
+var HLSFragmentSelectorType_SERVER_TIMESTAMP = &s9zOT
+
+var _HLSMaxResults = &sWc8C
+
+var HLSPlaybackMode = &sY32L
+var HLSPlaybackMode_LIVE = &sUviR
+var HLSPlaybackMode_LIVE_REPLAY = &s2rvE
+var HLSPlaybackMode_ON_DEMAND = &sz80q
+
+var _HLSStreamingSessionURL = &sDQKl
+
+var HLSTimestampRange = &svIE3
+var HLSTimestampRange_StartTimestamp = &si2OZ
+var HLSTimestampRange_EndTimestamp = &stGWX
+
+var Image = &sOwp4
+var Image_TimeStamp = &sbFJX
+var Image_Error = &sljZZ
+var Image_ImageContent = &s1ciK
+
+var _ImageContent = &sAud9
+
+var ImageError = &sRr2o
+var ImageError_NO_MEDIA = &sjoo3
+var ImageError_MEDIA_ERROR = &sI2bg
+
+var _Images = &sQPTH
+var _Images_member = &sdsKX
+
+var ImageSelectorType = &sGAW9
+var ImageSelectorType_PRODUCER_TIMESTAMP = &soknm
+var ImageSelectorType_SERVER_TIMESTAMP = &s07GP
+
+var InvalidArgumentException = &sUyIE
+var InvalidArgumentException_Message = &saPvg
+
+var InvalidCodecPrivateDataException = &sEFLB
+var InvalidCodecPrivateDataException_Message = &s4h5i
+
+var InvalidMediaFrameException = &sYnT5
+var InvalidMediaFrameException_Message = &srV7l
+
+var _ListFragmentsMaxResults = &saAhM
+
+var _Long = &shAv0
+
+var MissingCodecPrivateDataException = &s2qpD
+var MissingCodecPrivateDataException_Message = &sdozt
+
+var _NextToken = &sEW8R
+
+var NoDataRetentionException = &s1uD6
+var NoDataRetentionException_Message = &suc9y
+
+var NotAuthorizedException = &s6Yds
+var NotAuthorizedException_Message = &sCe6I
+
+var _Payload = &sG5ZU
+
+var _ResourceARN = &sOvvl
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _SamplingInterval = &sGsn7
+
+var _StreamName = &shuRB
+
+var _Timestamp = &snIVj
+
+var TimestampRange = &sxS8F
+var TimestampRange_StartTimestamp = &sB3dZ
+var TimestampRange_EndTimestamp = &sZ8wT
+
+var UnsupportedStreamMediaTypeException = &sVI95
+var UnsupportedStreamMediaTypeException_Message = &siu5i
+
+var _WidthPixels = &st19m
+
+var GetClipInput = &s9CEM
+var GetClipInput_StreamName = &sGOml
+var GetClipInput_StreamARN = &sSjkZ
+var GetClipInput_ClipFragmentSelector = &s5drc
+
+var GetClipOutput = &sunTm
+var GetClipOutput_ContentType = &sEcKO
+var GetClipOutput_Payload = &sUoat
+
+var GetDASHStreamingSessionURLInput = &sZSMo
+var GetDASHStreamingSessionURLInput_StreamName = &sWrJ3
+var GetDASHStreamingSessionURLInput_StreamARN = &sENHq
+var GetDASHStreamingSessionURLInput_PlaybackMode = &sBQa0
+var GetDASHStreamingSessionURLInput_DisplayFragmentTimestamp = &sIk4f
+var GetDASHStreamingSessionURLInput_DisplayFragmentNumber = &sJJjP
+var GetDASHStreamingSessionURLInput_DASHFragmentSelector = &shRwZ
+var GetDASHStreamingSessionURLInput_Expires = &serqP
+var GetDASHStreamingSessionURLInput_MaxManifestFragmentResults = &sQr2U
+
+var GetDASHStreamingSessionURLOutput = &sivLR
+var GetDASHStreamingSessionURLOutput_DASHStreamingSessionURL = &sihv4
+
+var GetHLSStreamingSessionURLInput = &sc0GY
+var GetHLSStreamingSessionURLInput_StreamName = &s3uJn
+var GetHLSStreamingSessionURLInput_StreamARN = &swUdW
+var GetHLSStreamingSessionURLInput_PlaybackMode = &sV2lm
+var GetHLSStreamingSessionURLInput_HLSFragmentSelector = &sgYgO
+var GetHLSStreamingSessionURLInput_ContainerFormat = &s7XvC
+var GetHLSStreamingSessionURLInput_DiscontinuityMode = &sYL7x
+var GetHLSStreamingSessionURLInput_DisplayFragmentTimestamp = &sTzzx
+var GetHLSStreamingSessionURLInput_Expires = &sDYhN
+var GetHLSStreamingSessionURLInput_MaxMediaPlaylistFragmentResults = &sOnfo
+
+var GetHLSStreamingSessionURLOutput = &sF8ol
+var GetHLSStreamingSessionURLOutput_HLSStreamingSessionURL = &sqA5H
+
+var GetImagesInput = &sYxCP
+var GetImagesInput_StreamName = &sHUOj
+var GetImagesInput_StreamARN = &sZ95c
+var GetImagesInput_ImageSelectorType = &sMWlZ
+var GetImagesInput_StartTimestamp = &sAGdD
+var GetImagesInput_EndTimestamp = &s5cHs
+var GetImagesInput_SamplingInterval = &szWcH
+var GetImagesInput_Format = &sBzjU
+var GetImagesInput_FormatConfig = &spHmN
+var GetImagesInput_WidthPixels = &sJC7A
+var GetImagesInput_HeightPixels = &szvBP
+var GetImagesInput_MaxResults = &sw8jK
+var GetImagesInput_NextToken = &ss0vy
+
+var GetImagesOutput = &s2hyz
+var GetImagesOutput_Images = &sPLmr
+var GetImagesOutput_NextToken = &srSJE
+
+var GetMediaForFragmentListInput = &sccbs
+var GetMediaForFragmentListInput_StreamName = &sXIgN
+var GetMediaForFragmentListInput_StreamARN = &s2P6N
+var GetMediaForFragmentListInput_Fragments = &sf59i
+
+var GetMediaForFragmentListOutput = &sPq4x
+var GetMediaForFragmentListOutput_ContentType = &soa2s
+var GetMediaForFragmentListOutput_Payload = &sy8iu
+
+var ListFragmentsInput = &sgaYT
+var ListFragmentsInput_StreamName = &s8346
+var ListFragmentsInput_StreamARN = &s3YVd
+var ListFragmentsInput_MaxResults = &s5N0c
+var ListFragmentsInput_NextToken = &s2UC4
+var ListFragmentsInput_FragmentSelector = &sebbz
+
+var ListFragmentsOutput = &sH3KJ
+var ListFragmentsOutput_Fragments = &sBmX0
+var ListFragmentsOutput_NextToken = &smS1F
+
+var AWSAcuityReader = &smithy.ServiceSchema{Schema: &sF5wh, Version: "2017-09-30"}

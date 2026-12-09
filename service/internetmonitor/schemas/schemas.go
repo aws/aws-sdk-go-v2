@@ -7,1394 +7,1211 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateMonitor                                           smithy.SchemaExtensions
-	eDeleteMonitor                                           smithy.SchemaExtensions
-	eGetHealthEvent                                          smithy.SchemaExtensions
-	eGetInternetEvent                                        smithy.SchemaExtensions
-	eGetMonitor                                              smithy.SchemaExtensions
-	eGetQueryResults                                         smithy.SchemaExtensions
-	eGetQueryStatus                                          smithy.SchemaExtensions
-	eListHealthEvents                                        smithy.SchemaExtensions
-	eListInternetEvents                                      smithy.SchemaExtensions
-	eListMonitors                                            smithy.SchemaExtensions
-	eListTagsForResource                                     smithy.SchemaExtensions
-	eStartQuery                                              smithy.SchemaExtensions
-	eStopQuery                                               smithy.SchemaExtensions
-	eTagResource                                             smithy.SchemaExtensions
-	eUntagResource                                           smithy.SchemaExtensions
-	eUpdateMonitor                                           smithy.SchemaExtensions
-	e_InternetMonitor20210603                                smithy.SchemaExtensions
-	eAccessDeniedException                                   smithy.SchemaExtensions
-	eAccessDeniedException_message                           smithy.SchemaExtensions
-	e_AccountId                                              smithy.SchemaExtensions
-	e_Arn                                                    smithy.SchemaExtensions
-	eAvailabilityMeasurement                                 smithy.SchemaExtensions
-	eAvailabilityMeasurement_ExperienceScore                 smithy.SchemaExtensions
-	eAvailabilityMeasurement_PercentOfTotalTrafficImpacted   smithy.SchemaExtensions
-	eAvailabilityMeasurement_PercentOfClientLocationImpacted smithy.SchemaExtensions
-	eBadRequestException                                     smithy.SchemaExtensions
-	eBadRequestException_message                             smithy.SchemaExtensions
-	eClientLocation                                          smithy.SchemaExtensions
-	eClientLocation_ASName                                   smithy.SchemaExtensions
-	eClientLocation_ASNumber                                 smithy.SchemaExtensions
-	eClientLocation_Country                                  smithy.SchemaExtensions
-	eClientLocation_Subdivision                              smithy.SchemaExtensions
-	eClientLocation_Metro                                    smithy.SchemaExtensions
-	eClientLocation_City                                     smithy.SchemaExtensions
-	eClientLocation_Latitude                                 smithy.SchemaExtensions
-	eClientLocation_Longitude                                smithy.SchemaExtensions
-	eConflictException                                       smithy.SchemaExtensions
-	eConflictException_message                               smithy.SchemaExtensions
-	e_FilterList                                             smithy.SchemaExtensions
-	e_FilterList_member                                      smithy.SchemaExtensions
-	eFilterParameter                                         smithy.SchemaExtensions
-	eFilterParameter_Field                                   smithy.SchemaExtensions
-	eFilterParameter_Operator                                smithy.SchemaExtensions
-	eFilterParameter_Values                                  smithy.SchemaExtensions
-	e_FilterParameters                                       smithy.SchemaExtensions
-	e_FilterParameters_member                                smithy.SchemaExtensions
-	eHealthEvent                                             smithy.SchemaExtensions
-	eHealthEvent_EventArn                                    smithy.SchemaExtensions
-	eHealthEvent_EventId                                     smithy.SchemaExtensions
-	eHealthEvent_StartedAt                                   smithy.SchemaExtensions
-	eHealthEvent_EndedAt                                     smithy.SchemaExtensions
-	eHealthEvent_CreatedAt                                   smithy.SchemaExtensions
-	eHealthEvent_LastUpdatedAt                               smithy.SchemaExtensions
-	eHealthEvent_ImpactedLocations                           smithy.SchemaExtensions
-	eHealthEvent_Status                                      smithy.SchemaExtensions
-	eHealthEvent_PercentOfTotalTrafficImpacted               smithy.SchemaExtensions
-	eHealthEvent_ImpactType                                  smithy.SchemaExtensions
-	eHealthEvent_HealthScoreThreshold                        smithy.SchemaExtensions
-	e_HealthEventImpactType                                  smithy.SchemaExtensions
-	e_HealthEventList                                        smithy.SchemaExtensions
-	e_HealthEventList_member                                 smithy.SchemaExtensions
-	e_HealthEventName                                        smithy.SchemaExtensions
-	eHealthEventsConfig                                      smithy.SchemaExtensions
-	eHealthEventsConfig_AvailabilityScoreThreshold           smithy.SchemaExtensions
-	eHealthEventsConfig_PerformanceScoreThreshold            smithy.SchemaExtensions
-	eHealthEventsConfig_AvailabilityLocalHealthEventsConfig  smithy.SchemaExtensions
-	eHealthEventsConfig_PerformanceLocalHealthEventsConfig   smithy.SchemaExtensions
-	e_HealthEventStatus                                      smithy.SchemaExtensions
-	eImpactedLocation                                        smithy.SchemaExtensions
-	eImpactedLocation_ASName                                 smithy.SchemaExtensions
-	eImpactedLocation_ASNumber                               smithy.SchemaExtensions
-	eImpactedLocation_Country                                smithy.SchemaExtensions
-	eImpactedLocation_Subdivision                            smithy.SchemaExtensions
-	eImpactedLocation_Metro                                  smithy.SchemaExtensions
-	eImpactedLocation_City                                   smithy.SchemaExtensions
-	eImpactedLocation_Latitude                               smithy.SchemaExtensions
-	eImpactedLocation_Longitude                              smithy.SchemaExtensions
-	eImpactedLocation_CountryCode                            smithy.SchemaExtensions
-	eImpactedLocation_SubdivisionCode                        smithy.SchemaExtensions
-	eImpactedLocation_ServiceLocation                        smithy.SchemaExtensions
-	eImpactedLocation_Status                                 smithy.SchemaExtensions
-	eImpactedLocation_CausedBy                               smithy.SchemaExtensions
-	eImpactedLocation_InternetHealth                         smithy.SchemaExtensions
-	eImpactedLocation_Ipv4Prefixes                           smithy.SchemaExtensions
-	e_ImpactedLocationsList                                  smithy.SchemaExtensions
-	e_ImpactedLocationsList_member                           smithy.SchemaExtensions
-	eInternalServerErrorException                            smithy.SchemaExtensions
-	eInternalServerErrorException_message                    smithy.SchemaExtensions
-	eInternalServerException                                 smithy.SchemaExtensions
-	eInternalServerException_message                         smithy.SchemaExtensions
-	e_InternetEventId                                        smithy.SchemaExtensions
-	e_InternetEventMaxResults                                smithy.SchemaExtensions
-	e_InternetEventsList                                     smithy.SchemaExtensions
-	e_InternetEventsList_member                              smithy.SchemaExtensions
-	e_InternetEventStatus                                    smithy.SchemaExtensions
-	eInternetEventSummary                                    smithy.SchemaExtensions
-	eInternetEventSummary_EventId                            smithy.SchemaExtensions
-	eInternetEventSummary_EventArn                           smithy.SchemaExtensions
-	eInternetEventSummary_StartedAt                          smithy.SchemaExtensions
-	eInternetEventSummary_EndedAt                            smithy.SchemaExtensions
-	eInternetEventSummary_ClientLocation                     smithy.SchemaExtensions
-	eInternetEventSummary_EventType                          smithy.SchemaExtensions
-	eInternetEventSummary_EventStatus                        smithy.SchemaExtensions
-	e_InternetEventType                                      smithy.SchemaExtensions
-	eInternetHealth                                          smithy.SchemaExtensions
-	eInternetHealth_Availability                             smithy.SchemaExtensions
-	eInternetHealth_Performance                              smithy.SchemaExtensions
-	eInternetMeasurementsLogDelivery                         smithy.SchemaExtensions
-	eInternetMeasurementsLogDelivery_S3Config                smithy.SchemaExtensions
-	e_Ipv4PrefixList                                         smithy.SchemaExtensions
-	e_Ipv4PrefixList_member                                  smithy.SchemaExtensions
-	eLimitExceededException                                  smithy.SchemaExtensions
-	eLimitExceededException_message                          smithy.SchemaExtensions
-	eLocalHealthEventsConfig                                 smithy.SchemaExtensions
-	eLocalHealthEventsConfig_Status                          smithy.SchemaExtensions
-	eLocalHealthEventsConfig_HealthScoreThreshold            smithy.SchemaExtensions
-	eLocalHealthEventsConfig_MinTrafficImpact                smithy.SchemaExtensions
-	e_LocalHealthEventsConfigStatus                          smithy.SchemaExtensions
-	e_LogDeliveryStatus                                      smithy.SchemaExtensions
-	e_MaxCityNetworksToMonitor                               smithy.SchemaExtensions
-	e_MaxResults                                             smithy.SchemaExtensions
-	eMonitor                                                 smithy.SchemaExtensions
-	eMonitor_MonitorName                                     smithy.SchemaExtensions
-	eMonitor_MonitorArn                                      smithy.SchemaExtensions
-	eMonitor_Status                                          smithy.SchemaExtensions
-	eMonitor_ProcessingStatus                                smithy.SchemaExtensions
-	e_MonitorArn                                             smithy.SchemaExtensions
-	e_MonitorConfigState                                     smithy.SchemaExtensions
-	e_MonitorList                                            smithy.SchemaExtensions
-	e_MonitorList_member                                     smithy.SchemaExtensions
-	e_MonitorProcessingStatusCode                            smithy.SchemaExtensions
-	eNetwork                                                 smithy.SchemaExtensions
-	eNetwork_ASName                                          smithy.SchemaExtensions
-	eNetwork_ASNumber                                        smithy.SchemaExtensions
-	eNetworkImpairment                                       smithy.SchemaExtensions
-	eNetworkImpairment_Networks                              smithy.SchemaExtensions
-	eNetworkImpairment_AsPath                                smithy.SchemaExtensions
-	eNetworkImpairment_NetworkEventType                      smithy.SchemaExtensions
-	e_NetworkList                                            smithy.SchemaExtensions
-	e_NetworkList_member                                     smithy.SchemaExtensions
-	eNotFoundException                                       smithy.SchemaExtensions
-	eNotFoundException_message                               smithy.SchemaExtensions
-	e_Operator                                               smithy.SchemaExtensions
-	e_Percentage                                             smithy.SchemaExtensions
-	ePerformanceMeasurement                                  smithy.SchemaExtensions
-	ePerformanceMeasurement_ExperienceScore                  smithy.SchemaExtensions
-	ePerformanceMeasurement_PercentOfTotalTrafficImpacted    smithy.SchemaExtensions
-	ePerformanceMeasurement_PercentOfClientLocationImpacted  smithy.SchemaExtensions
-	ePerformanceMeasurement_RoundTripTime                    smithy.SchemaExtensions
-	e_QueryData                                              smithy.SchemaExtensions
-	e_QueryData_member                                       smithy.SchemaExtensions
-	eQueryField                                              smithy.SchemaExtensions
-	eQueryField_Name                                         smithy.SchemaExtensions
-	eQueryField_Type                                         smithy.SchemaExtensions
-	e_QueryFields                                            smithy.SchemaExtensions
-	e_QueryFields_member                                     smithy.SchemaExtensions
-	e_QueryMaxResults                                        smithy.SchemaExtensions
-	e_QueryRow                                               smithy.SchemaExtensions
-	e_QueryRow_member                                        smithy.SchemaExtensions
-	e_QueryStatus                                            smithy.SchemaExtensions
-	e_QueryType                                              smithy.SchemaExtensions
-	e_ResourceName                                           smithy.SchemaExtensions
-	eResourceNotFoundException                               smithy.SchemaExtensions
-	eResourceNotFoundException_message                       smithy.SchemaExtensions
-	eRoundTripTime                                           smithy.SchemaExtensions
-	eRoundTripTime_P50                                       smithy.SchemaExtensions
-	eRoundTripTime_P90                                       smithy.SchemaExtensions
-	eRoundTripTime_P95                                       smithy.SchemaExtensions
-	eS3Config                                                smithy.SchemaExtensions
-	eS3Config_BucketName                                     smithy.SchemaExtensions
-	eS3Config_BucketPrefix                                   smithy.SchemaExtensions
-	eS3Config_LogDeliveryStatus                              smithy.SchemaExtensions
-	e_SetOfARNs                                              smithy.SchemaExtensions
-	e_SetOfARNs_member                                       smithy.SchemaExtensions
-	e_TagKey                                                 smithy.SchemaExtensions
-	e_TagKeys                                                smithy.SchemaExtensions
-	e_TagKeys_member                                         smithy.SchemaExtensions
-	e_TagMap                                                 smithy.SchemaExtensions
-	e_TagMap_key                                             smithy.SchemaExtensions
-	e_TagMap_value                                           smithy.SchemaExtensions
-	e_TagValue                                               smithy.SchemaExtensions
-	eThrottlingException                                     smithy.SchemaExtensions
-	eThrottlingException_message                             smithy.SchemaExtensions
-	eTooManyRequestsException                                smithy.SchemaExtensions
-	eTooManyRequestsException_message                        smithy.SchemaExtensions
-	e_TrafficPercentageToMonitor                             smithy.SchemaExtensions
-	e_TriangulationEventType                                 smithy.SchemaExtensions
-	eValidationException                                     smithy.SchemaExtensions
-	eValidationException_message                             smithy.SchemaExtensions
-	eCreateMonitorInput                                      smithy.SchemaExtensions
-	eCreateMonitorInput_MonitorName                          smithy.SchemaExtensions
-	eCreateMonitorInput_Resources                            smithy.SchemaExtensions
-	eCreateMonitorInput_ClientToken                          smithy.SchemaExtensions
-	eCreateMonitorInput_Tags                                 smithy.SchemaExtensions
-	eCreateMonitorInput_MaxCityNetworksToMonitor             smithy.SchemaExtensions
-	eCreateMonitorInput_InternetMeasurementsLogDelivery      smithy.SchemaExtensions
-	eCreateMonitorInput_TrafficPercentageToMonitor           smithy.SchemaExtensions
-	eCreateMonitorInput_HealthEventsConfig                   smithy.SchemaExtensions
-	eCreateMonitorOutput                                     smithy.SchemaExtensions
-	eCreateMonitorOutput_Arn                                 smithy.SchemaExtensions
-	eCreateMonitorOutput_Status                              smithy.SchemaExtensions
-	eDeleteMonitorInput                                      smithy.SchemaExtensions
-	eDeleteMonitorInput_MonitorName                          smithy.SchemaExtensions
-	eDeleteMonitorOutput                                     smithy.SchemaExtensions
-	eGetHealthEventInput                                     smithy.SchemaExtensions
-	eGetHealthEventInput_MonitorName                         smithy.SchemaExtensions
-	eGetHealthEventInput_EventId                             smithy.SchemaExtensions
-	eGetHealthEventInput_LinkedAccountId                     smithy.SchemaExtensions
-	eGetHealthEventOutput                                    smithy.SchemaExtensions
-	eGetHealthEventOutput_EventArn                           smithy.SchemaExtensions
-	eGetHealthEventOutput_EventId                            smithy.SchemaExtensions
-	eGetHealthEventOutput_StartedAt                          smithy.SchemaExtensions
-	eGetHealthEventOutput_EndedAt                            smithy.SchemaExtensions
-	eGetHealthEventOutput_CreatedAt                          smithy.SchemaExtensions
-	eGetHealthEventOutput_LastUpdatedAt                      smithy.SchemaExtensions
-	eGetHealthEventOutput_ImpactedLocations                  smithy.SchemaExtensions
-	eGetHealthEventOutput_Status                             smithy.SchemaExtensions
-	eGetHealthEventOutput_PercentOfTotalTrafficImpacted      smithy.SchemaExtensions
-	eGetHealthEventOutput_ImpactType                         smithy.SchemaExtensions
-	eGetHealthEventOutput_HealthScoreThreshold               smithy.SchemaExtensions
-	eGetInternetEventInput                                   smithy.SchemaExtensions
-	eGetInternetEventInput_EventId                           smithy.SchemaExtensions
-	eGetInternetEventOutput                                  smithy.SchemaExtensions
-	eGetInternetEventOutput_EventId                          smithy.SchemaExtensions
-	eGetInternetEventOutput_EventArn                         smithy.SchemaExtensions
-	eGetInternetEventOutput_StartedAt                        smithy.SchemaExtensions
-	eGetInternetEventOutput_EndedAt                          smithy.SchemaExtensions
-	eGetInternetEventOutput_ClientLocation                   smithy.SchemaExtensions
-	eGetInternetEventOutput_EventType                        smithy.SchemaExtensions
-	eGetInternetEventOutput_EventStatus                      smithy.SchemaExtensions
-	eGetMonitorInput                                         smithy.SchemaExtensions
-	eGetMonitorInput_MonitorName                             smithy.SchemaExtensions
-	eGetMonitorInput_LinkedAccountId                         smithy.SchemaExtensions
-	eGetMonitorOutput                                        smithy.SchemaExtensions
-	eGetMonitorOutput_MonitorName                            smithy.SchemaExtensions
-	eGetMonitorOutput_MonitorArn                             smithy.SchemaExtensions
-	eGetMonitorOutput_Resources                              smithy.SchemaExtensions
-	eGetMonitorOutput_Status                                 smithy.SchemaExtensions
-	eGetMonitorOutput_CreatedAt                              smithy.SchemaExtensions
-	eGetMonitorOutput_ModifiedAt                             smithy.SchemaExtensions
-	eGetMonitorOutput_ProcessingStatus                       smithy.SchemaExtensions
-	eGetMonitorOutput_ProcessingStatusInfo                   smithy.SchemaExtensions
-	eGetMonitorOutput_Tags                                   smithy.SchemaExtensions
-	eGetMonitorOutput_MaxCityNetworksToMonitor               smithy.SchemaExtensions
-	eGetMonitorOutput_InternetMeasurementsLogDelivery        smithy.SchemaExtensions
-	eGetMonitorOutput_TrafficPercentageToMonitor             smithy.SchemaExtensions
-	eGetMonitorOutput_HealthEventsConfig                     smithy.SchemaExtensions
-	eGetQueryResultsInput                                    smithy.SchemaExtensions
-	eGetQueryResultsInput_MonitorName                        smithy.SchemaExtensions
-	eGetQueryResultsInput_QueryId                            smithy.SchemaExtensions
-	eGetQueryResultsInput_NextToken                          smithy.SchemaExtensions
-	eGetQueryResultsInput_MaxResults                         smithy.SchemaExtensions
-	eGetQueryResultsOutput                                   smithy.SchemaExtensions
-	eGetQueryResultsOutput_Fields                            smithy.SchemaExtensions
-	eGetQueryResultsOutput_Data                              smithy.SchemaExtensions
-	eGetQueryResultsOutput_NextToken                         smithy.SchemaExtensions
-	eGetQueryStatusInput                                     smithy.SchemaExtensions
-	eGetQueryStatusInput_MonitorName                         smithy.SchemaExtensions
-	eGetQueryStatusInput_QueryId                             smithy.SchemaExtensions
-	eGetQueryStatusOutput                                    smithy.SchemaExtensions
-	eGetQueryStatusOutput_Status                             smithy.SchemaExtensions
-	eListHealthEventsInput                                   smithy.SchemaExtensions
-	eListHealthEventsInput_MonitorName                       smithy.SchemaExtensions
-	eListHealthEventsInput_StartTime                         smithy.SchemaExtensions
-	eListHealthEventsInput_EndTime                           smithy.SchemaExtensions
-	eListHealthEventsInput_NextToken                         smithy.SchemaExtensions
-	eListHealthEventsInput_MaxResults                        smithy.SchemaExtensions
-	eListHealthEventsInput_EventStatus                       smithy.SchemaExtensions
-	eListHealthEventsInput_LinkedAccountId                   smithy.SchemaExtensions
-	eListHealthEventsOutput                                  smithy.SchemaExtensions
-	eListHealthEventsOutput_HealthEvents                     smithy.SchemaExtensions
-	eListHealthEventsOutput_NextToken                        smithy.SchemaExtensions
-	eListInternetEventsInput                                 smithy.SchemaExtensions
-	eListInternetEventsInput_NextToken                       smithy.SchemaExtensions
-	eListInternetEventsInput_MaxResults                      smithy.SchemaExtensions
-	eListInternetEventsInput_StartTime                       smithy.SchemaExtensions
-	eListInternetEventsInput_EndTime                         smithy.SchemaExtensions
-	eListInternetEventsInput_EventStatus                     smithy.SchemaExtensions
-	eListInternetEventsInput_EventType                       smithy.SchemaExtensions
-	eListInternetEventsOutput                                smithy.SchemaExtensions
-	eListInternetEventsOutput_InternetEvents                 smithy.SchemaExtensions
-	eListInternetEventsOutput_NextToken                      smithy.SchemaExtensions
-	eListMonitorsInput                                       smithy.SchemaExtensions
-	eListMonitorsInput_NextToken                             smithy.SchemaExtensions
-	eListMonitorsInput_MaxResults                            smithy.SchemaExtensions
-	eListMonitorsInput_MonitorStatus                         smithy.SchemaExtensions
-	eListMonitorsInput_IncludeLinkedAccounts                 smithy.SchemaExtensions
-	eListMonitorsOutput                                      smithy.SchemaExtensions
-	eListMonitorsOutput_Monitors                             smithy.SchemaExtensions
-	eListMonitorsOutput_NextToken                            smithy.SchemaExtensions
-	eListTagsForResourceInput                                smithy.SchemaExtensions
-	eListTagsForResourceInput_ResourceArn                    smithy.SchemaExtensions
-	eListTagsForResourceOutput                               smithy.SchemaExtensions
-	eListTagsForResourceOutput_Tags                          smithy.SchemaExtensions
-	eStartQueryInput                                         smithy.SchemaExtensions
-	eStartQueryInput_MonitorName                             smithy.SchemaExtensions
-	eStartQueryInput_StartTime                               smithy.SchemaExtensions
-	eStartQueryInput_EndTime                                 smithy.SchemaExtensions
-	eStartQueryInput_QueryType                               smithy.SchemaExtensions
-	eStartQueryInput_FilterParameters                        smithy.SchemaExtensions
-	eStartQueryInput_LinkedAccountId                         smithy.SchemaExtensions
-	eStartQueryOutput                                        smithy.SchemaExtensions
-	eStartQueryOutput_QueryId                                smithy.SchemaExtensions
-	eStopQueryInput                                          smithy.SchemaExtensions
-	eStopQueryInput_MonitorName                              smithy.SchemaExtensions
-	eStopQueryInput_QueryId                                  smithy.SchemaExtensions
-	eStopQueryOutput                                         smithy.SchemaExtensions
-	eTagResourceInput                                        smithy.SchemaExtensions
-	eTagResourceInput_ResourceArn                            smithy.SchemaExtensions
-	eTagResourceInput_Tags                                   smithy.SchemaExtensions
-	eTagResourceOutput                                       smithy.SchemaExtensions
-	eUntagResourceInput                                      smithy.SchemaExtensions
-	eUntagResourceInput_ResourceArn                          smithy.SchemaExtensions
-	eUntagResourceInput_TagKeys                              smithy.SchemaExtensions
-	eUntagResourceOutput                                     smithy.SchemaExtensions
-	eUpdateMonitorInput                                      smithy.SchemaExtensions
-	eUpdateMonitorInput_MonitorName                          smithy.SchemaExtensions
-	eUpdateMonitorInput_ResourcesToAdd                       smithy.SchemaExtensions
-	eUpdateMonitorInput_ResourcesToRemove                    smithy.SchemaExtensions
-	eUpdateMonitorInput_Status                               smithy.SchemaExtensions
-	eUpdateMonitorInput_ClientToken                          smithy.SchemaExtensions
-	eUpdateMonitorInput_MaxCityNetworksToMonitor             smithy.SchemaExtensions
-	eUpdateMonitorInput_InternetMeasurementsLogDelivery      smithy.SchemaExtensions
-	eUpdateMonitorInput_TrafficPercentageToMonitor           smithy.SchemaExtensions
-	eUpdateMonitorInput_HealthEventsConfig                   smithy.SchemaExtensions
-	eUpdateMonitorOutput                                     smithy.SchemaExtensions
-	eUpdateMonitorOutput_MonitorArn                          smithy.SchemaExtensions
-	eUpdateMonitorOutput_Status                              smithy.SchemaExtensions
+const ns = "com.amazonaws.internetmonitor"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iCreateMonitor                   = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "CreateMonitor"}
-	iDeleteMonitor                   = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "DeleteMonitor"}
-	iGetHealthEvent                  = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetHealthEvent"}
-	iGetInternetEvent                = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetInternetEvent"}
-	iGetMonitor                      = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetMonitor"}
-	iGetQueryResults                 = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetQueryResults"}
-	iGetQueryStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetQueryStatus"}
-	iListHealthEvents                = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ListHealthEvents"}
-	iListInternetEvents              = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ListInternetEvents"}
-	iListMonitors                    = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ListMonitors"}
-	iListTagsForResource             = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ListTagsForResource"}
-	iStartQuery                      = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "StartQuery"}
-	iStopQuery                       = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "StopQuery"}
-	iTagResource                     = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "TagResource"}
-	iUntagResource                   = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "UntagResource"}
-	iUpdateMonitor                   = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "UpdateMonitor"}
-	i_InternetMonitor20210603        = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "InternetMonitor20210603"}
-	iAccessDeniedException           = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "AccessDeniedException"}
-	i_AccountId                      = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "AccountId"}
-	i_Arn                            = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "Arn"}
-	iAvailabilityMeasurement         = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "AvailabilityMeasurement"}
-	iBadRequestException             = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "BadRequestException"}
-	iClientLocation                  = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ClientLocation"}
-	iConflictException               = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ConflictException"}
-	i_FilterList                     = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "FilterList"}
-	iFilterParameter                 = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "FilterParameter"}
-	i_FilterParameters               = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "FilterParameters"}
-	iHealthEvent                     = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "HealthEvent"}
-	i_HealthEventImpactType          = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "HealthEventImpactType"}
-	i_HealthEventList                = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "HealthEventList"}
-	i_HealthEventName                = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "HealthEventName"}
-	iHealthEventsConfig              = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "HealthEventsConfig"}
-	i_HealthEventStatus              = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "HealthEventStatus"}
-	iImpactedLocation                = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ImpactedLocation"}
-	i_ImpactedLocationsList          = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ImpactedLocationsList"}
-	iInternalServerErrorException    = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "InternalServerErrorException"}
-	iInternalServerException         = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "InternalServerException"}
-	i_InternetEventId                = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "InternetEventId"}
-	i_InternetEventMaxResults        = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "InternetEventMaxResults"}
-	i_InternetEventsList             = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "InternetEventsList"}
-	i_InternetEventStatus            = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "InternetEventStatus"}
-	iInternetEventSummary            = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "InternetEventSummary"}
-	i_InternetEventType              = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "InternetEventType"}
-	iInternetHealth                  = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "InternetHealth"}
-	iInternetMeasurementsLogDelivery = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "InternetMeasurementsLogDelivery"}
-	i_Ipv4PrefixList                 = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "Ipv4PrefixList"}
-	iLimitExceededException          = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "LimitExceededException"}
-	iLocalHealthEventsConfig         = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "LocalHealthEventsConfig"}
-	i_LocalHealthEventsConfigStatus  = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "LocalHealthEventsConfigStatus"}
-	i_LogDeliveryStatus              = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "LogDeliveryStatus"}
-	i_MaxCityNetworksToMonitor       = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "MaxCityNetworksToMonitor"}
-	i_MaxResults                     = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "MaxResults"}
-	iMonitor                         = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "Monitor"}
-	i_MonitorArn                     = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "MonitorArn"}
-	i_MonitorConfigState             = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "MonitorConfigState"}
-	i_MonitorList                    = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "MonitorList"}
-	i_MonitorProcessingStatusCode    = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "MonitorProcessingStatusCode"}
-	iNetwork                         = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "Network"}
-	iNetworkImpairment               = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "NetworkImpairment"}
-	i_NetworkList                    = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "NetworkList"}
-	iNotFoundException               = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "NotFoundException"}
-	i_Operator                       = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "Operator"}
-	i_Percentage                     = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "Percentage"}
-	iPerformanceMeasurement          = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "PerformanceMeasurement"}
-	i_QueryData                      = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "QueryData"}
-	iQueryField                      = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "QueryField"}
-	i_QueryFields                    = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "QueryFields"}
-	i_QueryMaxResults                = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "QueryMaxResults"}
-	i_QueryRow                       = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "QueryRow"}
-	i_QueryStatus                    = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "QueryStatus"}
-	i_QueryType                      = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "QueryType"}
-	i_ResourceName                   = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ResourceName"}
-	iResourceNotFoundException       = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ResourceNotFoundException"}
-	iRoundTripTime                   = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "RoundTripTime"}
-	iS3Config                        = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "S3Config"}
-	i_SetOfARNs                      = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "SetOfARNs"}
-	i_TagKey                         = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "TagKey"}
-	i_TagKeys                        = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "TagKeys"}
-	i_TagMap                         = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "TagMap"}
-	i_TagValue                       = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "TagValue"}
-	iThrottlingException             = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ThrottlingException"}
-	iTooManyRequestsException        = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "TooManyRequestsException"}
-	i_TrafficPercentageToMonitor     = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "TrafficPercentageToMonitor"}
-	i_TriangulationEventType         = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "TriangulationEventType"}
-	iValidationException             = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ValidationException"}
-	iCreateMonitorInput              = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "CreateMonitorInput"}
-	iCreateMonitorOutput             = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "CreateMonitorOutput"}
-	iDeleteMonitorInput              = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "DeleteMonitorInput"}
-	iDeleteMonitorOutput             = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "DeleteMonitorOutput"}
-	iGetHealthEventInput             = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetHealthEventInput"}
-	iGetHealthEventOutput            = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetHealthEventOutput"}
-	iGetInternetEventInput           = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetInternetEventInput"}
-	iGetInternetEventOutput          = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetInternetEventOutput"}
-	iGetMonitorInput                 = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetMonitorInput"}
-	iGetMonitorOutput                = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetMonitorOutput"}
-	iGetQueryResultsInput            = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetQueryResultsInput"}
-	iGetQueryResultsOutput           = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetQueryResultsOutput"}
-	iGetQueryStatusInput             = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetQueryStatusInput"}
-	iGetQueryStatusOutput            = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "GetQueryStatusOutput"}
-	iListHealthEventsInput           = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ListHealthEventsInput"}
-	iListHealthEventsOutput          = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ListHealthEventsOutput"}
-	iListInternetEventsInput         = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ListInternetEventsInput"}
-	iListInternetEventsOutput        = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ListInternetEventsOutput"}
-	iListMonitorsInput               = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ListMonitorsInput"}
-	iListMonitorsOutput              = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ListMonitorsOutput"}
-	iListTagsForResourceInput        = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput       = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "ListTagsForResourceOutput"}
-	iStartQueryInput                 = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "StartQueryInput"}
-	iStartQueryOutput                = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "StartQueryOutput"}
-	iStopQueryInput                  = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "StopQueryInput"}
-	iStopQueryOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "StopQueryOutput"}
-	iTagResourceInput                = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "TagResourceInput"}
-	iTagResourceOutput               = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "TagResourceOutput"}
-	iUntagResourceInput              = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "UntagResourceInput"}
-	iUntagResourceOutput             = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "UntagResourceOutput"}
-	iUpdateMonitorInput              = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "UpdateMonitorInput"}
-	iUpdateMonitorOutput             = smithy.ShapeName{Namespace: "com.amazonaws.internetmonitor", Name: "UpdateMonitorOutput"}
-	pString                          = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pDouble                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
-	pLong                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
-	pTimestamp                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pBoolean                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eCvRI,
+	evb5M,
+	eQwkP,
+	eRwe6,
+	eJc7W,
+	eECv4,
+	eNfTh,
+	eYMKV,
+	e34xN,
+	ewHi9,
+	eM9Sf,
+	eJaVW,
+	e3cVi,
+	eTF9d,
+	edZFM,
+	euvQM,
+	eXCBV,
+	erhKV, eeVOu,
+	eB6R6,
+	ec9eP,
+	e1wrv, ekkPu, eF9Ur, eUzBN,
+	efMKj, e1v8B,
+	eyF41, ezaT9, eBMKu, e2lUJ, ejGrs, eZgOZ, e7lI2, eFwrG, edmVD,
+	erXRE, eXdI4,
+	eWXeG, eYLE4,
+	eLVCA, ezBqi, efb65, ej8LG,
+	e5hRV, e1nQq,
+	eAbiR, ev6eF, e6wby, e76Y3, eQxsd, eNwuS, edp7f, eL0P0, elrQ8, etddy, eu867, eCWSP,
+	e3Xfa,
+	eWluj, eBynQ,
+	eVlqq,
+	eGSQk, ey6sB, eMK72, ebPCp, ePT6n,
+	eAGlr,
+	euMcB, eGBbP, e7Xmd, ecK9O, esyne, eQhPO, eboMu, eQWBR, eIXhO, eUb8D, ezrt3, ef3Me, eD13V, eMoYz, exjlh, eZfB2,
+	elAOk, e0Tje,
+	eZcOk, eDiXP,
+	ew1MU, eFXmQ,
+	eGYGL,
+	esGeR,
+	eeXsK, eKRb6,
+	eHcTW,
+	eTPgt, eKhDY, eldeB, e7Gvj, eEvf0, evBqQ, eRfBB, evsyZ,
+	eEFzZ,
+	eVbVU, eNcEP, esCDC,
+	eIWaI, eWaGe,
+	e0uiW, eBg12,
+	eeC8n, ejZ9s,
+	emZou, etvQj, eviL6, eOILl,
+	eqptN,
+	e2RgX,
+	eMCXn,
+	eXYwW,
+	edGWG, eR9Je, eto5V, eg95w, eSjJ7,
+	eTtvc,
+	eDUpR,
+	erykF, ez24s,
+	eFq2P,
+	ehVTB, e5e9F, eFK0Y,
+	ervex, eeAb3, eA8LY, efgYW,
+	eIfe3, e99bo,
+	eoXX2, eQXVR,
+	e2kLy,
+	ePEzu,
+	eURtT, el3OW, e5iz6, eUgLF, eX6c4,
+	eBPfr, ewf2j,
+	eTaCK, eFWt2, ercR0,
+	eIOnh, euA9o,
+	e65HP,
+	e4bbe, eA1jD,
+	eIEm8,
+	e5q5x,
+	eSKtp,
+	evunP, ezfzD,
+	emI2O, elqZn, eKNUm, emOnI,
+	egIOO, e3WT7, ebYUg, eGego,
+	e41fI, ehngh,
+	enU9A,
+	eZ7sN, eliN7,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b,
+	erBxz, eYs1K,
+	eyUjf,
+	erb1x,
+	eOfYK, eCVAt,
+	ePe5w, eHEuE, e6GzV, eCNtK, e3FLd, ekHjg, eYhvT, e3oJo, ekuvw,
+	eD33a, e48RF, e9fnf,
+	eeH2x, ezwoR,
+	eGtFi,
+	eMg7v, eY6jy, ex4Hb, etDR7,
+	euCCE, eqgRN, e5aZu, evySA, egVOV, eCD8Y, e9Jmi, erBHY, eVRSA, eEwri, eq8Fo, eyNth,
+	e1ba2, eet7C,
+	eOKop, ehW1v, eBqVw, eLBvT, ePGJu, ePwod, evh0F, ePvux,
+	eEJZV, eSUdG, ed8ED,
+	eEp9A, eplSw, eMXD4, e1cP4, eeoe5, ehVhw, e2NEi, ek5l5, e3hzS, eQfJr, esM91, ehnl5, ez1IX, ebHtt,
+	eV0pi, esddP, eTLKs, eAP7B, e5Wxs,
+	e8998, e6cdI, ef4Yb, eG6T2,
+	eWY0x, eK9tV, epyoy,
+	efka6, eZ4Dk,
+	ecvDk, eyn0e, e5KUp, efkQR, ekjpr, eH7HY, evUxj, eMRWi,
+	eM2vt, ebrjs, e6D8B,
+	eOaqJ, empq4, eDfTw, e50Po, ecV6c, ep95X, ez1k2,
+	eUrIt, e5GR7, eQO6A,
+	ek5HB, efwDX, eDeMM, eN7md, eE36U,
+	ej4k1, efvYH, e04nI,
+	eICp0, ee0xn,
+	e1Zyj, ei1yv,
+	eFoJU, eQ2ex, ew6b4, eg711, eCMUc, eATwV, eDODX,
+	em81r, eiytr,
+	efKyv, eUdOn, em13R,
+	eH9uQ,
+	eC116, e1qS3, eKSNS,
+	eSplO,
+	esgWv, esuQ9, e6zNB,
+	eXYR6,
+	eGCpH, elZTW, eNWV6, egguv, eI9q4, eL0vI, eX1AQ, e6pNJ, ejOp2, eM6X2,
+	eKwk7, eOqPC, erBVH smithy.SchemaExtensions
+
+var iCvRI = n("CreateMonitor")
+var ivb5M = n("DeleteMonitor")
+var iQwkP = n("GetHealthEvent")
+var iRwe6 = n("GetInternetEvent")
+var iJc7W = n("GetMonitor")
+var iECv4 = n("GetQueryResults")
+var iNfTh = n("GetQueryStatus")
+var iYMKV = n("ListHealthEvents")
+var i34xN = n("ListInternetEvents")
+var iwHi9 = n("ListMonitors")
+var iM9Sf = n("ListTagsForResource")
+var iJaVW = n("StartQuery")
+var i3cVi = n("StopQuery")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iuvQM = n("UpdateMonitor")
+var iXCBV = n("InternetMonitor20210603")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var ic9eP = n("Arn")
+var i1wrv = n("AvailabilityMeasurement")
+var ifMKj = n("BadRequestException")
+var iyF41 = n("ClientLocation")
+var irXRE = n("ConflictException")
+var iWXeG = n("FilterList")
+var iLVCA = n("FilterParameter")
+var i5hRV = n("FilterParameters")
+var iAbiR = n("HealthEvent")
+var i3Xfa = n("HealthEventImpactType")
+var iWluj = n("HealthEventList")
+var iVlqq = n("HealthEventName")
+var iGSQk = n("HealthEventsConfig")
+var iAGlr = n("HealthEventStatus")
+var iuMcB = n("ImpactedLocation")
+var ilAOk = n("ImpactedLocationsList")
+var iZcOk = n("InternalServerErrorException")
+var iw1MU = n("InternalServerException")
+var iGYGL = n("InternetEventId")
+var isGeR = n("InternetEventMaxResults")
+var ieXsK = n("InternetEventsList")
+var iHcTW = n("InternetEventStatus")
+var iTPgt = n("InternetEventSummary")
+var iEFzZ = n("InternetEventType")
+var iVbVU = n("InternetHealth")
+var iIWaI = n("InternetMeasurementsLogDelivery")
+var i0uiW = n("Ipv4PrefixList")
+var ieC8n = n("LimitExceededException")
+var imZou = n("LocalHealthEventsConfig")
+var iqptN = n("LocalHealthEventsConfigStatus")
+var i2RgX = n("LogDeliveryStatus")
+var iMCXn = n("MaxCityNetworksToMonitor")
+var iXYwW = n("MaxResults")
+var idGWG = n("Monitor")
+var iTtvc = n("MonitorArn")
+var iDUpR = n("MonitorConfigState")
+var irykF = n("MonitorList")
+var iFq2P = n("MonitorProcessingStatusCode")
+var ihVTB = n("Network")
+var irvex = n("NetworkImpairment")
+var iIfe3 = n("NetworkList")
+var ioXX2 = n("NotFoundException")
+var i2kLy = n("Operator")
+var iPEzu = n("Percentage")
+var iURtT = n("PerformanceMeasurement")
+var iBPfr = n("QueryData")
+var iTaCK = n("QueryField")
+var iIOnh = n("QueryFields")
+var i65HP = n("QueryMaxResults")
+var i4bbe = n("QueryRow")
+var iIEm8 = n("QueryStatus")
+var i5q5x = n("QueryType")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var imI2O = n("RoundTripTime")
+var igIOO = n("S3Config")
+var i41fI = n("SetOfARNs")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var irBxz = n("TooManyRequestsException")
+var iyUjf = n("TrafficPercentageToMonitor")
+var irb1x = n("TriangulationEventType")
+var iOfYK = n("ValidationException")
+var iPe5w = n("CreateMonitorInput")
+var iD33a = n("CreateMonitorOutput")
+var ieH2x = n("DeleteMonitorInput")
+var iGtFi = n("DeleteMonitorOutput")
+var iMg7v = n("GetHealthEventInput")
+var iuCCE = n("GetHealthEventOutput")
+var i1ba2 = n("GetInternetEventInput")
+var iOKop = n("GetInternetEventOutput")
+var iEJZV = n("GetMonitorInput")
+var iEp9A = n("GetMonitorOutput")
+var iV0pi = n("GetQueryResultsInput")
+var i8998 = n("GetQueryResultsOutput")
+var iWY0x = n("GetQueryStatusInput")
+var ifka6 = n("GetQueryStatusOutput")
+var icvDk = n("ListHealthEventsInput")
+var iM2vt = n("ListHealthEventsOutput")
+var iOaqJ = n("ListInternetEventsInput")
+var iUrIt = n("ListInternetEventsOutput")
+var ik5HB = n("ListMonitorsInput")
+var ij4k1 = n("ListMonitorsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iFoJU = n("StartQueryInput")
+var im81r = n("StartQueryOutput")
+var ifKyv = n("StopQueryInput")
+var iH9uQ = n("StopQueryOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iGCpH = n("UpdateMonitorInput")
+var iKwk7 = n("UpdateMonitorOutput")
+var pString = p("String")
+var pDouble = p("Double")
+var pLong = p("Long")
+var pTimestamp = p("Timestamp")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v20210603/Monitors",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v20210603/Monitors/{MonitorName}",
-	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20210603/Monitors/{MonitorName}/HealthEvents/{EventId}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20210603/InternetEvents/{EventId}",
+	URI:  "/v20210603/Monitors/{MonitorName}/HealthEvents/{EventId}",
 	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20210603/Monitors/{MonitorName}",
+	URI:  "/v20210603/InternetEvents/{EventId}",
 	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20210603/Monitors/{MonitorName}/Queries/{QueryId}/Results",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20210603/Monitors/{MonitorName}/Queries/{QueryId}/Status",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20210603/Monitors/{MonitorName}/HealthEvents",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20210603/InternetEvents",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20210603/Monitors",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v20210603/Monitors/{MonitorName}/Queries",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v20210603/Monitors/{MonitorName}/Queries/{QueryId}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/v20210603/Monitors/{MonitorName}",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "LinkedAccountId"}}, DirectMask: 0x10}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StartTime"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x410}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EndTime"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x410}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EventStatus"}}, DirectMask: 0x10}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "InternetEventMaxResults"}}, DirectMask: 0x10}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EventType"}}, DirectMask: 0x10}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MonitorStatus"}}, DirectMask: 0x10}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "IncludeLinkedAccounts"}}, DirectMask: 0x10}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20210603/Monitors/{MonitorName}/Queries/{QueryId}/Results",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20210603/Monitors/{MonitorName}/Queries/{QueryId}/Status",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20210603/Monitors/{MonitorName}/HealthEvents",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20210603/InternetEvents",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20210603/Monitors",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v20210603/Monitors/{MonitorName}/Queries",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v20210603/Monitors/{MonitorName}/Queries/{QueryId}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/v20210603/Monitors/{MonitorName}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "LinkedAccountId"}}, DirectMask: 0x10}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StartTime"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x410}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EndTime"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x410}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EventStatus"}}, DirectMask: 0x10}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "InternetEventMaxResults"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EventType"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MonitorStatus"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "IncludeLinkedAccounts"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAvailabilityMeasurement = smithy.SchemaMembers{List: []*smithy.Schema{&sAvailabilityMeasurement_ExperienceScore, &sAvailabilityMeasurement_PercentOfTotalTrafficImpacted, &sAvailabilityMeasurement_PercentOfClientLocationImpacted}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_message}}
-var mClientLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sClientLocation_ASName, &sClientLocation_ASNumber, &sClientLocation_Country, &sClientLocation_Subdivision, &sClientLocation_Metro, &sClientLocation_City, &sClientLocation_Latitude, &sClientLocation_Longitude}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var m_FilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterList_member}}
-var mFilterParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterParameter_Field, &sFilterParameter_Operator, &sFilterParameter_Values}}
-var m_FilterParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterParameters_member}}
-var mHealthEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthEvent_EventArn, &sHealthEvent_EventId, &sHealthEvent_StartedAt, &sHealthEvent_EndedAt, &sHealthEvent_CreatedAt, &sHealthEvent_LastUpdatedAt, &sHealthEvent_ImpactedLocations, &sHealthEvent_Status, &sHealthEvent_PercentOfTotalTrafficImpacted, &sHealthEvent_ImpactType, &sHealthEvent_HealthScoreThreshold}, Hash: &hHealthEvent}
-var m_HealthEventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HealthEventList_member}}
-var mHealthEventsConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthEventsConfig_AvailabilityScoreThreshold, &sHealthEventsConfig_PerformanceScoreThreshold, &sHealthEventsConfig_AvailabilityLocalHealthEventsConfig, &sHealthEventsConfig_PerformanceLocalHealthEventsConfig}}
-var mImpactedLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sImpactedLocation_ASName, &sImpactedLocation_ASNumber, &sImpactedLocation_Country, &sImpactedLocation_Subdivision, &sImpactedLocation_Metro, &sImpactedLocation_City, &sImpactedLocation_Latitude, &sImpactedLocation_Longitude, &sImpactedLocation_CountryCode, &sImpactedLocation_SubdivisionCode, &sImpactedLocation_ServiceLocation, &sImpactedLocation_Status, &sImpactedLocation_CausedBy, &sImpactedLocation_InternetHealth, &sImpactedLocation_Ipv4Prefixes}, Hash: &hImpactedLocation}
-var m_ImpactedLocationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImpactedLocationsList_member}}
-var mInternalServerErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerErrorException_message}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var m_InternetEventsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InternetEventsList_member}}
-var mInternetEventSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sInternetEventSummary_EventId, &sInternetEventSummary_EventArn, &sInternetEventSummary_StartedAt, &sInternetEventSummary_EndedAt, &sInternetEventSummary_ClientLocation, &sInternetEventSummary_EventType, &sInternetEventSummary_EventStatus}}
-var mInternetHealth = smithy.SchemaMembers{List: []*smithy.Schema{&sInternetHealth_Availability, &sInternetHealth_Performance}}
-var mInternetMeasurementsLogDelivery = smithy.SchemaMembers{List: []*smithy.Schema{&sInternetMeasurementsLogDelivery_S3Config}}
-var m_Ipv4PrefixList = smithy.SchemaMembers{List: []*smithy.Schema{&s_Ipv4PrefixList_member}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_message}}
-var mLocalHealthEventsConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sLocalHealthEventsConfig_Status, &sLocalHealthEventsConfig_HealthScoreThreshold, &sLocalHealthEventsConfig_MinTrafficImpact}}
-var mMonitor = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitor_MonitorName, &sMonitor_MonitorArn, &sMonitor_Status, &sMonitor_ProcessingStatus}}
-var m_MonitorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MonitorList_member}}
-var mNetwork = smithy.SchemaMembers{List: []*smithy.Schema{&sNetwork_ASName, &sNetwork_ASNumber}}
-var mNetworkImpairment = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkImpairment_Networks, &sNetworkImpairment_AsPath, &sNetworkImpairment_NetworkEventType}}
-var m_NetworkList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NetworkList_member}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_message}}
-var mPerformanceMeasurement = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceMeasurement_ExperienceScore, &sPerformanceMeasurement_PercentOfTotalTrafficImpacted, &sPerformanceMeasurement_PercentOfClientLocationImpacted, &sPerformanceMeasurement_RoundTripTime}}
-var m_QueryData = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryData_member}}
-var mQueryField = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryField_Name, &sQueryField_Type}}
-var m_QueryFields = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryFields_member}}
-var m_QueryRow = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryRow_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mRoundTripTime = smithy.SchemaMembers{List: []*smithy.Schema{&sRoundTripTime_P50, &sRoundTripTime_P90, &sRoundTripTime_P95}}
-var mS3Config = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Config_BucketName, &sS3Config_BucketPrefix, &sS3Config_LogDeliveryStatus}}
-var m_SetOfARNs = smithy.SchemaMembers{List: []*smithy.Schema{&s_SetOfARNs_member}}
-var m_TagKeys = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeys_member}}
-var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mCreateMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMonitorInput_MonitorName, &sCreateMonitorInput_Resources, &sCreateMonitorInput_ClientToken, &sCreateMonitorInput_Tags, &sCreateMonitorInput_MaxCityNetworksToMonitor, &sCreateMonitorInput_InternetMeasurementsLogDelivery, &sCreateMonitorInput_TrafficPercentageToMonitor, &sCreateMonitorInput_HealthEventsConfig}}
-var mCreateMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMonitorOutput_Arn, &sCreateMonitorOutput_Status}}
-var mDeleteMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMonitorInput_MonitorName}}
-var mGetHealthEventInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHealthEventInput_MonitorName, &sGetHealthEventInput_EventId, &sGetHealthEventInput_LinkedAccountId}}
-var mGetHealthEventOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetHealthEventOutput_EventArn, &sGetHealthEventOutput_EventId, &sGetHealthEventOutput_StartedAt, &sGetHealthEventOutput_EndedAt, &sGetHealthEventOutput_CreatedAt, &sGetHealthEventOutput_LastUpdatedAt, &sGetHealthEventOutput_ImpactedLocations, &sGetHealthEventOutput_Status, &sGetHealthEventOutput_PercentOfTotalTrafficImpacted, &sGetHealthEventOutput_ImpactType, &sGetHealthEventOutput_HealthScoreThreshold}, Hash: &hGetHealthEventOutput}
-var mGetInternetEventInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInternetEventInput_EventId}}
-var mGetInternetEventOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInternetEventOutput_EventId, &sGetInternetEventOutput_EventArn, &sGetInternetEventOutput_StartedAt, &sGetInternetEventOutput_EndedAt, &sGetInternetEventOutput_ClientLocation, &sGetInternetEventOutput_EventType, &sGetInternetEventOutput_EventStatus}}
-var mGetMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMonitorInput_MonitorName, &sGetMonitorInput_LinkedAccountId}}
-var mGetMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMonitorOutput_MonitorName, &sGetMonitorOutput_MonitorArn, &sGetMonitorOutput_Resources, &sGetMonitorOutput_Status, &sGetMonitorOutput_CreatedAt, &sGetMonitorOutput_ModifiedAt, &sGetMonitorOutput_ProcessingStatus, &sGetMonitorOutput_ProcessingStatusInfo, &sGetMonitorOutput_Tags, &sGetMonitorOutput_MaxCityNetworksToMonitor, &sGetMonitorOutput_InternetMeasurementsLogDelivery, &sGetMonitorOutput_TrafficPercentageToMonitor, &sGetMonitorOutput_HealthEventsConfig}, Hash: &hGetMonitorOutput}
-var mGetQueryResultsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsInput_MonitorName, &sGetQueryResultsInput_QueryId, &sGetQueryResultsInput_NextToken, &sGetQueryResultsInput_MaxResults}}
-var mGetQueryResultsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsOutput_Fields, &sGetQueryResultsOutput_Data, &sGetQueryResultsOutput_NextToken}}
-var mGetQueryStatusInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryStatusInput_MonitorName, &sGetQueryStatusInput_QueryId}}
-var mGetQueryStatusOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryStatusOutput_Status}}
-var mListHealthEventsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListHealthEventsInput_MonitorName, &sListHealthEventsInput_StartTime, &sListHealthEventsInput_EndTime, &sListHealthEventsInput_NextToken, &sListHealthEventsInput_MaxResults, &sListHealthEventsInput_EventStatus, &sListHealthEventsInput_LinkedAccountId}}
-var mListHealthEventsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListHealthEventsOutput_HealthEvents, &sListHealthEventsOutput_NextToken}}
-var mListInternetEventsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListInternetEventsInput_NextToken, &sListInternetEventsInput_MaxResults, &sListInternetEventsInput_StartTime, &sListInternetEventsInput_EndTime, &sListInternetEventsInput_EventStatus, &sListInternetEventsInput_EventType}}
-var mListInternetEventsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListInternetEventsOutput_InternetEvents, &sListInternetEventsOutput_NextToken}}
-var mListMonitorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMonitorsInput_NextToken, &sListMonitorsInput_MaxResults, &sListMonitorsInput_MonitorStatus, &sListMonitorsInput_IncludeLinkedAccounts}}
-var mListMonitorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMonitorsOutput_Monitors, &sListMonitorsOutput_NextToken}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_ResourceArn}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_Tags}}
-var mStartQueryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryInput_MonitorName, &sStartQueryInput_StartTime, &sStartQueryInput_EndTime, &sStartQueryInput_QueryType, &sStartQueryInput_FilterParameters, &sStartQueryInput_LinkedAccountId}}
-var mStartQueryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryOutput_QueryId}}
-var mStopQueryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopQueryInput_MonitorName, &sStopQueryInput_QueryId}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_ResourceArn, &sTagResourceInput_Tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_ResourceArn, &sUntagResourceInput_TagKeys}}
-var mUpdateMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMonitorInput_MonitorName, &sUpdateMonitorInput_ResourcesToAdd, &sUpdateMonitorInput_ResourcesToRemove, &sUpdateMonitorInput_Status, &sUpdateMonitorInput_ClientToken, &sUpdateMonitorInput_MaxCityNetworksToMonitor, &sUpdateMonitorInput_InternetMeasurementsLogDelivery, &sUpdateMonitorInput_TrafficPercentageToMonitor, &sUpdateMonitorInput_HealthEventsConfig}, Hash: &hUpdateMonitorInput}
-var mUpdateMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMonitorOutput_MonitorArn, &sUpdateMonitorOutput_Status}}
+var mrhKV = l(&seVOu)
+var m1wrv = l(&skkPu, &sF9Ur, &sUzBN)
+var mfMKj = l(&s1v8B)
+var myF41 = l(&szaT9, &sBMKu, &s2lUJ, &sjGrs, &sZgOZ, &s7lI2, &sFwrG, &sdmVD)
+var mrXRE = l(&sXdI4)
+var mWXeG = l(&sYLE4)
+var mLVCA = l(&szBqi, &sfb65, &sj8LG)
+var m5hRV = l(&s1nQq)
+var mAbiR = lh(&hAbiR, &sv6eF, &s6wby, &s76Y3, &sQxsd, &sNwuS, &sdp7f, &sL0P0, &slrQ8, &stddy, &su867, &sCWSP)
+var mWluj = l(&sBynQ)
+var mGSQk = l(&sy6sB, &sMK72, &sbPCp, &sPT6n)
+var muMcB = lh(&huMcB, &sGBbP, &s7Xmd, &scK9O, &ssyne, &sQhPO, &sboMu, &sQWBR, &sIXhO, &sUb8D, &szrt3, &sf3Me, &sD13V, &sMoYz, &sxjlh, &sZfB2)
+var mlAOk = l(&s0Tje)
+var mZcOk = l(&sDiXP)
+var mw1MU = l(&sFXmQ)
+var meXsK = l(&sKRb6)
+var mTPgt = l(&sKhDY, &sldeB, &s7Gvj, &sEvf0, &svBqQ, &sRfBB, &svsyZ)
+var mVbVU = l(&sNcEP, &ssCDC)
+var mIWaI = l(&sWaGe)
+var m0uiW = l(&sBg12)
+var meC8n = l(&sjZ9s)
+var mmZou = l(&stvQj, &sviL6, &sOILl)
+var mdGWG = l(&sR9Je, &sto5V, &sg95w, &sSjJ7)
+var mrykF = l(&sz24s)
+var mhVTB = l(&s5e9F, &sFK0Y)
+var mrvex = l(&seAb3, &sA8LY, &sfgYW)
+var mIfe3 = l(&s99bo)
+var moXX2 = l(&sQXVR)
+var mURtT = l(&sl3OW, &s5iz6, &sUgLF, &sX6c4)
+var mBPfr = l(&swf2j)
+var mTaCK = l(&sFWt2, &srcR0)
+var mIOnh = l(&suA9o)
+var m4bbe = l(&sA1jD)
+var mvunP = l(&szfzD)
+var mmI2O = l(&slqZn, &sKNUm, &smOnI)
+var mgIOO = l(&s3WT7, &sbYUg, &sGego)
+var m41fI = l(&shngh)
+var mZ7sN = l(&sliN7)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b)
+var mrBxz = l(&sYs1K)
+var mOfYK = l(&sCVAt)
+var mPe5w = l(&sHEuE, &s6GzV, &sCNtK, &s3FLd, &skHjg, &sYhvT, &s3oJo, &skuvw)
+var mD33a = l(&s48RF, &s9fnf)
+var meH2x = l(&szwoR)
+var mMg7v = l(&sY6jy, &sx4Hb, &stDR7)
+var muCCE = lh(&huCCE, &sqgRN, &s5aZu, &svySA, &sgVOV, &sCD8Y, &s9Jmi, &srBHY, &sVRSA, &sEwri, &sq8Fo, &syNth)
+var m1ba2 = l(&set7C)
+var mOKop = l(&shW1v, &sBqVw, &sLBvT, &sPGJu, &sPwod, &svh0F, &sPvux)
+var mEJZV = l(&sSUdG, &sd8ED)
+var mEp9A = lh(&hEp9A, &splSw, &sMXD4, &s1cP4, &seoe5, &shVhw, &s2NEi, &sk5l5, &s3hzS, &sQfJr, &ssM91, &shnl5, &sz1IX, &sbHtt)
+var mV0pi = l(&ssddP, &sTLKs, &sAP7B, &s5Wxs)
+var m8998 = l(&s6cdI, &sf4Yb, &sG6T2)
+var mWY0x = l(&sK9tV, &spyoy)
+var mfka6 = l(&sZ4Dk)
+var mcvDk = l(&syn0e, &s5KUp, &sfkQR, &skjpr, &sH7HY, &svUxj, &sMRWi)
+var mM2vt = l(&sbrjs, &s6D8B)
+var mOaqJ = l(&smpq4, &sDfTw, &s50Po, &scV6c, &sp95X, &sz1k2)
+var mUrIt = l(&s5GR7, &sQO6A)
+var mk5HB = l(&sfwDX, &sDeMM, &sN7md, &sE36U)
+var mj4k1 = l(&sfvYH, &s04nI)
+var mICp0 = l(&se0xn)
+var m1Zyj = l(&si1yv)
+var mFoJU = l(&sQ2ex, &sw6b4, &sg711, &sCMUc, &sATwV, &sDODX)
+var mm81r = l(&siytr)
+var mfKyv = l(&sUdOn, &sm13R)
+var mC116 = l(&s1qS3, &sKSNS)
+var msgWv = l(&ssuQ9, &s6zNB)
+var mGCpH = lh(&hGCpH, &slZTW, &sNWV6, &sgguv, &sI9q4, &sL0vI, &sX1AQ, &s6pNJ, &sjOp2, &sM6X2)
+var mKwk7 = l(&sOqPC, &srBVH)
 
-var hHealthEvent = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hAbiR = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 4, 10, 11, 7, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 3, 0, 0, 6, 5, 0,
 	8, 0, 0, 0, 0, 0, 2, 0,
 }}
-var hImpactedLocation = smithy.MemberHash{Seed: 90, Slots: []uint16{
+var huMcB = smithy.MemberHash{Seed: 90, Slots: []uint16{
 	0, 11, 12, 0, 0, 0, 9, 0, 4, 0, 1, 0, 13, 0, 6, 0, 0, 8, 10, 5, 7, 0, 14, 0,
 	0, 0, 15, 2, 3, 0, 0, 0,
 }}
-var hGetHealthEventOutput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var huCCE = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 4, 10, 11, 7, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 3, 0, 0, 6, 5, 0,
 	8, 0, 0, 0, 0, 0, 2, 0,
 }}
-var hGetMonitorOutput = smithy.MemberHash{Seed: 14, Slots: []uint16{
+var hEp9A = smithy.MemberHash{Seed: 14, Slots: []uint16{
 	0, 0, 0, 6, 2, 0, 3, 13, 0, 1, 12, 0, 0, 0, 0, 11, 0, 4, 7, 5, 0, 0, 0, 0,
 	9, 10, 0, 0, 0, 0, 0, 8,
 }}
-var hUpdateMonitorInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var hGCpH = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 3, 8, 0, 0, 2, 1, 9, 0, 0, 0, 0, 0, 0, 0, 7, 5, 0,
 	4, 0, 0, 0, 0, 6, 0, 0,
 }}
 
-var sCreateMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMonitor, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateMonitor})
-var sDeleteMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMonitor, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMonitor})
-var sGetHealthEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHealthEvent, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eGetHealthEvent})
-var sGetInternetEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInternetEvent, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetInternetEvent})
-var sGetMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMonitor, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eGetMonitor})
-var sGetQueryResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResults, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryResults})
-var sGetQueryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatus, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryStatus})
-var sListHealthEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHealthEvents, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eListHealthEvents})
-var sListInternetEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInternetEvents, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eListInternetEvents})
-var sListMonitors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitors, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListMonitors})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sStartQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQuery, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eStartQuery})
-var sStopQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQuery, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eStopQuery})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMonitor, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMonitor})
-var s_InternetMonitor20210603 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InternetMonitor20210603, Type: smithy.ShapeTypeService, Ext: &e_InternetMonitor20210603})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var sAvailabilityMeasurement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAvailabilityMeasurement, Members: &mAvailabilityMeasurement, Type: smithy.ShapeTypeStructure, Ext: &eAvailabilityMeasurement})
-var sAvailabilityMeasurement_ExperienceScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExperienceScore", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eAvailabilityMeasurement_ExperienceScore})
-var sAvailabilityMeasurement_PercentOfTotalTrafficImpacted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PercentOfTotalTrafficImpacted", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eAvailabilityMeasurement_PercentOfTotalTrafficImpacted})
-var sAvailabilityMeasurement_PercentOfClientLocationImpacted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PercentOfClientLocationImpacted", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eAvailabilityMeasurement_PercentOfClientLocationImpacted})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_message})
-var sClientLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientLocation, Members: &mClientLocation, Type: smithy.ShapeTypeStructure, Ext: &eClientLocation})
-var sClientLocation_ASName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClientLocation_ASName})
-var sClientLocation_ASNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASNumber", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eClientLocation_ASNumber})
-var sClientLocation_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClientLocation_Country})
-var sClientLocation_Subdivision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdivision", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClientLocation_Subdivision})
-var sClientLocation_Metro = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metro", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClientLocation_Metro})
-var sClientLocation_City = smithy.NewStaticSchema(smithy.StaticSchema{Member: "City", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClientLocation_City})
-var sClientLocation_Latitude = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Latitude", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eClientLocation_Latitude})
-var sClientLocation_Longitude = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Longitude", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eClientLocation_Longitude})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t18, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_FilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &e_FilterList})
-var s_FilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_FilterList_member})
-var sFilterParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterParameter, Members: &mFilterParameter, Type: smithy.ShapeTypeStructure, Ext: &eFilterParameter})
-var sFilterParameter_Field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Field", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilterParameter_Field})
-var sFilterParameter_Operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Operator", ID: &i_Operator, Type: smithy.ShapeTypeString, Ext: &eFilterParameter_Operator})
-var sFilterParameter_Values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Values", ID: &i_FilterList, Members: &m_FilterList, Type: smithy.ShapeTypeList, Ext: &eFilterParameter_Values})
-var s_FilterParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterParameters, Members: &m_FilterParameters, Type: smithy.ShapeTypeList, Ext: &e_FilterParameters})
-var s_FilterParameters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilterParameter, Members: &mFilterParameter, Type: smithy.ShapeTypeStructure, Ext: &e_FilterParameters_member})
-var sHealthEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthEvent, Members: &mHealthEvent, Type: smithy.ShapeTypeStructure, Ext: &eHealthEvent})
-var sHealthEvent_EventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eHealthEvent_EventArn})
-var sHealthEvent_EventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventId", ID: &i_HealthEventName, Type: smithy.ShapeTypeString, Ext: &eHealthEvent_EventId})
-var sHealthEvent_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eHealthEvent_StartedAt})
-var sHealthEvent_EndedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eHealthEvent_EndedAt})
-var sHealthEvent_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eHealthEvent_CreatedAt})
-var sHealthEvent_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eHealthEvent_LastUpdatedAt})
-var sHealthEvent_ImpactedLocations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpactedLocations", ID: &i_ImpactedLocationsList, Members: &m_ImpactedLocationsList, Type: smithy.ShapeTypeList, Ext: &eHealthEvent_ImpactedLocations})
-var sHealthEvent_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_HealthEventStatus, Type: smithy.ShapeTypeString, Ext: &eHealthEvent_Status})
-var sHealthEvent_PercentOfTotalTrafficImpacted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PercentOfTotalTrafficImpacted", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eHealthEvent_PercentOfTotalTrafficImpacted})
-var sHealthEvent_ImpactType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpactType", ID: &i_HealthEventImpactType, Type: smithy.ShapeTypeString, Ext: &eHealthEvent_ImpactType})
-var sHealthEvent_HealthScoreThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthScoreThreshold", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eHealthEvent_HealthScoreThreshold})
-var s_HealthEventImpactType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthEventImpactType, Type: smithy.ShapeTypeString, Ext: &e_HealthEventImpactType})
-var s_HealthEventList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthEventList, Members: &m_HealthEventList, Type: smithy.ShapeTypeList, Ext: &e_HealthEventList})
-var s_HealthEventList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHealthEvent, Members: &mHealthEvent, Type: smithy.ShapeTypeStructure, Ext: &e_HealthEventList_member})
-var s_HealthEventName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthEventName, Type: smithy.ShapeTypeString, Ext: &e_HealthEventName})
-var sHealthEventsConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthEventsConfig, Members: &mHealthEventsConfig, Type: smithy.ShapeTypeStructure, Ext: &eHealthEventsConfig})
-var sHealthEventsConfig_AvailabilityScoreThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityScoreThreshold", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eHealthEventsConfig_AvailabilityScoreThreshold})
-var sHealthEventsConfig_PerformanceScoreThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PerformanceScoreThreshold", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eHealthEventsConfig_PerformanceScoreThreshold})
-var sHealthEventsConfig_AvailabilityLocalHealthEventsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AvailabilityLocalHealthEventsConfig", ID: &iLocalHealthEventsConfig, Members: &mLocalHealthEventsConfig, Type: smithy.ShapeTypeStructure, Ext: &eHealthEventsConfig_AvailabilityLocalHealthEventsConfig})
-var sHealthEventsConfig_PerformanceLocalHealthEventsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PerformanceLocalHealthEventsConfig", ID: &iLocalHealthEventsConfig, Members: &mLocalHealthEventsConfig, Type: smithy.ShapeTypeStructure, Ext: &eHealthEventsConfig_PerformanceLocalHealthEventsConfig})
-var s_HealthEventStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthEventStatus, Type: smithy.ShapeTypeString, Ext: &e_HealthEventStatus})
-var sImpactedLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImpactedLocation, Members: &mImpactedLocation, Type: smithy.ShapeTypeStructure, Ext: &eImpactedLocation})
-var sImpactedLocation_ASName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eImpactedLocation_ASName})
-var sImpactedLocation_ASNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASNumber", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eImpactedLocation_ASNumber})
-var sImpactedLocation_Country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Country", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eImpactedLocation_Country})
-var sImpactedLocation_Subdivision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subdivision", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eImpactedLocation_Subdivision})
-var sImpactedLocation_Metro = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metro", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eImpactedLocation_Metro})
-var sImpactedLocation_City = smithy.NewStaticSchema(smithy.StaticSchema{Member: "City", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eImpactedLocation_City})
-var sImpactedLocation_Latitude = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Latitude", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eImpactedLocation_Latitude})
-var sImpactedLocation_Longitude = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Longitude", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eImpactedLocation_Longitude})
-var sImpactedLocation_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CountryCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eImpactedLocation_CountryCode})
-var sImpactedLocation_SubdivisionCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubdivisionCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eImpactedLocation_SubdivisionCode})
-var sImpactedLocation_ServiceLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceLocation", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eImpactedLocation_ServiceLocation})
-var sImpactedLocation_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_HealthEventStatus, Type: smithy.ShapeTypeString, Ext: &eImpactedLocation_Status})
-var sImpactedLocation_CausedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CausedBy", ID: &iNetworkImpairment, Members: &mNetworkImpairment, Type: smithy.ShapeTypeStructure, Ext: &eImpactedLocation_CausedBy})
-var sImpactedLocation_InternetHealth = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternetHealth", ID: &iInternetHealth, Members: &mInternetHealth, Type: smithy.ShapeTypeStructure, Ext: &eImpactedLocation_InternetHealth})
-var sImpactedLocation_Ipv4Prefixes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ipv4Prefixes", ID: &i_Ipv4PrefixList, Members: &m_Ipv4PrefixList, Type: smithy.ShapeTypeList, Ext: &eImpactedLocation_Ipv4Prefixes})
-var s_ImpactedLocationsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImpactedLocationsList, Members: &m_ImpactedLocationsList, Type: smithy.ShapeTypeList, Ext: &e_ImpactedLocationsList})
-var s_ImpactedLocationsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImpactedLocation, Members: &mImpactedLocation, Type: smithy.ShapeTypeStructure, Ext: &e_ImpactedLocationsList_member})
-var sInternalServerErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerErrorException, Members: &mInternalServerErrorException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerErrorException})
-var sInternalServerErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerErrorException_message})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_InternetEventId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InternetEventId, Type: smithy.ShapeTypeString, Ext: &e_InternetEventId})
-var s_InternetEventMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InternetEventMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_InternetEventMaxResults})
-var s_InternetEventsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InternetEventsList, Members: &m_InternetEventsList, Type: smithy.ShapeTypeList, Ext: &e_InternetEventsList})
-var s_InternetEventsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iInternetEventSummary, Members: &mInternetEventSummary, Type: smithy.ShapeTypeStructure, Ext: &e_InternetEventsList_member})
-var s_InternetEventStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InternetEventStatus, Type: smithy.ShapeTypeString, Ext: &e_InternetEventStatus})
-var sInternetEventSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternetEventSummary, Members: &mInternetEventSummary, Type: smithy.ShapeTypeStructure, Ext: &eInternetEventSummary})
-var sInternetEventSummary_EventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventId", ID: &i_InternetEventId, Type: smithy.ShapeTypeString, Ext: &eInternetEventSummary_EventId})
-var sInternetEventSummary_EventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eInternetEventSummary_EventArn})
-var sInternetEventSummary_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eInternetEventSummary_StartedAt})
-var sInternetEventSummary_EndedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eInternetEventSummary_EndedAt})
-var sInternetEventSummary_ClientLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientLocation", ID: &iClientLocation, Members: &mClientLocation, Type: smithy.ShapeTypeStructure, Ext: &eInternetEventSummary_ClientLocation})
-var sInternetEventSummary_EventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventType", ID: &i_InternetEventType, Type: smithy.ShapeTypeString, Ext: &eInternetEventSummary_EventType})
-var sInternetEventSummary_EventStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventStatus", ID: &i_InternetEventStatus, Type: smithy.ShapeTypeString, Ext: &eInternetEventSummary_EventStatus})
-var s_InternetEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InternetEventType, Type: smithy.ShapeTypeString, Ext: &e_InternetEventType})
-var sInternetHealth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternetHealth, Members: &mInternetHealth, Type: smithy.ShapeTypeStructure, Ext: &eInternetHealth})
-var sInternetHealth_Availability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Availability", ID: &iAvailabilityMeasurement, Members: &mAvailabilityMeasurement, Type: smithy.ShapeTypeStructure, Ext: &eInternetHealth_Availability})
-var sInternetHealth_Performance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Performance", ID: &iPerformanceMeasurement, Members: &mPerformanceMeasurement, Type: smithy.ShapeTypeStructure, Ext: &eInternetHealth_Performance})
-var sInternetMeasurementsLogDelivery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternetMeasurementsLogDelivery, Members: &mInternetMeasurementsLogDelivery, Type: smithy.ShapeTypeStructure, Ext: &eInternetMeasurementsLogDelivery})
-var sInternetMeasurementsLogDelivery_S3Config = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Config", ID: &iS3Config, Members: &mS3Config, Type: smithy.ShapeTypeStructure, Ext: &eInternetMeasurementsLogDelivery_S3Config})
-var s_Ipv4PrefixList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Ipv4PrefixList, Members: &m_Ipv4PrefixList, Type: smithy.ShapeTypeList, Ext: &e_Ipv4PrefixList})
-var s_Ipv4PrefixList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_Ipv4PrefixList_member})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t16, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_message})
-var sLocalHealthEventsConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLocalHealthEventsConfig, Members: &mLocalHealthEventsConfig, Type: smithy.ShapeTypeStructure, Ext: &eLocalHealthEventsConfig})
-var sLocalHealthEventsConfig_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_LocalHealthEventsConfigStatus, Type: smithy.ShapeTypeString, Ext: &eLocalHealthEventsConfig_Status})
-var sLocalHealthEventsConfig_HealthScoreThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthScoreThreshold", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eLocalHealthEventsConfig_HealthScoreThreshold})
-var sLocalHealthEventsConfig_MinTrafficImpact = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinTrafficImpact", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eLocalHealthEventsConfig_MinTrafficImpact})
-var s_LocalHealthEventsConfigStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LocalHealthEventsConfigStatus, Type: smithy.ShapeTypeString, Ext: &e_LocalHealthEventsConfigStatus})
-var s_LogDeliveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogDeliveryStatus, Type: smithy.ShapeTypeString, Ext: &e_LogDeliveryStatus})
-var s_MaxCityNetworksToMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxCityNetworksToMonitor, Type: smithy.ShapeTypeInteger, Ext: &e_MaxCityNetworksToMonitor})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitor, Members: &mMonitor, Type: smithy.ShapeTypeStructure, Ext: &eMonitor})
-var sMonitor_MonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eMonitor_MonitorName})
-var sMonitor_MonitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eMonitor_MonitorArn})
-var sMonitor_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_MonitorConfigState, Type: smithy.ShapeTypeString, Ext: &eMonitor_Status})
-var sMonitor_ProcessingStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingStatus", ID: &i_MonitorProcessingStatusCode, Type: smithy.ShapeTypeString, Ext: &eMonitor_ProcessingStatus})
-var s_MonitorArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &e_MonitorArn})
-var s_MonitorConfigState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitorConfigState, Type: smithy.ShapeTypeString, Ext: &e_MonitorConfigState})
-var s_MonitorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitorList, Members: &m_MonitorList, Type: smithy.ShapeTypeList, Ext: &e_MonitorList})
-var s_MonitorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMonitor, Members: &mMonitor, Type: smithy.ShapeTypeStructure, Ext: &e_MonitorList_member})
-var s_MonitorProcessingStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitorProcessingStatusCode, Type: smithy.ShapeTypeString, Ext: &e_MonitorProcessingStatusCode})
-var sNetwork = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetwork, Members: &mNetwork, Type: smithy.ShapeTypeStructure, Ext: &eNetwork})
-var sNetwork_ASName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNetwork_ASName})
-var sNetwork_ASNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASNumber", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eNetwork_ASNumber})
-var sNetworkImpairment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkImpairment, Members: &mNetworkImpairment, Type: smithy.ShapeTypeStructure, Ext: &eNetworkImpairment})
-var sNetworkImpairment_Networks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Networks", ID: &i_NetworkList, Members: &m_NetworkList, Type: smithy.ShapeTypeList, Ext: &eNetworkImpairment_Networks})
-var sNetworkImpairment_AsPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AsPath", ID: &i_NetworkList, Members: &m_NetworkList, Type: smithy.ShapeTypeList, Ext: &eNetworkImpairment_AsPath})
-var sNetworkImpairment_NetworkEventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkEventType", ID: &i_TriangulationEventType, Type: smithy.ShapeTypeString, Ext: &eNetworkImpairment_NetworkEventType})
-var s_NetworkList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkList, Members: &m_NetworkList, Type: smithy.ShapeTypeList, Ext: &e_NetworkList})
-var s_NetworkList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNetwork, Members: &mNetwork, Type: smithy.ShapeTypeStructure, Ext: &e_NetworkList_member})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_message})
-var s_Operator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Operator, Type: smithy.ShapeTypeString, Ext: &e_Operator})
-var s_Percentage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &e_Percentage})
-var sPerformanceMeasurement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceMeasurement, Members: &mPerformanceMeasurement, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceMeasurement})
-var sPerformanceMeasurement_ExperienceScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExperienceScore", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &ePerformanceMeasurement_ExperienceScore})
-var sPerformanceMeasurement_PercentOfTotalTrafficImpacted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PercentOfTotalTrafficImpacted", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &ePerformanceMeasurement_PercentOfTotalTrafficImpacted})
-var sPerformanceMeasurement_PercentOfClientLocationImpacted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PercentOfClientLocationImpacted", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &ePerformanceMeasurement_PercentOfClientLocationImpacted})
-var sPerformanceMeasurement_RoundTripTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoundTripTime", ID: &iRoundTripTime, Members: &mRoundTripTime, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceMeasurement_RoundTripTime})
-var s_QueryData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryData, Members: &m_QueryData, Type: smithy.ShapeTypeList, Ext: &e_QueryData})
-var s_QueryData_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_QueryRow, Members: &m_QueryRow, Type: smithy.ShapeTypeList, Ext: &e_QueryData_member})
-var sQueryField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryField, Members: &mQueryField, Type: smithy.ShapeTypeStructure, Ext: &eQueryField})
-var sQueryField_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueryField_Name})
-var sQueryField_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueryField_Type})
-var s_QueryFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryFields, Members: &m_QueryFields, Type: smithy.ShapeTypeList, Ext: &e_QueryFields})
-var s_QueryFields_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueryField, Members: &mQueryField, Type: smithy.ShapeTypeStructure, Ext: &e_QueryFields_member})
-var s_QueryMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_QueryMaxResults})
-var s_QueryRow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryRow, Members: &m_QueryRow, Type: smithy.ShapeTypeList, Ext: &e_QueryRow})
-var s_QueryRow_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_QueryRow_member})
-var s_QueryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryStatus, Type: smithy.ShapeTypeString, Ext: &e_QueryStatus})
-var s_QueryType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryType, Type: smithy.ShapeTypeString, Ext: &e_QueryType})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t21, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sRoundTripTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoundTripTime, Members: &mRoundTripTime, Type: smithy.ShapeTypeStructure, Ext: &eRoundTripTime})
-var sRoundTripTime_P50 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "P50", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRoundTripTime_P50})
-var sRoundTripTime_P90 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "P90", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRoundTripTime_P90})
-var sRoundTripTime_P95 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "P95", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRoundTripTime_P95})
-var sS3Config = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Config, Members: &mS3Config, Type: smithy.ShapeTypeStructure, Ext: &eS3Config})
-var sS3Config_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3Config_BucketName})
-var sS3Config_BucketPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BucketPrefix", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eS3Config_BucketPrefix})
-var sS3Config_LogDeliveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogDeliveryStatus", ID: &i_LogDeliveryStatus, Type: smithy.ShapeTypeString, Ext: &eS3Config_LogDeliveryStatus})
-var s_SetOfARNs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SetOfARNs, Members: &m_SetOfARNs, Type: smithy.ShapeTypeList, Ext: &e_SetOfARNs})
-var s_SetOfARNs_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_SetOfARNs_member})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeys, Members: &m_TagKeys, Type: smithy.ShapeTypeList, Ext: &e_TagKeys})
-var s_TagKeys_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeys_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
-var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
-var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
-var sTooManyRequestsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_message})
-var s_TrafficPercentageToMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrafficPercentageToMonitor, Type: smithy.ShapeTypeInteger, Ext: &e_TrafficPercentageToMonitor})
-var s_TriangulationEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TriangulationEventType, Type: smithy.ShapeTypeString, Ext: &e_TriangulationEventType})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sCreateMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMonitorInput, Members: &mCreateMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMonitorInput})
-var sCreateMonitorInput_MonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorInput_MonitorName})
-var sCreateMonitorInput_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i_SetOfARNs, Members: &m_SetOfARNs, Type: smithy.ShapeTypeList, Ext: &eCreateMonitorInput_Resources})
-var sCreateMonitorInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorInput_ClientToken})
-var sCreateMonitorInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateMonitorInput_Tags})
-var sCreateMonitorInput_MaxCityNetworksToMonitor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxCityNetworksToMonitor", ID: &i_MaxCityNetworksToMonitor, Type: smithy.ShapeTypeInteger, Ext: &eCreateMonitorInput_MaxCityNetworksToMonitor})
-var sCreateMonitorInput_InternetMeasurementsLogDelivery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternetMeasurementsLogDelivery", ID: &iInternetMeasurementsLogDelivery, Members: &mInternetMeasurementsLogDelivery, Type: smithy.ShapeTypeStructure, Ext: &eCreateMonitorInput_InternetMeasurementsLogDelivery})
-var sCreateMonitorInput_TrafficPercentageToMonitor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPercentageToMonitor", ID: &i_TrafficPercentageToMonitor, Type: smithy.ShapeTypeInteger, Ext: &eCreateMonitorInput_TrafficPercentageToMonitor})
-var sCreateMonitorInput_HealthEventsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthEventsConfig", ID: &iHealthEventsConfig, Members: &mHealthEventsConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateMonitorInput_HealthEventsConfig})
-var sCreateMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMonitorOutput, Members: &mCreateMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMonitorOutput})
-var sCreateMonitorOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorOutput_Arn})
-var sCreateMonitorOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_MonitorConfigState, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorOutput_Status})
-var sDeleteMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMonitorInput, Members: &mDeleteMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMonitorInput})
-var sDeleteMonitorInput_MonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorName", ID: &i_ResourceName, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eDeleteMonitorInput_MonitorName})
-var sDeleteMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMonitorOutput})
-var sGetHealthEventInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHealthEventInput, Members: &mGetHealthEventInput, Type: smithy.ShapeTypeStructure, Ext: &eGetHealthEventInput})
-var sGetHealthEventInput_MonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorName", ID: &i_ResourceName, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eGetHealthEventInput_MonitorName})
-var sGetHealthEventInput_EventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventId", ID: &i_HealthEventName, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eGetHealthEventInput_EventId})
-var sGetHealthEventInput_LinkedAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkedAccountId", ID: &i_AccountId, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eGetHealthEventInput_LinkedAccountId})
-var sGetHealthEventOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetHealthEventOutput, Members: &mGetHealthEventOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetHealthEventOutput})
-var sGetHealthEventOutput_EventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetHealthEventOutput_EventArn})
-var sGetHealthEventOutput_EventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventId", ID: &i_HealthEventName, Type: smithy.ShapeTypeString, Ext: &eGetHealthEventOutput_EventId})
-var sGetHealthEventOutput_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eGetHealthEventOutput_StartedAt})
-var sGetHealthEventOutput_EndedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eGetHealthEventOutput_EndedAt})
-var sGetHealthEventOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eGetHealthEventOutput_CreatedAt})
-var sGetHealthEventOutput_LastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdatedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eGetHealthEventOutput_LastUpdatedAt})
-var sGetHealthEventOutput_ImpactedLocations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpactedLocations", ID: &i_ImpactedLocationsList, Members: &m_ImpactedLocationsList, Type: smithy.ShapeTypeList, Ext: &eGetHealthEventOutput_ImpactedLocations})
-var sGetHealthEventOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_HealthEventStatus, Type: smithy.ShapeTypeString, Ext: &eGetHealthEventOutput_Status})
-var sGetHealthEventOutput_PercentOfTotalTrafficImpacted = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PercentOfTotalTrafficImpacted", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eGetHealthEventOutput_PercentOfTotalTrafficImpacted})
-var sGetHealthEventOutput_ImpactType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImpactType", ID: &i_HealthEventImpactType, Type: smithy.ShapeTypeString, Ext: &eGetHealthEventOutput_ImpactType})
-var sGetHealthEventOutput_HealthScoreThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthScoreThreshold", ID: &i_Percentage, Type: smithy.ShapeTypeDouble, Ext: &eGetHealthEventOutput_HealthScoreThreshold})
-var sGetInternetEventInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInternetEventInput, Members: &mGetInternetEventInput, Type: smithy.ShapeTypeStructure, Ext: &eGetInternetEventInput})
-var sGetInternetEventInput_EventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventId", ID: &i_InternetEventId, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eGetInternetEventInput_EventId})
-var sGetInternetEventOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInternetEventOutput, Members: &mGetInternetEventOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetInternetEventOutput})
-var sGetInternetEventOutput_EventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventId", ID: &i_InternetEventId, Type: smithy.ShapeTypeString, Ext: &eGetInternetEventOutput_EventId})
-var sGetInternetEventOutput_EventArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetInternetEventOutput_EventArn})
-var sGetInternetEventOutput_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eGetInternetEventOutput_StartedAt})
-var sGetInternetEventOutput_EndedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eGetInternetEventOutput_EndedAt})
-var sGetInternetEventOutput_ClientLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientLocation", ID: &iClientLocation, Members: &mClientLocation, Type: smithy.ShapeTypeStructure, Ext: &eGetInternetEventOutput_ClientLocation})
-var sGetInternetEventOutput_EventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventType", ID: &i_InternetEventType, Type: smithy.ShapeTypeString, Ext: &eGetInternetEventOutput_EventType})
-var sGetInternetEventOutput_EventStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventStatus", ID: &i_InternetEventStatus, Type: smithy.ShapeTypeString, Ext: &eGetInternetEventOutput_EventStatus})
-var sGetMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMonitorInput, Members: &mGetMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMonitorInput})
-var sGetMonitorInput_MonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorName", ID: &i_ResourceName, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eGetMonitorInput_MonitorName})
-var sGetMonitorInput_LinkedAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkedAccountId", ID: &i_AccountId, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eGetMonitorInput_LinkedAccountId})
-var sGetMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMonitorOutput, Members: &mGetMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMonitorOutput})
-var sGetMonitorOutput_MonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetMonitorOutput_MonitorName})
-var sGetMonitorOutput_MonitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eGetMonitorOutput_MonitorArn})
-var sGetMonitorOutput_Resources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Resources", ID: &i_SetOfARNs, Members: &m_SetOfARNs, Type: smithy.ShapeTypeList, Ext: &eGetMonitorOutput_Resources})
-var sGetMonitorOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_MonitorConfigState, Type: smithy.ShapeTypeString, Ext: &eGetMonitorOutput_Status})
-var sGetMonitorOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMonitorOutput_CreatedAt})
-var sGetMonitorOutput_ModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModifiedAt", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMonitorOutput_ModifiedAt})
-var sGetMonitorOutput_ProcessingStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingStatus", ID: &i_MonitorProcessingStatusCode, Type: smithy.ShapeTypeString, Ext: &eGetMonitorOutput_ProcessingStatus})
-var sGetMonitorOutput_ProcessingStatusInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcessingStatusInfo", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetMonitorOutput_ProcessingStatusInfo})
-var sGetMonitorOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetMonitorOutput_Tags})
-var sGetMonitorOutput_MaxCityNetworksToMonitor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxCityNetworksToMonitor", ID: &i_MaxCityNetworksToMonitor, Type: smithy.ShapeTypeInteger, Ext: &eGetMonitorOutput_MaxCityNetworksToMonitor})
-var sGetMonitorOutput_InternetMeasurementsLogDelivery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternetMeasurementsLogDelivery", ID: &iInternetMeasurementsLogDelivery, Members: &mInternetMeasurementsLogDelivery, Type: smithy.ShapeTypeStructure, Ext: &eGetMonitorOutput_InternetMeasurementsLogDelivery})
-var sGetMonitorOutput_TrafficPercentageToMonitor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPercentageToMonitor", ID: &i_TrafficPercentageToMonitor, Type: smithy.ShapeTypeInteger, Ext: &eGetMonitorOutput_TrafficPercentageToMonitor})
-var sGetMonitorOutput_HealthEventsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthEventsConfig", ID: &iHealthEventsConfig, Members: &mHealthEventsConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetMonitorOutput_HealthEventsConfig})
-var sGetQueryResultsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsInput, Members: &mGetQueryResultsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsInput})
-var sGetQueryResultsInput_MonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorName", ID: &i_ResourceName, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsInput_MonitorName})
-var sGetQueryResultsInput_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsInput_QueryId})
-var sGetQueryResultsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsInput_NextToken})
-var sGetQueryResultsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_QueryMaxResults, Traits: &t26, Type: smithy.ShapeTypeInteger, Ext: &eGetQueryResultsInput_MaxResults})
-var sGetQueryResultsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsOutput, Members: &mGetQueryResultsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsOutput})
-var sGetQueryResultsOutput_Fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fields", ID: &i_QueryFields, Members: &m_QueryFields, Type: smithy.ShapeTypeList, Ext: &eGetQueryResultsOutput_Fields})
-var sGetQueryResultsOutput_Data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Data", ID: &i_QueryData, Members: &m_QueryData, Type: smithy.ShapeTypeList, Ext: &eGetQueryResultsOutput_Data})
-var sGetQueryResultsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsOutput_NextToken})
-var sGetQueryStatusInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusInput, Members: &mGetQueryStatusInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryStatusInput})
-var sGetQueryStatusInput_MonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorName", ID: &i_ResourceName, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eGetQueryStatusInput_MonitorName})
-var sGetQueryStatusInput_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eGetQueryStatusInput_QueryId})
-var sGetQueryStatusOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusOutput, Members: &mGetQueryStatusOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryStatusOutput})
-var sGetQueryStatusOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_QueryStatus, Type: smithy.ShapeTypeString, Ext: &eGetQueryStatusOutput_Status})
-var sListHealthEventsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHealthEventsInput, Members: &mListHealthEventsInput, Type: smithy.ShapeTypeStructure, Ext: &eListHealthEventsInput})
-var sListHealthEventsInput_MonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorName", ID: &i_ResourceName, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListHealthEventsInput_MonitorName})
-var sListHealthEventsInput_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &pTimestamp, Traits: &t27, Type: smithy.ShapeTypeTimestamp, Ext: &eListHealthEventsInput_StartTime})
-var sListHealthEventsInput_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &pTimestamp, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eListHealthEventsInput_EndTime})
-var sListHealthEventsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eListHealthEventsInput_NextToken})
-var sListHealthEventsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t26, Type: smithy.ShapeTypeInteger, Ext: &eListHealthEventsInput_MaxResults})
-var sListHealthEventsInput_EventStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventStatus", ID: &i_HealthEventStatus, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListHealthEventsInput_EventStatus})
-var sListHealthEventsInput_LinkedAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkedAccountId", ID: &i_AccountId, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eListHealthEventsInput_LinkedAccountId})
-var sListHealthEventsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListHealthEventsOutput, Members: &mListHealthEventsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListHealthEventsOutput})
-var sListHealthEventsOutput_HealthEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthEvents", ID: &i_HealthEventList, Members: &m_HealthEventList, Type: smithy.ShapeTypeList, Ext: &eListHealthEventsOutput_HealthEvents})
-var sListHealthEventsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListHealthEventsOutput_NextToken})
-var sListInternetEventsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInternetEventsInput, Members: &mListInternetEventsInput, Type: smithy.ShapeTypeStructure, Ext: &eListInternetEventsInput})
-var sListInternetEventsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eListInternetEventsInput_NextToken})
-var sListInternetEventsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_InternetEventMaxResults, Traits: &t30, Type: smithy.ShapeTypeInteger, Ext: &eListInternetEventsInput_MaxResults})
-var sListInternetEventsInput_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &pTimestamp, Traits: &t27, Type: smithy.ShapeTypeTimestamp, Ext: &eListInternetEventsInput_StartTime})
-var sListInternetEventsInput_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &pTimestamp, Traits: &t28, Type: smithy.ShapeTypeTimestamp, Ext: &eListInternetEventsInput_EndTime})
-var sListInternetEventsInput_EventStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventStatus", ID: &pString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eListInternetEventsInput_EventStatus})
-var sListInternetEventsInput_EventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventType", ID: &pString, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListInternetEventsInput_EventType})
-var sListInternetEventsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInternetEventsOutput, Members: &mListInternetEventsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListInternetEventsOutput})
-var sListInternetEventsOutput_InternetEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternetEvents", ID: &i_InternetEventsList, Members: &m_InternetEventsList, Type: smithy.ShapeTypeList, Ext: &eListInternetEventsOutput_InternetEvents})
-var sListInternetEventsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListInternetEventsOutput_NextToken})
-var sListMonitorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitorsInput, Members: &mListMonitorsInput, Type: smithy.ShapeTypeStructure, Ext: &eListMonitorsInput})
-var sListMonitorsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eListMonitorsInput_NextToken})
-var sListMonitorsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t26, Type: smithy.ShapeTypeInteger, Ext: &eListMonitorsInput_MaxResults})
-var sListMonitorsInput_MonitorStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorStatus", ID: &pString, Traits: &t32, Type: smithy.ShapeTypeString, Ext: &eListMonitorsInput_MonitorStatus})
-var sListMonitorsInput_IncludeLinkedAccounts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IncludeLinkedAccounts", ID: &pBoolean, Traits: &t33, Type: smithy.ShapeTypeBoolean, Ext: &eListMonitorsInput_IncludeLinkedAccounts})
-var sListMonitorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitorsOutput, Members: &mListMonitorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMonitorsOutput})
-var sListMonitorsOutput_Monitors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Monitors", ID: &i_MonitorList, Members: &m_MonitorList, Type: smithy.ShapeTypeList, Ext: &eListMonitorsOutput_Monitors})
-var sListMonitorsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListMonitorsOutput_NextToken})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_MonitorArn, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_ResourceArn})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_Tags})
-var sStartQueryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryInput, Members: &mStartQueryInput, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryInput})
-var sStartQueryInput_MonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorName", ID: &i_ResourceName, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eStartQueryInput_MonitorName})
-var sStartQueryInput_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eStartQueryInput_StartTime})
-var sStartQueryInput_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &pTimestamp, Traits: &t19, Type: smithy.ShapeTypeTimestamp, Ext: &eStartQueryInput_EndTime})
-var sStartQueryInput_QueryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryType", ID: &i_QueryType, Type: smithy.ShapeTypeString, Ext: &eStartQueryInput_QueryType})
-var sStartQueryInput_FilterParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilterParameters", ID: &i_FilterParameters, Members: &m_FilterParameters, Type: smithy.ShapeTypeList, Ext: &eStartQueryInput_FilterParameters})
-var sStartQueryInput_LinkedAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkedAccountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eStartQueryInput_LinkedAccountId})
-var sStartQueryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryOutput, Members: &mStartQueryOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryOutput})
-var sStartQueryOutput_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartQueryOutput_QueryId})
-var sStopQueryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryInput, Members: &mStopQueryInput, Type: smithy.ShapeTypeStructure, Ext: &eStopQueryInput})
-var sStopQueryInput_MonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorName", ID: &i_ResourceName, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eStopQueryInput_MonitorName})
-var sStopQueryInput_QueryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueryId", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eStopQueryInput_QueryId})
-var sStopQueryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopQueryOutput})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_MonitorArn, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_ResourceArn})
-var sTagResourceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_Tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_MonitorArn, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_ResourceArn})
-var sUntagResourceInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeys, Members: &m_TagKeys, Traits: &t34, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_TagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMonitorInput, Members: &mUpdateMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMonitorInput})
-var sUpdateMonitorInput_MonitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorName", ID: &i_ResourceName, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eUpdateMonitorInput_MonitorName})
-var sUpdateMonitorInput_ResourcesToAdd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcesToAdd", ID: &i_SetOfARNs, Members: &m_SetOfARNs, Type: smithy.ShapeTypeList, Ext: &eUpdateMonitorInput_ResourcesToAdd})
-var sUpdateMonitorInput_ResourcesToRemove = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcesToRemove", ID: &i_SetOfARNs, Members: &m_SetOfARNs, Type: smithy.ShapeTypeList, Ext: &eUpdateMonitorInput_ResourcesToRemove})
-var sUpdateMonitorInput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_MonitorConfigState, Type: smithy.ShapeTypeString, Ext: &eUpdateMonitorInput_Status})
-var sUpdateMonitorInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateMonitorInput_ClientToken})
-var sUpdateMonitorInput_MaxCityNetworksToMonitor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxCityNetworksToMonitor", ID: &i_MaxCityNetworksToMonitor, Type: smithy.ShapeTypeInteger, Ext: &eUpdateMonitorInput_MaxCityNetworksToMonitor})
-var sUpdateMonitorInput_InternetMeasurementsLogDelivery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternetMeasurementsLogDelivery", ID: &iInternetMeasurementsLogDelivery, Members: &mInternetMeasurementsLogDelivery, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMonitorInput_InternetMeasurementsLogDelivery})
-var sUpdateMonitorInput_TrafficPercentageToMonitor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TrafficPercentageToMonitor", ID: &i_TrafficPercentageToMonitor, Type: smithy.ShapeTypeInteger, Ext: &eUpdateMonitorInput_TrafficPercentageToMonitor})
-var sUpdateMonitorInput_HealthEventsConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthEventsConfig", ID: &iHealthEventsConfig, Members: &mHealthEventsConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMonitorInput_HealthEventsConfig})
-var sUpdateMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMonitorOutput, Members: &mUpdateMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMonitorOutput})
-var sUpdateMonitorOutput_MonitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MonitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eUpdateMonitorOutput_MonitorArn})
-var sUpdateMonitorOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &i_MonitorConfigState, Type: smithy.ShapeTypeString, Ext: &eUpdateMonitorOutput_Status})
-
-var CreateMonitor = &sCreateMonitor
-
-var DeleteMonitor = &sDeleteMonitor
-
-var GetHealthEvent = &sGetHealthEvent
-
-var GetInternetEvent = &sGetInternetEvent
-
-var GetMonitor = &sGetMonitor
-
-var GetQueryResults = &sGetQueryResults
-
-var GetQueryStatus = &sGetQueryStatus
-
-var ListHealthEvents = &sListHealthEvents
-
-var ListInternetEvents = &sListInternetEvents
-
-var ListMonitors = &sListMonitors
-
-var ListTagsForResource = &sListTagsForResource
-
-var StartQuery = &sStartQuery
-
-var StopQuery = &sStopQuery
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateMonitor = &sUpdateMonitor
-
-var _InternetMonitor20210603 = &s_InternetMonitor20210603
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _AccountId = &s_AccountId
-
-var _Arn = &s_Arn
-
-var AvailabilityMeasurement = &sAvailabilityMeasurement
-var AvailabilityMeasurement_ExperienceScore = &sAvailabilityMeasurement_ExperienceScore
-var AvailabilityMeasurement_PercentOfTotalTrafficImpacted = &sAvailabilityMeasurement_PercentOfTotalTrafficImpacted
-var AvailabilityMeasurement_PercentOfClientLocationImpacted = &sAvailabilityMeasurement_PercentOfClientLocationImpacted
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_message = &sBadRequestException_message
-
-var ClientLocation = &sClientLocation
-var ClientLocation_ASName = &sClientLocation_ASName
-var ClientLocation_ASNumber = &sClientLocation_ASNumber
-var ClientLocation_Country = &sClientLocation_Country
-var ClientLocation_Subdivision = &sClientLocation_Subdivision
-var ClientLocation_Metro = &sClientLocation_Metro
-var ClientLocation_City = &sClientLocation_City
-var ClientLocation_Latitude = &sClientLocation_Latitude
-var ClientLocation_Longitude = &sClientLocation_Longitude
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var _FilterList = &s_FilterList
-var _FilterList_member = &s_FilterList_member
-
-var FilterParameter = &sFilterParameter
-var FilterParameter_Field = &sFilterParameter_Field
-var FilterParameter_Operator = &sFilterParameter_Operator
-var FilterParameter_Values = &sFilterParameter_Values
-
-var _FilterParameters = &s_FilterParameters
-var _FilterParameters_member = &s_FilterParameters_member
-
-var HealthEvent = &sHealthEvent
-var HealthEvent_EventArn = &sHealthEvent_EventArn
-var HealthEvent_EventId = &sHealthEvent_EventId
-var HealthEvent_StartedAt = &sHealthEvent_StartedAt
-var HealthEvent_EndedAt = &sHealthEvent_EndedAt
-var HealthEvent_CreatedAt = &sHealthEvent_CreatedAt
-var HealthEvent_LastUpdatedAt = &sHealthEvent_LastUpdatedAt
-var HealthEvent_ImpactedLocations = &sHealthEvent_ImpactedLocations
-var HealthEvent_Status = &sHealthEvent_Status
-var HealthEvent_PercentOfTotalTrafficImpacted = &sHealthEvent_PercentOfTotalTrafficImpacted
-var HealthEvent_ImpactType = &sHealthEvent_ImpactType
-var HealthEvent_HealthScoreThreshold = &sHealthEvent_HealthScoreThreshold
-
-var _HealthEventImpactType = &s_HealthEventImpactType
-
-var _HealthEventList = &s_HealthEventList
-var _HealthEventList_member = &s_HealthEventList_member
-
-var _HealthEventName = &s_HealthEventName
-
-var HealthEventsConfig = &sHealthEventsConfig
-var HealthEventsConfig_AvailabilityScoreThreshold = &sHealthEventsConfig_AvailabilityScoreThreshold
-var HealthEventsConfig_PerformanceScoreThreshold = &sHealthEventsConfig_PerformanceScoreThreshold
-var HealthEventsConfig_AvailabilityLocalHealthEventsConfig = &sHealthEventsConfig_AvailabilityLocalHealthEventsConfig
-var HealthEventsConfig_PerformanceLocalHealthEventsConfig = &sHealthEventsConfig_PerformanceLocalHealthEventsConfig
-
-var _HealthEventStatus = &s_HealthEventStatus
-
-var ImpactedLocation = &sImpactedLocation
-var ImpactedLocation_ASName = &sImpactedLocation_ASName
-var ImpactedLocation_ASNumber = &sImpactedLocation_ASNumber
-var ImpactedLocation_Country = &sImpactedLocation_Country
-var ImpactedLocation_Subdivision = &sImpactedLocation_Subdivision
-var ImpactedLocation_Metro = &sImpactedLocation_Metro
-var ImpactedLocation_City = &sImpactedLocation_City
-var ImpactedLocation_Latitude = &sImpactedLocation_Latitude
-var ImpactedLocation_Longitude = &sImpactedLocation_Longitude
-var ImpactedLocation_CountryCode = &sImpactedLocation_CountryCode
-var ImpactedLocation_SubdivisionCode = &sImpactedLocation_SubdivisionCode
-var ImpactedLocation_ServiceLocation = &sImpactedLocation_ServiceLocation
-var ImpactedLocation_Status = &sImpactedLocation_Status
-var ImpactedLocation_CausedBy = &sImpactedLocation_CausedBy
-var ImpactedLocation_InternetHealth = &sImpactedLocation_InternetHealth
-var ImpactedLocation_Ipv4Prefixes = &sImpactedLocation_Ipv4Prefixes
-
-var _ImpactedLocationsList = &s_ImpactedLocationsList
-var _ImpactedLocationsList_member = &s_ImpactedLocationsList_member
-
-var InternalServerErrorException = &sInternalServerErrorException
-var InternalServerErrorException_message = &sInternalServerErrorException_message
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _InternetEventId = &s_InternetEventId
-
-var _InternetEventMaxResults = &s_InternetEventMaxResults
-
-var _InternetEventsList = &s_InternetEventsList
-var _InternetEventsList_member = &s_InternetEventsList_member
-
-var _InternetEventStatus = &s_InternetEventStatus
-
-var InternetEventSummary = &sInternetEventSummary
-var InternetEventSummary_EventId = &sInternetEventSummary_EventId
-var InternetEventSummary_EventArn = &sInternetEventSummary_EventArn
-var InternetEventSummary_StartedAt = &sInternetEventSummary_StartedAt
-var InternetEventSummary_EndedAt = &sInternetEventSummary_EndedAt
-var InternetEventSummary_ClientLocation = &sInternetEventSummary_ClientLocation
-var InternetEventSummary_EventType = &sInternetEventSummary_EventType
-var InternetEventSummary_EventStatus = &sInternetEventSummary_EventStatus
-
-var _InternetEventType = &s_InternetEventType
-
-var InternetHealth = &sInternetHealth
-var InternetHealth_Availability = &sInternetHealth_Availability
-var InternetHealth_Performance = &sInternetHealth_Performance
-
-var InternetMeasurementsLogDelivery = &sInternetMeasurementsLogDelivery
-var InternetMeasurementsLogDelivery_S3Config = &sInternetMeasurementsLogDelivery_S3Config
-
-var _Ipv4PrefixList = &s_Ipv4PrefixList
-var _Ipv4PrefixList_member = &s_Ipv4PrefixList_member
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_message = &sLimitExceededException_message
-
-var LocalHealthEventsConfig = &sLocalHealthEventsConfig
-var LocalHealthEventsConfig_Status = &sLocalHealthEventsConfig_Status
-var LocalHealthEventsConfig_HealthScoreThreshold = &sLocalHealthEventsConfig_HealthScoreThreshold
-var LocalHealthEventsConfig_MinTrafficImpact = &sLocalHealthEventsConfig_MinTrafficImpact
-
-var _LocalHealthEventsConfigStatus = &s_LocalHealthEventsConfigStatus
-
-var _LogDeliveryStatus = &s_LogDeliveryStatus
-
-var _MaxCityNetworksToMonitor = &s_MaxCityNetworksToMonitor
-
-var _MaxResults = &s_MaxResults
-
-var Monitor = &sMonitor
-var Monitor_MonitorName = &sMonitor_MonitorName
-var Monitor_MonitorArn = &sMonitor_MonitorArn
-var Monitor_Status = &sMonitor_Status
-var Monitor_ProcessingStatus = &sMonitor_ProcessingStatus
-
-var _MonitorArn = &s_MonitorArn
-
-var _MonitorConfigState = &s_MonitorConfigState
-
-var _MonitorList = &s_MonitorList
-var _MonitorList_member = &s_MonitorList_member
-
-var _MonitorProcessingStatusCode = &s_MonitorProcessingStatusCode
-
-var Network = &sNetwork
-var Network_ASName = &sNetwork_ASName
-var Network_ASNumber = &sNetwork_ASNumber
-
-var NetworkImpairment = &sNetworkImpairment
-var NetworkImpairment_Networks = &sNetworkImpairment_Networks
-var NetworkImpairment_AsPath = &sNetworkImpairment_AsPath
-var NetworkImpairment_NetworkEventType = &sNetworkImpairment_NetworkEventType
-
-var _NetworkList = &s_NetworkList
-var _NetworkList_member = &s_NetworkList_member
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_message = &sNotFoundException_message
-
-var _Operator = &s_Operator
-
-var _Percentage = &s_Percentage
-
-var PerformanceMeasurement = &sPerformanceMeasurement
-var PerformanceMeasurement_ExperienceScore = &sPerformanceMeasurement_ExperienceScore
-var PerformanceMeasurement_PercentOfTotalTrafficImpacted = &sPerformanceMeasurement_PercentOfTotalTrafficImpacted
-var PerformanceMeasurement_PercentOfClientLocationImpacted = &sPerformanceMeasurement_PercentOfClientLocationImpacted
-var PerformanceMeasurement_RoundTripTime = &sPerformanceMeasurement_RoundTripTime
-
-var _QueryData = &s_QueryData
-var _QueryData_member = &s_QueryData_member
-
-var QueryField = &sQueryField
-var QueryField_Name = &sQueryField_Name
-var QueryField_Type = &sQueryField_Type
-
-var _QueryFields = &s_QueryFields
-var _QueryFields_member = &s_QueryFields_member
-
-var _QueryMaxResults = &s_QueryMaxResults
-
-var _QueryRow = &s_QueryRow
-var _QueryRow_member = &s_QueryRow_member
-
-var _QueryStatus = &s_QueryStatus
-
-var _QueryType = &s_QueryType
-
-var _ResourceName = &s_ResourceName
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var RoundTripTime = &sRoundTripTime
-var RoundTripTime_P50 = &sRoundTripTime_P50
-var RoundTripTime_P90 = &sRoundTripTime_P90
-var RoundTripTime_P95 = &sRoundTripTime_P95
-
-var S3Config = &sS3Config
-var S3Config_BucketName = &sS3Config_BucketName
-var S3Config_BucketPrefix = &sS3Config_BucketPrefix
-var S3Config_LogDeliveryStatus = &sS3Config_LogDeliveryStatus
-
-var _SetOfARNs = &s_SetOfARNs
-var _SetOfARNs_member = &s_SetOfARNs_member
-
-var _TagKey = &s_TagKey
-
-var _TagKeys = &s_TagKeys
-var _TagKeys_member = &s_TagKeys_member
-
-var _TagMap = &s_TagMap
-var _TagMap_key = &s_TagMap_key
-var _TagMap_value = &s_TagMap_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var TooManyRequestsException = &sTooManyRequestsException
-var TooManyRequestsException_message = &sTooManyRequestsException_message
-
-var _TrafficPercentageToMonitor = &s_TrafficPercentageToMonitor
-
-var _TriangulationEventType = &s_TriangulationEventType
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var CreateMonitorInput = &sCreateMonitorInput
-var CreateMonitorInput_MonitorName = &sCreateMonitorInput_MonitorName
-var CreateMonitorInput_Resources = &sCreateMonitorInput_Resources
-var CreateMonitorInput_ClientToken = &sCreateMonitorInput_ClientToken
-var CreateMonitorInput_Tags = &sCreateMonitorInput_Tags
-var CreateMonitorInput_MaxCityNetworksToMonitor = &sCreateMonitorInput_MaxCityNetworksToMonitor
-var CreateMonitorInput_InternetMeasurementsLogDelivery = &sCreateMonitorInput_InternetMeasurementsLogDelivery
-var CreateMonitorInput_TrafficPercentageToMonitor = &sCreateMonitorInput_TrafficPercentageToMonitor
-var CreateMonitorInput_HealthEventsConfig = &sCreateMonitorInput_HealthEventsConfig
-
-var CreateMonitorOutput = &sCreateMonitorOutput
-var CreateMonitorOutput_Arn = &sCreateMonitorOutput_Arn
-var CreateMonitorOutput_Status = &sCreateMonitorOutput_Status
-
-var DeleteMonitorInput = &sDeleteMonitorInput
-var DeleteMonitorInput_MonitorName = &sDeleteMonitorInput_MonitorName
-
-var DeleteMonitorOutput = &sDeleteMonitorOutput
-
-var GetHealthEventInput = &sGetHealthEventInput
-var GetHealthEventInput_MonitorName = &sGetHealthEventInput_MonitorName
-var GetHealthEventInput_EventId = &sGetHealthEventInput_EventId
-var GetHealthEventInput_LinkedAccountId = &sGetHealthEventInput_LinkedAccountId
-
-var GetHealthEventOutput = &sGetHealthEventOutput
-var GetHealthEventOutput_EventArn = &sGetHealthEventOutput_EventArn
-var GetHealthEventOutput_EventId = &sGetHealthEventOutput_EventId
-var GetHealthEventOutput_StartedAt = &sGetHealthEventOutput_StartedAt
-var GetHealthEventOutput_EndedAt = &sGetHealthEventOutput_EndedAt
-var GetHealthEventOutput_CreatedAt = &sGetHealthEventOutput_CreatedAt
-var GetHealthEventOutput_LastUpdatedAt = &sGetHealthEventOutput_LastUpdatedAt
-var GetHealthEventOutput_ImpactedLocations = &sGetHealthEventOutput_ImpactedLocations
-var GetHealthEventOutput_Status = &sGetHealthEventOutput_Status
-var GetHealthEventOutput_PercentOfTotalTrafficImpacted = &sGetHealthEventOutput_PercentOfTotalTrafficImpacted
-var GetHealthEventOutput_ImpactType = &sGetHealthEventOutput_ImpactType
-var GetHealthEventOutput_HealthScoreThreshold = &sGetHealthEventOutput_HealthScoreThreshold
-
-var GetInternetEventInput = &sGetInternetEventInput
-var GetInternetEventInput_EventId = &sGetInternetEventInput_EventId
-
-var GetInternetEventOutput = &sGetInternetEventOutput
-var GetInternetEventOutput_EventId = &sGetInternetEventOutput_EventId
-var GetInternetEventOutput_EventArn = &sGetInternetEventOutput_EventArn
-var GetInternetEventOutput_StartedAt = &sGetInternetEventOutput_StartedAt
-var GetInternetEventOutput_EndedAt = &sGetInternetEventOutput_EndedAt
-var GetInternetEventOutput_ClientLocation = &sGetInternetEventOutput_ClientLocation
-var GetInternetEventOutput_EventType = &sGetInternetEventOutput_EventType
-var GetInternetEventOutput_EventStatus = &sGetInternetEventOutput_EventStatus
-
-var GetMonitorInput = &sGetMonitorInput
-var GetMonitorInput_MonitorName = &sGetMonitorInput_MonitorName
-var GetMonitorInput_LinkedAccountId = &sGetMonitorInput_LinkedAccountId
-
-var GetMonitorOutput = &sGetMonitorOutput
-var GetMonitorOutput_MonitorName = &sGetMonitorOutput_MonitorName
-var GetMonitorOutput_MonitorArn = &sGetMonitorOutput_MonitorArn
-var GetMonitorOutput_Resources = &sGetMonitorOutput_Resources
-var GetMonitorOutput_Status = &sGetMonitorOutput_Status
-var GetMonitorOutput_CreatedAt = &sGetMonitorOutput_CreatedAt
-var GetMonitorOutput_ModifiedAt = &sGetMonitorOutput_ModifiedAt
-var GetMonitorOutput_ProcessingStatus = &sGetMonitorOutput_ProcessingStatus
-var GetMonitorOutput_ProcessingStatusInfo = &sGetMonitorOutput_ProcessingStatusInfo
-var GetMonitorOutput_Tags = &sGetMonitorOutput_Tags
-var GetMonitorOutput_MaxCityNetworksToMonitor = &sGetMonitorOutput_MaxCityNetworksToMonitor
-var GetMonitorOutput_InternetMeasurementsLogDelivery = &sGetMonitorOutput_InternetMeasurementsLogDelivery
-var GetMonitorOutput_TrafficPercentageToMonitor = &sGetMonitorOutput_TrafficPercentageToMonitor
-var GetMonitorOutput_HealthEventsConfig = &sGetMonitorOutput_HealthEventsConfig
-
-var GetQueryResultsInput = &sGetQueryResultsInput
-var GetQueryResultsInput_MonitorName = &sGetQueryResultsInput_MonitorName
-var GetQueryResultsInput_QueryId = &sGetQueryResultsInput_QueryId
-var GetQueryResultsInput_NextToken = &sGetQueryResultsInput_NextToken
-var GetQueryResultsInput_MaxResults = &sGetQueryResultsInput_MaxResults
-
-var GetQueryResultsOutput = &sGetQueryResultsOutput
-var GetQueryResultsOutput_Fields = &sGetQueryResultsOutput_Fields
-var GetQueryResultsOutput_Data = &sGetQueryResultsOutput_Data
-var GetQueryResultsOutput_NextToken = &sGetQueryResultsOutput_NextToken
-
-var GetQueryStatusInput = &sGetQueryStatusInput
-var GetQueryStatusInput_MonitorName = &sGetQueryStatusInput_MonitorName
-var GetQueryStatusInput_QueryId = &sGetQueryStatusInput_QueryId
-
-var GetQueryStatusOutput = &sGetQueryStatusOutput
-var GetQueryStatusOutput_Status = &sGetQueryStatusOutput_Status
-
-var ListHealthEventsInput = &sListHealthEventsInput
-var ListHealthEventsInput_MonitorName = &sListHealthEventsInput_MonitorName
-var ListHealthEventsInput_StartTime = &sListHealthEventsInput_StartTime
-var ListHealthEventsInput_EndTime = &sListHealthEventsInput_EndTime
-var ListHealthEventsInput_NextToken = &sListHealthEventsInput_NextToken
-var ListHealthEventsInput_MaxResults = &sListHealthEventsInput_MaxResults
-var ListHealthEventsInput_EventStatus = &sListHealthEventsInput_EventStatus
-var ListHealthEventsInput_LinkedAccountId = &sListHealthEventsInput_LinkedAccountId
-
-var ListHealthEventsOutput = &sListHealthEventsOutput
-var ListHealthEventsOutput_HealthEvents = &sListHealthEventsOutput_HealthEvents
-var ListHealthEventsOutput_NextToken = &sListHealthEventsOutput_NextToken
-
-var ListInternetEventsInput = &sListInternetEventsInput
-var ListInternetEventsInput_NextToken = &sListInternetEventsInput_NextToken
-var ListInternetEventsInput_MaxResults = &sListInternetEventsInput_MaxResults
-var ListInternetEventsInput_StartTime = &sListInternetEventsInput_StartTime
-var ListInternetEventsInput_EndTime = &sListInternetEventsInput_EndTime
-var ListInternetEventsInput_EventStatus = &sListInternetEventsInput_EventStatus
-var ListInternetEventsInput_EventType = &sListInternetEventsInput_EventType
-
-var ListInternetEventsOutput = &sListInternetEventsOutput
-var ListInternetEventsOutput_InternetEvents = &sListInternetEventsOutput_InternetEvents
-var ListInternetEventsOutput_NextToken = &sListInternetEventsOutput_NextToken
-
-var ListMonitorsInput = &sListMonitorsInput
-var ListMonitorsInput_NextToken = &sListMonitorsInput_NextToken
-var ListMonitorsInput_MaxResults = &sListMonitorsInput_MaxResults
-var ListMonitorsInput_MonitorStatus = &sListMonitorsInput_MonitorStatus
-var ListMonitorsInput_IncludeLinkedAccounts = &sListMonitorsInput_IncludeLinkedAccounts
-
-var ListMonitorsOutput = &sListMonitorsOutput
-var ListMonitorsOutput_Monitors = &sListMonitorsOutput_Monitors
-var ListMonitorsOutput_NextToken = &sListMonitorsOutput_NextToken
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_ResourceArn = &sListTagsForResourceInput_ResourceArn
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_Tags = &sListTagsForResourceOutput_Tags
-
-var StartQueryInput = &sStartQueryInput
-var StartQueryInput_MonitorName = &sStartQueryInput_MonitorName
-var StartQueryInput_StartTime = &sStartQueryInput_StartTime
-var StartQueryInput_EndTime = &sStartQueryInput_EndTime
-var StartQueryInput_QueryType = &sStartQueryInput_QueryType
-var StartQueryInput_FilterParameters = &sStartQueryInput_FilterParameters
-var StartQueryInput_LinkedAccountId = &sStartQueryInput_LinkedAccountId
-
-var StartQueryOutput = &sStartQueryOutput
-var StartQueryOutput_QueryId = &sStartQueryOutput_QueryId
-
-var StopQueryInput = &sStopQueryInput
-var StopQueryInput_MonitorName = &sStopQueryInput_MonitorName
-var StopQueryInput_QueryId = &sStopQueryInput_QueryId
-
-var StopQueryOutput = &sStopQueryOutput
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_ResourceArn = &sTagResourceInput_ResourceArn
-var TagResourceInput_Tags = &sTagResourceInput_Tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_ResourceArn = &sUntagResourceInput_ResourceArn
-var UntagResourceInput_TagKeys = &sUntagResourceInput_TagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateMonitorInput = &sUpdateMonitorInput
-var UpdateMonitorInput_MonitorName = &sUpdateMonitorInput_MonitorName
-var UpdateMonitorInput_ResourcesToAdd = &sUpdateMonitorInput_ResourcesToAdd
-var UpdateMonitorInput_ResourcesToRemove = &sUpdateMonitorInput_ResourcesToRemove
-var UpdateMonitorInput_Status = &sUpdateMonitorInput_Status
-var UpdateMonitorInput_ClientToken = &sUpdateMonitorInput_ClientToken
-var UpdateMonitorInput_MaxCityNetworksToMonitor = &sUpdateMonitorInput_MaxCityNetworksToMonitor
-var UpdateMonitorInput_InternetMeasurementsLogDelivery = &sUpdateMonitorInput_InternetMeasurementsLogDelivery
-var UpdateMonitorInput_TrafficPercentageToMonitor = &sUpdateMonitorInput_TrafficPercentageToMonitor
-var UpdateMonitorInput_HealthEventsConfig = &sUpdateMonitorInput_HealthEventsConfig
-
-var UpdateMonitorOutput = &sUpdateMonitorOutput
-var UpdateMonitorOutput_MonitorArn = &sUpdateMonitorOutput_MonitorArn
-var UpdateMonitorOutput_Status = &sUpdateMonitorOutput_Status
-
-var InternetMonitor20210603 = &smithy.ServiceSchema{Schema: &s_InternetMonitor20210603, Version: "2021-06-03"}
+var sCvRI = s(&iCvRI, nil, &t1, kO, &eCvRI)
+var svb5M = s(&ivb5M, nil, &t2, kO, &evb5M)
+var sQwkP = s(&iQwkP, nil, &t3, kO, &eQwkP)
+var sRwe6 = s(&iRwe6, nil, &t4, kO, &eRwe6)
+var sJc7W = s(&iJc7W, nil, &t5, kO, &eJc7W)
+var sECv4 = s(&iECv4, nil, &t6, kO, &eECv4)
+var sNfTh = s(&iNfTh, nil, &t7, kO, &eNfTh)
+var sYMKV = s(&iYMKV, nil, &t8, kO, &eYMKV)
+var s34xN = s(&i34xN, nil, &t9, kO, &e34xN)
+var swHi9 = s(&iwHi9, nil, &t10, kO, &ewHi9)
+var sM9Sf = s(&iM9Sf, nil, &t11, kO, &eM9Sf)
+var sJaVW = s(&iJaVW, nil, &t12, kO, &eJaVW)
+var s3cVi = s(&i3cVi, nil, &t13, kO, &e3cVi)
+var sTF9d = s(&iTF9d, nil, &t14, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t15, kO, &edZFM)
+var suvQM = s(&iuvQM, nil, &t16, kO, &euvQM)
+var sXCBV = s(&iXCBV, nil, nil, kV, &eXCBV)
+var srhKV = s(&irhKV, &mrhKV, &t17, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var s1wrv = s(&i1wrv, &m1wrv, nil, kT, &e1wrv)
+var skkPu = f("ExperienceScore", &pDouble, nil, nil, kx, &ekkPu)
+var sF9Ur = f("PercentOfTotalTrafficImpacted", &pDouble, nil, nil, kx, &eF9Ur)
+var sUzBN = f("PercentOfClientLocationImpacted", &pDouble, nil, nil, kx, &eUzBN)
+var sfMKj = s(&ifMKj, &mfMKj, &t18, kT, &efMKj)
+var s1v8B = f("message", &pString, nil, nil, ks, &e1v8B)
+var syF41 = s(&iyF41, &myF41, nil, kT, &eyF41)
+var szaT9 = f("ASName", &pString, nil, nil, ks, &ezaT9)
+var sBMKu = f("ASNumber", &pLong, nil, nil, kl, &eBMKu)
+var s2lUJ = f("Country", &pString, nil, nil, ks, &e2lUJ)
+var sjGrs = f("Subdivision", &pString, nil, nil, ks, &ejGrs)
+var sZgOZ = f("Metro", &pString, nil, nil, ks, &eZgOZ)
+var s7lI2 = f("City", &pString, nil, nil, ks, &e7lI2)
+var sFwrG = f("Latitude", &pDouble, nil, nil, kx, &eFwrG)
+var sdmVD = f("Longitude", &pDouble, nil, nil, kx, &edmVD)
+var srXRE = s(&irXRE, &mrXRE, &t19, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &pString, nil, nil, ks, &eYLE4)
+var sLVCA = s(&iLVCA, &mLVCA, nil, kT, &eLVCA)
+var szBqi = f("Field", &pString, nil, nil, ks, &ezBqi)
+var sfb65 = f("Operator", &i2kLy, nil, nil, ks, &efb65)
+var sj8LG = f("Values", &iWXeG, &mWXeG, nil, kL, &ej8LG)
+var s5hRV = s(&i5hRV, &m5hRV, nil, kL, &e5hRV)
+var s1nQq = f("member", &iLVCA, &mLVCA, nil, kT, &e1nQq)
+var sAbiR = s(&iAbiR, &mAbiR, nil, kT, &eAbiR)
+var sv6eF = f("EventArn", &ic9eP, nil, nil, ks, &ev6eF)
+var s6wby = f("EventId", &iVlqq, nil, nil, ks, &e6wby)
+var s76Y3 = f("StartedAt", &pTimestamp, nil, &t20, kt, &e76Y3)
+var sQxsd = f("EndedAt", &pTimestamp, nil, &t20, kt, &eQxsd)
+var sNwuS = f("CreatedAt", &pTimestamp, nil, &t20, kt, &eNwuS)
+var sdp7f = f("LastUpdatedAt", &pTimestamp, nil, &t20, kt, &edp7f)
+var sL0P0 = f("ImpactedLocations", &ilAOk, &mlAOk, nil, kL, &eL0P0)
+var slrQ8 = f("Status", &iAGlr, nil, nil, ks, &elrQ8)
+var stddy = f("PercentOfTotalTrafficImpacted", &pDouble, nil, nil, kx, &etddy)
+var su867 = f("ImpactType", &i3Xfa, nil, nil, ks, &eu867)
+var sCWSP = f("HealthScoreThreshold", &iPEzu, nil, nil, kx, &eCWSP)
+var s3Xfa = s(&i3Xfa, nil, nil, ks, &e3Xfa)
+var sWluj = s(&iWluj, &mWluj, nil, kL, &eWluj)
+var sBynQ = f("member", &iAbiR, &mAbiR, nil, kT, &eBynQ)
+var sVlqq = s(&iVlqq, nil, nil, ks, &eVlqq)
+var sGSQk = s(&iGSQk, &mGSQk, nil, kT, &eGSQk)
+var sy6sB = f("AvailabilityScoreThreshold", &iPEzu, nil, nil, kx, &ey6sB)
+var sMK72 = f("PerformanceScoreThreshold", &iPEzu, nil, nil, kx, &eMK72)
+var sbPCp = f("AvailabilityLocalHealthEventsConfig", &imZou, &mmZou, nil, kT, &ebPCp)
+var sPT6n = f("PerformanceLocalHealthEventsConfig", &imZou, &mmZou, nil, kT, &ePT6n)
+var sAGlr = s(&iAGlr, nil, nil, ks, &eAGlr)
+var suMcB = s(&iuMcB, &muMcB, nil, kT, &euMcB)
+var sGBbP = f("ASName", &pString, nil, nil, ks, &eGBbP)
+var s7Xmd = f("ASNumber", &pLong, nil, nil, kl, &e7Xmd)
+var scK9O = f("Country", &pString, nil, nil, ks, &ecK9O)
+var ssyne = f("Subdivision", &pString, nil, nil, ks, &esyne)
+var sQhPO = f("Metro", &pString, nil, nil, ks, &eQhPO)
+var sboMu = f("City", &pString, nil, nil, ks, &eboMu)
+var sQWBR = f("Latitude", &pDouble, nil, nil, kx, &eQWBR)
+var sIXhO = f("Longitude", &pDouble, nil, nil, kx, &eIXhO)
+var sUb8D = f("CountryCode", &pString, nil, nil, ks, &eUb8D)
+var szrt3 = f("SubdivisionCode", &pString, nil, nil, ks, &ezrt3)
+var sf3Me = f("ServiceLocation", &pString, nil, nil, ks, &ef3Me)
+var sD13V = f("Status", &iAGlr, nil, nil, ks, &eD13V)
+var sMoYz = f("CausedBy", &irvex, &mrvex, nil, kT, &eMoYz)
+var sxjlh = f("InternetHealth", &iVbVU, &mVbVU, nil, kT, &exjlh)
+var sZfB2 = f("Ipv4Prefixes", &i0uiW, &m0uiW, nil, kL, &eZfB2)
+var slAOk = s(&ilAOk, &mlAOk, nil, kL, &elAOk)
+var s0Tje = f("member", &iuMcB, &muMcB, nil, kT, &e0Tje)
+var sZcOk = s(&iZcOk, &mZcOk, &t21, kT, &eZcOk)
+var sDiXP = f("message", &pString, nil, nil, ks, &eDiXP)
+var sw1MU = s(&iw1MU, &mw1MU, &t21, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sGYGL = s(&iGYGL, nil, nil, ks, &eGYGL)
+var ssGeR = s(&isGeR, nil, nil, ki, &esGeR)
+var seXsK = s(&ieXsK, &meXsK, nil, kL, &eeXsK)
+var sKRb6 = f("member", &iTPgt, &mTPgt, nil, kT, &eKRb6)
+var sHcTW = s(&iHcTW, nil, nil, ks, &eHcTW)
+var sTPgt = s(&iTPgt, &mTPgt, nil, kT, &eTPgt)
+var sKhDY = f("EventId", &iGYGL, nil, nil, ks, &eKhDY)
+var sldeB = f("EventArn", &ic9eP, nil, nil, ks, &eldeB)
+var s7Gvj = f("StartedAt", &pTimestamp, nil, &t20, kt, &e7Gvj)
+var sEvf0 = f("EndedAt", &pTimestamp, nil, &t20, kt, &eEvf0)
+var svBqQ = f("ClientLocation", &iyF41, &myF41, nil, kT, &evBqQ)
+var sRfBB = f("EventType", &iEFzZ, nil, nil, ks, &eRfBB)
+var svsyZ = f("EventStatus", &iHcTW, nil, nil, ks, &evsyZ)
+var sEFzZ = s(&iEFzZ, nil, nil, ks, &eEFzZ)
+var sVbVU = s(&iVbVU, &mVbVU, nil, kT, &eVbVU)
+var sNcEP = f("Availability", &i1wrv, &m1wrv, nil, kT, &eNcEP)
+var ssCDC = f("Performance", &iURtT, &mURtT, nil, kT, &esCDC)
+var sIWaI = s(&iIWaI, &mIWaI, nil, kT, &eIWaI)
+var sWaGe = f("S3Config", &igIOO, &mgIOO, nil, kT, &eWaGe)
+var s0uiW = s(&i0uiW, &m0uiW, nil, kL, &e0uiW)
+var sBg12 = f("member", &pString, nil, nil, ks, &eBg12)
+var seC8n = s(&ieC8n, &meC8n, &t17, kT, &eeC8n)
+var sjZ9s = f("message", &pString, nil, nil, ks, &ejZ9s)
+var smZou = s(&imZou, &mmZou, nil, kT, &emZou)
+var stvQj = f("Status", &iqptN, nil, nil, ks, &etvQj)
+var sviL6 = f("HealthScoreThreshold", &iPEzu, nil, nil, kx, &eviL6)
+var sOILl = f("MinTrafficImpact", &iPEzu, nil, nil, kx, &eOILl)
+var sqptN = s(&iqptN, nil, nil, ks, &eqptN)
+var s2RgX = s(&i2RgX, nil, nil, ks, &e2RgX)
+var sMCXn = s(&iMCXn, nil, nil, ki, &eMCXn)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sdGWG = s(&idGWG, &mdGWG, nil, kT, &edGWG)
+var sR9Je = f("MonitorName", &iSKtp, nil, nil, ks, &eR9Je)
+var sto5V = f("MonitorArn", &iTtvc, nil, nil, ks, &eto5V)
+var sg95w = f("Status", &iDUpR, nil, nil, ks, &eg95w)
+var sSjJ7 = f("ProcessingStatus", &iFq2P, nil, nil, ks, &eSjJ7)
+var sTtvc = s(&iTtvc, nil, nil, ks, &eTtvc)
+var sDUpR = s(&iDUpR, nil, nil, ks, &eDUpR)
+var srykF = s(&irykF, &mrykF, nil, kL, &erykF)
+var sz24s = f("member", &idGWG, &mdGWG, nil, kT, &ez24s)
+var sFq2P = s(&iFq2P, nil, nil, ks, &eFq2P)
+var shVTB = s(&ihVTB, &mhVTB, nil, kT, &ehVTB)
+var s5e9F = f("ASName", &pString, nil, nil, ks, &e5e9F)
+var sFK0Y = f("ASNumber", &pLong, nil, nil, kl, &eFK0Y)
+var srvex = s(&irvex, &mrvex, nil, kT, &ervex)
+var seAb3 = f("Networks", &iIfe3, &mIfe3, nil, kL, &eeAb3)
+var sA8LY = f("AsPath", &iIfe3, &mIfe3, nil, kL, &eA8LY)
+var sfgYW = f("NetworkEventType", &irb1x, nil, nil, ks, &efgYW)
+var sIfe3 = s(&iIfe3, &mIfe3, nil, kL, &eIfe3)
+var s99bo = f("member", &ihVTB, &mhVTB, nil, kT, &e99bo)
+var soXX2 = s(&ioXX2, &moXX2, &t22, kT, &eoXX2)
+var sQXVR = f("message", &pString, nil, nil, ks, &eQXVR)
+var s2kLy = s(&i2kLy, nil, nil, ks, &e2kLy)
+var sPEzu = s(&iPEzu, nil, nil, kx, &ePEzu)
+var sURtT = s(&iURtT, &mURtT, nil, kT, &eURtT)
+var sl3OW = f("ExperienceScore", &pDouble, nil, nil, kx, &el3OW)
+var s5iz6 = f("PercentOfTotalTrafficImpacted", &pDouble, nil, nil, kx, &e5iz6)
+var sUgLF = f("PercentOfClientLocationImpacted", &pDouble, nil, nil, kx, &eUgLF)
+var sX6c4 = f("RoundTripTime", &imI2O, &mmI2O, nil, kT, &eX6c4)
+var sBPfr = s(&iBPfr, &mBPfr, nil, kL, &eBPfr)
+var swf2j = f("member", &i4bbe, &m4bbe, nil, kL, &ewf2j)
+var sTaCK = s(&iTaCK, &mTaCK, nil, kT, &eTaCK)
+var sFWt2 = f("Name", &pString, nil, nil, ks, &eFWt2)
+var srcR0 = f("Type", &pString, nil, nil, ks, &ercR0)
+var sIOnh = s(&iIOnh, &mIOnh, nil, kL, &eIOnh)
+var suA9o = f("member", &iTaCK, &mTaCK, nil, kT, &euA9o)
+var s65HP = s(&i65HP, nil, nil, ki, &e65HP)
+var s4bbe = s(&i4bbe, &m4bbe, nil, kL, &e4bbe)
+var sA1jD = f("member", &pString, nil, nil, ks, &eA1jD)
+var sIEm8 = s(&iIEm8, nil, nil, ks, &eIEm8)
+var s5q5x = s(&i5q5x, nil, nil, ks, &e5q5x)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t22, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var smI2O = s(&imI2O, &mmI2O, nil, kT, &emI2O)
+var slqZn = f("P50", &pDouble, nil, nil, kx, &elqZn)
+var sKNUm = f("P90", &pDouble, nil, nil, kx, &eKNUm)
+var smOnI = f("P95", &pDouble, nil, nil, kx, &emOnI)
+var sgIOO = s(&igIOO, &mgIOO, nil, kT, &egIOO)
+var s3WT7 = f("BucketName", &pString, nil, nil, ks, &e3WT7)
+var sbYUg = f("BucketPrefix", &pString, nil, nil, ks, &ebYUg)
+var sGego = f("LogDeliveryStatus", &i2RgX, nil, nil, ks, &eGego)
+var s41fI = s(&i41fI, &m41fI, nil, kL, &e41fI)
+var shngh = f("member", &ic9eP, nil, nil, ks, &ehngh)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t23, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var srBxz = s(&irBxz, &mrBxz, &t23, kT, &erBxz)
+var sYs1K = f("message", &pString, nil, nil, ks, &eYs1K)
+var syUjf = s(&iyUjf, nil, nil, ki, &eyUjf)
+var srb1x = s(&irb1x, nil, nil, ks, &erb1x)
+var sOfYK = s(&iOfYK, &mOfYK, &t18, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sPe5w = s(&iPe5w, &mPe5w, nil, kT, &ePe5w)
+var sHEuE = f("MonitorName", &iSKtp, nil, nil, ks, &eHEuE)
+var s6GzV = f("Resources", &i41fI, &m41fI, nil, kL, &e6GzV)
+var sCNtK = f("ClientToken", &pString, nil, nil, ks, &eCNtK)
+var s3FLd = f("Tags", &i3suJ, &m3suJ, nil, kM, &e3FLd)
+var skHjg = f("MaxCityNetworksToMonitor", &iMCXn, nil, nil, ki, &ekHjg)
+var sYhvT = f("InternetMeasurementsLogDelivery", &iIWaI, &mIWaI, nil, kT, &eYhvT)
+var s3oJo = f("TrafficPercentageToMonitor", &iyUjf, nil, nil, ki, &e3oJo)
+var skuvw = f("HealthEventsConfig", &iGSQk, &mGSQk, nil, kT, &ekuvw)
+var sD33a = s(&iD33a, &mD33a, nil, kT, &eD33a)
+var s48RF = f("Arn", &iTtvc, nil, nil, ks, &e48RF)
+var s9fnf = f("Status", &iDUpR, nil, nil, ks, &e9fnf)
+var seH2x = s(&ieH2x, &meH2x, nil, kT, &eeH2x)
+var szwoR = f("MonitorName", &iSKtp, nil, &t24, ks, &ezwoR)
+var sGtFi = s(&iGtFi, nil, nil, kT, &eGtFi)
+var sMg7v = s(&iMg7v, &mMg7v, nil, kT, &eMg7v)
+var sY6jy = f("MonitorName", &iSKtp, nil, &t24, ks, &eY6jy)
+var sx4Hb = f("EventId", &iVlqq, nil, &t24, ks, &ex4Hb)
+var stDR7 = f("LinkedAccountId", &iB6R6, nil, &t25, ks, &etDR7)
+var suCCE = s(&iuCCE, &muCCE, nil, kT, &euCCE)
+var sqgRN = f("EventArn", &ic9eP, nil, nil, ks, &eqgRN)
+var s5aZu = f("EventId", &iVlqq, nil, nil, ks, &e5aZu)
+var svySA = f("StartedAt", &pTimestamp, nil, &t20, kt, &evySA)
+var sgVOV = f("EndedAt", &pTimestamp, nil, &t20, kt, &egVOV)
+var sCD8Y = f("CreatedAt", &pTimestamp, nil, &t20, kt, &eCD8Y)
+var s9Jmi = f("LastUpdatedAt", &pTimestamp, nil, &t20, kt, &e9Jmi)
+var srBHY = f("ImpactedLocations", &ilAOk, &mlAOk, nil, kL, &erBHY)
+var sVRSA = f("Status", &iAGlr, nil, nil, ks, &eVRSA)
+var sEwri = f("PercentOfTotalTrafficImpacted", &pDouble, nil, nil, kx, &eEwri)
+var sq8Fo = f("ImpactType", &i3Xfa, nil, nil, ks, &eq8Fo)
+var syNth = f("HealthScoreThreshold", &iPEzu, nil, nil, kx, &eyNth)
+var s1ba2 = s(&i1ba2, &m1ba2, nil, kT, &e1ba2)
+var set7C = f("EventId", &iGYGL, nil, &t24, ks, &eet7C)
+var sOKop = s(&iOKop, &mOKop, nil, kT, &eOKop)
+var shW1v = f("EventId", &iGYGL, nil, nil, ks, &ehW1v)
+var sBqVw = f("EventArn", &ic9eP, nil, nil, ks, &eBqVw)
+var sLBvT = f("StartedAt", &pTimestamp, nil, &t20, kt, &eLBvT)
+var sPGJu = f("EndedAt", &pTimestamp, nil, &t20, kt, &ePGJu)
+var sPwod = f("ClientLocation", &iyF41, &myF41, nil, kT, &ePwod)
+var svh0F = f("EventType", &iEFzZ, nil, nil, ks, &evh0F)
+var sPvux = f("EventStatus", &iHcTW, nil, nil, ks, &ePvux)
+var sEJZV = s(&iEJZV, &mEJZV, nil, kT, &eEJZV)
+var sSUdG = f("MonitorName", &iSKtp, nil, &t24, ks, &eSUdG)
+var sd8ED = f("LinkedAccountId", &iB6R6, nil, &t25, ks, &ed8ED)
+var sEp9A = s(&iEp9A, &mEp9A, nil, kT, &eEp9A)
+var splSw = f("MonitorName", &iSKtp, nil, nil, ks, &eplSw)
+var sMXD4 = f("MonitorArn", &iTtvc, nil, nil, ks, &eMXD4)
+var s1cP4 = f("Resources", &i41fI, &m41fI, nil, kL, &e1cP4)
+var seoe5 = f("Status", &iDUpR, nil, nil, ks, &eeoe5)
+var shVhw = f("CreatedAt", &pTimestamp, nil, &t20, kt, &ehVhw)
+var s2NEi = f("ModifiedAt", &pTimestamp, nil, &t20, kt, &e2NEi)
+var sk5l5 = f("ProcessingStatus", &iFq2P, nil, nil, ks, &ek5l5)
+var s3hzS = f("ProcessingStatusInfo", &pString, nil, nil, ks, &e3hzS)
+var sQfJr = f("Tags", &i3suJ, &m3suJ, nil, kM, &eQfJr)
+var ssM91 = f("MaxCityNetworksToMonitor", &iMCXn, nil, nil, ki, &esM91)
+var shnl5 = f("InternetMeasurementsLogDelivery", &iIWaI, &mIWaI, nil, kT, &ehnl5)
+var sz1IX = f("TrafficPercentageToMonitor", &iyUjf, nil, nil, ki, &ez1IX)
+var sbHtt = f("HealthEventsConfig", &iGSQk, &mGSQk, nil, kT, &ebHtt)
+var sV0pi = s(&iV0pi, &mV0pi, nil, kT, &eV0pi)
+var ssddP = f("MonitorName", &iSKtp, nil, &t24, ks, &esddP)
+var sTLKs = f("QueryId", &pString, nil, &t24, ks, &eTLKs)
+var sAP7B = f("NextToken", &pString, nil, &t26, ks, &eAP7B)
+var s5Wxs = f("MaxResults", &i65HP, nil, &t27, ki, &e5Wxs)
+var s8998 = s(&i8998, &m8998, nil, kT, &e8998)
+var s6cdI = f("Fields", &iIOnh, &mIOnh, nil, kL, &e6cdI)
+var sf4Yb = f("Data", &iBPfr, &mBPfr, nil, kL, &ef4Yb)
+var sG6T2 = f("NextToken", &pString, nil, nil, ks, &eG6T2)
+var sWY0x = s(&iWY0x, &mWY0x, nil, kT, &eWY0x)
+var sK9tV = f("MonitorName", &iSKtp, nil, &t24, ks, &eK9tV)
+var spyoy = f("QueryId", &pString, nil, &t24, ks, &epyoy)
+var sfka6 = s(&ifka6, &mfka6, nil, kT, &efka6)
+var sZ4Dk = f("Status", &iIEm8, nil, nil, ks, &eZ4Dk)
+var scvDk = s(&icvDk, &mcvDk, nil, kT, &ecvDk)
+var syn0e = f("MonitorName", &iSKtp, nil, &t24, ks, &eyn0e)
+var s5KUp = f("StartTime", &pTimestamp, nil, &t28, kt, &e5KUp)
+var sfkQR = f("EndTime", &pTimestamp, nil, &t29, kt, &efkQR)
+var skjpr = f("NextToken", &pString, nil, &t26, ks, &ekjpr)
+var sH7HY = f("MaxResults", &iXYwW, nil, &t27, ki, &eH7HY)
+var svUxj = f("EventStatus", &iAGlr, nil, &t30, ks, &evUxj)
+var sMRWi = f("LinkedAccountId", &iB6R6, nil, &t25, ks, &eMRWi)
+var sM2vt = s(&iM2vt, &mM2vt, nil, kT, &eM2vt)
+var sbrjs = f("HealthEvents", &iWluj, &mWluj, nil, kL, &ebrjs)
+var s6D8B = f("NextToken", &pString, nil, nil, ks, &e6D8B)
+var sOaqJ = s(&iOaqJ, &mOaqJ, nil, kT, &eOaqJ)
+var smpq4 = f("NextToken", &pString, nil, &t26, ks, &empq4)
+var sDfTw = f("MaxResults", &isGeR, nil, &t31, ki, &eDfTw)
+var s50Po = f("StartTime", &pTimestamp, nil, &t28, kt, &e50Po)
+var scV6c = f("EndTime", &pTimestamp, nil, &t29, kt, &ecV6c)
+var sp95X = f("EventStatus", &pString, nil, &t30, ks, &ep95X)
+var sz1k2 = f("EventType", &pString, nil, &t32, ks, &ez1k2)
+var sUrIt = s(&iUrIt, &mUrIt, nil, kT, &eUrIt)
+var s5GR7 = f("InternetEvents", &ieXsK, &meXsK, nil, kL, &e5GR7)
+var sQO6A = f("NextToken", &pString, nil, nil, ks, &eQO6A)
+var sk5HB = s(&ik5HB, &mk5HB, nil, kT, &ek5HB)
+var sfwDX = f("NextToken", &pString, nil, &t26, ks, &efwDX)
+var sDeMM = f("MaxResults", &iXYwW, nil, &t27, ki, &eDeMM)
+var sN7md = f("MonitorStatus", &pString, nil, &t33, ks, &eN7md)
+var sE36U = f("IncludeLinkedAccounts", &pBoolean, nil, &t34, kz, &eE36U)
+var sj4k1 = s(&ij4k1, &mj4k1, nil, kT, &ej4k1)
+var sfvYH = f("Monitors", &irykF, &mrykF, nil, kL, &efvYH)
+var s04nI = f("NextToken", &pString, nil, nil, ks, &e04nI)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var se0xn = f("ResourceArn", &iTtvc, nil, &t24, ks, &ee0xn)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &i3suJ, &m3suJ, nil, kM, &ei1yv)
+var sFoJU = s(&iFoJU, &mFoJU, nil, kT, &eFoJU)
+var sQ2ex = f("MonitorName", &iSKtp, nil, &t24, ks, &eQ2ex)
+var sw6b4 = f("StartTime", &pTimestamp, nil, &t20, kt, &ew6b4)
+var sg711 = f("EndTime", &pTimestamp, nil, &t20, kt, &eg711)
+var sCMUc = f("QueryType", &i5q5x, nil, nil, ks, &eCMUc)
+var sATwV = f("FilterParameters", &i5hRV, &m5hRV, nil, kL, &eATwV)
+var sDODX = f("LinkedAccountId", &iB6R6, nil, nil, ks, &eDODX)
+var sm81r = s(&im81r, &mm81r, nil, kT, &em81r)
+var siytr = f("QueryId", &pString, nil, nil, ks, &eiytr)
+var sfKyv = s(&ifKyv, &mfKyv, nil, kT, &efKyv)
+var sUdOn = f("MonitorName", &iSKtp, nil, &t24, ks, &eUdOn)
+var sm13R = f("QueryId", &pString, nil, &t24, ks, &em13R)
+var sH9uQ = s(&iH9uQ, nil, nil, kT, &eH9uQ)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var s1qS3 = f("ResourceArn", &iTtvc, nil, &t24, ks, &e1qS3)
+var sKSNS = f("Tags", &i3suJ, &m3suJ, nil, kM, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var ssuQ9 = f("ResourceArn", &iTtvc, nil, &t24, ks, &esuQ9)
+var s6zNB = f("TagKeys", &iZ7sN, &mZ7sN, &t35, kL, &e6zNB)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sGCpH = s(&iGCpH, &mGCpH, nil, kT, &eGCpH)
+var slZTW = f("MonitorName", &iSKtp, nil, &t24, ks, &elZTW)
+var sNWV6 = f("ResourcesToAdd", &i41fI, &m41fI, nil, kL, &eNWV6)
+var sgguv = f("ResourcesToRemove", &i41fI, &m41fI, nil, kL, &egguv)
+var sI9q4 = f("Status", &iDUpR, nil, nil, ks, &eI9q4)
+var sL0vI = f("ClientToken", &pString, nil, nil, ks, &eL0vI)
+var sX1AQ = f("MaxCityNetworksToMonitor", &iMCXn, nil, nil, ki, &eX1AQ)
+var s6pNJ = f("InternetMeasurementsLogDelivery", &iIWaI, &mIWaI, nil, kT, &e6pNJ)
+var sjOp2 = f("TrafficPercentageToMonitor", &iyUjf, nil, nil, ki, &ejOp2)
+var sM6X2 = f("HealthEventsConfig", &iGSQk, &mGSQk, nil, kT, &eM6X2)
+var sKwk7 = s(&iKwk7, &mKwk7, nil, kT, &eKwk7)
+var sOqPC = f("MonitorArn", &iTtvc, nil, nil, ks, &eOqPC)
+var srBVH = f("Status", &iDUpR, nil, nil, ks, &erBVH)
+
+var CreateMonitor = &sCvRI
+
+var DeleteMonitor = &svb5M
+
+var GetHealthEvent = &sQwkP
+
+var GetInternetEvent = &sRwe6
+
+var GetMonitor = &sJc7W
+
+var GetQueryResults = &sECv4
+
+var GetQueryStatus = &sNfTh
+
+var ListHealthEvents = &sYMKV
+
+var ListInternetEvents = &s34xN
+
+var ListMonitors = &swHi9
+
+var ListTagsForResource = &sM9Sf
+
+var StartQuery = &sJaVW
+
+var StopQuery = &s3cVi
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateMonitor = &suvQM
+
+var _InternetMonitor20210603 = &sXCBV
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccountId = &sB6R6
+
+var _Arn = &sc9eP
+
+var AvailabilityMeasurement = &s1wrv
+var AvailabilityMeasurement_ExperienceScore = &skkPu
+var AvailabilityMeasurement_PercentOfTotalTrafficImpacted = &sF9Ur
+var AvailabilityMeasurement_PercentOfClientLocationImpacted = &sUzBN
+
+var BadRequestException = &sfMKj
+var BadRequestException_message = &s1v8B
+
+var ClientLocation = &syF41
+var ClientLocation_ASName = &szaT9
+var ClientLocation_ASNumber = &sBMKu
+var ClientLocation_Country = &s2lUJ
+var ClientLocation_Subdivision = &sjGrs
+var ClientLocation_Metro = &sZgOZ
+var ClientLocation_City = &s7lI2
+var ClientLocation_Latitude = &sFwrG
+var ClientLocation_Longitude = &sdmVD
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var FilterParameter = &sLVCA
+var FilterParameter_Field = &szBqi
+var FilterParameter_Operator = &sfb65
+var FilterParameter_Values = &sj8LG
+
+var _FilterParameters = &s5hRV
+var _FilterParameters_member = &s1nQq
+
+var HealthEvent = &sAbiR
+var HealthEvent_EventArn = &sv6eF
+var HealthEvent_EventId = &s6wby
+var HealthEvent_StartedAt = &s76Y3
+var HealthEvent_EndedAt = &sQxsd
+var HealthEvent_CreatedAt = &sNwuS
+var HealthEvent_LastUpdatedAt = &sdp7f
+var HealthEvent_ImpactedLocations = &sL0P0
+var HealthEvent_Status = &slrQ8
+var HealthEvent_PercentOfTotalTrafficImpacted = &stddy
+var HealthEvent_ImpactType = &su867
+var HealthEvent_HealthScoreThreshold = &sCWSP
+
+var _HealthEventImpactType = &s3Xfa
+
+var _HealthEventList = &sWluj
+var _HealthEventList_member = &sBynQ
+
+var _HealthEventName = &sVlqq
+
+var HealthEventsConfig = &sGSQk
+var HealthEventsConfig_AvailabilityScoreThreshold = &sy6sB
+var HealthEventsConfig_PerformanceScoreThreshold = &sMK72
+var HealthEventsConfig_AvailabilityLocalHealthEventsConfig = &sbPCp
+var HealthEventsConfig_PerformanceLocalHealthEventsConfig = &sPT6n
+
+var _HealthEventStatus = &sAGlr
+
+var ImpactedLocation = &suMcB
+var ImpactedLocation_ASName = &sGBbP
+var ImpactedLocation_ASNumber = &s7Xmd
+var ImpactedLocation_Country = &scK9O
+var ImpactedLocation_Subdivision = &ssyne
+var ImpactedLocation_Metro = &sQhPO
+var ImpactedLocation_City = &sboMu
+var ImpactedLocation_Latitude = &sQWBR
+var ImpactedLocation_Longitude = &sIXhO
+var ImpactedLocation_CountryCode = &sUb8D
+var ImpactedLocation_SubdivisionCode = &szrt3
+var ImpactedLocation_ServiceLocation = &sf3Me
+var ImpactedLocation_Status = &sD13V
+var ImpactedLocation_CausedBy = &sMoYz
+var ImpactedLocation_InternetHealth = &sxjlh
+var ImpactedLocation_Ipv4Prefixes = &sZfB2
+
+var _ImpactedLocationsList = &slAOk
+var _ImpactedLocationsList_member = &s0Tje
+
+var InternalServerErrorException = &sZcOk
+var InternalServerErrorException_message = &sDiXP
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _InternetEventId = &sGYGL
+
+var _InternetEventMaxResults = &ssGeR
+
+var _InternetEventsList = &seXsK
+var _InternetEventsList_member = &sKRb6
+
+var _InternetEventStatus = &sHcTW
+
+var InternetEventSummary = &sTPgt
+var InternetEventSummary_EventId = &sKhDY
+var InternetEventSummary_EventArn = &sldeB
+var InternetEventSummary_StartedAt = &s7Gvj
+var InternetEventSummary_EndedAt = &sEvf0
+var InternetEventSummary_ClientLocation = &svBqQ
+var InternetEventSummary_EventType = &sRfBB
+var InternetEventSummary_EventStatus = &svsyZ
+
+var _InternetEventType = &sEFzZ
+
+var InternetHealth = &sVbVU
+var InternetHealth_Availability = &sNcEP
+var InternetHealth_Performance = &ssCDC
+
+var InternetMeasurementsLogDelivery = &sIWaI
+var InternetMeasurementsLogDelivery_S3Config = &sWaGe
+
+var _Ipv4PrefixList = &s0uiW
+var _Ipv4PrefixList_member = &sBg12
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var LocalHealthEventsConfig = &smZou
+var LocalHealthEventsConfig_Status = &stvQj
+var LocalHealthEventsConfig_HealthScoreThreshold = &sviL6
+var LocalHealthEventsConfig_MinTrafficImpact = &sOILl
+
+var _LocalHealthEventsConfigStatus = &sqptN
+
+var _LogDeliveryStatus = &s2RgX
+
+var _MaxCityNetworksToMonitor = &sMCXn
+
+var _MaxResults = &sXYwW
+
+var Monitor = &sdGWG
+var Monitor_MonitorName = &sR9Je
+var Monitor_MonitorArn = &sto5V
+var Monitor_Status = &sg95w
+var Monitor_ProcessingStatus = &sSjJ7
+
+var _MonitorArn = &sTtvc
+
+var _MonitorConfigState = &sDUpR
+
+var _MonitorList = &srykF
+var _MonitorList_member = &sz24s
+
+var _MonitorProcessingStatusCode = &sFq2P
+
+var Network = &shVTB
+var Network_ASName = &s5e9F
+var Network_ASNumber = &sFK0Y
+
+var NetworkImpairment = &srvex
+var NetworkImpairment_Networks = &seAb3
+var NetworkImpairment_AsPath = &sA8LY
+var NetworkImpairment_NetworkEventType = &sfgYW
+
+var _NetworkList = &sIfe3
+var _NetworkList_member = &s99bo
+
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
+
+var _Operator = &s2kLy
+
+var _Percentage = &sPEzu
+
+var PerformanceMeasurement = &sURtT
+var PerformanceMeasurement_ExperienceScore = &sl3OW
+var PerformanceMeasurement_PercentOfTotalTrafficImpacted = &s5iz6
+var PerformanceMeasurement_PercentOfClientLocationImpacted = &sUgLF
+var PerformanceMeasurement_RoundTripTime = &sX6c4
+
+var _QueryData = &sBPfr
+var _QueryData_member = &swf2j
+
+var QueryField = &sTaCK
+var QueryField_Name = &sFWt2
+var QueryField_Type = &srcR0
+
+var _QueryFields = &sIOnh
+var _QueryFields_member = &suA9o
+
+var _QueryMaxResults = &s65HP
+
+var _QueryRow = &s4bbe
+var _QueryRow_member = &sA1jD
+
+var _QueryStatus = &sIEm8
+
+var _QueryType = &s5q5x
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var RoundTripTime = &smI2O
+var RoundTripTime_P50 = &slqZn
+var RoundTripTime_P90 = &sKNUm
+var RoundTripTime_P95 = &smOnI
+
+var S3Config = &sgIOO
+var S3Config_BucketName = &s3WT7
+var S3Config_BucketPrefix = &sbYUg
+var S3Config_LogDeliveryStatus = &sGego
+
+var _SetOfARNs = &s41fI
+var _SetOfARNs_member = &shngh
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_message = &sYs1K
+
+var _TrafficPercentageToMonitor = &syUjf
+
+var _TriangulationEventType = &srb1x
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var CreateMonitorInput = &sPe5w
+var CreateMonitorInput_MonitorName = &sHEuE
+var CreateMonitorInput_Resources = &s6GzV
+var CreateMonitorInput_ClientToken = &sCNtK
+var CreateMonitorInput_Tags = &s3FLd
+var CreateMonitorInput_MaxCityNetworksToMonitor = &skHjg
+var CreateMonitorInput_InternetMeasurementsLogDelivery = &sYhvT
+var CreateMonitorInput_TrafficPercentageToMonitor = &s3oJo
+var CreateMonitorInput_HealthEventsConfig = &skuvw
+
+var CreateMonitorOutput = &sD33a
+var CreateMonitorOutput_Arn = &s48RF
+var CreateMonitorOutput_Status = &s9fnf
+
+var DeleteMonitorInput = &seH2x
+var DeleteMonitorInput_MonitorName = &szwoR
+
+var DeleteMonitorOutput = &sGtFi
+
+var GetHealthEventInput = &sMg7v
+var GetHealthEventInput_MonitorName = &sY6jy
+var GetHealthEventInput_EventId = &sx4Hb
+var GetHealthEventInput_LinkedAccountId = &stDR7
+
+var GetHealthEventOutput = &suCCE
+var GetHealthEventOutput_EventArn = &sqgRN
+var GetHealthEventOutput_EventId = &s5aZu
+var GetHealthEventOutput_StartedAt = &svySA
+var GetHealthEventOutput_EndedAt = &sgVOV
+var GetHealthEventOutput_CreatedAt = &sCD8Y
+var GetHealthEventOutput_LastUpdatedAt = &s9Jmi
+var GetHealthEventOutput_ImpactedLocations = &srBHY
+var GetHealthEventOutput_Status = &sVRSA
+var GetHealthEventOutput_PercentOfTotalTrafficImpacted = &sEwri
+var GetHealthEventOutput_ImpactType = &sq8Fo
+var GetHealthEventOutput_HealthScoreThreshold = &syNth
+
+var GetInternetEventInput = &s1ba2
+var GetInternetEventInput_EventId = &set7C
+
+var GetInternetEventOutput = &sOKop
+var GetInternetEventOutput_EventId = &shW1v
+var GetInternetEventOutput_EventArn = &sBqVw
+var GetInternetEventOutput_StartedAt = &sLBvT
+var GetInternetEventOutput_EndedAt = &sPGJu
+var GetInternetEventOutput_ClientLocation = &sPwod
+var GetInternetEventOutput_EventType = &svh0F
+var GetInternetEventOutput_EventStatus = &sPvux
+
+var GetMonitorInput = &sEJZV
+var GetMonitorInput_MonitorName = &sSUdG
+var GetMonitorInput_LinkedAccountId = &sd8ED
+
+var GetMonitorOutput = &sEp9A
+var GetMonitorOutput_MonitorName = &splSw
+var GetMonitorOutput_MonitorArn = &sMXD4
+var GetMonitorOutput_Resources = &s1cP4
+var GetMonitorOutput_Status = &seoe5
+var GetMonitorOutput_CreatedAt = &shVhw
+var GetMonitorOutput_ModifiedAt = &s2NEi
+var GetMonitorOutput_ProcessingStatus = &sk5l5
+var GetMonitorOutput_ProcessingStatusInfo = &s3hzS
+var GetMonitorOutput_Tags = &sQfJr
+var GetMonitorOutput_MaxCityNetworksToMonitor = &ssM91
+var GetMonitorOutput_InternetMeasurementsLogDelivery = &shnl5
+var GetMonitorOutput_TrafficPercentageToMonitor = &sz1IX
+var GetMonitorOutput_HealthEventsConfig = &sbHtt
+
+var GetQueryResultsInput = &sV0pi
+var GetQueryResultsInput_MonitorName = &ssddP
+var GetQueryResultsInput_QueryId = &sTLKs
+var GetQueryResultsInput_NextToken = &sAP7B
+var GetQueryResultsInput_MaxResults = &s5Wxs
+
+var GetQueryResultsOutput = &s8998
+var GetQueryResultsOutput_Fields = &s6cdI
+var GetQueryResultsOutput_Data = &sf4Yb
+var GetQueryResultsOutput_NextToken = &sG6T2
+
+var GetQueryStatusInput = &sWY0x
+var GetQueryStatusInput_MonitorName = &sK9tV
+var GetQueryStatusInput_QueryId = &spyoy
+
+var GetQueryStatusOutput = &sfka6
+var GetQueryStatusOutput_Status = &sZ4Dk
+
+var ListHealthEventsInput = &scvDk
+var ListHealthEventsInput_MonitorName = &syn0e
+var ListHealthEventsInput_StartTime = &s5KUp
+var ListHealthEventsInput_EndTime = &sfkQR
+var ListHealthEventsInput_NextToken = &skjpr
+var ListHealthEventsInput_MaxResults = &sH7HY
+var ListHealthEventsInput_EventStatus = &svUxj
+var ListHealthEventsInput_LinkedAccountId = &sMRWi
+
+var ListHealthEventsOutput = &sM2vt
+var ListHealthEventsOutput_HealthEvents = &sbrjs
+var ListHealthEventsOutput_NextToken = &s6D8B
+
+var ListInternetEventsInput = &sOaqJ
+var ListInternetEventsInput_NextToken = &smpq4
+var ListInternetEventsInput_MaxResults = &sDfTw
+var ListInternetEventsInput_StartTime = &s50Po
+var ListInternetEventsInput_EndTime = &scV6c
+var ListInternetEventsInput_EventStatus = &sp95X
+var ListInternetEventsInput_EventType = &sz1k2
+
+var ListInternetEventsOutput = &sUrIt
+var ListInternetEventsOutput_InternetEvents = &s5GR7
+var ListInternetEventsOutput_NextToken = &sQO6A
+
+var ListMonitorsInput = &sk5HB
+var ListMonitorsInput_NextToken = &sfwDX
+var ListMonitorsInput_MaxResults = &sDeMM
+var ListMonitorsInput_MonitorStatus = &sN7md
+var ListMonitorsInput_IncludeLinkedAccounts = &sE36U
+
+var ListMonitorsOutput = &sj4k1
+var ListMonitorsOutput_Monitors = &sfvYH
+var ListMonitorsOutput_NextToken = &s04nI
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceArn = &se0xn
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var StartQueryInput = &sFoJU
+var StartQueryInput_MonitorName = &sQ2ex
+var StartQueryInput_StartTime = &sw6b4
+var StartQueryInput_EndTime = &sg711
+var StartQueryInput_QueryType = &sCMUc
+var StartQueryInput_FilterParameters = &sATwV
+var StartQueryInput_LinkedAccountId = &sDODX
+
+var StartQueryOutput = &sm81r
+var StartQueryOutput_QueryId = &siytr
+
+var StopQueryInput = &sfKyv
+var StopQueryInput_MonitorName = &sUdOn
+var StopQueryInput_QueryId = &sm13R
+
+var StopQueryOutput = &sH9uQ
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceArn = &s1qS3
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceArn = &ssuQ9
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateMonitorInput = &sGCpH
+var UpdateMonitorInput_MonitorName = &slZTW
+var UpdateMonitorInput_ResourcesToAdd = &sNWV6
+var UpdateMonitorInput_ResourcesToRemove = &sgguv
+var UpdateMonitorInput_Status = &sI9q4
+var UpdateMonitorInput_ClientToken = &sL0vI
+var UpdateMonitorInput_MaxCityNetworksToMonitor = &sX1AQ
+var UpdateMonitorInput_InternetMeasurementsLogDelivery = &s6pNJ
+var UpdateMonitorInput_TrafficPercentageToMonitor = &sjOp2
+var UpdateMonitorInput_HealthEventsConfig = &sM6X2
+
+var UpdateMonitorOutput = &sKwk7
+var UpdateMonitorOutput_MonitorArn = &sOqPC
+var UpdateMonitorOutput_Status = &srBVH
+
+var InternetMonitor20210603 = &smithy.ServiceSchema{Schema: &sXCBV, Version: "2021-06-03"}

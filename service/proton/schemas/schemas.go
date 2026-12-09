@@ -7,4964 +7,4160 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAcceptEnvironmentAccountConnection                                    smithy.SchemaExtensions
-	eCancelComponentDeployment                                             smithy.SchemaExtensions
-	eCancelEnvironmentDeployment                                           smithy.SchemaExtensions
-	eCancelServiceInstanceDeployment                                       smithy.SchemaExtensions
-	eCancelServicePipelineDeployment                                       smithy.SchemaExtensions
-	eCreateComponent                                                       smithy.SchemaExtensions
-	eCreateEnvironment                                                     smithy.SchemaExtensions
-	eCreateEnvironmentAccountConnection                                    smithy.SchemaExtensions
-	eCreateEnvironmentTemplate                                             smithy.SchemaExtensions
-	eCreateEnvironmentTemplateVersion                                      smithy.SchemaExtensions
-	eCreateRepository                                                      smithy.SchemaExtensions
-	eCreateService                                                         smithy.SchemaExtensions
-	eCreateServiceInstance                                                 smithy.SchemaExtensions
-	eCreateServiceSyncConfig                                               smithy.SchemaExtensions
-	eCreateServiceTemplate                                                 smithy.SchemaExtensions
-	eCreateServiceTemplateVersion                                          smithy.SchemaExtensions
-	eCreateTemplateSyncConfig                                              smithy.SchemaExtensions
-	eDeleteComponent                                                       smithy.SchemaExtensions
-	eDeleteDeployment                                                      smithy.SchemaExtensions
-	eDeleteEnvironment                                                     smithy.SchemaExtensions
-	eDeleteEnvironmentAccountConnection                                    smithy.SchemaExtensions
-	eDeleteEnvironmentTemplate                                             smithy.SchemaExtensions
-	eDeleteEnvironmentTemplateVersion                                      smithy.SchemaExtensions
-	eDeleteRepository                                                      smithy.SchemaExtensions
-	eDeleteService                                                         smithy.SchemaExtensions
-	eDeleteServiceSyncConfig                                               smithy.SchemaExtensions
-	eDeleteServiceTemplate                                                 smithy.SchemaExtensions
-	eDeleteServiceTemplateVersion                                          smithy.SchemaExtensions
-	eDeleteTemplateSyncConfig                                              smithy.SchemaExtensions
-	eGetAccountSettings                                                    smithy.SchemaExtensions
-	eGetComponent                                                          smithy.SchemaExtensions
-	eGetDeployment                                                         smithy.SchemaExtensions
-	eGetEnvironment                                                        smithy.SchemaExtensions
-	eGetEnvironmentAccountConnection                                       smithy.SchemaExtensions
-	eGetEnvironmentTemplate                                                smithy.SchemaExtensions
-	eGetEnvironmentTemplateVersion                                         smithy.SchemaExtensions
-	eGetRepository                                                         smithy.SchemaExtensions
-	eGetRepositorySyncStatus                                               smithy.SchemaExtensions
-	eGetResourcesSummary                                                   smithy.SchemaExtensions
-	eGetService                                                            smithy.SchemaExtensions
-	eGetServiceInstance                                                    smithy.SchemaExtensions
-	eGetServiceInstanceSyncStatus                                          smithy.SchemaExtensions
-	eGetServiceSyncBlockerSummary                                          smithy.SchemaExtensions
-	eGetServiceSyncConfig                                                  smithy.SchemaExtensions
-	eGetServiceTemplate                                                    smithy.SchemaExtensions
-	eGetServiceTemplateVersion                                             smithy.SchemaExtensions
-	eGetTemplateSyncConfig                                                 smithy.SchemaExtensions
-	eGetTemplateSyncStatus                                                 smithy.SchemaExtensions
-	eListComponentOutputs                                                  smithy.SchemaExtensions
-	eListComponentProvisionedResources                                     smithy.SchemaExtensions
-	eListComponents                                                        smithy.SchemaExtensions
-	eListDeployments                                                       smithy.SchemaExtensions
-	eListEnvironmentAccountConnections                                     smithy.SchemaExtensions
-	eListEnvironmentOutputs                                                smithy.SchemaExtensions
-	eListEnvironmentProvisionedResources                                   smithy.SchemaExtensions
-	eListEnvironments                                                      smithy.SchemaExtensions
-	eListEnvironmentTemplates                                              smithy.SchemaExtensions
-	eListEnvironmentTemplateVersions                                       smithy.SchemaExtensions
-	eListRepositories                                                      smithy.SchemaExtensions
-	eListRepositorySyncDefinitions                                         smithy.SchemaExtensions
-	eListServiceInstanceOutputs                                            smithy.SchemaExtensions
-	eListServiceInstanceProvisionedResources                               smithy.SchemaExtensions
-	eListServiceInstances                                                  smithy.SchemaExtensions
-	eListServicePipelineOutputs                                            smithy.SchemaExtensions
-	eListServicePipelineProvisionedResources                               smithy.SchemaExtensions
-	eListServices                                                          smithy.SchemaExtensions
-	eListServiceTemplates                                                  smithy.SchemaExtensions
-	eListServiceTemplateVersions                                           smithy.SchemaExtensions
-	eListTagsForResource                                                   smithy.SchemaExtensions
-	eNotifyResourceDeploymentStatusChange                                  smithy.SchemaExtensions
-	eRejectEnvironmentAccountConnection                                    smithy.SchemaExtensions
-	eTagResource                                                           smithy.SchemaExtensions
-	eUntagResource                                                         smithy.SchemaExtensions
-	eUpdateAccountSettings                                                 smithy.SchemaExtensions
-	eUpdateComponent                                                       smithy.SchemaExtensions
-	eUpdateEnvironment                                                     smithy.SchemaExtensions
-	eUpdateEnvironmentAccountConnection                                    smithy.SchemaExtensions
-	eUpdateEnvironmentTemplate                                             smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateVersion                                      smithy.SchemaExtensions
-	eUpdateService                                                         smithy.SchemaExtensions
-	eUpdateServiceInstance                                                 smithy.SchemaExtensions
-	eUpdateServicePipeline                                                 smithy.SchemaExtensions
-	eUpdateServiceSyncBlocker                                              smithy.SchemaExtensions
-	eUpdateServiceSyncConfig                                               smithy.SchemaExtensions
-	eUpdateServiceTemplate                                                 smithy.SchemaExtensions
-	eUpdateServiceTemplateVersion                                          smithy.SchemaExtensions
-	eUpdateTemplateSyncConfig                                              smithy.SchemaExtensions
-	e_AwsProton20200720                                                    smithy.SchemaExtensions
-	eAccessDeniedException                                                 smithy.SchemaExtensions
-	eAccessDeniedException_message                                         smithy.SchemaExtensions
-	eAccountSettings                                                       smithy.SchemaExtensions
-	eAccountSettings_pipelineServiceRoleArn                                smithy.SchemaExtensions
-	eAccountSettings_pipelineProvisioningRepository                        smithy.SchemaExtensions
-	eAccountSettings_pipelineCodebuildRoleArn                              smithy.SchemaExtensions
-	e_Arn                                                                  smithy.SchemaExtensions
-	e_AwsAccountId                                                         smithy.SchemaExtensions
-	e_BlockerStatus                                                        smithy.SchemaExtensions
-	e_BlockerType                                                          smithy.SchemaExtensions
-	e_ClientToken                                                          smithy.SchemaExtensions
-	eCompatibleEnvironmentTemplate                                         smithy.SchemaExtensions
-	eCompatibleEnvironmentTemplate_templateName                            smithy.SchemaExtensions
-	eCompatibleEnvironmentTemplate_majorVersion                            smithy.SchemaExtensions
-	eCompatibleEnvironmentTemplateInput                                    smithy.SchemaExtensions
-	eCompatibleEnvironmentTemplateInput_templateName                       smithy.SchemaExtensions
-	eCompatibleEnvironmentTemplateInput_majorVersion                       smithy.SchemaExtensions
-	e_CompatibleEnvironmentTemplateInputList                               smithy.SchemaExtensions
-	e_CompatibleEnvironmentTemplateInputList_member                        smithy.SchemaExtensions
-	e_CompatibleEnvironmentTemplateList                                    smithy.SchemaExtensions
-	e_CompatibleEnvironmentTemplateList_member                             smithy.SchemaExtensions
-	eComponent                                                             smithy.SchemaExtensions
-	eComponent_name                                                        smithy.SchemaExtensions
-	eComponent_description                                                 smithy.SchemaExtensions
-	eComponent_arn                                                         smithy.SchemaExtensions
-	eComponent_environmentName                                             smithy.SchemaExtensions
-	eComponent_serviceName                                                 smithy.SchemaExtensions
-	eComponent_serviceInstanceName                                         smithy.SchemaExtensions
-	eComponent_createdAt                                                   smithy.SchemaExtensions
-	eComponent_lastModifiedAt                                              smithy.SchemaExtensions
-	eComponent_lastDeploymentAttemptedAt                                   smithy.SchemaExtensions
-	eComponent_lastDeploymentSucceededAt                                   smithy.SchemaExtensions
-	eComponent_deploymentStatus                                            smithy.SchemaExtensions
-	eComponent_deploymentStatusMessage                                     smithy.SchemaExtensions
-	eComponent_serviceSpec                                                 smithy.SchemaExtensions
-	eComponent_lastClientRequestToken                                      smithy.SchemaExtensions
-	eComponent_lastAttemptedDeploymentId                                   smithy.SchemaExtensions
-	eComponent_lastSucceededDeploymentId                                   smithy.SchemaExtensions
-	e_ComponentArn                                                         smithy.SchemaExtensions
-	e_ComponentDeploymentIdList                                            smithy.SchemaExtensions
-	e_ComponentDeploymentIdList_member                                     smithy.SchemaExtensions
-	e_ComponentDeploymentUpdateType                                        smithy.SchemaExtensions
-	eComponentState                                                        smithy.SchemaExtensions
-	eComponentState_serviceName                                            smithy.SchemaExtensions
-	eComponentState_serviceInstanceName                                    smithy.SchemaExtensions
-	eComponentState_serviceSpec                                            smithy.SchemaExtensions
-	eComponentState_templateFile                                           smithy.SchemaExtensions
-	eComponentSummary                                                      smithy.SchemaExtensions
-	eComponentSummary_name                                                 smithy.SchemaExtensions
-	eComponentSummary_arn                                                  smithy.SchemaExtensions
-	eComponentSummary_environmentName                                      smithy.SchemaExtensions
-	eComponentSummary_serviceName                                          smithy.SchemaExtensions
-	eComponentSummary_serviceInstanceName                                  smithy.SchemaExtensions
-	eComponentSummary_createdAt                                            smithy.SchemaExtensions
-	eComponentSummary_lastModifiedAt                                       smithy.SchemaExtensions
-	eComponentSummary_lastDeploymentAttemptedAt                            smithy.SchemaExtensions
-	eComponentSummary_lastDeploymentSucceededAt                            smithy.SchemaExtensions
-	eComponentSummary_deploymentStatus                                     smithy.SchemaExtensions
-	eComponentSummary_deploymentStatusMessage                              smithy.SchemaExtensions
-	eComponentSummary_lastAttemptedDeploymentId                            smithy.SchemaExtensions
-	eComponentSummary_lastSucceededDeploymentId                            smithy.SchemaExtensions
-	e_ComponentSummaryList                                                 smithy.SchemaExtensions
-	e_ComponentSummaryList_member                                          smithy.SchemaExtensions
-	eConflictException                                                     smithy.SchemaExtensions
-	eConflictException_message                                             smithy.SchemaExtensions
-	eCountsSummary                                                         smithy.SchemaExtensions
-	eCountsSummary_components                                              smithy.SchemaExtensions
-	eCountsSummary_environments                                            smithy.SchemaExtensions
-	eCountsSummary_environmentTemplates                                    smithy.SchemaExtensions
-	eCountsSummary_serviceInstances                                        smithy.SchemaExtensions
-	eCountsSummary_services                                                smithy.SchemaExtensions
-	eCountsSummary_serviceTemplates                                        smithy.SchemaExtensions
-	eCountsSummary_pipelines                                               smithy.SchemaExtensions
-	eDeployment                                                            smithy.SchemaExtensions
-	eDeployment_id                                                         smithy.SchemaExtensions
-	eDeployment_arn                                                        smithy.SchemaExtensions
-	eDeployment_targetArn                                                  smithy.SchemaExtensions
-	eDeployment_targetResourceCreatedAt                                    smithy.SchemaExtensions
-	eDeployment_targetResourceType                                         smithy.SchemaExtensions
-	eDeployment_environmentName                                            smithy.SchemaExtensions
-	eDeployment_serviceName                                                smithy.SchemaExtensions
-	eDeployment_serviceInstanceName                                        smithy.SchemaExtensions
-	eDeployment_componentName                                              smithy.SchemaExtensions
-	eDeployment_deploymentStatus                                           smithy.SchemaExtensions
-	eDeployment_deploymentStatusMessage                                    smithy.SchemaExtensions
-	eDeployment_createdAt                                                  smithy.SchemaExtensions
-	eDeployment_lastModifiedAt                                             smithy.SchemaExtensions
-	eDeployment_completedAt                                                smithy.SchemaExtensions
-	eDeployment_lastAttemptedDeploymentId                                  smithy.SchemaExtensions
-	eDeployment_lastSucceededDeploymentId                                  smithy.SchemaExtensions
-	eDeployment_initialState                                               smithy.SchemaExtensions
-	eDeployment_targetState                                                smithy.SchemaExtensions
-	e_DeploymentArn                                                        smithy.SchemaExtensions
-	e_DeploymentId                                                         smithy.SchemaExtensions
-	eDeploymentState                                                       smithy.SchemaExtensions
-	eDeploymentState_serviceInstance                                       smithy.SchemaExtensions
-	eDeploymentState_environment                                           smithy.SchemaExtensions
-	eDeploymentState_servicePipeline                                       smithy.SchemaExtensions
-	eDeploymentState_component                                             smithy.SchemaExtensions
-	e_DeploymentStatus                                                     smithy.SchemaExtensions
-	eDeploymentSummary                                                     smithy.SchemaExtensions
-	eDeploymentSummary_id                                                  smithy.SchemaExtensions
-	eDeploymentSummary_arn                                                 smithy.SchemaExtensions
-	eDeploymentSummary_targetArn                                           smithy.SchemaExtensions
-	eDeploymentSummary_targetResourceCreatedAt                             smithy.SchemaExtensions
-	eDeploymentSummary_targetResourceType                                  smithy.SchemaExtensions
-	eDeploymentSummary_createdAt                                           smithy.SchemaExtensions
-	eDeploymentSummary_lastModifiedAt                                      smithy.SchemaExtensions
-	eDeploymentSummary_completedAt                                         smithy.SchemaExtensions
-	eDeploymentSummary_environmentName                                     smithy.SchemaExtensions
-	eDeploymentSummary_serviceName                                         smithy.SchemaExtensions
-	eDeploymentSummary_serviceInstanceName                                 smithy.SchemaExtensions
-	eDeploymentSummary_componentName                                       smithy.SchemaExtensions
-	eDeploymentSummary_lastAttemptedDeploymentId                           smithy.SchemaExtensions
-	eDeploymentSummary_lastSucceededDeploymentId                           smithy.SchemaExtensions
-	eDeploymentSummary_deploymentStatus                                    smithy.SchemaExtensions
-	e_DeploymentSummaryList                                                smithy.SchemaExtensions
-	e_DeploymentSummaryList_member                                         smithy.SchemaExtensions
-	e_DeploymentTargetResourceType                                         smithy.SchemaExtensions
-	e_DeploymentUpdateType                                                 smithy.SchemaExtensions
-	e_Description                                                          smithy.SchemaExtensions
-	e_DisplayName                                                          smithy.SchemaExtensions
-	e_EmptyNextToken                                                       smithy.SchemaExtensions
-	eEnvironment                                                           smithy.SchemaExtensions
-	eEnvironment_name                                                      smithy.SchemaExtensions
-	eEnvironment_description                                               smithy.SchemaExtensions
-	eEnvironment_createdAt                                                 smithy.SchemaExtensions
-	eEnvironment_lastDeploymentAttemptedAt                                 smithy.SchemaExtensions
-	eEnvironment_lastDeploymentSucceededAt                                 smithy.SchemaExtensions
-	eEnvironment_arn                                                       smithy.SchemaExtensions
-	eEnvironment_templateName                                              smithy.SchemaExtensions
-	eEnvironment_templateMajorVersion                                      smithy.SchemaExtensions
-	eEnvironment_templateMinorVersion                                      smithy.SchemaExtensions
-	eEnvironment_deploymentStatus                                          smithy.SchemaExtensions
-	eEnvironment_deploymentStatusMessage                                   smithy.SchemaExtensions
-	eEnvironment_protonServiceRoleArn                                      smithy.SchemaExtensions
-	eEnvironment_environmentAccountConnectionId                            smithy.SchemaExtensions
-	eEnvironment_environmentAccountId                                      smithy.SchemaExtensions
-	eEnvironment_spec                                                      smithy.SchemaExtensions
-	eEnvironment_provisioning                                              smithy.SchemaExtensions
-	eEnvironment_provisioningRepository                                    smithy.SchemaExtensions
-	eEnvironment_componentRoleArn                                          smithy.SchemaExtensions
-	eEnvironment_codebuildRoleArn                                          smithy.SchemaExtensions
-	eEnvironment_lastAttemptedDeploymentId                                 smithy.SchemaExtensions
-	eEnvironment_lastSucceededDeploymentId                                 smithy.SchemaExtensions
-	eEnvironmentAccountConnection                                          smithy.SchemaExtensions
-	eEnvironmentAccountConnection_id                                       smithy.SchemaExtensions
-	eEnvironmentAccountConnection_arn                                      smithy.SchemaExtensions
-	eEnvironmentAccountConnection_managementAccountId                      smithy.SchemaExtensions
-	eEnvironmentAccountConnection_environmentAccountId                     smithy.SchemaExtensions
-	eEnvironmentAccountConnection_roleArn                                  smithy.SchemaExtensions
-	eEnvironmentAccountConnection_environmentName                          smithy.SchemaExtensions
-	eEnvironmentAccountConnection_requestedAt                              smithy.SchemaExtensions
-	eEnvironmentAccountConnection_lastModifiedAt                           smithy.SchemaExtensions
-	eEnvironmentAccountConnection_status                                   smithy.SchemaExtensions
-	eEnvironmentAccountConnection_componentRoleArn                         smithy.SchemaExtensions
-	eEnvironmentAccountConnection_codebuildRoleArn                         smithy.SchemaExtensions
-	e_EnvironmentAccountConnectionArn                                      smithy.SchemaExtensions
-	e_EnvironmentAccountConnectionId                                       smithy.SchemaExtensions
-	e_EnvironmentAccountConnectionRequesterAccountType                     smithy.SchemaExtensions
-	e_EnvironmentAccountConnectionStatus                                   smithy.SchemaExtensions
-	e_EnvironmentAccountConnectionStatusList                               smithy.SchemaExtensions
-	e_EnvironmentAccountConnectionStatusList_member                        smithy.SchemaExtensions
-	eEnvironmentAccountConnectionSummary                                   smithy.SchemaExtensions
-	eEnvironmentAccountConnectionSummary_id                                smithy.SchemaExtensions
-	eEnvironmentAccountConnectionSummary_arn                               smithy.SchemaExtensions
-	eEnvironmentAccountConnectionSummary_managementAccountId               smithy.SchemaExtensions
-	eEnvironmentAccountConnectionSummary_environmentAccountId              smithy.SchemaExtensions
-	eEnvironmentAccountConnectionSummary_roleArn                           smithy.SchemaExtensions
-	eEnvironmentAccountConnectionSummary_environmentName                   smithy.SchemaExtensions
-	eEnvironmentAccountConnectionSummary_requestedAt                       smithy.SchemaExtensions
-	eEnvironmentAccountConnectionSummary_lastModifiedAt                    smithy.SchemaExtensions
-	eEnvironmentAccountConnectionSummary_status                            smithy.SchemaExtensions
-	eEnvironmentAccountConnectionSummary_componentRoleArn                  smithy.SchemaExtensions
-	e_EnvironmentAccountConnectionSummaryList                              smithy.SchemaExtensions
-	e_EnvironmentAccountConnectionSummaryList_member                       smithy.SchemaExtensions
-	e_EnvironmentArn                                                       smithy.SchemaExtensions
-	eEnvironmentState                                                      smithy.SchemaExtensions
-	eEnvironmentState_spec                                                 smithy.SchemaExtensions
-	eEnvironmentState_templateName                                         smithy.SchemaExtensions
-	eEnvironmentState_templateMajorVersion                                 smithy.SchemaExtensions
-	eEnvironmentState_templateMinorVersion                                 smithy.SchemaExtensions
-	eEnvironmentSummary                                                    smithy.SchemaExtensions
-	eEnvironmentSummary_name                                               smithy.SchemaExtensions
-	eEnvironmentSummary_description                                        smithy.SchemaExtensions
-	eEnvironmentSummary_createdAt                                          smithy.SchemaExtensions
-	eEnvironmentSummary_lastDeploymentAttemptedAt                          smithy.SchemaExtensions
-	eEnvironmentSummary_lastDeploymentSucceededAt                          smithy.SchemaExtensions
-	eEnvironmentSummary_arn                                                smithy.SchemaExtensions
-	eEnvironmentSummary_templateName                                       smithy.SchemaExtensions
-	eEnvironmentSummary_templateMajorVersion                               smithy.SchemaExtensions
-	eEnvironmentSummary_templateMinorVersion                               smithy.SchemaExtensions
-	eEnvironmentSummary_deploymentStatus                                   smithy.SchemaExtensions
-	eEnvironmentSummary_deploymentStatusMessage                            smithy.SchemaExtensions
-	eEnvironmentSummary_protonServiceRoleArn                               smithy.SchemaExtensions
-	eEnvironmentSummary_environmentAccountConnectionId                     smithy.SchemaExtensions
-	eEnvironmentSummary_environmentAccountId                               smithy.SchemaExtensions
-	eEnvironmentSummary_provisioning                                       smithy.SchemaExtensions
-	eEnvironmentSummary_componentRoleArn                                   smithy.SchemaExtensions
-	eEnvironmentSummary_lastAttemptedDeploymentId                          smithy.SchemaExtensions
-	eEnvironmentSummary_lastSucceededDeploymentId                          smithy.SchemaExtensions
-	e_EnvironmentSummaryList                                               smithy.SchemaExtensions
-	e_EnvironmentSummaryList_member                                        smithy.SchemaExtensions
-	eEnvironmentTemplate                                                   smithy.SchemaExtensions
-	eEnvironmentTemplate_name                                              smithy.SchemaExtensions
-	eEnvironmentTemplate_arn                                               smithy.SchemaExtensions
-	eEnvironmentTemplate_createdAt                                         smithy.SchemaExtensions
-	eEnvironmentTemplate_lastModifiedAt                                    smithy.SchemaExtensions
-	eEnvironmentTemplate_displayName                                       smithy.SchemaExtensions
-	eEnvironmentTemplate_description                                       smithy.SchemaExtensions
-	eEnvironmentTemplate_recommendedVersion                                smithy.SchemaExtensions
-	eEnvironmentTemplate_encryptionKey                                     smithy.SchemaExtensions
-	eEnvironmentTemplate_provisioning                                      smithy.SchemaExtensions
-	e_EnvironmentTemplateArn                                               smithy.SchemaExtensions
-	eEnvironmentTemplateFilter                                             smithy.SchemaExtensions
-	eEnvironmentTemplateFilter_templateName                                smithy.SchemaExtensions
-	eEnvironmentTemplateFilter_majorVersion                                smithy.SchemaExtensions
-	e_EnvironmentTemplateFilterList                                        smithy.SchemaExtensions
-	e_EnvironmentTemplateFilterList_member                                 smithy.SchemaExtensions
-	eEnvironmentTemplateSummary                                            smithy.SchemaExtensions
-	eEnvironmentTemplateSummary_name                                       smithy.SchemaExtensions
-	eEnvironmentTemplateSummary_arn                                        smithy.SchemaExtensions
-	eEnvironmentTemplateSummary_createdAt                                  smithy.SchemaExtensions
-	eEnvironmentTemplateSummary_lastModifiedAt                             smithy.SchemaExtensions
-	eEnvironmentTemplateSummary_displayName                                smithy.SchemaExtensions
-	eEnvironmentTemplateSummary_description                                smithy.SchemaExtensions
-	eEnvironmentTemplateSummary_recommendedVersion                         smithy.SchemaExtensions
-	eEnvironmentTemplateSummary_provisioning                               smithy.SchemaExtensions
-	e_EnvironmentTemplateSummaryList                                       smithy.SchemaExtensions
-	e_EnvironmentTemplateSummaryList_member                                smithy.SchemaExtensions
-	eEnvironmentTemplateVersion                                            smithy.SchemaExtensions
-	eEnvironmentTemplateVersion_templateName                               smithy.SchemaExtensions
-	eEnvironmentTemplateVersion_majorVersion                               smithy.SchemaExtensions
-	eEnvironmentTemplateVersion_minorVersion                               smithy.SchemaExtensions
-	eEnvironmentTemplateVersion_recommendedMinorVersion                    smithy.SchemaExtensions
-	eEnvironmentTemplateVersion_status                                     smithy.SchemaExtensions
-	eEnvironmentTemplateVersion_statusMessage                              smithy.SchemaExtensions
-	eEnvironmentTemplateVersion_description                                smithy.SchemaExtensions
-	eEnvironmentTemplateVersion_arn                                        smithy.SchemaExtensions
-	eEnvironmentTemplateVersion_createdAt                                  smithy.SchemaExtensions
-	eEnvironmentTemplateVersion_lastModifiedAt                             smithy.SchemaExtensions
-	eEnvironmentTemplateVersion_schema                                     smithy.SchemaExtensions
-	e_EnvironmentTemplateVersionArn                                        smithy.SchemaExtensions
-	eEnvironmentTemplateVersionSummary                                     smithy.SchemaExtensions
-	eEnvironmentTemplateVersionSummary_templateName                        smithy.SchemaExtensions
-	eEnvironmentTemplateVersionSummary_majorVersion                        smithy.SchemaExtensions
-	eEnvironmentTemplateVersionSummary_minorVersion                        smithy.SchemaExtensions
-	eEnvironmentTemplateVersionSummary_recommendedMinorVersion             smithy.SchemaExtensions
-	eEnvironmentTemplateVersionSummary_status                              smithy.SchemaExtensions
-	eEnvironmentTemplateVersionSummary_statusMessage                       smithy.SchemaExtensions
-	eEnvironmentTemplateVersionSummary_description                         smithy.SchemaExtensions
-	eEnvironmentTemplateVersionSummary_arn                                 smithy.SchemaExtensions
-	eEnvironmentTemplateVersionSummary_createdAt                           smithy.SchemaExtensions
-	eEnvironmentTemplateVersionSummary_lastModifiedAt                      smithy.SchemaExtensions
-	e_EnvironmentTemplateVersionSummaryList                                smithy.SchemaExtensions
-	e_EnvironmentTemplateVersionSummaryList_member                         smithy.SchemaExtensions
-	e_ErrorMessage                                                         smithy.SchemaExtensions
-	e_FullTemplateVersionNumber                                            smithy.SchemaExtensions
-	e_GitBranchName                                                        smithy.SchemaExtensions
-	eInternalServerException                                               smithy.SchemaExtensions
-	eInternalServerException_message                                       smithy.SchemaExtensions
-	e_LatestSyncBlockers                                                   smithy.SchemaExtensions
-	e_LatestSyncBlockers_member                                            smithy.SchemaExtensions
-	eListServiceInstancesFilter                                            smithy.SchemaExtensions
-	eListServiceInstancesFilter_key                                        smithy.SchemaExtensions
-	eListServiceInstancesFilter_value                                      smithy.SchemaExtensions
-	e_ListServiceInstancesFilterBy                                         smithy.SchemaExtensions
-	e_ListServiceInstancesFilterList                                       smithy.SchemaExtensions
-	e_ListServiceInstancesFilterList_member                                smithy.SchemaExtensions
-	e_ListServiceInstancesFilterValue                                      smithy.SchemaExtensions
-	e_ListServiceInstancesSortBy                                           smithy.SchemaExtensions
-	e_MaxPageResults                                                       smithy.SchemaExtensions
-	e_NextToken                                                            smithy.SchemaExtensions
-	e_OpsFilePath                                                          smithy.SchemaExtensions
-	eOutput                                                                smithy.SchemaExtensions
-	eOutput_key                                                            smithy.SchemaExtensions
-	eOutput_valueString                                                    smithy.SchemaExtensions
-	e_OutputKey                                                            smithy.SchemaExtensions
-	e_OutputsList                                                          smithy.SchemaExtensions
-	e_OutputsList_member                                                   smithy.SchemaExtensions
-	e_OutputValueString                                                    smithy.SchemaExtensions
-	eProvisionedResource                                                   smithy.SchemaExtensions
-	eProvisionedResource_name                                              smithy.SchemaExtensions
-	eProvisionedResource_identifier                                        smithy.SchemaExtensions
-	eProvisionedResource_provisioningEngine                                smithy.SchemaExtensions
-	e_ProvisionedResourceEngine                                            smithy.SchemaExtensions
-	e_ProvisionedResourceIdentifier                                        smithy.SchemaExtensions
-	e_ProvisionedResourceList                                              smithy.SchemaExtensions
-	e_ProvisionedResourceList_member                                       smithy.SchemaExtensions
-	e_ProvisionedResourceName                                              smithy.SchemaExtensions
-	e_Provisioning                                                         smithy.SchemaExtensions
-	eRepository                                                            smithy.SchemaExtensions
-	eRepository_arn                                                        smithy.SchemaExtensions
-	eRepository_provider                                                   smithy.SchemaExtensions
-	eRepository_name                                                       smithy.SchemaExtensions
-	eRepository_connectionArn                                              smithy.SchemaExtensions
-	eRepository_encryptionKey                                              smithy.SchemaExtensions
-	e_RepositoryArn                                                        smithy.SchemaExtensions
-	eRepositoryBranch                                                      smithy.SchemaExtensions
-	eRepositoryBranch_arn                                                  smithy.SchemaExtensions
-	eRepositoryBranch_provider                                             smithy.SchemaExtensions
-	eRepositoryBranch_name                                                 smithy.SchemaExtensions
-	eRepositoryBranch_branch                                               smithy.SchemaExtensions
-	eRepositoryBranchInput                                                 smithy.SchemaExtensions
-	eRepositoryBranchInput_provider                                        smithy.SchemaExtensions
-	eRepositoryBranchInput_name                                            smithy.SchemaExtensions
-	eRepositoryBranchInput_branch                                          smithy.SchemaExtensions
-	e_RepositoryId                                                         smithy.SchemaExtensions
-	e_RepositoryName                                                       smithy.SchemaExtensions
-	e_RepositoryProvider                                                   smithy.SchemaExtensions
-	eRepositorySummary                                                     smithy.SchemaExtensions
-	eRepositorySummary_arn                                                 smithy.SchemaExtensions
-	eRepositorySummary_provider                                            smithy.SchemaExtensions
-	eRepositorySummary_name                                                smithy.SchemaExtensions
-	eRepositorySummary_connectionArn                                       smithy.SchemaExtensions
-	e_RepositorySummaryList                                                smithy.SchemaExtensions
-	e_RepositorySummaryList_member                                         smithy.SchemaExtensions
-	eRepositorySyncAttempt                                                 smithy.SchemaExtensions
-	eRepositorySyncAttempt_startedAt                                       smithy.SchemaExtensions
-	eRepositorySyncAttempt_status                                          smithy.SchemaExtensions
-	eRepositorySyncAttempt_events                                          smithy.SchemaExtensions
-	eRepositorySyncDefinition                                              smithy.SchemaExtensions
-	eRepositorySyncDefinition_target                                       smithy.SchemaExtensions
-	eRepositorySyncDefinition_parent                                       smithy.SchemaExtensions
-	eRepositorySyncDefinition_branch                                       smithy.SchemaExtensions
-	eRepositorySyncDefinition_directory                                    smithy.SchemaExtensions
-	e_RepositorySyncDefinitionList                                         smithy.SchemaExtensions
-	e_RepositorySyncDefinitionList_member                                  smithy.SchemaExtensions
-	eRepositorySyncEvent                                                   smithy.SchemaExtensions
-	eRepositorySyncEvent_type                                              smithy.SchemaExtensions
-	eRepositorySyncEvent_externalId                                        smithy.SchemaExtensions
-	eRepositorySyncEvent_time                                              smithy.SchemaExtensions
-	eRepositorySyncEvent_event                                             smithy.SchemaExtensions
-	e_RepositorySyncEvents                                                 smithy.SchemaExtensions
-	e_RepositorySyncEvents_member                                          smithy.SchemaExtensions
-	e_RepositorySyncStatus                                                 smithy.SchemaExtensions
-	eResourceCountsSummary                                                 smithy.SchemaExtensions
-	eResourceCountsSummary_total                                           smithy.SchemaExtensions
-	eResourceCountsSummary_failed                                          smithy.SchemaExtensions
-	eResourceCountsSummary_upToDate                                        smithy.SchemaExtensions
-	eResourceCountsSummary_behindMajor                                     smithy.SchemaExtensions
-	eResourceCountsSummary_behindMinor                                     smithy.SchemaExtensions
-	e_ResourceDeploymentStatus                                             smithy.SchemaExtensions
-	e_ResourceName                                                         smithy.SchemaExtensions
-	e_ResourceNameOrEmpty                                                  smithy.SchemaExtensions
-	eResourceNotFoundException                                             smithy.SchemaExtensions
-	eResourceNotFoundException_message                                     smithy.SchemaExtensions
-	eResourceSyncAttempt                                                   smithy.SchemaExtensions
-	eResourceSyncAttempt_initialRevision                                   smithy.SchemaExtensions
-	eResourceSyncAttempt_targetRevision                                    smithy.SchemaExtensions
-	eResourceSyncAttempt_target                                            smithy.SchemaExtensions
-	eResourceSyncAttempt_startedAt                                         smithy.SchemaExtensions
-	eResourceSyncAttempt_status                                            smithy.SchemaExtensions
-	eResourceSyncAttempt_events                                            smithy.SchemaExtensions
-	eResourceSyncEvent                                                     smithy.SchemaExtensions
-	eResourceSyncEvent_type                                                smithy.SchemaExtensions
-	eResourceSyncEvent_externalId                                          smithy.SchemaExtensions
-	eResourceSyncEvent_time                                                smithy.SchemaExtensions
-	eResourceSyncEvent_event                                               smithy.SchemaExtensions
-	e_ResourceSyncEvents                                                   smithy.SchemaExtensions
-	e_ResourceSyncEvents_member                                            smithy.SchemaExtensions
-	e_ResourceSyncStatus                                                   smithy.SchemaExtensions
-	eRevision                                                              smithy.SchemaExtensions
-	eRevision_repositoryName                                               smithy.SchemaExtensions
-	eRevision_repositoryProvider                                           smithy.SchemaExtensions
-	eRevision_sha                                                          smithy.SchemaExtensions
-	eRevision_directory                                                    smithy.SchemaExtensions
-	eRevision_branch                                                       smithy.SchemaExtensions
-	e_RoleArn                                                              smithy.SchemaExtensions
-	e_RoleArnOrEmptyString                                                 smithy.SchemaExtensions
-	e_S3Bucket                                                             smithy.SchemaExtensions
-	e_S3Key                                                                smithy.SchemaExtensions
-	eS3ObjectSource                                                        smithy.SchemaExtensions
-	eS3ObjectSource_bucket                                                 smithy.SchemaExtensions
-	eS3ObjectSource_key                                                    smithy.SchemaExtensions
-	eService                                                               smithy.SchemaExtensions
-	eService_name                                                          smithy.SchemaExtensions
-	eService_description                                                   smithy.SchemaExtensions
-	eService_arn                                                           smithy.SchemaExtensions
-	eService_templateName                                                  smithy.SchemaExtensions
-	eService_createdAt                                                     smithy.SchemaExtensions
-	eService_lastModifiedAt                                                smithy.SchemaExtensions
-	eService_status                                                        smithy.SchemaExtensions
-	eService_statusMessage                                                 smithy.SchemaExtensions
-	eService_spec                                                          smithy.SchemaExtensions
-	eService_pipeline                                                      smithy.SchemaExtensions
-	eService_repositoryConnectionArn                                       smithy.SchemaExtensions
-	eService_repositoryId                                                  smithy.SchemaExtensions
-	eService_branchName                                                    smithy.SchemaExtensions
-	e_ServiceArn                                                           smithy.SchemaExtensions
-	eServiceInstance                                                       smithy.SchemaExtensions
-	eServiceInstance_name                                                  smithy.SchemaExtensions
-	eServiceInstance_arn                                                   smithy.SchemaExtensions
-	eServiceInstance_createdAt                                             smithy.SchemaExtensions
-	eServiceInstance_lastDeploymentAttemptedAt                             smithy.SchemaExtensions
-	eServiceInstance_lastDeploymentSucceededAt                             smithy.SchemaExtensions
-	eServiceInstance_serviceName                                           smithy.SchemaExtensions
-	eServiceInstance_environmentName                                       smithy.SchemaExtensions
-	eServiceInstance_templateName                                          smithy.SchemaExtensions
-	eServiceInstance_templateMajorVersion                                  smithy.SchemaExtensions
-	eServiceInstance_templateMinorVersion                                  smithy.SchemaExtensions
-	eServiceInstance_deploymentStatus                                      smithy.SchemaExtensions
-	eServiceInstance_deploymentStatusMessage                               smithy.SchemaExtensions
-	eServiceInstance_spec                                                  smithy.SchemaExtensions
-	eServiceInstance_lastClientRequestToken                                smithy.SchemaExtensions
-	eServiceInstance_lastAttemptedDeploymentId                             smithy.SchemaExtensions
-	eServiceInstance_lastSucceededDeploymentId                             smithy.SchemaExtensions
-	e_ServiceInstanceArn                                                   smithy.SchemaExtensions
-	eServiceInstanceState                                                  smithy.SchemaExtensions
-	eServiceInstanceState_spec                                             smithy.SchemaExtensions
-	eServiceInstanceState_templateName                                     smithy.SchemaExtensions
-	eServiceInstanceState_templateMajorVersion                             smithy.SchemaExtensions
-	eServiceInstanceState_templateMinorVersion                             smithy.SchemaExtensions
-	eServiceInstanceState_lastSuccessfulComponentDeploymentIds             smithy.SchemaExtensions
-	eServiceInstanceState_lastSuccessfulEnvironmentDeploymentId            smithy.SchemaExtensions
-	eServiceInstanceState_lastSuccessfulServicePipelineDeploymentId        smithy.SchemaExtensions
-	eServiceInstanceSummary                                                smithy.SchemaExtensions
-	eServiceInstanceSummary_name                                           smithy.SchemaExtensions
-	eServiceInstanceSummary_arn                                            smithy.SchemaExtensions
-	eServiceInstanceSummary_createdAt                                      smithy.SchemaExtensions
-	eServiceInstanceSummary_lastDeploymentAttemptedAt                      smithy.SchemaExtensions
-	eServiceInstanceSummary_lastDeploymentSucceededAt                      smithy.SchemaExtensions
-	eServiceInstanceSummary_serviceName                                    smithy.SchemaExtensions
-	eServiceInstanceSummary_environmentName                                smithy.SchemaExtensions
-	eServiceInstanceSummary_templateName                                   smithy.SchemaExtensions
-	eServiceInstanceSummary_templateMajorVersion                           smithy.SchemaExtensions
-	eServiceInstanceSummary_templateMinorVersion                           smithy.SchemaExtensions
-	eServiceInstanceSummary_deploymentStatus                               smithy.SchemaExtensions
-	eServiceInstanceSummary_deploymentStatusMessage                        smithy.SchemaExtensions
-	eServiceInstanceSummary_lastAttemptedDeploymentId                      smithy.SchemaExtensions
-	eServiceInstanceSummary_lastSucceededDeploymentId                      smithy.SchemaExtensions
-	e_ServiceInstanceSummaryList                                           smithy.SchemaExtensions
-	e_ServiceInstanceSummaryList_member                                    smithy.SchemaExtensions
-	eServicePipeline                                                       smithy.SchemaExtensions
-	eServicePipeline_arn                                                   smithy.SchemaExtensions
-	eServicePipeline_createdAt                                             smithy.SchemaExtensions
-	eServicePipeline_lastDeploymentAttemptedAt                             smithy.SchemaExtensions
-	eServicePipeline_lastDeploymentSucceededAt                             smithy.SchemaExtensions
-	eServicePipeline_templateName                                          smithy.SchemaExtensions
-	eServicePipeline_templateMajorVersion                                  smithy.SchemaExtensions
-	eServicePipeline_templateMinorVersion                                  smithy.SchemaExtensions
-	eServicePipeline_deploymentStatus                                      smithy.SchemaExtensions
-	eServicePipeline_deploymentStatusMessage                               smithy.SchemaExtensions
-	eServicePipeline_spec                                                  smithy.SchemaExtensions
-	eServicePipeline_lastAttemptedDeploymentId                             smithy.SchemaExtensions
-	eServicePipeline_lastSucceededDeploymentId                             smithy.SchemaExtensions
-	eServicePipelineState                                                  smithy.SchemaExtensions
-	eServicePipelineState_spec                                             smithy.SchemaExtensions
-	eServicePipelineState_templateName                                     smithy.SchemaExtensions
-	eServicePipelineState_templateMajorVersion                             smithy.SchemaExtensions
-	eServicePipelineState_templateMinorVersion                             smithy.SchemaExtensions
-	eServiceQuotaExceededException                                         smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                                 smithy.SchemaExtensions
-	e_ServiceStatus                                                        smithy.SchemaExtensions
-	eServiceSummary                                                        smithy.SchemaExtensions
-	eServiceSummary_name                                                   smithy.SchemaExtensions
-	eServiceSummary_description                                            smithy.SchemaExtensions
-	eServiceSummary_arn                                                    smithy.SchemaExtensions
-	eServiceSummary_templateName                                           smithy.SchemaExtensions
-	eServiceSummary_createdAt                                              smithy.SchemaExtensions
-	eServiceSummary_lastModifiedAt                                         smithy.SchemaExtensions
-	eServiceSummary_status                                                 smithy.SchemaExtensions
-	eServiceSummary_statusMessage                                          smithy.SchemaExtensions
-	e_ServiceSummaryList                                                   smithy.SchemaExtensions
-	e_ServiceSummaryList_member                                            smithy.SchemaExtensions
-	eServiceSyncBlockerSummary                                             smithy.SchemaExtensions
-	eServiceSyncBlockerSummary_serviceName                                 smithy.SchemaExtensions
-	eServiceSyncBlockerSummary_serviceInstanceName                         smithy.SchemaExtensions
-	eServiceSyncBlockerSummary_latestBlockers                              smithy.SchemaExtensions
-	eServiceSyncConfig                                                     smithy.SchemaExtensions
-	eServiceSyncConfig_serviceName                                         smithy.SchemaExtensions
-	eServiceSyncConfig_repositoryProvider                                  smithy.SchemaExtensions
-	eServiceSyncConfig_repositoryName                                      smithy.SchemaExtensions
-	eServiceSyncConfig_branch                                              smithy.SchemaExtensions
-	eServiceSyncConfig_filePath                                            smithy.SchemaExtensions
-	eServiceTemplate                                                       smithy.SchemaExtensions
-	eServiceTemplate_name                                                  smithy.SchemaExtensions
-	eServiceTemplate_arn                                                   smithy.SchemaExtensions
-	eServiceTemplate_createdAt                                             smithy.SchemaExtensions
-	eServiceTemplate_lastModifiedAt                                        smithy.SchemaExtensions
-	eServiceTemplate_displayName                                           smithy.SchemaExtensions
-	eServiceTemplate_description                                           smithy.SchemaExtensions
-	eServiceTemplate_recommendedVersion                                    smithy.SchemaExtensions
-	eServiceTemplate_encryptionKey                                         smithy.SchemaExtensions
-	eServiceTemplate_pipelineProvisioning                                  smithy.SchemaExtensions
-	e_ServiceTemplateArn                                                   smithy.SchemaExtensions
-	eServiceTemplateSummary                                                smithy.SchemaExtensions
-	eServiceTemplateSummary_name                                           smithy.SchemaExtensions
-	eServiceTemplateSummary_arn                                            smithy.SchemaExtensions
-	eServiceTemplateSummary_createdAt                                      smithy.SchemaExtensions
-	eServiceTemplateSummary_lastModifiedAt                                 smithy.SchemaExtensions
-	eServiceTemplateSummary_displayName                                    smithy.SchemaExtensions
-	eServiceTemplateSummary_description                                    smithy.SchemaExtensions
-	eServiceTemplateSummary_recommendedVersion                             smithy.SchemaExtensions
-	eServiceTemplateSummary_pipelineProvisioning                           smithy.SchemaExtensions
-	e_ServiceTemplateSummaryList                                           smithy.SchemaExtensions
-	e_ServiceTemplateSummaryList_member                                    smithy.SchemaExtensions
-	e_ServiceTemplateSupportedComponentSourceInputList                     smithy.SchemaExtensions
-	e_ServiceTemplateSupportedComponentSourceInputList_member              smithy.SchemaExtensions
-	e_ServiceTemplateSupportedComponentSourceType                          smithy.SchemaExtensions
-	eServiceTemplateVersion                                                smithy.SchemaExtensions
-	eServiceTemplateVersion_templateName                                   smithy.SchemaExtensions
-	eServiceTemplateVersion_majorVersion                                   smithy.SchemaExtensions
-	eServiceTemplateVersion_minorVersion                                   smithy.SchemaExtensions
-	eServiceTemplateVersion_recommendedMinorVersion                        smithy.SchemaExtensions
-	eServiceTemplateVersion_status                                         smithy.SchemaExtensions
-	eServiceTemplateVersion_statusMessage                                  smithy.SchemaExtensions
-	eServiceTemplateVersion_description                                    smithy.SchemaExtensions
-	eServiceTemplateVersion_arn                                            smithy.SchemaExtensions
-	eServiceTemplateVersion_createdAt                                      smithy.SchemaExtensions
-	eServiceTemplateVersion_lastModifiedAt                                 smithy.SchemaExtensions
-	eServiceTemplateVersion_compatibleEnvironmentTemplates                 smithy.SchemaExtensions
-	eServiceTemplateVersion_schema                                         smithy.SchemaExtensions
-	eServiceTemplateVersion_supportedComponentSources                      smithy.SchemaExtensions
-	e_ServiceTemplateVersionArn                                            smithy.SchemaExtensions
-	eServiceTemplateVersionSummary                                         smithy.SchemaExtensions
-	eServiceTemplateVersionSummary_templateName                            smithy.SchemaExtensions
-	eServiceTemplateVersionSummary_majorVersion                            smithy.SchemaExtensions
-	eServiceTemplateVersionSummary_minorVersion                            smithy.SchemaExtensions
-	eServiceTemplateVersionSummary_recommendedMinorVersion                 smithy.SchemaExtensions
-	eServiceTemplateVersionSummary_status                                  smithy.SchemaExtensions
-	eServiceTemplateVersionSummary_statusMessage                           smithy.SchemaExtensions
-	eServiceTemplateVersionSummary_description                             smithy.SchemaExtensions
-	eServiceTemplateVersionSummary_arn                                     smithy.SchemaExtensions
-	eServiceTemplateVersionSummary_createdAt                               smithy.SchemaExtensions
-	eServiceTemplateVersionSummary_lastModifiedAt                          smithy.SchemaExtensions
-	e_ServiceTemplateVersionSummaryList                                    smithy.SchemaExtensions
-	e_ServiceTemplateVersionSummaryList_member                             smithy.SchemaExtensions
-	e_SHA                                                                  smithy.SchemaExtensions
-	e_SortOrder                                                            smithy.SchemaExtensions
-	e_SpecContents                                                         smithy.SchemaExtensions
-	e_StatusMessage                                                        smithy.SchemaExtensions
-	e_Subdirectory                                                         smithy.SchemaExtensions
-	eSyncBlocker                                                           smithy.SchemaExtensions
-	eSyncBlocker_id                                                        smithy.SchemaExtensions
-	eSyncBlocker_type                                                      smithy.SchemaExtensions
-	eSyncBlocker_status                                                    smithy.SchemaExtensions
-	eSyncBlocker_createdReason                                             smithy.SchemaExtensions
-	eSyncBlocker_createdAt                                                 smithy.SchemaExtensions
-	eSyncBlocker_contexts                                                  smithy.SchemaExtensions
-	eSyncBlocker_resolvedReason                                            smithy.SchemaExtensions
-	eSyncBlocker_resolvedAt                                                smithy.SchemaExtensions
-	eSyncBlockerContext                                                    smithy.SchemaExtensions
-	eSyncBlockerContext_key                                                smithy.SchemaExtensions
-	eSyncBlockerContext_value                                              smithy.SchemaExtensions
-	e_SyncBlockerContexts                                                  smithy.SchemaExtensions
-	e_SyncBlockerContexts_member                                           smithy.SchemaExtensions
-	e_SyncType                                                             smithy.SchemaExtensions
-	eTag                                                                   smithy.SchemaExtensions
-	eTag_key                                                               smithy.SchemaExtensions
-	eTag_value                                                             smithy.SchemaExtensions
-	e_TagKey                                                               smithy.SchemaExtensions
-	e_TagKeyList                                                           smithy.SchemaExtensions
-	e_TagKeyList_member                                                    smithy.SchemaExtensions
-	e_TagList                                                              smithy.SchemaExtensions
-	e_TagList_member                                                       smithy.SchemaExtensions
-	e_TagValue                                                             smithy.SchemaExtensions
-	e_TemplateFileContents                                                 smithy.SchemaExtensions
-	e_TemplateManifestContents                                             smithy.SchemaExtensions
-	e_TemplateSchema                                                       smithy.SchemaExtensions
-	eTemplateSyncConfig                                                    smithy.SchemaExtensions
-	eTemplateSyncConfig_templateName                                       smithy.SchemaExtensions
-	eTemplateSyncConfig_templateType                                       smithy.SchemaExtensions
-	eTemplateSyncConfig_repositoryProvider                                 smithy.SchemaExtensions
-	eTemplateSyncConfig_repositoryName                                     smithy.SchemaExtensions
-	eTemplateSyncConfig_branch                                             smithy.SchemaExtensions
-	eTemplateSyncConfig_subdirectory                                       smithy.SchemaExtensions
-	e_TemplateType                                                         smithy.SchemaExtensions
-	e_TemplateVersionPart                                                  smithy.SchemaExtensions
-	eTemplateVersionSourceInput                                            smithy.SchemaExtensions
-	eTemplateVersionSourceInput_s3                                         smithy.SchemaExtensions
-	e_TemplateVersionStatus                                                smithy.SchemaExtensions
-	eThrottlingException                                                   smithy.SchemaExtensions
-	eThrottlingException_message                                           smithy.SchemaExtensions
-	eValidationException                                                   smithy.SchemaExtensions
-	eValidationException_message                                           smithy.SchemaExtensions
-	eAcceptEnvironmentAccountConnectionInput                               smithy.SchemaExtensions
-	eAcceptEnvironmentAccountConnectionInput_id                            smithy.SchemaExtensions
-	eAcceptEnvironmentAccountConnectionOutput                              smithy.SchemaExtensions
-	eAcceptEnvironmentAccountConnectionOutput_environmentAccountConnection smithy.SchemaExtensions
-	eCancelComponentDeploymentInput                                        smithy.SchemaExtensions
-	eCancelComponentDeploymentInput_componentName                          smithy.SchemaExtensions
-	eCancelComponentDeploymentOutput                                       smithy.SchemaExtensions
-	eCancelComponentDeploymentOutput_component                             smithy.SchemaExtensions
-	eCancelEnvironmentDeploymentInput                                      smithy.SchemaExtensions
-	eCancelEnvironmentDeploymentInput_environmentName                      smithy.SchemaExtensions
-	eCancelEnvironmentDeploymentOutput                                     smithy.SchemaExtensions
-	eCancelEnvironmentDeploymentOutput_environment                         smithy.SchemaExtensions
-	eCancelServiceInstanceDeploymentInput                                  smithy.SchemaExtensions
-	eCancelServiceInstanceDeploymentInput_serviceInstanceName              smithy.SchemaExtensions
-	eCancelServiceInstanceDeploymentInput_serviceName                      smithy.SchemaExtensions
-	eCancelServiceInstanceDeploymentOutput                                 smithy.SchemaExtensions
-	eCancelServiceInstanceDeploymentOutput_serviceInstance                 smithy.SchemaExtensions
-	eCancelServicePipelineDeploymentInput                                  smithy.SchemaExtensions
-	eCancelServicePipelineDeploymentInput_serviceName                      smithy.SchemaExtensions
-	eCancelServicePipelineDeploymentOutput                                 smithy.SchemaExtensions
-	eCancelServicePipelineDeploymentOutput_pipeline                        smithy.SchemaExtensions
-	eCreateComponentInput                                                  smithy.SchemaExtensions
-	eCreateComponentInput_name                                             smithy.SchemaExtensions
-	eCreateComponentInput_description                                      smithy.SchemaExtensions
-	eCreateComponentInput_serviceName                                      smithy.SchemaExtensions
-	eCreateComponentInput_serviceInstanceName                              smithy.SchemaExtensions
-	eCreateComponentInput_environmentName                                  smithy.SchemaExtensions
-	eCreateComponentInput_templateFile                                     smithy.SchemaExtensions
-	eCreateComponentInput_manifest                                         smithy.SchemaExtensions
-	eCreateComponentInput_serviceSpec                                      smithy.SchemaExtensions
-	eCreateComponentInput_tags                                             smithy.SchemaExtensions
-	eCreateComponentInput_clientToken                                      smithy.SchemaExtensions
-	eCreateComponentOutput                                                 smithy.SchemaExtensions
-	eCreateComponentOutput_component                                       smithy.SchemaExtensions
-	eCreateEnvironmentAccountConnectionInput                               smithy.SchemaExtensions
-	eCreateEnvironmentAccountConnectionInput_clientToken                   smithy.SchemaExtensions
-	eCreateEnvironmentAccountConnectionInput_managementAccountId           smithy.SchemaExtensions
-	eCreateEnvironmentAccountConnectionInput_roleArn                       smithy.SchemaExtensions
-	eCreateEnvironmentAccountConnectionInput_environmentName               smithy.SchemaExtensions
-	eCreateEnvironmentAccountConnectionInput_tags                          smithy.SchemaExtensions
-	eCreateEnvironmentAccountConnectionInput_componentRoleArn              smithy.SchemaExtensions
-	eCreateEnvironmentAccountConnectionInput_codebuildRoleArn              smithy.SchemaExtensions
-	eCreateEnvironmentAccountConnectionOutput                              smithy.SchemaExtensions
-	eCreateEnvironmentAccountConnectionOutput_environmentAccountConnection smithy.SchemaExtensions
-	eCreateEnvironmentInput                                                smithy.SchemaExtensions
-	eCreateEnvironmentInput_name                                           smithy.SchemaExtensions
-	eCreateEnvironmentInput_templateName                                   smithy.SchemaExtensions
-	eCreateEnvironmentInput_templateMajorVersion                           smithy.SchemaExtensions
-	eCreateEnvironmentInput_templateMinorVersion                           smithy.SchemaExtensions
-	eCreateEnvironmentInput_description                                    smithy.SchemaExtensions
-	eCreateEnvironmentInput_spec                                           smithy.SchemaExtensions
-	eCreateEnvironmentInput_protonServiceRoleArn                           smithy.SchemaExtensions
-	eCreateEnvironmentInput_environmentAccountConnectionId                 smithy.SchemaExtensions
-	eCreateEnvironmentInput_tags                                           smithy.SchemaExtensions
-	eCreateEnvironmentInput_provisioningRepository                         smithy.SchemaExtensions
-	eCreateEnvironmentInput_componentRoleArn                               smithy.SchemaExtensions
-	eCreateEnvironmentInput_codebuildRoleArn                               smithy.SchemaExtensions
-	eCreateEnvironmentOutput                                               smithy.SchemaExtensions
-	eCreateEnvironmentOutput_environment                                   smithy.SchemaExtensions
-	eCreateEnvironmentTemplateInput                                        smithy.SchemaExtensions
-	eCreateEnvironmentTemplateInput_name                                   smithy.SchemaExtensions
-	eCreateEnvironmentTemplateInput_displayName                            smithy.SchemaExtensions
-	eCreateEnvironmentTemplateInput_description                            smithy.SchemaExtensions
-	eCreateEnvironmentTemplateInput_encryptionKey                          smithy.SchemaExtensions
-	eCreateEnvironmentTemplateInput_provisioning                           smithy.SchemaExtensions
-	eCreateEnvironmentTemplateInput_tags                                   smithy.SchemaExtensions
-	eCreateEnvironmentTemplateOutput                                       smithy.SchemaExtensions
-	eCreateEnvironmentTemplateOutput_environmentTemplate                   smithy.SchemaExtensions
-	eCreateEnvironmentTemplateVersionInput                                 smithy.SchemaExtensions
-	eCreateEnvironmentTemplateVersionInput_clientToken                     smithy.SchemaExtensions
-	eCreateEnvironmentTemplateVersionInput_templateName                    smithy.SchemaExtensions
-	eCreateEnvironmentTemplateVersionInput_description                     smithy.SchemaExtensions
-	eCreateEnvironmentTemplateVersionInput_majorVersion                    smithy.SchemaExtensions
-	eCreateEnvironmentTemplateVersionInput_source                          smithy.SchemaExtensions
-	eCreateEnvironmentTemplateVersionInput_tags                            smithy.SchemaExtensions
-	eCreateEnvironmentTemplateVersionOutput                                smithy.SchemaExtensions
-	eCreateEnvironmentTemplateVersionOutput_environmentTemplateVersion     smithy.SchemaExtensions
-	eCreateRepositoryInput                                                 smithy.SchemaExtensions
-	eCreateRepositoryInput_provider                                        smithy.SchemaExtensions
-	eCreateRepositoryInput_name                                            smithy.SchemaExtensions
-	eCreateRepositoryInput_connectionArn                                   smithy.SchemaExtensions
-	eCreateRepositoryInput_encryptionKey                                   smithy.SchemaExtensions
-	eCreateRepositoryInput_tags                                            smithy.SchemaExtensions
-	eCreateRepositoryOutput                                                smithy.SchemaExtensions
-	eCreateRepositoryOutput_repository                                     smithy.SchemaExtensions
-	eCreateServiceInput                                                    smithy.SchemaExtensions
-	eCreateServiceInput_name                                               smithy.SchemaExtensions
-	eCreateServiceInput_description                                        smithy.SchemaExtensions
-	eCreateServiceInput_templateName                                       smithy.SchemaExtensions
-	eCreateServiceInput_templateMajorVersion                               smithy.SchemaExtensions
-	eCreateServiceInput_templateMinorVersion                               smithy.SchemaExtensions
-	eCreateServiceInput_spec                                               smithy.SchemaExtensions
-	eCreateServiceInput_repositoryConnectionArn                            smithy.SchemaExtensions
-	eCreateServiceInput_repositoryId                                       smithy.SchemaExtensions
-	eCreateServiceInput_branchName                                         smithy.SchemaExtensions
-	eCreateServiceInput_tags                                               smithy.SchemaExtensions
-	eCreateServiceInstanceInput                                            smithy.SchemaExtensions
-	eCreateServiceInstanceInput_name                                       smithy.SchemaExtensions
-	eCreateServiceInstanceInput_serviceName                                smithy.SchemaExtensions
-	eCreateServiceInstanceInput_spec                                       smithy.SchemaExtensions
-	eCreateServiceInstanceInput_templateMajorVersion                       smithy.SchemaExtensions
-	eCreateServiceInstanceInput_templateMinorVersion                       smithy.SchemaExtensions
-	eCreateServiceInstanceInput_tags                                       smithy.SchemaExtensions
-	eCreateServiceInstanceInput_clientToken                                smithy.SchemaExtensions
-	eCreateServiceInstanceOutput                                           smithy.SchemaExtensions
-	eCreateServiceInstanceOutput_serviceInstance                           smithy.SchemaExtensions
-	eCreateServiceOutput                                                   smithy.SchemaExtensions
-	eCreateServiceOutput_service                                           smithy.SchemaExtensions
-	eCreateServiceSyncConfigInput                                          smithy.SchemaExtensions
-	eCreateServiceSyncConfigInput_serviceName                              smithy.SchemaExtensions
-	eCreateServiceSyncConfigInput_repositoryProvider                       smithy.SchemaExtensions
-	eCreateServiceSyncConfigInput_repositoryName                           smithy.SchemaExtensions
-	eCreateServiceSyncConfigInput_branch                                   smithy.SchemaExtensions
-	eCreateServiceSyncConfigInput_filePath                                 smithy.SchemaExtensions
-	eCreateServiceSyncConfigOutput                                         smithy.SchemaExtensions
-	eCreateServiceSyncConfigOutput_serviceSyncConfig                       smithy.SchemaExtensions
-	eCreateServiceTemplateInput                                            smithy.SchemaExtensions
-	eCreateServiceTemplateInput_name                                       smithy.SchemaExtensions
-	eCreateServiceTemplateInput_displayName                                smithy.SchemaExtensions
-	eCreateServiceTemplateInput_description                                smithy.SchemaExtensions
-	eCreateServiceTemplateInput_encryptionKey                              smithy.SchemaExtensions
-	eCreateServiceTemplateInput_pipelineProvisioning                       smithy.SchemaExtensions
-	eCreateServiceTemplateInput_tags                                       smithy.SchemaExtensions
-	eCreateServiceTemplateOutput                                           smithy.SchemaExtensions
-	eCreateServiceTemplateOutput_serviceTemplate                           smithy.SchemaExtensions
-	eCreateServiceTemplateVersionInput                                     smithy.SchemaExtensions
-	eCreateServiceTemplateVersionInput_clientToken                         smithy.SchemaExtensions
-	eCreateServiceTemplateVersionInput_templateName                        smithy.SchemaExtensions
-	eCreateServiceTemplateVersionInput_description                         smithy.SchemaExtensions
-	eCreateServiceTemplateVersionInput_majorVersion                        smithy.SchemaExtensions
-	eCreateServiceTemplateVersionInput_source                              smithy.SchemaExtensions
-	eCreateServiceTemplateVersionInput_compatibleEnvironmentTemplates      smithy.SchemaExtensions
-	eCreateServiceTemplateVersionInput_tags                                smithy.SchemaExtensions
-	eCreateServiceTemplateVersionInput_supportedComponentSources           smithy.SchemaExtensions
-	eCreateServiceTemplateVersionOutput                                    smithy.SchemaExtensions
-	eCreateServiceTemplateVersionOutput_serviceTemplateVersion             smithy.SchemaExtensions
-	eCreateTemplateSyncConfigInput                                         smithy.SchemaExtensions
-	eCreateTemplateSyncConfigInput_templateName                            smithy.SchemaExtensions
-	eCreateTemplateSyncConfigInput_templateType                            smithy.SchemaExtensions
-	eCreateTemplateSyncConfigInput_repositoryProvider                      smithy.SchemaExtensions
-	eCreateTemplateSyncConfigInput_repositoryName                          smithy.SchemaExtensions
-	eCreateTemplateSyncConfigInput_branch                                  smithy.SchemaExtensions
-	eCreateTemplateSyncConfigInput_subdirectory                            smithy.SchemaExtensions
-	eCreateTemplateSyncConfigOutput                                        smithy.SchemaExtensions
-	eCreateTemplateSyncConfigOutput_templateSyncConfig                     smithy.SchemaExtensions
-	eDeleteComponentInput                                                  smithy.SchemaExtensions
-	eDeleteComponentInput_name                                             smithy.SchemaExtensions
-	eDeleteComponentOutput                                                 smithy.SchemaExtensions
-	eDeleteComponentOutput_component                                       smithy.SchemaExtensions
-	eDeleteDeploymentInput                                                 smithy.SchemaExtensions
-	eDeleteDeploymentInput_id                                              smithy.SchemaExtensions
-	eDeleteDeploymentOutput                                                smithy.SchemaExtensions
-	eDeleteDeploymentOutput_deployment                                     smithy.SchemaExtensions
-	eDeleteEnvironmentAccountConnectionInput                               smithy.SchemaExtensions
-	eDeleteEnvironmentAccountConnectionInput_id                            smithy.SchemaExtensions
-	eDeleteEnvironmentAccountConnectionOutput                              smithy.SchemaExtensions
-	eDeleteEnvironmentAccountConnectionOutput_environmentAccountConnection smithy.SchemaExtensions
-	eDeleteEnvironmentInput                                                smithy.SchemaExtensions
-	eDeleteEnvironmentInput_name                                           smithy.SchemaExtensions
-	eDeleteEnvironmentOutput                                               smithy.SchemaExtensions
-	eDeleteEnvironmentOutput_environment                                   smithy.SchemaExtensions
-	eDeleteEnvironmentTemplateInput                                        smithy.SchemaExtensions
-	eDeleteEnvironmentTemplateInput_name                                   smithy.SchemaExtensions
-	eDeleteEnvironmentTemplateOutput                                       smithy.SchemaExtensions
-	eDeleteEnvironmentTemplateOutput_environmentTemplate                   smithy.SchemaExtensions
-	eDeleteEnvironmentTemplateVersionInput                                 smithy.SchemaExtensions
-	eDeleteEnvironmentTemplateVersionInput_templateName                    smithy.SchemaExtensions
-	eDeleteEnvironmentTemplateVersionInput_majorVersion                    smithy.SchemaExtensions
-	eDeleteEnvironmentTemplateVersionInput_minorVersion                    smithy.SchemaExtensions
-	eDeleteEnvironmentTemplateVersionOutput                                smithy.SchemaExtensions
-	eDeleteEnvironmentTemplateVersionOutput_environmentTemplateVersion     smithy.SchemaExtensions
-	eDeleteRepositoryInput                                                 smithy.SchemaExtensions
-	eDeleteRepositoryInput_provider                                        smithy.SchemaExtensions
-	eDeleteRepositoryInput_name                                            smithy.SchemaExtensions
-	eDeleteRepositoryOutput                                                smithy.SchemaExtensions
-	eDeleteRepositoryOutput_repository                                     smithy.SchemaExtensions
-	eDeleteServiceInput                                                    smithy.SchemaExtensions
-	eDeleteServiceInput_name                                               smithy.SchemaExtensions
-	eDeleteServiceOutput                                                   smithy.SchemaExtensions
-	eDeleteServiceOutput_service                                           smithy.SchemaExtensions
-	eDeleteServiceSyncConfigInput                                          smithy.SchemaExtensions
-	eDeleteServiceSyncConfigInput_serviceName                              smithy.SchemaExtensions
-	eDeleteServiceSyncConfigOutput                                         smithy.SchemaExtensions
-	eDeleteServiceSyncConfigOutput_serviceSyncConfig                       smithy.SchemaExtensions
-	eDeleteServiceTemplateInput                                            smithy.SchemaExtensions
-	eDeleteServiceTemplateInput_name                                       smithy.SchemaExtensions
-	eDeleteServiceTemplateOutput                                           smithy.SchemaExtensions
-	eDeleteServiceTemplateOutput_serviceTemplate                           smithy.SchemaExtensions
-	eDeleteServiceTemplateVersionInput                                     smithy.SchemaExtensions
-	eDeleteServiceTemplateVersionInput_templateName                        smithy.SchemaExtensions
-	eDeleteServiceTemplateVersionInput_majorVersion                        smithy.SchemaExtensions
-	eDeleteServiceTemplateVersionInput_minorVersion                        smithy.SchemaExtensions
-	eDeleteServiceTemplateVersionOutput                                    smithy.SchemaExtensions
-	eDeleteServiceTemplateVersionOutput_serviceTemplateVersion             smithy.SchemaExtensions
-	eDeleteTemplateSyncConfigInput                                         smithy.SchemaExtensions
-	eDeleteTemplateSyncConfigInput_templateName                            smithy.SchemaExtensions
-	eDeleteTemplateSyncConfigInput_templateType                            smithy.SchemaExtensions
-	eDeleteTemplateSyncConfigOutput                                        smithy.SchemaExtensions
-	eDeleteTemplateSyncConfigOutput_templateSyncConfig                     smithy.SchemaExtensions
-	eGetAccountSettingsInput                                               smithy.SchemaExtensions
-	eGetAccountSettingsOutput                                              smithy.SchemaExtensions
-	eGetAccountSettingsOutput_accountSettings                              smithy.SchemaExtensions
-	eGetComponentInput                                                     smithy.SchemaExtensions
-	eGetComponentInput_name                                                smithy.SchemaExtensions
-	eGetComponentOutput                                                    smithy.SchemaExtensions
-	eGetComponentOutput_component                                          smithy.SchemaExtensions
-	eGetDeploymentInput                                                    smithy.SchemaExtensions
-	eGetDeploymentInput_id                                                 smithy.SchemaExtensions
-	eGetDeploymentInput_environmentName                                    smithy.SchemaExtensions
-	eGetDeploymentInput_serviceName                                        smithy.SchemaExtensions
-	eGetDeploymentInput_serviceInstanceName                                smithy.SchemaExtensions
-	eGetDeploymentInput_componentName                                      smithy.SchemaExtensions
-	eGetDeploymentOutput                                                   smithy.SchemaExtensions
-	eGetDeploymentOutput_deployment                                        smithy.SchemaExtensions
-	eGetEnvironmentAccountConnectionInput                                  smithy.SchemaExtensions
-	eGetEnvironmentAccountConnectionInput_id                               smithy.SchemaExtensions
-	eGetEnvironmentAccountConnectionOutput                                 smithy.SchemaExtensions
-	eGetEnvironmentAccountConnectionOutput_environmentAccountConnection    smithy.SchemaExtensions
-	eGetEnvironmentInput                                                   smithy.SchemaExtensions
-	eGetEnvironmentInput_name                                              smithy.SchemaExtensions
-	eGetEnvironmentOutput                                                  smithy.SchemaExtensions
-	eGetEnvironmentOutput_environment                                      smithy.SchemaExtensions
-	eGetEnvironmentTemplateInput                                           smithy.SchemaExtensions
-	eGetEnvironmentTemplateInput_name                                      smithy.SchemaExtensions
-	eGetEnvironmentTemplateOutput                                          smithy.SchemaExtensions
-	eGetEnvironmentTemplateOutput_environmentTemplate                      smithy.SchemaExtensions
-	eGetEnvironmentTemplateVersionInput                                    smithy.SchemaExtensions
-	eGetEnvironmentTemplateVersionInput_templateName                       smithy.SchemaExtensions
-	eGetEnvironmentTemplateVersionInput_majorVersion                       smithy.SchemaExtensions
-	eGetEnvironmentTemplateVersionInput_minorVersion                       smithy.SchemaExtensions
-	eGetEnvironmentTemplateVersionOutput                                   smithy.SchemaExtensions
-	eGetEnvironmentTemplateVersionOutput_environmentTemplateVersion        smithy.SchemaExtensions
-	eGetRepositoryInput                                                    smithy.SchemaExtensions
-	eGetRepositoryInput_provider                                           smithy.SchemaExtensions
-	eGetRepositoryInput_name                                               smithy.SchemaExtensions
-	eGetRepositoryOutput                                                   smithy.SchemaExtensions
-	eGetRepositoryOutput_repository                                        smithy.SchemaExtensions
-	eGetRepositorySyncStatusInput                                          smithy.SchemaExtensions
-	eGetRepositorySyncStatusInput_repositoryName                           smithy.SchemaExtensions
-	eGetRepositorySyncStatusInput_repositoryProvider                       smithy.SchemaExtensions
-	eGetRepositorySyncStatusInput_branch                                   smithy.SchemaExtensions
-	eGetRepositorySyncStatusInput_syncType                                 smithy.SchemaExtensions
-	eGetRepositorySyncStatusOutput                                         smithy.SchemaExtensions
-	eGetRepositorySyncStatusOutput_latestSync                              smithy.SchemaExtensions
-	eGetResourcesSummaryInput                                              smithy.SchemaExtensions
-	eGetResourcesSummaryOutput                                             smithy.SchemaExtensions
-	eGetResourcesSummaryOutput_counts                                      smithy.SchemaExtensions
-	eGetServiceInput                                                       smithy.SchemaExtensions
-	eGetServiceInput_name                                                  smithy.SchemaExtensions
-	eGetServiceInstanceInput                                               smithy.SchemaExtensions
-	eGetServiceInstanceInput_name                                          smithy.SchemaExtensions
-	eGetServiceInstanceInput_serviceName                                   smithy.SchemaExtensions
-	eGetServiceInstanceOutput                                              smithy.SchemaExtensions
-	eGetServiceInstanceOutput_serviceInstance                              smithy.SchemaExtensions
-	eGetServiceInstanceSyncStatusInput                                     smithy.SchemaExtensions
-	eGetServiceInstanceSyncStatusInput_serviceName                         smithy.SchemaExtensions
-	eGetServiceInstanceSyncStatusInput_serviceInstanceName                 smithy.SchemaExtensions
-	eGetServiceInstanceSyncStatusOutput                                    smithy.SchemaExtensions
-	eGetServiceInstanceSyncStatusOutput_latestSync                         smithy.SchemaExtensions
-	eGetServiceInstanceSyncStatusOutput_latestSuccessfulSync               smithy.SchemaExtensions
-	eGetServiceInstanceSyncStatusOutput_desiredState                       smithy.SchemaExtensions
-	eGetServiceOutput                                                      smithy.SchemaExtensions
-	eGetServiceOutput_service                                              smithy.SchemaExtensions
-	eGetServiceSyncBlockerSummaryInput                                     smithy.SchemaExtensions
-	eGetServiceSyncBlockerSummaryInput_serviceName                         smithy.SchemaExtensions
-	eGetServiceSyncBlockerSummaryInput_serviceInstanceName                 smithy.SchemaExtensions
-	eGetServiceSyncBlockerSummaryOutput                                    smithy.SchemaExtensions
-	eGetServiceSyncBlockerSummaryOutput_serviceSyncBlockerSummary          smithy.SchemaExtensions
-	eGetServiceSyncConfigInput                                             smithy.SchemaExtensions
-	eGetServiceSyncConfigInput_serviceName                                 smithy.SchemaExtensions
-	eGetServiceSyncConfigOutput                                            smithy.SchemaExtensions
-	eGetServiceSyncConfigOutput_serviceSyncConfig                          smithy.SchemaExtensions
-	eGetServiceTemplateInput                                               smithy.SchemaExtensions
-	eGetServiceTemplateInput_name                                          smithy.SchemaExtensions
-	eGetServiceTemplateOutput                                              smithy.SchemaExtensions
-	eGetServiceTemplateOutput_serviceTemplate                              smithy.SchemaExtensions
-	eGetServiceTemplateVersionInput                                        smithy.SchemaExtensions
-	eGetServiceTemplateVersionInput_templateName                           smithy.SchemaExtensions
-	eGetServiceTemplateVersionInput_majorVersion                           smithy.SchemaExtensions
-	eGetServiceTemplateVersionInput_minorVersion                           smithy.SchemaExtensions
-	eGetServiceTemplateVersionOutput                                       smithy.SchemaExtensions
-	eGetServiceTemplateVersionOutput_serviceTemplateVersion                smithy.SchemaExtensions
-	eGetTemplateSyncConfigInput                                            smithy.SchemaExtensions
-	eGetTemplateSyncConfigInput_templateName                               smithy.SchemaExtensions
-	eGetTemplateSyncConfigInput_templateType                               smithy.SchemaExtensions
-	eGetTemplateSyncConfigOutput                                           smithy.SchemaExtensions
-	eGetTemplateSyncConfigOutput_templateSyncConfig                        smithy.SchemaExtensions
-	eGetTemplateSyncStatusInput                                            smithy.SchemaExtensions
-	eGetTemplateSyncStatusInput_templateName                               smithy.SchemaExtensions
-	eGetTemplateSyncStatusInput_templateType                               smithy.SchemaExtensions
-	eGetTemplateSyncStatusInput_templateVersion                            smithy.SchemaExtensions
-	eGetTemplateSyncStatusOutput                                           smithy.SchemaExtensions
-	eGetTemplateSyncStatusOutput_latestSync                                smithy.SchemaExtensions
-	eGetTemplateSyncStatusOutput_latestSuccessfulSync                      smithy.SchemaExtensions
-	eGetTemplateSyncStatusOutput_desiredState                              smithy.SchemaExtensions
-	eListComponentOutputsInput                                             smithy.SchemaExtensions
-	eListComponentOutputsInput_componentName                               smithy.SchemaExtensions
-	eListComponentOutputsInput_nextToken                                   smithy.SchemaExtensions
-	eListComponentOutputsInput_deploymentId                                smithy.SchemaExtensions
-	eListComponentOutputsOutput                                            smithy.SchemaExtensions
-	eListComponentOutputsOutput_nextToken                                  smithy.SchemaExtensions
-	eListComponentOutputsOutput_outputs                                    smithy.SchemaExtensions
-	eListComponentProvisionedResourcesInput                                smithy.SchemaExtensions
-	eListComponentProvisionedResourcesInput_componentName                  smithy.SchemaExtensions
-	eListComponentProvisionedResourcesInput_nextToken                      smithy.SchemaExtensions
-	eListComponentProvisionedResourcesOutput                               smithy.SchemaExtensions
-	eListComponentProvisionedResourcesOutput_nextToken                     smithy.SchemaExtensions
-	eListComponentProvisionedResourcesOutput_provisionedResources          smithy.SchemaExtensions
-	eListComponentsInput                                                   smithy.SchemaExtensions
-	eListComponentsInput_nextToken                                         smithy.SchemaExtensions
-	eListComponentsInput_environmentName                                   smithy.SchemaExtensions
-	eListComponentsInput_serviceName                                       smithy.SchemaExtensions
-	eListComponentsInput_serviceInstanceName                               smithy.SchemaExtensions
-	eListComponentsInput_maxResults                                        smithy.SchemaExtensions
-	eListComponentsOutput                                                  smithy.SchemaExtensions
-	eListComponentsOutput_nextToken                                        smithy.SchemaExtensions
-	eListComponentsOutput_components                                       smithy.SchemaExtensions
-	eListDeploymentsInput                                                  smithy.SchemaExtensions
-	eListDeploymentsInput_nextToken                                        smithy.SchemaExtensions
-	eListDeploymentsInput_environmentName                                  smithy.SchemaExtensions
-	eListDeploymentsInput_serviceName                                      smithy.SchemaExtensions
-	eListDeploymentsInput_serviceInstanceName                              smithy.SchemaExtensions
-	eListDeploymentsInput_componentName                                    smithy.SchemaExtensions
-	eListDeploymentsInput_maxResults                                       smithy.SchemaExtensions
-	eListDeploymentsOutput                                                 smithy.SchemaExtensions
-	eListDeploymentsOutput_nextToken                                       smithy.SchemaExtensions
-	eListDeploymentsOutput_deployments                                     smithy.SchemaExtensions
-	eListEnvironmentAccountConnectionsInput                                smithy.SchemaExtensions
-	eListEnvironmentAccountConnectionsInput_requestedBy                    smithy.SchemaExtensions
-	eListEnvironmentAccountConnectionsInput_environmentName                smithy.SchemaExtensions
-	eListEnvironmentAccountConnectionsInput_statuses                       smithy.SchemaExtensions
-	eListEnvironmentAccountConnectionsInput_nextToken                      smithy.SchemaExtensions
-	eListEnvironmentAccountConnectionsInput_maxResults                     smithy.SchemaExtensions
-	eListEnvironmentAccountConnectionsOutput                               smithy.SchemaExtensions
-	eListEnvironmentAccountConnectionsOutput_environmentAccountConnections smithy.SchemaExtensions
-	eListEnvironmentAccountConnectionsOutput_nextToken                     smithy.SchemaExtensions
-	eListEnvironmentOutputsInput                                           smithy.SchemaExtensions
-	eListEnvironmentOutputsInput_environmentName                           smithy.SchemaExtensions
-	eListEnvironmentOutputsInput_nextToken                                 smithy.SchemaExtensions
-	eListEnvironmentOutputsInput_deploymentId                              smithy.SchemaExtensions
-	eListEnvironmentOutputsOutput                                          smithy.SchemaExtensions
-	eListEnvironmentOutputsOutput_nextToken                                smithy.SchemaExtensions
-	eListEnvironmentOutputsOutput_outputs                                  smithy.SchemaExtensions
-	eListEnvironmentProvisionedResourcesInput                              smithy.SchemaExtensions
-	eListEnvironmentProvisionedResourcesInput_environmentName              smithy.SchemaExtensions
-	eListEnvironmentProvisionedResourcesInput_nextToken                    smithy.SchemaExtensions
-	eListEnvironmentProvisionedResourcesOutput                             smithy.SchemaExtensions
-	eListEnvironmentProvisionedResourcesOutput_nextToken                   smithy.SchemaExtensions
-	eListEnvironmentProvisionedResourcesOutput_provisionedResources        smithy.SchemaExtensions
-	eListEnvironmentsInput                                                 smithy.SchemaExtensions
-	eListEnvironmentsInput_nextToken                                       smithy.SchemaExtensions
-	eListEnvironmentsInput_maxResults                                      smithy.SchemaExtensions
-	eListEnvironmentsInput_environmentTemplates                            smithy.SchemaExtensions
-	eListEnvironmentsOutput                                                smithy.SchemaExtensions
-	eListEnvironmentsOutput_nextToken                                      smithy.SchemaExtensions
-	eListEnvironmentsOutput_environments                                   smithy.SchemaExtensions
-	eListEnvironmentTemplatesInput                                         smithy.SchemaExtensions
-	eListEnvironmentTemplatesInput_nextToken                               smithy.SchemaExtensions
-	eListEnvironmentTemplatesInput_maxResults                              smithy.SchemaExtensions
-	eListEnvironmentTemplatesOutput                                        smithy.SchemaExtensions
-	eListEnvironmentTemplatesOutput_nextToken                              smithy.SchemaExtensions
-	eListEnvironmentTemplatesOutput_templates                              smithy.SchemaExtensions
-	eListEnvironmentTemplateVersionsInput                                  smithy.SchemaExtensions
-	eListEnvironmentTemplateVersionsInput_nextToken                        smithy.SchemaExtensions
-	eListEnvironmentTemplateVersionsInput_maxResults                       smithy.SchemaExtensions
-	eListEnvironmentTemplateVersionsInput_templateName                     smithy.SchemaExtensions
-	eListEnvironmentTemplateVersionsInput_majorVersion                     smithy.SchemaExtensions
-	eListEnvironmentTemplateVersionsOutput                                 smithy.SchemaExtensions
-	eListEnvironmentTemplateVersionsOutput_nextToken                       smithy.SchemaExtensions
-	eListEnvironmentTemplateVersionsOutput_templateVersions                smithy.SchemaExtensions
-	eListRepositoriesInput                                                 smithy.SchemaExtensions
-	eListRepositoriesInput_nextToken                                       smithy.SchemaExtensions
-	eListRepositoriesInput_maxResults                                      smithy.SchemaExtensions
-	eListRepositoriesOutput                                                smithy.SchemaExtensions
-	eListRepositoriesOutput_nextToken                                      smithy.SchemaExtensions
-	eListRepositoriesOutput_repositories                                   smithy.SchemaExtensions
-	eListRepositorySyncDefinitionsInput                                    smithy.SchemaExtensions
-	eListRepositorySyncDefinitionsInput_repositoryName                     smithy.SchemaExtensions
-	eListRepositorySyncDefinitionsInput_repositoryProvider                 smithy.SchemaExtensions
-	eListRepositorySyncDefinitionsInput_syncType                           smithy.SchemaExtensions
-	eListRepositorySyncDefinitionsInput_nextToken                          smithy.SchemaExtensions
-	eListRepositorySyncDefinitionsOutput                                   smithy.SchemaExtensions
-	eListRepositorySyncDefinitionsOutput_nextToken                         smithy.SchemaExtensions
-	eListRepositorySyncDefinitionsOutput_syncDefinitions                   smithy.SchemaExtensions
-	eListServiceInstanceOutputsInput                                       smithy.SchemaExtensions
-	eListServiceInstanceOutputsInput_serviceInstanceName                   smithy.SchemaExtensions
-	eListServiceInstanceOutputsInput_serviceName                           smithy.SchemaExtensions
-	eListServiceInstanceOutputsInput_nextToken                             smithy.SchemaExtensions
-	eListServiceInstanceOutputsInput_deploymentId                          smithy.SchemaExtensions
-	eListServiceInstanceOutputsOutput                                      smithy.SchemaExtensions
-	eListServiceInstanceOutputsOutput_nextToken                            smithy.SchemaExtensions
-	eListServiceInstanceOutputsOutput_outputs                              smithy.SchemaExtensions
-	eListServiceInstanceProvisionedResourcesInput                          smithy.SchemaExtensions
-	eListServiceInstanceProvisionedResourcesInput_serviceName              smithy.SchemaExtensions
-	eListServiceInstanceProvisionedResourcesInput_serviceInstanceName      smithy.SchemaExtensions
-	eListServiceInstanceProvisionedResourcesInput_nextToken                smithy.SchemaExtensions
-	eListServiceInstanceProvisionedResourcesOutput                         smithy.SchemaExtensions
-	eListServiceInstanceProvisionedResourcesOutput_nextToken               smithy.SchemaExtensions
-	eListServiceInstanceProvisionedResourcesOutput_provisionedResources    smithy.SchemaExtensions
-	eListServiceInstancesInput                                             smithy.SchemaExtensions
-	eListServiceInstancesInput_serviceName                                 smithy.SchemaExtensions
-	eListServiceInstancesInput_nextToken                                   smithy.SchemaExtensions
-	eListServiceInstancesInput_maxResults                                  smithy.SchemaExtensions
-	eListServiceInstancesInput_filters                                     smithy.SchemaExtensions
-	eListServiceInstancesInput_sortBy                                      smithy.SchemaExtensions
-	eListServiceInstancesInput_sortOrder                                   smithy.SchemaExtensions
-	eListServiceInstancesOutput                                            smithy.SchemaExtensions
-	eListServiceInstancesOutput_nextToken                                  smithy.SchemaExtensions
-	eListServiceInstancesOutput_serviceInstances                           smithy.SchemaExtensions
-	eListServicePipelineOutputsInput                                       smithy.SchemaExtensions
-	eListServicePipelineOutputsInput_serviceName                           smithy.SchemaExtensions
-	eListServicePipelineOutputsInput_nextToken                             smithy.SchemaExtensions
-	eListServicePipelineOutputsInput_deploymentId                          smithy.SchemaExtensions
-	eListServicePipelineOutputsOutput                                      smithy.SchemaExtensions
-	eListServicePipelineOutputsOutput_nextToken                            smithy.SchemaExtensions
-	eListServicePipelineOutputsOutput_outputs                              smithy.SchemaExtensions
-	eListServicePipelineProvisionedResourcesInput                          smithy.SchemaExtensions
-	eListServicePipelineProvisionedResourcesInput_serviceName              smithy.SchemaExtensions
-	eListServicePipelineProvisionedResourcesInput_nextToken                smithy.SchemaExtensions
-	eListServicePipelineProvisionedResourcesOutput                         smithy.SchemaExtensions
-	eListServicePipelineProvisionedResourcesOutput_nextToken               smithy.SchemaExtensions
-	eListServicePipelineProvisionedResourcesOutput_provisionedResources    smithy.SchemaExtensions
-	eListServicesInput                                                     smithy.SchemaExtensions
-	eListServicesInput_nextToken                                           smithy.SchemaExtensions
-	eListServicesInput_maxResults                                          smithy.SchemaExtensions
-	eListServicesOutput                                                    smithy.SchemaExtensions
-	eListServicesOutput_nextToken                                          smithy.SchemaExtensions
-	eListServicesOutput_services                                           smithy.SchemaExtensions
-	eListServiceTemplatesInput                                             smithy.SchemaExtensions
-	eListServiceTemplatesInput_nextToken                                   smithy.SchemaExtensions
-	eListServiceTemplatesInput_maxResults                                  smithy.SchemaExtensions
-	eListServiceTemplatesOutput                                            smithy.SchemaExtensions
-	eListServiceTemplatesOutput_nextToken                                  smithy.SchemaExtensions
-	eListServiceTemplatesOutput_templates                                  smithy.SchemaExtensions
-	eListServiceTemplateVersionsInput                                      smithy.SchemaExtensions
-	eListServiceTemplateVersionsInput_nextToken                            smithy.SchemaExtensions
-	eListServiceTemplateVersionsInput_maxResults                           smithy.SchemaExtensions
-	eListServiceTemplateVersionsInput_templateName                         smithy.SchemaExtensions
-	eListServiceTemplateVersionsInput_majorVersion                         smithy.SchemaExtensions
-	eListServiceTemplateVersionsOutput                                     smithy.SchemaExtensions
-	eListServiceTemplateVersionsOutput_nextToken                           smithy.SchemaExtensions
-	eListServiceTemplateVersionsOutput_templateVersions                    smithy.SchemaExtensions
-	eListTagsForResourceInput                                              smithy.SchemaExtensions
-	eListTagsForResourceInput_resourceArn                                  smithy.SchemaExtensions
-	eListTagsForResourceInput_nextToken                                    smithy.SchemaExtensions
-	eListTagsForResourceInput_maxResults                                   smithy.SchemaExtensions
-	eListTagsForResourceOutput                                             smithy.SchemaExtensions
-	eListTagsForResourceOutput_tags                                        smithy.SchemaExtensions
-	eListTagsForResourceOutput_nextToken                                   smithy.SchemaExtensions
-	eNotifyResourceDeploymentStatusChangeInput                             smithy.SchemaExtensions
-	eNotifyResourceDeploymentStatusChangeInput_resourceArn                 smithy.SchemaExtensions
-	eNotifyResourceDeploymentStatusChangeInput_status                      smithy.SchemaExtensions
-	eNotifyResourceDeploymentStatusChangeInput_outputs                     smithy.SchemaExtensions
-	eNotifyResourceDeploymentStatusChangeInput_deploymentId                smithy.SchemaExtensions
-	eNotifyResourceDeploymentStatusChangeInput_statusMessage               smithy.SchemaExtensions
-	eNotifyResourceDeploymentStatusChangeOutput                            smithy.SchemaExtensions
-	eRejectEnvironmentAccountConnectionInput                               smithy.SchemaExtensions
-	eRejectEnvironmentAccountConnectionInput_id                            smithy.SchemaExtensions
-	eRejectEnvironmentAccountConnectionOutput                              smithy.SchemaExtensions
-	eRejectEnvironmentAccountConnectionOutput_environmentAccountConnection smithy.SchemaExtensions
-	eTagResourceInput                                                      smithy.SchemaExtensions
-	eTagResourceInput_resourceArn                                          smithy.SchemaExtensions
-	eTagResourceInput_tags                                                 smithy.SchemaExtensions
-	eTagResourceOutput                                                     smithy.SchemaExtensions
-	eUntagResourceInput                                                    smithy.SchemaExtensions
-	eUntagResourceInput_resourceArn                                        smithy.SchemaExtensions
-	eUntagResourceInput_tagKeys                                            smithy.SchemaExtensions
-	eUntagResourceOutput                                                   smithy.SchemaExtensions
-	eUpdateAccountSettingsInput                                            smithy.SchemaExtensions
-	eUpdateAccountSettingsInput_pipelineServiceRoleArn                     smithy.SchemaExtensions
-	eUpdateAccountSettingsInput_pipelineProvisioningRepository             smithy.SchemaExtensions
-	eUpdateAccountSettingsInput_deletePipelineProvisioningRepository       smithy.SchemaExtensions
-	eUpdateAccountSettingsInput_pipelineCodebuildRoleArn                   smithy.SchemaExtensions
-	eUpdateAccountSettingsOutput                                           smithy.SchemaExtensions
-	eUpdateAccountSettingsOutput_accountSettings                           smithy.SchemaExtensions
-	eUpdateComponentInput                                                  smithy.SchemaExtensions
-	eUpdateComponentInput_name                                             smithy.SchemaExtensions
-	eUpdateComponentInput_deploymentType                                   smithy.SchemaExtensions
-	eUpdateComponentInput_description                                      smithy.SchemaExtensions
-	eUpdateComponentInput_serviceName                                      smithy.SchemaExtensions
-	eUpdateComponentInput_serviceInstanceName                              smithy.SchemaExtensions
-	eUpdateComponentInput_serviceSpec                                      smithy.SchemaExtensions
-	eUpdateComponentInput_templateFile                                     smithy.SchemaExtensions
-	eUpdateComponentInput_clientToken                                      smithy.SchemaExtensions
-	eUpdateComponentOutput                                                 smithy.SchemaExtensions
-	eUpdateComponentOutput_component                                       smithy.SchemaExtensions
-	eUpdateEnvironmentAccountConnectionInput                               smithy.SchemaExtensions
-	eUpdateEnvironmentAccountConnectionInput_id                            smithy.SchemaExtensions
-	eUpdateEnvironmentAccountConnectionInput_roleArn                       smithy.SchemaExtensions
-	eUpdateEnvironmentAccountConnectionInput_componentRoleArn              smithy.SchemaExtensions
-	eUpdateEnvironmentAccountConnectionInput_codebuildRoleArn              smithy.SchemaExtensions
-	eUpdateEnvironmentAccountConnectionOutput                              smithy.SchemaExtensions
-	eUpdateEnvironmentAccountConnectionOutput_environmentAccountConnection smithy.SchemaExtensions
-	eUpdateEnvironmentInput                                                smithy.SchemaExtensions
-	eUpdateEnvironmentInput_name                                           smithy.SchemaExtensions
-	eUpdateEnvironmentInput_description                                    smithy.SchemaExtensions
-	eUpdateEnvironmentInput_spec                                           smithy.SchemaExtensions
-	eUpdateEnvironmentInput_templateMajorVersion                           smithy.SchemaExtensions
-	eUpdateEnvironmentInput_templateMinorVersion                           smithy.SchemaExtensions
-	eUpdateEnvironmentInput_protonServiceRoleArn                           smithy.SchemaExtensions
-	eUpdateEnvironmentInput_deploymentType                                 smithy.SchemaExtensions
-	eUpdateEnvironmentInput_environmentAccountConnectionId                 smithy.SchemaExtensions
-	eUpdateEnvironmentInput_provisioningRepository                         smithy.SchemaExtensions
-	eUpdateEnvironmentInput_componentRoleArn                               smithy.SchemaExtensions
-	eUpdateEnvironmentInput_codebuildRoleArn                               smithy.SchemaExtensions
-	eUpdateEnvironmentOutput                                               smithy.SchemaExtensions
-	eUpdateEnvironmentOutput_environment                                   smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateInput                                        smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateInput_name                                   smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateInput_displayName                            smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateInput_description                            smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateOutput                                       smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateOutput_environmentTemplate                   smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateVersionInput                                 smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateVersionInput_templateName                    smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateVersionInput_majorVersion                    smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateVersionInput_minorVersion                    smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateVersionInput_description                     smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateVersionInput_status                          smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateVersionOutput                                smithy.SchemaExtensions
-	eUpdateEnvironmentTemplateVersionOutput_environmentTemplateVersion     smithy.SchemaExtensions
-	eUpdateServiceInput                                                    smithy.SchemaExtensions
-	eUpdateServiceInput_name                                               smithy.SchemaExtensions
-	eUpdateServiceInput_description                                        smithy.SchemaExtensions
-	eUpdateServiceInput_spec                                               smithy.SchemaExtensions
-	eUpdateServiceInstanceInput                                            smithy.SchemaExtensions
-	eUpdateServiceInstanceInput_name                                       smithy.SchemaExtensions
-	eUpdateServiceInstanceInput_serviceName                                smithy.SchemaExtensions
-	eUpdateServiceInstanceInput_deploymentType                             smithy.SchemaExtensions
-	eUpdateServiceInstanceInput_spec                                       smithy.SchemaExtensions
-	eUpdateServiceInstanceInput_templateMajorVersion                       smithy.SchemaExtensions
-	eUpdateServiceInstanceInput_templateMinorVersion                       smithy.SchemaExtensions
-	eUpdateServiceInstanceInput_clientToken                                smithy.SchemaExtensions
-	eUpdateServiceInstanceOutput                                           smithy.SchemaExtensions
-	eUpdateServiceInstanceOutput_serviceInstance                           smithy.SchemaExtensions
-	eUpdateServiceOutput                                                   smithy.SchemaExtensions
-	eUpdateServiceOutput_service                                           smithy.SchemaExtensions
-	eUpdateServicePipelineInput                                            smithy.SchemaExtensions
-	eUpdateServicePipelineInput_serviceName                                smithy.SchemaExtensions
-	eUpdateServicePipelineInput_spec                                       smithy.SchemaExtensions
-	eUpdateServicePipelineInput_deploymentType                             smithy.SchemaExtensions
-	eUpdateServicePipelineInput_templateMajorVersion                       smithy.SchemaExtensions
-	eUpdateServicePipelineInput_templateMinorVersion                       smithy.SchemaExtensions
-	eUpdateServicePipelineOutput                                           smithy.SchemaExtensions
-	eUpdateServicePipelineOutput_pipeline                                  smithy.SchemaExtensions
-	eUpdateServiceSyncBlockerInput                                         smithy.SchemaExtensions
-	eUpdateServiceSyncBlockerInput_id                                      smithy.SchemaExtensions
-	eUpdateServiceSyncBlockerInput_resolvedReason                          smithy.SchemaExtensions
-	eUpdateServiceSyncBlockerOutput                                        smithy.SchemaExtensions
-	eUpdateServiceSyncBlockerOutput_serviceName                            smithy.SchemaExtensions
-	eUpdateServiceSyncBlockerOutput_serviceInstanceName                    smithy.SchemaExtensions
-	eUpdateServiceSyncBlockerOutput_serviceSyncBlocker                     smithy.SchemaExtensions
-	eUpdateServiceSyncConfigInput                                          smithy.SchemaExtensions
-	eUpdateServiceSyncConfigInput_serviceName                              smithy.SchemaExtensions
-	eUpdateServiceSyncConfigInput_repositoryProvider                       smithy.SchemaExtensions
-	eUpdateServiceSyncConfigInput_repositoryName                           smithy.SchemaExtensions
-	eUpdateServiceSyncConfigInput_branch                                   smithy.SchemaExtensions
-	eUpdateServiceSyncConfigInput_filePath                                 smithy.SchemaExtensions
-	eUpdateServiceSyncConfigOutput                                         smithy.SchemaExtensions
-	eUpdateServiceSyncConfigOutput_serviceSyncConfig                       smithy.SchemaExtensions
-	eUpdateServiceTemplateInput                                            smithy.SchemaExtensions
-	eUpdateServiceTemplateInput_name                                       smithy.SchemaExtensions
-	eUpdateServiceTemplateInput_displayName                                smithy.SchemaExtensions
-	eUpdateServiceTemplateInput_description                                smithy.SchemaExtensions
-	eUpdateServiceTemplateOutput                                           smithy.SchemaExtensions
-	eUpdateServiceTemplateOutput_serviceTemplate                           smithy.SchemaExtensions
-	eUpdateServiceTemplateVersionInput                                     smithy.SchemaExtensions
-	eUpdateServiceTemplateVersionInput_templateName                        smithy.SchemaExtensions
-	eUpdateServiceTemplateVersionInput_majorVersion                        smithy.SchemaExtensions
-	eUpdateServiceTemplateVersionInput_minorVersion                        smithy.SchemaExtensions
-	eUpdateServiceTemplateVersionInput_description                         smithy.SchemaExtensions
-	eUpdateServiceTemplateVersionInput_status                              smithy.SchemaExtensions
-	eUpdateServiceTemplateVersionInput_compatibleEnvironmentTemplates      smithy.SchemaExtensions
-	eUpdateServiceTemplateVersionInput_supportedComponentSources           smithy.SchemaExtensions
-	eUpdateServiceTemplateVersionOutput                                    smithy.SchemaExtensions
-	eUpdateServiceTemplateVersionOutput_serviceTemplateVersion             smithy.SchemaExtensions
-	eUpdateTemplateSyncConfigInput                                         smithy.SchemaExtensions
-	eUpdateTemplateSyncConfigInput_templateName                            smithy.SchemaExtensions
-	eUpdateTemplateSyncConfigInput_templateType                            smithy.SchemaExtensions
-	eUpdateTemplateSyncConfigInput_repositoryProvider                      smithy.SchemaExtensions
-	eUpdateTemplateSyncConfigInput_repositoryName                          smithy.SchemaExtensions
-	eUpdateTemplateSyncConfigInput_branch                                  smithy.SchemaExtensions
-	eUpdateTemplateSyncConfigInput_subdirectory                            smithy.SchemaExtensions
-	eUpdateTemplateSyncConfigOutput                                        smithy.SchemaExtensions
-	eUpdateTemplateSyncConfigOutput_templateSyncConfig                     smithy.SchemaExtensions
+const ns = "com.amazonaws.proton"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iAcceptEnvironmentAccountConnection                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "AcceptEnvironmentAccountConnection"}
-	iCancelComponentDeployment                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CancelComponentDeployment"}
-	iCancelEnvironmentDeployment                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CancelEnvironmentDeployment"}
-	iCancelServiceInstanceDeployment                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CancelServiceInstanceDeployment"}
-	iCancelServicePipelineDeployment                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CancelServicePipelineDeployment"}
-	iCreateComponent                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateComponent"}
-	iCreateEnvironment                                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateEnvironment"}
-	iCreateEnvironmentAccountConnection                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateEnvironmentAccountConnection"}
-	iCreateEnvironmentTemplate                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateEnvironmentTemplate"}
-	iCreateEnvironmentTemplateVersion                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateEnvironmentTemplateVersion"}
-	iCreateRepository                                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateRepository"}
-	iCreateService                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateService"}
-	iCreateServiceInstance                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceInstance"}
-	iCreateServiceSyncConfig                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceSyncConfig"}
-	iCreateServiceTemplate                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceTemplate"}
-	iCreateServiceTemplateVersion                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceTemplateVersion"}
-	iCreateTemplateSyncConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateTemplateSyncConfig"}
-	iDeleteComponent                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteComponent"}
-	iDeleteDeployment                                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteDeployment"}
-	iDeleteEnvironment                                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteEnvironment"}
-	iDeleteEnvironmentAccountConnection                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteEnvironmentAccountConnection"}
-	iDeleteEnvironmentTemplate                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteEnvironmentTemplate"}
-	iDeleteEnvironmentTemplateVersion                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteEnvironmentTemplateVersion"}
-	iDeleteRepository                                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteRepository"}
-	iDeleteService                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteService"}
-	iDeleteServiceSyncConfig                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteServiceSyncConfig"}
-	iDeleteServiceTemplate                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteServiceTemplate"}
-	iDeleteServiceTemplateVersion                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteServiceTemplateVersion"}
-	iDeleteTemplateSyncConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteTemplateSyncConfig"}
-	iGetAccountSettings                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetAccountSettings"}
-	iGetComponent                                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetComponent"}
-	iGetDeployment                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetDeployment"}
-	iGetEnvironment                                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetEnvironment"}
-	iGetEnvironmentAccountConnection                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetEnvironmentAccountConnection"}
-	iGetEnvironmentTemplate                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetEnvironmentTemplate"}
-	iGetEnvironmentTemplateVersion                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetEnvironmentTemplateVersion"}
-	iGetRepository                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetRepository"}
-	iGetRepositorySyncStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetRepositorySyncStatus"}
-	iGetResourcesSummary                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetResourcesSummary"}
-	iGetService                                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetService"}
-	iGetServiceInstance                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceInstance"}
-	iGetServiceInstanceSyncStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceInstanceSyncStatus"}
-	iGetServiceSyncBlockerSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceSyncBlockerSummary"}
-	iGetServiceSyncConfig                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceSyncConfig"}
-	iGetServiceTemplate                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceTemplate"}
-	iGetServiceTemplateVersion                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceTemplateVersion"}
-	iGetTemplateSyncConfig                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetTemplateSyncConfig"}
-	iGetTemplateSyncStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetTemplateSyncStatus"}
-	iListComponentOutputs                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListComponentOutputs"}
-	iListComponentProvisionedResources                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListComponentProvisionedResources"}
-	iListComponents                                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListComponents"}
-	iListDeployments                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListDeployments"}
-	iListEnvironmentAccountConnections                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentAccountConnections"}
-	iListEnvironmentOutputs                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentOutputs"}
-	iListEnvironmentProvisionedResources               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentProvisionedResources"}
-	iListEnvironments                                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironments"}
-	iListEnvironmentTemplates                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentTemplates"}
-	iListEnvironmentTemplateVersions                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentTemplateVersions"}
-	iListRepositories                                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListRepositories"}
-	iListRepositorySyncDefinitions                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListRepositorySyncDefinitions"}
-	iListServiceInstanceOutputs                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstanceOutputs"}
-	iListServiceInstanceProvisionedResources           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstanceProvisionedResources"}
-	iListServiceInstances                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstances"}
-	iListServicePipelineOutputs                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServicePipelineOutputs"}
-	iListServicePipelineProvisionedResources           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServicePipelineProvisionedResources"}
-	iListServices                                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServices"}
-	iListServiceTemplates                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceTemplates"}
-	iListServiceTemplateVersions                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceTemplateVersions"}
-	iListTagsForResource                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListTagsForResource"}
-	iNotifyResourceDeploymentStatusChange              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "NotifyResourceDeploymentStatusChange"}
-	iRejectEnvironmentAccountConnection                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RejectEnvironmentAccountConnection"}
-	iTagResource                                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TagResource"}
-	iUntagResource                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UntagResource"}
-	iUpdateAccountSettings                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateAccountSettings"}
-	iUpdateComponent                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateComponent"}
-	iUpdateEnvironment                                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateEnvironment"}
-	iUpdateEnvironmentAccountConnection                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateEnvironmentAccountConnection"}
-	iUpdateEnvironmentTemplate                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateEnvironmentTemplate"}
-	iUpdateEnvironmentTemplateVersion                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateEnvironmentTemplateVersion"}
-	iUpdateService                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateService"}
-	iUpdateServiceInstance                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceInstance"}
-	iUpdateServicePipeline                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServicePipeline"}
-	iUpdateServiceSyncBlocker                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceSyncBlocker"}
-	iUpdateServiceSyncConfig                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceSyncConfig"}
-	iUpdateServiceTemplate                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceTemplate"}
-	iUpdateServiceTemplateVersion                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceTemplateVersion"}
-	iUpdateTemplateSyncConfig                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateTemplateSyncConfig"}
-	i_AwsProton20200720                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "AwsProton20200720"}
-	iAccessDeniedException                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "AccessDeniedException"}
-	iAccountSettings                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "AccountSettings"}
-	i_Arn                                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "Arn"}
-	i_AwsAccountId                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "AwsAccountId"}
-	i_BlockerStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "BlockerStatus"}
-	i_BlockerType                                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "BlockerType"}
-	i_ClientToken                                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ClientToken"}
-	iCompatibleEnvironmentTemplate                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CompatibleEnvironmentTemplate"}
-	iCompatibleEnvironmentTemplateInput                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CompatibleEnvironmentTemplateInput"}
-	i_CompatibleEnvironmentTemplateInputList           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CompatibleEnvironmentTemplateInputList"}
-	i_CompatibleEnvironmentTemplateList                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CompatibleEnvironmentTemplateList"}
-	iComponent                                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "Component"}
-	i_ComponentArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ComponentArn"}
-	i_ComponentDeploymentIdList                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ComponentDeploymentIdList"}
-	i_ComponentDeploymentUpdateType                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ComponentDeploymentUpdateType"}
-	iComponentState                                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ComponentState"}
-	iComponentSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ComponentSummary"}
-	i_ComponentSummaryList                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ComponentSummaryList"}
-	iConflictException                                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ConflictException"}
-	iCountsSummary                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CountsSummary"}
-	iDeployment                                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "Deployment"}
-	i_DeploymentArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeploymentArn"}
-	i_DeploymentId                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeploymentId"}
-	iDeploymentState                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeploymentState"}
-	i_DeploymentStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeploymentStatus"}
-	iDeploymentSummary                                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeploymentSummary"}
-	i_DeploymentSummaryList                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeploymentSummaryList"}
-	i_DeploymentTargetResourceType                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeploymentTargetResourceType"}
-	i_DeploymentUpdateType                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeploymentUpdateType"}
-	i_Description                                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "Description"}
-	i_DisplayName                                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DisplayName"}
-	i_EmptyNextToken                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EmptyNextToken"}
-	iEnvironment                                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "Environment"}
-	iEnvironmentAccountConnection                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentAccountConnection"}
-	i_EnvironmentAccountConnectionArn                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentAccountConnectionArn"}
-	i_EnvironmentAccountConnectionId                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentAccountConnectionId"}
-	i_EnvironmentAccountConnectionRequesterAccountType = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentAccountConnectionRequesterAccountType"}
-	i_EnvironmentAccountConnectionStatus               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentAccountConnectionStatus"}
-	i_EnvironmentAccountConnectionStatusList           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentAccountConnectionStatusList"}
-	iEnvironmentAccountConnectionSummary               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentAccountConnectionSummary"}
-	i_EnvironmentAccountConnectionSummaryList          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentAccountConnectionSummaryList"}
-	i_EnvironmentArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentArn"}
-	iEnvironmentState                                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentState"}
-	iEnvironmentSummary                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentSummary"}
-	i_EnvironmentSummaryList                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentSummaryList"}
-	iEnvironmentTemplate                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentTemplate"}
-	i_EnvironmentTemplateArn                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentTemplateArn"}
-	iEnvironmentTemplateFilter                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentTemplateFilter"}
-	i_EnvironmentTemplateFilterList                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentTemplateFilterList"}
-	iEnvironmentTemplateSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentTemplateSummary"}
-	i_EnvironmentTemplateSummaryList                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentTemplateSummaryList"}
-	iEnvironmentTemplateVersion                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentTemplateVersion"}
-	i_EnvironmentTemplateVersionArn                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentTemplateVersionArn"}
-	iEnvironmentTemplateVersionSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentTemplateVersionSummary"}
-	i_EnvironmentTemplateVersionSummaryList            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "EnvironmentTemplateVersionSummaryList"}
-	i_ErrorMessage                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ErrorMessage"}
-	i_FullTemplateVersionNumber                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "FullTemplateVersionNumber"}
-	i_GitBranchName                                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GitBranchName"}
-	iInternalServerException                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "InternalServerException"}
-	i_LatestSyncBlockers                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "LatestSyncBlockers"}
-	iListServiceInstancesFilter                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstancesFilter"}
-	i_ListServiceInstancesFilterBy                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstancesFilterBy"}
-	i_ListServiceInstancesFilterList                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstancesFilterList"}
-	i_ListServiceInstancesFilterValue                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstancesFilterValue"}
-	i_ListServiceInstancesSortBy                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstancesSortBy"}
-	i_MaxPageResults                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "MaxPageResults"}
-	i_NextToken                                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "NextToken"}
-	i_OpsFilePath                                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "OpsFilePath"}
-	iOutput                                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "Output"}
-	i_OutputKey                                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "OutputKey"}
-	i_OutputsList                                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "OutputsList"}
-	i_OutputValueString                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "OutputValueString"}
-	iProvisionedResource                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ProvisionedResource"}
-	i_ProvisionedResourceEngine                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ProvisionedResourceEngine"}
-	i_ProvisionedResourceIdentifier                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ProvisionedResourceIdentifier"}
-	i_ProvisionedResourceList                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ProvisionedResourceList"}
-	i_ProvisionedResourceName                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ProvisionedResourceName"}
-	i_Provisioning                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "Provisioning"}
-	iRepository                                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "Repository"}
-	i_RepositoryArn                                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositoryArn"}
-	iRepositoryBranch                                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositoryBranch"}
-	iRepositoryBranchInput                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositoryBranchInput"}
-	i_RepositoryId                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositoryId"}
-	i_RepositoryName                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositoryName"}
-	i_RepositoryProvider                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositoryProvider"}
-	iRepositorySummary                                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositorySummary"}
-	i_RepositorySummaryList                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositorySummaryList"}
-	iRepositorySyncAttempt                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositorySyncAttempt"}
-	iRepositorySyncDefinition                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositorySyncDefinition"}
-	i_RepositorySyncDefinitionList                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositorySyncDefinitionList"}
-	iRepositorySyncEvent                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositorySyncEvent"}
-	i_RepositorySyncEvents                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositorySyncEvents"}
-	i_RepositorySyncStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RepositorySyncStatus"}
-	iResourceCountsSummary                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ResourceCountsSummary"}
-	i_ResourceDeploymentStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ResourceDeploymentStatus"}
-	i_ResourceName                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ResourceName"}
-	i_ResourceNameOrEmpty                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ResourceNameOrEmpty"}
-	iResourceNotFoundException                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ResourceNotFoundException"}
-	iResourceSyncAttempt                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ResourceSyncAttempt"}
-	iResourceSyncEvent                                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ResourceSyncEvent"}
-	i_ResourceSyncEvents                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ResourceSyncEvents"}
-	i_ResourceSyncStatus                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ResourceSyncStatus"}
-	iRevision                                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "Revision"}
-	i_RoleArn                                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RoleArn"}
-	i_RoleArnOrEmptyString                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RoleArnOrEmptyString"}
-	i_S3Bucket                                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "S3Bucket"}
-	i_S3Key                                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "S3Key"}
-	iS3ObjectSource                                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "S3ObjectSource"}
-	iService                                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "Service"}
-	i_ServiceArn                                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceArn"}
-	iServiceInstance                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceInstance"}
-	i_ServiceInstanceArn                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceInstanceArn"}
-	iServiceInstanceState                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceInstanceState"}
-	iServiceInstanceSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceInstanceSummary"}
-	i_ServiceInstanceSummaryList                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceInstanceSummaryList"}
-	iServicePipeline                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServicePipeline"}
-	iServicePipelineState                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServicePipelineState"}
-	iServiceQuotaExceededException                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceQuotaExceededException"}
-	i_ServiceStatus                                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceStatus"}
-	iServiceSummary                                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceSummary"}
-	i_ServiceSummaryList                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceSummaryList"}
-	iServiceSyncBlockerSummary                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceSyncBlockerSummary"}
-	iServiceSyncConfig                                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceSyncConfig"}
-	iServiceTemplate                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceTemplate"}
-	i_ServiceTemplateArn                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceTemplateArn"}
-	iServiceTemplateSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceTemplateSummary"}
-	i_ServiceTemplateSummaryList                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceTemplateSummaryList"}
-	i_ServiceTemplateSupportedComponentSourceInputList = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceTemplateSupportedComponentSourceInputList"}
-	i_ServiceTemplateSupportedComponentSourceType      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceTemplateSupportedComponentSourceType"}
-	iServiceTemplateVersion                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceTemplateVersion"}
-	i_ServiceTemplateVersionArn                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceTemplateVersionArn"}
-	iServiceTemplateVersionSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceTemplateVersionSummary"}
-	i_ServiceTemplateVersionSummaryList                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ServiceTemplateVersionSummaryList"}
-	i_SHA                                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "SHA"}
-	i_SortOrder                                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "SortOrder"}
-	i_SpecContents                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "SpecContents"}
-	i_StatusMessage                                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "StatusMessage"}
-	i_Subdirectory                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "Subdirectory"}
-	iSyncBlocker                                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "SyncBlocker"}
-	iSyncBlockerContext                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "SyncBlockerContext"}
-	i_SyncBlockerContexts                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "SyncBlockerContexts"}
-	i_SyncType                                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "SyncType"}
-	iTag                                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "Tag"}
-	i_TagKey                                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TagKey"}
-	i_TagKeyList                                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TagKeyList"}
-	i_TagList                                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TagList"}
-	i_TagValue                                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TagValue"}
-	i_TemplateFileContents                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TemplateFileContents"}
-	i_TemplateManifestContents                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TemplateManifestContents"}
-	i_TemplateSchema                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TemplateSchema"}
-	iTemplateSyncConfig                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TemplateSyncConfig"}
-	i_TemplateType                                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TemplateType"}
-	i_TemplateVersionPart                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TemplateVersionPart"}
-	iTemplateVersionSourceInput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TemplateVersionSourceInput"}
-	i_TemplateVersionStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TemplateVersionStatus"}
-	iThrottlingException                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ThrottlingException"}
-	iValidationException                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ValidationException"}
-	iAcceptEnvironmentAccountConnectionInput           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "AcceptEnvironmentAccountConnectionInput"}
-	iAcceptEnvironmentAccountConnectionOutput          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "AcceptEnvironmentAccountConnectionOutput"}
-	iCancelComponentDeploymentInput                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CancelComponentDeploymentInput"}
-	iCancelComponentDeploymentOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CancelComponentDeploymentOutput"}
-	iCancelEnvironmentDeploymentInput                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CancelEnvironmentDeploymentInput"}
-	iCancelEnvironmentDeploymentOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CancelEnvironmentDeploymentOutput"}
-	iCancelServiceInstanceDeploymentInput              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CancelServiceInstanceDeploymentInput"}
-	iCancelServiceInstanceDeploymentOutput             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CancelServiceInstanceDeploymentOutput"}
-	iCancelServicePipelineDeploymentInput              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CancelServicePipelineDeploymentInput"}
-	iCancelServicePipelineDeploymentOutput             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CancelServicePipelineDeploymentOutput"}
-	iCreateComponentInput                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateComponentInput"}
-	iCreateComponentOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateComponentOutput"}
-	iCreateEnvironmentAccountConnectionInput           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateEnvironmentAccountConnectionInput"}
-	iCreateEnvironmentAccountConnectionOutput          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateEnvironmentAccountConnectionOutput"}
-	iCreateEnvironmentInput                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateEnvironmentInput"}
-	iCreateEnvironmentOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateEnvironmentOutput"}
-	iCreateEnvironmentTemplateInput                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateEnvironmentTemplateInput"}
-	iCreateEnvironmentTemplateOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateEnvironmentTemplateOutput"}
-	iCreateEnvironmentTemplateVersionInput             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateEnvironmentTemplateVersionInput"}
-	iCreateEnvironmentTemplateVersionOutput            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateEnvironmentTemplateVersionOutput"}
-	iCreateRepositoryInput                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateRepositoryInput"}
-	iCreateRepositoryOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateRepositoryOutput"}
-	iCreateServiceInput                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceInput"}
-	iCreateServiceInstanceInput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceInstanceInput"}
-	iCreateServiceInstanceOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceInstanceOutput"}
-	iCreateServiceOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceOutput"}
-	iCreateServiceSyncConfigInput                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceSyncConfigInput"}
-	iCreateServiceSyncConfigOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceSyncConfigOutput"}
-	iCreateServiceTemplateInput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceTemplateInput"}
-	iCreateServiceTemplateOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceTemplateOutput"}
-	iCreateServiceTemplateVersionInput                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceTemplateVersionInput"}
-	iCreateServiceTemplateVersionOutput                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateServiceTemplateVersionOutput"}
-	iCreateTemplateSyncConfigInput                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateTemplateSyncConfigInput"}
-	iCreateTemplateSyncConfigOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "CreateTemplateSyncConfigOutput"}
-	iDeleteComponentInput                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteComponentInput"}
-	iDeleteComponentOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteComponentOutput"}
-	iDeleteDeploymentInput                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteDeploymentInput"}
-	iDeleteDeploymentOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteDeploymentOutput"}
-	iDeleteEnvironmentAccountConnectionInput           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteEnvironmentAccountConnectionInput"}
-	iDeleteEnvironmentAccountConnectionOutput          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteEnvironmentAccountConnectionOutput"}
-	iDeleteEnvironmentInput                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteEnvironmentInput"}
-	iDeleteEnvironmentOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteEnvironmentOutput"}
-	iDeleteEnvironmentTemplateInput                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteEnvironmentTemplateInput"}
-	iDeleteEnvironmentTemplateOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteEnvironmentTemplateOutput"}
-	iDeleteEnvironmentTemplateVersionInput             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteEnvironmentTemplateVersionInput"}
-	iDeleteEnvironmentTemplateVersionOutput            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteEnvironmentTemplateVersionOutput"}
-	iDeleteRepositoryInput                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteRepositoryInput"}
-	iDeleteRepositoryOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteRepositoryOutput"}
-	iDeleteServiceInput                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteServiceInput"}
-	iDeleteServiceOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteServiceOutput"}
-	iDeleteServiceSyncConfigInput                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteServiceSyncConfigInput"}
-	iDeleteServiceSyncConfigOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteServiceSyncConfigOutput"}
-	iDeleteServiceTemplateInput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteServiceTemplateInput"}
-	iDeleteServiceTemplateOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteServiceTemplateOutput"}
-	iDeleteServiceTemplateVersionInput                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteServiceTemplateVersionInput"}
-	iDeleteServiceTemplateVersionOutput                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteServiceTemplateVersionOutput"}
-	iDeleteTemplateSyncConfigInput                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteTemplateSyncConfigInput"}
-	iDeleteTemplateSyncConfigOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "DeleteTemplateSyncConfigOutput"}
-	iGetAccountSettingsInput                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetAccountSettingsInput"}
-	iGetAccountSettingsOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetAccountSettingsOutput"}
-	iGetComponentInput                                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetComponentInput"}
-	iGetComponentOutput                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetComponentOutput"}
-	iGetDeploymentInput                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetDeploymentInput"}
-	iGetDeploymentOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetDeploymentOutput"}
-	iGetEnvironmentAccountConnectionInput              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetEnvironmentAccountConnectionInput"}
-	iGetEnvironmentAccountConnectionOutput             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetEnvironmentAccountConnectionOutput"}
-	iGetEnvironmentInput                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetEnvironmentInput"}
-	iGetEnvironmentOutput                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetEnvironmentOutput"}
-	iGetEnvironmentTemplateInput                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetEnvironmentTemplateInput"}
-	iGetEnvironmentTemplateOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetEnvironmentTemplateOutput"}
-	iGetEnvironmentTemplateVersionInput                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetEnvironmentTemplateVersionInput"}
-	iGetEnvironmentTemplateVersionOutput               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetEnvironmentTemplateVersionOutput"}
-	iGetRepositoryInput                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetRepositoryInput"}
-	iGetRepositoryOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetRepositoryOutput"}
-	iGetRepositorySyncStatusInput                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetRepositorySyncStatusInput"}
-	iGetRepositorySyncStatusOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetRepositorySyncStatusOutput"}
-	iGetResourcesSummaryInput                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetResourcesSummaryInput"}
-	iGetResourcesSummaryOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetResourcesSummaryOutput"}
-	iGetServiceInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceInput"}
-	iGetServiceInstanceInput                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceInstanceInput"}
-	iGetServiceInstanceOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceInstanceOutput"}
-	iGetServiceInstanceSyncStatusInput                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceInstanceSyncStatusInput"}
-	iGetServiceInstanceSyncStatusOutput                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceInstanceSyncStatusOutput"}
-	iGetServiceOutput                                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceOutput"}
-	iGetServiceSyncBlockerSummaryInput                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceSyncBlockerSummaryInput"}
-	iGetServiceSyncBlockerSummaryOutput                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceSyncBlockerSummaryOutput"}
-	iGetServiceSyncConfigInput                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceSyncConfigInput"}
-	iGetServiceSyncConfigOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceSyncConfigOutput"}
-	iGetServiceTemplateInput                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceTemplateInput"}
-	iGetServiceTemplateOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceTemplateOutput"}
-	iGetServiceTemplateVersionInput                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceTemplateVersionInput"}
-	iGetServiceTemplateVersionOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetServiceTemplateVersionOutput"}
-	iGetTemplateSyncConfigInput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetTemplateSyncConfigInput"}
-	iGetTemplateSyncConfigOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetTemplateSyncConfigOutput"}
-	iGetTemplateSyncStatusInput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetTemplateSyncStatusInput"}
-	iGetTemplateSyncStatusOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "GetTemplateSyncStatusOutput"}
-	iListComponentOutputsInput                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListComponentOutputsInput"}
-	iListComponentOutputsOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListComponentOutputsOutput"}
-	iListComponentProvisionedResourcesInput            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListComponentProvisionedResourcesInput"}
-	iListComponentProvisionedResourcesOutput           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListComponentProvisionedResourcesOutput"}
-	iListComponentsInput                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListComponentsInput"}
-	iListComponentsOutput                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListComponentsOutput"}
-	iListDeploymentsInput                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListDeploymentsInput"}
-	iListDeploymentsOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListDeploymentsOutput"}
-	iListEnvironmentAccountConnectionsInput            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentAccountConnectionsInput"}
-	iListEnvironmentAccountConnectionsOutput           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentAccountConnectionsOutput"}
-	iListEnvironmentOutputsInput                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentOutputsInput"}
-	iListEnvironmentOutputsOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentOutputsOutput"}
-	iListEnvironmentProvisionedResourcesInput          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentProvisionedResourcesInput"}
-	iListEnvironmentProvisionedResourcesOutput         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentProvisionedResourcesOutput"}
-	iListEnvironmentsInput                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentsInput"}
-	iListEnvironmentsOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentsOutput"}
-	iListEnvironmentTemplatesInput                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentTemplatesInput"}
-	iListEnvironmentTemplatesOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentTemplatesOutput"}
-	iListEnvironmentTemplateVersionsInput              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentTemplateVersionsInput"}
-	iListEnvironmentTemplateVersionsOutput             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListEnvironmentTemplateVersionsOutput"}
-	iListRepositoriesInput                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListRepositoriesInput"}
-	iListRepositoriesOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListRepositoriesOutput"}
-	iListRepositorySyncDefinitionsInput                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListRepositorySyncDefinitionsInput"}
-	iListRepositorySyncDefinitionsOutput               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListRepositorySyncDefinitionsOutput"}
-	iListServiceInstanceOutputsInput                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstanceOutputsInput"}
-	iListServiceInstanceOutputsOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstanceOutputsOutput"}
-	iListServiceInstanceProvisionedResourcesInput      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstanceProvisionedResourcesInput"}
-	iListServiceInstanceProvisionedResourcesOutput     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstanceProvisionedResourcesOutput"}
-	iListServiceInstancesInput                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstancesInput"}
-	iListServiceInstancesOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceInstancesOutput"}
-	iListServicePipelineOutputsInput                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServicePipelineOutputsInput"}
-	iListServicePipelineOutputsOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServicePipelineOutputsOutput"}
-	iListServicePipelineProvisionedResourcesInput      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServicePipelineProvisionedResourcesInput"}
-	iListServicePipelineProvisionedResourcesOutput     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServicePipelineProvisionedResourcesOutput"}
-	iListServicesInput                                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServicesInput"}
-	iListServicesOutput                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServicesOutput"}
-	iListServiceTemplatesInput                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceTemplatesInput"}
-	iListServiceTemplatesOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceTemplatesOutput"}
-	iListServiceTemplateVersionsInput                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceTemplateVersionsInput"}
-	iListServiceTemplateVersionsOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListServiceTemplateVersionsOutput"}
-	iListTagsForResourceInput                          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListTagsForResourceInput"}
-	iListTagsForResourceOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "ListTagsForResourceOutput"}
-	iNotifyResourceDeploymentStatusChangeInput         = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "NotifyResourceDeploymentStatusChangeInput"}
-	iNotifyResourceDeploymentStatusChangeOutput        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "NotifyResourceDeploymentStatusChangeOutput"}
-	iRejectEnvironmentAccountConnectionInput           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RejectEnvironmentAccountConnectionInput"}
-	iRejectEnvironmentAccountConnectionOutput          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "RejectEnvironmentAccountConnectionOutput"}
-	iTagResourceInput                                  = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TagResourceInput"}
-	iTagResourceOutput                                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "TagResourceOutput"}
-	iUntagResourceInput                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UntagResourceInput"}
-	iUntagResourceOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UntagResourceOutput"}
-	iUpdateAccountSettingsInput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateAccountSettingsInput"}
-	iUpdateAccountSettingsOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateAccountSettingsOutput"}
-	iUpdateComponentInput                              = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateComponentInput"}
-	iUpdateComponentOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateComponentOutput"}
-	iUpdateEnvironmentAccountConnectionInput           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateEnvironmentAccountConnectionInput"}
-	iUpdateEnvironmentAccountConnectionOutput          = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateEnvironmentAccountConnectionOutput"}
-	iUpdateEnvironmentInput                            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateEnvironmentInput"}
-	iUpdateEnvironmentOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateEnvironmentOutput"}
-	iUpdateEnvironmentTemplateInput                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateEnvironmentTemplateInput"}
-	iUpdateEnvironmentTemplateOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateEnvironmentTemplateOutput"}
-	iUpdateEnvironmentTemplateVersionInput             = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateEnvironmentTemplateVersionInput"}
-	iUpdateEnvironmentTemplateVersionOutput            = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateEnvironmentTemplateVersionOutput"}
-	iUpdateServiceInput                                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceInput"}
-	iUpdateServiceInstanceInput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceInstanceInput"}
-	iUpdateServiceInstanceOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceInstanceOutput"}
-	iUpdateServiceOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceOutput"}
-	iUpdateServicePipelineInput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServicePipelineInput"}
-	iUpdateServicePipelineOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServicePipelineOutput"}
-	iUpdateServiceSyncBlockerInput                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceSyncBlockerInput"}
-	iUpdateServiceSyncBlockerOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceSyncBlockerOutput"}
-	iUpdateServiceSyncConfigInput                      = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceSyncConfigInput"}
-	iUpdateServiceSyncConfigOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceSyncConfigOutput"}
-	iUpdateServiceTemplateInput                        = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceTemplateInput"}
-	iUpdateServiceTemplateOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceTemplateOutput"}
-	iUpdateServiceTemplateVersionInput                 = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceTemplateVersionInput"}
-	iUpdateServiceTemplateVersionOutput                = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateServiceTemplateVersionOutput"}
-	iUpdateTemplateSyncConfigInput                     = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateTemplateSyncConfigInput"}
-	iUpdateTemplateSyncConfigOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.proton", Name: "UpdateTemplateSyncConfigOutput"}
-	pTimestamp                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
-	pString                                            = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pInteger                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
-	pBoolean                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/yaml"}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/yaml"}}, DirectMask: 0x40100}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAccountSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountSettings_pipelineServiceRoleArn, &sAccountSettings_pipelineProvisioningRepository, &sAccountSettings_pipelineCodebuildRoleArn}}
-var mCompatibleEnvironmentTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sCompatibleEnvironmentTemplate_templateName, &sCompatibleEnvironmentTemplate_majorVersion}}
-var mCompatibleEnvironmentTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCompatibleEnvironmentTemplateInput_templateName, &sCompatibleEnvironmentTemplateInput_majorVersion}}
-var m_CompatibleEnvironmentTemplateInputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CompatibleEnvironmentTemplateInputList_member}}
-var m_CompatibleEnvironmentTemplateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CompatibleEnvironmentTemplateList_member}}
-var mComponent = smithy.SchemaMembers{List: []*smithy.Schema{&sComponent_name, &sComponent_description, &sComponent_arn, &sComponent_environmentName, &sComponent_serviceName, &sComponent_serviceInstanceName, &sComponent_createdAt, &sComponent_lastModifiedAt, &sComponent_lastDeploymentAttemptedAt, &sComponent_lastDeploymentSucceededAt, &sComponent_deploymentStatus, &sComponent_deploymentStatusMessage, &sComponent_serviceSpec, &sComponent_lastClientRequestToken, &sComponent_lastAttemptedDeploymentId, &sComponent_lastSucceededDeploymentId}, Hash: &hComponent}
-var m_ComponentDeploymentIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentDeploymentIdList_member}}
-var mComponentState = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentState_serviceName, &sComponentState_serviceInstanceName, &sComponentState_serviceSpec, &sComponentState_templateFile}}
-var mComponentSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sComponentSummary_name, &sComponentSummary_arn, &sComponentSummary_environmentName, &sComponentSummary_serviceName, &sComponentSummary_serviceInstanceName, &sComponentSummary_createdAt, &sComponentSummary_lastModifiedAt, &sComponentSummary_lastDeploymentAttemptedAt, &sComponentSummary_lastDeploymentSucceededAt, &sComponentSummary_deploymentStatus, &sComponentSummary_deploymentStatusMessage, &sComponentSummary_lastAttemptedDeploymentId, &sComponentSummary_lastSucceededDeploymentId}, Hash: &hComponentSummary}
-var m_ComponentSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComponentSummaryList_member}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mCountsSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCountsSummary_components, &sCountsSummary_environments, &sCountsSummary_environmentTemplates, &sCountsSummary_serviceInstances, &sCountsSummary_services, &sCountsSummary_serviceTemplates, &sCountsSummary_pipelines}}
-var mDeployment = smithy.SchemaMembers{List: []*smithy.Schema{&sDeployment_id, &sDeployment_arn, &sDeployment_targetArn, &sDeployment_targetResourceCreatedAt, &sDeployment_targetResourceType, &sDeployment_environmentName, &sDeployment_serviceName, &sDeployment_serviceInstanceName, &sDeployment_componentName, &sDeployment_deploymentStatus, &sDeployment_deploymentStatusMessage, &sDeployment_createdAt, &sDeployment_lastModifiedAt, &sDeployment_completedAt, &sDeployment_lastAttemptedDeploymentId, &sDeployment_lastSucceededDeploymentId, &sDeployment_initialState, &sDeployment_targetState}, Hash: &hDeployment}
-var mDeploymentState = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentState_serviceInstance, &sDeploymentState_environment, &sDeploymentState_servicePipeline, &sDeploymentState_component}}
-var mDeploymentSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sDeploymentSummary_id, &sDeploymentSummary_arn, &sDeploymentSummary_targetArn, &sDeploymentSummary_targetResourceCreatedAt, &sDeploymentSummary_targetResourceType, &sDeploymentSummary_createdAt, &sDeploymentSummary_lastModifiedAt, &sDeploymentSummary_completedAt, &sDeploymentSummary_environmentName, &sDeploymentSummary_serviceName, &sDeploymentSummary_serviceInstanceName, &sDeploymentSummary_componentName, &sDeploymentSummary_lastAttemptedDeploymentId, &sDeploymentSummary_lastSucceededDeploymentId, &sDeploymentSummary_deploymentStatus}, Hash: &hDeploymentSummary}
-var m_DeploymentSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DeploymentSummaryList_member}}
-var mEnvironment = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironment_name, &sEnvironment_description, &sEnvironment_createdAt, &sEnvironment_lastDeploymentAttemptedAt, &sEnvironment_lastDeploymentSucceededAt, &sEnvironment_arn, &sEnvironment_templateName, &sEnvironment_templateMajorVersion, &sEnvironment_templateMinorVersion, &sEnvironment_deploymentStatus, &sEnvironment_deploymentStatusMessage, &sEnvironment_protonServiceRoleArn, &sEnvironment_environmentAccountConnectionId, &sEnvironment_environmentAccountId, &sEnvironment_spec, &sEnvironment_provisioning, &sEnvironment_provisioningRepository, &sEnvironment_componentRoleArn, &sEnvironment_codebuildRoleArn, &sEnvironment_lastAttemptedDeploymentId, &sEnvironment_lastSucceededDeploymentId}, Hash: &hEnvironment}
-var mEnvironmentAccountConnection = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentAccountConnection_id, &sEnvironmentAccountConnection_arn, &sEnvironmentAccountConnection_managementAccountId, &sEnvironmentAccountConnection_environmentAccountId, &sEnvironmentAccountConnection_roleArn, &sEnvironmentAccountConnection_environmentName, &sEnvironmentAccountConnection_requestedAt, &sEnvironmentAccountConnection_lastModifiedAt, &sEnvironmentAccountConnection_status, &sEnvironmentAccountConnection_componentRoleArn, &sEnvironmentAccountConnection_codebuildRoleArn}, Hash: &hEnvironmentAccountConnection}
-var m_EnvironmentAccountConnectionStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentAccountConnectionStatusList_member}}
-var mEnvironmentAccountConnectionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentAccountConnectionSummary_id, &sEnvironmentAccountConnectionSummary_arn, &sEnvironmentAccountConnectionSummary_managementAccountId, &sEnvironmentAccountConnectionSummary_environmentAccountId, &sEnvironmentAccountConnectionSummary_roleArn, &sEnvironmentAccountConnectionSummary_environmentName, &sEnvironmentAccountConnectionSummary_requestedAt, &sEnvironmentAccountConnectionSummary_lastModifiedAt, &sEnvironmentAccountConnectionSummary_status, &sEnvironmentAccountConnectionSummary_componentRoleArn}, Hash: &hEnvironmentAccountConnectionSummary}
-var m_EnvironmentAccountConnectionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentAccountConnectionSummaryList_member}}
-var mEnvironmentState = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentState_spec, &sEnvironmentState_templateName, &sEnvironmentState_templateMajorVersion, &sEnvironmentState_templateMinorVersion}}
-var mEnvironmentSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentSummary_name, &sEnvironmentSummary_description, &sEnvironmentSummary_createdAt, &sEnvironmentSummary_lastDeploymentAttemptedAt, &sEnvironmentSummary_lastDeploymentSucceededAt, &sEnvironmentSummary_arn, &sEnvironmentSummary_templateName, &sEnvironmentSummary_templateMajorVersion, &sEnvironmentSummary_templateMinorVersion, &sEnvironmentSummary_deploymentStatus, &sEnvironmentSummary_deploymentStatusMessage, &sEnvironmentSummary_protonServiceRoleArn, &sEnvironmentSummary_environmentAccountConnectionId, &sEnvironmentSummary_environmentAccountId, &sEnvironmentSummary_provisioning, &sEnvironmentSummary_componentRoleArn, &sEnvironmentSummary_lastAttemptedDeploymentId, &sEnvironmentSummary_lastSucceededDeploymentId}, Hash: &hEnvironmentSummary}
-var m_EnvironmentSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentSummaryList_member}}
-var mEnvironmentTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentTemplate_name, &sEnvironmentTemplate_arn, &sEnvironmentTemplate_createdAt, &sEnvironmentTemplate_lastModifiedAt, &sEnvironmentTemplate_displayName, &sEnvironmentTemplate_description, &sEnvironmentTemplate_recommendedVersion, &sEnvironmentTemplate_encryptionKey, &sEnvironmentTemplate_provisioning}, Hash: &hEnvironmentTemplate}
-var mEnvironmentTemplateFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentTemplateFilter_templateName, &sEnvironmentTemplateFilter_majorVersion}}
-var m_EnvironmentTemplateFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentTemplateFilterList_member}}
-var mEnvironmentTemplateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentTemplateSummary_name, &sEnvironmentTemplateSummary_arn, &sEnvironmentTemplateSummary_createdAt, &sEnvironmentTemplateSummary_lastModifiedAt, &sEnvironmentTemplateSummary_displayName, &sEnvironmentTemplateSummary_description, &sEnvironmentTemplateSummary_recommendedVersion, &sEnvironmentTemplateSummary_provisioning}}
-var m_EnvironmentTemplateSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentTemplateSummaryList_member}}
-var mEnvironmentTemplateVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentTemplateVersion_templateName, &sEnvironmentTemplateVersion_majorVersion, &sEnvironmentTemplateVersion_minorVersion, &sEnvironmentTemplateVersion_recommendedMinorVersion, &sEnvironmentTemplateVersion_status, &sEnvironmentTemplateVersion_statusMessage, &sEnvironmentTemplateVersion_description, &sEnvironmentTemplateVersion_arn, &sEnvironmentTemplateVersion_createdAt, &sEnvironmentTemplateVersion_lastModifiedAt, &sEnvironmentTemplateVersion_schema}, Hash: &hEnvironmentTemplateVersion}
-var mEnvironmentTemplateVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sEnvironmentTemplateVersionSummary_templateName, &sEnvironmentTemplateVersionSummary_majorVersion, &sEnvironmentTemplateVersionSummary_minorVersion, &sEnvironmentTemplateVersionSummary_recommendedMinorVersion, &sEnvironmentTemplateVersionSummary_status, &sEnvironmentTemplateVersionSummary_statusMessage, &sEnvironmentTemplateVersionSummary_description, &sEnvironmentTemplateVersionSummary_arn, &sEnvironmentTemplateVersionSummary_createdAt, &sEnvironmentTemplateVersionSummary_lastModifiedAt}, Hash: &hEnvironmentTemplateVersionSummary}
-var m_EnvironmentTemplateVersionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EnvironmentTemplateVersionSummaryList_member}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var m_LatestSyncBlockers = smithy.SchemaMembers{List: []*smithy.Schema{&s_LatestSyncBlockers_member}}
-var mListServiceInstancesFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceInstancesFilter_key, &sListServiceInstancesFilter_value}}
-var m_ListServiceInstancesFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ListServiceInstancesFilterList_member}}
-var mOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sOutput_key, &sOutput_valueString}}
-var m_OutputsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OutputsList_member}}
-var mProvisionedResource = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisionedResource_name, &sProvisionedResource_identifier, &sProvisionedResource_provisioningEngine}}
-var m_ProvisionedResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProvisionedResourceList_member}}
-var mRepository = smithy.SchemaMembers{List: []*smithy.Schema{&sRepository_arn, &sRepository_provider, &sRepository_name, &sRepository_connectionArn, &sRepository_encryptionKey}}
-var mRepositoryBranch = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryBranch_arn, &sRepositoryBranch_provider, &sRepositoryBranch_name, &sRepositoryBranch_branch}}
-var mRepositoryBranchInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositoryBranchInput_provider, &sRepositoryBranchInput_name, &sRepositoryBranchInput_branch}}
-var mRepositorySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositorySummary_arn, &sRepositorySummary_provider, &sRepositorySummary_name, &sRepositorySummary_connectionArn}}
-var m_RepositorySummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositorySummaryList_member}}
-var mRepositorySyncAttempt = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositorySyncAttempt_startedAt, &sRepositorySyncAttempt_status, &sRepositorySyncAttempt_events}}
-var mRepositorySyncDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositorySyncDefinition_target, &sRepositorySyncDefinition_parent, &sRepositorySyncDefinition_branch, &sRepositorySyncDefinition_directory}}
-var m_RepositorySyncDefinitionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositorySyncDefinitionList_member}}
-var mRepositorySyncEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sRepositorySyncEvent_type, &sRepositorySyncEvent_externalId, &sRepositorySyncEvent_time, &sRepositorySyncEvent_event}}
-var m_RepositorySyncEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_RepositorySyncEvents_member}}
-var mResourceCountsSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceCountsSummary_total, &sResourceCountsSummary_failed, &sResourceCountsSummary_upToDate, &sResourceCountsSummary_behindMajor, &sResourceCountsSummary_behindMinor}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
-var mResourceSyncAttempt = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceSyncAttempt_initialRevision, &sResourceSyncAttempt_targetRevision, &sResourceSyncAttempt_target, &sResourceSyncAttempt_startedAt, &sResourceSyncAttempt_status, &sResourceSyncAttempt_events}}
-var mResourceSyncEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceSyncEvent_type, &sResourceSyncEvent_externalId, &sResourceSyncEvent_time, &sResourceSyncEvent_event}}
-var m_ResourceSyncEvents = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceSyncEvents_member}}
-var mRevision = smithy.SchemaMembers{List: []*smithy.Schema{&sRevision_repositoryName, &sRevision_repositoryProvider, &sRevision_sha, &sRevision_directory, &sRevision_branch}}
-var mS3ObjectSource = smithy.SchemaMembers{List: []*smithy.Schema{&sS3ObjectSource_bucket, &sS3ObjectSource_key}}
-var mService = smithy.SchemaMembers{List: []*smithy.Schema{&sService_name, &sService_description, &sService_arn, &sService_templateName, &sService_createdAt, &sService_lastModifiedAt, &sService_status, &sService_statusMessage, &sService_spec, &sService_pipeline, &sService_repositoryConnectionArn, &sService_repositoryId, &sService_branchName}, Hash: &hService}
-var mServiceInstance = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceInstance_name, &sServiceInstance_arn, &sServiceInstance_createdAt, &sServiceInstance_lastDeploymentAttemptedAt, &sServiceInstance_lastDeploymentSucceededAt, &sServiceInstance_serviceName, &sServiceInstance_environmentName, &sServiceInstance_templateName, &sServiceInstance_templateMajorVersion, &sServiceInstance_templateMinorVersion, &sServiceInstance_deploymentStatus, &sServiceInstance_deploymentStatusMessage, &sServiceInstance_spec, &sServiceInstance_lastClientRequestToken, &sServiceInstance_lastAttemptedDeploymentId, &sServiceInstance_lastSucceededDeploymentId}, Hash: &hServiceInstance}
-var mServiceInstanceState = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceInstanceState_spec, &sServiceInstanceState_templateName, &sServiceInstanceState_templateMajorVersion, &sServiceInstanceState_templateMinorVersion, &sServiceInstanceState_lastSuccessfulComponentDeploymentIds, &sServiceInstanceState_lastSuccessfulEnvironmentDeploymentId, &sServiceInstanceState_lastSuccessfulServicePipelineDeploymentId}}
-var mServiceInstanceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceInstanceSummary_name, &sServiceInstanceSummary_arn, &sServiceInstanceSummary_createdAt, &sServiceInstanceSummary_lastDeploymentAttemptedAt, &sServiceInstanceSummary_lastDeploymentSucceededAt, &sServiceInstanceSummary_serviceName, &sServiceInstanceSummary_environmentName, &sServiceInstanceSummary_templateName, &sServiceInstanceSummary_templateMajorVersion, &sServiceInstanceSummary_templateMinorVersion, &sServiceInstanceSummary_deploymentStatus, &sServiceInstanceSummary_deploymentStatusMessage, &sServiceInstanceSummary_lastAttemptedDeploymentId, &sServiceInstanceSummary_lastSucceededDeploymentId}, Hash: &hServiceInstanceSummary}
-var m_ServiceInstanceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceInstanceSummaryList_member}}
-var mServicePipeline = smithy.SchemaMembers{List: []*smithy.Schema{&sServicePipeline_arn, &sServicePipeline_createdAt, &sServicePipeline_lastDeploymentAttemptedAt, &sServicePipeline_lastDeploymentSucceededAt, &sServicePipeline_templateName, &sServicePipeline_templateMajorVersion, &sServicePipeline_templateMinorVersion, &sServicePipeline_deploymentStatus, &sServicePipeline_deploymentStatusMessage, &sServicePipeline_spec, &sServicePipeline_lastAttemptedDeploymentId, &sServicePipeline_lastSucceededDeploymentId}, Hash: &hServicePipeline}
-var mServicePipelineState = smithy.SchemaMembers{List: []*smithy.Schema{&sServicePipelineState_spec, &sServicePipelineState_templateName, &sServicePipelineState_templateMajorVersion, &sServicePipelineState_templateMinorVersion}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
-var mServiceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceSummary_name, &sServiceSummary_description, &sServiceSummary_arn, &sServiceSummary_templateName, &sServiceSummary_createdAt, &sServiceSummary_lastModifiedAt, &sServiceSummary_status, &sServiceSummary_statusMessage}}
-var m_ServiceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceSummaryList_member}}
-var mServiceSyncBlockerSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceSyncBlockerSummary_serviceName, &sServiceSyncBlockerSummary_serviceInstanceName, &sServiceSyncBlockerSummary_latestBlockers}}
-var mServiceSyncConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceSyncConfig_serviceName, &sServiceSyncConfig_repositoryProvider, &sServiceSyncConfig_repositoryName, &sServiceSyncConfig_branch, &sServiceSyncConfig_filePath}}
-var mServiceTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceTemplate_name, &sServiceTemplate_arn, &sServiceTemplate_createdAt, &sServiceTemplate_lastModifiedAt, &sServiceTemplate_displayName, &sServiceTemplate_description, &sServiceTemplate_recommendedVersion, &sServiceTemplate_encryptionKey, &sServiceTemplate_pipelineProvisioning}, Hash: &hServiceTemplate}
-var mServiceTemplateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceTemplateSummary_name, &sServiceTemplateSummary_arn, &sServiceTemplateSummary_createdAt, &sServiceTemplateSummary_lastModifiedAt, &sServiceTemplateSummary_displayName, &sServiceTemplateSummary_description, &sServiceTemplateSummary_recommendedVersion, &sServiceTemplateSummary_pipelineProvisioning}}
-var m_ServiceTemplateSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceTemplateSummaryList_member}}
-var m_ServiceTemplateSupportedComponentSourceInputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceTemplateSupportedComponentSourceInputList_member}}
-var mServiceTemplateVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceTemplateVersion_templateName, &sServiceTemplateVersion_majorVersion, &sServiceTemplateVersion_minorVersion, &sServiceTemplateVersion_recommendedMinorVersion, &sServiceTemplateVersion_status, &sServiceTemplateVersion_statusMessage, &sServiceTemplateVersion_description, &sServiceTemplateVersion_arn, &sServiceTemplateVersion_createdAt, &sServiceTemplateVersion_lastModifiedAt, &sServiceTemplateVersion_compatibleEnvironmentTemplates, &sServiceTemplateVersion_schema, &sServiceTemplateVersion_supportedComponentSources}, Hash: &hServiceTemplateVersion}
-var mServiceTemplateVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceTemplateVersionSummary_templateName, &sServiceTemplateVersionSummary_majorVersion, &sServiceTemplateVersionSummary_minorVersion, &sServiceTemplateVersionSummary_recommendedMinorVersion, &sServiceTemplateVersionSummary_status, &sServiceTemplateVersionSummary_statusMessage, &sServiceTemplateVersionSummary_description, &sServiceTemplateVersionSummary_arn, &sServiceTemplateVersionSummary_createdAt, &sServiceTemplateVersionSummary_lastModifiedAt}, Hash: &hServiceTemplateVersionSummary}
-var m_ServiceTemplateVersionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceTemplateVersionSummaryList_member}}
-var mSyncBlocker = smithy.SchemaMembers{List: []*smithy.Schema{&sSyncBlocker_id, &sSyncBlocker_type, &sSyncBlocker_status, &sSyncBlocker_createdReason, &sSyncBlocker_createdAt, &sSyncBlocker_contexts, &sSyncBlocker_resolvedReason, &sSyncBlocker_resolvedAt}}
-var mSyncBlockerContext = smithy.SchemaMembers{List: []*smithy.Schema{&sSyncBlockerContext_key, &sSyncBlockerContext_value}}
-var m_SyncBlockerContexts = smithy.SchemaMembers{List: []*smithy.Schema{&s_SyncBlockerContexts_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_key, &sTag_value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTemplateSyncConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateSyncConfig_templateName, &sTemplateSyncConfig_templateType, &sTemplateSyncConfig_repositoryProvider, &sTemplateSyncConfig_repositoryName, &sTemplateSyncConfig_branch, &sTemplateSyncConfig_subdirectory}}
-var mTemplateVersionSourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateVersionSourceInput_s3}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
-var mAcceptEnvironmentAccountConnectionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptEnvironmentAccountConnectionInput_id}}
-var mAcceptEnvironmentAccountConnectionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sAcceptEnvironmentAccountConnectionOutput_environmentAccountConnection}}
-var mCancelComponentDeploymentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelComponentDeploymentInput_componentName}}
-var mCancelComponentDeploymentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelComponentDeploymentOutput_component}}
-var mCancelEnvironmentDeploymentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelEnvironmentDeploymentInput_environmentName}}
-var mCancelEnvironmentDeploymentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelEnvironmentDeploymentOutput_environment}}
-var mCancelServiceInstanceDeploymentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelServiceInstanceDeploymentInput_serviceInstanceName, &sCancelServiceInstanceDeploymentInput_serviceName}}
-var mCancelServiceInstanceDeploymentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelServiceInstanceDeploymentOutput_serviceInstance}}
-var mCancelServicePipelineDeploymentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelServicePipelineDeploymentInput_serviceName}}
-var mCancelServicePipelineDeploymentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelServicePipelineDeploymentOutput_pipeline}}
-var mCreateComponentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateComponentInput_name, &sCreateComponentInput_description, &sCreateComponentInput_serviceName, &sCreateComponentInput_serviceInstanceName, &sCreateComponentInput_environmentName, &sCreateComponentInput_templateFile, &sCreateComponentInput_manifest, &sCreateComponentInput_serviceSpec, &sCreateComponentInput_tags, &sCreateComponentInput_clientToken}, Hash: &hCreateComponentInput}
-var mCreateComponentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateComponentOutput_component}}
-var mCreateEnvironmentAccountConnectionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentAccountConnectionInput_clientToken, &sCreateEnvironmentAccountConnectionInput_managementAccountId, &sCreateEnvironmentAccountConnectionInput_roleArn, &sCreateEnvironmentAccountConnectionInput_environmentName, &sCreateEnvironmentAccountConnectionInput_tags, &sCreateEnvironmentAccountConnectionInput_componentRoleArn, &sCreateEnvironmentAccountConnectionInput_codebuildRoleArn}}
-var mCreateEnvironmentAccountConnectionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentAccountConnectionOutput_environmentAccountConnection}}
-var mCreateEnvironmentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentInput_name, &sCreateEnvironmentInput_templateName, &sCreateEnvironmentInput_templateMajorVersion, &sCreateEnvironmentInput_templateMinorVersion, &sCreateEnvironmentInput_description, &sCreateEnvironmentInput_spec, &sCreateEnvironmentInput_protonServiceRoleArn, &sCreateEnvironmentInput_environmentAccountConnectionId, &sCreateEnvironmentInput_tags, &sCreateEnvironmentInput_provisioningRepository, &sCreateEnvironmentInput_componentRoleArn, &sCreateEnvironmentInput_codebuildRoleArn}, Hash: &hCreateEnvironmentInput}
-var mCreateEnvironmentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentOutput_environment}}
-var mCreateEnvironmentTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentTemplateInput_name, &sCreateEnvironmentTemplateInput_displayName, &sCreateEnvironmentTemplateInput_description, &sCreateEnvironmentTemplateInput_encryptionKey, &sCreateEnvironmentTemplateInput_provisioning, &sCreateEnvironmentTemplateInput_tags}}
-var mCreateEnvironmentTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentTemplateOutput_environmentTemplate}}
-var mCreateEnvironmentTemplateVersionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentTemplateVersionInput_clientToken, &sCreateEnvironmentTemplateVersionInput_templateName, &sCreateEnvironmentTemplateVersionInput_description, &sCreateEnvironmentTemplateVersionInput_majorVersion, &sCreateEnvironmentTemplateVersionInput_source, &sCreateEnvironmentTemplateVersionInput_tags}}
-var mCreateEnvironmentTemplateVersionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateEnvironmentTemplateVersionOutput_environmentTemplateVersion}}
-var mCreateRepositoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRepositoryInput_provider, &sCreateRepositoryInput_name, &sCreateRepositoryInput_connectionArn, &sCreateRepositoryInput_encryptionKey, &sCreateRepositoryInput_tags}}
-var mCreateRepositoryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRepositoryOutput_repository}}
-var mCreateServiceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceInput_name, &sCreateServiceInput_description, &sCreateServiceInput_templateName, &sCreateServiceInput_templateMajorVersion, &sCreateServiceInput_templateMinorVersion, &sCreateServiceInput_spec, &sCreateServiceInput_repositoryConnectionArn, &sCreateServiceInput_repositoryId, &sCreateServiceInput_branchName, &sCreateServiceInput_tags}, Hash: &hCreateServiceInput}
-var mCreateServiceInstanceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceInstanceInput_name, &sCreateServiceInstanceInput_serviceName, &sCreateServiceInstanceInput_spec, &sCreateServiceInstanceInput_templateMajorVersion, &sCreateServiceInstanceInput_templateMinorVersion, &sCreateServiceInstanceInput_tags, &sCreateServiceInstanceInput_clientToken}}
-var mCreateServiceInstanceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceInstanceOutput_serviceInstance}}
-var mCreateServiceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceOutput_service}}
-var mCreateServiceSyncConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceSyncConfigInput_serviceName, &sCreateServiceSyncConfigInput_repositoryProvider, &sCreateServiceSyncConfigInput_repositoryName, &sCreateServiceSyncConfigInput_branch, &sCreateServiceSyncConfigInput_filePath}}
-var mCreateServiceSyncConfigOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceSyncConfigOutput_serviceSyncConfig}}
-var mCreateServiceTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceTemplateInput_name, &sCreateServiceTemplateInput_displayName, &sCreateServiceTemplateInput_description, &sCreateServiceTemplateInput_encryptionKey, &sCreateServiceTemplateInput_pipelineProvisioning, &sCreateServiceTemplateInput_tags}}
-var mCreateServiceTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceTemplateOutput_serviceTemplate}}
-var mCreateServiceTemplateVersionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceTemplateVersionInput_clientToken, &sCreateServiceTemplateVersionInput_templateName, &sCreateServiceTemplateVersionInput_description, &sCreateServiceTemplateVersionInput_majorVersion, &sCreateServiceTemplateVersionInput_source, &sCreateServiceTemplateVersionInput_compatibleEnvironmentTemplates, &sCreateServiceTemplateVersionInput_tags, &sCreateServiceTemplateVersionInput_supportedComponentSources}}
-var mCreateServiceTemplateVersionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceTemplateVersionOutput_serviceTemplateVersion}}
-var mCreateTemplateSyncConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTemplateSyncConfigInput_templateName, &sCreateTemplateSyncConfigInput_templateType, &sCreateTemplateSyncConfigInput_repositoryProvider, &sCreateTemplateSyncConfigInput_repositoryName, &sCreateTemplateSyncConfigInput_branch, &sCreateTemplateSyncConfigInput_subdirectory}}
-var mCreateTemplateSyncConfigOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTemplateSyncConfigOutput_templateSyncConfig}}
-var mDeleteComponentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteComponentInput_name}}
-var mDeleteComponentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteComponentOutput_component}}
-var mDeleteDeploymentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDeploymentInput_id}}
-var mDeleteDeploymentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteDeploymentOutput_deployment}}
-var mDeleteEnvironmentAccountConnectionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEnvironmentAccountConnectionInput_id}}
-var mDeleteEnvironmentAccountConnectionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEnvironmentAccountConnectionOutput_environmentAccountConnection}}
-var mDeleteEnvironmentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEnvironmentInput_name}}
-var mDeleteEnvironmentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEnvironmentOutput_environment}}
-var mDeleteEnvironmentTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEnvironmentTemplateInput_name}}
-var mDeleteEnvironmentTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEnvironmentTemplateOutput_environmentTemplate}}
-var mDeleteEnvironmentTemplateVersionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEnvironmentTemplateVersionInput_templateName, &sDeleteEnvironmentTemplateVersionInput_majorVersion, &sDeleteEnvironmentTemplateVersionInput_minorVersion}}
-var mDeleteEnvironmentTemplateVersionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteEnvironmentTemplateVersionOutput_environmentTemplateVersion}}
-var mDeleteRepositoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRepositoryInput_provider, &sDeleteRepositoryInput_name}}
-var mDeleteRepositoryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRepositoryOutput_repository}}
-var mDeleteServiceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceInput_name}}
-var mDeleteServiceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceOutput_service}}
-var mDeleteServiceSyncConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceSyncConfigInput_serviceName}}
-var mDeleteServiceSyncConfigOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceSyncConfigOutput_serviceSyncConfig}}
-var mDeleteServiceTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceTemplateInput_name}}
-var mDeleteServiceTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceTemplateOutput_serviceTemplate}}
-var mDeleteServiceTemplateVersionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceTemplateVersionInput_templateName, &sDeleteServiceTemplateVersionInput_majorVersion, &sDeleteServiceTemplateVersionInput_minorVersion}}
-var mDeleteServiceTemplateVersionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceTemplateVersionOutput_serviceTemplateVersion}}
-var mDeleteTemplateSyncConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTemplateSyncConfigInput_templateName, &sDeleteTemplateSyncConfigInput_templateType}}
-var mDeleteTemplateSyncConfigOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTemplateSyncConfigOutput_templateSyncConfig}}
-var mGetAccountSettingsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAccountSettingsOutput_accountSettings}}
-var mGetComponentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetComponentInput_name}}
-var mGetComponentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetComponentOutput_component}}
-var mGetDeploymentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeploymentInput_id, &sGetDeploymentInput_environmentName, &sGetDeploymentInput_serviceName, &sGetDeploymentInput_serviceInstanceName, &sGetDeploymentInput_componentName}}
-var mGetDeploymentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDeploymentOutput_deployment}}
-var mGetEnvironmentAccountConnectionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentAccountConnectionInput_id}}
-var mGetEnvironmentAccountConnectionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentAccountConnectionOutput_environmentAccountConnection}}
-var mGetEnvironmentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentInput_name}}
-var mGetEnvironmentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentOutput_environment}}
-var mGetEnvironmentTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentTemplateInput_name}}
-var mGetEnvironmentTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentTemplateOutput_environmentTemplate}}
-var mGetEnvironmentTemplateVersionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentTemplateVersionInput_templateName, &sGetEnvironmentTemplateVersionInput_majorVersion, &sGetEnvironmentTemplateVersionInput_minorVersion}}
-var mGetEnvironmentTemplateVersionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEnvironmentTemplateVersionOutput_environmentTemplateVersion}}
-var mGetRepositoryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRepositoryInput_provider, &sGetRepositoryInput_name}}
-var mGetRepositoryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRepositoryOutput_repository}}
-var mGetRepositorySyncStatusInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRepositorySyncStatusInput_repositoryName, &sGetRepositorySyncStatusInput_repositoryProvider, &sGetRepositorySyncStatusInput_branch, &sGetRepositorySyncStatusInput_syncType}}
-var mGetRepositorySyncStatusOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRepositorySyncStatusOutput_latestSync}}
-var mGetResourcesSummaryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourcesSummaryOutput_counts}}
-var mGetServiceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceInput_name}}
-var mGetServiceInstanceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceInstanceInput_name, &sGetServiceInstanceInput_serviceName}}
-var mGetServiceInstanceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceInstanceOutput_serviceInstance}}
-var mGetServiceInstanceSyncStatusInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceInstanceSyncStatusInput_serviceName, &sGetServiceInstanceSyncStatusInput_serviceInstanceName}}
-var mGetServiceInstanceSyncStatusOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceInstanceSyncStatusOutput_latestSync, &sGetServiceInstanceSyncStatusOutput_latestSuccessfulSync, &sGetServiceInstanceSyncStatusOutput_desiredState}}
-var mGetServiceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceOutput_service}}
-var mGetServiceSyncBlockerSummaryInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceSyncBlockerSummaryInput_serviceName, &sGetServiceSyncBlockerSummaryInput_serviceInstanceName}}
-var mGetServiceSyncBlockerSummaryOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceSyncBlockerSummaryOutput_serviceSyncBlockerSummary}}
-var mGetServiceSyncConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceSyncConfigInput_serviceName}}
-var mGetServiceSyncConfigOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceSyncConfigOutput_serviceSyncConfig}}
-var mGetServiceTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceTemplateInput_name}}
-var mGetServiceTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceTemplateOutput_serviceTemplate}}
-var mGetServiceTemplateVersionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceTemplateVersionInput_templateName, &sGetServiceTemplateVersionInput_majorVersion, &sGetServiceTemplateVersionInput_minorVersion}}
-var mGetServiceTemplateVersionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceTemplateVersionOutput_serviceTemplateVersion}}
-var mGetTemplateSyncConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTemplateSyncConfigInput_templateName, &sGetTemplateSyncConfigInput_templateType}}
-var mGetTemplateSyncConfigOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTemplateSyncConfigOutput_templateSyncConfig}}
-var mGetTemplateSyncStatusInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTemplateSyncStatusInput_templateName, &sGetTemplateSyncStatusInput_templateType, &sGetTemplateSyncStatusInput_templateVersion}}
-var mGetTemplateSyncStatusOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTemplateSyncStatusOutput_latestSync, &sGetTemplateSyncStatusOutput_latestSuccessfulSync, &sGetTemplateSyncStatusOutput_desiredState}}
-var mListComponentOutputsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListComponentOutputsInput_componentName, &sListComponentOutputsInput_nextToken, &sListComponentOutputsInput_deploymentId}}
-var mListComponentOutputsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListComponentOutputsOutput_nextToken, &sListComponentOutputsOutput_outputs}}
-var mListComponentProvisionedResourcesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListComponentProvisionedResourcesInput_componentName, &sListComponentProvisionedResourcesInput_nextToken}}
-var mListComponentProvisionedResourcesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListComponentProvisionedResourcesOutput_nextToken, &sListComponentProvisionedResourcesOutput_provisionedResources}}
-var mListComponentsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListComponentsInput_nextToken, &sListComponentsInput_environmentName, &sListComponentsInput_serviceName, &sListComponentsInput_serviceInstanceName, &sListComponentsInput_maxResults}}
-var mListComponentsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListComponentsOutput_nextToken, &sListComponentsOutput_components}}
-var mListDeploymentsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeploymentsInput_nextToken, &sListDeploymentsInput_environmentName, &sListDeploymentsInput_serviceName, &sListDeploymentsInput_serviceInstanceName, &sListDeploymentsInput_componentName, &sListDeploymentsInput_maxResults}}
-var mListDeploymentsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDeploymentsOutput_nextToken, &sListDeploymentsOutput_deployments}}
-var mListEnvironmentAccountConnectionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentAccountConnectionsInput_requestedBy, &sListEnvironmentAccountConnectionsInput_environmentName, &sListEnvironmentAccountConnectionsInput_statuses, &sListEnvironmentAccountConnectionsInput_nextToken, &sListEnvironmentAccountConnectionsInput_maxResults}}
-var mListEnvironmentAccountConnectionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentAccountConnectionsOutput_environmentAccountConnections, &sListEnvironmentAccountConnectionsOutput_nextToken}}
-var mListEnvironmentOutputsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentOutputsInput_environmentName, &sListEnvironmentOutputsInput_nextToken, &sListEnvironmentOutputsInput_deploymentId}}
-var mListEnvironmentOutputsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentOutputsOutput_nextToken, &sListEnvironmentOutputsOutput_outputs}}
-var mListEnvironmentProvisionedResourcesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentProvisionedResourcesInput_environmentName, &sListEnvironmentProvisionedResourcesInput_nextToken}}
-var mListEnvironmentProvisionedResourcesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentProvisionedResourcesOutput_nextToken, &sListEnvironmentProvisionedResourcesOutput_provisionedResources}}
-var mListEnvironmentsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentsInput_nextToken, &sListEnvironmentsInput_maxResults, &sListEnvironmentsInput_environmentTemplates}}
-var mListEnvironmentsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentsOutput_nextToken, &sListEnvironmentsOutput_environments}}
-var mListEnvironmentTemplatesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentTemplatesInput_nextToken, &sListEnvironmentTemplatesInput_maxResults}}
-var mListEnvironmentTemplatesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentTemplatesOutput_nextToken, &sListEnvironmentTemplatesOutput_templates}}
-var mListEnvironmentTemplateVersionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentTemplateVersionsInput_nextToken, &sListEnvironmentTemplateVersionsInput_maxResults, &sListEnvironmentTemplateVersionsInput_templateName, &sListEnvironmentTemplateVersionsInput_majorVersion}}
-var mListEnvironmentTemplateVersionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListEnvironmentTemplateVersionsOutput_nextToken, &sListEnvironmentTemplateVersionsOutput_templateVersions}}
-var mListRepositoriesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRepositoriesInput_nextToken, &sListRepositoriesInput_maxResults}}
-var mListRepositoriesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRepositoriesOutput_nextToken, &sListRepositoriesOutput_repositories}}
-var mListRepositorySyncDefinitionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRepositorySyncDefinitionsInput_repositoryName, &sListRepositorySyncDefinitionsInput_repositoryProvider, &sListRepositorySyncDefinitionsInput_syncType, &sListRepositorySyncDefinitionsInput_nextToken}}
-var mListRepositorySyncDefinitionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListRepositorySyncDefinitionsOutput_nextToken, &sListRepositorySyncDefinitionsOutput_syncDefinitions}}
-var mListServiceInstanceOutputsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceInstanceOutputsInput_serviceInstanceName, &sListServiceInstanceOutputsInput_serviceName, &sListServiceInstanceOutputsInput_nextToken, &sListServiceInstanceOutputsInput_deploymentId}}
-var mListServiceInstanceOutputsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceInstanceOutputsOutput_nextToken, &sListServiceInstanceOutputsOutput_outputs}}
-var mListServiceInstanceProvisionedResourcesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceInstanceProvisionedResourcesInput_serviceName, &sListServiceInstanceProvisionedResourcesInput_serviceInstanceName, &sListServiceInstanceProvisionedResourcesInput_nextToken}}
-var mListServiceInstanceProvisionedResourcesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceInstanceProvisionedResourcesOutput_nextToken, &sListServiceInstanceProvisionedResourcesOutput_provisionedResources}}
-var mListServiceInstancesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceInstancesInput_serviceName, &sListServiceInstancesInput_nextToken, &sListServiceInstancesInput_maxResults, &sListServiceInstancesInput_filters, &sListServiceInstancesInput_sortBy, &sListServiceInstancesInput_sortOrder}}
-var mListServiceInstancesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceInstancesOutput_nextToken, &sListServiceInstancesOutput_serviceInstances}}
-var mListServicePipelineOutputsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicePipelineOutputsInput_serviceName, &sListServicePipelineOutputsInput_nextToken, &sListServicePipelineOutputsInput_deploymentId}}
-var mListServicePipelineOutputsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicePipelineOutputsOutput_nextToken, &sListServicePipelineOutputsOutput_outputs}}
-var mListServicePipelineProvisionedResourcesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicePipelineProvisionedResourcesInput_serviceName, &sListServicePipelineProvisionedResourcesInput_nextToken}}
-var mListServicePipelineProvisionedResourcesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicePipelineProvisionedResourcesOutput_nextToken, &sListServicePipelineProvisionedResourcesOutput_provisionedResources}}
-var mListServicesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesInput_nextToken, &sListServicesInput_maxResults}}
-var mListServicesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesOutput_nextToken, &sListServicesOutput_services}}
-var mListServiceTemplatesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceTemplatesInput_nextToken, &sListServiceTemplatesInput_maxResults}}
-var mListServiceTemplatesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceTemplatesOutput_nextToken, &sListServiceTemplatesOutput_templates}}
-var mListServiceTemplateVersionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceTemplateVersionsInput_nextToken, &sListServiceTemplateVersionsInput_maxResults, &sListServiceTemplateVersionsInput_templateName, &sListServiceTemplateVersionsInput_majorVersion}}
-var mListServiceTemplateVersionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceTemplateVersionsOutput_nextToken, &sListServiceTemplateVersionsOutput_templateVersions}}
-var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn, &sListTagsForResourceInput_nextToken, &sListTagsForResourceInput_maxResults}}
-var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags, &sListTagsForResourceOutput_nextToken}}
-var mNotifyResourceDeploymentStatusChangeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sNotifyResourceDeploymentStatusChangeInput_resourceArn, &sNotifyResourceDeploymentStatusChangeInput_status, &sNotifyResourceDeploymentStatusChangeInput_outputs, &sNotifyResourceDeploymentStatusChangeInput_deploymentId, &sNotifyResourceDeploymentStatusChangeInput_statusMessage}}
-var mRejectEnvironmentAccountConnectionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectEnvironmentAccountConnectionInput_id}}
-var mRejectEnvironmentAccountConnectionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectEnvironmentAccountConnectionOutput_environmentAccountConnection}}
-var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
-var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
-var mUpdateAccountSettingsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountSettingsInput_pipelineServiceRoleArn, &sUpdateAccountSettingsInput_pipelineProvisioningRepository, &sUpdateAccountSettingsInput_deletePipelineProvisioningRepository, &sUpdateAccountSettingsInput_pipelineCodebuildRoleArn}}
-var mUpdateAccountSettingsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAccountSettingsOutput_accountSettings}}
-var mUpdateComponentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateComponentInput_name, &sUpdateComponentInput_deploymentType, &sUpdateComponentInput_description, &sUpdateComponentInput_serviceName, &sUpdateComponentInput_serviceInstanceName, &sUpdateComponentInput_serviceSpec, &sUpdateComponentInput_templateFile, &sUpdateComponentInput_clientToken}}
-var mUpdateComponentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateComponentOutput_component}}
-var mUpdateEnvironmentAccountConnectionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnvironmentAccountConnectionInput_id, &sUpdateEnvironmentAccountConnectionInput_roleArn, &sUpdateEnvironmentAccountConnectionInput_componentRoleArn, &sUpdateEnvironmentAccountConnectionInput_codebuildRoleArn}}
-var mUpdateEnvironmentAccountConnectionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnvironmentAccountConnectionOutput_environmentAccountConnection}}
-var mUpdateEnvironmentInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnvironmentInput_name, &sUpdateEnvironmentInput_description, &sUpdateEnvironmentInput_spec, &sUpdateEnvironmentInput_templateMajorVersion, &sUpdateEnvironmentInput_templateMinorVersion, &sUpdateEnvironmentInput_protonServiceRoleArn, &sUpdateEnvironmentInput_deploymentType, &sUpdateEnvironmentInput_environmentAccountConnectionId, &sUpdateEnvironmentInput_provisioningRepository, &sUpdateEnvironmentInput_componentRoleArn, &sUpdateEnvironmentInput_codebuildRoleArn}, Hash: &hUpdateEnvironmentInput}
-var mUpdateEnvironmentOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnvironmentOutput_environment}}
-var mUpdateEnvironmentTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnvironmentTemplateInput_name, &sUpdateEnvironmentTemplateInput_displayName, &sUpdateEnvironmentTemplateInput_description}}
-var mUpdateEnvironmentTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnvironmentTemplateOutput_environmentTemplate}}
-var mUpdateEnvironmentTemplateVersionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnvironmentTemplateVersionInput_templateName, &sUpdateEnvironmentTemplateVersionInput_majorVersion, &sUpdateEnvironmentTemplateVersionInput_minorVersion, &sUpdateEnvironmentTemplateVersionInput_description, &sUpdateEnvironmentTemplateVersionInput_status}}
-var mUpdateEnvironmentTemplateVersionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEnvironmentTemplateVersionOutput_environmentTemplateVersion}}
-var mUpdateServiceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceInput_name, &sUpdateServiceInput_description, &sUpdateServiceInput_spec}}
-var mUpdateServiceInstanceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceInstanceInput_name, &sUpdateServiceInstanceInput_serviceName, &sUpdateServiceInstanceInput_deploymentType, &sUpdateServiceInstanceInput_spec, &sUpdateServiceInstanceInput_templateMajorVersion, &sUpdateServiceInstanceInput_templateMinorVersion, &sUpdateServiceInstanceInput_clientToken}}
-var mUpdateServiceInstanceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceInstanceOutput_serviceInstance}}
-var mUpdateServiceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceOutput_service}}
-var mUpdateServicePipelineInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServicePipelineInput_serviceName, &sUpdateServicePipelineInput_spec, &sUpdateServicePipelineInput_deploymentType, &sUpdateServicePipelineInput_templateMajorVersion, &sUpdateServicePipelineInput_templateMinorVersion}}
-var mUpdateServicePipelineOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServicePipelineOutput_pipeline}}
-var mUpdateServiceSyncBlockerInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceSyncBlockerInput_id, &sUpdateServiceSyncBlockerInput_resolvedReason}}
-var mUpdateServiceSyncBlockerOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceSyncBlockerOutput_serviceName, &sUpdateServiceSyncBlockerOutput_serviceInstanceName, &sUpdateServiceSyncBlockerOutput_serviceSyncBlocker}}
-var mUpdateServiceSyncConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceSyncConfigInput_serviceName, &sUpdateServiceSyncConfigInput_repositoryProvider, &sUpdateServiceSyncConfigInput_repositoryName, &sUpdateServiceSyncConfigInput_branch, &sUpdateServiceSyncConfigInput_filePath}}
-var mUpdateServiceSyncConfigOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceSyncConfigOutput_serviceSyncConfig}}
-var mUpdateServiceTemplateInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceTemplateInput_name, &sUpdateServiceTemplateInput_displayName, &sUpdateServiceTemplateInput_description}}
-var mUpdateServiceTemplateOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceTemplateOutput_serviceTemplate}}
-var mUpdateServiceTemplateVersionInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceTemplateVersionInput_templateName, &sUpdateServiceTemplateVersionInput_majorVersion, &sUpdateServiceTemplateVersionInput_minorVersion, &sUpdateServiceTemplateVersionInput_description, &sUpdateServiceTemplateVersionInput_status, &sUpdateServiceTemplateVersionInput_compatibleEnvironmentTemplates, &sUpdateServiceTemplateVersionInput_supportedComponentSources}}
-var mUpdateServiceTemplateVersionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceTemplateVersionOutput_serviceTemplateVersion}}
-var mUpdateTemplateSyncConfigInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTemplateSyncConfigInput_templateName, &sUpdateTemplateSyncConfigInput_templateType, &sUpdateTemplateSyncConfigInput_repositoryProvider, &sUpdateTemplateSyncConfigInput_repositoryName, &sUpdateTemplateSyncConfigInput_branch, &sUpdateTemplateSyncConfigInput_subdirectory}}
-var mUpdateTemplateSyncConfigOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateTemplateSyncConfigOutput_templateSyncConfig}}
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
 
-var hComponent = smithy.MemberHash{Seed: 7, Slots: []uint16{
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e30oA,
+	eBf6q,
+	e0Y9n,
+	eUlCI,
+	ekUt3,
+	e8j8c,
+	erm17,
+	egkpi,
+	enddF,
+	ef5GR,
+	ewxYa,
+	eEohG,
+	et8D4,
+	eofrX,
+	egUNE,
+	ejyPH,
+	ee6W4,
+	epuLL,
+	eocYy,
+	e6PRf,
+	ewFqp,
+	eR9Uc,
+	eNgxV,
+	eSWaB,
+	eSKyh,
+	e1VlT,
+	eDfqX,
+	ezEGm,
+	egrUw,
+	e8p2r,
+	eS9hc,
+	eE2Gq,
+	e8Qmn,
+	en1vq,
+	eHgR2,
+	e2gEF,
+	em3qm,
+	et6Si,
+	edBNX,
+	eD06E,
+	eCpMv,
+	eQYdc,
+	edRly,
+	eIUMk,
+	eLGaX,
+	erxvV,
+	e1Y7P,
+	eRBQN,
+	eQOdu,
+	egT1U,
+	evXi3,
+	eFl4J,
+	ewgRJ,
+	ee5RT,
+	eZCvV,
+	enuhj,
+	eHPYh,
+	e2YLS,
+	eNzzQ,
+	eyED5,
+	et7BT,
+	eCvDW,
+	e0rne,
+	etGgd,
+	eIRPJ,
+	eJ36r,
+	e7M9u,
+	eugxV,
+	eM9Sf,
+	egGe7,
+	eOZBu,
+	eTF9d,
+	edZFM,
+	eUNRB,
+	eOjdS,
+	eAwjC,
+	eCz5w,
+	ebDjt,
+	ehiwU,
+	e0nzp,
+	e8dVz,
+	e2182,
+	epgKm,
+	eyDP4,
+	eM2Ub,
+	evfmd,
+	eK7T9,
+	ew1az,
+	erhKV, eeVOu,
+	e56yS, esSLC, eI1qL, emv8w,
+	ec9eP,
+	e4vtH,
+	eqxK1,
+	e79yb,
+	eMQq9,
+	edzaB, e5BxY, ePP06,
+	eBLKb, eIFXX, eILnq,
+	epEuR, eu6p3,
+	eX8Ip, eAs5G,
+	eJOxw, exrRa, eGFhh, ery7c, eAPny, eUeCp, exs5M, ekgjR, eiJLd, ezvdC, eDxRz, eIy9V, ewSRV, e8Eu4, eaZ04, eaAzx, ev2bE,
+	euiKh,
+	ezsom, eeMok,
+	evj5O,
+	e225c, eTwhe, elu9F, eMbGA, eeajs,
+	eWiwB, eNhJB, eOYV2, eVafD, eM0Y1, eWiIZ, ejveZ, eJMv6, eJWhK, e91wV, eQJna, e7b5Q, eK7HR, eKCqG,
+	eYtmI, eTit2,
+	erXRE, eXdI4,
+	ejXSH, e4JUu, epx8p, emYh3, eXdpC, eG062, evJVW, eseNE,
+	eIRM9, eiKfy, egfnq, ekKht, eBiZ4, eo2XQ, eWUq4, eTNpD, et4by, ekdzb, e1FjF, ejRAQ, ezbSp, eE5xP, ekazD, eE4Dl, eQyiU, eCdAD, ecoEX,
+	e0wPH,
+	e0tVl,
+	eFxBm, elrHD, ecTMQ, erLwH, eWVGU,
+	eAkgy,
+	eEAG6, ehKm3, eccMj, eEiTq, ebWr9, e2ZVg, eXTaV, er23f, eVdT6, eaVzI, ej5RZ, eihqp, eZvPu, eKfET, eKAew, es1mn,
+	eUuvp, eAmhW,
+	ePgRc,
+	eNn5I,
+	eaKgY,
+	eKtJd,
+	eoHu7,
+	ePFhA, edjKp, eyVVj, e09Co, ePdg5, eaQxm, eTCpN, e1lGE, eMkkV, eRPUV, e69lI, eHYO4, eWsti, ezB7m, e4smb, e4sX2, e0g97, ekOTR, eLwhf, exe0c, eJlfL, euhnC,
+	evsrc, e3mSF, eEIoN, e1I7M, ezggF, eXxua, eCBHL, exclX, eAFxo, eq5lM, eKjxh, eoTZF,
+	euFWE,
+	ey2bJ,
+	eyp5Y,
+	eT2to,
+	ex9m9, er9iM,
+	eIZ9n, eEEUl, eXrwq, ed8Y6, evLRj, evjOs, eZjqo, ehAOy, eFQyx, eIPNJ, e7oLD,
+	eDgEA, e7JxL,
+	epmZy,
+	eLGkq, eZaAH, ePD0w, ePLwe, eTtm0,
+	eh7QT, eVrpp, eL1qi, eJ3js, eB6Vv, eg5rI, eqsEZ, eK8lX, eGYsx, ezrUz, eLhrj, evWrR, eZEAh, exwqJ, e1rZF, emdBP, eSP7C, e22TV, eAAk6,
+	ehVGe, evjBI,
+	ewgg3, e4wOQ, eoQyv, eVGQh, ePJ8i, e51xC, eRysy, eg9Zy, eH0PF, eZwmM,
+	edZRK,
+	eUMFQ, e6eay, e8P6k,
+	el5KW, ewfJm,
+	eZAkH, eRaBp, ePS5g, ekao8, eyOsp, efGpc, eIq0W, eFoAG, eNOr4,
+	eWisR, exgfV,
+	e4YBs, eZEoy, e79Fa, e9r0P, ev7R8, eqGjg, elgEB, eAFgM, ebour, eGtUt, eupqy, erftJ,
+	e4Jvv,
+	eOfFP, eEpN0, eUJHp, eOAQs, ekVgx, ejEIW, ebtPx, emPTo, eZnAq, em924, e4hX5,
+	et9Az, eYH6s,
+	euPT3,
+	epmMQ,
+	eEwUa,
+	ew1MU, eFXmQ,
+	eS3ZX, ezdaE,
+	eiETV, eMStI, eEz5Y,
+	eTsf1,
+	ekcJ7, ekWQ3,
+	e0EPS,
+	edy5n,
+	ekTVV,
+	eEW8R,
+	euscM,
+	eMUT4, ewU2j, e1mvy,
+	eUCQJ,
+	ehOFf, eM9eY,
+	eEArD,
+	eC1wB, ejvxr, eZ4b3, eSYRY,
+	eELAj,
+	eCZE7,
+	eMUMH, ez6B7,
+	eYnzN,
+	ew68s,
+	e8hnc, elUtu, eVgpQ, efqzQ, eJDax, ek38S,
+	ez9xS,
+	esnIP, ePFwM, ewqpf, e0cZz, ewCWY,
+	eiKW3, eNV8e, e1yPH, ezlCu,
+	eWEyr,
+	e0SVp,
+	e0fTR,
+	eX3wn, ePS6c, epjMC, eFx6M, eP9BS,
+	evTkY, eQw8x,
+	eFuNa, em9BJ, eqiLA, eELU9,
+	euhr0, eBmro, etBkO, emgJV, e6Vvd,
+	e1H5l, elxLX,
+	eWbmu, e84A9, e5TYv, eqWPi, ez5W8,
+	eygzX, eraG5,
+	eAZTz,
+	eci8D, e9q7D, ez2fU, e0qGh, eGVYF, erFsb,
+	eaLyV,
+	eSKtp,
+	eu92O,
+	evunP, ezfzD,
+	efwUI, ezgrj, eMgql, ewU78, ecRBr, ecSrC, ekaV9,
+	eIylL, ehzqL, eSB0X, eTAp6, eDvDE,
+	ejG63, eH2if,
+	ezxXo,
+	eAnPf, eJn1P, eF45N, ex6F4, eljeG, e3iRJ,
+	eRsV6,
+	eND2I,
+	eQbiU,
+	ey6pM,
+	eMiwx, eW5wI, exu8C,
+	eiqQT, ewFFe, eztWJ, ejXWl, exzeS, eBUBY, ewf0L, eW0Eu, exlf7, eT5zr, evMTp, eyaRz, e01ZV, eIUW3,
+	etfL7,
+	ewmUB, eiyLE, e10XN, e6o9r, eohPN, elFg0, elGEL, e7hwJ, eonSz, e73OF, eWKj4, ezAE5, eiUT4, ewgfd, e6SWJ, eb1eo, eWe4R,
+	eGPP6,
+	ekWNQ, egqZY, eqgB6, elHps, edACN, eLBYF, eFh28, e9wlo,
+	eiChL, eUUnT, eR9nr, eB0YP, epIXH, ep74D, eJcaZ, eQ1IH, eijBs, eThkN, eE31T, egeGp, eyzQS, ex5TR, eyZsV,
+	ekZ0n, efOau,
+	e2SAE, e1eZT, ejXox, e9oi5, exth7, ejhpU, eFObT, eVQkS, e3c6k, eIJgN, e9rYb, eVeWG, eZKDP,
+	eFWM1, eMBIG, evMkV, e32kX, eXJVb,
+	e0a0b, eqpX5,
+	eA0Rz,
+	e2flm, eqZx8, eUIv0, el7hA, eidZA, e0N0B, epkC2, eF8uf, ezea8,
+	eQBzM, ei4oi,
+	eymUJ, eh5aW, eN6la, e4ps9,
+	eb2kz, e34kl, e5acu, etiao, epNQo, ety9k,
+	e811Y, e1YWI, eQzOJ, eVJsi, eR3iE, errMo, eqPjm, epC2X, e0fBf, eTf83,
+	ebuEu,
+	ealg9, eOZVA, eUD62, e24ZN, elcML, eY5R8, eu3rR, equPU, eU6wt,
+	ehqlB, eio4P,
+	eBaz3, ePj9P,
+	e1sy5,
+	eQEwW, ePSBT, ekEtb, erNQx, eNLc4, edDYk, ezFyJ, eKkEv, eWB0k, eRKbF, eE7Qp, epGkK, e54Q4, eoeYg,
+	eHHrn,
+	eVIWr, eer44, ekovl, eEcTY, e0Ow2, eJlZ2, ecvCk, ewlmB, en4aQ, ed59y, eep3f,
+	eQ4YG, ebGHz,
+	egsF5,
+	eUl7Y,
+	eqgcq,
+	ebS30,
+	enwdo,
+	epBci, eKK2R, eIRFY, eVhlG, ekCAK, efwwG, easek, eot4e, eZvR5,
+	eYDjK, eHLtn, eSzGQ,
+	eQNFF, esVXm,
+	e2LMx,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	esQkn,
+	edxkU,
+	eN8TH,
+	eNzGo, eXAPq, eRfcK, eIMcq, e8K7H, esiYZ, ecCd9,
+	eWRv4,
+	efHas,
+	eHAbe, eCfWH,
+	eb7ty,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt,
+	e7xCO, eOat2,
+	emNtb, espkj,
+	e0Wb8, elRHk,
+	e8Pqh, enQ2B,
+	e3khY, eMbT6,
+	e230t, eKvil,
+	eIncJ, eHwSP, ewkOa,
+	eixhB, esVcP,
+	eBW1G, enTzY,
+	eeR4f, e991A,
+	eM3ZQ, ea3vX, etlNU, eZtnc, ekKFr, eU3JH, e8oMj, esz1A, eZYtz, ehz3F, ec6DF,
+	e4DpF, ersTj,
+	eMr2E, eZkvl, eCVdK, eRSx7, elYjB, eJRH2, ezkPU, e0Gmv,
+	eP3o3, eFHGd,
+	euLiS, eS2cy, eM7he, e1Dit, eNxFd, egIR3, eYK61, eQQUz, eClBh, ez00p, ePeyU, eCYn9, egx7z,
+	e4o7l, eAixQ,
+	eUDEi, eVsDi, eO2v0, eAhuK, e6kwt, ewJSD, eVYEY,
+	eYxof, eN1k2,
+	ef2Qj, e0oAv, eJ7bP, eAonw, ejG8Y, eo0L2, eiHGf,
+	e3Adw, eXyc0,
+	e4i7l, eaBBf, ehkhZ, eI3FL, eFAYY, eZtKu,
+	eKBUy, e5ANt,
+	eruRl, eJao3, eIXjQ, exRkB, eQ3ii, ej3oP, e4nNd, evvOq, eRI9Y, eElCK, ewbew,
+	eQFOS, eiG4u, emA1o, eT4CX, eaGFu, e1QE4, eqgnV, eoegZ,
+	eXDcE, ebWft,
+	enHqb, eJ1zB,
+	e8BRf, ejhC1, ecnja, eCayd, esW75, eaa9Y,
+	eTtJh, eAbMf,
+	eNHBU, ex4VG, epHbf, egUKB, eRAlU, e3lgq, eBrOF,
+	elk06, ekHFB,
+	eJWox, ewIgr, eQiYS, ec8TY, eQgqJ, e3pAz, ewC1w, ecVzd, etc1j,
+	elJTX, ebyAP,
+	ejZZ8, eBj6O, ezKKG, e4iWV, ecult, ep3Cr, egyIC,
+	eU2lk, eYWL1,
+	eksJe, eWuC0,
+	eCco9, elSXf,
+	eKWU9, eycF0,
+	evCR6, eQfHf,
+	eIj9B, eiWD2,
+	emhBl, eYTEu,
+	e6Hjs, exGFt,
+	eYUq9, e3h8M,
+	ex1Cz, ecs99,
+	e3V5R, eDVPI,
+	ekd8h, ei4XR, ewzhM, ef29n,
+	eEQVA, eJkL3,
+	e0BoT, eCn01, eia6i,
+	eBz3s, e07GP,
+	eHZuO, ekbxl,
+	eefN0, ekUIh,
+	egpBX, eJzAq,
+	eoJ2x, eX7ol,
+	erjhe, eQzH2,
+	eRvwK, eS2Ym,
+	e11m7, ekXOK, eEUtO, ee4V0,
+	et71U, eqiFK,
+	ecY3B, eWoA7, eY4KB,
+	e6K0f, eXGAs,
+	evk0z,
+	eq1lt, eyFGr,
+	eBm0h, eUGcq,
+	exklC, eYlcQ,
+	ej3dT, ejEfJ, eGfZI, en1aO, e4Jq3, erCdR,
+	erGqI, eKBrR,
+	eDLxN, ezXp4,
+	elYjG, e2G7C,
+	eS9JU, eHiBj,
+	ekP21, eF9C7,
+	egm8w, ebJn4,
+	eXTD2, eGPdL,
+	evTE3, eovM9, efbIh, ekF1J,
+	ed1ob, ekGwS,
+	elsLe, ekeFp, e3Csd,
+	eukf2, e8Fu2,
+	ezb9t, etayq, ezTDj, e38c9, eZXQW,
+	eD9g4, e1fa1,
+	exFvz,
+	eN3r3, e7WcH,
+	eVJmL, ebHYr,
+	exDHI, ePSxa, elOPr,
+	eWxxH, egTmM,
+	eKJ2h, elnv0, e9wlQ,
+	evZBr, eZTHx, erC9s, e4pg4,
+	e9pyt, eRTak,
+	eeiY6, eTWm1, eMbo6,
+	etOYX, eg5KI,
+	esiJi, eJUTt,
+	eweOs, ecJtp,
+	e4DOZ, evx0c,
+	eNw7Z, eNcYp,
+	e6Tmz, ekrIJ, eXRtS, eJiij,
+	ejtss, ejLms,
+	etuFg, e4Oa7, elSKX,
+	eRh7r, eskFm,
+	eiFt1, efEpl, eyqnU, eX8xU,
+	eUdrQ, eBDiL, eMYtt, e5got,
+	eddZs, eJFYc, e8M4k, erF8m,
+	emDwx, eGLG5, e8I3N,
+	ettCD, ecTxu, etcnc,
+	efnLg, ezqE4, e3ERM,
+	eQEox, eTqaM, efE8r, e31pU, ewLzg, euZoR,
+	e4i8t, eIsN2, e54fD,
+	e93YD, eKwpZ, eY3U9, eyCNo, e8qdv, ewuD9, effij,
+	eWBAd, enhy9, eXv4G,
+	edaxD, eENGQ, ehWrr, eUHer, eQjP3, e0Ucr,
+	eLJgZ, ebT9j, e2KOD,
+	ejgHl, eevMf, efYcH, ezhmW,
+	eYKA2, eB1kj, eHjgN,
+	eXFrL, ed40v, e0JmM,
+	egsUP, eaD9H, eBU8K,
+	eTNUz, eVbn4, e9Xqw, eXDTr,
+	eo0uC, eJCFB, eUnLh,
+	eUvDM, eu6Ag, eFkgc,
+	eIXB3, e26Ox, epQUk,
+	eK7kW, eaX7o, e8p2t, eo7WQ, ehtYQ,
+	eAUy4, eM5Ev, eKtzv,
+	eK3Yp, esJKm, e42IT,
+	eTQui, et2e3, e5ZBS,
+	epmhj, esuCl, e4eHQ, erD1O, egZfk,
+	eC8ZS, eoIlU, eM8Kj,
+	epcuz, exSJZ, eXoYD, eYO1X, e13i8,
+	eX0Oa, e7gSA, en23B,
+	eXQaM, eNZav, eckCv, ezgE4,
+	eHOMS, eXLE7, eK79a,
+	e5kVl, eXwhO, eTjWt, eJlza, eP8TK, e36m6, eb2kk,
+	exvw6, ejid1, eCUt6,
+	eb1Ut, epzmi, eu0wa, e98MN,
+	e5XMd, ehdtb, eiJlw,
+	e8nJt, eHFgD, eEDEc,
+	eT8ke, ejcXJ, e9ech,
+	eHhrT, eRYrA, eyDAd,
+	e0nKC, eLS4Z, ehVxp,
+	eItyA, eMwYI, eFHvQ,
+	elM7w, eM8cZ, eNFri,
+	eid6g, e126r, eA8k8, euFV8, eULJS,
+	esqkw, e69R6, e55ag,
+	eICp0, ebcjk, e6PqP, ehRFD,
+	e1Zyj, e1hHY, e6Yj2,
+	e1MyJ, ettM8, etD0L, emXb2, esCJY, elVDH,
+	eYLg6,
+	eQnVB, ecRiL,
+	euj2x, emrrq,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	eN7e7, eSIYH, eSlT2, e6VUZ, efBg4,
+	e4GvY, errIq,
+	eOmAl, ejK0N, evQUk, evz6C, eQaZ1, eeDo9, ehBxE, edy2a, e50xN,
+	eaIQE, eyN7k,
+	eg3cf, eNJKJ, euIQI, eLisX, ejpPk,
+	eaytp, eWO8I,
+	edUbk, evxQW, ezWDz, eI19g, eHcIl, ehabg, ed9Ff, eJgzx, eL9z3, eAWsp, ekqX9, eRY1g,
+	ePg7Y, eMjV7,
+	eyP9r, evWmg, epauw, eCwQK,
+	eErZC, eVs5i,
+	ej2pl, eazcF, e4wbW, ehgii, eUAvw, epDEX,
+	eeJy4, eiNdG,
+	ez2y1, eDdWQ, eSTFw, eO5w2,
+	ef1vH, eAXSK, eUnl4, e28la, e3O85, eGdaC, enGtH, eWjv4,
+	egapg, e7w3g,
+	eBlVG, eM8OK,
+	e4Y4D, eSRci, eWq1Y, ekTFD, eDZjt, erfkt,
+	eFLIA, e3CRq,
+	eJ7QW, ejewY, eWLt1,
+	eVUYP, eHGop, eousz, euVG8,
+	eo5FO, ezd2N, eTyO8, ecY7n, e8dTk, eNvr5,
+	emohN, e3TwV,
+	eUuYO, ebwWQ, eMBU0, eqoUP,
+	etiCM, efhj9,
+	e2tpa, eAiT3, e0eUv, eJNlD, e6swx, ejV7r, eepZK, e5m4N,
+	eU7EX, evHrT,
+	ecTdY, e0TkD, e5Vfn, evK0A, ep4cE, eAJNV, eDyW5,
+	eGD8p, embPn smithy.SchemaExtensions
+
+var i30oA = n("AcceptEnvironmentAccountConnection")
+var iBf6q = n("CancelComponentDeployment")
+var i0Y9n = n("CancelEnvironmentDeployment")
+var iUlCI = n("CancelServiceInstanceDeployment")
+var ikUt3 = n("CancelServicePipelineDeployment")
+var i8j8c = n("CreateComponent")
+var irm17 = n("CreateEnvironment")
+var igkpi = n("CreateEnvironmentAccountConnection")
+var inddF = n("CreateEnvironmentTemplate")
+var if5GR = n("CreateEnvironmentTemplateVersion")
+var iwxYa = n("CreateRepository")
+var iEohG = n("CreateService")
+var it8D4 = n("CreateServiceInstance")
+var iofrX = n("CreateServiceSyncConfig")
+var igUNE = n("CreateServiceTemplate")
+var ijyPH = n("CreateServiceTemplateVersion")
+var ie6W4 = n("CreateTemplateSyncConfig")
+var ipuLL = n("DeleteComponent")
+var iocYy = n("DeleteDeployment")
+var i6PRf = n("DeleteEnvironment")
+var iwFqp = n("DeleteEnvironmentAccountConnection")
+var iR9Uc = n("DeleteEnvironmentTemplate")
+var iNgxV = n("DeleteEnvironmentTemplateVersion")
+var iSWaB = n("DeleteRepository")
+var iSKyh = n("DeleteService")
+var i1VlT = n("DeleteServiceSyncConfig")
+var iDfqX = n("DeleteServiceTemplate")
+var izEGm = n("DeleteServiceTemplateVersion")
+var igrUw = n("DeleteTemplateSyncConfig")
+var i8p2r = n("GetAccountSettings")
+var iS9hc = n("GetComponent")
+var iE2Gq = n("GetDeployment")
+var i8Qmn = n("GetEnvironment")
+var in1vq = n("GetEnvironmentAccountConnection")
+var iHgR2 = n("GetEnvironmentTemplate")
+var i2gEF = n("GetEnvironmentTemplateVersion")
+var im3qm = n("GetRepository")
+var it6Si = n("GetRepositorySyncStatus")
+var idBNX = n("GetResourcesSummary")
+var iD06E = n("GetService")
+var iCpMv = n("GetServiceInstance")
+var iQYdc = n("GetServiceInstanceSyncStatus")
+var idRly = n("GetServiceSyncBlockerSummary")
+var iIUMk = n("GetServiceSyncConfig")
+var iLGaX = n("GetServiceTemplate")
+var irxvV = n("GetServiceTemplateVersion")
+var i1Y7P = n("GetTemplateSyncConfig")
+var iRBQN = n("GetTemplateSyncStatus")
+var iQOdu = n("ListComponentOutputs")
+var igT1U = n("ListComponentProvisionedResources")
+var ivXi3 = n("ListComponents")
+var iFl4J = n("ListDeployments")
+var iwgRJ = n("ListEnvironmentAccountConnections")
+var ie5RT = n("ListEnvironmentOutputs")
+var iZCvV = n("ListEnvironmentProvisionedResources")
+var inuhj = n("ListEnvironments")
+var iHPYh = n("ListEnvironmentTemplates")
+var i2YLS = n("ListEnvironmentTemplateVersions")
+var iNzzQ = n("ListRepositories")
+var iyED5 = n("ListRepositorySyncDefinitions")
+var it7BT = n("ListServiceInstanceOutputs")
+var iCvDW = n("ListServiceInstanceProvisionedResources")
+var i0rne = n("ListServiceInstances")
+var itGgd = n("ListServicePipelineOutputs")
+var iIRPJ = n("ListServicePipelineProvisionedResources")
+var iJ36r = n("ListServices")
+var i7M9u = n("ListServiceTemplates")
+var iugxV = n("ListServiceTemplateVersions")
+var iM9Sf = n("ListTagsForResource")
+var igGe7 = n("NotifyResourceDeploymentStatusChange")
+var iOZBu = n("RejectEnvironmentAccountConnection")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iUNRB = n("UpdateAccountSettings")
+var iOjdS = n("UpdateComponent")
+var iAwjC = n("UpdateEnvironment")
+var iCz5w = n("UpdateEnvironmentAccountConnection")
+var ibDjt = n("UpdateEnvironmentTemplate")
+var ihiwU = n("UpdateEnvironmentTemplateVersion")
+var i0nzp = n("UpdateService")
+var i8dVz = n("UpdateServiceInstance")
+var i2182 = n("UpdateServicePipeline")
+var ipgKm = n("UpdateServiceSyncBlocker")
+var iyDP4 = n("UpdateServiceSyncConfig")
+var iM2Ub = n("UpdateServiceTemplate")
+var ivfmd = n("UpdateServiceTemplateVersion")
+var iK7T9 = n("UpdateTemplateSyncConfig")
+var iw1az = n("AwsProton20200720")
+var irhKV = n("AccessDeniedException")
+var i56yS = n("AccountSettings")
+var ic9eP = n("Arn")
+var i4vtH = n("AwsAccountId")
+var iqxK1 = n("BlockerStatus")
+var i79yb = n("BlockerType")
+var iMQq9 = n("ClientToken")
+var idzaB = n("CompatibleEnvironmentTemplate")
+var iBLKb = n("CompatibleEnvironmentTemplateInput")
+var ipEuR = n("CompatibleEnvironmentTemplateInputList")
+var iX8Ip = n("CompatibleEnvironmentTemplateList")
+var iJOxw = n("Component")
+var iuiKh = n("ComponentArn")
+var izsom = n("ComponentDeploymentIdList")
+var ivj5O = n("ComponentDeploymentUpdateType")
+var i225c = n("ComponentState")
+var iWiwB = n("ComponentSummary")
+var iYtmI = n("ComponentSummaryList")
+var irXRE = n("ConflictException")
+var ijXSH = n("CountsSummary")
+var iIRM9 = n("Deployment")
+var i0wPH = n("DeploymentArn")
+var i0tVl = n("DeploymentId")
+var iFxBm = n("DeploymentState")
+var iAkgy = n("DeploymentStatus")
+var iEAG6 = n("DeploymentSummary")
+var iUuvp = n("DeploymentSummaryList")
+var iPgRc = n("DeploymentTargetResourceType")
+var iNn5I = n("DeploymentUpdateType")
+var iaKgY = n("Description")
+var iKtJd = n("DisplayName")
+var ioHu7 = n("EmptyNextToken")
+var iPFhA = n("Environment")
+var ivsrc = n("EnvironmentAccountConnection")
+var iuFWE = n("EnvironmentAccountConnectionArn")
+var iy2bJ = n("EnvironmentAccountConnectionId")
+var iyp5Y = n("EnvironmentAccountConnectionRequesterAccountType")
+var iT2to = n("EnvironmentAccountConnectionStatus")
+var ix9m9 = n("EnvironmentAccountConnectionStatusList")
+var iIZ9n = n("EnvironmentAccountConnectionSummary")
+var iDgEA = n("EnvironmentAccountConnectionSummaryList")
+var ipmZy = n("EnvironmentArn")
+var iLGkq = n("EnvironmentState")
+var ih7QT = n("EnvironmentSummary")
+var ihVGe = n("EnvironmentSummaryList")
+var iwgg3 = n("EnvironmentTemplate")
+var idZRK = n("EnvironmentTemplateArn")
+var iUMFQ = n("EnvironmentTemplateFilter")
+var il5KW = n("EnvironmentTemplateFilterList")
+var iZAkH = n("EnvironmentTemplateSummary")
+var iWisR = n("EnvironmentTemplateSummaryList")
+var i4YBs = n("EnvironmentTemplateVersion")
+var i4Jvv = n("EnvironmentTemplateVersionArn")
+var iOfFP = n("EnvironmentTemplateVersionSummary")
+var it9Az = n("EnvironmentTemplateVersionSummaryList")
+var iuPT3 = n("ErrorMessage")
+var ipmMQ = n("FullTemplateVersionNumber")
+var iEwUa = n("GitBranchName")
+var iw1MU = n("InternalServerException")
+var iS3ZX = n("LatestSyncBlockers")
+var iiETV = n("ListServiceInstancesFilter")
+var iTsf1 = n("ListServiceInstancesFilterBy")
+var ikcJ7 = n("ListServiceInstancesFilterList")
+var i0EPS = n("ListServiceInstancesFilterValue")
+var idy5n = n("ListServiceInstancesSortBy")
+var ikTVV = n("MaxPageResults")
+var iEW8R = n("NextToken")
+var iuscM = n("OpsFilePath")
+var iMUT4 = n("Output")
+var iUCQJ = n("OutputKey")
+var ihOFf = n("OutputsList")
+var iEArD = n("OutputValueString")
+var iC1wB = n("ProvisionedResource")
+var iELAj = n("ProvisionedResourceEngine")
+var iCZE7 = n("ProvisionedResourceIdentifier")
+var iMUMH = n("ProvisionedResourceList")
+var iYnzN = n("ProvisionedResourceName")
+var iw68s = n("Provisioning")
+var i8hnc = n("Repository")
+var iz9xS = n("RepositoryArn")
+var isnIP = n("RepositoryBranch")
+var iiKW3 = n("RepositoryBranchInput")
+var iWEyr = n("RepositoryId")
+var i0SVp = n("RepositoryName")
+var i0fTR = n("RepositoryProvider")
+var iX3wn = n("RepositorySummary")
+var ivTkY = n("RepositorySummaryList")
+var iFuNa = n("RepositorySyncAttempt")
+var iuhr0 = n("RepositorySyncDefinition")
+var i1H5l = n("RepositorySyncDefinitionList")
+var iWbmu = n("RepositorySyncEvent")
+var iygzX = n("RepositorySyncEvents")
+var iAZTz = n("RepositorySyncStatus")
+var ici8D = n("ResourceCountsSummary")
+var iaLyV = n("ResourceDeploymentStatus")
+var iSKtp = n("ResourceName")
+var iu92O = n("ResourceNameOrEmpty")
+var ivunP = n("ResourceNotFoundException")
+var ifwUI = n("ResourceSyncAttempt")
+var iIylL = n("ResourceSyncEvent")
+var ijG63 = n("ResourceSyncEvents")
+var izxXo = n("ResourceSyncStatus")
+var iAnPf = n("Revision")
+var iRsV6 = n("RoleArn")
+var iND2I = n("RoleArnOrEmptyString")
+var iQbiU = n("S3Bucket")
+var iy6pM = n("S3Key")
+var iMiwx = n("S3ObjectSource")
+var iiqQT = n("Service")
+var itfL7 = n("ServiceArn")
+var iwmUB = n("ServiceInstance")
+var iGPP6 = n("ServiceInstanceArn")
+var ikWNQ = n("ServiceInstanceState")
+var iiChL = n("ServiceInstanceSummary")
+var ikZ0n = n("ServiceInstanceSummaryList")
+var i2SAE = n("ServicePipeline")
+var iFWM1 = n("ServicePipelineState")
+var i0a0b = n("ServiceQuotaExceededException")
+var iA0Rz = n("ServiceStatus")
+var i2flm = n("ServiceSummary")
+var iQBzM = n("ServiceSummaryList")
+var iymUJ = n("ServiceSyncBlockerSummary")
+var ib2kz = n("ServiceSyncConfig")
+var i811Y = n("ServiceTemplate")
+var ibuEu = n("ServiceTemplateArn")
+var ialg9 = n("ServiceTemplateSummary")
+var ihqlB = n("ServiceTemplateSummaryList")
+var iBaz3 = n("ServiceTemplateSupportedComponentSourceInputList")
+var i1sy5 = n("ServiceTemplateSupportedComponentSourceType")
+var iQEwW = n("ServiceTemplateVersion")
+var iHHrn = n("ServiceTemplateVersionArn")
+var iVIWr = n("ServiceTemplateVersionSummary")
+var iQ4YG = n("ServiceTemplateVersionSummaryList")
+var igsF5 = n("SHA")
+var iUl7Y = n("SortOrder")
+var iqgcq = n("SpecContents")
+var ibS30 = n("StatusMessage")
+var inwdo = n("Subdirectory")
+var ipBci = n("SyncBlocker")
+var iYDjK = n("SyncBlockerContext")
+var iQNFF = n("SyncBlockerContexts")
+var i2LMx = n("SyncType")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var isQkn = n("TemplateFileContents")
+var idxkU = n("TemplateManifestContents")
+var iN8TH = n("TemplateSchema")
+var iNzGo = n("TemplateSyncConfig")
+var iWRv4 = n("TemplateType")
+var ifHas = n("TemplateVersionPart")
+var iHAbe = n("TemplateVersionSourceInput")
+var ib7ty = n("TemplateVersionStatus")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var i7xCO = n("AcceptEnvironmentAccountConnectionInput")
+var imNtb = n("AcceptEnvironmentAccountConnectionOutput")
+var i0Wb8 = n("CancelComponentDeploymentInput")
+var i8Pqh = n("CancelComponentDeploymentOutput")
+var i3khY = n("CancelEnvironmentDeploymentInput")
+var i230t = n("CancelEnvironmentDeploymentOutput")
+var iIncJ = n("CancelServiceInstanceDeploymentInput")
+var iixhB = n("CancelServiceInstanceDeploymentOutput")
+var iBW1G = n("CancelServicePipelineDeploymentInput")
+var ieR4f = n("CancelServicePipelineDeploymentOutput")
+var iM3ZQ = n("CreateComponentInput")
+var i4DpF = n("CreateComponentOutput")
+var iMr2E = n("CreateEnvironmentAccountConnectionInput")
+var iP3o3 = n("CreateEnvironmentAccountConnectionOutput")
+var iuLiS = n("CreateEnvironmentInput")
+var i4o7l = n("CreateEnvironmentOutput")
+var iUDEi = n("CreateEnvironmentTemplateInput")
+var iYxof = n("CreateEnvironmentTemplateOutput")
+var if2Qj = n("CreateEnvironmentTemplateVersionInput")
+var i3Adw = n("CreateEnvironmentTemplateVersionOutput")
+var i4i7l = n("CreateRepositoryInput")
+var iKBUy = n("CreateRepositoryOutput")
+var iruRl = n("CreateServiceInput")
+var iQFOS = n("CreateServiceInstanceInput")
+var iXDcE = n("CreateServiceInstanceOutput")
+var inHqb = n("CreateServiceOutput")
+var i8BRf = n("CreateServiceSyncConfigInput")
+var iTtJh = n("CreateServiceSyncConfigOutput")
+var iNHBU = n("CreateServiceTemplateInput")
+var ilk06 = n("CreateServiceTemplateOutput")
+var iJWox = n("CreateServiceTemplateVersionInput")
+var ilJTX = n("CreateServiceTemplateVersionOutput")
+var ijZZ8 = n("CreateTemplateSyncConfigInput")
+var iU2lk = n("CreateTemplateSyncConfigOutput")
+var iksJe = n("DeleteComponentInput")
+var iCco9 = n("DeleteComponentOutput")
+var iKWU9 = n("DeleteDeploymentInput")
+var ivCR6 = n("DeleteDeploymentOutput")
+var iIj9B = n("DeleteEnvironmentAccountConnectionInput")
+var imhBl = n("DeleteEnvironmentAccountConnectionOutput")
+var i6Hjs = n("DeleteEnvironmentInput")
+var iYUq9 = n("DeleteEnvironmentOutput")
+var ix1Cz = n("DeleteEnvironmentTemplateInput")
+var i3V5R = n("DeleteEnvironmentTemplateOutput")
+var ikd8h = n("DeleteEnvironmentTemplateVersionInput")
+var iEQVA = n("DeleteEnvironmentTemplateVersionOutput")
+var i0BoT = n("DeleteRepositoryInput")
+var iBz3s = n("DeleteRepositoryOutput")
+var iHZuO = n("DeleteServiceInput")
+var iefN0 = n("DeleteServiceOutput")
+var igpBX = n("DeleteServiceSyncConfigInput")
+var ioJ2x = n("DeleteServiceSyncConfigOutput")
+var irjhe = n("DeleteServiceTemplateInput")
+var iRvwK = n("DeleteServiceTemplateOutput")
+var i11m7 = n("DeleteServiceTemplateVersionInput")
+var it71U = n("DeleteServiceTemplateVersionOutput")
+var icY3B = n("DeleteTemplateSyncConfigInput")
+var i6K0f = n("DeleteTemplateSyncConfigOutput")
+var ivk0z = n("GetAccountSettingsInput")
+var iq1lt = n("GetAccountSettingsOutput")
+var iBm0h = n("GetComponentInput")
+var ixklC = n("GetComponentOutput")
+var ij3dT = n("GetDeploymentInput")
+var irGqI = n("GetDeploymentOutput")
+var iDLxN = n("GetEnvironmentAccountConnectionInput")
+var ilYjG = n("GetEnvironmentAccountConnectionOutput")
+var iS9JU = n("GetEnvironmentInput")
+var ikP21 = n("GetEnvironmentOutput")
+var igm8w = n("GetEnvironmentTemplateInput")
+var iXTD2 = n("GetEnvironmentTemplateOutput")
+var ivTE3 = n("GetEnvironmentTemplateVersionInput")
+var id1ob = n("GetEnvironmentTemplateVersionOutput")
+var ilsLe = n("GetRepositoryInput")
+var iukf2 = n("GetRepositoryOutput")
+var izb9t = n("GetRepositorySyncStatusInput")
+var iD9g4 = n("GetRepositorySyncStatusOutput")
+var ixFvz = n("GetResourcesSummaryInput")
+var iN3r3 = n("GetResourcesSummaryOutput")
+var iVJmL = n("GetServiceInput")
+var ixDHI = n("GetServiceInstanceInput")
+var iWxxH = n("GetServiceInstanceOutput")
+var iKJ2h = n("GetServiceInstanceSyncStatusInput")
+var ivZBr = n("GetServiceInstanceSyncStatusOutput")
+var i9pyt = n("GetServiceOutput")
+var ieiY6 = n("GetServiceSyncBlockerSummaryInput")
+var itOYX = n("GetServiceSyncBlockerSummaryOutput")
+var isiJi = n("GetServiceSyncConfigInput")
+var iweOs = n("GetServiceSyncConfigOutput")
+var i4DOZ = n("GetServiceTemplateInput")
+var iNw7Z = n("GetServiceTemplateOutput")
+var i6Tmz = n("GetServiceTemplateVersionInput")
+var ijtss = n("GetServiceTemplateVersionOutput")
+var ituFg = n("GetTemplateSyncConfigInput")
+var iRh7r = n("GetTemplateSyncConfigOutput")
+var iiFt1 = n("GetTemplateSyncStatusInput")
+var iUdrQ = n("GetTemplateSyncStatusOutput")
+var iddZs = n("ListComponentOutputsInput")
+var imDwx = n("ListComponentOutputsOutput")
+var ittCD = n("ListComponentProvisionedResourcesInput")
+var ifnLg = n("ListComponentProvisionedResourcesOutput")
+var iQEox = n("ListComponentsInput")
+var i4i8t = n("ListComponentsOutput")
+var i93YD = n("ListDeploymentsInput")
+var iWBAd = n("ListDeploymentsOutput")
+var idaxD = n("ListEnvironmentAccountConnectionsInput")
+var iLJgZ = n("ListEnvironmentAccountConnectionsOutput")
+var ijgHl = n("ListEnvironmentOutputsInput")
+var iYKA2 = n("ListEnvironmentOutputsOutput")
+var iXFrL = n("ListEnvironmentProvisionedResourcesInput")
+var igsUP = n("ListEnvironmentProvisionedResourcesOutput")
+var iTNUz = n("ListEnvironmentsInput")
+var io0uC = n("ListEnvironmentsOutput")
+var iUvDM = n("ListEnvironmentTemplatesInput")
+var iIXB3 = n("ListEnvironmentTemplatesOutput")
+var iK7kW = n("ListEnvironmentTemplateVersionsInput")
+var iAUy4 = n("ListEnvironmentTemplateVersionsOutput")
+var iK3Yp = n("ListRepositoriesInput")
+var iTQui = n("ListRepositoriesOutput")
+var ipmhj = n("ListRepositorySyncDefinitionsInput")
+var iC8ZS = n("ListRepositorySyncDefinitionsOutput")
+var ipcuz = n("ListServiceInstanceOutputsInput")
+var iX0Oa = n("ListServiceInstanceOutputsOutput")
+var iXQaM = n("ListServiceInstanceProvisionedResourcesInput")
+var iHOMS = n("ListServiceInstanceProvisionedResourcesOutput")
+var i5kVl = n("ListServiceInstancesInput")
+var ixvw6 = n("ListServiceInstancesOutput")
+var ib1Ut = n("ListServicePipelineOutputsInput")
+var i5XMd = n("ListServicePipelineOutputsOutput")
+var i8nJt = n("ListServicePipelineProvisionedResourcesInput")
+var iT8ke = n("ListServicePipelineProvisionedResourcesOutput")
+var iHhrT = n("ListServicesInput")
+var i0nKC = n("ListServicesOutput")
+var iItyA = n("ListServiceTemplatesInput")
+var ilM7w = n("ListServiceTemplatesOutput")
+var iid6g = n("ListServiceTemplateVersionsInput")
+var isqkw = n("ListServiceTemplateVersionsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var i1MyJ = n("NotifyResourceDeploymentStatusChangeInput")
+var iYLg6 = n("NotifyResourceDeploymentStatusChangeOutput")
+var iQnVB = n("RejectEnvironmentAccountConnectionInput")
+var iuj2x = n("RejectEnvironmentAccountConnectionOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iN7e7 = n("UpdateAccountSettingsInput")
+var i4GvY = n("UpdateAccountSettingsOutput")
+var iOmAl = n("UpdateComponentInput")
+var iaIQE = n("UpdateComponentOutput")
+var ig3cf = n("UpdateEnvironmentAccountConnectionInput")
+var iaytp = n("UpdateEnvironmentAccountConnectionOutput")
+var idUbk = n("UpdateEnvironmentInput")
+var iPg7Y = n("UpdateEnvironmentOutput")
+var iyP9r = n("UpdateEnvironmentTemplateInput")
+var iErZC = n("UpdateEnvironmentTemplateOutput")
+var ij2pl = n("UpdateEnvironmentTemplateVersionInput")
+var ieJy4 = n("UpdateEnvironmentTemplateVersionOutput")
+var iz2y1 = n("UpdateServiceInput")
+var if1vH = n("UpdateServiceInstanceInput")
+var igapg = n("UpdateServiceInstanceOutput")
+var iBlVG = n("UpdateServiceOutput")
+var i4Y4D = n("UpdateServicePipelineInput")
+var iFLIA = n("UpdateServicePipelineOutput")
+var iJ7QW = n("UpdateServiceSyncBlockerInput")
+var iVUYP = n("UpdateServiceSyncBlockerOutput")
+var io5FO = n("UpdateServiceSyncConfigInput")
+var imohN = n("UpdateServiceSyncConfigOutput")
+var iUuYO = n("UpdateServiceTemplateInput")
+var itiCM = n("UpdateServiceTemplateOutput")
+var i2tpa = n("UpdateServiceTemplateVersionInput")
+var iU7EX = n("UpdateServiceTemplateVersionOutput")
+var icTdY = n("UpdateTemplateSyncConfigInput")
+var iGD8p = n("UpdateTemplateSyncConfigOutput")
+var pTimestamp = p("Timestamp")
+var pString = p("String")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/yaml"}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/yaml"}}, DirectMask: 0x40100}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var m56yS = l(&ssSLC, &sI1qL, &smv8w)
+var mdzaB = l(&s5BxY, &sPP06)
+var mBLKb = l(&sIFXX, &sILnq)
+var mpEuR = l(&su6p3)
+var mX8Ip = l(&sAs5G)
+var mJOxw = lh(&hJOxw, &sxrRa, &sGFhh, &sry7c, &sAPny, &sUeCp, &sxs5M, &skgjR, &siJLd, &szvdC, &sDxRz, &sIy9V, &swSRV, &s8Eu4, &saZ04, &saAzx, &sv2bE)
+var mzsom = l(&seMok)
+var m225c = l(&sTwhe, &slu9F, &sMbGA, &seajs)
+var mWiwB = lh(&hWiwB, &sNhJB, &sOYV2, &sVafD, &sM0Y1, &sWiIZ, &sjveZ, &sJMv6, &sJWhK, &s91wV, &sQJna, &s7b5Q, &sK7HR, &sKCqG)
+var mYtmI = l(&sTit2)
+var mrXRE = l(&sXdI4)
+var mjXSH = l(&s4JUu, &spx8p, &smYh3, &sXdpC, &sG062, &svJVW, &sseNE)
+var mIRM9 = lh(&hIRM9, &siKfy, &sgfnq, &skKht, &sBiZ4, &so2XQ, &sWUq4, &sTNpD, &st4by, &skdzb, &s1FjF, &sjRAQ, &szbSp, &sE5xP, &skazD, &sE4Dl, &sQyiU, &sCdAD, &scoEX)
+var mFxBm = l(&slrHD, &scTMQ, &srLwH, &sWVGU)
+var mEAG6 = lh(&hEAG6, &shKm3, &sccMj, &sEiTq, &sbWr9, &s2ZVg, &sXTaV, &sr23f, &sVdT6, &saVzI, &sj5RZ, &sihqp, &sZvPu, &sKfET, &sKAew, &ss1mn)
+var mUuvp = l(&sAmhW)
+var mPFhA = lh(&hPFhA, &sdjKp, &syVVj, &s09Co, &sPdg5, &saQxm, &sTCpN, &s1lGE, &sMkkV, &sRPUV, &s69lI, &sHYO4, &sWsti, &szB7m, &s4smb, &s4sX2, &s0g97, &skOTR, &sLwhf, &sxe0c, &sJlfL, &suhnC)
+var mvsrc = lh(&hvsrc, &s3mSF, &sEIoN, &s1I7M, &szggF, &sXxua, &sCBHL, &sxclX, &sAFxo, &sq5lM, &sKjxh, &soTZF)
+var mx9m9 = l(&sr9iM)
+var mIZ9n = lh(&hIZ9n, &sEEUl, &sXrwq, &sd8Y6, &svLRj, &svjOs, &sZjqo, &shAOy, &sFQyx, &sIPNJ, &s7oLD)
+var mDgEA = l(&s7JxL)
+var mLGkq = l(&sZaAH, &sPD0w, &sPLwe, &sTtm0)
+var mh7QT = lh(&hh7QT, &sVrpp, &sL1qi, &sJ3js, &sB6Vv, &sg5rI, &sqsEZ, &sK8lX, &sGYsx, &szrUz, &sLhrj, &svWrR, &sZEAh, &sxwqJ, &s1rZF, &smdBP, &sSP7C, &s22TV, &sAAk6)
+var mhVGe = l(&svjBI)
+var mwgg3 = lh(&hwgg3, &s4wOQ, &soQyv, &sVGQh, &sPJ8i, &s51xC, &sRysy, &sg9Zy, &sH0PF, &sZwmM)
+var mUMFQ = l(&s6eay, &s8P6k)
+var ml5KW = l(&swfJm)
+var mZAkH = l(&sRaBp, &sPS5g, &skao8, &syOsp, &sfGpc, &sIq0W, &sFoAG, &sNOr4)
+var mWisR = l(&sxgfV)
+var m4YBs = lh(&h4YBs, &sZEoy, &s79Fa, &s9r0P, &sv7R8, &sqGjg, &slgEB, &sAFgM, &sbour, &sGtUt, &supqy, &srftJ)
+var mOfFP = lh(&hOfFP, &sEpN0, &sUJHp, &sOAQs, &skVgx, &sjEIW, &sbtPx, &smPTo, &sZnAq, &sm924, &s4hX5)
+var mt9Az = l(&sYH6s)
+var mw1MU = l(&sFXmQ)
+var mS3ZX = l(&szdaE)
+var miETV = l(&sMStI, &sEz5Y)
+var mkcJ7 = l(&skWQ3)
+var mMUT4 = l(&swU2j, &s1mvy)
+var mhOFf = l(&sM9eY)
+var mC1wB = l(&sjvxr, &sZ4b3, &sSYRY)
+var mMUMH = l(&sz6B7)
+var m8hnc = l(&slUtu, &sVgpQ, &sfqzQ, &sJDax, &sk38S)
+var msnIP = l(&sPFwM, &swqpf, &s0cZz, &swCWY)
+var miKW3 = l(&sNV8e, &s1yPH, &szlCu)
+var mX3wn = l(&sPS6c, &spjMC, &sFx6M, &sP9BS)
+var mvTkY = l(&sQw8x)
+var mFuNa = l(&sm9BJ, &sqiLA, &sELU9)
+var muhr0 = l(&sBmro, &stBkO, &smgJV, &s6Vvd)
+var m1H5l = l(&slxLX)
+var mWbmu = l(&s84A9, &s5TYv, &sqWPi, &sz5W8)
+var mygzX = l(&sraG5)
+var mci8D = l(&s9q7D, &sz2fU, &s0qGh, &sGVYF, &srFsb)
+var mvunP = l(&szfzD)
+var mfwUI = l(&szgrj, &sMgql, &swU78, &scRBr, &scSrC, &skaV9)
+var mIylL = l(&shzqL, &sSB0X, &sTAp6, &sDvDE)
+var mjG63 = l(&sH2if)
+var mAnPf = l(&sJn1P, &sF45N, &sx6F4, &sljeG, &s3iRJ)
+var mMiwx = l(&sW5wI, &sxu8C)
+var miqQT = lh(&hiqQT, &swFFe, &sztWJ, &sjXWl, &sxzeS, &sBUBY, &swf0L, &sW0Eu, &sxlf7, &sT5zr, &svMTp, &syaRz, &s01ZV, &sIUW3)
+var mwmUB = lh(&hwmUB, &siyLE, &s10XN, &s6o9r, &sohPN, &slFg0, &slGEL, &s7hwJ, &sonSz, &s73OF, &sWKj4, &szAE5, &siUT4, &swgfd, &s6SWJ, &sb1eo, &sWe4R)
+var mkWNQ = l(&sgqZY, &sqgB6, &slHps, &sdACN, &sLBYF, &sFh28, &s9wlo)
+var miChL = lh(&hiChL, &sUUnT, &sR9nr, &sB0YP, &spIXH, &sp74D, &sJcaZ, &sQ1IH, &sijBs, &sThkN, &sE31T, &sgeGp, &syzQS, &sx5TR, &syZsV)
+var mkZ0n = l(&sfOau)
+var m2SAE = lh(&h2SAE, &s1eZT, &sjXox, &s9oi5, &sxth7, &sjhpU, &sFObT, &sVQkS, &s3c6k, &sIJgN, &s9rYb, &sVeWG, &sZKDP)
+var mFWM1 = l(&sMBIG, &svMkV, &s32kX, &sXJVb)
+var m0a0b = l(&sqpX5)
+var m2flm = l(&sqZx8, &sUIv0, &sl7hA, &sidZA, &s0N0B, &spkC2, &sF8uf, &szea8)
+var mQBzM = l(&si4oi)
+var mymUJ = l(&sh5aW, &sN6la, &s4ps9)
+var mb2kz = l(&s34kl, &s5acu, &stiao, &spNQo, &sty9k)
+var m811Y = lh(&h811Y, &s1YWI, &sQzOJ, &sVJsi, &sR3iE, &srrMo, &sqPjm, &spC2X, &s0fBf, &sTf83)
+var malg9 = l(&sOZVA, &sUD62, &s24ZN, &slcML, &sY5R8, &su3rR, &squPU, &sU6wt)
+var mhqlB = l(&sio4P)
+var mBaz3 = l(&sPj9P)
+var mQEwW = lh(&hQEwW, &sPSBT, &skEtb, &srNQx, &sNLc4, &sdDYk, &szFyJ, &sKkEv, &sWB0k, &sRKbF, &sE7Qp, &spGkK, &s54Q4, &soeYg)
+var mVIWr = lh(&hVIWr, &ser44, &skovl, &sEcTY, &s0Ow2, &sJlZ2, &scvCk, &swlmB, &sn4aQ, &sd59y, &sep3f)
+var mQ4YG = l(&sbGHz)
+var mpBci = l(&sKK2R, &sIRFY, &sVhlG, &skCAK, &sfwwG, &sasek, &sot4e, &sZvR5)
+var mYDjK = l(&sHLtn, &sSzGQ)
+var mQNFF = l(&ssVXm)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mNzGo = l(&sXAPq, &sRfcK, &sIMcq, &s8K7H, &ssiYZ, &scCd9)
+var mHAbe = l(&sCfWH)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt)
+var m7xCO = l(&sOat2)
+var mmNtb = l(&sspkj)
+var m0Wb8 = l(&slRHk)
+var m8Pqh = l(&snQ2B)
+var m3khY = l(&sMbT6)
+var m230t = l(&sKvil)
+var mIncJ = l(&sHwSP, &swkOa)
+var mixhB = l(&ssVcP)
+var mBW1G = l(&snTzY)
+var meR4f = l(&s991A)
+var mM3ZQ = lh(&hM3ZQ, &sa3vX, &stlNU, &sZtnc, &skKFr, &sU3JH, &s8oMj, &ssz1A, &sZYtz, &shz3F, &sc6DF)
+var m4DpF = l(&srsTj)
+var mMr2E = l(&sZkvl, &sCVdK, &sRSx7, &slYjB, &sJRH2, &szkPU, &s0Gmv)
+var mP3o3 = l(&sFHGd)
+var muLiS = lh(&huLiS, &sS2cy, &sM7he, &s1Dit, &sNxFd, &sgIR3, &sYK61, &sQQUz, &sClBh, &sz00p, &sPeyU, &sCYn9, &sgx7z)
+var m4o7l = l(&sAixQ)
+var mUDEi = l(&sVsDi, &sO2v0, &sAhuK, &s6kwt, &swJSD, &sVYEY)
+var mYxof = l(&sN1k2)
+var mf2Qj = l(&s0oAv, &sJ7bP, &sAonw, &sjG8Y, &so0L2, &siHGf)
+var m3Adw = l(&sXyc0)
+var m4i7l = l(&saBBf, &shkhZ, &sI3FL, &sFAYY, &sZtKu)
+var mKBUy = l(&s5ANt)
+var mruRl = lh(&hruRl, &sJao3, &sIXjQ, &sxRkB, &sQ3ii, &sj3oP, &s4nNd, &svvOq, &sRI9Y, &sElCK, &swbew)
+var mQFOS = l(&siG4u, &smA1o, &sT4CX, &saGFu, &s1QE4, &sqgnV, &soegZ)
+var mXDcE = l(&sbWft)
+var mnHqb = l(&sJ1zB)
+var m8BRf = l(&sjhC1, &scnja, &sCayd, &ssW75, &saa9Y)
+var mTtJh = l(&sAbMf)
+var mNHBU = l(&sx4VG, &spHbf, &sgUKB, &sRAlU, &s3lgq, &sBrOF)
+var mlk06 = l(&skHFB)
+var mJWox = l(&swIgr, &sQiYS, &sc8TY, &sQgqJ, &s3pAz, &swC1w, &scVzd, &stc1j)
+var mlJTX = l(&sbyAP)
+var mjZZ8 = l(&sBj6O, &szKKG, &s4iWV, &scult, &sp3Cr, &sgyIC)
+var mU2lk = l(&sYWL1)
+var mksJe = l(&sWuC0)
+var mCco9 = l(&slSXf)
+var mKWU9 = l(&sycF0)
+var mvCR6 = l(&sQfHf)
+var mIj9B = l(&siWD2)
+var mmhBl = l(&sYTEu)
+var m6Hjs = l(&sxGFt)
+var mYUq9 = l(&s3h8M)
+var mx1Cz = l(&scs99)
+var m3V5R = l(&sDVPI)
+var mkd8h = l(&si4XR, &swzhM, &sf29n)
+var mEQVA = l(&sJkL3)
+var m0BoT = l(&sCn01, &sia6i)
+var mBz3s = l(&s07GP)
+var mHZuO = l(&skbxl)
+var mefN0 = l(&skUIh)
+var mgpBX = l(&sJzAq)
+var moJ2x = l(&sX7ol)
+var mrjhe = l(&sQzH2)
+var mRvwK = l(&sS2Ym)
+var m11m7 = l(&skXOK, &sEUtO, &se4V0)
+var mt71U = l(&sqiFK)
+var mcY3B = l(&sWoA7, &sY4KB)
+var m6K0f = l(&sXGAs)
+var mq1lt = l(&syFGr)
+var mBm0h = l(&sUGcq)
+var mxklC = l(&sYlcQ)
+var mj3dT = l(&sjEfJ, &sGfZI, &sn1aO, &s4Jq3, &srCdR)
+var mrGqI = l(&sKBrR)
+var mDLxN = l(&szXp4)
+var mlYjG = l(&s2G7C)
+var mS9JU = l(&sHiBj)
+var mkP21 = l(&sF9C7)
+var mgm8w = l(&sbJn4)
+var mXTD2 = l(&sGPdL)
+var mvTE3 = l(&sovM9, &sfbIh, &skF1J)
+var md1ob = l(&skGwS)
+var mlsLe = l(&skeFp, &s3Csd)
+var mukf2 = l(&s8Fu2)
+var mzb9t = l(&stayq, &szTDj, &s38c9, &sZXQW)
+var mD9g4 = l(&s1fa1)
+var mN3r3 = l(&s7WcH)
+var mVJmL = l(&sbHYr)
+var mxDHI = l(&sPSxa, &slOPr)
+var mWxxH = l(&sgTmM)
+var mKJ2h = l(&slnv0, &s9wlQ)
+var mvZBr = l(&sZTHx, &srC9s, &s4pg4)
+var m9pyt = l(&sRTak)
+var meiY6 = l(&sTWm1, &sMbo6)
+var mtOYX = l(&sg5KI)
+var msiJi = l(&sJUTt)
+var mweOs = l(&scJtp)
+var m4DOZ = l(&svx0c)
+var mNw7Z = l(&sNcYp)
+var m6Tmz = l(&skrIJ, &sXRtS, &sJiij)
+var mjtss = l(&sjLms)
+var mtuFg = l(&s4Oa7, &slSKX)
+var mRh7r = l(&sskFm)
+var miFt1 = l(&sfEpl, &syqnU, &sX8xU)
+var mUdrQ = l(&sBDiL, &sMYtt, &s5got)
+var mddZs = l(&sJFYc, &s8M4k, &srF8m)
+var mmDwx = l(&sGLG5, &s8I3N)
+var mttCD = l(&scTxu, &stcnc)
+var mfnLg = l(&szqE4, &s3ERM)
+var mQEox = l(&sTqaM, &sfE8r, &s31pU, &swLzg, &suZoR)
+var m4i8t = l(&sIsN2, &s54fD)
+var m93YD = l(&sKwpZ, &sY3U9, &syCNo, &s8qdv, &swuD9, &sffij)
+var mWBAd = l(&snhy9, &sXv4G)
+var mdaxD = l(&sENGQ, &shWrr, &sUHer, &sQjP3, &s0Ucr)
+var mLJgZ = l(&sbT9j, &s2KOD)
+var mjgHl = l(&sevMf, &sfYcH, &szhmW)
+var mYKA2 = l(&sB1kj, &sHjgN)
+var mXFrL = l(&sd40v, &s0JmM)
+var mgsUP = l(&saD9H, &sBU8K)
+var mTNUz = l(&sVbn4, &s9Xqw, &sXDTr)
+var mo0uC = l(&sJCFB, &sUnLh)
+var mUvDM = l(&su6Ag, &sFkgc)
+var mIXB3 = l(&s26Ox, &spQUk)
+var mK7kW = l(&saX7o, &s8p2t, &so7WQ, &shtYQ)
+var mAUy4 = l(&sM5Ev, &sKtzv)
+var mK3Yp = l(&ssJKm, &s42IT)
+var mTQui = l(&st2e3, &s5ZBS)
+var mpmhj = l(&ssuCl, &s4eHQ, &srD1O, &sgZfk)
+var mC8ZS = l(&soIlU, &sM8Kj)
+var mpcuz = l(&sxSJZ, &sXoYD, &sYO1X, &s13i8)
+var mX0Oa = l(&s7gSA, &sn23B)
+var mXQaM = l(&sNZav, &sckCv, &szgE4)
+var mHOMS = l(&sXLE7, &sK79a)
+var m5kVl = l(&sXwhO, &sTjWt, &sJlza, &sP8TK, &s36m6, &sb2kk)
+var mxvw6 = l(&sjid1, &sCUt6)
+var mb1Ut = l(&spzmi, &su0wa, &s98MN)
+var m5XMd = l(&shdtb, &siJlw)
+var m8nJt = l(&sHFgD, &sEDEc)
+var mT8ke = l(&sjcXJ, &s9ech)
+var mHhrT = l(&sRYrA, &syDAd)
+var m0nKC = l(&sLS4Z, &shVxp)
+var mItyA = l(&sMwYI, &sFHvQ)
+var mlM7w = l(&sM8cZ, &sNFri)
+var mid6g = l(&s126r, &sA8k8, &suFV8, &sULJS)
+var msqkw = l(&s69R6, &s55ag)
+var mICp0 = l(&sbcjk, &s6PqP, &shRFD)
+var m1Zyj = l(&s1hHY, &s6Yj2)
+var m1MyJ = l(&sttM8, &stD0L, &smXb2, &ssCJY, &slVDH)
+var mQnVB = l(&scRiL)
+var muj2x = l(&smrrq)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var mN7e7 = l(&sSIYH, &sSlT2, &s6VUZ, &sfBg4)
+var m4GvY = l(&srrIq)
+var mOmAl = l(&sjK0N, &svQUk, &svz6C, &sQaZ1, &seDo9, &shBxE, &sdy2a, &s50xN)
+var maIQE = l(&syN7k)
+var mg3cf = l(&sNJKJ, &suIQI, &sLisX, &sjpPk)
+var maytp = l(&sWO8I)
+var mdUbk = lh(&hdUbk, &svxQW, &szWDz, &sI19g, &sHcIl, &shabg, &sd9Ff, &sJgzx, &sL9z3, &sAWsp, &skqX9, &sRY1g)
+var mPg7Y = l(&sMjV7)
+var myP9r = l(&svWmg, &spauw, &sCwQK)
+var mErZC = l(&sVs5i)
+var mj2pl = l(&sazcF, &s4wbW, &shgii, &sUAvw, &spDEX)
+var meJy4 = l(&siNdG)
+var mz2y1 = l(&sDdWQ, &sSTFw, &sO5w2)
+var mf1vH = l(&sAXSK, &sUnl4, &s28la, &s3O85, &sGdaC, &snGtH, &sWjv4)
+var mgapg = l(&s7w3g)
+var mBlVG = l(&sM8OK)
+var m4Y4D = l(&sSRci, &sWq1Y, &skTFD, &sDZjt, &srfkt)
+var mFLIA = l(&s3CRq)
+var mJ7QW = l(&sjewY, &sWLt1)
+var mVUYP = l(&sHGop, &sousz, &suVG8)
+var mo5FO = l(&szd2N, &sTyO8, &scY7n, &s8dTk, &sNvr5)
+var mmohN = l(&s3TwV)
+var mUuYO = l(&sbwWQ, &sMBU0, &sqoUP)
+var mtiCM = l(&sfhj9)
+var m2tpa = l(&sAiT3, &s0eUv, &sJNlD, &s6swx, &sjV7r, &sepZK, &s5m4N)
+var mU7EX = l(&svHrT)
+var mcTdY = l(&s0TkD, &s5Vfn, &svK0A, &sp4cE, &sAJNV, &sDyW5)
+var mGD8p = l(&smbPn)
+
+var hJOxw = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	14, 4, 3, 1, 0, 0, 7, 15, 0, 0, 0, 0, 2, 0, 0, 0, 16, 0, 0, 9, 8, 0, 6, 0,
 	13, 0, 0, 12, 0, 11, 10, 5,
 }}
-var hComponentSummary = smithy.MemberHash{Seed: 7, Slots: []uint16{
+var hWiwB = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 3, 2, 1, 0, 0, 6, 12, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 8, 7, 0, 5, 0,
 	0, 0, 0, 11, 0, 10, 9, 4,
 }}
-var hDeployment = smithy.MemberHash{Seed: 15, Slots: []uint16{
+var hIRM9 = smithy.MemberHash{Seed: 15, Slots: []uint16{
 	0, 18, 1, 0, 0, 2, 13, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 10, 0, 0, 0, 0,
 	0, 0, 8, 0, 14, 17, 11, 0, 0, 0, 0, 0, 0, 4, 0, 0, 6, 3, 0, 0, 0, 0, 16, 0,
 	0, 5, 0, 0, 0, 0, 0, 7, 9, 0, 0, 0, 0, 0, 0, 12,
 }}
-var hDeploymentSummary = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hEAG6 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 2, 0, 14, 15, 0, 4, 0, 0, 9, 6, 0, 0, 0, 0, 3, 0, 0, 12, 0, 11, 7, 0,
 	0, 0, 8, 5, 10, 1, 0, 13,
 }}
-var hEnvironment = smithy.MemberHash{Seed: 16, Slots: []uint16{
+var hPFhA = smithy.MemberHash{Seed: 16, Slots: []uint16{
 	8, 16, 0, 0, 21, 0, 0, 20, 18, 0, 0, 13, 0, 0, 0, 5, 0, 0, 0, 0, 0, 14, 0, 7,
 	0, 1, 0, 6, 0, 0, 9, 0, 0, 0, 4, 0, 0, 0, 11, 2, 0, 0, 12, 0, 0, 0, 3, 0,
 	0, 0, 0, 15, 0, 0, 17, 0, 19, 0, 0, 0, 10, 0, 0, 0,
 }}
-var hEnvironmentAccountConnection = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hvsrc = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	10, 0, 0, 0, 0, 8, 0, 0, 9, 0, 11, 0, 2, 5, 0, 4, 0, 7, 0, 0, 0, 0, 0, 6,
 	0, 1, 0, 0, 0, 3, 0, 0,
 }}
-var hEnvironmentAccountConnectionSummary = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var hIZ9n = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	10, 0, 0, 0, 0, 8, 0, 0, 9, 0, 0, 0, 2, 5, 0, 4, 0, 7, 0, 0, 0, 0, 0, 6,
 	0, 1, 0, 0, 0, 3, 0, 0,
 }}
-var hEnvironmentSummary = smithy.MemberHash{Seed: 16, Slots: []uint16{
+var hh7QT = smithy.MemberHash{Seed: 16, Slots: []uint16{
 	8, 15, 0, 0, 18, 0, 0, 17, 16, 0, 0, 13, 0, 0, 0, 5, 0, 0, 0, 0, 0, 14, 0, 7,
 	0, 1, 0, 6, 0, 0, 9, 0, 0, 0, 4, 0, 0, 0, 11, 2, 0, 0, 12, 0, 0, 0, 3, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0,
 }}
-var hEnvironmentTemplate = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hwgg3 = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 2, 9, 5, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 4, 8, 0, 0,
 	0, 0, 3, 0, 0, 6, 0, 0,
 }}
-var hEnvironmentTemplateVersion = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var h4YBs = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 0, 0, 11, 0, 0, 3, 0, 1, 6, 0, 9, 0, 0, 8, 0, 5, 0, 2, 0, 0, 0, 4,
 	0, 0, 7, 0, 0, 0, 10, 0,
 }}
-var hEnvironmentTemplateVersionSummary = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hOfFP = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 6, 0, 9, 0, 0, 8, 0, 5, 0, 2, 0, 0, 0, 4,
 	0, 0, 7, 0, 0, 0, 10, 0,
 }}
-var hService = smithy.MemberHash{Seed: 20, Slots: []uint16{
+var hiqQT = smithy.MemberHash{Seed: 20, Slots: []uint16{
 	0, 9, 0, 0, 0, 0, 0, 7, 2, 0, 6, 12, 0, 10, 8, 11, 0, 0, 0, 5, 0, 13, 4, 0,
 	0, 3, 0, 1, 0, 0, 0, 0,
 }}
-var hServiceInstance = smithy.MemberHash{Seed: 53, Slots: []uint16{
+var hwmUB = smithy.MemberHash{Seed: 53, Slots: []uint16{
 	14, 16, 9, 0, 7, 0, 0, 0, 0, 0, 3, 5, 0, 1, 0, 10, 0, 12, 11, 8, 6, 0, 4, 2,
 	13, 15, 0, 0, 0, 0, 0, 0,
 }}
-var hServiceInstanceSummary = smithy.MemberHash{Seed: 36, Slots: []uint16{
+var hiChL = smithy.MemberHash{Seed: 36, Slots: []uint16{
 	0, 3, 0, 8, 5, 0, 0, 0, 11, 0, 0, 0, 13, 9, 0, 0, 0, 0, 7, 2, 0, 1, 0, 10,
 	6, 4, 0, 0, 0, 0, 12, 14,
 }}
-var hServicePipeline = smithy.MemberHash{Seed: 10, Slots: []uint16{
+var h2SAE = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 9, 0, 4, 0, 7, 0, 3, 6, 0, 0, 0, 1, 11, 0, 0, 0, 0, 0, 0, 5, 8, 0,
 	0, 0, 0, 12, 0, 10, 0, 2,
 }}
-var hServiceTemplate = smithy.MemberHash{Seed: 2, Slots: []uint16{
+var h811Y = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	2, 0, 0, 1, 0, 0, 7, 5, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4,
 	0, 9, 0, 0, 8, 0, 0, 0,
 }}
-var hServiceTemplateVersion = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hQEwW = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	11, 0, 13, 0, 12, 0, 0, 3, 0, 1, 6, 0, 9, 0, 0, 8, 0, 5, 0, 2, 0, 0, 0, 4,
 	0, 0, 7, 0, 0, 0, 10, 0,
 }}
-var hServiceTemplateVersionSummary = smithy.MemberHash{Seed: 9, Slots: []uint16{
+var hVIWr = smithy.MemberHash{Seed: 9, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 6, 0, 9, 0, 0, 8, 0, 5, 0, 2, 0, 0, 0, 4,
 	0, 0, 7, 0, 0, 0, 10, 0,
 }}
-var hCreateComponentInput = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hM3ZQ = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	10, 4, 0, 0, 9, 0, 1, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 6, 3, 0, 0, 0, 5, 7,
 	2, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hCreateEnvironmentInput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var huLiS = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	10, 1, 0, 0, 0, 0, 0, 11, 3, 0, 5, 4, 0, 9, 0, 0, 0, 0, 12, 0, 8, 0, 0, 0,
 	0, 0, 7, 2, 0, 0, 0, 6,
 }}
-var hCreateServiceInput = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var hruRl = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	2, 5, 0, 0, 0, 10, 0, 9, 4, 0, 0, 0, 0, 0, 0, 7, 3, 0, 6, 0, 8, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 1,
 }}
-var hUpdateEnvironmentInput = smithy.MemberHash{Seed: 12, Slots: []uint16{
+var hdUbk = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 0, 0, 8, 3, 0, 0, 0, 0, 2, 6, 0, 1, 4, 10, 0, 0, 0, 7, 0, 0, 5, 0, 0,
 	11, 0, 9, 0, 0, 0, 0, 0,
 }}
 
-var sAcceptEnvironmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptEnvironmentAccountConnection, Type: smithy.ShapeTypeOperation, Ext: &eAcceptEnvironmentAccountConnection})
-var sCancelComponentDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelComponentDeployment, Type: smithy.ShapeTypeOperation, Ext: &eCancelComponentDeployment})
-var sCancelEnvironmentDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelEnvironmentDeployment, Type: smithy.ShapeTypeOperation, Ext: &eCancelEnvironmentDeployment})
-var sCancelServiceInstanceDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelServiceInstanceDeployment, Type: smithy.ShapeTypeOperation, Ext: &eCancelServiceInstanceDeployment})
-var sCancelServicePipelineDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelServicePipelineDeployment, Type: smithy.ShapeTypeOperation, Ext: &eCancelServicePipelineDeployment})
-var sCreateComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComponent, Type: smithy.ShapeTypeOperation, Ext: &eCreateComponent})
-var sCreateEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironment, Type: smithy.ShapeTypeOperation, Ext: &eCreateEnvironment})
-var sCreateEnvironmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentAccountConnection, Type: smithy.ShapeTypeOperation, Ext: &eCreateEnvironmentAccountConnection})
-var sCreateEnvironmentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentTemplate, Type: smithy.ShapeTypeOperation, Ext: &eCreateEnvironmentTemplate})
-var sCreateEnvironmentTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentTemplateVersion, Type: smithy.ShapeTypeOperation, Ext: &eCreateEnvironmentTemplateVersion})
-var sCreateRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRepository, Type: smithy.ShapeTypeOperation, Ext: &eCreateRepository})
-var sCreateService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateService, Type: smithy.ShapeTypeOperation, Ext: &eCreateService})
-var sCreateServiceInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceInstance, Type: smithy.ShapeTypeOperation, Ext: &eCreateServiceInstance})
-var sCreateServiceSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceSyncConfig, Type: smithy.ShapeTypeOperation, Ext: &eCreateServiceSyncConfig})
-var sCreateServiceTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceTemplate, Type: smithy.ShapeTypeOperation, Ext: &eCreateServiceTemplate})
-var sCreateServiceTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceTemplateVersion, Type: smithy.ShapeTypeOperation, Ext: &eCreateServiceTemplateVersion})
-var sCreateTemplateSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTemplateSyncConfig, Type: smithy.ShapeTypeOperation, Ext: &eCreateTemplateSyncConfig})
-var sDeleteComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteComponent, Type: smithy.ShapeTypeOperation, Ext: &eDeleteComponent})
-var sDeleteDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDeployment, Type: smithy.ShapeTypeOperation, Ext: &eDeleteDeployment})
-var sDeleteEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironment, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEnvironment})
-var sDeleteEnvironmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentAccountConnection, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEnvironmentAccountConnection})
-var sDeleteEnvironmentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentTemplate, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEnvironmentTemplate})
-var sDeleteEnvironmentTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentTemplateVersion, Type: smithy.ShapeTypeOperation, Ext: &eDeleteEnvironmentTemplateVersion})
-var sDeleteRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepository, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRepository})
-var sDeleteService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteService, Type: smithy.ShapeTypeOperation, Ext: &eDeleteService})
-var sDeleteServiceSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceSyncConfig, Type: smithy.ShapeTypeOperation, Ext: &eDeleteServiceSyncConfig})
-var sDeleteServiceTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceTemplate, Type: smithy.ShapeTypeOperation, Ext: &eDeleteServiceTemplate})
-var sDeleteServiceTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceTemplateVersion, Type: smithy.ShapeTypeOperation, Ext: &eDeleteServiceTemplateVersion})
-var sDeleteTemplateSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTemplateSyncConfig, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTemplateSyncConfig})
-var sGetAccountSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountSettings, Type: smithy.ShapeTypeOperation, Ext: &eGetAccountSettings})
-var sGetComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetComponent, Type: smithy.ShapeTypeOperation, Ext: &eGetComponent})
-var sGetDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeployment, Type: smithy.ShapeTypeOperation, Ext: &eGetDeployment})
-var sGetEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironment, Type: smithy.ShapeTypeOperation, Ext: &eGetEnvironment})
-var sGetEnvironmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentAccountConnection, Type: smithy.ShapeTypeOperation, Ext: &eGetEnvironmentAccountConnection})
-var sGetEnvironmentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentTemplate, Type: smithy.ShapeTypeOperation, Ext: &eGetEnvironmentTemplate})
-var sGetEnvironmentTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentTemplateVersion, Type: smithy.ShapeTypeOperation, Ext: &eGetEnvironmentTemplateVersion})
-var sGetRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepository, Type: smithy.ShapeTypeOperation, Ext: &eGetRepository})
-var sGetRepositorySyncStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositorySyncStatus, Type: smithy.ShapeTypeOperation, Ext: &eGetRepositorySyncStatus})
-var sGetResourcesSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcesSummary, Type: smithy.ShapeTypeOperation, Ext: &eGetResourcesSummary})
-var sGetService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetService, Type: smithy.ShapeTypeOperation, Ext: &eGetService})
-var sGetServiceInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceInstance, Type: smithy.ShapeTypeOperation, Ext: &eGetServiceInstance})
-var sGetServiceInstanceSyncStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceInstanceSyncStatus, Type: smithy.ShapeTypeOperation, Ext: &eGetServiceInstanceSyncStatus})
-var sGetServiceSyncBlockerSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceSyncBlockerSummary, Type: smithy.ShapeTypeOperation, Ext: &eGetServiceSyncBlockerSummary})
-var sGetServiceSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceSyncConfig, Type: smithy.ShapeTypeOperation, Ext: &eGetServiceSyncConfig})
-var sGetServiceTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceTemplate, Type: smithy.ShapeTypeOperation, Ext: &eGetServiceTemplate})
-var sGetServiceTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceTemplateVersion, Type: smithy.ShapeTypeOperation, Ext: &eGetServiceTemplateVersion})
-var sGetTemplateSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTemplateSyncConfig, Type: smithy.ShapeTypeOperation, Ext: &eGetTemplateSyncConfig})
-var sGetTemplateSyncStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTemplateSyncStatus, Type: smithy.ShapeTypeOperation, Ext: &eGetTemplateSyncStatus})
-var sListComponentOutputs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComponentOutputs, Type: smithy.ShapeTypeOperation, Ext: &eListComponentOutputs})
-var sListComponentProvisionedResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComponentProvisionedResources, Type: smithy.ShapeTypeOperation, Ext: &eListComponentProvisionedResources})
-var sListComponents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComponents, Type: smithy.ShapeTypeOperation, Ext: &eListComponents})
-var sListDeployments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeployments, Type: smithy.ShapeTypeOperation, Ext: &eListDeployments})
-var sListEnvironmentAccountConnections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentAccountConnections, Type: smithy.ShapeTypeOperation, Ext: &eListEnvironmentAccountConnections})
-var sListEnvironmentOutputs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentOutputs, Type: smithy.ShapeTypeOperation, Ext: &eListEnvironmentOutputs})
-var sListEnvironmentProvisionedResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentProvisionedResources, Type: smithy.ShapeTypeOperation, Ext: &eListEnvironmentProvisionedResources})
-var sListEnvironments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironments, Type: smithy.ShapeTypeOperation, Ext: &eListEnvironments})
-var sListEnvironmentTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentTemplates, Type: smithy.ShapeTypeOperation, Ext: &eListEnvironmentTemplates})
-var sListEnvironmentTemplateVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentTemplateVersions, Type: smithy.ShapeTypeOperation, Ext: &eListEnvironmentTemplateVersions})
-var sListRepositories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositories, Type: smithy.ShapeTypeOperation, Ext: &eListRepositories})
-var sListRepositorySyncDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositorySyncDefinitions, Type: smithy.ShapeTypeOperation, Ext: &eListRepositorySyncDefinitions})
-var sListServiceInstanceOutputs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceInstanceOutputs, Type: smithy.ShapeTypeOperation, Ext: &eListServiceInstanceOutputs})
-var sListServiceInstanceProvisionedResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceInstanceProvisionedResources, Type: smithy.ShapeTypeOperation, Ext: &eListServiceInstanceProvisionedResources})
-var sListServiceInstances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceInstances, Type: smithy.ShapeTypeOperation, Ext: &eListServiceInstances})
-var sListServicePipelineOutputs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicePipelineOutputs, Type: smithy.ShapeTypeOperation, Ext: &eListServicePipelineOutputs})
-var sListServicePipelineProvisionedResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicePipelineProvisionedResources, Type: smithy.ShapeTypeOperation, Ext: &eListServicePipelineProvisionedResources})
-var sListServices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServices, Type: smithy.ShapeTypeOperation, Ext: &eListServices})
-var sListServiceTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceTemplates, Type: smithy.ShapeTypeOperation, Ext: &eListServiceTemplates})
-var sListServiceTemplateVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceTemplateVersions, Type: smithy.ShapeTypeOperation, Ext: &eListServiceTemplateVersions})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sNotifyResourceDeploymentStatusChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyResourceDeploymentStatusChange, Type: smithy.ShapeTypeOperation, Ext: &eNotifyResourceDeploymentStatusChange})
-var sRejectEnvironmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectEnvironmentAccountConnection, Type: smithy.ShapeTypeOperation, Ext: &eRejectEnvironmentAccountConnection})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAccountSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountSettings, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAccountSettings})
-var sUpdateComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateComponent, Type: smithy.ShapeTypeOperation, Ext: &eUpdateComponent})
-var sUpdateEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironment, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEnvironment})
-var sUpdateEnvironmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentAccountConnection, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEnvironmentAccountConnection})
-var sUpdateEnvironmentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentTemplate, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEnvironmentTemplate})
-var sUpdateEnvironmentTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentTemplateVersion, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEnvironmentTemplateVersion})
-var sUpdateService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateService, Type: smithy.ShapeTypeOperation, Ext: &eUpdateService})
-var sUpdateServiceInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceInstance, Type: smithy.ShapeTypeOperation, Ext: &eUpdateServiceInstance})
-var sUpdateServicePipeline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServicePipeline, Type: smithy.ShapeTypeOperation, Ext: &eUpdateServicePipeline})
-var sUpdateServiceSyncBlocker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceSyncBlocker, Type: smithy.ShapeTypeOperation, Ext: &eUpdateServiceSyncBlocker})
-var sUpdateServiceSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceSyncConfig, Type: smithy.ShapeTypeOperation, Ext: &eUpdateServiceSyncConfig})
-var sUpdateServiceTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceTemplate, Type: smithy.ShapeTypeOperation, Ext: &eUpdateServiceTemplate})
-var sUpdateServiceTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceTemplateVersion, Type: smithy.ShapeTypeOperation, Ext: &eUpdateServiceTemplateVersion})
-var sUpdateTemplateSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTemplateSyncConfig, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTemplateSyncConfig})
-var s_AwsProton20200720 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsProton20200720, Type: smithy.ShapeTypeService, Ext: &e_AwsProton20200720})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccountSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountSettings, Members: &mAccountSettings, Type: smithy.ShapeTypeStructure, Ext: &eAccountSettings})
-var sAccountSettings_pipelineServiceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineServiceRoleArn", ID: &i_RoleArnOrEmptyString, Type: smithy.ShapeTypeString, Ext: &eAccountSettings_pipelineServiceRoleArn})
-var sAccountSettings_pipelineProvisioningRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineProvisioningRepository", ID: &iRepositoryBranch, Members: &mRepositoryBranch, Type: smithy.ShapeTypeStructure, Ext: &eAccountSettings_pipelineProvisioningRepository})
-var sAccountSettings_pipelineCodebuildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineCodebuildRoleArn", ID: &i_RoleArnOrEmptyString, Type: smithy.ShapeTypeString, Ext: &eAccountSettings_pipelineCodebuildRoleArn})
-var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
-var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountId})
-var s_BlockerStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockerStatus, Type: smithy.ShapeTypeString, Ext: &e_BlockerStatus})
-var s_BlockerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockerType, Type: smithy.ShapeTypeString, Ext: &e_BlockerType})
-var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
-var sCompatibleEnvironmentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompatibleEnvironmentTemplate, Members: &mCompatibleEnvironmentTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCompatibleEnvironmentTemplate})
-var sCompatibleEnvironmentTemplate_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCompatibleEnvironmentTemplate_templateName})
-var sCompatibleEnvironmentTemplate_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eCompatibleEnvironmentTemplate_majorVersion})
-var sCompatibleEnvironmentTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompatibleEnvironmentTemplateInput, Members: &mCompatibleEnvironmentTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eCompatibleEnvironmentTemplateInput})
-var sCompatibleEnvironmentTemplateInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCompatibleEnvironmentTemplateInput_templateName})
-var sCompatibleEnvironmentTemplateInput_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eCompatibleEnvironmentTemplateInput_majorVersion})
-var s_CompatibleEnvironmentTemplateInputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CompatibleEnvironmentTemplateInputList, Members: &m_CompatibleEnvironmentTemplateInputList, Type: smithy.ShapeTypeList, Ext: &e_CompatibleEnvironmentTemplateInputList})
-var s_CompatibleEnvironmentTemplateInputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCompatibleEnvironmentTemplateInput, Members: &mCompatibleEnvironmentTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &e_CompatibleEnvironmentTemplateInputList_member})
-var s_CompatibleEnvironmentTemplateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CompatibleEnvironmentTemplateList, Members: &m_CompatibleEnvironmentTemplateList, Type: smithy.ShapeTypeList, Ext: &e_CompatibleEnvironmentTemplateList})
-var s_CompatibleEnvironmentTemplateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCompatibleEnvironmentTemplate, Members: &mCompatibleEnvironmentTemplate, Type: smithy.ShapeTypeStructure, Ext: &e_CompatibleEnvironmentTemplateList_member})
-var sComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponent, Members: &mComponent, Type: smithy.ShapeTypeStructure, Ext: &eComponent})
-var sComponent_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eComponent_name})
-var sComponent_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eComponent_description})
-var sComponent_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ComponentArn, Type: smithy.ShapeTypeString, Ext: &eComponent_arn})
-var sComponent_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eComponent_environmentName})
-var sComponent_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eComponent_serviceName})
-var sComponent_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eComponent_serviceInstanceName})
-var sComponent_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eComponent_createdAt})
-var sComponent_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eComponent_lastModifiedAt})
-var sComponent_lastDeploymentAttemptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentAttemptedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eComponent_lastDeploymentAttemptedAt})
-var sComponent_lastDeploymentSucceededAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentSucceededAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eComponent_lastDeploymentSucceededAt})
-var sComponent_deploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatus", ID: &i_DeploymentStatus, Type: smithy.ShapeTypeString, Ext: &eComponent_deploymentStatus})
-var sComponent_deploymentStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eComponent_deploymentStatusMessage})
-var sComponent_serviceSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceSpec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eComponent_serviceSpec})
-var sComponent_lastClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastClientRequestToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eComponent_lastClientRequestToken})
-var sComponent_lastAttemptedDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAttemptedDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eComponent_lastAttemptedDeploymentId})
-var sComponent_lastSucceededDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSucceededDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eComponent_lastSucceededDeploymentId})
-var s_ComponentArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentArn, Type: smithy.ShapeTypeString, Ext: &e_ComponentArn})
-var s_ComponentDeploymentIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentDeploymentIdList, Members: &m_ComponentDeploymentIdList, Type: smithy.ShapeTypeList, Ext: &e_ComponentDeploymentIdList})
-var s_ComponentDeploymentIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &e_ComponentDeploymentIdList_member})
-var s_ComponentDeploymentUpdateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentDeploymentUpdateType, Type: smithy.ShapeTypeString, Ext: &e_ComponentDeploymentUpdateType})
-var sComponentState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentState, Members: &mComponentState, Type: smithy.ShapeTypeStructure, Ext: &eComponentState})
-var sComponentState_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceNameOrEmpty, Type: smithy.ShapeTypeString, Ext: &eComponentState_serviceName})
-var sComponentState_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceNameOrEmpty, Type: smithy.ShapeTypeString, Ext: &eComponentState_serviceInstanceName})
-var sComponentState_serviceSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceSpec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eComponentState_serviceSpec})
-var sComponentState_templateFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateFile", ID: &i_TemplateFileContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eComponentState_templateFile})
-var sComponentSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComponentSummary, Members: &mComponentSummary, Type: smithy.ShapeTypeStructure, Ext: &eComponentSummary})
-var sComponentSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_name})
-var sComponentSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ComponentArn, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_arn})
-var sComponentSummary_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_environmentName})
-var sComponentSummary_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_serviceName})
-var sComponentSummary_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_serviceInstanceName})
-var sComponentSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eComponentSummary_createdAt})
-var sComponentSummary_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eComponentSummary_lastModifiedAt})
-var sComponentSummary_lastDeploymentAttemptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentAttemptedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eComponentSummary_lastDeploymentAttemptedAt})
-var sComponentSummary_lastDeploymentSucceededAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentSucceededAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eComponentSummary_lastDeploymentSucceededAt})
-var sComponentSummary_deploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatus", ID: &i_DeploymentStatus, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_deploymentStatus})
-var sComponentSummary_deploymentStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_deploymentStatusMessage})
-var sComponentSummary_lastAttemptedDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAttemptedDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_lastAttemptedDeploymentId})
-var sComponentSummary_lastSucceededDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSucceededDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eComponentSummary_lastSucceededDeploymentId})
-var s_ComponentSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentSummaryList, Members: &m_ComponentSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ComponentSummaryList})
-var s_ComponentSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iComponentSummary, Members: &mComponentSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ComponentSummaryList_member})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sCountsSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountsSummary, Members: &mCountsSummary, Type: smithy.ShapeTypeStructure, Ext: &eCountsSummary})
-var sCountsSummary_components = smithy.NewStaticSchema(smithy.StaticSchema{Member: "components", ID: &iResourceCountsSummary, Members: &mResourceCountsSummary, Type: smithy.ShapeTypeStructure, Ext: &eCountsSummary_components})
-var sCountsSummary_environments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environments", ID: &iResourceCountsSummary, Members: &mResourceCountsSummary, Type: smithy.ShapeTypeStructure, Ext: &eCountsSummary_environments})
-var sCountsSummary_environmentTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentTemplates", ID: &iResourceCountsSummary, Members: &mResourceCountsSummary, Type: smithy.ShapeTypeStructure, Ext: &eCountsSummary_environmentTemplates})
-var sCountsSummary_serviceInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstances", ID: &iResourceCountsSummary, Members: &mResourceCountsSummary, Type: smithy.ShapeTypeStructure, Ext: &eCountsSummary_serviceInstances})
-var sCountsSummary_services = smithy.NewStaticSchema(smithy.StaticSchema{Member: "services", ID: &iResourceCountsSummary, Members: &mResourceCountsSummary, Type: smithy.ShapeTypeStructure, Ext: &eCountsSummary_services})
-var sCountsSummary_serviceTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTemplates", ID: &iResourceCountsSummary, Members: &mResourceCountsSummary, Type: smithy.ShapeTypeStructure, Ext: &eCountsSummary_serviceTemplates})
-var sCountsSummary_pipelines = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelines", ID: &iResourceCountsSummary, Members: &mResourceCountsSummary, Type: smithy.ShapeTypeStructure, Ext: &eCountsSummary_pipelines})
-var sDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeployment, Members: &mDeployment, Type: smithy.ShapeTypeStructure, Ext: &eDeployment})
-var sDeployment_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eDeployment_id})
-var sDeployment_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_DeploymentArn, Type: smithy.ShapeTypeString, Ext: &eDeployment_arn})
-var sDeployment_targetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeployment_targetArn})
-var sDeployment_targetResourceCreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetResourceCreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeployment_targetResourceCreatedAt})
-var sDeployment_targetResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetResourceType", ID: &i_DeploymentTargetResourceType, Type: smithy.ShapeTypeString, Ext: &eDeployment_targetResourceType})
-var sDeployment_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeployment_environmentName})
-var sDeployment_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeployment_serviceName})
-var sDeployment_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeployment_serviceInstanceName})
-var sDeployment_componentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeployment_componentName})
-var sDeployment_deploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatus", ID: &i_DeploymentStatus, Type: smithy.ShapeTypeString, Ext: &eDeployment_deploymentStatus})
-var sDeployment_deploymentStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eDeployment_deploymentStatusMessage})
-var sDeployment_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeployment_createdAt})
-var sDeployment_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeployment_lastModifiedAt})
-var sDeployment_completedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeployment_completedAt})
-var sDeployment_lastAttemptedDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAttemptedDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eDeployment_lastAttemptedDeploymentId})
-var sDeployment_lastSucceededDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSucceededDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eDeployment_lastSucceededDeploymentId})
-var sDeployment_initialState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initialState", ID: &iDeploymentState, Members: &mDeploymentState, Type: smithy.ShapeTypeUnion, Ext: &eDeployment_initialState})
-var sDeployment_targetState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetState", ID: &iDeploymentState, Members: &mDeploymentState, Type: smithy.ShapeTypeUnion, Ext: &eDeployment_targetState})
-var s_DeploymentArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentArn, Type: smithy.ShapeTypeString, Ext: &e_DeploymentArn})
-var s_DeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &e_DeploymentId})
-var sDeploymentState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentState, Members: &mDeploymentState, Type: smithy.ShapeTypeUnion, Ext: &eDeploymentState})
-var sDeploymentState_serviceInstance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstance", ID: &iServiceInstanceState, Members: &mServiceInstanceState, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentState_serviceInstance})
-var sDeploymentState_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iEnvironmentState, Members: &mEnvironmentState, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentState_environment})
-var sDeploymentState_servicePipeline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "servicePipeline", ID: &iServicePipelineState, Members: &mServicePipelineState, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentState_servicePipeline})
-var sDeploymentState_component = smithy.NewStaticSchema(smithy.StaticSchema{Member: "component", ID: &iComponentState, Members: &mComponentState, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentState_component})
-var s_DeploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentStatus, Type: smithy.ShapeTypeString, Ext: &e_DeploymentStatus})
-var sDeploymentSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeploymentSummary, Members: &mDeploymentSummary, Type: smithy.ShapeTypeStructure, Ext: &eDeploymentSummary})
-var sDeploymentSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_id})
-var sDeploymentSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_DeploymentArn, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_arn})
-var sDeploymentSummary_targetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_targetArn})
-var sDeploymentSummary_targetResourceCreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetResourceCreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeploymentSummary_targetResourceCreatedAt})
-var sDeploymentSummary_targetResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetResourceType", ID: &i_DeploymentTargetResourceType, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_targetResourceType})
-var sDeploymentSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeploymentSummary_createdAt})
-var sDeploymentSummary_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeploymentSummary_lastModifiedAt})
-var sDeploymentSummary_completedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "completedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eDeploymentSummary_completedAt})
-var sDeploymentSummary_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_environmentName})
-var sDeploymentSummary_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_serviceName})
-var sDeploymentSummary_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_serviceInstanceName})
-var sDeploymentSummary_componentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_componentName})
-var sDeploymentSummary_lastAttemptedDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAttemptedDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_lastAttemptedDeploymentId})
-var sDeploymentSummary_lastSucceededDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSucceededDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_lastSucceededDeploymentId})
-var sDeploymentSummary_deploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatus", ID: &i_DeploymentStatus, Type: smithy.ShapeTypeString, Ext: &eDeploymentSummary_deploymentStatus})
-var s_DeploymentSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentSummaryList, Members: &m_DeploymentSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DeploymentSummaryList})
-var s_DeploymentSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDeploymentSummary, Members: &mDeploymentSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DeploymentSummaryList_member})
-var s_DeploymentTargetResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentTargetResourceType, Type: smithy.ShapeTypeString, Ext: &e_DeploymentTargetResourceType})
-var s_DeploymentUpdateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeploymentUpdateType, Type: smithy.ShapeTypeString, Ext: &e_DeploymentUpdateType})
-var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_Description})
-var s_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DisplayName, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_DisplayName})
-var s_EmptyNextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &e_EmptyNextToken})
-var sEnvironment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironment, Members: &mEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eEnvironment})
-var sEnvironment_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eEnvironment_name})
-var sEnvironment_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEnvironment_description})
-var sEnvironment_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironment_createdAt})
-var sEnvironment_lastDeploymentAttemptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentAttemptedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironment_lastDeploymentAttemptedAt})
-var sEnvironment_lastDeploymentSucceededAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentSucceededAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironment_lastDeploymentSucceededAt})
-var sEnvironment_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EnvironmentArn, Type: smithy.ShapeTypeString, Ext: &eEnvironment_arn})
-var sEnvironment_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eEnvironment_templateName})
-var sEnvironment_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironment_templateMajorVersion})
-var sEnvironment_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironment_templateMinorVersion})
-var sEnvironment_deploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatus", ID: &i_DeploymentStatus, Type: smithy.ShapeTypeString, Ext: &eEnvironment_deploymentStatus})
-var sEnvironment_deploymentStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEnvironment_deploymentStatusMessage})
-var sEnvironment_protonServiceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protonServiceRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnvironment_protonServiceRoleArn})
-var sEnvironment_environmentAccountConnectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountConnectionId", ID: &i_EnvironmentAccountConnectionId, Type: smithy.ShapeTypeString, Ext: &eEnvironment_environmentAccountConnectionId})
-var sEnvironment_environmentAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eEnvironment_environmentAccountId})
-var sEnvironment_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eEnvironment_spec})
-var sEnvironment_provisioning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisioning", ID: &i_Provisioning, Type: smithy.ShapeTypeString, Ext: &eEnvironment_provisioning})
-var sEnvironment_provisioningRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisioningRepository", ID: &iRepositoryBranch, Members: &mRepositoryBranch, Type: smithy.ShapeTypeStructure, Ext: &eEnvironment_provisioningRepository})
-var sEnvironment_componentRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eEnvironment_componentRoleArn})
-var sEnvironment_codebuildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codebuildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eEnvironment_codebuildRoleArn})
-var sEnvironment_lastAttemptedDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAttemptedDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eEnvironment_lastAttemptedDeploymentId})
-var sEnvironment_lastSucceededDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSucceededDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eEnvironment_lastSucceededDeploymentId})
-var sEnvironmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentAccountConnection, Members: &mEnvironmentAccountConnection, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentAccountConnection})
-var sEnvironmentAccountConnection_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_EnvironmentAccountConnectionId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnection_id})
-var sEnvironmentAccountConnection_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EnvironmentAccountConnectionArn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnection_arn})
-var sEnvironmentAccountConnection_managementAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managementAccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnection_managementAccountId})
-var sEnvironmentAccountConnection_environmentAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnection_environmentAccountId})
-var sEnvironmentAccountConnection_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnection_roleArn})
-var sEnvironmentAccountConnection_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnection_environmentName})
-var sEnvironmentAccountConnection_requestedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentAccountConnection_requestedAt})
-var sEnvironmentAccountConnection_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentAccountConnection_lastModifiedAt})
-var sEnvironmentAccountConnection_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_EnvironmentAccountConnectionStatus, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnection_status})
-var sEnvironmentAccountConnection_componentRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnection_componentRoleArn})
-var sEnvironmentAccountConnection_codebuildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codebuildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnection_codebuildRoleArn})
-var s_EnvironmentAccountConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentAccountConnectionArn, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentAccountConnectionArn})
-var s_EnvironmentAccountConnectionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentAccountConnectionId, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentAccountConnectionId})
-var s_EnvironmentAccountConnectionRequesterAccountType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentAccountConnectionRequesterAccountType, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentAccountConnectionRequesterAccountType})
-var s_EnvironmentAccountConnectionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentAccountConnectionStatus, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentAccountConnectionStatus})
-var s_EnvironmentAccountConnectionStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentAccountConnectionStatusList, Members: &m_EnvironmentAccountConnectionStatusList, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentAccountConnectionStatusList})
-var s_EnvironmentAccountConnectionStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EnvironmentAccountConnectionStatus, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentAccountConnectionStatusList_member})
-var sEnvironmentAccountConnectionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentAccountConnectionSummary, Members: &mEnvironmentAccountConnectionSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentAccountConnectionSummary})
-var sEnvironmentAccountConnectionSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_EnvironmentAccountConnectionId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnectionSummary_id})
-var sEnvironmentAccountConnectionSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EnvironmentAccountConnectionArn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnectionSummary_arn})
-var sEnvironmentAccountConnectionSummary_managementAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managementAccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnectionSummary_managementAccountId})
-var sEnvironmentAccountConnectionSummary_environmentAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnectionSummary_environmentAccountId})
-var sEnvironmentAccountConnectionSummary_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnectionSummary_roleArn})
-var sEnvironmentAccountConnectionSummary_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnectionSummary_environmentName})
-var sEnvironmentAccountConnectionSummary_requestedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentAccountConnectionSummary_requestedAt})
-var sEnvironmentAccountConnectionSummary_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentAccountConnectionSummary_lastModifiedAt})
-var sEnvironmentAccountConnectionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_EnvironmentAccountConnectionStatus, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnectionSummary_status})
-var sEnvironmentAccountConnectionSummary_componentRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentAccountConnectionSummary_componentRoleArn})
-var s_EnvironmentAccountConnectionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentAccountConnectionSummaryList, Members: &m_EnvironmentAccountConnectionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentAccountConnectionSummaryList})
-var s_EnvironmentAccountConnectionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironmentAccountConnectionSummary, Members: &mEnvironmentAccountConnectionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentAccountConnectionSummaryList_member})
-var s_EnvironmentArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentArn, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentArn})
-var sEnvironmentState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentState, Members: &mEnvironmentState, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentState})
-var sEnvironmentState_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eEnvironmentState_spec})
-var sEnvironmentState_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eEnvironmentState_templateName})
-var sEnvironmentState_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironmentState_templateMajorVersion})
-var sEnvironmentState_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironmentState_templateMinorVersion})
-var sEnvironmentSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentSummary, Members: &mEnvironmentSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentSummary})
-var sEnvironmentSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_name})
-var sEnvironmentSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_description})
-var sEnvironmentSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentSummary_createdAt})
-var sEnvironmentSummary_lastDeploymentAttemptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentAttemptedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentSummary_lastDeploymentAttemptedAt})
-var sEnvironmentSummary_lastDeploymentSucceededAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentSucceededAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentSummary_lastDeploymentSucceededAt})
-var sEnvironmentSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EnvironmentArn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_arn})
-var sEnvironmentSummary_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_templateName})
-var sEnvironmentSummary_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_templateMajorVersion})
-var sEnvironmentSummary_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_templateMinorVersion})
-var sEnvironmentSummary_deploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatus", ID: &i_DeploymentStatus, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_deploymentStatus})
-var sEnvironmentSummary_deploymentStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_deploymentStatusMessage})
-var sEnvironmentSummary_protonServiceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protonServiceRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_protonServiceRoleArn})
-var sEnvironmentSummary_environmentAccountConnectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountConnectionId", ID: &i_EnvironmentAccountConnectionId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_environmentAccountConnectionId})
-var sEnvironmentSummary_environmentAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_environmentAccountId})
-var sEnvironmentSummary_provisioning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisioning", ID: &i_Provisioning, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_provisioning})
-var sEnvironmentSummary_componentRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_componentRoleArn})
-var sEnvironmentSummary_lastAttemptedDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAttemptedDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_lastAttemptedDeploymentId})
-var sEnvironmentSummary_lastSucceededDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSucceededDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eEnvironmentSummary_lastSucceededDeploymentId})
-var s_EnvironmentSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentSummaryList, Members: &m_EnvironmentSummaryList, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentSummaryList})
-var s_EnvironmentSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironmentSummary, Members: &mEnvironmentSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentSummaryList_member})
-var sEnvironmentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentTemplate, Members: &mEnvironmentTemplate, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentTemplate})
-var sEnvironmentTemplate_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplate_name})
-var sEnvironmentTemplate_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EnvironmentTemplateArn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplate_arn})
-var sEnvironmentTemplate_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentTemplate_createdAt})
-var sEnvironmentTemplate_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentTemplate_lastModifiedAt})
-var sEnvironmentTemplate_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplate_displayName})
-var sEnvironmentTemplate_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplate_description})
-var sEnvironmentTemplate_recommendedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedVersion", ID: &i_FullTemplateVersionNumber, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplate_recommendedVersion})
-var sEnvironmentTemplate_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplate_encryptionKey})
-var sEnvironmentTemplate_provisioning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisioning", ID: &i_Provisioning, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplate_provisioning})
-var s_EnvironmentTemplateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentTemplateArn, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentTemplateArn})
-var sEnvironmentTemplateFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentTemplateFilter, Members: &mEnvironmentTemplateFilter, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentTemplateFilter})
-var sEnvironmentTemplateFilter_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateFilter_templateName})
-var sEnvironmentTemplateFilter_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateFilter_majorVersion})
-var s_EnvironmentTemplateFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentTemplateFilterList, Members: &m_EnvironmentTemplateFilterList, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentTemplateFilterList})
-var s_EnvironmentTemplateFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironmentTemplateFilter, Members: &mEnvironmentTemplateFilter, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentTemplateFilterList_member})
-var sEnvironmentTemplateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentTemplateSummary, Members: &mEnvironmentTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentTemplateSummary})
-var sEnvironmentTemplateSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateSummary_name})
-var sEnvironmentTemplateSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EnvironmentTemplateArn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateSummary_arn})
-var sEnvironmentTemplateSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentTemplateSummary_createdAt})
-var sEnvironmentTemplateSummary_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentTemplateSummary_lastModifiedAt})
-var sEnvironmentTemplateSummary_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateSummary_displayName})
-var sEnvironmentTemplateSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateSummary_description})
-var sEnvironmentTemplateSummary_recommendedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedVersion", ID: &i_FullTemplateVersionNumber, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateSummary_recommendedVersion})
-var sEnvironmentTemplateSummary_provisioning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisioning", ID: &i_Provisioning, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateSummary_provisioning})
-var s_EnvironmentTemplateSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentTemplateSummaryList, Members: &m_EnvironmentTemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentTemplateSummaryList})
-var s_EnvironmentTemplateSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironmentTemplateSummary, Members: &mEnvironmentTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentTemplateSummaryList_member})
-var sEnvironmentTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentTemplateVersion, Members: &mEnvironmentTemplateVersion, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentTemplateVersion})
-var sEnvironmentTemplateVersion_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersion_templateName})
-var sEnvironmentTemplateVersion_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersion_majorVersion})
-var sEnvironmentTemplateVersion_minorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersion_minorVersion})
-var sEnvironmentTemplateVersion_recommendedMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersion_recommendedMinorVersion})
-var sEnvironmentTemplateVersion_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_TemplateVersionStatus, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersion_status})
-var sEnvironmentTemplateVersion_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersion_statusMessage})
-var sEnvironmentTemplateVersion_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersion_description})
-var sEnvironmentTemplateVersion_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EnvironmentTemplateVersionArn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersion_arn})
-var sEnvironmentTemplateVersion_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentTemplateVersion_createdAt})
-var sEnvironmentTemplateVersion_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentTemplateVersion_lastModifiedAt})
-var sEnvironmentTemplateVersion_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &i_TemplateSchema, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersion_schema})
-var s_EnvironmentTemplateVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentTemplateVersionArn, Type: smithy.ShapeTypeString, Ext: &e_EnvironmentTemplateVersionArn})
-var sEnvironmentTemplateVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnvironmentTemplateVersionSummary, Members: &mEnvironmentTemplateVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eEnvironmentTemplateVersionSummary})
-var sEnvironmentTemplateVersionSummary_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersionSummary_templateName})
-var sEnvironmentTemplateVersionSummary_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersionSummary_majorVersion})
-var sEnvironmentTemplateVersionSummary_minorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersionSummary_minorVersion})
-var sEnvironmentTemplateVersionSummary_recommendedMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersionSummary_recommendedMinorVersion})
-var sEnvironmentTemplateVersionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_TemplateVersionStatus, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersionSummary_status})
-var sEnvironmentTemplateVersionSummary_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersionSummary_statusMessage})
-var sEnvironmentTemplateVersionSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersionSummary_description})
-var sEnvironmentTemplateVersionSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_EnvironmentTemplateVersionArn, Type: smithy.ShapeTypeString, Ext: &eEnvironmentTemplateVersionSummary_arn})
-var sEnvironmentTemplateVersionSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentTemplateVersionSummary_createdAt})
-var sEnvironmentTemplateVersionSummary_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEnvironmentTemplateVersionSummary_lastModifiedAt})
-var s_EnvironmentTemplateVersionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EnvironmentTemplateVersionSummaryList, Members: &m_EnvironmentTemplateVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_EnvironmentTemplateVersionSummaryList})
-var s_EnvironmentTemplateVersionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEnvironmentTemplateVersionSummary, Members: &mEnvironmentTemplateVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_EnvironmentTemplateVersionSummaryList_member})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_FullTemplateVersionNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FullTemplateVersionNumber, Type: smithy.ShapeTypeString, Ext: &e_FullTemplateVersionNumber})
-var s_GitBranchName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &e_GitBranchName})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_LatestSyncBlockers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LatestSyncBlockers, Members: &m_LatestSyncBlockers, Type: smithy.ShapeTypeList, Ext: &e_LatestSyncBlockers})
-var s_LatestSyncBlockers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSyncBlocker, Members: &mSyncBlocker, Type: smithy.ShapeTypeStructure, Ext: &e_LatestSyncBlockers_member})
-var sListServiceInstancesFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceInstancesFilter, Members: &mListServiceInstancesFilter, Type: smithy.ShapeTypeStructure, Ext: &eListServiceInstancesFilter})
-var sListServiceInstancesFilter_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ListServiceInstancesFilterBy, Type: smithy.ShapeTypeString, Ext: &eListServiceInstancesFilter_key})
-var sListServiceInstancesFilter_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ListServiceInstancesFilterValue, Type: smithy.ShapeTypeString, Ext: &eListServiceInstancesFilter_value})
-var s_ListServiceInstancesFilterBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListServiceInstancesFilterBy, Type: smithy.ShapeTypeString, Ext: &e_ListServiceInstancesFilterBy})
-var s_ListServiceInstancesFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListServiceInstancesFilterList, Members: &m_ListServiceInstancesFilterList, Type: smithy.ShapeTypeList, Ext: &e_ListServiceInstancesFilterList})
-var s_ListServiceInstancesFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListServiceInstancesFilter, Members: &mListServiceInstancesFilter, Type: smithy.ShapeTypeStructure, Ext: &e_ListServiceInstancesFilterList_member})
-var s_ListServiceInstancesFilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListServiceInstancesFilterValue, Type: smithy.ShapeTypeString, Ext: &e_ListServiceInstancesFilterValue})
-var s_ListServiceInstancesSortBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListServiceInstancesSortBy, Type: smithy.ShapeTypeString, Ext: &e_ListServiceInstancesSortBy})
-var s_MaxPageResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxPageResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxPageResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_OpsFilePath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OpsFilePath, Type: smithy.ShapeTypeString, Ext: &e_OpsFilePath})
-var sOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutput, Members: &mOutput, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eOutput})
-var sOutput_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_OutputKey, Type: smithy.ShapeTypeString, Ext: &eOutput_key})
-var sOutput_valueString = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valueString", ID: &i_OutputValueString, Type: smithy.ShapeTypeString, Ext: &eOutput_valueString})
-var s_OutputKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputKey, Type: smithy.ShapeTypeString, Ext: &e_OutputKey})
-var s_OutputsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputsList, Members: &m_OutputsList, Type: smithy.ShapeTypeList, Ext: &e_OutputsList})
-var s_OutputsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOutput, Members: &mOutput, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &e_OutputsList_member})
-var s_OutputValueString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputValueString, Type: smithy.ShapeTypeString, Ext: &e_OutputValueString})
-var sProvisionedResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisionedResource, Members: &mProvisionedResource, Type: smithy.ShapeTypeStructure, Ext: &eProvisionedResource})
-var sProvisionedResource_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ProvisionedResourceName, Type: smithy.ShapeTypeString, Ext: &eProvisionedResource_name})
-var sProvisionedResource_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ProvisionedResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &eProvisionedResource_identifier})
-var sProvisionedResource_provisioningEngine = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisioningEngine", ID: &i_ProvisionedResourceEngine, Type: smithy.ShapeTypeString, Ext: &eProvisionedResource_provisioningEngine})
-var s_ProvisionedResourceEngine = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProvisionedResourceEngine, Type: smithy.ShapeTypeString, Ext: &e_ProvisionedResourceEngine})
-var s_ProvisionedResourceIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProvisionedResourceIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ProvisionedResourceIdentifier})
-var s_ProvisionedResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProvisionedResourceList, Members: &m_ProvisionedResourceList, Type: smithy.ShapeTypeList, Ext: &e_ProvisionedResourceList})
-var s_ProvisionedResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProvisionedResource, Members: &mProvisionedResource, Type: smithy.ShapeTypeStructure, Ext: &e_ProvisionedResourceList_member})
-var s_ProvisionedResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProvisionedResourceName, Type: smithy.ShapeTypeString, Ext: &e_ProvisionedResourceName})
-var s_Provisioning = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Provisioning, Type: smithy.ShapeTypeString, Ext: &e_Provisioning})
-var sRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepository, Members: &mRepository, Type: smithy.ShapeTypeStructure, Ext: &eRepository})
-var sRepository_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RepositoryArn, Type: smithy.ShapeTypeString, Ext: &eRepository_arn})
-var sRepository_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eRepository_provider})
-var sRepository_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eRepository_name})
-var sRepository_connectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRepository_connectionArn})
-var sRepository_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRepository_encryptionKey})
-var s_RepositoryArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryArn, Type: smithy.ShapeTypeString, Ext: &e_RepositoryArn})
-var sRepositoryBranch = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryBranch, Members: &mRepositoryBranch, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryBranch})
-var sRepositoryBranch_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RepositoryArn, Type: smithy.ShapeTypeString, Ext: &eRepositoryBranch_arn})
-var sRepositoryBranch_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eRepositoryBranch_provider})
-var sRepositoryBranch_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eRepositoryBranch_name})
-var sRepositoryBranch_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eRepositoryBranch_branch})
-var sRepositoryBranchInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositoryBranchInput, Members: &mRepositoryBranchInput, Type: smithy.ShapeTypeStructure, Ext: &eRepositoryBranchInput})
-var sRepositoryBranchInput_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eRepositoryBranchInput_provider})
-var sRepositoryBranchInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eRepositoryBranchInput_name})
-var sRepositoryBranchInput_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eRepositoryBranchInput_branch})
-var s_RepositoryId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryId, Type: smithy.ShapeTypeString, Ext: &e_RepositoryId})
-var s_RepositoryName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &e_RepositoryName})
-var s_RepositoryProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &e_RepositoryProvider})
-var sRepositorySummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositorySummary, Members: &mRepositorySummary, Type: smithy.ShapeTypeStructure, Ext: &eRepositorySummary})
-var sRepositorySummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RepositoryArn, Type: smithy.ShapeTypeString, Ext: &eRepositorySummary_arn})
-var sRepositorySummary_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eRepositorySummary_provider})
-var sRepositorySummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eRepositorySummary_name})
-var sRepositorySummary_connectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eRepositorySummary_connectionArn})
-var s_RepositorySummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositorySummaryList, Members: &m_RepositorySummaryList, Type: smithy.ShapeTypeList, Ext: &e_RepositorySummaryList})
-var s_RepositorySummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRepositorySummary, Members: &mRepositorySummary, Type: smithy.ShapeTypeStructure, Ext: &e_RepositorySummaryList_member})
-var sRepositorySyncAttempt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositorySyncAttempt, Members: &mRepositorySyncAttempt, Type: smithy.ShapeTypeStructure, Ext: &eRepositorySyncAttempt})
-var sRepositorySyncAttempt_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRepositorySyncAttempt_startedAt})
-var sRepositorySyncAttempt_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_RepositorySyncStatus, Type: smithy.ShapeTypeString, Ext: &eRepositorySyncAttempt_status})
-var sRepositorySyncAttempt_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_RepositorySyncEvents, Members: &m_RepositorySyncEvents, Type: smithy.ShapeTypeList, Ext: &eRepositorySyncAttempt_events})
-var sRepositorySyncDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositorySyncDefinition, Members: &mRepositorySyncDefinition, Type: smithy.ShapeTypeStructure, Ext: &eRepositorySyncDefinition})
-var sRepositorySyncDefinition_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRepositorySyncDefinition_target})
-var sRepositorySyncDefinition_parent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parent", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRepositorySyncDefinition_parent})
-var sRepositorySyncDefinition_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eRepositorySyncDefinition_branch})
-var sRepositorySyncDefinition_directory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "directory", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRepositorySyncDefinition_directory})
-var s_RepositorySyncDefinitionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositorySyncDefinitionList, Members: &m_RepositorySyncDefinitionList, Type: smithy.ShapeTypeList, Ext: &e_RepositorySyncDefinitionList})
-var s_RepositorySyncDefinitionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRepositorySyncDefinition, Members: &mRepositorySyncDefinition, Type: smithy.ShapeTypeStructure, Ext: &e_RepositorySyncDefinitionList_member})
-var sRepositorySyncEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRepositorySyncEvent, Members: &mRepositorySyncEvent, Type: smithy.ShapeTypeStructure, Ext: &eRepositorySyncEvent})
-var sRepositorySyncEvent_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRepositorySyncEvent_type})
-var sRepositorySyncEvent_externalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRepositorySyncEvent_externalId})
-var sRepositorySyncEvent_time = smithy.NewStaticSchema(smithy.StaticSchema{Member: "time", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eRepositorySyncEvent_time})
-var sRepositorySyncEvent_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRepositorySyncEvent_event})
-var s_RepositorySyncEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositorySyncEvents, Members: &m_RepositorySyncEvents, Type: smithy.ShapeTypeList, Ext: &e_RepositorySyncEvents})
-var s_RepositorySyncEvents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRepositorySyncEvent, Members: &mRepositorySyncEvent, Type: smithy.ShapeTypeStructure, Ext: &e_RepositorySyncEvents_member})
-var s_RepositorySyncStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RepositorySyncStatus, Type: smithy.ShapeTypeString, Ext: &e_RepositorySyncStatus})
-var sResourceCountsSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceCountsSummary, Members: &mResourceCountsSummary, Type: smithy.ShapeTypeStructure, Ext: &eResourceCountsSummary})
-var sResourceCountsSummary_total = smithy.NewStaticSchema(smithy.StaticSchema{Member: "total", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceCountsSummary_total})
-var sResourceCountsSummary_failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failed", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceCountsSummary_failed})
-var sResourceCountsSummary_upToDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upToDate", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceCountsSummary_upToDate})
-var sResourceCountsSummary_behindMajor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "behindMajor", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceCountsSummary_behindMajor})
-var sResourceCountsSummary_behindMinor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "behindMinor", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceCountsSummary_behindMinor})
-var s_ResourceDeploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceDeploymentStatus, Type: smithy.ShapeTypeString, Ext: &e_ResourceDeploymentStatus})
-var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
-var s_ResourceNameOrEmpty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceNameOrEmpty, Type: smithy.ShapeTypeString, Ext: &e_ResourceNameOrEmpty})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceSyncAttempt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceSyncAttempt, Members: &mResourceSyncAttempt, Type: smithy.ShapeTypeStructure, Ext: &eResourceSyncAttempt})
-var sResourceSyncAttempt_initialRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "initialRevision", ID: &iRevision, Members: &mRevision, Type: smithy.ShapeTypeStructure, Ext: &eResourceSyncAttempt_initialRevision})
-var sResourceSyncAttempt_targetRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetRevision", ID: &iRevision, Members: &mRevision, Type: smithy.ShapeTypeStructure, Ext: &eResourceSyncAttempt_targetRevision})
-var sResourceSyncAttempt_target = smithy.NewStaticSchema(smithy.StaticSchema{Member: "target", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceSyncAttempt_target})
-var sResourceSyncAttempt_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceSyncAttempt_startedAt})
-var sResourceSyncAttempt_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ResourceSyncStatus, Type: smithy.ShapeTypeString, Ext: &eResourceSyncAttempt_status})
-var sResourceSyncAttempt_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_ResourceSyncEvents, Members: &m_ResourceSyncEvents, Type: smithy.ShapeTypeList, Ext: &eResourceSyncAttempt_events})
-var sResourceSyncEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceSyncEvent, Members: &mResourceSyncEvent, Type: smithy.ShapeTypeStructure, Ext: &eResourceSyncEvent})
-var sResourceSyncEvent_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceSyncEvent_type})
-var sResourceSyncEvent_externalId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "externalId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceSyncEvent_externalId})
-var sResourceSyncEvent_time = smithy.NewStaticSchema(smithy.StaticSchema{Member: "time", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceSyncEvent_time})
-var sResourceSyncEvent_event = smithy.NewStaticSchema(smithy.StaticSchema{Member: "event", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceSyncEvent_event})
-var s_ResourceSyncEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceSyncEvents, Members: &m_ResourceSyncEvents, Type: smithy.ShapeTypeList, Ext: &e_ResourceSyncEvents})
-var s_ResourceSyncEvents_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceSyncEvent, Members: &mResourceSyncEvent, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceSyncEvents_member})
-var s_ResourceSyncStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceSyncStatus, Type: smithy.ShapeTypeString, Ext: &e_ResourceSyncStatus})
-var sRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevision, Members: &mRevision, Type: smithy.ShapeTypeStructure, Ext: &eRevision})
-var sRevision_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eRevision_repositoryName})
-var sRevision_repositoryProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryProvider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eRevision_repositoryProvider})
-var sRevision_sha = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sha", ID: &i_SHA, Type: smithy.ShapeTypeString, Ext: &eRevision_sha})
-var sRevision_directory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "directory", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRevision_directory})
-var sRevision_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eRevision_branch})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var s_RoleArnOrEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArnOrEmptyString, Type: smithy.ShapeTypeString, Ext: &e_RoleArnOrEmptyString})
-var s_S3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &e_S3Bucket})
-var s_S3Key = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Key, Type: smithy.ShapeTypeString, Ext: &e_S3Key})
-var sS3ObjectSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3ObjectSource, Members: &mS3ObjectSource, Type: smithy.ShapeTypeStructure, Ext: &eS3ObjectSource})
-var sS3ObjectSource_bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eS3ObjectSource_bucket})
-var sS3ObjectSource_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_S3Key, Type: smithy.ShapeTypeString, Ext: &eS3ObjectSource_key})
-var sService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eService})
-var sService_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eService_name})
-var sService_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eService_description})
-var sService_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ServiceArn, Type: smithy.ShapeTypeString, Ext: &eService_arn})
-var sService_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eService_templateName})
-var sService_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eService_createdAt})
-var sService_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eService_lastModifiedAt})
-var sService_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ServiceStatus, Type: smithy.ShapeTypeString, Ext: &eService_status})
-var sService_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eService_statusMessage})
-var sService_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eService_spec})
-var sService_pipeline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipeline", ID: &iServicePipeline, Members: &mServicePipeline, Type: smithy.ShapeTypeStructure, Ext: &eService_pipeline})
-var sService_repositoryConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryConnectionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eService_repositoryConnectionArn})
-var sService_repositoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryId", ID: &i_RepositoryId, Type: smithy.ShapeTypeString, Ext: &eService_repositoryId})
-var sService_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eService_branchName})
-var s_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceArn, Type: smithy.ShapeTypeString, Ext: &e_ServiceArn})
-var sServiceInstance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceInstance, Members: &mServiceInstance, Type: smithy.ShapeTypeStructure, Ext: &eServiceInstance})
-var sServiceInstance_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_name})
-var sServiceInstance_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ServiceInstanceArn, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_arn})
-var sServiceInstance_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceInstance_createdAt})
-var sServiceInstance_lastDeploymentAttemptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentAttemptedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceInstance_lastDeploymentAttemptedAt})
-var sServiceInstance_lastDeploymentSucceededAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentSucceededAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceInstance_lastDeploymentSucceededAt})
-var sServiceInstance_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_serviceName})
-var sServiceInstance_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_environmentName})
-var sServiceInstance_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_templateName})
-var sServiceInstance_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_templateMajorVersion})
-var sServiceInstance_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_templateMinorVersion})
-var sServiceInstance_deploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatus", ID: &i_DeploymentStatus, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_deploymentStatus})
-var sServiceInstance_deploymentStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_deploymentStatusMessage})
-var sServiceInstance_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_spec})
-var sServiceInstance_lastClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastClientRequestToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_lastClientRequestToken})
-var sServiceInstance_lastAttemptedDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAttemptedDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_lastAttemptedDeploymentId})
-var sServiceInstance_lastSucceededDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSucceededDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eServiceInstance_lastSucceededDeploymentId})
-var s_ServiceInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceInstanceArn, Type: smithy.ShapeTypeString, Ext: &e_ServiceInstanceArn})
-var sServiceInstanceState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceInstanceState, Members: &mServiceInstanceState, Type: smithy.ShapeTypeStructure, Ext: &eServiceInstanceState})
-var sServiceInstanceState_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceState_spec})
-var sServiceInstanceState_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceState_templateName})
-var sServiceInstanceState_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceState_templateMajorVersion})
-var sServiceInstanceState_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceState_templateMinorVersion})
-var sServiceInstanceState_lastSuccessfulComponentDeploymentIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSuccessfulComponentDeploymentIds", ID: &i_ComponentDeploymentIdList, Members: &m_ComponentDeploymentIdList, Type: smithy.ShapeTypeList, Ext: &eServiceInstanceState_lastSuccessfulComponentDeploymentIds})
-var sServiceInstanceState_lastSuccessfulEnvironmentDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSuccessfulEnvironmentDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceState_lastSuccessfulEnvironmentDeploymentId})
-var sServiceInstanceState_lastSuccessfulServicePipelineDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSuccessfulServicePipelineDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceState_lastSuccessfulServicePipelineDeploymentId})
-var sServiceInstanceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceInstanceSummary, Members: &mServiceInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceInstanceSummary})
-var sServiceInstanceSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceSummary_name})
-var sServiceInstanceSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ServiceInstanceArn, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceSummary_arn})
-var sServiceInstanceSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceInstanceSummary_createdAt})
-var sServiceInstanceSummary_lastDeploymentAttemptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentAttemptedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceInstanceSummary_lastDeploymentAttemptedAt})
-var sServiceInstanceSummary_lastDeploymentSucceededAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentSucceededAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceInstanceSummary_lastDeploymentSucceededAt})
-var sServiceInstanceSummary_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceSummary_serviceName})
-var sServiceInstanceSummary_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceSummary_environmentName})
-var sServiceInstanceSummary_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceSummary_templateName})
-var sServiceInstanceSummary_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceSummary_templateMajorVersion})
-var sServiceInstanceSummary_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceSummary_templateMinorVersion})
-var sServiceInstanceSummary_deploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatus", ID: &i_DeploymentStatus, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceSummary_deploymentStatus})
-var sServiceInstanceSummary_deploymentStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceSummary_deploymentStatusMessage})
-var sServiceInstanceSummary_lastAttemptedDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAttemptedDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceSummary_lastAttemptedDeploymentId})
-var sServiceInstanceSummary_lastSucceededDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSucceededDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eServiceInstanceSummary_lastSucceededDeploymentId})
-var s_ServiceInstanceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceInstanceSummaryList, Members: &m_ServiceInstanceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ServiceInstanceSummaryList})
-var s_ServiceInstanceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceInstanceSummary, Members: &mServiceInstanceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceInstanceSummaryList_member})
-var sServicePipeline = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServicePipeline, Members: &mServicePipeline, Type: smithy.ShapeTypeStructure, Ext: &eServicePipeline})
-var sServicePipeline_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eServicePipeline_arn})
-var sServicePipeline_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServicePipeline_createdAt})
-var sServicePipeline_lastDeploymentAttemptedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentAttemptedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServicePipeline_lastDeploymentAttemptedAt})
-var sServicePipeline_lastDeploymentSucceededAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastDeploymentSucceededAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServicePipeline_lastDeploymentSucceededAt})
-var sServicePipeline_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServicePipeline_templateName})
-var sServicePipeline_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServicePipeline_templateMajorVersion})
-var sServicePipeline_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServicePipeline_templateMinorVersion})
-var sServicePipeline_deploymentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatus", ID: &i_DeploymentStatus, Type: smithy.ShapeTypeString, Ext: &eServicePipeline_deploymentStatus})
-var sServicePipeline_deploymentStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentStatusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServicePipeline_deploymentStatusMessage})
-var sServicePipeline_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eServicePipeline_spec})
-var sServicePipeline_lastAttemptedDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastAttemptedDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eServicePipeline_lastAttemptedDeploymentId})
-var sServicePipeline_lastSucceededDeploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastSucceededDeploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eServicePipeline_lastSucceededDeploymentId})
-var sServicePipelineState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServicePipelineState, Members: &mServicePipelineState, Type: smithy.ShapeTypeStructure, Ext: &eServicePipelineState})
-var sServicePipelineState_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eServicePipelineState_spec})
-var sServicePipelineState_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServicePipelineState_templateName})
-var sServicePipelineState_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServicePipelineState_templateMajorVersion})
-var sServicePipelineState_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServicePipelineState_templateMinorVersion})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var s_ServiceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceStatus, Type: smithy.ShapeTypeString, Ext: &e_ServiceStatus})
-var sServiceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceSummary, Members: &mServiceSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceSummary})
-var sServiceSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_name})
-var sServiceSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_description})
-var sServiceSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ServiceArn, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_arn})
-var sServiceSummary_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_templateName})
-var sServiceSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceSummary_createdAt})
-var sServiceSummary_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceSummary_lastModifiedAt})
-var sServiceSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ServiceStatus, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_status})
-var sServiceSummary_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_statusMessage})
-var s_ServiceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceSummaryList, Members: &m_ServiceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ServiceSummaryList})
-var s_ServiceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceSummary, Members: &mServiceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceSummaryList_member})
-var sServiceSyncBlockerSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceSyncBlockerSummary, Members: &mServiceSyncBlockerSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceSyncBlockerSummary})
-var sServiceSyncBlockerSummary_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceSyncBlockerSummary_serviceName})
-var sServiceSyncBlockerSummary_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceSyncBlockerSummary_serviceInstanceName})
-var sServiceSyncBlockerSummary_latestBlockers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestBlockers", ID: &i_LatestSyncBlockers, Members: &m_LatestSyncBlockers, Type: smithy.ShapeTypeList, Ext: &eServiceSyncBlockerSummary_latestBlockers})
-var sServiceSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceSyncConfig, Members: &mServiceSyncConfig, Type: smithy.ShapeTypeStructure, Ext: &eServiceSyncConfig})
-var sServiceSyncConfig_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceSyncConfig_serviceName})
-var sServiceSyncConfig_repositoryProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryProvider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eServiceSyncConfig_repositoryProvider})
-var sServiceSyncConfig_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eServiceSyncConfig_repositoryName})
-var sServiceSyncConfig_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eServiceSyncConfig_branch})
-var sServiceSyncConfig_filePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filePath", ID: &i_OpsFilePath, Type: smithy.ShapeTypeString, Ext: &eServiceSyncConfig_filePath})
-var sServiceTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceTemplate, Members: &mServiceTemplate, Type: smithy.ShapeTypeStructure, Ext: &eServiceTemplate})
-var sServiceTemplate_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceTemplate_name})
-var sServiceTemplate_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ServiceTemplateArn, Type: smithy.ShapeTypeString, Ext: &eServiceTemplate_arn})
-var sServiceTemplate_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceTemplate_createdAt})
-var sServiceTemplate_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceTemplate_lastModifiedAt})
-var sServiceTemplate_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceTemplate_displayName})
-var sServiceTemplate_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceTemplate_description})
-var sServiceTemplate_recommendedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedVersion", ID: &i_FullTemplateVersionNumber, Type: smithy.ShapeTypeString, Ext: &eServiceTemplate_recommendedVersion})
-var sServiceTemplate_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eServiceTemplate_encryptionKey})
-var sServiceTemplate_pipelineProvisioning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineProvisioning", ID: &i_Provisioning, Type: smithy.ShapeTypeString, Ext: &eServiceTemplate_pipelineProvisioning})
-var s_ServiceTemplateArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceTemplateArn, Type: smithy.ShapeTypeString, Ext: &e_ServiceTemplateArn})
-var sServiceTemplateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceTemplateSummary, Members: &mServiceTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceTemplateSummary})
-var sServiceTemplateSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateSummary_name})
-var sServiceTemplateSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ServiceTemplateArn, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateSummary_arn})
-var sServiceTemplateSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceTemplateSummary_createdAt})
-var sServiceTemplateSummary_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceTemplateSummary_lastModifiedAt})
-var sServiceTemplateSummary_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateSummary_displayName})
-var sServiceTemplateSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateSummary_description})
-var sServiceTemplateSummary_recommendedVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedVersion", ID: &i_FullTemplateVersionNumber, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateSummary_recommendedVersion})
-var sServiceTemplateSummary_pipelineProvisioning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineProvisioning", ID: &i_Provisioning, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateSummary_pipelineProvisioning})
-var s_ServiceTemplateSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceTemplateSummaryList, Members: &m_ServiceTemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ServiceTemplateSummaryList})
-var s_ServiceTemplateSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceTemplateSummary, Members: &mServiceTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceTemplateSummaryList_member})
-var s_ServiceTemplateSupportedComponentSourceInputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceTemplateSupportedComponentSourceInputList, Members: &m_ServiceTemplateSupportedComponentSourceInputList, Type: smithy.ShapeTypeList, Ext: &e_ServiceTemplateSupportedComponentSourceInputList})
-var s_ServiceTemplateSupportedComponentSourceInputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ServiceTemplateSupportedComponentSourceType, Type: smithy.ShapeTypeString, Ext: &e_ServiceTemplateSupportedComponentSourceInputList_member})
-var s_ServiceTemplateSupportedComponentSourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceTemplateSupportedComponentSourceType, Type: smithy.ShapeTypeString, Ext: &e_ServiceTemplateSupportedComponentSourceType})
-var sServiceTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceTemplateVersion, Members: &mServiceTemplateVersion, Type: smithy.ShapeTypeStructure, Ext: &eServiceTemplateVersion})
-var sServiceTemplateVersion_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersion_templateName})
-var sServiceTemplateVersion_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersion_majorVersion})
-var sServiceTemplateVersion_minorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersion_minorVersion})
-var sServiceTemplateVersion_recommendedMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersion_recommendedMinorVersion})
-var sServiceTemplateVersion_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_TemplateVersionStatus, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersion_status})
-var sServiceTemplateVersion_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersion_statusMessage})
-var sServiceTemplateVersion_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersion_description})
-var sServiceTemplateVersion_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ServiceTemplateVersionArn, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersion_arn})
-var sServiceTemplateVersion_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceTemplateVersion_createdAt})
-var sServiceTemplateVersion_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceTemplateVersion_lastModifiedAt})
-var sServiceTemplateVersion_compatibleEnvironmentTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compatibleEnvironmentTemplates", ID: &i_CompatibleEnvironmentTemplateList, Members: &m_CompatibleEnvironmentTemplateList, Type: smithy.ShapeTypeList, Ext: &eServiceTemplateVersion_compatibleEnvironmentTemplates})
-var sServiceTemplateVersion_schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "schema", ID: &i_TemplateSchema, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersion_schema})
-var sServiceTemplateVersion_supportedComponentSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedComponentSources", ID: &i_ServiceTemplateSupportedComponentSourceInputList, Members: &m_ServiceTemplateSupportedComponentSourceInputList, Type: smithy.ShapeTypeList, Ext: &eServiceTemplateVersion_supportedComponentSources})
-var s_ServiceTemplateVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceTemplateVersionArn, Type: smithy.ShapeTypeString, Ext: &e_ServiceTemplateVersionArn})
-var sServiceTemplateVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceTemplateVersionSummary, Members: &mServiceTemplateVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceTemplateVersionSummary})
-var sServiceTemplateVersionSummary_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersionSummary_templateName})
-var sServiceTemplateVersionSummary_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersionSummary_majorVersion})
-var sServiceTemplateVersionSummary_minorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersionSummary_minorVersion})
-var sServiceTemplateVersionSummary_recommendedMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersionSummary_recommendedMinorVersion})
-var sServiceTemplateVersionSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_TemplateVersionStatus, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersionSummary_status})
-var sServiceTemplateVersionSummary_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersionSummary_statusMessage})
-var sServiceTemplateVersionSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersionSummary_description})
-var sServiceTemplateVersionSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ServiceTemplateVersionArn, Type: smithy.ShapeTypeString, Ext: &eServiceTemplateVersionSummary_arn})
-var sServiceTemplateVersionSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceTemplateVersionSummary_createdAt})
-var sServiceTemplateVersionSummary_lastModifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastModifiedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceTemplateVersionSummary_lastModifiedAt})
-var s_ServiceTemplateVersionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceTemplateVersionSummaryList, Members: &m_ServiceTemplateVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ServiceTemplateVersionSummaryList})
-var s_ServiceTemplateVersionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceTemplateVersionSummary, Members: &mServiceTemplateVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceTemplateVersionSummaryList_member})
-var s_SHA = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SHA, Type: smithy.ShapeTypeString, Ext: &e_SHA})
-var s_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SortOrder, Type: smithy.ShapeTypeString, Ext: &e_SortOrder})
-var s_SpecContents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpecContents, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &e_SpecContents})
-var s_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusMessage, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_StatusMessage})
-var s_Subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Subdirectory, Type: smithy.ShapeTypeString, Ext: &e_Subdirectory})
-var sSyncBlocker = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSyncBlocker, Members: &mSyncBlocker, Type: smithy.ShapeTypeStructure, Ext: &eSyncBlocker})
-var sSyncBlocker_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSyncBlocker_id})
-var sSyncBlocker_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &i_BlockerType, Type: smithy.ShapeTypeString, Ext: &eSyncBlocker_type})
-var sSyncBlocker_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_BlockerStatus, Type: smithy.ShapeTypeString, Ext: &eSyncBlocker_status})
-var sSyncBlocker_createdReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSyncBlocker_createdReason})
-var sSyncBlocker_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSyncBlocker_createdAt})
-var sSyncBlocker_contexts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contexts", ID: &i_SyncBlockerContexts, Members: &m_SyncBlockerContexts, Type: smithy.ShapeTypeList, Ext: &eSyncBlocker_contexts})
-var sSyncBlocker_resolvedReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSyncBlocker_resolvedReason})
-var sSyncBlocker_resolvedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSyncBlocker_resolvedAt})
-var sSyncBlockerContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSyncBlockerContext, Members: &mSyncBlockerContext, Type: smithy.ShapeTypeStructure, Ext: &eSyncBlockerContext})
-var sSyncBlockerContext_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSyncBlockerContext_key})
-var sSyncBlockerContext_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSyncBlockerContext_value})
-var s_SyncBlockerContexts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SyncBlockerContexts, Members: &m_SyncBlockerContexts, Type: smithy.ShapeTypeList, Ext: &e_SyncBlockerContexts})
-var s_SyncBlockerContexts_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSyncBlockerContext, Members: &mSyncBlockerContext, Type: smithy.ShapeTypeStructure, Ext: &e_SyncBlockerContexts_member})
-var s_SyncType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SyncType, Type: smithy.ShapeTypeString, Ext: &e_SyncType})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_key})
-var sTag_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TemplateFileContents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateFileContents, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &e_TemplateFileContents})
-var s_TemplateManifestContents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateManifestContents, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &e_TemplateManifestContents})
-var s_TemplateSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateSchema, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &e_TemplateSchema})
-var sTemplateSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateSyncConfig, Members: &mTemplateSyncConfig, Type: smithy.ShapeTypeStructure, Ext: &eTemplateSyncConfig})
-var sTemplateSyncConfig_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eTemplateSyncConfig_templateName})
-var sTemplateSyncConfig_templateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateType", ID: &i_TemplateType, Type: smithy.ShapeTypeString, Ext: &eTemplateSyncConfig_templateType})
-var sTemplateSyncConfig_repositoryProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryProvider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eTemplateSyncConfig_repositoryProvider})
-var sTemplateSyncConfig_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eTemplateSyncConfig_repositoryName})
-var sTemplateSyncConfig_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eTemplateSyncConfig_branch})
-var sTemplateSyncConfig_subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subdirectory", ID: &i_Subdirectory, Type: smithy.ShapeTypeString, Ext: &eTemplateSyncConfig_subdirectory})
-var s_TemplateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateType, Type: smithy.ShapeTypeString, Ext: &e_TemplateType})
-var s_TemplateVersionPart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &e_TemplateVersionPart})
-var sTemplateVersionSourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateVersionSourceInput, Members: &mTemplateVersionSourceInput, Type: smithy.ShapeTypeUnion, Ext: &eTemplateVersionSourceInput})
-var sTemplateVersionSourceInput_s3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3", ID: &iS3ObjectSource, Members: &mS3ObjectSource, Type: smithy.ShapeTypeStructure, Ext: &eTemplateVersionSourceInput_s3})
-var s_TemplateVersionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateVersionStatus, Type: smithy.ShapeTypeString, Ext: &e_TemplateVersionStatus})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sAcceptEnvironmentAccountConnectionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptEnvironmentAccountConnectionInput, Members: &mAcceptEnvironmentAccountConnectionInput, Type: smithy.ShapeTypeStructure, Ext: &eAcceptEnvironmentAccountConnectionInput})
-var sAcceptEnvironmentAccountConnectionInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_EnvironmentAccountConnectionId, Type: smithy.ShapeTypeString, Ext: &eAcceptEnvironmentAccountConnectionInput_id})
-var sAcceptEnvironmentAccountConnectionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAcceptEnvironmentAccountConnectionOutput, Members: &mAcceptEnvironmentAccountConnectionOutput, Type: smithy.ShapeTypeStructure, Ext: &eAcceptEnvironmentAccountConnectionOutput})
-var sAcceptEnvironmentAccountConnectionOutput_environmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountConnection", ID: &iEnvironmentAccountConnection, Members: &mEnvironmentAccountConnection, Type: smithy.ShapeTypeStructure, Ext: &eAcceptEnvironmentAccountConnectionOutput_environmentAccountConnection})
-var sCancelComponentDeploymentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelComponentDeploymentInput, Members: &mCancelComponentDeploymentInput, Type: smithy.ShapeTypeStructure, Ext: &eCancelComponentDeploymentInput})
-var sCancelComponentDeploymentInput_componentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCancelComponentDeploymentInput_componentName})
-var sCancelComponentDeploymentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelComponentDeploymentOutput, Members: &mCancelComponentDeploymentOutput, Type: smithy.ShapeTypeStructure, Ext: &eCancelComponentDeploymentOutput})
-var sCancelComponentDeploymentOutput_component = smithy.NewStaticSchema(smithy.StaticSchema{Member: "component", ID: &iComponent, Members: &mComponent, Type: smithy.ShapeTypeStructure, Ext: &eCancelComponentDeploymentOutput_component})
-var sCancelEnvironmentDeploymentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelEnvironmentDeploymentInput, Members: &mCancelEnvironmentDeploymentInput, Type: smithy.ShapeTypeStructure, Ext: &eCancelEnvironmentDeploymentInput})
-var sCancelEnvironmentDeploymentInput_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCancelEnvironmentDeploymentInput_environmentName})
-var sCancelEnvironmentDeploymentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelEnvironmentDeploymentOutput, Members: &mCancelEnvironmentDeploymentOutput, Type: smithy.ShapeTypeStructure, Ext: &eCancelEnvironmentDeploymentOutput})
-var sCancelEnvironmentDeploymentOutput_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iEnvironment, Members: &mEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eCancelEnvironmentDeploymentOutput_environment})
-var sCancelServiceInstanceDeploymentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelServiceInstanceDeploymentInput, Members: &mCancelServiceInstanceDeploymentInput, Type: smithy.ShapeTypeStructure, Ext: &eCancelServiceInstanceDeploymentInput})
-var sCancelServiceInstanceDeploymentInput_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCancelServiceInstanceDeploymentInput_serviceInstanceName})
-var sCancelServiceInstanceDeploymentInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCancelServiceInstanceDeploymentInput_serviceName})
-var sCancelServiceInstanceDeploymentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelServiceInstanceDeploymentOutput, Members: &mCancelServiceInstanceDeploymentOutput, Type: smithy.ShapeTypeStructure, Ext: &eCancelServiceInstanceDeploymentOutput})
-var sCancelServiceInstanceDeploymentOutput_serviceInstance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstance", ID: &iServiceInstance, Members: &mServiceInstance, Type: smithy.ShapeTypeStructure, Ext: &eCancelServiceInstanceDeploymentOutput_serviceInstance})
-var sCancelServicePipelineDeploymentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelServicePipelineDeploymentInput, Members: &mCancelServicePipelineDeploymentInput, Type: smithy.ShapeTypeStructure, Ext: &eCancelServicePipelineDeploymentInput})
-var sCancelServicePipelineDeploymentInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCancelServicePipelineDeploymentInput_serviceName})
-var sCancelServicePipelineDeploymentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelServicePipelineDeploymentOutput, Members: &mCancelServicePipelineDeploymentOutput, Type: smithy.ShapeTypeStructure, Ext: &eCancelServicePipelineDeploymentOutput})
-var sCancelServicePipelineDeploymentOutput_pipeline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipeline", ID: &iServicePipeline, Members: &mServicePipeline, Type: smithy.ShapeTypeStructure, Ext: &eCancelServicePipelineDeploymentOutput_pipeline})
-var sCreateComponentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComponentInput, Members: &mCreateComponentInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateComponentInput})
-var sCreateComponentInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateComponentInput_name})
-var sCreateComponentInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateComponentInput_description})
-var sCreateComponentInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateComponentInput_serviceName})
-var sCreateComponentInput_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateComponentInput_serviceInstanceName})
-var sCreateComponentInput_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateComponentInput_environmentName})
-var sCreateComponentInput_templateFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateFile", ID: &i_TemplateFileContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateComponentInput_templateFile})
-var sCreateComponentInput_manifest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "manifest", ID: &i_TemplateManifestContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateComponentInput_manifest})
-var sCreateComponentInput_serviceSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceSpec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateComponentInput_serviceSpec})
-var sCreateComponentInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateComponentInput_tags})
-var sCreateComponentInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateComponentInput_clientToken})
-var sCreateComponentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateComponentOutput, Members: &mCreateComponentOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateComponentOutput})
-var sCreateComponentOutput_component = smithy.NewStaticSchema(smithy.StaticSchema{Member: "component", ID: &iComponent, Members: &mComponent, Type: smithy.ShapeTypeStructure, Ext: &eCreateComponentOutput_component})
-var sCreateEnvironmentAccountConnectionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentAccountConnectionInput, Members: &mCreateEnvironmentAccountConnectionInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentAccountConnectionInput})
-var sCreateEnvironmentAccountConnectionInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentAccountConnectionInput_clientToken})
-var sCreateEnvironmentAccountConnectionInput_managementAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "managementAccountId", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentAccountConnectionInput_managementAccountId})
-var sCreateEnvironmentAccountConnectionInput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentAccountConnectionInput_roleArn})
-var sCreateEnvironmentAccountConnectionInput_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentAccountConnectionInput_environmentName})
-var sCreateEnvironmentAccountConnectionInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateEnvironmentAccountConnectionInput_tags})
-var sCreateEnvironmentAccountConnectionInput_componentRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentAccountConnectionInput_componentRoleArn})
-var sCreateEnvironmentAccountConnectionInput_codebuildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codebuildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentAccountConnectionInput_codebuildRoleArn})
-var sCreateEnvironmentAccountConnectionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentAccountConnectionOutput, Members: &mCreateEnvironmentAccountConnectionOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentAccountConnectionOutput})
-var sCreateEnvironmentAccountConnectionOutput_environmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountConnection", ID: &iEnvironmentAccountConnection, Members: &mEnvironmentAccountConnection, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentAccountConnectionOutput_environmentAccountConnection})
-var sCreateEnvironmentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentInput, Members: &mCreateEnvironmentInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentInput})
-var sCreateEnvironmentInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_name})
-var sCreateEnvironmentInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_templateName})
-var sCreateEnvironmentInput_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_templateMajorVersion})
-var sCreateEnvironmentInput_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_templateMinorVersion})
-var sCreateEnvironmentInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_description})
-var sCreateEnvironmentInput_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_spec})
-var sCreateEnvironmentInput_protonServiceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protonServiceRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_protonServiceRoleArn})
-var sCreateEnvironmentInput_environmentAccountConnectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountConnectionId", ID: &i_EnvironmentAccountConnectionId, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_environmentAccountConnectionId})
-var sCreateEnvironmentInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateEnvironmentInput_tags})
-var sCreateEnvironmentInput_provisioningRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisioningRepository", ID: &iRepositoryBranchInput, Members: &mRepositoryBranchInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentInput_provisioningRepository})
-var sCreateEnvironmentInput_componentRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_componentRoleArn})
-var sCreateEnvironmentInput_codebuildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codebuildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentInput_codebuildRoleArn})
-var sCreateEnvironmentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentOutput, Members: &mCreateEnvironmentOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentOutput})
-var sCreateEnvironmentOutput_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iEnvironment, Members: &mEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentOutput_environment})
-var sCreateEnvironmentTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentTemplateInput, Members: &mCreateEnvironmentTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentTemplateInput})
-var sCreateEnvironmentTemplateInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentTemplateInput_name})
-var sCreateEnvironmentTemplateInput_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentTemplateInput_displayName})
-var sCreateEnvironmentTemplateInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentTemplateInput_description})
-var sCreateEnvironmentTemplateInput_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentTemplateInput_encryptionKey})
-var sCreateEnvironmentTemplateInput_provisioning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisioning", ID: &i_Provisioning, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentTemplateInput_provisioning})
-var sCreateEnvironmentTemplateInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateEnvironmentTemplateInput_tags})
-var sCreateEnvironmentTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentTemplateOutput, Members: &mCreateEnvironmentTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentTemplateOutput})
-var sCreateEnvironmentTemplateOutput_environmentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentTemplate", ID: &iEnvironmentTemplate, Members: &mEnvironmentTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentTemplateOutput_environmentTemplate})
-var sCreateEnvironmentTemplateVersionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentTemplateVersionInput, Members: &mCreateEnvironmentTemplateVersionInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentTemplateVersionInput})
-var sCreateEnvironmentTemplateVersionInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentTemplateVersionInput_clientToken})
-var sCreateEnvironmentTemplateVersionInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentTemplateVersionInput_templateName})
-var sCreateEnvironmentTemplateVersionInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentTemplateVersionInput_description})
-var sCreateEnvironmentTemplateVersionInput_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eCreateEnvironmentTemplateVersionInput_majorVersion})
-var sCreateEnvironmentTemplateVersionInput_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iTemplateVersionSourceInput, Members: &mTemplateVersionSourceInput, Type: smithy.ShapeTypeUnion, Ext: &eCreateEnvironmentTemplateVersionInput_source})
-var sCreateEnvironmentTemplateVersionInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateEnvironmentTemplateVersionInput_tags})
-var sCreateEnvironmentTemplateVersionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateEnvironmentTemplateVersionOutput, Members: &mCreateEnvironmentTemplateVersionOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentTemplateVersionOutput})
-var sCreateEnvironmentTemplateVersionOutput_environmentTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentTemplateVersion", ID: &iEnvironmentTemplateVersion, Members: &mEnvironmentTemplateVersion, Type: smithy.ShapeTypeStructure, Ext: &eCreateEnvironmentTemplateVersionOutput_environmentTemplateVersion})
-var sCreateRepositoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRepositoryInput, Members: &mCreateRepositoryInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryInput})
-var sCreateRepositoryInput_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryInput_provider})
-var sCreateRepositoryInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryInput_name})
-var sCreateRepositoryInput_connectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "connectionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryInput_connectionArn})
-var sCreateRepositoryInput_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateRepositoryInput_encryptionKey})
-var sCreateRepositoryInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateRepositoryInput_tags})
-var sCreateRepositoryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRepositoryOutput, Members: &mCreateRepositoryOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryOutput})
-var sCreateRepositoryOutput_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &iRepository, Members: &mRepository, Type: smithy.ShapeTypeStructure, Ext: &eCreateRepositoryOutput_repository})
-var sCreateServiceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceInput, Members: &mCreateServiceInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceInput})
-var sCreateServiceInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInput_name})
-var sCreateServiceInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInput_description})
-var sCreateServiceInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInput_templateName})
-var sCreateServiceInput_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInput_templateMajorVersion})
-var sCreateServiceInput_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInput_templateMinorVersion})
-var sCreateServiceInput_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInput_spec})
-var sCreateServiceInput_repositoryConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryConnectionArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInput_repositoryConnectionArn})
-var sCreateServiceInput_repositoryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryId", ID: &i_RepositoryId, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInput_repositoryId})
-var sCreateServiceInput_branchName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branchName", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInput_branchName})
-var sCreateServiceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateServiceInput_tags})
-var sCreateServiceInstanceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceInstanceInput, Members: &mCreateServiceInstanceInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceInstanceInput})
-var sCreateServiceInstanceInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInstanceInput_name})
-var sCreateServiceInstanceInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInstanceInput_serviceName})
-var sCreateServiceInstanceInput_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInstanceInput_spec})
-var sCreateServiceInstanceInput_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInstanceInput_templateMajorVersion})
-var sCreateServiceInstanceInput_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInstanceInput_templateMinorVersion})
-var sCreateServiceInstanceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateServiceInstanceInput_tags})
-var sCreateServiceInstanceInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateServiceInstanceInput_clientToken})
-var sCreateServiceInstanceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceInstanceOutput, Members: &mCreateServiceInstanceOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceInstanceOutput})
-var sCreateServiceInstanceOutput_serviceInstance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstance", ID: &iServiceInstance, Members: &mServiceInstance, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceInstanceOutput_serviceInstance})
-var sCreateServiceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceOutput, Members: &mCreateServiceOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceOutput})
-var sCreateServiceOutput_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceOutput_service})
-var sCreateServiceSyncConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceSyncConfigInput, Members: &mCreateServiceSyncConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceSyncConfigInput})
-var sCreateServiceSyncConfigInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceSyncConfigInput_serviceName})
-var sCreateServiceSyncConfigInput_repositoryProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryProvider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eCreateServiceSyncConfigInput_repositoryProvider})
-var sCreateServiceSyncConfigInput_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceSyncConfigInput_repositoryName})
-var sCreateServiceSyncConfigInput_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceSyncConfigInput_branch})
-var sCreateServiceSyncConfigInput_filePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filePath", ID: &i_OpsFilePath, Type: smithy.ShapeTypeString, Ext: &eCreateServiceSyncConfigInput_filePath})
-var sCreateServiceSyncConfigOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceSyncConfigOutput, Members: &mCreateServiceSyncConfigOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceSyncConfigOutput})
-var sCreateServiceSyncConfigOutput_serviceSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceSyncConfig", ID: &iServiceSyncConfig, Members: &mServiceSyncConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceSyncConfigOutput_serviceSyncConfig})
-var sCreateServiceTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceTemplateInput, Members: &mCreateServiceTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceTemplateInput})
-var sCreateServiceTemplateInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceTemplateInput_name})
-var sCreateServiceTemplateInput_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateServiceTemplateInput_displayName})
-var sCreateServiceTemplateInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateServiceTemplateInput_description})
-var sCreateServiceTemplateInput_encryptionKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "encryptionKey", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateServiceTemplateInput_encryptionKey})
-var sCreateServiceTemplateInput_pipelineProvisioning = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineProvisioning", ID: &i_Provisioning, Type: smithy.ShapeTypeString, Ext: &eCreateServiceTemplateInput_pipelineProvisioning})
-var sCreateServiceTemplateInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateServiceTemplateInput_tags})
-var sCreateServiceTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceTemplateOutput, Members: &mCreateServiceTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceTemplateOutput})
-var sCreateServiceTemplateOutput_serviceTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTemplate", ID: &iServiceTemplate, Members: &mServiceTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceTemplateOutput_serviceTemplate})
-var sCreateServiceTemplateVersionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceTemplateVersionInput, Members: &mCreateServiceTemplateVersionInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceTemplateVersionInput})
-var sCreateServiceTemplateVersionInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateServiceTemplateVersionInput_clientToken})
-var sCreateServiceTemplateVersionInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceTemplateVersionInput_templateName})
-var sCreateServiceTemplateVersionInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eCreateServiceTemplateVersionInput_description})
-var sCreateServiceTemplateVersionInput_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eCreateServiceTemplateVersionInput_majorVersion})
-var sCreateServiceTemplateVersionInput_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iTemplateVersionSourceInput, Members: &mTemplateVersionSourceInput, Type: smithy.ShapeTypeUnion, Ext: &eCreateServiceTemplateVersionInput_source})
-var sCreateServiceTemplateVersionInput_compatibleEnvironmentTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compatibleEnvironmentTemplates", ID: &i_CompatibleEnvironmentTemplateInputList, Members: &m_CompatibleEnvironmentTemplateInputList, Type: smithy.ShapeTypeList, Ext: &eCreateServiceTemplateVersionInput_compatibleEnvironmentTemplates})
-var sCreateServiceTemplateVersionInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateServiceTemplateVersionInput_tags})
-var sCreateServiceTemplateVersionInput_supportedComponentSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedComponentSources", ID: &i_ServiceTemplateSupportedComponentSourceInputList, Members: &m_ServiceTemplateSupportedComponentSourceInputList, Type: smithy.ShapeTypeList, Ext: &eCreateServiceTemplateVersionInput_supportedComponentSources})
-var sCreateServiceTemplateVersionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceTemplateVersionOutput, Members: &mCreateServiceTemplateVersionOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceTemplateVersionOutput})
-var sCreateServiceTemplateVersionOutput_serviceTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTemplateVersion", ID: &iServiceTemplateVersion, Members: &mServiceTemplateVersion, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceTemplateVersionOutput_serviceTemplateVersion})
-var sCreateTemplateSyncConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTemplateSyncConfigInput, Members: &mCreateTemplateSyncConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTemplateSyncConfigInput})
-var sCreateTemplateSyncConfigInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSyncConfigInput_templateName})
-var sCreateTemplateSyncConfigInput_templateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateType", ID: &i_TemplateType, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSyncConfigInput_templateType})
-var sCreateTemplateSyncConfigInput_repositoryProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryProvider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSyncConfigInput_repositoryProvider})
-var sCreateTemplateSyncConfigInput_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSyncConfigInput_repositoryName})
-var sCreateTemplateSyncConfigInput_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSyncConfigInput_branch})
-var sCreateTemplateSyncConfigInput_subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subdirectory", ID: &i_Subdirectory, Type: smithy.ShapeTypeString, Ext: &eCreateTemplateSyncConfigInput_subdirectory})
-var sCreateTemplateSyncConfigOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTemplateSyncConfigOutput, Members: &mCreateTemplateSyncConfigOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateTemplateSyncConfigOutput})
-var sCreateTemplateSyncConfigOutput_templateSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateSyncConfig", ID: &iTemplateSyncConfig, Members: &mTemplateSyncConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateTemplateSyncConfigOutput_templateSyncConfig})
-var sDeleteComponentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteComponentInput, Members: &mDeleteComponentInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteComponentInput})
-var sDeleteComponentInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteComponentInput_name})
-var sDeleteComponentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteComponentOutput, Members: &mDeleteComponentOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteComponentOutput})
-var sDeleteComponentOutput_component = smithy.NewStaticSchema(smithy.StaticSchema{Member: "component", ID: &iComponent, Members: &mComponent, Type: smithy.ShapeTypeStructure, Ext: &eDeleteComponentOutput_component})
-var sDeleteDeploymentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDeploymentInput, Members: &mDeleteDeploymentInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDeploymentInput})
-var sDeleteDeploymentInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eDeleteDeploymentInput_id})
-var sDeleteDeploymentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteDeploymentOutput, Members: &mDeleteDeploymentOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDeploymentOutput})
-var sDeleteDeploymentOutput_deployment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deployment", ID: &iDeployment, Members: &mDeployment, Type: smithy.ShapeTypeStructure, Ext: &eDeleteDeploymentOutput_deployment})
-var sDeleteEnvironmentAccountConnectionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentAccountConnectionInput, Members: &mDeleteEnvironmentAccountConnectionInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentAccountConnectionInput})
-var sDeleteEnvironmentAccountConnectionInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_EnvironmentAccountConnectionId, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentAccountConnectionInput_id})
-var sDeleteEnvironmentAccountConnectionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentAccountConnectionOutput, Members: &mDeleteEnvironmentAccountConnectionOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentAccountConnectionOutput})
-var sDeleteEnvironmentAccountConnectionOutput_environmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountConnection", ID: &iEnvironmentAccountConnection, Members: &mEnvironmentAccountConnection, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentAccountConnectionOutput_environmentAccountConnection})
-var sDeleteEnvironmentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentInput, Members: &mDeleteEnvironmentInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentInput})
-var sDeleteEnvironmentInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentInput_name})
-var sDeleteEnvironmentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentOutput, Members: &mDeleteEnvironmentOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentOutput})
-var sDeleteEnvironmentOutput_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iEnvironment, Members: &mEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentOutput_environment})
-var sDeleteEnvironmentTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentTemplateInput, Members: &mDeleteEnvironmentTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentTemplateInput})
-var sDeleteEnvironmentTemplateInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentTemplateInput_name})
-var sDeleteEnvironmentTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentTemplateOutput, Members: &mDeleteEnvironmentTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentTemplateOutput})
-var sDeleteEnvironmentTemplateOutput_environmentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentTemplate", ID: &iEnvironmentTemplate, Members: &mEnvironmentTemplate, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentTemplateOutput_environmentTemplate})
-var sDeleteEnvironmentTemplateVersionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentTemplateVersionInput, Members: &mDeleteEnvironmentTemplateVersionInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentTemplateVersionInput})
-var sDeleteEnvironmentTemplateVersionInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentTemplateVersionInput_templateName})
-var sDeleteEnvironmentTemplateVersionInput_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentTemplateVersionInput_majorVersion})
-var sDeleteEnvironmentTemplateVersionInput_minorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eDeleteEnvironmentTemplateVersionInput_minorVersion})
-var sDeleteEnvironmentTemplateVersionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteEnvironmentTemplateVersionOutput, Members: &mDeleteEnvironmentTemplateVersionOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentTemplateVersionOutput})
-var sDeleteEnvironmentTemplateVersionOutput_environmentTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentTemplateVersion", ID: &iEnvironmentTemplateVersion, Members: &mEnvironmentTemplateVersion, Type: smithy.ShapeTypeStructure, Ext: &eDeleteEnvironmentTemplateVersionOutput_environmentTemplateVersion})
-var sDeleteRepositoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryInput, Members: &mDeleteRepositoryInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryInput})
-var sDeleteRepositoryInput_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryInput_provider})
-var sDeleteRepositoryInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eDeleteRepositoryInput_name})
-var sDeleteRepositoryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRepositoryOutput, Members: &mDeleteRepositoryOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryOutput})
-var sDeleteRepositoryOutput_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &iRepository, Members: &mRepository, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRepositoryOutput_repository})
-var sDeleteServiceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceInput, Members: &mDeleteServiceInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceInput})
-var sDeleteServiceInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceInput_name})
-var sDeleteServiceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceOutput, Members: &mDeleteServiceOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceOutput})
-var sDeleteServiceOutput_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceOutput_service})
-var sDeleteServiceSyncConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceSyncConfigInput, Members: &mDeleteServiceSyncConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceSyncConfigInput})
-var sDeleteServiceSyncConfigInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceSyncConfigInput_serviceName})
-var sDeleteServiceSyncConfigOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceSyncConfigOutput, Members: &mDeleteServiceSyncConfigOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceSyncConfigOutput})
-var sDeleteServiceSyncConfigOutput_serviceSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceSyncConfig", ID: &iServiceSyncConfig, Members: &mServiceSyncConfig, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceSyncConfigOutput_serviceSyncConfig})
-var sDeleteServiceTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceTemplateInput, Members: &mDeleteServiceTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceTemplateInput})
-var sDeleteServiceTemplateInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceTemplateInput_name})
-var sDeleteServiceTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceTemplateOutput, Members: &mDeleteServiceTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceTemplateOutput})
-var sDeleteServiceTemplateOutput_serviceTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTemplate", ID: &iServiceTemplate, Members: &mServiceTemplate, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceTemplateOutput_serviceTemplate})
-var sDeleteServiceTemplateVersionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceTemplateVersionInput, Members: &mDeleteServiceTemplateVersionInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceTemplateVersionInput})
-var sDeleteServiceTemplateVersionInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceTemplateVersionInput_templateName})
-var sDeleteServiceTemplateVersionInput_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceTemplateVersionInput_majorVersion})
-var sDeleteServiceTemplateVersionInput_minorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceTemplateVersionInput_minorVersion})
-var sDeleteServiceTemplateVersionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceTemplateVersionOutput, Members: &mDeleteServiceTemplateVersionOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceTemplateVersionOutput})
-var sDeleteServiceTemplateVersionOutput_serviceTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTemplateVersion", ID: &iServiceTemplateVersion, Members: &mServiceTemplateVersion, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceTemplateVersionOutput_serviceTemplateVersion})
-var sDeleteTemplateSyncConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTemplateSyncConfigInput, Members: &mDeleteTemplateSyncConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTemplateSyncConfigInput})
-var sDeleteTemplateSyncConfigInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eDeleteTemplateSyncConfigInput_templateName})
-var sDeleteTemplateSyncConfigInput_templateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateType", ID: &i_TemplateType, Type: smithy.ShapeTypeString, Ext: &eDeleteTemplateSyncConfigInput_templateType})
-var sDeleteTemplateSyncConfigOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTemplateSyncConfigOutput, Members: &mDeleteTemplateSyncConfigOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTemplateSyncConfigOutput})
-var sDeleteTemplateSyncConfigOutput_templateSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateSyncConfig", ID: &iTemplateSyncConfig, Members: &mTemplateSyncConfig, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTemplateSyncConfigOutput_templateSyncConfig})
-var sGetAccountSettingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountSettingsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountSettingsInput})
-var sGetAccountSettingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAccountSettingsOutput, Members: &mGetAccountSettingsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountSettingsOutput})
-var sGetAccountSettingsOutput_accountSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountSettings", ID: &iAccountSettings, Members: &mAccountSettings, Type: smithy.ShapeTypeStructure, Ext: &eGetAccountSettingsOutput_accountSettings})
-var sGetComponentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetComponentInput, Members: &mGetComponentInput, Type: smithy.ShapeTypeStructure, Ext: &eGetComponentInput})
-var sGetComponentInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetComponentInput_name})
-var sGetComponentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetComponentOutput, Members: &mGetComponentOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetComponentOutput})
-var sGetComponentOutput_component = smithy.NewStaticSchema(smithy.StaticSchema{Member: "component", ID: &iComponent, Members: &mComponent, Type: smithy.ShapeTypeStructure, Ext: &eGetComponentOutput_component})
-var sGetDeploymentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentInput, Members: &mGetDeploymentInput, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentInput})
-var sGetDeploymentInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentInput_id})
-var sGetDeploymentInput_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentInput_environmentName})
-var sGetDeploymentInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentInput_serviceName})
-var sGetDeploymentInput_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentInput_serviceInstanceName})
-var sGetDeploymentInput_componentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetDeploymentInput_componentName})
-var sGetDeploymentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDeploymentOutput, Members: &mGetDeploymentOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentOutput})
-var sGetDeploymentOutput_deployment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deployment", ID: &iDeployment, Members: &mDeployment, Type: smithy.ShapeTypeStructure, Ext: &eGetDeploymentOutput_deployment})
-var sGetEnvironmentAccountConnectionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentAccountConnectionInput, Members: &mGetEnvironmentAccountConnectionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentAccountConnectionInput})
-var sGetEnvironmentAccountConnectionInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_EnvironmentAccountConnectionId, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentAccountConnectionInput_id})
-var sGetEnvironmentAccountConnectionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentAccountConnectionOutput, Members: &mGetEnvironmentAccountConnectionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentAccountConnectionOutput})
-var sGetEnvironmentAccountConnectionOutput_environmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountConnection", ID: &iEnvironmentAccountConnection, Members: &mEnvironmentAccountConnection, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentAccountConnectionOutput_environmentAccountConnection})
-var sGetEnvironmentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentInput, Members: &mGetEnvironmentInput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentInput})
-var sGetEnvironmentInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentInput_name})
-var sGetEnvironmentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentOutput, Members: &mGetEnvironmentOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentOutput})
-var sGetEnvironmentOutput_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iEnvironment, Members: &mEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentOutput_environment})
-var sGetEnvironmentTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentTemplateInput, Members: &mGetEnvironmentTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentTemplateInput})
-var sGetEnvironmentTemplateInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentTemplateInput_name})
-var sGetEnvironmentTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentTemplateOutput, Members: &mGetEnvironmentTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentTemplateOutput})
-var sGetEnvironmentTemplateOutput_environmentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentTemplate", ID: &iEnvironmentTemplate, Members: &mEnvironmentTemplate, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentTemplateOutput_environmentTemplate})
-var sGetEnvironmentTemplateVersionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentTemplateVersionInput, Members: &mGetEnvironmentTemplateVersionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentTemplateVersionInput})
-var sGetEnvironmentTemplateVersionInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentTemplateVersionInput_templateName})
-var sGetEnvironmentTemplateVersionInput_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentTemplateVersionInput_majorVersion})
-var sGetEnvironmentTemplateVersionInput_minorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eGetEnvironmentTemplateVersionInput_minorVersion})
-var sGetEnvironmentTemplateVersionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEnvironmentTemplateVersionOutput, Members: &mGetEnvironmentTemplateVersionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentTemplateVersionOutput})
-var sGetEnvironmentTemplateVersionOutput_environmentTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentTemplateVersion", ID: &iEnvironmentTemplateVersion, Members: &mEnvironmentTemplateVersion, Type: smithy.ShapeTypeStructure, Ext: &eGetEnvironmentTemplateVersionOutput_environmentTemplateVersion})
-var sGetRepositoryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositoryInput, Members: &mGetRepositoryInput, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositoryInput})
-var sGetRepositoryInput_provider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryInput_provider})
-var sGetRepositoryInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eGetRepositoryInput_name})
-var sGetRepositoryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositoryOutput, Members: &mGetRepositoryOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositoryOutput})
-var sGetRepositoryOutput_repository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repository", ID: &iRepository, Members: &mRepository, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositoryOutput_repository})
-var sGetRepositorySyncStatusInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositorySyncStatusInput, Members: &mGetRepositorySyncStatusInput, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositorySyncStatusInput})
-var sGetRepositorySyncStatusInput_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eGetRepositorySyncStatusInput_repositoryName})
-var sGetRepositorySyncStatusInput_repositoryProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryProvider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eGetRepositorySyncStatusInput_repositoryProvider})
-var sGetRepositorySyncStatusInput_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eGetRepositorySyncStatusInput_branch})
-var sGetRepositorySyncStatusInput_syncType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "syncType", ID: &i_SyncType, Type: smithy.ShapeTypeString, Ext: &eGetRepositorySyncStatusInput_syncType})
-var sGetRepositorySyncStatusOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRepositorySyncStatusOutput, Members: &mGetRepositorySyncStatusOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositorySyncStatusOutput})
-var sGetRepositorySyncStatusOutput_latestSync = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestSync", ID: &iRepositorySyncAttempt, Members: &mRepositorySyncAttempt, Type: smithy.ShapeTypeStructure, Ext: &eGetRepositorySyncStatusOutput_latestSync})
-var sGetResourcesSummaryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcesSummaryInput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcesSummaryInput})
-var sGetResourcesSummaryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourcesSummaryOutput, Members: &mGetResourcesSummaryOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcesSummaryOutput})
-var sGetResourcesSummaryOutput_counts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "counts", ID: &iCountsSummary, Members: &mCountsSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetResourcesSummaryOutput_counts})
-var sGetServiceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceInput, Members: &mGetServiceInput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceInput})
-var sGetServiceInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetServiceInput_name})
-var sGetServiceInstanceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceInstanceInput, Members: &mGetServiceInstanceInput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceInstanceInput})
-var sGetServiceInstanceInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetServiceInstanceInput_name})
-var sGetServiceInstanceInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetServiceInstanceInput_serviceName})
-var sGetServiceInstanceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceInstanceOutput, Members: &mGetServiceInstanceOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceInstanceOutput})
-var sGetServiceInstanceOutput_serviceInstance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstance", ID: &iServiceInstance, Members: &mServiceInstance, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceInstanceOutput_serviceInstance})
-var sGetServiceInstanceSyncStatusInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceInstanceSyncStatusInput, Members: &mGetServiceInstanceSyncStatusInput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceInstanceSyncStatusInput})
-var sGetServiceInstanceSyncStatusInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetServiceInstanceSyncStatusInput_serviceName})
-var sGetServiceInstanceSyncStatusInput_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetServiceInstanceSyncStatusInput_serviceInstanceName})
-var sGetServiceInstanceSyncStatusOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceInstanceSyncStatusOutput, Members: &mGetServiceInstanceSyncStatusOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceInstanceSyncStatusOutput})
-var sGetServiceInstanceSyncStatusOutput_latestSync = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestSync", ID: &iResourceSyncAttempt, Members: &mResourceSyncAttempt, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceInstanceSyncStatusOutput_latestSync})
-var sGetServiceInstanceSyncStatusOutput_latestSuccessfulSync = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestSuccessfulSync", ID: &iResourceSyncAttempt, Members: &mResourceSyncAttempt, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceInstanceSyncStatusOutput_latestSuccessfulSync})
-var sGetServiceInstanceSyncStatusOutput_desiredState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "desiredState", ID: &iRevision, Members: &mRevision, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceInstanceSyncStatusOutput_desiredState})
-var sGetServiceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceOutput, Members: &mGetServiceOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceOutput})
-var sGetServiceOutput_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceOutput_service})
-var sGetServiceSyncBlockerSummaryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceSyncBlockerSummaryInput, Members: &mGetServiceSyncBlockerSummaryInput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceSyncBlockerSummaryInput})
-var sGetServiceSyncBlockerSummaryInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetServiceSyncBlockerSummaryInput_serviceName})
-var sGetServiceSyncBlockerSummaryInput_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetServiceSyncBlockerSummaryInput_serviceInstanceName})
-var sGetServiceSyncBlockerSummaryOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceSyncBlockerSummaryOutput, Members: &mGetServiceSyncBlockerSummaryOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceSyncBlockerSummaryOutput})
-var sGetServiceSyncBlockerSummaryOutput_serviceSyncBlockerSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceSyncBlockerSummary", ID: &iServiceSyncBlockerSummary, Members: &mServiceSyncBlockerSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceSyncBlockerSummaryOutput_serviceSyncBlockerSummary})
-var sGetServiceSyncConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceSyncConfigInput, Members: &mGetServiceSyncConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceSyncConfigInput})
-var sGetServiceSyncConfigInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetServiceSyncConfigInput_serviceName})
-var sGetServiceSyncConfigOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceSyncConfigOutput, Members: &mGetServiceSyncConfigOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceSyncConfigOutput})
-var sGetServiceSyncConfigOutput_serviceSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceSyncConfig", ID: &iServiceSyncConfig, Members: &mServiceSyncConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceSyncConfigOutput_serviceSyncConfig})
-var sGetServiceTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceTemplateInput, Members: &mGetServiceTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceTemplateInput})
-var sGetServiceTemplateInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetServiceTemplateInput_name})
-var sGetServiceTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceTemplateOutput, Members: &mGetServiceTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceTemplateOutput})
-var sGetServiceTemplateOutput_serviceTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTemplate", ID: &iServiceTemplate, Members: &mServiceTemplate, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceTemplateOutput_serviceTemplate})
-var sGetServiceTemplateVersionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceTemplateVersionInput, Members: &mGetServiceTemplateVersionInput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceTemplateVersionInput})
-var sGetServiceTemplateVersionInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetServiceTemplateVersionInput_templateName})
-var sGetServiceTemplateVersionInput_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eGetServiceTemplateVersionInput_majorVersion})
-var sGetServiceTemplateVersionInput_minorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eGetServiceTemplateVersionInput_minorVersion})
-var sGetServiceTemplateVersionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceTemplateVersionOutput, Members: &mGetServiceTemplateVersionOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceTemplateVersionOutput})
-var sGetServiceTemplateVersionOutput_serviceTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTemplateVersion", ID: &iServiceTemplateVersion, Members: &mServiceTemplateVersion, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceTemplateVersionOutput_serviceTemplateVersion})
-var sGetTemplateSyncConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTemplateSyncConfigInput, Members: &mGetTemplateSyncConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eGetTemplateSyncConfigInput})
-var sGetTemplateSyncConfigInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetTemplateSyncConfigInput_templateName})
-var sGetTemplateSyncConfigInput_templateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateType", ID: &i_TemplateType, Type: smithy.ShapeTypeString, Ext: &eGetTemplateSyncConfigInput_templateType})
-var sGetTemplateSyncConfigOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTemplateSyncConfigOutput, Members: &mGetTemplateSyncConfigOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetTemplateSyncConfigOutput})
-var sGetTemplateSyncConfigOutput_templateSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateSyncConfig", ID: &iTemplateSyncConfig, Members: &mTemplateSyncConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetTemplateSyncConfigOutput_templateSyncConfig})
-var sGetTemplateSyncStatusInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTemplateSyncStatusInput, Members: &mGetTemplateSyncStatusInput, Type: smithy.ShapeTypeStructure, Ext: &eGetTemplateSyncStatusInput})
-var sGetTemplateSyncStatusInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetTemplateSyncStatusInput_templateName})
-var sGetTemplateSyncStatusInput_templateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateType", ID: &i_TemplateType, Type: smithy.ShapeTypeString, Ext: &eGetTemplateSyncStatusInput_templateType})
-var sGetTemplateSyncStatusInput_templateVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eGetTemplateSyncStatusInput_templateVersion})
-var sGetTemplateSyncStatusOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTemplateSyncStatusOutput, Members: &mGetTemplateSyncStatusOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetTemplateSyncStatusOutput})
-var sGetTemplateSyncStatusOutput_latestSync = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestSync", ID: &iResourceSyncAttempt, Members: &mResourceSyncAttempt, Type: smithy.ShapeTypeStructure, Ext: &eGetTemplateSyncStatusOutput_latestSync})
-var sGetTemplateSyncStatusOutput_latestSuccessfulSync = smithy.NewStaticSchema(smithy.StaticSchema{Member: "latestSuccessfulSync", ID: &iResourceSyncAttempt, Members: &mResourceSyncAttempt, Type: smithy.ShapeTypeStructure, Ext: &eGetTemplateSyncStatusOutput_latestSuccessfulSync})
-var sGetTemplateSyncStatusOutput_desiredState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "desiredState", ID: &iRevision, Members: &mRevision, Type: smithy.ShapeTypeStructure, Ext: &eGetTemplateSyncStatusOutput_desiredState})
-var sListComponentOutputsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComponentOutputsInput, Members: &mListComponentOutputsInput, Type: smithy.ShapeTypeStructure, Ext: &eListComponentOutputsInput})
-var sListComponentOutputsInput_componentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListComponentOutputsInput_componentName})
-var sListComponentOutputsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListComponentOutputsInput_nextToken})
-var sListComponentOutputsInput_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eListComponentOutputsInput_deploymentId})
-var sListComponentOutputsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComponentOutputsOutput, Members: &mListComponentOutputsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListComponentOutputsOutput})
-var sListComponentOutputsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListComponentOutputsOutput_nextToken})
-var sListComponentOutputsOutput_outputs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputs", ID: &i_OutputsList, Members: &m_OutputsList, Type: smithy.ShapeTypeList, Ext: &eListComponentOutputsOutput_outputs})
-var sListComponentProvisionedResourcesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComponentProvisionedResourcesInput, Members: &mListComponentProvisionedResourcesInput, Type: smithy.ShapeTypeStructure, Ext: &eListComponentProvisionedResourcesInput})
-var sListComponentProvisionedResourcesInput_componentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListComponentProvisionedResourcesInput_componentName})
-var sListComponentProvisionedResourcesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListComponentProvisionedResourcesInput_nextToken})
-var sListComponentProvisionedResourcesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComponentProvisionedResourcesOutput, Members: &mListComponentProvisionedResourcesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListComponentProvisionedResourcesOutput})
-var sListComponentProvisionedResourcesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListComponentProvisionedResourcesOutput_nextToken})
-var sListComponentProvisionedResourcesOutput_provisionedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisionedResources", ID: &i_ProvisionedResourceList, Members: &m_ProvisionedResourceList, Type: smithy.ShapeTypeList, Ext: &eListComponentProvisionedResourcesOutput_provisionedResources})
-var sListComponentsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComponentsInput, Members: &mListComponentsInput, Type: smithy.ShapeTypeStructure, Ext: &eListComponentsInput})
-var sListComponentsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListComponentsInput_nextToken})
-var sListComponentsInput_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListComponentsInput_environmentName})
-var sListComponentsInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListComponentsInput_serviceName})
-var sListComponentsInput_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListComponentsInput_serviceInstanceName})
-var sListComponentsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPageResults, Type: smithy.ShapeTypeInteger, Ext: &eListComponentsInput_maxResults})
-var sListComponentsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListComponentsOutput, Members: &mListComponentsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListComponentsOutput})
-var sListComponentsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListComponentsOutput_nextToken})
-var sListComponentsOutput_components = smithy.NewStaticSchema(smithy.StaticSchema{Member: "components", ID: &i_ComponentSummaryList, Members: &m_ComponentSummaryList, Type: smithy.ShapeTypeList, Ext: &eListComponentsOutput_components})
-var sListDeploymentsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeploymentsInput, Members: &mListDeploymentsInput, Type: smithy.ShapeTypeStructure, Ext: &eListDeploymentsInput})
-var sListDeploymentsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDeploymentsInput_nextToken})
-var sListDeploymentsInput_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListDeploymentsInput_environmentName})
-var sListDeploymentsInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListDeploymentsInput_serviceName})
-var sListDeploymentsInput_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListDeploymentsInput_serviceInstanceName})
-var sListDeploymentsInput_componentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListDeploymentsInput_componentName})
-var sListDeploymentsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPageResults, Type: smithy.ShapeTypeInteger, Ext: &eListDeploymentsInput_maxResults})
-var sListDeploymentsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDeploymentsOutput, Members: &mListDeploymentsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDeploymentsOutput})
-var sListDeploymentsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDeploymentsOutput_nextToken})
-var sListDeploymentsOutput_deployments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deployments", ID: &i_DeploymentSummaryList, Members: &m_DeploymentSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDeploymentsOutput_deployments})
-var sListEnvironmentAccountConnectionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentAccountConnectionsInput, Members: &mListEnvironmentAccountConnectionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentAccountConnectionsInput})
-var sListEnvironmentAccountConnectionsInput_requestedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestedBy", ID: &i_EnvironmentAccountConnectionRequesterAccountType, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentAccountConnectionsInput_requestedBy})
-var sListEnvironmentAccountConnectionsInput_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentAccountConnectionsInput_environmentName})
-var sListEnvironmentAccountConnectionsInput_statuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statuses", ID: &i_EnvironmentAccountConnectionStatusList, Members: &m_EnvironmentAccountConnectionStatusList, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentAccountConnectionsInput_statuses})
-var sListEnvironmentAccountConnectionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentAccountConnectionsInput_nextToken})
-var sListEnvironmentAccountConnectionsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPageResults, Type: smithy.ShapeTypeInteger, Ext: &eListEnvironmentAccountConnectionsInput_maxResults})
-var sListEnvironmentAccountConnectionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentAccountConnectionsOutput, Members: &mListEnvironmentAccountConnectionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentAccountConnectionsOutput})
-var sListEnvironmentAccountConnectionsOutput_environmentAccountConnections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountConnections", ID: &i_EnvironmentAccountConnectionSummaryList, Members: &m_EnvironmentAccountConnectionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentAccountConnectionsOutput_environmentAccountConnections})
-var sListEnvironmentAccountConnectionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentAccountConnectionsOutput_nextToken})
-var sListEnvironmentOutputsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentOutputsInput, Members: &mListEnvironmentOutputsInput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentOutputsInput})
-var sListEnvironmentOutputsInput_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentOutputsInput_environmentName})
-var sListEnvironmentOutputsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentOutputsInput_nextToken})
-var sListEnvironmentOutputsInput_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentOutputsInput_deploymentId})
-var sListEnvironmentOutputsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentOutputsOutput, Members: &mListEnvironmentOutputsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentOutputsOutput})
-var sListEnvironmentOutputsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentOutputsOutput_nextToken})
-var sListEnvironmentOutputsOutput_outputs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputs", ID: &i_OutputsList, Members: &m_OutputsList, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentOutputsOutput_outputs})
-var sListEnvironmentProvisionedResourcesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentProvisionedResourcesInput, Members: &mListEnvironmentProvisionedResourcesInput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentProvisionedResourcesInput})
-var sListEnvironmentProvisionedResourcesInput_environmentName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentProvisionedResourcesInput_environmentName})
-var sListEnvironmentProvisionedResourcesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentProvisionedResourcesInput_nextToken})
-var sListEnvironmentProvisionedResourcesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentProvisionedResourcesOutput, Members: &mListEnvironmentProvisionedResourcesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentProvisionedResourcesOutput})
-var sListEnvironmentProvisionedResourcesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentProvisionedResourcesOutput_nextToken})
-var sListEnvironmentProvisionedResourcesOutput_provisionedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisionedResources", ID: &i_ProvisionedResourceList, Members: &m_ProvisionedResourceList, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentProvisionedResourcesOutput_provisionedResources})
-var sListEnvironmentsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentsInput, Members: &mListEnvironmentsInput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentsInput})
-var sListEnvironmentsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentsInput_nextToken})
-var sListEnvironmentsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPageResults, Type: smithy.ShapeTypeInteger, Ext: &eListEnvironmentsInput_maxResults})
-var sListEnvironmentsInput_environmentTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentTemplates", ID: &i_EnvironmentTemplateFilterList, Members: &m_EnvironmentTemplateFilterList, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentsInput_environmentTemplates})
-var sListEnvironmentsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentsOutput, Members: &mListEnvironmentsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentsOutput})
-var sListEnvironmentsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentsOutput_nextToken})
-var sListEnvironmentsOutput_environments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environments", ID: &i_EnvironmentSummaryList, Members: &m_EnvironmentSummaryList, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentsOutput_environments})
-var sListEnvironmentTemplatesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentTemplatesInput, Members: &mListEnvironmentTemplatesInput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentTemplatesInput})
-var sListEnvironmentTemplatesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentTemplatesInput_nextToken})
-var sListEnvironmentTemplatesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPageResults, Type: smithy.ShapeTypeInteger, Ext: &eListEnvironmentTemplatesInput_maxResults})
-var sListEnvironmentTemplatesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentTemplatesOutput, Members: &mListEnvironmentTemplatesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentTemplatesOutput})
-var sListEnvironmentTemplatesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentTemplatesOutput_nextToken})
-var sListEnvironmentTemplatesOutput_templates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templates", ID: &i_EnvironmentTemplateSummaryList, Members: &m_EnvironmentTemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentTemplatesOutput_templates})
-var sListEnvironmentTemplateVersionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentTemplateVersionsInput, Members: &mListEnvironmentTemplateVersionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentTemplateVersionsInput})
-var sListEnvironmentTemplateVersionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentTemplateVersionsInput_nextToken})
-var sListEnvironmentTemplateVersionsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPageResults, Type: smithy.ShapeTypeInteger, Ext: &eListEnvironmentTemplateVersionsInput_maxResults})
-var sListEnvironmentTemplateVersionsInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentTemplateVersionsInput_templateName})
-var sListEnvironmentTemplateVersionsInput_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentTemplateVersionsInput_majorVersion})
-var sListEnvironmentTemplateVersionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListEnvironmentTemplateVersionsOutput, Members: &mListEnvironmentTemplateVersionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListEnvironmentTemplateVersionsOutput})
-var sListEnvironmentTemplateVersionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListEnvironmentTemplateVersionsOutput_nextToken})
-var sListEnvironmentTemplateVersionsOutput_templateVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateVersions", ID: &i_EnvironmentTemplateVersionSummaryList, Members: &m_EnvironmentTemplateVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListEnvironmentTemplateVersionsOutput_templateVersions})
-var sListRepositoriesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositoriesInput, Members: &mListRepositoriesInput, Type: smithy.ShapeTypeStructure, Ext: &eListRepositoriesInput})
-var sListRepositoriesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRepositoriesInput_nextToken})
-var sListRepositoriesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPageResults, Type: smithy.ShapeTypeInteger, Ext: &eListRepositoriesInput_maxResults})
-var sListRepositoriesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositoriesOutput, Members: &mListRepositoriesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListRepositoriesOutput})
-var sListRepositoriesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListRepositoriesOutput_nextToken})
-var sListRepositoriesOutput_repositories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositories", ID: &i_RepositorySummaryList, Members: &m_RepositorySummaryList, Type: smithy.ShapeTypeList, Ext: &eListRepositoriesOutput_repositories})
-var sListRepositorySyncDefinitionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositorySyncDefinitionsInput, Members: &mListRepositorySyncDefinitionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListRepositorySyncDefinitionsInput})
-var sListRepositorySyncDefinitionsInput_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eListRepositorySyncDefinitionsInput_repositoryName})
-var sListRepositorySyncDefinitionsInput_repositoryProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryProvider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eListRepositorySyncDefinitionsInput_repositoryProvider})
-var sListRepositorySyncDefinitionsInput_syncType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "syncType", ID: &i_SyncType, Type: smithy.ShapeTypeString, Ext: &eListRepositorySyncDefinitionsInput_syncType})
-var sListRepositorySyncDefinitionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListRepositorySyncDefinitionsInput_nextToken})
-var sListRepositorySyncDefinitionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRepositorySyncDefinitionsOutput, Members: &mListRepositorySyncDefinitionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListRepositorySyncDefinitionsOutput})
-var sListRepositorySyncDefinitionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListRepositorySyncDefinitionsOutput_nextToken})
-var sListRepositorySyncDefinitionsOutput_syncDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "syncDefinitions", ID: &i_RepositorySyncDefinitionList, Members: &m_RepositorySyncDefinitionList, Type: smithy.ShapeTypeList, Ext: &eListRepositorySyncDefinitionsOutput_syncDefinitions})
-var sListServiceInstanceOutputsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceInstanceOutputsInput, Members: &mListServiceInstanceOutputsInput, Type: smithy.ShapeTypeStructure, Ext: &eListServiceInstanceOutputsInput})
-var sListServiceInstanceOutputsInput_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListServiceInstanceOutputsInput_serviceInstanceName})
-var sListServiceInstanceOutputsInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListServiceInstanceOutputsInput_serviceName})
-var sListServiceInstanceOutputsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceInstanceOutputsInput_nextToken})
-var sListServiceInstanceOutputsInput_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eListServiceInstanceOutputsInput_deploymentId})
-var sListServiceInstanceOutputsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceInstanceOutputsOutput, Members: &mListServiceInstanceOutputsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListServiceInstanceOutputsOutput})
-var sListServiceInstanceOutputsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceInstanceOutputsOutput_nextToken})
-var sListServiceInstanceOutputsOutput_outputs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputs", ID: &i_OutputsList, Members: &m_OutputsList, Type: smithy.ShapeTypeList, Ext: &eListServiceInstanceOutputsOutput_outputs})
-var sListServiceInstanceProvisionedResourcesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceInstanceProvisionedResourcesInput, Members: &mListServiceInstanceProvisionedResourcesInput, Type: smithy.ShapeTypeStructure, Ext: &eListServiceInstanceProvisionedResourcesInput})
-var sListServiceInstanceProvisionedResourcesInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListServiceInstanceProvisionedResourcesInput_serviceName})
-var sListServiceInstanceProvisionedResourcesInput_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListServiceInstanceProvisionedResourcesInput_serviceInstanceName})
-var sListServiceInstanceProvisionedResourcesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceInstanceProvisionedResourcesInput_nextToken})
-var sListServiceInstanceProvisionedResourcesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceInstanceProvisionedResourcesOutput, Members: &mListServiceInstanceProvisionedResourcesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListServiceInstanceProvisionedResourcesOutput})
-var sListServiceInstanceProvisionedResourcesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceInstanceProvisionedResourcesOutput_nextToken})
-var sListServiceInstanceProvisionedResourcesOutput_provisionedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisionedResources", ID: &i_ProvisionedResourceList, Members: &m_ProvisionedResourceList, Type: smithy.ShapeTypeList, Ext: &eListServiceInstanceProvisionedResourcesOutput_provisionedResources})
-var sListServiceInstancesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceInstancesInput, Members: &mListServiceInstancesInput, Type: smithy.ShapeTypeStructure, Ext: &eListServiceInstancesInput})
-var sListServiceInstancesInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListServiceInstancesInput_serviceName})
-var sListServiceInstancesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceInstancesInput_nextToken})
-var sListServiceInstancesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPageResults, Type: smithy.ShapeTypeInteger, Ext: &eListServiceInstancesInput_maxResults})
-var sListServiceInstancesInput_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_ListServiceInstancesFilterList, Members: &m_ListServiceInstancesFilterList, Type: smithy.ShapeTypeList, Ext: &eListServiceInstancesInput_filters})
-var sListServiceInstancesInput_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &i_ListServiceInstancesSortBy, Type: smithy.ShapeTypeString, Ext: &eListServiceInstancesInput_sortBy})
-var sListServiceInstancesInput_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &i_SortOrder, Type: smithy.ShapeTypeString, Ext: &eListServiceInstancesInput_sortOrder})
-var sListServiceInstancesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceInstancesOutput, Members: &mListServiceInstancesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListServiceInstancesOutput})
-var sListServiceInstancesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceInstancesOutput_nextToken})
-var sListServiceInstancesOutput_serviceInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstances", ID: &i_ServiceInstanceSummaryList, Members: &m_ServiceInstanceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListServiceInstancesOutput_serviceInstances})
-var sListServicePipelineOutputsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicePipelineOutputsInput, Members: &mListServicePipelineOutputsInput, Type: smithy.ShapeTypeStructure, Ext: &eListServicePipelineOutputsInput})
-var sListServicePipelineOutputsInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListServicePipelineOutputsInput_serviceName})
-var sListServicePipelineOutputsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListServicePipelineOutputsInput_nextToken})
-var sListServicePipelineOutputsInput_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eListServicePipelineOutputsInput_deploymentId})
-var sListServicePipelineOutputsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicePipelineOutputsOutput, Members: &mListServicePipelineOutputsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListServicePipelineOutputsOutput})
-var sListServicePipelineOutputsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListServicePipelineOutputsOutput_nextToken})
-var sListServicePipelineOutputsOutput_outputs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputs", ID: &i_OutputsList, Members: &m_OutputsList, Type: smithy.ShapeTypeList, Ext: &eListServicePipelineOutputsOutput_outputs})
-var sListServicePipelineProvisionedResourcesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicePipelineProvisionedResourcesInput, Members: &mListServicePipelineProvisionedResourcesInput, Type: smithy.ShapeTypeStructure, Ext: &eListServicePipelineProvisionedResourcesInput})
-var sListServicePipelineProvisionedResourcesInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListServicePipelineProvisionedResourcesInput_serviceName})
-var sListServicePipelineProvisionedResourcesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListServicePipelineProvisionedResourcesInput_nextToken})
-var sListServicePipelineProvisionedResourcesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicePipelineProvisionedResourcesOutput, Members: &mListServicePipelineProvisionedResourcesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListServicePipelineProvisionedResourcesOutput})
-var sListServicePipelineProvisionedResourcesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_EmptyNextToken, Type: smithy.ShapeTypeString, Ext: &eListServicePipelineProvisionedResourcesOutput_nextToken})
-var sListServicePipelineProvisionedResourcesOutput_provisionedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisionedResources", ID: &i_ProvisionedResourceList, Members: &m_ProvisionedResourceList, Type: smithy.ShapeTypeList, Ext: &eListServicePipelineProvisionedResourcesOutput_provisionedResources})
-var sListServicesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesInput, Members: &mListServicesInput, Type: smithy.ShapeTypeStructure, Ext: &eListServicesInput})
-var sListServicesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServicesInput_nextToken})
-var sListServicesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPageResults, Type: smithy.ShapeTypeInteger, Ext: &eListServicesInput_maxResults})
-var sListServicesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesOutput, Members: &mListServicesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListServicesOutput})
-var sListServicesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServicesOutput_nextToken})
-var sListServicesOutput_services = smithy.NewStaticSchema(smithy.StaticSchema{Member: "services", ID: &i_ServiceSummaryList, Members: &m_ServiceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListServicesOutput_services})
-var sListServiceTemplatesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceTemplatesInput, Members: &mListServiceTemplatesInput, Type: smithy.ShapeTypeStructure, Ext: &eListServiceTemplatesInput})
-var sListServiceTemplatesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceTemplatesInput_nextToken})
-var sListServiceTemplatesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPageResults, Type: smithy.ShapeTypeInteger, Ext: &eListServiceTemplatesInput_maxResults})
-var sListServiceTemplatesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceTemplatesOutput, Members: &mListServiceTemplatesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListServiceTemplatesOutput})
-var sListServiceTemplatesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceTemplatesOutput_nextToken})
-var sListServiceTemplatesOutput_templates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templates", ID: &i_ServiceTemplateSummaryList, Members: &m_ServiceTemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &eListServiceTemplatesOutput_templates})
-var sListServiceTemplateVersionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceTemplateVersionsInput, Members: &mListServiceTemplateVersionsInput, Type: smithy.ShapeTypeStructure, Ext: &eListServiceTemplateVersionsInput})
-var sListServiceTemplateVersionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceTemplateVersionsInput_nextToken})
-var sListServiceTemplateVersionsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPageResults, Type: smithy.ShapeTypeInteger, Ext: &eListServiceTemplateVersionsInput_maxResults})
-var sListServiceTemplateVersionsInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eListServiceTemplateVersionsInput_templateName})
-var sListServiceTemplateVersionsInput_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eListServiceTemplateVersionsInput_majorVersion})
-var sListServiceTemplateVersionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceTemplateVersionsOutput, Members: &mListServiceTemplateVersionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListServiceTemplateVersionsOutput})
-var sListServiceTemplateVersionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceTemplateVersionsOutput_nextToken})
-var sListServiceTemplateVersionsOutput_templateVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateVersions", ID: &i_ServiceTemplateVersionSummaryList, Members: &m_ServiceTemplateVersionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListServiceTemplateVersionsOutput_templateVersions})
-var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
-var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
-var sListTagsForResourceInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_nextToken})
-var sListTagsForResourceInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxPageResults, Traits: &t13, Type: smithy.ShapeTypeInteger, Ext: &eListTagsForResourceInput_maxResults})
-var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
-var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceOutput_tags})
-var sListTagsForResourceOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceOutput_nextToken})
-var sNotifyResourceDeploymentStatusChangeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyResourceDeploymentStatusChangeInput, Members: &mNotifyResourceDeploymentStatusChangeInput, Type: smithy.ShapeTypeStructure, Ext: &eNotifyResourceDeploymentStatusChangeInput})
-var sNotifyResourceDeploymentStatusChangeInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eNotifyResourceDeploymentStatusChangeInput_resourceArn})
-var sNotifyResourceDeploymentStatusChangeInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_ResourceDeploymentStatus, Type: smithy.ShapeTypeString, Ext: &eNotifyResourceDeploymentStatusChangeInput_status})
-var sNotifyResourceDeploymentStatusChangeInput_outputs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outputs", ID: &i_OutputsList, Members: &m_OutputsList, Type: smithy.ShapeTypeList, Ext: &eNotifyResourceDeploymentStatusChangeInput_outputs})
-var sNotifyResourceDeploymentStatusChangeInput_deploymentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentId", ID: &i_DeploymentId, Type: smithy.ShapeTypeString, Ext: &eNotifyResourceDeploymentStatusChangeInput_deploymentId})
-var sNotifyResourceDeploymentStatusChangeInput_statusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusMessage", ID: &i_StatusMessage, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eNotifyResourceDeploymentStatusChangeInput_statusMessage})
-var sNotifyResourceDeploymentStatusChangeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotifyResourceDeploymentStatusChangeOutput, Type: smithy.ShapeTypeStructure, Ext: &eNotifyResourceDeploymentStatusChangeOutput})
-var sRejectEnvironmentAccountConnectionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectEnvironmentAccountConnectionInput, Members: &mRejectEnvironmentAccountConnectionInput, Type: smithy.ShapeTypeStructure, Ext: &eRejectEnvironmentAccountConnectionInput})
-var sRejectEnvironmentAccountConnectionInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_EnvironmentAccountConnectionId, Type: smithy.ShapeTypeString, Ext: &eRejectEnvironmentAccountConnectionInput_id})
-var sRejectEnvironmentAccountConnectionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectEnvironmentAccountConnectionOutput, Members: &mRejectEnvironmentAccountConnectionOutput, Type: smithy.ShapeTypeStructure, Ext: &eRejectEnvironmentAccountConnectionOutput})
-var sRejectEnvironmentAccountConnectionOutput_environmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountConnection", ID: &iEnvironmentAccountConnection, Members: &mEnvironmentAccountConnection, Type: smithy.ShapeTypeStructure, Ext: &eRejectEnvironmentAccountConnectionOutput_environmentAccountConnection})
-var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
-var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
-var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceInput_tags})
-var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
-var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
-var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
-var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
-var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
-var sUpdateAccountSettingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountSettingsInput, Members: &mUpdateAccountSettingsInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountSettingsInput})
-var sUpdateAccountSettingsInput_pipelineServiceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineServiceRoleArn", ID: &i_RoleArnOrEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateAccountSettingsInput_pipelineServiceRoleArn})
-var sUpdateAccountSettingsInput_pipelineProvisioningRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineProvisioningRepository", ID: &iRepositoryBranchInput, Members: &mRepositoryBranchInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountSettingsInput_pipelineProvisioningRepository})
-var sUpdateAccountSettingsInput_deletePipelineProvisioningRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deletePipelineProvisioningRepository", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eUpdateAccountSettingsInput_deletePipelineProvisioningRepository})
-var sUpdateAccountSettingsInput_pipelineCodebuildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipelineCodebuildRoleArn", ID: &i_RoleArnOrEmptyString, Type: smithy.ShapeTypeString, Ext: &eUpdateAccountSettingsInput_pipelineCodebuildRoleArn})
-var sUpdateAccountSettingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAccountSettingsOutput, Members: &mUpdateAccountSettingsOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountSettingsOutput})
-var sUpdateAccountSettingsOutput_accountSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountSettings", ID: &iAccountSettings, Members: &mAccountSettings, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAccountSettingsOutput_accountSettings})
-var sUpdateComponentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateComponentInput, Members: &mUpdateComponentInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComponentInput})
-var sUpdateComponentInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentInput_name})
-var sUpdateComponentInput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &i_ComponentDeploymentUpdateType, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentInput_deploymentType})
-var sUpdateComponentInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentInput_description})
-var sUpdateComponentInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceNameOrEmpty, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentInput_serviceName})
-var sUpdateComponentInput_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceNameOrEmpty, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentInput_serviceInstanceName})
-var sUpdateComponentInput_serviceSpec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceSpec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentInput_serviceSpec})
-var sUpdateComponentInput_templateFile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateFile", ID: &i_TemplateFileContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentInput_templateFile})
-var sUpdateComponentInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateComponentInput_clientToken})
-var sUpdateComponentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateComponentOutput, Members: &mUpdateComponentOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComponentOutput})
-var sUpdateComponentOutput_component = smithy.NewStaticSchema(smithy.StaticSchema{Member: "component", ID: &iComponent, Members: &mComponent, Type: smithy.ShapeTypeStructure, Ext: &eUpdateComponentOutput_component})
-var sUpdateEnvironmentAccountConnectionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentAccountConnectionInput, Members: &mUpdateEnvironmentAccountConnectionInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentAccountConnectionInput})
-var sUpdateEnvironmentAccountConnectionInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_EnvironmentAccountConnectionId, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentAccountConnectionInput_id})
-var sUpdateEnvironmentAccountConnectionInput_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentAccountConnectionInput_roleArn})
-var sUpdateEnvironmentAccountConnectionInput_componentRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentAccountConnectionInput_componentRoleArn})
-var sUpdateEnvironmentAccountConnectionInput_codebuildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codebuildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentAccountConnectionInput_codebuildRoleArn})
-var sUpdateEnvironmentAccountConnectionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentAccountConnectionOutput, Members: &mUpdateEnvironmentAccountConnectionOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentAccountConnectionOutput})
-var sUpdateEnvironmentAccountConnectionOutput_environmentAccountConnection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountConnection", ID: &iEnvironmentAccountConnection, Members: &mEnvironmentAccountConnection, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentAccountConnectionOutput_environmentAccountConnection})
-var sUpdateEnvironmentInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentInput, Members: &mUpdateEnvironmentInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentInput})
-var sUpdateEnvironmentInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_name})
-var sUpdateEnvironmentInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_description})
-var sUpdateEnvironmentInput_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_spec})
-var sUpdateEnvironmentInput_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_templateMajorVersion})
-var sUpdateEnvironmentInput_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_templateMinorVersion})
-var sUpdateEnvironmentInput_protonServiceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "protonServiceRoleArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_protonServiceRoleArn})
-var sUpdateEnvironmentInput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &i_DeploymentUpdateType, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_deploymentType})
-var sUpdateEnvironmentInput_environmentAccountConnectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentAccountConnectionId", ID: &i_EnvironmentAccountConnectionId, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_environmentAccountConnectionId})
-var sUpdateEnvironmentInput_provisioningRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provisioningRepository", ID: &iRepositoryBranchInput, Members: &mRepositoryBranchInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentInput_provisioningRepository})
-var sUpdateEnvironmentInput_componentRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_componentRoleArn})
-var sUpdateEnvironmentInput_codebuildRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "codebuildRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentInput_codebuildRoleArn})
-var sUpdateEnvironmentOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentOutput, Members: &mUpdateEnvironmentOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentOutput})
-var sUpdateEnvironmentOutput_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &iEnvironment, Members: &mEnvironment, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentOutput_environment})
-var sUpdateEnvironmentTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentTemplateInput, Members: &mUpdateEnvironmentTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentTemplateInput})
-var sUpdateEnvironmentTemplateInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentTemplateInput_name})
-var sUpdateEnvironmentTemplateInput_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentTemplateInput_displayName})
-var sUpdateEnvironmentTemplateInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentTemplateInput_description})
-var sUpdateEnvironmentTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentTemplateOutput, Members: &mUpdateEnvironmentTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentTemplateOutput})
-var sUpdateEnvironmentTemplateOutput_environmentTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentTemplate", ID: &iEnvironmentTemplate, Members: &mEnvironmentTemplate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentTemplateOutput_environmentTemplate})
-var sUpdateEnvironmentTemplateVersionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentTemplateVersionInput, Members: &mUpdateEnvironmentTemplateVersionInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentTemplateVersionInput})
-var sUpdateEnvironmentTemplateVersionInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentTemplateVersionInput_templateName})
-var sUpdateEnvironmentTemplateVersionInput_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentTemplateVersionInput_majorVersion})
-var sUpdateEnvironmentTemplateVersionInput_minorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentTemplateVersionInput_minorVersion})
-var sUpdateEnvironmentTemplateVersionInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentTemplateVersionInput_description})
-var sUpdateEnvironmentTemplateVersionInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_TemplateVersionStatus, Type: smithy.ShapeTypeString, Ext: &eUpdateEnvironmentTemplateVersionInput_status})
-var sUpdateEnvironmentTemplateVersionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEnvironmentTemplateVersionOutput, Members: &mUpdateEnvironmentTemplateVersionOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentTemplateVersionOutput})
-var sUpdateEnvironmentTemplateVersionOutput_environmentTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environmentTemplateVersion", ID: &iEnvironmentTemplateVersion, Members: &mEnvironmentTemplateVersion, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEnvironmentTemplateVersionOutput_environmentTemplateVersion})
-var sUpdateServiceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceInput, Members: &mUpdateServiceInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceInput})
-var sUpdateServiceInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceInput_name})
-var sUpdateServiceInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceInput_description})
-var sUpdateServiceInput_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceInput_spec})
-var sUpdateServiceInstanceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceInstanceInput, Members: &mUpdateServiceInstanceInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceInstanceInput})
-var sUpdateServiceInstanceInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceInstanceInput_name})
-var sUpdateServiceInstanceInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceInstanceInput_serviceName})
-var sUpdateServiceInstanceInput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &i_DeploymentUpdateType, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceInstanceInput_deploymentType})
-var sUpdateServiceInstanceInput_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceInstanceInput_spec})
-var sUpdateServiceInstanceInput_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceInstanceInput_templateMajorVersion})
-var sUpdateServiceInstanceInput_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceInstanceInput_templateMinorVersion})
-var sUpdateServiceInstanceInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceInstanceInput_clientToken})
-var sUpdateServiceInstanceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceInstanceOutput, Members: &mUpdateServiceInstanceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceInstanceOutput})
-var sUpdateServiceInstanceOutput_serviceInstance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstance", ID: &iServiceInstance, Members: &mServiceInstance, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceInstanceOutput_serviceInstance})
-var sUpdateServiceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceOutput, Members: &mUpdateServiceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceOutput})
-var sUpdateServiceOutput_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceOutput_service})
-var sUpdateServicePipelineInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServicePipelineInput, Members: &mUpdateServicePipelineInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServicePipelineInput})
-var sUpdateServicePipelineInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateServicePipelineInput_serviceName})
-var sUpdateServicePipelineInput_spec = smithy.NewStaticSchema(smithy.StaticSchema{Member: "spec", ID: &i_SpecContents, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUpdateServicePipelineInput_spec})
-var sUpdateServicePipelineInput_deploymentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deploymentType", ID: &i_DeploymentUpdateType, Type: smithy.ShapeTypeString, Ext: &eUpdateServicePipelineInput_deploymentType})
-var sUpdateServicePipelineInput_templateMajorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMajorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eUpdateServicePipelineInput_templateMajorVersion})
-var sUpdateServicePipelineInput_templateMinorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateMinorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eUpdateServicePipelineInput_templateMinorVersion})
-var sUpdateServicePipelineOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServicePipelineOutput, Members: &mUpdateServicePipelineOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServicePipelineOutput})
-var sUpdateServicePipelineOutput_pipeline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pipeline", ID: &iServicePipeline, Members: &mServicePipeline, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServicePipelineOutput_pipeline})
-var sUpdateServiceSyncBlockerInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceSyncBlockerInput, Members: &mUpdateServiceSyncBlockerInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceSyncBlockerInput})
-var sUpdateServiceSyncBlockerInput_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceSyncBlockerInput_id})
-var sUpdateServiceSyncBlockerInput_resolvedReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceSyncBlockerInput_resolvedReason})
-var sUpdateServiceSyncBlockerOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceSyncBlockerOutput, Members: &mUpdateServiceSyncBlockerOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceSyncBlockerOutput})
-var sUpdateServiceSyncBlockerOutput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceSyncBlockerOutput_serviceName})
-var sUpdateServiceSyncBlockerOutput_serviceInstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceInstanceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceSyncBlockerOutput_serviceInstanceName})
-var sUpdateServiceSyncBlockerOutput_serviceSyncBlocker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceSyncBlocker", ID: &iSyncBlocker, Members: &mSyncBlocker, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceSyncBlockerOutput_serviceSyncBlocker})
-var sUpdateServiceSyncConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceSyncConfigInput, Members: &mUpdateServiceSyncConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceSyncConfigInput})
-var sUpdateServiceSyncConfigInput_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceSyncConfigInput_serviceName})
-var sUpdateServiceSyncConfigInput_repositoryProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryProvider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceSyncConfigInput_repositoryProvider})
-var sUpdateServiceSyncConfigInput_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceSyncConfigInput_repositoryName})
-var sUpdateServiceSyncConfigInput_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceSyncConfigInput_branch})
-var sUpdateServiceSyncConfigInput_filePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filePath", ID: &i_OpsFilePath, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceSyncConfigInput_filePath})
-var sUpdateServiceSyncConfigOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceSyncConfigOutput, Members: &mUpdateServiceSyncConfigOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceSyncConfigOutput})
-var sUpdateServiceSyncConfigOutput_serviceSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceSyncConfig", ID: &iServiceSyncConfig, Members: &mServiceSyncConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceSyncConfigOutput_serviceSyncConfig})
-var sUpdateServiceTemplateInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceTemplateInput, Members: &mUpdateServiceTemplateInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceTemplateInput})
-var sUpdateServiceTemplateInput_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceTemplateInput_name})
-var sUpdateServiceTemplateInput_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_DisplayName, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceTemplateInput_displayName})
-var sUpdateServiceTemplateInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceTemplateInput_description})
-var sUpdateServiceTemplateOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceTemplateOutput, Members: &mUpdateServiceTemplateOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceTemplateOutput})
-var sUpdateServiceTemplateOutput_serviceTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTemplate", ID: &iServiceTemplate, Members: &mServiceTemplate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceTemplateOutput_serviceTemplate})
-var sUpdateServiceTemplateVersionInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceTemplateVersionInput, Members: &mUpdateServiceTemplateVersionInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceTemplateVersionInput})
-var sUpdateServiceTemplateVersionInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceTemplateVersionInput_templateName})
-var sUpdateServiceTemplateVersionInput_majorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "majorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceTemplateVersionInput_majorVersion})
-var sUpdateServiceTemplateVersionInput_minorVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minorVersion", ID: &i_TemplateVersionPart, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceTemplateVersionInput_minorVersion})
-var sUpdateServiceTemplateVersionInput_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceTemplateVersionInput_description})
-var sUpdateServiceTemplateVersionInput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &i_TemplateVersionStatus, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceTemplateVersionInput_status})
-var sUpdateServiceTemplateVersionInput_compatibleEnvironmentTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "compatibleEnvironmentTemplates", ID: &i_CompatibleEnvironmentTemplateInputList, Members: &m_CompatibleEnvironmentTemplateInputList, Type: smithy.ShapeTypeList, Ext: &eUpdateServiceTemplateVersionInput_compatibleEnvironmentTemplates})
-var sUpdateServiceTemplateVersionInput_supportedComponentSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportedComponentSources", ID: &i_ServiceTemplateSupportedComponentSourceInputList, Members: &m_ServiceTemplateSupportedComponentSourceInputList, Type: smithy.ShapeTypeList, Ext: &eUpdateServiceTemplateVersionInput_supportedComponentSources})
-var sUpdateServiceTemplateVersionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceTemplateVersionOutput, Members: &mUpdateServiceTemplateVersionOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceTemplateVersionOutput})
-var sUpdateServiceTemplateVersionOutput_serviceTemplateVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTemplateVersion", ID: &iServiceTemplateVersion, Members: &mServiceTemplateVersion, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceTemplateVersionOutput_serviceTemplateVersion})
-var sUpdateTemplateSyncConfigInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTemplateSyncConfigInput, Members: &mUpdateTemplateSyncConfigInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTemplateSyncConfigInput})
-var sUpdateTemplateSyncConfigInput_templateName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateSyncConfigInput_templateName})
-var sUpdateTemplateSyncConfigInput_templateType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateType", ID: &i_TemplateType, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateSyncConfigInput_templateType})
-var sUpdateTemplateSyncConfigInput_repositoryProvider = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryProvider", ID: &i_RepositoryProvider, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateSyncConfigInput_repositoryProvider})
-var sUpdateTemplateSyncConfigInput_repositoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "repositoryName", ID: &i_RepositoryName, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateSyncConfigInput_repositoryName})
-var sUpdateTemplateSyncConfigInput_branch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "branch", ID: &i_GitBranchName, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateSyncConfigInput_branch})
-var sUpdateTemplateSyncConfigInput_subdirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subdirectory", ID: &i_Subdirectory, Type: smithy.ShapeTypeString, Ext: &eUpdateTemplateSyncConfigInput_subdirectory})
-var sUpdateTemplateSyncConfigOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTemplateSyncConfigOutput, Members: &mUpdateTemplateSyncConfigOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTemplateSyncConfigOutput})
-var sUpdateTemplateSyncConfigOutput_templateSyncConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "templateSyncConfig", ID: &iTemplateSyncConfig, Members: &mTemplateSyncConfig, Type: smithy.ShapeTypeStructure, Ext: &eUpdateTemplateSyncConfigOutput_templateSyncConfig})
-
-var AcceptEnvironmentAccountConnection = &sAcceptEnvironmentAccountConnection
-
-var CancelComponentDeployment = &sCancelComponentDeployment
-
-var CancelEnvironmentDeployment = &sCancelEnvironmentDeployment
-
-var CancelServiceInstanceDeployment = &sCancelServiceInstanceDeployment
-
-var CancelServicePipelineDeployment = &sCancelServicePipelineDeployment
-
-var CreateComponent = &sCreateComponent
-
-var CreateEnvironment = &sCreateEnvironment
-
-var CreateEnvironmentAccountConnection = &sCreateEnvironmentAccountConnection
-
-var CreateEnvironmentTemplate = &sCreateEnvironmentTemplate
-
-var CreateEnvironmentTemplateVersion = &sCreateEnvironmentTemplateVersion
-
-var CreateRepository = &sCreateRepository
-
-var CreateService = &sCreateService
-
-var CreateServiceInstance = &sCreateServiceInstance
-
-var CreateServiceSyncConfig = &sCreateServiceSyncConfig
-
-var CreateServiceTemplate = &sCreateServiceTemplate
-
-var CreateServiceTemplateVersion = &sCreateServiceTemplateVersion
-
-var CreateTemplateSyncConfig = &sCreateTemplateSyncConfig
-
-var DeleteComponent = &sDeleteComponent
-
-var DeleteDeployment = &sDeleteDeployment
-
-var DeleteEnvironment = &sDeleteEnvironment
-
-var DeleteEnvironmentAccountConnection = &sDeleteEnvironmentAccountConnection
-
-var DeleteEnvironmentTemplate = &sDeleteEnvironmentTemplate
-
-var DeleteEnvironmentTemplateVersion = &sDeleteEnvironmentTemplateVersion
-
-var DeleteRepository = &sDeleteRepository
-
-var DeleteService = &sDeleteService
-
-var DeleteServiceSyncConfig = &sDeleteServiceSyncConfig
-
-var DeleteServiceTemplate = &sDeleteServiceTemplate
-
-var DeleteServiceTemplateVersion = &sDeleteServiceTemplateVersion
-
-var DeleteTemplateSyncConfig = &sDeleteTemplateSyncConfig
-
-var GetAccountSettings = &sGetAccountSettings
-
-var GetComponent = &sGetComponent
-
-var GetDeployment = &sGetDeployment
-
-var GetEnvironment = &sGetEnvironment
-
-var GetEnvironmentAccountConnection = &sGetEnvironmentAccountConnection
-
-var GetEnvironmentTemplate = &sGetEnvironmentTemplate
-
-var GetEnvironmentTemplateVersion = &sGetEnvironmentTemplateVersion
-
-var GetRepository = &sGetRepository
-
-var GetRepositorySyncStatus = &sGetRepositorySyncStatus
-
-var GetResourcesSummary = &sGetResourcesSummary
-
-var GetService = &sGetService
-
-var GetServiceInstance = &sGetServiceInstance
-
-var GetServiceInstanceSyncStatus = &sGetServiceInstanceSyncStatus
-
-var GetServiceSyncBlockerSummary = &sGetServiceSyncBlockerSummary
-
-var GetServiceSyncConfig = &sGetServiceSyncConfig
-
-var GetServiceTemplate = &sGetServiceTemplate
-
-var GetServiceTemplateVersion = &sGetServiceTemplateVersion
-
-var GetTemplateSyncConfig = &sGetTemplateSyncConfig
-
-var GetTemplateSyncStatus = &sGetTemplateSyncStatus
-
-var ListComponentOutputs = &sListComponentOutputs
-
-var ListComponentProvisionedResources = &sListComponentProvisionedResources
-
-var ListComponents = &sListComponents
-
-var ListDeployments = &sListDeployments
-
-var ListEnvironmentAccountConnections = &sListEnvironmentAccountConnections
-
-var ListEnvironmentOutputs = &sListEnvironmentOutputs
-
-var ListEnvironmentProvisionedResources = &sListEnvironmentProvisionedResources
-
-var ListEnvironments = &sListEnvironments
-
-var ListEnvironmentTemplates = &sListEnvironmentTemplates
-
-var ListEnvironmentTemplateVersions = &sListEnvironmentTemplateVersions
-
-var ListRepositories = &sListRepositories
-
-var ListRepositorySyncDefinitions = &sListRepositorySyncDefinitions
-
-var ListServiceInstanceOutputs = &sListServiceInstanceOutputs
-
-var ListServiceInstanceProvisionedResources = &sListServiceInstanceProvisionedResources
-
-var ListServiceInstances = &sListServiceInstances
-
-var ListServicePipelineOutputs = &sListServicePipelineOutputs
-
-var ListServicePipelineProvisionedResources = &sListServicePipelineProvisionedResources
-
-var ListServices = &sListServices
-
-var ListServiceTemplates = &sListServiceTemplates
-
-var ListServiceTemplateVersions = &sListServiceTemplateVersions
-
-var ListTagsForResource = &sListTagsForResource
-
-var NotifyResourceDeploymentStatusChange = &sNotifyResourceDeploymentStatusChange
-
-var RejectEnvironmentAccountConnection = &sRejectEnvironmentAccountConnection
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateAccountSettings = &sUpdateAccountSettings
-
-var UpdateComponent = &sUpdateComponent
-
-var UpdateEnvironment = &sUpdateEnvironment
-
-var UpdateEnvironmentAccountConnection = &sUpdateEnvironmentAccountConnection
-
-var UpdateEnvironmentTemplate = &sUpdateEnvironmentTemplate
-
-var UpdateEnvironmentTemplateVersion = &sUpdateEnvironmentTemplateVersion
-
-var UpdateService = &sUpdateService
-
-var UpdateServiceInstance = &sUpdateServiceInstance
-
-var UpdateServicePipeline = &sUpdateServicePipeline
-
-var UpdateServiceSyncBlocker = &sUpdateServiceSyncBlocker
-
-var UpdateServiceSyncConfig = &sUpdateServiceSyncConfig
-
-var UpdateServiceTemplate = &sUpdateServiceTemplate
-
-var UpdateServiceTemplateVersion = &sUpdateServiceTemplateVersion
-
-var UpdateTemplateSyncConfig = &sUpdateTemplateSyncConfig
-
-var _AwsProton20200720 = &s_AwsProton20200720
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AccountSettings = &sAccountSettings
-var AccountSettings_pipelineServiceRoleArn = &sAccountSettings_pipelineServiceRoleArn
-var AccountSettings_pipelineProvisioningRepository = &sAccountSettings_pipelineProvisioningRepository
-var AccountSettings_pipelineCodebuildRoleArn = &sAccountSettings_pipelineCodebuildRoleArn
-
-var _Arn = &s_Arn
-
-var _AwsAccountId = &s_AwsAccountId
-
-var _BlockerStatus = &s_BlockerStatus
-
-var _BlockerType = &s_BlockerType
-
-var _ClientToken = &s_ClientToken
-
-var CompatibleEnvironmentTemplate = &sCompatibleEnvironmentTemplate
-var CompatibleEnvironmentTemplate_templateName = &sCompatibleEnvironmentTemplate_templateName
-var CompatibleEnvironmentTemplate_majorVersion = &sCompatibleEnvironmentTemplate_majorVersion
-
-var CompatibleEnvironmentTemplateInput = &sCompatibleEnvironmentTemplateInput
-var CompatibleEnvironmentTemplateInput_templateName = &sCompatibleEnvironmentTemplateInput_templateName
-var CompatibleEnvironmentTemplateInput_majorVersion = &sCompatibleEnvironmentTemplateInput_majorVersion
-
-var _CompatibleEnvironmentTemplateInputList = &s_CompatibleEnvironmentTemplateInputList
-var _CompatibleEnvironmentTemplateInputList_member = &s_CompatibleEnvironmentTemplateInputList_member
-
-var _CompatibleEnvironmentTemplateList = &s_CompatibleEnvironmentTemplateList
-var _CompatibleEnvironmentTemplateList_member = &s_CompatibleEnvironmentTemplateList_member
-
-var Component = &sComponent
-var Component_name = &sComponent_name
-var Component_description = &sComponent_description
-var Component_arn = &sComponent_arn
-var Component_environmentName = &sComponent_environmentName
-var Component_serviceName = &sComponent_serviceName
-var Component_serviceInstanceName = &sComponent_serviceInstanceName
-var Component_createdAt = &sComponent_createdAt
-var Component_lastModifiedAt = &sComponent_lastModifiedAt
-var Component_lastDeploymentAttemptedAt = &sComponent_lastDeploymentAttemptedAt
-var Component_lastDeploymentSucceededAt = &sComponent_lastDeploymentSucceededAt
-var Component_deploymentStatus = &sComponent_deploymentStatus
-var Component_deploymentStatusMessage = &sComponent_deploymentStatusMessage
-var Component_serviceSpec = &sComponent_serviceSpec
-var Component_lastClientRequestToken = &sComponent_lastClientRequestToken
-var Component_lastAttemptedDeploymentId = &sComponent_lastAttemptedDeploymentId
-var Component_lastSucceededDeploymentId = &sComponent_lastSucceededDeploymentId
-
-var _ComponentArn = &s_ComponentArn
-
-var _ComponentDeploymentIdList = &s_ComponentDeploymentIdList
-var _ComponentDeploymentIdList_member = &s_ComponentDeploymentIdList_member
-
-var _ComponentDeploymentUpdateType = &s_ComponentDeploymentUpdateType
-
-var ComponentState = &sComponentState
-var ComponentState_serviceName = &sComponentState_serviceName
-var ComponentState_serviceInstanceName = &sComponentState_serviceInstanceName
-var ComponentState_serviceSpec = &sComponentState_serviceSpec
-var ComponentState_templateFile = &sComponentState_templateFile
-
-var ComponentSummary = &sComponentSummary
-var ComponentSummary_name = &sComponentSummary_name
-var ComponentSummary_arn = &sComponentSummary_arn
-var ComponentSummary_environmentName = &sComponentSummary_environmentName
-var ComponentSummary_serviceName = &sComponentSummary_serviceName
-var ComponentSummary_serviceInstanceName = &sComponentSummary_serviceInstanceName
-var ComponentSummary_createdAt = &sComponentSummary_createdAt
-var ComponentSummary_lastModifiedAt = &sComponentSummary_lastModifiedAt
-var ComponentSummary_lastDeploymentAttemptedAt = &sComponentSummary_lastDeploymentAttemptedAt
-var ComponentSummary_lastDeploymentSucceededAt = &sComponentSummary_lastDeploymentSucceededAt
-var ComponentSummary_deploymentStatus = &sComponentSummary_deploymentStatus
-var ComponentSummary_deploymentStatusMessage = &sComponentSummary_deploymentStatusMessage
-var ComponentSummary_lastAttemptedDeploymentId = &sComponentSummary_lastAttemptedDeploymentId
-var ComponentSummary_lastSucceededDeploymentId = &sComponentSummary_lastSucceededDeploymentId
-
-var _ComponentSummaryList = &s_ComponentSummaryList
-var _ComponentSummaryList_member = &s_ComponentSummaryList_member
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-
-var CountsSummary = &sCountsSummary
-var CountsSummary_components = &sCountsSummary_components
-var CountsSummary_environments = &sCountsSummary_environments
-var CountsSummary_environmentTemplates = &sCountsSummary_environmentTemplates
-var CountsSummary_serviceInstances = &sCountsSummary_serviceInstances
-var CountsSummary_services = &sCountsSummary_services
-var CountsSummary_serviceTemplates = &sCountsSummary_serviceTemplates
-var CountsSummary_pipelines = &sCountsSummary_pipelines
-
-var Deployment = &sDeployment
-var Deployment_id = &sDeployment_id
-var Deployment_arn = &sDeployment_arn
-var Deployment_targetArn = &sDeployment_targetArn
-var Deployment_targetResourceCreatedAt = &sDeployment_targetResourceCreatedAt
-var Deployment_targetResourceType = &sDeployment_targetResourceType
-var Deployment_environmentName = &sDeployment_environmentName
-var Deployment_serviceName = &sDeployment_serviceName
-var Deployment_serviceInstanceName = &sDeployment_serviceInstanceName
-var Deployment_componentName = &sDeployment_componentName
-var Deployment_deploymentStatus = &sDeployment_deploymentStatus
-var Deployment_deploymentStatusMessage = &sDeployment_deploymentStatusMessage
-var Deployment_createdAt = &sDeployment_createdAt
-var Deployment_lastModifiedAt = &sDeployment_lastModifiedAt
-var Deployment_completedAt = &sDeployment_completedAt
-var Deployment_lastAttemptedDeploymentId = &sDeployment_lastAttemptedDeploymentId
-var Deployment_lastSucceededDeploymentId = &sDeployment_lastSucceededDeploymentId
-var Deployment_initialState = &sDeployment_initialState
-var Deployment_targetState = &sDeployment_targetState
-
-var _DeploymentArn = &s_DeploymentArn
-
-var _DeploymentId = &s_DeploymentId
-
-var DeploymentState = &sDeploymentState
-var DeploymentState_serviceInstance = &sDeploymentState_serviceInstance
-var DeploymentState_environment = &sDeploymentState_environment
-var DeploymentState_servicePipeline = &sDeploymentState_servicePipeline
-var DeploymentState_component = &sDeploymentState_component
-
-var _DeploymentStatus = &s_DeploymentStatus
-
-var DeploymentSummary = &sDeploymentSummary
-var DeploymentSummary_id = &sDeploymentSummary_id
-var DeploymentSummary_arn = &sDeploymentSummary_arn
-var DeploymentSummary_targetArn = &sDeploymentSummary_targetArn
-var DeploymentSummary_targetResourceCreatedAt = &sDeploymentSummary_targetResourceCreatedAt
-var DeploymentSummary_targetResourceType = &sDeploymentSummary_targetResourceType
-var DeploymentSummary_createdAt = &sDeploymentSummary_createdAt
-var DeploymentSummary_lastModifiedAt = &sDeploymentSummary_lastModifiedAt
-var DeploymentSummary_completedAt = &sDeploymentSummary_completedAt
-var DeploymentSummary_environmentName = &sDeploymentSummary_environmentName
-var DeploymentSummary_serviceName = &sDeploymentSummary_serviceName
-var DeploymentSummary_serviceInstanceName = &sDeploymentSummary_serviceInstanceName
-var DeploymentSummary_componentName = &sDeploymentSummary_componentName
-var DeploymentSummary_lastAttemptedDeploymentId = &sDeploymentSummary_lastAttemptedDeploymentId
-var DeploymentSummary_lastSucceededDeploymentId = &sDeploymentSummary_lastSucceededDeploymentId
-var DeploymentSummary_deploymentStatus = &sDeploymentSummary_deploymentStatus
-
-var _DeploymentSummaryList = &s_DeploymentSummaryList
-var _DeploymentSummaryList_member = &s_DeploymentSummaryList_member
-
-var _DeploymentTargetResourceType = &s_DeploymentTargetResourceType
-
-var _DeploymentUpdateType = &s_DeploymentUpdateType
-
-var _Description = &s_Description
-
-var _DisplayName = &s_DisplayName
-
-var _EmptyNextToken = &s_EmptyNextToken
-
-var Environment = &sEnvironment
-var Environment_name = &sEnvironment_name
-var Environment_description = &sEnvironment_description
-var Environment_createdAt = &sEnvironment_createdAt
-var Environment_lastDeploymentAttemptedAt = &sEnvironment_lastDeploymentAttemptedAt
-var Environment_lastDeploymentSucceededAt = &sEnvironment_lastDeploymentSucceededAt
-var Environment_arn = &sEnvironment_arn
-var Environment_templateName = &sEnvironment_templateName
-var Environment_templateMajorVersion = &sEnvironment_templateMajorVersion
-var Environment_templateMinorVersion = &sEnvironment_templateMinorVersion
-var Environment_deploymentStatus = &sEnvironment_deploymentStatus
-var Environment_deploymentStatusMessage = &sEnvironment_deploymentStatusMessage
-var Environment_protonServiceRoleArn = &sEnvironment_protonServiceRoleArn
-var Environment_environmentAccountConnectionId = &sEnvironment_environmentAccountConnectionId
-var Environment_environmentAccountId = &sEnvironment_environmentAccountId
-var Environment_spec = &sEnvironment_spec
-var Environment_provisioning = &sEnvironment_provisioning
-var Environment_provisioningRepository = &sEnvironment_provisioningRepository
-var Environment_componentRoleArn = &sEnvironment_componentRoleArn
-var Environment_codebuildRoleArn = &sEnvironment_codebuildRoleArn
-var Environment_lastAttemptedDeploymentId = &sEnvironment_lastAttemptedDeploymentId
-var Environment_lastSucceededDeploymentId = &sEnvironment_lastSucceededDeploymentId
-
-var EnvironmentAccountConnection = &sEnvironmentAccountConnection
-var EnvironmentAccountConnection_id = &sEnvironmentAccountConnection_id
-var EnvironmentAccountConnection_arn = &sEnvironmentAccountConnection_arn
-var EnvironmentAccountConnection_managementAccountId = &sEnvironmentAccountConnection_managementAccountId
-var EnvironmentAccountConnection_environmentAccountId = &sEnvironmentAccountConnection_environmentAccountId
-var EnvironmentAccountConnection_roleArn = &sEnvironmentAccountConnection_roleArn
-var EnvironmentAccountConnection_environmentName = &sEnvironmentAccountConnection_environmentName
-var EnvironmentAccountConnection_requestedAt = &sEnvironmentAccountConnection_requestedAt
-var EnvironmentAccountConnection_lastModifiedAt = &sEnvironmentAccountConnection_lastModifiedAt
-var EnvironmentAccountConnection_status = &sEnvironmentAccountConnection_status
-var EnvironmentAccountConnection_componentRoleArn = &sEnvironmentAccountConnection_componentRoleArn
-var EnvironmentAccountConnection_codebuildRoleArn = &sEnvironmentAccountConnection_codebuildRoleArn
-
-var _EnvironmentAccountConnectionArn = &s_EnvironmentAccountConnectionArn
-
-var _EnvironmentAccountConnectionId = &s_EnvironmentAccountConnectionId
-
-var _EnvironmentAccountConnectionRequesterAccountType = &s_EnvironmentAccountConnectionRequesterAccountType
-
-var _EnvironmentAccountConnectionStatus = &s_EnvironmentAccountConnectionStatus
-
-var _EnvironmentAccountConnectionStatusList = &s_EnvironmentAccountConnectionStatusList
-var _EnvironmentAccountConnectionStatusList_member = &s_EnvironmentAccountConnectionStatusList_member
-
-var EnvironmentAccountConnectionSummary = &sEnvironmentAccountConnectionSummary
-var EnvironmentAccountConnectionSummary_id = &sEnvironmentAccountConnectionSummary_id
-var EnvironmentAccountConnectionSummary_arn = &sEnvironmentAccountConnectionSummary_arn
-var EnvironmentAccountConnectionSummary_managementAccountId = &sEnvironmentAccountConnectionSummary_managementAccountId
-var EnvironmentAccountConnectionSummary_environmentAccountId = &sEnvironmentAccountConnectionSummary_environmentAccountId
-var EnvironmentAccountConnectionSummary_roleArn = &sEnvironmentAccountConnectionSummary_roleArn
-var EnvironmentAccountConnectionSummary_environmentName = &sEnvironmentAccountConnectionSummary_environmentName
-var EnvironmentAccountConnectionSummary_requestedAt = &sEnvironmentAccountConnectionSummary_requestedAt
-var EnvironmentAccountConnectionSummary_lastModifiedAt = &sEnvironmentAccountConnectionSummary_lastModifiedAt
-var EnvironmentAccountConnectionSummary_status = &sEnvironmentAccountConnectionSummary_status
-var EnvironmentAccountConnectionSummary_componentRoleArn = &sEnvironmentAccountConnectionSummary_componentRoleArn
-
-var _EnvironmentAccountConnectionSummaryList = &s_EnvironmentAccountConnectionSummaryList
-var _EnvironmentAccountConnectionSummaryList_member = &s_EnvironmentAccountConnectionSummaryList_member
-
-var _EnvironmentArn = &s_EnvironmentArn
-
-var EnvironmentState = &sEnvironmentState
-var EnvironmentState_spec = &sEnvironmentState_spec
-var EnvironmentState_templateName = &sEnvironmentState_templateName
-var EnvironmentState_templateMajorVersion = &sEnvironmentState_templateMajorVersion
-var EnvironmentState_templateMinorVersion = &sEnvironmentState_templateMinorVersion
-
-var EnvironmentSummary = &sEnvironmentSummary
-var EnvironmentSummary_name = &sEnvironmentSummary_name
-var EnvironmentSummary_description = &sEnvironmentSummary_description
-var EnvironmentSummary_createdAt = &sEnvironmentSummary_createdAt
-var EnvironmentSummary_lastDeploymentAttemptedAt = &sEnvironmentSummary_lastDeploymentAttemptedAt
-var EnvironmentSummary_lastDeploymentSucceededAt = &sEnvironmentSummary_lastDeploymentSucceededAt
-var EnvironmentSummary_arn = &sEnvironmentSummary_arn
-var EnvironmentSummary_templateName = &sEnvironmentSummary_templateName
-var EnvironmentSummary_templateMajorVersion = &sEnvironmentSummary_templateMajorVersion
-var EnvironmentSummary_templateMinorVersion = &sEnvironmentSummary_templateMinorVersion
-var EnvironmentSummary_deploymentStatus = &sEnvironmentSummary_deploymentStatus
-var EnvironmentSummary_deploymentStatusMessage = &sEnvironmentSummary_deploymentStatusMessage
-var EnvironmentSummary_protonServiceRoleArn = &sEnvironmentSummary_protonServiceRoleArn
-var EnvironmentSummary_environmentAccountConnectionId = &sEnvironmentSummary_environmentAccountConnectionId
-var EnvironmentSummary_environmentAccountId = &sEnvironmentSummary_environmentAccountId
-var EnvironmentSummary_provisioning = &sEnvironmentSummary_provisioning
-var EnvironmentSummary_componentRoleArn = &sEnvironmentSummary_componentRoleArn
-var EnvironmentSummary_lastAttemptedDeploymentId = &sEnvironmentSummary_lastAttemptedDeploymentId
-var EnvironmentSummary_lastSucceededDeploymentId = &sEnvironmentSummary_lastSucceededDeploymentId
-
-var _EnvironmentSummaryList = &s_EnvironmentSummaryList
-var _EnvironmentSummaryList_member = &s_EnvironmentSummaryList_member
-
-var EnvironmentTemplate = &sEnvironmentTemplate
-var EnvironmentTemplate_name = &sEnvironmentTemplate_name
-var EnvironmentTemplate_arn = &sEnvironmentTemplate_arn
-var EnvironmentTemplate_createdAt = &sEnvironmentTemplate_createdAt
-var EnvironmentTemplate_lastModifiedAt = &sEnvironmentTemplate_lastModifiedAt
-var EnvironmentTemplate_displayName = &sEnvironmentTemplate_displayName
-var EnvironmentTemplate_description = &sEnvironmentTemplate_description
-var EnvironmentTemplate_recommendedVersion = &sEnvironmentTemplate_recommendedVersion
-var EnvironmentTemplate_encryptionKey = &sEnvironmentTemplate_encryptionKey
-var EnvironmentTemplate_provisioning = &sEnvironmentTemplate_provisioning
-
-var _EnvironmentTemplateArn = &s_EnvironmentTemplateArn
-
-var EnvironmentTemplateFilter = &sEnvironmentTemplateFilter
-var EnvironmentTemplateFilter_templateName = &sEnvironmentTemplateFilter_templateName
-var EnvironmentTemplateFilter_majorVersion = &sEnvironmentTemplateFilter_majorVersion
-
-var _EnvironmentTemplateFilterList = &s_EnvironmentTemplateFilterList
-var _EnvironmentTemplateFilterList_member = &s_EnvironmentTemplateFilterList_member
-
-var EnvironmentTemplateSummary = &sEnvironmentTemplateSummary
-var EnvironmentTemplateSummary_name = &sEnvironmentTemplateSummary_name
-var EnvironmentTemplateSummary_arn = &sEnvironmentTemplateSummary_arn
-var EnvironmentTemplateSummary_createdAt = &sEnvironmentTemplateSummary_createdAt
-var EnvironmentTemplateSummary_lastModifiedAt = &sEnvironmentTemplateSummary_lastModifiedAt
-var EnvironmentTemplateSummary_displayName = &sEnvironmentTemplateSummary_displayName
-var EnvironmentTemplateSummary_description = &sEnvironmentTemplateSummary_description
-var EnvironmentTemplateSummary_recommendedVersion = &sEnvironmentTemplateSummary_recommendedVersion
-var EnvironmentTemplateSummary_provisioning = &sEnvironmentTemplateSummary_provisioning
-
-var _EnvironmentTemplateSummaryList = &s_EnvironmentTemplateSummaryList
-var _EnvironmentTemplateSummaryList_member = &s_EnvironmentTemplateSummaryList_member
-
-var EnvironmentTemplateVersion = &sEnvironmentTemplateVersion
-var EnvironmentTemplateVersion_templateName = &sEnvironmentTemplateVersion_templateName
-var EnvironmentTemplateVersion_majorVersion = &sEnvironmentTemplateVersion_majorVersion
-var EnvironmentTemplateVersion_minorVersion = &sEnvironmentTemplateVersion_minorVersion
-var EnvironmentTemplateVersion_recommendedMinorVersion = &sEnvironmentTemplateVersion_recommendedMinorVersion
-var EnvironmentTemplateVersion_status = &sEnvironmentTemplateVersion_status
-var EnvironmentTemplateVersion_statusMessage = &sEnvironmentTemplateVersion_statusMessage
-var EnvironmentTemplateVersion_description = &sEnvironmentTemplateVersion_description
-var EnvironmentTemplateVersion_arn = &sEnvironmentTemplateVersion_arn
-var EnvironmentTemplateVersion_createdAt = &sEnvironmentTemplateVersion_createdAt
-var EnvironmentTemplateVersion_lastModifiedAt = &sEnvironmentTemplateVersion_lastModifiedAt
-var EnvironmentTemplateVersion_schema = &sEnvironmentTemplateVersion_schema
-
-var _EnvironmentTemplateVersionArn = &s_EnvironmentTemplateVersionArn
-
-var EnvironmentTemplateVersionSummary = &sEnvironmentTemplateVersionSummary
-var EnvironmentTemplateVersionSummary_templateName = &sEnvironmentTemplateVersionSummary_templateName
-var EnvironmentTemplateVersionSummary_majorVersion = &sEnvironmentTemplateVersionSummary_majorVersion
-var EnvironmentTemplateVersionSummary_minorVersion = &sEnvironmentTemplateVersionSummary_minorVersion
-var EnvironmentTemplateVersionSummary_recommendedMinorVersion = &sEnvironmentTemplateVersionSummary_recommendedMinorVersion
-var EnvironmentTemplateVersionSummary_status = &sEnvironmentTemplateVersionSummary_status
-var EnvironmentTemplateVersionSummary_statusMessage = &sEnvironmentTemplateVersionSummary_statusMessage
-var EnvironmentTemplateVersionSummary_description = &sEnvironmentTemplateVersionSummary_description
-var EnvironmentTemplateVersionSummary_arn = &sEnvironmentTemplateVersionSummary_arn
-var EnvironmentTemplateVersionSummary_createdAt = &sEnvironmentTemplateVersionSummary_createdAt
-var EnvironmentTemplateVersionSummary_lastModifiedAt = &sEnvironmentTemplateVersionSummary_lastModifiedAt
-
-var _EnvironmentTemplateVersionSummaryList = &s_EnvironmentTemplateVersionSummaryList
-var _EnvironmentTemplateVersionSummaryList_member = &s_EnvironmentTemplateVersionSummaryList_member
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _FullTemplateVersionNumber = &s_FullTemplateVersionNumber
-
-var _GitBranchName = &s_GitBranchName
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _LatestSyncBlockers = &s_LatestSyncBlockers
-var _LatestSyncBlockers_member = &s_LatestSyncBlockers_member
-
-var ListServiceInstancesFilter = &sListServiceInstancesFilter
-var ListServiceInstancesFilter_key = &sListServiceInstancesFilter_key
-var ListServiceInstancesFilter_value = &sListServiceInstancesFilter_value
-
-var _ListServiceInstancesFilterBy = &s_ListServiceInstancesFilterBy
-
-var _ListServiceInstancesFilterList = &s_ListServiceInstancesFilterList
-var _ListServiceInstancesFilterList_member = &s_ListServiceInstancesFilterList_member
-
-var _ListServiceInstancesFilterValue = &s_ListServiceInstancesFilterValue
-
-var _ListServiceInstancesSortBy = &s_ListServiceInstancesSortBy
-
-var _MaxPageResults = &s_MaxPageResults
-
-var _NextToken = &s_NextToken
-
-var _OpsFilePath = &s_OpsFilePath
-
-var Output = &sOutput
-var Output_key = &sOutput_key
-var Output_valueString = &sOutput_valueString
-
-var _OutputKey = &s_OutputKey
-
-var _OutputsList = &s_OutputsList
-var _OutputsList_member = &s_OutputsList_member
-
-var _OutputValueString = &s_OutputValueString
-
-var ProvisionedResource = &sProvisionedResource
-var ProvisionedResource_name = &sProvisionedResource_name
-var ProvisionedResource_identifier = &sProvisionedResource_identifier
-var ProvisionedResource_provisioningEngine = &sProvisionedResource_provisioningEngine
-
-var _ProvisionedResourceEngine = &s_ProvisionedResourceEngine
-
-var _ProvisionedResourceIdentifier = &s_ProvisionedResourceIdentifier
-
-var _ProvisionedResourceList = &s_ProvisionedResourceList
-var _ProvisionedResourceList_member = &s_ProvisionedResourceList_member
-
-var _ProvisionedResourceName = &s_ProvisionedResourceName
-
-var _Provisioning = &s_Provisioning
-
-var Repository = &sRepository
-var Repository_arn = &sRepository_arn
-var Repository_provider = &sRepository_provider
-var Repository_name = &sRepository_name
-var Repository_connectionArn = &sRepository_connectionArn
-var Repository_encryptionKey = &sRepository_encryptionKey
-
-var _RepositoryArn = &s_RepositoryArn
-
-var RepositoryBranch = &sRepositoryBranch
-var RepositoryBranch_arn = &sRepositoryBranch_arn
-var RepositoryBranch_provider = &sRepositoryBranch_provider
-var RepositoryBranch_name = &sRepositoryBranch_name
-var RepositoryBranch_branch = &sRepositoryBranch_branch
-
-var RepositoryBranchInput = &sRepositoryBranchInput
-var RepositoryBranchInput_provider = &sRepositoryBranchInput_provider
-var RepositoryBranchInput_name = &sRepositoryBranchInput_name
-var RepositoryBranchInput_branch = &sRepositoryBranchInput_branch
-
-var _RepositoryId = &s_RepositoryId
-
-var _RepositoryName = &s_RepositoryName
-
-var _RepositoryProvider = &s_RepositoryProvider
-
-var RepositorySummary = &sRepositorySummary
-var RepositorySummary_arn = &sRepositorySummary_arn
-var RepositorySummary_provider = &sRepositorySummary_provider
-var RepositorySummary_name = &sRepositorySummary_name
-var RepositorySummary_connectionArn = &sRepositorySummary_connectionArn
-
-var _RepositorySummaryList = &s_RepositorySummaryList
-var _RepositorySummaryList_member = &s_RepositorySummaryList_member
-
-var RepositorySyncAttempt = &sRepositorySyncAttempt
-var RepositorySyncAttempt_startedAt = &sRepositorySyncAttempt_startedAt
-var RepositorySyncAttempt_status = &sRepositorySyncAttempt_status
-var RepositorySyncAttempt_events = &sRepositorySyncAttempt_events
-
-var RepositorySyncDefinition = &sRepositorySyncDefinition
-var RepositorySyncDefinition_target = &sRepositorySyncDefinition_target
-var RepositorySyncDefinition_parent = &sRepositorySyncDefinition_parent
-var RepositorySyncDefinition_branch = &sRepositorySyncDefinition_branch
-var RepositorySyncDefinition_directory = &sRepositorySyncDefinition_directory
-
-var _RepositorySyncDefinitionList = &s_RepositorySyncDefinitionList
-var _RepositorySyncDefinitionList_member = &s_RepositorySyncDefinitionList_member
-
-var RepositorySyncEvent = &sRepositorySyncEvent
-var RepositorySyncEvent_type = &sRepositorySyncEvent_type
-var RepositorySyncEvent_externalId = &sRepositorySyncEvent_externalId
-var RepositorySyncEvent_time = &sRepositorySyncEvent_time
-var RepositorySyncEvent_event = &sRepositorySyncEvent_event
-
-var _RepositorySyncEvents = &s_RepositorySyncEvents
-var _RepositorySyncEvents_member = &s_RepositorySyncEvents_member
-
-var _RepositorySyncStatus = &s_RepositorySyncStatus
-
-var ResourceCountsSummary = &sResourceCountsSummary
-var ResourceCountsSummary_total = &sResourceCountsSummary_total
-var ResourceCountsSummary_failed = &sResourceCountsSummary_failed
-var ResourceCountsSummary_upToDate = &sResourceCountsSummary_upToDate
-var ResourceCountsSummary_behindMajor = &sResourceCountsSummary_behindMajor
-var ResourceCountsSummary_behindMinor = &sResourceCountsSummary_behindMinor
-
-var _ResourceDeploymentStatus = &s_ResourceDeploymentStatus
-
-var _ResourceName = &s_ResourceName
-
-var _ResourceNameOrEmpty = &s_ResourceNameOrEmpty
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-
-var ResourceSyncAttempt = &sResourceSyncAttempt
-var ResourceSyncAttempt_initialRevision = &sResourceSyncAttempt_initialRevision
-var ResourceSyncAttempt_targetRevision = &sResourceSyncAttempt_targetRevision
-var ResourceSyncAttempt_target = &sResourceSyncAttempt_target
-var ResourceSyncAttempt_startedAt = &sResourceSyncAttempt_startedAt
-var ResourceSyncAttempt_status = &sResourceSyncAttempt_status
-var ResourceSyncAttempt_events = &sResourceSyncAttempt_events
-
-var ResourceSyncEvent = &sResourceSyncEvent
-var ResourceSyncEvent_type = &sResourceSyncEvent_type
-var ResourceSyncEvent_externalId = &sResourceSyncEvent_externalId
-var ResourceSyncEvent_time = &sResourceSyncEvent_time
-var ResourceSyncEvent_event = &sResourceSyncEvent_event
-
-var _ResourceSyncEvents = &s_ResourceSyncEvents
-var _ResourceSyncEvents_member = &s_ResourceSyncEvents_member
-
-var _ResourceSyncStatus = &s_ResourceSyncStatus
-
-var Revision = &sRevision
-var Revision_repositoryName = &sRevision_repositoryName
-var Revision_repositoryProvider = &sRevision_repositoryProvider
-var Revision_sha = &sRevision_sha
-var Revision_directory = &sRevision_directory
-var Revision_branch = &sRevision_branch
-
-var _RoleArn = &s_RoleArn
-
-var _RoleArnOrEmptyString = &s_RoleArnOrEmptyString
-
-var _S3Bucket = &s_S3Bucket
-
-var _S3Key = &s_S3Key
-
-var S3ObjectSource = &sS3ObjectSource
-var S3ObjectSource_bucket = &sS3ObjectSource_bucket
-var S3ObjectSource_key = &sS3ObjectSource_key
-
-var Service = &sService
-var Service_name = &sService_name
-var Service_description = &sService_description
-var Service_arn = &sService_arn
-var Service_templateName = &sService_templateName
-var Service_createdAt = &sService_createdAt
-var Service_lastModifiedAt = &sService_lastModifiedAt
-var Service_status = &sService_status
-var Service_statusMessage = &sService_statusMessage
-var Service_spec = &sService_spec
-var Service_pipeline = &sService_pipeline
-var Service_repositoryConnectionArn = &sService_repositoryConnectionArn
-var Service_repositoryId = &sService_repositoryId
-var Service_branchName = &sService_branchName
-
-var _ServiceArn = &s_ServiceArn
-
-var ServiceInstance = &sServiceInstance
-var ServiceInstance_name = &sServiceInstance_name
-var ServiceInstance_arn = &sServiceInstance_arn
-var ServiceInstance_createdAt = &sServiceInstance_createdAt
-var ServiceInstance_lastDeploymentAttemptedAt = &sServiceInstance_lastDeploymentAttemptedAt
-var ServiceInstance_lastDeploymentSucceededAt = &sServiceInstance_lastDeploymentSucceededAt
-var ServiceInstance_serviceName = &sServiceInstance_serviceName
-var ServiceInstance_environmentName = &sServiceInstance_environmentName
-var ServiceInstance_templateName = &sServiceInstance_templateName
-var ServiceInstance_templateMajorVersion = &sServiceInstance_templateMajorVersion
-var ServiceInstance_templateMinorVersion = &sServiceInstance_templateMinorVersion
-var ServiceInstance_deploymentStatus = &sServiceInstance_deploymentStatus
-var ServiceInstance_deploymentStatusMessage = &sServiceInstance_deploymentStatusMessage
-var ServiceInstance_spec = &sServiceInstance_spec
-var ServiceInstance_lastClientRequestToken = &sServiceInstance_lastClientRequestToken
-var ServiceInstance_lastAttemptedDeploymentId = &sServiceInstance_lastAttemptedDeploymentId
-var ServiceInstance_lastSucceededDeploymentId = &sServiceInstance_lastSucceededDeploymentId
-
-var _ServiceInstanceArn = &s_ServiceInstanceArn
-
-var ServiceInstanceState = &sServiceInstanceState
-var ServiceInstanceState_spec = &sServiceInstanceState_spec
-var ServiceInstanceState_templateName = &sServiceInstanceState_templateName
-var ServiceInstanceState_templateMajorVersion = &sServiceInstanceState_templateMajorVersion
-var ServiceInstanceState_templateMinorVersion = &sServiceInstanceState_templateMinorVersion
-var ServiceInstanceState_lastSuccessfulComponentDeploymentIds = &sServiceInstanceState_lastSuccessfulComponentDeploymentIds
-var ServiceInstanceState_lastSuccessfulEnvironmentDeploymentId = &sServiceInstanceState_lastSuccessfulEnvironmentDeploymentId
-var ServiceInstanceState_lastSuccessfulServicePipelineDeploymentId = &sServiceInstanceState_lastSuccessfulServicePipelineDeploymentId
-
-var ServiceInstanceSummary = &sServiceInstanceSummary
-var ServiceInstanceSummary_name = &sServiceInstanceSummary_name
-var ServiceInstanceSummary_arn = &sServiceInstanceSummary_arn
-var ServiceInstanceSummary_createdAt = &sServiceInstanceSummary_createdAt
-var ServiceInstanceSummary_lastDeploymentAttemptedAt = &sServiceInstanceSummary_lastDeploymentAttemptedAt
-var ServiceInstanceSummary_lastDeploymentSucceededAt = &sServiceInstanceSummary_lastDeploymentSucceededAt
-var ServiceInstanceSummary_serviceName = &sServiceInstanceSummary_serviceName
-var ServiceInstanceSummary_environmentName = &sServiceInstanceSummary_environmentName
-var ServiceInstanceSummary_templateName = &sServiceInstanceSummary_templateName
-var ServiceInstanceSummary_templateMajorVersion = &sServiceInstanceSummary_templateMajorVersion
-var ServiceInstanceSummary_templateMinorVersion = &sServiceInstanceSummary_templateMinorVersion
-var ServiceInstanceSummary_deploymentStatus = &sServiceInstanceSummary_deploymentStatus
-var ServiceInstanceSummary_deploymentStatusMessage = &sServiceInstanceSummary_deploymentStatusMessage
-var ServiceInstanceSummary_lastAttemptedDeploymentId = &sServiceInstanceSummary_lastAttemptedDeploymentId
-var ServiceInstanceSummary_lastSucceededDeploymentId = &sServiceInstanceSummary_lastSucceededDeploymentId
-
-var _ServiceInstanceSummaryList = &s_ServiceInstanceSummaryList
-var _ServiceInstanceSummaryList_member = &s_ServiceInstanceSummaryList_member
-
-var ServicePipeline = &sServicePipeline
-var ServicePipeline_arn = &sServicePipeline_arn
-var ServicePipeline_createdAt = &sServicePipeline_createdAt
-var ServicePipeline_lastDeploymentAttemptedAt = &sServicePipeline_lastDeploymentAttemptedAt
-var ServicePipeline_lastDeploymentSucceededAt = &sServicePipeline_lastDeploymentSucceededAt
-var ServicePipeline_templateName = &sServicePipeline_templateName
-var ServicePipeline_templateMajorVersion = &sServicePipeline_templateMajorVersion
-var ServicePipeline_templateMinorVersion = &sServicePipeline_templateMinorVersion
-var ServicePipeline_deploymentStatus = &sServicePipeline_deploymentStatus
-var ServicePipeline_deploymentStatusMessage = &sServicePipeline_deploymentStatusMessage
-var ServicePipeline_spec = &sServicePipeline_spec
-var ServicePipeline_lastAttemptedDeploymentId = &sServicePipeline_lastAttemptedDeploymentId
-var ServicePipeline_lastSucceededDeploymentId = &sServicePipeline_lastSucceededDeploymentId
-
-var ServicePipelineState = &sServicePipelineState
-var ServicePipelineState_spec = &sServicePipelineState_spec
-var ServicePipelineState_templateName = &sServicePipelineState_templateName
-var ServicePipelineState_templateMajorVersion = &sServicePipelineState_templateMajorVersion
-var ServicePipelineState_templateMinorVersion = &sServicePipelineState_templateMinorVersion
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-
-var _ServiceStatus = &s_ServiceStatus
-
-var ServiceSummary = &sServiceSummary
-var ServiceSummary_name = &sServiceSummary_name
-var ServiceSummary_description = &sServiceSummary_description
-var ServiceSummary_arn = &sServiceSummary_arn
-var ServiceSummary_templateName = &sServiceSummary_templateName
-var ServiceSummary_createdAt = &sServiceSummary_createdAt
-var ServiceSummary_lastModifiedAt = &sServiceSummary_lastModifiedAt
-var ServiceSummary_status = &sServiceSummary_status
-var ServiceSummary_statusMessage = &sServiceSummary_statusMessage
-
-var _ServiceSummaryList = &s_ServiceSummaryList
-var _ServiceSummaryList_member = &s_ServiceSummaryList_member
-
-var ServiceSyncBlockerSummary = &sServiceSyncBlockerSummary
-var ServiceSyncBlockerSummary_serviceName = &sServiceSyncBlockerSummary_serviceName
-var ServiceSyncBlockerSummary_serviceInstanceName = &sServiceSyncBlockerSummary_serviceInstanceName
-var ServiceSyncBlockerSummary_latestBlockers = &sServiceSyncBlockerSummary_latestBlockers
-
-var ServiceSyncConfig = &sServiceSyncConfig
-var ServiceSyncConfig_serviceName = &sServiceSyncConfig_serviceName
-var ServiceSyncConfig_repositoryProvider = &sServiceSyncConfig_repositoryProvider
-var ServiceSyncConfig_repositoryName = &sServiceSyncConfig_repositoryName
-var ServiceSyncConfig_branch = &sServiceSyncConfig_branch
-var ServiceSyncConfig_filePath = &sServiceSyncConfig_filePath
-
-var ServiceTemplate = &sServiceTemplate
-var ServiceTemplate_name = &sServiceTemplate_name
-var ServiceTemplate_arn = &sServiceTemplate_arn
-var ServiceTemplate_createdAt = &sServiceTemplate_createdAt
-var ServiceTemplate_lastModifiedAt = &sServiceTemplate_lastModifiedAt
-var ServiceTemplate_displayName = &sServiceTemplate_displayName
-var ServiceTemplate_description = &sServiceTemplate_description
-var ServiceTemplate_recommendedVersion = &sServiceTemplate_recommendedVersion
-var ServiceTemplate_encryptionKey = &sServiceTemplate_encryptionKey
-var ServiceTemplate_pipelineProvisioning = &sServiceTemplate_pipelineProvisioning
-
-var _ServiceTemplateArn = &s_ServiceTemplateArn
-
-var ServiceTemplateSummary = &sServiceTemplateSummary
-var ServiceTemplateSummary_name = &sServiceTemplateSummary_name
-var ServiceTemplateSummary_arn = &sServiceTemplateSummary_arn
-var ServiceTemplateSummary_createdAt = &sServiceTemplateSummary_createdAt
-var ServiceTemplateSummary_lastModifiedAt = &sServiceTemplateSummary_lastModifiedAt
-var ServiceTemplateSummary_displayName = &sServiceTemplateSummary_displayName
-var ServiceTemplateSummary_description = &sServiceTemplateSummary_description
-var ServiceTemplateSummary_recommendedVersion = &sServiceTemplateSummary_recommendedVersion
-var ServiceTemplateSummary_pipelineProvisioning = &sServiceTemplateSummary_pipelineProvisioning
-
-var _ServiceTemplateSummaryList = &s_ServiceTemplateSummaryList
-var _ServiceTemplateSummaryList_member = &s_ServiceTemplateSummaryList_member
-
-var _ServiceTemplateSupportedComponentSourceInputList = &s_ServiceTemplateSupportedComponentSourceInputList
-var _ServiceTemplateSupportedComponentSourceInputList_member = &s_ServiceTemplateSupportedComponentSourceInputList_member
-
-var _ServiceTemplateSupportedComponentSourceType = &s_ServiceTemplateSupportedComponentSourceType
-
-var ServiceTemplateVersion = &sServiceTemplateVersion
-var ServiceTemplateVersion_templateName = &sServiceTemplateVersion_templateName
-var ServiceTemplateVersion_majorVersion = &sServiceTemplateVersion_majorVersion
-var ServiceTemplateVersion_minorVersion = &sServiceTemplateVersion_minorVersion
-var ServiceTemplateVersion_recommendedMinorVersion = &sServiceTemplateVersion_recommendedMinorVersion
-var ServiceTemplateVersion_status = &sServiceTemplateVersion_status
-var ServiceTemplateVersion_statusMessage = &sServiceTemplateVersion_statusMessage
-var ServiceTemplateVersion_description = &sServiceTemplateVersion_description
-var ServiceTemplateVersion_arn = &sServiceTemplateVersion_arn
-var ServiceTemplateVersion_createdAt = &sServiceTemplateVersion_createdAt
-var ServiceTemplateVersion_lastModifiedAt = &sServiceTemplateVersion_lastModifiedAt
-var ServiceTemplateVersion_compatibleEnvironmentTemplates = &sServiceTemplateVersion_compatibleEnvironmentTemplates
-var ServiceTemplateVersion_schema = &sServiceTemplateVersion_schema
-var ServiceTemplateVersion_supportedComponentSources = &sServiceTemplateVersion_supportedComponentSources
-
-var _ServiceTemplateVersionArn = &s_ServiceTemplateVersionArn
-
-var ServiceTemplateVersionSummary = &sServiceTemplateVersionSummary
-var ServiceTemplateVersionSummary_templateName = &sServiceTemplateVersionSummary_templateName
-var ServiceTemplateVersionSummary_majorVersion = &sServiceTemplateVersionSummary_majorVersion
-var ServiceTemplateVersionSummary_minorVersion = &sServiceTemplateVersionSummary_minorVersion
-var ServiceTemplateVersionSummary_recommendedMinorVersion = &sServiceTemplateVersionSummary_recommendedMinorVersion
-var ServiceTemplateVersionSummary_status = &sServiceTemplateVersionSummary_status
-var ServiceTemplateVersionSummary_statusMessage = &sServiceTemplateVersionSummary_statusMessage
-var ServiceTemplateVersionSummary_description = &sServiceTemplateVersionSummary_description
-var ServiceTemplateVersionSummary_arn = &sServiceTemplateVersionSummary_arn
-var ServiceTemplateVersionSummary_createdAt = &sServiceTemplateVersionSummary_createdAt
-var ServiceTemplateVersionSummary_lastModifiedAt = &sServiceTemplateVersionSummary_lastModifiedAt
-
-var _ServiceTemplateVersionSummaryList = &s_ServiceTemplateVersionSummaryList
-var _ServiceTemplateVersionSummaryList_member = &s_ServiceTemplateVersionSummaryList_member
-
-var _SHA = &s_SHA
-
-var _SortOrder = &s_SortOrder
-
-var _SpecContents = &s_SpecContents
-
-var _StatusMessage = &s_StatusMessage
-
-var _Subdirectory = &s_Subdirectory
-
-var SyncBlocker = &sSyncBlocker
-var SyncBlocker_id = &sSyncBlocker_id
-var SyncBlocker_type = &sSyncBlocker_type
-var SyncBlocker_status = &sSyncBlocker_status
-var SyncBlocker_createdReason = &sSyncBlocker_createdReason
-var SyncBlocker_createdAt = &sSyncBlocker_createdAt
-var SyncBlocker_contexts = &sSyncBlocker_contexts
-var SyncBlocker_resolvedReason = &sSyncBlocker_resolvedReason
-var SyncBlocker_resolvedAt = &sSyncBlocker_resolvedAt
-
-var SyncBlockerContext = &sSyncBlockerContext
-var SyncBlockerContext_key = &sSyncBlockerContext_key
-var SyncBlockerContext_value = &sSyncBlockerContext_value
-
-var _SyncBlockerContexts = &s_SyncBlockerContexts
-var _SyncBlockerContexts_member = &s_SyncBlockerContexts_member
-
-var _SyncType = &s_SyncType
-
-var Tag = &sTag
-var Tag_key = &sTag_key
-var Tag_value = &sTag_value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _TemplateFileContents = &s_TemplateFileContents
-
-var _TemplateManifestContents = &s_TemplateManifestContents
-
-var _TemplateSchema = &s_TemplateSchema
-
-var TemplateSyncConfig = &sTemplateSyncConfig
-var TemplateSyncConfig_templateName = &sTemplateSyncConfig_templateName
-var TemplateSyncConfig_templateType = &sTemplateSyncConfig_templateType
-var TemplateSyncConfig_repositoryProvider = &sTemplateSyncConfig_repositoryProvider
-var TemplateSyncConfig_repositoryName = &sTemplateSyncConfig_repositoryName
-var TemplateSyncConfig_branch = &sTemplateSyncConfig_branch
-var TemplateSyncConfig_subdirectory = &sTemplateSyncConfig_subdirectory
-
-var _TemplateType = &s_TemplateType
-
-var _TemplateVersionPart = &s_TemplateVersionPart
-
-var TemplateVersionSourceInput = &sTemplateVersionSourceInput
-var TemplateVersionSourceInput_s3 = &sTemplateVersionSourceInput_s3
-
-var _TemplateVersionStatus = &s_TemplateVersionStatus
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-
-var AcceptEnvironmentAccountConnectionInput = &sAcceptEnvironmentAccountConnectionInput
-var AcceptEnvironmentAccountConnectionInput_id = &sAcceptEnvironmentAccountConnectionInput_id
-
-var AcceptEnvironmentAccountConnectionOutput = &sAcceptEnvironmentAccountConnectionOutput
-var AcceptEnvironmentAccountConnectionOutput_environmentAccountConnection = &sAcceptEnvironmentAccountConnectionOutput_environmentAccountConnection
-
-var CancelComponentDeploymentInput = &sCancelComponentDeploymentInput
-var CancelComponentDeploymentInput_componentName = &sCancelComponentDeploymentInput_componentName
-
-var CancelComponentDeploymentOutput = &sCancelComponentDeploymentOutput
-var CancelComponentDeploymentOutput_component = &sCancelComponentDeploymentOutput_component
-
-var CancelEnvironmentDeploymentInput = &sCancelEnvironmentDeploymentInput
-var CancelEnvironmentDeploymentInput_environmentName = &sCancelEnvironmentDeploymentInput_environmentName
-
-var CancelEnvironmentDeploymentOutput = &sCancelEnvironmentDeploymentOutput
-var CancelEnvironmentDeploymentOutput_environment = &sCancelEnvironmentDeploymentOutput_environment
-
-var CancelServiceInstanceDeploymentInput = &sCancelServiceInstanceDeploymentInput
-var CancelServiceInstanceDeploymentInput_serviceInstanceName = &sCancelServiceInstanceDeploymentInput_serviceInstanceName
-var CancelServiceInstanceDeploymentInput_serviceName = &sCancelServiceInstanceDeploymentInput_serviceName
-
-var CancelServiceInstanceDeploymentOutput = &sCancelServiceInstanceDeploymentOutput
-var CancelServiceInstanceDeploymentOutput_serviceInstance = &sCancelServiceInstanceDeploymentOutput_serviceInstance
-
-var CancelServicePipelineDeploymentInput = &sCancelServicePipelineDeploymentInput
-var CancelServicePipelineDeploymentInput_serviceName = &sCancelServicePipelineDeploymentInput_serviceName
-
-var CancelServicePipelineDeploymentOutput = &sCancelServicePipelineDeploymentOutput
-var CancelServicePipelineDeploymentOutput_pipeline = &sCancelServicePipelineDeploymentOutput_pipeline
-
-var CreateComponentInput = &sCreateComponentInput
-var CreateComponentInput_name = &sCreateComponentInput_name
-var CreateComponentInput_description = &sCreateComponentInput_description
-var CreateComponentInput_serviceName = &sCreateComponentInput_serviceName
-var CreateComponentInput_serviceInstanceName = &sCreateComponentInput_serviceInstanceName
-var CreateComponentInput_environmentName = &sCreateComponentInput_environmentName
-var CreateComponentInput_templateFile = &sCreateComponentInput_templateFile
-var CreateComponentInput_manifest = &sCreateComponentInput_manifest
-var CreateComponentInput_serviceSpec = &sCreateComponentInput_serviceSpec
-var CreateComponentInput_tags = &sCreateComponentInput_tags
-var CreateComponentInput_clientToken = &sCreateComponentInput_clientToken
-
-var CreateComponentOutput = &sCreateComponentOutput
-var CreateComponentOutput_component = &sCreateComponentOutput_component
-
-var CreateEnvironmentAccountConnectionInput = &sCreateEnvironmentAccountConnectionInput
-var CreateEnvironmentAccountConnectionInput_clientToken = &sCreateEnvironmentAccountConnectionInput_clientToken
-var CreateEnvironmentAccountConnectionInput_managementAccountId = &sCreateEnvironmentAccountConnectionInput_managementAccountId
-var CreateEnvironmentAccountConnectionInput_roleArn = &sCreateEnvironmentAccountConnectionInput_roleArn
-var CreateEnvironmentAccountConnectionInput_environmentName = &sCreateEnvironmentAccountConnectionInput_environmentName
-var CreateEnvironmentAccountConnectionInput_tags = &sCreateEnvironmentAccountConnectionInput_tags
-var CreateEnvironmentAccountConnectionInput_componentRoleArn = &sCreateEnvironmentAccountConnectionInput_componentRoleArn
-var CreateEnvironmentAccountConnectionInput_codebuildRoleArn = &sCreateEnvironmentAccountConnectionInput_codebuildRoleArn
-
-var CreateEnvironmentAccountConnectionOutput = &sCreateEnvironmentAccountConnectionOutput
-var CreateEnvironmentAccountConnectionOutput_environmentAccountConnection = &sCreateEnvironmentAccountConnectionOutput_environmentAccountConnection
-
-var CreateEnvironmentInput = &sCreateEnvironmentInput
-var CreateEnvironmentInput_name = &sCreateEnvironmentInput_name
-var CreateEnvironmentInput_templateName = &sCreateEnvironmentInput_templateName
-var CreateEnvironmentInput_templateMajorVersion = &sCreateEnvironmentInput_templateMajorVersion
-var CreateEnvironmentInput_templateMinorVersion = &sCreateEnvironmentInput_templateMinorVersion
-var CreateEnvironmentInput_description = &sCreateEnvironmentInput_description
-var CreateEnvironmentInput_spec = &sCreateEnvironmentInput_spec
-var CreateEnvironmentInput_protonServiceRoleArn = &sCreateEnvironmentInput_protonServiceRoleArn
-var CreateEnvironmentInput_environmentAccountConnectionId = &sCreateEnvironmentInput_environmentAccountConnectionId
-var CreateEnvironmentInput_tags = &sCreateEnvironmentInput_tags
-var CreateEnvironmentInput_provisioningRepository = &sCreateEnvironmentInput_provisioningRepository
-var CreateEnvironmentInput_componentRoleArn = &sCreateEnvironmentInput_componentRoleArn
-var CreateEnvironmentInput_codebuildRoleArn = &sCreateEnvironmentInput_codebuildRoleArn
-
-var CreateEnvironmentOutput = &sCreateEnvironmentOutput
-var CreateEnvironmentOutput_environment = &sCreateEnvironmentOutput_environment
-
-var CreateEnvironmentTemplateInput = &sCreateEnvironmentTemplateInput
-var CreateEnvironmentTemplateInput_name = &sCreateEnvironmentTemplateInput_name
-var CreateEnvironmentTemplateInput_displayName = &sCreateEnvironmentTemplateInput_displayName
-var CreateEnvironmentTemplateInput_description = &sCreateEnvironmentTemplateInput_description
-var CreateEnvironmentTemplateInput_encryptionKey = &sCreateEnvironmentTemplateInput_encryptionKey
-var CreateEnvironmentTemplateInput_provisioning = &sCreateEnvironmentTemplateInput_provisioning
-var CreateEnvironmentTemplateInput_tags = &sCreateEnvironmentTemplateInput_tags
-
-var CreateEnvironmentTemplateOutput = &sCreateEnvironmentTemplateOutput
-var CreateEnvironmentTemplateOutput_environmentTemplate = &sCreateEnvironmentTemplateOutput_environmentTemplate
-
-var CreateEnvironmentTemplateVersionInput = &sCreateEnvironmentTemplateVersionInput
-var CreateEnvironmentTemplateVersionInput_clientToken = &sCreateEnvironmentTemplateVersionInput_clientToken
-var CreateEnvironmentTemplateVersionInput_templateName = &sCreateEnvironmentTemplateVersionInput_templateName
-var CreateEnvironmentTemplateVersionInput_description = &sCreateEnvironmentTemplateVersionInput_description
-var CreateEnvironmentTemplateVersionInput_majorVersion = &sCreateEnvironmentTemplateVersionInput_majorVersion
-var CreateEnvironmentTemplateVersionInput_source = &sCreateEnvironmentTemplateVersionInput_source
-var CreateEnvironmentTemplateVersionInput_tags = &sCreateEnvironmentTemplateVersionInput_tags
-
-var CreateEnvironmentTemplateVersionOutput = &sCreateEnvironmentTemplateVersionOutput
-var CreateEnvironmentTemplateVersionOutput_environmentTemplateVersion = &sCreateEnvironmentTemplateVersionOutput_environmentTemplateVersion
-
-var CreateRepositoryInput = &sCreateRepositoryInput
-var CreateRepositoryInput_provider = &sCreateRepositoryInput_provider
-var CreateRepositoryInput_name = &sCreateRepositoryInput_name
-var CreateRepositoryInput_connectionArn = &sCreateRepositoryInput_connectionArn
-var CreateRepositoryInput_encryptionKey = &sCreateRepositoryInput_encryptionKey
-var CreateRepositoryInput_tags = &sCreateRepositoryInput_tags
-
-var CreateRepositoryOutput = &sCreateRepositoryOutput
-var CreateRepositoryOutput_repository = &sCreateRepositoryOutput_repository
-
-var CreateServiceInput = &sCreateServiceInput
-var CreateServiceInput_name = &sCreateServiceInput_name
-var CreateServiceInput_description = &sCreateServiceInput_description
-var CreateServiceInput_templateName = &sCreateServiceInput_templateName
-var CreateServiceInput_templateMajorVersion = &sCreateServiceInput_templateMajorVersion
-var CreateServiceInput_templateMinorVersion = &sCreateServiceInput_templateMinorVersion
-var CreateServiceInput_spec = &sCreateServiceInput_spec
-var CreateServiceInput_repositoryConnectionArn = &sCreateServiceInput_repositoryConnectionArn
-var CreateServiceInput_repositoryId = &sCreateServiceInput_repositoryId
-var CreateServiceInput_branchName = &sCreateServiceInput_branchName
-var CreateServiceInput_tags = &sCreateServiceInput_tags
-
-var CreateServiceInstanceInput = &sCreateServiceInstanceInput
-var CreateServiceInstanceInput_name = &sCreateServiceInstanceInput_name
-var CreateServiceInstanceInput_serviceName = &sCreateServiceInstanceInput_serviceName
-var CreateServiceInstanceInput_spec = &sCreateServiceInstanceInput_spec
-var CreateServiceInstanceInput_templateMajorVersion = &sCreateServiceInstanceInput_templateMajorVersion
-var CreateServiceInstanceInput_templateMinorVersion = &sCreateServiceInstanceInput_templateMinorVersion
-var CreateServiceInstanceInput_tags = &sCreateServiceInstanceInput_tags
-var CreateServiceInstanceInput_clientToken = &sCreateServiceInstanceInput_clientToken
-
-var CreateServiceInstanceOutput = &sCreateServiceInstanceOutput
-var CreateServiceInstanceOutput_serviceInstance = &sCreateServiceInstanceOutput_serviceInstance
-
-var CreateServiceOutput = &sCreateServiceOutput
-var CreateServiceOutput_service = &sCreateServiceOutput_service
-
-var CreateServiceSyncConfigInput = &sCreateServiceSyncConfigInput
-var CreateServiceSyncConfigInput_serviceName = &sCreateServiceSyncConfigInput_serviceName
-var CreateServiceSyncConfigInput_repositoryProvider = &sCreateServiceSyncConfigInput_repositoryProvider
-var CreateServiceSyncConfigInput_repositoryName = &sCreateServiceSyncConfigInput_repositoryName
-var CreateServiceSyncConfigInput_branch = &sCreateServiceSyncConfigInput_branch
-var CreateServiceSyncConfigInput_filePath = &sCreateServiceSyncConfigInput_filePath
-
-var CreateServiceSyncConfigOutput = &sCreateServiceSyncConfigOutput
-var CreateServiceSyncConfigOutput_serviceSyncConfig = &sCreateServiceSyncConfigOutput_serviceSyncConfig
-
-var CreateServiceTemplateInput = &sCreateServiceTemplateInput
-var CreateServiceTemplateInput_name = &sCreateServiceTemplateInput_name
-var CreateServiceTemplateInput_displayName = &sCreateServiceTemplateInput_displayName
-var CreateServiceTemplateInput_description = &sCreateServiceTemplateInput_description
-var CreateServiceTemplateInput_encryptionKey = &sCreateServiceTemplateInput_encryptionKey
-var CreateServiceTemplateInput_pipelineProvisioning = &sCreateServiceTemplateInput_pipelineProvisioning
-var CreateServiceTemplateInput_tags = &sCreateServiceTemplateInput_tags
-
-var CreateServiceTemplateOutput = &sCreateServiceTemplateOutput
-var CreateServiceTemplateOutput_serviceTemplate = &sCreateServiceTemplateOutput_serviceTemplate
-
-var CreateServiceTemplateVersionInput = &sCreateServiceTemplateVersionInput
-var CreateServiceTemplateVersionInput_clientToken = &sCreateServiceTemplateVersionInput_clientToken
-var CreateServiceTemplateVersionInput_templateName = &sCreateServiceTemplateVersionInput_templateName
-var CreateServiceTemplateVersionInput_description = &sCreateServiceTemplateVersionInput_description
-var CreateServiceTemplateVersionInput_majorVersion = &sCreateServiceTemplateVersionInput_majorVersion
-var CreateServiceTemplateVersionInput_source = &sCreateServiceTemplateVersionInput_source
-var CreateServiceTemplateVersionInput_compatibleEnvironmentTemplates = &sCreateServiceTemplateVersionInput_compatibleEnvironmentTemplates
-var CreateServiceTemplateVersionInput_tags = &sCreateServiceTemplateVersionInput_tags
-var CreateServiceTemplateVersionInput_supportedComponentSources = &sCreateServiceTemplateVersionInput_supportedComponentSources
-
-var CreateServiceTemplateVersionOutput = &sCreateServiceTemplateVersionOutput
-var CreateServiceTemplateVersionOutput_serviceTemplateVersion = &sCreateServiceTemplateVersionOutput_serviceTemplateVersion
-
-var CreateTemplateSyncConfigInput = &sCreateTemplateSyncConfigInput
-var CreateTemplateSyncConfigInput_templateName = &sCreateTemplateSyncConfigInput_templateName
-var CreateTemplateSyncConfigInput_templateType = &sCreateTemplateSyncConfigInput_templateType
-var CreateTemplateSyncConfigInput_repositoryProvider = &sCreateTemplateSyncConfigInput_repositoryProvider
-var CreateTemplateSyncConfigInput_repositoryName = &sCreateTemplateSyncConfigInput_repositoryName
-var CreateTemplateSyncConfigInput_branch = &sCreateTemplateSyncConfigInput_branch
-var CreateTemplateSyncConfigInput_subdirectory = &sCreateTemplateSyncConfigInput_subdirectory
-
-var CreateTemplateSyncConfigOutput = &sCreateTemplateSyncConfigOutput
-var CreateTemplateSyncConfigOutput_templateSyncConfig = &sCreateTemplateSyncConfigOutput_templateSyncConfig
-
-var DeleteComponentInput = &sDeleteComponentInput
-var DeleteComponentInput_name = &sDeleteComponentInput_name
-
-var DeleteComponentOutput = &sDeleteComponentOutput
-var DeleteComponentOutput_component = &sDeleteComponentOutput_component
-
-var DeleteDeploymentInput = &sDeleteDeploymentInput
-var DeleteDeploymentInput_id = &sDeleteDeploymentInput_id
-
-var DeleteDeploymentOutput = &sDeleteDeploymentOutput
-var DeleteDeploymentOutput_deployment = &sDeleteDeploymentOutput_deployment
-
-var DeleteEnvironmentAccountConnectionInput = &sDeleteEnvironmentAccountConnectionInput
-var DeleteEnvironmentAccountConnectionInput_id = &sDeleteEnvironmentAccountConnectionInput_id
-
-var DeleteEnvironmentAccountConnectionOutput = &sDeleteEnvironmentAccountConnectionOutput
-var DeleteEnvironmentAccountConnectionOutput_environmentAccountConnection = &sDeleteEnvironmentAccountConnectionOutput_environmentAccountConnection
-
-var DeleteEnvironmentInput = &sDeleteEnvironmentInput
-var DeleteEnvironmentInput_name = &sDeleteEnvironmentInput_name
-
-var DeleteEnvironmentOutput = &sDeleteEnvironmentOutput
-var DeleteEnvironmentOutput_environment = &sDeleteEnvironmentOutput_environment
-
-var DeleteEnvironmentTemplateInput = &sDeleteEnvironmentTemplateInput
-var DeleteEnvironmentTemplateInput_name = &sDeleteEnvironmentTemplateInput_name
-
-var DeleteEnvironmentTemplateOutput = &sDeleteEnvironmentTemplateOutput
-var DeleteEnvironmentTemplateOutput_environmentTemplate = &sDeleteEnvironmentTemplateOutput_environmentTemplate
-
-var DeleteEnvironmentTemplateVersionInput = &sDeleteEnvironmentTemplateVersionInput
-var DeleteEnvironmentTemplateVersionInput_templateName = &sDeleteEnvironmentTemplateVersionInput_templateName
-var DeleteEnvironmentTemplateVersionInput_majorVersion = &sDeleteEnvironmentTemplateVersionInput_majorVersion
-var DeleteEnvironmentTemplateVersionInput_minorVersion = &sDeleteEnvironmentTemplateVersionInput_minorVersion
-
-var DeleteEnvironmentTemplateVersionOutput = &sDeleteEnvironmentTemplateVersionOutput
-var DeleteEnvironmentTemplateVersionOutput_environmentTemplateVersion = &sDeleteEnvironmentTemplateVersionOutput_environmentTemplateVersion
-
-var DeleteRepositoryInput = &sDeleteRepositoryInput
-var DeleteRepositoryInput_provider = &sDeleteRepositoryInput_provider
-var DeleteRepositoryInput_name = &sDeleteRepositoryInput_name
-
-var DeleteRepositoryOutput = &sDeleteRepositoryOutput
-var DeleteRepositoryOutput_repository = &sDeleteRepositoryOutput_repository
-
-var DeleteServiceInput = &sDeleteServiceInput
-var DeleteServiceInput_name = &sDeleteServiceInput_name
-
-var DeleteServiceOutput = &sDeleteServiceOutput
-var DeleteServiceOutput_service = &sDeleteServiceOutput_service
-
-var DeleteServiceSyncConfigInput = &sDeleteServiceSyncConfigInput
-var DeleteServiceSyncConfigInput_serviceName = &sDeleteServiceSyncConfigInput_serviceName
-
-var DeleteServiceSyncConfigOutput = &sDeleteServiceSyncConfigOutput
-var DeleteServiceSyncConfigOutput_serviceSyncConfig = &sDeleteServiceSyncConfigOutput_serviceSyncConfig
-
-var DeleteServiceTemplateInput = &sDeleteServiceTemplateInput
-var DeleteServiceTemplateInput_name = &sDeleteServiceTemplateInput_name
-
-var DeleteServiceTemplateOutput = &sDeleteServiceTemplateOutput
-var DeleteServiceTemplateOutput_serviceTemplate = &sDeleteServiceTemplateOutput_serviceTemplate
-
-var DeleteServiceTemplateVersionInput = &sDeleteServiceTemplateVersionInput
-var DeleteServiceTemplateVersionInput_templateName = &sDeleteServiceTemplateVersionInput_templateName
-var DeleteServiceTemplateVersionInput_majorVersion = &sDeleteServiceTemplateVersionInput_majorVersion
-var DeleteServiceTemplateVersionInput_minorVersion = &sDeleteServiceTemplateVersionInput_minorVersion
-
-var DeleteServiceTemplateVersionOutput = &sDeleteServiceTemplateVersionOutput
-var DeleteServiceTemplateVersionOutput_serviceTemplateVersion = &sDeleteServiceTemplateVersionOutput_serviceTemplateVersion
-
-var DeleteTemplateSyncConfigInput = &sDeleteTemplateSyncConfigInput
-var DeleteTemplateSyncConfigInput_templateName = &sDeleteTemplateSyncConfigInput_templateName
-var DeleteTemplateSyncConfigInput_templateType = &sDeleteTemplateSyncConfigInput_templateType
-
-var DeleteTemplateSyncConfigOutput = &sDeleteTemplateSyncConfigOutput
-var DeleteTemplateSyncConfigOutput_templateSyncConfig = &sDeleteTemplateSyncConfigOutput_templateSyncConfig
-
-var GetAccountSettingsInput = &sGetAccountSettingsInput
-
-var GetAccountSettingsOutput = &sGetAccountSettingsOutput
-var GetAccountSettingsOutput_accountSettings = &sGetAccountSettingsOutput_accountSettings
-
-var GetComponentInput = &sGetComponentInput
-var GetComponentInput_name = &sGetComponentInput_name
-
-var GetComponentOutput = &sGetComponentOutput
-var GetComponentOutput_component = &sGetComponentOutput_component
-
-var GetDeploymentInput = &sGetDeploymentInput
-var GetDeploymentInput_id = &sGetDeploymentInput_id
-var GetDeploymentInput_environmentName = &sGetDeploymentInput_environmentName
-var GetDeploymentInput_serviceName = &sGetDeploymentInput_serviceName
-var GetDeploymentInput_serviceInstanceName = &sGetDeploymentInput_serviceInstanceName
-var GetDeploymentInput_componentName = &sGetDeploymentInput_componentName
-
-var GetDeploymentOutput = &sGetDeploymentOutput
-var GetDeploymentOutput_deployment = &sGetDeploymentOutput_deployment
-
-var GetEnvironmentAccountConnectionInput = &sGetEnvironmentAccountConnectionInput
-var GetEnvironmentAccountConnectionInput_id = &sGetEnvironmentAccountConnectionInput_id
-
-var GetEnvironmentAccountConnectionOutput = &sGetEnvironmentAccountConnectionOutput
-var GetEnvironmentAccountConnectionOutput_environmentAccountConnection = &sGetEnvironmentAccountConnectionOutput_environmentAccountConnection
-
-var GetEnvironmentInput = &sGetEnvironmentInput
-var GetEnvironmentInput_name = &sGetEnvironmentInput_name
-
-var GetEnvironmentOutput = &sGetEnvironmentOutput
-var GetEnvironmentOutput_environment = &sGetEnvironmentOutput_environment
-
-var GetEnvironmentTemplateInput = &sGetEnvironmentTemplateInput
-var GetEnvironmentTemplateInput_name = &sGetEnvironmentTemplateInput_name
-
-var GetEnvironmentTemplateOutput = &sGetEnvironmentTemplateOutput
-var GetEnvironmentTemplateOutput_environmentTemplate = &sGetEnvironmentTemplateOutput_environmentTemplate
-
-var GetEnvironmentTemplateVersionInput = &sGetEnvironmentTemplateVersionInput
-var GetEnvironmentTemplateVersionInput_templateName = &sGetEnvironmentTemplateVersionInput_templateName
-var GetEnvironmentTemplateVersionInput_majorVersion = &sGetEnvironmentTemplateVersionInput_majorVersion
-var GetEnvironmentTemplateVersionInput_minorVersion = &sGetEnvironmentTemplateVersionInput_minorVersion
-
-var GetEnvironmentTemplateVersionOutput = &sGetEnvironmentTemplateVersionOutput
-var GetEnvironmentTemplateVersionOutput_environmentTemplateVersion = &sGetEnvironmentTemplateVersionOutput_environmentTemplateVersion
-
-var GetRepositoryInput = &sGetRepositoryInput
-var GetRepositoryInput_provider = &sGetRepositoryInput_provider
-var GetRepositoryInput_name = &sGetRepositoryInput_name
-
-var GetRepositoryOutput = &sGetRepositoryOutput
-var GetRepositoryOutput_repository = &sGetRepositoryOutput_repository
-
-var GetRepositorySyncStatusInput = &sGetRepositorySyncStatusInput
-var GetRepositorySyncStatusInput_repositoryName = &sGetRepositorySyncStatusInput_repositoryName
-var GetRepositorySyncStatusInput_repositoryProvider = &sGetRepositorySyncStatusInput_repositoryProvider
-var GetRepositorySyncStatusInput_branch = &sGetRepositorySyncStatusInput_branch
-var GetRepositorySyncStatusInput_syncType = &sGetRepositorySyncStatusInput_syncType
-
-var GetRepositorySyncStatusOutput = &sGetRepositorySyncStatusOutput
-var GetRepositorySyncStatusOutput_latestSync = &sGetRepositorySyncStatusOutput_latestSync
-
-var GetResourcesSummaryInput = &sGetResourcesSummaryInput
-
-var GetResourcesSummaryOutput = &sGetResourcesSummaryOutput
-var GetResourcesSummaryOutput_counts = &sGetResourcesSummaryOutput_counts
-
-var GetServiceInput = &sGetServiceInput
-var GetServiceInput_name = &sGetServiceInput_name
-
-var GetServiceInstanceInput = &sGetServiceInstanceInput
-var GetServiceInstanceInput_name = &sGetServiceInstanceInput_name
-var GetServiceInstanceInput_serviceName = &sGetServiceInstanceInput_serviceName
-
-var GetServiceInstanceOutput = &sGetServiceInstanceOutput
-var GetServiceInstanceOutput_serviceInstance = &sGetServiceInstanceOutput_serviceInstance
-
-var GetServiceInstanceSyncStatusInput = &sGetServiceInstanceSyncStatusInput
-var GetServiceInstanceSyncStatusInput_serviceName = &sGetServiceInstanceSyncStatusInput_serviceName
-var GetServiceInstanceSyncStatusInput_serviceInstanceName = &sGetServiceInstanceSyncStatusInput_serviceInstanceName
-
-var GetServiceInstanceSyncStatusOutput = &sGetServiceInstanceSyncStatusOutput
-var GetServiceInstanceSyncStatusOutput_latestSync = &sGetServiceInstanceSyncStatusOutput_latestSync
-var GetServiceInstanceSyncStatusOutput_latestSuccessfulSync = &sGetServiceInstanceSyncStatusOutput_latestSuccessfulSync
-var GetServiceInstanceSyncStatusOutput_desiredState = &sGetServiceInstanceSyncStatusOutput_desiredState
-
-var GetServiceOutput = &sGetServiceOutput
-var GetServiceOutput_service = &sGetServiceOutput_service
-
-var GetServiceSyncBlockerSummaryInput = &sGetServiceSyncBlockerSummaryInput
-var GetServiceSyncBlockerSummaryInput_serviceName = &sGetServiceSyncBlockerSummaryInput_serviceName
-var GetServiceSyncBlockerSummaryInput_serviceInstanceName = &sGetServiceSyncBlockerSummaryInput_serviceInstanceName
-
-var GetServiceSyncBlockerSummaryOutput = &sGetServiceSyncBlockerSummaryOutput
-var GetServiceSyncBlockerSummaryOutput_serviceSyncBlockerSummary = &sGetServiceSyncBlockerSummaryOutput_serviceSyncBlockerSummary
-
-var GetServiceSyncConfigInput = &sGetServiceSyncConfigInput
-var GetServiceSyncConfigInput_serviceName = &sGetServiceSyncConfigInput_serviceName
-
-var GetServiceSyncConfigOutput = &sGetServiceSyncConfigOutput
-var GetServiceSyncConfigOutput_serviceSyncConfig = &sGetServiceSyncConfigOutput_serviceSyncConfig
-
-var GetServiceTemplateInput = &sGetServiceTemplateInput
-var GetServiceTemplateInput_name = &sGetServiceTemplateInput_name
-
-var GetServiceTemplateOutput = &sGetServiceTemplateOutput
-var GetServiceTemplateOutput_serviceTemplate = &sGetServiceTemplateOutput_serviceTemplate
-
-var GetServiceTemplateVersionInput = &sGetServiceTemplateVersionInput
-var GetServiceTemplateVersionInput_templateName = &sGetServiceTemplateVersionInput_templateName
-var GetServiceTemplateVersionInput_majorVersion = &sGetServiceTemplateVersionInput_majorVersion
-var GetServiceTemplateVersionInput_minorVersion = &sGetServiceTemplateVersionInput_minorVersion
-
-var GetServiceTemplateVersionOutput = &sGetServiceTemplateVersionOutput
-var GetServiceTemplateVersionOutput_serviceTemplateVersion = &sGetServiceTemplateVersionOutput_serviceTemplateVersion
-
-var GetTemplateSyncConfigInput = &sGetTemplateSyncConfigInput
-var GetTemplateSyncConfigInput_templateName = &sGetTemplateSyncConfigInput_templateName
-var GetTemplateSyncConfigInput_templateType = &sGetTemplateSyncConfigInput_templateType
-
-var GetTemplateSyncConfigOutput = &sGetTemplateSyncConfigOutput
-var GetTemplateSyncConfigOutput_templateSyncConfig = &sGetTemplateSyncConfigOutput_templateSyncConfig
-
-var GetTemplateSyncStatusInput = &sGetTemplateSyncStatusInput
-var GetTemplateSyncStatusInput_templateName = &sGetTemplateSyncStatusInput_templateName
-var GetTemplateSyncStatusInput_templateType = &sGetTemplateSyncStatusInput_templateType
-var GetTemplateSyncStatusInput_templateVersion = &sGetTemplateSyncStatusInput_templateVersion
-
-var GetTemplateSyncStatusOutput = &sGetTemplateSyncStatusOutput
-var GetTemplateSyncStatusOutput_latestSync = &sGetTemplateSyncStatusOutput_latestSync
-var GetTemplateSyncStatusOutput_latestSuccessfulSync = &sGetTemplateSyncStatusOutput_latestSuccessfulSync
-var GetTemplateSyncStatusOutput_desiredState = &sGetTemplateSyncStatusOutput_desiredState
-
-var ListComponentOutputsInput = &sListComponentOutputsInput
-var ListComponentOutputsInput_componentName = &sListComponentOutputsInput_componentName
-var ListComponentOutputsInput_nextToken = &sListComponentOutputsInput_nextToken
-var ListComponentOutputsInput_deploymentId = &sListComponentOutputsInput_deploymentId
-
-var ListComponentOutputsOutput = &sListComponentOutputsOutput
-var ListComponentOutputsOutput_nextToken = &sListComponentOutputsOutput_nextToken
-var ListComponentOutputsOutput_outputs = &sListComponentOutputsOutput_outputs
-
-var ListComponentProvisionedResourcesInput = &sListComponentProvisionedResourcesInput
-var ListComponentProvisionedResourcesInput_componentName = &sListComponentProvisionedResourcesInput_componentName
-var ListComponentProvisionedResourcesInput_nextToken = &sListComponentProvisionedResourcesInput_nextToken
-
-var ListComponentProvisionedResourcesOutput = &sListComponentProvisionedResourcesOutput
-var ListComponentProvisionedResourcesOutput_nextToken = &sListComponentProvisionedResourcesOutput_nextToken
-var ListComponentProvisionedResourcesOutput_provisionedResources = &sListComponentProvisionedResourcesOutput_provisionedResources
-
-var ListComponentsInput = &sListComponentsInput
-var ListComponentsInput_nextToken = &sListComponentsInput_nextToken
-var ListComponentsInput_environmentName = &sListComponentsInput_environmentName
-var ListComponentsInput_serviceName = &sListComponentsInput_serviceName
-var ListComponentsInput_serviceInstanceName = &sListComponentsInput_serviceInstanceName
-var ListComponentsInput_maxResults = &sListComponentsInput_maxResults
-
-var ListComponentsOutput = &sListComponentsOutput
-var ListComponentsOutput_nextToken = &sListComponentsOutput_nextToken
-var ListComponentsOutput_components = &sListComponentsOutput_components
-
-var ListDeploymentsInput = &sListDeploymentsInput
-var ListDeploymentsInput_nextToken = &sListDeploymentsInput_nextToken
-var ListDeploymentsInput_environmentName = &sListDeploymentsInput_environmentName
-var ListDeploymentsInput_serviceName = &sListDeploymentsInput_serviceName
-var ListDeploymentsInput_serviceInstanceName = &sListDeploymentsInput_serviceInstanceName
-var ListDeploymentsInput_componentName = &sListDeploymentsInput_componentName
-var ListDeploymentsInput_maxResults = &sListDeploymentsInput_maxResults
-
-var ListDeploymentsOutput = &sListDeploymentsOutput
-var ListDeploymentsOutput_nextToken = &sListDeploymentsOutput_nextToken
-var ListDeploymentsOutput_deployments = &sListDeploymentsOutput_deployments
-
-var ListEnvironmentAccountConnectionsInput = &sListEnvironmentAccountConnectionsInput
-var ListEnvironmentAccountConnectionsInput_requestedBy = &sListEnvironmentAccountConnectionsInput_requestedBy
-var ListEnvironmentAccountConnectionsInput_environmentName = &sListEnvironmentAccountConnectionsInput_environmentName
-var ListEnvironmentAccountConnectionsInput_statuses = &sListEnvironmentAccountConnectionsInput_statuses
-var ListEnvironmentAccountConnectionsInput_nextToken = &sListEnvironmentAccountConnectionsInput_nextToken
-var ListEnvironmentAccountConnectionsInput_maxResults = &sListEnvironmentAccountConnectionsInput_maxResults
-
-var ListEnvironmentAccountConnectionsOutput = &sListEnvironmentAccountConnectionsOutput
-var ListEnvironmentAccountConnectionsOutput_environmentAccountConnections = &sListEnvironmentAccountConnectionsOutput_environmentAccountConnections
-var ListEnvironmentAccountConnectionsOutput_nextToken = &sListEnvironmentAccountConnectionsOutput_nextToken
-
-var ListEnvironmentOutputsInput = &sListEnvironmentOutputsInput
-var ListEnvironmentOutputsInput_environmentName = &sListEnvironmentOutputsInput_environmentName
-var ListEnvironmentOutputsInput_nextToken = &sListEnvironmentOutputsInput_nextToken
-var ListEnvironmentOutputsInput_deploymentId = &sListEnvironmentOutputsInput_deploymentId
-
-var ListEnvironmentOutputsOutput = &sListEnvironmentOutputsOutput
-var ListEnvironmentOutputsOutput_nextToken = &sListEnvironmentOutputsOutput_nextToken
-var ListEnvironmentOutputsOutput_outputs = &sListEnvironmentOutputsOutput_outputs
-
-var ListEnvironmentProvisionedResourcesInput = &sListEnvironmentProvisionedResourcesInput
-var ListEnvironmentProvisionedResourcesInput_environmentName = &sListEnvironmentProvisionedResourcesInput_environmentName
-var ListEnvironmentProvisionedResourcesInput_nextToken = &sListEnvironmentProvisionedResourcesInput_nextToken
-
-var ListEnvironmentProvisionedResourcesOutput = &sListEnvironmentProvisionedResourcesOutput
-var ListEnvironmentProvisionedResourcesOutput_nextToken = &sListEnvironmentProvisionedResourcesOutput_nextToken
-var ListEnvironmentProvisionedResourcesOutput_provisionedResources = &sListEnvironmentProvisionedResourcesOutput_provisionedResources
-
-var ListEnvironmentsInput = &sListEnvironmentsInput
-var ListEnvironmentsInput_nextToken = &sListEnvironmentsInput_nextToken
-var ListEnvironmentsInput_maxResults = &sListEnvironmentsInput_maxResults
-var ListEnvironmentsInput_environmentTemplates = &sListEnvironmentsInput_environmentTemplates
-
-var ListEnvironmentsOutput = &sListEnvironmentsOutput
-var ListEnvironmentsOutput_nextToken = &sListEnvironmentsOutput_nextToken
-var ListEnvironmentsOutput_environments = &sListEnvironmentsOutput_environments
-
-var ListEnvironmentTemplatesInput = &sListEnvironmentTemplatesInput
-var ListEnvironmentTemplatesInput_nextToken = &sListEnvironmentTemplatesInput_nextToken
-var ListEnvironmentTemplatesInput_maxResults = &sListEnvironmentTemplatesInput_maxResults
-
-var ListEnvironmentTemplatesOutput = &sListEnvironmentTemplatesOutput
-var ListEnvironmentTemplatesOutput_nextToken = &sListEnvironmentTemplatesOutput_nextToken
-var ListEnvironmentTemplatesOutput_templates = &sListEnvironmentTemplatesOutput_templates
-
-var ListEnvironmentTemplateVersionsInput = &sListEnvironmentTemplateVersionsInput
-var ListEnvironmentTemplateVersionsInput_nextToken = &sListEnvironmentTemplateVersionsInput_nextToken
-var ListEnvironmentTemplateVersionsInput_maxResults = &sListEnvironmentTemplateVersionsInput_maxResults
-var ListEnvironmentTemplateVersionsInput_templateName = &sListEnvironmentTemplateVersionsInput_templateName
-var ListEnvironmentTemplateVersionsInput_majorVersion = &sListEnvironmentTemplateVersionsInput_majorVersion
-
-var ListEnvironmentTemplateVersionsOutput = &sListEnvironmentTemplateVersionsOutput
-var ListEnvironmentTemplateVersionsOutput_nextToken = &sListEnvironmentTemplateVersionsOutput_nextToken
-var ListEnvironmentTemplateVersionsOutput_templateVersions = &sListEnvironmentTemplateVersionsOutput_templateVersions
-
-var ListRepositoriesInput = &sListRepositoriesInput
-var ListRepositoriesInput_nextToken = &sListRepositoriesInput_nextToken
-var ListRepositoriesInput_maxResults = &sListRepositoriesInput_maxResults
-
-var ListRepositoriesOutput = &sListRepositoriesOutput
-var ListRepositoriesOutput_nextToken = &sListRepositoriesOutput_nextToken
-var ListRepositoriesOutput_repositories = &sListRepositoriesOutput_repositories
-
-var ListRepositorySyncDefinitionsInput = &sListRepositorySyncDefinitionsInput
-var ListRepositorySyncDefinitionsInput_repositoryName = &sListRepositorySyncDefinitionsInput_repositoryName
-var ListRepositorySyncDefinitionsInput_repositoryProvider = &sListRepositorySyncDefinitionsInput_repositoryProvider
-var ListRepositorySyncDefinitionsInput_syncType = &sListRepositorySyncDefinitionsInput_syncType
-var ListRepositorySyncDefinitionsInput_nextToken = &sListRepositorySyncDefinitionsInput_nextToken
-
-var ListRepositorySyncDefinitionsOutput = &sListRepositorySyncDefinitionsOutput
-var ListRepositorySyncDefinitionsOutput_nextToken = &sListRepositorySyncDefinitionsOutput_nextToken
-var ListRepositorySyncDefinitionsOutput_syncDefinitions = &sListRepositorySyncDefinitionsOutput_syncDefinitions
-
-var ListServiceInstanceOutputsInput = &sListServiceInstanceOutputsInput
-var ListServiceInstanceOutputsInput_serviceInstanceName = &sListServiceInstanceOutputsInput_serviceInstanceName
-var ListServiceInstanceOutputsInput_serviceName = &sListServiceInstanceOutputsInput_serviceName
-var ListServiceInstanceOutputsInput_nextToken = &sListServiceInstanceOutputsInput_nextToken
-var ListServiceInstanceOutputsInput_deploymentId = &sListServiceInstanceOutputsInput_deploymentId
-
-var ListServiceInstanceOutputsOutput = &sListServiceInstanceOutputsOutput
-var ListServiceInstanceOutputsOutput_nextToken = &sListServiceInstanceOutputsOutput_nextToken
-var ListServiceInstanceOutputsOutput_outputs = &sListServiceInstanceOutputsOutput_outputs
-
-var ListServiceInstanceProvisionedResourcesInput = &sListServiceInstanceProvisionedResourcesInput
-var ListServiceInstanceProvisionedResourcesInput_serviceName = &sListServiceInstanceProvisionedResourcesInput_serviceName
-var ListServiceInstanceProvisionedResourcesInput_serviceInstanceName = &sListServiceInstanceProvisionedResourcesInput_serviceInstanceName
-var ListServiceInstanceProvisionedResourcesInput_nextToken = &sListServiceInstanceProvisionedResourcesInput_nextToken
-
-var ListServiceInstanceProvisionedResourcesOutput = &sListServiceInstanceProvisionedResourcesOutput
-var ListServiceInstanceProvisionedResourcesOutput_nextToken = &sListServiceInstanceProvisionedResourcesOutput_nextToken
-var ListServiceInstanceProvisionedResourcesOutput_provisionedResources = &sListServiceInstanceProvisionedResourcesOutput_provisionedResources
-
-var ListServiceInstancesInput = &sListServiceInstancesInput
-var ListServiceInstancesInput_serviceName = &sListServiceInstancesInput_serviceName
-var ListServiceInstancesInput_nextToken = &sListServiceInstancesInput_nextToken
-var ListServiceInstancesInput_maxResults = &sListServiceInstancesInput_maxResults
-var ListServiceInstancesInput_filters = &sListServiceInstancesInput_filters
-var ListServiceInstancesInput_sortBy = &sListServiceInstancesInput_sortBy
-var ListServiceInstancesInput_sortOrder = &sListServiceInstancesInput_sortOrder
-
-var ListServiceInstancesOutput = &sListServiceInstancesOutput
-var ListServiceInstancesOutput_nextToken = &sListServiceInstancesOutput_nextToken
-var ListServiceInstancesOutput_serviceInstances = &sListServiceInstancesOutput_serviceInstances
-
-var ListServicePipelineOutputsInput = &sListServicePipelineOutputsInput
-var ListServicePipelineOutputsInput_serviceName = &sListServicePipelineOutputsInput_serviceName
-var ListServicePipelineOutputsInput_nextToken = &sListServicePipelineOutputsInput_nextToken
-var ListServicePipelineOutputsInput_deploymentId = &sListServicePipelineOutputsInput_deploymentId
-
-var ListServicePipelineOutputsOutput = &sListServicePipelineOutputsOutput
-var ListServicePipelineOutputsOutput_nextToken = &sListServicePipelineOutputsOutput_nextToken
-var ListServicePipelineOutputsOutput_outputs = &sListServicePipelineOutputsOutput_outputs
-
-var ListServicePipelineProvisionedResourcesInput = &sListServicePipelineProvisionedResourcesInput
-var ListServicePipelineProvisionedResourcesInput_serviceName = &sListServicePipelineProvisionedResourcesInput_serviceName
-var ListServicePipelineProvisionedResourcesInput_nextToken = &sListServicePipelineProvisionedResourcesInput_nextToken
-
-var ListServicePipelineProvisionedResourcesOutput = &sListServicePipelineProvisionedResourcesOutput
-var ListServicePipelineProvisionedResourcesOutput_nextToken = &sListServicePipelineProvisionedResourcesOutput_nextToken
-var ListServicePipelineProvisionedResourcesOutput_provisionedResources = &sListServicePipelineProvisionedResourcesOutput_provisionedResources
-
-var ListServicesInput = &sListServicesInput
-var ListServicesInput_nextToken = &sListServicesInput_nextToken
-var ListServicesInput_maxResults = &sListServicesInput_maxResults
-
-var ListServicesOutput = &sListServicesOutput
-var ListServicesOutput_nextToken = &sListServicesOutput_nextToken
-var ListServicesOutput_services = &sListServicesOutput_services
-
-var ListServiceTemplatesInput = &sListServiceTemplatesInput
-var ListServiceTemplatesInput_nextToken = &sListServiceTemplatesInput_nextToken
-var ListServiceTemplatesInput_maxResults = &sListServiceTemplatesInput_maxResults
-
-var ListServiceTemplatesOutput = &sListServiceTemplatesOutput
-var ListServiceTemplatesOutput_nextToken = &sListServiceTemplatesOutput_nextToken
-var ListServiceTemplatesOutput_templates = &sListServiceTemplatesOutput_templates
-
-var ListServiceTemplateVersionsInput = &sListServiceTemplateVersionsInput
-var ListServiceTemplateVersionsInput_nextToken = &sListServiceTemplateVersionsInput_nextToken
-var ListServiceTemplateVersionsInput_maxResults = &sListServiceTemplateVersionsInput_maxResults
-var ListServiceTemplateVersionsInput_templateName = &sListServiceTemplateVersionsInput_templateName
-var ListServiceTemplateVersionsInput_majorVersion = &sListServiceTemplateVersionsInput_majorVersion
-
-var ListServiceTemplateVersionsOutput = &sListServiceTemplateVersionsOutput
-var ListServiceTemplateVersionsOutput_nextToken = &sListServiceTemplateVersionsOutput_nextToken
-var ListServiceTemplateVersionsOutput_templateVersions = &sListServiceTemplateVersionsOutput_templateVersions
-
-var ListTagsForResourceInput = &sListTagsForResourceInput
-var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
-var ListTagsForResourceInput_nextToken = &sListTagsForResourceInput_nextToken
-var ListTagsForResourceInput_maxResults = &sListTagsForResourceInput_maxResults
-
-var ListTagsForResourceOutput = &sListTagsForResourceOutput
-var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
-var ListTagsForResourceOutput_nextToken = &sListTagsForResourceOutput_nextToken
-
-var NotifyResourceDeploymentStatusChangeInput = &sNotifyResourceDeploymentStatusChangeInput
-var NotifyResourceDeploymentStatusChangeInput_resourceArn = &sNotifyResourceDeploymentStatusChangeInput_resourceArn
-var NotifyResourceDeploymentStatusChangeInput_status = &sNotifyResourceDeploymentStatusChangeInput_status
-var NotifyResourceDeploymentStatusChangeInput_outputs = &sNotifyResourceDeploymentStatusChangeInput_outputs
-var NotifyResourceDeploymentStatusChangeInput_deploymentId = &sNotifyResourceDeploymentStatusChangeInput_deploymentId
-var NotifyResourceDeploymentStatusChangeInput_statusMessage = &sNotifyResourceDeploymentStatusChangeInput_statusMessage
-
-var NotifyResourceDeploymentStatusChangeOutput = &sNotifyResourceDeploymentStatusChangeOutput
-
-var RejectEnvironmentAccountConnectionInput = &sRejectEnvironmentAccountConnectionInput
-var RejectEnvironmentAccountConnectionInput_id = &sRejectEnvironmentAccountConnectionInput_id
-
-var RejectEnvironmentAccountConnectionOutput = &sRejectEnvironmentAccountConnectionOutput
-var RejectEnvironmentAccountConnectionOutput_environmentAccountConnection = &sRejectEnvironmentAccountConnectionOutput_environmentAccountConnection
-
-var TagResourceInput = &sTagResourceInput
-var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
-var TagResourceInput_tags = &sTagResourceInput_tags
-
-var TagResourceOutput = &sTagResourceOutput
-
-var UntagResourceInput = &sUntagResourceInput
-var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
-var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
-
-var UntagResourceOutput = &sUntagResourceOutput
-
-var UpdateAccountSettingsInput = &sUpdateAccountSettingsInput
-var UpdateAccountSettingsInput_pipelineServiceRoleArn = &sUpdateAccountSettingsInput_pipelineServiceRoleArn
-var UpdateAccountSettingsInput_pipelineProvisioningRepository = &sUpdateAccountSettingsInput_pipelineProvisioningRepository
-var UpdateAccountSettingsInput_deletePipelineProvisioningRepository = &sUpdateAccountSettingsInput_deletePipelineProvisioningRepository
-var UpdateAccountSettingsInput_pipelineCodebuildRoleArn = &sUpdateAccountSettingsInput_pipelineCodebuildRoleArn
-
-var UpdateAccountSettingsOutput = &sUpdateAccountSettingsOutput
-var UpdateAccountSettingsOutput_accountSettings = &sUpdateAccountSettingsOutput_accountSettings
-
-var UpdateComponentInput = &sUpdateComponentInput
-var UpdateComponentInput_name = &sUpdateComponentInput_name
-var UpdateComponentInput_deploymentType = &sUpdateComponentInput_deploymentType
-var UpdateComponentInput_description = &sUpdateComponentInput_description
-var UpdateComponentInput_serviceName = &sUpdateComponentInput_serviceName
-var UpdateComponentInput_serviceInstanceName = &sUpdateComponentInput_serviceInstanceName
-var UpdateComponentInput_serviceSpec = &sUpdateComponentInput_serviceSpec
-var UpdateComponentInput_templateFile = &sUpdateComponentInput_templateFile
-var UpdateComponentInput_clientToken = &sUpdateComponentInput_clientToken
-
-var UpdateComponentOutput = &sUpdateComponentOutput
-var UpdateComponentOutput_component = &sUpdateComponentOutput_component
-
-var UpdateEnvironmentAccountConnectionInput = &sUpdateEnvironmentAccountConnectionInput
-var UpdateEnvironmentAccountConnectionInput_id = &sUpdateEnvironmentAccountConnectionInput_id
-var UpdateEnvironmentAccountConnectionInput_roleArn = &sUpdateEnvironmentAccountConnectionInput_roleArn
-var UpdateEnvironmentAccountConnectionInput_componentRoleArn = &sUpdateEnvironmentAccountConnectionInput_componentRoleArn
-var UpdateEnvironmentAccountConnectionInput_codebuildRoleArn = &sUpdateEnvironmentAccountConnectionInput_codebuildRoleArn
-
-var UpdateEnvironmentAccountConnectionOutput = &sUpdateEnvironmentAccountConnectionOutput
-var UpdateEnvironmentAccountConnectionOutput_environmentAccountConnection = &sUpdateEnvironmentAccountConnectionOutput_environmentAccountConnection
-
-var UpdateEnvironmentInput = &sUpdateEnvironmentInput
-var UpdateEnvironmentInput_name = &sUpdateEnvironmentInput_name
-var UpdateEnvironmentInput_description = &sUpdateEnvironmentInput_description
-var UpdateEnvironmentInput_spec = &sUpdateEnvironmentInput_spec
-var UpdateEnvironmentInput_templateMajorVersion = &sUpdateEnvironmentInput_templateMajorVersion
-var UpdateEnvironmentInput_templateMinorVersion = &sUpdateEnvironmentInput_templateMinorVersion
-var UpdateEnvironmentInput_protonServiceRoleArn = &sUpdateEnvironmentInput_protonServiceRoleArn
-var UpdateEnvironmentInput_deploymentType = &sUpdateEnvironmentInput_deploymentType
-var UpdateEnvironmentInput_environmentAccountConnectionId = &sUpdateEnvironmentInput_environmentAccountConnectionId
-var UpdateEnvironmentInput_provisioningRepository = &sUpdateEnvironmentInput_provisioningRepository
-var UpdateEnvironmentInput_componentRoleArn = &sUpdateEnvironmentInput_componentRoleArn
-var UpdateEnvironmentInput_codebuildRoleArn = &sUpdateEnvironmentInput_codebuildRoleArn
-
-var UpdateEnvironmentOutput = &sUpdateEnvironmentOutput
-var UpdateEnvironmentOutput_environment = &sUpdateEnvironmentOutput_environment
-
-var UpdateEnvironmentTemplateInput = &sUpdateEnvironmentTemplateInput
-var UpdateEnvironmentTemplateInput_name = &sUpdateEnvironmentTemplateInput_name
-var UpdateEnvironmentTemplateInput_displayName = &sUpdateEnvironmentTemplateInput_displayName
-var UpdateEnvironmentTemplateInput_description = &sUpdateEnvironmentTemplateInput_description
-
-var UpdateEnvironmentTemplateOutput = &sUpdateEnvironmentTemplateOutput
-var UpdateEnvironmentTemplateOutput_environmentTemplate = &sUpdateEnvironmentTemplateOutput_environmentTemplate
-
-var UpdateEnvironmentTemplateVersionInput = &sUpdateEnvironmentTemplateVersionInput
-var UpdateEnvironmentTemplateVersionInput_templateName = &sUpdateEnvironmentTemplateVersionInput_templateName
-var UpdateEnvironmentTemplateVersionInput_majorVersion = &sUpdateEnvironmentTemplateVersionInput_majorVersion
-var UpdateEnvironmentTemplateVersionInput_minorVersion = &sUpdateEnvironmentTemplateVersionInput_minorVersion
-var UpdateEnvironmentTemplateVersionInput_description = &sUpdateEnvironmentTemplateVersionInput_description
-var UpdateEnvironmentTemplateVersionInput_status = &sUpdateEnvironmentTemplateVersionInput_status
-
-var UpdateEnvironmentTemplateVersionOutput = &sUpdateEnvironmentTemplateVersionOutput
-var UpdateEnvironmentTemplateVersionOutput_environmentTemplateVersion = &sUpdateEnvironmentTemplateVersionOutput_environmentTemplateVersion
-
-var UpdateServiceInput = &sUpdateServiceInput
-var UpdateServiceInput_name = &sUpdateServiceInput_name
-var UpdateServiceInput_description = &sUpdateServiceInput_description
-var UpdateServiceInput_spec = &sUpdateServiceInput_spec
-
-var UpdateServiceInstanceInput = &sUpdateServiceInstanceInput
-var UpdateServiceInstanceInput_name = &sUpdateServiceInstanceInput_name
-var UpdateServiceInstanceInput_serviceName = &sUpdateServiceInstanceInput_serviceName
-var UpdateServiceInstanceInput_deploymentType = &sUpdateServiceInstanceInput_deploymentType
-var UpdateServiceInstanceInput_spec = &sUpdateServiceInstanceInput_spec
-var UpdateServiceInstanceInput_templateMajorVersion = &sUpdateServiceInstanceInput_templateMajorVersion
-var UpdateServiceInstanceInput_templateMinorVersion = &sUpdateServiceInstanceInput_templateMinorVersion
-var UpdateServiceInstanceInput_clientToken = &sUpdateServiceInstanceInput_clientToken
-
-var UpdateServiceInstanceOutput = &sUpdateServiceInstanceOutput
-var UpdateServiceInstanceOutput_serviceInstance = &sUpdateServiceInstanceOutput_serviceInstance
-
-var UpdateServiceOutput = &sUpdateServiceOutput
-var UpdateServiceOutput_service = &sUpdateServiceOutput_service
-
-var UpdateServicePipelineInput = &sUpdateServicePipelineInput
-var UpdateServicePipelineInput_serviceName = &sUpdateServicePipelineInput_serviceName
-var UpdateServicePipelineInput_spec = &sUpdateServicePipelineInput_spec
-var UpdateServicePipelineInput_deploymentType = &sUpdateServicePipelineInput_deploymentType
-var UpdateServicePipelineInput_templateMajorVersion = &sUpdateServicePipelineInput_templateMajorVersion
-var UpdateServicePipelineInput_templateMinorVersion = &sUpdateServicePipelineInput_templateMinorVersion
-
-var UpdateServicePipelineOutput = &sUpdateServicePipelineOutput
-var UpdateServicePipelineOutput_pipeline = &sUpdateServicePipelineOutput_pipeline
-
-var UpdateServiceSyncBlockerInput = &sUpdateServiceSyncBlockerInput
-var UpdateServiceSyncBlockerInput_id = &sUpdateServiceSyncBlockerInput_id
-var UpdateServiceSyncBlockerInput_resolvedReason = &sUpdateServiceSyncBlockerInput_resolvedReason
-
-var UpdateServiceSyncBlockerOutput = &sUpdateServiceSyncBlockerOutput
-var UpdateServiceSyncBlockerOutput_serviceName = &sUpdateServiceSyncBlockerOutput_serviceName
-var UpdateServiceSyncBlockerOutput_serviceInstanceName = &sUpdateServiceSyncBlockerOutput_serviceInstanceName
-var UpdateServiceSyncBlockerOutput_serviceSyncBlocker = &sUpdateServiceSyncBlockerOutput_serviceSyncBlocker
-
-var UpdateServiceSyncConfigInput = &sUpdateServiceSyncConfigInput
-var UpdateServiceSyncConfigInput_serviceName = &sUpdateServiceSyncConfigInput_serviceName
-var UpdateServiceSyncConfigInput_repositoryProvider = &sUpdateServiceSyncConfigInput_repositoryProvider
-var UpdateServiceSyncConfigInput_repositoryName = &sUpdateServiceSyncConfigInput_repositoryName
-var UpdateServiceSyncConfigInput_branch = &sUpdateServiceSyncConfigInput_branch
-var UpdateServiceSyncConfigInput_filePath = &sUpdateServiceSyncConfigInput_filePath
-
-var UpdateServiceSyncConfigOutput = &sUpdateServiceSyncConfigOutput
-var UpdateServiceSyncConfigOutput_serviceSyncConfig = &sUpdateServiceSyncConfigOutput_serviceSyncConfig
-
-var UpdateServiceTemplateInput = &sUpdateServiceTemplateInput
-var UpdateServiceTemplateInput_name = &sUpdateServiceTemplateInput_name
-var UpdateServiceTemplateInput_displayName = &sUpdateServiceTemplateInput_displayName
-var UpdateServiceTemplateInput_description = &sUpdateServiceTemplateInput_description
-
-var UpdateServiceTemplateOutput = &sUpdateServiceTemplateOutput
-var UpdateServiceTemplateOutput_serviceTemplate = &sUpdateServiceTemplateOutput_serviceTemplate
-
-var UpdateServiceTemplateVersionInput = &sUpdateServiceTemplateVersionInput
-var UpdateServiceTemplateVersionInput_templateName = &sUpdateServiceTemplateVersionInput_templateName
-var UpdateServiceTemplateVersionInput_majorVersion = &sUpdateServiceTemplateVersionInput_majorVersion
-var UpdateServiceTemplateVersionInput_minorVersion = &sUpdateServiceTemplateVersionInput_minorVersion
-var UpdateServiceTemplateVersionInput_description = &sUpdateServiceTemplateVersionInput_description
-var UpdateServiceTemplateVersionInput_status = &sUpdateServiceTemplateVersionInput_status
-var UpdateServiceTemplateVersionInput_compatibleEnvironmentTemplates = &sUpdateServiceTemplateVersionInput_compatibleEnvironmentTemplates
-var UpdateServiceTemplateVersionInput_supportedComponentSources = &sUpdateServiceTemplateVersionInput_supportedComponentSources
-
-var UpdateServiceTemplateVersionOutput = &sUpdateServiceTemplateVersionOutput
-var UpdateServiceTemplateVersionOutput_serviceTemplateVersion = &sUpdateServiceTemplateVersionOutput_serviceTemplateVersion
-
-var UpdateTemplateSyncConfigInput = &sUpdateTemplateSyncConfigInput
-var UpdateTemplateSyncConfigInput_templateName = &sUpdateTemplateSyncConfigInput_templateName
-var UpdateTemplateSyncConfigInput_templateType = &sUpdateTemplateSyncConfigInput_templateType
-var UpdateTemplateSyncConfigInput_repositoryProvider = &sUpdateTemplateSyncConfigInput_repositoryProvider
-var UpdateTemplateSyncConfigInput_repositoryName = &sUpdateTemplateSyncConfigInput_repositoryName
-var UpdateTemplateSyncConfigInput_branch = &sUpdateTemplateSyncConfigInput_branch
-var UpdateTemplateSyncConfigInput_subdirectory = &sUpdateTemplateSyncConfigInput_subdirectory
-
-var UpdateTemplateSyncConfigOutput = &sUpdateTemplateSyncConfigOutput
-var UpdateTemplateSyncConfigOutput_templateSyncConfig = &sUpdateTemplateSyncConfigOutput_templateSyncConfig
-
-var AwsProton20200720 = &smithy.ServiceSchema{Schema: &s_AwsProton20200720, Version: "2020-07-20"}
+var s30oA = s(&i30oA, nil, nil, kO, &e30oA)
+var sBf6q = s(&iBf6q, nil, nil, kO, &eBf6q)
+var s0Y9n = s(&i0Y9n, nil, nil, kO, &e0Y9n)
+var sUlCI = s(&iUlCI, nil, nil, kO, &eUlCI)
+var skUt3 = s(&ikUt3, nil, nil, kO, &ekUt3)
+var s8j8c = s(&i8j8c, nil, nil, kO, &e8j8c)
+var srm17 = s(&irm17, nil, nil, kO, &erm17)
+var sgkpi = s(&igkpi, nil, nil, kO, &egkpi)
+var snddF = s(&inddF, nil, nil, kO, &enddF)
+var sf5GR = s(&if5GR, nil, nil, kO, &ef5GR)
+var swxYa = s(&iwxYa, nil, nil, kO, &ewxYa)
+var sEohG = s(&iEohG, nil, nil, kO, &eEohG)
+var st8D4 = s(&it8D4, nil, nil, kO, &et8D4)
+var sofrX = s(&iofrX, nil, nil, kO, &eofrX)
+var sgUNE = s(&igUNE, nil, nil, kO, &egUNE)
+var sjyPH = s(&ijyPH, nil, nil, kO, &ejyPH)
+var se6W4 = s(&ie6W4, nil, nil, kO, &ee6W4)
+var spuLL = s(&ipuLL, nil, nil, kO, &epuLL)
+var socYy = s(&iocYy, nil, nil, kO, &eocYy)
+var s6PRf = s(&i6PRf, nil, nil, kO, &e6PRf)
+var swFqp = s(&iwFqp, nil, nil, kO, &ewFqp)
+var sR9Uc = s(&iR9Uc, nil, nil, kO, &eR9Uc)
+var sNgxV = s(&iNgxV, nil, nil, kO, &eNgxV)
+var sSWaB = s(&iSWaB, nil, nil, kO, &eSWaB)
+var sSKyh = s(&iSKyh, nil, nil, kO, &eSKyh)
+var s1VlT = s(&i1VlT, nil, nil, kO, &e1VlT)
+var sDfqX = s(&iDfqX, nil, nil, kO, &eDfqX)
+var szEGm = s(&izEGm, nil, nil, kO, &ezEGm)
+var sgrUw = s(&igrUw, nil, nil, kO, &egrUw)
+var s8p2r = s(&i8p2r, nil, nil, kO, &e8p2r)
+var sS9hc = s(&iS9hc, nil, nil, kO, &eS9hc)
+var sE2Gq = s(&iE2Gq, nil, nil, kO, &eE2Gq)
+var s8Qmn = s(&i8Qmn, nil, nil, kO, &e8Qmn)
+var sn1vq = s(&in1vq, nil, nil, kO, &en1vq)
+var sHgR2 = s(&iHgR2, nil, nil, kO, &eHgR2)
+var s2gEF = s(&i2gEF, nil, nil, kO, &e2gEF)
+var sm3qm = s(&im3qm, nil, nil, kO, &em3qm)
+var st6Si = s(&it6Si, nil, nil, kO, &et6Si)
+var sdBNX = s(&idBNX, nil, nil, kO, &edBNX)
+var sD06E = s(&iD06E, nil, nil, kO, &eD06E)
+var sCpMv = s(&iCpMv, nil, nil, kO, &eCpMv)
+var sQYdc = s(&iQYdc, nil, nil, kO, &eQYdc)
+var sdRly = s(&idRly, nil, nil, kO, &edRly)
+var sIUMk = s(&iIUMk, nil, nil, kO, &eIUMk)
+var sLGaX = s(&iLGaX, nil, nil, kO, &eLGaX)
+var srxvV = s(&irxvV, nil, nil, kO, &erxvV)
+var s1Y7P = s(&i1Y7P, nil, nil, kO, &e1Y7P)
+var sRBQN = s(&iRBQN, nil, nil, kO, &eRBQN)
+var sQOdu = s(&iQOdu, nil, nil, kO, &eQOdu)
+var sgT1U = s(&igT1U, nil, nil, kO, &egT1U)
+var svXi3 = s(&ivXi3, nil, nil, kO, &evXi3)
+var sFl4J = s(&iFl4J, nil, nil, kO, &eFl4J)
+var swgRJ = s(&iwgRJ, nil, nil, kO, &ewgRJ)
+var se5RT = s(&ie5RT, nil, nil, kO, &ee5RT)
+var sZCvV = s(&iZCvV, nil, nil, kO, &eZCvV)
+var snuhj = s(&inuhj, nil, nil, kO, &enuhj)
+var sHPYh = s(&iHPYh, nil, nil, kO, &eHPYh)
+var s2YLS = s(&i2YLS, nil, nil, kO, &e2YLS)
+var sNzzQ = s(&iNzzQ, nil, nil, kO, &eNzzQ)
+var syED5 = s(&iyED5, nil, nil, kO, &eyED5)
+var st7BT = s(&it7BT, nil, nil, kO, &et7BT)
+var sCvDW = s(&iCvDW, nil, nil, kO, &eCvDW)
+var s0rne = s(&i0rne, nil, nil, kO, &e0rne)
+var stGgd = s(&itGgd, nil, nil, kO, &etGgd)
+var sIRPJ = s(&iIRPJ, nil, nil, kO, &eIRPJ)
+var sJ36r = s(&iJ36r, nil, nil, kO, &eJ36r)
+var s7M9u = s(&i7M9u, nil, nil, kO, &e7M9u)
+var sugxV = s(&iugxV, nil, nil, kO, &eugxV)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sgGe7 = s(&igGe7, nil, nil, kO, &egGe7)
+var sOZBu = s(&iOZBu, nil, nil, kO, &eOZBu)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sUNRB = s(&iUNRB, nil, nil, kO, &eUNRB)
+var sOjdS = s(&iOjdS, nil, nil, kO, &eOjdS)
+var sAwjC = s(&iAwjC, nil, nil, kO, &eAwjC)
+var sCz5w = s(&iCz5w, nil, nil, kO, &eCz5w)
+var sbDjt = s(&ibDjt, nil, nil, kO, &ebDjt)
+var shiwU = s(&ihiwU, nil, nil, kO, &ehiwU)
+var s0nzp = s(&i0nzp, nil, nil, kO, &e0nzp)
+var s8dVz = s(&i8dVz, nil, nil, kO, &e8dVz)
+var s2182 = s(&i2182, nil, nil, kO, &e2182)
+var spgKm = s(&ipgKm, nil, nil, kO, &epgKm)
+var syDP4 = s(&iyDP4, nil, nil, kO, &eyDP4)
+var sM2Ub = s(&iM2Ub, nil, nil, kO, &eM2Ub)
+var svfmd = s(&ivfmd, nil, nil, kO, &evfmd)
+var sK7T9 = s(&iK7T9, nil, nil, kO, &eK7T9)
+var sw1az = s(&iw1az, nil, nil, kV, &ew1az)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, &t2, ks, &eeVOu)
+var s56yS = s(&i56yS, &m56yS, nil, kT, &e56yS)
+var ssSLC = f("pipelineServiceRoleArn", &iND2I, nil, nil, ks, &esSLC)
+var sI1qL = f("pipelineProvisioningRepository", &isnIP, &msnIP, nil, kT, &eI1qL)
+var smv8w = f("pipelineCodebuildRoleArn", &iND2I, nil, nil, ks, &emv8w)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sqxK1 = s(&iqxK1, nil, nil, ks, &eqxK1)
+var s79yb = s(&i79yb, nil, nil, ks, &e79yb)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sdzaB = s(&idzaB, &mdzaB, nil, kT, &edzaB)
+var s5BxY = f("templateName", &iSKtp, nil, nil, ks, &e5BxY)
+var sPP06 = f("majorVersion", &ifHas, nil, nil, ks, &ePP06)
+var sBLKb = s(&iBLKb, &mBLKb, nil, kT, &eBLKb)
+var sIFXX = f("templateName", &iSKtp, nil, nil, ks, &eIFXX)
+var sILnq = f("majorVersion", &ifHas, nil, nil, ks, &eILnq)
+var spEuR = s(&ipEuR, &mpEuR, nil, kL, &epEuR)
+var su6p3 = f("member", &iBLKb, &mBLKb, nil, kT, &eu6p3)
+var sX8Ip = s(&iX8Ip, &mX8Ip, nil, kL, &eX8Ip)
+var sAs5G = f("member", &idzaB, &mdzaB, nil, kT, &eAs5G)
+var sJOxw = s(&iJOxw, &mJOxw, nil, kT, &eJOxw)
+var sxrRa = f("name", &iSKtp, nil, nil, ks, &exrRa)
+var sGFhh = f("description", &iaKgY, nil, &t2, ks, &eGFhh)
+var sry7c = f("arn", &iuiKh, nil, nil, ks, &ery7c)
+var sAPny = f("environmentName", &iSKtp, nil, nil, ks, &eAPny)
+var sUeCp = f("serviceName", &iSKtp, nil, nil, ks, &eUeCp)
+var sxs5M = f("serviceInstanceName", &iSKtp, nil, nil, ks, &exs5M)
+var skgjR = f("createdAt", &pTimestamp, nil, nil, kt, &ekgjR)
+var siJLd = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &eiJLd)
+var szvdC = f("lastDeploymentAttemptedAt", &pTimestamp, nil, nil, kt, &ezvdC)
+var sDxRz = f("lastDeploymentSucceededAt", &pTimestamp, nil, nil, kt, &eDxRz)
+var sIy9V = f("deploymentStatus", &iAkgy, nil, nil, ks, &eIy9V)
+var swSRV = f("deploymentStatusMessage", &ibS30, nil, &t2, ks, &ewSRV)
+var s8Eu4 = f("serviceSpec", &iqgcq, nil, &t3, ks, &e8Eu4)
+var saZ04 = f("lastClientRequestToken", &pString, nil, nil, ks, &eaZ04)
+var saAzx = f("lastAttemptedDeploymentId", &i0tVl, nil, nil, ks, &eaAzx)
+var sv2bE = f("lastSucceededDeploymentId", &i0tVl, nil, nil, ks, &ev2bE)
+var suiKh = s(&iuiKh, nil, nil, ks, &euiKh)
+var szsom = s(&izsom, &mzsom, nil, kL, &ezsom)
+var seMok = f("member", &i0tVl, nil, nil, ks, &eeMok)
+var svj5O = s(&ivj5O, nil, nil, ks, &evj5O)
+var s225c = s(&i225c, &m225c, nil, kT, &e225c)
+var sTwhe = f("serviceName", &iu92O, nil, nil, ks, &eTwhe)
+var slu9F = f("serviceInstanceName", &iu92O, nil, nil, ks, &elu9F)
+var sMbGA = f("serviceSpec", &iqgcq, nil, &t3, ks, &eMbGA)
+var seajs = f("templateFile", &isQkn, nil, &t3, ks, &eeajs)
+var sWiwB = s(&iWiwB, &mWiwB, nil, kT, &eWiwB)
+var sNhJB = f("name", &iSKtp, nil, nil, ks, &eNhJB)
+var sOYV2 = f("arn", &iuiKh, nil, nil, ks, &eOYV2)
+var sVafD = f("environmentName", &iSKtp, nil, nil, ks, &eVafD)
+var sM0Y1 = f("serviceName", &iSKtp, nil, nil, ks, &eM0Y1)
+var sWiIZ = f("serviceInstanceName", &iSKtp, nil, nil, ks, &eWiIZ)
+var sjveZ = f("createdAt", &pTimestamp, nil, nil, kt, &ejveZ)
+var sJMv6 = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &eJMv6)
+var sJWhK = f("lastDeploymentAttemptedAt", &pTimestamp, nil, nil, kt, &eJWhK)
+var s91wV = f("lastDeploymentSucceededAt", &pTimestamp, nil, nil, kt, &e91wV)
+var sQJna = f("deploymentStatus", &iAkgy, nil, nil, ks, &eQJna)
+var s7b5Q = f("deploymentStatusMessage", &ibS30, nil, &t2, ks, &e7b5Q)
+var sK7HR = f("lastAttemptedDeploymentId", &i0tVl, nil, nil, ks, &eK7HR)
+var sKCqG = f("lastSucceededDeploymentId", &i0tVl, nil, nil, ks, &eKCqG)
+var sYtmI = s(&iYtmI, &mYtmI, nil, kL, &eYtmI)
+var sTit2 = f("member", &iWiwB, &mWiwB, nil, kT, &eTit2)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, &t2, ks, &eXdI4)
+var sjXSH = s(&ijXSH, &mjXSH, nil, kT, &ejXSH)
+var s4JUu = f("components", &ici8D, &mci8D, nil, kT, &e4JUu)
+var spx8p = f("environments", &ici8D, &mci8D, nil, kT, &epx8p)
+var smYh3 = f("environmentTemplates", &ici8D, &mci8D, nil, kT, &emYh3)
+var sXdpC = f("serviceInstances", &ici8D, &mci8D, nil, kT, &eXdpC)
+var sG062 = f("services", &ici8D, &mci8D, nil, kT, &eG062)
+var svJVW = f("serviceTemplates", &ici8D, &mci8D, nil, kT, &evJVW)
+var sseNE = f("pipelines", &ici8D, &mci8D, nil, kT, &eseNE)
+var sIRM9 = s(&iIRM9, &mIRM9, nil, kT, &eIRM9)
+var siKfy = f("id", &i0tVl, nil, nil, ks, &eiKfy)
+var sgfnq = f("arn", &i0wPH, nil, nil, ks, &egfnq)
+var skKht = f("targetArn", &ic9eP, nil, nil, ks, &ekKht)
+var sBiZ4 = f("targetResourceCreatedAt", &pTimestamp, nil, nil, kt, &eBiZ4)
+var so2XQ = f("targetResourceType", &iPgRc, nil, nil, ks, &eo2XQ)
+var sWUq4 = f("environmentName", &iSKtp, nil, nil, ks, &eWUq4)
+var sTNpD = f("serviceName", &iSKtp, nil, nil, ks, &eTNpD)
+var st4by = f("serviceInstanceName", &iSKtp, nil, nil, ks, &et4by)
+var skdzb = f("componentName", &iSKtp, nil, nil, ks, &ekdzb)
+var s1FjF = f("deploymentStatus", &iAkgy, nil, nil, ks, &e1FjF)
+var sjRAQ = f("deploymentStatusMessage", &ibS30, nil, &t2, ks, &ejRAQ)
+var szbSp = f("createdAt", &pTimestamp, nil, nil, kt, &ezbSp)
+var sE5xP = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &eE5xP)
+var skazD = f("completedAt", &pTimestamp, nil, nil, kt, &ekazD)
+var sE4Dl = f("lastAttemptedDeploymentId", &i0tVl, nil, nil, ks, &eE4Dl)
+var sQyiU = f("lastSucceededDeploymentId", &i0tVl, nil, nil, ks, &eQyiU)
+var sCdAD = f("initialState", &iFxBm, &mFxBm, nil, kU, &eCdAD)
+var scoEX = f("targetState", &iFxBm, &mFxBm, nil, kU, &ecoEX)
+var s0wPH = s(&i0wPH, nil, nil, ks, &e0wPH)
+var s0tVl = s(&i0tVl, nil, nil, ks, &e0tVl)
+var sFxBm = s(&iFxBm, &mFxBm, nil, kU, &eFxBm)
+var slrHD = f("serviceInstance", &ikWNQ, &mkWNQ, nil, kT, &elrHD)
+var scTMQ = f("environment", &iLGkq, &mLGkq, nil, kT, &ecTMQ)
+var srLwH = f("servicePipeline", &iFWM1, &mFWM1, nil, kT, &erLwH)
+var sWVGU = f("component", &i225c, &m225c, nil, kT, &eWVGU)
+var sAkgy = s(&iAkgy, nil, nil, ks, &eAkgy)
+var sEAG6 = s(&iEAG6, &mEAG6, nil, kT, &eEAG6)
+var shKm3 = f("id", &i0tVl, nil, nil, ks, &ehKm3)
+var sccMj = f("arn", &i0wPH, nil, nil, ks, &eccMj)
+var sEiTq = f("targetArn", &ic9eP, nil, nil, ks, &eEiTq)
+var sbWr9 = f("targetResourceCreatedAt", &pTimestamp, nil, nil, kt, &ebWr9)
+var s2ZVg = f("targetResourceType", &iPgRc, nil, nil, ks, &e2ZVg)
+var sXTaV = f("createdAt", &pTimestamp, nil, nil, kt, &eXTaV)
+var sr23f = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &er23f)
+var sVdT6 = f("completedAt", &pTimestamp, nil, nil, kt, &eVdT6)
+var saVzI = f("environmentName", &iSKtp, nil, nil, ks, &eaVzI)
+var sj5RZ = f("serviceName", &iSKtp, nil, nil, ks, &ej5RZ)
+var sihqp = f("serviceInstanceName", &iSKtp, nil, nil, ks, &eihqp)
+var sZvPu = f("componentName", &iSKtp, nil, nil, ks, &eZvPu)
+var sKfET = f("lastAttemptedDeploymentId", &i0tVl, nil, nil, ks, &eKfET)
+var sKAew = f("lastSucceededDeploymentId", &i0tVl, nil, nil, ks, &eKAew)
+var ss1mn = f("deploymentStatus", &iAkgy, nil, nil, ks, &es1mn)
+var sUuvp = s(&iUuvp, &mUuvp, nil, kL, &eUuvp)
+var sAmhW = f("member", &iEAG6, &mEAG6, nil, kT, &eAmhW)
+var sPgRc = s(&iPgRc, nil, nil, ks, &ePgRc)
+var sNn5I = s(&iNn5I, nil, nil, ks, &eNn5I)
+var saKgY = s(&iaKgY, nil, &t5, ks, &eaKgY)
+var sKtJd = s(&iKtJd, nil, &t5, ks, &eKtJd)
+var soHu7 = s(&ioHu7, nil, nil, ks, &eoHu7)
+var sPFhA = s(&iPFhA, &mPFhA, nil, kT, &ePFhA)
+var sdjKp = f("name", &iSKtp, nil, nil, ks, &edjKp)
+var syVVj = f("description", &iaKgY, nil, &t2, ks, &eyVVj)
+var s09Co = f("createdAt", &pTimestamp, nil, nil, kt, &e09Co)
+var sPdg5 = f("lastDeploymentAttemptedAt", &pTimestamp, nil, nil, kt, &ePdg5)
+var saQxm = f("lastDeploymentSucceededAt", &pTimestamp, nil, nil, kt, &eaQxm)
+var sTCpN = f("arn", &ipmZy, nil, nil, ks, &eTCpN)
+var s1lGE = f("templateName", &iSKtp, nil, nil, ks, &e1lGE)
+var sMkkV = f("templateMajorVersion", &ifHas, nil, nil, ks, &eMkkV)
+var sRPUV = f("templateMinorVersion", &ifHas, nil, nil, ks, &eRPUV)
+var s69lI = f("deploymentStatus", &iAkgy, nil, nil, ks, &e69lI)
+var sHYO4 = f("deploymentStatusMessage", &ibS30, nil, &t2, ks, &eHYO4)
+var sWsti = f("protonServiceRoleArn", &ic9eP, nil, nil, ks, &eWsti)
+var szB7m = f("environmentAccountConnectionId", &iy2bJ, nil, nil, ks, &ezB7m)
+var s4smb = f("environmentAccountId", &i4vtH, nil, nil, ks, &e4smb)
+var s4sX2 = f("spec", &iqgcq, nil, &t3, ks, &e4sX2)
+var s0g97 = f("provisioning", &iw68s, nil, nil, ks, &e0g97)
+var skOTR = f("provisioningRepository", &isnIP, &msnIP, nil, kT, &ekOTR)
+var sLwhf = f("componentRoleArn", &iRsV6, nil, nil, ks, &eLwhf)
+var sxe0c = f("codebuildRoleArn", &iRsV6, nil, nil, ks, &exe0c)
+var sJlfL = f("lastAttemptedDeploymentId", &i0tVl, nil, nil, ks, &eJlfL)
+var suhnC = f("lastSucceededDeploymentId", &i0tVl, nil, nil, ks, &euhnC)
+var svsrc = s(&ivsrc, &mvsrc, nil, kT, &evsrc)
+var s3mSF = f("id", &iy2bJ, nil, nil, ks, &e3mSF)
+var sEIoN = f("arn", &iuFWE, nil, nil, ks, &eEIoN)
+var s1I7M = f("managementAccountId", &i4vtH, nil, nil, ks, &e1I7M)
+var szggF = f("environmentAccountId", &i4vtH, nil, nil, ks, &ezggF)
+var sXxua = f("roleArn", &ic9eP, nil, nil, ks, &eXxua)
+var sCBHL = f("environmentName", &iSKtp, nil, nil, ks, &eCBHL)
+var sxclX = f("requestedAt", &pTimestamp, nil, nil, kt, &exclX)
+var sAFxo = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &eAFxo)
+var sq5lM = f("status", &iT2to, nil, nil, ks, &eq5lM)
+var sKjxh = f("componentRoleArn", &iRsV6, nil, nil, ks, &eKjxh)
+var soTZF = f("codebuildRoleArn", &iRsV6, nil, nil, ks, &eoTZF)
+var suFWE = s(&iuFWE, nil, nil, ks, &euFWE)
+var sy2bJ = s(&iy2bJ, nil, nil, ks, &ey2bJ)
+var syp5Y = s(&iyp5Y, nil, nil, ks, &eyp5Y)
+var sT2to = s(&iT2to, nil, nil, ks, &eT2to)
+var sx9m9 = s(&ix9m9, &mx9m9, nil, kL, &ex9m9)
+var sr9iM = f("member", &iT2to, nil, nil, ks, &er9iM)
+var sIZ9n = s(&iIZ9n, &mIZ9n, nil, kT, &eIZ9n)
+var sEEUl = f("id", &iy2bJ, nil, nil, ks, &eEEUl)
+var sXrwq = f("arn", &iuFWE, nil, nil, ks, &eXrwq)
+var sd8Y6 = f("managementAccountId", &i4vtH, nil, nil, ks, &ed8Y6)
+var svLRj = f("environmentAccountId", &i4vtH, nil, nil, ks, &evLRj)
+var svjOs = f("roleArn", &ic9eP, nil, nil, ks, &evjOs)
+var sZjqo = f("environmentName", &iSKtp, nil, nil, ks, &eZjqo)
+var shAOy = f("requestedAt", &pTimestamp, nil, nil, kt, &ehAOy)
+var sFQyx = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &eFQyx)
+var sIPNJ = f("status", &iT2to, nil, nil, ks, &eIPNJ)
+var s7oLD = f("componentRoleArn", &ic9eP, nil, nil, ks, &e7oLD)
+var sDgEA = s(&iDgEA, &mDgEA, nil, kL, &eDgEA)
+var s7JxL = f("member", &iIZ9n, &mIZ9n, nil, kT, &e7JxL)
+var spmZy = s(&ipmZy, nil, nil, ks, &epmZy)
+var sLGkq = s(&iLGkq, &mLGkq, nil, kT, &eLGkq)
+var sZaAH = f("spec", &iqgcq, nil, &t3, ks, &eZaAH)
+var sPD0w = f("templateName", &iSKtp, nil, nil, ks, &ePD0w)
+var sPLwe = f("templateMajorVersion", &ifHas, nil, nil, ks, &ePLwe)
+var sTtm0 = f("templateMinorVersion", &ifHas, nil, nil, ks, &eTtm0)
+var sh7QT = s(&ih7QT, &mh7QT, nil, kT, &eh7QT)
+var sVrpp = f("name", &iSKtp, nil, nil, ks, &eVrpp)
+var sL1qi = f("description", &iaKgY, nil, &t2, ks, &eL1qi)
+var sJ3js = f("createdAt", &pTimestamp, nil, nil, kt, &eJ3js)
+var sB6Vv = f("lastDeploymentAttemptedAt", &pTimestamp, nil, nil, kt, &eB6Vv)
+var sg5rI = f("lastDeploymentSucceededAt", &pTimestamp, nil, nil, kt, &eg5rI)
+var sqsEZ = f("arn", &ipmZy, nil, nil, ks, &eqsEZ)
+var sK8lX = f("templateName", &iSKtp, nil, nil, ks, &eK8lX)
+var sGYsx = f("templateMajorVersion", &ifHas, nil, nil, ks, &eGYsx)
+var szrUz = f("templateMinorVersion", &ifHas, nil, nil, ks, &ezrUz)
+var sLhrj = f("deploymentStatus", &iAkgy, nil, nil, ks, &eLhrj)
+var svWrR = f("deploymentStatusMessage", &ibS30, nil, &t2, ks, &evWrR)
+var sZEAh = f("protonServiceRoleArn", &ic9eP, nil, nil, ks, &eZEAh)
+var sxwqJ = f("environmentAccountConnectionId", &iy2bJ, nil, nil, ks, &exwqJ)
+var s1rZF = f("environmentAccountId", &i4vtH, nil, nil, ks, &e1rZF)
+var smdBP = f("provisioning", &iw68s, nil, nil, ks, &emdBP)
+var sSP7C = f("componentRoleArn", &ic9eP, nil, nil, ks, &eSP7C)
+var s22TV = f("lastAttemptedDeploymentId", &i0tVl, nil, nil, ks, &e22TV)
+var sAAk6 = f("lastSucceededDeploymentId", &i0tVl, nil, nil, ks, &eAAk6)
+var shVGe = s(&ihVGe, &mhVGe, nil, kL, &ehVGe)
+var svjBI = f("member", &ih7QT, &mh7QT, nil, kT, &evjBI)
+var swgg3 = s(&iwgg3, &mwgg3, nil, kT, &ewgg3)
+var s4wOQ = f("name", &iSKtp, nil, nil, ks, &e4wOQ)
+var soQyv = f("arn", &idZRK, nil, nil, ks, &eoQyv)
+var sVGQh = f("createdAt", &pTimestamp, nil, nil, kt, &eVGQh)
+var sPJ8i = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &ePJ8i)
+var s51xC = f("displayName", &iKtJd, nil, &t2, ks, &e51xC)
+var sRysy = f("description", &iaKgY, nil, &t2, ks, &eRysy)
+var sg9Zy = f("recommendedVersion", &ipmMQ, nil, nil, ks, &eg9Zy)
+var sH0PF = f("encryptionKey", &ic9eP, nil, nil, ks, &eH0PF)
+var sZwmM = f("provisioning", &iw68s, nil, nil, ks, &eZwmM)
+var sdZRK = s(&idZRK, nil, nil, ks, &edZRK)
+var sUMFQ = s(&iUMFQ, &mUMFQ, nil, kT, &eUMFQ)
+var s6eay = f("templateName", &iSKtp, nil, nil, ks, &e6eay)
+var s8P6k = f("majorVersion", &ifHas, nil, nil, ks, &e8P6k)
+var sl5KW = s(&il5KW, &ml5KW, nil, kL, &el5KW)
+var swfJm = f("member", &iUMFQ, &mUMFQ, nil, kT, &ewfJm)
+var sZAkH = s(&iZAkH, &mZAkH, nil, kT, &eZAkH)
+var sRaBp = f("name", &iSKtp, nil, nil, ks, &eRaBp)
+var sPS5g = f("arn", &idZRK, nil, nil, ks, &ePS5g)
+var skao8 = f("createdAt", &pTimestamp, nil, nil, kt, &ekao8)
+var syOsp = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &eyOsp)
+var sfGpc = f("displayName", &iKtJd, nil, &t2, ks, &efGpc)
+var sIq0W = f("description", &iaKgY, nil, &t2, ks, &eIq0W)
+var sFoAG = f("recommendedVersion", &ipmMQ, nil, nil, ks, &eFoAG)
+var sNOr4 = f("provisioning", &iw68s, nil, nil, ks, &eNOr4)
+var sWisR = s(&iWisR, &mWisR, nil, kL, &eWisR)
+var sxgfV = f("member", &iZAkH, &mZAkH, nil, kT, &exgfV)
+var s4YBs = s(&i4YBs, &m4YBs, nil, kT, &e4YBs)
+var sZEoy = f("templateName", &iSKtp, nil, nil, ks, &eZEoy)
+var s79Fa = f("majorVersion", &ifHas, nil, nil, ks, &e79Fa)
+var s9r0P = f("minorVersion", &ifHas, nil, nil, ks, &e9r0P)
+var sv7R8 = f("recommendedMinorVersion", &ifHas, nil, nil, ks, &ev7R8)
+var sqGjg = f("status", &ib7ty, nil, nil, ks, &eqGjg)
+var slgEB = f("statusMessage", &ibS30, nil, &t2, ks, &elgEB)
+var sAFgM = f("description", &iaKgY, nil, &t2, ks, &eAFgM)
+var sbour = f("arn", &i4Jvv, nil, nil, ks, &ebour)
+var sGtUt = f("createdAt", &pTimestamp, nil, nil, kt, &eGtUt)
+var supqy = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &eupqy)
+var srftJ = f("schema", &iN8TH, nil, &t3, ks, &erftJ)
+var s4Jvv = s(&i4Jvv, nil, nil, ks, &e4Jvv)
+var sOfFP = s(&iOfFP, &mOfFP, nil, kT, &eOfFP)
+var sEpN0 = f("templateName", &iSKtp, nil, nil, ks, &eEpN0)
+var sUJHp = f("majorVersion", &ifHas, nil, nil, ks, &eUJHp)
+var sOAQs = f("minorVersion", &ifHas, nil, nil, ks, &eOAQs)
+var skVgx = f("recommendedMinorVersion", &ifHas, nil, nil, ks, &ekVgx)
+var sjEIW = f("status", &ib7ty, nil, nil, ks, &ejEIW)
+var sbtPx = f("statusMessage", &ibS30, nil, &t2, ks, &ebtPx)
+var smPTo = f("description", &iaKgY, nil, &t2, ks, &emPTo)
+var sZnAq = f("arn", &i4Jvv, nil, nil, ks, &eZnAq)
+var sm924 = f("createdAt", &pTimestamp, nil, nil, kt, &em924)
+var s4hX5 = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &e4hX5)
+var st9Az = s(&it9Az, &mt9Az, nil, kL, &et9Az)
+var sYH6s = f("member", &iOfFP, &mOfFP, nil, kT, &eYH6s)
+var suPT3 = s(&iuPT3, nil, &t5, ks, &euPT3)
+var spmMQ = s(&ipmMQ, nil, nil, ks, &epmMQ)
+var sEwUa = s(&iEwUa, nil, nil, ks, &eEwUa)
+var sw1MU = s(&iw1MU, &mw1MU, &t6, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, &t2, ks, &eFXmQ)
+var sS3ZX = s(&iS3ZX, &mS3ZX, nil, kL, &eS3ZX)
+var szdaE = f("member", &ipBci, &mpBci, nil, kT, &ezdaE)
+var siETV = s(&iiETV, &miETV, nil, kT, &eiETV)
+var sMStI = f("key", &iTsf1, nil, nil, ks, &eMStI)
+var sEz5Y = f("value", &i0EPS, nil, nil, ks, &eEz5Y)
+var sTsf1 = s(&iTsf1, nil, nil, ks, &eTsf1)
+var skcJ7 = s(&ikcJ7, &mkcJ7, nil, kL, &ekcJ7)
+var skWQ3 = f("member", &iiETV, &miETV, nil, kT, &ekWQ3)
+var s0EPS = s(&i0EPS, nil, nil, ks, &e0EPS)
+var sdy5n = s(&idy5n, nil, nil, ks, &edy5n)
+var skTVV = s(&ikTVV, nil, nil, ki, &ekTVV)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var suscM = s(&iuscM, nil, nil, ks, &euscM)
+var sMUT4 = s(&iMUT4, &mMUT4, &t5, kT, &eMUT4)
+var swU2j = f("key", &iUCQJ, nil, nil, ks, &ewU2j)
+var s1mvy = f("valueString", &iEArD, nil, nil, ks, &e1mvy)
+var sUCQJ = s(&iUCQJ, nil, nil, ks, &eUCQJ)
+var shOFf = s(&ihOFf, &mhOFf, nil, kL, &ehOFf)
+var sM9eY = f("member", &iMUT4, &mMUT4, &t2, kT, &eM9eY)
+var sEArD = s(&iEArD, nil, nil, ks, &eEArD)
+var sC1wB = s(&iC1wB, &mC1wB, nil, kT, &eC1wB)
+var sjvxr = f("name", &iYnzN, nil, nil, ks, &ejvxr)
+var sZ4b3 = f("identifier", &iCZE7, nil, nil, ks, &eZ4b3)
+var sSYRY = f("provisioningEngine", &iELAj, nil, nil, ks, &eSYRY)
+var sELAj = s(&iELAj, nil, nil, ks, &eELAj)
+var sCZE7 = s(&iCZE7, nil, nil, ks, &eCZE7)
+var sMUMH = s(&iMUMH, &mMUMH, nil, kL, &eMUMH)
+var sz6B7 = f("member", &iC1wB, &mC1wB, nil, kT, &ez6B7)
+var sYnzN = s(&iYnzN, nil, nil, ks, &eYnzN)
+var sw68s = s(&iw68s, nil, nil, ks, &ew68s)
+var s8hnc = s(&i8hnc, &m8hnc, nil, kT, &e8hnc)
+var slUtu = f("arn", &iz9xS, nil, nil, ks, &elUtu)
+var sVgpQ = f("provider", &i0fTR, nil, nil, ks, &eVgpQ)
+var sfqzQ = f("name", &i0SVp, nil, nil, ks, &efqzQ)
+var sJDax = f("connectionArn", &ic9eP, nil, nil, ks, &eJDax)
+var sk38S = f("encryptionKey", &ic9eP, nil, nil, ks, &ek38S)
+var sz9xS = s(&iz9xS, nil, nil, ks, &ez9xS)
+var ssnIP = s(&isnIP, &msnIP, nil, kT, &esnIP)
+var sPFwM = f("arn", &iz9xS, nil, nil, ks, &ePFwM)
+var swqpf = f("provider", &i0fTR, nil, nil, ks, &ewqpf)
+var s0cZz = f("name", &i0SVp, nil, nil, ks, &e0cZz)
+var swCWY = f("branch", &iEwUa, nil, nil, ks, &ewCWY)
+var siKW3 = s(&iiKW3, &miKW3, nil, kT, &eiKW3)
+var sNV8e = f("provider", &i0fTR, nil, nil, ks, &eNV8e)
+var s1yPH = f("name", &i0SVp, nil, nil, ks, &e1yPH)
+var szlCu = f("branch", &iEwUa, nil, nil, ks, &ezlCu)
+var sWEyr = s(&iWEyr, nil, nil, ks, &eWEyr)
+var s0SVp = s(&i0SVp, nil, nil, ks, &e0SVp)
+var s0fTR = s(&i0fTR, nil, nil, ks, &e0fTR)
+var sX3wn = s(&iX3wn, &mX3wn, nil, kT, &eX3wn)
+var sPS6c = f("arn", &iz9xS, nil, nil, ks, &ePS6c)
+var spjMC = f("provider", &i0fTR, nil, nil, ks, &epjMC)
+var sFx6M = f("name", &i0SVp, nil, nil, ks, &eFx6M)
+var sP9BS = f("connectionArn", &ic9eP, nil, nil, ks, &eP9BS)
+var svTkY = s(&ivTkY, &mvTkY, nil, kL, &evTkY)
+var sQw8x = f("member", &iX3wn, &mX3wn, nil, kT, &eQw8x)
+var sFuNa = s(&iFuNa, &mFuNa, nil, kT, &eFuNa)
+var sm9BJ = f("startedAt", &pTimestamp, nil, nil, kt, &em9BJ)
+var sqiLA = f("status", &iAZTz, nil, nil, ks, &eqiLA)
+var sELU9 = f("events", &iygzX, &mygzX, nil, kL, &eELU9)
+var suhr0 = s(&iuhr0, &muhr0, nil, kT, &euhr0)
+var sBmro = f("target", &pString, nil, nil, ks, &eBmro)
+var stBkO = f("parent", &pString, nil, nil, ks, &etBkO)
+var smgJV = f("branch", &iEwUa, nil, nil, ks, &emgJV)
+var s6Vvd = f("directory", &pString, nil, nil, ks, &e6Vvd)
+var s1H5l = s(&i1H5l, &m1H5l, nil, kL, &e1H5l)
+var slxLX = f("member", &iuhr0, &muhr0, nil, kT, &elxLX)
+var sWbmu = s(&iWbmu, &mWbmu, nil, kT, &eWbmu)
+var s84A9 = f("type", &pString, nil, nil, ks, &e84A9)
+var s5TYv = f("externalId", &pString, nil, nil, ks, &e5TYv)
+var sqWPi = f("time", &pTimestamp, nil, nil, kt, &eqWPi)
+var sz5W8 = f("event", &pString, nil, nil, ks, &ez5W8)
+var sygzX = s(&iygzX, &mygzX, nil, kL, &eygzX)
+var sraG5 = f("member", &iWbmu, &mWbmu, nil, kT, &eraG5)
+var sAZTz = s(&iAZTz, nil, nil, ks, &eAZTz)
+var sci8D = s(&ici8D, &mci8D, nil, kT, &eci8D)
+var s9q7D = f("total", &pInteger, nil, nil, ki, &e9q7D)
+var sz2fU = f("failed", &pInteger, nil, nil, ki, &ez2fU)
+var s0qGh = f("upToDate", &pInteger, nil, nil, ki, &e0qGh)
+var sGVYF = f("behindMajor", &pInteger, nil, nil, ki, &eGVYF)
+var srFsb = f("behindMinor", &pInteger, nil, nil, ki, &erFsb)
+var saLyV = s(&iaLyV, nil, nil, ks, &eaLyV)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var su92O = s(&iu92O, nil, nil, ks, &eu92O)
+var svunP = s(&ivunP, &mvunP, &t7, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, &t2, ks, &ezfzD)
+var sfwUI = s(&ifwUI, &mfwUI, nil, kT, &efwUI)
+var szgrj = f("initialRevision", &iAnPf, &mAnPf, nil, kT, &ezgrj)
+var sMgql = f("targetRevision", &iAnPf, &mAnPf, nil, kT, &eMgql)
+var swU78 = f("target", &pString, nil, nil, ks, &ewU78)
+var scRBr = f("startedAt", &pTimestamp, nil, nil, kt, &ecRBr)
+var scSrC = f("status", &izxXo, nil, nil, ks, &ecSrC)
+var skaV9 = f("events", &ijG63, &mjG63, nil, kL, &ekaV9)
+var sIylL = s(&iIylL, &mIylL, nil, kT, &eIylL)
+var shzqL = f("type", &pString, nil, nil, ks, &ehzqL)
+var sSB0X = f("externalId", &pString, nil, nil, ks, &eSB0X)
+var sTAp6 = f("time", &pTimestamp, nil, nil, kt, &eTAp6)
+var sDvDE = f("event", &pString, nil, nil, ks, &eDvDE)
+var sjG63 = s(&ijG63, &mjG63, nil, kL, &ejG63)
+var sH2if = f("member", &iIylL, &mIylL, nil, kT, &eH2if)
+var szxXo = s(&izxXo, nil, nil, ks, &ezxXo)
+var sAnPf = s(&iAnPf, &mAnPf, nil, kT, &eAnPf)
+var sJn1P = f("repositoryName", &i0SVp, nil, nil, ks, &eJn1P)
+var sF45N = f("repositoryProvider", &i0fTR, nil, nil, ks, &eF45N)
+var sx6F4 = f("sha", &igsF5, nil, nil, ks, &ex6F4)
+var sljeG = f("directory", &pString, nil, nil, ks, &eljeG)
+var s3iRJ = f("branch", &iEwUa, nil, nil, ks, &e3iRJ)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sND2I = s(&iND2I, nil, nil, ks, &eND2I)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var sMiwx = s(&iMiwx, &mMiwx, nil, kT, &eMiwx)
+var sW5wI = f("bucket", &iQbiU, nil, nil, ks, &eW5wI)
+var sxu8C = f("key", &iy6pM, nil, nil, ks, &exu8C)
+var siqQT = s(&iiqQT, &miqQT, nil, kT, &eiqQT)
+var swFFe = f("name", &iSKtp, nil, nil, ks, &ewFFe)
+var sztWJ = f("description", &iaKgY, nil, &t2, ks, &eztWJ)
+var sjXWl = f("arn", &itfL7, nil, nil, ks, &ejXWl)
+var sxzeS = f("templateName", &iSKtp, nil, nil, ks, &exzeS)
+var sBUBY = f("createdAt", &pTimestamp, nil, nil, kt, &eBUBY)
+var swf0L = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &ewf0L)
+var sW0Eu = f("status", &iA0Rz, nil, nil, ks, &eW0Eu)
+var sxlf7 = f("statusMessage", &ibS30, nil, &t2, ks, &exlf7)
+var sT5zr = f("spec", &iqgcq, nil, &t3, ks, &eT5zr)
+var svMTp = f("pipeline", &i2SAE, &m2SAE, nil, kT, &evMTp)
+var syaRz = f("repositoryConnectionArn", &ic9eP, nil, nil, ks, &eyaRz)
+var s01ZV = f("repositoryId", &iWEyr, nil, nil, ks, &e01ZV)
+var sIUW3 = f("branchName", &iEwUa, nil, nil, ks, &eIUW3)
+var stfL7 = s(&itfL7, nil, nil, ks, &etfL7)
+var swmUB = s(&iwmUB, &mwmUB, nil, kT, &ewmUB)
+var siyLE = f("name", &iSKtp, nil, nil, ks, &eiyLE)
+var s10XN = f("arn", &iGPP6, nil, nil, ks, &e10XN)
+var s6o9r = f("createdAt", &pTimestamp, nil, nil, kt, &e6o9r)
+var sohPN = f("lastDeploymentAttemptedAt", &pTimestamp, nil, nil, kt, &eohPN)
+var slFg0 = f("lastDeploymentSucceededAt", &pTimestamp, nil, nil, kt, &elFg0)
+var slGEL = f("serviceName", &iSKtp, nil, nil, ks, &elGEL)
+var s7hwJ = f("environmentName", &iSKtp, nil, nil, ks, &e7hwJ)
+var sonSz = f("templateName", &iSKtp, nil, nil, ks, &eonSz)
+var s73OF = f("templateMajorVersion", &ifHas, nil, nil, ks, &e73OF)
+var sWKj4 = f("templateMinorVersion", &ifHas, nil, nil, ks, &eWKj4)
+var szAE5 = f("deploymentStatus", &iAkgy, nil, nil, ks, &ezAE5)
+var siUT4 = f("deploymentStatusMessage", &ibS30, nil, &t2, ks, &eiUT4)
+var swgfd = f("spec", &iqgcq, nil, &t3, ks, &ewgfd)
+var s6SWJ = f("lastClientRequestToken", &pString, nil, nil, ks, &e6SWJ)
+var sb1eo = f("lastAttemptedDeploymentId", &i0tVl, nil, nil, ks, &eb1eo)
+var sWe4R = f("lastSucceededDeploymentId", &i0tVl, nil, nil, ks, &eWe4R)
+var sGPP6 = s(&iGPP6, nil, nil, ks, &eGPP6)
+var skWNQ = s(&ikWNQ, &mkWNQ, nil, kT, &ekWNQ)
+var sgqZY = f("spec", &iqgcq, nil, &t3, ks, &egqZY)
+var sqgB6 = f("templateName", &iSKtp, nil, nil, ks, &eqgB6)
+var slHps = f("templateMajorVersion", &ifHas, nil, nil, ks, &elHps)
+var sdACN = f("templateMinorVersion", &ifHas, nil, nil, ks, &edACN)
+var sLBYF = f("lastSuccessfulComponentDeploymentIds", &izsom, &mzsom, nil, kL, &eLBYF)
+var sFh28 = f("lastSuccessfulEnvironmentDeploymentId", &i0tVl, nil, nil, ks, &eFh28)
+var s9wlo = f("lastSuccessfulServicePipelineDeploymentId", &i0tVl, nil, nil, ks, &e9wlo)
+var siChL = s(&iiChL, &miChL, nil, kT, &eiChL)
+var sUUnT = f("name", &iSKtp, nil, nil, ks, &eUUnT)
+var sR9nr = f("arn", &iGPP6, nil, nil, ks, &eR9nr)
+var sB0YP = f("createdAt", &pTimestamp, nil, nil, kt, &eB0YP)
+var spIXH = f("lastDeploymentAttemptedAt", &pTimestamp, nil, nil, kt, &epIXH)
+var sp74D = f("lastDeploymentSucceededAt", &pTimestamp, nil, nil, kt, &ep74D)
+var sJcaZ = f("serviceName", &iSKtp, nil, nil, ks, &eJcaZ)
+var sQ1IH = f("environmentName", &iSKtp, nil, nil, ks, &eQ1IH)
+var sijBs = f("templateName", &iSKtp, nil, nil, ks, &eijBs)
+var sThkN = f("templateMajorVersion", &ifHas, nil, nil, ks, &eThkN)
+var sE31T = f("templateMinorVersion", &ifHas, nil, nil, ks, &eE31T)
+var sgeGp = f("deploymentStatus", &iAkgy, nil, nil, ks, &egeGp)
+var syzQS = f("deploymentStatusMessage", &ibS30, nil, &t2, ks, &eyzQS)
+var sx5TR = f("lastAttemptedDeploymentId", &i0tVl, nil, nil, ks, &ex5TR)
+var syZsV = f("lastSucceededDeploymentId", &i0tVl, nil, nil, ks, &eyZsV)
+var skZ0n = s(&ikZ0n, &mkZ0n, nil, kL, &ekZ0n)
+var sfOau = f("member", &iiChL, &miChL, nil, kT, &efOau)
+var s2SAE = s(&i2SAE, &m2SAE, nil, kT, &e2SAE)
+var s1eZT = f("arn", &ic9eP, nil, nil, ks, &e1eZT)
+var sjXox = f("createdAt", &pTimestamp, nil, nil, kt, &ejXox)
+var s9oi5 = f("lastDeploymentAttemptedAt", &pTimestamp, nil, nil, kt, &e9oi5)
+var sxth7 = f("lastDeploymentSucceededAt", &pTimestamp, nil, nil, kt, &exth7)
+var sjhpU = f("templateName", &iSKtp, nil, nil, ks, &ejhpU)
+var sFObT = f("templateMajorVersion", &ifHas, nil, nil, ks, &eFObT)
+var sVQkS = f("templateMinorVersion", &ifHas, nil, nil, ks, &eVQkS)
+var s3c6k = f("deploymentStatus", &iAkgy, nil, nil, ks, &e3c6k)
+var sIJgN = f("deploymentStatusMessage", &ibS30, nil, &t2, ks, &eIJgN)
+var s9rYb = f("spec", &iqgcq, nil, &t3, ks, &e9rYb)
+var sVeWG = f("lastAttemptedDeploymentId", &i0tVl, nil, nil, ks, &eVeWG)
+var sZKDP = f("lastSucceededDeploymentId", &i0tVl, nil, nil, ks, &eZKDP)
+var sFWM1 = s(&iFWM1, &mFWM1, nil, kT, &eFWM1)
+var sMBIG = f("spec", &iqgcq, nil, &t3, ks, &eMBIG)
+var svMkV = f("templateName", &iSKtp, nil, nil, ks, &evMkV)
+var s32kX = f("templateMajorVersion", &ifHas, nil, nil, ks, &e32kX)
+var sXJVb = f("templateMinorVersion", &ifHas, nil, nil, ks, &eXJVb)
+var s0a0b = s(&i0a0b, &m0a0b, &t8, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, &t2, ks, &eqpX5)
+var sA0Rz = s(&iA0Rz, nil, nil, ks, &eA0Rz)
+var s2flm = s(&i2flm, &m2flm, nil, kT, &e2flm)
+var sqZx8 = f("name", &iSKtp, nil, nil, ks, &eqZx8)
+var sUIv0 = f("description", &iaKgY, nil, &t2, ks, &eUIv0)
+var sl7hA = f("arn", &itfL7, nil, nil, ks, &el7hA)
+var sidZA = f("templateName", &iSKtp, nil, nil, ks, &eidZA)
+var s0N0B = f("createdAt", &pTimestamp, nil, nil, kt, &e0N0B)
+var spkC2 = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &epkC2)
+var sF8uf = f("status", &iA0Rz, nil, nil, ks, &eF8uf)
+var szea8 = f("statusMessage", &ibS30, nil, &t2, ks, &ezea8)
+var sQBzM = s(&iQBzM, &mQBzM, nil, kL, &eQBzM)
+var si4oi = f("member", &i2flm, &m2flm, nil, kT, &ei4oi)
+var symUJ = s(&iymUJ, &mymUJ, nil, kT, &eymUJ)
+var sh5aW = f("serviceName", &pString, nil, nil, ks, &eh5aW)
+var sN6la = f("serviceInstanceName", &pString, nil, nil, ks, &eN6la)
+var s4ps9 = f("latestBlockers", &iS3ZX, &mS3ZX, nil, kL, &e4ps9)
+var sb2kz = s(&ib2kz, &mb2kz, nil, kT, &eb2kz)
+var s34kl = f("serviceName", &iSKtp, nil, nil, ks, &e34kl)
+var s5acu = f("repositoryProvider", &i0fTR, nil, nil, ks, &e5acu)
+var stiao = f("repositoryName", &i0SVp, nil, nil, ks, &etiao)
+var spNQo = f("branch", &iEwUa, nil, nil, ks, &epNQo)
+var sty9k = f("filePath", &iuscM, nil, nil, ks, &ety9k)
+var s811Y = s(&i811Y, &m811Y, nil, kT, &e811Y)
+var s1YWI = f("name", &iSKtp, nil, nil, ks, &e1YWI)
+var sQzOJ = f("arn", &ibuEu, nil, nil, ks, &eQzOJ)
+var sVJsi = f("createdAt", &pTimestamp, nil, nil, kt, &eVJsi)
+var sR3iE = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &eR3iE)
+var srrMo = f("displayName", &iKtJd, nil, &t2, ks, &errMo)
+var sqPjm = f("description", &iaKgY, nil, &t2, ks, &eqPjm)
+var spC2X = f("recommendedVersion", &ipmMQ, nil, nil, ks, &epC2X)
+var s0fBf = f("encryptionKey", &ic9eP, nil, nil, ks, &e0fBf)
+var sTf83 = f("pipelineProvisioning", &iw68s, nil, nil, ks, &eTf83)
+var sbuEu = s(&ibuEu, nil, nil, ks, &ebuEu)
+var salg9 = s(&ialg9, &malg9, nil, kT, &ealg9)
+var sOZVA = f("name", &iSKtp, nil, nil, ks, &eOZVA)
+var sUD62 = f("arn", &ibuEu, nil, nil, ks, &eUD62)
+var s24ZN = f("createdAt", &pTimestamp, nil, nil, kt, &e24ZN)
+var slcML = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &elcML)
+var sY5R8 = f("displayName", &iKtJd, nil, &t2, ks, &eY5R8)
+var su3rR = f("description", &iaKgY, nil, &t2, ks, &eu3rR)
+var squPU = f("recommendedVersion", &ipmMQ, nil, nil, ks, &equPU)
+var sU6wt = f("pipelineProvisioning", &iw68s, nil, nil, ks, &eU6wt)
+var shqlB = s(&ihqlB, &mhqlB, nil, kL, &ehqlB)
+var sio4P = f("member", &ialg9, &malg9, nil, kT, &eio4P)
+var sBaz3 = s(&iBaz3, &mBaz3, nil, kL, &eBaz3)
+var sPj9P = f("member", &i1sy5, nil, nil, ks, &ePj9P)
+var s1sy5 = s(&i1sy5, nil, nil, ks, &e1sy5)
+var sQEwW = s(&iQEwW, &mQEwW, nil, kT, &eQEwW)
+var sPSBT = f("templateName", &iSKtp, nil, nil, ks, &ePSBT)
+var skEtb = f("majorVersion", &ifHas, nil, nil, ks, &ekEtb)
+var srNQx = f("minorVersion", &ifHas, nil, nil, ks, &erNQx)
+var sNLc4 = f("recommendedMinorVersion", &ifHas, nil, nil, ks, &eNLc4)
+var sdDYk = f("status", &ib7ty, nil, nil, ks, &edDYk)
+var szFyJ = f("statusMessage", &ibS30, nil, &t2, ks, &ezFyJ)
+var sKkEv = f("description", &iaKgY, nil, &t2, ks, &eKkEv)
+var sWB0k = f("arn", &iHHrn, nil, nil, ks, &eWB0k)
+var sRKbF = f("createdAt", &pTimestamp, nil, nil, kt, &eRKbF)
+var sE7Qp = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &eE7Qp)
+var spGkK = f("compatibleEnvironmentTemplates", &iX8Ip, &mX8Ip, nil, kL, &epGkK)
+var s54Q4 = f("schema", &iN8TH, nil, &t3, ks, &e54Q4)
+var soeYg = f("supportedComponentSources", &iBaz3, &mBaz3, nil, kL, &eoeYg)
+var sHHrn = s(&iHHrn, nil, nil, ks, &eHHrn)
+var sVIWr = s(&iVIWr, &mVIWr, nil, kT, &eVIWr)
+var ser44 = f("templateName", &iSKtp, nil, nil, ks, &eer44)
+var skovl = f("majorVersion", &ifHas, nil, nil, ks, &ekovl)
+var sEcTY = f("minorVersion", &ifHas, nil, nil, ks, &eEcTY)
+var s0Ow2 = f("recommendedMinorVersion", &ifHas, nil, nil, ks, &e0Ow2)
+var sJlZ2 = f("status", &ib7ty, nil, nil, ks, &eJlZ2)
+var scvCk = f("statusMessage", &ibS30, nil, &t2, ks, &ecvCk)
+var swlmB = f("description", &iaKgY, nil, &t2, ks, &ewlmB)
+var sn4aQ = f("arn", &iHHrn, nil, nil, ks, &en4aQ)
+var sd59y = f("createdAt", &pTimestamp, nil, nil, kt, &ed59y)
+var sep3f = f("lastModifiedAt", &pTimestamp, nil, nil, kt, &eep3f)
+var sQ4YG = s(&iQ4YG, &mQ4YG, nil, kL, &eQ4YG)
+var sbGHz = f("member", &iVIWr, &mVIWr, nil, kT, &ebGHz)
+var sgsF5 = s(&igsF5, nil, nil, ks, &egsF5)
+var sUl7Y = s(&iUl7Y, nil, nil, ks, &eUl7Y)
+var sqgcq = s(&iqgcq, nil, &t9, ks, &eqgcq)
+var sbS30 = s(&ibS30, nil, &t5, ks, &ebS30)
+var snwdo = s(&inwdo, nil, nil, ks, &enwdo)
+var spBci = s(&ipBci, &mpBci, nil, kT, &epBci)
+var sKK2R = f("id", &pString, nil, nil, ks, &eKK2R)
+var sIRFY = f("type", &i79yb, nil, nil, ks, &eIRFY)
+var sVhlG = f("status", &iqxK1, nil, nil, ks, &eVhlG)
+var skCAK = f("createdReason", &pString, nil, nil, ks, &ekCAK)
+var sfwwG = f("createdAt", &pTimestamp, nil, nil, kt, &efwwG)
+var sasek = f("contexts", &iQNFF, &mQNFF, nil, kL, &easek)
+var sot4e = f("resolvedReason", &pString, nil, nil, ks, &eot4e)
+var sZvR5 = f("resolvedAt", &pTimestamp, nil, nil, kt, &eZvR5)
+var sYDjK = s(&iYDjK, &mYDjK, nil, kT, &eYDjK)
+var sHLtn = f("key", &pString, nil, nil, ks, &eHLtn)
+var sSzGQ = f("value", &pString, nil, nil, ks, &eSzGQ)
+var sQNFF = s(&iQNFF, &mQNFF, nil, kL, &eQNFF)
+var ssVXm = f("member", &iYDjK, &mYDjK, nil, kT, &esVXm)
+var s2LMx = s(&i2LMx, nil, nil, ks, &e2LMx)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var ssQkn = s(&isQkn, nil, &t9, ks, &esQkn)
+var sdxkU = s(&idxkU, nil, &t9, ks, &edxkU)
+var sN8TH = s(&iN8TH, nil, &t9, ks, &eN8TH)
+var sNzGo = s(&iNzGo, &mNzGo, nil, kT, &eNzGo)
+var sXAPq = f("templateName", &iSKtp, nil, nil, ks, &eXAPq)
+var sRfcK = f("templateType", &iWRv4, nil, nil, ks, &eRfcK)
+var sIMcq = f("repositoryProvider", &i0fTR, nil, nil, ks, &eIMcq)
+var s8K7H = f("repositoryName", &i0SVp, nil, nil, ks, &e8K7H)
+var ssiYZ = f("branch", &iEwUa, nil, nil, ks, &esiYZ)
+var scCd9 = f("subdirectory", &inwdo, nil, nil, ks, &ecCd9)
+var sWRv4 = s(&iWRv4, nil, nil, ks, &eWRv4)
+var sfHas = s(&ifHas, nil, nil, ks, &efHas)
+var sHAbe = s(&iHAbe, &mHAbe, nil, kU, &eHAbe)
+var sCfWH = f("s3", &iMiwx, &mMiwx, nil, kT, &eCfWH)
+var sb7ty = s(&ib7ty, nil, nil, ks, &eb7ty)
+var sOkKV = s(&iOkKV, &mOkKV, &t10, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, &t2, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t11, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, &t2, ks, &eCVAt)
+var s7xCO = s(&i7xCO, &m7xCO, nil, kT, &e7xCO)
+var sOat2 = f("id", &iy2bJ, nil, nil, ks, &eOat2)
+var smNtb = s(&imNtb, &mmNtb, nil, kT, &emNtb)
+var sspkj = f("environmentAccountConnection", &ivsrc, &mvsrc, nil, kT, &espkj)
+var s0Wb8 = s(&i0Wb8, &m0Wb8, nil, kT, &e0Wb8)
+var slRHk = f("componentName", &iSKtp, nil, nil, ks, &elRHk)
+var s8Pqh = s(&i8Pqh, &m8Pqh, nil, kT, &e8Pqh)
+var snQ2B = f("component", &iJOxw, &mJOxw, nil, kT, &enQ2B)
+var s3khY = s(&i3khY, &m3khY, nil, kT, &e3khY)
+var sMbT6 = f("environmentName", &iSKtp, nil, nil, ks, &eMbT6)
+var s230t = s(&i230t, &m230t, nil, kT, &e230t)
+var sKvil = f("environment", &iPFhA, &mPFhA, nil, kT, &eKvil)
+var sIncJ = s(&iIncJ, &mIncJ, nil, kT, &eIncJ)
+var sHwSP = f("serviceInstanceName", &iSKtp, nil, nil, ks, &eHwSP)
+var swkOa = f("serviceName", &iSKtp, nil, nil, ks, &ewkOa)
+var sixhB = s(&iixhB, &mixhB, nil, kT, &eixhB)
+var ssVcP = f("serviceInstance", &iwmUB, &mwmUB, nil, kT, &esVcP)
+var sBW1G = s(&iBW1G, &mBW1G, nil, kT, &eBW1G)
+var snTzY = f("serviceName", &iSKtp, nil, nil, ks, &enTzY)
+var seR4f = s(&ieR4f, &meR4f, nil, kT, &eeR4f)
+var s991A = f("pipeline", &i2SAE, &m2SAE, nil, kT, &e991A)
+var sM3ZQ = s(&iM3ZQ, &mM3ZQ, nil, kT, &eM3ZQ)
+var sa3vX = f("name", &iSKtp, nil, nil, ks, &ea3vX)
+var stlNU = f("description", &iaKgY, nil, &t2, ks, &etlNU)
+var sZtnc = f("serviceName", &iSKtp, nil, nil, ks, &eZtnc)
+var skKFr = f("serviceInstanceName", &iSKtp, nil, nil, ks, &ekKFr)
+var sU3JH = f("environmentName", &iSKtp, nil, nil, ks, &eU3JH)
+var s8oMj = f("templateFile", &isQkn, nil, &t3, ks, &e8oMj)
+var ssz1A = f("manifest", &idxkU, nil, &t3, ks, &esz1A)
+var sZYtz = f("serviceSpec", &iqgcq, nil, &t3, ks, &eZYtz)
+var shz3F = f("tags", &ivT8A, &mvT8A, nil, kL, &ehz3F)
+var sc6DF = f("clientToken", &iMQq9, nil, nil, ks, &ec6DF)
+var s4DpF = s(&i4DpF, &m4DpF, nil, kT, &e4DpF)
+var srsTj = f("component", &iJOxw, &mJOxw, nil, kT, &ersTj)
+var sMr2E = s(&iMr2E, &mMr2E, nil, kT, &eMr2E)
+var sZkvl = f("clientToken", &iMQq9, nil, nil, ks, &eZkvl)
+var sCVdK = f("managementAccountId", &i4vtH, nil, nil, ks, &eCVdK)
+var sRSx7 = f("roleArn", &iRsV6, nil, nil, ks, &eRSx7)
+var slYjB = f("environmentName", &iSKtp, nil, nil, ks, &elYjB)
+var sJRH2 = f("tags", &ivT8A, &mvT8A, nil, kL, &eJRH2)
+var szkPU = f("componentRoleArn", &iRsV6, nil, nil, ks, &ezkPU)
+var s0Gmv = f("codebuildRoleArn", &iRsV6, nil, nil, ks, &e0Gmv)
+var sP3o3 = s(&iP3o3, &mP3o3, nil, kT, &eP3o3)
+var sFHGd = f("environmentAccountConnection", &ivsrc, &mvsrc, nil, kT, &eFHGd)
+var suLiS = s(&iuLiS, &muLiS, nil, kT, &euLiS)
+var sS2cy = f("name", &iSKtp, nil, nil, ks, &eS2cy)
+var sM7he = f("templateName", &iSKtp, nil, nil, ks, &eM7he)
+var s1Dit = f("templateMajorVersion", &ifHas, nil, nil, ks, &e1Dit)
+var sNxFd = f("templateMinorVersion", &ifHas, nil, nil, ks, &eNxFd)
+var sgIR3 = f("description", &iaKgY, nil, &t2, ks, &egIR3)
+var sYK61 = f("spec", &iqgcq, nil, &t3, ks, &eYK61)
+var sQQUz = f("protonServiceRoleArn", &ic9eP, nil, nil, ks, &eQQUz)
+var sClBh = f("environmentAccountConnectionId", &iy2bJ, nil, nil, ks, &eClBh)
+var sz00p = f("tags", &ivT8A, &mvT8A, nil, kL, &ez00p)
+var sPeyU = f("provisioningRepository", &iiKW3, &miKW3, nil, kT, &ePeyU)
+var sCYn9 = f("componentRoleArn", &iRsV6, nil, nil, ks, &eCYn9)
+var sgx7z = f("codebuildRoleArn", &iRsV6, nil, nil, ks, &egx7z)
+var s4o7l = s(&i4o7l, &m4o7l, nil, kT, &e4o7l)
+var sAixQ = f("environment", &iPFhA, &mPFhA, nil, kT, &eAixQ)
+var sUDEi = s(&iUDEi, &mUDEi, nil, kT, &eUDEi)
+var sVsDi = f("name", &iSKtp, nil, nil, ks, &eVsDi)
+var sO2v0 = f("displayName", &iKtJd, nil, &t2, ks, &eO2v0)
+var sAhuK = f("description", &iaKgY, nil, &t2, ks, &eAhuK)
+var s6kwt = f("encryptionKey", &ic9eP, nil, nil, ks, &e6kwt)
+var swJSD = f("provisioning", &iw68s, nil, nil, ks, &ewJSD)
+var sVYEY = f("tags", &ivT8A, &mvT8A, nil, kL, &eVYEY)
+var sYxof = s(&iYxof, &mYxof, nil, kT, &eYxof)
+var sN1k2 = f("environmentTemplate", &iwgg3, &mwgg3, nil, kT, &eN1k2)
+var sf2Qj = s(&if2Qj, &mf2Qj, nil, kT, &ef2Qj)
+var s0oAv = f("clientToken", &iMQq9, nil, nil, ks, &e0oAv)
+var sJ7bP = f("templateName", &iSKtp, nil, nil, ks, &eJ7bP)
+var sAonw = f("description", &iaKgY, nil, &t2, ks, &eAonw)
+var sjG8Y = f("majorVersion", &ifHas, nil, nil, ks, &ejG8Y)
+var so0L2 = f("source", &iHAbe, &mHAbe, nil, kU, &eo0L2)
+var siHGf = f("tags", &ivT8A, &mvT8A, nil, kL, &eiHGf)
+var s3Adw = s(&i3Adw, &m3Adw, nil, kT, &e3Adw)
+var sXyc0 = f("environmentTemplateVersion", &i4YBs, &m4YBs, nil, kT, &eXyc0)
+var s4i7l = s(&i4i7l, &m4i7l, nil, kT, &e4i7l)
+var saBBf = f("provider", &i0fTR, nil, nil, ks, &eaBBf)
+var shkhZ = f("name", &i0SVp, nil, nil, ks, &ehkhZ)
+var sI3FL = f("connectionArn", &ic9eP, nil, nil, ks, &eI3FL)
+var sFAYY = f("encryptionKey", &ic9eP, nil, nil, ks, &eFAYY)
+var sZtKu = f("tags", &ivT8A, &mvT8A, nil, kL, &eZtKu)
+var sKBUy = s(&iKBUy, &mKBUy, nil, kT, &eKBUy)
+var s5ANt = f("repository", &i8hnc, &m8hnc, nil, kT, &e5ANt)
+var sruRl = s(&iruRl, &mruRl, nil, kT, &eruRl)
+var sJao3 = f("name", &iSKtp, nil, nil, ks, &eJao3)
+var sIXjQ = f("description", &iaKgY, nil, &t2, ks, &eIXjQ)
+var sxRkB = f("templateName", &iSKtp, nil, nil, ks, &exRkB)
+var sQ3ii = f("templateMajorVersion", &ifHas, nil, nil, ks, &eQ3ii)
+var sj3oP = f("templateMinorVersion", &ifHas, nil, nil, ks, &ej3oP)
+var s4nNd = f("spec", &iqgcq, nil, &t3, ks, &e4nNd)
+var svvOq = f("repositoryConnectionArn", &ic9eP, nil, nil, ks, &evvOq)
+var sRI9Y = f("repositoryId", &iWEyr, nil, nil, ks, &eRI9Y)
+var sElCK = f("branchName", &iEwUa, nil, nil, ks, &eElCK)
+var swbew = f("tags", &ivT8A, &mvT8A, nil, kL, &ewbew)
+var sQFOS = s(&iQFOS, &mQFOS, nil, kT, &eQFOS)
+var siG4u = f("name", &iSKtp, nil, nil, ks, &eiG4u)
+var smA1o = f("serviceName", &iSKtp, nil, nil, ks, &emA1o)
+var sT4CX = f("spec", &iqgcq, nil, &t3, ks, &eT4CX)
+var saGFu = f("templateMajorVersion", &ifHas, nil, nil, ks, &eaGFu)
+var s1QE4 = f("templateMinorVersion", &ifHas, nil, nil, ks, &e1QE4)
+var sqgnV = f("tags", &ivT8A, &mvT8A, nil, kL, &eqgnV)
+var soegZ = f("clientToken", &iMQq9, nil, nil, ks, &eoegZ)
+var sXDcE = s(&iXDcE, &mXDcE, nil, kT, &eXDcE)
+var sbWft = f("serviceInstance", &iwmUB, &mwmUB, nil, kT, &ebWft)
+var snHqb = s(&inHqb, &mnHqb, nil, kT, &enHqb)
+var sJ1zB = f("service", &iiqQT, &miqQT, nil, kT, &eJ1zB)
+var s8BRf = s(&i8BRf, &m8BRf, nil, kT, &e8BRf)
+var sjhC1 = f("serviceName", &iSKtp, nil, nil, ks, &ejhC1)
+var scnja = f("repositoryProvider", &i0fTR, nil, nil, ks, &ecnja)
+var sCayd = f("repositoryName", &i0SVp, nil, nil, ks, &eCayd)
+var ssW75 = f("branch", &iEwUa, nil, nil, ks, &esW75)
+var saa9Y = f("filePath", &iuscM, nil, nil, ks, &eaa9Y)
+var sTtJh = s(&iTtJh, &mTtJh, nil, kT, &eTtJh)
+var sAbMf = f("serviceSyncConfig", &ib2kz, &mb2kz, nil, kT, &eAbMf)
+var sNHBU = s(&iNHBU, &mNHBU, nil, kT, &eNHBU)
+var sx4VG = f("name", &iSKtp, nil, nil, ks, &ex4VG)
+var spHbf = f("displayName", &iKtJd, nil, &t2, ks, &epHbf)
+var sgUKB = f("description", &iaKgY, nil, &t2, ks, &egUKB)
+var sRAlU = f("encryptionKey", &ic9eP, nil, nil, ks, &eRAlU)
+var s3lgq = f("pipelineProvisioning", &iw68s, nil, nil, ks, &e3lgq)
+var sBrOF = f("tags", &ivT8A, &mvT8A, nil, kL, &eBrOF)
+var slk06 = s(&ilk06, &mlk06, nil, kT, &elk06)
+var skHFB = f("serviceTemplate", &i811Y, &m811Y, nil, kT, &ekHFB)
+var sJWox = s(&iJWox, &mJWox, nil, kT, &eJWox)
+var swIgr = f("clientToken", &iMQq9, nil, nil, ks, &ewIgr)
+var sQiYS = f("templateName", &iSKtp, nil, nil, ks, &eQiYS)
+var sc8TY = f("description", &iaKgY, nil, &t2, ks, &ec8TY)
+var sQgqJ = f("majorVersion", &ifHas, nil, nil, ks, &eQgqJ)
+var s3pAz = f("source", &iHAbe, &mHAbe, nil, kU, &e3pAz)
+var swC1w = f("compatibleEnvironmentTemplates", &ipEuR, &mpEuR, nil, kL, &ewC1w)
+var scVzd = f("tags", &ivT8A, &mvT8A, nil, kL, &ecVzd)
+var stc1j = f("supportedComponentSources", &iBaz3, &mBaz3, nil, kL, &etc1j)
+var slJTX = s(&ilJTX, &mlJTX, nil, kT, &elJTX)
+var sbyAP = f("serviceTemplateVersion", &iQEwW, &mQEwW, nil, kT, &ebyAP)
+var sjZZ8 = s(&ijZZ8, &mjZZ8, nil, kT, &ejZZ8)
+var sBj6O = f("templateName", &iSKtp, nil, nil, ks, &eBj6O)
+var szKKG = f("templateType", &iWRv4, nil, nil, ks, &ezKKG)
+var s4iWV = f("repositoryProvider", &i0fTR, nil, nil, ks, &e4iWV)
+var scult = f("repositoryName", &i0SVp, nil, nil, ks, &ecult)
+var sp3Cr = f("branch", &iEwUa, nil, nil, ks, &ep3Cr)
+var sgyIC = f("subdirectory", &inwdo, nil, nil, ks, &egyIC)
+var sU2lk = s(&iU2lk, &mU2lk, nil, kT, &eU2lk)
+var sYWL1 = f("templateSyncConfig", &iNzGo, &mNzGo, nil, kT, &eYWL1)
+var sksJe = s(&iksJe, &mksJe, nil, kT, &eksJe)
+var sWuC0 = f("name", &iSKtp, nil, nil, ks, &eWuC0)
+var sCco9 = s(&iCco9, &mCco9, nil, kT, &eCco9)
+var slSXf = f("component", &iJOxw, &mJOxw, nil, kT, &elSXf)
+var sKWU9 = s(&iKWU9, &mKWU9, nil, kT, &eKWU9)
+var sycF0 = f("id", &i0tVl, nil, nil, ks, &eycF0)
+var svCR6 = s(&ivCR6, &mvCR6, nil, kT, &evCR6)
+var sQfHf = f("deployment", &iIRM9, &mIRM9, nil, kT, &eQfHf)
+var sIj9B = s(&iIj9B, &mIj9B, nil, kT, &eIj9B)
+var siWD2 = f("id", &iy2bJ, nil, nil, ks, &eiWD2)
+var smhBl = s(&imhBl, &mmhBl, nil, kT, &emhBl)
+var sYTEu = f("environmentAccountConnection", &ivsrc, &mvsrc, nil, kT, &eYTEu)
+var s6Hjs = s(&i6Hjs, &m6Hjs, nil, kT, &e6Hjs)
+var sxGFt = f("name", &iSKtp, nil, nil, ks, &exGFt)
+var sYUq9 = s(&iYUq9, &mYUq9, nil, kT, &eYUq9)
+var s3h8M = f("environment", &iPFhA, &mPFhA, nil, kT, &e3h8M)
+var sx1Cz = s(&ix1Cz, &mx1Cz, nil, kT, &ex1Cz)
+var scs99 = f("name", &iSKtp, nil, nil, ks, &ecs99)
+var s3V5R = s(&i3V5R, &m3V5R, nil, kT, &e3V5R)
+var sDVPI = f("environmentTemplate", &iwgg3, &mwgg3, nil, kT, &eDVPI)
+var skd8h = s(&ikd8h, &mkd8h, nil, kT, &ekd8h)
+var si4XR = f("templateName", &iSKtp, nil, nil, ks, &ei4XR)
+var swzhM = f("majorVersion", &ifHas, nil, nil, ks, &ewzhM)
+var sf29n = f("minorVersion", &ifHas, nil, nil, ks, &ef29n)
+var sEQVA = s(&iEQVA, &mEQVA, nil, kT, &eEQVA)
+var sJkL3 = f("environmentTemplateVersion", &i4YBs, &m4YBs, nil, kT, &eJkL3)
+var s0BoT = s(&i0BoT, &m0BoT, nil, kT, &e0BoT)
+var sCn01 = f("provider", &i0fTR, nil, nil, ks, &eCn01)
+var sia6i = f("name", &i0SVp, nil, nil, ks, &eia6i)
+var sBz3s = s(&iBz3s, &mBz3s, nil, kT, &eBz3s)
+var s07GP = f("repository", &i8hnc, &m8hnc, nil, kT, &e07GP)
+var sHZuO = s(&iHZuO, &mHZuO, nil, kT, &eHZuO)
+var skbxl = f("name", &iSKtp, nil, nil, ks, &ekbxl)
+var sefN0 = s(&iefN0, &mefN0, nil, kT, &eefN0)
+var skUIh = f("service", &iiqQT, &miqQT, nil, kT, &ekUIh)
+var sgpBX = s(&igpBX, &mgpBX, nil, kT, &egpBX)
+var sJzAq = f("serviceName", &iSKtp, nil, nil, ks, &eJzAq)
+var soJ2x = s(&ioJ2x, &moJ2x, nil, kT, &eoJ2x)
+var sX7ol = f("serviceSyncConfig", &ib2kz, &mb2kz, nil, kT, &eX7ol)
+var srjhe = s(&irjhe, &mrjhe, nil, kT, &erjhe)
+var sQzH2 = f("name", &iSKtp, nil, nil, ks, &eQzH2)
+var sRvwK = s(&iRvwK, &mRvwK, nil, kT, &eRvwK)
+var sS2Ym = f("serviceTemplate", &i811Y, &m811Y, nil, kT, &eS2Ym)
+var s11m7 = s(&i11m7, &m11m7, nil, kT, &e11m7)
+var skXOK = f("templateName", &iSKtp, nil, nil, ks, &ekXOK)
+var sEUtO = f("majorVersion", &ifHas, nil, nil, ks, &eEUtO)
+var se4V0 = f("minorVersion", &ifHas, nil, nil, ks, &ee4V0)
+var st71U = s(&it71U, &mt71U, nil, kT, &et71U)
+var sqiFK = f("serviceTemplateVersion", &iQEwW, &mQEwW, nil, kT, &eqiFK)
+var scY3B = s(&icY3B, &mcY3B, nil, kT, &ecY3B)
+var sWoA7 = f("templateName", &iSKtp, nil, nil, ks, &eWoA7)
+var sY4KB = f("templateType", &iWRv4, nil, nil, ks, &eY4KB)
+var s6K0f = s(&i6K0f, &m6K0f, nil, kT, &e6K0f)
+var sXGAs = f("templateSyncConfig", &iNzGo, &mNzGo, nil, kT, &eXGAs)
+var svk0z = s(&ivk0z, nil, nil, kT, &evk0z)
+var sq1lt = s(&iq1lt, &mq1lt, nil, kT, &eq1lt)
+var syFGr = f("accountSettings", &i56yS, &m56yS, nil, kT, &eyFGr)
+var sBm0h = s(&iBm0h, &mBm0h, nil, kT, &eBm0h)
+var sUGcq = f("name", &iSKtp, nil, nil, ks, &eUGcq)
+var sxklC = s(&ixklC, &mxklC, nil, kT, &exklC)
+var sYlcQ = f("component", &iJOxw, &mJOxw, nil, kT, &eYlcQ)
+var sj3dT = s(&ij3dT, &mj3dT, nil, kT, &ej3dT)
+var sjEfJ = f("id", &i0tVl, nil, nil, ks, &ejEfJ)
+var sGfZI = f("environmentName", &iSKtp, nil, nil, ks, &eGfZI)
+var sn1aO = f("serviceName", &iSKtp, nil, nil, ks, &en1aO)
+var s4Jq3 = f("serviceInstanceName", &iSKtp, nil, nil, ks, &e4Jq3)
+var srCdR = f("componentName", &iSKtp, nil, nil, ks, &erCdR)
+var srGqI = s(&irGqI, &mrGqI, nil, kT, &erGqI)
+var sKBrR = f("deployment", &iIRM9, &mIRM9, nil, kT, &eKBrR)
+var sDLxN = s(&iDLxN, &mDLxN, nil, kT, &eDLxN)
+var szXp4 = f("id", &iy2bJ, nil, nil, ks, &ezXp4)
+var slYjG = s(&ilYjG, &mlYjG, nil, kT, &elYjG)
+var s2G7C = f("environmentAccountConnection", &ivsrc, &mvsrc, nil, kT, &e2G7C)
+var sS9JU = s(&iS9JU, &mS9JU, nil, kT, &eS9JU)
+var sHiBj = f("name", &iSKtp, nil, nil, ks, &eHiBj)
+var skP21 = s(&ikP21, &mkP21, nil, kT, &ekP21)
+var sF9C7 = f("environment", &iPFhA, &mPFhA, nil, kT, &eF9C7)
+var sgm8w = s(&igm8w, &mgm8w, nil, kT, &egm8w)
+var sbJn4 = f("name", &iSKtp, nil, nil, ks, &ebJn4)
+var sXTD2 = s(&iXTD2, &mXTD2, nil, kT, &eXTD2)
+var sGPdL = f("environmentTemplate", &iwgg3, &mwgg3, nil, kT, &eGPdL)
+var svTE3 = s(&ivTE3, &mvTE3, nil, kT, &evTE3)
+var sovM9 = f("templateName", &iSKtp, nil, nil, ks, &eovM9)
+var sfbIh = f("majorVersion", &ifHas, nil, nil, ks, &efbIh)
+var skF1J = f("minorVersion", &ifHas, nil, nil, ks, &ekF1J)
+var sd1ob = s(&id1ob, &md1ob, nil, kT, &ed1ob)
+var skGwS = f("environmentTemplateVersion", &i4YBs, &m4YBs, nil, kT, &ekGwS)
+var slsLe = s(&ilsLe, &mlsLe, nil, kT, &elsLe)
+var skeFp = f("provider", &i0fTR, nil, nil, ks, &ekeFp)
+var s3Csd = f("name", &i0SVp, nil, nil, ks, &e3Csd)
+var sukf2 = s(&iukf2, &mukf2, nil, kT, &eukf2)
+var s8Fu2 = f("repository", &i8hnc, &m8hnc, nil, kT, &e8Fu2)
+var szb9t = s(&izb9t, &mzb9t, nil, kT, &ezb9t)
+var stayq = f("repositoryName", &i0SVp, nil, nil, ks, &etayq)
+var szTDj = f("repositoryProvider", &i0fTR, nil, nil, ks, &ezTDj)
+var s38c9 = f("branch", &iEwUa, nil, nil, ks, &e38c9)
+var sZXQW = f("syncType", &i2LMx, nil, nil, ks, &eZXQW)
+var sD9g4 = s(&iD9g4, &mD9g4, nil, kT, &eD9g4)
+var s1fa1 = f("latestSync", &iFuNa, &mFuNa, nil, kT, &e1fa1)
+var sxFvz = s(&ixFvz, nil, nil, kT, &exFvz)
+var sN3r3 = s(&iN3r3, &mN3r3, nil, kT, &eN3r3)
+var s7WcH = f("counts", &ijXSH, &mjXSH, nil, kT, &e7WcH)
+var sVJmL = s(&iVJmL, &mVJmL, nil, kT, &eVJmL)
+var sbHYr = f("name", &iSKtp, nil, nil, ks, &ebHYr)
+var sxDHI = s(&ixDHI, &mxDHI, nil, kT, &exDHI)
+var sPSxa = f("name", &iSKtp, nil, nil, ks, &ePSxa)
+var slOPr = f("serviceName", &iSKtp, nil, nil, ks, &elOPr)
+var sWxxH = s(&iWxxH, &mWxxH, nil, kT, &eWxxH)
+var sgTmM = f("serviceInstance", &iwmUB, &mwmUB, nil, kT, &egTmM)
+var sKJ2h = s(&iKJ2h, &mKJ2h, nil, kT, &eKJ2h)
+var slnv0 = f("serviceName", &iSKtp, nil, nil, ks, &elnv0)
+var s9wlQ = f("serviceInstanceName", &iSKtp, nil, nil, ks, &e9wlQ)
+var svZBr = s(&ivZBr, &mvZBr, nil, kT, &evZBr)
+var sZTHx = f("latestSync", &ifwUI, &mfwUI, nil, kT, &eZTHx)
+var srC9s = f("latestSuccessfulSync", &ifwUI, &mfwUI, nil, kT, &erC9s)
+var s4pg4 = f("desiredState", &iAnPf, &mAnPf, nil, kT, &e4pg4)
+var s9pyt = s(&i9pyt, &m9pyt, nil, kT, &e9pyt)
+var sRTak = f("service", &iiqQT, &miqQT, nil, kT, &eRTak)
+var seiY6 = s(&ieiY6, &meiY6, nil, kT, &eeiY6)
+var sTWm1 = f("serviceName", &iSKtp, nil, nil, ks, &eTWm1)
+var sMbo6 = f("serviceInstanceName", &iSKtp, nil, nil, ks, &eMbo6)
+var stOYX = s(&itOYX, &mtOYX, nil, kT, &etOYX)
+var sg5KI = f("serviceSyncBlockerSummary", &iymUJ, &mymUJ, nil, kT, &eg5KI)
+var ssiJi = s(&isiJi, &msiJi, nil, kT, &esiJi)
+var sJUTt = f("serviceName", &iSKtp, nil, nil, ks, &eJUTt)
+var sweOs = s(&iweOs, &mweOs, nil, kT, &eweOs)
+var scJtp = f("serviceSyncConfig", &ib2kz, &mb2kz, nil, kT, &ecJtp)
+var s4DOZ = s(&i4DOZ, &m4DOZ, nil, kT, &e4DOZ)
+var svx0c = f("name", &iSKtp, nil, nil, ks, &evx0c)
+var sNw7Z = s(&iNw7Z, &mNw7Z, nil, kT, &eNw7Z)
+var sNcYp = f("serviceTemplate", &i811Y, &m811Y, nil, kT, &eNcYp)
+var s6Tmz = s(&i6Tmz, &m6Tmz, nil, kT, &e6Tmz)
+var skrIJ = f("templateName", &iSKtp, nil, nil, ks, &ekrIJ)
+var sXRtS = f("majorVersion", &ifHas, nil, nil, ks, &eXRtS)
+var sJiij = f("minorVersion", &ifHas, nil, nil, ks, &eJiij)
+var sjtss = s(&ijtss, &mjtss, nil, kT, &ejtss)
+var sjLms = f("serviceTemplateVersion", &iQEwW, &mQEwW, nil, kT, &ejLms)
+var stuFg = s(&ituFg, &mtuFg, nil, kT, &etuFg)
+var s4Oa7 = f("templateName", &iSKtp, nil, nil, ks, &e4Oa7)
+var slSKX = f("templateType", &iWRv4, nil, nil, ks, &elSKX)
+var sRh7r = s(&iRh7r, &mRh7r, nil, kT, &eRh7r)
+var sskFm = f("templateSyncConfig", &iNzGo, &mNzGo, nil, kT, &eskFm)
+var siFt1 = s(&iiFt1, &miFt1, nil, kT, &eiFt1)
+var sfEpl = f("templateName", &iSKtp, nil, nil, ks, &efEpl)
+var syqnU = f("templateType", &iWRv4, nil, nil, ks, &eyqnU)
+var sX8xU = f("templateVersion", &ifHas, nil, nil, ks, &eX8xU)
+var sUdrQ = s(&iUdrQ, &mUdrQ, nil, kT, &eUdrQ)
+var sBDiL = f("latestSync", &ifwUI, &mfwUI, nil, kT, &eBDiL)
+var sMYtt = f("latestSuccessfulSync", &ifwUI, &mfwUI, nil, kT, &eMYtt)
+var s5got = f("desiredState", &iAnPf, &mAnPf, nil, kT, &e5got)
+var sddZs = s(&iddZs, &mddZs, nil, kT, &eddZs)
+var sJFYc = f("componentName", &iSKtp, nil, nil, ks, &eJFYc)
+var s8M4k = f("nextToken", &ioHu7, nil, nil, ks, &e8M4k)
+var srF8m = f("deploymentId", &i0tVl, nil, nil, ks, &erF8m)
+var smDwx = s(&imDwx, &mmDwx, nil, kT, &emDwx)
+var sGLG5 = f("nextToken", &ioHu7, nil, nil, ks, &eGLG5)
+var s8I3N = f("outputs", &ihOFf, &mhOFf, nil, kL, &e8I3N)
+var sttCD = s(&ittCD, &mttCD, nil, kT, &ettCD)
+var scTxu = f("componentName", &iSKtp, nil, nil, ks, &ecTxu)
+var stcnc = f("nextToken", &ioHu7, nil, nil, ks, &etcnc)
+var sfnLg = s(&ifnLg, &mfnLg, nil, kT, &efnLg)
+var szqE4 = f("nextToken", &ioHu7, nil, nil, ks, &ezqE4)
+var s3ERM = f("provisionedResources", &iMUMH, &mMUMH, nil, kL, &e3ERM)
+var sQEox = s(&iQEox, &mQEox, nil, kT, &eQEox)
+var sTqaM = f("nextToken", &iEW8R, nil, nil, ks, &eTqaM)
+var sfE8r = f("environmentName", &iSKtp, nil, nil, ks, &efE8r)
+var s31pU = f("serviceName", &iSKtp, nil, nil, ks, &e31pU)
+var swLzg = f("serviceInstanceName", &iSKtp, nil, nil, ks, &ewLzg)
+var suZoR = f("maxResults", &ikTVV, nil, nil, ki, &euZoR)
+var s4i8t = s(&i4i8t, &m4i8t, nil, kT, &e4i8t)
+var sIsN2 = f("nextToken", &iEW8R, nil, nil, ks, &eIsN2)
+var s54fD = f("components", &iYtmI, &mYtmI, nil, kL, &e54fD)
+var s93YD = s(&i93YD, &m93YD, nil, kT, &e93YD)
+var sKwpZ = f("nextToken", &iEW8R, nil, nil, ks, &eKwpZ)
+var sY3U9 = f("environmentName", &iSKtp, nil, nil, ks, &eY3U9)
+var syCNo = f("serviceName", &iSKtp, nil, nil, ks, &eyCNo)
+var s8qdv = f("serviceInstanceName", &iSKtp, nil, nil, ks, &e8qdv)
+var swuD9 = f("componentName", &iSKtp, nil, nil, ks, &ewuD9)
+var sffij = f("maxResults", &ikTVV, nil, nil, ki, &effij)
+var sWBAd = s(&iWBAd, &mWBAd, nil, kT, &eWBAd)
+var snhy9 = f("nextToken", &iEW8R, nil, nil, ks, &enhy9)
+var sXv4G = f("deployments", &iUuvp, &mUuvp, nil, kL, &eXv4G)
+var sdaxD = s(&idaxD, &mdaxD, nil, kT, &edaxD)
+var sENGQ = f("requestedBy", &iyp5Y, nil, nil, ks, &eENGQ)
+var shWrr = f("environmentName", &iSKtp, nil, nil, ks, &ehWrr)
+var sUHer = f("statuses", &ix9m9, &mx9m9, nil, kL, &eUHer)
+var sQjP3 = f("nextToken", &iEW8R, nil, nil, ks, &eQjP3)
+var s0Ucr = f("maxResults", &ikTVV, nil, nil, ki, &e0Ucr)
+var sLJgZ = s(&iLJgZ, &mLJgZ, nil, kT, &eLJgZ)
+var sbT9j = f("environmentAccountConnections", &iDgEA, &mDgEA, nil, kL, &ebT9j)
+var s2KOD = f("nextToken", &iEW8R, nil, nil, ks, &e2KOD)
+var sjgHl = s(&ijgHl, &mjgHl, nil, kT, &ejgHl)
+var sevMf = f("environmentName", &iSKtp, nil, nil, ks, &eevMf)
+var sfYcH = f("nextToken", &ioHu7, nil, nil, ks, &efYcH)
+var szhmW = f("deploymentId", &i0tVl, nil, nil, ks, &ezhmW)
+var sYKA2 = s(&iYKA2, &mYKA2, nil, kT, &eYKA2)
+var sB1kj = f("nextToken", &ioHu7, nil, nil, ks, &eB1kj)
+var sHjgN = f("outputs", &ihOFf, &mhOFf, nil, kL, &eHjgN)
+var sXFrL = s(&iXFrL, &mXFrL, nil, kT, &eXFrL)
+var sd40v = f("environmentName", &iSKtp, nil, nil, ks, &ed40v)
+var s0JmM = f("nextToken", &ioHu7, nil, nil, ks, &e0JmM)
+var sgsUP = s(&igsUP, &mgsUP, nil, kT, &egsUP)
+var saD9H = f("nextToken", &ioHu7, nil, nil, ks, &eaD9H)
+var sBU8K = f("provisionedResources", &iMUMH, &mMUMH, nil, kL, &eBU8K)
+var sTNUz = s(&iTNUz, &mTNUz, nil, kT, &eTNUz)
+var sVbn4 = f("nextToken", &iEW8R, nil, nil, ks, &eVbn4)
+var s9Xqw = f("maxResults", &ikTVV, nil, nil, ki, &e9Xqw)
+var sXDTr = f("environmentTemplates", &il5KW, &ml5KW, nil, kL, &eXDTr)
+var so0uC = s(&io0uC, &mo0uC, nil, kT, &eo0uC)
+var sJCFB = f("nextToken", &iEW8R, nil, nil, ks, &eJCFB)
+var sUnLh = f("environments", &ihVGe, &mhVGe, nil, kL, &eUnLh)
+var sUvDM = s(&iUvDM, &mUvDM, nil, kT, &eUvDM)
+var su6Ag = f("nextToken", &iEW8R, nil, nil, ks, &eu6Ag)
+var sFkgc = f("maxResults", &ikTVV, nil, nil, ki, &eFkgc)
+var sIXB3 = s(&iIXB3, &mIXB3, nil, kT, &eIXB3)
+var s26Ox = f("nextToken", &iEW8R, nil, nil, ks, &e26Ox)
+var spQUk = f("templates", &iWisR, &mWisR, nil, kL, &epQUk)
+var sK7kW = s(&iK7kW, &mK7kW, nil, kT, &eK7kW)
+var saX7o = f("nextToken", &iEW8R, nil, nil, ks, &eaX7o)
+var s8p2t = f("maxResults", &ikTVV, nil, nil, ki, &e8p2t)
+var so7WQ = f("templateName", &iSKtp, nil, nil, ks, &eo7WQ)
+var shtYQ = f("majorVersion", &ifHas, nil, nil, ks, &ehtYQ)
+var sAUy4 = s(&iAUy4, &mAUy4, nil, kT, &eAUy4)
+var sM5Ev = f("nextToken", &iEW8R, nil, nil, ks, &eM5Ev)
+var sKtzv = f("templateVersions", &it9Az, &mt9Az, nil, kL, &eKtzv)
+var sK3Yp = s(&iK3Yp, &mK3Yp, nil, kT, &eK3Yp)
+var ssJKm = f("nextToken", &iEW8R, nil, nil, ks, &esJKm)
+var s42IT = f("maxResults", &ikTVV, nil, nil, ki, &e42IT)
+var sTQui = s(&iTQui, &mTQui, nil, kT, &eTQui)
+var st2e3 = f("nextToken", &iEW8R, nil, nil, ks, &et2e3)
+var s5ZBS = f("repositories", &ivTkY, &mvTkY, nil, kL, &e5ZBS)
+var spmhj = s(&ipmhj, &mpmhj, nil, kT, &epmhj)
+var ssuCl = f("repositoryName", &i0SVp, nil, nil, ks, &esuCl)
+var s4eHQ = f("repositoryProvider", &i0fTR, nil, nil, ks, &e4eHQ)
+var srD1O = f("syncType", &i2LMx, nil, nil, ks, &erD1O)
+var sgZfk = f("nextToken", &ioHu7, nil, nil, ks, &egZfk)
+var sC8ZS = s(&iC8ZS, &mC8ZS, nil, kT, &eC8ZS)
+var soIlU = f("nextToken", &ioHu7, nil, nil, ks, &eoIlU)
+var sM8Kj = f("syncDefinitions", &i1H5l, &m1H5l, nil, kL, &eM8Kj)
+var spcuz = s(&ipcuz, &mpcuz, nil, kT, &epcuz)
+var sxSJZ = f("serviceInstanceName", &iSKtp, nil, nil, ks, &exSJZ)
+var sXoYD = f("serviceName", &iSKtp, nil, nil, ks, &eXoYD)
+var sYO1X = f("nextToken", &ioHu7, nil, nil, ks, &eYO1X)
+var s13i8 = f("deploymentId", &i0tVl, nil, nil, ks, &e13i8)
+var sX0Oa = s(&iX0Oa, &mX0Oa, nil, kT, &eX0Oa)
+var s7gSA = f("nextToken", &ioHu7, nil, nil, ks, &e7gSA)
+var sn23B = f("outputs", &ihOFf, &mhOFf, nil, kL, &en23B)
+var sXQaM = s(&iXQaM, &mXQaM, nil, kT, &eXQaM)
+var sNZav = f("serviceName", &iSKtp, nil, nil, ks, &eNZav)
+var sckCv = f("serviceInstanceName", &iSKtp, nil, nil, ks, &eckCv)
+var szgE4 = f("nextToken", &ioHu7, nil, nil, ks, &ezgE4)
+var sHOMS = s(&iHOMS, &mHOMS, nil, kT, &eHOMS)
+var sXLE7 = f("nextToken", &ioHu7, nil, nil, ks, &eXLE7)
+var sK79a = f("provisionedResources", &iMUMH, &mMUMH, nil, kL, &eK79a)
+var s5kVl = s(&i5kVl, &m5kVl, nil, kT, &e5kVl)
+var sXwhO = f("serviceName", &iSKtp, nil, nil, ks, &eXwhO)
+var sTjWt = f("nextToken", &iEW8R, nil, nil, ks, &eTjWt)
+var sJlza = f("maxResults", &ikTVV, nil, nil, ki, &eJlza)
+var sP8TK = f("filters", &ikcJ7, &mkcJ7, nil, kL, &eP8TK)
+var s36m6 = f("sortBy", &idy5n, nil, nil, ks, &e36m6)
+var sb2kk = f("sortOrder", &iUl7Y, nil, nil, ks, &eb2kk)
+var sxvw6 = s(&ixvw6, &mxvw6, nil, kT, &exvw6)
+var sjid1 = f("nextToken", &iEW8R, nil, nil, ks, &ejid1)
+var sCUt6 = f("serviceInstances", &ikZ0n, &mkZ0n, nil, kL, &eCUt6)
+var sb1Ut = s(&ib1Ut, &mb1Ut, nil, kT, &eb1Ut)
+var spzmi = f("serviceName", &iSKtp, nil, nil, ks, &epzmi)
+var su0wa = f("nextToken", &ioHu7, nil, nil, ks, &eu0wa)
+var s98MN = f("deploymentId", &i0tVl, nil, nil, ks, &e98MN)
+var s5XMd = s(&i5XMd, &m5XMd, nil, kT, &e5XMd)
+var shdtb = f("nextToken", &ioHu7, nil, nil, ks, &ehdtb)
+var siJlw = f("outputs", &ihOFf, &mhOFf, nil, kL, &eiJlw)
+var s8nJt = s(&i8nJt, &m8nJt, nil, kT, &e8nJt)
+var sHFgD = f("serviceName", &iSKtp, nil, nil, ks, &eHFgD)
+var sEDEc = f("nextToken", &ioHu7, nil, nil, ks, &eEDEc)
+var sT8ke = s(&iT8ke, &mT8ke, nil, kT, &eT8ke)
+var sjcXJ = f("nextToken", &ioHu7, nil, nil, ks, &ejcXJ)
+var s9ech = f("provisionedResources", &iMUMH, &mMUMH, nil, kL, &e9ech)
+var sHhrT = s(&iHhrT, &mHhrT, nil, kT, &eHhrT)
+var sRYrA = f("nextToken", &iEW8R, nil, nil, ks, &eRYrA)
+var syDAd = f("maxResults", &ikTVV, nil, nil, ki, &eyDAd)
+var s0nKC = s(&i0nKC, &m0nKC, nil, kT, &e0nKC)
+var sLS4Z = f("nextToken", &iEW8R, nil, nil, ks, &eLS4Z)
+var shVxp = f("services", &iQBzM, &mQBzM, nil, kL, &ehVxp)
+var sItyA = s(&iItyA, &mItyA, nil, kT, &eItyA)
+var sMwYI = f("nextToken", &iEW8R, nil, nil, ks, &eMwYI)
+var sFHvQ = f("maxResults", &ikTVV, nil, nil, ki, &eFHvQ)
+var slM7w = s(&ilM7w, &mlM7w, nil, kT, &elM7w)
+var sM8cZ = f("nextToken", &iEW8R, nil, nil, ks, &eM8cZ)
+var sNFri = f("templates", &ihqlB, &mhqlB, nil, kL, &eNFri)
+var sid6g = s(&iid6g, &mid6g, nil, kT, &eid6g)
+var s126r = f("nextToken", &iEW8R, nil, nil, ks, &e126r)
+var sA8k8 = f("maxResults", &ikTVV, nil, nil, ki, &eA8k8)
+var suFV8 = f("templateName", &iSKtp, nil, nil, ks, &euFV8)
+var sULJS = f("majorVersion", &ifHas, nil, nil, ks, &eULJS)
+var ssqkw = s(&isqkw, &msqkw, nil, kT, &esqkw)
+var s69R6 = f("nextToken", &iEW8R, nil, nil, ks, &e69R6)
+var s55ag = f("templateVersions", &iQ4YG, &mQ4YG, nil, kL, &e55ag)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ic9eP, nil, &t12, ks, &ebcjk)
+var s6PqP = f("nextToken", &pString, nil, &t13, ks, &e6PqP)
+var shRFD = f("maxResults", &ikTVV, nil, &t14, ki, &ehRFD)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &ivT8A, &mvT8A, nil, kL, &e1hHY)
+var s6Yj2 = f("nextToken", &pString, nil, nil, ks, &e6Yj2)
+var s1MyJ = s(&i1MyJ, &m1MyJ, nil, kT, &e1MyJ)
+var sttM8 = f("resourceArn", &ic9eP, nil, nil, ks, &ettM8)
+var stD0L = f("status", &iaLyV, nil, nil, ks, &etD0L)
+var smXb2 = f("outputs", &ihOFf, &mhOFf, nil, kL, &emXb2)
+var ssCJY = f("deploymentId", &i0tVl, nil, nil, ks, &esCJY)
+var slVDH = f("statusMessage", &ibS30, nil, &t2, ks, &elVDH)
+var sYLg6 = s(&iYLg6, nil, nil, kT, &eYLg6)
+var sQnVB = s(&iQnVB, &mQnVB, nil, kT, &eQnVB)
+var scRiL = f("id", &iy2bJ, nil, nil, ks, &ecRiL)
+var suj2x = s(&iuj2x, &muj2x, nil, kT, &euj2x)
+var smrrq = f("environmentAccountConnection", &ivsrc, &mvsrc, nil, kT, &emrrq)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ic9eP, nil, &t12, ks, &esAPj)
+var sYvO8 = f("tags", &ivT8A, &mvT8A, nil, kL, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ic9eP, nil, &t12, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sN7e7 = s(&iN7e7, &mN7e7, nil, kT, &eN7e7)
+var sSIYH = f("pipelineServiceRoleArn", &iND2I, nil, nil, ks, &eSIYH)
+var sSlT2 = f("pipelineProvisioningRepository", &iiKW3, &miKW3, nil, kT, &eSlT2)
+var s6VUZ = f("deletePipelineProvisioningRepository", &pBoolean, nil, nil, kz, &e6VUZ)
+var sfBg4 = f("pipelineCodebuildRoleArn", &iND2I, nil, nil, ks, &efBg4)
+var s4GvY = s(&i4GvY, &m4GvY, nil, kT, &e4GvY)
+var srrIq = f("accountSettings", &i56yS, &m56yS, nil, kT, &errIq)
+var sOmAl = s(&iOmAl, &mOmAl, nil, kT, &eOmAl)
+var sjK0N = f("name", &iSKtp, nil, nil, ks, &ejK0N)
+var svQUk = f("deploymentType", &ivj5O, nil, nil, ks, &evQUk)
+var svz6C = f("description", &iaKgY, nil, &t2, ks, &evz6C)
+var sQaZ1 = f("serviceName", &iu92O, nil, nil, ks, &eQaZ1)
+var seDo9 = f("serviceInstanceName", &iu92O, nil, nil, ks, &eeDo9)
+var shBxE = f("serviceSpec", &iqgcq, nil, &t3, ks, &ehBxE)
+var sdy2a = f("templateFile", &isQkn, nil, &t3, ks, &edy2a)
+var s50xN = f("clientToken", &iMQq9, nil, nil, ks, &e50xN)
+var saIQE = s(&iaIQE, &maIQE, nil, kT, &eaIQE)
+var syN7k = f("component", &iJOxw, &mJOxw, nil, kT, &eyN7k)
+var sg3cf = s(&ig3cf, &mg3cf, nil, kT, &eg3cf)
+var sNJKJ = f("id", &iy2bJ, nil, nil, ks, &eNJKJ)
+var suIQI = f("roleArn", &iRsV6, nil, nil, ks, &euIQI)
+var sLisX = f("componentRoleArn", &iRsV6, nil, nil, ks, &eLisX)
+var sjpPk = f("codebuildRoleArn", &iRsV6, nil, nil, ks, &ejpPk)
+var saytp = s(&iaytp, &maytp, nil, kT, &eaytp)
+var sWO8I = f("environmentAccountConnection", &ivsrc, &mvsrc, nil, kT, &eWO8I)
+var sdUbk = s(&idUbk, &mdUbk, nil, kT, &edUbk)
+var svxQW = f("name", &iSKtp, nil, nil, ks, &evxQW)
+var szWDz = f("description", &iaKgY, nil, &t2, ks, &ezWDz)
+var sI19g = f("spec", &iqgcq, nil, &t3, ks, &eI19g)
+var sHcIl = f("templateMajorVersion", &ifHas, nil, nil, ks, &eHcIl)
+var shabg = f("templateMinorVersion", &ifHas, nil, nil, ks, &ehabg)
+var sd9Ff = f("protonServiceRoleArn", &ic9eP, nil, nil, ks, &ed9Ff)
+var sJgzx = f("deploymentType", &iNn5I, nil, nil, ks, &eJgzx)
+var sL9z3 = f("environmentAccountConnectionId", &iy2bJ, nil, nil, ks, &eL9z3)
+var sAWsp = f("provisioningRepository", &iiKW3, &miKW3, nil, kT, &eAWsp)
+var skqX9 = f("componentRoleArn", &iRsV6, nil, nil, ks, &ekqX9)
+var sRY1g = f("codebuildRoleArn", &iRsV6, nil, nil, ks, &eRY1g)
+var sPg7Y = s(&iPg7Y, &mPg7Y, nil, kT, &ePg7Y)
+var sMjV7 = f("environment", &iPFhA, &mPFhA, nil, kT, &eMjV7)
+var syP9r = s(&iyP9r, &myP9r, nil, kT, &eyP9r)
+var svWmg = f("name", &iSKtp, nil, nil, ks, &evWmg)
+var spauw = f("displayName", &iKtJd, nil, &t2, ks, &epauw)
+var sCwQK = f("description", &iaKgY, nil, &t2, ks, &eCwQK)
+var sErZC = s(&iErZC, &mErZC, nil, kT, &eErZC)
+var sVs5i = f("environmentTemplate", &iwgg3, &mwgg3, nil, kT, &eVs5i)
+var sj2pl = s(&ij2pl, &mj2pl, nil, kT, &ej2pl)
+var sazcF = f("templateName", &iSKtp, nil, nil, ks, &eazcF)
+var s4wbW = f("majorVersion", &ifHas, nil, nil, ks, &e4wbW)
+var shgii = f("minorVersion", &ifHas, nil, nil, ks, &ehgii)
+var sUAvw = f("description", &iaKgY, nil, &t2, ks, &eUAvw)
+var spDEX = f("status", &ib7ty, nil, nil, ks, &epDEX)
+var seJy4 = s(&ieJy4, &meJy4, nil, kT, &eeJy4)
+var siNdG = f("environmentTemplateVersion", &i4YBs, &m4YBs, nil, kT, &eiNdG)
+var sz2y1 = s(&iz2y1, &mz2y1, nil, kT, &ez2y1)
+var sDdWQ = f("name", &iSKtp, nil, nil, ks, &eDdWQ)
+var sSTFw = f("description", &iaKgY, nil, &t2, ks, &eSTFw)
+var sO5w2 = f("spec", &iqgcq, nil, &t3, ks, &eO5w2)
+var sf1vH = s(&if1vH, &mf1vH, nil, kT, &ef1vH)
+var sAXSK = f("name", &iSKtp, nil, nil, ks, &eAXSK)
+var sUnl4 = f("serviceName", &iSKtp, nil, nil, ks, &eUnl4)
+var s28la = f("deploymentType", &iNn5I, nil, nil, ks, &e28la)
+var s3O85 = f("spec", &iqgcq, nil, &t3, ks, &e3O85)
+var sGdaC = f("templateMajorVersion", &ifHas, nil, nil, ks, &eGdaC)
+var snGtH = f("templateMinorVersion", &ifHas, nil, nil, ks, &enGtH)
+var sWjv4 = f("clientToken", &iMQq9, nil, nil, ks, &eWjv4)
+var sgapg = s(&igapg, &mgapg, nil, kT, &egapg)
+var s7w3g = f("serviceInstance", &iwmUB, &mwmUB, nil, kT, &e7w3g)
+var sBlVG = s(&iBlVG, &mBlVG, nil, kT, &eBlVG)
+var sM8OK = f("service", &iiqQT, &miqQT, nil, kT, &eM8OK)
+var s4Y4D = s(&i4Y4D, &m4Y4D, nil, kT, &e4Y4D)
+var sSRci = f("serviceName", &iSKtp, nil, nil, ks, &eSRci)
+var sWq1Y = f("spec", &iqgcq, nil, &t3, ks, &eWq1Y)
+var skTFD = f("deploymentType", &iNn5I, nil, nil, ks, &ekTFD)
+var sDZjt = f("templateMajorVersion", &ifHas, nil, nil, ks, &eDZjt)
+var srfkt = f("templateMinorVersion", &ifHas, nil, nil, ks, &erfkt)
+var sFLIA = s(&iFLIA, &mFLIA, nil, kT, &eFLIA)
+var s3CRq = f("pipeline", &i2SAE, &m2SAE, nil, kT, &e3CRq)
+var sJ7QW = s(&iJ7QW, &mJ7QW, nil, kT, &eJ7QW)
+var sjewY = f("id", &pString, nil, nil, ks, &ejewY)
+var sWLt1 = f("resolvedReason", &pString, nil, nil, ks, &eWLt1)
+var sVUYP = s(&iVUYP, &mVUYP, nil, kT, &eVUYP)
+var sHGop = f("serviceName", &iSKtp, nil, nil, ks, &eHGop)
+var sousz = f("serviceInstanceName", &iSKtp, nil, nil, ks, &eousz)
+var suVG8 = f("serviceSyncBlocker", &ipBci, &mpBci, nil, kT, &euVG8)
+var so5FO = s(&io5FO, &mo5FO, nil, kT, &eo5FO)
+var szd2N = f("serviceName", &iSKtp, nil, nil, ks, &ezd2N)
+var sTyO8 = f("repositoryProvider", &i0fTR, nil, nil, ks, &eTyO8)
+var scY7n = f("repositoryName", &i0SVp, nil, nil, ks, &ecY7n)
+var s8dTk = f("branch", &iEwUa, nil, nil, ks, &e8dTk)
+var sNvr5 = f("filePath", &iuscM, nil, nil, ks, &eNvr5)
+var smohN = s(&imohN, &mmohN, nil, kT, &emohN)
+var s3TwV = f("serviceSyncConfig", &ib2kz, &mb2kz, nil, kT, &e3TwV)
+var sUuYO = s(&iUuYO, &mUuYO, nil, kT, &eUuYO)
+var sbwWQ = f("name", &iSKtp, nil, nil, ks, &ebwWQ)
+var sMBU0 = f("displayName", &iKtJd, nil, &t2, ks, &eMBU0)
+var sqoUP = f("description", &iaKgY, nil, &t2, ks, &eqoUP)
+var stiCM = s(&itiCM, &mtiCM, nil, kT, &etiCM)
+var sfhj9 = f("serviceTemplate", &i811Y, &m811Y, nil, kT, &efhj9)
+var s2tpa = s(&i2tpa, &m2tpa, nil, kT, &e2tpa)
+var sAiT3 = f("templateName", &iSKtp, nil, nil, ks, &eAiT3)
+var s0eUv = f("majorVersion", &ifHas, nil, nil, ks, &e0eUv)
+var sJNlD = f("minorVersion", &ifHas, nil, nil, ks, &eJNlD)
+var s6swx = f("description", &iaKgY, nil, &t2, ks, &e6swx)
+var sjV7r = f("status", &ib7ty, nil, nil, ks, &ejV7r)
+var sepZK = f("compatibleEnvironmentTemplates", &ipEuR, &mpEuR, nil, kL, &eepZK)
+var s5m4N = f("supportedComponentSources", &iBaz3, &mBaz3, nil, kL, &e5m4N)
+var sU7EX = s(&iU7EX, &mU7EX, nil, kT, &eU7EX)
+var svHrT = f("serviceTemplateVersion", &iQEwW, &mQEwW, nil, kT, &evHrT)
+var scTdY = s(&icTdY, &mcTdY, nil, kT, &ecTdY)
+var s0TkD = f("templateName", &iSKtp, nil, nil, ks, &e0TkD)
+var s5Vfn = f("templateType", &iWRv4, nil, nil, ks, &e5Vfn)
+var svK0A = f("repositoryProvider", &i0fTR, nil, nil, ks, &evK0A)
+var sp4cE = f("repositoryName", &i0SVp, nil, nil, ks, &ep4cE)
+var sAJNV = f("branch", &iEwUa, nil, nil, ks, &eAJNV)
+var sDyW5 = f("subdirectory", &inwdo, nil, nil, ks, &eDyW5)
+var sGD8p = s(&iGD8p, &mGD8p, nil, kT, &eGD8p)
+var smbPn = f("templateSyncConfig", &iNzGo, &mNzGo, nil, kT, &embPn)
+
+var AcceptEnvironmentAccountConnection = &s30oA
+
+var CancelComponentDeployment = &sBf6q
+
+var CancelEnvironmentDeployment = &s0Y9n
+
+var CancelServiceInstanceDeployment = &sUlCI
+
+var CancelServicePipelineDeployment = &skUt3
+
+var CreateComponent = &s8j8c
+
+var CreateEnvironment = &srm17
+
+var CreateEnvironmentAccountConnection = &sgkpi
+
+var CreateEnvironmentTemplate = &snddF
+
+var CreateEnvironmentTemplateVersion = &sf5GR
+
+var CreateRepository = &swxYa
+
+var CreateService = &sEohG
+
+var CreateServiceInstance = &st8D4
+
+var CreateServiceSyncConfig = &sofrX
+
+var CreateServiceTemplate = &sgUNE
+
+var CreateServiceTemplateVersion = &sjyPH
+
+var CreateTemplateSyncConfig = &se6W4
+
+var DeleteComponent = &spuLL
+
+var DeleteDeployment = &socYy
+
+var DeleteEnvironment = &s6PRf
+
+var DeleteEnvironmentAccountConnection = &swFqp
+
+var DeleteEnvironmentTemplate = &sR9Uc
+
+var DeleteEnvironmentTemplateVersion = &sNgxV
+
+var DeleteRepository = &sSWaB
+
+var DeleteService = &sSKyh
+
+var DeleteServiceSyncConfig = &s1VlT
+
+var DeleteServiceTemplate = &sDfqX
+
+var DeleteServiceTemplateVersion = &szEGm
+
+var DeleteTemplateSyncConfig = &sgrUw
+
+var GetAccountSettings = &s8p2r
+
+var GetComponent = &sS9hc
+
+var GetDeployment = &sE2Gq
+
+var GetEnvironment = &s8Qmn
+
+var GetEnvironmentAccountConnection = &sn1vq
+
+var GetEnvironmentTemplate = &sHgR2
+
+var GetEnvironmentTemplateVersion = &s2gEF
+
+var GetRepository = &sm3qm
+
+var GetRepositorySyncStatus = &st6Si
+
+var GetResourcesSummary = &sdBNX
+
+var GetService = &sD06E
+
+var GetServiceInstance = &sCpMv
+
+var GetServiceInstanceSyncStatus = &sQYdc
+
+var GetServiceSyncBlockerSummary = &sdRly
+
+var GetServiceSyncConfig = &sIUMk
+
+var GetServiceTemplate = &sLGaX
+
+var GetServiceTemplateVersion = &srxvV
+
+var GetTemplateSyncConfig = &s1Y7P
+
+var GetTemplateSyncStatus = &sRBQN
+
+var ListComponentOutputs = &sQOdu
+
+var ListComponentProvisionedResources = &sgT1U
+
+var ListComponents = &svXi3
+
+var ListDeployments = &sFl4J
+
+var ListEnvironmentAccountConnections = &swgRJ
+
+var ListEnvironmentOutputs = &se5RT
+
+var ListEnvironmentProvisionedResources = &sZCvV
+
+var ListEnvironments = &snuhj
+
+var ListEnvironmentTemplates = &sHPYh
+
+var ListEnvironmentTemplateVersions = &s2YLS
+
+var ListRepositories = &sNzzQ
+
+var ListRepositorySyncDefinitions = &syED5
+
+var ListServiceInstanceOutputs = &st7BT
+
+var ListServiceInstanceProvisionedResources = &sCvDW
+
+var ListServiceInstances = &s0rne
+
+var ListServicePipelineOutputs = &stGgd
+
+var ListServicePipelineProvisionedResources = &sIRPJ
+
+var ListServices = &sJ36r
+
+var ListServiceTemplates = &s7M9u
+
+var ListServiceTemplateVersions = &sugxV
+
+var ListTagsForResource = &sM9Sf
+
+var NotifyResourceDeploymentStatusChange = &sgGe7
+
+var RejectEnvironmentAccountConnection = &sOZBu
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAccountSettings = &sUNRB
+
+var UpdateComponent = &sOjdS
+
+var UpdateEnvironment = &sAwjC
+
+var UpdateEnvironmentAccountConnection = &sCz5w
+
+var UpdateEnvironmentTemplate = &sbDjt
+
+var UpdateEnvironmentTemplateVersion = &shiwU
+
+var UpdateService = &s0nzp
+
+var UpdateServiceInstance = &s8dVz
+
+var UpdateServicePipeline = &s2182
+
+var UpdateServiceSyncBlocker = &spgKm
+
+var UpdateServiceSyncConfig = &syDP4
+
+var UpdateServiceTemplate = &sM2Ub
+
+var UpdateServiceTemplateVersion = &svfmd
+
+var UpdateTemplateSyncConfig = &sK7T9
+
+var _AwsProton20200720 = &sw1az
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AccountSettings = &s56yS
+var AccountSettings_pipelineServiceRoleArn = &ssSLC
+var AccountSettings_pipelineProvisioningRepository = &sI1qL
+var AccountSettings_pipelineCodebuildRoleArn = &smv8w
+
+var _Arn = &sc9eP
+
+var _AwsAccountId = &s4vtH
+
+var _BlockerStatus = &sqxK1
+
+var _BlockerType = &s79yb
+
+var _ClientToken = &sMQq9
+
+var CompatibleEnvironmentTemplate = &sdzaB
+var CompatibleEnvironmentTemplate_templateName = &s5BxY
+var CompatibleEnvironmentTemplate_majorVersion = &sPP06
+
+var CompatibleEnvironmentTemplateInput = &sBLKb
+var CompatibleEnvironmentTemplateInput_templateName = &sIFXX
+var CompatibleEnvironmentTemplateInput_majorVersion = &sILnq
+
+var _CompatibleEnvironmentTemplateInputList = &spEuR
+var _CompatibleEnvironmentTemplateInputList_member = &su6p3
+
+var _CompatibleEnvironmentTemplateList = &sX8Ip
+var _CompatibleEnvironmentTemplateList_member = &sAs5G
+
+var Component = &sJOxw
+var Component_name = &sxrRa
+var Component_description = &sGFhh
+var Component_arn = &sry7c
+var Component_environmentName = &sAPny
+var Component_serviceName = &sUeCp
+var Component_serviceInstanceName = &sxs5M
+var Component_createdAt = &skgjR
+var Component_lastModifiedAt = &siJLd
+var Component_lastDeploymentAttemptedAt = &szvdC
+var Component_lastDeploymentSucceededAt = &sDxRz
+var Component_deploymentStatus = &sIy9V
+var Component_deploymentStatusMessage = &swSRV
+var Component_serviceSpec = &s8Eu4
+var Component_lastClientRequestToken = &saZ04
+var Component_lastAttemptedDeploymentId = &saAzx
+var Component_lastSucceededDeploymentId = &sv2bE
+
+var _ComponentArn = &suiKh
+
+var _ComponentDeploymentIdList = &szsom
+var _ComponentDeploymentIdList_member = &seMok
+
+var _ComponentDeploymentUpdateType = &svj5O
+
+var ComponentState = &s225c
+var ComponentState_serviceName = &sTwhe
+var ComponentState_serviceInstanceName = &slu9F
+var ComponentState_serviceSpec = &sMbGA
+var ComponentState_templateFile = &seajs
+
+var ComponentSummary = &sWiwB
+var ComponentSummary_name = &sNhJB
+var ComponentSummary_arn = &sOYV2
+var ComponentSummary_environmentName = &sVafD
+var ComponentSummary_serviceName = &sM0Y1
+var ComponentSummary_serviceInstanceName = &sWiIZ
+var ComponentSummary_createdAt = &sjveZ
+var ComponentSummary_lastModifiedAt = &sJMv6
+var ComponentSummary_lastDeploymentAttemptedAt = &sJWhK
+var ComponentSummary_lastDeploymentSucceededAt = &s91wV
+var ComponentSummary_deploymentStatus = &sQJna
+var ComponentSummary_deploymentStatusMessage = &s7b5Q
+var ComponentSummary_lastAttemptedDeploymentId = &sK7HR
+var ComponentSummary_lastSucceededDeploymentId = &sKCqG
+
+var _ComponentSummaryList = &sYtmI
+var _ComponentSummaryList_member = &sTit2
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var CountsSummary = &sjXSH
+var CountsSummary_components = &s4JUu
+var CountsSummary_environments = &spx8p
+var CountsSummary_environmentTemplates = &smYh3
+var CountsSummary_serviceInstances = &sXdpC
+var CountsSummary_services = &sG062
+var CountsSummary_serviceTemplates = &svJVW
+var CountsSummary_pipelines = &sseNE
+
+var Deployment = &sIRM9
+var Deployment_id = &siKfy
+var Deployment_arn = &sgfnq
+var Deployment_targetArn = &skKht
+var Deployment_targetResourceCreatedAt = &sBiZ4
+var Deployment_targetResourceType = &so2XQ
+var Deployment_environmentName = &sWUq4
+var Deployment_serviceName = &sTNpD
+var Deployment_serviceInstanceName = &st4by
+var Deployment_componentName = &skdzb
+var Deployment_deploymentStatus = &s1FjF
+var Deployment_deploymentStatusMessage = &sjRAQ
+var Deployment_createdAt = &szbSp
+var Deployment_lastModifiedAt = &sE5xP
+var Deployment_completedAt = &skazD
+var Deployment_lastAttemptedDeploymentId = &sE4Dl
+var Deployment_lastSucceededDeploymentId = &sQyiU
+var Deployment_initialState = &sCdAD
+var Deployment_targetState = &scoEX
+
+var _DeploymentArn = &s0wPH
+
+var _DeploymentId = &s0tVl
+
+var DeploymentState = &sFxBm
+var DeploymentState_serviceInstance = &slrHD
+var DeploymentState_environment = &scTMQ
+var DeploymentState_servicePipeline = &srLwH
+var DeploymentState_component = &sWVGU
+
+var _DeploymentStatus = &sAkgy
+
+var DeploymentSummary = &sEAG6
+var DeploymentSummary_id = &shKm3
+var DeploymentSummary_arn = &sccMj
+var DeploymentSummary_targetArn = &sEiTq
+var DeploymentSummary_targetResourceCreatedAt = &sbWr9
+var DeploymentSummary_targetResourceType = &s2ZVg
+var DeploymentSummary_createdAt = &sXTaV
+var DeploymentSummary_lastModifiedAt = &sr23f
+var DeploymentSummary_completedAt = &sVdT6
+var DeploymentSummary_environmentName = &saVzI
+var DeploymentSummary_serviceName = &sj5RZ
+var DeploymentSummary_serviceInstanceName = &sihqp
+var DeploymentSummary_componentName = &sZvPu
+var DeploymentSummary_lastAttemptedDeploymentId = &sKfET
+var DeploymentSummary_lastSucceededDeploymentId = &sKAew
+var DeploymentSummary_deploymentStatus = &ss1mn
+
+var _DeploymentSummaryList = &sUuvp
+var _DeploymentSummaryList_member = &sAmhW
+
+var _DeploymentTargetResourceType = &sPgRc
+
+var _DeploymentUpdateType = &sNn5I
+
+var _Description = &saKgY
+
+var _DisplayName = &sKtJd
+
+var _EmptyNextToken = &soHu7
+
+var Environment = &sPFhA
+var Environment_name = &sdjKp
+var Environment_description = &syVVj
+var Environment_createdAt = &s09Co
+var Environment_lastDeploymentAttemptedAt = &sPdg5
+var Environment_lastDeploymentSucceededAt = &saQxm
+var Environment_arn = &sTCpN
+var Environment_templateName = &s1lGE
+var Environment_templateMajorVersion = &sMkkV
+var Environment_templateMinorVersion = &sRPUV
+var Environment_deploymentStatus = &s69lI
+var Environment_deploymentStatusMessage = &sHYO4
+var Environment_protonServiceRoleArn = &sWsti
+var Environment_environmentAccountConnectionId = &szB7m
+var Environment_environmentAccountId = &s4smb
+var Environment_spec = &s4sX2
+var Environment_provisioning = &s0g97
+var Environment_provisioningRepository = &skOTR
+var Environment_componentRoleArn = &sLwhf
+var Environment_codebuildRoleArn = &sxe0c
+var Environment_lastAttemptedDeploymentId = &sJlfL
+var Environment_lastSucceededDeploymentId = &suhnC
+
+var EnvironmentAccountConnection = &svsrc
+var EnvironmentAccountConnection_id = &s3mSF
+var EnvironmentAccountConnection_arn = &sEIoN
+var EnvironmentAccountConnection_managementAccountId = &s1I7M
+var EnvironmentAccountConnection_environmentAccountId = &szggF
+var EnvironmentAccountConnection_roleArn = &sXxua
+var EnvironmentAccountConnection_environmentName = &sCBHL
+var EnvironmentAccountConnection_requestedAt = &sxclX
+var EnvironmentAccountConnection_lastModifiedAt = &sAFxo
+var EnvironmentAccountConnection_status = &sq5lM
+var EnvironmentAccountConnection_componentRoleArn = &sKjxh
+var EnvironmentAccountConnection_codebuildRoleArn = &soTZF
+
+var _EnvironmentAccountConnectionArn = &suFWE
+
+var _EnvironmentAccountConnectionId = &sy2bJ
+
+var _EnvironmentAccountConnectionRequesterAccountType = &syp5Y
+
+var _EnvironmentAccountConnectionStatus = &sT2to
+
+var _EnvironmentAccountConnectionStatusList = &sx9m9
+var _EnvironmentAccountConnectionStatusList_member = &sr9iM
+
+var EnvironmentAccountConnectionSummary = &sIZ9n
+var EnvironmentAccountConnectionSummary_id = &sEEUl
+var EnvironmentAccountConnectionSummary_arn = &sXrwq
+var EnvironmentAccountConnectionSummary_managementAccountId = &sd8Y6
+var EnvironmentAccountConnectionSummary_environmentAccountId = &svLRj
+var EnvironmentAccountConnectionSummary_roleArn = &svjOs
+var EnvironmentAccountConnectionSummary_environmentName = &sZjqo
+var EnvironmentAccountConnectionSummary_requestedAt = &shAOy
+var EnvironmentAccountConnectionSummary_lastModifiedAt = &sFQyx
+var EnvironmentAccountConnectionSummary_status = &sIPNJ
+var EnvironmentAccountConnectionSummary_componentRoleArn = &s7oLD
+
+var _EnvironmentAccountConnectionSummaryList = &sDgEA
+var _EnvironmentAccountConnectionSummaryList_member = &s7JxL
+
+var _EnvironmentArn = &spmZy
+
+var EnvironmentState = &sLGkq
+var EnvironmentState_spec = &sZaAH
+var EnvironmentState_templateName = &sPD0w
+var EnvironmentState_templateMajorVersion = &sPLwe
+var EnvironmentState_templateMinorVersion = &sTtm0
+
+var EnvironmentSummary = &sh7QT
+var EnvironmentSummary_name = &sVrpp
+var EnvironmentSummary_description = &sL1qi
+var EnvironmentSummary_createdAt = &sJ3js
+var EnvironmentSummary_lastDeploymentAttemptedAt = &sB6Vv
+var EnvironmentSummary_lastDeploymentSucceededAt = &sg5rI
+var EnvironmentSummary_arn = &sqsEZ
+var EnvironmentSummary_templateName = &sK8lX
+var EnvironmentSummary_templateMajorVersion = &sGYsx
+var EnvironmentSummary_templateMinorVersion = &szrUz
+var EnvironmentSummary_deploymentStatus = &sLhrj
+var EnvironmentSummary_deploymentStatusMessage = &svWrR
+var EnvironmentSummary_protonServiceRoleArn = &sZEAh
+var EnvironmentSummary_environmentAccountConnectionId = &sxwqJ
+var EnvironmentSummary_environmentAccountId = &s1rZF
+var EnvironmentSummary_provisioning = &smdBP
+var EnvironmentSummary_componentRoleArn = &sSP7C
+var EnvironmentSummary_lastAttemptedDeploymentId = &s22TV
+var EnvironmentSummary_lastSucceededDeploymentId = &sAAk6
+
+var _EnvironmentSummaryList = &shVGe
+var _EnvironmentSummaryList_member = &svjBI
+
+var EnvironmentTemplate = &swgg3
+var EnvironmentTemplate_name = &s4wOQ
+var EnvironmentTemplate_arn = &soQyv
+var EnvironmentTemplate_createdAt = &sVGQh
+var EnvironmentTemplate_lastModifiedAt = &sPJ8i
+var EnvironmentTemplate_displayName = &s51xC
+var EnvironmentTemplate_description = &sRysy
+var EnvironmentTemplate_recommendedVersion = &sg9Zy
+var EnvironmentTemplate_encryptionKey = &sH0PF
+var EnvironmentTemplate_provisioning = &sZwmM
+
+var _EnvironmentTemplateArn = &sdZRK
+
+var EnvironmentTemplateFilter = &sUMFQ
+var EnvironmentTemplateFilter_templateName = &s6eay
+var EnvironmentTemplateFilter_majorVersion = &s8P6k
+
+var _EnvironmentTemplateFilterList = &sl5KW
+var _EnvironmentTemplateFilterList_member = &swfJm
+
+var EnvironmentTemplateSummary = &sZAkH
+var EnvironmentTemplateSummary_name = &sRaBp
+var EnvironmentTemplateSummary_arn = &sPS5g
+var EnvironmentTemplateSummary_createdAt = &skao8
+var EnvironmentTemplateSummary_lastModifiedAt = &syOsp
+var EnvironmentTemplateSummary_displayName = &sfGpc
+var EnvironmentTemplateSummary_description = &sIq0W
+var EnvironmentTemplateSummary_recommendedVersion = &sFoAG
+var EnvironmentTemplateSummary_provisioning = &sNOr4
+
+var _EnvironmentTemplateSummaryList = &sWisR
+var _EnvironmentTemplateSummaryList_member = &sxgfV
+
+var EnvironmentTemplateVersion = &s4YBs
+var EnvironmentTemplateVersion_templateName = &sZEoy
+var EnvironmentTemplateVersion_majorVersion = &s79Fa
+var EnvironmentTemplateVersion_minorVersion = &s9r0P
+var EnvironmentTemplateVersion_recommendedMinorVersion = &sv7R8
+var EnvironmentTemplateVersion_status = &sqGjg
+var EnvironmentTemplateVersion_statusMessage = &slgEB
+var EnvironmentTemplateVersion_description = &sAFgM
+var EnvironmentTemplateVersion_arn = &sbour
+var EnvironmentTemplateVersion_createdAt = &sGtUt
+var EnvironmentTemplateVersion_lastModifiedAt = &supqy
+var EnvironmentTemplateVersion_schema = &srftJ
+
+var _EnvironmentTemplateVersionArn = &s4Jvv
+
+var EnvironmentTemplateVersionSummary = &sOfFP
+var EnvironmentTemplateVersionSummary_templateName = &sEpN0
+var EnvironmentTemplateVersionSummary_majorVersion = &sUJHp
+var EnvironmentTemplateVersionSummary_minorVersion = &sOAQs
+var EnvironmentTemplateVersionSummary_recommendedMinorVersion = &skVgx
+var EnvironmentTemplateVersionSummary_status = &sjEIW
+var EnvironmentTemplateVersionSummary_statusMessage = &sbtPx
+var EnvironmentTemplateVersionSummary_description = &smPTo
+var EnvironmentTemplateVersionSummary_arn = &sZnAq
+var EnvironmentTemplateVersionSummary_createdAt = &sm924
+var EnvironmentTemplateVersionSummary_lastModifiedAt = &s4hX5
+
+var _EnvironmentTemplateVersionSummaryList = &st9Az
+var _EnvironmentTemplateVersionSummaryList_member = &sYH6s
+
+var _ErrorMessage = &suPT3
+
+var _FullTemplateVersionNumber = &spmMQ
+
+var _GitBranchName = &sEwUa
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _LatestSyncBlockers = &sS3ZX
+var _LatestSyncBlockers_member = &szdaE
+
+var ListServiceInstancesFilter = &siETV
+var ListServiceInstancesFilter_key = &sMStI
+var ListServiceInstancesFilter_value = &sEz5Y
+
+var _ListServiceInstancesFilterBy = &sTsf1
+
+var _ListServiceInstancesFilterList = &skcJ7
+var _ListServiceInstancesFilterList_member = &skWQ3
+
+var _ListServiceInstancesFilterValue = &s0EPS
+
+var _ListServiceInstancesSortBy = &sdy5n
+
+var _MaxPageResults = &skTVV
+
+var _NextToken = &sEW8R
+
+var _OpsFilePath = &suscM
+
+var Output = &sMUT4
+var Output_key = &swU2j
+var Output_valueString = &s1mvy
+
+var _OutputKey = &sUCQJ
+
+var _OutputsList = &shOFf
+var _OutputsList_member = &sM9eY
+
+var _OutputValueString = &sEArD
+
+var ProvisionedResource = &sC1wB
+var ProvisionedResource_name = &sjvxr
+var ProvisionedResource_identifier = &sZ4b3
+var ProvisionedResource_provisioningEngine = &sSYRY
+
+var _ProvisionedResourceEngine = &sELAj
+
+var _ProvisionedResourceIdentifier = &sCZE7
+
+var _ProvisionedResourceList = &sMUMH
+var _ProvisionedResourceList_member = &sz6B7
+
+var _ProvisionedResourceName = &sYnzN
+
+var _Provisioning = &sw68s
+
+var Repository = &s8hnc
+var Repository_arn = &slUtu
+var Repository_provider = &sVgpQ
+var Repository_name = &sfqzQ
+var Repository_connectionArn = &sJDax
+var Repository_encryptionKey = &sk38S
+
+var _RepositoryArn = &sz9xS
+
+var RepositoryBranch = &ssnIP
+var RepositoryBranch_arn = &sPFwM
+var RepositoryBranch_provider = &swqpf
+var RepositoryBranch_name = &s0cZz
+var RepositoryBranch_branch = &swCWY
+
+var RepositoryBranchInput = &siKW3
+var RepositoryBranchInput_provider = &sNV8e
+var RepositoryBranchInput_name = &s1yPH
+var RepositoryBranchInput_branch = &szlCu
+
+var _RepositoryId = &sWEyr
+
+var _RepositoryName = &s0SVp
+
+var _RepositoryProvider = &s0fTR
+
+var RepositorySummary = &sX3wn
+var RepositorySummary_arn = &sPS6c
+var RepositorySummary_provider = &spjMC
+var RepositorySummary_name = &sFx6M
+var RepositorySummary_connectionArn = &sP9BS
+
+var _RepositorySummaryList = &svTkY
+var _RepositorySummaryList_member = &sQw8x
+
+var RepositorySyncAttempt = &sFuNa
+var RepositorySyncAttempt_startedAt = &sm9BJ
+var RepositorySyncAttempt_status = &sqiLA
+var RepositorySyncAttempt_events = &sELU9
+
+var RepositorySyncDefinition = &suhr0
+var RepositorySyncDefinition_target = &sBmro
+var RepositorySyncDefinition_parent = &stBkO
+var RepositorySyncDefinition_branch = &smgJV
+var RepositorySyncDefinition_directory = &s6Vvd
+
+var _RepositorySyncDefinitionList = &s1H5l
+var _RepositorySyncDefinitionList_member = &slxLX
+
+var RepositorySyncEvent = &sWbmu
+var RepositorySyncEvent_type = &s84A9
+var RepositorySyncEvent_externalId = &s5TYv
+var RepositorySyncEvent_time = &sqWPi
+var RepositorySyncEvent_event = &sz5W8
+
+var _RepositorySyncEvents = &sygzX
+var _RepositorySyncEvents_member = &sraG5
+
+var _RepositorySyncStatus = &sAZTz
+
+var ResourceCountsSummary = &sci8D
+var ResourceCountsSummary_total = &s9q7D
+var ResourceCountsSummary_failed = &sz2fU
+var ResourceCountsSummary_upToDate = &s0qGh
+var ResourceCountsSummary_behindMajor = &sGVYF
+var ResourceCountsSummary_behindMinor = &srFsb
+
+var _ResourceDeploymentStatus = &saLyV
+
+var _ResourceName = &sSKtp
+
+var _ResourceNameOrEmpty = &su92O
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ResourceSyncAttempt = &sfwUI
+var ResourceSyncAttempt_initialRevision = &szgrj
+var ResourceSyncAttempt_targetRevision = &sMgql
+var ResourceSyncAttempt_target = &swU78
+var ResourceSyncAttempt_startedAt = &scRBr
+var ResourceSyncAttempt_status = &scSrC
+var ResourceSyncAttempt_events = &skaV9
+
+var ResourceSyncEvent = &sIylL
+var ResourceSyncEvent_type = &shzqL
+var ResourceSyncEvent_externalId = &sSB0X
+var ResourceSyncEvent_time = &sTAp6
+var ResourceSyncEvent_event = &sDvDE
+
+var _ResourceSyncEvents = &sjG63
+var _ResourceSyncEvents_member = &sH2if
+
+var _ResourceSyncStatus = &szxXo
+
+var Revision = &sAnPf
+var Revision_repositoryName = &sJn1P
+var Revision_repositoryProvider = &sF45N
+var Revision_sha = &sx6F4
+var Revision_directory = &sljeG
+var Revision_branch = &s3iRJ
+
+var _RoleArn = &sRsV6
+
+var _RoleArnOrEmptyString = &sND2I
+
+var _S3Bucket = &sQbiU
+
+var _S3Key = &sy6pM
+
+var S3ObjectSource = &sMiwx
+var S3ObjectSource_bucket = &sW5wI
+var S3ObjectSource_key = &sxu8C
+
+var Service = &siqQT
+var Service_name = &swFFe
+var Service_description = &sztWJ
+var Service_arn = &sjXWl
+var Service_templateName = &sxzeS
+var Service_createdAt = &sBUBY
+var Service_lastModifiedAt = &swf0L
+var Service_status = &sW0Eu
+var Service_statusMessage = &sxlf7
+var Service_spec = &sT5zr
+var Service_pipeline = &svMTp
+var Service_repositoryConnectionArn = &syaRz
+var Service_repositoryId = &s01ZV
+var Service_branchName = &sIUW3
+
+var _ServiceArn = &stfL7
+
+var ServiceInstance = &swmUB
+var ServiceInstance_name = &siyLE
+var ServiceInstance_arn = &s10XN
+var ServiceInstance_createdAt = &s6o9r
+var ServiceInstance_lastDeploymentAttemptedAt = &sohPN
+var ServiceInstance_lastDeploymentSucceededAt = &slFg0
+var ServiceInstance_serviceName = &slGEL
+var ServiceInstance_environmentName = &s7hwJ
+var ServiceInstance_templateName = &sonSz
+var ServiceInstance_templateMajorVersion = &s73OF
+var ServiceInstance_templateMinorVersion = &sWKj4
+var ServiceInstance_deploymentStatus = &szAE5
+var ServiceInstance_deploymentStatusMessage = &siUT4
+var ServiceInstance_spec = &swgfd
+var ServiceInstance_lastClientRequestToken = &s6SWJ
+var ServiceInstance_lastAttemptedDeploymentId = &sb1eo
+var ServiceInstance_lastSucceededDeploymentId = &sWe4R
+
+var _ServiceInstanceArn = &sGPP6
+
+var ServiceInstanceState = &skWNQ
+var ServiceInstanceState_spec = &sgqZY
+var ServiceInstanceState_templateName = &sqgB6
+var ServiceInstanceState_templateMajorVersion = &slHps
+var ServiceInstanceState_templateMinorVersion = &sdACN
+var ServiceInstanceState_lastSuccessfulComponentDeploymentIds = &sLBYF
+var ServiceInstanceState_lastSuccessfulEnvironmentDeploymentId = &sFh28
+var ServiceInstanceState_lastSuccessfulServicePipelineDeploymentId = &s9wlo
+
+var ServiceInstanceSummary = &siChL
+var ServiceInstanceSummary_name = &sUUnT
+var ServiceInstanceSummary_arn = &sR9nr
+var ServiceInstanceSummary_createdAt = &sB0YP
+var ServiceInstanceSummary_lastDeploymentAttemptedAt = &spIXH
+var ServiceInstanceSummary_lastDeploymentSucceededAt = &sp74D
+var ServiceInstanceSummary_serviceName = &sJcaZ
+var ServiceInstanceSummary_environmentName = &sQ1IH
+var ServiceInstanceSummary_templateName = &sijBs
+var ServiceInstanceSummary_templateMajorVersion = &sThkN
+var ServiceInstanceSummary_templateMinorVersion = &sE31T
+var ServiceInstanceSummary_deploymentStatus = &sgeGp
+var ServiceInstanceSummary_deploymentStatusMessage = &syzQS
+var ServiceInstanceSummary_lastAttemptedDeploymentId = &sx5TR
+var ServiceInstanceSummary_lastSucceededDeploymentId = &syZsV
+
+var _ServiceInstanceSummaryList = &skZ0n
+var _ServiceInstanceSummaryList_member = &sfOau
+
+var ServicePipeline = &s2SAE
+var ServicePipeline_arn = &s1eZT
+var ServicePipeline_createdAt = &sjXox
+var ServicePipeline_lastDeploymentAttemptedAt = &s9oi5
+var ServicePipeline_lastDeploymentSucceededAt = &sxth7
+var ServicePipeline_templateName = &sjhpU
+var ServicePipeline_templateMajorVersion = &sFObT
+var ServicePipeline_templateMinorVersion = &sVQkS
+var ServicePipeline_deploymentStatus = &s3c6k
+var ServicePipeline_deploymentStatusMessage = &sIJgN
+var ServicePipeline_spec = &s9rYb
+var ServicePipeline_lastAttemptedDeploymentId = &sVeWG
+var ServicePipeline_lastSucceededDeploymentId = &sZKDP
+
+var ServicePipelineState = &sFWM1
+var ServicePipelineState_spec = &sMBIG
+var ServicePipelineState_templateName = &svMkV
+var ServicePipelineState_templateMajorVersion = &s32kX
+var ServicePipelineState_templateMinorVersion = &sXJVb
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _ServiceStatus = &sA0Rz
+
+var ServiceSummary = &s2flm
+var ServiceSummary_name = &sqZx8
+var ServiceSummary_description = &sUIv0
+var ServiceSummary_arn = &sl7hA
+var ServiceSummary_templateName = &sidZA
+var ServiceSummary_createdAt = &s0N0B
+var ServiceSummary_lastModifiedAt = &spkC2
+var ServiceSummary_status = &sF8uf
+var ServiceSummary_statusMessage = &szea8
+
+var _ServiceSummaryList = &sQBzM
+var _ServiceSummaryList_member = &si4oi
+
+var ServiceSyncBlockerSummary = &symUJ
+var ServiceSyncBlockerSummary_serviceName = &sh5aW
+var ServiceSyncBlockerSummary_serviceInstanceName = &sN6la
+var ServiceSyncBlockerSummary_latestBlockers = &s4ps9
+
+var ServiceSyncConfig = &sb2kz
+var ServiceSyncConfig_serviceName = &s34kl
+var ServiceSyncConfig_repositoryProvider = &s5acu
+var ServiceSyncConfig_repositoryName = &stiao
+var ServiceSyncConfig_branch = &spNQo
+var ServiceSyncConfig_filePath = &sty9k
+
+var ServiceTemplate = &s811Y
+var ServiceTemplate_name = &s1YWI
+var ServiceTemplate_arn = &sQzOJ
+var ServiceTemplate_createdAt = &sVJsi
+var ServiceTemplate_lastModifiedAt = &sR3iE
+var ServiceTemplate_displayName = &srrMo
+var ServiceTemplate_description = &sqPjm
+var ServiceTemplate_recommendedVersion = &spC2X
+var ServiceTemplate_encryptionKey = &s0fBf
+var ServiceTemplate_pipelineProvisioning = &sTf83
+
+var _ServiceTemplateArn = &sbuEu
+
+var ServiceTemplateSummary = &salg9
+var ServiceTemplateSummary_name = &sOZVA
+var ServiceTemplateSummary_arn = &sUD62
+var ServiceTemplateSummary_createdAt = &s24ZN
+var ServiceTemplateSummary_lastModifiedAt = &slcML
+var ServiceTemplateSummary_displayName = &sY5R8
+var ServiceTemplateSummary_description = &su3rR
+var ServiceTemplateSummary_recommendedVersion = &squPU
+var ServiceTemplateSummary_pipelineProvisioning = &sU6wt
+
+var _ServiceTemplateSummaryList = &shqlB
+var _ServiceTemplateSummaryList_member = &sio4P
+
+var _ServiceTemplateSupportedComponentSourceInputList = &sBaz3
+var _ServiceTemplateSupportedComponentSourceInputList_member = &sPj9P
+
+var _ServiceTemplateSupportedComponentSourceType = &s1sy5
+
+var ServiceTemplateVersion = &sQEwW
+var ServiceTemplateVersion_templateName = &sPSBT
+var ServiceTemplateVersion_majorVersion = &skEtb
+var ServiceTemplateVersion_minorVersion = &srNQx
+var ServiceTemplateVersion_recommendedMinorVersion = &sNLc4
+var ServiceTemplateVersion_status = &sdDYk
+var ServiceTemplateVersion_statusMessage = &szFyJ
+var ServiceTemplateVersion_description = &sKkEv
+var ServiceTemplateVersion_arn = &sWB0k
+var ServiceTemplateVersion_createdAt = &sRKbF
+var ServiceTemplateVersion_lastModifiedAt = &sE7Qp
+var ServiceTemplateVersion_compatibleEnvironmentTemplates = &spGkK
+var ServiceTemplateVersion_schema = &s54Q4
+var ServiceTemplateVersion_supportedComponentSources = &soeYg
+
+var _ServiceTemplateVersionArn = &sHHrn
+
+var ServiceTemplateVersionSummary = &sVIWr
+var ServiceTemplateVersionSummary_templateName = &ser44
+var ServiceTemplateVersionSummary_majorVersion = &skovl
+var ServiceTemplateVersionSummary_minorVersion = &sEcTY
+var ServiceTemplateVersionSummary_recommendedMinorVersion = &s0Ow2
+var ServiceTemplateVersionSummary_status = &sJlZ2
+var ServiceTemplateVersionSummary_statusMessage = &scvCk
+var ServiceTemplateVersionSummary_description = &swlmB
+var ServiceTemplateVersionSummary_arn = &sn4aQ
+var ServiceTemplateVersionSummary_createdAt = &sd59y
+var ServiceTemplateVersionSummary_lastModifiedAt = &sep3f
+
+var _ServiceTemplateVersionSummaryList = &sQ4YG
+var _ServiceTemplateVersionSummaryList_member = &sbGHz
+
+var _SHA = &sgsF5
+
+var _SortOrder = &sUl7Y
+
+var _SpecContents = &sqgcq
+
+var _StatusMessage = &sbS30
+
+var _Subdirectory = &snwdo
+
+var SyncBlocker = &spBci
+var SyncBlocker_id = &sKK2R
+var SyncBlocker_type = &sIRFY
+var SyncBlocker_status = &sVhlG
+var SyncBlocker_createdReason = &skCAK
+var SyncBlocker_createdAt = &sfwwG
+var SyncBlocker_contexts = &sasek
+var SyncBlocker_resolvedReason = &sot4e
+var SyncBlocker_resolvedAt = &sZvR5
+
+var SyncBlockerContext = &sYDjK
+var SyncBlockerContext_key = &sHLtn
+var SyncBlockerContext_value = &sSzGQ
+
+var _SyncBlockerContexts = &sQNFF
+var _SyncBlockerContexts_member = &ssVXm
+
+var _SyncType = &s2LMx
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TemplateFileContents = &ssQkn
+
+var _TemplateManifestContents = &sdxkU
+
+var _TemplateSchema = &sN8TH
+
+var TemplateSyncConfig = &sNzGo
+var TemplateSyncConfig_templateName = &sXAPq
+var TemplateSyncConfig_templateType = &sRfcK
+var TemplateSyncConfig_repositoryProvider = &sIMcq
+var TemplateSyncConfig_repositoryName = &s8K7H
+var TemplateSyncConfig_branch = &ssiYZ
+var TemplateSyncConfig_subdirectory = &scCd9
+
+var _TemplateType = &sWRv4
+
+var _TemplateVersionPart = &sfHas
+
+var TemplateVersionSourceInput = &sHAbe
+var TemplateVersionSourceInput_s3 = &sCfWH
+
+var _TemplateVersionStatus = &sb7ty
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var AcceptEnvironmentAccountConnectionInput = &s7xCO
+var AcceptEnvironmentAccountConnectionInput_id = &sOat2
+
+var AcceptEnvironmentAccountConnectionOutput = &smNtb
+var AcceptEnvironmentAccountConnectionOutput_environmentAccountConnection = &sspkj
+
+var CancelComponentDeploymentInput = &s0Wb8
+var CancelComponentDeploymentInput_componentName = &slRHk
+
+var CancelComponentDeploymentOutput = &s8Pqh
+var CancelComponentDeploymentOutput_component = &snQ2B
+
+var CancelEnvironmentDeploymentInput = &s3khY
+var CancelEnvironmentDeploymentInput_environmentName = &sMbT6
+
+var CancelEnvironmentDeploymentOutput = &s230t
+var CancelEnvironmentDeploymentOutput_environment = &sKvil
+
+var CancelServiceInstanceDeploymentInput = &sIncJ
+var CancelServiceInstanceDeploymentInput_serviceInstanceName = &sHwSP
+var CancelServiceInstanceDeploymentInput_serviceName = &swkOa
+
+var CancelServiceInstanceDeploymentOutput = &sixhB
+var CancelServiceInstanceDeploymentOutput_serviceInstance = &ssVcP
+
+var CancelServicePipelineDeploymentInput = &sBW1G
+var CancelServicePipelineDeploymentInput_serviceName = &snTzY
+
+var CancelServicePipelineDeploymentOutput = &seR4f
+var CancelServicePipelineDeploymentOutput_pipeline = &s991A
+
+var CreateComponentInput = &sM3ZQ
+var CreateComponentInput_name = &sa3vX
+var CreateComponentInput_description = &stlNU
+var CreateComponentInput_serviceName = &sZtnc
+var CreateComponentInput_serviceInstanceName = &skKFr
+var CreateComponentInput_environmentName = &sU3JH
+var CreateComponentInput_templateFile = &s8oMj
+var CreateComponentInput_manifest = &ssz1A
+var CreateComponentInput_serviceSpec = &sZYtz
+var CreateComponentInput_tags = &shz3F
+var CreateComponentInput_clientToken = &sc6DF
+
+var CreateComponentOutput = &s4DpF
+var CreateComponentOutput_component = &srsTj
+
+var CreateEnvironmentAccountConnectionInput = &sMr2E
+var CreateEnvironmentAccountConnectionInput_clientToken = &sZkvl
+var CreateEnvironmentAccountConnectionInput_managementAccountId = &sCVdK
+var CreateEnvironmentAccountConnectionInput_roleArn = &sRSx7
+var CreateEnvironmentAccountConnectionInput_environmentName = &slYjB
+var CreateEnvironmentAccountConnectionInput_tags = &sJRH2
+var CreateEnvironmentAccountConnectionInput_componentRoleArn = &szkPU
+var CreateEnvironmentAccountConnectionInput_codebuildRoleArn = &s0Gmv
+
+var CreateEnvironmentAccountConnectionOutput = &sP3o3
+var CreateEnvironmentAccountConnectionOutput_environmentAccountConnection = &sFHGd
+
+var CreateEnvironmentInput = &suLiS
+var CreateEnvironmentInput_name = &sS2cy
+var CreateEnvironmentInput_templateName = &sM7he
+var CreateEnvironmentInput_templateMajorVersion = &s1Dit
+var CreateEnvironmentInput_templateMinorVersion = &sNxFd
+var CreateEnvironmentInput_description = &sgIR3
+var CreateEnvironmentInput_spec = &sYK61
+var CreateEnvironmentInput_protonServiceRoleArn = &sQQUz
+var CreateEnvironmentInput_environmentAccountConnectionId = &sClBh
+var CreateEnvironmentInput_tags = &sz00p
+var CreateEnvironmentInput_provisioningRepository = &sPeyU
+var CreateEnvironmentInput_componentRoleArn = &sCYn9
+var CreateEnvironmentInput_codebuildRoleArn = &sgx7z
+
+var CreateEnvironmentOutput = &s4o7l
+var CreateEnvironmentOutput_environment = &sAixQ
+
+var CreateEnvironmentTemplateInput = &sUDEi
+var CreateEnvironmentTemplateInput_name = &sVsDi
+var CreateEnvironmentTemplateInput_displayName = &sO2v0
+var CreateEnvironmentTemplateInput_description = &sAhuK
+var CreateEnvironmentTemplateInput_encryptionKey = &s6kwt
+var CreateEnvironmentTemplateInput_provisioning = &swJSD
+var CreateEnvironmentTemplateInput_tags = &sVYEY
+
+var CreateEnvironmentTemplateOutput = &sYxof
+var CreateEnvironmentTemplateOutput_environmentTemplate = &sN1k2
+
+var CreateEnvironmentTemplateVersionInput = &sf2Qj
+var CreateEnvironmentTemplateVersionInput_clientToken = &s0oAv
+var CreateEnvironmentTemplateVersionInput_templateName = &sJ7bP
+var CreateEnvironmentTemplateVersionInput_description = &sAonw
+var CreateEnvironmentTemplateVersionInput_majorVersion = &sjG8Y
+var CreateEnvironmentTemplateVersionInput_source = &so0L2
+var CreateEnvironmentTemplateVersionInput_tags = &siHGf
+
+var CreateEnvironmentTemplateVersionOutput = &s3Adw
+var CreateEnvironmentTemplateVersionOutput_environmentTemplateVersion = &sXyc0
+
+var CreateRepositoryInput = &s4i7l
+var CreateRepositoryInput_provider = &saBBf
+var CreateRepositoryInput_name = &shkhZ
+var CreateRepositoryInput_connectionArn = &sI3FL
+var CreateRepositoryInput_encryptionKey = &sFAYY
+var CreateRepositoryInput_tags = &sZtKu
+
+var CreateRepositoryOutput = &sKBUy
+var CreateRepositoryOutput_repository = &s5ANt
+
+var CreateServiceInput = &sruRl
+var CreateServiceInput_name = &sJao3
+var CreateServiceInput_description = &sIXjQ
+var CreateServiceInput_templateName = &sxRkB
+var CreateServiceInput_templateMajorVersion = &sQ3ii
+var CreateServiceInput_templateMinorVersion = &sj3oP
+var CreateServiceInput_spec = &s4nNd
+var CreateServiceInput_repositoryConnectionArn = &svvOq
+var CreateServiceInput_repositoryId = &sRI9Y
+var CreateServiceInput_branchName = &sElCK
+var CreateServiceInput_tags = &swbew
+
+var CreateServiceInstanceInput = &sQFOS
+var CreateServiceInstanceInput_name = &siG4u
+var CreateServiceInstanceInput_serviceName = &smA1o
+var CreateServiceInstanceInput_spec = &sT4CX
+var CreateServiceInstanceInput_templateMajorVersion = &saGFu
+var CreateServiceInstanceInput_templateMinorVersion = &s1QE4
+var CreateServiceInstanceInput_tags = &sqgnV
+var CreateServiceInstanceInput_clientToken = &soegZ
+
+var CreateServiceInstanceOutput = &sXDcE
+var CreateServiceInstanceOutput_serviceInstance = &sbWft
+
+var CreateServiceOutput = &snHqb
+var CreateServiceOutput_service = &sJ1zB
+
+var CreateServiceSyncConfigInput = &s8BRf
+var CreateServiceSyncConfigInput_serviceName = &sjhC1
+var CreateServiceSyncConfigInput_repositoryProvider = &scnja
+var CreateServiceSyncConfigInput_repositoryName = &sCayd
+var CreateServiceSyncConfigInput_branch = &ssW75
+var CreateServiceSyncConfigInput_filePath = &saa9Y
+
+var CreateServiceSyncConfigOutput = &sTtJh
+var CreateServiceSyncConfigOutput_serviceSyncConfig = &sAbMf
+
+var CreateServiceTemplateInput = &sNHBU
+var CreateServiceTemplateInput_name = &sx4VG
+var CreateServiceTemplateInput_displayName = &spHbf
+var CreateServiceTemplateInput_description = &sgUKB
+var CreateServiceTemplateInput_encryptionKey = &sRAlU
+var CreateServiceTemplateInput_pipelineProvisioning = &s3lgq
+var CreateServiceTemplateInput_tags = &sBrOF
+
+var CreateServiceTemplateOutput = &slk06
+var CreateServiceTemplateOutput_serviceTemplate = &skHFB
+
+var CreateServiceTemplateVersionInput = &sJWox
+var CreateServiceTemplateVersionInput_clientToken = &swIgr
+var CreateServiceTemplateVersionInput_templateName = &sQiYS
+var CreateServiceTemplateVersionInput_description = &sc8TY
+var CreateServiceTemplateVersionInput_majorVersion = &sQgqJ
+var CreateServiceTemplateVersionInput_source = &s3pAz
+var CreateServiceTemplateVersionInput_compatibleEnvironmentTemplates = &swC1w
+var CreateServiceTemplateVersionInput_tags = &scVzd
+var CreateServiceTemplateVersionInput_supportedComponentSources = &stc1j
+
+var CreateServiceTemplateVersionOutput = &slJTX
+var CreateServiceTemplateVersionOutput_serviceTemplateVersion = &sbyAP
+
+var CreateTemplateSyncConfigInput = &sjZZ8
+var CreateTemplateSyncConfigInput_templateName = &sBj6O
+var CreateTemplateSyncConfigInput_templateType = &szKKG
+var CreateTemplateSyncConfigInput_repositoryProvider = &s4iWV
+var CreateTemplateSyncConfigInput_repositoryName = &scult
+var CreateTemplateSyncConfigInput_branch = &sp3Cr
+var CreateTemplateSyncConfigInput_subdirectory = &sgyIC
+
+var CreateTemplateSyncConfigOutput = &sU2lk
+var CreateTemplateSyncConfigOutput_templateSyncConfig = &sYWL1
+
+var DeleteComponentInput = &sksJe
+var DeleteComponentInput_name = &sWuC0
+
+var DeleteComponentOutput = &sCco9
+var DeleteComponentOutput_component = &slSXf
+
+var DeleteDeploymentInput = &sKWU9
+var DeleteDeploymentInput_id = &sycF0
+
+var DeleteDeploymentOutput = &svCR6
+var DeleteDeploymentOutput_deployment = &sQfHf
+
+var DeleteEnvironmentAccountConnectionInput = &sIj9B
+var DeleteEnvironmentAccountConnectionInput_id = &siWD2
+
+var DeleteEnvironmentAccountConnectionOutput = &smhBl
+var DeleteEnvironmentAccountConnectionOutput_environmentAccountConnection = &sYTEu
+
+var DeleteEnvironmentInput = &s6Hjs
+var DeleteEnvironmentInput_name = &sxGFt
+
+var DeleteEnvironmentOutput = &sYUq9
+var DeleteEnvironmentOutput_environment = &s3h8M
+
+var DeleteEnvironmentTemplateInput = &sx1Cz
+var DeleteEnvironmentTemplateInput_name = &scs99
+
+var DeleteEnvironmentTemplateOutput = &s3V5R
+var DeleteEnvironmentTemplateOutput_environmentTemplate = &sDVPI
+
+var DeleteEnvironmentTemplateVersionInput = &skd8h
+var DeleteEnvironmentTemplateVersionInput_templateName = &si4XR
+var DeleteEnvironmentTemplateVersionInput_majorVersion = &swzhM
+var DeleteEnvironmentTemplateVersionInput_minorVersion = &sf29n
+
+var DeleteEnvironmentTemplateVersionOutput = &sEQVA
+var DeleteEnvironmentTemplateVersionOutput_environmentTemplateVersion = &sJkL3
+
+var DeleteRepositoryInput = &s0BoT
+var DeleteRepositoryInput_provider = &sCn01
+var DeleteRepositoryInput_name = &sia6i
+
+var DeleteRepositoryOutput = &sBz3s
+var DeleteRepositoryOutput_repository = &s07GP
+
+var DeleteServiceInput = &sHZuO
+var DeleteServiceInput_name = &skbxl
+
+var DeleteServiceOutput = &sefN0
+var DeleteServiceOutput_service = &skUIh
+
+var DeleteServiceSyncConfigInput = &sgpBX
+var DeleteServiceSyncConfigInput_serviceName = &sJzAq
+
+var DeleteServiceSyncConfigOutput = &soJ2x
+var DeleteServiceSyncConfigOutput_serviceSyncConfig = &sX7ol
+
+var DeleteServiceTemplateInput = &srjhe
+var DeleteServiceTemplateInput_name = &sQzH2
+
+var DeleteServiceTemplateOutput = &sRvwK
+var DeleteServiceTemplateOutput_serviceTemplate = &sS2Ym
+
+var DeleteServiceTemplateVersionInput = &s11m7
+var DeleteServiceTemplateVersionInput_templateName = &skXOK
+var DeleteServiceTemplateVersionInput_majorVersion = &sEUtO
+var DeleteServiceTemplateVersionInput_minorVersion = &se4V0
+
+var DeleteServiceTemplateVersionOutput = &st71U
+var DeleteServiceTemplateVersionOutput_serviceTemplateVersion = &sqiFK
+
+var DeleteTemplateSyncConfigInput = &scY3B
+var DeleteTemplateSyncConfigInput_templateName = &sWoA7
+var DeleteTemplateSyncConfigInput_templateType = &sY4KB
+
+var DeleteTemplateSyncConfigOutput = &s6K0f
+var DeleteTemplateSyncConfigOutput_templateSyncConfig = &sXGAs
+
+var GetAccountSettingsInput = &svk0z
+
+var GetAccountSettingsOutput = &sq1lt
+var GetAccountSettingsOutput_accountSettings = &syFGr
+
+var GetComponentInput = &sBm0h
+var GetComponentInput_name = &sUGcq
+
+var GetComponentOutput = &sxklC
+var GetComponentOutput_component = &sYlcQ
+
+var GetDeploymentInput = &sj3dT
+var GetDeploymentInput_id = &sjEfJ
+var GetDeploymentInput_environmentName = &sGfZI
+var GetDeploymentInput_serviceName = &sn1aO
+var GetDeploymentInput_serviceInstanceName = &s4Jq3
+var GetDeploymentInput_componentName = &srCdR
+
+var GetDeploymentOutput = &srGqI
+var GetDeploymentOutput_deployment = &sKBrR
+
+var GetEnvironmentAccountConnectionInput = &sDLxN
+var GetEnvironmentAccountConnectionInput_id = &szXp4
+
+var GetEnvironmentAccountConnectionOutput = &slYjG
+var GetEnvironmentAccountConnectionOutput_environmentAccountConnection = &s2G7C
+
+var GetEnvironmentInput = &sS9JU
+var GetEnvironmentInput_name = &sHiBj
+
+var GetEnvironmentOutput = &skP21
+var GetEnvironmentOutput_environment = &sF9C7
+
+var GetEnvironmentTemplateInput = &sgm8w
+var GetEnvironmentTemplateInput_name = &sbJn4
+
+var GetEnvironmentTemplateOutput = &sXTD2
+var GetEnvironmentTemplateOutput_environmentTemplate = &sGPdL
+
+var GetEnvironmentTemplateVersionInput = &svTE3
+var GetEnvironmentTemplateVersionInput_templateName = &sovM9
+var GetEnvironmentTemplateVersionInput_majorVersion = &sfbIh
+var GetEnvironmentTemplateVersionInput_minorVersion = &skF1J
+
+var GetEnvironmentTemplateVersionOutput = &sd1ob
+var GetEnvironmentTemplateVersionOutput_environmentTemplateVersion = &skGwS
+
+var GetRepositoryInput = &slsLe
+var GetRepositoryInput_provider = &skeFp
+var GetRepositoryInput_name = &s3Csd
+
+var GetRepositoryOutput = &sukf2
+var GetRepositoryOutput_repository = &s8Fu2
+
+var GetRepositorySyncStatusInput = &szb9t
+var GetRepositorySyncStatusInput_repositoryName = &stayq
+var GetRepositorySyncStatusInput_repositoryProvider = &szTDj
+var GetRepositorySyncStatusInput_branch = &s38c9
+var GetRepositorySyncStatusInput_syncType = &sZXQW
+
+var GetRepositorySyncStatusOutput = &sD9g4
+var GetRepositorySyncStatusOutput_latestSync = &s1fa1
+
+var GetResourcesSummaryInput = &sxFvz
+
+var GetResourcesSummaryOutput = &sN3r3
+var GetResourcesSummaryOutput_counts = &s7WcH
+
+var GetServiceInput = &sVJmL
+var GetServiceInput_name = &sbHYr
+
+var GetServiceInstanceInput = &sxDHI
+var GetServiceInstanceInput_name = &sPSxa
+var GetServiceInstanceInput_serviceName = &slOPr
+
+var GetServiceInstanceOutput = &sWxxH
+var GetServiceInstanceOutput_serviceInstance = &sgTmM
+
+var GetServiceInstanceSyncStatusInput = &sKJ2h
+var GetServiceInstanceSyncStatusInput_serviceName = &slnv0
+var GetServiceInstanceSyncStatusInput_serviceInstanceName = &s9wlQ
+
+var GetServiceInstanceSyncStatusOutput = &svZBr
+var GetServiceInstanceSyncStatusOutput_latestSync = &sZTHx
+var GetServiceInstanceSyncStatusOutput_latestSuccessfulSync = &srC9s
+var GetServiceInstanceSyncStatusOutput_desiredState = &s4pg4
+
+var GetServiceOutput = &s9pyt
+var GetServiceOutput_service = &sRTak
+
+var GetServiceSyncBlockerSummaryInput = &seiY6
+var GetServiceSyncBlockerSummaryInput_serviceName = &sTWm1
+var GetServiceSyncBlockerSummaryInput_serviceInstanceName = &sMbo6
+
+var GetServiceSyncBlockerSummaryOutput = &stOYX
+var GetServiceSyncBlockerSummaryOutput_serviceSyncBlockerSummary = &sg5KI
+
+var GetServiceSyncConfigInput = &ssiJi
+var GetServiceSyncConfigInput_serviceName = &sJUTt
+
+var GetServiceSyncConfigOutput = &sweOs
+var GetServiceSyncConfigOutput_serviceSyncConfig = &scJtp
+
+var GetServiceTemplateInput = &s4DOZ
+var GetServiceTemplateInput_name = &svx0c
+
+var GetServiceTemplateOutput = &sNw7Z
+var GetServiceTemplateOutput_serviceTemplate = &sNcYp
+
+var GetServiceTemplateVersionInput = &s6Tmz
+var GetServiceTemplateVersionInput_templateName = &skrIJ
+var GetServiceTemplateVersionInput_majorVersion = &sXRtS
+var GetServiceTemplateVersionInput_minorVersion = &sJiij
+
+var GetServiceTemplateVersionOutput = &sjtss
+var GetServiceTemplateVersionOutput_serviceTemplateVersion = &sjLms
+
+var GetTemplateSyncConfigInput = &stuFg
+var GetTemplateSyncConfigInput_templateName = &s4Oa7
+var GetTemplateSyncConfigInput_templateType = &slSKX
+
+var GetTemplateSyncConfigOutput = &sRh7r
+var GetTemplateSyncConfigOutput_templateSyncConfig = &sskFm
+
+var GetTemplateSyncStatusInput = &siFt1
+var GetTemplateSyncStatusInput_templateName = &sfEpl
+var GetTemplateSyncStatusInput_templateType = &syqnU
+var GetTemplateSyncStatusInput_templateVersion = &sX8xU
+
+var GetTemplateSyncStatusOutput = &sUdrQ
+var GetTemplateSyncStatusOutput_latestSync = &sBDiL
+var GetTemplateSyncStatusOutput_latestSuccessfulSync = &sMYtt
+var GetTemplateSyncStatusOutput_desiredState = &s5got
+
+var ListComponentOutputsInput = &sddZs
+var ListComponentOutputsInput_componentName = &sJFYc
+var ListComponentOutputsInput_nextToken = &s8M4k
+var ListComponentOutputsInput_deploymentId = &srF8m
+
+var ListComponentOutputsOutput = &smDwx
+var ListComponentOutputsOutput_nextToken = &sGLG5
+var ListComponentOutputsOutput_outputs = &s8I3N
+
+var ListComponentProvisionedResourcesInput = &sttCD
+var ListComponentProvisionedResourcesInput_componentName = &scTxu
+var ListComponentProvisionedResourcesInput_nextToken = &stcnc
+
+var ListComponentProvisionedResourcesOutput = &sfnLg
+var ListComponentProvisionedResourcesOutput_nextToken = &szqE4
+var ListComponentProvisionedResourcesOutput_provisionedResources = &s3ERM
+
+var ListComponentsInput = &sQEox
+var ListComponentsInput_nextToken = &sTqaM
+var ListComponentsInput_environmentName = &sfE8r
+var ListComponentsInput_serviceName = &s31pU
+var ListComponentsInput_serviceInstanceName = &swLzg
+var ListComponentsInput_maxResults = &suZoR
+
+var ListComponentsOutput = &s4i8t
+var ListComponentsOutput_nextToken = &sIsN2
+var ListComponentsOutput_components = &s54fD
+
+var ListDeploymentsInput = &s93YD
+var ListDeploymentsInput_nextToken = &sKwpZ
+var ListDeploymentsInput_environmentName = &sY3U9
+var ListDeploymentsInput_serviceName = &syCNo
+var ListDeploymentsInput_serviceInstanceName = &s8qdv
+var ListDeploymentsInput_componentName = &swuD9
+var ListDeploymentsInput_maxResults = &sffij
+
+var ListDeploymentsOutput = &sWBAd
+var ListDeploymentsOutput_nextToken = &snhy9
+var ListDeploymentsOutput_deployments = &sXv4G
+
+var ListEnvironmentAccountConnectionsInput = &sdaxD
+var ListEnvironmentAccountConnectionsInput_requestedBy = &sENGQ
+var ListEnvironmentAccountConnectionsInput_environmentName = &shWrr
+var ListEnvironmentAccountConnectionsInput_statuses = &sUHer
+var ListEnvironmentAccountConnectionsInput_nextToken = &sQjP3
+var ListEnvironmentAccountConnectionsInput_maxResults = &s0Ucr
+
+var ListEnvironmentAccountConnectionsOutput = &sLJgZ
+var ListEnvironmentAccountConnectionsOutput_environmentAccountConnections = &sbT9j
+var ListEnvironmentAccountConnectionsOutput_nextToken = &s2KOD
+
+var ListEnvironmentOutputsInput = &sjgHl
+var ListEnvironmentOutputsInput_environmentName = &sevMf
+var ListEnvironmentOutputsInput_nextToken = &sfYcH
+var ListEnvironmentOutputsInput_deploymentId = &szhmW
+
+var ListEnvironmentOutputsOutput = &sYKA2
+var ListEnvironmentOutputsOutput_nextToken = &sB1kj
+var ListEnvironmentOutputsOutput_outputs = &sHjgN
+
+var ListEnvironmentProvisionedResourcesInput = &sXFrL
+var ListEnvironmentProvisionedResourcesInput_environmentName = &sd40v
+var ListEnvironmentProvisionedResourcesInput_nextToken = &s0JmM
+
+var ListEnvironmentProvisionedResourcesOutput = &sgsUP
+var ListEnvironmentProvisionedResourcesOutput_nextToken = &saD9H
+var ListEnvironmentProvisionedResourcesOutput_provisionedResources = &sBU8K
+
+var ListEnvironmentsInput = &sTNUz
+var ListEnvironmentsInput_nextToken = &sVbn4
+var ListEnvironmentsInput_maxResults = &s9Xqw
+var ListEnvironmentsInput_environmentTemplates = &sXDTr
+
+var ListEnvironmentsOutput = &so0uC
+var ListEnvironmentsOutput_nextToken = &sJCFB
+var ListEnvironmentsOutput_environments = &sUnLh
+
+var ListEnvironmentTemplatesInput = &sUvDM
+var ListEnvironmentTemplatesInput_nextToken = &su6Ag
+var ListEnvironmentTemplatesInput_maxResults = &sFkgc
+
+var ListEnvironmentTemplatesOutput = &sIXB3
+var ListEnvironmentTemplatesOutput_nextToken = &s26Ox
+var ListEnvironmentTemplatesOutput_templates = &spQUk
+
+var ListEnvironmentTemplateVersionsInput = &sK7kW
+var ListEnvironmentTemplateVersionsInput_nextToken = &saX7o
+var ListEnvironmentTemplateVersionsInput_maxResults = &s8p2t
+var ListEnvironmentTemplateVersionsInput_templateName = &so7WQ
+var ListEnvironmentTemplateVersionsInput_majorVersion = &shtYQ
+
+var ListEnvironmentTemplateVersionsOutput = &sAUy4
+var ListEnvironmentTemplateVersionsOutput_nextToken = &sM5Ev
+var ListEnvironmentTemplateVersionsOutput_templateVersions = &sKtzv
+
+var ListRepositoriesInput = &sK3Yp
+var ListRepositoriesInput_nextToken = &ssJKm
+var ListRepositoriesInput_maxResults = &s42IT
+
+var ListRepositoriesOutput = &sTQui
+var ListRepositoriesOutput_nextToken = &st2e3
+var ListRepositoriesOutput_repositories = &s5ZBS
+
+var ListRepositorySyncDefinitionsInput = &spmhj
+var ListRepositorySyncDefinitionsInput_repositoryName = &ssuCl
+var ListRepositorySyncDefinitionsInput_repositoryProvider = &s4eHQ
+var ListRepositorySyncDefinitionsInput_syncType = &srD1O
+var ListRepositorySyncDefinitionsInput_nextToken = &sgZfk
+
+var ListRepositorySyncDefinitionsOutput = &sC8ZS
+var ListRepositorySyncDefinitionsOutput_nextToken = &soIlU
+var ListRepositorySyncDefinitionsOutput_syncDefinitions = &sM8Kj
+
+var ListServiceInstanceOutputsInput = &spcuz
+var ListServiceInstanceOutputsInput_serviceInstanceName = &sxSJZ
+var ListServiceInstanceOutputsInput_serviceName = &sXoYD
+var ListServiceInstanceOutputsInput_nextToken = &sYO1X
+var ListServiceInstanceOutputsInput_deploymentId = &s13i8
+
+var ListServiceInstanceOutputsOutput = &sX0Oa
+var ListServiceInstanceOutputsOutput_nextToken = &s7gSA
+var ListServiceInstanceOutputsOutput_outputs = &sn23B
+
+var ListServiceInstanceProvisionedResourcesInput = &sXQaM
+var ListServiceInstanceProvisionedResourcesInput_serviceName = &sNZav
+var ListServiceInstanceProvisionedResourcesInput_serviceInstanceName = &sckCv
+var ListServiceInstanceProvisionedResourcesInput_nextToken = &szgE4
+
+var ListServiceInstanceProvisionedResourcesOutput = &sHOMS
+var ListServiceInstanceProvisionedResourcesOutput_nextToken = &sXLE7
+var ListServiceInstanceProvisionedResourcesOutput_provisionedResources = &sK79a
+
+var ListServiceInstancesInput = &s5kVl
+var ListServiceInstancesInput_serviceName = &sXwhO
+var ListServiceInstancesInput_nextToken = &sTjWt
+var ListServiceInstancesInput_maxResults = &sJlza
+var ListServiceInstancesInput_filters = &sP8TK
+var ListServiceInstancesInput_sortBy = &s36m6
+var ListServiceInstancesInput_sortOrder = &sb2kk
+
+var ListServiceInstancesOutput = &sxvw6
+var ListServiceInstancesOutput_nextToken = &sjid1
+var ListServiceInstancesOutput_serviceInstances = &sCUt6
+
+var ListServicePipelineOutputsInput = &sb1Ut
+var ListServicePipelineOutputsInput_serviceName = &spzmi
+var ListServicePipelineOutputsInput_nextToken = &su0wa
+var ListServicePipelineOutputsInput_deploymentId = &s98MN
+
+var ListServicePipelineOutputsOutput = &s5XMd
+var ListServicePipelineOutputsOutput_nextToken = &shdtb
+var ListServicePipelineOutputsOutput_outputs = &siJlw
+
+var ListServicePipelineProvisionedResourcesInput = &s8nJt
+var ListServicePipelineProvisionedResourcesInput_serviceName = &sHFgD
+var ListServicePipelineProvisionedResourcesInput_nextToken = &sEDEc
+
+var ListServicePipelineProvisionedResourcesOutput = &sT8ke
+var ListServicePipelineProvisionedResourcesOutput_nextToken = &sjcXJ
+var ListServicePipelineProvisionedResourcesOutput_provisionedResources = &s9ech
+
+var ListServicesInput = &sHhrT
+var ListServicesInput_nextToken = &sRYrA
+var ListServicesInput_maxResults = &syDAd
+
+var ListServicesOutput = &s0nKC
+var ListServicesOutput_nextToken = &sLS4Z
+var ListServicesOutput_services = &shVxp
+
+var ListServiceTemplatesInput = &sItyA
+var ListServiceTemplatesInput_nextToken = &sMwYI
+var ListServiceTemplatesInput_maxResults = &sFHvQ
+
+var ListServiceTemplatesOutput = &slM7w
+var ListServiceTemplatesOutput_nextToken = &sM8cZ
+var ListServiceTemplatesOutput_templates = &sNFri
+
+var ListServiceTemplateVersionsInput = &sid6g
+var ListServiceTemplateVersionsInput_nextToken = &s126r
+var ListServiceTemplateVersionsInput_maxResults = &sA8k8
+var ListServiceTemplateVersionsInput_templateName = &suFV8
+var ListServiceTemplateVersionsInput_majorVersion = &sULJS
+
+var ListServiceTemplateVersionsOutput = &ssqkw
+var ListServiceTemplateVersionsOutput_nextToken = &s69R6
+var ListServiceTemplateVersionsOutput_templateVersions = &s55ag
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+var ListTagsForResourceInput_nextToken = &s6PqP
+var ListTagsForResourceInput_maxResults = &shRFD
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+var ListTagsForResourceOutput_nextToken = &s6Yj2
+
+var NotifyResourceDeploymentStatusChangeInput = &s1MyJ
+var NotifyResourceDeploymentStatusChangeInput_resourceArn = &sttM8
+var NotifyResourceDeploymentStatusChangeInput_status = &stD0L
+var NotifyResourceDeploymentStatusChangeInput_outputs = &smXb2
+var NotifyResourceDeploymentStatusChangeInput_deploymentId = &ssCJY
+var NotifyResourceDeploymentStatusChangeInput_statusMessage = &slVDH
+
+var NotifyResourceDeploymentStatusChangeOutput = &sYLg6
+
+var RejectEnvironmentAccountConnectionInput = &sQnVB
+var RejectEnvironmentAccountConnectionInput_id = &scRiL
+
+var RejectEnvironmentAccountConnectionOutput = &suj2x
+var RejectEnvironmentAccountConnectionOutput_environmentAccountConnection = &smrrq
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateAccountSettingsInput = &sN7e7
+var UpdateAccountSettingsInput_pipelineServiceRoleArn = &sSIYH
+var UpdateAccountSettingsInput_pipelineProvisioningRepository = &sSlT2
+var UpdateAccountSettingsInput_deletePipelineProvisioningRepository = &s6VUZ
+var UpdateAccountSettingsInput_pipelineCodebuildRoleArn = &sfBg4
+
+var UpdateAccountSettingsOutput = &s4GvY
+var UpdateAccountSettingsOutput_accountSettings = &srrIq
+
+var UpdateComponentInput = &sOmAl
+var UpdateComponentInput_name = &sjK0N
+var UpdateComponentInput_deploymentType = &svQUk
+var UpdateComponentInput_description = &svz6C
+var UpdateComponentInput_serviceName = &sQaZ1
+var UpdateComponentInput_serviceInstanceName = &seDo9
+var UpdateComponentInput_serviceSpec = &shBxE
+var UpdateComponentInput_templateFile = &sdy2a
+var UpdateComponentInput_clientToken = &s50xN
+
+var UpdateComponentOutput = &saIQE
+var UpdateComponentOutput_component = &syN7k
+
+var UpdateEnvironmentAccountConnectionInput = &sg3cf
+var UpdateEnvironmentAccountConnectionInput_id = &sNJKJ
+var UpdateEnvironmentAccountConnectionInput_roleArn = &suIQI
+var UpdateEnvironmentAccountConnectionInput_componentRoleArn = &sLisX
+var UpdateEnvironmentAccountConnectionInput_codebuildRoleArn = &sjpPk
+
+var UpdateEnvironmentAccountConnectionOutput = &saytp
+var UpdateEnvironmentAccountConnectionOutput_environmentAccountConnection = &sWO8I
+
+var UpdateEnvironmentInput = &sdUbk
+var UpdateEnvironmentInput_name = &svxQW
+var UpdateEnvironmentInput_description = &szWDz
+var UpdateEnvironmentInput_spec = &sI19g
+var UpdateEnvironmentInput_templateMajorVersion = &sHcIl
+var UpdateEnvironmentInput_templateMinorVersion = &shabg
+var UpdateEnvironmentInput_protonServiceRoleArn = &sd9Ff
+var UpdateEnvironmentInput_deploymentType = &sJgzx
+var UpdateEnvironmentInput_environmentAccountConnectionId = &sL9z3
+var UpdateEnvironmentInput_provisioningRepository = &sAWsp
+var UpdateEnvironmentInput_componentRoleArn = &skqX9
+var UpdateEnvironmentInput_codebuildRoleArn = &sRY1g
+
+var UpdateEnvironmentOutput = &sPg7Y
+var UpdateEnvironmentOutput_environment = &sMjV7
+
+var UpdateEnvironmentTemplateInput = &syP9r
+var UpdateEnvironmentTemplateInput_name = &svWmg
+var UpdateEnvironmentTemplateInput_displayName = &spauw
+var UpdateEnvironmentTemplateInput_description = &sCwQK
+
+var UpdateEnvironmentTemplateOutput = &sErZC
+var UpdateEnvironmentTemplateOutput_environmentTemplate = &sVs5i
+
+var UpdateEnvironmentTemplateVersionInput = &sj2pl
+var UpdateEnvironmentTemplateVersionInput_templateName = &sazcF
+var UpdateEnvironmentTemplateVersionInput_majorVersion = &s4wbW
+var UpdateEnvironmentTemplateVersionInput_minorVersion = &shgii
+var UpdateEnvironmentTemplateVersionInput_description = &sUAvw
+var UpdateEnvironmentTemplateVersionInput_status = &spDEX
+
+var UpdateEnvironmentTemplateVersionOutput = &seJy4
+var UpdateEnvironmentTemplateVersionOutput_environmentTemplateVersion = &siNdG
+
+var UpdateServiceInput = &sz2y1
+var UpdateServiceInput_name = &sDdWQ
+var UpdateServiceInput_description = &sSTFw
+var UpdateServiceInput_spec = &sO5w2
+
+var UpdateServiceInstanceInput = &sf1vH
+var UpdateServiceInstanceInput_name = &sAXSK
+var UpdateServiceInstanceInput_serviceName = &sUnl4
+var UpdateServiceInstanceInput_deploymentType = &s28la
+var UpdateServiceInstanceInput_spec = &s3O85
+var UpdateServiceInstanceInput_templateMajorVersion = &sGdaC
+var UpdateServiceInstanceInput_templateMinorVersion = &snGtH
+var UpdateServiceInstanceInput_clientToken = &sWjv4
+
+var UpdateServiceInstanceOutput = &sgapg
+var UpdateServiceInstanceOutput_serviceInstance = &s7w3g
+
+var UpdateServiceOutput = &sBlVG
+var UpdateServiceOutput_service = &sM8OK
+
+var UpdateServicePipelineInput = &s4Y4D
+var UpdateServicePipelineInput_serviceName = &sSRci
+var UpdateServicePipelineInput_spec = &sWq1Y
+var UpdateServicePipelineInput_deploymentType = &skTFD
+var UpdateServicePipelineInput_templateMajorVersion = &sDZjt
+var UpdateServicePipelineInput_templateMinorVersion = &srfkt
+
+var UpdateServicePipelineOutput = &sFLIA
+var UpdateServicePipelineOutput_pipeline = &s3CRq
+
+var UpdateServiceSyncBlockerInput = &sJ7QW
+var UpdateServiceSyncBlockerInput_id = &sjewY
+var UpdateServiceSyncBlockerInput_resolvedReason = &sWLt1
+
+var UpdateServiceSyncBlockerOutput = &sVUYP
+var UpdateServiceSyncBlockerOutput_serviceName = &sHGop
+var UpdateServiceSyncBlockerOutput_serviceInstanceName = &sousz
+var UpdateServiceSyncBlockerOutput_serviceSyncBlocker = &suVG8
+
+var UpdateServiceSyncConfigInput = &so5FO
+var UpdateServiceSyncConfigInput_serviceName = &szd2N
+var UpdateServiceSyncConfigInput_repositoryProvider = &sTyO8
+var UpdateServiceSyncConfigInput_repositoryName = &scY7n
+var UpdateServiceSyncConfigInput_branch = &s8dTk
+var UpdateServiceSyncConfigInput_filePath = &sNvr5
+
+var UpdateServiceSyncConfigOutput = &smohN
+var UpdateServiceSyncConfigOutput_serviceSyncConfig = &s3TwV
+
+var UpdateServiceTemplateInput = &sUuYO
+var UpdateServiceTemplateInput_name = &sbwWQ
+var UpdateServiceTemplateInput_displayName = &sMBU0
+var UpdateServiceTemplateInput_description = &sqoUP
+
+var UpdateServiceTemplateOutput = &stiCM
+var UpdateServiceTemplateOutput_serviceTemplate = &sfhj9
+
+var UpdateServiceTemplateVersionInput = &s2tpa
+var UpdateServiceTemplateVersionInput_templateName = &sAiT3
+var UpdateServiceTemplateVersionInput_majorVersion = &s0eUv
+var UpdateServiceTemplateVersionInput_minorVersion = &sJNlD
+var UpdateServiceTemplateVersionInput_description = &s6swx
+var UpdateServiceTemplateVersionInput_status = &sjV7r
+var UpdateServiceTemplateVersionInput_compatibleEnvironmentTemplates = &sepZK
+var UpdateServiceTemplateVersionInput_supportedComponentSources = &s5m4N
+
+var UpdateServiceTemplateVersionOutput = &sU7EX
+var UpdateServiceTemplateVersionOutput_serviceTemplateVersion = &svHrT
+
+var UpdateTemplateSyncConfigInput = &scTdY
+var UpdateTemplateSyncConfigInput_templateName = &s0TkD
+var UpdateTemplateSyncConfigInput_templateType = &s5Vfn
+var UpdateTemplateSyncConfigInput_repositoryProvider = &svK0A
+var UpdateTemplateSyncConfigInput_repositoryName = &sp4cE
+var UpdateTemplateSyncConfigInput_branch = &sAJNV
+var UpdateTemplateSyncConfigInput_subdirectory = &sDyW5
+
+var UpdateTemplateSyncConfigOutput = &sGD8p
+var UpdateTemplateSyncConfigOutput_templateSyncConfig = &smbPn
+
+var AwsProton20200720 = &smithy.ServiceSchema{Schema: &sw1az, Version: "2020-07-20"}

@@ -7,2567 +7,2198 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateCustomDomain                                                         smithy.SchemaExtensions
-	eCreateAutoScalingConfiguration                                                smithy.SchemaExtensions
-	eCreateConnection                                                              smithy.SchemaExtensions
-	eCreateObservabilityConfiguration                                              smithy.SchemaExtensions
-	eCreateService                                                                 smithy.SchemaExtensions
-	eCreateVpcConnector                                                            smithy.SchemaExtensions
-	eCreateVpcIngressConnection                                                    smithy.SchemaExtensions
-	eDeleteAutoScalingConfiguration                                                smithy.SchemaExtensions
-	eDeleteConnection                                                              smithy.SchemaExtensions
-	eDeleteObservabilityConfiguration                                              smithy.SchemaExtensions
-	eDeleteService                                                                 smithy.SchemaExtensions
-	eDeleteVpcConnector                                                            smithy.SchemaExtensions
-	eDeleteVpcIngressConnection                                                    smithy.SchemaExtensions
-	eDescribeAutoScalingConfiguration                                              smithy.SchemaExtensions
-	eDescribeCustomDomains                                                         smithy.SchemaExtensions
-	eDescribeObservabilityConfiguration                                            smithy.SchemaExtensions
-	eDescribeService                                                               smithy.SchemaExtensions
-	eDescribeVpcConnector                                                          smithy.SchemaExtensions
-	eDescribeVpcIngressConnection                                                  smithy.SchemaExtensions
-	eDisassociateCustomDomain                                                      smithy.SchemaExtensions
-	eListAutoScalingConfigurations                                                 smithy.SchemaExtensions
-	eListConnections                                                               smithy.SchemaExtensions
-	eListObservabilityConfigurations                                               smithy.SchemaExtensions
-	eListOperations                                                                smithy.SchemaExtensions
-	eListServices                                                                  smithy.SchemaExtensions
-	eListServicesForAutoScalingConfiguration                                       smithy.SchemaExtensions
-	eListTagsForResource                                                           smithy.SchemaExtensions
-	eListVpcConnectors                                                             smithy.SchemaExtensions
-	eListVpcIngressConnections                                                     smithy.SchemaExtensions
-	ePauseService                                                                  smithy.SchemaExtensions
-	eResumeService                                                                 smithy.SchemaExtensions
-	eStartDeployment                                                               smithy.SchemaExtensions
-	eTagResource                                                                   smithy.SchemaExtensions
-	eUntagResource                                                                 smithy.SchemaExtensions
-	eUpdateDefaultAutoScalingConfiguration                                         smithy.SchemaExtensions
-	eUpdateService                                                                 smithy.SchemaExtensions
-	eUpdateVpcIngressConnection                                                    smithy.SchemaExtensions
-	e_AppRunner                                                                    smithy.SchemaExtensions
-	e_AppRunnerResourceArn                                                         smithy.SchemaExtensions
-	e_ASConfigMaxConcurrency                                                       smithy.SchemaExtensions
-	e_ASConfigMaxSize                                                              smithy.SchemaExtensions
-	e_ASConfigMinSize                                                              smithy.SchemaExtensions
-	eAuthenticationConfiguration                                                   smithy.SchemaExtensions
-	eAuthenticationConfiguration_ConnectionArn                                     smithy.SchemaExtensions
-	eAuthenticationConfiguration_AccessRoleArn                                     smithy.SchemaExtensions
-	eAutoScalingConfiguration                                                      smithy.SchemaExtensions
-	eAutoScalingConfiguration_AutoScalingConfigurationArn                          smithy.SchemaExtensions
-	eAutoScalingConfiguration_AutoScalingConfigurationName                         smithy.SchemaExtensions
-	eAutoScalingConfiguration_AutoScalingConfigurationRevision                     smithy.SchemaExtensions
-	eAutoScalingConfiguration_Latest                                               smithy.SchemaExtensions
-	eAutoScalingConfiguration_Status                                               smithy.SchemaExtensions
-	eAutoScalingConfiguration_MaxConcurrency                                       smithy.SchemaExtensions
-	eAutoScalingConfiguration_MinSize                                              smithy.SchemaExtensions
-	eAutoScalingConfiguration_MaxSize                                              smithy.SchemaExtensions
-	eAutoScalingConfiguration_CreatedAt                                            smithy.SchemaExtensions
-	eAutoScalingConfiguration_DeletedAt                                            smithy.SchemaExtensions
-	eAutoScalingConfiguration_HasAssociatedService                                 smithy.SchemaExtensions
-	eAutoScalingConfiguration_IsDefault                                            smithy.SchemaExtensions
-	e_AutoScalingConfigurationName                                                 smithy.SchemaExtensions
-	e_AutoScalingConfigurationRevision                                             smithy.SchemaExtensions
-	eAutoScalingConfigurationStatus                                                smithy.SchemaExtensions
-	eAutoScalingConfigurationStatus_ACTIVE                                         smithy.SchemaExtensions
-	eAutoScalingConfigurationStatus_INACTIVE                                       smithy.SchemaExtensions
-	eAutoScalingConfigurationSummary                                               smithy.SchemaExtensions
-	eAutoScalingConfigurationSummary_AutoScalingConfigurationArn                   smithy.SchemaExtensions
-	eAutoScalingConfigurationSummary_AutoScalingConfigurationName                  smithy.SchemaExtensions
-	eAutoScalingConfigurationSummary_AutoScalingConfigurationRevision              smithy.SchemaExtensions
-	eAutoScalingConfigurationSummary_Status                                        smithy.SchemaExtensions
-	eAutoScalingConfigurationSummary_CreatedAt                                     smithy.SchemaExtensions
-	eAutoScalingConfigurationSummary_HasAssociatedService                          smithy.SchemaExtensions
-	eAutoScalingConfigurationSummary_IsDefault                                     smithy.SchemaExtensions
-	e_AutoScalingConfigurationSummaryList                                          smithy.SchemaExtensions
-	e_AutoScalingConfigurationSummaryList_member                                   smithy.SchemaExtensions
-	e_Boolean                                                                      smithy.SchemaExtensions
-	e_BuildCommand                                                                 smithy.SchemaExtensions
-	eCertificateValidationRecord                                                   smithy.SchemaExtensions
-	eCertificateValidationRecord_Name                                              smithy.SchemaExtensions
-	eCertificateValidationRecord_Type                                              smithy.SchemaExtensions
-	eCertificateValidationRecord_Value                                             smithy.SchemaExtensions
-	eCertificateValidationRecord_Status                                            smithy.SchemaExtensions
-	e_CertificateValidationRecordList                                              smithy.SchemaExtensions
-	e_CertificateValidationRecordList_member                                       smithy.SchemaExtensions
-	eCertificateValidationRecordStatus                                             smithy.SchemaExtensions
-	eCertificateValidationRecordStatus_PENDING_VALIDATION                          smithy.SchemaExtensions
-	eCertificateValidationRecordStatus_SUCCESS                                     smithy.SchemaExtensions
-	eCertificateValidationRecordStatus_FAILED                                      smithy.SchemaExtensions
-	eCodeConfiguration                                                             smithy.SchemaExtensions
-	eCodeConfiguration_ConfigurationSource                                         smithy.SchemaExtensions
-	eCodeConfiguration_CodeConfigurationValues                                     smithy.SchemaExtensions
-	eCodeConfigurationValues                                                       smithy.SchemaExtensions
-	eCodeConfigurationValues_Runtime                                               smithy.SchemaExtensions
-	eCodeConfigurationValues_BuildCommand                                          smithy.SchemaExtensions
-	eCodeConfigurationValues_StartCommand                                          smithy.SchemaExtensions
-	eCodeConfigurationValues_Port                                                  smithy.SchemaExtensions
-	eCodeConfigurationValues_RuntimeEnvironmentVariables                           smithy.SchemaExtensions
-	eCodeConfigurationValues_RuntimeEnvironmentSecrets                             smithy.SchemaExtensions
-	eCodeRepository                                                                smithy.SchemaExtensions
-	eCodeRepository_RepositoryUrl                                                  smithy.SchemaExtensions
-	eCodeRepository_SourceCodeVersion                                              smithy.SchemaExtensions
-	eCodeRepository_CodeConfiguration                                              smithy.SchemaExtensions
-	eCodeRepository_SourceDirectory                                                smithy.SchemaExtensions
-	eConfigurationSource                                                           smithy.SchemaExtensions
-	eConfigurationSource_REPOSITORY                                                smithy.SchemaExtensions
-	eConfigurationSource_API                                                       smithy.SchemaExtensions
-	eConnection                                                                    smithy.SchemaExtensions
-	eConnection_ConnectionName                                                     smithy.SchemaExtensions
-	eConnection_ConnectionArn                                                      smithy.SchemaExtensions
-	eConnection_ProviderType                                                       smithy.SchemaExtensions
-	eConnection_Status                                                             smithy.SchemaExtensions
-	eConnection_CreatedAt                                                          smithy.SchemaExtensions
-	e_ConnectionName                                                               smithy.SchemaExtensions
-	eConnectionStatus                                                              smithy.SchemaExtensions
-	eConnectionStatus_PENDING_HANDSHAKE                                            smithy.SchemaExtensions
-	eConnectionStatus_AVAILABLE                                                    smithy.SchemaExtensions
-	eConnectionStatus_ERROR                                                        smithy.SchemaExtensions
-	eConnectionStatus_DELETED                                                      smithy.SchemaExtensions
-	eConnectionSummary                                                             smithy.SchemaExtensions
-	eConnectionSummary_ConnectionName                                              smithy.SchemaExtensions
-	eConnectionSummary_ConnectionArn                                               smithy.SchemaExtensions
-	eConnectionSummary_ProviderType                                                smithy.SchemaExtensions
-	eConnectionSummary_Status                                                      smithy.SchemaExtensions
-	eConnectionSummary_CreatedAt                                                   smithy.SchemaExtensions
-	e_ConnectionSummaryList                                                        smithy.SchemaExtensions
-	e_ConnectionSummaryList_member                                                 smithy.SchemaExtensions
-	e_Cpu                                                                          smithy.SchemaExtensions
-	eCustomDomain                                                                  smithy.SchemaExtensions
-	eCustomDomain_DomainName                                                       smithy.SchemaExtensions
-	eCustomDomain_EnableWWWSubdomain                                               smithy.SchemaExtensions
-	eCustomDomain_CertificateValidationRecords                                     smithy.SchemaExtensions
-	eCustomDomain_Status                                                           smithy.SchemaExtensions
-	eCustomDomainAssociationStatus                                                 smithy.SchemaExtensions
-	eCustomDomainAssociationStatus_CREATING                                        smithy.SchemaExtensions
-	eCustomDomainAssociationStatus_CREATE_FAILED                                   smithy.SchemaExtensions
-	eCustomDomainAssociationStatus_ACTIVE                                          smithy.SchemaExtensions
-	eCustomDomainAssociationStatus_DELETING                                        smithy.SchemaExtensions
-	eCustomDomainAssociationStatus_DELETE_FAILED                                   smithy.SchemaExtensions
-	eCustomDomainAssociationStatus_PENDING_CERTIFICATE_DNS_VALIDATION              smithy.SchemaExtensions
-	eCustomDomainAssociationStatus_BINDING_CERTIFICATE                             smithy.SchemaExtensions
-	e_CustomDomainList                                                             smithy.SchemaExtensions
-	e_CustomDomainList_member                                                      smithy.SchemaExtensions
-	e_CustomerAccountId                                                            smithy.SchemaExtensions
-	e_DescribeCustomDomainsMaxResults                                              smithy.SchemaExtensions
-	e_DomainName                                                                   smithy.SchemaExtensions
-	eEgressConfiguration                                                           smithy.SchemaExtensions
-	eEgressConfiguration_EgressType                                                smithy.SchemaExtensions
-	eEgressConfiguration_VpcConnectorArn                                           smithy.SchemaExtensions
-	eEgressType                                                                    smithy.SchemaExtensions
-	eEgressType_DEFAULT                                                            smithy.SchemaExtensions
-	eEgressType_VPC                                                                smithy.SchemaExtensions
-	eEncryptionConfiguration                                                       smithy.SchemaExtensions
-	eEncryptionConfiguration_KmsKey                                                smithy.SchemaExtensions
-	e_ErrorMessage                                                                 smithy.SchemaExtensions
-	e_HasAssociatedService                                                         smithy.SchemaExtensions
-	eHealthCheckConfiguration                                                      smithy.SchemaExtensions
-	eHealthCheckConfiguration_Protocol                                             smithy.SchemaExtensions
-	eHealthCheckConfiguration_Path                                                 smithy.SchemaExtensions
-	eHealthCheckConfiguration_Interval                                             smithy.SchemaExtensions
-	eHealthCheckConfiguration_Timeout                                              smithy.SchemaExtensions
-	eHealthCheckConfiguration_HealthyThreshold                                     smithy.SchemaExtensions
-	eHealthCheckConfiguration_UnhealthyThreshold                                   smithy.SchemaExtensions
-	e_HealthCheckHealthyThreshold                                                  smithy.SchemaExtensions
-	e_HealthCheckInterval                                                          smithy.SchemaExtensions
-	e_HealthCheckPath                                                              smithy.SchemaExtensions
-	eHealthCheckProtocol                                                           smithy.SchemaExtensions
-	eHealthCheckProtocol_TCP                                                       smithy.SchemaExtensions
-	eHealthCheckProtocol_HTTP                                                      smithy.SchemaExtensions
-	e_HealthCheckTimeout                                                           smithy.SchemaExtensions
-	e_HealthCheckUnhealthyThreshold                                                smithy.SchemaExtensions
-	eImageConfiguration                                                            smithy.SchemaExtensions
-	eImageConfiguration_RuntimeEnvironmentVariables                                smithy.SchemaExtensions
-	eImageConfiguration_StartCommand                                               smithy.SchemaExtensions
-	eImageConfiguration_Port                                                       smithy.SchemaExtensions
-	eImageConfiguration_RuntimeEnvironmentSecrets                                  smithy.SchemaExtensions
-	e_ImageIdentifier                                                              smithy.SchemaExtensions
-	eImageRepository                                                               smithy.SchemaExtensions
-	eImageRepository_ImageIdentifier                                               smithy.SchemaExtensions
-	eImageRepository_ImageConfiguration                                            smithy.SchemaExtensions
-	eImageRepository_ImageRepositoryType                                           smithy.SchemaExtensions
-	eImageRepositoryType                                                           smithy.SchemaExtensions
-	eImageRepositoryType_ECR                                                       smithy.SchemaExtensions
-	eImageRepositoryType_ECR_PUBLIC                                                smithy.SchemaExtensions
-	eIngressConfiguration                                                          smithy.SchemaExtensions
-	eIngressConfiguration_IsPubliclyAccessible                                     smithy.SchemaExtensions
-	eIngressVpcConfiguration                                                       smithy.SchemaExtensions
-	eIngressVpcConfiguration_VpcId                                                 smithy.SchemaExtensions
-	eIngressVpcConfiguration_VpcEndpointId                                         smithy.SchemaExtensions
-	eInstanceConfiguration                                                         smithy.SchemaExtensions
-	eInstanceConfiguration_Cpu                                                     smithy.SchemaExtensions
-	eInstanceConfiguration_Memory                                                  smithy.SchemaExtensions
-	eInstanceConfiguration_InstanceRoleArn                                         smithy.SchemaExtensions
-	e_Integer                                                                      smithy.SchemaExtensions
-	eInternalServiceErrorException                                                 smithy.SchemaExtensions
-	eInternalServiceErrorException_Message                                         smithy.SchemaExtensions
-	eInvalidRequestException                                                       smithy.SchemaExtensions
-	eInvalidRequestException_Message                                               smithy.SchemaExtensions
-	eInvalidStateException                                                         smithy.SchemaExtensions
-	eInvalidStateException_Message                                                 smithy.SchemaExtensions
-	eIpAddressType                                                                 smithy.SchemaExtensions
-	eIpAddressType_IPV4                                                            smithy.SchemaExtensions
-	eIpAddressType_DUAL_STACK                                                      smithy.SchemaExtensions
-	e_IsDefault                                                                    smithy.SchemaExtensions
-	e_KmsKeyArn                                                                    smithy.SchemaExtensions
-	e_Latest                                                                       smithy.SchemaExtensions
-	e_ListOperationsMaxResults                                                     smithy.SchemaExtensions
-	eListVpcIngressConnectionsFilter                                               smithy.SchemaExtensions
-	eListVpcIngressConnectionsFilter_ServiceArn                                    smithy.SchemaExtensions
-	eListVpcIngressConnectionsFilter_VpcEndpointId                                 smithy.SchemaExtensions
-	e_MaxConcurrency                                                               smithy.SchemaExtensions
-	e_MaxResults                                                                   smithy.SchemaExtensions
-	e_MaxSize                                                                      smithy.SchemaExtensions
-	e_Memory                                                                       smithy.SchemaExtensions
-	e_MinSize                                                                      smithy.SchemaExtensions
-	eNetworkConfiguration                                                          smithy.SchemaExtensions
-	eNetworkConfiguration_EgressConfiguration                                      smithy.SchemaExtensions
-	eNetworkConfiguration_IngressConfiguration                                     smithy.SchemaExtensions
-	eNetworkConfiguration_IpAddressType                                            smithy.SchemaExtensions
-	e_NextToken                                                                    smithy.SchemaExtensions
-	e_NullableBoolean                                                              smithy.SchemaExtensions
-	eObservabilityConfiguration                                                    smithy.SchemaExtensions
-	eObservabilityConfiguration_ObservabilityConfigurationArn                      smithy.SchemaExtensions
-	eObservabilityConfiguration_ObservabilityConfigurationName                     smithy.SchemaExtensions
-	eObservabilityConfiguration_TraceConfiguration                                 smithy.SchemaExtensions
-	eObservabilityConfiguration_ObservabilityConfigurationRevision                 smithy.SchemaExtensions
-	eObservabilityConfiguration_Latest                                             smithy.SchemaExtensions
-	eObservabilityConfiguration_Status                                             smithy.SchemaExtensions
-	eObservabilityConfiguration_CreatedAt                                          smithy.SchemaExtensions
-	eObservabilityConfiguration_DeletedAt                                          smithy.SchemaExtensions
-	e_ObservabilityConfigurationName                                               smithy.SchemaExtensions
-	eObservabilityConfigurationStatus                                              smithy.SchemaExtensions
-	eObservabilityConfigurationStatus_ACTIVE                                       smithy.SchemaExtensions
-	eObservabilityConfigurationStatus_INACTIVE                                     smithy.SchemaExtensions
-	eObservabilityConfigurationSummary                                             smithy.SchemaExtensions
-	eObservabilityConfigurationSummary_ObservabilityConfigurationArn               smithy.SchemaExtensions
-	eObservabilityConfigurationSummary_ObservabilityConfigurationName              smithy.SchemaExtensions
-	eObservabilityConfigurationSummary_ObservabilityConfigurationRevision          smithy.SchemaExtensions
-	e_ObservabilityConfigurationSummaryList                                        smithy.SchemaExtensions
-	e_ObservabilityConfigurationSummaryList_member                                 smithy.SchemaExtensions
-	eOperationStatus                                                               smithy.SchemaExtensions
-	eOperationStatus_PENDING                                                       smithy.SchemaExtensions
-	eOperationStatus_IN_PROGRESS                                                   smithy.SchemaExtensions
-	eOperationStatus_FAILED                                                        smithy.SchemaExtensions
-	eOperationStatus_SUCCEEDED                                                     smithy.SchemaExtensions
-	eOperationStatus_ROLLBACK_IN_PROGRESS                                          smithy.SchemaExtensions
-	eOperationStatus_ROLLBACK_FAILED                                               smithy.SchemaExtensions
-	eOperationStatus_ROLLBACK_SUCCEEDED                                            smithy.SchemaExtensions
-	eOperationSummary                                                              smithy.SchemaExtensions
-	eOperationSummary_Id                                                           smithy.SchemaExtensions
-	eOperationSummary_Type                                                         smithy.SchemaExtensions
-	eOperationSummary_Status                                                       smithy.SchemaExtensions
-	eOperationSummary_TargetArn                                                    smithy.SchemaExtensions
-	eOperationSummary_StartedAt                                                    smithy.SchemaExtensions
-	eOperationSummary_EndedAt                                                      smithy.SchemaExtensions
-	eOperationSummary_UpdatedAt                                                    smithy.SchemaExtensions
-	e_OperationSummaryList                                                         smithy.SchemaExtensions
-	e_OperationSummaryList_member                                                  smithy.SchemaExtensions
-	eOperationType                                                                 smithy.SchemaExtensions
-	eOperationType_START_DEPLOYMENT                                                smithy.SchemaExtensions
-	eOperationType_CREATE_SERVICE                                                  smithy.SchemaExtensions
-	eOperationType_PAUSE_SERVICE                                                   smithy.SchemaExtensions
-	eOperationType_RESUME_SERVICE                                                  smithy.SchemaExtensions
-	eOperationType_DELETE_SERVICE                                                  smithy.SchemaExtensions
-	eOperationType_UPDATE_SERVICE                                                  smithy.SchemaExtensions
-	eProviderType                                                                  smithy.SchemaExtensions
-	eProviderType_GITHUB                                                           smithy.SchemaExtensions
-	eProviderType_BITBUCKET                                                        smithy.SchemaExtensions
-	eResourceNotFoundException                                                     smithy.SchemaExtensions
-	eResourceNotFoundException_Message                                             smithy.SchemaExtensions
-	e_RoleArn                                                                      smithy.SchemaExtensions
-	eRuntime                                                                       smithy.SchemaExtensions
-	eRuntime_PYTHON_3                                                              smithy.SchemaExtensions
-	eRuntime_NODEJS_12                                                             smithy.SchemaExtensions
-	eRuntime_NODEJS_14                                                             smithy.SchemaExtensions
-	eRuntime_CORRETTO_8                                                            smithy.SchemaExtensions
-	eRuntime_CORRETTO_11                                                           smithy.SchemaExtensions
-	eRuntime_NODEJS_16                                                             smithy.SchemaExtensions
-	eRuntime_GO_1                                                                  smithy.SchemaExtensions
-	eRuntime_DOTNET_6                                                              smithy.SchemaExtensions
-	eRuntime_PHP_81                                                                smithy.SchemaExtensions
-	eRuntime_RUBY_31                                                               smithy.SchemaExtensions
-	eRuntime_PYTHON_311                                                            smithy.SchemaExtensions
-	eRuntime_NODEJS_18                                                             smithy.SchemaExtensions
-	eRuntime_NODEJS_22                                                             smithy.SchemaExtensions
-	e_RuntimeEnvironmentSecrets                                                    smithy.SchemaExtensions
-	e_RuntimeEnvironmentSecrets_key                                                smithy.SchemaExtensions
-	e_RuntimeEnvironmentSecrets_value                                              smithy.SchemaExtensions
-	e_RuntimeEnvironmentSecretsName                                                smithy.SchemaExtensions
-	e_RuntimeEnvironmentSecretsValue                                               smithy.SchemaExtensions
-	e_RuntimeEnvironmentVariables                                                  smithy.SchemaExtensions
-	e_RuntimeEnvironmentVariables_key                                              smithy.SchemaExtensions
-	e_RuntimeEnvironmentVariables_value                                            smithy.SchemaExtensions
-	e_RuntimeEnvironmentVariablesKey                                               smithy.SchemaExtensions
-	e_RuntimeEnvironmentVariablesValue                                             smithy.SchemaExtensions
-	eService                                                                       smithy.SchemaExtensions
-	eService_ServiceName                                                           smithy.SchemaExtensions
-	eService_ServiceId                                                             smithy.SchemaExtensions
-	eService_ServiceArn                                                            smithy.SchemaExtensions
-	eService_ServiceUrl                                                            smithy.SchemaExtensions
-	eService_CreatedAt                                                             smithy.SchemaExtensions
-	eService_UpdatedAt                                                             smithy.SchemaExtensions
-	eService_DeletedAt                                                             smithy.SchemaExtensions
-	eService_Status                                                                smithy.SchemaExtensions
-	eService_SourceConfiguration                                                   smithy.SchemaExtensions
-	eService_InstanceConfiguration                                                 smithy.SchemaExtensions
-	eService_EncryptionConfiguration                                               smithy.SchemaExtensions
-	eService_HealthCheckConfiguration                                              smithy.SchemaExtensions
-	eService_AutoScalingConfigurationSummary                                       smithy.SchemaExtensions
-	eService_NetworkConfiguration                                                  smithy.SchemaExtensions
-	eService_ObservabilityConfiguration                                            smithy.SchemaExtensions
-	e_ServiceArnList                                                               smithy.SchemaExtensions
-	e_ServiceArnList_member                                                        smithy.SchemaExtensions
-	e_ServiceId                                                                    smithy.SchemaExtensions
-	e_ServiceMaxResults                                                            smithy.SchemaExtensions
-	e_ServiceName                                                                  smithy.SchemaExtensions
-	eServiceObservabilityConfiguration                                             smithy.SchemaExtensions
-	eServiceObservabilityConfiguration_ObservabilityEnabled                        smithy.SchemaExtensions
-	eServiceObservabilityConfiguration_ObservabilityConfigurationArn               smithy.SchemaExtensions
-	eServiceQuotaExceededException                                                 smithy.SchemaExtensions
-	eServiceQuotaExceededException_Message                                         smithy.SchemaExtensions
-	eServiceStatus                                                                 smithy.SchemaExtensions
-	eServiceStatus_CREATE_FAILED                                                   smithy.SchemaExtensions
-	eServiceStatus_RUNNING                                                         smithy.SchemaExtensions
-	eServiceStatus_DELETED                                                         smithy.SchemaExtensions
-	eServiceStatus_DELETE_FAILED                                                   smithy.SchemaExtensions
-	eServiceStatus_PAUSED                                                          smithy.SchemaExtensions
-	eServiceStatus_OPERATION_IN_PROGRESS                                           smithy.SchemaExtensions
-	eServiceSummary                                                                smithy.SchemaExtensions
-	eServiceSummary_ServiceName                                                    smithy.SchemaExtensions
-	eServiceSummary_ServiceId                                                      smithy.SchemaExtensions
-	eServiceSummary_ServiceArn                                                     smithy.SchemaExtensions
-	eServiceSummary_ServiceUrl                                                     smithy.SchemaExtensions
-	eServiceSummary_CreatedAt                                                      smithy.SchemaExtensions
-	eServiceSummary_UpdatedAt                                                      smithy.SchemaExtensions
-	eServiceSummary_Status                                                         smithy.SchemaExtensions
-	e_ServiceSummaryList                                                           smithy.SchemaExtensions
-	e_ServiceSummaryList_member                                                    smithy.SchemaExtensions
-	eSourceCodeVersion                                                             smithy.SchemaExtensions
-	eSourceCodeVersion_Type                                                        smithy.SchemaExtensions
-	eSourceCodeVersion_Value                                                       smithy.SchemaExtensions
-	eSourceCodeVersionType                                                         smithy.SchemaExtensions
-	eSourceCodeVersionType_BRANCH                                                  smithy.SchemaExtensions
-	eSourceConfiguration                                                           smithy.SchemaExtensions
-	eSourceConfiguration_CodeRepository                                            smithy.SchemaExtensions
-	eSourceConfiguration_ImageRepository                                           smithy.SchemaExtensions
-	eSourceConfiguration_AutoDeploymentsEnabled                                    smithy.SchemaExtensions
-	eSourceConfiguration_AuthenticationConfiguration                               smithy.SchemaExtensions
-	e_SourceDirectory                                                              smithy.SchemaExtensions
-	e_StartCommand                                                                 smithy.SchemaExtensions
-	e_String                                                                       smithy.SchemaExtensions
-	e_StringList                                                                   smithy.SchemaExtensions
-	e_StringList_member                                                            smithy.SchemaExtensions
-	eTag                                                                           smithy.SchemaExtensions
-	eTag_Key                                                                       smithy.SchemaExtensions
-	eTag_Value                                                                     smithy.SchemaExtensions
-	e_TagKey                                                                       smithy.SchemaExtensions
-	e_TagKeyList                                                                   smithy.SchemaExtensions
-	e_TagKeyList_member                                                            smithy.SchemaExtensions
-	e_TagList                                                                      smithy.SchemaExtensions
-	e_TagList_member                                                               smithy.SchemaExtensions
-	e_TagValue                                                                     smithy.SchemaExtensions
-	e_Timestamp                                                                    smithy.SchemaExtensions
-	eTraceConfiguration                                                            smithy.SchemaExtensions
-	eTraceConfiguration_Vendor                                                     smithy.SchemaExtensions
-	eTracingVendor                                                                 smithy.SchemaExtensions
-	eTracingVendor_AWSXRAY                                                         smithy.SchemaExtensions
-	e_UUID                                                                         smithy.SchemaExtensions
-	eVpcConnector                                                                  smithy.SchemaExtensions
-	eVpcConnector_VpcConnectorName                                                 smithy.SchemaExtensions
-	eVpcConnector_VpcConnectorArn                                                  smithy.SchemaExtensions
-	eVpcConnector_VpcConnectorRevision                                             smithy.SchemaExtensions
-	eVpcConnector_Subnets                                                          smithy.SchemaExtensions
-	eVpcConnector_SecurityGroups                                                   smithy.SchemaExtensions
-	eVpcConnector_Status                                                           smithy.SchemaExtensions
-	eVpcConnector_CreatedAt                                                        smithy.SchemaExtensions
-	eVpcConnector_DeletedAt                                                        smithy.SchemaExtensions
-	e_VpcConnectorName                                                             smithy.SchemaExtensions
-	e_VpcConnectors                                                                smithy.SchemaExtensions
-	e_VpcConnectors_member                                                         smithy.SchemaExtensions
-	eVpcConnectorStatus                                                            smithy.SchemaExtensions
-	eVpcConnectorStatus_ACTIVE                                                     smithy.SchemaExtensions
-	eVpcConnectorStatus_INACTIVE                                                   smithy.SchemaExtensions
-	eVpcDNSTarget                                                                  smithy.SchemaExtensions
-	eVpcDNSTarget_VpcIngressConnectionArn                                          smithy.SchemaExtensions
-	eVpcDNSTarget_VpcId                                                            smithy.SchemaExtensions
-	eVpcDNSTarget_DomainName                                                       smithy.SchemaExtensions
-	e_VpcDNSTargetList                                                             smithy.SchemaExtensions
-	e_VpcDNSTargetList_member                                                      smithy.SchemaExtensions
-	eVpcIngressConnection                                                          smithy.SchemaExtensions
-	eVpcIngressConnection_VpcIngressConnectionArn                                  smithy.SchemaExtensions
-	eVpcIngressConnection_VpcIngressConnectionName                                 smithy.SchemaExtensions
-	eVpcIngressConnection_ServiceArn                                               smithy.SchemaExtensions
-	eVpcIngressConnection_Status                                                   smithy.SchemaExtensions
-	eVpcIngressConnection_AccountId                                                smithy.SchemaExtensions
-	eVpcIngressConnection_DomainName                                               smithy.SchemaExtensions
-	eVpcIngressConnection_IngressVpcConfiguration                                  smithy.SchemaExtensions
-	eVpcIngressConnection_CreatedAt                                                smithy.SchemaExtensions
-	eVpcIngressConnection_DeletedAt                                                smithy.SchemaExtensions
-	e_VpcIngressConnectionName                                                     smithy.SchemaExtensions
-	eVpcIngressConnectionStatus                                                    smithy.SchemaExtensions
-	eVpcIngressConnectionStatus_AVAILABLE                                          smithy.SchemaExtensions
-	eVpcIngressConnectionStatus_PENDING_CREATION                                   smithy.SchemaExtensions
-	eVpcIngressConnectionStatus_PENDING_UPDATE                                     smithy.SchemaExtensions
-	eVpcIngressConnectionStatus_PENDING_DELETION                                   smithy.SchemaExtensions
-	eVpcIngressConnectionStatus_FAILED_CREATION                                    smithy.SchemaExtensions
-	eVpcIngressConnectionStatus_FAILED_UPDATE                                      smithy.SchemaExtensions
-	eVpcIngressConnectionStatus_FAILED_DELETION                                    smithy.SchemaExtensions
-	eVpcIngressConnectionStatus_DELETED                                            smithy.SchemaExtensions
-	eVpcIngressConnectionSummary                                                   smithy.SchemaExtensions
-	eVpcIngressConnectionSummary_VpcIngressConnectionArn                           smithy.SchemaExtensions
-	eVpcIngressConnectionSummary_ServiceArn                                        smithy.SchemaExtensions
-	e_VpcIngressConnectionSummaryList                                              smithy.SchemaExtensions
-	e_VpcIngressConnectionSummaryList_member                                       smithy.SchemaExtensions
-	eAssociateCustomDomainRequest                                                  smithy.SchemaExtensions
-	eAssociateCustomDomainRequest_ServiceArn                                       smithy.SchemaExtensions
-	eAssociateCustomDomainRequest_DomainName                                       smithy.SchemaExtensions
-	eAssociateCustomDomainRequest_EnableWWWSubdomain                               smithy.SchemaExtensions
-	eAssociateCustomDomainResponse                                                 smithy.SchemaExtensions
-	eAssociateCustomDomainResponse_DNSTarget                                       smithy.SchemaExtensions
-	eAssociateCustomDomainResponse_ServiceArn                                      smithy.SchemaExtensions
-	eAssociateCustomDomainResponse_CustomDomain                                    smithy.SchemaExtensions
-	eAssociateCustomDomainResponse_VpcDNSTargets                                   smithy.SchemaExtensions
-	eCreateAutoScalingConfigurationRequest                                         smithy.SchemaExtensions
-	eCreateAutoScalingConfigurationRequest_AutoScalingConfigurationName            smithy.SchemaExtensions
-	eCreateAutoScalingConfigurationRequest_MaxConcurrency                          smithy.SchemaExtensions
-	eCreateAutoScalingConfigurationRequest_MinSize                                 smithy.SchemaExtensions
-	eCreateAutoScalingConfigurationRequest_MaxSize                                 smithy.SchemaExtensions
-	eCreateAutoScalingConfigurationRequest_Tags                                    smithy.SchemaExtensions
-	eCreateAutoScalingConfigurationResponse                                        smithy.SchemaExtensions
-	eCreateAutoScalingConfigurationResponse_AutoScalingConfiguration               smithy.SchemaExtensions
-	eCreateConnectionRequest                                                       smithy.SchemaExtensions
-	eCreateConnectionRequest_ConnectionName                                        smithy.SchemaExtensions
-	eCreateConnectionRequest_ProviderType                                          smithy.SchemaExtensions
-	eCreateConnectionRequest_Tags                                                  smithy.SchemaExtensions
-	eCreateConnectionResponse                                                      smithy.SchemaExtensions
-	eCreateConnectionResponse_Connection                                           smithy.SchemaExtensions
-	eCreateObservabilityConfigurationRequest                                       smithy.SchemaExtensions
-	eCreateObservabilityConfigurationRequest_ObservabilityConfigurationName        smithy.SchemaExtensions
-	eCreateObservabilityConfigurationRequest_TraceConfiguration                    smithy.SchemaExtensions
-	eCreateObservabilityConfigurationRequest_Tags                                  smithy.SchemaExtensions
-	eCreateObservabilityConfigurationResponse                                      smithy.SchemaExtensions
-	eCreateObservabilityConfigurationResponse_ObservabilityConfiguration           smithy.SchemaExtensions
-	eCreateServiceRequest                                                          smithy.SchemaExtensions
-	eCreateServiceRequest_ServiceName                                              smithy.SchemaExtensions
-	eCreateServiceRequest_SourceConfiguration                                      smithy.SchemaExtensions
-	eCreateServiceRequest_InstanceConfiguration                                    smithy.SchemaExtensions
-	eCreateServiceRequest_Tags                                                     smithy.SchemaExtensions
-	eCreateServiceRequest_EncryptionConfiguration                                  smithy.SchemaExtensions
-	eCreateServiceRequest_HealthCheckConfiguration                                 smithy.SchemaExtensions
-	eCreateServiceRequest_AutoScalingConfigurationArn                              smithy.SchemaExtensions
-	eCreateServiceRequest_NetworkConfiguration                                     smithy.SchemaExtensions
-	eCreateServiceRequest_ObservabilityConfiguration                               smithy.SchemaExtensions
-	eCreateServiceResponse                                                         smithy.SchemaExtensions
-	eCreateServiceResponse_Service                                                 smithy.SchemaExtensions
-	eCreateServiceResponse_OperationId                                             smithy.SchemaExtensions
-	eCreateVpcConnectorRequest                                                     smithy.SchemaExtensions
-	eCreateVpcConnectorRequest_VpcConnectorName                                    smithy.SchemaExtensions
-	eCreateVpcConnectorRequest_Subnets                                             smithy.SchemaExtensions
-	eCreateVpcConnectorRequest_SecurityGroups                                      smithy.SchemaExtensions
-	eCreateVpcConnectorRequest_Tags                                                smithy.SchemaExtensions
-	eCreateVpcConnectorResponse                                                    smithy.SchemaExtensions
-	eCreateVpcConnectorResponse_VpcConnector                                       smithy.SchemaExtensions
-	eCreateVpcIngressConnectionRequest                                             smithy.SchemaExtensions
-	eCreateVpcIngressConnectionRequest_ServiceArn                                  smithy.SchemaExtensions
-	eCreateVpcIngressConnectionRequest_VpcIngressConnectionName                    smithy.SchemaExtensions
-	eCreateVpcIngressConnectionRequest_IngressVpcConfiguration                     smithy.SchemaExtensions
-	eCreateVpcIngressConnectionRequest_Tags                                        smithy.SchemaExtensions
-	eCreateVpcIngressConnectionResponse                                            smithy.SchemaExtensions
-	eCreateVpcIngressConnectionResponse_VpcIngressConnection                       smithy.SchemaExtensions
-	eDeleteAutoScalingConfigurationRequest                                         smithy.SchemaExtensions
-	eDeleteAutoScalingConfigurationRequest_AutoScalingConfigurationArn             smithy.SchemaExtensions
-	eDeleteAutoScalingConfigurationRequest_DeleteAllRevisions                      smithy.SchemaExtensions
-	eDeleteAutoScalingConfigurationResponse                                        smithy.SchemaExtensions
-	eDeleteAutoScalingConfigurationResponse_AutoScalingConfiguration               smithy.SchemaExtensions
-	eDeleteConnectionRequest                                                       smithy.SchemaExtensions
-	eDeleteConnectionRequest_ConnectionArn                                         smithy.SchemaExtensions
-	eDeleteConnectionResponse                                                      smithy.SchemaExtensions
-	eDeleteConnectionResponse_Connection                                           smithy.SchemaExtensions
-	eDeleteObservabilityConfigurationRequest                                       smithy.SchemaExtensions
-	eDeleteObservabilityConfigurationRequest_ObservabilityConfigurationArn         smithy.SchemaExtensions
-	eDeleteObservabilityConfigurationResponse                                      smithy.SchemaExtensions
-	eDeleteObservabilityConfigurationResponse_ObservabilityConfiguration           smithy.SchemaExtensions
-	eDeleteServiceRequest                                                          smithy.SchemaExtensions
-	eDeleteServiceRequest_ServiceArn                                               smithy.SchemaExtensions
-	eDeleteServiceResponse                                                         smithy.SchemaExtensions
-	eDeleteServiceResponse_Service                                                 smithy.SchemaExtensions
-	eDeleteServiceResponse_OperationId                                             smithy.SchemaExtensions
-	eDeleteVpcConnectorRequest                                                     smithy.SchemaExtensions
-	eDeleteVpcConnectorRequest_VpcConnectorArn                                     smithy.SchemaExtensions
-	eDeleteVpcConnectorResponse                                                    smithy.SchemaExtensions
-	eDeleteVpcConnectorResponse_VpcConnector                                       smithy.SchemaExtensions
-	eDeleteVpcIngressConnectionRequest                                             smithy.SchemaExtensions
-	eDeleteVpcIngressConnectionRequest_VpcIngressConnectionArn                     smithy.SchemaExtensions
-	eDeleteVpcIngressConnectionResponse                                            smithy.SchemaExtensions
-	eDeleteVpcIngressConnectionResponse_VpcIngressConnection                       smithy.SchemaExtensions
-	eDescribeAutoScalingConfigurationRequest                                       smithy.SchemaExtensions
-	eDescribeAutoScalingConfigurationRequest_AutoScalingConfigurationArn           smithy.SchemaExtensions
-	eDescribeAutoScalingConfigurationResponse                                      smithy.SchemaExtensions
-	eDescribeAutoScalingConfigurationResponse_AutoScalingConfiguration             smithy.SchemaExtensions
-	eDescribeCustomDomainsRequest                                                  smithy.SchemaExtensions
-	eDescribeCustomDomainsRequest_ServiceArn                                       smithy.SchemaExtensions
-	eDescribeCustomDomainsRequest_NextToken                                        smithy.SchemaExtensions
-	eDescribeCustomDomainsRequest_MaxResults                                       smithy.SchemaExtensions
-	eDescribeCustomDomainsResponse                                                 smithy.SchemaExtensions
-	eDescribeCustomDomainsResponse_DNSTarget                                       smithy.SchemaExtensions
-	eDescribeCustomDomainsResponse_ServiceArn                                      smithy.SchemaExtensions
-	eDescribeCustomDomainsResponse_CustomDomains                                   smithy.SchemaExtensions
-	eDescribeCustomDomainsResponse_VpcDNSTargets                                   smithy.SchemaExtensions
-	eDescribeCustomDomainsResponse_NextToken                                       smithy.SchemaExtensions
-	eDescribeObservabilityConfigurationRequest                                     smithy.SchemaExtensions
-	eDescribeObservabilityConfigurationRequest_ObservabilityConfigurationArn       smithy.SchemaExtensions
-	eDescribeObservabilityConfigurationResponse                                    smithy.SchemaExtensions
-	eDescribeObservabilityConfigurationResponse_ObservabilityConfiguration         smithy.SchemaExtensions
-	eDescribeServiceRequest                                                        smithy.SchemaExtensions
-	eDescribeServiceRequest_ServiceArn                                             smithy.SchemaExtensions
-	eDescribeServiceResponse                                                       smithy.SchemaExtensions
-	eDescribeServiceResponse_Service                                               smithy.SchemaExtensions
-	eDescribeVpcConnectorRequest                                                   smithy.SchemaExtensions
-	eDescribeVpcConnectorRequest_VpcConnectorArn                                   smithy.SchemaExtensions
-	eDescribeVpcConnectorResponse                                                  smithy.SchemaExtensions
-	eDescribeVpcConnectorResponse_VpcConnector                                     smithy.SchemaExtensions
-	eDescribeVpcIngressConnectionRequest                                           smithy.SchemaExtensions
-	eDescribeVpcIngressConnectionRequest_VpcIngressConnectionArn                   smithy.SchemaExtensions
-	eDescribeVpcIngressConnectionResponse                                          smithy.SchemaExtensions
-	eDescribeVpcIngressConnectionResponse_VpcIngressConnection                     smithy.SchemaExtensions
-	eDisassociateCustomDomainRequest                                               smithy.SchemaExtensions
-	eDisassociateCustomDomainRequest_ServiceArn                                    smithy.SchemaExtensions
-	eDisassociateCustomDomainRequest_DomainName                                    smithy.SchemaExtensions
-	eDisassociateCustomDomainResponse                                              smithy.SchemaExtensions
-	eDisassociateCustomDomainResponse_DNSTarget                                    smithy.SchemaExtensions
-	eDisassociateCustomDomainResponse_ServiceArn                                   smithy.SchemaExtensions
-	eDisassociateCustomDomainResponse_CustomDomain                                 smithy.SchemaExtensions
-	eDisassociateCustomDomainResponse_VpcDNSTargets                                smithy.SchemaExtensions
-	eListAutoScalingConfigurationsRequest                                          smithy.SchemaExtensions
-	eListAutoScalingConfigurationsRequest_AutoScalingConfigurationName             smithy.SchemaExtensions
-	eListAutoScalingConfigurationsRequest_LatestOnly                               smithy.SchemaExtensions
-	eListAutoScalingConfigurationsRequest_MaxResults                               smithy.SchemaExtensions
-	eListAutoScalingConfigurationsRequest_NextToken                                smithy.SchemaExtensions
-	eListAutoScalingConfigurationsResponse                                         smithy.SchemaExtensions
-	eListAutoScalingConfigurationsResponse_AutoScalingConfigurationSummaryList     smithy.SchemaExtensions
-	eListAutoScalingConfigurationsResponse_NextToken                               smithy.SchemaExtensions
-	eListConnectionsRequest                                                        smithy.SchemaExtensions
-	eListConnectionsRequest_ConnectionName                                         smithy.SchemaExtensions
-	eListConnectionsRequest_MaxResults                                             smithy.SchemaExtensions
-	eListConnectionsRequest_NextToken                                              smithy.SchemaExtensions
-	eListConnectionsResponse                                                       smithy.SchemaExtensions
-	eListConnectionsResponse_ConnectionSummaryList                                 smithy.SchemaExtensions
-	eListConnectionsResponse_NextToken                                             smithy.SchemaExtensions
-	eListObservabilityConfigurationsRequest                                        smithy.SchemaExtensions
-	eListObservabilityConfigurationsRequest_ObservabilityConfigurationName         smithy.SchemaExtensions
-	eListObservabilityConfigurationsRequest_LatestOnly                             smithy.SchemaExtensions
-	eListObservabilityConfigurationsRequest_MaxResults                             smithy.SchemaExtensions
-	eListObservabilityConfigurationsRequest_NextToken                              smithy.SchemaExtensions
-	eListObservabilityConfigurationsResponse                                       smithy.SchemaExtensions
-	eListObservabilityConfigurationsResponse_ObservabilityConfigurationSummaryList smithy.SchemaExtensions
-	eListObservabilityConfigurationsResponse_NextToken                             smithy.SchemaExtensions
-	eListOperationsRequest                                                         smithy.SchemaExtensions
-	eListOperationsRequest_ServiceArn                                              smithy.SchemaExtensions
-	eListOperationsRequest_NextToken                                               smithy.SchemaExtensions
-	eListOperationsRequest_MaxResults                                              smithy.SchemaExtensions
-	eListOperationsResponse                                                        smithy.SchemaExtensions
-	eListOperationsResponse_OperationSummaryList                                   smithy.SchemaExtensions
-	eListOperationsResponse_NextToken                                              smithy.SchemaExtensions
-	eListServicesForAutoScalingConfigurationRequest                                smithy.SchemaExtensions
-	eListServicesForAutoScalingConfigurationRequest_AutoScalingConfigurationArn    smithy.SchemaExtensions
-	eListServicesForAutoScalingConfigurationRequest_MaxResults                     smithy.SchemaExtensions
-	eListServicesForAutoScalingConfigurationRequest_NextToken                      smithy.SchemaExtensions
-	eListServicesForAutoScalingConfigurationResponse                               smithy.SchemaExtensions
-	eListServicesForAutoScalingConfigurationResponse_ServiceArnList                smithy.SchemaExtensions
-	eListServicesForAutoScalingConfigurationResponse_NextToken                     smithy.SchemaExtensions
-	eListServicesRequest                                                           smithy.SchemaExtensions
-	eListServicesRequest_NextToken                                                 smithy.SchemaExtensions
-	eListServicesRequest_MaxResults                                                smithy.SchemaExtensions
-	eListServicesResponse                                                          smithy.SchemaExtensions
-	eListServicesResponse_ServiceSummaryList                                       smithy.SchemaExtensions
-	eListServicesResponse_NextToken                                                smithy.SchemaExtensions
-	eListTagsForResourceRequest                                                    smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                                        smithy.SchemaExtensions
-	eListTagsForResourceResponse                                                   smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                              smithy.SchemaExtensions
-	eListVpcConnectorsRequest                                                      smithy.SchemaExtensions
-	eListVpcConnectorsRequest_MaxResults                                           smithy.SchemaExtensions
-	eListVpcConnectorsRequest_NextToken                                            smithy.SchemaExtensions
-	eListVpcConnectorsResponse                                                     smithy.SchemaExtensions
-	eListVpcConnectorsResponse_VpcConnectors                                       smithy.SchemaExtensions
-	eListVpcConnectorsResponse_NextToken                                           smithy.SchemaExtensions
-	eListVpcIngressConnectionsRequest                                              smithy.SchemaExtensions
-	eListVpcIngressConnectionsRequest_Filter                                       smithy.SchemaExtensions
-	eListVpcIngressConnectionsRequest_MaxResults                                   smithy.SchemaExtensions
-	eListVpcIngressConnectionsRequest_NextToken                                    smithy.SchemaExtensions
-	eListVpcIngressConnectionsResponse                                             smithy.SchemaExtensions
-	eListVpcIngressConnectionsResponse_VpcIngressConnectionSummaryList             smithy.SchemaExtensions
-	eListVpcIngressConnectionsResponse_NextToken                                   smithy.SchemaExtensions
-	ePauseServiceRequest                                                           smithy.SchemaExtensions
-	ePauseServiceRequest_ServiceArn                                                smithy.SchemaExtensions
-	ePauseServiceResponse                                                          smithy.SchemaExtensions
-	ePauseServiceResponse_Service                                                  smithy.SchemaExtensions
-	ePauseServiceResponse_OperationId                                              smithy.SchemaExtensions
-	eResumeServiceRequest                                                          smithy.SchemaExtensions
-	eResumeServiceRequest_ServiceArn                                               smithy.SchemaExtensions
-	eResumeServiceResponse                                                         smithy.SchemaExtensions
-	eResumeServiceResponse_Service                                                 smithy.SchemaExtensions
-	eResumeServiceResponse_OperationId                                             smithy.SchemaExtensions
-	eStartDeploymentRequest                                                        smithy.SchemaExtensions
-	eStartDeploymentRequest_ServiceArn                                             smithy.SchemaExtensions
-	eStartDeploymentResponse                                                       smithy.SchemaExtensions
-	eStartDeploymentResponse_OperationId                                           smithy.SchemaExtensions
-	eTagResourceRequest                                                            smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                                smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                                       smithy.SchemaExtensions
-	eTagResourceResponse                                                           smithy.SchemaExtensions
-	eUntagResourceRequest                                                          smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                              smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                                  smithy.SchemaExtensions
-	eUntagResourceResponse                                                         smithy.SchemaExtensions
-	eUpdateDefaultAutoScalingConfigurationRequest                                  smithy.SchemaExtensions
-	eUpdateDefaultAutoScalingConfigurationRequest_AutoScalingConfigurationArn      smithy.SchemaExtensions
-	eUpdateDefaultAutoScalingConfigurationResponse                                 smithy.SchemaExtensions
-	eUpdateDefaultAutoScalingConfigurationResponse_AutoScalingConfiguration        smithy.SchemaExtensions
-	eUpdateServiceRequest                                                          smithy.SchemaExtensions
-	eUpdateServiceRequest_ServiceArn                                               smithy.SchemaExtensions
-	eUpdateServiceRequest_SourceConfiguration                                      smithy.SchemaExtensions
-	eUpdateServiceRequest_InstanceConfiguration                                    smithy.SchemaExtensions
-	eUpdateServiceRequest_AutoScalingConfigurationArn                              smithy.SchemaExtensions
-	eUpdateServiceRequest_HealthCheckConfiguration                                 smithy.SchemaExtensions
-	eUpdateServiceRequest_NetworkConfiguration                                     smithy.SchemaExtensions
-	eUpdateServiceRequest_ObservabilityConfiguration                               smithy.SchemaExtensions
-	eUpdateServiceResponse                                                         smithy.SchemaExtensions
-	eUpdateServiceResponse_Service                                                 smithy.SchemaExtensions
-	eUpdateServiceResponse_OperationId                                             smithy.SchemaExtensions
-	eUpdateVpcIngressConnectionRequest                                             smithy.SchemaExtensions
-	eUpdateVpcIngressConnectionRequest_VpcIngressConnectionArn                     smithy.SchemaExtensions
-	eUpdateVpcIngressConnectionRequest_IngressVpcConfiguration                     smithy.SchemaExtensions
-	eUpdateVpcIngressConnectionResponse                                            smithy.SchemaExtensions
-	eUpdateVpcIngressConnectionResponse_VpcIngressConnection                       smithy.SchemaExtensions
+const ns = "com.amazonaws.apprunner"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociateCustomDomain                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "AssociateCustomDomain"}
-	iCreateAutoScalingConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateAutoScalingConfiguration"}
-	iCreateConnection                                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateConnection"}
-	iCreateObservabilityConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateObservabilityConfiguration"}
-	iCreateService                                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateService"}
-	iCreateVpcConnector                              = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateVpcConnector"}
-	iCreateVpcIngressConnection                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateVpcIngressConnection"}
-	iDeleteAutoScalingConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteAutoScalingConfiguration"}
-	iDeleteConnection                                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteConnection"}
-	iDeleteObservabilityConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteObservabilityConfiguration"}
-	iDeleteService                                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteService"}
-	iDeleteVpcConnector                              = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteVpcConnector"}
-	iDeleteVpcIngressConnection                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteVpcIngressConnection"}
-	iDescribeAutoScalingConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeAutoScalingConfiguration"}
-	iDescribeCustomDomains                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeCustomDomains"}
-	iDescribeObservabilityConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeObservabilityConfiguration"}
-	iDescribeService                                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeService"}
-	iDescribeVpcConnector                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeVpcConnector"}
-	iDescribeVpcIngressConnection                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeVpcIngressConnection"}
-	iDisassociateCustomDomain                        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DisassociateCustomDomain"}
-	iListAutoScalingConfigurations                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListAutoScalingConfigurations"}
-	iListConnections                                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListConnections"}
-	iListObservabilityConfigurations                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListObservabilityConfigurations"}
-	iListOperations                                  = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListOperations"}
-	iListServices                                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListServices"}
-	iListServicesForAutoScalingConfiguration         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListServicesForAutoScalingConfiguration"}
-	iListTagsForResource                             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListTagsForResource"}
-	iListVpcConnectors                               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListVpcConnectors"}
-	iListVpcIngressConnections                       = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListVpcIngressConnections"}
-	iPauseService                                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "PauseService"}
-	iResumeService                                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ResumeService"}
-	iStartDeployment                                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "StartDeployment"}
-	iTagResource                                     = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "TagResource"}
-	iUntagResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UntagResource"}
-	iUpdateDefaultAutoScalingConfiguration           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UpdateDefaultAutoScalingConfiguration"}
-	iUpdateService                                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UpdateService"}
-	iUpdateVpcIngressConnection                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UpdateVpcIngressConnection"}
-	i_AppRunner                                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "AppRunner"}
-	i_AppRunnerResourceArn                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "AppRunnerResourceArn"}
-	i_ASConfigMaxConcurrency                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ASConfigMaxConcurrency"}
-	i_ASConfigMaxSize                                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ASConfigMaxSize"}
-	i_ASConfigMinSize                                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ASConfigMinSize"}
-	iAuthenticationConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "AuthenticationConfiguration"}
-	iAutoScalingConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "AutoScalingConfiguration"}
-	i_AutoScalingConfigurationName                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "AutoScalingConfigurationName"}
-	i_AutoScalingConfigurationRevision               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "AutoScalingConfigurationRevision"}
-	iAutoScalingConfigurationStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "AutoScalingConfigurationStatus"}
-	iAutoScalingConfigurationSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "AutoScalingConfigurationSummary"}
-	i_AutoScalingConfigurationSummaryList            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "AutoScalingConfigurationSummaryList"}
-	i_Boolean                                        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "Boolean"}
-	i_BuildCommand                                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "BuildCommand"}
-	iCertificateValidationRecord                     = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CertificateValidationRecord"}
-	i_CertificateValidationRecordList                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CertificateValidationRecordList"}
-	iCertificateValidationRecordStatus               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CertificateValidationRecordStatus"}
-	iCodeConfiguration                               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CodeConfiguration"}
-	iCodeConfigurationValues                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CodeConfigurationValues"}
-	iCodeRepository                                  = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CodeRepository"}
-	iConfigurationSource                             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ConfigurationSource"}
-	iConnection                                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "Connection"}
-	i_ConnectionName                                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ConnectionName"}
-	iConnectionStatus                                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ConnectionStatus"}
-	iConnectionSummary                               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ConnectionSummary"}
-	i_ConnectionSummaryList                          = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ConnectionSummaryList"}
-	i_Cpu                                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "Cpu"}
-	iCustomDomain                                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CustomDomain"}
-	iCustomDomainAssociationStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CustomDomainAssociationStatus"}
-	i_CustomDomainList                               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CustomDomainList"}
-	i_CustomerAccountId                              = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CustomerAccountId"}
-	i_DescribeCustomDomainsMaxResults                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeCustomDomainsMaxResults"}
-	i_DomainName                                     = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DomainName"}
-	iEgressConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "EgressConfiguration"}
-	iEgressType                                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "EgressType"}
-	iEncryptionConfiguration                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "EncryptionConfiguration"}
-	i_ErrorMessage                                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ErrorMessage"}
-	i_HasAssociatedService                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "HasAssociatedService"}
-	iHealthCheckConfiguration                        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "HealthCheckConfiguration"}
-	i_HealthCheckHealthyThreshold                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "HealthCheckHealthyThreshold"}
-	i_HealthCheckInterval                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "HealthCheckInterval"}
-	i_HealthCheckPath                                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "HealthCheckPath"}
-	iHealthCheckProtocol                             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "HealthCheckProtocol"}
-	i_HealthCheckTimeout                             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "HealthCheckTimeout"}
-	i_HealthCheckUnhealthyThreshold                  = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "HealthCheckUnhealthyThreshold"}
-	iImageConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ImageConfiguration"}
-	i_ImageIdentifier                                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ImageIdentifier"}
-	iImageRepository                                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ImageRepository"}
-	iImageRepositoryType                             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ImageRepositoryType"}
-	iIngressConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "IngressConfiguration"}
-	iIngressVpcConfiguration                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "IngressVpcConfiguration"}
-	iInstanceConfiguration                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "InstanceConfiguration"}
-	i_Integer                                        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "Integer"}
-	iInternalServiceErrorException                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "InternalServiceErrorException"}
-	iInvalidRequestException                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "InvalidRequestException"}
-	iInvalidStateException                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "InvalidStateException"}
-	iIpAddressType                                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "IpAddressType"}
-	i_IsDefault                                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "IsDefault"}
-	i_KmsKeyArn                                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "KmsKeyArn"}
-	i_Latest                                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "Latest"}
-	i_ListOperationsMaxResults                       = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListOperationsMaxResults"}
-	iListVpcIngressConnectionsFilter                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListVpcIngressConnectionsFilter"}
-	i_MaxConcurrency                                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "MaxConcurrency"}
-	i_MaxResults                                     = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "MaxResults"}
-	i_MaxSize                                        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "MaxSize"}
-	i_Memory                                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "Memory"}
-	i_MinSize                                        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "MinSize"}
-	iNetworkConfiguration                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "NetworkConfiguration"}
-	i_NextToken                                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "NextToken"}
-	i_NullableBoolean                                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "NullableBoolean"}
-	iObservabilityConfiguration                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ObservabilityConfiguration"}
-	i_ObservabilityConfigurationName                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ObservabilityConfigurationName"}
-	iObservabilityConfigurationStatus                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ObservabilityConfigurationStatus"}
-	iObservabilityConfigurationSummary               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ObservabilityConfigurationSummary"}
-	i_ObservabilityConfigurationSummaryList          = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ObservabilityConfigurationSummaryList"}
-	iOperationStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "OperationStatus"}
-	iOperationSummary                                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "OperationSummary"}
-	i_OperationSummaryList                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "OperationSummaryList"}
-	iOperationType                                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "OperationType"}
-	iProviderType                                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ProviderType"}
-	iResourceNotFoundException                       = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ResourceNotFoundException"}
-	i_RoleArn                                        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "RoleArn"}
-	iRuntime                                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "Runtime"}
-	i_RuntimeEnvironmentSecrets                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "RuntimeEnvironmentSecrets"}
-	i_RuntimeEnvironmentSecretsName                  = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "RuntimeEnvironmentSecretsName"}
-	i_RuntimeEnvironmentSecretsValue                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "RuntimeEnvironmentSecretsValue"}
-	i_RuntimeEnvironmentVariables                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "RuntimeEnvironmentVariables"}
-	i_RuntimeEnvironmentVariablesKey                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "RuntimeEnvironmentVariablesKey"}
-	i_RuntimeEnvironmentVariablesValue               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "RuntimeEnvironmentVariablesValue"}
-	iService                                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "Service"}
-	i_ServiceArnList                                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ServiceArnList"}
-	i_ServiceId                                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ServiceId"}
-	i_ServiceMaxResults                              = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ServiceMaxResults"}
-	i_ServiceName                                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ServiceName"}
-	iServiceObservabilityConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ServiceObservabilityConfiguration"}
-	iServiceQuotaExceededException                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ServiceQuotaExceededException"}
-	iServiceStatus                                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ServiceStatus"}
-	iServiceSummary                                  = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ServiceSummary"}
-	i_ServiceSummaryList                             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ServiceSummaryList"}
-	iSourceCodeVersion                               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "SourceCodeVersion"}
-	iSourceCodeVersionType                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "SourceCodeVersionType"}
-	iSourceConfiguration                             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "SourceConfiguration"}
-	i_SourceDirectory                                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "SourceDirectory"}
-	i_StartCommand                                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "StartCommand"}
-	i_String                                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "String"}
-	i_StringList                                     = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "StringList"}
-	iTag                                             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "Tag"}
-	i_TagKey                                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "TagKey"}
-	i_TagKeyList                                     = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "TagKeyList"}
-	i_TagList                                        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "TagList"}
-	i_TagValue                                       = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "TagValue"}
-	i_Timestamp                                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "Timestamp"}
-	iTraceConfiguration                              = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "TraceConfiguration"}
-	iTracingVendor                                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "TracingVendor"}
-	i_UUID                                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UUID"}
-	iVpcConnector                                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "VpcConnector"}
-	i_VpcConnectorName                               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "VpcConnectorName"}
-	i_VpcConnectors                                  = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "VpcConnectors"}
-	iVpcConnectorStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "VpcConnectorStatus"}
-	iVpcDNSTarget                                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "VpcDNSTarget"}
-	i_VpcDNSTargetList                               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "VpcDNSTargetList"}
-	iVpcIngressConnection                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "VpcIngressConnection"}
-	i_VpcIngressConnectionName                       = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "VpcIngressConnectionName"}
-	iVpcIngressConnectionStatus                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "VpcIngressConnectionStatus"}
-	iVpcIngressConnectionSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "VpcIngressConnectionSummary"}
-	i_VpcIngressConnectionSummaryList                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "VpcIngressConnectionSummaryList"}
-	iAssociateCustomDomainRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "AssociateCustomDomainRequest"}
-	iAssociateCustomDomainResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "AssociateCustomDomainResponse"}
-	iCreateAutoScalingConfigurationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateAutoScalingConfigurationRequest"}
-	iCreateAutoScalingConfigurationResponse          = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateAutoScalingConfigurationResponse"}
-	iCreateConnectionRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateConnectionRequest"}
-	iCreateConnectionResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateConnectionResponse"}
-	iCreateObservabilityConfigurationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateObservabilityConfigurationRequest"}
-	iCreateObservabilityConfigurationResponse        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateObservabilityConfigurationResponse"}
-	iCreateServiceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateServiceRequest"}
-	iCreateServiceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateServiceResponse"}
-	iCreateVpcConnectorRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateVpcConnectorRequest"}
-	iCreateVpcConnectorResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateVpcConnectorResponse"}
-	iCreateVpcIngressConnectionRequest               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateVpcIngressConnectionRequest"}
-	iCreateVpcIngressConnectionResponse              = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "CreateVpcIngressConnectionResponse"}
-	iDeleteAutoScalingConfigurationRequest           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteAutoScalingConfigurationRequest"}
-	iDeleteAutoScalingConfigurationResponse          = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteAutoScalingConfigurationResponse"}
-	iDeleteConnectionRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteConnectionRequest"}
-	iDeleteConnectionResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteConnectionResponse"}
-	iDeleteObservabilityConfigurationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteObservabilityConfigurationRequest"}
-	iDeleteObservabilityConfigurationResponse        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteObservabilityConfigurationResponse"}
-	iDeleteServiceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteServiceRequest"}
-	iDeleteServiceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteServiceResponse"}
-	iDeleteVpcConnectorRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteVpcConnectorRequest"}
-	iDeleteVpcConnectorResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteVpcConnectorResponse"}
-	iDeleteVpcIngressConnectionRequest               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteVpcIngressConnectionRequest"}
-	iDeleteVpcIngressConnectionResponse              = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DeleteVpcIngressConnectionResponse"}
-	iDescribeAutoScalingConfigurationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeAutoScalingConfigurationRequest"}
-	iDescribeAutoScalingConfigurationResponse        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeAutoScalingConfigurationResponse"}
-	iDescribeCustomDomainsRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeCustomDomainsRequest"}
-	iDescribeCustomDomainsResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeCustomDomainsResponse"}
-	iDescribeObservabilityConfigurationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeObservabilityConfigurationRequest"}
-	iDescribeObservabilityConfigurationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeObservabilityConfigurationResponse"}
-	iDescribeServiceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeServiceRequest"}
-	iDescribeServiceResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeServiceResponse"}
-	iDescribeVpcConnectorRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeVpcConnectorRequest"}
-	iDescribeVpcConnectorResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeVpcConnectorResponse"}
-	iDescribeVpcIngressConnectionRequest             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeVpcIngressConnectionRequest"}
-	iDescribeVpcIngressConnectionResponse            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DescribeVpcIngressConnectionResponse"}
-	iDisassociateCustomDomainRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DisassociateCustomDomainRequest"}
-	iDisassociateCustomDomainResponse                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "DisassociateCustomDomainResponse"}
-	iListAutoScalingConfigurationsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListAutoScalingConfigurationsRequest"}
-	iListAutoScalingConfigurationsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListAutoScalingConfigurationsResponse"}
-	iListConnectionsRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListConnectionsRequest"}
-	iListConnectionsResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListConnectionsResponse"}
-	iListObservabilityConfigurationsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListObservabilityConfigurationsRequest"}
-	iListObservabilityConfigurationsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListObservabilityConfigurationsResponse"}
-	iListOperationsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListOperationsRequest"}
-	iListOperationsResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListOperationsResponse"}
-	iListServicesForAutoScalingConfigurationRequest  = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListServicesForAutoScalingConfigurationRequest"}
-	iListServicesForAutoScalingConfigurationResponse = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListServicesForAutoScalingConfigurationResponse"}
-	iListServicesRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListServicesRequest"}
-	iListServicesResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListServicesResponse"}
-	iListTagsForResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListTagsForResourceResponse"}
-	iListVpcConnectorsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListVpcConnectorsRequest"}
-	iListVpcConnectorsResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListVpcConnectorsResponse"}
-	iListVpcIngressConnectionsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListVpcIngressConnectionsRequest"}
-	iListVpcIngressConnectionsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ListVpcIngressConnectionsResponse"}
-	iPauseServiceRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "PauseServiceRequest"}
-	iPauseServiceResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "PauseServiceResponse"}
-	iResumeServiceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ResumeServiceRequest"}
-	iResumeServiceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "ResumeServiceResponse"}
-	iStartDeploymentRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "StartDeploymentRequest"}
-	iStartDeploymentResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "StartDeploymentResponse"}
-	iTagResourceRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "TagResourceRequest"}
-	iTagResourceResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "TagResourceResponse"}
-	iUntagResourceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UntagResourceResponse"}
-	iUpdateDefaultAutoScalingConfigurationRequest    = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UpdateDefaultAutoScalingConfigurationRequest"}
-	iUpdateDefaultAutoScalingConfigurationResponse   = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UpdateDefaultAutoScalingConfigurationResponse"}
-	iUpdateServiceRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UpdateServiceRequest"}
-	iUpdateServiceResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UpdateServiceResponse"}
-	iUpdateVpcIngressConnectionRequest               = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UpdateVpcIngressConnectionRequest"}
-	iUpdateVpcIngressConnectionResponse              = smithy.ShapeName{Namespace: "com.amazonaws.apprunner", Name: "UpdateVpcIngressConnectionResponse"}
-	pUnit                                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://apprunner.amazonaws.com/doc/2020-05-15/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServiceError",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eaNqs,
+	exqu8,
+	e0Ivg,
+	epCxH,
+	eEohG,
+	eShnP,
+	e0r9M,
+	ecJKp,
+	egA3c,
+	e9jas,
+	eSKyh,
+	edWYk,
+	eUTxk,
+	eNclg,
+	e5c0h,
+	exkI3,
+	eYsVc,
+	e2PwU,
+	ejvyX,
+	eF1Gc,
+	ePzgN,
+	eEZnD,
+	eTTiS,
+	ePUGN,
+	eJ36r,
+	eMqom,
+	eM9Sf,
+	e5ODZ,
+	eXwOr,
+	eq261,
+	eyD5u,
+	ekH4s,
+	eTF9d,
+	edZFM,
+	e9H4l,
+	e0nzp,
+	e3IHB,
+	eg0iP,
+	eOixg,
+	e3pjf,
+	eUtMX,
+	eizqO,
+	emAxj, eISz4, ek8eI,
+	e6wqy, e9Qw1, ejy6F, e43Ty, ek3E1, ee0j4, e5gbo, e4jTQ, eo0O8, eC140, edK14, esKou, eGW5R,
+	eF5er,
+	eapD7,
+	euO9j, ek8Jd, eCZIQ,
+	e9JES, eFpwp, eGFob, eyHN0, eWyqW, evYN0, eR8LL, evzWm,
+	eQz76, etUO3,
+	eQ92R,
+	el7zJ,
+	eCWrH, eKgJk, eRybk, eKgli, eAMhc,
+	e1EL6, eZ1JM,
+	eVroY, eYdqL, efxQ7, eAMLF,
+	ewhAe, eJko9, eKjtC,
+	ewFVw, eoqNS, etT8z, ekWST, eFpnu, esy3U, ekxgQ,
+	engdY, eTKVR, eWu2q, e5kCi, eROmq,
+	e00Sk, eiTAZ, eQ9m8,
+	ejTBm, eOrg4, eRpwP, eo4ER, esHfi, eKuSZ,
+	eooog,
+	eKKyN, eEbSr, evS5G, eJK5t, e1Jfs,
+	eOh3w, eEct0, eEPtT, ebLUC, eVZMz, e0SVG,
+	ecbVZ, e7GzO,
+	eBuEC,
+	egOOP, emEGb, eEMHX, elYlx, ebfOm,
+	eayFT, eux62, e0Fhp, exJzS, evFJo, eym0v, eVkwR, eRjcE,
+	eX4aA, e0R4R,
+	edEZB,
+	ekcGC,
+	evlIr,
+	ej1JX, eSZ2H, eAEgh,
+	e2Zb6, eb7ub, eiHUM,
+	eNS4F, eeg3N,
+	euPT3,
+	esX1T,
+	e7QIs, ebJaY, e1p2d, eRHRX, esBto, eeQyQ, eKCVl,
+	eBflk,
+	exEv8,
+	ePVHI,
+	eRHem, ezAzu, e8WO1,
+	eyRBJ,
+	eKFFI,
+	exR3F, eMezc, euzrk, eol74, egE1y,
+	eAiun,
+	eaMgF, e8QKM, ea1NK, emFqI,
+	ej0mw, eqau8, eN7AI,
+	evRp2, ejIs4,
+	eankg, eboqU, eu5hR,
+	eyyPn, e5jnY, eixkn, e1hem,
+	eaffA,
+	eoRfl, etzui,
+	eZR0K, eiqIo,
+	ekhQe, eAFPu,
+	e13cx, el5bP, eioLC,
+	eALKB,
+	eNyb9,
+	eLIcj,
+	eySWg,
+	ewAY2, eaDGi, ehg8y,
+	eWAMp,
+	eXYwW,
+	efJyu,
+	eyIbR,
+	ej2a4,
+	eEyg1, eMyVd, ewQBS, eJppy,
+	eEW8R,
+	eZMQT,
+	eT6g1, eiOBj, e8cGK, e6FVm, eDJxy, emPmU, e3h07, eQzlz, eYsKQ,
+	eEDQb,
+	e0vwV, eyymY, eusmj,
+	eyxNY, egjEO, eujWF, eTx86,
+	ehqIX, ehFaE,
+	egMwI, eDROp, eBpfB, eWwMP, e0z0Y, eFiR8, e9ENu, ehDwN,
+	eGQoE, e88iz, ew1LU, ewAPv, eoJed, etqHD, ezhwd, euRne,
+	eXo4z, eIoNP,
+	e4xjI, eGboL, e24Al, eHx9o, eXKFd, ezYIU, eWKPp,
+	e0gw9, e7N2d, eZO3w,
+	evunP, eYgrR,
+	eRsV6,
+	eqmWL, eAmea, ewMsl, eP3dK, eNM1r, ectfh, ehZBB, e0Dmy, eP9zH, eilMI, eaqZE, e9r4f, eno6S, eO5k3,
+	eugyB, eMjDO, eHIZa,
+	ejTG9,
+	eDmvZ,
+	edtEM, eFdZM, es3Rs,
+	eLHvz,
+	ed2Ng,
+	eiqQT, e99Sc, edNvL, ea8NF, ezf2l, eeRVR, ebec6, ebt6z, ebEpH, eOeiB, edYHS, e4SkK, ejiku, eElbo, ekFc7, e56Z6,
+	eLDe5, eAKHV,
+	eyqf5,
+	eIu3r,
+	enNyI,
+	e3P5f, eFd6Y, ekPRT,
+	e0a0b, eCqnO,
+	eNPbh, eDsYm, erPfX, epAbC, eqDp9, etNuM, eRC83,
+	e2flm, ezt7i, eP5Mc, eWoHB, eOR33, eTHis, eHp8b, egMUf,
+	eQBzM, ei4oi,
+	eFhGS, enwvy, emvMj,
+	evoSh, ehErb,
+	eqn2n, efOJP, eMXUg, eHrTe, eKxws,
+	eerSF,
+	edFFc,
+	eLdlk,
+	e8AwC, eC1Gl,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	enIVj,
+	eUbrA, eL6xa,
+	eyrGp, eVu72,
+	eInXU,
+	e9FDp, e36j8, e4dey, eVtAS, ejuWC, ejvVB, e3G5Z, edixy, eT3Lq,
+	eE5qI,
+	ez0Qw, e65IE,
+	ek9df, eTXN7, eVLRR,
+	eoygl, eAWi7, e1j3w, ekTsL,
+	e02Ko, ezMlo,
+	eXxgQ, eOKBC, eotcF, elr0O, eppcB, e0m1E, eO9pC, eg72r, eqKO5, eW5Da,
+	eTFAl,
+	ePNy8, exOAo, eorZN, eW9nc, e5TRd, e8m4u, eobQY, edBJy, e2MLp,
+	eHohM, eZq56, eP50e,
+	e57ES, eeFMr,
+	em10i, euq5l, e2fBH, ehsFf,
+	e8tpZ, eB7UJ, e3uwu, eB2ry, eBxXw,
+	eFSdj, e9mnG, e3oM7, edCle, ecaAY, enL2X,
+	ec8cO, elv0r,
+	eSPe5, ePhzr, eqQF5, eHdnD,
+	eMAsX, eGIlO,
+	eGasO, eAcqK, eFdyq, ebOv0,
+	eHfB2, erB7z,
+	e9JLo, euYSm, et0et, eOuXI, ehR2m, eh86b, eKfSx, ejBxG, esNvM, eLoC4,
+	eyRc0, etETZ, eCr1c,
+	eEWav, eG2aN, eF1Fl, eLlsZ, eCnym,
+	eD9P2, ec4mY,
+	efl2y, e8VG2, evT2j, euWJv, eNoNt,
+	eF16n, eryhK,
+	eIHjM, e14fa, exjrP,
+	eV2ZY, eahyE,
+	eVqCG, eeSqM,
+	eyGD7, ecRyr,
+	eiI5N, etSzQ,
+	e9xLy, ed7W4,
+	eI9Ux, eWCBz,
+	eFIv1, eVTYG, e4Win,
+	eElbU, e4SUP,
+	e4ge9, ec7Qh,
+	ejyXP, e9HNd,
+	e1ywu, eIiS0,
+	e5OZd, eCMKZ,
+	eHGe4, eBki3,
+	eIaB1, eiklz, e3EZz, emwV0,
+	eEVun, eOkBi, euxVM, eggQM, eTOnk, elFzM,
+	eE5mU, eHNUH,
+	ed66O, eN7XP,
+	ed4l9, efx95,
+	eoWsA, eEftk,
+	eMR0O, eEqKf,
+	eHkk0, eOpLw,
+	enILJ, e9QfB,
+	efAop, ea5tq,
+	eskol, eZCCS, eOT9L,
+	egu0h, eRMGU, esrLh, erXrH, ecfvz,
+	eOlj4, ecuRC, eucXA, e59PG, edRhj,
+	eDARW, ejfVb, eoVTy,
+	e6NeS, eYuRd, eOs9S, ebfVY,
+	eoxIh, ei8LE, evBjN,
+	evVQP, exb2B, ebkZO, enuvR, e0cR2,
+	ewest, eXxV2, eVu3U,
+	ev7l7, ewCW6, ek71n, ezIqF,
+	e0ZbZ, eAY2Z, egabN,
+	eofsM, emTSR, e5DUQ, exeYA,
+	ef4eV, eBSgL, eIY0i,
+	e6Jrf, egfaI, eTaD5,
+	ehHbt, eKlnl, eFC8d,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	e7gGa, ezMel, etw8h,
+	eDaxX, eNRvw, eLAlD,
+	eArRU, eiPpa, efA3N, eCWGf,
+	eh00T, eF6f9, ej0GI,
+	eb58P, ejtmF,
+	euLx4, eivnL, e1AF5,
+	emlAy, eEf1j,
+	eBYe0, ewygO, eL3Lt,
+	ezzOK, eoyze,
+	em3Fa, eYC1W,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	e6MAe, eWVYe,
+	eR4nz, enP7J,
+	ek6CU, eCBmF, ezOjH, eqUNW, e2TLv, erBbX, ecBjS, eFIa8,
+	exEyB, ePcQg, eXAXr,
+	ebBKb, eKyfE, eDeqE,
+	elJ0H, eaFU3 smithy.SchemaExtensions
+
+var iaNqs = n("AssociateCustomDomain")
+var ixqu8 = n("CreateAutoScalingConfiguration")
+var i0Ivg = n("CreateConnection")
+var ipCxH = n("CreateObservabilityConfiguration")
+var iEohG = n("CreateService")
+var iShnP = n("CreateVpcConnector")
+var i0r9M = n("CreateVpcIngressConnection")
+var icJKp = n("DeleteAutoScalingConfiguration")
+var igA3c = n("DeleteConnection")
+var i9jas = n("DeleteObservabilityConfiguration")
+var iSKyh = n("DeleteService")
+var idWYk = n("DeleteVpcConnector")
+var iUTxk = n("DeleteVpcIngressConnection")
+var iNclg = n("DescribeAutoScalingConfiguration")
+var i5c0h = n("DescribeCustomDomains")
+var ixkI3 = n("DescribeObservabilityConfiguration")
+var iYsVc = n("DescribeService")
+var i2PwU = n("DescribeVpcConnector")
+var ijvyX = n("DescribeVpcIngressConnection")
+var iF1Gc = n("DisassociateCustomDomain")
+var iPzgN = n("ListAutoScalingConfigurations")
+var iEZnD = n("ListConnections")
+var iTTiS = n("ListObservabilityConfigurations")
+var iPUGN = n("ListOperations")
+var iJ36r = n("ListServices")
+var iMqom = n("ListServicesForAutoScalingConfiguration")
+var iM9Sf = n("ListTagsForResource")
+var i5ODZ = n("ListVpcConnectors")
+var iXwOr = n("ListVpcIngressConnections")
+var iq261 = n("PauseService")
+var iyD5u = n("ResumeService")
+var ikH4s = n("StartDeployment")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i9H4l = n("UpdateDefaultAutoScalingConfiguration")
+var i0nzp = n("UpdateService")
+var i3IHB = n("UpdateVpcIngressConnection")
+var ig0iP = n("AppRunner")
+var iOixg = n("AppRunnerResourceArn")
+var i3pjf = n("ASConfigMaxConcurrency")
+var iUtMX = n("ASConfigMaxSize")
+var iizqO = n("ASConfigMinSize")
+var imAxj = n("AuthenticationConfiguration")
+var i6wqy = n("AutoScalingConfiguration")
+var iF5er = n("AutoScalingConfigurationName")
+var iapD7 = n("AutoScalingConfigurationRevision")
+var iuO9j = n("AutoScalingConfigurationStatus")
+var i9JES = n("AutoScalingConfigurationSummary")
+var iQz76 = n("AutoScalingConfigurationSummaryList")
+var iQ92R = n("Boolean")
+var il7zJ = n("BuildCommand")
+var iCWrH = n("CertificateValidationRecord")
+var i1EL6 = n("CertificateValidationRecordList")
+var iVroY = n("CertificateValidationRecordStatus")
+var iwhAe = n("CodeConfiguration")
+var iwFVw = n("CodeConfigurationValues")
+var ingdY = n("CodeRepository")
+var i00Sk = n("ConfigurationSource")
+var ijTBm = n("Connection")
+var iooog = n("ConnectionName")
+var iKKyN = n("ConnectionStatus")
+var iOh3w = n("ConnectionSummary")
+var icbVZ = n("ConnectionSummaryList")
+var iBuEC = n("Cpu")
+var igOOP = n("CustomDomain")
+var iayFT = n("CustomDomainAssociationStatus")
+var iX4aA = n("CustomDomainList")
+var idEZB = n("CustomerAccountId")
+var ikcGC = n("DescribeCustomDomainsMaxResults")
+var ivlIr = n("DomainName")
+var ij1JX = n("EgressConfiguration")
+var i2Zb6 = n("EgressType")
+var iNS4F = n("EncryptionConfiguration")
+var iuPT3 = n("ErrorMessage")
+var isX1T = n("HasAssociatedService")
+var i7QIs = n("HealthCheckConfiguration")
+var iBflk = n("HealthCheckHealthyThreshold")
+var ixEv8 = n("HealthCheckInterval")
+var iPVHI = n("HealthCheckPath")
+var iRHem = n("HealthCheckProtocol")
+var iyRBJ = n("HealthCheckTimeout")
+var iKFFI = n("HealthCheckUnhealthyThreshold")
+var ixR3F = n("ImageConfiguration")
+var iAiun = n("ImageIdentifier")
+var iaMgF = n("ImageRepository")
+var ij0mw = n("ImageRepositoryType")
+var ivRp2 = n("IngressConfiguration")
+var iankg = n("IngressVpcConfiguration")
+var iyyPn = n("InstanceConfiguration")
+var iaffA = n("Integer")
+var ioRfl = n("InternalServiceErrorException")
+var iZR0K = n("InvalidRequestException")
+var ikhQe = n("InvalidStateException")
+var i13cx = n("IpAddressType")
+var iALKB = n("IsDefault")
+var iNyb9 = n("KmsKeyArn")
+var iLIcj = n("Latest")
+var iySWg = n("ListOperationsMaxResults")
+var iwAY2 = n("ListVpcIngressConnectionsFilter")
+var iWAMp = n("MaxConcurrency")
+var iXYwW = n("MaxResults")
+var ifJyu = n("MaxSize")
+var iyIbR = n("Memory")
+var ij2a4 = n("MinSize")
+var iEyg1 = n("NetworkConfiguration")
+var iEW8R = n("NextToken")
+var iZMQT = n("NullableBoolean")
+var iT6g1 = n("ObservabilityConfiguration")
+var iEDQb = n("ObservabilityConfigurationName")
+var i0vwV = n("ObservabilityConfigurationStatus")
+var iyxNY = n("ObservabilityConfigurationSummary")
+var ihqIX = n("ObservabilityConfigurationSummaryList")
+var igMwI = n("OperationStatus")
+var iGQoE = n("OperationSummary")
+var iXo4z = n("OperationSummaryList")
+var i4xjI = n("OperationType")
+var i0gw9 = n("ProviderType")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var iqmWL = n("Runtime")
+var iugyB = n("RuntimeEnvironmentSecrets")
+var ijTG9 = n("RuntimeEnvironmentSecretsName")
+var iDmvZ = n("RuntimeEnvironmentSecretsValue")
+var idtEM = n("RuntimeEnvironmentVariables")
+var iLHvz = n("RuntimeEnvironmentVariablesKey")
+var id2Ng = n("RuntimeEnvironmentVariablesValue")
+var iiqQT = n("Service")
+var iLDe5 = n("ServiceArnList")
+var iyqf5 = n("ServiceId")
+var iIu3r = n("ServiceMaxResults")
+var inNyI = n("ServiceName")
+var i3P5f = n("ServiceObservabilityConfiguration")
+var i0a0b = n("ServiceQuotaExceededException")
+var iNPbh = n("ServiceStatus")
+var i2flm = n("ServiceSummary")
+var iQBzM = n("ServiceSummaryList")
+var iFhGS = n("SourceCodeVersion")
+var ivoSh = n("SourceCodeVersionType")
+var iqn2n = n("SourceConfiguration")
+var ierSF = n("SourceDirectory")
+var idFFc = n("StartCommand")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var inIVj = n("Timestamp")
+var iUbrA = n("TraceConfiguration")
+var iyrGp = n("TracingVendor")
+var iInXU = n("UUID")
+var i9FDp = n("VpcConnector")
+var iE5qI = n("VpcConnectorName")
+var iz0Qw = n("VpcConnectors")
+var ik9df = n("VpcConnectorStatus")
+var ioygl = n("VpcDNSTarget")
+var i02Ko = n("VpcDNSTargetList")
+var iXxgQ = n("VpcIngressConnection")
+var iTFAl = n("VpcIngressConnectionName")
+var iPNy8 = n("VpcIngressConnectionStatus")
+var iHohM = n("VpcIngressConnectionSummary")
+var i57ES = n("VpcIngressConnectionSummaryList")
+var im10i = n("AssociateCustomDomainRequest")
+var i8tpZ = n("AssociateCustomDomainResponse")
+var iFSdj = n("CreateAutoScalingConfigurationRequest")
+var ic8cO = n("CreateAutoScalingConfigurationResponse")
+var iSPe5 = n("CreateConnectionRequest")
+var iMAsX = n("CreateConnectionResponse")
+var iGasO = n("CreateObservabilityConfigurationRequest")
+var iHfB2 = n("CreateObservabilityConfigurationResponse")
+var i9JLo = n("CreateServiceRequest")
+var iyRc0 = n("CreateServiceResponse")
+var iEWav = n("CreateVpcConnectorRequest")
+var iD9P2 = n("CreateVpcConnectorResponse")
+var ifl2y = n("CreateVpcIngressConnectionRequest")
+var iF16n = n("CreateVpcIngressConnectionResponse")
+var iIHjM = n("DeleteAutoScalingConfigurationRequest")
+var iV2ZY = n("DeleteAutoScalingConfigurationResponse")
+var iVqCG = n("DeleteConnectionRequest")
+var iyGD7 = n("DeleteConnectionResponse")
+var iiI5N = n("DeleteObservabilityConfigurationRequest")
+var i9xLy = n("DeleteObservabilityConfigurationResponse")
+var iI9Ux = n("DeleteServiceRequest")
+var iFIv1 = n("DeleteServiceResponse")
+var iElbU = n("DeleteVpcConnectorRequest")
+var i4ge9 = n("DeleteVpcConnectorResponse")
+var ijyXP = n("DeleteVpcIngressConnectionRequest")
+var i1ywu = n("DeleteVpcIngressConnectionResponse")
+var i5OZd = n("DescribeAutoScalingConfigurationRequest")
+var iHGe4 = n("DescribeAutoScalingConfigurationResponse")
+var iIaB1 = n("DescribeCustomDomainsRequest")
+var iEVun = n("DescribeCustomDomainsResponse")
+var iE5mU = n("DescribeObservabilityConfigurationRequest")
+var id66O = n("DescribeObservabilityConfigurationResponse")
+var id4l9 = n("DescribeServiceRequest")
+var ioWsA = n("DescribeServiceResponse")
+var iMR0O = n("DescribeVpcConnectorRequest")
+var iHkk0 = n("DescribeVpcConnectorResponse")
+var inILJ = n("DescribeVpcIngressConnectionRequest")
+var ifAop = n("DescribeVpcIngressConnectionResponse")
+var iskol = n("DisassociateCustomDomainRequest")
+var igu0h = n("DisassociateCustomDomainResponse")
+var iOlj4 = n("ListAutoScalingConfigurationsRequest")
+var iDARW = n("ListAutoScalingConfigurationsResponse")
+var i6NeS = n("ListConnectionsRequest")
+var ioxIh = n("ListConnectionsResponse")
+var ivVQP = n("ListObservabilityConfigurationsRequest")
+var iwest = n("ListObservabilityConfigurationsResponse")
+var iv7l7 = n("ListOperationsRequest")
+var i0ZbZ = n("ListOperationsResponse")
+var iofsM = n("ListServicesForAutoScalingConfigurationRequest")
+var if4eV = n("ListServicesForAutoScalingConfigurationResponse")
+var i6Jrf = n("ListServicesRequest")
+var ihHbt = n("ListServicesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i7gGa = n("ListVpcConnectorsRequest")
+var iDaxX = n("ListVpcConnectorsResponse")
+var iArRU = n("ListVpcIngressConnectionsRequest")
+var ih00T = n("ListVpcIngressConnectionsResponse")
+var ib58P = n("PauseServiceRequest")
+var iuLx4 = n("PauseServiceResponse")
+var imlAy = n("ResumeServiceRequest")
+var iBYe0 = n("ResumeServiceResponse")
+var izzOK = n("StartDeploymentRequest")
+var im3Fa = n("StartDeploymentResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i6MAe = n("UpdateDefaultAutoScalingConfigurationRequest")
+var iR4nz = n("UpdateDefaultAutoScalingConfigurationResponse")
+var ik6CU = n("UpdateServiceRequest")
+var ixEyB = n("UpdateServiceResponse")
+var ibBKb = n("UpdateVpcIngressConnectionRequest")
+var ilJ0H = n("UpdateVpcIngressConnectionResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://apprunner.amazonaws.com/doc/2020-05-15/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServiceError",
 	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidRequest",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidRequest",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidState",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidState",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotfound",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotfound",
 	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceQuotaExceeded",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceQuotaExceeded",
 	StatusCode: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
 
-var mAuthenticationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAuthenticationConfiguration_ConnectionArn, &sAuthenticationConfiguration_AccessRoleArn}}
-var mAutoScalingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoScalingConfiguration_AutoScalingConfigurationArn, &sAutoScalingConfiguration_AutoScalingConfigurationName, &sAutoScalingConfiguration_AutoScalingConfigurationRevision, &sAutoScalingConfiguration_Latest, &sAutoScalingConfiguration_Status, &sAutoScalingConfiguration_MaxConcurrency, &sAutoScalingConfiguration_MinSize, &sAutoScalingConfiguration_MaxSize, &sAutoScalingConfiguration_CreatedAt, &sAutoScalingConfiguration_DeletedAt, &sAutoScalingConfiguration_HasAssociatedService, &sAutoScalingConfiguration_IsDefault}, Hash: &hAutoScalingConfiguration}
-var mAutoScalingConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoScalingConfigurationStatus_ACTIVE, &sAutoScalingConfigurationStatus_INACTIVE}}
-var mAutoScalingConfigurationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoScalingConfigurationSummary_AutoScalingConfigurationArn, &sAutoScalingConfigurationSummary_AutoScalingConfigurationName, &sAutoScalingConfigurationSummary_AutoScalingConfigurationRevision, &sAutoScalingConfigurationSummary_Status, &sAutoScalingConfigurationSummary_CreatedAt, &sAutoScalingConfigurationSummary_HasAssociatedService, &sAutoScalingConfigurationSummary_IsDefault}}
-var m_AutoScalingConfigurationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AutoScalingConfigurationSummaryList_member}}
-var mCertificateValidationRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateValidationRecord_Name, &sCertificateValidationRecord_Type, &sCertificateValidationRecord_Value, &sCertificateValidationRecord_Status}}
-var m_CertificateValidationRecordList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CertificateValidationRecordList_member}}
-var mCertificateValidationRecordStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCertificateValidationRecordStatus_PENDING_VALIDATION, &sCertificateValidationRecordStatus_SUCCESS, &sCertificateValidationRecordStatus_FAILED}}
-var mCodeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeConfiguration_ConfigurationSource, &sCodeConfiguration_CodeConfigurationValues}}
-var mCodeConfigurationValues = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeConfigurationValues_Runtime, &sCodeConfigurationValues_BuildCommand, &sCodeConfigurationValues_StartCommand, &sCodeConfigurationValues_Port, &sCodeConfigurationValues_RuntimeEnvironmentVariables, &sCodeConfigurationValues_RuntimeEnvironmentSecrets}}
-var mCodeRepository = smithy.SchemaMembers{List: []*smithy.Schema{&sCodeRepository_RepositoryUrl, &sCodeRepository_SourceCodeVersion, &sCodeRepository_CodeConfiguration, &sCodeRepository_SourceDirectory}}
-var mConfigurationSource = smithy.SchemaMembers{List: []*smithy.Schema{&sConfigurationSource_REPOSITORY, &sConfigurationSource_API}}
-var mConnection = smithy.SchemaMembers{List: []*smithy.Schema{&sConnection_ConnectionName, &sConnection_ConnectionArn, &sConnection_ProviderType, &sConnection_Status, &sConnection_CreatedAt}}
-var mConnectionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionStatus_PENDING_HANDSHAKE, &sConnectionStatus_AVAILABLE, &sConnectionStatus_ERROR, &sConnectionStatus_DELETED}}
-var mConnectionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sConnectionSummary_ConnectionName, &sConnectionSummary_ConnectionArn, &sConnectionSummary_ProviderType, &sConnectionSummary_Status, &sConnectionSummary_CreatedAt}}
-var m_ConnectionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ConnectionSummaryList_member}}
-var mCustomDomain = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomDomain_DomainName, &sCustomDomain_EnableWWWSubdomain, &sCustomDomain_CertificateValidationRecords, &sCustomDomain_Status}}
-var mCustomDomainAssociationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomDomainAssociationStatus_CREATING, &sCustomDomainAssociationStatus_CREATE_FAILED, &sCustomDomainAssociationStatus_ACTIVE, &sCustomDomainAssociationStatus_DELETING, &sCustomDomainAssociationStatus_DELETE_FAILED, &sCustomDomainAssociationStatus_PENDING_CERTIFICATE_DNS_VALIDATION, &sCustomDomainAssociationStatus_BINDING_CERTIFICATE}}
-var m_CustomDomainList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomDomainList_member}}
-var mEgressConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEgressConfiguration_EgressType, &sEgressConfiguration_VpcConnectorArn}}
-var mEgressType = smithy.SchemaMembers{List: []*smithy.Schema{&sEgressType_DEFAULT, &sEgressType_VPC}}
-var mEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfiguration_KmsKey}}
-var mHealthCheckConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthCheckConfiguration_Protocol, &sHealthCheckConfiguration_Path, &sHealthCheckConfiguration_Interval, &sHealthCheckConfiguration_Timeout, &sHealthCheckConfiguration_HealthyThreshold, &sHealthCheckConfiguration_UnhealthyThreshold}}
-var mHealthCheckProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sHealthCheckProtocol_TCP, &sHealthCheckProtocol_HTTP}}
-var mImageConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sImageConfiguration_RuntimeEnvironmentVariables, &sImageConfiguration_StartCommand, &sImageConfiguration_Port, &sImageConfiguration_RuntimeEnvironmentSecrets}}
-var mImageRepository = smithy.SchemaMembers{List: []*smithy.Schema{&sImageRepository_ImageIdentifier, &sImageRepository_ImageConfiguration, &sImageRepository_ImageRepositoryType}}
-var mImageRepositoryType = smithy.SchemaMembers{List: []*smithy.Schema{&sImageRepositoryType_ECR, &sImageRepositoryType_ECR_PUBLIC}}
-var mIngressConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressConfiguration_IsPubliclyAccessible}}
-var mIngressVpcConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sIngressVpcConfiguration_VpcId, &sIngressVpcConfiguration_VpcEndpointId}}
-var mInstanceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceConfiguration_Cpu, &sInstanceConfiguration_Memory, &sInstanceConfiguration_InstanceRoleArn}}
-var mInternalServiceErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServiceErrorException_Message}}
-var mInvalidRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidRequestException_Message}}
-var mInvalidStateException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidStateException_Message}}
-var mIpAddressType = smithy.SchemaMembers{List: []*smithy.Schema{&sIpAddressType_IPV4, &sIpAddressType_DUAL_STACK}}
-var mListVpcIngressConnectionsFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sListVpcIngressConnectionsFilter_ServiceArn, &sListVpcIngressConnectionsFilter_VpcEndpointId}}
-var mNetworkConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConfiguration_EgressConfiguration, &sNetworkConfiguration_IngressConfiguration, &sNetworkConfiguration_IpAddressType}}
-var mObservabilityConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sObservabilityConfiguration_ObservabilityConfigurationArn, &sObservabilityConfiguration_ObservabilityConfigurationName, &sObservabilityConfiguration_TraceConfiguration, &sObservabilityConfiguration_ObservabilityConfigurationRevision, &sObservabilityConfiguration_Latest, &sObservabilityConfiguration_Status, &sObservabilityConfiguration_CreatedAt, &sObservabilityConfiguration_DeletedAt}}
-var mObservabilityConfigurationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sObservabilityConfigurationStatus_ACTIVE, &sObservabilityConfigurationStatus_INACTIVE}}
-var mObservabilityConfigurationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sObservabilityConfigurationSummary_ObservabilityConfigurationArn, &sObservabilityConfigurationSummary_ObservabilityConfigurationName, &sObservabilityConfigurationSummary_ObservabilityConfigurationRevision}}
-var m_ObservabilityConfigurationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ObservabilityConfigurationSummaryList_member}}
-var mOperationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationStatus_PENDING, &sOperationStatus_IN_PROGRESS, &sOperationStatus_FAILED, &sOperationStatus_SUCCEEDED, &sOperationStatus_ROLLBACK_IN_PROGRESS, &sOperationStatus_ROLLBACK_FAILED, &sOperationStatus_ROLLBACK_SUCCEEDED}}
-var mOperationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationSummary_Id, &sOperationSummary_Type, &sOperationSummary_Status, &sOperationSummary_TargetArn, &sOperationSummary_StartedAt, &sOperationSummary_EndedAt, &sOperationSummary_UpdatedAt}}
-var m_OperationSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OperationSummaryList_member}}
-var mOperationType = smithy.SchemaMembers{List: []*smithy.Schema{&sOperationType_START_DEPLOYMENT, &sOperationType_CREATE_SERVICE, &sOperationType_PAUSE_SERVICE, &sOperationType_RESUME_SERVICE, &sOperationType_DELETE_SERVICE, &sOperationType_UPDATE_SERVICE}}
-var mProviderType = smithy.SchemaMembers{List: []*smithy.Schema{&sProviderType_GITHUB, &sProviderType_BITBUCKET}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
-var mRuntime = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntime_PYTHON_3, &sRuntime_NODEJS_12, &sRuntime_NODEJS_14, &sRuntime_CORRETTO_8, &sRuntime_CORRETTO_11, &sRuntime_NODEJS_16, &sRuntime_GO_1, &sRuntime_DOTNET_6, &sRuntime_PHP_81, &sRuntime_RUBY_31, &sRuntime_PYTHON_311, &sRuntime_NODEJS_18, &sRuntime_NODEJS_22}, Hash: &hRuntime}
-var m_RuntimeEnvironmentSecrets = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuntimeEnvironmentSecrets_key, &s_RuntimeEnvironmentSecrets_value}}
-var m_RuntimeEnvironmentVariables = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuntimeEnvironmentVariables_key, &s_RuntimeEnvironmentVariables_value}}
-var mService = smithy.SchemaMembers{List: []*smithy.Schema{&sService_ServiceName, &sService_ServiceId, &sService_ServiceArn, &sService_ServiceUrl, &sService_CreatedAt, &sService_UpdatedAt, &sService_DeletedAt, &sService_Status, &sService_SourceConfiguration, &sService_InstanceConfiguration, &sService_EncryptionConfiguration, &sService_HealthCheckConfiguration, &sService_AutoScalingConfigurationSummary, &sService_NetworkConfiguration, &sService_ObservabilityConfiguration}, Hash: &hService}
-var m_ServiceArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceArnList_member}}
-var mServiceObservabilityConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceObservabilityConfiguration_ObservabilityEnabled, &sServiceObservabilityConfiguration_ObservabilityConfigurationArn}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message}}
-var mServiceStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceStatus_CREATE_FAILED, &sServiceStatus_RUNNING, &sServiceStatus_DELETED, &sServiceStatus_DELETE_FAILED, &sServiceStatus_PAUSED, &sServiceStatus_OPERATION_IN_PROGRESS}}
-var mServiceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceSummary_ServiceName, &sServiceSummary_ServiceId, &sServiceSummary_ServiceArn, &sServiceSummary_ServiceUrl, &sServiceSummary_CreatedAt, &sServiceSummary_UpdatedAt, &sServiceSummary_Status}}
-var m_ServiceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceSummaryList_member}}
-var mSourceCodeVersion = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceCodeVersion_Type, &sSourceCodeVersion_Value}}
-var mSourceCodeVersionType = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceCodeVersionType_BRANCH}}
-var mSourceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceConfiguration_CodeRepository, &sSourceConfiguration_ImageRepository, &sSourceConfiguration_AutoDeploymentsEnabled, &sSourceConfiguration_AuthenticationConfiguration}}
-var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTraceConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTraceConfiguration_Vendor}}
-var mTracingVendor = smithy.SchemaMembers{List: []*smithy.Schema{&sTracingVendor_AWSXRAY}}
-var mVpcConnector = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcConnector_VpcConnectorName, &sVpcConnector_VpcConnectorArn, &sVpcConnector_VpcConnectorRevision, &sVpcConnector_Subnets, &sVpcConnector_SecurityGroups, &sVpcConnector_Status, &sVpcConnector_CreatedAt, &sVpcConnector_DeletedAt}}
-var m_VpcConnectors = smithy.SchemaMembers{List: []*smithy.Schema{&s_VpcConnectors_member}}
-var mVpcConnectorStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcConnectorStatus_ACTIVE, &sVpcConnectorStatus_INACTIVE}}
-var mVpcDNSTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcDNSTarget_VpcIngressConnectionArn, &sVpcDNSTarget_VpcId, &sVpcDNSTarget_DomainName}}
-var m_VpcDNSTargetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VpcDNSTargetList_member}}
-var mVpcIngressConnection = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcIngressConnection_VpcIngressConnectionArn, &sVpcIngressConnection_VpcIngressConnectionName, &sVpcIngressConnection_ServiceArn, &sVpcIngressConnection_Status, &sVpcIngressConnection_AccountId, &sVpcIngressConnection_DomainName, &sVpcIngressConnection_IngressVpcConfiguration, &sVpcIngressConnection_CreatedAt, &sVpcIngressConnection_DeletedAt}, Hash: &hVpcIngressConnection}
-var mVpcIngressConnectionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcIngressConnectionStatus_AVAILABLE, &sVpcIngressConnectionStatus_PENDING_CREATION, &sVpcIngressConnectionStatus_PENDING_UPDATE, &sVpcIngressConnectionStatus_PENDING_DELETION, &sVpcIngressConnectionStatus_FAILED_CREATION, &sVpcIngressConnectionStatus_FAILED_UPDATE, &sVpcIngressConnectionStatus_FAILED_DELETION, &sVpcIngressConnectionStatus_DELETED}}
-var mVpcIngressConnectionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sVpcIngressConnectionSummary_VpcIngressConnectionArn, &sVpcIngressConnectionSummary_ServiceArn}}
-var m_VpcIngressConnectionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VpcIngressConnectionSummaryList_member}}
-var mAssociateCustomDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateCustomDomainRequest_ServiceArn, &sAssociateCustomDomainRequest_DomainName, &sAssociateCustomDomainRequest_EnableWWWSubdomain}}
-var mAssociateCustomDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateCustomDomainResponse_DNSTarget, &sAssociateCustomDomainResponse_ServiceArn, &sAssociateCustomDomainResponse_CustomDomain, &sAssociateCustomDomainResponse_VpcDNSTargets}}
-var mCreateAutoScalingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAutoScalingConfigurationRequest_AutoScalingConfigurationName, &sCreateAutoScalingConfigurationRequest_MaxConcurrency, &sCreateAutoScalingConfigurationRequest_MinSize, &sCreateAutoScalingConfigurationRequest_MaxSize, &sCreateAutoScalingConfigurationRequest_Tags}}
-var mCreateAutoScalingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAutoScalingConfigurationResponse_AutoScalingConfiguration}}
-var mCreateConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConnectionRequest_ConnectionName, &sCreateConnectionRequest_ProviderType, &sCreateConnectionRequest_Tags}}
-var mCreateConnectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateConnectionResponse_Connection}}
-var mCreateObservabilityConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateObservabilityConfigurationRequest_ObservabilityConfigurationName, &sCreateObservabilityConfigurationRequest_TraceConfiguration, &sCreateObservabilityConfigurationRequest_Tags}}
-var mCreateObservabilityConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateObservabilityConfigurationResponse_ObservabilityConfiguration}}
-var mCreateServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceRequest_ServiceName, &sCreateServiceRequest_SourceConfiguration, &sCreateServiceRequest_InstanceConfiguration, &sCreateServiceRequest_Tags, &sCreateServiceRequest_EncryptionConfiguration, &sCreateServiceRequest_HealthCheckConfiguration, &sCreateServiceRequest_AutoScalingConfigurationArn, &sCreateServiceRequest_NetworkConfiguration, &sCreateServiceRequest_ObservabilityConfiguration}, Hash: &hCreateServiceRequest}
-var mCreateServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateServiceResponse_Service, &sCreateServiceResponse_OperationId}}
-var mCreateVpcConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVpcConnectorRequest_VpcConnectorName, &sCreateVpcConnectorRequest_Subnets, &sCreateVpcConnectorRequest_SecurityGroups, &sCreateVpcConnectorRequest_Tags}}
-var mCreateVpcConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVpcConnectorResponse_VpcConnector}}
-var mCreateVpcIngressConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVpcIngressConnectionRequest_ServiceArn, &sCreateVpcIngressConnectionRequest_VpcIngressConnectionName, &sCreateVpcIngressConnectionRequest_IngressVpcConfiguration, &sCreateVpcIngressConnectionRequest_Tags}}
-var mCreateVpcIngressConnectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVpcIngressConnectionResponse_VpcIngressConnection}}
-var mDeleteAutoScalingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAutoScalingConfigurationRequest_AutoScalingConfigurationArn, &sDeleteAutoScalingConfigurationRequest_DeleteAllRevisions}}
-var mDeleteAutoScalingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAutoScalingConfigurationResponse_AutoScalingConfiguration}}
-var mDeleteConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConnectionRequest_ConnectionArn}}
-var mDeleteConnectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteConnectionResponse_Connection}}
-var mDeleteObservabilityConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteObservabilityConfigurationRequest_ObservabilityConfigurationArn}}
-var mDeleteObservabilityConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteObservabilityConfigurationResponse_ObservabilityConfiguration}}
-var mDeleteServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceRequest_ServiceArn}}
-var mDeleteServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteServiceResponse_Service, &sDeleteServiceResponse_OperationId}}
-var mDeleteVpcConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVpcConnectorRequest_VpcConnectorArn}}
-var mDeleteVpcConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVpcConnectorResponse_VpcConnector}}
-var mDeleteVpcIngressConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVpcIngressConnectionRequest_VpcIngressConnectionArn}}
-var mDeleteVpcIngressConnectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVpcIngressConnectionResponse_VpcIngressConnection}}
-var mDescribeAutoScalingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAutoScalingConfigurationRequest_AutoScalingConfigurationArn}}
-var mDescribeAutoScalingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAutoScalingConfigurationResponse_AutoScalingConfiguration}}
-var mDescribeCustomDomainsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCustomDomainsRequest_ServiceArn, &sDescribeCustomDomainsRequest_NextToken, &sDescribeCustomDomainsRequest_MaxResults}}
-var mDescribeCustomDomainsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeCustomDomainsResponse_DNSTarget, &sDescribeCustomDomainsResponse_ServiceArn, &sDescribeCustomDomainsResponse_CustomDomains, &sDescribeCustomDomainsResponse_VpcDNSTargets, &sDescribeCustomDomainsResponse_NextToken}}
-var mDescribeObservabilityConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeObservabilityConfigurationRequest_ObservabilityConfigurationArn}}
-var mDescribeObservabilityConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeObservabilityConfigurationResponse_ObservabilityConfiguration}}
-var mDescribeServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeServiceRequest_ServiceArn}}
-var mDescribeServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeServiceResponse_Service}}
-var mDescribeVpcConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeVpcConnectorRequest_VpcConnectorArn}}
-var mDescribeVpcConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeVpcConnectorResponse_VpcConnector}}
-var mDescribeVpcIngressConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeVpcIngressConnectionRequest_VpcIngressConnectionArn}}
-var mDescribeVpcIngressConnectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeVpcIngressConnectionResponse_VpcIngressConnection}}
-var mDisassociateCustomDomainRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateCustomDomainRequest_ServiceArn, &sDisassociateCustomDomainRequest_DomainName}}
-var mDisassociateCustomDomainResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateCustomDomainResponse_DNSTarget, &sDisassociateCustomDomainResponse_ServiceArn, &sDisassociateCustomDomainResponse_CustomDomain, &sDisassociateCustomDomainResponse_VpcDNSTargets}}
-var mListAutoScalingConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAutoScalingConfigurationsRequest_AutoScalingConfigurationName, &sListAutoScalingConfigurationsRequest_LatestOnly, &sListAutoScalingConfigurationsRequest_MaxResults, &sListAutoScalingConfigurationsRequest_NextToken}}
-var mListAutoScalingConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAutoScalingConfigurationsResponse_AutoScalingConfigurationSummaryList, &sListAutoScalingConfigurationsResponse_NextToken}}
-var mListConnectionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListConnectionsRequest_ConnectionName, &sListConnectionsRequest_MaxResults, &sListConnectionsRequest_NextToken}}
-var mListConnectionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListConnectionsResponse_ConnectionSummaryList, &sListConnectionsResponse_NextToken}}
-var mListObservabilityConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListObservabilityConfigurationsRequest_ObservabilityConfigurationName, &sListObservabilityConfigurationsRequest_LatestOnly, &sListObservabilityConfigurationsRequest_MaxResults, &sListObservabilityConfigurationsRequest_NextToken}}
-var mListObservabilityConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListObservabilityConfigurationsResponse_ObservabilityConfigurationSummaryList, &sListObservabilityConfigurationsResponse_NextToken}}
-var mListOperationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOperationsRequest_ServiceArn, &sListOperationsRequest_NextToken, &sListOperationsRequest_MaxResults}}
-var mListOperationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOperationsResponse_OperationSummaryList, &sListOperationsResponse_NextToken}}
-var mListServicesForAutoScalingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesForAutoScalingConfigurationRequest_AutoScalingConfigurationArn, &sListServicesForAutoScalingConfigurationRequest_MaxResults, &sListServicesForAutoScalingConfigurationRequest_NextToken}}
-var mListServicesForAutoScalingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesForAutoScalingConfigurationResponse_ServiceArnList, &sListServicesForAutoScalingConfigurationResponse_NextToken}}
-var mListServicesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesRequest_NextToken, &sListServicesRequest_MaxResults}}
-var mListServicesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesResponse_ServiceSummaryList, &sListServicesResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mListVpcConnectorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListVpcConnectorsRequest_MaxResults, &sListVpcConnectorsRequest_NextToken}}
-var mListVpcConnectorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListVpcConnectorsResponse_VpcConnectors, &sListVpcConnectorsResponse_NextToken}}
-var mListVpcIngressConnectionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListVpcIngressConnectionsRequest_Filter, &sListVpcIngressConnectionsRequest_MaxResults, &sListVpcIngressConnectionsRequest_NextToken}}
-var mListVpcIngressConnectionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListVpcIngressConnectionsResponse_VpcIngressConnectionSummaryList, &sListVpcIngressConnectionsResponse_NextToken}}
-var mPauseServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPauseServiceRequest_ServiceArn}}
-var mPauseServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPauseServiceResponse_Service, &sPauseServiceResponse_OperationId}}
-var mResumeServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sResumeServiceRequest_ServiceArn}}
-var mResumeServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sResumeServiceResponse_Service, &sResumeServiceResponse_OperationId}}
-var mStartDeploymentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDeploymentRequest_ServiceArn}}
-var mStartDeploymentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDeploymentResponse_OperationId}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateDefaultAutoScalingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDefaultAutoScalingConfigurationRequest_AutoScalingConfigurationArn}}
-var mUpdateDefaultAutoScalingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateDefaultAutoScalingConfigurationResponse_AutoScalingConfiguration}}
-var mUpdateServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceRequest_ServiceArn, &sUpdateServiceRequest_SourceConfiguration, &sUpdateServiceRequest_InstanceConfiguration, &sUpdateServiceRequest_AutoScalingConfigurationArn, &sUpdateServiceRequest_HealthCheckConfiguration, &sUpdateServiceRequest_NetworkConfiguration, &sUpdateServiceRequest_ObservabilityConfiguration}}
-var mUpdateServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateServiceResponse_Service, &sUpdateServiceResponse_OperationId}}
-var mUpdateVpcIngressConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVpcIngressConnectionRequest_VpcIngressConnectionArn, &sUpdateVpcIngressConnectionRequest_IngressVpcConfiguration}}
-var mUpdateVpcIngressConnectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVpcIngressConnectionResponse_VpcIngressConnection}}
+var mmAxj = l(&sISz4, &sk8eI)
+var m6wqy = lh(&h6wqy, &s9Qw1, &sjy6F, &s43Ty, &sk3E1, &se0j4, &s5gbo, &s4jTQ, &so0O8, &sC140, &sdK14, &ssKou, &sGW5R)
+var muO9j = l(&sk8Jd, &sCZIQ)
+var m9JES = l(&sFpwp, &sGFob, &syHN0, &sWyqW, &svYN0, &sR8LL, &svzWm)
+var mQz76 = l(&stUO3)
+var mCWrH = l(&sKgJk, &sRybk, &sKgli, &sAMhc)
+var m1EL6 = l(&sZ1JM)
+var mVroY = l(&sYdqL, &sfxQ7, &sAMLF)
+var mwhAe = l(&sJko9, &sKjtC)
+var mwFVw = l(&soqNS, &stT8z, &skWST, &sFpnu, &ssy3U, &skxgQ)
+var mngdY = l(&sTKVR, &sWu2q, &s5kCi, &sROmq)
+var m00Sk = l(&siTAZ, &sQ9m8)
+var mjTBm = l(&sOrg4, &sRpwP, &so4ER, &ssHfi, &sKuSZ)
+var mKKyN = l(&sEbSr, &svS5G, &sJK5t, &s1Jfs)
+var mOh3w = l(&sEct0, &sEPtT, &sbLUC, &sVZMz, &s0SVG)
+var mcbVZ = l(&s7GzO)
+var mgOOP = l(&smEGb, &sEMHX, &slYlx, &sbfOm)
+var mayFT = l(&sux62, &s0Fhp, &sxJzS, &svFJo, &sym0v, &sVkwR, &sRjcE)
+var mX4aA = l(&s0R4R)
+var mj1JX = l(&sSZ2H, &sAEgh)
+var m2Zb6 = l(&sb7ub, &siHUM)
+var mNS4F = l(&seg3N)
+var m7QIs = l(&sbJaY, &s1p2d, &sRHRX, &ssBto, &seQyQ, &sKCVl)
+var mRHem = l(&szAzu, &s8WO1)
+var mxR3F = l(&sMezc, &suzrk, &sol74, &sgE1y)
+var maMgF = l(&s8QKM, &sa1NK, &smFqI)
+var mj0mw = l(&sqau8, &sN7AI)
+var mvRp2 = l(&sjIs4)
+var mankg = l(&sboqU, &su5hR)
+var myyPn = l(&s5jnY, &sixkn, &s1hem)
+var moRfl = l(&stzui)
+var mZR0K = l(&siqIo)
+var mkhQe = l(&sAFPu)
+var m13cx = l(&sl5bP, &sioLC)
+var mwAY2 = l(&saDGi, &shg8y)
+var mEyg1 = l(&sMyVd, &swQBS, &sJppy)
+var mT6g1 = l(&siOBj, &s8cGK, &s6FVm, &sDJxy, &smPmU, &s3h07, &sQzlz, &sYsKQ)
+var m0vwV = l(&syymY, &susmj)
+var myxNY = l(&sgjEO, &sujWF, &sTx86)
+var mhqIX = l(&shFaE)
+var mgMwI = l(&sDROp, &sBpfB, &sWwMP, &s0z0Y, &sFiR8, &s9ENu, &shDwN)
+var mGQoE = l(&s88iz, &sw1LU, &swAPv, &soJed, &stqHD, &szhwd, &suRne)
+var mXo4z = l(&sIoNP)
+var m4xjI = l(&sGboL, &s24Al, &sHx9o, &sXKFd, &szYIU, &sWKPp)
+var m0gw9 = l(&s7N2d, &sZO3w)
+var mvunP = l(&sYgrR)
+var mqmWL = lh(&hqmWL, &sAmea, &swMsl, &sP3dK, &sNM1r, &sctfh, &shZBB, &s0Dmy, &sP9zH, &silMI, &saqZE, &s9r4f, &sno6S, &sO5k3)
+var mugyB = l(&sMjDO, &sHIZa)
+var mdtEM = l(&sFdZM, &ss3Rs)
+var miqQT = lh(&hiqQT, &s99Sc, &sdNvL, &sa8NF, &szf2l, &seRVR, &sbec6, &sbt6z, &sbEpH, &sOeiB, &sdYHS, &s4SkK, &sjiku, &sElbo, &skFc7, &s56Z6)
+var mLDe5 = l(&sAKHV)
+var m3P5f = l(&sFd6Y, &skPRT)
+var m0a0b = l(&sCqnO)
+var mNPbh = l(&sDsYm, &srPfX, &spAbC, &sqDp9, &stNuM, &sRC83)
+var m2flm = l(&szt7i, &sP5Mc, &sWoHB, &sOR33, &sTHis, &sHp8b, &sgMUf)
+var mQBzM = l(&si4oi)
+var mFhGS = l(&snwvy, &smvMj)
+var mvoSh = l(&shErb)
+var mqn2n = l(&sfOJP, &sMXUg, &sHrTe, &sKxws)
+var m8AwC = l(&sC1Gl)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mUbrA = l(&sL6xa)
+var myrGp = l(&sVu72)
+var m9FDp = l(&s36j8, &s4dey, &sVtAS, &sjuWC, &sjvVB, &s3G5Z, &sdixy, &sT3Lq)
+var mz0Qw = l(&s65IE)
+var mk9df = l(&sTXN7, &sVLRR)
+var moygl = l(&sAWi7, &s1j3w, &skTsL)
+var m02Ko = l(&szMlo)
+var mXxgQ = lh(&hXxgQ, &sOKBC, &sotcF, &slr0O, &sppcB, &s0m1E, &sO9pC, &sg72r, &sqKO5, &sW5Da)
+var mPNy8 = l(&sxOAo, &sorZN, &sW9nc, &s5TRd, &s8m4u, &sobQY, &sdBJy, &s2MLp)
+var mHohM = l(&sZq56, &sP50e)
+var m57ES = l(&seFMr)
+var mm10i = l(&suq5l, &s2fBH, &shsFf)
+var m8tpZ = l(&sB7UJ, &s3uwu, &sB2ry, &sBxXw)
+var mFSdj = l(&s9mnG, &s3oM7, &sdCle, &scaAY, &snL2X)
+var mc8cO = l(&slv0r)
+var mSPe5 = l(&sPhzr, &sqQF5, &sHdnD)
+var mMAsX = l(&sGIlO)
+var mGasO = l(&sAcqK, &sFdyq, &sbOv0)
+var mHfB2 = l(&srB7z)
+var m9JLo = lh(&h9JLo, &suYSm, &st0et, &sOuXI, &shR2m, &sh86b, &sKfSx, &sjBxG, &ssNvM, &sLoC4)
+var myRc0 = l(&stETZ, &sCr1c)
+var mEWav = l(&sG2aN, &sF1Fl, &sLlsZ, &sCnym)
+var mD9P2 = l(&sc4mY)
+var mfl2y = l(&s8VG2, &svT2j, &suWJv, &sNoNt)
+var mF16n = l(&sryhK)
+var mIHjM = l(&s14fa, &sxjrP)
+var mV2ZY = l(&sahyE)
+var mVqCG = l(&seSqM)
+var myGD7 = l(&scRyr)
+var miI5N = l(&stSzQ)
+var m9xLy = l(&sd7W4)
+var mI9Ux = l(&sWCBz)
+var mFIv1 = l(&sVTYG, &s4Win)
+var mElbU = l(&s4SUP)
+var m4ge9 = l(&sc7Qh)
+var mjyXP = l(&s9HNd)
+var m1ywu = l(&sIiS0)
+var m5OZd = l(&sCMKZ)
+var mHGe4 = l(&sBki3)
+var mIaB1 = l(&siklz, &s3EZz, &smwV0)
+var mEVun = l(&sOkBi, &suxVM, &sggQM, &sTOnk, &slFzM)
+var mE5mU = l(&sHNUH)
+var md66O = l(&sN7XP)
+var md4l9 = l(&sfx95)
+var moWsA = l(&sEftk)
+var mMR0O = l(&sEqKf)
+var mHkk0 = l(&sOpLw)
+var mnILJ = l(&s9QfB)
+var mfAop = l(&sa5tq)
+var mskol = l(&sZCCS, &sOT9L)
+var mgu0h = l(&sRMGU, &ssrLh, &srXrH, &scfvz)
+var mOlj4 = l(&scuRC, &sucXA, &s59PG, &sdRhj)
+var mDARW = l(&sjfVb, &soVTy)
+var m6NeS = l(&sYuRd, &sOs9S, &sbfVY)
+var moxIh = l(&si8LE, &svBjN)
+var mvVQP = l(&sxb2B, &sbkZO, &snuvR, &s0cR2)
+var mwest = l(&sXxV2, &sVu3U)
+var mv7l7 = l(&swCW6, &sk71n, &szIqF)
+var m0ZbZ = l(&sAY2Z, &sgabN)
+var mofsM = l(&smTSR, &s5DUQ, &sxeYA)
+var mf4eV = l(&sBSgL, &sIY0i)
+var m6Jrf = l(&sgfaI, &sTaD5)
+var mhHbt = l(&sKlnl, &sFC8d)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var m7gGa = l(&szMel, &stw8h)
+var mDaxX = l(&sNRvw, &sLAlD)
+var mArRU = l(&siPpa, &sfA3N, &sCWGf)
+var mh00T = l(&sF6f9, &sj0GI)
+var mb58P = l(&sjtmF)
+var muLx4 = l(&sivnL, &s1AF5)
+var mmlAy = l(&sEf1j)
+var mBYe0 = l(&swygO, &sL3Lt)
+var mzzOK = l(&soyze)
+var mm3Fa = l(&sYC1W)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var m6MAe = l(&sWVYe)
+var mR4nz = l(&snP7J)
+var mk6CU = l(&sCBmF, &szOjH, &sqUNW, &s2TLv, &srBbX, &scBjS, &sFIa8)
+var mxEyB = l(&sPcQg, &sXAXr)
+var mbBKb = l(&sKyfE, &sDeqE)
+var mlJ0H = l(&saFU3)
 
-var hAutoScalingConfiguration = smithy.MemberHash{Seed: 5, Slots: []uint16{
+var h6wqy = smithy.MemberHash{Seed: 5, Slots: []uint16{
 	0, 0, 0, 4, 0, 0, 6, 0, 0, 3, 0, 5, 0, 1, 0, 11, 0, 10, 7, 0, 2, 8, 12, 0,
 	0, 0, 0, 0, 0, 0, 0, 9,
 }}
-var hRuntime = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hqmWL = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 0, 0, 0, 1, 6, 0, 10, 0, 9, 12, 7, 0, 0, 0, 0, 0, 0, 5, 11, 0, 0, 13, 2,
 	4, 0, 0, 8, 3, 0, 0, 0,
 }}
-var hService = smithy.MemberHash{Seed: 49, Slots: []uint16{
+var hiqQT = smithy.MemberHash{Seed: 49, Slots: []uint16{
 	0, 0, 0, 6, 0, 9, 14, 0, 0, 0, 11, 2, 0, 0, 3, 15, 0, 12, 0, 10, 0, 0, 1, 8,
 	0, 0, 7, 0, 4, 5, 0, 13,
 }}
-var hVpcIngressConnection = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hXxgQ = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 8, 0, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7,
 	9, 5, 0, 0, 3, 4, 0, 6,
 }}
-var hCreateServiceRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h9JLo = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 4, 7, 0, 0, 0, 0, 1, 0, 2, 9, 0, 0, 5, 6, 0, 0, 0, 3, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 8, 0, 0,
 }}
 
-var sAssociateCustomDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateCustomDomain, Type: smithy.ShapeTypeOperation, Ext: &eAssociateCustomDomain})
-var sCreateAutoScalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAutoScalingConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eCreateAutoScalingConfiguration})
-var sCreateConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConnection, Type: smithy.ShapeTypeOperation, Ext: &eCreateConnection})
-var sCreateObservabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateObservabilityConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eCreateObservabilityConfiguration})
-var sCreateService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateService, Type: smithy.ShapeTypeOperation, Ext: &eCreateService})
-var sCreateVpcConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVpcConnector, Type: smithy.ShapeTypeOperation, Ext: &eCreateVpcConnector})
-var sCreateVpcIngressConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVpcIngressConnection, Type: smithy.ShapeTypeOperation, Ext: &eCreateVpcIngressConnection})
-var sDeleteAutoScalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAutoScalingConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAutoScalingConfiguration})
-var sDeleteConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnection, Type: smithy.ShapeTypeOperation, Ext: &eDeleteConnection})
-var sDeleteObservabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteObservabilityConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDeleteObservabilityConfiguration})
-var sDeleteService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteService, Type: smithy.ShapeTypeOperation, Ext: &eDeleteService})
-var sDeleteVpcConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVpcConnector, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVpcConnector})
-var sDeleteVpcIngressConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVpcIngressConnection, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVpcIngressConnection})
-var sDescribeAutoScalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAutoScalingConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAutoScalingConfiguration})
-var sDescribeCustomDomains = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCustomDomains, Type: smithy.ShapeTypeOperation, Ext: &eDescribeCustomDomains})
-var sDescribeObservabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeObservabilityConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eDescribeObservabilityConfiguration})
-var sDescribeService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeService, Type: smithy.ShapeTypeOperation, Ext: &eDescribeService})
-var sDescribeVpcConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVpcConnector, Type: smithy.ShapeTypeOperation, Ext: &eDescribeVpcConnector})
-var sDescribeVpcIngressConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVpcIngressConnection, Type: smithy.ShapeTypeOperation, Ext: &eDescribeVpcIngressConnection})
-var sDisassociateCustomDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateCustomDomain, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateCustomDomain})
-var sListAutoScalingConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAutoScalingConfigurations, Type: smithy.ShapeTypeOperation, Ext: &eListAutoScalingConfigurations})
-var sListConnections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConnections, Type: smithy.ShapeTypeOperation, Ext: &eListConnections})
-var sListObservabilityConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObservabilityConfigurations, Type: smithy.ShapeTypeOperation, Ext: &eListObservabilityConfigurations})
-var sListOperations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOperations, Type: smithy.ShapeTypeOperation, Ext: &eListOperations})
-var sListServices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServices, Type: smithy.ShapeTypeOperation, Ext: &eListServices})
-var sListServicesForAutoScalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesForAutoScalingConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eListServicesForAutoScalingConfiguration})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListVpcConnectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVpcConnectors, Type: smithy.ShapeTypeOperation, Ext: &eListVpcConnectors})
-var sListVpcIngressConnections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVpcIngressConnections, Type: smithy.ShapeTypeOperation, Ext: &eListVpcIngressConnections})
-var sPauseService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPauseService, Type: smithy.ShapeTypeOperation, Ext: &ePauseService})
-var sResumeService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResumeService, Type: smithy.ShapeTypeOperation, Ext: &eResumeService})
-var sStartDeployment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeployment, Type: smithy.ShapeTypeOperation, Ext: &eStartDeployment})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateDefaultAutoScalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDefaultAutoScalingConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDefaultAutoScalingConfiguration})
-var sUpdateService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateService, Type: smithy.ShapeTypeOperation, Ext: &eUpdateService})
-var sUpdateVpcIngressConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVpcIngressConnection, Type: smithy.ShapeTypeOperation, Ext: &eUpdateVpcIngressConnection})
-var s_AppRunner = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppRunner, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_AppRunner})
-var s_AppRunnerResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &e_AppRunnerResourceArn})
-var s_ASConfigMaxConcurrency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ASConfigMaxConcurrency, Type: smithy.ShapeTypeInteger, Ext: &e_ASConfigMaxConcurrency})
-var s_ASConfigMaxSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ASConfigMaxSize, Type: smithy.ShapeTypeInteger, Ext: &e_ASConfigMaxSize})
-var s_ASConfigMinSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ASConfigMinSize, Type: smithy.ShapeTypeInteger, Ext: &e_ASConfigMinSize})
-var sAuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAuthenticationConfiguration, Members: &mAuthenticationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAuthenticationConfiguration})
-var sAuthenticationConfiguration_ConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eAuthenticationConfiguration_ConnectionArn})
-var sAuthenticationConfiguration_AccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccessRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eAuthenticationConfiguration_AccessRoleArn})
-var sAutoScalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoScalingConfiguration, Members: &mAutoScalingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingConfiguration})
-var sAutoScalingConfiguration_AutoScalingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eAutoScalingConfiguration_AutoScalingConfigurationArn})
-var sAutoScalingConfiguration_AutoScalingConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationName", ID: &i_AutoScalingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eAutoScalingConfiguration_AutoScalingConfigurationName})
-var sAutoScalingConfiguration_AutoScalingConfigurationRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationRevision", ID: &i_AutoScalingConfigurationRevision, Type: smithy.ShapeTypeInteger, Ext: &eAutoScalingConfiguration_AutoScalingConfigurationRevision})
-var sAutoScalingConfiguration_Latest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Latest", ID: &i_Latest, Type: smithy.ShapeTypeBoolean, Ext: &eAutoScalingConfiguration_Latest})
-var sAutoScalingConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAutoScalingConfigurationStatus, Members: &mAutoScalingConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAutoScalingConfiguration_Status})
-var sAutoScalingConfiguration_MaxConcurrency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxConcurrency", ID: &i_MaxConcurrency, Type: smithy.ShapeTypeInteger, Ext: &eAutoScalingConfiguration_MaxConcurrency})
-var sAutoScalingConfiguration_MinSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinSize", ID: &i_MinSize, Type: smithy.ShapeTypeInteger, Ext: &eAutoScalingConfiguration_MinSize})
-var sAutoScalingConfiguration_MaxSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxSize", ID: &i_MaxSize, Type: smithy.ShapeTypeInteger, Ext: &eAutoScalingConfiguration_MaxSize})
-var sAutoScalingConfiguration_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAutoScalingConfiguration_CreatedAt})
-var sAutoScalingConfiguration_DeletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAutoScalingConfiguration_DeletedAt})
-var sAutoScalingConfiguration_HasAssociatedService = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasAssociatedService", ID: &i_HasAssociatedService, Type: smithy.ShapeTypeBoolean, Ext: &eAutoScalingConfiguration_HasAssociatedService})
-var sAutoScalingConfiguration_IsDefault = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsDefault", ID: &i_IsDefault, Type: smithy.ShapeTypeBoolean, Ext: &eAutoScalingConfiguration_IsDefault})
-var s_AutoScalingConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoScalingConfigurationName, Type: smithy.ShapeTypeString, Ext: &e_AutoScalingConfigurationName})
-var s_AutoScalingConfigurationRevision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoScalingConfigurationRevision, Type: smithy.ShapeTypeInteger, Ext: &e_AutoScalingConfigurationRevision})
-var sAutoScalingConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoScalingConfigurationStatus, Members: &mAutoScalingConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAutoScalingConfigurationStatus})
-var sAutoScalingConfigurationStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingConfigurationStatus_ACTIVE})
-var sAutoScalingConfigurationStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingConfigurationStatus_INACTIVE})
-var sAutoScalingConfigurationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoScalingConfigurationSummary, Members: &mAutoScalingConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &eAutoScalingConfigurationSummary})
-var sAutoScalingConfigurationSummary_AutoScalingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eAutoScalingConfigurationSummary_AutoScalingConfigurationArn})
-var sAutoScalingConfigurationSummary_AutoScalingConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationName", ID: &i_AutoScalingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eAutoScalingConfigurationSummary_AutoScalingConfigurationName})
-var sAutoScalingConfigurationSummary_AutoScalingConfigurationRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationRevision", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eAutoScalingConfigurationSummary_AutoScalingConfigurationRevision})
-var sAutoScalingConfigurationSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAutoScalingConfigurationStatus, Members: &mAutoScalingConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAutoScalingConfigurationSummary_Status})
-var sAutoScalingConfigurationSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAutoScalingConfigurationSummary_CreatedAt})
-var sAutoScalingConfigurationSummary_HasAssociatedService = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HasAssociatedService", ID: &i_HasAssociatedService, Type: smithy.ShapeTypeBoolean, Ext: &eAutoScalingConfigurationSummary_HasAssociatedService})
-var sAutoScalingConfigurationSummary_IsDefault = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsDefault", ID: &i_IsDefault, Type: smithy.ShapeTypeBoolean, Ext: &eAutoScalingConfigurationSummary_IsDefault})
-var s_AutoScalingConfigurationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AutoScalingConfigurationSummaryList, Members: &m_AutoScalingConfigurationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_AutoScalingConfigurationSummaryList})
-var s_AutoScalingConfigurationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAutoScalingConfigurationSummary, Members: &mAutoScalingConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AutoScalingConfigurationSummaryList_member})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var s_BuildCommand = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BuildCommand, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_BuildCommand})
-var sCertificateValidationRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateValidationRecord, Members: &mCertificateValidationRecord, Type: smithy.ShapeTypeStructure, Ext: &eCertificateValidationRecord})
-var sCertificateValidationRecord_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCertificateValidationRecord_Name})
-var sCertificateValidationRecord_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCertificateValidationRecord_Type})
-var sCertificateValidationRecord_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCertificateValidationRecord_Value})
-var sCertificateValidationRecord_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCertificateValidationRecordStatus, Members: &mCertificateValidationRecordStatus, Type: smithy.ShapeTypeEnum, Ext: &eCertificateValidationRecord_Status})
-var s_CertificateValidationRecordList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CertificateValidationRecordList, Members: &m_CertificateValidationRecordList, Type: smithy.ShapeTypeList, Ext: &e_CertificateValidationRecordList})
-var s_CertificateValidationRecordList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCertificateValidationRecord, Members: &mCertificateValidationRecord, Type: smithy.ShapeTypeStructure, Ext: &e_CertificateValidationRecordList_member})
-var sCertificateValidationRecordStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCertificateValidationRecordStatus, Members: &mCertificateValidationRecordStatus, Type: smithy.ShapeTypeEnum, Ext: &eCertificateValidationRecordStatus})
-var sCertificateValidationRecordStatus_PENDING_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateValidationRecordStatus_PENDING_VALIDATION})
-var sCertificateValidationRecordStatus_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateValidationRecordStatus_SUCCESS})
-var sCertificateValidationRecordStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCertificateValidationRecordStatus_FAILED})
-var sCodeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeConfiguration, Members: &mCodeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCodeConfiguration})
-var sCodeConfiguration_ConfigurationSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConfigurationSource", ID: &iConfigurationSource, Members: &mConfigurationSource, Type: smithy.ShapeTypeEnum, Ext: &eCodeConfiguration_ConfigurationSource})
-var sCodeConfiguration_CodeConfigurationValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeConfigurationValues", ID: &iCodeConfigurationValues, Members: &mCodeConfigurationValues, Type: smithy.ShapeTypeStructure, Ext: &eCodeConfiguration_CodeConfigurationValues})
-var sCodeConfigurationValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeConfigurationValues, Members: &mCodeConfigurationValues, Type: smithy.ShapeTypeStructure, Ext: &eCodeConfigurationValues})
-var sCodeConfigurationValues_Runtime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Runtime", ID: &iRuntime, Members: &mRuntime, Type: smithy.ShapeTypeEnum, Ext: &eCodeConfigurationValues_Runtime})
-var sCodeConfigurationValues_BuildCommand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BuildCommand", ID: &i_BuildCommand, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCodeConfigurationValues_BuildCommand})
-var sCodeConfigurationValues_StartCommand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartCommand", ID: &i_StartCommand, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCodeConfigurationValues_StartCommand})
-var sCodeConfigurationValues_Port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Port", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCodeConfigurationValues_Port})
-var sCodeConfigurationValues_RuntimeEnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeEnvironmentVariables", ID: &i_RuntimeEnvironmentVariables, Members: &m_RuntimeEnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eCodeConfigurationValues_RuntimeEnvironmentVariables})
-var sCodeConfigurationValues_RuntimeEnvironmentSecrets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeEnvironmentSecrets", ID: &i_RuntimeEnvironmentSecrets, Members: &m_RuntimeEnvironmentSecrets, Type: smithy.ShapeTypeMap, Ext: &eCodeConfigurationValues_RuntimeEnvironmentSecrets})
-var sCodeRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCodeRepository, Members: &mCodeRepository, Type: smithy.ShapeTypeStructure, Ext: &eCodeRepository})
-var sCodeRepository_RepositoryUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RepositoryUrl", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCodeRepository_RepositoryUrl})
-var sCodeRepository_SourceCodeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceCodeVersion", ID: &iSourceCodeVersion, Members: &mSourceCodeVersion, Type: smithy.ShapeTypeStructure, Ext: &eCodeRepository_SourceCodeVersion})
-var sCodeRepository_CodeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeConfiguration", ID: &iCodeConfiguration, Members: &mCodeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCodeRepository_CodeConfiguration})
-var sCodeRepository_SourceDirectory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceDirectory", ID: &i_SourceDirectory, Type: smithy.ShapeTypeString, Ext: &eCodeRepository_SourceDirectory})
-var sConfigurationSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConfigurationSource, Members: &mConfigurationSource, Type: smithy.ShapeTypeEnum, Ext: &eConfigurationSource})
-var sConfigurationSource_REPOSITORY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REPOSITORY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationSource_REPOSITORY})
-var sConfigurationSource_API = smithy.NewStaticSchema(smithy.StaticSchema{Member: "API", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConfigurationSource_API})
-var sConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnection, Members: &mConnection, Type: smithy.ShapeTypeStructure, Ext: &eConnection})
-var sConnection_ConnectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionName", ID: &i_ConnectionName, Type: smithy.ShapeTypeString, Ext: &eConnection_ConnectionName})
-var sConnection_ConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eConnection_ConnectionArn})
-var sConnection_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eConnection_ProviderType})
-var sConnection_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iConnectionStatus, Members: &mConnectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eConnection_Status})
-var sConnection_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eConnection_CreatedAt})
-var s_ConnectionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectionName, Type: smithy.ShapeTypeString, Ext: &e_ConnectionName})
-var sConnectionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionStatus, Members: &mConnectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eConnectionStatus})
-var sConnectionStatus_PENDING_HANDSHAKE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_HANDSHAKE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionStatus_PENDING_HANDSHAKE})
-var sConnectionStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionStatus_AVAILABLE})
-var sConnectionStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionStatus_ERROR})
-var sConnectionStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eConnectionStatus_DELETED})
-var sConnectionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConnectionSummary, Members: &mConnectionSummary, Type: smithy.ShapeTypeStructure, Ext: &eConnectionSummary})
-var sConnectionSummary_ConnectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionName", ID: &i_ConnectionName, Type: smithy.ShapeTypeString, Ext: &eConnectionSummary_ConnectionName})
-var sConnectionSummary_ConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eConnectionSummary_ConnectionArn})
-var sConnectionSummary_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eConnectionSummary_ProviderType})
-var sConnectionSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iConnectionStatus, Members: &mConnectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eConnectionSummary_Status})
-var sConnectionSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eConnectionSummary_CreatedAt})
-var s_ConnectionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConnectionSummaryList, Members: &m_ConnectionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ConnectionSummaryList})
-var s_ConnectionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iConnectionSummary, Members: &mConnectionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ConnectionSummaryList_member})
-var s_Cpu = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Cpu, Type: smithy.ShapeTypeString, Ext: &e_Cpu})
-var sCustomDomain = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomDomain, Members: &mCustomDomain, Type: smithy.ShapeTypeStructure, Ext: &eCustomDomain})
-var sCustomDomain_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eCustomDomain_DomainName})
-var sCustomDomain_EnableWWWSubdomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableWWWSubdomain", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCustomDomain_EnableWWWSubdomain})
-var sCustomDomain_CertificateValidationRecords = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CertificateValidationRecords", ID: &i_CertificateValidationRecordList, Members: &m_CertificateValidationRecordList, Type: smithy.ShapeTypeList, Ext: &eCustomDomain_CertificateValidationRecords})
-var sCustomDomain_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCustomDomainAssociationStatus, Members: &mCustomDomainAssociationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCustomDomain_Status})
-var sCustomDomainAssociationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomDomainAssociationStatus, Members: &mCustomDomainAssociationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCustomDomainAssociationStatus})
-var sCustomDomainAssociationStatus_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomDomainAssociationStatus_CREATING})
-var sCustomDomainAssociationStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomDomainAssociationStatus_CREATE_FAILED})
-var sCustomDomainAssociationStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomDomainAssociationStatus_ACTIVE})
-var sCustomDomainAssociationStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomDomainAssociationStatus_DELETING})
-var sCustomDomainAssociationStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomDomainAssociationStatus_DELETE_FAILED})
-var sCustomDomainAssociationStatus_PENDING_CERTIFICATE_DNS_VALIDATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CERTIFICATE_DNS_VALIDATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomDomainAssociationStatus_PENDING_CERTIFICATE_DNS_VALIDATION})
-var sCustomDomainAssociationStatus_BINDING_CERTIFICATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BINDING_CERTIFICATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomDomainAssociationStatus_BINDING_CERTIFICATE})
-var s_CustomDomainList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomDomainList, Members: &m_CustomDomainList, Type: smithy.ShapeTypeList, Ext: &e_CustomDomainList})
-var s_CustomDomainList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCustomDomain, Members: &mCustomDomain, Type: smithy.ShapeTypeStructure, Ext: &e_CustomDomainList_member})
-var s_CustomerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerAccountId, Type: smithy.ShapeTypeString, Ext: &e_CustomerAccountId})
-var s_DescribeCustomDomainsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescribeCustomDomainsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_DescribeCustomDomainsMaxResults})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var sEgressConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEgressConfiguration, Members: &mEgressConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEgressConfiguration})
-var sEgressConfiguration_EgressType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EgressType", ID: &iEgressType, Members: &mEgressType, Type: smithy.ShapeTypeEnum, Ext: &eEgressConfiguration_EgressType})
-var sEgressConfiguration_VpcConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConnectorArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eEgressConfiguration_VpcConnectorArn})
-var sEgressType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEgressType, Members: &mEgressType, Type: smithy.ShapeTypeEnum, Ext: &eEgressType})
-var sEgressType_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEgressType_DEFAULT})
-var sEgressType_VPC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEgressType_VPC})
-var sEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration})
-var sEncryptionConfiguration_KmsKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKey", ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfiguration_KmsKey})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_HasAssociatedService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HasAssociatedService, Type: smithy.ShapeTypeBoolean, Ext: &e_HasAssociatedService})
-var sHealthCheckConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthCheckConfiguration, Members: &mHealthCheckConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eHealthCheckConfiguration})
-var sHealthCheckConfiguration_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iHealthCheckProtocol, Members: &mHealthCheckProtocol, Type: smithy.ShapeTypeEnum, Ext: &eHealthCheckConfiguration_Protocol})
-var sHealthCheckConfiguration_Path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Path", ID: &i_HealthCheckPath, Type: smithy.ShapeTypeString, Ext: &eHealthCheckConfiguration_Path})
-var sHealthCheckConfiguration_Interval = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Interval", ID: &i_HealthCheckInterval, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheckConfiguration_Interval})
-var sHealthCheckConfiguration_Timeout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Timeout", ID: &i_HealthCheckTimeout, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheckConfiguration_Timeout})
-var sHealthCheckConfiguration_HealthyThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthyThreshold", ID: &i_HealthCheckHealthyThreshold, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheckConfiguration_HealthyThreshold})
-var sHealthCheckConfiguration_UnhealthyThreshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UnhealthyThreshold", ID: &i_HealthCheckUnhealthyThreshold, Type: smithy.ShapeTypeInteger, Ext: &eHealthCheckConfiguration_UnhealthyThreshold})
-var s_HealthCheckHealthyThreshold = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthCheckHealthyThreshold, Type: smithy.ShapeTypeInteger, Ext: &e_HealthCheckHealthyThreshold})
-var s_HealthCheckInterval = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthCheckInterval, Type: smithy.ShapeTypeInteger, Ext: &e_HealthCheckInterval})
-var s_HealthCheckPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthCheckPath, Type: smithy.ShapeTypeString, Ext: &e_HealthCheckPath})
-var sHealthCheckProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHealthCheckProtocol, Members: &mHealthCheckProtocol, Type: smithy.ShapeTypeEnum, Ext: &eHealthCheckProtocol})
-var sHealthCheckProtocol_TCP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TCP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthCheckProtocol_TCP})
-var sHealthCheckProtocol_HTTP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTTP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eHealthCheckProtocol_HTTP})
-var s_HealthCheckTimeout = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthCheckTimeout, Type: smithy.ShapeTypeInteger, Ext: &e_HealthCheckTimeout})
-var s_HealthCheckUnhealthyThreshold = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthCheckUnhealthyThreshold, Type: smithy.ShapeTypeInteger, Ext: &e_HealthCheckUnhealthyThreshold})
-var sImageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageConfiguration, Members: &mImageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eImageConfiguration})
-var sImageConfiguration_RuntimeEnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeEnvironmentVariables", ID: &i_RuntimeEnvironmentVariables, Members: &m_RuntimeEnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &eImageConfiguration_RuntimeEnvironmentVariables})
-var sImageConfiguration_StartCommand = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartCommand", ID: &i_StartCommand, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eImageConfiguration_StartCommand})
-var sImageConfiguration_Port = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Port", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eImageConfiguration_Port})
-var sImageConfiguration_RuntimeEnvironmentSecrets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeEnvironmentSecrets", ID: &i_RuntimeEnvironmentSecrets, Members: &m_RuntimeEnvironmentSecrets, Type: smithy.ShapeTypeMap, Ext: &eImageConfiguration_RuntimeEnvironmentSecrets})
-var s_ImageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ImageIdentifier})
-var sImageRepository = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageRepository, Members: &mImageRepository, Type: smithy.ShapeTypeStructure, Ext: &eImageRepository})
-var sImageRepository_ImageIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageIdentifier", ID: &i_ImageIdentifier, Type: smithy.ShapeTypeString, Ext: &eImageRepository_ImageIdentifier})
-var sImageRepository_ImageConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageConfiguration", ID: &iImageConfiguration, Members: &mImageConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eImageRepository_ImageConfiguration})
-var sImageRepository_ImageRepositoryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageRepositoryType", ID: &iImageRepositoryType, Members: &mImageRepositoryType, Type: smithy.ShapeTypeEnum, Ext: &eImageRepository_ImageRepositoryType})
-var sImageRepositoryType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageRepositoryType, Members: &mImageRepositoryType, Type: smithy.ShapeTypeEnum, Ext: &eImageRepositoryType})
-var sImageRepositoryType_ECR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageRepositoryType_ECR})
-var sImageRepositoryType_ECR_PUBLIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ECR_PUBLIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageRepositoryType_ECR_PUBLIC})
-var sIngressConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressConfiguration, Members: &mIngressConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngressConfiguration})
-var sIngressConfiguration_IsPubliclyAccessible = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsPubliclyAccessible", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eIngressConfiguration_IsPubliclyAccessible})
-var sIngressVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIngressVpcConfiguration, Members: &mIngressVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eIngressVpcConfiguration})
-var sIngressVpcConfiguration_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIngressVpcConfiguration_VpcId})
-var sIngressVpcConfiguration_VpcEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcEndpointId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIngressVpcConfiguration_VpcEndpointId})
-var sInstanceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceConfiguration, Members: &mInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInstanceConfiguration})
-var sInstanceConfiguration_Cpu = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Cpu", ID: &i_Cpu, Type: smithy.ShapeTypeString, Ext: &eInstanceConfiguration_Cpu})
-var sInstanceConfiguration_Memory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Memory", ID: &i_Memory, Type: smithy.ShapeTypeString, Ext: &eInstanceConfiguration_Memory})
-var sInstanceConfiguration_InstanceRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eInstanceConfiguration_InstanceRoleArn})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalServiceErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServiceErrorException, Members: &mInternalServiceErrorException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalServiceErrorException})
-var sInternalServiceErrorException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServiceErrorException_Message})
-var sInvalidRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidRequestException, Members: &mInvalidRequestException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInvalidRequestException})
-var sInvalidRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidRequestException_Message})
-var sInvalidStateException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidStateException, Members: &mInvalidStateException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eInvalidStateException})
-var sInvalidStateException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidStateException_Message})
-var sIpAddressType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIpAddressType, Members: &mIpAddressType, Type: smithy.ShapeTypeEnum, Ext: &eIpAddressType})
-var sIpAddressType_IPV4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPV4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpAddressType_IPV4})
-var sIpAddressType_DUAL_STACK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DUAL_STACK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIpAddressType_DUAL_STACK})
-var s_IsDefault = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IsDefault, Type: smithy.ShapeTypeBoolean, Ext: &e_IsDefault})
-var s_KmsKeyArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyArn, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyArn})
-var s_Latest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Latest, Type: smithy.ShapeTypeBoolean, Ext: &e_Latest})
-var s_ListOperationsMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ListOperationsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ListOperationsMaxResults})
-var sListVpcIngressConnectionsFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVpcIngressConnectionsFilter, Members: &mListVpcIngressConnectionsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListVpcIngressConnectionsFilter})
-var sListVpcIngressConnectionsFilter_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eListVpcIngressConnectionsFilter_ServiceArn})
-var sListVpcIngressConnectionsFilter_VpcEndpointId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcEndpointId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListVpcIngressConnectionsFilter_VpcEndpointId})
-var s_MaxConcurrency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxConcurrency, Type: smithy.ShapeTypeInteger, Ext: &e_MaxConcurrency})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MaxSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxSize, Type: smithy.ShapeTypeInteger, Ext: &e_MaxSize})
-var s_Memory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Memory, Type: smithy.ShapeTypeString, Ext: &e_Memory})
-var s_MinSize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MinSize, Type: smithy.ShapeTypeInteger, Ext: &e_MinSize})
-var sNetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConfiguration})
-var sNetworkConfiguration_EgressConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EgressConfiguration", ID: &iEgressConfiguration, Members: &mEgressConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConfiguration_EgressConfiguration})
-var sNetworkConfiguration_IngressConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressConfiguration", ID: &iIngressConfiguration, Members: &mIngressConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConfiguration_IngressConfiguration})
-var sNetworkConfiguration_IpAddressType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpAddressType", ID: &iIpAddressType, Members: &mIpAddressType, Type: smithy.ShapeTypeEnum, Ext: &eNetworkConfiguration_IpAddressType})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NullableBoolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &e_NullableBoolean})
-var sObservabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObservabilityConfiguration, Members: &mObservabilityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eObservabilityConfiguration})
-var sObservabilityConfiguration_ObservabilityConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eObservabilityConfiguration_ObservabilityConfigurationArn})
-var sObservabilityConfiguration_ObservabilityConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfigurationName", ID: &i_ObservabilityConfigurationName, Type: smithy.ShapeTypeString, Ext: &eObservabilityConfiguration_ObservabilityConfigurationName})
-var sObservabilityConfiguration_TraceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TraceConfiguration", ID: &iTraceConfiguration, Members: &mTraceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eObservabilityConfiguration_TraceConfiguration})
-var sObservabilityConfiguration_ObservabilityConfigurationRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfigurationRevision", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eObservabilityConfiguration_ObservabilityConfigurationRevision})
-var sObservabilityConfiguration_Latest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Latest", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eObservabilityConfiguration_Latest})
-var sObservabilityConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iObservabilityConfigurationStatus, Members: &mObservabilityConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eObservabilityConfiguration_Status})
-var sObservabilityConfiguration_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eObservabilityConfiguration_CreatedAt})
-var sObservabilityConfiguration_DeletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eObservabilityConfiguration_DeletedAt})
-var s_ObservabilityConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObservabilityConfigurationName, Type: smithy.ShapeTypeString, Ext: &e_ObservabilityConfigurationName})
-var sObservabilityConfigurationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObservabilityConfigurationStatus, Members: &mObservabilityConfigurationStatus, Type: smithy.ShapeTypeEnum, Ext: &eObservabilityConfigurationStatus})
-var sObservabilityConfigurationStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObservabilityConfigurationStatus_ACTIVE})
-var sObservabilityConfigurationStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eObservabilityConfigurationStatus_INACTIVE})
-var sObservabilityConfigurationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iObservabilityConfigurationSummary, Members: &mObservabilityConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &eObservabilityConfigurationSummary})
-var sObservabilityConfigurationSummary_ObservabilityConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eObservabilityConfigurationSummary_ObservabilityConfigurationArn})
-var sObservabilityConfigurationSummary_ObservabilityConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfigurationName", ID: &i_ObservabilityConfigurationName, Type: smithy.ShapeTypeString, Ext: &eObservabilityConfigurationSummary_ObservabilityConfigurationName})
-var sObservabilityConfigurationSummary_ObservabilityConfigurationRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfigurationRevision", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eObservabilityConfigurationSummary_ObservabilityConfigurationRevision})
-var s_ObservabilityConfigurationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ObservabilityConfigurationSummaryList, Members: &m_ObservabilityConfigurationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ObservabilityConfigurationSummaryList})
-var s_ObservabilityConfigurationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iObservabilityConfigurationSummary, Members: &mObservabilityConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ObservabilityConfigurationSummaryList_member})
-var sOperationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationStatus, Members: &mOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eOperationStatus})
-var sOperationStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_PENDING})
-var sOperationStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_IN_PROGRESS})
-var sOperationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_FAILED})
-var sOperationStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_SUCCEEDED})
-var sOperationStatus_ROLLBACK_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROLLBACK_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_ROLLBACK_IN_PROGRESS})
-var sOperationStatus_ROLLBACK_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROLLBACK_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_ROLLBACK_FAILED})
-var sOperationStatus_ROLLBACK_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROLLBACK_SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationStatus_ROLLBACK_SUCCEEDED})
-var sOperationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationSummary, Members: &mOperationSummary, Type: smithy.ShapeTypeStructure, Ext: &eOperationSummary})
-var sOperationSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eOperationSummary_Id})
-var sOperationSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iOperationType, Members: &mOperationType, Type: smithy.ShapeTypeEnum, Ext: &eOperationSummary_Type})
-var sOperationSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iOperationStatus, Members: &mOperationStatus, Type: smithy.ShapeTypeEnum, Ext: &eOperationSummary_Status})
-var sOperationSummary_TargetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eOperationSummary_TargetArn})
-var sOperationSummary_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOperationSummary_StartedAt})
-var sOperationSummary_EndedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOperationSummary_EndedAt})
-var sOperationSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eOperationSummary_UpdatedAt})
-var s_OperationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationSummaryList, Members: &m_OperationSummaryList, Type: smithy.ShapeTypeList, Ext: &e_OperationSummaryList})
-var s_OperationSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOperationSummary, Members: &mOperationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_OperationSummaryList_member})
-var sOperationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOperationType, Members: &mOperationType, Type: smithy.ShapeTypeEnum, Ext: &eOperationType})
-var sOperationType_START_DEPLOYMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_DEPLOYMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_START_DEPLOYMENT})
-var sOperationType_CREATE_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_CREATE_SERVICE})
-var sOperationType_PAUSE_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAUSE_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_PAUSE_SERVICE})
-var sOperationType_RESUME_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESUME_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_RESUME_SERVICE})
-var sOperationType_DELETE_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_DELETE_SERVICE})
-var sOperationType_UPDATE_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATE_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOperationType_UPDATE_SERVICE})
-var sProviderType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eProviderType})
-var sProviderType_GITHUB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GITHUB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderType_GITHUB})
-var sProviderType_BITBUCKET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BITBUCKET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProviderType_BITBUCKET})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var sRuntime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntime, Members: &mRuntime, Type: smithy.ShapeTypeEnum, Ext: &eRuntime})
-var sRuntime_PYTHON_3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PYTHON_3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_PYTHON_3})
-var sRuntime_NODEJS_12 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NODEJS_12", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_NODEJS_12})
-var sRuntime_NODEJS_14 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NODEJS_14", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_NODEJS_14})
-var sRuntime_CORRETTO_8 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CORRETTO_8", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_CORRETTO_8})
-var sRuntime_CORRETTO_11 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CORRETTO_11", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_CORRETTO_11})
-var sRuntime_NODEJS_16 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NODEJS_16", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_NODEJS_16})
-var sRuntime_GO_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GO_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_GO_1})
-var sRuntime_DOTNET_6 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOTNET_6", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_DOTNET_6})
-var sRuntime_PHP_81 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHP_81", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_PHP_81})
-var sRuntime_RUBY_31 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUBY_31", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_RUBY_31})
-var sRuntime_PYTHON_311 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PYTHON_311", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_PYTHON_311})
-var sRuntime_NODEJS_18 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NODEJS_18", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_NODEJS_18})
-var sRuntime_NODEJS_22 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NODEJS_22", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntime_NODEJS_22})
-var s_RuntimeEnvironmentSecrets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeEnvironmentSecrets, Members: &m_RuntimeEnvironmentSecrets, Type: smithy.ShapeTypeMap, Ext: &e_RuntimeEnvironmentSecrets})
-var s_RuntimeEnvironmentSecrets_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_RuntimeEnvironmentSecretsName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_RuntimeEnvironmentSecrets_key})
-var s_RuntimeEnvironmentSecrets_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_RuntimeEnvironmentSecretsValue, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_RuntimeEnvironmentSecrets_value})
-var s_RuntimeEnvironmentSecretsName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeEnvironmentSecretsName, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_RuntimeEnvironmentSecretsName})
-var s_RuntimeEnvironmentSecretsValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeEnvironmentSecretsValue, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_RuntimeEnvironmentSecretsValue})
-var s_RuntimeEnvironmentVariables = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeEnvironmentVariables, Members: &m_RuntimeEnvironmentVariables, Type: smithy.ShapeTypeMap, Ext: &e_RuntimeEnvironmentVariables})
-var s_RuntimeEnvironmentVariables_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_RuntimeEnvironmentVariablesKey, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_RuntimeEnvironmentVariables_key})
-var s_RuntimeEnvironmentVariables_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_RuntimeEnvironmentVariablesValue, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_RuntimeEnvironmentVariables_value})
-var s_RuntimeEnvironmentVariablesKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeEnvironmentVariablesKey, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_RuntimeEnvironmentVariablesKey})
-var s_RuntimeEnvironmentVariablesValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeEnvironmentVariablesValue, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_RuntimeEnvironmentVariablesValue})
-var sService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eService})
-var sService_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eService_ServiceName})
-var sService_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &eService_ServiceId})
-var sService_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eService_ServiceArn})
-var sService_ServiceUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceUrl", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eService_ServiceUrl})
-var sService_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eService_CreatedAt})
-var sService_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eService_UpdatedAt})
-var sService_DeletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eService_DeletedAt})
-var sService_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iServiceStatus, Members: &mServiceStatus, Type: smithy.ShapeTypeEnum, Ext: &eService_Status})
-var sService_SourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceConfiguration", ID: &iSourceConfiguration, Members: &mSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eService_SourceConfiguration})
-var sService_InstanceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceConfiguration", ID: &iInstanceConfiguration, Members: &mInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eService_InstanceConfiguration})
-var sService_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eService_EncryptionConfiguration})
-var sService_HealthCheckConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckConfiguration", ID: &iHealthCheckConfiguration, Members: &mHealthCheckConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eService_HealthCheckConfiguration})
-var sService_AutoScalingConfigurationSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationSummary", ID: &iAutoScalingConfigurationSummary, Members: &mAutoScalingConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &eService_AutoScalingConfigurationSummary})
-var sService_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eService_NetworkConfiguration})
-var sService_ObservabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfiguration", ID: &iServiceObservabilityConfiguration, Members: &mServiceObservabilityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eService_ObservabilityConfiguration})
-var s_ServiceArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceArnList, Members: &m_ServiceArnList, Type: smithy.ShapeTypeList, Ext: &e_ServiceArnList})
-var s_ServiceArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ServiceArnList_member})
-var s_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &e_ServiceId})
-var s_ServiceMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_ServiceMaxResults})
-var s_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &e_ServiceName})
-var sServiceObservabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceObservabilityConfiguration, Members: &mServiceObservabilityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eServiceObservabilityConfiguration})
-var sServiceObservabilityConfiguration_ObservabilityEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityEnabled", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eServiceObservabilityConfiguration_ObservabilityEnabled})
-var sServiceObservabilityConfiguration_ObservabilityConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eServiceObservabilityConfiguration_ObservabilityConfigurationArn})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
-var sServiceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceStatus, Members: &mServiceStatus, Type: smithy.ShapeTypeEnum, Ext: &eServiceStatus})
-var sServiceStatus_CREATE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceStatus_CREATE_FAILED})
-var sServiceStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceStatus_RUNNING})
-var sServiceStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceStatus_DELETED})
-var sServiceStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceStatus_DELETE_FAILED})
-var sServiceStatus_PAUSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAUSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceStatus_PAUSED})
-var sServiceStatus_OPERATION_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPERATION_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceStatus_OPERATION_IN_PROGRESS})
-var sServiceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceSummary, Members: &mServiceSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceSummary})
-var sServiceSummary_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_ServiceName})
-var sServiceSummary_ServiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceId", ID: &i_ServiceId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_ServiceId})
-var sServiceSummary_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_ServiceArn})
-var sServiceSummary_ServiceUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceUrl", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_ServiceUrl})
-var sServiceSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceSummary_CreatedAt})
-var sServiceSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceSummary_UpdatedAt})
-var sServiceSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iServiceStatus, Members: &mServiceStatus, Type: smithy.ShapeTypeEnum, Ext: &eServiceSummary_Status})
-var s_ServiceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceSummaryList, Members: &m_ServiceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ServiceSummaryList})
-var s_ServiceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceSummary, Members: &mServiceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceSummaryList_member})
-var sSourceCodeVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceCodeVersion, Members: &mSourceCodeVersion, Type: smithy.ShapeTypeStructure, Ext: &eSourceCodeVersion})
-var sSourceCodeVersion_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iSourceCodeVersionType, Members: &mSourceCodeVersionType, Type: smithy.ShapeTypeEnum, Ext: &eSourceCodeVersion_Type})
-var sSourceCodeVersion_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSourceCodeVersion_Value})
-var sSourceCodeVersionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceCodeVersionType, Members: &mSourceCodeVersionType, Type: smithy.ShapeTypeEnum, Ext: &eSourceCodeVersionType})
-var sSourceCodeVersionType_BRANCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BRANCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSourceCodeVersionType_BRANCH})
-var sSourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSourceConfiguration, Members: &mSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSourceConfiguration})
-var sSourceConfiguration_CodeRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CodeRepository", ID: &iCodeRepository, Members: &mCodeRepository, Type: smithy.ShapeTypeStructure, Ext: &eSourceConfiguration_CodeRepository})
-var sSourceConfiguration_ImageRepository = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageRepository", ID: &iImageRepository, Members: &mImageRepository, Type: smithy.ShapeTypeStructure, Ext: &eSourceConfiguration_ImageRepository})
-var sSourceConfiguration_AutoDeploymentsEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoDeploymentsEnabled", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSourceConfiguration_AutoDeploymentsEnabled})
-var sSourceConfiguration_AuthenticationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthenticationConfiguration", ID: &iAuthenticationConfiguration, Members: &mAuthenticationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSourceConfiguration_AuthenticationConfiguration})
-var s_SourceDirectory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceDirectory, Type: smithy.ShapeTypeString, Ext: &e_SourceDirectory})
-var s_StartCommand = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StartCommand, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_StartCommand})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
-var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var sTraceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTraceConfiguration, Members: &mTraceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTraceConfiguration})
-var sTraceConfiguration_Vendor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Vendor", ID: &iTracingVendor, Members: &mTracingVendor, Type: smithy.ShapeTypeEnum, Ext: &eTraceConfiguration_Vendor})
-var sTracingVendor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTracingVendor, Members: &mTracingVendor, Type: smithy.ShapeTypeEnum, Ext: &eTracingVendor})
-var sTracingVendor_AWSXRAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWSXRAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTracingVendor_AWSXRAY})
-var s_UUID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &e_UUID})
-var sVpcConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcConnector, Members: &mVpcConnector, Type: smithy.ShapeTypeStructure, Ext: &eVpcConnector})
-var sVpcConnector_VpcConnectorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConnectorName", ID: &i_VpcConnectorName, Type: smithy.ShapeTypeString, Ext: &eVpcConnector_VpcConnectorName})
-var sVpcConnector_VpcConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConnectorArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eVpcConnector_VpcConnectorArn})
-var sVpcConnector_VpcConnectorRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConnectorRevision", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eVpcConnector_VpcConnectorRevision})
-var sVpcConnector_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subnets", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eVpcConnector_Subnets})
-var sVpcConnector_SecurityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroups", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eVpcConnector_SecurityGroups})
-var sVpcConnector_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iVpcConnectorStatus, Members: &mVpcConnectorStatus, Type: smithy.ShapeTypeEnum, Ext: &eVpcConnector_Status})
-var sVpcConnector_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eVpcConnector_CreatedAt})
-var sVpcConnector_DeletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eVpcConnector_DeletedAt})
-var s_VpcConnectorName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcConnectorName, Type: smithy.ShapeTypeString, Ext: &e_VpcConnectorName})
-var s_VpcConnectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcConnectors, Members: &m_VpcConnectors, Type: smithy.ShapeTypeList, Ext: &e_VpcConnectors})
-var s_VpcConnectors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVpcConnector, Members: &mVpcConnector, Type: smithy.ShapeTypeStructure, Ext: &e_VpcConnectors_member})
-var sVpcConnectorStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcConnectorStatus, Members: &mVpcConnectorStatus, Type: smithy.ShapeTypeEnum, Ext: &eVpcConnectorStatus})
-var sVpcConnectorStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVpcConnectorStatus_ACTIVE})
-var sVpcConnectorStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVpcConnectorStatus_INACTIVE})
-var sVpcDNSTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcDNSTarget, Members: &mVpcDNSTarget, Type: smithy.ShapeTypeStructure, Ext: &eVpcDNSTarget})
-var sVpcDNSTarget_VpcIngressConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnectionArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eVpcDNSTarget_VpcIngressConnectionArn})
-var sVpcDNSTarget_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eVpcDNSTarget_VpcId})
-var sVpcDNSTarget_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eVpcDNSTarget_DomainName})
-var s_VpcDNSTargetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcDNSTargetList, Members: &m_VpcDNSTargetList, Type: smithy.ShapeTypeList, Ext: &e_VpcDNSTargetList})
-var s_VpcDNSTargetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVpcDNSTarget, Members: &mVpcDNSTarget, Type: smithy.ShapeTypeStructure, Ext: &e_VpcDNSTargetList_member})
-var sVpcIngressConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcIngressConnection, Members: &mVpcIngressConnection, Type: smithy.ShapeTypeStructure, Ext: &eVpcIngressConnection})
-var sVpcIngressConnection_VpcIngressConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnectionArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eVpcIngressConnection_VpcIngressConnectionArn})
-var sVpcIngressConnection_VpcIngressConnectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnectionName", ID: &i_VpcIngressConnectionName, Type: smithy.ShapeTypeString, Ext: &eVpcIngressConnection_VpcIngressConnectionName})
-var sVpcIngressConnection_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eVpcIngressConnection_ServiceArn})
-var sVpcIngressConnection_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iVpcIngressConnectionStatus, Members: &mVpcIngressConnectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eVpcIngressConnection_Status})
-var sVpcIngressConnection_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountId", ID: &i_CustomerAccountId, Type: smithy.ShapeTypeString, Ext: &eVpcIngressConnection_AccountId})
-var sVpcIngressConnection_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eVpcIngressConnection_DomainName})
-var sVpcIngressConnection_IngressVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressVpcConfiguration", ID: &iIngressVpcConfiguration, Members: &mIngressVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eVpcIngressConnection_IngressVpcConfiguration})
-var sVpcIngressConnection_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eVpcIngressConnection_CreatedAt})
-var sVpcIngressConnection_DeletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eVpcIngressConnection_DeletedAt})
-var s_VpcIngressConnectionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcIngressConnectionName, Type: smithy.ShapeTypeString, Ext: &e_VpcIngressConnectionName})
-var sVpcIngressConnectionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcIngressConnectionStatus, Members: &mVpcIngressConnectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eVpcIngressConnectionStatus})
-var sVpcIngressConnectionStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVpcIngressConnectionStatus_AVAILABLE})
-var sVpcIngressConnectionStatus_PENDING_CREATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_CREATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVpcIngressConnectionStatus_PENDING_CREATION})
-var sVpcIngressConnectionStatus_PENDING_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVpcIngressConnectionStatus_PENDING_UPDATE})
-var sVpcIngressConnectionStatus_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVpcIngressConnectionStatus_PENDING_DELETION})
-var sVpcIngressConnectionStatus_FAILED_CREATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_CREATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVpcIngressConnectionStatus_FAILED_CREATION})
-var sVpcIngressConnectionStatus_FAILED_UPDATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_UPDATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVpcIngressConnectionStatus_FAILED_UPDATE})
-var sVpcIngressConnectionStatus_FAILED_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVpcIngressConnectionStatus_FAILED_DELETION})
-var sVpcIngressConnectionStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVpcIngressConnectionStatus_DELETED})
-var sVpcIngressConnectionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVpcIngressConnectionSummary, Members: &mVpcIngressConnectionSummary, Type: smithy.ShapeTypeStructure, Ext: &eVpcIngressConnectionSummary})
-var sVpcIngressConnectionSummary_VpcIngressConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnectionArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eVpcIngressConnectionSummary_VpcIngressConnectionArn})
-var sVpcIngressConnectionSummary_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eVpcIngressConnectionSummary_ServiceArn})
-var s_VpcIngressConnectionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcIngressConnectionSummaryList, Members: &m_VpcIngressConnectionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_VpcIngressConnectionSummaryList})
-var s_VpcIngressConnectionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVpcIngressConnectionSummary, Members: &mVpcIngressConnectionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_VpcIngressConnectionSummaryList_member})
-var sAssociateCustomDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateCustomDomainRequest, Members: &mAssociateCustomDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateCustomDomainRequest})
-var sAssociateCustomDomainRequest_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eAssociateCustomDomainRequest_ServiceArn})
-var sAssociateCustomDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eAssociateCustomDomainRequest_DomainName})
-var sAssociateCustomDomainRequest_EnableWWWSubdomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableWWWSubdomain", ID: &i_NullableBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eAssociateCustomDomainRequest_EnableWWWSubdomain})
-var sAssociateCustomDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateCustomDomainResponse, Members: &mAssociateCustomDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateCustomDomainResponse})
-var sAssociateCustomDomainResponse_DNSTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNSTarget", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAssociateCustomDomainResponse_DNSTarget})
-var sAssociateCustomDomainResponse_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eAssociateCustomDomainResponse_ServiceArn})
-var sAssociateCustomDomainResponse_CustomDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomDomain", ID: &iCustomDomain, Members: &mCustomDomain, Type: smithy.ShapeTypeStructure, Ext: &eAssociateCustomDomainResponse_CustomDomain})
-var sAssociateCustomDomainResponse_VpcDNSTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcDNSTargets", ID: &i_VpcDNSTargetList, Members: &m_VpcDNSTargetList, Type: smithy.ShapeTypeList, Ext: &eAssociateCustomDomainResponse_VpcDNSTargets})
-var sCreateAutoScalingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAutoScalingConfigurationRequest, Members: &mCreateAutoScalingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAutoScalingConfigurationRequest})
-var sCreateAutoScalingConfigurationRequest_AutoScalingConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationName", ID: &i_AutoScalingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eCreateAutoScalingConfigurationRequest_AutoScalingConfigurationName})
-var sCreateAutoScalingConfigurationRequest_MaxConcurrency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxConcurrency", ID: &i_ASConfigMaxConcurrency, Type: smithy.ShapeTypeInteger, Ext: &eCreateAutoScalingConfigurationRequest_MaxConcurrency})
-var sCreateAutoScalingConfigurationRequest_MinSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinSize", ID: &i_ASConfigMinSize, Type: smithy.ShapeTypeInteger, Ext: &eCreateAutoScalingConfigurationRequest_MinSize})
-var sCreateAutoScalingConfigurationRequest_MaxSize = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxSize", ID: &i_ASConfigMaxSize, Type: smithy.ShapeTypeInteger, Ext: &eCreateAutoScalingConfigurationRequest_MaxSize})
-var sCreateAutoScalingConfigurationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateAutoScalingConfigurationRequest_Tags})
-var sCreateAutoScalingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAutoScalingConfigurationResponse, Members: &mCreateAutoScalingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAutoScalingConfigurationResponse})
-var sCreateAutoScalingConfigurationResponse_AutoScalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfiguration", ID: &iAutoScalingConfiguration, Members: &mAutoScalingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateAutoScalingConfigurationResponse_AutoScalingConfiguration})
-var sCreateConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConnectionRequest, Members: &mCreateConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateConnectionRequest})
-var sCreateConnectionRequest_ConnectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionName", ID: &i_ConnectionName, Type: smithy.ShapeTypeString, Ext: &eCreateConnectionRequest_ConnectionName})
-var sCreateConnectionRequest_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iProviderType, Members: &mProviderType, Type: smithy.ShapeTypeEnum, Ext: &eCreateConnectionRequest_ProviderType})
-var sCreateConnectionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateConnectionRequest_Tags})
-var sCreateConnectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateConnectionResponse, Members: &mCreateConnectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateConnectionResponse})
-var sCreateConnectionResponse_Connection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Connection", ID: &iConnection, Members: &mConnection, Type: smithy.ShapeTypeStructure, Ext: &eCreateConnectionResponse_Connection})
-var sCreateObservabilityConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateObservabilityConfigurationRequest, Members: &mCreateObservabilityConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateObservabilityConfigurationRequest})
-var sCreateObservabilityConfigurationRequest_ObservabilityConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfigurationName", ID: &i_ObservabilityConfigurationName, Type: smithy.ShapeTypeString, Ext: &eCreateObservabilityConfigurationRequest_ObservabilityConfigurationName})
-var sCreateObservabilityConfigurationRequest_TraceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TraceConfiguration", ID: &iTraceConfiguration, Members: &mTraceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateObservabilityConfigurationRequest_TraceConfiguration})
-var sCreateObservabilityConfigurationRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateObservabilityConfigurationRequest_Tags})
-var sCreateObservabilityConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateObservabilityConfigurationResponse, Members: &mCreateObservabilityConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateObservabilityConfigurationResponse})
-var sCreateObservabilityConfigurationResponse_ObservabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfiguration", ID: &iObservabilityConfiguration, Members: &mObservabilityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateObservabilityConfigurationResponse_ObservabilityConfiguration})
-var sCreateServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceRequest, Members: &mCreateServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest})
-var sCreateServiceRequest_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceName", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_ServiceName})
-var sCreateServiceRequest_SourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceConfiguration", ID: &iSourceConfiguration, Members: &mSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_SourceConfiguration})
-var sCreateServiceRequest_InstanceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceConfiguration", ID: &iInstanceConfiguration, Members: &mInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_InstanceConfiguration})
-var sCreateServiceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateServiceRequest_Tags})
-var sCreateServiceRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_EncryptionConfiguration})
-var sCreateServiceRequest_HealthCheckConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckConfiguration", ID: &iHealthCheckConfiguration, Members: &mHealthCheckConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_HealthCheckConfiguration})
-var sCreateServiceRequest_AutoScalingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_AutoScalingConfigurationArn})
-var sCreateServiceRequest_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_NetworkConfiguration})
-var sCreateServiceRequest_ObservabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfiguration", ID: &iServiceObservabilityConfiguration, Members: &mServiceObservabilityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_ObservabilityConfiguration})
-var sCreateServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceResponse, Members: &mCreateServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceResponse})
-var sCreateServiceResponse_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceResponse_Service})
-var sCreateServiceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eCreateServiceResponse_OperationId})
-var sCreateVpcConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVpcConnectorRequest, Members: &mCreateVpcConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateVpcConnectorRequest})
-var sCreateVpcConnectorRequest_VpcConnectorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConnectorName", ID: &i_VpcConnectorName, Type: smithy.ShapeTypeString, Ext: &eCreateVpcConnectorRequest_VpcConnectorName})
-var sCreateVpcConnectorRequest_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subnets", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eCreateVpcConnectorRequest_Subnets})
-var sCreateVpcConnectorRequest_SecurityGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroups", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eCreateVpcConnectorRequest_SecurityGroups})
-var sCreateVpcConnectorRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateVpcConnectorRequest_Tags})
-var sCreateVpcConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVpcConnectorResponse, Members: &mCreateVpcConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateVpcConnectorResponse})
-var sCreateVpcConnectorResponse_VpcConnector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConnector", ID: &iVpcConnector, Members: &mVpcConnector, Type: smithy.ShapeTypeStructure, Ext: &eCreateVpcConnectorResponse_VpcConnector})
-var sCreateVpcIngressConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVpcIngressConnectionRequest, Members: &mCreateVpcIngressConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateVpcIngressConnectionRequest})
-var sCreateVpcIngressConnectionRequest_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreateVpcIngressConnectionRequest_ServiceArn})
-var sCreateVpcIngressConnectionRequest_VpcIngressConnectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnectionName", ID: &i_VpcIngressConnectionName, Type: smithy.ShapeTypeString, Ext: &eCreateVpcIngressConnectionRequest_VpcIngressConnectionName})
-var sCreateVpcIngressConnectionRequest_IngressVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressVpcConfiguration", ID: &iIngressVpcConfiguration, Members: &mIngressVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateVpcIngressConnectionRequest_IngressVpcConfiguration})
-var sCreateVpcIngressConnectionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateVpcIngressConnectionRequest_Tags})
-var sCreateVpcIngressConnectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVpcIngressConnectionResponse, Members: &mCreateVpcIngressConnectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateVpcIngressConnectionResponse})
-var sCreateVpcIngressConnectionResponse_VpcIngressConnection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnection", ID: &iVpcIngressConnection, Members: &mVpcIngressConnection, Type: smithy.ShapeTypeStructure, Ext: &eCreateVpcIngressConnectionResponse_VpcIngressConnection})
-var sDeleteAutoScalingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAutoScalingConfigurationRequest, Members: &mDeleteAutoScalingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAutoScalingConfigurationRequest})
-var sDeleteAutoScalingConfigurationRequest_AutoScalingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteAutoScalingConfigurationRequest_AutoScalingConfigurationArn})
-var sDeleteAutoScalingConfigurationRequest_DeleteAllRevisions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteAllRevisions", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteAutoScalingConfigurationRequest_DeleteAllRevisions})
-var sDeleteAutoScalingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAutoScalingConfigurationResponse, Members: &mDeleteAutoScalingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAutoScalingConfigurationResponse})
-var sDeleteAutoScalingConfigurationResponse_AutoScalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfiguration", ID: &iAutoScalingConfiguration, Members: &mAutoScalingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAutoScalingConfigurationResponse_AutoScalingConfiguration})
-var sDeleteConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectionRequest, Members: &mDeleteConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConnectionRequest})
-var sDeleteConnectionRequest_ConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteConnectionRequest_ConnectionArn})
-var sDeleteConnectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteConnectionResponse, Members: &mDeleteConnectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConnectionResponse})
-var sDeleteConnectionResponse_Connection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Connection", ID: &iConnection, Members: &mConnection, Type: smithy.ShapeTypeStructure, Ext: &eDeleteConnectionResponse_Connection})
-var sDeleteObservabilityConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteObservabilityConfigurationRequest, Members: &mDeleteObservabilityConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteObservabilityConfigurationRequest})
-var sDeleteObservabilityConfigurationRequest_ObservabilityConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteObservabilityConfigurationRequest_ObservabilityConfigurationArn})
-var sDeleteObservabilityConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteObservabilityConfigurationResponse, Members: &mDeleteObservabilityConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteObservabilityConfigurationResponse})
-var sDeleteObservabilityConfigurationResponse_ObservabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfiguration", ID: &iObservabilityConfiguration, Members: &mObservabilityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDeleteObservabilityConfigurationResponse_ObservabilityConfiguration})
-var sDeleteServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceRequest, Members: &mDeleteServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceRequest})
-var sDeleteServiceRequest_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceRequest_ServiceArn})
-var sDeleteServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteServiceResponse, Members: &mDeleteServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceResponse})
-var sDeleteServiceResponse_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eDeleteServiceResponse_Service})
-var sDeleteServiceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eDeleteServiceResponse_OperationId})
-var sDeleteVpcConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVpcConnectorRequest, Members: &mDeleteVpcConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVpcConnectorRequest})
-var sDeleteVpcConnectorRequest_VpcConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConnectorArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteVpcConnectorRequest_VpcConnectorArn})
-var sDeleteVpcConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVpcConnectorResponse, Members: &mDeleteVpcConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVpcConnectorResponse})
-var sDeleteVpcConnectorResponse_VpcConnector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConnector", ID: &iVpcConnector, Members: &mVpcConnector, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVpcConnectorResponse_VpcConnector})
-var sDeleteVpcIngressConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVpcIngressConnectionRequest, Members: &mDeleteVpcIngressConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVpcIngressConnectionRequest})
-var sDeleteVpcIngressConnectionRequest_VpcIngressConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnectionArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteVpcIngressConnectionRequest_VpcIngressConnectionArn})
-var sDeleteVpcIngressConnectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVpcIngressConnectionResponse, Members: &mDeleteVpcIngressConnectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVpcIngressConnectionResponse})
-var sDeleteVpcIngressConnectionResponse_VpcIngressConnection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnection", ID: &iVpcIngressConnection, Members: &mVpcIngressConnection, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVpcIngressConnectionResponse_VpcIngressConnection})
-var sDescribeAutoScalingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAutoScalingConfigurationRequest, Members: &mDescribeAutoScalingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAutoScalingConfigurationRequest})
-var sDescribeAutoScalingConfigurationRequest_AutoScalingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeAutoScalingConfigurationRequest_AutoScalingConfigurationArn})
-var sDescribeAutoScalingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAutoScalingConfigurationResponse, Members: &mDescribeAutoScalingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAutoScalingConfigurationResponse})
-var sDescribeAutoScalingConfigurationResponse_AutoScalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfiguration", ID: &iAutoScalingConfiguration, Members: &mAutoScalingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAutoScalingConfigurationResponse_AutoScalingConfiguration})
-var sDescribeCustomDomainsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCustomDomainsRequest, Members: &mDescribeCustomDomainsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCustomDomainsRequest})
-var sDescribeCustomDomainsRequest_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeCustomDomainsRequest_ServiceArn})
-var sDescribeCustomDomainsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeCustomDomainsRequest_NextToken})
-var sDescribeCustomDomainsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_DescribeCustomDomainsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eDescribeCustomDomainsRequest_MaxResults})
-var sDescribeCustomDomainsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeCustomDomainsResponse, Members: &mDescribeCustomDomainsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeCustomDomainsResponse})
-var sDescribeCustomDomainsResponse_DNSTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNSTarget", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeCustomDomainsResponse_DNSTarget})
-var sDescribeCustomDomainsResponse_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeCustomDomainsResponse_ServiceArn})
-var sDescribeCustomDomainsResponse_CustomDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomDomains", ID: &i_CustomDomainList, Members: &m_CustomDomainList, Type: smithy.ShapeTypeList, Ext: &eDescribeCustomDomainsResponse_CustomDomains})
-var sDescribeCustomDomainsResponse_VpcDNSTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcDNSTargets", ID: &i_VpcDNSTargetList, Members: &m_VpcDNSTargetList, Type: smithy.ShapeTypeList, Ext: &eDescribeCustomDomainsResponse_VpcDNSTargets})
-var sDescribeCustomDomainsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDescribeCustomDomainsResponse_NextToken})
-var sDescribeObservabilityConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeObservabilityConfigurationRequest, Members: &mDescribeObservabilityConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeObservabilityConfigurationRequest})
-var sDescribeObservabilityConfigurationRequest_ObservabilityConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeObservabilityConfigurationRequest_ObservabilityConfigurationArn})
-var sDescribeObservabilityConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeObservabilityConfigurationResponse, Members: &mDescribeObservabilityConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeObservabilityConfigurationResponse})
-var sDescribeObservabilityConfigurationResponse_ObservabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfiguration", ID: &iObservabilityConfiguration, Members: &mObservabilityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDescribeObservabilityConfigurationResponse_ObservabilityConfiguration})
-var sDescribeServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServiceRequest, Members: &mDescribeServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServiceRequest})
-var sDescribeServiceRequest_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeServiceRequest_ServiceArn})
-var sDescribeServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeServiceResponse, Members: &mDescribeServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServiceResponse})
-var sDescribeServiceResponse_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eDescribeServiceResponse_Service})
-var sDescribeVpcConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVpcConnectorRequest, Members: &mDescribeVpcConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeVpcConnectorRequest})
-var sDescribeVpcConnectorRequest_VpcConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConnectorArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeVpcConnectorRequest_VpcConnectorArn})
-var sDescribeVpcConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVpcConnectorResponse, Members: &mDescribeVpcConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeVpcConnectorResponse})
-var sDescribeVpcConnectorResponse_VpcConnector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConnector", ID: &iVpcConnector, Members: &mVpcConnector, Type: smithy.ShapeTypeStructure, Ext: &eDescribeVpcConnectorResponse_VpcConnector})
-var sDescribeVpcIngressConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVpcIngressConnectionRequest, Members: &mDescribeVpcIngressConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeVpcIngressConnectionRequest})
-var sDescribeVpcIngressConnectionRequest_VpcIngressConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnectionArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeVpcIngressConnectionRequest_VpcIngressConnectionArn})
-var sDescribeVpcIngressConnectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeVpcIngressConnectionResponse, Members: &mDescribeVpcIngressConnectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeVpcIngressConnectionResponse})
-var sDescribeVpcIngressConnectionResponse_VpcIngressConnection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnection", ID: &iVpcIngressConnection, Members: &mVpcIngressConnection, Type: smithy.ShapeTypeStructure, Ext: &eDescribeVpcIngressConnectionResponse_VpcIngressConnection})
-var sDisassociateCustomDomainRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateCustomDomainRequest, Members: &mDisassociateCustomDomainRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateCustomDomainRequest})
-var sDisassociateCustomDomainRequest_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDisassociateCustomDomainRequest_ServiceArn})
-var sDisassociateCustomDomainRequest_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eDisassociateCustomDomainRequest_DomainName})
-var sDisassociateCustomDomainResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateCustomDomainResponse, Members: &mDisassociateCustomDomainResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateCustomDomainResponse})
-var sDisassociateCustomDomainResponse_DNSTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DNSTarget", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDisassociateCustomDomainResponse_DNSTarget})
-var sDisassociateCustomDomainResponse_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eDisassociateCustomDomainResponse_ServiceArn})
-var sDisassociateCustomDomainResponse_CustomDomain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomDomain", ID: &iCustomDomain, Members: &mCustomDomain, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateCustomDomainResponse_CustomDomain})
-var sDisassociateCustomDomainResponse_VpcDNSTargets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcDNSTargets", ID: &i_VpcDNSTargetList, Members: &m_VpcDNSTargetList, Type: smithy.ShapeTypeList, Ext: &eDisassociateCustomDomainResponse_VpcDNSTargets})
-var sListAutoScalingConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAutoScalingConfigurationsRequest, Members: &mListAutoScalingConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAutoScalingConfigurationsRequest})
-var sListAutoScalingConfigurationsRequest_AutoScalingConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationName", ID: &i_AutoScalingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eListAutoScalingConfigurationsRequest_AutoScalingConfigurationName})
-var sListAutoScalingConfigurationsRequest_LatestOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestOnly", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eListAutoScalingConfigurationsRequest_LatestOnly})
-var sListAutoScalingConfigurationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAutoScalingConfigurationsRequest_MaxResults})
-var sListAutoScalingConfigurationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAutoScalingConfigurationsRequest_NextToken})
-var sListAutoScalingConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAutoScalingConfigurationsResponse, Members: &mListAutoScalingConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAutoScalingConfigurationsResponse})
-var sListAutoScalingConfigurationsResponse_AutoScalingConfigurationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationSummaryList", ID: &i_AutoScalingConfigurationSummaryList, Members: &m_AutoScalingConfigurationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListAutoScalingConfigurationsResponse_AutoScalingConfigurationSummaryList})
-var sListAutoScalingConfigurationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAutoScalingConfigurationsResponse_NextToken})
-var sListConnectionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConnectionsRequest, Members: &mListConnectionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListConnectionsRequest})
-var sListConnectionsRequest_ConnectionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionName", ID: &i_ConnectionName, Type: smithy.ShapeTypeString, Ext: &eListConnectionsRequest_ConnectionName})
-var sListConnectionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListConnectionsRequest_MaxResults})
-var sListConnectionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListConnectionsRequest_NextToken})
-var sListConnectionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListConnectionsResponse, Members: &mListConnectionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListConnectionsResponse})
-var sListConnectionsResponse_ConnectionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectionSummaryList", ID: &i_ConnectionSummaryList, Members: &m_ConnectionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListConnectionsResponse_ConnectionSummaryList})
-var sListConnectionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListConnectionsResponse_NextToken})
-var sListObservabilityConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObservabilityConfigurationsRequest, Members: &mListObservabilityConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListObservabilityConfigurationsRequest})
-var sListObservabilityConfigurationsRequest_ObservabilityConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfigurationName", ID: &i_ObservabilityConfigurationName, Type: smithy.ShapeTypeString, Ext: &eListObservabilityConfigurationsRequest_ObservabilityConfigurationName})
-var sListObservabilityConfigurationsRequest_LatestOnly = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestOnly", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eListObservabilityConfigurationsRequest_LatestOnly})
-var sListObservabilityConfigurationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListObservabilityConfigurationsRequest_MaxResults})
-var sListObservabilityConfigurationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListObservabilityConfigurationsRequest_NextToken})
-var sListObservabilityConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListObservabilityConfigurationsResponse, Members: &mListObservabilityConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListObservabilityConfigurationsResponse})
-var sListObservabilityConfigurationsResponse_ObservabilityConfigurationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfigurationSummaryList", ID: &i_ObservabilityConfigurationSummaryList, Members: &m_ObservabilityConfigurationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListObservabilityConfigurationsResponse_ObservabilityConfigurationSummaryList})
-var sListObservabilityConfigurationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListObservabilityConfigurationsResponse_NextToken})
-var sListOperationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOperationsRequest, Members: &mListOperationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOperationsRequest})
-var sListOperationsRequest_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eListOperationsRequest_ServiceArn})
-var sListOperationsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListOperationsRequest_NextToken})
-var sListOperationsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ListOperationsMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListOperationsRequest_MaxResults})
-var sListOperationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOperationsResponse, Members: &mListOperationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOperationsResponse})
-var sListOperationsResponse_OperationSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationSummaryList", ID: &i_OperationSummaryList, Members: &m_OperationSummaryList, Type: smithy.ShapeTypeList, Ext: &eListOperationsResponse_OperationSummaryList})
-var sListOperationsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListOperationsResponse_NextToken})
-var sListServicesForAutoScalingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesForAutoScalingConfigurationRequest, Members: &mListServicesForAutoScalingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eListServicesForAutoScalingConfigurationRequest})
-var sListServicesForAutoScalingConfigurationRequest_AutoScalingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eListServicesForAutoScalingConfigurationRequest_AutoScalingConfigurationArn})
-var sListServicesForAutoScalingConfigurationRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListServicesForAutoScalingConfigurationRequest_MaxResults})
-var sListServicesForAutoScalingConfigurationRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServicesForAutoScalingConfigurationRequest_NextToken})
-var sListServicesForAutoScalingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesForAutoScalingConfigurationResponse, Members: &mListServicesForAutoScalingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eListServicesForAutoScalingConfigurationResponse})
-var sListServicesForAutoScalingConfigurationResponse_ServiceArnList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArnList", ID: &i_ServiceArnList, Members: &m_ServiceArnList, Type: smithy.ShapeTypeList, Ext: &eListServicesForAutoScalingConfigurationResponse_ServiceArnList})
-var sListServicesForAutoScalingConfigurationResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServicesForAutoScalingConfigurationResponse_NextToken})
-var sListServicesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesRequest, Members: &mListServicesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListServicesRequest})
-var sListServicesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_NextToken})
-var sListServicesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_ServiceMaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListServicesRequest_MaxResults})
-var sListServicesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesResponse, Members: &mListServicesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListServicesResponse})
-var sListServicesResponse_ServiceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceSummaryList", ID: &i_ServiceSummaryList, Members: &m_ServiceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListServicesResponse_ServiceSummaryList})
-var sListServicesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eListServicesResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListVpcConnectorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVpcConnectorsRequest, Members: &mListVpcConnectorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListVpcConnectorsRequest})
-var sListVpcConnectorsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListVpcConnectorsRequest_MaxResults})
-var sListVpcConnectorsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListVpcConnectorsRequest_NextToken})
-var sListVpcConnectorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVpcConnectorsResponse, Members: &mListVpcConnectorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListVpcConnectorsResponse})
-var sListVpcConnectorsResponse_VpcConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcConnectors", ID: &i_VpcConnectors, Members: &m_VpcConnectors, Type: smithy.ShapeTypeList, Ext: &eListVpcConnectorsResponse_VpcConnectors})
-var sListVpcConnectorsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListVpcConnectorsResponse_NextToken})
-var sListVpcIngressConnectionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVpcIngressConnectionsRequest, Members: &mListVpcIngressConnectionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListVpcIngressConnectionsRequest})
-var sListVpcIngressConnectionsRequest_Filter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filter", ID: &iListVpcIngressConnectionsFilter, Members: &mListVpcIngressConnectionsFilter, Type: smithy.ShapeTypeStructure, Ext: &eListVpcIngressConnectionsRequest_Filter})
-var sListVpcIngressConnectionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListVpcIngressConnectionsRequest_MaxResults})
-var sListVpcIngressConnectionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListVpcIngressConnectionsRequest_NextToken})
-var sListVpcIngressConnectionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVpcIngressConnectionsResponse, Members: &mListVpcIngressConnectionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListVpcIngressConnectionsResponse})
-var sListVpcIngressConnectionsResponse_VpcIngressConnectionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnectionSummaryList", ID: &i_VpcIngressConnectionSummaryList, Members: &m_VpcIngressConnectionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListVpcIngressConnectionsResponse_VpcIngressConnectionSummaryList})
-var sListVpcIngressConnectionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListVpcIngressConnectionsResponse_NextToken})
-var sPauseServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPauseServiceRequest, Members: &mPauseServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &ePauseServiceRequest})
-var sPauseServiceRequest_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &ePauseServiceRequest_ServiceArn})
-var sPauseServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPauseServiceResponse, Members: &mPauseServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &ePauseServiceResponse})
-var sPauseServiceResponse_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &ePauseServiceResponse_Service})
-var sPauseServiceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &ePauseServiceResponse_OperationId})
-var sResumeServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResumeServiceRequest, Members: &mResumeServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eResumeServiceRequest})
-var sResumeServiceRequest_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eResumeServiceRequest_ServiceArn})
-var sResumeServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResumeServiceResponse, Members: &mResumeServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eResumeServiceResponse})
-var sResumeServiceResponse_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eResumeServiceResponse_Service})
-var sResumeServiceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eResumeServiceResponse_OperationId})
-var sStartDeploymentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeploymentRequest, Members: &mStartDeploymentRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDeploymentRequest})
-var sStartDeploymentRequest_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eStartDeploymentRequest_ServiceArn})
-var sStartDeploymentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDeploymentResponse, Members: &mStartDeploymentResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartDeploymentResponse})
-var sStartDeploymentResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eStartDeploymentResponse_OperationId})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateDefaultAutoScalingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDefaultAutoScalingConfigurationRequest, Members: &mUpdateDefaultAutoScalingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDefaultAutoScalingConfigurationRequest})
-var sUpdateDefaultAutoScalingConfigurationRequest_AutoScalingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateDefaultAutoScalingConfigurationRequest_AutoScalingConfigurationArn})
-var sUpdateDefaultAutoScalingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDefaultAutoScalingConfigurationResponse, Members: &mUpdateDefaultAutoScalingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDefaultAutoScalingConfigurationResponse})
-var sUpdateDefaultAutoScalingConfigurationResponse_AutoScalingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfiguration", ID: &iAutoScalingConfiguration, Members: &mAutoScalingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateDefaultAutoScalingConfigurationResponse_AutoScalingConfiguration})
-var sUpdateServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceRequest, Members: &mUpdateServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceRequest})
-var sUpdateServiceRequest_ServiceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceRequest_ServiceArn})
-var sUpdateServiceRequest_SourceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceConfiguration", ID: &iSourceConfiguration, Members: &mSourceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceRequest_SourceConfiguration})
-var sUpdateServiceRequest_InstanceConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceConfiguration", ID: &iInstanceConfiguration, Members: &mInstanceConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceRequest_InstanceConfiguration})
-var sUpdateServiceRequest_AutoScalingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoScalingConfigurationArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceRequest_AutoScalingConfigurationArn})
-var sUpdateServiceRequest_HealthCheckConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckConfiguration", ID: &iHealthCheckConfiguration, Members: &mHealthCheckConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceRequest_HealthCheckConfiguration})
-var sUpdateServiceRequest_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iNetworkConfiguration, Members: &mNetworkConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceRequest_NetworkConfiguration})
-var sUpdateServiceRequest_ObservabilityConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ObservabilityConfiguration", ID: &iServiceObservabilityConfiguration, Members: &mServiceObservabilityConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceRequest_ObservabilityConfiguration})
-var sUpdateServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceResponse, Members: &mUpdateServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceResponse})
-var sUpdateServiceResponse_Service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eUpdateServiceResponse_Service})
-var sUpdateServiceResponse_OperationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperationId", ID: &i_UUID, Type: smithy.ShapeTypeString, Ext: &eUpdateServiceResponse_OperationId})
-var sUpdateVpcIngressConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVpcIngressConnectionRequest, Members: &mUpdateVpcIngressConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVpcIngressConnectionRequest})
-var sUpdateVpcIngressConnectionRequest_VpcIngressConnectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnectionArn", ID: &i_AppRunnerResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateVpcIngressConnectionRequest_VpcIngressConnectionArn})
-var sUpdateVpcIngressConnectionRequest_IngressVpcConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IngressVpcConfiguration", ID: &iIngressVpcConfiguration, Members: &mIngressVpcConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVpcIngressConnectionRequest_IngressVpcConfiguration})
-var sUpdateVpcIngressConnectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVpcIngressConnectionResponse, Members: &mUpdateVpcIngressConnectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVpcIngressConnectionResponse})
-var sUpdateVpcIngressConnectionResponse_VpcIngressConnection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcIngressConnection", ID: &iVpcIngressConnection, Members: &mVpcIngressConnection, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVpcIngressConnectionResponse_VpcIngressConnection})
-
-var AssociateCustomDomain = &sAssociateCustomDomain
-
-var CreateAutoScalingConfiguration = &sCreateAutoScalingConfiguration
-
-var CreateConnection = &sCreateConnection
-
-var CreateObservabilityConfiguration = &sCreateObservabilityConfiguration
-
-var CreateService = &sCreateService
-
-var CreateVpcConnector = &sCreateVpcConnector
-
-var CreateVpcIngressConnection = &sCreateVpcIngressConnection
-
-var DeleteAutoScalingConfiguration = &sDeleteAutoScalingConfiguration
-
-var DeleteConnection = &sDeleteConnection
-
-var DeleteObservabilityConfiguration = &sDeleteObservabilityConfiguration
-
-var DeleteService = &sDeleteService
-
-var DeleteVpcConnector = &sDeleteVpcConnector
-
-var DeleteVpcIngressConnection = &sDeleteVpcIngressConnection
-
-var DescribeAutoScalingConfiguration = &sDescribeAutoScalingConfiguration
-
-var DescribeCustomDomains = &sDescribeCustomDomains
-
-var DescribeObservabilityConfiguration = &sDescribeObservabilityConfiguration
-
-var DescribeService = &sDescribeService
-
-var DescribeVpcConnector = &sDescribeVpcConnector
-
-var DescribeVpcIngressConnection = &sDescribeVpcIngressConnection
-
-var DisassociateCustomDomain = &sDisassociateCustomDomain
-
-var ListAutoScalingConfigurations = &sListAutoScalingConfigurations
-
-var ListConnections = &sListConnections
-
-var ListObservabilityConfigurations = &sListObservabilityConfigurations
-
-var ListOperations = &sListOperations
-
-var ListServices = &sListServices
-
-var ListServicesForAutoScalingConfiguration = &sListServicesForAutoScalingConfiguration
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListVpcConnectors = &sListVpcConnectors
-
-var ListVpcIngressConnections = &sListVpcIngressConnections
-
-var PauseService = &sPauseService
-
-var ResumeService = &sResumeService
-
-var StartDeployment = &sStartDeployment
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateDefaultAutoScalingConfiguration = &sUpdateDefaultAutoScalingConfiguration
-
-var UpdateService = &sUpdateService
-
-var UpdateVpcIngressConnection = &sUpdateVpcIngressConnection
-
-var _AppRunner = &s_AppRunner
-
-var _AppRunnerResourceArn = &s_AppRunnerResourceArn
-
-var _ASConfigMaxConcurrency = &s_ASConfigMaxConcurrency
-
-var _ASConfigMaxSize = &s_ASConfigMaxSize
-
-var _ASConfigMinSize = &s_ASConfigMinSize
-
-var AuthenticationConfiguration = &sAuthenticationConfiguration
-var AuthenticationConfiguration_ConnectionArn = &sAuthenticationConfiguration_ConnectionArn
-var AuthenticationConfiguration_AccessRoleArn = &sAuthenticationConfiguration_AccessRoleArn
-
-var AutoScalingConfiguration = &sAutoScalingConfiguration
-var AutoScalingConfiguration_AutoScalingConfigurationArn = &sAutoScalingConfiguration_AutoScalingConfigurationArn
-var AutoScalingConfiguration_AutoScalingConfigurationName = &sAutoScalingConfiguration_AutoScalingConfigurationName
-var AutoScalingConfiguration_AutoScalingConfigurationRevision = &sAutoScalingConfiguration_AutoScalingConfigurationRevision
-var AutoScalingConfiguration_Latest = &sAutoScalingConfiguration_Latest
-var AutoScalingConfiguration_Status = &sAutoScalingConfiguration_Status
-var AutoScalingConfiguration_MaxConcurrency = &sAutoScalingConfiguration_MaxConcurrency
-var AutoScalingConfiguration_MinSize = &sAutoScalingConfiguration_MinSize
-var AutoScalingConfiguration_MaxSize = &sAutoScalingConfiguration_MaxSize
-var AutoScalingConfiguration_CreatedAt = &sAutoScalingConfiguration_CreatedAt
-var AutoScalingConfiguration_DeletedAt = &sAutoScalingConfiguration_DeletedAt
-var AutoScalingConfiguration_HasAssociatedService = &sAutoScalingConfiguration_HasAssociatedService
-var AutoScalingConfiguration_IsDefault = &sAutoScalingConfiguration_IsDefault
-
-var _AutoScalingConfigurationName = &s_AutoScalingConfigurationName
-
-var _AutoScalingConfigurationRevision = &s_AutoScalingConfigurationRevision
-
-var AutoScalingConfigurationStatus = &sAutoScalingConfigurationStatus
-var AutoScalingConfigurationStatus_ACTIVE = &sAutoScalingConfigurationStatus_ACTIVE
-var AutoScalingConfigurationStatus_INACTIVE = &sAutoScalingConfigurationStatus_INACTIVE
-
-var AutoScalingConfigurationSummary = &sAutoScalingConfigurationSummary
-var AutoScalingConfigurationSummary_AutoScalingConfigurationArn = &sAutoScalingConfigurationSummary_AutoScalingConfigurationArn
-var AutoScalingConfigurationSummary_AutoScalingConfigurationName = &sAutoScalingConfigurationSummary_AutoScalingConfigurationName
-var AutoScalingConfigurationSummary_AutoScalingConfigurationRevision = &sAutoScalingConfigurationSummary_AutoScalingConfigurationRevision
-var AutoScalingConfigurationSummary_Status = &sAutoScalingConfigurationSummary_Status
-var AutoScalingConfigurationSummary_CreatedAt = &sAutoScalingConfigurationSummary_CreatedAt
-var AutoScalingConfigurationSummary_HasAssociatedService = &sAutoScalingConfigurationSummary_HasAssociatedService
-var AutoScalingConfigurationSummary_IsDefault = &sAutoScalingConfigurationSummary_IsDefault
-
-var _AutoScalingConfigurationSummaryList = &s_AutoScalingConfigurationSummaryList
-var _AutoScalingConfigurationSummaryList_member = &s_AutoScalingConfigurationSummaryList_member
-
-var _Boolean = &s_Boolean
-
-var _BuildCommand = &s_BuildCommand
-
-var CertificateValidationRecord = &sCertificateValidationRecord
-var CertificateValidationRecord_Name = &sCertificateValidationRecord_Name
-var CertificateValidationRecord_Type = &sCertificateValidationRecord_Type
-var CertificateValidationRecord_Value = &sCertificateValidationRecord_Value
-var CertificateValidationRecord_Status = &sCertificateValidationRecord_Status
-
-var _CertificateValidationRecordList = &s_CertificateValidationRecordList
-var _CertificateValidationRecordList_member = &s_CertificateValidationRecordList_member
-
-var CertificateValidationRecordStatus = &sCertificateValidationRecordStatus
-var CertificateValidationRecordStatus_PENDING_VALIDATION = &sCertificateValidationRecordStatus_PENDING_VALIDATION
-var CertificateValidationRecordStatus_SUCCESS = &sCertificateValidationRecordStatus_SUCCESS
-var CertificateValidationRecordStatus_FAILED = &sCertificateValidationRecordStatus_FAILED
-
-var CodeConfiguration = &sCodeConfiguration
-var CodeConfiguration_ConfigurationSource = &sCodeConfiguration_ConfigurationSource
-var CodeConfiguration_CodeConfigurationValues = &sCodeConfiguration_CodeConfigurationValues
-
-var CodeConfigurationValues = &sCodeConfigurationValues
-var CodeConfigurationValues_Runtime = &sCodeConfigurationValues_Runtime
-var CodeConfigurationValues_BuildCommand = &sCodeConfigurationValues_BuildCommand
-var CodeConfigurationValues_StartCommand = &sCodeConfigurationValues_StartCommand
-var CodeConfigurationValues_Port = &sCodeConfigurationValues_Port
-var CodeConfigurationValues_RuntimeEnvironmentVariables = &sCodeConfigurationValues_RuntimeEnvironmentVariables
-var CodeConfigurationValues_RuntimeEnvironmentSecrets = &sCodeConfigurationValues_RuntimeEnvironmentSecrets
-
-var CodeRepository = &sCodeRepository
-var CodeRepository_RepositoryUrl = &sCodeRepository_RepositoryUrl
-var CodeRepository_SourceCodeVersion = &sCodeRepository_SourceCodeVersion
-var CodeRepository_CodeConfiguration = &sCodeRepository_CodeConfiguration
-var CodeRepository_SourceDirectory = &sCodeRepository_SourceDirectory
-
-var ConfigurationSource = &sConfigurationSource
-var ConfigurationSource_REPOSITORY = &sConfigurationSource_REPOSITORY
-var ConfigurationSource_API = &sConfigurationSource_API
-
-var Connection = &sConnection
-var Connection_ConnectionName = &sConnection_ConnectionName
-var Connection_ConnectionArn = &sConnection_ConnectionArn
-var Connection_ProviderType = &sConnection_ProviderType
-var Connection_Status = &sConnection_Status
-var Connection_CreatedAt = &sConnection_CreatedAt
-
-var _ConnectionName = &s_ConnectionName
-
-var ConnectionStatus = &sConnectionStatus
-var ConnectionStatus_PENDING_HANDSHAKE = &sConnectionStatus_PENDING_HANDSHAKE
-var ConnectionStatus_AVAILABLE = &sConnectionStatus_AVAILABLE
-var ConnectionStatus_ERROR = &sConnectionStatus_ERROR
-var ConnectionStatus_DELETED = &sConnectionStatus_DELETED
-
-var ConnectionSummary = &sConnectionSummary
-var ConnectionSummary_ConnectionName = &sConnectionSummary_ConnectionName
-var ConnectionSummary_ConnectionArn = &sConnectionSummary_ConnectionArn
-var ConnectionSummary_ProviderType = &sConnectionSummary_ProviderType
-var ConnectionSummary_Status = &sConnectionSummary_Status
-var ConnectionSummary_CreatedAt = &sConnectionSummary_CreatedAt
-
-var _ConnectionSummaryList = &s_ConnectionSummaryList
-var _ConnectionSummaryList_member = &s_ConnectionSummaryList_member
-
-var _Cpu = &s_Cpu
-
-var CustomDomain = &sCustomDomain
-var CustomDomain_DomainName = &sCustomDomain_DomainName
-var CustomDomain_EnableWWWSubdomain = &sCustomDomain_EnableWWWSubdomain
-var CustomDomain_CertificateValidationRecords = &sCustomDomain_CertificateValidationRecords
-var CustomDomain_Status = &sCustomDomain_Status
-
-var CustomDomainAssociationStatus = &sCustomDomainAssociationStatus
-var CustomDomainAssociationStatus_CREATING = &sCustomDomainAssociationStatus_CREATING
-var CustomDomainAssociationStatus_CREATE_FAILED = &sCustomDomainAssociationStatus_CREATE_FAILED
-var CustomDomainAssociationStatus_ACTIVE = &sCustomDomainAssociationStatus_ACTIVE
-var CustomDomainAssociationStatus_DELETING = &sCustomDomainAssociationStatus_DELETING
-var CustomDomainAssociationStatus_DELETE_FAILED = &sCustomDomainAssociationStatus_DELETE_FAILED
-var CustomDomainAssociationStatus_PENDING_CERTIFICATE_DNS_VALIDATION = &sCustomDomainAssociationStatus_PENDING_CERTIFICATE_DNS_VALIDATION
-var CustomDomainAssociationStatus_BINDING_CERTIFICATE = &sCustomDomainAssociationStatus_BINDING_CERTIFICATE
-
-var _CustomDomainList = &s_CustomDomainList
-var _CustomDomainList_member = &s_CustomDomainList_member
-
-var _CustomerAccountId = &s_CustomerAccountId
-
-var _DescribeCustomDomainsMaxResults = &s_DescribeCustomDomainsMaxResults
-
-var _DomainName = &s_DomainName
-
-var EgressConfiguration = &sEgressConfiguration
-var EgressConfiguration_EgressType = &sEgressConfiguration_EgressType
-var EgressConfiguration_VpcConnectorArn = &sEgressConfiguration_VpcConnectorArn
-
-var EgressType = &sEgressType
-var EgressType_DEFAULT = &sEgressType_DEFAULT
-var EgressType_VPC = &sEgressType_VPC
-
-var EncryptionConfiguration = &sEncryptionConfiguration
-var EncryptionConfiguration_KmsKey = &sEncryptionConfiguration_KmsKey
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _HasAssociatedService = &s_HasAssociatedService
-
-var HealthCheckConfiguration = &sHealthCheckConfiguration
-var HealthCheckConfiguration_Protocol = &sHealthCheckConfiguration_Protocol
-var HealthCheckConfiguration_Path = &sHealthCheckConfiguration_Path
-var HealthCheckConfiguration_Interval = &sHealthCheckConfiguration_Interval
-var HealthCheckConfiguration_Timeout = &sHealthCheckConfiguration_Timeout
-var HealthCheckConfiguration_HealthyThreshold = &sHealthCheckConfiguration_HealthyThreshold
-var HealthCheckConfiguration_UnhealthyThreshold = &sHealthCheckConfiguration_UnhealthyThreshold
-
-var _HealthCheckHealthyThreshold = &s_HealthCheckHealthyThreshold
-
-var _HealthCheckInterval = &s_HealthCheckInterval
-
-var _HealthCheckPath = &s_HealthCheckPath
-
-var HealthCheckProtocol = &sHealthCheckProtocol
-var HealthCheckProtocol_TCP = &sHealthCheckProtocol_TCP
-var HealthCheckProtocol_HTTP = &sHealthCheckProtocol_HTTP
-
-var _HealthCheckTimeout = &s_HealthCheckTimeout
-
-var _HealthCheckUnhealthyThreshold = &s_HealthCheckUnhealthyThreshold
-
-var ImageConfiguration = &sImageConfiguration
-var ImageConfiguration_RuntimeEnvironmentVariables = &sImageConfiguration_RuntimeEnvironmentVariables
-var ImageConfiguration_StartCommand = &sImageConfiguration_StartCommand
-var ImageConfiguration_Port = &sImageConfiguration_Port
-var ImageConfiguration_RuntimeEnvironmentSecrets = &sImageConfiguration_RuntimeEnvironmentSecrets
-
-var _ImageIdentifier = &s_ImageIdentifier
-
-var ImageRepository = &sImageRepository
-var ImageRepository_ImageIdentifier = &sImageRepository_ImageIdentifier
-var ImageRepository_ImageConfiguration = &sImageRepository_ImageConfiguration
-var ImageRepository_ImageRepositoryType = &sImageRepository_ImageRepositoryType
-
-var ImageRepositoryType = &sImageRepositoryType
-var ImageRepositoryType_ECR = &sImageRepositoryType_ECR
-var ImageRepositoryType_ECR_PUBLIC = &sImageRepositoryType_ECR_PUBLIC
-
-var IngressConfiguration = &sIngressConfiguration
-var IngressConfiguration_IsPubliclyAccessible = &sIngressConfiguration_IsPubliclyAccessible
-
-var IngressVpcConfiguration = &sIngressVpcConfiguration
-var IngressVpcConfiguration_VpcId = &sIngressVpcConfiguration_VpcId
-var IngressVpcConfiguration_VpcEndpointId = &sIngressVpcConfiguration_VpcEndpointId
-
-var InstanceConfiguration = &sInstanceConfiguration
-var InstanceConfiguration_Cpu = &sInstanceConfiguration_Cpu
-var InstanceConfiguration_Memory = &sInstanceConfiguration_Memory
-var InstanceConfiguration_InstanceRoleArn = &sInstanceConfiguration_InstanceRoleArn
-
-var _Integer = &s_Integer
-
-var InternalServiceErrorException = &sInternalServiceErrorException
-var InternalServiceErrorException_Message = &sInternalServiceErrorException_Message
-
-var InvalidRequestException = &sInvalidRequestException
-var InvalidRequestException_Message = &sInvalidRequestException_Message
-
-var InvalidStateException = &sInvalidStateException
-var InvalidStateException_Message = &sInvalidStateException_Message
-
-var IpAddressType = &sIpAddressType
-var IpAddressType_IPV4 = &sIpAddressType_IPV4
-var IpAddressType_DUAL_STACK = &sIpAddressType_DUAL_STACK
-
-var _IsDefault = &s_IsDefault
-
-var _KmsKeyArn = &s_KmsKeyArn
-
-var _Latest = &s_Latest
-
-var _ListOperationsMaxResults = &s_ListOperationsMaxResults
-
-var ListVpcIngressConnectionsFilter = &sListVpcIngressConnectionsFilter
-var ListVpcIngressConnectionsFilter_ServiceArn = &sListVpcIngressConnectionsFilter_ServiceArn
-var ListVpcIngressConnectionsFilter_VpcEndpointId = &sListVpcIngressConnectionsFilter_VpcEndpointId
-
-var _MaxConcurrency = &s_MaxConcurrency
-
-var _MaxResults = &s_MaxResults
-
-var _MaxSize = &s_MaxSize
-
-var _Memory = &s_Memory
-
-var _MinSize = &s_MinSize
-
-var NetworkConfiguration = &sNetworkConfiguration
-var NetworkConfiguration_EgressConfiguration = &sNetworkConfiguration_EgressConfiguration
-var NetworkConfiguration_IngressConfiguration = &sNetworkConfiguration_IngressConfiguration
-var NetworkConfiguration_IpAddressType = &sNetworkConfiguration_IpAddressType
-
-var _NextToken = &s_NextToken
-
-var _NullableBoolean = &s_NullableBoolean
-
-var ObservabilityConfiguration = &sObservabilityConfiguration
-var ObservabilityConfiguration_ObservabilityConfigurationArn = &sObservabilityConfiguration_ObservabilityConfigurationArn
-var ObservabilityConfiguration_ObservabilityConfigurationName = &sObservabilityConfiguration_ObservabilityConfigurationName
-var ObservabilityConfiguration_TraceConfiguration = &sObservabilityConfiguration_TraceConfiguration
-var ObservabilityConfiguration_ObservabilityConfigurationRevision = &sObservabilityConfiguration_ObservabilityConfigurationRevision
-var ObservabilityConfiguration_Latest = &sObservabilityConfiguration_Latest
-var ObservabilityConfiguration_Status = &sObservabilityConfiguration_Status
-var ObservabilityConfiguration_CreatedAt = &sObservabilityConfiguration_CreatedAt
-var ObservabilityConfiguration_DeletedAt = &sObservabilityConfiguration_DeletedAt
-
-var _ObservabilityConfigurationName = &s_ObservabilityConfigurationName
-
-var ObservabilityConfigurationStatus = &sObservabilityConfigurationStatus
-var ObservabilityConfigurationStatus_ACTIVE = &sObservabilityConfigurationStatus_ACTIVE
-var ObservabilityConfigurationStatus_INACTIVE = &sObservabilityConfigurationStatus_INACTIVE
-
-var ObservabilityConfigurationSummary = &sObservabilityConfigurationSummary
-var ObservabilityConfigurationSummary_ObservabilityConfigurationArn = &sObservabilityConfigurationSummary_ObservabilityConfigurationArn
-var ObservabilityConfigurationSummary_ObservabilityConfigurationName = &sObservabilityConfigurationSummary_ObservabilityConfigurationName
-var ObservabilityConfigurationSummary_ObservabilityConfigurationRevision = &sObservabilityConfigurationSummary_ObservabilityConfigurationRevision
-
-var _ObservabilityConfigurationSummaryList = &s_ObservabilityConfigurationSummaryList
-var _ObservabilityConfigurationSummaryList_member = &s_ObservabilityConfigurationSummaryList_member
-
-var OperationStatus = &sOperationStatus
-var OperationStatus_PENDING = &sOperationStatus_PENDING
-var OperationStatus_IN_PROGRESS = &sOperationStatus_IN_PROGRESS
-var OperationStatus_FAILED = &sOperationStatus_FAILED
-var OperationStatus_SUCCEEDED = &sOperationStatus_SUCCEEDED
-var OperationStatus_ROLLBACK_IN_PROGRESS = &sOperationStatus_ROLLBACK_IN_PROGRESS
-var OperationStatus_ROLLBACK_FAILED = &sOperationStatus_ROLLBACK_FAILED
-var OperationStatus_ROLLBACK_SUCCEEDED = &sOperationStatus_ROLLBACK_SUCCEEDED
-
-var OperationSummary = &sOperationSummary
-var OperationSummary_Id = &sOperationSummary_Id
-var OperationSummary_Type = &sOperationSummary_Type
-var OperationSummary_Status = &sOperationSummary_Status
-var OperationSummary_TargetArn = &sOperationSummary_TargetArn
-var OperationSummary_StartedAt = &sOperationSummary_StartedAt
-var OperationSummary_EndedAt = &sOperationSummary_EndedAt
-var OperationSummary_UpdatedAt = &sOperationSummary_UpdatedAt
-
-var _OperationSummaryList = &s_OperationSummaryList
-var _OperationSummaryList_member = &s_OperationSummaryList_member
-
-var OperationType = &sOperationType
-var OperationType_START_DEPLOYMENT = &sOperationType_START_DEPLOYMENT
-var OperationType_CREATE_SERVICE = &sOperationType_CREATE_SERVICE
-var OperationType_PAUSE_SERVICE = &sOperationType_PAUSE_SERVICE
-var OperationType_RESUME_SERVICE = &sOperationType_RESUME_SERVICE
-var OperationType_DELETE_SERVICE = &sOperationType_DELETE_SERVICE
-var OperationType_UPDATE_SERVICE = &sOperationType_UPDATE_SERVICE
-
-var ProviderType = &sProviderType
-var ProviderType_GITHUB = &sProviderType_GITHUB
-var ProviderType_BITBUCKET = &sProviderType_BITBUCKET
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
-
-var _RoleArn = &s_RoleArn
-
-var Runtime = &sRuntime
-var Runtime_PYTHON_3 = &sRuntime_PYTHON_3
-var Runtime_NODEJS_12 = &sRuntime_NODEJS_12
-var Runtime_NODEJS_14 = &sRuntime_NODEJS_14
-var Runtime_CORRETTO_8 = &sRuntime_CORRETTO_8
-var Runtime_CORRETTO_11 = &sRuntime_CORRETTO_11
-var Runtime_NODEJS_16 = &sRuntime_NODEJS_16
-var Runtime_GO_1 = &sRuntime_GO_1
-var Runtime_DOTNET_6 = &sRuntime_DOTNET_6
-var Runtime_PHP_81 = &sRuntime_PHP_81
-var Runtime_RUBY_31 = &sRuntime_RUBY_31
-var Runtime_PYTHON_311 = &sRuntime_PYTHON_311
-var Runtime_NODEJS_18 = &sRuntime_NODEJS_18
-var Runtime_NODEJS_22 = &sRuntime_NODEJS_22
-
-var _RuntimeEnvironmentSecrets = &s_RuntimeEnvironmentSecrets
-var _RuntimeEnvironmentSecrets_key = &s_RuntimeEnvironmentSecrets_key
-var _RuntimeEnvironmentSecrets_value = &s_RuntimeEnvironmentSecrets_value
-
-var _RuntimeEnvironmentSecretsName = &s_RuntimeEnvironmentSecretsName
-
-var _RuntimeEnvironmentSecretsValue = &s_RuntimeEnvironmentSecretsValue
-
-var _RuntimeEnvironmentVariables = &s_RuntimeEnvironmentVariables
-var _RuntimeEnvironmentVariables_key = &s_RuntimeEnvironmentVariables_key
-var _RuntimeEnvironmentVariables_value = &s_RuntimeEnvironmentVariables_value
-
-var _RuntimeEnvironmentVariablesKey = &s_RuntimeEnvironmentVariablesKey
-
-var _RuntimeEnvironmentVariablesValue = &s_RuntimeEnvironmentVariablesValue
-
-var Service = &sService
-var Service_ServiceName = &sService_ServiceName
-var Service_ServiceId = &sService_ServiceId
-var Service_ServiceArn = &sService_ServiceArn
-var Service_ServiceUrl = &sService_ServiceUrl
-var Service_CreatedAt = &sService_CreatedAt
-var Service_UpdatedAt = &sService_UpdatedAt
-var Service_DeletedAt = &sService_DeletedAt
-var Service_Status = &sService_Status
-var Service_SourceConfiguration = &sService_SourceConfiguration
-var Service_InstanceConfiguration = &sService_InstanceConfiguration
-var Service_EncryptionConfiguration = &sService_EncryptionConfiguration
-var Service_HealthCheckConfiguration = &sService_HealthCheckConfiguration
-var Service_AutoScalingConfigurationSummary = &sService_AutoScalingConfigurationSummary
-var Service_NetworkConfiguration = &sService_NetworkConfiguration
-var Service_ObservabilityConfiguration = &sService_ObservabilityConfiguration
-
-var _ServiceArnList = &s_ServiceArnList
-var _ServiceArnList_member = &s_ServiceArnList_member
-
-var _ServiceId = &s_ServiceId
-
-var _ServiceMaxResults = &s_ServiceMaxResults
-
-var _ServiceName = &s_ServiceName
-
-var ServiceObservabilityConfiguration = &sServiceObservabilityConfiguration
-var ServiceObservabilityConfiguration_ObservabilityEnabled = &sServiceObservabilityConfiguration_ObservabilityEnabled
-var ServiceObservabilityConfiguration_ObservabilityConfigurationArn = &sServiceObservabilityConfiguration_ObservabilityConfigurationArn
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
-
-var ServiceStatus = &sServiceStatus
-var ServiceStatus_CREATE_FAILED = &sServiceStatus_CREATE_FAILED
-var ServiceStatus_RUNNING = &sServiceStatus_RUNNING
-var ServiceStatus_DELETED = &sServiceStatus_DELETED
-var ServiceStatus_DELETE_FAILED = &sServiceStatus_DELETE_FAILED
-var ServiceStatus_PAUSED = &sServiceStatus_PAUSED
-var ServiceStatus_OPERATION_IN_PROGRESS = &sServiceStatus_OPERATION_IN_PROGRESS
-
-var ServiceSummary = &sServiceSummary
-var ServiceSummary_ServiceName = &sServiceSummary_ServiceName
-var ServiceSummary_ServiceId = &sServiceSummary_ServiceId
-var ServiceSummary_ServiceArn = &sServiceSummary_ServiceArn
-var ServiceSummary_ServiceUrl = &sServiceSummary_ServiceUrl
-var ServiceSummary_CreatedAt = &sServiceSummary_CreatedAt
-var ServiceSummary_UpdatedAt = &sServiceSummary_UpdatedAt
-var ServiceSummary_Status = &sServiceSummary_Status
-
-var _ServiceSummaryList = &s_ServiceSummaryList
-var _ServiceSummaryList_member = &s_ServiceSummaryList_member
-
-var SourceCodeVersion = &sSourceCodeVersion
-var SourceCodeVersion_Type = &sSourceCodeVersion_Type
-var SourceCodeVersion_Value = &sSourceCodeVersion_Value
-
-var SourceCodeVersionType = &sSourceCodeVersionType
-var SourceCodeVersionType_BRANCH = &sSourceCodeVersionType_BRANCH
-
-var SourceConfiguration = &sSourceConfiguration
-var SourceConfiguration_CodeRepository = &sSourceConfiguration_CodeRepository
-var SourceConfiguration_ImageRepository = &sSourceConfiguration_ImageRepository
-var SourceConfiguration_AutoDeploymentsEnabled = &sSourceConfiguration_AutoDeploymentsEnabled
-var SourceConfiguration_AuthenticationConfiguration = &sSourceConfiguration_AuthenticationConfiguration
-
-var _SourceDirectory = &s_SourceDirectory
-
-var _StartCommand = &s_StartCommand
-
-var _String = &s_String
-
-var _StringList = &s_StringList
-var _StringList_member = &s_StringList_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _Timestamp = &s_Timestamp
-
-var TraceConfiguration = &sTraceConfiguration
-var TraceConfiguration_Vendor = &sTraceConfiguration_Vendor
-
-var TracingVendor = &sTracingVendor
-var TracingVendor_AWSXRAY = &sTracingVendor_AWSXRAY
-
-var _UUID = &s_UUID
-
-var VpcConnector = &sVpcConnector
-var VpcConnector_VpcConnectorName = &sVpcConnector_VpcConnectorName
-var VpcConnector_VpcConnectorArn = &sVpcConnector_VpcConnectorArn
-var VpcConnector_VpcConnectorRevision = &sVpcConnector_VpcConnectorRevision
-var VpcConnector_Subnets = &sVpcConnector_Subnets
-var VpcConnector_SecurityGroups = &sVpcConnector_SecurityGroups
-var VpcConnector_Status = &sVpcConnector_Status
-var VpcConnector_CreatedAt = &sVpcConnector_CreatedAt
-var VpcConnector_DeletedAt = &sVpcConnector_DeletedAt
-
-var _VpcConnectorName = &s_VpcConnectorName
-
-var _VpcConnectors = &s_VpcConnectors
-var _VpcConnectors_member = &s_VpcConnectors_member
-
-var VpcConnectorStatus = &sVpcConnectorStatus
-var VpcConnectorStatus_ACTIVE = &sVpcConnectorStatus_ACTIVE
-var VpcConnectorStatus_INACTIVE = &sVpcConnectorStatus_INACTIVE
-
-var VpcDNSTarget = &sVpcDNSTarget
-var VpcDNSTarget_VpcIngressConnectionArn = &sVpcDNSTarget_VpcIngressConnectionArn
-var VpcDNSTarget_VpcId = &sVpcDNSTarget_VpcId
-var VpcDNSTarget_DomainName = &sVpcDNSTarget_DomainName
-
-var _VpcDNSTargetList = &s_VpcDNSTargetList
-var _VpcDNSTargetList_member = &s_VpcDNSTargetList_member
-
-var VpcIngressConnection = &sVpcIngressConnection
-var VpcIngressConnection_VpcIngressConnectionArn = &sVpcIngressConnection_VpcIngressConnectionArn
-var VpcIngressConnection_VpcIngressConnectionName = &sVpcIngressConnection_VpcIngressConnectionName
-var VpcIngressConnection_ServiceArn = &sVpcIngressConnection_ServiceArn
-var VpcIngressConnection_Status = &sVpcIngressConnection_Status
-var VpcIngressConnection_AccountId = &sVpcIngressConnection_AccountId
-var VpcIngressConnection_DomainName = &sVpcIngressConnection_DomainName
-var VpcIngressConnection_IngressVpcConfiguration = &sVpcIngressConnection_IngressVpcConfiguration
-var VpcIngressConnection_CreatedAt = &sVpcIngressConnection_CreatedAt
-var VpcIngressConnection_DeletedAt = &sVpcIngressConnection_DeletedAt
-
-var _VpcIngressConnectionName = &s_VpcIngressConnectionName
-
-var VpcIngressConnectionStatus = &sVpcIngressConnectionStatus
-var VpcIngressConnectionStatus_AVAILABLE = &sVpcIngressConnectionStatus_AVAILABLE
-var VpcIngressConnectionStatus_PENDING_CREATION = &sVpcIngressConnectionStatus_PENDING_CREATION
-var VpcIngressConnectionStatus_PENDING_UPDATE = &sVpcIngressConnectionStatus_PENDING_UPDATE
-var VpcIngressConnectionStatus_PENDING_DELETION = &sVpcIngressConnectionStatus_PENDING_DELETION
-var VpcIngressConnectionStatus_FAILED_CREATION = &sVpcIngressConnectionStatus_FAILED_CREATION
-var VpcIngressConnectionStatus_FAILED_UPDATE = &sVpcIngressConnectionStatus_FAILED_UPDATE
-var VpcIngressConnectionStatus_FAILED_DELETION = &sVpcIngressConnectionStatus_FAILED_DELETION
-var VpcIngressConnectionStatus_DELETED = &sVpcIngressConnectionStatus_DELETED
-
-var VpcIngressConnectionSummary = &sVpcIngressConnectionSummary
-var VpcIngressConnectionSummary_VpcIngressConnectionArn = &sVpcIngressConnectionSummary_VpcIngressConnectionArn
-var VpcIngressConnectionSummary_ServiceArn = &sVpcIngressConnectionSummary_ServiceArn
-
-var _VpcIngressConnectionSummaryList = &s_VpcIngressConnectionSummaryList
-var _VpcIngressConnectionSummaryList_member = &s_VpcIngressConnectionSummaryList_member
-
-var AssociateCustomDomainRequest = &sAssociateCustomDomainRequest
-var AssociateCustomDomainRequest_ServiceArn = &sAssociateCustomDomainRequest_ServiceArn
-var AssociateCustomDomainRequest_DomainName = &sAssociateCustomDomainRequest_DomainName
-var AssociateCustomDomainRequest_EnableWWWSubdomain = &sAssociateCustomDomainRequest_EnableWWWSubdomain
-
-var AssociateCustomDomainResponse = &sAssociateCustomDomainResponse
-var AssociateCustomDomainResponse_DNSTarget = &sAssociateCustomDomainResponse_DNSTarget
-var AssociateCustomDomainResponse_ServiceArn = &sAssociateCustomDomainResponse_ServiceArn
-var AssociateCustomDomainResponse_CustomDomain = &sAssociateCustomDomainResponse_CustomDomain
-var AssociateCustomDomainResponse_VpcDNSTargets = &sAssociateCustomDomainResponse_VpcDNSTargets
-
-var CreateAutoScalingConfigurationRequest = &sCreateAutoScalingConfigurationRequest
-var CreateAutoScalingConfigurationRequest_AutoScalingConfigurationName = &sCreateAutoScalingConfigurationRequest_AutoScalingConfigurationName
-var CreateAutoScalingConfigurationRequest_MaxConcurrency = &sCreateAutoScalingConfigurationRequest_MaxConcurrency
-var CreateAutoScalingConfigurationRequest_MinSize = &sCreateAutoScalingConfigurationRequest_MinSize
-var CreateAutoScalingConfigurationRequest_MaxSize = &sCreateAutoScalingConfigurationRequest_MaxSize
-var CreateAutoScalingConfigurationRequest_Tags = &sCreateAutoScalingConfigurationRequest_Tags
-
-var CreateAutoScalingConfigurationResponse = &sCreateAutoScalingConfigurationResponse
-var CreateAutoScalingConfigurationResponse_AutoScalingConfiguration = &sCreateAutoScalingConfigurationResponse_AutoScalingConfiguration
-
-var CreateConnectionRequest = &sCreateConnectionRequest
-var CreateConnectionRequest_ConnectionName = &sCreateConnectionRequest_ConnectionName
-var CreateConnectionRequest_ProviderType = &sCreateConnectionRequest_ProviderType
-var CreateConnectionRequest_Tags = &sCreateConnectionRequest_Tags
-
-var CreateConnectionResponse = &sCreateConnectionResponse
-var CreateConnectionResponse_Connection = &sCreateConnectionResponse_Connection
-
-var CreateObservabilityConfigurationRequest = &sCreateObservabilityConfigurationRequest
-var CreateObservabilityConfigurationRequest_ObservabilityConfigurationName = &sCreateObservabilityConfigurationRequest_ObservabilityConfigurationName
-var CreateObservabilityConfigurationRequest_TraceConfiguration = &sCreateObservabilityConfigurationRequest_TraceConfiguration
-var CreateObservabilityConfigurationRequest_Tags = &sCreateObservabilityConfigurationRequest_Tags
-
-var CreateObservabilityConfigurationResponse = &sCreateObservabilityConfigurationResponse
-var CreateObservabilityConfigurationResponse_ObservabilityConfiguration = &sCreateObservabilityConfigurationResponse_ObservabilityConfiguration
-
-var CreateServiceRequest = &sCreateServiceRequest
-var CreateServiceRequest_ServiceName = &sCreateServiceRequest_ServiceName
-var CreateServiceRequest_SourceConfiguration = &sCreateServiceRequest_SourceConfiguration
-var CreateServiceRequest_InstanceConfiguration = &sCreateServiceRequest_InstanceConfiguration
-var CreateServiceRequest_Tags = &sCreateServiceRequest_Tags
-var CreateServiceRequest_EncryptionConfiguration = &sCreateServiceRequest_EncryptionConfiguration
-var CreateServiceRequest_HealthCheckConfiguration = &sCreateServiceRequest_HealthCheckConfiguration
-var CreateServiceRequest_AutoScalingConfigurationArn = &sCreateServiceRequest_AutoScalingConfigurationArn
-var CreateServiceRequest_NetworkConfiguration = &sCreateServiceRequest_NetworkConfiguration
-var CreateServiceRequest_ObservabilityConfiguration = &sCreateServiceRequest_ObservabilityConfiguration
-
-var CreateServiceResponse = &sCreateServiceResponse
-var CreateServiceResponse_Service = &sCreateServiceResponse_Service
-var CreateServiceResponse_OperationId = &sCreateServiceResponse_OperationId
-
-var CreateVpcConnectorRequest = &sCreateVpcConnectorRequest
-var CreateVpcConnectorRequest_VpcConnectorName = &sCreateVpcConnectorRequest_VpcConnectorName
-var CreateVpcConnectorRequest_Subnets = &sCreateVpcConnectorRequest_Subnets
-var CreateVpcConnectorRequest_SecurityGroups = &sCreateVpcConnectorRequest_SecurityGroups
-var CreateVpcConnectorRequest_Tags = &sCreateVpcConnectorRequest_Tags
-
-var CreateVpcConnectorResponse = &sCreateVpcConnectorResponse
-var CreateVpcConnectorResponse_VpcConnector = &sCreateVpcConnectorResponse_VpcConnector
-
-var CreateVpcIngressConnectionRequest = &sCreateVpcIngressConnectionRequest
-var CreateVpcIngressConnectionRequest_ServiceArn = &sCreateVpcIngressConnectionRequest_ServiceArn
-var CreateVpcIngressConnectionRequest_VpcIngressConnectionName = &sCreateVpcIngressConnectionRequest_VpcIngressConnectionName
-var CreateVpcIngressConnectionRequest_IngressVpcConfiguration = &sCreateVpcIngressConnectionRequest_IngressVpcConfiguration
-var CreateVpcIngressConnectionRequest_Tags = &sCreateVpcIngressConnectionRequest_Tags
-
-var CreateVpcIngressConnectionResponse = &sCreateVpcIngressConnectionResponse
-var CreateVpcIngressConnectionResponse_VpcIngressConnection = &sCreateVpcIngressConnectionResponse_VpcIngressConnection
-
-var DeleteAutoScalingConfigurationRequest = &sDeleteAutoScalingConfigurationRequest
-var DeleteAutoScalingConfigurationRequest_AutoScalingConfigurationArn = &sDeleteAutoScalingConfigurationRequest_AutoScalingConfigurationArn
-var DeleteAutoScalingConfigurationRequest_DeleteAllRevisions = &sDeleteAutoScalingConfigurationRequest_DeleteAllRevisions
-
-var DeleteAutoScalingConfigurationResponse = &sDeleteAutoScalingConfigurationResponse
-var DeleteAutoScalingConfigurationResponse_AutoScalingConfiguration = &sDeleteAutoScalingConfigurationResponse_AutoScalingConfiguration
-
-var DeleteConnectionRequest = &sDeleteConnectionRequest
-var DeleteConnectionRequest_ConnectionArn = &sDeleteConnectionRequest_ConnectionArn
-
-var DeleteConnectionResponse = &sDeleteConnectionResponse
-var DeleteConnectionResponse_Connection = &sDeleteConnectionResponse_Connection
-
-var DeleteObservabilityConfigurationRequest = &sDeleteObservabilityConfigurationRequest
-var DeleteObservabilityConfigurationRequest_ObservabilityConfigurationArn = &sDeleteObservabilityConfigurationRequest_ObservabilityConfigurationArn
-
-var DeleteObservabilityConfigurationResponse = &sDeleteObservabilityConfigurationResponse
-var DeleteObservabilityConfigurationResponse_ObservabilityConfiguration = &sDeleteObservabilityConfigurationResponse_ObservabilityConfiguration
-
-var DeleteServiceRequest = &sDeleteServiceRequest
-var DeleteServiceRequest_ServiceArn = &sDeleteServiceRequest_ServiceArn
-
-var DeleteServiceResponse = &sDeleteServiceResponse
-var DeleteServiceResponse_Service = &sDeleteServiceResponse_Service
-var DeleteServiceResponse_OperationId = &sDeleteServiceResponse_OperationId
-
-var DeleteVpcConnectorRequest = &sDeleteVpcConnectorRequest
-var DeleteVpcConnectorRequest_VpcConnectorArn = &sDeleteVpcConnectorRequest_VpcConnectorArn
-
-var DeleteVpcConnectorResponse = &sDeleteVpcConnectorResponse
-var DeleteVpcConnectorResponse_VpcConnector = &sDeleteVpcConnectorResponse_VpcConnector
-
-var DeleteVpcIngressConnectionRequest = &sDeleteVpcIngressConnectionRequest
-var DeleteVpcIngressConnectionRequest_VpcIngressConnectionArn = &sDeleteVpcIngressConnectionRequest_VpcIngressConnectionArn
-
-var DeleteVpcIngressConnectionResponse = &sDeleteVpcIngressConnectionResponse
-var DeleteVpcIngressConnectionResponse_VpcIngressConnection = &sDeleteVpcIngressConnectionResponse_VpcIngressConnection
-
-var DescribeAutoScalingConfigurationRequest = &sDescribeAutoScalingConfigurationRequest
-var DescribeAutoScalingConfigurationRequest_AutoScalingConfigurationArn = &sDescribeAutoScalingConfigurationRequest_AutoScalingConfigurationArn
-
-var DescribeAutoScalingConfigurationResponse = &sDescribeAutoScalingConfigurationResponse
-var DescribeAutoScalingConfigurationResponse_AutoScalingConfiguration = &sDescribeAutoScalingConfigurationResponse_AutoScalingConfiguration
-
-var DescribeCustomDomainsRequest = &sDescribeCustomDomainsRequest
-var DescribeCustomDomainsRequest_ServiceArn = &sDescribeCustomDomainsRequest_ServiceArn
-var DescribeCustomDomainsRequest_NextToken = &sDescribeCustomDomainsRequest_NextToken
-var DescribeCustomDomainsRequest_MaxResults = &sDescribeCustomDomainsRequest_MaxResults
-
-var DescribeCustomDomainsResponse = &sDescribeCustomDomainsResponse
-var DescribeCustomDomainsResponse_DNSTarget = &sDescribeCustomDomainsResponse_DNSTarget
-var DescribeCustomDomainsResponse_ServiceArn = &sDescribeCustomDomainsResponse_ServiceArn
-var DescribeCustomDomainsResponse_CustomDomains = &sDescribeCustomDomainsResponse_CustomDomains
-var DescribeCustomDomainsResponse_VpcDNSTargets = &sDescribeCustomDomainsResponse_VpcDNSTargets
-var DescribeCustomDomainsResponse_NextToken = &sDescribeCustomDomainsResponse_NextToken
-
-var DescribeObservabilityConfigurationRequest = &sDescribeObservabilityConfigurationRequest
-var DescribeObservabilityConfigurationRequest_ObservabilityConfigurationArn = &sDescribeObservabilityConfigurationRequest_ObservabilityConfigurationArn
-
-var DescribeObservabilityConfigurationResponse = &sDescribeObservabilityConfigurationResponse
-var DescribeObservabilityConfigurationResponse_ObservabilityConfiguration = &sDescribeObservabilityConfigurationResponse_ObservabilityConfiguration
-
-var DescribeServiceRequest = &sDescribeServiceRequest
-var DescribeServiceRequest_ServiceArn = &sDescribeServiceRequest_ServiceArn
-
-var DescribeServiceResponse = &sDescribeServiceResponse
-var DescribeServiceResponse_Service = &sDescribeServiceResponse_Service
-
-var DescribeVpcConnectorRequest = &sDescribeVpcConnectorRequest
-var DescribeVpcConnectorRequest_VpcConnectorArn = &sDescribeVpcConnectorRequest_VpcConnectorArn
-
-var DescribeVpcConnectorResponse = &sDescribeVpcConnectorResponse
-var DescribeVpcConnectorResponse_VpcConnector = &sDescribeVpcConnectorResponse_VpcConnector
-
-var DescribeVpcIngressConnectionRequest = &sDescribeVpcIngressConnectionRequest
-var DescribeVpcIngressConnectionRequest_VpcIngressConnectionArn = &sDescribeVpcIngressConnectionRequest_VpcIngressConnectionArn
-
-var DescribeVpcIngressConnectionResponse = &sDescribeVpcIngressConnectionResponse
-var DescribeVpcIngressConnectionResponse_VpcIngressConnection = &sDescribeVpcIngressConnectionResponse_VpcIngressConnection
-
-var DisassociateCustomDomainRequest = &sDisassociateCustomDomainRequest
-var DisassociateCustomDomainRequest_ServiceArn = &sDisassociateCustomDomainRequest_ServiceArn
-var DisassociateCustomDomainRequest_DomainName = &sDisassociateCustomDomainRequest_DomainName
-
-var DisassociateCustomDomainResponse = &sDisassociateCustomDomainResponse
-var DisassociateCustomDomainResponse_DNSTarget = &sDisassociateCustomDomainResponse_DNSTarget
-var DisassociateCustomDomainResponse_ServiceArn = &sDisassociateCustomDomainResponse_ServiceArn
-var DisassociateCustomDomainResponse_CustomDomain = &sDisassociateCustomDomainResponse_CustomDomain
-var DisassociateCustomDomainResponse_VpcDNSTargets = &sDisassociateCustomDomainResponse_VpcDNSTargets
-
-var ListAutoScalingConfigurationsRequest = &sListAutoScalingConfigurationsRequest
-var ListAutoScalingConfigurationsRequest_AutoScalingConfigurationName = &sListAutoScalingConfigurationsRequest_AutoScalingConfigurationName
-var ListAutoScalingConfigurationsRequest_LatestOnly = &sListAutoScalingConfigurationsRequest_LatestOnly
-var ListAutoScalingConfigurationsRequest_MaxResults = &sListAutoScalingConfigurationsRequest_MaxResults
-var ListAutoScalingConfigurationsRequest_NextToken = &sListAutoScalingConfigurationsRequest_NextToken
-
-var ListAutoScalingConfigurationsResponse = &sListAutoScalingConfigurationsResponse
-var ListAutoScalingConfigurationsResponse_AutoScalingConfigurationSummaryList = &sListAutoScalingConfigurationsResponse_AutoScalingConfigurationSummaryList
-var ListAutoScalingConfigurationsResponse_NextToken = &sListAutoScalingConfigurationsResponse_NextToken
-
-var ListConnectionsRequest = &sListConnectionsRequest
-var ListConnectionsRequest_ConnectionName = &sListConnectionsRequest_ConnectionName
-var ListConnectionsRequest_MaxResults = &sListConnectionsRequest_MaxResults
-var ListConnectionsRequest_NextToken = &sListConnectionsRequest_NextToken
-
-var ListConnectionsResponse = &sListConnectionsResponse
-var ListConnectionsResponse_ConnectionSummaryList = &sListConnectionsResponse_ConnectionSummaryList
-var ListConnectionsResponse_NextToken = &sListConnectionsResponse_NextToken
-
-var ListObservabilityConfigurationsRequest = &sListObservabilityConfigurationsRequest
-var ListObservabilityConfigurationsRequest_ObservabilityConfigurationName = &sListObservabilityConfigurationsRequest_ObservabilityConfigurationName
-var ListObservabilityConfigurationsRequest_LatestOnly = &sListObservabilityConfigurationsRequest_LatestOnly
-var ListObservabilityConfigurationsRequest_MaxResults = &sListObservabilityConfigurationsRequest_MaxResults
-var ListObservabilityConfigurationsRequest_NextToken = &sListObservabilityConfigurationsRequest_NextToken
-
-var ListObservabilityConfigurationsResponse = &sListObservabilityConfigurationsResponse
-var ListObservabilityConfigurationsResponse_ObservabilityConfigurationSummaryList = &sListObservabilityConfigurationsResponse_ObservabilityConfigurationSummaryList
-var ListObservabilityConfigurationsResponse_NextToken = &sListObservabilityConfigurationsResponse_NextToken
-
-var ListOperationsRequest = &sListOperationsRequest
-var ListOperationsRequest_ServiceArn = &sListOperationsRequest_ServiceArn
-var ListOperationsRequest_NextToken = &sListOperationsRequest_NextToken
-var ListOperationsRequest_MaxResults = &sListOperationsRequest_MaxResults
-
-var ListOperationsResponse = &sListOperationsResponse
-var ListOperationsResponse_OperationSummaryList = &sListOperationsResponse_OperationSummaryList
-var ListOperationsResponse_NextToken = &sListOperationsResponse_NextToken
-
-var ListServicesForAutoScalingConfigurationRequest = &sListServicesForAutoScalingConfigurationRequest
-var ListServicesForAutoScalingConfigurationRequest_AutoScalingConfigurationArn = &sListServicesForAutoScalingConfigurationRequest_AutoScalingConfigurationArn
-var ListServicesForAutoScalingConfigurationRequest_MaxResults = &sListServicesForAutoScalingConfigurationRequest_MaxResults
-var ListServicesForAutoScalingConfigurationRequest_NextToken = &sListServicesForAutoScalingConfigurationRequest_NextToken
-
-var ListServicesForAutoScalingConfigurationResponse = &sListServicesForAutoScalingConfigurationResponse
-var ListServicesForAutoScalingConfigurationResponse_ServiceArnList = &sListServicesForAutoScalingConfigurationResponse_ServiceArnList
-var ListServicesForAutoScalingConfigurationResponse_NextToken = &sListServicesForAutoScalingConfigurationResponse_NextToken
-
-var ListServicesRequest = &sListServicesRequest
-var ListServicesRequest_NextToken = &sListServicesRequest_NextToken
-var ListServicesRequest_MaxResults = &sListServicesRequest_MaxResults
-
-var ListServicesResponse = &sListServicesResponse
-var ListServicesResponse_ServiceSummaryList = &sListServicesResponse_ServiceSummaryList
-var ListServicesResponse_NextToken = &sListServicesResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var ListVpcConnectorsRequest = &sListVpcConnectorsRequest
-var ListVpcConnectorsRequest_MaxResults = &sListVpcConnectorsRequest_MaxResults
-var ListVpcConnectorsRequest_NextToken = &sListVpcConnectorsRequest_NextToken
-
-var ListVpcConnectorsResponse = &sListVpcConnectorsResponse
-var ListVpcConnectorsResponse_VpcConnectors = &sListVpcConnectorsResponse_VpcConnectors
-var ListVpcConnectorsResponse_NextToken = &sListVpcConnectorsResponse_NextToken
-
-var ListVpcIngressConnectionsRequest = &sListVpcIngressConnectionsRequest
-var ListVpcIngressConnectionsRequest_Filter = &sListVpcIngressConnectionsRequest_Filter
-var ListVpcIngressConnectionsRequest_MaxResults = &sListVpcIngressConnectionsRequest_MaxResults
-var ListVpcIngressConnectionsRequest_NextToken = &sListVpcIngressConnectionsRequest_NextToken
-
-var ListVpcIngressConnectionsResponse = &sListVpcIngressConnectionsResponse
-var ListVpcIngressConnectionsResponse_VpcIngressConnectionSummaryList = &sListVpcIngressConnectionsResponse_VpcIngressConnectionSummaryList
-var ListVpcIngressConnectionsResponse_NextToken = &sListVpcIngressConnectionsResponse_NextToken
-
-var PauseServiceRequest = &sPauseServiceRequest
-var PauseServiceRequest_ServiceArn = &sPauseServiceRequest_ServiceArn
-
-var PauseServiceResponse = &sPauseServiceResponse
-var PauseServiceResponse_Service = &sPauseServiceResponse_Service
-var PauseServiceResponse_OperationId = &sPauseServiceResponse_OperationId
-
-var ResumeServiceRequest = &sResumeServiceRequest
-var ResumeServiceRequest_ServiceArn = &sResumeServiceRequest_ServiceArn
-
-var ResumeServiceResponse = &sResumeServiceResponse
-var ResumeServiceResponse_Service = &sResumeServiceResponse_Service
-var ResumeServiceResponse_OperationId = &sResumeServiceResponse_OperationId
-
-var StartDeploymentRequest = &sStartDeploymentRequest
-var StartDeploymentRequest_ServiceArn = &sStartDeploymentRequest_ServiceArn
-
-var StartDeploymentResponse = &sStartDeploymentResponse
-var StartDeploymentResponse_OperationId = &sStartDeploymentResponse_OperationId
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateDefaultAutoScalingConfigurationRequest = &sUpdateDefaultAutoScalingConfigurationRequest
-var UpdateDefaultAutoScalingConfigurationRequest_AutoScalingConfigurationArn = &sUpdateDefaultAutoScalingConfigurationRequest_AutoScalingConfigurationArn
-
-var UpdateDefaultAutoScalingConfigurationResponse = &sUpdateDefaultAutoScalingConfigurationResponse
-var UpdateDefaultAutoScalingConfigurationResponse_AutoScalingConfiguration = &sUpdateDefaultAutoScalingConfigurationResponse_AutoScalingConfiguration
-
-var UpdateServiceRequest = &sUpdateServiceRequest
-var UpdateServiceRequest_ServiceArn = &sUpdateServiceRequest_ServiceArn
-var UpdateServiceRequest_SourceConfiguration = &sUpdateServiceRequest_SourceConfiguration
-var UpdateServiceRequest_InstanceConfiguration = &sUpdateServiceRequest_InstanceConfiguration
-var UpdateServiceRequest_AutoScalingConfigurationArn = &sUpdateServiceRequest_AutoScalingConfigurationArn
-var UpdateServiceRequest_HealthCheckConfiguration = &sUpdateServiceRequest_HealthCheckConfiguration
-var UpdateServiceRequest_NetworkConfiguration = &sUpdateServiceRequest_NetworkConfiguration
-var UpdateServiceRequest_ObservabilityConfiguration = &sUpdateServiceRequest_ObservabilityConfiguration
-
-var UpdateServiceResponse = &sUpdateServiceResponse
-var UpdateServiceResponse_Service = &sUpdateServiceResponse_Service
-var UpdateServiceResponse_OperationId = &sUpdateServiceResponse_OperationId
-
-var UpdateVpcIngressConnectionRequest = &sUpdateVpcIngressConnectionRequest
-var UpdateVpcIngressConnectionRequest_VpcIngressConnectionArn = &sUpdateVpcIngressConnectionRequest_VpcIngressConnectionArn
-var UpdateVpcIngressConnectionRequest_IngressVpcConfiguration = &sUpdateVpcIngressConnectionRequest_IngressVpcConfiguration
-
-var UpdateVpcIngressConnectionResponse = &sUpdateVpcIngressConnectionResponse
-var UpdateVpcIngressConnectionResponse_VpcIngressConnection = &sUpdateVpcIngressConnectionResponse_VpcIngressConnection
-
-var AppRunner = &smithy.ServiceSchema{Schema: &s_AppRunner, Version: "2020-05-15"}
+var saNqs = s(&iaNqs, nil, nil, kO, &eaNqs)
+var sxqu8 = s(&ixqu8, nil, nil, kO, &exqu8)
+var s0Ivg = s(&i0Ivg, nil, nil, kO, &e0Ivg)
+var spCxH = s(&ipCxH, nil, nil, kO, &epCxH)
+var sEohG = s(&iEohG, nil, nil, kO, &eEohG)
+var sShnP = s(&iShnP, nil, nil, kO, &eShnP)
+var s0r9M = s(&i0r9M, nil, nil, kO, &e0r9M)
+var scJKp = s(&icJKp, nil, nil, kO, &ecJKp)
+var sgA3c = s(&igA3c, nil, nil, kO, &egA3c)
+var s9jas = s(&i9jas, nil, nil, kO, &e9jas)
+var sSKyh = s(&iSKyh, nil, nil, kO, &eSKyh)
+var sdWYk = s(&idWYk, nil, nil, kO, &edWYk)
+var sUTxk = s(&iUTxk, nil, nil, kO, &eUTxk)
+var sNclg = s(&iNclg, nil, nil, kO, &eNclg)
+var s5c0h = s(&i5c0h, nil, nil, kO, &e5c0h)
+var sxkI3 = s(&ixkI3, nil, nil, kO, &exkI3)
+var sYsVc = s(&iYsVc, nil, nil, kO, &eYsVc)
+var s2PwU = s(&i2PwU, nil, nil, kO, &e2PwU)
+var sjvyX = s(&ijvyX, nil, nil, kO, &ejvyX)
+var sF1Gc = s(&iF1Gc, nil, nil, kO, &eF1Gc)
+var sPzgN = s(&iPzgN, nil, nil, kO, &ePzgN)
+var sEZnD = s(&iEZnD, nil, nil, kO, &eEZnD)
+var sTTiS = s(&iTTiS, nil, nil, kO, &eTTiS)
+var sPUGN = s(&iPUGN, nil, nil, kO, &ePUGN)
+var sJ36r = s(&iJ36r, nil, nil, kO, &eJ36r)
+var sMqom = s(&iMqom, nil, nil, kO, &eMqom)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var s5ODZ = s(&i5ODZ, nil, nil, kO, &e5ODZ)
+var sXwOr = s(&iXwOr, nil, nil, kO, &eXwOr)
+var sq261 = s(&iq261, nil, nil, kO, &eq261)
+var syD5u = s(&iyD5u, nil, nil, kO, &eyD5u)
+var skH4s = s(&ikH4s, nil, nil, kO, &ekH4s)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s9H4l = s(&i9H4l, nil, nil, kO, &e9H4l)
+var s0nzp = s(&i0nzp, nil, nil, kO, &e0nzp)
+var s3IHB = s(&i3IHB, nil, nil, kO, &e3IHB)
+var sg0iP = s(&ig0iP, nil, &t1, kV, &eg0iP)
+var sOixg = s(&iOixg, nil, nil, ks, &eOixg)
+var s3pjf = s(&i3pjf, nil, nil, ki, &e3pjf)
+var sUtMX = s(&iUtMX, nil, nil, ki, &eUtMX)
+var sizqO = s(&iizqO, nil, nil, ki, &eizqO)
+var smAxj = s(&imAxj, &mmAxj, nil, kT, &emAxj)
+var sISz4 = f("ConnectionArn", &iOixg, nil, nil, ks, &eISz4)
+var sk8eI = f("AccessRoleArn", &iRsV6, nil, nil, ks, &ek8eI)
+var s6wqy = s(&i6wqy, &m6wqy, nil, kT, &e6wqy)
+var s9Qw1 = f("AutoScalingConfigurationArn", &iOixg, nil, nil, ks, &e9Qw1)
+var sjy6F = f("AutoScalingConfigurationName", &iF5er, nil, nil, ks, &ejy6F)
+var s43Ty = f("AutoScalingConfigurationRevision", &iapD7, nil, nil, ki, &e43Ty)
+var sk3E1 = f("Latest", &iLIcj, nil, nil, kz, &ek3E1)
+var se0j4 = f("Status", &iuO9j, &muO9j, nil, ke, &ee0j4)
+var s5gbo = f("MaxConcurrency", &iWAMp, nil, nil, ki, &e5gbo)
+var s4jTQ = f("MinSize", &ij2a4, nil, nil, ki, &e4jTQ)
+var so0O8 = f("MaxSize", &ifJyu, nil, nil, ki, &eo0O8)
+var sC140 = f("CreatedAt", &inIVj, nil, nil, kt, &eC140)
+var sdK14 = f("DeletedAt", &inIVj, nil, nil, kt, &edK14)
+var ssKou = f("HasAssociatedService", &isX1T, nil, nil, kz, &esKou)
+var sGW5R = f("IsDefault", &iALKB, nil, nil, kz, &eGW5R)
+var sF5er = s(&iF5er, nil, nil, ks, &eF5er)
+var sapD7 = s(&iapD7, nil, nil, ki, &eapD7)
+var suO9j = s(&iuO9j, &muO9j, nil, ke, &euO9j)
+var sk8Jd = f("ACTIVE", &pUnit, nil, nil, kT, &ek8Jd)
+var sCZIQ = f("INACTIVE", &pUnit, nil, nil, kT, &eCZIQ)
+var s9JES = s(&i9JES, &m9JES, nil, kT, &e9JES)
+var sFpwp = f("AutoScalingConfigurationArn", &iOixg, nil, nil, ks, &eFpwp)
+var sGFob = f("AutoScalingConfigurationName", &iF5er, nil, nil, ks, &eGFob)
+var syHN0 = f("AutoScalingConfigurationRevision", &iaffA, nil, nil, ki, &eyHN0)
+var sWyqW = f("Status", &iuO9j, &muO9j, nil, ke, &eWyqW)
+var svYN0 = f("CreatedAt", &inIVj, nil, nil, kt, &evYN0)
+var sR8LL = f("HasAssociatedService", &isX1T, nil, nil, kz, &eR8LL)
+var svzWm = f("IsDefault", &iALKB, nil, nil, kz, &evzWm)
+var sQz76 = s(&iQz76, &mQz76, nil, kL, &eQz76)
+var stUO3 = f("member", &i9JES, &m9JES, nil, kT, &etUO3)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sl7zJ = s(&il7zJ, nil, &t2, ks, &el7zJ)
+var sCWrH = s(&iCWrH, &mCWrH, nil, kT, &eCWrH)
+var sKgJk = f("Name", &iLdlk, nil, nil, ks, &eKgJk)
+var sRybk = f("Type", &iLdlk, nil, nil, ks, &eRybk)
+var sKgli = f("Value", &iLdlk, nil, nil, ks, &eKgli)
+var sAMhc = f("Status", &iVroY, &mVroY, nil, ke, &eAMhc)
+var s1EL6 = s(&i1EL6, &m1EL6, nil, kL, &e1EL6)
+var sZ1JM = f("member", &iCWrH, &mCWrH, nil, kT, &eZ1JM)
+var sVroY = s(&iVroY, &mVroY, nil, ke, &eVroY)
+var sYdqL = f("PENDING_VALIDATION", &pUnit, nil, nil, kT, &eYdqL)
+var sfxQ7 = f("SUCCESS", &pUnit, nil, nil, kT, &efxQ7)
+var sAMLF = f("FAILED", &pUnit, nil, nil, kT, &eAMLF)
+var swhAe = s(&iwhAe, &mwhAe, nil, kT, &ewhAe)
+var sJko9 = f("ConfigurationSource", &i00Sk, &m00Sk, nil, ke, &eJko9)
+var sKjtC = f("CodeConfigurationValues", &iwFVw, &mwFVw, nil, kT, &eKjtC)
+var swFVw = s(&iwFVw, &mwFVw, nil, kT, &ewFVw)
+var soqNS = f("Runtime", &iqmWL, &mqmWL, nil, ke, &eoqNS)
+var stT8z = f("BuildCommand", &il7zJ, nil, &t3, ks, &etT8z)
+var skWST = f("StartCommand", &idFFc, nil, &t3, ks, &ekWST)
+var sFpnu = f("Port", &iLdlk, nil, nil, ks, &eFpnu)
+var ssy3U = f("RuntimeEnvironmentVariables", &idtEM, &mdtEM, nil, kM, &esy3U)
+var skxgQ = f("RuntimeEnvironmentSecrets", &iugyB, &mugyB, nil, kM, &ekxgQ)
+var sngdY = s(&ingdY, &mngdY, nil, kT, &engdY)
+var sTKVR = f("RepositoryUrl", &iLdlk, nil, nil, ks, &eTKVR)
+var sWu2q = f("SourceCodeVersion", &iFhGS, &mFhGS, nil, kT, &eWu2q)
+var s5kCi = f("CodeConfiguration", &iwhAe, &mwhAe, nil, kT, &e5kCi)
+var sROmq = f("SourceDirectory", &ierSF, nil, nil, ks, &eROmq)
+var s00Sk = s(&i00Sk, &m00Sk, nil, ke, &e00Sk)
+var siTAZ = f("REPOSITORY", &pUnit, nil, nil, kT, &eiTAZ)
+var sQ9m8 = f("API", &pUnit, nil, nil, kT, &eQ9m8)
+var sjTBm = s(&ijTBm, &mjTBm, nil, kT, &ejTBm)
+var sOrg4 = f("ConnectionName", &iooog, nil, nil, ks, &eOrg4)
+var sRpwP = f("ConnectionArn", &iOixg, nil, nil, ks, &eRpwP)
+var so4ER = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &eo4ER)
+var ssHfi = f("Status", &iKKyN, &mKKyN, nil, ke, &esHfi)
+var sKuSZ = f("CreatedAt", &inIVj, nil, nil, kt, &eKuSZ)
+var sooog = s(&iooog, nil, nil, ks, &eooog)
+var sKKyN = s(&iKKyN, &mKKyN, nil, ke, &eKKyN)
+var sEbSr = f("PENDING_HANDSHAKE", &pUnit, nil, nil, kT, &eEbSr)
+var svS5G = f("AVAILABLE", &pUnit, nil, nil, kT, &evS5G)
+var sJK5t = f("ERROR", &pUnit, nil, nil, kT, &eJK5t)
+var s1Jfs = f("DELETED", &pUnit, nil, nil, kT, &e1Jfs)
+var sOh3w = s(&iOh3w, &mOh3w, nil, kT, &eOh3w)
+var sEct0 = f("ConnectionName", &iooog, nil, nil, ks, &eEct0)
+var sEPtT = f("ConnectionArn", &iOixg, nil, nil, ks, &eEPtT)
+var sbLUC = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &ebLUC)
+var sVZMz = f("Status", &iKKyN, &mKKyN, nil, ke, &eVZMz)
+var s0SVG = f("CreatedAt", &inIVj, nil, nil, kt, &e0SVG)
+var scbVZ = s(&icbVZ, &mcbVZ, nil, kL, &ecbVZ)
+var s7GzO = f("member", &iOh3w, &mOh3w, nil, kT, &e7GzO)
+var sBuEC = s(&iBuEC, nil, nil, ks, &eBuEC)
+var sgOOP = s(&igOOP, &mgOOP, nil, kT, &egOOP)
+var smEGb = f("DomainName", &ivlIr, nil, nil, ks, &emEGb)
+var sEMHX = f("EnableWWWSubdomain", &iZMQT, nil, nil, kz, &eEMHX)
+var slYlx = f("CertificateValidationRecords", &i1EL6, &m1EL6, nil, kL, &elYlx)
+var sbfOm = f("Status", &iayFT, &mayFT, nil, ke, &ebfOm)
+var sayFT = s(&iayFT, &mayFT, nil, ke, &eayFT)
+var sux62 = f("CREATING", &pUnit, nil, nil, kT, &eux62)
+var s0Fhp = f("CREATE_FAILED", &pUnit, nil, nil, kT, &e0Fhp)
+var sxJzS = f("ACTIVE", &pUnit, nil, nil, kT, &exJzS)
+var svFJo = f("DELETING", &pUnit, nil, nil, kT, &evFJo)
+var sym0v = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eym0v)
+var sVkwR = f("PENDING_CERTIFICATE_DNS_VALIDATION", &pUnit, nil, nil, kT, &eVkwR)
+var sRjcE = f("BINDING_CERTIFICATE", &pUnit, nil, nil, kT, &eRjcE)
+var sX4aA = s(&iX4aA, &mX4aA, nil, kL, &eX4aA)
+var s0R4R = f("member", &igOOP, &mgOOP, nil, kT, &e0R4R)
+var sdEZB = s(&idEZB, nil, nil, ks, &edEZB)
+var skcGC = s(&ikcGC, nil, nil, ki, &ekcGC)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var sj1JX = s(&ij1JX, &mj1JX, nil, kT, &ej1JX)
+var sSZ2H = f("EgressType", &i2Zb6, &m2Zb6, nil, ke, &eSZ2H)
+var sAEgh = f("VpcConnectorArn", &iOixg, nil, nil, ks, &eAEgh)
+var s2Zb6 = s(&i2Zb6, &m2Zb6, nil, ke, &e2Zb6)
+var sb7ub = f("DEFAULT", &pUnit, nil, nil, kT, &eb7ub)
+var siHUM = f("VPC", &pUnit, nil, nil, kT, &eiHUM)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var seg3N = f("KmsKey", &iNyb9, nil, nil, ks, &eeg3N)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var ssX1T = s(&isX1T, nil, nil, kz, &esX1T)
+var s7QIs = s(&i7QIs, &m7QIs, nil, kT, &e7QIs)
+var sbJaY = f("Protocol", &iRHem, &mRHem, nil, ke, &ebJaY)
+var s1p2d = f("Path", &iPVHI, nil, nil, ks, &e1p2d)
+var sRHRX = f("Interval", &ixEv8, nil, nil, ki, &eRHRX)
+var ssBto = f("Timeout", &iyRBJ, nil, nil, ki, &esBto)
+var seQyQ = f("HealthyThreshold", &iBflk, nil, nil, ki, &eeQyQ)
+var sKCVl = f("UnhealthyThreshold", &iKFFI, nil, nil, ki, &eKCVl)
+var sBflk = s(&iBflk, nil, nil, ki, &eBflk)
+var sxEv8 = s(&ixEv8, nil, nil, ki, &exEv8)
+var sPVHI = s(&iPVHI, nil, nil, ks, &ePVHI)
+var sRHem = s(&iRHem, &mRHem, nil, ke, &eRHem)
+var szAzu = f("TCP", &pUnit, nil, nil, kT, &ezAzu)
+var s8WO1 = f("HTTP", &pUnit, nil, nil, kT, &e8WO1)
+var syRBJ = s(&iyRBJ, nil, nil, ki, &eyRBJ)
+var sKFFI = s(&iKFFI, nil, nil, ki, &eKFFI)
+var sxR3F = s(&ixR3F, &mxR3F, nil, kT, &exR3F)
+var sMezc = f("RuntimeEnvironmentVariables", &idtEM, &mdtEM, nil, kM, &eMezc)
+var suzrk = f("StartCommand", &idFFc, nil, &t3, ks, &euzrk)
+var sol74 = f("Port", &iLdlk, nil, nil, ks, &eol74)
+var sgE1y = f("RuntimeEnvironmentSecrets", &iugyB, &mugyB, nil, kM, &egE1y)
+var sAiun = s(&iAiun, nil, nil, ks, &eAiun)
+var saMgF = s(&iaMgF, &maMgF, nil, kT, &eaMgF)
+var s8QKM = f("ImageIdentifier", &iAiun, nil, nil, ks, &e8QKM)
+var sa1NK = f("ImageConfiguration", &ixR3F, &mxR3F, nil, kT, &ea1NK)
+var smFqI = f("ImageRepositoryType", &ij0mw, &mj0mw, nil, ke, &emFqI)
+var sj0mw = s(&ij0mw, &mj0mw, nil, ke, &ej0mw)
+var sqau8 = f("ECR", &pUnit, nil, nil, kT, &eqau8)
+var sN7AI = f("ECR_PUBLIC", &pUnit, nil, nil, kT, &eN7AI)
+var svRp2 = s(&ivRp2, &mvRp2, nil, kT, &evRp2)
+var sjIs4 = f("IsPubliclyAccessible", &iQ92R, nil, nil, kz, &ejIs4)
+var sankg = s(&iankg, &mankg, nil, kT, &eankg)
+var sboqU = f("VpcId", &iLdlk, nil, nil, ks, &eboqU)
+var su5hR = f("VpcEndpointId", &iLdlk, nil, nil, ks, &eu5hR)
+var syyPn = s(&iyyPn, &myyPn, nil, kT, &eyyPn)
+var s5jnY = f("Cpu", &iBuEC, nil, nil, ks, &e5jnY)
+var sixkn = f("Memory", &iyIbR, nil, nil, ks, &eixkn)
+var s1hem = f("InstanceRoleArn", &iRsV6, nil, nil, ks, &e1hem)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var soRfl = s(&ioRfl, &moRfl, &t4, kT, &eoRfl)
+var stzui = f("Message", &iuPT3, nil, nil, ks, &etzui)
+var sZR0K = s(&iZR0K, &mZR0K, &t5, kT, &eZR0K)
+var siqIo = f("Message", &iuPT3, nil, nil, ks, &eiqIo)
+var skhQe = s(&ikhQe, &mkhQe, &t6, kT, &ekhQe)
+var sAFPu = f("Message", &iuPT3, nil, nil, ks, &eAFPu)
+var s13cx = s(&i13cx, &m13cx, nil, ke, &e13cx)
+var sl5bP = f("IPV4", &pUnit, nil, nil, kT, &el5bP)
+var sioLC = f("DUAL_STACK", &pUnit, nil, nil, kT, &eioLC)
+var sALKB = s(&iALKB, nil, nil, kz, &eALKB)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sLIcj = s(&iLIcj, nil, nil, kz, &eLIcj)
+var sySWg = s(&iySWg, nil, nil, ki, &eySWg)
+var swAY2 = s(&iwAY2, &mwAY2, nil, kT, &ewAY2)
+var saDGi = f("ServiceArn", &iOixg, nil, nil, ks, &eaDGi)
+var shg8y = f("VpcEndpointId", &iLdlk, nil, nil, ks, &ehg8y)
+var sWAMp = s(&iWAMp, nil, nil, ki, &eWAMp)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sfJyu = s(&ifJyu, nil, nil, ki, &efJyu)
+var syIbR = s(&iyIbR, nil, nil, ks, &eyIbR)
+var sj2a4 = s(&ij2a4, nil, nil, ki, &ej2a4)
+var sEyg1 = s(&iEyg1, &mEyg1, nil, kT, &eEyg1)
+var sMyVd = f("EgressConfiguration", &ij1JX, &mj1JX, nil, kT, &eMyVd)
+var swQBS = f("IngressConfiguration", &ivRp2, &mvRp2, nil, kT, &ewQBS)
+var sJppy = f("IpAddressType", &i13cx, &m13cx, nil, ke, &eJppy)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sZMQT = s(&iZMQT, nil, nil, kz, &eZMQT)
+var sT6g1 = s(&iT6g1, &mT6g1, nil, kT, &eT6g1)
+var siOBj = f("ObservabilityConfigurationArn", &iOixg, nil, nil, ks, &eiOBj)
+var s8cGK = f("ObservabilityConfigurationName", &iEDQb, nil, nil, ks, &e8cGK)
+var s6FVm = f("TraceConfiguration", &iUbrA, &mUbrA, nil, kT, &e6FVm)
+var sDJxy = f("ObservabilityConfigurationRevision", &iaffA, nil, nil, ki, &eDJxy)
+var smPmU = f("Latest", &iQ92R, nil, nil, kz, &emPmU)
+var s3h07 = f("Status", &i0vwV, &m0vwV, nil, ke, &e3h07)
+var sQzlz = f("CreatedAt", &inIVj, nil, nil, kt, &eQzlz)
+var sYsKQ = f("DeletedAt", &inIVj, nil, nil, kt, &eYsKQ)
+var sEDQb = s(&iEDQb, nil, nil, ks, &eEDQb)
+var s0vwV = s(&i0vwV, &m0vwV, nil, ke, &e0vwV)
+var syymY = f("ACTIVE", &pUnit, nil, nil, kT, &eyymY)
+var susmj = f("INACTIVE", &pUnit, nil, nil, kT, &eusmj)
+var syxNY = s(&iyxNY, &myxNY, nil, kT, &eyxNY)
+var sgjEO = f("ObservabilityConfigurationArn", &iOixg, nil, nil, ks, &egjEO)
+var sujWF = f("ObservabilityConfigurationName", &iEDQb, nil, nil, ks, &eujWF)
+var sTx86 = f("ObservabilityConfigurationRevision", &iaffA, nil, nil, ki, &eTx86)
+var shqIX = s(&ihqIX, &mhqIX, nil, kL, &ehqIX)
+var shFaE = f("member", &iyxNY, &myxNY, nil, kT, &ehFaE)
+var sgMwI = s(&igMwI, &mgMwI, nil, ke, &egMwI)
+var sDROp = f("PENDING", &pUnit, nil, nil, kT, &eDROp)
+var sBpfB = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eBpfB)
+var sWwMP = f("FAILED", &pUnit, nil, nil, kT, &eWwMP)
+var s0z0Y = f("SUCCEEDED", &pUnit, nil, nil, kT, &e0z0Y)
+var sFiR8 = f("ROLLBACK_IN_PROGRESS", &pUnit, nil, nil, kT, &eFiR8)
+var s9ENu = f("ROLLBACK_FAILED", &pUnit, nil, nil, kT, &e9ENu)
+var shDwN = f("ROLLBACK_SUCCEEDED", &pUnit, nil, nil, kT, &ehDwN)
+var sGQoE = s(&iGQoE, &mGQoE, nil, kT, &eGQoE)
+var s88iz = f("Id", &iInXU, nil, nil, ks, &e88iz)
+var sw1LU = f("Type", &i4xjI, &m4xjI, nil, ke, &ew1LU)
+var swAPv = f("Status", &igMwI, &mgMwI, nil, ke, &ewAPv)
+var soJed = f("TargetArn", &iOixg, nil, nil, ks, &eoJed)
+var stqHD = f("StartedAt", &inIVj, nil, nil, kt, &etqHD)
+var szhwd = f("EndedAt", &inIVj, nil, nil, kt, &ezhwd)
+var suRne = f("UpdatedAt", &inIVj, nil, nil, kt, &euRne)
+var sXo4z = s(&iXo4z, &mXo4z, nil, kL, &eXo4z)
+var sIoNP = f("member", &iGQoE, &mGQoE, nil, kT, &eIoNP)
+var s4xjI = s(&i4xjI, &m4xjI, nil, ke, &e4xjI)
+var sGboL = f("START_DEPLOYMENT", &pUnit, nil, nil, kT, &eGboL)
+var s24Al = f("CREATE_SERVICE", &pUnit, nil, nil, kT, &e24Al)
+var sHx9o = f("PAUSE_SERVICE", &pUnit, nil, nil, kT, &eHx9o)
+var sXKFd = f("RESUME_SERVICE", &pUnit, nil, nil, kT, &eXKFd)
+var szYIU = f("DELETE_SERVICE", &pUnit, nil, nil, kT, &ezYIU)
+var sWKPp = f("UPDATE_SERVICE", &pUnit, nil, nil, kT, &eWKPp)
+var s0gw9 = s(&i0gw9, &m0gw9, nil, ke, &e0gw9)
+var s7N2d = f("GITHUB", &pUnit, nil, nil, kT, &e7N2d)
+var sZO3w = f("BITBUCKET", &pUnit, nil, nil, kT, &eZO3w)
+var svunP = s(&ivunP, &mvunP, &t7, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sqmWL = s(&iqmWL, &mqmWL, nil, ke, &eqmWL)
+var sAmea = f("PYTHON_3", &pUnit, nil, nil, kT, &eAmea)
+var swMsl = f("NODEJS_12", &pUnit, nil, nil, kT, &ewMsl)
+var sP3dK = f("NODEJS_14", &pUnit, nil, nil, kT, &eP3dK)
+var sNM1r = f("CORRETTO_8", &pUnit, nil, nil, kT, &eNM1r)
+var sctfh = f("CORRETTO_11", &pUnit, nil, nil, kT, &ectfh)
+var shZBB = f("NODEJS_16", &pUnit, nil, nil, kT, &ehZBB)
+var s0Dmy = f("GO_1", &pUnit, nil, nil, kT, &e0Dmy)
+var sP9zH = f("DOTNET_6", &pUnit, nil, nil, kT, &eP9zH)
+var silMI = f("PHP_81", &pUnit, nil, nil, kT, &eilMI)
+var saqZE = f("RUBY_31", &pUnit, nil, nil, kT, &eaqZE)
+var s9r4f = f("PYTHON_311", &pUnit, nil, nil, kT, &e9r4f)
+var sno6S = f("NODEJS_18", &pUnit, nil, nil, kT, &eno6S)
+var sO5k3 = f("NODEJS_22", &pUnit, nil, nil, kT, &eO5k3)
+var sugyB = s(&iugyB, &mugyB, nil, kM, &eugyB)
+var sMjDO = f("key", &ijTG9, nil, &t3, ks, &eMjDO)
+var sHIZa = f("value", &iDmvZ, nil, &t3, ks, &eHIZa)
+var sjTG9 = s(&ijTG9, nil, &t2, ks, &ejTG9)
+var sDmvZ = s(&iDmvZ, nil, &t2, ks, &eDmvZ)
+var sdtEM = s(&idtEM, &mdtEM, nil, kM, &edtEM)
+var sFdZM = f("key", &iLHvz, nil, &t3, ks, &eFdZM)
+var ss3Rs = f("value", &id2Ng, nil, &t3, ks, &es3Rs)
+var sLHvz = s(&iLHvz, nil, &t2, ks, &eLHvz)
+var sd2Ng = s(&id2Ng, nil, &t2, ks, &ed2Ng)
+var siqQT = s(&iiqQT, &miqQT, nil, kT, &eiqQT)
+var s99Sc = f("ServiceName", &inNyI, nil, nil, ks, &e99Sc)
+var sdNvL = f("ServiceId", &iyqf5, nil, nil, ks, &edNvL)
+var sa8NF = f("ServiceArn", &iOixg, nil, nil, ks, &ea8NF)
+var szf2l = f("ServiceUrl", &iLdlk, nil, nil, ks, &ezf2l)
+var seRVR = f("CreatedAt", &inIVj, nil, nil, kt, &eeRVR)
+var sbec6 = f("UpdatedAt", &inIVj, nil, nil, kt, &ebec6)
+var sbt6z = f("DeletedAt", &inIVj, nil, nil, kt, &ebt6z)
+var sbEpH = f("Status", &iNPbh, &mNPbh, nil, ke, &ebEpH)
+var sOeiB = f("SourceConfiguration", &iqn2n, &mqn2n, nil, kT, &eOeiB)
+var sdYHS = f("InstanceConfiguration", &iyyPn, &myyPn, nil, kT, &edYHS)
+var s4SkK = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &e4SkK)
+var sjiku = f("HealthCheckConfiguration", &i7QIs, &m7QIs, nil, kT, &ejiku)
+var sElbo = f("AutoScalingConfigurationSummary", &i9JES, &m9JES, nil, kT, &eElbo)
+var skFc7 = f("NetworkConfiguration", &iEyg1, &mEyg1, nil, kT, &ekFc7)
+var s56Z6 = f("ObservabilityConfiguration", &i3P5f, &m3P5f, nil, kT, &e56Z6)
+var sLDe5 = s(&iLDe5, &mLDe5, nil, kL, &eLDe5)
+var sAKHV = f("member", &iOixg, nil, nil, ks, &eAKHV)
+var syqf5 = s(&iyqf5, nil, nil, ks, &eyqf5)
+var sIu3r = s(&iIu3r, nil, nil, ki, &eIu3r)
+var snNyI = s(&inNyI, nil, nil, ks, &enNyI)
+var s3P5f = s(&i3P5f, &m3P5f, nil, kT, &e3P5f)
+var sFd6Y = f("ObservabilityEnabled", &iQ92R, nil, nil, kz, &eFd6Y)
+var skPRT = f("ObservabilityConfigurationArn", &iOixg, nil, nil, ks, &ekPRT)
+var s0a0b = s(&i0a0b, &m0a0b, &t8, kT, &e0a0b)
+var sCqnO = f("Message", &iuPT3, nil, nil, ks, &eCqnO)
+var sNPbh = s(&iNPbh, &mNPbh, nil, ke, &eNPbh)
+var sDsYm = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eDsYm)
+var srPfX = f("RUNNING", &pUnit, nil, nil, kT, &erPfX)
+var spAbC = f("DELETED", &pUnit, nil, nil, kT, &epAbC)
+var sqDp9 = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eqDp9)
+var stNuM = f("PAUSED", &pUnit, nil, nil, kT, &etNuM)
+var sRC83 = f("OPERATION_IN_PROGRESS", &pUnit, nil, nil, kT, &eRC83)
+var s2flm = s(&i2flm, &m2flm, nil, kT, &e2flm)
+var szt7i = f("ServiceName", &inNyI, nil, nil, ks, &ezt7i)
+var sP5Mc = f("ServiceId", &iyqf5, nil, nil, ks, &eP5Mc)
+var sWoHB = f("ServiceArn", &iOixg, nil, nil, ks, &eWoHB)
+var sOR33 = f("ServiceUrl", &iLdlk, nil, nil, ks, &eOR33)
+var sTHis = f("CreatedAt", &inIVj, nil, nil, kt, &eTHis)
+var sHp8b = f("UpdatedAt", &inIVj, nil, nil, kt, &eHp8b)
+var sgMUf = f("Status", &iNPbh, &mNPbh, nil, ke, &egMUf)
+var sQBzM = s(&iQBzM, &mQBzM, nil, kL, &eQBzM)
+var si4oi = f("member", &i2flm, &m2flm, nil, kT, &ei4oi)
+var sFhGS = s(&iFhGS, &mFhGS, nil, kT, &eFhGS)
+var snwvy = f("Type", &ivoSh, &mvoSh, nil, ke, &enwvy)
+var smvMj = f("Value", &iLdlk, nil, nil, ks, &emvMj)
+var svoSh = s(&ivoSh, &mvoSh, nil, ke, &evoSh)
+var shErb = f("BRANCH", &pUnit, nil, nil, kT, &ehErb)
+var sqn2n = s(&iqn2n, &mqn2n, nil, kT, &eqn2n)
+var sfOJP = f("CodeRepository", &ingdY, &mngdY, nil, kT, &efOJP)
+var sMXUg = f("ImageRepository", &iaMgF, &maMgF, nil, kT, &eMXUg)
+var sHrTe = f("AutoDeploymentsEnabled", &iZMQT, nil, nil, kz, &eHrTe)
+var sKxws = f("AuthenticationConfiguration", &imAxj, &mmAxj, nil, kT, &eKxws)
+var serSF = s(&ierSF, nil, nil, ks, &eerSF)
+var sdFFc = s(&idFFc, nil, &t2, ks, &edFFc)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sUbrA = s(&iUbrA, &mUbrA, nil, kT, &eUbrA)
+var sL6xa = f("Vendor", &iyrGp, &myrGp, nil, ke, &eL6xa)
+var syrGp = s(&iyrGp, &myrGp, nil, ke, &eyrGp)
+var sVu72 = f("AWSXRAY", &pUnit, nil, nil, kT, &eVu72)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var s9FDp = s(&i9FDp, &m9FDp, nil, kT, &e9FDp)
+var s36j8 = f("VpcConnectorName", &iE5qI, nil, nil, ks, &e36j8)
+var s4dey = f("VpcConnectorArn", &iOixg, nil, nil, ks, &e4dey)
+var sVtAS = f("VpcConnectorRevision", &iaffA, nil, nil, ki, &eVtAS)
+var sjuWC = f("Subnets", &i8AwC, &m8AwC, nil, kL, &ejuWC)
+var sjvVB = f("SecurityGroups", &i8AwC, &m8AwC, nil, kL, &ejvVB)
+var s3G5Z = f("Status", &ik9df, &mk9df, nil, ke, &e3G5Z)
+var sdixy = f("CreatedAt", &inIVj, nil, nil, kt, &edixy)
+var sT3Lq = f("DeletedAt", &inIVj, nil, nil, kt, &eT3Lq)
+var sE5qI = s(&iE5qI, nil, nil, ks, &eE5qI)
+var sz0Qw = s(&iz0Qw, &mz0Qw, nil, kL, &ez0Qw)
+var s65IE = f("member", &i9FDp, &m9FDp, nil, kT, &e65IE)
+var sk9df = s(&ik9df, &mk9df, nil, ke, &ek9df)
+var sTXN7 = f("ACTIVE", &pUnit, nil, nil, kT, &eTXN7)
+var sVLRR = f("INACTIVE", &pUnit, nil, nil, kT, &eVLRR)
+var soygl = s(&ioygl, &moygl, nil, kT, &eoygl)
+var sAWi7 = f("VpcIngressConnectionArn", &iOixg, nil, nil, ks, &eAWi7)
+var s1j3w = f("VpcId", &iLdlk, nil, nil, ks, &e1j3w)
+var skTsL = f("DomainName", &ivlIr, nil, nil, ks, &ekTsL)
+var s02Ko = s(&i02Ko, &m02Ko, nil, kL, &e02Ko)
+var szMlo = f("member", &ioygl, &moygl, nil, kT, &ezMlo)
+var sXxgQ = s(&iXxgQ, &mXxgQ, nil, kT, &eXxgQ)
+var sOKBC = f("VpcIngressConnectionArn", &iOixg, nil, nil, ks, &eOKBC)
+var sotcF = f("VpcIngressConnectionName", &iTFAl, nil, nil, ks, &eotcF)
+var slr0O = f("ServiceArn", &iOixg, nil, nil, ks, &elr0O)
+var sppcB = f("Status", &iPNy8, &mPNy8, nil, ke, &eppcB)
+var s0m1E = f("AccountId", &idEZB, nil, nil, ks, &e0m1E)
+var sO9pC = f("DomainName", &ivlIr, nil, nil, ks, &eO9pC)
+var sg72r = f("IngressVpcConfiguration", &iankg, &mankg, nil, kT, &eg72r)
+var sqKO5 = f("CreatedAt", &inIVj, nil, nil, kt, &eqKO5)
+var sW5Da = f("DeletedAt", &inIVj, nil, nil, kt, &eW5Da)
+var sTFAl = s(&iTFAl, nil, nil, ks, &eTFAl)
+var sPNy8 = s(&iPNy8, &mPNy8, nil, ke, &ePNy8)
+var sxOAo = f("AVAILABLE", &pUnit, nil, nil, kT, &exOAo)
+var sorZN = f("PENDING_CREATION", &pUnit, nil, nil, kT, &eorZN)
+var sW9nc = f("PENDING_UPDATE", &pUnit, nil, nil, kT, &eW9nc)
+var s5TRd = f("PENDING_DELETION", &pUnit, nil, nil, kT, &e5TRd)
+var s8m4u = f("FAILED_CREATION", &pUnit, nil, nil, kT, &e8m4u)
+var sobQY = f("FAILED_UPDATE", &pUnit, nil, nil, kT, &eobQY)
+var sdBJy = f("FAILED_DELETION", &pUnit, nil, nil, kT, &edBJy)
+var s2MLp = f("DELETED", &pUnit, nil, nil, kT, &e2MLp)
+var sHohM = s(&iHohM, &mHohM, nil, kT, &eHohM)
+var sZq56 = f("VpcIngressConnectionArn", &iOixg, nil, nil, ks, &eZq56)
+var sP50e = f("ServiceArn", &iOixg, nil, nil, ks, &eP50e)
+var s57ES = s(&i57ES, &m57ES, nil, kL, &e57ES)
+var seFMr = f("member", &iHohM, &mHohM, nil, kT, &eeFMr)
+var sm10i = s(&im10i, &mm10i, nil, kT, &em10i)
+var suq5l = f("ServiceArn", &iOixg, nil, nil, ks, &euq5l)
+var s2fBH = f("DomainName", &ivlIr, nil, nil, ks, &e2fBH)
+var shsFf = f("EnableWWWSubdomain", &iZMQT, nil, nil, kz, &ehsFf)
+var s8tpZ = s(&i8tpZ, &m8tpZ, nil, kT, &e8tpZ)
+var sB7UJ = f("DNSTarget", &iLdlk, nil, nil, ks, &eB7UJ)
+var s3uwu = f("ServiceArn", &iOixg, nil, nil, ks, &e3uwu)
+var sB2ry = f("CustomDomain", &igOOP, &mgOOP, nil, kT, &eB2ry)
+var sBxXw = f("VpcDNSTargets", &i02Ko, &m02Ko, nil, kL, &eBxXw)
+var sFSdj = s(&iFSdj, &mFSdj, nil, kT, &eFSdj)
+var s9mnG = f("AutoScalingConfigurationName", &iF5er, nil, nil, ks, &e9mnG)
+var s3oM7 = f("MaxConcurrency", &i3pjf, nil, nil, ki, &e3oM7)
+var sdCle = f("MinSize", &iizqO, nil, nil, ki, &edCle)
+var scaAY = f("MaxSize", &iUtMX, nil, nil, ki, &ecaAY)
+var snL2X = f("Tags", &ivT8A, &mvT8A, nil, kL, &enL2X)
+var sc8cO = s(&ic8cO, &mc8cO, nil, kT, &ec8cO)
+var slv0r = f("AutoScalingConfiguration", &i6wqy, &m6wqy, nil, kT, &elv0r)
+var sSPe5 = s(&iSPe5, &mSPe5, nil, kT, &eSPe5)
+var sPhzr = f("ConnectionName", &iooog, nil, nil, ks, &ePhzr)
+var sqQF5 = f("ProviderType", &i0gw9, &m0gw9, nil, ke, &eqQF5)
+var sHdnD = f("Tags", &ivT8A, &mvT8A, nil, kL, &eHdnD)
+var sMAsX = s(&iMAsX, &mMAsX, nil, kT, &eMAsX)
+var sGIlO = f("Connection", &ijTBm, &mjTBm, nil, kT, &eGIlO)
+var sGasO = s(&iGasO, &mGasO, nil, kT, &eGasO)
+var sAcqK = f("ObservabilityConfigurationName", &iEDQb, nil, nil, ks, &eAcqK)
+var sFdyq = f("TraceConfiguration", &iUbrA, &mUbrA, nil, kT, &eFdyq)
+var sbOv0 = f("Tags", &ivT8A, &mvT8A, nil, kL, &ebOv0)
+var sHfB2 = s(&iHfB2, &mHfB2, nil, kT, &eHfB2)
+var srB7z = f("ObservabilityConfiguration", &iT6g1, &mT6g1, nil, kT, &erB7z)
+var s9JLo = s(&i9JLo, &m9JLo, nil, kT, &e9JLo)
+var suYSm = f("ServiceName", &inNyI, nil, nil, ks, &euYSm)
+var st0et = f("SourceConfiguration", &iqn2n, &mqn2n, nil, kT, &et0et)
+var sOuXI = f("InstanceConfiguration", &iyyPn, &myyPn, nil, kT, &eOuXI)
+var shR2m = f("Tags", &ivT8A, &mvT8A, nil, kL, &ehR2m)
+var sh86b = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eh86b)
+var sKfSx = f("HealthCheckConfiguration", &i7QIs, &m7QIs, nil, kT, &eKfSx)
+var sjBxG = f("AutoScalingConfigurationArn", &iOixg, nil, nil, ks, &ejBxG)
+var ssNvM = f("NetworkConfiguration", &iEyg1, &mEyg1, nil, kT, &esNvM)
+var sLoC4 = f("ObservabilityConfiguration", &i3P5f, &m3P5f, nil, kT, &eLoC4)
+var syRc0 = s(&iyRc0, &myRc0, nil, kT, &eyRc0)
+var stETZ = f("Service", &iiqQT, &miqQT, nil, kT, &etETZ)
+var sCr1c = f("OperationId", &iInXU, nil, nil, ks, &eCr1c)
+var sEWav = s(&iEWav, &mEWav, nil, kT, &eEWav)
+var sG2aN = f("VpcConnectorName", &iE5qI, nil, nil, ks, &eG2aN)
+var sF1Fl = f("Subnets", &i8AwC, &m8AwC, nil, kL, &eF1Fl)
+var sLlsZ = f("SecurityGroups", &i8AwC, &m8AwC, nil, kL, &eLlsZ)
+var sCnym = f("Tags", &ivT8A, &mvT8A, nil, kL, &eCnym)
+var sD9P2 = s(&iD9P2, &mD9P2, nil, kT, &eD9P2)
+var sc4mY = f("VpcConnector", &i9FDp, &m9FDp, nil, kT, &ec4mY)
+var sfl2y = s(&ifl2y, &mfl2y, nil, kT, &efl2y)
+var s8VG2 = f("ServiceArn", &iOixg, nil, nil, ks, &e8VG2)
+var svT2j = f("VpcIngressConnectionName", &iTFAl, nil, nil, ks, &evT2j)
+var suWJv = f("IngressVpcConfiguration", &iankg, &mankg, nil, kT, &euWJv)
+var sNoNt = f("Tags", &ivT8A, &mvT8A, nil, kL, &eNoNt)
+var sF16n = s(&iF16n, &mF16n, nil, kT, &eF16n)
+var sryhK = f("VpcIngressConnection", &iXxgQ, &mXxgQ, nil, kT, &eryhK)
+var sIHjM = s(&iIHjM, &mIHjM, nil, kT, &eIHjM)
+var s14fa = f("AutoScalingConfigurationArn", &iOixg, nil, nil, ks, &e14fa)
+var sxjrP = f("DeleteAllRevisions", &iQ92R, nil, nil, kz, &exjrP)
+var sV2ZY = s(&iV2ZY, &mV2ZY, nil, kT, &eV2ZY)
+var sahyE = f("AutoScalingConfiguration", &i6wqy, &m6wqy, nil, kT, &eahyE)
+var sVqCG = s(&iVqCG, &mVqCG, nil, kT, &eVqCG)
+var seSqM = f("ConnectionArn", &iOixg, nil, nil, ks, &eeSqM)
+var syGD7 = s(&iyGD7, &myGD7, nil, kT, &eyGD7)
+var scRyr = f("Connection", &ijTBm, &mjTBm, nil, kT, &ecRyr)
+var siI5N = s(&iiI5N, &miI5N, nil, kT, &eiI5N)
+var stSzQ = f("ObservabilityConfigurationArn", &iOixg, nil, nil, ks, &etSzQ)
+var s9xLy = s(&i9xLy, &m9xLy, nil, kT, &e9xLy)
+var sd7W4 = f("ObservabilityConfiguration", &iT6g1, &mT6g1, nil, kT, &ed7W4)
+var sI9Ux = s(&iI9Ux, &mI9Ux, nil, kT, &eI9Ux)
+var sWCBz = f("ServiceArn", &iOixg, nil, nil, ks, &eWCBz)
+var sFIv1 = s(&iFIv1, &mFIv1, nil, kT, &eFIv1)
+var sVTYG = f("Service", &iiqQT, &miqQT, nil, kT, &eVTYG)
+var s4Win = f("OperationId", &iInXU, nil, nil, ks, &e4Win)
+var sElbU = s(&iElbU, &mElbU, nil, kT, &eElbU)
+var s4SUP = f("VpcConnectorArn", &iOixg, nil, nil, ks, &e4SUP)
+var s4ge9 = s(&i4ge9, &m4ge9, nil, kT, &e4ge9)
+var sc7Qh = f("VpcConnector", &i9FDp, &m9FDp, nil, kT, &ec7Qh)
+var sjyXP = s(&ijyXP, &mjyXP, nil, kT, &ejyXP)
+var s9HNd = f("VpcIngressConnectionArn", &iOixg, nil, nil, ks, &e9HNd)
+var s1ywu = s(&i1ywu, &m1ywu, nil, kT, &e1ywu)
+var sIiS0 = f("VpcIngressConnection", &iXxgQ, &mXxgQ, nil, kT, &eIiS0)
+var s5OZd = s(&i5OZd, &m5OZd, nil, kT, &e5OZd)
+var sCMKZ = f("AutoScalingConfigurationArn", &iOixg, nil, nil, ks, &eCMKZ)
+var sHGe4 = s(&iHGe4, &mHGe4, nil, kT, &eHGe4)
+var sBki3 = f("AutoScalingConfiguration", &i6wqy, &m6wqy, nil, kT, &eBki3)
+var sIaB1 = s(&iIaB1, &mIaB1, nil, kT, &eIaB1)
+var siklz = f("ServiceArn", &iOixg, nil, nil, ks, &eiklz)
+var s3EZz = f("NextToken", &iLdlk, nil, nil, ks, &e3EZz)
+var smwV0 = f("MaxResults", &ikcGC, nil, nil, ki, &emwV0)
+var sEVun = s(&iEVun, &mEVun, nil, kT, &eEVun)
+var sOkBi = f("DNSTarget", &iLdlk, nil, nil, ks, &eOkBi)
+var suxVM = f("ServiceArn", &iOixg, nil, nil, ks, &euxVM)
+var sggQM = f("CustomDomains", &iX4aA, &mX4aA, nil, kL, &eggQM)
+var sTOnk = f("VpcDNSTargets", &i02Ko, &m02Ko, nil, kL, &eTOnk)
+var slFzM = f("NextToken", &iLdlk, nil, nil, ks, &elFzM)
+var sE5mU = s(&iE5mU, &mE5mU, nil, kT, &eE5mU)
+var sHNUH = f("ObservabilityConfigurationArn", &iOixg, nil, nil, ks, &eHNUH)
+var sd66O = s(&id66O, &md66O, nil, kT, &ed66O)
+var sN7XP = f("ObservabilityConfiguration", &iT6g1, &mT6g1, nil, kT, &eN7XP)
+var sd4l9 = s(&id4l9, &md4l9, nil, kT, &ed4l9)
+var sfx95 = f("ServiceArn", &iOixg, nil, nil, ks, &efx95)
+var soWsA = s(&ioWsA, &moWsA, nil, kT, &eoWsA)
+var sEftk = f("Service", &iiqQT, &miqQT, nil, kT, &eEftk)
+var sMR0O = s(&iMR0O, &mMR0O, nil, kT, &eMR0O)
+var sEqKf = f("VpcConnectorArn", &iOixg, nil, nil, ks, &eEqKf)
+var sHkk0 = s(&iHkk0, &mHkk0, nil, kT, &eHkk0)
+var sOpLw = f("VpcConnector", &i9FDp, &m9FDp, nil, kT, &eOpLw)
+var snILJ = s(&inILJ, &mnILJ, nil, kT, &enILJ)
+var s9QfB = f("VpcIngressConnectionArn", &iOixg, nil, nil, ks, &e9QfB)
+var sfAop = s(&ifAop, &mfAop, nil, kT, &efAop)
+var sa5tq = f("VpcIngressConnection", &iXxgQ, &mXxgQ, nil, kT, &ea5tq)
+var sskol = s(&iskol, &mskol, nil, kT, &eskol)
+var sZCCS = f("ServiceArn", &iOixg, nil, nil, ks, &eZCCS)
+var sOT9L = f("DomainName", &ivlIr, nil, nil, ks, &eOT9L)
+var sgu0h = s(&igu0h, &mgu0h, nil, kT, &egu0h)
+var sRMGU = f("DNSTarget", &iLdlk, nil, nil, ks, &eRMGU)
+var ssrLh = f("ServiceArn", &iOixg, nil, nil, ks, &esrLh)
+var srXrH = f("CustomDomain", &igOOP, &mgOOP, nil, kT, &erXrH)
+var scfvz = f("VpcDNSTargets", &i02Ko, &m02Ko, nil, kL, &ecfvz)
+var sOlj4 = s(&iOlj4, &mOlj4, nil, kT, &eOlj4)
+var scuRC = f("AutoScalingConfigurationName", &iF5er, nil, nil, ks, &ecuRC)
+var sucXA = f("LatestOnly", &iQ92R, nil, nil, kz, &eucXA)
+var s59PG = f("MaxResults", &iXYwW, nil, nil, ki, &e59PG)
+var sdRhj = f("NextToken", &iEW8R, nil, nil, ks, &edRhj)
+var sDARW = s(&iDARW, &mDARW, nil, kT, &eDARW)
+var sjfVb = f("AutoScalingConfigurationSummaryList", &iQz76, &mQz76, nil, kL, &ejfVb)
+var soVTy = f("NextToken", &iEW8R, nil, nil, ks, &eoVTy)
+var s6NeS = s(&i6NeS, &m6NeS, nil, kT, &e6NeS)
+var sYuRd = f("ConnectionName", &iooog, nil, nil, ks, &eYuRd)
+var sOs9S = f("MaxResults", &iXYwW, nil, nil, ki, &eOs9S)
+var sbfVY = f("NextToken", &iEW8R, nil, nil, ks, &ebfVY)
+var soxIh = s(&ioxIh, &moxIh, nil, kT, &eoxIh)
+var si8LE = f("ConnectionSummaryList", &icbVZ, &mcbVZ, nil, kL, &ei8LE)
+var svBjN = f("NextToken", &iEW8R, nil, nil, ks, &evBjN)
+var svVQP = s(&ivVQP, &mvVQP, nil, kT, &evVQP)
+var sxb2B = f("ObservabilityConfigurationName", &iEDQb, nil, nil, ks, &exb2B)
+var sbkZO = f("LatestOnly", &iQ92R, nil, nil, kz, &ebkZO)
+var snuvR = f("MaxResults", &iXYwW, nil, nil, ki, &enuvR)
+var s0cR2 = f("NextToken", &iEW8R, nil, nil, ks, &e0cR2)
+var swest = s(&iwest, &mwest, nil, kT, &ewest)
+var sXxV2 = f("ObservabilityConfigurationSummaryList", &ihqIX, &mhqIX, nil, kL, &eXxV2)
+var sVu3U = f("NextToken", &iEW8R, nil, nil, ks, &eVu3U)
+var sv7l7 = s(&iv7l7, &mv7l7, nil, kT, &ev7l7)
+var swCW6 = f("ServiceArn", &iOixg, nil, nil, ks, &ewCW6)
+var sk71n = f("NextToken", &iLdlk, nil, nil, ks, &ek71n)
+var szIqF = f("MaxResults", &iySWg, nil, nil, ki, &ezIqF)
+var s0ZbZ = s(&i0ZbZ, &m0ZbZ, nil, kT, &e0ZbZ)
+var sAY2Z = f("OperationSummaryList", &iXo4z, &mXo4z, nil, kL, &eAY2Z)
+var sgabN = f("NextToken", &iLdlk, nil, nil, ks, &egabN)
+var sofsM = s(&iofsM, &mofsM, nil, kT, &eofsM)
+var smTSR = f("AutoScalingConfigurationArn", &iOixg, nil, nil, ks, &emTSR)
+var s5DUQ = f("MaxResults", &iXYwW, nil, nil, ki, &e5DUQ)
+var sxeYA = f("NextToken", &iEW8R, nil, nil, ks, &exeYA)
+var sf4eV = s(&if4eV, &mf4eV, nil, kT, &ef4eV)
+var sBSgL = f("ServiceArnList", &iLDe5, &mLDe5, nil, kL, &eBSgL)
+var sIY0i = f("NextToken", &iEW8R, nil, nil, ks, &eIY0i)
+var s6Jrf = s(&i6Jrf, &m6Jrf, nil, kT, &e6Jrf)
+var sgfaI = f("NextToken", &iLdlk, nil, nil, ks, &egfaI)
+var sTaD5 = f("MaxResults", &iIu3r, nil, nil, ki, &eTaD5)
+var shHbt = s(&ihHbt, &mhHbt, nil, kT, &ehHbt)
+var sKlnl = f("ServiceSummaryList", &iQBzM, &mQBzM, nil, kL, &eKlnl)
+var sFC8d = f("NextToken", &iLdlk, nil, nil, ks, &eFC8d)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iOixg, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var s7gGa = s(&i7gGa, &m7gGa, nil, kT, &e7gGa)
+var szMel = f("MaxResults", &iXYwW, nil, nil, ki, &ezMel)
+var stw8h = f("NextToken", &iEW8R, nil, nil, ks, &etw8h)
+var sDaxX = s(&iDaxX, &mDaxX, nil, kT, &eDaxX)
+var sNRvw = f("VpcConnectors", &iz0Qw, &mz0Qw, nil, kL, &eNRvw)
+var sLAlD = f("NextToken", &iEW8R, nil, nil, ks, &eLAlD)
+var sArRU = s(&iArRU, &mArRU, nil, kT, &eArRU)
+var siPpa = f("Filter", &iwAY2, &mwAY2, nil, kT, &eiPpa)
+var sfA3N = f("MaxResults", &iXYwW, nil, nil, ki, &efA3N)
+var sCWGf = f("NextToken", &iEW8R, nil, nil, ks, &eCWGf)
+var sh00T = s(&ih00T, &mh00T, nil, kT, &eh00T)
+var sF6f9 = f("VpcIngressConnectionSummaryList", &i57ES, &m57ES, nil, kL, &eF6f9)
+var sj0GI = f("NextToken", &iEW8R, nil, nil, ks, &ej0GI)
+var sb58P = s(&ib58P, &mb58P, nil, kT, &eb58P)
+var sjtmF = f("ServiceArn", &iOixg, nil, nil, ks, &ejtmF)
+var suLx4 = s(&iuLx4, &muLx4, nil, kT, &euLx4)
+var sivnL = f("Service", &iiqQT, &miqQT, nil, kT, &eivnL)
+var s1AF5 = f("OperationId", &iInXU, nil, nil, ks, &e1AF5)
+var smlAy = s(&imlAy, &mmlAy, nil, kT, &emlAy)
+var sEf1j = f("ServiceArn", &iOixg, nil, nil, ks, &eEf1j)
+var sBYe0 = s(&iBYe0, &mBYe0, nil, kT, &eBYe0)
+var swygO = f("Service", &iiqQT, &miqQT, nil, kT, &ewygO)
+var sL3Lt = f("OperationId", &iInXU, nil, nil, ks, &eL3Lt)
+var szzOK = s(&izzOK, &mzzOK, nil, kT, &ezzOK)
+var soyze = f("ServiceArn", &iOixg, nil, nil, ks, &eoyze)
+var sm3Fa = s(&im3Fa, &mm3Fa, nil, kT, &em3Fa)
+var sYC1W = f("OperationId", &iInXU, nil, nil, ks, &eYC1W)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iOixg, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iOixg, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s6MAe = s(&i6MAe, &m6MAe, nil, kT, &e6MAe)
+var sWVYe = f("AutoScalingConfigurationArn", &iOixg, nil, nil, ks, &eWVYe)
+var sR4nz = s(&iR4nz, &mR4nz, nil, kT, &eR4nz)
+var snP7J = f("AutoScalingConfiguration", &i6wqy, &m6wqy, nil, kT, &enP7J)
+var sk6CU = s(&ik6CU, &mk6CU, nil, kT, &ek6CU)
+var sCBmF = f("ServiceArn", &iOixg, nil, nil, ks, &eCBmF)
+var szOjH = f("SourceConfiguration", &iqn2n, &mqn2n, nil, kT, &ezOjH)
+var sqUNW = f("InstanceConfiguration", &iyyPn, &myyPn, nil, kT, &eqUNW)
+var s2TLv = f("AutoScalingConfigurationArn", &iOixg, nil, nil, ks, &e2TLv)
+var srBbX = f("HealthCheckConfiguration", &i7QIs, &m7QIs, nil, kT, &erBbX)
+var scBjS = f("NetworkConfiguration", &iEyg1, &mEyg1, nil, kT, &ecBjS)
+var sFIa8 = f("ObservabilityConfiguration", &i3P5f, &m3P5f, nil, kT, &eFIa8)
+var sxEyB = s(&ixEyB, &mxEyB, nil, kT, &exEyB)
+var sPcQg = f("Service", &iiqQT, &miqQT, nil, kT, &ePcQg)
+var sXAXr = f("OperationId", &iInXU, nil, nil, ks, &eXAXr)
+var sbBKb = s(&ibBKb, &mbBKb, nil, kT, &ebBKb)
+var sKyfE = f("VpcIngressConnectionArn", &iOixg, nil, nil, ks, &eKyfE)
+var sDeqE = f("IngressVpcConfiguration", &iankg, &mankg, nil, kT, &eDeqE)
+var slJ0H = s(&ilJ0H, &mlJ0H, nil, kT, &elJ0H)
+var saFU3 = f("VpcIngressConnection", &iXxgQ, &mXxgQ, nil, kT, &eaFU3)
+
+var AssociateCustomDomain = &saNqs
+
+var CreateAutoScalingConfiguration = &sxqu8
+
+var CreateConnection = &s0Ivg
+
+var CreateObservabilityConfiguration = &spCxH
+
+var CreateService = &sEohG
+
+var CreateVpcConnector = &sShnP
+
+var CreateVpcIngressConnection = &s0r9M
+
+var DeleteAutoScalingConfiguration = &scJKp
+
+var DeleteConnection = &sgA3c
+
+var DeleteObservabilityConfiguration = &s9jas
+
+var DeleteService = &sSKyh
+
+var DeleteVpcConnector = &sdWYk
+
+var DeleteVpcIngressConnection = &sUTxk
+
+var DescribeAutoScalingConfiguration = &sNclg
+
+var DescribeCustomDomains = &s5c0h
+
+var DescribeObservabilityConfiguration = &sxkI3
+
+var DescribeService = &sYsVc
+
+var DescribeVpcConnector = &s2PwU
+
+var DescribeVpcIngressConnection = &sjvyX
+
+var DisassociateCustomDomain = &sF1Gc
+
+var ListAutoScalingConfigurations = &sPzgN
+
+var ListConnections = &sEZnD
+
+var ListObservabilityConfigurations = &sTTiS
+
+var ListOperations = &sPUGN
+
+var ListServices = &sJ36r
+
+var ListServicesForAutoScalingConfiguration = &sMqom
+
+var ListTagsForResource = &sM9Sf
+
+var ListVpcConnectors = &s5ODZ
+
+var ListVpcIngressConnections = &sXwOr
+
+var PauseService = &sq261
+
+var ResumeService = &syD5u
+
+var StartDeployment = &skH4s
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDefaultAutoScalingConfiguration = &s9H4l
+
+var UpdateService = &s0nzp
+
+var UpdateVpcIngressConnection = &s3IHB
+
+var _AppRunner = &sg0iP
+
+var _AppRunnerResourceArn = &sOixg
+
+var _ASConfigMaxConcurrency = &s3pjf
+
+var _ASConfigMaxSize = &sUtMX
+
+var _ASConfigMinSize = &sizqO
+
+var AuthenticationConfiguration = &smAxj
+var AuthenticationConfiguration_ConnectionArn = &sISz4
+var AuthenticationConfiguration_AccessRoleArn = &sk8eI
+
+var AutoScalingConfiguration = &s6wqy
+var AutoScalingConfiguration_AutoScalingConfigurationArn = &s9Qw1
+var AutoScalingConfiguration_AutoScalingConfigurationName = &sjy6F
+var AutoScalingConfiguration_AutoScalingConfigurationRevision = &s43Ty
+var AutoScalingConfiguration_Latest = &sk3E1
+var AutoScalingConfiguration_Status = &se0j4
+var AutoScalingConfiguration_MaxConcurrency = &s5gbo
+var AutoScalingConfiguration_MinSize = &s4jTQ
+var AutoScalingConfiguration_MaxSize = &so0O8
+var AutoScalingConfiguration_CreatedAt = &sC140
+var AutoScalingConfiguration_DeletedAt = &sdK14
+var AutoScalingConfiguration_HasAssociatedService = &ssKou
+var AutoScalingConfiguration_IsDefault = &sGW5R
+
+var _AutoScalingConfigurationName = &sF5er
+
+var _AutoScalingConfigurationRevision = &sapD7
+
+var AutoScalingConfigurationStatus = &suO9j
+var AutoScalingConfigurationStatus_ACTIVE = &sk8Jd
+var AutoScalingConfigurationStatus_INACTIVE = &sCZIQ
+
+var AutoScalingConfigurationSummary = &s9JES
+var AutoScalingConfigurationSummary_AutoScalingConfigurationArn = &sFpwp
+var AutoScalingConfigurationSummary_AutoScalingConfigurationName = &sGFob
+var AutoScalingConfigurationSummary_AutoScalingConfigurationRevision = &syHN0
+var AutoScalingConfigurationSummary_Status = &sWyqW
+var AutoScalingConfigurationSummary_CreatedAt = &svYN0
+var AutoScalingConfigurationSummary_HasAssociatedService = &sR8LL
+var AutoScalingConfigurationSummary_IsDefault = &svzWm
+
+var _AutoScalingConfigurationSummaryList = &sQz76
+var _AutoScalingConfigurationSummaryList_member = &stUO3
+
+var _Boolean = &sQ92R
+
+var _BuildCommand = &sl7zJ
+
+var CertificateValidationRecord = &sCWrH
+var CertificateValidationRecord_Name = &sKgJk
+var CertificateValidationRecord_Type = &sRybk
+var CertificateValidationRecord_Value = &sKgli
+var CertificateValidationRecord_Status = &sAMhc
+
+var _CertificateValidationRecordList = &s1EL6
+var _CertificateValidationRecordList_member = &sZ1JM
+
+var CertificateValidationRecordStatus = &sVroY
+var CertificateValidationRecordStatus_PENDING_VALIDATION = &sYdqL
+var CertificateValidationRecordStatus_SUCCESS = &sfxQ7
+var CertificateValidationRecordStatus_FAILED = &sAMLF
+
+var CodeConfiguration = &swhAe
+var CodeConfiguration_ConfigurationSource = &sJko9
+var CodeConfiguration_CodeConfigurationValues = &sKjtC
+
+var CodeConfigurationValues = &swFVw
+var CodeConfigurationValues_Runtime = &soqNS
+var CodeConfigurationValues_BuildCommand = &stT8z
+var CodeConfigurationValues_StartCommand = &skWST
+var CodeConfigurationValues_Port = &sFpnu
+var CodeConfigurationValues_RuntimeEnvironmentVariables = &ssy3U
+var CodeConfigurationValues_RuntimeEnvironmentSecrets = &skxgQ
+
+var CodeRepository = &sngdY
+var CodeRepository_RepositoryUrl = &sTKVR
+var CodeRepository_SourceCodeVersion = &sWu2q
+var CodeRepository_CodeConfiguration = &s5kCi
+var CodeRepository_SourceDirectory = &sROmq
+
+var ConfigurationSource = &s00Sk
+var ConfigurationSource_REPOSITORY = &siTAZ
+var ConfigurationSource_API = &sQ9m8
+
+var Connection = &sjTBm
+var Connection_ConnectionName = &sOrg4
+var Connection_ConnectionArn = &sRpwP
+var Connection_ProviderType = &so4ER
+var Connection_Status = &ssHfi
+var Connection_CreatedAt = &sKuSZ
+
+var _ConnectionName = &sooog
+
+var ConnectionStatus = &sKKyN
+var ConnectionStatus_PENDING_HANDSHAKE = &sEbSr
+var ConnectionStatus_AVAILABLE = &svS5G
+var ConnectionStatus_ERROR = &sJK5t
+var ConnectionStatus_DELETED = &s1Jfs
+
+var ConnectionSummary = &sOh3w
+var ConnectionSummary_ConnectionName = &sEct0
+var ConnectionSummary_ConnectionArn = &sEPtT
+var ConnectionSummary_ProviderType = &sbLUC
+var ConnectionSummary_Status = &sVZMz
+var ConnectionSummary_CreatedAt = &s0SVG
+
+var _ConnectionSummaryList = &scbVZ
+var _ConnectionSummaryList_member = &s7GzO
+
+var _Cpu = &sBuEC
+
+var CustomDomain = &sgOOP
+var CustomDomain_DomainName = &smEGb
+var CustomDomain_EnableWWWSubdomain = &sEMHX
+var CustomDomain_CertificateValidationRecords = &slYlx
+var CustomDomain_Status = &sbfOm
+
+var CustomDomainAssociationStatus = &sayFT
+var CustomDomainAssociationStatus_CREATING = &sux62
+var CustomDomainAssociationStatus_CREATE_FAILED = &s0Fhp
+var CustomDomainAssociationStatus_ACTIVE = &sxJzS
+var CustomDomainAssociationStatus_DELETING = &svFJo
+var CustomDomainAssociationStatus_DELETE_FAILED = &sym0v
+var CustomDomainAssociationStatus_PENDING_CERTIFICATE_DNS_VALIDATION = &sVkwR
+var CustomDomainAssociationStatus_BINDING_CERTIFICATE = &sRjcE
+
+var _CustomDomainList = &sX4aA
+var _CustomDomainList_member = &s0R4R
+
+var _CustomerAccountId = &sdEZB
+
+var _DescribeCustomDomainsMaxResults = &skcGC
+
+var _DomainName = &svlIr
+
+var EgressConfiguration = &sj1JX
+var EgressConfiguration_EgressType = &sSZ2H
+var EgressConfiguration_VpcConnectorArn = &sAEgh
+
+var EgressType = &s2Zb6
+var EgressType_DEFAULT = &sb7ub
+var EgressType_VPC = &siHUM
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_KmsKey = &seg3N
+
+var _ErrorMessage = &suPT3
+
+var _HasAssociatedService = &ssX1T
+
+var HealthCheckConfiguration = &s7QIs
+var HealthCheckConfiguration_Protocol = &sbJaY
+var HealthCheckConfiguration_Path = &s1p2d
+var HealthCheckConfiguration_Interval = &sRHRX
+var HealthCheckConfiguration_Timeout = &ssBto
+var HealthCheckConfiguration_HealthyThreshold = &seQyQ
+var HealthCheckConfiguration_UnhealthyThreshold = &sKCVl
+
+var _HealthCheckHealthyThreshold = &sBflk
+
+var _HealthCheckInterval = &sxEv8
+
+var _HealthCheckPath = &sPVHI
+
+var HealthCheckProtocol = &sRHem
+var HealthCheckProtocol_TCP = &szAzu
+var HealthCheckProtocol_HTTP = &s8WO1
+
+var _HealthCheckTimeout = &syRBJ
+
+var _HealthCheckUnhealthyThreshold = &sKFFI
+
+var ImageConfiguration = &sxR3F
+var ImageConfiguration_RuntimeEnvironmentVariables = &sMezc
+var ImageConfiguration_StartCommand = &suzrk
+var ImageConfiguration_Port = &sol74
+var ImageConfiguration_RuntimeEnvironmentSecrets = &sgE1y
+
+var _ImageIdentifier = &sAiun
+
+var ImageRepository = &saMgF
+var ImageRepository_ImageIdentifier = &s8QKM
+var ImageRepository_ImageConfiguration = &sa1NK
+var ImageRepository_ImageRepositoryType = &smFqI
+
+var ImageRepositoryType = &sj0mw
+var ImageRepositoryType_ECR = &sqau8
+var ImageRepositoryType_ECR_PUBLIC = &sN7AI
+
+var IngressConfiguration = &svRp2
+var IngressConfiguration_IsPubliclyAccessible = &sjIs4
+
+var IngressVpcConfiguration = &sankg
+var IngressVpcConfiguration_VpcId = &sboqU
+var IngressVpcConfiguration_VpcEndpointId = &su5hR
+
+var InstanceConfiguration = &syyPn
+var InstanceConfiguration_Cpu = &s5jnY
+var InstanceConfiguration_Memory = &sixkn
+var InstanceConfiguration_InstanceRoleArn = &s1hem
+
+var _Integer = &saffA
+
+var InternalServiceErrorException = &soRfl
+var InternalServiceErrorException_Message = &stzui
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var InvalidStateException = &skhQe
+var InvalidStateException_Message = &sAFPu
+
+var IpAddressType = &s13cx
+var IpAddressType_IPV4 = &sl5bP
+var IpAddressType_DUAL_STACK = &sioLC
+
+var _IsDefault = &sALKB
+
+var _KmsKeyArn = &sNyb9
+
+var _Latest = &sLIcj
+
+var _ListOperationsMaxResults = &sySWg
+
+var ListVpcIngressConnectionsFilter = &swAY2
+var ListVpcIngressConnectionsFilter_ServiceArn = &saDGi
+var ListVpcIngressConnectionsFilter_VpcEndpointId = &shg8y
+
+var _MaxConcurrency = &sWAMp
+
+var _MaxResults = &sXYwW
+
+var _MaxSize = &sfJyu
+
+var _Memory = &syIbR
+
+var _MinSize = &sj2a4
+
+var NetworkConfiguration = &sEyg1
+var NetworkConfiguration_EgressConfiguration = &sMyVd
+var NetworkConfiguration_IngressConfiguration = &swQBS
+var NetworkConfiguration_IpAddressType = &sJppy
+
+var _NextToken = &sEW8R
+
+var _NullableBoolean = &sZMQT
+
+var ObservabilityConfiguration = &sT6g1
+var ObservabilityConfiguration_ObservabilityConfigurationArn = &siOBj
+var ObservabilityConfiguration_ObservabilityConfigurationName = &s8cGK
+var ObservabilityConfiguration_TraceConfiguration = &s6FVm
+var ObservabilityConfiguration_ObservabilityConfigurationRevision = &sDJxy
+var ObservabilityConfiguration_Latest = &smPmU
+var ObservabilityConfiguration_Status = &s3h07
+var ObservabilityConfiguration_CreatedAt = &sQzlz
+var ObservabilityConfiguration_DeletedAt = &sYsKQ
+
+var _ObservabilityConfigurationName = &sEDQb
+
+var ObservabilityConfigurationStatus = &s0vwV
+var ObservabilityConfigurationStatus_ACTIVE = &syymY
+var ObservabilityConfigurationStatus_INACTIVE = &susmj
+
+var ObservabilityConfigurationSummary = &syxNY
+var ObservabilityConfigurationSummary_ObservabilityConfigurationArn = &sgjEO
+var ObservabilityConfigurationSummary_ObservabilityConfigurationName = &sujWF
+var ObservabilityConfigurationSummary_ObservabilityConfigurationRevision = &sTx86
+
+var _ObservabilityConfigurationSummaryList = &shqIX
+var _ObservabilityConfigurationSummaryList_member = &shFaE
+
+var OperationStatus = &sgMwI
+var OperationStatus_PENDING = &sDROp
+var OperationStatus_IN_PROGRESS = &sBpfB
+var OperationStatus_FAILED = &sWwMP
+var OperationStatus_SUCCEEDED = &s0z0Y
+var OperationStatus_ROLLBACK_IN_PROGRESS = &sFiR8
+var OperationStatus_ROLLBACK_FAILED = &s9ENu
+var OperationStatus_ROLLBACK_SUCCEEDED = &shDwN
+
+var OperationSummary = &sGQoE
+var OperationSummary_Id = &s88iz
+var OperationSummary_Type = &sw1LU
+var OperationSummary_Status = &swAPv
+var OperationSummary_TargetArn = &soJed
+var OperationSummary_StartedAt = &stqHD
+var OperationSummary_EndedAt = &szhwd
+var OperationSummary_UpdatedAt = &suRne
+
+var _OperationSummaryList = &sXo4z
+var _OperationSummaryList_member = &sIoNP
+
+var OperationType = &s4xjI
+var OperationType_START_DEPLOYMENT = &sGboL
+var OperationType_CREATE_SERVICE = &s24Al
+var OperationType_PAUSE_SERVICE = &sHx9o
+var OperationType_RESUME_SERVICE = &sXKFd
+var OperationType_DELETE_SERVICE = &szYIU
+var OperationType_UPDATE_SERVICE = &sWKPp
+
+var ProviderType = &s0gw9
+var ProviderType_GITHUB = &s7N2d
+var ProviderType_BITBUCKET = &sZO3w
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _RoleArn = &sRsV6
+
+var Runtime = &sqmWL
+var Runtime_PYTHON_3 = &sAmea
+var Runtime_NODEJS_12 = &swMsl
+var Runtime_NODEJS_14 = &sP3dK
+var Runtime_CORRETTO_8 = &sNM1r
+var Runtime_CORRETTO_11 = &sctfh
+var Runtime_NODEJS_16 = &shZBB
+var Runtime_GO_1 = &s0Dmy
+var Runtime_DOTNET_6 = &sP9zH
+var Runtime_PHP_81 = &silMI
+var Runtime_RUBY_31 = &saqZE
+var Runtime_PYTHON_311 = &s9r4f
+var Runtime_NODEJS_18 = &sno6S
+var Runtime_NODEJS_22 = &sO5k3
+
+var _RuntimeEnvironmentSecrets = &sugyB
+var _RuntimeEnvironmentSecrets_key = &sMjDO
+var _RuntimeEnvironmentSecrets_value = &sHIZa
+
+var _RuntimeEnvironmentSecretsName = &sjTG9
+
+var _RuntimeEnvironmentSecretsValue = &sDmvZ
+
+var _RuntimeEnvironmentVariables = &sdtEM
+var _RuntimeEnvironmentVariables_key = &sFdZM
+var _RuntimeEnvironmentVariables_value = &ss3Rs
+
+var _RuntimeEnvironmentVariablesKey = &sLHvz
+
+var _RuntimeEnvironmentVariablesValue = &sd2Ng
+
+var Service = &siqQT
+var Service_ServiceName = &s99Sc
+var Service_ServiceId = &sdNvL
+var Service_ServiceArn = &sa8NF
+var Service_ServiceUrl = &szf2l
+var Service_CreatedAt = &seRVR
+var Service_UpdatedAt = &sbec6
+var Service_DeletedAt = &sbt6z
+var Service_Status = &sbEpH
+var Service_SourceConfiguration = &sOeiB
+var Service_InstanceConfiguration = &sdYHS
+var Service_EncryptionConfiguration = &s4SkK
+var Service_HealthCheckConfiguration = &sjiku
+var Service_AutoScalingConfigurationSummary = &sElbo
+var Service_NetworkConfiguration = &skFc7
+var Service_ObservabilityConfiguration = &s56Z6
+
+var _ServiceArnList = &sLDe5
+var _ServiceArnList_member = &sAKHV
+
+var _ServiceId = &syqf5
+
+var _ServiceMaxResults = &sIu3r
+
+var _ServiceName = &snNyI
+
+var ServiceObservabilityConfiguration = &s3P5f
+var ServiceObservabilityConfiguration_ObservabilityEnabled = &sFd6Y
+var ServiceObservabilityConfiguration_ObservabilityConfigurationArn = &skPRT
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var ServiceStatus = &sNPbh
+var ServiceStatus_CREATE_FAILED = &sDsYm
+var ServiceStatus_RUNNING = &srPfX
+var ServiceStatus_DELETED = &spAbC
+var ServiceStatus_DELETE_FAILED = &sqDp9
+var ServiceStatus_PAUSED = &stNuM
+var ServiceStatus_OPERATION_IN_PROGRESS = &sRC83
+
+var ServiceSummary = &s2flm
+var ServiceSummary_ServiceName = &szt7i
+var ServiceSummary_ServiceId = &sP5Mc
+var ServiceSummary_ServiceArn = &sWoHB
+var ServiceSummary_ServiceUrl = &sOR33
+var ServiceSummary_CreatedAt = &sTHis
+var ServiceSummary_UpdatedAt = &sHp8b
+var ServiceSummary_Status = &sgMUf
+
+var _ServiceSummaryList = &sQBzM
+var _ServiceSummaryList_member = &si4oi
+
+var SourceCodeVersion = &sFhGS
+var SourceCodeVersion_Type = &snwvy
+var SourceCodeVersion_Value = &smvMj
+
+var SourceCodeVersionType = &svoSh
+var SourceCodeVersionType_BRANCH = &shErb
+
+var SourceConfiguration = &sqn2n
+var SourceConfiguration_CodeRepository = &sfOJP
+var SourceConfiguration_ImageRepository = &sMXUg
+var SourceConfiguration_AutoDeploymentsEnabled = &sHrTe
+var SourceConfiguration_AuthenticationConfiguration = &sKxws
+
+var _SourceDirectory = &serSF
+
+var _StartCommand = &sdFFc
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _Timestamp = &snIVj
+
+var TraceConfiguration = &sUbrA
+var TraceConfiguration_Vendor = &sL6xa
+
+var TracingVendor = &syrGp
+var TracingVendor_AWSXRAY = &sVu72
+
+var _UUID = &sInXU
+
+var VpcConnector = &s9FDp
+var VpcConnector_VpcConnectorName = &s36j8
+var VpcConnector_VpcConnectorArn = &s4dey
+var VpcConnector_VpcConnectorRevision = &sVtAS
+var VpcConnector_Subnets = &sjuWC
+var VpcConnector_SecurityGroups = &sjvVB
+var VpcConnector_Status = &s3G5Z
+var VpcConnector_CreatedAt = &sdixy
+var VpcConnector_DeletedAt = &sT3Lq
+
+var _VpcConnectorName = &sE5qI
+
+var _VpcConnectors = &sz0Qw
+var _VpcConnectors_member = &s65IE
+
+var VpcConnectorStatus = &sk9df
+var VpcConnectorStatus_ACTIVE = &sTXN7
+var VpcConnectorStatus_INACTIVE = &sVLRR
+
+var VpcDNSTarget = &soygl
+var VpcDNSTarget_VpcIngressConnectionArn = &sAWi7
+var VpcDNSTarget_VpcId = &s1j3w
+var VpcDNSTarget_DomainName = &skTsL
+
+var _VpcDNSTargetList = &s02Ko
+var _VpcDNSTargetList_member = &szMlo
+
+var VpcIngressConnection = &sXxgQ
+var VpcIngressConnection_VpcIngressConnectionArn = &sOKBC
+var VpcIngressConnection_VpcIngressConnectionName = &sotcF
+var VpcIngressConnection_ServiceArn = &slr0O
+var VpcIngressConnection_Status = &sppcB
+var VpcIngressConnection_AccountId = &s0m1E
+var VpcIngressConnection_DomainName = &sO9pC
+var VpcIngressConnection_IngressVpcConfiguration = &sg72r
+var VpcIngressConnection_CreatedAt = &sqKO5
+var VpcIngressConnection_DeletedAt = &sW5Da
+
+var _VpcIngressConnectionName = &sTFAl
+
+var VpcIngressConnectionStatus = &sPNy8
+var VpcIngressConnectionStatus_AVAILABLE = &sxOAo
+var VpcIngressConnectionStatus_PENDING_CREATION = &sorZN
+var VpcIngressConnectionStatus_PENDING_UPDATE = &sW9nc
+var VpcIngressConnectionStatus_PENDING_DELETION = &s5TRd
+var VpcIngressConnectionStatus_FAILED_CREATION = &s8m4u
+var VpcIngressConnectionStatus_FAILED_UPDATE = &sobQY
+var VpcIngressConnectionStatus_FAILED_DELETION = &sdBJy
+var VpcIngressConnectionStatus_DELETED = &s2MLp
+
+var VpcIngressConnectionSummary = &sHohM
+var VpcIngressConnectionSummary_VpcIngressConnectionArn = &sZq56
+var VpcIngressConnectionSummary_ServiceArn = &sP50e
+
+var _VpcIngressConnectionSummaryList = &s57ES
+var _VpcIngressConnectionSummaryList_member = &seFMr
+
+var AssociateCustomDomainRequest = &sm10i
+var AssociateCustomDomainRequest_ServiceArn = &suq5l
+var AssociateCustomDomainRequest_DomainName = &s2fBH
+var AssociateCustomDomainRequest_EnableWWWSubdomain = &shsFf
+
+var AssociateCustomDomainResponse = &s8tpZ
+var AssociateCustomDomainResponse_DNSTarget = &sB7UJ
+var AssociateCustomDomainResponse_ServiceArn = &s3uwu
+var AssociateCustomDomainResponse_CustomDomain = &sB2ry
+var AssociateCustomDomainResponse_VpcDNSTargets = &sBxXw
+
+var CreateAutoScalingConfigurationRequest = &sFSdj
+var CreateAutoScalingConfigurationRequest_AutoScalingConfigurationName = &s9mnG
+var CreateAutoScalingConfigurationRequest_MaxConcurrency = &s3oM7
+var CreateAutoScalingConfigurationRequest_MinSize = &sdCle
+var CreateAutoScalingConfigurationRequest_MaxSize = &scaAY
+var CreateAutoScalingConfigurationRequest_Tags = &snL2X
+
+var CreateAutoScalingConfigurationResponse = &sc8cO
+var CreateAutoScalingConfigurationResponse_AutoScalingConfiguration = &slv0r
+
+var CreateConnectionRequest = &sSPe5
+var CreateConnectionRequest_ConnectionName = &sPhzr
+var CreateConnectionRequest_ProviderType = &sqQF5
+var CreateConnectionRequest_Tags = &sHdnD
+
+var CreateConnectionResponse = &sMAsX
+var CreateConnectionResponse_Connection = &sGIlO
+
+var CreateObservabilityConfigurationRequest = &sGasO
+var CreateObservabilityConfigurationRequest_ObservabilityConfigurationName = &sAcqK
+var CreateObservabilityConfigurationRequest_TraceConfiguration = &sFdyq
+var CreateObservabilityConfigurationRequest_Tags = &sbOv0
+
+var CreateObservabilityConfigurationResponse = &sHfB2
+var CreateObservabilityConfigurationResponse_ObservabilityConfiguration = &srB7z
+
+var CreateServiceRequest = &s9JLo
+var CreateServiceRequest_ServiceName = &suYSm
+var CreateServiceRequest_SourceConfiguration = &st0et
+var CreateServiceRequest_InstanceConfiguration = &sOuXI
+var CreateServiceRequest_Tags = &shR2m
+var CreateServiceRequest_EncryptionConfiguration = &sh86b
+var CreateServiceRequest_HealthCheckConfiguration = &sKfSx
+var CreateServiceRequest_AutoScalingConfigurationArn = &sjBxG
+var CreateServiceRequest_NetworkConfiguration = &ssNvM
+var CreateServiceRequest_ObservabilityConfiguration = &sLoC4
+
+var CreateServiceResponse = &syRc0
+var CreateServiceResponse_Service = &stETZ
+var CreateServiceResponse_OperationId = &sCr1c
+
+var CreateVpcConnectorRequest = &sEWav
+var CreateVpcConnectorRequest_VpcConnectorName = &sG2aN
+var CreateVpcConnectorRequest_Subnets = &sF1Fl
+var CreateVpcConnectorRequest_SecurityGroups = &sLlsZ
+var CreateVpcConnectorRequest_Tags = &sCnym
+
+var CreateVpcConnectorResponse = &sD9P2
+var CreateVpcConnectorResponse_VpcConnector = &sc4mY
+
+var CreateVpcIngressConnectionRequest = &sfl2y
+var CreateVpcIngressConnectionRequest_ServiceArn = &s8VG2
+var CreateVpcIngressConnectionRequest_VpcIngressConnectionName = &svT2j
+var CreateVpcIngressConnectionRequest_IngressVpcConfiguration = &suWJv
+var CreateVpcIngressConnectionRequest_Tags = &sNoNt
+
+var CreateVpcIngressConnectionResponse = &sF16n
+var CreateVpcIngressConnectionResponse_VpcIngressConnection = &sryhK
+
+var DeleteAutoScalingConfigurationRequest = &sIHjM
+var DeleteAutoScalingConfigurationRequest_AutoScalingConfigurationArn = &s14fa
+var DeleteAutoScalingConfigurationRequest_DeleteAllRevisions = &sxjrP
+
+var DeleteAutoScalingConfigurationResponse = &sV2ZY
+var DeleteAutoScalingConfigurationResponse_AutoScalingConfiguration = &sahyE
+
+var DeleteConnectionRequest = &sVqCG
+var DeleteConnectionRequest_ConnectionArn = &seSqM
+
+var DeleteConnectionResponse = &syGD7
+var DeleteConnectionResponse_Connection = &scRyr
+
+var DeleteObservabilityConfigurationRequest = &siI5N
+var DeleteObservabilityConfigurationRequest_ObservabilityConfigurationArn = &stSzQ
+
+var DeleteObservabilityConfigurationResponse = &s9xLy
+var DeleteObservabilityConfigurationResponse_ObservabilityConfiguration = &sd7W4
+
+var DeleteServiceRequest = &sI9Ux
+var DeleteServiceRequest_ServiceArn = &sWCBz
+
+var DeleteServiceResponse = &sFIv1
+var DeleteServiceResponse_Service = &sVTYG
+var DeleteServiceResponse_OperationId = &s4Win
+
+var DeleteVpcConnectorRequest = &sElbU
+var DeleteVpcConnectorRequest_VpcConnectorArn = &s4SUP
+
+var DeleteVpcConnectorResponse = &s4ge9
+var DeleteVpcConnectorResponse_VpcConnector = &sc7Qh
+
+var DeleteVpcIngressConnectionRequest = &sjyXP
+var DeleteVpcIngressConnectionRequest_VpcIngressConnectionArn = &s9HNd
+
+var DeleteVpcIngressConnectionResponse = &s1ywu
+var DeleteVpcIngressConnectionResponse_VpcIngressConnection = &sIiS0
+
+var DescribeAutoScalingConfigurationRequest = &s5OZd
+var DescribeAutoScalingConfigurationRequest_AutoScalingConfigurationArn = &sCMKZ
+
+var DescribeAutoScalingConfigurationResponse = &sHGe4
+var DescribeAutoScalingConfigurationResponse_AutoScalingConfiguration = &sBki3
+
+var DescribeCustomDomainsRequest = &sIaB1
+var DescribeCustomDomainsRequest_ServiceArn = &siklz
+var DescribeCustomDomainsRequest_NextToken = &s3EZz
+var DescribeCustomDomainsRequest_MaxResults = &smwV0
+
+var DescribeCustomDomainsResponse = &sEVun
+var DescribeCustomDomainsResponse_DNSTarget = &sOkBi
+var DescribeCustomDomainsResponse_ServiceArn = &suxVM
+var DescribeCustomDomainsResponse_CustomDomains = &sggQM
+var DescribeCustomDomainsResponse_VpcDNSTargets = &sTOnk
+var DescribeCustomDomainsResponse_NextToken = &slFzM
+
+var DescribeObservabilityConfigurationRequest = &sE5mU
+var DescribeObservabilityConfigurationRequest_ObservabilityConfigurationArn = &sHNUH
+
+var DescribeObservabilityConfigurationResponse = &sd66O
+var DescribeObservabilityConfigurationResponse_ObservabilityConfiguration = &sN7XP
+
+var DescribeServiceRequest = &sd4l9
+var DescribeServiceRequest_ServiceArn = &sfx95
+
+var DescribeServiceResponse = &soWsA
+var DescribeServiceResponse_Service = &sEftk
+
+var DescribeVpcConnectorRequest = &sMR0O
+var DescribeVpcConnectorRequest_VpcConnectorArn = &sEqKf
+
+var DescribeVpcConnectorResponse = &sHkk0
+var DescribeVpcConnectorResponse_VpcConnector = &sOpLw
+
+var DescribeVpcIngressConnectionRequest = &snILJ
+var DescribeVpcIngressConnectionRequest_VpcIngressConnectionArn = &s9QfB
+
+var DescribeVpcIngressConnectionResponse = &sfAop
+var DescribeVpcIngressConnectionResponse_VpcIngressConnection = &sa5tq
+
+var DisassociateCustomDomainRequest = &sskol
+var DisassociateCustomDomainRequest_ServiceArn = &sZCCS
+var DisassociateCustomDomainRequest_DomainName = &sOT9L
+
+var DisassociateCustomDomainResponse = &sgu0h
+var DisassociateCustomDomainResponse_DNSTarget = &sRMGU
+var DisassociateCustomDomainResponse_ServiceArn = &ssrLh
+var DisassociateCustomDomainResponse_CustomDomain = &srXrH
+var DisassociateCustomDomainResponse_VpcDNSTargets = &scfvz
+
+var ListAutoScalingConfigurationsRequest = &sOlj4
+var ListAutoScalingConfigurationsRequest_AutoScalingConfigurationName = &scuRC
+var ListAutoScalingConfigurationsRequest_LatestOnly = &sucXA
+var ListAutoScalingConfigurationsRequest_MaxResults = &s59PG
+var ListAutoScalingConfigurationsRequest_NextToken = &sdRhj
+
+var ListAutoScalingConfigurationsResponse = &sDARW
+var ListAutoScalingConfigurationsResponse_AutoScalingConfigurationSummaryList = &sjfVb
+var ListAutoScalingConfigurationsResponse_NextToken = &soVTy
+
+var ListConnectionsRequest = &s6NeS
+var ListConnectionsRequest_ConnectionName = &sYuRd
+var ListConnectionsRequest_MaxResults = &sOs9S
+var ListConnectionsRequest_NextToken = &sbfVY
+
+var ListConnectionsResponse = &soxIh
+var ListConnectionsResponse_ConnectionSummaryList = &si8LE
+var ListConnectionsResponse_NextToken = &svBjN
+
+var ListObservabilityConfigurationsRequest = &svVQP
+var ListObservabilityConfigurationsRequest_ObservabilityConfigurationName = &sxb2B
+var ListObservabilityConfigurationsRequest_LatestOnly = &sbkZO
+var ListObservabilityConfigurationsRequest_MaxResults = &snuvR
+var ListObservabilityConfigurationsRequest_NextToken = &s0cR2
+
+var ListObservabilityConfigurationsResponse = &swest
+var ListObservabilityConfigurationsResponse_ObservabilityConfigurationSummaryList = &sXxV2
+var ListObservabilityConfigurationsResponse_NextToken = &sVu3U
+
+var ListOperationsRequest = &sv7l7
+var ListOperationsRequest_ServiceArn = &swCW6
+var ListOperationsRequest_NextToken = &sk71n
+var ListOperationsRequest_MaxResults = &szIqF
+
+var ListOperationsResponse = &s0ZbZ
+var ListOperationsResponse_OperationSummaryList = &sAY2Z
+var ListOperationsResponse_NextToken = &sgabN
+
+var ListServicesForAutoScalingConfigurationRequest = &sofsM
+var ListServicesForAutoScalingConfigurationRequest_AutoScalingConfigurationArn = &smTSR
+var ListServicesForAutoScalingConfigurationRequest_MaxResults = &s5DUQ
+var ListServicesForAutoScalingConfigurationRequest_NextToken = &sxeYA
+
+var ListServicesForAutoScalingConfigurationResponse = &sf4eV
+var ListServicesForAutoScalingConfigurationResponse_ServiceArnList = &sBSgL
+var ListServicesForAutoScalingConfigurationResponse_NextToken = &sIY0i
+
+var ListServicesRequest = &s6Jrf
+var ListServicesRequest_NextToken = &sgfaI
+var ListServicesRequest_MaxResults = &sTaD5
+
+var ListServicesResponse = &shHbt
+var ListServicesResponse_ServiceSummaryList = &sKlnl
+var ListServicesResponse_NextToken = &sFC8d
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListVpcConnectorsRequest = &s7gGa
+var ListVpcConnectorsRequest_MaxResults = &szMel
+var ListVpcConnectorsRequest_NextToken = &stw8h
+
+var ListVpcConnectorsResponse = &sDaxX
+var ListVpcConnectorsResponse_VpcConnectors = &sNRvw
+var ListVpcConnectorsResponse_NextToken = &sLAlD
+
+var ListVpcIngressConnectionsRequest = &sArRU
+var ListVpcIngressConnectionsRequest_Filter = &siPpa
+var ListVpcIngressConnectionsRequest_MaxResults = &sfA3N
+var ListVpcIngressConnectionsRequest_NextToken = &sCWGf
+
+var ListVpcIngressConnectionsResponse = &sh00T
+var ListVpcIngressConnectionsResponse_VpcIngressConnectionSummaryList = &sF6f9
+var ListVpcIngressConnectionsResponse_NextToken = &sj0GI
+
+var PauseServiceRequest = &sb58P
+var PauseServiceRequest_ServiceArn = &sjtmF
+
+var PauseServiceResponse = &suLx4
+var PauseServiceResponse_Service = &sivnL
+var PauseServiceResponse_OperationId = &s1AF5
+
+var ResumeServiceRequest = &smlAy
+var ResumeServiceRequest_ServiceArn = &sEf1j
+
+var ResumeServiceResponse = &sBYe0
+var ResumeServiceResponse_Service = &swygO
+var ResumeServiceResponse_OperationId = &sL3Lt
+
+var StartDeploymentRequest = &szzOK
+var StartDeploymentRequest_ServiceArn = &soyze
+
+var StartDeploymentResponse = &sm3Fa
+var StartDeploymentResponse_OperationId = &sYC1W
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateDefaultAutoScalingConfigurationRequest = &s6MAe
+var UpdateDefaultAutoScalingConfigurationRequest_AutoScalingConfigurationArn = &sWVYe
+
+var UpdateDefaultAutoScalingConfigurationResponse = &sR4nz
+var UpdateDefaultAutoScalingConfigurationResponse_AutoScalingConfiguration = &snP7J
+
+var UpdateServiceRequest = &sk6CU
+var UpdateServiceRequest_ServiceArn = &sCBmF
+var UpdateServiceRequest_SourceConfiguration = &szOjH
+var UpdateServiceRequest_InstanceConfiguration = &sqUNW
+var UpdateServiceRequest_AutoScalingConfigurationArn = &s2TLv
+var UpdateServiceRequest_HealthCheckConfiguration = &srBbX
+var UpdateServiceRequest_NetworkConfiguration = &scBjS
+var UpdateServiceRequest_ObservabilityConfiguration = &sFIa8
+
+var UpdateServiceResponse = &sxEyB
+var UpdateServiceResponse_Service = &sPcQg
+var UpdateServiceResponse_OperationId = &sXAXr
+
+var UpdateVpcIngressConnectionRequest = &sbBKb
+var UpdateVpcIngressConnectionRequest_VpcIngressConnectionArn = &sKyfE
+var UpdateVpcIngressConnectionRequest_IngressVpcConfiguration = &sDeqE
+
+var UpdateVpcIngressConnectionResponse = &slJ0H
+var UpdateVpcIngressConnectionResponse_VpcIngressConnection = &saFU3
+
+var AppRunner = &smithy.ServiceSchema{Schema: &sg0iP, Version: "2020-05-15"}

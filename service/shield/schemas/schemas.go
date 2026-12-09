@@ -7,1972 +7,1748 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eAssociateDRTLogBucket                                           smithy.SchemaExtensions
-	eAssociateDRTRole                                                smithy.SchemaExtensions
-	eAssociateHealthCheck                                            smithy.SchemaExtensions
-	eAssociateProactiveEngagementDetails                             smithy.SchemaExtensions
-	eCreateProtection                                                smithy.SchemaExtensions
-	eCreateProtectionGroup                                           smithy.SchemaExtensions
-	eCreateSubscription                                              smithy.SchemaExtensions
-	eDeleteProtection                                                smithy.SchemaExtensions
-	eDeleteProtectionGroup                                           smithy.SchemaExtensions
-	eDeleteSubscription                                              smithy.SchemaExtensions
-	eDescribeAttack                                                  smithy.SchemaExtensions
-	eDescribeAttackStatistics                                        smithy.SchemaExtensions
-	eDescribeDRTAccess                                               smithy.SchemaExtensions
-	eDescribeEmergencyContactSettings                                smithy.SchemaExtensions
-	eDescribeProtection                                              smithy.SchemaExtensions
-	eDescribeProtectionGroup                                         smithy.SchemaExtensions
-	eDescribeSubscription                                            smithy.SchemaExtensions
-	eDisableApplicationLayerAutomaticResponse                        smithy.SchemaExtensions
-	eDisableProactiveEngagement                                      smithy.SchemaExtensions
-	eDisassociateDRTLogBucket                                        smithy.SchemaExtensions
-	eDisassociateDRTRole                                             smithy.SchemaExtensions
-	eDisassociateHealthCheck                                         smithy.SchemaExtensions
-	eEnableApplicationLayerAutomaticResponse                         smithy.SchemaExtensions
-	eEnableProactiveEngagement                                       smithy.SchemaExtensions
-	eGetSubscriptionState                                            smithy.SchemaExtensions
-	eListAttacks                                                     smithy.SchemaExtensions
-	eListProtectionGroups                                            smithy.SchemaExtensions
-	eListProtections                                                 smithy.SchemaExtensions
-	eListResourcesInProtectionGroup                                  smithy.SchemaExtensions
-	eListTagsForResource                                             smithy.SchemaExtensions
-	eTagResource                                                     smithy.SchemaExtensions
-	eUntagResource                                                   smithy.SchemaExtensions
-	eUpdateApplicationLayerAutomaticResponse                         smithy.SchemaExtensions
-	eUpdateEmergencyContactSettings                                  smithy.SchemaExtensions
-	eUpdateProtectionGroup                                           smithy.SchemaExtensions
-	eUpdateSubscription                                              smithy.SchemaExtensions
-	e_AWSShield_20160616                                             smithy.SchemaExtensions
-	eAccessDeniedException                                           smithy.SchemaExtensions
-	eAccessDeniedException_message                                   smithy.SchemaExtensions
-	eAccessDeniedForDependencyException                              smithy.SchemaExtensions
-	eAccessDeniedForDependencyException_message                      smithy.SchemaExtensions
-	eApplicationLayerAutomaticResponseConfiguration                  smithy.SchemaExtensions
-	eApplicationLayerAutomaticResponseConfiguration_Status           smithy.SchemaExtensions
-	eApplicationLayerAutomaticResponseConfiguration_Action           smithy.SchemaExtensions
-	eApplicationLayerAutomaticResponseStatus                         smithy.SchemaExtensions
-	eApplicationLayerAutomaticResponseStatus_ENABLED                 smithy.SchemaExtensions
-	eApplicationLayerAutomaticResponseStatus_DISABLED                smithy.SchemaExtensions
-	eAttackDetail                                                    smithy.SchemaExtensions
-	eAttackDetail_AttackId                                           smithy.SchemaExtensions
-	eAttackDetail_ResourceArn                                        smithy.SchemaExtensions
-	eAttackDetail_SubResources                                       smithy.SchemaExtensions
-	eAttackDetail_StartTime                                          smithy.SchemaExtensions
-	eAttackDetail_EndTime                                            smithy.SchemaExtensions
-	eAttackDetail_AttackCounters                                     smithy.SchemaExtensions
-	eAttackDetail_AttackProperties                                   smithy.SchemaExtensions
-	eAttackDetail_Mitigations                                        smithy.SchemaExtensions
-	e_AttackId                                                       smithy.SchemaExtensions
-	eAttackLayer                                                     smithy.SchemaExtensions
-	eAttackLayer_NETWORK                                             smithy.SchemaExtensions
-	eAttackLayer_APPLICATION                                         smithy.SchemaExtensions
-	e_AttackProperties                                               smithy.SchemaExtensions
-	e_AttackProperties_member                                        smithy.SchemaExtensions
-	eAttackProperty                                                  smithy.SchemaExtensions
-	eAttackProperty_AttackLayer                                      smithy.SchemaExtensions
-	eAttackProperty_AttackPropertyIdentifier                         smithy.SchemaExtensions
-	eAttackProperty_TopContributors                                  smithy.SchemaExtensions
-	eAttackProperty_Unit                                             smithy.SchemaExtensions
-	eAttackProperty_Total                                            smithy.SchemaExtensions
-	eAttackPropertyIdentifier                                        smithy.SchemaExtensions
-	eAttackPropertyIdentifier_DESTINATION_URL                        smithy.SchemaExtensions
-	eAttackPropertyIdentifier_REFERRER                               smithy.SchemaExtensions
-	eAttackPropertyIdentifier_SOURCE_ASN                             smithy.SchemaExtensions
-	eAttackPropertyIdentifier_SOURCE_COUNTRY                         smithy.SchemaExtensions
-	eAttackPropertyIdentifier_SOURCE_IP_ADDRESS                      smithy.SchemaExtensions
-	eAttackPropertyIdentifier_SOURCE_USER_AGENT                      smithy.SchemaExtensions
-	eAttackPropertyIdentifier_WORDPRESS_PINGBACK_REFLECTOR           smithy.SchemaExtensions
-	eAttackPropertyIdentifier_WORDPRESS_PINGBACK_SOURCE              smithy.SchemaExtensions
-	eAttackStatisticsDataItem                                        smithy.SchemaExtensions
-	eAttackStatisticsDataItem_AttackVolume                           smithy.SchemaExtensions
-	eAttackStatisticsDataItem_AttackCount                            smithy.SchemaExtensions
-	e_AttackStatisticsDataList                                       smithy.SchemaExtensions
-	e_AttackStatisticsDataList_member                                smithy.SchemaExtensions
-	e_AttackSummaries                                                smithy.SchemaExtensions
-	e_AttackSummaries_member                                         smithy.SchemaExtensions
-	eAttackSummary                                                   smithy.SchemaExtensions
-	eAttackSummary_AttackId                                          smithy.SchemaExtensions
-	eAttackSummary_ResourceArn                                       smithy.SchemaExtensions
-	eAttackSummary_StartTime                                         smithy.SchemaExtensions
-	eAttackSummary_EndTime                                           smithy.SchemaExtensions
-	eAttackSummary_AttackVectors                                     smithy.SchemaExtensions
-	e_AttackTimestamp                                                smithy.SchemaExtensions
-	eAttackVectorDescription                                         smithy.SchemaExtensions
-	eAttackVectorDescription_VectorType                              smithy.SchemaExtensions
-	e_AttackVectorDescriptionList                                    smithy.SchemaExtensions
-	e_AttackVectorDescriptionList_member                             smithy.SchemaExtensions
-	eAttackVolume                                                    smithy.SchemaExtensions
-	eAttackVolume_BitsPerSecond                                      smithy.SchemaExtensions
-	eAttackVolume_PacketsPerSecond                                   smithy.SchemaExtensions
-	eAttackVolume_RequestsPerSecond                                  smithy.SchemaExtensions
-	eAttackVolumeStatistics                                          smithy.SchemaExtensions
-	eAttackVolumeStatistics_Max                                      smithy.SchemaExtensions
-	eAutoRenew                                                       smithy.SchemaExtensions
-	eAutoRenew_ENABLED                                               smithy.SchemaExtensions
-	eAutoRenew_DISABLED                                              smithy.SchemaExtensions
-	eBlockAction                                                     smithy.SchemaExtensions
-	e_ContactNotes                                                   smithy.SchemaExtensions
-	eContributor                                                     smithy.SchemaExtensions
-	eContributor_Name                                                smithy.SchemaExtensions
-	eContributor_Value                                               smithy.SchemaExtensions
-	eCountAction                                                     smithy.SchemaExtensions
-	e_Double                                                         smithy.SchemaExtensions
-	e_DurationInSeconds                                              smithy.SchemaExtensions
-	e_EmailAddress                                                   smithy.SchemaExtensions
-	eEmergencyContact                                                smithy.SchemaExtensions
-	eEmergencyContact_EmailAddress                                   smithy.SchemaExtensions
-	eEmergencyContact_PhoneNumber                                    smithy.SchemaExtensions
-	eEmergencyContact_ContactNotes                                   smithy.SchemaExtensions
-	e_EmergencyContactList                                           smithy.SchemaExtensions
-	e_EmergencyContactList_member                                    smithy.SchemaExtensions
-	e_errorMessage                                                   smithy.SchemaExtensions
-	e_HealthCheckArn                                                 smithy.SchemaExtensions
-	e_HealthCheckId                                                  smithy.SchemaExtensions
-	e_HealthCheckIds                                                 smithy.SchemaExtensions
-	e_HealthCheckIds_member                                          smithy.SchemaExtensions
-	eInclusionProtectionFilters                                      smithy.SchemaExtensions
-	eInclusionProtectionFilters_ResourceArns                         smithy.SchemaExtensions
-	eInclusionProtectionFilters_ProtectionNames                      smithy.SchemaExtensions
-	eInclusionProtectionFilters_ResourceTypes                        smithy.SchemaExtensions
-	eInclusionProtectionGroupFilters                                 smithy.SchemaExtensions
-	eInclusionProtectionGroupFilters_ProtectionGroupIds              smithy.SchemaExtensions
-	eInclusionProtectionGroupFilters_Patterns                        smithy.SchemaExtensions
-	eInclusionProtectionGroupFilters_ResourceTypes                   smithy.SchemaExtensions
-	eInclusionProtectionGroupFilters_Aggregations                    smithy.SchemaExtensions
-	e_Integer                                                        smithy.SchemaExtensions
-	eInternalErrorException                                          smithy.SchemaExtensions
-	eInternalErrorException_message                                  smithy.SchemaExtensions
-	eInvalidOperationException                                       smithy.SchemaExtensions
-	eInvalidOperationException_message                               smithy.SchemaExtensions
-	eInvalidPaginationTokenException                                 smithy.SchemaExtensions
-	eInvalidPaginationTokenException_message                         smithy.SchemaExtensions
-	eInvalidParameterException                                       smithy.SchemaExtensions
-	eInvalidParameterException_message                               smithy.SchemaExtensions
-	eInvalidParameterException_reason                                smithy.SchemaExtensions
-	eInvalidParameterException_fields                                smithy.SchemaExtensions
-	eInvalidResourceException                                        smithy.SchemaExtensions
-	eInvalidResourceException_message                                smithy.SchemaExtensions
-	eLimit                                                           smithy.SchemaExtensions
-	eLimit_Type                                                      smithy.SchemaExtensions
-	eLimit_Max                                                       smithy.SchemaExtensions
-	e_LimitNumber                                                    smithy.SchemaExtensions
-	e_Limits                                                         smithy.SchemaExtensions
-	e_Limits_member                                                  smithy.SchemaExtensions
-	eLimitsExceededException                                         smithy.SchemaExtensions
-	eLimitsExceededException_message                                 smithy.SchemaExtensions
-	eLimitsExceededException_Type                                    smithy.SchemaExtensions
-	eLimitsExceededException_Limit                                   smithy.SchemaExtensions
-	e_LimitType                                                      smithy.SchemaExtensions
-	eLockedSubscriptionException                                     smithy.SchemaExtensions
-	eLockedSubscriptionException_message                             smithy.SchemaExtensions
-	e_LogBucket                                                      smithy.SchemaExtensions
-	e_LogBucketList                                                  smithy.SchemaExtensions
-	e_LogBucketList_member                                           smithy.SchemaExtensions
-	e_Long                                                           smithy.SchemaExtensions
-	e_MaxResults                                                     smithy.SchemaExtensions
-	eMitigation                                                      smithy.SchemaExtensions
-	eMitigation_MitigationName                                       smithy.SchemaExtensions
-	e_MitigationList                                                 smithy.SchemaExtensions
-	e_MitigationList_member                                          smithy.SchemaExtensions
-	eNoAssociatedRoleException                                       smithy.SchemaExtensions
-	eNoAssociatedRoleException_message                               smithy.SchemaExtensions
-	eOptimisticLockException                                         smithy.SchemaExtensions
-	eOptimisticLockException_message                                 smithy.SchemaExtensions
-	e_PhoneNumber                                                    smithy.SchemaExtensions
-	eProactiveEngagementStatus                                       smithy.SchemaExtensions
-	eProactiveEngagementStatus_ENABLED                               smithy.SchemaExtensions
-	eProactiveEngagementStatus_DISABLED                              smithy.SchemaExtensions
-	eProactiveEngagementStatus_PENDING                               smithy.SchemaExtensions
-	eProtectedResourceType                                           smithy.SchemaExtensions
-	eProtectedResourceType_CLOUDFRONT_DISTRIBUTION                   smithy.SchemaExtensions
-	eProtectedResourceType_ROUTE_53_HOSTED_ZONE                      smithy.SchemaExtensions
-	eProtectedResourceType_ELASTIC_IP_ALLOCATION                     smithy.SchemaExtensions
-	eProtectedResourceType_CLASSIC_LOAD_BALANCER                     smithy.SchemaExtensions
-	eProtectedResourceType_APPLICATION_LOAD_BALANCER                 smithy.SchemaExtensions
-	eProtectedResourceType_GLOBAL_ACCELERATOR                        smithy.SchemaExtensions
-	e_ProtectedResourceTypeFilters                                   smithy.SchemaExtensions
-	e_ProtectedResourceTypeFilters_member                            smithy.SchemaExtensions
-	eProtection                                                      smithy.SchemaExtensions
-	eProtection_Id                                                   smithy.SchemaExtensions
-	eProtection_Name                                                 smithy.SchemaExtensions
-	eProtection_ResourceArn                                          smithy.SchemaExtensions
-	eProtection_HealthCheckIds                                       smithy.SchemaExtensions
-	eProtection_ProtectionArn                                        smithy.SchemaExtensions
-	eProtection_ApplicationLayerAutomaticResponseConfiguration       smithy.SchemaExtensions
-	eProtectionGroup                                                 smithy.SchemaExtensions
-	eProtectionGroup_ProtectionGroupId                               smithy.SchemaExtensions
-	eProtectionGroup_Aggregation                                     smithy.SchemaExtensions
-	eProtectionGroup_Pattern                                         smithy.SchemaExtensions
-	eProtectionGroup_ResourceType                                    smithy.SchemaExtensions
-	eProtectionGroup_Members                                         smithy.SchemaExtensions
-	eProtectionGroup_ProtectionGroupArn                              smithy.SchemaExtensions
-	eProtectionGroupAggregation                                      smithy.SchemaExtensions
-	eProtectionGroupAggregation_SUM                                  smithy.SchemaExtensions
-	eProtectionGroupAggregation_MEAN                                 smithy.SchemaExtensions
-	eProtectionGroupAggregation_MAX                                  smithy.SchemaExtensions
-	e_ProtectionGroupAggregationFilters                              smithy.SchemaExtensions
-	e_ProtectionGroupAggregationFilters_member                       smithy.SchemaExtensions
-	eProtectionGroupArbitraryPatternLimits                           smithy.SchemaExtensions
-	eProtectionGroupArbitraryPatternLimits_MaxMembers                smithy.SchemaExtensions
-	e_ProtectionGroupId                                              smithy.SchemaExtensions
-	e_ProtectionGroupIdFilters                                       smithy.SchemaExtensions
-	e_ProtectionGroupIdFilters_member                                smithy.SchemaExtensions
-	eProtectionGroupLimits                                           smithy.SchemaExtensions
-	eProtectionGroupLimits_MaxProtectionGroups                       smithy.SchemaExtensions
-	eProtectionGroupLimits_PatternTypeLimits                         smithy.SchemaExtensions
-	e_ProtectionGroupMembers                                         smithy.SchemaExtensions
-	e_ProtectionGroupMembers_member                                  smithy.SchemaExtensions
-	eProtectionGroupPattern                                          smithy.SchemaExtensions
-	eProtectionGroupPattern_ALL                                      smithy.SchemaExtensions
-	eProtectionGroupPattern_ARBITRARY                                smithy.SchemaExtensions
-	eProtectionGroupPattern_BY_RESOURCE_TYPE                         smithy.SchemaExtensions
-	e_ProtectionGroupPatternFilters                                  smithy.SchemaExtensions
-	e_ProtectionGroupPatternFilters_member                           smithy.SchemaExtensions
-	eProtectionGroupPatternTypeLimits                                smithy.SchemaExtensions
-	eProtectionGroupPatternTypeLimits_ArbitraryPatternLimits         smithy.SchemaExtensions
-	e_ProtectionGroups                                               smithy.SchemaExtensions
-	e_ProtectionGroups_member                                        smithy.SchemaExtensions
-	e_ProtectionId                                                   smithy.SchemaExtensions
-	eProtectionLimits                                                smithy.SchemaExtensions
-	eProtectionLimits_ProtectedResourceTypeLimits                    smithy.SchemaExtensions
-	e_ProtectionName                                                 smithy.SchemaExtensions
-	e_ProtectionNameFilters                                          smithy.SchemaExtensions
-	e_ProtectionNameFilters_member                                   smithy.SchemaExtensions
-	e_Protections                                                    smithy.SchemaExtensions
-	e_Protections_member                                             smithy.SchemaExtensions
-	eResourceAlreadyExistsException                                  smithy.SchemaExtensions
-	eResourceAlreadyExistsException_message                          smithy.SchemaExtensions
-	eResourceAlreadyExistsException_resourceType                     smithy.SchemaExtensions
-	e_ResourceArn                                                    smithy.SchemaExtensions
-	e_ResourceArnFilterList                                          smithy.SchemaExtensions
-	e_ResourceArnFilterList_member                                   smithy.SchemaExtensions
-	e_ResourceArnFilters                                             smithy.SchemaExtensions
-	e_ResourceArnFilters_member                                      smithy.SchemaExtensions
-	e_ResourceArnList                                                smithy.SchemaExtensions
-	e_ResourceArnList_member                                         smithy.SchemaExtensions
-	eResourceNotFoundException                                       smithy.SchemaExtensions
-	eResourceNotFoundException_message                               smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                          smithy.SchemaExtensions
-	eResponseAction                                                  smithy.SchemaExtensions
-	eResponseAction_Block                                            smithy.SchemaExtensions
-	eResponseAction_Count                                            smithy.SchemaExtensions
-	e_RoleArn                                                        smithy.SchemaExtensions
-	e_String                                                         smithy.SchemaExtensions
-	eSubResourceSummary                                              smithy.SchemaExtensions
-	eSubResourceSummary_Type                                         smithy.SchemaExtensions
-	eSubResourceSummary_Id                                           smithy.SchemaExtensions
-	eSubResourceSummary_AttackVectors                                smithy.SchemaExtensions
-	eSubResourceSummary_Counters                                     smithy.SchemaExtensions
-	e_SubResourceSummaryList                                         smithy.SchemaExtensions
-	e_SubResourceSummaryList_member                                  smithy.SchemaExtensions
-	eSubResourceType                                                 smithy.SchemaExtensions
-	eSubResourceType_IP                                              smithy.SchemaExtensions
-	eSubResourceType_URL                                             smithy.SchemaExtensions
-	eSubscription                                                    smithy.SchemaExtensions
-	eSubscription_StartTime                                          smithy.SchemaExtensions
-	eSubscription_EndTime                                            smithy.SchemaExtensions
-	eSubscription_TimeCommitmentInSeconds                            smithy.SchemaExtensions
-	eSubscription_AutoRenew                                          smithy.SchemaExtensions
-	eSubscription_Limits                                             smithy.SchemaExtensions
-	eSubscription_ProactiveEngagementStatus                          smithy.SchemaExtensions
-	eSubscription_SubscriptionLimits                                 smithy.SchemaExtensions
-	eSubscription_SubscriptionArn                                    smithy.SchemaExtensions
-	eSubscriptionLimits                                              smithy.SchemaExtensions
-	eSubscriptionLimits_ProtectionLimits                             smithy.SchemaExtensions
-	eSubscriptionLimits_ProtectionGroupLimits                        smithy.SchemaExtensions
-	eSubscriptionState                                               smithy.SchemaExtensions
-	eSubscriptionState_ACTIVE                                        smithy.SchemaExtensions
-	eSubscriptionState_INACTIVE                                      smithy.SchemaExtensions
-	eSummarizedAttackVector                                          smithy.SchemaExtensions
-	eSummarizedAttackVector_VectorType                               smithy.SchemaExtensions
-	eSummarizedAttackVector_VectorCounters                           smithy.SchemaExtensions
-	e_SummarizedAttackVectorList                                     smithy.SchemaExtensions
-	e_SummarizedAttackVectorList_member                              smithy.SchemaExtensions
-	eSummarizedCounter                                               smithy.SchemaExtensions
-	eSummarizedCounter_Name                                          smithy.SchemaExtensions
-	eSummarizedCounter_Max                                           smithy.SchemaExtensions
-	eSummarizedCounter_Average                                       smithy.SchemaExtensions
-	eSummarizedCounter_Sum                                           smithy.SchemaExtensions
-	eSummarizedCounter_N                                             smithy.SchemaExtensions
-	eSummarizedCounter_Unit                                          smithy.SchemaExtensions
-	e_SummarizedCounterList                                          smithy.SchemaExtensions
-	e_SummarizedCounterList_member                                   smithy.SchemaExtensions
-	eTag                                                             smithy.SchemaExtensions
-	eTag_Key                                                         smithy.SchemaExtensions
-	eTag_Value                                                       smithy.SchemaExtensions
-	e_TagKey                                                         smithy.SchemaExtensions
-	e_TagKeyList                                                     smithy.SchemaExtensions
-	e_TagKeyList_member                                              smithy.SchemaExtensions
-	e_TagList                                                        smithy.SchemaExtensions
-	e_TagList_member                                                 smithy.SchemaExtensions
-	e_TagValue                                                       smithy.SchemaExtensions
-	eTimeRange                                                       smithy.SchemaExtensions
-	eTimeRange_FromInclusive                                         smithy.SchemaExtensions
-	eTimeRange_ToExclusive                                           smithy.SchemaExtensions
-	e_Timestamp                                                      smithy.SchemaExtensions
-	e_Token                                                          smithy.SchemaExtensions
-	e_TopContributors                                                smithy.SchemaExtensions
-	e_TopContributors_member                                         smithy.SchemaExtensions
-	eUnit                                                            smithy.SchemaExtensions
-	eUnit_BITS                                                       smithy.SchemaExtensions
-	eUnit_BYTES                                                      smithy.SchemaExtensions
-	eUnit_PACKETS                                                    smithy.SchemaExtensions
-	eUnit_REQUESTS                                                   smithy.SchemaExtensions
-	eValidationExceptionField                                        smithy.SchemaExtensions
-	eValidationExceptionField_name                                   smithy.SchemaExtensions
-	eValidationExceptionField_message                                smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                   smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                            smithy.SchemaExtensions
-	eValidationExceptionReason                                       smithy.SchemaExtensions
-	eValidationExceptionReason_FIELD_VALIDATION_FAILED               smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                 smithy.SchemaExtensions
-	eAssociateDRTLogBucketRequest                                    smithy.SchemaExtensions
-	eAssociateDRTLogBucketRequest_LogBucket                          smithy.SchemaExtensions
-	eAssociateDRTLogBucketResponse                                   smithy.SchemaExtensions
-	eAssociateDRTRoleRequest                                         smithy.SchemaExtensions
-	eAssociateDRTRoleRequest_RoleArn                                 smithy.SchemaExtensions
-	eAssociateDRTRoleResponse                                        smithy.SchemaExtensions
-	eAssociateHealthCheckRequest                                     smithy.SchemaExtensions
-	eAssociateHealthCheckRequest_ProtectionId                        smithy.SchemaExtensions
-	eAssociateHealthCheckRequest_HealthCheckArn                      smithy.SchemaExtensions
-	eAssociateHealthCheckResponse                                    smithy.SchemaExtensions
-	eAssociateProactiveEngagementDetailsRequest                      smithy.SchemaExtensions
-	eAssociateProactiveEngagementDetailsRequest_EmergencyContactList smithy.SchemaExtensions
-	eAssociateProactiveEngagementDetailsResponse                     smithy.SchemaExtensions
-	eCreateProtectionGroupRequest                                    smithy.SchemaExtensions
-	eCreateProtectionGroupRequest_ProtectionGroupId                  smithy.SchemaExtensions
-	eCreateProtectionGroupRequest_Aggregation                        smithy.SchemaExtensions
-	eCreateProtectionGroupRequest_Pattern                            smithy.SchemaExtensions
-	eCreateProtectionGroupRequest_ResourceType                       smithy.SchemaExtensions
-	eCreateProtectionGroupRequest_Members                            smithy.SchemaExtensions
-	eCreateProtectionGroupRequest_Tags                               smithy.SchemaExtensions
-	eCreateProtectionGroupResponse                                   smithy.SchemaExtensions
-	eCreateProtectionRequest                                         smithy.SchemaExtensions
-	eCreateProtectionRequest_Name                                    smithy.SchemaExtensions
-	eCreateProtectionRequest_ResourceArn                             smithy.SchemaExtensions
-	eCreateProtectionRequest_Tags                                    smithy.SchemaExtensions
-	eCreateProtectionResponse                                        smithy.SchemaExtensions
-	eCreateProtectionResponse_ProtectionId                           smithy.SchemaExtensions
-	eCreateSubscriptionRequest                                       smithy.SchemaExtensions
-	eCreateSubscriptionResponse                                      smithy.SchemaExtensions
-	eDeleteProtectionGroupRequest                                    smithy.SchemaExtensions
-	eDeleteProtectionGroupRequest_ProtectionGroupId                  smithy.SchemaExtensions
-	eDeleteProtectionGroupResponse                                   smithy.SchemaExtensions
-	eDeleteProtectionRequest                                         smithy.SchemaExtensions
-	eDeleteProtectionRequest_ProtectionId                            smithy.SchemaExtensions
-	eDeleteProtectionResponse                                        smithy.SchemaExtensions
-	eDeleteSubscriptionRequest                                       smithy.SchemaExtensions
-	eDeleteSubscriptionResponse                                      smithy.SchemaExtensions
-	eDescribeAttackRequest                                           smithy.SchemaExtensions
-	eDescribeAttackRequest_AttackId                                  smithy.SchemaExtensions
-	eDescribeAttackResponse                                          smithy.SchemaExtensions
-	eDescribeAttackResponse_Attack                                   smithy.SchemaExtensions
-	eDescribeAttackStatisticsRequest                                 smithy.SchemaExtensions
-	eDescribeAttackStatisticsResponse                                smithy.SchemaExtensions
-	eDescribeAttackStatisticsResponse_TimeRange                      smithy.SchemaExtensions
-	eDescribeAttackStatisticsResponse_DataItems                      smithy.SchemaExtensions
-	eDescribeDRTAccessRequest                                        smithy.SchemaExtensions
-	eDescribeDRTAccessResponse                                       smithy.SchemaExtensions
-	eDescribeDRTAccessResponse_RoleArn                               smithy.SchemaExtensions
-	eDescribeDRTAccessResponse_LogBucketList                         smithy.SchemaExtensions
-	eDescribeEmergencyContactSettingsRequest                         smithy.SchemaExtensions
-	eDescribeEmergencyContactSettingsResponse                        smithy.SchemaExtensions
-	eDescribeEmergencyContactSettingsResponse_EmergencyContactList   smithy.SchemaExtensions
-	eDescribeProtectionGroupRequest                                  smithy.SchemaExtensions
-	eDescribeProtectionGroupRequest_ProtectionGroupId                smithy.SchemaExtensions
-	eDescribeProtectionGroupResponse                                 smithy.SchemaExtensions
-	eDescribeProtectionGroupResponse_ProtectionGroup                 smithy.SchemaExtensions
-	eDescribeProtectionRequest                                       smithy.SchemaExtensions
-	eDescribeProtectionRequest_ProtectionId                          smithy.SchemaExtensions
-	eDescribeProtectionRequest_ResourceArn                           smithy.SchemaExtensions
-	eDescribeProtectionResponse                                      smithy.SchemaExtensions
-	eDescribeProtectionResponse_Protection                           smithy.SchemaExtensions
-	eDescribeSubscriptionRequest                                     smithy.SchemaExtensions
-	eDescribeSubscriptionResponse                                    smithy.SchemaExtensions
-	eDescribeSubscriptionResponse_Subscription                       smithy.SchemaExtensions
-	eDisableApplicationLayerAutomaticResponseRequest                 smithy.SchemaExtensions
-	eDisableApplicationLayerAutomaticResponseRequest_ResourceArn     smithy.SchemaExtensions
-	eDisableApplicationLayerAutomaticResponseResponse                smithy.SchemaExtensions
-	eDisableProactiveEngagementRequest                               smithy.SchemaExtensions
-	eDisableProactiveEngagementResponse                              smithy.SchemaExtensions
-	eDisassociateDRTLogBucketRequest                                 smithy.SchemaExtensions
-	eDisassociateDRTLogBucketRequest_LogBucket                       smithy.SchemaExtensions
-	eDisassociateDRTLogBucketResponse                                smithy.SchemaExtensions
-	eDisassociateDRTRoleRequest                                      smithy.SchemaExtensions
-	eDisassociateDRTRoleResponse                                     smithy.SchemaExtensions
-	eDisassociateHealthCheckRequest                                  smithy.SchemaExtensions
-	eDisassociateHealthCheckRequest_ProtectionId                     smithy.SchemaExtensions
-	eDisassociateHealthCheckRequest_HealthCheckArn                   smithy.SchemaExtensions
-	eDisassociateHealthCheckResponse                                 smithy.SchemaExtensions
-	eEnableApplicationLayerAutomaticResponseRequest                  smithy.SchemaExtensions
-	eEnableApplicationLayerAutomaticResponseRequest_ResourceArn      smithy.SchemaExtensions
-	eEnableApplicationLayerAutomaticResponseRequest_Action           smithy.SchemaExtensions
-	eEnableApplicationLayerAutomaticResponseResponse                 smithy.SchemaExtensions
-	eEnableProactiveEngagementRequest                                smithy.SchemaExtensions
-	eEnableProactiveEngagementResponse                               smithy.SchemaExtensions
-	eGetSubscriptionStateRequest                                     smithy.SchemaExtensions
-	eGetSubscriptionStateResponse                                    smithy.SchemaExtensions
-	eGetSubscriptionStateResponse_SubscriptionState                  smithy.SchemaExtensions
-	eListAttacksRequest                                              smithy.SchemaExtensions
-	eListAttacksRequest_ResourceArns                                 smithy.SchemaExtensions
-	eListAttacksRequest_StartTime                                    smithy.SchemaExtensions
-	eListAttacksRequest_EndTime                                      smithy.SchemaExtensions
-	eListAttacksRequest_NextToken                                    smithy.SchemaExtensions
-	eListAttacksRequest_MaxResults                                   smithy.SchemaExtensions
-	eListAttacksResponse                                             smithy.SchemaExtensions
-	eListAttacksResponse_AttackSummaries                             smithy.SchemaExtensions
-	eListAttacksResponse_NextToken                                   smithy.SchemaExtensions
-	eListProtectionGroupsRequest                                     smithy.SchemaExtensions
-	eListProtectionGroupsRequest_NextToken                           smithy.SchemaExtensions
-	eListProtectionGroupsRequest_MaxResults                          smithy.SchemaExtensions
-	eListProtectionGroupsRequest_InclusionFilters                    smithy.SchemaExtensions
-	eListProtectionGroupsResponse                                    smithy.SchemaExtensions
-	eListProtectionGroupsResponse_ProtectionGroups                   smithy.SchemaExtensions
-	eListProtectionGroupsResponse_NextToken                          smithy.SchemaExtensions
-	eListProtectionsRequest                                          smithy.SchemaExtensions
-	eListProtectionsRequest_NextToken                                smithy.SchemaExtensions
-	eListProtectionsRequest_MaxResults                               smithy.SchemaExtensions
-	eListProtectionsRequest_InclusionFilters                         smithy.SchemaExtensions
-	eListProtectionsResponse                                         smithy.SchemaExtensions
-	eListProtectionsResponse_Protections                             smithy.SchemaExtensions
-	eListProtectionsResponse_NextToken                               smithy.SchemaExtensions
-	eListResourcesInProtectionGroupRequest                           smithy.SchemaExtensions
-	eListResourcesInProtectionGroupRequest_ProtectionGroupId         smithy.SchemaExtensions
-	eListResourcesInProtectionGroupRequest_NextToken                 smithy.SchemaExtensions
-	eListResourcesInProtectionGroupRequest_MaxResults                smithy.SchemaExtensions
-	eListResourcesInProtectionGroupResponse                          smithy.SchemaExtensions
-	eListResourcesInProtectionGroupResponse_ResourceArns             smithy.SchemaExtensions
-	eListResourcesInProtectionGroupResponse_NextToken                smithy.SchemaExtensions
-	eListTagsForResourceRequest                                      smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceARN                          smithy.SchemaExtensions
-	eListTagsForResourceResponse                                     smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                smithy.SchemaExtensions
-	eTagResourceRequest                                              smithy.SchemaExtensions
-	eTagResourceRequest_ResourceARN                                  smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                         smithy.SchemaExtensions
-	eTagResourceResponse                                             smithy.SchemaExtensions
-	eUntagResourceRequest                                            smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceARN                                smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                    smithy.SchemaExtensions
-	eUntagResourceResponse                                           smithy.SchemaExtensions
-	eUpdateApplicationLayerAutomaticResponseRequest                  smithy.SchemaExtensions
-	eUpdateApplicationLayerAutomaticResponseRequest_ResourceArn      smithy.SchemaExtensions
-	eUpdateApplicationLayerAutomaticResponseRequest_Action           smithy.SchemaExtensions
-	eUpdateApplicationLayerAutomaticResponseResponse                 smithy.SchemaExtensions
-	eUpdateEmergencyContactSettingsRequest                           smithy.SchemaExtensions
-	eUpdateEmergencyContactSettingsRequest_EmergencyContactList      smithy.SchemaExtensions
-	eUpdateEmergencyContactSettingsResponse                          smithy.SchemaExtensions
-	eUpdateProtectionGroupRequest                                    smithy.SchemaExtensions
-	eUpdateProtectionGroupRequest_ProtectionGroupId                  smithy.SchemaExtensions
-	eUpdateProtectionGroupRequest_Aggregation                        smithy.SchemaExtensions
-	eUpdateProtectionGroupRequest_Pattern                            smithy.SchemaExtensions
-	eUpdateProtectionGroupRequest_ResourceType                       smithy.SchemaExtensions
-	eUpdateProtectionGroupRequest_Members                            smithy.SchemaExtensions
-	eUpdateProtectionGroupResponse                                   smithy.SchemaExtensions
-	eUpdateSubscriptionRequest                                       smithy.SchemaExtensions
-	eUpdateSubscriptionRequest_AutoRenew                             smithy.SchemaExtensions
-	eUpdateSubscriptionResponse                                      smithy.SchemaExtensions
+const ns = "com.amazonaws.shield"
+
+const (
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iAssociateDRTLogBucket                            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AssociateDRTLogBucket"}
-	iAssociateDRTRole                                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AssociateDRTRole"}
-	iAssociateHealthCheck                             = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AssociateHealthCheck"}
-	iAssociateProactiveEngagementDetails              = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AssociateProactiveEngagementDetails"}
-	iCreateProtection                                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "CreateProtection"}
-	iCreateProtectionGroup                            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "CreateProtectionGroup"}
-	iCreateSubscription                               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "CreateSubscription"}
-	iDeleteProtection                                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DeleteProtection"}
-	iDeleteProtectionGroup                            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DeleteProtectionGroup"}
-	iDeleteSubscription                               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DeleteSubscription"}
-	iDescribeAttack                                   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeAttack"}
-	iDescribeAttackStatistics                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeAttackStatistics"}
-	iDescribeDRTAccess                                = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeDRTAccess"}
-	iDescribeEmergencyContactSettings                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeEmergencyContactSettings"}
-	iDescribeProtection                               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeProtection"}
-	iDescribeProtectionGroup                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeProtectionGroup"}
-	iDescribeSubscription                             = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeSubscription"}
-	iDisableApplicationLayerAutomaticResponse         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisableApplicationLayerAutomaticResponse"}
-	iDisableProactiveEngagement                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisableProactiveEngagement"}
-	iDisassociateDRTLogBucket                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisassociateDRTLogBucket"}
-	iDisassociateDRTRole                              = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisassociateDRTRole"}
-	iDisassociateHealthCheck                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisassociateHealthCheck"}
-	iEnableApplicationLayerAutomaticResponse          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "EnableApplicationLayerAutomaticResponse"}
-	iEnableProactiveEngagement                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "EnableProactiveEngagement"}
-	iGetSubscriptionState                             = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "GetSubscriptionState"}
-	iListAttacks                                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListAttacks"}
-	iListProtectionGroups                             = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListProtectionGroups"}
-	iListProtections                                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListProtections"}
-	iListResourcesInProtectionGroup                   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListResourcesInProtectionGroup"}
-	iListTagsForResource                              = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListTagsForResource"}
-	iTagResource                                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "TagResource"}
-	iUntagResource                                    = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UntagResource"}
-	iUpdateApplicationLayerAutomaticResponse          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UpdateApplicationLayerAutomaticResponse"}
-	iUpdateEmergencyContactSettings                   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UpdateEmergencyContactSettings"}
-	iUpdateProtectionGroup                            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UpdateProtectionGroup"}
-	iUpdateSubscription                               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UpdateSubscription"}
-	i_AWSShield_20160616                              = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AWSShield_20160616"}
-	iAccessDeniedException                            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AccessDeniedException"}
-	iAccessDeniedForDependencyException               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AccessDeniedForDependencyException"}
-	iApplicationLayerAutomaticResponseConfiguration   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ApplicationLayerAutomaticResponseConfiguration"}
-	iApplicationLayerAutomaticResponseStatus          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ApplicationLayerAutomaticResponseStatus"}
-	iAttackDetail                                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackDetail"}
-	i_AttackId                                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackId"}
-	iAttackLayer                                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackLayer"}
-	i_AttackProperties                                = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackProperties"}
-	iAttackProperty                                   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackProperty"}
-	iAttackPropertyIdentifier                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackPropertyIdentifier"}
-	iAttackStatisticsDataItem                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackStatisticsDataItem"}
-	i_AttackStatisticsDataList                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackStatisticsDataList"}
-	i_AttackSummaries                                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackSummaries"}
-	iAttackSummary                                    = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackSummary"}
-	i_AttackTimestamp                                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackTimestamp"}
-	iAttackVectorDescription                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackVectorDescription"}
-	i_AttackVectorDescriptionList                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackVectorDescriptionList"}
-	iAttackVolume                                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackVolume"}
-	iAttackVolumeStatistics                           = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AttackVolumeStatistics"}
-	iAutoRenew                                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AutoRenew"}
-	iBlockAction                                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "BlockAction"}
-	i_ContactNotes                                    = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ContactNotes"}
-	iContributor                                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Contributor"}
-	iCountAction                                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "CountAction"}
-	i_Double                                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Double"}
-	i_DurationInSeconds                               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DurationInSeconds"}
-	i_EmailAddress                                    = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "EmailAddress"}
-	iEmergencyContact                                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "EmergencyContact"}
-	i_EmergencyContactList                            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "EmergencyContactList"}
-	i_errorMessage                                    = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "errorMessage"}
-	i_HealthCheckArn                                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "HealthCheckArn"}
-	i_HealthCheckId                                   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "HealthCheckId"}
-	i_HealthCheckIds                                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "HealthCheckIds"}
-	iInclusionProtectionFilters                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "InclusionProtectionFilters"}
-	iInclusionProtectionGroupFilters                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "InclusionProtectionGroupFilters"}
-	i_Integer                                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Integer"}
-	iInternalErrorException                           = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "InternalErrorException"}
-	iInvalidOperationException                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "InvalidOperationException"}
-	iInvalidPaginationTokenException                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "InvalidPaginationTokenException"}
-	iInvalidParameterException                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "InvalidParameterException"}
-	iInvalidResourceException                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "InvalidResourceException"}
-	iLimit                                            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Limit"}
-	i_LimitNumber                                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "LimitNumber"}
-	i_Limits                                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Limits"}
-	iLimitsExceededException                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "LimitsExceededException"}
-	i_LimitType                                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "LimitType"}
-	iLockedSubscriptionException                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "LockedSubscriptionException"}
-	i_LogBucket                                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "LogBucket"}
-	i_LogBucketList                                   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "LogBucketList"}
-	i_Long                                            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Long"}
-	i_MaxResults                                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "MaxResults"}
-	iMitigation                                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Mitigation"}
-	i_MitigationList                                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "MitigationList"}
-	iNoAssociatedRoleException                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "NoAssociatedRoleException"}
-	iOptimisticLockException                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "OptimisticLockException"}
-	i_PhoneNumber                                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "PhoneNumber"}
-	iProactiveEngagementStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProactiveEngagementStatus"}
-	iProtectedResourceType                            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectedResourceType"}
-	i_ProtectedResourceTypeFilters                    = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectedResourceTypeFilters"}
-	iProtection                                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Protection"}
-	iProtectionGroup                                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionGroup"}
-	iProtectionGroupAggregation                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionGroupAggregation"}
-	i_ProtectionGroupAggregationFilters               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionGroupAggregationFilters"}
-	iProtectionGroupArbitraryPatternLimits            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionGroupArbitraryPatternLimits"}
-	i_ProtectionGroupId                               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionGroupId"}
-	i_ProtectionGroupIdFilters                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionGroupIdFilters"}
-	iProtectionGroupLimits                            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionGroupLimits"}
-	i_ProtectionGroupMembers                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionGroupMembers"}
-	iProtectionGroupPattern                           = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionGroupPattern"}
-	i_ProtectionGroupPatternFilters                   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionGroupPatternFilters"}
-	iProtectionGroupPatternTypeLimits                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionGroupPatternTypeLimits"}
-	i_ProtectionGroups                                = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionGroups"}
-	i_ProtectionId                                    = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionId"}
-	iProtectionLimits                                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionLimits"}
-	i_ProtectionName                                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionName"}
-	i_ProtectionNameFilters                           = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ProtectionNameFilters"}
-	i_Protections                                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Protections"}
-	iResourceAlreadyExistsException                   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ResourceAlreadyExistsException"}
-	i_ResourceArn                                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ResourceArn"}
-	i_ResourceArnFilterList                           = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ResourceArnFilterList"}
-	i_ResourceArnFilters                              = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ResourceArnFilters"}
-	i_ResourceArnList                                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ResourceArnList"}
-	iResourceNotFoundException                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ResourceNotFoundException"}
-	iResponseAction                                   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ResponseAction"}
-	i_RoleArn                                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "RoleArn"}
-	i_String                                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "String"}
-	iSubResourceSummary                               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "SubResourceSummary"}
-	i_SubResourceSummaryList                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "SubResourceSummaryList"}
-	iSubResourceType                                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "SubResourceType"}
-	iSubscription                                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Subscription"}
-	iSubscriptionLimits                               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "SubscriptionLimits"}
-	iSubscriptionState                                = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "SubscriptionState"}
-	iSummarizedAttackVector                           = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "SummarizedAttackVector"}
-	i_SummarizedAttackVectorList                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "SummarizedAttackVectorList"}
-	iSummarizedCounter                                = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "SummarizedCounter"}
-	i_SummarizedCounterList                           = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "SummarizedCounterList"}
-	iTag                                              = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Tag"}
-	i_TagKey                                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "TagKey"}
-	i_TagKeyList                                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "TagKeyList"}
-	i_TagList                                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "TagList"}
-	i_TagValue                                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "TagValue"}
-	iTimeRange                                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "TimeRange"}
-	i_Timestamp                                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Timestamp"}
-	i_Token                                           = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Token"}
-	i_TopContributors                                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "TopContributors"}
-	iUnit                                             = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "Unit"}
-	iValidationExceptionField                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList                    = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ValidationExceptionFieldList"}
-	iValidationExceptionReason                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ValidationExceptionReason"}
-	iAssociateDRTLogBucketRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AssociateDRTLogBucketRequest"}
-	iAssociateDRTLogBucketResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AssociateDRTLogBucketResponse"}
-	iAssociateDRTRoleRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AssociateDRTRoleRequest"}
-	iAssociateDRTRoleResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AssociateDRTRoleResponse"}
-	iAssociateHealthCheckRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AssociateHealthCheckRequest"}
-	iAssociateHealthCheckResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AssociateHealthCheckResponse"}
-	iAssociateProactiveEngagementDetailsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AssociateProactiveEngagementDetailsRequest"}
-	iAssociateProactiveEngagementDetailsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "AssociateProactiveEngagementDetailsResponse"}
-	iCreateProtectionGroupRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "CreateProtectionGroupRequest"}
-	iCreateProtectionGroupResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "CreateProtectionGroupResponse"}
-	iCreateProtectionRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "CreateProtectionRequest"}
-	iCreateProtectionResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "CreateProtectionResponse"}
-	iCreateSubscriptionRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "CreateSubscriptionRequest"}
-	iCreateSubscriptionResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "CreateSubscriptionResponse"}
-	iDeleteProtectionGroupRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DeleteProtectionGroupRequest"}
-	iDeleteProtectionGroupResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DeleteProtectionGroupResponse"}
-	iDeleteProtectionRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DeleteProtectionRequest"}
-	iDeleteProtectionResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DeleteProtectionResponse"}
-	iDeleteSubscriptionRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DeleteSubscriptionRequest"}
-	iDeleteSubscriptionResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DeleteSubscriptionResponse"}
-	iDescribeAttackRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeAttackRequest"}
-	iDescribeAttackResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeAttackResponse"}
-	iDescribeAttackStatisticsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeAttackStatisticsRequest"}
-	iDescribeAttackStatisticsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeAttackStatisticsResponse"}
-	iDescribeDRTAccessRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeDRTAccessRequest"}
-	iDescribeDRTAccessResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeDRTAccessResponse"}
-	iDescribeEmergencyContactSettingsRequest          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeEmergencyContactSettingsRequest"}
-	iDescribeEmergencyContactSettingsResponse         = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeEmergencyContactSettingsResponse"}
-	iDescribeProtectionGroupRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeProtectionGroupRequest"}
-	iDescribeProtectionGroupResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeProtectionGroupResponse"}
-	iDescribeProtectionRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeProtectionRequest"}
-	iDescribeProtectionResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeProtectionResponse"}
-	iDescribeSubscriptionRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeSubscriptionRequest"}
-	iDescribeSubscriptionResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DescribeSubscriptionResponse"}
-	iDisableApplicationLayerAutomaticResponseRequest  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisableApplicationLayerAutomaticResponseRequest"}
-	iDisableApplicationLayerAutomaticResponseResponse = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisableApplicationLayerAutomaticResponseResponse"}
-	iDisableProactiveEngagementRequest                = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisableProactiveEngagementRequest"}
-	iDisableProactiveEngagementResponse               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisableProactiveEngagementResponse"}
-	iDisassociateDRTLogBucketRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisassociateDRTLogBucketRequest"}
-	iDisassociateDRTLogBucketResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisassociateDRTLogBucketResponse"}
-	iDisassociateDRTRoleRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisassociateDRTRoleRequest"}
-	iDisassociateDRTRoleResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisassociateDRTRoleResponse"}
-	iDisassociateHealthCheckRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisassociateHealthCheckRequest"}
-	iDisassociateHealthCheckResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "DisassociateHealthCheckResponse"}
-	iEnableApplicationLayerAutomaticResponseRequest   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "EnableApplicationLayerAutomaticResponseRequest"}
-	iEnableApplicationLayerAutomaticResponseResponse  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "EnableApplicationLayerAutomaticResponseResponse"}
-	iEnableProactiveEngagementRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "EnableProactiveEngagementRequest"}
-	iEnableProactiveEngagementResponse                = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "EnableProactiveEngagementResponse"}
-	iGetSubscriptionStateRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "GetSubscriptionStateRequest"}
-	iGetSubscriptionStateResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "GetSubscriptionStateResponse"}
-	iListAttacksRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListAttacksRequest"}
-	iListAttacksResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListAttacksResponse"}
-	iListProtectionGroupsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListProtectionGroupsRequest"}
-	iListProtectionGroupsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListProtectionGroupsResponse"}
-	iListProtectionsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListProtectionsRequest"}
-	iListProtectionsResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListProtectionsResponse"}
-	iListResourcesInProtectionGroupRequest            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListResourcesInProtectionGroupRequest"}
-	iListResourcesInProtectionGroupResponse           = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListResourcesInProtectionGroupResponse"}
-	iListTagsForResourceRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "ListTagsForResourceResponse"}
-	iTagResourceRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "TagResourceRequest"}
-	iTagResourceResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "TagResourceResponse"}
-	iUntagResourceRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UntagResourceResponse"}
-	iUpdateApplicationLayerAutomaticResponseRequest   = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UpdateApplicationLayerAutomaticResponseRequest"}
-	iUpdateApplicationLayerAutomaticResponseResponse  = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UpdateApplicationLayerAutomaticResponseResponse"}
-	iUpdateEmergencyContactSettingsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UpdateEmergencyContactSettingsRequest"}
-	iUpdateEmergencyContactSettingsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UpdateEmergencyContactSettingsResponse"}
-	iUpdateProtectionGroupRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UpdateProtectionGroupRequest"}
-	iUpdateProtectionGroupResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UpdateProtectionGroupResponse"}
-	iUpdateSubscriptionRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UpdateSubscriptionRequest"}
-	iUpdateSubscriptionResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.shield", Name: "UpdateSubscriptionResponse"}
-	pUnit                                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
-
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://ddp.amazonaws.com/doc/2016-06-02/"}}, DirectMask: 0x8000}
-var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
-
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var mAccessDeniedForDependencyException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedForDependencyException_message}}
-var mApplicationLayerAutomaticResponseConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationLayerAutomaticResponseConfiguration_Status, &sApplicationLayerAutomaticResponseConfiguration_Action}}
-var mApplicationLayerAutomaticResponseStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sApplicationLayerAutomaticResponseStatus_ENABLED, &sApplicationLayerAutomaticResponseStatus_DISABLED}}
-var mAttackDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sAttackDetail_AttackId, &sAttackDetail_ResourceArn, &sAttackDetail_SubResources, &sAttackDetail_StartTime, &sAttackDetail_EndTime, &sAttackDetail_AttackCounters, &sAttackDetail_AttackProperties, &sAttackDetail_Mitigations}}
-var mAttackLayer = smithy.SchemaMembers{List: []*smithy.Schema{&sAttackLayer_NETWORK, &sAttackLayer_APPLICATION}}
-var m_AttackProperties = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttackProperties_member}}
-var mAttackProperty = smithy.SchemaMembers{List: []*smithy.Schema{&sAttackProperty_AttackLayer, &sAttackProperty_AttackPropertyIdentifier, &sAttackProperty_TopContributors, &sAttackProperty_Unit, &sAttackProperty_Total}}
-var mAttackPropertyIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sAttackPropertyIdentifier_DESTINATION_URL, &sAttackPropertyIdentifier_REFERRER, &sAttackPropertyIdentifier_SOURCE_ASN, &sAttackPropertyIdentifier_SOURCE_COUNTRY, &sAttackPropertyIdentifier_SOURCE_IP_ADDRESS, &sAttackPropertyIdentifier_SOURCE_USER_AGENT, &sAttackPropertyIdentifier_WORDPRESS_PINGBACK_REFLECTOR, &sAttackPropertyIdentifier_WORDPRESS_PINGBACK_SOURCE}}
-var mAttackStatisticsDataItem = smithy.SchemaMembers{List: []*smithy.Schema{&sAttackStatisticsDataItem_AttackVolume, &sAttackStatisticsDataItem_AttackCount}}
-var m_AttackStatisticsDataList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttackStatisticsDataList_member}}
-var m_AttackSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttackSummaries_member}}
-var mAttackSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sAttackSummary_AttackId, &sAttackSummary_ResourceArn, &sAttackSummary_StartTime, &sAttackSummary_EndTime, &sAttackSummary_AttackVectors}}
-var mAttackVectorDescription = smithy.SchemaMembers{List: []*smithy.Schema{&sAttackVectorDescription_VectorType}}
-var m_AttackVectorDescriptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttackVectorDescriptionList_member}}
-var mAttackVolume = smithy.SchemaMembers{List: []*smithy.Schema{&sAttackVolume_BitsPerSecond, &sAttackVolume_PacketsPerSecond, &sAttackVolume_RequestsPerSecond}}
-var mAttackVolumeStatistics = smithy.SchemaMembers{List: []*smithy.Schema{&sAttackVolumeStatistics_Max}}
-var mAutoRenew = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoRenew_ENABLED, &sAutoRenew_DISABLED}}
-var mContributor = smithy.SchemaMembers{List: []*smithy.Schema{&sContributor_Name, &sContributor_Value}}
-var mEmergencyContact = smithy.SchemaMembers{List: []*smithy.Schema{&sEmergencyContact_EmailAddress, &sEmergencyContact_PhoneNumber, &sEmergencyContact_ContactNotes}}
-var m_EmergencyContactList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EmergencyContactList_member}}
-var m_HealthCheckIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_HealthCheckIds_member}}
-var mInclusionProtectionFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sInclusionProtectionFilters_ResourceArns, &sInclusionProtectionFilters_ProtectionNames, &sInclusionProtectionFilters_ResourceTypes}}
-var mInclusionProtectionGroupFilters = smithy.SchemaMembers{List: []*smithy.Schema{&sInclusionProtectionGroupFilters_ProtectionGroupIds, &sInclusionProtectionGroupFilters_Patterns, &sInclusionProtectionGroupFilters_ResourceTypes, &sInclusionProtectionGroupFilters_Aggregations}}
-var mInternalErrorException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalErrorException_message}}
-var mInvalidOperationException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidOperationException_message}}
-var mInvalidPaginationTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidPaginationTokenException_message}}
-var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_message, &sInvalidParameterException_reason, &sInvalidParameterException_fields}}
-var mInvalidResourceException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidResourceException_message}}
-var mLimit = smithy.SchemaMembers{List: []*smithy.Schema{&sLimit_Type, &sLimit_Max}}
-var m_Limits = smithy.SchemaMembers{List: []*smithy.Schema{&s_Limits_member}}
-var mLimitsExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitsExceededException_message, &sLimitsExceededException_Type, &sLimitsExceededException_Limit}}
-var mLockedSubscriptionException = smithy.SchemaMembers{List: []*smithy.Schema{&sLockedSubscriptionException_message}}
-var m_LogBucketList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LogBucketList_member}}
-var mMitigation = smithy.SchemaMembers{List: []*smithy.Schema{&sMitigation_MitigationName}}
-var m_MitigationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MitigationList_member}}
-var mNoAssociatedRoleException = smithy.SchemaMembers{List: []*smithy.Schema{&sNoAssociatedRoleException_message}}
-var mOptimisticLockException = smithy.SchemaMembers{List: []*smithy.Schema{&sOptimisticLockException_message}}
-var mProactiveEngagementStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProactiveEngagementStatus_ENABLED, &sProactiveEngagementStatus_DISABLED, &sProactiveEngagementStatus_PENDING}}
-var mProtectedResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sProtectedResourceType_CLOUDFRONT_DISTRIBUTION, &sProtectedResourceType_ROUTE_53_HOSTED_ZONE, &sProtectedResourceType_ELASTIC_IP_ALLOCATION, &sProtectedResourceType_CLASSIC_LOAD_BALANCER, &sProtectedResourceType_APPLICATION_LOAD_BALANCER, &sProtectedResourceType_GLOBAL_ACCELERATOR}}
-var m_ProtectedResourceTypeFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProtectedResourceTypeFilters_member}}
-var mProtection = smithy.SchemaMembers{List: []*smithy.Schema{&sProtection_Id, &sProtection_Name, &sProtection_ResourceArn, &sProtection_HealthCheckIds, &sProtection_ProtectionArn, &sProtection_ApplicationLayerAutomaticResponseConfiguration}}
-var mProtectionGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sProtectionGroup_ProtectionGroupId, &sProtectionGroup_Aggregation, &sProtectionGroup_Pattern, &sProtectionGroup_ResourceType, &sProtectionGroup_Members, &sProtectionGroup_ProtectionGroupArn}}
-var mProtectionGroupAggregation = smithy.SchemaMembers{List: []*smithy.Schema{&sProtectionGroupAggregation_SUM, &sProtectionGroupAggregation_MEAN, &sProtectionGroupAggregation_MAX}}
-var m_ProtectionGroupAggregationFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProtectionGroupAggregationFilters_member}}
-var mProtectionGroupArbitraryPatternLimits = smithy.SchemaMembers{List: []*smithy.Schema{&sProtectionGroupArbitraryPatternLimits_MaxMembers}}
-var m_ProtectionGroupIdFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProtectionGroupIdFilters_member}}
-var mProtectionGroupLimits = smithy.SchemaMembers{List: []*smithy.Schema{&sProtectionGroupLimits_MaxProtectionGroups, &sProtectionGroupLimits_PatternTypeLimits}}
-var m_ProtectionGroupMembers = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProtectionGroupMembers_member}}
-var mProtectionGroupPattern = smithy.SchemaMembers{List: []*smithy.Schema{&sProtectionGroupPattern_ALL, &sProtectionGroupPattern_ARBITRARY, &sProtectionGroupPattern_BY_RESOURCE_TYPE}}
-var m_ProtectionGroupPatternFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProtectionGroupPatternFilters_member}}
-var mProtectionGroupPatternTypeLimits = smithy.SchemaMembers{List: []*smithy.Schema{&sProtectionGroupPatternTypeLimits_ArbitraryPatternLimits}}
-var m_ProtectionGroups = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProtectionGroups_member}}
-var mProtectionLimits = smithy.SchemaMembers{List: []*smithy.Schema{&sProtectionLimits_ProtectedResourceTypeLimits}}
-var m_ProtectionNameFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProtectionNameFilters_member}}
-var m_Protections = smithy.SchemaMembers{List: []*smithy.Schema{&s_Protections_member}}
-var mResourceAlreadyExistsException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceAlreadyExistsException_message, &sResourceAlreadyExistsException_resourceType}}
-var m_ResourceArnFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceArnFilterList_member}}
-var m_ResourceArnFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceArnFilters_member}}
-var m_ResourceArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceArnList_member}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceType}}
-var mResponseAction = smithy.SchemaMembers{List: []*smithy.Schema{&sResponseAction_Block, &sResponseAction_Count}}
-var mSubResourceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSubResourceSummary_Type, &sSubResourceSummary_Id, &sSubResourceSummary_AttackVectors, &sSubResourceSummary_Counters}}
-var m_SubResourceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubResourceSummaryList_member}}
-var mSubResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sSubResourceType_IP, &sSubResourceType_URL}}
-var mSubscription = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscription_StartTime, &sSubscription_EndTime, &sSubscription_TimeCommitmentInSeconds, &sSubscription_AutoRenew, &sSubscription_Limits, &sSubscription_ProactiveEngagementStatus, &sSubscription_SubscriptionLimits, &sSubscription_SubscriptionArn}}
-var mSubscriptionLimits = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionLimits_ProtectionLimits, &sSubscriptionLimits_ProtectionGroupLimits}}
-var mSubscriptionState = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionState_ACTIVE, &sSubscriptionState_INACTIVE}}
-var mSummarizedAttackVector = smithy.SchemaMembers{List: []*smithy.Schema{&sSummarizedAttackVector_VectorType, &sSummarizedAttackVector_VectorCounters}}
-var m_SummarizedAttackVectorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SummarizedAttackVectorList_member}}
-var mSummarizedCounter = smithy.SchemaMembers{List: []*smithy.Schema{&sSummarizedCounter_Name, &sSummarizedCounter_Max, &sSummarizedCounter_Average, &sSummarizedCounter_Sum, &sSummarizedCounter_N, &sSummarizedCounter_Unit}}
-var m_SummarizedCounterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SummarizedCounterList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var mTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeRange_FromInclusive, &sTimeRange_ToExclusive}}
-var m_TopContributors = smithy.SchemaMembers{List: []*smithy.Schema{&s_TopContributors_member}}
-var mUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sUnit_BITS, &sUnit_BYTES, &sUnit_PACKETS, &sUnit_REQUESTS}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
-var mAssociateDRTLogBucketRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateDRTLogBucketRequest_LogBucket}}
-var mAssociateDRTRoleRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateDRTRoleRequest_RoleArn}}
-var mAssociateHealthCheckRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateHealthCheckRequest_ProtectionId, &sAssociateHealthCheckRequest_HealthCheckArn}}
-var mAssociateProactiveEngagementDetailsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateProactiveEngagementDetailsRequest_EmergencyContactList}}
-var mCreateProtectionGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProtectionGroupRequest_ProtectionGroupId, &sCreateProtectionGroupRequest_Aggregation, &sCreateProtectionGroupRequest_Pattern, &sCreateProtectionGroupRequest_ResourceType, &sCreateProtectionGroupRequest_Members, &sCreateProtectionGroupRequest_Tags}}
-var mCreateProtectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProtectionRequest_Name, &sCreateProtectionRequest_ResourceArn, &sCreateProtectionRequest_Tags}}
-var mCreateProtectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProtectionResponse_ProtectionId}}
-var mDeleteProtectionGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProtectionGroupRequest_ProtectionGroupId}}
-var mDeleteProtectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProtectionRequest_ProtectionId}}
-var mDescribeAttackRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAttackRequest_AttackId}}
-var mDescribeAttackResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAttackResponse_Attack}}
-var mDescribeAttackStatisticsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeAttackStatisticsResponse_TimeRange, &sDescribeAttackStatisticsResponse_DataItems}}
-var mDescribeDRTAccessResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeDRTAccessResponse_RoleArn, &sDescribeDRTAccessResponse_LogBucketList}}
-var mDescribeEmergencyContactSettingsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeEmergencyContactSettingsResponse_EmergencyContactList}}
-var mDescribeProtectionGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeProtectionGroupRequest_ProtectionGroupId}}
-var mDescribeProtectionGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeProtectionGroupResponse_ProtectionGroup}}
-var mDescribeProtectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeProtectionRequest_ProtectionId, &sDescribeProtectionRequest_ResourceArn}}
-var mDescribeProtectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeProtectionResponse_Protection}}
-var mDescribeSubscriptionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeSubscriptionResponse_Subscription}}
-var mDisableApplicationLayerAutomaticResponseRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisableApplicationLayerAutomaticResponseRequest_ResourceArn}}
-var mDisassociateDRTLogBucketRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateDRTLogBucketRequest_LogBucket}}
-var mDisassociateHealthCheckRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisassociateHealthCheckRequest_ProtectionId, &sDisassociateHealthCheckRequest_HealthCheckArn}}
-var mEnableApplicationLayerAutomaticResponseRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sEnableApplicationLayerAutomaticResponseRequest_ResourceArn, &sEnableApplicationLayerAutomaticResponseRequest_Action}}
-var mGetSubscriptionStateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSubscriptionStateResponse_SubscriptionState}}
-var mListAttacksRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAttacksRequest_ResourceArns, &sListAttacksRequest_StartTime, &sListAttacksRequest_EndTime, &sListAttacksRequest_NextToken, &sListAttacksRequest_MaxResults}}
-var mListAttacksResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAttacksResponse_AttackSummaries, &sListAttacksResponse_NextToken}}
-var mListProtectionGroupsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProtectionGroupsRequest_NextToken, &sListProtectionGroupsRequest_MaxResults, &sListProtectionGroupsRequest_InclusionFilters}}
-var mListProtectionGroupsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProtectionGroupsResponse_ProtectionGroups, &sListProtectionGroupsResponse_NextToken}}
-var mListProtectionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProtectionsRequest_NextToken, &sListProtectionsRequest_MaxResults, &sListProtectionsRequest_InclusionFilters}}
-var mListProtectionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProtectionsResponse_Protections, &sListProtectionsResponse_NextToken}}
-var mListResourcesInProtectionGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourcesInProtectionGroupRequest_ProtectionGroupId, &sListResourcesInProtectionGroupRequest_NextToken, &sListResourcesInProtectionGroupRequest_MaxResults}}
-var mListResourcesInProtectionGroupResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourcesInProtectionGroupResponse_ResourceArns, &sListResourcesInProtectionGroupResponse_NextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceARN}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceARN, &sTagResourceRequest_Tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceARN, &sUntagResourceRequest_TagKeys}}
-var mUpdateApplicationLayerAutomaticResponseRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApplicationLayerAutomaticResponseRequest_ResourceArn, &sUpdateApplicationLayerAutomaticResponseRequest_Action}}
-var mUpdateEmergencyContactSettingsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateEmergencyContactSettingsRequest_EmergencyContactList}}
-var mUpdateProtectionGroupRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProtectionGroupRequest_ProtectionGroupId, &sUpdateProtectionGroupRequest_Aggregation, &sUpdateProtectionGroupRequest_Pattern, &sUpdateProtectionGroupRequest_ResourceType, &sUpdateProtectionGroupRequest_Members}}
-var mUpdateSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateSubscriptionRequest_AutoRenew}}
-
-var sAssociateDRTLogBucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDRTLogBucket, Type: smithy.ShapeTypeOperation, Ext: &eAssociateDRTLogBucket})
-var sAssociateDRTRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDRTRole, Type: smithy.ShapeTypeOperation, Ext: &eAssociateDRTRole})
-var sAssociateHealthCheck = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateHealthCheck, Type: smithy.ShapeTypeOperation, Ext: &eAssociateHealthCheck})
-var sAssociateProactiveEngagementDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateProactiveEngagementDetails, Type: smithy.ShapeTypeOperation, Ext: &eAssociateProactiveEngagementDetails})
-var sCreateProtection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProtection, Type: smithy.ShapeTypeOperation, Ext: &eCreateProtection})
-var sCreateProtectionGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProtectionGroup, Type: smithy.ShapeTypeOperation, Ext: &eCreateProtectionGroup})
-var sCreateSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscription, Type: smithy.ShapeTypeOperation, Ext: &eCreateSubscription})
-var sDeleteProtection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProtection, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProtection})
-var sDeleteProtectionGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProtectionGroup, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProtectionGroup})
-var sDeleteSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSubscription, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSubscription})
-var sDescribeAttack = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttack, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAttack})
-var sDescribeAttackStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttackStatistics, Type: smithy.ShapeTypeOperation, Ext: &eDescribeAttackStatistics})
-var sDescribeDRTAccess = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDRTAccess, Type: smithy.ShapeTypeOperation, Ext: &eDescribeDRTAccess})
-var sDescribeEmergencyContactSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEmergencyContactSettings, Type: smithy.ShapeTypeOperation, Ext: &eDescribeEmergencyContactSettings})
-var sDescribeProtection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeProtection, Type: smithy.ShapeTypeOperation, Ext: &eDescribeProtection})
-var sDescribeProtectionGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeProtectionGroup, Type: smithy.ShapeTypeOperation, Ext: &eDescribeProtectionGroup})
-var sDescribeSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSubscription, Type: smithy.ShapeTypeOperation, Ext: &eDescribeSubscription})
-var sDisableApplicationLayerAutomaticResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableApplicationLayerAutomaticResponse, Type: smithy.ShapeTypeOperation, Ext: &eDisableApplicationLayerAutomaticResponse})
-var sDisableProactiveEngagement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableProactiveEngagement, Type: smithy.ShapeTypeOperation, Ext: &eDisableProactiveEngagement})
-var sDisassociateDRTLogBucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDRTLogBucket, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateDRTLogBucket})
-var sDisassociateDRTRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDRTRole, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateDRTRole})
-var sDisassociateHealthCheck = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateHealthCheck, Type: smithy.ShapeTypeOperation, Ext: &eDisassociateHealthCheck})
-var sEnableApplicationLayerAutomaticResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableApplicationLayerAutomaticResponse, Type: smithy.ShapeTypeOperation, Ext: &eEnableApplicationLayerAutomaticResponse})
-var sEnableProactiveEngagement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableProactiveEngagement, Type: smithy.ShapeTypeOperation, Ext: &eEnableProactiveEngagement})
-var sGetSubscriptionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionState, Type: smithy.ShapeTypeOperation, Ext: &eGetSubscriptionState})
-var sListAttacks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttacks, Type: smithy.ShapeTypeOperation, Ext: &eListAttacks})
-var sListProtectionGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProtectionGroups, Type: smithy.ShapeTypeOperation, Ext: &eListProtectionGroups})
-var sListProtections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProtections, Type: smithy.ShapeTypeOperation, Ext: &eListProtections})
-var sListResourcesInProtectionGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourcesInProtectionGroup, Type: smithy.ShapeTypeOperation, Ext: &eListResourcesInProtectionGroup})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateApplicationLayerAutomaticResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplicationLayerAutomaticResponse, Type: smithy.ShapeTypeOperation, Ext: &eUpdateApplicationLayerAutomaticResponse})
-var sUpdateEmergencyContactSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEmergencyContactSettings, Type: smithy.ShapeTypeOperation, Ext: &eUpdateEmergencyContactSettings})
-var sUpdateProtectionGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProtectionGroup, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProtectionGroup})
-var sUpdateSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSubscription, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSubscription})
-var s_AWSShield_20160616 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSShield_20160616, Traits: &t0, Type: smithy.ShapeTypeService, Ext: &e_AWSShield_20160616})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var sAccessDeniedForDependencyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedForDependencyException, Members: &mAccessDeniedForDependencyException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedForDependencyException})
-var sAccessDeniedForDependencyException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedForDependencyException_message})
-var sApplicationLayerAutomaticResponseConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationLayerAutomaticResponseConfiguration, Members: &mApplicationLayerAutomaticResponseConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eApplicationLayerAutomaticResponseConfiguration})
-var sApplicationLayerAutomaticResponseConfiguration_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iApplicationLayerAutomaticResponseStatus, Members: &mApplicationLayerAutomaticResponseStatus, Type: smithy.ShapeTypeEnum, Ext: &eApplicationLayerAutomaticResponseConfiguration_Status})
-var sApplicationLayerAutomaticResponseConfiguration_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iResponseAction, Members: &mResponseAction, Type: smithy.ShapeTypeStructure, Ext: &eApplicationLayerAutomaticResponseConfiguration_Action})
-var sApplicationLayerAutomaticResponseStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplicationLayerAutomaticResponseStatus, Members: &mApplicationLayerAutomaticResponseStatus, Type: smithy.ShapeTypeEnum, Ext: &eApplicationLayerAutomaticResponseStatus})
-var sApplicationLayerAutomaticResponseStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationLayerAutomaticResponseStatus_ENABLED})
-var sApplicationLayerAutomaticResponseStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplicationLayerAutomaticResponseStatus_DISABLED})
-var sAttackDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttackDetail, Members: &mAttackDetail, Type: smithy.ShapeTypeStructure, Ext: &eAttackDetail})
-var sAttackDetail_AttackId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttackId", ID: &i_AttackId, Type: smithy.ShapeTypeString, Ext: &eAttackDetail_AttackId})
-var sAttackDetail_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eAttackDetail_ResourceArn})
-var sAttackDetail_SubResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubResources", ID: &i_SubResourceSummaryList, Members: &m_SubResourceSummaryList, Type: smithy.ShapeTypeList, Ext: &eAttackDetail_SubResources})
-var sAttackDetail_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_AttackTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAttackDetail_StartTime})
-var sAttackDetail_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_AttackTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAttackDetail_EndTime})
-var sAttackDetail_AttackCounters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttackCounters", ID: &i_SummarizedCounterList, Members: &m_SummarizedCounterList, Type: smithy.ShapeTypeList, Ext: &eAttackDetail_AttackCounters})
-var sAttackDetail_AttackProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttackProperties", ID: &i_AttackProperties, Members: &m_AttackProperties, Type: smithy.ShapeTypeList, Ext: &eAttackDetail_AttackProperties})
-var sAttackDetail_Mitigations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Mitigations", ID: &i_MitigationList, Members: &m_MitigationList, Type: smithy.ShapeTypeList, Ext: &eAttackDetail_Mitigations})
-var s_AttackId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttackId, Type: smithy.ShapeTypeString, Ext: &e_AttackId})
-var sAttackLayer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttackLayer, Members: &mAttackLayer, Type: smithy.ShapeTypeEnum, Ext: &eAttackLayer})
-var sAttackLayer_NETWORK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NETWORK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttackLayer_NETWORK})
-var sAttackLayer_APPLICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPLICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttackLayer_APPLICATION})
-var s_AttackProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttackProperties, Members: &m_AttackProperties, Type: smithy.ShapeTypeList, Ext: &e_AttackProperties})
-var s_AttackProperties_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttackProperty, Members: &mAttackProperty, Type: smithy.ShapeTypeStructure, Ext: &e_AttackProperties_member})
-var sAttackProperty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttackProperty, Members: &mAttackProperty, Type: smithy.ShapeTypeStructure, Ext: &eAttackProperty})
-var sAttackProperty_AttackLayer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttackLayer", ID: &iAttackLayer, Members: &mAttackLayer, Type: smithy.ShapeTypeEnum, Ext: &eAttackProperty_AttackLayer})
-var sAttackProperty_AttackPropertyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttackPropertyIdentifier", ID: &iAttackPropertyIdentifier, Members: &mAttackPropertyIdentifier, Type: smithy.ShapeTypeEnum, Ext: &eAttackProperty_AttackPropertyIdentifier})
-var sAttackProperty_TopContributors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TopContributors", ID: &i_TopContributors, Members: &m_TopContributors, Type: smithy.ShapeTypeList, Ext: &eAttackProperty_TopContributors})
-var sAttackProperty_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iUnit, Members: &mUnit, Type: smithy.ShapeTypeEnum, Ext: &eAttackProperty_Unit})
-var sAttackProperty_Total = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Total", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eAttackProperty_Total})
-var sAttackPropertyIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttackPropertyIdentifier, Members: &mAttackPropertyIdentifier, Type: smithy.ShapeTypeEnum, Ext: &eAttackPropertyIdentifier})
-var sAttackPropertyIdentifier_DESTINATION_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESTINATION_URL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttackPropertyIdentifier_DESTINATION_URL})
-var sAttackPropertyIdentifier_REFERRER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REFERRER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttackPropertyIdentifier_REFERRER})
-var sAttackPropertyIdentifier_SOURCE_ASN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE_ASN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttackPropertyIdentifier_SOURCE_ASN})
-var sAttackPropertyIdentifier_SOURCE_COUNTRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE_COUNTRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttackPropertyIdentifier_SOURCE_COUNTRY})
-var sAttackPropertyIdentifier_SOURCE_IP_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE_IP_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttackPropertyIdentifier_SOURCE_IP_ADDRESS})
-var sAttackPropertyIdentifier_SOURCE_USER_AGENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE_USER_AGENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttackPropertyIdentifier_SOURCE_USER_AGENT})
-var sAttackPropertyIdentifier_WORDPRESS_PINGBACK_REFLECTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORDPRESS_PINGBACK_REFLECTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttackPropertyIdentifier_WORDPRESS_PINGBACK_REFLECTOR})
-var sAttackPropertyIdentifier_WORDPRESS_PINGBACK_SOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORDPRESS_PINGBACK_SOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttackPropertyIdentifier_WORDPRESS_PINGBACK_SOURCE})
-var sAttackStatisticsDataItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttackStatisticsDataItem, Members: &mAttackStatisticsDataItem, Type: smithy.ShapeTypeStructure, Ext: &eAttackStatisticsDataItem})
-var sAttackStatisticsDataItem_AttackVolume = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttackVolume", ID: &iAttackVolume, Members: &mAttackVolume, Type: smithy.ShapeTypeStructure, Ext: &eAttackStatisticsDataItem_AttackVolume})
-var sAttackStatisticsDataItem_AttackCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttackCount", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eAttackStatisticsDataItem_AttackCount})
-var s_AttackStatisticsDataList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttackStatisticsDataList, Members: &m_AttackStatisticsDataList, Type: smithy.ShapeTypeList, Ext: &e_AttackStatisticsDataList})
-var s_AttackStatisticsDataList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttackStatisticsDataItem, Members: &mAttackStatisticsDataItem, Type: smithy.ShapeTypeStructure, Ext: &e_AttackStatisticsDataList_member})
-var s_AttackSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttackSummaries, Members: &m_AttackSummaries, Type: smithy.ShapeTypeList, Ext: &e_AttackSummaries})
-var s_AttackSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttackSummary, Members: &mAttackSummary, Type: smithy.ShapeTypeStructure, Ext: &e_AttackSummaries_member})
-var sAttackSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttackSummary, Members: &mAttackSummary, Type: smithy.ShapeTypeStructure, Ext: &eAttackSummary})
-var sAttackSummary_AttackId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttackId", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAttackSummary_AttackId})
-var sAttackSummary_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAttackSummary_ResourceArn})
-var sAttackSummary_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_AttackTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAttackSummary_StartTime})
-var sAttackSummary_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_AttackTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAttackSummary_EndTime})
-var sAttackSummary_AttackVectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttackVectors", ID: &i_AttackVectorDescriptionList, Members: &m_AttackVectorDescriptionList, Type: smithy.ShapeTypeList, Ext: &eAttackSummary_AttackVectors})
-var s_AttackTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttackTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_AttackTimestamp})
-var sAttackVectorDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttackVectorDescription, Members: &mAttackVectorDescription, Type: smithy.ShapeTypeStructure, Ext: &eAttackVectorDescription})
-var sAttackVectorDescription_VectorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VectorType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAttackVectorDescription_VectorType})
-var s_AttackVectorDescriptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttackVectorDescriptionList, Members: &m_AttackVectorDescriptionList, Type: smithy.ShapeTypeList, Ext: &e_AttackVectorDescriptionList})
-var s_AttackVectorDescriptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttackVectorDescription, Members: &mAttackVectorDescription, Type: smithy.ShapeTypeStructure, Ext: &e_AttackVectorDescriptionList_member})
-var sAttackVolume = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttackVolume, Members: &mAttackVolume, Type: smithy.ShapeTypeStructure, Ext: &eAttackVolume})
-var sAttackVolume_BitsPerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BitsPerSecond", ID: &iAttackVolumeStatistics, Members: &mAttackVolumeStatistics, Type: smithy.ShapeTypeStructure, Ext: &eAttackVolume_BitsPerSecond})
-var sAttackVolume_PacketsPerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PacketsPerSecond", ID: &iAttackVolumeStatistics, Members: &mAttackVolumeStatistics, Type: smithy.ShapeTypeStructure, Ext: &eAttackVolume_PacketsPerSecond})
-var sAttackVolume_RequestsPerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestsPerSecond", ID: &iAttackVolumeStatistics, Members: &mAttackVolumeStatistics, Type: smithy.ShapeTypeStructure, Ext: &eAttackVolume_RequestsPerSecond})
-var sAttackVolumeStatistics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttackVolumeStatistics, Members: &mAttackVolumeStatistics, Type: smithy.ShapeTypeStructure, Ext: &eAttackVolumeStatistics})
-var sAttackVolumeStatistics_Max = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Max", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eAttackVolumeStatistics_Max})
-var sAutoRenew = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoRenew, Members: &mAutoRenew, Type: smithy.ShapeTypeEnum, Ext: &eAutoRenew})
-var sAutoRenew_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoRenew_ENABLED})
-var sAutoRenew_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoRenew_DISABLED})
-var sBlockAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlockAction, Type: smithy.ShapeTypeStructure, Ext: &eBlockAction})
-var s_ContactNotes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContactNotes, Type: smithy.ShapeTypeString, Ext: &e_ContactNotes})
-var sContributor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContributor, Members: &mContributor, Type: smithy.ShapeTypeStructure, Ext: &eContributor})
-var sContributor_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eContributor_Name})
-var sContributor_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eContributor_Value})
-var sCountAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCountAction, Type: smithy.ShapeTypeStructure, Ext: &eCountAction})
-var s_Double = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &e_Double})
-var s_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DurationInSeconds, Type: smithy.ShapeTypeLong, Ext: &e_DurationInSeconds})
-var s_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &e_EmailAddress})
-var sEmergencyContact = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmergencyContact, Members: &mEmergencyContact, Type: smithy.ShapeTypeStructure, Ext: &eEmergencyContact})
-var sEmergencyContact_EmailAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailAddress", ID: &i_EmailAddress, Type: smithy.ShapeTypeString, Ext: &eEmergencyContact_EmailAddress})
-var sEmergencyContact_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhoneNumber", ID: &i_PhoneNumber, Type: smithy.ShapeTypeString, Ext: &eEmergencyContact_PhoneNumber})
-var sEmergencyContact_ContactNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContactNotes", ID: &i_ContactNotes, Type: smithy.ShapeTypeString, Ext: &eEmergencyContact_ContactNotes})
-var s_EmergencyContactList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmergencyContactList, Members: &m_EmergencyContactList, Type: smithy.ShapeTypeList, Ext: &e_EmergencyContactList})
-var s_EmergencyContactList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEmergencyContact, Members: &mEmergencyContact, Type: smithy.ShapeTypeStructure, Ext: &e_EmergencyContactList_member})
-var s_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &e_errorMessage})
-var s_HealthCheckArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthCheckArn, Type: smithy.ShapeTypeString, Ext: &e_HealthCheckArn})
-var s_HealthCheckId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthCheckId, Type: smithy.ShapeTypeString, Ext: &e_HealthCheckId})
-var s_HealthCheckIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HealthCheckIds, Members: &m_HealthCheckIds, Type: smithy.ShapeTypeList, Ext: &e_HealthCheckIds})
-var s_HealthCheckIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_HealthCheckId, Type: smithy.ShapeTypeString, Ext: &e_HealthCheckIds_member})
-var sInclusionProtectionFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInclusionProtectionFilters, Members: &mInclusionProtectionFilters, Type: smithy.ShapeTypeStructure, Ext: &eInclusionProtectionFilters})
-var sInclusionProtectionFilters_ResourceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArns", ID: &i_ResourceArnFilters, Members: &m_ResourceArnFilters, Type: smithy.ShapeTypeList, Ext: &eInclusionProtectionFilters_ResourceArns})
-var sInclusionProtectionFilters_ProtectionNames = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionNames", ID: &i_ProtectionNameFilters, Members: &m_ProtectionNameFilters, Type: smithy.ShapeTypeList, Ext: &eInclusionProtectionFilters_ProtectionNames})
-var sInclusionProtectionFilters_ResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypes", ID: &i_ProtectedResourceTypeFilters, Members: &m_ProtectedResourceTypeFilters, Type: smithy.ShapeTypeList, Ext: &eInclusionProtectionFilters_ResourceTypes})
-var sInclusionProtectionGroupFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInclusionProtectionGroupFilters, Members: &mInclusionProtectionGroupFilters, Type: smithy.ShapeTypeStructure, Ext: &eInclusionProtectionGroupFilters})
-var sInclusionProtectionGroupFilters_ProtectionGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionGroupIds", ID: &i_ProtectionGroupIdFilters, Members: &m_ProtectionGroupIdFilters, Type: smithy.ShapeTypeList, Ext: &eInclusionProtectionGroupFilters_ProtectionGroupIds})
-var sInclusionProtectionGroupFilters_Patterns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Patterns", ID: &i_ProtectionGroupPatternFilters, Members: &m_ProtectionGroupPatternFilters, Type: smithy.ShapeTypeList, Ext: &eInclusionProtectionGroupFilters_Patterns})
-var sInclusionProtectionGroupFilters_ResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTypes", ID: &i_ProtectedResourceTypeFilters, Members: &m_ProtectedResourceTypeFilters, Type: smithy.ShapeTypeList, Ext: &eInclusionProtectionGroupFilters_ResourceTypes})
-var sInclusionProtectionGroupFilters_Aggregations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Aggregations", ID: &i_ProtectionGroupAggregationFilters, Members: &m_ProtectionGroupAggregationFilters, Type: smithy.ShapeTypeList, Ext: &eInclusionProtectionGroupFilters_Aggregations})
-var s_Integer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &e_Integer})
-var sInternalErrorException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalErrorException, Members: &mInternalErrorException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalErrorException})
-var sInternalErrorException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalErrorException_message})
-var sInvalidOperationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidOperationException, Members: &mInvalidOperationException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidOperationException})
-var sInvalidOperationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidOperationException_message})
-var sInvalidPaginationTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidPaginationTokenException, Members: &mInvalidPaginationTokenException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidPaginationTokenException})
-var sInvalidPaginationTokenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidPaginationTokenException_message})
-var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
-var sInvalidParameterException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_message})
-var sInvalidParameterException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eInvalidParameterException_reason})
-var sInvalidParameterException_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eInvalidParameterException_fields})
-var sInvalidResourceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidResourceException, Members: &mInvalidResourceException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInvalidResourceException})
-var sInvalidResourceException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidResourceException_message})
-var sLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimit, Members: &mLimit, Type: smithy.ShapeTypeStructure, Ext: &eLimit})
-var sLimit_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimit_Type})
-var sLimit_Max = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Max", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eLimit_Max})
-var s_LimitNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LimitNumber, Type: smithy.ShapeTypeLong, Ext: &e_LimitNumber})
-var s_Limits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Limits, Members: &m_Limits, Type: smithy.ShapeTypeList, Ext: &e_Limits})
-var s_Limits_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLimit, Members: &mLimit, Type: smithy.ShapeTypeStructure, Ext: &e_Limits_member})
-var sLimitsExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitsExceededException, Members: &mLimitsExceededException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLimitsExceededException})
-var sLimitsExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eLimitsExceededException_message})
-var sLimitsExceededException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_LimitType, Type: smithy.ShapeTypeString, Ext: &eLimitsExceededException_Type})
-var sLimitsExceededException_Limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limit", ID: &i_LimitNumber, Type: smithy.ShapeTypeLong, Ext: &eLimitsExceededException_Limit})
-var s_LimitType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LimitType, Type: smithy.ShapeTypeString, Ext: &e_LimitType})
-var sLockedSubscriptionException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLockedSubscriptionException, Members: &mLockedSubscriptionException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eLockedSubscriptionException})
-var sLockedSubscriptionException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eLockedSubscriptionException_message})
-var s_LogBucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogBucket, Type: smithy.ShapeTypeString, Ext: &e_LogBucket})
-var s_LogBucketList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogBucketList, Members: &m_LogBucketList, Type: smithy.ShapeTypeList, Ext: &e_LogBucketList})
-var s_LogBucketList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LogBucket, Type: smithy.ShapeTypeString, Ext: &e_LogBucketList_member})
-var s_Long = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &e_Long})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var sMitigation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMitigation, Members: &mMitigation, Type: smithy.ShapeTypeStructure, Ext: &eMitigation})
-var sMitigation_MitigationName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MitigationName", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eMitigation_MitigationName})
-var s_MitigationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MitigationList, Members: &m_MitigationList, Type: smithy.ShapeTypeList, Ext: &e_MitigationList})
-var s_MitigationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMitigation, Members: &mMitigation, Type: smithy.ShapeTypeStructure, Ext: &e_MitigationList_member})
-var sNoAssociatedRoleException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoAssociatedRoleException, Members: &mNoAssociatedRoleException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eNoAssociatedRoleException})
-var sNoAssociatedRoleException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eNoAssociatedRoleException_message})
-var sOptimisticLockException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOptimisticLockException, Members: &mOptimisticLockException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eOptimisticLockException})
-var sOptimisticLockException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eOptimisticLockException_message})
-var s_PhoneNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PhoneNumber, Type: smithy.ShapeTypeString, Ext: &e_PhoneNumber})
-var sProactiveEngagementStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProactiveEngagementStatus, Members: &mProactiveEngagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eProactiveEngagementStatus})
-var sProactiveEngagementStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProactiveEngagementStatus_ENABLED})
-var sProactiveEngagementStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProactiveEngagementStatus_DISABLED})
-var sProactiveEngagementStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProactiveEngagementStatus_PENDING})
-var sProtectedResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtectedResourceType, Members: &mProtectedResourceType, Type: smithy.ShapeTypeEnum, Ext: &eProtectedResourceType})
-var sProtectedResourceType_CLOUDFRONT_DISTRIBUTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOUDFRONT_DISTRIBUTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtectedResourceType_CLOUDFRONT_DISTRIBUTION})
-var sProtectedResourceType_ROUTE_53_HOSTED_ZONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROUTE_53_HOSTED_ZONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtectedResourceType_ROUTE_53_HOSTED_ZONE})
-var sProtectedResourceType_ELASTIC_IP_ALLOCATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELASTIC_IP_ALLOCATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtectedResourceType_ELASTIC_IP_ALLOCATION})
-var sProtectedResourceType_CLASSIC_LOAD_BALANCER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLASSIC_LOAD_BALANCER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtectedResourceType_CLASSIC_LOAD_BALANCER})
-var sProtectedResourceType_APPLICATION_LOAD_BALANCER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPLICATION_LOAD_BALANCER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtectedResourceType_APPLICATION_LOAD_BALANCER})
-var sProtectedResourceType_GLOBAL_ACCELERATOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GLOBAL_ACCELERATOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtectedResourceType_GLOBAL_ACCELERATOR})
-var s_ProtectedResourceTypeFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProtectedResourceTypeFilters, Members: &m_ProtectedResourceTypeFilters, Type: smithy.ShapeTypeList, Ext: &e_ProtectedResourceTypeFilters})
-var s_ProtectedResourceTypeFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProtectedResourceType, Members: &mProtectedResourceType, Type: smithy.ShapeTypeEnum, Ext: &e_ProtectedResourceTypeFilters_member})
-var sProtection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtection, Members: &mProtection, Type: smithy.ShapeTypeStructure, Ext: &eProtection})
-var sProtection_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ProtectionId, Type: smithy.ShapeTypeString, Ext: &eProtection_Id})
-var sProtection_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ProtectionName, Type: smithy.ShapeTypeString, Ext: &eProtection_Name})
-var sProtection_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eProtection_ResourceArn})
-var sProtection_HealthCheckIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckIds", ID: &i_HealthCheckIds, Members: &m_HealthCheckIds, Type: smithy.ShapeTypeList, Ext: &eProtection_HealthCheckIds})
-var sProtection_ProtectionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eProtection_ProtectionArn})
-var sProtection_ApplicationLayerAutomaticResponseConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplicationLayerAutomaticResponseConfiguration", ID: &iApplicationLayerAutomaticResponseConfiguration, Members: &mApplicationLayerAutomaticResponseConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eProtection_ApplicationLayerAutomaticResponseConfiguration})
-var sProtectionGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtectionGroup, Members: &mProtectionGroup, Type: smithy.ShapeTypeStructure, Ext: &eProtectionGroup})
-var sProtectionGroup_ProtectionGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionGroupId", ID: &i_ProtectionGroupId, Type: smithy.ShapeTypeString, Ext: &eProtectionGroup_ProtectionGroupId})
-var sProtectionGroup_Aggregation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Aggregation", ID: &iProtectionGroupAggregation, Members: &mProtectionGroupAggregation, Type: smithy.ShapeTypeEnum, Ext: &eProtectionGroup_Aggregation})
-var sProtectionGroup_Pattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pattern", ID: &iProtectionGroupPattern, Members: &mProtectionGroupPattern, Type: smithy.ShapeTypeEnum, Ext: &eProtectionGroup_Pattern})
-var sProtectionGroup_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iProtectedResourceType, Members: &mProtectedResourceType, Type: smithy.ShapeTypeEnum, Ext: &eProtectionGroup_ResourceType})
-var sProtectionGroup_Members = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Members", ID: &i_ProtectionGroupMembers, Members: &m_ProtectionGroupMembers, Type: smithy.ShapeTypeList, Ext: &eProtectionGroup_Members})
-var sProtectionGroup_ProtectionGroupArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionGroupArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eProtectionGroup_ProtectionGroupArn})
-var sProtectionGroupAggregation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtectionGroupAggregation, Members: &mProtectionGroupAggregation, Type: smithy.ShapeTypeEnum, Ext: &eProtectionGroupAggregation})
-var sProtectionGroupAggregation_SUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtectionGroupAggregation_SUM})
-var sProtectionGroupAggregation_MEAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtectionGroupAggregation_MEAN})
-var sProtectionGroupAggregation_MAX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtectionGroupAggregation_MAX})
-var s_ProtectionGroupAggregationFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProtectionGroupAggregationFilters, Members: &m_ProtectionGroupAggregationFilters, Type: smithy.ShapeTypeList, Ext: &e_ProtectionGroupAggregationFilters})
-var s_ProtectionGroupAggregationFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProtectionGroupAggregation, Members: &mProtectionGroupAggregation, Type: smithy.ShapeTypeEnum, Ext: &e_ProtectionGroupAggregationFilters_member})
-var sProtectionGroupArbitraryPatternLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtectionGroupArbitraryPatternLimits, Members: &mProtectionGroupArbitraryPatternLimits, Type: smithy.ShapeTypeStructure, Ext: &eProtectionGroupArbitraryPatternLimits})
-var sProtectionGroupArbitraryPatternLimits_MaxMembers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxMembers", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eProtectionGroupArbitraryPatternLimits_MaxMembers})
-var s_ProtectionGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProtectionGroupId, Type: smithy.ShapeTypeString, Ext: &e_ProtectionGroupId})
-var s_ProtectionGroupIdFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProtectionGroupIdFilters, Members: &m_ProtectionGroupIdFilters, Type: smithy.ShapeTypeList, Ext: &e_ProtectionGroupIdFilters})
-var s_ProtectionGroupIdFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ProtectionGroupId, Type: smithy.ShapeTypeString, Ext: &e_ProtectionGroupIdFilters_member})
-var sProtectionGroupLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtectionGroupLimits, Members: &mProtectionGroupLimits, Type: smithy.ShapeTypeStructure, Ext: &eProtectionGroupLimits})
-var sProtectionGroupLimits_MaxProtectionGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxProtectionGroups", ID: &i_Long, Type: smithy.ShapeTypeLong, Ext: &eProtectionGroupLimits_MaxProtectionGroups})
-var sProtectionGroupLimits_PatternTypeLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PatternTypeLimits", ID: &iProtectionGroupPatternTypeLimits, Members: &mProtectionGroupPatternTypeLimits, Type: smithy.ShapeTypeStructure, Ext: &eProtectionGroupLimits_PatternTypeLimits})
-var s_ProtectionGroupMembers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProtectionGroupMembers, Members: &m_ProtectionGroupMembers, Type: smithy.ShapeTypeList, Ext: &e_ProtectionGroupMembers})
-var s_ProtectionGroupMembers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ProtectionGroupMembers_member})
-var sProtectionGroupPattern = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtectionGroupPattern, Members: &mProtectionGroupPattern, Type: smithy.ShapeTypeEnum, Ext: &eProtectionGroupPattern})
-var sProtectionGroupPattern_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtectionGroupPattern_ALL})
-var sProtectionGroupPattern_ARBITRARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARBITRARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtectionGroupPattern_ARBITRARY})
-var sProtectionGroupPattern_BY_RESOURCE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BY_RESOURCE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProtectionGroupPattern_BY_RESOURCE_TYPE})
-var s_ProtectionGroupPatternFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProtectionGroupPatternFilters, Members: &m_ProtectionGroupPatternFilters, Type: smithy.ShapeTypeList, Ext: &e_ProtectionGroupPatternFilters})
-var s_ProtectionGroupPatternFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProtectionGroupPattern, Members: &mProtectionGroupPattern, Type: smithy.ShapeTypeEnum, Ext: &e_ProtectionGroupPatternFilters_member})
-var sProtectionGroupPatternTypeLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtectionGroupPatternTypeLimits, Members: &mProtectionGroupPatternTypeLimits, Type: smithy.ShapeTypeStructure, Ext: &eProtectionGroupPatternTypeLimits})
-var sProtectionGroupPatternTypeLimits_ArbitraryPatternLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ArbitraryPatternLimits", ID: &iProtectionGroupArbitraryPatternLimits, Members: &mProtectionGroupArbitraryPatternLimits, Type: smithy.ShapeTypeStructure, Ext: &eProtectionGroupPatternTypeLimits_ArbitraryPatternLimits})
-var s_ProtectionGroups = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProtectionGroups, Members: &m_ProtectionGroups, Type: smithy.ShapeTypeList, Ext: &e_ProtectionGroups})
-var s_ProtectionGroups_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProtectionGroup, Members: &mProtectionGroup, Type: smithy.ShapeTypeStructure, Ext: &e_ProtectionGroups_member})
-var s_ProtectionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProtectionId, Type: smithy.ShapeTypeString, Ext: &e_ProtectionId})
-var sProtectionLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProtectionLimits, Members: &mProtectionLimits, Type: smithy.ShapeTypeStructure, Ext: &eProtectionLimits})
-var sProtectionLimits_ProtectedResourceTypeLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectedResourceTypeLimits", ID: &i_Limits, Members: &m_Limits, Type: smithy.ShapeTypeList, Ext: &eProtectionLimits_ProtectedResourceTypeLimits})
-var s_ProtectionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProtectionName, Type: smithy.ShapeTypeString, Ext: &e_ProtectionName})
-var s_ProtectionNameFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProtectionNameFilters, Members: &m_ProtectionNameFilters, Type: smithy.ShapeTypeList, Ext: &e_ProtectionNameFilters})
-var s_ProtectionNameFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ProtectionName, Type: smithy.ShapeTypeString, Ext: &e_ProtectionNameFilters_member})
-var s_Protections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Protections, Members: &m_Protections, Type: smithy.ShapeTypeList, Ext: &e_Protections})
-var s_Protections_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProtection, Members: &mProtection, Type: smithy.ShapeTypeStructure, Ext: &e_Protections_member})
-var sResourceAlreadyExistsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceAlreadyExistsException, Members: &mResourceAlreadyExistsException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eResourceAlreadyExistsException})
-var sResourceAlreadyExistsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceAlreadyExistsException_message})
-var sResourceAlreadyExistsException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceAlreadyExistsException_resourceType})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var s_ResourceArnFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArnFilterList, Members: &m_ResourceArnFilterList, Type: smithy.ShapeTypeList, Ext: &e_ResourceArnFilterList})
-var s_ResourceArnFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArnFilterList_member})
-var s_ResourceArnFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArnFilters, Members: &m_ResourceArnFilters, Type: smithy.ShapeTypeList, Ext: &e_ResourceArnFilters})
-var s_ResourceArnFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArnFilters_member})
-var s_ResourceArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArnList, Members: &m_ResourceArnList, Type: smithy.ShapeTypeList, Ext: &e_ResourceArnList})
-var s_ResourceArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArnList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var sResponseAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponseAction, Members: &mResponseAction, Type: smithy.ShapeTypeStructure, Ext: &eResponseAction})
-var sResponseAction_Block = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Block", ID: &iBlockAction, Type: smithy.ShapeTypeStructure, Ext: &eResponseAction_Block})
-var sResponseAction_Count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Count", ID: &iCountAction, Type: smithy.ShapeTypeStructure, Ext: &eResponseAction_Count})
-var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var sSubResourceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubResourceSummary, Members: &mSubResourceSummary, Type: smithy.ShapeTypeStructure, Ext: &eSubResourceSummary})
-var sSubResourceSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iSubResourceType, Members: &mSubResourceType, Type: smithy.ShapeTypeEnum, Ext: &eSubResourceSummary_Type})
-var sSubResourceSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSubResourceSummary_Id})
-var sSubResourceSummary_AttackVectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttackVectors", ID: &i_SummarizedAttackVectorList, Members: &m_SummarizedAttackVectorList, Type: smithy.ShapeTypeList, Ext: &eSubResourceSummary_AttackVectors})
-var sSubResourceSummary_Counters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Counters", ID: &i_SummarizedCounterList, Members: &m_SummarizedCounterList, Type: smithy.ShapeTypeList, Ext: &eSubResourceSummary_Counters})
-var s_SubResourceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubResourceSummaryList, Members: &m_SubResourceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_SubResourceSummaryList})
-var s_SubResourceSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubResourceSummary, Members: &mSubResourceSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SubResourceSummaryList_member})
-var sSubResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubResourceType, Members: &mSubResourceType, Type: smithy.ShapeTypeEnum, Ext: &eSubResourceType})
-var sSubResourceType_IP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubResourceType_IP})
-var sSubResourceType_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubResourceType_URL})
-var sSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &eSubscription})
-var sSubscription_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscription_StartTime})
-var sSubscription_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscription_EndTime})
-var sSubscription_TimeCommitmentInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeCommitmentInSeconds", ID: &i_DurationInSeconds, Type: smithy.ShapeTypeLong, Ext: &eSubscription_TimeCommitmentInSeconds})
-var sSubscription_AutoRenew = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoRenew", ID: &iAutoRenew, Members: &mAutoRenew, Type: smithy.ShapeTypeEnum, Ext: &eSubscription_AutoRenew})
-var sSubscription_Limits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Limits", ID: &i_Limits, Members: &m_Limits, Type: smithy.ShapeTypeList, Ext: &eSubscription_Limits})
-var sSubscription_ProactiveEngagementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProactiveEngagementStatus", ID: &iProactiveEngagementStatus, Members: &mProactiveEngagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eSubscription_ProactiveEngagementStatus})
-var sSubscription_SubscriptionLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionLimits", ID: &iSubscriptionLimits, Members: &mSubscriptionLimits, Type: smithy.ShapeTypeStructure, Ext: &eSubscription_SubscriptionLimits})
-var sSubscription_SubscriptionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eSubscription_SubscriptionArn})
-var sSubscriptionLimits = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionLimits, Members: &mSubscriptionLimits, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionLimits})
-var sSubscriptionLimits_ProtectionLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionLimits", ID: &iProtectionLimits, Members: &mProtectionLimits, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionLimits_ProtectionLimits})
-var sSubscriptionLimits_ProtectionGroupLimits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionGroupLimits", ID: &iProtectionGroupLimits, Members: &mProtectionGroupLimits, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionLimits_ProtectionGroupLimits})
-var sSubscriptionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionState, Members: &mSubscriptionState, Type: smithy.ShapeTypeEnum, Ext: &eSubscriptionState})
-var sSubscriptionState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionState_ACTIVE})
-var sSubscriptionState_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionState_INACTIVE})
-var sSummarizedAttackVector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSummarizedAttackVector, Members: &mSummarizedAttackVector, Type: smithy.ShapeTypeStructure, Ext: &eSummarizedAttackVector})
-var sSummarizedAttackVector_VectorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VectorType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSummarizedAttackVector_VectorType})
-var sSummarizedAttackVector_VectorCounters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VectorCounters", ID: &i_SummarizedCounterList, Members: &m_SummarizedCounterList, Type: smithy.ShapeTypeList, Ext: &eSummarizedAttackVector_VectorCounters})
-var s_SummarizedAttackVectorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SummarizedAttackVectorList, Members: &m_SummarizedAttackVectorList, Type: smithy.ShapeTypeList, Ext: &e_SummarizedAttackVectorList})
-var s_SummarizedAttackVectorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSummarizedAttackVector, Members: &mSummarizedAttackVector, Type: smithy.ShapeTypeStructure, Ext: &e_SummarizedAttackVectorList_member})
-var sSummarizedCounter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSummarizedCounter, Members: &mSummarizedCounter, Type: smithy.ShapeTypeStructure, Ext: &eSummarizedCounter})
-var sSummarizedCounter_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSummarizedCounter_Name})
-var sSummarizedCounter_Max = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Max", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eSummarizedCounter_Max})
-var sSummarizedCounter_Average = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Average", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eSummarizedCounter_Average})
-var sSummarizedCounter_Sum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sum", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eSummarizedCounter_Sum})
-var sSummarizedCounter_N = smithy.NewStaticSchema(smithy.StaticSchema{Member: "N", ID: &i_Integer, Type: smithy.ShapeTypeInteger, Ext: &eSummarizedCounter_N})
-var sSummarizedCounter_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSummarizedCounter_Unit})
-var s_SummarizedCounterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SummarizedCounterList, Members: &m_SummarizedCounterList, Type: smithy.ShapeTypeList, Ext: &e_SummarizedCounterList})
-var s_SummarizedCounterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSummarizedCounter, Members: &mSummarizedCounter, Type: smithy.ShapeTypeStructure, Ext: &e_SummarizedCounterList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeRange, Members: &mTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eTimeRange})
-var sTimeRange_FromInclusive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FromInclusive", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimeRange_FromInclusive})
-var sTimeRange_ToExclusive = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToExclusive", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eTimeRange_ToExclusive})
-var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
-var s_Token = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &e_Token})
-var s_TopContributors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TopContributors, Members: &m_TopContributors, Type: smithy.ShapeTypeList, Ext: &e_TopContributors})
-var s_TopContributors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContributor, Members: &mContributor, Type: smithy.ShapeTypeStructure, Ext: &e_TopContributors_member})
-var sUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnit, Members: &mUnit, Type: smithy.ShapeTypeEnum, Ext: &eUnit})
-var sUnit_BITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUnit_BITS})
-var sUnit_BYTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUnit_BYTES})
-var sUnit_PACKETS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PACKETS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUnit_PACKETS})
-var sUnit_REQUESTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUESTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUnit_REQUESTS})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
-var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
-var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
-var sAssociateDRTLogBucketRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDRTLogBucketRequest, Members: &mAssociateDRTLogBucketRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDRTLogBucketRequest})
-var sAssociateDRTLogBucketRequest_LogBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogBucket", ID: &i_LogBucket, Type: smithy.ShapeTypeString, Ext: &eAssociateDRTLogBucketRequest_LogBucket})
-var sAssociateDRTLogBucketResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDRTLogBucketResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDRTLogBucketResponse})
-var sAssociateDRTRoleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDRTRoleRequest, Members: &mAssociateDRTRoleRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDRTRoleRequest})
-var sAssociateDRTRoleRequest_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eAssociateDRTRoleRequest_RoleArn})
-var sAssociateDRTRoleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDRTRoleResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDRTRoleResponse})
-var sAssociateHealthCheckRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateHealthCheckRequest, Members: &mAssociateHealthCheckRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateHealthCheckRequest})
-var sAssociateHealthCheckRequest_ProtectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionId", ID: &i_ProtectionId, Type: smithy.ShapeTypeString, Ext: &eAssociateHealthCheckRequest_ProtectionId})
-var sAssociateHealthCheckRequest_HealthCheckArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckArn", ID: &i_HealthCheckArn, Type: smithy.ShapeTypeString, Ext: &eAssociateHealthCheckRequest_HealthCheckArn})
-var sAssociateHealthCheckResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateHealthCheckResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateHealthCheckResponse})
-var sAssociateProactiveEngagementDetailsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateProactiveEngagementDetailsRequest, Members: &mAssociateProactiveEngagementDetailsRequest, Type: smithy.ShapeTypeStructure, Ext: &eAssociateProactiveEngagementDetailsRequest})
-var sAssociateProactiveEngagementDetailsRequest_EmergencyContactList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmergencyContactList", ID: &i_EmergencyContactList, Members: &m_EmergencyContactList, Type: smithy.ShapeTypeList, Ext: &eAssociateProactiveEngagementDetailsRequest_EmergencyContactList})
-var sAssociateProactiveEngagementDetailsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateProactiveEngagementDetailsResponse, Type: smithy.ShapeTypeStructure, Ext: &eAssociateProactiveEngagementDetailsResponse})
-var sCreateProtectionGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProtectionGroupRequest, Members: &mCreateProtectionGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProtectionGroupRequest})
-var sCreateProtectionGroupRequest_ProtectionGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionGroupId", ID: &i_ProtectionGroupId, Type: smithy.ShapeTypeString, Ext: &eCreateProtectionGroupRequest_ProtectionGroupId})
-var sCreateProtectionGroupRequest_Aggregation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Aggregation", ID: &iProtectionGroupAggregation, Members: &mProtectionGroupAggregation, Type: smithy.ShapeTypeEnum, Ext: &eCreateProtectionGroupRequest_Aggregation})
-var sCreateProtectionGroupRequest_Pattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pattern", ID: &iProtectionGroupPattern, Members: &mProtectionGroupPattern, Type: smithy.ShapeTypeEnum, Ext: &eCreateProtectionGroupRequest_Pattern})
-var sCreateProtectionGroupRequest_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iProtectedResourceType, Members: &mProtectedResourceType, Type: smithy.ShapeTypeEnum, Ext: &eCreateProtectionGroupRequest_ResourceType})
-var sCreateProtectionGroupRequest_Members = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Members", ID: &i_ProtectionGroupMembers, Members: &m_ProtectionGroupMembers, Type: smithy.ShapeTypeList, Ext: &eCreateProtectionGroupRequest_Members})
-var sCreateProtectionGroupRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateProtectionGroupRequest_Tags})
-var sCreateProtectionGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProtectionGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProtectionGroupResponse})
-var sCreateProtectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProtectionRequest, Members: &mCreateProtectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProtectionRequest})
-var sCreateProtectionRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ProtectionName, Type: smithy.ShapeTypeString, Ext: &eCreateProtectionRequest_Name})
-var sCreateProtectionRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreateProtectionRequest_ResourceArn})
-var sCreateProtectionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateProtectionRequest_Tags})
-var sCreateProtectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProtectionResponse, Members: &mCreateProtectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProtectionResponse})
-var sCreateProtectionResponse_ProtectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionId", ID: &i_ProtectionId, Type: smithy.ShapeTypeString, Ext: &eCreateProtectionResponse_ProtectionId})
-var sCreateSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubscriptionRequest})
-var sCreateSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubscriptionResponse})
-var sDeleteProtectionGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProtectionGroupRequest, Members: &mDeleteProtectionGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProtectionGroupRequest})
-var sDeleteProtectionGroupRequest_ProtectionGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionGroupId", ID: &i_ProtectionGroupId, Type: smithy.ShapeTypeString, Ext: &eDeleteProtectionGroupRequest_ProtectionGroupId})
-var sDeleteProtectionGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProtectionGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProtectionGroupResponse})
-var sDeleteProtectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProtectionRequest, Members: &mDeleteProtectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProtectionRequest})
-var sDeleteProtectionRequest_ProtectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionId", ID: &i_ProtectionId, Type: smithy.ShapeTypeString, Ext: &eDeleteProtectionRequest_ProtectionId})
-var sDeleteProtectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProtectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProtectionResponse})
-var sDeleteSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSubscriptionRequest})
-var sDeleteSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSubscriptionResponse})
-var sDescribeAttackRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttackRequest, Members: &mDescribeAttackRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttackRequest})
-var sDescribeAttackRequest_AttackId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttackId", ID: &i_AttackId, Type: smithy.ShapeTypeString, Ext: &eDescribeAttackRequest_AttackId})
-var sDescribeAttackResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttackResponse, Members: &mDescribeAttackResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttackResponse})
-var sDescribeAttackResponse_Attack = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Attack", ID: &iAttackDetail, Members: &mAttackDetail, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttackResponse_Attack})
-var sDescribeAttackStatisticsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttackStatisticsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttackStatisticsRequest})
-var sDescribeAttackStatisticsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeAttackStatisticsResponse, Members: &mDescribeAttackStatisticsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttackStatisticsResponse})
-var sDescribeAttackStatisticsResponse_TimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeRange", ID: &iTimeRange, Members: &mTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eDescribeAttackStatisticsResponse_TimeRange})
-var sDescribeAttackStatisticsResponse_DataItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataItems", ID: &i_AttackStatisticsDataList, Members: &m_AttackStatisticsDataList, Type: smithy.ShapeTypeList, Ext: &eDescribeAttackStatisticsResponse_DataItems})
-var sDescribeDRTAccessRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDRTAccessRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDRTAccessRequest})
-var sDescribeDRTAccessResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeDRTAccessResponse, Members: &mDescribeDRTAccessResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeDRTAccessResponse})
-var sDescribeDRTAccessResponse_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eDescribeDRTAccessResponse_RoleArn})
-var sDescribeDRTAccessResponse_LogBucketList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogBucketList", ID: &i_LogBucketList, Members: &m_LogBucketList, Type: smithy.ShapeTypeList, Ext: &eDescribeDRTAccessResponse_LogBucketList})
-var sDescribeEmergencyContactSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEmergencyContactSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEmergencyContactSettingsRequest})
-var sDescribeEmergencyContactSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeEmergencyContactSettingsResponse, Members: &mDescribeEmergencyContactSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeEmergencyContactSettingsResponse})
-var sDescribeEmergencyContactSettingsResponse_EmergencyContactList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmergencyContactList", ID: &i_EmergencyContactList, Members: &m_EmergencyContactList, Type: smithy.ShapeTypeList, Ext: &eDescribeEmergencyContactSettingsResponse_EmergencyContactList})
-var sDescribeProtectionGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeProtectionGroupRequest, Members: &mDescribeProtectionGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeProtectionGroupRequest})
-var sDescribeProtectionGroupRequest_ProtectionGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionGroupId", ID: &i_ProtectionGroupId, Type: smithy.ShapeTypeString, Ext: &eDescribeProtectionGroupRequest_ProtectionGroupId})
-var sDescribeProtectionGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeProtectionGroupResponse, Members: &mDescribeProtectionGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeProtectionGroupResponse})
-var sDescribeProtectionGroupResponse_ProtectionGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionGroup", ID: &iProtectionGroup, Members: &mProtectionGroup, Type: smithy.ShapeTypeStructure, Ext: &eDescribeProtectionGroupResponse_ProtectionGroup})
-var sDescribeProtectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeProtectionRequest, Members: &mDescribeProtectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeProtectionRequest})
-var sDescribeProtectionRequest_ProtectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionId", ID: &i_ProtectionId, Type: smithy.ShapeTypeString, Ext: &eDescribeProtectionRequest_ProtectionId})
-var sDescribeProtectionRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDescribeProtectionRequest_ResourceArn})
-var sDescribeProtectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeProtectionResponse, Members: &mDescribeProtectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeProtectionResponse})
-var sDescribeProtectionResponse_Protection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protection", ID: &iProtection, Members: &mProtection, Type: smithy.ShapeTypeStructure, Ext: &eDescribeProtectionResponse_Protection})
-var sDescribeSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSubscriptionRequest})
-var sDescribeSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeSubscriptionResponse, Members: &mDescribeSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSubscriptionResponse})
-var sDescribeSubscriptionResponse_Subscription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subscription", ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &eDescribeSubscriptionResponse_Subscription})
-var sDisableApplicationLayerAutomaticResponseRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableApplicationLayerAutomaticResponseRequest, Members: &mDisableApplicationLayerAutomaticResponseRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableApplicationLayerAutomaticResponseRequest})
-var sDisableApplicationLayerAutomaticResponseRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDisableApplicationLayerAutomaticResponseRequest_ResourceArn})
-var sDisableApplicationLayerAutomaticResponseResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableApplicationLayerAutomaticResponseResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisableApplicationLayerAutomaticResponseResponse})
-var sDisableProactiveEngagementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableProactiveEngagementRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisableProactiveEngagementRequest})
-var sDisableProactiveEngagementResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisableProactiveEngagementResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisableProactiveEngagementResponse})
-var sDisassociateDRTLogBucketRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDRTLogBucketRequest, Members: &mDisassociateDRTLogBucketRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateDRTLogBucketRequest})
-var sDisassociateDRTLogBucketRequest_LogBucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogBucket", ID: &i_LogBucket, Type: smithy.ShapeTypeString, Ext: &eDisassociateDRTLogBucketRequest_LogBucket})
-var sDisassociateDRTLogBucketResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDRTLogBucketResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateDRTLogBucketResponse})
-var sDisassociateDRTRoleRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDRTRoleRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateDRTRoleRequest})
-var sDisassociateDRTRoleResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateDRTRoleResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateDRTRoleResponse})
-var sDisassociateHealthCheckRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateHealthCheckRequest, Members: &mDisassociateHealthCheckRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateHealthCheckRequest})
-var sDisassociateHealthCheckRequest_ProtectionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionId", ID: &i_ProtectionId, Type: smithy.ShapeTypeString, Ext: &eDisassociateHealthCheckRequest_ProtectionId})
-var sDisassociateHealthCheckRequest_HealthCheckArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthCheckArn", ID: &i_HealthCheckArn, Type: smithy.ShapeTypeString, Ext: &eDisassociateHealthCheckRequest_HealthCheckArn})
-var sDisassociateHealthCheckResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisassociateHealthCheckResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisassociateHealthCheckResponse})
-var sEnableApplicationLayerAutomaticResponseRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableApplicationLayerAutomaticResponseRequest, Members: &mEnableApplicationLayerAutomaticResponseRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableApplicationLayerAutomaticResponseRequest})
-var sEnableApplicationLayerAutomaticResponseRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eEnableApplicationLayerAutomaticResponseRequest_ResourceArn})
-var sEnableApplicationLayerAutomaticResponseRequest_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iResponseAction, Members: &mResponseAction, Type: smithy.ShapeTypeStructure, Ext: &eEnableApplicationLayerAutomaticResponseRequest_Action})
-var sEnableApplicationLayerAutomaticResponseResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableApplicationLayerAutomaticResponseResponse, Type: smithy.ShapeTypeStructure, Ext: &eEnableApplicationLayerAutomaticResponseResponse})
-var sEnableProactiveEngagementRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableProactiveEngagementRequest, Type: smithy.ShapeTypeStructure, Ext: &eEnableProactiveEngagementRequest})
-var sEnableProactiveEngagementResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnableProactiveEngagementResponse, Type: smithy.ShapeTypeStructure, Ext: &eEnableProactiveEngagementResponse})
-var sGetSubscriptionStateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionStateRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionStateRequest})
-var sGetSubscriptionStateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionStateResponse, Members: &mGetSubscriptionStateResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionStateResponse})
-var sGetSubscriptionStateResponse_SubscriptionState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubscriptionState", ID: &iSubscriptionState, Members: &mSubscriptionState, Type: smithy.ShapeTypeEnum, Ext: &eGetSubscriptionStateResponse_SubscriptionState})
-var sListAttacksRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttacksRequest, Members: &mListAttacksRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAttacksRequest})
-var sListAttacksRequest_ResourceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArns", ID: &i_ResourceArnFilterList, Members: &m_ResourceArnFilterList, Type: smithy.ShapeTypeList, Ext: &eListAttacksRequest_ResourceArns})
-var sListAttacksRequest_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &iTimeRange, Members: &mTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eListAttacksRequest_StartTime})
-var sListAttacksRequest_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &iTimeRange, Members: &mTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eListAttacksRequest_EndTime})
-var sListAttacksRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAttacksRequest_NextToken})
-var sListAttacksRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAttacksRequest_MaxResults})
-var sListAttacksResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAttacksResponse, Members: &mListAttacksResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAttacksResponse})
-var sListAttacksResponse_AttackSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttackSummaries", ID: &i_AttackSummaries, Members: &m_AttackSummaries, Type: smithy.ShapeTypeList, Ext: &eListAttacksResponse_AttackSummaries})
-var sListAttacksResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListAttacksResponse_NextToken})
-var sListProtectionGroupsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProtectionGroupsRequest, Members: &mListProtectionGroupsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProtectionGroupsRequest})
-var sListProtectionGroupsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListProtectionGroupsRequest_NextToken})
-var sListProtectionGroupsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListProtectionGroupsRequest_MaxResults})
-var sListProtectionGroupsRequest_InclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InclusionFilters", ID: &iInclusionProtectionGroupFilters, Members: &mInclusionProtectionGroupFilters, Type: smithy.ShapeTypeStructure, Ext: &eListProtectionGroupsRequest_InclusionFilters})
-var sListProtectionGroupsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProtectionGroupsResponse, Members: &mListProtectionGroupsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProtectionGroupsResponse})
-var sListProtectionGroupsResponse_ProtectionGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionGroups", ID: &i_ProtectionGroups, Members: &m_ProtectionGroups, Type: smithy.ShapeTypeList, Ext: &eListProtectionGroupsResponse_ProtectionGroups})
-var sListProtectionGroupsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListProtectionGroupsResponse_NextToken})
-var sListProtectionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProtectionsRequest, Members: &mListProtectionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProtectionsRequest})
-var sListProtectionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListProtectionsRequest_NextToken})
-var sListProtectionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListProtectionsRequest_MaxResults})
-var sListProtectionsRequest_InclusionFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InclusionFilters", ID: &iInclusionProtectionFilters, Members: &mInclusionProtectionFilters, Type: smithy.ShapeTypeStructure, Ext: &eListProtectionsRequest_InclusionFilters})
-var sListProtectionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProtectionsResponse, Members: &mListProtectionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProtectionsResponse})
-var sListProtectionsResponse_Protections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protections", ID: &i_Protections, Members: &m_Protections, Type: smithy.ShapeTypeList, Ext: &eListProtectionsResponse_Protections})
-var sListProtectionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListProtectionsResponse_NextToken})
-var sListResourcesInProtectionGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourcesInProtectionGroupRequest, Members: &mListResourcesInProtectionGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eListResourcesInProtectionGroupRequest})
-var sListResourcesInProtectionGroupRequest_ProtectionGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionGroupId", ID: &i_ProtectionGroupId, Type: smithy.ShapeTypeString, Ext: &eListResourcesInProtectionGroupRequest_ProtectionGroupId})
-var sListResourcesInProtectionGroupRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListResourcesInProtectionGroupRequest_NextToken})
-var sListResourcesInProtectionGroupRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListResourcesInProtectionGroupRequest_MaxResults})
-var sListResourcesInProtectionGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourcesInProtectionGroupResponse, Members: &mListResourcesInProtectionGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eListResourcesInProtectionGroupResponse})
-var sListResourcesInProtectionGroupResponse_ResourceArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArns", ID: &i_ResourceArnList, Members: &m_ResourceArnList, Type: smithy.ShapeTypeList, Ext: &eListResourcesInProtectionGroupResponse_ResourceArns})
-var sListResourcesInProtectionGroupResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_Token, Type: smithy.ShapeTypeString, Ext: &eListResourcesInProtectionGroupResponse_NextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceARN})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceARN})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceARN})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateApplicationLayerAutomaticResponseRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplicationLayerAutomaticResponseRequest, Members: &mUpdateApplicationLayerAutomaticResponseRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationLayerAutomaticResponseRequest})
-var sUpdateApplicationLayerAutomaticResponseRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateApplicationLayerAutomaticResponseRequest_ResourceArn})
-var sUpdateApplicationLayerAutomaticResponseRequest_Action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Action", ID: &iResponseAction, Members: &mResponseAction, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationLayerAutomaticResponseRequest_Action})
-var sUpdateApplicationLayerAutomaticResponseResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplicationLayerAutomaticResponseResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplicationLayerAutomaticResponseResponse})
-var sUpdateEmergencyContactSettingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEmergencyContactSettingsRequest, Members: &mUpdateEmergencyContactSettingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEmergencyContactSettingsRequest})
-var sUpdateEmergencyContactSettingsRequest_EmergencyContactList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmergencyContactList", ID: &i_EmergencyContactList, Members: &m_EmergencyContactList, Type: smithy.ShapeTypeList, Ext: &eUpdateEmergencyContactSettingsRequest_EmergencyContactList})
-var sUpdateEmergencyContactSettingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateEmergencyContactSettingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateEmergencyContactSettingsResponse})
-var sUpdateProtectionGroupRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProtectionGroupRequest, Members: &mUpdateProtectionGroupRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProtectionGroupRequest})
-var sUpdateProtectionGroupRequest_ProtectionGroupId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProtectionGroupId", ID: &i_ProtectionGroupId, Type: smithy.ShapeTypeString, Ext: &eUpdateProtectionGroupRequest_ProtectionGroupId})
-var sUpdateProtectionGroupRequest_Aggregation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Aggregation", ID: &iProtectionGroupAggregation, Members: &mProtectionGroupAggregation, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProtectionGroupRequest_Aggregation})
-var sUpdateProtectionGroupRequest_Pattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pattern", ID: &iProtectionGroupPattern, Members: &mProtectionGroupPattern, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProtectionGroupRequest_Pattern})
-var sUpdateProtectionGroupRequest_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iProtectedResourceType, Members: &mProtectedResourceType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProtectionGroupRequest_ResourceType})
-var sUpdateProtectionGroupRequest_Members = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Members", ID: &i_ProtectionGroupMembers, Members: &m_ProtectionGroupMembers, Type: smithy.ShapeTypeList, Ext: &eUpdateProtectionGroupRequest_Members})
-var sUpdateProtectionGroupResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProtectionGroupResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProtectionGroupResponse})
-var sUpdateSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSubscriptionRequest, Members: &mUpdateSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSubscriptionRequest})
-var sUpdateSubscriptionRequest_AutoRenew = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoRenew", ID: &iAutoRenew, Members: &mAutoRenew, Type: smithy.ShapeTypeEnum, Ext: &eUpdateSubscriptionRequest_AutoRenew})
-var sUpdateSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateSubscriptionResponse})
-
-var AssociateDRTLogBucket = &sAssociateDRTLogBucket
-
-var AssociateDRTRole = &sAssociateDRTRole
-
-var AssociateHealthCheck = &sAssociateHealthCheck
-
-var AssociateProactiveEngagementDetails = &sAssociateProactiveEngagementDetails
-
-var CreateProtection = &sCreateProtection
-
-var CreateProtectionGroup = &sCreateProtectionGroup
-
-var CreateSubscription = &sCreateSubscription
-
-var DeleteProtection = &sDeleteProtection
-
-var DeleteProtectionGroup = &sDeleteProtectionGroup
-
-var DeleteSubscription = &sDeleteSubscription
-
-var DescribeAttack = &sDescribeAttack
-
-var DescribeAttackStatistics = &sDescribeAttackStatistics
-
-var DescribeDRTAccess = &sDescribeDRTAccess
-
-var DescribeEmergencyContactSettings = &sDescribeEmergencyContactSettings
-
-var DescribeProtection = &sDescribeProtection
-
-var DescribeProtectionGroup = &sDescribeProtectionGroup
-
-var DescribeSubscription = &sDescribeSubscription
-
-var DisableApplicationLayerAutomaticResponse = &sDisableApplicationLayerAutomaticResponse
-
-var DisableProactiveEngagement = &sDisableProactiveEngagement
-
-var DisassociateDRTLogBucket = &sDisassociateDRTLogBucket
-
-var DisassociateDRTRole = &sDisassociateDRTRole
-
-var DisassociateHealthCheck = &sDisassociateHealthCheck
-
-var EnableApplicationLayerAutomaticResponse = &sEnableApplicationLayerAutomaticResponse
-
-var EnableProactiveEngagement = &sEnableProactiveEngagement
-
-var GetSubscriptionState = &sGetSubscriptionState
-
-var ListAttacks = &sListAttacks
-
-var ListProtectionGroups = &sListProtectionGroups
-
-var ListProtections = &sListProtections
-
-var ListResourcesInProtectionGroup = &sListResourcesInProtectionGroup
-
-var ListTagsForResource = &sListTagsForResource
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateApplicationLayerAutomaticResponse = &sUpdateApplicationLayerAutomaticResponse
-
-var UpdateEmergencyContactSettings = &sUpdateEmergencyContactSettings
-
-var UpdateProtectionGroup = &sUpdateProtectionGroup
-
-var UpdateSubscription = &sUpdateSubscription
-
-var _AWSShield_20160616 = &s_AWSShield_20160616
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var AccessDeniedForDependencyException = &sAccessDeniedForDependencyException
-var AccessDeniedForDependencyException_message = &sAccessDeniedForDependencyException_message
-
-var ApplicationLayerAutomaticResponseConfiguration = &sApplicationLayerAutomaticResponseConfiguration
-var ApplicationLayerAutomaticResponseConfiguration_Status = &sApplicationLayerAutomaticResponseConfiguration_Status
-var ApplicationLayerAutomaticResponseConfiguration_Action = &sApplicationLayerAutomaticResponseConfiguration_Action
-
-var ApplicationLayerAutomaticResponseStatus = &sApplicationLayerAutomaticResponseStatus
-var ApplicationLayerAutomaticResponseStatus_ENABLED = &sApplicationLayerAutomaticResponseStatus_ENABLED
-var ApplicationLayerAutomaticResponseStatus_DISABLED = &sApplicationLayerAutomaticResponseStatus_DISABLED
-
-var AttackDetail = &sAttackDetail
-var AttackDetail_AttackId = &sAttackDetail_AttackId
-var AttackDetail_ResourceArn = &sAttackDetail_ResourceArn
-var AttackDetail_SubResources = &sAttackDetail_SubResources
-var AttackDetail_StartTime = &sAttackDetail_StartTime
-var AttackDetail_EndTime = &sAttackDetail_EndTime
-var AttackDetail_AttackCounters = &sAttackDetail_AttackCounters
-var AttackDetail_AttackProperties = &sAttackDetail_AttackProperties
-var AttackDetail_Mitigations = &sAttackDetail_Mitigations
-
-var _AttackId = &s_AttackId
-
-var AttackLayer = &sAttackLayer
-var AttackLayer_NETWORK = &sAttackLayer_NETWORK
-var AttackLayer_APPLICATION = &sAttackLayer_APPLICATION
-
-var _AttackProperties = &s_AttackProperties
-var _AttackProperties_member = &s_AttackProperties_member
-
-var AttackProperty = &sAttackProperty
-var AttackProperty_AttackLayer = &sAttackProperty_AttackLayer
-var AttackProperty_AttackPropertyIdentifier = &sAttackProperty_AttackPropertyIdentifier
-var AttackProperty_TopContributors = &sAttackProperty_TopContributors
-var AttackProperty_Unit = &sAttackProperty_Unit
-var AttackProperty_Total = &sAttackProperty_Total
-
-var AttackPropertyIdentifier = &sAttackPropertyIdentifier
-var AttackPropertyIdentifier_DESTINATION_URL = &sAttackPropertyIdentifier_DESTINATION_URL
-var AttackPropertyIdentifier_REFERRER = &sAttackPropertyIdentifier_REFERRER
-var AttackPropertyIdentifier_SOURCE_ASN = &sAttackPropertyIdentifier_SOURCE_ASN
-var AttackPropertyIdentifier_SOURCE_COUNTRY = &sAttackPropertyIdentifier_SOURCE_COUNTRY
-var AttackPropertyIdentifier_SOURCE_IP_ADDRESS = &sAttackPropertyIdentifier_SOURCE_IP_ADDRESS
-var AttackPropertyIdentifier_SOURCE_USER_AGENT = &sAttackPropertyIdentifier_SOURCE_USER_AGENT
-var AttackPropertyIdentifier_WORDPRESS_PINGBACK_REFLECTOR = &sAttackPropertyIdentifier_WORDPRESS_PINGBACK_REFLECTOR
-var AttackPropertyIdentifier_WORDPRESS_PINGBACK_SOURCE = &sAttackPropertyIdentifier_WORDPRESS_PINGBACK_SOURCE
-
-var AttackStatisticsDataItem = &sAttackStatisticsDataItem
-var AttackStatisticsDataItem_AttackVolume = &sAttackStatisticsDataItem_AttackVolume
-var AttackStatisticsDataItem_AttackCount = &sAttackStatisticsDataItem_AttackCount
-
-var _AttackStatisticsDataList = &s_AttackStatisticsDataList
-var _AttackStatisticsDataList_member = &s_AttackStatisticsDataList_member
-
-var _AttackSummaries = &s_AttackSummaries
-var _AttackSummaries_member = &s_AttackSummaries_member
-
-var AttackSummary = &sAttackSummary
-var AttackSummary_AttackId = &sAttackSummary_AttackId
-var AttackSummary_ResourceArn = &sAttackSummary_ResourceArn
-var AttackSummary_StartTime = &sAttackSummary_StartTime
-var AttackSummary_EndTime = &sAttackSummary_EndTime
-var AttackSummary_AttackVectors = &sAttackSummary_AttackVectors
-
-var _AttackTimestamp = &s_AttackTimestamp
-
-var AttackVectorDescription = &sAttackVectorDescription
-var AttackVectorDescription_VectorType = &sAttackVectorDescription_VectorType
-
-var _AttackVectorDescriptionList = &s_AttackVectorDescriptionList
-var _AttackVectorDescriptionList_member = &s_AttackVectorDescriptionList_member
-
-var AttackVolume = &sAttackVolume
-var AttackVolume_BitsPerSecond = &sAttackVolume_BitsPerSecond
-var AttackVolume_PacketsPerSecond = &sAttackVolume_PacketsPerSecond
-var AttackVolume_RequestsPerSecond = &sAttackVolume_RequestsPerSecond
-
-var AttackVolumeStatistics = &sAttackVolumeStatistics
-var AttackVolumeStatistics_Max = &sAttackVolumeStatistics_Max
-
-var AutoRenew = &sAutoRenew
-var AutoRenew_ENABLED = &sAutoRenew_ENABLED
-var AutoRenew_DISABLED = &sAutoRenew_DISABLED
-
-var BlockAction = &sBlockAction
-
-var _ContactNotes = &s_ContactNotes
-
-var Contributor = &sContributor
-var Contributor_Name = &sContributor_Name
-var Contributor_Value = &sContributor_Value
-
-var CountAction = &sCountAction
-
-var _Double = &s_Double
-
-var _DurationInSeconds = &s_DurationInSeconds
-
-var _EmailAddress = &s_EmailAddress
-
-var EmergencyContact = &sEmergencyContact
-var EmergencyContact_EmailAddress = &sEmergencyContact_EmailAddress
-var EmergencyContact_PhoneNumber = &sEmergencyContact_PhoneNumber
-var EmergencyContact_ContactNotes = &sEmergencyContact_ContactNotes
-
-var _EmergencyContactList = &s_EmergencyContactList
-var _EmergencyContactList_member = &s_EmergencyContactList_member
-
-var _errorMessage = &s_errorMessage
-
-var _HealthCheckArn = &s_HealthCheckArn
-
-var _HealthCheckId = &s_HealthCheckId
-
-var _HealthCheckIds = &s_HealthCheckIds
-var _HealthCheckIds_member = &s_HealthCheckIds_member
-
-var InclusionProtectionFilters = &sInclusionProtectionFilters
-var InclusionProtectionFilters_ResourceArns = &sInclusionProtectionFilters_ResourceArns
-var InclusionProtectionFilters_ProtectionNames = &sInclusionProtectionFilters_ProtectionNames
-var InclusionProtectionFilters_ResourceTypes = &sInclusionProtectionFilters_ResourceTypes
-
-var InclusionProtectionGroupFilters = &sInclusionProtectionGroupFilters
-var InclusionProtectionGroupFilters_ProtectionGroupIds = &sInclusionProtectionGroupFilters_ProtectionGroupIds
-var InclusionProtectionGroupFilters_Patterns = &sInclusionProtectionGroupFilters_Patterns
-var InclusionProtectionGroupFilters_ResourceTypes = &sInclusionProtectionGroupFilters_ResourceTypes
-var InclusionProtectionGroupFilters_Aggregations = &sInclusionProtectionGroupFilters_Aggregations
-
-var _Integer = &s_Integer
-
-var InternalErrorException = &sInternalErrorException
-var InternalErrorException_message = &sInternalErrorException_message
-
-var InvalidOperationException = &sInvalidOperationException
-var InvalidOperationException_message = &sInvalidOperationException_message
-
-var InvalidPaginationTokenException = &sInvalidPaginationTokenException
-var InvalidPaginationTokenException_message = &sInvalidPaginationTokenException_message
-
-var InvalidParameterException = &sInvalidParameterException
-var InvalidParameterException_message = &sInvalidParameterException_message
-var InvalidParameterException_reason = &sInvalidParameterException_reason
-var InvalidParameterException_fields = &sInvalidParameterException_fields
-
-var InvalidResourceException = &sInvalidResourceException
-var InvalidResourceException_message = &sInvalidResourceException_message
-
-var Limit = &sLimit
-var Limit_Type = &sLimit_Type
-var Limit_Max = &sLimit_Max
-
-var _LimitNumber = &s_LimitNumber
-
-var _Limits = &s_Limits
-var _Limits_member = &s_Limits_member
-
-var LimitsExceededException = &sLimitsExceededException
-var LimitsExceededException_message = &sLimitsExceededException_message
-var LimitsExceededException_Type = &sLimitsExceededException_Type
-var LimitsExceededException_Limit = &sLimitsExceededException_Limit
-
-var _LimitType = &s_LimitType
-
-var LockedSubscriptionException = &sLockedSubscriptionException
-var LockedSubscriptionException_message = &sLockedSubscriptionException_message
-
-var _LogBucket = &s_LogBucket
-
-var _LogBucketList = &s_LogBucketList
-var _LogBucketList_member = &s_LogBucketList_member
-
-var _Long = &s_Long
-
-var _MaxResults = &s_MaxResults
-
-var Mitigation = &sMitigation
-var Mitigation_MitigationName = &sMitigation_MitigationName
-
-var _MitigationList = &s_MitigationList
-var _MitigationList_member = &s_MitigationList_member
-
-var NoAssociatedRoleException = &sNoAssociatedRoleException
-var NoAssociatedRoleException_message = &sNoAssociatedRoleException_message
-
-var OptimisticLockException = &sOptimisticLockException
-var OptimisticLockException_message = &sOptimisticLockException_message
-
-var _PhoneNumber = &s_PhoneNumber
-
-var ProactiveEngagementStatus = &sProactiveEngagementStatus
-var ProactiveEngagementStatus_ENABLED = &sProactiveEngagementStatus_ENABLED
-var ProactiveEngagementStatus_DISABLED = &sProactiveEngagementStatus_DISABLED
-var ProactiveEngagementStatus_PENDING = &sProactiveEngagementStatus_PENDING
-
-var ProtectedResourceType = &sProtectedResourceType
-var ProtectedResourceType_CLOUDFRONT_DISTRIBUTION = &sProtectedResourceType_CLOUDFRONT_DISTRIBUTION
-var ProtectedResourceType_ROUTE_53_HOSTED_ZONE = &sProtectedResourceType_ROUTE_53_HOSTED_ZONE
-var ProtectedResourceType_ELASTIC_IP_ALLOCATION = &sProtectedResourceType_ELASTIC_IP_ALLOCATION
-var ProtectedResourceType_CLASSIC_LOAD_BALANCER = &sProtectedResourceType_CLASSIC_LOAD_BALANCER
-var ProtectedResourceType_APPLICATION_LOAD_BALANCER = &sProtectedResourceType_APPLICATION_LOAD_BALANCER
-var ProtectedResourceType_GLOBAL_ACCELERATOR = &sProtectedResourceType_GLOBAL_ACCELERATOR
-
-var _ProtectedResourceTypeFilters = &s_ProtectedResourceTypeFilters
-var _ProtectedResourceTypeFilters_member = &s_ProtectedResourceTypeFilters_member
-
-var Protection = &sProtection
-var Protection_Id = &sProtection_Id
-var Protection_Name = &sProtection_Name
-var Protection_ResourceArn = &sProtection_ResourceArn
-var Protection_HealthCheckIds = &sProtection_HealthCheckIds
-var Protection_ProtectionArn = &sProtection_ProtectionArn
-var Protection_ApplicationLayerAutomaticResponseConfiguration = &sProtection_ApplicationLayerAutomaticResponseConfiguration
-
-var ProtectionGroup = &sProtectionGroup
-var ProtectionGroup_ProtectionGroupId = &sProtectionGroup_ProtectionGroupId
-var ProtectionGroup_Aggregation = &sProtectionGroup_Aggregation
-var ProtectionGroup_Pattern = &sProtectionGroup_Pattern
-var ProtectionGroup_ResourceType = &sProtectionGroup_ResourceType
-var ProtectionGroup_Members = &sProtectionGroup_Members
-var ProtectionGroup_ProtectionGroupArn = &sProtectionGroup_ProtectionGroupArn
-
-var ProtectionGroupAggregation = &sProtectionGroupAggregation
-var ProtectionGroupAggregation_SUM = &sProtectionGroupAggregation_SUM
-var ProtectionGroupAggregation_MEAN = &sProtectionGroupAggregation_MEAN
-var ProtectionGroupAggregation_MAX = &sProtectionGroupAggregation_MAX
-
-var _ProtectionGroupAggregationFilters = &s_ProtectionGroupAggregationFilters
-var _ProtectionGroupAggregationFilters_member = &s_ProtectionGroupAggregationFilters_member
-
-var ProtectionGroupArbitraryPatternLimits = &sProtectionGroupArbitraryPatternLimits
-var ProtectionGroupArbitraryPatternLimits_MaxMembers = &sProtectionGroupArbitraryPatternLimits_MaxMembers
-
-var _ProtectionGroupId = &s_ProtectionGroupId
-
-var _ProtectionGroupIdFilters = &s_ProtectionGroupIdFilters
-var _ProtectionGroupIdFilters_member = &s_ProtectionGroupIdFilters_member
-
-var ProtectionGroupLimits = &sProtectionGroupLimits
-var ProtectionGroupLimits_MaxProtectionGroups = &sProtectionGroupLimits_MaxProtectionGroups
-var ProtectionGroupLimits_PatternTypeLimits = &sProtectionGroupLimits_PatternTypeLimits
-
-var _ProtectionGroupMembers = &s_ProtectionGroupMembers
-var _ProtectionGroupMembers_member = &s_ProtectionGroupMembers_member
-
-var ProtectionGroupPattern = &sProtectionGroupPattern
-var ProtectionGroupPattern_ALL = &sProtectionGroupPattern_ALL
-var ProtectionGroupPattern_ARBITRARY = &sProtectionGroupPattern_ARBITRARY
-var ProtectionGroupPattern_BY_RESOURCE_TYPE = &sProtectionGroupPattern_BY_RESOURCE_TYPE
-
-var _ProtectionGroupPatternFilters = &s_ProtectionGroupPatternFilters
-var _ProtectionGroupPatternFilters_member = &s_ProtectionGroupPatternFilters_member
-
-var ProtectionGroupPatternTypeLimits = &sProtectionGroupPatternTypeLimits
-var ProtectionGroupPatternTypeLimits_ArbitraryPatternLimits = &sProtectionGroupPatternTypeLimits_ArbitraryPatternLimits
-
-var _ProtectionGroups = &s_ProtectionGroups
-var _ProtectionGroups_member = &s_ProtectionGroups_member
-
-var _ProtectionId = &s_ProtectionId
-
-var ProtectionLimits = &sProtectionLimits
-var ProtectionLimits_ProtectedResourceTypeLimits = &sProtectionLimits_ProtectedResourceTypeLimits
-
-var _ProtectionName = &s_ProtectionName
-
-var _ProtectionNameFilters = &s_ProtectionNameFilters
-var _ProtectionNameFilters_member = &s_ProtectionNameFilters_member
-
-var _Protections = &s_Protections
-var _Protections_member = &s_Protections_member
-
-var ResourceAlreadyExistsException = &sResourceAlreadyExistsException
-var ResourceAlreadyExistsException_message = &sResourceAlreadyExistsException_message
-var ResourceAlreadyExistsException_resourceType = &sResourceAlreadyExistsException_resourceType
-
-var _ResourceArn = &s_ResourceArn
-
-var _ResourceArnFilterList = &s_ResourceArnFilterList
-var _ResourceArnFilterList_member = &s_ResourceArnFilterList_member
-
-var _ResourceArnFilters = &s_ResourceArnFilters
-var _ResourceArnFilters_member = &s_ResourceArnFilters_member
-
-var _ResourceArnList = &s_ResourceArnList
-var _ResourceArnList_member = &s_ResourceArnList_member
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var ResponseAction = &sResponseAction
-var ResponseAction_Block = &sResponseAction_Block
-var ResponseAction_Count = &sResponseAction_Count
-
-var _RoleArn = &s_RoleArn
-
-var _String = &s_String
-
-var SubResourceSummary = &sSubResourceSummary
-var SubResourceSummary_Type = &sSubResourceSummary_Type
-var SubResourceSummary_Id = &sSubResourceSummary_Id
-var SubResourceSummary_AttackVectors = &sSubResourceSummary_AttackVectors
-var SubResourceSummary_Counters = &sSubResourceSummary_Counters
-
-var _SubResourceSummaryList = &s_SubResourceSummaryList
-var _SubResourceSummaryList_member = &s_SubResourceSummaryList_member
-
-var SubResourceType = &sSubResourceType
-var SubResourceType_IP = &sSubResourceType_IP
-var SubResourceType_URL = &sSubResourceType_URL
-
-var Subscription = &sSubscription
-var Subscription_StartTime = &sSubscription_StartTime
-var Subscription_EndTime = &sSubscription_EndTime
-var Subscription_TimeCommitmentInSeconds = &sSubscription_TimeCommitmentInSeconds
-var Subscription_AutoRenew = &sSubscription_AutoRenew
-var Subscription_Limits = &sSubscription_Limits
-var Subscription_ProactiveEngagementStatus = &sSubscription_ProactiveEngagementStatus
-var Subscription_SubscriptionLimits = &sSubscription_SubscriptionLimits
-var Subscription_SubscriptionArn = &sSubscription_SubscriptionArn
-
-var SubscriptionLimits = &sSubscriptionLimits
-var SubscriptionLimits_ProtectionLimits = &sSubscriptionLimits_ProtectionLimits
-var SubscriptionLimits_ProtectionGroupLimits = &sSubscriptionLimits_ProtectionGroupLimits
-
-var SubscriptionState = &sSubscriptionState
-var SubscriptionState_ACTIVE = &sSubscriptionState_ACTIVE
-var SubscriptionState_INACTIVE = &sSubscriptionState_INACTIVE
-
-var SummarizedAttackVector = &sSummarizedAttackVector
-var SummarizedAttackVector_VectorType = &sSummarizedAttackVector_VectorType
-var SummarizedAttackVector_VectorCounters = &sSummarizedAttackVector_VectorCounters
-
-var _SummarizedAttackVectorList = &s_SummarizedAttackVectorList
-var _SummarizedAttackVectorList_member = &s_SummarizedAttackVectorList_member
-
-var SummarizedCounter = &sSummarizedCounter
-var SummarizedCounter_Name = &sSummarizedCounter_Name
-var SummarizedCounter_Max = &sSummarizedCounter_Max
-var SummarizedCounter_Average = &sSummarizedCounter_Average
-var SummarizedCounter_Sum = &sSummarizedCounter_Sum
-var SummarizedCounter_N = &sSummarizedCounter_N
-var SummarizedCounter_Unit = &sSummarizedCounter_Unit
-
-var _SummarizedCounterList = &s_SummarizedCounterList
-var _SummarizedCounterList_member = &s_SummarizedCounterList_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var TimeRange = &sTimeRange
-var TimeRange_FromInclusive = &sTimeRange_FromInclusive
-var TimeRange_ToExclusive = &sTimeRange_ToExclusive
-
-var _Timestamp = &s_Timestamp
-
-var _Token = &s_Token
-
-var _TopContributors = &s_TopContributors
-var _TopContributors_member = &s_TopContributors_member
-
-var Unit = &sUnit
-var Unit_BITS = &sUnit_BITS
-var Unit_BYTES = &sUnit_BYTES
-var Unit_PACKETS = &sUnit_PACKETS
-var Unit_REQUESTS = &sUnit_REQUESTS
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var ValidationExceptionReason = &sValidationExceptionReason
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
-var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
-
-var AssociateDRTLogBucketRequest = &sAssociateDRTLogBucketRequest
-var AssociateDRTLogBucketRequest_LogBucket = &sAssociateDRTLogBucketRequest_LogBucket
-
-var AssociateDRTLogBucketResponse = &sAssociateDRTLogBucketResponse
-
-var AssociateDRTRoleRequest = &sAssociateDRTRoleRequest
-var AssociateDRTRoleRequest_RoleArn = &sAssociateDRTRoleRequest_RoleArn
-
-var AssociateDRTRoleResponse = &sAssociateDRTRoleResponse
-
-var AssociateHealthCheckRequest = &sAssociateHealthCheckRequest
-var AssociateHealthCheckRequest_ProtectionId = &sAssociateHealthCheckRequest_ProtectionId
-var AssociateHealthCheckRequest_HealthCheckArn = &sAssociateHealthCheckRequest_HealthCheckArn
-
-var AssociateHealthCheckResponse = &sAssociateHealthCheckResponse
-
-var AssociateProactiveEngagementDetailsRequest = &sAssociateProactiveEngagementDetailsRequest
-var AssociateProactiveEngagementDetailsRequest_EmergencyContactList = &sAssociateProactiveEngagementDetailsRequest_EmergencyContactList
-
-var AssociateProactiveEngagementDetailsResponse = &sAssociateProactiveEngagementDetailsResponse
-
-var CreateProtectionGroupRequest = &sCreateProtectionGroupRequest
-var CreateProtectionGroupRequest_ProtectionGroupId = &sCreateProtectionGroupRequest_ProtectionGroupId
-var CreateProtectionGroupRequest_Aggregation = &sCreateProtectionGroupRequest_Aggregation
-var CreateProtectionGroupRequest_Pattern = &sCreateProtectionGroupRequest_Pattern
-var CreateProtectionGroupRequest_ResourceType = &sCreateProtectionGroupRequest_ResourceType
-var CreateProtectionGroupRequest_Members = &sCreateProtectionGroupRequest_Members
-var CreateProtectionGroupRequest_Tags = &sCreateProtectionGroupRequest_Tags
-
-var CreateProtectionGroupResponse = &sCreateProtectionGroupResponse
-
-var CreateProtectionRequest = &sCreateProtectionRequest
-var CreateProtectionRequest_Name = &sCreateProtectionRequest_Name
-var CreateProtectionRequest_ResourceArn = &sCreateProtectionRequest_ResourceArn
-var CreateProtectionRequest_Tags = &sCreateProtectionRequest_Tags
-
-var CreateProtectionResponse = &sCreateProtectionResponse
-var CreateProtectionResponse_ProtectionId = &sCreateProtectionResponse_ProtectionId
-
-var CreateSubscriptionRequest = &sCreateSubscriptionRequest
-
-var CreateSubscriptionResponse = &sCreateSubscriptionResponse
-
-var DeleteProtectionGroupRequest = &sDeleteProtectionGroupRequest
-var DeleteProtectionGroupRequest_ProtectionGroupId = &sDeleteProtectionGroupRequest_ProtectionGroupId
-
-var DeleteProtectionGroupResponse = &sDeleteProtectionGroupResponse
-
-var DeleteProtectionRequest = &sDeleteProtectionRequest
-var DeleteProtectionRequest_ProtectionId = &sDeleteProtectionRequest_ProtectionId
-
-var DeleteProtectionResponse = &sDeleteProtectionResponse
-
-var DeleteSubscriptionRequest = &sDeleteSubscriptionRequest
-
-var DeleteSubscriptionResponse = &sDeleteSubscriptionResponse
-
-var DescribeAttackRequest = &sDescribeAttackRequest
-var DescribeAttackRequest_AttackId = &sDescribeAttackRequest_AttackId
-
-var DescribeAttackResponse = &sDescribeAttackResponse
-var DescribeAttackResponse_Attack = &sDescribeAttackResponse_Attack
-
-var DescribeAttackStatisticsRequest = &sDescribeAttackStatisticsRequest
-
-var DescribeAttackStatisticsResponse = &sDescribeAttackStatisticsResponse
-var DescribeAttackStatisticsResponse_TimeRange = &sDescribeAttackStatisticsResponse_TimeRange
-var DescribeAttackStatisticsResponse_DataItems = &sDescribeAttackStatisticsResponse_DataItems
-
-var DescribeDRTAccessRequest = &sDescribeDRTAccessRequest
-
-var DescribeDRTAccessResponse = &sDescribeDRTAccessResponse
-var DescribeDRTAccessResponse_RoleArn = &sDescribeDRTAccessResponse_RoleArn
-var DescribeDRTAccessResponse_LogBucketList = &sDescribeDRTAccessResponse_LogBucketList
-
-var DescribeEmergencyContactSettingsRequest = &sDescribeEmergencyContactSettingsRequest
-
-var DescribeEmergencyContactSettingsResponse = &sDescribeEmergencyContactSettingsResponse
-var DescribeEmergencyContactSettingsResponse_EmergencyContactList = &sDescribeEmergencyContactSettingsResponse_EmergencyContactList
-
-var DescribeProtectionGroupRequest = &sDescribeProtectionGroupRequest
-var DescribeProtectionGroupRequest_ProtectionGroupId = &sDescribeProtectionGroupRequest_ProtectionGroupId
-
-var DescribeProtectionGroupResponse = &sDescribeProtectionGroupResponse
-var DescribeProtectionGroupResponse_ProtectionGroup = &sDescribeProtectionGroupResponse_ProtectionGroup
-
-var DescribeProtectionRequest = &sDescribeProtectionRequest
-var DescribeProtectionRequest_ProtectionId = &sDescribeProtectionRequest_ProtectionId
-var DescribeProtectionRequest_ResourceArn = &sDescribeProtectionRequest_ResourceArn
-
-var DescribeProtectionResponse = &sDescribeProtectionResponse
-var DescribeProtectionResponse_Protection = &sDescribeProtectionResponse_Protection
-
-var DescribeSubscriptionRequest = &sDescribeSubscriptionRequest
-
-var DescribeSubscriptionResponse = &sDescribeSubscriptionResponse
-var DescribeSubscriptionResponse_Subscription = &sDescribeSubscriptionResponse_Subscription
-
-var DisableApplicationLayerAutomaticResponseRequest = &sDisableApplicationLayerAutomaticResponseRequest
-var DisableApplicationLayerAutomaticResponseRequest_ResourceArn = &sDisableApplicationLayerAutomaticResponseRequest_ResourceArn
-
-var DisableApplicationLayerAutomaticResponseResponse = &sDisableApplicationLayerAutomaticResponseResponse
-
-var DisableProactiveEngagementRequest = &sDisableProactiveEngagementRequest
-
-var DisableProactiveEngagementResponse = &sDisableProactiveEngagementResponse
-
-var DisassociateDRTLogBucketRequest = &sDisassociateDRTLogBucketRequest
-var DisassociateDRTLogBucketRequest_LogBucket = &sDisassociateDRTLogBucketRequest_LogBucket
-
-var DisassociateDRTLogBucketResponse = &sDisassociateDRTLogBucketResponse
-
-var DisassociateDRTRoleRequest = &sDisassociateDRTRoleRequest
-
-var DisassociateDRTRoleResponse = &sDisassociateDRTRoleResponse
-
-var DisassociateHealthCheckRequest = &sDisassociateHealthCheckRequest
-var DisassociateHealthCheckRequest_ProtectionId = &sDisassociateHealthCheckRequest_ProtectionId
-var DisassociateHealthCheckRequest_HealthCheckArn = &sDisassociateHealthCheckRequest_HealthCheckArn
-
-var DisassociateHealthCheckResponse = &sDisassociateHealthCheckResponse
-
-var EnableApplicationLayerAutomaticResponseRequest = &sEnableApplicationLayerAutomaticResponseRequest
-var EnableApplicationLayerAutomaticResponseRequest_ResourceArn = &sEnableApplicationLayerAutomaticResponseRequest_ResourceArn
-var EnableApplicationLayerAutomaticResponseRequest_Action = &sEnableApplicationLayerAutomaticResponseRequest_Action
-
-var EnableApplicationLayerAutomaticResponseResponse = &sEnableApplicationLayerAutomaticResponseResponse
-
-var EnableProactiveEngagementRequest = &sEnableProactiveEngagementRequest
-
-var EnableProactiveEngagementResponse = &sEnableProactiveEngagementResponse
-
-var GetSubscriptionStateRequest = &sGetSubscriptionStateRequest
-
-var GetSubscriptionStateResponse = &sGetSubscriptionStateResponse
-var GetSubscriptionStateResponse_SubscriptionState = &sGetSubscriptionStateResponse_SubscriptionState
-
-var ListAttacksRequest = &sListAttacksRequest
-var ListAttacksRequest_ResourceArns = &sListAttacksRequest_ResourceArns
-var ListAttacksRequest_StartTime = &sListAttacksRequest_StartTime
-var ListAttacksRequest_EndTime = &sListAttacksRequest_EndTime
-var ListAttacksRequest_NextToken = &sListAttacksRequest_NextToken
-var ListAttacksRequest_MaxResults = &sListAttacksRequest_MaxResults
-
-var ListAttacksResponse = &sListAttacksResponse
-var ListAttacksResponse_AttackSummaries = &sListAttacksResponse_AttackSummaries
-var ListAttacksResponse_NextToken = &sListAttacksResponse_NextToken
-
-var ListProtectionGroupsRequest = &sListProtectionGroupsRequest
-var ListProtectionGroupsRequest_NextToken = &sListProtectionGroupsRequest_NextToken
-var ListProtectionGroupsRequest_MaxResults = &sListProtectionGroupsRequest_MaxResults
-var ListProtectionGroupsRequest_InclusionFilters = &sListProtectionGroupsRequest_InclusionFilters
-
-var ListProtectionGroupsResponse = &sListProtectionGroupsResponse
-var ListProtectionGroupsResponse_ProtectionGroups = &sListProtectionGroupsResponse_ProtectionGroups
-var ListProtectionGroupsResponse_NextToken = &sListProtectionGroupsResponse_NextToken
-
-var ListProtectionsRequest = &sListProtectionsRequest
-var ListProtectionsRequest_NextToken = &sListProtectionsRequest_NextToken
-var ListProtectionsRequest_MaxResults = &sListProtectionsRequest_MaxResults
-var ListProtectionsRequest_InclusionFilters = &sListProtectionsRequest_InclusionFilters
-
-var ListProtectionsResponse = &sListProtectionsResponse
-var ListProtectionsResponse_Protections = &sListProtectionsResponse_Protections
-var ListProtectionsResponse_NextToken = &sListProtectionsResponse_NextToken
-
-var ListResourcesInProtectionGroupRequest = &sListResourcesInProtectionGroupRequest
-var ListResourcesInProtectionGroupRequest_ProtectionGroupId = &sListResourcesInProtectionGroupRequest_ProtectionGroupId
-var ListResourcesInProtectionGroupRequest_NextToken = &sListResourcesInProtectionGroupRequest_NextToken
-var ListResourcesInProtectionGroupRequest_MaxResults = &sListResourcesInProtectionGroupRequest_MaxResults
-
-var ListResourcesInProtectionGroupResponse = &sListResourcesInProtectionGroupResponse
-var ListResourcesInProtectionGroupResponse_ResourceArns = &sListResourcesInProtectionGroupResponse_ResourceArns
-var ListResourcesInProtectionGroupResponse_NextToken = &sListResourcesInProtectionGroupResponse_NextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceARN = &sListTagsForResourceRequest_ResourceARN
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceARN = &sTagResourceRequest_ResourceARN
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceARN = &sUntagResourceRequest_ResourceARN
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateApplicationLayerAutomaticResponseRequest = &sUpdateApplicationLayerAutomaticResponseRequest
-var UpdateApplicationLayerAutomaticResponseRequest_ResourceArn = &sUpdateApplicationLayerAutomaticResponseRequest_ResourceArn
-var UpdateApplicationLayerAutomaticResponseRequest_Action = &sUpdateApplicationLayerAutomaticResponseRequest_Action
-
-var UpdateApplicationLayerAutomaticResponseResponse = &sUpdateApplicationLayerAutomaticResponseResponse
-
-var UpdateEmergencyContactSettingsRequest = &sUpdateEmergencyContactSettingsRequest
-var UpdateEmergencyContactSettingsRequest_EmergencyContactList = &sUpdateEmergencyContactSettingsRequest_EmergencyContactList
-
-var UpdateEmergencyContactSettingsResponse = &sUpdateEmergencyContactSettingsResponse
-
-var UpdateProtectionGroupRequest = &sUpdateProtectionGroupRequest
-var UpdateProtectionGroupRequest_ProtectionGroupId = &sUpdateProtectionGroupRequest_ProtectionGroupId
-var UpdateProtectionGroupRequest_Aggregation = &sUpdateProtectionGroupRequest_Aggregation
-var UpdateProtectionGroupRequest_Pattern = &sUpdateProtectionGroupRequest_Pattern
-var UpdateProtectionGroupRequest_ResourceType = &sUpdateProtectionGroupRequest_ResourceType
-var UpdateProtectionGroupRequest_Members = &sUpdateProtectionGroupRequest_Members
-
-var UpdateProtectionGroupResponse = &sUpdateProtectionGroupResponse
-
-var UpdateSubscriptionRequest = &sUpdateSubscriptionRequest
-var UpdateSubscriptionRequest_AutoRenew = &sUpdateSubscriptionRequest_AutoRenew
-
-var UpdateSubscriptionResponse = &sUpdateSubscriptionResponse
-
-var AWSShield_20160616 = &smithy.ServiceSchema{Schema: &s_AWSShield_20160616, Version: "2016-06-02"}
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var ewpoP,
+	eXJMA,
+	en41N,
+	ey6sR,
+	eivex,
+	eMjoX,
+	eD0Fn,
+	ebkNu,
+	eQJkn,
+	eYDQv,
+	e8JJT,
+	eswEv,
+	eTDyT,
+	esVGv,
+	eGnrb,
+	eXaNy,
+	eZbb7,
+	ehtfR,
+	eHgAs,
+	ej7QE,
+	eKCzh,
+	eCkVx,
+	e07Je,
+	ep2et,
+	evkxr,
+	egMpG,
+	e9KQb,
+	e5FFY,
+	em0Ru,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	efuKI,
+	eAPFB,
+	e0OmB,
+	ezgfZ,
+	eoNVJ,
+	erhKV, eeVOu,
+	eHPHl, eVJ8k,
+	e26d1, esMBT, erjNA,
+	ekO4C, eWhue, eSBdW,
+	ei4gJ, e94CP, eG0G8, e7raq, ejhfu, eIH2G, eaAQR, e3YVG, e5B46,
+	eXjcI,
+	e8e5W, ewZdM, eAOly,
+	el67j, eAVD2,
+	ezMnZ, eqq7w, eCdtq, ezS9l, evnBQ, eWam7,
+	ePPeY, eSPZP, ekF1R, efUgv, eKn4i, eBd6w, etoyc, e0AUU, e9SMG,
+	eKb0V, ewYBO, ef2Ty,
+	eXTXL, e0aLk,
+	eL6G9, eypt9,
+	ebzaF, eLXt9, e5qqS, eNanK, ePDbd, epfQ9,
+	eM0PU,
+	e1mkX, eQPlP,
+	epg4F, eFjCE,
+	e1b19, eqLGI, eSqoN, ekA57,
+	eJ9eU, ePIxk,
+	eADoU, esSzB, eDJ1P,
+	eWJpU,
+	eUq4Q,
+	etzfr, ejSNt, ehvUL,
+	en14Q,
+	ey7ad,
+	e1FaQ,
+	ejfig,
+	ecJhG, eepUS, eGnem, eNObp,
+	erHuf, enwrh,
+	elIeI,
+	eFu1k,
+	eRoq0,
+	eMOSh, eOVmb,
+	eNNM6, eaqc6, egL8R, eCtdI,
+	eRqym, e5f2J, eaV0l, eKMOu, eAzeb,
+	eaffA,
+	eTIPd, eDNYb,
+	ezGB0, elVxe,
+	ekE7r, ejrKw,
+	eYGNY, e0pch, epDpk, eKols,
+	elper, eny6e,
+	etLOj, eBuuN, edj7q,
+	edqyf,
+	eDWAh, esbjM,
+	ekHGy, exQEP, eWsfL, e8PS6,
+	e8xR9,
+	eYqkD, eXjzT,
+	e1Bk6,
+	ebsYL, exNpI,
+	ehAv0,
+	eXYwW,
+	e1zTY, e9knN,
+	e4Zg7, eNGNo,
+	eE2qj, eTdzi,
+	etdzC, ejYLd,
+	eKrWq,
+	egIKt, e1gqH, eyNM0, ePcMO,
+	edv5s, efzFF, eL9oh, eDxGL, e6Naf, enRrR, eN68j,
+	e3GtA, etobi,
+	eX7YU, eKjHN, einwm, e32Ze, er8L4, etFQc, e2Vbh,
+	eLGLd, eUVGu, exVea, epk6G, eQLbX, eMOHJ, esa4E,
+	eDkPO, eRIMN, efjwF, ejVXq,
+	eilXo, eF7vK,
+	eTO6P, ezS6w,
+	eNgqh,
+	eC7Ec, eKzNZ,
+	e1koQ, eeCVi, el2tF,
+	em1nJ, eX3pB,
+	eR4fT, eHJBN, ezf0K, e0RMy,
+	e4K2h, eCYml,
+	eXfO5, e26Ev,
+	eNWhM, eOSM2,
+	eZMmj,
+	e3OqP, egfdi,
+	eOXYB,
+	eRqAz, elO72,
+	erNVg, eLXoT,
+	emHkZ, ec2lS, e4T7q,
+	eL3Ec,
+	eQC4J, eJebA,
+	ezF7S, eKKKt,
+	e2wrj, el0QT,
+	evunP, ezfzD, eG52Y,
+	e642D, etwqU, eGTiu,
+	eRsV6,
+	eLdlk,
+	eFchZ, e1j7v, etB2Y, e8vpe, eMfhO,
+	eEipO, eauvf,
+	eDGHf, esf9B, eiZhx,
+	eBSvj, eerRk, eIt8l, e3EAO, ejmIO, eeNxE, elm6J, ebYOt, eeo1O,
+	e0kc8, enxxb, eNYTg,
+	eRshT, ex8QX, eUnXc,
+	ebaJb, eHUcw, eyg3U,
+	e3eGa, ejIYs,
+	eYkd5, erATF, eGHvf, ei2GK, ecV8p, edKaV, e9pFW,
+	eW4Bq, eHziN,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eoAhg, eFkgp, ekDXd,
+	enIVj,
+	eu3R1,
+	eHuri, e7E11,
+	e63xF, eshAj, eXcV9, esYdB, eC2iY,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eY0BF, eaUct,
+	e2yNa, eUo7M,
+	etSSV,
+	ejhUZ, eH6HB,
+	eylPM,
+	euraZ, emuBF, ettVe,
+	eCDvW,
+	e9D64, ed6Gs,
+	eO9CS,
+	ey8Qu, eorhB, enXPW, eflBE, e2amt, e2Vh8, eH38L,
+	eRrup,
+	eT8jk, ePVXO, e8sr2, eJvwx,
+	eSOXk, ef3Wk,
+	e5gkm,
+	eDr8S,
+	eULHF, eQwpl,
+	e5HFA,
+	ewt6U, e03Bw,
+	eqPI3,
+	e7wuJ,
+	eMHMn,
+	e7ARm, eaIgx,
+	eRpNe, eJ6gt,
+	e8cPj,
+	eQTLM, e4YFB, e0Dr9,
+	eB741,
+	ep3Ep, eQeau, eatf3,
+	e3VW1,
+	e1u94, exbFu,
+	eNypO, e2NAN,
+	ePNXs, e1xUE,
+	ehBt3, eQ6jr, exo7E,
+	eMl10, eem1H,
+	eJ22z,
+	ev0ar, eQLac,
+	ecK5J, e3Rz5,
+	eqs03,
+	efaG0,
+	ejCI0,
+	egPBC, ebfE9,
+	e6xaV,
+	eXcgJ,
+	esbtt,
+	edaW3, e9u1r, evBLf,
+	e2JfD,
+	e8dvA, ezcDE, eHt6c,
+	eiWDo,
+	e0jsG,
+	eWyuq,
+	el77M,
+	eQcaG, eWVK2,
+	eHIoB, eHiam, eRD7J, enEGh, ejwGW, epP1C,
+	e1Iwe, epN6t, edvPj,
+	eEOOd, eG375, eCAHG, eq4B5,
+	efLd8, exf2o, e9TUs,
+	eCZY0, earHC, eJZ86, eFx9V,
+	enl4J, edkMZ, esSP7,
+	eA1VO, eg8UP, euMdn, eBARV,
+	eKOo1, ew4BF, eJH2R,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	en9t6, eIHUK, etCcn,
+	e9hHQ,
+	eP87e, extam,
+	e8w78,
+	e9zgY, ebn6b, es8H4, epWY7, ecl99, esvyS,
+	e6K4y,
+	ez2er, eHn6n,
+	eMJnl smithy.SchemaExtensions
+
+var iwpoP = n("AssociateDRTLogBucket")
+var iXJMA = n("AssociateDRTRole")
+var in41N = n("AssociateHealthCheck")
+var iy6sR = n("AssociateProactiveEngagementDetails")
+var iivex = n("CreateProtection")
+var iMjoX = n("CreateProtectionGroup")
+var iD0Fn = n("CreateSubscription")
+var ibkNu = n("DeleteProtection")
+var iQJkn = n("DeleteProtectionGroup")
+var iYDQv = n("DeleteSubscription")
+var i8JJT = n("DescribeAttack")
+var iswEv = n("DescribeAttackStatistics")
+var iTDyT = n("DescribeDRTAccess")
+var isVGv = n("DescribeEmergencyContactSettings")
+var iGnrb = n("DescribeProtection")
+var iXaNy = n("DescribeProtectionGroup")
+var iZbb7 = n("DescribeSubscription")
+var ihtfR = n("DisableApplicationLayerAutomaticResponse")
+var iHgAs = n("DisableProactiveEngagement")
+var ij7QE = n("DisassociateDRTLogBucket")
+var iKCzh = n("DisassociateDRTRole")
+var iCkVx = n("DisassociateHealthCheck")
+var i07Je = n("EnableApplicationLayerAutomaticResponse")
+var ip2et = n("EnableProactiveEngagement")
+var ivkxr = n("GetSubscriptionState")
+var igMpG = n("ListAttacks")
+var i9KQb = n("ListProtectionGroups")
+var i5FFY = n("ListProtections")
+var im0Ru = n("ListResourcesInProtectionGroup")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ifuKI = n("UpdateApplicationLayerAutomaticResponse")
+var iAPFB = n("UpdateEmergencyContactSettings")
+var i0OmB = n("UpdateProtectionGroup")
+var izgfZ = n("UpdateSubscription")
+var ioNVJ = n("AWSShield_20160616")
+var irhKV = n("AccessDeniedException")
+var iHPHl = n("AccessDeniedForDependencyException")
+var i26d1 = n("ApplicationLayerAutomaticResponseConfiguration")
+var ikO4C = n("ApplicationLayerAutomaticResponseStatus")
+var ii4gJ = n("AttackDetail")
+var iXjcI = n("AttackId")
+var i8e5W = n("AttackLayer")
+var il67j = n("AttackProperties")
+var izMnZ = n("AttackProperty")
+var iPPeY = n("AttackPropertyIdentifier")
+var iKb0V = n("AttackStatisticsDataItem")
+var iXTXL = n("AttackStatisticsDataList")
+var iL6G9 = n("AttackSummaries")
+var ibzaF = n("AttackSummary")
+var iM0PU = n("AttackTimestamp")
+var i1mkX = n("AttackVectorDescription")
+var ipg4F = n("AttackVectorDescriptionList")
+var i1b19 = n("AttackVolume")
+var iJ9eU = n("AttackVolumeStatistics")
+var iADoU = n("AutoRenew")
+var iWJpU = n("BlockAction")
+var iUq4Q = n("ContactNotes")
+var itzfr = n("Contributor")
+var in14Q = n("CountAction")
+var iy7ad = n("Double")
+var i1FaQ = n("DurationInSeconds")
+var ijfig = n("EmailAddress")
+var icJhG = n("EmergencyContact")
+var irHuf = n("EmergencyContactList")
+var ilIeI = n("errorMessage")
+var iFu1k = n("HealthCheckArn")
+var iRoq0 = n("HealthCheckId")
+var iMOSh = n("HealthCheckIds")
+var iNNM6 = n("InclusionProtectionFilters")
+var iRqym = n("InclusionProtectionGroupFilters")
+var iaffA = n("Integer")
+var iTIPd = n("InternalErrorException")
+var izGB0 = n("InvalidOperationException")
+var ikE7r = n("InvalidPaginationTokenException")
+var iYGNY = n("InvalidParameterException")
+var ilper = n("InvalidResourceException")
+var itLOj = n("Limit")
+var idqyf = n("LimitNumber")
+var iDWAh = n("Limits")
+var ikHGy = n("LimitsExceededException")
+var i8xR9 = n("LimitType")
+var iYqkD = n("LockedSubscriptionException")
+var i1Bk6 = n("LogBucket")
+var ibsYL = n("LogBucketList")
+var ihAv0 = n("Long")
+var iXYwW = n("MaxResults")
+var i1zTY = n("Mitigation")
+var i4Zg7 = n("MitigationList")
+var iE2qj = n("NoAssociatedRoleException")
+var itdzC = n("OptimisticLockException")
+var iKrWq = n("PhoneNumber")
+var igIKt = n("ProactiveEngagementStatus")
+var idv5s = n("ProtectedResourceType")
+var i3GtA = n("ProtectedResourceTypeFilters")
+var iX7YU = n("Protection")
+var iLGLd = n("ProtectionGroup")
+var iDkPO = n("ProtectionGroupAggregation")
+var iilXo = n("ProtectionGroupAggregationFilters")
+var iTO6P = n("ProtectionGroupArbitraryPatternLimits")
+var iNgqh = n("ProtectionGroupId")
+var iC7Ec = n("ProtectionGroupIdFilters")
+var i1koQ = n("ProtectionGroupLimits")
+var im1nJ = n("ProtectionGroupMembers")
+var iR4fT = n("ProtectionGroupPattern")
+var i4K2h = n("ProtectionGroupPatternFilters")
+var iXfO5 = n("ProtectionGroupPatternTypeLimits")
+var iNWhM = n("ProtectionGroups")
+var iZMmj = n("ProtectionId")
+var i3OqP = n("ProtectionLimits")
+var iOXYB = n("ProtectionName")
+var iRqAz = n("ProtectionNameFilters")
+var irNVg = n("Protections")
+var imHkZ = n("ResourceAlreadyExistsException")
+var iL3Ec = n("ResourceArn")
+var iQC4J = n("ResourceArnFilterList")
+var izF7S = n("ResourceArnFilters")
+var i2wrj = n("ResourceArnList")
+var ivunP = n("ResourceNotFoundException")
+var i642D = n("ResponseAction")
+var iRsV6 = n("RoleArn")
+var iLdlk = n("String")
+var iFchZ = n("SubResourceSummary")
+var iEipO = n("SubResourceSummaryList")
+var iDGHf = n("SubResourceType")
+var iBSvj = n("Subscription")
+var i0kc8 = n("SubscriptionLimits")
+var iRshT = n("SubscriptionState")
+var ibaJb = n("SummarizedAttackVector")
+var i3eGa = n("SummarizedAttackVectorList")
+var iYkd5 = n("SummarizedCounter")
+var iW4Bq = n("SummarizedCounterList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var ioAhg = n("TimeRange")
+var inIVj = n("Timestamp")
+var iu3R1 = n("Token")
+var iHuri = n("TopContributors")
+var i63xF = n("Unit")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var i2yNa = n("AssociateDRTLogBucketRequest")
+var itSSV = n("AssociateDRTLogBucketResponse")
+var ijhUZ = n("AssociateDRTRoleRequest")
+var iylPM = n("AssociateDRTRoleResponse")
+var iuraZ = n("AssociateHealthCheckRequest")
+var iCDvW = n("AssociateHealthCheckResponse")
+var i9D64 = n("AssociateProactiveEngagementDetailsRequest")
+var iO9CS = n("AssociateProactiveEngagementDetailsResponse")
+var iy8Qu = n("CreateProtectionGroupRequest")
+var iRrup = n("CreateProtectionGroupResponse")
+var iT8jk = n("CreateProtectionRequest")
+var iSOXk = n("CreateProtectionResponse")
+var i5gkm = n("CreateSubscriptionRequest")
+var iDr8S = n("CreateSubscriptionResponse")
+var iULHF = n("DeleteProtectionGroupRequest")
+var i5HFA = n("DeleteProtectionGroupResponse")
+var iwt6U = n("DeleteProtectionRequest")
+var iqPI3 = n("DeleteProtectionResponse")
+var i7wuJ = n("DeleteSubscriptionRequest")
+var iMHMn = n("DeleteSubscriptionResponse")
+var i7ARm = n("DescribeAttackRequest")
+var iRpNe = n("DescribeAttackResponse")
+var i8cPj = n("DescribeAttackStatisticsRequest")
+var iQTLM = n("DescribeAttackStatisticsResponse")
+var iB741 = n("DescribeDRTAccessRequest")
+var ip3Ep = n("DescribeDRTAccessResponse")
+var i3VW1 = n("DescribeEmergencyContactSettingsRequest")
+var i1u94 = n("DescribeEmergencyContactSettingsResponse")
+var iNypO = n("DescribeProtectionGroupRequest")
+var iPNXs = n("DescribeProtectionGroupResponse")
+var ihBt3 = n("DescribeProtectionRequest")
+var iMl10 = n("DescribeProtectionResponse")
+var iJ22z = n("DescribeSubscriptionRequest")
+var iv0ar = n("DescribeSubscriptionResponse")
+var icK5J = n("DisableApplicationLayerAutomaticResponseRequest")
+var iqs03 = n("DisableApplicationLayerAutomaticResponseResponse")
+var ifaG0 = n("DisableProactiveEngagementRequest")
+var ijCI0 = n("DisableProactiveEngagementResponse")
+var igPBC = n("DisassociateDRTLogBucketRequest")
+var i6xaV = n("DisassociateDRTLogBucketResponse")
+var iXcgJ = n("DisassociateDRTRoleRequest")
+var isbtt = n("DisassociateDRTRoleResponse")
+var idaW3 = n("DisassociateHealthCheckRequest")
+var i2JfD = n("DisassociateHealthCheckResponse")
+var i8dvA = n("EnableApplicationLayerAutomaticResponseRequest")
+var iiWDo = n("EnableApplicationLayerAutomaticResponseResponse")
+var i0jsG = n("EnableProactiveEngagementRequest")
+var iWyuq = n("EnableProactiveEngagementResponse")
+var il77M = n("GetSubscriptionStateRequest")
+var iQcaG = n("GetSubscriptionStateResponse")
+var iHIoB = n("ListAttacksRequest")
+var i1Iwe = n("ListAttacksResponse")
+var iEOOd = n("ListProtectionGroupsRequest")
+var ifLd8 = n("ListProtectionGroupsResponse")
+var iCZY0 = n("ListProtectionsRequest")
+var inl4J = n("ListProtectionsResponse")
+var iA1VO = n("ListResourcesInProtectionGroupRequest")
+var iKOo1 = n("ListResourcesInProtectionGroupResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var in9t6 = n("UpdateApplicationLayerAutomaticResponseRequest")
+var i9hHQ = n("UpdateApplicationLayerAutomaticResponseResponse")
+var iP87e = n("UpdateEmergencyContactSettingsRequest")
+var i8w78 = n("UpdateEmergencyContactSettingsResponse")
+var i9zgY = n("UpdateProtectionGroupRequest")
+var i6K4y = n("UpdateProtectionGroupResponse")
+var iz2er = n("UpdateSubscriptionRequest")
+var iMJnl = n("UpdateSubscriptionResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://ddp.amazonaws.com/doc/2016-06-02/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+
+var mrhKV = l(&seVOu)
+var mHPHl = l(&sVJ8k)
+var m26d1 = l(&ssMBT, &srjNA)
+var mkO4C = l(&sWhue, &sSBdW)
+var mi4gJ = l(&s94CP, &sG0G8, &s7raq, &sjhfu, &sIH2G, &saAQR, &s3YVG, &s5B46)
+var m8e5W = l(&swZdM, &sAOly)
+var ml67j = l(&sAVD2)
+var mzMnZ = l(&sqq7w, &sCdtq, &szS9l, &svnBQ, &sWam7)
+var mPPeY = l(&sSPZP, &skF1R, &sfUgv, &sKn4i, &sBd6w, &stoyc, &s0AUU, &s9SMG)
+var mKb0V = l(&swYBO, &sf2Ty)
+var mXTXL = l(&s0aLk)
+var mL6G9 = l(&sypt9)
+var mbzaF = l(&sLXt9, &s5qqS, &sNanK, &sPDbd, &spfQ9)
+var m1mkX = l(&sQPlP)
+var mpg4F = l(&sFjCE)
+var m1b19 = l(&sqLGI, &sSqoN, &skA57)
+var mJ9eU = l(&sPIxk)
+var mADoU = l(&ssSzB, &sDJ1P)
+var mtzfr = l(&sjSNt, &shvUL)
+var mcJhG = l(&sepUS, &sGnem, &sNObp)
+var mrHuf = l(&snwrh)
+var mMOSh = l(&sOVmb)
+var mNNM6 = l(&saqc6, &sgL8R, &sCtdI)
+var mRqym = l(&s5f2J, &saV0l, &sKMOu, &sAzeb)
+var mTIPd = l(&sDNYb)
+var mzGB0 = l(&slVxe)
+var mkE7r = l(&sjrKw)
+var mYGNY = l(&s0pch, &spDpk, &sKols)
+var mlper = l(&sny6e)
+var mtLOj = l(&sBuuN, &sdj7q)
+var mDWAh = l(&ssbjM)
+var mkHGy = l(&sxQEP, &sWsfL, &s8PS6)
+var mYqkD = l(&sXjzT)
+var mbsYL = l(&sxNpI)
+var m1zTY = l(&s9knN)
+var m4Zg7 = l(&sNGNo)
+var mE2qj = l(&sTdzi)
+var mtdzC = l(&sjYLd)
+var mgIKt = l(&s1gqH, &syNM0, &sPcMO)
+var mdv5s = l(&sfzFF, &sL9oh, &sDxGL, &s6Naf, &snRrR, &sN68j)
+var m3GtA = l(&stobi)
+var mX7YU = l(&sKjHN, &sinwm, &s32Ze, &sr8L4, &stFQc, &s2Vbh)
+var mLGLd = l(&sUVGu, &sxVea, &spk6G, &sQLbX, &sMOHJ, &ssa4E)
+var mDkPO = l(&sRIMN, &sfjwF, &sjVXq)
+var milXo = l(&sF7vK)
+var mTO6P = l(&szS6w)
+var mC7Ec = l(&sKzNZ)
+var m1koQ = l(&seCVi, &sl2tF)
+var mm1nJ = l(&sX3pB)
+var mR4fT = l(&sHJBN, &szf0K, &s0RMy)
+var m4K2h = l(&sCYml)
+var mXfO5 = l(&s26Ev)
+var mNWhM = l(&sOSM2)
+var m3OqP = l(&sgfdi)
+var mRqAz = l(&slO72)
+var mrNVg = l(&sLXoT)
+var mmHkZ = l(&sc2lS, &s4T7q)
+var mQC4J = l(&sJebA)
+var mzF7S = l(&sKKKt)
+var m2wrj = l(&sl0QT)
+var mvunP = l(&szfzD, &sG52Y)
+var m642D = l(&stwqU, &sGTiu)
+var mFchZ = l(&s1j7v, &stB2Y, &s8vpe, &sMfhO)
+var mEipO = l(&sauvf)
+var mDGHf = l(&ssf9B, &siZhx)
+var mBSvj = l(&serRk, &sIt8l, &s3EAO, &sjmIO, &seNxE, &slm6J, &sbYOt, &seo1O)
+var m0kc8 = l(&snxxb, &sNYTg)
+var mRshT = l(&sx8QX, &sUnXc)
+var mbaJb = l(&sHUcw, &syg3U)
+var m3eGa = l(&sjIYs)
+var mYkd5 = l(&srATF, &sGHvf, &si2GK, &scV8p, &sdKaV, &s9pFW)
+var mW4Bq = l(&sHziN)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var moAhg = l(&sFkgp, &skDXd)
+var mHuri = l(&s7E11)
+var m63xF = l(&sshAj, &sXcV9, &ssYdB, &sC2iY)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sY0BF, &saUct)
+var m2yNa = l(&sUo7M)
+var mjhUZ = l(&sH6HB)
+var muraZ = l(&smuBF, &sttVe)
+var m9D64 = l(&sd6Gs)
+var my8Qu = l(&sorhB, &snXPW, &sflBE, &s2amt, &s2Vh8, &sH38L)
+var mT8jk = l(&sPVXO, &s8sr2, &sJvwx)
+var mSOXk = l(&sf3Wk)
+var mULHF = l(&sQwpl)
+var mwt6U = l(&s03Bw)
+var m7ARm = l(&saIgx)
+var mRpNe = l(&sJ6gt)
+var mQTLM = l(&s4YFB, &s0Dr9)
+var mp3Ep = l(&sQeau, &satf3)
+var m1u94 = l(&sxbFu)
+var mNypO = l(&s2NAN)
+var mPNXs = l(&s1xUE)
+var mhBt3 = l(&sQ6jr, &sxo7E)
+var mMl10 = l(&sem1H)
+var mv0ar = l(&sQLac)
+var mcK5J = l(&s3Rz5)
+var mgPBC = l(&sbfE9)
+var mdaW3 = l(&s9u1r, &svBLf)
+var m8dvA = l(&szcDE, &sHt6c)
+var mQcaG = l(&sWVK2)
+var mHIoB = l(&sHiam, &sRD7J, &snEGh, &sjwGW, &spP1C)
+var m1Iwe = l(&spN6t, &sdvPj)
+var mEOOd = l(&sG375, &sCAHG, &sq4B5)
+var mfLd8 = l(&sxf2o, &s9TUs)
+var mCZY0 = l(&sarHC, &sJZ86, &sFx9V)
+var mnl4J = l(&sdkMZ, &ssSP7)
+var mA1VO = l(&sg8UP, &suMdn, &sBARV)
+var mKOo1 = l(&sw4BF, &sJH2R)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mn9t6 = l(&sIHUK, &stCcn)
+var mP87e = l(&sxtam)
+var m9zgY = l(&sbn6b, &ss8H4, &spWY7, &scl99, &ssvyS)
+var mz2er = l(&sHn6n)
+
+var swpoP = s(&iwpoP, nil, nil, kO, &ewpoP)
+var sXJMA = s(&iXJMA, nil, nil, kO, &eXJMA)
+var sn41N = s(&in41N, nil, nil, kO, &en41N)
+var sy6sR = s(&iy6sR, nil, nil, kO, &ey6sR)
+var sivex = s(&iivex, nil, nil, kO, &eivex)
+var sMjoX = s(&iMjoX, nil, nil, kO, &eMjoX)
+var sD0Fn = s(&iD0Fn, nil, nil, kO, &eD0Fn)
+var sbkNu = s(&ibkNu, nil, nil, kO, &ebkNu)
+var sQJkn = s(&iQJkn, nil, nil, kO, &eQJkn)
+var sYDQv = s(&iYDQv, nil, nil, kO, &eYDQv)
+var s8JJT = s(&i8JJT, nil, nil, kO, &e8JJT)
+var sswEv = s(&iswEv, nil, nil, kO, &eswEv)
+var sTDyT = s(&iTDyT, nil, nil, kO, &eTDyT)
+var ssVGv = s(&isVGv, nil, nil, kO, &esVGv)
+var sGnrb = s(&iGnrb, nil, nil, kO, &eGnrb)
+var sXaNy = s(&iXaNy, nil, nil, kO, &eXaNy)
+var sZbb7 = s(&iZbb7, nil, nil, kO, &eZbb7)
+var shtfR = s(&ihtfR, nil, nil, kO, &ehtfR)
+var sHgAs = s(&iHgAs, nil, nil, kO, &eHgAs)
+var sj7QE = s(&ij7QE, nil, nil, kO, &ej7QE)
+var sKCzh = s(&iKCzh, nil, nil, kO, &eKCzh)
+var sCkVx = s(&iCkVx, nil, nil, kO, &eCkVx)
+var s07Je = s(&i07Je, nil, nil, kO, &e07Je)
+var sp2et = s(&ip2et, nil, nil, kO, &ep2et)
+var svkxr = s(&ivkxr, nil, nil, kO, &evkxr)
+var sgMpG = s(&igMpG, nil, nil, kO, &egMpG)
+var s9KQb = s(&i9KQb, nil, nil, kO, &e9KQb)
+var s5FFY = s(&i5FFY, nil, nil, kO, &e5FFY)
+var sm0Ru = s(&im0Ru, nil, nil, kO, &em0Ru)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sfuKI = s(&ifuKI, nil, nil, kO, &efuKI)
+var sAPFB = s(&iAPFB, nil, nil, kO, &eAPFB)
+var s0OmB = s(&i0OmB, nil, nil, kO, &e0OmB)
+var szgfZ = s(&izgfZ, nil, nil, kO, &ezgfZ)
+var soNVJ = s(&ioNVJ, nil, &t1, kV, &eoNVJ)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var seVOu = f("message", &ilIeI, nil, nil, ks, &eeVOu)
+var sHPHl = s(&iHPHl, &mHPHl, &t2, kT, &eHPHl)
+var sVJ8k = f("message", &ilIeI, nil, nil, ks, &eVJ8k)
+var s26d1 = s(&i26d1, &m26d1, nil, kT, &e26d1)
+var ssMBT = f("Status", &ikO4C, &mkO4C, nil, ke, &esMBT)
+var srjNA = f("Action", &i642D, &m642D, nil, kT, &erjNA)
+var skO4C = s(&ikO4C, &mkO4C, nil, ke, &ekO4C)
+var sWhue = f("ENABLED", &pUnit, nil, nil, kT, &eWhue)
+var sSBdW = f("DISABLED", &pUnit, nil, nil, kT, &eSBdW)
+var si4gJ = s(&ii4gJ, &mi4gJ, nil, kT, &ei4gJ)
+var s94CP = f("AttackId", &iXjcI, nil, nil, ks, &e94CP)
+var sG0G8 = f("ResourceArn", &iL3Ec, nil, nil, ks, &eG0G8)
+var s7raq = f("SubResources", &iEipO, &mEipO, nil, kL, &e7raq)
+var sjhfu = f("StartTime", &iM0PU, nil, nil, kt, &ejhfu)
+var sIH2G = f("EndTime", &iM0PU, nil, nil, kt, &eIH2G)
+var saAQR = f("AttackCounters", &iW4Bq, &mW4Bq, nil, kL, &eaAQR)
+var s3YVG = f("AttackProperties", &il67j, &ml67j, nil, kL, &e3YVG)
+var s5B46 = f("Mitigations", &i4Zg7, &m4Zg7, nil, kL, &e5B46)
+var sXjcI = s(&iXjcI, nil, nil, ks, &eXjcI)
+var s8e5W = s(&i8e5W, &m8e5W, nil, ke, &e8e5W)
+var swZdM = f("NETWORK", &pUnit, nil, nil, kT, &ewZdM)
+var sAOly = f("APPLICATION", &pUnit, nil, nil, kT, &eAOly)
+var sl67j = s(&il67j, &ml67j, nil, kL, &el67j)
+var sAVD2 = f("member", &izMnZ, &mzMnZ, nil, kT, &eAVD2)
+var szMnZ = s(&izMnZ, &mzMnZ, nil, kT, &ezMnZ)
+var sqq7w = f("AttackLayer", &i8e5W, &m8e5W, nil, ke, &eqq7w)
+var sCdtq = f("AttackPropertyIdentifier", &iPPeY, &mPPeY, nil, ke, &eCdtq)
+var szS9l = f("TopContributors", &iHuri, &mHuri, nil, kL, &ezS9l)
+var svnBQ = f("Unit", &i63xF, &m63xF, nil, ke, &evnBQ)
+var sWam7 = f("Total", &ihAv0, nil, nil, kl, &eWam7)
+var sPPeY = s(&iPPeY, &mPPeY, nil, ke, &ePPeY)
+var sSPZP = f("DESTINATION_URL", &pUnit, nil, nil, kT, &eSPZP)
+var skF1R = f("REFERRER", &pUnit, nil, nil, kT, &ekF1R)
+var sfUgv = f("SOURCE_ASN", &pUnit, nil, nil, kT, &efUgv)
+var sKn4i = f("SOURCE_COUNTRY", &pUnit, nil, nil, kT, &eKn4i)
+var sBd6w = f("SOURCE_IP_ADDRESS", &pUnit, nil, nil, kT, &eBd6w)
+var stoyc = f("SOURCE_USER_AGENT", &pUnit, nil, nil, kT, &etoyc)
+var s0AUU = f("WORDPRESS_PINGBACK_REFLECTOR", &pUnit, nil, nil, kT, &e0AUU)
+var s9SMG = f("WORDPRESS_PINGBACK_SOURCE", &pUnit, nil, nil, kT, &e9SMG)
+var sKb0V = s(&iKb0V, &mKb0V, nil, kT, &eKb0V)
+var swYBO = f("AttackVolume", &i1b19, &m1b19, nil, kT, &ewYBO)
+var sf2Ty = f("AttackCount", &ihAv0, nil, nil, kl, &ef2Ty)
+var sXTXL = s(&iXTXL, &mXTXL, nil, kL, &eXTXL)
+var s0aLk = f("member", &iKb0V, &mKb0V, nil, kT, &e0aLk)
+var sL6G9 = s(&iL6G9, &mL6G9, nil, kL, &eL6G9)
+var sypt9 = f("member", &ibzaF, &mbzaF, nil, kT, &eypt9)
+var sbzaF = s(&ibzaF, &mbzaF, nil, kT, &ebzaF)
+var sLXt9 = f("AttackId", &iLdlk, nil, nil, ks, &eLXt9)
+var s5qqS = f("ResourceArn", &iLdlk, nil, nil, ks, &e5qqS)
+var sNanK = f("StartTime", &iM0PU, nil, nil, kt, &eNanK)
+var sPDbd = f("EndTime", &iM0PU, nil, nil, kt, &ePDbd)
+var spfQ9 = f("AttackVectors", &ipg4F, &mpg4F, nil, kL, &epfQ9)
+var sM0PU = s(&iM0PU, nil, nil, kt, &eM0PU)
+var s1mkX = s(&i1mkX, &m1mkX, nil, kT, &e1mkX)
+var sQPlP = f("VectorType", &iLdlk, nil, nil, ks, &eQPlP)
+var spg4F = s(&ipg4F, &mpg4F, nil, kL, &epg4F)
+var sFjCE = f("member", &i1mkX, &m1mkX, nil, kT, &eFjCE)
+var s1b19 = s(&i1b19, &m1b19, nil, kT, &e1b19)
+var sqLGI = f("BitsPerSecond", &iJ9eU, &mJ9eU, nil, kT, &eqLGI)
+var sSqoN = f("PacketsPerSecond", &iJ9eU, &mJ9eU, nil, kT, &eSqoN)
+var skA57 = f("RequestsPerSecond", &iJ9eU, &mJ9eU, nil, kT, &ekA57)
+var sJ9eU = s(&iJ9eU, &mJ9eU, nil, kT, &eJ9eU)
+var sPIxk = f("Max", &iy7ad, nil, nil, kx, &ePIxk)
+var sADoU = s(&iADoU, &mADoU, nil, ke, &eADoU)
+var ssSzB = f("ENABLED", &pUnit, nil, nil, kT, &esSzB)
+var sDJ1P = f("DISABLED", &pUnit, nil, nil, kT, &eDJ1P)
+var sWJpU = s(&iWJpU, nil, nil, kT, &eWJpU)
+var sUq4Q = s(&iUq4Q, nil, nil, ks, &eUq4Q)
+var stzfr = s(&itzfr, &mtzfr, nil, kT, &etzfr)
+var sjSNt = f("Name", &iLdlk, nil, nil, ks, &ejSNt)
+var shvUL = f("Value", &ihAv0, nil, nil, kl, &ehvUL)
+var sn14Q = s(&in14Q, nil, nil, kT, &en14Q)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var s1FaQ = s(&i1FaQ, nil, nil, kl, &e1FaQ)
+var sjfig = s(&ijfig, nil, nil, ks, &ejfig)
+var scJhG = s(&icJhG, &mcJhG, nil, kT, &ecJhG)
+var sepUS = f("EmailAddress", &ijfig, nil, nil, ks, &eepUS)
+var sGnem = f("PhoneNumber", &iKrWq, nil, nil, ks, &eGnem)
+var sNObp = f("ContactNotes", &iUq4Q, nil, nil, ks, &eNObp)
+var srHuf = s(&irHuf, &mrHuf, nil, kL, &erHuf)
+var snwrh = f("member", &icJhG, &mcJhG, nil, kT, &enwrh)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var sFu1k = s(&iFu1k, nil, nil, ks, &eFu1k)
+var sRoq0 = s(&iRoq0, nil, nil, ks, &eRoq0)
+var sMOSh = s(&iMOSh, &mMOSh, nil, kL, &eMOSh)
+var sOVmb = f("member", &iRoq0, nil, nil, ks, &eOVmb)
+var sNNM6 = s(&iNNM6, &mNNM6, nil, kT, &eNNM6)
+var saqc6 = f("ResourceArns", &izF7S, &mzF7S, nil, kL, &eaqc6)
+var sgL8R = f("ProtectionNames", &iRqAz, &mRqAz, nil, kL, &egL8R)
+var sCtdI = f("ResourceTypes", &i3GtA, &m3GtA, nil, kL, &eCtdI)
+var sRqym = s(&iRqym, &mRqym, nil, kT, &eRqym)
+var s5f2J = f("ProtectionGroupIds", &iC7Ec, &mC7Ec, nil, kL, &e5f2J)
+var saV0l = f("Patterns", &i4K2h, &m4K2h, nil, kL, &eaV0l)
+var sKMOu = f("ResourceTypes", &i3GtA, &m3GtA, nil, kL, &eKMOu)
+var sAzeb = f("Aggregations", &iilXo, &milXo, nil, kL, &eAzeb)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sTIPd = s(&iTIPd, &mTIPd, &t3, kT, &eTIPd)
+var sDNYb = f("message", &ilIeI, nil, nil, ks, &eDNYb)
+var szGB0 = s(&izGB0, &mzGB0, &t2, kT, &ezGB0)
+var slVxe = f("message", &ilIeI, nil, nil, ks, &elVxe)
+var skE7r = s(&ikE7r, &mkE7r, &t2, kT, &ekE7r)
+var sjrKw = f("message", &ilIeI, nil, nil, ks, &ejrKw)
+var sYGNY = s(&iYGNY, &mYGNY, &t2, kT, &eYGNY)
+var s0pch = f("message", &ilIeI, nil, nil, ks, &e0pch)
+var spDpk = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epDpk)
+var sKols = f("fields", &iin10, &min10, nil, kL, &eKols)
+var slper = s(&ilper, &mlper, &t2, kT, &elper)
+var sny6e = f("message", &ilIeI, nil, nil, ks, &eny6e)
+var stLOj = s(&itLOj, &mtLOj, nil, kT, &etLOj)
+var sBuuN = f("Type", &iLdlk, nil, nil, ks, &eBuuN)
+var sdj7q = f("Max", &ihAv0, nil, nil, kl, &edj7q)
+var sdqyf = s(&idqyf, nil, nil, kl, &edqyf)
+var sDWAh = s(&iDWAh, &mDWAh, nil, kL, &eDWAh)
+var ssbjM = f("member", &itLOj, &mtLOj, nil, kT, &esbjM)
+var skHGy = s(&ikHGy, &mkHGy, &t2, kT, &ekHGy)
+var sxQEP = f("message", &ilIeI, nil, nil, ks, &exQEP)
+var sWsfL = f("Type", &i8xR9, nil, nil, ks, &eWsfL)
+var s8PS6 = f("Limit", &idqyf, nil, nil, kl, &e8PS6)
+var s8xR9 = s(&i8xR9, nil, nil, ks, &e8xR9)
+var sYqkD = s(&iYqkD, &mYqkD, &t2, kT, &eYqkD)
+var sXjzT = f("message", &ilIeI, nil, nil, ks, &eXjzT)
+var s1Bk6 = s(&i1Bk6, nil, nil, ks, &e1Bk6)
+var sbsYL = s(&ibsYL, &mbsYL, nil, kL, &ebsYL)
+var sxNpI = f("member", &i1Bk6, nil, nil, ks, &exNpI)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s1zTY = s(&i1zTY, &m1zTY, nil, kT, &e1zTY)
+var s9knN = f("MitigationName", &iLdlk, nil, nil, ks, &e9knN)
+var s4Zg7 = s(&i4Zg7, &m4Zg7, nil, kL, &e4Zg7)
+var sNGNo = f("member", &i1zTY, &m1zTY, nil, kT, &eNGNo)
+var sE2qj = s(&iE2qj, &mE2qj, &t2, kT, &eE2qj)
+var sTdzi = f("message", &ilIeI, nil, nil, ks, &eTdzi)
+var stdzC = s(&itdzC, &mtdzC, &t2, kT, &etdzC)
+var sjYLd = f("message", &ilIeI, nil, nil, ks, &ejYLd)
+var sKrWq = s(&iKrWq, nil, nil, ks, &eKrWq)
+var sgIKt = s(&igIKt, &mgIKt, nil, ke, &egIKt)
+var s1gqH = f("ENABLED", &pUnit, nil, nil, kT, &e1gqH)
+var syNM0 = f("DISABLED", &pUnit, nil, nil, kT, &eyNM0)
+var sPcMO = f("PENDING", &pUnit, nil, nil, kT, &ePcMO)
+var sdv5s = s(&idv5s, &mdv5s, nil, ke, &edv5s)
+var sfzFF = f("CLOUDFRONT_DISTRIBUTION", &pUnit, nil, nil, kT, &efzFF)
+var sL9oh = f("ROUTE_53_HOSTED_ZONE", &pUnit, nil, nil, kT, &eL9oh)
+var sDxGL = f("ELASTIC_IP_ALLOCATION", &pUnit, nil, nil, kT, &eDxGL)
+var s6Naf = f("CLASSIC_LOAD_BALANCER", &pUnit, nil, nil, kT, &e6Naf)
+var snRrR = f("APPLICATION_LOAD_BALANCER", &pUnit, nil, nil, kT, &enRrR)
+var sN68j = f("GLOBAL_ACCELERATOR", &pUnit, nil, nil, kT, &eN68j)
+var s3GtA = s(&i3GtA, &m3GtA, nil, kL, &e3GtA)
+var stobi = f("member", &idv5s, &mdv5s, nil, ke, &etobi)
+var sX7YU = s(&iX7YU, &mX7YU, nil, kT, &eX7YU)
+var sKjHN = f("Id", &iZMmj, nil, nil, ks, &eKjHN)
+var sinwm = f("Name", &iOXYB, nil, nil, ks, &einwm)
+var s32Ze = f("ResourceArn", &iL3Ec, nil, nil, ks, &e32Ze)
+var sr8L4 = f("HealthCheckIds", &iMOSh, &mMOSh, nil, kL, &er8L4)
+var stFQc = f("ProtectionArn", &iL3Ec, nil, nil, ks, &etFQc)
+var s2Vbh = f("ApplicationLayerAutomaticResponseConfiguration", &i26d1, &m26d1, nil, kT, &e2Vbh)
+var sLGLd = s(&iLGLd, &mLGLd, nil, kT, &eLGLd)
+var sUVGu = f("ProtectionGroupId", &iNgqh, nil, nil, ks, &eUVGu)
+var sxVea = f("Aggregation", &iDkPO, &mDkPO, nil, ke, &exVea)
+var spk6G = f("Pattern", &iR4fT, &mR4fT, nil, ke, &epk6G)
+var sQLbX = f("ResourceType", &idv5s, &mdv5s, nil, ke, &eQLbX)
+var sMOHJ = f("Members", &im1nJ, &mm1nJ, nil, kL, &eMOHJ)
+var ssa4E = f("ProtectionGroupArn", &iL3Ec, nil, nil, ks, &esa4E)
+var sDkPO = s(&iDkPO, &mDkPO, nil, ke, &eDkPO)
+var sRIMN = f("SUM", &pUnit, nil, nil, kT, &eRIMN)
+var sfjwF = f("MEAN", &pUnit, nil, nil, kT, &efjwF)
+var sjVXq = f("MAX", &pUnit, nil, nil, kT, &ejVXq)
+var silXo = s(&iilXo, &milXo, nil, kL, &eilXo)
+var sF7vK = f("member", &iDkPO, &mDkPO, nil, ke, &eF7vK)
+var sTO6P = s(&iTO6P, &mTO6P, nil, kT, &eTO6P)
+var szS6w = f("MaxMembers", &ihAv0, nil, nil, kl, &ezS6w)
+var sNgqh = s(&iNgqh, nil, nil, ks, &eNgqh)
+var sC7Ec = s(&iC7Ec, &mC7Ec, nil, kL, &eC7Ec)
+var sKzNZ = f("member", &iNgqh, nil, nil, ks, &eKzNZ)
+var s1koQ = s(&i1koQ, &m1koQ, nil, kT, &e1koQ)
+var seCVi = f("MaxProtectionGroups", &ihAv0, nil, nil, kl, &eeCVi)
+var sl2tF = f("PatternTypeLimits", &iXfO5, &mXfO5, nil, kT, &el2tF)
+var sm1nJ = s(&im1nJ, &mm1nJ, nil, kL, &em1nJ)
+var sX3pB = f("member", &iL3Ec, nil, nil, ks, &eX3pB)
+var sR4fT = s(&iR4fT, &mR4fT, nil, ke, &eR4fT)
+var sHJBN = f("ALL", &pUnit, nil, nil, kT, &eHJBN)
+var szf0K = f("ARBITRARY", &pUnit, nil, nil, kT, &ezf0K)
+var s0RMy = f("BY_RESOURCE_TYPE", &pUnit, nil, nil, kT, &e0RMy)
+var s4K2h = s(&i4K2h, &m4K2h, nil, kL, &e4K2h)
+var sCYml = f("member", &iR4fT, &mR4fT, nil, ke, &eCYml)
+var sXfO5 = s(&iXfO5, &mXfO5, nil, kT, &eXfO5)
+var s26Ev = f("ArbitraryPatternLimits", &iTO6P, &mTO6P, nil, kT, &e26Ev)
+var sNWhM = s(&iNWhM, &mNWhM, nil, kL, &eNWhM)
+var sOSM2 = f("member", &iLGLd, &mLGLd, nil, kT, &eOSM2)
+var sZMmj = s(&iZMmj, nil, nil, ks, &eZMmj)
+var s3OqP = s(&i3OqP, &m3OqP, nil, kT, &e3OqP)
+var sgfdi = f("ProtectedResourceTypeLimits", &iDWAh, &mDWAh, nil, kL, &egfdi)
+var sOXYB = s(&iOXYB, nil, nil, ks, &eOXYB)
+var sRqAz = s(&iRqAz, &mRqAz, nil, kL, &eRqAz)
+var slO72 = f("member", &iOXYB, nil, nil, ks, &elO72)
+var srNVg = s(&irNVg, &mrNVg, nil, kL, &erNVg)
+var sLXoT = f("member", &iX7YU, &mX7YU, nil, kT, &eLXoT)
+var smHkZ = s(&imHkZ, &mmHkZ, &t2, kT, &emHkZ)
+var sc2lS = f("message", &ilIeI, nil, nil, ks, &ec2lS)
+var s4T7q = f("resourceType", &iLdlk, nil, nil, ks, &e4T7q)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sQC4J = s(&iQC4J, &mQC4J, nil, kL, &eQC4J)
+var sJebA = f("member", &iL3Ec, nil, nil, ks, &eJebA)
+var szF7S = s(&izF7S, &mzF7S, nil, kL, &ezF7S)
+var sKKKt = f("member", &iL3Ec, nil, nil, ks, &eKKKt)
+var s2wrj = s(&i2wrj, &m2wrj, nil, kL, &e2wrj)
+var sl0QT = f("member", &iL3Ec, nil, nil, ks, &el0QT)
+var svunP = s(&ivunP, &mvunP, &t2, kT, &evunP)
+var szfzD = f("message", &ilIeI, nil, nil, ks, &ezfzD)
+var sG52Y = f("resourceType", &iLdlk, nil, nil, ks, &eG52Y)
+var s642D = s(&i642D, &m642D, nil, kT, &e642D)
+var stwqU = f("Block", &iWJpU, nil, nil, kT, &etwqU)
+var sGTiu = f("Count", &in14Q, nil, nil, kT, &eGTiu)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sFchZ = s(&iFchZ, &mFchZ, nil, kT, &eFchZ)
+var s1j7v = f("Type", &iDGHf, &mDGHf, nil, ke, &e1j7v)
+var stB2Y = f("Id", &iLdlk, nil, nil, ks, &etB2Y)
+var s8vpe = f("AttackVectors", &i3eGa, &m3eGa, nil, kL, &e8vpe)
+var sMfhO = f("Counters", &iW4Bq, &mW4Bq, nil, kL, &eMfhO)
+var sEipO = s(&iEipO, &mEipO, nil, kL, &eEipO)
+var sauvf = f("member", &iFchZ, &mFchZ, nil, kT, &eauvf)
+var sDGHf = s(&iDGHf, &mDGHf, nil, ke, &eDGHf)
+var ssf9B = f("IP", &pUnit, nil, nil, kT, &esf9B)
+var siZhx = f("URL", &pUnit, nil, nil, kT, &eiZhx)
+var sBSvj = s(&iBSvj, &mBSvj, nil, kT, &eBSvj)
+var serRk = f("StartTime", &inIVj, nil, nil, kt, &eerRk)
+var sIt8l = f("EndTime", &inIVj, nil, nil, kt, &eIt8l)
+var s3EAO = f("TimeCommitmentInSeconds", &i1FaQ, nil, nil, kl, &e3EAO)
+var sjmIO = f("AutoRenew", &iADoU, &mADoU, nil, ke, &ejmIO)
+var seNxE = f("Limits", &iDWAh, &mDWAh, nil, kL, &eeNxE)
+var slm6J = f("ProactiveEngagementStatus", &igIKt, &mgIKt, nil, ke, &elm6J)
+var sbYOt = f("SubscriptionLimits", &i0kc8, &m0kc8, nil, kT, &ebYOt)
+var seo1O = f("SubscriptionArn", &iL3Ec, nil, nil, ks, &eeo1O)
+var s0kc8 = s(&i0kc8, &m0kc8, nil, kT, &e0kc8)
+var snxxb = f("ProtectionLimits", &i3OqP, &m3OqP, nil, kT, &enxxb)
+var sNYTg = f("ProtectionGroupLimits", &i1koQ, &m1koQ, nil, kT, &eNYTg)
+var sRshT = s(&iRshT, &mRshT, nil, ke, &eRshT)
+var sx8QX = f("ACTIVE", &pUnit, nil, nil, kT, &ex8QX)
+var sUnXc = f("INACTIVE", &pUnit, nil, nil, kT, &eUnXc)
+var sbaJb = s(&ibaJb, &mbaJb, nil, kT, &ebaJb)
+var sHUcw = f("VectorType", &iLdlk, nil, nil, ks, &eHUcw)
+var syg3U = f("VectorCounters", &iW4Bq, &mW4Bq, nil, kL, &eyg3U)
+var s3eGa = s(&i3eGa, &m3eGa, nil, kL, &e3eGa)
+var sjIYs = f("member", &ibaJb, &mbaJb, nil, kT, &ejIYs)
+var sYkd5 = s(&iYkd5, &mYkd5, nil, kT, &eYkd5)
+var srATF = f("Name", &iLdlk, nil, nil, ks, &erATF)
+var sGHvf = f("Max", &iy7ad, nil, nil, kx, &eGHvf)
+var si2GK = f("Average", &iy7ad, nil, nil, kx, &ei2GK)
+var scV8p = f("Sum", &iy7ad, nil, nil, kx, &ecV8p)
+var sdKaV = f("N", &iaffA, nil, nil, ki, &edKaV)
+var s9pFW = f("Unit", &iLdlk, nil, nil, ks, &e9pFW)
+var sW4Bq = s(&iW4Bq, &mW4Bq, nil, kL, &eW4Bq)
+var sHziN = f("member", &iYkd5, &mYkd5, nil, kT, &eHziN)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var soAhg = s(&ioAhg, &moAhg, nil, kT, &eoAhg)
+var sFkgp = f("FromInclusive", &inIVj, nil, nil, kt, &eFkgp)
+var skDXd = f("ToExclusive", &inIVj, nil, nil, kt, &ekDXd)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var sHuri = s(&iHuri, &mHuri, nil, kL, &eHuri)
+var s7E11 = f("member", &itzfr, &mtzfr, nil, kT, &e7E11)
+var s63xF = s(&i63xF, &m63xF, nil, ke, &e63xF)
+var sshAj = f("BITS", &pUnit, nil, nil, kT, &eshAj)
+var sXcV9 = f("BYTES", &pUnit, nil, nil, kT, &eXcV9)
+var ssYdB = f("PACKETS", &pUnit, nil, nil, kT, &esYdB)
+var sC2iY = f("REQUESTS", &pUnit, nil, nil, kT, &eC2iY)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &iLdlk, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &iLdlk, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var s2yNa = s(&i2yNa, &m2yNa, nil, kT, &e2yNa)
+var sUo7M = f("LogBucket", &i1Bk6, nil, nil, ks, &eUo7M)
+var stSSV = s(&itSSV, nil, nil, kT, &etSSV)
+var sjhUZ = s(&ijhUZ, &mjhUZ, nil, kT, &ejhUZ)
+var sH6HB = f("RoleArn", &iRsV6, nil, nil, ks, &eH6HB)
+var sylPM = s(&iylPM, nil, nil, kT, &eylPM)
+var suraZ = s(&iuraZ, &muraZ, nil, kT, &euraZ)
+var smuBF = f("ProtectionId", &iZMmj, nil, nil, ks, &emuBF)
+var sttVe = f("HealthCheckArn", &iFu1k, nil, nil, ks, &ettVe)
+var sCDvW = s(&iCDvW, nil, nil, kT, &eCDvW)
+var s9D64 = s(&i9D64, &m9D64, nil, kT, &e9D64)
+var sd6Gs = f("EmergencyContactList", &irHuf, &mrHuf, nil, kL, &ed6Gs)
+var sO9CS = s(&iO9CS, nil, nil, kT, &eO9CS)
+var sy8Qu = s(&iy8Qu, &my8Qu, nil, kT, &ey8Qu)
+var sorhB = f("ProtectionGroupId", &iNgqh, nil, nil, ks, &eorhB)
+var snXPW = f("Aggregation", &iDkPO, &mDkPO, nil, ke, &enXPW)
+var sflBE = f("Pattern", &iR4fT, &mR4fT, nil, ke, &eflBE)
+var s2amt = f("ResourceType", &idv5s, &mdv5s, nil, ke, &e2amt)
+var s2Vh8 = f("Members", &im1nJ, &mm1nJ, nil, kL, &e2Vh8)
+var sH38L = f("Tags", &ivT8A, &mvT8A, nil, kL, &eH38L)
+var sRrup = s(&iRrup, nil, nil, kT, &eRrup)
+var sT8jk = s(&iT8jk, &mT8jk, nil, kT, &eT8jk)
+var sPVXO = f("Name", &iOXYB, nil, nil, ks, &ePVXO)
+var s8sr2 = f("ResourceArn", &iL3Ec, nil, nil, ks, &e8sr2)
+var sJvwx = f("Tags", &ivT8A, &mvT8A, nil, kL, &eJvwx)
+var sSOXk = s(&iSOXk, &mSOXk, nil, kT, &eSOXk)
+var sf3Wk = f("ProtectionId", &iZMmj, nil, nil, ks, &ef3Wk)
+var s5gkm = s(&i5gkm, nil, nil, kT, &e5gkm)
+var sDr8S = s(&iDr8S, nil, nil, kT, &eDr8S)
+var sULHF = s(&iULHF, &mULHF, nil, kT, &eULHF)
+var sQwpl = f("ProtectionGroupId", &iNgqh, nil, nil, ks, &eQwpl)
+var s5HFA = s(&i5HFA, nil, nil, kT, &e5HFA)
+var swt6U = s(&iwt6U, &mwt6U, nil, kT, &ewt6U)
+var s03Bw = f("ProtectionId", &iZMmj, nil, nil, ks, &e03Bw)
+var sqPI3 = s(&iqPI3, nil, nil, kT, &eqPI3)
+var s7wuJ = s(&i7wuJ, nil, nil, kT, &e7wuJ)
+var sMHMn = s(&iMHMn, nil, nil, kT, &eMHMn)
+var s7ARm = s(&i7ARm, &m7ARm, nil, kT, &e7ARm)
+var saIgx = f("AttackId", &iXjcI, nil, nil, ks, &eaIgx)
+var sRpNe = s(&iRpNe, &mRpNe, nil, kT, &eRpNe)
+var sJ6gt = f("Attack", &ii4gJ, &mi4gJ, nil, kT, &eJ6gt)
+var s8cPj = s(&i8cPj, nil, nil, kT, &e8cPj)
+var sQTLM = s(&iQTLM, &mQTLM, nil, kT, &eQTLM)
+var s4YFB = f("TimeRange", &ioAhg, &moAhg, nil, kT, &e4YFB)
+var s0Dr9 = f("DataItems", &iXTXL, &mXTXL, nil, kL, &e0Dr9)
+var sB741 = s(&iB741, nil, nil, kT, &eB741)
+var sp3Ep = s(&ip3Ep, &mp3Ep, nil, kT, &ep3Ep)
+var sQeau = f("RoleArn", &iRsV6, nil, nil, ks, &eQeau)
+var satf3 = f("LogBucketList", &ibsYL, &mbsYL, nil, kL, &eatf3)
+var s3VW1 = s(&i3VW1, nil, nil, kT, &e3VW1)
+var s1u94 = s(&i1u94, &m1u94, nil, kT, &e1u94)
+var sxbFu = f("EmergencyContactList", &irHuf, &mrHuf, nil, kL, &exbFu)
+var sNypO = s(&iNypO, &mNypO, nil, kT, &eNypO)
+var s2NAN = f("ProtectionGroupId", &iNgqh, nil, nil, ks, &e2NAN)
+var sPNXs = s(&iPNXs, &mPNXs, nil, kT, &ePNXs)
+var s1xUE = f("ProtectionGroup", &iLGLd, &mLGLd, nil, kT, &e1xUE)
+var shBt3 = s(&ihBt3, &mhBt3, nil, kT, &ehBt3)
+var sQ6jr = f("ProtectionId", &iZMmj, nil, nil, ks, &eQ6jr)
+var sxo7E = f("ResourceArn", &iL3Ec, nil, nil, ks, &exo7E)
+var sMl10 = s(&iMl10, &mMl10, nil, kT, &eMl10)
+var sem1H = f("Protection", &iX7YU, &mX7YU, nil, kT, &eem1H)
+var sJ22z = s(&iJ22z, nil, nil, kT, &eJ22z)
+var sv0ar = s(&iv0ar, &mv0ar, nil, kT, &ev0ar)
+var sQLac = f("Subscription", &iBSvj, &mBSvj, nil, kT, &eQLac)
+var scK5J = s(&icK5J, &mcK5J, nil, kT, &ecK5J)
+var s3Rz5 = f("ResourceArn", &iL3Ec, nil, nil, ks, &e3Rz5)
+var sqs03 = s(&iqs03, nil, nil, kT, &eqs03)
+var sfaG0 = s(&ifaG0, nil, nil, kT, &efaG0)
+var sjCI0 = s(&ijCI0, nil, nil, kT, &ejCI0)
+var sgPBC = s(&igPBC, &mgPBC, nil, kT, &egPBC)
+var sbfE9 = f("LogBucket", &i1Bk6, nil, nil, ks, &ebfE9)
+var s6xaV = s(&i6xaV, nil, nil, kT, &e6xaV)
+var sXcgJ = s(&iXcgJ, nil, nil, kT, &eXcgJ)
+var ssbtt = s(&isbtt, nil, nil, kT, &esbtt)
+var sdaW3 = s(&idaW3, &mdaW3, nil, kT, &edaW3)
+var s9u1r = f("ProtectionId", &iZMmj, nil, nil, ks, &e9u1r)
+var svBLf = f("HealthCheckArn", &iFu1k, nil, nil, ks, &evBLf)
+var s2JfD = s(&i2JfD, nil, nil, kT, &e2JfD)
+var s8dvA = s(&i8dvA, &m8dvA, nil, kT, &e8dvA)
+var szcDE = f("ResourceArn", &iL3Ec, nil, nil, ks, &ezcDE)
+var sHt6c = f("Action", &i642D, &m642D, nil, kT, &eHt6c)
+var siWDo = s(&iiWDo, nil, nil, kT, &eiWDo)
+var s0jsG = s(&i0jsG, nil, nil, kT, &e0jsG)
+var sWyuq = s(&iWyuq, nil, nil, kT, &eWyuq)
+var sl77M = s(&il77M, nil, nil, kT, &el77M)
+var sQcaG = s(&iQcaG, &mQcaG, nil, kT, &eQcaG)
+var sWVK2 = f("SubscriptionState", &iRshT, &mRshT, nil, ke, &eWVK2)
+var sHIoB = s(&iHIoB, &mHIoB, nil, kT, &eHIoB)
+var sHiam = f("ResourceArns", &iQC4J, &mQC4J, nil, kL, &eHiam)
+var sRD7J = f("StartTime", &ioAhg, &moAhg, nil, kT, &eRD7J)
+var snEGh = f("EndTime", &ioAhg, &moAhg, nil, kT, &enEGh)
+var sjwGW = f("NextToken", &iu3R1, nil, nil, ks, &ejwGW)
+var spP1C = f("MaxResults", &iXYwW, nil, nil, ki, &epP1C)
+var s1Iwe = s(&i1Iwe, &m1Iwe, nil, kT, &e1Iwe)
+var spN6t = f("AttackSummaries", &iL6G9, &mL6G9, nil, kL, &epN6t)
+var sdvPj = f("NextToken", &iu3R1, nil, nil, ks, &edvPj)
+var sEOOd = s(&iEOOd, &mEOOd, nil, kT, &eEOOd)
+var sG375 = f("NextToken", &iu3R1, nil, nil, ks, &eG375)
+var sCAHG = f("MaxResults", &iXYwW, nil, nil, ki, &eCAHG)
+var sq4B5 = f("InclusionFilters", &iRqym, &mRqym, nil, kT, &eq4B5)
+var sfLd8 = s(&ifLd8, &mfLd8, nil, kT, &efLd8)
+var sxf2o = f("ProtectionGroups", &iNWhM, &mNWhM, nil, kL, &exf2o)
+var s9TUs = f("NextToken", &iu3R1, nil, nil, ks, &e9TUs)
+var sCZY0 = s(&iCZY0, &mCZY0, nil, kT, &eCZY0)
+var sarHC = f("NextToken", &iu3R1, nil, nil, ks, &earHC)
+var sJZ86 = f("MaxResults", &iXYwW, nil, nil, ki, &eJZ86)
+var sFx9V = f("InclusionFilters", &iNNM6, &mNNM6, nil, kT, &eFx9V)
+var snl4J = s(&inl4J, &mnl4J, nil, kT, &enl4J)
+var sdkMZ = f("Protections", &irNVg, &mrNVg, nil, kL, &edkMZ)
+var ssSP7 = f("NextToken", &iu3R1, nil, nil, ks, &esSP7)
+var sA1VO = s(&iA1VO, &mA1VO, nil, kT, &eA1VO)
+var sg8UP = f("ProtectionGroupId", &iNgqh, nil, nil, ks, &eg8UP)
+var suMdn = f("NextToken", &iu3R1, nil, nil, ks, &euMdn)
+var sBARV = f("MaxResults", &iXYwW, nil, nil, ki, &eBARV)
+var sKOo1 = s(&iKOo1, &mKOo1, nil, kT, &eKOo1)
+var sw4BF = f("ResourceArns", &i2wrj, &m2wrj, nil, kL, &ew4BF)
+var sJH2R = f("NextToken", &iu3R1, nil, nil, ks, &eJH2R)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &iL3Ec, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &iL3Ec, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &iL3Ec, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sn9t6 = s(&in9t6, &mn9t6, nil, kT, &en9t6)
+var sIHUK = f("ResourceArn", &iL3Ec, nil, nil, ks, &eIHUK)
+var stCcn = f("Action", &i642D, &m642D, nil, kT, &etCcn)
+var s9hHQ = s(&i9hHQ, nil, nil, kT, &e9hHQ)
+var sP87e = s(&iP87e, &mP87e, nil, kT, &eP87e)
+var sxtam = f("EmergencyContactList", &irHuf, &mrHuf, nil, kL, &extam)
+var s8w78 = s(&i8w78, nil, nil, kT, &e8w78)
+var s9zgY = s(&i9zgY, &m9zgY, nil, kT, &e9zgY)
+var sbn6b = f("ProtectionGroupId", &iNgqh, nil, nil, ks, &ebn6b)
+var ss8H4 = f("Aggregation", &iDkPO, &mDkPO, nil, ke, &es8H4)
+var spWY7 = f("Pattern", &iR4fT, &mR4fT, nil, ke, &epWY7)
+var scl99 = f("ResourceType", &idv5s, &mdv5s, nil, ke, &ecl99)
+var ssvyS = f("Members", &im1nJ, &mm1nJ, nil, kL, &esvyS)
+var s6K4y = s(&i6K4y, nil, nil, kT, &e6K4y)
+var sz2er = s(&iz2er, &mz2er, nil, kT, &ez2er)
+var sHn6n = f("AutoRenew", &iADoU, &mADoU, nil, ke, &eHn6n)
+var sMJnl = s(&iMJnl, nil, nil, kT, &eMJnl)
+
+var AssociateDRTLogBucket = &swpoP
+
+var AssociateDRTRole = &sXJMA
+
+var AssociateHealthCheck = &sn41N
+
+var AssociateProactiveEngagementDetails = &sy6sR
+
+var CreateProtection = &sivex
+
+var CreateProtectionGroup = &sMjoX
+
+var CreateSubscription = &sD0Fn
+
+var DeleteProtection = &sbkNu
+
+var DeleteProtectionGroup = &sQJkn
+
+var DeleteSubscription = &sYDQv
+
+var DescribeAttack = &s8JJT
+
+var DescribeAttackStatistics = &sswEv
+
+var DescribeDRTAccess = &sTDyT
+
+var DescribeEmergencyContactSettings = &ssVGv
+
+var DescribeProtection = &sGnrb
+
+var DescribeProtectionGroup = &sXaNy
+
+var DescribeSubscription = &sZbb7
+
+var DisableApplicationLayerAutomaticResponse = &shtfR
+
+var DisableProactiveEngagement = &sHgAs
+
+var DisassociateDRTLogBucket = &sj7QE
+
+var DisassociateDRTRole = &sKCzh
+
+var DisassociateHealthCheck = &sCkVx
+
+var EnableApplicationLayerAutomaticResponse = &s07Je
+
+var EnableProactiveEngagement = &sp2et
+
+var GetSubscriptionState = &svkxr
+
+var ListAttacks = &sgMpG
+
+var ListProtectionGroups = &s9KQb
+
+var ListProtections = &s5FFY
+
+var ListResourcesInProtectionGroup = &sm0Ru
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateApplicationLayerAutomaticResponse = &sfuKI
+
+var UpdateEmergencyContactSettings = &sAPFB
+
+var UpdateProtectionGroup = &s0OmB
+
+var UpdateSubscription = &szgfZ
+
+var _AWSShield_20160616 = &soNVJ
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AccessDeniedForDependencyException = &sHPHl
+var AccessDeniedForDependencyException_message = &sVJ8k
+
+var ApplicationLayerAutomaticResponseConfiguration = &s26d1
+var ApplicationLayerAutomaticResponseConfiguration_Status = &ssMBT
+var ApplicationLayerAutomaticResponseConfiguration_Action = &srjNA
+
+var ApplicationLayerAutomaticResponseStatus = &skO4C
+var ApplicationLayerAutomaticResponseStatus_ENABLED = &sWhue
+var ApplicationLayerAutomaticResponseStatus_DISABLED = &sSBdW
+
+var AttackDetail = &si4gJ
+var AttackDetail_AttackId = &s94CP
+var AttackDetail_ResourceArn = &sG0G8
+var AttackDetail_SubResources = &s7raq
+var AttackDetail_StartTime = &sjhfu
+var AttackDetail_EndTime = &sIH2G
+var AttackDetail_AttackCounters = &saAQR
+var AttackDetail_AttackProperties = &s3YVG
+var AttackDetail_Mitigations = &s5B46
+
+var _AttackId = &sXjcI
+
+var AttackLayer = &s8e5W
+var AttackLayer_NETWORK = &swZdM
+var AttackLayer_APPLICATION = &sAOly
+
+var _AttackProperties = &sl67j
+var _AttackProperties_member = &sAVD2
+
+var AttackProperty = &szMnZ
+var AttackProperty_AttackLayer = &sqq7w
+var AttackProperty_AttackPropertyIdentifier = &sCdtq
+var AttackProperty_TopContributors = &szS9l
+var AttackProperty_Unit = &svnBQ
+var AttackProperty_Total = &sWam7
+
+var AttackPropertyIdentifier = &sPPeY
+var AttackPropertyIdentifier_DESTINATION_URL = &sSPZP
+var AttackPropertyIdentifier_REFERRER = &skF1R
+var AttackPropertyIdentifier_SOURCE_ASN = &sfUgv
+var AttackPropertyIdentifier_SOURCE_COUNTRY = &sKn4i
+var AttackPropertyIdentifier_SOURCE_IP_ADDRESS = &sBd6w
+var AttackPropertyIdentifier_SOURCE_USER_AGENT = &stoyc
+var AttackPropertyIdentifier_WORDPRESS_PINGBACK_REFLECTOR = &s0AUU
+var AttackPropertyIdentifier_WORDPRESS_PINGBACK_SOURCE = &s9SMG
+
+var AttackStatisticsDataItem = &sKb0V
+var AttackStatisticsDataItem_AttackVolume = &swYBO
+var AttackStatisticsDataItem_AttackCount = &sf2Ty
+
+var _AttackStatisticsDataList = &sXTXL
+var _AttackStatisticsDataList_member = &s0aLk
+
+var _AttackSummaries = &sL6G9
+var _AttackSummaries_member = &sypt9
+
+var AttackSummary = &sbzaF
+var AttackSummary_AttackId = &sLXt9
+var AttackSummary_ResourceArn = &s5qqS
+var AttackSummary_StartTime = &sNanK
+var AttackSummary_EndTime = &sPDbd
+var AttackSummary_AttackVectors = &spfQ9
+
+var _AttackTimestamp = &sM0PU
+
+var AttackVectorDescription = &s1mkX
+var AttackVectorDescription_VectorType = &sQPlP
+
+var _AttackVectorDescriptionList = &spg4F
+var _AttackVectorDescriptionList_member = &sFjCE
+
+var AttackVolume = &s1b19
+var AttackVolume_BitsPerSecond = &sqLGI
+var AttackVolume_PacketsPerSecond = &sSqoN
+var AttackVolume_RequestsPerSecond = &skA57
+
+var AttackVolumeStatistics = &sJ9eU
+var AttackVolumeStatistics_Max = &sPIxk
+
+var AutoRenew = &sADoU
+var AutoRenew_ENABLED = &ssSzB
+var AutoRenew_DISABLED = &sDJ1P
+
+var BlockAction = &sWJpU
+
+var _ContactNotes = &sUq4Q
+
+var Contributor = &stzfr
+var Contributor_Name = &sjSNt
+var Contributor_Value = &shvUL
+
+var CountAction = &sn14Q
+
+var _Double = &sy7ad
+
+var _DurationInSeconds = &s1FaQ
+
+var _EmailAddress = &sjfig
+
+var EmergencyContact = &scJhG
+var EmergencyContact_EmailAddress = &sepUS
+var EmergencyContact_PhoneNumber = &sGnem
+var EmergencyContact_ContactNotes = &sNObp
+
+var _EmergencyContactList = &srHuf
+var _EmergencyContactList_member = &snwrh
+
+var _errorMessage = &slIeI
+
+var _HealthCheckArn = &sFu1k
+
+var _HealthCheckId = &sRoq0
+
+var _HealthCheckIds = &sMOSh
+var _HealthCheckIds_member = &sOVmb
+
+var InclusionProtectionFilters = &sNNM6
+var InclusionProtectionFilters_ResourceArns = &saqc6
+var InclusionProtectionFilters_ProtectionNames = &sgL8R
+var InclusionProtectionFilters_ResourceTypes = &sCtdI
+
+var InclusionProtectionGroupFilters = &sRqym
+var InclusionProtectionGroupFilters_ProtectionGroupIds = &s5f2J
+var InclusionProtectionGroupFilters_Patterns = &saV0l
+var InclusionProtectionGroupFilters_ResourceTypes = &sKMOu
+var InclusionProtectionGroupFilters_Aggregations = &sAzeb
+
+var _Integer = &saffA
+
+var InternalErrorException = &sTIPd
+var InternalErrorException_message = &sDNYb
+
+var InvalidOperationException = &szGB0
+var InvalidOperationException_message = &slVxe
+
+var InvalidPaginationTokenException = &skE7r
+var InvalidPaginationTokenException_message = &sjrKw
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+var InvalidParameterException_reason = &spDpk
+var InvalidParameterException_fields = &sKols
+
+var InvalidResourceException = &slper
+var InvalidResourceException_message = &sny6e
+
+var Limit = &stLOj
+var Limit_Type = &sBuuN
+var Limit_Max = &sdj7q
+
+var _LimitNumber = &sdqyf
+
+var _Limits = &sDWAh
+var _Limits_member = &ssbjM
+
+var LimitsExceededException = &skHGy
+var LimitsExceededException_message = &sxQEP
+var LimitsExceededException_Type = &sWsfL
+var LimitsExceededException_Limit = &s8PS6
+
+var _LimitType = &s8xR9
+
+var LockedSubscriptionException = &sYqkD
+var LockedSubscriptionException_message = &sXjzT
+
+var _LogBucket = &s1Bk6
+
+var _LogBucketList = &sbsYL
+var _LogBucketList_member = &sxNpI
+
+var _Long = &shAv0
+
+var _MaxResults = &sXYwW
+
+var Mitigation = &s1zTY
+var Mitigation_MitigationName = &s9knN
+
+var _MitigationList = &s4Zg7
+var _MitigationList_member = &sNGNo
+
+var NoAssociatedRoleException = &sE2qj
+var NoAssociatedRoleException_message = &sTdzi
+
+var OptimisticLockException = &stdzC
+var OptimisticLockException_message = &sjYLd
+
+var _PhoneNumber = &sKrWq
+
+var ProactiveEngagementStatus = &sgIKt
+var ProactiveEngagementStatus_ENABLED = &s1gqH
+var ProactiveEngagementStatus_DISABLED = &syNM0
+var ProactiveEngagementStatus_PENDING = &sPcMO
+
+var ProtectedResourceType = &sdv5s
+var ProtectedResourceType_CLOUDFRONT_DISTRIBUTION = &sfzFF
+var ProtectedResourceType_ROUTE_53_HOSTED_ZONE = &sL9oh
+var ProtectedResourceType_ELASTIC_IP_ALLOCATION = &sDxGL
+var ProtectedResourceType_CLASSIC_LOAD_BALANCER = &s6Naf
+var ProtectedResourceType_APPLICATION_LOAD_BALANCER = &snRrR
+var ProtectedResourceType_GLOBAL_ACCELERATOR = &sN68j
+
+var _ProtectedResourceTypeFilters = &s3GtA
+var _ProtectedResourceTypeFilters_member = &stobi
+
+var Protection = &sX7YU
+var Protection_Id = &sKjHN
+var Protection_Name = &sinwm
+var Protection_ResourceArn = &s32Ze
+var Protection_HealthCheckIds = &sr8L4
+var Protection_ProtectionArn = &stFQc
+var Protection_ApplicationLayerAutomaticResponseConfiguration = &s2Vbh
+
+var ProtectionGroup = &sLGLd
+var ProtectionGroup_ProtectionGroupId = &sUVGu
+var ProtectionGroup_Aggregation = &sxVea
+var ProtectionGroup_Pattern = &spk6G
+var ProtectionGroup_ResourceType = &sQLbX
+var ProtectionGroup_Members = &sMOHJ
+var ProtectionGroup_ProtectionGroupArn = &ssa4E
+
+var ProtectionGroupAggregation = &sDkPO
+var ProtectionGroupAggregation_SUM = &sRIMN
+var ProtectionGroupAggregation_MEAN = &sfjwF
+var ProtectionGroupAggregation_MAX = &sjVXq
+
+var _ProtectionGroupAggregationFilters = &silXo
+var _ProtectionGroupAggregationFilters_member = &sF7vK
+
+var ProtectionGroupArbitraryPatternLimits = &sTO6P
+var ProtectionGroupArbitraryPatternLimits_MaxMembers = &szS6w
+
+var _ProtectionGroupId = &sNgqh
+
+var _ProtectionGroupIdFilters = &sC7Ec
+var _ProtectionGroupIdFilters_member = &sKzNZ
+
+var ProtectionGroupLimits = &s1koQ
+var ProtectionGroupLimits_MaxProtectionGroups = &seCVi
+var ProtectionGroupLimits_PatternTypeLimits = &sl2tF
+
+var _ProtectionGroupMembers = &sm1nJ
+var _ProtectionGroupMembers_member = &sX3pB
+
+var ProtectionGroupPattern = &sR4fT
+var ProtectionGroupPattern_ALL = &sHJBN
+var ProtectionGroupPattern_ARBITRARY = &szf0K
+var ProtectionGroupPattern_BY_RESOURCE_TYPE = &s0RMy
+
+var _ProtectionGroupPatternFilters = &s4K2h
+var _ProtectionGroupPatternFilters_member = &sCYml
+
+var ProtectionGroupPatternTypeLimits = &sXfO5
+var ProtectionGroupPatternTypeLimits_ArbitraryPatternLimits = &s26Ev
+
+var _ProtectionGroups = &sNWhM
+var _ProtectionGroups_member = &sOSM2
+
+var _ProtectionId = &sZMmj
+
+var ProtectionLimits = &s3OqP
+var ProtectionLimits_ProtectedResourceTypeLimits = &sgfdi
+
+var _ProtectionName = &sOXYB
+
+var _ProtectionNameFilters = &sRqAz
+var _ProtectionNameFilters_member = &slO72
+
+var _Protections = &srNVg
+var _Protections_member = &sLXoT
+
+var ResourceAlreadyExistsException = &smHkZ
+var ResourceAlreadyExistsException_message = &sc2lS
+var ResourceAlreadyExistsException_resourceType = &s4T7q
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceArnFilterList = &sQC4J
+var _ResourceArnFilterList_member = &sJebA
+
+var _ResourceArnFilters = &szF7S
+var _ResourceArnFilters_member = &sKKKt
+
+var _ResourceArnList = &s2wrj
+var _ResourceArnList_member = &sl0QT
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ResponseAction = &s642D
+var ResponseAction_Block = &stwqU
+var ResponseAction_Count = &sGTiu
+
+var _RoleArn = &sRsV6
+
+var _String = &sLdlk
+
+var SubResourceSummary = &sFchZ
+var SubResourceSummary_Type = &s1j7v
+var SubResourceSummary_Id = &stB2Y
+var SubResourceSummary_AttackVectors = &s8vpe
+var SubResourceSummary_Counters = &sMfhO
+
+var _SubResourceSummaryList = &sEipO
+var _SubResourceSummaryList_member = &sauvf
+
+var SubResourceType = &sDGHf
+var SubResourceType_IP = &ssf9B
+var SubResourceType_URL = &siZhx
+
+var Subscription = &sBSvj
+var Subscription_StartTime = &serRk
+var Subscription_EndTime = &sIt8l
+var Subscription_TimeCommitmentInSeconds = &s3EAO
+var Subscription_AutoRenew = &sjmIO
+var Subscription_Limits = &seNxE
+var Subscription_ProactiveEngagementStatus = &slm6J
+var Subscription_SubscriptionLimits = &sbYOt
+var Subscription_SubscriptionArn = &seo1O
+
+var SubscriptionLimits = &s0kc8
+var SubscriptionLimits_ProtectionLimits = &snxxb
+var SubscriptionLimits_ProtectionGroupLimits = &sNYTg
+
+var SubscriptionState = &sRshT
+var SubscriptionState_ACTIVE = &sx8QX
+var SubscriptionState_INACTIVE = &sUnXc
+
+var SummarizedAttackVector = &sbaJb
+var SummarizedAttackVector_VectorType = &sHUcw
+var SummarizedAttackVector_VectorCounters = &syg3U
+
+var _SummarizedAttackVectorList = &s3eGa
+var _SummarizedAttackVectorList_member = &sjIYs
+
+var SummarizedCounter = &sYkd5
+var SummarizedCounter_Name = &srATF
+var SummarizedCounter_Max = &sGHvf
+var SummarizedCounter_Average = &si2GK
+var SummarizedCounter_Sum = &scV8p
+var SummarizedCounter_N = &sdKaV
+var SummarizedCounter_Unit = &s9pFW
+
+var _SummarizedCounterList = &sW4Bq
+var _SummarizedCounterList_member = &sHziN
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TimeRange = &soAhg
+var TimeRange_FromInclusive = &sFkgp
+var TimeRange_ToExclusive = &skDXd
+
+var _Timestamp = &snIVj
+
+var _Token = &su3R1
+
+var _TopContributors = &sHuri
+var _TopContributors_member = &s7E11
+
+var Unit = &s63xF
+var Unit_BITS = &sshAj
+var Unit_BYTES = &sXcV9
+var Unit_PACKETS = &ssYdB
+var Unit_REQUESTS = &sC2iY
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var AssociateDRTLogBucketRequest = &s2yNa
+var AssociateDRTLogBucketRequest_LogBucket = &sUo7M
+
+var AssociateDRTLogBucketResponse = &stSSV
+
+var AssociateDRTRoleRequest = &sjhUZ
+var AssociateDRTRoleRequest_RoleArn = &sH6HB
+
+var AssociateDRTRoleResponse = &sylPM
+
+var AssociateHealthCheckRequest = &suraZ
+var AssociateHealthCheckRequest_ProtectionId = &smuBF
+var AssociateHealthCheckRequest_HealthCheckArn = &sttVe
+
+var AssociateHealthCheckResponse = &sCDvW
+
+var AssociateProactiveEngagementDetailsRequest = &s9D64
+var AssociateProactiveEngagementDetailsRequest_EmergencyContactList = &sd6Gs
+
+var AssociateProactiveEngagementDetailsResponse = &sO9CS
+
+var CreateProtectionGroupRequest = &sy8Qu
+var CreateProtectionGroupRequest_ProtectionGroupId = &sorhB
+var CreateProtectionGroupRequest_Aggregation = &snXPW
+var CreateProtectionGroupRequest_Pattern = &sflBE
+var CreateProtectionGroupRequest_ResourceType = &s2amt
+var CreateProtectionGroupRequest_Members = &s2Vh8
+var CreateProtectionGroupRequest_Tags = &sH38L
+
+var CreateProtectionGroupResponse = &sRrup
+
+var CreateProtectionRequest = &sT8jk
+var CreateProtectionRequest_Name = &sPVXO
+var CreateProtectionRequest_ResourceArn = &s8sr2
+var CreateProtectionRequest_Tags = &sJvwx
+
+var CreateProtectionResponse = &sSOXk
+var CreateProtectionResponse_ProtectionId = &sf3Wk
+
+var CreateSubscriptionRequest = &s5gkm
+
+var CreateSubscriptionResponse = &sDr8S
+
+var DeleteProtectionGroupRequest = &sULHF
+var DeleteProtectionGroupRequest_ProtectionGroupId = &sQwpl
+
+var DeleteProtectionGroupResponse = &s5HFA
+
+var DeleteProtectionRequest = &swt6U
+var DeleteProtectionRequest_ProtectionId = &s03Bw
+
+var DeleteProtectionResponse = &sqPI3
+
+var DeleteSubscriptionRequest = &s7wuJ
+
+var DeleteSubscriptionResponse = &sMHMn
+
+var DescribeAttackRequest = &s7ARm
+var DescribeAttackRequest_AttackId = &saIgx
+
+var DescribeAttackResponse = &sRpNe
+var DescribeAttackResponse_Attack = &sJ6gt
+
+var DescribeAttackStatisticsRequest = &s8cPj
+
+var DescribeAttackStatisticsResponse = &sQTLM
+var DescribeAttackStatisticsResponse_TimeRange = &s4YFB
+var DescribeAttackStatisticsResponse_DataItems = &s0Dr9
+
+var DescribeDRTAccessRequest = &sB741
+
+var DescribeDRTAccessResponse = &sp3Ep
+var DescribeDRTAccessResponse_RoleArn = &sQeau
+var DescribeDRTAccessResponse_LogBucketList = &satf3
+
+var DescribeEmergencyContactSettingsRequest = &s3VW1
+
+var DescribeEmergencyContactSettingsResponse = &s1u94
+var DescribeEmergencyContactSettingsResponse_EmergencyContactList = &sxbFu
+
+var DescribeProtectionGroupRequest = &sNypO
+var DescribeProtectionGroupRequest_ProtectionGroupId = &s2NAN
+
+var DescribeProtectionGroupResponse = &sPNXs
+var DescribeProtectionGroupResponse_ProtectionGroup = &s1xUE
+
+var DescribeProtectionRequest = &shBt3
+var DescribeProtectionRequest_ProtectionId = &sQ6jr
+var DescribeProtectionRequest_ResourceArn = &sxo7E
+
+var DescribeProtectionResponse = &sMl10
+var DescribeProtectionResponse_Protection = &sem1H
+
+var DescribeSubscriptionRequest = &sJ22z
+
+var DescribeSubscriptionResponse = &sv0ar
+var DescribeSubscriptionResponse_Subscription = &sQLac
+
+var DisableApplicationLayerAutomaticResponseRequest = &scK5J
+var DisableApplicationLayerAutomaticResponseRequest_ResourceArn = &s3Rz5
+
+var DisableApplicationLayerAutomaticResponseResponse = &sqs03
+
+var DisableProactiveEngagementRequest = &sfaG0
+
+var DisableProactiveEngagementResponse = &sjCI0
+
+var DisassociateDRTLogBucketRequest = &sgPBC
+var DisassociateDRTLogBucketRequest_LogBucket = &sbfE9
+
+var DisassociateDRTLogBucketResponse = &s6xaV
+
+var DisassociateDRTRoleRequest = &sXcgJ
+
+var DisassociateDRTRoleResponse = &ssbtt
+
+var DisassociateHealthCheckRequest = &sdaW3
+var DisassociateHealthCheckRequest_ProtectionId = &s9u1r
+var DisassociateHealthCheckRequest_HealthCheckArn = &svBLf
+
+var DisassociateHealthCheckResponse = &s2JfD
+
+var EnableApplicationLayerAutomaticResponseRequest = &s8dvA
+var EnableApplicationLayerAutomaticResponseRequest_ResourceArn = &szcDE
+var EnableApplicationLayerAutomaticResponseRequest_Action = &sHt6c
+
+var EnableApplicationLayerAutomaticResponseResponse = &siWDo
+
+var EnableProactiveEngagementRequest = &s0jsG
+
+var EnableProactiveEngagementResponse = &sWyuq
+
+var GetSubscriptionStateRequest = &sl77M
+
+var GetSubscriptionStateResponse = &sQcaG
+var GetSubscriptionStateResponse_SubscriptionState = &sWVK2
+
+var ListAttacksRequest = &sHIoB
+var ListAttacksRequest_ResourceArns = &sHiam
+var ListAttacksRequest_StartTime = &sRD7J
+var ListAttacksRequest_EndTime = &snEGh
+var ListAttacksRequest_NextToken = &sjwGW
+var ListAttacksRequest_MaxResults = &spP1C
+
+var ListAttacksResponse = &s1Iwe
+var ListAttacksResponse_AttackSummaries = &spN6t
+var ListAttacksResponse_NextToken = &sdvPj
+
+var ListProtectionGroupsRequest = &sEOOd
+var ListProtectionGroupsRequest_NextToken = &sG375
+var ListProtectionGroupsRequest_MaxResults = &sCAHG
+var ListProtectionGroupsRequest_InclusionFilters = &sq4B5
+
+var ListProtectionGroupsResponse = &sfLd8
+var ListProtectionGroupsResponse_ProtectionGroups = &sxf2o
+var ListProtectionGroupsResponse_NextToken = &s9TUs
+
+var ListProtectionsRequest = &sCZY0
+var ListProtectionsRequest_NextToken = &sarHC
+var ListProtectionsRequest_MaxResults = &sJZ86
+var ListProtectionsRequest_InclusionFilters = &sFx9V
+
+var ListProtectionsResponse = &snl4J
+var ListProtectionsResponse_Protections = &sdkMZ
+var ListProtectionsResponse_NextToken = &ssSP7
+
+var ListResourcesInProtectionGroupRequest = &sA1VO
+var ListResourcesInProtectionGroupRequest_ProtectionGroupId = &sg8UP
+var ListResourcesInProtectionGroupRequest_NextToken = &suMdn
+var ListResourcesInProtectionGroupRequest_MaxResults = &sBARV
+
+var ListResourcesInProtectionGroupResponse = &sKOo1
+var ListResourcesInProtectionGroupResponse_ResourceArns = &sw4BF
+var ListResourcesInProtectionGroupResponse_NextToken = &sJH2R
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateApplicationLayerAutomaticResponseRequest = &sn9t6
+var UpdateApplicationLayerAutomaticResponseRequest_ResourceArn = &sIHUK
+var UpdateApplicationLayerAutomaticResponseRequest_Action = &stCcn
+
+var UpdateApplicationLayerAutomaticResponseResponse = &s9hHQ
+
+var UpdateEmergencyContactSettingsRequest = &sP87e
+var UpdateEmergencyContactSettingsRequest_EmergencyContactList = &sxtam
+
+var UpdateEmergencyContactSettingsResponse = &s8w78
+
+var UpdateProtectionGroupRequest = &s9zgY
+var UpdateProtectionGroupRequest_ProtectionGroupId = &sbn6b
+var UpdateProtectionGroupRequest_Aggregation = &ss8H4
+var UpdateProtectionGroupRequest_Pattern = &spWY7
+var UpdateProtectionGroupRequest_ResourceType = &scl99
+var UpdateProtectionGroupRequest_Members = &ssvyS
+
+var UpdateProtectionGroupResponse = &s6K4y
+
+var UpdateSubscriptionRequest = &sz2er
+var UpdateSubscriptionRequest_AutoRenew = &sHn6n
+
+var UpdateSubscriptionResponse = &sMJnl
+
+var AWSShield_20160616 = &smithy.ServiceSchema{Schema: &soNVJ, Version: "2016-06-02"}

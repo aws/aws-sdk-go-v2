@@ -7,1822 +7,1013 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateCallAnalyticsCategory                                           smithy.SchemaExtensions
-	eCreateLanguageModel                                                   smithy.SchemaExtensions
-	eCreateMedicalVocabulary                                               smithy.SchemaExtensions
-	eCreateVocabulary                                                      smithy.SchemaExtensions
-	eCreateVocabularyFilter                                                smithy.SchemaExtensions
-	eDeleteCallAnalyticsCategory                                           smithy.SchemaExtensions
-	eDeleteCallAnalyticsJob                                                smithy.SchemaExtensions
-	eDeleteLanguageModel                                                   smithy.SchemaExtensions
-	eDeleteMedicalScribeJob                                                smithy.SchemaExtensions
-	eDeleteMedicalTranscriptionJob                                         smithy.SchemaExtensions
-	eDeleteMedicalVocabulary                                               smithy.SchemaExtensions
-	eDeleteTranscriptionJob                                                smithy.SchemaExtensions
-	eDeleteVocabulary                                                      smithy.SchemaExtensions
-	eDeleteVocabularyFilter                                                smithy.SchemaExtensions
-	eDescribeLanguageModel                                                 smithy.SchemaExtensions
-	eGetCallAnalyticsCategory                                              smithy.SchemaExtensions
-	eGetCallAnalyticsJob                                                   smithy.SchemaExtensions
-	eGetMedicalScribeJob                                                   smithy.SchemaExtensions
-	eGetMedicalTranscriptionJob                                            smithy.SchemaExtensions
-	eGetMedicalVocabulary                                                  smithy.SchemaExtensions
-	eGetTranscriptionJob                                                   smithy.SchemaExtensions
-	eGetVocabulary                                                         smithy.SchemaExtensions
-	eGetVocabularyFilter                                                   smithy.SchemaExtensions
-	eListCallAnalyticsCategories                                           smithy.SchemaExtensions
-	eListCallAnalyticsJobs                                                 smithy.SchemaExtensions
-	eListLanguageModels                                                    smithy.SchemaExtensions
-	eListMedicalScribeJobs                                                 smithy.SchemaExtensions
-	eListMedicalTranscriptionJobs                                          smithy.SchemaExtensions
-	eListMedicalVocabularies                                               smithy.SchemaExtensions
-	eListTagsForResource                                                   smithy.SchemaExtensions
-	eListTranscriptionJobs                                                 smithy.SchemaExtensions
-	eListVocabularies                                                      smithy.SchemaExtensions
-	eListVocabularyFilters                                                 smithy.SchemaExtensions
-	eStartCallAnalyticsJob                                                 smithy.SchemaExtensions
-	eStartMedicalScribeJob                                                 smithy.SchemaExtensions
-	eStartMedicalTranscriptionJob                                          smithy.SchemaExtensions
-	eStartTranscriptionJob                                                 smithy.SchemaExtensions
-	eTagResource                                                           smithy.SchemaExtensions
-	eTranscribeAudio                                                       smithy.SchemaExtensions
-	eUntagResource                                                         smithy.SchemaExtensions
-	eUpdateCallAnalyticsCategory                                           smithy.SchemaExtensions
-	eUpdateLanguageModel                                                   smithy.SchemaExtensions
-	eUpdateMedicalVocabulary                                               smithy.SchemaExtensions
-	eUpdateVocabulary                                                      smithy.SchemaExtensions
-	eUpdateVocabularyFilter                                                smithy.SchemaExtensions
-	e_Transcribe                                                           smithy.SchemaExtensions
-	eAbsoluteTimeRange                                                     smithy.SchemaExtensions
-	eAbsoluteTimeRange_StartTime                                           smithy.SchemaExtensions
-	eAbsoluteTimeRange_EndTime                                             smithy.SchemaExtensions
-	eAbsoluteTimeRange_First                                               smithy.SchemaExtensions
-	eAbsoluteTimeRange_Last                                                smithy.SchemaExtensions
-	eBadRequestException                                                   smithy.SchemaExtensions
-	eBadRequestException_Message                                           smithy.SchemaExtensions
-	eBadRequestException_Reason                                            smithy.SchemaExtensions
-	eBadRequestExceptionReason                                             smithy.SchemaExtensions
-	eBadRequestExceptionReason_AUDIO_TOO_LONG                              smithy.SchemaExtensions
-	eBadRequestExceptionReason_AUDIO_TOO_SHORT                             smithy.SchemaExtensions
-	eBadRequestExceptionReason_UNSUPPORTED_AUDIO_FORMAT                    smithy.SchemaExtensions
-	eBadRequestExceptionReason_UNSUPPORTED_CHANNEL_COUNT                   smithy.SchemaExtensions
-	eBadRequestExceptionReason_INVALID_AUDIO                               smithy.SchemaExtensions
-	eBadRequestExceptionReason_AUDIO_FILE_TOO_LARGE                        smithy.SchemaExtensions
-	eBadRequestExceptionReason_MEDIA_DOWNLOAD_FAILED                       smithy.SchemaExtensions
-	eBaseModelName                                                         smithy.SchemaExtensions
-	eBaseModelName_NARROW_BAND                                             smithy.SchemaExtensions
-	eBaseModelName_WIDE_BAND                                               smithy.SchemaExtensions
-	e_Boolean                                                              smithy.SchemaExtensions
-	eCallAnalyticsFeature                                                  smithy.SchemaExtensions
-	eCallAnalyticsFeature_GENERATIVE_SUMMARIZATION                         smithy.SchemaExtensions
-	eCallAnalyticsJob                                                      smithy.SchemaExtensions
-	eCallAnalyticsJob_CallAnalyticsJobName                                 smithy.SchemaExtensions
-	eCallAnalyticsJob_CallAnalyticsJobStatus                               smithy.SchemaExtensions
-	eCallAnalyticsJob_CallAnalyticsJobDetails                              smithy.SchemaExtensions
-	eCallAnalyticsJob_LanguageCode                                         smithy.SchemaExtensions
-	eCallAnalyticsJob_MediaSampleRateHertz                                 smithy.SchemaExtensions
-	eCallAnalyticsJob_MediaFormat                                          smithy.SchemaExtensions
-	eCallAnalyticsJob_Media                                                smithy.SchemaExtensions
-	eCallAnalyticsJob_Transcript                                           smithy.SchemaExtensions
-	eCallAnalyticsJob_StartTime                                            smithy.SchemaExtensions
-	eCallAnalyticsJob_CreationTime                                         smithy.SchemaExtensions
-	eCallAnalyticsJob_CompletionTime                                       smithy.SchemaExtensions
-	eCallAnalyticsJob_FailureReason                                        smithy.SchemaExtensions
-	eCallAnalyticsJob_DataAccessRoleArn                                    smithy.SchemaExtensions
-	eCallAnalyticsJob_IdentifiedLanguageScore                              smithy.SchemaExtensions
-	eCallAnalyticsJob_Settings                                             smithy.SchemaExtensions
-	eCallAnalyticsJob_ChannelDefinitions                                   smithy.SchemaExtensions
-	eCallAnalyticsJob_Tags                                                 smithy.SchemaExtensions
-	eCallAnalyticsJobDetails                                               smithy.SchemaExtensions
-	eCallAnalyticsJobDetails_Skipped                                       smithy.SchemaExtensions
-	e_CallAnalyticsJobName                                                 smithy.SchemaExtensions
-	eCallAnalyticsJobSettings                                              smithy.SchemaExtensions
-	eCallAnalyticsJobSettings_VocabularyName                               smithy.SchemaExtensions
-	eCallAnalyticsJobSettings_VocabularyFilterName                         smithy.SchemaExtensions
-	eCallAnalyticsJobSettings_VocabularyFilterMethod                       smithy.SchemaExtensions
-	eCallAnalyticsJobSettings_LanguageModelName                            smithy.SchemaExtensions
-	eCallAnalyticsJobSettings_ContentRedaction                             smithy.SchemaExtensions
-	eCallAnalyticsJobSettings_LanguageOptions                              smithy.SchemaExtensions
-	eCallAnalyticsJobSettings_LanguageIdSettings                           smithy.SchemaExtensions
-	eCallAnalyticsJobSettings_Summarization                                smithy.SchemaExtensions
-	eCallAnalyticsJobStatus                                                smithy.SchemaExtensions
-	eCallAnalyticsJobStatus_QUEUED                                         smithy.SchemaExtensions
-	eCallAnalyticsJobStatus_IN_PROGRESS                                    smithy.SchemaExtensions
-	eCallAnalyticsJobStatus_FAILED                                         smithy.SchemaExtensions
-	eCallAnalyticsJobStatus_COMPLETED                                      smithy.SchemaExtensions
-	e_CallAnalyticsJobSummaries                                            smithy.SchemaExtensions
-	e_CallAnalyticsJobSummaries_member                                     smithy.SchemaExtensions
-	eCallAnalyticsJobSummary                                               smithy.SchemaExtensions
-	eCallAnalyticsJobSummary_CallAnalyticsJobName                          smithy.SchemaExtensions
-	eCallAnalyticsJobSummary_CreationTime                                  smithy.SchemaExtensions
-	eCallAnalyticsJobSummary_StartTime                                     smithy.SchemaExtensions
-	eCallAnalyticsJobSummary_CompletionTime                                smithy.SchemaExtensions
-	eCallAnalyticsJobSummary_LanguageCode                                  smithy.SchemaExtensions
-	eCallAnalyticsJobSummary_CallAnalyticsJobStatus                        smithy.SchemaExtensions
-	eCallAnalyticsJobSummary_CallAnalyticsJobDetails                       smithy.SchemaExtensions
-	eCallAnalyticsJobSummary_FailureReason                                 smithy.SchemaExtensions
-	eCallAnalyticsSkippedFeature                                           smithy.SchemaExtensions
-	eCallAnalyticsSkippedFeature_Feature                                   smithy.SchemaExtensions
-	eCallAnalyticsSkippedFeature_ReasonCode                                smithy.SchemaExtensions
-	eCallAnalyticsSkippedFeature_Message                                   smithy.SchemaExtensions
-	e_CallAnalyticsSkippedFeatureList                                      smithy.SchemaExtensions
-	e_CallAnalyticsSkippedFeatureList_member                               smithy.SchemaExtensions
-	eCallAnalyticsSkippedReasonCode                                        smithy.SchemaExtensions
-	eCallAnalyticsSkippedReasonCode_INSUFFICIENT_CONVERSATION_CONTENT      smithy.SchemaExtensions
-	eCallAnalyticsSkippedReasonCode_FAILED_SAFETY_GUIDELINES               smithy.SchemaExtensions
-	e_CategoryName                                                         smithy.SchemaExtensions
-	eCategoryProperties                                                    smithy.SchemaExtensions
-	eCategoryProperties_CategoryName                                       smithy.SchemaExtensions
-	eCategoryProperties_Rules                                              smithy.SchemaExtensions
-	eCategoryProperties_CreateTime                                         smithy.SchemaExtensions
-	eCategoryProperties_LastUpdateTime                                     smithy.SchemaExtensions
-	eCategoryProperties_Tags                                               smithy.SchemaExtensions
-	eCategoryProperties_InputType                                          smithy.SchemaExtensions
-	e_CategoryPropertiesList                                               smithy.SchemaExtensions
-	e_CategoryPropertiesList_member                                        smithy.SchemaExtensions
-	eChannelDefinition                                                     smithy.SchemaExtensions
-	eChannelDefinition_ChannelId                                           smithy.SchemaExtensions
-	eChannelDefinition_ParticipantRole                                     smithy.SchemaExtensions
-	e_ChannelDefinitions                                                   smithy.SchemaExtensions
-	e_ChannelDefinitions_member                                            smithy.SchemaExtensions
-	e_ChannelId                                                            smithy.SchemaExtensions
-	eClinicalNoteGenerationSettings                                        smithy.SchemaExtensions
-	eClinicalNoteGenerationSettings_NoteTemplate                           smithy.SchemaExtensions
-	eCLMLanguageCode                                                       smithy.SchemaExtensions
-	eCLMLanguageCode_EN_US                                                 smithy.SchemaExtensions
-	eCLMLanguageCode_HI_IN                                                 smithy.SchemaExtensions
-	eCLMLanguageCode_ES_US                                                 smithy.SchemaExtensions
-	eCLMLanguageCode_EN_GB                                                 smithy.SchemaExtensions
-	eCLMLanguageCode_EN_AU                                                 smithy.SchemaExtensions
-	eCLMLanguageCode_DE_DE                                                 smithy.SchemaExtensions
-	eCLMLanguageCode_JA_JP                                                 smithy.SchemaExtensions
-	eConflictException                                                     smithy.SchemaExtensions
-	eConflictException_Message                                             smithy.SchemaExtensions
-	eContentRedaction                                                      smithy.SchemaExtensions
-	eContentRedaction_RedactionType                                        smithy.SchemaExtensions
-	eContentRedaction_RedactionOutput                                      smithy.SchemaExtensions
-	eContentRedaction_PiiEntityTypes                                       smithy.SchemaExtensions
-	e_DataAccessRoleArn                                                    smithy.SchemaExtensions
-	e_DateTime                                                             smithy.SchemaExtensions
-	e_Double                                                               smithy.SchemaExtensions
-	e_DurationInSeconds                                                    smithy.SchemaExtensions
-	eEncryptionConfiguration                                               smithy.SchemaExtensions
-	eEncryptionConfiguration_KMSEncryptionContext                          smithy.SchemaExtensions
-	eEncryptionConfiguration_KMSKey                                        smithy.SchemaExtensions
-	e_FailureReason                                                        smithy.SchemaExtensions
-	e_IdentifiedLanguageScore                                              smithy.SchemaExtensions
-	eInputDataConfig                                                       smithy.SchemaExtensions
-	eInputDataConfig_S3Uri                                                 smithy.SchemaExtensions
-	eInputDataConfig_TuningDataS3Uri                                       smithy.SchemaExtensions
-	eInputDataConfig_DataAccessRoleArn                                     smithy.SchemaExtensions
-	eInputType                                                             smithy.SchemaExtensions
-	eInputType_REAL_TIME                                                   smithy.SchemaExtensions
-	eInputType_POST_CALL                                                   smithy.SchemaExtensions
-	eInternalFailureException                                              smithy.SchemaExtensions
-	eInternalFailureException_Message                                      smithy.SchemaExtensions
-	eInterruptionFilter                                                    smithy.SchemaExtensions
-	eInterruptionFilter_Threshold                                          smithy.SchemaExtensions
-	eInterruptionFilter_ParticipantRole                                    smithy.SchemaExtensions
-	eInterruptionFilter_AbsoluteTimeRange                                  smithy.SchemaExtensions
-	eInterruptionFilter_RelativeTimeRange                                  smithy.SchemaExtensions
-	eInterruptionFilter_Negate                                             smithy.SchemaExtensions
-	e_ItemId                                                               smithy.SchemaExtensions
-	eJobExecutionSettings                                                  smithy.SchemaExtensions
-	eJobExecutionSettings_AllowDeferredExecution                           smithy.SchemaExtensions
-	eJobExecutionSettings_DataAccessRoleArn                                smithy.SchemaExtensions
-	e_KMSEncryptionContextMap                                              smithy.SchemaExtensions
-	e_KMSEncryptionContextMap_key                                          smithy.SchemaExtensions
-	e_KMSEncryptionContextMap_value                                        smithy.SchemaExtensions
-	e_KMSKeyId                                                             smithy.SchemaExtensions
-	eLanguageCode                                                          smithy.SchemaExtensions
-	eLanguageCode_AF_ZA                                                    smithy.SchemaExtensions
-	eLanguageCode_AR_AE                                                    smithy.SchemaExtensions
-	eLanguageCode_AR_SA                                                    smithy.SchemaExtensions
-	eLanguageCode_AM_ET                                                    smithy.SchemaExtensions
-	eLanguageCode_CY_GB                                                    smithy.SchemaExtensions
-	eLanguageCode_DA_DK                                                    smithy.SchemaExtensions
-	eLanguageCode_DE_CH                                                    smithy.SchemaExtensions
-	eLanguageCode_DE_DE                                                    smithy.SchemaExtensions
-	eLanguageCode_EN_AB                                                    smithy.SchemaExtensions
-	eLanguageCode_EN_AU                                                    smithy.SchemaExtensions
-	eLanguageCode_EN_GB                                                    smithy.SchemaExtensions
-	eLanguageCode_EN_IE                                                    smithy.SchemaExtensions
-	eLanguageCode_EN_IN                                                    smithy.SchemaExtensions
-	eLanguageCode_EN_US                                                    smithy.SchemaExtensions
-	eLanguageCode_EN_WL                                                    smithy.SchemaExtensions
-	eLanguageCode_ES_ES                                                    smithy.SchemaExtensions
-	eLanguageCode_ES_MX                                                    smithy.SchemaExtensions
-	eLanguageCode_ES_US                                                    smithy.SchemaExtensions
-	eLanguageCode_FA_AF                                                    smithy.SchemaExtensions
-	eLanguageCode_FA_IR                                                    smithy.SchemaExtensions
-	eLanguageCode_FR_CA                                                    smithy.SchemaExtensions
-	eLanguageCode_FR_FR                                                    smithy.SchemaExtensions
-	eLanguageCode_GA_IE                                                    smithy.SchemaExtensions
-	eLanguageCode_GD_GB                                                    smithy.SchemaExtensions
-	eLanguageCode_HE_IL                                                    smithy.SchemaExtensions
-	eLanguageCode_HI_IN                                                    smithy.SchemaExtensions
-	eLanguageCode_HT_HT                                                    smithy.SchemaExtensions
-	eLanguageCode_ID_ID                                                    smithy.SchemaExtensions
-	eLanguageCode_IT_IT                                                    smithy.SchemaExtensions
-	eLanguageCode_JA_JP                                                    smithy.SchemaExtensions
-	eLanguageCode_JV_ID                                                    smithy.SchemaExtensions
-	eLanguageCode_KM_KH                                                    smithy.SchemaExtensions
-	eLanguageCode_KO_KR                                                    smithy.SchemaExtensions
-	eLanguageCode_MY_MM                                                    smithy.SchemaExtensions
-	eLanguageCode_MS_MY                                                    smithy.SchemaExtensions
-	eLanguageCode_NL_NL                                                    smithy.SchemaExtensions
-	eLanguageCode_PT_BR                                                    smithy.SchemaExtensions
-	eLanguageCode_PT_PT                                                    smithy.SchemaExtensions
-	eLanguageCode_RU_RU                                                    smithy.SchemaExtensions
-	eLanguageCode_TA_IN                                                    smithy.SchemaExtensions
-	eLanguageCode_TE_IN                                                    smithy.SchemaExtensions
-	eLanguageCode_TR_TR                                                    smithy.SchemaExtensions
-	eLanguageCode_ZH_CN                                                    smithy.SchemaExtensions
-	eLanguageCode_ZH_TW                                                    smithy.SchemaExtensions
-	eLanguageCode_TH_TH                                                    smithy.SchemaExtensions
-	eLanguageCode_EN_ZA                                                    smithy.SchemaExtensions
-	eLanguageCode_EN_NZ                                                    smithy.SchemaExtensions
-	eLanguageCode_VI_VN                                                    smithy.SchemaExtensions
-	eLanguageCode_SV_SE                                                    smithy.SchemaExtensions
-	eLanguageCode_AB_GE                                                    smithy.SchemaExtensions
-	eLanguageCode_AST_ES                                                   smithy.SchemaExtensions
-	eLanguageCode_AZ_AZ                                                    smithy.SchemaExtensions
-	eLanguageCode_BA_RU                                                    smithy.SchemaExtensions
-	eLanguageCode_BE_BY                                                    smithy.SchemaExtensions
-	eLanguageCode_BG_BG                                                    smithy.SchemaExtensions
-	eLanguageCode_BN_IN                                                    smithy.SchemaExtensions
-	eLanguageCode_BS_BA                                                    smithy.SchemaExtensions
-	eLanguageCode_CA_ES                                                    smithy.SchemaExtensions
-	eLanguageCode_CKB_IQ                                                   smithy.SchemaExtensions
-	eLanguageCode_CKB_IR                                                   smithy.SchemaExtensions
-	eLanguageCode_CS_CZ                                                    smithy.SchemaExtensions
-	eLanguageCode_CY_WL                                                    smithy.SchemaExtensions
-	eLanguageCode_EL_GR                                                    smithy.SchemaExtensions
-	eLanguageCode_ET_EE                                                    smithy.SchemaExtensions
-	eLanguageCode_ET_ET                                                    smithy.SchemaExtensions
-	eLanguageCode_EU_ES                                                    smithy.SchemaExtensions
-	eLanguageCode_FI_FI                                                    smithy.SchemaExtensions
-	eLanguageCode_GL_ES                                                    smithy.SchemaExtensions
-	eLanguageCode_GU_IN                                                    smithy.SchemaExtensions
-	eLanguageCode_HA_NG                                                    smithy.SchemaExtensions
-	eLanguageCode_HR_HR                                                    smithy.SchemaExtensions
-	eLanguageCode_HU_HU                                                    smithy.SchemaExtensions
-	eLanguageCode_HY_AM                                                    smithy.SchemaExtensions
-	eLanguageCode_IS_IS                                                    smithy.SchemaExtensions
-	eLanguageCode_KA_GE                                                    smithy.SchemaExtensions
-	eLanguageCode_KAB_DZ                                                   smithy.SchemaExtensions
-	eLanguageCode_KK_KZ                                                    smithy.SchemaExtensions
-	eLanguageCode_KN_IN                                                    smithy.SchemaExtensions
-	eLanguageCode_KY_KG                                                    smithy.SchemaExtensions
-	eLanguageCode_LG_IN                                                    smithy.SchemaExtensions
-	eLanguageCode_LT_LT                                                    smithy.SchemaExtensions
-	eLanguageCode_LV_LV                                                    smithy.SchemaExtensions
-	eLanguageCode_MHR_RU                                                   smithy.SchemaExtensions
-	eLanguageCode_MI_NZ                                                    smithy.SchemaExtensions
-	eLanguageCode_MK_MK                                                    smithy.SchemaExtensions
-	eLanguageCode_ML_IN                                                    smithy.SchemaExtensions
-	eLanguageCode_MN_MN                                                    smithy.SchemaExtensions
-	eLanguageCode_MR_IN                                                    smithy.SchemaExtensions
-	eLanguageCode_MT_MT                                                    smithy.SchemaExtensions
-	eLanguageCode_NO_NO                                                    smithy.SchemaExtensions
-	eLanguageCode_NE_NP                                                    smithy.SchemaExtensions
-	eLanguageCode_OR_IN                                                    smithy.SchemaExtensions
-	eLanguageCode_PA_IN                                                    smithy.SchemaExtensions
-	eLanguageCode_PL_PL                                                    smithy.SchemaExtensions
-	eLanguageCode_PS_AF                                                    smithy.SchemaExtensions
-	eLanguageCode_RO_RO                                                    smithy.SchemaExtensions
-	eLanguageCode_RW_RW                                                    smithy.SchemaExtensions
-	eLanguageCode_SI_LK                                                    smithy.SchemaExtensions
-	eLanguageCode_SK_SK                                                    smithy.SchemaExtensions
-	eLanguageCode_SL_SI                                                    smithy.SchemaExtensions
-	eLanguageCode_SO_SO                                                    smithy.SchemaExtensions
-	eLanguageCode_SQ_AL                                                    smithy.SchemaExtensions
-	eLanguageCode_SR_RS                                                    smithy.SchemaExtensions
-	eLanguageCode_SU_ID                                                    smithy.SchemaExtensions
-	eLanguageCode_SW_BI                                                    smithy.SchemaExtensions
-	eLanguageCode_SW_KE                                                    smithy.SchemaExtensions
-	eLanguageCode_SW_RW                                                    smithy.SchemaExtensions
-	eLanguageCode_SW_TZ                                                    smithy.SchemaExtensions
-	eLanguageCode_SW_UG                                                    smithy.SchemaExtensions
-	eLanguageCode_TL_PH                                                    smithy.SchemaExtensions
-	eLanguageCode_TT_RU                                                    smithy.SchemaExtensions
-	eLanguageCode_UG_CN                                                    smithy.SchemaExtensions
-	eLanguageCode_UK_UA                                                    smithy.SchemaExtensions
-	eLanguageCode_UZ_UZ                                                    smithy.SchemaExtensions
-	eLanguageCode_WO_SN                                                    smithy.SchemaExtensions
-	eLanguageCode_ZH_HK                                                    smithy.SchemaExtensions
-	eLanguageCode_ZU_ZA                                                    smithy.SchemaExtensions
-	eLanguageCodeItem                                                      smithy.SchemaExtensions
-	eLanguageCodeItem_LanguageCode                                         smithy.SchemaExtensions
-	eLanguageCodeItem_DurationInSeconds                                    smithy.SchemaExtensions
-	e_LanguageCodeList                                                     smithy.SchemaExtensions
-	e_LanguageCodeList_member                                              smithy.SchemaExtensions
-	eLanguageDetectionMode                                                 smithy.SchemaExtensions
-	eLanguageDetectionMode_IDENTIFY_LANGUAGE                               smithy.SchemaExtensions
-	eLanguageIdSettings                                                    smithy.SchemaExtensions
-	eLanguageIdSettings_VocabularyName                                     smithy.SchemaExtensions
-	eLanguageIdSettings_VocabularyFilterName                               smithy.SchemaExtensions
-	eLanguageIdSettings_LanguageModelName                                  smithy.SchemaExtensions
-	e_LanguageIdSettingsMap                                                smithy.SchemaExtensions
-	e_LanguageIdSettingsMap_key                                            smithy.SchemaExtensions
-	e_LanguageIdSettingsMap_value                                          smithy.SchemaExtensions
-	eLanguageModel                                                         smithy.SchemaExtensions
-	eLanguageModel_ModelName                                               smithy.SchemaExtensions
-	eLanguageModel_CreateTime                                              smithy.SchemaExtensions
-	eLanguageModel_LastModifiedTime                                        smithy.SchemaExtensions
-	eLanguageModel_LanguageCode                                            smithy.SchemaExtensions
-	eLanguageModel_BaseModelName                                           smithy.SchemaExtensions
-	eLanguageModel_ModelStatus                                             smithy.SchemaExtensions
-	eLanguageModel_UpgradeAvailability                                     smithy.SchemaExtensions
-	eLanguageModel_FailureReason                                           smithy.SchemaExtensions
-	eLanguageModel_InputDataConfig                                         smithy.SchemaExtensions
-	eLanguageModel_EncryptionConfiguration                                 smithy.SchemaExtensions
-	e_LanguageOptions                                                      smithy.SchemaExtensions
-	e_LanguageOptions_member                                               smithy.SchemaExtensions
-	eLimitExceededException                                                smithy.SchemaExtensions
-	eLimitExceededException_Message                                        smithy.SchemaExtensions
-	e_MaxAlternatives                                                      smithy.SchemaExtensions
-	e_MaxResults                                                           smithy.SchemaExtensions
-	e_MaxSpeakers                                                          smithy.SchemaExtensions
-	eMedia                                                                 smithy.SchemaExtensions
-	eMedia_MediaFileUri                                                    smithy.SchemaExtensions
-	eMedia_RedactedMediaFileUri                                            smithy.SchemaExtensions
-	e_MediaBytesBlob                                                       smithy.SchemaExtensions
-	eMediaFormat                                                           smithy.SchemaExtensions
-	eMediaFormat_MP3                                                       smithy.SchemaExtensions
-	eMediaFormat_MP4                                                       smithy.SchemaExtensions
-	eMediaFormat_WAV                                                       smithy.SchemaExtensions
-	eMediaFormat_FLAC                                                      smithy.SchemaExtensions
-	eMediaFormat_OGG                                                       smithy.SchemaExtensions
-	eMediaFormat_AMR                                                       smithy.SchemaExtensions
-	eMediaFormat_WEBM                                                      smithy.SchemaExtensions
-	eMediaFormat_M4A                                                       smithy.SchemaExtensions
-	e_MediaSampleRateHertz                                                 smithy.SchemaExtensions
-	eMedicalContentIdentificationType                                      smithy.SchemaExtensions
-	eMedicalContentIdentificationType_PHI                                  smithy.SchemaExtensions
-	e_MedicalMediaSampleRateHertz                                          smithy.SchemaExtensions
-	eMedicalScribeChannelDefinition                                        smithy.SchemaExtensions
-	eMedicalScribeChannelDefinition_ChannelId                              smithy.SchemaExtensions
-	eMedicalScribeChannelDefinition_ParticipantRole                        smithy.SchemaExtensions
-	e_MedicalScribeChannelDefinitions                                      smithy.SchemaExtensions
-	e_MedicalScribeChannelDefinitions_member                               smithy.SchemaExtensions
-	e_MedicalScribeChannelId                                               smithy.SchemaExtensions
-	eMedicalScribeContext                                                  smithy.SchemaExtensions
-	eMedicalScribeContext_PatientContext                                   smithy.SchemaExtensions
-	eMedicalScribeJob                                                      smithy.SchemaExtensions
-	eMedicalScribeJob_MedicalScribeJobName                                 smithy.SchemaExtensions
-	eMedicalScribeJob_MedicalScribeJobStatus                               smithy.SchemaExtensions
-	eMedicalScribeJob_LanguageCode                                         smithy.SchemaExtensions
-	eMedicalScribeJob_Media                                                smithy.SchemaExtensions
-	eMedicalScribeJob_MedicalScribeOutput                                  smithy.SchemaExtensions
-	eMedicalScribeJob_StartTime                                            smithy.SchemaExtensions
-	eMedicalScribeJob_CreationTime                                         smithy.SchemaExtensions
-	eMedicalScribeJob_CompletionTime                                       smithy.SchemaExtensions
-	eMedicalScribeJob_FailureReason                                        smithy.SchemaExtensions
-	eMedicalScribeJob_Settings                                             smithy.SchemaExtensions
-	eMedicalScribeJob_DataAccessRoleArn                                    smithy.SchemaExtensions
-	eMedicalScribeJob_ChannelDefinitions                                   smithy.SchemaExtensions
-	eMedicalScribeJob_MedicalScribeContextProvided                         smithy.SchemaExtensions
-	eMedicalScribeJob_Tags                                                 smithy.SchemaExtensions
-	eMedicalScribeJobStatus                                                smithy.SchemaExtensions
-	eMedicalScribeJobStatus_QUEUED                                         smithy.SchemaExtensions
-	eMedicalScribeJobStatus_IN_PROGRESS                                    smithy.SchemaExtensions
-	eMedicalScribeJobStatus_FAILED                                         smithy.SchemaExtensions
-	eMedicalScribeJobStatus_COMPLETED                                      smithy.SchemaExtensions
-	e_MedicalScribeJobSummaries                                            smithy.SchemaExtensions
-	e_MedicalScribeJobSummaries_member                                     smithy.SchemaExtensions
-	eMedicalScribeJobSummary                                               smithy.SchemaExtensions
-	eMedicalScribeJobSummary_MedicalScribeJobName                          smithy.SchemaExtensions
-	eMedicalScribeJobSummary_CreationTime                                  smithy.SchemaExtensions
-	eMedicalScribeJobSummary_StartTime                                     smithy.SchemaExtensions
-	eMedicalScribeJobSummary_CompletionTime                                smithy.SchemaExtensions
-	eMedicalScribeJobSummary_LanguageCode                                  smithy.SchemaExtensions
-	eMedicalScribeJobSummary_MedicalScribeJobStatus                        smithy.SchemaExtensions
-	eMedicalScribeJobSummary_FailureReason                                 smithy.SchemaExtensions
-	eMedicalScribeLanguageCode                                             smithy.SchemaExtensions
-	eMedicalScribeLanguageCode_EN_US                                       smithy.SchemaExtensions
-	eMedicalScribeNoteTemplate                                             smithy.SchemaExtensions
-	eMedicalScribeNoteTemplate_HISTORY_AND_PHYSICAL                        smithy.SchemaExtensions
-	eMedicalScribeNoteTemplate_GIRPP                                       smithy.SchemaExtensions
-	eMedicalScribeNoteTemplate_BIRP                                        smithy.SchemaExtensions
-	eMedicalScribeNoteTemplate_SIRP                                        smithy.SchemaExtensions
-	eMedicalScribeNoteTemplate_DAP                                         smithy.SchemaExtensions
-	eMedicalScribeNoteTemplate_BEHAVIORAL_SOAP                             smithy.SchemaExtensions
-	eMedicalScribeNoteTemplate_PHYSICAL_SOAP                               smithy.SchemaExtensions
-	eMedicalScribeOutput                                                   smithy.SchemaExtensions
-	eMedicalScribeOutput_TranscriptFileUri                                 smithy.SchemaExtensions
-	eMedicalScribeOutput_ClinicalDocumentUri                               smithy.SchemaExtensions
-	eMedicalScribeParticipantRole                                          smithy.SchemaExtensions
-	eMedicalScribeParticipantRole_PATIENT                                  smithy.SchemaExtensions
-	eMedicalScribeParticipantRole_CLINICIAN                                smithy.SchemaExtensions
-	eMedicalScribePatientContext                                           smithy.SchemaExtensions
-	eMedicalScribePatientContext_Pronouns                                  smithy.SchemaExtensions
-	eMedicalScribeSettings                                                 smithy.SchemaExtensions
-	eMedicalScribeSettings_ShowSpeakerLabels                               smithy.SchemaExtensions
-	eMedicalScribeSettings_MaxSpeakerLabels                                smithy.SchemaExtensions
-	eMedicalScribeSettings_ChannelIdentification                           smithy.SchemaExtensions
-	eMedicalScribeSettings_VocabularyName                                  smithy.SchemaExtensions
-	eMedicalScribeSettings_VocabularyFilterName                            smithy.SchemaExtensions
-	eMedicalScribeSettings_VocabularyFilterMethod                          smithy.SchemaExtensions
-	eMedicalScribeSettings_ClinicalNoteGenerationSettings                  smithy.SchemaExtensions
-	eMedicalTranscript                                                     smithy.SchemaExtensions
-	eMedicalTranscript_TranscriptFileUri                                   smithy.SchemaExtensions
-	eMedicalTranscriptionJob                                               smithy.SchemaExtensions
-	eMedicalTranscriptionJob_MedicalTranscriptionJobName                   smithy.SchemaExtensions
-	eMedicalTranscriptionJob_TranscriptionJobStatus                        smithy.SchemaExtensions
-	eMedicalTranscriptionJob_LanguageCode                                  smithy.SchemaExtensions
-	eMedicalTranscriptionJob_MediaSampleRateHertz                          smithy.SchemaExtensions
-	eMedicalTranscriptionJob_MediaFormat                                   smithy.SchemaExtensions
-	eMedicalTranscriptionJob_Media                                         smithy.SchemaExtensions
-	eMedicalTranscriptionJob_Transcript                                    smithy.SchemaExtensions
-	eMedicalTranscriptionJob_StartTime                                     smithy.SchemaExtensions
-	eMedicalTranscriptionJob_CreationTime                                  smithy.SchemaExtensions
-	eMedicalTranscriptionJob_CompletionTime                                smithy.SchemaExtensions
-	eMedicalTranscriptionJob_FailureReason                                 smithy.SchemaExtensions
-	eMedicalTranscriptionJob_Settings                                      smithy.SchemaExtensions
-	eMedicalTranscriptionJob_ContentIdentificationType                     smithy.SchemaExtensions
-	eMedicalTranscriptionJob_Specialty                                     smithy.SchemaExtensions
-	eMedicalTranscriptionJob_Type                                          smithy.SchemaExtensions
-	eMedicalTranscriptionJob_Tags                                          smithy.SchemaExtensions
-	e_MedicalTranscriptionJobSummaries                                     smithy.SchemaExtensions
-	e_MedicalTranscriptionJobSummaries_member                              smithy.SchemaExtensions
-	eMedicalTranscriptionJobSummary                                        smithy.SchemaExtensions
-	eMedicalTranscriptionJobSummary_MedicalTranscriptionJobName            smithy.SchemaExtensions
-	eMedicalTranscriptionJobSummary_CreationTime                           smithy.SchemaExtensions
-	eMedicalTranscriptionJobSummary_StartTime                              smithy.SchemaExtensions
-	eMedicalTranscriptionJobSummary_CompletionTime                         smithy.SchemaExtensions
-	eMedicalTranscriptionJobSummary_LanguageCode                           smithy.SchemaExtensions
-	eMedicalTranscriptionJobSummary_TranscriptionJobStatus                 smithy.SchemaExtensions
-	eMedicalTranscriptionJobSummary_FailureReason                          smithy.SchemaExtensions
-	eMedicalTranscriptionJobSummary_OutputLocationType                     smithy.SchemaExtensions
-	eMedicalTranscriptionJobSummary_Specialty                              smithy.SchemaExtensions
-	eMedicalTranscriptionJobSummary_ContentIdentificationType              smithy.SchemaExtensions
-	eMedicalTranscriptionJobSummary_Type                                   smithy.SchemaExtensions
-	eMedicalTranscriptionSetting                                           smithy.SchemaExtensions
-	eMedicalTranscriptionSetting_ShowSpeakerLabels                         smithy.SchemaExtensions
-	eMedicalTranscriptionSetting_MaxSpeakerLabels                          smithy.SchemaExtensions
-	eMedicalTranscriptionSetting_ChannelIdentification                     smithy.SchemaExtensions
-	eMedicalTranscriptionSetting_ShowAlternatives                          smithy.SchemaExtensions
-	eMedicalTranscriptionSetting_MaxAlternatives                           smithy.SchemaExtensions
-	eMedicalTranscriptionSetting_VocabularyName                            smithy.SchemaExtensions
-	e_ModelName                                                            smithy.SchemaExtensions
-	e_Models                                                               smithy.SchemaExtensions
-	e_Models_member                                                        smithy.SchemaExtensions
-	eModelSettings                                                         smithy.SchemaExtensions
-	eModelSettings_LanguageModelName                                       smithy.SchemaExtensions
-	eModelStatus                                                           smithy.SchemaExtensions
-	eModelStatus_IN_PROGRESS                                               smithy.SchemaExtensions
-	eModelStatus_FAILED                                                    smithy.SchemaExtensions
-	eModelStatus_COMPLETED                                                 smithy.SchemaExtensions
-	e_NextToken                                                            smithy.SchemaExtensions
-	e_NonEmptyString                                                       smithy.SchemaExtensions
-	eNonTalkTimeFilter                                                     smithy.SchemaExtensions
-	eNonTalkTimeFilter_Threshold                                           smithy.SchemaExtensions
-	eNonTalkTimeFilter_AbsoluteTimeRange                                   smithy.SchemaExtensions
-	eNonTalkTimeFilter_RelativeTimeRange                                   smithy.SchemaExtensions
-	eNonTalkTimeFilter_Negate                                              smithy.SchemaExtensions
-	eNotFoundException                                                     smithy.SchemaExtensions
-	eNotFoundException_Message                                             smithy.SchemaExtensions
-	e_NumberOfChannels                                                     smithy.SchemaExtensions
-	e_NumberOfSpeakers                                                     smithy.SchemaExtensions
-	e_OutputBucketName                                                     smithy.SchemaExtensions
-	e_OutputKey                                                            smithy.SchemaExtensions
-	eOutputLocationType                                                    smithy.SchemaExtensions
-	eOutputLocationType_CUSTOMER_BUCKET                                    smithy.SchemaExtensions
-	eOutputLocationType_SERVICE_BUCKET                                     smithy.SchemaExtensions
-	eParticipantRole                                                       smithy.SchemaExtensions
-	eParticipantRole_AGENT                                                 smithy.SchemaExtensions
-	eParticipantRole_CUSTOMER                                              smithy.SchemaExtensions
-	e_Percentage                                                           smithy.SchemaExtensions
-	e_Phrase                                                               smithy.SchemaExtensions
-	e_Phrases                                                              smithy.SchemaExtensions
-	e_Phrases_member                                                       smithy.SchemaExtensions
-	ePiiEntityType                                                         smithy.SchemaExtensions
-	ePiiEntityType_BANK_ACCOUNT_NUMBER                                     smithy.SchemaExtensions
-	ePiiEntityType_BANK_ROUTING                                            smithy.SchemaExtensions
-	ePiiEntityType_CREDIT_DEBIT_NUMBER                                     smithy.SchemaExtensions
-	ePiiEntityType_CREDIT_DEBIT_CVV                                        smithy.SchemaExtensions
-	ePiiEntityType_CREDIT_DEBIT_EXPIRY                                     smithy.SchemaExtensions
-	ePiiEntityType_PIN                                                     smithy.SchemaExtensions
-	ePiiEntityType_EMAIL                                                   smithy.SchemaExtensions
-	ePiiEntityType_ADDRESS                                                 smithy.SchemaExtensions
-	ePiiEntityType_NAME                                                    smithy.SchemaExtensions
-	ePiiEntityType_PHONE                                                   smithy.SchemaExtensions
-	ePiiEntityType_SSN                                                     smithy.SchemaExtensions
-	ePiiEntityType_DATE_TIME                                               smithy.SchemaExtensions
-	ePiiEntityType_PASSPORT_NUMBER                                         smithy.SchemaExtensions
-	ePiiEntityType_DRIVER_ID                                               smithy.SchemaExtensions
-	ePiiEntityType_URL                                                     smithy.SchemaExtensions
-	ePiiEntityType_AGE                                                     smithy.SchemaExtensions
-	ePiiEntityType_USERNAME                                                smithy.SchemaExtensions
-	ePiiEntityType_PASSWORD                                                smithy.SchemaExtensions
-	ePiiEntityType_AWS_ACCESS_KEY                                          smithy.SchemaExtensions
-	ePiiEntityType_AWS_SECRET_KEY                                          smithy.SchemaExtensions
-	ePiiEntityType_IP_ADDRESS                                              smithy.SchemaExtensions
-	ePiiEntityType_MAC_ADDRESS                                             smithy.SchemaExtensions
-	ePiiEntityType_LICENSE_PLATE                                           smithy.SchemaExtensions
-	ePiiEntityType_VEHICLE_IDENTIFICATION_NUMBER                           smithy.SchemaExtensions
-	ePiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER                 smithy.SchemaExtensions
-	ePiiEntityType_CA_HEALTH_NUMBER                                        smithy.SchemaExtensions
-	ePiiEntityType_CA_SOCIAL_INSURANCE_NUMBER                              smithy.SchemaExtensions
-	ePiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER                       smithy.SchemaExtensions
-	ePiiEntityType_SWIFT_CODE                                              smithy.SchemaExtensions
-	ePiiEntityType_ALL                                                     smithy.SchemaExtensions
-	e_PiiEntityTypes                                                       smithy.SchemaExtensions
-	e_PiiEntityTypes_member                                                smithy.SchemaExtensions
-	e_PrintableNonEmptyString                                              smithy.SchemaExtensions
-	ePronouns                                                              smithy.SchemaExtensions
-	ePronouns_HE_HIM                                                       smithy.SchemaExtensions
-	ePronouns_SHE_HER                                                      smithy.SchemaExtensions
-	ePronouns_THEY_THEM                                                    smithy.SchemaExtensions
-	eRedactionOutput                                                       smithy.SchemaExtensions
-	eRedactionOutput_REDACTED                                              smithy.SchemaExtensions
-	eRedactionOutput_REDACTED_AND_UNREDACTED                               smithy.SchemaExtensions
-	eRedactionType                                                         smithy.SchemaExtensions
-	eRedactionType_PII                                                     smithy.SchemaExtensions
-	eRelativeTimeRange                                                     smithy.SchemaExtensions
-	eRelativeTimeRange_StartPercentage                                     smithy.SchemaExtensions
-	eRelativeTimeRange_EndPercentage                                       smithy.SchemaExtensions
-	eRelativeTimeRange_First                                               smithy.SchemaExtensions
-	eRelativeTimeRange_Last                                                smithy.SchemaExtensions
-	eRule                                                                  smithy.SchemaExtensions
-	eRule_NonTalkTimeFilter                                                smithy.SchemaExtensions
-	eRule_InterruptionFilter                                               smithy.SchemaExtensions
-	eRule_TranscriptFilter                                                 smithy.SchemaExtensions
-	eRule_SentimentFilter                                                  smithy.SchemaExtensions
-	e_RuleList                                                             smithy.SchemaExtensions
-	e_RuleList_member                                                      smithy.SchemaExtensions
-	eSentimentFilter                                                       smithy.SchemaExtensions
-	eSentimentFilter_Sentiments                                            smithy.SchemaExtensions
-	eSentimentFilter_AbsoluteTimeRange                                     smithy.SchemaExtensions
-	eSentimentFilter_RelativeTimeRange                                     smithy.SchemaExtensions
-	eSentimentFilter_ParticipantRole                                       smithy.SchemaExtensions
-	eSentimentFilter_Negate                                                smithy.SchemaExtensions
-	eSentimentValue                                                        smithy.SchemaExtensions
-	eSentimentValue_POSITIVE                                               smithy.SchemaExtensions
-	eSentimentValue_NEGATIVE                                               smithy.SchemaExtensions
-	eSentimentValue_NEUTRAL                                                smithy.SchemaExtensions
-	eSentimentValue_MIXED                                                  smithy.SchemaExtensions
-	e_SentimentValueList                                                   smithy.SchemaExtensions
-	e_SentimentValueList_member                                            smithy.SchemaExtensions
-	eSettings                                                              smithy.SchemaExtensions
-	eSettings_VocabularyName                                               smithy.SchemaExtensions
-	eSettings_ShowSpeakerLabels                                            smithy.SchemaExtensions
-	eSettings_MaxSpeakerLabels                                             smithy.SchemaExtensions
-	eSettings_ChannelIdentification                                        smithy.SchemaExtensions
-	eSettings_ShowAlternatives                                             smithy.SchemaExtensions
-	eSettings_MaxAlternatives                                              smithy.SchemaExtensions
-	eSettings_VocabularyFilterName                                         smithy.SchemaExtensions
-	eSettings_VocabularyFilterMethod                                       smithy.SchemaExtensions
-	eSpecialty                                                             smithy.SchemaExtensions
-	eSpecialty_PRIMARYCARE                                                 smithy.SchemaExtensions
-	e_String                                                               smithy.SchemaExtensions
-	e_StringTargetList                                                     smithy.SchemaExtensions
-	e_StringTargetList_member                                              smithy.SchemaExtensions
-	e_SubtitleFileUris                                                     smithy.SchemaExtensions
-	e_SubtitleFileUris_member                                              smithy.SchemaExtensions
-	eSubtitleFormat                                                        smithy.SchemaExtensions
-	eSubtitleFormat_VTT                                                    smithy.SchemaExtensions
-	eSubtitleFormat_SRT                                                    smithy.SchemaExtensions
-	e_SubtitleFormats                                                      smithy.SchemaExtensions
-	e_SubtitleFormats_member                                               smithy.SchemaExtensions
-	e_SubtitleOutputStartIndex                                             smithy.SchemaExtensions
-	eSubtitles                                                             smithy.SchemaExtensions
-	eSubtitles_Formats                                                     smithy.SchemaExtensions
-	eSubtitles_OutputStartIndex                                            smithy.SchemaExtensions
-	eSubtitlesOutput                                                       smithy.SchemaExtensions
-	eSubtitlesOutput_Formats                                               smithy.SchemaExtensions
-	eSubtitlesOutput_SubtitleFileUris                                      smithy.SchemaExtensions
-	eSubtitlesOutput_OutputStartIndex                                      smithy.SchemaExtensions
-	eSummarization                                                         smithy.SchemaExtensions
-	eSummarization_GenerateAbstractiveSummary                              smithy.SchemaExtensions
-	eSyncItem                                                              smithy.SchemaExtensions
-	eSyncItem_Id                                                           smithy.SchemaExtensions
-	eSyncItem_Content                                                      smithy.SchemaExtensions
-	eSyncItem_StartTime                                                    smithy.SchemaExtensions
-	eSyncItem_EndTime                                                      smithy.SchemaExtensions
-	eSyncItem_LanguageCode                                                 smithy.SchemaExtensions
-	eSyncItem_ChannelLabel                                                 smithy.SchemaExtensions
-	eSyncItem_SpeakerLabel                                                 smithy.SchemaExtensions
-	eSyncItem_VocabularyFilterMatch                                        smithy.SchemaExtensions
-	eSyncItem_Redactions                                                   smithy.SchemaExtensions
-	e_SyncItemList                                                         smithy.SchemaExtensions
-	e_SyncItemList_member                                                  smithy.SchemaExtensions
-	eSyncLanguage                                                          smithy.SchemaExtensions
-	eSyncLanguage_EN                                                       smithy.SchemaExtensions
-	eSyncLanguage_ES                                                       smithy.SchemaExtensions
-	eSyncLanguage_FR                                                       smithy.SchemaExtensions
-	eSyncLanguage_IT                                                       smithy.SchemaExtensions
-	eSyncLanguage_DE                                                       smithy.SchemaExtensions
-	eSyncLanguage_JA                                                       smithy.SchemaExtensions
-	eSyncLanguage_PT                                                       smithy.SchemaExtensions
-	eSyncLanguage_KO                                                       smithy.SchemaExtensions
-	eSyncLanguage_ZH_CN                                                    smithy.SchemaExtensions
-	eSyncLanguage_ZH_TW                                                    smithy.SchemaExtensions
-	eSyncLanguage_ZH_HK                                                    smithy.SchemaExtensions
-	eSyncLanguageCode                                                      smithy.SchemaExtensions
-	eSyncLanguageCode_EN_US                                                smithy.SchemaExtensions
-	eSyncLanguageCode_EN_AB                                                smithy.SchemaExtensions
-	eSyncLanguageCode_EN_AU                                                smithy.SchemaExtensions
-	eSyncLanguageCode_EN_GB                                                smithy.SchemaExtensions
-	eSyncLanguageCode_EN_IE                                                smithy.SchemaExtensions
-	eSyncLanguageCode_EN_IN                                                smithy.SchemaExtensions
-	eSyncLanguageCode_EN_WL                                                smithy.SchemaExtensions
-	eSyncLanguageCode_EN_ZA                                                smithy.SchemaExtensions
-	eSyncLanguageCode_EN_NZ                                                smithy.SchemaExtensions
-	eSyncLanguageCode_ES_US                                                smithy.SchemaExtensions
-	eSyncLanguageCode_ES_ES                                                smithy.SchemaExtensions
-	eSyncLanguageCode_ES_MX                                                smithy.SchemaExtensions
-	eSyncLanguageCode_FR_FR                                                smithy.SchemaExtensions
-	eSyncLanguageCode_FR_CA                                                smithy.SchemaExtensions
-	eSyncLanguageCode_IT_IT                                                smithy.SchemaExtensions
-	eSyncLanguageCode_DE_DE                                                smithy.SchemaExtensions
-	eSyncLanguageCode_DE_CH                                                smithy.SchemaExtensions
-	eSyncLanguageCode_JA_JP                                                smithy.SchemaExtensions
-	eSyncLanguageCode_PT_BR                                                smithy.SchemaExtensions
-	eSyncLanguageCode_PT_PT                                                smithy.SchemaExtensions
-	eSyncLanguageCode_ZH_CN                                                smithy.SchemaExtensions
-	eSyncLanguageCode_ZH_TW                                                smithy.SchemaExtensions
-	eSyncLanguageCode_ZH_HK                                                smithy.SchemaExtensions
-	eSyncLanguageCode_KO_KR                                                smithy.SchemaExtensions
-	eSyncLanguageCodeItem                                                  smithy.SchemaExtensions
-	eSyncLanguageCodeItem_LanguageCode                                     smithy.SchemaExtensions
-	eSyncLanguageCodeItem_DurationInSeconds                                smithy.SchemaExtensions
-	e_SyncLanguageCodeList                                                 smithy.SchemaExtensions
-	e_SyncLanguageCodeList_member                                          smithy.SchemaExtensions
-	e_SyncLanguageOptions                                                  smithy.SchemaExtensions
-	e_SyncLanguageOptions_member                                           smithy.SchemaExtensions
-	eSyncMedia                                                             smithy.SchemaExtensions
-	eSyncMedia_MediaBytes                                                  smithy.SchemaExtensions
-	eSyncMedia_MediaFileUri                                                smithy.SchemaExtensions
-	eSyncOutputConfiguration                                               smithy.SchemaExtensions
-	eSyncOutputConfiguration_OutputMediaFileUri                            smithy.SchemaExtensions
-	eSyncRedaction                                                         smithy.SchemaExtensions
-	eSyncRedaction_Type                                                    smithy.SchemaExtensions
-	e_SyncRedactionList                                                    smithy.SchemaExtensions
-	e_SyncRedactionList_member                                             smithy.SchemaExtensions
-	eTag                                                                   smithy.SchemaExtensions
-	eTag_Key                                                               smithy.SchemaExtensions
-	eTag_Value                                                             smithy.SchemaExtensions
-	e_TagKey                                                               smithy.SchemaExtensions
-	e_TagKeyList                                                           smithy.SchemaExtensions
-	e_TagKeyList_member                                                    smithy.SchemaExtensions
-	e_TagList                                                              smithy.SchemaExtensions
-	e_TagList_member                                                       smithy.SchemaExtensions
-	e_TagValue                                                             smithy.SchemaExtensions
-	e_TimestampMilliseconds                                                smithy.SchemaExtensions
-	e_ToxicityCategories                                                   smithy.SchemaExtensions
-	e_ToxicityCategories_member                                            smithy.SchemaExtensions
-	eToxicityCategory                                                      smithy.SchemaExtensions
-	eToxicityCategory_ALL                                                  smithy.SchemaExtensions
-	e_ToxicityDetection                                                    smithy.SchemaExtensions
-	e_ToxicityDetection_member                                             smithy.SchemaExtensions
-	eToxicityDetectionSettings                                             smithy.SchemaExtensions
-	eToxicityDetectionSettings_ToxicityCategories                          smithy.SchemaExtensions
-	e_TranscribeArn                                                        smithy.SchemaExtensions
-	eTranscribeAudioMetadata                                               smithy.SchemaExtensions
-	eTranscribeAudioMetadata_LanguageCode                                  smithy.SchemaExtensions
-	eTranscribeAudioMetadata_LanguageCodes                                 smithy.SchemaExtensions
-	eTranscribeAudioMetadata_MediaFormat                                   smithy.SchemaExtensions
-	eTranscribeAudioMetadata_MediaSampleRateHertz                          smithy.SchemaExtensions
-	eTranscribeAudioMetadata_SpeakersCount                                 smithy.SchemaExtensions
-	eTranscribeAudioMetadata_NumberOfChannels                              smithy.SchemaExtensions
-	eTranscribeAudioResults                                                smithy.SchemaExtensions
-	eTranscribeAudioResults_Transcript                                     smithy.SchemaExtensions
-	eTranscribeAudioResults_Items                                          smithy.SchemaExtensions
-	eTranscript                                                            smithy.SchemaExtensions
-	eTranscript_TranscriptFileUri                                          smithy.SchemaExtensions
-	eTranscript_RedactedTranscriptFileUri                                  smithy.SchemaExtensions
-	eTranscriptFilter                                                      smithy.SchemaExtensions
-	eTranscriptFilter_TranscriptFilterType                                 smithy.SchemaExtensions
-	eTranscriptFilter_AbsoluteTimeRange                                    smithy.SchemaExtensions
-	eTranscriptFilter_RelativeTimeRange                                    smithy.SchemaExtensions
-	eTranscriptFilter_ParticipantRole                                      smithy.SchemaExtensions
-	eTranscriptFilter_Negate                                               smithy.SchemaExtensions
-	eTranscriptFilter_Targets                                              smithy.SchemaExtensions
-	eTranscriptFilterType                                                  smithy.SchemaExtensions
-	eTranscriptFilterType_EXACT                                            smithy.SchemaExtensions
-	eTranscriptionJob                                                      smithy.SchemaExtensions
-	eTranscriptionJob_TranscriptionJobName                                 smithy.SchemaExtensions
-	eTranscriptionJob_TranscriptionJobStatus                               smithy.SchemaExtensions
-	eTranscriptionJob_LanguageCode                                         smithy.SchemaExtensions
-	eTranscriptionJob_MediaSampleRateHertz                                 smithy.SchemaExtensions
-	eTranscriptionJob_MediaFormat                                          smithy.SchemaExtensions
-	eTranscriptionJob_Media                                                smithy.SchemaExtensions
-	eTranscriptionJob_Transcript                                           smithy.SchemaExtensions
-	eTranscriptionJob_StartTime                                            smithy.SchemaExtensions
-	eTranscriptionJob_CreationTime                                         smithy.SchemaExtensions
-	eTranscriptionJob_CompletionTime                                       smithy.SchemaExtensions
-	eTranscriptionJob_FailureReason                                        smithy.SchemaExtensions
-	eTranscriptionJob_Settings                                             smithy.SchemaExtensions
-	eTranscriptionJob_ModelSettings                                        smithy.SchemaExtensions
-	eTranscriptionJob_JobExecutionSettings                                 smithy.SchemaExtensions
-	eTranscriptionJob_ContentRedaction                                     smithy.SchemaExtensions
-	eTranscriptionJob_IdentifyLanguage                                     smithy.SchemaExtensions
-	eTranscriptionJob_IdentifyMultipleLanguages                            smithy.SchemaExtensions
-	eTranscriptionJob_LanguageOptions                                      smithy.SchemaExtensions
-	eTranscriptionJob_IdentifiedLanguageScore                              smithy.SchemaExtensions
-	eTranscriptionJob_LanguageCodes                                        smithy.SchemaExtensions
-	eTranscriptionJob_Tags                                                 smithy.SchemaExtensions
-	eTranscriptionJob_Subtitles                                            smithy.SchemaExtensions
-	eTranscriptionJob_LanguageIdSettings                                   smithy.SchemaExtensions
-	eTranscriptionJob_ToxicityDetection                                    smithy.SchemaExtensions
-	e_TranscriptionJobName                                                 smithy.SchemaExtensions
-	eTranscriptionJobStatus                                                smithy.SchemaExtensions
-	eTranscriptionJobStatus_QUEUED                                         smithy.SchemaExtensions
-	eTranscriptionJobStatus_IN_PROGRESS                                    smithy.SchemaExtensions
-	eTranscriptionJobStatus_FAILED                                         smithy.SchemaExtensions
-	eTranscriptionJobStatus_COMPLETED                                      smithy.SchemaExtensions
-	e_TranscriptionJobSummaries                                            smithy.SchemaExtensions
-	e_TranscriptionJobSummaries_member                                     smithy.SchemaExtensions
-	eTranscriptionJobSummary                                               smithy.SchemaExtensions
-	eTranscriptionJobSummary_TranscriptionJobName                          smithy.SchemaExtensions
-	eTranscriptionJobSummary_CreationTime                                  smithy.SchemaExtensions
-	eTranscriptionJobSummary_StartTime                                     smithy.SchemaExtensions
-	eTranscriptionJobSummary_CompletionTime                                smithy.SchemaExtensions
-	eTranscriptionJobSummary_LanguageCode                                  smithy.SchemaExtensions
-	eTranscriptionJobSummary_TranscriptionJobStatus                        smithy.SchemaExtensions
-	eTranscriptionJobSummary_FailureReason                                 smithy.SchemaExtensions
-	eTranscriptionJobSummary_OutputLocationType                            smithy.SchemaExtensions
-	eTranscriptionJobSummary_ContentRedaction                              smithy.SchemaExtensions
-	eTranscriptionJobSummary_ModelSettings                                 smithy.SchemaExtensions
-	eTranscriptionJobSummary_IdentifyLanguage                              smithy.SchemaExtensions
-	eTranscriptionJobSummary_IdentifyMultipleLanguages                     smithy.SchemaExtensions
-	eTranscriptionJobSummary_IdentifiedLanguageScore                       smithy.SchemaExtensions
-	eTranscriptionJobSummary_LanguageCodes                                 smithy.SchemaExtensions
-	eTranscriptionJobSummary_ToxicityDetection                             smithy.SchemaExtensions
-	eTranscriptResponse                                                    smithy.SchemaExtensions
-	eTranscriptResponse_Metadata                                           smithy.SchemaExtensions
-	eTranscriptResponse_Results                                            smithy.SchemaExtensions
-	eTranscriptResponse_RedactedResults                                    smithy.SchemaExtensions
-	eType                                                                  smithy.SchemaExtensions
-	eType_CONVERSATION                                                     smithy.SchemaExtensions
-	eType_DICTATION                                                        smithy.SchemaExtensions
-	e_Uri                                                                  smithy.SchemaExtensions
-	e_Vocabularies                                                         smithy.SchemaExtensions
-	e_Vocabularies_member                                                  smithy.SchemaExtensions
-	eVocabularyFilterEntry                                                 smithy.SchemaExtensions
-	eVocabularyFilterEntry_Language                                        smithy.SchemaExtensions
-	eVocabularyFilterEntry_VocabularyFilterName                            smithy.SchemaExtensions
-	eVocabularyFilterEntry_Words                                           smithy.SchemaExtensions
-	e_VocabularyFilterEntryList                                            smithy.SchemaExtensions
-	e_VocabularyFilterEntryList_member                                     smithy.SchemaExtensions
-	eVocabularyFilterInfo                                                  smithy.SchemaExtensions
-	eVocabularyFilterInfo_VocabularyFilterName                             smithy.SchemaExtensions
-	eVocabularyFilterInfo_LanguageCode                                     smithy.SchemaExtensions
-	eVocabularyFilterInfo_LastModifiedTime                                 smithy.SchemaExtensions
-	eVocabularyFilterMethod                                                smithy.SchemaExtensions
-	eVocabularyFilterMethod_REMOVE                                         smithy.SchemaExtensions
-	eVocabularyFilterMethod_MASK                                           smithy.SchemaExtensions
-	eVocabularyFilterMethod_TAG                                            smithy.SchemaExtensions
-	e_VocabularyFilterName                                                 smithy.SchemaExtensions
-	e_VocabularyFilters                                                    smithy.SchemaExtensions
-	e_VocabularyFilters_member                                             smithy.SchemaExtensions
-	eVocabularyFilterSettings                                              smithy.SchemaExtensions
-	eVocabularyFilterSettings_VocabularyFilterMethod                       smithy.SchemaExtensions
-	eVocabularyFilterSettings_Filters                                      smithy.SchemaExtensions
-	eVocabularyInfo                                                        smithy.SchemaExtensions
-	eVocabularyInfo_VocabularyName                                         smithy.SchemaExtensions
-	eVocabularyInfo_LanguageCode                                           smithy.SchemaExtensions
-	eVocabularyInfo_LastModifiedTime                                       smithy.SchemaExtensions
-	eVocabularyInfo_VocabularyState                                        smithy.SchemaExtensions
-	e_VocabularyName                                                       smithy.SchemaExtensions
-	eVocabularyPhrase                                                      smithy.SchemaExtensions
-	eVocabularyPhrase_Text                                                 smithy.SchemaExtensions
-	eVocabularyPhrase_DisplayAs                                            smithy.SchemaExtensions
-	e_VocabularyPhraseList                                                 smithy.SchemaExtensions
-	e_VocabularyPhraseList_member                                          smithy.SchemaExtensions
-	eVocabularySettingsEntry                                               smithy.SchemaExtensions
-	eVocabularySettingsEntry_Language                                      smithy.SchemaExtensions
-	eVocabularySettingsEntry_VocabularyName                                smithy.SchemaExtensions
-	eVocabularySettingsEntry_Phrases                                       smithy.SchemaExtensions
-	e_VocabularySettingsList                                               smithy.SchemaExtensions
-	e_VocabularySettingsList_member                                        smithy.SchemaExtensions
-	eVocabularyState                                                       smithy.SchemaExtensions
-	eVocabularyState_PENDING                                               smithy.SchemaExtensions
-	eVocabularyState_READY                                                 smithy.SchemaExtensions
-	eVocabularyState_FAILED                                                smithy.SchemaExtensions
-	e_VocabularyText                                                       smithy.SchemaExtensions
-	e_Word                                                                 smithy.SchemaExtensions
-	e_Words                                                                smithy.SchemaExtensions
-	e_Words_member                                                         smithy.SchemaExtensions
-	eCreateCallAnalyticsCategoryRequest                                    smithy.SchemaExtensions
-	eCreateCallAnalyticsCategoryRequest_CategoryName                       smithy.SchemaExtensions
-	eCreateCallAnalyticsCategoryRequest_Rules                              smithy.SchemaExtensions
-	eCreateCallAnalyticsCategoryRequest_Tags                               smithy.SchemaExtensions
-	eCreateCallAnalyticsCategoryRequest_InputType                          smithy.SchemaExtensions
-	eCreateCallAnalyticsCategoryResponse                                   smithy.SchemaExtensions
-	eCreateCallAnalyticsCategoryResponse_CategoryProperties                smithy.SchemaExtensions
-	eCreateLanguageModelRequest                                            smithy.SchemaExtensions
-	eCreateLanguageModelRequest_LanguageCode                               smithy.SchemaExtensions
-	eCreateLanguageModelRequest_BaseModelName                              smithy.SchemaExtensions
-	eCreateLanguageModelRequest_ModelName                                  smithy.SchemaExtensions
-	eCreateLanguageModelRequest_InputDataConfig                            smithy.SchemaExtensions
-	eCreateLanguageModelRequest_EncryptionConfiguration                    smithy.SchemaExtensions
-	eCreateLanguageModelRequest_Tags                                       smithy.SchemaExtensions
-	eCreateLanguageModelResponse                                           smithy.SchemaExtensions
-	eCreateLanguageModelResponse_LanguageCode                              smithy.SchemaExtensions
-	eCreateLanguageModelResponse_BaseModelName                             smithy.SchemaExtensions
-	eCreateLanguageModelResponse_ModelName                                 smithy.SchemaExtensions
-	eCreateLanguageModelResponse_InputDataConfig                           smithy.SchemaExtensions
-	eCreateLanguageModelResponse_ModelStatus                               smithy.SchemaExtensions
-	eCreateMedicalVocabularyRequest                                        smithy.SchemaExtensions
-	eCreateMedicalVocabularyRequest_VocabularyName                         smithy.SchemaExtensions
-	eCreateMedicalVocabularyRequest_LanguageCode                           smithy.SchemaExtensions
-	eCreateMedicalVocabularyRequest_VocabularyFileUri                      smithy.SchemaExtensions
-	eCreateMedicalVocabularyRequest_Tags                                   smithy.SchemaExtensions
-	eCreateMedicalVocabularyResponse                                       smithy.SchemaExtensions
-	eCreateMedicalVocabularyResponse_VocabularyName                        smithy.SchemaExtensions
-	eCreateMedicalVocabularyResponse_LanguageCode                          smithy.SchemaExtensions
-	eCreateMedicalVocabularyResponse_VocabularyState                       smithy.SchemaExtensions
-	eCreateMedicalVocabularyResponse_LastModifiedTime                      smithy.SchemaExtensions
-	eCreateMedicalVocabularyResponse_FailureReason                         smithy.SchemaExtensions
-	eCreateVocabularyFilterRequest                                         smithy.SchemaExtensions
-	eCreateVocabularyFilterRequest_VocabularyFilterName                    smithy.SchemaExtensions
-	eCreateVocabularyFilterRequest_LanguageCode                            smithy.SchemaExtensions
-	eCreateVocabularyFilterRequest_Words                                   smithy.SchemaExtensions
-	eCreateVocabularyFilterRequest_VocabularyFilterFileUri                 smithy.SchemaExtensions
-	eCreateVocabularyFilterRequest_Tags                                    smithy.SchemaExtensions
-	eCreateVocabularyFilterRequest_DataAccessRoleArn                       smithy.SchemaExtensions
-	eCreateVocabularyFilterRequest_EncryptionConfiguration                 smithy.SchemaExtensions
-	eCreateVocabularyFilterResponse                                        smithy.SchemaExtensions
-	eCreateVocabularyFilterResponse_VocabularyFilterName                   smithy.SchemaExtensions
-	eCreateVocabularyFilterResponse_LanguageCode                           smithy.SchemaExtensions
-	eCreateVocabularyFilterResponse_LastModifiedTime                       smithy.SchemaExtensions
-	eCreateVocabularyRequest                                               smithy.SchemaExtensions
-	eCreateVocabularyRequest_VocabularyName                                smithy.SchemaExtensions
-	eCreateVocabularyRequest_LanguageCode                                  smithy.SchemaExtensions
-	eCreateVocabularyRequest_Phrases                                       smithy.SchemaExtensions
-	eCreateVocabularyRequest_VocabularyFileUri                             smithy.SchemaExtensions
-	eCreateVocabularyRequest_Tags                                          smithy.SchemaExtensions
-	eCreateVocabularyRequest_DataAccessRoleArn                             smithy.SchemaExtensions
-	eCreateVocabularyRequest_EncryptionConfiguration                       smithy.SchemaExtensions
-	eCreateVocabularyResponse                                              smithy.SchemaExtensions
-	eCreateVocabularyResponse_VocabularyName                               smithy.SchemaExtensions
-	eCreateVocabularyResponse_LanguageCode                                 smithy.SchemaExtensions
-	eCreateVocabularyResponse_VocabularyState                              smithy.SchemaExtensions
-	eCreateVocabularyResponse_LastModifiedTime                             smithy.SchemaExtensions
-	eCreateVocabularyResponse_FailureReason                                smithy.SchemaExtensions
-	eDeleteCallAnalyticsCategoryRequest                                    smithy.SchemaExtensions
-	eDeleteCallAnalyticsCategoryRequest_CategoryName                       smithy.SchemaExtensions
-	eDeleteCallAnalyticsCategoryResponse                                   smithy.SchemaExtensions
-	eDeleteCallAnalyticsJobRequest                                         smithy.SchemaExtensions
-	eDeleteCallAnalyticsJobRequest_CallAnalyticsJobName                    smithy.SchemaExtensions
-	eDeleteCallAnalyticsJobResponse                                        smithy.SchemaExtensions
-	eDeleteLanguageModelRequest                                            smithy.SchemaExtensions
-	eDeleteLanguageModelRequest_ModelName                                  smithy.SchemaExtensions
-	eDeleteMedicalScribeJobRequest                                         smithy.SchemaExtensions
-	eDeleteMedicalScribeJobRequest_MedicalScribeJobName                    smithy.SchemaExtensions
-	eDeleteMedicalTranscriptionJobRequest                                  smithy.SchemaExtensions
-	eDeleteMedicalTranscriptionJobRequest_MedicalTranscriptionJobName      smithy.SchemaExtensions
-	eDeleteMedicalVocabularyRequest                                        smithy.SchemaExtensions
-	eDeleteMedicalVocabularyRequest_VocabularyName                         smithy.SchemaExtensions
-	eDeleteTranscriptionJobRequest                                         smithy.SchemaExtensions
-	eDeleteTranscriptionJobRequest_TranscriptionJobName                    smithy.SchemaExtensions
-	eDeleteVocabularyFilterRequest                                         smithy.SchemaExtensions
-	eDeleteVocabularyFilterRequest_VocabularyFilterName                    smithy.SchemaExtensions
-	eDeleteVocabularyRequest                                               smithy.SchemaExtensions
-	eDeleteVocabularyRequest_VocabularyName                                smithy.SchemaExtensions
-	eDescribeLanguageModelRequest                                          smithy.SchemaExtensions
-	eDescribeLanguageModelRequest_ModelName                                smithy.SchemaExtensions
-	eDescribeLanguageModelResponse                                         smithy.SchemaExtensions
-	eDescribeLanguageModelResponse_LanguageModel                           smithy.SchemaExtensions
-	eGetCallAnalyticsCategoryRequest                                       smithy.SchemaExtensions
-	eGetCallAnalyticsCategoryRequest_CategoryName                          smithy.SchemaExtensions
-	eGetCallAnalyticsCategoryResponse                                      smithy.SchemaExtensions
-	eGetCallAnalyticsCategoryResponse_CategoryProperties                   smithy.SchemaExtensions
-	eGetCallAnalyticsJobRequest                                            smithy.SchemaExtensions
-	eGetCallAnalyticsJobRequest_CallAnalyticsJobName                       smithy.SchemaExtensions
-	eGetCallAnalyticsJobResponse                                           smithy.SchemaExtensions
-	eGetCallAnalyticsJobResponse_CallAnalyticsJob                          smithy.SchemaExtensions
-	eGetMedicalScribeJobRequest                                            smithy.SchemaExtensions
-	eGetMedicalScribeJobRequest_MedicalScribeJobName                       smithy.SchemaExtensions
-	eGetMedicalScribeJobResponse                                           smithy.SchemaExtensions
-	eGetMedicalScribeJobResponse_MedicalScribeJob                          smithy.SchemaExtensions
-	eGetMedicalTranscriptionJobRequest                                     smithy.SchemaExtensions
-	eGetMedicalTranscriptionJobRequest_MedicalTranscriptionJobName         smithy.SchemaExtensions
-	eGetMedicalTranscriptionJobResponse                                    smithy.SchemaExtensions
-	eGetMedicalTranscriptionJobResponse_MedicalTranscriptionJob            smithy.SchemaExtensions
-	eGetMedicalVocabularyRequest                                           smithy.SchemaExtensions
-	eGetMedicalVocabularyRequest_VocabularyName                            smithy.SchemaExtensions
-	eGetMedicalVocabularyResponse                                          smithy.SchemaExtensions
-	eGetMedicalVocabularyResponse_VocabularyName                           smithy.SchemaExtensions
-	eGetMedicalVocabularyResponse_LanguageCode                             smithy.SchemaExtensions
-	eGetMedicalVocabularyResponse_VocabularyState                          smithy.SchemaExtensions
-	eGetMedicalVocabularyResponse_LastModifiedTime                         smithy.SchemaExtensions
-	eGetMedicalVocabularyResponse_FailureReason                            smithy.SchemaExtensions
-	eGetMedicalVocabularyResponse_DownloadUri                              smithy.SchemaExtensions
-	eGetTranscriptionJobRequest                                            smithy.SchemaExtensions
-	eGetTranscriptionJobRequest_TranscriptionJobName                       smithy.SchemaExtensions
-	eGetTranscriptionJobResponse                                           smithy.SchemaExtensions
-	eGetTranscriptionJobResponse_TranscriptionJob                          smithy.SchemaExtensions
-	eGetVocabularyFilterRequest                                            smithy.SchemaExtensions
-	eGetVocabularyFilterRequest_VocabularyFilterName                       smithy.SchemaExtensions
-	eGetVocabularyFilterResponse                                           smithy.SchemaExtensions
-	eGetVocabularyFilterResponse_VocabularyFilterName                      smithy.SchemaExtensions
-	eGetVocabularyFilterResponse_LanguageCode                              smithy.SchemaExtensions
-	eGetVocabularyFilterResponse_LastModifiedTime                          smithy.SchemaExtensions
-	eGetVocabularyFilterResponse_DownloadUri                               smithy.SchemaExtensions
-	eGetVocabularyFilterResponse_DataAccessRoleArn                         smithy.SchemaExtensions
-	eGetVocabularyFilterResponse_EncryptionConfiguration                   smithy.SchemaExtensions
-	eGetVocabularyRequest                                                  smithy.SchemaExtensions
-	eGetVocabularyRequest_VocabularyName                                   smithy.SchemaExtensions
-	eGetVocabularyResponse                                                 smithy.SchemaExtensions
-	eGetVocabularyResponse_VocabularyName                                  smithy.SchemaExtensions
-	eGetVocabularyResponse_LanguageCode                                    smithy.SchemaExtensions
-	eGetVocabularyResponse_VocabularyState                                 smithy.SchemaExtensions
-	eGetVocabularyResponse_LastModifiedTime                                smithy.SchemaExtensions
-	eGetVocabularyResponse_FailureReason                                   smithy.SchemaExtensions
-	eGetVocabularyResponse_DownloadUri                                     smithy.SchemaExtensions
-	eGetVocabularyResponse_DataAccessRoleArn                               smithy.SchemaExtensions
-	eGetVocabularyResponse_EncryptionConfiguration                         smithy.SchemaExtensions
-	eListCallAnalyticsCategoriesRequest                                    smithy.SchemaExtensions
-	eListCallAnalyticsCategoriesRequest_NextToken                          smithy.SchemaExtensions
-	eListCallAnalyticsCategoriesRequest_MaxResults                         smithy.SchemaExtensions
-	eListCallAnalyticsCategoriesResponse                                   smithy.SchemaExtensions
-	eListCallAnalyticsCategoriesResponse_NextToken                         smithy.SchemaExtensions
-	eListCallAnalyticsCategoriesResponse_Categories                        smithy.SchemaExtensions
-	eListCallAnalyticsJobsRequest                                          smithy.SchemaExtensions
-	eListCallAnalyticsJobsRequest_Status                                   smithy.SchemaExtensions
-	eListCallAnalyticsJobsRequest_JobNameContains                          smithy.SchemaExtensions
-	eListCallAnalyticsJobsRequest_NextToken                                smithy.SchemaExtensions
-	eListCallAnalyticsJobsRequest_MaxResults                               smithy.SchemaExtensions
-	eListCallAnalyticsJobsResponse                                         smithy.SchemaExtensions
-	eListCallAnalyticsJobsResponse_Status                                  smithy.SchemaExtensions
-	eListCallAnalyticsJobsResponse_NextToken                               smithy.SchemaExtensions
-	eListCallAnalyticsJobsResponse_CallAnalyticsJobSummaries               smithy.SchemaExtensions
-	eListLanguageModelsRequest                                             smithy.SchemaExtensions
-	eListLanguageModelsRequest_StatusEquals                                smithy.SchemaExtensions
-	eListLanguageModelsRequest_NameContains                                smithy.SchemaExtensions
-	eListLanguageModelsRequest_NextToken                                   smithy.SchemaExtensions
-	eListLanguageModelsRequest_MaxResults                                  smithy.SchemaExtensions
-	eListLanguageModelsResponse                                            smithy.SchemaExtensions
-	eListLanguageModelsResponse_NextToken                                  smithy.SchemaExtensions
-	eListLanguageModelsResponse_Models                                     smithy.SchemaExtensions
-	eListMedicalScribeJobsRequest                                          smithy.SchemaExtensions
-	eListMedicalScribeJobsRequest_Status                                   smithy.SchemaExtensions
-	eListMedicalScribeJobsRequest_JobNameContains                          smithy.SchemaExtensions
-	eListMedicalScribeJobsRequest_NextToken                                smithy.SchemaExtensions
-	eListMedicalScribeJobsRequest_MaxResults                               smithy.SchemaExtensions
-	eListMedicalScribeJobsResponse                                         smithy.SchemaExtensions
-	eListMedicalScribeJobsResponse_Status                                  smithy.SchemaExtensions
-	eListMedicalScribeJobsResponse_NextToken                               smithy.SchemaExtensions
-	eListMedicalScribeJobsResponse_MedicalScribeJobSummaries               smithy.SchemaExtensions
-	eListMedicalTranscriptionJobsRequest                                   smithy.SchemaExtensions
-	eListMedicalTranscriptionJobsRequest_Status                            smithy.SchemaExtensions
-	eListMedicalTranscriptionJobsRequest_JobNameContains                   smithy.SchemaExtensions
-	eListMedicalTranscriptionJobsRequest_NextToken                         smithy.SchemaExtensions
-	eListMedicalTranscriptionJobsRequest_MaxResults                        smithy.SchemaExtensions
-	eListMedicalTranscriptionJobsResponse                                  smithy.SchemaExtensions
-	eListMedicalTranscriptionJobsResponse_Status                           smithy.SchemaExtensions
-	eListMedicalTranscriptionJobsResponse_NextToken                        smithy.SchemaExtensions
-	eListMedicalTranscriptionJobsResponse_MedicalTranscriptionJobSummaries smithy.SchemaExtensions
-	eListMedicalVocabulariesRequest                                        smithy.SchemaExtensions
-	eListMedicalVocabulariesRequest_NextToken                              smithy.SchemaExtensions
-	eListMedicalVocabulariesRequest_MaxResults                             smithy.SchemaExtensions
-	eListMedicalVocabulariesRequest_StateEquals                            smithy.SchemaExtensions
-	eListMedicalVocabulariesRequest_NameContains                           smithy.SchemaExtensions
-	eListMedicalVocabulariesResponse                                       smithy.SchemaExtensions
-	eListMedicalVocabulariesResponse_Status                                smithy.SchemaExtensions
-	eListMedicalVocabulariesResponse_NextToken                             smithy.SchemaExtensions
-	eListMedicalVocabulariesResponse_Vocabularies                          smithy.SchemaExtensions
-	eListTagsForResourceRequest                                            smithy.SchemaExtensions
-	eListTagsForResourceRequest_ResourceArn                                smithy.SchemaExtensions
-	eListTagsForResourceResponse                                           smithy.SchemaExtensions
-	eListTagsForResourceResponse_ResourceArn                               smithy.SchemaExtensions
-	eListTagsForResourceResponse_Tags                                      smithy.SchemaExtensions
-	eListTranscriptionJobsRequest                                          smithy.SchemaExtensions
-	eListTranscriptionJobsRequest_Status                                   smithy.SchemaExtensions
-	eListTranscriptionJobsRequest_JobNameContains                          smithy.SchemaExtensions
-	eListTranscriptionJobsRequest_NextToken                                smithy.SchemaExtensions
-	eListTranscriptionJobsRequest_MaxResults                               smithy.SchemaExtensions
-	eListTranscriptionJobsResponse                                         smithy.SchemaExtensions
-	eListTranscriptionJobsResponse_Status                                  smithy.SchemaExtensions
-	eListTranscriptionJobsResponse_NextToken                               smithy.SchemaExtensions
-	eListTranscriptionJobsResponse_TranscriptionJobSummaries               smithy.SchemaExtensions
-	eListVocabulariesRequest                                               smithy.SchemaExtensions
-	eListVocabulariesRequest_NextToken                                     smithy.SchemaExtensions
-	eListVocabulariesRequest_MaxResults                                    smithy.SchemaExtensions
-	eListVocabulariesRequest_StateEquals                                   smithy.SchemaExtensions
-	eListVocabulariesRequest_NameContains                                  smithy.SchemaExtensions
-	eListVocabulariesResponse                                              smithy.SchemaExtensions
-	eListVocabulariesResponse_Status                                       smithy.SchemaExtensions
-	eListVocabulariesResponse_NextToken                                    smithy.SchemaExtensions
-	eListVocabulariesResponse_Vocabularies                                 smithy.SchemaExtensions
-	eListVocabularyFiltersRequest                                          smithy.SchemaExtensions
-	eListVocabularyFiltersRequest_NextToken                                smithy.SchemaExtensions
-	eListVocabularyFiltersRequest_MaxResults                               smithy.SchemaExtensions
-	eListVocabularyFiltersRequest_NameContains                             smithy.SchemaExtensions
-	eListVocabularyFiltersResponse                                         smithy.SchemaExtensions
-	eListVocabularyFiltersResponse_NextToken                               smithy.SchemaExtensions
-	eListVocabularyFiltersResponse_VocabularyFilters                       smithy.SchemaExtensions
-	eStartCallAnalyticsJobRequest                                          smithy.SchemaExtensions
-	eStartCallAnalyticsJobRequest_CallAnalyticsJobName                     smithy.SchemaExtensions
-	eStartCallAnalyticsJobRequest_Media                                    smithy.SchemaExtensions
-	eStartCallAnalyticsJobRequest_OutputLocation                           smithy.SchemaExtensions
-	eStartCallAnalyticsJobRequest_OutputEncryptionKMSKeyId                 smithy.SchemaExtensions
-	eStartCallAnalyticsJobRequest_DataAccessRoleArn                        smithy.SchemaExtensions
-	eStartCallAnalyticsJobRequest_Settings                                 smithy.SchemaExtensions
-	eStartCallAnalyticsJobRequest_Tags                                     smithy.SchemaExtensions
-	eStartCallAnalyticsJobRequest_ChannelDefinitions                       smithy.SchemaExtensions
-	eStartCallAnalyticsJobResponse                                         smithy.SchemaExtensions
-	eStartCallAnalyticsJobResponse_CallAnalyticsJob                        smithy.SchemaExtensions
-	eStartMedicalScribeJobRequest                                          smithy.SchemaExtensions
-	eStartMedicalScribeJobRequest_MedicalScribeJobName                     smithy.SchemaExtensions
-	eStartMedicalScribeJobRequest_Media                                    smithy.SchemaExtensions
-	eStartMedicalScribeJobRequest_OutputBucketName                         smithy.SchemaExtensions
-	eStartMedicalScribeJobRequest_OutputEncryptionKMSKeyId                 smithy.SchemaExtensions
-	eStartMedicalScribeJobRequest_KMSEncryptionContext                     smithy.SchemaExtensions
-	eStartMedicalScribeJobRequest_DataAccessRoleArn                        smithy.SchemaExtensions
-	eStartMedicalScribeJobRequest_Settings                                 smithy.SchemaExtensions
-	eStartMedicalScribeJobRequest_ChannelDefinitions                       smithy.SchemaExtensions
-	eStartMedicalScribeJobRequest_Tags                                     smithy.SchemaExtensions
-	eStartMedicalScribeJobRequest_MedicalScribeContext                     smithy.SchemaExtensions
-	eStartMedicalScribeJobResponse                                         smithy.SchemaExtensions
-	eStartMedicalScribeJobResponse_MedicalScribeJob                        smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest                                   smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_MedicalTranscriptionJobName       smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_LanguageCode                      smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_MediaSampleRateHertz              smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_MediaFormat                       smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_Media                             smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_OutputBucketName                  smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_OutputKey                         smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_OutputEncryptionKMSKeyId          smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_KMSEncryptionContext              smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_Settings                          smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_ContentIdentificationType         smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_Specialty                         smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_Type                              smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobRequest_Tags                              smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobResponse                                  smithy.SchemaExtensions
-	eStartMedicalTranscriptionJobResponse_MedicalTranscriptionJob          smithy.SchemaExtensions
-	eStartTranscriptionJobRequest                                          smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_TranscriptionJobName                     smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_LanguageCode                             smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_MediaSampleRateHertz                     smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_MediaFormat                              smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_Media                                    smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_OutputBucketName                         smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_OutputKey                                smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_OutputEncryptionKMSKeyId                 smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_KMSEncryptionContext                     smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_Settings                                 smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_ModelSettings                            smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_JobExecutionSettings                     smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_ContentRedaction                         smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_IdentifyLanguage                         smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_IdentifyMultipleLanguages                smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_LanguageOptions                          smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_Subtitles                                smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_Tags                                     smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_LanguageIdSettings                       smithy.SchemaExtensions
-	eStartTranscriptionJobRequest_ToxicityDetection                        smithy.SchemaExtensions
-	eStartTranscriptionJobResponse                                         smithy.SchemaExtensions
-	eStartTranscriptionJobResponse_TranscriptionJob                        smithy.SchemaExtensions
-	eTagResourceRequest                                                    smithy.SchemaExtensions
-	eTagResourceRequest_ResourceArn                                        smithy.SchemaExtensions
-	eTagResourceRequest_Tags                                               smithy.SchemaExtensions
-	eTagResourceResponse                                                   smithy.SchemaExtensions
-	eTranscribeAudioRequest                                                smithy.SchemaExtensions
-	eTranscribeAudioRequest_Media                                          smithy.SchemaExtensions
-	eTranscribeAudioRequest_Language                                       smithy.SchemaExtensions
-	eTranscribeAudioRequest_LanguageDetectionMode                          smithy.SchemaExtensions
-	eTranscribeAudioRequest_LanguageOptions                                smithy.SchemaExtensions
-	eTranscribeAudioRequest_ChannelIdentification                          smithy.SchemaExtensions
-	eTranscribeAudioRequest_ShowSpeakerLabels                              smithy.SchemaExtensions
-	eTranscribeAudioRequest_MaxSpeakerLabels                               smithy.SchemaExtensions
-	eTranscribeAudioRequest_VocabularySettings                             smithy.SchemaExtensions
-	eTranscribeAudioRequest_VocabularyFilterSettings                       smithy.SchemaExtensions
-	eTranscribeAudioRequest_ContentRedaction                               smithy.SchemaExtensions
-	eTranscribeAudioRequest_OutputConfiguration                            smithy.SchemaExtensions
-	eTranscribeAudioResponse                                               smithy.SchemaExtensions
-	eTranscribeAudioResponse_OutputConfiguration                           smithy.SchemaExtensions
-	eTranscribeAudioResponse_TranscriptResponse                            smithy.SchemaExtensions
-	eUntagResourceRequest                                                  smithy.SchemaExtensions
-	eUntagResourceRequest_ResourceArn                                      smithy.SchemaExtensions
-	eUntagResourceRequest_TagKeys                                          smithy.SchemaExtensions
-	eUntagResourceResponse                                                 smithy.SchemaExtensions
-	eUpdateCallAnalyticsCategoryRequest                                    smithy.SchemaExtensions
-	eUpdateCallAnalyticsCategoryRequest_CategoryName                       smithy.SchemaExtensions
-	eUpdateCallAnalyticsCategoryRequest_Rules                              smithy.SchemaExtensions
-	eUpdateCallAnalyticsCategoryRequest_InputType                          smithy.SchemaExtensions
-	eUpdateCallAnalyticsCategoryResponse                                   smithy.SchemaExtensions
-	eUpdateCallAnalyticsCategoryResponse_CategoryProperties                smithy.SchemaExtensions
-	eUpdateLanguageModelRequest                                            smithy.SchemaExtensions
-	eUpdateLanguageModelRequest_ModelName                                  smithy.SchemaExtensions
-	eUpdateLanguageModelRequest_DataAccessRoleArn                          smithy.SchemaExtensions
-	eUpdateLanguageModelRequest_EncryptionConfiguration                    smithy.SchemaExtensions
-	eUpdateLanguageModelResponse                                           smithy.SchemaExtensions
-	eUpdateLanguageModelResponse_ModelName                                 smithy.SchemaExtensions
-	eUpdateLanguageModelResponse_ModelStatus                               smithy.SchemaExtensions
-	eUpdateLanguageModelResponse_LastModifiedTime                          smithy.SchemaExtensions
-	eUpdateMedicalVocabularyRequest                                        smithy.SchemaExtensions
-	eUpdateMedicalVocabularyRequest_VocabularyName                         smithy.SchemaExtensions
-	eUpdateMedicalVocabularyRequest_LanguageCode                           smithy.SchemaExtensions
-	eUpdateMedicalVocabularyRequest_VocabularyFileUri                      smithy.SchemaExtensions
-	eUpdateMedicalVocabularyResponse                                       smithy.SchemaExtensions
-	eUpdateMedicalVocabularyResponse_VocabularyName                        smithy.SchemaExtensions
-	eUpdateMedicalVocabularyResponse_LanguageCode                          smithy.SchemaExtensions
-	eUpdateMedicalVocabularyResponse_LastModifiedTime                      smithy.SchemaExtensions
-	eUpdateMedicalVocabularyResponse_VocabularyState                       smithy.SchemaExtensions
-	eUpdateVocabularyFilterRequest                                         smithy.SchemaExtensions
-	eUpdateVocabularyFilterRequest_VocabularyFilterName                    smithy.SchemaExtensions
-	eUpdateVocabularyFilterRequest_Words                                   smithy.SchemaExtensions
-	eUpdateVocabularyFilterRequest_VocabularyFilterFileUri                 smithy.SchemaExtensions
-	eUpdateVocabularyFilterRequest_DataAccessRoleArn                       smithy.SchemaExtensions
-	eUpdateVocabularyFilterRequest_EncryptionConfiguration                 smithy.SchemaExtensions
-	eUpdateVocabularyFilterResponse                                        smithy.SchemaExtensions
-	eUpdateVocabularyFilterResponse_VocabularyFilterName                   smithy.SchemaExtensions
-	eUpdateVocabularyFilterResponse_LanguageCode                           smithy.SchemaExtensions
-	eUpdateVocabularyFilterResponse_LastModifiedTime                       smithy.SchemaExtensions
-	eUpdateVocabularyRequest                                               smithy.SchemaExtensions
-	eUpdateVocabularyRequest_VocabularyName                                smithy.SchemaExtensions
-	eUpdateVocabularyRequest_LanguageCode                                  smithy.SchemaExtensions
-	eUpdateVocabularyRequest_Phrases                                       smithy.SchemaExtensions
-	eUpdateVocabularyRequest_VocabularyFileUri                             smithy.SchemaExtensions
-	eUpdateVocabularyRequest_DataAccessRoleArn                             smithy.SchemaExtensions
-	eUpdateVocabularyRequest_EncryptionConfiguration                       smithy.SchemaExtensions
-	eUpdateVocabularyResponse                                              smithy.SchemaExtensions
-	eUpdateVocabularyResponse_VocabularyName                               smithy.SchemaExtensions
-	eUpdateVocabularyResponse_LanguageCode                                 smithy.SchemaExtensions
-	eUpdateVocabularyResponse_LastModifiedTime                             smithy.SchemaExtensions
-	eUpdateVocabularyResponse_VocabularyState                              smithy.SchemaExtensions
+const ns = "com.amazonaws.transcribe"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateCallAnalyticsCategory          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateCallAnalyticsCategory"}
-	iCreateLanguageModel                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateLanguageModel"}
-	iCreateMedicalVocabulary              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateMedicalVocabulary"}
-	iCreateVocabulary                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateVocabulary"}
-	iCreateVocabularyFilter               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateVocabularyFilter"}
-	iDeleteCallAnalyticsCategory          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteCallAnalyticsCategory"}
-	iDeleteCallAnalyticsJob               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteCallAnalyticsJob"}
-	iDeleteLanguageModel                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteLanguageModel"}
-	iDeleteMedicalScribeJob               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteMedicalScribeJob"}
-	iDeleteMedicalTranscriptionJob        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteMedicalTranscriptionJob"}
-	iDeleteMedicalVocabulary              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteMedicalVocabulary"}
-	iDeleteTranscriptionJob               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteTranscriptionJob"}
-	iDeleteVocabulary                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteVocabulary"}
-	iDeleteVocabularyFilter               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteVocabularyFilter"}
-	iDescribeLanguageModel                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DescribeLanguageModel"}
-	iGetCallAnalyticsCategory             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetCallAnalyticsCategory"}
-	iGetCallAnalyticsJob                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetCallAnalyticsJob"}
-	iGetMedicalScribeJob                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetMedicalScribeJob"}
-	iGetMedicalTranscriptionJob           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetMedicalTranscriptionJob"}
-	iGetMedicalVocabulary                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetMedicalVocabulary"}
-	iGetTranscriptionJob                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetTranscriptionJob"}
-	iGetVocabulary                        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetVocabulary"}
-	iGetVocabularyFilter                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetVocabularyFilter"}
-	iListCallAnalyticsCategories          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListCallAnalyticsCategories"}
-	iListCallAnalyticsJobs                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListCallAnalyticsJobs"}
-	iListLanguageModels                   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListLanguageModels"}
-	iListMedicalScribeJobs                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListMedicalScribeJobs"}
-	iListMedicalTranscriptionJobs         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListMedicalTranscriptionJobs"}
-	iListMedicalVocabularies              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListMedicalVocabularies"}
-	iListTagsForResource                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListTagsForResource"}
-	iListTranscriptionJobs                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListTranscriptionJobs"}
-	iListVocabularies                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListVocabularies"}
-	iListVocabularyFilters                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListVocabularyFilters"}
-	iStartCallAnalyticsJob                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StartCallAnalyticsJob"}
-	iStartMedicalScribeJob                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StartMedicalScribeJob"}
-	iStartMedicalTranscriptionJob         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StartMedicalTranscriptionJob"}
-	iStartTranscriptionJob                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StartTranscriptionJob"}
-	iTagResource                          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TagResource"}
-	iTranscribeAudio                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscribeAudio"}
-	iUntagResource                        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UntagResource"}
-	iUpdateCallAnalyticsCategory          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateCallAnalyticsCategory"}
-	iUpdateLanguageModel                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateLanguageModel"}
-	iUpdateMedicalVocabulary              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateMedicalVocabulary"}
-	iUpdateVocabulary                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateVocabulary"}
-	iUpdateVocabularyFilter               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateVocabularyFilter"}
-	i_Transcribe                          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Transcribe"}
-	iAbsoluteTimeRange                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "AbsoluteTimeRange"}
-	iBadRequestException                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "BadRequestException"}
-	iBadRequestExceptionReason            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "BadRequestExceptionReason"}
-	iBaseModelName                        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "BaseModelName"}
-	i_Boolean                             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Boolean"}
-	iCallAnalyticsFeature                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CallAnalyticsFeature"}
-	iCallAnalyticsJob                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CallAnalyticsJob"}
-	iCallAnalyticsJobDetails              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CallAnalyticsJobDetails"}
-	i_CallAnalyticsJobName                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CallAnalyticsJobName"}
-	iCallAnalyticsJobSettings             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CallAnalyticsJobSettings"}
-	iCallAnalyticsJobStatus               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CallAnalyticsJobStatus"}
-	i_CallAnalyticsJobSummaries           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CallAnalyticsJobSummaries"}
-	iCallAnalyticsJobSummary              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CallAnalyticsJobSummary"}
-	iCallAnalyticsSkippedFeature          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CallAnalyticsSkippedFeature"}
-	i_CallAnalyticsSkippedFeatureList     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CallAnalyticsSkippedFeatureList"}
-	iCallAnalyticsSkippedReasonCode       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CallAnalyticsSkippedReasonCode"}
-	i_CategoryName                        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CategoryName"}
-	iCategoryProperties                   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CategoryProperties"}
-	i_CategoryPropertiesList              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CategoryPropertiesList"}
-	iChannelDefinition                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ChannelDefinition"}
-	i_ChannelDefinitions                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ChannelDefinitions"}
-	i_ChannelId                           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ChannelId"}
-	iClinicalNoteGenerationSettings       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ClinicalNoteGenerationSettings"}
-	iCLMLanguageCode                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CLMLanguageCode"}
-	iConflictException                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ConflictException"}
-	iContentRedaction                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ContentRedaction"}
-	i_DataAccessRoleArn                   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DataAccessRoleArn"}
-	i_DateTime                            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DateTime"}
-	i_Double                              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Double"}
-	i_DurationInSeconds                   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DurationInSeconds"}
-	iEncryptionConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "EncryptionConfiguration"}
-	i_FailureReason                       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "FailureReason"}
-	i_IdentifiedLanguageScore             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "IdentifiedLanguageScore"}
-	iInputDataConfig                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "InputDataConfig"}
-	iInputType                            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "InputType"}
-	iInternalFailureException             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "InternalFailureException"}
-	iInterruptionFilter                   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "InterruptionFilter"}
-	i_ItemId                              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ItemId"}
-	iJobExecutionSettings                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "JobExecutionSettings"}
-	i_KMSEncryptionContextMap             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "KMSEncryptionContextMap"}
-	i_KMSKeyId                            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "KMSKeyId"}
-	iLanguageCode                         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "LanguageCode"}
-	iLanguageCodeItem                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "LanguageCodeItem"}
-	i_LanguageCodeList                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "LanguageCodeList"}
-	iLanguageDetectionMode                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "LanguageDetectionMode"}
-	iLanguageIdSettings                   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "LanguageIdSettings"}
-	i_LanguageIdSettingsMap               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "LanguageIdSettingsMap"}
-	iLanguageModel                        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "LanguageModel"}
-	i_LanguageOptions                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "LanguageOptions"}
-	iLimitExceededException               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "LimitExceededException"}
-	i_MaxAlternatives                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MaxAlternatives"}
-	i_MaxResults                          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MaxResults"}
-	i_MaxSpeakers                         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MaxSpeakers"}
-	iMedia                                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Media"}
-	i_MediaBytesBlob                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MediaBytesBlob"}
-	iMediaFormat                          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MediaFormat"}
-	i_MediaSampleRateHertz                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MediaSampleRateHertz"}
-	iMedicalContentIdentificationType     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalContentIdentificationType"}
-	i_MedicalMediaSampleRateHertz         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalMediaSampleRateHertz"}
-	iMedicalScribeChannelDefinition       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeChannelDefinition"}
-	i_MedicalScribeChannelDefinitions     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeChannelDefinitions"}
-	i_MedicalScribeChannelId              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeChannelId"}
-	iMedicalScribeContext                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeContext"}
-	iMedicalScribeJob                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeJob"}
-	iMedicalScribeJobStatus               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeJobStatus"}
-	i_MedicalScribeJobSummaries           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeJobSummaries"}
-	iMedicalScribeJobSummary              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeJobSummary"}
-	iMedicalScribeLanguageCode            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeLanguageCode"}
-	iMedicalScribeNoteTemplate            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeNoteTemplate"}
-	iMedicalScribeOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeOutput"}
-	iMedicalScribeParticipantRole         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeParticipantRole"}
-	iMedicalScribePatientContext          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribePatientContext"}
-	iMedicalScribeSettings                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalScribeSettings"}
-	iMedicalTranscript                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalTranscript"}
-	iMedicalTranscriptionJob              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalTranscriptionJob"}
-	i_MedicalTranscriptionJobSummaries    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalTranscriptionJobSummaries"}
-	iMedicalTranscriptionJobSummary       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalTranscriptionJobSummary"}
-	iMedicalTranscriptionSetting          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "MedicalTranscriptionSetting"}
-	i_ModelName                           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ModelName"}
-	i_Models                              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Models"}
-	iModelSettings                        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ModelSettings"}
-	iModelStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ModelStatus"}
-	i_NextToken                           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "NextToken"}
-	i_NonEmptyString                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "NonEmptyString"}
-	iNonTalkTimeFilter                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "NonTalkTimeFilter"}
-	iNotFoundException                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "NotFoundException"}
-	i_NumberOfChannels                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "NumberOfChannels"}
-	i_NumberOfSpeakers                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "NumberOfSpeakers"}
-	i_OutputBucketName                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "OutputBucketName"}
-	i_OutputKey                           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "OutputKey"}
-	iOutputLocationType                   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "OutputLocationType"}
-	iParticipantRole                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ParticipantRole"}
-	i_Percentage                          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Percentage"}
-	i_Phrase                              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Phrase"}
-	i_Phrases                             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Phrases"}
-	iPiiEntityType                        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "PiiEntityType"}
-	i_PiiEntityTypes                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "PiiEntityTypes"}
-	i_PrintableNonEmptyString             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "PrintableNonEmptyString"}
-	iPronouns                             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Pronouns"}
-	iRedactionOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "RedactionOutput"}
-	iRedactionType                        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "RedactionType"}
-	iRelativeTimeRange                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "RelativeTimeRange"}
-	iRule                                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Rule"}
-	i_RuleList                            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "RuleList"}
-	iSentimentFilter                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SentimentFilter"}
-	iSentimentValue                       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SentimentValue"}
-	i_SentimentValueList                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SentimentValueList"}
-	iSettings                             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Settings"}
-	iSpecialty                            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Specialty"}
-	i_String                              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "String"}
-	i_StringTargetList                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StringTargetList"}
-	i_SubtitleFileUris                    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SubtitleFileUris"}
-	iSubtitleFormat                       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SubtitleFormat"}
-	i_SubtitleFormats                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SubtitleFormats"}
-	i_SubtitleOutputStartIndex            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SubtitleOutputStartIndex"}
-	iSubtitles                            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Subtitles"}
-	iSubtitlesOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SubtitlesOutput"}
-	iSummarization                        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Summarization"}
-	iSyncItem                             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SyncItem"}
-	i_SyncItemList                        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SyncItemList"}
-	iSyncLanguage                         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SyncLanguage"}
-	iSyncLanguageCode                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SyncLanguageCode"}
-	iSyncLanguageCodeItem                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SyncLanguageCodeItem"}
-	i_SyncLanguageCodeList                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SyncLanguageCodeList"}
-	i_SyncLanguageOptions                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SyncLanguageOptions"}
-	iSyncMedia                            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SyncMedia"}
-	iSyncOutputConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SyncOutputConfiguration"}
-	iSyncRedaction                        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SyncRedaction"}
-	i_SyncRedactionList                   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "SyncRedactionList"}
-	iTag                                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Tag"}
-	i_TagKey                              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TagKey"}
-	i_TagKeyList                          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TagKeyList"}
-	i_TagList                             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TagList"}
-	i_TagValue                            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TagValue"}
-	i_TimestampMilliseconds               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TimestampMilliseconds"}
-	i_ToxicityCategories                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ToxicityCategories"}
-	iToxicityCategory                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ToxicityCategory"}
-	i_ToxicityDetection                   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ToxicityDetection"}
-	iToxicityDetectionSettings            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ToxicityDetectionSettings"}
-	i_TranscribeArn                       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscribeArn"}
-	iTranscribeAudioMetadata              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscribeAudioMetadata"}
-	iTranscribeAudioResults               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscribeAudioResults"}
-	iTranscript                           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Transcript"}
-	iTranscriptFilter                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscriptFilter"}
-	iTranscriptFilterType                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscriptFilterType"}
-	iTranscriptionJob                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscriptionJob"}
-	i_TranscriptionJobName                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscriptionJobName"}
-	iTranscriptionJobStatus               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscriptionJobStatus"}
-	i_TranscriptionJobSummaries           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscriptionJobSummaries"}
-	iTranscriptionJobSummary              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscriptionJobSummary"}
-	iTranscriptResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscriptResponse"}
-	iType                                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Type"}
-	i_Uri                                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Uri"}
-	i_Vocabularies                        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Vocabularies"}
-	iVocabularyFilterEntry                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyFilterEntry"}
-	i_VocabularyFilterEntryList           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyFilterEntryList"}
-	iVocabularyFilterInfo                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyFilterInfo"}
-	iVocabularyFilterMethod               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyFilterMethod"}
-	i_VocabularyFilterName                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyFilterName"}
-	i_VocabularyFilters                   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyFilters"}
-	iVocabularyFilterSettings             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyFilterSettings"}
-	iVocabularyInfo                       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyInfo"}
-	i_VocabularyName                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyName"}
-	iVocabularyPhrase                     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyPhrase"}
-	i_VocabularyPhraseList                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyPhraseList"}
-	iVocabularySettingsEntry              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularySettingsEntry"}
-	i_VocabularySettingsList              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularySettingsList"}
-	iVocabularyState                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyState"}
-	i_VocabularyText                      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "VocabularyText"}
-	i_Word                                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Word"}
-	i_Words                               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "Words"}
-	iCreateCallAnalyticsCategoryRequest   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateCallAnalyticsCategoryRequest"}
-	iCreateCallAnalyticsCategoryResponse  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateCallAnalyticsCategoryResponse"}
-	iCreateLanguageModelRequest           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateLanguageModelRequest"}
-	iCreateLanguageModelResponse          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateLanguageModelResponse"}
-	iCreateMedicalVocabularyRequest       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateMedicalVocabularyRequest"}
-	iCreateMedicalVocabularyResponse      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateMedicalVocabularyResponse"}
-	iCreateVocabularyFilterRequest        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateVocabularyFilterRequest"}
-	iCreateVocabularyFilterResponse       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateVocabularyFilterResponse"}
-	iCreateVocabularyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateVocabularyRequest"}
-	iCreateVocabularyResponse             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "CreateVocabularyResponse"}
-	iDeleteCallAnalyticsCategoryRequest   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteCallAnalyticsCategoryRequest"}
-	iDeleteCallAnalyticsCategoryResponse  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteCallAnalyticsCategoryResponse"}
-	iDeleteCallAnalyticsJobRequest        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteCallAnalyticsJobRequest"}
-	iDeleteCallAnalyticsJobResponse       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteCallAnalyticsJobResponse"}
-	iDeleteLanguageModelRequest           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteLanguageModelRequest"}
-	iDeleteMedicalScribeJobRequest        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteMedicalScribeJobRequest"}
-	iDeleteMedicalTranscriptionJobRequest = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteMedicalTranscriptionJobRequest"}
-	iDeleteMedicalVocabularyRequest       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteMedicalVocabularyRequest"}
-	iDeleteTranscriptionJobRequest        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteTranscriptionJobRequest"}
-	iDeleteVocabularyFilterRequest        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteVocabularyFilterRequest"}
-	iDeleteVocabularyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DeleteVocabularyRequest"}
-	iDescribeLanguageModelRequest         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DescribeLanguageModelRequest"}
-	iDescribeLanguageModelResponse        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "DescribeLanguageModelResponse"}
-	iGetCallAnalyticsCategoryRequest      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetCallAnalyticsCategoryRequest"}
-	iGetCallAnalyticsCategoryResponse     = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetCallAnalyticsCategoryResponse"}
-	iGetCallAnalyticsJobRequest           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetCallAnalyticsJobRequest"}
-	iGetCallAnalyticsJobResponse          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetCallAnalyticsJobResponse"}
-	iGetMedicalScribeJobRequest           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetMedicalScribeJobRequest"}
-	iGetMedicalScribeJobResponse          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetMedicalScribeJobResponse"}
-	iGetMedicalTranscriptionJobRequest    = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetMedicalTranscriptionJobRequest"}
-	iGetMedicalTranscriptionJobResponse   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetMedicalTranscriptionJobResponse"}
-	iGetMedicalVocabularyRequest          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetMedicalVocabularyRequest"}
-	iGetMedicalVocabularyResponse         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetMedicalVocabularyResponse"}
-	iGetTranscriptionJobRequest           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetTranscriptionJobRequest"}
-	iGetTranscriptionJobResponse          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetTranscriptionJobResponse"}
-	iGetVocabularyFilterRequest           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetVocabularyFilterRequest"}
-	iGetVocabularyFilterResponse          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetVocabularyFilterResponse"}
-	iGetVocabularyRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetVocabularyRequest"}
-	iGetVocabularyResponse                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "GetVocabularyResponse"}
-	iListCallAnalyticsCategoriesRequest   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListCallAnalyticsCategoriesRequest"}
-	iListCallAnalyticsCategoriesResponse  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListCallAnalyticsCategoriesResponse"}
-	iListCallAnalyticsJobsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListCallAnalyticsJobsRequest"}
-	iListCallAnalyticsJobsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListCallAnalyticsJobsResponse"}
-	iListLanguageModelsRequest            = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListLanguageModelsRequest"}
-	iListLanguageModelsResponse           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListLanguageModelsResponse"}
-	iListMedicalScribeJobsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListMedicalScribeJobsRequest"}
-	iListMedicalScribeJobsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListMedicalScribeJobsResponse"}
-	iListMedicalTranscriptionJobsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListMedicalTranscriptionJobsRequest"}
-	iListMedicalTranscriptionJobsResponse = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListMedicalTranscriptionJobsResponse"}
-	iListMedicalVocabulariesRequest       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListMedicalVocabulariesRequest"}
-	iListMedicalVocabulariesResponse      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListMedicalVocabulariesResponse"}
-	iListTagsForResourceRequest           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListTagsForResourceResponse"}
-	iListTranscriptionJobsRequest         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListTranscriptionJobsRequest"}
-	iListTranscriptionJobsResponse        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListTranscriptionJobsResponse"}
-	iListVocabulariesRequest              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListVocabulariesRequest"}
-	iListVocabulariesResponse             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListVocabulariesResponse"}
-	iListVocabularyFiltersRequest         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListVocabularyFiltersRequest"}
-	iListVocabularyFiltersResponse        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "ListVocabularyFiltersResponse"}
-	iStartCallAnalyticsJobRequest         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StartCallAnalyticsJobRequest"}
-	iStartCallAnalyticsJobResponse        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StartCallAnalyticsJobResponse"}
-	iStartMedicalScribeJobRequest         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StartMedicalScribeJobRequest"}
-	iStartMedicalScribeJobResponse        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StartMedicalScribeJobResponse"}
-	iStartMedicalTranscriptionJobRequest  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StartMedicalTranscriptionJobRequest"}
-	iStartMedicalTranscriptionJobResponse = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StartMedicalTranscriptionJobResponse"}
-	iStartTranscriptionJobRequest         = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StartTranscriptionJobRequest"}
-	iStartTranscriptionJobResponse        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "StartTranscriptionJobResponse"}
-	iTagResourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TagResourceRequest"}
-	iTagResourceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TagResourceResponse"}
-	iTranscribeAudioRequest               = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscribeAudioRequest"}
-	iTranscribeAudioResponse              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "TranscribeAudioResponse"}
-	iUntagResourceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UntagResourceResponse"}
-	iUpdateCallAnalyticsCategoryRequest   = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateCallAnalyticsCategoryRequest"}
-	iUpdateCallAnalyticsCategoryResponse  = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateCallAnalyticsCategoryResponse"}
-	iUpdateLanguageModelRequest           = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateLanguageModelRequest"}
-	iUpdateLanguageModelResponse          = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateLanguageModelResponse"}
-	iUpdateMedicalVocabularyRequest       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateMedicalVocabularyRequest"}
-	iUpdateMedicalVocabularyResponse      = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateMedicalVocabularyResponse"}
-	iUpdateVocabularyFilterRequest        = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateVocabularyFilterRequest"}
-	iUpdateVocabularyFilterResponse       = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateVocabularyFilterResponse"}
-	iUpdateVocabularyRequest              = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateVocabularyRequest"}
-	iUpdateVocabularyResponse             = smithy.ShapeName{Namespace: "com.amazonaws.transcribe", Name: "UpdateVocabularyResponse"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/callanalyticscategories/{CategoryName}",
-	Code: 200}}, DirectMask: 0x2}
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eN5Iw,
+	eH2t3,
+	eVlek,
+	e8QTI,
+	e0Gz1,
+	eO5Ae,
+	e3qK9,
+	eBBgi,
+	e5PPp,
+	eUx1s,
+	e6PxG,
+	ed2PZ,
+	ealln,
+	e54KG,
+	eXRSr,
+	eZjh3,
+	ew9JO,
+	eYUmZ,
+	eRvmi,
+	efBQT,
+	eOfwV,
+	eDU31,
+	ejU1W,
+	eTJp2,
+	eFT82,
+	eFM7d,
+	eFdP2,
+	e9Pbg,
+	eIfPL,
+	eM9Sf,
+	e4wtK,
+	efUbk,
+	e5vz8,
+	edCci,
+	ejM59,
+	etbm8,
+	eZKI7,
+	eTF9d,
+	e61Cj,
+	edZFM,
+	eKc7z,
+	ehkcK,
+	eJqwm,
+	eFtCb,
+	eOPvr,
+	e8Wbq,
+	eV7aq, eiMYg, e4KUC, ePJq5, eHLiM,
+	efMKj, eAEtf, etrMt,
+	eLi6d, erut2, eKUeZ, eCWHE, ezIYn, euuNB, eV5xS, ec59t,
+	eqvhR, e9nIL, eHKPN,
+	eQ92R,
+	eY4od, ek2Wo,
+	eEQbq, eXHph, e6rNY, erTNH, e9LiX, eKJSs, elql2, e5n0O, eaDh3, eRIVx, ekBRz, eOIsB, eMetv, ezon2, euyQU, eN45a, en6kg, eiaKo,
+	e5a8s, eBsg3,
+	ecn9D,
+	ehkKt, eX0ra, eUrmt, eMzhS, eeyKl, eqrCD, e5Xo6, eKrUl, eYCe9,
+	erW76, elBqz, eWIiV, eAUWO, e3WlU,
+	eWiGb, eAjMT,
+	ehx6H, eVLRZ, exQgu, erJEE, e0zLd, ekNHB, eeCFs, efwh7, exuM3,
+	el6On, egIVF, eS3oH, eBrCJ,
+	eEwGT, efSdu,
+	euynL, eRkJV, ekGCq,
+	e4d8M,
+	eCRS9, eRkXq, epYXZ, eQ3GP, enIzR, eoJ1d, ehxLy,
+	e4sS1, eyBG8,
+	evvf7, ePBUP, eZIw5,
+	eD4qR, eCo2I,
+	elxnD,
+	ejcVN, eAEQW,
+	eOJdN, e5Z9n, eHodx, eTEFF, eT7It, ew7JH, eR0l7, e1Cm3,
+	erXRE, eNc7w,
+	eIGTN, exbga, eLrjR, eLeX4,
+	ekgBH,
+	eQBxG,
+	ey7ad,
+	e1FaQ,
+	eNS4F, e53ax, eBsxF,
+	e9PO8,
+	efJHR,
+	eb6mr, eoHTJ, egLjb, eCsTU,
+	eIbi4, eyai1, epy78,
+	eOYX5, ePDHb,
+	eSfic, eFTPB, eXPpg, ebmDP, eUgLq, e3Swg,
+	epCX9,
+	eLFnq, emSfa, eUMKQ,
+	eBK2o, eqtLI, epYyd,
+	eB9xG,
+	eKspc, ezzxy, eKpAv, eP8eM, eA10H, eTONB, eVYMC, ebyUp, emTK4, eDapK, eEwaJ, ex2qK, esn0B, ehnI1, elWvq, eH7su, eIIn6, es3ZP, enPSd, e7hbm, e8NOF, emha3, e6Pq2, eby5h, eQEyK, e9ujP, eE6Nn, etqG6, ePN7A, eoHGi, eBwC0, e6yTi, eOWzg, e20l7, efsxW, e1yum, eGLxj, ezJNe, ewSjf, eEotf, ehS0U, eCxrV, eAzK7, eFWUE, eZX3H, e10m9, eB0PK, eNGqG, e5phC, edOec, ewYmc, eR7Cd, expEi, emxz2, eGmgL, efRFk, ekBoo, eS18R, eITal, eeR5v, etiL7, eNs6q, euyYZ, ecZn0, eZfSq, eC5T9, e7eKM, e0iqV, etgKr, ect2r, eiK7h, eBBz4, ezdaX, edhKF, eWQWG, eDhSZ, efRzo, eokDB, eZaRZ, eYTbQ, ePJDW, ed2l6, ewoBn, e0bsG, e6Poi, eeQOP, eN8K8, e6cPx, elq2u, e41kA, eQyhK, ecnFz, eO4in, ejvpS, ePc3y, e2vME, em8p6, e1xDT, ev3KC, ecg27, eqSGq, egIIu, eCuBB, ePmmQ, e6NJr, ep1Vc, eYkpH, eYHyQ, eSrnc, euNzx, e95XP, eCvMJ, etvSw, exmih, eRPHb, epUPw, e22fx, ecOwk,
+	ehLM4, e5cCg, eFDMq,
+	eOTUY, ei7Jt,
+	eq8bd, e11tY,
+	eESFI, e6Jve, eavPj, eX9vg,
+	ePTnL, eIYLC, elOLC,
+	eKSWQ, e8fHy, eTnLZ, eFzZZ, eMQsz, ebDEO, eWGVB, ev8kP, eJCPZ, eQC7C, eaLLA,
+	erWrV, e4A5J,
+	eeC8n, eSrIW,
+	ebYap,
+	eXYwW,
+	e6tfh,
+	ezAMH, elnT6, e7Asz,
+	eeOJK,
+	e6A1G, eannf, elrXU, epmB5, ea4I3, eh3Mr, eSs5n, eBBy2, erTDM,
+	e6HmB,
+	ekNSA, e6iAV,
+	eaRK4,
+	eayN8, egZjv, e4HMd,
+	erMhG, ewZqd,
+	ek4N5,
+	ePRyA, evD5l,
+	eOH4E, eS3cT, ehK1h, exfOj, en8E7, eGeAf, e7Fpf, exFco, eCrf3, esdfj, edAhF, eP9ZL, eDkkQ, e4V1k, eGgPw,
+	e63UJ, eviHA, eexSe, exPzN, eZRZH,
+	eCEaa, ev58o,
+	etZNz, eoF6x, eKVLN, e8sON, eLkSE, evpXr, eBhJt, eKxyD,
+	eLns2, eNQiN,
+	eEbjF, e44nf, eGoAu, eGuX9, eQvut, et2DB, em2kB, eNFcf,
+	erw9c, ecm6H, eRM9l,
+	eRxKX, e73Y7, eLSe7,
+	eLgWU, edNjh,
+	euCJn, e2zds, eU1m9, eu2uJ, eAJ9d, eyG7l, edQMp, e1S8o,
+	eEagV, ecLX2,
+	e1uoY, eAoVX, ejJPe, eRF5S, eIYld, eNAY9, e1H8J, eq1Zs, eu6lL, eouI1, eJBDh, e2t3R, eVCrx, e4XGO, eyKcP, eWMUf, etrsR,
+	e7tPK, e7yeo,
+	ePmQK, epc8h, eviy4, enn48, eeWE6, edeIF, eZ4e5, eXT8h, edvuM, ecWHA, egvIU, epgxM,
+	eyFMu, eiOBA, eLQvb, eNNvz, ejF13, eTuwR, eDeUa,
+	esi64,
+	e0fAm, eTRme,
+	eiOMl, ewBXg,
+	eqCM2, eaAwi, eStHO, elk0M,
+	eEW8R,
+	e5PaG,
+	ev90N, ekP6x, eRmqW, ep7Iz, e28JQ,
+	eoXX2, eXmQ2,
+	efREz,
+	eJm6M,
+	eNgVR,
+	eUCQJ,
+	e3xi7, efWND, e4hAt,
+	eFvza, eGg7Z, ee3Nh,
+	ePEzu,
+	eDmK0,
+	eyHBN, eiTMU,
+	ehver, eoC9e, ePLEW, eDyp5, e1U3D, eVOWu, enNwV, eXMBG, eG74U, eZxod, eLxDI, eUw22, ecSol, eqFbI, eHaaN, eJCp6, eSHEF, eek1P, eL89g, eIGGG, e86ps, eTk5n, eacxW, egZeT, e1zfC, e9t6i, eWmu9, eY1QT, eBho4, e7kMV, eOaag,
+	e1ikn, eAgK6,
+	e1J3h,
+	eLXEs, eaesD, eCago, eFqbp,
+	eAWLO, eIDgT, eei1G,
+	eOXXe, eegwX,
+	eHPLt, eNY8g, eMuym, exZGW, ealco,
+	eBU3s, eDbt3, eTbjm, e2NnS, em9mZ,
+	eak75, eQnRI,
+	elzlg, eraAO, et8k0, elkKK, eeZTH, e7TUW,
+	eGXVN, etOWt, eNPs0, eisHP, e14oo,
+	e4t8P, ec4Ml,
+	e6Xw3, eMn7p, eCOrU, eMR38, eHH2d, ecCh5, epQWK, eVDTZ, eXKrr,
+	eJrZy, ec878,
+	eLdlk,
+	eNPCx, e0DGc,
+	e8QfU, eGrlT,
+	etDqS, e4bqQ, eARBi,
+	e4lg1, eehza,
+	et8YS,
+	e7ZEq, e5IP6, eonRD,
+	esfbM, ew9zF, ez4bt, e3Kq9,
+	eZRkN, eGrhY,
+	e9Y7R, eks3E, ecl6S, eReUo, eCroJ, e5dM5, eAjig, eXww4, e8Vxq, eGW76,
+	e6OA4, eEeEh,
+	ei6rF, efJG7, eywxm, eQphs, efc3f, eN0AJ, e2Aga, eJkym, e3pQ7, e6B83, eyj0M, efflK,
+	eTWlG, eLtaO, ejgSJ, eYKtS, eN4hf, epxmW, eMKvW, esaTu, emNUQ, eyegE, e3fZ5, eUehs, e6IKj, e4Ma3, etxhD, es0o8, eYlnt, ePNXs, eULon, etK8j, elZUG, eTP8g, eNOMx, eNrGA, eX93N,
+	eUYqQ, eV8DZ, eHLVz,
+	eTa9w, eaauY,
+	e351H, eNTAX,
+	eS8Gr, ejJ7L, e73xK,
+	e57Au, egHW9,
+	eZyjr, eMpxQ,
+	ehuO2, e3gxE,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eydGw,
+	e9b7W, eMHN9,
+	evCo2, eUhZz,
+	eapP7, ejd8E,
+	e96gX, eTFyI,
+	edbGM,
+	eiLjI, evshQ, ewTFT, e1row, em248, eaQTI, eN0sb,
+	e4luP, ezSFB, e5wgr,
+	ebYlq, eQEts, eKrM2,
+	ei11z, e6uZx, eCVkN, ekAAm, ejQfF, eBVr5, e0mSi,
+	eclwa, ejoXn,
+	ezDfN, e7BGf, eEC6k, eD4mw, eUulN, ecN4k, elSq7, e7mxG, epsgt, eURYm, eCaqi, es2IC, e03So, erTrs, eJ5yZ, ehReg, eRe0v, exTP0, ewXre, eemSH, en56t, e6vxF, eUEP6, eCBbj, e2HLb,
+	eMLQ5,
+	e9P3f, ewOob, evd7n, eHMnk, esi99,
+	eMx1D, eRE0n,
+	el07q, e8utJ, ebq8M, eOEiS, eYHx2, eNgVK, eYlNa, exmIU, elxGY, eNbts, ebQtn, ecxQ7, ew4ft, ehI8T, eAYOQ, eKoiQ,
+	efMdR, e2ey1, euyek, edMk4,
+	e3d0L, eT53R, eWruq,
+	e2NH3,
+	ehGei, eXOmv,
+	eRG3K, ezzJD, eCQUf, erAte,
+	ezHq0, eqnDq,
+	eeD8O, ejEM7, ebAyM, e3LyC,
+	e1gjw, eAdDb, e4ooB, ej4kk,
+	eYlhr,
+	eIy7b, e46rn,
+	ebesL, eyAkk, eRiyW,
+	eyb6a, erdwe, ey4Bu, e0Smp, ebtmK,
+	e9VGC,
+	ebfE7, eJRJp, e83fM,
+	eSiuN, eY4vx,
+	eD7xn, ezEex, ect93, etiN5,
+	eczky, e6nbW,
+	eYyKf, eIkoJ, eYvbd, eKi3R,
+	eFwab,
+	e9OS9,
+	eJL85, emjzB,
+	eUWmE, eOfOH, eWJPv, emyXa, e3Geb,
+	eTwIq, eQOpv,
+	eJoYN, ewBVO, esWs3, eKINz, eZkRb, eDcwI, eEozE,
+	eK4eb, enhDJ, eW7y8, e9l5r, ev3ac, e6JTm,
+	esx5e, ebrsh, ewIf5, ehol6, ekNA3,
+	ejhZ3, e5KCF, eKoN8, ekBbB, eKYea, eyTfT,
+	eGepd, eWU9y, eVlvA, eSsSL, eFkVc, euFMP, edBOo, e2wDs,
+	e03H6, eOy39, e5YZJ, eXowF,
+	e464x, e0OZg, eFAaG, eR3AZ, e4mVu, etaBe, etOpb, eKtE7,
+	e0bei, eyh3q, e3mmb, eGaE7, e20ai, ey4mr,
+	eOZG7, e1fKe,
+	eU6TH,
+	emori, ehApH,
+	e3Du0,
+	eQjHE, eL6zT,
+	eNQsY, eWxf7,
+	e9udZ, e8IXM,
+	eQxZ7, eV8LF,
+	eyS3C, eIAqy,
+	e6Pkr, eU221,
+	eG3ax, eYpHr,
+	elTQC, eLNNw,
+	eXXYc, e35vV,
+	e3cch, eR9Jv,
+	ekdtY, e5iXe,
+	ewUQZ, ePh7n,
+	e1GgR, elz6E,
+	e0YRz, eYIK1,
+	eyTCV, erhRP,
+	e5h5U, eOi29,
+	eHF95, eTUj6,
+	eCRAj, eqYLJ,
+	e1dlN, eHezH, eII6f, eXDN3, eZA2i, eeDeR, eWGFS,
+	ePpIM, eFlcL,
+	eJTOS, ekwfc,
+	eu7EJ, exaCs,
+	ekGeb, eeNVq, elicN, eD5hU, e9WJ7, ewN35, exrSk,
+	eDDDi, eoeaa,
+	e6L9L, eivDc, eUxzb, eV55o, exsqc, eeCIR, ezS02, eUSLe, epXNz,
+	erGAX, eD1An, eeznD,
+	ehfDJ, ekxdq, eCIhj,
+	ewqj0, ewwA7, ebCId, eZluO, eSaKR,
+	eLEBS, evZgi, eUMEi, eje6T,
+	eq40z, es6IT, eInUF, eRbVT, eQVng,
+	entaR, eljrx, e0p2E,
+	eJh9W, eip6p, eMdmy, es7CP, eZiuR,
+	eDYDR, ePzC6, etdfL, eeCTs,
+	euSmX, ekWCE, ekdFu, ez3nH, eS8oS,
+	eMhs3, ec0N9, eBqUf, e9dnJ,
+	eSUBJ, eOPBQ, eYguD, e4kMf, eSWpm,
+	e92R5, eSXEg, eMwdX, eIMGy,
+	ehTxW, ecWhG,
+	eafXZ, eghIT, eXaSM,
+	e65xQ, erefD, erccs, eGcxj, emehj,
+	eCMMQ, ekaTt, eiKeA, eflGv,
+	edDCf, eRkiZ, eRadE, ehIDN, eDa9I,
+	eZ6EN, e3wGU, eJSPo, e34Q6,
+	enfxs, evnFV, ebTuG, eE2t3,
+	eUj9S, ew6GI, euIJX,
+	eKF0A, eKcRZ, eF7sQ, eJHeo, ebOZs, evRoH, eevls, efM6B, e1ShF,
+	e8blq, eCazw,
+	eBAQn, eg0B2, e6kZI, eEbuR, epXgS, ey0Nu, eQm0g, ejB5n, eHSlW, eT407, eenNj,
+	eJO39, eooHC,
+	e0gFp, eQ1pJ, e0Z9O, eawiy, eFamf, e6qQU, eMIL1, elIUJ, eRkqP, e8xCw, e5kb1, e22ay, efkq9, eD4S9, eEmFi,
+	eHvwo, eYZ49,
+	ePhHa, ejQc5, eqOpl, eRjmH, eTNXu, e5XnD, eLM1n, eMPwl, eWAUM, e2unT, eym2B, eQ2pp, eO6rg, e80l6, e5aNj, ebePD, emkds, eWHdr, eEA6c, eWuwp, eHrzq,
+	en4gs, ehLEJ,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eVZ4E, e5LKQ, ena8R, eKx7k, eVEJM, euKRC, euAbo, eds6r, ecyMR, eUUb3, eDQiP, ejKTY,
+	e0YtQ, en1HG, eHgM3,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	evSq7, eCF9S, eFBf7, eUH5w,
+	ep3y2, eVpRC,
+	eluZ9, ePSL6, e6hfS, eqYLI,
+	eASPz, e9ThB, elw1b, eLuRS,
+	e131m, eAY69, e84R5, e6dYw,
+	eaqqI, elzgX, esgD8, e7UQL, eNsZ3,
+	eXYaQ, eYjCU, e5YHp, erGTG, emjIE, eu34d,
+	eopAB, e2zdU, eTXmW, edXCv,
+	eyrI6, eXK2X, evdDt, eGhOF, ew9Vo, eMWju, ennqj,
+	e83sk, eYT2C, e4aQb, egIFd, eRKBq smithy.SchemaExtensions
+
+var iN5Iw = n("CreateCallAnalyticsCategory")
+var iH2t3 = n("CreateLanguageModel")
+var iVlek = n("CreateMedicalVocabulary")
+var i8QTI = n("CreateVocabulary")
+var i0Gz1 = n("CreateVocabularyFilter")
+var iO5Ae = n("DeleteCallAnalyticsCategory")
+var i3qK9 = n("DeleteCallAnalyticsJob")
+var iBBgi = n("DeleteLanguageModel")
+var i5PPp = n("DeleteMedicalScribeJob")
+var iUx1s = n("DeleteMedicalTranscriptionJob")
+var i6PxG = n("DeleteMedicalVocabulary")
+var id2PZ = n("DeleteTranscriptionJob")
+var ialln = n("DeleteVocabulary")
+var i54KG = n("DeleteVocabularyFilter")
+var iXRSr = n("DescribeLanguageModel")
+var iZjh3 = n("GetCallAnalyticsCategory")
+var iw9JO = n("GetCallAnalyticsJob")
+var iYUmZ = n("GetMedicalScribeJob")
+var iRvmi = n("GetMedicalTranscriptionJob")
+var ifBQT = n("GetMedicalVocabulary")
+var iOfwV = n("GetTranscriptionJob")
+var iDU31 = n("GetVocabulary")
+var ijU1W = n("GetVocabularyFilter")
+var iTJp2 = n("ListCallAnalyticsCategories")
+var iFT82 = n("ListCallAnalyticsJobs")
+var iFM7d = n("ListLanguageModels")
+var iFdP2 = n("ListMedicalScribeJobs")
+var i9Pbg = n("ListMedicalTranscriptionJobs")
+var iIfPL = n("ListMedicalVocabularies")
+var iM9Sf = n("ListTagsForResource")
+var i4wtK = n("ListTranscriptionJobs")
+var ifUbk = n("ListVocabularies")
+var i5vz8 = n("ListVocabularyFilters")
+var idCci = n("StartCallAnalyticsJob")
+var ijM59 = n("StartMedicalScribeJob")
+var itbm8 = n("StartMedicalTranscriptionJob")
+var iZKI7 = n("StartTranscriptionJob")
+var iTF9d = n("TagResource")
+var i61Cj = n("TranscribeAudio")
+var idZFM = n("UntagResource")
+var iKc7z = n("UpdateCallAnalyticsCategory")
+var ihkcK = n("UpdateLanguageModel")
+var iJqwm = n("UpdateMedicalVocabulary")
+var iFtCb = n("UpdateVocabulary")
+var iOPvr = n("UpdateVocabularyFilter")
+var i8Wbq = n("Transcribe")
+var iV7aq = n("AbsoluteTimeRange")
+var ifMKj = n("BadRequestException")
+var iLi6d = n("BadRequestExceptionReason")
+var iqvhR = n("BaseModelName")
+var iQ92R = n("Boolean")
+var iY4od = n("CallAnalyticsFeature")
+var iEQbq = n("CallAnalyticsJob")
+var i5a8s = n("CallAnalyticsJobDetails")
+var icn9D = n("CallAnalyticsJobName")
+var ihkKt = n("CallAnalyticsJobSettings")
+var irW76 = n("CallAnalyticsJobStatus")
+var iWiGb = n("CallAnalyticsJobSummaries")
+var ihx6H = n("CallAnalyticsJobSummary")
+var il6On = n("CallAnalyticsSkippedFeature")
+var iEwGT = n("CallAnalyticsSkippedFeatureList")
+var iuynL = n("CallAnalyticsSkippedReasonCode")
+var i4d8M = n("CategoryName")
+var iCRS9 = n("CategoryProperties")
+var i4sS1 = n("CategoryPropertiesList")
+var ivvf7 = n("ChannelDefinition")
+var iD4qR = n("ChannelDefinitions")
+var ilxnD = n("ChannelId")
+var ijcVN = n("ClinicalNoteGenerationSettings")
+var iOJdN = n("CLMLanguageCode")
+var irXRE = n("ConflictException")
+var iIGTN = n("ContentRedaction")
+var ikgBH = n("DataAccessRoleArn")
+var iQBxG = n("DateTime")
+var iy7ad = n("Double")
+var i1FaQ = n("DurationInSeconds")
+var iNS4F = n("EncryptionConfiguration")
+var i9PO8 = n("FailureReason")
+var ifJHR = n("IdentifiedLanguageScore")
+var ib6mr = n("InputDataConfig")
+var iIbi4 = n("InputType")
+var iOYX5 = n("InternalFailureException")
+var iSfic = n("InterruptionFilter")
+var ipCX9 = n("ItemId")
+var iLFnq = n("JobExecutionSettings")
+var iBK2o = n("KMSEncryptionContextMap")
+var iB9xG = n("KMSKeyId")
+var iKspc = n("LanguageCode")
+var ihLM4 = n("LanguageCodeItem")
+var iOTUY = n("LanguageCodeList")
+var iq8bd = n("LanguageDetectionMode")
+var iESFI = n("LanguageIdSettings")
+var iPTnL = n("LanguageIdSettingsMap")
+var iKSWQ = n("LanguageModel")
+var irWrV = n("LanguageOptions")
+var ieC8n = n("LimitExceededException")
+var ibYap = n("MaxAlternatives")
+var iXYwW = n("MaxResults")
+var i6tfh = n("MaxSpeakers")
+var izAMH = n("Media")
+var ieOJK = n("MediaBytesBlob")
+var i6A1G = n("MediaFormat")
+var i6HmB = n("MediaSampleRateHertz")
+var ikNSA = n("MedicalContentIdentificationType")
+var iaRK4 = n("MedicalMediaSampleRateHertz")
+var iayN8 = n("MedicalScribeChannelDefinition")
+var irMhG = n("MedicalScribeChannelDefinitions")
+var ik4N5 = n("MedicalScribeChannelId")
+var iPRyA = n("MedicalScribeContext")
+var iOH4E = n("MedicalScribeJob")
+var i63UJ = n("MedicalScribeJobStatus")
+var iCEaa = n("MedicalScribeJobSummaries")
+var itZNz = n("MedicalScribeJobSummary")
+var iLns2 = n("MedicalScribeLanguageCode")
+var iEbjF = n("MedicalScribeNoteTemplate")
+var irw9c = n("MedicalScribeOutput")
+var iRxKX = n("MedicalScribeParticipantRole")
+var iLgWU = n("MedicalScribePatientContext")
+var iuCJn = n("MedicalScribeSettings")
+var iEagV = n("MedicalTranscript")
+var i1uoY = n("MedicalTranscriptionJob")
+var i7tPK = n("MedicalTranscriptionJobSummaries")
+var iPmQK = n("MedicalTranscriptionJobSummary")
+var iyFMu = n("MedicalTranscriptionSetting")
+var isi64 = n("ModelName")
+var i0fAm = n("Models")
+var iiOMl = n("ModelSettings")
+var iqCM2 = n("ModelStatus")
+var iEW8R = n("NextToken")
+var i5PaG = n("NonEmptyString")
+var iv90N = n("NonTalkTimeFilter")
+var ioXX2 = n("NotFoundException")
+var ifREz = n("NumberOfChannels")
+var iJm6M = n("NumberOfSpeakers")
+var iNgVR = n("OutputBucketName")
+var iUCQJ = n("OutputKey")
+var i3xi7 = n("OutputLocationType")
+var iFvza = n("ParticipantRole")
+var iPEzu = n("Percentage")
+var iDmK0 = n("Phrase")
+var iyHBN = n("Phrases")
+var ihver = n("PiiEntityType")
+var i1ikn = n("PiiEntityTypes")
+var i1J3h = n("PrintableNonEmptyString")
+var iLXEs = n("Pronouns")
+var iAWLO = n("RedactionOutput")
+var iOXXe = n("RedactionType")
+var iHPLt = n("RelativeTimeRange")
+var iBU3s = n("Rule")
+var iak75 = n("RuleList")
+var ilzlg = n("SentimentFilter")
+var iGXVN = n("SentimentValue")
+var i4t8P = n("SentimentValueList")
+var i6Xw3 = n("Settings")
+var iJrZy = n("Specialty")
+var iLdlk = n("String")
+var iNPCx = n("StringTargetList")
+var i8QfU = n("SubtitleFileUris")
+var itDqS = n("SubtitleFormat")
+var i4lg1 = n("SubtitleFormats")
+var it8YS = n("SubtitleOutputStartIndex")
+var i7ZEq = n("Subtitles")
+var isfbM = n("SubtitlesOutput")
+var iZRkN = n("Summarization")
+var i9Y7R = n("SyncItem")
+var i6OA4 = n("SyncItemList")
+var ii6rF = n("SyncLanguage")
+var iTWlG = n("SyncLanguageCode")
+var iUYqQ = n("SyncLanguageCodeItem")
+var iTa9w = n("SyncLanguageCodeList")
+var i351H = n("SyncLanguageOptions")
+var iS8Gr = n("SyncMedia")
+var i57Au = n("SyncOutputConfiguration")
+var iZyjr = n("SyncRedaction")
+var ihuO2 = n("SyncRedactionList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iydGw = n("TimestampMilliseconds")
+var i9b7W = n("ToxicityCategories")
+var ivCo2 = n("ToxicityCategory")
+var iapP7 = n("ToxicityDetection")
+var i96gX = n("ToxicityDetectionSettings")
+var idbGM = n("TranscribeArn")
+var iiLjI = n("TranscribeAudioMetadata")
+var i4luP = n("TranscribeAudioResults")
+var ibYlq = n("Transcript")
+var ii11z = n("TranscriptFilter")
+var iclwa = n("TranscriptFilterType")
+var izDfN = n("TranscriptionJob")
+var iMLQ5 = n("TranscriptionJobName")
+var i9P3f = n("TranscriptionJobStatus")
+var iMx1D = n("TranscriptionJobSummaries")
+var il07q = n("TranscriptionJobSummary")
+var ifMdR = n("TranscriptResponse")
+var i3d0L = n("Type")
+var i2NH3 = n("Uri")
+var ihGei = n("Vocabularies")
+var iRG3K = n("VocabularyFilterEntry")
+var izHq0 = n("VocabularyFilterEntryList")
+var ieD8O = n("VocabularyFilterInfo")
+var i1gjw = n("VocabularyFilterMethod")
+var iYlhr = n("VocabularyFilterName")
+var iIy7b = n("VocabularyFilters")
+var ibesL = n("VocabularyFilterSettings")
+var iyb6a = n("VocabularyInfo")
+var i9VGC = n("VocabularyName")
+var ibfE7 = n("VocabularyPhrase")
+var iSiuN = n("VocabularyPhraseList")
+var iD7xn = n("VocabularySettingsEntry")
+var iczky = n("VocabularySettingsList")
+var iYyKf = n("VocabularyState")
+var iFwab = n("VocabularyText")
+var i9OS9 = n("Word")
+var iJL85 = n("Words")
+var iUWmE = n("CreateCallAnalyticsCategoryRequest")
+var iTwIq = n("CreateCallAnalyticsCategoryResponse")
+var iJoYN = n("CreateLanguageModelRequest")
+var iK4eb = n("CreateLanguageModelResponse")
+var isx5e = n("CreateMedicalVocabularyRequest")
+var ijhZ3 = n("CreateMedicalVocabularyResponse")
+var iGepd = n("CreateVocabularyFilterRequest")
+var i03H6 = n("CreateVocabularyFilterResponse")
+var i464x = n("CreateVocabularyRequest")
+var i0bei = n("CreateVocabularyResponse")
+var iOZG7 = n("DeleteCallAnalyticsCategoryRequest")
+var iU6TH = n("DeleteCallAnalyticsCategoryResponse")
+var imori = n("DeleteCallAnalyticsJobRequest")
+var i3Du0 = n("DeleteCallAnalyticsJobResponse")
+var iQjHE = n("DeleteLanguageModelRequest")
+var iNQsY = n("DeleteMedicalScribeJobRequest")
+var i9udZ = n("DeleteMedicalTranscriptionJobRequest")
+var iQxZ7 = n("DeleteMedicalVocabularyRequest")
+var iyS3C = n("DeleteTranscriptionJobRequest")
+var i6Pkr = n("DeleteVocabularyFilterRequest")
+var iG3ax = n("DeleteVocabularyRequest")
+var ilTQC = n("DescribeLanguageModelRequest")
+var iXXYc = n("DescribeLanguageModelResponse")
+var i3cch = n("GetCallAnalyticsCategoryRequest")
+var ikdtY = n("GetCallAnalyticsCategoryResponse")
+var iwUQZ = n("GetCallAnalyticsJobRequest")
+var i1GgR = n("GetCallAnalyticsJobResponse")
+var i0YRz = n("GetMedicalScribeJobRequest")
+var iyTCV = n("GetMedicalScribeJobResponse")
+var i5h5U = n("GetMedicalTranscriptionJobRequest")
+var iHF95 = n("GetMedicalTranscriptionJobResponse")
+var iCRAj = n("GetMedicalVocabularyRequest")
+var i1dlN = n("GetMedicalVocabularyResponse")
+var iPpIM = n("GetTranscriptionJobRequest")
+var iJTOS = n("GetTranscriptionJobResponse")
+var iu7EJ = n("GetVocabularyFilterRequest")
+var ikGeb = n("GetVocabularyFilterResponse")
+var iDDDi = n("GetVocabularyRequest")
+var i6L9L = n("GetVocabularyResponse")
+var irGAX = n("ListCallAnalyticsCategoriesRequest")
+var ihfDJ = n("ListCallAnalyticsCategoriesResponse")
+var iwqj0 = n("ListCallAnalyticsJobsRequest")
+var iLEBS = n("ListCallAnalyticsJobsResponse")
+var iq40z = n("ListLanguageModelsRequest")
+var intaR = n("ListLanguageModelsResponse")
+var iJh9W = n("ListMedicalScribeJobsRequest")
+var iDYDR = n("ListMedicalScribeJobsResponse")
+var iuSmX = n("ListMedicalTranscriptionJobsRequest")
+var iMhs3 = n("ListMedicalTranscriptionJobsResponse")
+var iSUBJ = n("ListMedicalVocabulariesRequest")
+var i92R5 = n("ListMedicalVocabulariesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i65xQ = n("ListTranscriptionJobsRequest")
+var iCMMQ = n("ListTranscriptionJobsResponse")
+var idDCf = n("ListVocabulariesRequest")
+var iZ6EN = n("ListVocabulariesResponse")
+var infxs = n("ListVocabularyFiltersRequest")
+var iUj9S = n("ListVocabularyFiltersResponse")
+var iKF0A = n("StartCallAnalyticsJobRequest")
+var i8blq = n("StartCallAnalyticsJobResponse")
+var iBAQn = n("StartMedicalScribeJobRequest")
+var iJO39 = n("StartMedicalScribeJobResponse")
+var i0gFp = n("StartMedicalTranscriptionJobRequest")
+var iHvwo = n("StartMedicalTranscriptionJobResponse")
+var iPhHa = n("StartTranscriptionJobRequest")
+var in4gs = n("StartTranscriptionJobResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iVZ4E = n("TranscribeAudioRequest")
+var i0YtQ = n("TranscribeAudioResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ivSq7 = n("UpdateCallAnalyticsCategoryRequest")
+var ip3y2 = n("UpdateCallAnalyticsCategoryResponse")
+var iluZ9 = n("UpdateLanguageModelRequest")
+var iASPz = n("UpdateLanguageModelResponse")
+var i131m = n("UpdateMedicalVocabularyRequest")
+var iaqqI = n("UpdateMedicalVocabularyResponse")
+var iXYaQ = n("UpdateVocabularyFilterRequest")
+var iopAB = n("UpdateVocabularyFilterResponse")
+var iyrI6 = n("UpdateVocabularyRequest")
+var i83sk = n("UpdateVocabularyResponse")
+var pUnit = p("Unit")
+
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/languagemodels/{ModelName}",
+	URI:  "/callanalyticscategories/{CategoryName}",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/medicalvocabularies/{VocabularyName}",
+	URI:  "/languagemodels/{ModelName}",
 	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/medicalvocabularies/{VocabularyName}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/vocabularies/{VocabularyName}",
 	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/vocabularyFilters/{VocabularyFilterName}",
 	Code: 201}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/callanalyticscategories/{CategoryName}",
-	Code: 204}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/callanalyticsjobs/{CallAnalyticsJobName}",
+	URI:  "/callanalyticscategories/{CategoryName}",
 	Code: 204}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/languagemodels/{ModelName}",
+	URI:  "/callanalyticsjobs/{CallAnalyticsJobName}",
 	Code: 204}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/medicalscribejobs/{MedicalScribeJobName}",
+	URI:  "/languagemodels/{ModelName}",
 	Code: 204}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/medicaltranscriptionjobs/{MedicalTranscriptionJobName}",
+	URI:  "/medicalscribejobs/{MedicalScribeJobName}",
 	Code: 204}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/medicalvocabularies/{VocabularyName}",
+	URI:  "/medicaltranscriptionjobs/{MedicalTranscriptionJobName}",
 	Code: 204}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/transcriptionjobs/{TranscriptionJobName}",
+	URI:  "/medicalvocabularies/{VocabularyName}",
 	Code: 204}}, DirectMask: 0x2}
 var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/vocabularies/{VocabularyName}",
+	URI:  "/transcriptionjobs/{TranscriptionJobName}",
 	Code: 204}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/vocabularies/{VocabularyName}",
+	Code: 204}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/vocabularyFilters/{VocabularyFilterName}",
 	Code: 204}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/languagemodels/{ModelName}",
-	Code: 200}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/callanalyticscategories/{CategoryName}",
+	URI:  "/languagemodels/{ModelName}",
 	Code: 200}}, DirectMask: 0x2}
 var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/callanalyticsjobs/{CallAnalyticsJobName}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/medicalscribejobs/{MedicalScribeJobName}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/medicaltranscriptionjobs/{MedicalTranscriptionJobName}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/medicalvocabularies/{VocabularyName}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/transcriptionjobs/{TranscriptionJobName}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/vocabularies/{VocabularyName}",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/vocabularyFilters/{VocabularyFilterName}",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/callanalyticscategories",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/callanalyticsjobs",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/languagemodels",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/medicalscribejobs",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/medicaltranscriptionjobs",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/medicalvocabularies",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/transcriptionjobs",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/vocabularies",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/vocabularyFilters",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/callanalyticsjobs/{CallAnalyticsJobName}",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/medicalscribejobs/{MedicalScribeJobName}",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/medicaltranscriptionjobs/{MedicalTranscriptionJobName}",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/transcriptionjobs/{TranscriptionJobName}",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/synctranscriptions",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/callanalyticscategories/{CategoryName}",
 	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/languagemodels/{ModelName}",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/callanalyticsjobs/{CallAnalyticsJobName}",
 	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/medicalscribejobs/{MedicalScribeJobName}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/medicaltranscriptionjobs/{MedicalTranscriptionJobName}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/medicalvocabularies/{VocabularyName}",
 	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/transcriptionjobs/{TranscriptionJobName}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/vocabularies/{VocabularyName}",
 	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/vocabularyFilters/{VocabularyFilterName}",
 	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Status"}}, DirectMask: 0x10}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "JobNameContains"}}, DirectMask: 0x10}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "         StatusEquals"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NameContains"}}, DirectMask: 0x10}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StateEquals"}}, DirectMask: 0x10}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/callanalyticscategories",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/callanalyticsjobs",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/languagemodels",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/medicalscribejobs",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/medicaltranscriptionjobs",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/medicalvocabularies",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/transcriptionjobs",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/vocabularies",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/vocabularyFilters",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/callanalyticsjobs/{CallAnalyticsJobName}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/medicalscribejobs/{MedicalScribeJobName}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/medicaltranscriptionjobs/{MedicalTranscriptionJobName}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/transcriptionjobs/{TranscriptionJobName}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/synctranscriptions",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/callanalyticscategories/{CategoryName}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/languagemodels/{ModelName}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/medicalvocabularies/{VocabularyName}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/vocabularies/{VocabularyName}",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/vocabularyFilters/{VocabularyFilterName}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Status"}}, DirectMask: 0x10}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "JobNameContains"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "         StatusEquals"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NameContains"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StateEquals"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAbsoluteTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sAbsoluteTimeRange_StartTime, &sAbsoluteTimeRange_EndTime, &sAbsoluteTimeRange_First, &sAbsoluteTimeRange_Last}}
-var mBadRequestException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestException_Message, &sBadRequestException_Reason}}
-var mBadRequestExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sBadRequestExceptionReason_AUDIO_TOO_LONG, &sBadRequestExceptionReason_AUDIO_TOO_SHORT, &sBadRequestExceptionReason_UNSUPPORTED_AUDIO_FORMAT, &sBadRequestExceptionReason_UNSUPPORTED_CHANNEL_COUNT, &sBadRequestExceptionReason_INVALID_AUDIO, &sBadRequestExceptionReason_AUDIO_FILE_TOO_LARGE, &sBadRequestExceptionReason_MEDIA_DOWNLOAD_FAILED}}
-var mBaseModelName = smithy.SchemaMembers{List: []*smithy.Schema{&sBaseModelName_NARROW_BAND, &sBaseModelName_WIDE_BAND}}
-var mCallAnalyticsFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sCallAnalyticsFeature_GENERATIVE_SUMMARIZATION}}
-var mCallAnalyticsJob = smithy.SchemaMembers{List: []*smithy.Schema{&sCallAnalyticsJob_CallAnalyticsJobName, &sCallAnalyticsJob_CallAnalyticsJobStatus, &sCallAnalyticsJob_CallAnalyticsJobDetails, &sCallAnalyticsJob_LanguageCode, &sCallAnalyticsJob_MediaSampleRateHertz, &sCallAnalyticsJob_MediaFormat, &sCallAnalyticsJob_Media, &sCallAnalyticsJob_Transcript, &sCallAnalyticsJob_StartTime, &sCallAnalyticsJob_CreationTime, &sCallAnalyticsJob_CompletionTime, &sCallAnalyticsJob_FailureReason, &sCallAnalyticsJob_DataAccessRoleArn, &sCallAnalyticsJob_IdentifiedLanguageScore, &sCallAnalyticsJob_Settings, &sCallAnalyticsJob_ChannelDefinitions, &sCallAnalyticsJob_Tags}, Hash: &hCallAnalyticsJob}
-var mCallAnalyticsJobDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sCallAnalyticsJobDetails_Skipped}}
-var mCallAnalyticsJobSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sCallAnalyticsJobSettings_VocabularyName, &sCallAnalyticsJobSettings_VocabularyFilterName, &sCallAnalyticsJobSettings_VocabularyFilterMethod, &sCallAnalyticsJobSettings_LanguageModelName, &sCallAnalyticsJobSettings_ContentRedaction, &sCallAnalyticsJobSettings_LanguageOptions, &sCallAnalyticsJobSettings_LanguageIdSettings, &sCallAnalyticsJobSettings_Summarization}}
-var mCallAnalyticsJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCallAnalyticsJobStatus_QUEUED, &sCallAnalyticsJobStatus_IN_PROGRESS, &sCallAnalyticsJobStatus_FAILED, &sCallAnalyticsJobStatus_COMPLETED}}
-var m_CallAnalyticsJobSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_CallAnalyticsJobSummaries_member}}
-var mCallAnalyticsJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCallAnalyticsJobSummary_CallAnalyticsJobName, &sCallAnalyticsJobSummary_CreationTime, &sCallAnalyticsJobSummary_StartTime, &sCallAnalyticsJobSummary_CompletionTime, &sCallAnalyticsJobSummary_LanguageCode, &sCallAnalyticsJobSummary_CallAnalyticsJobStatus, &sCallAnalyticsJobSummary_CallAnalyticsJobDetails, &sCallAnalyticsJobSummary_FailureReason}}
-var mCallAnalyticsSkippedFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sCallAnalyticsSkippedFeature_Feature, &sCallAnalyticsSkippedFeature_ReasonCode, &sCallAnalyticsSkippedFeature_Message}}
-var m_CallAnalyticsSkippedFeatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CallAnalyticsSkippedFeatureList_member}}
-var mCallAnalyticsSkippedReasonCode = smithy.SchemaMembers{List: []*smithy.Schema{&sCallAnalyticsSkippedReasonCode_INSUFFICIENT_CONVERSATION_CONTENT, &sCallAnalyticsSkippedReasonCode_FAILED_SAFETY_GUIDELINES}}
-var mCategoryProperties = smithy.SchemaMembers{List: []*smithy.Schema{&sCategoryProperties_CategoryName, &sCategoryProperties_Rules, &sCategoryProperties_CreateTime, &sCategoryProperties_LastUpdateTime, &sCategoryProperties_Tags, &sCategoryProperties_InputType}}
-var m_CategoryPropertiesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CategoryPropertiesList_member}}
-var mChannelDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sChannelDefinition_ChannelId, &sChannelDefinition_ParticipantRole}}
-var m_ChannelDefinitions = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChannelDefinitions_member}}
-var mClinicalNoteGenerationSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sClinicalNoteGenerationSettings_NoteTemplate}}
-var mCLMLanguageCode = smithy.SchemaMembers{List: []*smithy.Schema{&sCLMLanguageCode_EN_US, &sCLMLanguageCode_HI_IN, &sCLMLanguageCode_ES_US, &sCLMLanguageCode_EN_GB, &sCLMLanguageCode_EN_AU, &sCLMLanguageCode_DE_DE, &sCLMLanguageCode_JA_JP}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
-var mContentRedaction = smithy.SchemaMembers{List: []*smithy.Schema{&sContentRedaction_RedactionType, &sContentRedaction_RedactionOutput, &sContentRedaction_PiiEntityTypes}}
-var mEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfiguration_KMSEncryptionContext, &sEncryptionConfiguration_KMSKey}}
-var mInputDataConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sInputDataConfig_S3Uri, &sInputDataConfig_TuningDataS3Uri, &sInputDataConfig_DataAccessRoleArn}}
-var mInputType = smithy.SchemaMembers{List: []*smithy.Schema{&sInputType_REAL_TIME, &sInputType_POST_CALL}}
-var mInternalFailureException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalFailureException_Message}}
-var mInterruptionFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sInterruptionFilter_Threshold, &sInterruptionFilter_ParticipantRole, &sInterruptionFilter_AbsoluteTimeRange, &sInterruptionFilter_RelativeTimeRange, &sInterruptionFilter_Negate}}
-var mJobExecutionSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sJobExecutionSettings_AllowDeferredExecution, &sJobExecutionSettings_DataAccessRoleArn}}
-var m_KMSEncryptionContextMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_KMSEncryptionContextMap_key, &s_KMSEncryptionContextMap_value}}
-var mLanguageCode = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguageCode_AF_ZA, &sLanguageCode_AR_AE, &sLanguageCode_AR_SA, &sLanguageCode_AM_ET, &sLanguageCode_CY_GB, &sLanguageCode_DA_DK, &sLanguageCode_DE_CH, &sLanguageCode_DE_DE, &sLanguageCode_EN_AB, &sLanguageCode_EN_AU, &sLanguageCode_EN_GB, &sLanguageCode_EN_IE, &sLanguageCode_EN_IN, &sLanguageCode_EN_US, &sLanguageCode_EN_WL, &sLanguageCode_ES_ES, &sLanguageCode_ES_MX, &sLanguageCode_ES_US, &sLanguageCode_FA_AF, &sLanguageCode_FA_IR, &sLanguageCode_FR_CA, &sLanguageCode_FR_FR, &sLanguageCode_GA_IE, &sLanguageCode_GD_GB, &sLanguageCode_HE_IL, &sLanguageCode_HI_IN, &sLanguageCode_HT_HT, &sLanguageCode_ID_ID, &sLanguageCode_IT_IT, &sLanguageCode_JA_JP, &sLanguageCode_JV_ID, &sLanguageCode_KM_KH, &sLanguageCode_KO_KR, &sLanguageCode_MY_MM, &sLanguageCode_MS_MY, &sLanguageCode_NL_NL, &sLanguageCode_PT_BR, &sLanguageCode_PT_PT, &sLanguageCode_RU_RU, &sLanguageCode_TA_IN, &sLanguageCode_TE_IN, &sLanguageCode_TR_TR, &sLanguageCode_ZH_CN, &sLanguageCode_ZH_TW, &sLanguageCode_TH_TH, &sLanguageCode_EN_ZA, &sLanguageCode_EN_NZ, &sLanguageCode_VI_VN, &sLanguageCode_SV_SE, &sLanguageCode_AB_GE, &sLanguageCode_AST_ES, &sLanguageCode_AZ_AZ, &sLanguageCode_BA_RU, &sLanguageCode_BE_BY, &sLanguageCode_BG_BG, &sLanguageCode_BN_IN, &sLanguageCode_BS_BA, &sLanguageCode_CA_ES, &sLanguageCode_CKB_IQ, &sLanguageCode_CKB_IR, &sLanguageCode_CS_CZ, &sLanguageCode_CY_WL, &sLanguageCode_EL_GR, &sLanguageCode_ET_EE, &sLanguageCode_ET_ET, &sLanguageCode_EU_ES, &sLanguageCode_FI_FI, &sLanguageCode_GL_ES, &sLanguageCode_GU_IN, &sLanguageCode_HA_NG, &sLanguageCode_HR_HR, &sLanguageCode_HU_HU, &sLanguageCode_HY_AM, &sLanguageCode_IS_IS, &sLanguageCode_KA_GE, &sLanguageCode_KAB_DZ, &sLanguageCode_KK_KZ, &sLanguageCode_KN_IN, &sLanguageCode_KY_KG, &sLanguageCode_LG_IN, &sLanguageCode_LT_LT, &sLanguageCode_LV_LV, &sLanguageCode_MHR_RU, &sLanguageCode_MI_NZ, &sLanguageCode_MK_MK, &sLanguageCode_ML_IN, &sLanguageCode_MN_MN, &sLanguageCode_MR_IN, &sLanguageCode_MT_MT, &sLanguageCode_NO_NO, &sLanguageCode_NE_NP, &sLanguageCode_OR_IN, &sLanguageCode_PA_IN, &sLanguageCode_PL_PL, &sLanguageCode_PS_AF, &sLanguageCode_RO_RO, &sLanguageCode_RW_RW, &sLanguageCode_SI_LK, &sLanguageCode_SK_SK, &sLanguageCode_SL_SI, &sLanguageCode_SO_SO, &sLanguageCode_SQ_AL, &sLanguageCode_SR_RS, &sLanguageCode_SU_ID, &sLanguageCode_SW_BI, &sLanguageCode_SW_KE, &sLanguageCode_SW_RW, &sLanguageCode_SW_TZ, &sLanguageCode_SW_UG, &sLanguageCode_TL_PH, &sLanguageCode_TT_RU, &sLanguageCode_UG_CN, &sLanguageCode_UK_UA, &sLanguageCode_UZ_UZ, &sLanguageCode_WO_SN, &sLanguageCode_ZH_HK, &sLanguageCode_ZU_ZA}, Hash: &hLanguageCode}
-var mLanguageCodeItem = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguageCodeItem_LanguageCode, &sLanguageCodeItem_DurationInSeconds}}
-var m_LanguageCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LanguageCodeList_member}}
-var mLanguageDetectionMode = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguageDetectionMode_IDENTIFY_LANGUAGE}}
-var mLanguageIdSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguageIdSettings_VocabularyName, &sLanguageIdSettings_VocabularyFilterName, &sLanguageIdSettings_LanguageModelName}}
-var m_LanguageIdSettingsMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_LanguageIdSettingsMap_key, &s_LanguageIdSettingsMap_value}}
-var mLanguageModel = smithy.SchemaMembers{List: []*smithy.Schema{&sLanguageModel_ModelName, &sLanguageModel_CreateTime, &sLanguageModel_LastModifiedTime, &sLanguageModel_LanguageCode, &sLanguageModel_BaseModelName, &sLanguageModel_ModelStatus, &sLanguageModel_UpgradeAvailability, &sLanguageModel_FailureReason, &sLanguageModel_InputDataConfig, &sLanguageModel_EncryptionConfiguration}, Hash: &hLanguageModel}
-var m_LanguageOptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_LanguageOptions_member}}
-var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message}}
-var mMedia = smithy.SchemaMembers{List: []*smithy.Schema{&sMedia_MediaFileUri, &sMedia_RedactedMediaFileUri}}
-var mMediaFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sMediaFormat_MP3, &sMediaFormat_MP4, &sMediaFormat_WAV, &sMediaFormat_FLAC, &sMediaFormat_OGG, &sMediaFormat_AMR, &sMediaFormat_WEBM, &sMediaFormat_M4A}}
-var mMedicalContentIdentificationType = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalContentIdentificationType_PHI}}
-var mMedicalScribeChannelDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeChannelDefinition_ChannelId, &sMedicalScribeChannelDefinition_ParticipantRole}}
-var m_MedicalScribeChannelDefinitions = smithy.SchemaMembers{List: []*smithy.Schema{&s_MedicalScribeChannelDefinitions_member}}
-var mMedicalScribeContext = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeContext_PatientContext}}
-var mMedicalScribeJob = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeJob_MedicalScribeJobName, &sMedicalScribeJob_MedicalScribeJobStatus, &sMedicalScribeJob_LanguageCode, &sMedicalScribeJob_Media, &sMedicalScribeJob_MedicalScribeOutput, &sMedicalScribeJob_StartTime, &sMedicalScribeJob_CreationTime, &sMedicalScribeJob_CompletionTime, &sMedicalScribeJob_FailureReason, &sMedicalScribeJob_Settings, &sMedicalScribeJob_DataAccessRoleArn, &sMedicalScribeJob_ChannelDefinitions, &sMedicalScribeJob_MedicalScribeContextProvided, &sMedicalScribeJob_Tags}, Hash: &hMedicalScribeJob}
-var mMedicalScribeJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeJobStatus_QUEUED, &sMedicalScribeJobStatus_IN_PROGRESS, &sMedicalScribeJobStatus_FAILED, &sMedicalScribeJobStatus_COMPLETED}}
-var m_MedicalScribeJobSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_MedicalScribeJobSummaries_member}}
-var mMedicalScribeJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeJobSummary_MedicalScribeJobName, &sMedicalScribeJobSummary_CreationTime, &sMedicalScribeJobSummary_StartTime, &sMedicalScribeJobSummary_CompletionTime, &sMedicalScribeJobSummary_LanguageCode, &sMedicalScribeJobSummary_MedicalScribeJobStatus, &sMedicalScribeJobSummary_FailureReason}}
-var mMedicalScribeLanguageCode = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeLanguageCode_EN_US}}
-var mMedicalScribeNoteTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeNoteTemplate_HISTORY_AND_PHYSICAL, &sMedicalScribeNoteTemplate_GIRPP, &sMedicalScribeNoteTemplate_BIRP, &sMedicalScribeNoteTemplate_SIRP, &sMedicalScribeNoteTemplate_DAP, &sMedicalScribeNoteTemplate_BEHAVIORAL_SOAP, &sMedicalScribeNoteTemplate_PHYSICAL_SOAP}}
-var mMedicalScribeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeOutput_TranscriptFileUri, &sMedicalScribeOutput_ClinicalDocumentUri}}
-var mMedicalScribeParticipantRole = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeParticipantRole_PATIENT, &sMedicalScribeParticipantRole_CLINICIAN}}
-var mMedicalScribePatientContext = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribePatientContext_Pronouns}}
-var mMedicalScribeSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalScribeSettings_ShowSpeakerLabels, &sMedicalScribeSettings_MaxSpeakerLabels, &sMedicalScribeSettings_ChannelIdentification, &sMedicalScribeSettings_VocabularyName, &sMedicalScribeSettings_VocabularyFilterName, &sMedicalScribeSettings_VocabularyFilterMethod, &sMedicalScribeSettings_ClinicalNoteGenerationSettings}}
-var mMedicalTranscript = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalTranscript_TranscriptFileUri}}
-var mMedicalTranscriptionJob = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalTranscriptionJob_MedicalTranscriptionJobName, &sMedicalTranscriptionJob_TranscriptionJobStatus, &sMedicalTranscriptionJob_LanguageCode, &sMedicalTranscriptionJob_MediaSampleRateHertz, &sMedicalTranscriptionJob_MediaFormat, &sMedicalTranscriptionJob_Media, &sMedicalTranscriptionJob_Transcript, &sMedicalTranscriptionJob_StartTime, &sMedicalTranscriptionJob_CreationTime, &sMedicalTranscriptionJob_CompletionTime, &sMedicalTranscriptionJob_FailureReason, &sMedicalTranscriptionJob_Settings, &sMedicalTranscriptionJob_ContentIdentificationType, &sMedicalTranscriptionJob_Specialty, &sMedicalTranscriptionJob_Type, &sMedicalTranscriptionJob_Tags}, Hash: &hMedicalTranscriptionJob}
-var m_MedicalTranscriptionJobSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_MedicalTranscriptionJobSummaries_member}}
-var mMedicalTranscriptionJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalTranscriptionJobSummary_MedicalTranscriptionJobName, &sMedicalTranscriptionJobSummary_CreationTime, &sMedicalTranscriptionJobSummary_StartTime, &sMedicalTranscriptionJobSummary_CompletionTime, &sMedicalTranscriptionJobSummary_LanguageCode, &sMedicalTranscriptionJobSummary_TranscriptionJobStatus, &sMedicalTranscriptionJobSummary_FailureReason, &sMedicalTranscriptionJobSummary_OutputLocationType, &sMedicalTranscriptionJobSummary_Specialty, &sMedicalTranscriptionJobSummary_ContentIdentificationType, &sMedicalTranscriptionJobSummary_Type}, Hash: &hMedicalTranscriptionJobSummary}
-var mMedicalTranscriptionSetting = smithy.SchemaMembers{List: []*smithy.Schema{&sMedicalTranscriptionSetting_ShowSpeakerLabels, &sMedicalTranscriptionSetting_MaxSpeakerLabels, &sMedicalTranscriptionSetting_ChannelIdentification, &sMedicalTranscriptionSetting_ShowAlternatives, &sMedicalTranscriptionSetting_MaxAlternatives, &sMedicalTranscriptionSetting_VocabularyName}}
-var m_Models = smithy.SchemaMembers{List: []*smithy.Schema{&s_Models_member}}
-var mModelSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sModelSettings_LanguageModelName}}
-var mModelStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sModelStatus_IN_PROGRESS, &sModelStatus_FAILED, &sModelStatus_COMPLETED}}
-var mNonTalkTimeFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sNonTalkTimeFilter_Threshold, &sNonTalkTimeFilter_AbsoluteTimeRange, &sNonTalkTimeFilter_RelativeTimeRange, &sNonTalkTimeFilter_Negate}}
-var mNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sNotFoundException_Message}}
-var mOutputLocationType = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputLocationType_CUSTOMER_BUCKET, &sOutputLocationType_SERVICE_BUCKET}}
-var mParticipantRole = smithy.SchemaMembers{List: []*smithy.Schema{&sParticipantRole_AGENT, &sParticipantRole_CUSTOMER}}
-var m_Phrases = smithy.SchemaMembers{List: []*smithy.Schema{&s_Phrases_member}}
-var mPiiEntityType = smithy.SchemaMembers{List: []*smithy.Schema{&sPiiEntityType_BANK_ACCOUNT_NUMBER, &sPiiEntityType_BANK_ROUTING, &sPiiEntityType_CREDIT_DEBIT_NUMBER, &sPiiEntityType_CREDIT_DEBIT_CVV, &sPiiEntityType_CREDIT_DEBIT_EXPIRY, &sPiiEntityType_PIN, &sPiiEntityType_EMAIL, &sPiiEntityType_ADDRESS, &sPiiEntityType_NAME, &sPiiEntityType_PHONE, &sPiiEntityType_SSN, &sPiiEntityType_DATE_TIME, &sPiiEntityType_PASSPORT_NUMBER, &sPiiEntityType_DRIVER_ID, &sPiiEntityType_URL, &sPiiEntityType_AGE, &sPiiEntityType_USERNAME, &sPiiEntityType_PASSWORD, &sPiiEntityType_AWS_ACCESS_KEY, &sPiiEntityType_AWS_SECRET_KEY, &sPiiEntityType_IP_ADDRESS, &sPiiEntityType_MAC_ADDRESS, &sPiiEntityType_LICENSE_PLATE, &sPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER, &sPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER, &sPiiEntityType_CA_HEALTH_NUMBER, &sPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER, &sPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER, &sPiiEntityType_SWIFT_CODE, &sPiiEntityType_ALL}, Hash: &hPiiEntityType}
-var m_PiiEntityTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_PiiEntityTypes_member}}
-var mPronouns = smithy.SchemaMembers{List: []*smithy.Schema{&sPronouns_HE_HIM, &sPronouns_SHE_HER, &sPronouns_THEY_THEM}}
-var mRedactionOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sRedactionOutput_REDACTED, &sRedactionOutput_REDACTED_AND_UNREDACTED}}
-var mRedactionType = smithy.SchemaMembers{List: []*smithy.Schema{&sRedactionType_PII}}
-var mRelativeTimeRange = smithy.SchemaMembers{List: []*smithy.Schema{&sRelativeTimeRange_StartPercentage, &sRelativeTimeRange_EndPercentage, &sRelativeTimeRange_First, &sRelativeTimeRange_Last}}
-var mRule = smithy.SchemaMembers{List: []*smithy.Schema{&sRule_NonTalkTimeFilter, &sRule_InterruptionFilter, &sRule_TranscriptFilter, &sRule_SentimentFilter}}
-var m_RuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuleList_member}}
-var mSentimentFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sSentimentFilter_Sentiments, &sSentimentFilter_AbsoluteTimeRange, &sSentimentFilter_RelativeTimeRange, &sSentimentFilter_ParticipantRole, &sSentimentFilter_Negate}}
-var mSentimentValue = smithy.SchemaMembers{List: []*smithy.Schema{&sSentimentValue_POSITIVE, &sSentimentValue_NEGATIVE, &sSentimentValue_NEUTRAL, &sSentimentValue_MIXED}}
-var m_SentimentValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SentimentValueList_member}}
-var mSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sSettings_VocabularyName, &sSettings_ShowSpeakerLabels, &sSettings_MaxSpeakerLabels, &sSettings_ChannelIdentification, &sSettings_ShowAlternatives, &sSettings_MaxAlternatives, &sSettings_VocabularyFilterName, &sSettings_VocabularyFilterMethod}}
-var mSpecialty = smithy.SchemaMembers{List: []*smithy.Schema{&sSpecialty_PRIMARYCARE}}
-var m_StringTargetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringTargetList_member}}
-var m_SubtitleFileUris = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubtitleFileUris_member}}
-var mSubtitleFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sSubtitleFormat_VTT, &sSubtitleFormat_SRT}}
-var m_SubtitleFormats = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubtitleFormats_member}}
-var mSubtitles = smithy.SchemaMembers{List: []*smithy.Schema{&sSubtitles_Formats, &sSubtitles_OutputStartIndex}}
-var mSubtitlesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sSubtitlesOutput_Formats, &sSubtitlesOutput_SubtitleFileUris, &sSubtitlesOutput_OutputStartIndex}}
-var mSummarization = smithy.SchemaMembers{List: []*smithy.Schema{&sSummarization_GenerateAbstractiveSummary}}
-var mSyncItem = smithy.SchemaMembers{List: []*smithy.Schema{&sSyncItem_Id, &sSyncItem_Content, &sSyncItem_StartTime, &sSyncItem_EndTime, &sSyncItem_LanguageCode, &sSyncItem_ChannelLabel, &sSyncItem_SpeakerLabel, &sSyncItem_VocabularyFilterMatch, &sSyncItem_Redactions}, Hash: &hSyncItem}
-var m_SyncItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SyncItemList_member}}
-var mSyncLanguage = smithy.SchemaMembers{List: []*smithy.Schema{&sSyncLanguage_EN, &sSyncLanguage_ES, &sSyncLanguage_FR, &sSyncLanguage_IT, &sSyncLanguage_DE, &sSyncLanguage_JA, &sSyncLanguage_PT, &sSyncLanguage_KO, &sSyncLanguage_ZH_CN, &sSyncLanguage_ZH_TW, &sSyncLanguage_ZH_HK}, Hash: &hSyncLanguage}
-var mSyncLanguageCode = smithy.SchemaMembers{List: []*smithy.Schema{&sSyncLanguageCode_EN_US, &sSyncLanguageCode_EN_AB, &sSyncLanguageCode_EN_AU, &sSyncLanguageCode_EN_GB, &sSyncLanguageCode_EN_IE, &sSyncLanguageCode_EN_IN, &sSyncLanguageCode_EN_WL, &sSyncLanguageCode_EN_ZA, &sSyncLanguageCode_EN_NZ, &sSyncLanguageCode_ES_US, &sSyncLanguageCode_ES_ES, &sSyncLanguageCode_ES_MX, &sSyncLanguageCode_FR_FR, &sSyncLanguageCode_FR_CA, &sSyncLanguageCode_IT_IT, &sSyncLanguageCode_DE_DE, &sSyncLanguageCode_DE_CH, &sSyncLanguageCode_JA_JP, &sSyncLanguageCode_PT_BR, &sSyncLanguageCode_PT_PT, &sSyncLanguageCode_ZH_CN, &sSyncLanguageCode_ZH_TW, &sSyncLanguageCode_ZH_HK, &sSyncLanguageCode_KO_KR}, Hash: &hSyncLanguageCode}
-var mSyncLanguageCodeItem = smithy.SchemaMembers{List: []*smithy.Schema{&sSyncLanguageCodeItem_LanguageCode, &sSyncLanguageCodeItem_DurationInSeconds}}
-var m_SyncLanguageCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SyncLanguageCodeList_member}}
-var m_SyncLanguageOptions = smithy.SchemaMembers{List: []*smithy.Schema{&s_SyncLanguageOptions_member}}
-var mSyncMedia = smithy.SchemaMembers{List: []*smithy.Schema{&sSyncMedia_MediaBytes, &sSyncMedia_MediaFileUri}}
-var mSyncOutputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSyncOutputConfiguration_OutputMediaFileUri}}
-var mSyncRedaction = smithy.SchemaMembers{List: []*smithy.Schema{&sSyncRedaction_Type}}
-var m_SyncRedactionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SyncRedactionList_member}}
-var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
-var m_ToxicityCategories = smithy.SchemaMembers{List: []*smithy.Schema{&s_ToxicityCategories_member}}
-var mToxicityCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sToxicityCategory_ALL}}
-var m_ToxicityDetection = smithy.SchemaMembers{List: []*smithy.Schema{&s_ToxicityDetection_member}}
-var mToxicityDetectionSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sToxicityDetectionSettings_ToxicityCategories}}
-var mTranscribeAudioMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscribeAudioMetadata_LanguageCode, &sTranscribeAudioMetadata_LanguageCodes, &sTranscribeAudioMetadata_MediaFormat, &sTranscribeAudioMetadata_MediaSampleRateHertz, &sTranscribeAudioMetadata_SpeakersCount, &sTranscribeAudioMetadata_NumberOfChannels}}
-var mTranscribeAudioResults = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscribeAudioResults_Transcript, &sTranscribeAudioResults_Items}}
-var mTranscript = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscript_TranscriptFileUri, &sTranscript_RedactedTranscriptFileUri}}
-var mTranscriptFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscriptFilter_TranscriptFilterType, &sTranscriptFilter_AbsoluteTimeRange, &sTranscriptFilter_RelativeTimeRange, &sTranscriptFilter_ParticipantRole, &sTranscriptFilter_Negate, &sTranscriptFilter_Targets}}
-var mTranscriptFilterType = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscriptFilterType_EXACT}}
-var mTranscriptionJob = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscriptionJob_TranscriptionJobName, &sTranscriptionJob_TranscriptionJobStatus, &sTranscriptionJob_LanguageCode, &sTranscriptionJob_MediaSampleRateHertz, &sTranscriptionJob_MediaFormat, &sTranscriptionJob_Media, &sTranscriptionJob_Transcript, &sTranscriptionJob_StartTime, &sTranscriptionJob_CreationTime, &sTranscriptionJob_CompletionTime, &sTranscriptionJob_FailureReason, &sTranscriptionJob_Settings, &sTranscriptionJob_ModelSettings, &sTranscriptionJob_JobExecutionSettings, &sTranscriptionJob_ContentRedaction, &sTranscriptionJob_IdentifyLanguage, &sTranscriptionJob_IdentifyMultipleLanguages, &sTranscriptionJob_LanguageOptions, &sTranscriptionJob_IdentifiedLanguageScore, &sTranscriptionJob_LanguageCodes, &sTranscriptionJob_Tags, &sTranscriptionJob_Subtitles, &sTranscriptionJob_LanguageIdSettings, &sTranscriptionJob_ToxicityDetection}, Hash: &hTranscriptionJob}
-var mTranscriptionJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscriptionJobStatus_QUEUED, &sTranscriptionJobStatus_IN_PROGRESS, &sTranscriptionJobStatus_FAILED, &sTranscriptionJobStatus_COMPLETED}}
-var m_TranscriptionJobSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_TranscriptionJobSummaries_member}}
-var mTranscriptionJobSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscriptionJobSummary_TranscriptionJobName, &sTranscriptionJobSummary_CreationTime, &sTranscriptionJobSummary_StartTime, &sTranscriptionJobSummary_CompletionTime, &sTranscriptionJobSummary_LanguageCode, &sTranscriptionJobSummary_TranscriptionJobStatus, &sTranscriptionJobSummary_FailureReason, &sTranscriptionJobSummary_OutputLocationType, &sTranscriptionJobSummary_ContentRedaction, &sTranscriptionJobSummary_ModelSettings, &sTranscriptionJobSummary_IdentifyLanguage, &sTranscriptionJobSummary_IdentifyMultipleLanguages, &sTranscriptionJobSummary_IdentifiedLanguageScore, &sTranscriptionJobSummary_LanguageCodes, &sTranscriptionJobSummary_ToxicityDetection}, Hash: &hTranscriptionJobSummary}
-var mTranscriptResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscriptResponse_Metadata, &sTranscriptResponse_Results, &sTranscriptResponse_RedactedResults}}
-var mType = smithy.SchemaMembers{List: []*smithy.Schema{&sType_CONVERSATION, &sType_DICTATION}}
-var m_Vocabularies = smithy.SchemaMembers{List: []*smithy.Schema{&s_Vocabularies_member}}
-var mVocabularyFilterEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sVocabularyFilterEntry_Language, &sVocabularyFilterEntry_VocabularyFilterName, &sVocabularyFilterEntry_Words}}
-var m_VocabularyFilterEntryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VocabularyFilterEntryList_member}}
-var mVocabularyFilterInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sVocabularyFilterInfo_VocabularyFilterName, &sVocabularyFilterInfo_LanguageCode, &sVocabularyFilterInfo_LastModifiedTime}}
-var mVocabularyFilterMethod = smithy.SchemaMembers{List: []*smithy.Schema{&sVocabularyFilterMethod_REMOVE, &sVocabularyFilterMethod_MASK, &sVocabularyFilterMethod_TAG}}
-var m_VocabularyFilters = smithy.SchemaMembers{List: []*smithy.Schema{&s_VocabularyFilters_member}}
-var mVocabularyFilterSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sVocabularyFilterSettings_VocabularyFilterMethod, &sVocabularyFilterSettings_Filters}}
-var mVocabularyInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sVocabularyInfo_VocabularyName, &sVocabularyInfo_LanguageCode, &sVocabularyInfo_LastModifiedTime, &sVocabularyInfo_VocabularyState}}
-var mVocabularyPhrase = smithy.SchemaMembers{List: []*smithy.Schema{&sVocabularyPhrase_Text, &sVocabularyPhrase_DisplayAs}}
-var m_VocabularyPhraseList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VocabularyPhraseList_member}}
-var mVocabularySettingsEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sVocabularySettingsEntry_Language, &sVocabularySettingsEntry_VocabularyName, &sVocabularySettingsEntry_Phrases}}
-var m_VocabularySettingsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VocabularySettingsList_member}}
-var mVocabularyState = smithy.SchemaMembers{List: []*smithy.Schema{&sVocabularyState_PENDING, &sVocabularyState_READY, &sVocabularyState_FAILED}}
-var m_Words = smithy.SchemaMembers{List: []*smithy.Schema{&s_Words_member}}
-var mCreateCallAnalyticsCategoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCallAnalyticsCategoryRequest_CategoryName, &sCreateCallAnalyticsCategoryRequest_Rules, &sCreateCallAnalyticsCategoryRequest_Tags, &sCreateCallAnalyticsCategoryRequest_InputType}}
-var mCreateCallAnalyticsCategoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCallAnalyticsCategoryResponse_CategoryProperties}}
-var mCreateLanguageModelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLanguageModelRequest_LanguageCode, &sCreateLanguageModelRequest_BaseModelName, &sCreateLanguageModelRequest_ModelName, &sCreateLanguageModelRequest_InputDataConfig, &sCreateLanguageModelRequest_EncryptionConfiguration, &sCreateLanguageModelRequest_Tags}}
-var mCreateLanguageModelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLanguageModelResponse_LanguageCode, &sCreateLanguageModelResponse_BaseModelName, &sCreateLanguageModelResponse_ModelName, &sCreateLanguageModelResponse_InputDataConfig, &sCreateLanguageModelResponse_ModelStatus}}
-var mCreateMedicalVocabularyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMedicalVocabularyRequest_VocabularyName, &sCreateMedicalVocabularyRequest_LanguageCode, &sCreateMedicalVocabularyRequest_VocabularyFileUri, &sCreateMedicalVocabularyRequest_Tags}}
-var mCreateMedicalVocabularyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMedicalVocabularyResponse_VocabularyName, &sCreateMedicalVocabularyResponse_LanguageCode, &sCreateMedicalVocabularyResponse_VocabularyState, &sCreateMedicalVocabularyResponse_LastModifiedTime, &sCreateMedicalVocabularyResponse_FailureReason}}
-var mCreateVocabularyFilterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVocabularyFilterRequest_VocabularyFilterName, &sCreateVocabularyFilterRequest_LanguageCode, &sCreateVocabularyFilterRequest_Words, &sCreateVocabularyFilterRequest_VocabularyFilterFileUri, &sCreateVocabularyFilterRequest_Tags, &sCreateVocabularyFilterRequest_DataAccessRoleArn, &sCreateVocabularyFilterRequest_EncryptionConfiguration}}
-var mCreateVocabularyFilterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVocabularyFilterResponse_VocabularyFilterName, &sCreateVocabularyFilterResponse_LanguageCode, &sCreateVocabularyFilterResponse_LastModifiedTime}}
-var mCreateVocabularyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVocabularyRequest_VocabularyName, &sCreateVocabularyRequest_LanguageCode, &sCreateVocabularyRequest_Phrases, &sCreateVocabularyRequest_VocabularyFileUri, &sCreateVocabularyRequest_Tags, &sCreateVocabularyRequest_DataAccessRoleArn, &sCreateVocabularyRequest_EncryptionConfiguration}}
-var mCreateVocabularyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateVocabularyResponse_VocabularyName, &sCreateVocabularyResponse_LanguageCode, &sCreateVocabularyResponse_VocabularyState, &sCreateVocabularyResponse_LastModifiedTime, &sCreateVocabularyResponse_FailureReason}}
-var mDeleteCallAnalyticsCategoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCallAnalyticsCategoryRequest_CategoryName}}
-var mDeleteCallAnalyticsJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCallAnalyticsJobRequest_CallAnalyticsJobName}}
-var mDeleteLanguageModelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLanguageModelRequest_ModelName}}
-var mDeleteMedicalScribeJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMedicalScribeJobRequest_MedicalScribeJobName}}
-var mDeleteMedicalTranscriptionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMedicalTranscriptionJobRequest_MedicalTranscriptionJobName}}
-var mDeleteMedicalVocabularyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMedicalVocabularyRequest_VocabularyName}}
-var mDeleteTranscriptionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteTranscriptionJobRequest_TranscriptionJobName}}
-var mDeleteVocabularyFilterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVocabularyFilterRequest_VocabularyFilterName}}
-var mDeleteVocabularyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteVocabularyRequest_VocabularyName}}
-var mDescribeLanguageModelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLanguageModelRequest_ModelName}}
-var mDescribeLanguageModelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDescribeLanguageModelResponse_LanguageModel}}
-var mGetCallAnalyticsCategoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCallAnalyticsCategoryRequest_CategoryName}}
-var mGetCallAnalyticsCategoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCallAnalyticsCategoryResponse_CategoryProperties}}
-var mGetCallAnalyticsJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCallAnalyticsJobRequest_CallAnalyticsJobName}}
-var mGetCallAnalyticsJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCallAnalyticsJobResponse_CallAnalyticsJob}}
-var mGetMedicalScribeJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMedicalScribeJobRequest_MedicalScribeJobName}}
-var mGetMedicalScribeJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMedicalScribeJobResponse_MedicalScribeJob}}
-var mGetMedicalTranscriptionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMedicalTranscriptionJobRequest_MedicalTranscriptionJobName}}
-var mGetMedicalTranscriptionJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMedicalTranscriptionJobResponse_MedicalTranscriptionJob}}
-var mGetMedicalVocabularyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMedicalVocabularyRequest_VocabularyName}}
-var mGetMedicalVocabularyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMedicalVocabularyResponse_VocabularyName, &sGetMedicalVocabularyResponse_LanguageCode, &sGetMedicalVocabularyResponse_VocabularyState, &sGetMedicalVocabularyResponse_LastModifiedTime, &sGetMedicalVocabularyResponse_FailureReason, &sGetMedicalVocabularyResponse_DownloadUri}}
-var mGetTranscriptionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTranscriptionJobRequest_TranscriptionJobName}}
-var mGetTranscriptionJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTranscriptionJobResponse_TranscriptionJob}}
-var mGetVocabularyFilterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVocabularyFilterRequest_VocabularyFilterName}}
-var mGetVocabularyFilterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVocabularyFilterResponse_VocabularyFilterName, &sGetVocabularyFilterResponse_LanguageCode, &sGetVocabularyFilterResponse_LastModifiedTime, &sGetVocabularyFilterResponse_DownloadUri, &sGetVocabularyFilterResponse_DataAccessRoleArn, &sGetVocabularyFilterResponse_EncryptionConfiguration}}
-var mGetVocabularyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVocabularyRequest_VocabularyName}}
-var mGetVocabularyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetVocabularyResponse_VocabularyName, &sGetVocabularyResponse_LanguageCode, &sGetVocabularyResponse_VocabularyState, &sGetVocabularyResponse_LastModifiedTime, &sGetVocabularyResponse_FailureReason, &sGetVocabularyResponse_DownloadUri, &sGetVocabularyResponse_DataAccessRoleArn, &sGetVocabularyResponse_EncryptionConfiguration}}
-var mListCallAnalyticsCategoriesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCallAnalyticsCategoriesRequest_NextToken, &sListCallAnalyticsCategoriesRequest_MaxResults}}
-var mListCallAnalyticsCategoriesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCallAnalyticsCategoriesResponse_NextToken, &sListCallAnalyticsCategoriesResponse_Categories}}
-var mListCallAnalyticsJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCallAnalyticsJobsRequest_Status, &sListCallAnalyticsJobsRequest_JobNameContains, &sListCallAnalyticsJobsRequest_NextToken, &sListCallAnalyticsJobsRequest_MaxResults}}
-var mListCallAnalyticsJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCallAnalyticsJobsResponse_Status, &sListCallAnalyticsJobsResponse_NextToken, &sListCallAnalyticsJobsResponse_CallAnalyticsJobSummaries}}
-var mListLanguageModelsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLanguageModelsRequest_StatusEquals, &sListLanguageModelsRequest_NameContains, &sListLanguageModelsRequest_NextToken, &sListLanguageModelsRequest_MaxResults}}
-var mListLanguageModelsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLanguageModelsResponse_NextToken, &sListLanguageModelsResponse_Models}}
-var mListMedicalScribeJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMedicalScribeJobsRequest_Status, &sListMedicalScribeJobsRequest_JobNameContains, &sListMedicalScribeJobsRequest_NextToken, &sListMedicalScribeJobsRequest_MaxResults}}
-var mListMedicalScribeJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMedicalScribeJobsResponse_Status, &sListMedicalScribeJobsResponse_NextToken, &sListMedicalScribeJobsResponse_MedicalScribeJobSummaries}}
-var mListMedicalTranscriptionJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMedicalTranscriptionJobsRequest_Status, &sListMedicalTranscriptionJobsRequest_JobNameContains, &sListMedicalTranscriptionJobsRequest_NextToken, &sListMedicalTranscriptionJobsRequest_MaxResults}}
-var mListMedicalTranscriptionJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMedicalTranscriptionJobsResponse_Status, &sListMedicalTranscriptionJobsResponse_NextToken, &sListMedicalTranscriptionJobsResponse_MedicalTranscriptionJobSummaries}}
-var mListMedicalVocabulariesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMedicalVocabulariesRequest_NextToken, &sListMedicalVocabulariesRequest_MaxResults, &sListMedicalVocabulariesRequest_StateEquals, &sListMedicalVocabulariesRequest_NameContains}}
-var mListMedicalVocabulariesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMedicalVocabulariesResponse_Status, &sListMedicalVocabulariesResponse_NextToken, &sListMedicalVocabulariesResponse_Vocabularies}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_ResourceArn, &sListTagsForResourceResponse_Tags}}
-var mListTranscriptionJobsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTranscriptionJobsRequest_Status, &sListTranscriptionJobsRequest_JobNameContains, &sListTranscriptionJobsRequest_NextToken, &sListTranscriptionJobsRequest_MaxResults}}
-var mListTranscriptionJobsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTranscriptionJobsResponse_Status, &sListTranscriptionJobsResponse_NextToken, &sListTranscriptionJobsResponse_TranscriptionJobSummaries}}
-var mListVocabulariesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListVocabulariesRequest_NextToken, &sListVocabulariesRequest_MaxResults, &sListVocabulariesRequest_StateEquals, &sListVocabulariesRequest_NameContains}}
-var mListVocabulariesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListVocabulariesResponse_Status, &sListVocabulariesResponse_NextToken, &sListVocabulariesResponse_Vocabularies}}
-var mListVocabularyFiltersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListVocabularyFiltersRequest_NextToken, &sListVocabularyFiltersRequest_MaxResults, &sListVocabularyFiltersRequest_NameContains}}
-var mListVocabularyFiltersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListVocabularyFiltersResponse_NextToken, &sListVocabularyFiltersResponse_VocabularyFilters}}
-var mStartCallAnalyticsJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCallAnalyticsJobRequest_CallAnalyticsJobName, &sStartCallAnalyticsJobRequest_Media, &sStartCallAnalyticsJobRequest_OutputLocation, &sStartCallAnalyticsJobRequest_OutputEncryptionKMSKeyId, &sStartCallAnalyticsJobRequest_DataAccessRoleArn, &sStartCallAnalyticsJobRequest_Settings, &sStartCallAnalyticsJobRequest_Tags, &sStartCallAnalyticsJobRequest_ChannelDefinitions}}
-var mStartCallAnalyticsJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCallAnalyticsJobResponse_CallAnalyticsJob}}
-var mStartMedicalScribeJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMedicalScribeJobRequest_MedicalScribeJobName, &sStartMedicalScribeJobRequest_Media, &sStartMedicalScribeJobRequest_OutputBucketName, &sStartMedicalScribeJobRequest_OutputEncryptionKMSKeyId, &sStartMedicalScribeJobRequest_KMSEncryptionContext, &sStartMedicalScribeJobRequest_DataAccessRoleArn, &sStartMedicalScribeJobRequest_Settings, &sStartMedicalScribeJobRequest_ChannelDefinitions, &sStartMedicalScribeJobRequest_Tags, &sStartMedicalScribeJobRequest_MedicalScribeContext}, Hash: &hStartMedicalScribeJobRequest}
-var mStartMedicalScribeJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMedicalScribeJobResponse_MedicalScribeJob}}
-var mStartMedicalTranscriptionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMedicalTranscriptionJobRequest_MedicalTranscriptionJobName, &sStartMedicalTranscriptionJobRequest_LanguageCode, &sStartMedicalTranscriptionJobRequest_MediaSampleRateHertz, &sStartMedicalTranscriptionJobRequest_MediaFormat, &sStartMedicalTranscriptionJobRequest_Media, &sStartMedicalTranscriptionJobRequest_OutputBucketName, &sStartMedicalTranscriptionJobRequest_OutputKey, &sStartMedicalTranscriptionJobRequest_OutputEncryptionKMSKeyId, &sStartMedicalTranscriptionJobRequest_KMSEncryptionContext, &sStartMedicalTranscriptionJobRequest_Settings, &sStartMedicalTranscriptionJobRequest_ContentIdentificationType, &sStartMedicalTranscriptionJobRequest_Specialty, &sStartMedicalTranscriptionJobRequest_Type, &sStartMedicalTranscriptionJobRequest_Tags}, Hash: &hStartMedicalTranscriptionJobRequest}
-var mStartMedicalTranscriptionJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartMedicalTranscriptionJobResponse_MedicalTranscriptionJob}}
-var mStartTranscriptionJobRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTranscriptionJobRequest_TranscriptionJobName, &sStartTranscriptionJobRequest_LanguageCode, &sStartTranscriptionJobRequest_MediaSampleRateHertz, &sStartTranscriptionJobRequest_MediaFormat, &sStartTranscriptionJobRequest_Media, &sStartTranscriptionJobRequest_OutputBucketName, &sStartTranscriptionJobRequest_OutputKey, &sStartTranscriptionJobRequest_OutputEncryptionKMSKeyId, &sStartTranscriptionJobRequest_KMSEncryptionContext, &sStartTranscriptionJobRequest_Settings, &sStartTranscriptionJobRequest_ModelSettings, &sStartTranscriptionJobRequest_JobExecutionSettings, &sStartTranscriptionJobRequest_ContentRedaction, &sStartTranscriptionJobRequest_IdentifyLanguage, &sStartTranscriptionJobRequest_IdentifyMultipleLanguages, &sStartTranscriptionJobRequest_LanguageOptions, &sStartTranscriptionJobRequest_Subtitles, &sStartTranscriptionJobRequest_Tags, &sStartTranscriptionJobRequest_LanguageIdSettings, &sStartTranscriptionJobRequest_ToxicityDetection}, Hash: &hStartTranscriptionJobRequest}
-var mStartTranscriptionJobResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartTranscriptionJobResponse_TranscriptionJob}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
-var mTranscribeAudioRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscribeAudioRequest_Media, &sTranscribeAudioRequest_Language, &sTranscribeAudioRequest_LanguageDetectionMode, &sTranscribeAudioRequest_LanguageOptions, &sTranscribeAudioRequest_ChannelIdentification, &sTranscribeAudioRequest_ShowSpeakerLabels, &sTranscribeAudioRequest_MaxSpeakerLabels, &sTranscribeAudioRequest_VocabularySettings, &sTranscribeAudioRequest_VocabularyFilterSettings, &sTranscribeAudioRequest_ContentRedaction, &sTranscribeAudioRequest_OutputConfiguration}, Hash: &hTranscribeAudioRequest}
-var mTranscribeAudioResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sTranscribeAudioResponse_OutputConfiguration, &sTranscribeAudioResponse_TranscriptResponse}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
-var mUpdateCallAnalyticsCategoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCallAnalyticsCategoryRequest_CategoryName, &sUpdateCallAnalyticsCategoryRequest_Rules, &sUpdateCallAnalyticsCategoryRequest_InputType}}
-var mUpdateCallAnalyticsCategoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCallAnalyticsCategoryResponse_CategoryProperties}}
-var mUpdateLanguageModelRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLanguageModelRequest_ModelName, &sUpdateLanguageModelRequest_DataAccessRoleArn, &sUpdateLanguageModelRequest_EncryptionConfiguration}}
-var mUpdateLanguageModelResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLanguageModelResponse_ModelName, &sUpdateLanguageModelResponse_ModelStatus, &sUpdateLanguageModelResponse_LastModifiedTime}}
-var mUpdateMedicalVocabularyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMedicalVocabularyRequest_VocabularyName, &sUpdateMedicalVocabularyRequest_LanguageCode, &sUpdateMedicalVocabularyRequest_VocabularyFileUri}}
-var mUpdateMedicalVocabularyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMedicalVocabularyResponse_VocabularyName, &sUpdateMedicalVocabularyResponse_LanguageCode, &sUpdateMedicalVocabularyResponse_LastModifiedTime, &sUpdateMedicalVocabularyResponse_VocabularyState}}
-var mUpdateVocabularyFilterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVocabularyFilterRequest_VocabularyFilterName, &sUpdateVocabularyFilterRequest_Words, &sUpdateVocabularyFilterRequest_VocabularyFilterFileUri, &sUpdateVocabularyFilterRequest_DataAccessRoleArn, &sUpdateVocabularyFilterRequest_EncryptionConfiguration}}
-var mUpdateVocabularyFilterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVocabularyFilterResponse_VocabularyFilterName, &sUpdateVocabularyFilterResponse_LanguageCode, &sUpdateVocabularyFilterResponse_LastModifiedTime}}
-var mUpdateVocabularyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVocabularyRequest_VocabularyName, &sUpdateVocabularyRequest_LanguageCode, &sUpdateVocabularyRequest_Phrases, &sUpdateVocabularyRequest_VocabularyFileUri, &sUpdateVocabularyRequest_DataAccessRoleArn, &sUpdateVocabularyRequest_EncryptionConfiguration}}
-var mUpdateVocabularyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateVocabularyResponse_VocabularyName, &sUpdateVocabularyResponse_LanguageCode, &sUpdateVocabularyResponse_LastModifiedTime, &sUpdateVocabularyResponse_VocabularyState}}
+var mV7aq = l(&siMYg, &s4KUC, &sPJq5, &sHLiM)
+var mfMKj = l(&sAEtf, &strMt)
+var mLi6d = l(&srut2, &sKUeZ, &sCWHE, &szIYn, &suuNB, &sV5xS, &sc59t)
+var mqvhR = l(&s9nIL, &sHKPN)
+var mY4od = l(&sk2Wo)
+var mEQbq = lh(&hEQbq, &sXHph, &s6rNY, &srTNH, &s9LiX, &sKJSs, &slql2, &s5n0O, &saDh3, &sRIVx, &skBRz, &sOIsB, &sMetv, &szon2, &suyQU, &sN45a, &sn6kg, &siaKo)
+var m5a8s = l(&sBsg3)
+var mhkKt = l(&sX0ra, &sUrmt, &sMzhS, &seyKl, &sqrCD, &s5Xo6, &sKrUl, &sYCe9)
+var mrW76 = l(&slBqz, &sWIiV, &sAUWO, &s3WlU)
+var mWiGb = l(&sAjMT)
+var mhx6H = l(&sVLRZ, &sxQgu, &srJEE, &s0zLd, &skNHB, &seCFs, &sfwh7, &sxuM3)
+var ml6On = l(&sgIVF, &sS3oH, &sBrCJ)
+var mEwGT = l(&sfSdu)
+var muynL = l(&sRkJV, &skGCq)
+var mCRS9 = l(&sRkXq, &spYXZ, &sQ3GP, &snIzR, &soJ1d, &shxLy)
+var m4sS1 = l(&syBG8)
+var mvvf7 = l(&sPBUP, &sZIw5)
+var mD4qR = l(&sCo2I)
+var mjcVN = l(&sAEQW)
+var mOJdN = l(&s5Z9n, &sHodx, &sTEFF, &sT7It, &sw7JH, &sR0l7, &s1Cm3)
+var mrXRE = l(&sNc7w)
+var mIGTN = l(&sxbga, &sLrjR, &sLeX4)
+var mNS4F = l(&s53ax, &sBsxF)
+var mb6mr = l(&soHTJ, &sgLjb, &sCsTU)
+var mIbi4 = l(&syai1, &spy78)
+var mOYX5 = l(&sPDHb)
+var mSfic = l(&sFTPB, &sXPpg, &sbmDP, &sUgLq, &s3Swg)
+var mLFnq = l(&smSfa, &sUMKQ)
+var mBK2o = l(&sqtLI, &spYyd)
+var mKspc = lh(&hKspc, &szzxy, &sKpAv, &sP8eM, &sA10H, &sTONB, &sVYMC, &sbyUp, &smTK4, &sDapK, &sEwaJ, &sx2qK, &ssn0B, &shnI1, &slWvq, &sH7su, &sIIn6, &ss3ZP, &snPSd, &s7hbm, &s8NOF, &smha3, &s6Pq2, &sby5h, &sQEyK, &s9ujP, &sE6Nn, &stqG6, &sPN7A, &soHGi, &sBwC0, &s6yTi, &sOWzg, &s20l7, &sfsxW, &s1yum, &sGLxj, &szJNe, &swSjf, &sEotf, &shS0U, &sCxrV, &sAzK7, &sFWUE, &sZX3H, &s10m9, &sB0PK, &sNGqG, &s5phC, &sdOec, &swYmc, &sR7Cd, &sxpEi, &smxz2, &sGmgL, &sfRFk, &skBoo, &sS18R, &sITal, &seR5v, &stiL7, &sNs6q, &suyYZ, &scZn0, &sZfSq, &sC5T9, &s7eKM, &s0iqV, &stgKr, &sct2r, &siK7h, &sBBz4, &szdaX, &sdhKF, &sWQWG, &sDhSZ, &sfRzo, &sokDB, &sZaRZ, &sYTbQ, &sPJDW, &sd2l6, &swoBn, &s0bsG, &s6Poi, &seQOP, &sN8K8, &s6cPx, &slq2u, &s41kA, &sQyhK, &scnFz, &sO4in, &sjvpS, &sPc3y, &s2vME, &sm8p6, &s1xDT, &sv3KC, &scg27, &sqSGq, &sgIIu, &sCuBB, &sPmmQ, &s6NJr, &sp1Vc, &sYkpH, &sYHyQ, &sSrnc, &suNzx, &s95XP, &sCvMJ, &stvSw, &sxmih, &sRPHb, &spUPw, &s22fx, &scOwk)
+var mhLM4 = l(&s5cCg, &sFDMq)
+var mOTUY = l(&si7Jt)
+var mq8bd = l(&s11tY)
+var mESFI = l(&s6Jve, &savPj, &sX9vg)
+var mPTnL = l(&sIYLC, &slOLC)
+var mKSWQ = lh(&hKSWQ, &s8fHy, &sTnLZ, &sFzZZ, &sMQsz, &sbDEO, &sWGVB, &sv8kP, &sJCPZ, &sQC7C, &saLLA)
+var mrWrV = l(&s4A5J)
+var meC8n = l(&sSrIW)
+var mzAMH = l(&slnT6, &s7Asz)
+var m6A1G = l(&sannf, &slrXU, &spmB5, &sa4I3, &sh3Mr, &sSs5n, &sBBy2, &srTDM)
+var mkNSA = l(&s6iAV)
+var mayN8 = l(&sgZjv, &s4HMd)
+var mrMhG = l(&swZqd)
+var mPRyA = l(&svD5l)
+var mOH4E = lh(&hOH4E, &sS3cT, &shK1h, &sxfOj, &sn8E7, &sGeAf, &s7Fpf, &sxFco, &sCrf3, &ssdfj, &sdAhF, &sP9ZL, &sDkkQ, &s4V1k, &sGgPw)
+var m63UJ = l(&sviHA, &sexSe, &sxPzN, &sZRZH)
+var mCEaa = l(&sv58o)
+var mtZNz = l(&soF6x, &sKVLN, &s8sON, &sLkSE, &svpXr, &sBhJt, &sKxyD)
+var mLns2 = l(&sNQiN)
+var mEbjF = l(&s44nf, &sGoAu, &sGuX9, &sQvut, &st2DB, &sm2kB, &sNFcf)
+var mrw9c = l(&scm6H, &sRM9l)
+var mRxKX = l(&s73Y7, &sLSe7)
+var mLgWU = l(&sdNjh)
+var muCJn = l(&s2zds, &sU1m9, &su2uJ, &sAJ9d, &syG7l, &sdQMp, &s1S8o)
+var mEagV = l(&scLX2)
+var m1uoY = lh(&h1uoY, &sAoVX, &sjJPe, &sRF5S, &sIYld, &sNAY9, &s1H8J, &sq1Zs, &su6lL, &souI1, &sJBDh, &s2t3R, &sVCrx, &s4XGO, &syKcP, &sWMUf, &strsR)
+var m7tPK = l(&s7yeo)
+var mPmQK = lh(&hPmQK, &spc8h, &sviy4, &snn48, &seWE6, &sdeIF, &sZ4e5, &sXT8h, &sdvuM, &scWHA, &sgvIU, &spgxM)
+var myFMu = l(&siOBA, &sLQvb, &sNNvz, &sjF13, &sTuwR, &sDeUa)
+var m0fAm = l(&sTRme)
+var miOMl = l(&swBXg)
+var mqCM2 = l(&saAwi, &sStHO, &slk0M)
+var mv90N = l(&skP6x, &sRmqW, &sp7Iz, &s28JQ)
+var moXX2 = l(&sXmQ2)
+var m3xi7 = l(&sfWND, &s4hAt)
+var mFvza = l(&sGg7Z, &se3Nh)
+var myHBN = l(&siTMU)
+var mhver = lh(&hhver, &soC9e, &sPLEW, &sDyp5, &s1U3D, &sVOWu, &snNwV, &sXMBG, &sG74U, &sZxod, &sLxDI, &sUw22, &scSol, &sqFbI, &sHaaN, &sJCp6, &sSHEF, &sek1P, &sL89g, &sIGGG, &s86ps, &sTk5n, &sacxW, &sgZeT, &s1zfC, &s9t6i, &sWmu9, &sY1QT, &sBho4, &s7kMV, &sOaag)
+var m1ikn = l(&sAgK6)
+var mLXEs = l(&saesD, &sCago, &sFqbp)
+var mAWLO = l(&sIDgT, &sei1G)
+var mOXXe = l(&segwX)
+var mHPLt = l(&sNY8g, &sMuym, &sxZGW, &salco)
+var mBU3s = l(&sDbt3, &sTbjm, &s2NnS, &sm9mZ)
+var mak75 = l(&sQnRI)
+var mlzlg = l(&sraAO, &st8k0, &slkKK, &seZTH, &s7TUW)
+var mGXVN = l(&stOWt, &sNPs0, &sisHP, &s14oo)
+var m4t8P = l(&sc4Ml)
+var m6Xw3 = l(&sMn7p, &sCOrU, &sMR38, &sHH2d, &scCh5, &spQWK, &sVDTZ, &sXKrr)
+var mJrZy = l(&sc878)
+var mNPCx = l(&s0DGc)
+var m8QfU = l(&sGrlT)
+var mtDqS = l(&s4bqQ, &sARBi)
+var m4lg1 = l(&sehza)
+var m7ZEq = l(&s5IP6, &sonRD)
+var msfbM = l(&sw9zF, &sz4bt, &s3Kq9)
+var mZRkN = l(&sGrhY)
+var m9Y7R = lh(&h9Y7R, &sks3E, &scl6S, &sReUo, &sCroJ, &s5dM5, &sAjig, &sXww4, &s8Vxq, &sGW76)
+var m6OA4 = l(&sEeEh)
+var mi6rF = lh(&hi6rF, &sfJG7, &sywxm, &sQphs, &sfc3f, &sN0AJ, &s2Aga, &sJkym, &s3pQ7, &s6B83, &syj0M, &sfflK)
+var mTWlG = lh(&hTWlG, &sLtaO, &sjgSJ, &sYKtS, &sN4hf, &spxmW, &sMKvW, &ssaTu, &smNUQ, &syegE, &s3fZ5, &sUehs, &s6IKj, &s4Ma3, &stxhD, &ss0o8, &sYlnt, &sPNXs, &sULon, &stK8j, &slZUG, &sTP8g, &sNOMx, &sNrGA, &sX93N)
+var mUYqQ = l(&sV8DZ, &sHLVz)
+var mTa9w = l(&saauY)
+var m351H = l(&sNTAX)
+var mS8Gr = l(&sjJ7L, &s73xK)
+var m57Au = l(&sgHW9)
+var mZyjr = l(&sMpxQ)
+var mhuO2 = l(&s3gxE)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m9b7W = l(&sMHN9)
+var mvCo2 = l(&sUhZz)
+var mapP7 = l(&sjd8E)
+var m96gX = l(&sTFyI)
+var miLjI = l(&svshQ, &swTFT, &s1row, &sm248, &saQTI, &sN0sb)
+var m4luP = l(&szSFB, &s5wgr)
+var mbYlq = l(&sQEts, &sKrM2)
+var mi11z = l(&s6uZx, &sCVkN, &skAAm, &sjQfF, &sBVr5, &s0mSi)
+var mclwa = l(&sjoXn)
+var mzDfN = lh(&hzDfN, &s7BGf, &sEC6k, &sD4mw, &sUulN, &scN4k, &slSq7, &s7mxG, &spsgt, &sURYm, &sCaqi, &ss2IC, &s03So, &srTrs, &sJ5yZ, &shReg, &sRe0v, &sxTP0, &swXre, &semSH, &sn56t, &s6vxF, &sUEP6, &sCBbj, &s2HLb)
+var m9P3f = l(&swOob, &svd7n, &sHMnk, &ssi99)
+var mMx1D = l(&sRE0n)
+var ml07q = lh(&hl07q, &s8utJ, &sbq8M, &sOEiS, &sYHx2, &sNgVK, &sYlNa, &sxmIU, &slxGY, &sNbts, &sbQtn, &scxQ7, &sw4ft, &shI8T, &sAYOQ, &sKoiQ)
+var mfMdR = l(&s2ey1, &suyek, &sdMk4)
+var m3d0L = l(&sT53R, &sWruq)
+var mhGei = l(&sXOmv)
+var mRG3K = l(&szzJD, &sCQUf, &srAte)
+var mzHq0 = l(&sqnDq)
+var meD8O = l(&sjEM7, &sbAyM, &s3LyC)
+var m1gjw = l(&sAdDb, &s4ooB, &sj4kk)
+var mIy7b = l(&s46rn)
+var mbesL = l(&syAkk, &sRiyW)
+var myb6a = l(&srdwe, &sy4Bu, &s0Smp, &sbtmK)
+var mbfE7 = l(&sJRJp, &s83fM)
+var mSiuN = l(&sY4vx)
+var mD7xn = l(&szEex, &sct93, &stiN5)
+var mczky = l(&s6nbW)
+var mYyKf = l(&sIkoJ, &sYvbd, &sKi3R)
+var mJL85 = l(&smjzB)
+var mUWmE = l(&sOfOH, &sWJPv, &smyXa, &s3Geb)
+var mTwIq = l(&sQOpv)
+var mJoYN = l(&swBVO, &ssWs3, &sKINz, &sZkRb, &sDcwI, &sEozE)
+var mK4eb = l(&snhDJ, &sW7y8, &s9l5r, &sv3ac, &s6JTm)
+var msx5e = l(&sbrsh, &swIf5, &shol6, &skNA3)
+var mjhZ3 = l(&s5KCF, &sKoN8, &skBbB, &sKYea, &syTfT)
+var mGepd = l(&sWU9y, &sVlvA, &sSsSL, &sFkVc, &suFMP, &sdBOo, &s2wDs)
+var m03H6 = l(&sOy39, &s5YZJ, &sXowF)
+var m464x = l(&s0OZg, &sFAaG, &sR3AZ, &s4mVu, &staBe, &stOpb, &sKtE7)
+var m0bei = l(&syh3q, &s3mmb, &sGaE7, &s20ai, &sy4mr)
+var mOZG7 = l(&s1fKe)
+var mmori = l(&shApH)
+var mQjHE = l(&sL6zT)
+var mNQsY = l(&sWxf7)
+var m9udZ = l(&s8IXM)
+var mQxZ7 = l(&sV8LF)
+var myS3C = l(&sIAqy)
+var m6Pkr = l(&sU221)
+var mG3ax = l(&sYpHr)
+var mlTQC = l(&sLNNw)
+var mXXYc = l(&s35vV)
+var m3cch = l(&sR9Jv)
+var mkdtY = l(&s5iXe)
+var mwUQZ = l(&sPh7n)
+var m1GgR = l(&slz6E)
+var m0YRz = l(&sYIK1)
+var myTCV = l(&srhRP)
+var m5h5U = l(&sOi29)
+var mHF95 = l(&sTUj6)
+var mCRAj = l(&sqYLJ)
+var m1dlN = l(&sHezH, &sII6f, &sXDN3, &sZA2i, &seDeR, &sWGFS)
+var mPpIM = l(&sFlcL)
+var mJTOS = l(&skwfc)
+var mu7EJ = l(&sxaCs)
+var mkGeb = l(&seNVq, &slicN, &sD5hU, &s9WJ7, &swN35, &sxrSk)
+var mDDDi = l(&soeaa)
+var m6L9L = l(&sivDc, &sUxzb, &sV55o, &sxsqc, &seCIR, &szS02, &sUSLe, &spXNz)
+var mrGAX = l(&sD1An, &seznD)
+var mhfDJ = l(&skxdq, &sCIhj)
+var mwqj0 = l(&swwA7, &sbCId, &sZluO, &sSaKR)
+var mLEBS = l(&svZgi, &sUMEi, &sje6T)
+var mq40z = l(&ss6IT, &sInUF, &sRbVT, &sQVng)
+var mntaR = l(&sljrx, &s0p2E)
+var mJh9W = l(&sip6p, &sMdmy, &ss7CP, &sZiuR)
+var mDYDR = l(&sPzC6, &stdfL, &seCTs)
+var muSmX = l(&skWCE, &skdFu, &sz3nH, &sS8oS)
+var mMhs3 = l(&sc0N9, &sBqUf, &s9dnJ)
+var mSUBJ = l(&sOPBQ, &sYguD, &s4kMf, &sSWpm)
+var m92R5 = l(&sSXEg, &sMwdX, &sIMGy)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sghIT, &sXaSM)
+var m65xQ = l(&srefD, &srccs, &sGcxj, &smehj)
+var mCMMQ = l(&skaTt, &siKeA, &sflGv)
+var mdDCf = l(&sRkiZ, &sRadE, &shIDN, &sDa9I)
+var mZ6EN = l(&s3wGU, &sJSPo, &s34Q6)
+var mnfxs = l(&svnFV, &sbTuG, &sE2t3)
+var mUj9S = l(&sw6GI, &suIJX)
+var mKF0A = l(&sKcRZ, &sF7sQ, &sJHeo, &sbOZs, &svRoH, &sevls, &sfM6B, &s1ShF)
+var m8blq = l(&sCazw)
+var mBAQn = lh(&hBAQn, &sg0B2, &s6kZI, &sEbuR, &spXgS, &sy0Nu, &sQm0g, &sjB5n, &sHSlW, &sT407, &senNj)
+var mJO39 = l(&sooHC)
+var m0gFp = lh(&h0gFp, &sQ1pJ, &s0Z9O, &sawiy, &sFamf, &s6qQU, &sMIL1, &slIUJ, &sRkqP, &s8xCw, &s5kb1, &s22ay, &sfkq9, &sD4S9, &sEmFi)
+var mHvwo = l(&sYZ49)
+var mPhHa = lh(&hPhHa, &sjQc5, &sqOpl, &sRjmH, &sTNXu, &s5XnD, &sLM1n, &sMPwl, &sWAUM, &s2unT, &sym2B, &sQ2pp, &sO6rg, &s80l6, &s5aNj, &sbePD, &smkds, &sWHdr, &sEA6c, &sWuwp, &sHrzq)
+var mn4gs = l(&shLEJ)
+var mHpCO = l(&sRXzc, &seLaW)
+var mVZ4E = lh(&hVZ4E, &s5LKQ, &sna8R, &sKx7k, &sVEJM, &suKRC, &suAbo, &sds6r, &scyMR, &sUUb3, &sDQiP, &sjKTY)
+var m0YtQ = l(&sn1HG, &sHgM3)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mvSq7 = l(&sCF9S, &sFBf7, &sUH5w)
+var mp3y2 = l(&sVpRC)
+var mluZ9 = l(&sPSL6, &s6hfS, &sqYLI)
+var mASPz = l(&s9ThB, &slw1b, &sLuRS)
+var m131m = l(&sAY69, &s84R5, &s6dYw)
+var maqqI = l(&slzgX, &ssgD8, &s7UQL, &sNsZ3)
+var mXYaQ = l(&sYjCU, &s5YHp, &srGTG, &smjIE, &su34d)
+var mopAB = l(&s2zdU, &sTXmW, &sdXCv)
+var myrI6 = l(&sXK2X, &svdDt, &sGhOF, &sw9Vo, &sMWju, &snnqj)
+var m83sk = l(&sYT2C, &s4aQb, &sgIFd, &sRKBq)
 
-var hCallAnalyticsJob = smithy.MemberHash{Seed: 6, Slots: []uint16{
+var hEQbq = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 12, 0, 0, 0, 5, 7, 2, 0, 0, 0, 0, 0,
 	6, 13, 15, 0, 0, 8, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 10, 14,
 	0, 11, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 17,
 }}
-var hLanguageCode = smithy.MemberHash{Seed: 1603, Slots: []uint16{
+var hKspc = smithy.MemberHash{Seed: 1603, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 87, 44, 0, 0, 0, 0, 115, 0, 0, 0, 0, 39, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 12, 0, 0, 22, 0, 0, 20, 0, 0, 0, 0, 95, 0, 0, 0, 0, 0, 0, 80, 29,
 	0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -1867,2648 +1058,2648 @@ var hLanguageCode = smithy.MemberHash{Seed: 1603, Slots: []uint16{
 	0, 73, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 84, 0, 0, 0,
 	0, 0, 31, 0, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0, 112,
 }}
-var hLanguageModel = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hKSWQ = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	4, 0, 0, 0, 2, 9, 0, 0, 1, 0, 0, 3, 8, 10, 0, 0, 0, 0, 0, 5, 0, 7, 0, 6,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hMedicalScribeJob = smithy.MemberHash{Seed: 3, Slots: []uint16{
+var hOH4E = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	7, 0, 0, 0, 3, 0, 0, 6, 13, 0, 0, 5, 0, 14, 2, 0, 0, 0, 10, 8, 0, 0, 4, 0,
 	0, 0, 0, 12, 9, 0, 11, 1,
 }}
-var hMedicalTranscriptionJob = smithy.MemberHash{Seed: 81, Slots: []uint16{
+var h1uoY = smithy.MemberHash{Seed: 81, Slots: []uint16{
 	0, 2, 0, 6, 0, 15, 10, 16, 0, 0, 12, 0, 1, 0, 5, 9, 0, 4, 0, 11, 14, 13, 0, 8,
 	0, 0, 0, 7, 0, 0, 3, 0,
 }}
-var hMedicalTranscriptionJobSummary = smithy.MemberHash{Seed: 13, Slots: []uint16{
+var hPmQK = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 0, 9, 2, 0, 0, 0, 0, 0, 0, 3, 0, 10, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 7,
 	1, 5, 6, 11, 0, 0, 4, 0,
 }}
-var hPiiEntityType = smithy.MemberHash{Seed: 65, Slots: []uint16{
+var hhver = smithy.MemberHash{Seed: 65, Slots: []uint16{
 	0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 30, 0, 0, 6, 0, 0, 10, 26, 0, 12, 0, 0, 14, 0,
 	0, 0, 11, 19, 4, 16, 0, 15, 0, 0, 24, 18, 22, 0, 0, 0, 25, 20, 27, 0, 0, 17, 9, 7,
 	0, 0, 21, 2, 0, 13, 5, 23, 28, 0, 8, 1, 0, 29, 0, 0,
 }}
-var hSyncItem = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var h9Y7R = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	5, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 8, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 0,
 	6, 0, 0, 2, 0, 3, 0, 4,
 }}
-var hSyncLanguage = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hi6rF = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	8, 0, 0, 0, 0, 0, 11, 7, 0, 1, 0, 9, 0, 0, 2, 0, 0, 0, 6, 0, 3, 0, 0, 10,
 	0, 0, 0, 0, 0, 5, 4, 0,
 }}
-var hSyncLanguageCode = smithy.MemberHash{Seed: 18, Slots: []uint16{
+var hTWlG = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	0, 11, 0, 0, 8, 24, 0, 0, 0, 0, 0, 14, 0, 0, 2, 0, 17, 0, 15, 0, 19, 0, 0, 0,
 	0, 16, 9, 0, 0, 0, 0, 18, 0, 3, 0, 0, 0, 13, 4, 5, 0, 0, 12, 0, 22, 20, 0, 0,
 	1, 0, 0, 0, 0, 0, 10, 0, 21, 0, 6, 0, 0, 23, 0, 7,
 }}
-var hTranscriptionJob = smithy.MemberHash{Seed: 98, Slots: []uint16{
+var hzDfN = smithy.MemberHash{Seed: 98, Slots: []uint16{
 	0, 21, 5, 0, 0, 0, 0, 0, 0, 22, 0, 0, 19, 24, 0, 0, 1, 0, 0, 13, 7, 0, 0, 0,
 	12, 18, 17, 0, 0, 15, 2, 6, 0, 0, 0, 0, 3, 10, 20, 0, 9, 0, 16, 11, 0, 0, 4, 0,
 	0, 0, 8, 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 14, 0,
 }}
-var hTranscriptionJobSummary = smithy.MemberHash{Seed: 86, Slots: []uint16{
+var hl07q = smithy.MemberHash{Seed: 86, Slots: []uint16{
 	0, 10, 0, 6, 12, 0, 5, 13, 0, 0, 0, 15, 0, 11, 7, 2, 0, 9, 14, 4, 0, 1, 0, 0,
 	3, 0, 0, 0, 0, 0, 0, 8,
 }}
-var hStartMedicalScribeJobRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hBAQn = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 9, 0, 0, 5, 10, 0, 3, 0, 0, 0, 0, 7, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 8,
 	0, 6, 1, 0, 2, 0, 0, 0,
 }}
-var hStartMedicalTranscriptionJobRequest = smithy.MemberHash{Seed: 16, Slots: []uint16{
+var h0gFp = smithy.MemberHash{Seed: 16, Slots: []uint16{
 	0, 0, 0, 11, 0, 0, 4, 0, 5, 8, 0, 0, 0, 0, 2, 0, 0, 7, 0, 10, 14, 13, 12, 0,
 	3, 0, 6, 0, 9, 0, 1, 0,
 }}
-var hStartTranscriptionJobRequest = smithy.MemberHash{Seed: 27, Slots: []uint16{
+var hPhHa = smithy.MemberHash{Seed: 27, Slots: []uint16{
 	0, 0, 0, 5, 17, 0, 20, 0, 0, 0, 0, 0, 0, 7, 12, 0, 11, 0, 18, 0, 0, 0, 0, 0,
 	0, 4, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 13, 0, 0, 3, 9,
 	0, 0, 0, 14, 0, 0, 2, 0, 0, 0, 1, 0, 19, 15, 10, 6,
 }}
-var hTranscribeAudioRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+var hVZ4E = smithy.MemberHash{Seed: 4, Slots: []uint16{
 	0, 11, 0, 7, 0, 0, 0, 3, 2, 10, 4, 0, 8, 5, 0, 0, 0, 0, 0, 1, 6, 9, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
 }}
 
-var sCreateCallAnalyticsCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCallAnalyticsCategory, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateCallAnalyticsCategory})
-var sCreateLanguageModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLanguageModel, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateLanguageModel})
-var sCreateMedicalVocabulary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMedicalVocabulary, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateMedicalVocabulary})
-var sCreateVocabulary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVocabulary, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateVocabulary})
-var sCreateVocabularyFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVocabularyFilter, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateVocabularyFilter})
-var sDeleteCallAnalyticsCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCallAnalyticsCategory, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCallAnalyticsCategory})
-var sDeleteCallAnalyticsJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCallAnalyticsJob, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCallAnalyticsJob})
-var sDeleteLanguageModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLanguageModel, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLanguageModel})
-var sDeleteMedicalScribeJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMedicalScribeJob, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMedicalScribeJob})
-var sDeleteMedicalTranscriptionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMedicalTranscriptionJob, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMedicalTranscriptionJob})
-var sDeleteMedicalVocabulary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMedicalVocabulary, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMedicalVocabulary})
-var sDeleteTranscriptionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTranscriptionJob, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteTranscriptionJob})
-var sDeleteVocabulary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVocabulary, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVocabulary})
-var sDeleteVocabularyFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVocabularyFilter, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeleteVocabularyFilter})
-var sDescribeLanguageModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLanguageModel, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eDescribeLanguageModel})
-var sGetCallAnalyticsCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCallAnalyticsCategory, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetCallAnalyticsCategory})
-var sGetCallAnalyticsJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCallAnalyticsJob, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetCallAnalyticsJob})
-var sGetMedicalScribeJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalScribeJob, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetMedicalScribeJob})
-var sGetMedicalTranscriptionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalTranscriptionJob, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetMedicalTranscriptionJob})
-var sGetMedicalVocabulary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalVocabulary, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetMedicalVocabulary})
-var sGetTranscriptionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTranscriptionJob, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetTranscriptionJob})
-var sGetVocabulary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVocabulary, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eGetVocabulary})
-var sGetVocabularyFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVocabularyFilter, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eGetVocabularyFilter})
-var sListCallAnalyticsCategories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCallAnalyticsCategories, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eListCallAnalyticsCategories})
-var sListCallAnalyticsJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCallAnalyticsJobs, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eListCallAnalyticsJobs})
-var sListLanguageModels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLanguageModels, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eListLanguageModels})
-var sListMedicalScribeJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMedicalScribeJobs, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eListMedicalScribeJobs})
-var sListMedicalTranscriptionJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMedicalTranscriptionJobs, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eListMedicalTranscriptionJobs})
-var sListMedicalVocabularies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMedicalVocabularies, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eListMedicalVocabularies})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTranscriptionJobs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTranscriptionJobs, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eListTranscriptionJobs})
-var sListVocabularies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVocabularies, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eListVocabularies})
-var sListVocabularyFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVocabularyFilters, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eListVocabularyFilters})
-var sStartCallAnalyticsJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCallAnalyticsJob, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eStartCallAnalyticsJob})
-var sStartMedicalScribeJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMedicalScribeJob, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eStartMedicalScribeJob})
-var sStartMedicalTranscriptionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMedicalTranscriptionJob, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eStartMedicalTranscriptionJob})
-var sStartTranscriptionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTranscriptionJob, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eStartTranscriptionJob})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sTranscribeAudio = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscribeAudio, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eTranscribeAudio})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateCallAnalyticsCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCallAnalyticsCategory, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCallAnalyticsCategory})
-var sUpdateLanguageModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLanguageModel, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLanguageModel})
-var sUpdateMedicalVocabulary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMedicalVocabulary, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMedicalVocabulary})
-var sUpdateVocabulary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVocabulary, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eUpdateVocabulary})
-var sUpdateVocabularyFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVocabularyFilter, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eUpdateVocabularyFilter})
-var s_Transcribe = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Transcribe, Type: smithy.ShapeTypeService, Ext: &e_Transcribe})
-var sAbsoluteTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAbsoluteTimeRange, Members: &mAbsoluteTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eAbsoluteTimeRange})
-var sAbsoluteTimeRange_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_TimestampMilliseconds, Type: smithy.ShapeTypeLong, Ext: &eAbsoluteTimeRange_StartTime})
-var sAbsoluteTimeRange_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_TimestampMilliseconds, Type: smithy.ShapeTypeLong, Ext: &eAbsoluteTimeRange_EndTime})
-var sAbsoluteTimeRange_First = smithy.NewStaticSchema(smithy.StaticSchema{Member: "First", ID: &i_TimestampMilliseconds, Type: smithy.ShapeTypeLong, Ext: &eAbsoluteTimeRange_First})
-var sAbsoluteTimeRange_Last = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Last", ID: &i_TimestampMilliseconds, Type: smithy.ShapeTypeLong, Ext: &eAbsoluteTimeRange_Last})
-var sBadRequestException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestException, Members: &mBadRequestException, Traits: &t45, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestException})
-var sBadRequestException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eBadRequestException_Message})
-var sBadRequestException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iBadRequestExceptionReason, Members: &mBadRequestExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eBadRequestException_Reason})
-var sBadRequestExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadRequestExceptionReason, Members: &mBadRequestExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eBadRequestExceptionReason})
-var sBadRequestExceptionReason_AUDIO_TOO_LONG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUDIO_TOO_LONG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestExceptionReason_AUDIO_TOO_LONG})
-var sBadRequestExceptionReason_AUDIO_TOO_SHORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUDIO_TOO_SHORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestExceptionReason_AUDIO_TOO_SHORT})
-var sBadRequestExceptionReason_UNSUPPORTED_AUDIO_FORMAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_AUDIO_FORMAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestExceptionReason_UNSUPPORTED_AUDIO_FORMAT})
-var sBadRequestExceptionReason_UNSUPPORTED_CHANNEL_COUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNSUPPORTED_CHANNEL_COUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestExceptionReason_UNSUPPORTED_CHANNEL_COUNT})
-var sBadRequestExceptionReason_INVALID_AUDIO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_AUDIO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestExceptionReason_INVALID_AUDIO})
-var sBadRequestExceptionReason_AUDIO_FILE_TOO_LARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUDIO_FILE_TOO_LARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestExceptionReason_AUDIO_FILE_TOO_LARGE})
-var sBadRequestExceptionReason_MEDIA_DOWNLOAD_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIA_DOWNLOAD_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadRequestExceptionReason_MEDIA_DOWNLOAD_FAILED})
-var sBaseModelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBaseModelName, Members: &mBaseModelName, Type: smithy.ShapeTypeEnum, Ext: &eBaseModelName})
-var sBaseModelName_NARROW_BAND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NARROW_BAND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBaseModelName_NARROW_BAND})
-var sBaseModelName_WIDE_BAND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WIDE_BAND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBaseModelName_WIDE_BAND})
-var s_Boolean = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &e_Boolean})
-var sCallAnalyticsFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallAnalyticsFeature, Members: &mCallAnalyticsFeature, Type: smithy.ShapeTypeEnum, Ext: &eCallAnalyticsFeature})
-var sCallAnalyticsFeature_GENERATIVE_SUMMARIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERATIVE_SUMMARIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsFeature_GENERATIVE_SUMMARIZATION})
-var sCallAnalyticsJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallAnalyticsJob, Members: &mCallAnalyticsJob, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJob})
-var sCallAnalyticsJob_CallAnalyticsJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallAnalyticsJobName", ID: &i_CallAnalyticsJobName, Type: smithy.ShapeTypeString, Ext: &eCallAnalyticsJob_CallAnalyticsJobName})
-var sCallAnalyticsJob_CallAnalyticsJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallAnalyticsJobStatus", ID: &iCallAnalyticsJobStatus, Members: &mCallAnalyticsJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eCallAnalyticsJob_CallAnalyticsJobStatus})
-var sCallAnalyticsJob_CallAnalyticsJobDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallAnalyticsJobDetails", ID: &iCallAnalyticsJobDetails, Members: &mCallAnalyticsJobDetails, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJob_CallAnalyticsJobDetails})
-var sCallAnalyticsJob_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCallAnalyticsJob_LanguageCode})
-var sCallAnalyticsJob_MediaSampleRateHertz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaSampleRateHertz", ID: &i_MediaSampleRateHertz, Type: smithy.ShapeTypeInteger, Ext: &eCallAnalyticsJob_MediaSampleRateHertz})
-var sCallAnalyticsJob_MediaFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaFormat", ID: &iMediaFormat, Members: &mMediaFormat, Type: smithy.ShapeTypeEnum, Ext: &eCallAnalyticsJob_MediaFormat})
-var sCallAnalyticsJob_Media = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Media", ID: &iMedia, Members: &mMedia, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJob_Media})
-var sCallAnalyticsJob_Transcript = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transcript", ID: &iTranscript, Members: &mTranscript, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJob_Transcript})
-var sCallAnalyticsJob_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCallAnalyticsJob_StartTime})
-var sCallAnalyticsJob_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCallAnalyticsJob_CreationTime})
-var sCallAnalyticsJob_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCallAnalyticsJob_CompletionTime})
-var sCallAnalyticsJob_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eCallAnalyticsJob_FailureReason})
-var sCallAnalyticsJob_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eCallAnalyticsJob_DataAccessRoleArn})
-var sCallAnalyticsJob_IdentifiedLanguageScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentifiedLanguageScore", ID: &i_IdentifiedLanguageScore, Type: smithy.ShapeTypeFloat, Ext: &eCallAnalyticsJob_IdentifiedLanguageScore})
-var sCallAnalyticsJob_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iCallAnalyticsJobSettings, Members: &mCallAnalyticsJobSettings, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJob_Settings})
-var sCallAnalyticsJob_ChannelDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelDefinitions", ID: &i_ChannelDefinitions, Members: &m_ChannelDefinitions, Type: smithy.ShapeTypeList, Ext: &eCallAnalyticsJob_ChannelDefinitions})
-var sCallAnalyticsJob_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCallAnalyticsJob_Tags})
-var sCallAnalyticsJobDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallAnalyticsJobDetails, Members: &mCallAnalyticsJobDetails, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJobDetails})
-var sCallAnalyticsJobDetails_Skipped = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Skipped", ID: &i_CallAnalyticsSkippedFeatureList, Members: &m_CallAnalyticsSkippedFeatureList, Type: smithy.ShapeTypeList, Ext: &eCallAnalyticsJobDetails_Skipped})
-var s_CallAnalyticsJobName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CallAnalyticsJobName, Type: smithy.ShapeTypeString, Ext: &e_CallAnalyticsJobName})
-var sCallAnalyticsJobSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallAnalyticsJobSettings, Members: &mCallAnalyticsJobSettings, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJobSettings})
-var sCallAnalyticsJobSettings_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eCallAnalyticsJobSettings_VocabularyName})
-var sCallAnalyticsJobSettings_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Type: smithy.ShapeTypeString, Ext: &eCallAnalyticsJobSettings_VocabularyFilterName})
-var sCallAnalyticsJobSettings_VocabularyFilterMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterMethod", ID: &iVocabularyFilterMethod, Members: &mVocabularyFilterMethod, Type: smithy.ShapeTypeEnum, Ext: &eCallAnalyticsJobSettings_VocabularyFilterMethod})
-var sCallAnalyticsJobSettings_LanguageModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eCallAnalyticsJobSettings_LanguageModelName})
-var sCallAnalyticsJobSettings_ContentRedaction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentRedaction", ID: &iContentRedaction, Members: &mContentRedaction, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJobSettings_ContentRedaction})
-var sCallAnalyticsJobSettings_LanguageOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageOptions", ID: &i_LanguageOptions, Members: &m_LanguageOptions, Type: smithy.ShapeTypeList, Ext: &eCallAnalyticsJobSettings_LanguageOptions})
-var sCallAnalyticsJobSettings_LanguageIdSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageIdSettings", ID: &i_LanguageIdSettingsMap, Members: &m_LanguageIdSettingsMap, Type: smithy.ShapeTypeMap, Ext: &eCallAnalyticsJobSettings_LanguageIdSettings})
-var sCallAnalyticsJobSettings_Summarization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Summarization", ID: &iSummarization, Members: &mSummarization, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJobSettings_Summarization})
-var sCallAnalyticsJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallAnalyticsJobStatus, Members: &mCallAnalyticsJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eCallAnalyticsJobStatus})
-var sCallAnalyticsJobStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJobStatus_QUEUED})
-var sCallAnalyticsJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJobStatus_IN_PROGRESS})
-var sCallAnalyticsJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJobStatus_FAILED})
-var sCallAnalyticsJobStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJobStatus_COMPLETED})
-var s_CallAnalyticsJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CallAnalyticsJobSummaries, Members: &m_CallAnalyticsJobSummaries, Type: smithy.ShapeTypeList, Ext: &e_CallAnalyticsJobSummaries})
-var s_CallAnalyticsJobSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCallAnalyticsJobSummary, Members: &mCallAnalyticsJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CallAnalyticsJobSummaries_member})
-var sCallAnalyticsJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallAnalyticsJobSummary, Members: &mCallAnalyticsJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJobSummary})
-var sCallAnalyticsJobSummary_CallAnalyticsJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallAnalyticsJobName", ID: &i_CallAnalyticsJobName, Type: smithy.ShapeTypeString, Ext: &eCallAnalyticsJobSummary_CallAnalyticsJobName})
-var sCallAnalyticsJobSummary_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCallAnalyticsJobSummary_CreationTime})
-var sCallAnalyticsJobSummary_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCallAnalyticsJobSummary_StartTime})
-var sCallAnalyticsJobSummary_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCallAnalyticsJobSummary_CompletionTime})
-var sCallAnalyticsJobSummary_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCallAnalyticsJobSummary_LanguageCode})
-var sCallAnalyticsJobSummary_CallAnalyticsJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallAnalyticsJobStatus", ID: &iCallAnalyticsJobStatus, Members: &mCallAnalyticsJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eCallAnalyticsJobSummary_CallAnalyticsJobStatus})
-var sCallAnalyticsJobSummary_CallAnalyticsJobDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallAnalyticsJobDetails", ID: &iCallAnalyticsJobDetails, Members: &mCallAnalyticsJobDetails, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsJobSummary_CallAnalyticsJobDetails})
-var sCallAnalyticsJobSummary_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eCallAnalyticsJobSummary_FailureReason})
-var sCallAnalyticsSkippedFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallAnalyticsSkippedFeature, Members: &mCallAnalyticsSkippedFeature, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsSkippedFeature})
-var sCallAnalyticsSkippedFeature_Feature = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Feature", ID: &iCallAnalyticsFeature, Members: &mCallAnalyticsFeature, Type: smithy.ShapeTypeEnum, Ext: &eCallAnalyticsSkippedFeature_Feature})
-var sCallAnalyticsSkippedFeature_ReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReasonCode", ID: &iCallAnalyticsSkippedReasonCode, Members: &mCallAnalyticsSkippedReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eCallAnalyticsSkippedFeature_ReasonCode})
-var sCallAnalyticsSkippedFeature_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eCallAnalyticsSkippedFeature_Message})
-var s_CallAnalyticsSkippedFeatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CallAnalyticsSkippedFeatureList, Members: &m_CallAnalyticsSkippedFeatureList, Type: smithy.ShapeTypeList, Ext: &e_CallAnalyticsSkippedFeatureList})
-var s_CallAnalyticsSkippedFeatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCallAnalyticsSkippedFeature, Members: &mCallAnalyticsSkippedFeature, Type: smithy.ShapeTypeStructure, Ext: &e_CallAnalyticsSkippedFeatureList_member})
-var sCallAnalyticsSkippedReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCallAnalyticsSkippedReasonCode, Members: &mCallAnalyticsSkippedReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eCallAnalyticsSkippedReasonCode})
-var sCallAnalyticsSkippedReasonCode_INSUFFICIENT_CONVERSATION_CONTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_CONVERSATION_CONTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsSkippedReasonCode_INSUFFICIENT_CONVERSATION_CONTENT})
-var sCallAnalyticsSkippedReasonCode_FAILED_SAFETY_GUIDELINES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_SAFETY_GUIDELINES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCallAnalyticsSkippedReasonCode_FAILED_SAFETY_GUIDELINES})
-var s_CategoryName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoryName, Type: smithy.ShapeTypeString, Ext: &e_CategoryName})
-var sCategoryProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCategoryProperties, Members: &mCategoryProperties, Type: smithy.ShapeTypeStructure, Ext: &eCategoryProperties})
-var sCategoryProperties_CategoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CategoryName", ID: &i_CategoryName, Type: smithy.ShapeTypeString, Ext: &eCategoryProperties_CategoryName})
-var sCategoryProperties_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_RuleList, Members: &m_RuleList, Type: smithy.ShapeTypeList, Ext: &eCategoryProperties_Rules})
-var sCategoryProperties_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCategoryProperties_CreateTime})
-var sCategoryProperties_LastUpdateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCategoryProperties_LastUpdateTime})
-var sCategoryProperties_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCategoryProperties_Tags})
-var sCategoryProperties_InputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputType", ID: &iInputType, Members: &mInputType, Type: smithy.ShapeTypeEnum, Ext: &eCategoryProperties_InputType})
-var s_CategoryPropertiesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CategoryPropertiesList, Members: &m_CategoryPropertiesList, Type: smithy.ShapeTypeList, Ext: &e_CategoryPropertiesList})
-var s_CategoryPropertiesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCategoryProperties, Members: &mCategoryProperties, Type: smithy.ShapeTypeStructure, Ext: &e_CategoryPropertiesList_member})
-var sChannelDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iChannelDefinition, Members: &mChannelDefinition, Type: smithy.ShapeTypeStructure, Ext: &eChannelDefinition})
-var sChannelDefinition_ChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelId", ID: &i_ChannelId, Type: smithy.ShapeTypeInteger, Ext: &eChannelDefinition_ChannelId})
-var sChannelDefinition_ParticipantRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParticipantRole", ID: &iParticipantRole, Members: &mParticipantRole, Type: smithy.ShapeTypeEnum, Ext: &eChannelDefinition_ParticipantRole})
-var s_ChannelDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelDefinitions, Members: &m_ChannelDefinitions, Type: smithy.ShapeTypeList, Ext: &e_ChannelDefinitions})
-var s_ChannelDefinitions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iChannelDefinition, Members: &mChannelDefinition, Type: smithy.ShapeTypeStructure, Ext: &e_ChannelDefinitions_member})
-var s_ChannelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChannelId, Type: smithy.ShapeTypeInteger, Ext: &e_ChannelId})
-var sClinicalNoteGenerationSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClinicalNoteGenerationSettings, Members: &mClinicalNoteGenerationSettings, Type: smithy.ShapeTypeStructure, Ext: &eClinicalNoteGenerationSettings})
-var sClinicalNoteGenerationSettings_NoteTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NoteTemplate", ID: &iMedicalScribeNoteTemplate, Members: &mMedicalScribeNoteTemplate, Type: smithy.ShapeTypeEnum, Ext: &eClinicalNoteGenerationSettings_NoteTemplate})
-var sCLMLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCLMLanguageCode, Members: &mCLMLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCLMLanguageCode})
-var sCLMLanguageCode_EN_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCLMLanguageCode_EN_US})
-var sCLMLanguageCode_HI_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HI_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCLMLanguageCode_HI_IN})
-var sCLMLanguageCode_ES_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCLMLanguageCode_ES_US})
-var sCLMLanguageCode_EN_GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCLMLanguageCode_EN_GB})
-var sCLMLanguageCode_EN_AU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_AU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCLMLanguageCode_EN_AU})
-var sCLMLanguageCode_DE_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE_DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCLMLanguageCode_DE_DE})
-var sCLMLanguageCode_JA_JP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JA_JP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCLMLanguageCode_JA_JP})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t46, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
-var sContentRedaction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentRedaction, Members: &mContentRedaction, Type: smithy.ShapeTypeStructure, Ext: &eContentRedaction})
-var sContentRedaction_RedactionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedactionType", ID: &iRedactionType, Members: &mRedactionType, Type: smithy.ShapeTypeEnum, Ext: &eContentRedaction_RedactionType})
-var sContentRedaction_RedactionOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedactionOutput", ID: &iRedactionOutput, Members: &mRedactionOutput, Type: smithy.ShapeTypeEnum, Ext: &eContentRedaction_RedactionOutput})
-var sContentRedaction_PiiEntityTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PiiEntityTypes", ID: &i_PiiEntityTypes, Members: &m_PiiEntityTypes, Type: smithy.ShapeTypeList, Ext: &eContentRedaction_PiiEntityTypes})
-var s_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &e_DataAccessRoleArn})
-var s_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTime})
-var s_Double = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &e_Double})
-var s_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DurationInSeconds, Type: smithy.ShapeTypeFloat, Ext: &e_DurationInSeconds})
-var sEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration})
-var sEncryptionConfiguration_KMSEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncryptionContext", ID: &i_KMSEncryptionContextMap, Members: &m_KMSEncryptionContextMap, Type: smithy.ShapeTypeMap, Ext: &eEncryptionConfiguration_KMSEncryptionContext})
-var sEncryptionConfiguration_KMSKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKey", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfiguration_KMSKey})
-var s_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &e_FailureReason})
-var s_IdentifiedLanguageScore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentifiedLanguageScore, Type: smithy.ShapeTypeFloat, Ext: &e_IdentifiedLanguageScore})
-var sInputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eInputDataConfig})
-var sInputDataConfig_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eInputDataConfig_S3Uri})
-var sInputDataConfig_TuningDataS3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TuningDataS3Uri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eInputDataConfig_TuningDataS3Uri})
-var sInputDataConfig_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eInputDataConfig_DataAccessRoleArn})
-var sInputType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputType, Members: &mInputType, Type: smithy.ShapeTypeEnum, Ext: &eInputType})
-var sInputType_REAL_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REAL_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInputType_REAL_TIME})
-var sInputType_POST_CALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POST_CALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInputType_POST_CALL})
-var sInternalFailureException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalFailureException, Members: &mInternalFailureException, Traits: &t47, Type: smithy.ShapeTypeStructure, Ext: &eInternalFailureException})
-var sInternalFailureException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalFailureException_Message})
-var sInterruptionFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInterruptionFilter, Members: &mInterruptionFilter, Type: smithy.ShapeTypeStructure, Ext: &eInterruptionFilter})
-var sInterruptionFilter_Threshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Threshold", ID: &i_TimestampMilliseconds, Type: smithy.ShapeTypeLong, Ext: &eInterruptionFilter_Threshold})
-var sInterruptionFilter_ParticipantRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParticipantRole", ID: &iParticipantRole, Members: &mParticipantRole, Type: smithy.ShapeTypeEnum, Ext: &eInterruptionFilter_ParticipantRole})
-var sInterruptionFilter_AbsoluteTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AbsoluteTimeRange", ID: &iAbsoluteTimeRange, Members: &mAbsoluteTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eInterruptionFilter_AbsoluteTimeRange})
-var sInterruptionFilter_RelativeTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelativeTimeRange", ID: &iRelativeTimeRange, Members: &mRelativeTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eInterruptionFilter_RelativeTimeRange})
-var sInterruptionFilter_Negate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Negate", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eInterruptionFilter_Negate})
-var s_ItemId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ItemId, Type: smithy.ShapeTypeInteger, Ext: &e_ItemId})
-var sJobExecutionSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobExecutionSettings, Members: &mJobExecutionSettings, Type: smithy.ShapeTypeStructure, Ext: &eJobExecutionSettings})
-var sJobExecutionSettings_AllowDeferredExecution = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowDeferredExecution", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eJobExecutionSettings_AllowDeferredExecution})
-var sJobExecutionSettings_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eJobExecutionSettings_DataAccessRoleArn})
-var s_KMSEncryptionContextMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KMSEncryptionContextMap, Members: &m_KMSEncryptionContextMap, Type: smithy.ShapeTypeMap, Ext: &e_KMSEncryptionContextMap})
-var s_KMSEncryptionContextMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_PrintableNonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_KMSEncryptionContextMap_key})
-var s_KMSEncryptionContextMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_PrintableNonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_KMSEncryptionContextMap_value})
-var s_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &e_KMSKeyId})
-var sLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eLanguageCode})
-var sLanguageCode_AF_ZA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AF_ZA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_AF_ZA})
-var sLanguageCode_AR_AE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AR_AE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_AR_AE})
-var sLanguageCode_AR_SA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AR_SA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_AR_SA})
-var sLanguageCode_AM_ET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AM_ET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_AM_ET})
-var sLanguageCode_CY_GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CY_GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_CY_GB})
-var sLanguageCode_DA_DK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DA_DK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_DA_DK})
-var sLanguageCode_DE_CH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE_CH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_DE_CH})
-var sLanguageCode_DE_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE_DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_DE_DE})
-var sLanguageCode_EN_AB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_AB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EN_AB})
-var sLanguageCode_EN_AU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_AU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EN_AU})
-var sLanguageCode_EN_GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EN_GB})
-var sLanguageCode_EN_IE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_IE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EN_IE})
-var sLanguageCode_EN_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EN_IN})
-var sLanguageCode_EN_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EN_US})
-var sLanguageCode_EN_WL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_WL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EN_WL})
-var sLanguageCode_ES_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ES_ES})
-var sLanguageCode_ES_MX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_MX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ES_MX})
-var sLanguageCode_ES_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ES_US})
-var sLanguageCode_FA_AF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FA_AF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_FA_AF})
-var sLanguageCode_FA_IR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FA_IR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_FA_IR})
-var sLanguageCode_FR_CA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR_CA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_FR_CA})
-var sLanguageCode_FR_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR_FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_FR_FR})
-var sLanguageCode_GA_IE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GA_IE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_GA_IE})
-var sLanguageCode_GD_GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GD_GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_GD_GB})
-var sLanguageCode_HE_IL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HE_IL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_HE_IL})
-var sLanguageCode_HI_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HI_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_HI_IN})
-var sLanguageCode_HT_HT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HT_HT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_HT_HT})
-var sLanguageCode_ID_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ID_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ID_ID})
-var sLanguageCode_IT_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT_IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_IT_IT})
-var sLanguageCode_JA_JP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JA_JP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_JA_JP})
-var sLanguageCode_JV_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JV_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_JV_ID})
-var sLanguageCode_KM_KH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KM_KH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_KM_KH})
-var sLanguageCode_KO_KR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KO_KR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_KO_KR})
-var sLanguageCode_MY_MM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MY_MM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_MY_MM})
-var sLanguageCode_MS_MY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MS_MY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_MS_MY})
-var sLanguageCode_NL_NL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NL_NL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_NL_NL})
-var sLanguageCode_PT_BR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT_BR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_PT_BR})
-var sLanguageCode_PT_PT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT_PT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_PT_PT})
-var sLanguageCode_RU_RU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RU_RU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_RU_RU})
-var sLanguageCode_TA_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TA_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_TA_IN})
-var sLanguageCode_TE_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TE_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_TE_IN})
-var sLanguageCode_TR_TR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TR_TR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_TR_TR})
-var sLanguageCode_ZH_CN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_CN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ZH_CN})
-var sLanguageCode_ZH_TW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_TW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ZH_TW})
-var sLanguageCode_TH_TH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TH_TH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_TH_TH})
-var sLanguageCode_EN_ZA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_ZA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EN_ZA})
-var sLanguageCode_EN_NZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_NZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EN_NZ})
-var sLanguageCode_VI_VN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VI_VN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_VI_VN})
-var sLanguageCode_SV_SE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SV_SE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SV_SE})
-var sLanguageCode_AB_GE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AB_GE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_AB_GE})
-var sLanguageCode_AST_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AST_ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_AST_ES})
-var sLanguageCode_AZ_AZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AZ_AZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_AZ_AZ})
-var sLanguageCode_BA_RU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BA_RU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_BA_RU})
-var sLanguageCode_BE_BY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BE_BY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_BE_BY})
-var sLanguageCode_BG_BG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BG_BG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_BG_BG})
-var sLanguageCode_BN_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BN_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_BN_IN})
-var sLanguageCode_BS_BA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BS_BA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_BS_BA})
-var sLanguageCode_CA_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_CA_ES})
-var sLanguageCode_CKB_IQ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CKB_IQ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_CKB_IQ})
-var sLanguageCode_CKB_IR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CKB_IR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_CKB_IR})
-var sLanguageCode_CS_CZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CS_CZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_CS_CZ})
-var sLanguageCode_CY_WL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CY_WL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_CY_WL})
-var sLanguageCode_EL_GR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EL_GR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EL_GR})
-var sLanguageCode_ET_EE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ET_EE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ET_EE})
-var sLanguageCode_ET_ET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ET_ET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ET_ET})
-var sLanguageCode_EU_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EU_ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_EU_ES})
-var sLanguageCode_FI_FI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FI_FI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_FI_FI})
-var sLanguageCode_GL_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GL_ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_GL_ES})
-var sLanguageCode_GU_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GU_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_GU_IN})
-var sLanguageCode_HA_NG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HA_NG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_HA_NG})
-var sLanguageCode_HR_HR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HR_HR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_HR_HR})
-var sLanguageCode_HU_HU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HU_HU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_HU_HU})
-var sLanguageCode_HY_AM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HY_AM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_HY_AM})
-var sLanguageCode_IS_IS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IS_IS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_IS_IS})
-var sLanguageCode_KA_GE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KA_GE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_KA_GE})
-var sLanguageCode_KAB_DZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KAB_DZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_KAB_DZ})
-var sLanguageCode_KK_KZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KK_KZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_KK_KZ})
-var sLanguageCode_KN_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KN_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_KN_IN})
-var sLanguageCode_KY_KG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KY_KG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_KY_KG})
-var sLanguageCode_LG_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LG_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_LG_IN})
-var sLanguageCode_LT_LT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LT_LT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_LT_LT})
-var sLanguageCode_LV_LV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LV_LV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_LV_LV})
-var sLanguageCode_MHR_RU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MHR_RU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_MHR_RU})
-var sLanguageCode_MI_NZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MI_NZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_MI_NZ})
-var sLanguageCode_MK_MK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MK_MK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_MK_MK})
-var sLanguageCode_ML_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ML_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ML_IN})
-var sLanguageCode_MN_MN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MN_MN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_MN_MN})
-var sLanguageCode_MR_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MR_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_MR_IN})
-var sLanguageCode_MT_MT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MT_MT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_MT_MT})
-var sLanguageCode_NO_NO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_NO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_NO_NO})
-var sLanguageCode_NE_NP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NE_NP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_NE_NP})
-var sLanguageCode_OR_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OR_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_OR_IN})
-var sLanguageCode_PA_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PA_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_PA_IN})
-var sLanguageCode_PL_PL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PL_PL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_PL_PL})
-var sLanguageCode_PS_AF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PS_AF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_PS_AF})
-var sLanguageCode_RO_RO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RO_RO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_RO_RO})
-var sLanguageCode_RW_RW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RW_RW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_RW_RW})
-var sLanguageCode_SI_LK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SI_LK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SI_LK})
-var sLanguageCode_SK_SK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SK_SK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SK_SK})
-var sLanguageCode_SL_SI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SL_SI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SL_SI})
-var sLanguageCode_SO_SO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SO_SO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SO_SO})
-var sLanguageCode_SQ_AL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SQ_AL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SQ_AL})
-var sLanguageCode_SR_RS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SR_RS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SR_RS})
-var sLanguageCode_SU_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SU_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SU_ID})
-var sLanguageCode_SW_BI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SW_BI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SW_BI})
-var sLanguageCode_SW_KE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SW_KE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SW_KE})
-var sLanguageCode_SW_RW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SW_RW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SW_RW})
-var sLanguageCode_SW_TZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SW_TZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SW_TZ})
-var sLanguageCode_SW_UG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SW_UG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_SW_UG})
-var sLanguageCode_TL_PH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TL_PH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_TL_PH})
-var sLanguageCode_TT_RU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TT_RU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_TT_RU})
-var sLanguageCode_UG_CN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UG_CN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_UG_CN})
-var sLanguageCode_UK_UA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_UA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_UK_UA})
-var sLanguageCode_UZ_UZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UZ_UZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_UZ_UZ})
-var sLanguageCode_WO_SN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WO_SN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_WO_SN})
-var sLanguageCode_ZH_HK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_HK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ZH_HK})
-var sLanguageCode_ZU_ZA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZU_ZA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCode_ZU_ZA})
-var sLanguageCodeItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguageCodeItem, Members: &mLanguageCodeItem, Type: smithy.ShapeTypeStructure, Ext: &eLanguageCodeItem})
-var sLanguageCodeItem_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eLanguageCodeItem_LanguageCode})
-var sLanguageCodeItem_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &i_DurationInSeconds, Type: smithy.ShapeTypeFloat, Ext: &eLanguageCodeItem_DurationInSeconds})
-var s_LanguageCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageCodeList, Members: &m_LanguageCodeList, Type: smithy.ShapeTypeList, Ext: &e_LanguageCodeList})
-var s_LanguageCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLanguageCodeItem, Members: &mLanguageCodeItem, Type: smithy.ShapeTypeStructure, Ext: &e_LanguageCodeList_member})
-var sLanguageDetectionMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguageDetectionMode, Members: &mLanguageDetectionMode, Type: smithy.ShapeTypeEnum, Ext: &eLanguageDetectionMode})
-var sLanguageDetectionMode_IDENTIFY_LANGUAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTIFY_LANGUAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLanguageDetectionMode_IDENTIFY_LANGUAGE})
-var sLanguageIdSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguageIdSettings, Members: &mLanguageIdSettings, Type: smithy.ShapeTypeStructure, Ext: &eLanguageIdSettings})
-var sLanguageIdSettings_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eLanguageIdSettings_VocabularyName})
-var sLanguageIdSettings_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Type: smithy.ShapeTypeString, Ext: &eLanguageIdSettings_VocabularyFilterName})
-var sLanguageIdSettings_LanguageModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eLanguageIdSettings_LanguageModelName})
-var s_LanguageIdSettingsMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageIdSettingsMap, Members: &m_LanguageIdSettingsMap, Type: smithy.ShapeTypeMap, Ext: &e_LanguageIdSettingsMap})
-var s_LanguageIdSettingsMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &e_LanguageIdSettingsMap_key})
-var s_LanguageIdSettingsMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iLanguageIdSettings, Members: &mLanguageIdSettings, Type: smithy.ShapeTypeStructure, Ext: &e_LanguageIdSettingsMap_value})
-var sLanguageModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLanguageModel, Members: &mLanguageModel, Type: smithy.ShapeTypeStructure, Ext: &eLanguageModel})
-var sLanguageModel_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eLanguageModel_ModelName})
-var sLanguageModel_CreateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreateTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eLanguageModel_CreateTime})
-var sLanguageModel_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eLanguageModel_LastModifiedTime})
-var sLanguageModel_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iCLMLanguageCode, Members: &mCLMLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eLanguageModel_LanguageCode})
-var sLanguageModel_BaseModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BaseModelName", ID: &iBaseModelName, Members: &mBaseModelName, Type: smithy.ShapeTypeEnum, Ext: &eLanguageModel_BaseModelName})
-var sLanguageModel_ModelStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelStatus", ID: &iModelStatus, Members: &mModelStatus, Type: smithy.ShapeTypeEnum, Ext: &eLanguageModel_ModelStatus})
-var sLanguageModel_UpgradeAvailability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpgradeAvailability", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eLanguageModel_UpgradeAvailability})
-var sLanguageModel_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eLanguageModel_FailureReason})
-var sLanguageModel_InputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataConfig", ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eLanguageModel_InputDataConfig})
-var sLanguageModel_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLanguageModel_EncryptionConfiguration})
-var s_LanguageOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageOptions, Members: &m_LanguageOptions, Type: smithy.ShapeTypeList, Ext: &e_LanguageOptions})
-var s_LanguageOptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &e_LanguageOptions_member})
-var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
-var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
-var s_MaxAlternatives = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxAlternatives, Type: smithy.ShapeTypeInteger, Ext: &e_MaxAlternatives})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_MaxSpeakers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxSpeakers, Type: smithy.ShapeTypeInteger, Ext: &e_MaxSpeakers})
-var sMedia = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedia, Members: &mMedia, Type: smithy.ShapeTypeStructure, Ext: &eMedia})
-var sMedia_MediaFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eMedia_MediaFileUri})
-var sMedia_RedactedMediaFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedactedMediaFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eMedia_RedactedMediaFileUri})
-var s_MediaBytesBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediaBytesBlob, Type: smithy.ShapeTypeBlob, Ext: &e_MediaBytesBlob})
-var sMediaFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMediaFormat, Members: &mMediaFormat, Type: smithy.ShapeTypeEnum, Ext: &eMediaFormat})
-var sMediaFormat_MP3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MP3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMediaFormat_MP3})
-var sMediaFormat_MP4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MP4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMediaFormat_MP4})
-var sMediaFormat_WAV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WAV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMediaFormat_WAV})
-var sMediaFormat_FLAC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLAC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMediaFormat_FLAC})
-var sMediaFormat_OGG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OGG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMediaFormat_OGG})
-var sMediaFormat_AMR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMediaFormat_AMR})
-var sMediaFormat_WEBM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEBM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMediaFormat_WEBM})
-var sMediaFormat_M4A = smithy.NewStaticSchema(smithy.StaticSchema{Member: "M4A", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMediaFormat_M4A})
-var s_MediaSampleRateHertz = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MediaSampleRateHertz, Type: smithy.ShapeTypeInteger, Ext: &e_MediaSampleRateHertz})
-var sMedicalContentIdentificationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalContentIdentificationType, Members: &mMedicalContentIdentificationType, Type: smithy.ShapeTypeEnum, Ext: &eMedicalContentIdentificationType})
-var sMedicalContentIdentificationType_PHI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalContentIdentificationType_PHI})
-var s_MedicalMediaSampleRateHertz = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MedicalMediaSampleRateHertz, Type: smithy.ShapeTypeInteger, Ext: &e_MedicalMediaSampleRateHertz})
-var sMedicalScribeChannelDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeChannelDefinition, Members: &mMedicalScribeChannelDefinition, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeChannelDefinition})
-var sMedicalScribeChannelDefinition_ChannelId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelId", ID: &i_MedicalScribeChannelId, Type: smithy.ShapeTypeInteger, Ext: &eMedicalScribeChannelDefinition_ChannelId})
-var sMedicalScribeChannelDefinition_ParticipantRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParticipantRole", ID: &iMedicalScribeParticipantRole, Members: &mMedicalScribeParticipantRole, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeChannelDefinition_ParticipantRole})
-var s_MedicalScribeChannelDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MedicalScribeChannelDefinitions, Members: &m_MedicalScribeChannelDefinitions, Type: smithy.ShapeTypeList, Ext: &e_MedicalScribeChannelDefinitions})
-var s_MedicalScribeChannelDefinitions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMedicalScribeChannelDefinition, Members: &mMedicalScribeChannelDefinition, Type: smithy.ShapeTypeStructure, Ext: &e_MedicalScribeChannelDefinitions_member})
-var s_MedicalScribeChannelId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MedicalScribeChannelId, Type: smithy.ShapeTypeInteger, Ext: &e_MedicalScribeChannelId})
-var sMedicalScribeContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeContext, Members: &mMedicalScribeContext, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeContext})
-var sMedicalScribeContext_PatientContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PatientContext", ID: &iMedicalScribePatientContext, Members: &mMedicalScribePatientContext, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeContext_PatientContext})
-var sMedicalScribeJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeJob, Members: &mMedicalScribeJob, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeJob})
-var sMedicalScribeJob_MedicalScribeJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeJobName", ID: &i_TranscriptionJobName, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeJob_MedicalScribeJobName})
-var sMedicalScribeJob_MedicalScribeJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeJobStatus", ID: &iMedicalScribeJobStatus, Members: &mMedicalScribeJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeJob_MedicalScribeJobStatus})
-var sMedicalScribeJob_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iMedicalScribeLanguageCode, Members: &mMedicalScribeLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeJob_LanguageCode})
-var sMedicalScribeJob_Media = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Media", ID: &iMedia, Members: &mMedia, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeJob_Media})
-var sMedicalScribeJob_MedicalScribeOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeOutput", ID: &iMedicalScribeOutput, Members: &mMedicalScribeOutput, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeJob_MedicalScribeOutput})
-var sMedicalScribeJob_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalScribeJob_StartTime})
-var sMedicalScribeJob_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalScribeJob_CreationTime})
-var sMedicalScribeJob_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalScribeJob_CompletionTime})
-var sMedicalScribeJob_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeJob_FailureReason})
-var sMedicalScribeJob_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iMedicalScribeSettings, Members: &mMedicalScribeSettings, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeJob_Settings})
-var sMedicalScribeJob_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeJob_DataAccessRoleArn})
-var sMedicalScribeJob_ChannelDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelDefinitions", ID: &i_MedicalScribeChannelDefinitions, Members: &m_MedicalScribeChannelDefinitions, Type: smithy.ShapeTypeList, Ext: &eMedicalScribeJob_ChannelDefinitions})
-var sMedicalScribeJob_MedicalScribeContextProvided = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeContextProvided", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalScribeJob_MedicalScribeContextProvided})
-var sMedicalScribeJob_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eMedicalScribeJob_Tags})
-var sMedicalScribeJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeJobStatus, Members: &mMedicalScribeJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeJobStatus})
-var sMedicalScribeJobStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeJobStatus_QUEUED})
-var sMedicalScribeJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeJobStatus_IN_PROGRESS})
-var sMedicalScribeJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeJobStatus_FAILED})
-var sMedicalScribeJobStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeJobStatus_COMPLETED})
-var s_MedicalScribeJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MedicalScribeJobSummaries, Members: &m_MedicalScribeJobSummaries, Type: smithy.ShapeTypeList, Ext: &e_MedicalScribeJobSummaries})
-var s_MedicalScribeJobSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMedicalScribeJobSummary, Members: &mMedicalScribeJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MedicalScribeJobSummaries_member})
-var sMedicalScribeJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeJobSummary, Members: &mMedicalScribeJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeJobSummary})
-var sMedicalScribeJobSummary_MedicalScribeJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeJobName", ID: &i_TranscriptionJobName, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeJobSummary_MedicalScribeJobName})
-var sMedicalScribeJobSummary_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalScribeJobSummary_CreationTime})
-var sMedicalScribeJobSummary_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalScribeJobSummary_StartTime})
-var sMedicalScribeJobSummary_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalScribeJobSummary_CompletionTime})
-var sMedicalScribeJobSummary_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iMedicalScribeLanguageCode, Members: &mMedicalScribeLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeJobSummary_LanguageCode})
-var sMedicalScribeJobSummary_MedicalScribeJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeJobStatus", ID: &iMedicalScribeJobStatus, Members: &mMedicalScribeJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeJobSummary_MedicalScribeJobStatus})
-var sMedicalScribeJobSummary_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeJobSummary_FailureReason})
-var sMedicalScribeLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeLanguageCode, Members: &mMedicalScribeLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeLanguageCode})
-var sMedicalScribeLanguageCode_EN_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeLanguageCode_EN_US})
-var sMedicalScribeNoteTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeNoteTemplate, Members: &mMedicalScribeNoteTemplate, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeNoteTemplate})
-var sMedicalScribeNoteTemplate_HISTORY_AND_PHYSICAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HISTORY_AND_PHYSICAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeNoteTemplate_HISTORY_AND_PHYSICAL})
-var sMedicalScribeNoteTemplate_GIRPP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIRPP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeNoteTemplate_GIRPP})
-var sMedicalScribeNoteTemplate_BIRP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BIRP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeNoteTemplate_BIRP})
-var sMedicalScribeNoteTemplate_SIRP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIRP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeNoteTemplate_SIRP})
-var sMedicalScribeNoteTemplate_DAP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeNoteTemplate_DAP})
-var sMedicalScribeNoteTemplate_BEHAVIORAL_SOAP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BEHAVIORAL_SOAP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeNoteTemplate_BEHAVIORAL_SOAP})
-var sMedicalScribeNoteTemplate_PHYSICAL_SOAP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHYSICAL_SOAP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeNoteTemplate_PHYSICAL_SOAP})
-var sMedicalScribeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeOutput, Members: &mMedicalScribeOutput, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeOutput})
-var sMedicalScribeOutput_TranscriptFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeOutput_TranscriptFileUri})
-var sMedicalScribeOutput_ClinicalDocumentUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClinicalDocumentUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeOutput_ClinicalDocumentUri})
-var sMedicalScribeParticipantRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeParticipantRole, Members: &mMedicalScribeParticipantRole, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeParticipantRole})
-var sMedicalScribeParticipantRole_PATIENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PATIENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeParticipantRole_PATIENT})
-var sMedicalScribeParticipantRole_CLINICIAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLINICIAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeParticipantRole_CLINICIAN})
-var sMedicalScribePatientContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribePatientContext, Members: &mMedicalScribePatientContext, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribePatientContext})
-var sMedicalScribePatientContext_Pronouns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pronouns", ID: &iPronouns, Members: &mPronouns, Traits: &t49, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribePatientContext_Pronouns})
-var sMedicalScribeSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalScribeSettings, Members: &mMedicalScribeSettings, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeSettings})
-var sMedicalScribeSettings_ShowSpeakerLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShowSpeakerLabels", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalScribeSettings_ShowSpeakerLabels})
-var sMedicalScribeSettings_MaxSpeakerLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxSpeakerLabels", ID: &i_MaxSpeakers, Type: smithy.ShapeTypeInteger, Ext: &eMedicalScribeSettings_MaxSpeakerLabels})
-var sMedicalScribeSettings_ChannelIdentification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelIdentification", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalScribeSettings_ChannelIdentification})
-var sMedicalScribeSettings_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeSettings_VocabularyName})
-var sMedicalScribeSettings_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Type: smithy.ShapeTypeString, Ext: &eMedicalScribeSettings_VocabularyFilterName})
-var sMedicalScribeSettings_VocabularyFilterMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterMethod", ID: &iVocabularyFilterMethod, Members: &mVocabularyFilterMethod, Type: smithy.ShapeTypeEnum, Ext: &eMedicalScribeSettings_VocabularyFilterMethod})
-var sMedicalScribeSettings_ClinicalNoteGenerationSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClinicalNoteGenerationSettings", ID: &iClinicalNoteGenerationSettings, Members: &mClinicalNoteGenerationSettings, Type: smithy.ShapeTypeStructure, Ext: &eMedicalScribeSettings_ClinicalNoteGenerationSettings})
-var sMedicalTranscript = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalTranscript, Members: &mMedicalTranscript, Type: smithy.ShapeTypeStructure, Ext: &eMedicalTranscript})
-var sMedicalTranscript_TranscriptFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eMedicalTranscript_TranscriptFileUri})
-var sMedicalTranscriptionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalTranscriptionJob, Members: &mMedicalTranscriptionJob, Type: smithy.ShapeTypeStructure, Ext: &eMedicalTranscriptionJob})
-var sMedicalTranscriptionJob_MedicalTranscriptionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalTranscriptionJobName", ID: &i_TranscriptionJobName, Type: smithy.ShapeTypeString, Ext: &eMedicalTranscriptionJob_MedicalTranscriptionJobName})
-var sMedicalTranscriptionJob_TranscriptionJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptionJobStatus", ID: &iTranscriptionJobStatus, Members: &mTranscriptionJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eMedicalTranscriptionJob_TranscriptionJobStatus})
-var sMedicalTranscriptionJob_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eMedicalTranscriptionJob_LanguageCode})
-var sMedicalTranscriptionJob_MediaSampleRateHertz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaSampleRateHertz", ID: &i_MedicalMediaSampleRateHertz, Type: smithy.ShapeTypeInteger, Ext: &eMedicalTranscriptionJob_MediaSampleRateHertz})
-var sMedicalTranscriptionJob_MediaFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaFormat", ID: &iMediaFormat, Members: &mMediaFormat, Type: smithy.ShapeTypeEnum, Ext: &eMedicalTranscriptionJob_MediaFormat})
-var sMedicalTranscriptionJob_Media = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Media", ID: &iMedia, Members: &mMedia, Type: smithy.ShapeTypeStructure, Ext: &eMedicalTranscriptionJob_Media})
-var sMedicalTranscriptionJob_Transcript = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transcript", ID: &iMedicalTranscript, Members: &mMedicalTranscript, Type: smithy.ShapeTypeStructure, Ext: &eMedicalTranscriptionJob_Transcript})
-var sMedicalTranscriptionJob_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalTranscriptionJob_StartTime})
-var sMedicalTranscriptionJob_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalTranscriptionJob_CreationTime})
-var sMedicalTranscriptionJob_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalTranscriptionJob_CompletionTime})
-var sMedicalTranscriptionJob_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eMedicalTranscriptionJob_FailureReason})
-var sMedicalTranscriptionJob_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iMedicalTranscriptionSetting, Members: &mMedicalTranscriptionSetting, Type: smithy.ShapeTypeStructure, Ext: &eMedicalTranscriptionJob_Settings})
-var sMedicalTranscriptionJob_ContentIdentificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentIdentificationType", ID: &iMedicalContentIdentificationType, Members: &mMedicalContentIdentificationType, Type: smithy.ShapeTypeEnum, Ext: &eMedicalTranscriptionJob_ContentIdentificationType})
-var sMedicalTranscriptionJob_Specialty = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Specialty", ID: &iSpecialty, Members: &mSpecialty, Type: smithy.ShapeTypeEnum, Ext: &eMedicalTranscriptionJob_Specialty})
-var sMedicalTranscriptionJob_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iType, Members: &mType, Type: smithy.ShapeTypeEnum, Ext: &eMedicalTranscriptionJob_Type})
-var sMedicalTranscriptionJob_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eMedicalTranscriptionJob_Tags})
-var s_MedicalTranscriptionJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MedicalTranscriptionJobSummaries, Members: &m_MedicalTranscriptionJobSummaries, Type: smithy.ShapeTypeList, Ext: &e_MedicalTranscriptionJobSummaries})
-var s_MedicalTranscriptionJobSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMedicalTranscriptionJobSummary, Members: &mMedicalTranscriptionJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MedicalTranscriptionJobSummaries_member})
-var sMedicalTranscriptionJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalTranscriptionJobSummary, Members: &mMedicalTranscriptionJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eMedicalTranscriptionJobSummary})
-var sMedicalTranscriptionJobSummary_MedicalTranscriptionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalTranscriptionJobName", ID: &i_TranscriptionJobName, Type: smithy.ShapeTypeString, Ext: &eMedicalTranscriptionJobSummary_MedicalTranscriptionJobName})
-var sMedicalTranscriptionJobSummary_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalTranscriptionJobSummary_CreationTime})
-var sMedicalTranscriptionJobSummary_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalTranscriptionJobSummary_StartTime})
-var sMedicalTranscriptionJobSummary_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eMedicalTranscriptionJobSummary_CompletionTime})
-var sMedicalTranscriptionJobSummary_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eMedicalTranscriptionJobSummary_LanguageCode})
-var sMedicalTranscriptionJobSummary_TranscriptionJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptionJobStatus", ID: &iTranscriptionJobStatus, Members: &mTranscriptionJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eMedicalTranscriptionJobSummary_TranscriptionJobStatus})
-var sMedicalTranscriptionJobSummary_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eMedicalTranscriptionJobSummary_FailureReason})
-var sMedicalTranscriptionJobSummary_OutputLocationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLocationType", ID: &iOutputLocationType, Members: &mOutputLocationType, Type: smithy.ShapeTypeEnum, Ext: &eMedicalTranscriptionJobSummary_OutputLocationType})
-var sMedicalTranscriptionJobSummary_Specialty = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Specialty", ID: &iSpecialty, Members: &mSpecialty, Type: smithy.ShapeTypeEnum, Ext: &eMedicalTranscriptionJobSummary_Specialty})
-var sMedicalTranscriptionJobSummary_ContentIdentificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentIdentificationType", ID: &iMedicalContentIdentificationType, Members: &mMedicalContentIdentificationType, Type: smithy.ShapeTypeEnum, Ext: &eMedicalTranscriptionJobSummary_ContentIdentificationType})
-var sMedicalTranscriptionJobSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iType, Members: &mType, Type: smithy.ShapeTypeEnum, Ext: &eMedicalTranscriptionJobSummary_Type})
-var sMedicalTranscriptionSetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMedicalTranscriptionSetting, Members: &mMedicalTranscriptionSetting, Type: smithy.ShapeTypeStructure, Ext: &eMedicalTranscriptionSetting})
-var sMedicalTranscriptionSetting_ShowSpeakerLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShowSpeakerLabels", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalTranscriptionSetting_ShowSpeakerLabels})
-var sMedicalTranscriptionSetting_MaxSpeakerLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxSpeakerLabels", ID: &i_MaxSpeakers, Type: smithy.ShapeTypeInteger, Ext: &eMedicalTranscriptionSetting_MaxSpeakerLabels})
-var sMedicalTranscriptionSetting_ChannelIdentification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelIdentification", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalTranscriptionSetting_ChannelIdentification})
-var sMedicalTranscriptionSetting_ShowAlternatives = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShowAlternatives", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eMedicalTranscriptionSetting_ShowAlternatives})
-var sMedicalTranscriptionSetting_MaxAlternatives = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxAlternatives", ID: &i_MaxAlternatives, Type: smithy.ShapeTypeInteger, Ext: &eMedicalTranscriptionSetting_MaxAlternatives})
-var sMedicalTranscriptionSetting_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eMedicalTranscriptionSetting_VocabularyName})
-var s_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &e_ModelName})
-var s_Models = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Models, Members: &m_Models, Type: smithy.ShapeTypeList, Ext: &e_Models})
-var s_Models_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLanguageModel, Members: &mLanguageModel, Type: smithy.ShapeTypeStructure, Ext: &e_Models_member})
-var sModelSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelSettings, Members: &mModelSettings, Type: smithy.ShapeTypeStructure, Ext: &eModelSettings})
-var sModelSettings_LanguageModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eModelSettings_LanguageModelName})
-var sModelStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelStatus, Members: &mModelStatus, Type: smithy.ShapeTypeEnum, Ext: &eModelStatus})
-var sModelStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelStatus_IN_PROGRESS})
-var sModelStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelStatus_FAILED})
-var sModelStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eModelStatus_COMPLETED})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var s_NonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString})
-var sNonTalkTimeFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNonTalkTimeFilter, Members: &mNonTalkTimeFilter, Type: smithy.ShapeTypeStructure, Ext: &eNonTalkTimeFilter})
-var sNonTalkTimeFilter_Threshold = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Threshold", ID: &i_TimestampMilliseconds, Type: smithy.ShapeTypeLong, Ext: &eNonTalkTimeFilter_Threshold})
-var sNonTalkTimeFilter_AbsoluteTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AbsoluteTimeRange", ID: &iAbsoluteTimeRange, Members: &mAbsoluteTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eNonTalkTimeFilter_AbsoluteTimeRange})
-var sNonTalkTimeFilter_RelativeTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelativeTimeRange", ID: &iRelativeTimeRange, Members: &mRelativeTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eNonTalkTimeFilter_RelativeTimeRange})
-var sNonTalkTimeFilter_Negate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Negate", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eNonTalkTimeFilter_Negate})
-var sNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotFoundException, Members: &mNotFoundException, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eNotFoundException})
-var sNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNotFoundException_Message})
-var s_NumberOfChannels = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberOfChannels, Type: smithy.ShapeTypeInteger, Ext: &e_NumberOfChannels})
-var s_NumberOfSpeakers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NumberOfSpeakers, Type: smithy.ShapeTypeInteger, Ext: &e_NumberOfSpeakers})
-var s_OutputBucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputBucketName, Type: smithy.ShapeTypeString, Ext: &e_OutputBucketName})
-var s_OutputKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputKey, Type: smithy.ShapeTypeString, Ext: &e_OutputKey})
-var sOutputLocationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputLocationType, Members: &mOutputLocationType, Type: smithy.ShapeTypeEnum, Ext: &eOutputLocationType})
-var sOutputLocationType_CUSTOMER_BUCKET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER_BUCKET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputLocationType_CUSTOMER_BUCKET})
-var sOutputLocationType_SERVICE_BUCKET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_BUCKET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputLocationType_SERVICE_BUCKET})
-var sParticipantRole = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iParticipantRole, Members: &mParticipantRole, Type: smithy.ShapeTypeEnum, Ext: &eParticipantRole})
-var sParticipantRole_AGENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AGENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParticipantRole_AGENT})
-var sParticipantRole_CUSTOMER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOMER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eParticipantRole_CUSTOMER})
-var s_Percentage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Percentage, Type: smithy.ShapeTypeInteger, Ext: &e_Percentage})
-var s_Phrase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Phrase, Type: smithy.ShapeTypeString, Ext: &e_Phrase})
-var s_Phrases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Phrases, Members: &m_Phrases, Type: smithy.ShapeTypeList, Ext: &e_Phrases})
-var s_Phrases_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Phrase, Type: smithy.ShapeTypeString, Ext: &e_Phrases_member})
-var sPiiEntityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPiiEntityType, Members: &mPiiEntityType, Type: smithy.ShapeTypeEnum, Ext: &ePiiEntityType})
-var sPiiEntityType_BANK_ACCOUNT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BANK_ACCOUNT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_BANK_ACCOUNT_NUMBER})
-var sPiiEntityType_BANK_ROUTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BANK_ROUTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_BANK_ROUTING})
-var sPiiEntityType_CREDIT_DEBIT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_DEBIT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_CREDIT_DEBIT_NUMBER})
-var sPiiEntityType_CREDIT_DEBIT_CVV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_DEBIT_CVV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_CREDIT_DEBIT_CVV})
-var sPiiEntityType_CREDIT_DEBIT_EXPIRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_DEBIT_EXPIRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_CREDIT_DEBIT_EXPIRY})
-var sPiiEntityType_PIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_PIN})
-var sPiiEntityType_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_EMAIL})
-var sPiiEntityType_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_ADDRESS})
-var sPiiEntityType_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_NAME})
-var sPiiEntityType_PHONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_PHONE})
-var sPiiEntityType_SSN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SSN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_SSN})
-var sPiiEntityType_DATE_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATE_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_DATE_TIME})
-var sPiiEntityType_PASSPORT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASSPORT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_PASSPORT_NUMBER})
-var sPiiEntityType_DRIVER_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRIVER_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_DRIVER_ID})
-var sPiiEntityType_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_URL})
-var sPiiEntityType_AGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_AGE})
-var sPiiEntityType_USERNAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USERNAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_USERNAME})
-var sPiiEntityType_PASSWORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASSWORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_PASSWORD})
-var sPiiEntityType_AWS_ACCESS_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_ACCESS_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_AWS_ACCESS_KEY})
-var sPiiEntityType_AWS_SECRET_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SECRET_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_AWS_SECRET_KEY})
-var sPiiEntityType_IP_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IP_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_IP_ADDRESS})
-var sPiiEntityType_MAC_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAC_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_MAC_ADDRESS})
-var sPiiEntityType_LICENSE_PLATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LICENSE_PLATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_LICENSE_PLATE})
-var sPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VEHICLE_IDENTIFICATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_VEHICLE_IDENTIFICATION_NUMBER})
-var sPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER})
-var sPiiEntityType_CA_HEALTH_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_HEALTH_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_CA_HEALTH_NUMBER})
-var sPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_SOCIAL_INSURANCE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_CA_SOCIAL_INSURANCE_NUMBER})
-var sPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNATIONAL_BANK_ACCOUNT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER})
-var sPiiEntityType_SWIFT_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SWIFT_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_SWIFT_CODE})
-var sPiiEntityType_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePiiEntityType_ALL})
-var s_PiiEntityTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PiiEntityTypes, Members: &m_PiiEntityTypes, Type: smithy.ShapeTypeList, Ext: &e_PiiEntityTypes})
-var s_PiiEntityTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPiiEntityType, Members: &mPiiEntityType, Type: smithy.ShapeTypeEnum, Ext: &e_PiiEntityTypes_member})
-var s_PrintableNonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrintableNonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_PrintableNonEmptyString})
-var sPronouns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPronouns, Members: &mPronouns, Traits: &t51, Type: smithy.ShapeTypeEnum, Ext: &ePronouns})
-var sPronouns_HE_HIM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HE_HIM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePronouns_HE_HIM})
-var sPronouns_SHE_HER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHE_HER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePronouns_SHE_HER})
-var sPronouns_THEY_THEM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THEY_THEM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePronouns_THEY_THEM})
-var sRedactionOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedactionOutput, Members: &mRedactionOutput, Type: smithy.ShapeTypeEnum, Ext: &eRedactionOutput})
-var sRedactionOutput_REDACTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REDACTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRedactionOutput_REDACTED})
-var sRedactionOutput_REDACTED_AND_UNREDACTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REDACTED_AND_UNREDACTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRedactionOutput_REDACTED_AND_UNREDACTED})
-var sRedactionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRedactionType, Members: &mRedactionType, Type: smithy.ShapeTypeEnum, Ext: &eRedactionType})
-var sRedactionType_PII = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PII", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRedactionType_PII})
-var sRelativeTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelativeTimeRange, Members: &mRelativeTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eRelativeTimeRange})
-var sRelativeTimeRange_StartPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartPercentage", ID: &i_Percentage, Type: smithy.ShapeTypeInteger, Ext: &eRelativeTimeRange_StartPercentage})
-var sRelativeTimeRange_EndPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndPercentage", ID: &i_Percentage, Type: smithy.ShapeTypeInteger, Ext: &eRelativeTimeRange_EndPercentage})
-var sRelativeTimeRange_First = smithy.NewStaticSchema(smithy.StaticSchema{Member: "First", ID: &i_Percentage, Type: smithy.ShapeTypeInteger, Ext: &eRelativeTimeRange_First})
-var sRelativeTimeRange_Last = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Last", ID: &i_Percentage, Type: smithy.ShapeTypeInteger, Ext: &eRelativeTimeRange_Last})
-var sRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeUnion, Ext: &eRule})
-var sRule_NonTalkTimeFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NonTalkTimeFilter", ID: &iNonTalkTimeFilter, Members: &mNonTalkTimeFilter, Type: smithy.ShapeTypeStructure, Ext: &eRule_NonTalkTimeFilter})
-var sRule_InterruptionFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InterruptionFilter", ID: &iInterruptionFilter, Members: &mInterruptionFilter, Type: smithy.ShapeTypeStructure, Ext: &eRule_InterruptionFilter})
-var sRule_TranscriptFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptFilter", ID: &iTranscriptFilter, Members: &mTranscriptFilter, Type: smithy.ShapeTypeStructure, Ext: &eRule_TranscriptFilter})
-var sRule_SentimentFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SentimentFilter", ID: &iSentimentFilter, Members: &mSentimentFilter, Type: smithy.ShapeTypeStructure, Ext: &eRule_SentimentFilter})
-var s_RuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuleList, Members: &m_RuleList, Type: smithy.ShapeTypeList, Ext: &e_RuleList})
-var s_RuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRule, Members: &mRule, Type: smithy.ShapeTypeUnion, Ext: &e_RuleList_member})
-var sSentimentFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSentimentFilter, Members: &mSentimentFilter, Type: smithy.ShapeTypeStructure, Ext: &eSentimentFilter})
-var sSentimentFilter_Sentiments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sentiments", ID: &i_SentimentValueList, Members: &m_SentimentValueList, Type: smithy.ShapeTypeList, Ext: &eSentimentFilter_Sentiments})
-var sSentimentFilter_AbsoluteTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AbsoluteTimeRange", ID: &iAbsoluteTimeRange, Members: &mAbsoluteTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eSentimentFilter_AbsoluteTimeRange})
-var sSentimentFilter_RelativeTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelativeTimeRange", ID: &iRelativeTimeRange, Members: &mRelativeTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eSentimentFilter_RelativeTimeRange})
-var sSentimentFilter_ParticipantRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParticipantRole", ID: &iParticipantRole, Members: &mParticipantRole, Type: smithy.ShapeTypeEnum, Ext: &eSentimentFilter_ParticipantRole})
-var sSentimentFilter_Negate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Negate", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSentimentFilter_Negate})
-var sSentimentValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSentimentValue, Members: &mSentimentValue, Type: smithy.ShapeTypeEnum, Ext: &eSentimentValue})
-var sSentimentValue_POSITIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POSITIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSentimentValue_POSITIVE})
-var sSentimentValue_NEGATIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEGATIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSentimentValue_NEGATIVE})
-var sSentimentValue_NEUTRAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEUTRAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSentimentValue_NEUTRAL})
-var sSentimentValue_MIXED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIXED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSentimentValue_MIXED})
-var s_SentimentValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SentimentValueList, Members: &m_SentimentValueList, Type: smithy.ShapeTypeList, Ext: &e_SentimentValueList})
-var s_SentimentValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSentimentValue, Members: &mSentimentValue, Type: smithy.ShapeTypeEnum, Ext: &e_SentimentValueList_member})
-var sSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSettings, Members: &mSettings, Type: smithy.ShapeTypeStructure, Ext: &eSettings})
-var sSettings_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eSettings_VocabularyName})
-var sSettings_ShowSpeakerLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShowSpeakerLabels", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSettings_ShowSpeakerLabels})
-var sSettings_MaxSpeakerLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxSpeakerLabels", ID: &i_MaxSpeakers, Type: smithy.ShapeTypeInteger, Ext: &eSettings_MaxSpeakerLabels})
-var sSettings_ChannelIdentification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelIdentification", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSettings_ChannelIdentification})
-var sSettings_ShowAlternatives = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShowAlternatives", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSettings_ShowAlternatives})
-var sSettings_MaxAlternatives = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxAlternatives", ID: &i_MaxAlternatives, Type: smithy.ShapeTypeInteger, Ext: &eSettings_MaxAlternatives})
-var sSettings_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Type: smithy.ShapeTypeString, Ext: &eSettings_VocabularyFilterName})
-var sSettings_VocabularyFilterMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterMethod", ID: &iVocabularyFilterMethod, Members: &mVocabularyFilterMethod, Type: smithy.ShapeTypeEnum, Ext: &eSettings_VocabularyFilterMethod})
-var sSpecialty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpecialty, Members: &mSpecialty, Type: smithy.ShapeTypeEnum, Ext: &eSpecialty})
-var sSpecialty_PRIMARYCARE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIMARYCARE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpecialty_PRIMARYCARE})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_StringTargetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringTargetList, Members: &m_StringTargetList, Type: smithy.ShapeTypeList, Ext: &e_StringTargetList})
-var s_StringTargetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_StringTargetList_member})
-var s_SubtitleFileUris = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubtitleFileUris, Members: &m_SubtitleFileUris, Type: smithy.ShapeTypeList, Ext: &e_SubtitleFileUris})
-var s_SubtitleFileUris_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &e_SubtitleFileUris_member})
-var sSubtitleFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubtitleFormat, Members: &mSubtitleFormat, Type: smithy.ShapeTypeEnum, Ext: &eSubtitleFormat})
-var sSubtitleFormat_VTT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VTT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubtitleFormat_VTT})
-var sSubtitleFormat_SRT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SRT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubtitleFormat_SRT})
-var s_SubtitleFormats = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubtitleFormats, Members: &m_SubtitleFormats, Type: smithy.ShapeTypeList, Ext: &e_SubtitleFormats})
-var s_SubtitleFormats_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubtitleFormat, Members: &mSubtitleFormat, Type: smithy.ShapeTypeEnum, Ext: &e_SubtitleFormats_member})
-var s_SubtitleOutputStartIndex = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubtitleOutputStartIndex, Type: smithy.ShapeTypeInteger, Ext: &e_SubtitleOutputStartIndex})
-var sSubtitles = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubtitles, Members: &mSubtitles, Type: smithy.ShapeTypeStructure, Ext: &eSubtitles})
-var sSubtitles_Formats = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Formats", ID: &i_SubtitleFormats, Members: &m_SubtitleFormats, Type: smithy.ShapeTypeList, Ext: &eSubtitles_Formats})
-var sSubtitles_OutputStartIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputStartIndex", ID: &i_SubtitleOutputStartIndex, Type: smithy.ShapeTypeInteger, Ext: &eSubtitles_OutputStartIndex})
-var sSubtitlesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubtitlesOutput, Members: &mSubtitlesOutput, Type: smithy.ShapeTypeStructure, Ext: &eSubtitlesOutput})
-var sSubtitlesOutput_Formats = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Formats", ID: &i_SubtitleFormats, Members: &m_SubtitleFormats, Type: smithy.ShapeTypeList, Ext: &eSubtitlesOutput_Formats})
-var sSubtitlesOutput_SubtitleFileUris = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubtitleFileUris", ID: &i_SubtitleFileUris, Members: &m_SubtitleFileUris, Type: smithy.ShapeTypeList, Ext: &eSubtitlesOutput_SubtitleFileUris})
-var sSubtitlesOutput_OutputStartIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputStartIndex", ID: &i_SubtitleOutputStartIndex, Type: smithy.ShapeTypeInteger, Ext: &eSubtitlesOutput_OutputStartIndex})
-var sSummarization = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSummarization, Members: &mSummarization, Type: smithy.ShapeTypeStructure, Ext: &eSummarization})
-var sSummarization_GenerateAbstractiveSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerateAbstractiveSummary", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSummarization_GenerateAbstractiveSummary})
-var sSyncItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSyncItem, Members: &mSyncItem, Type: smithy.ShapeTypeStructure, Ext: &eSyncItem})
-var sSyncItem_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_ItemId, Type: smithy.ShapeTypeInteger, Ext: &eSyncItem_Id})
-var sSyncItem_Content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Content", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSyncItem_Content})
-var sSyncItem_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eSyncItem_StartTime})
-var sSyncItem_EndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndTime", ID: &i_Double, Type: smithy.ShapeTypeDouble, Ext: &eSyncItem_EndTime})
-var sSyncItem_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iSyncLanguageCode, Members: &mSyncLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eSyncItem_LanguageCode})
-var sSyncItem_ChannelLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelLabel", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSyncItem_ChannelLabel})
-var sSyncItem_SpeakerLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeakerLabel", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eSyncItem_SpeakerLabel})
-var sSyncItem_VocabularyFilterMatch = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterMatch", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eSyncItem_VocabularyFilterMatch})
-var sSyncItem_Redactions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Redactions", ID: &i_SyncRedactionList, Members: &m_SyncRedactionList, Type: smithy.ShapeTypeList, Ext: &eSyncItem_Redactions})
-var s_SyncItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SyncItemList, Members: &m_SyncItemList, Type: smithy.ShapeTypeList, Ext: &e_SyncItemList})
-var s_SyncItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSyncItem, Members: &mSyncItem, Type: smithy.ShapeTypeStructure, Ext: &e_SyncItemList_member})
-var sSyncLanguage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSyncLanguage, Members: &mSyncLanguage, Type: smithy.ShapeTypeEnum, Ext: &eSyncLanguage})
-var sSyncLanguage_EN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguage_EN})
-var sSyncLanguage_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguage_ES})
-var sSyncLanguage_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguage_FR})
-var sSyncLanguage_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguage_IT})
-var sSyncLanguage_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguage_DE})
-var sSyncLanguage_JA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguage_JA})
-var sSyncLanguage_PT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguage_PT})
-var sSyncLanguage_KO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguage_KO})
-var sSyncLanguage_ZH_CN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_CN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguage_ZH_CN})
-var sSyncLanguage_ZH_TW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_TW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguage_ZH_TW})
-var sSyncLanguage_ZH_HK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_HK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguage_ZH_HK})
-var sSyncLanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSyncLanguageCode, Members: &mSyncLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eSyncLanguageCode})
-var sSyncLanguageCode_EN_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_EN_US})
-var sSyncLanguageCode_EN_AB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_AB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_EN_AB})
-var sSyncLanguageCode_EN_AU = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_AU", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_EN_AU})
-var sSyncLanguageCode_EN_GB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_GB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_EN_GB})
-var sSyncLanguageCode_EN_IE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_IE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_EN_IE})
-var sSyncLanguageCode_EN_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_EN_IN})
-var sSyncLanguageCode_EN_WL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_WL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_EN_WL})
-var sSyncLanguageCode_EN_ZA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_ZA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_EN_ZA})
-var sSyncLanguageCode_EN_NZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN_NZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_EN_NZ})
-var sSyncLanguageCode_ES_US = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_US", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_ES_US})
-var sSyncLanguageCode_ES_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_ES_ES})
-var sSyncLanguageCode_ES_MX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_MX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_ES_MX})
-var sSyncLanguageCode_FR_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR_FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_FR_FR})
-var sSyncLanguageCode_FR_CA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR_CA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_FR_CA})
-var sSyncLanguageCode_IT_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT_IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_IT_IT})
-var sSyncLanguageCode_DE_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE_DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_DE_DE})
-var sSyncLanguageCode_DE_CH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE_CH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_DE_CH})
-var sSyncLanguageCode_JA_JP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JA_JP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_JA_JP})
-var sSyncLanguageCode_PT_BR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT_BR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_PT_BR})
-var sSyncLanguageCode_PT_PT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT_PT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_PT_PT})
-var sSyncLanguageCode_ZH_CN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_CN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_ZH_CN})
-var sSyncLanguageCode_ZH_TW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_TW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_ZH_TW})
-var sSyncLanguageCode_ZH_HK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_HK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_ZH_HK})
-var sSyncLanguageCode_KO_KR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KO_KR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCode_KO_KR})
-var sSyncLanguageCodeItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSyncLanguageCodeItem, Members: &mSyncLanguageCodeItem, Type: smithy.ShapeTypeStructure, Ext: &eSyncLanguageCodeItem})
-var sSyncLanguageCodeItem_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iSyncLanguageCode, Members: &mSyncLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eSyncLanguageCodeItem_LanguageCode})
-var sSyncLanguageCodeItem_DurationInSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DurationInSeconds", ID: &i_DurationInSeconds, Type: smithy.ShapeTypeFloat, Ext: &eSyncLanguageCodeItem_DurationInSeconds})
-var s_SyncLanguageCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SyncLanguageCodeList, Members: &m_SyncLanguageCodeList, Type: smithy.ShapeTypeList, Ext: &e_SyncLanguageCodeList})
-var s_SyncLanguageCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSyncLanguageCodeItem, Members: &mSyncLanguageCodeItem, Type: smithy.ShapeTypeStructure, Ext: &e_SyncLanguageCodeList_member})
-var s_SyncLanguageOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SyncLanguageOptions, Members: &m_SyncLanguageOptions, Type: smithy.ShapeTypeList, Ext: &e_SyncLanguageOptions})
-var s_SyncLanguageOptions_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSyncLanguage, Members: &mSyncLanguage, Type: smithy.ShapeTypeEnum, Ext: &e_SyncLanguageOptions_member})
-var sSyncMedia = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSyncMedia, Members: &mSyncMedia, Type: smithy.ShapeTypeUnion, Ext: &eSyncMedia})
-var sSyncMedia_MediaBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaBytes", ID: &i_MediaBytesBlob, Type: smithy.ShapeTypeBlob, Ext: &eSyncMedia_MediaBytes})
-var sSyncMedia_MediaFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eSyncMedia_MediaFileUri})
-var sSyncOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSyncOutputConfiguration, Members: &mSyncOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSyncOutputConfiguration})
-var sSyncOutputConfiguration_OutputMediaFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputMediaFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eSyncOutputConfiguration_OutputMediaFileUri})
-var sSyncRedaction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSyncRedaction, Members: &mSyncRedaction, Type: smithy.ShapeTypeStructure, Ext: &eSyncRedaction})
-var sSyncRedaction_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iPiiEntityType, Members: &mPiiEntityType, Type: smithy.ShapeTypeEnum, Ext: &eSyncRedaction_Type})
-var s_SyncRedactionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SyncRedactionList, Members: &m_SyncRedactionList, Type: smithy.ShapeTypeList, Ext: &e_SyncRedactionList})
-var s_SyncRedactionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSyncRedaction, Members: &mSyncRedaction, Type: smithy.ShapeTypeStructure, Ext: &e_SyncRedactionList_member})
-var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
-var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
-var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
-var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var s_TimestampMilliseconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimestampMilliseconds, Type: smithy.ShapeTypeLong, Ext: &e_TimestampMilliseconds})
-var s_ToxicityCategories = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ToxicityCategories, Members: &m_ToxicityCategories, Type: smithy.ShapeTypeList, Ext: &e_ToxicityCategories})
-var s_ToxicityCategories_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iToxicityCategory, Members: &mToxicityCategory, Type: smithy.ShapeTypeEnum, Ext: &e_ToxicityCategories_member})
-var sToxicityCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToxicityCategory, Members: &mToxicityCategory, Type: smithy.ShapeTypeEnum, Ext: &eToxicityCategory})
-var sToxicityCategory_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eToxicityCategory_ALL})
-var s_ToxicityDetection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ToxicityDetection, Members: &m_ToxicityDetection, Type: smithy.ShapeTypeList, Ext: &e_ToxicityDetection})
-var s_ToxicityDetection_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iToxicityDetectionSettings, Members: &mToxicityDetectionSettings, Type: smithy.ShapeTypeStructure, Ext: &e_ToxicityDetection_member})
-var sToxicityDetectionSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iToxicityDetectionSettings, Members: &mToxicityDetectionSettings, Type: smithy.ShapeTypeStructure, Ext: &eToxicityDetectionSettings})
-var sToxicityDetectionSettings_ToxicityCategories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToxicityCategories", ID: &i_ToxicityCategories, Members: &m_ToxicityCategories, Type: smithy.ShapeTypeList, Ext: &eToxicityDetectionSettings_ToxicityCategories})
-var s_TranscribeArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TranscribeArn, Type: smithy.ShapeTypeString, Ext: &e_TranscribeArn})
-var sTranscribeAudioMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscribeAudioMetadata, Members: &mTranscribeAudioMetadata, Type: smithy.ShapeTypeStructure, Ext: &eTranscribeAudioMetadata})
-var sTranscribeAudioMetadata_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iSyncLanguageCode, Members: &mSyncLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eTranscribeAudioMetadata_LanguageCode})
-var sTranscribeAudioMetadata_LanguageCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCodes", ID: &i_SyncLanguageCodeList, Members: &m_SyncLanguageCodeList, Type: smithy.ShapeTypeList, Ext: &eTranscribeAudioMetadata_LanguageCodes})
-var sTranscribeAudioMetadata_MediaFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaFormat", ID: &iMediaFormat, Members: &mMediaFormat, Type: smithy.ShapeTypeEnum, Ext: &eTranscribeAudioMetadata_MediaFormat})
-var sTranscribeAudioMetadata_MediaSampleRateHertz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaSampleRateHertz", ID: &i_MediaSampleRateHertz, Type: smithy.ShapeTypeInteger, Ext: &eTranscribeAudioMetadata_MediaSampleRateHertz})
-var sTranscribeAudioMetadata_SpeakersCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpeakersCount", ID: &i_NumberOfSpeakers, Type: smithy.ShapeTypeInteger, Ext: &eTranscribeAudioMetadata_SpeakersCount})
-var sTranscribeAudioMetadata_NumberOfChannels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NumberOfChannels", ID: &i_NumberOfChannels, Type: smithy.ShapeTypeInteger, Ext: &eTranscribeAudioMetadata_NumberOfChannels})
-var sTranscribeAudioResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscribeAudioResults, Members: &mTranscribeAudioResults, Type: smithy.ShapeTypeStructure, Ext: &eTranscribeAudioResults})
-var sTranscribeAudioResults_Transcript = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transcript", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eTranscribeAudioResults_Transcript})
-var sTranscribeAudioResults_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_SyncItemList, Members: &m_SyncItemList, Type: smithy.ShapeTypeList, Ext: &eTranscribeAudioResults_Items})
-var sTranscript = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscript, Members: &mTranscript, Type: smithy.ShapeTypeStructure, Ext: &eTranscript})
-var sTranscript_TranscriptFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eTranscript_TranscriptFileUri})
-var sTranscript_RedactedTranscriptFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedactedTranscriptFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eTranscript_RedactedTranscriptFileUri})
-var sTranscriptFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscriptFilter, Members: &mTranscriptFilter, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptFilter})
-var sTranscriptFilter_TranscriptFilterType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptFilterType", ID: &iTranscriptFilterType, Members: &mTranscriptFilterType, Type: smithy.ShapeTypeEnum, Ext: &eTranscriptFilter_TranscriptFilterType})
-var sTranscriptFilter_AbsoluteTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AbsoluteTimeRange", ID: &iAbsoluteTimeRange, Members: &mAbsoluteTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptFilter_AbsoluteTimeRange})
-var sTranscriptFilter_RelativeTimeRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RelativeTimeRange", ID: &iRelativeTimeRange, Members: &mRelativeTimeRange, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptFilter_RelativeTimeRange})
-var sTranscriptFilter_ParticipantRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ParticipantRole", ID: &iParticipantRole, Members: &mParticipantRole, Type: smithy.ShapeTypeEnum, Ext: &eTranscriptFilter_ParticipantRole})
-var sTranscriptFilter_Negate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Negate", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTranscriptFilter_Negate})
-var sTranscriptFilter_Targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Targets", ID: &i_StringTargetList, Members: &m_StringTargetList, Type: smithy.ShapeTypeList, Ext: &eTranscriptFilter_Targets})
-var sTranscriptFilterType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscriptFilterType, Members: &mTranscriptFilterType, Type: smithy.ShapeTypeEnum, Ext: &eTranscriptFilterType})
-var sTranscriptFilterType_EXACT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXACT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptFilterType_EXACT})
-var sTranscriptionJob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscriptionJob, Members: &mTranscriptionJob, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJob})
-var sTranscriptionJob_TranscriptionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptionJobName", ID: &i_TranscriptionJobName, Type: smithy.ShapeTypeString, Ext: &eTranscriptionJob_TranscriptionJobName})
-var sTranscriptionJob_TranscriptionJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptionJobStatus", ID: &iTranscriptionJobStatus, Members: &mTranscriptionJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eTranscriptionJob_TranscriptionJobStatus})
-var sTranscriptionJob_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eTranscriptionJob_LanguageCode})
-var sTranscriptionJob_MediaSampleRateHertz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaSampleRateHertz", ID: &i_MediaSampleRateHertz, Type: smithy.ShapeTypeInteger, Ext: &eTranscriptionJob_MediaSampleRateHertz})
-var sTranscriptionJob_MediaFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaFormat", ID: &iMediaFormat, Members: &mMediaFormat, Type: smithy.ShapeTypeEnum, Ext: &eTranscriptionJob_MediaFormat})
-var sTranscriptionJob_Media = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Media", ID: &iMedia, Members: &mMedia, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJob_Media})
-var sTranscriptionJob_Transcript = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Transcript", ID: &iTranscript, Members: &mTranscript, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJob_Transcript})
-var sTranscriptionJob_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTranscriptionJob_StartTime})
-var sTranscriptionJob_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTranscriptionJob_CreationTime})
-var sTranscriptionJob_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTranscriptionJob_CompletionTime})
-var sTranscriptionJob_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eTranscriptionJob_FailureReason})
-var sTranscriptionJob_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iSettings, Members: &mSettings, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJob_Settings})
-var sTranscriptionJob_ModelSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelSettings", ID: &iModelSettings, Members: &mModelSettings, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJob_ModelSettings})
-var sTranscriptionJob_JobExecutionSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobExecutionSettings", ID: &iJobExecutionSettings, Members: &mJobExecutionSettings, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJob_JobExecutionSettings})
-var sTranscriptionJob_ContentRedaction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentRedaction", ID: &iContentRedaction, Members: &mContentRedaction, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJob_ContentRedaction})
-var sTranscriptionJob_IdentifyLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentifyLanguage", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTranscriptionJob_IdentifyLanguage})
-var sTranscriptionJob_IdentifyMultipleLanguages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentifyMultipleLanguages", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTranscriptionJob_IdentifyMultipleLanguages})
-var sTranscriptionJob_LanguageOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageOptions", ID: &i_LanguageOptions, Members: &m_LanguageOptions, Type: smithy.ShapeTypeList, Ext: &eTranscriptionJob_LanguageOptions})
-var sTranscriptionJob_IdentifiedLanguageScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentifiedLanguageScore", ID: &i_IdentifiedLanguageScore, Type: smithy.ShapeTypeFloat, Ext: &eTranscriptionJob_IdentifiedLanguageScore})
-var sTranscriptionJob_LanguageCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCodes", ID: &i_LanguageCodeList, Members: &m_LanguageCodeList, Type: smithy.ShapeTypeList, Ext: &eTranscriptionJob_LanguageCodes})
-var sTranscriptionJob_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTranscriptionJob_Tags})
-var sTranscriptionJob_Subtitles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subtitles", ID: &iSubtitlesOutput, Members: &mSubtitlesOutput, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJob_Subtitles})
-var sTranscriptionJob_LanguageIdSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageIdSettings", ID: &i_LanguageIdSettingsMap, Members: &m_LanguageIdSettingsMap, Type: smithy.ShapeTypeMap, Ext: &eTranscriptionJob_LanguageIdSettings})
-var sTranscriptionJob_ToxicityDetection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToxicityDetection", ID: &i_ToxicityDetection, Members: &m_ToxicityDetection, Type: smithy.ShapeTypeList, Ext: &eTranscriptionJob_ToxicityDetection})
-var s_TranscriptionJobName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TranscriptionJobName, Type: smithy.ShapeTypeString, Ext: &e_TranscriptionJobName})
-var sTranscriptionJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscriptionJobStatus, Members: &mTranscriptionJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eTranscriptionJobStatus})
-var sTranscriptionJobStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJobStatus_QUEUED})
-var sTranscriptionJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJobStatus_IN_PROGRESS})
-var sTranscriptionJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJobStatus_FAILED})
-var sTranscriptionJobStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJobStatus_COMPLETED})
-var s_TranscriptionJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TranscriptionJobSummaries, Members: &m_TranscriptionJobSummaries, Type: smithy.ShapeTypeList, Ext: &e_TranscriptionJobSummaries})
-var s_TranscriptionJobSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTranscriptionJobSummary, Members: &mTranscriptionJobSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TranscriptionJobSummaries_member})
-var sTranscriptionJobSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscriptionJobSummary, Members: &mTranscriptionJobSummary, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJobSummary})
-var sTranscriptionJobSummary_TranscriptionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptionJobName", ID: &i_TranscriptionJobName, Type: smithy.ShapeTypeString, Ext: &eTranscriptionJobSummary_TranscriptionJobName})
-var sTranscriptionJobSummary_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTranscriptionJobSummary_CreationTime})
-var sTranscriptionJobSummary_StartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTranscriptionJobSummary_StartTime})
-var sTranscriptionJobSummary_CompletionTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eTranscriptionJobSummary_CompletionTime})
-var sTranscriptionJobSummary_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eTranscriptionJobSummary_LanguageCode})
-var sTranscriptionJobSummary_TranscriptionJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptionJobStatus", ID: &iTranscriptionJobStatus, Members: &mTranscriptionJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eTranscriptionJobSummary_TranscriptionJobStatus})
-var sTranscriptionJobSummary_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eTranscriptionJobSummary_FailureReason})
-var sTranscriptionJobSummary_OutputLocationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLocationType", ID: &iOutputLocationType, Members: &mOutputLocationType, Type: smithy.ShapeTypeEnum, Ext: &eTranscriptionJobSummary_OutputLocationType})
-var sTranscriptionJobSummary_ContentRedaction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentRedaction", ID: &iContentRedaction, Members: &mContentRedaction, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJobSummary_ContentRedaction})
-var sTranscriptionJobSummary_ModelSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelSettings", ID: &iModelSettings, Members: &mModelSettings, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptionJobSummary_ModelSettings})
-var sTranscriptionJobSummary_IdentifyLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentifyLanguage", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTranscriptionJobSummary_IdentifyLanguage})
-var sTranscriptionJobSummary_IdentifyMultipleLanguages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentifyMultipleLanguages", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTranscriptionJobSummary_IdentifyMultipleLanguages})
-var sTranscriptionJobSummary_IdentifiedLanguageScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentifiedLanguageScore", ID: &i_IdentifiedLanguageScore, Type: smithy.ShapeTypeFloat, Ext: &eTranscriptionJobSummary_IdentifiedLanguageScore})
-var sTranscriptionJobSummary_LanguageCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCodes", ID: &i_LanguageCodeList, Members: &m_LanguageCodeList, Type: smithy.ShapeTypeList, Ext: &eTranscriptionJobSummary_LanguageCodes})
-var sTranscriptionJobSummary_ToxicityDetection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToxicityDetection", ID: &i_ToxicityDetection, Members: &m_ToxicityDetection, Type: smithy.ShapeTypeList, Ext: &eTranscriptionJobSummary_ToxicityDetection})
-var sTranscriptResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscriptResponse, Members: &mTranscriptResponse, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptResponse})
-var sTranscriptResponse_Metadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Metadata", ID: &iTranscribeAudioMetadata, Members: &mTranscribeAudioMetadata, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptResponse_Metadata})
-var sTranscriptResponse_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &iTranscribeAudioResults, Members: &mTranscribeAudioResults, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptResponse_Results})
-var sTranscriptResponse_RedactedResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedactedResults", ID: &iTranscribeAudioResults, Members: &mTranscribeAudioResults, Type: smithy.ShapeTypeStructure, Ext: &eTranscriptResponse_RedactedResults})
-var sType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iType, Members: &mType, Type: smithy.ShapeTypeEnum, Ext: &eType})
-var sType_CONVERSATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONVERSATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eType_CONVERSATION})
-var sType_DICTATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DICTATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eType_DICTATION})
-var s_Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &e_Uri})
-var s_Vocabularies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Vocabularies, Members: &m_Vocabularies, Type: smithy.ShapeTypeList, Ext: &e_Vocabularies})
-var s_Vocabularies_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVocabularyInfo, Members: &mVocabularyInfo, Type: smithy.ShapeTypeStructure, Ext: &e_Vocabularies_member})
-var sVocabularyFilterEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVocabularyFilterEntry, Members: &mVocabularyFilterEntry, Type: smithy.ShapeTypeStructure, Ext: &eVocabularyFilterEntry})
-var sVocabularyFilterEntry_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &iSyncLanguage, Members: &mSyncLanguage, Type: smithy.ShapeTypeEnum, Ext: &eVocabularyFilterEntry_Language})
-var sVocabularyFilterEntry_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Type: smithy.ShapeTypeString, Ext: &eVocabularyFilterEntry_VocabularyFilterName})
-var sVocabularyFilterEntry_Words = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Words", ID: &i_Words, Members: &m_Words, Type: smithy.ShapeTypeList, Ext: &eVocabularyFilterEntry_Words})
-var s_VocabularyFilterEntryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VocabularyFilterEntryList, Members: &m_VocabularyFilterEntryList, Type: smithy.ShapeTypeList, Ext: &e_VocabularyFilterEntryList})
-var s_VocabularyFilterEntryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVocabularyFilterEntry, Members: &mVocabularyFilterEntry, Type: smithy.ShapeTypeStructure, Ext: &e_VocabularyFilterEntryList_member})
-var sVocabularyFilterInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVocabularyFilterInfo, Members: &mVocabularyFilterInfo, Type: smithy.ShapeTypeStructure, Ext: &eVocabularyFilterInfo})
-var sVocabularyFilterInfo_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Type: smithy.ShapeTypeString, Ext: &eVocabularyFilterInfo_VocabularyFilterName})
-var sVocabularyFilterInfo_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eVocabularyFilterInfo_LanguageCode})
-var sVocabularyFilterInfo_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eVocabularyFilterInfo_LastModifiedTime})
-var sVocabularyFilterMethod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVocabularyFilterMethod, Members: &mVocabularyFilterMethod, Type: smithy.ShapeTypeEnum, Ext: &eVocabularyFilterMethod})
-var sVocabularyFilterMethod_REMOVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVocabularyFilterMethod_REMOVE})
-var sVocabularyFilterMethod_MASK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MASK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVocabularyFilterMethod_MASK})
-var sVocabularyFilterMethod_TAG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TAG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVocabularyFilterMethod_TAG})
-var s_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VocabularyFilterName, Type: smithy.ShapeTypeString, Ext: &e_VocabularyFilterName})
-var s_VocabularyFilters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VocabularyFilters, Members: &m_VocabularyFilters, Type: smithy.ShapeTypeList, Ext: &e_VocabularyFilters})
-var s_VocabularyFilters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVocabularyFilterInfo, Members: &mVocabularyFilterInfo, Type: smithy.ShapeTypeStructure, Ext: &e_VocabularyFilters_member})
-var sVocabularyFilterSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVocabularyFilterSettings, Members: &mVocabularyFilterSettings, Type: smithy.ShapeTypeStructure, Ext: &eVocabularyFilterSettings})
-var sVocabularyFilterSettings_VocabularyFilterMethod = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterMethod", ID: &iVocabularyFilterMethod, Members: &mVocabularyFilterMethod, Type: smithy.ShapeTypeEnum, Ext: &eVocabularyFilterSettings_VocabularyFilterMethod})
-var sVocabularyFilterSettings_Filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filters", ID: &i_VocabularyFilterEntryList, Members: &m_VocabularyFilterEntryList, Type: smithy.ShapeTypeList, Ext: &eVocabularyFilterSettings_Filters})
-var sVocabularyInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVocabularyInfo, Members: &mVocabularyInfo, Type: smithy.ShapeTypeStructure, Ext: &eVocabularyInfo})
-var sVocabularyInfo_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eVocabularyInfo_VocabularyName})
-var sVocabularyInfo_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eVocabularyInfo_LanguageCode})
-var sVocabularyInfo_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eVocabularyInfo_LastModifiedTime})
-var sVocabularyInfo_VocabularyState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyState", ID: &iVocabularyState, Members: &mVocabularyState, Type: smithy.ShapeTypeEnum, Ext: &eVocabularyInfo_VocabularyState})
-var s_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &e_VocabularyName})
-var sVocabularyPhrase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVocabularyPhrase, Members: &mVocabularyPhrase, Type: smithy.ShapeTypeStructure, Ext: &eVocabularyPhrase})
-var sVocabularyPhrase_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_VocabularyText, Type: smithy.ShapeTypeString, Ext: &eVocabularyPhrase_Text})
-var sVocabularyPhrase_DisplayAs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayAs", ID: &i_VocabularyText, Type: smithy.ShapeTypeString, Ext: &eVocabularyPhrase_DisplayAs})
-var s_VocabularyPhraseList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VocabularyPhraseList, Members: &m_VocabularyPhraseList, Type: smithy.ShapeTypeList, Ext: &e_VocabularyPhraseList})
-var s_VocabularyPhraseList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVocabularyPhrase, Members: &mVocabularyPhrase, Type: smithy.ShapeTypeStructure, Ext: &e_VocabularyPhraseList_member})
-var sVocabularySettingsEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVocabularySettingsEntry, Members: &mVocabularySettingsEntry, Type: smithy.ShapeTypeStructure, Ext: &eVocabularySettingsEntry})
-var sVocabularySettingsEntry_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &iSyncLanguage, Members: &mSyncLanguage, Type: smithy.ShapeTypeEnum, Ext: &eVocabularySettingsEntry_Language})
-var sVocabularySettingsEntry_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eVocabularySettingsEntry_VocabularyName})
-var sVocabularySettingsEntry_Phrases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Phrases", ID: &i_VocabularyPhraseList, Members: &m_VocabularyPhraseList, Type: smithy.ShapeTypeList, Ext: &eVocabularySettingsEntry_Phrases})
-var s_VocabularySettingsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VocabularySettingsList, Members: &m_VocabularySettingsList, Type: smithy.ShapeTypeList, Ext: &e_VocabularySettingsList})
-var s_VocabularySettingsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVocabularySettingsEntry, Members: &mVocabularySettingsEntry, Type: smithy.ShapeTypeStructure, Ext: &e_VocabularySettingsList_member})
-var sVocabularyState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVocabularyState, Members: &mVocabularyState, Type: smithy.ShapeTypeEnum, Ext: &eVocabularyState})
-var sVocabularyState_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVocabularyState_PENDING})
-var sVocabularyState_READY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "READY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVocabularyState_READY})
-var sVocabularyState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVocabularyState_FAILED})
-var s_VocabularyText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VocabularyText, Type: smithy.ShapeTypeString, Ext: &e_VocabularyText})
-var s_Word = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Word, Type: smithy.ShapeTypeString, Ext: &e_Word})
-var s_Words = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Words, Members: &m_Words, Type: smithy.ShapeTypeList, Ext: &e_Words})
-var s_Words_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Word, Type: smithy.ShapeTypeString, Ext: &e_Words_member})
-var sCreateCallAnalyticsCategoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCallAnalyticsCategoryRequest, Members: &mCreateCallAnalyticsCategoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCallAnalyticsCategoryRequest})
-var sCreateCallAnalyticsCategoryRequest_CategoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CategoryName", ID: &i_CategoryName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateCallAnalyticsCategoryRequest_CategoryName})
-var sCreateCallAnalyticsCategoryRequest_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_RuleList, Members: &m_RuleList, Type: smithy.ShapeTypeList, Ext: &eCreateCallAnalyticsCategoryRequest_Rules})
-var sCreateCallAnalyticsCategoryRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateCallAnalyticsCategoryRequest_Tags})
-var sCreateCallAnalyticsCategoryRequest_InputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputType", ID: &iInputType, Members: &mInputType, Type: smithy.ShapeTypeEnum, Ext: &eCreateCallAnalyticsCategoryRequest_InputType})
-var sCreateCallAnalyticsCategoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCallAnalyticsCategoryResponse, Members: &mCreateCallAnalyticsCategoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCallAnalyticsCategoryResponse})
-var sCreateCallAnalyticsCategoryResponse_CategoryProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CategoryProperties", ID: &iCategoryProperties, Members: &mCategoryProperties, Type: smithy.ShapeTypeStructure, Ext: &eCreateCallAnalyticsCategoryResponse_CategoryProperties})
-var sCreateLanguageModelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLanguageModelRequest, Members: &mCreateLanguageModelRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLanguageModelRequest})
-var sCreateLanguageModelRequest_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iCLMLanguageCode, Members: &mCLMLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCreateLanguageModelRequest_LanguageCode})
-var sCreateLanguageModelRequest_BaseModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BaseModelName", ID: &iBaseModelName, Members: &mBaseModelName, Type: smithy.ShapeTypeEnum, Ext: &eCreateLanguageModelRequest_BaseModelName})
-var sCreateLanguageModelRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateLanguageModelRequest_ModelName})
-var sCreateLanguageModelRequest_InputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataConfig", ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLanguageModelRequest_InputDataConfig})
-var sCreateLanguageModelRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateLanguageModelRequest_EncryptionConfiguration})
-var sCreateLanguageModelRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateLanguageModelRequest_Tags})
-var sCreateLanguageModelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLanguageModelResponse, Members: &mCreateLanguageModelResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLanguageModelResponse})
-var sCreateLanguageModelResponse_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iCLMLanguageCode, Members: &mCLMLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCreateLanguageModelResponse_LanguageCode})
-var sCreateLanguageModelResponse_BaseModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BaseModelName", ID: &iBaseModelName, Members: &mBaseModelName, Type: smithy.ShapeTypeEnum, Ext: &eCreateLanguageModelResponse_BaseModelName})
-var sCreateLanguageModelResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eCreateLanguageModelResponse_ModelName})
-var sCreateLanguageModelResponse_InputDataConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputDataConfig", ID: &iInputDataConfig, Members: &mInputDataConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateLanguageModelResponse_InputDataConfig})
-var sCreateLanguageModelResponse_ModelStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelStatus", ID: &iModelStatus, Members: &mModelStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateLanguageModelResponse_ModelStatus})
-var sCreateMedicalVocabularyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMedicalVocabularyRequest, Members: &mCreateMedicalVocabularyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateMedicalVocabularyRequest})
-var sCreateMedicalVocabularyRequest_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateMedicalVocabularyRequest_VocabularyName})
-var sCreateMedicalVocabularyRequest_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCreateMedicalVocabularyRequest_LanguageCode})
-var sCreateMedicalVocabularyRequest_VocabularyFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eCreateMedicalVocabularyRequest_VocabularyFileUri})
-var sCreateMedicalVocabularyRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateMedicalVocabularyRequest_Tags})
-var sCreateMedicalVocabularyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMedicalVocabularyResponse, Members: &mCreateMedicalVocabularyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateMedicalVocabularyResponse})
-var sCreateMedicalVocabularyResponse_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eCreateMedicalVocabularyResponse_VocabularyName})
-var sCreateMedicalVocabularyResponse_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCreateMedicalVocabularyResponse_LanguageCode})
-var sCreateMedicalVocabularyResponse_VocabularyState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyState", ID: &iVocabularyState, Members: &mVocabularyState, Type: smithy.ShapeTypeEnum, Ext: &eCreateMedicalVocabularyResponse_VocabularyState})
-var sCreateMedicalVocabularyResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateMedicalVocabularyResponse_LastModifiedTime})
-var sCreateMedicalVocabularyResponse_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eCreateMedicalVocabularyResponse_FailureReason})
-var sCreateVocabularyFilterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVocabularyFilterRequest, Members: &mCreateVocabularyFilterRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateVocabularyFilterRequest})
-var sCreateVocabularyFilterRequest_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateVocabularyFilterRequest_VocabularyFilterName})
-var sCreateVocabularyFilterRequest_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCreateVocabularyFilterRequest_LanguageCode})
-var sCreateVocabularyFilterRequest_Words = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Words", ID: &i_Words, Members: &m_Words, Type: smithy.ShapeTypeList, Ext: &eCreateVocabularyFilterRequest_Words})
-var sCreateVocabularyFilterRequest_VocabularyFilterFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eCreateVocabularyFilterRequest_VocabularyFilterFileUri})
-var sCreateVocabularyFilterRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateVocabularyFilterRequest_Tags})
-var sCreateVocabularyFilterRequest_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateVocabularyFilterRequest_DataAccessRoleArn})
-var sCreateVocabularyFilterRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateVocabularyFilterRequest_EncryptionConfiguration})
-var sCreateVocabularyFilterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVocabularyFilterResponse, Members: &mCreateVocabularyFilterResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateVocabularyFilterResponse})
-var sCreateVocabularyFilterResponse_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Type: smithy.ShapeTypeString, Ext: &eCreateVocabularyFilterResponse_VocabularyFilterName})
-var sCreateVocabularyFilterResponse_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCreateVocabularyFilterResponse_LanguageCode})
-var sCreateVocabularyFilterResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateVocabularyFilterResponse_LastModifiedTime})
-var sCreateVocabularyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVocabularyRequest, Members: &mCreateVocabularyRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateVocabularyRequest})
-var sCreateVocabularyRequest_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eCreateVocabularyRequest_VocabularyName})
-var sCreateVocabularyRequest_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCreateVocabularyRequest_LanguageCode})
-var sCreateVocabularyRequest_Phrases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Phrases", ID: &i_Phrases, Members: &m_Phrases, Type: smithy.ShapeTypeList, Ext: &eCreateVocabularyRequest_Phrases})
-var sCreateVocabularyRequest_VocabularyFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eCreateVocabularyRequest_VocabularyFileUri})
-var sCreateVocabularyRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateVocabularyRequest_Tags})
-var sCreateVocabularyRequest_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateVocabularyRequest_DataAccessRoleArn})
-var sCreateVocabularyRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateVocabularyRequest_EncryptionConfiguration})
-var sCreateVocabularyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateVocabularyResponse, Members: &mCreateVocabularyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateVocabularyResponse})
-var sCreateVocabularyResponse_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eCreateVocabularyResponse_VocabularyName})
-var sCreateVocabularyResponse_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eCreateVocabularyResponse_LanguageCode})
-var sCreateVocabularyResponse_VocabularyState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyState", ID: &iVocabularyState, Members: &mVocabularyState, Type: smithy.ShapeTypeEnum, Ext: &eCreateVocabularyResponse_VocabularyState})
-var sCreateVocabularyResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateVocabularyResponse_LastModifiedTime})
-var sCreateVocabularyResponse_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eCreateVocabularyResponse_FailureReason})
-var sDeleteCallAnalyticsCategoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCallAnalyticsCategoryRequest, Members: &mDeleteCallAnalyticsCategoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCallAnalyticsCategoryRequest})
-var sDeleteCallAnalyticsCategoryRequest_CategoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CategoryName", ID: &i_CategoryName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteCallAnalyticsCategoryRequest_CategoryName})
-var sDeleteCallAnalyticsCategoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCallAnalyticsCategoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCallAnalyticsCategoryResponse})
-var sDeleteCallAnalyticsJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCallAnalyticsJobRequest, Members: &mDeleteCallAnalyticsJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCallAnalyticsJobRequest})
-var sDeleteCallAnalyticsJobRequest_CallAnalyticsJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallAnalyticsJobName", ID: &i_CallAnalyticsJobName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteCallAnalyticsJobRequest_CallAnalyticsJobName})
-var sDeleteCallAnalyticsJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCallAnalyticsJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCallAnalyticsJobResponse})
-var sDeleteLanguageModelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLanguageModelRequest, Members: &mDeleteLanguageModelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLanguageModelRequest})
-var sDeleteLanguageModelRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteLanguageModelRequest_ModelName})
-var sDeleteMedicalScribeJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMedicalScribeJobRequest, Members: &mDeleteMedicalScribeJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMedicalScribeJobRequest})
-var sDeleteMedicalScribeJobRequest_MedicalScribeJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeJobName", ID: &i_TranscriptionJobName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteMedicalScribeJobRequest_MedicalScribeJobName})
-var sDeleteMedicalTranscriptionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMedicalTranscriptionJobRequest, Members: &mDeleteMedicalTranscriptionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMedicalTranscriptionJobRequest})
-var sDeleteMedicalTranscriptionJobRequest_MedicalTranscriptionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalTranscriptionJobName", ID: &i_TranscriptionJobName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteMedicalTranscriptionJobRequest_MedicalTranscriptionJobName})
-var sDeleteMedicalVocabularyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMedicalVocabularyRequest, Members: &mDeleteMedicalVocabularyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMedicalVocabularyRequest})
-var sDeleteMedicalVocabularyRequest_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteMedicalVocabularyRequest_VocabularyName})
-var sDeleteTranscriptionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteTranscriptionJobRequest, Members: &mDeleteTranscriptionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteTranscriptionJobRequest})
-var sDeleteTranscriptionJobRequest_TranscriptionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptionJobName", ID: &i_TranscriptionJobName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteTranscriptionJobRequest_TranscriptionJobName})
-var sDeleteVocabularyFilterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVocabularyFilterRequest, Members: &mDeleteVocabularyFilterRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVocabularyFilterRequest})
-var sDeleteVocabularyFilterRequest_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteVocabularyFilterRequest_VocabularyFilterName})
-var sDeleteVocabularyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteVocabularyRequest, Members: &mDeleteVocabularyRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteVocabularyRequest})
-var sDeleteVocabularyRequest_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDeleteVocabularyRequest_VocabularyName})
-var sDescribeLanguageModelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLanguageModelRequest, Members: &mDescribeLanguageModelRequest, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLanguageModelRequest})
-var sDescribeLanguageModelRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eDescribeLanguageModelRequest_ModelName})
-var sDescribeLanguageModelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescribeLanguageModelResponse, Members: &mDescribeLanguageModelResponse, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLanguageModelResponse})
-var sDescribeLanguageModelResponse_LanguageModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageModel", ID: &iLanguageModel, Members: &mLanguageModel, Type: smithy.ShapeTypeStructure, Ext: &eDescribeLanguageModelResponse_LanguageModel})
-var sGetCallAnalyticsCategoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCallAnalyticsCategoryRequest, Members: &mGetCallAnalyticsCategoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCallAnalyticsCategoryRequest})
-var sGetCallAnalyticsCategoryRequest_CategoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CategoryName", ID: &i_CategoryName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetCallAnalyticsCategoryRequest_CategoryName})
-var sGetCallAnalyticsCategoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCallAnalyticsCategoryResponse, Members: &mGetCallAnalyticsCategoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCallAnalyticsCategoryResponse})
-var sGetCallAnalyticsCategoryResponse_CategoryProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CategoryProperties", ID: &iCategoryProperties, Members: &mCategoryProperties, Type: smithy.ShapeTypeStructure, Ext: &eGetCallAnalyticsCategoryResponse_CategoryProperties})
-var sGetCallAnalyticsJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCallAnalyticsJobRequest, Members: &mGetCallAnalyticsJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCallAnalyticsJobRequest})
-var sGetCallAnalyticsJobRequest_CallAnalyticsJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallAnalyticsJobName", ID: &i_CallAnalyticsJobName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetCallAnalyticsJobRequest_CallAnalyticsJobName})
-var sGetCallAnalyticsJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCallAnalyticsJobResponse, Members: &mGetCallAnalyticsJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCallAnalyticsJobResponse})
-var sGetCallAnalyticsJobResponse_CallAnalyticsJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallAnalyticsJob", ID: &iCallAnalyticsJob, Members: &mCallAnalyticsJob, Type: smithy.ShapeTypeStructure, Ext: &eGetCallAnalyticsJobResponse_CallAnalyticsJob})
-var sGetMedicalScribeJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalScribeJobRequest, Members: &mGetMedicalScribeJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalScribeJobRequest})
-var sGetMedicalScribeJobRequest_MedicalScribeJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeJobName", ID: &i_TranscriptionJobName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetMedicalScribeJobRequest_MedicalScribeJobName})
-var sGetMedicalScribeJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalScribeJobResponse, Members: &mGetMedicalScribeJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalScribeJobResponse})
-var sGetMedicalScribeJobResponse_MedicalScribeJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeJob", ID: &iMedicalScribeJob, Members: &mMedicalScribeJob, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalScribeJobResponse_MedicalScribeJob})
-var sGetMedicalTranscriptionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalTranscriptionJobRequest, Members: &mGetMedicalTranscriptionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalTranscriptionJobRequest})
-var sGetMedicalTranscriptionJobRequest_MedicalTranscriptionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalTranscriptionJobName", ID: &i_TranscriptionJobName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetMedicalTranscriptionJobRequest_MedicalTranscriptionJobName})
-var sGetMedicalTranscriptionJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalTranscriptionJobResponse, Members: &mGetMedicalTranscriptionJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalTranscriptionJobResponse})
-var sGetMedicalTranscriptionJobResponse_MedicalTranscriptionJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalTranscriptionJob", ID: &iMedicalTranscriptionJob, Members: &mMedicalTranscriptionJob, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalTranscriptionJobResponse_MedicalTranscriptionJob})
-var sGetMedicalVocabularyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalVocabularyRequest, Members: &mGetMedicalVocabularyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalVocabularyRequest})
-var sGetMedicalVocabularyRequest_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetMedicalVocabularyRequest_VocabularyName})
-var sGetMedicalVocabularyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMedicalVocabularyResponse, Members: &mGetMedicalVocabularyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMedicalVocabularyResponse})
-var sGetMedicalVocabularyResponse_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eGetMedicalVocabularyResponse_VocabularyName})
-var sGetMedicalVocabularyResponse_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eGetMedicalVocabularyResponse_LanguageCode})
-var sGetMedicalVocabularyResponse_VocabularyState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyState", ID: &iVocabularyState, Members: &mVocabularyState, Type: smithy.ShapeTypeEnum, Ext: &eGetMedicalVocabularyResponse_VocabularyState})
-var sGetMedicalVocabularyResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMedicalVocabularyResponse_LastModifiedTime})
-var sGetMedicalVocabularyResponse_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eGetMedicalVocabularyResponse_FailureReason})
-var sGetMedicalVocabularyResponse_DownloadUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DownloadUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eGetMedicalVocabularyResponse_DownloadUri})
-var sGetTranscriptionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTranscriptionJobRequest, Members: &mGetTranscriptionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTranscriptionJobRequest})
-var sGetTranscriptionJobRequest_TranscriptionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptionJobName", ID: &i_TranscriptionJobName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetTranscriptionJobRequest_TranscriptionJobName})
-var sGetTranscriptionJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTranscriptionJobResponse, Members: &mGetTranscriptionJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTranscriptionJobResponse})
-var sGetTranscriptionJobResponse_TranscriptionJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptionJob", ID: &iTranscriptionJob, Members: &mTranscriptionJob, Type: smithy.ShapeTypeStructure, Ext: &eGetTranscriptionJobResponse_TranscriptionJob})
-var sGetVocabularyFilterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVocabularyFilterRequest, Members: &mGetVocabularyFilterRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVocabularyFilterRequest})
-var sGetVocabularyFilterRequest_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetVocabularyFilterRequest_VocabularyFilterName})
-var sGetVocabularyFilterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVocabularyFilterResponse, Members: &mGetVocabularyFilterResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVocabularyFilterResponse})
-var sGetVocabularyFilterResponse_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Type: smithy.ShapeTypeString, Ext: &eGetVocabularyFilterResponse_VocabularyFilterName})
-var sGetVocabularyFilterResponse_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eGetVocabularyFilterResponse_LanguageCode})
-var sGetVocabularyFilterResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetVocabularyFilterResponse_LastModifiedTime})
-var sGetVocabularyFilterResponse_DownloadUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DownloadUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eGetVocabularyFilterResponse_DownloadUri})
-var sGetVocabularyFilterResponse_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eGetVocabularyFilterResponse_DataAccessRoleArn})
-var sGetVocabularyFilterResponse_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetVocabularyFilterResponse_EncryptionConfiguration})
-var sGetVocabularyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVocabularyRequest, Members: &mGetVocabularyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetVocabularyRequest})
-var sGetVocabularyRequest_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eGetVocabularyRequest_VocabularyName})
-var sGetVocabularyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetVocabularyResponse, Members: &mGetVocabularyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetVocabularyResponse})
-var sGetVocabularyResponse_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eGetVocabularyResponse_VocabularyName})
-var sGetVocabularyResponse_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eGetVocabularyResponse_LanguageCode})
-var sGetVocabularyResponse_VocabularyState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyState", ID: &iVocabularyState, Members: &mVocabularyState, Type: smithy.ShapeTypeEnum, Ext: &eGetVocabularyResponse_VocabularyState})
-var sGetVocabularyResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetVocabularyResponse_LastModifiedTime})
-var sGetVocabularyResponse_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &i_FailureReason, Type: smithy.ShapeTypeString, Ext: &eGetVocabularyResponse_FailureReason})
-var sGetVocabularyResponse_DownloadUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DownloadUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eGetVocabularyResponse_DownloadUri})
-var sGetVocabularyResponse_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eGetVocabularyResponse_DataAccessRoleArn})
-var sGetVocabularyResponse_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetVocabularyResponse_EncryptionConfiguration})
-var sListCallAnalyticsCategoriesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCallAnalyticsCategoriesRequest, Members: &mListCallAnalyticsCategoriesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCallAnalyticsCategoriesRequest})
-var sListCallAnalyticsCategoriesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListCallAnalyticsCategoriesRequest_NextToken})
-var sListCallAnalyticsCategoriesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eListCallAnalyticsCategoriesRequest_MaxResults})
-var sListCallAnalyticsCategoriesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCallAnalyticsCategoriesResponse, Members: &mListCallAnalyticsCategoriesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCallAnalyticsCategoriesResponse})
-var sListCallAnalyticsCategoriesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCallAnalyticsCategoriesResponse_NextToken})
-var sListCallAnalyticsCategoriesResponse_Categories = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Categories", ID: &i_CategoryPropertiesList, Members: &m_CategoryPropertiesList, Type: smithy.ShapeTypeList, Ext: &eListCallAnalyticsCategoriesResponse_Categories})
-var sListCallAnalyticsJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCallAnalyticsJobsRequest, Members: &mListCallAnalyticsJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCallAnalyticsJobsRequest})
-var sListCallAnalyticsJobsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCallAnalyticsJobStatus, Members: &mCallAnalyticsJobStatus, Traits: &t55, Type: smithy.ShapeTypeEnum, Ext: &eListCallAnalyticsJobsRequest_Status})
-var sListCallAnalyticsJobsRequest_JobNameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobNameContains", ID: &i_CallAnalyticsJobName, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListCallAnalyticsJobsRequest_JobNameContains})
-var sListCallAnalyticsJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListCallAnalyticsJobsRequest_NextToken})
-var sListCallAnalyticsJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eListCallAnalyticsJobsRequest_MaxResults})
-var sListCallAnalyticsJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCallAnalyticsJobsResponse, Members: &mListCallAnalyticsJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCallAnalyticsJobsResponse})
-var sListCallAnalyticsJobsResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCallAnalyticsJobStatus, Members: &mCallAnalyticsJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eListCallAnalyticsJobsResponse_Status})
-var sListCallAnalyticsJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCallAnalyticsJobsResponse_NextToken})
-var sListCallAnalyticsJobsResponse_CallAnalyticsJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallAnalyticsJobSummaries", ID: &i_CallAnalyticsJobSummaries, Members: &m_CallAnalyticsJobSummaries, Type: smithy.ShapeTypeList, Ext: &eListCallAnalyticsJobsResponse_CallAnalyticsJobSummaries})
-var sListLanguageModelsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLanguageModelsRequest, Members: &mListLanguageModelsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLanguageModelsRequest})
-var sListLanguageModelsRequest_StatusEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusEquals", ID: &iModelStatus, Members: &mModelStatus, Traits: &t57, Type: smithy.ShapeTypeEnum, Ext: &eListLanguageModelsRequest_StatusEquals})
-var sListLanguageModelsRequest_NameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NameContains", ID: &i_ModelName, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListLanguageModelsRequest_NameContains})
-var sListLanguageModelsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListLanguageModelsRequest_NextToken})
-var sListLanguageModelsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eListLanguageModelsRequest_MaxResults})
-var sListLanguageModelsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLanguageModelsResponse, Members: &mListLanguageModelsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLanguageModelsResponse})
-var sListLanguageModelsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListLanguageModelsResponse_NextToken})
-var sListLanguageModelsResponse_Models = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Models", ID: &i_Models, Members: &m_Models, Type: smithy.ShapeTypeList, Ext: &eListLanguageModelsResponse_Models})
-var sListMedicalScribeJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMedicalScribeJobsRequest, Members: &mListMedicalScribeJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMedicalScribeJobsRequest})
-var sListMedicalScribeJobsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iMedicalScribeJobStatus, Members: &mMedicalScribeJobStatus, Traits: &t55, Type: smithy.ShapeTypeEnum, Ext: &eListMedicalScribeJobsRequest_Status})
-var sListMedicalScribeJobsRequest_JobNameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobNameContains", ID: &i_TranscriptionJobName, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListMedicalScribeJobsRequest_JobNameContains})
-var sListMedicalScribeJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListMedicalScribeJobsRequest_NextToken})
-var sListMedicalScribeJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eListMedicalScribeJobsRequest_MaxResults})
-var sListMedicalScribeJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMedicalScribeJobsResponse, Members: &mListMedicalScribeJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMedicalScribeJobsResponse})
-var sListMedicalScribeJobsResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iMedicalScribeJobStatus, Members: &mMedicalScribeJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eListMedicalScribeJobsResponse_Status})
-var sListMedicalScribeJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMedicalScribeJobsResponse_NextToken})
-var sListMedicalScribeJobsResponse_MedicalScribeJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeJobSummaries", ID: &i_MedicalScribeJobSummaries, Members: &m_MedicalScribeJobSummaries, Type: smithy.ShapeTypeList, Ext: &eListMedicalScribeJobsResponse_MedicalScribeJobSummaries})
-var sListMedicalTranscriptionJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMedicalTranscriptionJobsRequest, Members: &mListMedicalTranscriptionJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMedicalTranscriptionJobsRequest})
-var sListMedicalTranscriptionJobsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iTranscriptionJobStatus, Members: &mTranscriptionJobStatus, Traits: &t55, Type: smithy.ShapeTypeEnum, Ext: &eListMedicalTranscriptionJobsRequest_Status})
-var sListMedicalTranscriptionJobsRequest_JobNameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobNameContains", ID: &i_TranscriptionJobName, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListMedicalTranscriptionJobsRequest_JobNameContains})
-var sListMedicalTranscriptionJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListMedicalTranscriptionJobsRequest_NextToken})
-var sListMedicalTranscriptionJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eListMedicalTranscriptionJobsRequest_MaxResults})
-var sListMedicalTranscriptionJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMedicalTranscriptionJobsResponse, Members: &mListMedicalTranscriptionJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMedicalTranscriptionJobsResponse})
-var sListMedicalTranscriptionJobsResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iTranscriptionJobStatus, Members: &mTranscriptionJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eListMedicalTranscriptionJobsResponse_Status})
-var sListMedicalTranscriptionJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMedicalTranscriptionJobsResponse_NextToken})
-var sListMedicalTranscriptionJobsResponse_MedicalTranscriptionJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalTranscriptionJobSummaries", ID: &i_MedicalTranscriptionJobSummaries, Members: &m_MedicalTranscriptionJobSummaries, Type: smithy.ShapeTypeList, Ext: &eListMedicalTranscriptionJobsResponse_MedicalTranscriptionJobSummaries})
-var sListMedicalVocabulariesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMedicalVocabulariesRequest, Members: &mListMedicalVocabulariesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMedicalVocabulariesRequest})
-var sListMedicalVocabulariesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListMedicalVocabulariesRequest_NextToken})
-var sListMedicalVocabulariesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eListMedicalVocabulariesRequest_MaxResults})
-var sListMedicalVocabulariesRequest_StateEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateEquals", ID: &iVocabularyState, Members: &mVocabularyState, Traits: &t59, Type: smithy.ShapeTypeEnum, Ext: &eListMedicalVocabulariesRequest_StateEquals})
-var sListMedicalVocabulariesRequest_NameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NameContains", ID: &i_VocabularyName, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListMedicalVocabulariesRequest_NameContains})
-var sListMedicalVocabulariesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMedicalVocabulariesResponse, Members: &mListMedicalVocabulariesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMedicalVocabulariesResponse})
-var sListMedicalVocabulariesResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iVocabularyState, Members: &mVocabularyState, Type: smithy.ShapeTypeEnum, Ext: &eListMedicalVocabulariesResponse_Status})
-var sListMedicalVocabulariesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMedicalVocabulariesResponse_NextToken})
-var sListMedicalVocabulariesResponse_Vocabularies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Vocabularies", ID: &i_Vocabularies, Members: &m_Vocabularies, Type: smithy.ShapeTypeList, Ext: &eListMedicalVocabulariesResponse_Vocabularies})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TranscribeArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TranscribeArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceResponse_ResourceArn})
-var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
-var sListTranscriptionJobsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTranscriptionJobsRequest, Members: &mListTranscriptionJobsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTranscriptionJobsRequest})
-var sListTranscriptionJobsRequest_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iTranscriptionJobStatus, Members: &mTranscriptionJobStatus, Traits: &t55, Type: smithy.ShapeTypeEnum, Ext: &eListTranscriptionJobsRequest_Status})
-var sListTranscriptionJobsRequest_JobNameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobNameContains", ID: &i_TranscriptionJobName, Traits: &t56, Type: smithy.ShapeTypeString, Ext: &eListTranscriptionJobsRequest_JobNameContains})
-var sListTranscriptionJobsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListTranscriptionJobsRequest_NextToken})
-var sListTranscriptionJobsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eListTranscriptionJobsRequest_MaxResults})
-var sListTranscriptionJobsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTranscriptionJobsResponse, Members: &mListTranscriptionJobsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTranscriptionJobsResponse})
-var sListTranscriptionJobsResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iTranscriptionJobStatus, Members: &mTranscriptionJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eListTranscriptionJobsResponse_Status})
-var sListTranscriptionJobsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTranscriptionJobsResponse_NextToken})
-var sListTranscriptionJobsResponse_TranscriptionJobSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptionJobSummaries", ID: &i_TranscriptionJobSummaries, Members: &m_TranscriptionJobSummaries, Type: smithy.ShapeTypeList, Ext: &eListTranscriptionJobsResponse_TranscriptionJobSummaries})
-var sListVocabulariesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVocabulariesRequest, Members: &mListVocabulariesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListVocabulariesRequest})
-var sListVocabulariesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListVocabulariesRequest_NextToken})
-var sListVocabulariesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eListVocabulariesRequest_MaxResults})
-var sListVocabulariesRequest_StateEquals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateEquals", ID: &iVocabularyState, Members: &mVocabularyState, Traits: &t59, Type: smithy.ShapeTypeEnum, Ext: &eListVocabulariesRequest_StateEquals})
-var sListVocabulariesRequest_NameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NameContains", ID: &i_VocabularyName, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListVocabulariesRequest_NameContains})
-var sListVocabulariesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVocabulariesResponse, Members: &mListVocabulariesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListVocabulariesResponse})
-var sListVocabulariesResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iVocabularyState, Members: &mVocabularyState, Type: smithy.ShapeTypeEnum, Ext: &eListVocabulariesResponse_Status})
-var sListVocabulariesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListVocabulariesResponse_NextToken})
-var sListVocabulariesResponse_Vocabularies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Vocabularies", ID: &i_Vocabularies, Members: &m_Vocabularies, Type: smithy.ShapeTypeList, Ext: &eListVocabulariesResponse_Vocabularies})
-var sListVocabularyFiltersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVocabularyFiltersRequest, Members: &mListVocabularyFiltersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListVocabularyFiltersRequest})
-var sListVocabularyFiltersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t53, Type: smithy.ShapeTypeString, Ext: &eListVocabularyFiltersRequest_NextToken})
-var sListVocabularyFiltersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Traits: &t54, Type: smithy.ShapeTypeInteger, Ext: &eListVocabularyFiltersRequest_MaxResults})
-var sListVocabularyFiltersRequest_NameContains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NameContains", ID: &i_VocabularyFilterName, Traits: &t58, Type: smithy.ShapeTypeString, Ext: &eListVocabularyFiltersRequest_NameContains})
-var sListVocabularyFiltersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListVocabularyFiltersResponse, Members: &mListVocabularyFiltersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListVocabularyFiltersResponse})
-var sListVocabularyFiltersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListVocabularyFiltersResponse_NextToken})
-var sListVocabularyFiltersResponse_VocabularyFilters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilters", ID: &i_VocabularyFilters, Members: &m_VocabularyFilters, Type: smithy.ShapeTypeList, Ext: &eListVocabularyFiltersResponse_VocabularyFilters})
-var sStartCallAnalyticsJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCallAnalyticsJobRequest, Members: &mStartCallAnalyticsJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartCallAnalyticsJobRequest})
-var sStartCallAnalyticsJobRequest_CallAnalyticsJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallAnalyticsJobName", ID: &i_CallAnalyticsJobName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eStartCallAnalyticsJobRequest_CallAnalyticsJobName})
-var sStartCallAnalyticsJobRequest_Media = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Media", ID: &iMedia, Members: &mMedia, Type: smithy.ShapeTypeStructure, Ext: &eStartCallAnalyticsJobRequest_Media})
-var sStartCallAnalyticsJobRequest_OutputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLocation", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eStartCallAnalyticsJobRequest_OutputLocation})
-var sStartCallAnalyticsJobRequest_OutputEncryptionKMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputEncryptionKMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eStartCallAnalyticsJobRequest_OutputEncryptionKMSKeyId})
-var sStartCallAnalyticsJobRequest_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartCallAnalyticsJobRequest_DataAccessRoleArn})
-var sStartCallAnalyticsJobRequest_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iCallAnalyticsJobSettings, Members: &mCallAnalyticsJobSettings, Type: smithy.ShapeTypeStructure, Ext: &eStartCallAnalyticsJobRequest_Settings})
-var sStartCallAnalyticsJobRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eStartCallAnalyticsJobRequest_Tags})
-var sStartCallAnalyticsJobRequest_ChannelDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelDefinitions", ID: &i_ChannelDefinitions, Members: &m_ChannelDefinitions, Type: smithy.ShapeTypeList, Ext: &eStartCallAnalyticsJobRequest_ChannelDefinitions})
-var sStartCallAnalyticsJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCallAnalyticsJobResponse, Members: &mStartCallAnalyticsJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartCallAnalyticsJobResponse})
-var sStartCallAnalyticsJobResponse_CallAnalyticsJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallAnalyticsJob", ID: &iCallAnalyticsJob, Members: &mCallAnalyticsJob, Type: smithy.ShapeTypeStructure, Ext: &eStartCallAnalyticsJobResponse_CallAnalyticsJob})
-var sStartMedicalScribeJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMedicalScribeJobRequest, Members: &mStartMedicalScribeJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalScribeJobRequest})
-var sStartMedicalScribeJobRequest_MedicalScribeJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeJobName", ID: &i_TranscriptionJobName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eStartMedicalScribeJobRequest_MedicalScribeJobName})
-var sStartMedicalScribeJobRequest_Media = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Media", ID: &iMedia, Members: &mMedia, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalScribeJobRequest_Media})
-var sStartMedicalScribeJobRequest_OutputBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputBucketName", ID: &i_OutputBucketName, Type: smithy.ShapeTypeString, Ext: &eStartMedicalScribeJobRequest_OutputBucketName})
-var sStartMedicalScribeJobRequest_OutputEncryptionKMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputEncryptionKMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eStartMedicalScribeJobRequest_OutputEncryptionKMSKeyId})
-var sStartMedicalScribeJobRequest_KMSEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncryptionContext", ID: &i_KMSEncryptionContextMap, Members: &m_KMSEncryptionContextMap, Type: smithy.ShapeTypeMap, Ext: &eStartMedicalScribeJobRequest_KMSEncryptionContext})
-var sStartMedicalScribeJobRequest_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eStartMedicalScribeJobRequest_DataAccessRoleArn})
-var sStartMedicalScribeJobRequest_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iMedicalScribeSettings, Members: &mMedicalScribeSettings, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalScribeJobRequest_Settings})
-var sStartMedicalScribeJobRequest_ChannelDefinitions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelDefinitions", ID: &i_MedicalScribeChannelDefinitions, Members: &m_MedicalScribeChannelDefinitions, Type: smithy.ShapeTypeList, Ext: &eStartMedicalScribeJobRequest_ChannelDefinitions})
-var sStartMedicalScribeJobRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eStartMedicalScribeJobRequest_Tags})
-var sStartMedicalScribeJobRequest_MedicalScribeContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeContext", ID: &iMedicalScribeContext, Members: &mMedicalScribeContext, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalScribeJobRequest_MedicalScribeContext})
-var sStartMedicalScribeJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMedicalScribeJobResponse, Members: &mStartMedicalScribeJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalScribeJobResponse})
-var sStartMedicalScribeJobResponse_MedicalScribeJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalScribeJob", ID: &iMedicalScribeJob, Members: &mMedicalScribeJob, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalScribeJobResponse_MedicalScribeJob})
-var sStartMedicalTranscriptionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMedicalTranscriptionJobRequest, Members: &mStartMedicalTranscriptionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalTranscriptionJobRequest})
-var sStartMedicalTranscriptionJobRequest_MedicalTranscriptionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalTranscriptionJobName", ID: &i_TranscriptionJobName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eStartMedicalTranscriptionJobRequest_MedicalTranscriptionJobName})
-var sStartMedicalTranscriptionJobRequest_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eStartMedicalTranscriptionJobRequest_LanguageCode})
-var sStartMedicalTranscriptionJobRequest_MediaSampleRateHertz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaSampleRateHertz", ID: &i_MedicalMediaSampleRateHertz, Type: smithy.ShapeTypeInteger, Ext: &eStartMedicalTranscriptionJobRequest_MediaSampleRateHertz})
-var sStartMedicalTranscriptionJobRequest_MediaFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaFormat", ID: &iMediaFormat, Members: &mMediaFormat, Type: smithy.ShapeTypeEnum, Ext: &eStartMedicalTranscriptionJobRequest_MediaFormat})
-var sStartMedicalTranscriptionJobRequest_Media = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Media", ID: &iMedia, Members: &mMedia, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalTranscriptionJobRequest_Media})
-var sStartMedicalTranscriptionJobRequest_OutputBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputBucketName", ID: &i_OutputBucketName, Type: smithy.ShapeTypeString, Ext: &eStartMedicalTranscriptionJobRequest_OutputBucketName})
-var sStartMedicalTranscriptionJobRequest_OutputKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputKey", ID: &i_OutputKey, Type: smithy.ShapeTypeString, Ext: &eStartMedicalTranscriptionJobRequest_OutputKey})
-var sStartMedicalTranscriptionJobRequest_OutputEncryptionKMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputEncryptionKMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eStartMedicalTranscriptionJobRequest_OutputEncryptionKMSKeyId})
-var sStartMedicalTranscriptionJobRequest_KMSEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncryptionContext", ID: &i_KMSEncryptionContextMap, Members: &m_KMSEncryptionContextMap, Type: smithy.ShapeTypeMap, Ext: &eStartMedicalTranscriptionJobRequest_KMSEncryptionContext})
-var sStartMedicalTranscriptionJobRequest_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iMedicalTranscriptionSetting, Members: &mMedicalTranscriptionSetting, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalTranscriptionJobRequest_Settings})
-var sStartMedicalTranscriptionJobRequest_ContentIdentificationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentIdentificationType", ID: &iMedicalContentIdentificationType, Members: &mMedicalContentIdentificationType, Type: smithy.ShapeTypeEnum, Ext: &eStartMedicalTranscriptionJobRequest_ContentIdentificationType})
-var sStartMedicalTranscriptionJobRequest_Specialty = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Specialty", ID: &iSpecialty, Members: &mSpecialty, Type: smithy.ShapeTypeEnum, Ext: &eStartMedicalTranscriptionJobRequest_Specialty})
-var sStartMedicalTranscriptionJobRequest_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iType, Members: &mType, Type: smithy.ShapeTypeEnum, Ext: &eStartMedicalTranscriptionJobRequest_Type})
-var sStartMedicalTranscriptionJobRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eStartMedicalTranscriptionJobRequest_Tags})
-var sStartMedicalTranscriptionJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartMedicalTranscriptionJobResponse, Members: &mStartMedicalTranscriptionJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalTranscriptionJobResponse})
-var sStartMedicalTranscriptionJobResponse_MedicalTranscriptionJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MedicalTranscriptionJob", ID: &iMedicalTranscriptionJob, Members: &mMedicalTranscriptionJob, Type: smithy.ShapeTypeStructure, Ext: &eStartMedicalTranscriptionJobResponse_MedicalTranscriptionJob})
-var sStartTranscriptionJobRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTranscriptionJobRequest, Members: &mStartTranscriptionJobRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartTranscriptionJobRequest})
-var sStartTranscriptionJobRequest_TranscriptionJobName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptionJobName", ID: &i_TranscriptionJobName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eStartTranscriptionJobRequest_TranscriptionJobName})
-var sStartTranscriptionJobRequest_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eStartTranscriptionJobRequest_LanguageCode})
-var sStartTranscriptionJobRequest_MediaSampleRateHertz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaSampleRateHertz", ID: &i_MediaSampleRateHertz, Type: smithy.ShapeTypeInteger, Ext: &eStartTranscriptionJobRequest_MediaSampleRateHertz})
-var sStartTranscriptionJobRequest_MediaFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MediaFormat", ID: &iMediaFormat, Members: &mMediaFormat, Type: smithy.ShapeTypeEnum, Ext: &eStartTranscriptionJobRequest_MediaFormat})
-var sStartTranscriptionJobRequest_Media = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Media", ID: &iMedia, Members: &mMedia, Type: smithy.ShapeTypeStructure, Ext: &eStartTranscriptionJobRequest_Media})
-var sStartTranscriptionJobRequest_OutputBucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputBucketName", ID: &i_OutputBucketName, Type: smithy.ShapeTypeString, Ext: &eStartTranscriptionJobRequest_OutputBucketName})
-var sStartTranscriptionJobRequest_OutputKey = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputKey", ID: &i_OutputKey, Type: smithy.ShapeTypeString, Ext: &eStartTranscriptionJobRequest_OutputKey})
-var sStartTranscriptionJobRequest_OutputEncryptionKMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputEncryptionKMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eStartTranscriptionJobRequest_OutputEncryptionKMSKeyId})
-var sStartTranscriptionJobRequest_KMSEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSEncryptionContext", ID: &i_KMSEncryptionContextMap, Members: &m_KMSEncryptionContextMap, Type: smithy.ShapeTypeMap, Ext: &eStartTranscriptionJobRequest_KMSEncryptionContext})
-var sStartTranscriptionJobRequest_Settings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Settings", ID: &iSettings, Members: &mSettings, Type: smithy.ShapeTypeStructure, Ext: &eStartTranscriptionJobRequest_Settings})
-var sStartTranscriptionJobRequest_ModelSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelSettings", ID: &iModelSettings, Members: &mModelSettings, Type: smithy.ShapeTypeStructure, Ext: &eStartTranscriptionJobRequest_ModelSettings})
-var sStartTranscriptionJobRequest_JobExecutionSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobExecutionSettings", ID: &iJobExecutionSettings, Members: &mJobExecutionSettings, Type: smithy.ShapeTypeStructure, Ext: &eStartTranscriptionJobRequest_JobExecutionSettings})
-var sStartTranscriptionJobRequest_ContentRedaction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentRedaction", ID: &iContentRedaction, Members: &mContentRedaction, Type: smithy.ShapeTypeStructure, Ext: &eStartTranscriptionJobRequest_ContentRedaction})
-var sStartTranscriptionJobRequest_IdentifyLanguage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentifyLanguage", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartTranscriptionJobRequest_IdentifyLanguage})
-var sStartTranscriptionJobRequest_IdentifyMultipleLanguages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentifyMultipleLanguages", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eStartTranscriptionJobRequest_IdentifyMultipleLanguages})
-var sStartTranscriptionJobRequest_LanguageOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageOptions", ID: &i_LanguageOptions, Members: &m_LanguageOptions, Type: smithy.ShapeTypeList, Ext: &eStartTranscriptionJobRequest_LanguageOptions})
-var sStartTranscriptionJobRequest_Subtitles = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Subtitles", ID: &iSubtitles, Members: &mSubtitles, Type: smithy.ShapeTypeStructure, Ext: &eStartTranscriptionJobRequest_Subtitles})
-var sStartTranscriptionJobRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eStartTranscriptionJobRequest_Tags})
-var sStartTranscriptionJobRequest_LanguageIdSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageIdSettings", ID: &i_LanguageIdSettingsMap, Members: &m_LanguageIdSettingsMap, Type: smithy.ShapeTypeMap, Ext: &eStartTranscriptionJobRequest_LanguageIdSettings})
-var sStartTranscriptionJobRequest_ToxicityDetection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ToxicityDetection", ID: &i_ToxicityDetection, Members: &m_ToxicityDetection, Type: smithy.ShapeTypeList, Ext: &eStartTranscriptionJobRequest_ToxicityDetection})
-var sStartTranscriptionJobResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTranscriptionJobResponse, Members: &mStartTranscriptionJobResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartTranscriptionJobResponse})
-var sStartTranscriptionJobResponse_TranscriptionJob = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptionJob", ID: &iTranscriptionJob, Members: &mTranscriptionJob, Type: smithy.ShapeTypeStructure, Ext: &eStartTranscriptionJobResponse_TranscriptionJob})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TranscribeArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
-var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sTranscribeAudioRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscribeAudioRequest, Members: &mTranscribeAudioRequest, Type: smithy.ShapeTypeStructure, Ext: &eTranscribeAudioRequest})
-var sTranscribeAudioRequest_Media = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Media", ID: &iSyncMedia, Members: &mSyncMedia, Type: smithy.ShapeTypeUnion, Ext: &eTranscribeAudioRequest_Media})
-var sTranscribeAudioRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &iSyncLanguage, Members: &mSyncLanguage, Type: smithy.ShapeTypeEnum, Ext: &eTranscribeAudioRequest_Language})
-var sTranscribeAudioRequest_LanguageDetectionMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageDetectionMode", ID: &iLanguageDetectionMode, Members: &mLanguageDetectionMode, Type: smithy.ShapeTypeEnum, Ext: &eTranscribeAudioRequest_LanguageDetectionMode})
-var sTranscribeAudioRequest_LanguageOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageOptions", ID: &i_SyncLanguageOptions, Members: &m_SyncLanguageOptions, Type: smithy.ShapeTypeList, Ext: &eTranscribeAudioRequest_LanguageOptions})
-var sTranscribeAudioRequest_ChannelIdentification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChannelIdentification", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTranscribeAudioRequest_ChannelIdentification})
-var sTranscribeAudioRequest_ShowSpeakerLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShowSpeakerLabels", ID: &i_Boolean, Type: smithy.ShapeTypeBoolean, Ext: &eTranscribeAudioRequest_ShowSpeakerLabels})
-var sTranscribeAudioRequest_MaxSpeakerLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxSpeakerLabels", ID: &i_MaxSpeakers, Type: smithy.ShapeTypeInteger, Ext: &eTranscribeAudioRequest_MaxSpeakerLabels})
-var sTranscribeAudioRequest_VocabularySettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularySettings", ID: &i_VocabularySettingsList, Members: &m_VocabularySettingsList, Type: smithy.ShapeTypeList, Ext: &eTranscribeAudioRequest_VocabularySettings})
-var sTranscribeAudioRequest_VocabularyFilterSettings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterSettings", ID: &iVocabularyFilterSettings, Members: &mVocabularyFilterSettings, Type: smithy.ShapeTypeStructure, Ext: &eTranscribeAudioRequest_VocabularyFilterSettings})
-var sTranscribeAudioRequest_ContentRedaction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentRedaction", ID: &iContentRedaction, Members: &mContentRedaction, Type: smithy.ShapeTypeStructure, Ext: &eTranscribeAudioRequest_ContentRedaction})
-var sTranscribeAudioRequest_OutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfiguration", ID: &iSyncOutputConfiguration, Members: &mSyncOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTranscribeAudioRequest_OutputConfiguration})
-var sTranscribeAudioResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTranscribeAudioResponse, Members: &mTranscribeAudioResponse, Type: smithy.ShapeTypeStructure, Ext: &eTranscribeAudioResponse})
-var sTranscribeAudioResponse_OutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfiguration", ID: &iSyncOutputConfiguration, Members: &mSyncOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTranscribeAudioResponse_OutputConfiguration})
-var sTranscribeAudioResponse_TranscriptResponse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TranscriptResponse", ID: &iTranscriptResponse, Members: &mTranscriptResponse, Type: smithy.ShapeTypeStructure, Ext: &eTranscribeAudioResponse_TranscriptResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TranscribeArn, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
-var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t60, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateCallAnalyticsCategoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCallAnalyticsCategoryRequest, Members: &mUpdateCallAnalyticsCategoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCallAnalyticsCategoryRequest})
-var sUpdateCallAnalyticsCategoryRequest_CategoryName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CategoryName", ID: &i_CategoryName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateCallAnalyticsCategoryRequest_CategoryName})
-var sUpdateCallAnalyticsCategoryRequest_Rules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rules", ID: &i_RuleList, Members: &m_RuleList, Type: smithy.ShapeTypeList, Ext: &eUpdateCallAnalyticsCategoryRequest_Rules})
-var sUpdateCallAnalyticsCategoryRequest_InputType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputType", ID: &iInputType, Members: &mInputType, Type: smithy.ShapeTypeEnum, Ext: &eUpdateCallAnalyticsCategoryRequest_InputType})
-var sUpdateCallAnalyticsCategoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCallAnalyticsCategoryResponse, Members: &mUpdateCallAnalyticsCategoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCallAnalyticsCategoryResponse})
-var sUpdateCallAnalyticsCategoryResponse_CategoryProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CategoryProperties", ID: &iCategoryProperties, Members: &mCategoryProperties, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCallAnalyticsCategoryResponse_CategoryProperties})
-var sUpdateLanguageModelRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLanguageModelRequest, Members: &mUpdateLanguageModelRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLanguageModelRequest})
-var sUpdateLanguageModelRequest_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateLanguageModelRequest_ModelName})
-var sUpdateLanguageModelRequest_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLanguageModelRequest_DataAccessRoleArn})
-var sUpdateLanguageModelRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLanguageModelRequest_EncryptionConfiguration})
-var sUpdateLanguageModelResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLanguageModelResponse, Members: &mUpdateLanguageModelResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLanguageModelResponse})
-var sUpdateLanguageModelResponse_ModelName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelName", ID: &i_ModelName, Type: smithy.ShapeTypeString, Ext: &eUpdateLanguageModelResponse_ModelName})
-var sUpdateLanguageModelResponse_ModelStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelStatus", ID: &iModelStatus, Members: &mModelStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateLanguageModelResponse_ModelStatus})
-var sUpdateLanguageModelResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateLanguageModelResponse_LastModifiedTime})
-var sUpdateMedicalVocabularyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMedicalVocabularyRequest, Members: &mUpdateMedicalVocabularyRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMedicalVocabularyRequest})
-var sUpdateMedicalVocabularyRequest_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateMedicalVocabularyRequest_VocabularyName})
-var sUpdateMedicalVocabularyRequest_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMedicalVocabularyRequest_LanguageCode})
-var sUpdateMedicalVocabularyRequest_VocabularyFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eUpdateMedicalVocabularyRequest_VocabularyFileUri})
-var sUpdateMedicalVocabularyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMedicalVocabularyResponse, Members: &mUpdateMedicalVocabularyResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMedicalVocabularyResponse})
-var sUpdateMedicalVocabularyResponse_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eUpdateMedicalVocabularyResponse_VocabularyName})
-var sUpdateMedicalVocabularyResponse_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMedicalVocabularyResponse_LanguageCode})
-var sUpdateMedicalVocabularyResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateMedicalVocabularyResponse_LastModifiedTime})
-var sUpdateMedicalVocabularyResponse_VocabularyState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyState", ID: &iVocabularyState, Members: &mVocabularyState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMedicalVocabularyResponse_VocabularyState})
-var sUpdateVocabularyFilterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVocabularyFilterRequest, Members: &mUpdateVocabularyFilterRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVocabularyFilterRequest})
-var sUpdateVocabularyFilterRequest_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateVocabularyFilterRequest_VocabularyFilterName})
-var sUpdateVocabularyFilterRequest_Words = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Words", ID: &i_Words, Members: &m_Words, Type: smithy.ShapeTypeList, Ext: &eUpdateVocabularyFilterRequest_Words})
-var sUpdateVocabularyFilterRequest_VocabularyFilterFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eUpdateVocabularyFilterRequest_VocabularyFilterFileUri})
-var sUpdateVocabularyFilterRequest_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateVocabularyFilterRequest_DataAccessRoleArn})
-var sUpdateVocabularyFilterRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVocabularyFilterRequest_EncryptionConfiguration})
-var sUpdateVocabularyFilterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVocabularyFilterResponse, Members: &mUpdateVocabularyFilterResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVocabularyFilterResponse})
-var sUpdateVocabularyFilterResponse_VocabularyFilterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFilterName", ID: &i_VocabularyFilterName, Type: smithy.ShapeTypeString, Ext: &eUpdateVocabularyFilterResponse_VocabularyFilterName})
-var sUpdateVocabularyFilterResponse_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateVocabularyFilterResponse_LanguageCode})
-var sUpdateVocabularyFilterResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateVocabularyFilterResponse_LastModifiedTime})
-var sUpdateVocabularyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVocabularyRequest, Members: &mUpdateVocabularyRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVocabularyRequest})
-var sUpdateVocabularyRequest_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Traits: &t52, Type: smithy.ShapeTypeString, Ext: &eUpdateVocabularyRequest_VocabularyName})
-var sUpdateVocabularyRequest_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateVocabularyRequest_LanguageCode})
-var sUpdateVocabularyRequest_Phrases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Phrases", ID: &i_Phrases, Members: &m_Phrases, Type: smithy.ShapeTypeList, Ext: &eUpdateVocabularyRequest_Phrases})
-var sUpdateVocabularyRequest_VocabularyFileUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyFileUri", ID: &i_Uri, Type: smithy.ShapeTypeString, Ext: &eUpdateVocabularyRequest_VocabularyFileUri})
-var sUpdateVocabularyRequest_DataAccessRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAccessRoleArn", ID: &i_DataAccessRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateVocabularyRequest_DataAccessRoleArn})
-var sUpdateVocabularyRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVocabularyRequest_EncryptionConfiguration})
-var sUpdateVocabularyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateVocabularyResponse, Members: &mUpdateVocabularyResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateVocabularyResponse})
-var sUpdateVocabularyResponse_VocabularyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyName", ID: &i_VocabularyName, Type: smithy.ShapeTypeString, Ext: &eUpdateVocabularyResponse_VocabularyName})
-var sUpdateVocabularyResponse_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iLanguageCode, Members: &mLanguageCode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateVocabularyResponse_LanguageCode})
-var sUpdateVocabularyResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateVocabularyResponse_LastModifiedTime})
-var sUpdateVocabularyResponse_VocabularyState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VocabularyState", ID: &iVocabularyState, Members: &mVocabularyState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateVocabularyResponse_VocabularyState})
-
-var CreateCallAnalyticsCategory = &sCreateCallAnalyticsCategory
-
-var CreateLanguageModel = &sCreateLanguageModel
-
-var CreateMedicalVocabulary = &sCreateMedicalVocabulary
-
-var CreateVocabulary = &sCreateVocabulary
-
-var CreateVocabularyFilter = &sCreateVocabularyFilter
-
-var DeleteCallAnalyticsCategory = &sDeleteCallAnalyticsCategory
-
-var DeleteCallAnalyticsJob = &sDeleteCallAnalyticsJob
-
-var DeleteLanguageModel = &sDeleteLanguageModel
-
-var DeleteMedicalScribeJob = &sDeleteMedicalScribeJob
-
-var DeleteMedicalTranscriptionJob = &sDeleteMedicalTranscriptionJob
-
-var DeleteMedicalVocabulary = &sDeleteMedicalVocabulary
-
-var DeleteTranscriptionJob = &sDeleteTranscriptionJob
-
-var DeleteVocabulary = &sDeleteVocabulary
-
-var DeleteVocabularyFilter = &sDeleteVocabularyFilter
-
-var DescribeLanguageModel = &sDescribeLanguageModel
-
-var GetCallAnalyticsCategory = &sGetCallAnalyticsCategory
-
-var GetCallAnalyticsJob = &sGetCallAnalyticsJob
-
-var GetMedicalScribeJob = &sGetMedicalScribeJob
-
-var GetMedicalTranscriptionJob = &sGetMedicalTranscriptionJob
-
-var GetMedicalVocabulary = &sGetMedicalVocabulary
-
-var GetTranscriptionJob = &sGetTranscriptionJob
-
-var GetVocabulary = &sGetVocabulary
-
-var GetVocabularyFilter = &sGetVocabularyFilter
-
-var ListCallAnalyticsCategories = &sListCallAnalyticsCategories
-
-var ListCallAnalyticsJobs = &sListCallAnalyticsJobs
-
-var ListLanguageModels = &sListLanguageModels
-
-var ListMedicalScribeJobs = &sListMedicalScribeJobs
-
-var ListMedicalTranscriptionJobs = &sListMedicalTranscriptionJobs
-
-var ListMedicalVocabularies = &sListMedicalVocabularies
-
-var ListTagsForResource = &sListTagsForResource
-
-var ListTranscriptionJobs = &sListTranscriptionJobs
-
-var ListVocabularies = &sListVocabularies
-
-var ListVocabularyFilters = &sListVocabularyFilters
-
-var StartCallAnalyticsJob = &sStartCallAnalyticsJob
-
-var StartMedicalScribeJob = &sStartMedicalScribeJob
-
-var StartMedicalTranscriptionJob = &sStartMedicalTranscriptionJob
-
-var StartTranscriptionJob = &sStartTranscriptionJob
-
-var TagResource = &sTagResource
-
-var TranscribeAudio = &sTranscribeAudio
-
-var UntagResource = &sUntagResource
-
-var UpdateCallAnalyticsCategory = &sUpdateCallAnalyticsCategory
-
-var UpdateLanguageModel = &sUpdateLanguageModel
-
-var UpdateMedicalVocabulary = &sUpdateMedicalVocabulary
-
-var UpdateVocabulary = &sUpdateVocabulary
-
-var UpdateVocabularyFilter = &sUpdateVocabularyFilter
-
-var _Transcribe = &s_Transcribe
-
-var AbsoluteTimeRange = &sAbsoluteTimeRange
-var AbsoluteTimeRange_StartTime = &sAbsoluteTimeRange_StartTime
-var AbsoluteTimeRange_EndTime = &sAbsoluteTimeRange_EndTime
-var AbsoluteTimeRange_First = &sAbsoluteTimeRange_First
-var AbsoluteTimeRange_Last = &sAbsoluteTimeRange_Last
-
-var BadRequestException = &sBadRequestException
-var BadRequestException_Message = &sBadRequestException_Message
-var BadRequestException_Reason = &sBadRequestException_Reason
-
-var BadRequestExceptionReason = &sBadRequestExceptionReason
-var BadRequestExceptionReason_AUDIO_TOO_LONG = &sBadRequestExceptionReason_AUDIO_TOO_LONG
-var BadRequestExceptionReason_AUDIO_TOO_SHORT = &sBadRequestExceptionReason_AUDIO_TOO_SHORT
-var BadRequestExceptionReason_UNSUPPORTED_AUDIO_FORMAT = &sBadRequestExceptionReason_UNSUPPORTED_AUDIO_FORMAT
-var BadRequestExceptionReason_UNSUPPORTED_CHANNEL_COUNT = &sBadRequestExceptionReason_UNSUPPORTED_CHANNEL_COUNT
-var BadRequestExceptionReason_INVALID_AUDIO = &sBadRequestExceptionReason_INVALID_AUDIO
-var BadRequestExceptionReason_AUDIO_FILE_TOO_LARGE = &sBadRequestExceptionReason_AUDIO_FILE_TOO_LARGE
-var BadRequestExceptionReason_MEDIA_DOWNLOAD_FAILED = &sBadRequestExceptionReason_MEDIA_DOWNLOAD_FAILED
-
-var BaseModelName = &sBaseModelName
-var BaseModelName_NARROW_BAND = &sBaseModelName_NARROW_BAND
-var BaseModelName_WIDE_BAND = &sBaseModelName_WIDE_BAND
-
-var _Boolean = &s_Boolean
-
-var CallAnalyticsFeature = &sCallAnalyticsFeature
-var CallAnalyticsFeature_GENERATIVE_SUMMARIZATION = &sCallAnalyticsFeature_GENERATIVE_SUMMARIZATION
-
-var CallAnalyticsJob = &sCallAnalyticsJob
-var CallAnalyticsJob_CallAnalyticsJobName = &sCallAnalyticsJob_CallAnalyticsJobName
-var CallAnalyticsJob_CallAnalyticsJobStatus = &sCallAnalyticsJob_CallAnalyticsJobStatus
-var CallAnalyticsJob_CallAnalyticsJobDetails = &sCallAnalyticsJob_CallAnalyticsJobDetails
-var CallAnalyticsJob_LanguageCode = &sCallAnalyticsJob_LanguageCode
-var CallAnalyticsJob_MediaSampleRateHertz = &sCallAnalyticsJob_MediaSampleRateHertz
-var CallAnalyticsJob_MediaFormat = &sCallAnalyticsJob_MediaFormat
-var CallAnalyticsJob_Media = &sCallAnalyticsJob_Media
-var CallAnalyticsJob_Transcript = &sCallAnalyticsJob_Transcript
-var CallAnalyticsJob_StartTime = &sCallAnalyticsJob_StartTime
-var CallAnalyticsJob_CreationTime = &sCallAnalyticsJob_CreationTime
-var CallAnalyticsJob_CompletionTime = &sCallAnalyticsJob_CompletionTime
-var CallAnalyticsJob_FailureReason = &sCallAnalyticsJob_FailureReason
-var CallAnalyticsJob_DataAccessRoleArn = &sCallAnalyticsJob_DataAccessRoleArn
-var CallAnalyticsJob_IdentifiedLanguageScore = &sCallAnalyticsJob_IdentifiedLanguageScore
-var CallAnalyticsJob_Settings = &sCallAnalyticsJob_Settings
-var CallAnalyticsJob_ChannelDefinitions = &sCallAnalyticsJob_ChannelDefinitions
-var CallAnalyticsJob_Tags = &sCallAnalyticsJob_Tags
-
-var CallAnalyticsJobDetails = &sCallAnalyticsJobDetails
-var CallAnalyticsJobDetails_Skipped = &sCallAnalyticsJobDetails_Skipped
-
-var _CallAnalyticsJobName = &s_CallAnalyticsJobName
-
-var CallAnalyticsJobSettings = &sCallAnalyticsJobSettings
-var CallAnalyticsJobSettings_VocabularyName = &sCallAnalyticsJobSettings_VocabularyName
-var CallAnalyticsJobSettings_VocabularyFilterName = &sCallAnalyticsJobSettings_VocabularyFilterName
-var CallAnalyticsJobSettings_VocabularyFilterMethod = &sCallAnalyticsJobSettings_VocabularyFilterMethod
-var CallAnalyticsJobSettings_LanguageModelName = &sCallAnalyticsJobSettings_LanguageModelName
-var CallAnalyticsJobSettings_ContentRedaction = &sCallAnalyticsJobSettings_ContentRedaction
-var CallAnalyticsJobSettings_LanguageOptions = &sCallAnalyticsJobSettings_LanguageOptions
-var CallAnalyticsJobSettings_LanguageIdSettings = &sCallAnalyticsJobSettings_LanguageIdSettings
-var CallAnalyticsJobSettings_Summarization = &sCallAnalyticsJobSettings_Summarization
-
-var CallAnalyticsJobStatus = &sCallAnalyticsJobStatus
-var CallAnalyticsJobStatus_QUEUED = &sCallAnalyticsJobStatus_QUEUED
-var CallAnalyticsJobStatus_IN_PROGRESS = &sCallAnalyticsJobStatus_IN_PROGRESS
-var CallAnalyticsJobStatus_FAILED = &sCallAnalyticsJobStatus_FAILED
-var CallAnalyticsJobStatus_COMPLETED = &sCallAnalyticsJobStatus_COMPLETED
-
-var _CallAnalyticsJobSummaries = &s_CallAnalyticsJobSummaries
-var _CallAnalyticsJobSummaries_member = &s_CallAnalyticsJobSummaries_member
-
-var CallAnalyticsJobSummary = &sCallAnalyticsJobSummary
-var CallAnalyticsJobSummary_CallAnalyticsJobName = &sCallAnalyticsJobSummary_CallAnalyticsJobName
-var CallAnalyticsJobSummary_CreationTime = &sCallAnalyticsJobSummary_CreationTime
-var CallAnalyticsJobSummary_StartTime = &sCallAnalyticsJobSummary_StartTime
-var CallAnalyticsJobSummary_CompletionTime = &sCallAnalyticsJobSummary_CompletionTime
-var CallAnalyticsJobSummary_LanguageCode = &sCallAnalyticsJobSummary_LanguageCode
-var CallAnalyticsJobSummary_CallAnalyticsJobStatus = &sCallAnalyticsJobSummary_CallAnalyticsJobStatus
-var CallAnalyticsJobSummary_CallAnalyticsJobDetails = &sCallAnalyticsJobSummary_CallAnalyticsJobDetails
-var CallAnalyticsJobSummary_FailureReason = &sCallAnalyticsJobSummary_FailureReason
-
-var CallAnalyticsSkippedFeature = &sCallAnalyticsSkippedFeature
-var CallAnalyticsSkippedFeature_Feature = &sCallAnalyticsSkippedFeature_Feature
-var CallAnalyticsSkippedFeature_ReasonCode = &sCallAnalyticsSkippedFeature_ReasonCode
-var CallAnalyticsSkippedFeature_Message = &sCallAnalyticsSkippedFeature_Message
-
-var _CallAnalyticsSkippedFeatureList = &s_CallAnalyticsSkippedFeatureList
-var _CallAnalyticsSkippedFeatureList_member = &s_CallAnalyticsSkippedFeatureList_member
-
-var CallAnalyticsSkippedReasonCode = &sCallAnalyticsSkippedReasonCode
-var CallAnalyticsSkippedReasonCode_INSUFFICIENT_CONVERSATION_CONTENT = &sCallAnalyticsSkippedReasonCode_INSUFFICIENT_CONVERSATION_CONTENT
-var CallAnalyticsSkippedReasonCode_FAILED_SAFETY_GUIDELINES = &sCallAnalyticsSkippedReasonCode_FAILED_SAFETY_GUIDELINES
-
-var _CategoryName = &s_CategoryName
-
-var CategoryProperties = &sCategoryProperties
-var CategoryProperties_CategoryName = &sCategoryProperties_CategoryName
-var CategoryProperties_Rules = &sCategoryProperties_Rules
-var CategoryProperties_CreateTime = &sCategoryProperties_CreateTime
-var CategoryProperties_LastUpdateTime = &sCategoryProperties_LastUpdateTime
-var CategoryProperties_Tags = &sCategoryProperties_Tags
-var CategoryProperties_InputType = &sCategoryProperties_InputType
-
-var _CategoryPropertiesList = &s_CategoryPropertiesList
-var _CategoryPropertiesList_member = &s_CategoryPropertiesList_member
-
-var ChannelDefinition = &sChannelDefinition
-var ChannelDefinition_ChannelId = &sChannelDefinition_ChannelId
-var ChannelDefinition_ParticipantRole = &sChannelDefinition_ParticipantRole
-
-var _ChannelDefinitions = &s_ChannelDefinitions
-var _ChannelDefinitions_member = &s_ChannelDefinitions_member
-
-var _ChannelId = &s_ChannelId
-
-var ClinicalNoteGenerationSettings = &sClinicalNoteGenerationSettings
-var ClinicalNoteGenerationSettings_NoteTemplate = &sClinicalNoteGenerationSettings_NoteTemplate
-
-var CLMLanguageCode = &sCLMLanguageCode
-var CLMLanguageCode_EN_US = &sCLMLanguageCode_EN_US
-var CLMLanguageCode_HI_IN = &sCLMLanguageCode_HI_IN
-var CLMLanguageCode_ES_US = &sCLMLanguageCode_ES_US
-var CLMLanguageCode_EN_GB = &sCLMLanguageCode_EN_GB
-var CLMLanguageCode_EN_AU = &sCLMLanguageCode_EN_AU
-var CLMLanguageCode_DE_DE = &sCLMLanguageCode_DE_DE
-var CLMLanguageCode_JA_JP = &sCLMLanguageCode_JA_JP
-
-var ConflictException = &sConflictException
-var ConflictException_Message = &sConflictException_Message
-
-var ContentRedaction = &sContentRedaction
-var ContentRedaction_RedactionType = &sContentRedaction_RedactionType
-var ContentRedaction_RedactionOutput = &sContentRedaction_RedactionOutput
-var ContentRedaction_PiiEntityTypes = &sContentRedaction_PiiEntityTypes
-
-var _DataAccessRoleArn = &s_DataAccessRoleArn
-
-var _DateTime = &s_DateTime
-
-var _Double = &s_Double
-
-var _DurationInSeconds = &s_DurationInSeconds
-
-var EncryptionConfiguration = &sEncryptionConfiguration
-var EncryptionConfiguration_KMSEncryptionContext = &sEncryptionConfiguration_KMSEncryptionContext
-var EncryptionConfiguration_KMSKey = &sEncryptionConfiguration_KMSKey
-
-var _FailureReason = &s_FailureReason
-
-var _IdentifiedLanguageScore = &s_IdentifiedLanguageScore
-
-var InputDataConfig = &sInputDataConfig
-var InputDataConfig_S3Uri = &sInputDataConfig_S3Uri
-var InputDataConfig_TuningDataS3Uri = &sInputDataConfig_TuningDataS3Uri
-var InputDataConfig_DataAccessRoleArn = &sInputDataConfig_DataAccessRoleArn
-
-var InputType = &sInputType
-var InputType_REAL_TIME = &sInputType_REAL_TIME
-var InputType_POST_CALL = &sInputType_POST_CALL
-
-var InternalFailureException = &sInternalFailureException
-var InternalFailureException_Message = &sInternalFailureException_Message
-
-var InterruptionFilter = &sInterruptionFilter
-var InterruptionFilter_Threshold = &sInterruptionFilter_Threshold
-var InterruptionFilter_ParticipantRole = &sInterruptionFilter_ParticipantRole
-var InterruptionFilter_AbsoluteTimeRange = &sInterruptionFilter_AbsoluteTimeRange
-var InterruptionFilter_RelativeTimeRange = &sInterruptionFilter_RelativeTimeRange
-var InterruptionFilter_Negate = &sInterruptionFilter_Negate
-
-var _ItemId = &s_ItemId
-
-var JobExecutionSettings = &sJobExecutionSettings
-var JobExecutionSettings_AllowDeferredExecution = &sJobExecutionSettings_AllowDeferredExecution
-var JobExecutionSettings_DataAccessRoleArn = &sJobExecutionSettings_DataAccessRoleArn
-
-var _KMSEncryptionContextMap = &s_KMSEncryptionContextMap
-var _KMSEncryptionContextMap_key = &s_KMSEncryptionContextMap_key
-var _KMSEncryptionContextMap_value = &s_KMSEncryptionContextMap_value
-
-var _KMSKeyId = &s_KMSKeyId
-
-var LanguageCode = &sLanguageCode
-var LanguageCode_AF_ZA = &sLanguageCode_AF_ZA
-var LanguageCode_AR_AE = &sLanguageCode_AR_AE
-var LanguageCode_AR_SA = &sLanguageCode_AR_SA
-var LanguageCode_AM_ET = &sLanguageCode_AM_ET
-var LanguageCode_CY_GB = &sLanguageCode_CY_GB
-var LanguageCode_DA_DK = &sLanguageCode_DA_DK
-var LanguageCode_DE_CH = &sLanguageCode_DE_CH
-var LanguageCode_DE_DE = &sLanguageCode_DE_DE
-var LanguageCode_EN_AB = &sLanguageCode_EN_AB
-var LanguageCode_EN_AU = &sLanguageCode_EN_AU
-var LanguageCode_EN_GB = &sLanguageCode_EN_GB
-var LanguageCode_EN_IE = &sLanguageCode_EN_IE
-var LanguageCode_EN_IN = &sLanguageCode_EN_IN
-var LanguageCode_EN_US = &sLanguageCode_EN_US
-var LanguageCode_EN_WL = &sLanguageCode_EN_WL
-var LanguageCode_ES_ES = &sLanguageCode_ES_ES
-var LanguageCode_ES_MX = &sLanguageCode_ES_MX
-var LanguageCode_ES_US = &sLanguageCode_ES_US
-var LanguageCode_FA_AF = &sLanguageCode_FA_AF
-var LanguageCode_FA_IR = &sLanguageCode_FA_IR
-var LanguageCode_FR_CA = &sLanguageCode_FR_CA
-var LanguageCode_FR_FR = &sLanguageCode_FR_FR
-var LanguageCode_GA_IE = &sLanguageCode_GA_IE
-var LanguageCode_GD_GB = &sLanguageCode_GD_GB
-var LanguageCode_HE_IL = &sLanguageCode_HE_IL
-var LanguageCode_HI_IN = &sLanguageCode_HI_IN
-var LanguageCode_HT_HT = &sLanguageCode_HT_HT
-var LanguageCode_ID_ID = &sLanguageCode_ID_ID
-var LanguageCode_IT_IT = &sLanguageCode_IT_IT
-var LanguageCode_JA_JP = &sLanguageCode_JA_JP
-var LanguageCode_JV_ID = &sLanguageCode_JV_ID
-var LanguageCode_KM_KH = &sLanguageCode_KM_KH
-var LanguageCode_KO_KR = &sLanguageCode_KO_KR
-var LanguageCode_MY_MM = &sLanguageCode_MY_MM
-var LanguageCode_MS_MY = &sLanguageCode_MS_MY
-var LanguageCode_NL_NL = &sLanguageCode_NL_NL
-var LanguageCode_PT_BR = &sLanguageCode_PT_BR
-var LanguageCode_PT_PT = &sLanguageCode_PT_PT
-var LanguageCode_RU_RU = &sLanguageCode_RU_RU
-var LanguageCode_TA_IN = &sLanguageCode_TA_IN
-var LanguageCode_TE_IN = &sLanguageCode_TE_IN
-var LanguageCode_TR_TR = &sLanguageCode_TR_TR
-var LanguageCode_ZH_CN = &sLanguageCode_ZH_CN
-var LanguageCode_ZH_TW = &sLanguageCode_ZH_TW
-var LanguageCode_TH_TH = &sLanguageCode_TH_TH
-var LanguageCode_EN_ZA = &sLanguageCode_EN_ZA
-var LanguageCode_EN_NZ = &sLanguageCode_EN_NZ
-var LanguageCode_VI_VN = &sLanguageCode_VI_VN
-var LanguageCode_SV_SE = &sLanguageCode_SV_SE
-var LanguageCode_AB_GE = &sLanguageCode_AB_GE
-var LanguageCode_AST_ES = &sLanguageCode_AST_ES
-var LanguageCode_AZ_AZ = &sLanguageCode_AZ_AZ
-var LanguageCode_BA_RU = &sLanguageCode_BA_RU
-var LanguageCode_BE_BY = &sLanguageCode_BE_BY
-var LanguageCode_BG_BG = &sLanguageCode_BG_BG
-var LanguageCode_BN_IN = &sLanguageCode_BN_IN
-var LanguageCode_BS_BA = &sLanguageCode_BS_BA
-var LanguageCode_CA_ES = &sLanguageCode_CA_ES
-var LanguageCode_CKB_IQ = &sLanguageCode_CKB_IQ
-var LanguageCode_CKB_IR = &sLanguageCode_CKB_IR
-var LanguageCode_CS_CZ = &sLanguageCode_CS_CZ
-var LanguageCode_CY_WL = &sLanguageCode_CY_WL
-var LanguageCode_EL_GR = &sLanguageCode_EL_GR
-var LanguageCode_ET_EE = &sLanguageCode_ET_EE
-var LanguageCode_ET_ET = &sLanguageCode_ET_ET
-var LanguageCode_EU_ES = &sLanguageCode_EU_ES
-var LanguageCode_FI_FI = &sLanguageCode_FI_FI
-var LanguageCode_GL_ES = &sLanguageCode_GL_ES
-var LanguageCode_GU_IN = &sLanguageCode_GU_IN
-var LanguageCode_HA_NG = &sLanguageCode_HA_NG
-var LanguageCode_HR_HR = &sLanguageCode_HR_HR
-var LanguageCode_HU_HU = &sLanguageCode_HU_HU
-var LanguageCode_HY_AM = &sLanguageCode_HY_AM
-var LanguageCode_IS_IS = &sLanguageCode_IS_IS
-var LanguageCode_KA_GE = &sLanguageCode_KA_GE
-var LanguageCode_KAB_DZ = &sLanguageCode_KAB_DZ
-var LanguageCode_KK_KZ = &sLanguageCode_KK_KZ
-var LanguageCode_KN_IN = &sLanguageCode_KN_IN
-var LanguageCode_KY_KG = &sLanguageCode_KY_KG
-var LanguageCode_LG_IN = &sLanguageCode_LG_IN
-var LanguageCode_LT_LT = &sLanguageCode_LT_LT
-var LanguageCode_LV_LV = &sLanguageCode_LV_LV
-var LanguageCode_MHR_RU = &sLanguageCode_MHR_RU
-var LanguageCode_MI_NZ = &sLanguageCode_MI_NZ
-var LanguageCode_MK_MK = &sLanguageCode_MK_MK
-var LanguageCode_ML_IN = &sLanguageCode_ML_IN
-var LanguageCode_MN_MN = &sLanguageCode_MN_MN
-var LanguageCode_MR_IN = &sLanguageCode_MR_IN
-var LanguageCode_MT_MT = &sLanguageCode_MT_MT
-var LanguageCode_NO_NO = &sLanguageCode_NO_NO
-var LanguageCode_NE_NP = &sLanguageCode_NE_NP
-var LanguageCode_OR_IN = &sLanguageCode_OR_IN
-var LanguageCode_PA_IN = &sLanguageCode_PA_IN
-var LanguageCode_PL_PL = &sLanguageCode_PL_PL
-var LanguageCode_PS_AF = &sLanguageCode_PS_AF
-var LanguageCode_RO_RO = &sLanguageCode_RO_RO
-var LanguageCode_RW_RW = &sLanguageCode_RW_RW
-var LanguageCode_SI_LK = &sLanguageCode_SI_LK
-var LanguageCode_SK_SK = &sLanguageCode_SK_SK
-var LanguageCode_SL_SI = &sLanguageCode_SL_SI
-var LanguageCode_SO_SO = &sLanguageCode_SO_SO
-var LanguageCode_SQ_AL = &sLanguageCode_SQ_AL
-var LanguageCode_SR_RS = &sLanguageCode_SR_RS
-var LanguageCode_SU_ID = &sLanguageCode_SU_ID
-var LanguageCode_SW_BI = &sLanguageCode_SW_BI
-var LanguageCode_SW_KE = &sLanguageCode_SW_KE
-var LanguageCode_SW_RW = &sLanguageCode_SW_RW
-var LanguageCode_SW_TZ = &sLanguageCode_SW_TZ
-var LanguageCode_SW_UG = &sLanguageCode_SW_UG
-var LanguageCode_TL_PH = &sLanguageCode_TL_PH
-var LanguageCode_TT_RU = &sLanguageCode_TT_RU
-var LanguageCode_UG_CN = &sLanguageCode_UG_CN
-var LanguageCode_UK_UA = &sLanguageCode_UK_UA
-var LanguageCode_UZ_UZ = &sLanguageCode_UZ_UZ
-var LanguageCode_WO_SN = &sLanguageCode_WO_SN
-var LanguageCode_ZH_HK = &sLanguageCode_ZH_HK
-var LanguageCode_ZU_ZA = &sLanguageCode_ZU_ZA
-
-var LanguageCodeItem = &sLanguageCodeItem
-var LanguageCodeItem_LanguageCode = &sLanguageCodeItem_LanguageCode
-var LanguageCodeItem_DurationInSeconds = &sLanguageCodeItem_DurationInSeconds
-
-var _LanguageCodeList = &s_LanguageCodeList
-var _LanguageCodeList_member = &s_LanguageCodeList_member
-
-var LanguageDetectionMode = &sLanguageDetectionMode
-var LanguageDetectionMode_IDENTIFY_LANGUAGE = &sLanguageDetectionMode_IDENTIFY_LANGUAGE
-
-var LanguageIdSettings = &sLanguageIdSettings
-var LanguageIdSettings_VocabularyName = &sLanguageIdSettings_VocabularyName
-var LanguageIdSettings_VocabularyFilterName = &sLanguageIdSettings_VocabularyFilterName
-var LanguageIdSettings_LanguageModelName = &sLanguageIdSettings_LanguageModelName
-
-var _LanguageIdSettingsMap = &s_LanguageIdSettingsMap
-var _LanguageIdSettingsMap_key = &s_LanguageIdSettingsMap_key
-var _LanguageIdSettingsMap_value = &s_LanguageIdSettingsMap_value
-
-var LanguageModel = &sLanguageModel
-var LanguageModel_ModelName = &sLanguageModel_ModelName
-var LanguageModel_CreateTime = &sLanguageModel_CreateTime
-var LanguageModel_LastModifiedTime = &sLanguageModel_LastModifiedTime
-var LanguageModel_LanguageCode = &sLanguageModel_LanguageCode
-var LanguageModel_BaseModelName = &sLanguageModel_BaseModelName
-var LanguageModel_ModelStatus = &sLanguageModel_ModelStatus
-var LanguageModel_UpgradeAvailability = &sLanguageModel_UpgradeAvailability
-var LanguageModel_FailureReason = &sLanguageModel_FailureReason
-var LanguageModel_InputDataConfig = &sLanguageModel_InputDataConfig
-var LanguageModel_EncryptionConfiguration = &sLanguageModel_EncryptionConfiguration
-
-var _LanguageOptions = &s_LanguageOptions
-var _LanguageOptions_member = &s_LanguageOptions_member
-
-var LimitExceededException = &sLimitExceededException
-var LimitExceededException_Message = &sLimitExceededException_Message
-
-var _MaxAlternatives = &s_MaxAlternatives
-
-var _MaxResults = &s_MaxResults
-
-var _MaxSpeakers = &s_MaxSpeakers
-
-var Media = &sMedia
-var Media_MediaFileUri = &sMedia_MediaFileUri
-var Media_RedactedMediaFileUri = &sMedia_RedactedMediaFileUri
-
-var _MediaBytesBlob = &s_MediaBytesBlob
-
-var MediaFormat = &sMediaFormat
-var MediaFormat_MP3 = &sMediaFormat_MP3
-var MediaFormat_MP4 = &sMediaFormat_MP4
-var MediaFormat_WAV = &sMediaFormat_WAV
-var MediaFormat_FLAC = &sMediaFormat_FLAC
-var MediaFormat_OGG = &sMediaFormat_OGG
-var MediaFormat_AMR = &sMediaFormat_AMR
-var MediaFormat_WEBM = &sMediaFormat_WEBM
-var MediaFormat_M4A = &sMediaFormat_M4A
-
-var _MediaSampleRateHertz = &s_MediaSampleRateHertz
-
-var MedicalContentIdentificationType = &sMedicalContentIdentificationType
-var MedicalContentIdentificationType_PHI = &sMedicalContentIdentificationType_PHI
-
-var _MedicalMediaSampleRateHertz = &s_MedicalMediaSampleRateHertz
-
-var MedicalScribeChannelDefinition = &sMedicalScribeChannelDefinition
-var MedicalScribeChannelDefinition_ChannelId = &sMedicalScribeChannelDefinition_ChannelId
-var MedicalScribeChannelDefinition_ParticipantRole = &sMedicalScribeChannelDefinition_ParticipantRole
-
-var _MedicalScribeChannelDefinitions = &s_MedicalScribeChannelDefinitions
-var _MedicalScribeChannelDefinitions_member = &s_MedicalScribeChannelDefinitions_member
-
-var _MedicalScribeChannelId = &s_MedicalScribeChannelId
-
-var MedicalScribeContext = &sMedicalScribeContext
-var MedicalScribeContext_PatientContext = &sMedicalScribeContext_PatientContext
-
-var MedicalScribeJob = &sMedicalScribeJob
-var MedicalScribeJob_MedicalScribeJobName = &sMedicalScribeJob_MedicalScribeJobName
-var MedicalScribeJob_MedicalScribeJobStatus = &sMedicalScribeJob_MedicalScribeJobStatus
-var MedicalScribeJob_LanguageCode = &sMedicalScribeJob_LanguageCode
-var MedicalScribeJob_Media = &sMedicalScribeJob_Media
-var MedicalScribeJob_MedicalScribeOutput = &sMedicalScribeJob_MedicalScribeOutput
-var MedicalScribeJob_StartTime = &sMedicalScribeJob_StartTime
-var MedicalScribeJob_CreationTime = &sMedicalScribeJob_CreationTime
-var MedicalScribeJob_CompletionTime = &sMedicalScribeJob_CompletionTime
-var MedicalScribeJob_FailureReason = &sMedicalScribeJob_FailureReason
-var MedicalScribeJob_Settings = &sMedicalScribeJob_Settings
-var MedicalScribeJob_DataAccessRoleArn = &sMedicalScribeJob_DataAccessRoleArn
-var MedicalScribeJob_ChannelDefinitions = &sMedicalScribeJob_ChannelDefinitions
-var MedicalScribeJob_MedicalScribeContextProvided = &sMedicalScribeJob_MedicalScribeContextProvided
-var MedicalScribeJob_Tags = &sMedicalScribeJob_Tags
-
-var MedicalScribeJobStatus = &sMedicalScribeJobStatus
-var MedicalScribeJobStatus_QUEUED = &sMedicalScribeJobStatus_QUEUED
-var MedicalScribeJobStatus_IN_PROGRESS = &sMedicalScribeJobStatus_IN_PROGRESS
-var MedicalScribeJobStatus_FAILED = &sMedicalScribeJobStatus_FAILED
-var MedicalScribeJobStatus_COMPLETED = &sMedicalScribeJobStatus_COMPLETED
-
-var _MedicalScribeJobSummaries = &s_MedicalScribeJobSummaries
-var _MedicalScribeJobSummaries_member = &s_MedicalScribeJobSummaries_member
-
-var MedicalScribeJobSummary = &sMedicalScribeJobSummary
-var MedicalScribeJobSummary_MedicalScribeJobName = &sMedicalScribeJobSummary_MedicalScribeJobName
-var MedicalScribeJobSummary_CreationTime = &sMedicalScribeJobSummary_CreationTime
-var MedicalScribeJobSummary_StartTime = &sMedicalScribeJobSummary_StartTime
-var MedicalScribeJobSummary_CompletionTime = &sMedicalScribeJobSummary_CompletionTime
-var MedicalScribeJobSummary_LanguageCode = &sMedicalScribeJobSummary_LanguageCode
-var MedicalScribeJobSummary_MedicalScribeJobStatus = &sMedicalScribeJobSummary_MedicalScribeJobStatus
-var MedicalScribeJobSummary_FailureReason = &sMedicalScribeJobSummary_FailureReason
-
-var MedicalScribeLanguageCode = &sMedicalScribeLanguageCode
-var MedicalScribeLanguageCode_EN_US = &sMedicalScribeLanguageCode_EN_US
-
-var MedicalScribeNoteTemplate = &sMedicalScribeNoteTemplate
-var MedicalScribeNoteTemplate_HISTORY_AND_PHYSICAL = &sMedicalScribeNoteTemplate_HISTORY_AND_PHYSICAL
-var MedicalScribeNoteTemplate_GIRPP = &sMedicalScribeNoteTemplate_GIRPP
-var MedicalScribeNoteTemplate_BIRP = &sMedicalScribeNoteTemplate_BIRP
-var MedicalScribeNoteTemplate_SIRP = &sMedicalScribeNoteTemplate_SIRP
-var MedicalScribeNoteTemplate_DAP = &sMedicalScribeNoteTemplate_DAP
-var MedicalScribeNoteTemplate_BEHAVIORAL_SOAP = &sMedicalScribeNoteTemplate_BEHAVIORAL_SOAP
-var MedicalScribeNoteTemplate_PHYSICAL_SOAP = &sMedicalScribeNoteTemplate_PHYSICAL_SOAP
-
-var MedicalScribeOutput = &sMedicalScribeOutput
-var MedicalScribeOutput_TranscriptFileUri = &sMedicalScribeOutput_TranscriptFileUri
-var MedicalScribeOutput_ClinicalDocumentUri = &sMedicalScribeOutput_ClinicalDocumentUri
-
-var MedicalScribeParticipantRole = &sMedicalScribeParticipantRole
-var MedicalScribeParticipantRole_PATIENT = &sMedicalScribeParticipantRole_PATIENT
-var MedicalScribeParticipantRole_CLINICIAN = &sMedicalScribeParticipantRole_CLINICIAN
-
-var MedicalScribePatientContext = &sMedicalScribePatientContext
-var MedicalScribePatientContext_Pronouns = &sMedicalScribePatientContext_Pronouns
-
-var MedicalScribeSettings = &sMedicalScribeSettings
-var MedicalScribeSettings_ShowSpeakerLabels = &sMedicalScribeSettings_ShowSpeakerLabels
-var MedicalScribeSettings_MaxSpeakerLabels = &sMedicalScribeSettings_MaxSpeakerLabels
-var MedicalScribeSettings_ChannelIdentification = &sMedicalScribeSettings_ChannelIdentification
-var MedicalScribeSettings_VocabularyName = &sMedicalScribeSettings_VocabularyName
-var MedicalScribeSettings_VocabularyFilterName = &sMedicalScribeSettings_VocabularyFilterName
-var MedicalScribeSettings_VocabularyFilterMethod = &sMedicalScribeSettings_VocabularyFilterMethod
-var MedicalScribeSettings_ClinicalNoteGenerationSettings = &sMedicalScribeSettings_ClinicalNoteGenerationSettings
-
-var MedicalTranscript = &sMedicalTranscript
-var MedicalTranscript_TranscriptFileUri = &sMedicalTranscript_TranscriptFileUri
-
-var MedicalTranscriptionJob = &sMedicalTranscriptionJob
-var MedicalTranscriptionJob_MedicalTranscriptionJobName = &sMedicalTranscriptionJob_MedicalTranscriptionJobName
-var MedicalTranscriptionJob_TranscriptionJobStatus = &sMedicalTranscriptionJob_TranscriptionJobStatus
-var MedicalTranscriptionJob_LanguageCode = &sMedicalTranscriptionJob_LanguageCode
-var MedicalTranscriptionJob_MediaSampleRateHertz = &sMedicalTranscriptionJob_MediaSampleRateHertz
-var MedicalTranscriptionJob_MediaFormat = &sMedicalTranscriptionJob_MediaFormat
-var MedicalTranscriptionJob_Media = &sMedicalTranscriptionJob_Media
-var MedicalTranscriptionJob_Transcript = &sMedicalTranscriptionJob_Transcript
-var MedicalTranscriptionJob_StartTime = &sMedicalTranscriptionJob_StartTime
-var MedicalTranscriptionJob_CreationTime = &sMedicalTranscriptionJob_CreationTime
-var MedicalTranscriptionJob_CompletionTime = &sMedicalTranscriptionJob_CompletionTime
-var MedicalTranscriptionJob_FailureReason = &sMedicalTranscriptionJob_FailureReason
-var MedicalTranscriptionJob_Settings = &sMedicalTranscriptionJob_Settings
-var MedicalTranscriptionJob_ContentIdentificationType = &sMedicalTranscriptionJob_ContentIdentificationType
-var MedicalTranscriptionJob_Specialty = &sMedicalTranscriptionJob_Specialty
-var MedicalTranscriptionJob_Type = &sMedicalTranscriptionJob_Type
-var MedicalTranscriptionJob_Tags = &sMedicalTranscriptionJob_Tags
-
-var _MedicalTranscriptionJobSummaries = &s_MedicalTranscriptionJobSummaries
-var _MedicalTranscriptionJobSummaries_member = &s_MedicalTranscriptionJobSummaries_member
-
-var MedicalTranscriptionJobSummary = &sMedicalTranscriptionJobSummary
-var MedicalTranscriptionJobSummary_MedicalTranscriptionJobName = &sMedicalTranscriptionJobSummary_MedicalTranscriptionJobName
-var MedicalTranscriptionJobSummary_CreationTime = &sMedicalTranscriptionJobSummary_CreationTime
-var MedicalTranscriptionJobSummary_StartTime = &sMedicalTranscriptionJobSummary_StartTime
-var MedicalTranscriptionJobSummary_CompletionTime = &sMedicalTranscriptionJobSummary_CompletionTime
-var MedicalTranscriptionJobSummary_LanguageCode = &sMedicalTranscriptionJobSummary_LanguageCode
-var MedicalTranscriptionJobSummary_TranscriptionJobStatus = &sMedicalTranscriptionJobSummary_TranscriptionJobStatus
-var MedicalTranscriptionJobSummary_FailureReason = &sMedicalTranscriptionJobSummary_FailureReason
-var MedicalTranscriptionJobSummary_OutputLocationType = &sMedicalTranscriptionJobSummary_OutputLocationType
-var MedicalTranscriptionJobSummary_Specialty = &sMedicalTranscriptionJobSummary_Specialty
-var MedicalTranscriptionJobSummary_ContentIdentificationType = &sMedicalTranscriptionJobSummary_ContentIdentificationType
-var MedicalTranscriptionJobSummary_Type = &sMedicalTranscriptionJobSummary_Type
-
-var MedicalTranscriptionSetting = &sMedicalTranscriptionSetting
-var MedicalTranscriptionSetting_ShowSpeakerLabels = &sMedicalTranscriptionSetting_ShowSpeakerLabels
-var MedicalTranscriptionSetting_MaxSpeakerLabels = &sMedicalTranscriptionSetting_MaxSpeakerLabels
-var MedicalTranscriptionSetting_ChannelIdentification = &sMedicalTranscriptionSetting_ChannelIdentification
-var MedicalTranscriptionSetting_ShowAlternatives = &sMedicalTranscriptionSetting_ShowAlternatives
-var MedicalTranscriptionSetting_MaxAlternatives = &sMedicalTranscriptionSetting_MaxAlternatives
-var MedicalTranscriptionSetting_VocabularyName = &sMedicalTranscriptionSetting_VocabularyName
-
-var _ModelName = &s_ModelName
-
-var _Models = &s_Models
-var _Models_member = &s_Models_member
-
-var ModelSettings = &sModelSettings
-var ModelSettings_LanguageModelName = &sModelSettings_LanguageModelName
-
-var ModelStatus = &sModelStatus
-var ModelStatus_IN_PROGRESS = &sModelStatus_IN_PROGRESS
-var ModelStatus_FAILED = &sModelStatus_FAILED
-var ModelStatus_COMPLETED = &sModelStatus_COMPLETED
-
-var _NextToken = &s_NextToken
-
-var _NonEmptyString = &s_NonEmptyString
-
-var NonTalkTimeFilter = &sNonTalkTimeFilter
-var NonTalkTimeFilter_Threshold = &sNonTalkTimeFilter_Threshold
-var NonTalkTimeFilter_AbsoluteTimeRange = &sNonTalkTimeFilter_AbsoluteTimeRange
-var NonTalkTimeFilter_RelativeTimeRange = &sNonTalkTimeFilter_RelativeTimeRange
-var NonTalkTimeFilter_Negate = &sNonTalkTimeFilter_Negate
-
-var NotFoundException = &sNotFoundException
-var NotFoundException_Message = &sNotFoundException_Message
-
-var _NumberOfChannels = &s_NumberOfChannels
-
-var _NumberOfSpeakers = &s_NumberOfSpeakers
-
-var _OutputBucketName = &s_OutputBucketName
-
-var _OutputKey = &s_OutputKey
-
-var OutputLocationType = &sOutputLocationType
-var OutputLocationType_CUSTOMER_BUCKET = &sOutputLocationType_CUSTOMER_BUCKET
-var OutputLocationType_SERVICE_BUCKET = &sOutputLocationType_SERVICE_BUCKET
-
-var ParticipantRole = &sParticipantRole
-var ParticipantRole_AGENT = &sParticipantRole_AGENT
-var ParticipantRole_CUSTOMER = &sParticipantRole_CUSTOMER
-
-var _Percentage = &s_Percentage
-
-var _Phrase = &s_Phrase
-
-var _Phrases = &s_Phrases
-var _Phrases_member = &s_Phrases_member
-
-var PiiEntityType = &sPiiEntityType
-var PiiEntityType_BANK_ACCOUNT_NUMBER = &sPiiEntityType_BANK_ACCOUNT_NUMBER
-var PiiEntityType_BANK_ROUTING = &sPiiEntityType_BANK_ROUTING
-var PiiEntityType_CREDIT_DEBIT_NUMBER = &sPiiEntityType_CREDIT_DEBIT_NUMBER
-var PiiEntityType_CREDIT_DEBIT_CVV = &sPiiEntityType_CREDIT_DEBIT_CVV
-var PiiEntityType_CREDIT_DEBIT_EXPIRY = &sPiiEntityType_CREDIT_DEBIT_EXPIRY
-var PiiEntityType_PIN = &sPiiEntityType_PIN
-var PiiEntityType_EMAIL = &sPiiEntityType_EMAIL
-var PiiEntityType_ADDRESS = &sPiiEntityType_ADDRESS
-var PiiEntityType_NAME = &sPiiEntityType_NAME
-var PiiEntityType_PHONE = &sPiiEntityType_PHONE
-var PiiEntityType_SSN = &sPiiEntityType_SSN
-var PiiEntityType_DATE_TIME = &sPiiEntityType_DATE_TIME
-var PiiEntityType_PASSPORT_NUMBER = &sPiiEntityType_PASSPORT_NUMBER
-var PiiEntityType_DRIVER_ID = &sPiiEntityType_DRIVER_ID
-var PiiEntityType_URL = &sPiiEntityType_URL
-var PiiEntityType_AGE = &sPiiEntityType_AGE
-var PiiEntityType_USERNAME = &sPiiEntityType_USERNAME
-var PiiEntityType_PASSWORD = &sPiiEntityType_PASSWORD
-var PiiEntityType_AWS_ACCESS_KEY = &sPiiEntityType_AWS_ACCESS_KEY
-var PiiEntityType_AWS_SECRET_KEY = &sPiiEntityType_AWS_SECRET_KEY
-var PiiEntityType_IP_ADDRESS = &sPiiEntityType_IP_ADDRESS
-var PiiEntityType_MAC_ADDRESS = &sPiiEntityType_MAC_ADDRESS
-var PiiEntityType_LICENSE_PLATE = &sPiiEntityType_LICENSE_PLATE
-var PiiEntityType_VEHICLE_IDENTIFICATION_NUMBER = &sPiiEntityType_VEHICLE_IDENTIFICATION_NUMBER
-var PiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = &sPiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER
-var PiiEntityType_CA_HEALTH_NUMBER = &sPiiEntityType_CA_HEALTH_NUMBER
-var PiiEntityType_CA_SOCIAL_INSURANCE_NUMBER = &sPiiEntityType_CA_SOCIAL_INSURANCE_NUMBER
-var PiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = &sPiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER
-var PiiEntityType_SWIFT_CODE = &sPiiEntityType_SWIFT_CODE
-var PiiEntityType_ALL = &sPiiEntityType_ALL
-
-var _PiiEntityTypes = &s_PiiEntityTypes
-var _PiiEntityTypes_member = &s_PiiEntityTypes_member
-
-var _PrintableNonEmptyString = &s_PrintableNonEmptyString
-
-var Pronouns = &sPronouns
-var Pronouns_HE_HIM = &sPronouns_HE_HIM
-var Pronouns_SHE_HER = &sPronouns_SHE_HER
-var Pronouns_THEY_THEM = &sPronouns_THEY_THEM
-
-var RedactionOutput = &sRedactionOutput
-var RedactionOutput_REDACTED = &sRedactionOutput_REDACTED
-var RedactionOutput_REDACTED_AND_UNREDACTED = &sRedactionOutput_REDACTED_AND_UNREDACTED
-
-var RedactionType = &sRedactionType
-var RedactionType_PII = &sRedactionType_PII
-
-var RelativeTimeRange = &sRelativeTimeRange
-var RelativeTimeRange_StartPercentage = &sRelativeTimeRange_StartPercentage
-var RelativeTimeRange_EndPercentage = &sRelativeTimeRange_EndPercentage
-var RelativeTimeRange_First = &sRelativeTimeRange_First
-var RelativeTimeRange_Last = &sRelativeTimeRange_Last
-
-var Rule = &sRule
-var Rule_NonTalkTimeFilter = &sRule_NonTalkTimeFilter
-var Rule_InterruptionFilter = &sRule_InterruptionFilter
-var Rule_TranscriptFilter = &sRule_TranscriptFilter
-var Rule_SentimentFilter = &sRule_SentimentFilter
-
-var _RuleList = &s_RuleList
-var _RuleList_member = &s_RuleList_member
-
-var SentimentFilter = &sSentimentFilter
-var SentimentFilter_Sentiments = &sSentimentFilter_Sentiments
-var SentimentFilter_AbsoluteTimeRange = &sSentimentFilter_AbsoluteTimeRange
-var SentimentFilter_RelativeTimeRange = &sSentimentFilter_RelativeTimeRange
-var SentimentFilter_ParticipantRole = &sSentimentFilter_ParticipantRole
-var SentimentFilter_Negate = &sSentimentFilter_Negate
-
-var SentimentValue = &sSentimentValue
-var SentimentValue_POSITIVE = &sSentimentValue_POSITIVE
-var SentimentValue_NEGATIVE = &sSentimentValue_NEGATIVE
-var SentimentValue_NEUTRAL = &sSentimentValue_NEUTRAL
-var SentimentValue_MIXED = &sSentimentValue_MIXED
-
-var _SentimentValueList = &s_SentimentValueList
-var _SentimentValueList_member = &s_SentimentValueList_member
-
-var Settings = &sSettings
-var Settings_VocabularyName = &sSettings_VocabularyName
-var Settings_ShowSpeakerLabels = &sSettings_ShowSpeakerLabels
-var Settings_MaxSpeakerLabels = &sSettings_MaxSpeakerLabels
-var Settings_ChannelIdentification = &sSettings_ChannelIdentification
-var Settings_ShowAlternatives = &sSettings_ShowAlternatives
-var Settings_MaxAlternatives = &sSettings_MaxAlternatives
-var Settings_VocabularyFilterName = &sSettings_VocabularyFilterName
-var Settings_VocabularyFilterMethod = &sSettings_VocabularyFilterMethod
-
-var Specialty = &sSpecialty
-var Specialty_PRIMARYCARE = &sSpecialty_PRIMARYCARE
-
-var _String = &s_String
-
-var _StringTargetList = &s_StringTargetList
-var _StringTargetList_member = &s_StringTargetList_member
-
-var _SubtitleFileUris = &s_SubtitleFileUris
-var _SubtitleFileUris_member = &s_SubtitleFileUris_member
-
-var SubtitleFormat = &sSubtitleFormat
-var SubtitleFormat_VTT = &sSubtitleFormat_VTT
-var SubtitleFormat_SRT = &sSubtitleFormat_SRT
-
-var _SubtitleFormats = &s_SubtitleFormats
-var _SubtitleFormats_member = &s_SubtitleFormats_member
-
-var _SubtitleOutputStartIndex = &s_SubtitleOutputStartIndex
-
-var Subtitles = &sSubtitles
-var Subtitles_Formats = &sSubtitles_Formats
-var Subtitles_OutputStartIndex = &sSubtitles_OutputStartIndex
-
-var SubtitlesOutput = &sSubtitlesOutput
-var SubtitlesOutput_Formats = &sSubtitlesOutput_Formats
-var SubtitlesOutput_SubtitleFileUris = &sSubtitlesOutput_SubtitleFileUris
-var SubtitlesOutput_OutputStartIndex = &sSubtitlesOutput_OutputStartIndex
-
-var Summarization = &sSummarization
-var Summarization_GenerateAbstractiveSummary = &sSummarization_GenerateAbstractiveSummary
-
-var SyncItem = &sSyncItem
-var SyncItem_Id = &sSyncItem_Id
-var SyncItem_Content = &sSyncItem_Content
-var SyncItem_StartTime = &sSyncItem_StartTime
-var SyncItem_EndTime = &sSyncItem_EndTime
-var SyncItem_LanguageCode = &sSyncItem_LanguageCode
-var SyncItem_ChannelLabel = &sSyncItem_ChannelLabel
-var SyncItem_SpeakerLabel = &sSyncItem_SpeakerLabel
-var SyncItem_VocabularyFilterMatch = &sSyncItem_VocabularyFilterMatch
-var SyncItem_Redactions = &sSyncItem_Redactions
-
-var _SyncItemList = &s_SyncItemList
-var _SyncItemList_member = &s_SyncItemList_member
-
-var SyncLanguage = &sSyncLanguage
-var SyncLanguage_EN = &sSyncLanguage_EN
-var SyncLanguage_ES = &sSyncLanguage_ES
-var SyncLanguage_FR = &sSyncLanguage_FR
-var SyncLanguage_IT = &sSyncLanguage_IT
-var SyncLanguage_DE = &sSyncLanguage_DE
-var SyncLanguage_JA = &sSyncLanguage_JA
-var SyncLanguage_PT = &sSyncLanguage_PT
-var SyncLanguage_KO = &sSyncLanguage_KO
-var SyncLanguage_ZH_CN = &sSyncLanguage_ZH_CN
-var SyncLanguage_ZH_TW = &sSyncLanguage_ZH_TW
-var SyncLanguage_ZH_HK = &sSyncLanguage_ZH_HK
-
-var SyncLanguageCode = &sSyncLanguageCode
-var SyncLanguageCode_EN_US = &sSyncLanguageCode_EN_US
-var SyncLanguageCode_EN_AB = &sSyncLanguageCode_EN_AB
-var SyncLanguageCode_EN_AU = &sSyncLanguageCode_EN_AU
-var SyncLanguageCode_EN_GB = &sSyncLanguageCode_EN_GB
-var SyncLanguageCode_EN_IE = &sSyncLanguageCode_EN_IE
-var SyncLanguageCode_EN_IN = &sSyncLanguageCode_EN_IN
-var SyncLanguageCode_EN_WL = &sSyncLanguageCode_EN_WL
-var SyncLanguageCode_EN_ZA = &sSyncLanguageCode_EN_ZA
-var SyncLanguageCode_EN_NZ = &sSyncLanguageCode_EN_NZ
-var SyncLanguageCode_ES_US = &sSyncLanguageCode_ES_US
-var SyncLanguageCode_ES_ES = &sSyncLanguageCode_ES_ES
-var SyncLanguageCode_ES_MX = &sSyncLanguageCode_ES_MX
-var SyncLanguageCode_FR_FR = &sSyncLanguageCode_FR_FR
-var SyncLanguageCode_FR_CA = &sSyncLanguageCode_FR_CA
-var SyncLanguageCode_IT_IT = &sSyncLanguageCode_IT_IT
-var SyncLanguageCode_DE_DE = &sSyncLanguageCode_DE_DE
-var SyncLanguageCode_DE_CH = &sSyncLanguageCode_DE_CH
-var SyncLanguageCode_JA_JP = &sSyncLanguageCode_JA_JP
-var SyncLanguageCode_PT_BR = &sSyncLanguageCode_PT_BR
-var SyncLanguageCode_PT_PT = &sSyncLanguageCode_PT_PT
-var SyncLanguageCode_ZH_CN = &sSyncLanguageCode_ZH_CN
-var SyncLanguageCode_ZH_TW = &sSyncLanguageCode_ZH_TW
-var SyncLanguageCode_ZH_HK = &sSyncLanguageCode_ZH_HK
-var SyncLanguageCode_KO_KR = &sSyncLanguageCode_KO_KR
-
-var SyncLanguageCodeItem = &sSyncLanguageCodeItem
-var SyncLanguageCodeItem_LanguageCode = &sSyncLanguageCodeItem_LanguageCode
-var SyncLanguageCodeItem_DurationInSeconds = &sSyncLanguageCodeItem_DurationInSeconds
-
-var _SyncLanguageCodeList = &s_SyncLanguageCodeList
-var _SyncLanguageCodeList_member = &s_SyncLanguageCodeList_member
-
-var _SyncLanguageOptions = &s_SyncLanguageOptions
-var _SyncLanguageOptions_member = &s_SyncLanguageOptions_member
-
-var SyncMedia = &sSyncMedia
-var SyncMedia_MediaBytes = &sSyncMedia_MediaBytes
-var SyncMedia_MediaFileUri = &sSyncMedia_MediaFileUri
-
-var SyncOutputConfiguration = &sSyncOutputConfiguration
-var SyncOutputConfiguration_OutputMediaFileUri = &sSyncOutputConfiguration_OutputMediaFileUri
-
-var SyncRedaction = &sSyncRedaction
-var SyncRedaction_Type = &sSyncRedaction_Type
-
-var _SyncRedactionList = &s_SyncRedactionList
-var _SyncRedactionList_member = &s_SyncRedactionList_member
-
-var Tag = &sTag
-var Tag_Key = &sTag_Key
-var Tag_Value = &sTag_Value
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _TagList = &s_TagList
-var _TagList_member = &s_TagList_member
-
-var _TagValue = &s_TagValue
-
-var _TimestampMilliseconds = &s_TimestampMilliseconds
-
-var _ToxicityCategories = &s_ToxicityCategories
-var _ToxicityCategories_member = &s_ToxicityCategories_member
-
-var ToxicityCategory = &sToxicityCategory
-var ToxicityCategory_ALL = &sToxicityCategory_ALL
-
-var _ToxicityDetection = &s_ToxicityDetection
-var _ToxicityDetection_member = &s_ToxicityDetection_member
-
-var ToxicityDetectionSettings = &sToxicityDetectionSettings
-var ToxicityDetectionSettings_ToxicityCategories = &sToxicityDetectionSettings_ToxicityCategories
-
-var _TranscribeArn = &s_TranscribeArn
-
-var TranscribeAudioMetadata = &sTranscribeAudioMetadata
-var TranscribeAudioMetadata_LanguageCode = &sTranscribeAudioMetadata_LanguageCode
-var TranscribeAudioMetadata_LanguageCodes = &sTranscribeAudioMetadata_LanguageCodes
-var TranscribeAudioMetadata_MediaFormat = &sTranscribeAudioMetadata_MediaFormat
-var TranscribeAudioMetadata_MediaSampleRateHertz = &sTranscribeAudioMetadata_MediaSampleRateHertz
-var TranscribeAudioMetadata_SpeakersCount = &sTranscribeAudioMetadata_SpeakersCount
-var TranscribeAudioMetadata_NumberOfChannels = &sTranscribeAudioMetadata_NumberOfChannels
-
-var TranscribeAudioResults = &sTranscribeAudioResults
-var TranscribeAudioResults_Transcript = &sTranscribeAudioResults_Transcript
-var TranscribeAudioResults_Items = &sTranscribeAudioResults_Items
-
-var Transcript = &sTranscript
-var Transcript_TranscriptFileUri = &sTranscript_TranscriptFileUri
-var Transcript_RedactedTranscriptFileUri = &sTranscript_RedactedTranscriptFileUri
-
-var TranscriptFilter = &sTranscriptFilter
-var TranscriptFilter_TranscriptFilterType = &sTranscriptFilter_TranscriptFilterType
-var TranscriptFilter_AbsoluteTimeRange = &sTranscriptFilter_AbsoluteTimeRange
-var TranscriptFilter_RelativeTimeRange = &sTranscriptFilter_RelativeTimeRange
-var TranscriptFilter_ParticipantRole = &sTranscriptFilter_ParticipantRole
-var TranscriptFilter_Negate = &sTranscriptFilter_Negate
-var TranscriptFilter_Targets = &sTranscriptFilter_Targets
-
-var TranscriptFilterType = &sTranscriptFilterType
-var TranscriptFilterType_EXACT = &sTranscriptFilterType_EXACT
-
-var TranscriptionJob = &sTranscriptionJob
-var TranscriptionJob_TranscriptionJobName = &sTranscriptionJob_TranscriptionJobName
-var TranscriptionJob_TranscriptionJobStatus = &sTranscriptionJob_TranscriptionJobStatus
-var TranscriptionJob_LanguageCode = &sTranscriptionJob_LanguageCode
-var TranscriptionJob_MediaSampleRateHertz = &sTranscriptionJob_MediaSampleRateHertz
-var TranscriptionJob_MediaFormat = &sTranscriptionJob_MediaFormat
-var TranscriptionJob_Media = &sTranscriptionJob_Media
-var TranscriptionJob_Transcript = &sTranscriptionJob_Transcript
-var TranscriptionJob_StartTime = &sTranscriptionJob_StartTime
-var TranscriptionJob_CreationTime = &sTranscriptionJob_CreationTime
-var TranscriptionJob_CompletionTime = &sTranscriptionJob_CompletionTime
-var TranscriptionJob_FailureReason = &sTranscriptionJob_FailureReason
-var TranscriptionJob_Settings = &sTranscriptionJob_Settings
-var TranscriptionJob_ModelSettings = &sTranscriptionJob_ModelSettings
-var TranscriptionJob_JobExecutionSettings = &sTranscriptionJob_JobExecutionSettings
-var TranscriptionJob_ContentRedaction = &sTranscriptionJob_ContentRedaction
-var TranscriptionJob_IdentifyLanguage = &sTranscriptionJob_IdentifyLanguage
-var TranscriptionJob_IdentifyMultipleLanguages = &sTranscriptionJob_IdentifyMultipleLanguages
-var TranscriptionJob_LanguageOptions = &sTranscriptionJob_LanguageOptions
-var TranscriptionJob_IdentifiedLanguageScore = &sTranscriptionJob_IdentifiedLanguageScore
-var TranscriptionJob_LanguageCodes = &sTranscriptionJob_LanguageCodes
-var TranscriptionJob_Tags = &sTranscriptionJob_Tags
-var TranscriptionJob_Subtitles = &sTranscriptionJob_Subtitles
-var TranscriptionJob_LanguageIdSettings = &sTranscriptionJob_LanguageIdSettings
-var TranscriptionJob_ToxicityDetection = &sTranscriptionJob_ToxicityDetection
-
-var _TranscriptionJobName = &s_TranscriptionJobName
-
-var TranscriptionJobStatus = &sTranscriptionJobStatus
-var TranscriptionJobStatus_QUEUED = &sTranscriptionJobStatus_QUEUED
-var TranscriptionJobStatus_IN_PROGRESS = &sTranscriptionJobStatus_IN_PROGRESS
-var TranscriptionJobStatus_FAILED = &sTranscriptionJobStatus_FAILED
-var TranscriptionJobStatus_COMPLETED = &sTranscriptionJobStatus_COMPLETED
-
-var _TranscriptionJobSummaries = &s_TranscriptionJobSummaries
-var _TranscriptionJobSummaries_member = &s_TranscriptionJobSummaries_member
-
-var TranscriptionJobSummary = &sTranscriptionJobSummary
-var TranscriptionJobSummary_TranscriptionJobName = &sTranscriptionJobSummary_TranscriptionJobName
-var TranscriptionJobSummary_CreationTime = &sTranscriptionJobSummary_CreationTime
-var TranscriptionJobSummary_StartTime = &sTranscriptionJobSummary_StartTime
-var TranscriptionJobSummary_CompletionTime = &sTranscriptionJobSummary_CompletionTime
-var TranscriptionJobSummary_LanguageCode = &sTranscriptionJobSummary_LanguageCode
-var TranscriptionJobSummary_TranscriptionJobStatus = &sTranscriptionJobSummary_TranscriptionJobStatus
-var TranscriptionJobSummary_FailureReason = &sTranscriptionJobSummary_FailureReason
-var TranscriptionJobSummary_OutputLocationType = &sTranscriptionJobSummary_OutputLocationType
-var TranscriptionJobSummary_ContentRedaction = &sTranscriptionJobSummary_ContentRedaction
-var TranscriptionJobSummary_ModelSettings = &sTranscriptionJobSummary_ModelSettings
-var TranscriptionJobSummary_IdentifyLanguage = &sTranscriptionJobSummary_IdentifyLanguage
-var TranscriptionJobSummary_IdentifyMultipleLanguages = &sTranscriptionJobSummary_IdentifyMultipleLanguages
-var TranscriptionJobSummary_IdentifiedLanguageScore = &sTranscriptionJobSummary_IdentifiedLanguageScore
-var TranscriptionJobSummary_LanguageCodes = &sTranscriptionJobSummary_LanguageCodes
-var TranscriptionJobSummary_ToxicityDetection = &sTranscriptionJobSummary_ToxicityDetection
-
-var TranscriptResponse = &sTranscriptResponse
-var TranscriptResponse_Metadata = &sTranscriptResponse_Metadata
-var TranscriptResponse_Results = &sTranscriptResponse_Results
-var TranscriptResponse_RedactedResults = &sTranscriptResponse_RedactedResults
-
-var Type = &sType
-var Type_CONVERSATION = &sType_CONVERSATION
-var Type_DICTATION = &sType_DICTATION
-
-var _Uri = &s_Uri
-
-var _Vocabularies = &s_Vocabularies
-var _Vocabularies_member = &s_Vocabularies_member
-
-var VocabularyFilterEntry = &sVocabularyFilterEntry
-var VocabularyFilterEntry_Language = &sVocabularyFilterEntry_Language
-var VocabularyFilterEntry_VocabularyFilterName = &sVocabularyFilterEntry_VocabularyFilterName
-var VocabularyFilterEntry_Words = &sVocabularyFilterEntry_Words
-
-var _VocabularyFilterEntryList = &s_VocabularyFilterEntryList
-var _VocabularyFilterEntryList_member = &s_VocabularyFilterEntryList_member
-
-var VocabularyFilterInfo = &sVocabularyFilterInfo
-var VocabularyFilterInfo_VocabularyFilterName = &sVocabularyFilterInfo_VocabularyFilterName
-var VocabularyFilterInfo_LanguageCode = &sVocabularyFilterInfo_LanguageCode
-var VocabularyFilterInfo_LastModifiedTime = &sVocabularyFilterInfo_LastModifiedTime
-
-var VocabularyFilterMethod = &sVocabularyFilterMethod
-var VocabularyFilterMethod_REMOVE = &sVocabularyFilterMethod_REMOVE
-var VocabularyFilterMethod_MASK = &sVocabularyFilterMethod_MASK
-var VocabularyFilterMethod_TAG = &sVocabularyFilterMethod_TAG
-
-var _VocabularyFilterName = &s_VocabularyFilterName
-
-var _VocabularyFilters = &s_VocabularyFilters
-var _VocabularyFilters_member = &s_VocabularyFilters_member
-
-var VocabularyFilterSettings = &sVocabularyFilterSettings
-var VocabularyFilterSettings_VocabularyFilterMethod = &sVocabularyFilterSettings_VocabularyFilterMethod
-var VocabularyFilterSettings_Filters = &sVocabularyFilterSettings_Filters
-
-var VocabularyInfo = &sVocabularyInfo
-var VocabularyInfo_VocabularyName = &sVocabularyInfo_VocabularyName
-var VocabularyInfo_LanguageCode = &sVocabularyInfo_LanguageCode
-var VocabularyInfo_LastModifiedTime = &sVocabularyInfo_LastModifiedTime
-var VocabularyInfo_VocabularyState = &sVocabularyInfo_VocabularyState
-
-var _VocabularyName = &s_VocabularyName
-
-var VocabularyPhrase = &sVocabularyPhrase
-var VocabularyPhrase_Text = &sVocabularyPhrase_Text
-var VocabularyPhrase_DisplayAs = &sVocabularyPhrase_DisplayAs
-
-var _VocabularyPhraseList = &s_VocabularyPhraseList
-var _VocabularyPhraseList_member = &s_VocabularyPhraseList_member
-
-var VocabularySettingsEntry = &sVocabularySettingsEntry
-var VocabularySettingsEntry_Language = &sVocabularySettingsEntry_Language
-var VocabularySettingsEntry_VocabularyName = &sVocabularySettingsEntry_VocabularyName
-var VocabularySettingsEntry_Phrases = &sVocabularySettingsEntry_Phrases
-
-var _VocabularySettingsList = &s_VocabularySettingsList
-var _VocabularySettingsList_member = &s_VocabularySettingsList_member
-
-var VocabularyState = &sVocabularyState
-var VocabularyState_PENDING = &sVocabularyState_PENDING
-var VocabularyState_READY = &sVocabularyState_READY
-var VocabularyState_FAILED = &sVocabularyState_FAILED
-
-var _VocabularyText = &s_VocabularyText
-
-var _Word = &s_Word
-
-var _Words = &s_Words
-var _Words_member = &s_Words_member
-
-var CreateCallAnalyticsCategoryRequest = &sCreateCallAnalyticsCategoryRequest
-var CreateCallAnalyticsCategoryRequest_CategoryName = &sCreateCallAnalyticsCategoryRequest_CategoryName
-var CreateCallAnalyticsCategoryRequest_Rules = &sCreateCallAnalyticsCategoryRequest_Rules
-var CreateCallAnalyticsCategoryRequest_Tags = &sCreateCallAnalyticsCategoryRequest_Tags
-var CreateCallAnalyticsCategoryRequest_InputType = &sCreateCallAnalyticsCategoryRequest_InputType
-
-var CreateCallAnalyticsCategoryResponse = &sCreateCallAnalyticsCategoryResponse
-var CreateCallAnalyticsCategoryResponse_CategoryProperties = &sCreateCallAnalyticsCategoryResponse_CategoryProperties
-
-var CreateLanguageModelRequest = &sCreateLanguageModelRequest
-var CreateLanguageModelRequest_LanguageCode = &sCreateLanguageModelRequest_LanguageCode
-var CreateLanguageModelRequest_BaseModelName = &sCreateLanguageModelRequest_BaseModelName
-var CreateLanguageModelRequest_ModelName = &sCreateLanguageModelRequest_ModelName
-var CreateLanguageModelRequest_InputDataConfig = &sCreateLanguageModelRequest_InputDataConfig
-var CreateLanguageModelRequest_EncryptionConfiguration = &sCreateLanguageModelRequest_EncryptionConfiguration
-var CreateLanguageModelRequest_Tags = &sCreateLanguageModelRequest_Tags
-
-var CreateLanguageModelResponse = &sCreateLanguageModelResponse
-var CreateLanguageModelResponse_LanguageCode = &sCreateLanguageModelResponse_LanguageCode
-var CreateLanguageModelResponse_BaseModelName = &sCreateLanguageModelResponse_BaseModelName
-var CreateLanguageModelResponse_ModelName = &sCreateLanguageModelResponse_ModelName
-var CreateLanguageModelResponse_InputDataConfig = &sCreateLanguageModelResponse_InputDataConfig
-var CreateLanguageModelResponse_ModelStatus = &sCreateLanguageModelResponse_ModelStatus
-
-var CreateMedicalVocabularyRequest = &sCreateMedicalVocabularyRequest
-var CreateMedicalVocabularyRequest_VocabularyName = &sCreateMedicalVocabularyRequest_VocabularyName
-var CreateMedicalVocabularyRequest_LanguageCode = &sCreateMedicalVocabularyRequest_LanguageCode
-var CreateMedicalVocabularyRequest_VocabularyFileUri = &sCreateMedicalVocabularyRequest_VocabularyFileUri
-var CreateMedicalVocabularyRequest_Tags = &sCreateMedicalVocabularyRequest_Tags
-
-var CreateMedicalVocabularyResponse = &sCreateMedicalVocabularyResponse
-var CreateMedicalVocabularyResponse_VocabularyName = &sCreateMedicalVocabularyResponse_VocabularyName
-var CreateMedicalVocabularyResponse_LanguageCode = &sCreateMedicalVocabularyResponse_LanguageCode
-var CreateMedicalVocabularyResponse_VocabularyState = &sCreateMedicalVocabularyResponse_VocabularyState
-var CreateMedicalVocabularyResponse_LastModifiedTime = &sCreateMedicalVocabularyResponse_LastModifiedTime
-var CreateMedicalVocabularyResponse_FailureReason = &sCreateMedicalVocabularyResponse_FailureReason
-
-var CreateVocabularyFilterRequest = &sCreateVocabularyFilterRequest
-var CreateVocabularyFilterRequest_VocabularyFilterName = &sCreateVocabularyFilterRequest_VocabularyFilterName
-var CreateVocabularyFilterRequest_LanguageCode = &sCreateVocabularyFilterRequest_LanguageCode
-var CreateVocabularyFilterRequest_Words = &sCreateVocabularyFilterRequest_Words
-var CreateVocabularyFilterRequest_VocabularyFilterFileUri = &sCreateVocabularyFilterRequest_VocabularyFilterFileUri
-var CreateVocabularyFilterRequest_Tags = &sCreateVocabularyFilterRequest_Tags
-var CreateVocabularyFilterRequest_DataAccessRoleArn = &sCreateVocabularyFilterRequest_DataAccessRoleArn
-var CreateVocabularyFilterRequest_EncryptionConfiguration = &sCreateVocabularyFilterRequest_EncryptionConfiguration
-
-var CreateVocabularyFilterResponse = &sCreateVocabularyFilterResponse
-var CreateVocabularyFilterResponse_VocabularyFilterName = &sCreateVocabularyFilterResponse_VocabularyFilterName
-var CreateVocabularyFilterResponse_LanguageCode = &sCreateVocabularyFilterResponse_LanguageCode
-var CreateVocabularyFilterResponse_LastModifiedTime = &sCreateVocabularyFilterResponse_LastModifiedTime
-
-var CreateVocabularyRequest = &sCreateVocabularyRequest
-var CreateVocabularyRequest_VocabularyName = &sCreateVocabularyRequest_VocabularyName
-var CreateVocabularyRequest_LanguageCode = &sCreateVocabularyRequest_LanguageCode
-var CreateVocabularyRequest_Phrases = &sCreateVocabularyRequest_Phrases
-var CreateVocabularyRequest_VocabularyFileUri = &sCreateVocabularyRequest_VocabularyFileUri
-var CreateVocabularyRequest_Tags = &sCreateVocabularyRequest_Tags
-var CreateVocabularyRequest_DataAccessRoleArn = &sCreateVocabularyRequest_DataAccessRoleArn
-var CreateVocabularyRequest_EncryptionConfiguration = &sCreateVocabularyRequest_EncryptionConfiguration
-
-var CreateVocabularyResponse = &sCreateVocabularyResponse
-var CreateVocabularyResponse_VocabularyName = &sCreateVocabularyResponse_VocabularyName
-var CreateVocabularyResponse_LanguageCode = &sCreateVocabularyResponse_LanguageCode
-var CreateVocabularyResponse_VocabularyState = &sCreateVocabularyResponse_VocabularyState
-var CreateVocabularyResponse_LastModifiedTime = &sCreateVocabularyResponse_LastModifiedTime
-var CreateVocabularyResponse_FailureReason = &sCreateVocabularyResponse_FailureReason
-
-var DeleteCallAnalyticsCategoryRequest = &sDeleteCallAnalyticsCategoryRequest
-var DeleteCallAnalyticsCategoryRequest_CategoryName = &sDeleteCallAnalyticsCategoryRequest_CategoryName
-
-var DeleteCallAnalyticsCategoryResponse = &sDeleteCallAnalyticsCategoryResponse
-
-var DeleteCallAnalyticsJobRequest = &sDeleteCallAnalyticsJobRequest
-var DeleteCallAnalyticsJobRequest_CallAnalyticsJobName = &sDeleteCallAnalyticsJobRequest_CallAnalyticsJobName
-
-var DeleteCallAnalyticsJobResponse = &sDeleteCallAnalyticsJobResponse
-
-var DeleteLanguageModelRequest = &sDeleteLanguageModelRequest
-var DeleteLanguageModelRequest_ModelName = &sDeleteLanguageModelRequest_ModelName
-
-var DeleteMedicalScribeJobRequest = &sDeleteMedicalScribeJobRequest
-var DeleteMedicalScribeJobRequest_MedicalScribeJobName = &sDeleteMedicalScribeJobRequest_MedicalScribeJobName
-
-var DeleteMedicalTranscriptionJobRequest = &sDeleteMedicalTranscriptionJobRequest
-var DeleteMedicalTranscriptionJobRequest_MedicalTranscriptionJobName = &sDeleteMedicalTranscriptionJobRequest_MedicalTranscriptionJobName
-
-var DeleteMedicalVocabularyRequest = &sDeleteMedicalVocabularyRequest
-var DeleteMedicalVocabularyRequest_VocabularyName = &sDeleteMedicalVocabularyRequest_VocabularyName
-
-var DeleteTranscriptionJobRequest = &sDeleteTranscriptionJobRequest
-var DeleteTranscriptionJobRequest_TranscriptionJobName = &sDeleteTranscriptionJobRequest_TranscriptionJobName
-
-var DeleteVocabularyFilterRequest = &sDeleteVocabularyFilterRequest
-var DeleteVocabularyFilterRequest_VocabularyFilterName = &sDeleteVocabularyFilterRequest_VocabularyFilterName
-
-var DeleteVocabularyRequest = &sDeleteVocabularyRequest
-var DeleteVocabularyRequest_VocabularyName = &sDeleteVocabularyRequest_VocabularyName
-
-var DescribeLanguageModelRequest = &sDescribeLanguageModelRequest
-var DescribeLanguageModelRequest_ModelName = &sDescribeLanguageModelRequest_ModelName
-
-var DescribeLanguageModelResponse = &sDescribeLanguageModelResponse
-var DescribeLanguageModelResponse_LanguageModel = &sDescribeLanguageModelResponse_LanguageModel
-
-var GetCallAnalyticsCategoryRequest = &sGetCallAnalyticsCategoryRequest
-var GetCallAnalyticsCategoryRequest_CategoryName = &sGetCallAnalyticsCategoryRequest_CategoryName
-
-var GetCallAnalyticsCategoryResponse = &sGetCallAnalyticsCategoryResponse
-var GetCallAnalyticsCategoryResponse_CategoryProperties = &sGetCallAnalyticsCategoryResponse_CategoryProperties
-
-var GetCallAnalyticsJobRequest = &sGetCallAnalyticsJobRequest
-var GetCallAnalyticsJobRequest_CallAnalyticsJobName = &sGetCallAnalyticsJobRequest_CallAnalyticsJobName
-
-var GetCallAnalyticsJobResponse = &sGetCallAnalyticsJobResponse
-var GetCallAnalyticsJobResponse_CallAnalyticsJob = &sGetCallAnalyticsJobResponse_CallAnalyticsJob
-
-var GetMedicalScribeJobRequest = &sGetMedicalScribeJobRequest
-var GetMedicalScribeJobRequest_MedicalScribeJobName = &sGetMedicalScribeJobRequest_MedicalScribeJobName
-
-var GetMedicalScribeJobResponse = &sGetMedicalScribeJobResponse
-var GetMedicalScribeJobResponse_MedicalScribeJob = &sGetMedicalScribeJobResponse_MedicalScribeJob
-
-var GetMedicalTranscriptionJobRequest = &sGetMedicalTranscriptionJobRequest
-var GetMedicalTranscriptionJobRequest_MedicalTranscriptionJobName = &sGetMedicalTranscriptionJobRequest_MedicalTranscriptionJobName
-
-var GetMedicalTranscriptionJobResponse = &sGetMedicalTranscriptionJobResponse
-var GetMedicalTranscriptionJobResponse_MedicalTranscriptionJob = &sGetMedicalTranscriptionJobResponse_MedicalTranscriptionJob
-
-var GetMedicalVocabularyRequest = &sGetMedicalVocabularyRequest
-var GetMedicalVocabularyRequest_VocabularyName = &sGetMedicalVocabularyRequest_VocabularyName
-
-var GetMedicalVocabularyResponse = &sGetMedicalVocabularyResponse
-var GetMedicalVocabularyResponse_VocabularyName = &sGetMedicalVocabularyResponse_VocabularyName
-var GetMedicalVocabularyResponse_LanguageCode = &sGetMedicalVocabularyResponse_LanguageCode
-var GetMedicalVocabularyResponse_VocabularyState = &sGetMedicalVocabularyResponse_VocabularyState
-var GetMedicalVocabularyResponse_LastModifiedTime = &sGetMedicalVocabularyResponse_LastModifiedTime
-var GetMedicalVocabularyResponse_FailureReason = &sGetMedicalVocabularyResponse_FailureReason
-var GetMedicalVocabularyResponse_DownloadUri = &sGetMedicalVocabularyResponse_DownloadUri
-
-var GetTranscriptionJobRequest = &sGetTranscriptionJobRequest
-var GetTranscriptionJobRequest_TranscriptionJobName = &sGetTranscriptionJobRequest_TranscriptionJobName
-
-var GetTranscriptionJobResponse = &sGetTranscriptionJobResponse
-var GetTranscriptionJobResponse_TranscriptionJob = &sGetTranscriptionJobResponse_TranscriptionJob
-
-var GetVocabularyFilterRequest = &sGetVocabularyFilterRequest
-var GetVocabularyFilterRequest_VocabularyFilterName = &sGetVocabularyFilterRequest_VocabularyFilterName
-
-var GetVocabularyFilterResponse = &sGetVocabularyFilterResponse
-var GetVocabularyFilterResponse_VocabularyFilterName = &sGetVocabularyFilterResponse_VocabularyFilterName
-var GetVocabularyFilterResponse_LanguageCode = &sGetVocabularyFilterResponse_LanguageCode
-var GetVocabularyFilterResponse_LastModifiedTime = &sGetVocabularyFilterResponse_LastModifiedTime
-var GetVocabularyFilterResponse_DownloadUri = &sGetVocabularyFilterResponse_DownloadUri
-var GetVocabularyFilterResponse_DataAccessRoleArn = &sGetVocabularyFilterResponse_DataAccessRoleArn
-var GetVocabularyFilterResponse_EncryptionConfiguration = &sGetVocabularyFilterResponse_EncryptionConfiguration
-
-var GetVocabularyRequest = &sGetVocabularyRequest
-var GetVocabularyRequest_VocabularyName = &sGetVocabularyRequest_VocabularyName
-
-var GetVocabularyResponse = &sGetVocabularyResponse
-var GetVocabularyResponse_VocabularyName = &sGetVocabularyResponse_VocabularyName
-var GetVocabularyResponse_LanguageCode = &sGetVocabularyResponse_LanguageCode
-var GetVocabularyResponse_VocabularyState = &sGetVocabularyResponse_VocabularyState
-var GetVocabularyResponse_LastModifiedTime = &sGetVocabularyResponse_LastModifiedTime
-var GetVocabularyResponse_FailureReason = &sGetVocabularyResponse_FailureReason
-var GetVocabularyResponse_DownloadUri = &sGetVocabularyResponse_DownloadUri
-var GetVocabularyResponse_DataAccessRoleArn = &sGetVocabularyResponse_DataAccessRoleArn
-var GetVocabularyResponse_EncryptionConfiguration = &sGetVocabularyResponse_EncryptionConfiguration
-
-var ListCallAnalyticsCategoriesRequest = &sListCallAnalyticsCategoriesRequest
-var ListCallAnalyticsCategoriesRequest_NextToken = &sListCallAnalyticsCategoriesRequest_NextToken
-var ListCallAnalyticsCategoriesRequest_MaxResults = &sListCallAnalyticsCategoriesRequest_MaxResults
-
-var ListCallAnalyticsCategoriesResponse = &sListCallAnalyticsCategoriesResponse
-var ListCallAnalyticsCategoriesResponse_NextToken = &sListCallAnalyticsCategoriesResponse_NextToken
-var ListCallAnalyticsCategoriesResponse_Categories = &sListCallAnalyticsCategoriesResponse_Categories
-
-var ListCallAnalyticsJobsRequest = &sListCallAnalyticsJobsRequest
-var ListCallAnalyticsJobsRequest_Status = &sListCallAnalyticsJobsRequest_Status
-var ListCallAnalyticsJobsRequest_JobNameContains = &sListCallAnalyticsJobsRequest_JobNameContains
-var ListCallAnalyticsJobsRequest_NextToken = &sListCallAnalyticsJobsRequest_NextToken
-var ListCallAnalyticsJobsRequest_MaxResults = &sListCallAnalyticsJobsRequest_MaxResults
-
-var ListCallAnalyticsJobsResponse = &sListCallAnalyticsJobsResponse
-var ListCallAnalyticsJobsResponse_Status = &sListCallAnalyticsJobsResponse_Status
-var ListCallAnalyticsJobsResponse_NextToken = &sListCallAnalyticsJobsResponse_NextToken
-var ListCallAnalyticsJobsResponse_CallAnalyticsJobSummaries = &sListCallAnalyticsJobsResponse_CallAnalyticsJobSummaries
-
-var ListLanguageModelsRequest = &sListLanguageModelsRequest
-var ListLanguageModelsRequest_StatusEquals = &sListLanguageModelsRequest_StatusEquals
-var ListLanguageModelsRequest_NameContains = &sListLanguageModelsRequest_NameContains
-var ListLanguageModelsRequest_NextToken = &sListLanguageModelsRequest_NextToken
-var ListLanguageModelsRequest_MaxResults = &sListLanguageModelsRequest_MaxResults
-
-var ListLanguageModelsResponse = &sListLanguageModelsResponse
-var ListLanguageModelsResponse_NextToken = &sListLanguageModelsResponse_NextToken
-var ListLanguageModelsResponse_Models = &sListLanguageModelsResponse_Models
-
-var ListMedicalScribeJobsRequest = &sListMedicalScribeJobsRequest
-var ListMedicalScribeJobsRequest_Status = &sListMedicalScribeJobsRequest_Status
-var ListMedicalScribeJobsRequest_JobNameContains = &sListMedicalScribeJobsRequest_JobNameContains
-var ListMedicalScribeJobsRequest_NextToken = &sListMedicalScribeJobsRequest_NextToken
-var ListMedicalScribeJobsRequest_MaxResults = &sListMedicalScribeJobsRequest_MaxResults
-
-var ListMedicalScribeJobsResponse = &sListMedicalScribeJobsResponse
-var ListMedicalScribeJobsResponse_Status = &sListMedicalScribeJobsResponse_Status
-var ListMedicalScribeJobsResponse_NextToken = &sListMedicalScribeJobsResponse_NextToken
-var ListMedicalScribeJobsResponse_MedicalScribeJobSummaries = &sListMedicalScribeJobsResponse_MedicalScribeJobSummaries
-
-var ListMedicalTranscriptionJobsRequest = &sListMedicalTranscriptionJobsRequest
-var ListMedicalTranscriptionJobsRequest_Status = &sListMedicalTranscriptionJobsRequest_Status
-var ListMedicalTranscriptionJobsRequest_JobNameContains = &sListMedicalTranscriptionJobsRequest_JobNameContains
-var ListMedicalTranscriptionJobsRequest_NextToken = &sListMedicalTranscriptionJobsRequest_NextToken
-var ListMedicalTranscriptionJobsRequest_MaxResults = &sListMedicalTranscriptionJobsRequest_MaxResults
-
-var ListMedicalTranscriptionJobsResponse = &sListMedicalTranscriptionJobsResponse
-var ListMedicalTranscriptionJobsResponse_Status = &sListMedicalTranscriptionJobsResponse_Status
-var ListMedicalTranscriptionJobsResponse_NextToken = &sListMedicalTranscriptionJobsResponse_NextToken
-var ListMedicalTranscriptionJobsResponse_MedicalTranscriptionJobSummaries = &sListMedicalTranscriptionJobsResponse_MedicalTranscriptionJobSummaries
-
-var ListMedicalVocabulariesRequest = &sListMedicalVocabulariesRequest
-var ListMedicalVocabulariesRequest_NextToken = &sListMedicalVocabulariesRequest_NextToken
-var ListMedicalVocabulariesRequest_MaxResults = &sListMedicalVocabulariesRequest_MaxResults
-var ListMedicalVocabulariesRequest_StateEquals = &sListMedicalVocabulariesRequest_StateEquals
-var ListMedicalVocabulariesRequest_NameContains = &sListMedicalVocabulariesRequest_NameContains
-
-var ListMedicalVocabulariesResponse = &sListMedicalVocabulariesResponse
-var ListMedicalVocabulariesResponse_Status = &sListMedicalVocabulariesResponse_Status
-var ListMedicalVocabulariesResponse_NextToken = &sListMedicalVocabulariesResponse_NextToken
-var ListMedicalVocabulariesResponse_Vocabularies = &sListMedicalVocabulariesResponse_Vocabularies
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_ResourceArn = &sListTagsForResourceResponse_ResourceArn
-var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
-
-var ListTranscriptionJobsRequest = &sListTranscriptionJobsRequest
-var ListTranscriptionJobsRequest_Status = &sListTranscriptionJobsRequest_Status
-var ListTranscriptionJobsRequest_JobNameContains = &sListTranscriptionJobsRequest_JobNameContains
-var ListTranscriptionJobsRequest_NextToken = &sListTranscriptionJobsRequest_NextToken
-var ListTranscriptionJobsRequest_MaxResults = &sListTranscriptionJobsRequest_MaxResults
-
-var ListTranscriptionJobsResponse = &sListTranscriptionJobsResponse
-var ListTranscriptionJobsResponse_Status = &sListTranscriptionJobsResponse_Status
-var ListTranscriptionJobsResponse_NextToken = &sListTranscriptionJobsResponse_NextToken
-var ListTranscriptionJobsResponse_TranscriptionJobSummaries = &sListTranscriptionJobsResponse_TranscriptionJobSummaries
-
-var ListVocabulariesRequest = &sListVocabulariesRequest
-var ListVocabulariesRequest_NextToken = &sListVocabulariesRequest_NextToken
-var ListVocabulariesRequest_MaxResults = &sListVocabulariesRequest_MaxResults
-var ListVocabulariesRequest_StateEquals = &sListVocabulariesRequest_StateEquals
-var ListVocabulariesRequest_NameContains = &sListVocabulariesRequest_NameContains
-
-var ListVocabulariesResponse = &sListVocabulariesResponse
-var ListVocabulariesResponse_Status = &sListVocabulariesResponse_Status
-var ListVocabulariesResponse_NextToken = &sListVocabulariesResponse_NextToken
-var ListVocabulariesResponse_Vocabularies = &sListVocabulariesResponse_Vocabularies
-
-var ListVocabularyFiltersRequest = &sListVocabularyFiltersRequest
-var ListVocabularyFiltersRequest_NextToken = &sListVocabularyFiltersRequest_NextToken
-var ListVocabularyFiltersRequest_MaxResults = &sListVocabularyFiltersRequest_MaxResults
-var ListVocabularyFiltersRequest_NameContains = &sListVocabularyFiltersRequest_NameContains
-
-var ListVocabularyFiltersResponse = &sListVocabularyFiltersResponse
-var ListVocabularyFiltersResponse_NextToken = &sListVocabularyFiltersResponse_NextToken
-var ListVocabularyFiltersResponse_VocabularyFilters = &sListVocabularyFiltersResponse_VocabularyFilters
-
-var StartCallAnalyticsJobRequest = &sStartCallAnalyticsJobRequest
-var StartCallAnalyticsJobRequest_CallAnalyticsJobName = &sStartCallAnalyticsJobRequest_CallAnalyticsJobName
-var StartCallAnalyticsJobRequest_Media = &sStartCallAnalyticsJobRequest_Media
-var StartCallAnalyticsJobRequest_OutputLocation = &sStartCallAnalyticsJobRequest_OutputLocation
-var StartCallAnalyticsJobRequest_OutputEncryptionKMSKeyId = &sStartCallAnalyticsJobRequest_OutputEncryptionKMSKeyId
-var StartCallAnalyticsJobRequest_DataAccessRoleArn = &sStartCallAnalyticsJobRequest_DataAccessRoleArn
-var StartCallAnalyticsJobRequest_Settings = &sStartCallAnalyticsJobRequest_Settings
-var StartCallAnalyticsJobRequest_Tags = &sStartCallAnalyticsJobRequest_Tags
-var StartCallAnalyticsJobRequest_ChannelDefinitions = &sStartCallAnalyticsJobRequest_ChannelDefinitions
-
-var StartCallAnalyticsJobResponse = &sStartCallAnalyticsJobResponse
-var StartCallAnalyticsJobResponse_CallAnalyticsJob = &sStartCallAnalyticsJobResponse_CallAnalyticsJob
-
-var StartMedicalScribeJobRequest = &sStartMedicalScribeJobRequest
-var StartMedicalScribeJobRequest_MedicalScribeJobName = &sStartMedicalScribeJobRequest_MedicalScribeJobName
-var StartMedicalScribeJobRequest_Media = &sStartMedicalScribeJobRequest_Media
-var StartMedicalScribeJobRequest_OutputBucketName = &sStartMedicalScribeJobRequest_OutputBucketName
-var StartMedicalScribeJobRequest_OutputEncryptionKMSKeyId = &sStartMedicalScribeJobRequest_OutputEncryptionKMSKeyId
-var StartMedicalScribeJobRequest_KMSEncryptionContext = &sStartMedicalScribeJobRequest_KMSEncryptionContext
-var StartMedicalScribeJobRequest_DataAccessRoleArn = &sStartMedicalScribeJobRequest_DataAccessRoleArn
-var StartMedicalScribeJobRequest_Settings = &sStartMedicalScribeJobRequest_Settings
-var StartMedicalScribeJobRequest_ChannelDefinitions = &sStartMedicalScribeJobRequest_ChannelDefinitions
-var StartMedicalScribeJobRequest_Tags = &sStartMedicalScribeJobRequest_Tags
-var StartMedicalScribeJobRequest_MedicalScribeContext = &sStartMedicalScribeJobRequest_MedicalScribeContext
-
-var StartMedicalScribeJobResponse = &sStartMedicalScribeJobResponse
-var StartMedicalScribeJobResponse_MedicalScribeJob = &sStartMedicalScribeJobResponse_MedicalScribeJob
-
-var StartMedicalTranscriptionJobRequest = &sStartMedicalTranscriptionJobRequest
-var StartMedicalTranscriptionJobRequest_MedicalTranscriptionJobName = &sStartMedicalTranscriptionJobRequest_MedicalTranscriptionJobName
-var StartMedicalTranscriptionJobRequest_LanguageCode = &sStartMedicalTranscriptionJobRequest_LanguageCode
-var StartMedicalTranscriptionJobRequest_MediaSampleRateHertz = &sStartMedicalTranscriptionJobRequest_MediaSampleRateHertz
-var StartMedicalTranscriptionJobRequest_MediaFormat = &sStartMedicalTranscriptionJobRequest_MediaFormat
-var StartMedicalTranscriptionJobRequest_Media = &sStartMedicalTranscriptionJobRequest_Media
-var StartMedicalTranscriptionJobRequest_OutputBucketName = &sStartMedicalTranscriptionJobRequest_OutputBucketName
-var StartMedicalTranscriptionJobRequest_OutputKey = &sStartMedicalTranscriptionJobRequest_OutputKey
-var StartMedicalTranscriptionJobRequest_OutputEncryptionKMSKeyId = &sStartMedicalTranscriptionJobRequest_OutputEncryptionKMSKeyId
-var StartMedicalTranscriptionJobRequest_KMSEncryptionContext = &sStartMedicalTranscriptionJobRequest_KMSEncryptionContext
-var StartMedicalTranscriptionJobRequest_Settings = &sStartMedicalTranscriptionJobRequest_Settings
-var StartMedicalTranscriptionJobRequest_ContentIdentificationType = &sStartMedicalTranscriptionJobRequest_ContentIdentificationType
-var StartMedicalTranscriptionJobRequest_Specialty = &sStartMedicalTranscriptionJobRequest_Specialty
-var StartMedicalTranscriptionJobRequest_Type = &sStartMedicalTranscriptionJobRequest_Type
-var StartMedicalTranscriptionJobRequest_Tags = &sStartMedicalTranscriptionJobRequest_Tags
-
-var StartMedicalTranscriptionJobResponse = &sStartMedicalTranscriptionJobResponse
-var StartMedicalTranscriptionJobResponse_MedicalTranscriptionJob = &sStartMedicalTranscriptionJobResponse_MedicalTranscriptionJob
-
-var StartTranscriptionJobRequest = &sStartTranscriptionJobRequest
-var StartTranscriptionJobRequest_TranscriptionJobName = &sStartTranscriptionJobRequest_TranscriptionJobName
-var StartTranscriptionJobRequest_LanguageCode = &sStartTranscriptionJobRequest_LanguageCode
-var StartTranscriptionJobRequest_MediaSampleRateHertz = &sStartTranscriptionJobRequest_MediaSampleRateHertz
-var StartTranscriptionJobRequest_MediaFormat = &sStartTranscriptionJobRequest_MediaFormat
-var StartTranscriptionJobRequest_Media = &sStartTranscriptionJobRequest_Media
-var StartTranscriptionJobRequest_OutputBucketName = &sStartTranscriptionJobRequest_OutputBucketName
-var StartTranscriptionJobRequest_OutputKey = &sStartTranscriptionJobRequest_OutputKey
-var StartTranscriptionJobRequest_OutputEncryptionKMSKeyId = &sStartTranscriptionJobRequest_OutputEncryptionKMSKeyId
-var StartTranscriptionJobRequest_KMSEncryptionContext = &sStartTranscriptionJobRequest_KMSEncryptionContext
-var StartTranscriptionJobRequest_Settings = &sStartTranscriptionJobRequest_Settings
-var StartTranscriptionJobRequest_ModelSettings = &sStartTranscriptionJobRequest_ModelSettings
-var StartTranscriptionJobRequest_JobExecutionSettings = &sStartTranscriptionJobRequest_JobExecutionSettings
-var StartTranscriptionJobRequest_ContentRedaction = &sStartTranscriptionJobRequest_ContentRedaction
-var StartTranscriptionJobRequest_IdentifyLanguage = &sStartTranscriptionJobRequest_IdentifyLanguage
-var StartTranscriptionJobRequest_IdentifyMultipleLanguages = &sStartTranscriptionJobRequest_IdentifyMultipleLanguages
-var StartTranscriptionJobRequest_LanguageOptions = &sStartTranscriptionJobRequest_LanguageOptions
-var StartTranscriptionJobRequest_Subtitles = &sStartTranscriptionJobRequest_Subtitles
-var StartTranscriptionJobRequest_Tags = &sStartTranscriptionJobRequest_Tags
-var StartTranscriptionJobRequest_LanguageIdSettings = &sStartTranscriptionJobRequest_LanguageIdSettings
-var StartTranscriptionJobRequest_ToxicityDetection = &sStartTranscriptionJobRequest_ToxicityDetection
-
-var StartTranscriptionJobResponse = &sStartTranscriptionJobResponse
-var StartTranscriptionJobResponse_TranscriptionJob = &sStartTranscriptionJobResponse_TranscriptionJob
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
-var TagResourceRequest_Tags = &sTagResourceRequest_Tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var TranscribeAudioRequest = &sTranscribeAudioRequest
-var TranscribeAudioRequest_Media = &sTranscribeAudioRequest_Media
-var TranscribeAudioRequest_Language = &sTranscribeAudioRequest_Language
-var TranscribeAudioRequest_LanguageDetectionMode = &sTranscribeAudioRequest_LanguageDetectionMode
-var TranscribeAudioRequest_LanguageOptions = &sTranscribeAudioRequest_LanguageOptions
-var TranscribeAudioRequest_ChannelIdentification = &sTranscribeAudioRequest_ChannelIdentification
-var TranscribeAudioRequest_ShowSpeakerLabels = &sTranscribeAudioRequest_ShowSpeakerLabels
-var TranscribeAudioRequest_MaxSpeakerLabels = &sTranscribeAudioRequest_MaxSpeakerLabels
-var TranscribeAudioRequest_VocabularySettings = &sTranscribeAudioRequest_VocabularySettings
-var TranscribeAudioRequest_VocabularyFilterSettings = &sTranscribeAudioRequest_VocabularyFilterSettings
-var TranscribeAudioRequest_ContentRedaction = &sTranscribeAudioRequest_ContentRedaction
-var TranscribeAudioRequest_OutputConfiguration = &sTranscribeAudioRequest_OutputConfiguration
-
-var TranscribeAudioResponse = &sTranscribeAudioResponse
-var TranscribeAudioResponse_OutputConfiguration = &sTranscribeAudioResponse_OutputConfiguration
-var TranscribeAudioResponse_TranscriptResponse = &sTranscribeAudioResponse_TranscriptResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
-var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateCallAnalyticsCategoryRequest = &sUpdateCallAnalyticsCategoryRequest
-var UpdateCallAnalyticsCategoryRequest_CategoryName = &sUpdateCallAnalyticsCategoryRequest_CategoryName
-var UpdateCallAnalyticsCategoryRequest_Rules = &sUpdateCallAnalyticsCategoryRequest_Rules
-var UpdateCallAnalyticsCategoryRequest_InputType = &sUpdateCallAnalyticsCategoryRequest_InputType
-
-var UpdateCallAnalyticsCategoryResponse = &sUpdateCallAnalyticsCategoryResponse
-var UpdateCallAnalyticsCategoryResponse_CategoryProperties = &sUpdateCallAnalyticsCategoryResponse_CategoryProperties
-
-var UpdateLanguageModelRequest = &sUpdateLanguageModelRequest
-var UpdateLanguageModelRequest_ModelName = &sUpdateLanguageModelRequest_ModelName
-var UpdateLanguageModelRequest_DataAccessRoleArn = &sUpdateLanguageModelRequest_DataAccessRoleArn
-var UpdateLanguageModelRequest_EncryptionConfiguration = &sUpdateLanguageModelRequest_EncryptionConfiguration
-
-var UpdateLanguageModelResponse = &sUpdateLanguageModelResponse
-var UpdateLanguageModelResponse_ModelName = &sUpdateLanguageModelResponse_ModelName
-var UpdateLanguageModelResponse_ModelStatus = &sUpdateLanguageModelResponse_ModelStatus
-var UpdateLanguageModelResponse_LastModifiedTime = &sUpdateLanguageModelResponse_LastModifiedTime
-
-var UpdateMedicalVocabularyRequest = &sUpdateMedicalVocabularyRequest
-var UpdateMedicalVocabularyRequest_VocabularyName = &sUpdateMedicalVocabularyRequest_VocabularyName
-var UpdateMedicalVocabularyRequest_LanguageCode = &sUpdateMedicalVocabularyRequest_LanguageCode
-var UpdateMedicalVocabularyRequest_VocabularyFileUri = &sUpdateMedicalVocabularyRequest_VocabularyFileUri
-
-var UpdateMedicalVocabularyResponse = &sUpdateMedicalVocabularyResponse
-var UpdateMedicalVocabularyResponse_VocabularyName = &sUpdateMedicalVocabularyResponse_VocabularyName
-var UpdateMedicalVocabularyResponse_LanguageCode = &sUpdateMedicalVocabularyResponse_LanguageCode
-var UpdateMedicalVocabularyResponse_LastModifiedTime = &sUpdateMedicalVocabularyResponse_LastModifiedTime
-var UpdateMedicalVocabularyResponse_VocabularyState = &sUpdateMedicalVocabularyResponse_VocabularyState
-
-var UpdateVocabularyFilterRequest = &sUpdateVocabularyFilterRequest
-var UpdateVocabularyFilterRequest_VocabularyFilterName = &sUpdateVocabularyFilterRequest_VocabularyFilterName
-var UpdateVocabularyFilterRequest_Words = &sUpdateVocabularyFilterRequest_Words
-var UpdateVocabularyFilterRequest_VocabularyFilterFileUri = &sUpdateVocabularyFilterRequest_VocabularyFilterFileUri
-var UpdateVocabularyFilterRequest_DataAccessRoleArn = &sUpdateVocabularyFilterRequest_DataAccessRoleArn
-var UpdateVocabularyFilterRequest_EncryptionConfiguration = &sUpdateVocabularyFilterRequest_EncryptionConfiguration
-
-var UpdateVocabularyFilterResponse = &sUpdateVocabularyFilterResponse
-var UpdateVocabularyFilterResponse_VocabularyFilterName = &sUpdateVocabularyFilterResponse_VocabularyFilterName
-var UpdateVocabularyFilterResponse_LanguageCode = &sUpdateVocabularyFilterResponse_LanguageCode
-var UpdateVocabularyFilterResponse_LastModifiedTime = &sUpdateVocabularyFilterResponse_LastModifiedTime
-
-var UpdateVocabularyRequest = &sUpdateVocabularyRequest
-var UpdateVocabularyRequest_VocabularyName = &sUpdateVocabularyRequest_VocabularyName
-var UpdateVocabularyRequest_LanguageCode = &sUpdateVocabularyRequest_LanguageCode
-var UpdateVocabularyRequest_Phrases = &sUpdateVocabularyRequest_Phrases
-var UpdateVocabularyRequest_VocabularyFileUri = &sUpdateVocabularyRequest_VocabularyFileUri
-var UpdateVocabularyRequest_DataAccessRoleArn = &sUpdateVocabularyRequest_DataAccessRoleArn
-var UpdateVocabularyRequest_EncryptionConfiguration = &sUpdateVocabularyRequest_EncryptionConfiguration
-
-var UpdateVocabularyResponse = &sUpdateVocabularyResponse
-var UpdateVocabularyResponse_VocabularyName = &sUpdateVocabularyResponse_VocabularyName
-var UpdateVocabularyResponse_LanguageCode = &sUpdateVocabularyResponse_LanguageCode
-var UpdateVocabularyResponse_LastModifiedTime = &sUpdateVocabularyResponse_LastModifiedTime
-var UpdateVocabularyResponse_VocabularyState = &sUpdateVocabularyResponse_VocabularyState
-
-var Transcribe = &smithy.ServiceSchema{Schema: &s_Transcribe, Version: "2017-10-26"}
+var sN5Iw = s(&iN5Iw, nil, &t1, kO, &eN5Iw)
+var sH2t3 = s(&iH2t3, nil, &t2, kO, &eH2t3)
+var sVlek = s(&iVlek, nil, &t3, kO, &eVlek)
+var s8QTI = s(&i8QTI, nil, &t4, kO, &e8QTI)
+var s0Gz1 = s(&i0Gz1, nil, &t5, kO, &e0Gz1)
+var sO5Ae = s(&iO5Ae, nil, &t6, kO, &eO5Ae)
+var s3qK9 = s(&i3qK9, nil, &t7, kO, &e3qK9)
+var sBBgi = s(&iBBgi, nil, &t8, kO, &eBBgi)
+var s5PPp = s(&i5PPp, nil, &t9, kO, &e5PPp)
+var sUx1s = s(&iUx1s, nil, &t10, kO, &eUx1s)
+var s6PxG = s(&i6PxG, nil, &t11, kO, &e6PxG)
+var sd2PZ = s(&id2PZ, nil, &t12, kO, &ed2PZ)
+var salln = s(&ialln, nil, &t13, kO, &ealln)
+var s54KG = s(&i54KG, nil, &t14, kO, &e54KG)
+var sXRSr = s(&iXRSr, nil, &t15, kO, &eXRSr)
+var sZjh3 = s(&iZjh3, nil, &t16, kO, &eZjh3)
+var sw9JO = s(&iw9JO, nil, &t17, kO, &ew9JO)
+var sYUmZ = s(&iYUmZ, nil, &t18, kO, &eYUmZ)
+var sRvmi = s(&iRvmi, nil, &t19, kO, &eRvmi)
+var sfBQT = s(&ifBQT, nil, &t20, kO, &efBQT)
+var sOfwV = s(&iOfwV, nil, &t21, kO, &eOfwV)
+var sDU31 = s(&iDU31, nil, &t22, kO, &eDU31)
+var sjU1W = s(&ijU1W, nil, &t23, kO, &ejU1W)
+var sTJp2 = s(&iTJp2, nil, &t24, kO, &eTJp2)
+var sFT82 = s(&iFT82, nil, &t25, kO, &eFT82)
+var sFM7d = s(&iFM7d, nil, &t26, kO, &eFM7d)
+var sFdP2 = s(&iFdP2, nil, &t27, kO, &eFdP2)
+var s9Pbg = s(&i9Pbg, nil, &t28, kO, &e9Pbg)
+var sIfPL = s(&iIfPL, nil, &t29, kO, &eIfPL)
+var sM9Sf = s(&iM9Sf, nil, &t30, kO, &eM9Sf)
+var s4wtK = s(&i4wtK, nil, &t31, kO, &e4wtK)
+var sfUbk = s(&ifUbk, nil, &t32, kO, &efUbk)
+var s5vz8 = s(&i5vz8, nil, &t33, kO, &e5vz8)
+var sdCci = s(&idCci, nil, &t34, kO, &edCci)
+var sjM59 = s(&ijM59, nil, &t35, kO, &ejM59)
+var stbm8 = s(&itbm8, nil, &t36, kO, &etbm8)
+var sZKI7 = s(&iZKI7, nil, &t37, kO, &eZKI7)
+var sTF9d = s(&iTF9d, nil, &t38, kO, &eTF9d)
+var s61Cj = s(&i61Cj, nil, &t39, kO, &e61Cj)
+var sdZFM = s(&idZFM, nil, &t40, kO, &edZFM)
+var sKc7z = s(&iKc7z, nil, &t41, kO, &eKc7z)
+var shkcK = s(&ihkcK, nil, &t42, kO, &ehkcK)
+var sJqwm = s(&iJqwm, nil, &t43, kO, &eJqwm)
+var sFtCb = s(&iFtCb, nil, &t44, kO, &eFtCb)
+var sOPvr = s(&iOPvr, nil, &t45, kO, &eOPvr)
+var s8Wbq = s(&i8Wbq, nil, nil, kV, &e8Wbq)
+var sV7aq = s(&iV7aq, &mV7aq, nil, kT, &eV7aq)
+var siMYg = f("StartTime", &iydGw, nil, nil, kl, &eiMYg)
+var s4KUC = f("EndTime", &iydGw, nil, nil, kl, &e4KUC)
+var sPJq5 = f("First", &iydGw, nil, nil, kl, &ePJq5)
+var sHLiM = f("Last", &iydGw, nil, nil, kl, &eHLiM)
+var sfMKj = s(&ifMKj, &mfMKj, &t46, kT, &efMKj)
+var sAEtf = f("Message", &i9PO8, nil, nil, ks, &eAEtf)
+var strMt = f("Reason", &iLi6d, &mLi6d, nil, ke, &etrMt)
+var sLi6d = s(&iLi6d, &mLi6d, nil, ke, &eLi6d)
+var srut2 = f("AUDIO_TOO_LONG", &pUnit, nil, nil, kT, &erut2)
+var sKUeZ = f("AUDIO_TOO_SHORT", &pUnit, nil, nil, kT, &eKUeZ)
+var sCWHE = f("UNSUPPORTED_AUDIO_FORMAT", &pUnit, nil, nil, kT, &eCWHE)
+var szIYn = f("UNSUPPORTED_CHANNEL_COUNT", &pUnit, nil, nil, kT, &ezIYn)
+var suuNB = f("INVALID_AUDIO", &pUnit, nil, nil, kT, &euuNB)
+var sV5xS = f("AUDIO_FILE_TOO_LARGE", &pUnit, nil, nil, kT, &eV5xS)
+var sc59t = f("MEDIA_DOWNLOAD_FAILED", &pUnit, nil, nil, kT, &ec59t)
+var sqvhR = s(&iqvhR, &mqvhR, nil, ke, &eqvhR)
+var s9nIL = f("NARROW_BAND", &pUnit, nil, nil, kT, &e9nIL)
+var sHKPN = f("WIDE_BAND", &pUnit, nil, nil, kT, &eHKPN)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sY4od = s(&iY4od, &mY4od, nil, ke, &eY4od)
+var sk2Wo = f("GENERATIVE_SUMMARIZATION", &pUnit, nil, nil, kT, &ek2Wo)
+var sEQbq = s(&iEQbq, &mEQbq, nil, kT, &eEQbq)
+var sXHph = f("CallAnalyticsJobName", &icn9D, nil, nil, ks, &eXHph)
+var s6rNY = f("CallAnalyticsJobStatus", &irW76, &mrW76, nil, ke, &e6rNY)
+var srTNH = f("CallAnalyticsJobDetails", &i5a8s, &m5a8s, nil, kT, &erTNH)
+var s9LiX = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e9LiX)
+var sKJSs = f("MediaSampleRateHertz", &i6HmB, nil, nil, ki, &eKJSs)
+var slql2 = f("MediaFormat", &i6A1G, &m6A1G, nil, ke, &elql2)
+var s5n0O = f("Media", &izAMH, &mzAMH, nil, kT, &e5n0O)
+var saDh3 = f("Transcript", &ibYlq, &mbYlq, nil, kT, &eaDh3)
+var sRIVx = f("StartTime", &iQBxG, nil, nil, kt, &eRIVx)
+var skBRz = f("CreationTime", &iQBxG, nil, nil, kt, &ekBRz)
+var sOIsB = f("CompletionTime", &iQBxG, nil, nil, kt, &eOIsB)
+var sMetv = f("FailureReason", &i9PO8, nil, nil, ks, &eMetv)
+var szon2 = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &ezon2)
+var suyQU = f("IdentifiedLanguageScore", &ifJHR, nil, nil, kf, &euyQU)
+var sN45a = f("Settings", &ihkKt, &mhkKt, nil, kT, &eN45a)
+var sn6kg = f("ChannelDefinitions", &iD4qR, &mD4qR, nil, kL, &en6kg)
+var siaKo = f("Tags", &ivT8A, &mvT8A, nil, kL, &eiaKo)
+var s5a8s = s(&i5a8s, &m5a8s, nil, kT, &e5a8s)
+var sBsg3 = f("Skipped", &iEwGT, &mEwGT, nil, kL, &eBsg3)
+var scn9D = s(&icn9D, nil, nil, ks, &ecn9D)
+var shkKt = s(&ihkKt, &mhkKt, nil, kT, &ehkKt)
+var sX0ra = f("VocabularyName", &i9VGC, nil, nil, ks, &eX0ra)
+var sUrmt = f("VocabularyFilterName", &iYlhr, nil, nil, ks, &eUrmt)
+var sMzhS = f("VocabularyFilterMethod", &i1gjw, &m1gjw, nil, ke, &eMzhS)
+var seyKl = f("LanguageModelName", &isi64, nil, nil, ks, &eeyKl)
+var sqrCD = f("ContentRedaction", &iIGTN, &mIGTN, nil, kT, &eqrCD)
+var s5Xo6 = f("LanguageOptions", &irWrV, &mrWrV, nil, kL, &e5Xo6)
+var sKrUl = f("LanguageIdSettings", &iPTnL, &mPTnL, nil, kM, &eKrUl)
+var sYCe9 = f("Summarization", &iZRkN, &mZRkN, nil, kT, &eYCe9)
+var srW76 = s(&irW76, &mrW76, nil, ke, &erW76)
+var slBqz = f("QUEUED", &pUnit, nil, nil, kT, &elBqz)
+var sWIiV = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eWIiV)
+var sAUWO = f("FAILED", &pUnit, nil, nil, kT, &eAUWO)
+var s3WlU = f("COMPLETED", &pUnit, nil, nil, kT, &e3WlU)
+var sWiGb = s(&iWiGb, &mWiGb, nil, kL, &eWiGb)
+var sAjMT = f("member", &ihx6H, &mhx6H, nil, kT, &eAjMT)
+var shx6H = s(&ihx6H, &mhx6H, nil, kT, &ehx6H)
+var sVLRZ = f("CallAnalyticsJobName", &icn9D, nil, nil, ks, &eVLRZ)
+var sxQgu = f("CreationTime", &iQBxG, nil, nil, kt, &exQgu)
+var srJEE = f("StartTime", &iQBxG, nil, nil, kt, &erJEE)
+var s0zLd = f("CompletionTime", &iQBxG, nil, nil, kt, &e0zLd)
+var skNHB = f("LanguageCode", &iKspc, &mKspc, nil, ke, &ekNHB)
+var seCFs = f("CallAnalyticsJobStatus", &irW76, &mrW76, nil, ke, &eeCFs)
+var sfwh7 = f("CallAnalyticsJobDetails", &i5a8s, &m5a8s, nil, kT, &efwh7)
+var sxuM3 = f("FailureReason", &i9PO8, nil, nil, ks, &exuM3)
+var sl6On = s(&il6On, &ml6On, nil, kT, &el6On)
+var sgIVF = f("Feature", &iY4od, &mY4od, nil, ke, &egIVF)
+var sS3oH = f("ReasonCode", &iuynL, &muynL, nil, ke, &eS3oH)
+var sBrCJ = f("Message", &iLdlk, nil, nil, ks, &eBrCJ)
+var sEwGT = s(&iEwGT, &mEwGT, nil, kL, &eEwGT)
+var sfSdu = f("member", &il6On, &ml6On, nil, kT, &efSdu)
+var suynL = s(&iuynL, &muynL, nil, ke, &euynL)
+var sRkJV = f("INSUFFICIENT_CONVERSATION_CONTENT", &pUnit, nil, nil, kT, &eRkJV)
+var skGCq = f("FAILED_SAFETY_GUIDELINES", &pUnit, nil, nil, kT, &ekGCq)
+var s4d8M = s(&i4d8M, nil, nil, ks, &e4d8M)
+var sCRS9 = s(&iCRS9, &mCRS9, nil, kT, &eCRS9)
+var sRkXq = f("CategoryName", &i4d8M, nil, nil, ks, &eRkXq)
+var spYXZ = f("Rules", &iak75, &mak75, nil, kL, &epYXZ)
+var sQ3GP = f("CreateTime", &iQBxG, nil, nil, kt, &eQ3GP)
+var snIzR = f("LastUpdateTime", &iQBxG, nil, nil, kt, &enIzR)
+var soJ1d = f("Tags", &ivT8A, &mvT8A, nil, kL, &eoJ1d)
+var shxLy = f("InputType", &iIbi4, &mIbi4, nil, ke, &ehxLy)
+var s4sS1 = s(&i4sS1, &m4sS1, nil, kL, &e4sS1)
+var syBG8 = f("member", &iCRS9, &mCRS9, nil, kT, &eyBG8)
+var svvf7 = s(&ivvf7, &mvvf7, nil, kT, &evvf7)
+var sPBUP = f("ChannelId", &ilxnD, nil, nil, ki, &ePBUP)
+var sZIw5 = f("ParticipantRole", &iFvza, &mFvza, nil, ke, &eZIw5)
+var sD4qR = s(&iD4qR, &mD4qR, nil, kL, &eD4qR)
+var sCo2I = f("member", &ivvf7, &mvvf7, nil, kT, &eCo2I)
+var slxnD = s(&ilxnD, nil, nil, ki, &elxnD)
+var sjcVN = s(&ijcVN, &mjcVN, nil, kT, &ejcVN)
+var sAEQW = f("NoteTemplate", &iEbjF, &mEbjF, nil, ke, &eAEQW)
+var sOJdN = s(&iOJdN, &mOJdN, nil, ke, &eOJdN)
+var s5Z9n = f("EN_US", &pUnit, nil, nil, kT, &e5Z9n)
+var sHodx = f("HI_IN", &pUnit, nil, nil, kT, &eHodx)
+var sTEFF = f("ES_US", &pUnit, nil, nil, kT, &eTEFF)
+var sT7It = f("EN_GB", &pUnit, nil, nil, kT, &eT7It)
+var sw7JH = f("EN_AU", &pUnit, nil, nil, kT, &ew7JH)
+var sR0l7 = f("DE_DE", &pUnit, nil, nil, kT, &eR0l7)
+var s1Cm3 = f("JA_JP", &pUnit, nil, nil, kT, &e1Cm3)
+var srXRE = s(&irXRE, &mrXRE, &t47, kT, &erXRE)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var sIGTN = s(&iIGTN, &mIGTN, nil, kT, &eIGTN)
+var sxbga = f("RedactionType", &iOXXe, &mOXXe, nil, ke, &exbga)
+var sLrjR = f("RedactionOutput", &iAWLO, &mAWLO, nil, ke, &eLrjR)
+var sLeX4 = f("PiiEntityTypes", &i1ikn, &m1ikn, nil, kL, &eLeX4)
+var skgBH = s(&ikgBH, nil, nil, ks, &ekgBH)
+var sQBxG = s(&iQBxG, nil, nil, kt, &eQBxG)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var s1FaQ = s(&i1FaQ, nil, nil, kf, &e1FaQ)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var s53ax = f("KMSEncryptionContext", &iBK2o, &mBK2o, nil, kM, &e53ax)
+var sBsxF = f("KMSKey", &iB9xG, nil, nil, ks, &eBsxF)
+var s9PO8 = s(&i9PO8, nil, nil, ks, &e9PO8)
+var sfJHR = s(&ifJHR, nil, nil, kf, &efJHR)
+var sb6mr = s(&ib6mr, &mb6mr, nil, kT, &eb6mr)
+var soHTJ = f("S3Uri", &i2NH3, nil, nil, ks, &eoHTJ)
+var sgLjb = f("TuningDataS3Uri", &i2NH3, nil, nil, ks, &egLjb)
+var sCsTU = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &eCsTU)
+var sIbi4 = s(&iIbi4, &mIbi4, nil, ke, &eIbi4)
+var syai1 = f("REAL_TIME", &pUnit, nil, nil, kT, &eyai1)
+var spy78 = f("POST_CALL", &pUnit, nil, nil, kT, &epy78)
+var sOYX5 = s(&iOYX5, &mOYX5, &t48, kT, &eOYX5)
+var sPDHb = f("Message", &iLdlk, nil, nil, ks, &ePDHb)
+var sSfic = s(&iSfic, &mSfic, nil, kT, &eSfic)
+var sFTPB = f("Threshold", &iydGw, nil, nil, kl, &eFTPB)
+var sXPpg = f("ParticipantRole", &iFvza, &mFvza, nil, ke, &eXPpg)
+var sbmDP = f("AbsoluteTimeRange", &iV7aq, &mV7aq, nil, kT, &ebmDP)
+var sUgLq = f("RelativeTimeRange", &iHPLt, &mHPLt, nil, kT, &eUgLq)
+var s3Swg = f("Negate", &iQ92R, nil, nil, kz, &e3Swg)
+var spCX9 = s(&ipCX9, nil, nil, ki, &epCX9)
+var sLFnq = s(&iLFnq, &mLFnq, nil, kT, &eLFnq)
+var smSfa = f("AllowDeferredExecution", &iQ92R, nil, nil, kz, &emSfa)
+var sUMKQ = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &eUMKQ)
+var sBK2o = s(&iBK2o, &mBK2o, nil, kM, &eBK2o)
+var sqtLI = f("key", &i1J3h, nil, nil, ks, &eqtLI)
+var spYyd = f("value", &i1J3h, nil, nil, ks, &epYyd)
+var sB9xG = s(&iB9xG, nil, nil, ks, &eB9xG)
+var sKspc = s(&iKspc, &mKspc, nil, ke, &eKspc)
+var szzxy = f("AF_ZA", &pUnit, nil, nil, kT, &ezzxy)
+var sKpAv = f("AR_AE", &pUnit, nil, nil, kT, &eKpAv)
+var sP8eM = f("AR_SA", &pUnit, nil, nil, kT, &eP8eM)
+var sA10H = f("AM_ET", &pUnit, nil, nil, kT, &eA10H)
+var sTONB = f("CY_GB", &pUnit, nil, nil, kT, &eTONB)
+var sVYMC = f("DA_DK", &pUnit, nil, nil, kT, &eVYMC)
+var sbyUp = f("DE_CH", &pUnit, nil, nil, kT, &ebyUp)
+var smTK4 = f("DE_DE", &pUnit, nil, nil, kT, &emTK4)
+var sDapK = f("EN_AB", &pUnit, nil, nil, kT, &eDapK)
+var sEwaJ = f("EN_AU", &pUnit, nil, nil, kT, &eEwaJ)
+var sx2qK = f("EN_GB", &pUnit, nil, nil, kT, &ex2qK)
+var ssn0B = f("EN_IE", &pUnit, nil, nil, kT, &esn0B)
+var shnI1 = f("EN_IN", &pUnit, nil, nil, kT, &ehnI1)
+var slWvq = f("EN_US", &pUnit, nil, nil, kT, &elWvq)
+var sH7su = f("EN_WL", &pUnit, nil, nil, kT, &eH7su)
+var sIIn6 = f("ES_ES", &pUnit, nil, nil, kT, &eIIn6)
+var ss3ZP = f("ES_MX", &pUnit, nil, nil, kT, &es3ZP)
+var snPSd = f("ES_US", &pUnit, nil, nil, kT, &enPSd)
+var s7hbm = f("FA_AF", &pUnit, nil, nil, kT, &e7hbm)
+var s8NOF = f("FA_IR", &pUnit, nil, nil, kT, &e8NOF)
+var smha3 = f("FR_CA", &pUnit, nil, nil, kT, &emha3)
+var s6Pq2 = f("FR_FR", &pUnit, nil, nil, kT, &e6Pq2)
+var sby5h = f("GA_IE", &pUnit, nil, nil, kT, &eby5h)
+var sQEyK = f("GD_GB", &pUnit, nil, nil, kT, &eQEyK)
+var s9ujP = f("HE_IL", &pUnit, nil, nil, kT, &e9ujP)
+var sE6Nn = f("HI_IN", &pUnit, nil, nil, kT, &eE6Nn)
+var stqG6 = f("HT_HT", &pUnit, nil, nil, kT, &etqG6)
+var sPN7A = f("ID_ID", &pUnit, nil, nil, kT, &ePN7A)
+var soHGi = f("IT_IT", &pUnit, nil, nil, kT, &eoHGi)
+var sBwC0 = f("JA_JP", &pUnit, nil, nil, kT, &eBwC0)
+var s6yTi = f("JV_ID", &pUnit, nil, nil, kT, &e6yTi)
+var sOWzg = f("KM_KH", &pUnit, nil, nil, kT, &eOWzg)
+var s20l7 = f("KO_KR", &pUnit, nil, nil, kT, &e20l7)
+var sfsxW = f("MY_MM", &pUnit, nil, nil, kT, &efsxW)
+var s1yum = f("MS_MY", &pUnit, nil, nil, kT, &e1yum)
+var sGLxj = f("NL_NL", &pUnit, nil, nil, kT, &eGLxj)
+var szJNe = f("PT_BR", &pUnit, nil, nil, kT, &ezJNe)
+var swSjf = f("PT_PT", &pUnit, nil, nil, kT, &ewSjf)
+var sEotf = f("RU_RU", &pUnit, nil, nil, kT, &eEotf)
+var shS0U = f("TA_IN", &pUnit, nil, nil, kT, &ehS0U)
+var sCxrV = f("TE_IN", &pUnit, nil, nil, kT, &eCxrV)
+var sAzK7 = f("TR_TR", &pUnit, nil, nil, kT, &eAzK7)
+var sFWUE = f("ZH_CN", &pUnit, nil, nil, kT, &eFWUE)
+var sZX3H = f("ZH_TW", &pUnit, nil, nil, kT, &eZX3H)
+var s10m9 = f("TH_TH", &pUnit, nil, nil, kT, &e10m9)
+var sB0PK = f("EN_ZA", &pUnit, nil, nil, kT, &eB0PK)
+var sNGqG = f("EN_NZ", &pUnit, nil, nil, kT, &eNGqG)
+var s5phC = f("VI_VN", &pUnit, nil, nil, kT, &e5phC)
+var sdOec = f("SV_SE", &pUnit, nil, nil, kT, &edOec)
+var swYmc = f("AB_GE", &pUnit, nil, nil, kT, &ewYmc)
+var sR7Cd = f("AST_ES", &pUnit, nil, nil, kT, &eR7Cd)
+var sxpEi = f("AZ_AZ", &pUnit, nil, nil, kT, &expEi)
+var smxz2 = f("BA_RU", &pUnit, nil, nil, kT, &emxz2)
+var sGmgL = f("BE_BY", &pUnit, nil, nil, kT, &eGmgL)
+var sfRFk = f("BG_BG", &pUnit, nil, nil, kT, &efRFk)
+var skBoo = f("BN_IN", &pUnit, nil, nil, kT, &ekBoo)
+var sS18R = f("BS_BA", &pUnit, nil, nil, kT, &eS18R)
+var sITal = f("CA_ES", &pUnit, nil, nil, kT, &eITal)
+var seR5v = f("CKB_IQ", &pUnit, nil, nil, kT, &eeR5v)
+var stiL7 = f("CKB_IR", &pUnit, nil, nil, kT, &etiL7)
+var sNs6q = f("CS_CZ", &pUnit, nil, nil, kT, &eNs6q)
+var suyYZ = f("CY_WL", &pUnit, nil, nil, kT, &euyYZ)
+var scZn0 = f("EL_GR", &pUnit, nil, nil, kT, &ecZn0)
+var sZfSq = f("ET_EE", &pUnit, nil, nil, kT, &eZfSq)
+var sC5T9 = f("ET_ET", &pUnit, nil, nil, kT, &eC5T9)
+var s7eKM = f("EU_ES", &pUnit, nil, nil, kT, &e7eKM)
+var s0iqV = f("FI_FI", &pUnit, nil, nil, kT, &e0iqV)
+var stgKr = f("GL_ES", &pUnit, nil, nil, kT, &etgKr)
+var sct2r = f("GU_IN", &pUnit, nil, nil, kT, &ect2r)
+var siK7h = f("HA_NG", &pUnit, nil, nil, kT, &eiK7h)
+var sBBz4 = f("HR_HR", &pUnit, nil, nil, kT, &eBBz4)
+var szdaX = f("HU_HU", &pUnit, nil, nil, kT, &ezdaX)
+var sdhKF = f("HY_AM", &pUnit, nil, nil, kT, &edhKF)
+var sWQWG = f("IS_IS", &pUnit, nil, nil, kT, &eWQWG)
+var sDhSZ = f("KA_GE", &pUnit, nil, nil, kT, &eDhSZ)
+var sfRzo = f("KAB_DZ", &pUnit, nil, nil, kT, &efRzo)
+var sokDB = f("KK_KZ", &pUnit, nil, nil, kT, &eokDB)
+var sZaRZ = f("KN_IN", &pUnit, nil, nil, kT, &eZaRZ)
+var sYTbQ = f("KY_KG", &pUnit, nil, nil, kT, &eYTbQ)
+var sPJDW = f("LG_IN", &pUnit, nil, nil, kT, &ePJDW)
+var sd2l6 = f("LT_LT", &pUnit, nil, nil, kT, &ed2l6)
+var swoBn = f("LV_LV", &pUnit, nil, nil, kT, &ewoBn)
+var s0bsG = f("MHR_RU", &pUnit, nil, nil, kT, &e0bsG)
+var s6Poi = f("MI_NZ", &pUnit, nil, nil, kT, &e6Poi)
+var seQOP = f("MK_MK", &pUnit, nil, nil, kT, &eeQOP)
+var sN8K8 = f("ML_IN", &pUnit, nil, nil, kT, &eN8K8)
+var s6cPx = f("MN_MN", &pUnit, nil, nil, kT, &e6cPx)
+var slq2u = f("MR_IN", &pUnit, nil, nil, kT, &elq2u)
+var s41kA = f("MT_MT", &pUnit, nil, nil, kT, &e41kA)
+var sQyhK = f("NO_NO", &pUnit, nil, nil, kT, &eQyhK)
+var scnFz = f("NE_NP", &pUnit, nil, nil, kT, &ecnFz)
+var sO4in = f("OR_IN", &pUnit, nil, nil, kT, &eO4in)
+var sjvpS = f("PA_IN", &pUnit, nil, nil, kT, &ejvpS)
+var sPc3y = f("PL_PL", &pUnit, nil, nil, kT, &ePc3y)
+var s2vME = f("PS_AF", &pUnit, nil, nil, kT, &e2vME)
+var sm8p6 = f("RO_RO", &pUnit, nil, nil, kT, &em8p6)
+var s1xDT = f("RW_RW", &pUnit, nil, nil, kT, &e1xDT)
+var sv3KC = f("SI_LK", &pUnit, nil, nil, kT, &ev3KC)
+var scg27 = f("SK_SK", &pUnit, nil, nil, kT, &ecg27)
+var sqSGq = f("SL_SI", &pUnit, nil, nil, kT, &eqSGq)
+var sgIIu = f("SO_SO", &pUnit, nil, nil, kT, &egIIu)
+var sCuBB = f("SQ_AL", &pUnit, nil, nil, kT, &eCuBB)
+var sPmmQ = f("SR_RS", &pUnit, nil, nil, kT, &ePmmQ)
+var s6NJr = f("SU_ID", &pUnit, nil, nil, kT, &e6NJr)
+var sp1Vc = f("SW_BI", &pUnit, nil, nil, kT, &ep1Vc)
+var sYkpH = f("SW_KE", &pUnit, nil, nil, kT, &eYkpH)
+var sYHyQ = f("SW_RW", &pUnit, nil, nil, kT, &eYHyQ)
+var sSrnc = f("SW_TZ", &pUnit, nil, nil, kT, &eSrnc)
+var suNzx = f("SW_UG", &pUnit, nil, nil, kT, &euNzx)
+var s95XP = f("TL_PH", &pUnit, nil, nil, kT, &e95XP)
+var sCvMJ = f("TT_RU", &pUnit, nil, nil, kT, &eCvMJ)
+var stvSw = f("UG_CN", &pUnit, nil, nil, kT, &etvSw)
+var sxmih = f("UK_UA", &pUnit, nil, nil, kT, &exmih)
+var sRPHb = f("UZ_UZ", &pUnit, nil, nil, kT, &eRPHb)
+var spUPw = f("WO_SN", &pUnit, nil, nil, kT, &epUPw)
+var s22fx = f("ZH_HK", &pUnit, nil, nil, kT, &e22fx)
+var scOwk = f("ZU_ZA", &pUnit, nil, nil, kT, &ecOwk)
+var shLM4 = s(&ihLM4, &mhLM4, nil, kT, &ehLM4)
+var s5cCg = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e5cCg)
+var sFDMq = f("DurationInSeconds", &i1FaQ, nil, nil, kf, &eFDMq)
+var sOTUY = s(&iOTUY, &mOTUY, nil, kL, &eOTUY)
+var si7Jt = f("member", &ihLM4, &mhLM4, nil, kT, &ei7Jt)
+var sq8bd = s(&iq8bd, &mq8bd, nil, ke, &eq8bd)
+var s11tY = f("IDENTIFY_LANGUAGE", &pUnit, nil, nil, kT, &e11tY)
+var sESFI = s(&iESFI, &mESFI, nil, kT, &eESFI)
+var s6Jve = f("VocabularyName", &i9VGC, nil, nil, ks, &e6Jve)
+var savPj = f("VocabularyFilterName", &iYlhr, nil, nil, ks, &eavPj)
+var sX9vg = f("LanguageModelName", &isi64, nil, nil, ks, &eX9vg)
+var sPTnL = s(&iPTnL, &mPTnL, nil, kM, &ePTnL)
+var sIYLC = f("key", &iKspc, &mKspc, nil, ke, &eIYLC)
+var slOLC = f("value", &iESFI, &mESFI, nil, kT, &elOLC)
+var sKSWQ = s(&iKSWQ, &mKSWQ, nil, kT, &eKSWQ)
+var s8fHy = f("ModelName", &isi64, nil, nil, ks, &e8fHy)
+var sTnLZ = f("CreateTime", &iQBxG, nil, nil, kt, &eTnLZ)
+var sFzZZ = f("LastModifiedTime", &iQBxG, nil, nil, kt, &eFzZZ)
+var sMQsz = f("LanguageCode", &iOJdN, &mOJdN, nil, ke, &eMQsz)
+var sbDEO = f("BaseModelName", &iqvhR, &mqvhR, nil, ke, &ebDEO)
+var sWGVB = f("ModelStatus", &iqCM2, &mqCM2, nil, ke, &eWGVB)
+var sv8kP = f("UpgradeAvailability", &iQ92R, nil, nil, kz, &ev8kP)
+var sJCPZ = f("FailureReason", &i9PO8, nil, nil, ks, &eJCPZ)
+var sQC7C = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eQC7C)
+var saLLA = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eaLLA)
+var srWrV = s(&irWrV, &mrWrV, nil, kL, &erWrV)
+var s4A5J = f("member", &iKspc, &mKspc, nil, ke, &e4A5J)
+var seC8n = s(&ieC8n, &meC8n, &t49, kT, &eeC8n)
+var sSrIW = f("Message", &iLdlk, nil, nil, ks, &eSrIW)
+var sbYap = s(&ibYap, nil, nil, ki, &ebYap)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s6tfh = s(&i6tfh, nil, nil, ki, &e6tfh)
+var szAMH = s(&izAMH, &mzAMH, nil, kT, &ezAMH)
+var slnT6 = f("MediaFileUri", &i2NH3, nil, nil, ks, &elnT6)
+var s7Asz = f("RedactedMediaFileUri", &i2NH3, nil, nil, ks, &e7Asz)
+var seOJK = s(&ieOJK, nil, nil, kb, &eeOJK)
+var s6A1G = s(&i6A1G, &m6A1G, nil, ke, &e6A1G)
+var sannf = f("MP3", &pUnit, nil, nil, kT, &eannf)
+var slrXU = f("MP4", &pUnit, nil, nil, kT, &elrXU)
+var spmB5 = f("WAV", &pUnit, nil, nil, kT, &epmB5)
+var sa4I3 = f("FLAC", &pUnit, nil, nil, kT, &ea4I3)
+var sh3Mr = f("OGG", &pUnit, nil, nil, kT, &eh3Mr)
+var sSs5n = f("AMR", &pUnit, nil, nil, kT, &eSs5n)
+var sBBy2 = f("WEBM", &pUnit, nil, nil, kT, &eBBy2)
+var srTDM = f("M4A", &pUnit, nil, nil, kT, &erTDM)
+var s6HmB = s(&i6HmB, nil, nil, ki, &e6HmB)
+var skNSA = s(&ikNSA, &mkNSA, nil, ke, &ekNSA)
+var s6iAV = f("PHI", &pUnit, nil, nil, kT, &e6iAV)
+var saRK4 = s(&iaRK4, nil, nil, ki, &eaRK4)
+var sayN8 = s(&iayN8, &mayN8, nil, kT, &eayN8)
+var sgZjv = f("ChannelId", &ik4N5, nil, nil, ki, &egZjv)
+var s4HMd = f("ParticipantRole", &iRxKX, &mRxKX, nil, ke, &e4HMd)
+var srMhG = s(&irMhG, &mrMhG, nil, kL, &erMhG)
+var swZqd = f("member", &iayN8, &mayN8, nil, kT, &ewZqd)
+var sk4N5 = s(&ik4N5, nil, nil, ki, &ek4N5)
+var sPRyA = s(&iPRyA, &mPRyA, nil, kT, &ePRyA)
+var svD5l = f("PatientContext", &iLgWU, &mLgWU, nil, kT, &evD5l)
+var sOH4E = s(&iOH4E, &mOH4E, nil, kT, &eOH4E)
+var sS3cT = f("MedicalScribeJobName", &iMLQ5, nil, nil, ks, &eS3cT)
+var shK1h = f("MedicalScribeJobStatus", &i63UJ, &m63UJ, nil, ke, &ehK1h)
+var sxfOj = f("LanguageCode", &iLns2, &mLns2, nil, ke, &exfOj)
+var sn8E7 = f("Media", &izAMH, &mzAMH, nil, kT, &en8E7)
+var sGeAf = f("MedicalScribeOutput", &irw9c, &mrw9c, nil, kT, &eGeAf)
+var s7Fpf = f("StartTime", &iQBxG, nil, nil, kt, &e7Fpf)
+var sxFco = f("CreationTime", &iQBxG, nil, nil, kt, &exFco)
+var sCrf3 = f("CompletionTime", &iQBxG, nil, nil, kt, &eCrf3)
+var ssdfj = f("FailureReason", &i9PO8, nil, nil, ks, &esdfj)
+var sdAhF = f("Settings", &iuCJn, &muCJn, nil, kT, &edAhF)
+var sP9ZL = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &eP9ZL)
+var sDkkQ = f("ChannelDefinitions", &irMhG, &mrMhG, nil, kL, &eDkkQ)
+var s4V1k = f("MedicalScribeContextProvided", &iQ92R, nil, nil, kz, &e4V1k)
+var sGgPw = f("Tags", &ivT8A, &mvT8A, nil, kL, &eGgPw)
+var s63UJ = s(&i63UJ, &m63UJ, nil, ke, &e63UJ)
+var sviHA = f("QUEUED", &pUnit, nil, nil, kT, &eviHA)
+var sexSe = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eexSe)
+var sxPzN = f("FAILED", &pUnit, nil, nil, kT, &exPzN)
+var sZRZH = f("COMPLETED", &pUnit, nil, nil, kT, &eZRZH)
+var sCEaa = s(&iCEaa, &mCEaa, nil, kL, &eCEaa)
+var sv58o = f("member", &itZNz, &mtZNz, nil, kT, &ev58o)
+var stZNz = s(&itZNz, &mtZNz, nil, kT, &etZNz)
+var soF6x = f("MedicalScribeJobName", &iMLQ5, nil, nil, ks, &eoF6x)
+var sKVLN = f("CreationTime", &iQBxG, nil, nil, kt, &eKVLN)
+var s8sON = f("StartTime", &iQBxG, nil, nil, kt, &e8sON)
+var sLkSE = f("CompletionTime", &iQBxG, nil, nil, kt, &eLkSE)
+var svpXr = f("LanguageCode", &iLns2, &mLns2, nil, ke, &evpXr)
+var sBhJt = f("MedicalScribeJobStatus", &i63UJ, &m63UJ, nil, ke, &eBhJt)
+var sKxyD = f("FailureReason", &i9PO8, nil, nil, ks, &eKxyD)
+var sLns2 = s(&iLns2, &mLns2, nil, ke, &eLns2)
+var sNQiN = f("EN_US", &pUnit, nil, nil, kT, &eNQiN)
+var sEbjF = s(&iEbjF, &mEbjF, nil, ke, &eEbjF)
+var s44nf = f("HISTORY_AND_PHYSICAL", &pUnit, nil, nil, kT, &e44nf)
+var sGoAu = f("GIRPP", &pUnit, nil, nil, kT, &eGoAu)
+var sGuX9 = f("BIRP", &pUnit, nil, nil, kT, &eGuX9)
+var sQvut = f("SIRP", &pUnit, nil, nil, kT, &eQvut)
+var st2DB = f("DAP", &pUnit, nil, nil, kT, &et2DB)
+var sm2kB = f("BEHAVIORAL_SOAP", &pUnit, nil, nil, kT, &em2kB)
+var sNFcf = f("PHYSICAL_SOAP", &pUnit, nil, nil, kT, &eNFcf)
+var srw9c = s(&irw9c, &mrw9c, nil, kT, &erw9c)
+var scm6H = f("TranscriptFileUri", &i2NH3, nil, nil, ks, &ecm6H)
+var sRM9l = f("ClinicalDocumentUri", &i2NH3, nil, nil, ks, &eRM9l)
+var sRxKX = s(&iRxKX, &mRxKX, nil, ke, &eRxKX)
+var s73Y7 = f("PATIENT", &pUnit, nil, nil, kT, &e73Y7)
+var sLSe7 = f("CLINICIAN", &pUnit, nil, nil, kT, &eLSe7)
+var sLgWU = s(&iLgWU, &mLgWU, nil, kT, &eLgWU)
+var sdNjh = f("Pronouns", &iLXEs, &mLXEs, &t50, ke, &edNjh)
+var suCJn = s(&iuCJn, &muCJn, nil, kT, &euCJn)
+var s2zds = f("ShowSpeakerLabels", &iQ92R, nil, nil, kz, &e2zds)
+var sU1m9 = f("MaxSpeakerLabels", &i6tfh, nil, nil, ki, &eU1m9)
+var su2uJ = f("ChannelIdentification", &iQ92R, nil, nil, kz, &eu2uJ)
+var sAJ9d = f("VocabularyName", &i9VGC, nil, nil, ks, &eAJ9d)
+var syG7l = f("VocabularyFilterName", &iYlhr, nil, nil, ks, &eyG7l)
+var sdQMp = f("VocabularyFilterMethod", &i1gjw, &m1gjw, nil, ke, &edQMp)
+var s1S8o = f("ClinicalNoteGenerationSettings", &ijcVN, &mjcVN, nil, kT, &e1S8o)
+var sEagV = s(&iEagV, &mEagV, nil, kT, &eEagV)
+var scLX2 = f("TranscriptFileUri", &i2NH3, nil, nil, ks, &ecLX2)
+var s1uoY = s(&i1uoY, &m1uoY, nil, kT, &e1uoY)
+var sAoVX = f("MedicalTranscriptionJobName", &iMLQ5, nil, nil, ks, &eAoVX)
+var sjJPe = f("TranscriptionJobStatus", &i9P3f, &m9P3f, nil, ke, &ejJPe)
+var sRF5S = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eRF5S)
+var sIYld = f("MediaSampleRateHertz", &iaRK4, nil, nil, ki, &eIYld)
+var sNAY9 = f("MediaFormat", &i6A1G, &m6A1G, nil, ke, &eNAY9)
+var s1H8J = f("Media", &izAMH, &mzAMH, nil, kT, &e1H8J)
+var sq1Zs = f("Transcript", &iEagV, &mEagV, nil, kT, &eq1Zs)
+var su6lL = f("StartTime", &iQBxG, nil, nil, kt, &eu6lL)
+var souI1 = f("CreationTime", &iQBxG, nil, nil, kt, &eouI1)
+var sJBDh = f("CompletionTime", &iQBxG, nil, nil, kt, &eJBDh)
+var s2t3R = f("FailureReason", &i9PO8, nil, nil, ks, &e2t3R)
+var sVCrx = f("Settings", &iyFMu, &myFMu, nil, kT, &eVCrx)
+var s4XGO = f("ContentIdentificationType", &ikNSA, &mkNSA, nil, ke, &e4XGO)
+var syKcP = f("Specialty", &iJrZy, &mJrZy, nil, ke, &eyKcP)
+var sWMUf = f("Type", &i3d0L, &m3d0L, nil, ke, &eWMUf)
+var strsR = f("Tags", &ivT8A, &mvT8A, nil, kL, &etrsR)
+var s7tPK = s(&i7tPK, &m7tPK, nil, kL, &e7tPK)
+var s7yeo = f("member", &iPmQK, &mPmQK, nil, kT, &e7yeo)
+var sPmQK = s(&iPmQK, &mPmQK, nil, kT, &ePmQK)
+var spc8h = f("MedicalTranscriptionJobName", &iMLQ5, nil, nil, ks, &epc8h)
+var sviy4 = f("CreationTime", &iQBxG, nil, nil, kt, &eviy4)
+var snn48 = f("StartTime", &iQBxG, nil, nil, kt, &enn48)
+var seWE6 = f("CompletionTime", &iQBxG, nil, nil, kt, &eeWE6)
+var sdeIF = f("LanguageCode", &iKspc, &mKspc, nil, ke, &edeIF)
+var sZ4e5 = f("TranscriptionJobStatus", &i9P3f, &m9P3f, nil, ke, &eZ4e5)
+var sXT8h = f("FailureReason", &i9PO8, nil, nil, ks, &eXT8h)
+var sdvuM = f("OutputLocationType", &i3xi7, &m3xi7, nil, ke, &edvuM)
+var scWHA = f("Specialty", &iJrZy, &mJrZy, nil, ke, &ecWHA)
+var sgvIU = f("ContentIdentificationType", &ikNSA, &mkNSA, nil, ke, &egvIU)
+var spgxM = f("Type", &i3d0L, &m3d0L, nil, ke, &epgxM)
+var syFMu = s(&iyFMu, &myFMu, nil, kT, &eyFMu)
+var siOBA = f("ShowSpeakerLabels", &iQ92R, nil, nil, kz, &eiOBA)
+var sLQvb = f("MaxSpeakerLabels", &i6tfh, nil, nil, ki, &eLQvb)
+var sNNvz = f("ChannelIdentification", &iQ92R, nil, nil, kz, &eNNvz)
+var sjF13 = f("ShowAlternatives", &iQ92R, nil, nil, kz, &ejF13)
+var sTuwR = f("MaxAlternatives", &ibYap, nil, nil, ki, &eTuwR)
+var sDeUa = f("VocabularyName", &i9VGC, nil, nil, ks, &eDeUa)
+var ssi64 = s(&isi64, nil, nil, ks, &esi64)
+var s0fAm = s(&i0fAm, &m0fAm, nil, kL, &e0fAm)
+var sTRme = f("member", &iKSWQ, &mKSWQ, nil, kT, &eTRme)
+var siOMl = s(&iiOMl, &miOMl, nil, kT, &eiOMl)
+var swBXg = f("LanguageModelName", &isi64, nil, nil, ks, &ewBXg)
+var sqCM2 = s(&iqCM2, &mqCM2, nil, ke, &eqCM2)
+var saAwi = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eaAwi)
+var sStHO = f("FAILED", &pUnit, nil, nil, kT, &eStHO)
+var slk0M = f("COMPLETED", &pUnit, nil, nil, kT, &elk0M)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var sv90N = s(&iv90N, &mv90N, nil, kT, &ev90N)
+var skP6x = f("Threshold", &iydGw, nil, nil, kl, &ekP6x)
+var sRmqW = f("AbsoluteTimeRange", &iV7aq, &mV7aq, nil, kT, &eRmqW)
+var sp7Iz = f("RelativeTimeRange", &iHPLt, &mHPLt, nil, kT, &ep7Iz)
+var s28JQ = f("Negate", &iQ92R, nil, nil, kz, &e28JQ)
+var soXX2 = s(&ioXX2, &moXX2, &t51, kT, &eoXX2)
+var sXmQ2 = f("Message", &iLdlk, nil, nil, ks, &eXmQ2)
+var sfREz = s(&ifREz, nil, nil, ki, &efREz)
+var sJm6M = s(&iJm6M, nil, nil, ki, &eJm6M)
+var sNgVR = s(&iNgVR, nil, nil, ks, &eNgVR)
+var sUCQJ = s(&iUCQJ, nil, nil, ks, &eUCQJ)
+var s3xi7 = s(&i3xi7, &m3xi7, nil, ke, &e3xi7)
+var sfWND = f("CUSTOMER_BUCKET", &pUnit, nil, nil, kT, &efWND)
+var s4hAt = f("SERVICE_BUCKET", &pUnit, nil, nil, kT, &e4hAt)
+var sFvza = s(&iFvza, &mFvza, nil, ke, &eFvza)
+var sGg7Z = f("AGENT", &pUnit, nil, nil, kT, &eGg7Z)
+var se3Nh = f("CUSTOMER", &pUnit, nil, nil, kT, &ee3Nh)
+var sPEzu = s(&iPEzu, nil, nil, ki, &ePEzu)
+var sDmK0 = s(&iDmK0, nil, nil, ks, &eDmK0)
+var syHBN = s(&iyHBN, &myHBN, nil, kL, &eyHBN)
+var siTMU = f("member", &iDmK0, nil, nil, ks, &eiTMU)
+var shver = s(&ihver, &mhver, nil, ke, &ehver)
+var soC9e = f("BANK_ACCOUNT_NUMBER", &pUnit, nil, nil, kT, &eoC9e)
+var sPLEW = f("BANK_ROUTING", &pUnit, nil, nil, kT, &ePLEW)
+var sDyp5 = f("CREDIT_DEBIT_NUMBER", &pUnit, nil, nil, kT, &eDyp5)
+var s1U3D = f("CREDIT_DEBIT_CVV", &pUnit, nil, nil, kT, &e1U3D)
+var sVOWu = f("CREDIT_DEBIT_EXPIRY", &pUnit, nil, nil, kT, &eVOWu)
+var snNwV = f("PIN", &pUnit, nil, nil, kT, &enNwV)
+var sXMBG = f("EMAIL", &pUnit, nil, nil, kT, &eXMBG)
+var sG74U = f("ADDRESS", &pUnit, nil, nil, kT, &eG74U)
+var sZxod = f("NAME", &pUnit, nil, nil, kT, &eZxod)
+var sLxDI = f("PHONE", &pUnit, nil, nil, kT, &eLxDI)
+var sUw22 = f("SSN", &pUnit, nil, nil, kT, &eUw22)
+var scSol = f("DATE_TIME", &pUnit, nil, nil, kT, &ecSol)
+var sqFbI = f("PASSPORT_NUMBER", &pUnit, nil, nil, kT, &eqFbI)
+var sHaaN = f("DRIVER_ID", &pUnit, nil, nil, kT, &eHaaN)
+var sJCp6 = f("URL", &pUnit, nil, nil, kT, &eJCp6)
+var sSHEF = f("AGE", &pUnit, nil, nil, kT, &eSHEF)
+var sek1P = f("USERNAME", &pUnit, nil, nil, kT, &eek1P)
+var sL89g = f("PASSWORD", &pUnit, nil, nil, kT, &eL89g)
+var sIGGG = f("AWS_ACCESS_KEY", &pUnit, nil, nil, kT, &eIGGG)
+var s86ps = f("AWS_SECRET_KEY", &pUnit, nil, nil, kT, &e86ps)
+var sTk5n = f("IP_ADDRESS", &pUnit, nil, nil, kT, &eTk5n)
+var sacxW = f("MAC_ADDRESS", &pUnit, nil, nil, kT, &eacxW)
+var sgZeT = f("LICENSE_PLATE", &pUnit, nil, nil, kT, &egZeT)
+var s1zfC = f("VEHICLE_IDENTIFICATION_NUMBER", &pUnit, nil, nil, kT, &e1zfC)
+var s9t6i = f("US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", &pUnit, nil, nil, kT, &e9t6i)
+var sWmu9 = f("CA_HEALTH_NUMBER", &pUnit, nil, nil, kT, &eWmu9)
+var sY1QT = f("CA_SOCIAL_INSURANCE_NUMBER", &pUnit, nil, nil, kT, &eY1QT)
+var sBho4 = f("INTERNATIONAL_BANK_ACCOUNT_NUMBER", &pUnit, nil, nil, kT, &eBho4)
+var s7kMV = f("SWIFT_CODE", &pUnit, nil, nil, kT, &e7kMV)
+var sOaag = f("ALL", &pUnit, nil, nil, kT, &eOaag)
+var s1ikn = s(&i1ikn, &m1ikn, nil, kL, &e1ikn)
+var sAgK6 = f("member", &ihver, &mhver, nil, ke, &eAgK6)
+var s1J3h = s(&i1J3h, nil, nil, ks, &e1J3h)
+var sLXEs = s(&iLXEs, &mLXEs, &t52, ke, &eLXEs)
+var saesD = f("HE_HIM", &pUnit, nil, nil, kT, &eaesD)
+var sCago = f("SHE_HER", &pUnit, nil, nil, kT, &eCago)
+var sFqbp = f("THEY_THEM", &pUnit, nil, nil, kT, &eFqbp)
+var sAWLO = s(&iAWLO, &mAWLO, nil, ke, &eAWLO)
+var sIDgT = f("REDACTED", &pUnit, nil, nil, kT, &eIDgT)
+var sei1G = f("REDACTED_AND_UNREDACTED", &pUnit, nil, nil, kT, &eei1G)
+var sOXXe = s(&iOXXe, &mOXXe, nil, ke, &eOXXe)
+var segwX = f("PII", &pUnit, nil, nil, kT, &eegwX)
+var sHPLt = s(&iHPLt, &mHPLt, nil, kT, &eHPLt)
+var sNY8g = f("StartPercentage", &iPEzu, nil, nil, ki, &eNY8g)
+var sMuym = f("EndPercentage", &iPEzu, nil, nil, ki, &eMuym)
+var sxZGW = f("First", &iPEzu, nil, nil, ki, &exZGW)
+var salco = f("Last", &iPEzu, nil, nil, ki, &ealco)
+var sBU3s = s(&iBU3s, &mBU3s, nil, kU, &eBU3s)
+var sDbt3 = f("NonTalkTimeFilter", &iv90N, &mv90N, nil, kT, &eDbt3)
+var sTbjm = f("InterruptionFilter", &iSfic, &mSfic, nil, kT, &eTbjm)
+var s2NnS = f("TranscriptFilter", &ii11z, &mi11z, nil, kT, &e2NnS)
+var sm9mZ = f("SentimentFilter", &ilzlg, &mlzlg, nil, kT, &em9mZ)
+var sak75 = s(&iak75, &mak75, nil, kL, &eak75)
+var sQnRI = f("member", &iBU3s, &mBU3s, nil, kU, &eQnRI)
+var slzlg = s(&ilzlg, &mlzlg, nil, kT, &elzlg)
+var sraAO = f("Sentiments", &i4t8P, &m4t8P, nil, kL, &eraAO)
+var st8k0 = f("AbsoluteTimeRange", &iV7aq, &mV7aq, nil, kT, &et8k0)
+var slkKK = f("RelativeTimeRange", &iHPLt, &mHPLt, nil, kT, &elkKK)
+var seZTH = f("ParticipantRole", &iFvza, &mFvza, nil, ke, &eeZTH)
+var s7TUW = f("Negate", &iQ92R, nil, nil, kz, &e7TUW)
+var sGXVN = s(&iGXVN, &mGXVN, nil, ke, &eGXVN)
+var stOWt = f("POSITIVE", &pUnit, nil, nil, kT, &etOWt)
+var sNPs0 = f("NEGATIVE", &pUnit, nil, nil, kT, &eNPs0)
+var sisHP = f("NEUTRAL", &pUnit, nil, nil, kT, &eisHP)
+var s14oo = f("MIXED", &pUnit, nil, nil, kT, &e14oo)
+var s4t8P = s(&i4t8P, &m4t8P, nil, kL, &e4t8P)
+var sc4Ml = f("member", &iGXVN, &mGXVN, nil, ke, &ec4Ml)
+var s6Xw3 = s(&i6Xw3, &m6Xw3, nil, kT, &e6Xw3)
+var sMn7p = f("VocabularyName", &i9VGC, nil, nil, ks, &eMn7p)
+var sCOrU = f("ShowSpeakerLabels", &iQ92R, nil, nil, kz, &eCOrU)
+var sMR38 = f("MaxSpeakerLabels", &i6tfh, nil, nil, ki, &eMR38)
+var sHH2d = f("ChannelIdentification", &iQ92R, nil, nil, kz, &eHH2d)
+var scCh5 = f("ShowAlternatives", &iQ92R, nil, nil, kz, &ecCh5)
+var spQWK = f("MaxAlternatives", &ibYap, nil, nil, ki, &epQWK)
+var sVDTZ = f("VocabularyFilterName", &iYlhr, nil, nil, ks, &eVDTZ)
+var sXKrr = f("VocabularyFilterMethod", &i1gjw, &m1gjw, nil, ke, &eXKrr)
+var sJrZy = s(&iJrZy, &mJrZy, nil, ke, &eJrZy)
+var sc878 = f("PRIMARYCARE", &pUnit, nil, nil, kT, &ec878)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sNPCx = s(&iNPCx, &mNPCx, nil, kL, &eNPCx)
+var s0DGc = f("member", &i5PaG, nil, nil, ks, &e0DGc)
+var s8QfU = s(&i8QfU, &m8QfU, nil, kL, &e8QfU)
+var sGrlT = f("member", &i2NH3, nil, nil, ks, &eGrlT)
+var stDqS = s(&itDqS, &mtDqS, nil, ke, &etDqS)
+var s4bqQ = f("VTT", &pUnit, nil, nil, kT, &e4bqQ)
+var sARBi = f("SRT", &pUnit, nil, nil, kT, &eARBi)
+var s4lg1 = s(&i4lg1, &m4lg1, nil, kL, &e4lg1)
+var sehza = f("member", &itDqS, &mtDqS, nil, ke, &eehza)
+var st8YS = s(&it8YS, nil, nil, ki, &et8YS)
+var s7ZEq = s(&i7ZEq, &m7ZEq, nil, kT, &e7ZEq)
+var s5IP6 = f("Formats", &i4lg1, &m4lg1, nil, kL, &e5IP6)
+var sonRD = f("OutputStartIndex", &it8YS, nil, nil, ki, &eonRD)
+var ssfbM = s(&isfbM, &msfbM, nil, kT, &esfbM)
+var sw9zF = f("Formats", &i4lg1, &m4lg1, nil, kL, &ew9zF)
+var sz4bt = f("SubtitleFileUris", &i8QfU, &m8QfU, nil, kL, &ez4bt)
+var s3Kq9 = f("OutputStartIndex", &it8YS, nil, nil, ki, &e3Kq9)
+var sZRkN = s(&iZRkN, &mZRkN, nil, kT, &eZRkN)
+var sGrhY = f("GenerateAbstractiveSummary", &iQ92R, nil, nil, kz, &eGrhY)
+var s9Y7R = s(&i9Y7R, &m9Y7R, nil, kT, &e9Y7R)
+var sks3E = f("Id", &ipCX9, nil, nil, ki, &eks3E)
+var scl6S = f("Content", &iLdlk, nil, nil, ks, &ecl6S)
+var sReUo = f("StartTime", &iy7ad, nil, nil, kx, &eReUo)
+var sCroJ = f("EndTime", &iy7ad, nil, nil, kx, &eCroJ)
+var s5dM5 = f("LanguageCode", &iTWlG, &mTWlG, nil, ke, &e5dM5)
+var sAjig = f("ChannelLabel", &iLdlk, nil, nil, ks, &eAjig)
+var sXww4 = f("SpeakerLabel", &iLdlk, nil, nil, ks, &eXww4)
+var s8Vxq = f("VocabularyFilterMatch", &iQ92R, nil, nil, kz, &e8Vxq)
+var sGW76 = f("Redactions", &ihuO2, &mhuO2, nil, kL, &eGW76)
+var s6OA4 = s(&i6OA4, &m6OA4, nil, kL, &e6OA4)
+var sEeEh = f("member", &i9Y7R, &m9Y7R, nil, kT, &eEeEh)
+var si6rF = s(&ii6rF, &mi6rF, nil, ke, &ei6rF)
+var sfJG7 = f("EN", &pUnit, nil, nil, kT, &efJG7)
+var sywxm = f("ES", &pUnit, nil, nil, kT, &eywxm)
+var sQphs = f("FR", &pUnit, nil, nil, kT, &eQphs)
+var sfc3f = f("IT", &pUnit, nil, nil, kT, &efc3f)
+var sN0AJ = f("DE", &pUnit, nil, nil, kT, &eN0AJ)
+var s2Aga = f("JA", &pUnit, nil, nil, kT, &e2Aga)
+var sJkym = f("PT", &pUnit, nil, nil, kT, &eJkym)
+var s3pQ7 = f("KO", &pUnit, nil, nil, kT, &e3pQ7)
+var s6B83 = f("ZH_CN", &pUnit, nil, nil, kT, &e6B83)
+var syj0M = f("ZH_TW", &pUnit, nil, nil, kT, &eyj0M)
+var sfflK = f("ZH_HK", &pUnit, nil, nil, kT, &efflK)
+var sTWlG = s(&iTWlG, &mTWlG, nil, ke, &eTWlG)
+var sLtaO = f("EN_US", &pUnit, nil, nil, kT, &eLtaO)
+var sjgSJ = f("EN_AB", &pUnit, nil, nil, kT, &ejgSJ)
+var sYKtS = f("EN_AU", &pUnit, nil, nil, kT, &eYKtS)
+var sN4hf = f("EN_GB", &pUnit, nil, nil, kT, &eN4hf)
+var spxmW = f("EN_IE", &pUnit, nil, nil, kT, &epxmW)
+var sMKvW = f("EN_IN", &pUnit, nil, nil, kT, &eMKvW)
+var ssaTu = f("EN_WL", &pUnit, nil, nil, kT, &esaTu)
+var smNUQ = f("EN_ZA", &pUnit, nil, nil, kT, &emNUQ)
+var syegE = f("EN_NZ", &pUnit, nil, nil, kT, &eyegE)
+var s3fZ5 = f("ES_US", &pUnit, nil, nil, kT, &e3fZ5)
+var sUehs = f("ES_ES", &pUnit, nil, nil, kT, &eUehs)
+var s6IKj = f("ES_MX", &pUnit, nil, nil, kT, &e6IKj)
+var s4Ma3 = f("FR_FR", &pUnit, nil, nil, kT, &e4Ma3)
+var stxhD = f("FR_CA", &pUnit, nil, nil, kT, &etxhD)
+var ss0o8 = f("IT_IT", &pUnit, nil, nil, kT, &es0o8)
+var sYlnt = f("DE_DE", &pUnit, nil, nil, kT, &eYlnt)
+var sPNXs = f("DE_CH", &pUnit, nil, nil, kT, &ePNXs)
+var sULon = f("JA_JP", &pUnit, nil, nil, kT, &eULon)
+var stK8j = f("PT_BR", &pUnit, nil, nil, kT, &etK8j)
+var slZUG = f("PT_PT", &pUnit, nil, nil, kT, &elZUG)
+var sTP8g = f("ZH_CN", &pUnit, nil, nil, kT, &eTP8g)
+var sNOMx = f("ZH_TW", &pUnit, nil, nil, kT, &eNOMx)
+var sNrGA = f("ZH_HK", &pUnit, nil, nil, kT, &eNrGA)
+var sX93N = f("KO_KR", &pUnit, nil, nil, kT, &eX93N)
+var sUYqQ = s(&iUYqQ, &mUYqQ, nil, kT, &eUYqQ)
+var sV8DZ = f("LanguageCode", &iTWlG, &mTWlG, nil, ke, &eV8DZ)
+var sHLVz = f("DurationInSeconds", &i1FaQ, nil, nil, kf, &eHLVz)
+var sTa9w = s(&iTa9w, &mTa9w, nil, kL, &eTa9w)
+var saauY = f("member", &iUYqQ, &mUYqQ, nil, kT, &eaauY)
+var s351H = s(&i351H, &m351H, nil, kL, &e351H)
+var sNTAX = f("member", &ii6rF, &mi6rF, nil, ke, &eNTAX)
+var sS8Gr = s(&iS8Gr, &mS8Gr, nil, kU, &eS8Gr)
+var sjJ7L = f("MediaBytes", &ieOJK, nil, nil, kb, &ejJ7L)
+var s73xK = f("MediaFileUri", &i2NH3, nil, nil, ks, &e73xK)
+var s57Au = s(&i57Au, &m57Au, nil, kT, &e57Au)
+var sgHW9 = f("OutputMediaFileUri", &i2NH3, nil, nil, ks, &egHW9)
+var sZyjr = s(&iZyjr, &mZyjr, nil, kT, &eZyjr)
+var sMpxQ = f("Type", &ihver, &mhver, nil, ke, &eMpxQ)
+var shuO2 = s(&ihuO2, &mhuO2, nil, kL, &ehuO2)
+var s3gxE = f("member", &iZyjr, &mZyjr, nil, kT, &e3gxE)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sydGw = s(&iydGw, nil, nil, kl, &eydGw)
+var s9b7W = s(&i9b7W, &m9b7W, nil, kL, &e9b7W)
+var sMHN9 = f("member", &ivCo2, &mvCo2, nil, ke, &eMHN9)
+var svCo2 = s(&ivCo2, &mvCo2, nil, ke, &evCo2)
+var sUhZz = f("ALL", &pUnit, nil, nil, kT, &eUhZz)
+var sapP7 = s(&iapP7, &mapP7, nil, kL, &eapP7)
+var sjd8E = f("member", &i96gX, &m96gX, nil, kT, &ejd8E)
+var s96gX = s(&i96gX, &m96gX, nil, kT, &e96gX)
+var sTFyI = f("ToxicityCategories", &i9b7W, &m9b7W, nil, kL, &eTFyI)
+var sdbGM = s(&idbGM, nil, nil, ks, &edbGM)
+var siLjI = s(&iiLjI, &miLjI, nil, kT, &eiLjI)
+var svshQ = f("LanguageCode", &iTWlG, &mTWlG, nil, ke, &evshQ)
+var swTFT = f("LanguageCodes", &iTa9w, &mTa9w, nil, kL, &ewTFT)
+var s1row = f("MediaFormat", &i6A1G, &m6A1G, nil, ke, &e1row)
+var sm248 = f("MediaSampleRateHertz", &i6HmB, nil, nil, ki, &em248)
+var saQTI = f("SpeakersCount", &iJm6M, nil, nil, ki, &eaQTI)
+var sN0sb = f("NumberOfChannels", &ifREz, nil, nil, ki, &eN0sb)
+var s4luP = s(&i4luP, &m4luP, nil, kT, &e4luP)
+var szSFB = f("Transcript", &iLdlk, nil, nil, ks, &ezSFB)
+var s5wgr = f("Items", &i6OA4, &m6OA4, nil, kL, &e5wgr)
+var sbYlq = s(&ibYlq, &mbYlq, nil, kT, &ebYlq)
+var sQEts = f("TranscriptFileUri", &i2NH3, nil, nil, ks, &eQEts)
+var sKrM2 = f("RedactedTranscriptFileUri", &i2NH3, nil, nil, ks, &eKrM2)
+var si11z = s(&ii11z, &mi11z, nil, kT, &ei11z)
+var s6uZx = f("TranscriptFilterType", &iclwa, &mclwa, nil, ke, &e6uZx)
+var sCVkN = f("AbsoluteTimeRange", &iV7aq, &mV7aq, nil, kT, &eCVkN)
+var skAAm = f("RelativeTimeRange", &iHPLt, &mHPLt, nil, kT, &ekAAm)
+var sjQfF = f("ParticipantRole", &iFvza, &mFvza, nil, ke, &ejQfF)
+var sBVr5 = f("Negate", &iQ92R, nil, nil, kz, &eBVr5)
+var s0mSi = f("Targets", &iNPCx, &mNPCx, nil, kL, &e0mSi)
+var sclwa = s(&iclwa, &mclwa, nil, ke, &eclwa)
+var sjoXn = f("EXACT", &pUnit, nil, nil, kT, &ejoXn)
+var szDfN = s(&izDfN, &mzDfN, nil, kT, &ezDfN)
+var s7BGf = f("TranscriptionJobName", &iMLQ5, nil, nil, ks, &e7BGf)
+var sEC6k = f("TranscriptionJobStatus", &i9P3f, &m9P3f, nil, ke, &eEC6k)
+var sD4mw = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eD4mw)
+var sUulN = f("MediaSampleRateHertz", &i6HmB, nil, nil, ki, &eUulN)
+var scN4k = f("MediaFormat", &i6A1G, &m6A1G, nil, ke, &ecN4k)
+var slSq7 = f("Media", &izAMH, &mzAMH, nil, kT, &elSq7)
+var s7mxG = f("Transcript", &ibYlq, &mbYlq, nil, kT, &e7mxG)
+var spsgt = f("StartTime", &iQBxG, nil, nil, kt, &epsgt)
+var sURYm = f("CreationTime", &iQBxG, nil, nil, kt, &eURYm)
+var sCaqi = f("CompletionTime", &iQBxG, nil, nil, kt, &eCaqi)
+var ss2IC = f("FailureReason", &i9PO8, nil, nil, ks, &es2IC)
+var s03So = f("Settings", &i6Xw3, &m6Xw3, nil, kT, &e03So)
+var srTrs = f("ModelSettings", &iiOMl, &miOMl, nil, kT, &erTrs)
+var sJ5yZ = f("JobExecutionSettings", &iLFnq, &mLFnq, nil, kT, &eJ5yZ)
+var shReg = f("ContentRedaction", &iIGTN, &mIGTN, nil, kT, &ehReg)
+var sRe0v = f("IdentifyLanguage", &iQ92R, nil, nil, kz, &eRe0v)
+var sxTP0 = f("IdentifyMultipleLanguages", &iQ92R, nil, nil, kz, &exTP0)
+var swXre = f("LanguageOptions", &irWrV, &mrWrV, nil, kL, &ewXre)
+var semSH = f("IdentifiedLanguageScore", &ifJHR, nil, nil, kf, &eemSH)
+var sn56t = f("LanguageCodes", &iOTUY, &mOTUY, nil, kL, &en56t)
+var s6vxF = f("Tags", &ivT8A, &mvT8A, nil, kL, &e6vxF)
+var sUEP6 = f("Subtitles", &isfbM, &msfbM, nil, kT, &eUEP6)
+var sCBbj = f("LanguageIdSettings", &iPTnL, &mPTnL, nil, kM, &eCBbj)
+var s2HLb = f("ToxicityDetection", &iapP7, &mapP7, nil, kL, &e2HLb)
+var sMLQ5 = s(&iMLQ5, nil, nil, ks, &eMLQ5)
+var s9P3f = s(&i9P3f, &m9P3f, nil, ke, &e9P3f)
+var swOob = f("QUEUED", &pUnit, nil, nil, kT, &ewOob)
+var svd7n = f("IN_PROGRESS", &pUnit, nil, nil, kT, &evd7n)
+var sHMnk = f("FAILED", &pUnit, nil, nil, kT, &eHMnk)
+var ssi99 = f("COMPLETED", &pUnit, nil, nil, kT, &esi99)
+var sMx1D = s(&iMx1D, &mMx1D, nil, kL, &eMx1D)
+var sRE0n = f("member", &il07q, &ml07q, nil, kT, &eRE0n)
+var sl07q = s(&il07q, &ml07q, nil, kT, &el07q)
+var s8utJ = f("TranscriptionJobName", &iMLQ5, nil, nil, ks, &e8utJ)
+var sbq8M = f("CreationTime", &iQBxG, nil, nil, kt, &ebq8M)
+var sOEiS = f("StartTime", &iQBxG, nil, nil, kt, &eOEiS)
+var sYHx2 = f("CompletionTime", &iQBxG, nil, nil, kt, &eYHx2)
+var sNgVK = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eNgVK)
+var sYlNa = f("TranscriptionJobStatus", &i9P3f, &m9P3f, nil, ke, &eYlNa)
+var sxmIU = f("FailureReason", &i9PO8, nil, nil, ks, &exmIU)
+var slxGY = f("OutputLocationType", &i3xi7, &m3xi7, nil, ke, &elxGY)
+var sNbts = f("ContentRedaction", &iIGTN, &mIGTN, nil, kT, &eNbts)
+var sbQtn = f("ModelSettings", &iiOMl, &miOMl, nil, kT, &ebQtn)
+var scxQ7 = f("IdentifyLanguage", &iQ92R, nil, nil, kz, &ecxQ7)
+var sw4ft = f("IdentifyMultipleLanguages", &iQ92R, nil, nil, kz, &ew4ft)
+var shI8T = f("IdentifiedLanguageScore", &ifJHR, nil, nil, kf, &ehI8T)
+var sAYOQ = f("LanguageCodes", &iOTUY, &mOTUY, nil, kL, &eAYOQ)
+var sKoiQ = f("ToxicityDetection", &iapP7, &mapP7, nil, kL, &eKoiQ)
+var sfMdR = s(&ifMdR, &mfMdR, nil, kT, &efMdR)
+var s2ey1 = f("Metadata", &iiLjI, &miLjI, nil, kT, &e2ey1)
+var suyek = f("Results", &i4luP, &m4luP, nil, kT, &euyek)
+var sdMk4 = f("RedactedResults", &i4luP, &m4luP, nil, kT, &edMk4)
+var s3d0L = s(&i3d0L, &m3d0L, nil, ke, &e3d0L)
+var sT53R = f("CONVERSATION", &pUnit, nil, nil, kT, &eT53R)
+var sWruq = f("DICTATION", &pUnit, nil, nil, kT, &eWruq)
+var s2NH3 = s(&i2NH3, nil, nil, ks, &e2NH3)
+var shGei = s(&ihGei, &mhGei, nil, kL, &ehGei)
+var sXOmv = f("member", &iyb6a, &myb6a, nil, kT, &eXOmv)
+var sRG3K = s(&iRG3K, &mRG3K, nil, kT, &eRG3K)
+var szzJD = f("Language", &ii6rF, &mi6rF, nil, ke, &ezzJD)
+var sCQUf = f("VocabularyFilterName", &iYlhr, nil, nil, ks, &eCQUf)
+var srAte = f("Words", &iJL85, &mJL85, nil, kL, &erAte)
+var szHq0 = s(&izHq0, &mzHq0, nil, kL, &ezHq0)
+var sqnDq = f("member", &iRG3K, &mRG3K, nil, kT, &eqnDq)
+var seD8O = s(&ieD8O, &meD8O, nil, kT, &eeD8O)
+var sjEM7 = f("VocabularyFilterName", &iYlhr, nil, nil, ks, &ejEM7)
+var sbAyM = f("LanguageCode", &iKspc, &mKspc, nil, ke, &ebAyM)
+var s3LyC = f("LastModifiedTime", &iQBxG, nil, nil, kt, &e3LyC)
+var s1gjw = s(&i1gjw, &m1gjw, nil, ke, &e1gjw)
+var sAdDb = f("REMOVE", &pUnit, nil, nil, kT, &eAdDb)
+var s4ooB = f("MASK", &pUnit, nil, nil, kT, &e4ooB)
+var sj4kk = f("TAG", &pUnit, nil, nil, kT, &ej4kk)
+var sYlhr = s(&iYlhr, nil, nil, ks, &eYlhr)
+var sIy7b = s(&iIy7b, &mIy7b, nil, kL, &eIy7b)
+var s46rn = f("member", &ieD8O, &meD8O, nil, kT, &e46rn)
+var sbesL = s(&ibesL, &mbesL, nil, kT, &ebesL)
+var syAkk = f("VocabularyFilterMethod", &i1gjw, &m1gjw, nil, ke, &eyAkk)
+var sRiyW = f("Filters", &izHq0, &mzHq0, nil, kL, &eRiyW)
+var syb6a = s(&iyb6a, &myb6a, nil, kT, &eyb6a)
+var srdwe = f("VocabularyName", &i9VGC, nil, nil, ks, &erdwe)
+var sy4Bu = f("LanguageCode", &iKspc, &mKspc, nil, ke, &ey4Bu)
+var s0Smp = f("LastModifiedTime", &iQBxG, nil, nil, kt, &e0Smp)
+var sbtmK = f("VocabularyState", &iYyKf, &mYyKf, nil, ke, &ebtmK)
+var s9VGC = s(&i9VGC, nil, nil, ks, &e9VGC)
+var sbfE7 = s(&ibfE7, &mbfE7, nil, kT, &ebfE7)
+var sJRJp = f("Text", &iFwab, nil, nil, ks, &eJRJp)
+var s83fM = f("DisplayAs", &iFwab, nil, nil, ks, &e83fM)
+var sSiuN = s(&iSiuN, &mSiuN, nil, kL, &eSiuN)
+var sY4vx = f("member", &ibfE7, &mbfE7, nil, kT, &eY4vx)
+var sD7xn = s(&iD7xn, &mD7xn, nil, kT, &eD7xn)
+var szEex = f("Language", &ii6rF, &mi6rF, nil, ke, &ezEex)
+var sct93 = f("VocabularyName", &i9VGC, nil, nil, ks, &ect93)
+var stiN5 = f("Phrases", &iSiuN, &mSiuN, nil, kL, &etiN5)
+var sczky = s(&iczky, &mczky, nil, kL, &eczky)
+var s6nbW = f("member", &iD7xn, &mD7xn, nil, kT, &e6nbW)
+var sYyKf = s(&iYyKf, &mYyKf, nil, ke, &eYyKf)
+var sIkoJ = f("PENDING", &pUnit, nil, nil, kT, &eIkoJ)
+var sYvbd = f("READY", &pUnit, nil, nil, kT, &eYvbd)
+var sKi3R = f("FAILED", &pUnit, nil, nil, kT, &eKi3R)
+var sFwab = s(&iFwab, nil, nil, ks, &eFwab)
+var s9OS9 = s(&i9OS9, nil, nil, ks, &e9OS9)
+var sJL85 = s(&iJL85, &mJL85, nil, kL, &eJL85)
+var smjzB = f("member", &i9OS9, nil, nil, ks, &emjzB)
+var sUWmE = s(&iUWmE, &mUWmE, nil, kT, &eUWmE)
+var sOfOH = f("CategoryName", &i4d8M, nil, &t53, ks, &eOfOH)
+var sWJPv = f("Rules", &iak75, &mak75, nil, kL, &eWJPv)
+var smyXa = f("Tags", &ivT8A, &mvT8A, nil, kL, &emyXa)
+var s3Geb = f("InputType", &iIbi4, &mIbi4, nil, ke, &e3Geb)
+var sTwIq = s(&iTwIq, &mTwIq, nil, kT, &eTwIq)
+var sQOpv = f("CategoryProperties", &iCRS9, &mCRS9, nil, kT, &eQOpv)
+var sJoYN = s(&iJoYN, &mJoYN, nil, kT, &eJoYN)
+var swBVO = f("LanguageCode", &iOJdN, &mOJdN, nil, ke, &ewBVO)
+var ssWs3 = f("BaseModelName", &iqvhR, &mqvhR, nil, ke, &esWs3)
+var sKINz = f("ModelName", &isi64, nil, &t53, ks, &eKINz)
+var sZkRb = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &eZkRb)
+var sDcwI = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eDcwI)
+var sEozE = f("Tags", &ivT8A, &mvT8A, nil, kL, &eEozE)
+var sK4eb = s(&iK4eb, &mK4eb, nil, kT, &eK4eb)
+var snhDJ = f("LanguageCode", &iOJdN, &mOJdN, nil, ke, &enhDJ)
+var sW7y8 = f("BaseModelName", &iqvhR, &mqvhR, nil, ke, &eW7y8)
+var s9l5r = f("ModelName", &isi64, nil, nil, ks, &e9l5r)
+var sv3ac = f("InputDataConfig", &ib6mr, &mb6mr, nil, kT, &ev3ac)
+var s6JTm = f("ModelStatus", &iqCM2, &mqCM2, nil, ke, &e6JTm)
+var ssx5e = s(&isx5e, &msx5e, nil, kT, &esx5e)
+var sbrsh = f("VocabularyName", &i9VGC, nil, &t53, ks, &ebrsh)
+var swIf5 = f("LanguageCode", &iKspc, &mKspc, nil, ke, &ewIf5)
+var shol6 = f("VocabularyFileUri", &i2NH3, nil, nil, ks, &ehol6)
+var skNA3 = f("Tags", &ivT8A, &mvT8A, nil, kL, &ekNA3)
+var sjhZ3 = s(&ijhZ3, &mjhZ3, nil, kT, &ejhZ3)
+var s5KCF = f("VocabularyName", &i9VGC, nil, nil, ks, &e5KCF)
+var sKoN8 = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eKoN8)
+var skBbB = f("VocabularyState", &iYyKf, &mYyKf, nil, ke, &ekBbB)
+var sKYea = f("LastModifiedTime", &iQBxG, nil, nil, kt, &eKYea)
+var syTfT = f("FailureReason", &i9PO8, nil, nil, ks, &eyTfT)
+var sGepd = s(&iGepd, &mGepd, nil, kT, &eGepd)
+var sWU9y = f("VocabularyFilterName", &iYlhr, nil, &t53, ks, &eWU9y)
+var sVlvA = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eVlvA)
+var sSsSL = f("Words", &iJL85, &mJL85, nil, kL, &eSsSL)
+var sFkVc = f("VocabularyFilterFileUri", &i2NH3, nil, nil, ks, &eFkVc)
+var suFMP = f("Tags", &ivT8A, &mvT8A, nil, kL, &euFMP)
+var sdBOo = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &edBOo)
+var s2wDs = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &e2wDs)
+var s03H6 = s(&i03H6, &m03H6, nil, kT, &e03H6)
+var sOy39 = f("VocabularyFilterName", &iYlhr, nil, nil, ks, &eOy39)
+var s5YZJ = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e5YZJ)
+var sXowF = f("LastModifiedTime", &iQBxG, nil, nil, kt, &eXowF)
+var s464x = s(&i464x, &m464x, nil, kT, &e464x)
+var s0OZg = f("VocabularyName", &i9VGC, nil, &t53, ks, &e0OZg)
+var sFAaG = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eFAaG)
+var sR3AZ = f("Phrases", &iyHBN, &myHBN, nil, kL, &eR3AZ)
+var s4mVu = f("VocabularyFileUri", &i2NH3, nil, nil, ks, &e4mVu)
+var staBe = f("Tags", &ivT8A, &mvT8A, nil, kL, &etaBe)
+var stOpb = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &etOpb)
+var sKtE7 = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eKtE7)
+var s0bei = s(&i0bei, &m0bei, nil, kT, &e0bei)
+var syh3q = f("VocabularyName", &i9VGC, nil, nil, ks, &eyh3q)
+var s3mmb = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e3mmb)
+var sGaE7 = f("VocabularyState", &iYyKf, &mYyKf, nil, ke, &eGaE7)
+var s20ai = f("LastModifiedTime", &iQBxG, nil, nil, kt, &e20ai)
+var sy4mr = f("FailureReason", &i9PO8, nil, nil, ks, &ey4mr)
+var sOZG7 = s(&iOZG7, &mOZG7, nil, kT, &eOZG7)
+var s1fKe = f("CategoryName", &i4d8M, nil, &t53, ks, &e1fKe)
+var sU6TH = s(&iU6TH, nil, nil, kT, &eU6TH)
+var smori = s(&imori, &mmori, nil, kT, &emori)
+var shApH = f("CallAnalyticsJobName", &icn9D, nil, &t53, ks, &ehApH)
+var s3Du0 = s(&i3Du0, nil, nil, kT, &e3Du0)
+var sQjHE = s(&iQjHE, &mQjHE, nil, kT, &eQjHE)
+var sL6zT = f("ModelName", &isi64, nil, &t53, ks, &eL6zT)
+var sNQsY = s(&iNQsY, &mNQsY, nil, kT, &eNQsY)
+var sWxf7 = f("MedicalScribeJobName", &iMLQ5, nil, &t53, ks, &eWxf7)
+var s9udZ = s(&i9udZ, &m9udZ, nil, kT, &e9udZ)
+var s8IXM = f("MedicalTranscriptionJobName", &iMLQ5, nil, &t53, ks, &e8IXM)
+var sQxZ7 = s(&iQxZ7, &mQxZ7, nil, kT, &eQxZ7)
+var sV8LF = f("VocabularyName", &i9VGC, nil, &t53, ks, &eV8LF)
+var syS3C = s(&iyS3C, &myS3C, nil, kT, &eyS3C)
+var sIAqy = f("TranscriptionJobName", &iMLQ5, nil, &t53, ks, &eIAqy)
+var s6Pkr = s(&i6Pkr, &m6Pkr, nil, kT, &e6Pkr)
+var sU221 = f("VocabularyFilterName", &iYlhr, nil, &t53, ks, &eU221)
+var sG3ax = s(&iG3ax, &mG3ax, nil, kT, &eG3ax)
+var sYpHr = f("VocabularyName", &i9VGC, nil, &t53, ks, &eYpHr)
+var slTQC = s(&ilTQC, &mlTQC, nil, kT, &elTQC)
+var sLNNw = f("ModelName", &isi64, nil, &t53, ks, &eLNNw)
+var sXXYc = s(&iXXYc, &mXXYc, nil, kT, &eXXYc)
+var s35vV = f("LanguageModel", &iKSWQ, &mKSWQ, nil, kT, &e35vV)
+var s3cch = s(&i3cch, &m3cch, nil, kT, &e3cch)
+var sR9Jv = f("CategoryName", &i4d8M, nil, &t53, ks, &eR9Jv)
+var skdtY = s(&ikdtY, &mkdtY, nil, kT, &ekdtY)
+var s5iXe = f("CategoryProperties", &iCRS9, &mCRS9, nil, kT, &e5iXe)
+var swUQZ = s(&iwUQZ, &mwUQZ, nil, kT, &ewUQZ)
+var sPh7n = f("CallAnalyticsJobName", &icn9D, nil, &t53, ks, &ePh7n)
+var s1GgR = s(&i1GgR, &m1GgR, nil, kT, &e1GgR)
+var slz6E = f("CallAnalyticsJob", &iEQbq, &mEQbq, nil, kT, &elz6E)
+var s0YRz = s(&i0YRz, &m0YRz, nil, kT, &e0YRz)
+var sYIK1 = f("MedicalScribeJobName", &iMLQ5, nil, &t53, ks, &eYIK1)
+var syTCV = s(&iyTCV, &myTCV, nil, kT, &eyTCV)
+var srhRP = f("MedicalScribeJob", &iOH4E, &mOH4E, nil, kT, &erhRP)
+var s5h5U = s(&i5h5U, &m5h5U, nil, kT, &e5h5U)
+var sOi29 = f("MedicalTranscriptionJobName", &iMLQ5, nil, &t53, ks, &eOi29)
+var sHF95 = s(&iHF95, &mHF95, nil, kT, &eHF95)
+var sTUj6 = f("MedicalTranscriptionJob", &i1uoY, &m1uoY, nil, kT, &eTUj6)
+var sCRAj = s(&iCRAj, &mCRAj, nil, kT, &eCRAj)
+var sqYLJ = f("VocabularyName", &i9VGC, nil, &t53, ks, &eqYLJ)
+var s1dlN = s(&i1dlN, &m1dlN, nil, kT, &e1dlN)
+var sHezH = f("VocabularyName", &i9VGC, nil, nil, ks, &eHezH)
+var sII6f = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eII6f)
+var sXDN3 = f("VocabularyState", &iYyKf, &mYyKf, nil, ke, &eXDN3)
+var sZA2i = f("LastModifiedTime", &iQBxG, nil, nil, kt, &eZA2i)
+var seDeR = f("FailureReason", &i9PO8, nil, nil, ks, &eeDeR)
+var sWGFS = f("DownloadUri", &i2NH3, nil, nil, ks, &eWGFS)
+var sPpIM = s(&iPpIM, &mPpIM, nil, kT, &ePpIM)
+var sFlcL = f("TranscriptionJobName", &iMLQ5, nil, &t53, ks, &eFlcL)
+var sJTOS = s(&iJTOS, &mJTOS, nil, kT, &eJTOS)
+var skwfc = f("TranscriptionJob", &izDfN, &mzDfN, nil, kT, &ekwfc)
+var su7EJ = s(&iu7EJ, &mu7EJ, nil, kT, &eu7EJ)
+var sxaCs = f("VocabularyFilterName", &iYlhr, nil, &t53, ks, &exaCs)
+var skGeb = s(&ikGeb, &mkGeb, nil, kT, &ekGeb)
+var seNVq = f("VocabularyFilterName", &iYlhr, nil, nil, ks, &eeNVq)
+var slicN = f("LanguageCode", &iKspc, &mKspc, nil, ke, &elicN)
+var sD5hU = f("LastModifiedTime", &iQBxG, nil, nil, kt, &eD5hU)
+var s9WJ7 = f("DownloadUri", &i2NH3, nil, nil, ks, &e9WJ7)
+var swN35 = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &ewN35)
+var sxrSk = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &exrSk)
+var sDDDi = s(&iDDDi, &mDDDi, nil, kT, &eDDDi)
+var soeaa = f("VocabularyName", &i9VGC, nil, &t53, ks, &eoeaa)
+var s6L9L = s(&i6L9L, &m6L9L, nil, kT, &e6L9L)
+var sivDc = f("VocabularyName", &i9VGC, nil, nil, ks, &eivDc)
+var sUxzb = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eUxzb)
+var sV55o = f("VocabularyState", &iYyKf, &mYyKf, nil, ke, &eV55o)
+var sxsqc = f("LastModifiedTime", &iQBxG, nil, nil, kt, &exsqc)
+var seCIR = f("FailureReason", &i9PO8, nil, nil, ks, &eeCIR)
+var szS02 = f("DownloadUri", &i2NH3, nil, nil, ks, &ezS02)
+var sUSLe = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &eUSLe)
+var spXNz = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &epXNz)
+var srGAX = s(&irGAX, &mrGAX, nil, kT, &erGAX)
+var sD1An = f("NextToken", &iEW8R, nil, &t54, ks, &eD1An)
+var seznD = f("MaxResults", &iXYwW, nil, &t55, ki, &eeznD)
+var shfDJ = s(&ihfDJ, &mhfDJ, nil, kT, &ehfDJ)
+var skxdq = f("NextToken", &iEW8R, nil, nil, ks, &ekxdq)
+var sCIhj = f("Categories", &i4sS1, &m4sS1, nil, kL, &eCIhj)
+var swqj0 = s(&iwqj0, &mwqj0, nil, kT, &ewqj0)
+var swwA7 = f("Status", &irW76, &mrW76, &t56, ke, &ewwA7)
+var sbCId = f("JobNameContains", &icn9D, nil, &t57, ks, &ebCId)
+var sZluO = f("NextToken", &iEW8R, nil, &t54, ks, &eZluO)
+var sSaKR = f("MaxResults", &iXYwW, nil, &t55, ki, &eSaKR)
+var sLEBS = s(&iLEBS, &mLEBS, nil, kT, &eLEBS)
+var svZgi = f("Status", &irW76, &mrW76, nil, ke, &evZgi)
+var sUMEi = f("NextToken", &iEW8R, nil, nil, ks, &eUMEi)
+var sje6T = f("CallAnalyticsJobSummaries", &iWiGb, &mWiGb, nil, kL, &eje6T)
+var sq40z = s(&iq40z, &mq40z, nil, kT, &eq40z)
+var ss6IT = f("StatusEquals", &iqCM2, &mqCM2, &t58, ke, &es6IT)
+var sInUF = f("NameContains", &isi64, nil, &t59, ks, &eInUF)
+var sRbVT = f("NextToken", &iEW8R, nil, &t54, ks, &eRbVT)
+var sQVng = f("MaxResults", &iXYwW, nil, &t55, ki, &eQVng)
+var sntaR = s(&intaR, &mntaR, nil, kT, &entaR)
+var sljrx = f("NextToken", &iEW8R, nil, nil, ks, &eljrx)
+var s0p2E = f("Models", &i0fAm, &m0fAm, nil, kL, &e0p2E)
+var sJh9W = s(&iJh9W, &mJh9W, nil, kT, &eJh9W)
+var sip6p = f("Status", &i63UJ, &m63UJ, &t56, ke, &eip6p)
+var sMdmy = f("JobNameContains", &iMLQ5, nil, &t57, ks, &eMdmy)
+var ss7CP = f("NextToken", &iEW8R, nil, &t54, ks, &es7CP)
+var sZiuR = f("MaxResults", &iXYwW, nil, &t55, ki, &eZiuR)
+var sDYDR = s(&iDYDR, &mDYDR, nil, kT, &eDYDR)
+var sPzC6 = f("Status", &i63UJ, &m63UJ, nil, ke, &ePzC6)
+var stdfL = f("NextToken", &iEW8R, nil, nil, ks, &etdfL)
+var seCTs = f("MedicalScribeJobSummaries", &iCEaa, &mCEaa, nil, kL, &eeCTs)
+var suSmX = s(&iuSmX, &muSmX, nil, kT, &euSmX)
+var skWCE = f("Status", &i9P3f, &m9P3f, &t56, ke, &ekWCE)
+var skdFu = f("JobNameContains", &iMLQ5, nil, &t57, ks, &ekdFu)
+var sz3nH = f("NextToken", &iEW8R, nil, &t54, ks, &ez3nH)
+var sS8oS = f("MaxResults", &iXYwW, nil, &t55, ki, &eS8oS)
+var sMhs3 = s(&iMhs3, &mMhs3, nil, kT, &eMhs3)
+var sc0N9 = f("Status", &i9P3f, &m9P3f, nil, ke, &ec0N9)
+var sBqUf = f("NextToken", &iEW8R, nil, nil, ks, &eBqUf)
+var s9dnJ = f("MedicalTranscriptionJobSummaries", &i7tPK, &m7tPK, nil, kL, &e9dnJ)
+var sSUBJ = s(&iSUBJ, &mSUBJ, nil, kT, &eSUBJ)
+var sOPBQ = f("NextToken", &iEW8R, nil, &t54, ks, &eOPBQ)
+var sYguD = f("MaxResults", &iXYwW, nil, &t55, ki, &eYguD)
+var s4kMf = f("StateEquals", &iYyKf, &mYyKf, &t60, ke, &e4kMf)
+var sSWpm = f("NameContains", &i9VGC, nil, &t59, ks, &eSWpm)
+var s92R5 = s(&i92R5, &m92R5, nil, kT, &e92R5)
+var sSXEg = f("Status", &iYyKf, &mYyKf, nil, ke, &eSXEg)
+var sMwdX = f("NextToken", &iEW8R, nil, nil, ks, &eMwdX)
+var sIMGy = f("Vocabularies", &ihGei, &mhGei, nil, kL, &eIMGy)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &idbGM, nil, &t53, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sghIT = f("ResourceArn", &idbGM, nil, nil, ks, &eghIT)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var s65xQ = s(&i65xQ, &m65xQ, nil, kT, &e65xQ)
+var srefD = f("Status", &i9P3f, &m9P3f, &t56, ke, &erefD)
+var srccs = f("JobNameContains", &iMLQ5, nil, &t57, ks, &erccs)
+var sGcxj = f("NextToken", &iEW8R, nil, &t54, ks, &eGcxj)
+var smehj = f("MaxResults", &iXYwW, nil, &t55, ki, &emehj)
+var sCMMQ = s(&iCMMQ, &mCMMQ, nil, kT, &eCMMQ)
+var skaTt = f("Status", &i9P3f, &m9P3f, nil, ke, &ekaTt)
+var siKeA = f("NextToken", &iEW8R, nil, nil, ks, &eiKeA)
+var sflGv = f("TranscriptionJobSummaries", &iMx1D, &mMx1D, nil, kL, &eflGv)
+var sdDCf = s(&idDCf, &mdDCf, nil, kT, &edDCf)
+var sRkiZ = f("NextToken", &iEW8R, nil, &t54, ks, &eRkiZ)
+var sRadE = f("MaxResults", &iXYwW, nil, &t55, ki, &eRadE)
+var shIDN = f("StateEquals", &iYyKf, &mYyKf, &t60, ke, &ehIDN)
+var sDa9I = f("NameContains", &i9VGC, nil, &t59, ks, &eDa9I)
+var sZ6EN = s(&iZ6EN, &mZ6EN, nil, kT, &eZ6EN)
+var s3wGU = f("Status", &iYyKf, &mYyKf, nil, ke, &e3wGU)
+var sJSPo = f("NextToken", &iEW8R, nil, nil, ks, &eJSPo)
+var s34Q6 = f("Vocabularies", &ihGei, &mhGei, nil, kL, &e34Q6)
+var snfxs = s(&infxs, &mnfxs, nil, kT, &enfxs)
+var svnFV = f("NextToken", &iEW8R, nil, &t54, ks, &evnFV)
+var sbTuG = f("MaxResults", &iXYwW, nil, &t55, ki, &ebTuG)
+var sE2t3 = f("NameContains", &iYlhr, nil, &t59, ks, &eE2t3)
+var sUj9S = s(&iUj9S, &mUj9S, nil, kT, &eUj9S)
+var sw6GI = f("NextToken", &iEW8R, nil, nil, ks, &ew6GI)
+var suIJX = f("VocabularyFilters", &iIy7b, &mIy7b, nil, kL, &euIJX)
+var sKF0A = s(&iKF0A, &mKF0A, nil, kT, &eKF0A)
+var sKcRZ = f("CallAnalyticsJobName", &icn9D, nil, &t53, ks, &eKcRZ)
+var sF7sQ = f("Media", &izAMH, &mzAMH, nil, kT, &eF7sQ)
+var sJHeo = f("OutputLocation", &i2NH3, nil, nil, ks, &eJHeo)
+var sbOZs = f("OutputEncryptionKMSKeyId", &iB9xG, nil, nil, ks, &ebOZs)
+var svRoH = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &evRoH)
+var sevls = f("Settings", &ihkKt, &mhkKt, nil, kT, &eevls)
+var sfM6B = f("Tags", &ivT8A, &mvT8A, nil, kL, &efM6B)
+var s1ShF = f("ChannelDefinitions", &iD4qR, &mD4qR, nil, kL, &e1ShF)
+var s8blq = s(&i8blq, &m8blq, nil, kT, &e8blq)
+var sCazw = f("CallAnalyticsJob", &iEQbq, &mEQbq, nil, kT, &eCazw)
+var sBAQn = s(&iBAQn, &mBAQn, nil, kT, &eBAQn)
+var sg0B2 = f("MedicalScribeJobName", &iMLQ5, nil, &t53, ks, &eg0B2)
+var s6kZI = f("Media", &izAMH, &mzAMH, nil, kT, &e6kZI)
+var sEbuR = f("OutputBucketName", &iNgVR, nil, nil, ks, &eEbuR)
+var spXgS = f("OutputEncryptionKMSKeyId", &iB9xG, nil, nil, ks, &epXgS)
+var sy0Nu = f("KMSEncryptionContext", &iBK2o, &mBK2o, nil, kM, &ey0Nu)
+var sQm0g = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &eQm0g)
+var sjB5n = f("Settings", &iuCJn, &muCJn, nil, kT, &ejB5n)
+var sHSlW = f("ChannelDefinitions", &irMhG, &mrMhG, nil, kL, &eHSlW)
+var sT407 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eT407)
+var senNj = f("MedicalScribeContext", &iPRyA, &mPRyA, nil, kT, &eenNj)
+var sJO39 = s(&iJO39, &mJO39, nil, kT, &eJO39)
+var sooHC = f("MedicalScribeJob", &iOH4E, &mOH4E, nil, kT, &eooHC)
+var s0gFp = s(&i0gFp, &m0gFp, nil, kT, &e0gFp)
+var sQ1pJ = f("MedicalTranscriptionJobName", &iMLQ5, nil, &t53, ks, &eQ1pJ)
+var s0Z9O = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e0Z9O)
+var sawiy = f("MediaSampleRateHertz", &iaRK4, nil, nil, ki, &eawiy)
+var sFamf = f("MediaFormat", &i6A1G, &m6A1G, nil, ke, &eFamf)
+var s6qQU = f("Media", &izAMH, &mzAMH, nil, kT, &e6qQU)
+var sMIL1 = f("OutputBucketName", &iNgVR, nil, nil, ks, &eMIL1)
+var slIUJ = f("OutputKey", &iUCQJ, nil, nil, ks, &elIUJ)
+var sRkqP = f("OutputEncryptionKMSKeyId", &iB9xG, nil, nil, ks, &eRkqP)
+var s8xCw = f("KMSEncryptionContext", &iBK2o, &mBK2o, nil, kM, &e8xCw)
+var s5kb1 = f("Settings", &iyFMu, &myFMu, nil, kT, &e5kb1)
+var s22ay = f("ContentIdentificationType", &ikNSA, &mkNSA, nil, ke, &e22ay)
+var sfkq9 = f("Specialty", &iJrZy, &mJrZy, nil, ke, &efkq9)
+var sD4S9 = f("Type", &i3d0L, &m3d0L, nil, ke, &eD4S9)
+var sEmFi = f("Tags", &ivT8A, &mvT8A, nil, kL, &eEmFi)
+var sHvwo = s(&iHvwo, &mHvwo, nil, kT, &eHvwo)
+var sYZ49 = f("MedicalTranscriptionJob", &i1uoY, &m1uoY, nil, kT, &eYZ49)
+var sPhHa = s(&iPhHa, &mPhHa, nil, kT, &ePhHa)
+var sjQc5 = f("TranscriptionJobName", &iMLQ5, nil, &t53, ks, &ejQc5)
+var sqOpl = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eqOpl)
+var sRjmH = f("MediaSampleRateHertz", &i6HmB, nil, nil, ki, &eRjmH)
+var sTNXu = f("MediaFormat", &i6A1G, &m6A1G, nil, ke, &eTNXu)
+var s5XnD = f("Media", &izAMH, &mzAMH, nil, kT, &e5XnD)
+var sLM1n = f("OutputBucketName", &iNgVR, nil, nil, ks, &eLM1n)
+var sMPwl = f("OutputKey", &iUCQJ, nil, nil, ks, &eMPwl)
+var sWAUM = f("OutputEncryptionKMSKeyId", &iB9xG, nil, nil, ks, &eWAUM)
+var s2unT = f("KMSEncryptionContext", &iBK2o, &mBK2o, nil, kM, &e2unT)
+var sym2B = f("Settings", &i6Xw3, &m6Xw3, nil, kT, &eym2B)
+var sQ2pp = f("ModelSettings", &iiOMl, &miOMl, nil, kT, &eQ2pp)
+var sO6rg = f("JobExecutionSettings", &iLFnq, &mLFnq, nil, kT, &eO6rg)
+var s80l6 = f("ContentRedaction", &iIGTN, &mIGTN, nil, kT, &e80l6)
+var s5aNj = f("IdentifyLanguage", &iQ92R, nil, nil, kz, &e5aNj)
+var sbePD = f("IdentifyMultipleLanguages", &iQ92R, nil, nil, kz, &ebePD)
+var smkds = f("LanguageOptions", &irWrV, &mrWrV, nil, kL, &emkds)
+var sWHdr = f("Subtitles", &i7ZEq, &m7ZEq, nil, kT, &eWHdr)
+var sEA6c = f("Tags", &ivT8A, &mvT8A, nil, kL, &eEA6c)
+var sWuwp = f("LanguageIdSettings", &iPTnL, &mPTnL, nil, kM, &eWuwp)
+var sHrzq = f("ToxicityDetection", &iapP7, &mapP7, nil, kL, &eHrzq)
+var sn4gs = s(&in4gs, &mn4gs, nil, kT, &en4gs)
+var shLEJ = f("TranscriptionJob", &izDfN, &mzDfN, nil, kT, &ehLEJ)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &idbGM, nil, &t53, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sVZ4E = s(&iVZ4E, &mVZ4E, nil, kT, &eVZ4E)
+var s5LKQ = f("Media", &iS8Gr, &mS8Gr, nil, kU, &e5LKQ)
+var sna8R = f("Language", &ii6rF, &mi6rF, nil, ke, &ena8R)
+var sKx7k = f("LanguageDetectionMode", &iq8bd, &mq8bd, nil, ke, &eKx7k)
+var sVEJM = f("LanguageOptions", &i351H, &m351H, nil, kL, &eVEJM)
+var suKRC = f("ChannelIdentification", &iQ92R, nil, nil, kz, &euKRC)
+var suAbo = f("ShowSpeakerLabels", &iQ92R, nil, nil, kz, &euAbo)
+var sds6r = f("MaxSpeakerLabels", &i6tfh, nil, nil, ki, &eds6r)
+var scyMR = f("VocabularySettings", &iczky, &mczky, nil, kL, &ecyMR)
+var sUUb3 = f("VocabularyFilterSettings", &ibesL, &mbesL, nil, kT, &eUUb3)
+var sDQiP = f("ContentRedaction", &iIGTN, &mIGTN, nil, kT, &eDQiP)
+var sjKTY = f("OutputConfiguration", &i57Au, &m57Au, nil, kT, &ejKTY)
+var s0YtQ = s(&i0YtQ, &m0YtQ, nil, kT, &e0YtQ)
+var sn1HG = f("OutputConfiguration", &i57Au, &m57Au, nil, kT, &en1HG)
+var sHgM3 = f("TranscriptResponse", &ifMdR, &mfMdR, nil, kT, &eHgM3)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &idbGM, nil, &t53, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t61, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var svSq7 = s(&ivSq7, &mvSq7, nil, kT, &evSq7)
+var sCF9S = f("CategoryName", &i4d8M, nil, &t53, ks, &eCF9S)
+var sFBf7 = f("Rules", &iak75, &mak75, nil, kL, &eFBf7)
+var sUH5w = f("InputType", &iIbi4, &mIbi4, nil, ke, &eUH5w)
+var sp3y2 = s(&ip3y2, &mp3y2, nil, kT, &ep3y2)
+var sVpRC = f("CategoryProperties", &iCRS9, &mCRS9, nil, kT, &eVpRC)
+var sluZ9 = s(&iluZ9, &mluZ9, nil, kT, &eluZ9)
+var sPSL6 = f("ModelName", &isi64, nil, &t53, ks, &ePSL6)
+var s6hfS = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &e6hfS)
+var sqYLI = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eqYLI)
+var sASPz = s(&iASPz, &mASPz, nil, kT, &eASPz)
+var s9ThB = f("ModelName", &isi64, nil, nil, ks, &e9ThB)
+var slw1b = f("ModelStatus", &iqCM2, &mqCM2, nil, ke, &elw1b)
+var sLuRS = f("LastModifiedTime", &iQBxG, nil, nil, kt, &eLuRS)
+var s131m = s(&i131m, &m131m, nil, kT, &e131m)
+var sAY69 = f("VocabularyName", &i9VGC, nil, &t53, ks, &eAY69)
+var s84R5 = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e84R5)
+var s6dYw = f("VocabularyFileUri", &i2NH3, nil, nil, ks, &e6dYw)
+var saqqI = s(&iaqqI, &maqqI, nil, kT, &eaqqI)
+var slzgX = f("VocabularyName", &i9VGC, nil, nil, ks, &elzgX)
+var ssgD8 = f("LanguageCode", &iKspc, &mKspc, nil, ke, &esgD8)
+var s7UQL = f("LastModifiedTime", &iQBxG, nil, nil, kt, &e7UQL)
+var sNsZ3 = f("VocabularyState", &iYyKf, &mYyKf, nil, ke, &eNsZ3)
+var sXYaQ = s(&iXYaQ, &mXYaQ, nil, kT, &eXYaQ)
+var sYjCU = f("VocabularyFilterName", &iYlhr, nil, &t53, ks, &eYjCU)
+var s5YHp = f("Words", &iJL85, &mJL85, nil, kL, &e5YHp)
+var srGTG = f("VocabularyFilterFileUri", &i2NH3, nil, nil, ks, &erGTG)
+var smjIE = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &emjIE)
+var su34d = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eu34d)
+var sopAB = s(&iopAB, &mopAB, nil, kT, &eopAB)
+var s2zdU = f("VocabularyFilterName", &iYlhr, nil, nil, ks, &e2zdU)
+var sTXmW = f("LanguageCode", &iKspc, &mKspc, nil, ke, &eTXmW)
+var sdXCv = f("LastModifiedTime", &iQBxG, nil, nil, kt, &edXCv)
+var syrI6 = s(&iyrI6, &myrI6, nil, kT, &eyrI6)
+var sXK2X = f("VocabularyName", &i9VGC, nil, &t53, ks, &eXK2X)
+var svdDt = f("LanguageCode", &iKspc, &mKspc, nil, ke, &evdDt)
+var sGhOF = f("Phrases", &iyHBN, &myHBN, nil, kL, &eGhOF)
+var sw9Vo = f("VocabularyFileUri", &i2NH3, nil, nil, ks, &ew9Vo)
+var sMWju = f("DataAccessRoleArn", &ikgBH, nil, nil, ks, &eMWju)
+var snnqj = f("EncryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &ennqj)
+var s83sk = s(&i83sk, &m83sk, nil, kT, &e83sk)
+var sYT2C = f("VocabularyName", &i9VGC, nil, nil, ks, &eYT2C)
+var s4aQb = f("LanguageCode", &iKspc, &mKspc, nil, ke, &e4aQb)
+var sgIFd = f("LastModifiedTime", &iQBxG, nil, nil, kt, &egIFd)
+var sRKBq = f("VocabularyState", &iYyKf, &mYyKf, nil, ke, &eRKBq)
+
+var CreateCallAnalyticsCategory = &sN5Iw
+
+var CreateLanguageModel = &sH2t3
+
+var CreateMedicalVocabulary = &sVlek
+
+var CreateVocabulary = &s8QTI
+
+var CreateVocabularyFilter = &s0Gz1
+
+var DeleteCallAnalyticsCategory = &sO5Ae
+
+var DeleteCallAnalyticsJob = &s3qK9
+
+var DeleteLanguageModel = &sBBgi
+
+var DeleteMedicalScribeJob = &s5PPp
+
+var DeleteMedicalTranscriptionJob = &sUx1s
+
+var DeleteMedicalVocabulary = &s6PxG
+
+var DeleteTranscriptionJob = &sd2PZ
+
+var DeleteVocabulary = &salln
+
+var DeleteVocabularyFilter = &s54KG
+
+var DescribeLanguageModel = &sXRSr
+
+var GetCallAnalyticsCategory = &sZjh3
+
+var GetCallAnalyticsJob = &sw9JO
+
+var GetMedicalScribeJob = &sYUmZ
+
+var GetMedicalTranscriptionJob = &sRvmi
+
+var GetMedicalVocabulary = &sfBQT
+
+var GetTranscriptionJob = &sOfwV
+
+var GetVocabulary = &sDU31
+
+var GetVocabularyFilter = &sjU1W
+
+var ListCallAnalyticsCategories = &sTJp2
+
+var ListCallAnalyticsJobs = &sFT82
+
+var ListLanguageModels = &sFM7d
+
+var ListMedicalScribeJobs = &sFdP2
+
+var ListMedicalTranscriptionJobs = &s9Pbg
+
+var ListMedicalVocabularies = &sIfPL
+
+var ListTagsForResource = &sM9Sf
+
+var ListTranscriptionJobs = &s4wtK
+
+var ListVocabularies = &sfUbk
+
+var ListVocabularyFilters = &s5vz8
+
+var StartCallAnalyticsJob = &sdCci
+
+var StartMedicalScribeJob = &sjM59
+
+var StartMedicalTranscriptionJob = &stbm8
+
+var StartTranscriptionJob = &sZKI7
+
+var TagResource = &sTF9d
+
+var TranscribeAudio = &s61Cj
+
+var UntagResource = &sdZFM
+
+var UpdateCallAnalyticsCategory = &sKc7z
+
+var UpdateLanguageModel = &shkcK
+
+var UpdateMedicalVocabulary = &sJqwm
+
+var UpdateVocabulary = &sFtCb
+
+var UpdateVocabularyFilter = &sOPvr
+
+var _Transcribe = &s8Wbq
+
+var AbsoluteTimeRange = &sV7aq
+var AbsoluteTimeRange_StartTime = &siMYg
+var AbsoluteTimeRange_EndTime = &s4KUC
+var AbsoluteTimeRange_First = &sPJq5
+var AbsoluteTimeRange_Last = &sHLiM
+
+var BadRequestException = &sfMKj
+var BadRequestException_Message = &sAEtf
+var BadRequestException_Reason = &strMt
+
+var BadRequestExceptionReason = &sLi6d
+var BadRequestExceptionReason_AUDIO_TOO_LONG = &srut2
+var BadRequestExceptionReason_AUDIO_TOO_SHORT = &sKUeZ
+var BadRequestExceptionReason_UNSUPPORTED_AUDIO_FORMAT = &sCWHE
+var BadRequestExceptionReason_UNSUPPORTED_CHANNEL_COUNT = &szIYn
+var BadRequestExceptionReason_INVALID_AUDIO = &suuNB
+var BadRequestExceptionReason_AUDIO_FILE_TOO_LARGE = &sV5xS
+var BadRequestExceptionReason_MEDIA_DOWNLOAD_FAILED = &sc59t
+
+var BaseModelName = &sqvhR
+var BaseModelName_NARROW_BAND = &s9nIL
+var BaseModelName_WIDE_BAND = &sHKPN
+
+var _Boolean = &sQ92R
+
+var CallAnalyticsFeature = &sY4od
+var CallAnalyticsFeature_GENERATIVE_SUMMARIZATION = &sk2Wo
+
+var CallAnalyticsJob = &sEQbq
+var CallAnalyticsJob_CallAnalyticsJobName = &sXHph
+var CallAnalyticsJob_CallAnalyticsJobStatus = &s6rNY
+var CallAnalyticsJob_CallAnalyticsJobDetails = &srTNH
+var CallAnalyticsJob_LanguageCode = &s9LiX
+var CallAnalyticsJob_MediaSampleRateHertz = &sKJSs
+var CallAnalyticsJob_MediaFormat = &slql2
+var CallAnalyticsJob_Media = &s5n0O
+var CallAnalyticsJob_Transcript = &saDh3
+var CallAnalyticsJob_StartTime = &sRIVx
+var CallAnalyticsJob_CreationTime = &skBRz
+var CallAnalyticsJob_CompletionTime = &sOIsB
+var CallAnalyticsJob_FailureReason = &sMetv
+var CallAnalyticsJob_DataAccessRoleArn = &szon2
+var CallAnalyticsJob_IdentifiedLanguageScore = &suyQU
+var CallAnalyticsJob_Settings = &sN45a
+var CallAnalyticsJob_ChannelDefinitions = &sn6kg
+var CallAnalyticsJob_Tags = &siaKo
+
+var CallAnalyticsJobDetails = &s5a8s
+var CallAnalyticsJobDetails_Skipped = &sBsg3
+
+var _CallAnalyticsJobName = &scn9D
+
+var CallAnalyticsJobSettings = &shkKt
+var CallAnalyticsJobSettings_VocabularyName = &sX0ra
+var CallAnalyticsJobSettings_VocabularyFilterName = &sUrmt
+var CallAnalyticsJobSettings_VocabularyFilterMethod = &sMzhS
+var CallAnalyticsJobSettings_LanguageModelName = &seyKl
+var CallAnalyticsJobSettings_ContentRedaction = &sqrCD
+var CallAnalyticsJobSettings_LanguageOptions = &s5Xo6
+var CallAnalyticsJobSettings_LanguageIdSettings = &sKrUl
+var CallAnalyticsJobSettings_Summarization = &sYCe9
+
+var CallAnalyticsJobStatus = &srW76
+var CallAnalyticsJobStatus_QUEUED = &slBqz
+var CallAnalyticsJobStatus_IN_PROGRESS = &sWIiV
+var CallAnalyticsJobStatus_FAILED = &sAUWO
+var CallAnalyticsJobStatus_COMPLETED = &s3WlU
+
+var _CallAnalyticsJobSummaries = &sWiGb
+var _CallAnalyticsJobSummaries_member = &sAjMT
+
+var CallAnalyticsJobSummary = &shx6H
+var CallAnalyticsJobSummary_CallAnalyticsJobName = &sVLRZ
+var CallAnalyticsJobSummary_CreationTime = &sxQgu
+var CallAnalyticsJobSummary_StartTime = &srJEE
+var CallAnalyticsJobSummary_CompletionTime = &s0zLd
+var CallAnalyticsJobSummary_LanguageCode = &skNHB
+var CallAnalyticsJobSummary_CallAnalyticsJobStatus = &seCFs
+var CallAnalyticsJobSummary_CallAnalyticsJobDetails = &sfwh7
+var CallAnalyticsJobSummary_FailureReason = &sxuM3
+
+var CallAnalyticsSkippedFeature = &sl6On
+var CallAnalyticsSkippedFeature_Feature = &sgIVF
+var CallAnalyticsSkippedFeature_ReasonCode = &sS3oH
+var CallAnalyticsSkippedFeature_Message = &sBrCJ
+
+var _CallAnalyticsSkippedFeatureList = &sEwGT
+var _CallAnalyticsSkippedFeatureList_member = &sfSdu
+
+var CallAnalyticsSkippedReasonCode = &suynL
+var CallAnalyticsSkippedReasonCode_INSUFFICIENT_CONVERSATION_CONTENT = &sRkJV
+var CallAnalyticsSkippedReasonCode_FAILED_SAFETY_GUIDELINES = &skGCq
+
+var _CategoryName = &s4d8M
+
+var CategoryProperties = &sCRS9
+var CategoryProperties_CategoryName = &sRkXq
+var CategoryProperties_Rules = &spYXZ
+var CategoryProperties_CreateTime = &sQ3GP
+var CategoryProperties_LastUpdateTime = &snIzR
+var CategoryProperties_Tags = &soJ1d
+var CategoryProperties_InputType = &shxLy
+
+var _CategoryPropertiesList = &s4sS1
+var _CategoryPropertiesList_member = &syBG8
+
+var ChannelDefinition = &svvf7
+var ChannelDefinition_ChannelId = &sPBUP
+var ChannelDefinition_ParticipantRole = &sZIw5
+
+var _ChannelDefinitions = &sD4qR
+var _ChannelDefinitions_member = &sCo2I
+
+var _ChannelId = &slxnD
+
+var ClinicalNoteGenerationSettings = &sjcVN
+var ClinicalNoteGenerationSettings_NoteTemplate = &sAEQW
+
+var CLMLanguageCode = &sOJdN
+var CLMLanguageCode_EN_US = &s5Z9n
+var CLMLanguageCode_HI_IN = &sHodx
+var CLMLanguageCode_ES_US = &sTEFF
+var CLMLanguageCode_EN_GB = &sT7It
+var CLMLanguageCode_EN_AU = &sw7JH
+var CLMLanguageCode_DE_DE = &sR0l7
+var CLMLanguageCode_JA_JP = &s1Cm3
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ContentRedaction = &sIGTN
+var ContentRedaction_RedactionType = &sxbga
+var ContentRedaction_RedactionOutput = &sLrjR
+var ContentRedaction_PiiEntityTypes = &sLeX4
+
+var _DataAccessRoleArn = &skgBH
+
+var _DateTime = &sQBxG
+
+var _Double = &sy7ad
+
+var _DurationInSeconds = &s1FaQ
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_KMSEncryptionContext = &s53ax
+var EncryptionConfiguration_KMSKey = &sBsxF
+
+var _FailureReason = &s9PO8
+
+var _IdentifiedLanguageScore = &sfJHR
+
+var InputDataConfig = &sb6mr
+var InputDataConfig_S3Uri = &soHTJ
+var InputDataConfig_TuningDataS3Uri = &sgLjb
+var InputDataConfig_DataAccessRoleArn = &sCsTU
+
+var InputType = &sIbi4
+var InputType_REAL_TIME = &syai1
+var InputType_POST_CALL = &spy78
+
+var InternalFailureException = &sOYX5
+var InternalFailureException_Message = &sPDHb
+
+var InterruptionFilter = &sSfic
+var InterruptionFilter_Threshold = &sFTPB
+var InterruptionFilter_ParticipantRole = &sXPpg
+var InterruptionFilter_AbsoluteTimeRange = &sbmDP
+var InterruptionFilter_RelativeTimeRange = &sUgLq
+var InterruptionFilter_Negate = &s3Swg
+
+var _ItemId = &spCX9
+
+var JobExecutionSettings = &sLFnq
+var JobExecutionSettings_AllowDeferredExecution = &smSfa
+var JobExecutionSettings_DataAccessRoleArn = &sUMKQ
+
+var _KMSEncryptionContextMap = &sBK2o
+var _KMSEncryptionContextMap_key = &sqtLI
+var _KMSEncryptionContextMap_value = &spYyd
+
+var _KMSKeyId = &sB9xG
+
+var LanguageCode = &sKspc
+var LanguageCode_AF_ZA = &szzxy
+var LanguageCode_AR_AE = &sKpAv
+var LanguageCode_AR_SA = &sP8eM
+var LanguageCode_AM_ET = &sA10H
+var LanguageCode_CY_GB = &sTONB
+var LanguageCode_DA_DK = &sVYMC
+var LanguageCode_DE_CH = &sbyUp
+var LanguageCode_DE_DE = &smTK4
+var LanguageCode_EN_AB = &sDapK
+var LanguageCode_EN_AU = &sEwaJ
+var LanguageCode_EN_GB = &sx2qK
+var LanguageCode_EN_IE = &ssn0B
+var LanguageCode_EN_IN = &shnI1
+var LanguageCode_EN_US = &slWvq
+var LanguageCode_EN_WL = &sH7su
+var LanguageCode_ES_ES = &sIIn6
+var LanguageCode_ES_MX = &ss3ZP
+var LanguageCode_ES_US = &snPSd
+var LanguageCode_FA_AF = &s7hbm
+var LanguageCode_FA_IR = &s8NOF
+var LanguageCode_FR_CA = &smha3
+var LanguageCode_FR_FR = &s6Pq2
+var LanguageCode_GA_IE = &sby5h
+var LanguageCode_GD_GB = &sQEyK
+var LanguageCode_HE_IL = &s9ujP
+var LanguageCode_HI_IN = &sE6Nn
+var LanguageCode_HT_HT = &stqG6
+var LanguageCode_ID_ID = &sPN7A
+var LanguageCode_IT_IT = &soHGi
+var LanguageCode_JA_JP = &sBwC0
+var LanguageCode_JV_ID = &s6yTi
+var LanguageCode_KM_KH = &sOWzg
+var LanguageCode_KO_KR = &s20l7
+var LanguageCode_MY_MM = &sfsxW
+var LanguageCode_MS_MY = &s1yum
+var LanguageCode_NL_NL = &sGLxj
+var LanguageCode_PT_BR = &szJNe
+var LanguageCode_PT_PT = &swSjf
+var LanguageCode_RU_RU = &sEotf
+var LanguageCode_TA_IN = &shS0U
+var LanguageCode_TE_IN = &sCxrV
+var LanguageCode_TR_TR = &sAzK7
+var LanguageCode_ZH_CN = &sFWUE
+var LanguageCode_ZH_TW = &sZX3H
+var LanguageCode_TH_TH = &s10m9
+var LanguageCode_EN_ZA = &sB0PK
+var LanguageCode_EN_NZ = &sNGqG
+var LanguageCode_VI_VN = &s5phC
+var LanguageCode_SV_SE = &sdOec
+var LanguageCode_AB_GE = &swYmc
+var LanguageCode_AST_ES = &sR7Cd
+var LanguageCode_AZ_AZ = &sxpEi
+var LanguageCode_BA_RU = &smxz2
+var LanguageCode_BE_BY = &sGmgL
+var LanguageCode_BG_BG = &sfRFk
+var LanguageCode_BN_IN = &skBoo
+var LanguageCode_BS_BA = &sS18R
+var LanguageCode_CA_ES = &sITal
+var LanguageCode_CKB_IQ = &seR5v
+var LanguageCode_CKB_IR = &stiL7
+var LanguageCode_CS_CZ = &sNs6q
+var LanguageCode_CY_WL = &suyYZ
+var LanguageCode_EL_GR = &scZn0
+var LanguageCode_ET_EE = &sZfSq
+var LanguageCode_ET_ET = &sC5T9
+var LanguageCode_EU_ES = &s7eKM
+var LanguageCode_FI_FI = &s0iqV
+var LanguageCode_GL_ES = &stgKr
+var LanguageCode_GU_IN = &sct2r
+var LanguageCode_HA_NG = &siK7h
+var LanguageCode_HR_HR = &sBBz4
+var LanguageCode_HU_HU = &szdaX
+var LanguageCode_HY_AM = &sdhKF
+var LanguageCode_IS_IS = &sWQWG
+var LanguageCode_KA_GE = &sDhSZ
+var LanguageCode_KAB_DZ = &sfRzo
+var LanguageCode_KK_KZ = &sokDB
+var LanguageCode_KN_IN = &sZaRZ
+var LanguageCode_KY_KG = &sYTbQ
+var LanguageCode_LG_IN = &sPJDW
+var LanguageCode_LT_LT = &sd2l6
+var LanguageCode_LV_LV = &swoBn
+var LanguageCode_MHR_RU = &s0bsG
+var LanguageCode_MI_NZ = &s6Poi
+var LanguageCode_MK_MK = &seQOP
+var LanguageCode_ML_IN = &sN8K8
+var LanguageCode_MN_MN = &s6cPx
+var LanguageCode_MR_IN = &slq2u
+var LanguageCode_MT_MT = &s41kA
+var LanguageCode_NO_NO = &sQyhK
+var LanguageCode_NE_NP = &scnFz
+var LanguageCode_OR_IN = &sO4in
+var LanguageCode_PA_IN = &sjvpS
+var LanguageCode_PL_PL = &sPc3y
+var LanguageCode_PS_AF = &s2vME
+var LanguageCode_RO_RO = &sm8p6
+var LanguageCode_RW_RW = &s1xDT
+var LanguageCode_SI_LK = &sv3KC
+var LanguageCode_SK_SK = &scg27
+var LanguageCode_SL_SI = &sqSGq
+var LanguageCode_SO_SO = &sgIIu
+var LanguageCode_SQ_AL = &sCuBB
+var LanguageCode_SR_RS = &sPmmQ
+var LanguageCode_SU_ID = &s6NJr
+var LanguageCode_SW_BI = &sp1Vc
+var LanguageCode_SW_KE = &sYkpH
+var LanguageCode_SW_RW = &sYHyQ
+var LanguageCode_SW_TZ = &sSrnc
+var LanguageCode_SW_UG = &suNzx
+var LanguageCode_TL_PH = &s95XP
+var LanguageCode_TT_RU = &sCvMJ
+var LanguageCode_UG_CN = &stvSw
+var LanguageCode_UK_UA = &sxmih
+var LanguageCode_UZ_UZ = &sRPHb
+var LanguageCode_WO_SN = &spUPw
+var LanguageCode_ZH_HK = &s22fx
+var LanguageCode_ZU_ZA = &scOwk
+
+var LanguageCodeItem = &shLM4
+var LanguageCodeItem_LanguageCode = &s5cCg
+var LanguageCodeItem_DurationInSeconds = &sFDMq
+
+var _LanguageCodeList = &sOTUY
+var _LanguageCodeList_member = &si7Jt
+
+var LanguageDetectionMode = &sq8bd
+var LanguageDetectionMode_IDENTIFY_LANGUAGE = &s11tY
+
+var LanguageIdSettings = &sESFI
+var LanguageIdSettings_VocabularyName = &s6Jve
+var LanguageIdSettings_VocabularyFilterName = &savPj
+var LanguageIdSettings_LanguageModelName = &sX9vg
+
+var _LanguageIdSettingsMap = &sPTnL
+var _LanguageIdSettingsMap_key = &sIYLC
+var _LanguageIdSettingsMap_value = &slOLC
+
+var LanguageModel = &sKSWQ
+var LanguageModel_ModelName = &s8fHy
+var LanguageModel_CreateTime = &sTnLZ
+var LanguageModel_LastModifiedTime = &sFzZZ
+var LanguageModel_LanguageCode = &sMQsz
+var LanguageModel_BaseModelName = &sbDEO
+var LanguageModel_ModelStatus = &sWGVB
+var LanguageModel_UpgradeAvailability = &sv8kP
+var LanguageModel_FailureReason = &sJCPZ
+var LanguageModel_InputDataConfig = &sQC7C
+var LanguageModel_EncryptionConfiguration = &saLLA
+
+var _LanguageOptions = &srWrV
+var _LanguageOptions_member = &s4A5J
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var _MaxAlternatives = &sbYap
+
+var _MaxResults = &sXYwW
+
+var _MaxSpeakers = &s6tfh
+
+var Media = &szAMH
+var Media_MediaFileUri = &slnT6
+var Media_RedactedMediaFileUri = &s7Asz
+
+var _MediaBytesBlob = &seOJK
+
+var MediaFormat = &s6A1G
+var MediaFormat_MP3 = &sannf
+var MediaFormat_MP4 = &slrXU
+var MediaFormat_WAV = &spmB5
+var MediaFormat_FLAC = &sa4I3
+var MediaFormat_OGG = &sh3Mr
+var MediaFormat_AMR = &sSs5n
+var MediaFormat_WEBM = &sBBy2
+var MediaFormat_M4A = &srTDM
+
+var _MediaSampleRateHertz = &s6HmB
+
+var MedicalContentIdentificationType = &skNSA
+var MedicalContentIdentificationType_PHI = &s6iAV
+
+var _MedicalMediaSampleRateHertz = &saRK4
+
+var MedicalScribeChannelDefinition = &sayN8
+var MedicalScribeChannelDefinition_ChannelId = &sgZjv
+var MedicalScribeChannelDefinition_ParticipantRole = &s4HMd
+
+var _MedicalScribeChannelDefinitions = &srMhG
+var _MedicalScribeChannelDefinitions_member = &swZqd
+
+var _MedicalScribeChannelId = &sk4N5
+
+var MedicalScribeContext = &sPRyA
+var MedicalScribeContext_PatientContext = &svD5l
+
+var MedicalScribeJob = &sOH4E
+var MedicalScribeJob_MedicalScribeJobName = &sS3cT
+var MedicalScribeJob_MedicalScribeJobStatus = &shK1h
+var MedicalScribeJob_LanguageCode = &sxfOj
+var MedicalScribeJob_Media = &sn8E7
+var MedicalScribeJob_MedicalScribeOutput = &sGeAf
+var MedicalScribeJob_StartTime = &s7Fpf
+var MedicalScribeJob_CreationTime = &sxFco
+var MedicalScribeJob_CompletionTime = &sCrf3
+var MedicalScribeJob_FailureReason = &ssdfj
+var MedicalScribeJob_Settings = &sdAhF
+var MedicalScribeJob_DataAccessRoleArn = &sP9ZL
+var MedicalScribeJob_ChannelDefinitions = &sDkkQ
+var MedicalScribeJob_MedicalScribeContextProvided = &s4V1k
+var MedicalScribeJob_Tags = &sGgPw
+
+var MedicalScribeJobStatus = &s63UJ
+var MedicalScribeJobStatus_QUEUED = &sviHA
+var MedicalScribeJobStatus_IN_PROGRESS = &sexSe
+var MedicalScribeJobStatus_FAILED = &sxPzN
+var MedicalScribeJobStatus_COMPLETED = &sZRZH
+
+var _MedicalScribeJobSummaries = &sCEaa
+var _MedicalScribeJobSummaries_member = &sv58o
+
+var MedicalScribeJobSummary = &stZNz
+var MedicalScribeJobSummary_MedicalScribeJobName = &soF6x
+var MedicalScribeJobSummary_CreationTime = &sKVLN
+var MedicalScribeJobSummary_StartTime = &s8sON
+var MedicalScribeJobSummary_CompletionTime = &sLkSE
+var MedicalScribeJobSummary_LanguageCode = &svpXr
+var MedicalScribeJobSummary_MedicalScribeJobStatus = &sBhJt
+var MedicalScribeJobSummary_FailureReason = &sKxyD
+
+var MedicalScribeLanguageCode = &sLns2
+var MedicalScribeLanguageCode_EN_US = &sNQiN
+
+var MedicalScribeNoteTemplate = &sEbjF
+var MedicalScribeNoteTemplate_HISTORY_AND_PHYSICAL = &s44nf
+var MedicalScribeNoteTemplate_GIRPP = &sGoAu
+var MedicalScribeNoteTemplate_BIRP = &sGuX9
+var MedicalScribeNoteTemplate_SIRP = &sQvut
+var MedicalScribeNoteTemplate_DAP = &st2DB
+var MedicalScribeNoteTemplate_BEHAVIORAL_SOAP = &sm2kB
+var MedicalScribeNoteTemplate_PHYSICAL_SOAP = &sNFcf
+
+var MedicalScribeOutput = &srw9c
+var MedicalScribeOutput_TranscriptFileUri = &scm6H
+var MedicalScribeOutput_ClinicalDocumentUri = &sRM9l
+
+var MedicalScribeParticipantRole = &sRxKX
+var MedicalScribeParticipantRole_PATIENT = &s73Y7
+var MedicalScribeParticipantRole_CLINICIAN = &sLSe7
+
+var MedicalScribePatientContext = &sLgWU
+var MedicalScribePatientContext_Pronouns = &sdNjh
+
+var MedicalScribeSettings = &suCJn
+var MedicalScribeSettings_ShowSpeakerLabels = &s2zds
+var MedicalScribeSettings_MaxSpeakerLabels = &sU1m9
+var MedicalScribeSettings_ChannelIdentification = &su2uJ
+var MedicalScribeSettings_VocabularyName = &sAJ9d
+var MedicalScribeSettings_VocabularyFilterName = &syG7l
+var MedicalScribeSettings_VocabularyFilterMethod = &sdQMp
+var MedicalScribeSettings_ClinicalNoteGenerationSettings = &s1S8o
+
+var MedicalTranscript = &sEagV
+var MedicalTranscript_TranscriptFileUri = &scLX2
+
+var MedicalTranscriptionJob = &s1uoY
+var MedicalTranscriptionJob_MedicalTranscriptionJobName = &sAoVX
+var MedicalTranscriptionJob_TranscriptionJobStatus = &sjJPe
+var MedicalTranscriptionJob_LanguageCode = &sRF5S
+var MedicalTranscriptionJob_MediaSampleRateHertz = &sIYld
+var MedicalTranscriptionJob_MediaFormat = &sNAY9
+var MedicalTranscriptionJob_Media = &s1H8J
+var MedicalTranscriptionJob_Transcript = &sq1Zs
+var MedicalTranscriptionJob_StartTime = &su6lL
+var MedicalTranscriptionJob_CreationTime = &souI1
+var MedicalTranscriptionJob_CompletionTime = &sJBDh
+var MedicalTranscriptionJob_FailureReason = &s2t3R
+var MedicalTranscriptionJob_Settings = &sVCrx
+var MedicalTranscriptionJob_ContentIdentificationType = &s4XGO
+var MedicalTranscriptionJob_Specialty = &syKcP
+var MedicalTranscriptionJob_Type = &sWMUf
+var MedicalTranscriptionJob_Tags = &strsR
+
+var _MedicalTranscriptionJobSummaries = &s7tPK
+var _MedicalTranscriptionJobSummaries_member = &s7yeo
+
+var MedicalTranscriptionJobSummary = &sPmQK
+var MedicalTranscriptionJobSummary_MedicalTranscriptionJobName = &spc8h
+var MedicalTranscriptionJobSummary_CreationTime = &sviy4
+var MedicalTranscriptionJobSummary_StartTime = &snn48
+var MedicalTranscriptionJobSummary_CompletionTime = &seWE6
+var MedicalTranscriptionJobSummary_LanguageCode = &sdeIF
+var MedicalTranscriptionJobSummary_TranscriptionJobStatus = &sZ4e5
+var MedicalTranscriptionJobSummary_FailureReason = &sXT8h
+var MedicalTranscriptionJobSummary_OutputLocationType = &sdvuM
+var MedicalTranscriptionJobSummary_Specialty = &scWHA
+var MedicalTranscriptionJobSummary_ContentIdentificationType = &sgvIU
+var MedicalTranscriptionJobSummary_Type = &spgxM
+
+var MedicalTranscriptionSetting = &syFMu
+var MedicalTranscriptionSetting_ShowSpeakerLabels = &siOBA
+var MedicalTranscriptionSetting_MaxSpeakerLabels = &sLQvb
+var MedicalTranscriptionSetting_ChannelIdentification = &sNNvz
+var MedicalTranscriptionSetting_ShowAlternatives = &sjF13
+var MedicalTranscriptionSetting_MaxAlternatives = &sTuwR
+var MedicalTranscriptionSetting_VocabularyName = &sDeUa
+
+var _ModelName = &ssi64
+
+var _Models = &s0fAm
+var _Models_member = &sTRme
+
+var ModelSettings = &siOMl
+var ModelSettings_LanguageModelName = &swBXg
+
+var ModelStatus = &sqCM2
+var ModelStatus_IN_PROGRESS = &saAwi
+var ModelStatus_FAILED = &sStHO
+var ModelStatus_COMPLETED = &slk0M
+
+var _NextToken = &sEW8R
+
+var _NonEmptyString = &s5PaG
+
+var NonTalkTimeFilter = &sv90N
+var NonTalkTimeFilter_Threshold = &skP6x
+var NonTalkTimeFilter_AbsoluteTimeRange = &sRmqW
+var NonTalkTimeFilter_RelativeTimeRange = &sp7Iz
+var NonTalkTimeFilter_Negate = &s28JQ
+
+var NotFoundException = &soXX2
+var NotFoundException_Message = &sXmQ2
+
+var _NumberOfChannels = &sfREz
+
+var _NumberOfSpeakers = &sJm6M
+
+var _OutputBucketName = &sNgVR
+
+var _OutputKey = &sUCQJ
+
+var OutputLocationType = &s3xi7
+var OutputLocationType_CUSTOMER_BUCKET = &sfWND
+var OutputLocationType_SERVICE_BUCKET = &s4hAt
+
+var ParticipantRole = &sFvza
+var ParticipantRole_AGENT = &sGg7Z
+var ParticipantRole_CUSTOMER = &se3Nh
+
+var _Percentage = &sPEzu
+
+var _Phrase = &sDmK0
+
+var _Phrases = &syHBN
+var _Phrases_member = &siTMU
+
+var PiiEntityType = &shver
+var PiiEntityType_BANK_ACCOUNT_NUMBER = &soC9e
+var PiiEntityType_BANK_ROUTING = &sPLEW
+var PiiEntityType_CREDIT_DEBIT_NUMBER = &sDyp5
+var PiiEntityType_CREDIT_DEBIT_CVV = &s1U3D
+var PiiEntityType_CREDIT_DEBIT_EXPIRY = &sVOWu
+var PiiEntityType_PIN = &snNwV
+var PiiEntityType_EMAIL = &sXMBG
+var PiiEntityType_ADDRESS = &sG74U
+var PiiEntityType_NAME = &sZxod
+var PiiEntityType_PHONE = &sLxDI
+var PiiEntityType_SSN = &sUw22
+var PiiEntityType_DATE_TIME = &scSol
+var PiiEntityType_PASSPORT_NUMBER = &sqFbI
+var PiiEntityType_DRIVER_ID = &sHaaN
+var PiiEntityType_URL = &sJCp6
+var PiiEntityType_AGE = &sSHEF
+var PiiEntityType_USERNAME = &sek1P
+var PiiEntityType_PASSWORD = &sL89g
+var PiiEntityType_AWS_ACCESS_KEY = &sIGGG
+var PiiEntityType_AWS_SECRET_KEY = &s86ps
+var PiiEntityType_IP_ADDRESS = &sTk5n
+var PiiEntityType_MAC_ADDRESS = &sacxW
+var PiiEntityType_LICENSE_PLATE = &sgZeT
+var PiiEntityType_VEHICLE_IDENTIFICATION_NUMBER = &s1zfC
+var PiiEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = &s9t6i
+var PiiEntityType_CA_HEALTH_NUMBER = &sWmu9
+var PiiEntityType_CA_SOCIAL_INSURANCE_NUMBER = &sY1QT
+var PiiEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = &sBho4
+var PiiEntityType_SWIFT_CODE = &s7kMV
+var PiiEntityType_ALL = &sOaag
+
+var _PiiEntityTypes = &s1ikn
+var _PiiEntityTypes_member = &sAgK6
+
+var _PrintableNonEmptyString = &s1J3h
+
+var Pronouns = &sLXEs
+var Pronouns_HE_HIM = &saesD
+var Pronouns_SHE_HER = &sCago
+var Pronouns_THEY_THEM = &sFqbp
+
+var RedactionOutput = &sAWLO
+var RedactionOutput_REDACTED = &sIDgT
+var RedactionOutput_REDACTED_AND_UNREDACTED = &sei1G
+
+var RedactionType = &sOXXe
+var RedactionType_PII = &segwX
+
+var RelativeTimeRange = &sHPLt
+var RelativeTimeRange_StartPercentage = &sNY8g
+var RelativeTimeRange_EndPercentage = &sMuym
+var RelativeTimeRange_First = &sxZGW
+var RelativeTimeRange_Last = &salco
+
+var Rule = &sBU3s
+var Rule_NonTalkTimeFilter = &sDbt3
+var Rule_InterruptionFilter = &sTbjm
+var Rule_TranscriptFilter = &s2NnS
+var Rule_SentimentFilter = &sm9mZ
+
+var _RuleList = &sak75
+var _RuleList_member = &sQnRI
+
+var SentimentFilter = &slzlg
+var SentimentFilter_Sentiments = &sraAO
+var SentimentFilter_AbsoluteTimeRange = &st8k0
+var SentimentFilter_RelativeTimeRange = &slkKK
+var SentimentFilter_ParticipantRole = &seZTH
+var SentimentFilter_Negate = &s7TUW
+
+var SentimentValue = &sGXVN
+var SentimentValue_POSITIVE = &stOWt
+var SentimentValue_NEGATIVE = &sNPs0
+var SentimentValue_NEUTRAL = &sisHP
+var SentimentValue_MIXED = &s14oo
+
+var _SentimentValueList = &s4t8P
+var _SentimentValueList_member = &sc4Ml
+
+var Settings = &s6Xw3
+var Settings_VocabularyName = &sMn7p
+var Settings_ShowSpeakerLabels = &sCOrU
+var Settings_MaxSpeakerLabels = &sMR38
+var Settings_ChannelIdentification = &sHH2d
+var Settings_ShowAlternatives = &scCh5
+var Settings_MaxAlternatives = &spQWK
+var Settings_VocabularyFilterName = &sVDTZ
+var Settings_VocabularyFilterMethod = &sXKrr
+
+var Specialty = &sJrZy
+var Specialty_PRIMARYCARE = &sc878
+
+var _String = &sLdlk
+
+var _StringTargetList = &sNPCx
+var _StringTargetList_member = &s0DGc
+
+var _SubtitleFileUris = &s8QfU
+var _SubtitleFileUris_member = &sGrlT
+
+var SubtitleFormat = &stDqS
+var SubtitleFormat_VTT = &s4bqQ
+var SubtitleFormat_SRT = &sARBi
+
+var _SubtitleFormats = &s4lg1
+var _SubtitleFormats_member = &sehza
+
+var _SubtitleOutputStartIndex = &st8YS
+
+var Subtitles = &s7ZEq
+var Subtitles_Formats = &s5IP6
+var Subtitles_OutputStartIndex = &sonRD
+
+var SubtitlesOutput = &ssfbM
+var SubtitlesOutput_Formats = &sw9zF
+var SubtitlesOutput_SubtitleFileUris = &sz4bt
+var SubtitlesOutput_OutputStartIndex = &s3Kq9
+
+var Summarization = &sZRkN
+var Summarization_GenerateAbstractiveSummary = &sGrhY
+
+var SyncItem = &s9Y7R
+var SyncItem_Id = &sks3E
+var SyncItem_Content = &scl6S
+var SyncItem_StartTime = &sReUo
+var SyncItem_EndTime = &sCroJ
+var SyncItem_LanguageCode = &s5dM5
+var SyncItem_ChannelLabel = &sAjig
+var SyncItem_SpeakerLabel = &sXww4
+var SyncItem_VocabularyFilterMatch = &s8Vxq
+var SyncItem_Redactions = &sGW76
+
+var _SyncItemList = &s6OA4
+var _SyncItemList_member = &sEeEh
+
+var SyncLanguage = &si6rF
+var SyncLanguage_EN = &sfJG7
+var SyncLanguage_ES = &sywxm
+var SyncLanguage_FR = &sQphs
+var SyncLanguage_IT = &sfc3f
+var SyncLanguage_DE = &sN0AJ
+var SyncLanguage_JA = &s2Aga
+var SyncLanguage_PT = &sJkym
+var SyncLanguage_KO = &s3pQ7
+var SyncLanguage_ZH_CN = &s6B83
+var SyncLanguage_ZH_TW = &syj0M
+var SyncLanguage_ZH_HK = &sfflK
+
+var SyncLanguageCode = &sTWlG
+var SyncLanguageCode_EN_US = &sLtaO
+var SyncLanguageCode_EN_AB = &sjgSJ
+var SyncLanguageCode_EN_AU = &sYKtS
+var SyncLanguageCode_EN_GB = &sN4hf
+var SyncLanguageCode_EN_IE = &spxmW
+var SyncLanguageCode_EN_IN = &sMKvW
+var SyncLanguageCode_EN_WL = &ssaTu
+var SyncLanguageCode_EN_ZA = &smNUQ
+var SyncLanguageCode_EN_NZ = &syegE
+var SyncLanguageCode_ES_US = &s3fZ5
+var SyncLanguageCode_ES_ES = &sUehs
+var SyncLanguageCode_ES_MX = &s6IKj
+var SyncLanguageCode_FR_FR = &s4Ma3
+var SyncLanguageCode_FR_CA = &stxhD
+var SyncLanguageCode_IT_IT = &ss0o8
+var SyncLanguageCode_DE_DE = &sYlnt
+var SyncLanguageCode_DE_CH = &sPNXs
+var SyncLanguageCode_JA_JP = &sULon
+var SyncLanguageCode_PT_BR = &stK8j
+var SyncLanguageCode_PT_PT = &slZUG
+var SyncLanguageCode_ZH_CN = &sTP8g
+var SyncLanguageCode_ZH_TW = &sNOMx
+var SyncLanguageCode_ZH_HK = &sNrGA
+var SyncLanguageCode_KO_KR = &sX93N
+
+var SyncLanguageCodeItem = &sUYqQ
+var SyncLanguageCodeItem_LanguageCode = &sV8DZ
+var SyncLanguageCodeItem_DurationInSeconds = &sHLVz
+
+var _SyncLanguageCodeList = &sTa9w
+var _SyncLanguageCodeList_member = &saauY
+
+var _SyncLanguageOptions = &s351H
+var _SyncLanguageOptions_member = &sNTAX
+
+var SyncMedia = &sS8Gr
+var SyncMedia_MediaBytes = &sjJ7L
+var SyncMedia_MediaFileUri = &s73xK
+
+var SyncOutputConfiguration = &s57Au
+var SyncOutputConfiguration_OutputMediaFileUri = &sgHW9
+
+var SyncRedaction = &sZyjr
+var SyncRedaction_Type = &sMpxQ
+
+var _SyncRedactionList = &shuO2
+var _SyncRedactionList_member = &s3gxE
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _TimestampMilliseconds = &sydGw
+
+var _ToxicityCategories = &s9b7W
+var _ToxicityCategories_member = &sMHN9
+
+var ToxicityCategory = &svCo2
+var ToxicityCategory_ALL = &sUhZz
+
+var _ToxicityDetection = &sapP7
+var _ToxicityDetection_member = &sjd8E
+
+var ToxicityDetectionSettings = &s96gX
+var ToxicityDetectionSettings_ToxicityCategories = &sTFyI
+
+var _TranscribeArn = &sdbGM
+
+var TranscribeAudioMetadata = &siLjI
+var TranscribeAudioMetadata_LanguageCode = &svshQ
+var TranscribeAudioMetadata_LanguageCodes = &swTFT
+var TranscribeAudioMetadata_MediaFormat = &s1row
+var TranscribeAudioMetadata_MediaSampleRateHertz = &sm248
+var TranscribeAudioMetadata_SpeakersCount = &saQTI
+var TranscribeAudioMetadata_NumberOfChannels = &sN0sb
+
+var TranscribeAudioResults = &s4luP
+var TranscribeAudioResults_Transcript = &szSFB
+var TranscribeAudioResults_Items = &s5wgr
+
+var Transcript = &sbYlq
+var Transcript_TranscriptFileUri = &sQEts
+var Transcript_RedactedTranscriptFileUri = &sKrM2
+
+var TranscriptFilter = &si11z
+var TranscriptFilter_TranscriptFilterType = &s6uZx
+var TranscriptFilter_AbsoluteTimeRange = &sCVkN
+var TranscriptFilter_RelativeTimeRange = &skAAm
+var TranscriptFilter_ParticipantRole = &sjQfF
+var TranscriptFilter_Negate = &sBVr5
+var TranscriptFilter_Targets = &s0mSi
+
+var TranscriptFilterType = &sclwa
+var TranscriptFilterType_EXACT = &sjoXn
+
+var TranscriptionJob = &szDfN
+var TranscriptionJob_TranscriptionJobName = &s7BGf
+var TranscriptionJob_TranscriptionJobStatus = &sEC6k
+var TranscriptionJob_LanguageCode = &sD4mw
+var TranscriptionJob_MediaSampleRateHertz = &sUulN
+var TranscriptionJob_MediaFormat = &scN4k
+var TranscriptionJob_Media = &slSq7
+var TranscriptionJob_Transcript = &s7mxG
+var TranscriptionJob_StartTime = &spsgt
+var TranscriptionJob_CreationTime = &sURYm
+var TranscriptionJob_CompletionTime = &sCaqi
+var TranscriptionJob_FailureReason = &ss2IC
+var TranscriptionJob_Settings = &s03So
+var TranscriptionJob_ModelSettings = &srTrs
+var TranscriptionJob_JobExecutionSettings = &sJ5yZ
+var TranscriptionJob_ContentRedaction = &shReg
+var TranscriptionJob_IdentifyLanguage = &sRe0v
+var TranscriptionJob_IdentifyMultipleLanguages = &sxTP0
+var TranscriptionJob_LanguageOptions = &swXre
+var TranscriptionJob_IdentifiedLanguageScore = &semSH
+var TranscriptionJob_LanguageCodes = &sn56t
+var TranscriptionJob_Tags = &s6vxF
+var TranscriptionJob_Subtitles = &sUEP6
+var TranscriptionJob_LanguageIdSettings = &sCBbj
+var TranscriptionJob_ToxicityDetection = &s2HLb
+
+var _TranscriptionJobName = &sMLQ5
+
+var TranscriptionJobStatus = &s9P3f
+var TranscriptionJobStatus_QUEUED = &swOob
+var TranscriptionJobStatus_IN_PROGRESS = &svd7n
+var TranscriptionJobStatus_FAILED = &sHMnk
+var TranscriptionJobStatus_COMPLETED = &ssi99
+
+var _TranscriptionJobSummaries = &sMx1D
+var _TranscriptionJobSummaries_member = &sRE0n
+
+var TranscriptionJobSummary = &sl07q
+var TranscriptionJobSummary_TranscriptionJobName = &s8utJ
+var TranscriptionJobSummary_CreationTime = &sbq8M
+var TranscriptionJobSummary_StartTime = &sOEiS
+var TranscriptionJobSummary_CompletionTime = &sYHx2
+var TranscriptionJobSummary_LanguageCode = &sNgVK
+var TranscriptionJobSummary_TranscriptionJobStatus = &sYlNa
+var TranscriptionJobSummary_FailureReason = &sxmIU
+var TranscriptionJobSummary_OutputLocationType = &slxGY
+var TranscriptionJobSummary_ContentRedaction = &sNbts
+var TranscriptionJobSummary_ModelSettings = &sbQtn
+var TranscriptionJobSummary_IdentifyLanguage = &scxQ7
+var TranscriptionJobSummary_IdentifyMultipleLanguages = &sw4ft
+var TranscriptionJobSummary_IdentifiedLanguageScore = &shI8T
+var TranscriptionJobSummary_LanguageCodes = &sAYOQ
+var TranscriptionJobSummary_ToxicityDetection = &sKoiQ
+
+var TranscriptResponse = &sfMdR
+var TranscriptResponse_Metadata = &s2ey1
+var TranscriptResponse_Results = &suyek
+var TranscriptResponse_RedactedResults = &sdMk4
+
+var Type = &s3d0L
+var Type_CONVERSATION = &sT53R
+var Type_DICTATION = &sWruq
+
+var _Uri = &s2NH3
+
+var _Vocabularies = &shGei
+var _Vocabularies_member = &sXOmv
+
+var VocabularyFilterEntry = &sRG3K
+var VocabularyFilterEntry_Language = &szzJD
+var VocabularyFilterEntry_VocabularyFilterName = &sCQUf
+var VocabularyFilterEntry_Words = &srAte
+
+var _VocabularyFilterEntryList = &szHq0
+var _VocabularyFilterEntryList_member = &sqnDq
+
+var VocabularyFilterInfo = &seD8O
+var VocabularyFilterInfo_VocabularyFilterName = &sjEM7
+var VocabularyFilterInfo_LanguageCode = &sbAyM
+var VocabularyFilterInfo_LastModifiedTime = &s3LyC
+
+var VocabularyFilterMethod = &s1gjw
+var VocabularyFilterMethod_REMOVE = &sAdDb
+var VocabularyFilterMethod_MASK = &s4ooB
+var VocabularyFilterMethod_TAG = &sj4kk
+
+var _VocabularyFilterName = &sYlhr
+
+var _VocabularyFilters = &sIy7b
+var _VocabularyFilters_member = &s46rn
+
+var VocabularyFilterSettings = &sbesL
+var VocabularyFilterSettings_VocabularyFilterMethod = &syAkk
+var VocabularyFilterSettings_Filters = &sRiyW
+
+var VocabularyInfo = &syb6a
+var VocabularyInfo_VocabularyName = &srdwe
+var VocabularyInfo_LanguageCode = &sy4Bu
+var VocabularyInfo_LastModifiedTime = &s0Smp
+var VocabularyInfo_VocabularyState = &sbtmK
+
+var _VocabularyName = &s9VGC
+
+var VocabularyPhrase = &sbfE7
+var VocabularyPhrase_Text = &sJRJp
+var VocabularyPhrase_DisplayAs = &s83fM
+
+var _VocabularyPhraseList = &sSiuN
+var _VocabularyPhraseList_member = &sY4vx
+
+var VocabularySettingsEntry = &sD7xn
+var VocabularySettingsEntry_Language = &szEex
+var VocabularySettingsEntry_VocabularyName = &sct93
+var VocabularySettingsEntry_Phrases = &stiN5
+
+var _VocabularySettingsList = &sczky
+var _VocabularySettingsList_member = &s6nbW
+
+var VocabularyState = &sYyKf
+var VocabularyState_PENDING = &sIkoJ
+var VocabularyState_READY = &sYvbd
+var VocabularyState_FAILED = &sKi3R
+
+var _VocabularyText = &sFwab
+
+var _Word = &s9OS9
+
+var _Words = &sJL85
+var _Words_member = &smjzB
+
+var CreateCallAnalyticsCategoryRequest = &sUWmE
+var CreateCallAnalyticsCategoryRequest_CategoryName = &sOfOH
+var CreateCallAnalyticsCategoryRequest_Rules = &sWJPv
+var CreateCallAnalyticsCategoryRequest_Tags = &smyXa
+var CreateCallAnalyticsCategoryRequest_InputType = &s3Geb
+
+var CreateCallAnalyticsCategoryResponse = &sTwIq
+var CreateCallAnalyticsCategoryResponse_CategoryProperties = &sQOpv
+
+var CreateLanguageModelRequest = &sJoYN
+var CreateLanguageModelRequest_LanguageCode = &swBVO
+var CreateLanguageModelRequest_BaseModelName = &ssWs3
+var CreateLanguageModelRequest_ModelName = &sKINz
+var CreateLanguageModelRequest_InputDataConfig = &sZkRb
+var CreateLanguageModelRequest_EncryptionConfiguration = &sDcwI
+var CreateLanguageModelRequest_Tags = &sEozE
+
+var CreateLanguageModelResponse = &sK4eb
+var CreateLanguageModelResponse_LanguageCode = &snhDJ
+var CreateLanguageModelResponse_BaseModelName = &sW7y8
+var CreateLanguageModelResponse_ModelName = &s9l5r
+var CreateLanguageModelResponse_InputDataConfig = &sv3ac
+var CreateLanguageModelResponse_ModelStatus = &s6JTm
+
+var CreateMedicalVocabularyRequest = &ssx5e
+var CreateMedicalVocabularyRequest_VocabularyName = &sbrsh
+var CreateMedicalVocabularyRequest_LanguageCode = &swIf5
+var CreateMedicalVocabularyRequest_VocabularyFileUri = &shol6
+var CreateMedicalVocabularyRequest_Tags = &skNA3
+
+var CreateMedicalVocabularyResponse = &sjhZ3
+var CreateMedicalVocabularyResponse_VocabularyName = &s5KCF
+var CreateMedicalVocabularyResponse_LanguageCode = &sKoN8
+var CreateMedicalVocabularyResponse_VocabularyState = &skBbB
+var CreateMedicalVocabularyResponse_LastModifiedTime = &sKYea
+var CreateMedicalVocabularyResponse_FailureReason = &syTfT
+
+var CreateVocabularyFilterRequest = &sGepd
+var CreateVocabularyFilterRequest_VocabularyFilterName = &sWU9y
+var CreateVocabularyFilterRequest_LanguageCode = &sVlvA
+var CreateVocabularyFilterRequest_Words = &sSsSL
+var CreateVocabularyFilterRequest_VocabularyFilterFileUri = &sFkVc
+var CreateVocabularyFilterRequest_Tags = &suFMP
+var CreateVocabularyFilterRequest_DataAccessRoleArn = &sdBOo
+var CreateVocabularyFilterRequest_EncryptionConfiguration = &s2wDs
+
+var CreateVocabularyFilterResponse = &s03H6
+var CreateVocabularyFilterResponse_VocabularyFilterName = &sOy39
+var CreateVocabularyFilterResponse_LanguageCode = &s5YZJ
+var CreateVocabularyFilterResponse_LastModifiedTime = &sXowF
+
+var CreateVocabularyRequest = &s464x
+var CreateVocabularyRequest_VocabularyName = &s0OZg
+var CreateVocabularyRequest_LanguageCode = &sFAaG
+var CreateVocabularyRequest_Phrases = &sR3AZ
+var CreateVocabularyRequest_VocabularyFileUri = &s4mVu
+var CreateVocabularyRequest_Tags = &staBe
+var CreateVocabularyRequest_DataAccessRoleArn = &stOpb
+var CreateVocabularyRequest_EncryptionConfiguration = &sKtE7
+
+var CreateVocabularyResponse = &s0bei
+var CreateVocabularyResponse_VocabularyName = &syh3q
+var CreateVocabularyResponse_LanguageCode = &s3mmb
+var CreateVocabularyResponse_VocabularyState = &sGaE7
+var CreateVocabularyResponse_LastModifiedTime = &s20ai
+var CreateVocabularyResponse_FailureReason = &sy4mr
+
+var DeleteCallAnalyticsCategoryRequest = &sOZG7
+var DeleteCallAnalyticsCategoryRequest_CategoryName = &s1fKe
+
+var DeleteCallAnalyticsCategoryResponse = &sU6TH
+
+var DeleteCallAnalyticsJobRequest = &smori
+var DeleteCallAnalyticsJobRequest_CallAnalyticsJobName = &shApH
+
+var DeleteCallAnalyticsJobResponse = &s3Du0
+
+var DeleteLanguageModelRequest = &sQjHE
+var DeleteLanguageModelRequest_ModelName = &sL6zT
+
+var DeleteMedicalScribeJobRequest = &sNQsY
+var DeleteMedicalScribeJobRequest_MedicalScribeJobName = &sWxf7
+
+var DeleteMedicalTranscriptionJobRequest = &s9udZ
+var DeleteMedicalTranscriptionJobRequest_MedicalTranscriptionJobName = &s8IXM
+
+var DeleteMedicalVocabularyRequest = &sQxZ7
+var DeleteMedicalVocabularyRequest_VocabularyName = &sV8LF
+
+var DeleteTranscriptionJobRequest = &syS3C
+var DeleteTranscriptionJobRequest_TranscriptionJobName = &sIAqy
+
+var DeleteVocabularyFilterRequest = &s6Pkr
+var DeleteVocabularyFilterRequest_VocabularyFilterName = &sU221
+
+var DeleteVocabularyRequest = &sG3ax
+var DeleteVocabularyRequest_VocabularyName = &sYpHr
+
+var DescribeLanguageModelRequest = &slTQC
+var DescribeLanguageModelRequest_ModelName = &sLNNw
+
+var DescribeLanguageModelResponse = &sXXYc
+var DescribeLanguageModelResponse_LanguageModel = &s35vV
+
+var GetCallAnalyticsCategoryRequest = &s3cch
+var GetCallAnalyticsCategoryRequest_CategoryName = &sR9Jv
+
+var GetCallAnalyticsCategoryResponse = &skdtY
+var GetCallAnalyticsCategoryResponse_CategoryProperties = &s5iXe
+
+var GetCallAnalyticsJobRequest = &swUQZ
+var GetCallAnalyticsJobRequest_CallAnalyticsJobName = &sPh7n
+
+var GetCallAnalyticsJobResponse = &s1GgR
+var GetCallAnalyticsJobResponse_CallAnalyticsJob = &slz6E
+
+var GetMedicalScribeJobRequest = &s0YRz
+var GetMedicalScribeJobRequest_MedicalScribeJobName = &sYIK1
+
+var GetMedicalScribeJobResponse = &syTCV
+var GetMedicalScribeJobResponse_MedicalScribeJob = &srhRP
+
+var GetMedicalTranscriptionJobRequest = &s5h5U
+var GetMedicalTranscriptionJobRequest_MedicalTranscriptionJobName = &sOi29
+
+var GetMedicalTranscriptionJobResponse = &sHF95
+var GetMedicalTranscriptionJobResponse_MedicalTranscriptionJob = &sTUj6
+
+var GetMedicalVocabularyRequest = &sCRAj
+var GetMedicalVocabularyRequest_VocabularyName = &sqYLJ
+
+var GetMedicalVocabularyResponse = &s1dlN
+var GetMedicalVocabularyResponse_VocabularyName = &sHezH
+var GetMedicalVocabularyResponse_LanguageCode = &sII6f
+var GetMedicalVocabularyResponse_VocabularyState = &sXDN3
+var GetMedicalVocabularyResponse_LastModifiedTime = &sZA2i
+var GetMedicalVocabularyResponse_FailureReason = &seDeR
+var GetMedicalVocabularyResponse_DownloadUri = &sWGFS
+
+var GetTranscriptionJobRequest = &sPpIM
+var GetTranscriptionJobRequest_TranscriptionJobName = &sFlcL
+
+var GetTranscriptionJobResponse = &sJTOS
+var GetTranscriptionJobResponse_TranscriptionJob = &skwfc
+
+var GetVocabularyFilterRequest = &su7EJ
+var GetVocabularyFilterRequest_VocabularyFilterName = &sxaCs
+
+var GetVocabularyFilterResponse = &skGeb
+var GetVocabularyFilterResponse_VocabularyFilterName = &seNVq
+var GetVocabularyFilterResponse_LanguageCode = &slicN
+var GetVocabularyFilterResponse_LastModifiedTime = &sD5hU
+var GetVocabularyFilterResponse_DownloadUri = &s9WJ7
+var GetVocabularyFilterResponse_DataAccessRoleArn = &swN35
+var GetVocabularyFilterResponse_EncryptionConfiguration = &sxrSk
+
+var GetVocabularyRequest = &sDDDi
+var GetVocabularyRequest_VocabularyName = &soeaa
+
+var GetVocabularyResponse = &s6L9L
+var GetVocabularyResponse_VocabularyName = &sivDc
+var GetVocabularyResponse_LanguageCode = &sUxzb
+var GetVocabularyResponse_VocabularyState = &sV55o
+var GetVocabularyResponse_LastModifiedTime = &sxsqc
+var GetVocabularyResponse_FailureReason = &seCIR
+var GetVocabularyResponse_DownloadUri = &szS02
+var GetVocabularyResponse_DataAccessRoleArn = &sUSLe
+var GetVocabularyResponse_EncryptionConfiguration = &spXNz
+
+var ListCallAnalyticsCategoriesRequest = &srGAX
+var ListCallAnalyticsCategoriesRequest_NextToken = &sD1An
+var ListCallAnalyticsCategoriesRequest_MaxResults = &seznD
+
+var ListCallAnalyticsCategoriesResponse = &shfDJ
+var ListCallAnalyticsCategoriesResponse_NextToken = &skxdq
+var ListCallAnalyticsCategoriesResponse_Categories = &sCIhj
+
+var ListCallAnalyticsJobsRequest = &swqj0
+var ListCallAnalyticsJobsRequest_Status = &swwA7
+var ListCallAnalyticsJobsRequest_JobNameContains = &sbCId
+var ListCallAnalyticsJobsRequest_NextToken = &sZluO
+var ListCallAnalyticsJobsRequest_MaxResults = &sSaKR
+
+var ListCallAnalyticsJobsResponse = &sLEBS
+var ListCallAnalyticsJobsResponse_Status = &svZgi
+var ListCallAnalyticsJobsResponse_NextToken = &sUMEi
+var ListCallAnalyticsJobsResponse_CallAnalyticsJobSummaries = &sje6T
+
+var ListLanguageModelsRequest = &sq40z
+var ListLanguageModelsRequest_StatusEquals = &ss6IT
+var ListLanguageModelsRequest_NameContains = &sInUF
+var ListLanguageModelsRequest_NextToken = &sRbVT
+var ListLanguageModelsRequest_MaxResults = &sQVng
+
+var ListLanguageModelsResponse = &sntaR
+var ListLanguageModelsResponse_NextToken = &sljrx
+var ListLanguageModelsResponse_Models = &s0p2E
+
+var ListMedicalScribeJobsRequest = &sJh9W
+var ListMedicalScribeJobsRequest_Status = &sip6p
+var ListMedicalScribeJobsRequest_JobNameContains = &sMdmy
+var ListMedicalScribeJobsRequest_NextToken = &ss7CP
+var ListMedicalScribeJobsRequest_MaxResults = &sZiuR
+
+var ListMedicalScribeJobsResponse = &sDYDR
+var ListMedicalScribeJobsResponse_Status = &sPzC6
+var ListMedicalScribeJobsResponse_NextToken = &stdfL
+var ListMedicalScribeJobsResponse_MedicalScribeJobSummaries = &seCTs
+
+var ListMedicalTranscriptionJobsRequest = &suSmX
+var ListMedicalTranscriptionJobsRequest_Status = &skWCE
+var ListMedicalTranscriptionJobsRequest_JobNameContains = &skdFu
+var ListMedicalTranscriptionJobsRequest_NextToken = &sz3nH
+var ListMedicalTranscriptionJobsRequest_MaxResults = &sS8oS
+
+var ListMedicalTranscriptionJobsResponse = &sMhs3
+var ListMedicalTranscriptionJobsResponse_Status = &sc0N9
+var ListMedicalTranscriptionJobsResponse_NextToken = &sBqUf
+var ListMedicalTranscriptionJobsResponse_MedicalTranscriptionJobSummaries = &s9dnJ
+
+var ListMedicalVocabulariesRequest = &sSUBJ
+var ListMedicalVocabulariesRequest_NextToken = &sOPBQ
+var ListMedicalVocabulariesRequest_MaxResults = &sYguD
+var ListMedicalVocabulariesRequest_StateEquals = &s4kMf
+var ListMedicalVocabulariesRequest_NameContains = &sSWpm
+
+var ListMedicalVocabulariesResponse = &s92R5
+var ListMedicalVocabulariesResponse_Status = &sSXEg
+var ListMedicalVocabulariesResponse_NextToken = &sMwdX
+var ListMedicalVocabulariesResponse_Vocabularies = &sIMGy
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_ResourceArn = &sghIT
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTranscriptionJobsRequest = &s65xQ
+var ListTranscriptionJobsRequest_Status = &srefD
+var ListTranscriptionJobsRequest_JobNameContains = &srccs
+var ListTranscriptionJobsRequest_NextToken = &sGcxj
+var ListTranscriptionJobsRequest_MaxResults = &smehj
+
+var ListTranscriptionJobsResponse = &sCMMQ
+var ListTranscriptionJobsResponse_Status = &skaTt
+var ListTranscriptionJobsResponse_NextToken = &siKeA
+var ListTranscriptionJobsResponse_TranscriptionJobSummaries = &sflGv
+
+var ListVocabulariesRequest = &sdDCf
+var ListVocabulariesRequest_NextToken = &sRkiZ
+var ListVocabulariesRequest_MaxResults = &sRadE
+var ListVocabulariesRequest_StateEquals = &shIDN
+var ListVocabulariesRequest_NameContains = &sDa9I
+
+var ListVocabulariesResponse = &sZ6EN
+var ListVocabulariesResponse_Status = &s3wGU
+var ListVocabulariesResponse_NextToken = &sJSPo
+var ListVocabulariesResponse_Vocabularies = &s34Q6
+
+var ListVocabularyFiltersRequest = &snfxs
+var ListVocabularyFiltersRequest_NextToken = &svnFV
+var ListVocabularyFiltersRequest_MaxResults = &sbTuG
+var ListVocabularyFiltersRequest_NameContains = &sE2t3
+
+var ListVocabularyFiltersResponse = &sUj9S
+var ListVocabularyFiltersResponse_NextToken = &sw6GI
+var ListVocabularyFiltersResponse_VocabularyFilters = &suIJX
+
+var StartCallAnalyticsJobRequest = &sKF0A
+var StartCallAnalyticsJobRequest_CallAnalyticsJobName = &sKcRZ
+var StartCallAnalyticsJobRequest_Media = &sF7sQ
+var StartCallAnalyticsJobRequest_OutputLocation = &sJHeo
+var StartCallAnalyticsJobRequest_OutputEncryptionKMSKeyId = &sbOZs
+var StartCallAnalyticsJobRequest_DataAccessRoleArn = &svRoH
+var StartCallAnalyticsJobRequest_Settings = &sevls
+var StartCallAnalyticsJobRequest_Tags = &sfM6B
+var StartCallAnalyticsJobRequest_ChannelDefinitions = &s1ShF
+
+var StartCallAnalyticsJobResponse = &s8blq
+var StartCallAnalyticsJobResponse_CallAnalyticsJob = &sCazw
+
+var StartMedicalScribeJobRequest = &sBAQn
+var StartMedicalScribeJobRequest_MedicalScribeJobName = &sg0B2
+var StartMedicalScribeJobRequest_Media = &s6kZI
+var StartMedicalScribeJobRequest_OutputBucketName = &sEbuR
+var StartMedicalScribeJobRequest_OutputEncryptionKMSKeyId = &spXgS
+var StartMedicalScribeJobRequest_KMSEncryptionContext = &sy0Nu
+var StartMedicalScribeJobRequest_DataAccessRoleArn = &sQm0g
+var StartMedicalScribeJobRequest_Settings = &sjB5n
+var StartMedicalScribeJobRequest_ChannelDefinitions = &sHSlW
+var StartMedicalScribeJobRequest_Tags = &sT407
+var StartMedicalScribeJobRequest_MedicalScribeContext = &senNj
+
+var StartMedicalScribeJobResponse = &sJO39
+var StartMedicalScribeJobResponse_MedicalScribeJob = &sooHC
+
+var StartMedicalTranscriptionJobRequest = &s0gFp
+var StartMedicalTranscriptionJobRequest_MedicalTranscriptionJobName = &sQ1pJ
+var StartMedicalTranscriptionJobRequest_LanguageCode = &s0Z9O
+var StartMedicalTranscriptionJobRequest_MediaSampleRateHertz = &sawiy
+var StartMedicalTranscriptionJobRequest_MediaFormat = &sFamf
+var StartMedicalTranscriptionJobRequest_Media = &s6qQU
+var StartMedicalTranscriptionJobRequest_OutputBucketName = &sMIL1
+var StartMedicalTranscriptionJobRequest_OutputKey = &slIUJ
+var StartMedicalTranscriptionJobRequest_OutputEncryptionKMSKeyId = &sRkqP
+var StartMedicalTranscriptionJobRequest_KMSEncryptionContext = &s8xCw
+var StartMedicalTranscriptionJobRequest_Settings = &s5kb1
+var StartMedicalTranscriptionJobRequest_ContentIdentificationType = &s22ay
+var StartMedicalTranscriptionJobRequest_Specialty = &sfkq9
+var StartMedicalTranscriptionJobRequest_Type = &sD4S9
+var StartMedicalTranscriptionJobRequest_Tags = &sEmFi
+
+var StartMedicalTranscriptionJobResponse = &sHvwo
+var StartMedicalTranscriptionJobResponse_MedicalTranscriptionJob = &sYZ49
+
+var StartTranscriptionJobRequest = &sPhHa
+var StartTranscriptionJobRequest_TranscriptionJobName = &sjQc5
+var StartTranscriptionJobRequest_LanguageCode = &sqOpl
+var StartTranscriptionJobRequest_MediaSampleRateHertz = &sRjmH
+var StartTranscriptionJobRequest_MediaFormat = &sTNXu
+var StartTranscriptionJobRequest_Media = &s5XnD
+var StartTranscriptionJobRequest_OutputBucketName = &sLM1n
+var StartTranscriptionJobRequest_OutputKey = &sMPwl
+var StartTranscriptionJobRequest_OutputEncryptionKMSKeyId = &sWAUM
+var StartTranscriptionJobRequest_KMSEncryptionContext = &s2unT
+var StartTranscriptionJobRequest_Settings = &sym2B
+var StartTranscriptionJobRequest_ModelSettings = &sQ2pp
+var StartTranscriptionJobRequest_JobExecutionSettings = &sO6rg
+var StartTranscriptionJobRequest_ContentRedaction = &s80l6
+var StartTranscriptionJobRequest_IdentifyLanguage = &s5aNj
+var StartTranscriptionJobRequest_IdentifyMultipleLanguages = &sbePD
+var StartTranscriptionJobRequest_LanguageOptions = &smkds
+var StartTranscriptionJobRequest_Subtitles = &sWHdr
+var StartTranscriptionJobRequest_Tags = &sEA6c
+var StartTranscriptionJobRequest_LanguageIdSettings = &sWuwp
+var StartTranscriptionJobRequest_ToxicityDetection = &sHrzq
+
+var StartTranscriptionJobResponse = &sn4gs
+var StartTranscriptionJobResponse_TranscriptionJob = &shLEJ
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var TranscribeAudioRequest = &sVZ4E
+var TranscribeAudioRequest_Media = &s5LKQ
+var TranscribeAudioRequest_Language = &sna8R
+var TranscribeAudioRequest_LanguageDetectionMode = &sKx7k
+var TranscribeAudioRequest_LanguageOptions = &sVEJM
+var TranscribeAudioRequest_ChannelIdentification = &suKRC
+var TranscribeAudioRequest_ShowSpeakerLabels = &suAbo
+var TranscribeAudioRequest_MaxSpeakerLabels = &sds6r
+var TranscribeAudioRequest_VocabularySettings = &scyMR
+var TranscribeAudioRequest_VocabularyFilterSettings = &sUUb3
+var TranscribeAudioRequest_ContentRedaction = &sDQiP
+var TranscribeAudioRequest_OutputConfiguration = &sjKTY
+
+var TranscribeAudioResponse = &s0YtQ
+var TranscribeAudioResponse_OutputConfiguration = &sn1HG
+var TranscribeAudioResponse_TranscriptResponse = &sHgM3
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateCallAnalyticsCategoryRequest = &svSq7
+var UpdateCallAnalyticsCategoryRequest_CategoryName = &sCF9S
+var UpdateCallAnalyticsCategoryRequest_Rules = &sFBf7
+var UpdateCallAnalyticsCategoryRequest_InputType = &sUH5w
+
+var UpdateCallAnalyticsCategoryResponse = &sp3y2
+var UpdateCallAnalyticsCategoryResponse_CategoryProperties = &sVpRC
+
+var UpdateLanguageModelRequest = &sluZ9
+var UpdateLanguageModelRequest_ModelName = &sPSL6
+var UpdateLanguageModelRequest_DataAccessRoleArn = &s6hfS
+var UpdateLanguageModelRequest_EncryptionConfiguration = &sqYLI
+
+var UpdateLanguageModelResponse = &sASPz
+var UpdateLanguageModelResponse_ModelName = &s9ThB
+var UpdateLanguageModelResponse_ModelStatus = &slw1b
+var UpdateLanguageModelResponse_LastModifiedTime = &sLuRS
+
+var UpdateMedicalVocabularyRequest = &s131m
+var UpdateMedicalVocabularyRequest_VocabularyName = &sAY69
+var UpdateMedicalVocabularyRequest_LanguageCode = &s84R5
+var UpdateMedicalVocabularyRequest_VocabularyFileUri = &s6dYw
+
+var UpdateMedicalVocabularyResponse = &saqqI
+var UpdateMedicalVocabularyResponse_VocabularyName = &slzgX
+var UpdateMedicalVocabularyResponse_LanguageCode = &ssgD8
+var UpdateMedicalVocabularyResponse_LastModifiedTime = &s7UQL
+var UpdateMedicalVocabularyResponse_VocabularyState = &sNsZ3
+
+var UpdateVocabularyFilterRequest = &sXYaQ
+var UpdateVocabularyFilterRequest_VocabularyFilterName = &sYjCU
+var UpdateVocabularyFilterRequest_Words = &s5YHp
+var UpdateVocabularyFilterRequest_VocabularyFilterFileUri = &srGTG
+var UpdateVocabularyFilterRequest_DataAccessRoleArn = &smjIE
+var UpdateVocabularyFilterRequest_EncryptionConfiguration = &su34d
+
+var UpdateVocabularyFilterResponse = &sopAB
+var UpdateVocabularyFilterResponse_VocabularyFilterName = &s2zdU
+var UpdateVocabularyFilterResponse_LanguageCode = &sTXmW
+var UpdateVocabularyFilterResponse_LastModifiedTime = &sdXCv
+
+var UpdateVocabularyRequest = &syrI6
+var UpdateVocabularyRequest_VocabularyName = &sXK2X
+var UpdateVocabularyRequest_LanguageCode = &svdDt
+var UpdateVocabularyRequest_Phrases = &sGhOF
+var UpdateVocabularyRequest_VocabularyFileUri = &sw9Vo
+var UpdateVocabularyRequest_DataAccessRoleArn = &sMWju
+var UpdateVocabularyRequest_EncryptionConfiguration = &snnqj
+
+var UpdateVocabularyResponse = &s83sk
+var UpdateVocabularyResponse_VocabularyName = &sYT2C
+var UpdateVocabularyResponse_LanguageCode = &s4aQb
+var UpdateVocabularyResponse_LastModifiedTime = &sgIFd
+var UpdateVocabularyResponse_VocabularyState = &sRKBq
+
+var Transcribe = &smithy.ServiceSchema{Schema: &s8Wbq, Version: "2017-10-26"}

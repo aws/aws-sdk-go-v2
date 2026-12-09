@@ -7,375 +7,352 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eGetExport                                    smithy.SchemaExtensions
-	eListExports                                  smithy.SchemaExtensions
-	eStartDomainExport                            smithy.SchemaExtensions
-	e_SimpleDBv2                                  smithy.SchemaExtensions
-	e_AwsAccountId                                smithy.SchemaExtensions
-	eConflictException                            smithy.SchemaExtensions
-	eConflictException_message                    smithy.SchemaExtensions
-	e_DomainName                                  smithy.SchemaExtensions
-	e_ExportArn                                   smithy.SchemaExtensions
-	e_ExportDataCutoffTime                        smithy.SchemaExtensions
-	e_ExportManifestSummary                       smithy.SchemaExtensions
-	eExportStatus                                 smithy.SchemaExtensions
-	eExportStatus_PENDING                         smithy.SchemaExtensions
-	eExportStatus_IN_PROGRESS                     smithy.SchemaExtensions
-	eExportStatus_SUCCEEDED                       smithy.SchemaExtensions
-	eExportStatus_FAILED                          smithy.SchemaExtensions
-	e_ExportSummaries                             smithy.SchemaExtensions
-	e_ExportSummaries_member                      smithy.SchemaExtensions
-	eExportSummary                                smithy.SchemaExtensions
-	eExportSummary_exportArn                      smithy.SchemaExtensions
-	eExportSummary_exportStatus                   smithy.SchemaExtensions
-	eExportSummary_requestedAt                    smithy.SchemaExtensions
-	eExportSummary_domainName                     smithy.SchemaExtensions
-	e_FailureCode                                 smithy.SchemaExtensions
-	e_FailureMessage                              smithy.SchemaExtensions
-	e_IdempotencyToken                            smithy.SchemaExtensions
-	eInvalidNextTokenException                    smithy.SchemaExtensions
-	eInvalidNextTokenException_message            smithy.SchemaExtensions
-	eInvalidParameterCombinationException         smithy.SchemaExtensions
-	eInvalidParameterCombinationException_message smithy.SchemaExtensions
-	eInvalidParameterValueException               smithy.SchemaExtensions
-	eInvalidParameterValueException_message       smithy.SchemaExtensions
-	e_ItemsCount                                  smithy.SchemaExtensions
-	e_MaxResults                                  smithy.SchemaExtensions
-	e_NextToken                                   smithy.SchemaExtensions
-	eNoSuchDomainException                        smithy.SchemaExtensions
-	eNoSuchDomainException_message                smithy.SchemaExtensions
-	eNoSuchExportException                        smithy.SchemaExtensions
-	eNoSuchExportException_message                smithy.SchemaExtensions
-	eNumberExportsLimitExceeded                   smithy.SchemaExtensions
-	eNumberExportsLimitExceeded_message           smithy.SchemaExtensions
-	e_RequestedAt                                 smithy.SchemaExtensions
-	e_S3BucketName                                smithy.SchemaExtensions
-	e_S3KeyPrefix                                 smithy.SchemaExtensions
-	eS3SseAlgorithm                               smithy.SchemaExtensions
-	eS3SseAlgorithm_AES256                        smithy.SchemaExtensions
-	eS3SseAlgorithm_KMS                           smithy.SchemaExtensions
-	e_S3SseKmsKeyId                               smithy.SchemaExtensions
-	eGetExportRequest                             smithy.SchemaExtensions
-	eGetExportRequest_exportArn                   smithy.SchemaExtensions
-	eGetExportResponse                            smithy.SchemaExtensions
-	eGetExportResponse_exportArn                  smithy.SchemaExtensions
-	eGetExportResponse_clientToken                smithy.SchemaExtensions
-	eGetExportResponse_exportStatus               smithy.SchemaExtensions
-	eGetExportResponse_domainName                 smithy.SchemaExtensions
-	eGetExportResponse_requestedAt                smithy.SchemaExtensions
-	eGetExportResponse_s3Bucket                   smithy.SchemaExtensions
-	eGetExportResponse_s3KeyPrefix                smithy.SchemaExtensions
-	eGetExportResponse_s3SseAlgorithm             smithy.SchemaExtensions
-	eGetExportResponse_s3SseKmsKeyId              smithy.SchemaExtensions
-	eGetExportResponse_s3BucketOwner              smithy.SchemaExtensions
-	eGetExportResponse_failureCode                smithy.SchemaExtensions
-	eGetExportResponse_failureMessage             smithy.SchemaExtensions
-	eGetExportResponse_exportManifest             smithy.SchemaExtensions
-	eGetExportResponse_itemsCount                 smithy.SchemaExtensions
-	eGetExportResponse_exportDataCutoffTime       smithy.SchemaExtensions
-	eListExportsRequest                           smithy.SchemaExtensions
-	eListExportsRequest_domainName                smithy.SchemaExtensions
-	eListExportsRequest_maxResults                smithy.SchemaExtensions
-	eListExportsRequest_nextToken                 smithy.SchemaExtensions
-	eListExportsResponse                          smithy.SchemaExtensions
-	eListExportsResponse_exportSummaries          smithy.SchemaExtensions
-	eListExportsResponse_nextToken                smithy.SchemaExtensions
-	eStartDomainExportRequest                     smithy.SchemaExtensions
-	eStartDomainExportRequest_clientToken         smithy.SchemaExtensions
-	eStartDomainExportRequest_domainName          smithy.SchemaExtensions
-	eStartDomainExportRequest_s3Bucket            smithy.SchemaExtensions
-	eStartDomainExportRequest_s3KeyPrefix         smithy.SchemaExtensions
-	eStartDomainExportRequest_s3SseAlgorithm      smithy.SchemaExtensions
-	eStartDomainExportRequest_s3SseKmsKeyId       smithy.SchemaExtensions
-	eStartDomainExportRequest_s3BucketOwner       smithy.SchemaExtensions
-	eStartDomainExportResponse                    smithy.SchemaExtensions
-	eStartDomainExportResponse_clientToken        smithy.SchemaExtensions
-	eStartDomainExportResponse_exportArn          smithy.SchemaExtensions
-	eStartDomainExportResponse_requestedAt        smithy.SchemaExtensions
+const ns = "com.amazonaws.simpledbv2"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
 )
 
-var (
-	iGetExport                            = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "GetExport"}
-	iListExports                          = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "ListExports"}
-	iStartDomainExport                    = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "StartDomainExport"}
-	i_SimpleDBv2                          = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "SimpleDBv2"}
-	i_AwsAccountId                        = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "AwsAccountId"}
-	iConflictException                    = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "ConflictException"}
-	i_DomainName                          = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "DomainName"}
-	i_ExportArn                           = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "ExportArn"}
-	i_ExportDataCutoffTime                = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "ExportDataCutoffTime"}
-	i_ExportManifestSummary               = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "ExportManifestSummary"}
-	iExportStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "ExportStatus"}
-	i_ExportSummaries                     = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "ExportSummaries"}
-	iExportSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "ExportSummary"}
-	i_FailureCode                         = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "FailureCode"}
-	i_FailureMessage                      = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "FailureMessage"}
-	i_IdempotencyToken                    = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "IdempotencyToken"}
-	iInvalidNextTokenException            = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "InvalidNextTokenException"}
-	iInvalidParameterCombinationException = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "InvalidParameterCombinationException"}
-	iInvalidParameterValueException       = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "InvalidParameterValueException"}
-	i_ItemsCount                          = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "ItemsCount"}
-	i_MaxResults                          = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "MaxResults"}
-	i_NextToken                           = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "NextToken"}
-	iNoSuchDomainException                = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "NoSuchDomainException"}
-	iNoSuchExportException                = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "NoSuchExportException"}
-	iNumberExportsLimitExceeded           = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "NumberExportsLimitExceeded"}
-	i_RequestedAt                         = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "RequestedAt"}
-	i_S3BucketName                        = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "S3BucketName"}
-	i_S3KeyPrefix                         = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "S3KeyPrefix"}
-	iS3SseAlgorithm                       = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "S3SseAlgorithm"}
-	i_S3SseKmsKeyId                       = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "S3SseKmsKeyId"}
-	iGetExportRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "GetExportRequest"}
-	iGetExportResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "GetExportResponse"}
-	iListExportsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "ListExportsRequest"}
-	iListExportsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "ListExportsResponse"}
-	iStartDomainExportRequest             = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "StartDomainExportRequest"}
-	iStartDomainExportResponse            = smithy.ShapeName{Namespace: "com.amazonaws.simpledbv2", Name: "StartDomainExportResponse"}
-	pString                               = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
-	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var enGEw,
+	eAKCp,
+	eAPfa,
+	e3KcW,
+	e4vtH,
+	erXRE, eXdI4,
+	evlIr,
+	ebuzh,
+	eMbrQ,
+	eRryM,
+	e4HPT, eqIeV, ejtxQ, eAKz1, evrFN,
+	eJNJL, ePlQH,
+	e9aKY, ecEVG, eT5RC, evkl6, ehiQ3,
+	eMrN8,
+	eIRgW,
+	eeXvk,
+	e5b4x, elbzb,
+	ekXOq, eELPa,
+	eKsSt, ebwJ7,
+	e9faC,
+	eXYwW,
+	eEW8R,
+	eQJyx, eZbZI,
+	eCpXZ, eNrPN,
+	esfb4, eMk1z,
+	elP0i,
+	eoY9E,
+	eM5VI,
+	eU980, eqNlx, eaZ1c,
+	evB3j,
+	ePfyH, eIdDh,
+	e4urJ, ev4gZ, e8bWp, e3uja, eprcU, eYDAz, eZpnU, eoMyJ, eYHdJ, eRRvJ, eqQtv, eAyfK, eUdDy, evlFj, ePeXW, eGGeP,
+	e560t, eBp3t, eFvFH, eZ6fp,
+	ekVYl, e5ADN, eR7og,
+	eVs1Y, eZuA3, eqm0w, ePEGj, ezxTV, eVgL2, ehIRi, eDje5,
+	ekSWJ, edhxr, eePNS, e5m5E smithy.SchemaExtensions
+
+var inGEw = n("GetExport")
+var iAKCp = n("ListExports")
+var iAPfa = n("StartDomainExport")
+var i3KcW = n("SimpleDBv2")
+var i4vtH = n("AwsAccountId")
+var irXRE = n("ConflictException")
+var ivlIr = n("DomainName")
+var ibuzh = n("ExportArn")
+var iMbrQ = n("ExportDataCutoffTime")
+var iRryM = n("ExportManifestSummary")
+var i4HPT = n("ExportStatus")
+var iJNJL = n("ExportSummaries")
+var i9aKY = n("ExportSummary")
+var iMrN8 = n("FailureCode")
+var iIRgW = n("FailureMessage")
+var ieXvk = n("IdempotencyToken")
+var i5b4x = n("InvalidNextTokenException")
+var ikXOq = n("InvalidParameterCombinationException")
+var iKsSt = n("InvalidParameterValueException")
+var i9faC = n("ItemsCount")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var iQJyx = n("NoSuchDomainException")
+var iCpXZ = n("NoSuchExportException")
+var isfb4 = n("NumberExportsLimitExceeded")
+var ilP0i = n("RequestedAt")
+var ioY9E = n("S3BucketName")
+var iM5VI = n("S3KeyPrefix")
+var iU980 = n("S3SseAlgorithm")
+var ivB3j = n("S3SseKmsKeyId")
+var iPfyH = n("GetExportRequest")
+var i4urJ = n("GetExportResponse")
+var i560t = n("ListExportsRequest")
+var ikVYl = n("ListExportsResponse")
+var iVs1Y = n("StartDomainExportRequest")
+var ikSWJ = n("StartDomainExportResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/GetExport",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/ListExports",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/StartDomainExport",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
 
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
-var mExportStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sExportStatus_PENDING, &sExportStatus_IN_PROGRESS, &sExportStatus_SUCCEEDED, &sExportStatus_FAILED}}
-var m_ExportSummaries = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExportSummaries_member}}
-var mExportSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sExportSummary_exportArn, &sExportSummary_exportStatus, &sExportSummary_requestedAt, &sExportSummary_domainName}}
-var mInvalidNextTokenException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidNextTokenException_message}}
-var mInvalidParameterCombinationException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterCombinationException_message}}
-var mInvalidParameterValueException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterValueException_message}}
-var mNoSuchDomainException = smithy.SchemaMembers{List: []*smithy.Schema{&sNoSuchDomainException_message}}
-var mNoSuchExportException = smithy.SchemaMembers{List: []*smithy.Schema{&sNoSuchExportException_message}}
-var mNumberExportsLimitExceeded = smithy.SchemaMembers{List: []*smithy.Schema{&sNumberExportsLimitExceeded_message}}
-var mS3SseAlgorithm = smithy.SchemaMembers{List: []*smithy.Schema{&sS3SseAlgorithm_AES256, &sS3SseAlgorithm_KMS}}
-var mGetExportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetExportRequest_exportArn}}
-var mGetExportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetExportResponse_exportArn, &sGetExportResponse_clientToken, &sGetExportResponse_exportStatus, &sGetExportResponse_domainName, &sGetExportResponse_requestedAt, &sGetExportResponse_s3Bucket, &sGetExportResponse_s3KeyPrefix, &sGetExportResponse_s3SseAlgorithm, &sGetExportResponse_s3SseKmsKeyId, &sGetExportResponse_s3BucketOwner, &sGetExportResponse_failureCode, &sGetExportResponse_failureMessage, &sGetExportResponse_exportManifest, &sGetExportResponse_itemsCount, &sGetExportResponse_exportDataCutoffTime}, Hash: &hGetExportResponse}
-var mListExportsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListExportsRequest_domainName, &sListExportsRequest_maxResults, &sListExportsRequest_nextToken}}
-var mListExportsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListExportsResponse_exportSummaries, &sListExportsResponse_nextToken}}
-var mStartDomainExportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDomainExportRequest_clientToken, &sStartDomainExportRequest_domainName, &sStartDomainExportRequest_s3Bucket, &sStartDomainExportRequest_s3KeyPrefix, &sStartDomainExportRequest_s3SseAlgorithm, &sStartDomainExportRequest_s3SseKmsKeyId, &sStartDomainExportRequest_s3BucketOwner}}
-var mStartDomainExportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDomainExportResponse_clientToken, &sStartDomainExportResponse_exportArn, &sStartDomainExportResponse_requestedAt}}
+var mrXRE = l(&sXdI4)
+var m4HPT = l(&sqIeV, &sjtxQ, &sAKz1, &svrFN)
+var mJNJL = l(&sPlQH)
+var m9aKY = l(&scEVG, &sT5RC, &svkl6, &shiQ3)
+var m5b4x = l(&slbzb)
+var mkXOq = l(&sELPa)
+var mKsSt = l(&sbwJ7)
+var mQJyx = l(&sZbZI)
+var mCpXZ = l(&sNrPN)
+var msfb4 = l(&sMk1z)
+var mU980 = l(&sqNlx, &saZ1c)
+var mPfyH = l(&sIdDh)
+var m4urJ = lh(&h4urJ, &sv4gZ, &s8bWp, &s3uja, &sprcU, &sYDAz, &sZpnU, &soMyJ, &sYHdJ, &sRRvJ, &sqQtv, &sAyfK, &sUdDy, &svlFj, &sPeXW, &sGGeP)
+var m560t = l(&sBp3t, &sFvFH, &sZ6fp)
+var mkVYl = l(&s5ADN, &sR7og)
+var mVs1Y = l(&sZuA3, &sqm0w, &sPEGj, &szxTV, &sVgL2, &shIRi, &sDje5)
+var mkSWJ = l(&sdhxr, &sePNS, &s5m5E)
 
-var hGetExportResponse = smithy.MemberHash{Seed: 11, Slots: []uint16{
+var h4urJ = smithy.MemberHash{Seed: 11, Slots: []uint16{
 	1, 0, 13, 0, 0, 2, 7, 0, 0, 3, 8, 9, 0, 14, 0, 0, 0, 5, 0, 0, 0, 11, 6, 0,
 	4, 0, 0, 0, 15, 12, 0, 10,
 }}
 
-var sGetExport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetExport, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetExport})
-var sListExports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListExports, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eListExports})
-var sStartDomainExport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDomainExport, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eStartDomainExport})
-var s_SimpleDBv2 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SimpleDBv2, Type: smithy.ShapeTypeService, Ext: &e_SimpleDBv2})
-var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &e_AwsAccountId})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
-var s_ExportArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportArn, Type: smithy.ShapeTypeString, Ext: &e_ExportArn})
-var s_ExportDataCutoffTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportDataCutoffTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_ExportDataCutoffTime})
-var s_ExportManifestSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportManifestSummary, Type: smithy.ShapeTypeString, Ext: &e_ExportManifestSummary})
-var sExportStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportStatus, Members: &mExportStatus, Type: smithy.ShapeTypeEnum, Ext: &eExportStatus})
-var sExportStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportStatus_PENDING})
-var sExportStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportStatus_IN_PROGRESS})
-var sExportStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportStatus_SUCCEEDED})
-var sExportStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExportStatus_FAILED})
-var s_ExportSummaries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExportSummaries, Members: &m_ExportSummaries, Type: smithy.ShapeTypeList, Ext: &e_ExportSummaries})
-var s_ExportSummaries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExportSummary, Members: &mExportSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ExportSummaries_member})
-var sExportSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExportSummary, Members: &mExportSummary, Type: smithy.ShapeTypeStructure, Ext: &eExportSummary})
-var sExportSummary_exportArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportArn", ID: &i_ExportArn, Type: smithy.ShapeTypeString, Ext: &eExportSummary_exportArn})
-var sExportSummary_exportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportStatus", ID: &iExportStatus, Members: &mExportStatus, Type: smithy.ShapeTypeEnum, Ext: &eExportSummary_exportStatus})
-var sExportSummary_requestedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestedAt", ID: &i_RequestedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eExportSummary_requestedAt})
-var sExportSummary_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eExportSummary_domainName})
-var s_FailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureCode, Type: smithy.ShapeTypeString, Ext: &e_FailureCode})
-var s_FailureMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FailureMessage, Type: smithy.ShapeTypeString, Ext: &e_FailureMessage})
-var s_IdempotencyToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &e_IdempotencyToken})
-var sInvalidNextTokenException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidNextTokenException, Members: &mInvalidNextTokenException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInvalidNextTokenException})
-var sInvalidNextTokenException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidNextTokenException_message})
-var sInvalidParameterCombinationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterCombinationException, Members: &mInvalidParameterCombinationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterCombinationException})
-var sInvalidParameterCombinationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterCombinationException_message})
-var sInvalidParameterValueException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterValueException, Members: &mInvalidParameterValueException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterValueException})
-var sInvalidParameterValueException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterValueException_message})
-var s_ItemsCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ItemsCount, Type: smithy.ShapeTypeLong, Ext: &e_ItemsCount})
-var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
-var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
-var sNoSuchDomainException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoSuchDomainException, Members: &mNoSuchDomainException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eNoSuchDomainException})
-var sNoSuchDomainException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNoSuchDomainException_message})
-var sNoSuchExportException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNoSuchExportException, Members: &mNoSuchExportException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eNoSuchExportException})
-var sNoSuchExportException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNoSuchExportException_message})
-var sNumberExportsLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNumberExportsLimitExceeded, Members: &mNumberExportsLimitExceeded, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eNumberExportsLimitExceeded})
-var sNumberExportsLimitExceeded_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNumberExportsLimitExceeded_message})
-var s_RequestedAt = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestedAt, Type: smithy.ShapeTypeTimestamp, Ext: &e_RequestedAt})
-var s_S3BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &e_S3BucketName})
-var s_S3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3KeyPrefix, Type: smithy.ShapeTypeString, Ext: &e_S3KeyPrefix})
-var sS3SseAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3SseAlgorithm, Members: &mS3SseAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eS3SseAlgorithm})
-var sS3SseAlgorithm_AES256 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AES256", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3SseAlgorithm_AES256})
-var sS3SseAlgorithm_KMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eS3SseAlgorithm_KMS})
-var s_S3SseKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3SseKmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_S3SseKmsKeyId})
-var sGetExportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetExportRequest, Members: &mGetExportRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetExportRequest})
-var sGetExportRequest_exportArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportArn", ID: &i_ExportArn, Type: smithy.ShapeTypeString, Ext: &eGetExportRequest_exportArn})
-var sGetExportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetExportResponse, Members: &mGetExportResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetExportResponse})
-var sGetExportResponse_exportArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportArn", ID: &i_ExportArn, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_exportArn})
-var sGetExportResponse_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_clientToken})
-var sGetExportResponse_exportStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportStatus", ID: &iExportStatus, Members: &mExportStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetExportResponse_exportStatus})
-var sGetExportResponse_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_domainName})
-var sGetExportResponse_requestedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestedAt", ID: &i_RequestedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eGetExportResponse_requestedAt})
-var sGetExportResponse_s3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Bucket", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_s3Bucket})
-var sGetExportResponse_s3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3KeyPrefix", ID: &i_S3KeyPrefix, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_s3KeyPrefix})
-var sGetExportResponse_s3SseAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3SseAlgorithm", ID: &iS3SseAlgorithm, Members: &mS3SseAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eGetExportResponse_s3SseAlgorithm})
-var sGetExportResponse_s3SseKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3SseKmsKeyId", ID: &i_S3SseKmsKeyId, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_s3SseKmsKeyId})
-var sGetExportResponse_s3BucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3BucketOwner", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_s3BucketOwner})
-var sGetExportResponse_failureCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCode", ID: &i_FailureCode, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_failureCode})
-var sGetExportResponse_failureMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureMessage", ID: &i_FailureMessage, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_failureMessage})
-var sGetExportResponse_exportManifest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportManifest", ID: &i_ExportManifestSummary, Type: smithy.ShapeTypeString, Ext: &eGetExportResponse_exportManifest})
-var sGetExportResponse_itemsCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "itemsCount", ID: &i_ItemsCount, Type: smithy.ShapeTypeLong, Ext: &eGetExportResponse_itemsCount})
-var sGetExportResponse_exportDataCutoffTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportDataCutoffTime", ID: &i_ExportDataCutoffTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetExportResponse_exportDataCutoffTime})
-var sListExportsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListExportsRequest, Members: &mListExportsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListExportsRequest})
-var sListExportsRequest_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eListExportsRequest_domainName})
-var sListExportsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListExportsRequest_maxResults})
-var sListExportsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListExportsRequest_nextToken})
-var sListExportsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListExportsResponse, Members: &mListExportsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListExportsResponse})
-var sListExportsResponse_exportSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportSummaries", ID: &i_ExportSummaries, Members: &m_ExportSummaries, Type: smithy.ShapeTypeList, Ext: &eListExportsResponse_exportSummaries})
-var sListExportsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListExportsResponse_nextToken})
-var sStartDomainExportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDomainExportRequest, Members: &mStartDomainExportRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDomainExportRequest})
-var sStartDomainExportRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eStartDomainExportRequest_clientToken})
-var sStartDomainExportRequest_domainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domainName", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eStartDomainExportRequest_domainName})
-var sStartDomainExportRequest_s3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3Bucket", ID: &i_S3BucketName, Type: smithy.ShapeTypeString, Ext: &eStartDomainExportRequest_s3Bucket})
-var sStartDomainExportRequest_s3KeyPrefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3KeyPrefix", ID: &i_S3KeyPrefix, Type: smithy.ShapeTypeString, Ext: &eStartDomainExportRequest_s3KeyPrefix})
-var sStartDomainExportRequest_s3SseAlgorithm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3SseAlgorithm", ID: &iS3SseAlgorithm, Members: &mS3SseAlgorithm, Type: smithy.ShapeTypeEnum, Ext: &eStartDomainExportRequest_s3SseAlgorithm})
-var sStartDomainExportRequest_s3SseKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3SseKmsKeyId", ID: &i_S3SseKmsKeyId, Type: smithy.ShapeTypeString, Ext: &eStartDomainExportRequest_s3SseKmsKeyId})
-var sStartDomainExportRequest_s3BucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3BucketOwner", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eStartDomainExportRequest_s3BucketOwner})
-var sStartDomainExportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDomainExportResponse, Members: &mStartDomainExportResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartDomainExportResponse})
-var sStartDomainExportResponse_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_IdempotencyToken, Type: smithy.ShapeTypeString, Ext: &eStartDomainExportResponse_clientToken})
-var sStartDomainExportResponse_exportArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "exportArn", ID: &i_ExportArn, Type: smithy.ShapeTypeString, Ext: &eStartDomainExportResponse_exportArn})
-var sStartDomainExportResponse_requestedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestedAt", ID: &i_RequestedAt, Type: smithy.ShapeTypeTimestamp, Ext: &eStartDomainExportResponse_requestedAt})
+var snGEw = s(&inGEw, nil, &t1, kO, &enGEw)
+var sAKCp = s(&iAKCp, nil, &t2, kO, &eAKCp)
+var sAPfa = s(&iAPfa, nil, &t3, kO, &eAPfa)
+var s3KcW = s(&i3KcW, nil, nil, kV, &e3KcW)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var sbuzh = s(&ibuzh, nil, nil, ks, &ebuzh)
+var sMbrQ = s(&iMbrQ, nil, nil, kt, &eMbrQ)
+var sRryM = s(&iRryM, nil, nil, ks, &eRryM)
+var s4HPT = s(&i4HPT, &m4HPT, nil, ke, &e4HPT)
+var sqIeV = f("PENDING", &pUnit, nil, nil, kT, &eqIeV)
+var sjtxQ = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ejtxQ)
+var sAKz1 = f("SUCCEEDED", &pUnit, nil, nil, kT, &eAKz1)
+var svrFN = f("FAILED", &pUnit, nil, nil, kT, &evrFN)
+var sJNJL = s(&iJNJL, &mJNJL, nil, kL, &eJNJL)
+var sPlQH = f("member", &i9aKY, &m9aKY, nil, kT, &ePlQH)
+var s9aKY = s(&i9aKY, &m9aKY, nil, kT, &e9aKY)
+var scEVG = f("exportArn", &ibuzh, nil, nil, ks, &ecEVG)
+var sT5RC = f("exportStatus", &i4HPT, &m4HPT, nil, ke, &eT5RC)
+var svkl6 = f("requestedAt", &ilP0i, nil, nil, kt, &evkl6)
+var shiQ3 = f("domainName", &ivlIr, nil, nil, ks, &ehiQ3)
+var sMrN8 = s(&iMrN8, nil, nil, ks, &eMrN8)
+var sIRgW = s(&iIRgW, nil, nil, ks, &eIRgW)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var s5b4x = s(&i5b4x, &m5b4x, &t4, kT, &e5b4x)
+var slbzb = f("message", &pString, nil, nil, ks, &elbzb)
+var skXOq = s(&ikXOq, &mkXOq, &t4, kT, &ekXOq)
+var sELPa = f("message", &pString, nil, nil, ks, &eELPa)
+var sKsSt = s(&iKsSt, &mKsSt, &t4, kT, &eKsSt)
+var sbwJ7 = f("message", &pString, nil, nil, ks, &ebwJ7)
+var s9faC = s(&i9faC, nil, nil, kl, &e9faC)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sQJyx = s(&iQJyx, &mQJyx, &t4, kT, &eQJyx)
+var sZbZI = f("message", &pString, nil, nil, ks, &eZbZI)
+var sCpXZ = s(&iCpXZ, &mCpXZ, &t4, kT, &eCpXZ)
+var sNrPN = f("message", &pString, nil, nil, ks, &eNrPN)
+var ssfb4 = s(&isfb4, &msfb4, &t5, kT, &esfb4)
+var sMk1z = f("message", &pString, nil, nil, ks, &eMk1z)
+var slP0i = s(&ilP0i, nil, nil, kt, &elP0i)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sM5VI = s(&iM5VI, nil, nil, ks, &eM5VI)
+var sU980 = s(&iU980, &mU980, nil, ke, &eU980)
+var sqNlx = f("AES256", &pUnit, nil, nil, kT, &eqNlx)
+var saZ1c = f("KMS", &pUnit, nil, nil, kT, &eaZ1c)
+var svB3j = s(&ivB3j, nil, nil, ks, &evB3j)
+var sPfyH = s(&iPfyH, &mPfyH, nil, kT, &ePfyH)
+var sIdDh = f("exportArn", &ibuzh, nil, nil, ks, &eIdDh)
+var s4urJ = s(&i4urJ, &m4urJ, nil, kT, &e4urJ)
+var sv4gZ = f("exportArn", &ibuzh, nil, nil, ks, &ev4gZ)
+var s8bWp = f("clientToken", &ieXvk, nil, nil, ks, &e8bWp)
+var s3uja = f("exportStatus", &i4HPT, &m4HPT, nil, ke, &e3uja)
+var sprcU = f("domainName", &ivlIr, nil, nil, ks, &eprcU)
+var sYDAz = f("requestedAt", &ilP0i, nil, nil, kt, &eYDAz)
+var sZpnU = f("s3Bucket", &ioY9E, nil, nil, ks, &eZpnU)
+var soMyJ = f("s3KeyPrefix", &iM5VI, nil, nil, ks, &eoMyJ)
+var sYHdJ = f("s3SseAlgorithm", &iU980, &mU980, nil, ke, &eYHdJ)
+var sRRvJ = f("s3SseKmsKeyId", &ivB3j, nil, nil, ks, &eRRvJ)
+var sqQtv = f("s3BucketOwner", &i4vtH, nil, nil, ks, &eqQtv)
+var sAyfK = f("failureCode", &iMrN8, nil, nil, ks, &eAyfK)
+var sUdDy = f("failureMessage", &iIRgW, nil, nil, ks, &eUdDy)
+var svlFj = f("exportManifest", &iRryM, nil, nil, ks, &evlFj)
+var sPeXW = f("itemsCount", &i9faC, nil, nil, kl, &ePeXW)
+var sGGeP = f("exportDataCutoffTime", &iMbrQ, nil, nil, kt, &eGGeP)
+var s560t = s(&i560t, &m560t, nil, kT, &e560t)
+var sBp3t = f("domainName", &ivlIr, nil, nil, ks, &eBp3t)
+var sFvFH = f("maxResults", &iXYwW, nil, nil, ki, &eFvFH)
+var sZ6fp = f("nextToken", &iEW8R, nil, nil, ks, &eZ6fp)
+var skVYl = s(&ikVYl, &mkVYl, nil, kT, &ekVYl)
+var s5ADN = f("exportSummaries", &iJNJL, &mJNJL, nil, kL, &e5ADN)
+var sR7og = f("nextToken", &iEW8R, nil, nil, ks, &eR7og)
+var sVs1Y = s(&iVs1Y, &mVs1Y, nil, kT, &eVs1Y)
+var sZuA3 = f("clientToken", &ieXvk, nil, nil, ks, &eZuA3)
+var sqm0w = f("domainName", &ivlIr, nil, nil, ks, &eqm0w)
+var sPEGj = f("s3Bucket", &ioY9E, nil, nil, ks, &ePEGj)
+var szxTV = f("s3KeyPrefix", &iM5VI, nil, nil, ks, &ezxTV)
+var sVgL2 = f("s3SseAlgorithm", &iU980, &mU980, nil, ke, &eVgL2)
+var shIRi = f("s3SseKmsKeyId", &ivB3j, nil, nil, ks, &ehIRi)
+var sDje5 = f("s3BucketOwner", &i4vtH, nil, nil, ks, &eDje5)
+var skSWJ = s(&ikSWJ, &mkSWJ, nil, kT, &ekSWJ)
+var sdhxr = f("clientToken", &ieXvk, nil, nil, ks, &edhxr)
+var sePNS = f("exportArn", &ibuzh, nil, nil, ks, &eePNS)
+var s5m5E = f("requestedAt", &ilP0i, nil, nil, kt, &e5m5E)
 
-var GetExport = &sGetExport
+var GetExport = &snGEw
 
-var ListExports = &sListExports
+var ListExports = &sAKCp
 
-var StartDomainExport = &sStartDomainExport
+var StartDomainExport = &sAPfa
 
-var _SimpleDBv2 = &s_SimpleDBv2
+var _SimpleDBv2 = &s3KcW
 
-var _AwsAccountId = &s_AwsAccountId
+var _AwsAccountId = &s4vtH
 
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
 
-var _DomainName = &s_DomainName
+var _DomainName = &svlIr
 
-var _ExportArn = &s_ExportArn
+var _ExportArn = &sbuzh
 
-var _ExportDataCutoffTime = &s_ExportDataCutoffTime
+var _ExportDataCutoffTime = &sMbrQ
 
-var _ExportManifestSummary = &s_ExportManifestSummary
+var _ExportManifestSummary = &sRryM
 
-var ExportStatus = &sExportStatus
-var ExportStatus_PENDING = &sExportStatus_PENDING
-var ExportStatus_IN_PROGRESS = &sExportStatus_IN_PROGRESS
-var ExportStatus_SUCCEEDED = &sExportStatus_SUCCEEDED
-var ExportStatus_FAILED = &sExportStatus_FAILED
+var ExportStatus = &s4HPT
+var ExportStatus_PENDING = &sqIeV
+var ExportStatus_IN_PROGRESS = &sjtxQ
+var ExportStatus_SUCCEEDED = &sAKz1
+var ExportStatus_FAILED = &svrFN
 
-var _ExportSummaries = &s_ExportSummaries
-var _ExportSummaries_member = &s_ExportSummaries_member
+var _ExportSummaries = &sJNJL
+var _ExportSummaries_member = &sPlQH
 
-var ExportSummary = &sExportSummary
-var ExportSummary_exportArn = &sExportSummary_exportArn
-var ExportSummary_exportStatus = &sExportSummary_exportStatus
-var ExportSummary_requestedAt = &sExportSummary_requestedAt
-var ExportSummary_domainName = &sExportSummary_domainName
+var ExportSummary = &s9aKY
+var ExportSummary_exportArn = &scEVG
+var ExportSummary_exportStatus = &sT5RC
+var ExportSummary_requestedAt = &svkl6
+var ExportSummary_domainName = &shiQ3
 
-var _FailureCode = &s_FailureCode
+var _FailureCode = &sMrN8
 
-var _FailureMessage = &s_FailureMessage
+var _FailureMessage = &sIRgW
 
-var _IdempotencyToken = &s_IdempotencyToken
+var _IdempotencyToken = &seXvk
 
-var InvalidNextTokenException = &sInvalidNextTokenException
-var InvalidNextTokenException_message = &sInvalidNextTokenException_message
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_message = &slbzb
 
-var InvalidParameterCombinationException = &sInvalidParameterCombinationException
-var InvalidParameterCombinationException_message = &sInvalidParameterCombinationException_message
+var InvalidParameterCombinationException = &skXOq
+var InvalidParameterCombinationException_message = &sELPa
 
-var InvalidParameterValueException = &sInvalidParameterValueException
-var InvalidParameterValueException_message = &sInvalidParameterValueException_message
+var InvalidParameterValueException = &sKsSt
+var InvalidParameterValueException_message = &sbwJ7
 
-var _ItemsCount = &s_ItemsCount
+var _ItemsCount = &s9faC
 
-var _MaxResults = &s_MaxResults
+var _MaxResults = &sXYwW
 
-var _NextToken = &s_NextToken
+var _NextToken = &sEW8R
 
-var NoSuchDomainException = &sNoSuchDomainException
-var NoSuchDomainException_message = &sNoSuchDomainException_message
+var NoSuchDomainException = &sQJyx
+var NoSuchDomainException_message = &sZbZI
 
-var NoSuchExportException = &sNoSuchExportException
-var NoSuchExportException_message = &sNoSuchExportException_message
+var NoSuchExportException = &sCpXZ
+var NoSuchExportException_message = &sNrPN
 
-var NumberExportsLimitExceeded = &sNumberExportsLimitExceeded
-var NumberExportsLimitExceeded_message = &sNumberExportsLimitExceeded_message
+var NumberExportsLimitExceeded = &ssfb4
+var NumberExportsLimitExceeded_message = &sMk1z
 
-var _RequestedAt = &s_RequestedAt
+var _RequestedAt = &slP0i
 
-var _S3BucketName = &s_S3BucketName
+var _S3BucketName = &soY9E
 
-var _S3KeyPrefix = &s_S3KeyPrefix
+var _S3KeyPrefix = &sM5VI
 
-var S3SseAlgorithm = &sS3SseAlgorithm
-var S3SseAlgorithm_AES256 = &sS3SseAlgorithm_AES256
-var S3SseAlgorithm_KMS = &sS3SseAlgorithm_KMS
+var S3SseAlgorithm = &sU980
+var S3SseAlgorithm_AES256 = &sqNlx
+var S3SseAlgorithm_KMS = &saZ1c
 
-var _S3SseKmsKeyId = &s_S3SseKmsKeyId
+var _S3SseKmsKeyId = &svB3j
 
-var GetExportRequest = &sGetExportRequest
-var GetExportRequest_exportArn = &sGetExportRequest_exportArn
+var GetExportRequest = &sPfyH
+var GetExportRequest_exportArn = &sIdDh
 
-var GetExportResponse = &sGetExportResponse
-var GetExportResponse_exportArn = &sGetExportResponse_exportArn
-var GetExportResponse_clientToken = &sGetExportResponse_clientToken
-var GetExportResponse_exportStatus = &sGetExportResponse_exportStatus
-var GetExportResponse_domainName = &sGetExportResponse_domainName
-var GetExportResponse_requestedAt = &sGetExportResponse_requestedAt
-var GetExportResponse_s3Bucket = &sGetExportResponse_s3Bucket
-var GetExportResponse_s3KeyPrefix = &sGetExportResponse_s3KeyPrefix
-var GetExportResponse_s3SseAlgorithm = &sGetExportResponse_s3SseAlgorithm
-var GetExportResponse_s3SseKmsKeyId = &sGetExportResponse_s3SseKmsKeyId
-var GetExportResponse_s3BucketOwner = &sGetExportResponse_s3BucketOwner
-var GetExportResponse_failureCode = &sGetExportResponse_failureCode
-var GetExportResponse_failureMessage = &sGetExportResponse_failureMessage
-var GetExportResponse_exportManifest = &sGetExportResponse_exportManifest
-var GetExportResponse_itemsCount = &sGetExportResponse_itemsCount
-var GetExportResponse_exportDataCutoffTime = &sGetExportResponse_exportDataCutoffTime
+var GetExportResponse = &s4urJ
+var GetExportResponse_exportArn = &sv4gZ
+var GetExportResponse_clientToken = &s8bWp
+var GetExportResponse_exportStatus = &s3uja
+var GetExportResponse_domainName = &sprcU
+var GetExportResponse_requestedAt = &sYDAz
+var GetExportResponse_s3Bucket = &sZpnU
+var GetExportResponse_s3KeyPrefix = &soMyJ
+var GetExportResponse_s3SseAlgorithm = &sYHdJ
+var GetExportResponse_s3SseKmsKeyId = &sRRvJ
+var GetExportResponse_s3BucketOwner = &sqQtv
+var GetExportResponse_failureCode = &sAyfK
+var GetExportResponse_failureMessage = &sUdDy
+var GetExportResponse_exportManifest = &svlFj
+var GetExportResponse_itemsCount = &sPeXW
+var GetExportResponse_exportDataCutoffTime = &sGGeP
 
-var ListExportsRequest = &sListExportsRequest
-var ListExportsRequest_domainName = &sListExportsRequest_domainName
-var ListExportsRequest_maxResults = &sListExportsRequest_maxResults
-var ListExportsRequest_nextToken = &sListExportsRequest_nextToken
+var ListExportsRequest = &s560t
+var ListExportsRequest_domainName = &sBp3t
+var ListExportsRequest_maxResults = &sFvFH
+var ListExportsRequest_nextToken = &sZ6fp
 
-var ListExportsResponse = &sListExportsResponse
-var ListExportsResponse_exportSummaries = &sListExportsResponse_exportSummaries
-var ListExportsResponse_nextToken = &sListExportsResponse_nextToken
+var ListExportsResponse = &skVYl
+var ListExportsResponse_exportSummaries = &s5ADN
+var ListExportsResponse_nextToken = &sR7og
 
-var StartDomainExportRequest = &sStartDomainExportRequest
-var StartDomainExportRequest_clientToken = &sStartDomainExportRequest_clientToken
-var StartDomainExportRequest_domainName = &sStartDomainExportRequest_domainName
-var StartDomainExportRequest_s3Bucket = &sStartDomainExportRequest_s3Bucket
-var StartDomainExportRequest_s3KeyPrefix = &sStartDomainExportRequest_s3KeyPrefix
-var StartDomainExportRequest_s3SseAlgorithm = &sStartDomainExportRequest_s3SseAlgorithm
-var StartDomainExportRequest_s3SseKmsKeyId = &sStartDomainExportRequest_s3SseKmsKeyId
-var StartDomainExportRequest_s3BucketOwner = &sStartDomainExportRequest_s3BucketOwner
+var StartDomainExportRequest = &sVs1Y
+var StartDomainExportRequest_clientToken = &sZuA3
+var StartDomainExportRequest_domainName = &sqm0w
+var StartDomainExportRequest_s3Bucket = &sPEGj
+var StartDomainExportRequest_s3KeyPrefix = &szxTV
+var StartDomainExportRequest_s3SseAlgorithm = &sVgL2
+var StartDomainExportRequest_s3SseKmsKeyId = &shIRi
+var StartDomainExportRequest_s3BucketOwner = &sDje5
 
-var StartDomainExportResponse = &sStartDomainExportResponse
-var StartDomainExportResponse_clientToken = &sStartDomainExportResponse_clientToken
-var StartDomainExportResponse_exportArn = &sStartDomainExportResponse_exportArn
-var StartDomainExportResponse_requestedAt = &sStartDomainExportResponse_requestedAt
+var StartDomainExportResponse = &skSWJ
+var StartDomainExportResponse_clientToken = &sdhxr
+var StartDomainExportResponse_exportArn = &sePNS
+var StartDomainExportResponse_requestedAt = &s5m5E
 
-var SimpleDBv2 = &smithy.ServiceSchema{Schema: &s_SimpleDBv2, Version: "2025-09-26"}
+var SimpleDBv2 = &smithy.ServiceSchema{Schema: &s3KcW, Version: "2025-09-26"}

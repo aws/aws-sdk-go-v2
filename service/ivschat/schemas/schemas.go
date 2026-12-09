@@ -7,1229 +7,1084 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var (
-	eCreateChatToken                                             smithy.SchemaExtensions
-	eCreateLoggingConfiguration                                  smithy.SchemaExtensions
-	eCreateRoom                                                  smithy.SchemaExtensions
-	eDeleteLoggingConfiguration                                  smithy.SchemaExtensions
-	eDeleteMessage                                               smithy.SchemaExtensions
-	eDeleteRoom                                                  smithy.SchemaExtensions
-	eDisconnectUser                                              smithy.SchemaExtensions
-	eGetLoggingConfiguration                                     smithy.SchemaExtensions
-	eGetRoom                                                     smithy.SchemaExtensions
-	eListLoggingConfigurations                                   smithy.SchemaExtensions
-	eListRooms                                                   smithy.SchemaExtensions
-	eListTagsForResource                                         smithy.SchemaExtensions
-	eSendEvent                                                   smithy.SchemaExtensions
-	eTagResource                                                 smithy.SchemaExtensions
-	eUntagResource                                               smithy.SchemaExtensions
-	eUpdateLoggingConfiguration                                  smithy.SchemaExtensions
-	eUpdateRoom                                                  smithy.SchemaExtensions
-	e_AmazonInteractiveVideoServiceChat                          smithy.SchemaExtensions
-	eAccessDeniedException                                       smithy.SchemaExtensions
-	eAccessDeniedException_message                               smithy.SchemaExtensions
-	e_BucketName                                                 smithy.SchemaExtensions
-	e_ChatToken                                                  smithy.SchemaExtensions
-	e_ChatTokenAttributes                                        smithy.SchemaExtensions
-	e_ChatTokenAttributes_key                                    smithy.SchemaExtensions
-	e_ChatTokenAttributes_value                                  smithy.SchemaExtensions
-	e_ChatTokenCapabilities                                      smithy.SchemaExtensions
-	e_ChatTokenCapabilities_member                               smithy.SchemaExtensions
-	e_ChatTokenCapability                                        smithy.SchemaExtensions
-	eCloudWatchLogsDestinationConfiguration                      smithy.SchemaExtensions
-	eCloudWatchLogsDestinationConfiguration_logGroupName         smithy.SchemaExtensions
-	eConflictException                                           smithy.SchemaExtensions
-	eConflictException_message                                   smithy.SchemaExtensions
-	eConflictException_resourceId                                smithy.SchemaExtensions
-	eConflictException_resourceType                              smithy.SchemaExtensions
-	e_CreateLoggingConfigurationState                            smithy.SchemaExtensions
-	e_DeliveryStreamName                                         smithy.SchemaExtensions
-	eDestinationConfiguration                                    smithy.SchemaExtensions
-	eDestinationConfiguration_s3                                 smithy.SchemaExtensions
-	eDestinationConfiguration_cloudWatchLogs                     smithy.SchemaExtensions
-	eDestinationConfiguration_firehose                           smithy.SchemaExtensions
-	e_ErrorMessage                                               smithy.SchemaExtensions
-	e_EventAttributes                                            smithy.SchemaExtensions
-	e_EventAttributes_key                                        smithy.SchemaExtensions
-	e_EventAttributes_value                                      smithy.SchemaExtensions
-	e_EventName                                                  smithy.SchemaExtensions
-	e_FallbackResult                                             smithy.SchemaExtensions
-	e_FieldName                                                  smithy.SchemaExtensions
-	eFirehoseDestinationConfiguration                            smithy.SchemaExtensions
-	eFirehoseDestinationConfiguration_deliveryStreamName         smithy.SchemaExtensions
-	e_ID                                                         smithy.SchemaExtensions
-	eInternalServerException                                     smithy.SchemaExtensions
-	eInternalServerException_message                             smithy.SchemaExtensions
-	e_LambdaArn                                                  smithy.SchemaExtensions
-	e_Limit                                                      smithy.SchemaExtensions
-	e_LoggingConfigurationArn                                    smithy.SchemaExtensions
-	e_LoggingConfigurationID                                     smithy.SchemaExtensions
-	e_LoggingConfigurationIdentifier                             smithy.SchemaExtensions
-	e_LoggingConfigurationIdentifierList                         smithy.SchemaExtensions
-	e_LoggingConfigurationIdentifierList_member                  smithy.SchemaExtensions
-	e_LoggingConfigurationList                                   smithy.SchemaExtensions
-	e_LoggingConfigurationList_member                            smithy.SchemaExtensions
-	e_LoggingConfigurationName                                   smithy.SchemaExtensions
-	e_LoggingConfigurationState                                  smithy.SchemaExtensions
-	eLoggingConfigurationSummary                                 smithy.SchemaExtensions
-	eLoggingConfigurationSummary_arn                             smithy.SchemaExtensions
-	eLoggingConfigurationSummary_id                              smithy.SchemaExtensions
-	eLoggingConfigurationSummary_createTime                      smithy.SchemaExtensions
-	eLoggingConfigurationSummary_updateTime                      smithy.SchemaExtensions
-	eLoggingConfigurationSummary_name                            smithy.SchemaExtensions
-	eLoggingConfigurationSummary_destinationConfiguration        smithy.SchemaExtensions
-	eLoggingConfigurationSummary_state                           smithy.SchemaExtensions
-	eLoggingConfigurationSummary_tags                            smithy.SchemaExtensions
-	e_LogGroupName                                               smithy.SchemaExtensions
-	e_MaxLoggingConfigurationResults                             smithy.SchemaExtensions
-	e_MaxRoomResults                                             smithy.SchemaExtensions
-	e_MessageID                                                  smithy.SchemaExtensions
-	eMessageReviewHandler                                        smithy.SchemaExtensions
-	eMessageReviewHandler_uri                                    smithy.SchemaExtensions
-	eMessageReviewHandler_fallbackResult                         smithy.SchemaExtensions
-	e_PaginationToken                                            smithy.SchemaExtensions
-	ePendingVerification                                         smithy.SchemaExtensions
-	ePendingVerification_message                                 smithy.SchemaExtensions
-	e_Reason                                                     smithy.SchemaExtensions
-	e_ResourceArn                                                smithy.SchemaExtensions
-	e_ResourceId                                                 smithy.SchemaExtensions
-	eResourceNotFoundException                                   smithy.SchemaExtensions
-	eResourceNotFoundException_message                           smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                        smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                      smithy.SchemaExtensions
-	e_ResourceType                                               smithy.SchemaExtensions
-	e_RoomArn                                                    smithy.SchemaExtensions
-	e_RoomID                                                     smithy.SchemaExtensions
-	e_RoomIdentifier                                             smithy.SchemaExtensions
-	e_RoomList                                                   smithy.SchemaExtensions
-	e_RoomList_member                                            smithy.SchemaExtensions
-	e_RoomMaxMessageLength                                       smithy.SchemaExtensions
-	e_RoomMaxMessageRatePerSecond                                smithy.SchemaExtensions
-	e_RoomName                                                   smithy.SchemaExtensions
-	eRoomSummary                                                 smithy.SchemaExtensions
-	eRoomSummary_arn                                             smithy.SchemaExtensions
-	eRoomSummary_id                                              smithy.SchemaExtensions
-	eRoomSummary_name                                            smithy.SchemaExtensions
-	eRoomSummary_messageReviewHandler                            smithy.SchemaExtensions
-	eRoomSummary_createTime                                      smithy.SchemaExtensions
-	eRoomSummary_updateTime                                      smithy.SchemaExtensions
-	eRoomSummary_tags                                            smithy.SchemaExtensions
-	eRoomSummary_loggingConfigurationIdentifiers                 smithy.SchemaExtensions
-	eS3DestinationConfiguration                                  smithy.SchemaExtensions
-	eS3DestinationConfiguration_bucketName                       smithy.SchemaExtensions
-	eServiceQuotaExceededException                               smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                       smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceId                    smithy.SchemaExtensions
-	eServiceQuotaExceededException_resourceType                  smithy.SchemaExtensions
-	eServiceQuotaExceededException_limit                         smithy.SchemaExtensions
-	e_SessionDurationInMinutes                                   smithy.SchemaExtensions
-	e_String                                                     smithy.SchemaExtensions
-	e_TagKey                                                     smithy.SchemaExtensions
-	e_TagKeyList                                                 smithy.SchemaExtensions
-	e_TagKeyList_member                                          smithy.SchemaExtensions
-	e_Tags                                                       smithy.SchemaExtensions
-	e_Tags_key                                                   smithy.SchemaExtensions
-	e_Tags_value                                                 smithy.SchemaExtensions
-	e_TagValue                                                   smithy.SchemaExtensions
-	eThrottlingException                                         smithy.SchemaExtensions
-	eThrottlingException_message                                 smithy.SchemaExtensions
-	eThrottlingException_resourceId                              smithy.SchemaExtensions
-	eThrottlingException_resourceType                            smithy.SchemaExtensions
-	eThrottlingException_limit                                   smithy.SchemaExtensions
-	e_Time                                                       smithy.SchemaExtensions
-	e_UpdateLoggingConfigurationState                            smithy.SchemaExtensions
-	e_UserID                                                     smithy.SchemaExtensions
-	eValidationException                                         smithy.SchemaExtensions
-	eValidationException_message                                 smithy.SchemaExtensions
-	eValidationException_reason                                  smithy.SchemaExtensions
-	eValidationException_fieldList                               smithy.SchemaExtensions
-	eValidationExceptionField                                    smithy.SchemaExtensions
-	eValidationExceptionField_name                               smithy.SchemaExtensions
-	eValidationExceptionField_message                            smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                               smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                        smithy.SchemaExtensions
-	e_ValidationExceptionReason                                  smithy.SchemaExtensions
-	eCreateChatTokenRequest                                      smithy.SchemaExtensions
-	eCreateChatTokenRequest_roomIdentifier                       smithy.SchemaExtensions
-	eCreateChatTokenRequest_userId                               smithy.SchemaExtensions
-	eCreateChatTokenRequest_capabilities                         smithy.SchemaExtensions
-	eCreateChatTokenRequest_sessionDurationInMinutes             smithy.SchemaExtensions
-	eCreateChatTokenRequest_attributes                           smithy.SchemaExtensions
-	eCreateChatTokenResponse                                     smithy.SchemaExtensions
-	eCreateChatTokenResponse_token                               smithy.SchemaExtensions
-	eCreateChatTokenResponse_tokenExpirationTime                 smithy.SchemaExtensions
-	eCreateChatTokenResponse_sessionExpirationTime               smithy.SchemaExtensions
-	eCreateLoggingConfigurationRequest                           smithy.SchemaExtensions
-	eCreateLoggingConfigurationRequest_name                      smithy.SchemaExtensions
-	eCreateLoggingConfigurationRequest_destinationConfiguration  smithy.SchemaExtensions
-	eCreateLoggingConfigurationRequest_tags                      smithy.SchemaExtensions
-	eCreateLoggingConfigurationResponse                          smithy.SchemaExtensions
-	eCreateLoggingConfigurationResponse_arn                      smithy.SchemaExtensions
-	eCreateLoggingConfigurationResponse_id                       smithy.SchemaExtensions
-	eCreateLoggingConfigurationResponse_createTime               smithy.SchemaExtensions
-	eCreateLoggingConfigurationResponse_updateTime               smithy.SchemaExtensions
-	eCreateLoggingConfigurationResponse_name                     smithy.SchemaExtensions
-	eCreateLoggingConfigurationResponse_destinationConfiguration smithy.SchemaExtensions
-	eCreateLoggingConfigurationResponse_state                    smithy.SchemaExtensions
-	eCreateLoggingConfigurationResponse_tags                     smithy.SchemaExtensions
-	eCreateRoomRequest                                           smithy.SchemaExtensions
-	eCreateRoomRequest_name                                      smithy.SchemaExtensions
-	eCreateRoomRequest_maximumMessageRatePerSecond               smithy.SchemaExtensions
-	eCreateRoomRequest_maximumMessageLength                      smithy.SchemaExtensions
-	eCreateRoomRequest_messageReviewHandler                      smithy.SchemaExtensions
-	eCreateRoomRequest_tags                                      smithy.SchemaExtensions
-	eCreateRoomRequest_loggingConfigurationIdentifiers           smithy.SchemaExtensions
-	eCreateRoomResponse                                          smithy.SchemaExtensions
-	eCreateRoomResponse_arn                                      smithy.SchemaExtensions
-	eCreateRoomResponse_id                                       smithy.SchemaExtensions
-	eCreateRoomResponse_name                                     smithy.SchemaExtensions
-	eCreateRoomResponse_createTime                               smithy.SchemaExtensions
-	eCreateRoomResponse_updateTime                               smithy.SchemaExtensions
-	eCreateRoomResponse_maximumMessageRatePerSecond              smithy.SchemaExtensions
-	eCreateRoomResponse_maximumMessageLength                     smithy.SchemaExtensions
-	eCreateRoomResponse_messageReviewHandler                     smithy.SchemaExtensions
-	eCreateRoomResponse_tags                                     smithy.SchemaExtensions
-	eCreateRoomResponse_loggingConfigurationIdentifiers          smithy.SchemaExtensions
-	eDeleteLoggingConfigurationRequest                           smithy.SchemaExtensions
-	eDeleteLoggingConfigurationRequest_identifier                smithy.SchemaExtensions
-	eDeleteMessageRequest                                        smithy.SchemaExtensions
-	eDeleteMessageRequest_roomIdentifier                         smithy.SchemaExtensions
-	eDeleteMessageRequest_id                                     smithy.SchemaExtensions
-	eDeleteMessageRequest_reason                                 smithy.SchemaExtensions
-	eDeleteMessageResponse                                       smithy.SchemaExtensions
-	eDeleteMessageResponse_id                                    smithy.SchemaExtensions
-	eDeleteRoomRequest                                           smithy.SchemaExtensions
-	eDeleteRoomRequest_identifier                                smithy.SchemaExtensions
-	eDisconnectUserRequest                                       smithy.SchemaExtensions
-	eDisconnectUserRequest_roomIdentifier                        smithy.SchemaExtensions
-	eDisconnectUserRequest_userId                                smithy.SchemaExtensions
-	eDisconnectUserRequest_reason                                smithy.SchemaExtensions
-	eDisconnectUserResponse                                      smithy.SchemaExtensions
-	eGetLoggingConfigurationRequest                              smithy.SchemaExtensions
-	eGetLoggingConfigurationRequest_identifier                   smithy.SchemaExtensions
-	eGetLoggingConfigurationResponse                             smithy.SchemaExtensions
-	eGetLoggingConfigurationResponse_arn                         smithy.SchemaExtensions
-	eGetLoggingConfigurationResponse_id                          smithy.SchemaExtensions
-	eGetLoggingConfigurationResponse_createTime                  smithy.SchemaExtensions
-	eGetLoggingConfigurationResponse_updateTime                  smithy.SchemaExtensions
-	eGetLoggingConfigurationResponse_name                        smithy.SchemaExtensions
-	eGetLoggingConfigurationResponse_destinationConfiguration    smithy.SchemaExtensions
-	eGetLoggingConfigurationResponse_state                       smithy.SchemaExtensions
-	eGetLoggingConfigurationResponse_tags                        smithy.SchemaExtensions
-	eGetRoomRequest                                              smithy.SchemaExtensions
-	eGetRoomRequest_identifier                                   smithy.SchemaExtensions
-	eGetRoomResponse                                             smithy.SchemaExtensions
-	eGetRoomResponse_arn                                         smithy.SchemaExtensions
-	eGetRoomResponse_id                                          smithy.SchemaExtensions
-	eGetRoomResponse_name                                        smithy.SchemaExtensions
-	eGetRoomResponse_createTime                                  smithy.SchemaExtensions
-	eGetRoomResponse_updateTime                                  smithy.SchemaExtensions
-	eGetRoomResponse_maximumMessageRatePerSecond                 smithy.SchemaExtensions
-	eGetRoomResponse_maximumMessageLength                        smithy.SchemaExtensions
-	eGetRoomResponse_messageReviewHandler                        smithy.SchemaExtensions
-	eGetRoomResponse_tags                                        smithy.SchemaExtensions
-	eGetRoomResponse_loggingConfigurationIdentifiers             smithy.SchemaExtensions
-	eListLoggingConfigurationsRequest                            smithy.SchemaExtensions
-	eListLoggingConfigurationsRequest_nextToken                  smithy.SchemaExtensions
-	eListLoggingConfigurationsRequest_maxResults                 smithy.SchemaExtensions
-	eListLoggingConfigurationsResponse                           smithy.SchemaExtensions
-	eListLoggingConfigurationsResponse_loggingConfigurations     smithy.SchemaExtensions
-	eListLoggingConfigurationsResponse_nextToken                 smithy.SchemaExtensions
-	eListRoomsRequest                                            smithy.SchemaExtensions
-	eListRoomsRequest_name                                       smithy.SchemaExtensions
-	eListRoomsRequest_nextToken                                  smithy.SchemaExtensions
-	eListRoomsRequest_maxResults                                 smithy.SchemaExtensions
-	eListRoomsRequest_messageReviewHandlerUri                    smithy.SchemaExtensions
-	eListRoomsRequest_loggingConfigurationIdentifier             smithy.SchemaExtensions
-	eListRoomsResponse                                           smithy.SchemaExtensions
-	eListRoomsResponse_rooms                                     smithy.SchemaExtensions
-	eListRoomsResponse_nextToken                                 smithy.SchemaExtensions
-	eListTagsForResourceRequest                                  smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                      smithy.SchemaExtensions
-	eListTagsForResourceResponse                                 smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                            smithy.SchemaExtensions
-	eSendEventRequest                                            smithy.SchemaExtensions
-	eSendEventRequest_roomIdentifier                             smithy.SchemaExtensions
-	eSendEventRequest_eventName                                  smithy.SchemaExtensions
-	eSendEventRequest_attributes                                 smithy.SchemaExtensions
-	eSendEventResponse                                           smithy.SchemaExtensions
-	eSendEventResponse_id                                        smithy.SchemaExtensions
-	eTagResourceRequest                                          smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                              smithy.SchemaExtensions
-	eTagResourceRequest_tags                                     smithy.SchemaExtensions
-	eTagResourceResponse                                         smithy.SchemaExtensions
-	eUntagResourceRequest                                        smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                            smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                smithy.SchemaExtensions
-	eUntagResourceResponse                                       smithy.SchemaExtensions
-	eUpdateLoggingConfigurationRequest                           smithy.SchemaExtensions
-	eUpdateLoggingConfigurationRequest_identifier                smithy.SchemaExtensions
-	eUpdateLoggingConfigurationRequest_name                      smithy.SchemaExtensions
-	eUpdateLoggingConfigurationRequest_destinationConfiguration  smithy.SchemaExtensions
-	eUpdateLoggingConfigurationResponse                          smithy.SchemaExtensions
-	eUpdateLoggingConfigurationResponse_arn                      smithy.SchemaExtensions
-	eUpdateLoggingConfigurationResponse_id                       smithy.SchemaExtensions
-	eUpdateLoggingConfigurationResponse_createTime               smithy.SchemaExtensions
-	eUpdateLoggingConfigurationResponse_updateTime               smithy.SchemaExtensions
-	eUpdateLoggingConfigurationResponse_name                     smithy.SchemaExtensions
-	eUpdateLoggingConfigurationResponse_destinationConfiguration smithy.SchemaExtensions
-	eUpdateLoggingConfigurationResponse_state                    smithy.SchemaExtensions
-	eUpdateLoggingConfigurationResponse_tags                     smithy.SchemaExtensions
-	eUpdateRoomRequest                                           smithy.SchemaExtensions
-	eUpdateRoomRequest_identifier                                smithy.SchemaExtensions
-	eUpdateRoomRequest_name                                      smithy.SchemaExtensions
-	eUpdateRoomRequest_maximumMessageRatePerSecond               smithy.SchemaExtensions
-	eUpdateRoomRequest_maximumMessageLength                      smithy.SchemaExtensions
-	eUpdateRoomRequest_messageReviewHandler                      smithy.SchemaExtensions
-	eUpdateRoomRequest_loggingConfigurationIdentifiers           smithy.SchemaExtensions
-	eUpdateRoomResponse                                          smithy.SchemaExtensions
-	eUpdateRoomResponse_arn                                      smithy.SchemaExtensions
-	eUpdateRoomResponse_id                                       smithy.SchemaExtensions
-	eUpdateRoomResponse_name                                     smithy.SchemaExtensions
-	eUpdateRoomResponse_createTime                               smithy.SchemaExtensions
-	eUpdateRoomResponse_updateTime                               smithy.SchemaExtensions
-	eUpdateRoomResponse_maximumMessageRatePerSecond              smithy.SchemaExtensions
-	eUpdateRoomResponse_maximumMessageLength                     smithy.SchemaExtensions
-	eUpdateRoomResponse_messageReviewHandler                     smithy.SchemaExtensions
-	eUpdateRoomResponse_tags                                     smithy.SchemaExtensions
-	eUpdateRoomResponse_loggingConfigurationIdentifiers          smithy.SchemaExtensions
+const ns = "com.amazonaws.ivschat"
+
+const (
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
 )
 
-var (
-	iCreateChatToken                        = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "CreateChatToken"}
-	iCreateLoggingConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "CreateLoggingConfiguration"}
-	iCreateRoom                             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "CreateRoom"}
-	iDeleteLoggingConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "DeleteLoggingConfiguration"}
-	iDeleteMessage                          = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "DeleteMessage"}
-	iDeleteRoom                             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "DeleteRoom"}
-	iDisconnectUser                         = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "DisconnectUser"}
-	iGetLoggingConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "GetLoggingConfiguration"}
-	iGetRoom                                = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "GetRoom"}
-	iListLoggingConfigurations              = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ListLoggingConfigurations"}
-	iListRooms                              = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ListRooms"}
-	iListTagsForResource                    = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ListTagsForResource"}
-	iSendEvent                              = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "SendEvent"}
-	iTagResource                            = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "TagResource"}
-	iUntagResource                          = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "UntagResource"}
-	iUpdateLoggingConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "UpdateLoggingConfiguration"}
-	iUpdateRoom                             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "UpdateRoom"}
-	i_AmazonInteractiveVideoServiceChat     = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "AmazonInteractiveVideoServiceChat"}
-	iAccessDeniedException                  = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "AccessDeniedException"}
-	i_BucketName                            = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "BucketName"}
-	i_ChatToken                             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ChatToken"}
-	i_ChatTokenAttributes                   = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ChatTokenAttributes"}
-	i_ChatTokenCapabilities                 = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ChatTokenCapabilities"}
-	i_ChatTokenCapability                   = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ChatTokenCapability"}
-	iCloudWatchLogsDestinationConfiguration = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "CloudWatchLogsDestinationConfiguration"}
-	iConflictException                      = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ConflictException"}
-	i_CreateLoggingConfigurationState       = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "CreateLoggingConfigurationState"}
-	i_DeliveryStreamName                    = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "DeliveryStreamName"}
-	iDestinationConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "DestinationConfiguration"}
-	i_ErrorMessage                          = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ErrorMessage"}
-	i_EventAttributes                       = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "EventAttributes"}
-	i_EventName                             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "EventName"}
-	i_FallbackResult                        = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "FallbackResult"}
-	i_FieldName                             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "FieldName"}
-	iFirehoseDestinationConfiguration       = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "FirehoseDestinationConfiguration"}
-	i_ID                                    = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ID"}
-	iInternalServerException                = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "InternalServerException"}
-	i_LambdaArn                             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "LambdaArn"}
-	i_Limit                                 = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "Limit"}
-	i_LoggingConfigurationArn               = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "LoggingConfigurationArn"}
-	i_LoggingConfigurationID                = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "LoggingConfigurationID"}
-	i_LoggingConfigurationIdentifier        = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "LoggingConfigurationIdentifier"}
-	i_LoggingConfigurationIdentifierList    = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "LoggingConfigurationIdentifierList"}
-	i_LoggingConfigurationList              = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "LoggingConfigurationList"}
-	i_LoggingConfigurationName              = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "LoggingConfigurationName"}
-	i_LoggingConfigurationState             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "LoggingConfigurationState"}
-	iLoggingConfigurationSummary            = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "LoggingConfigurationSummary"}
-	i_LogGroupName                          = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "LogGroupName"}
-	i_MaxLoggingConfigurationResults        = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "MaxLoggingConfigurationResults"}
-	i_MaxRoomResults                        = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "MaxRoomResults"}
-	i_MessageID                             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "MessageID"}
-	iMessageReviewHandler                   = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "MessageReviewHandler"}
-	i_PaginationToken                       = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "PaginationToken"}
-	iPendingVerification                    = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "PendingVerification"}
-	i_Reason                                = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "Reason"}
-	i_ResourceArn                           = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ResourceArn"}
-	i_ResourceId                            = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ResourceId"}
-	iResourceNotFoundException              = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ResourceNotFoundException"}
-	i_ResourceType                          = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ResourceType"}
-	i_RoomArn                               = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "RoomArn"}
-	i_RoomID                                = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "RoomID"}
-	i_RoomIdentifier                        = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "RoomIdentifier"}
-	i_RoomList                              = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "RoomList"}
-	i_RoomMaxMessageLength                  = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "RoomMaxMessageLength"}
-	i_RoomMaxMessageRatePerSecond           = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "RoomMaxMessageRatePerSecond"}
-	i_RoomName                              = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "RoomName"}
-	iRoomSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "RoomSummary"}
-	iS3DestinationConfiguration             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "S3DestinationConfiguration"}
-	iServiceQuotaExceededException          = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ServiceQuotaExceededException"}
-	i_SessionDurationInMinutes              = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "SessionDurationInMinutes"}
-	i_String                                = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "String"}
-	i_TagKey                                = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "TagKey"}
-	i_TagKeyList                            = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "TagKeyList"}
-	i_Tags                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "Tags"}
-	i_TagValue                              = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "TagValue"}
-	iThrottlingException                    = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ThrottlingException"}
-	i_Time                                  = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "Time"}
-	i_UpdateLoggingConfigurationState       = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "UpdateLoggingConfigurationState"}
-	i_UserID                                = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "UserID"}
-	iValidationException                    = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ValidationException"}
-	iValidationExceptionField               = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ValidationExceptionField"}
-	i_ValidationExceptionFieldList          = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ValidationExceptionFieldList"}
-	i_ValidationExceptionReason             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ValidationExceptionReason"}
-	iCreateChatTokenRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "CreateChatTokenRequest"}
-	iCreateChatTokenResponse                = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "CreateChatTokenResponse"}
-	iCreateLoggingConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "CreateLoggingConfigurationRequest"}
-	iCreateLoggingConfigurationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "CreateLoggingConfigurationResponse"}
-	iCreateRoomRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "CreateRoomRequest"}
-	iCreateRoomResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "CreateRoomResponse"}
-	iDeleteLoggingConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "DeleteLoggingConfigurationRequest"}
-	iDeleteMessageRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "DeleteMessageRequest"}
-	iDeleteMessageResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "DeleteMessageResponse"}
-	iDeleteRoomRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "DeleteRoomRequest"}
-	iDisconnectUserRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "DisconnectUserRequest"}
-	iDisconnectUserResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "DisconnectUserResponse"}
-	iGetLoggingConfigurationRequest         = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "GetLoggingConfigurationRequest"}
-	iGetLoggingConfigurationResponse        = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "GetLoggingConfigurationResponse"}
-	iGetRoomRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "GetRoomRequest"}
-	iGetRoomResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "GetRoomResponse"}
-	iListLoggingConfigurationsRequest       = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ListLoggingConfigurationsRequest"}
-	iListLoggingConfigurationsResponse      = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ListLoggingConfigurationsResponse"}
-	iListRoomsRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ListRoomsRequest"}
-	iListRoomsResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ListRoomsResponse"}
-	iListTagsForResourceRequest             = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ListTagsForResourceRequest"}
-	iListTagsForResourceResponse            = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "ListTagsForResourceResponse"}
-	iSendEventRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "SendEventRequest"}
-	iSendEventResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "SendEventResponse"}
-	iTagResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "TagResourceRequest"}
-	iTagResourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "TagResourceResponse"}
-	iUntagResourceRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "UntagResourceRequest"}
-	iUntagResourceResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "UntagResourceResponse"}
-	iUpdateLoggingConfigurationRequest      = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "UpdateLoggingConfigurationRequest"}
-	iUpdateLoggingConfigurationResponse     = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "UpdateLoggingConfigurationResponse"}
-	iUpdateRoomRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "UpdateRoomRequest"}
-	iUpdateRoomResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.ivschat", Name: "UpdateRoomResponse"}
-)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var etd0S,
+	espR3,
+	evbX4,
+	eBulP,
+	eVEAF,
+	exJYe,
+	e0yyC,
+	eQq90,
+	emWoj,
+	eHzXC,
+	eWw3c,
+	eM9Sf,
+	eCs3x,
+	eTF9d,
+	edZFM,
+	eKjjT,
+	edtcu,
+	ekxvx,
+	erhKV, eeVOu,
+	eaVgw,
+	eRmEv,
+	ewHpa, ePSav, eARLa,
+	eZecn, ebyVo,
+	e6hmD,
+	eG0ZJ, eUbHB,
+	erXRE, eXdI4, euFRI, erLQn,
+	ed5y0,
+	e7dbI,
+	ebQK4, eIQ4e, eZBxN, e17Oa,
+	euPT3,
+	eoA1F, eVtt1, eokDf,
+	e4AmB,
+	e9B1s,
+	esd5f,
+	elP7G, e0l2c,
+	eYx3Q,
+	ew1MU, eFXmQ,
+	eFToF,
+	eDCUW,
+	enTPR,
+	eC3up,
+	eJxPa,
+	egi3F, eV964,
+	eHn91, eLupw,
+	eaJFb,
+	e9qKo,
+	eROXE, eD9kf, eVzw9, e1LzP, eWGeC, eNEhq, ezNdk, ellsi, ebFdv,
+	eVpG3,
+	eeVZm,
+	eQLmt,
+	eyOtg,
+	eYGar, eRAE1, ek8TD,
+	eMfLZ,
+	eCioX, eJ5Og,
+	eciLx,
+	eL3Ec,
+	eeUog,
+	evunP, ezfzD, eZmpz, eG52Y,
+	egfo9,
+	eTxO0,
+	eZebG,
+	eVw32,
+	eznSz, e6XRh,
+	e3MSv,
+	ecA6o,
+	epzjy,
+	eq6Qr, eZX3D, eRYqi, epSYJ, eIgZ1, e6kGn, eytd1, eX0Mu, eLZbF,
+	exPup, e0oW6,
+	e0a0b, eqpX5, ee4zS, es6ug, eXKqB,
+	euCGT,
+	eLdlk,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eOkKV, eJb8b, e0yBx, ehKgN, evsm1,
+	elmv1,
+	eAvBd,
+	ef6lb,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eRTRn,
+	eOmyM, efmVF, efUe0, euli4, eWCL0, eOdW5,
+	eUtLC, e3V7J, eQem5, eNSH4,
+	eYsAa, eZRXQ, ewUnr, exT2J,
+	ev47E, ep3Lx, eruVt, eYMHI, eoBpI, eNaq6, ezZez, eqKh8, eNE3t,
+	el56D, eTmyp, eTZqV, efgm4, eje8D, eeVs6, e2lus,
+	er0HG, enWiI, ejjwo, eypHn, eMN8f, ejg34, e5AO5, eBr0t, eoyO8, ekS4R, eilYB,
+	es5s6, efIP0,
+	etg7U, eEVpY, eQnQe, eiqMZ,
+	eUkNE, eoTGo,
+	eq6Pc, egkAP,
+	eXzVF, ekDcr, ejju3, ekVBH,
+	eX6sF,
+	ePQwP, ec96R,
+	eBCJF, exUTb, eWDHD, eaVsm, e6Nst, eCsUO, en15D, epd4R, eI1LR,
+	ezDCa, e9sRI,
+	efYff, eGv4G, eEqRc, eGwxx, eaaKB, eJ31J, eXeMS, eMtem, eNxfc, eRVKE, eg5lf,
+	e5L7S, e6Pf6, eB8ON,
+	eObKY, eUuwa, ejZoN,
+	eOcah, euUbX, eKmOq, eQl1X, etWq2, e4WcA,
+	ezdYq, eEmd9, eIKBy,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	e2waW, e4Uaq, e6ikH, eB0e5,
+	eQWSP, epfj4,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eXpCY, eK8Z0, eJGOg, ei6yv,
+	eB3fz, erssk, em4FW, ep1nt, eyicN, e5rqH, ebWVa, eaWCz, eNG12,
+	eLjd1, e9gVm, eGluT, ep9s7, e5Gnn, ejWXc, efYH0,
+	eyi08, eQi6C, eX6j5, eC5n5, em6ca, e2fqa, e5oT4, eWWpl, eDWQU, eD5Yc, exctP smithy.SchemaExtensions
+
+var itd0S = n("CreateChatToken")
+var ispR3 = n("CreateLoggingConfiguration")
+var ivbX4 = n("CreateRoom")
+var iBulP = n("DeleteLoggingConfiguration")
+var iVEAF = n("DeleteMessage")
+var ixJYe = n("DeleteRoom")
+var i0yyC = n("DisconnectUser")
+var iQq90 = n("GetLoggingConfiguration")
+var imWoj = n("GetRoom")
+var iHzXC = n("ListLoggingConfigurations")
+var iWw3c = n("ListRooms")
+var iM9Sf = n("ListTagsForResource")
+var iCs3x = n("SendEvent")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iKjjT = n("UpdateLoggingConfiguration")
+var idtcu = n("UpdateRoom")
+var ikxvx = n("AmazonInteractiveVideoServiceChat")
+var irhKV = n("AccessDeniedException")
+var iaVgw = n("BucketName")
+var iRmEv = n("ChatToken")
+var iwHpa = n("ChatTokenAttributes")
+var iZecn = n("ChatTokenCapabilities")
+var i6hmD = n("ChatTokenCapability")
+var iG0ZJ = n("CloudWatchLogsDestinationConfiguration")
+var irXRE = n("ConflictException")
+var id5y0 = n("CreateLoggingConfigurationState")
+var i7dbI = n("DeliveryStreamName")
+var ibQK4 = n("DestinationConfiguration")
+var iuPT3 = n("ErrorMessage")
+var ioA1F = n("EventAttributes")
+var i4AmB = n("EventName")
+var i9B1s = n("FallbackResult")
+var isd5f = n("FieldName")
+var ilP7G = n("FirehoseDestinationConfiguration")
+var iYx3Q = n("ID")
+var iw1MU = n("InternalServerException")
+var iFToF = n("LambdaArn")
+var iDCUW = n("Limit")
+var inTPR = n("LoggingConfigurationArn")
+var iC3up = n("LoggingConfigurationID")
+var iJxPa = n("LoggingConfigurationIdentifier")
+var igi3F = n("LoggingConfigurationIdentifierList")
+var iHn91 = n("LoggingConfigurationList")
+var iaJFb = n("LoggingConfigurationName")
+var i9qKo = n("LoggingConfigurationState")
+var iROXE = n("LoggingConfigurationSummary")
+var iVpG3 = n("LogGroupName")
+var ieVZm = n("MaxLoggingConfigurationResults")
+var iQLmt = n("MaxRoomResults")
+var iyOtg = n("MessageID")
+var iYGar = n("MessageReviewHandler")
+var iMfLZ = n("PaginationToken")
+var iCioX = n("PendingVerification")
+var iciLx = n("Reason")
+var iL3Ec = n("ResourceArn")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var iTxO0 = n("RoomArn")
+var iZebG = n("RoomID")
+var iVw32 = n("RoomIdentifier")
+var iznSz = n("RoomList")
+var i3MSv = n("RoomMaxMessageLength")
+var icA6o = n("RoomMaxMessageRatePerSecond")
+var ipzjy = n("RoomName")
+var iq6Qr = n("RoomSummary")
+var ixPup = n("S3DestinationConfiguration")
+var i0a0b = n("ServiceQuotaExceededException")
+var iuCGT = n("SessionDurationInMinutes")
+var iLdlk = n("String")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var ilmv1 = n("Time")
+var iAvBd = n("UpdateLoggingConfigurationState")
+var if6lb = n("UserID")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iRTRn = n("ValidationExceptionReason")
+var iOmyM = n("CreateChatTokenRequest")
+var iUtLC = n("CreateChatTokenResponse")
+var iYsAa = n("CreateLoggingConfigurationRequest")
+var iv47E = n("CreateLoggingConfigurationResponse")
+var il56D = n("CreateRoomRequest")
+var ir0HG = n("CreateRoomResponse")
+var is5s6 = n("DeleteLoggingConfigurationRequest")
+var itg7U = n("DeleteMessageRequest")
+var iUkNE = n("DeleteMessageResponse")
+var iq6Pc = n("DeleteRoomRequest")
+var iXzVF = n("DisconnectUserRequest")
+var iX6sF = n("DisconnectUserResponse")
+var iPQwP = n("GetLoggingConfigurationRequest")
+var iBCJF = n("GetLoggingConfigurationResponse")
+var izDCa = n("GetRoomRequest")
+var ifYff = n("GetRoomResponse")
+var i5L7S = n("ListLoggingConfigurationsRequest")
+var iObKY = n("ListLoggingConfigurationsResponse")
+var iOcah = n("ListRoomsRequest")
+var izdYq = n("ListRoomsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i2waW = n("SendEventRequest")
+var iQWSP = n("SendEventResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iXpCY = n("UpdateLoggingConfigurationRequest")
+var iB3fz = n("UpdateLoggingConfigurationResponse")
+var iLjd1 = n("UpdateRoomRequest")
+var iyi08 = n("UpdateRoomResponse")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateChatToken",
 	Code: 200}}, DirectMask: 0x2}
-var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateLoggingConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/CreateRoom",
 	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteLoggingConfiguration",
 	Code: 204}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteMessage",
 	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DeleteRoom",
 	Code: 204}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/DisconnectUser",
 	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetLoggingConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/GetRoom",
 	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListLoggingConfigurations",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListRooms",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/SendEvent",
 	Code: 200}}, DirectMask: 0x2}
 var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/SendEvent",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/UpdateLoggingConfiguration",
 	Code: 200}}, DirectMask: 0x2}
 var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/UpdateLoggingConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateRoom",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
-var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
-var m_ChatTokenAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChatTokenAttributes_key, &s_ChatTokenAttributes_value}}
-var m_ChatTokenCapabilities = smithy.SchemaMembers{List: []*smithy.Schema{&s_ChatTokenCapabilities_member}}
-var mCloudWatchLogsDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCloudWatchLogsDestinationConfiguration_logGroupName}}
-var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
-var mDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sDestinationConfiguration_s3, &sDestinationConfiguration_cloudWatchLogs, &sDestinationConfiguration_firehose}}
-var m_EventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventAttributes_key, &s_EventAttributes_value}}
-var mFirehoseDestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sFirehoseDestinationConfiguration_deliveryStreamName}}
-var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
-var m_LoggingConfigurationIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LoggingConfigurationIdentifierList_member}}
-var m_LoggingConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LoggingConfigurationList_member}}
-var mLoggingConfigurationSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLoggingConfigurationSummary_arn, &sLoggingConfigurationSummary_id, &sLoggingConfigurationSummary_createTime, &sLoggingConfigurationSummary_updateTime, &sLoggingConfigurationSummary_name, &sLoggingConfigurationSummary_destinationConfiguration, &sLoggingConfigurationSummary_state, &sLoggingConfigurationSummary_tags}}
-var mMessageReviewHandler = smithy.SchemaMembers{List: []*smithy.Schema{&sMessageReviewHandler_uri, &sMessageReviewHandler_fallbackResult}}
-var mPendingVerification = smithy.SchemaMembers{List: []*smithy.Schema{&sPendingVerification_message}}
-var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
-var m_RoomList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RoomList_member}}
-var mRoomSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sRoomSummary_arn, &sRoomSummary_id, &sRoomSummary_name, &sRoomSummary_messageReviewHandler, &sRoomSummary_createTime, &sRoomSummary_updateTime, &sRoomSummary_tags, &sRoomSummary_loggingConfigurationIdentifiers}}
-var mS3DestinationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3DestinationConfiguration_bucketName}}
-var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_limit}}
-var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
-var m_Tags = smithy.SchemaMembers{List: []*smithy.Schema{&s_Tags_key, &s_Tags_value}}
-var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_resourceId, &sThrottlingException_resourceType, &sThrottlingException_limit}}
-var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
-var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
-var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
-var mCreateChatTokenRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChatTokenRequest_roomIdentifier, &sCreateChatTokenRequest_userId, &sCreateChatTokenRequest_capabilities, &sCreateChatTokenRequest_sessionDurationInMinutes, &sCreateChatTokenRequest_attributes}}
-var mCreateChatTokenResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateChatTokenResponse_token, &sCreateChatTokenResponse_tokenExpirationTime, &sCreateChatTokenResponse_sessionExpirationTime}}
-var mCreateLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLoggingConfigurationRequest_name, &sCreateLoggingConfigurationRequest_destinationConfiguration, &sCreateLoggingConfigurationRequest_tags}}
-var mCreateLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateLoggingConfigurationResponse_arn, &sCreateLoggingConfigurationResponse_id, &sCreateLoggingConfigurationResponse_createTime, &sCreateLoggingConfigurationResponse_updateTime, &sCreateLoggingConfigurationResponse_name, &sCreateLoggingConfigurationResponse_destinationConfiguration, &sCreateLoggingConfigurationResponse_state, &sCreateLoggingConfigurationResponse_tags}}
-var mCreateRoomRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRoomRequest_name, &sCreateRoomRequest_maximumMessageRatePerSecond, &sCreateRoomRequest_maximumMessageLength, &sCreateRoomRequest_messageReviewHandler, &sCreateRoomRequest_tags, &sCreateRoomRequest_loggingConfigurationIdentifiers}}
-var mCreateRoomResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRoomResponse_arn, &sCreateRoomResponse_id, &sCreateRoomResponse_name, &sCreateRoomResponse_createTime, &sCreateRoomResponse_updateTime, &sCreateRoomResponse_maximumMessageRatePerSecond, &sCreateRoomResponse_maximumMessageLength, &sCreateRoomResponse_messageReviewHandler, &sCreateRoomResponse_tags, &sCreateRoomResponse_loggingConfigurationIdentifiers}, Hash: &hCreateRoomResponse}
-var mDeleteLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteLoggingConfigurationRequest_identifier}}
-var mDeleteMessageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMessageRequest_roomIdentifier, &sDeleteMessageRequest_id, &sDeleteMessageRequest_reason}}
-var mDeleteMessageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMessageResponse_id}}
-var mDeleteRoomRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRoomRequest_identifier}}
-var mDisconnectUserRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDisconnectUserRequest_roomIdentifier, &sDisconnectUserRequest_userId, &sDisconnectUserRequest_reason}}
-var mGetLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLoggingConfigurationRequest_identifier}}
-var mGetLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLoggingConfigurationResponse_arn, &sGetLoggingConfigurationResponse_id, &sGetLoggingConfigurationResponse_createTime, &sGetLoggingConfigurationResponse_updateTime, &sGetLoggingConfigurationResponse_name, &sGetLoggingConfigurationResponse_destinationConfiguration, &sGetLoggingConfigurationResponse_state, &sGetLoggingConfigurationResponse_tags}}
-var mGetRoomRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRoomRequest_identifier}}
-var mGetRoomResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRoomResponse_arn, &sGetRoomResponse_id, &sGetRoomResponse_name, &sGetRoomResponse_createTime, &sGetRoomResponse_updateTime, &sGetRoomResponse_maximumMessageRatePerSecond, &sGetRoomResponse_maximumMessageLength, &sGetRoomResponse_messageReviewHandler, &sGetRoomResponse_tags, &sGetRoomResponse_loggingConfigurationIdentifiers}, Hash: &hGetRoomResponse}
-var mListLoggingConfigurationsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListLoggingConfigurationsRequest_nextToken, &sListLoggingConfigurationsRequest_maxResults}}
-var mListLoggingConfigurationsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListLoggingConfigurationsResponse_loggingConfigurations, &sListLoggingConfigurationsResponse_nextToken}}
-var mListRoomsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRoomsRequest_name, &sListRoomsRequest_nextToken, &sListRoomsRequest_maxResults, &sListRoomsRequest_messageReviewHandlerUri, &sListRoomsRequest_loggingConfigurationIdentifier}}
-var mListRoomsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRoomsResponse_rooms, &sListRoomsResponse_nextToken}}
-var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
-var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
-var mSendEventRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSendEventRequest_roomIdentifier, &sSendEventRequest_eventName, &sSendEventRequest_attributes}}
-var mSendEventResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSendEventResponse_id}}
-var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
-var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
-var mUpdateLoggingConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLoggingConfigurationRequest_identifier, &sUpdateLoggingConfigurationRequest_name, &sUpdateLoggingConfigurationRequest_destinationConfiguration}}
-var mUpdateLoggingConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateLoggingConfigurationResponse_arn, &sUpdateLoggingConfigurationResponse_id, &sUpdateLoggingConfigurationResponse_createTime, &sUpdateLoggingConfigurationResponse_updateTime, &sUpdateLoggingConfigurationResponse_name, &sUpdateLoggingConfigurationResponse_destinationConfiguration, &sUpdateLoggingConfigurationResponse_state, &sUpdateLoggingConfigurationResponse_tags}}
-var mUpdateRoomRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRoomRequest_identifier, &sUpdateRoomRequest_name, &sUpdateRoomRequest_maximumMessageRatePerSecond, &sUpdateRoomRequest_maximumMessageLength, &sUpdateRoomRequest_messageReviewHandler, &sUpdateRoomRequest_loggingConfigurationIdentifiers}}
-var mUpdateRoomResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRoomResponse_arn, &sUpdateRoomResponse_id, &sUpdateRoomResponse_name, &sUpdateRoomResponse_createTime, &sUpdateRoomResponse_updateTime, &sUpdateRoomResponse_maximumMessageRatePerSecond, &sUpdateRoomResponse_maximumMessageLength, &sUpdateRoomResponse_messageReviewHandler, &sUpdateRoomResponse_tags, &sUpdateRoomResponse_loggingConfigurationIdentifiers}, Hash: &hUpdateRoomResponse}
+var mrhKV = l(&seVOu)
+var mwHpa = l(&sPSav, &sARLa)
+var mZecn = l(&sbyVo)
+var mG0ZJ = l(&sUbHB)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mbQK4 = l(&sIQ4e, &sZBxN, &s17Oa)
+var moA1F = l(&sVtt1, &sokDf)
+var mlP7G = l(&s0l2c)
+var mw1MU = l(&sFXmQ)
+var mgi3F = l(&sV964)
+var mHn91 = l(&sLupw)
+var mROXE = l(&sD9kf, &sVzw9, &s1LzP, &sWGeC, &sNEhq, &szNdk, &sllsi, &sbFdv)
+var mYGar = l(&sRAE1, &sk8TD)
+var mCioX = l(&sJ5Og)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mznSz = l(&s6XRh)
+var mq6Qr = l(&sZX3D, &sRYqi, &spSYJ, &sIgZ1, &s6kGn, &sytd1, &sX0Mu, &sLZbF)
+var mxPup = l(&s0oW6)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &sXKqB)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var mOkKV = l(&sJb8b, &s0yBx, &shKgN, &svsm1)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mOmyM = l(&sfmVF, &sfUe0, &suli4, &sWCL0, &sOdW5)
+var mUtLC = l(&s3V7J, &sQem5, &sNSH4)
+var mYsAa = l(&sZRXQ, &swUnr, &sxT2J)
+var mv47E = l(&sp3Lx, &sruVt, &sYMHI, &soBpI, &sNaq6, &szZez, &sqKh8, &sNE3t)
+var ml56D = l(&sTmyp, &sTZqV, &sfgm4, &sje8D, &seVs6, &s2lus)
+var mr0HG = lh(&hr0HG, &snWiI, &sjjwo, &sypHn, &sMN8f, &sjg34, &s5AO5, &sBr0t, &soyO8, &skS4R, &silYB)
+var ms5s6 = l(&sfIP0)
+var mtg7U = l(&sEVpY, &sQnQe, &siqMZ)
+var mUkNE = l(&soTGo)
+var mq6Pc = l(&sgkAP)
+var mXzVF = l(&skDcr, &sjju3, &skVBH)
+var mPQwP = l(&sc96R)
+var mBCJF = l(&sxUTb, &sWDHD, &saVsm, &s6Nst, &sCsUO, &sn15D, &spd4R, &sI1LR)
+var mzDCa = l(&s9sRI)
+var mfYff = lh(&hfYff, &sGv4G, &sEqRc, &sGwxx, &saaKB, &sJ31J, &sXeMS, &sMtem, &sNxfc, &sRVKE, &sg5lf)
+var m5L7S = l(&s6Pf6, &sB8ON)
+var mObKY = l(&sUuwa, &sjZoN)
+var mOcah = l(&suUbX, &sKmOq, &sQl1X, &stWq2, &s4WcA)
+var mzdYq = l(&sEmd9, &sIKBy)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var m2waW = l(&s4Uaq, &s6ikH, &sB0e5)
+var mQWSP = l(&spfj4)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mXpCY = l(&sK8Z0, &sJGOg, &si6yv)
+var mB3fz = l(&srssk, &sm4FW, &sp1nt, &syicN, &s5rqH, &sbWVa, &saWCz, &sNG12)
+var mLjd1 = l(&s9gVm, &sGluT, &sp9s7, &s5Gnn, &sjWXc, &sfYH0)
+var myi08 = lh(&hyi08, &sQi6C, &sX6j5, &sC5n5, &sm6ca, &s2fqa, &s5oT4, &sWWpl, &sDWQU, &sD5Yc, &sxctP)
 
-var hCreateRoomResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hr0HG = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 2, 0, 8, 9, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 6, 0, 0, 0, 10, 7,
 }}
-var hGetRoomResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hfYff = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 2, 0, 8, 9, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 6, 0, 0, 0, 10, 7,
 }}
-var hUpdateRoomResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+var hyi08 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 2, 0, 8, 9, 0, 3, 0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 6, 0, 0, 0, 10, 7,
 }}
 
-var sCreateChatToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChatToken, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateChatToken})
-var sCreateLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoggingConfiguration, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateLoggingConfiguration})
-var sCreateRoom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoom, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateRoom})
-var sDeleteLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoggingConfiguration, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteLoggingConfiguration})
-var sDeleteMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMessage, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMessage})
-var sDeleteRoom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRoom, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRoom})
-var sDisconnectUser = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisconnectUser, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDisconnectUser})
-var sGetLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLoggingConfiguration, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetLoggingConfiguration})
-var sGetRoom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoom, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetRoom})
-var sListLoggingConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLoggingConfigurations, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eListLoggingConfigurations})
-var sListRooms = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRooms, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eListRooms})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sSendEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendEvent, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eSendEvent})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLoggingConfiguration, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eUpdateLoggingConfiguration})
-var sUpdateRoom = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoom, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRoom})
-var s_AmazonInteractiveVideoServiceChat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonInteractiveVideoServiceChat, Type: smithy.ShapeTypeService, Ext: &e_AmazonInteractiveVideoServiceChat})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
-var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
-var s_BucketName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BucketName, Type: smithy.ShapeTypeString, Ext: &e_BucketName})
-var s_ChatToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChatToken, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &e_ChatToken})
-var s_ChatTokenAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChatTokenAttributes, Members: &m_ChatTokenAttributes, Traits: &t18, Type: smithy.ShapeTypeMap, Ext: &e_ChatTokenAttributes})
-var s_ChatTokenAttributes_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ChatTokenAttributes_key})
-var s_ChatTokenAttributes_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_ChatTokenAttributes_value})
-var s_ChatTokenCapabilities = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChatTokenCapabilities, Members: &m_ChatTokenCapabilities, Type: smithy.ShapeTypeList, Ext: &e_ChatTokenCapabilities})
-var s_ChatTokenCapabilities_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ChatTokenCapability, Type: smithy.ShapeTypeString, Ext: &e_ChatTokenCapabilities_member})
-var s_ChatTokenCapability = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChatTokenCapability, Type: smithy.ShapeTypeString, Ext: &e_ChatTokenCapability})
-var sCloudWatchLogsDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCloudWatchLogsDestinationConfiguration, Members: &mCloudWatchLogsDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCloudWatchLogsDestinationConfiguration})
-var sCloudWatchLogsDestinationConfiguration_logGroupName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "logGroupName", ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &eCloudWatchLogsDestinationConfiguration_logGroupName})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t19, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
-var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
-var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
-var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
-var s_CreateLoggingConfigurationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CreateLoggingConfigurationState, Type: smithy.ShapeTypeString, Ext: &e_CreateLoggingConfigurationState})
-var s_DeliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &e_DeliveryStreamName})
-var sDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eDestinationConfiguration})
-var sDestinationConfiguration_s3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "s3", ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDestinationConfiguration_s3})
-var sDestinationConfiguration_cloudWatchLogs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cloudWatchLogs", ID: &iCloudWatchLogsDestinationConfiguration, Members: &mCloudWatchLogsDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDestinationConfiguration_cloudWatchLogs})
-var sDestinationConfiguration_firehose = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firehose", ID: &iFirehoseDestinationConfiguration, Members: &mFirehoseDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eDestinationConfiguration_firehose})
-var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
-var s_EventAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventAttributes, Members: &m_EventAttributes, Type: smithy.ShapeTypeMap, Ext: &e_EventAttributes})
-var s_EventAttributes_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_EventAttributes_key})
-var s_EventAttributes_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_EventAttributes_value})
-var s_EventName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventName, Type: smithy.ShapeTypeString, Ext: &e_EventName})
-var s_FallbackResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FallbackResult, Type: smithy.ShapeTypeString, Ext: &e_FallbackResult})
-var s_FieldName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &e_FieldName})
-var sFirehoseDestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFirehoseDestinationConfiguration, Members: &mFirehoseDestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eFirehoseDestinationConfiguration})
-var sFirehoseDestinationConfiguration_deliveryStreamName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "deliveryStreamName", ID: &i_DeliveryStreamName, Type: smithy.ShapeTypeString, Ext: &eFirehoseDestinationConfiguration_deliveryStreamName})
-var s_ID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ID, Type: smithy.ShapeTypeString, Ext: &e_ID})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t20, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
-var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
-var s_LambdaArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &e_LambdaArn})
-var s_Limit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &e_Limit})
-var s_LoggingConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoggingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_LoggingConfigurationArn})
-var s_LoggingConfigurationID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoggingConfigurationID, Type: smithy.ShapeTypeString, Ext: &e_LoggingConfigurationID})
-var s_LoggingConfigurationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoggingConfigurationIdentifier, Type: smithy.ShapeTypeString, Ext: &e_LoggingConfigurationIdentifier})
-var s_LoggingConfigurationIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoggingConfigurationIdentifierList, Members: &m_LoggingConfigurationIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_LoggingConfigurationIdentifierList})
-var s_LoggingConfigurationIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_LoggingConfigurationIdentifier, Type: smithy.ShapeTypeString, Ext: &e_LoggingConfigurationIdentifierList_member})
-var s_LoggingConfigurationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoggingConfigurationList, Members: &m_LoggingConfigurationList, Type: smithy.ShapeTypeList, Ext: &e_LoggingConfigurationList})
-var s_LoggingConfigurationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLoggingConfigurationSummary, Members: &mLoggingConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &e_LoggingConfigurationList_member})
-var s_LoggingConfigurationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoggingConfigurationName, Type: smithy.ShapeTypeString, Ext: &e_LoggingConfigurationName})
-var s_LoggingConfigurationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LoggingConfigurationState, Type: smithy.ShapeTypeString, Ext: &e_LoggingConfigurationState})
-var sLoggingConfigurationSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoggingConfigurationSummary, Members: &mLoggingConfigurationSummary, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfigurationSummary})
-var sLoggingConfigurationSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_LoggingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eLoggingConfigurationSummary_arn})
-var sLoggingConfigurationSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LoggingConfigurationID, Type: smithy.ShapeTypeString, Ext: &eLoggingConfigurationSummary_id})
-var sLoggingConfigurationSummary_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eLoggingConfigurationSummary_createTime})
-var sLoggingConfigurationSummary_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eLoggingConfigurationSummary_updateTime})
-var sLoggingConfigurationSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_LoggingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eLoggingConfigurationSummary_name})
-var sLoggingConfigurationSummary_destinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfiguration", ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eLoggingConfigurationSummary_destinationConfiguration})
-var sLoggingConfigurationSummary_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_LoggingConfigurationState, Type: smithy.ShapeTypeString, Ext: &eLoggingConfigurationSummary_state})
-var sLoggingConfigurationSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eLoggingConfigurationSummary_tags})
-var s_LogGroupName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LogGroupName, Type: smithy.ShapeTypeString, Ext: &e_LogGroupName})
-var s_MaxLoggingConfigurationResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxLoggingConfigurationResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxLoggingConfigurationResults})
-var s_MaxRoomResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxRoomResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxRoomResults})
-var s_MessageID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MessageID, Type: smithy.ShapeTypeString, Ext: &e_MessageID})
-var sMessageReviewHandler = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMessageReviewHandler, Members: &mMessageReviewHandler, Type: smithy.ShapeTypeStructure, Ext: &eMessageReviewHandler})
-var sMessageReviewHandler_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &eMessageReviewHandler_uri})
-var sMessageReviewHandler_fallbackResult = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fallbackResult", ID: &i_FallbackResult, Type: smithy.ShapeTypeString, Ext: &eMessageReviewHandler_fallbackResult})
-var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
-var sPendingVerification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPendingVerification, Members: &mPendingVerification, Traits: &t17, Type: smithy.ShapeTypeStructure, Ext: &ePendingVerification})
-var sPendingVerification_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &ePendingVerification_message})
-var s_Reason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Reason, Type: smithy.ShapeTypeString, Ext: &e_Reason})
-var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
-var s_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &e_ResourceId})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t22, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
-var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
-var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
-var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
-var s_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &e_ResourceType})
-var s_RoomArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoomArn, Type: smithy.ShapeTypeString, Ext: &e_RoomArn})
-var s_RoomID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoomID, Type: smithy.ShapeTypeString, Ext: &e_RoomID})
-var s_RoomIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoomIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RoomIdentifier})
-var s_RoomList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoomList, Members: &m_RoomList, Type: smithy.ShapeTypeList, Ext: &e_RoomList})
-var s_RoomList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRoomSummary, Members: &mRoomSummary, Type: smithy.ShapeTypeStructure, Ext: &e_RoomList_member})
-var s_RoomMaxMessageLength = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoomMaxMessageLength, Type: smithy.ShapeTypeInteger, Ext: &e_RoomMaxMessageLength})
-var s_RoomMaxMessageRatePerSecond = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoomMaxMessageRatePerSecond, Type: smithy.ShapeTypeInteger, Ext: &e_RoomMaxMessageRatePerSecond})
-var s_RoomName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoomName, Type: smithy.ShapeTypeString, Ext: &e_RoomName})
-var sRoomSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRoomSummary, Members: &mRoomSummary, Type: smithy.ShapeTypeStructure, Ext: &eRoomSummary})
-var sRoomSummary_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RoomArn, Type: smithy.ShapeTypeString, Ext: &eRoomSummary_arn})
-var sRoomSummary_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_RoomID, Type: smithy.ShapeTypeString, Ext: &eRoomSummary_id})
-var sRoomSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RoomName, Type: smithy.ShapeTypeString, Ext: &eRoomSummary_name})
-var sRoomSummary_messageReviewHandler = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageReviewHandler", ID: &iMessageReviewHandler, Members: &mMessageReviewHandler, Type: smithy.ShapeTypeStructure, Ext: &eRoomSummary_messageReviewHandler})
-var sRoomSummary_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eRoomSummary_createTime})
-var sRoomSummary_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eRoomSummary_updateTime})
-var sRoomSummary_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eRoomSummary_tags})
-var sRoomSummary_loggingConfigurationIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingConfigurationIdentifiers", ID: &i_LoggingConfigurationIdentifierList, Members: &m_LoggingConfigurationIdentifierList, Type: smithy.ShapeTypeList, Ext: &eRoomSummary_loggingConfigurationIdentifiers})
-var sS3DestinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3DestinationConfiguration, Members: &mS3DestinationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eS3DestinationConfiguration})
-var sS3DestinationConfiguration_bucketName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketName", ID: &i_BucketName, Type: smithy.ShapeTypeString, Ext: &eS3DestinationConfiguration_bucketName})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
-var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
-var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
-var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
-var sServiceQuotaExceededException_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eServiceQuotaExceededException_limit})
-var s_SessionDurationInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionDurationInMinutes, Type: smithy.ShapeTypeInteger, Ext: &e_SessionDurationInMinutes})
-var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
-var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
-var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_Tags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &e_Tags})
-var s_Tags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_Tags_key})
-var s_Tags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_Tags_value})
-var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t24, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
-var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
-var sThrottlingException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &i_ResourceId, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_resourceId})
-var sThrottlingException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &i_ResourceType, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_resourceType})
-var sThrottlingException_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_limit})
-var s_Time = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Time, Traits: &t25, Type: smithy.ShapeTypeTimestamp, Ext: &e_Time})
-var s_UpdateLoggingConfigurationState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UpdateLoggingConfigurationState, Type: smithy.ShapeTypeString, Ext: &e_UpdateLoggingConfigurationState})
-var s_UserID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserID, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &e_UserID})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
-var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
-var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &eValidationException_reason})
-var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
-var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
-var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_FieldName, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
-var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
-var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
-var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
-var s_ValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionReason, Type: smithy.ShapeTypeString, Ext: &e_ValidationExceptionReason})
-var sCreateChatTokenRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChatTokenRequest, Members: &mCreateChatTokenRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateChatTokenRequest})
-var sCreateChatTokenRequest_roomIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roomIdentifier", ID: &i_RoomIdentifier, Type: smithy.ShapeTypeString, Ext: &eCreateChatTokenRequest_roomIdentifier})
-var sCreateChatTokenRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserID, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eCreateChatTokenRequest_userId})
-var sCreateChatTokenRequest_capabilities = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capabilities", ID: &i_ChatTokenCapabilities, Members: &m_ChatTokenCapabilities, Type: smithy.ShapeTypeList, Ext: &eCreateChatTokenRequest_capabilities})
-var sCreateChatTokenRequest_sessionDurationInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionDurationInMinutes", ID: &i_SessionDurationInMinutes, Type: smithy.ShapeTypeInteger, Ext: &eCreateChatTokenRequest_sessionDurationInMinutes})
-var sCreateChatTokenRequest_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_ChatTokenAttributes, Members: &m_ChatTokenAttributes, Traits: &t27, Type: smithy.ShapeTypeMap, Ext: &eCreateChatTokenRequest_attributes})
-var sCreateChatTokenResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateChatTokenResponse, Members: &mCreateChatTokenResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateChatTokenResponse})
-var sCreateChatTokenResponse_token = smithy.NewStaticSchema(smithy.StaticSchema{Member: "token", ID: &i_ChatToken, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eCreateChatTokenResponse_token})
-var sCreateChatTokenResponse_tokenExpirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tokenExpirationTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateChatTokenResponse_tokenExpirationTime})
-var sCreateChatTokenResponse_sessionExpirationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionExpirationTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateChatTokenResponse_sessionExpirationTime})
-var sCreateLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoggingConfigurationRequest, Members: &mCreateLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateLoggingConfigurationRequest})
-var sCreateLoggingConfigurationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_LoggingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eCreateLoggingConfigurationRequest_name})
-var sCreateLoggingConfigurationRequest_destinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfiguration", ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateLoggingConfigurationRequest_destinationConfiguration})
-var sCreateLoggingConfigurationRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateLoggingConfigurationRequest_tags})
-var sCreateLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateLoggingConfigurationResponse, Members: &mCreateLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateLoggingConfigurationResponse})
-var sCreateLoggingConfigurationResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_LoggingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eCreateLoggingConfigurationResponse_arn})
-var sCreateLoggingConfigurationResponse_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LoggingConfigurationID, Type: smithy.ShapeTypeString, Ext: &eCreateLoggingConfigurationResponse_id})
-var sCreateLoggingConfigurationResponse_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateLoggingConfigurationResponse_createTime})
-var sCreateLoggingConfigurationResponse_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateLoggingConfigurationResponse_updateTime})
-var sCreateLoggingConfigurationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_LoggingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eCreateLoggingConfigurationResponse_name})
-var sCreateLoggingConfigurationResponse_destinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfiguration", ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateLoggingConfigurationResponse_destinationConfiguration})
-var sCreateLoggingConfigurationResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_CreateLoggingConfigurationState, Type: smithy.ShapeTypeString, Ext: &eCreateLoggingConfigurationResponse_state})
-var sCreateLoggingConfigurationResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateLoggingConfigurationResponse_tags})
-var sCreateRoomRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoomRequest, Members: &mCreateRoomRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoomRequest})
-var sCreateRoomRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RoomName, Type: smithy.ShapeTypeString, Ext: &eCreateRoomRequest_name})
-var sCreateRoomRequest_maximumMessageRatePerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumMessageRatePerSecond", ID: &i_RoomMaxMessageRatePerSecond, Type: smithy.ShapeTypeInteger, Ext: &eCreateRoomRequest_maximumMessageRatePerSecond})
-var sCreateRoomRequest_maximumMessageLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumMessageLength", ID: &i_RoomMaxMessageLength, Type: smithy.ShapeTypeInteger, Ext: &eCreateRoomRequest_maximumMessageLength})
-var sCreateRoomRequest_messageReviewHandler = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageReviewHandler", ID: &iMessageReviewHandler, Members: &mMessageReviewHandler, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoomRequest_messageReviewHandler})
-var sCreateRoomRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateRoomRequest_tags})
-var sCreateRoomRequest_loggingConfigurationIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingConfigurationIdentifiers", ID: &i_LoggingConfigurationIdentifierList, Members: &m_LoggingConfigurationIdentifierList, Type: smithy.ShapeTypeList, Ext: &eCreateRoomRequest_loggingConfigurationIdentifiers})
-var sCreateRoomResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRoomResponse, Members: &mCreateRoomResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoomResponse})
-var sCreateRoomResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RoomArn, Type: smithy.ShapeTypeString, Ext: &eCreateRoomResponse_arn})
-var sCreateRoomResponse_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_RoomID, Type: smithy.ShapeTypeString, Ext: &eCreateRoomResponse_id})
-var sCreateRoomResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RoomName, Type: smithy.ShapeTypeString, Ext: &eCreateRoomResponse_name})
-var sCreateRoomResponse_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRoomResponse_createTime})
-var sCreateRoomResponse_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateRoomResponse_updateTime})
-var sCreateRoomResponse_maximumMessageRatePerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumMessageRatePerSecond", ID: &i_RoomMaxMessageRatePerSecond, Type: smithy.ShapeTypeInteger, Ext: &eCreateRoomResponse_maximumMessageRatePerSecond})
-var sCreateRoomResponse_maximumMessageLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumMessageLength", ID: &i_RoomMaxMessageLength, Type: smithy.ShapeTypeInteger, Ext: &eCreateRoomResponse_maximumMessageLength})
-var sCreateRoomResponse_messageReviewHandler = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageReviewHandler", ID: &iMessageReviewHandler, Members: &mMessageReviewHandler, Type: smithy.ShapeTypeStructure, Ext: &eCreateRoomResponse_messageReviewHandler})
-var sCreateRoomResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eCreateRoomResponse_tags})
-var sCreateRoomResponse_loggingConfigurationIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingConfigurationIdentifiers", ID: &i_LoggingConfigurationIdentifierList, Members: &m_LoggingConfigurationIdentifierList, Type: smithy.ShapeTypeList, Ext: &eCreateRoomResponse_loggingConfigurationIdentifiers})
-var sDeleteLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteLoggingConfigurationRequest, Members: &mDeleteLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteLoggingConfigurationRequest})
-var sDeleteLoggingConfigurationRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_LoggingConfigurationIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteLoggingConfigurationRequest_identifier})
-var sDeleteMessageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMessageRequest, Members: &mDeleteMessageRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMessageRequest})
-var sDeleteMessageRequest_roomIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roomIdentifier", ID: &i_RoomIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteMessageRequest_roomIdentifier})
-var sDeleteMessageRequest_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_MessageID, Type: smithy.ShapeTypeString, Ext: &eDeleteMessageRequest_id})
-var sDeleteMessageRequest_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_Reason, Type: smithy.ShapeTypeString, Ext: &eDeleteMessageRequest_reason})
-var sDeleteMessageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMessageResponse, Members: &mDeleteMessageResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMessageResponse})
-var sDeleteMessageResponse_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ID, Type: smithy.ShapeTypeString, Ext: &eDeleteMessageResponse_id})
-var sDeleteRoomRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRoomRequest, Members: &mDeleteRoomRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRoomRequest})
-var sDeleteRoomRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_RoomIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteRoomRequest_identifier})
-var sDisconnectUserRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisconnectUserRequest, Members: &mDisconnectUserRequest, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectUserRequest})
-var sDisconnectUserRequest_roomIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roomIdentifier", ID: &i_RoomIdentifier, Type: smithy.ShapeTypeString, Ext: &eDisconnectUserRequest_roomIdentifier})
-var sDisconnectUserRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserID, Traits: &t27, Type: smithy.ShapeTypeString, Ext: &eDisconnectUserRequest_userId})
-var sDisconnectUserRequest_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_Reason, Type: smithy.ShapeTypeString, Ext: &eDisconnectUserRequest_reason})
-var sDisconnectUserResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDisconnectUserResponse, Type: smithy.ShapeTypeStructure, Ext: &eDisconnectUserResponse})
-var sGetLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLoggingConfigurationRequest, Members: &mGetLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetLoggingConfigurationRequest})
-var sGetLoggingConfigurationRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_LoggingConfigurationIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetLoggingConfigurationRequest_identifier})
-var sGetLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLoggingConfigurationResponse, Members: &mGetLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetLoggingConfigurationResponse})
-var sGetLoggingConfigurationResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_LoggingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eGetLoggingConfigurationResponse_arn})
-var sGetLoggingConfigurationResponse_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LoggingConfigurationID, Type: smithy.ShapeTypeString, Ext: &eGetLoggingConfigurationResponse_id})
-var sGetLoggingConfigurationResponse_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetLoggingConfigurationResponse_createTime})
-var sGetLoggingConfigurationResponse_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetLoggingConfigurationResponse_updateTime})
-var sGetLoggingConfigurationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_LoggingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eGetLoggingConfigurationResponse_name})
-var sGetLoggingConfigurationResponse_destinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfiguration", ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetLoggingConfigurationResponse_destinationConfiguration})
-var sGetLoggingConfigurationResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_LoggingConfigurationState, Type: smithy.ShapeTypeString, Ext: &eGetLoggingConfigurationResponse_state})
-var sGetLoggingConfigurationResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetLoggingConfigurationResponse_tags})
-var sGetRoomRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoomRequest, Members: &mGetRoomRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRoomRequest})
-var sGetRoomRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_RoomIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetRoomRequest_identifier})
-var sGetRoomResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRoomResponse, Members: &mGetRoomResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRoomResponse})
-var sGetRoomResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RoomArn, Type: smithy.ShapeTypeString, Ext: &eGetRoomResponse_arn})
-var sGetRoomResponse_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_RoomID, Type: smithy.ShapeTypeString, Ext: &eGetRoomResponse_id})
-var sGetRoomResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RoomName, Type: smithy.ShapeTypeString, Ext: &eGetRoomResponse_name})
-var sGetRoomResponse_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRoomResponse_createTime})
-var sGetRoomResponse_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eGetRoomResponse_updateTime})
-var sGetRoomResponse_maximumMessageRatePerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumMessageRatePerSecond", ID: &i_RoomMaxMessageRatePerSecond, Type: smithy.ShapeTypeInteger, Ext: &eGetRoomResponse_maximumMessageRatePerSecond})
-var sGetRoomResponse_maximumMessageLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumMessageLength", ID: &i_RoomMaxMessageLength, Type: smithy.ShapeTypeInteger, Ext: &eGetRoomResponse_maximumMessageLength})
-var sGetRoomResponse_messageReviewHandler = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageReviewHandler", ID: &iMessageReviewHandler, Members: &mMessageReviewHandler, Type: smithy.ShapeTypeStructure, Ext: &eGetRoomResponse_messageReviewHandler})
-var sGetRoomResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eGetRoomResponse_tags})
-var sGetRoomResponse_loggingConfigurationIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingConfigurationIdentifiers", ID: &i_LoggingConfigurationIdentifierList, Members: &m_LoggingConfigurationIdentifierList, Type: smithy.ShapeTypeList, Ext: &eGetRoomResponse_loggingConfigurationIdentifiers})
-var sListLoggingConfigurationsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLoggingConfigurationsRequest, Members: &mListLoggingConfigurationsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListLoggingConfigurationsRequest})
-var sListLoggingConfigurationsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListLoggingConfigurationsRequest_nextToken})
-var sListLoggingConfigurationsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxLoggingConfigurationResults, Type: smithy.ShapeTypeInteger, Ext: &eListLoggingConfigurationsRequest_maxResults})
-var sListLoggingConfigurationsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListLoggingConfigurationsResponse, Members: &mListLoggingConfigurationsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListLoggingConfigurationsResponse})
-var sListLoggingConfigurationsResponse_loggingConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingConfigurations", ID: &i_LoggingConfigurationList, Members: &m_LoggingConfigurationList, Type: smithy.ShapeTypeList, Ext: &eListLoggingConfigurationsResponse_loggingConfigurations})
-var sListLoggingConfigurationsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListLoggingConfigurationsResponse_nextToken})
-var sListRoomsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoomsRequest, Members: &mListRoomsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRoomsRequest})
-var sListRoomsRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RoomName, Type: smithy.ShapeTypeString, Ext: &eListRoomsRequest_name})
-var sListRoomsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRoomsRequest_nextToken})
-var sListRoomsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxRoomResults, Type: smithy.ShapeTypeInteger, Ext: &eListRoomsRequest_maxResults})
-var sListRoomsRequest_messageReviewHandlerUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageReviewHandlerUri", ID: &i_LambdaArn, Type: smithy.ShapeTypeString, Ext: &eListRoomsRequest_messageReviewHandlerUri})
-var sListRoomsRequest_loggingConfigurationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingConfigurationIdentifier", ID: &i_LoggingConfigurationIdentifier, Type: smithy.ShapeTypeString, Ext: &eListRoomsRequest_loggingConfigurationIdentifier})
-var sListRoomsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRoomsResponse, Members: &mListRoomsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRoomsResponse})
-var sListRoomsResponse_rooms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "rooms", ID: &i_RoomList, Members: &m_RoomList, Type: smithy.ShapeTypeList, Ext: &eListRoomsResponse_rooms})
-var sListRoomsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListRoomsResponse_nextToken})
-var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
-var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
-var sSendEventRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendEventRequest, Members: &mSendEventRequest, Type: smithy.ShapeTypeStructure, Ext: &eSendEventRequest})
-var sSendEventRequest_roomIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roomIdentifier", ID: &i_RoomIdentifier, Type: smithy.ShapeTypeString, Ext: &eSendEventRequest_roomIdentifier})
-var sSendEventRequest_eventName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventName", ID: &i_EventName, Type: smithy.ShapeTypeString, Ext: &eSendEventRequest_eventName})
-var sSendEventRequest_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_EventAttributes, Members: &m_EventAttributes, Type: smithy.ShapeTypeMap, Ext: &eSendEventRequest_attributes})
-var sSendEventResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendEventResponse, Members: &mSendEventResponse, Type: smithy.ShapeTypeStructure, Ext: &eSendEventResponse})
-var sSendEventResponse_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_ID, Type: smithy.ShapeTypeString, Ext: &eSendEventResponse_id})
-var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
-var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
-var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_ResourceArn, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t29, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
-var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
-var sUpdateLoggingConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLoggingConfigurationRequest, Members: &mUpdateLoggingConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLoggingConfigurationRequest})
-var sUpdateLoggingConfigurationRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_LoggingConfigurationIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateLoggingConfigurationRequest_identifier})
-var sUpdateLoggingConfigurationRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_LoggingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eUpdateLoggingConfigurationRequest_name})
-var sUpdateLoggingConfigurationRequest_destinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfiguration", ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateLoggingConfigurationRequest_destinationConfiguration})
-var sUpdateLoggingConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateLoggingConfigurationResponse, Members: &mUpdateLoggingConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateLoggingConfigurationResponse})
-var sUpdateLoggingConfigurationResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_LoggingConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateLoggingConfigurationResponse_arn})
-var sUpdateLoggingConfigurationResponse_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_LoggingConfigurationID, Type: smithy.ShapeTypeString, Ext: &eUpdateLoggingConfigurationResponse_id})
-var sUpdateLoggingConfigurationResponse_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateLoggingConfigurationResponse_createTime})
-var sUpdateLoggingConfigurationResponse_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateLoggingConfigurationResponse_updateTime})
-var sUpdateLoggingConfigurationResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_LoggingConfigurationName, Type: smithy.ShapeTypeString, Ext: &eUpdateLoggingConfigurationResponse_name})
-var sUpdateLoggingConfigurationResponse_destinationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationConfiguration", ID: &iDestinationConfiguration, Members: &mDestinationConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateLoggingConfigurationResponse_destinationConfiguration})
-var sUpdateLoggingConfigurationResponse_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_UpdateLoggingConfigurationState, Type: smithy.ShapeTypeString, Ext: &eUpdateLoggingConfigurationResponse_state})
-var sUpdateLoggingConfigurationResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eUpdateLoggingConfigurationResponse_tags})
-var sUpdateRoomRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoomRequest, Members: &mUpdateRoomRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoomRequest})
-var sUpdateRoomRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_RoomIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateRoomRequest_identifier})
-var sUpdateRoomRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RoomName, Type: smithy.ShapeTypeString, Ext: &eUpdateRoomRequest_name})
-var sUpdateRoomRequest_maximumMessageRatePerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumMessageRatePerSecond", ID: &i_RoomMaxMessageRatePerSecond, Type: smithy.ShapeTypeInteger, Ext: &eUpdateRoomRequest_maximumMessageRatePerSecond})
-var sUpdateRoomRequest_maximumMessageLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumMessageLength", ID: &i_RoomMaxMessageLength, Type: smithy.ShapeTypeInteger, Ext: &eUpdateRoomRequest_maximumMessageLength})
-var sUpdateRoomRequest_messageReviewHandler = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageReviewHandler", ID: &iMessageReviewHandler, Members: &mMessageReviewHandler, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoomRequest_messageReviewHandler})
-var sUpdateRoomRequest_loggingConfigurationIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingConfigurationIdentifiers", ID: &i_LoggingConfigurationIdentifierList, Members: &m_LoggingConfigurationIdentifierList, Type: smithy.ShapeTypeList, Ext: &eUpdateRoomRequest_loggingConfigurationIdentifiers})
-var sUpdateRoomResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRoomResponse, Members: &mUpdateRoomResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoomResponse})
-var sUpdateRoomResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_RoomArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRoomResponse_arn})
-var sUpdateRoomResponse_id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "id", ID: &i_RoomID, Type: smithy.ShapeTypeString, Ext: &eUpdateRoomResponse_id})
-var sUpdateRoomResponse_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RoomName, Type: smithy.ShapeTypeString, Ext: &eUpdateRoomResponse_name})
-var sUpdateRoomResponse_createTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateRoomResponse_createTime})
-var sUpdateRoomResponse_updateTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updateTime", ID: &i_Time, Traits: &t21, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateRoomResponse_updateTime})
-var sUpdateRoomResponse_maximumMessageRatePerSecond = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumMessageRatePerSecond", ID: &i_RoomMaxMessageRatePerSecond, Type: smithy.ShapeTypeInteger, Ext: &eUpdateRoomResponse_maximumMessageRatePerSecond})
-var sUpdateRoomResponse_maximumMessageLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maximumMessageLength", ID: &i_RoomMaxMessageLength, Type: smithy.ShapeTypeInteger, Ext: &eUpdateRoomResponse_maximumMessageLength})
-var sUpdateRoomResponse_messageReviewHandler = smithy.NewStaticSchema(smithy.StaticSchema{Member: "messageReviewHandler", ID: &iMessageReviewHandler, Members: &mMessageReviewHandler, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRoomResponse_messageReviewHandler})
-var sUpdateRoomResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_Tags, Members: &m_Tags, Type: smithy.ShapeTypeMap, Ext: &eUpdateRoomResponse_tags})
-var sUpdateRoomResponse_loggingConfigurationIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingConfigurationIdentifiers", ID: &i_LoggingConfigurationIdentifierList, Members: &m_LoggingConfigurationIdentifierList, Type: smithy.ShapeTypeList, Ext: &eUpdateRoomResponse_loggingConfigurationIdentifiers})
-
-var CreateChatToken = &sCreateChatToken
-
-var CreateLoggingConfiguration = &sCreateLoggingConfiguration
-
-var CreateRoom = &sCreateRoom
-
-var DeleteLoggingConfiguration = &sDeleteLoggingConfiguration
-
-var DeleteMessage = &sDeleteMessage
-
-var DeleteRoom = &sDeleteRoom
-
-var DisconnectUser = &sDisconnectUser
-
-var GetLoggingConfiguration = &sGetLoggingConfiguration
-
-var GetRoom = &sGetRoom
-
-var ListLoggingConfigurations = &sListLoggingConfigurations
-
-var ListRooms = &sListRooms
-
-var ListTagsForResource = &sListTagsForResource
-
-var SendEvent = &sSendEvent
-
-var TagResource = &sTagResource
-
-var UntagResource = &sUntagResource
-
-var UpdateLoggingConfiguration = &sUpdateLoggingConfiguration
-
-var UpdateRoom = &sUpdateRoom
-
-var _AmazonInteractiveVideoServiceChat = &s_AmazonInteractiveVideoServiceChat
-
-var AccessDeniedException = &sAccessDeniedException
-var AccessDeniedException_message = &sAccessDeniedException_message
-
-var _BucketName = &s_BucketName
-
-var _ChatToken = &s_ChatToken
-
-var _ChatTokenAttributes = &s_ChatTokenAttributes
-var _ChatTokenAttributes_key = &s_ChatTokenAttributes_key
-var _ChatTokenAttributes_value = &s_ChatTokenAttributes_value
-
-var _ChatTokenCapabilities = &s_ChatTokenCapabilities
-var _ChatTokenCapabilities_member = &s_ChatTokenCapabilities_member
-
-var _ChatTokenCapability = &s_ChatTokenCapability
-
-var CloudWatchLogsDestinationConfiguration = &sCloudWatchLogsDestinationConfiguration
-var CloudWatchLogsDestinationConfiguration_logGroupName = &sCloudWatchLogsDestinationConfiguration_logGroupName
-
-var ConflictException = &sConflictException
-var ConflictException_message = &sConflictException_message
-var ConflictException_resourceId = &sConflictException_resourceId
-var ConflictException_resourceType = &sConflictException_resourceType
-
-var _CreateLoggingConfigurationState = &s_CreateLoggingConfigurationState
-
-var _DeliveryStreamName = &s_DeliveryStreamName
-
-var DestinationConfiguration = &sDestinationConfiguration
-var DestinationConfiguration_s3 = &sDestinationConfiguration_s3
-var DestinationConfiguration_cloudWatchLogs = &sDestinationConfiguration_cloudWatchLogs
-var DestinationConfiguration_firehose = &sDestinationConfiguration_firehose
-
-var _ErrorMessage = &s_ErrorMessage
-
-var _EventAttributes = &s_EventAttributes
-var _EventAttributes_key = &s_EventAttributes_key
-var _EventAttributes_value = &s_EventAttributes_value
-
-var _EventName = &s_EventName
-
-var _FallbackResult = &s_FallbackResult
-
-var _FieldName = &s_FieldName
-
-var FirehoseDestinationConfiguration = &sFirehoseDestinationConfiguration
-var FirehoseDestinationConfiguration_deliveryStreamName = &sFirehoseDestinationConfiguration_deliveryStreamName
-
-var _ID = &s_ID
-
-var InternalServerException = &sInternalServerException
-var InternalServerException_message = &sInternalServerException_message
-
-var _LambdaArn = &s_LambdaArn
-
-var _Limit = &s_Limit
-
-var _LoggingConfigurationArn = &s_LoggingConfigurationArn
-
-var _LoggingConfigurationID = &s_LoggingConfigurationID
-
-var _LoggingConfigurationIdentifier = &s_LoggingConfigurationIdentifier
-
-var _LoggingConfigurationIdentifierList = &s_LoggingConfigurationIdentifierList
-var _LoggingConfigurationIdentifierList_member = &s_LoggingConfigurationIdentifierList_member
-
-var _LoggingConfigurationList = &s_LoggingConfigurationList
-var _LoggingConfigurationList_member = &s_LoggingConfigurationList_member
-
-var _LoggingConfigurationName = &s_LoggingConfigurationName
-
-var _LoggingConfigurationState = &s_LoggingConfigurationState
-
-var LoggingConfigurationSummary = &sLoggingConfigurationSummary
-var LoggingConfigurationSummary_arn = &sLoggingConfigurationSummary_arn
-var LoggingConfigurationSummary_id = &sLoggingConfigurationSummary_id
-var LoggingConfigurationSummary_createTime = &sLoggingConfigurationSummary_createTime
-var LoggingConfigurationSummary_updateTime = &sLoggingConfigurationSummary_updateTime
-var LoggingConfigurationSummary_name = &sLoggingConfigurationSummary_name
-var LoggingConfigurationSummary_destinationConfiguration = &sLoggingConfigurationSummary_destinationConfiguration
-var LoggingConfigurationSummary_state = &sLoggingConfigurationSummary_state
-var LoggingConfigurationSummary_tags = &sLoggingConfigurationSummary_tags
-
-var _LogGroupName = &s_LogGroupName
-
-var _MaxLoggingConfigurationResults = &s_MaxLoggingConfigurationResults
-
-var _MaxRoomResults = &s_MaxRoomResults
-
-var _MessageID = &s_MessageID
-
-var MessageReviewHandler = &sMessageReviewHandler
-var MessageReviewHandler_uri = &sMessageReviewHandler_uri
-var MessageReviewHandler_fallbackResult = &sMessageReviewHandler_fallbackResult
-
-var _PaginationToken = &s_PaginationToken
-
-var PendingVerification = &sPendingVerification
-var PendingVerification_message = &sPendingVerification_message
-
-var _Reason = &s_Reason
-
-var _ResourceArn = &s_ResourceArn
-
-var _ResourceId = &s_ResourceId
-
-var ResourceNotFoundException = &sResourceNotFoundException
-var ResourceNotFoundException_message = &sResourceNotFoundException_message
-var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
-var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
-
-var _ResourceType = &s_ResourceType
-
-var _RoomArn = &s_RoomArn
-
-var _RoomID = &s_RoomID
-
-var _RoomIdentifier = &s_RoomIdentifier
-
-var _RoomList = &s_RoomList
-var _RoomList_member = &s_RoomList_member
-
-var _RoomMaxMessageLength = &s_RoomMaxMessageLength
-
-var _RoomMaxMessageRatePerSecond = &s_RoomMaxMessageRatePerSecond
-
-var _RoomName = &s_RoomName
-
-var RoomSummary = &sRoomSummary
-var RoomSummary_arn = &sRoomSummary_arn
-var RoomSummary_id = &sRoomSummary_id
-var RoomSummary_name = &sRoomSummary_name
-var RoomSummary_messageReviewHandler = &sRoomSummary_messageReviewHandler
-var RoomSummary_createTime = &sRoomSummary_createTime
-var RoomSummary_updateTime = &sRoomSummary_updateTime
-var RoomSummary_tags = &sRoomSummary_tags
-var RoomSummary_loggingConfigurationIdentifiers = &sRoomSummary_loggingConfigurationIdentifiers
-
-var S3DestinationConfiguration = &sS3DestinationConfiguration
-var S3DestinationConfiguration_bucketName = &sS3DestinationConfiguration_bucketName
-
-var ServiceQuotaExceededException = &sServiceQuotaExceededException
-var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
-var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
-var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
-var ServiceQuotaExceededException_limit = &sServiceQuotaExceededException_limit
-
-var _SessionDurationInMinutes = &s_SessionDurationInMinutes
-
-var _String = &s_String
-
-var _TagKey = &s_TagKey
-
-var _TagKeyList = &s_TagKeyList
-var _TagKeyList_member = &s_TagKeyList_member
-
-var _Tags = &s_Tags
-var _Tags_key = &s_Tags_key
-var _Tags_value = &s_Tags_value
-
-var _TagValue = &s_TagValue
-
-var ThrottlingException = &sThrottlingException
-var ThrottlingException_message = &sThrottlingException_message
-var ThrottlingException_resourceId = &sThrottlingException_resourceId
-var ThrottlingException_resourceType = &sThrottlingException_resourceType
-var ThrottlingException_limit = &sThrottlingException_limit
-
-var _Time = &s_Time
-
-var _UpdateLoggingConfigurationState = &s_UpdateLoggingConfigurationState
-
-var _UserID = &s_UserID
-
-var ValidationException = &sValidationException
-var ValidationException_message = &sValidationException_message
-var ValidationException_reason = &sValidationException_reason
-var ValidationException_fieldList = &sValidationException_fieldList
-
-var ValidationExceptionField = &sValidationExceptionField
-var ValidationExceptionField_name = &sValidationExceptionField_name
-var ValidationExceptionField_message = &sValidationExceptionField_message
-
-var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
-var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
-
-var _ValidationExceptionReason = &s_ValidationExceptionReason
-
-var CreateChatTokenRequest = &sCreateChatTokenRequest
-var CreateChatTokenRequest_roomIdentifier = &sCreateChatTokenRequest_roomIdentifier
-var CreateChatTokenRequest_userId = &sCreateChatTokenRequest_userId
-var CreateChatTokenRequest_capabilities = &sCreateChatTokenRequest_capabilities
-var CreateChatTokenRequest_sessionDurationInMinutes = &sCreateChatTokenRequest_sessionDurationInMinutes
-var CreateChatTokenRequest_attributes = &sCreateChatTokenRequest_attributes
-
-var CreateChatTokenResponse = &sCreateChatTokenResponse
-var CreateChatTokenResponse_token = &sCreateChatTokenResponse_token
-var CreateChatTokenResponse_tokenExpirationTime = &sCreateChatTokenResponse_tokenExpirationTime
-var CreateChatTokenResponse_sessionExpirationTime = &sCreateChatTokenResponse_sessionExpirationTime
-
-var CreateLoggingConfigurationRequest = &sCreateLoggingConfigurationRequest
-var CreateLoggingConfigurationRequest_name = &sCreateLoggingConfigurationRequest_name
-var CreateLoggingConfigurationRequest_destinationConfiguration = &sCreateLoggingConfigurationRequest_destinationConfiguration
-var CreateLoggingConfigurationRequest_tags = &sCreateLoggingConfigurationRequest_tags
-
-var CreateLoggingConfigurationResponse = &sCreateLoggingConfigurationResponse
-var CreateLoggingConfigurationResponse_arn = &sCreateLoggingConfigurationResponse_arn
-var CreateLoggingConfigurationResponse_id = &sCreateLoggingConfigurationResponse_id
-var CreateLoggingConfigurationResponse_createTime = &sCreateLoggingConfigurationResponse_createTime
-var CreateLoggingConfigurationResponse_updateTime = &sCreateLoggingConfigurationResponse_updateTime
-var CreateLoggingConfigurationResponse_name = &sCreateLoggingConfigurationResponse_name
-var CreateLoggingConfigurationResponse_destinationConfiguration = &sCreateLoggingConfigurationResponse_destinationConfiguration
-var CreateLoggingConfigurationResponse_state = &sCreateLoggingConfigurationResponse_state
-var CreateLoggingConfigurationResponse_tags = &sCreateLoggingConfigurationResponse_tags
-
-var CreateRoomRequest = &sCreateRoomRequest
-var CreateRoomRequest_name = &sCreateRoomRequest_name
-var CreateRoomRequest_maximumMessageRatePerSecond = &sCreateRoomRequest_maximumMessageRatePerSecond
-var CreateRoomRequest_maximumMessageLength = &sCreateRoomRequest_maximumMessageLength
-var CreateRoomRequest_messageReviewHandler = &sCreateRoomRequest_messageReviewHandler
-var CreateRoomRequest_tags = &sCreateRoomRequest_tags
-var CreateRoomRequest_loggingConfigurationIdentifiers = &sCreateRoomRequest_loggingConfigurationIdentifiers
-
-var CreateRoomResponse = &sCreateRoomResponse
-var CreateRoomResponse_arn = &sCreateRoomResponse_arn
-var CreateRoomResponse_id = &sCreateRoomResponse_id
-var CreateRoomResponse_name = &sCreateRoomResponse_name
-var CreateRoomResponse_createTime = &sCreateRoomResponse_createTime
-var CreateRoomResponse_updateTime = &sCreateRoomResponse_updateTime
-var CreateRoomResponse_maximumMessageRatePerSecond = &sCreateRoomResponse_maximumMessageRatePerSecond
-var CreateRoomResponse_maximumMessageLength = &sCreateRoomResponse_maximumMessageLength
-var CreateRoomResponse_messageReviewHandler = &sCreateRoomResponse_messageReviewHandler
-var CreateRoomResponse_tags = &sCreateRoomResponse_tags
-var CreateRoomResponse_loggingConfigurationIdentifiers = &sCreateRoomResponse_loggingConfigurationIdentifiers
-
-var DeleteLoggingConfigurationRequest = &sDeleteLoggingConfigurationRequest
-var DeleteLoggingConfigurationRequest_identifier = &sDeleteLoggingConfigurationRequest_identifier
-
-var DeleteMessageRequest = &sDeleteMessageRequest
-var DeleteMessageRequest_roomIdentifier = &sDeleteMessageRequest_roomIdentifier
-var DeleteMessageRequest_id = &sDeleteMessageRequest_id
-var DeleteMessageRequest_reason = &sDeleteMessageRequest_reason
-
-var DeleteMessageResponse = &sDeleteMessageResponse
-var DeleteMessageResponse_id = &sDeleteMessageResponse_id
-
-var DeleteRoomRequest = &sDeleteRoomRequest
-var DeleteRoomRequest_identifier = &sDeleteRoomRequest_identifier
-
-var DisconnectUserRequest = &sDisconnectUserRequest
-var DisconnectUserRequest_roomIdentifier = &sDisconnectUserRequest_roomIdentifier
-var DisconnectUserRequest_userId = &sDisconnectUserRequest_userId
-var DisconnectUserRequest_reason = &sDisconnectUserRequest_reason
-
-var DisconnectUserResponse = &sDisconnectUserResponse
-
-var GetLoggingConfigurationRequest = &sGetLoggingConfigurationRequest
-var GetLoggingConfigurationRequest_identifier = &sGetLoggingConfigurationRequest_identifier
-
-var GetLoggingConfigurationResponse = &sGetLoggingConfigurationResponse
-var GetLoggingConfigurationResponse_arn = &sGetLoggingConfigurationResponse_arn
-var GetLoggingConfigurationResponse_id = &sGetLoggingConfigurationResponse_id
-var GetLoggingConfigurationResponse_createTime = &sGetLoggingConfigurationResponse_createTime
-var GetLoggingConfigurationResponse_updateTime = &sGetLoggingConfigurationResponse_updateTime
-var GetLoggingConfigurationResponse_name = &sGetLoggingConfigurationResponse_name
-var GetLoggingConfigurationResponse_destinationConfiguration = &sGetLoggingConfigurationResponse_destinationConfiguration
-var GetLoggingConfigurationResponse_state = &sGetLoggingConfigurationResponse_state
-var GetLoggingConfigurationResponse_tags = &sGetLoggingConfigurationResponse_tags
-
-var GetRoomRequest = &sGetRoomRequest
-var GetRoomRequest_identifier = &sGetRoomRequest_identifier
-
-var GetRoomResponse = &sGetRoomResponse
-var GetRoomResponse_arn = &sGetRoomResponse_arn
-var GetRoomResponse_id = &sGetRoomResponse_id
-var GetRoomResponse_name = &sGetRoomResponse_name
-var GetRoomResponse_createTime = &sGetRoomResponse_createTime
-var GetRoomResponse_updateTime = &sGetRoomResponse_updateTime
-var GetRoomResponse_maximumMessageRatePerSecond = &sGetRoomResponse_maximumMessageRatePerSecond
-var GetRoomResponse_maximumMessageLength = &sGetRoomResponse_maximumMessageLength
-var GetRoomResponse_messageReviewHandler = &sGetRoomResponse_messageReviewHandler
-var GetRoomResponse_tags = &sGetRoomResponse_tags
-var GetRoomResponse_loggingConfigurationIdentifiers = &sGetRoomResponse_loggingConfigurationIdentifiers
-
-var ListLoggingConfigurationsRequest = &sListLoggingConfigurationsRequest
-var ListLoggingConfigurationsRequest_nextToken = &sListLoggingConfigurationsRequest_nextToken
-var ListLoggingConfigurationsRequest_maxResults = &sListLoggingConfigurationsRequest_maxResults
-
-var ListLoggingConfigurationsResponse = &sListLoggingConfigurationsResponse
-var ListLoggingConfigurationsResponse_loggingConfigurations = &sListLoggingConfigurationsResponse_loggingConfigurations
-var ListLoggingConfigurationsResponse_nextToken = &sListLoggingConfigurationsResponse_nextToken
-
-var ListRoomsRequest = &sListRoomsRequest
-var ListRoomsRequest_name = &sListRoomsRequest_name
-var ListRoomsRequest_nextToken = &sListRoomsRequest_nextToken
-var ListRoomsRequest_maxResults = &sListRoomsRequest_maxResults
-var ListRoomsRequest_messageReviewHandlerUri = &sListRoomsRequest_messageReviewHandlerUri
-var ListRoomsRequest_loggingConfigurationIdentifier = &sListRoomsRequest_loggingConfigurationIdentifier
-
-var ListRoomsResponse = &sListRoomsResponse
-var ListRoomsResponse_rooms = &sListRoomsResponse_rooms
-var ListRoomsResponse_nextToken = &sListRoomsResponse_nextToken
-
-var ListTagsForResourceRequest = &sListTagsForResourceRequest
-var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
-
-var ListTagsForResourceResponse = &sListTagsForResourceResponse
-var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
-
-var SendEventRequest = &sSendEventRequest
-var SendEventRequest_roomIdentifier = &sSendEventRequest_roomIdentifier
-var SendEventRequest_eventName = &sSendEventRequest_eventName
-var SendEventRequest_attributes = &sSendEventRequest_attributes
-
-var SendEventResponse = &sSendEventResponse
-var SendEventResponse_id = &sSendEventResponse_id
-
-var TagResourceRequest = &sTagResourceRequest
-var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
-var TagResourceRequest_tags = &sTagResourceRequest_tags
-
-var TagResourceResponse = &sTagResourceResponse
-
-var UntagResourceRequest = &sUntagResourceRequest
-var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
-var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
-
-var UntagResourceResponse = &sUntagResourceResponse
-
-var UpdateLoggingConfigurationRequest = &sUpdateLoggingConfigurationRequest
-var UpdateLoggingConfigurationRequest_identifier = &sUpdateLoggingConfigurationRequest_identifier
-var UpdateLoggingConfigurationRequest_name = &sUpdateLoggingConfigurationRequest_name
-var UpdateLoggingConfigurationRequest_destinationConfiguration = &sUpdateLoggingConfigurationRequest_destinationConfiguration
-
-var UpdateLoggingConfigurationResponse = &sUpdateLoggingConfigurationResponse
-var UpdateLoggingConfigurationResponse_arn = &sUpdateLoggingConfigurationResponse_arn
-var UpdateLoggingConfigurationResponse_id = &sUpdateLoggingConfigurationResponse_id
-var UpdateLoggingConfigurationResponse_createTime = &sUpdateLoggingConfigurationResponse_createTime
-var UpdateLoggingConfigurationResponse_updateTime = &sUpdateLoggingConfigurationResponse_updateTime
-var UpdateLoggingConfigurationResponse_name = &sUpdateLoggingConfigurationResponse_name
-var UpdateLoggingConfigurationResponse_destinationConfiguration = &sUpdateLoggingConfigurationResponse_destinationConfiguration
-var UpdateLoggingConfigurationResponse_state = &sUpdateLoggingConfigurationResponse_state
-var UpdateLoggingConfigurationResponse_tags = &sUpdateLoggingConfigurationResponse_tags
-
-var UpdateRoomRequest = &sUpdateRoomRequest
-var UpdateRoomRequest_identifier = &sUpdateRoomRequest_identifier
-var UpdateRoomRequest_name = &sUpdateRoomRequest_name
-var UpdateRoomRequest_maximumMessageRatePerSecond = &sUpdateRoomRequest_maximumMessageRatePerSecond
-var UpdateRoomRequest_maximumMessageLength = &sUpdateRoomRequest_maximumMessageLength
-var UpdateRoomRequest_messageReviewHandler = &sUpdateRoomRequest_messageReviewHandler
-var UpdateRoomRequest_loggingConfigurationIdentifiers = &sUpdateRoomRequest_loggingConfigurationIdentifiers
-
-var UpdateRoomResponse = &sUpdateRoomResponse
-var UpdateRoomResponse_arn = &sUpdateRoomResponse_arn
-var UpdateRoomResponse_id = &sUpdateRoomResponse_id
-var UpdateRoomResponse_name = &sUpdateRoomResponse_name
-var UpdateRoomResponse_createTime = &sUpdateRoomResponse_createTime
-var UpdateRoomResponse_updateTime = &sUpdateRoomResponse_updateTime
-var UpdateRoomResponse_maximumMessageRatePerSecond = &sUpdateRoomResponse_maximumMessageRatePerSecond
-var UpdateRoomResponse_maximumMessageLength = &sUpdateRoomResponse_maximumMessageLength
-var UpdateRoomResponse_messageReviewHandler = &sUpdateRoomResponse_messageReviewHandler
-var UpdateRoomResponse_tags = &sUpdateRoomResponse_tags
-var UpdateRoomResponse_loggingConfigurationIdentifiers = &sUpdateRoomResponse_loggingConfigurationIdentifiers
-
-var AmazonInteractiveVideoServiceChat = &smithy.ServiceSchema{Schema: &s_AmazonInteractiveVideoServiceChat, Version: "2020-07-14"}
+var std0S = s(&itd0S, nil, &t1, kO, &etd0S)
+var sspR3 = s(&ispR3, nil, &t2, kO, &espR3)
+var svbX4 = s(&ivbX4, nil, &t3, kO, &evbX4)
+var sBulP = s(&iBulP, nil, &t4, kO, &eBulP)
+var sVEAF = s(&iVEAF, nil, &t5, kO, &eVEAF)
+var sxJYe = s(&ixJYe, nil, &t6, kO, &exJYe)
+var s0yyC = s(&i0yyC, nil, &t7, kO, &e0yyC)
+var sQq90 = s(&iQq90, nil, &t8, kO, &eQq90)
+var smWoj = s(&imWoj, nil, &t9, kO, &emWoj)
+var sHzXC = s(&iHzXC, nil, &t10, kO, &eHzXC)
+var sWw3c = s(&iWw3c, nil, &t11, kO, &eWw3c)
+var sM9Sf = s(&iM9Sf, nil, &t12, kO, &eM9Sf)
+var sCs3x = s(&iCs3x, nil, &t13, kO, &eCs3x)
+var sTF9d = s(&iTF9d, nil, &t14, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t15, kO, &edZFM)
+var sKjjT = s(&iKjjT, nil, &t16, kO, &eKjjT)
+var sdtcu = s(&idtcu, nil, &t17, kO, &edtcu)
+var skxvx = s(&ikxvx, nil, nil, kV, &ekxvx)
+var srhKV = s(&irhKV, &mrhKV, &t18, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var saVgw = s(&iaVgw, nil, nil, ks, &eaVgw)
+var sRmEv = s(&iRmEv, nil, &t19, ks, &eRmEv)
+var swHpa = s(&iwHpa, &mwHpa, &t19, kM, &ewHpa)
+var sPSav = f("key", &iLdlk, nil, nil, ks, &ePSav)
+var sARLa = f("value", &iLdlk, nil, nil, ks, &eARLa)
+var sZecn = s(&iZecn, &mZecn, nil, kL, &eZecn)
+var sbyVo = f("member", &i6hmD, nil, nil, ks, &ebyVo)
+var s6hmD = s(&i6hmD, nil, nil, ks, &e6hmD)
+var sG0ZJ = s(&iG0ZJ, &mG0ZJ, nil, kT, &eG0ZJ)
+var sUbHB = f("logGroupName", &iVpG3, nil, nil, ks, &eUbHB)
+var srXRE = s(&irXRE, &mrXRE, &t20, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &ieUog, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &igfo9, nil, nil, ks, &erLQn)
+var sd5y0 = s(&id5y0, nil, nil, ks, &ed5y0)
+var s7dbI = s(&i7dbI, nil, nil, ks, &e7dbI)
+var sbQK4 = s(&ibQK4, &mbQK4, nil, kU, &ebQK4)
+var sIQ4e = f("s3", &ixPup, &mxPup, nil, kT, &eIQ4e)
+var sZBxN = f("cloudWatchLogs", &iG0ZJ, &mG0ZJ, nil, kT, &eZBxN)
+var s17Oa = f("firehose", &ilP7G, &mlP7G, nil, kT, &e17Oa)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var soA1F = s(&ioA1F, &moA1F, nil, kM, &eoA1F)
+var sVtt1 = f("key", &iLdlk, nil, nil, ks, &eVtt1)
+var sokDf = f("value", &iLdlk, nil, nil, ks, &eokDf)
+var s4AmB = s(&i4AmB, nil, nil, ks, &e4AmB)
+var s9B1s = s(&i9B1s, nil, nil, ks, &e9B1s)
+var ssd5f = s(&isd5f, nil, nil, ks, &esd5f)
+var slP7G = s(&ilP7G, &mlP7G, nil, kT, &elP7G)
+var s0l2c = f("deliveryStreamName", &i7dbI, nil, nil, ks, &e0l2c)
+var sYx3Q = s(&iYx3Q, nil, nil, ks, &eYx3Q)
+var sw1MU = s(&iw1MU, &mw1MU, &t21, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, nil, ks, &eFXmQ)
+var sFToF = s(&iFToF, nil, nil, ks, &eFToF)
+var sDCUW = s(&iDCUW, nil, nil, ki, &eDCUW)
+var snTPR = s(&inTPR, nil, nil, ks, &enTPR)
+var sC3up = s(&iC3up, nil, nil, ks, &eC3up)
+var sJxPa = s(&iJxPa, nil, nil, ks, &eJxPa)
+var sgi3F = s(&igi3F, &mgi3F, nil, kL, &egi3F)
+var sV964 = f("member", &iJxPa, nil, nil, ks, &eV964)
+var sHn91 = s(&iHn91, &mHn91, nil, kL, &eHn91)
+var sLupw = f("member", &iROXE, &mROXE, nil, kT, &eLupw)
+var saJFb = s(&iaJFb, nil, nil, ks, &eaJFb)
+var s9qKo = s(&i9qKo, nil, nil, ks, &e9qKo)
+var sROXE = s(&iROXE, &mROXE, nil, kT, &eROXE)
+var sD9kf = f("arn", &inTPR, nil, nil, ks, &eD9kf)
+var sVzw9 = f("id", &iC3up, nil, nil, ks, &eVzw9)
+var s1LzP = f("createTime", &ilmv1, nil, &t22, kt, &e1LzP)
+var sWGeC = f("updateTime", &ilmv1, nil, &t22, kt, &eWGeC)
+var sNEhq = f("name", &iaJFb, nil, nil, ks, &eNEhq)
+var szNdk = f("destinationConfiguration", &ibQK4, &mbQK4, nil, kU, &ezNdk)
+var sllsi = f("state", &i9qKo, nil, nil, ks, &ellsi)
+var sbFdv = f("tags", &ioKcR, &moKcR, nil, kM, &ebFdv)
+var sVpG3 = s(&iVpG3, nil, nil, ks, &eVpG3)
+var seVZm = s(&ieVZm, nil, nil, ki, &eeVZm)
+var sQLmt = s(&iQLmt, nil, nil, ki, &eQLmt)
+var syOtg = s(&iyOtg, nil, nil, ks, &eyOtg)
+var sYGar = s(&iYGar, &mYGar, nil, kT, &eYGar)
+var sRAE1 = f("uri", &iFToF, nil, nil, ks, &eRAE1)
+var sk8TD = f("fallbackResult", &i9B1s, nil, nil, ks, &ek8TD)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sCioX = s(&iCioX, &mCioX, &t18, kT, &eCioX)
+var sJ5Og = f("message", &iuPT3, nil, nil, ks, &eJ5Og)
+var sciLx = s(&iciLx, nil, nil, ks, &eciLx)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t23, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &ieUog, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &igfo9, nil, nil, ks, &eG52Y)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sTxO0 = s(&iTxO0, nil, nil, ks, &eTxO0)
+var sZebG = s(&iZebG, nil, nil, ks, &eZebG)
+var sVw32 = s(&iVw32, nil, nil, ks, &eVw32)
+var sznSz = s(&iznSz, &mznSz, nil, kL, &eznSz)
+var s6XRh = f("member", &iq6Qr, &mq6Qr, nil, kT, &e6XRh)
+var s3MSv = s(&i3MSv, nil, nil, ki, &e3MSv)
+var scA6o = s(&icA6o, nil, nil, ki, &ecA6o)
+var spzjy = s(&ipzjy, nil, nil, ks, &epzjy)
+var sq6Qr = s(&iq6Qr, &mq6Qr, nil, kT, &eq6Qr)
+var sZX3D = f("arn", &iTxO0, nil, nil, ks, &eZX3D)
+var sRYqi = f("id", &iZebG, nil, nil, ks, &eRYqi)
+var spSYJ = f("name", &ipzjy, nil, nil, ks, &epSYJ)
+var sIgZ1 = f("messageReviewHandler", &iYGar, &mYGar, nil, kT, &eIgZ1)
+var s6kGn = f("createTime", &ilmv1, nil, &t22, kt, &e6kGn)
+var sytd1 = f("updateTime", &ilmv1, nil, &t22, kt, &eytd1)
+var sX0Mu = f("tags", &ioKcR, &moKcR, nil, kM, &eX0Mu)
+var sLZbF = f("loggingConfigurationIdentifiers", &igi3F, &mgi3F, nil, kL, &eLZbF)
+var sxPup = s(&ixPup, &mxPup, nil, kT, &exPup)
+var s0oW6 = f("bucketName", &iaVgw, nil, nil, ks, &e0oW6)
+var s0a0b = s(&i0a0b, &m0a0b, &t24, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &ieUog, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &igfo9, nil, nil, ks, &es6ug)
+var sXKqB = f("limit", &iDCUW, nil, nil, ki, &eXKqB)
+var suCGT = s(&iuCGT, nil, nil, ki, &euCGT)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t25, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var s0yBx = f("resourceId", &ieUog, nil, nil, ks, &e0yBx)
+var shKgN = f("resourceType", &igfo9, nil, nil, ks, &ehKgN)
+var svsm1 = f("limit", &iDCUW, nil, nil, ki, &evsm1)
+var slmv1 = s(&ilmv1, nil, &t26, kt, &elmv1)
+var sAvBd = s(&iAvBd, nil, nil, ks, &eAvBd)
+var sf6lb = s(&if6lb, nil, &t19, ks, &ef6lb)
+var sOfYK = s(&iOfYK, &mOfYK, &t27, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iRTRn, nil, nil, ks, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &isd5f, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &iuPT3, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var sOmyM = s(&iOmyM, &mOmyM, nil, kT, &eOmyM)
+var sfmVF = f("roomIdentifier", &iVw32, nil, nil, ks, &efmVF)
+var sfUe0 = f("userId", &if6lb, nil, &t28, ks, &efUe0)
+var suli4 = f("capabilities", &iZecn, &mZecn, nil, kL, &euli4)
+var sWCL0 = f("sessionDurationInMinutes", &iuCGT, nil, nil, ki, &eWCL0)
+var sOdW5 = f("attributes", &iwHpa, &mwHpa, &t28, kM, &eOdW5)
+var sUtLC = s(&iUtLC, &mUtLC, nil, kT, &eUtLC)
+var s3V7J = f("token", &iRmEv, nil, &t28, ks, &e3V7J)
+var sQem5 = f("tokenExpirationTime", &ilmv1, nil, &t22, kt, &eQem5)
+var sNSH4 = f("sessionExpirationTime", &ilmv1, nil, &t22, kt, &eNSH4)
+var sYsAa = s(&iYsAa, &mYsAa, nil, kT, &eYsAa)
+var sZRXQ = f("name", &iaJFb, nil, nil, ks, &eZRXQ)
+var swUnr = f("destinationConfiguration", &ibQK4, &mbQK4, nil, kU, &ewUnr)
+var sxT2J = f("tags", &ioKcR, &moKcR, nil, kM, &exT2J)
+var sv47E = s(&iv47E, &mv47E, nil, kT, &ev47E)
+var sp3Lx = f("arn", &inTPR, nil, nil, ks, &ep3Lx)
+var sruVt = f("id", &iC3up, nil, nil, ks, &eruVt)
+var sYMHI = f("createTime", &ilmv1, nil, &t22, kt, &eYMHI)
+var soBpI = f("updateTime", &ilmv1, nil, &t22, kt, &eoBpI)
+var sNaq6 = f("name", &iaJFb, nil, nil, ks, &eNaq6)
+var szZez = f("destinationConfiguration", &ibQK4, &mbQK4, nil, kU, &ezZez)
+var sqKh8 = f("state", &id5y0, nil, nil, ks, &eqKh8)
+var sNE3t = f("tags", &ioKcR, &moKcR, nil, kM, &eNE3t)
+var sl56D = s(&il56D, &ml56D, nil, kT, &el56D)
+var sTmyp = f("name", &ipzjy, nil, nil, ks, &eTmyp)
+var sTZqV = f("maximumMessageRatePerSecond", &icA6o, nil, nil, ki, &eTZqV)
+var sfgm4 = f("maximumMessageLength", &i3MSv, nil, nil, ki, &efgm4)
+var sje8D = f("messageReviewHandler", &iYGar, &mYGar, nil, kT, &eje8D)
+var seVs6 = f("tags", &ioKcR, &moKcR, nil, kM, &eeVs6)
+var s2lus = f("loggingConfigurationIdentifiers", &igi3F, &mgi3F, nil, kL, &e2lus)
+var sr0HG = s(&ir0HG, &mr0HG, nil, kT, &er0HG)
+var snWiI = f("arn", &iTxO0, nil, nil, ks, &enWiI)
+var sjjwo = f("id", &iZebG, nil, nil, ks, &ejjwo)
+var sypHn = f("name", &ipzjy, nil, nil, ks, &eypHn)
+var sMN8f = f("createTime", &ilmv1, nil, &t22, kt, &eMN8f)
+var sjg34 = f("updateTime", &ilmv1, nil, &t22, kt, &ejg34)
+var s5AO5 = f("maximumMessageRatePerSecond", &icA6o, nil, nil, ki, &e5AO5)
+var sBr0t = f("maximumMessageLength", &i3MSv, nil, nil, ki, &eBr0t)
+var soyO8 = f("messageReviewHandler", &iYGar, &mYGar, nil, kT, &eoyO8)
+var skS4R = f("tags", &ioKcR, &moKcR, nil, kM, &ekS4R)
+var silYB = f("loggingConfigurationIdentifiers", &igi3F, &mgi3F, nil, kL, &eilYB)
+var ss5s6 = s(&is5s6, &ms5s6, nil, kT, &es5s6)
+var sfIP0 = f("identifier", &iJxPa, nil, nil, ks, &efIP0)
+var stg7U = s(&itg7U, &mtg7U, nil, kT, &etg7U)
+var sEVpY = f("roomIdentifier", &iVw32, nil, nil, ks, &eEVpY)
+var sQnQe = f("id", &iyOtg, nil, nil, ks, &eQnQe)
+var siqMZ = f("reason", &iciLx, nil, nil, ks, &eiqMZ)
+var sUkNE = s(&iUkNE, &mUkNE, nil, kT, &eUkNE)
+var soTGo = f("id", &iYx3Q, nil, nil, ks, &eoTGo)
+var sq6Pc = s(&iq6Pc, &mq6Pc, nil, kT, &eq6Pc)
+var sgkAP = f("identifier", &iVw32, nil, nil, ks, &egkAP)
+var sXzVF = s(&iXzVF, &mXzVF, nil, kT, &eXzVF)
+var skDcr = f("roomIdentifier", &iVw32, nil, nil, ks, &ekDcr)
+var sjju3 = f("userId", &if6lb, nil, &t28, ks, &ejju3)
+var skVBH = f("reason", &iciLx, nil, nil, ks, &ekVBH)
+var sX6sF = s(&iX6sF, nil, nil, kT, &eX6sF)
+var sPQwP = s(&iPQwP, &mPQwP, nil, kT, &ePQwP)
+var sc96R = f("identifier", &iJxPa, nil, nil, ks, &ec96R)
+var sBCJF = s(&iBCJF, &mBCJF, nil, kT, &eBCJF)
+var sxUTb = f("arn", &inTPR, nil, nil, ks, &exUTb)
+var sWDHD = f("id", &iC3up, nil, nil, ks, &eWDHD)
+var saVsm = f("createTime", &ilmv1, nil, &t22, kt, &eaVsm)
+var s6Nst = f("updateTime", &ilmv1, nil, &t22, kt, &e6Nst)
+var sCsUO = f("name", &iaJFb, nil, nil, ks, &eCsUO)
+var sn15D = f("destinationConfiguration", &ibQK4, &mbQK4, nil, kU, &en15D)
+var spd4R = f("state", &i9qKo, nil, nil, ks, &epd4R)
+var sI1LR = f("tags", &ioKcR, &moKcR, nil, kM, &eI1LR)
+var szDCa = s(&izDCa, &mzDCa, nil, kT, &ezDCa)
+var s9sRI = f("identifier", &iVw32, nil, nil, ks, &e9sRI)
+var sfYff = s(&ifYff, &mfYff, nil, kT, &efYff)
+var sGv4G = f("arn", &iTxO0, nil, nil, ks, &eGv4G)
+var sEqRc = f("id", &iZebG, nil, nil, ks, &eEqRc)
+var sGwxx = f("name", &ipzjy, nil, nil, ks, &eGwxx)
+var saaKB = f("createTime", &ilmv1, nil, &t22, kt, &eaaKB)
+var sJ31J = f("updateTime", &ilmv1, nil, &t22, kt, &eJ31J)
+var sXeMS = f("maximumMessageRatePerSecond", &icA6o, nil, nil, ki, &eXeMS)
+var sMtem = f("maximumMessageLength", &i3MSv, nil, nil, ki, &eMtem)
+var sNxfc = f("messageReviewHandler", &iYGar, &mYGar, nil, kT, &eNxfc)
+var sRVKE = f("tags", &ioKcR, &moKcR, nil, kM, &eRVKE)
+var sg5lf = f("loggingConfigurationIdentifiers", &igi3F, &mgi3F, nil, kL, &eg5lf)
+var s5L7S = s(&i5L7S, &m5L7S, nil, kT, &e5L7S)
+var s6Pf6 = f("nextToken", &iMfLZ, nil, nil, ks, &e6Pf6)
+var sB8ON = f("maxResults", &ieVZm, nil, nil, ki, &eB8ON)
+var sObKY = s(&iObKY, &mObKY, nil, kT, &eObKY)
+var sUuwa = f("loggingConfigurations", &iHn91, &mHn91, nil, kL, &eUuwa)
+var sjZoN = f("nextToken", &iMfLZ, nil, nil, ks, &ejZoN)
+var sOcah = s(&iOcah, &mOcah, nil, kT, &eOcah)
+var suUbX = f("name", &ipzjy, nil, nil, ks, &euUbX)
+var sKmOq = f("nextToken", &iMfLZ, nil, nil, ks, &eKmOq)
+var sQl1X = f("maxResults", &iQLmt, nil, nil, ki, &eQl1X)
+var stWq2 = f("messageReviewHandlerUri", &iFToF, nil, nil, ks, &etWq2)
+var s4WcA = f("loggingConfigurationIdentifier", &iJxPa, nil, nil, ks, &e4WcA)
+var szdYq = s(&izdYq, &mzdYq, nil, kT, &ezdYq)
+var sEmd9 = f("rooms", &iznSz, &mznSz, nil, kL, &eEmd9)
+var sIKBy = f("nextToken", &iMfLZ, nil, nil, ks, &eIKBy)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iL3Ec, nil, &t29, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kM, &eHWdi)
+var s2waW = s(&i2waW, &m2waW, nil, kT, &e2waW)
+var s4Uaq = f("roomIdentifier", &iVw32, nil, nil, ks, &e4Uaq)
+var s6ikH = f("eventName", &i4AmB, nil, nil, ks, &e6ikH)
+var sB0e5 = f("attributes", &ioA1F, &moA1F, nil, kM, &eB0e5)
+var sQWSP = s(&iQWSP, &mQWSP, nil, kT, &eQWSP)
+var spfj4 = f("id", &iYx3Q, nil, nil, ks, &epfj4)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iL3Ec, nil, &t29, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iL3Ec, nil, &t29, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t30, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sXpCY = s(&iXpCY, &mXpCY, nil, kT, &eXpCY)
+var sK8Z0 = f("identifier", &iJxPa, nil, nil, ks, &eK8Z0)
+var sJGOg = f("name", &iaJFb, nil, nil, ks, &eJGOg)
+var si6yv = f("destinationConfiguration", &ibQK4, &mbQK4, nil, kU, &ei6yv)
+var sB3fz = s(&iB3fz, &mB3fz, nil, kT, &eB3fz)
+var srssk = f("arn", &inTPR, nil, nil, ks, &erssk)
+var sm4FW = f("id", &iC3up, nil, nil, ks, &em4FW)
+var sp1nt = f("createTime", &ilmv1, nil, &t22, kt, &ep1nt)
+var syicN = f("updateTime", &ilmv1, nil, &t22, kt, &eyicN)
+var s5rqH = f("name", &iaJFb, nil, nil, ks, &e5rqH)
+var sbWVa = f("destinationConfiguration", &ibQK4, &mbQK4, nil, kU, &ebWVa)
+var saWCz = f("state", &iAvBd, nil, nil, ks, &eaWCz)
+var sNG12 = f("tags", &ioKcR, &moKcR, nil, kM, &eNG12)
+var sLjd1 = s(&iLjd1, &mLjd1, nil, kT, &eLjd1)
+var s9gVm = f("identifier", &iVw32, nil, nil, ks, &e9gVm)
+var sGluT = f("name", &ipzjy, nil, nil, ks, &eGluT)
+var sp9s7 = f("maximumMessageRatePerSecond", &icA6o, nil, nil, ki, &ep9s7)
+var s5Gnn = f("maximumMessageLength", &i3MSv, nil, nil, ki, &e5Gnn)
+var sjWXc = f("messageReviewHandler", &iYGar, &mYGar, nil, kT, &ejWXc)
+var sfYH0 = f("loggingConfigurationIdentifiers", &igi3F, &mgi3F, nil, kL, &efYH0)
+var syi08 = s(&iyi08, &myi08, nil, kT, &eyi08)
+var sQi6C = f("arn", &iTxO0, nil, nil, ks, &eQi6C)
+var sX6j5 = f("id", &iZebG, nil, nil, ks, &eX6j5)
+var sC5n5 = f("name", &ipzjy, nil, nil, ks, &eC5n5)
+var sm6ca = f("createTime", &ilmv1, nil, &t22, kt, &em6ca)
+var s2fqa = f("updateTime", &ilmv1, nil, &t22, kt, &e2fqa)
+var s5oT4 = f("maximumMessageRatePerSecond", &icA6o, nil, nil, ki, &e5oT4)
+var sWWpl = f("maximumMessageLength", &i3MSv, nil, nil, ki, &eWWpl)
+var sDWQU = f("messageReviewHandler", &iYGar, &mYGar, nil, kT, &eDWQU)
+var sD5Yc = f("tags", &ioKcR, &moKcR, nil, kM, &eD5Yc)
+var sxctP = f("loggingConfigurationIdentifiers", &igi3F, &mgi3F, nil, kL, &exctP)
+
+var CreateChatToken = &std0S
+
+var CreateLoggingConfiguration = &sspR3
+
+var CreateRoom = &svbX4
+
+var DeleteLoggingConfiguration = &sBulP
+
+var DeleteMessage = &sVEAF
+
+var DeleteRoom = &sxJYe
+
+var DisconnectUser = &s0yyC
+
+var GetLoggingConfiguration = &sQq90
+
+var GetRoom = &smWoj
+
+var ListLoggingConfigurations = &sHzXC
+
+var ListRooms = &sWw3c
+
+var ListTagsForResource = &sM9Sf
+
+var SendEvent = &sCs3x
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateLoggingConfiguration = &sKjjT
+
+var UpdateRoom = &sdtcu
+
+var _AmazonInteractiveVideoServiceChat = &skxvx
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _BucketName = &saVgw
+
+var _ChatToken = &sRmEv
+
+var _ChatTokenAttributes = &swHpa
+var _ChatTokenAttributes_key = &sPSav
+var _ChatTokenAttributes_value = &sARLa
+
+var _ChatTokenCapabilities = &sZecn
+var _ChatTokenCapabilities_member = &sbyVo
+
+var _ChatTokenCapability = &s6hmD
+
+var CloudWatchLogsDestinationConfiguration = &sG0ZJ
+var CloudWatchLogsDestinationConfiguration_logGroupName = &sUbHB
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _CreateLoggingConfigurationState = &sd5y0
+
+var _DeliveryStreamName = &s7dbI
+
+var DestinationConfiguration = &sbQK4
+var DestinationConfiguration_s3 = &sIQ4e
+var DestinationConfiguration_cloudWatchLogs = &sZBxN
+var DestinationConfiguration_firehose = &s17Oa
+
+var _ErrorMessage = &suPT3
+
+var _EventAttributes = &soA1F
+var _EventAttributes_key = &sVtt1
+var _EventAttributes_value = &sokDf
+
+var _EventName = &s4AmB
+
+var _FallbackResult = &s9B1s
+
+var _FieldName = &ssd5f
+
+var FirehoseDestinationConfiguration = &slP7G
+var FirehoseDestinationConfiguration_deliveryStreamName = &s0l2c
+
+var _ID = &sYx3Q
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _LambdaArn = &sFToF
+
+var _Limit = &sDCUW
+
+var _LoggingConfigurationArn = &snTPR
+
+var _LoggingConfigurationID = &sC3up
+
+var _LoggingConfigurationIdentifier = &sJxPa
+
+var _LoggingConfigurationIdentifierList = &sgi3F
+var _LoggingConfigurationIdentifierList_member = &sV964
+
+var _LoggingConfigurationList = &sHn91
+var _LoggingConfigurationList_member = &sLupw
+
+var _LoggingConfigurationName = &saJFb
+
+var _LoggingConfigurationState = &s9qKo
+
+var LoggingConfigurationSummary = &sROXE
+var LoggingConfigurationSummary_arn = &sD9kf
+var LoggingConfigurationSummary_id = &sVzw9
+var LoggingConfigurationSummary_createTime = &s1LzP
+var LoggingConfigurationSummary_updateTime = &sWGeC
+var LoggingConfigurationSummary_name = &sNEhq
+var LoggingConfigurationSummary_destinationConfiguration = &szNdk
+var LoggingConfigurationSummary_state = &sllsi
+var LoggingConfigurationSummary_tags = &sbFdv
+
+var _LogGroupName = &sVpG3
+
+var _MaxLoggingConfigurationResults = &seVZm
+
+var _MaxRoomResults = &sQLmt
+
+var _MessageID = &syOtg
+
+var MessageReviewHandler = &sYGar
+var MessageReviewHandler_uri = &sRAE1
+var MessageReviewHandler_fallbackResult = &sk8TD
+
+var _PaginationToken = &sMfLZ
+
+var PendingVerification = &sCioX
+var PendingVerification_message = &sJ5Og
+
+var _Reason = &sciLx
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceId = &seUog
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _ResourceType = &sgfo9
+
+var _RoomArn = &sTxO0
+
+var _RoomID = &sZebG
+
+var _RoomIdentifier = &sVw32
+
+var _RoomList = &sznSz
+var _RoomList_member = &s6XRh
+
+var _RoomMaxMessageLength = &s3MSv
+
+var _RoomMaxMessageRatePerSecond = &scA6o
+
+var _RoomName = &spzjy
+
+var RoomSummary = &sq6Qr
+var RoomSummary_arn = &sZX3D
+var RoomSummary_id = &sRYqi
+var RoomSummary_name = &spSYJ
+var RoomSummary_messageReviewHandler = &sIgZ1
+var RoomSummary_createTime = &s6kGn
+var RoomSummary_updateTime = &sytd1
+var RoomSummary_tags = &sX0Mu
+var RoomSummary_loggingConfigurationIdentifiers = &sLZbF
+
+var S3DestinationConfiguration = &sxPup
+var S3DestinationConfiguration_bucketName = &s0oW6
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_limit = &sXKqB
+
+var _SessionDurationInMinutes = &suCGT
+
+var _String = &sLdlk
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_resourceId = &s0yBx
+var ThrottlingException_resourceType = &shKgN
+var ThrottlingException_limit = &svsm1
+
+var _Time = &slmv1
+
+var _UpdateLoggingConfigurationState = &sAvBd
+
+var _UserID = &sf6lb
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionReason = &sRTRn
+
+var CreateChatTokenRequest = &sOmyM
+var CreateChatTokenRequest_roomIdentifier = &sfmVF
+var CreateChatTokenRequest_userId = &sfUe0
+var CreateChatTokenRequest_capabilities = &suli4
+var CreateChatTokenRequest_sessionDurationInMinutes = &sWCL0
+var CreateChatTokenRequest_attributes = &sOdW5
+
+var CreateChatTokenResponse = &sUtLC
+var CreateChatTokenResponse_token = &s3V7J
+var CreateChatTokenResponse_tokenExpirationTime = &sQem5
+var CreateChatTokenResponse_sessionExpirationTime = &sNSH4
+
+var CreateLoggingConfigurationRequest = &sYsAa
+var CreateLoggingConfigurationRequest_name = &sZRXQ
+var CreateLoggingConfigurationRequest_destinationConfiguration = &swUnr
+var CreateLoggingConfigurationRequest_tags = &sxT2J
+
+var CreateLoggingConfigurationResponse = &sv47E
+var CreateLoggingConfigurationResponse_arn = &sp3Lx
+var CreateLoggingConfigurationResponse_id = &sruVt
+var CreateLoggingConfigurationResponse_createTime = &sYMHI
+var CreateLoggingConfigurationResponse_updateTime = &soBpI
+var CreateLoggingConfigurationResponse_name = &sNaq6
+var CreateLoggingConfigurationResponse_destinationConfiguration = &szZez
+var CreateLoggingConfigurationResponse_state = &sqKh8
+var CreateLoggingConfigurationResponse_tags = &sNE3t
+
+var CreateRoomRequest = &sl56D
+var CreateRoomRequest_name = &sTmyp
+var CreateRoomRequest_maximumMessageRatePerSecond = &sTZqV
+var CreateRoomRequest_maximumMessageLength = &sfgm4
+var CreateRoomRequest_messageReviewHandler = &sje8D
+var CreateRoomRequest_tags = &seVs6
+var CreateRoomRequest_loggingConfigurationIdentifiers = &s2lus
+
+var CreateRoomResponse = &sr0HG
+var CreateRoomResponse_arn = &snWiI
+var CreateRoomResponse_id = &sjjwo
+var CreateRoomResponse_name = &sypHn
+var CreateRoomResponse_createTime = &sMN8f
+var CreateRoomResponse_updateTime = &sjg34
+var CreateRoomResponse_maximumMessageRatePerSecond = &s5AO5
+var CreateRoomResponse_maximumMessageLength = &sBr0t
+var CreateRoomResponse_messageReviewHandler = &soyO8
+var CreateRoomResponse_tags = &skS4R
+var CreateRoomResponse_loggingConfigurationIdentifiers = &silYB
+
+var DeleteLoggingConfigurationRequest = &ss5s6
+var DeleteLoggingConfigurationRequest_identifier = &sfIP0
+
+var DeleteMessageRequest = &stg7U
+var DeleteMessageRequest_roomIdentifier = &sEVpY
+var DeleteMessageRequest_id = &sQnQe
+var DeleteMessageRequest_reason = &siqMZ
+
+var DeleteMessageResponse = &sUkNE
+var DeleteMessageResponse_id = &soTGo
+
+var DeleteRoomRequest = &sq6Pc
+var DeleteRoomRequest_identifier = &sgkAP
+
+var DisconnectUserRequest = &sXzVF
+var DisconnectUserRequest_roomIdentifier = &skDcr
+var DisconnectUserRequest_userId = &sjju3
+var DisconnectUserRequest_reason = &skVBH
+
+var DisconnectUserResponse = &sX6sF
+
+var GetLoggingConfigurationRequest = &sPQwP
+var GetLoggingConfigurationRequest_identifier = &sc96R
+
+var GetLoggingConfigurationResponse = &sBCJF
+var GetLoggingConfigurationResponse_arn = &sxUTb
+var GetLoggingConfigurationResponse_id = &sWDHD
+var GetLoggingConfigurationResponse_createTime = &saVsm
+var GetLoggingConfigurationResponse_updateTime = &s6Nst
+var GetLoggingConfigurationResponse_name = &sCsUO
+var GetLoggingConfigurationResponse_destinationConfiguration = &sn15D
+var GetLoggingConfigurationResponse_state = &spd4R
+var GetLoggingConfigurationResponse_tags = &sI1LR
+
+var GetRoomRequest = &szDCa
+var GetRoomRequest_identifier = &s9sRI
+
+var GetRoomResponse = &sfYff
+var GetRoomResponse_arn = &sGv4G
+var GetRoomResponse_id = &sEqRc
+var GetRoomResponse_name = &sGwxx
+var GetRoomResponse_createTime = &saaKB
+var GetRoomResponse_updateTime = &sJ31J
+var GetRoomResponse_maximumMessageRatePerSecond = &sXeMS
+var GetRoomResponse_maximumMessageLength = &sMtem
+var GetRoomResponse_messageReviewHandler = &sNxfc
+var GetRoomResponse_tags = &sRVKE
+var GetRoomResponse_loggingConfigurationIdentifiers = &sg5lf
+
+var ListLoggingConfigurationsRequest = &s5L7S
+var ListLoggingConfigurationsRequest_nextToken = &s6Pf6
+var ListLoggingConfigurationsRequest_maxResults = &sB8ON
+
+var ListLoggingConfigurationsResponse = &sObKY
+var ListLoggingConfigurationsResponse_loggingConfigurations = &sUuwa
+var ListLoggingConfigurationsResponse_nextToken = &sjZoN
+
+var ListRoomsRequest = &sOcah
+var ListRoomsRequest_name = &suUbX
+var ListRoomsRequest_nextToken = &sKmOq
+var ListRoomsRequest_maxResults = &sQl1X
+var ListRoomsRequest_messageReviewHandlerUri = &stWq2
+var ListRoomsRequest_loggingConfigurationIdentifier = &s4WcA
+
+var ListRoomsResponse = &szdYq
+var ListRoomsResponse_rooms = &sEmd9
+var ListRoomsResponse_nextToken = &sIKBy
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var SendEventRequest = &s2waW
+var SendEventRequest_roomIdentifier = &s4Uaq
+var SendEventRequest_eventName = &s6ikH
+var SendEventRequest_attributes = &sB0e5
+
+var SendEventResponse = &sQWSP
+var SendEventResponse_id = &spfj4
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateLoggingConfigurationRequest = &sXpCY
+var UpdateLoggingConfigurationRequest_identifier = &sK8Z0
+var UpdateLoggingConfigurationRequest_name = &sJGOg
+var UpdateLoggingConfigurationRequest_destinationConfiguration = &si6yv
+
+var UpdateLoggingConfigurationResponse = &sB3fz
+var UpdateLoggingConfigurationResponse_arn = &srssk
+var UpdateLoggingConfigurationResponse_id = &sm4FW
+var UpdateLoggingConfigurationResponse_createTime = &sp1nt
+var UpdateLoggingConfigurationResponse_updateTime = &syicN
+var UpdateLoggingConfigurationResponse_name = &s5rqH
+var UpdateLoggingConfigurationResponse_destinationConfiguration = &sbWVa
+var UpdateLoggingConfigurationResponse_state = &saWCz
+var UpdateLoggingConfigurationResponse_tags = &sNG12
+
+var UpdateRoomRequest = &sLjd1
+var UpdateRoomRequest_identifier = &s9gVm
+var UpdateRoomRequest_name = &sGluT
+var UpdateRoomRequest_maximumMessageRatePerSecond = &sp9s7
+var UpdateRoomRequest_maximumMessageLength = &s5Gnn
+var UpdateRoomRequest_messageReviewHandler = &sjWXc
+var UpdateRoomRequest_loggingConfigurationIdentifiers = &sfYH0
+
+var UpdateRoomResponse = &syi08
+var UpdateRoomResponse_arn = &sQi6C
+var UpdateRoomResponse_id = &sX6j5
+var UpdateRoomResponse_name = &sC5n5
+var UpdateRoomResponse_createTime = &sm6ca
+var UpdateRoomResponse_updateTime = &s2fqa
+var UpdateRoomResponse_maximumMessageRatePerSecond = &s5oT4
+var UpdateRoomResponse_maximumMessageLength = &sWWpl
+var UpdateRoomResponse_messageReviewHandler = &sDWQU
+var UpdateRoomResponse_tags = &sD5Yc
+var UpdateRoomResponse_loggingConfigurationIdentifiers = &sxctP
+
+var AmazonInteractiveVideoServiceChat = &smithy.ServiceSchema{Schema: &skxvx, Version: "2020-07-14"}
